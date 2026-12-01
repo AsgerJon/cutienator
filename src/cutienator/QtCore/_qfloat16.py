@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,7 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   '_limit_signaling_NaN', 'isNormal', '__pos__', '__neg__', '__add__',
   '__sub__', '__mul__', '__truediv__', '__radd__', '__rsub__', '__rmul__',
   '__rtruediv__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +64,6 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     name for.
   - Qt's 'qfloat16 &qfloat16::operator--()': an operator Python has no name
     for.
-  - Qt's 'qfloat16::qfloat16(Wrap nibble)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'long double operator+(qfloat16 lhs, long double rhs)': takes a type
     Python has no way to hand over yet.
   - Qt's 'long double operator+(long double lhs, qfloat16 rhs)': takes a type
@@ -564,6 +564,185 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   - A function giving a qfloat16 back gives a copy the ritual made for
     Python, in a new cute qfloat16.
   """
+
+  #  The classes Qt writes inside qfloat16, each a class in here as in C++.
+
+  class Wrap(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's qfloat16::Wrap: a plain Python object standing in
+    front of one C++ qfloat16::Wrap.
+
+    C++ hands a qfloat16::Wrap around as a copy, so every C++ qfloat16::Wrap
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's qfloat16::Wrap yet. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's qfloat16::Wrap that Python
+    can read are attributes, 1 in all: 'b16'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'qfloat16::Wrap::~Wrap()': the destructor: Python removes its C++
+      qfloat16::Wrap by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ qfloat16::Wrap is created at the first use, not by
+      'qfloat16::Wrap(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a qfloat16::Wrap back gives a copy the ritual made
+      for Python, in a new cute qfloat16::Wrap.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'qfloat16::Wrap'
+
+    #  Qt's '~qfloat16::Wrap()'. Naming it makes this a value class: Python
+    #  owns every C++ qfloat16::Wrap behind a cute one, and removes it by
+    #  this ritual.
+    __delete_ritual__ = 'ritual_ZN8qfloat164WrapD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's qfloat16::Wrap, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    b16 = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @b16.GET
+    def _getB16(self) -> int:
+      """
+      Reads Qt's data member 'quint16 qfloat16::Wrap::b16'.
+      """
+      #  reads the data member quint16 qfloat16::Wrap::b16
+      return self.uglySide.call('ritual_get_8qfloat164Wrap3b16')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @b16.SET
+    def _setB16(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint16 qfloat16::Wrap::b16'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('b16', value, int)
+      #  writes the data member quint16 qfloat16::Wrap::b16
+      self.uglySide.call('ritual_set_8qfloat164Wrap3b16', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Wrap:
+      """
+      Gives a new qfloat16::Wrap made by Qt's copy constructor: a C++
+      qfloat16::Wrap of its own, which Python owns, holding what this one
+      holds.
+      """
+      return qfloat16.Wrap(self)
+
+    def __deepcopy__(self, memo: dict) -> Wrap:
+      """As '__copy__': C++ copies a qfloat16::Wrap whole."""
+      return qfloat16.Wrap(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __init__(self, value: int) -> None:
+      """
+      Notes what was given, for Qt's 'qfloat16::Wrap::Wrap(int value)', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfloat16-wrap.html#Wrap
+
+      Parameters
+      ----------
+
+      value : int
+        Passed on as it is.
+      """
+      #  qfloat16::Wrap::Wrap(int value)
+      self._noteCreation(qfloat16.Wrap, lambda: Rituals.call(
+          'ritual_ZN8qfloat164WrapC1Ei', value,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: qfloat16.Wrap) -> None:
+      """
+      Notes what was given, for Qt's 'qfloat16::Wrap::Wrap(const
+      qfloat16::Wrap &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfloat16-wrap.html#Wrap
+
+      Parameters
+      ----------
+
+      other : qfloat16.Wrap
+        Passed on as a value: Qt reads the C++ qfloat16::Wrap, which stays
+        Python's own.
+      """
+      #  qfloat16::Wrap::Wrap(const qfloat16::Wrap &other)
+      self._noteCreation(qfloat16.Wrap, lambda: Rituals.call(
+          'ritual_ZN8qfloat164WrapC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1839,6 +2018,26 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     #  qfloat16::qfloat16(float f)
     self._noteCreation(qfloat16, lambda: Rituals.call(
         'ritual_ZN8qfloat16C1Ef', f,
+    ))
+
+  @overload(Wrap)
+  def __init__(self, nibble: Wrap) -> None:
+    """
+    Notes what was given, for Qt's 'qfloat16::qfloat16(Wrap nibble)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#qfloat16
+
+    Parameters
+    ----------
+
+    nibble : Wrap
+      Passed on as a value: Qt reads the C++ qfloat16::Wrap, which stays
+      Python's own.
+    """
+    #  qfloat16::qfloat16(Wrap nibble)
+    self._noteCreation(qfloat16, lambda: Rituals.call(
+        'ritual_ZN8qfloat16C1ENS_4WrapE', self._valueOf(nibble),
     ))
 
   @overload(THIS)

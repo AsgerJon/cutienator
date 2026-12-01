@@ -694,6 +694,15 @@ class QQuick3DXrView(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrView'
+  #  The signals Qt declares in QQuick3DXrView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'initializeFailed', 'sessionEnded', 'xrOriginChanged',
+      'environmentChanged', 'passthroughEnabledChanged',
+      'quitOnSessionEndChanged', 'fixedFoveationChanged', 'frameReady',
+      'referenceSpaceChanged', 'depthSubmissionEnabledChanged',
+      'multiViewRenderingEnabledChanged',
+  )
 
   #  A C++ QQuick3DXrView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

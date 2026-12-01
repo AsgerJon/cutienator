@@ -12,12 +12,14 @@ QSaveFilePrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from . import QFileDevice, QFileDevicePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,11 +41,10 @@ class QSaveFilePrivate(QFileDevicePrivate):
 
   Every function of Qt's QSaveFilePrivate that has a ritual and that Python
   can call so far, 3 names in all: 'q_func', 'permissions', 'setPermissions'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QSaveFilePrivate that Python
-  can read are attributes, 5 in all: 'fileName', 'finalFileName',
-  'writeError', 'useTemporaryFile', 'directWriteFallback'; see the section
-  'NAMESPACE'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSaveFilePrivate that Python can read are attributes, 6 in all:
+  'fileName', 'finalFileName', 'finalPermissions', 'writeError',
+  'useTemporaryFile', 'directWriteFallback'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,11 +53,14 @@ class QSaveFilePrivate(QFileDevicePrivate):
     what 'QSaveFile *QSaveFilePrivate::q_func()' takes.
   - Qt's 'QSaveFilePrivate::~QSaveFilePrivate()': the destructor: Python
     never removes a C++ QSaveFilePrivate.
+  - Qt's 'writes the data member std::optional<QFileDevice::Permissions>
+    QSaveFilePrivate::finalPermissions': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 leans on 'QFileDevicePrivate.
+  1 of the 7 functions Qt declares: 1 leans on 'QTemporaryFileEngine.
 
   What to expect
   --------------
@@ -69,9 +73,9 @@ class QSaveFilePrivate(QFileDevicePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSaveFilePrivate.
-  - Each name of Qt's QSaveFilePrivate that has no cute function yet,
-    '__init__', 'open', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Each name of Qt's QSaveFilePrivate that has no cute function yet, 'open',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +107,7 @@ class QSaveFilePrivate(QFileDevicePrivate):
   #  changed has no function writing it, and writing it is refused.
   fileName = Field()
   finalFileName = Field()
+  finalPermissions = Field()
   writeError = Field()
   useTemporaryFile = Field()
   directWriteFallback = Field()
@@ -128,6 +133,22 @@ class QSaveFilePrivate(QFileDevicePrivate):
     """
     #  reads the data member QString QSaveFilePrivate::finalFileName
     return self.uglySide.call('ritual_get_16QSaveFilePrivate13finalFileName')
+
+  @finalPermissions.GET
+  def _getFinalPermissions(self) -> Optional[QFileDevice.Permissions]:
+    """
+    Reads Qt's data member 'std::optional<QFileDevice::Permissions>
+    QSaveFilePrivate::finalPermissions'.
+    """
+    #  reads the data member std::optional<QFileDevice::Permissions>
+    #      QSaveFilePrivate::finalPermissions
+    address = self.uglySide.call(
+        'ritual_get_16QSaveFilePrivate16finalPermissions',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QFileDevice.Permissions(found)
 
   @writeError.GET
   def _getWriteError(self) -> QFileDevice.FileError:
@@ -284,20 +305,19 @@ class QSaveFilePrivate(QFileDevicePrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSaveFilePrivate::QSaveFilePrivate()': leans on
-    'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's 'QSaveFilePrivate::QSaveFilePrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsavefileprivate.html#QSaveFilePrivate
     """
-    raise NotImplementedError(
-        "'QSaveFilePrivate.__init__' has no cute function yet. Qt's "
-        "'QSaveFilePrivate::QSaveFilePrivate()': leans on "
-        "'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QSaveFilePrivate::QSaveFilePrivate()
+    self._noteCreation(QSaveFilePrivate, lambda: Rituals.call(
+        'ritual_ZN16QSaveFilePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,13 +361,14 @@ class QSaveFilePrivate(QFileDevicePrivate):
   def open(*__, **_) -> Never:
     """
     Qt's 'bool QSaveFilePrivate::open(QIODevice::OpenMode mode)': leans on
-    'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    'QTemporaryFileEngine::open(QFlags<QIODeviceBase::OpenModeFlag>,
+    std::optional<QFlags<QFileDevice::Permission> >)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSaveFilePrivate.open' has no cute function yet. Qt's 'bool "
         "QSaveFilePrivate::open(QIODevice::OpenMode mode)': leans on "
-        "'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'QTemporaryFileEngine::open(QFlags<QIODeviceBase::OpenModeFlag>, "
+        "std::optional<QFlags<QFileDevice::Permission> >)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

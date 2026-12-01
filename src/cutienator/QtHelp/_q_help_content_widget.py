@@ -136,6 +136,9 @@ class QHelpContentWidget(QTreeView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpContentWidget'
+  #  The signals Qt declares in QHelpContentWidget, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('linkActivated',)
 
   #  Fallback Variables
 

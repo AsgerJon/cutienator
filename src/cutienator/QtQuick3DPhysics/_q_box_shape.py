@@ -50,11 +50,11 @@ class QBoxShape(QAbstractCollisionShape):
   -----------
 
   Every function of Qt's QBoxShape that has a ritual and that Python can call
-  so far, 7 names in all: 'metaObject', 'tr', 'extents', 'isStaticShape',
-  'setExtents', 'extentsChanged', 'updatePhysXGeometry'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QBoxShape that
-  Python can read are attributes, 1 in all: 'm_extents'; see the section
-  'NAMESPACE'.
+  so far, 8 names in all: 'metaObject', 'tr', 'extents', 'getPhysXGeometry',
+  'isStaticShape', 'setExtents', 'extentsChanged', 'updatePhysXGeometry'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBoxShape that Python can read are attributes, 2 in all: 'm_physXGeometry',
+  'm_extents'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,11 +65,9 @@ class QBoxShape(QAbstractCollisionShape):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QBoxShape::~QBoxShape()': the destructor: Python never removes a
     C++ QBoxShape.
-  - Qt's 'physx::PxGeometry *QBoxShape::getPhysXGeometry()': gives
-    'physx::PxGeometry', which has no cute class yet.
-  - Qt's 'reads the data member physx::PxBoxGeometry *
-    QBoxShape::m_physXGeometry': gives 'physx::PxBoxGeometry', which has no
-    cute class yet.
+  - Qt's 'writes the data member physx::PxBoxGeometry *
+    QBoxShape::m_physXGeometry': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -144,6 +142,9 @@ class QBoxShape(QAbstractCollisionShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBoxShape'
+  #  The signals Qt declares in QBoxShape, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('extentsChanged',)
 
   #  A C++ QBoxShape Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -160,6 +161,7 @@ class QBoxShape(QAbstractCollisionShape):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  m_physXGeometry = Field()
   m_extents = Field()
 
   #  Virtual Variables
@@ -167,6 +169,16 @@ class QBoxShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_physXGeometry.GET
+  def _getM_physXGeometry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxBoxGeometry *
+    QBoxShape::m_physXGeometry'.
+    """
+    #  reads the data member physx::PxBoxGeometry *
+    #      QBoxShape::m_physXGeometry
+    return self.uglySide.call('ritual_get_9QBoxShape15m_physXGeometry')
 
   @m_extents.GET
   def _getM_extents(self) -> QVector3D:
@@ -308,6 +320,25 @@ class QBoxShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getPhysXGeometry(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxGeometry *QBoxShape::getPhysXGeometry()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qboxshape.html#getPhysXGeometry
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxGeometry *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxGeometry *QBoxShape::getPhysXGeometry()
+    ritual = 'ritual_ZN9QBoxShape16getPhysXGeometryEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QBoxShape16getPhysXGeometryEv'
+    return self.uglySide.call(ritual)
 
   @overload(QVector3D)
   def extentsChanged(self, extents: QVector3D) -> None:

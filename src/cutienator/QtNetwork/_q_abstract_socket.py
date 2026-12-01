@@ -7,6 +7,7 @@ QAbstractSocket binding of the Qt C++
 #  QtNetwork/qabstractsocket.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -49,7 +50,7 @@ class QAbstractSocket(QIODevice):
   -----------
 
   Every function of Qt's QAbstractSocket that has a ritual and that Python
-  can call so far, 53 names in all: 'metaObject', 'tr', 'resume',
+  can call so far, 55 names in all: 'metaObject', 'tr', 'resume',
   'pauseMode', 'setPauseMode', 'bind', 'connectToHost', 'disconnectFromHost',
   'isValid', 'bytesAvailable', 'bytesToWrite', 'localPort', 'localAddress',
   'peerPort', 'peerAddress', 'peerName', 'readBufferSize',
@@ -58,10 +59,11 @@ class QAbstractSocket(QIODevice):
   'isSequential', 'flush', 'waitForConnected', 'waitForReadyRead',
   'waitForBytesWritten', 'waitForDisconnected', 'setProxy', 'proxy',
   'protocolTag', 'setProtocolTag', 'hostFound', 'connected', 'disconnected',
-  'stateChanged', 'errorOccurred', 'proxyAuthenticationRequired', 'skipData',
-  'writeData', 'setSocketState', 'setSocketError', 'setLocalPort',
-  'setLocalAddress', 'setPeerPort', 'setPeerAddress', 'setPeerName',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'stateChanged', 'errorOccurred', 'proxyAuthenticationRequired', 'readData',
+  'readLineData', 'skipData', 'writeData', 'setSocketState',
+  'setSocketError', 'setLocalPort', 'setLocalAddress', 'setPeerPort',
+  'setPeerAddress', 'setPeerName', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,12 +74,6 @@ class QAbstractSocket(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSocket::~QAbstractSocket()': the destructor: Python never
     removes a C++ QAbstractSocket.
-  - Qt's 'qint64 QAbstractSocket::readData(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'qint64 QAbstractSocket::readLineData(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'const QAbstractSocketPrivate *QAbstractSocket::d_func() const':
     takes in Python what 'QAbstractSocketPrivate *QAbstractSocket::d_func()'
     takes.
@@ -271,6 +267,12 @@ class QAbstractSocket(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSocket'
+  #  The signals Qt declares in QAbstractSocket, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'hostFound', 'connected', 'disconnected', 'stateChanged',
+      'errorOccurred', 'proxyAuthenticationRequired',
+  )
 
   #  A C++ QAbstractSocket Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1462,6 +1464,61 @@ class QAbstractSocket(QIODevice):
         'rkProxyP14QAuthenticator',
         self._valueOf(proxy), self._addressOf(authenticator),
     )
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QAbstractSocket::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractsocket.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QAbstractSocket::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN15QAbstractSocket8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QAbstractSocket8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
+  @overload(object, int)
+  def readLineData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QAbstractSocket::readLineData(char *data, qint64
+    maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractsocket.html#readLineData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QAbstractSocket::readLineData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN15QAbstractSocket12readLineDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QAbstractSocket12readLineDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   @overload(int)
   def skipData(self, maxSize: int) -> int:

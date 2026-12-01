@@ -133,6 +133,9 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QInputChord'
+  #  The signals Qt declares in Qt3DInput::QInputChord, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('timeoutChanged',)
 
   #  A C++ Qt3DInput::QInputChord Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

@@ -149,6 +149,13 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QOrbitCameraController'
+  #  The signals Qt declares in Qt3DExtras::QOrbitCameraController, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'zoomInLimitChanged', 'upVectorChanged', 'inverseXTranslateChanged',
+      'inverseYTranslateChanged', 'inversePanChanged', 'inverseTiltChanged',
+      'zoomTranslateViewCenterChanged',
+  )
 
   #  What C++ makes a Qt3DExtras::QOrbitCameraController of, unasked, where a
   #  Qt3DExtras::QOrbitCameraController is taken: the one argument of each

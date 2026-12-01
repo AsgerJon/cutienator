@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,11 +53,10 @@ class QQuick3DXrActionMapper(QObject):
   What has no ritual
   ------------------
 
-  11 of the 14 functions Qt declares: 6 leans on 'vtable for
+  11 of the 14 functions Qt declares: 8 leans on 'vtable for
   QQuick3DXrActionMapper', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken; 2 not a gap; 2 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 1 leans on 'QQuick3DXrActionMapper.
+  outside Qt and has no code for that could be taken; 2 not a gap; 1 leans on
+  'QQuick3DXrActionMapper.
 
   What to expect
   --------------
@@ -74,6 +78,166 @@ class QQuick3DXrActionMapper(QObject):
     'removeHapticEffect', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuick3DXrActionMapper, each a class in
+  #  here as in C++.
+
+  class HapticData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DXrActionMapper::HapticData: a plain Python
+    object standing in front of one C++ QQuick3DXrActionMapper::HapticData.
+
+    C++ hands a QQuick3DXrActionMapper::HapticData around as a copy, so every
+    C++ QQuick3DXrActionMapper::HapticData behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DXrActionMapper::HapticData yet. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DXrActionMapper::HapticData::~HapticData()': the
+      destructor: Python removes its C++ QQuick3DXrActionMapper::HapticData
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DXrActionMapper::HapticData is created at the first use,
+      not by 'QQuick3DXrActionMapper::HapticData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DXrActionMapper::HapticData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuick3DXrActionMapper::HapticData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DXrActionMapper::HapticData'
+
+    #  Qt's '~QQuick3DXrActionMapper::HapticData()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuick3DXrActionMapper::HapticData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN22QQuick3DXrActionMapper10HapticDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> HapticData:
+      """
+      Gives a new QQuick3DXrActionMapper::HapticData made by Qt's copy
+      constructor: a C++ QQuick3DXrActionMapper::HapticData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DXrActionMapper.HapticData(self)
+
+    def __deepcopy__(self, memo: dict) -> HapticData:
+      """As '__copy__': C++ copies a QQuick3DXrActionMapper::HapticData whole."""
+      return QQuick3DXrActionMapper.HapticData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DXrActionMapper::HapticData::HapticData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dxractionmapper-hapticdata.html
+      """
+      #  QQuick3DXrActionMapper::HapticData::HapticData()
+      self._noteCreation(
+          QQuick3DXrActionMapper.HapticData, lambda: Rituals.call(
+              'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DXrActionMapper.HapticData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DXrActionMapper::HapticData::HapticData(const
+      QQuick3DXrActionMapper::HapticData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dxractionmapper-hapticdata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DXrActionMapper.HapticData
+        Passed on as a value: Qt reads the C++
+        QQuick3DXrActionMapper::HapticData, which stays Python's own.
+      """
+      #  QQuick3DXrActionMapper::HapticData::HapticData(const
+      #      QQuick3DXrActionMapper::HapticData &other)
+      self._noteCreation(
+          QQuick3DXrActionMapper.HapticData, lambda: Rituals.call(
+              'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,17 +388,17 @@ class QQuick3DXrActionMapper(QObject):
   def registerAction(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrActionMapper::registerAction(QQuick3DXrInputAction
-    *action)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'actionStringKey'.
+    *action)': leans on 'vtable for QQuick3DXrActionMapper', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrActionMapper.registerAction' has no cute function yet. "
         "Qt's 'void "
         "QQuick3DXrActionMapper::registerAction(QQuick3DXrInputAction "
-        "*action)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'actionStringKey'.")
+        "*action)': leans on 'vtable for QQuick3DXrActionMapper', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def registerHapticEffect(*__, **_) -> Never:
@@ -256,17 +420,17 @@ class QQuick3DXrActionMapper(QObject):
   def removeAction(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrActionMapper::removeAction(QQuick3DXrInputAction
-    *action)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'actionIntKey'.
+    *action)': leans on 'vtable for QQuick3DXrActionMapper', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrActionMapper.removeAction' has no cute function yet. "
         "Qt's 'void "
         "QQuick3DXrActionMapper::removeAction(QQuick3DXrInputAction "
-        "*action)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'actionIntKey'.")
+        "*action)': leans on 'vtable for QQuick3DXrActionMapper', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def removeHapticEffect(*__, **_) -> Never:

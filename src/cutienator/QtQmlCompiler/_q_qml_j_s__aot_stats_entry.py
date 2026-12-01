@@ -39,18 +39,18 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AotStatsEntry that has a ritual and that
   Python can call so far, 1 name in all: '__lt__'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlJS::AotStatsEntry that Python can read are attributes, 5 in all:
-  'functionName', 'message', 'line', 'column', 'codegenResult'; see the
-  section 'NAMESPACE'.
+  QQmlJS::AotStatsEntry that Python can read are attributes, 6 in all:
+  'codegenDuration', 'functionName', 'message', 'line', 'column',
+  'codegenResult'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlJS::AotStatsEntry::~AotStatsEntry()': the destructor: Python
     removes its C++ QQmlJS::AotStatsEntry by it, and has no other use for it.
-  - Qt's 'reads the data member std::chrono::microseconds
-    QQmlJS::AotStatsEntry::codegenDuration': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member std::chrono::microseconds
+    QQmlJS::AotStatsEntry::codegenDuration': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -93,6 +93,7 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  codegenDuration = Field()
   functionName = Field()
   message = Field()
   line = Field()
@@ -104,6 +105,18 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @codegenDuration.GET
+  def _getCodegenDuration(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::microseconds
+    QQmlJS::AotStatsEntry::codegenDuration'.
+    """
+    #  reads the data member std::chrono::microseconds
+    #      QQmlJS::AotStatsEntry::codegenDuration
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS13AotStatsEntry15codegenDuration',
+    )
 
   @functionName.GET
   def _getFunctionName(self) -> str:

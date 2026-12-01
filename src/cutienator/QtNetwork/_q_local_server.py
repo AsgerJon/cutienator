@@ -66,7 +66,9 @@ class QLocalServer(QObject):
   - Qt's 'QLocalServer::~QLocalServer()': the destructor: Python never
     removes a C++ QLocalServer.
   - Qt's 'QBindable<SocketOptions> QLocalServer::bindableSocketOptions()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QLocalServer::SocketOptions>', which has no cute class: the
+    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -184,6 +186,9 @@ class QLocalServer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLocalServer'
+  #  The signals Qt declares in QLocalServer, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('newConnection',)
 
   #  A C++ QLocalServer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -672,13 +677,17 @@ class QLocalServer(QObject):
   def bindableSocketOptions(*__, **_) -> Never:
     """
     Qt's 'QBindable<SocketOptions> QLocalServer::bindableSocketOptions()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QLocalServer::SocketOptions>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QLocalServer.bindableSocketOptions' has no cute function yet. "
         "Qt's 'QBindable<SocketOptions> "
-        "QLocalServer::bindableSocketOptions()': gives a type Python has no "
-        "way to take yet.")
+        "QLocalServer::bindableSocketOptions()': gives a binding of Qt's "
+        "properties, 'QBindable<QLocalServer::SocketOptions>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
 
 #  Qt's 'QList<QLocalServer *>': the list of QLocalServer, which

@@ -51,13 +51,13 @@ class QGroupBox(QWidget):
   -----------
 
   Every function of Qt's QGroupBox that has a ritual and that Python can call
-  so far, 25 names in all: 'metaObject', 'tr', 'title', 'setTitle',
+  so far, 26 names in all: 'metaObject', 'tr', 'title', 'setTitle',
   'alignment', 'setAlignment', 'minimumSizeHint', 'isFlat', 'setFlat',
   'isCheckable', 'setCheckable', 'isChecked', 'setChecked', 'clicked',
   'toggled', 'event', 'childEvent', 'resizeEvent', 'paintEvent',
   'focusInEvent', 'changeEvent', 'mousePressEvent', 'mouseMoveEvent',
-  'mouseReleaseEvent', 'initStyleOption'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'mouseReleaseEvent', 'initStyleOption', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,8 @@ class QGroupBox(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGroupBox::~QGroupBox()': the destructor: Python never removes a
     C++ QGroupBox.
-  - Qt's 'QGroupBoxPrivate *QGroupBox::d_func()': gives 'QGroupBoxPrivate',
-    which has no cute class yet.
-  - Qt's 'const QGroupBoxPrivate *QGroupBox::d_func() const': gives
-    'QGroupBoxPrivate', which has no cute class yet.
+  - Qt's 'const QGroupBoxPrivate *QGroupBox::d_func() const': takes in Python
+    what 'QGroupBoxPrivate *QGroupBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -146,6 +144,9 @@ class QGroupBox(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGroupBox'
+  #  The signals Qt declares in QGroupBox, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('clicked', 'toggled')
 
   #  A C++ QGroupBox Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -684,3 +685,19 @@ class QGroupBox(QWidget):
           'ritual_own_ZNK9QGroupBox15initStyleOptionEP20QStyleOptionGroupBo'
           'x')
     self.uglySide.call(ritual, self._addressOf(option))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGroupBoxPrivate *QGroupBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgroupbox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGroupBoxPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QGroupBoxPrivate *QGroupBox::d_func()
+    return self.uglySide.call('ritual_ZN9QGroupBox6d_funcEv')

@@ -64,9 +64,6 @@ class QSvgPolyline(QSvgNode):
 
   - Qt's 'QSvgPolyline::~QSvgPolyline()': the destructor: Python never
     removes a C++ QSvgPolyline.
-  - Qt's 'QRectF QSvgPolyline::internalBounds(QPainter *p, QSvgExtraStates
-    &states, BoundsMode mode) const': names the enum 'QSvgNode::BoundsMode',
-    whose class cannot be named here.
 
   What to expect
   --------------
@@ -261,6 +258,50 @@ class QSvgPolyline(QSvgNode):
         'ritual_ZNK12QSvgPolyline14internalBoundsEP8QPainterR15QSvgExtraSta'
         'tes',
         self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates, QSvgNode.BoundsMode)
+  @overload(NoneType, QSvgExtraStates, QSvgNode.BoundsMode)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      mode: QSvgNode.BoundsMode,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgPolyline::internalBounds(QPainter *p,
+    QSvgExtraStates &states, BoundsMode mode) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpolyline.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    mode : QSvgNode.BoundsMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgPolyline::internalBounds(QPainter *p, QSvgExtraStates
+    #      &states, BoundsMode mode) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSvgPolyline14internalBoundsEP8QPainterR15QSvgExtraSta'
+        'tesN8QSvgNode10BoundsModeE',
+        self._addressOf(p), self._addressOf(states), mode.value,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)

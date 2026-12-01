@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QQuickText, QSGGlyphNode
 
@@ -52,28 +55,21 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
   -----------
 
   Every function of Qt's QSGDefaultGlyphNode that has a ritual and that
-  Python can call so far, 10 names in all: 'setGlyphs', 'setColor',
+  Python can call so far, 11 names in all: 'setGlyphs', 'setColor',
   'setStyle', 'setStyleColor', 'baseLine', 'update', 'preprocess',
-  'setPreferredAntialiasingMode', 'recycle', 'cleanup'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QSGDefaultGlyphNode that Python can read are
-  attributes, 11 in all: 'm_context', 'm_nodesToDelete', 'm_dirtyGeometry',
-  'm_recycled', 'm_preferredAntialiasingMode', 'm_glyphs', 'm_position',
-  'm_color', 'm_style', 'm_styleColor', 'm_baseLine'; see the section
-  'NAMESPACE'.
+  'setPreferredAntialiasingMode', 'recycle', 'cleanup', 'setGlyphNodeType'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QSGDefaultGlyphNode that
+  Python can read are attributes, 12 in all: 'm_context', 'm_glyphNodeType',
+  'm_nodesToDelete', 'm_dirtyGeometry', 'm_recycled',
+  'm_preferredAntialiasingMode', 'm_glyphs', 'm_position', 'm_color',
+  'm_style', 'm_styleColor', 'm_baseLine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGDefaultGlyphNode::~QSGDefaultGlyphNode()': the destructor:
     Python never removes a C++ QSGDefaultGlyphNode.
-  - Qt's 'void QSGDefaultGlyphNode::setGlyphNodeType(DefaultGlyphNodeType
-    type)': names the enum 'QSGDefaultGlyphNode::DefaultGlyphNodeType', whose
-    class cannot be named here.
-  - Qt's 'reads the data member DefaultGlyphNodeType
-    QSGDefaultGlyphNode::m_glyphNodeType': gives the enum
-    'QSGDefaultGlyphNode::DefaultGlyphNodeType', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -92,9 +88,259 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     is as in C++.
   - Python never removes the C++ QSGDefaultGlyphNode.
   - Each name of Qt's QSGDefaultGlyphNode that has no cute function yet,
-    '__init__', 'setGlyphNodeType', 'updateGeometry', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'updateGeometry', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSGDefaultGlyphNode, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class DefaultGlyphNodeType(CuteNum):
+    """
+    The enum 'QSGDefaultGlyphNode::DefaultGlyphNodeType' of Qt, with the 2
+    names Qt gives in it.
+    """
+
+    RootGlyphNode = Kee[int](0)
+    SubGlyphNode = Kee[int](1)
+
+  #  The classes Qt writes inside QSGDefaultGlyphNode, each a class in here
+  #  as in C++.
+
+  class GlyphInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGDefaultGlyphNode::GlyphInfo: a plain Python
+    object standing in front of one C++ QSGDefaultGlyphNode::GlyphInfo.
+
+    C++ hands a QSGDefaultGlyphNode::GlyphInfo around as a copy, so every C++
+    QSGDefaultGlyphNode::GlyphInfo behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGDefaultGlyphNode::GlyphInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGDefaultGlyphNode::GlyphInfo that Python can read are attributes, 2 in
+    all: 'indexes', 'positions'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGDefaultGlyphNode::GlyphInfo::~GlyphInfo()': the destructor:
+      Python removes its C++ QSGDefaultGlyphNode::GlyphInfo by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGDefaultGlyphNode::GlyphInfo is created at the first use, not
+      by 'QSGDefaultGlyphNode::GlyphInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGDefaultGlyphNode::GlyphInfo back gives a copy
+      the ritual made for Python, in a new cute
+      QSGDefaultGlyphNode::GlyphInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGDefaultGlyphNode::GlyphInfo'
+
+    #  Qt's '~QSGDefaultGlyphNode::GlyphInfo()'. Naming it makes this a value
+    #  class: Python owns every C++ QSGDefaultGlyphNode::GlyphInfo behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN19QSGDefaultGlyphNode9GlyphInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGDefaultGlyphNode::GlyphInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    indexes = Field()
+    positions = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.GET
+    def _getIndexes(self) -> QList['quint32']:
+      """
+      Reads Qt's data member 'QList<quint32>
+      QSGDefaultGlyphNode::GlyphInfo::indexes' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSGDefaultGlyphNode::GlyphInfo. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<quint32>
+      #      QSGDefaultGlyphNode::GlyphInfo::indexes
+      address = self.uglySide.call(
+          'ritual_get_19QSGDefaultGlyphNode9GlyphInfo7indexes',
+      )
+      return QList['quint32']._cuteInside(address, self)
+
+    @positions.GET
+    def _getPositions(self) -> QList[QPointF]:
+      """
+      Reads Qt's data member 'QList<QPointF>
+      QSGDefaultGlyphNode::GlyphInfo::positions' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSGDefaultGlyphNode::GlyphInfo. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QPointF>
+      #      QSGDefaultGlyphNode::GlyphInfo::positions
+      address = self.uglySide.call(
+          'ritual_get_19QSGDefaultGlyphNode9GlyphInfo9positions',
+      )
+      from ..QtCore import QPointF
+      return QList[QPointF]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.SET
+    def _setIndexes(self, value: QList['quint32']) -> None:
+      """
+      Writes Qt's data member 'QList<quint32>
+      QSGDefaultGlyphNode::GlyphInfo::indexes'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['quint32'](value)
+      if not isinstance(value, QList['quint32']):
+        raise TypeException('indexes', value, QList['quint32'])
+      #  writes the data member QList<quint32>
+      #      QSGDefaultGlyphNode::GlyphInfo::indexes
+      self.uglySide.call(
+          'ritual_set_19QSGDefaultGlyphNode9GlyphInfo7indexes',
+          self._valueOf(value),
+      )
+
+    @positions.SET
+    def _setPositions(self, value: QList[QPointF]) -> None:
+      """
+      Writes Qt's data member 'QList<QPointF>
+      QSGDefaultGlyphNode::GlyphInfo::positions'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if isinstance(value, (list, tuple)):
+        value = QList[QPointF](value)
+      if not isinstance(value, QList[QPointF]):
+        raise TypeException('positions', value, QList[QPointF])
+      #  writes the data member QList<QPointF>
+      #      QSGDefaultGlyphNode::GlyphInfo::positions
+      self.uglySide.call(
+          'ritual_set_19QSGDefaultGlyphNode9GlyphInfo9positions',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphInfo:
+      """
+      Gives a new QSGDefaultGlyphNode::GlyphInfo made by Qt's copy
+      constructor: a C++ QSGDefaultGlyphNode::GlyphInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGDefaultGlyphNode.GlyphInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphInfo:
+      """As '__copy__': C++ copies a QSGDefaultGlyphNode::GlyphInfo whole."""
+      return QSGDefaultGlyphNode.GlyphInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDefaultGlyphNode::GlyphInfo::GlyphInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdefaultglyphnode-glyphinfo.html#GlyphInfo
+      """
+      #  QSGDefaultGlyphNode::GlyphInfo::GlyphInfo()
+      self._noteCreation(QSGDefaultGlyphNode.GlyphInfo, lambda: Rituals.call(
+          'ritual_ZN19QSGDefaultGlyphNode9GlyphInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGDefaultGlyphNode.GlyphInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDefaultGlyphNode::GlyphInfo::GlyphInfo(const
+      QSGDefaultGlyphNode::GlyphInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdefaultglyphnode-glyphinfo.html#GlyphInfo
+
+      Parameters
+      ----------
+
+      other : QSGDefaultGlyphNode.GlyphInfo
+        Passed on as a value: Qt reads the C++
+        QSGDefaultGlyphNode::GlyphInfo, which stays Python's own.
+      """
+      #  QSGDefaultGlyphNode::GlyphInfo::GlyphInfo(const
+      #      QSGDefaultGlyphNode::GlyphInfo &other)
+      self._noteCreation(QSGDefaultGlyphNode.GlyphInfo, lambda: Rituals.call(
+          'ritual_ZN19QSGDefaultGlyphNode9GlyphInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +370,7 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_context = Field()
+  m_glyphNodeType = Field()
   m_nodesToDelete = Field()
   m_dirtyGeometry = Field()
   m_recycled = Field()
@@ -154,6 +401,18 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     )
     from . import QSGRenderContext
     return QSGRenderContext._cuteAt(address)
+
+  @m_glyphNodeType.GET
+  def _getM_glyphNodeType(self) -> DefaultGlyphNodeType:
+    """
+    Reads Qt's data member 'QSGDefaultGlyphNode::DefaultGlyphNodeType
+    QSGDefaultGlyphNode::m_glyphNodeType'.
+    """
+    #  reads the data member DefaultGlyphNodeType
+    #      QSGDefaultGlyphNode::m_glyphNodeType
+    return QSGDefaultGlyphNode.DefaultGlyphNodeType(self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode15m_glyphNodeType',
+    ))
 
   @m_nodesToDelete.GET
   def _getM_nodesToDelete(self) -> QList[QSGNode]:
@@ -321,6 +580,22 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     #      QSGDefaultGlyphNode::m_context
     self.uglySide.call(
         'ritual_set_19QSGDefaultGlyphNode9m_context', self._addressOf(value),
+    )
+
+  @m_glyphNodeType.SET
+  def _setM_glyphNodeType(self, value: DefaultGlyphNodeType) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultGlyphNode::DefaultGlyphNodeType
+    QSGDefaultGlyphNode::m_glyphNodeType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGDefaultGlyphNode.DefaultGlyphNodeType):
+      raise TypeException(
+          'm_glyphNodeType', value, QSGDefaultGlyphNode.DefaultGlyphNodeType)
+    #  writes the data member DefaultGlyphNodeType
+    #      QSGDefaultGlyphNode::m_glyphNodeType
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode15m_glyphNodeType', value.value,
     )
 
   @m_nodesToDelete.SET
@@ -598,6 +873,28 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
           'EN12QSGGlyphNode16AntialiasingModeE')
     self.uglySide.call(ritual, mode.value)
 
+  @overload(DefaultGlyphNodeType)
+  def setGlyphNodeType(self, type: DefaultGlyphNodeType) -> None:
+    """
+    Calls Qt's 'void
+    QSGDefaultGlyphNode::setGlyphNodeType(DefaultGlyphNodeType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdefaultglyphnode.html#setGlyphNodeType
+
+    Parameters
+    ----------
+
+    type : DefaultGlyphNodeType
+      Passed on as its number.
+    """
+    #  void QSGDefaultGlyphNode::setGlyphNodeType(DefaultGlyphNodeType type)
+    self.uglySide.call(
+        'ritual_ZN19QSGDefaultGlyphNode16setGlyphNodeTypeENS_20DefaultGlyph'
+        'NodeTypeE',
+        type.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,20 +983,6 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     """
     #  void QSGDefaultGlyphNode::cleanup()
     self.uglySide.call('ritual_ZN19QSGDefaultGlyphNode7cleanupEv')
-
-  @staticmethod
-  def setGlyphNodeType(*__, **_) -> Never:
-    """
-    Qt's 'void QSGDefaultGlyphNode::setGlyphNodeType(DefaultGlyphNodeType
-    type)': names the enum 'QSGDefaultGlyphNode::DefaultGlyphNodeType', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSGDefaultGlyphNode.setGlyphNodeType' has no cute function yet. "
-        "Qt's 'void "
-        "QSGDefaultGlyphNode::setGlyphNodeType(DefaultGlyphNodeType type)': "
-        "names the enum 'QSGDefaultGlyphNode::DefaultGlyphNodeType', whose "
-        "class cannot be named here.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:

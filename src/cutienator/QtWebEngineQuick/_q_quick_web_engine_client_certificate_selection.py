@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -53,9 +54,9 @@ class QQuickWebEngineClientCertificateSelection(QObject):
   -----------
 
   Every function of Qt's QQuickWebEngineClientCertificateSelection that has a
-  ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'host', 'select', 'selectNone'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's
+  ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'host', 'select', 'selectNone', 'certificates_count', 'certificates_at'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQuickWebEngineClientCertificateSelection that Python can read are
   attributes, 1 in all: 'm_certificates'; see the section 'NAMESPACE'.
 
@@ -73,16 +74,6 @@ class QQuickWebEngineClientCertificateSelection(QObject):
   - Qt's 'QQmlListProperty<QQuickWebEngineClientCertificateOption>
     QQuickWebEngineClientCertificateSelection::certificates()': gives a type
     Python has no way to take yet.
-  - Qt's 'qsizetype
-    QQuickWebEngineClientCertificateSelection::certificates_count(
-    QQmlListProperty<QQuickWebEngineClientCertificateOption> *p)': names
-    'QQmlListProperty<QQuickWebEngineClientCertificateOption>', which has no
-    cute class yet.
-  - Qt's 'QQuickWebEngineClientCertificateOption
-    *QQuickWebEngineClientCertificateSelection::certificates_at(
-    QQmlListProperty<QQuickWebEngineClientCertificateOption> *p, qsizetype
-    idx)': names 'QQmlListProperty<QQuickWebEngineClientCertificateOption>',
-    which has no cute class yet.
   - Qt's 'QQuickWebEngineClientCertificateSelection::
     QQuickWebEngineClientCertificateSelection(
     QSharedPointer<QtWebEngineCore::ClientCertSelectController> a0)': takes a
@@ -109,10 +100,22 @@ class QQuickWebEngineClientCertificateSelection(QObject):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   - Each name of Qt's QQuickWebEngineClientCertificateSelection that has no
-    cute function yet, 'certificates', 'certificates_at',
-    'certificates_count', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    cute function yet, 'certificates', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickWebEngineClientCertificateSelection,
+  #  each a class in here as in C++, and the names Qt has for the
+  #  combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickWebEngineClientCertificateSelection::QmlIsUncreatable' of
+    Qt, with the 1 names Qt gives in it. C++ keeps these names inside the
+    enum, so the class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +165,84 @@ class QQuickWebEngineClientCertificateSelection(QObject):
         'ritual_ZN41QQuickWebEngineClientCertificateSelection2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def certificates_count(p: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickWebEngineClientCertificateSelection::certificates_count(
+    QQmlListProperty<QQuickWebEngineClientCertificateOption> *p)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineclientcertificateselection.html
+
+    Parameters
+    ----------
+
+    p : Optional[int]
+      The address of a
+      'QQmlListProperty<QQuickWebEngineClientCertificateOption>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype
+    #      QQuickWebEngineClientCertificateSelection::certificates_count(
+    #      QQmlListProperty<QQuickWebEngineClientCertificateOption> *p)
+    return Rituals.call(
+        'ritual_ZN41QQuickWebEngineClientCertificateSelection18certificates'
+        '_countEP16QQmlListPropertyI38QQuickWebEngineClientCertificateOptio'
+        'nE',
+        p,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def certificates_at(
+      p: Optional[int],
+      idx: int,
+  ) -> Optional[QQuickWebEngineClientCertificateOption]:
+    """
+    Calls Qt's 'QQuickWebEngineClientCertificateOption
+    *QQuickWebEngineClientCertificateSelection::certificates_at(
+    QQmlListProperty<QQuickWebEngineClientCertificateOption> *p, qsizetype
+    idx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineclientcertificateselection.html
+
+    Parameters
+    ----------
+
+    p : Optional[int]
+      The address of a
+      'QQmlListProperty<QQuickWebEngineClientCertificateOption>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    idx : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickWebEngineClientCertificateOption]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickWebEngineClientCertificateOption
+    #      *QQuickWebEngineClientCertificateSelection::certificates_at(
+    #      QQmlListProperty<QQuickWebEngineClientCertificateOption> *p,
+    #      qsizetype idx)
+    address = Rituals.call(
+        'ritual_ZN41QQuickWebEngineClientCertificateSelection15certificates'
+        '_atEP16QQmlListPropertyI38QQuickWebEngineClientCertificateOptionEx',
+        p, idx,
+    )
+    from . import QQuickWebEngineClientCertificateOption
+    return QQuickWebEngineClientCertificateOption._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,38 +488,3 @@ class QQuickWebEngineClientCertificateSelection(QObject):
         "'QQmlListProperty<QQuickWebEngineClientCertificateOption> "
         "QQuickWebEngineClientCertificateSelection::certificates()': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def certificates_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickWebEngineClientCertificateOption
-    *QQuickWebEngineClientCertificateSelection::certificates_at(
-    QQmlListProperty<QQuickWebEngineClientCertificateOption> *p, qsizetype
-    idx)': names 'QQmlListProperty<QQuickWebEngineClientCertificateOption>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWebEngineClientCertificateSelection.certificates_at' has no "
-        "cute function yet. Qt's 'QQuickWebEngineClientCertificateOption "
-        "*QQuickWebEngineClientCertificateSelection::certificates_at(QQmlLis"
-        "tProperty<QQuickWebEngineClientCertificateOption> *p, qsizetype "
-        "idx)': names "
-        "'QQmlListProperty<QQuickWebEngineClientCertificateOption>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def certificates_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickWebEngineClientCertificateSelection::certificates_count(
-    QQmlListProperty<QQuickWebEngineClientCertificateOption> *p)': names
-    'QQmlListProperty<QQuickWebEngineClientCertificateOption>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWebEngineClientCertificateSelection.certificates_count' has "
-        "no cute function yet. Qt's 'qsizetype "
-        "QQuickWebEngineClientCertificateSelection::certificates_count(QQmlL"
-        "istProperty<QQuickWebEngineClientCertificateOption> *p)': names "
-        "'QQmlListProperty<QQuickWebEngineClientCertificateOption>', which "
-        "has no cute class yet.")

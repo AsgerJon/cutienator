@@ -12,6 +12,7 @@ QQmlJS::MemoryPool binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class MemoryPool(CuteMixin, metaclass=MetaCute):
@@ -35,24 +36,21 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJS::MemoryPool that has a ritual and that Python
-  can call so far, 2 names in all: 'reset', 'newString'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJS::MemoryPool that Python can read are attributes, 3 in all:
-  '_allocatedBlocks', '_blockCount', 'strings'; see the section 'NAMESPACE'.
+  can call so far, 4 names in all: 'allocate', 'reset', 'newString',
+  'allocate_helper'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::MemoryPool that Python can read are
+  attributes, 5 in all: '_allocatedBlocks', '_blockCount', '_ptr', '_end',
+  'strings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlJS::MemoryPool::~MemoryPool()': the destructor: Python never
     removes a C++ QQmlJS::MemoryPool.
-  - Qt's 'void *QQmlJS::MemoryPool::allocate(size_t size)': gives 'void',
-    which has no cute class yet.
-  - Qt's 'void *QQmlJS::MemoryPool::allocate_helper(size_t size)': gives
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member char * QQmlJS::MemoryPool::_ptr': gives
-    'char', which has no cute class yet.
-  - Qt's 'reads the data member char * QQmlJS::MemoryPool::_end': gives
-    'char', which has no cute class yet.
+  - Qt's 'writes the data member char * QQmlJS::MemoryPool::_ptr': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member char * QQmlJS::MemoryPool::_end': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -71,8 +69,8 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJS::MemoryPool.
   - Each name of Qt's QQmlJS::MemoryPool that has no cute function yet,
-    'New', 'allocate', 'allocate_helper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'New', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +97,8 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   _allocatedBlocks = Field()
   _blockCount = Field()
+  _ptr = Field()
+  _end = Field()
   strings = Field()
 
   #  Virtual Variables
@@ -124,6 +124,22 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QQmlJS::MemoryPool::_blockCount
     return self.uglySide.call('ritual_get_6QQmlJS10MemoryPool11_blockCount')
+
+  @_ptr.GET
+  def _getPtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QQmlJS::MemoryPool::_ptr'.
+    """
+    #  reads the data member char * QQmlJS::MemoryPool::_ptr
+    return self.uglySide.call('ritual_get_6QQmlJS10MemoryPool4_ptr')
+
+  @_end.GET
+  def _getEnd(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QQmlJS::MemoryPool::_end'.
+    """
+    #  reads the data member char * QQmlJS::MemoryPool::_end
+    return self.uglySide.call('ritual_get_6QQmlJS10MemoryPool4_end')
 
   @strings.GET
   def _getStrings(self) -> QStringList:
@@ -225,6 +241,31 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  def allocate(self, size: int) -> Optional[int]:
+    """
+    Calls Qt's 'void *QQmlJS::MemoryPool::allocate(size_t size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-memorypool.html#allocate
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QQmlJS::MemoryPool::allocate(size_t size)
+    return self.uglySide.call(
+        'ritual_ZN6QQmlJS10MemoryPool8allocateEm', size,
+    )
+
   def reset(self) -> None:
     """
     Calls Qt's 'void QQmlJS::MemoryPool::reset()'.
@@ -258,6 +299,32 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS10MemoryPool9newStringE7QString', string,
     )
 
+  @overload(int)
+  def allocate_helper(self, size: int) -> Optional[int]:
+    """
+    Calls Qt's 'void *QQmlJS::MemoryPool::allocate_helper(size_t size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-memorypool.html#allocate_helper
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QQmlJS::MemoryPool::allocate_helper(size_t size)
+    return self.uglySide.call(
+        'ritual_ZN6QQmlJS10MemoryPool15allocate_helperEm', size,
+    )
+
   @staticmethod
   def New(*__, **_) -> Never:
     """
@@ -268,25 +335,3 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
         "'QQmlJS.MemoryPool.New' has no cute function yet. Qt's "
         "'QQmlJS::MemoryPool::New': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def allocate(*__, **_) -> Never:
-    """
-    Qt's 'void *QQmlJS::MemoryPool::allocate(size_t size)': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.MemoryPool.allocate' has no cute function yet. Qt's 'void "
-        "*QQmlJS::MemoryPool::allocate(size_t size)': gives 'void', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def allocate_helper(*__, **_) -> Never:
-    """
-    Qt's 'void *QQmlJS::MemoryPool::allocate_helper(size_t size)': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.MemoryPool.allocate_helper' has no cute function yet. Qt's "
-        "'void *QQmlJS::MemoryPool::allocate_helper(size_t size)': gives "
-        "'void', which has no cute class yet.")

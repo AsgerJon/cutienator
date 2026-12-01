@@ -54,34 +54,38 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSpanData that has a ritual and that Python can call
   so far, 1 name in all: 'init'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QSpanData that Python can read are
-  attributes, 16 in all: 'rasterBuffer', 'm11', 'm12', 'm13', 'm21', 'm22',
-  'm23', 'm33', 'dx', 'dy', 'clip', 'txop', 'fast_matrix', 'bilinear',
-  'tempImage', 'solidColor'; see the section 'NAMESPACE'.
+  attributes, 22 in all: 'rasterBuffer', 'blend', 'unclipped_blend',
+  'bitmapBlit', 'alphamapBlit', 'alphaRGBBlit', 'fillRect', 'm11', 'm12',
+  'm13', 'm21', 'm22', 'm23', 'm33', 'dx', 'dy', 'clip', 'txop',
+  'fast_matrix', 'bilinear', 'tempImage', 'solidColor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSpanData::~QSpanData()': the destructor: Python removes its C++
     QSpanData by it, and has no other use for it.
-  - Qt's 'reads the data member ProcessSpans QSpanData::blend': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member ProcessSpans QSpanData::unclipped_blend':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member BitmapBlitFunc QSpanData::bitmapBlit': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member AlphamapBlitFunc QSpanData::alphamapBlit':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member AlphaRGBBlitFunc QSpanData::alphaRGBBlit':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member RectFillFunc QSpanData::fillRect': gives a
-    type Python has no way to take yet.
+  - Qt's 'writes the data member ProcessSpans QSpanData::blend': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ProcessSpans QSpanData::unclipped_blend': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member BitmapBlitFunc QSpanData::bitmapBlit': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AlphamapBlitFunc QSpanData::alphamapBlit': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AlphaRGBBlitFunc QSpanData::alphaRGBBlit': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member RectFillFunc QSpanData::fillRect': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QSpanData.
+  4 of the 8 functions Qt declares: 3 leans on 'qBlendTexture(int,
+  QT_FT_Span_ const*, void*)', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken; 1 Qt's library has no
+  name for it, and its code in Qt's source does not compile apart from its
+  file.
 
   What to expect
   --------------
@@ -139,6 +143,12 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   rasterBuffer = Field()
+  blend = Field()
+  unclipped_blend = Field()
+  bitmapBlit = Field()
+  alphamapBlit = Field()
+  alphaRGBBlit = Field()
+  fillRect = Field()
   m11 = Field()
   m12 = Field()
   m13 = Field()
@@ -170,6 +180,54 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_9QSpanData12rasterBuffer')
     from . import QRasterBuffer
     return QRasterBuffer._cuteAt(address)
+
+  @blend.GET
+  def _getBlend(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ProcessSpans QSpanData::blend'.
+    """
+    #  reads the data member ProcessSpans QSpanData::blend
+    return self.uglySide.call('ritual_get_9QSpanData5blend')
+
+  @unclipped_blend.GET
+  def _getUnclipped_blend(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ProcessSpans QSpanData::unclipped_blend'.
+    """
+    #  reads the data member ProcessSpans QSpanData::unclipped_blend
+    return self.uglySide.call('ritual_get_9QSpanData15unclipped_blend')
+
+  @bitmapBlit.GET
+  def _getBitmapBlit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'BitmapBlitFunc QSpanData::bitmapBlit'.
+    """
+    #  reads the data member BitmapBlitFunc QSpanData::bitmapBlit
+    return self.uglySide.call('ritual_get_9QSpanData10bitmapBlit')
+
+  @alphamapBlit.GET
+  def _getAlphamapBlit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'AlphamapBlitFunc QSpanData::alphamapBlit'.
+    """
+    #  reads the data member AlphamapBlitFunc QSpanData::alphamapBlit
+    return self.uglySide.call('ritual_get_9QSpanData12alphamapBlit')
+
+  @alphaRGBBlit.GET
+  def _getAlphaRGBBlit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'AlphaRGBBlitFunc QSpanData::alphaRGBBlit'.
+    """
+    #  reads the data member AlphaRGBBlitFunc QSpanData::alphaRGBBlit
+    return self.uglySide.call('ritual_get_9QSpanData12alphaRGBBlit')
+
+  @fillRect.GET
+  def _getFillRect(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'RectFillFunc QSpanData::fillRect'.
+    """
+    #  reads the data member RectFillFunc QSpanData::fillRect
+    return self.uglySide.call('ritual_get_9QSpanData8fillRect')
 
   @m11.GET
   def _getM11(self) -> float:
@@ -600,32 +658,31 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def adjustSpanMethods(*__, **_) -> Never:
     """
-    Qt's 'void QSpanData::adjustSpanMethods()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'qt_span_fill_clipRect'; did you mean
-    'qt_span_fill_clipped'?.
+    Qt's 'void QSpanData::adjustSpanMethods()': leans on 'qBlendTexture(int,
+    QT_FT_Span_ const*, void*)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSpanData.adjustSpanMethods' has no cute function yet. Qt's 'void "
-        "QSpanData::adjustSpanMethods()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'qt_span_fill_clipRect'; did you mean "
-        "'qt_span_fill_clipped'?.")
+        "QSpanData::adjustSpanMethods()': leans on 'qBlendTexture(int, "
+        "QT_FT_Span_ const*, void*)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def initTexture(*__, **_) -> Never:
     """
     Qt's 'void QSpanData::initTexture(const QImage *image, int alpha,
     QTextureData::Type a2, const QRect &sourceRect)': leans on
-    'QSpanData::adjustSpanMethods()', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'qBlendTexture(int, QT_FT_Span_ const*, void*)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSpanData.initTexture' has no cute function yet. Qt's 'void "
         "QSpanData::initTexture(const QImage *image, int alpha, "
         "QTextureData::Type a2, const QRect &sourceRect)': leans on "
-        "'QSpanData::adjustSpanMethods()', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'qBlendTexture(int, QT_FT_Span_ const*, void*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def setup(*__, **_) -> Never:
@@ -647,13 +704,13 @@ class QSpanData(CuteMixin, metaclass=MetaCute):
   def setupMatrix(*__, **_) -> Never:
     """
     Qt's 'void QSpanData::setupMatrix(const QTransform &matrix, int
-    bilinear)': leans on 'QSpanData::adjustSpanMethods()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    bilinear)': leans on 'qBlendTexture(int, QT_FT_Span_ const*, void*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QSpanData.setupMatrix' has no cute function yet. Qt's 'void "
         "QSpanData::setupMatrix(const QTransform &matrix, int bilinear)': "
-        "leans on 'QSpanData::adjustSpanMethods()', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "leans on 'qBlendTexture(int, QT_FT_Span_ const*, void*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")

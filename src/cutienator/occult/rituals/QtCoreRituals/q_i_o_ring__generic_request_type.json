@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/6.12.0/QtCore/private/qioring_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN7QIORing18GenericRequestType12cleanupExtraEN9QtPrivate9OperationEPv": [
+      "nothing", "unsigned char", "address"
+    ],
+    "ritual_ZN7QIORing18GenericRequestType5resetEv": ["nothing", "address"],
+    "ritual_ZN7QIORing18GenericRequestTypeD1Ev": ["nothing", "address"],
+    "ritual_ZeqRKN7QIORing18GenericRequestTypeES2_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZneRKN7QIORing18GenericRequestTypeES2_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK7QIORing18GenericRequestType9operationEv": [
+      "unsigned char", "address"
+    ],
+    "ritual_ZNK7QIORing18GenericRequestType9wasQueuedEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN7QIORing18GenericRequestType9setQueuedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_7QIORing18GenericRequestType9extraData": [
+      "address", "address"
+    ],
+    "ritual_set_7QIORing18GenericRequestType9extraData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_7QIORing18GenericRequestType6queued": ["bool", "address"],
+    "ritual_set_7QIORing18GenericRequestType6queued": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

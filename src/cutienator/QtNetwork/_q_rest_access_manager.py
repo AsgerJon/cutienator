@@ -13,10 +13,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QMap, QObject, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QJsonDocument, QMetaObject
   from ..QtCore import QVariant
@@ -51,10 +51,12 @@ class QRestAccessManager(QObject):
   -----------
 
   Every function of Qt's QRestAccessManager that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr',
-  'networkAccessManager', 'deleteResource', 'head', 'get', 'post', 'put',
-  'patch', 'sendCustomRequest', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 19 names in all: 'metaObject', 'tr',
+  'networkAccessManager', 'deleteResource', 'deleteResourceNoDataImpl',
+  'head', 'headNoDataImpl', 'get', 'getNoDataImpl', 'getWithDataImpl',
+  'post', 'postWithDataImpl', 'put', 'putWithDataImpl', 'patch',
+  'patchWithDataImpl', 'sendCustomRequest', 'customWithDataImpl', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,98 +67,6 @@ class QRestAccessManager(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRestAccessManager::~QRestAccessManager()': the destructor: Python
     never removes a C++ QRestAccessManager.
-  - Qt's 'QNetworkReply *QRestAccessManager::deleteResourceNoDataImpl(const
-    QNetworkRequest &request, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::headNoDataImpl(const
-    QNetworkRequest &request, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::getNoDataImpl(const
-    QNetworkRequest &request, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
-    QNetworkRequest &request, const QJsonDocument &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
-    QNetworkRequest &request, QIODevice *data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-    QNetworkRequest &request, const QJsonDocument &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-    QNetworkRequest &request, const QVariantMap &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-    QNetworkRequest &request, QHttpMultiPart *data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-    QNetworkRequest &request, QIODevice *data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-    QNetworkRequest &request, const QJsonDocument &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-    QNetworkRequest &request, const QVariantMap &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-    QNetworkRequest &request, QHttpMultiPart *data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-    QNetworkRequest &request, QIODevice *data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-    QNetworkRequest &request, const QJsonDocument &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-    QNetworkRequest &request, const QVariantMap &data, const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-    QNetworkRequest &request, QIODevice *data, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &method, const QByteArray
-    &data, const QObject *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &method, QIODevice *data,
-    const QObject *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
-    QNetworkRequest &request, const QByteArray &method, QHttpMultiPart *data,
-    const QObject *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
   - Qt's 'const QRestAccessManagerPrivate *QRestAccessManager::d_func()
     const': takes in Python what 'QRestAccessManagerPrivate
     *QRestAccessManager::d_func()' takes.
@@ -181,11 +91,6 @@ class QRestAccessManager(QObject):
   - Qt tells when it has removed the C++ QRestAccessManager. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QRestAccessManager that has no cute function yet,
-    'customWithDataImpl', 'deleteResourceNoDataImpl', 'getNoDataImpl',
-    'getWithDataImpl', 'headNoDataImpl', 'patchWithDataImpl',
-    'postWithDataImpl', 'putWithDataImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,6 +316,58 @@ class QRestAccessManager(QObject):
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QNetworkRequest, QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QNetworkRequest, QObject, NoneType)
+  @overload(QNetworkRequest, NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QNetworkRequest, NoneType, NoneType)
+  def deleteResourceNoDataImpl(
+      self,
+      request: QNetworkRequest,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply
+    *QRestAccessManager::deleteResourceNoDataImpl(const QNetworkRequest
+    &request, const QObject *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#deleteResourceNoDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::deleteResourceNoDataImpl(const
+    #      QNetworkRequest &request, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager24deleteResourceNoDataImplERK15QNetwo'
+        'rkRequestPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(context, 'QObject'),
+        self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
   @overload(QNetworkRequest)
   def head(self, request: QNetworkRequest) -> Optional[QNetworkReply]:
     """
@@ -438,6 +395,58 @@ class QRestAccessManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18QRestAccessManager4headERK15QNetworkRequest',
         self._valueOf(request),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(QNetworkRequest, QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QNetworkRequest, QObject, NoneType)
+  @overload(QNetworkRequest, NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QNetworkRequest, NoneType, NoneType)
+  def headNoDataImpl(
+      self,
+      request: QNetworkRequest,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::headNoDataImpl(const
+    QNetworkRequest &request, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#headNoDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::headNoDataImpl(const
+    #      QNetworkRequest &request, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager14headNoDataImplERK15QNetworkRequestP'
+        'K7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(context, 'QObject'),
+        self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
     )
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -588,6 +597,255 @@ class QRestAccessManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18QRestAccessManager3getERK15QNetworkRequestP9QIODevice',
         self._valueOf(request), self._addressOf(data),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(QNetworkRequest, QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QNetworkRequest, QObject, NoneType)
+  @overload(QNetworkRequest, NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QNetworkRequest, NoneType, NoneType)
+  def getNoDataImpl(
+      self,
+      request: QNetworkRequest,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::getNoDataImpl(const
+    QNetworkRequest &request, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#getNoDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::getNoDataImpl(const QNetworkRequest
+    #      &request, const QObject *context, QtPrivate::QSlotObjectBase
+    #      *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager13getNoDataImplERK15QNetworkRequestPK'
+        '7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(context, 'QObject'),
+        self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QByteArray, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, NoneType, NoneType)
+  def getWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QByteArray,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#getWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::getWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15getWithDataImplERK15QNetworkRequest'
+        'RK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QJsonDocument, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QJsonDocument, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, NoneType, NoneType)
+  def getWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QJsonDocument,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
+    QNetworkRequest &request, const QJsonDocument &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#getWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::getWithDataImpl(const
+    #      QNetworkRequest &request, const QJsonDocument &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15getWithDataImplERK15QNetworkRequest'
+        'RK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QIODevice, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QIODevice, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, NoneType, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, QObject, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, NoneType, NoneType)
+  def getWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: Optional[QIODevice],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
+    QNetworkRequest &request, QIODevice *data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#getWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::getWithDataImpl(const
+    #      QNetworkRequest &request, QIODevice *data, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15getWithDataImplERK15QNetworkRequest'
+        'P9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
     )
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -793,6 +1051,332 @@ class QRestAccessManager(QObject):
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(
+      QNetworkRequest, QJsonDocument, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QJsonDocument, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, NoneType, NoneType)
+  def postWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QJsonDocument,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    QNetworkRequest &request, const QJsonDocument &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#postWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    #      QNetworkRequest &request, const QJsonDocument &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkReques'
+        'tRK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QMap[str, QVariant], QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QMap[str, QVariant], QObject, NoneType)
+  @overload(
+      QNetworkRequest, QMap[str, QVariant], NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QMap[str, QVariant], NoneType, NoneType)
+  def postWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QMap[str, QVariant],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    QNetworkRequest &request, const QVariantMap &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#postWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    #      QNetworkRequest &request, const QVariantMap &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkReques'
+        'tRK4QMapI7QString8QVariantEPK7QObjectPN9QtPrivate15QSlotObjectBase'
+        'E',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QByteArray, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, NoneType, NoneType)
+  def postWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QByteArray,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#postWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkReques'
+        'tRK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QHttpMultiPart, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QHttpMultiPart, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QHttpMultiPart, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QHttpMultiPart, NoneType, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, QObject, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, NoneType, NoneType)
+  def postWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: Optional[QHttpMultiPart],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    QNetworkRequest &request, QHttpMultiPart *data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#postWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : Optional[QHttpMultiPart]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    #      QNetworkRequest &request, QHttpMultiPart *data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkReques'
+        'tP14QHttpMultiPartPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QIODevice, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QIODevice, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, NoneType, NoneType)
+  def postWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: Optional[QIODevice],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    QNetworkRequest &request, QIODevice *data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#postWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::postWithDataImpl(const
+    #      QNetworkRequest &request, QIODevice *data, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkReques'
+        'tP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
   @overload(QNetworkRequest, QJsonDocument)
   def put(
       self,
@@ -994,6 +1578,331 @@ class QRestAccessManager(QObject):
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(
+      QNetworkRequest, QJsonDocument, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QJsonDocument, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, NoneType, NoneType)
+  def putWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QJsonDocument,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    QNetworkRequest &request, const QJsonDocument &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#putWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    #      QNetworkRequest &request, const QJsonDocument &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequest'
+        'RK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QMap[str, QVariant], QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QMap[str, QVariant], QObject, NoneType)
+  @overload(
+      QNetworkRequest, QMap[str, QVariant], NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QMap[str, QVariant], NoneType, NoneType)
+  def putWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QMap[str, QVariant],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    QNetworkRequest &request, const QVariantMap &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#putWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    #      QNetworkRequest &request, const QVariantMap &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequest'
+        'RK4QMapI7QString8QVariantEPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QByteArray, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, NoneType, NoneType)
+  def putWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QByteArray,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#putWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequest'
+        'RK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QHttpMultiPart, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QHttpMultiPart, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QHttpMultiPart, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QHttpMultiPart, NoneType, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, QObject, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, NoneType, NoneType)
+  def putWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: Optional[QHttpMultiPart],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    QNetworkRequest &request, QHttpMultiPart *data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#putWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : Optional[QHttpMultiPart]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    #      QNetworkRequest &request, QHttpMultiPart *data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequest'
+        'P14QHttpMultiPartPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QIODevice, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QIODevice, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, NoneType, NoneType)
+  def putWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: Optional[QIODevice],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    QNetworkRequest &request, QIODevice *data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#putWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::putWithDataImpl(const
+    #      QNetworkRequest &request, QIODevice *data, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequest'
+        'P9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
   @overload(QNetworkRequest, QJsonDocument)
   def patch(
       self,
@@ -1155,6 +2064,268 @@ class QRestAccessManager(QObject):
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(
+      QNetworkRequest, QJsonDocument, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QJsonDocument, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QJsonDocument, NoneType, NoneType)
+  def patchWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QJsonDocument,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    QNetworkRequest &request, const QJsonDocument &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#patchWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    #      QNetworkRequest &request, const QJsonDocument &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkReque'
+        'stRK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QMap[str, QVariant], QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QMap[str, QVariant], QObject, NoneType)
+  @overload(
+      QNetworkRequest, QMap[str, QVariant], NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QMap[str, QVariant], NoneType, NoneType)
+  def patchWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QMap[str, QVariant],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    QNetworkRequest &request, const QVariantMap &data, const QObject
+    *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#patchWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    #      QNetworkRequest &request, const QVariantMap &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkReque'
+        'stRK4QMapI7QString8QVariantEPK7QObjectPN9QtPrivate15QSlotObjectBas'
+        'eE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QByteArray, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, NoneType, NoneType)
+  def patchWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: QByteArray,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#patchWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &data, const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkReque'
+        'stRK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(data), self._addressOf(context,
+        'QObject'), self._addressOf(slot, 'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QIODevice, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QIODevice, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QIODevice, NoneType, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, QObject, NoneType)
+  @overload(
+      QNetworkRequest, NoneType, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, NoneType, NoneType, NoneType)
+  def patchWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      data: Optional[QIODevice],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    QNetworkRequest &request, QIODevice *data, const QObject *context,
+    QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#patchWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    data : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
+    #      QNetworkRequest &request, QIODevice *data, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkReque'
+        'stP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
   @overload(QNetworkRequest, QByteArray, QByteArray)
   def sendCustomRequest(
       self,
@@ -1299,6 +2470,226 @@ class QRestAccessManager(QObject):
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(
+      QNetworkRequest, QByteArray, QByteArray, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QByteArray, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, QByteArray, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QByteArray, NoneType, NoneType)
+  def customWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      method: QByteArray,
+      data: QByteArray,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &method, const QByteArray
+    &data, const QObject *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#customWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    method : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::customWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &method, const
+    #      QByteArray &data, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager18customWithDataImplERK15QNetworkRequ'
+        'estRK10QByteArrayS5_PK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(request), self._valueOf(method), self._valueOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QByteArray, QIODevice, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QIODevice, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, QIODevice, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QIODevice, NoneType, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, NoneType, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, NoneType, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, NoneType, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, NoneType, NoneType, NoneType)
+  def customWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      method: QByteArray,
+      data: Optional[QIODevice],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &method, QIODevice *data,
+    const QObject *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#customWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    method : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    data : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::customWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &method, QIODevice
+    #      *data, const QObject *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager18customWithDataImplERK15QNetworkRequ'
+        'estRK10QByteArrayP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBas'
+        'eE',
+        self._valueOf(request), self._valueOf(method), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @overload(
+      QNetworkRequest, QByteArray, QHttpMultiPart, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QHttpMultiPart, QObject, NoneType)
+  @overload(
+      QNetworkRequest, QByteArray, QHttpMultiPart, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QNetworkRequest, QByteArray, QHttpMultiPart, NoneType, NoneType)
+  def customWithDataImpl(
+      self,
+      request: QNetworkRequest,
+      method: QByteArray,
+      data: Optional[QHttpMultiPart],
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
+    QNetworkRequest &request, const QByteArray &method, QHttpMultiPart *data,
+    const QObject *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrestaccessmanager.html#customWithDataImpl
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as a value: Qt reads the C++ QNetworkRequest, which stays
+      Python's own.
+
+    method : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    data : Optional[QHttpMultiPart]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNetworkReply *QRestAccessManager::customWithDataImpl(const
+    #      QNetworkRequest &request, const QByteArray &method, QHttpMultiPart
+    #      *data, const QObject *context, QtPrivate::QSlotObjectBase *slot)
+    address = self.uglySide.call(
+        'ritual_ZN18QRestAccessManager18customWithDataImplERK15QNetworkRequ'
+        'estRK10QByteArrayP14QHttpMultiPartPK7QObjectPN9QtPrivate15QSlotObj'
+        'ectBaseE',
+        self._valueOf(request), self._valueOf(method), self._addressOf(data),
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
+    )
+    from . import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
   def d_func(self) -> Optional[QRestAccessManagerPrivate]:
     """
     Calls Qt's 'QRestAccessManagerPrivate *QRestAccessManager::d_func()'.
@@ -1316,245 +2707,3 @@ class QRestAccessManager(QObject):
     address = self.uglySide.call('ritual_ZN18QRestAccessManager6d_funcEv')
     from . import QRestAccessManagerPrivate
     return QRestAccessManagerPrivate._cuteAt(address)
-
-  @staticmethod
-  def customWithDataImpl(*__, **_) -> Never:
-    """
-    - Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &method, const QByteArray
-      &data, const QObject *context, QtPrivate::QSlotObjectBase *slot)':
-      names 'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &method, QIODevice *data,
-      const QObject *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &method, QHttpMultiPart
-      *data, const QObject *context, QtPrivate::QSlotObjectBase *slot)':
-      names 'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.customWithDataImpl' has no cute function yet. "
-        "Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &method, const "
-        "QByteArray &data, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::customWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &method, QIODevice "
-        "*data, const QObject *context, QtPrivate::QSlotObjectBase *slot)': "
-        "names 'QtPrivate::QSlotObjectBase', which has no cute class yet. "
-        "Qt's 'QNetworkReply *QRestAccessManager::customWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &method, QHttpMultiPart "
-        "*data, const QObject *context, QtPrivate::QSlotObjectBase *slot)': "
-        "names 'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def deleteResourceNoDataImpl(*__, **_) -> Never:
-    """
-    Qt's 'QNetworkReply *QRestAccessManager::deleteResourceNoDataImpl(const
-    QNetworkRequest &request, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.deleteResourceNoDataImpl' has no cute function "
-        "yet. Qt's 'QNetworkReply "
-        "*QRestAccessManager::deleteResourceNoDataImpl(const "
-        "QNetworkRequest &request, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def getNoDataImpl(*__, **_) -> Never:
-    """
-    Qt's 'QNetworkReply *QRestAccessManager::getNoDataImpl(const
-    QNetworkRequest &request, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.getNoDataImpl' has no cute function yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::getNoDataImpl(const "
-        "QNetworkRequest &request, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def getWithDataImpl(*__, **_) -> Never:
-    """
-    - Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
-      QNetworkRequest &request, const QJsonDocument &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const
-      QNetworkRequest &request, QIODevice *data, const QObject *context,
-      QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.getWithDataImpl' has no cute function yet. "
-        "Qt's 'QNetworkReply *QRestAccessManager::getWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::getWithDataImpl(const "
-        "QNetworkRequest &request, const QJsonDocument &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::getWithDataImpl(const "
-        "QNetworkRequest &request, QIODevice *data, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def headNoDataImpl(*__, **_) -> Never:
-    """
-    Qt's 'QNetworkReply *QRestAccessManager::headNoDataImpl(const
-    QNetworkRequest &request, const QObject *context,
-    QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.headNoDataImpl' has no cute function yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::headNoDataImpl(const "
-        "QNetworkRequest &request, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def patchWithDataImpl(*__, **_) -> Never:
-    """
-    - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-      QNetworkRequest &request, const QJsonDocument &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-      QNetworkRequest &request, const QVariantMap &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-      QNetworkRequest &request, QIODevice *data, const QObject *context,
-      QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.patchWithDataImpl' has no cute function yet. "
-        "Qt's 'QNetworkReply *QRestAccessManager::patchWithDataImpl(const "
-        "QNetworkRequest &request, const QJsonDocument &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::patchWithDataImpl(const "
-        "QNetworkRequest &request, const QVariantMap &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::patchWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::patchWithDataImpl(const "
-        "QNetworkRequest &request, QIODevice *data, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def postWithDataImpl(*__, **_) -> Never:
-    """
-    - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-      QNetworkRequest &request, const QJsonDocument &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-      QNetworkRequest &request, const QVariantMap &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-      QNetworkRequest &request, QHttpMultiPart *data, const QObject *context,
-      QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-      which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const
-      QNetworkRequest &request, QIODevice *data, const QObject *context,
-      QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.postWithDataImpl' has no cute function yet. "
-        "Qt's 'QNetworkReply *QRestAccessManager::postWithDataImpl(const "
-        "QNetworkRequest &request, const QJsonDocument &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::postWithDataImpl(const "
-        "QNetworkRequest &request, const QVariantMap &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::postWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::postWithDataImpl(const "
-        "QNetworkRequest &request, QHttpMultiPart *data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::postWithDataImpl(const "
-        "QNetworkRequest &request, QIODevice *data, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def putWithDataImpl(*__, **_) -> Never:
-    """
-    - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-      QNetworkRequest &request, const QJsonDocument &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-      QNetworkRequest &request, const QVariantMap &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-      QNetworkRequest &request, const QByteArray &data, const QObject
-      *context, QtPrivate::QSlotObjectBase *slot)': names
-      'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-      QNetworkRequest &request, QHttpMultiPart *data, const QObject *context,
-      QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-      which has no cute class yet.
-    - Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const
-      QNetworkRequest &request, QIODevice *data, const QObject *context,
-      QtPrivate::QSlotObjectBase *slot)': names 'QtPrivate::QSlotObjectBase',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRestAccessManager.putWithDataImpl' has no cute function yet. "
-        "Qt's 'QNetworkReply *QRestAccessManager::putWithDataImpl(const "
-        "QNetworkRequest &request, const QJsonDocument &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::putWithDataImpl(const "
-        "QNetworkRequest &request, const QVariantMap &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::putWithDataImpl(const "
-        "QNetworkRequest &request, const QByteArray &data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::putWithDataImpl(const "
-        "QNetworkRequest &request, QHttpMultiPart *data, const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet. Qt's "
-        "'QNetworkReply *QRestAccessManager::putWithDataImpl(const "
-        "QNetworkRequest &request, QIODevice *data, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")

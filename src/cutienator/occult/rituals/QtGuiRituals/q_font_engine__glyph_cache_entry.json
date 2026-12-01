@@ -1,0 +1,20 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qfontengine_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN11QFontEngine15GlyphCacheEntryC1Ev": ["address"],
+    "ritual_ZN11QFontEngine15GlyphCacheEntryC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN11QFontEngine15GlyphCacheEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN11QFontEngine15GlyphCacheEntryaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK11QFontEngine15GlyphCacheEntryeqERKS0_": [
+      "bool", "address", "address"
+    ]
+  }
+}

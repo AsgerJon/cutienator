@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcpainterengine_p.h, Qt
-//  6.12.0. Changes made here are lost.
+//  6.12.0. Edited by hand on 2026-11-30 (the hand fix): the rituals the cute
+//  class calls that this file lacked are added at its end, under the heading
+//  of that day: written by dev_tooling.RitualGenerator, with its probe
+//  compiled as the summon compiles the file, which its probe of every part
+//  at once refused. Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -2568,4 +2572,172 @@ void ritual_set_15QCPainterEngine10m_renderer(
     QCPainterEngine *self,
     QCPainterRhiRenderer *value) {
   self->m_renderer = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 59, as local:qcpainterrhirenderer.cpp:FILL_QUAD_VERTEX_COUNT
+constexpr int FILL_QUAD_VERTEX_COUNT = 4;
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 62, as local:qcpainterrhirenderer.cpp:ShaderStencilFill
+enum QCRHIShaderType {
+    ShaderColor = 0,
+    ShaderLinearGradient = 1,
+    ShaderTexturedLinearGradient = 2,
+    ShaderRadialGradient = 3,
+    ShaderTexturedRadialGradient = 4,
+    ShaderConicalGradient = 5,
+    ShaderTexturedConicalGradient = 6,
+    ShaderBoxGradient = 7,
+    ShaderTexturedBoxGradient = 8,
+    ShaderBoxShadow = 9,
+    ShaderImage = 10,
+    ShaderStencilFill = 11,
+    ShaderGridPattern = 12,
+    ShaderRadialGradientExtended = 13,
+    ShaderTexturedRadialGradientExtended = 14,
+    ShaderColorGlyph = 15,
+};
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 142, as local:qcpainterrhirenderer.cpp:QCRHICommonUniforms
+struct QCRHICommonUniforms {
+    // Total size 112 + 112 = 224 bytes.
+    // Built-in variables size is 112 bytes
+    float scissorMat[12]; // matrices are actually 3 vec4s
+    float scissorExt[2];
+    float scissorScale[2];
+    float alphaMult;
+    float strokeThr;
+    float fontAlphaMin;
+    float fontAlphaMax;
+    float colorEffects[4];
+    int texType;
+    int type;
+    float globalAlpha;
+    // Take this into use when needed
+    int unusedInt;
+    // Custom input size is 112 bytes.
+    float paintMat[12];
+    QCColor innerCol;
+    QCColor outerCol;
+    float extent[2];
+    float radius;
+    float feather;
+    // Take these into use when needed
+    float unused2[4];
+};
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 982, as local:qcpainterrhirenderer.cpp:blendCompositeOperation
+static QCRHIBlend blendCompositeOperation(QCanvasPainter::CompositeOperation op, bool blendEnable)
+{
+    QRhiGraphicsPipeline::BlendFactor sourceFactor;
+    QRhiGraphicsPipeline::BlendFactor destinationFactor;
+
+    switch (op) {
+    case QCanvasPainter::CompositeOperation::SourceAtop:
+        sourceFactor = QRhiGraphicsPipeline::DstAlpha;
+        destinationFactor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        break;
+    case QCanvasPainter::CompositeOperation::DestinationOut:
+        sourceFactor = QRhiGraphicsPipeline::Zero;
+        destinationFactor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        break;
+
+    case QCanvasPainter::CompositeOperation::SourceOver:
+    default:
+        sourceFactor = QRhiGraphicsPipeline::One;
+        destinationFactor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        break;
+    }
+    QCRHIBlend blend { blendEnable,
+                       sourceFactor, destinationFactor,
+                       sourceFactor, destinationFactor };
+    return blend;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1011, as local:qcpainterrhirenderer.cpp:maxVertCount
+static int maxVertCount(const QCPaths &paths, int pathsCount, int *indexCount = nullptr)
+{
+    int count = 0;
+    if (indexCount)
+        *indexCount = 0;
+    for (int i = 0; i < pathsCount; i++) {
+        const QCPath &path = paths.at(i);
+        const int fillCount = path.fillCount;
+        if (fillCount > 2) {
+            count += fillCount;
+            if (indexCount)
+                *indexCount += (fillCount - 2) * 3;
+        }
+        count += path.strokeCount;
+    }
+    return count;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1141, as local:qcpainterrhirenderer.cpp:setVert
+static constexpr void setVert(QCVertex *vtx, float x, float y, float u = 0.5f, float v = 1.0f) noexcept
+{
+    vtx->x = x;
+    vtx->y = y;
+    vtx->u = u;
+    vtx->v = v;
+}
+
+//  -----------------------------------------------------------------------
+
+//  void QCPainterEngine::setDevicePixelRatio(float ratio)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QCPainterEngine19setDevicePixelRatioEf(
+    QCPainterEngine *self,
+    float ratio) {
+  self->setDevicePixelRatio(ratio);
+}
+
+//  void QCPainterEngine::addBevelJoin(const QCPoint &p0, const QCPoint &p1,
+//      float lw, float rw, float lu, float ru)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QCPainterEngine12addBevelJoinERK7QCPointS2_ffff(
+    QCPainterEngine *self,
+    const QCPoint *p0,
+    const QCPoint *p1,
+    float lw,
+    float rw,
+    float lu,
+    float ru) {
+  self->addBevelJoin(*p0, *p1, lw, rw, lu, ru);
+}
+
+//  void QCPainterEngine::addRoundJoin(const QCPoint &p0, const QCPoint &p1,
+//      float lw, float rw, float lu, float ru, int capDivs)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QCPainterEngine12addRoundJoinERK7QCPointS2_ffffi(
+    QCPainterEngine *self,
+    const QCPoint *p0,
+    const QCPoint *p1,
+    float lw,
+    float rw,
+    float lu,
+    float ru,
+    int capDivs) {
+  self->addRoundJoin(*p0, *p1, lw, rw, lu, ru, capDivs);
+}
+
+//  QCPaint QCPainterEngine::getStrokePaint(float *strokeWidth, bool
+//      ignoreTransform)
+extern "C" Q_DECL_EXPORT
+QCPaint *ritual_ZN15QCPainterEngine14getStrokePaintEPfb(
+    QCPainterEngine *self,
+    float *strokeWidth,
+    bool ignoreTransform) {
+  return new QCPaint(self->getStrokePaint(strokeWidth, ignoreTransform));
 }

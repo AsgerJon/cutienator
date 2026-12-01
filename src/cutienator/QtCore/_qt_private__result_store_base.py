@@ -36,24 +36,19 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::ResultStoreBase that has a ritual and
-  that Python can call so far, 15 names in all: 'setFilterMode',
-  'filterMode', 'begin', 'end', 'hasNextResult', 'resultAt', 'contains',
-  'count', 'insertResultItem', 'insertResultItemIfValid',
-  'containsValidResultItem', 'syncPendingResults', 'syncResultCount',
-  'updateInsertIndex', 'addCanceledResult'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QtPrivate::ResultStoreBase
-  that Python can read are attributes, 4 in all: 'insertIndex',
-  'resultCount', 'm_filterMode', 'filteredResults'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 17 names in all: 'setFilterMode',
+  'filterMode', 'addResult', 'addResults', 'begin', 'end', 'hasNextResult',
+  'resultAt', 'contains', 'count', 'insertResultItem',
+  'insertResultItemIfValid', 'containsValidResultItem', 'syncPendingResults',
+  'syncResultCount', 'updateInsertIndex', 'addCanceledResult'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::ResultStoreBase that Python can read are attributes, 4 in all:
+  'insertIndex', 'resultCount', 'm_filterMode', 'filteredResults'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QtPrivate::ResultStoreBase::addResult(int index, const void
-    *result)': names 'void', which has no cute class yet.
-  - Qt's 'int QtPrivate::ResultStoreBase::addResults(int index, const void
-    *results, int vectorSize, int logicalCount)': names 'void', which has no
-    cute class yet.
   - Qt's 'QtPrivate::ResultStoreBase::~ResultStoreBase()': the destructor:
     Python removes its C++ QtPrivate::ResultStoreBase by it, and has no other
     use for it.
@@ -76,9 +71,8 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   - A function giving a QtPrivate::ResultStoreBase back gives a copy the
     ritual made for Python, in a new cute QtPrivate::ResultStoreBase.
   - Each name of Qt's QtPrivate::ResultStoreBase that has no cute function
-    yet, 'addCanceledResults', 'addResult', 'addResults', 'clear',
-    'emplaceResult', 'moveResult', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'addCanceledResults', 'clear', 'emplaceResult', 'moveResult', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,6 +457,76 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, object)
+  def addResult(self, index: int, result: object) -> int:
+    """
+    Calls Qt's 'int QtPrivate::ResultStoreBase::addResult(int index, const
+    void *result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultstorebase.html#addResult
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    result : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  int QtPrivate::ResultStoreBase::addResult(int index, const void
+    #      *result)
+    result = self._memoryOf(result, None, False)
+    return self.uglySide.call(
+        'ritual_ZN9QtPrivate15ResultStoreBase9addResultEiPKv',
+        index, result[0],
+    )
+
+  @overload(int, object, int, int)
+  def addResults(
+      self,
+      index: int,
+      results: object,
+      vectorSize: int,
+      logicalCount: int,
+  ) -> int:
+    """
+    Calls Qt's 'int QtPrivate::ResultStoreBase::addResults(int index, const
+    void *results, int vectorSize, int logicalCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultstorebase.html#addResults
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    results : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    vectorSize : int
+      Passed on as it is.
+
+    logicalCount : int
+      Passed on as it is.
+    """
+    #  int QtPrivate::ResultStoreBase::addResults(int index, const void
+    #      *results, int vectorSize, int logicalCount)
+    results = self._memoryOf(results, None, False)
+    return self.uglySide.call(
+        'ritual_ZN9QtPrivate15ResultStoreBase10addResultsEiPKvii',
+        index, results[0], vectorSize, logicalCount,
+    )
+
   @overload(int, WAIT['QtPrivate.ResultItem'])
   def insertResultItem(
       self,
@@ -605,38 +669,6 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
         "function yet. Qt's "
         "'QtPrivate::ResultStoreBase::addCanceledResults': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def addResult(*__, **_) -> Never:
-    """
-    - Qt's 'int QtPrivate::ResultStoreBase::addResult(int index, const void
-      *result)': names 'void', which has no cute class yet.
-    - Qt's 'QtPrivate::ResultStoreBase::addResult': a template: a pattern and
-      no single function.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.addResult' has no cute function yet. "
-        "Qt's 'int QtPrivate::ResultStoreBase::addResult(int index, const "
-        "void *result)': names 'void', which has no cute class yet. Qt's "
-        "'QtPrivate::ResultStoreBase::addResult': a template: a pattern and "
-        "no single function.")
-
-  @staticmethod
-  def addResults(*__, **_) -> Never:
-    """
-    - Qt's 'int QtPrivate::ResultStoreBase::addResults(int index, const void
-      *results, int vectorSize, int logicalCount)': names 'void', which has
-      no cute class yet.
-    - Qt's 'QtPrivate::ResultStoreBase::addResults': a template: a pattern
-      and no single function.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.addResults' has no cute function yet. "
-        "Qt's 'int QtPrivate::ResultStoreBase::addResults(int index, const "
-        "void *results, int vectorSize, int logicalCount)': names 'void', "
-        "which has no cute class yet. Qt's "
-        "'QtPrivate::ResultStoreBase::addResults': a template: a pattern "
-        "and no single function.")
 
   @staticmethod
   def clear(*__, **_) -> Never:

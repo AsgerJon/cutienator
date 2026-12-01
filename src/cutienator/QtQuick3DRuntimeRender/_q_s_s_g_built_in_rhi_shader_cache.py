@@ -18,10 +18,11 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QSSGRenderLayer
+from . import QSSGRenderLayer, QSSGRhiShaderPipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -132,8 +133,7 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray &name,
     BuiltinShader &storage, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': names 'QSSGBuiltInRhiShaderCache::BuiltinShader',
-    which has no cute class yet.
+    vertexStageFlags)': gives a type Python has no way to take yet.
   - Qt's 'QSSGBuiltInRhiShaderCache::~QSSGBuiltInRhiShaderCache()': the
     destructor: Python removes its C++ QSSGBuiltInRhiShaderCache by it, and
     has no other use for it.
@@ -180,6 +180,210 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     Default = Kee[int](0)
     Uv = Kee[int](1)
     UvTangent = Kee[int](2)
+
+  #  The classes Qt writes inside QSSGBuiltInRhiShaderCache, each a class in
+  #  here as in C++.
+
+  class BuiltinShader(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSSGBuiltInRhiShaderCache::BuiltinShader: a plain
+    Python object standing in front of one C++
+    QSSGBuiltInRhiShaderCache::BuiltinShader.
+
+    C++ hands a QSSGBuiltInRhiShaderCache::BuiltinShader around as a copy, so
+    every C++ QSSGBuiltInRhiShaderCache::BuiltinShader behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSSGBuiltInRhiShaderCache::BuiltinShader yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGBuiltInRhiShaderCache::BuiltinShader that Python can read are
+    attributes, 1 in all: 'viewCount'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSSGBuiltInRhiShaderCache::BuiltinShader::~BuiltinShader()': the
+      destructor: Python removes its C++
+      QSSGBuiltInRhiShaderCache::BuiltinShader by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSSGBuiltInRhiShaderCache::BuiltinShader is created at the
+      first use, not by 'QSSGBuiltInRhiShaderCache::BuiltinShader(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSSGBuiltInRhiShaderCache::BuiltinShader back gives
+      a copy the ritual made for Python, in a new cute
+      QSSGBuiltInRhiShaderCache::BuiltinShader.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSSGBuiltInRhiShaderCache::BuiltinShader'
+
+    #  Qt's '~QSSGBuiltInRhiShaderCache::BuiltinShader()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QSSGBuiltInRhiShaderCache::BuiltinShader behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSSGBuiltInRhiShaderCache::BuiltinShader,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    viewCount = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @viewCount.GET
+    def _getViewCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGBuiltInRhiShaderCache::BuiltinShader::viewCount'.
+      """
+      #  reads the data member int
+      #      QSSGBuiltInRhiShaderCache::BuiltinShader::viewCount
+      return self.uglySide.call(
+          'ritual_get_25QSSGBuiltInRhiShaderCache13BuiltinShader9viewCount',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @viewCount.SET
+    def _setViewCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGBuiltInRhiShaderCache::BuiltinShader::viewCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('viewCount', value, int)
+      #  writes the data member int
+      #      QSSGBuiltInRhiShaderCache::BuiltinShader::viewCount
+      self.uglySide.call(
+          'ritual_set_25QSSGBuiltInRhiShaderCache13BuiltinShader9viewCount',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BuiltinShader:
+      """
+      Gives a new QSSGBuiltInRhiShaderCache::BuiltinShader made by Qt's copy
+      constructor: a C++ QSSGBuiltInRhiShaderCache::BuiltinShader of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGBuiltInRhiShaderCache.BuiltinShader(self)
+
+    def __deepcopy__(self, memo: dict) -> BuiltinShader:
+      """As '__copy__': C++ copies a QSSGBuiltInRhiShaderCache::BuiltinShader whole."""
+      return QSSGBuiltInRhiShaderCache.BuiltinShader(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBuiltInRhiShaderCache::BuiltinShader::BuiltinShader()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuiltinrhishadercache-builtinshader.html
+      """
+      #  QSSGBuiltInRhiShaderCache::BuiltinShader::BuiltinShader()
+      self._noteCreation(
+          QSSGBuiltInRhiShaderCache.BuiltinShader, lambda: Rituals.call(
+              'ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGBuiltInRhiShaderCache.BuiltinShader,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBuiltInRhiShaderCache::BuiltinShader::BuiltinShader(const
+      QSSGBuiltInRhiShaderCache::BuiltinShader &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuiltinrhishadercache-builtinshader.html
+
+      Parameters
+      ----------
+
+      other : QSSGBuiltInRhiShaderCache.BuiltinShader
+        Passed on as a value: Qt reads the C++
+        QSSGBuiltInRhiShaderCache::BuiltinShader, which stays Python's own.
+      """
+      #  QSSGBuiltInRhiShaderCache::BuiltinShader::BuiltinShader(const
+      #      QSSGBuiltInRhiShaderCache::BuiltinShader &other)
+      self._noteCreation(
+          QSSGBuiltInRhiShaderCache.BuiltinShader, lambda: Rituals.call(
+              'ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,17 +547,15 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     Qt's 'QSSGRhiShaderPipelinePtr
     QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray &name,
     BuiltinShader &storage, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': names 'QSSGBuiltInRhiShaderCache::BuiltinShader',
-    which has no cute class yet.
+    vertexStageFlags)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGBuiltInRhiShaderCache.getBuiltinRhiShader' has no cute "
         "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
         "QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray "
         "&name, BuiltinShader &storage, int viewCount, "
-        "QSSGRhiShaderPipeline::StageFlags vertexStageFlags)': names "
-        "'QSSGBuiltInRhiShaderCache::BuiltinShader', which has no cute "
-        "class yet.")
+        "QSSGRhiShaderPipeline::StageFlags vertexStageFlags)': gives a type "
+        "Python has no way to take yet.")
 
   @staticmethod
   def getRhiClearBufferShader(*__, **_) -> Never:

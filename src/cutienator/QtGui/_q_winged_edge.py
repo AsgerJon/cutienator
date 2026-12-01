@@ -28,7 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPointF
-  from . import QPathVertex
+  from . import QPainterPath, QPathVertex
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,7 +46,7 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWingedEdge that has a ritual and that Python can
-  call so far, 14 names in all: 'simplify', 'edgeCount', 'edge',
+  call so far, 15 names in all: 'simplify', 'toPath', 'edgeCount', 'edge',
   'vertexCount', 'addVertex', 'vertex', 'next', 'addEdge', 'isInside',
   'flip', 'removeEdge', 'insert', 'findInsertStatus', 'delta'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's QWingedEdge
@@ -64,9 +64,7 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 23 functions Qt declares: 2 leans on 'QPathSegments; 1 not a gap;
-  1 Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
+  3 of the 23 functions Qt declares: 2 leans on 'QPathSegments; 1 not a gap.
 
   What to expect
   --------------
@@ -80,8 +78,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWingedEdge.
   - Each name of Qt's QWingedEdge that has no cute function yet,
-    'intersectAndAdd', 'toPath', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'intersectAndAdd', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QWingedEdge, each a class in here as in
@@ -465,6 +463,23 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_11QWingedEdge13m_splitPoints')
     return QList[float]._cuteInside(address, self)
 
+  def toPath(self) -> QPainterPath:
+    """
+    Calls Qt's 'QPainterPath QWingedEdge::toPath() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwingededge.html#toPath
+
+    Returns
+    -------
+
+    QPainterPath
+      A new cute QPainterPath around the copy Qt gave back. Python owns it.
+    """
+    #  QPainterPath QWingedEdge::toPath() const
+    address = self.uglySide.call('ritual_ZNK11QWingedEdge6toPathEv')
+    from . import QPainterPath
+    return QPainterPath._cuteOwning(address)
+
   def edgeCount(self) -> int:
     """
     Calls Qt's 'int QWingedEdge::edgeCount() const'.
@@ -822,16 +837,3 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
         "QWingedEdge::intersectAndAdd()': leans on "
         "'QPathSegments::mergePoints()', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def toPath(*__, **_) -> Never:
-    """
-    Qt's 'QPainterPath QWingedEdge::toPath() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'add'.
-    """
-    raise NotImplementedError(
-        "'QWingedEdge.toPath' has no cute function yet. Qt's 'QPainterPath "
-        "QWingedEdge::toPath() const': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'add'.")

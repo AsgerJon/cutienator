@@ -105,6 +105,9 @@ class QQuickCanvasContext(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCanvasContext'
+  #  The signals Qt declares in QQuickCanvasContext, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('textureChanged',)
 
   #  A C++ QQuickCanvasContext Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

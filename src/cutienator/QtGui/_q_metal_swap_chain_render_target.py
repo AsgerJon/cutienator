@@ -15,10 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from . import QRhiSwapChainRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QSize
 
@@ -38,14 +40,16 @@ class QMetalSwapChainRenderTarget(QRhiSwapChainRenderTarget):
   Every function of Qt's QMetalSwapChainRenderTarget that has a ritual and
   that Python can call so far, 4 names in all: 'destroy', 'pixelSize',
   'devicePixelRatio', 'sampleCount'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QMetalSwapChainRenderTarget that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalRenderTargetData *
-    QMetalSwapChainRenderTarget::d': gives 'QMetalRenderTargetData', which
-    has no cute class yet.
+  - Qt's 'writes the data member QMetalRenderTargetData *
+    QMetalSwapChainRenderTarget::d': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -91,12 +95,28 @@ class QMetalSwapChainRenderTarget(QRhiSwapChainRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalSwapChainRenderTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalRenderTargetData *
+    QMetalSwapChainRenderTarget::d'.
+    """
+    #  reads the data member QMetalRenderTargetData *
+    #      QMetalSwapChainRenderTarget::d
+    return self.uglySide.call('ritual_get_27QMetalSwapChainRenderTarget1d')
 
   def pixelSize(self) -> QSize:
     """

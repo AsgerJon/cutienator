@@ -223,12 +223,18 @@ typedef const QPainterPath * (*Cuteqdesigner_internal_ZoomProxyWidgetCall58)(con
 typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall59)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*Cuteqdesigner_internal_ZoomProxyWidgetCall60)(const void *, const QVariant *, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall60)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall61)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*Cuteqdesigner_internal_ZoomProxyWidgetCall62)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class Cuteqdesigner_internal_ZoomProxyWidget : public qdesigner_internal::ZoomProxyWidget {
 public:
   using qdesigner_internal::ZoomProxyWidget::ZoomProxyWidget;
-  void *taken[61] = {};
+  void *taken[63] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -608,8 +614,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[60] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[61] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[62] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -1458,11 +1476,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[60]) {
       int handled = 0;
       Cuteqdesigner_internal_ZoomProxyWidgetCall60 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall60>(taken[60]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[61]) {
+      int handled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall61 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall61>(taken[61]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[62]) {
+      int handled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall62 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall62>(taken[62]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

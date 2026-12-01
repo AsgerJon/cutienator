@@ -41,11 +41,13 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
   No function of Qt's QQmlPrivate::RegisterTypeAndRevisions yet. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QQmlPrivate::RegisterTypeAndRevisions that Python can read are attributes,
-  16 in all: 'structVersion', 'typeId', 'listId', 'objectSize', 'uri',
-  'version', 'metaObject', 'classInfoMetaObject',
+  23 in all: 'structVersion', 'typeId', 'listId', 'objectSize', 'create',
+  'userdata', 'createValueType', 'uri', 'version', 'metaObject',
+  'classInfoMetaObject', 'attachedPropertiesFunction',
   'attachedPropertiesMetaObject', 'parserStatusCast', 'valueSourceCast',
-  'valueInterceptorCast', 'extensionMetaObject', 'finalizerCast',
-  'forceAnonymous', 'listMetaSequence'; see the section 'NAMESPACE'.
+  'valueInterceptorCast', 'extensionObjectCreate', 'extensionMetaObject',
+  'customParserFactory', 'qmlTypeIds', 'finalizerCast', 'forceAnonymous',
+  'listMetaSequence'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,27 +56,24 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     'QQmlPrivate::RegisterTypeAndRevisions::~RegisterTypeAndRevisions()': the
     destructor: Python removes its C++ QQmlPrivate::RegisterTypeAndRevisions
     by it, and has no other use for it.
-  - Qt's 'reads the data member void (*)(void *, void *)
-    QQmlPrivate::RegisterTypeAndRevisions::create': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member void *
-    QQmlPrivate::RegisterTypeAndRevisions::userdata': gives 'void', which has
-    no cute class yet.
-  - Qt's 'reads the data member QVariant (*)(const QJSValue &)
-    QQmlPrivate::RegisterTypeAndRevisions::createValueType': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member QQmlAttachedPropertiesFunc<QObject>
-    QQmlPrivate::RegisterTypeAndRevisions::attachedPropertiesFunction': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member QObject *(*)(QObject *)
-    QQmlPrivate::RegisterTypeAndRevisions::extensionObjectCreate': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member QQmlCustomParser *(*)()
-    QQmlPrivate::RegisterTypeAndRevisions::customParserFactory': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member QList<int> *
-    QQmlPrivate::RegisterTypeAndRevisions::qmlTypeIds': gives 'QList<int>',
-    which has no cute class yet.
+  - Qt's 'writes the data member void (*)(void *, void *)
+    QQmlPrivate::RegisterTypeAndRevisions::create': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member void *
+    QQmlPrivate::RegisterTypeAndRevisions::userdata': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QVariant (*)(const QJSValue &)
+    QQmlPrivate::RegisterTypeAndRevisions::createValueType': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QObject *(*)(QObject *)
+    QQmlPrivate::RegisterTypeAndRevisions::extensionObjectCreate': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QQmlCustomParser *(*)()
+    QQmlPrivate::RegisterTypeAndRevisions::customParserFactory': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QList<int> *
+    QQmlPrivate::RegisterTypeAndRevisions::qmlTypeIds': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -123,15 +122,22 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
   typeId = Field()
   listId = Field()
   objectSize = Field()
+  create = Field()
+  userdata = Field()
+  createValueType = Field()
   uri = Field()
   version = Field()
   metaObject = Field()
   classInfoMetaObject = Field()
+  attachedPropertiesFunction = Field()
   attachedPropertiesMetaObject = Field()
   parserStatusCast = Field()
   valueSourceCast = Field()
   valueInterceptorCast = Field()
+  extensionObjectCreate = Field()
   extensionMetaObject = Field()
+  customParserFactory = Field()
+  qmlTypeIds = Field()
   finalizerCast = Field()
   forceAnonymous = Field()
   listMetaSequence = Field()
@@ -200,6 +206,43 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
         'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions10objectSize',
     )
 
+  @create.GET
+  def _getCreate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(void *, void *)
+    QQmlPrivate::RegisterTypeAndRevisions::create'.
+    """
+    #  reads the data member void (*)(void *, void *)
+    #      QQmlPrivate::RegisterTypeAndRevisions::create
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions6create',
+    )
+
+  @userdata.GET
+  def _getUserdata(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QQmlPrivate::RegisterTypeAndRevisions::userdata'.
+    """
+    #  reads the data member void *
+    #      QQmlPrivate::RegisterTypeAndRevisions::userdata
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions8userdata',
+    )
+
+  @createValueType.GET
+  def _getCreateValueType(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVariant (*)(const QJSValue &)
+    QQmlPrivate::RegisterTypeAndRevisions::createValueType'.
+    """
+    #  reads the data member QVariant (*)(const QJSValue &)
+    #      QQmlPrivate::RegisterTypeAndRevisions::createValueType
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions15createValueTyp'
+        'e',
+    )
+
   @uri.GET
   def _getUri(self) -> Optional[str]:
     """
@@ -259,6 +302,19 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @attachedPropertiesFunction.GET
+  def _getAttachedPropertiesFunction(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlAttachedPropertiesFunc<QObject>
+    QQmlPrivate::RegisterTypeAndRevisions::attachedPropertiesFunction'.
+    """
+    #  reads the data member QQmlAttachedPropertiesFunc<QObject>
+    #      QQmlPrivate::RegisterTypeAndRevisions::attachedPropertiesFunction
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions26attachedProper'
+        'tiesFunction',
+    )
+
   @attachedPropertiesMetaObject.GET
   def _getAttachedPropertiesMetaObject(self) -> Optional[QMetaObject]:
     """
@@ -314,6 +370,19 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
         'orCast',
     )
 
+  @extensionObjectCreate.GET
+  def _getExtensionObjectCreate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QObject *(*)(QObject *)
+    QQmlPrivate::RegisterTypeAndRevisions::extensionObjectCreate'.
+    """
+    #  reads the data member QObject *(*)(QObject *)
+    #      QQmlPrivate::RegisterTypeAndRevisions::extensionObjectCreate
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions21extensionObjec'
+        'tCreate',
+    )
+
   @extensionMetaObject.GET
   def _getExtensionMetaObject(self) -> Optional[QMetaObject]:
     """
@@ -328,6 +397,31 @@ class RegisterTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @customParserFactory.GET
+  def _getCustomParserFactory(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlCustomParser *(*)()
+    QQmlPrivate::RegisterTypeAndRevisions::customParserFactory'.
+    """
+    #  reads the data member QQmlCustomParser *(*)()
+    #      QQmlPrivate::RegisterTypeAndRevisions::customParserFactory
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions19customParserFa'
+        'ctory',
+    )
+
+  @qmlTypeIds.GET
+  def _getQmlTypeIds(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<int> *
+    QQmlPrivate::RegisterTypeAndRevisions::qmlTypeIds'.
+    """
+    #  reads the data member QList<int> *
+    #      QQmlPrivate::RegisterTypeAndRevisions::qmlTypeIds
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterTypeAndRevisions10qmlTypeIds',
+    )
 
   @finalizerCast.GET
   def _getFinalizerCast(self) -> int:

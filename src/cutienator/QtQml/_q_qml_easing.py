@@ -79,6 +79,15 @@ class QQmlEasing(QObject):
   #  The enums Qt writes inside QQmlEasing, each a class in here as in C++,
   #  and the names Qt has for the combinations of its flags enums.
 
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QQmlEasing::QmlIsSingleton' of Qt, with the 1 names Qt gives in
+    it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class Type(CuteNum):
     """
     The enum 'QQmlEasing::Type' of Qt, with the 47 names Qt gives in it.

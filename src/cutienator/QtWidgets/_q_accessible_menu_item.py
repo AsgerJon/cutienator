@@ -49,22 +49,19 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   -----------
 
   Every function of Qt's QAccessibleMenuItem that has a ritual and that
-  Python can call so far, 18 names in all: 'childCount', 'childAt',
-  'isValid', 'indexOfChild', 'parent', 'child', 'object', 'window', 'rect',
-  'role', 'setText', 'state', 'text', 'actionNames', 'doAction',
-  'keyBindingsForAction', 'owner', 'action'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QAccessibleMenuItem that Python can read are attributes, 1
-  in all: 'm_action'; see the section 'NAMESPACE'.
+  Python can call so far, 19 names in all: 'interface_cast', 'childCount',
+  'childAt', 'isValid', 'indexOfChild', 'parent', 'child', 'object',
+  'window', 'rect', 'role', 'setText', 'state', 'text', 'actionNames',
+  'doAction', 'keyBindingsForAction', 'owner', 'action'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QAccessibleMenuItem that Python can read are
+  attributes, 1 in all: 'm_action'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleMenuItem::~QAccessibleMenuItem()': the destructor:
     Python never removes a C++ QAccessibleMenuItem.
-  - Qt's 'void
-    *QAccessibleMenuItem::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -580,6 +577,39 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleMenuItem::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblemenuitem.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleMenuItem::interface_cast(QAccessible::InterfaceType
+    #      t)
+    ritual = (
+        'ritual_ZN19QAccessibleMenuItem14interface_castEN11QAccessible13Int'
+        'erfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QAccessibleMenuItem14interface_castEN11QAccessibl'
+          'e13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)
 
   @overload(str)
   def doAction(self, actionName: str) -> None:

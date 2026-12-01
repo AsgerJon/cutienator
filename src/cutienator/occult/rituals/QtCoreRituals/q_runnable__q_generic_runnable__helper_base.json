@@ -1,0 +1,26 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qrunnable.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN9QRunnable16QGenericRunnable10HelperBaseC1EPFPvNS1_2OpEPS1_S2_E": [
+      "address", "address"
+    ],
+    "ritual_ZN9QRunnable16QGenericRunnable10HelperBaseD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_ZN9QRunnable16QGenericRunnable10HelperBase3runEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN9QRunnable16QGenericRunnable10HelperBase7destroyEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_9QRunnable16QGenericRunnable10HelperBase2fn": [
+      "address", "address"
+    ],
+    "ritual_set_9QRunnable16QGenericRunnable10HelperBase2fn": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -22,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
   from . import QtResourceModel
@@ -47,19 +47,17 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtResourceSet that has a ritual and that Python can
-  call so far, 4 names in all: 'activeResourceFilePaths',
-  'activateResourceFilePaths', 'isModified', 'setModified'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  call so far, 5 names in all: 'activeResourceFilePaths',
+  'activateResourceFilePaths', 'isModified', 'setModified', 'd_func'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtResourceSet::~QtResourceSet()': the destructor: Python never
     removes a C++ QtResourceSet.
-  - Qt's 'QtResourceSetPrivate *QtResourceSet::d_func()': gives
-    'QtResourceSetPrivate', which has no cute class yet.
-  - Qt's 'const QtResourceSetPrivate *QtResourceSet::d_func() const': gives
-    'QtResourceSetPrivate', which has no cute class yet.
+  - Qt's 'const QtResourceSetPrivate *QtResourceSet::d_func() const': takes
+    in Python what 'QtResourceSetPrivate *QtResourceSet::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -77,9 +75,6 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtResourceSet.
-  - Each name of Qt's QtResourceSet that has no cute function yet, 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,20 +278,21 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
     )
     return errorCount.value
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QtResourceSetPrivate *QtResourceSet::d_func()': gives
-      'QtResourceSetPrivate', which has no cute class yet.
-    - Qt's 'const QtResourceSetPrivate *QtResourceSet::d_func() const': gives
-      'QtResourceSetPrivate', which has no cute class yet.
+    Calls Qt's 'QtResourceSetPrivate *QtResourceSet::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourceset.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtResourceSetPrivate *', as a number; None
+      when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QtResourceSet.d_func' has no cute function yet. Qt's "
-        "'QtResourceSetPrivate *QtResourceSet::d_func()': gives "
-        "'QtResourceSetPrivate', which has no cute class yet. Qt's 'const "
-        "QtResourceSetPrivate *QtResourceSet::d_func() const': gives "
-        "'QtResourceSetPrivate', which has no cute class yet.")
+    #  QtResourceSetPrivate *QtResourceSet::d_func()
+    return self.uglySide.call('ritual_ZN13QtResourceSet6d_funcEv')
 
 
 #  Qt's 'QList<QtResourceSet *>': the list of QtResourceSet, which

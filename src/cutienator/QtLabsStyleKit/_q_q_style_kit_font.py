@@ -106,6 +106,15 @@ class QQStyleKitFont(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitFont'
+  #  The signals Qt declares in QQStyleKitFont, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'systemChanged', 'buttonChanged', 'checkBoxChanged', 'comboBoxChanged',
+      'groupBoxChanged', 'itemDelegateChanged', 'labelChanged',
+      'radioButtonChanged', 'spinBoxChanged', 'switchControlChanged',
+      'tabBarChanged', 'textAreaChanged', 'textFieldChanged',
+      'toolBarChanged', 'fallbackFontChanged',
+  )
 
   #  Fallback Variables
 

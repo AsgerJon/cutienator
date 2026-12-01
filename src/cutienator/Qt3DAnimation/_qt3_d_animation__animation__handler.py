@@ -27,6 +27,10 @@ from . import Qt3DAnimation
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class Handler(CuteMixin, metaclass=MetaCute):
   """
@@ -37,14 +41,14 @@ class Handler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::Handler that has a ritual
-  and that Python can call so far, 10 names in all: 'simulationTime',
+  and that Python can call so far, 11 names in all: 'simulationTime',
   'setDirty', 'animationClipLoaderManager', 'clockManager',
   'clipAnimatorManager', 'blendedClipAnimatorManager',
   'channelMappingManager', 'channelMapperManager', 'clipBlendNodeManager',
-  'skeletonManager'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  Qt3DAnimation::Animation::Handler that Python can read are attributes, 1 in
-  all: 'm_simulationTime'; see the section 'NAMESPACE'.
+  'skeletonManager', 'cleanupHandleList'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's Qt3DAnimation::Animation::Handler that Python can read are
+  attributes, 1 in all: 'm_simulationTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,17 +71,13 @@ class Handler(CuteMixin, metaclass=MetaCute):
     Qt3DAnimation::Animation::Handler::runningBlenndedClipAnimators() const':
     gives a type Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
-    QVector<HAnimationClip> *clips)': names
-    'QVector<Qt3DAnimation::Animation::HAnimationClip>', which has no cute
-    class yet.
+    QVector<HClipAnimator> *animators)': takes in Python what 'void
+    Qt3DAnimation::Animation::Handler::cleanupHandleList(
+    QVector<HAnimationClip> *clips)' takes.
   - Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
-    QVector<HClipAnimator> *animators)': names
-    'QVector<Qt3DAnimation::Animation::HClipAnimator>', which has no cute
-    class yet.
-  - Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
-    QVector<HBlendedClipAnimator> *animators)': names
-    'QVector<Qt3DAnimation::Animation::HBlendedClipAnimator>', which has no
-    cute class yet.
+    QVector<HBlendedClipAnimator> *animators)': takes in Python what 'void
+    Qt3DAnimation::Animation::Handler::cleanupHandleList(
+    QVector<HAnimationClip> *clips)' takes.
 
   What has no ritual
   ------------------
@@ -96,7 +96,7 @@ class Handler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::Animation::Handler.
   - Each name of Qt's Qt3DAnimation::Animation::Handler that has no cute
-    function yet, '__init__', 'cleanupHandleList', 'jobsToExecute',
+    function yet, '__init__', 'jobsToExecute',
     'runningBlenndedClipAnimators', 'runningClipAnimators',
     'setBlendedClipAnimatorRunning', 'setClipAnimatorRunning', holds a
     function that raises 'NotImplementedError', and its docstring says why.
@@ -468,57 +468,48 @@ class Handler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def cleanupHandleList(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def cleanupHandleList(self, clips: Optional[int]) -> None:
     """
-    - Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
-      QVector<HAnimationClip> *clips)': names
-      'QVector<Qt3DAnimation::Animation::HAnimationClip>', which has no cute
-      class yet.
-    - Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
-      QVector<HClipAnimator> *animators)': names
-      'QVector<Qt3DAnimation::Animation::HClipAnimator>', which has no cute
-      class yet.
-    - Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
-      QVector<HBlendedClipAnimator> *animators)': names
-      'QVector<Qt3DAnimation::Animation::HBlendedClipAnimator>', which has no
-      cute class yet.
+    Calls Qt's 'void Qt3DAnimation::Animation::Handler::cleanupHandleList(
+    QVector<HAnimationClip> *clips)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-handler.html
+
+    Parameters
+    ----------
+
+    clips : Optional[int]
+      The address of a 'QVector<Qt3DAnimation::Animation::HAnimationClip>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.Handler.cleanupHandleList' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::Animation::Handler::cleanupHandleList(QVector<HAnima"
-        "tionClip> *clips)': names "
-        "'QVector<Qt3DAnimation::Animation::HAnimationClip>', which has no "
-        "cute class yet. Qt's 'void "
-        "Qt3DAnimation::Animation::Handler::cleanupHandleList(QVector<HClipA"
-        "nimator> *animators)': names "
-        "'QVector<Qt3DAnimation::Animation::HClipAnimator>', which has no "
-        "cute class yet. Qt's 'void "
-        "Qt3DAnimation::Animation::Handler::cleanupHandleList(QVector<HBlend"
-        "edClipAnimator> *animators)': names "
-        "'QVector<Qt3DAnimation::Animation::HBlendedClipAnimator>', which "
-        "has no cute class yet.")
+    #  void Qt3DAnimation::Animation::Handler::cleanupHandleList(
+    #      QVector<HAnimationClip> *clips)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation9Animation7Handler17cleanupHandleListEP5QL'
+        'istIN8Qt3DCore7QHandleINS0_13AnimationClipEEEE',
+        clips,
+    )
 
   @staticmethod
   def jobsToExecute(*__, **_) -> Never:
     """
     Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DAnimation::Animation::Handler::jobsToExecute(qint64 time)': leans on
-    'Qt3DAnimation::Animation::prepareCallbacks(QList<Qt3DAnimation::
-    Animation::MappingData> const&, QList<float> const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'Qt3DAnimation::Animation::formatClipResults(QList<float> const&,
+    QList<long long> const&)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.Handler.jobsToExecute' has no cute "
         "function yet. Qt's 'std::vector<Qt3DCore::QAspectJobPtr> "
         "Qt3DAnimation::Animation::Handler::jobsToExecute(qint64 time)': "
-        "leans on "
-        "'Qt3DAnimation::Animation::prepareCallbacks(QList<Qt3DAnimation::An"
-        "imation::MappingData> const&, QList<float> const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "leans on 'Qt3DAnimation::Animation::formatClipResults(QList<float> "
+        "const&, QList<long long> const&)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def runningBlenndedClipAnimators(*__, **_) -> Never:

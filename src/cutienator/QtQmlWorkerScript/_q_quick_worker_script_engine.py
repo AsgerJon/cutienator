@@ -14,12 +14,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+
+from ..cute import WAIT
 from ..QtCore import QThread
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QQuickWorkerScript
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickWorkerScript = WAIT['QQuickWorkerScript']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickWorkerScriptEngine(QThread):
@@ -34,9 +48,11 @@ class QQuickWorkerScriptEngine(QThread):
   -----------
 
   Every function of Qt's QQuickWorkerScriptEngine that has a ritual and that
-  Python can call so far, 2 names in all: 'metaObject', 'run'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 3 names in all: 'metaObject',
+  'registerWorkerScript', 'run'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QQuickWorkerScriptEngine that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,16 +61,18 @@ class QQuickWorkerScriptEngine(QThread):
     of Qt's own inner workings.
   - Qt's 'int QQuickWorkerScriptEngine::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'reads the data member QQuickWorkerScriptEnginePrivate *
-    QQuickWorkerScriptEngine::d': gives 'QQuickWorkerScriptEnginePrivate',
-    which has no cute class yet.
+  - Qt's 'QQuickWorkerScriptEngine::~QQuickWorkerScriptEngine()': the
+    destructor: Python never removes a C++ QQuickWorkerScriptEngine.
+  - Qt's 'writes the data member QQuickWorkerScriptEnginePrivate *
+    QQuickWorkerScriptEngine::d': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
 
-  9 of the 13 functions Qt declares: 6 Qt's library has no name for it, and
+  7 of the 13 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 not a gap;
-  1 leans on 'QQuickWorkerScriptEngine.
+  2 leans on 'QQuickWorkerScriptEngine.
 
   What to expect
   --------------
@@ -71,9 +89,8 @@ class QQuickWorkerScriptEngine(QThread):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickWorkerScriptEngine that has no cute function yet,
-    '__init__', 'executeUrl', 'registerWorkerScript', 'removeWorkerScript',
-    'sendMessage', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'executeUrl', 'removeWorkerScript', 'sendMessage', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,12 +115,28 @@ class QQuickWorkerScriptEngine(QThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWorkerScriptEngine, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickWorkerScriptEnginePrivate *
+    QQuickWorkerScriptEngine::d'.
+    """
+    #  reads the data member QQuickWorkerScriptEnginePrivate *
+    #      QQuickWorkerScriptEngine::d
+    return self.uglySide.call('ritual_get_24QQuickWorkerScriptEngine1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -147,16 +180,18 @@ class QQuickWorkerScriptEngine(QThread):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQuickWorkerScriptEngine::QQuickWorkerScriptEngine(QQmlEngine
-    *parent)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: no matching member function for
-    call to 'connect'.
+    *parent)': leans on
+    'QQuickWorkerScriptEngine::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWorkerScriptEngine.__init__' has no cute function yet. Qt's "
         "'QQuickWorkerScriptEngine::QQuickWorkerScriptEngine(QQmlEngine "
-        "*parent)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no matching member "
-        "function for call to 'connect'.")
+        "*parent)': leans on "
+        "'QQuickWorkerScriptEngine::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +213,31 @@ class QQuickWorkerScriptEngine(QThread):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQuickWorkerScript)
+  @overload(NoneType)
+  def registerWorkerScript(self, owner: Optional[QQuickWorkerScript]) -> int:
+    """
+    Calls Qt's 'int
+    QQuickWorkerScriptEngine::registerWorkerScript(QQuickWorkerScript *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickworkerscriptengine.html#registerWorkerScript
+
+    Parameters
+    ----------
+
+    owner : Optional[QQuickWorkerScript]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  int QQuickWorkerScriptEngine::registerWorkerScript(QQuickWorkerScript
+    #      *a0)
+    return self.uglySide.call(
+        'ritual_ZN24QQuickWorkerScriptEngine20registerWorkerScriptEP18QQuic'
+        'kWorkerScript',
+        self._addressOf(owner),
+    )
+
   def run(self) -> None:
     """
     Calls Qt's 'void QQuickWorkerScriptEngine::run()'.
@@ -185,7 +245,10 @@ class QQuickWorkerScriptEngine(QThread):
     Qt's own words: https://doc.qt.io/qt-6/qquickworkerscriptengine.html#run
     """
     #  void QQuickWorkerScriptEngine::run()
-    self.uglySide.call('ritual_ZN24QQuickWorkerScriptEngine3runEv')
+    ritual = 'ritual_ZN24QQuickWorkerScriptEngine3runEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN24QQuickWorkerScriptEngine3runEv'
+    self.uglySide.call(ritual)
 
   @staticmethod
   def executeUrl(*__, **_) -> Never:
@@ -204,36 +267,19 @@ class QQuickWorkerScriptEngine(QThread):
         "'WorkerLoadEvent *'.")
 
   @staticmethod
-  def registerWorkerScript(*__, **_) -> Never:
-    """
-    Qt's 'int
-    QQuickWorkerScriptEngine::registerWorkerScript(QQuickWorkerScript *a0)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickWorkerScriptEnginePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWorkerScriptEngine.registerWorkerScript' has no cute "
-        "function yet. Qt's 'int "
-        "QQuickWorkerScriptEngine::registerWorkerScript(QQuickWorkerScript "
-        "*a0)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QQuickWorkerScriptEnginePrivate'.")
-
-  @staticmethod
   def removeWorkerScript(*__, **_) -> Never:
     """
     Qt's 'void QQuickWorkerScriptEngine::removeWorkerScript(int a0)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickWorkerScriptEnginePrivate'.
+    apart from its file: use of undeclared identifier
+    'workerScriptExtension'.
     """
     raise NotImplementedError(
         "'QQuickWorkerScriptEngine.removeWorkerScript' has no cute function "
         "yet. Qt's 'void QQuickWorkerScriptEngine::removeWorkerScript(int "
         "a0)': Qt's library has no name for it, and its code in Qt's source "
-        "does not compile apart from its file: member access into "
-        "incomplete type 'QQuickWorkerScriptEnginePrivate'.")
+        "does not compile apart from its file: use of undeclared identifier "
+        "'workerScriptExtension'.")
 
   @staticmethod
   def sendMessage(*__, **_) -> Never:

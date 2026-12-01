@@ -8,6 +8,61 @@
   "sigils": {
     "ritual_ZN10Qt3DExtras5Quick22Qt3DQuickWindowPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DExtras5Quick22Qt3DQuickWindowPrivateC1Ev": ["address"],
+    "ritual_ZN10Qt3DExtras5Quick22Qt3DQuickWindowPrivate6q_funcEv": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate8m_engine": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate14m_renderAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate14m_renderAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_inputAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_inputAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_logicAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_logicAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate23m_cameraAspectRatioMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate23m_cameraAspectRatioMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate22m_incubationController": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate22m_incubationController": [
+      "nothing", "address", "address"
+    ],
+    "ritual_take_Qt3DExtras_Quick_Qt3DQuickWindowPrivate": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

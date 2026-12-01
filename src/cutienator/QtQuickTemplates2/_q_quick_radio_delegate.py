@@ -45,8 +45,9 @@ class QQuickRadioDelegate(QQuickItemDelegate):
   -----------
 
   Every function of Qt's QQuickRadioDelegate that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr', 'defaultFont',
-  'accessibleRole'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'defaultFont',
+  'accessibleRole', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +56,9 @@ class QQuickRadioDelegate(QQuickItemDelegate):
     Qt's own inner workings.
   - Qt's 'int QQuickRadioDelegate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickRadioDelegatePrivate *QQuickRadioDelegate::d_func()': gives
-    'QQuickRadioDelegatePrivate', which has no cute class yet.
   - Qt's 'const QQuickRadioDelegatePrivate *QQuickRadioDelegate::d_func()
-    const': gives 'QQuickRadioDelegatePrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickRadioDelegatePrivate
+    *QQuickRadioDelegate::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -272,3 +272,19 @@ class QQuickRadioDelegate(QQuickItemDelegate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickRadioDelegatePrivate *QQuickRadioDelegate::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickradiodelegate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickRadioDelegatePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickRadioDelegatePrivate *QQuickRadioDelegate::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickRadioDelegate6d_funcEv')

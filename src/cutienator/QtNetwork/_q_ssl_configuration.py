@@ -95,9 +95,6 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSslConfiguration::setBackendConfiguration(const
     QMap<QByteArray, QVariant> &backendConfiguration)': names
     'QMap<QByteArray, QVariant>', which has no cute class yet.
-  - Qt's 'std::optional<QSslKeyingMaterial>
-    QSslConfiguration::takeKeyingMaterial(const QSslKeyingMaterial
-    &material)': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -1579,6 +1576,7 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
         self._valueOf(certificate),
     )
 
+  @overload()
   def takeKeyingMaterial(self) -> QList[QSslKeyingMaterial]:
     """
     Calls Qt's 'QList<QSslKeyingMaterial>
@@ -1599,6 +1597,46 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     )
     from . import QSslKeyingMaterial
     return QList[QSslKeyingMaterial]._cuteOwning(address)
+
+  @overload(QSslKeyingMaterial)
+  def takeKeyingMaterial(
+      self,
+      material: QSslKeyingMaterial,
+  ) -> Optional[QSslKeyingMaterial]:
+    """
+    Calls Qt's 'std::optional<QSslKeyingMaterial>
+    QSslConfiguration::takeKeyingMaterial(const QSslKeyingMaterial
+    &material)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslconfiguration.html#takeKeyingMaterial
+
+    Parameters
+    ----------
+
+    material : QSslKeyingMaterial
+      Passed on as a value: Qt reads the C++ QSslKeyingMaterial, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QSslKeyingMaterial]
+      A new cute QSslKeyingMaterial around the copy Qt gave back. Python owns
+      it. None where Qt gave back none.
+    """
+    #  std::optional<QSslKeyingMaterial>
+    #      QSslConfiguration::takeKeyingMaterial(const QSslKeyingMaterial
+    #      &material)
+    address = self.uglySide.call(
+        'ritual_ZN17QSslConfiguration18takeKeyingMaterialERK18QSslKeyingMat'
+        'erial',
+        self._valueOf(material),
+    )
+    if address is None:
+      return None
+    from . import QSslKeyingMaterial
+    return QSslKeyingMaterial._cuteOwning(address)
 
   @staticmethod
   def backendConfiguration(*__, **_) -> Never:

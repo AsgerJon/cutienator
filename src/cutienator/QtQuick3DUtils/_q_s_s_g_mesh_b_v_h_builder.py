@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QSSGMesh, QSSGMeshBVHNode
 
@@ -31,6 +32,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSSGBounds3 = WAIT['QSSGBounds3']
   QSSGMeshBVH = WAIT['QSSGMeshBVH']
 
 
@@ -47,10 +49,11 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMeshBVHBuilder that has a ritual and that Python
-  can call so far, 2 names in all: 'splitNode', 'getBounds'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGMeshBVHBuilder that Python can read are attributes, 9 in all: 'm_mesh',
-  'm_indexBufferData', 'm_vertexBufferData', 'm_vertexStride',
+  can call so far, 6 names in all: 'splitNode', 'getBounds',
+  'getOptimalSplit', 'getLongestDimension', 'getAverageValue', 'partition'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGMeshBVHBuilder that Python can read are attributes, 9 in all:
+  'm_mesh', 'm_indexBufferData', 'm_vertexBufferData', 'm_vertexStride',
   'm_hasPositionData', 'm_vertexPosOffset', 'm_hasUVData',
   'm_vertexUVOffset', 'm_hasIndexBuffer'; see the section 'NAMESPACE'.
 
@@ -67,18 +70,6 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMeshBVHTriangles
     QSSGMeshBVHBuilder::calculateTriangleBounds(quint32 indexOffset, quint32
     indexCount) const': gives a type Python has no way to take yet.
-  - Qt's 'Split QSSGMeshBVHBuilder::getOptimalSplit(const QSSGMeshBVH &bvh,
-    const QSSGBounds3 &nodeBounds, quint32 offset, quint32 count)': gives a
-    type Python has no way to take yet.
-  - Qt's 'Axis QSSGMeshBVHBuilder::getLongestDimension(const QSSGBounds3
-    &nodeBounds)': gives the enum 'QSSGMeshBVHBuilder::Axis', whose class
-    cannot be named here.
-  - Qt's 'float QSSGMeshBVHBuilder::getAverageValue(const QSSGMeshBVH &bvh,
-    quint32 offset, quint32 count, Axis axis)': names the enum
-    'QSSGMeshBVHBuilder::Axis', whose class cannot be named here.
-  - Qt's 'quint32 QSSGMeshBVHBuilder::partition(QSSGMeshBVH &bvh, quint32
-    offset, quint32 count, const Split &split)': names
-    'QSSGMeshBVHBuilder::Split', which has no cute class yet.
   - Qt's 'QSSGMeshBVHBuilder::~QSSGMeshBVHBuilder()': the destructor: Python
     removes its C++ QSSGMeshBVHBuilder by it, and has no other use for it.
   - Qt's 'reads the data member QSSGRenderComponentType
@@ -98,10 +89,209 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMeshBVHBuilder back gives a copy the ritual made
     for Python, in a new cute QSSGMeshBVHBuilder.
   - Each name of Qt's QSSGMeshBVHBuilder that has no cute function yet,
-    'buildTree', 'calculateTriangleBounds', 'getAverageValue',
-    'getLongestDimension', 'getOptimalSplit', 'partition', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'buildTree', 'calculateTriangleBounds', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSSGMeshBVHBuilder, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class Axis(CuteNum, scoped=True):
+    """
+    The enum 'QSSGMeshBVHBuilder::Axis' of Qt, with the 4 names Qt gives in
+    it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    NULL = Kee[int](-1)
+    X = Kee[int](0)
+    Y = Kee[int](1)
+    Z = Kee[int](2)
+
+  #  The classes Qt writes inside QSSGMeshBVHBuilder, each a class in here as
+  #  in C++.
+
+  class Split(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSSGMeshBVHBuilder::Split: a plain Python object
+    standing in front of one C++ QSSGMeshBVHBuilder::Split.
+
+    C++ hands a QSSGMeshBVHBuilder::Split around as a copy, so every C++
+    QSSGMeshBVHBuilder::Split behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSSGMeshBVHBuilder::Split yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGMeshBVHBuilder::Split that Python can read are attributes, 1 in all:
+    'pos'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSSGMeshBVHBuilder::Split::~Split()': the destructor: Python
+      removes its C++ QSSGMeshBVHBuilder::Split by it, and has no other use
+      for it.
+    - Qt's 'reads the data member Axis QSSGMeshBVHBuilder::Split::axis':
+      gives the enum 'QSSGMeshBVHBuilder::Axis', whose class cannot be named
+      here.
+
+    What to expect
+    --------------
+
+    - The C++ QSSGMeshBVHBuilder::Split is created at the first use, not by
+      'QSSGMeshBVHBuilder::Split(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSSGMeshBVHBuilder::Split back gives a copy the
+      ritual made for Python, in a new cute QSSGMeshBVHBuilder::Split.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSSGMeshBVHBuilder::Split'
+
+    #  Qt's '~QSSGMeshBVHBuilder::Split()'. Naming it makes this a value
+    #  class: Python owns every C++ QSSGMeshBVHBuilder::Split behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN18QSSGMeshBVHBuilder5SplitD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSSGMeshBVHBuilder::Split, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    pos = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pos.GET
+    def _getPos(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGMeshBVHBuilder::Split::pos'.
+      """
+      #  reads the data member float QSSGMeshBVHBuilder::Split::pos
+      return self.uglySide.call('ritual_get_18QSSGMeshBVHBuilder5Split3pos')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pos.SET
+    def _setPos(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGMeshBVHBuilder::Split::pos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('pos', value, int, float)
+      #  writes the data member float QSSGMeshBVHBuilder::Split::pos
+      self.uglySide.call('ritual_set_18QSSGMeshBVHBuilder5Split3pos', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Split:
+      """
+      Gives a new QSSGMeshBVHBuilder::Split made by Qt's copy constructor: a
+      C++ QSSGMeshBVHBuilder::Split of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QSSGMeshBVHBuilder.Split(self)
+
+    def __deepcopy__(self, memo: dict) -> Split:
+      """As '__copy__': C++ copies a QSSGMeshBVHBuilder::Split whole."""
+      return QSSGMeshBVHBuilder.Split(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGMeshBVHBuilder::Split::Split()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmeshbvhbuilder-split.html#Split
+      """
+      #  QSSGMeshBVHBuilder::Split::Split()
+      self._noteCreation(QSSGMeshBVHBuilder.Split, lambda: Rituals.call(
+          'ritual_ZN18QSSGMeshBVHBuilder5SplitC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGMeshBVHBuilder.Split) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGMeshBVHBuilder::Split::Split(const
+      QSSGMeshBVHBuilder::Split &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmeshbvhbuilder-split.html#Split
+
+      Parameters
+      ----------
+
+      other : QSSGMeshBVHBuilder.Split
+        Passed on as a value: Qt reads the C++ QSSGMeshBVHBuilder::Split,
+        which stays Python's own.
+      """
+      #  QSSGMeshBVHBuilder::Split::Split(const QSSGMeshBVHBuilder::Split
+      #      &other)
+      self._noteCreation(QSSGMeshBVHBuilder.Split, lambda: Rituals.call(
+          'ritual_ZN18QSSGMeshBVHBuilder5SplitC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +388,164 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGBounds3
     return QSSGBounds3._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSSGMeshBVH, QSSGBounds3, int, int)
+  def getOptimalSplit(
+      bvh: QSSGMeshBVH,
+      nodeBounds: QSSGBounds3,
+      offset: int,
+      count: int,
+  ) -> Split:
+    """
+    Calls Qt's 'Split QSSGMeshBVHBuilder::getOptimalSplit(const QSSGMeshBVH
+    &bvh, const QSSGBounds3 &nodeBounds, quint32 offset, quint32 count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmeshbvhbuilder.html#getOptimalSplit
+
+    Parameters
+    ----------
+
+    bvh : QSSGMeshBVH
+      Passed on as a value: Qt reads the C++ QSSGMeshBVH, which stays
+      Python's own.
+
+    nodeBounds : QSSGBounds3
+      Passed on as a value: Qt reads the C++ QSSGBounds3, which stays
+      Python's own.
+
+    offset : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Split
+      A new cute QSSGMeshBVHBuilder::Split around the copy Qt gave back.
+      Python owns it.
+    """
+    #  Split QSSGMeshBVHBuilder::getOptimalSplit(const QSSGMeshBVH &bvh,
+    #      const QSSGBounds3 &nodeBounds, quint32 offset, quint32 count)
+    address = Rituals.call(
+        'ritual_ZN18QSSGMeshBVHBuilder15getOptimalSplitERK11QSSGMeshBVHRK11'
+        'QSSGBounds3jj',
+        CuteMixin._valueOf(bvh), CuteMixin._valueOf(nodeBounds), offset,
+        count,
+    )
+    return QSSGMeshBVHBuilder.Split._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSSGBounds3)
+  def getLongestDimension(nodeBounds: QSSGBounds3) -> Axis:
+    """
+    Calls Qt's 'Axis QSSGMeshBVHBuilder::getLongestDimension(const
+    QSSGBounds3 &nodeBounds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmeshbvhbuilder.html#getLongestDimension
+
+    Parameters
+    ----------
+
+    nodeBounds : QSSGBounds3
+      Passed on as a value: Qt reads the C++ QSSGBounds3, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Axis
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Axis(number)' gives.
+    """
+    #  Axis QSSGMeshBVHBuilder::getLongestDimension(const QSSGBounds3
+    #      &nodeBounds)
+    return QSSGMeshBVHBuilder.Axis(Rituals.call(
+        'ritual_ZN18QSSGMeshBVHBuilder19getLongestDimensionERK11QSSGBounds3',
+        CuteMixin._valueOf(nodeBounds),
+    ))
+
+  @staticmethod
+  @overload(QSSGMeshBVH, int, int, Axis)
+  def getAverageValue(
+      bvh: QSSGMeshBVH,
+      offset: int,
+      count: int,
+      axis: Axis,
+  ) -> float:
+    """
+    Calls Qt's 'float QSSGMeshBVHBuilder::getAverageValue(const QSSGMeshBVH
+    &bvh, quint32 offset, quint32 count, Axis axis)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmeshbvhbuilder.html#getAverageValue
+
+    Parameters
+    ----------
+
+    bvh : QSSGMeshBVH
+      Passed on as a value: Qt reads the C++ QSSGMeshBVH, which stays
+      Python's own.
+
+    offset : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    axis : Axis
+      Passed on as its number.
+    """
+    #  float QSSGMeshBVHBuilder::getAverageValue(const QSSGMeshBVH &bvh,
+    #      quint32 offset, quint32 count, Axis axis)
+    return Rituals.call(
+        'ritual_ZN18QSSGMeshBVHBuilder15getAverageValueERK11QSSGMeshBVHjjNS'
+        '_4AxisE',
+        CuteMixin._valueOf(bvh), offset, count, axis.value,
+    )
+
+  @staticmethod
+  @overload(QSSGMeshBVH, int, int, Split)
+  def partition(
+      bvh: QSSGMeshBVH,
+      offset: int,
+      count: int,
+      split: Split,
+  ) -> int:
+    """
+    Calls Qt's 'quint32 QSSGMeshBVHBuilder::partition(QSSGMeshBVH &bvh,
+    quint32 offset, quint32 count, const Split &split)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmeshbvhbuilder.html#partition
+
+    Parameters
+    ----------
+
+    bvh : QSSGMeshBVH
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    offset : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    split : Split
+      Passed on as a value: Qt reads the C++ QSSGMeshBVHBuilder::Split, which
+      stays Python's own.
+    """
+    #  quint32 QSSGMeshBVHBuilder::partition(QSSGMeshBVH &bvh, quint32
+    #      offset, quint32 count, const Split &split)
+    return Rituals.call(
+        'ritual_ZN18QSSGMeshBVHBuilder9partitionER11QSSGMeshBVHjjRKNS_5Spli'
+        'tE',
+        CuteMixin._addressOf(bvh), offset, count, CuteMixin._valueOf(split),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,55 +934,3 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
         "QSSGMeshBVHBuilder::calculateTriangleBounds(quint32 indexOffset, "
         "quint32 indexCount) const': gives a type Python has no way to take "
         "yet.")
-
-  @staticmethod
-  def getAverageValue(*__, **_) -> Never:
-    """
-    Qt's 'float QSSGMeshBVHBuilder::getAverageValue(const QSSGMeshBVH &bvh,
-    quint32 offset, quint32 count, Axis axis)': names the enum
-    'QSSGMeshBVHBuilder::Axis', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMeshBVHBuilder.getAverageValue' has no cute function yet. "
-        "Qt's 'float QSSGMeshBVHBuilder::getAverageValue(const QSSGMeshBVH "
-        "&bvh, quint32 offset, quint32 count, Axis axis)': names the enum "
-        "'QSSGMeshBVHBuilder::Axis', whose class cannot be named here.")
-
-  @staticmethod
-  def getLongestDimension(*__, **_) -> Never:
-    """
-    Qt's 'Axis QSSGMeshBVHBuilder::getLongestDimension(const QSSGBounds3
-    &nodeBounds)': gives the enum 'QSSGMeshBVHBuilder::Axis', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMeshBVHBuilder.getLongestDimension' has no cute function yet. "
-        "Qt's 'Axis QSSGMeshBVHBuilder::getLongestDimension(const "
-        "QSSGBounds3 &nodeBounds)': gives the enum "
-        "'QSSGMeshBVHBuilder::Axis', whose class cannot be named here.")
-
-  @staticmethod
-  def getOptimalSplit(*__, **_) -> Never:
-    """
-    Qt's 'Split QSSGMeshBVHBuilder::getOptimalSplit(const QSSGMeshBVH &bvh,
-    const QSSGBounds3 &nodeBounds, quint32 offset, quint32 count)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMeshBVHBuilder.getOptimalSplit' has no cute function yet. "
-        "Qt's 'Split QSSGMeshBVHBuilder::getOptimalSplit(const QSSGMeshBVH "
-        "&bvh, const QSSGBounds3 &nodeBounds, quint32 offset, quint32 "
-        "count)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def partition(*__, **_) -> Never:
-    """
-    Qt's 'quint32 QSSGMeshBVHBuilder::partition(QSSGMeshBVH &bvh, quint32
-    offset, quint32 count, const Split &split)': names
-    'QSSGMeshBVHBuilder::Split', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMeshBVHBuilder.partition' has no cute function yet. Qt's "
-        "'quint32 QSSGMeshBVHBuilder::partition(QSSGMeshBVH &bvh, quint32 "
-        "offset, quint32 count, const Split &split)': names "
-        "'QSSGMeshBVHBuilder::Split', which has no cute class yet.")

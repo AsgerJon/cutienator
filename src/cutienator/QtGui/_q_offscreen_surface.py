@@ -48,11 +48,11 @@ class QOffscreenSurface(QObject, QSurface):
   -----------
 
   Every function of Qt's QOffscreenSurface that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
   'surfaceType', 'create', 'destroy', 'isValid', 'setFormat', 'format',
   'requestedFormat', 'size', 'screen', 'setScreen', 'handle',
-  'screenChanged', 'screenDestroyed', 'surfaceHandle'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'resolveInterface', 'screenChanged', 'screenDestroyed', 'surfaceHandle'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +66,6 @@ class QOffscreenSurface(QObject, QSurface):
     *QOffscreenSurface::d_func()' takes.
   - Qt's 'QOffscreenSurface::~QOffscreenSurface()': the destructor: Python
     never removes a C++ QOffscreenSurface.
-  - Qt's 'void *QOffscreenSurface::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -89,8 +87,8 @@ class QOffscreenSurface(QObject, QSurface):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOffscreenSurface that has no cute function yet,
-    'nativeInterface', 'resolveInterface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nativeInterface', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +145,9 @@ class QOffscreenSurface(QObject, QSurface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOffscreenSurface'
+  #  The signals Qt declares in QOffscreenSurface, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('screenChanged',)
 
   #  Qt's QOffscreenSurface is built on more than one class. The part of a
   #  C++ QOffscreenSurface that belongs to a class after the first begins
@@ -318,6 +319,43 @@ class QOffscreenSurface(QObject, QSurface):
     address = self.uglySide.call('ritual_ZNK17QOffscreenSurface6handleEv')
     from . import QPlatformOffscreenSurface
     return QPlatformOffscreenSurface._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QOffscreenSurface::resolveInterface(const char *name,
+    int revision) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoffscreensurface.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QOffscreenSurface::resolveInterface(const char *name, int
+    #      revision) const
+    return self.uglySide.call(
+        'ritual_ZNK17QOffscreenSurface16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
 
   def surfaceHandle(self) -> Optional[QPlatformSurface]:
     """
@@ -546,14 +584,3 @@ class QOffscreenSurface(QObject, QSurface):
         "'QOffscreenSurface.nativeInterface' has no cute function yet. Qt's "
         "'QOffscreenSurface::nativeInterface': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QOffscreenSurface::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOffscreenSurface.resolveInterface' has no cute function yet. "
-        "Qt's 'void *QOffscreenSurface::resolveInterface(const char *name, "
-        "int revision) const': gives 'void', which has no cute class yet.")

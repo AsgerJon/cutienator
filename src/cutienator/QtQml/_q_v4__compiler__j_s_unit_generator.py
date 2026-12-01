@@ -13,6 +13,7 @@ QV4::Compiler::JSUnitGenerator binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -27,7 +28,7 @@ from ..QtCore import QList, QStringList
 from . import QQmlJS, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,14 +49,15 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Compiler::JSUnitGenerator that has a ritual and
-  that Python can call so far, 19 names in all: 'generateUnitChecksum',
+  that Python can call so far, 24 names in all: 'generateUnitChecksum',
   'registerString', 'getStringId', 'hasStringId', 'stringForIndex',
   'registerGetterLookup', 'registerSetterLookup',
   'registerGlobalGetterLookup', 'registerQmlContextPropertyGetterLookup',
   'lookupNameIndex', 'lookupName', 'registerRegExp', 'registerConstant',
   'constant', 'registerJSClass', 'jsClassSize', 'jsClassMember',
-  'registerTranslation', 'generateUnit'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's
+  'registerTranslation', 'generateUnit', 'writeFunction', 'writeClass',
+  'writeTemplateObject', 'writeBlock', 'generateHeader'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
   QV4::Compiler::JSUnitGenerator that Python can read are attributes, 9 in
   all: 'stringTable', 'codeGeneratorName', 'module', 'lookups', 'regexps',
   'constants', 'jsClassData', 'jsClassOffsets', 'translations'; see the
@@ -64,22 +66,6 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char *f, Context
-    *irFunction) const': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-  - Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char *f, const
-    Class &c)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-  - Qt's 'void QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f,
-    const TemplateObject &o)': takes the address of numbers Qt writes,
-    'char', and Python cannot know how many Qt writes there.
-  - Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char *f, Context
-    *irBlock) const': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-  - Qt's 'CompiledData::Unit
-    QV4::Compiler::JSUnitGenerator::generateHeader(GeneratorOption option,
-    quint32_le *functionOffsets, uint *jsClassDataOffset)': names
-    'quint32_le', which has no cute class yet.
   - Qt's 'QV4::Compiler::JSUnitGenerator::~JSUnitGenerator()': the
     destructor: Python removes its C++ QV4::Compiler::JSUnitGenerator by it,
     and has no other use for it.
@@ -96,10 +82,6 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::Compiler::JSUnitGenerator back gives a copy the
     ritual made for Python, in a new cute QV4::Compiler::JSUnitGenerator.
-  - Each name of Qt's QV4::Compiler::JSUnitGenerator that has no cute
-    function yet, 'generateHeader', 'writeBlock', 'writeClass',
-    'writeFunction', 'writeTemplateObject', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Compiler::JSUnitGenerator, each a class
@@ -1336,70 +1318,188 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     )
     return QV4.CompiledData.Unit._cuteAt(address)
 
-  @staticmethod
-  def generateHeader(*__, **_) -> Never:
+  @overload(object, WAIT['QV4.Compiler.Context'])
+  @overload(object, NoneType)
+  def writeFunction(
+      self,
+      f: object,
+      irFunction: Optional[QV4.Compiler.Context],
+  ) -> None:
     """
-    Qt's 'CompiledData::Unit
+    Calls Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char *f,
+    Context *irFunction) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator.html#writeFunction
+
+    Parameters
+    ----------
+
+    f : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    irFunction : Optional[QV4.Compiler.Context]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::Compiler::JSUnitGenerator::writeFunction(char *f, Context
+    #      *irFunction) const
+    f = self._memoryOf(f, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZNK3QV48Compiler15JSUnitGenerator13writeFunctionEPcPNS0_7Co'
+        'ntextE',
+        f[0], self._addressOf(irFunction),
+    )
+
+  @overload(object, WAIT['QV4.Compiler.Class'])
+  def writeClass(self, f: object, c: QV4.Compiler.Class) -> None:
+    """
+    Calls Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char *f,
+    const Class &c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator.html#writeClass
+
+    Parameters
+    ----------
+
+    f : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    c : QV4.Compiler.Class
+      Passed on as a value: Qt reads the C++ QV4::Compiler::Class, which
+      stays Python's own.
+    """
+    #  void QV4::Compiler::JSUnitGenerator::writeClass(char *f, const Class
+    #      &c)
+    f = self._memoryOf(f, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN3QV48Compiler15JSUnitGenerator10writeClassEPcRKNS0_5Class'
+        'E',
+        f[0], self._valueOf(c),
+    )
+
+  @overload(object, WAIT['QV4.Compiler.TemplateObject'])
+  def writeTemplateObject(
+      self,
+      f: object,
+      o: QV4.Compiler.TemplateObject,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Compiler::JSUnitGenerator::writeTemplateObject(char
+    *f, const TemplateObject &o)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator.html
+
+    Parameters
+    ----------
+
+    f : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    o : QV4.Compiler.TemplateObject
+      Passed on as a value: Qt reads the C++ QV4::Compiler::TemplateObject,
+      which stays Python's own.
+    """
+    #  void QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f,
+    #      const TemplateObject &o)
+    f = self._memoryOf(f, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN3QV48Compiler15JSUnitGenerator19writeTemplateObjectEPcRKN'
+        'S0_14TemplateObjectE',
+        f[0], self._valueOf(o),
+    )
+
+  @overload(object, WAIT['QV4.Compiler.Context'])
+  @overload(object, NoneType)
+  def writeBlock(
+      self,
+      f: object,
+      irBlock: Optional[QV4.Compiler.Context],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char *f,
+    Context *irBlock) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator.html#writeBlock
+
+    Parameters
+    ----------
+
+    f : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    irBlock : Optional[QV4.Compiler.Context]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::Compiler::JSUnitGenerator::writeBlock(char *f, Context
+    #      *irBlock) const
+    f = self._memoryOf(f, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZNK3QV48Compiler15JSUnitGenerator10writeBlockEPcPNS0_7Conte'
+        'xtE',
+        f[0], self._addressOf(irBlock),
+    )
+
+  @overload(GeneratorOption, int)
+  @overload(GeneratorOption, NoneType)
+  def generateHeader(
+      self,
+      option: GeneratorOption,
+      functionOffsets: Optional[int],
+  ) -> Tuple[QV4.CompiledData.Unit, int]:
+    """
+    Calls Qt's 'CompiledData::Unit
     QV4::Compiler::JSUnitGenerator::generateHeader(GeneratorOption option,
-    quint32_le *functionOffsets, uint *jsClassDataOffset)': names
-    'quint32_le', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.JSUnitGenerator.generateHeader' has no cute function "
-        "yet. Qt's 'CompiledData::Unit "
-        "QV4::Compiler::JSUnitGenerator::generateHeader(GeneratorOption "
-        "option, quint32_le *functionOffsets, uint *jsClassDataOffset)': "
-        "names 'quint32_le', which has no cute class yet.")
+    quint32_le *functionOffsets, uint *jsClassDataOffset)'.
 
-  @staticmethod
-  def writeBlock(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char *f, Context
-    *irBlock) const': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.JSUnitGenerator.writeBlock' has no cute function "
-        "yet. Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char "
-        "*f, Context *irBlock) const': takes the address of numbers Qt "
-        "writes, 'char', and Python cannot know how many Qt writes there.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator.html#generateHeader
 
-  @staticmethod
-  def writeClass(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char *f, const
-    Class &c)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.JSUnitGenerator.writeClass' has no cute function "
-        "yet. Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char "
-        "*f, const Class &c)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def writeFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char *f, Context
-    *irFunction) const': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.JSUnitGenerator.writeFunction' has no cute function "
-        "yet. Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char "
-        "*f, Context *irFunction) const': takes the address of numbers Qt "
-        "writes, 'char', and Python cannot know how many Qt writes there.")
+    option : GeneratorOption
+      Passed on as its number.
 
-  @staticmethod
-  def writeTemplateObject(*__, **_) -> Never:
+    functionOffsets : Optional[int]
+      The address of a 'quint32_le', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Tuple[QV4.CompiledData.Unit, int]
+      A new cute QV4::CompiledData::Unit around the copy Qt gave back. Python
+      owns it. Then what Qt left in 'jsClassDataOffset'.
     """
-    Qt's 'void QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f,
-    const TemplateObject &o)': takes the address of numbers Qt writes,
-    'char', and Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.JSUnitGenerator.writeTemplateObject' has no cute "
-        "function yet. Qt's 'void "
-        "QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f, const "
-        "TemplateObject &o)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")
+    #  CompiledData::Unit
+    #      QV4::Compiler::JSUnitGenerator::generateHeader(GeneratorOption
+    #      option, quint32_le *functionOffsets, uint *jsClassDataOffset)
+    jsClassDataOffset = ctypes.c_uint()
+    address = self.uglySide.call(
+        'ritual_ZN3QV48Compiler15JSUnitGenerator14generateHeaderENS1_15Gene'
+        'ratorOptionEP15QSpecialIntegerI24QLittleEndianStorageTypeIjEEPj',
+        option.value, functionOffsets, ctypes.addressof(jsClassDataOffset),
+    )
+    given = QV4.CompiledData.Unit._cuteOwning(address)
+    return given, jsClassDataOffset.value

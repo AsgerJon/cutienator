@@ -44,7 +44,7 @@ class QGraphicsGridLayout(QGraphicsLayout):
   -----------
 
   Every function of Qt's QGraphicsGridLayout that has a ritual and that
-  Python can call so far, 43 names in all: 'addItem', 'setHorizontalSpacing',
+  Python can call so far, 44 names in all: 'addItem', 'setHorizontalSpacing',
   'horizontalSpacing', 'setVerticalSpacing', 'verticalSpacing', 'setSpacing',
   'setRowSpacing', 'rowSpacing', 'setColumnSpacing', 'columnSpacing',
   'setRowStretchFactor', 'rowStretchFactor', 'setColumnStretchFactor',
@@ -55,18 +55,17 @@ class QGraphicsGridLayout(QGraphicsLayout):
   'setColumnMaximumWidth', 'columnMaximumWidth', 'setColumnFixedWidth',
   'setRowAlignment', 'rowAlignment', 'setColumnAlignment', 'columnAlignment',
   'setAlignment', 'alignment', 'rowCount', 'columnCount', 'itemAt', 'count',
-  'removeAt', 'removeItem', 'invalidate', 'setGeometry', 'sizeHint'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'removeAt', 'removeItem', 'invalidate', 'setGeometry', 'sizeHint',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsGridLayout::~QGraphicsGridLayout()': the destructor:
     Python never removes a C++ QGraphicsGridLayout.
-  - Qt's 'QGraphicsGridLayoutPrivate *QGraphicsGridLayout::d_func()': gives
-    'QGraphicsGridLayoutPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsGridLayoutPrivate *QGraphicsGridLayout::d_func()
-    const': gives 'QGraphicsGridLayoutPrivate', which has no cute class yet.
+    const': takes in Python what 'QGraphicsGridLayoutPrivate
+    *QGraphicsGridLayout::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -1222,3 +1221,19 @@ class QGraphicsGridLayout(QGraphicsLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QGraphicsGridLayout10invalidateEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsGridLayoutPrivate *QGraphicsGridLayout::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsgridlayout.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsGridLayoutPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsGridLayoutPrivate *QGraphicsGridLayout::d_func()
+    return self.uglySide.call('ritual_ZN19QGraphicsGridLayout6d_funcEv')

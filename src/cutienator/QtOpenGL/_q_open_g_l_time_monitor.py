@@ -37,10 +37,10 @@ class QOpenGLTimeMonitor(QObject):
   -----------
 
   Every function of Qt's QOpenGLTimeMonitor that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'setSampleCount',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'setSampleCount',
   'sampleCount', 'create', 'destroy', 'isCreated', 'objectIds',
-  'recordSample', 'isResultAvailable', 'reset'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'recordSample', 'isResultAvailable', 'reset', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +55,9 @@ class QOpenGLTimeMonitor(QObject):
     a type Python has no way to take yet.
   - Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const':
     gives a type Python has no way to take yet.
-  - Qt's 'QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()': gives
-    'QOpenGLTimeMonitorPrivate', which has no cute class yet.
   - Qt's 'const QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()
-    const': gives 'QOpenGLTimeMonitorPrivate', which has no cute class yet.
+    const': takes in Python what 'QOpenGLTimeMonitorPrivate
+    *QOpenGLTimeMonitor::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -345,6 +344,22 @@ class QOpenGLTimeMonitor(QObject):
     """
     #  void QOpenGLTimeMonitor::reset()
     self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor5resetEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltimemonitor.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLTimeMonitorPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()
+    return self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor6d_funcEv')
 
   @staticmethod
   def waitForIntervals(*__, **_) -> Never:

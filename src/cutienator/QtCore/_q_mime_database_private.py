@@ -49,9 +49,9 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  26 of the 31 functions Qt declares: 17 leans on 'QMimeXMLProvider; 5 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 4 forbidden.
+  26 of the 31 functions Qt declares: 21 leans on 'QMimeXMLProvider; 4
+  forbidden; 1 Qt's library has no name for it, and its code in Qt's source
+  does not compile apart from its file.
 
   What to expect
   --------------
@@ -277,16 +277,19 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
   def findByData(*__, **_) -> Never:
     """
     Qt's 'QMimeType QMimeDatabasePrivate::findByData(const QByteArray &data,
-    int *priorityPtr)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'plainTextMimeType'.
+    int *priorityPtr)': leans on
+    'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*,
+    QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMimeDatabasePrivate.findByData' has no cute function yet. Qt's "
         "'QMimeType QMimeDatabasePrivate::findByData(const QByteArray "
-        "&data, int *priorityPtr)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'plainTextMimeType'.")
+        "&data, int *priorityPtr)': leans on "
+        "'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*, "
+        "QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def findByFileName(*__, **_) -> Never:
@@ -502,17 +505,19 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QMimeType QMimeDatabasePrivate::mimeTypeForFile(const QString
     &fileName, const QFileInfo &fileInfo, QMimeDatabase::MatchMode mode)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'directoryMimeType'.
+    leans on 'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*,
+    QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMimeDatabasePrivate.mimeTypeForFile' has no cute function yet. "
         "Qt's 'QMimeType QMimeDatabasePrivate::mimeTypeForFile(const "
         "QString &fileName, const QFileInfo &fileInfo, "
-        "QMimeDatabase::MatchMode mode)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'directoryMimeType'.")
+        "QMimeDatabase::MatchMode mode)': leans on "
+        "'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*, "
+        "QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def mimeTypeForFileExtension(*__, **_) -> Never:
@@ -537,17 +542,20 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
   def mimeTypeForFileName(*__, **_) -> Never:
     """
     Qt's 'QStringList QMimeDatabasePrivate::mimeTypeForFileName(const QString
-    &fileName)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'directoryMimeType'.
+    &fileName)': leans on
+    'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*,
+    QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMimeDatabasePrivate.mimeTypeForFileName' has no cute function "
         "yet. Qt's 'QStringList "
         "QMimeDatabasePrivate::mimeTypeForFileName(const QString "
-        "&fileName)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'directoryMimeType'.")
+        "&fileName)': leans on "
+        "'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*, "
+        "QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def mimeTypeForFileNameAndData(*__, **_) -> Never:
@@ -590,16 +598,19 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
   def parents(*__, **_) -> Never:
     """
     Qt's 'QStringList QMimeDatabasePrivate::parents(const QString
-    &mimeName)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'plainTextMimeType'.
+    &mimeName)': leans on
+    'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*,
+    QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMimeDatabasePrivate.parents' has no cute function yet. Qt's "
         "'QStringList QMimeDatabasePrivate::parents(const QString "
-        "&mimeName)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'plainTextMimeType'.")
+        "&mimeName)': leans on "
+        "'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate*, "
+        "QMimeXMLProvider::InternalDatabaseEnum)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def providers(*__, **_) -> Never:

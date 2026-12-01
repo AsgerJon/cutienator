@@ -146,6 +146,9 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleGravity'
+  #  The signals Qt declares in QQuick3DParticleGravity, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('magnitudeChanged', 'directionChanged')
 
   #  What C++ makes a QQuick3DParticleGravity of, unasked, where a
   #  QQuick3DParticleGravity is taken: the one argument of each constructor

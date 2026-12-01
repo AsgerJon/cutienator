@@ -48,7 +48,7 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickFolderListModel that has a ritual and that
-  Python can call so far, 63 names in all: 'metaObject', 'tr', 'rowCount',
+  Python can call so far, 64 names in all: 'metaObject', 'tr', 'rowCount',
   'index', 'data', 'roleNames', 'count', 'folder', 'setFolder', 'rootFolder',
   'setRootFolder', 'parentFolder', 'nameFilters', 'setNameFilters',
   'sortField', 'setSortField', 'sortReversed', 'setSortReversed',
@@ -63,8 +63,8 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
   'showFilesChanged', 'showDirsChanged', 'showDirsFirstChanged',
   'showDotAndDotDotChanged', 'showDotChanged', 'showDotDotChanged',
   'showHiddenChanged', 'showOnlyReadableChanged', 'caseSensitiveChanged',
-  'sortCaseSensitiveChanged', 'countChanged', 'statusChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'sortCaseSensitiveChanged', 'countChanged', 'statusChanged', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,11 +75,9 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickFolderListModel::~QQuickFolderListModel()': the destructor:
     Python never removes a C++ QQuickFolderListModel.
-  - Qt's 'QQuickFolderListModelPrivate *QQuickFolderListModel::d_func()':
-    gives 'QQuickFolderListModelPrivate', which has no cute class yet.
   - Qt's 'const QQuickFolderListModelPrivate *QQuickFolderListModel::d_func()
-    const': gives 'QQuickFolderListModelPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickFolderListModelPrivate
+    *QQuickFolderListModel::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -197,6 +195,16 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFolderListModel'
+  #  The signals Qt declares in QQuickFolderListModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'folderChanged', 'rowCountChanged', 'rootFolderChanged',
+      'nameFilterChanged', 'sortFieldChanged', 'sortReversedChanged',
+      'showFilesChanged', 'showDirsChanged', 'showDirsFirstChanged',
+      'showDotAndDotDotChanged', 'showDotChanged', 'showDotDotChanged',
+      'showHiddenChanged', 'showOnlyReadableChanged', 'caseSensitiveChanged',
+      'sortCaseSensitiveChanged', 'countChanged', 'statusChanged',
+  )
 
   #  What C++ makes a QQuickFolderListModel of, unasked, where a
   #  QQuickFolderListModel is taken: the one argument of each constructor Qt
@@ -1301,3 +1309,20 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickFolderListModel::statusChanged()
     self.uglySide.call('ritual_ZN21QQuickFolderListModel13statusChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFolderListModelPrivate
+    *QQuickFolderListModel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickfolderlistmodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFolderListModelPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickFolderListModelPrivate *QQuickFolderListModel::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickFolderListModel6d_funcEv')

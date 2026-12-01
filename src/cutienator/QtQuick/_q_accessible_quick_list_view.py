@@ -54,16 +54,9 @@ class QAccessibleQuickListView(QAccessibleQuickItem, QAccessibleViewportInterfac
   -----------
 
   Every function of Qt's QAccessibleQuickListView that has a ritual and that
-  Python can call so far, 6 names in all: 'contentSize', 'position',
-  'viewportSize', 'isIndexed', 'setPosition', 'listView'. It can be made from
-  Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleQuickListView::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
+  Python can call so far, 7 names in all: 'contentSize', 'position',
+  'viewportSize', 'isIndexed', 'setPosition', 'listView', 'interface_cast'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -302,3 +295,36 @@ class QAccessibleQuickListView(QAccessibleQuickItem, QAccessibleViewportInterfac
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleQuickListView::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequicklistview.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleQuickListView::interface_cast(QAccessible::
+    #      InterfaceType t)
+    ritual = (
+        'ritual_ZN24QAccessibleQuickListView14interface_castEN11QAccessible'
+        '13InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QAccessibleQuickListView14interface_castEN11QAcce'
+          'ssible13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)

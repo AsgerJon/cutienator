@@ -12,6 +12,7 @@ QQmlBoundSignal binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -60,17 +61,17 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   can call so far, 5 names in all: 'removeFromObject', 'expression',
   'takeExpression', 'setEnabled', 'addToObject'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QQmlBoundSignal that
-  Python can read are attributes, 2 in all: 'm_nextSignal', 'm_enabled'; see
-  the section 'NAMESPACE'.
+  Python can read are attributes, 3 in all: 'm_prevSignal', 'm_nextSignal',
+  'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlBoundSignal::~QQmlBoundSignal()': the destructor: Python
     removes its C++ QQmlBoundSignal by it, and has no other use for it.
-  - Qt's 'reads the data member QQmlBoundSignal **
-    QQmlBoundSignal::m_prevSignal': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member QQmlBoundSignal **
+    QQmlBoundSignal::m_prevSignal': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -113,6 +114,7 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_prevSignal = Field()
   m_nextSignal = Field()
   m_enabled = Field()
 
@@ -121,6 +123,15 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_prevSignal.GET
+  def _getM_prevSignal(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlBoundSignal **
+    QQmlBoundSignal::m_prevSignal'.
+    """
+    #  reads the data member QQmlBoundSignal ** QQmlBoundSignal::m_prevSignal
+    return self.uglySide.call('ritual_get_15QQmlBoundSignal12m_prevSignal')
 
   @m_nextSignal.GET
   def _getM_nextSignal(self) -> Optional[QQmlBoundSignal]:

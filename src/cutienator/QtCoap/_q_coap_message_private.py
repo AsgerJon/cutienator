@@ -35,6 +35,10 @@ class QCoapMessagePrivate(QSharedData):
   It is built on the cute 'QSharedData', as Qt's QCoapMessagePrivate is built
   on Qt's QSharedData, and has everything that class has.
 
+  C++ hands a QCoapMessagePrivate around as a copy, so every C++
+  QCoapMessagePrivate behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -48,10 +52,13 @@ class QCoapMessagePrivate(QSharedData):
   ------------------------------------------
 
   - Qt's 'QCoapMessagePrivate::~QCoapMessagePrivate()': the destructor:
-    Python never removes a C++ QCoapMessagePrivate.
+    Python removes its C++ QCoapMessagePrivate by it, and has no other use
+    for it.
   - Qt's 'QList<QCoapOption>::const_iterator
     QCoapMessagePrivate::findOption(QCoapOption::OptionName name) const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QList<QCoapOption>::const_iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
 
   What to expect
   --------------
@@ -63,7 +70,8 @@ class QCoapMessagePrivate(QSharedData):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QCoapMessagePrivate.
+  - A function giving a QCoapMessagePrivate back gives a copy the ritual made
+    for Python, in a new cute QCoapMessagePrivate.
   - Each name of Qt's QCoapMessagePrivate that has no cute function yet,
     'findOption', holds a function that raises 'NotImplementedError', and its
     docstring says why.
@@ -103,6 +111,11 @@ class QCoapMessagePrivate(QSharedData):
            ()),
       ),
   }
+
+  #  Qt's '~QCoapMessagePrivate()'. Naming it makes this a value class:
+  #  Python owns every C++ QCoapMessagePrivate behind a cute one, and removes
+  #  it by this ritual.
+  __delete_ritual__ = 'ritual_ZN19QCoapMessagePrivateD1Ev'
 
   #  Fallback Variables
 
@@ -300,6 +313,18 @@ class QCoapMessagePrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoapMessagePrivate:
+    """
+    Gives a new QCoapMessagePrivate made by Qt's copy constructor: a C++
+    QCoapMessagePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCoapMessagePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapMessagePrivate:
+    """As '__copy__': C++ copies a QCoapMessagePrivate whole."""
+    return QCoapMessagePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,13 +369,13 @@ class QCoapMessagePrivate(QSharedData):
     ----------
 
     other : QCoapMessagePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QCoapMessagePrivate, which stays
+      Python's own.
     """
     #  QCoapMessagePrivate::QCoapMessagePrivate(const QCoapMessagePrivate
     #      &other)
     self._noteCreation(QCoapMessagePrivate, lambda: Rituals.call(
-        'ritual_ZN19QCoapMessagePrivateC1ERKS_', self._addressOf(other),
+        'ritual_ZN19QCoapMessagePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,10 +403,15 @@ class QCoapMessagePrivate(QSharedData):
     """
     Qt's 'QList<QCoapOption>::const_iterator
     QCoapMessagePrivate::findOption(QCoapOption::OptionName name) const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QList<QCoapOption>::const_iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCoapMessagePrivate.findOption' has no cute function yet. Qt's "
         "'QList<QCoapOption>::const_iterator "
         "QCoapMessagePrivate::findOption(QCoapOption::OptionName name) "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QList<QCoapOption>::const_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")

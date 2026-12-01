@@ -17,6 +17,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QVersionTag(CuteMixin, metaclass=MetaCute):
   """
@@ -31,20 +34,19 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtPrivate::QVersionTag yet. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QtPrivate::QVersionTag
-  that Python can read are attributes, 1 in all: 'version'; see the section
-  'NAMESPACE'.
+  in 2 ways; see '__init__'. The data members of Qt's QtPrivate::QVersionTag
+  that Python can read are attributes, 2 in all: 'symbol', 'version'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtPrivate::QVersionTag::QVersionTag(const void *sym, int
-    currentVersion)': names 'void', which has no cute class yet.
   - Qt's 'QtPrivate::QVersionTag::~QVersionTag()': the destructor: Python
     removes its C++ QtPrivate::QVersionTag by it, and has no other use for
     it.
-  - Qt's 'reads the data member const void * QtPrivate::QVersionTag::symbol':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member const void *
+    QtPrivate::QVersionTag::symbol': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -87,6 +89,7 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  symbol = Field()
   version = Field()
 
   #  Virtual Variables
@@ -94,6 +97,14 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @symbol.GET
+  def _getSymbol(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QtPrivate::QVersionTag::symbol'.
+    """
+    #  reads the data member const void * QtPrivate::QVersionTag::symbol
+    return self.uglySide.call('ritual_get_9QtPrivate11QVersionTag6symbol')
 
   @version.GET
   def _getVersion(self) -> int:
@@ -162,6 +173,34 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QVersionTag, lambda: Rituals.call(
         'ritual_ZN9QtPrivate11QVersionTagC1ERKS0_', self._valueOf(other),
+    ))
+
+  @overload(object, int)
+  def __init__(self, sym: object, currentVersion: int) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::QVersionTag::QVersionTag(const
+    void *sym, int currentVersion)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qversiontag.html#QVersionTag
+
+    Parameters
+    ----------
+
+    sym : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    currentVersion : int
+      Passed on as it is.
+    """
+    #  QtPrivate::QVersionTag::QVersionTag(const void *sym, int
+    #      currentVersion)
+    sym = self._memoryOf(sym, None, False)
+    self._noteCreation(QVersionTag, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate11QVersionTagC1EPKvi', sym[0], currentVersion,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

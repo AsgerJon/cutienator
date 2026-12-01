@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -118,6 +119,440 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     SkyTextureQualityHigh = Kee[int](2)
     SkyTextureQualityVeryHigh = Kee[int](3)
 
+  #  The classes Qt writes inside ProceduralSkyTextureData, each a class in
+  #  here as in C++.
+
+  class LinearColor(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's ProceduralSkyTextureData::LinearColor: a plain
+    Python object standing in front of one C++
+    ProceduralSkyTextureData::LinearColor.
+
+    C++ hands a ProceduralSkyTextureData::LinearColor around as a copy, so
+    every C++ ProceduralSkyTextureData::LinearColor behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's ProceduralSkyTextureData::LinearColor that has a
+    ritual and that Python can call so far, 5 names in all: 'interpolate',
+    'blend', 'toRGBE9995', 'toRGBA8', 'toRGBE8'. It can be made from Python,
+    in 3 ways; see '__init__'. The data members of Qt's
+    ProceduralSkyTextureData::LinearColor that Python can read are
+    attributes, 4 in all: 'r', 'g', 'b', 'a'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'ProceduralSkyTextureData::LinearColor::~LinearColor()': the
+      destructor: Python removes its C++
+      ProceduralSkyTextureData::LinearColor by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ ProceduralSkyTextureData::LinearColor is created at the first
+      use, not by 'ProceduralSkyTextureData::LinearColor(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a ProceduralSkyTextureData::LinearColor back gives a
+      copy the ritual made for Python, in a new cute
+      ProceduralSkyTextureData::LinearColor.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QColor = WAIT['QColor']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'ProceduralSkyTextureData::LinearColor'
+
+    #  What C++ makes a ProceduralSkyTextureData::LinearColor of, unasked,
+    #  where a ProceduralSkyTextureData::LinearColor is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a ProceduralSkyTextureData::LinearColor is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QColor',)
+
+    #  Qt's '~ProceduralSkyTextureData::LinearColor()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  ProceduralSkyTextureData::LinearColor behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN24ProceduralSkyTextureData11LinearColorD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's ProceduralSkyTextureData::LinearColor, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    r = Field()
+    g = Field()
+    b = Field()
+    a = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @r.GET
+    def _getR(self) -> float:
+      """
+      Reads Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::r'.
+      """
+      #  reads the data member float ProceduralSkyTextureData::LinearColor::r
+      return self.uglySide.call(
+          'ritual_get_24ProceduralSkyTextureData11LinearColor1r',
+      )
+
+    @g.GET
+    def _getG(self) -> float:
+      """
+      Reads Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::g'.
+      """
+      #  reads the data member float ProceduralSkyTextureData::LinearColor::g
+      return self.uglySide.call(
+          'ritual_get_24ProceduralSkyTextureData11LinearColor1g',
+      )
+
+    @b.GET
+    def _getB(self) -> float:
+      """
+      Reads Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::b'.
+      """
+      #  reads the data member float ProceduralSkyTextureData::LinearColor::b
+      return self.uglySide.call(
+          'ritual_get_24ProceduralSkyTextureData11LinearColor1b',
+      )
+
+    @a.GET
+    def _getA(self) -> float:
+      """
+      Reads Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::a'.
+      """
+      #  reads the data member float ProceduralSkyTextureData::LinearColor::a
+      return self.uglySide.call(
+          'ritual_get_24ProceduralSkyTextureData11LinearColor1a',
+      )
+
+    @overload(THIS, float)
+    def interpolate(
+        self,
+        color: ProceduralSkyTextureData.LinearColor,
+        value: float,
+    ) -> ProceduralSkyTextureData.LinearColor:
+      """
+      Calls Qt's 'LinearColor
+      ProceduralSkyTextureData::LinearColor::interpolate(const LinearColor
+      &color, float value) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+
+      Parameters
+      ----------
+
+      color : ProceduralSkyTextureData.LinearColor
+        Passed on as a value: Qt reads the C++
+        ProceduralSkyTextureData::LinearColor, which stays Python's own.
+
+      value : float
+        Passed on as it is.
+
+      Returns
+      -------
+
+      ProceduralSkyTextureData.LinearColor
+        A new cute ProceduralSkyTextureData::LinearColor around the copy Qt
+        gave back. Python owns it.
+      """
+      #  LinearColor ProceduralSkyTextureData::LinearColor::interpolate(const
+      #      LinearColor &color, float value) const
+      address = self.uglySide.call(
+          'ritual_ZNK24ProceduralSkyTextureData11LinearColor11interpolateER'
+          'KS0_f',
+          self._valueOf(color), value,
+      )
+      return ProceduralSkyTextureData.LinearColor._cuteOwning(address)
+
+    @overload(THIS)
+    def blend(
+        self,
+        color: ProceduralSkyTextureData.LinearColor,
+    ) -> ProceduralSkyTextureData.LinearColor:
+      """
+      Calls Qt's 'LinearColor
+      ProceduralSkyTextureData::LinearColor::blend(const LinearColor &color)
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html#blend
+
+      Parameters
+      ----------
+
+      color : ProceduralSkyTextureData.LinearColor
+        Passed on as a value: Qt reads the C++
+        ProceduralSkyTextureData::LinearColor, which stays Python's own.
+
+      Returns
+      -------
+
+      ProceduralSkyTextureData.LinearColor
+        A new cute ProceduralSkyTextureData::LinearColor around the copy Qt
+        gave back. Python owns it.
+      """
+      #  LinearColor ProceduralSkyTextureData::LinearColor::blend(const
+      #      LinearColor &color) const
+      address = self.uglySide.call(
+          'ritual_ZNK24ProceduralSkyTextureData11LinearColor5blendERKS0_',
+          self._valueOf(color),
+      )
+      return ProceduralSkyTextureData.LinearColor._cuteOwning(address)
+
+    def toRGBE9995(self) -> int:
+      """
+      Calls Qt's 'quint32 ProceduralSkyTextureData::LinearColor::toRGBE9995()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+      """
+      #  quint32 ProceduralSkyTextureData::LinearColor::toRGBE9995() const
+      return self.uglySide.call(
+          'ritual_ZNK24ProceduralSkyTextureData11LinearColor10toRGBE9995Ev',
+      )
+
+    def toRGBA8(self) -> int:
+      """
+      Calls Qt's 'quint32 ProceduralSkyTextureData::LinearColor::toRGBA8()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+      """
+      #  quint32 ProceduralSkyTextureData::LinearColor::toRGBA8() const
+      return self.uglySide.call(
+          'ritual_ZNK24ProceduralSkyTextureData11LinearColor7toRGBA8Ev',
+      )
+
+    def toRGBE8(self) -> int:
+      """
+      Calls Qt's 'quint32 ProceduralSkyTextureData::LinearColor::toRGBE8()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+      """
+      #  quint32 ProceduralSkyTextureData::LinearColor::toRGBE8() const
+      return self.uglySide.call(
+          'ritual_ZNK24ProceduralSkyTextureData11LinearColor7toRGBE8Ev',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @r.SET
+    def _setR(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::r'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('r', value, int, float)
+      #  writes the data member float
+      #      ProceduralSkyTextureData::LinearColor::r
+      self.uglySide.call(
+          'ritual_set_24ProceduralSkyTextureData11LinearColor1r', value,
+      )
+
+    @g.SET
+    def _setG(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::g'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('g', value, int, float)
+      #  writes the data member float
+      #      ProceduralSkyTextureData::LinearColor::g
+      self.uglySide.call(
+          'ritual_set_24ProceduralSkyTextureData11LinearColor1g', value,
+      )
+
+    @b.SET
+    def _setB(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::b'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('b', value, int, float)
+      #  writes the data member float
+      #      ProceduralSkyTextureData::LinearColor::b
+      self.uglySide.call(
+          'ritual_set_24ProceduralSkyTextureData11LinearColor1b', value,
+      )
+
+    @a.SET
+    def _setA(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      ProceduralSkyTextureData::LinearColor::a'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('a', value, int, float)
+      #  writes the data member float
+      #      ProceduralSkyTextureData::LinearColor::a
+      self.uglySide.call(
+          'ritual_set_24ProceduralSkyTextureData11LinearColor1a', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> LinearColor:
+      """
+      Gives a new ProceduralSkyTextureData::LinearColor made by Qt's copy
+      constructor: a C++ ProceduralSkyTextureData::LinearColor of its own,
+      which Python owns, holding what this one holds.
+      """
+      return ProceduralSkyTextureData.LinearColor(self)
+
+    def __deepcopy__(self, memo: dict) -> LinearColor:
+      """As '__copy__': C++ copies a ProceduralSkyTextureData::LinearColor whole."""
+      return ProceduralSkyTextureData.LinearColor(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QColor)
+    def __init__(self, color: QColor) -> None:
+      """
+      Notes what was given, for Qt's
+      'ProceduralSkyTextureData::LinearColor::LinearColor(const QColor
+      &color)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+
+      Parameters
+      ----------
+
+      color : QColor
+        Passed on as a value: Qt reads the C++ QColor, which stays Python's
+        own.
+      """
+      #  ProceduralSkyTextureData::LinearColor::LinearColor(const QColor
+      #      &color)
+      self._noteCreation(
+          ProceduralSkyTextureData.LinearColor, lambda: Rituals.call(
+              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERK6QColor',
+              self._valueOf(color),
+          ))
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'ProceduralSkyTextureData::LinearColor::LinearColor()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+      """
+      #  ProceduralSkyTextureData::LinearColor::LinearColor()
+      self._noteCreation(
+          ProceduralSkyTextureData.LinearColor, lambda: Rituals.call(
+              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: ProceduralSkyTextureData.LinearColor) -> None:
+      """
+      Notes what was given, for Qt's
+      'ProceduralSkyTextureData::LinearColor::LinearColor(const
+      ProceduralSkyTextureData::LinearColor &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/proceduralskytexturedata-linearcolor.html
+
+      Parameters
+      ----------
+
+      other : ProceduralSkyTextureData.LinearColor
+        Passed on as a value: Qt reads the C++
+        ProceduralSkyTextureData::LinearColor, which stays Python's own.
+      """
+      #  ProceduralSkyTextureData::LinearColor::LinearColor(const
+      #      ProceduralSkyTextureData::LinearColor &other)
+      self._noteCreation(
+          ProceduralSkyTextureData.LinearColor, lambda: Rituals.call(
+              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +608,16 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ProceduralSkyTextureData'
+  #  The signals Qt declares in ProceduralSkyTextureData, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'skyTopColorChanged', 'skyHorizonColorChanged', 'skyCurveChanged',
+      'skyEnergyChanged', 'groundBottomColorChanged',
+      'groundHorizonColorChanged', 'groundCurveChanged',
+      'groundEnergyChanged', 'sunColorChanged', 'sunLatitudeChanged',
+      'sunLongitudeChanged', 'sunAngleMinChanged', 'sunAngleMaxChanged',
+      'sunCurveChanged', 'sunEnergyChanged', 'textureQualityChanged',
+  )
 
   #  A C++ ProceduralSkyTextureData Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

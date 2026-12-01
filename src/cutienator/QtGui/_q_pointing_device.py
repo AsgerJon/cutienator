@@ -212,6 +212,9 @@ class QPointingDevice(QInputDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPointingDevice'
+  #  The signals Qt declares in QPointingDevice, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('grabChanged',)
 
   #  What C++ makes a QPointingDevice of, unasked, where a QPointingDevice is
   #  taken: the one argument of each constructor Qt does not declare

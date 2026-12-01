@@ -57,14 +57,15 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlMetaTypeData that has a ritual and that Python
-  can call so far, 10 names in all: 'registerType', 'findTypeModule',
+  can call so far, 11 names in all: 'registerType', 'findTypeModule',
   'registerModuleTypes', 'propertyCacheForVersion',
   'setPropertyCacheForVersion', 'propertyCache',
-  'findPropertyCacheInCompositeTypes', 'recordTypeRegFailure',
-  'clearCompositeTypes', 'clearCompositeMetaTypes'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QQmlMetaTypeData
-  that Python can read are attributes, 3 in all: 'types', 'idToType',
-  'metaTypeToValueType'; see the section 'NAMESPACE'.
+  'findPropertyCacheInCompositeTypes', 'setTypeRegistrationFailures',
+  'recordTypeRegFailure', 'clearCompositeTypes', 'clearCompositeMetaTypes'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQmlMetaTypeData that Python can read are attributes, 3 in all:
+  'types', 'metaTypeToValueType', 'm_typeRegistrationFailures'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,15 +77,16 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     t, const QQmlMetaTypeData::CompositeTypes::const_iterator &iter)': names
     'QQmlMetaTypeData::CompositeTypes::const_iterator', which has no cute
     class yet.
-  - Qt's 'void QQmlMetaTypeData::setTypeRegistrationFailures(QStringList
-    *failures)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QQmlMetaTypeData::clearCompositeType(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': names
     'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
     class yet.
-  - Qt's 'reads the data member QStringList *
-    QQmlMetaTypeData::m_typeRegistrationFailures': gives 'QList<QString>',
-    which has no cute class yet.
+  - Qt's 'reads the data member Ids QQmlMetaTypeData::idToType': a map to
+    'QQmlTypePrivate', whose class has no rituals of that map, so its cute
+    class makes no kind of map of it.
+  - Qt's 'writes the data member QStringList *
+    QQmlMetaTypeData::m_typeRegistrationFailures': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -107,9 +109,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     for Python, in a new cute QQmlMetaTypeData.
   - Each name of Qt's QQmlMetaTypeData that has no cute function yet,
     'addTypeModule', 'clearCompositeType',
-    'propertyCacheForPotentialInlineComponentType',
-    'setTypeRegistrationFailures', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'propertyCacheForPotentialInlineComponentType', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlMetaTypeData, each a class in here as
@@ -883,8 +884,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   types = Field()
-  idToType = Field()
   metaTypeToValueType = Field()
+  m_typeRegistrationFailures = Field()
 
   #  Virtual Variables
 
@@ -904,19 +905,6 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_16QQmlMetaTypeData5types')
     return QList[QQmlMetaTypeData.Type]._cuteInside(address, self)
 
-  @idToType.GET
-  def _getIdToType(self) -> QHash[int, QQmlTypePrivate]:
-    """
-    Reads Qt's data member 'QQmlMetaTypeData::Ids QQmlMetaTypeData::idToType'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QQmlMetaTypeData. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member Ids QQmlMetaTypeData::idToType
-    address = self.uglySide.call('ritual_get_16QQmlMetaTypeData8idToType')
-    from . import QQmlTypePrivate
-    return QHash[int, QQmlTypePrivate]._cuteInside(address, self)
-
   @metaTypeToValueType.GET
   def _getMetaTypeToValueType(self) -> QHash[int, QQmlValueType]:
     """
@@ -932,6 +920,18 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlValueType
     return QHash[int, QQmlValueType]._cuteInside(address, self)
+
+  @m_typeRegistrationFailures.GET
+  def _getM_typeRegistrationFailures(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QStringList *
+    QQmlMetaTypeData::m_typeRegistrationFailures'.
+    """
+    #  reads the data member QStringList *
+    #      QQmlMetaTypeData::m_typeRegistrationFailures
+    return self.uglySide.call(
+        'ritual_get_16QQmlMetaTypeData26m_typeRegistrationFailures',
+    )
 
   @overload(int, QTypeRevision)
   def propertyCacheForVersion(
@@ -1030,23 +1030,6 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
         'ritual_set_16QQmlMetaTypeData5types', self._valueOf(value),
     )
 
-  @idToType.SET
-  def _setIdToType(self, value: QHash[int, QQmlTypePrivate]) -> None:
-    """
-    Writes Qt's data member 'QQmlMetaTypeData::Ids
-    QQmlMetaTypeData::idToType'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QQmlTypePrivate
-    if isinstance(value, (list, tuple)):
-      value = QHash[int, QQmlTypePrivate](value)
-    if not isinstance(value, QHash[int, QQmlTypePrivate]):
-      raise TypeException('idToType', value, QHash[int, QQmlTypePrivate])
-    #  writes the data member Ids QQmlMetaTypeData::idToType
-    self.uglySide.call(
-        'ritual_set_16QQmlMetaTypeData8idToType', self._valueOf(value),
-    )
-
   @metaTypeToValueType.SET
   def _setMetaTypeToValueType(
       self,
@@ -1104,6 +1087,31 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QQmlMetaTypeData26setPropertyCacheForVersionEi13QTypeRe'
         'visionRKN17QQmlPropertyCache8ConstPtrE',
         index, self._valueOf(version), self._valueOf(cache),
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def setTypeRegistrationFailures(self, failures: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlMetaTypeData::setTypeRegistrationFailures(QStringList *failures)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatypedata.html#setTypeRegistrationFailures
+
+    Parameters
+    ----------
+
+    failures : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QQmlMetaTypeData::setTypeRegistrationFailures(QStringList
+    #      *failures)
+    self.uglySide.call(
+        'ritual_ZN16QQmlMetaTypeData27setTypeRegistrationFailuresEP5QListI7'
+        'QStringE',
+        failures,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1406,15 +1414,3 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
         "aType t, const QQmlMetaTypeData::CompositeTypes::const_iterator "
         "&iter)': names 'QQmlMetaTypeData::CompositeTypes::const_iterator', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def setTypeRegistrationFailures(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlMetaTypeData::setTypeRegistrationFailures(QStringList
-    *failures)': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaTypeData.setTypeRegistrationFailures' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlMetaTypeData::setTypeRegistrationFailures(QStringList "
-        "*failures)': names 'QStringList', which has no cute class yet.")

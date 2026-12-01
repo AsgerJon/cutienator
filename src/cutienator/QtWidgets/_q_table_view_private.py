@@ -20,11 +20,12 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QList, QMetaObject
 from . import QAbstractItemViewPrivate, QSpanCollection, QStyleOptionViewItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QBitArray, QItemSelectionRange, QModelIndex, QRect
   from ..QtGui import QPainter, QRegion
@@ -70,11 +71,11 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   'nextActiveVisualRow', 'nextActiveVisualColumn', 'visualSpanRect',
   'selectRow', 'selectColumn', 'updateSpanInsertedRows',
   'updateSpanInsertedColumns', 'updateSpanRemovedRows',
-  'updateSpanRemovedColumns', 'sortIndicatorChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QTableViewPrivate that Python can read are
-  attributes, 12 in all: 'showGrid', 'gridStyle', 'columnsToUpdate',
-  'rowsToUpdate', 'horizontalHeader', 'verticalHeader',
+  'updateSpanRemovedColumns', 'sortIndicatorChanged'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QTableViewPrivate that Python can read are attributes, 13 in all:
+  'showGrid', 'gridStyle', 'columnsToUpdate', 'rowsToUpdate',
+  'horizontalHeader', 'verticalHeader', 'cornerWidget',
   'cornerWidgetConnection', 'selectionmodelConnection', 'sortingEnabled',
   'geometryRecursionBlock', 'visualCursor', 'spans'; see the section
   'NAMESPACE'.
@@ -84,16 +85,16 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
 
   - Qt's 'const QTableView *QTableViewPrivate::q_func() const': takes in
     Python what 'QTableView *QTableViewPrivate::q_func()' takes.
-  - Qt's 'reads the data member QTableCornerButton *
-    QTableViewPrivate::cornerWidget': gives 'QTableCornerButton', which has
-    no cute class yet.
+  - Qt's 'writes the data member QTableCornerButton *
+    QTableViewPrivate::cornerWidget': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 43 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QAbstractItemViewPrivate.
+  1 of the 43 functions Qt declares: 1 leans on 'vtable for
+  QTableCornerButton', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -106,9 +107,6 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTableViewPrivate.
-  - Each name of Qt's QTableViewPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QTableViewPrivate, each a class in here as in
@@ -157,6 +155,7 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   rowsToUpdate = Field()
   horizontalHeader = Field()
   verticalHeader = Field()
+  cornerWidget = Field()
   cornerWidgetConnection = Field()
   selectionmodelConnection = Field()
   sortingEnabled = Field()
@@ -241,6 +240,16 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
     )
     from . import QHeaderView
     return QHeaderView._cuteAt(address)
+
+  @cornerWidget.GET
+  def _getCornerWidget(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QTableCornerButton *
+    QTableViewPrivate::cornerWidget'.
+    """
+    #  reads the data member QTableCornerButton *
+    #      QTableViewPrivate::cornerWidget
+    return self.uglySide.call('ritual_get_17QTableViewPrivate12cornerWidget')
 
   @cornerWidgetConnection.GET
   def _getCornerWidgetConnection(self) -> QMetaObject.Connection:
@@ -1288,20 +1297,19 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTableViewPrivate::QTableViewPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's 'QTableViewPrivate::QTableViewPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtableviewprivate.html#QTableViewPrivate
     """
-    raise NotImplementedError(
-        "'QTableViewPrivate.__init__' has no cute function yet. Qt's "
-        "'QTableViewPrivate::QTableViewPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QTableViewPrivate::QTableViewPrivate()
+    self._noteCreation(QTableViewPrivate, lambda: Rituals.call(
+        'ritual_ZN17QTableViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

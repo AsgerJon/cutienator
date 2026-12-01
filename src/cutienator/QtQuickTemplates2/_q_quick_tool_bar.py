@@ -46,9 +46,9 @@ class QQuickToolBar(QQuickPane):
   -----------
 
   Every function of Qt's QQuickToolBar that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'position', 'setPosition',
-  'positionChanged', 'defaultFont', 'accessibleRole'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'position', 'setPosition',
+  'positionChanged', 'defaultFont', 'accessibleRole', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +57,8 @@ class QQuickToolBar(QQuickPane):
     inner workings.
   - Qt's 'int QQuickToolBar::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickToolBarPrivate *QQuickToolBar::d_func()': gives
-    'QQuickToolBarPrivate', which has no cute class yet.
-  - Qt's 'const QQuickToolBarPrivate *QQuickToolBar::d_func() const': gives
-    'QQuickToolBarPrivate', which has no cute class yet.
+  - Qt's 'const QQuickToolBarPrivate *QQuickToolBar::d_func() const': takes
+    in Python what 'QQuickToolBarPrivate *QQuickToolBar::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -149,6 +147,9 @@ class QQuickToolBar(QQuickPane):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickToolBar'
+  #  The signals Qt declares in QQuickToolBar, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('positionChanged',)
 
   #  Fallback Variables
 
@@ -323,3 +324,19 @@ class QQuickToolBar(QQuickPane):
     """
     #  void QQuickToolBar::positionChanged()
     self.uglySide.call('ritual_ZN13QQuickToolBar15positionChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickToolBarPrivate *QQuickToolBar::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktoolbar.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickToolBarPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickToolBarPrivate *QQuickToolBar::d_func()
+    return self.uglySide.call('ritual_ZN13QQuickToolBar6d_funcEv')

@@ -48,15 +48,16 @@ class QAbstractProxyModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QAbstractProxyModel that has a ritual and that
-  Python can call so far, 34 names in all: 'metaObject', 'tr',
+  Python can call so far, 35 names in all: 'metaObject', 'tr',
   'setSourceModel', 'sourceModel', 'mapToSource', 'mapFromSource',
   'mapSelectionToSource', 'mapSelectionFromSource', 'submit', 'revert',
   'data', 'headerData', 'itemData', 'flags', 'setData', 'setItemData',
   'setHeaderData', 'clearItemData', 'buddy', 'canFetchMore', 'fetchMore',
   'sort', 'span', 'hasChildren', 'sibling', 'mimeData', 'canDropMimeData',
   'dropMimeData', 'mimeTypes', 'supportedDragActions',
-  'supportedDropActions', 'roleNames', 'sourceModelChanged', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'supportedDropActions', 'roleNames', 'sourceModelChanged',
+  'createSourceIndex', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,11 +69,9 @@ class QAbstractProxyModel(QAbstractItemModel):
   - Qt's 'QAbstractProxyModel::~QAbstractProxyModel()': the destructor:
     Python never removes a C++ QAbstractProxyModel.
   - Qt's 'QBindable<QAbstractItemModel *>
-    QAbstractProxyModel::bindableSourceModel()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QModelIndex QAbstractProxyModel::createSourceIndex(int row, int
-    col, void *internalPtr) const': names 'void', which has no cute class
-    yet.
+    QAbstractProxyModel::bindableSourceModel()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'const QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()
     const': takes in Python what 'QAbstractProxyModelPrivate
     *QAbstractProxyModel::d_func()' takes.
@@ -97,7 +96,7 @@ class QAbstractProxyModel(QAbstractItemModel):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractProxyModel that has no cute function yet,
-    'bindableSourceModel', 'createSourceIndex', holds a function that raises
+    'bindableSourceModel', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -155,6 +154,9 @@ class QAbstractProxyModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractProxyModel'
+  #  The signals Qt declares in QAbstractProxyModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('sourceModelChanged',)
 
   #  A C++ QAbstractProxyModel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -848,6 +850,52 @@ class QAbstractProxyModel(QAbstractItemModel):
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
+  @overload(int, int, object)
+  def createSourceIndex(
+      self,
+      row: int,
+      col: int,
+      internalPtr: object,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QAbstractProxyModel::createSourceIndex(int row,
+    int col, void *internalPtr) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractproxymodel.html#createSourceIndex
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    col : int
+      Passed on as it is.
+
+    internalPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QAbstractProxyModel::createSourceIndex(int row, int col,
+    #      void *internalPtr) const
+    internalPtr = self._memoryOf(internalPtr, None, True)
+    address = self.uglySide.call(
+        'ritual_ZNK19QAbstractProxyModel17createSourceIndexEiiPv',
+        row, col, internalPtr[0],
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1279,24 +1327,14 @@ class QAbstractProxyModel(QAbstractItemModel):
   def bindableSourceModel(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractItemModel *>
-    QAbstractProxyModel::bindableSourceModel()': gives a type Python has no
-    way to take yet.
+    QAbstractProxyModel::bindableSourceModel()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractProxyModel.bindableSourceModel' has no cute function "
         "yet. Qt's 'QBindable<QAbstractItemModel *> "
-        "QAbstractProxyModel::bindableSourceModel()': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def createSourceIndex(*__, **_) -> Never:
-    """
-    Qt's 'QModelIndex QAbstractProxyModel::createSourceIndex(int row, int
-    col, void *internalPtr) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractProxyModel.createSourceIndex' has no cute function yet. "
-        "Qt's 'QModelIndex QAbstractProxyModel::createSourceIndex(int row, "
-        "int col, void *internalPtr) const': names 'void', which has no "
-        "cute class yet.")
+        "QAbstractProxyModel::bindableSourceModel()': gives a binding of "
+        "Qt's properties, 'QBindable<QAbstractItemModel *>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

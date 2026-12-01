@@ -69,18 +69,18 @@ class QQmlComponentPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQmlComponentPrivate that has a ritual and that
-  Python can call so far, 27 names in all: 'q_func', 'loadUrl', 'loadedType',
+  Python can call so far, 29 names in all: 'q_func', 'loadUrl', 'loadedType',
   'completeCreate', 'initializeObjectWithInitialProperties',
   'setInitialProperties', 'unsetRequiredPropertyToQQmlError', 'ready',
-  'progress', 'hadTopLevelRequiredProperties', 'complete',
-  'removePropertyFromRequired', 'clear', 'get', 'doBeginCreate',
-  'setInitialProperty', 'createWithProperties', 'isBound',
-  'prepareLoadFromModule', 'completeLoadFromModule', 'setProgress',
-  'loadHelperType', 'hasUnsetRequiredProperties', 'requiredProperties',
-  'creator', 'engine', 'setData'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlComponentPrivate that Python can
-  read are attributes, 4 in all: 'm_engine', 'm_url', 'm_progress',
-  'm_start'; see the section 'NAMESPACE'.
+  'progress', 'hadTopLevelRequiredProperties', 'beginDeferred',
+  'completeDeferred', 'complete', 'removePropertyFromRequired', 'clear',
+  'get', 'doBeginCreate', 'setInitialProperty', 'createWithProperties',
+  'isBound', 'prepareLoadFromModule', 'completeLoadFromModule',
+  'setProgress', 'loadHelperType', 'hasUnsetRequiredProperties',
+  'requiredProperties', 'creator', 'engine', 'setData'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlComponentPrivate that Python can read are attributes, 4 in all:
+  'm_engine', 'm_url', 'm_progress', 'm_start'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +98,6 @@ class QQmlComponentPrivate(QObjectPrivate):
   - Qt's 'void QQmlComponentPrivate::fromTypeData(const
     QQmlRefPointer<QQmlTypeData> &data)': names
     'QQmlRefPointer<QQmlTypeData>', which has no cute class yet.
-  - Qt's 'void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate
-    *enginePriv, QObject *object, DeferredState *deferredState)': names
-    'QQmlComponentPrivate::DeferredState', which has no cute class yet.
-  - Qt's 'void QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate
-    *enginePriv, DeferredState *deferredState)': names
-    'QQmlComponentPrivate::DeferredState', which has no cute class yet.
   - Qt's 'void
     QQmlComponentPrivate::setCreationContext(QQmlRefPointer<QQmlContextData>
     creationContext)': takes a type Python has no way to hand over yet.
@@ -127,10 +121,9 @@ class QQmlComponentPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQmlComponentPrivate.
   - Each name of Qt's QQmlComponentPrivate that has no cute function yet,
-    'beginCreate', 'beginDeferred', 'compilationUnit', 'completeDeferred',
-    'fromTypeData', 'incubateObject', 'setCompilationUnit',
-    'setCreationContext', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'beginCreate', 'compilationUnit', 'fromTypeData', 'incubateObject',
+    'setCompilationUnit', 'setCreationContext', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlComponentPrivate, each a class in here as
@@ -1218,6 +1211,88 @@ class QQmlComponentPrivate(QObjectPrivate):
     return QQmlError._cuteOwning(address)
 
   @staticmethod
+  @overload(QQmlEnginePrivate, QObject, int)
+  @overload(QQmlEnginePrivate, QObject, NoneType)
+  @overload(QQmlEnginePrivate, NoneType, int)
+  @overload(QQmlEnginePrivate, NoneType, NoneType)
+  @overload(NoneType, QObject, int)
+  @overload(NoneType, QObject, NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def beginDeferred(
+      enginePriv: Optional[QQmlEnginePrivate],
+      object: Optional[QObject],
+      deferredState: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate
+    *enginePriv, QObject *object, DeferredState *deferredState)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentprivate.html#beginDeferred
+
+    Parameters
+    ----------
+
+    enginePriv : Optional[QQmlEnginePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    deferredState : Optional[int]
+      The address of a 'QQmlComponentPrivate::DeferredState', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate
+    #      *enginePriv, QObject *object, DeferredState *deferredState)
+    Rituals.call(
+        'ritual_ZN20QQmlComponentPrivate13beginDeferredEP17QQmlEnginePrivat'
+        'eP7QObjectPSt6vectorINS_17ConstructionStateESaIS5_EE',
+        CuteMixin._addressOf(enginePriv), CuteMixin._addressOf(object,
+        'QObject'), deferredState,
+    )
+
+  @staticmethod
+  @overload(QQmlEnginePrivate, int)
+  @overload(QQmlEnginePrivate, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def completeDeferred(
+      enginePriv: Optional[QQmlEnginePrivate],
+      deferredState: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate
+    *enginePriv, DeferredState *deferredState)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentprivate.html#completeDeferred
+
+    Parameters
+    ----------
+
+    enginePriv : Optional[QQmlEnginePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    deferredState : Optional[int]
+      The address of a 'QQmlComponentPrivate::DeferredState', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate
+    #      *enginePriv, DeferredState *deferredState)
+    Rituals.call(
+        'ritual_ZN20QQmlComponentPrivate16completeDeferredEP17QQmlEnginePri'
+        'vatePSt6vectorINS_17ConstructionStateESaIS3_EE',
+        CuteMixin._addressOf(enginePriv), deferredState,
+    )
+
+  @staticmethod
   @overload(QQmlEnginePrivate, ConstructionState)
   @overload(QQmlEnginePrivate, NoneType)
   @overload(NoneType, ConstructionState)
@@ -2113,20 +2188,6 @@ class QQmlComponentPrivate(QObjectPrivate):
         "a0)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
-  def beginDeferred(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate
-    *enginePriv, QObject *object, DeferredState *deferredState)': names
-    'QQmlComponentPrivate::DeferredState', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlComponentPrivate.beginDeferred' has no cute function yet. "
-        "Qt's 'void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate "
-        "*enginePriv, QObject *object, DeferredState *deferredState)': "
-        "names 'QQmlComponentPrivate::DeferredState', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def compilationUnit(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QV4::ExecutableCompilationUnit>
@@ -2138,21 +2199,6 @@ class QQmlComponentPrivate(QObjectPrivate):
         "Qt's 'QQmlRefPointer<QV4::ExecutableCompilationUnit> "
         "QQmlComponentPrivate::compilationUnit() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def completeDeferred(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate
-    *enginePriv, DeferredState *deferredState)': names
-    'QQmlComponentPrivate::DeferredState', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlComponentPrivate.completeDeferred' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate "
-        "*enginePriv, DeferredState *deferredState)': names "
-        "'QQmlComponentPrivate::DeferredState', which has no cute class yet."
-    )
 
   @staticmethod
   def fromTypeData(*__, **_) -> Never:

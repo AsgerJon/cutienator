@@ -21,7 +21,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -58,10 +57,10 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
   'setLastNormalizedLocalTime', 'isSeeking'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::ClipAnimator that Python can read are attributes,
-  12 in all: 'm_clipId', 'm_mapperId', 'm_clockId', 'm_running', 'm_loops',
-  'm_lastGlobalTimeNS', 'm_lastLocalTime', 'm_mappingData', 'm_currentLoop',
-  'm_clipFormat', 'm_normalizedLocalTime', 'm_lastNormalizedLocalTime'; see
-  the section 'NAMESPACE'.
+  11 in all: 'm_clipId', 'm_mapperId', 'm_clockId', 'm_running', 'm_loops',
+  'm_lastGlobalTimeNS', 'm_lastLocalTime', 'm_currentLoop', 'm_clipFormat',
+  'm_normalizedLocalTime', 'm_lastNormalizedLocalTime'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +72,10 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
   - Qt's 'QVector<MappingData>
     Qt3DAnimation::Animation::ClipAnimator::mappingData() const': gives a
     type Python has no way to take yet.
+  - Qt's 'reads the data member QVector<MappingData>
+    Qt3DAnimation::Animation::ClipAnimator::m_mappingData': a list of
+    'Qt3DAnimation::Animation::MappingData', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -120,7 +123,6 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
   m_loops = Field()
   m_lastGlobalTimeNS = Field()
   m_lastLocalTime = Field()
-  m_mappingData = Field()
   m_currentLoop = Field()
   m_clipFormat = Field()
   m_normalizedLocalTime = Field()
@@ -229,22 +231,6 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
         'ritual_get_13Qt3DAnimation9Animation12ClipAnimator15m_lastLocalTim'
         'e',
     )
-
-  @m_mappingData.GET
-  def _getM_mappingData(self) -> QList[Qt3DAnimation.Animation.MappingData]:
-    """
-    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::MappingData>
-    Qt3DAnimation::Animation::ClipAnimator::m_mappingData' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this Qt3DAnimation::Animation::ClipAnimator. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QVector<MappingData>
-    #      Qt3DAnimation::Animation::ClipAnimator::m_mappingData
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9Animation12ClipAnimator13m_mappingData',
-    )
-    return QList[Qt3DAnimation.Animation.MappingData]._cuteInside(address, self)
 
   @m_currentLoop.GET
   def _getM_currentLoop(self) -> int:
@@ -593,28 +579,6 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
         'ritual_set_13Qt3DAnimation9Animation12ClipAnimator15m_lastLocalTim'
         'e',
         value,
-    )
-
-  @m_mappingData.SET
-  def _setM_mappingData(
-      self,
-      value: QList[Qt3DAnimation.Animation.MappingData],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::MappingData>
-    Qt3DAnimation::Animation::ClipAnimator::m_mappingData'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Qt3DAnimation.Animation.MappingData](value)
-    if not isinstance(value, QList[Qt3DAnimation.Animation.MappingData]):
-      raise TypeException(
-          'm_mappingData', value, QList[Qt3DAnimation.Animation.MappingData])
-    #  writes the data member QVector<MappingData>
-    #      Qt3DAnimation::Animation::ClipAnimator::m_mappingData
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9Animation12ClipAnimator13m_mappingData',
-        self._valueOf(value),
     )
 
   @m_currentLoop.SET

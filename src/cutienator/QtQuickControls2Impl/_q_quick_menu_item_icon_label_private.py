@@ -20,10 +20,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQuickIconLabelPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QKeySequence
   from ..QtQuick import QQuickItem
@@ -52,13 +53,14 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   -----------
 
   Every function of Qt's QQuickMenuItemIconLabelPrivate that has a ritual and
-  that Python can call so far, 10 names in all: 'q_func', 'hasShortcut',
-  'shortcut', 'createShortcutLabel', 'syncShortcutLabel',
+  that Python can call so far, 13 names in all: 'q_func', 'hasShortcut',
+  'shortcut', 'createShortcutLabel', 'updateShortcutLabel',
+  'syncShortcutLabel', 'destroyShortcutLabel', 'updateOrSyncShortcutLabel',
   'updateImplicitSize', 'layout', 'itemDestroyed', 'textChange',
-  'displayChange'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QQuickMenuItemIconLabelPrivate that Python can read are attributes, 2 in
-  all: 'menuItem', 'shortcutLabel'; see the section 'NAMESPACE'.
+  'displayChange'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickMenuItemIconLabelPrivate that Python can read
+  are attributes, 2 in all: 'menuItem', 'shortcutLabel'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,11 +73,6 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     the destructor: Python never removes a C++
     QQuickMenuItemIconLabelPrivate.
 
-  What has no ritual
-  ------------------
-
-  4 of the 16 functions Qt declares: 4 leans on 'QQuickIconLabelPrivate.
-
   What to expect
   --------------
 
@@ -87,10 +84,6 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickMenuItemIconLabelPrivate.
-  - Each name of Qt's QQuickMenuItemIconLabelPrivate that has no cute
-    function yet, '__init__', 'destroyShortcutLabel',
-    'updateOrSyncShortcutLabel', 'updateShortcutLabel', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,21 +233,20 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()':
-    leans on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's
+    'QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html
     """
-    raise NotImplementedError(
-        "'QQuickMenuItemIconLabelPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()':"
-        " leans on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()
+    self._noteCreation(QQuickMenuItemIconLabelPrivate, lambda: Rituals.call(
+        'ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +302,18 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
         'ritual_ZN30QQuickMenuItemIconLabelPrivate19createShortcutLabelEv',
     )
 
+  def updateShortcutLabel(self) -> bool:
+    """
+    Calls Qt's 'bool QQuickMenuItemIconLabelPrivate::updateShortcutLabel()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html
+    """
+    #  bool QQuickMenuItemIconLabelPrivate::updateShortcutLabel()
+    return self.uglySide.call(
+        'ritual_ZN30QQuickMenuItemIconLabelPrivate19updateShortcutLabelEv',
+    )
+
   def syncShortcutLabel(self) -> None:
     """
     Calls Qt's 'void QQuickMenuItemIconLabelPrivate::syncShortcutLabel()'.
@@ -320,6 +324,32 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     #  void QQuickMenuItemIconLabelPrivate::syncShortcutLabel()
     self.uglySide.call(
         'ritual_ZN30QQuickMenuItemIconLabelPrivate17syncShortcutLabelEv',
+    )
+
+  def destroyShortcutLabel(self) -> bool:
+    """
+    Calls Qt's 'bool QQuickMenuItemIconLabelPrivate::destroyShortcutLabel()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html
+    """
+    #  bool QQuickMenuItemIconLabelPrivate::destroyShortcutLabel()
+    return self.uglySide.call(
+        'ritual_ZN30QQuickMenuItemIconLabelPrivate20destroyShortcutLabelEv',
+    )
+
+  def updateOrSyncShortcutLabel(self) -> None:
+    """
+    Calls Qt's 'void
+    QQuickMenuItemIconLabelPrivate::updateOrSyncShortcutLabel()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html
+    """
+    #  void QQuickMenuItemIconLabelPrivate::updateOrSyncShortcutLabel()
+    self.uglySide.call(
+        'ritual_ZN30QQuickMenuItemIconLabelPrivate25updateOrSyncShortcutLab'
+        'elEv',
     )
 
   def updateImplicitSize(self) -> None:
@@ -369,11 +399,14 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
       object.
     """
     #  void QQuickMenuItemIconLabelPrivate::itemDestroyed(QQuickItem *item)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN30QQuickMenuItemIconLabelPrivate13itemDestroyedEP10QQuick'
-        'Item',
-        self._addressOf(item),
-    )
+        'Item')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN30QQuickMenuItemIconLabelPrivate13itemDestroyedEP10'
+          'QQuickItem')
+    self.uglySide.call(ritual, self._addressOf(item))
 
   def textChange(self) -> None:
     """
@@ -383,9 +416,10 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html#textChange
     """
     #  void QQuickMenuItemIconLabelPrivate::textChange()
-    self.uglySide.call(
-        'ritual_ZN30QQuickMenuItemIconLabelPrivate10textChangeEv',
-    )
+    ritual = 'ritual_ZN30QQuickMenuItemIconLabelPrivate10textChangeEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN30QQuickMenuItemIconLabelPrivate10textChangeEv'
+    self.uglySide.call(ritual)
 
   def displayChange(self) -> None:
     """
@@ -395,54 +429,8 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     https://doc.qt.io/qt-6/qquickmenuitemiconlabelprivate.html#displayChange
     """
     #  void QQuickMenuItemIconLabelPrivate::displayChange()
-    self.uglySide.call(
-        'ritual_ZN30QQuickMenuItemIconLabelPrivate13displayChangeEv',
-    )
-
-  @staticmethod
-  def destroyShortcutLabel(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickMenuItemIconLabelPrivate::destroyShortcutLabel()': leans
-    on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuItemIconLabelPrivate.destroyShortcutLabel' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickMenuItemIconLabelPrivate::destroyShortcutLabel()': leans on "
-        "'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def updateOrSyncShortcutLabel(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickMenuItemIconLabelPrivate::updateOrSyncShortcutLabel()':
-    leans on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuItemIconLabelPrivate.updateOrSyncShortcutLabel' has no "
-        "cute function yet. Qt's 'void "
-        "QQuickMenuItemIconLabelPrivate::updateOrSyncShortcutLabel()': "
-        "leans on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def updateShortcutLabel(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickMenuItemIconLabelPrivate::updateShortcutLabel()': leans
-    on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuItemIconLabelPrivate.updateShortcutLabel' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickMenuItemIconLabelPrivate::updateShortcutLabel()': leans on "
-        "'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    ritual = 'ritual_ZN30QQuickMenuItemIconLabelPrivate13displayChangeEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN30QQuickMenuItemIconLabelPrivate13displayChangeEv')
+    self.uglySide.call(ritual)

@@ -51,8 +51,8 @@ class QQuickSaturationLightnessPicker(QQuickAbstractColorPicker):
   -----------
 
   Every function of Qt's QQuickSaturationLightnessPicker that has a ritual
-  and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'colorAt'. It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'colorAt', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,12 +61,10 @@ class QQuickSaturationLightnessPicker(QQuickAbstractColorPicker):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QQuickSaturationLightnessPicker::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickSaturationLightnessPickerPrivate
-    *QQuickSaturationLightnessPicker::d_func()': gives
-    'QQuickSaturationLightnessPickerPrivate', which has no cute class yet.
   - Qt's 'const QQuickSaturationLightnessPickerPrivate
-    *QQuickSaturationLightnessPicker::d_func() const': gives
-    'QQuickSaturationLightnessPickerPrivate', which has no cute class yet.
+    *QQuickSaturationLightnessPicker::d_func() const': takes in Python what
+    'QQuickSaturationLightnessPickerPrivate
+    *QQuickSaturationLightnessPicker::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -273,3 +271,24 @@ class QQuickSaturationLightnessPicker(QQuickAbstractColorPicker):
     address = self.uglySide.call(ritual, self._valueOf(pos, 'QPointF'))
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSaturationLightnessPickerPrivate
+    *QQuickSaturationLightnessPicker::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksaturationlightnesspicker.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSaturationLightnessPickerPrivate *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QQuickSaturationLightnessPickerPrivate
+    #      *QQuickSaturationLightnessPicker::d_func()
+    return self.uglySide.call(
+        'ritual_ZN31QQuickSaturationLightnessPicker6d_funcEv',
+    )

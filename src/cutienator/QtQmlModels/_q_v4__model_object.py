@@ -12,6 +12,7 @@ QV4::ModelObject binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtQml import QV4
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,24 +42,17 @@ class ModelObject(QV4.QObjectWrapper):
   -----------
 
   Every function of Qt's QV4::ModelObject that has a ritual and that Python
-  can call so far, 5 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'virtualResolveLookupGetter'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'OwnPropertyKeyIterator
-    *QV4::ModelObject::virtualOwnPropertyKeys(const Object *m, Value
-    *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
-    yet.
+  can call so far, 7 names in all: '__dataTest', 'd_unchecked', 'd',
+  'virtualDestroy', 'virtualGet', 'virtualResolveLookupGetter',
+  'virtualOwnPropertyKeys'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  8 of the 14 functions Qt declares: 3 forbidden; 2 leans on 'ListLayout; 1
-  not a gap; 1 cannot be called and cannot be called through the meta-object
-  and cannot be copied; 1 leans on 'QV4.
+  7 of the 14 functions Qt declares: 3 forbidden; 1 not a gap; 1 cannot be
+  called and cannot be called through the meta-object and cannot be copied; 1
+  leans on 'QV4; 1 leans on 'ListElement.
 
   What to expect
   --------------
@@ -102,6 +96,54 @@ class ModelObject(QV4.QObjectWrapper):
         'ritual_ZN3QV411ModelObject14virtualDestroyEPNS_4Heap4BaseE',
         CuteMixin._addressOf(b),
     )
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::ModelObject::virtualGet(const Managed *m,
+    PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-modelobject.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::ModelObject::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV411ModelObject10virtualGetEPKNS_7ManagedENS_11Property'
+        'KeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Object, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Lookup'])
@@ -148,6 +190,50 @@ class ModelObject(QV4.QObjectWrapper):
         CuteMixin._addressOf(object), CuteMixin._addressOf(engine),
         CuteMixin._addressOf(lookup),
     )
+
+  @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::ModelObject::virtualOwnPropertyKeys(const Object *m, Value
+    *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-modelobject.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator *QV4::ModelObject::virtualOwnPropertyKeys(const
+    #      Object *m, Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV411ModelObject22virtualOwnPropertyKeysEPKNS_6ObjectEPN'
+        'S_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

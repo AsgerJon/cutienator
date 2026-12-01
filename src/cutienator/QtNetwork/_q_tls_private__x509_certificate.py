@@ -42,14 +42,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTlsPrivate::X509Certificate that has a ritual and
-  that Python can call so far, 22 names in all: 'isEqual', 'isNull',
+  that Python can call so far, 23 names in all: 'isEqual', 'isNull',
   'isSelfSigned', 'version', 'serialNumber', 'issuerInfo', 'subjectInfo',
   'subjectInfoAttributes', 'issuerInfoAttributes', 'effectiveDate',
   'expiryDate', 'publicKey', 'numberOfExtensions', 'oidForExtension',
   'nameForExtension', 'valueForExtension', 'isExtensionCritical',
-  'isExtensionSupported', 'toPem', 'toDer', 'toText', 'hash'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'isExtensionSupported', 'toPem', 'toDer', 'toText', 'handle', 'hash'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +59,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
     QTlsPrivate::X509Certificate::subjectAlternativeNames() const': gives a
     type Python has no way to take yet.
-  - Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const': gives
-    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -81,8 +79,8 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTlsPrivate::X509Certificate.
   - Each name of Qt's QTlsPrivate::X509Certificate that has no cute function
-    yet, '__init__', 'handle', 'subjectAlternativeNames', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'subjectAlternativeNames', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,6 +773,25 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK11QTlsPrivate15X509Certificate6toTextEv',
     )
 
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QTlsPrivate::X509Certificate::handle() const
+    return self.uglySide.call(
+        'ritual_ZNK11QTlsPrivate15X509Certificate6handleEv',
+    )
+
   @overload(int)
   def hash(self, seed: int) -> int:
     """
@@ -843,17 +860,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.X509Certificate.handle' has no cute function yet. "
-        "Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const': "
-        "gives 'void', which has no cute class yet.")
 
   @staticmethod
   def subjectAlternativeNames(*__, **_) -> Never:

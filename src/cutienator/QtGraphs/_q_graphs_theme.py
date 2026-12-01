@@ -56,7 +56,7 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QGraphsTheme that has a ritual and that Python can
-  call so far, 118 names in all: 'metaObject', 'tr', 'themeDirty',
+  call so far, 128 names in all: 'metaObject', 'tr', 'themeDirty',
   'resetThemeDirty', 'resetColorTheme', 'dirtyBits', 'resetDirtyBits',
   'colorScheme', 'setColorScheme', 'theme', 'setTheme', 'colorStyle',
   'setColorStyle', 'backgroundColor', 'setBackgroundColor',
@@ -91,12 +91,15 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   'gridChanged', 'axisXChanged', 'axisYChanged', 'axisZChanged',
   'handleBaseColorUpdate', 'handleBaseGradientUpdate', 'classBegin',
   'componentComplete', 'updateAutomaticColorScheme', 'setColorSchemePalette',
-  'setThemePalette', 'createGradient', 'convertGradient', 'addColor',
-  'colorList', 'clearColors', 'clearDummyColors', 'clearGradients',
-  'gradientList', 'addGradient', 'setSingleHighlightGradientQML',
-  'singleHighlightGradientQML', 'setMultiHighlightGradientQML',
-  'multiHighlightGradientQML', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setThemePalette', 'createGradient', 'setThemeGradient', 'convertGradient',
+  'appendBaseColorsFunc', 'countBaseColorsFunc', 'atBaseColorsFunc',
+  'clearBaseColorsFunc', 'appendBaseGradientsFunc', 'countBaseGradientsFunc',
+  'atBaseGradientsFunc', 'clearBaseGradientsFunc', 'appendThemeChildren',
+  'addColor', 'colorList', 'clearColors', 'clearDummyColors',
+  'clearGradients', 'gradientList', 'addGradient',
+  'setSingleHighlightGradientQML', 'singleHighlightGradientQML',
+  'setMultiHighlightGradientQML', 'multiHighlightGradientQML', 'd_func'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,50 +110,12 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphsTheme::~QGraphsTheme()': the destructor: Python never
     removes a C++ QGraphsTheme.
-  - Qt's 'void QGraphsTheme::setThemeGradient(QQuickGradient *gradient,
-    GradientQMLStyle type)': names the enum 'QGraphsTheme::GradientQMLStyle',
-    whose class cannot be named here.
   - Qt's 'QQmlListProperty<QQuickGraphsColor> QGraphsTheme::baseColorsQML()':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    QGraphsTheme::appendBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list, QQuickGraphsColor *color)': names
-    'QQmlListProperty<QQuickGraphsColor>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QGraphsTheme::countBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list)': names 'QQmlListProperty<QQuickGraphsColor>', which has no cute
-    class yet.
-  - Qt's 'QQuickGraphsColor
-    *QGraphsTheme::atBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuickGraphsColor>',
-    which has no cute class yet.
-  - Qt's 'void
-    QGraphsTheme::clearBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list)': names 'QQmlListProperty<QQuickGraphsColor>', which has no cute
-    class yet.
   - Qt's 'QQmlListProperty<QQuickGradient> QGraphsTheme::baseGradientsQML()':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    QGraphsTheme::appendBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list, QQuickGradient *gradient)': names
-    'QQmlListProperty<QQuickGradient>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QGraphsTheme::countBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list)': names 'QQmlListProperty<QQuickGradient>', which has no cute
-    class yet.
-  - Qt's 'QQuickGradient
-    *QGraphsTheme::atBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuickGradient>', which
-    has no cute class yet.
-  - Qt's 'void
-    QGraphsTheme::clearBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list)': names 'QQmlListProperty<QQuickGradient>', which has no cute
-    class yet.
   - Qt's 'QQmlListProperty<QObject> QGraphsTheme::themeChildren()': gives a
     type Python has no way to take yet.
-  - Qt's 'void QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
   - Qt's 'const QGraphsThemePrivate *QGraphsTheme::d_func() const': takes in
     Python what 'QGraphsThemePrivate *QGraphsTheme::d_func()' takes.
 
@@ -174,12 +139,8 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QGraphsTheme that has no cute function yet,
-    'appendBaseColorsFunc', 'appendBaseGradientsFunc', 'appendThemeChildren',
-    'atBaseColorsFunc', 'atBaseGradientsFunc', 'baseColorsQML',
-    'baseGradientsQML', 'clearBaseColorsFunc', 'clearBaseGradientsFunc',
-    'countBaseColorsFunc', 'countBaseGradientsFunc', 'setThemeGradient',
-    'themeChildren', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'baseColorsQML', 'baseGradientsQML', 'themeChildren', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGraphsTheme, each a class in here as in C++,
@@ -216,6 +177,17 @@ class QGraphsTheme(QObject, QQmlParserStatus):
 
     No = Kee[int](0)
     Yes = Kee[int](1)
+
+  class GradientQMLStyle(CuteNum, scoped=True):
+    """
+    The enum 'QGraphsTheme::GradientQMLStyle' of Qt, with the 3 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Base = Kee[int](0)
+    SingleHL = Kee[int](1)
+    MultiHL = Kee[int](2)
 
   class Theme(CuteNum, scoped=True):
     """
@@ -281,6 +253,315 @@ class QGraphsTheme(QObject, QQmlParserStatus):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuickGraphsColor)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickGraphsColor)
+  @overload(NoneType, NoneType)
+  def appendBaseColorsFunc(
+      list: Optional[int],
+      color: Optional[QQuickGraphsColor],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphsTheme::appendBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
+    *list, QQuickGraphsColor *color)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#appendBaseColorsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGraphsColor>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    color : Optional[QQuickGraphsColor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGraphsTheme::appendBaseColorsFunc(
+    #      QQmlListProperty<QQuickGraphsColor> *list, QQuickGraphsColor
+    #      *color)
+    Rituals.call(
+        'ritual_ZN12QGraphsTheme20appendBaseColorsFuncEP16QQmlListPropertyI'
+        '17QQuickGraphsColorEPS1_',
+        list, CuteMixin._addressOf(color),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countBaseColorsFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QGraphsTheme::countBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#countBaseColorsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGraphsColor>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QGraphsTheme::countBaseColorsFunc(
+    #      QQmlListProperty<QQuickGraphsColor> *list)
+    return Rituals.call(
+        'ritual_ZN12QGraphsTheme19countBaseColorsFuncEP16QQmlListPropertyI1'
+        '7QQuickGraphsColorE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atBaseColorsFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuickGraphsColor]:
+    """
+    Calls Qt's 'QQuickGraphsColor
+    *QGraphsTheme::atBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
+    *list, qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphstheme.html#atBaseColorsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGraphsColor>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickGraphsColor]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickGraphsColor *QGraphsTheme::atBaseColorsFunc(
+    #      QQmlListProperty<QQuickGraphsColor> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN12QGraphsTheme16atBaseColorsFuncEP16QQmlListPropertyI17QQ'
+        'uickGraphsColorEx',
+        list, index,
+    )
+    from . import QQuickGraphsColor
+    return QQuickGraphsColor._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearBaseColorsFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGraphsTheme::clearBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#clearBaseColorsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGraphsColor>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QGraphsTheme::clearBaseColorsFunc(
+    #      QQmlListProperty<QQuickGraphsColor> *list)
+    Rituals.call(
+        'ritual_ZN12QGraphsTheme19clearBaseColorsFuncEP16QQmlListPropertyI1'
+        '7QQuickGraphsColorE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, QQuickGradient)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickGradient)
+  @overload(NoneType, NoneType)
+  def appendBaseGradientsFunc(
+      list: Optional[int],
+      gradient: Optional[QQuickGradient],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphsTheme::appendBaseGradientsFunc(QQmlListProperty<QQuickGradient>
+    *list, QQuickGradient *gradient)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#appendBaseGradientsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGradient>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    gradient : Optional[QQuickGradient]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGraphsTheme::appendBaseGradientsFunc(
+    #      QQmlListProperty<QQuickGradient> *list, QQuickGradient *gradient)
+    Rituals.call(
+        'ritual_ZN12QGraphsTheme23appendBaseGradientsFuncEP16QQmlListProper'
+        'tyI14QQuickGradientEPS1_',
+        list, CuteMixin._addressOf(gradient),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countBaseGradientsFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QGraphsTheme::countBaseGradientsFunc(QQmlListProperty<QQuickGradient>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#countBaseGradientsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGradient>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QGraphsTheme::countBaseGradientsFunc(
+    #      QQmlListProperty<QQuickGradient> *list)
+    return Rituals.call(
+        'ritual_ZN12QGraphsTheme22countBaseGradientsFuncEP16QQmlListPropert'
+        'yI14QQuickGradientE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atBaseGradientsFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuickGradient]:
+    """
+    Calls Qt's 'QQuickGradient
+    *QGraphsTheme::atBaseGradientsFunc(QQmlListProperty<QQuickGradient>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#atBaseGradientsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGradient>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickGradient]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickGradient *QGraphsTheme::atBaseGradientsFunc(
+    #      QQmlListProperty<QQuickGradient> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN12QGraphsTheme19atBaseGradientsFuncEP16QQmlListPropertyI1'
+        '4QQuickGradientEx',
+        list, index,
+    )
+    from ..QtQuick import QQuickGradient
+    return QQuickGradient._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearBaseGradientsFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGraphsTheme::clearBaseGradientsFunc(QQmlListProperty<QQuickGradient>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#clearBaseGradientsFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickGradient>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QGraphsTheme::clearBaseGradientsFunc(
+    #      QQmlListProperty<QQuickGradient> *list)
+    Rituals.call(
+        'ritual_ZN12QGraphsTheme22clearBaseGradientsFuncEP16QQmlListPropert'
+        'yI14QQuickGradientE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendThemeChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject> *list,
+    QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#appendThemeChildren
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject>
+    #      *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN12QGraphsTheme19appendThemeChildrenEP16QQmlListPropertyI7'
+        'QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,6 +569,24 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphsTheme'
+  #  The signals Qt declares in QGraphsTheme, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'update', 'colorSchemeChanged', 'themeChanged', 'colorStyleChanged',
+      'backgroundColorChanged', 'backgroundVisibleChanged',
+      'plotAreaBackgroundColorChanged', 'plotAreaBackgroundVisibleChanged',
+      'gridVisibleChanged', 'labelsVisibleChanged',
+      'labelBackgroundColorChanged', 'labelTextColorChanged',
+      'singleHighlightColorChanged', 'multiHighlightColorChanged',
+      'singleHighlightGradientChanged', 'multiHighlightGradientChanged',
+      'labelFontChanged', 'labelBackgroundVisibleChanged',
+      'labelBorderVisibleChanged', 'seriesColorsChanged',
+      'seriesGradientsChanged', 'borderColorsChanged', 'borderWidthChanged',
+      'singleHighlightGradientQMLChanged',
+      'multiHighlightGradientQMLChanged', 'axisXLabelFontChanged',
+      'axisYLabelFontChanged', 'axisZLabelFontChanged', 'gridChanged',
+      'axisXChanged', 'axisYChanged', 'axisZChanged',
+  )
 
   #  Qt's QGraphsTheme is built on more than one class. The part of a C++
   #  QGraphsTheme that belongs to a class after the first begins somewhere
@@ -1533,6 +1832,37 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     #  void QGraphsTheme::setThemePalette()
     self.uglySide.call('ritual_ZN12QGraphsTheme15setThemePaletteEv')
 
+  @overload(QQuickGradient, GradientQMLStyle)
+  @overload(NoneType, GradientQMLStyle)
+  def setThemeGradient(
+      self,
+      gradient: Optional[QQuickGradient],
+      type: GradientQMLStyle,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphsTheme::setThemeGradient(QQuickGradient *gradient,
+    GradientQMLStyle type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphstheme.html#setThemeGradient
+
+    Parameters
+    ----------
+
+    gradient : Optional[QQuickGradient]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : GradientQMLStyle
+      Passed on as its number.
+    """
+    #  void QGraphsTheme::setThemeGradient(QQuickGradient *gradient,
+    #      GradientQMLStyle type)
+    self.uglySide.call(
+        'ritual_ZN12QGraphsTheme16setThemeGradientEP14QQuickGradientNS_16Gr'
+        'adientQMLStyleE',
+        self._addressOf(gradient), type.value,
+    )
+
   @overload(QQuickGradient)
   @overload(NoneType)
   def setSingleHighlightGradientQML(
@@ -2402,81 +2732,6 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     return QGraphsThemePrivate._cuteAt(address)
 
   @staticmethod
-  def appendBaseColorsFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphsTheme::appendBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list, QQuickGraphsColor *color)': names
-    'QQmlListProperty<QQuickGraphsColor>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.appendBaseColorsFunc' has no cute function yet. Qt's "
-        "'void "
-        "QGraphsTheme::appendBaseColorsFunc(QQmlListProperty<QQuickGraphsCol"
-        "or> *list, QQuickGraphsColor *color)': names "
-        "'QQmlListProperty<QQuickGraphsColor>', which has no cute class yet."
-    )
-
-  @staticmethod
-  def appendBaseGradientsFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphsTheme::appendBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list, QQuickGradient *gradient)': names
-    'QQmlListProperty<QQuickGradient>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.appendBaseGradientsFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QGraphsTheme::appendBaseGradientsFunc(QQmlListProperty<QQuickGradie"
-        "nt> *list, QQuickGradient *gradient)': names "
-        "'QQmlListProperty<QQuickGradient>', which has no cute class yet.")
-
-  @staticmethod
-  def appendThemeChildren(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.appendThemeChildren' has no cute function yet. Qt's "
-        "'void QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject> "
-        "*list, QObject *element)': names 'QQmlListProperty<QObject>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def atBaseColorsFunc(*__, **_) -> Never:
-    """
-    Qt's 'QQuickGraphsColor
-    *QGraphsTheme::atBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuickGraphsColor>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.atBaseColorsFunc' has no cute function yet. Qt's "
-        "'QQuickGraphsColor "
-        "*QGraphsTheme::atBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>"
-        " *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuickGraphsColor>', which has no cute class yet."
-    )
-
-  @staticmethod
-  def atBaseGradientsFunc(*__, **_) -> Never:
-    """
-    Qt's 'QQuickGradient
-    *QGraphsTheme::atBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuickGradient>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.atBaseGradientsFunc' has no cute function yet. Qt's "
-        "'QQuickGradient "
-        "*QGraphsTheme::atBaseGradientsFunc(QQmlListProperty<QQuickGradient>"
-        " *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuickGradient>', which has no cute class yet.")
-
-  @staticmethod
   def baseColorsQML(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QQuickGraphsColor> QGraphsTheme::baseColorsQML()':
@@ -2499,80 +2754,6 @@ class QGraphsTheme(QObject, QQmlParserStatus):
         "'QQmlListProperty<QQuickGradient> "
         "QGraphsTheme::baseGradientsQML()': gives a type Python has no way "
         "to take yet.")
-
-  @staticmethod
-  def clearBaseColorsFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphsTheme::clearBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list)': names 'QQmlListProperty<QQuickGraphsColor>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.clearBaseColorsFunc' has no cute function yet. Qt's "
-        "'void "
-        "QGraphsTheme::clearBaseColorsFunc(QQmlListProperty<QQuickGraphsColo"
-        "r> *list)': names 'QQmlListProperty<QQuickGraphsColor>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def clearBaseGradientsFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphsTheme::clearBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list)': names 'QQmlListProperty<QQuickGradient>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.clearBaseGradientsFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QGraphsTheme::clearBaseGradientsFunc(QQmlListProperty<QQuickGradien"
-        "t> *list)': names 'QQmlListProperty<QQuickGradient>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def countBaseColorsFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QGraphsTheme::countBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-    *list)': names 'QQmlListProperty<QQuickGraphsColor>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.countBaseColorsFunc' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QGraphsTheme::countBaseColorsFunc(QQmlListProperty<QQuickGraphsColo"
-        "r> *list)': names 'QQmlListProperty<QQuickGraphsColor>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def countBaseGradientsFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QGraphsTheme::countBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-    *list)': names 'QQmlListProperty<QQuickGradient>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.countBaseGradientsFunc' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QGraphsTheme::countBaseGradientsFunc(QQmlListProperty<QQuickGradien"
-        "t> *list)': names 'QQmlListProperty<QQuickGradient>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def setThemeGradient(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphsTheme::setThemeGradient(QQuickGradient *gradient,
-    GradientQMLStyle type)': names the enum 'QGraphsTheme::GradientQMLStyle',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.setThemeGradient' has no cute function yet. Qt's "
-        "'void QGraphsTheme::setThemeGradient(QQuickGradient *gradient, "
-        "GradientQMLStyle type)': names the enum "
-        "'QGraphsTheme::GradientQMLStyle', whose class cannot be named here."
-    )
 
   @staticmethod
   def themeChildren(*__, **_) -> Never:

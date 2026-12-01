@@ -15,10 +15,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
+from ..QtCore import QObject
 from ..QtWebEngineCore import QWebEngineDownloadRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickWebEngineView
@@ -41,9 +42,8 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   -----------
 
   Every function of Qt's QQuickWebEngineDownloadRequest that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'view'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'view'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +54,6 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickWebEngineDownloadRequest::qt_qmlMarker_uncreatable()':
     one of Qt's own inner workings.
-  - Qt's 'QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(
-    QWebEngineDownloadRequestPrivate *a0, QObject *parent)': names
-    'QWebEngineDownloadRequestPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -77,9 +74,6 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   - Qt tells when it has removed the C++ QQuickWebEngineDownloadRequest.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickWebEngineDownloadRequest that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickWebEngineDownloadRequest, each a class
@@ -224,19 +218,45 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      p: Optional[int],
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(
-    QWebEngineDownloadRequestPrivate *a0, QObject *parent)': names
-    'QWebEngineDownloadRequestPrivate', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(
+    QWebEngineDownloadRequestPrivate *a0, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebenginedownloadrequest.html
+
+    Parameters
+    ----------
+
+    p : Optional[int]
+      The address of a 'QWebEngineDownloadRequestPrivate', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickWebEngineDownloadRequest.__init__' has no cute function "
-        "yet. Qt's "
-        "'QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(QWe"
-        "bEngineDownloadRequestPrivate *a0, QObject *parent)': names "
-        "'QWebEngineDownloadRequestPrivate', which has no cute class yet.")
+    #  QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(
+    #      QWebEngineDownloadRequestPrivate *a0, QObject *parent)
+    self._noteCreation(QQuickWebEngineDownloadRequest, lambda: Rituals.call(
+        'ritual_ZN30QQuickWebEngineDownloadRequestC1EP32QWebEngineDownloadR'
+        'equestPrivateP7QObject',
+        p, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

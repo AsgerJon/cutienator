@@ -1,0 +1,102 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQmlModels/6.12.0/QtQmlModels/private/qqmllistmodel_p.h, Qt 6.12.0.
+//  Changes made here are lost.
+#include <QtQmlModels/qtqmlmodelsglobal.h>
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/QtQmlModels>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmllistmodel_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qlist.h>
+
+//  QQmlListModel::ElementSync::ElementSync()
+extern "C" Q_DECL_EXPORT
+QQmlListModel::ElementSync *ritual_ZN13QQmlListModel11ElementSyncC1Ev() {
+  return new QQmlListModel::ElementSync();
+}
+
+//  reads the data member DynamicRoleModelNode *
+//      QQmlListModel::ElementSync::src
+extern "C" Q_DECL_EXPORT
+DynamicRoleModelNode *ritual_get_13QQmlListModel11ElementSync3src(
+    QQmlListModel::ElementSync *self) {
+  return self->src;
+}
+
+//  writes the data member DynamicRoleModelNode *
+//      QQmlListModel::ElementSync::src
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel11ElementSync3src(
+    QQmlListModel::ElementSync *self,
+    DynamicRoleModelNode *value) {
+  self->src = value;
+}
+
+//  reads the data member DynamicRoleModelNode *
+//      QQmlListModel::ElementSync::target
+extern "C" Q_DECL_EXPORT
+DynamicRoleModelNode *ritual_get_13QQmlListModel11ElementSync6target(
+    QQmlListModel::ElementSync *self) {
+  return self->target;
+}
+
+//  writes the data member DynamicRoleModelNode *
+//      QQmlListModel::ElementSync::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel11ElementSync6target(
+    QQmlListModel::ElementSync *self,
+    DynamicRoleModelNode *value) {
+  self->target = value;
+}
+
+//  reads the data member int QQmlListModel::ElementSync::srcIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQmlListModel11ElementSync8srcIndex(
+    QQmlListModel::ElementSync *self) {
+  return self->srcIndex;
+}
+
+//  writes the data member int QQmlListModel::ElementSync::srcIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel11ElementSync8srcIndex(
+    QQmlListModel::ElementSync *self,
+    int value) {
+  self->srcIndex = value;
+}
+
+//  reads the data member int QQmlListModel::ElementSync::targetIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQmlListModel11ElementSync11targetIndex(
+    QQmlListModel::ElementSync *self) {
+  return self->targetIndex;
+}
+
+//  writes the data member int QQmlListModel::ElementSync::targetIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel11ElementSync11targetIndex(
+    QQmlListModel::ElementSync *self,
+    int value) {
+  self->targetIndex = value;
+}
+
+//  reads the data member QList<int> QQmlListModel::ElementSync::changedRoles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13QQmlListModel11ElementSync12changedRoles(
+    QQmlListModel::ElementSync *self) {
+  return &self->changedRoles;
+}
+
+//  writes the data member QList<int>
+//      QQmlListModel::ElementSync::changedRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel11ElementSync12changedRoles(
+    QQmlListModel::ElementSync *self,
+    const QList<int> *value) {
+  self->changedRoles = *value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

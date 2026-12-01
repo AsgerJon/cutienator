@@ -24,7 +24,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
-from . import QQmlPropertyCache, QV4
+from . import QQmlPrivate, QQmlPropertyCache, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,31 +53,27 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::CompilationUnit that has a ritual
-  and that Python can call so far, 32 names in all: 'unitData',
+  and that Python can call so far, 35 names in all: 'unitData',
   'setUnitData', 'stringAt', 'fileName', 'finalUrlString',
   'bindingValueAsString', 'bindingValueAsScriptString',
   'bindingValueAsNumber', 'localCacheFilePath', 'importCount', 'importAt',
   'moduleRequests', 'url', 'finalUrl', 'resolvedType', 'rootPropertyCache',
-  'objectCount', 'resolvedIndex', 'implicitComponentForObject',
+  'objectCount', 'resolvedIndex', 'objectAt', 'implicitComponentForObject',
   'inlineComponentId', 'finalizeCompositeType', 'listPropertyAssignBehavior',
   'ignoresFunctionSignature', 'nativeMethodsAcceptThisObjects',
   'valueTypesAreCopied', 'valueTypesAreAddressable',
   'valueTypesAreAssertable', 'componentsAreBound', 'isESModule',
-  'isSharedLibrary', 'qmlTypeForComponent', 'metaType'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QV4::CompiledData::CompilationUnit that Python can read are attributes, 9
-  in all: 'data', 'qmlData', 'dynamicStrings', 'aotCompiledFunctions',
+  'isSharedLibrary', 'objectFunctionsBegin', 'objectFunctionsEnd',
+  'qmlTypeForComponent', 'metaType'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QV4::CompiledData::CompilationUnit
+  that Python can read are attributes, 10 in all: 'data', 'qmlData',
+  'dynamicStrings', 'aotCompiledFunctions', 'validateLookupSignatures',
   'constants', 'resolvedTypes', 'qmlType', 'm_fileName', 'm_finalUrlString';
   see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::CompiledData::CompilationUnit::CompilationUnit(const Unit
-    *unitData, const QQmlPrivate::AOTCompiledFunction *aotCompiledFunctions,
-    LookupValidationFn validateLookupSignatures, const QString &fileName,
-    const QString &finalUrlString)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QV4::CompiledData::CompilationUnit::~CompilationUnit()': the
     destructor: Python never removes a C++
     QV4::CompiledData::CompilationUnit.
@@ -88,25 +84,12 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QV4::CompiledData::CompilationUnit::saveToDisk(const QUrl
     &unitUrl, qxp::function_ref<QByteArray () const> sourceChecksum, QString
     *errorString) const': takes a type Python has no way to hand over yet.
-  - Qt's 'const CompiledObject
-    *QV4::CompiledData::CompilationUnit::objectAt(int index) const': gives
-    'const CompiledData::Object', which has no cute class yet.
   - Qt's 'bool QV4::CompiledData::CompilationUnit::verifyChecksum(const
     CompiledData::DependentTypesHasher &dependencyHasher) const': names
     'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
-  - Qt's 'FunctionIterator
-    QV4::CompiledData::CompilationUnit::objectFunctionsBegin(const
-    CompiledObject *object) const': names
-    'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
-    class yet.
-  - Qt's 'FunctionIterator
-    QV4::CompiledData::CompilationUnit::objectFunctionsEnd(const
-    CompiledObject *object) const': names
-    'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
-    class yet.
-  - Qt's 'reads the data member LookupValidationFn
-    QV4::CompiledData::CompilationUnit::validateLookupSignatures': gives a
-    type Python has no way to take yet.
+  - Qt's 'writes the data member LookupValidationFn
+    QV4::CompiledData::CompilationUnit::validateLookupSignatures': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -125,9 +108,8 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QV4::CompiledData::CompilationUnit.
   - Each name of Qt's QV4::CompiledData::CompilationUnit that has no cute
-    function yet, 'loadFromDisk', 'objectAt', 'objectFunctionsBegin',
-    'objectFunctionsEnd', 'saveToDisk', 'verifyChecksum', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'loadFromDisk', 'saveToDisk', 'verifyChecksum', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::CompiledData::CompilationUnit, each a
@@ -167,19 +149,14 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     Every function of Qt's
     QV4::CompiledData::CompilationUnit::FunctionIterator that has a ritual
     and that Python can call so far, 2 names in all: '__eq__', '__ne__'. It
-    can be made from Python, in 1 way; see '__init__'. The data members of
+    can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QV4::CompiledData::CompilationUnit::FunctionIterator that Python can
-    read are attributes, 2 in all: 'unit', 'index'; see the section
+    read are attributes, 3 in all: 'unit', 'object', 'index'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QV4::CompiledData::CompilationUnit::FunctionIterator::
-      FunctionIterator(const CompiledData::Unit *unit, const CompiledObject
-      *object, int index)': names
-      'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
-      class yet.
     - Qt's 'const CompiledFunction
       *QV4::CompiledData::CompilationUnit::FunctionIterator::operator->()
       const': an operator Python has no name for.
@@ -190,9 +167,9 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       ~FunctionIterator()': the destructor: Python removes its C++
       QV4::CompiledData::CompilationUnit::FunctionIterator by it, and has no
       other use for it.
-    - Qt's 'reads the data member const CompiledObject *
-      QV4::CompiledData::CompilationUnit::FunctionIterator::object': gives
-      'const CompiledData::Object', which has no cute class yet.
+    - Qt's 'writes the data member const CompiledObject *
+      QV4::CompiledData::CompilationUnit::FunctionIterator::object': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -243,6 +220,7 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     unit = Field()
+    object = Field()
     index = Field()
 
     #  Virtual Variables
@@ -264,6 +242,20 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
           '4unit',
       )
       return QV4.CompiledData.Unit._cuteAt(address)
+
+    @object.GET
+    def _getObject(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const
+      QV4::CompiledData::CompilationUnit::CompiledObject *
+      QV4::CompiledData::CompilationUnit::FunctionIterator::object'.
+      """
+      #  reads the data member const CompiledObject *
+      #      QV4::CompiledData::CompilationUnit::FunctionIterator::object
+      return self.uglySide.call(
+          'ritual_get_3QV412CompiledData15CompilationUnit16FunctionIterator'
+          '6object',
+      )
 
     @index.GET
     def _getIndex(self) -> int:
@@ -439,6 +431,51 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
               'ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIterat'
               'orC1ERKS2_',
               self._valueOf(other),
+          ))
+
+    @overload(WAIT['QV4.CompiledData.Unit'], int, int)
+    @overload(WAIT['QV4.CompiledData.Unit'], NoneType, int)
+    @overload(NoneType, int, int)
+    @overload(NoneType, NoneType, int)
+    def __init__(
+        self,
+        unit: Optional[QV4.CompiledData.Unit],
+        object: Optional[int],
+        index: int,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::CompiledData::CompilationUnit::FunctionIterator::
+      FunctionIterator(const CompiledData::Unit *unit, const CompiledObject
+      *object, int index)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compileddata-compilationunit-functioniterator.html
+
+      Parameters
+      ----------
+
+      unit : Optional[QV4.CompiledData.Unit]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      object : Optional[int]
+        The address of a
+        'QV4::CompiledData::CompilationUnit::CompiledObject', which no cute
+        class stands for, as a number: an int, passed on as it is. None is
+        passed on as no address.
+
+      index : int
+        Passed on as it is.
+      """
+      #  QV4::CompiledData::CompilationUnit::FunctionIterator::
+      #      FunctionIterator(const CompiledData::Unit *unit, const
+      #      CompiledObject *object, int index)
+      self._noteCreation(
+          CompilationUnit.FunctionIterator, lambda: Rituals.call(
+              'ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIterat'
+              'orC1EPKNS0_4UnitEPKNS0_6ObjectEi',
+              self._addressOf(unit), object, index,
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -748,6 +785,7 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   qmlData = Field()
   dynamicStrings = Field()
   aotCompiledFunctions = Field()
+  validateLookupSignatures = Field()
   constants = Field()
   resolvedTypes = Field()
   qmlType = Field()
@@ -817,6 +855,19 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
         'ns',
     )
     return QQmlPrivate.AOTCompiledFunction._cuteAt(address)
+
+  @validateLookupSignatures.GET
+  def _getValidateLookupSignatures(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::CompiledData::LookupValidationFn
+    QV4::CompiledData::CompilationUnit::validateLookupSignatures'.
+    """
+    #  reads the data member LookupValidationFn
+    #      QV4::CompiledData::CompilationUnit::validateLookupSignatures
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit24validateLookupSign'
+        'atures',
+    )
 
   @constants.GET
   def _getConstants(self) -> Optional[QV4.StaticValue]:
@@ -1295,6 +1346,35 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  def objectAt(self, index: int) -> Optional[int]:
+    """
+    Calls Qt's 'const CompiledObject
+    *QV4::CompiledData::CompilationUnit::objectAt(int index) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-compilationunit.html#objectAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const
+      QV4::CompiledData::CompilationUnit::CompiledObject *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const CompiledObject *QV4::CompiledData::CompilationUnit::objectAt(int
+    #      index) const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData15CompilationUnit8objectAtEi', index,
+    )
+
+  @overload(int)
   def implicitComponentForObject(self, index: int) -> int:
     """
     Calls Qt's 'int
@@ -1479,6 +1559,78 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK3QV412CompiledData15CompilationUnit15isSharedLibraryEv',
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def objectFunctionsBegin(self, object: Optional[int]) -> FunctionIterator:
+    """
+    Calls Qt's 'FunctionIterator
+    QV4::CompiledData::CompilationUnit::objectFunctionsBegin(const
+    CompiledObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-compilationunit.html
+
+    Parameters
+    ----------
+
+    object : Optional[int]
+      The address of a 'QV4::CompiledData::CompilationUnit::CompiledObject',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    Returns
+    -------
+
+    FunctionIterator
+      A new cute QV4::CompiledData::CompilationUnit::FunctionIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  FunctionIterator
+    #      QV4::CompiledData::CompilationUnit::objectFunctionsBegin(const
+    #      CompiledObject *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData15CompilationUnit20objectFunctionsBegi'
+        'nEPKNS0_6ObjectE',
+        object,
+    )
+    return QV4.CompiledData.CompilationUnit.FunctionIterator._cuteOwning(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def objectFunctionsEnd(self, object: Optional[int]) -> FunctionIterator:
+    """
+    Calls Qt's 'FunctionIterator
+    QV4::CompiledData::CompilationUnit::objectFunctionsEnd(const
+    CompiledObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-compilationunit.html
+
+    Parameters
+    ----------
+
+    object : Optional[int]
+      The address of a 'QV4::CompiledData::CompilationUnit::CompiledObject',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    Returns
+    -------
+
+    FunctionIterator
+      A new cute QV4::CompiledData::CompilationUnit::FunctionIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  FunctionIterator
+    #      QV4::CompiledData::CompilationUnit::objectFunctionsEnd(const
+    #      CompiledObject *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData15CompilationUnit18objectFunctionsEndE'
+        'PKNS0_6ObjectE',
+        object,
+    )
+    return QV4.CompiledData.CompilationUnit.FunctionIterator._cuteOwning(address)
 
   @overload()
   @overload(str)
@@ -1815,6 +1967,105 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
         self._addressOf(unitData), fileName, finalUrlString,
     ))
 
+  @overload(
+      WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
+      int,
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
+      NoneType,
+  )
+  @overload(WAIT['QV4.CompiledData.Unit'], NoneType, int)
+  @overload(WAIT['QV4.CompiledData.Unit'], NoneType, NoneType)
+  @overload(NoneType, WAIT['QQmlPrivate.AOTCompiledFunction'], int)
+  @overload(NoneType, WAIT['QQmlPrivate.AOTCompiledFunction'], NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  @overload(
+      WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
+      int, str,
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
+      NoneType, str,
+  )
+  @overload(WAIT['QV4.CompiledData.Unit'], NoneType, int, str)
+  @overload(WAIT['QV4.CompiledData.Unit'], NoneType, NoneType, str)
+  @overload(NoneType, WAIT['QQmlPrivate.AOTCompiledFunction'], int, str)
+  @overload(NoneType, WAIT['QQmlPrivate.AOTCompiledFunction'], NoneType, str)
+  @overload(NoneType, NoneType, int, str)
+  @overload(NoneType, NoneType, NoneType, str)
+  @overload(
+      WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
+      int, str, str,
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Unit'], WAIT['QQmlPrivate.AOTCompiledFunction'],
+      NoneType, str, str,
+  )
+  @overload(WAIT['QV4.CompiledData.Unit'], NoneType, int, str, str)
+  @overload(WAIT['QV4.CompiledData.Unit'], NoneType, NoneType, str, str)
+  @overload(NoneType, WAIT['QQmlPrivate.AOTCompiledFunction'], int, str, str)
+  @overload(
+      NoneType, WAIT['QQmlPrivate.AOTCompiledFunction'], NoneType, str, str,
+  )
+  @overload(NoneType, NoneType, int, str, str)
+  @overload(NoneType, NoneType, NoneType, str, str)
+  def __init__(
+      self,
+      unitData: Optional[QV4.CompiledData.Unit],
+      aotCompiledFunctions: Optional[QQmlPrivate.AOTCompiledFunction],
+      validateLookupSignatures: Optional[int],
+      fileName: str = '',
+      finalUrlString: str = '',
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::CompilationUnit::CompilationUnit(const Unit
+    *unitData, const QQmlPrivate::AOTCompiledFunction *aotCompiledFunctions,
+    LookupValidationFn validateLookupSignatures, const QString &fileName,
+    const QString &finalUrlString)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-compilationunit.html
+
+    Parameters
+    ----------
+
+    unitData : Optional[QV4.CompiledData.Unit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    aotCompiledFunctions : Optional[QQmlPrivate.AOTCompiledFunction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    validateLookupSignatures : Optional[int]
+      The address of a 'bool (*)(QQmlEngine *,
+      QV4::CompiledData::CompilationUnit *)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    finalUrlString : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  QV4::CompiledData::CompilationUnit::CompilationUnit(const Unit
+    #      *unitData, const QQmlPrivate::AOTCompiledFunction
+    #      *aotCompiledFunctions, LookupValidationFn
+    #      validateLookupSignatures, const QString &fileName, const QString
+    #      &finalUrlString)
+    self._noteCreation(CompilationUnit, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData15CompilationUnitC1EPKNS0_4UnitEPKN11QQ'
+        'mlPrivate19AOTCompiledFunctionEPFbP10QQmlEnginePS1_ERK7QStringSG_',
+        self._addressOf(unitData), self._addressOf(aotCompiledFunctions),
+        validateLookupSignatures, fileName, finalUrlString,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1875,53 +2126,6 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
         "const QDateTime &sourceTimeStamp, qxp::function_ref<QByteArray () "
         "const> sourceChecksum, QString *errorString)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def objectAt(*__, **_) -> Never:
-    """
-    Qt's 'const CompiledObject
-    *QV4::CompiledData::CompilationUnit::objectAt(int index) const': gives
-    'const CompiledData::Object', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.CompilationUnit.objectAt' has no cute function "
-        "yet. Qt's 'const CompiledObject "
-        "*QV4::CompiledData::CompilationUnit::objectAt(int index) const': "
-        "gives 'const CompiledData::Object', which has no cute class yet.")
-
-  @staticmethod
-  def objectFunctionsBegin(*__, **_) -> Never:
-    """
-    Qt's 'FunctionIterator
-    QV4::CompiledData::CompilationUnit::objectFunctionsBegin(const
-    CompiledObject *object) const': names
-    'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.CompilationUnit.objectFunctionsBegin' has no "
-        "cute function yet. Qt's 'FunctionIterator "
-        "QV4::CompiledData::CompilationUnit::objectFunctionsBegin(const "
-        "CompiledObject *object) const': names "
-        "'QV4::CompiledData::CompilationUnit::CompiledObject', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def objectFunctionsEnd(*__, **_) -> Never:
-    """
-    Qt's 'FunctionIterator
-    QV4::CompiledData::CompilationUnit::objectFunctionsEnd(const
-    CompiledObject *object) const': names
-    'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.CompilationUnit.objectFunctionsEnd' has no cute "
-        "function yet. Qt's 'FunctionIterator "
-        "QV4::CompiledData::CompilationUnit::objectFunctionsEnd(const "
-        "CompiledObject *object) const': names "
-        "'QV4::CompiledData::CompilationUnit::CompiledObject', which has no "
-        "cute class yet.")
 
   @staticmethod
   def saveToDisk(*__, **_) -> Never:

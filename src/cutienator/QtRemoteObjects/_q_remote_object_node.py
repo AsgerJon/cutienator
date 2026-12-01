@@ -190,6 +190,12 @@ class QRemoteObjectNode(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectNode'
+  #  The signals Qt declares in QRemoteObjectNode, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'remoteObjectAdded', 'remoteObjectRemoved', 'registryUrlChanged',
+      'persistedStoreChanged', 'error', 'heartbeatIntervalChanged',
+  )
 
   #  What C++ makes a QRemoteObjectNode of, unasked, where a
   #  QRemoteObjectNode is taken: the one argument of each constructor Qt does
@@ -664,12 +670,15 @@ class QRemoteObjectNode(QObject):
     from . import QRemoteObjectDynamicReplica
     return QRemoteObjectDynamicReplica._cuteAt(address)
 
+  @overload(str)
+  @overload(str, QtRemoteObjects.InitialAction)
   @overload(str, QtRemoteObjects.InitialAction, QList[int])
   def acquireModel(
       self,
       name: str,
-      action: QtRemoteObjects.InitialAction,
-      rolesHint: QList[int],
+      action: QtRemoteObjects.InitialAction = (
+          QtRemoteObjects.InitialAction.FetchRootSize),
+      rolesHint: Optional[QList[int]] = None,
   ) -> Optional[QAbstractItemModelReplica]:
     """
     Calls Qt's 'QAbstractItemModelReplica
@@ -686,12 +695,14 @@ class QRemoteObjectNode(QObject):
       Passed on as it is: a QString is made of it for the call.
 
     action : QtRemoteObjects.InitialAction
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtRemoteObjects.InitialAction.FetchRootSize.
 
-    rolesHint : QList[int]
+    rolesHint : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
 
     Returns
     -------
@@ -703,6 +714,8 @@ class QRemoteObjectNode(QObject):
     #  QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const
     #      QString &name, QtRemoteObjects::InitialAction action, const
     #      QList<int> &rolesHint)
+    if rolesHint is None:
+      rolesHint = QList[int]()
     address = self.uglySide.call(
         'ritual_ZN17QRemoteObjectNode12acquireModelERK7QStringN15QtRemoteOb'
         'jects13InitialActionERK5QListIiE',

@@ -21,7 +21,7 @@ from ..QtCore import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QSize
+  from ..QtCore import QByteArray, QMetaObject, QObject, QSize
   from . import QWaylandIviApplication, QWaylandQuickShellIntegration
   from . import QWaylandQuickShellSurfaceItem, QWaylandResource
   from . import QWaylandSurface, QWaylandSurfaceRole
@@ -29,6 +29,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObject = WAIT['QObject']
   QSize = WAIT['QSize']
   QWaylandIviApplication = WAIT['QWaylandIviApplication']
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
@@ -49,12 +50,13 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandIviSurface that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'initialize',
-  'surface', 'iviId', 'interfaceName', 'role', 'sendConfigure',
-  'createIntegration', 'surfaceChanged', 'iviIdChanged'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWaylandIviSurface that Python can read are attributes, 1 in all:
-  'm_children'; see the section 'NAMESPACE'.
+  can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
+  'initialize', 'surface', 'iviId', 'interface', 'interfaceName', 'role',
+  'fromResource', 'sendConfigure', 'createIntegration', 'surfaceChanged',
+  'iviIdChanged'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QWaylandIviSurface that Python can read are
+  attributes, 1 in all: 'm_children'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,27 +65,11 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandIviSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()': gives
-    'QWaylandIviSurfacePrivate', which has no cute class yet.
   - Qt's 'const QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()
-    const': gives 'QWaylandIviSurfacePrivate', which has no cute class yet.
+    const': takes in Python what 'QWaylandIviSurfacePrivate
+    *QWaylandIviSurface::d_func()' takes.
   - Qt's 'QQmlListProperty<QObject> QWaylandIviSurface::data()': gives a type
     Python has no way to take yet.
-  - Qt's 'void QWaylandIviSurface::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QWaylandIviSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QWaylandIviSurface::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QWaylandIviSurface::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandIviSurface::interface()': gives
-    'struct wl_interface', which has no cute class yet.
-  - Qt's 'QWaylandIviSurface *QWaylandIviSurface::fromResource(::wl_resource
-    *resource)': names '::wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -102,9 +88,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWaylandIviSurface.
   - Each name of Qt's QWaylandIviSurface that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction',
-    'd_func', 'data', 'fromResource', 'interface', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +140,150 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandIviSurface::appendFunction(QQmlListProperty<QObject> *list,
+    QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandivisurface.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandIviSurface::appendFunction(QQmlListProperty<QObject>
+    #      *list, QObject *object)
+    Rituals.call(
+        'ritual_ZN18QWaylandIviSurface14appendFunctionEP16QQmlListPropertyI'
+        '7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandIviSurface::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandivisurface.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QWaylandIviSurface::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN18QWaylandIviSurface13countFunctionEP16QQmlListPropertyI7'
+        'QObjectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QWaylandIviSurface::atFunction(QQmlListProperty<QObject> *list,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandivisurface.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandIviSurface::atFunction(QQmlListProperty<QObject>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN18QWaylandIviSurface10atFunctionEP16QQmlListPropertyI7QOb'
+        'jectEx',
+        list, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandIviSurface::clearFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandivisurface.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandIviSurface::clearFunction(QQmlListProperty<QObject>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN18QWaylandIviSurface13clearFunctionEP16QQmlListPropertyI7'
+        'QObjectE',
+        list,
+    )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface *QWaylandIviSurface::interface()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandivisurface.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandIviSurface::interface()
+    return Rituals.call('ritual_ZN18QWaylandIviSurface9interfaceEv')
+
+  @staticmethod
   def interfaceName() -> QByteArray:
     """
     Calls Qt's 'QByteArray QWaylandIviSurface::interfaceName()'.
@@ -192,6 +321,39 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromResource(resource: Optional[int]) -> Optional[QWaylandIviSurface]:
+    """
+    Calls Qt's 'QWaylandIviSurface
+    *QWaylandIviSurface::fromResource(::wl_resource *resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandivisurface.html#fromResource
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a '::wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandIviSurface]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandIviSurface *QWaylandIviSurface::fromResource(::wl_resource
+    #      *resource)
+    address = Rituals.call(
+        'ritual_ZN18QWaylandIviSurface12fromResourceEP11wl_resource',
+        resource,
+    )
+    return QWaylandIviSurface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +361,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandIviSurface'
+  #  The signals Qt declares in QWaylandIviSurface, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('surfaceChanged', 'iviIdChanged')
 
   #  The functions Qt calls itself that QWaylandIviSurface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -418,6 +583,22 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandivisurface.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandIviSurfacePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()
+    return self.uglySide.call('ritual_ZN18QWaylandIviSurface6d_funcEv')
+
   @overload(QWaylandIviApplication, QWaylandSurface, int, QWaylandResource)
   @overload(QWaylandIviApplication, NoneType, int, QWaylandResource)
   @overload(NoneType, QWaylandSurface, int, QWaylandResource)
@@ -559,74 +740,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN18QWaylandIviSurface12iviIdChangedEv')
 
   @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandIviSurface::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.appendFunction' has no cute function yet. Qt's "
-        "'void QWaylandIviSurface::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QWaylandIviSurface::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.atFunction' has no cute function yet. Qt's "
-        "'QObject *QWaylandIviSurface::atFunction(QQmlListProperty<QObject> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandIviSurface::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.clearFunction' has no cute function yet. Qt's "
-        "'void QWaylandIviSurface::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandIviSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.countFunction' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QWaylandIviSurface::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()': gives
-      'QWaylandIviSurfacePrivate', which has no cute class yet.
-    - Qt's 'const QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()
-      const': gives 'QWaylandIviSurfacePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.d_func' has no cute function yet. Qt's "
-        "'QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()': gives "
-        "'QWaylandIviSurfacePrivate', which has no cute class yet. Qt's "
-        "'const QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func() "
-        "const': gives 'QWaylandIviSurfacePrivate', which has no cute class "
-        "yet.")
-
-  @staticmethod
   def data(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QObject> QWaylandIviSurface::data()': gives a type
@@ -636,26 +749,3 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         "'QWaylandIviSurface.data' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QWaylandIviSurface::data()': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def fromResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandIviSurface *QWaylandIviSurface::fromResource(::wl_resource
-    *resource)': names '::wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.fromResource' has no cute function yet. Qt's "
-        "'QWaylandIviSurface "
-        "*QWaylandIviSurface::fromResource(::wl_resource *resource)': names "
-        "'::wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandIviSurface::interface()': gives
-    'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIviSurface.interface' has no cute function yet. Qt's "
-        "'const struct wl_interface *QWaylandIviSurface::interface()': "
-        "gives 'struct wl_interface', which has no cute class yet.")

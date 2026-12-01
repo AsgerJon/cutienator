@@ -20,8 +20,6 @@ from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,8 +47,7 @@ class ArrayBuffer(QV4.Heap.SharedArrayBuffer):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 3 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -63,9 +60,6 @@ class ArrayBuffer(QV4.Heap.SharedArrayBuffer):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ArrayBuffer.
-  - Each name of Qt's QV4::Heap::ArrayBuffer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,19 +101,6 @@ class ArrayBuffer(QV4.Heap.SharedArrayBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::ArrayBuffer::ArrayBuffer()': the compiler refuses its
-    ritual as it would be written here: call to deleted function 'operator
-    new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.ArrayBuffer.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::ArrayBuffer::ArrayBuffer()': the compiler refuses its "
-        "ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

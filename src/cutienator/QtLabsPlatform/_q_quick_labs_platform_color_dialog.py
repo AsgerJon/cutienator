@@ -136,6 +136,9 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformColorDialog'
+  #  The signals Qt declares in QQuickLabsPlatformColorDialog, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('colorChanged', 'currentColorChanged', 'optionsChanged')
 
   #  Fallback Variables
 

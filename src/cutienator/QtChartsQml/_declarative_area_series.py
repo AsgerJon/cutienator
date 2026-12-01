@@ -151,6 +151,13 @@ class DeclarativeAreaSeries(QAreaSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeAreaSeries'
+  #  The signals Qt declares in DeclarativeAreaSeries, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'borderWidthChanged',
+      'axisXTopChanged', 'axisYRightChanged', 'axisAngularChanged',
+      'axisRadialChanged', 'brushChanged', 'brushFilenameChanged',
+  )
 
   #  Fallback Variables
 

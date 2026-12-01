@@ -166,6 +166,14 @@ class QAbstract3DAxis(QObject):
   __qt_class__ = 'QAbstract3DAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in QAbstract3DAxis, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'labelsChanged', 'orientationChanged', 'minChanged',
+      'maxChanged', 'rangeChanged', 'autoAdjustRangeChanged',
+      'labelAutoRotationChanged', 'titleVisibilityChanged',
+      'titleFixedChanged',
+  )
 
   #  A C++ QAbstract3DAxis Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +51,8 @@ class QHelpFilterEngine(QObject):
   'availableVersions', 'filterData', 'setFilterData', 'removeFilter',
   'namespacesForFilter', 'indices', 'filterActivated',
   'setCollectionHandler'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QHelpFilterEngine that Python can read
+  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +65,9 @@ class QHelpFilterEngine(QObject):
     const': gives a type Python has no way to take yet.
   - Qt's 'QHelpFilterEngine::~QHelpFilterEngine()': the destructor: Python
     never removes a C++ QHelpFilterEngine.
-  - Qt's 'reads the data member QHelpFilterEnginePrivate *
-    QHelpFilterEngine::d': gives 'QHelpFilterEnginePrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QHelpFilterEnginePrivate *
+    QHelpFilterEngine::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +147,9 @@ class QHelpFilterEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpFilterEngine'
+  #  The signals Qt declares in QHelpFilterEngine, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('filterActivated',)
 
   #  A C++ QHelpFilterEngine Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -156,12 +161,26 @@ class QHelpFilterEngine(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpFilterEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QHelpFilterEnginePrivate * QHelpFilterEngine::d'.
+    """
+    #  reads the data member QHelpFilterEnginePrivate * QHelpFilterEngine::d
+    return self.uglySide.call('ritual_get_17QHelpFilterEngine1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -151,12 +151,18 @@ typedef const QVariant * (*CuteBoxPlotChartItemCall43)(const void *, int, int *)
 typedef const QVariant * (*CuteBoxPlotChartItemCall44)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteBoxPlotChartItemCall45)(const void *, const QVariant *, int *);
+typedef bool (*CuteBoxPlotChartItemCall45)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteBoxPlotChartItemCall46)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteBoxPlotChartItemCall47)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteBoxPlotChartItem : public BoxPlotChartItem {
 public:
   using BoxPlotChartItem::BoxPlotChartItem;
-  void *taken[46] = {};
+  void *taken[48] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -420,8 +426,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[45] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[46] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -1024,11 +1042,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[45]) {
       int handled = 0;
       CuteBoxPlotChartItemCall45 call = reinterpret_cast<CuteBoxPlotChartItemCall45>(taken[45]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[46]) {
+      int handled = 0;
+      CuteBoxPlotChartItemCall46 call = reinterpret_cast<CuteBoxPlotChartItemCall46>(taken[46]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[47]) {
+      int handled = 0;
+      CuteBoxPlotChartItemCall47 call = reinterpret_cast<CuteBoxPlotChartItemCall47>(taken[47]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

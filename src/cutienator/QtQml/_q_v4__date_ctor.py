@@ -14,11 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import WAIT
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class DateCtor(QV4.FunctionObject):
@@ -33,16 +40,16 @@ class DateCtor(QV4.FunctionObject):
   -----------
 
   Every function of Qt's QV4::DateCtor that has a ritual and that Python can
-  call so far, 3 names in all: '__dataTest', 'd_unchecked', 'd'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 4 names in all: '__dataTest', 'd_unchecked', 'd',
+  'virtualCall'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has no ritual
   ------------------
 
-  7 of the 10 functions Qt declares: 3 forbidden; 2 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 1
-  not a gap; 1 leans on 'QV4.
+  6 of the 10 functions Qt declares: 3 forbidden; 1 not a gap; 1 Qt's library
+  has no name for it, and its code in Qt's source does not compile apart from
+  its file; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -60,6 +67,54 @@ class DateCtor(QV4.FunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
+  @overload(QV4.FunctionObject, QV4.Value, NoneType, int)
+  @overload(QV4.FunctionObject, NoneType, QV4.Value, int)
+  @overload(QV4.FunctionObject, NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def virtualCall(
+      f: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      a3: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::DateCtor::virtualCall(const FunctionObject
+    *f, const Value *thisObject, const Value *argv, int a3)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-datector.html#virtualCall
+
+    Parameters
+    ----------
+
+    f : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a3 : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::DateCtor::virtualCall(const FunctionObject *f,
+    #      const Value *thisObject, const Value *argv, int a3)
+    return Rituals.call(
+        'ritual_ZN3QV48DateCtor11virtualCallEPKNS_14FunctionObjectEPKNS_5Va'
+        'lueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), a3,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

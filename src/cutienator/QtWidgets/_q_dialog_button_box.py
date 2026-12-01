@@ -268,6 +268,9 @@ class QDialogButtonBox(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDialogButtonBox'
+  #  The signals Qt declares in QDialogButtonBox, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('clicked', 'accepted', 'helpRequested', 'rejected')
 
   #  What C++ makes a QDialogButtonBox of, unasked, where a QDialogButtonBox
   #  is taken: the one argument of each constructor Qt does not declare

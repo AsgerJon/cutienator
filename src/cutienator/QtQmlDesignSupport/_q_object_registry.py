@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -26,6 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtQml import QQmlGuardImpl
   from . import QObjectRegistryAttachedType
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,7 +51,7 @@ class QObjectRegistry(QObject):
   'qmlAttachedProperties', 'key', 'setKey', 'target', 'setTarget',
   'keyChanged', 'targetChanged'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QObjectRegistry that Python can read
-  are attributes, 1 in all: 'm_key'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'm_key', 'm_target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +85,245 @@ class QObjectRegistry(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QObjectRegistry, each a class in here as in
+  #  C++.
+
+  class TargetGuard(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QObjectRegistry::TargetGuard: a plain Python object
+    standing in front of one C++ QObjectRegistry::TargetGuard.
+
+    C++ hands a QObjectRegistry::TargetGuard around as a copy, so every C++
+    QObjectRegistry::TargetGuard behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QObjectRegistry::TargetGuard that has a ritual and
+    that Python can call so far, 1 name in all: 'objectDestroyedImpl'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QObjectRegistry::TargetGuard that Python can read are attributes, 1 in
+    all: 'm_owner'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QObjectRegistry::TargetGuard::~TargetGuard()': the destructor:
+      Python removes its C++ QObjectRegistry::TargetGuard by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QObjectRegistry::TargetGuard is created at the first use, not
+      by 'QObjectRegistry::TargetGuard(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QObjectRegistry::TargetGuard back gives a copy the
+      ritual made for Python, in a new cute QObjectRegistry::TargetGuard.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QObjectRegistry = WAIT['QObjectRegistry']
+      QQmlGuardImpl = WAIT['QQmlGuardImpl']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(QQmlGuardImpl)
+    @overload(NoneType)
+    def objectDestroyedImpl(guard: Optional[QQmlGuardImpl]) -> None:
+      """
+      Calls Qt's 'void
+      QObjectRegistry::TargetGuard::objectDestroyedImpl(QQmlGuardImpl
+      *guard)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectregistry-targetguard.html
+
+      Parameters
+      ----------
+
+      guard : Optional[QQmlGuardImpl]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void QObjectRegistry::TargetGuard::objectDestroyedImpl(QQmlGuardImpl
+      #      *guard)
+      Rituals.call(
+          'ritual_ZN15QObjectRegistry11TargetGuard19objectDestroyedImplEP13'
+          'QQmlGuardImpl',
+          CuteMixin._addressOf(guard),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QObjectRegistry::TargetGuard'
+
+    #  Qt's '~QObjectRegistry::TargetGuard()'. Naming it makes this a value
+    #  class: Python owns every C++ QObjectRegistry::TargetGuard behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QObjectRegistry11TargetGuardD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QObjectRegistry::TargetGuard, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_owner = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_owner.GET
+    def _getM_owner(self) -> Optional[QObjectRegistry]:
+      """
+      Reads Qt's data member 'QObjectRegistry *
+      QObjectRegistry::TargetGuard::m_owner'.
+      """
+      #  reads the data member QObjectRegistry *
+      #      QObjectRegistry::TargetGuard::m_owner
+      address = self.uglySide.call(
+          'ritual_get_15QObjectRegistry11TargetGuard7m_owner',
+      )
+      return QObjectRegistry._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_owner.SET
+    def _setM_owner(self, value: QObjectRegistry) -> None:
+      """
+      Writes Qt's data member 'QObjectRegistry *
+      QObjectRegistry::TargetGuard::m_owner'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QObjectRegistry, NoneType)):
+        raise TypeException('m_owner', value, QObjectRegistry, NoneType)
+      #  writes the data member QObjectRegistry *
+      #      QObjectRegistry::TargetGuard::m_owner
+      self.uglySide.call(
+          'ritual_set_15QObjectRegistry11TargetGuard7m_owner',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TargetGuard:
+      """
+      Gives a new QObjectRegistry::TargetGuard made by Qt's copy constructor:
+      a C++ QObjectRegistry::TargetGuard of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QObjectRegistry.TargetGuard(self)
+
+    def __deepcopy__(self, memo: dict) -> TargetGuard:
+      """As '__copy__': C++ copies a QObjectRegistry::TargetGuard whole."""
+      return QObjectRegistry.TargetGuard(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QObjectRegistry)
+    @overload(NoneType)
+    def __init__(self, owner: Optional[QObjectRegistry]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectRegistry::TargetGuard::TargetGuard(QObjectRegistry *owner)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectregistry-targetguard.html#TargetGuard
+
+      Parameters
+      ----------
+
+      owner : Optional[QObjectRegistry]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QObjectRegistry::TargetGuard::TargetGuard(QObjectRegistry *owner)
+      self._noteCreation(QObjectRegistry.TargetGuard, lambda: Rituals.call(
+          'ritual_ZN15QObjectRegistry11TargetGuardC1EPS_',
+          self._addressOf(owner),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QObjectRegistry.TargetGuard) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectRegistry::TargetGuard::TargetGuard(const
+      QObjectRegistry::TargetGuard &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectregistry-targetguard.html#TargetGuard
+
+      Parameters
+      ----------
+
+      other : QObjectRegistry.TargetGuard
+        Passed on as a value: Qt reads the C++ QObjectRegistry::TargetGuard,
+        which stays Python's own.
+      """
+      #  QObjectRegistry::TargetGuard::TargetGuard(const
+      #      QObjectRegistry::TargetGuard &other)
+      self._noteCreation(QObjectRegistry.TargetGuard, lambda: Rituals.call(
+          'ritual_ZN15QObjectRegistry11TargetGuardC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +415,9 @@ class QObjectRegistry(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QObjectRegistry'
+  #  The signals Qt declares in QObjectRegistry, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('keyChanged', 'targetChanged')
 
   #  What C++ makes a QObjectRegistry of, unasked, where a QObjectRegistry is
   #  taken: the one argument of each constructor Qt does not declare
@@ -197,6 +441,7 @@ class QObjectRegistry(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_key = Field()
+  m_target = Field()
 
   #  Virtual Variables
 
@@ -211,6 +456,18 @@ class QObjectRegistry(QObject):
     """
     #  reads the data member QString QObjectRegistry::m_key
     return self.uglySide.call('ritual_get_15QObjectRegistry5m_key')
+
+  @m_target.GET
+  def _getM_target(self) -> TargetGuard:
+    """
+    Reads Qt's data member 'QObjectRegistry::TargetGuard
+    QObjectRegistry::m_target' in place: what it gives stands for the member
+    itself, and a change made through it changes this QObjectRegistry. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member TargetGuard QObjectRegistry::m_target
+    address = self.uglySide.call('ritual_get_15QObjectRegistry8m_target')
+    return QObjectRegistry.TargetGuard._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -276,6 +533,20 @@ class QObjectRegistry(QObject):
       raise TypeException('m_key', value, str)
     #  writes the data member QString QObjectRegistry::m_key
     self.uglySide.call('ritual_set_15QObjectRegistry5m_key', value)
+
+  @m_target.SET
+  def _setM_target(self, value: TargetGuard) -> None:
+    """
+    Writes Qt's data member 'QObjectRegistry::TargetGuard
+    QObjectRegistry::m_target'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QObjectRegistry.TargetGuard):
+      raise TypeException('m_target', value, QObjectRegistry.TargetGuard)
+    #  writes the data member TargetGuard QObjectRegistry::m_target
+    self.uglySide.call(
+        'ritual_set_15QObjectRegistry8m_target', self._valueOf(value),
+    )
 
   @overload(str)
   def setKey(self, key: str) -> None:

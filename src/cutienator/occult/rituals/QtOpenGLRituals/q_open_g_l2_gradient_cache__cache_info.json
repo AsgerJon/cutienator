@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtOpenGL/6.12.0/QtOpenGL/private/qopenglgradientcache_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QOpenGL2GradientCache9CacheInfoC1E5QListISt4pairId6QColorEEdN9QGradient17InterpolationModeE": [
+      "address", "address", "double", "int"
+    ],
+    "ritual_get_21QOpenGL2GradientCache9CacheInfo5texId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QOpenGL2GradientCache9CacheInfo5texId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QOpenGL2GradientCache9CacheInfo7opacity": [
+      "double", "address"
+    ],
+    "ritual_set_21QOpenGL2GradientCache9CacheInfo7opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QOpenGL2GradientCache9CacheInfo17interpolationMode": [
+      "int", "address"
+    ],
+    "ritual_set_21QOpenGL2GradientCache9CacheInfo17interpolationMode": [
+      "nothing", "address", "int"
+    ]
+  }
+}

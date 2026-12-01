@@ -13,6 +13,7 @@ QImageScale::QImageScaleInfo binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,6 +23,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
@@ -39,8 +43,8 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QImageScale::QImageScaleInfo yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QImageScale::QImageScaleInfo that Python can read are attributes, 3 in all:
-  'xup_yup', 'sh', 'sw'; see the section 'NAMESPACE'.
+  QImageScale::QImageScaleInfo that Python can read are attributes, 4 in all:
+  'ypoints', 'xup_yup', 'sh', 'sw'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +52,9 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QImageScale::QImageScaleInfo::~QImageScaleInfo()': the destructor:
     Python removes its C++ QImageScale::QImageScaleInfo by it, and has no
     other use for it.
-  - Qt's 'reads the data member const unsigned int **
-    QImageScale::QImageScaleInfo::ypoints': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member const unsigned int **
+    QImageScale::QImageScaleInfo::ypoints': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -93,6 +97,7 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  ypoints = Field()
   xup_yup = Field()
   sh = Field()
   sw = Field()
@@ -102,6 +107,18 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ypoints.GET
+  def _getYpoints(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const unsigned int **
+    QImageScale::QImageScaleInfo::ypoints'.
+    """
+    #  reads the data member const unsigned int **
+    #      QImageScale::QImageScaleInfo::ypoints
+    return self.uglySide.call(
+        'ritual_get_11QImageScale15QImageScaleInfo7ypoints',
+    )
 
   @xup_yup.GET
   def _getXup_yup(self) -> int:

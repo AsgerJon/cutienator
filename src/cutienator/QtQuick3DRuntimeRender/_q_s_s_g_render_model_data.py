@@ -69,6 +69,9 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QSSGGlobalRenderNodeDataPtr
     &QSSGRenderModelData::globalNodeData() const': gives
     'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
+  - Qt's 'void QSSGRenderModelData::updateModelData(QSSGModelsView &models,
+    QSSGRenderer *renderer, const QSSGRenderCameraDataList
+    &renderCameraData)': names 'QSSGModelsView', which has no cute class yet.
   - Qt's 'void QSSGRenderModelData::prepareMeshData(const QSSGModelsView
     &models, QSSGRenderer *renderer)': names 'QSSGModelsView', which has no
     cute class yet.
@@ -78,8 +81,7 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 16 functions Qt declares: 4 forbidden; 1 leans on 'vtable for
-  QRunnable.
+  4 of the 16 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -370,14 +372,11 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGRenderModelData::updateModelData(QSSGModelsView &models,
     QSSGRenderer *renderer, const QSSGRenderCameraDataList
-    &renderCameraData)': leans on 'vtable for QRunnable::QGenericRunnable',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    &renderCameraData)': names 'QSSGModelsView', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.updateModelData' has no cute function yet. "
         "Qt's 'void QSSGRenderModelData::updateModelData(QSSGModelsView "
         "&models, QSSGRenderer *renderer, const QSSGRenderCameraDataList "
-        "&renderCameraData)': leans on 'vtable for "
-        "QRunnable::QGenericRunnable', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "&renderCameraData)': names 'QSSGModelsView', which has no cute "
+        "class yet.")

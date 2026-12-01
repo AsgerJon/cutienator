@@ -37,6 +37,10 @@ class QExposeEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QExposeEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QExposeEvent around as a copy, so every C++ QExposeEvent behind
+  a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -51,8 +55,8 @@ class QExposeEvent(QEvent):
 
   - Qt's 'QExposeEvent &QExposeEvent::operator=(const QExposeEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QExposeEvent::~QExposeEvent()': the destructor: Python never
-    removes a C++ QExposeEvent.
+  - Qt's 'QExposeEvent::~QExposeEvent()': the destructor: Python removes its
+    C++ QExposeEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -69,7 +73,8 @@ class QExposeEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QExposeEvent.
+  - A function giving a QExposeEvent back gives a copy the ritual made for
+    Python, in a new cute QExposeEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +93,10 @@ class QExposeEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QExposeEvent'
+
+  #  Qt's '~QExposeEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QExposeEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN12QExposeEventD1Ev'
 
   #  Fallback Variables
 
@@ -182,6 +191,17 @@ class QExposeEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QExposeEvent:
+    """
+    Gives a new QExposeEvent made by Qt's copy constructor: a C++
+    QExposeEvent of its own, which Python owns, holding what this one holds.
+    """
+    return QExposeEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QExposeEvent:
+    """As '__copy__': C++ copies a QExposeEvent whole."""
+    return QExposeEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,12 +218,12 @@ class QExposeEvent(QEvent):
     ----------
 
     exposeRegion : QExposeEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QExposeEvent, which stays
+      Python's own.
     """
     #  QExposeEvent::QExposeEvent(const QExposeEvent &a0)
     self._noteCreation(QExposeEvent, lambda: Rituals.call(
-        'ritual_ZN12QExposeEventC1ERKS_', self._addressOf(exposeRegion),
+        'ritual_ZN12QExposeEventC1ERKS_', self._valueOf(exposeRegion),
     ))
 
   @overload(QRegion)

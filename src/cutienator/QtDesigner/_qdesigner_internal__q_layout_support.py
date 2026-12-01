@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from . import QDesignerLayoutDecorationExtension, qdesigner_internal
@@ -28,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect
+  from ..QtGui import QPalette
   from ..QtWidgets import QFormLayout, QGridLayout, QLayout, QLayoutItem
   from ..QtWidgets import QWidget
   from . import QDesignerFormWindowInterface
@@ -40,6 +42,7 @@ else:
   QGridLayout = WAIT['QGridLayout']
   QLayout = WAIT['QLayout']
   QLayoutItem = WAIT['QLayoutItem']
+  QPalette = WAIT['QPalette']
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QWidget = WAIT['QWidget']
@@ -65,16 +68,17 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   -----------
 
   Every function of Qt's qdesigner_internal::QLayoutSupport that has a ritual
-  and that Python can call so far, 23 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 25 names in all: 'metaObject', 'tr',
   'formWindow', 'helper', 'currentIndex', 'currentInsertMode', 'findItemAt',
   'indexOf', 'adjustIndicator', 'widgets', 'createEmptyCells',
   'removeEmptyCells', 'canSimplifyQuickCheck', 'createLayoutSupport',
   'setCurrentCellFromIndicatorOnEmptyCell', 'setCurrentCellFromIndicator',
   'extendedGeometry', 'supportsIndicatorOrientation', 'itemInfo', 'layout',
-  'gridLayout', 'widget', 'setInsertMode'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's qdesigner_internal::QLayoutSupport that Python can read are
-  attributes, 4 in all: 'm_formWindow', 'm_helper', 'm_currentIndex',
+  'gridLayout', 'widget', 'setInsertMode', 'hideIndicator', 'showIndicator'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's
+  qdesigner_internal::QLayoutSupport that Python can read are attributes, 4
+  in all: 'm_formWindow', 'm_helper', 'm_currentIndex',
   'm_currentInsertMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -94,13 +98,6 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   - Qt's 'void qdesigner_internal::QLayoutSupport::setCurrentCell(const
     std::pair<int, int> &cell)': names 'std::pair<int, int>', which has no
     cute class yet.
-  - Qt's 'void qdesigner_internal::QLayoutSupport::hideIndicator(Indicator
-    i)': names the enum 'qdesigner_internal::QLayoutSupport::Indicator',
-    whose class cannot be named here.
-  - Qt's 'void qdesigner_internal::QLayoutSupport::showIndicator(Indicator i,
-    const QRect &geometry, const QPalette &a2)': names the enum
-    'qdesigner_internal::QLayoutSupport::Indicator', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -124,10 +121,25 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::QLayoutSupport that has no cute
-    function yet, '__init__', 'hideIndicator', 'setCurrentCell',
-    'showIndicator', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    function yet, '__init__', 'setCurrentCell', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside qdesigner_internal::QLayoutSupport, each a
+  #  class in here as in C++, and the names Qt has for the combinations of
+  #  its flags enums.
+
+  class Indicator(CuteNum):
+    """
+    The enum 'qdesigner_internal::QLayoutSupport::Indicator' of Qt, with the
+    5 names Qt gives in it.
+    """
+
+    LeftIndicator = Kee[int](0)
+    TopIndicator = Kee[int](1)
+    RightIndicator = Kee[int](2)
+    BottomIndicator = Kee[int](3)
+    NumIndicators = Kee[int](4)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1201,19 +1213,63 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
           'orERK6QPointi')
     self.uglySide.call(ritual, self._valueOf(pos), index)
 
-  @staticmethod
-  def hideIndicator(*__, **_) -> Never:
+  @overload(Indicator)
+  def hideIndicator(self, i: Indicator) -> None:
     """
-    Qt's 'void qdesigner_internal::QLayoutSupport::hideIndicator(Indicator
-    i)': names the enum 'qdesigner_internal::QLayoutSupport::Indicator',
-    whose class cannot be named here.
+    Calls Qt's 'void
+    qdesigner_internal::QLayoutSupport::hideIndicator(Indicator i)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
+
+    Parameters
+    ----------
+
+    i : Indicator
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.QLayoutSupport.hideIndicator' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::QLayoutSupport::hideIndicator(Indicator i)': "
-        "names the enum 'qdesigner_internal::QLayoutSupport::Indicator', "
-        "whose class cannot be named here.")
+    #  void qdesigner_internal::QLayoutSupport::hideIndicator(Indicator i)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14QLayoutSupport13hideIndicatorENS0_9'
+        'IndicatorE',
+        i.value,
+    )
+
+  @overload(Indicator, QRect, QPalette)
+  def showIndicator(
+      self,
+      i: Indicator,
+      geometry: QRect,
+      p: QPalette,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::QLayoutSupport::showIndicator(Indicator i, const
+    QRect &geometry, const QPalette &a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qlayoutsupport.html
+
+    Parameters
+    ----------
+
+    i : Indicator
+      Passed on as its number.
+
+    geometry : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    p : QPalette
+      Passed on as a value: Qt reads the C++ QPalette, which stays Python's
+      own.
+    """
+    #  void qdesigner_internal::QLayoutSupport::showIndicator(Indicator i,
+    #      const QRect &geometry, const QPalette &a2)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14QLayoutSupport13showIndicatorENS0_9'
+        'IndicatorERK5QRectRK8QPalette',
+        i.value, self._valueOf(geometry), self._valueOf(p),
+    )
 
   @staticmethod
   def setCurrentCell(*__, **_) -> Never:
@@ -1228,19 +1284,3 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
         "qdesigner_internal::QLayoutSupport::setCurrentCell(const "
         "std::pair<int, int> &cell)': names 'std::pair<int, int>', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def showIndicator(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::QLayoutSupport::showIndicator(Indicator i,
-    const QRect &geometry, const QPalette &a2)': names the enum
-    'qdesigner_internal::QLayoutSupport::Indicator', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QLayoutSupport.showIndicator' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::QLayoutSupport::showIndicator(Indicator i, "
-        "const QRect &geometry, const QPalette &a2)': names the enum "
-        "'qdesigner_internal::QLayoutSupport::Indicator', whose class "
-        "cannot be named here.")

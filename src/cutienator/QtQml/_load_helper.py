@@ -20,10 +20,11 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from . import QQmlPrivate, QQmlTypeLoader
+from ..occult import Rituals
+from . import QQmlDataBlob, QQmlPrivate, QQmlTypeLoader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlComponentPrivate, QQmlType
 else:
@@ -46,20 +47,13 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's LoadHelper that has a ritual and that Python can
-  call so far, 9 names in all: 'type', 'mode', 'resolveTypeResult',
+  call so far, 10 names in all: 'type', 'mode', 'resolveTypeResult',
   'registerCallback', 'unregisterCallback', 'done', 'completed',
-  'initializeFromCachedUnit', 'couldFindModule'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's LoadHelper that Python can read are attributes, 6
-  in all: 'm_uri', 'm_typeName', 'm_type', 'm_callback', 'm_mode',
-  'm_resolveTypeResult'; see the section 'NAMESPACE'.
-
-  What has no ritual
-  ------------------
-
-  2 of the 11 functions Qt declares: 2 leans on 'lcQmlImport()', which Qt's
-  source does not mark for use from outside Qt and has no code for that could
-  be taken.
+  'dataReceived', 'initializeFromCachedUnit', 'couldFindModule'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  LoadHelper that Python can read are attributes, 6 in all: 'm_uri',
+  'm_typeName', 'm_type', 'm_callback', 'm_mode', 'm_resolveTypeResult'; see
+  the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,9 +65,6 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ LoadHelper.
-  - Each name of Qt's LoadHelper that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside LoadHelper, each a class in here as in C++,
@@ -342,20 +333,45 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQmlTypeLoader, str, str, QQmlTypeLoader.Mode)
+  @overload(NoneType, str, str, QQmlTypeLoader.Mode)
+  def __init__(
+      self,
+      loader: Optional[QQmlTypeLoader],
+      uri: str,
+      typeName: str,
+      mode: QQmlTypeLoader.Mode,
+  ) -> None:
     """
-    Qt's 'LoadHelper::LoadHelper(QQmlTypeLoader *loader, QAnyStringView uri,
-    QAnyStringView typeName, QQmlTypeLoader::Mode mode)': leans on
-    'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    Notes what was given, for Qt's 'LoadHelper::LoadHelper(QQmlTypeLoader
+    *loader, QAnyStringView uri, QAnyStringView typeName,
+    QQmlTypeLoader::Mode mode)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/loadhelper.html#LoadHelper
+
+    Parameters
+    ----------
+
+    loader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    typeName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    mode : QQmlTypeLoader.Mode
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'LoadHelper.__init__' has no cute function yet. Qt's "
-        "'LoadHelper::LoadHelper(QQmlTypeLoader *loader, QAnyStringView "
-        "uri, QAnyStringView typeName, QQmlTypeLoader::Mode mode)': leans "
-        "on 'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  LoadHelper::LoadHelper(QQmlTypeLoader *loader, QAnyStringView uri,
+    #      QAnyStringView typeName, QQmlTypeLoader::Mode mode)
+    self._noteCreation(LoadHelper, lambda: Rituals.call(
+        'ritual_ZN10LoadHelperC1EP14QQmlTypeLoader14QAnyStringViewS2_NS0_4M'
+        'odeE',
+        self._addressOf(loader), uri, typeName, mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,6 +460,27 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
     """
     #  void LoadHelper::completed()
     self.uglySide.call('ritual_ZN10LoadHelper9completedEv')
+
+  @overload(QQmlDataBlob.SourceCodeData)
+  def dataReceived(self, a0: QQmlDataBlob.SourceCodeData) -> None:
+    """
+    Calls Qt's 'void LoadHelper::dataReceived(const SourceCodeData &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/loadhelper.html#dataReceived
+
+    Parameters
+    ----------
+
+    a0 : QQmlDataBlob.SourceCodeData
+      Passed on as a value: Qt reads the C++ QQmlDataBlob::SourceCodeData,
+      which stays Python's own.
+    """
+    #  void LoadHelper::dataReceived(const SourceCodeData &a0)
+    self.uglySide.call(
+        'ritual_ZN10LoadHelper12dataReceivedERKN12QQmlDataBlob14SourceCodeD'
+        'ataE',
+        self._valueOf(a0),
+    )
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])
   @overload(NoneType)

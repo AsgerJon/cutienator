@@ -176,12 +176,18 @@ typedef const QVariant * (*CutePolarChartDateTimeAxisRadialCall59)(const void *,
 typedef const QVariant * (*CutePolarChartDateTimeAxisRadialCall60)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartDateTimeAxisRadialCall61)(const void *, const QVariant *, int *);
+typedef bool (*CutePolarChartDateTimeAxisRadialCall61)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CutePolarChartDateTimeAxisRadialCall62)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CutePolarChartDateTimeAxisRadialCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CutePolarChartDateTimeAxisRadial : public PolarChartDateTimeAxisRadial {
 public:
   using PolarChartDateTimeAxisRadial::PolarChartDateTimeAxisRadial;
-  void *taken[62] = {};
+  void *taken[64] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -517,8 +523,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[61] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[62] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -1313,11 +1331,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[61]) {
       int handled = 0;
       CutePolarChartDateTimeAxisRadialCall61 call = reinterpret_cast<CutePolarChartDateTimeAxisRadialCall61>(taken[61]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[62]) {
+      int handled = 0;
+      CutePolarChartDateTimeAxisRadialCall62 call = reinterpret_cast<CutePolarChartDateTimeAxisRadialCall62>(taken[62]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[63]) {
+      int handled = 0;
+      CutePolarChartDateTimeAxisRadialCall63 call = reinterpret_cast<CutePolarChartDateTimeAxisRadialCall63>(taken[63]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

@@ -18,7 +18,7 @@ from ..QtCore import QList
 from . import QFont
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QByteArray, QDebug
 else:
@@ -41,8 +41,8 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontVariableAxis that has a ritual and that Python
-  can call so far, 14 names in all: 'swap', 'tag', 'setTag', 'name',
-  'setName', 'minimumValue', 'setMinimumValue', 'maximumValue',
+  can call so far, 15 names in all: 'd_func', 'swap', 'tag', 'setTag',
+  'name', 'setName', 'minimumValue', 'setMinimumValue', 'maximumValue',
   'setMaximumValue', 'defaultValue', 'setDefaultValue', 'tagString',
   'detach', '__rlshift__'. It can be made from Python, in 2 ways; see
   '__init__'.
@@ -50,10 +50,9 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFontVariableAxisPrivate *QFontVariableAxis::d_func()': gives
-    'QFontVariableAxisPrivate', which has no cute class yet.
   - Qt's 'const QFontVariableAxisPrivate *QFontVariableAxis::d_func() const':
-    gives 'QFontVariableAxisPrivate', which has no cute class yet.
+    takes in Python what 'QFontVariableAxisPrivate
+    *QFontVariableAxis::d_func()' takes.
   - Qt's 'QFontVariableAxis::QFontVariableAxis(QFontVariableAxis &&other)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QFontVariableAxis::~QFontVariableAxis()': the destructor: Python
@@ -81,9 +80,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFontVariableAxis back gives a copy the ritual made
     for Python, in a new cute QFontVariableAxis.
-  - Each name of Qt's QFontVariableAxis that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,6 +412,22 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QFontVariableAxisPrivate *QFontVariableAxis::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontvariableaxis.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QFontVariableAxisPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QFontVariableAxisPrivate *QFontVariableAxis::d_func()
+    return self.uglySide.call('ritual_ZN17QFontVariableAxis6d_funcEv')
+
   @overload(THIS)
   def swap(self, other: QFontVariableAxis) -> None:
     """
@@ -443,22 +455,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     """
     #  void QFontVariableAxis::detach()
     self.uglySide.call('ritual_ZN17QFontVariableAxis6detachEv')
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QFontVariableAxisPrivate *QFontVariableAxis::d_func()': gives
-      'QFontVariableAxisPrivate', which has no cute class yet.
-    - Qt's 'const QFontVariableAxisPrivate *QFontVariableAxis::d_func()
-      const': gives 'QFontVariableAxisPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontVariableAxis.d_func' has no cute function yet. Qt's "
-        "'QFontVariableAxisPrivate *QFontVariableAxis::d_func()': gives "
-        "'QFontVariableAxisPrivate', which has no cute class yet. Qt's "
-        "'const QFontVariableAxisPrivate *QFontVariableAxis::d_func() "
-        "const': gives 'QFontVariableAxisPrivate', which has no cute class "
-        "yet.")
 
 
 #  Qt's 'QList<QFontVariableAxis>': the list of QFontVariableAxis, which

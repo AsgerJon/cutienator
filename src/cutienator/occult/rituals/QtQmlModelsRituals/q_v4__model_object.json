@@ -16,6 +16,9 @@
     ],
     "ritual_ZN3QV411ModelObject22virtualOwnPropertyKeysEPKNS_6ObjectEPNS_5ValueE": [
       "address", "address", "address"
+    ],
+    "ritual_ZN3QV411ModelObject10virtualGetEPKNS_7ManagedENS_11PropertyKeyEPKNS_5ValueEPb": [
+      "unsigned long long", "address", "address", "address", "address"
     ]
   }
 }

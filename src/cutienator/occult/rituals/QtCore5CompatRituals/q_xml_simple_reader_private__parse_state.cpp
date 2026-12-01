@@ -1,0 +1,29 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtCore5Compat/6.12.0/QtCore5Compat/private/qxml_p.h, Qt 6.12.0. Changes
+//  made here are lost.
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore5Compat/QtCore5Compat>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore5Compat/6.12.0/QtCore5Compat/private/qxml_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QXmlSimpleReaderPrivate::ParseState::ParseState()
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::ParseState *ritual_ZN23QXmlSimpleReaderPrivate10ParseStateC1Ev() {
+  return new QXmlSimpleReaderPrivate::ParseState();
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::ParseState::state
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate10ParseState5state(
+    QXmlSimpleReaderPrivate::ParseState *self) {
+  return self->state;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::ParseState::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate10ParseState5state(
+    QXmlSimpleReaderPrivate::ParseState *self,
+    int value) {
+  self->state = value;
+}

@@ -56,26 +56,27 @@ class QPicturePaintEngine(QPaintEngine):
   -----------
 
   Every function of Qt's QPicturePaintEngine that has a ritual and that
-  Python can call so far, 11 names in all: 'begin', 'end', 'updateState',
-  'drawEllipse', 'drawPath', 'drawPolygon', 'drawPixmap', 'drawTiledPixmap',
-  'drawImage', 'drawTextItem', 'type'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  Python can call so far, 13 names in all: 'd_func', 'begin', 'end',
+  'updateState', 'drawEllipse', 'drawPath', 'drawPolygon', 'drawPixmap',
+  'drawTiledPixmap', 'drawImage', 'drawTextItem', 'type', 'writeCmdLength'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPicturePaintEnginePrivate *QPicturePaintEngine::d_func()': gives
-    'QPicturePaintEnginePrivate', which has no cute class yet.
   - Qt's 'const QPicturePaintEnginePrivate *QPicturePaintEngine::d_func()
-    const': gives 'QPicturePaintEnginePrivate', which has no cute class yet.
+    const': takes in Python what 'QPicturePaintEnginePrivate
+    *QPicturePaintEngine::d_func()' takes.
   - Qt's 'QPicturePaintEngine::~QPicturePaintEngine()': the destructor:
     Python never removes a C++ QPicturePaintEngine.
 
   What has no ritual
   ------------------
 
-  19 of the 33 functions Qt declares: 15 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 forbidden.
+  18 of the 33 functions Qt declares: 12 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 4 forbidden;
+  2 leans on 'QPicturePaintEngine.
 
   What to expect
   --------------
@@ -92,8 +93,8 @@ class QPicturePaintEngine(QPaintEngine):
     '__init__', 'updateBackground', 'updateBrush', 'updateBrushOrigin',
     'updateClipEnabled', 'updateClipPath', 'updateClipRegion',
     'updateCompositionMode', 'updateFont', 'updateMatrix', 'updateOpacity',
-    'updatePen', 'updateRenderHints', 'writeCmdLength', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'updatePen', 'updateRenderHints', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,25 +165,25 @@ class QPicturePaintEngine(QPaintEngine):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QPicturePaintEngine::QPicturePaintEngine()': Qt's library has no
-      name for it, and its code in Qt's source does not compile apart from
-      its file: member access into incomplete type
-      'QPicturePaintEnginePrivate'.
+    - Qt's 'QPicturePaintEngine::QPicturePaintEngine()': leans on
+      'QPicturePaintEngine::drawPixmap(QRectF const&, QPixmap const&, QRectF
+      const&)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
     - Qt's 'QPicturePaintEngine::QPicturePaintEngine(QPaintEnginePrivate
-      &dptr)': Qt's library has no name for it, and its code in Qt's source
-      does not compile apart from its file: member access into incomplete
-      type 'QPicturePaintEnginePrivate'.
+      &dptr)': leans on 'QPicturePaintEngine::drawPixmap(QRectF const&,
+      QPixmap const&, QRectF const&)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QPicturePaintEngine.__init__' has no cute function yet. Qt's "
-        "'QPicturePaintEngine::QPicturePaintEngine()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QPicturePaintEnginePrivate'. Qt's "
+        "'QPicturePaintEngine::QPicturePaintEngine()': leans on "
+        "'QPicturePaintEngine::drawPixmap(QRectF const&, QPixmap const&, "
+        "QRectF const&)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
         "'QPicturePaintEngine::QPicturePaintEngine(QPaintEnginePrivate "
-        "&dptr)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QPicturePaintEnginePrivate'.")
+        "&dptr)': leans on 'QPicturePaintEngine::drawPixmap(QRectF const&, "
+        "QPixmap const&, QRectF const&)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +204,22 @@ class QPicturePaintEngine(QPaintEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPicturePaintEnginePrivate *QPicturePaintEngine::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpicturepaintengine.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPicturePaintEnginePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPicturePaintEnginePrivate *QPicturePaintEngine::d_func()
+    return self.uglySide.call('ritual_ZN19QPicturePaintEngine6d_funcEv')
 
   @overload(QPaintDevice)
   @overload(NoneType)
@@ -471,6 +488,35 @@ class QPicturePaintEngine(QPaintEngine):
         self._valueOf(p, 'QPointF'), self._valueOf(ti),
     )
 
+  @overload(int, QRectF, bool)
+  def writeCmdLength(self, pos: int, r: QRectF, corr: bool) -> None:
+    """
+    Calls Qt's 'void QPicturePaintEngine::writeCmdLength(int pos, const
+    QRectF &r, bool corr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpicturepaintengine.html#writeCmdLength
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    r : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    corr : bool
+      Passed on as it is.
+    """
+    #  void QPicturePaintEngine::writeCmdLength(int pos, const QRectF &r,
+    #      bool corr)
+    self.uglySide.call(
+        'ritual_ZN19QPicturePaintEngine14writeCmdLengthEiRK6QRectFb',
+        pos, self._valueOf(r), corr,
+    )
+
   @staticmethod
   def updateBackground(*__, **_) -> Never:
     """
@@ -624,15 +670,14 @@ class QPicturePaintEngine(QPaintEngine):
     """
     Qt's 'void QPicturePaintEngine::updatePen(const QPen &pen)': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type
-    'QPicturePaintEnginePrivate'.
+    from its file: use of undeclared identifier 'SERIALIZE_CMD'.
     """
     raise NotImplementedError(
         "'QPicturePaintEngine.updatePen' has no cute function yet. Qt's "
         "'void QPicturePaintEngine::updatePen(const QPen &pen)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QPicturePaintEnginePrivate'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'SERIALIZE_CMD'.")
 
   @staticmethod
   def updateRenderHints(*__, **_) -> Never:
@@ -649,18 +694,3 @@ class QPicturePaintEngine(QPaintEngine):
         "hints)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
         "identifier 'SERIALIZE_CMD'.")
-
-  @staticmethod
-  def writeCmdLength(*__, **_) -> Never:
-    """
-    Qt's 'void QPicturePaintEngine::writeCmdLength(int pos, const QRectF &r,
-    bool corr)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'QPicturePaintEnginePrivate'.
-    """
-    raise NotImplementedError(
-        "'QPicturePaintEngine.writeCmdLength' has no cute function yet. "
-        "Qt's 'void QPicturePaintEngine::writeCmdLength(int pos, const "
-        "QRectF &r, bool corr)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QPicturePaintEnginePrivate'.")

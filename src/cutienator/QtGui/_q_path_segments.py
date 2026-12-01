@@ -26,10 +26,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QLineF, QPointF, QRectF
+  from . import QPainterPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
   QPointF = WAIT['QPointF']
 
 
@@ -42,18 +44,18 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPathSegments that has a ritual and that Python can
-  call so far, 11 names in all: 'intersections', 'segments', 'points',
-  'segmentAt', 'lineAt', 'elementBounds', 'pathId', 'pointAt', 'addPoint',
-  'intersectionAt', 'addIntersection'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QPathSegments that Python can read
-  are attributes, 1 in all: 'm_pathId'; see the section 'NAMESPACE'.
+  call so far, 13 names in all: 'setPath', 'addPath', 'intersections',
+  'segments', 'points', 'segmentAt', 'lineAt', 'elementBounds', 'pathId',
+  'pointAt', 'addPoint', 'intersectionAt', 'addIntersection'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPathSegments that Python can read are attributes, 1 in all: 'm_pathId';
+  see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QPathSegments.
+  1 of the 15 functions Qt declares: 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -66,9 +68,9 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPathSegments.
-  - Each name of Qt's QPathSegments that has no cute function yet, 'addPath',
-    'mergePoints', 'setPath', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QPathSegments that has no cute function yet,
+    'mergePoints', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside QPathSegments, each a class in here as in
@@ -850,6 +852,26 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QPathSegments::m_pathId
     self.uglySide.call('ritual_set_13QPathSegments8m_pathId', value)
 
+  @overload(QPainterPath)
+  def setPath(self, path: QPainterPath) -> None:
+    """
+    Calls Qt's 'void QPathSegments::setPath(const QPainterPath &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpathsegments.html#setPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+    """
+    #  void QPathSegments::setPath(const QPainterPath &path)
+    self.uglySide.call(
+        'ritual_ZN13QPathSegments7setPathERK12QPainterPath',
+        self._valueOf(path),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -901,6 +923,26 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainterPath)
+  def addPath(self, path: QPainterPath) -> None:
+    """
+    Calls Qt's 'void QPathSegments::addPath(const QPainterPath &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpathsegments.html#addPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+    """
+    #  void QPathSegments::addPath(const QPainterPath &path)
+    self.uglySide.call(
+        'ritual_ZN13QPathSegments7addPathERK12QPainterPath',
+        self._valueOf(path),
+    )
+
   @overload(QPointF)
   def addPoint(self, point: QPointF) -> int:
     """
@@ -947,19 +989,6 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def addPath(*__, **_) -> Never:
-    """
-    Qt's 'void QPathSegments::addPath(const QPainterPath &path)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'comparePoints'.
-    """
-    raise NotImplementedError(
-        "'QPathSegments.addPath' has no cute function yet. Qt's 'void "
-        "QPathSegments::addPath(const QPainterPath &path)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'comparePoints'.")
-
-  @staticmethod
   def mergePoints(*__, **_) -> Never:
     """
     Qt's 'void QPathSegments::mergePoints()': Qt's library has no name for
@@ -971,17 +1000,3 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
         "QPathSegments::mergePoints()': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
         "no member named 'qTraverseKdPointTree' in the global namespace.")
-
-  @staticmethod
-  def setPath(*__, **_) -> Never:
-    """
-    Qt's 'void QPathSegments::setPath(const QPainterPath &path)': leans on
-    'QPathSegments::addPath(QPainterPath const&)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QPathSegments.setPath' has no cute function yet. Qt's 'void "
-        "QPathSegments::setPath(const QPainterPath &path)': leans on "
-        "'QPathSegments::addPath(QPainterPath const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")

@@ -12,6 +12,7 @@ QNetworkReplyHttpImpl binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -46,8 +47,8 @@ class QNetworkReplyHttpImpl(QNetworkReply):
   -----------
 
   Every function of Qt's QNetworkReplyHttpImpl that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'close', 'abort',
-  'bytesAvailable', 'isSequential', 'size', 'setReadBufferSize',
+  Python can call so far, 20 names in all: 'metaObject', 'close', 'abort',
+  'bytesAvailable', 'isSequential', 'size', 'readData', 'setReadBufferSize',
   'canReadLine', 'd_func', 'ignoreSslErrors',
   'ignoreSslErrorsImplementation', 'setSslConfigurationImplementation',
   'sslConfigurationImplementation', 'startHttpRequest', 'abortHttpRequest',
@@ -64,9 +65,6 @@ class QNetworkReplyHttpImpl(QNetworkReply):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkReplyHttpImpl::~QNetworkReplyHttpImpl()': the destructor:
     Python never removes a C++ QNetworkReplyHttpImpl.
-  - Qt's 'qint64 QNetworkReplyHttpImpl::readData(char *a0, qint64 a1)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
   - Qt's 'const QNetworkReplyHttpImplPrivate *QNetworkReplyHttpImpl::d_func()
     const': takes in Python what 'QNetworkReplyHttpImplPrivate
     *QNetworkReplyHttpImpl::d_func()' takes.
@@ -107,6 +105,12 @@ class QNetworkReplyHttpImpl(QNetworkReply):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkReplyHttpImpl'
+  #  The signals Qt declares in QNetworkReplyHttpImpl, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'startHttpRequest', 'abortHttpRequest', 'readBufferSizeChanged',
+      'readBufferFreed', 'startHttpRequestSynchronously', 'haveUploadData',
+  )
 
   #  A C++ QNetworkReplyHttpImpl Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -320,6 +324,33 @@ class QNetworkReplyHttpImpl(QNetworkReply):
     """
     #  void QNetworkReplyHttpImpl::abort()
     self.uglySide.call('ritual_ZN21QNetworkReplyHttpImpl5abortEv')
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QNetworkReplyHttpImpl::readData(char *a0, qint64 a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreplyhttpimpl.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QNetworkReplyHttpImpl::readData(char *a0, qint64 a1)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN21QNetworkReplyHttpImpl8readDataEPcx', data[0], maxlen,
+    )
 
   def d_func(self) -> Optional[QNetworkReplyHttpImplPrivate]:
     """

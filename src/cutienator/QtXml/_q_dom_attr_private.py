@@ -14,22 +14,30 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QDomNode, QDomNodePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QTextStream
+  from . import QDomDocumentPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDomDocumentPrivate = WAIT['QDomDocumentPrivate']
   QTextStream = WAIT['QTextStream']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDomAttrPrivate(QDomNodePrivate):
@@ -49,21 +57,15 @@ class QDomAttrPrivate(QDomNodePrivate):
 
   Every function of Qt's QDomAttrPrivate that has a ritual and that Python
   can call so far, 5 names in all: 'specified', 'setNodeValue', 'cloneNode',
-  'nodeType', 'save'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QDomAttrPrivate that Python can read are attributes, 1 in all:
-  'm_specified'; see the section 'NAMESPACE'.
+  'nodeType', 'save'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QDomAttrPrivate that Python can read are
+  attributes, 1 in all: 'm_specified'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDomAttrPrivate::~QDomAttrPrivate()': the destructor: Python
     removes its C++ QDomAttrPrivate by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  4 of the 10 functions Qt declares: 4 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -77,9 +79,6 @@ class QDomAttrPrivate(QDomNodePrivate):
     is as in C++.
   - A function giving a QDomAttrPrivate back gives a copy the ritual made for
     Python, in a new cute QDomAttrPrivate.
-  - Each name of Qt's QDomAttrPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,9 +187,10 @@ class QDomAttrPrivate(QDomNodePrivate):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDomAttrPrivate::setNodeValue(const QString &v)
-    self.uglySide.call(
-        'ritual_ZN15QDomAttrPrivate12setNodeValueERK7QString', v,
-    )
+    ritual = 'ritual_ZN15QDomAttrPrivate12setNodeValueERK7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QDomAttrPrivate12setNodeValueERK7QString'
+    self.uglySide.call(ritual, v)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,52 +200,154 @@ class QDomAttrPrivate(QDomNodePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomAttrPrivate:
+    """
+    Gives a new QDomAttrPrivate made by Qt's copy constructor: a C++
+    QDomAttrPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomAttrPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomAttrPrivate:
+    """As '__copy__': C++ copies a QDomAttrPrivate whole."""
+    return QDomAttrPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QDomDocumentPrivate, QDomNodePrivate, str)
+  @overload(QDomDocumentPrivate, NoneType, str)
+  @overload(NoneType, QDomNodePrivate, str)
+  @overload(NoneType, NoneType, str)
+  def __init__(
+      self,
+      d: Optional[QDomDocumentPrivate],
+      parent: Optional[QDomNodePrivate],
+      name: str,
+  ) -> None:
     """
-    - Qt's 'QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
-      QDomNodePrivate *a1, const QString &name)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-      QDomNodePrivate*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
-    - Qt's 'QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
-      QDomNodePrivate *a1, const QString &nsURI, const QString &qName)':
-      leans on 'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-      QDomNodePrivate*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
-    - Qt's 'QDomAttrPrivate::QDomAttrPrivate(QDomAttrPrivate *n, bool deep)':
-      leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
-    - Qt's 'QDomAttrPrivate::QDomAttrPrivate(const QDomAttrPrivate &other)':
-      leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+    Notes what was given, for Qt's
+    'QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
+    QDomNodePrivate *a1, const QString &name)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomattrprivate.html#QDomAttrPrivate
+
+    Parameters
+    ----------
+
+    d : Optional[QDomDocumentPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QDomNodePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'QDomAttrPrivate.__init__' has no cute function yet. Qt's "
-        "'QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0, "
-        "QDomNodePrivate *a1, const QString &name)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0, "
-        "QDomNodePrivate *a1, const QString &nsURI, const QString &qName)': "
-        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'QDomAttrPrivate::QDomAttrPrivate(QDomAttrPrivate *n, bool deep)': "
-        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
-        "bool)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken. Qt's "
-        "'QDomAttrPrivate::QDomAttrPrivate(const QDomAttrPrivate &other)': "
-        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
-        "bool)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
+    #      QDomNodePrivate *a1, const QString &name)
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomAttrPrivateC1EP19QDomDocumentPrivateP15QDomNodePriv'
+        'ateRK7QString',
+        self._addressOf(d), self._addressOf(parent), name,
+    ))
+
+  @overload(QDomDocumentPrivate, QDomNodePrivate, str, str)
+  @overload(QDomDocumentPrivate, NoneType, str, str)
+  @overload(NoneType, QDomNodePrivate, str, str)
+  @overload(NoneType, NoneType, str, str)
+  def __init__(
+      self,
+      d: Optional[QDomDocumentPrivate],
+      p: Optional[QDomNodePrivate],
+      nsURI: str,
+      qName: str,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
+    QDomNodePrivate *a1, const QString &nsURI, const QString &qName)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomattrprivate.html#QDomAttrPrivate
+
+    Parameters
+    ----------
+
+    d : Optional[QDomDocumentPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QDomNodePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nsURI : str
+      Passed on as it is: a QString is made of it for the call.
+
+    qName : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  QDomAttrPrivate::QDomAttrPrivate(QDomDocumentPrivate *a0,
+    #      QDomNodePrivate *a1, const QString &nsURI, const QString &qName)
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomAttrPrivateC1EP19QDomDocumentPrivateP15QDomNodePriv'
+        'ateRK7QStringS6_',
+        self._addressOf(d), self._addressOf(p), nsURI, qName,
+    ))
+
+  @overload(THIS, bool)
+  @overload(NoneType, bool)
+  def __init__(self, n: Optional[QDomAttrPrivate], deep: bool) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDomAttrPrivate::QDomAttrPrivate(QDomAttrPrivate *n, bool deep)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomattrprivate.html#QDomAttrPrivate
+
+    Parameters
+    ----------
+
+    n : Optional[QDomAttrPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    deep : bool
+      Passed on as it is.
+    """
+    #  QDomAttrPrivate::QDomAttrPrivate(QDomAttrPrivate *n, bool deep)
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomAttrPrivateC1EPS_b', self._addressOf(n), deep,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomAttrPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QDomAttrPrivate::QDomAttrPrivate(const
+    QDomAttrPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomattrprivate.html#QDomAttrPrivate
+
+    Parameters
+    ----------
+
+    other : QDomAttrPrivate
+      Passed on as a value: Qt reads the C++ QDomAttrPrivate, which stays
+      Python's own.
+    """
+    #  QDomAttrPrivate::QDomAttrPrivate(const QDomAttrPrivate &other)
+    self._noteCreation(QDomAttrPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomAttrPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,9 +391,10 @@ class QDomAttrPrivate(QDomNodePrivate):
       no object.
     """
     #  QDomNodePrivate *QDomAttrPrivate::cloneNode(bool deep)
-    address = self.uglySide.call(
-        'ritual_ZN15QDomAttrPrivate9cloneNodeEb', deep,
-    )
+    ritual = 'ritual_ZN15QDomAttrPrivate9cloneNodeEb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QDomAttrPrivate9cloneNodeEb'
+    address = self.uglySide.call(ritual, deep)
     return QDomNodePrivate._cuteAt(address)
 
   @overload(QTextStream, int, int)

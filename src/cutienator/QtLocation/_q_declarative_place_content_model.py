@@ -182,6 +182,9 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePlaceContentModel'
+  #  The signals Qt declares in QDeclarativePlaceContentModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('placeChanged', 'batchSizeChanged', 'totalCountChanged')
 
   #  Qt's QDeclarativePlaceContentModel is built on more than one class. The
   #  part of a C++ QDeclarativePlaceContentModel that belongs to a class

@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -52,7 +53,9 @@ class QAudioDecoder(QObject):
   'bufferAvailable', 'position', 'duration', 'start', 'stop',
   'bufferAvailableChanged', 'bufferReady', 'finished', 'isDecodingChanged',
   'formatChanged', 'sourceChanged', 'positionChanged', 'durationChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QAudioDecoder that Python can read are attributes, 1 in
+  all: 'unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +68,8 @@ class QAudioDecoder(QObject):
     removes a C++ QAudioDecoder.
   - Qt's 'const QAudioDecoderPrivate *QAudioDecoder::d_func() const': takes
     in Python what 'QAudioDecoderPrivate *QAudioDecoder::d_func()' takes.
-  - Qt's 'reads the data member void * QAudioDecoder::unused': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void * QAudioDecoder::unused': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -157,6 +160,13 @@ class QAudioDecoder(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAudioDecoder'
+  #  The signals Qt declares in QAudioDecoder, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'bufferAvailableChanged', 'bufferReady', 'finished',
+      'isDecodingChanged', 'formatChanged', 'error', 'sourceChanged',
+      'positionChanged', 'durationChanged',
+  )
 
   #  A C++ QAudioDecoder Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -168,12 +178,26 @@ class QAudioDecoder(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioDecoder, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unused.GET
+  def _getUnused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QAudioDecoder::unused'.
+    """
+    #  reads the data member void * QAudioDecoder::unused
+    return self.uglySide.call('ritual_get_13QAudioDecoder6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

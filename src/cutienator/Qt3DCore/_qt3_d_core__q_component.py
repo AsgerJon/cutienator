@@ -131,6 +131,9 @@ class QComponent(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QComponent'
+  #  The signals Qt declares in Qt3DCore::QComponent, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('shareableChanged', 'addedToEntity', 'removedFromEntity')
 
   #  A C++ Qt3DCore::QComponent Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

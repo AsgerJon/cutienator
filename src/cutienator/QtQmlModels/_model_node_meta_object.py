@@ -13,6 +13,7 @@ ModelNodeMetaObject binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -416,8 +417,8 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
         'ritual_ZN19ModelNodeMetaObject15propertyWrittenEi', index,
     )
 
-  @overload(list, int)
-  def emitDirectNotifies(self, changedRoles: list, roleCount: int) -> None:
+  @overload(builtins.object, int)
+  def emitDirectNotifies(self, changedRoles: object, roleCount: int) -> None:
     """
     Calls Qt's 'void ModelNodeMetaObject::emitDirectNotifies(const int
     *changedRoles, int roleCount)'.
@@ -428,19 +429,22 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
     Parameters
     ----------
 
-    changedRoles : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    changedRoles : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     roleCount : int
       Passed on as it is.
     """
     #  void ModelNodeMetaObject::emitDirectNotifies(const int *changedRoles,
     #      int roleCount)
-    changedRoles = (ctypes.c_int * len(changedRoles))(*changedRoles)
+    changedRoles = self._memoryOf(changedRoles, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN19ModelNodeMetaObject18emitDirectNotifiesEPKii',
-        ctypes.addressof(changedRoles), roleCount,
+        changedRoles[0], roleCount,
     )
 
   def initialize(self) -> None:

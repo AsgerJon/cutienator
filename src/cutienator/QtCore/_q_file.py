@@ -7,6 +7,7 @@ QFile binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from . import QFileDevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QFilePrivate, QMetaObject, QString
 else:
@@ -44,9 +45,10 @@ class QFile(QFileDevice):
   -----------
 
   Every function of Qt's QFile that has a ritual and that Python can call so
-  far, 19 names in all: 'metaObject', 'tr', 'd_func', 'fileName',
-  'setFileName', 'encodeName', 'decodeName', 'exists', 'symLinkTarget',
-  'remove', 'supportsMoveToTrash', 'moveToTrash', 'rename', 'link', 'open',
+  far, 22 names in all: 'metaObject', 'tr', 'd_func', 'fileName',
+  'filesystemFileName', 'setFileName', 'encodeName', 'decodeName', 'exists',
+  'symLinkTarget', 'filesystemSymLinkTarget', 'remove',
+  'supportsMoveToTrash', 'moveToTrash', 'rename', 'link', 'copy', 'open',
   'size', 'resize', 'permissions', 'setPermissions'. It can be made from
   Python, in 5 ways; see '__init__'.
 
@@ -60,18 +62,6 @@ class QFile(QFileDevice):
   - Qt's 'const QFilePrivate *QFile::d_func() const': takes in Python what
     'QFilePrivate *QFile::d_func()' takes.
   - Qt's 'QFile::~QFile()': the destructor: Python never removes a C++ QFile.
-  - Qt's 'std::filesystem::path QFile::filesystemFileName() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFile::filesystemSymLinkTarget() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'bool QFile::copy(const QString &newName,
-    std::optional<QFileDevice::Permissions> perm)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QFile::copy(const QString &fileName, const QString &newName,
-    std::optional<QFileDevice::Permissions> perm)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QFile::open(FILE *f, OpenMode ioFlags, FileHandleFlags
-    handleFlags)': names 'FILE', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,9 +82,6 @@ class QFile(QFileDevice):
   - Qt tells when it has removed the C++ QFile. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFile that has no cute function yet, 'copy',
-    'filesystemFileName', 'filesystemSymLinkTarget', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,6 +287,23 @@ class QFile(QFileDevice):
       ritual = 'ritual_own_ZNK5QFile8fileNameEv'
     return self.uglySide.call(ritual)
 
+  def filesystemFileName(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFile::filesystemFileName() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#filesystemFileName
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFile::filesystemFileName() const
+    return self.uglySide.call(
+        'ritual_ZNK5QFile18filesystemFileNameB5cxx11Ev',
+    )
+
   @overload()
   def exists(self) -> bool:
     """
@@ -366,6 +370,24 @@ class QFile(QFileDevice):
     #  QString QFile::symLinkTarget(const QString &fileName)
     return Rituals.call(
         'ritual_ZN5QFile13symLinkTargetERK7QString', fileName,
+    )
+
+  def filesystemSymLinkTarget(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFile::filesystemSymLinkTarget()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#filesystemSymLinkTarget
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFile::filesystemSymLinkTarget() const
+    return self.uglySide.call(
+        'ritual_ZNK5QFile23filesystemSymLinkTargetB5cxx11Ev',
     )
 
   def size(self) -> int:
@@ -798,6 +820,74 @@ class QFile(QFileDevice):
         'ritual_ZN5QFile4linkERK7QStringS2_', fileName, newName,
     )
 
+  @overload(str, QFileDevice.Permissions)
+  @overload(str, NoneType)
+  def copy(
+      self,
+      newName: str,
+      perm: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFile::copy(const QString &newName,
+    std::optional<QFileDevice::Permissions> perm)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#copy
+
+    Parameters
+    ----------
+
+    newName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    perm : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QFile::copy(const QString &newName,
+    #      std::optional<QFileDevice::Permissions> perm)
+    perm = self._memoryOf(
+        None if perm is None else [perm.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZN5QFile4copyERK7QStringSt8optionalI6QFlagsIN11QFileDevice1'
+        '0PermissionEEE',
+        newName, perm[0],
+    )
+
+  @staticmethod
+  @overload(str, str, QFileDevice.Permissions)
+  @overload(str, str, NoneType)
+  def copy(
+      fileName: str,
+      newName: str,
+      perm: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFile::copy(const QString &fileName, const QString
+    &newName, std::optional<QFileDevice::Permissions> perm)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#copy
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    newName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    perm : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QFile::copy(const QString &fileName, const QString &newName,
+    #      std::optional<QFileDevice::Permissions> perm)
+    perm = CuteMixin._memoryOf(
+        None if perm is None else [perm.value], ctypes.c_longlong)
+    return Rituals.call(
+        'ritual_ZN5QFile4copyERK7QStringS2_St8optionalI6QFlagsIN11QFileDevi'
+        'ce10PermissionEEE',
+        fileName, newName, perm[0],
+    )
+
   @overload(QIODeviceBase.OpenMode)
   def open(self, flags: QIODeviceBase.OpenMode) -> bool:
     """
@@ -882,6 +972,43 @@ class QFile(QFileDevice):
         fd, ioFlags.value, handleFlags.value,
     )
 
+  @overload(NoneType, QIODeviceBase.OpenMode)
+  @overload(NoneType, QIODeviceBase.OpenMode, QFileDevice.FileHandleFlags)
+  def open(
+      self,
+      f: Optional[int],
+      ioFlags: QIODeviceBase.OpenMode,
+      handleFlags: QFileDevice.FileHandleFlags = (
+          QFileDevice.FileHandleFlags.DontCloseHandle),
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFile::open(FILE *f, OpenMode ioFlags, FileHandleFlags
+    handleFlags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#open
+
+    Parameters
+    ----------
+
+    f : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+
+    ioFlags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    handleFlags : QFileDevice.FileHandleFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QFileDevice.FileHandleFlags.DontCloseHandle.
+    """
+    #  bool QFile::open(FILE *f, OpenMode ioFlags, FileHandleFlags
+    #      handleFlags)
+    return self.uglySide.call(
+        'ritual_ZN5QFile4openEP8_IO_FILE6QFlagsIN13QIODeviceBase12OpenModeF'
+        'lagEES2_IN11QFileDevice14FileHandleFlagEE',
+        f, ioFlags.value, handleFlags.value,
+    )
+
   @overload(int)
   def resize(self, sz: int) -> bool:
     """
@@ -920,50 +1047,3 @@ class QFile(QFileDevice):
     """
     #  bool QFile::resize(const QString &filename, qint64 sz)
     return Rituals.call('ritual_ZN5QFile6resizeERK7QStringx', filename, sz)
-
-  @staticmethod
-  def copy(*__, **_) -> Never:
-    """
-    - Qt's 'bool QFile::copy(const QString &newName,
-      std::optional<QFileDevice::Permissions> perm)': takes a type Python has
-      no way to hand over yet.
-    - Qt's 'bool QFile::copy(const QString &fileName, const QString &newName,
-      std::optional<QFileDevice::Permissions> perm)': takes a type Python has
-      no way to hand over yet.
-    - Qt's 'QFile::copy': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QFile.copy' has no cute function yet. Qt's 'bool "
-        "QFile::copy(const QString &newName, "
-        "std::optional<QFileDevice::Permissions> perm)': takes a type "
-        "Python has no way to hand over yet. Qt's 'bool QFile::copy(const "
-        "QString &fileName, const QString &newName, "
-        "std::optional<QFileDevice::Permissions> perm)': takes a type "
-        "Python has no way to hand over yet. Qt's 'QFile::copy': a "
-        "template: a pattern and no single function.")
-
-  @staticmethod
-  def filesystemFileName(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFile::filesystemFileName() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFile.filesystemFileName' has no cute function yet. Qt's "
-        "'std::filesystem::path QFile::filesystemFileName() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemSymLinkTarget(*__, **_) -> Never:
-    """
-    - Qt's 'std::filesystem::path QFile::filesystemSymLinkTarget() const':
-      gives a type Python has no way to take yet.
-    - Qt's 'QFile::filesystemSymLinkTarget': a template: a pattern and no
-      single function.
-    """
-    raise NotImplementedError(
-        "'QFile.filesystemSymLinkTarget' has no cute function yet. Qt's "
-        "'std::filesystem::path QFile::filesystemSymLinkTarget() const': "
-        "gives a type Python has no way to take yet. Qt's "
-        "'QFile::filesystemSymLinkTarget': a template: a pattern and no "
-        "single function.")

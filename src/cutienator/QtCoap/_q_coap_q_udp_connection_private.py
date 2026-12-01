@@ -49,18 +49,16 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
   -----------
 
   Every function of Qt's QCoapQUdpConnectionPrivate that has a ritual and
-  that Python can call so far, 6 names in all: 'bind', 'writeToSocket',
+  that Python can call so far, 7 names in all: 'bind', 'writeToSocket',
   'socket', 'setSecurityConfiguration', 'datagramMatchesNetworkInterface',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'receiveDatagramDecrypted', 'q_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCoapQUdpConnectionPrivate::~QCoapQUdpConnectionPrivate()': the
     destructor: Python never removes a C++ QCoapQUdpConnectionPrivate.
-  - Qt's 'std::optional<QNetworkDatagram>
-    QCoapQUdpConnectionPrivate::receiveDatagramDecrypted() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QCoapQUdpConnection *QCoapQUdpConnectionPrivate::q_func()
     const': takes in Python what 'QCoapQUdpConnection
     *QCoapQUdpConnectionPrivate::q_func()' takes.
@@ -82,9 +80,8 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
     is as in C++.
   - Python never removes the C++ QCoapQUdpConnectionPrivate.
   - Each name of Qt's QCoapQUdpConnectionPrivate that has no cute function
-    yet, 'bindSocket', 'handleEncryptedDatagram', 'receiveDatagramDecrypted',
-    'socketReadyRead', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'bindSocket', 'handleEncryptedDatagram', 'socketReadyRead', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +180,31 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
         'rfaceERK16QNetworkDatagram',
         self._valueOf(datagram),
     )
+
+  def receiveDatagramDecrypted(self) -> Optional[QNetworkDatagram]:
+    """
+    Calls Qt's 'std::optional<QNetworkDatagram>
+    QCoapQUdpConnectionPrivate::receiveDatagramDecrypted() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapqudpconnectionprivate.html
+
+    Returns
+    -------
+
+    Optional[QNetworkDatagram]
+      A new cute QNetworkDatagram around the copy Qt gave back. Python owns
+      it. None where Qt gave back none.
+    """
+    #  std::optional<QNetworkDatagram>
+    #      QCoapQUdpConnectionPrivate::receiveDatagramDecrypted() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QCoapQUdpConnectionPrivate24receiveDatagramDecryptedEv',
+    )
+    if address is None:
+      return None
+    from ..QtNetwork import QNetworkDatagram
+    return QNetworkDatagram._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,19 +388,6 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
         "QCoapQUdpConnectionPrivate::handleEncryptedDatagram()': leans on "
         "'QCoapConnection::bound()', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def receiveDatagramDecrypted(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QNetworkDatagram>
-    QCoapQUdpConnectionPrivate::receiveDatagramDecrypted() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCoapQUdpConnectionPrivate.receiveDatagramDecrypted' has no cute "
-        "function yet. Qt's 'std::optional<QNetworkDatagram> "
-        "QCoapQUdpConnectionPrivate::receiveDatagramDecrypted() const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def socketReadyRead(*__, **_) -> Never:

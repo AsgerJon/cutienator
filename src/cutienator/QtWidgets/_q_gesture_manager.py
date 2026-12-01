@@ -14,12 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -111,6 +113,253 @@ class QGestureManager(QObject):
 
     ForceCreation = Kee[int](0)
     DontForceCreation = Kee[int](1)
+
+  #  The classes Qt writes inside QGestureManager, each a class in here as in
+  #  C++.
+
+  class ObjectGesture(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QGestureManager::ObjectGesture: a plain Python
+    object standing in front of one C++ QGestureManager::ObjectGesture.
+
+    C++ hands a QGestureManager::ObjectGesture around as a copy, so every C++
+    QGestureManager::ObjectGesture behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QGestureManager::ObjectGesture that has a ritual
+    and that Python can call so far, 1 name in all: '__lt__'. It can be made
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QGestureManager::ObjectGesture that Python can read are attributes, 2 in
+    all: 'object', 'gesture'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QGestureManager::ObjectGesture::ObjectGesture(QObject *o, const
+      Qt::GestureType &g)': names 'Qt::GestureType', which has no cute class
+      yet.
+    - Qt's 'QGestureManager::ObjectGesture::~ObjectGesture()': the
+      destructor: Python removes its C++ QGestureManager::ObjectGesture by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QGestureManager::ObjectGesture is created at the first use, not
+      by 'QGestureManager::ObjectGesture(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QGestureManager::ObjectGesture back gives a copy
+      the ritual made for Python, in a new cute
+      QGestureManager::ObjectGesture.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QGestureManager::ObjectGesture'
+
+    #  Qt's '~QGestureManager::ObjectGesture()'. Naming it makes this a value
+    #  class: Python owns every C++ QGestureManager::ObjectGesture behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QGestureManager13ObjectGestureD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QGestureManager::ObjectGesture, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    object = Field()
+    gesture = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.GET
+    def _getObject(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QGestureManager::ObjectGesture::object'.
+      """
+      #  reads the data member QObject *
+      #      QGestureManager::ObjectGesture::object
+      address = self.uglySide.call(
+          'ritual_get_15QGestureManager13ObjectGesture6object',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @gesture.GET
+    def _getGesture(self) -> Qt.GestureType:
+      """
+      Reads Qt's data member 'Qt::GestureType
+      QGestureManager::ObjectGesture::gesture'.
+      """
+      #  reads the data member Qt::GestureType
+      #      QGestureManager::ObjectGesture::gesture
+      return Qt.GestureType(self.uglySide.call(
+          'ritual_get_15QGestureManager13ObjectGesture7gesture',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.SET
+    def _setObject(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QGestureManager::ObjectGesture::object'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('object', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QGestureManager::ObjectGesture::object
+      self.uglySide.call(
+          'ritual_set_15QGestureManager13ObjectGesture6object',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @gesture.SET
+    def _setGesture(self, value: Qt.GestureType) -> None:
+      """
+      Writes Qt's data member 'Qt::GestureType
+      QGestureManager::ObjectGesture::gesture'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.GestureType):
+        raise TypeException('gesture', value, Qt.GestureType)
+      #  writes the data member Qt::GestureType
+      #      QGestureManager::ObjectGesture::gesture
+      self.uglySide.call(
+          'ritual_set_15QGestureManager13ObjectGesture7gesture', value.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ObjectGesture:
+      """
+      Gives a new QGestureManager::ObjectGesture made by Qt's copy
+      constructor: a C++ QGestureManager::ObjectGesture of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QGestureManager.ObjectGesture(self)
+
+    def __deepcopy__(self, memo: dict) -> ObjectGesture:
+      """As '__copy__': C++ copies a QGestureManager::ObjectGesture whole."""
+      return QGestureManager.ObjectGesture(self)
+
+    @overload(THIS)
+    def __lt__(self, rhs: QGestureManager.ObjectGesture) -> bool:
+      """
+      Calls Qt's 'bool QGestureManager::ObjectGesture::operator<(const
+      ObjectGesture &rhs) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgesturemanager-objectgesture.html#operator<
+
+      Parameters
+      ----------
+
+      rhs : QGestureManager.ObjectGesture
+        Passed on as a value: Qt reads the C++
+        QGestureManager::ObjectGesture, which stays Python's own.
+      """
+      #  bool QGestureManager::ObjectGesture::operator<(const ObjectGesture
+      #      &rhs) const
+      return self.uglySide.call(
+          'ritual_ZNK15QGestureManager13ObjectGestureltERKS0_',
+          self._valueOf(rhs),
+      )
+
+    @overload.fallback
+    def __lt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(self, other: QGestureManager.ObjectGesture) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGestureManager::ObjectGesture::ObjectGesture(const
+      QGestureManager::ObjectGesture &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgesturemanager-objectgesture.html#ObjectGesture
+
+      Parameters
+      ----------
+
+      other : QGestureManager.ObjectGesture
+        Passed on as a value: Qt reads the C++
+        QGestureManager::ObjectGesture, which stays Python's own.
+      """
+      #  QGestureManager::ObjectGesture::ObjectGesture(const
+      #      QGestureManager::ObjectGesture &other)
+      self._noteCreation(QGestureManager.ObjectGesture, lambda: Rituals.call(
+          'ritual_ZN15QGestureManager13ObjectGestureC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

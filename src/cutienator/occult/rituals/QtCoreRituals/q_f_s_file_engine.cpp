@@ -753,10 +753,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN13QFSFileEngine4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEESt8optionalIS0_IN11QFileDevice10PermissionEEE(
     QFSFileEngine *self,
     int openMode,
-    const std::optional<QFile::Permissions> *permissions) {
+    const long long *permissions) {
   return self->open(
       QFlags<QIODeviceBase::OpenModeFlag>::fromInt(openMode),
-      *permissions);
+      permissions ? std::optional<QFile::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*permissions))) : std::optional<QFile::Permissions>());
 }
 
 //  bool QFSFileEngine::close()
@@ -847,8 +847,11 @@ bool ritual_ZNK13QFSFileEngine5mkdirERK7QStringbSt8optionalI6QFlagsIN11QFileDevi
     const QFSFileEngine *self,
     const QString *dirName,
     bool createParentDirectories,
-    const std::optional<QFile::Permissions> *permissions) {
-  return self->mkdir(*dirName, createParentDirectories, *permissions);
+    const long long *permissions) {
+  return self->mkdir(
+      *dirName,
+      createParentDirectories,
+      permissions ? std::optional<QFile::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*permissions))) : std::optional<QFile::Permissions>());
 }
 
 //  bool QFSFileEngine::rmdir(const QString &dirName, bool

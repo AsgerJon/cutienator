@@ -137,6 +137,12 @@ class Q3DScatter(QAbstract3DGraph):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DScatter'
+  #  The signals Qt declares in Q3DScatter, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisZChanged',
+      'selectedSeriesChanged',
+  )
 
   #  A C++ Q3DScatter Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

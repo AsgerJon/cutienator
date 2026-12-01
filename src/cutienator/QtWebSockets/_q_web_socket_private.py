@@ -98,9 +98,11 @@ class QWebSocketPrivate(QObjectPrivate):
 
   48 of the 89 functions Qt declares: 40 cannot be called and cannot be
   called through the meta-object and cannot be copied; 3 leans on
-  'QWebSocketPrivate; 2 forbidden; 2 leans on 'QWebSocketDataProcessor; 1
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
+  'QWebSocketPrivate; 2 forbidden; 2 leans on 'vtable for
+  QWebSocketDataProcessor', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken; 1 Qt's library has no
+  name for it, and its code in Qt's source does not compile apart from its
+  file.
 
   What to expect
   --------------
@@ -1432,26 +1434,24 @@ class QWebSocketPrivate(QObjectPrivate):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QWebSocketPrivate::QWebSocketPrivate(const QString &origin,
-      QWebSocketProtocol::Version version)': leans on
-      'QWebSocketDataProcessor::staticMetaObject', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
+      QWebSocketProtocol::Version version)': leans on 'vtable for
+      QWebSocketDataProcessor', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
     - Qt's 'QWebSocketPrivate::QWebSocketPrivate(QTcpSocket *pTcpSocket,
-      QWebSocketProtocol::Version version)': leans on
-      'QWebSocketDataProcessor::staticMetaObject', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
+      QWebSocketProtocol::Version version)': leans on 'vtable for
+      QWebSocketDataProcessor', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QWebSocketPrivate.__init__' has no cute function yet. Qt's "
         "'QWebSocketPrivate::QWebSocketPrivate(const QString &origin, "
-        "QWebSocketProtocol::Version version)': leans on "
-        "'QWebSocketDataProcessor::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken. Qt's "
+        "QWebSocketProtocol::Version version)': leans on 'vtable for "
+        "QWebSocketDataProcessor', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken. Qt's "
         "'QWebSocketPrivate::QWebSocketPrivate(QTcpSocket *pTcpSocket, "
-        "QWebSocketProtocol::Version version)': leans on "
-        "'QWebSocketDataProcessor::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "QWebSocketProtocol::Version version)': leans on 'vtable for "
+        "QWebSocketDataProcessor', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

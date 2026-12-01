@@ -48,10 +48,10 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
   'newCompatibleRenderPassDescriptor', 'nativeHandles',
   'updateSerializedFormat'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QVkRenderPassDescriptor that Python can read are attributes, 8 in all:
-  'ownsRp', 'hasDepthStencil', 'hasDepthStencilResolve', 'hasShadingRateMap',
-  'multiViewCount', 'serializedFormatData', 'nativeHandlesStruct',
-  'lastActiveFrameSlot'; see the section 'NAMESPACE'.
+  QVkRenderPassDescriptor that Python can read are attributes, 9 in all:
+  'rp', 'ownsRp', 'hasDepthStencil', 'hasDepthStencilResolve',
+  'hasShadingRateMap', 'multiViewCount', 'serializedFormatData',
+  'nativeHandlesStruct', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,8 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
     destructor: Python never removes a C++ QVkRenderPassDescriptor.
   - Qt's 'QVector<quint32> QVkRenderPassDescriptor::serializedFormat()
     const': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member VkRenderPass QVkRenderPassDescriptor::rp':
-    gives 'VkRenderPass', which has no cute class yet.
+  - Qt's 'writes the data member VkRenderPass QVkRenderPassDescriptor::rp': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -111,6 +111,7 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  rp = Field()
   ownsRp = Field()
   hasDepthStencil = Field()
   hasDepthStencilResolve = Field()
@@ -125,6 +126,14 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rp.GET
+  def _getRp(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkRenderPass QVkRenderPassDescriptor::rp'.
+    """
+    #  reads the data member VkRenderPass QVkRenderPassDescriptor::rp
+    return self.uglySide.call('ritual_get_23QVkRenderPassDescriptor2rp')
 
   @ownsRp.GET
   def _getOwnsRp(self) -> bool:

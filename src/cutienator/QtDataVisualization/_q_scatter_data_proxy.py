@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import QAbstractDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QScatter3DSeries, QScatterDataItem, QScatterDataProxyPrivate
@@ -47,12 +47,12 @@ class QScatterDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QScatterDataProxy that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'series',
-  'itemCount', 'itemAt', 'setItem', 'setItems', 'addItem', 'addItems',
-  'insertItem', 'insertItems', 'removeItems', 'arrayReset', 'itemsAdded',
-  'itemsChanged', 'itemsRemoved', 'itemsInserted', 'itemCountChanged',
-  'seriesChanged', 'dptr', 'dptrc'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  can call so far, 23 names in all: 'metaObject', 'tr', 'series',
+  'itemCount', 'array', 'itemAt', 'resetArray', 'setItem', 'setItems',
+  'addItem', 'addItems', 'insertItem', 'insertItems', 'removeItems',
+  'arrayReset', 'itemsAdded', 'itemsChanged', 'itemsRemoved',
+  'itemsInserted', 'itemCountChanged', 'seriesChanged', 'dptr', 'dptrc'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,6 @@ class QScatterDataProxy(QAbstractDataProxy):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QScatterDataProxy::~QScatterDataProxy()': the destructor: Python
     never removes a C++ QScatterDataProxy.
-  - Qt's 'const QScatterDataArray *QScatterDataProxy::array() const': gives
-    'QList<QScatterDataItem>', which has no cute class yet.
-  - Qt's 'void QScatterDataProxy::resetArray(QScatterDataArray *newArray)':
-    names 'QScatterDataArray', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -87,9 +83,6 @@ class QScatterDataProxy(QAbstractDataProxy):
   - Qt tells when it has removed the C++ QScatterDataProxy. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScatterDataProxy that has no cute function yet,
-    'array', 'resetArray', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +141,12 @@ class QScatterDataProxy(QAbstractDataProxy):
   __qt_class__ = 'QScatterDataProxy'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in QScatterDataProxy, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'arrayReset', 'itemsAdded', 'itemsChanged', 'itemsRemoved',
+      'itemsInserted', 'itemCountChanged', 'seriesChanged',
+  )
 
   #  A C++ QScatterDataProxy Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -212,6 +211,22 @@ class QScatterDataProxy(QAbstractDataProxy):
     """
     #  int QScatterDataProxy::itemCount() const
     return self.uglySide.call('ritual_ZNK17QScatterDataProxy9itemCountEv')
+
+  def array(self) -> Optional[int]:
+    """
+    Calls Qt's 'const QScatterDataArray *QScatterDataProxy::array() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscatterdataproxy.html#array
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QScatterDataArray *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const QScatterDataArray *QScatterDataProxy::array() const
+    return self.uglySide.call('ritual_ZNK17QScatterDataProxy5arrayEv')
 
   @overload(int)
   def itemAt(self, index: int) -> Optional[QScatterDataItem]:
@@ -409,6 +424,30 @@ class QScatterDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  @overload(NoneType)
+  def resetArray(self, newArray: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QScatterDataProxy::resetArray(QScatterDataArray
+    *newArray)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscatterdataproxy.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : Optional[int]
+      The address of a 'QScatterDataArray', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QScatterDataProxy::resetArray(QScatterDataArray *newArray)
+    self.uglySide.call(
+        'ritual_ZN17QScatterDataProxy10resetArrayEP5QListI16QScatterDataIte'
+        'mE',
+        newArray,
+    )
 
   @overload(QScatterDataItem)
   def addItem(self, item: QScatterDataItem) -> int:
@@ -686,25 +725,3 @@ class QScatterDataProxy(QAbstractDataProxy):
     address = self.uglySide.call('ritual_ZN17QScatterDataProxy4dptrEv')
     from . import QScatterDataProxyPrivate
     return QScatterDataProxyPrivate._cuteAt(address)
-
-  @staticmethod
-  def array(*__, **_) -> Never:
-    """
-    Qt's 'const QScatterDataArray *QScatterDataProxy::array() const': gives
-    'QList<QScatterDataItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScatterDataProxy.array' has no cute function yet. Qt's 'const "
-        "QScatterDataArray *QScatterDataProxy::array() const': gives "
-        "'QList<QScatterDataItem>', which has no cute class yet.")
-
-  @staticmethod
-  def resetArray(*__, **_) -> Never:
-    """
-    Qt's 'void QScatterDataProxy::resetArray(QScatterDataArray *newArray)':
-    names 'QScatterDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScatterDataProxy.resetArray' has no cute function yet. Qt's "
-        "'void QScatterDataProxy::resetArray(QScatterDataArray *newArray)': "
-        "names 'QScatterDataArray', which has no cute class yet.")

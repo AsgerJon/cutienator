@@ -96,11 +96,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QFutureInterfaceBase::setContinuation(const QObject *context,
     std::function<void ()> func, const QVariant &continuationFuture,
     ContinuationType type)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QFutureInterfaceBase::cancel(CancelMode mode)': names the enum
-    'QFutureInterfaceBase::CancelMode', whose class cannot be named here.
-  - Qt's 'void QFutureInterfaceBase::cancelChain(CancelMode mode)': names the
-    enum 'QFutureInterfaceBase::CancelMode', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -126,6 +121,28 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
 
   #  The enums Qt writes inside QFutureInterfaceBase, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class CancelMode(CuteNum, scoped=True):
+    """
+    The enum 'QFutureInterfaceBase::CancelMode' of Qt, with the 2 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    CancelOnly = Kee[int](0)
+    CancelAndFinish = Kee[int](1)
+
+  class ContinuationType(CuteNum, scoped=True):
+    """
+    The enum 'QFutureInterfaceBase::ContinuationType' of Qt, with the 4 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Unknown = Kee[int](0)
+    Then = Kee[int](1)
+    OnFailed = Kee[int](2)
+    OnCanceled = Kee[int](3)
 
   class State(CuteNum):
     """
@@ -1063,6 +1080,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     #  void QFutureInterfaceBase::togglePaused()
     self.uglySide.call('ritual_ZN20QFutureInterfaceBase12togglePausedEv')
 
+  @overload()
   def cancel(self) -> None:
     """
     Calls Qt's 'void QFutureInterfaceBase::cancel()'.
@@ -1071,6 +1089,25 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     """
     #  void QFutureInterfaceBase::cancel()
     self.uglySide.call('ritual_ZN20QFutureInterfaceBase6cancelEv')
+
+  @overload(CancelMode)
+  def cancel(self, mode: CancelMode) -> None:
+    """
+    Calls Qt's 'void QFutureInterfaceBase::cancel(CancelMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfutureinterfacebase.html#cancel
+
+    Parameters
+    ----------
+
+    mode : CancelMode
+      Passed on as its number.
+    """
+    #  void QFutureInterfaceBase::cancel(CancelMode mode)
+    self.uglySide.call(
+        'ritual_ZN20QFutureInterfaceBase6cancelENS_10CancelModeE',
+        mode.value,
+    )
 
   def cancelAndFinish(self) -> None:
     """
@@ -1082,6 +1119,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     #  void QFutureInterfaceBase::cancelAndFinish()
     self.uglySide.call('ritual_ZN20QFutureInterfaceBase15cancelAndFinishEv')
 
+  @overload()
   def cancelChain(self) -> None:
     """
     Calls Qt's 'void QFutureInterfaceBase::cancelChain()'.
@@ -1091,6 +1129,26 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     """
     #  void QFutureInterfaceBase::cancelChain()
     self.uglySide.call('ritual_ZN20QFutureInterfaceBase11cancelChainEv')
+
+  @overload(CancelMode)
+  def cancelChain(self, mode: CancelMode) -> None:
+    """
+    Calls Qt's 'void QFutureInterfaceBase::cancelChain(CancelMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebase.html#cancelChain
+
+    Parameters
+    ----------
+
+    mode : CancelMode
+      Passed on as its number.
+    """
+    #  void QFutureInterfaceBase::cancelChain(CancelMode mode)
+    self.uglySide.call(
+        'ritual_ZN20QFutureInterfaceBase11cancelChainENS_10CancelModeE',
+        mode.value,
+    )
 
   def toggleSuspended(self) -> None:
     """

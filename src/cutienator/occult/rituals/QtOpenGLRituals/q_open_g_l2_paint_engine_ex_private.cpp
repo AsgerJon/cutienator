@@ -1,11 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/6.12.0/QtOpenGL/private/qopenglpaintengine_p.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: the OpenGL headers of macOS lack the
-//  twelve GL_*_KHR constants the code taken from Qt for
-//  'updateCompositionMode' uses, so the file defines them where they
-//  are missing, as Qt's 'qopenglpaintengine.cpp' does for itself, with
-//  Qt's own '#ifndef' lines and values. Kept as it is when the
-//  generator runs again.
+//  Edited by hand on 2026-11-25: the OpenGL headers of macOS lack the twelve
+//  GL_*_KHR constants the code taken from Qt for 'updateCompositionMode'
+//  uses, so the file defines them where they are missing, as Qt's
+//  'qopenglpaintengine.cpp' does for itself, with Qt's own '#ifndef' lines
+//  and values. Edited by hand on 2026-11-30 (the hand fix): the rituals the
+//  cute class calls that this file lacked are added at its end, under the
+//  heading of that day: written by dev_tooling.RitualGenerator, with its
+//  probe compiled as the summon compiles the file, which its probe of every
+//  part at once refused. Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtOpenGL/QtOpenGL>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -804,10 +807,11 @@ inline void QOpenGL2PaintEngineExPrivate::syncGlState()
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQOpenGL2PaintEngineExPrivateCall0)(const void *, int *);
 typedef void * (*CuteQOpenGL2PaintEngineExPrivateCall1)(const void *, int *);
+typedef void * (*CuteQOpenGL2PaintEngineExPrivateCall2)(const void *, int *);
 class CuteQOpenGL2PaintEngineExPrivate : public QOpenGL2PaintEngineExPrivate {
 public:
   using QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QPaintEnginePrivate18systemStateChangedEv")) {
@@ -816,6 +820,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN19QPaintEnginePrivate15aggregateEngineEv")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN19QPaintEnginePrivate12nativeHandleEv")) {
+      taken[2] = call;
       return true;
     }
     return false;
@@ -841,6 +849,17 @@ public:
       if (handled) return static_cast<QPaintEngine *>(given);
     }
     return QPaintEnginePrivate::aggregateEngine();
+  }
+
+  //  Qt::HANDLE QPaintEnginePrivate::nativeHandle()
+  Qt::HANDLE nativeHandle() override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQOpenGL2PaintEngineExPrivateCall2 call = reinterpret_cast<CuteQOpenGL2PaintEngineExPrivateCall2>(taken[2]);
+      void * given = call(this, &handled);
+      if (handled) return static_cast<Qt::HANDLE>(given);
+    }
+    return QPaintEnginePrivate::nativeHandle();
   }
 };
 
@@ -1572,9 +1591,9 @@ void ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled(
   self->multisamplingAlwaysEnabled = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
-//  the cute class calls that this file, edited by hand before the
-//  generator of 2026-11-26, did not have yet.
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
 
 #include <QtOpenGL/6.12.0/QtOpenGL/private/qopengl2pexvertexarray_p.h>
 
@@ -1986,4 +2005,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN28QOpenGL2PaintEngineExPrivate18systemStateChangedEv(
     QOpenGL2PaintEngineExPrivate *self) {
   self->QOpenGL2PaintEngineExPrivate::systemStateChanged();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate(QOpenGL2PaintE
+//      ngineEx *q_ptr)
+extern "C" Q_DECL_EXPORT
+QOpenGL2PaintEngineExPrivate *ritual_ZN28QOpenGL2PaintEngineExPrivateC1EP21QOpenGL2PaintEngineEx(
+    QOpenGL2PaintEngineEx *q_ptr) {
+  return new CuteQOpenGL2PaintEngineExPrivate(q_ptr);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::updateBrushUniforms()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate19updateBrushUniformsEv(
+    QOpenGL2PaintEngineExPrivate *self) {
+  self->updateBrushUniforms();
 }

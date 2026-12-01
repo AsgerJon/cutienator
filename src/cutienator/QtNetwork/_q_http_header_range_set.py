@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QDebug
 else:
@@ -39,16 +39,15 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaderRangeSet that has a ritual and that
-  Python can call so far, 4 names in all: 'swap', '__rlshift__', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'd_func', 'swap', '__rlshift__',
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()': gives
-    'QHttpHeaderRangeSetPrivate', which has no cute class yet.
   - Qt's 'const QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()
-    const': gives 'QHttpHeaderRangeSetPrivate', which has no cute class yet.
+    const': takes in Python what 'QHttpHeaderRangeSetPrivate
+    *QHttpHeaderRangeSet::d_func()' takes.
   - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QHttpHeaderRangeSet
     &&a0)': takes a type Python has no way to hand over yet.
   - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QSpan<const
@@ -85,7 +84,7 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpHeaderRangeSet back gives a copy the ritual made
     for Python, in a new cute QHttpHeaderRangeSet.
   - Each name of Qt's QHttpHeaderRangeSet that has no cute function yet,
-    'd_func', 'ranges', 'setRanges', holds a function that raises
+    'ranges', 'setRanges', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -307,6 +306,22 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaderrangeset.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QHttpHeaderRangeSetPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()
+    return self.uglySide.call('ritual_ZN19QHttpHeaderRangeSet6d_funcEv')
+
   @overload(THIS)
   def swap(self, other: QHttpHeaderRangeSet) -> None:
     """
@@ -325,23 +340,6 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QHttpHeaderRangeSet4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()': gives
-      'QHttpHeaderRangeSetPrivate', which has no cute class yet.
-    - Qt's 'const QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()
-      const': gives 'QHttpHeaderRangeSetPrivate', which has no cute class
-      yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaderRangeSet.d_func' has no cute function yet. Qt's "
-        "'QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()': gives "
-        "'QHttpHeaderRangeSetPrivate', which has no cute class yet. Qt's "
-        "'const QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func() "
-        "const': gives 'QHttpHeaderRangeSetPrivate', which has no cute "
-        "class yet.")
 
   @staticmethod
   def ranges(*__, **_) -> Never:

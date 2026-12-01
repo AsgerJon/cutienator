@@ -101,17 +101,25 @@ class Binding(CuteMixin, metaclass=MetaCute):
       removes its C++ QQmlSA::Binding::Bindings by it, and has no other use
       for it.
     - Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::begin() const': gives a type Python has no
-      way to take yet.
+      QQmlSA::Binding::Bindings::begin() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::end() const': gives a type Python has no way
-      to take yet.
+      QQmlSA::Binding::Bindings::end() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::constBegin() const': gives a type Python has
-      no way to take yet.
+      QQmlSA::Binding::Bindings::constBegin() const': gives an iterator of
+      C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has
+      no cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::constEnd() const': gives a type Python has
-      no way to take yet.
+      QQmlSA::Binding::Bindings::constEnd() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
 
     What to expect
     --------------
@@ -267,53 +275,70 @@ class Binding(CuteMixin, metaclass=MetaCute):
     def begin(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::begin() const': gives a type Python has no
-      way to take yet.
+      QQmlSA::Binding::Bindings::begin() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Binding.Bindings.begin' has no cute function yet. Qt's "
           "'QMultiHash<QString, Binding>::const_iterator "
-          "QQmlSA::Binding::Bindings::begin() const': gives a type Python "
-          "has no way to take yet.")
+          "QQmlSA::Binding::Bindings::begin() const': gives an iterator of "
+          "C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', "
+          "which has no cute class: '__iter__' goes through the elements "
+          "where the class has 'at' and 'size'.")
 
     @staticmethod
     def constBegin(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::constBegin() const': gives a type Python has
-      no way to take yet.
+      QQmlSA::Binding::Bindings::constBegin() const': gives an iterator of
+      C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has
+      no cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Binding.Bindings.constBegin' has no cute function yet. "
           "Qt's 'QMultiHash<QString, Binding>::const_iterator "
-          "QQmlSA::Binding::Bindings::constBegin() const': gives a type "
-          "Python has no way to take yet.")
+          "QQmlSA::Binding::Bindings::constBegin() const': gives an "
+          "iterator of C++, 'QMultiHash<QString, "
+          "QQmlSA::Binding>::const_iterator', which has no cute class: "
+          "'__iter__' goes through the elements where the class has 'at' "
+          "and 'size'.")
 
     @staticmethod
     def constEnd(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::constEnd() const': gives a type Python has
-      no way to take yet.
+      QQmlSA::Binding::Bindings::constEnd() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Binding.Bindings.constEnd' has no cute function yet. "
           "Qt's 'QMultiHash<QString, Binding>::const_iterator "
-          "QQmlSA::Binding::Bindings::constEnd() const': gives a type "
-          "Python has no way to take yet.")
+          "QQmlSA::Binding::Bindings::constEnd() const': gives an iterator "
+          "of C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', "
+          "which has no cute class: '__iter__' goes through the elements "
+          "where the class has 'at' and 'size'.")
 
     @staticmethod
     def end(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Binding>::const_iterator
-      QQmlSA::Binding::Bindings::end() const': gives a type Python has no way
-      to take yet.
+      QQmlSA::Binding::Bindings::end() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Binding.Bindings.end' has no cute function yet. Qt's "
           "'QMultiHash<QString, Binding>::const_iterator "
-          "QQmlSA::Binding::Bindings::end() const': gives a type Python has "
-          "no way to take yet.")
+          "QQmlSA::Binding::Bindings::end() const': gives an iterator of "
+          "C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', "
+          "which has no cute class: '__iter__' goes through the elements "
+          "where the class has 'at' and 'size'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

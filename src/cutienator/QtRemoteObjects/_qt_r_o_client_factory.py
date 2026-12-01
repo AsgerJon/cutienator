@@ -58,7 +58,9 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 a template; 1 leans on 'TcpClientIo.
+  2 of the 7 functions Qt declares: 1 a template; 1 leans on 'vtable for
+  TcpClientIo', which Qt's source does not mark for use from outside Qt and
+  has no code for that could be taken.
 
   What to expect
   --------------

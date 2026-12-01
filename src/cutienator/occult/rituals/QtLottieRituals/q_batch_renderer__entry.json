@@ -1,0 +1,40 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLottie/6.12.0/QtLottie/private/qbatchrenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QBatchRenderer5EntryC1Ev": ["address"],
+    "ritual_get_14QBatchRenderer5Entry8animator": ["address", "address"],
+    "ritual_set_14QBatchRenderer5Entry8animator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QBatchRenderer5Entry19lottieTreeBlueprint": [
+      "address", "address"
+    ],
+    "ritual_set_14QBatchRenderer5Entry19lottieTreeBlueprint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QBatchRenderer5Entry10startFrame": ["int", "address"],
+    "ritual_set_14QBatchRenderer5Entry10startFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QBatchRenderer5Entry8endFrame": ["int", "address"],
+    "ritual_set_14QBatchRenderer5Entry8endFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QBatchRenderer5Entry12currentFrame": ["int", "address"],
+    "ritual_set_14QBatchRenderer5Entry12currentFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QBatchRenderer5Entry7animDir": ["int", "address"],
+    "ritual_set_14QBatchRenderer5Entry7animDir": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QBatchRenderer5Entry10frameCache": ["address", "address"],
+    "ritual_set_14QBatchRenderer5Entry10frameCache": [
+      "nothing", "address", "address"
+    ]
+  }
+}

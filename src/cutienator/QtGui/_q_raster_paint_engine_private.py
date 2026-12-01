@@ -12,6 +12,7 @@ QRasterPaintEnginePrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,18 +24,20 @@ from ..occult import Rituals
 from . import QFontEngine, QPaintEngineExPrivate, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QPointF, QRect, QRectF
-  from . import QClipData, QImage, QRasterPaintEngine, QTransform
+  from ..QtCore import QLineF, QPointF, QRect, QRectF
+  from . import QClipData, QImage, QRasterPaintEngine, QSpanData, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
+  QLineF = WAIT['QLineF']
   QPointF = WAIT['QPointF']
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
+  QSpanData = WAIT['QSpanData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,12 +57,14 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
   -----------
 
   Every function of Qt's QRasterPaintEnginePrivate that has a ritual and that
-  Python can call so far, 10 names in all: 'q_func', 'updateClipping',
-  'systemStateChanged', 'blitImage', 'brushMatrix', 'isUnclipped_normalized',
-  'isUnclipped', 'clip', 'recalculateFastImages', 'canUseFastImageBlending'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QRasterPaintEnginePrivate that Python can read are attributes, 10 in
-  all: 'device', 'deviceRect', 'deviceRectUnclipped', 'image_filler',
+  Python can call so far, 16 names in all: 'q_func', 'rasterizeLine_dashed',
+  'updateClipping', 'systemStateChanged', 'drawImage', 'blitImage',
+  'brushMatrix', 'isUnclipped_normalized', 'isUnclipped', 'getPenFunc',
+  'getBrushFunc', 'clip', 'initializeRasterizer', 'recalculateFastImages',
+  'canUseFastImageBlending', 'canUseImageBlitting'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QRasterPaintEnginePrivate that Python can read are attributes, 10 in all:
+  'device', 'deviceRect', 'deviceRectUnclipped', 'image_filler',
   'image_filler_xform', 'solid_color_filler', 'glyphCacheFormat',
   'deviceDepth', 'mono_surface', 'outlinemapper_xform_dirty'; see the section
   'NAMESPACE'.
@@ -70,25 +75,15 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
   - Qt's 'const QRasterPaintEngine *QRasterPaintEnginePrivate::q_func()
     const': takes in Python what 'QRasterPaintEngine
     *QRasterPaintEnginePrivate::q_func()' takes.
-  - Qt's 'void QRasterPaintEnginePrivate::drawImage(const QPointF &pt, const
-    QImage &img, SrcOverBlendFunc func, const QRect &clip, int alpha, const
-    QRect &sr)': takes a type Python has no way to hand over yet.
-  - Qt's 'ProcessSpans QRasterPaintEnginePrivate::getPenFunc(const QRectF
-    &rect, const QSpanData *data) const': gives a type Python has no way to
-    take yet.
-  - Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const QRect
-    &rect, const QSpanData *data) const': gives a type Python has no way to
-    take yet.
-  - Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const QRectF
-    &rect, const QSpanData *data) const': gives a type Python has no way to
-    take yet.
 
   What has no ritual
   ------------------
 
-  6 of the 23 functions Qt declares: 3 leans on 'QRasterizer; 2 Qt's library
-  has no name for it, and its code in Qt's source does not compile apart from
-  its file; 1 leans on 'QSpanData.
+  3 of the 23 functions Qt declares: 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 leans on
+  'QRasterizer; 1 leans on 'qBlendTexture(int, QT_FT_Span_ const*, void*)',
+  which Qt's source does not mark for use from outside Qt and has no code for
+  that could be taken.
 
   What to expect
   --------------
@@ -102,10 +97,8 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
     is as in C++.
   - Python never removes the C++ QRasterPaintEnginePrivate.
   - Each name of Qt's QRasterPaintEnginePrivate that has no cute function
-    yet, 'canUseImageBlitting', 'drawImage', 'getBrushFunc', 'getPenFunc',
-    'initializeRasterizer', 'rasterize', 'rasterizeLine_dashed',
-    'updateMatrixData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'rasterize', 'updateMatrixData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,6 +375,125 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
         self._valueOf(rect), penWidth,
     )
 
+  @overload(QRectF, QSpanData)
+  @overload(QRectF, NoneType)
+  def getPenFunc(
+      self,
+      rect: QRectF,
+      data: Optional[QSpanData],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'ProcessSpans QRasterPaintEnginePrivate::getPenFunc(const
+    QRectF &rect, const QSpanData *data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html#getPenFunc
+
+    Parameters
+    ----------
+
+    rect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    data : Optional[QSpanData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(int, const QT_FT_Span *, void
+      *)', as a number; None when Qt gave back no address.
+    """
+    #  ProcessSpans QRasterPaintEnginePrivate::getPenFunc(const QRectF &rect,
+    #      const QSpanData *data) const
+    return self.uglySide.call(
+        'ritual_ZNK25QRasterPaintEnginePrivate10getPenFuncERK6QRectFPK9QSpa'
+        'nData',
+        self._valueOf(rect), self._addressOf(data),
+    )
+
+  @overload(QRect, QSpanData)
+  @overload(QRect, NoneType)
+  def getBrushFunc(
+      self,
+      rect: QRect,
+      data: Optional[QSpanData],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const
+    QRect &rect, const QSpanData *data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html#getBrushFunc
+
+    Parameters
+    ----------
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    data : Optional[QSpanData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(int, const QT_FT_Span *, void
+      *)', as a number; None when Qt gave back no address.
+    """
+    #  ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const QRect
+    #      &rect, const QSpanData *data) const
+    return self.uglySide.call(
+        'ritual_ZNK25QRasterPaintEnginePrivate12getBrushFuncERK5QRectPK9QSp'
+        'anData',
+        self._valueOf(rect), self._addressOf(data),
+    )
+
+  @overload(QRectF, QSpanData)
+  @overload(QRectF, NoneType)
+  def getBrushFunc(
+      self,
+      rect: QRectF,
+      data: Optional[QSpanData],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const
+    QRectF &rect, const QSpanData *data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html#getBrushFunc
+
+    Parameters
+    ----------
+
+    rect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    data : Optional[QSpanData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(int, const QT_FT_Span *, void
+      *)', as a number; None when Qt gave back no address.
+    """
+    #  ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const QRectF
+    #      &rect, const QSpanData *data) const
+    return self.uglySide.call(
+        'ritual_ZNK25QRasterPaintEnginePrivate12getBrushFuncERK6QRectFPK9QS'
+        'panData',
+        self._valueOf(rect), self._addressOf(data),
+    )
+
   def clip(self) -> Optional[QClipData]:
     """
     Calls Qt's 'const QClipData *QRasterPaintEnginePrivate::clip() const'.
@@ -433,6 +545,50 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
         'ritual_ZNK25QRasterPaintEnginePrivate23canUseFastImageBlendingEN8Q'
         'Painter15CompositionModeERK6QImage',
         mode.value, self._valueOf(image),
+    )
+
+  @overload(QPainter.CompositionMode, QImage, QPointF, QRectF)
+  def canUseImageBlitting(
+      self,
+      mode: QPainter.CompositionMode,
+      image: QImage,
+      pt: QPointF,
+      sr: QRectF,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QRasterPaintEnginePrivate::canUseImageBlitting(QPainter::CompositionMode
+    mode, const QImage &image, const QPointF &pt, const QRectF &sr) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html#canUseImageBlitting
+
+    Parameters
+    ----------
+
+    mode : QPainter.CompositionMode
+      Passed on as its number.
+
+    image : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    pt : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    sr : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+    """
+    #  bool QRasterPaintEnginePrivate::canUseImageBlitting(QPainter::
+    #      CompositionMode mode, const QImage &image, const QPointF &pt,
+    #      const QRectF &sr) const
+    return self.uglySide.call(
+        'ritual_ZNK25QRasterPaintEnginePrivate19canUseImageBlittingEN8QPain'
+        'ter15CompositionModeERK6QImageRK7QPointFRK6QRectF',
+        mode.value, self._valueOf(image), self._valueOf(pt, 'QPointF'),
+        self._valueOf(sr),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -665,6 +821,48 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
     from . import QRasterPaintEngine
     return QRasterPaintEngine._cuteAt(address)
 
+  @overload(QLineF, float)
+  def rasterizeLine_dashed(
+      self,
+      line: QLineF,
+      width: float,
+  ) -> Tuple[int, float, bool]:
+    """
+    Calls Qt's 'void QRasterPaintEnginePrivate::rasterizeLine_dashed(QLineF
+    line, qreal width, int *dashIndex, qreal *dashOffset, bool *inDash)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html
+
+    Parameters
+    ----------
+
+    line : QLineF
+      Passed on as a value: Qt reads the C++ QLineF, which stays Python's
+      own.
+
+    width : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, float, bool]
+      What Qt left in 'dashIndex', 'dashOffset' and 'inDash', in that order.
+    """
+    #  void QRasterPaintEnginePrivate::rasterizeLine_dashed(QLineF line,
+    #      qreal width, int *dashIndex, qreal *dashOffset, bool *inDash)
+    dashIndex = ctypes.c_int()
+    dashOffset = ctypes.c_double()
+    inDash = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN25QRasterPaintEnginePrivate20rasterizeLine_dashedE6QLineF'
+        'dPiPdPb',
+        self._valueOf(line), width, ctypes.addressof(dashIndex),
+        ctypes.addressof(dashOffset), ctypes.addressof(inDash),
+    )
+    return dashIndex.value, dashOffset.value, inDash.value
+
   def updateClipping(self) -> None:
     """
     Calls Qt's 'void QRasterPaintEnginePrivate::updateClipping()'.
@@ -690,6 +888,66 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
       ritual = (
           'ritual_own_ZN25QRasterPaintEnginePrivate18systemStateChangedEv')
     self.uglySide.call(ritual)
+
+  @overload(QPointF, QImage, int, QRect, int)
+  @overload(QPointF, QImage, NoneType, QRect, int)
+  @overload(QPointF, QImage, int, QRect, int, QRect)
+  @overload(QPointF, QImage, NoneType, QRect, int, QRect)
+  def drawImage(
+      self,
+      pt: QPointF,
+      img: QImage,
+      func: Optional[int],
+      clip: QRect,
+      alpha: int,
+      sr: Optional[QRect] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QRasterPaintEnginePrivate::drawImage(const QPointF &pt,
+    const QImage &img, SrcOverBlendFunc func, const QRect &clip, int alpha,
+    const QRect &sr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html#drawImage
+
+    Parameters
+    ----------
+
+    pt : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    img : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    func : Optional[int]
+      The address of a 'void (*)(uchar *, int, const uchar *, int, int, int,
+      int)', which no cute class stands for, as a number: an int, passed on
+      as it is. None is passed on as no address.
+
+    clip : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    alpha : int
+      Passed on as it is.
+
+    sr : Optional[QRect]
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+      May be left out, as in Qt: a new 'QRect()' is then passed on.
+    """
+    #  void QRasterPaintEnginePrivate::drawImage(const QPointF &pt, const
+    #      QImage &img, SrcOverBlendFunc func, const QRect &clip, int alpha,
+    #      const QRect &sr)
+    if sr is None:
+      from ..QtCore import QRect
+      sr = QRect()
+    self.uglySide.call(
+        'ritual_ZN25QRasterPaintEnginePrivate9drawImageERK7QPointFRK6QImage'
+        'PFvPhiPKhiiiiERK5QRectiSD_',
+        self._valueOf(pt, 'QPointF'), self._valueOf(img), func,
+        self._valueOf(clip), alpha, self._valueOf(sr),
+    )
 
   @overload(QPointF, QImage, QRect)
   @overload(QPointF, QImage, QRect, QRect)
@@ -737,6 +995,30 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
         self._valueOf(clip), self._valueOf(sr),
     )
 
+  @overload(QSpanData)
+  @overload(NoneType)
+  def initializeRasterizer(self, data: Optional[QSpanData]) -> None:
+    """
+    Calls Qt's 'void
+    QRasterPaintEnginePrivate::initializeRasterizer(QSpanData *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengineprivate.html
+
+    Parameters
+    ----------
+
+    data : Optional[QSpanData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QRasterPaintEnginePrivate::initializeRasterizer(QSpanData *data)
+    self.uglySide.call(
+        'ritual_ZN25QRasterPaintEnginePrivate20initializeRasterizerEP9QSpan'
+        'Data',
+        self._addressOf(data),
+    )
+
   def recalculateFastImages(self) -> None:
     """
     Calls Qt's 'void QRasterPaintEnginePrivate::recalculateFastImages()'.
@@ -748,87 +1030,6 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
     self.uglySide.call(
         'ritual_ZN25QRasterPaintEnginePrivate21recalculateFastImagesEv',
     )
-
-  @staticmethod
-  def canUseImageBlitting(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QRasterPaintEnginePrivate::canUseImageBlitting(QPainter::CompositionMode
-    mode, const QImage &image, const QPointF &pt, const QRectF &sr) const':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: no matching function for call to
-    'isPixelAligned'.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEnginePrivate.canUseImageBlitting' has no cute "
-        "function yet. Qt's 'bool "
-        "QRasterPaintEnginePrivate::canUseImageBlitting(QPainter::Compositio"
-        "nMode mode, const QImage &image, const QPointF &pt, const QRectF "
-        "&sr) const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no matching function "
-        "for call to 'isPixelAligned'.")
-
-  @staticmethod
-  def drawImage(*__, **_) -> Never:
-    """
-    Qt's 'void QRasterPaintEnginePrivate::drawImage(const QPointF &pt, const
-    QImage &img, SrcOverBlendFunc func, const QRect &clip, int alpha, const
-    QRect &sr)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEnginePrivate.drawImage' has no cute function yet. "
-        "Qt's 'void QRasterPaintEnginePrivate::drawImage(const QPointF &pt, "
-        "const QImage &img, SrcOverBlendFunc func, const QRect &clip, int "
-        "alpha, const QRect &sr)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def getBrushFunc(*__, **_) -> Never:
-    """
-    - Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const QRect
-      &rect, const QSpanData *data) const': gives a type Python has no way to
-      take yet.
-    - Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const QRectF
-      &rect, const QSpanData *data) const': gives a type Python has no way to
-      take yet.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEnginePrivate.getBrushFunc' has no cute function yet. "
-        "Qt's 'ProcessSpans QRasterPaintEnginePrivate::getBrushFunc(const "
-        "QRect &rect, const QSpanData *data) const': gives a type Python "
-        "has no way to take yet. Qt's 'ProcessSpans "
-        "QRasterPaintEnginePrivate::getBrushFunc(const QRectF &rect, const "
-        "QSpanData *data) const': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def getPenFunc(*__, **_) -> Never:
-    """
-    Qt's 'ProcessSpans QRasterPaintEnginePrivate::getPenFunc(const QRectF
-    &rect, const QSpanData *data) const': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEnginePrivate.getPenFunc' has no cute function yet. "
-        "Qt's 'ProcessSpans QRasterPaintEnginePrivate::getPenFunc(const "
-        "QRectF &rect, const QSpanData *data) const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def initializeRasterizer(*__, **_) -> Never:
-    """
-    Qt's 'void QRasterPaintEnginePrivate::initializeRasterizer(QSpanData
-    *data)': leans on 'QRasterizer::initialize(void (*)(int, QT_FT_Span_
-    const*, void*), void*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEnginePrivate.initializeRasterizer' has no cute "
-        "function yet. Qt's 'void "
-        "QRasterPaintEnginePrivate::initializeRasterizer(QSpanData *data)': "
-        "leans on 'QRasterizer::initialize(void (*)(int, QT_FT_Span_ "
-        "const*, void*), void*)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def rasterize(*__, **_) -> Never:
@@ -858,35 +1059,18 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
         "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def rasterizeLine_dashed(*__, **_) -> Never:
-    """
-    Qt's 'void QRasterPaintEnginePrivate::rasterizeLine_dashed(QLineF line,
-    qreal width, int *dashIndex, qreal *dashOffset, bool *inDash)': leans on
-    'QRasterizer::rasterizeLine(QPointF const&, QPointF const&, double,
-    bool)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEnginePrivate.rasterizeLine_dashed' has no cute "
-        "function yet. Qt's 'void "
-        "QRasterPaintEnginePrivate::rasterizeLine_dashed(QLineF line, qreal "
-        "width, int *dashIndex, qreal *dashOffset, bool *inDash)': leans on "
-        "'QRasterizer::rasterizeLine(QPointF const&, QPointF const&, "
-        "double, bool)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
   def updateMatrixData(*__, **_) -> Never:
     """
     Qt's 'void QRasterPaintEnginePrivate::updateMatrixData(QSpanData
     *spanData, const QBrush &brush, const QTransform &brushMatrix)': leans on
-    'QSpanData::adjustSpanMethods()', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'qBlendTexture(int, QT_FT_Span_ const*, void*)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QRasterPaintEnginePrivate.updateMatrixData' has no cute function "
         "yet. Qt's 'void "
         "QRasterPaintEnginePrivate::updateMatrixData(QSpanData *spanData, "
         "const QBrush &brush, const QTransform &brushMatrix)': leans on "
-        "'QSpanData::adjustSpanMethods()', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'qBlendTexture(int, QT_FT_Span_ const*, void*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

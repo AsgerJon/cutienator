@@ -18,18 +18,22 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlNotifierEndpoint, QQmlPropertyToBindablePropertyBinding
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QMetaProperty
+  from . import QQmlEngine, QQmlProperty
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMetaObject = WAIT['QMetaObject']
   QMetaProperty = WAIT['QMetaProperty']
+  QQmlEngine = WAIT['QQmlEngine']
+  QQmlProperty = WAIT['QQmlProperty']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,14 +58,7 @@ class QQmlUnbindableToBindablePropertyBinding(QQmlPropertyToBindablePropertyBind
 
   Every function of Qt's QQmlUnbindableToBindablePropertyBinding that has a
   ritual and that Python can call so far, 2 names in all: 'update',
-  'captureProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  'captureProperty'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -74,9 +71,6 @@ class QQmlUnbindableToBindablePropertyBinding(QQmlPropertyToBindablePropertyBind
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlUnbindableToBindablePropertyBinding.
-  - Each name of Qt's QQmlUnbindableToBindablePropertyBinding that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,25 +123,48 @@ class QQmlUnbindableToBindablePropertyBinding(QQmlPropertyToBindablePropertyBind
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQmlEngine, QQmlProperty, QQmlProperty)
+  @overload(NoneType, QQmlProperty, QQmlProperty)
+  def __init__(
+      self,
+      engine: Optional[QQmlEngine],
+      source: QQmlProperty,
+      target: QQmlProperty,
+  ) -> None:
     """
-    Qt's 'QQmlUnbindableToBindablePropertyBinding::
+    Notes what was given, for Qt's 'QQmlUnbindableToBindablePropertyBinding::
     QQmlUnbindableToBindablePropertyBinding(QQmlEngine *engine, const
-    QQmlProperty &source, const QQmlProperty &target)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: template argument for non-type template parameter must be an
-    expression.
+    QQmlProperty &source, const QQmlProperty &target)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlunbindabletobindablepropertybinding.html
+
+    Parameters
+    ----------
+
+    engine : Optional[QQmlEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    source : QQmlProperty
+      Passed on as a value: Qt reads the C++ QQmlProperty, which stays
+      Python's own.
+
+    target : QQmlProperty
+      Passed on as a value: Qt reads the C++ QQmlProperty, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QQmlUnbindableToBindablePropertyBinding.__init__' has no cute "
-        "function yet. Qt's "
-        "'QQmlUnbindableToBindablePropertyBinding::QQmlUnbindableToBindableP"
-        "ropertyBinding(QQmlEngine *engine, const QQmlProperty &source, "
-        "const QQmlProperty &target)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "template argument for non-type template parameter must be an "
-        "expression.")
+    #  QQmlUnbindableToBindablePropertyBinding::
+    #      QQmlUnbindableToBindablePropertyBinding(QQmlEngine *engine, const
+    #      QQmlProperty &source, const QQmlProperty &target)
+    self._noteCreation(
+        QQmlUnbindableToBindablePropertyBinding, lambda: Rituals.call(
+            'ritual_ZN39QQmlUnbindableToBindablePropertyBindingC1EP10QQmlEn'
+            'gineRK12QQmlPropertyS4_',
+            self._addressOf(engine), self._valueOf(source),
+            self._valueOf(target),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

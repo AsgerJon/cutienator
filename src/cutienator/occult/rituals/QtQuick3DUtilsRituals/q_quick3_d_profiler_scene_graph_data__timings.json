@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qquick3dprofiler_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1Ev": ["address"],
+    "ritual_get_30QQuick3DProfilerSceneGraphData7Timings7nesting": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QQuick3DProfilerSceneGraphData7Timings7nesting": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

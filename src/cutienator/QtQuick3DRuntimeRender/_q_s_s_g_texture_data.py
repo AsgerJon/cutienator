@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   """
@@ -37,16 +40,16 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGTextureData yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QSSGTextureData that Python
-  can read are attributes, 2 in all: 'dataSizeInBytes', 'format'; see the
-  section 'NAMESPACE'.
+  can read are attributes, 3 in all: 'data', 'dataSizeInBytes', 'format'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGTextureData::~QSSGTextureData()': the destructor: Python
     removes its C++ QSSGTextureData by it, and has no other use for it.
-  - Qt's 'reads the data member void * QSSGTextureData::data': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void * QSSGTextureData::data': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -89,6 +92,7 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  data = Field()
   dataSizeInBytes = Field()
   format = Field()
 
@@ -97,6 +101,14 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSSGTextureData::data'.
+    """
+    #  reads the data member void * QSSGTextureData::data
+    return self.uglySide.call('ritual_get_15QSSGTextureData4data')
 
   @dataSizeInBytes.GET
   def _getDataSizeInBytes(self) -> int:

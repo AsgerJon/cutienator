@@ -148,10 +148,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     fillChar) const': takes in Python what 'QString
     QLocale::toString(qlonglong number, int fieldWidth, char32_t fillChar)
     const' takes.
-  - Qt's 'QString QLocale::toString(double f, char format, int precision)
-    const': takes a single letter as C has it.
   - Qt's 'QString QLocale::toString(float f, char format, int precision)
-    const': takes a single letter as C has it.
+    const': takes in Python what 'QString QLocale::toString(double f, char
+    format, int precision) const' takes.
   - Qt's 'QString QLocale::toString(QDate date, QStringView format) const':
     takes in Python what 'QString QLocale::toString(QDate date, const QString
     &format) const' takes.
@@ -2086,6 +2085,40 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #      fillChar) const
     return self.uglySide.call(
         'ritual_ZNK7QLocale8toStringExiDi', number, fieldWidth, fillChar,
+    )
+
+  @overload(float, str)
+  @overload(float, str, int)
+  def toString(self, f: float, format: str, precision: int = 6) -> str:
+    """
+    Calls Qt's 'QString QLocale::toString(double f, char format, int
+    precision) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toString
+
+    Parameters
+    ----------
+
+    f : float
+      Passed on as it is.
+
+    format : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    precision : int
+      Passed on as it is. May be left out, as in Qt: it is then 6.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QLocale::toString(double f, char format, int precision) const
+    return self.uglySide.call(
+        'ritual_ZNK7QLocale8toStringEdci',
+        f, format.encode('latin-1'), precision,
     )
 
   @overload(QDate, str)

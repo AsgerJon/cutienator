@@ -288,11 +288,12 @@ typedef void (*CuteQQmlJSCompilePassCall129)(const void *, int *);
 typedef void (*CuteQQmlJSCompilePassCall130)(const void *, int, int, int *);
 typedef void (*CuteQQmlJSCompilePassCall131)(const void *, int *);
 typedef void (*CuteQQmlJSCompilePassCall132)(const void *, int *);
-typedef void (*CuteQQmlJSCompilePassCall133)(const void *, int, int *);
+typedef int (*CuteQQmlJSCompilePassCall133)(const void *, int, int *);
+typedef void (*CuteQQmlJSCompilePassCall134)(const void *, int, int *);
 class CuteQQmlJSCompilePass : public QQmlJSCompilePass {
 public:
   using QQmlJSCompilePass::QQmlJSCompilePass;
-  void *taken[134] = {};
+  void *taken[135] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler12generate_AddEi")) {
@@ -827,8 +828,12 @@ public:
       taken[132] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE")) {
+    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler16startInstructionENS0_5Instr4TypeE")) {
       taken[133] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE")) {
+      taken[134] = call;
       return true;
     }
     return false;
@@ -2312,12 +2317,26 @@ public:
     QQmlJSCompilePass::generate_YieldStar();
   }
 
-  //  void QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type
+  //  Verdict
+  //      QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type
   //      instr)
-  void endInstruction(QV4::Moth::Instr::Type instr) override {
+  QV4::Moth::ByteCodeHandler::Verdict startInstruction(
+      QV4::Moth::Instr::Type instr) override {
     if (taken[133]) {
       int handled = 0;
       CuteQQmlJSCompilePassCall133 call = reinterpret_cast<CuteQQmlJSCompilePassCall133>(taken[133]);
+      int given = call(this, static_cast<int>(instr), &handled);
+      if (handled) return static_cast<QV4::Moth::ByteCodeHandler::Verdict>(given);
+    }
+    return QV4::Moth::ByteCodeHandler::Verdict();
+  }
+
+  //  void QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type
+  //      instr)
+  void endInstruction(QV4::Moth::Instr::Type instr) override {
+    if (taken[134]) {
+      int handled = 0;
+      CuteQQmlJSCompilePassCall134 call = reinterpret_cast<CuteQQmlJSCompilePassCall134>(taken[134]);
       call(this, static_cast<int>(instr), &handled);
       if (handled) return;
     }

@@ -23,7 +23,7 @@ from ..QtCore import QList
 from . import QImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRect, QSize
   from . import QDistanceFieldData, QFontEngine, QPainterPath, QRawFont
@@ -56,21 +56,13 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDistanceField that has a ritual and that Python can
-  call so far, 7 names in all: 'isNull', 'glyph', 'setGlyph', 'width',
-  'height', 'copy', 'toImage'. It can be made from Python, in 8 ways; see
-  '__init__'.
+  call so far, 11 names in all: 'isNull', 'glyph', 'setGlyph', 'width',
+  'height', 'copy', 'bits', 'constBits', 'scanLine', 'constScanLine',
+  'toImage'. It can be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const uchar *QDistanceField::bits() const': gives 'unsigned char',
-    which has no cute class yet.
-  - Qt's 'const uchar *QDistanceField::constBits() const': gives 'unsigned
-    char', which has no cute class yet.
-  - Qt's 'const uchar *QDistanceField::scanLine(int a0) const': gives
-    'unsigned char', which has no cute class yet.
-  - Qt's 'const uchar *QDistanceField::constScanLine(int a0) const': gives
-    'unsigned char', which has no cute class yet.
   - Qt's 'QDistanceField::~QDistanceField()': the destructor: Python removes
     its C++ QDistanceField by it, and has no other use for it.
 
@@ -92,9 +84,6 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDistanceField back gives a copy the ritual made for
     Python, in a new cute QDistanceField.
-  - Each name of Qt's QDistanceField that has no cute function yet, 'bits',
-    'constBits', 'constScanLine', 'scanLine', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +222,86 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QDistanceField4copyEiiii', x, y, w, h,
     )
     return QDistanceField._cuteOwning(address)
+
+  def bits(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QDistanceField::bits() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdistancefield.html#bits
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QDistanceField::bits() const
+    return self.uglySide.call('ritual_ZNK14QDistanceField4bitsEv')
+
+  def constBits(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QDistanceField::constBits() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdistancefield.html#constBits
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QDistanceField::constBits() const
+    return self.uglySide.call('ritual_ZNK14QDistanceField9constBitsEv')
+
+  @overload(int)
+  def scanLine(self, i: int) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QDistanceField::scanLine(int a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdistancefield.html#scanLine
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QDistanceField::scanLine(int a0) const
+    return self.uglySide.call('ritual_ZNK14QDistanceField8scanLineEi', i)
+
+  @overload(int)
+  def constScanLine(self, i: int) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QDistanceField::constScanLine(int a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdistancefield.html#constScanLine
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QDistanceField::constScanLine(int a0) const
+    return self.uglySide.call(
+        'ritual_ZNK14QDistanceField13constScanLineEi', i,
+    )
 
   @overload()
   @overload(QImage.Format)
@@ -605,57 +674,6 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def bits(*__, **_) -> Never:
-    """
-    - Qt's 'const uchar *QDistanceField::bits() const': gives 'unsigned
-      char', which has no cute class yet.
-    - Qt's 'uchar *QDistanceField::bits()': takes or gives a type that cannot
-      be passed yet: uchar *.
-    """
-    raise NotImplementedError(
-        "'QDistanceField.bits' has no cute function yet. Qt's 'const uchar "
-        "*QDistanceField::bits() const': gives 'unsigned char', which has "
-        "no cute class yet. Qt's 'uchar *QDistanceField::bits()': takes or "
-        "gives a type that cannot be passed yet: uchar *.")
-
-  @staticmethod
-  def constBits(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QDistanceField::constBits() const': gives 'unsigned
-    char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDistanceField.constBits' has no cute function yet. Qt's 'const "
-        "uchar *QDistanceField::constBits() const': gives 'unsigned char', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def constScanLine(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QDistanceField::constScanLine(int a0) const': gives
-    'unsigned char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDistanceField.constScanLine' has no cute function yet. Qt's "
-        "'const uchar *QDistanceField::constScanLine(int a0) const': gives "
-        "'unsigned char', which has no cute class yet.")
-
-  @staticmethod
-  def scanLine(*__, **_) -> Never:
-    """
-    - Qt's 'const uchar *QDistanceField::scanLine(int a0) const': gives
-      'unsigned char', which has no cute class yet.
-    - Qt's 'uchar *QDistanceField::scanLine(int a0)': takes or gives a type
-      that cannot be passed yet: uchar *.
-    """
-    raise NotImplementedError(
-        "'QDistanceField.scanLine' has no cute function yet. Qt's 'const "
-        "uchar *QDistanceField::scanLine(int a0) const': gives 'unsigned "
-        "char', which has no cute class yet. Qt's 'uchar "
-        "*QDistanceField::scanLine(int a0)': takes or gives a type that "
-        "cannot be passed yet: uchar *.")
 
 
 #  Qt's 'QList<QDistanceField>': the list of QDistanceField, which

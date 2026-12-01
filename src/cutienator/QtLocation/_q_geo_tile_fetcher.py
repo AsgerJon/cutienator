@@ -156,6 +156,9 @@ class QGeoTileFetcher(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoTileFetcher'
+  #  The signals Qt declares in QGeoTileFetcher, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('tileFinished', 'tileError')
 
   #  What C++ makes a QGeoTileFetcher of, unasked, where a QGeoTileFetcher is
   #  taken: the one argument of each constructor Qt does not declare

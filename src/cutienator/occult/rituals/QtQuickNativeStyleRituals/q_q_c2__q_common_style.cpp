@@ -8,6 +8,11 @@
 //  again. Qt does not export this class: only its virtual functions are
 //  called, through the object, and its inline functions. Not written: the
 //  constructors and 'tr'.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -6463,3 +6468,1894 @@ QIcon *ritual_ZNK4QQC212QCommonStyle12standardIconENS_6QStyle14StandardPixmapEPK
 }
 
 #endif  // Qt builds it for macOS and Windows
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+#include <QtGui/qfontmetrics.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qpalette.h>
+#include <cstring>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstyle_p_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtGui/private/qhexstring_p.h>
+#include <QtGui/private/qmath_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstylepixmaps_p.h>
+#include <QtQuickNativeStyle/private/qqc2qdrawutil_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtGui/private/qtextengine_p.h>
+#if QT_CONFIG(settings)
+#endif
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtGui/private/qhexstring_p.h>
+#include <QtGui/private/qhighdpiscaling_p.h>
+#include <QtGui/private/qmath_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtCore/qstringbuilder.h>
+#include <QtQuickNativeStyle/private/qqc2qdrawutil_p.h>
+#include <QtGui/private/qhexstring_p.h>
+#include <QtGui/private/qpaintengineex_p.h>
+#include <QtGui/qpalette.h>
+#include <QtCore/qvarlengtharray.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#ifndef QT_NO_DEBUG
+#    include <QtCore/qdebug.h>
+#endif
+#include <algorithm>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  Edited by hand on 2026-11-30: the pieces of qqc2qcommonstyle.cpp
+//  taken here are taken out: this file holds the whole of that
+//  file already.
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 23, as local:qqc2qdrawutil.cpp:PainterStateGuard
+namespace QQC2 {
+namespace {
+class PainterStateGuard {
+    Q_DISABLE_COPY_MOVE(PainterStateGuard)
+public:
+    explicit PainterStateGuard(QPainter *p) : m_painter(p) {}
+    ~PainterStateGuard()
+    {
+        for ( ; m_level > 0; --m_level)
+            m_painter->restore();
+    }
+
+    void save()
+    {
+        m_painter->save();
+        ++m_level;
+    }
+
+    void restore()
+    {
+        m_painter->restore();
+        --m_level;
+    }
+
+private:
+    QPainter *m_painter;
+    int m_level= 0;
+};
+}  // namespace
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 431, as local:qqc2qdrawutil.cpp:qDrawWinShades
+namespace QQC2 {
+static void qDrawWinShades(QPainter *p,
+                           int x, int y, int w, int h,
+                           const QColor &c1, const QColor &c2,
+                           const QColor &c3, const QColor &c4,
+                           const QBrush *fill)
+{
+    if (w < 2 || h < 2)                        // can't do anything with that
+        return;
+
+    PainterStateGuard painterGuard(p);
+    const qreal devicePixelRatio = p->device()->devicePixelRatioF();
+    bool isTranslated = false;
+    if (!qFuzzyCompare(devicePixelRatio, qreal(1))) {
+        painterGuard.save();
+        const qreal inverseScale = qreal(1) / devicePixelRatio;
+        p->scale(inverseScale, inverseScale);
+        x = qRound(devicePixelRatio * x);
+        y = qRound(devicePixelRatio * y);
+        w = qRound(devicePixelRatio * w);
+        h = qRound(devicePixelRatio * h);
+        p->translate(0.5, 0.5);
+        isTranslated = true;
+    }
+
+    QPen oldPen = p->pen();
+    QPoint a[3] = { QPoint(x, y+h-2), QPoint(x, y), QPoint(x+w-2, y) };
+    p->setPen(c1);
+    p->drawPolyline(a, 3);
+    QPoint b[3] = { QPoint(x, y+h-1), QPoint(x+w-1, y+h-1), QPoint(x+w-1, y) };
+    p->setPen(c2);
+    p->drawPolyline(b, 3);
+    if (w > 4 && h > 4) {
+        QPoint c[3] = { QPoint(x+1, y+h-3), QPoint(x+1, y+1), QPoint(x+w-3, y+1) };
+        p->setPen(c3);
+        p->drawPolyline(c, 3);
+        QPoint d[3] = { QPoint(x+1, y+h-2), QPoint(x+w-2, y+h-2), QPoint(x+w-2, y+1) };
+        p->setPen(c4);
+        p->drawPolyline(d, 3);
+        if (fill) {
+            if (isTranslated)
+                p->translate(-0.5, -0.5);
+            p->fillRect(QRect(x+2, y+2, w-4, h-4), *fill);
+        }
+    }
+    p->setPen(oldPen);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 50, as local:qqc2qstylehelper.cpp:qstyleBaseDpi
+#if defined(Q_OS_DARWIN)
+namespace QQC2::QStyleHelper {
+static const qreal qstyleBaseDpi = 72;
+}  // namespace QQC2::QStyleHelper
+#endif  // defined(Q_OS_DARWIN)
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 30, as _ZN4QQC212QStyleHelper10uniqueNameERK7QStringPKNS_12QStyleOptionERK5QSize
+namespace QQC2::QStyleHelper {
+inline QString uniqueName(const QString &key, const QStyleOption *option, const QSize &size)
+{
+    const QStyleOptionComplex *complexOption = qstyleoption_cast<const QStyleOptionComplex *>(option);
+    QString tmp = key % HexString<uint>(option->state)
+                      % HexString<uint>(option->direction)
+                      % HexString<uint>(complexOption ? uint(complexOption->activeSubControls) : 0u)
+                      % HexString<quint64>(option->palette.cacheKey())
+                      % HexString<uint>(size.width())
+                      % HexString<uint>(size.height());
+
+    if (const QStyleOptionSpinBox *spinBox = qstyleoption_cast<const QStyleOptionSpinBox *>(option)) {
+        tmp = tmp % HexString<uint>(spinBox->buttonSymbols)
+                  % HexString<uint>(spinBox->stepEnabled)
+                  % QLatin1Char(spinBox->frame ? '1' : '0'); ;
+    }
+
+    return tmp;
+}
+}  // namespace QQC2::QStyleHelper
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 786, as _ZN4QQC213qDrawWinPanelEP8QPainterRK5QRectRK8QPalettebPK6QBrush
+namespace QQC2 {
+inline void qDrawWinPanel(QPainter *p, const QRect &r,
+                    const QPalette &pal, bool sunken, const QBrush *fill)
+{
+    qDrawWinPanel(p, r.x(), r.y(), r.width(), r.height(), pal, sunken, fill);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 812, as _ZN4QQC214qDrawPlainRectEP8QPainterRK5QRectRK6QColoriPK6QBrush
+namespace QQC2 {
+inline void qDrawPlainRect(QPainter *p, const QRect &r, const QColor &c,
+                     int lineWidth, const QBrush *fill)
+{
+    qDrawPlainRect(p, r.x(), r.y(), r.width(), r.height(), c,
+                    lineWidth, fill);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 651, as _ZN4QQC214qDrawShadeLineEP8QPainterRK6QPointS4_RK8QPalettebii
+namespace QQC2 {
+inline void qDrawShadeLine(QPainter *p, const QPoint &p1, const QPoint &p2,
+                     const QPalette &pal, bool sunken,
+                     int lineWidth, int midLineWidth)
+{
+    qDrawShadeLine(p, p1.x(), p1.y(), p2.x(), p2.y(), pal, sunken,
+                    lineWidth, midLineWidth);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 689, as _ZN4QQC214qDrawShadeRectEP8QPainterRK5QRectRK8QPalettebiiPK6QBrush
+namespace QQC2 {
+inline void qDrawShadeRect(QPainter *p, const QRect &r,
+                     const QPalette &pal, bool sunken,
+                     int lineWidth, int midLineWidth,
+                     const QBrush *fill)
+{
+    qDrawShadeRect(p, r.x(), r.y(), r.width(), r.height(), pal, sunken,
+                    lineWidth, midLineWidth, fill);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 217, as _ZN4QQC214qDrawShadeRectEP8QPainteriiiiRK8QPalettebiiPK6QBrush
+namespace QQC2 {
+inline void qDrawShadeRect(QPainter *p, int x, int y, int w, int h,
+                     const QPalette &pal, bool sunken,
+                     int lineWidth, int midLineWidth,
+                     const QBrush *fill)
+{
+    if (w == 0 || h == 0)
+        return;
+    if (Q_UNLIKELY(w < 0 || h < 0 || lineWidth < 0 || midLineWidth < 0)) {
+        qWarning("qDrawShadeRect: Invalid parameters");
+        return;
+    }
+
+    PainterStateGuard painterGuard(p);
+    const qreal devicePixelRatio = p->device()->devicePixelRatioF();
+    if (!qFuzzyCompare(devicePixelRatio, qreal(1))) {
+        painterGuard.save();
+        const qreal inverseScale = qreal(1) / devicePixelRatio;
+        p->scale(inverseScale, inverseScale);
+        x = qRound(devicePixelRatio * x);
+        y = qRound(devicePixelRatio * y);
+        w = qRound(devicePixelRatio * w);
+        h = qRound(devicePixelRatio * h);
+        lineWidth = qRound(devicePixelRatio * lineWidth);
+        midLineWidth = qRound(devicePixelRatio * midLineWidth);
+        p->translate(0.5, 0.5);
+    }
+
+    QPen oldPen = p->pen();
+    if (sunken)
+        p->setPen(pal.dark().color());
+    else
+        p->setPen(pal.light().color());
+    int x1=x, y1=y, x2=x+w-1, y2=y+h-1;
+
+    if (lineWidth == 1 && midLineWidth == 0) {// standard shade rectangle
+        p->drawRect(x1, y1, w-2, h-2);
+        if (sunken)
+            p->setPen(pal.light().color());
+        else
+            p->setPen(pal.dark().color());
+        QLineF lines[4] = { QLineF(x1+1, y1+1, x2-2, y1+1),
+                            QLineF(x1+1, y1+2, x1+1, y2-2),
+                            QLineF(x1, y2, x2, y2),
+                            QLineF(x2,y1, x2,y2-1) };
+        p->drawLines(lines, 4);              // draw bottom/right lines
+    } else {                                        // more complicated
+        int m = lineWidth+midLineWidth;
+        int i, j=0, k=m;
+        for (i=0; i<lineWidth; i++) {                // draw top shadow
+            QLineF lines[4] = { QLineF(x1+i, y2-i, x1+i, y1+i),
+                                QLineF(x1+i, y1+i, x2-i, y1+i),
+                                QLineF(x1+k, y2-k, x2-k, y2-k),
+                                QLineF(x2-k, y2-k, x2-k, y1+k) };
+            p->drawLines(lines, 4);
+            k++;
+        }
+        p->setPen(pal.mid().color());
+        j = lineWidth*2;
+        for (i=0; i<midLineWidth; i++) {        // draw lines in the middle
+            p->drawRect(x1+lineWidth+i, y1+lineWidth+i, w-j-1, h-j-1);
+            j += 2;
+        }
+        if (sunken)
+            p->setPen(pal.light().color());
+        else
+            p->setPen(pal.dark().color());
+        k = m;
+        for (i=0; i<lineWidth; i++) {                // draw bottom shadow
+            QLineF lines[4] = { QLineF(x1+1+i, y2-i, x2-i, y2-i),
+                                QLineF(x2-i, y2-i, x2-i, y1+i+1),
+                                QLineF(x1+k, y2-k, x1+k, y1+k),
+                                QLineF(x1+k, y1+k, x2-k, y1+k) };
+            p->drawLines(lines, 4);
+            k++;
+        }
+    }
+    if (fill) {
+        QBrush oldBrush = p->brush();
+        int tlw = lineWidth + midLineWidth;
+        p->setPen(Qt::NoPen);
+        p->setBrush(*fill);
+        p->drawRect(x+tlw, y+tlw, w-2*tlw, h-2*tlw);
+        p->setBrush(oldBrush);
+    }
+    p->setPen(oldPen);                        // restore pen
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 725, as _ZN4QQC215qDrawShadePanelEP8QPainterRK5QRectRK8QPalettebiPK6QBrush
+namespace QQC2 {
+inline void qDrawShadePanel(QPainter *p, const QRect &r,
+                      const QPalette &pal, bool sunken,
+                      int lineWidth, const QBrush *fill)
+{
+    qDrawShadePanel(p, r.x(), r.y(), r.width(), r.height(), pal, sunken,
+                     lineWidth, fill);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 333, as _ZN4QQC215qDrawShadePanelEP8QPainteriiiiRK8QPalettebiPK6QBrush
+namespace QQC2 {
+inline void qDrawShadePanel(QPainter *p, int x, int y, int w, int h,
+                      const QPalette &pal, bool sunken,
+                      int lineWidth, const QBrush *fill)
+{
+    if (w == 0 || h == 0)
+        return;
+    if (Q_UNLIKELY(w < 0 || h < 0 || lineWidth < 0)) {
+        qWarning("qDrawShadePanel: Invalid parameters");
+    }
+
+    PainterStateGuard painterGuard(p);
+    const qreal devicePixelRatio = p->device()->devicePixelRatioF();
+    bool isTranslated = false;
+    if (!qFuzzyCompare(devicePixelRatio, qreal(1))) {
+        painterGuard.save();
+        const qreal inverseScale = qreal(1) / devicePixelRatio;
+        p->scale(inverseScale, inverseScale);
+        x = qRound(devicePixelRatio * x);
+        y = qRound(devicePixelRatio * y);
+        w = qRound(devicePixelRatio * w);
+        h = qRound(devicePixelRatio * h);
+        lineWidth = qRound(devicePixelRatio * lineWidth);
+        p->translate(0.5, 0.5);
+        isTranslated = true;
+    }
+
+    QColor shade = pal.dark().color();
+    QColor light = pal.light().color();
+    if (fill) {
+        if (fill->color() == shade)
+            shade = pal.shadow().color();
+        if (fill->color() == light)
+            light = pal.midlight().color();
+    }
+    QPen oldPen = p->pen();                        // save pen
+    QList<QLineF> lines;
+    lines.reserve(2*lineWidth);
+
+    if (sunken)
+        p->setPen(shade);
+    else
+        p->setPen(light);
+    int x1, y1, x2, y2;
+    int i;
+    x1 = x;
+    y1 = y2 = y;
+    x2 = x+w-2;
+    for (i=0; i<lineWidth; i++) {                // top shadow
+        lines << QLineF(x1, y1++, x2--, y2++);
+    }
+    x2 = x1;
+    y1 = y+h-2;
+    for (i=0; i<lineWidth; i++) {                // left shado
+        lines << QLineF(x1++, y1, x2++, y2--);
+    }
+    p->drawLines(lines);
+    lines.clear();
+    if (sunken)
+        p->setPen(light);
+    else
+        p->setPen(shade);
+    x1 = x;
+    y1 = y2 = y+h-1;
+    x2 = x+w-1;
+    for (i=0; i<lineWidth; i++) {                // bottom shadow
+        lines << QLineF(x1++, y1--, x2, y2--);
+    }
+    x1 = x2;
+    y1 = y;
+    y2 = y+h-lineWidth-1;
+    for (i=0; i<lineWidth; i++) {                // right shadow
+        lines << QLineF(x1--, y1++, x2--, y2);
+    }
+    p->drawLines(lines);
+    if (fill) {                                // fill with fill color
+        if (isTranslated)
+            p->translate(-0.5, -0.5);
+        p->fillRect(x+lineWidth, y+lineWidth, w-lineWidth*2, h-lineWidth*2, *fill);
+    }
+    p->setPen(oldPen);                        // restore pen
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 35, as _ZN4QQC212QStyleOptionC1ERKS0_
+namespace QQC2 {
+inline QStyleOption::QStyleOption(const QStyleOption &other)
+    : version(Version), type(Type), state(other.state),
+      direction(other.direction), rect(other.rect), fontMetrics(other.fontMetrics),
+      palette(other.palette), styleObject(other.styleObject),
+      control(other.control), window(other.window)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 16, as _ZN4QQC212QStyleOptionC2Eii
+namespace QQC2 {
+inline QStyleOption::QStyleOption(int version, int type)
+    : version(version), type(type), state(QStyle::State_None),
+      direction(QGuiApplication::layoutDirection()), fontMetrics(QFont()),
+      styleObject(nullptr), control(nullptr), window(nullptr)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD1Ev
+namespace QQC2 {
+inline QStyleOption::~QStyleOption()
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 47, as _ZN4QQC212QStyleOptionaSERKS0_
+namespace QQC2 {
+inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
+{
+    control = other.control;
+    window = other.window;
+    state = other.state;
+    direction = other.direction;
+    rect = other.rect;
+    fontMetrics = other.fontMetrics;
+    palette = other.palette;
+    styleObject = other.styleObject;
+    return *this;
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 85, as _ZN4QQC217QStyleOptionFrameC1Ev
+namespace QQC2 {
+inline QStyleOptionFrame::QStyleOptionFrame()
+    : QStyleOption(Version, SO_Frame), lineWidth(0), midLineWidth(0),
+      features(None), frameShape(NoFrame)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 564, as _ZN4QQC220QStyleHintReturnMaskC1Ev
+namespace QQC2 {
+inline QStyleHintReturnMask::QStyleHintReturnMask() : QStyleHintReturn(Version, Type)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 568, as _ZN4QQC220QStyleHintReturnMaskD1Ev
+namespace QQC2 {
+inline QStyleHintReturnMask::~QStyleHintReturnMask()
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 65, as _ZN4QQC221QStyleOptionFocusRectC1Ev
+namespace QQC2 {
+inline QStyleOptionFocusRect::QStyleOptionFocusRect()
+    : QStyleOption(Version, SO_FocusRect)
+{
+    state |= QStyle::State_KeyboardFocusChange; // assume we had one, will be corrected in initFrom()
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 200, as _ZN4QQC26QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS5_
+namespace QQC2 {
+inline QRect QStyle::visualRect(Qt::LayoutDirection direction, const QRect &boundingRect, const QRect &logicalRect)
+{
+    if (direction == Qt::LeftToRight)
+        return logicalRect;
+    QRect rect = logicalRect;
+    rect.translate(2 * (boundingRect.right() - logicalRect.right()) +
+                   logicalRect.width() - boundingRect.width(), 0);
+    return rect;
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 231, as _ZN4QQC26QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEERK5QSizeRK5QRect
+namespace QQC2 {
+inline QRect QStyle::alignedRect(Qt::LayoutDirection direction, Qt::Alignment alignment, const QSize &size, const QRect &rectangle)
+{
+    alignment = visualAlignment(direction, alignment);
+    int x = rectangle.x();
+    int y = rectangle.y();
+    int w = size.width();
+    int h = size.height();
+    if ((alignment & Qt::AlignVCenter) == Qt::AlignVCenter)
+        y += rectangle.size().height()/2 - h/2;
+    else if ((alignment & Qt::AlignBottom) == Qt::AlignBottom)
+        y += rectangle.size().height() - h;
+    if ((alignment & Qt::AlignRight) == Qt::AlignRight)
+        x += rectangle.size().width() - w;
+    else if ((alignment & Qt::AlignHCenter) == Qt::AlignHCenter)
+        x += rectangle.size().width()/2 - w/2;
+    return QRect(x, y, w, h);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 262, as _ZN4QQC26QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEE
+namespace QQC2 {
+inline Qt::Alignment QStyle::visualAlignment(Qt::LayoutDirection direction, Qt::Alignment alignment)
+{
+    return QGuiApplicationPrivate::visualAlignment(direction, alignment);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 109, as _ZN4QQC212QStyleHelper15calcBigLineSizeEi
+namespace QQC2::QStyleHelper {
+inline int calcBigLineSize(int radius)
+{
+    int bigLineSize = radius / 6;
+    if (bigLineSize < 4)
+        bigLineSize = 4;
+    if (bigLineSize > radius / 2)
+        bigLineSize = radius / 2;
+    return bigLineSize;
+}
+}  // namespace QQC2::QStyleHelper
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 141, as _ZN4QQC212QStyleHelper5angleERK7QPointFS3_
+namespace QQC2::QStyleHelper {
+inline qreal angle(const QPointF &p1, const QPointF &p2)
+{
+    static const qreal rad_factor = 180 / Q_PI;
+    qreal _angle = 0;
+
+    if (p1.x() == p2.x()) {
+        if (p1.y() < p2.y())
+            _angle = 270;
+        else
+            _angle = 90;
+    } else  {
+        qreal x1, x2, y1, y2;
+
+        if (p1.x() <= p2.x()) {
+            x1 = p1.x(); y1 = p1.y();
+            x2 = p2.x(); y2 = p2.y();
+        } else {
+            x2 = p1.x(); y2 = p1.y();
+            x1 = p2.x(); y1 = p2.y();
+        }
+
+        qreal m = -(y2 - y1) / (x2 - x1);
+        _angle = qAtan(m) *  rad_factor;
+
+        if (p1.x() < p2.x())
+            _angle = 180 - _angle;
+        else
+            _angle = -_angle;
+    }
+    return _angle;
+}
+}  // namespace QQC2::QStyleHelper
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 173, as _ZN4QQC212QStyleHelper9calcLinesEPKNS_18QStyleOptionSliderE
+namespace QQC2::QStyleHelper {
+inline QPolygonF calcLines(const QStyleOptionSlider *dial)
+{
+    QPolygonF poly;
+    int width = dial->rect.width();
+    int height = dial->rect.height();
+    qreal r = qMin(width, height) / 2;
+    int bigLineSize = calcBigLineSize(int(r));
+
+    qreal xc = width / 2 + 0.5;
+    qreal yc = height / 2 + 0.5;
+    const int ns = dial->tickInterval;
+    if (!ns) // Invalid values may be set by Qt Designer.
+        return poly;
+    int notches = (dial->maximum + ns - 1 - dial->minimum) / ns;
+    if (notches <= 0)
+        return poly;
+    if (dial->maximum < dial->minimum || dial->maximum - dial->minimum > 1000) {
+        int maximum = dial->minimum + 1000;
+        notches = (maximum + ns - 1 - dial->minimum) / ns;
+    }
+
+    poly.resize(2 + 2 * notches);
+    int smallLineSize = bigLineSize / 2;
+    for (int i = 0; i <= notches; ++i) {
+        qreal angle = dial->dialWrapping ? Q_PI * 3 / 2 - i * 2 * Q_PI / notches
+                  : (Q_PI * 8 - i * 10 * Q_PI / notches) / 6;
+        qreal s = qSin(angle);
+        qreal c = qCos(angle);
+        if (i == 0 || (((ns * i) % (dial->pageStep ? dial->pageStep : 1)) == 0)) {
+            poly[2 * i] = QPointF(xc + (r - bigLineSize) * c,
+                                  yc - (r - bigLineSize) * s);
+            poly[2 * i + 1] = QPointF(xc + r * c, yc - r * s);
+        } else {
+            poly[2 * i] = QPointF(xc + (r - 1 - smallLineSize) * c,
+                                  yc - (r - 1 - smallLineSize) * s);
+            poly[2 * i + 1] = QPointF(xc + (r - 1) * c, yc -(r - 1) * s);
+        }
+    }
+    return poly;
+}
+}  // namespace QQC2::QStyleHelper
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 148, as _ZN4QQC218QStyleOptionButtonC1Ev
+namespace QQC2 {
+inline QStyleOptionButton::QStyleOptionButton()
+    : QStyleOption(QStyleOptionButton::Version, SO_Button), features(None)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 263, as _ZN4QQC219QStyleOptionComplexC2Eii
+namespace QQC2 {
+inline QStyleOptionComplex::QStyleOptionComplex(int versionIn, int typeIn)
+    : QStyleOption(versionIn, typeIn), subControls(QStyle::SC_All), activeSubControls(QStyle::SC_None)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 284, as _ZN4QQC26QStyle23sliderPositionFromValueEiiiib
+namespace QQC2 {
+inline int QStyle::sliderPositionFromValue(int min, int max, int logicalValue, int span, bool upsideDown)
+{
+    if (span <= 0 || logicalValue < min || max <= min)
+        return 0;
+    if (logicalValue > max)
+        return upsideDown ? span : min;
+
+    uint range = max - min;
+    uint p = upsideDown ? max - logicalValue : logicalValue - min;
+
+    if (range > (uint)INT_MAX/4096) {
+        double dpos = (double(p))/(double(range)/span);
+        return int(dpos);
+    } else if (range > (uint)span) {
+        return (2 * p * span + range) / (2*range);
+    } else {
+        uint div = span / range;
+        uint mod = span % range;
+        return p * div + (2 * p * mod + range) / (2 * range);
+    }
+    // equiv. to (p * span) / range + 0.5
+    // no overflow because of this implicit assumption:
+    // span <= 4096
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 189, as _ZN4QQC215QStyleOptionTabC1Ev
+namespace QQC2 {
+inline QStyleOptionTab::QStyleOptionTab()
+    : QStyleOption(QStyleOptionTab::Version, SO_Tab),
+      row(0),
+      position(Beginning),
+      selectedPosition(NotAdjacent), cornerWidgets(QStyleOptionTab::NoCornerWidgets),
+      documentMode(false),
+      features(QStyleOptionTab::None)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 543, as _ZN4QQC213qDrawWinPanelEP8QPainteriiiiRK8QPalettebPK6QBrush
+namespace QQC2 {
+inline void qDrawWinPanel(QPainter *p, int x, int y, int w, int h,
+                    const QPalette &pal, bool        sunken,
+                    const QBrush *fill)
+{
+    if (sunken)
+        qDrawWinShades(p, x, y, w, h,
+                        pal.dark().color(), pal.light().color(), pal.shadow().color(),
+                       pal.midlight().color(), fill);
+    else
+        qDrawWinShades(p, x, y, w, h,
+                       pal.light().color(), pal.shadow().color(), pal.midlight().color(),
+                       pal.dark().color(), fill);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 578, as _ZN4QQC214qDrawPlainRectEP8QPainteriiiiRK6QColoriPK6QBrush
+namespace QQC2 {
+inline void qDrawPlainRect(QPainter *p, int x, int y, int w, int h, const QColor &c,
+                     int lineWidth, const QBrush *fill)
+{
+    if (w == 0 || h == 0)
+        return;
+    if (Q_UNLIKELY(w < 0 || h < 0 || lineWidth < 0)) {
+        qWarning("qDrawPlainRect: Invalid parameters");
+    }
+
+    PainterStateGuard painterGuard(p);
+    const qreal devicePixelRatio = p->device()->devicePixelRatioF();
+    if (!qFuzzyCompare(devicePixelRatio, qreal(1))) {
+        painterGuard.save();
+        const qreal inverseScale = qreal(1) / devicePixelRatio;
+        p->scale(inverseScale, inverseScale);
+        x = qRound(devicePixelRatio * x);
+        y = qRound(devicePixelRatio * y);
+        w = qRound(devicePixelRatio * w);
+        h = qRound(devicePixelRatio * h);
+        lineWidth = qRound(devicePixelRatio * lineWidth);
+        p->translate(0.5, 0.5);
+    }
+
+    QPen   oldPen   = p->pen();
+    QBrush oldBrush = p->brush();
+    p->setPen(c);
+    p->setBrush(Qt::NoBrush);
+    for (int i=0; i<lineWidth; i++)
+        p->drawRect(x+i, y+i, w-i*2 - 1, h-i*2 - 1);
+    if (fill) {                                // fill with fill color
+        p->setPen(Qt::NoPen);
+        p->setBrush(*fill);
+        p->drawRect(x+lineWidth, y+lineWidth, w-lineWidth*2, h-lineWidth*2);
+    }
+    p->setPen(oldPen);
+    p->setBrush(oldBrush);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 91, as _ZN4QQC214qDrawShadeLineEP8QPainteriiiiRK8QPalettebii
+namespace QQC2 {
+inline void qDrawShadeLine(QPainter *p, int x1, int y1, int x2, int y2,
+                     const QPalette &pal, bool sunken,
+                     int lineWidth, int midLineWidth)
+{
+    if (Q_UNLIKELY(!p || lineWidth < 0 || midLineWidth < 0)) {
+        qWarning("qDrawShadeLine: Invalid parameters");
+        return;
+    }
+    PainterStateGuard painterGuard(p);
+    const qreal devicePixelRatio = p->device()->devicePixelRatio();
+    if (!qFuzzyCompare(devicePixelRatio, qreal(1))) {
+        painterGuard.save();
+        const qreal inverseScale = qreal(1) / devicePixelRatio;
+        p->scale(inverseScale, inverseScale);
+        x1 = qRound(devicePixelRatio * x1);
+        y1 = qRound(devicePixelRatio * y1);
+        x2 = qRound(devicePixelRatio * x2);
+        y2 = qRound(devicePixelRatio * y2);
+        lineWidth = qRound(devicePixelRatio * lineWidth);
+        midLineWidth = qRound(devicePixelRatio * midLineWidth);
+        p->translate(0.5, 0.5);
+    }
+    int tlw = lineWidth*2 + midLineWidth;        // total line width
+    QPen oldPen = p->pen();                        // save pen
+    if (sunken)
+        p->setPen(pal.color(QPalette::Dark));
+    else
+        p->setPen(pal.light().color());
+    QPolygon a;
+    int i;
+    if (y1 == y2) {                                // horizontal line
+        int y = y1 - tlw/2;
+        if (x1 > x2) {                        // swap x1 and x2
+            int t = x1;
+            x1 = x2;
+            x2 = t;
+        }
+        x2--;
+        for (i=0; i<lineWidth; i++) {                // draw top shadow
+            a.setPoints(3, x1+i, y+tlw-1-i,
+                         x1+i, y+i,
+                         x2-i, y+i);
+            p->drawPolyline(a);
+        }
+        if (midLineWidth > 0) {
+            p->setPen(pal.mid().color());
+            for (i=0; i<midLineWidth; i++)        // draw lines in the middle
+                p->drawLine(x1+lineWidth, y+lineWidth+i,
+                             x2-lineWidth, y+lineWidth+i);
+        }
+        if (sunken)
+            p->setPen(pal.light().color());
+        else
+            p->setPen(pal.dark().color());
+        for (i=0; i<lineWidth; i++) {                // draw bottom shadow
+            a.setPoints(3, x1+i, y+tlw-i-1,
+                         x2-i, y+tlw-i-1,
+                         x2-i, y+i+1);
+            p->drawPolyline(a);
+        }
+    }
+    else if (x1 == x2) {                        // vertical line
+        int x = x1 - tlw/2;
+        if (y1 > y2) {                        // swap y1 and y2
+            int t = y1;
+            y1 = y2;
+            y2 = t;
+        }
+        y2--;
+        for (i=0; i<lineWidth; i++) {                // draw left shadow
+            a.setPoints(3, x+i, y2,
+                         x+i, y1+i,
+                         x+tlw-1, y1+i);
+            p->drawPolyline(a);
+        }
+        if (midLineWidth > 0) {
+            p->setPen(pal.mid().color());
+            for (i=0; i<midLineWidth; i++)        // draw lines in the middle
+                p->drawLine(x+lineWidth+i, y1+lineWidth, x+lineWidth+i, y2);
+        }
+        if (sunken)
+            p->setPen(pal.light().color());
+        else
+            p->setPen(pal.dark().color());
+        for (i=0; i<lineWidth; i++) {                // draw right shadow
+            a.setPoints(3, x+lineWidth, y2-i,
+                         x+tlw-i-1, y2-i,
+                         x+tlw-i-1, y1+lineWidth);
+            p->drawPolyline(a);
+        }
+    }
+    p->setPen(oldPen);
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 546, as _ZN4QQC216QStyleHintReturnC2Eii
+namespace QQC2 {
+inline QStyleHintReturn::QStyleHintReturn(int versionIn, int type)
+    : version(versionIn), type(type)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 555, as _ZN4QQC216QStyleHintReturnD2Ev
+namespace QQC2 {
+inline QStyleHintReturn::~QStyleHintReturn()
+{
+}
+}  // namespace QQC2
+
+//  -----------------------------------------------------------------------
+
+//  A QQC2::QCommonStyle that Python can take functions over in. Every QQC2::QCommonStyle
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+//  Edited by hand on 2026-11-30: the class of ours below names the
+//  QStyleOption of QQC2 and its kin as Qt's header does inside the
+//  namespace; qquickstyleitem_p.h says the same.
+QT_BEGIN_NAMESPACE
+using namespace QQC2;
+QT_END_NAMESPACE
+typedef void (*CuteQQC2_QCommonStyleCall0)(const void *, int, const QQC2::QStyleOption *, QPainter *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall1)(const void *, int, const QQC2::QStyleOption *, QPainter *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall2)(const void *, int, const QQC2::QStyleOptionComplex *, QPainter *, int *);
+typedef const QRect * (*CuteQQC2_QCommonStyleCall3)(const void *, int, const QQC2::QStyleOption *, int *);
+typedef const QRect * (*CuteQQC2_QCommonStyleCall4)(const void *, int, const QQC2::QStyleOptionComplex *, int, int *);
+typedef const QSize * (*CuteQQC2_QCommonStyleCall5)(const void *, int, const QQC2::QStyleOption *, const QSize *, int *);
+typedef const QFont * (*CuteQQC2_QCommonStyleCall6)(const void *, int, int, int *);
+typedef const QMargins * (*CuteQQC2_QCommonStyleCall7)(const void *, int, const QQC2::QStyleOption *, const QSize *, int *);
+typedef const QMargins * (*CuteQQC2_QCommonStyleCall8)(const void *, int, const QQC2::QStyleOptionComplex *, const QSize *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall9)(const void *, int, const QQC2::QStyleOption *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall10)(const void *, int, const QQC2::QStyleOption *, QQC2::QStyleHintReturn *, int *);
+typedef const QIcon * (*CuteQQC2_QCommonStyleCall11)(const void *, int, const QQC2::QStyleOption *, int *);
+typedef const QPixmap * (*CuteQQC2_QCommonStyleCall12)(const void *, int, const QQC2::QStyleOption *, int *);
+typedef const QPixmap * (*CuteQQC2_QCommonStyleCall13)(const void *, int, const QPixmap *, const QQC2::QStyleOption *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall14)(const void *, int, const QQC2::QStyleOptionComplex *, const QPoint *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall15)(const void *, QWidget *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall16)(const void *, QWidget *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall17)(const void *, QApplication *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall18)(const void *, QApplication *, int *);
+typedef const QRect * (*CuteQQC2_QCommonStyleCall19)(const void *, const QFontMetrics *, const QRect *, int, bool, const QString *, int *);
+typedef const QRect * (*CuteQQC2_QCommonStyleCall20)(const void *, const QRect *, int, const QPixmap *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall21)(const void *, QPainter *, const QRect *, int, const QPalette *, bool, const QString *, int, int *);
+typedef void (*CuteQQC2_QCommonStyleCall22)(const void *, QPainter *, const QRect *, int, const QPixmap *, int *);
+typedef const QPalette * (*CuteQQC2_QCommonStyleCall23)(const void *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall24)(const void *, int, const QStyleOption *, QPainter *, const QWidget *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall25)(const void *, int, const QStyleOption *, QPainter *, const QWidget *, int *);
+typedef const QRect * (*CuteQQC2_QCommonStyleCall26)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef void (*CuteQQC2_QCommonStyleCall27)(const void *, int, const QStyleOptionComplex *, QPainter *, const QWidget *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall28)(const void *, int, const QStyleOptionComplex *, const QPoint *, const QWidget *, int *);
+typedef const QRect * (*CuteQQC2_QCommonStyleCall29)(const void *, int, const QStyleOptionComplex *, int, const QWidget *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall30)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef const QSize * (*CuteQQC2_QCommonStyleCall31)(const void *, int, const QStyleOption *, const QSize *, const QWidget *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall32)(const void *, int, const QStyleOption *, const QWidget *, QStyleHintReturn *, int *);
+typedef const QPixmap * (*CuteQQC2_QCommonStyleCall33)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef const QIcon * (*CuteQQC2_QCommonStyleCall34)(const void *, int, const QStyleOption *, const QWidget *, int *);
+typedef int (*CuteQQC2_QCommonStyleCall35)(const void *, int, int, int, const QStyleOption *, const QWidget *, int *);
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQQC2_QCommonStyleCall36)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQQC2_QCommonStyleCall37)(const void *, QObject *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQC2_QCommonStyleCall38)(const void *, QTimerEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQC2_QCommonStyleCall39)(const void *, QChildEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQC2_QCommonStyleCall40)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQC2_QCommonStyleCall41)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQC2_QCommonStyleCall42)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+class CuteQQC2_QCommonStyle : public QQC2::QCommonStyle {
+public:
+  using QQC2::QCommonStyle::QCommonStyle;
+  void *taken[43] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle11drawControlENS_6QStyle14ControlElementEPKNS_12QStyleOptionEP8QPainter")) {
+      taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle18drawComplexControlENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexEP8QPainter")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle14subElementRectENS_6QStyle10SubElementEPKNS_12QStyleOptionE")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle14subControlRectENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexENS1_10SubControlE")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle16sizeFromContentsENS_6QStyle12ContentsTypeEPKNS_12QStyleOptionERK5QSize")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle4fontENS_6QStyle14ControlElementE6QFlagsINS1_9StateFlagEE")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle16ninePatchMarginsENS_6QStyle14ControlElementEPKNS_12QStyleOptionERK5QSize")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle16ninePatchMarginsENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK5QSize")) {
+      taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle11pixelMetricENS_6QStyle11PixelMetricEPKNS_12QStyleOptionE")) {
+      taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle9styleHintENS_6QStyle9StyleHintEPKNS_12QStyleOptionEPNS_16QStyleHintReturnE")) {
+      taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle12standardIconENS_6QStyle14StandardPixmapEPKNS_12QStyleOptionE")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle14standardPixmapENS_6QStyle14StandardPixmapEPKNS_12QStyleOptionE")) {
+      taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixmapPK12QStyleOption")) {
+      taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK4QQC212QCommonStyle21hitTestComplexControlENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK6QPoint")) {
+      taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN6QStyle6polishEP7QWidget")) {
+      taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP7QWidget")) {
+      taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN6QStyle6polishEP12QApplication")) {
+      taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN6QStyle8unpolishEP12QApplication")) {
+      taken[18] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString")) {
+      taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle14itemPixmapRectERK5QRectiRK7QPixmap")) {
+      taken[20] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle12drawItemTextEP8QPainterRK5QRectiRK8QPalettebRK7QStringNS5_9ColorRoleE")) {
+      taken[21] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle14drawItemPixmapEP8QPainterRK5QRectiRK7QPixmap")) {
+      taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle15standardPaletteEv")) {
+      taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle13drawPrimitiveENS_16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget")) {
+      taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle11drawControlENS_14ControlElementEPK12QStyleOptionP8QPainterPK7QWidget")) {
+      taken[25] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle14subElementRectENS_10SubElementEPK12QStyleOptionPK7QWidget")) {
+      taken[26] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle18drawComplexControlENS_14ComplexControlEPK19QStyleOptionComplexP8QPainterPK7QWidget")) {
+      taken[27] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle21hitTestComplexControlENS_14ComplexControlEPK19QStyleOptionComplexRK6QPointPK7QWidget")) {
+      taken[28] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle14subControlRectENS_14ComplexControlEPK19QStyleOptionComplexNS_10SubControlEPK7QWidget")) {
+      taken[29] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle11pixelMetricENS_11PixelMetricEPK12QStyleOptionPK7QWidget")) {
+      taken[30] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle16sizeFromContentsENS_12ContentsTypeEPK12QStyleOptionRK5QSizePK7QWidget")) {
+      taken[31] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle9styleHintENS_9StyleHintEPK12QStyleOptionPK7QWidgetP16QStyleHintReturn")) {
+      taken[32] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle14standardPixmapENS_14StandardPixmapEPK12QStyleOptionPK7QWidget")) {
+      taken[33] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle12standardIconENS_14StandardPixmapEPK12QStyleOptionPK7QWidget")) {
+      taken[34] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK6QStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationEPK12QStyleOptionPK7QWidget")) {
+      taken[35] = call;
+      return true;
+    }
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+      taken[36] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+      taken[37] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+      taken[38] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[39] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[40] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[41] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[42] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+    return false;
+  }
+
+  //  void QQC2::QCommonStyle::drawPrimitive(PrimitiveElement pe, const
+  //      QStyleOption *opt, QPainter *p) const
+  void drawPrimitive(
+      QStyle::PrimitiveElement pe,
+      const QQC2::QStyleOption *opt,
+      QPainter *p) const override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall0 call = reinterpret_cast<CuteQQC2_QCommonStyleCall0>(taken[0]);
+      call(this, static_cast<int>(pe), opt, p, &handled);
+      if (handled) return;
+    }
+    QQC2::QCommonStyle::drawPrimitive(pe, opt, p);
+  }
+
+  //  void QQC2::QCommonStyle::drawControl(ControlElement element, const
+  //      QStyleOption *opt, QPainter *p) const
+  void drawControl(
+      QStyle::ControlElement element,
+      const QQC2::QStyleOption *opt,
+      QPainter *p) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall1 call = reinterpret_cast<CuteQQC2_QCommonStyleCall1>(taken[1]);
+      call(this, static_cast<int>(element), opt, p, &handled);
+      if (handled) return;
+    }
+    QQC2::QCommonStyle::drawControl(element, opt, p);
+  }
+
+  //  void QQC2::QCommonStyle::drawComplexControl(ComplexControl cc, const
+  //      QStyleOptionComplex *opt, QPainter *p) const
+  void drawComplexControl(
+      QStyle::ComplexControl cc,
+      const QQC2::QStyleOptionComplex *opt,
+      QPainter *p) const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall2 call = reinterpret_cast<CuteQQC2_QCommonStyleCall2>(taken[2]);
+      call(this, static_cast<int>(cc), opt, p, &handled);
+      if (handled) return;
+    }
+    QQC2::QCommonStyle::drawComplexControl(cc, opt, p);
+  }
+
+  //  QRect QQC2::QCommonStyle::subElementRect(SubElement r, const
+  //      QStyleOption *opt) const
+  QRect subElementRect(
+      QStyle::SubElement r,
+      const QQC2::QStyleOption *opt) const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall3 call = reinterpret_cast<CuteQQC2_QCommonStyleCall3>(taken[3]);
+      const QRect * given = call(this, static_cast<int>(r), opt, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::subElementRect(r, opt);
+  }
+
+  //  QRect QQC2::QCommonStyle::subControlRect(ComplexControl cc, const
+  //      QStyleOptionComplex *opt, SubControl sc) const
+  QRect subControlRect(
+      QStyle::ComplexControl cc,
+      const QQC2::QStyleOptionComplex *opt,
+      QStyle::SubControl sc) const override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall4 call = reinterpret_cast<CuteQQC2_QCommonStyleCall4>(taken[4]);
+      const QRect * given = call(this, static_cast<int>(cc), opt, static_cast<int>(sc), &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::subControlRect(cc, opt, sc);
+  }
+
+  //  QSize QQC2::QCommonStyle::sizeFromContents(ContentsType ct, const
+  //      QStyleOption *opt, const QSize &contentsSize) const
+  QSize sizeFromContents(
+      QStyle::ContentsType ct,
+      const QQC2::QStyleOption *opt,
+      const QSize &contentsSize) const override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall5 call = reinterpret_cast<CuteQQC2_QCommonStyleCall5>(taken[5]);
+      const QSize * given = call(this, static_cast<int>(ct), opt, &contentsSize, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::sizeFromContents(ct, opt, contentsSize);
+  }
+
+  //  QFont QQC2::QCommonStyle::font(ControlElement element, const
+  //      QStyle::State state) const
+  QFont font(
+      QStyle::ControlElement element,
+      const QQC2::QStyle::State state) const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall6 call = reinterpret_cast<CuteQQC2_QCommonStyleCall6>(taken[6]);
+      const QFont * given = call(this, static_cast<int>(element), static_cast<int>(state.toInt()), &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::font(element, state);
+  }
+
+  //  QMargins QQC2::QCommonStyle::ninePatchMargins(ControlElement ce,
+  //      const QStyleOption *opt, const QSize &imageSize) const
+  QMargins ninePatchMargins(
+      QStyle::ControlElement ce,
+      const QQC2::QStyleOption *opt,
+      const QSize &imageSize) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall7 call = reinterpret_cast<CuteQQC2_QCommonStyleCall7>(taken[7]);
+      const QMargins * given = call(this, static_cast<int>(ce), opt, &imageSize, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::ninePatchMargins(ce, opt, imageSize);
+  }
+
+  //  QMargins QQC2::QCommonStyle::ninePatchMargins(ComplexControl cc,
+  //      const QStyleOptionComplex *opt, const QSize &imageSize) const
+  QMargins ninePatchMargins(
+      QStyle::ComplexControl cc,
+      const QQC2::QStyleOptionComplex *opt,
+      const QSize &imageSize) const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall8 call = reinterpret_cast<CuteQQC2_QCommonStyleCall8>(taken[8]);
+      const QMargins * given = call(this, static_cast<int>(cc), opt, &imageSize, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::ninePatchMargins(cc, opt, imageSize);
+  }
+
+  //  int QQC2::QCommonStyle::pixelMetric(PixelMetric m, const QStyleOption
+  //      *opt) const
+  int pixelMetric(
+      QStyle::PixelMetric m,
+      const QQC2::QStyleOption *opt) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall9 call = reinterpret_cast<CuteQQC2_QCommonStyleCall9>(taken[9]);
+      int given = call(this, static_cast<int>(m), opt, &handled);
+      if (handled) return given;
+    }
+    return QQC2::QCommonStyle::pixelMetric(m, opt);
+  }
+
+  //  int QQC2::QCommonStyle::styleHint(StyleHint sh, const QStyleOption
+  //      *opt, QStyleHintReturn *shret) const
+  int styleHint(
+      QStyle::StyleHint sh,
+      const QQC2::QStyleOption *opt,
+      QQC2::QStyleHintReturn *shret) const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall10 call = reinterpret_cast<CuteQQC2_QCommonStyleCall10>(taken[10]);
+      int given = call(this, static_cast<int>(sh), opt, shret, &handled);
+      if (handled) return given;
+    }
+    return QQC2::QCommonStyle::styleHint(sh, opt, shret);
+  }
+
+  //  QIcon QQC2::QCommonStyle::standardIcon(StandardPixmap standardIcon,
+  //      const QStyleOption *opt) const
+  QIcon standardIcon(
+      QStyle::StandardPixmap standardIcon,
+      const QQC2::QStyleOption *opt) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall11 call = reinterpret_cast<CuteQQC2_QCommonStyleCall11>(taken[11]);
+      const QIcon * given = call(this, static_cast<int>(standardIcon), opt, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::standardIcon(standardIcon, opt);
+  }
+
+  //  QPixmap QQC2::QCommonStyle::standardPixmap(StandardPixmap sp, const
+  //      QStyleOption *opt) const
+  QPixmap standardPixmap(
+      QStyle::StandardPixmap sp,
+      const QQC2::QStyleOption *opt) const override {
+    if (taken[12]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall12 call = reinterpret_cast<CuteQQC2_QCommonStyleCall12>(taken[12]);
+      const QPixmap * given = call(this, static_cast<int>(sp), opt, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::standardPixmap(sp, opt);
+  }
+
+  //  QPixmap QQC2::QCommonStyle::generatedIconPixmap(QIcon::Mode iconMode,
+  //      const QPixmap &pixmap, const QStyleOption *opt) const
+  QPixmap generatedIconPixmap(
+      QIcon::Mode iconMode,
+      const QPixmap &pixmap,
+      const QQC2::QStyleOption *opt) const override {
+    if (taken[13]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall13 call = reinterpret_cast<CuteQQC2_QCommonStyleCall13>(taken[13]);
+      const QPixmap * given = call(this, static_cast<int>(iconMode), &pixmap, opt, &handled);
+      if (handled && given) return *given;
+    }
+    return QQC2::QCommonStyle::generatedIconPixmap(iconMode, pixmap, opt);
+  }
+
+  //  SubControl QQC2::QCommonStyle::hitTestComplexControl(ComplexControl
+  //      cc, const QStyleOptionComplex *opt, const QPoint &pt) const
+  QStyle::SubControl hitTestComplexControl(
+      QStyle::ComplexControl cc,
+      const QQC2::QStyleOptionComplex *opt,
+      const QPoint &pt) const override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall14 call = reinterpret_cast<CuteQQC2_QCommonStyleCall14>(taken[14]);
+      int given = call(this, static_cast<int>(cc), opt, &pt, &handled);
+      if (handled) return static_cast<QStyle::SubControl>(given);
+    }
+    return QQC2::QCommonStyle::hitTestComplexControl(cc, opt, pt);
+  }
+
+  //  void QStyle::polish(QWidget *widget)
+//  void polish(QWidget *widget) override {
+//    if (taken[15]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall15 call = reinterpret_cast<CuteQQC2_QCommonStyleCall15>(taken[15]);
+//      call(this, widget, &handled);
+//      if (handled) return;
+//    }
+//    QStyle::polish(widget);
+//  }
+
+  //  void QStyle::unpolish(QWidget *widget)
+//  void unpolish(QWidget *widget) override {
+//    if (taken[16]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall16 call = reinterpret_cast<CuteQQC2_QCommonStyleCall16>(taken[16]);
+//      call(this, widget, &handled);
+//      if (handled) return;
+//    }
+//    QStyle::unpolish(widget);
+//  }
+
+  //  void QStyle::polish(QApplication *application)
+//  void polish(QApplication *application) override {
+//    if (taken[17]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall17 call = reinterpret_cast<CuteQQC2_QCommonStyleCall17>(taken[17]);
+//      call(this, application, &handled);
+//      if (handled) return;
+//    }
+//    QStyle::polish(application);
+//  }
+
+  //  void QStyle::unpolish(QApplication *application)
+//  void unpolish(QApplication *application) override {
+//    if (taken[18]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall18 call = reinterpret_cast<CuteQQC2_QCommonStyleCall18>(taken[18]);
+//      call(this, application, &handled);
+//      if (handled) return;
+//    }
+//    QStyle::unpolish(application);
+//  }
+
+  //  QRect QStyle::itemTextRect(const QFontMetrics &fm, const QRect &r,
+  //      int flags, bool enabled, const QString &text) const
+  QRect itemTextRect(
+      const QFontMetrics &fm,
+      const QRect &r,
+      int flags,
+      bool enabled,
+      const QString &text) const override {
+    if (taken[19]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall19 call = reinterpret_cast<CuteQQC2_QCommonStyleCall19>(taken[19]);
+      const QRect * given = call(this, &fm, &r, flags, enabled, &text, &handled);
+      if (handled && given) return *given;
+    }
+    return QStyle::itemTextRect(fm, r, flags, enabled, text);
+  }
+
+  //  QRect QStyle::itemPixmapRect(const QRect &r, int flags, const QPixmap
+  //      &pixmap) const
+  QRect itemPixmapRect(
+      const QRect &r,
+      int flags,
+      const QPixmap &pixmap) const override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall20 call = reinterpret_cast<CuteQQC2_QCommonStyleCall20>(taken[20]);
+      const QRect * given = call(this, &r, flags, &pixmap, &handled);
+      if (handled && given) return *given;
+    }
+    return QStyle::itemPixmapRect(r, flags, pixmap);
+  }
+
+  //  void QStyle::drawItemText(QPainter *painter, const QRect &rect, int
+  //      flags, const QPalette &pal, bool enabled, const QString &text,
+  //      QPalette::ColorRole textRole) const
+  void drawItemText(
+      QPainter *painter,
+      const QRect &rect,
+      int flags,
+      const QPalette &pal,
+      bool enabled,
+      const QString &text,
+      QPalette::ColorRole textRole) const override {
+    if (taken[21]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall21 call = reinterpret_cast<CuteQQC2_QCommonStyleCall21>(taken[21]);
+      call(this, painter, &rect, flags, &pal, enabled, &text, static_cast<int>(textRole), &handled);
+      if (handled) return;
+    }
+    QStyle::drawItemText(painter, rect, flags, pal, enabled, text, textRole);
+  }
+
+  //  void QStyle::drawItemPixmap(QPainter *painter, const QRect &rect, int
+  //      alignment, const QPixmap &pixmap) const
+  void drawItemPixmap(
+      QPainter *painter,
+      const QRect &rect,
+      int alignment,
+      const QPixmap &pixmap) const override {
+    if (taken[22]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall22 call = reinterpret_cast<CuteQQC2_QCommonStyleCall22>(taken[22]);
+      call(this, painter, &rect, alignment, &pixmap, &handled);
+      if (handled) return;
+    }
+    QStyle::drawItemPixmap(painter, rect, alignment, pixmap);
+  }
+
+  //  QPalette QStyle::standardPalette() const
+  QPalette standardPalette() const override {
+    if (taken[23]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall23 call = reinterpret_cast<CuteQQC2_QCommonStyleCall23>(taken[23]);
+      const QPalette * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QStyle::standardPalette();
+  }
+
+  //  void QStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption
+  //      *opt, QPainter *p, const QWidget *w) const
+//  void drawPrimitive(
+//      QStyle::PrimitiveElement pe,
+//      const QStyleOption *opt,
+//      QPainter *p,
+//      const QWidget *w) const override {
+//    if (taken[24]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall24 call = reinterpret_cast<CuteQQC2_QCommonStyleCall24>(taken[24]);
+//      call(this, static_cast<int>(pe), opt, p, w, &handled);
+//      if (handled) return;
+//    }
+//  }
+
+  //  void QStyle::drawControl(ControlElement element, const QStyleOption
+  //      *opt, QPainter *p, const QWidget *w) const
+//  void drawControl(
+//      QStyle::ControlElement element,
+//      const QStyleOption *opt,
+//      QPainter *p,
+//      const QWidget *w) const override {
+//    if (taken[25]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall25 call = reinterpret_cast<CuteQQC2_QCommonStyleCall25>(taken[25]);
+//      call(this, static_cast<int>(element), opt, p, w, &handled);
+//      if (handled) return;
+//    }
+//  }
+
+  //  QRect QStyle::subElementRect(SubElement subElement, const
+  //      QStyleOption *option, const QWidget *widget) const
+//  QRect subElementRect(
+//      QStyle::SubElement subElement,
+//      const QStyleOption *option,
+//      const QWidget *widget) const override {
+//    if (taken[26]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall26 call = reinterpret_cast<CuteQQC2_QCommonStyleCall26>(taken[26]);
+//      const QRect * given = call(this, static_cast<int>(subElement), option, widget, &handled);
+//      if (handled && given) return *given;
+//    }
+//    return {};
+//  }
+
+  //  void QStyle::drawComplexControl(ComplexControl cc, const
+  //      QStyleOptionComplex *opt, QPainter *p, const QWidget *widget)
+  //      const
+//  void drawComplexControl(
+//      QStyle::ComplexControl cc,
+//      const QStyleOptionComplex *opt,
+//      QPainter *p,
+//      const QWidget *widget) const override {
+//    if (taken[27]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall27 call = reinterpret_cast<CuteQQC2_QCommonStyleCall27>(taken[27]);
+//      call(this, static_cast<int>(cc), opt, p, widget, &handled);
+//      if (handled) return;
+//    }
+//  }
+
+  //  SubControl QStyle::hitTestComplexControl(ComplexControl cc, const
+  //      QStyleOptionComplex *opt, const QPoint &pt, const QWidget
+  //      *widget) const
+//  QStyle::SubControl hitTestComplexControl(
+//      QStyle::ComplexControl cc,
+//      const QStyleOptionComplex *opt,
+//      const QPoint &pt,
+//      const QWidget *widget) const override {
+//    if (taken[28]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall28 call = reinterpret_cast<CuteQQC2_QCommonStyleCall28>(taken[28]);
+//      int given = call(this, static_cast<int>(cc), opt, &pt, widget, &handled);
+//      if (handled) return static_cast<QStyle::SubControl>(given);
+//    }
+//    return {};
+//  }
+
+  //  QRect QStyle::subControlRect(ComplexControl cc, const
+  //      QStyleOptionComplex *opt, SubControl sc, const QWidget *widget)
+  //      const
+//  QRect subControlRect(
+//      QStyle::ComplexControl cc,
+//      const QStyleOptionComplex *opt,
+//      QStyle::SubControl sc,
+//      const QWidget *widget) const override {
+//    if (taken[29]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall29 call = reinterpret_cast<CuteQQC2_QCommonStyleCall29>(taken[29]);
+//      const QRect * given = call(this, static_cast<int>(cc), opt, static_cast<int>(sc), widget, &handled);
+//      if (handled && given) return *given;
+//    }
+//    return {};
+//  }
+
+  //  int QStyle::pixelMetric(PixelMetric metric, const QStyleOption
+  //      *option, const QWidget *widget) const
+//  int pixelMetric(
+//      QStyle::PixelMetric metric,
+//      const QStyleOption *option,
+//      const QWidget *widget) const override {
+//    if (taken[30]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall30 call = reinterpret_cast<CuteQQC2_QCommonStyleCall30>(taken[30]);
+//      int given = call(this, static_cast<int>(metric), option, widget, &handled);
+//      if (handled) return given;
+//    }
+//    return {};
+//  }
+
+  //  QSize QStyle::sizeFromContents(ContentsType ct, const QStyleOption
+  //      *opt, const QSize &contentsSize, const QWidget *w) const
+//  QSize sizeFromContents(
+//      QStyle::ContentsType ct,
+//      const QStyleOption *opt,
+//      const QSize &contentsSize,
+//      const QWidget *w) const override {
+//    if (taken[31]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall31 call = reinterpret_cast<CuteQQC2_QCommonStyleCall31>(taken[31]);
+//      const QSize * given = call(this, static_cast<int>(ct), opt, &contentsSize, w, &handled);
+//      if (handled && given) return *given;
+//    }
+//    return {};
+//  }
+
+  //  int QStyle::styleHint(StyleHint stylehint, const QStyleOption *opt,
+  //      const QWidget *widget, QStyleHintReturn *returnData) const
+//  int styleHint(
+//      QStyle::StyleHint stylehint,
+//      const QStyleOption *opt,
+//      const QWidget *widget,
+//      QStyleHintReturn *returnData) const override {
+//    if (taken[32]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall32 call = reinterpret_cast<CuteQQC2_QCommonStyleCall32>(taken[32]);
+//      int given = call(this, static_cast<int>(stylehint), opt, widget, returnData, &handled);
+//      if (handled) return given;
+//    }
+//    return {};
+//  }
+
+  //  QPixmap QStyle::standardPixmap(StandardPixmap standardPixmap, const
+  //      QStyleOption *opt, const QWidget *widget) const
+//  QPixmap standardPixmap(
+//      QStyle::StandardPixmap standardPixmap,
+//      const QStyleOption *opt,
+//      const QWidget *widget) const override {
+//    if (taken[33]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall33 call = reinterpret_cast<CuteQQC2_QCommonStyleCall33>(taken[33]);
+//      const QPixmap * given = call(this, static_cast<int>(standardPixmap), opt, widget, &handled);
+//      if (handled && given) return *given;
+//    }
+//    return {};
+//  }
+
+  //  QIcon QStyle::standardIcon(StandardPixmap standardIcon, const
+  //      QStyleOption *option, const QWidget *widget) const
+//  QIcon standardIcon(
+//      QStyle::StandardPixmap standardIcon,
+//      const QStyleOption *option,
+//      const QWidget *widget) const override {
+//    if (taken[34]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall34 call = reinterpret_cast<CuteQQC2_QCommonStyleCall34>(taken[34]);
+//      const QIcon * given = call(this, static_cast<int>(standardIcon), option, widget, &handled);
+//      if (handled && given) return *given;
+//    }
+//    return {};
+//  }
+
+  //  int QStyle::layoutSpacing(QSizePolicy::ControlType control1,
+  //      QSizePolicy::ControlType control2, Qt::Orientation orientation,
+  //      const QStyleOption *option, const QWidget *widget) const
+//  int layoutSpacing(
+//      QSizePolicy::ControlType control1,
+//      QSizePolicy::ControlType control2,
+//      Qt::Orientation orientation,
+//      const QStyleOption *option,
+//      const QWidget *widget) const override {
+//    if (taken[35]) {
+//      int handled = 0;
+//      CuteQQC2_QCommonStyleCall35 call = reinterpret_cast<CuteQQC2_QCommonStyleCall35>(taken[35]);
+//      int given = call(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &handled);
+//      if (handled) return given;
+//    }
+//    return {};
+//  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[36]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall36 call = reinterpret_cast<CuteQQC2_QCommonStyleCall36>(taken[36]);
+      bool given = call(this, event, &handled);
+      if (handled) return given;
+    }
+    return QObject::event(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::eventFilter(QObject *watched, QEvent *event)
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (taken[37]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall37 call = reinterpret_cast<CuteQQC2_QCommonStyleCall37>(taken[37]);
+      bool given = call(this, watched, event, &handled);
+      if (handled) return given;
+    }
+    return QObject::eventFilter(watched, event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::timerEvent(QTimerEvent *event)
+  void timerEvent(QTimerEvent *event) override {
+    if (taken[38]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall38 call = reinterpret_cast<CuteQQC2_QCommonStyleCall38>(taken[38]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::timerEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::childEvent(QChildEvent *event)
+  void childEvent(QChildEvent *event) override {
+    if (taken[39]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall39 call = reinterpret_cast<CuteQQC2_QCommonStyleCall39>(taken[39]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::childEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::customEvent(QEvent *event)
+  void customEvent(QEvent *event) override {
+    if (taken[40]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall40 call = reinterpret_cast<CuteQQC2_QCommonStyleCall40>(taken[40]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::customEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::connectNotify(const QMetaMethod &signal)
+  void connectNotify(const QMetaMethod &signal) override {
+    if (taken[41]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall41 call = reinterpret_cast<CuteQQC2_QCommonStyleCall41>(taken[41]);
+      call(this, &signal, &handled);
+      if (handled) return;
+    }
+    QObject::connectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::disconnectNotify(const QMetaMethod &signal)
+  void disconnectNotify(const QMetaMethod &signal) override {
+    if (taken[42]) {
+      int handled = 0;
+      CuteQQC2_QCommonStyleCall42 call = reinterpret_cast<CuteQQC2_QCommonStyleCall42>(taken[42]);
+      call(this, &signal, &handled);
+      if (handled) return;
+    }
+    QObject::disconnectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+};
+
+//  a Python function taken by a CuteQQC2_QCommonStyle, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQC2_QCommonStyle(
+    QQC2::QCommonStyle *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQC2_QCommonStyle *>(self)->take(key, call);
+}
+
+//  void QQC2::QCommonStyle::drawPrimitive(PrimitiveElement pe, const
+//      QStyleOption *opt, QPainter *p) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK4QQC212QCommonStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter(
+    const QQC2::QCommonStyle *self,
+    QStyle::PrimitiveElement pe,
+    const QQC2::QStyleOption *opt,
+    QPainter *p) {
+  self->QQC2::QCommonStyle::drawPrimitive(pe, opt, p);
+}
+
+#if QT_CONFIG(quick_itemview)
+//  void QQC2::QCommonStyle::drawControl(ControlElement element, const
+//      QStyleOption *opt, QPainter *p) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK4QQC212QCommonStyle11drawControlENS_6QStyle14ControlElementEPKNS_12QStyleOptionEP8QPainter(
+    const QQC2::QCommonStyle *self,
+    QStyle::ControlElement element,
+    const QQC2::QStyleOption *opt,
+    QPainter *p) {
+  self->QQC2::QCommonStyle::drawControl(element, opt, p);
+}
+#endif  // QT_CONFIG(quick_itemview)
+
+//  void QQC2::QCommonStyle::drawComplexControl(ComplexControl cc, const
+//      QStyleOptionComplex *opt, QPainter *p) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK4QQC212QCommonStyle18drawComplexControlENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexEP8QPainter(
+    const QQC2::QCommonStyle *self,
+    QStyle::ComplexControl cc,
+    const QQC2::QStyleOptionComplex *opt,
+    QPainter *p) {
+  self->QQC2::QCommonStyle::drawComplexControl(cc, opt, p);
+}
+
+#if QT_CONFIG(quick_itemview)
+//  QRect QQC2::QCommonStyle::subElementRect(SubElement r, const QStyleOption
+//      *opt) const
+extern "C" Q_DECL_EXPORT
+QRect *ritual_own_ZNK4QQC212QCommonStyle14subElementRectENS_6QStyle10SubElementEPKNS_12QStyleOptionE(
+    const QQC2::QCommonStyle *self,
+    QStyle::SubElement r,
+    const QQC2::QStyleOption *opt) {
+  return new QRect(self->QQC2::QCommonStyle::subElementRect(r, opt));
+}
+#endif  // QT_CONFIG(quick_itemview)
+
+//  QFont QQC2::QCommonStyle::font(ControlElement element, const
+//      QStyle::State state) const
+extern "C" Q_DECL_EXPORT
+QFont *ritual_own_ZNK4QQC212QCommonStyle4fontENS_6QStyle14ControlElementE6QFlagsINS1_9StateFlagEE(
+    const QQC2::QCommonStyle *self,
+    QStyle::ControlElement element,
+    int state) {
+  return new QFont(
+      self->QQC2::QCommonStyle::font(
+          element,
+          QFlags<QQC2::QStyle::StateFlag>::fromInt(state)));
+}
+
+//  QMargins QQC2::QCommonStyle::ninePatchMargins(ControlElement ce, const
+//      QStyleOption *opt, const QSize &imageSize) const
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_own_ZNK4QQC212QCommonStyle16ninePatchMarginsENS_6QStyle14ControlElementEPKNS_12QStyleOptionERK5QSize(
+    const QQC2::QCommonStyle *self,
+    QStyle::ControlElement ce,
+    const QQC2::QStyleOption *opt,
+    const QSize *imageSize) {
+  return new QMargins(
+      self->QQC2::QCommonStyle::ninePatchMargins(
+          ce,
+          opt,
+          *imageSize));
+}
+
+//  QMargins QQC2::QCommonStyle::ninePatchMargins(ComplexControl cc, const
+//      QStyleOptionComplex *opt, const QSize &imageSize) const
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_own_ZNK4QQC212QCommonStyle16ninePatchMarginsENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK5QSize(
+    const QQC2::QCommonStyle *self,
+    QStyle::ComplexControl cc,
+    const QQC2::QStyleOptionComplex *opt,
+    const QSize *imageSize) {
+  return new QMargins(
+      self->QQC2::QCommonStyle::ninePatchMargins(
+          cc,
+          opt,
+          *imageSize));
+}
+
+#if defined(Q_OS_LINUX)
+//  int QQC2::QCommonStyle::styleHint(StyleHint sh, const QStyleOption *opt,
+//      QStyleHintReturn *shret) const
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZNK4QQC212QCommonStyle9styleHintENS_6QStyle9StyleHintEPKNS_12QStyleOptionEPNS_16QStyleHintReturnE(
+    const QQC2::QCommonStyle *self,
+    QStyle::StyleHint sh,
+    const QQC2::QStyleOption *opt,
+    QQC2::QStyleHintReturn *shret) {
+  return self->QQC2::QCommonStyle::styleHint(sh, opt, shret);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  QIcon QQC2::QCommonStyle::standardIcon(StandardPixmap standardIcon, const
+//      QStyleOption *opt) const
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_own_ZNK4QQC212QCommonStyle12standardIconENS_6QStyle14StandardPixmapEPKNS_12QStyleOptionE(
+    const QQC2::QCommonStyle *self,
+    QStyle::StandardPixmap standardIcon,
+    const QQC2::QStyleOption *opt) {
+  return new QIcon(
+      self->QQC2::QCommonStyle::standardIcon(
+          standardIcon,
+          opt));
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  QPixmap QQC2::QCommonStyle::standardPixmap(StandardPixmap sp, const
+//      QStyleOption *opt) const
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_own_ZNK4QQC212QCommonStyle14standardPixmapENS_6QStyle14StandardPixmapEPKNS_12QStyleOptionE(
+    const QQC2::QCommonStyle *self,
+    QStyle::StandardPixmap sp,
+    const QQC2::QStyleOption *opt) {
+  return new QPixmap(self->QQC2::QCommonStyle::standardPixmap(sp, opt));
+}
+
+//  QPixmap QQC2::QCommonStyle::generatedIconPixmap(QIcon::Mode iconMode,
+//      const QPixmap &pixmap, const QStyleOption *opt) const
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_own_ZNK4QQC212QCommonStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixmapPKNS_12QStyleOptionE(
+    const QQC2::QCommonStyle *self,
+    QIcon::Mode iconMode,
+    const QPixmap *pixmap,
+    const QQC2::QStyleOption *opt) {
+  return new QPixmap(
+      self->QQC2::QCommonStyle::generatedIconPixmap(
+          iconMode,
+          *pixmap,
+          opt));
+}
+
+//  SubControl QQC2::QCommonStyle::hitTestComplexControl(ComplexControl cc,
+//      const QStyleOptionComplex *opt, const QPoint &pt) const
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_own_ZNK4QQC212QCommonStyle21hitTestComplexControlENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK6QPoint(
+    const QQC2::QCommonStyle *self,
+    QStyle::ComplexControl cc,
+    const QQC2::QStyleOptionComplex *opt,
+    const QPoint *pt) {
+  return self->QQC2::QCommonStyle::hitTestComplexControl(cc, opt, *pt);
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

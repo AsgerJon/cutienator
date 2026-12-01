@@ -23,7 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect, QSize
   from ..QtGui import QWindow
-  from . import QWaylandCompositor, QWaylandOutputMode, QWaylandSurface
+  from . import QWaylandClient, QWaylandCompositor, QWaylandOutputMode
+  from . import QWaylandSurface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,6 +33,7 @@ else:
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
+  QWaylandClient = WAIT['QWaylandClient']
   QWaylandCompositor = WAIT['QWaylandCompositor']
   QWaylandOutputMode = WAIT['QWaylandOutputMode']
   QWaylandSurface = WAIT['QWaylandSurface']
@@ -54,20 +56,21 @@ class QWaylandOutput(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandOutput that has a ritual and that Python can
-  call so far, 50 names in all: 'metaObject', 'tr', 'compositor',
-  'setCompositor', 'window', 'setWindow', 'manufacturer', 'setManufacturer',
-  'model', 'setModel', 'position', 'setPosition', 'modes', 'addMode',
-  'currentMode', 'setCurrentMode', 'geometry', 'availableGeometry',
-  'setAvailableGeometry', 'physicalSize', 'setPhysicalSize', 'subpixel',
-  'transform', 'scaleFactor', 'setScaleFactor', 'sizeFollowsWindow',
-  'setSizeFollowsWindow', 'frameStarted', 'sendFrameCallbacks',
-  'surfaceEnter', 'surfaceLeave', 'update', 'compositorChanged',
-  'windowChanged', 'positionChanged', 'geometryChanged', 'modeAdded',
-  'currentModeChanged', 'availableGeometryChanged', 'physicalSizeChanged',
-  'scaleFactorChanged', 'subpixelChanged', 'transformChanged',
-  'sizeFollowsWindowChanged', 'physicalSizeFollowsSizeChanged',
-  'manufacturerChanged', 'modelChanged', 'windowDestroyed', 'event',
-  'initialize'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 53 names in all: 'metaObject', 'tr', 'd_func', 'fromResource',
+  'resourceForClient', 'compositor', 'setCompositor', 'window', 'setWindow',
+  'manufacturer', 'setManufacturer', 'model', 'setModel', 'position',
+  'setPosition', 'modes', 'addMode', 'currentMode', 'setCurrentMode',
+  'geometry', 'availableGeometry', 'setAvailableGeometry', 'physicalSize',
+  'setPhysicalSize', 'subpixel', 'transform', 'scaleFactor',
+  'setScaleFactor', 'sizeFollowsWindow', 'setSizeFollowsWindow',
+  'frameStarted', 'sendFrameCallbacks', 'surfaceEnter', 'surfaceLeave',
+  'update', 'compositorChanged', 'windowChanged', 'positionChanged',
+  'geometryChanged', 'modeAdded', 'currentModeChanged',
+  'availableGeometryChanged', 'physicalSizeChanged', 'scaleFactorChanged',
+  'subpixelChanged', 'transformChanged', 'sizeFollowsWindowChanged',
+  'physicalSizeFollowsSizeChanged', 'manufacturerChanged', 'modelChanged',
+  'windowDestroyed', 'event', 'initialize'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,19 +79,12 @@ class QWaylandOutput(QWaylandObject):
     inner workings.
   - Qt's 'int QWaylandOutput::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandOutputPrivate *QWaylandOutput::d_func()': gives
-    'QWaylandOutputPrivate', which has no cute class yet.
-  - Qt's 'const QWaylandOutputPrivate *QWaylandOutput::d_func() const': gives
-    'QWaylandOutputPrivate', which has no cute class yet.
+  - Qt's 'const QWaylandOutputPrivate *QWaylandOutput::d_func() const': takes
+    in Python what 'QWaylandOutputPrivate *QWaylandOutput::d_func()' takes.
   - Qt's 'void QWaylandOutput::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
   - Qt's 'QWaylandOutput::~QWaylandOutput()': the destructor: Python never
     removes a C++ QWaylandOutput.
-  - Qt's 'QWaylandOutput *QWaylandOutput::fromResource(wl_resource
-    *resource)': names 'wl_resource', which has no cute class yet.
-  - Qt's 'struct ::wl_resource
-    *QWaylandOutput::resourceForClient(QWaylandClient *client) const': gives
-    'struct ::wl_resource', which has no cute class yet.
   - Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names
     'QWaylandOutput::Subpixel', which has no cute class yet.
   - Qt's 'void QWaylandOutput::setTransform(const Transform &transform)':
@@ -115,13 +111,22 @@ class QWaylandOutput(QWaylandObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandOutput that has no cute function yet,
-    'fromResource', 'physicalSizeFollowsSize', 'resourceForClient',
-    'setPhysicalSizeFollowsSize', 'setSubpixel', 'setTransform', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'physicalSizeFollowsSize', 'setPhysicalSizeFollowsSize', 'setSubpixel',
+    'setTransform', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandOutput, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QWaylandOutput::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   class Subpixel(CuteNum):
     """
@@ -198,6 +203,36 @@ class QWaylandOutput(QWaylandObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromResource(resource: Optional[int]) -> Optional[QWaylandOutput]:
+    """
+    Calls Qt's 'QWaylandOutput *QWaylandOutput::fromResource(wl_resource
+    *resource)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#fromResource
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a 'wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandOutput]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandOutput *QWaylandOutput::fromResource(wl_resource *resource)
+    address = Rituals.call(
+        'ritual_ZN14QWaylandOutput12fromResourceEP11wl_resource', resource,
+    )
+    return QWaylandOutput._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +240,16 @@ class QWaylandOutput(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandOutput'
+  #  The signals Qt declares in QWaylandOutput, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'compositorChanged', 'windowChanged', 'positionChanged',
+      'geometryChanged', 'modeAdded', 'currentModeChanged',
+      'availableGeometryChanged', 'physicalSizeChanged',
+      'scaleFactorChanged', 'subpixelChanged', 'transformChanged',
+      'sizeFollowsWindowChanged', 'physicalSizeFollowsSizeChanged',
+      'manufacturerChanged', 'modelChanged', 'windowDestroyed',
+  )
 
   #  A C++ QWaylandOutput Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -257,6 +302,40 @@ class QWaylandOutput(QWaylandObject):
     address = self.uglySide.call('ritual_ZNK14QWaylandOutput10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QWaylandClient)
+  @overload(NoneType)
+  def resourceForClient(
+      self,
+      client: Optional[QWaylandClient],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'struct ::wl_resource
+    *QWaylandOutput::resourceForClient(QWaylandClient *client) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandoutput.html#resourceForClient
+
+    Parameters
+    ----------
+
+    client : Optional[QWaylandClient]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'struct ::wl_resource *', as a number; None
+      when Qt gave back no address.
+    """
+    #  struct ::wl_resource *QWaylandOutput::resourceForClient(QWaylandClient
+    #      *client) const
+    return self.uglySide.call(
+        'ritual_ZNK14QWaylandOutput17resourceForClientEP14QWaylandClient',
+        self._addressOf(client),
+    )
 
   def compositor(self) -> Optional[QWaylandCompositor]:
     """
@@ -772,6 +851,22 @@ class QWaylandOutput(QWaylandObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandOutputPrivate *QWaylandOutput::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandOutputPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandOutputPrivate *QWaylandOutput::d_func()
+    return self.uglySide.call('ritual_ZN14QWaylandOutput6d_funcEv')
+
   @overload(QWaylandOutputMode)
   @overload(QWaylandOutputMode, bool)
   def addMode(
@@ -1072,17 +1167,6 @@ class QWaylandOutput(QWaylandObject):
     self.uglySide.call(ritual)
 
   @staticmethod
-  def fromResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandOutput *QWaylandOutput::fromResource(wl_resource
-    *resource)': names 'wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandOutput.fromResource' has no cute function yet. Qt's "
-        "'QWaylandOutput *QWaylandOutput::fromResource(wl_resource "
-        "*resource)': names 'wl_resource', which has no cute class yet.")
-
-  @staticmethod
   def physicalSizeFollowsSize(*__, **_) -> Never:
     """
     Qt's 'bool QWaylandOutput::physicalSizeFollowsSize() const': cannot be
@@ -1102,19 +1186,6 @@ class QWaylandOutput(QWaylandObject):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def resourceForClient(*__, **_) -> Never:
-    """
-    Qt's 'struct ::wl_resource
-    *QWaylandOutput::resourceForClient(QWaylandClient *client) const': gives
-    'struct ::wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandOutput.resourceForClient' has no cute function yet. Qt's "
-        "'struct ::wl_resource "
-        "*QWaylandOutput::resourceForClient(QWaylandClient *client) const': "
-        "gives 'struct ::wl_resource', which has no cute class yet.")
 
   @staticmethod
   def setPhysicalSizeFollowsSize(*__, **_) -> Never:

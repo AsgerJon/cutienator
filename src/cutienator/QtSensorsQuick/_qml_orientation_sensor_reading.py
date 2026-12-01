@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtSensors import QOrientationReading
 from . import QmlSensorReading
@@ -72,8 +73,10 @@ class QmlOrientationSensorReading(QmlSensorReading):
   - Qt's 'QmlOrientationSensorReading::~QmlOrientationSensorReading()': the
     destructor: Python never removes a C++ QmlOrientationSensorReading.
   - Qt's 'QBindable<QOrientationReading::Orientation>
-    QmlOrientationSensorReading::bindableOrientation() const': gives a type
-    Python has no way to take yet.
+    QmlOrientationSensorReading::bindableOrientation() const': gives a
+    binding of Qt's properties,
+    'QBindable<QOrientationReading::Orientation>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -98,6 +101,19 @@ class QmlOrientationSensorReading(QmlSensorReading):
     yet, 'bindableOrientation', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QmlOrientationSensorReading, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QmlOrientationSensorReading::QmlIsUncreatable' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +187,9 @@ class QmlOrientationSensorReading(QmlSensorReading):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QmlOrientationSensorReading'
+  #  The signals Qt declares in QmlOrientationSensorReading, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('orientationChanged',)
 
   #  A C++ QmlOrientationSensorReading Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -383,11 +402,16 @@ class QmlOrientationSensorReading(QmlSensorReading):
   def bindableOrientation(*__, **_) -> Never:
     """
     Qt's 'QBindable<QOrientationReading::Orientation>
-    QmlOrientationSensorReading::bindableOrientation() const': gives a type
-    Python has no way to take yet.
+    QmlOrientationSensorReading::bindableOrientation() const': gives a
+    binding of Qt's properties,
+    'QBindable<QOrientationReading::Orientation>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QmlOrientationSensorReading.bindableOrientation' has no cute "
         "function yet. Qt's 'QBindable<QOrientationReading::Orientation> "
         "QmlOrientationSensorReading::bindableOrientation() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, "
+        "'QBindable<QOrientationReading::Orientation>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

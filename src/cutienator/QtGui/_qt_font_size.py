@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QtFontSize(CuteMixin, metaclass=MetaCute):
   """
@@ -37,15 +40,16 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QtFontSize yet. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QtFontSize that Python can read
-  are attributes, 1 in all: 'pixelSize'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'handle', 'pixelSize'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtFontSize::~QtFontSize()': the destructor: Python removes its C++
     QtFontSize by it, and has no other use for it.
-  - Qt's 'reads the data member void * QtFontSize::handle': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void * QtFontSize::handle': a data member of
+    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,6 +90,7 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  handle = Field()
   pixelSize = Field()
 
   #  Virtual Variables
@@ -93,6 +98,14 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @handle.GET
+  def _getHandle(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QtFontSize::handle'.
+    """
+    #  reads the data member void * QtFontSize::handle
+    return self.uglySide.call('ritual_get_10QtFontSize6handle')
 
   @pixelSize.GET
   def _getPixelSize(self) -> int:

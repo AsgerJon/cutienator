@@ -17,9 +17,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ForInIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -37,7 +46,9 @@ class ForInIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::Heap::ForInIteratorObjectOffsetStruct yet. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::ForInIteratorObjectOffsetStruct that Python can read are
+  attributes, 1 in all: 'iterator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,9 +57,6 @@ class ForInIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     ~ForInIteratorObjectOffsetStruct()': the destructor: Python removes its
     C++ QV4::Heap::ForInIteratorObjectOffsetStruct by it, and has no other
     use for it.
-  - Qt's 'reads the data member OwnPropertyKeyIterator *
-    QV4::Heap::ForInIteratorObjectOffsetStruct::iterator': gives
-    'QV4::OwnPropertyKeyIterator', which has no cute class yet.
 
   What to expect
   --------------
@@ -89,6 +97,13 @@ class ForInIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ForInIteratorObjectOffsetStruct,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  iterator = Field()
 
   #  Virtual Variables
 
@@ -96,9 +111,41 @@ class ForInIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @iterator.GET
+  def _getIterator(self) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Reads Qt's data member 'QV4::OwnPropertyKeyIterator *
+    QV4::Heap::ForInIteratorObjectOffsetStruct::iterator'.
+    """
+    #  reads the data member OwnPropertyKeyIterator *
+    #      QV4::Heap::ForInIteratorObjectOffsetStruct::iterator
+    address = self._callAs(
+        'QV4::Heap::ForInIteratorObjectOffsetStruct',
+        'ritual_get_3QV44Heap31ForInIteratorObjectOffsetStruct8iterator',
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @iterator.SET
+  def _setIterator(self, value: QV4.OwnPropertyKeyIterator) -> None:
+    """
+    Writes Qt's data member 'QV4::OwnPropertyKeyIterator *
+    QV4::Heap::ForInIteratorObjectOffsetStruct::iterator'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.OwnPropertyKeyIterator, NoneType)):
+      raise TypeException(
+          'iterator', value, QV4.OwnPropertyKeyIterator, NoneType)
+    #  writes the data member OwnPropertyKeyIterator *
+    #      QV4::Heap::ForInIteratorObjectOffsetStruct::iterator
+    self._callAs(
+        'QV4::Heap::ForInIteratorObjectOffsetStruct',
+        'ritual_set_3QV44Heap31ForInIteratorObjectOffsetStruct8iterator',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

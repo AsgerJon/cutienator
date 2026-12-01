@@ -27,7 +27,7 @@ from ..QtQml import QQmlJS
 from . import QQmlSA, QQmlJSMetaMethod
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QTypeRevision
   from . import QQmlJSAnnotation, QQmlJSMetaEnum, QQmlJSMetaProperty
@@ -47,11 +47,15 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QQmlJSScope: a plain Python object standing in front
   of one C++ QQmlJSScope.
 
+  C++ hands a QQmlJSScope around as a copy, so every C++ QQmlJSScope behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's QQmlJSScope that has a ritual and that Python can
-  call so far, 136 names in all: 'insertJSIdentifier', 'scopeType',
+  call so far, 138 names in all: 'insertJSIdentifier', 'scopeType',
   'setScopeType', 'addOwnMethod', 'ownMethods', 'hasOwnMethod', 'hasMethod',
   'methods', 'addOwnEnumeration', 'ownEnumerations', 'ownEnumeration',
   'hasOwnEnumeration', 'hasEnumeration', 'hasEnumerationKey',
@@ -90,13 +94,14 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   'setCreatableFlag', 'isStructured', 'setStructuredFlag',
   'isFileRootComponent', 'setIsRootFileComponentFlag', 'isSelfExtension',
   'setIsSelfExtension', 'setAccessSemantics', 'accessSemantics',
-  'isReferenceType', 'isValueType', 'setInlineComponentName',
-  'setSourceLocation', 'sourceLocation', 'setIdSourceLocation',
-  'idSourceLocation', 'isInCustomParserParent', 'sizeofQQmlSAElement',
-  'addOwnPropertyBindingInQmlIROrder', 'hasEnforcesScopedEnumsFlag',
-  'hasCreatableFlag', 'hasStructuredFlag'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QQmlJSScope that Python can
-  read are attributes, 25 in all: 'm_properties', 'm_runtimeFunctionIndices',
+  'isReferenceType', 'isValueType', 'jsIdentifier', 'ownJSIdentifier',
+  'setInlineComponentName', 'setSourceLocation', 'sourceLocation',
+  'setIdSourceLocation', 'idSourceLocation', 'isInCustomParserParent',
+  'sizeofQQmlSAElement', 'addOwnPropertyBindingInQmlIROrder',
+  'hasEnforcesScopedEnumsFlag', 'hasCreatableFlag', 'hasStructuredFlag'. It
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QQmlJSScope that Python can read are attributes, 26 in all:
+  'm_properties', 'm_propertyBindingsArray', 'm_runtimeFunctionIndices',
   'm_enumerations', 'm_annotations', 'm_filePath', 'm_resolvedFilePath',
   'm_internalName', 'm_baseTypeNameOrError', 'm_scopeType', 'm_aliases',
   'm_interfaceNames', 'm_ownDeferredNames', 'm_ownImmediateNames',
@@ -157,15 +162,14 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'QQmlJSScope::Ptr QQmlJSScope::listType()': gives a type Python has
     no way to take yet.
-  - Qt's 'std::optional<JavaScriptIdentifier> QQmlJSScope::jsIdentifier(const
-    QString &id) const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<JavaScriptIdentifier>
-    QQmlJSScope::ownJSIdentifier(const QString &id) const': gives a type
-    Python has no way to take yet.
   - Qt's 'QQmlJS::ChildScopesIterator QQmlJSScope::childScopesBegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QQmlJS::ChildScopesIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'QQmlJS::ChildScopesIterator QQmlJSScope::childScopesEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QQmlJS::ChildScopesIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'std::optional<QString> QQmlJSScope::inlineComponentName() const':
     gives a type Python has no way to take yet.
   - Qt's 'InlineComponentOrDocumentRootName
@@ -221,11 +225,13 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     &childScope, const QQmlJSScope::Ptr &self_, const QQmlJS::ContextualTypes
     &contextualTypes, QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr',
     which has no cute class yet.
+  - Qt's 'QQmlJSScope::~QQmlJSScope()': the destructor: Python removes its
+    C++ QQmlJSScope by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  3 of the 188 functions Qt declares: 3 the compiler refuses its ritual as it
+  3 of the 189 functions Qt declares: 3 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -238,19 +244,19 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QQmlJSScope.
+  - A function giving a QQmlJSScope back gives a copy the ritual made for
+    Python, in a new cute QQmlJSScope.
   - Each name of Qt's QQmlJSScope that has no cute function yet,
     'attachedType', 'baseType', 'canAssign', 'childScopes',
     'childScopesBegin', 'childScopesEnd', 'create', 'createQQmlSAElement',
     'elementType', 'enclosingInlineComponentName', 'findCurrentQMLScope',
-    'findType', 'inherits', 'inlineComponentName', 'isSameType',
-    'jsIdentifier', 'listType', 'mutableOwnMethodsRange',
-    'nonCompositeBaseRevision', 'nonCompositeBaseType', 'ownAttachedType',
-    'ownJSIdentifier', 'ownJSIdentifiers', 'ownPropertyBindings',
-    'ownerOfEnum', 'ownerOfMethod', 'ownerOfProperty', 'parentScope',
-    'reparent', 'resetForReparse', 'resolveEnums', 'resolveGroup',
-    'resolveList', 'resolveNonEnumTypes', 'resolveType', 'resolveTypes',
-    'scope', 'updateChildScope', holds a function that raises
+    'findType', 'inherits', 'inlineComponentName', 'isSameType', 'listType',
+    'mutableOwnMethodsRange', 'nonCompositeBaseRevision',
+    'nonCompositeBaseType', 'ownAttachedType', 'ownJSIdentifiers',
+    'ownPropertyBindings', 'ownerOfEnum', 'ownerOfMethod', 'ownerOfProperty',
+    'parentScope', 'reparent', 'resetForReparse', 'resolveEnums',
+    'resolveGroup', 'resolveList', 'resolveNonEnumTypes', 'resolveType',
+    'resolveTypes', 'scope', 'updateChildScope', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -744,6 +750,289 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class QmlIRCompatibilityBindingData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSScope::QmlIRCompatibilityBindingData: a plain
+    Python object standing in front of one C++
+    QQmlJSScope::QmlIRCompatibilityBindingData.
+
+    C++ hands a QQmlJSScope::QmlIRCompatibilityBindingData around as a copy,
+    so every C++ QQmlJSScope::QmlIRCompatibilityBindingData behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSScope::QmlIRCompatibilityBindingData yet. It
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QQmlJSScope::QmlIRCompatibilityBindingData that Python can read are
+    attributes, 2 in all: 'propertyName', 'sourceLocationOffset'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSScope::QmlIRCompatibilityBindingData::
+      ~QmlIRCompatibilityBindingData()': the destructor: Python removes its
+      C++ QQmlJSScope::QmlIRCompatibilityBindingData by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSScope::QmlIRCompatibilityBindingData is created at the
+      first use, not by 'QQmlJSScope::QmlIRCompatibilityBindingData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSScope::QmlIRCompatibilityBindingData back
+      gives a copy the ritual made for Python, in a new cute
+      QQmlJSScope::QmlIRCompatibilityBindingData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSScope::QmlIRCompatibilityBindingData'
+
+    #  Qt's '~QQmlJSScope::QmlIRCompatibilityBindingData()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlJSScope::QmlIRCompatibilityBindingData behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSScope::QmlIRCompatibilityBindingData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    propertyName = Field()
+    sourceLocationOffset = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @propertyName.GET
+    def _getPropertyName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSScope::QmlIRCompatibilityBindingData::propertyName'.
+      """
+      #  reads the data member QString
+      #      QQmlJSScope::QmlIRCompatibilityBindingData::propertyName
+      return self.uglySide.call(
+          'ritual_get_11QQmlJSScope29QmlIRCompatibilityBindingData12propert'
+          'yName',
+      )
+
+    @sourceLocationOffset.GET
+    def _getSourceLocationOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QQmlJSScope::QmlIRCompatibilityBindingData::sourceLocationOffset'.
+      """
+      #  reads the data member quint32
+      #      QQmlJSScope::QmlIRCompatibilityBindingData::sourceLocationOffset
+      return self.uglySide.call(
+          'ritual_get_11QQmlJSScope29QmlIRCompatibilityBindingData20sourceL'
+          'ocationOffset',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @propertyName.SET
+    def _setPropertyName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSScope::QmlIRCompatibilityBindingData::propertyName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('propertyName', value, str)
+      #  writes the data member QString
+      #      QQmlJSScope::QmlIRCompatibilityBindingData::propertyName
+      self.uglySide.call(
+          'ritual_set_11QQmlJSScope29QmlIRCompatibilityBindingData12propert'
+          'yName',
+          value,
+      )
+
+    @sourceLocationOffset.SET
+    def _setSourceLocationOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QQmlJSScope::QmlIRCompatibilityBindingData::sourceLocationOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sourceLocationOffset', value, int)
+      #  writes the data member quint32
+      #      QQmlJSScope::QmlIRCompatibilityBindingData::sourceLocationOffset
+      self.uglySide.call(
+          'ritual_set_11QQmlJSScope29QmlIRCompatibilityBindingData20sourceL'
+          'ocationOffset',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QmlIRCompatibilityBindingData:
+      """
+      Gives a new QQmlJSScope::QmlIRCompatibilityBindingData made by Qt's
+      copy constructor: a C++ QQmlJSScope::QmlIRCompatibilityBindingData of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQmlJSScope.QmlIRCompatibilityBindingData(self)
+
+    def __deepcopy__(self, memo: dict) -> QmlIRCompatibilityBindingData:
+      """As '__copy__': C++ copies a QQmlJSScope::QmlIRCompatibilityBindingData whole."""
+      return QQmlJSScope.QmlIRCompatibilityBindingData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::QmlIRCompatibilityBindingData::
+      QmlIRCompatibilityBindingData()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-qmlircompatibilitybindingdata.html
+      """
+      #  QQmlJSScope::QmlIRCompatibilityBindingData::
+      #      QmlIRCompatibilityBindingData()
+      self._noteCreation(
+          QQmlJSScope.QmlIRCompatibilityBindingData, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1Ev',
+          ))
+
+    @overload(str, int)
+    def __init__(self, name: str, offset: int) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::QmlIRCompatibilityBindingData::
+      QmlIRCompatibilityBindingData(const QString &name, quint32 offset)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-qmlircompatibilitybindingdata.html
+
+      Parameters
+      ----------
+
+      name : str
+        Passed on as it is: a QString is made of it for the call.
+
+      offset : int
+        Passed on as it is.
+      """
+      #  QQmlJSScope::QmlIRCompatibilityBindingData::
+      #      QmlIRCompatibilityBindingData(const QString &name, quint32
+      #      offset)
+      self._noteCreation(
+          QQmlJSScope.QmlIRCompatibilityBindingData, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERK7Q'
+              'Stringj',
+              name, offset,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSScope.QmlIRCompatibilityBindingData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::QmlIRCompatibilityBindingData::
+      QmlIRCompatibilityBindingData(const
+      QQmlJSScope::QmlIRCompatibilityBindingData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-qmlircompatibilitybindingdata.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSScope.QmlIRCompatibilityBindingData
+        Passed on as a value: Qt reads the C++
+        QQmlJSScope::QmlIRCompatibilityBindingData, which stays Python's own.
+      """
+      #  QQmlJSScope::QmlIRCompatibilityBindingData::
+      #      QmlIRCompatibilityBindingData(const
+      #      QQmlJSScope::QmlIRCompatibilityBindingData &other)
+      self._noteCreation(
+          QQmlJSScope.QmlIRCompatibilityBindingData, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSScope::QmlIRCompatibilityBindingData>': the list of
+  #  QQmlJSScope::QmlIRCompatibilityBindingData, which
+  #  'QList[QmlIRCompatibilityBindingData]' gives. It is made here, so that
+  #  there is one as soon as there can be a
+  #  QQmlJSScope::QmlIRCompatibilityBindingData.
+  QList.createKind(
+      QmlIRCompatibilityBindingData, 'value',
+      make='ritual_list_make_QQmlJSScope__QmlIRCompatibilityBindingData',
+      add='ritual_list_add_QQmlJSScope__QmlIRCompatibilityBindingData',
+      size='ritual_list_size_QQmlJSScope__QmlIRCompatibilityBindingData',
+      at='ritual_list_at_QQmlJSScope__QmlIRCompatibilityBindingData',
+      drop='ritual_list_drop_QQmlJSScope__QmlIRCompatibilityBindingData',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -792,6 +1081,10 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSScope'
 
+  #  Qt's '~QQmlJSScope()'. Naming it makes this a value class: Python owns
+  #  every C++ QQmlJSScope behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QQmlJSScopeD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -803,6 +1096,7 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_properties = Field()
+  m_propertyBindingsArray = Field()
   m_runtimeFunctionIndices = Field()
   m_enumerations = Field()
   m_annotations = Field()
@@ -847,6 +1141,23 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_11QQmlJSScope12m_properties')
     from . import QQmlJSMetaProperty
     return QHash[str, QQmlJSMetaProperty]._cuteInside(address, self)
+
+  @m_propertyBindingsArray.GET
+  def _getM_propertyBindingsArray(
+      self,
+  ) -> QList[QmlIRCompatibilityBindingData]:
+    """
+    Reads Qt's data member 'QList<QQmlJSScope::QmlIRCompatibilityBindingData>
+    QQmlJSScope::m_propertyBindingsArray' in place: what it gives stands for
+    the member itself, and a change made through it changes this QQmlJSScope.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QmlIRCompatibilityBindingData>
+    #      QQmlJSScope::m_propertyBindingsArray
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope23m_propertyBindingsArray',
+    )
+    return QList[QQmlJSScope.QmlIRCompatibilityBindingData]._cuteInside(address, self)
 
   @m_runtimeFunctionIndices.GET
   def _getM_runtimeFunctionIndices(
@@ -2460,6 +2771,66 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  bool QQmlJSScope::isValueType() const
     return self.uglySide.call('ritual_ZNK11QQmlJSScope11isValueTypeEv')
 
+  @overload(str)
+  def jsIdentifier(self, id: str) -> Optional[JavaScriptIdentifier]:
+    """
+    Calls Qt's 'std::optional<JavaScriptIdentifier>
+    QQmlJSScope::jsIdentifier(const QString &id) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsscope.html#jsIdentifier
+
+    Parameters
+    ----------
+
+    id : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[JavaScriptIdentifier]
+      A new cute QQmlJSScope::JavaScriptIdentifier around the copy Qt gave
+      back. Python owns it. None where Qt gave back none.
+    """
+    #  std::optional<JavaScriptIdentifier> QQmlJSScope::jsIdentifier(const
+    #      QString &id) const
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlJSScope12jsIdentifierERK7QString', id,
+    )
+    if address is None:
+      return None
+    return QQmlJSScope.JavaScriptIdentifier._cuteOwning(address)
+
+  @overload(str)
+  def ownJSIdentifier(self, id: str) -> Optional[JavaScriptIdentifier]:
+    """
+    Calls Qt's 'std::optional<JavaScriptIdentifier>
+    QQmlJSScope::ownJSIdentifier(const QString &id) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsscope.html#ownJSIdentifier
+
+    Parameters
+    ----------
+
+    id : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[JavaScriptIdentifier]
+      A new cute QQmlJSScope::JavaScriptIdentifier around the copy Qt gave
+      back. Python owns it. None where Qt gave back none.
+    """
+    #  std::optional<JavaScriptIdentifier> QQmlJSScope::ownJSIdentifier(const
+    #      QString &id) const
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlJSScope15ownJSIdentifierERK7QString', id,
+    )
+    if address is None:
+      return None
+    return QQmlJSScope.JavaScriptIdentifier._cuteOwning(address)
+
   def sourceLocation(self) -> QQmlJS.SourceLocation:
     """
     Calls Qt's 'QQmlJS::SourceLocation QQmlJSScope::sourceLocation() const'.
@@ -2560,6 +2931,29 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #      QQmlJSScope::m_properties
     self.uglySide.call(
         'ritual_set_11QQmlJSScope12m_properties', self._valueOf(value),
+    )
+
+  @m_propertyBindingsArray.SET
+  def _setM_propertyBindingsArray(
+      self,
+      value: QList[QmlIRCompatibilityBindingData],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQmlJSScope::QmlIRCompatibilityBindingData>
+    QQmlJSScope::m_propertyBindingsArray'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSScope.QmlIRCompatibilityBindingData](value)
+    if not isinstance(value, QList[QQmlJSScope.QmlIRCompatibilityBindingData]):
+      raise TypeException(
+          'm_propertyBindingsArray', value, QList[QQmlJSScope.QmlIRCompatibilityBindingData])
+    #  writes the data member QList<QmlIRCompatibilityBindingData>
+    #      QQmlJSScope::m_propertyBindingsArray
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope23m_propertyBindingsArray',
+        self._valueOf(value),
     )
 
   @m_runtimeFunctionIndices.SET
@@ -3713,6 +4107,17 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSScope:
+    """
+    Gives a new QQmlJSScope made by Qt's copy constructor: a C++ QQmlJSScope
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlJSScope(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSScope:
+    """As '__copy__': C++ copies a QQmlJSScope whole."""
+    return QQmlJSScope(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3761,12 +4166,12 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     ----------
 
     internalName : QQmlJSScope
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QQmlJSScope, which stays
+      Python's own.
     """
     #  QQmlJSScope::QQmlJSScope(const QQmlJSScope &a0)
     self._noteCreation(QQmlJSScope, lambda: Rituals.call(
-        'ritual_ZN11QQmlJSScopeC1ERKS_', self._addressOf(internalName),
+        'ritual_ZN11QQmlJSScopeC1ERKS_', self._valueOf(internalName),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4039,23 +4444,31 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def childScopesBegin(*__, **_) -> Never:
     """
     Qt's 'QQmlJS::ChildScopesIterator QQmlJSScope::childScopesBegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QQmlJS::ChildScopesIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QQmlJSScope.childScopesBegin' has no cute function yet. Qt's "
         "'QQmlJS::ChildScopesIterator QQmlJSScope::childScopesBegin() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, 'QQmlJS::ChildScopesIterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def childScopesEnd(*__, **_) -> Never:
     """
     Qt's 'QQmlJS::ChildScopesIterator QQmlJSScope::childScopesEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QQmlJS::ChildScopesIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QQmlJSScope.childScopesEnd' has no cute function yet. Qt's "
         "'QQmlJS::ChildScopesIterator QQmlJSScope::childScopesEnd() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, 'QQmlJS::ChildScopesIterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def create(*__, **_) -> Never:
@@ -4173,18 +4586,6 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def jsIdentifier(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<JavaScriptIdentifier> QQmlJSScope::jsIdentifier(const
-    QString &id) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSScope.jsIdentifier' has no cute function yet. Qt's "
-        "'std::optional<JavaScriptIdentifier> "
-        "QQmlJSScope::jsIdentifier(const QString &id) const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def listType(*__, **_) -> Never:
     """
     - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::listType() const': gives a
@@ -4252,19 +4653,6 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
         "'QQmlJSScope.ownAttachedType' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSScope::ownAttachedType() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def ownJSIdentifier(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<JavaScriptIdentifier>
-    QQmlJSScope::ownJSIdentifier(const QString &id) const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSScope.ownJSIdentifier' has no cute function yet. Qt's "
-        "'std::optional<JavaScriptIdentifier> "
-        "QQmlJSScope::ownJSIdentifier(const QString &id) const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def ownJSIdentifiers(*__, **_) -> Never:

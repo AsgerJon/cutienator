@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
@@ -52,13 +53,13 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 4 names in all: 'releaseCachedResources',
   'resolve', 'ensureEnvironmentMap', 'clearPrefilterCache'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRenderSkyMaterialManager that Python can read are attributes, 13 in
+  QSSGRenderSkyMaterialManager that Python can read are attributes, 14 in
   all: 'm_context', 'm_skyIblTexture', 'm_envCubeMap',
   'm_prefilteredCubeMap', 'm_cubeMapSize', 'm_prefilteredMipCount',
   'm_prefilterAccumulators', 'm_finalizeIblPending', 'm_accumulatedSamples',
   'm_accumIblSampleCount', 'm_haveConvergedResult',
-  'm_envTailMipsInitialized', 'm_prefilteredTailMipsInitialized'; see the
-  section 'NAMESPACE'.
+  'm_envTailMipsInitialized', 'm_prefilteredTailMipsInitialized', 'm_cache';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +92,1027 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
     'validateAndUpdateCacheKey', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QSSGRenderSkyMaterialManager, each a class
+  #  in here as in C++.
+
+  class PrefilterResourceCache(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QSSGRenderSkyMaterialManager::PrefilterResourceCache: a plain Python
+    object standing in front of one C++
+    QSSGRenderSkyMaterialManager::PrefilterResourceCache.
+
+    C++ hands a QSSGRenderSkyMaterialManager::PrefilterResourceCache around
+    as a copy, so every C++
+    QSSGRenderSkyMaterialManager::PrefilterResourceCache behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSSGRenderSkyMaterialManager::PrefilterResourceCache
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QSSGRenderSkyMaterialManager::PrefilterResourceCache that
+    Python can read are attributes, 22 in all: 'environmentMapSize',
+    'enableIBL', 'prefilterTotalMipCount', 'envCubeMap',
+    'prefilteredCubeMap', 'prefilterAccumulators', 'envShaderPipeline',
+    'vertexBuffer', 'uBuf', 'uBufSlice', 'uBufNormalize', 'uBufIrradiance',
+    'envFaceTargets', 'prefilterTargets', 'accumPreserveFaceTargets',
+    'accumClearFaceTargets', 'sliceSrb', 'irradianceSrb', 'envMapPipeline',
+    'slicePipeline', 'normalizeCubePipeline', 'irradiancePipeline'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      ~PrefilterResourceCache()': the destructor: Python removes its C++
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSSGRenderSkyMaterialManager::PrefilterResourceCache is created
+      at the first use, not by
+      'QSSGRenderSkyMaterialManager::PrefilterResourceCache(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache back gives a copy
+      the ritual made for Python, in a new cute
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSSGRenderSkyMaterialManager::PrefilterResourceCache'
+
+    #  Qt's '~QSSGRenderSkyMaterialManager::PrefilterResourceCache()'. Naming
+    #  it makes this a value class: Python owns every C++
+    #  QSSGRenderSkyMaterialManager::PrefilterResourceCache behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCacheD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QSSGRenderSkyMaterialManager::PrefilterResourceCache, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    environmentMapSize = Field()
+    enableIBL = Field()
+    prefilterTotalMipCount = Field()
+    envCubeMap = Field()
+    prefilteredCubeMap = Field()
+    prefilterAccumulators = Field()
+    envShaderPipeline = Field()
+    vertexBuffer = Field()
+    uBuf = Field()
+    uBufSlice = Field()
+    uBufNormalize = Field()
+    uBufIrradiance = Field()
+    envFaceTargets = Field()
+    prefilterTargets = Field()
+    accumPreserveFaceTargets = Field()
+    accumClearFaceTargets = Field()
+    sliceSrb = Field()
+    irradianceSrb = Field()
+    envMapPipeline = Field()
+    slicePipeline = Field()
+    normalizeCubePipeline = Field()
+    irradiancePipeline = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @environmentMapSize.GET
+    def _getEnvironmentMapSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::environmentMapSize'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      environmentMapSize
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e18environmentMapSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @enableIBL.GET
+    def _getEnableIBL(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::enableIBL'.
+      """
+      #  reads the data member bool
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::enableIBL
+      return self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e9enableIBL',
+      )
+
+    @prefilterTotalMipCount.GET
+    def _getPrefilterTotalMipCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilterTotalMipCount'.
+      """
+      #  reads the data member int
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilterTotalMipCount
+      return self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e22prefilterTotalMipCount',
+      )
+
+    @envCubeMap.GET
+    def _getEnvCubeMap(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envCubeMap'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envCubeMap
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e10envCubeMap',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @prefilteredCubeMap.GET
+    def _getPrefilteredCubeMap(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilteredCubeMap'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilteredCubeMap
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e18prefilteredCubeMap',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @prefilterAccumulators.GET
+    def _getPrefilterAccumulators(self) -> QList[QRhiTexture]:
+      """
+      Reads Qt's data member 'QList<QRhiTexture *>
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilterAccumulators'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QRhiTexture *>
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilterAccumulators
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e21prefilterAccumulators',
+      )
+      from ..QtGui import QRhiTexture
+      return QList[QRhiTexture]._cuteInside(address, self)
+
+    @envShaderPipeline.GET
+    def _getEnvShaderPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+      """
+      Reads Qt's data member 'QSSGRhiShaderPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envShaderPipeline'.
+      """
+      #  reads the data member QSSGRhiShaderPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      envShaderPipeline
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e17envShaderPipeline',
+      )
+      from . import QSSGRhiShaderPipeline
+      return QSSGRhiShaderPipeline._cuteAt(address)
+
+    @vertexBuffer.GET
+    def _getVertexBuffer(self) -> Optional[QRhiBuffer]:
+      """
+      Reads Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::vertexBuffer'.
+      """
+      #  reads the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      vertexBuffer
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e12vertexBuffer',
+      )
+      from ..QtGui import QRhiBuffer
+      return QRhiBuffer._cuteAt(address)
+
+    @uBuf.GET
+    def _getUBuf(self) -> Optional[QRhiBuffer]:
+      """
+      Reads Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBuf'.
+      """
+      #  reads the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBuf
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e4uBuf',
+      )
+      from ..QtGui import QRhiBuffer
+      return QRhiBuffer._cuteAt(address)
+
+    @uBufSlice.GET
+    def _getUBufSlice(self) -> Optional[QRhiBuffer]:
+      """
+      Reads Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufSlice'.
+      """
+      #  reads the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufSlice
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e9uBufSlice',
+      )
+      from ..QtGui import QRhiBuffer
+      return QRhiBuffer._cuteAt(address)
+
+    @uBufNormalize.GET
+    def _getUBufNormalize(self) -> Optional[QRhiBuffer]:
+      """
+      Reads Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufNormalize'.
+      """
+      #  reads the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      uBufNormalize
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e13uBufNormalize',
+      )
+      from ..QtGui import QRhiBuffer
+      return QRhiBuffer._cuteAt(address)
+
+    @uBufIrradiance.GET
+    def _getUBufIrradiance(self) -> Optional[QRhiBuffer]:
+      """
+      Reads Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufIrradiance'.
+      """
+      #  reads the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      uBufIrradiance
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e14uBufIrradiance',
+      )
+      from ..QtGui import QRhiBuffer
+      return QRhiBuffer._cuteAt(address)
+
+    @envFaceTargets.GET
+    def _getEnvFaceTargets(self) -> QSSGSkyIblFaceTargets:
+      """
+      Reads Qt's data member 'QSSGSkyIblFaceTargets
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envFaceTargets'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSSGSkyIblFaceTargets
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      envFaceTargets
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e14envFaceTargets',
+      )
+      from . import QSSGSkyIblFaceTargets
+      return QSSGSkyIblFaceTargets._cuteInside(address, self)
+
+    @prefilterTargets.GET
+    def _getPrefilterTargets(self) -> QSSGSkyIblPrefilterTargets:
+      """
+      Reads Qt's data member 'QSSGSkyIblPrefilterTargets
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilterTargets'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSSGSkyIblPrefilterTargets
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilterTargets
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e16prefilterTargets',
+      )
+      from . import QSSGSkyIblPrefilterTargets
+      return QSSGSkyIblPrefilterTargets._cuteInside(address, self)
+
+    @accumPreserveFaceTargets.GET
+    def _getAccumPreserveFaceTargets(self) -> QList[QSSGSkyIblFaceTargets]:
+      """
+      Reads Qt's data member 'QList<QSSGSkyIblFaceTargets>
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::accumPreserveFaceTargets'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QSSGSkyIblFaceTargets>
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      accumPreserveFaceTargets
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e24accumPreserveFaceTargets',
+      )
+      from . import QSSGSkyIblFaceTargets
+      return QList[QSSGSkyIblFaceTargets]._cuteInside(address, self)
+
+    @accumClearFaceTargets.GET
+    def _getAccumClearFaceTargets(self) -> QList[QSSGSkyIblFaceTargets]:
+      """
+      Reads Qt's data member 'QList<QSSGSkyIblFaceTargets>
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::accumClearFaceTargets'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QSSGSkyIblFaceTargets>
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      accumClearFaceTargets
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e21accumClearFaceTargets',
+      )
+      from . import QSSGSkyIblFaceTargets
+      return QList[QSSGSkyIblFaceTargets]._cuteInside(address, self)
+
+    @sliceSrb.GET
+    def _getSliceSrb(self) -> Optional[QRhiShaderResourceBindings]:
+      """
+      Reads Qt's data member 'QRhiShaderResourceBindings *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::sliceSrb'.
+      """
+      #  reads the data member QRhiShaderResourceBindings *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::sliceSrb
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e8sliceSrb',
+      )
+      from ..QtGui import QRhiShaderResourceBindings
+      return QRhiShaderResourceBindings._cuteAt(address)
+
+    @irradianceSrb.GET
+    def _getIrradianceSrb(self) -> Optional[QRhiShaderResourceBindings]:
+      """
+      Reads Qt's data member 'QRhiShaderResourceBindings *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::irradianceSrb'.
+      """
+      #  reads the data member QRhiShaderResourceBindings *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      irradianceSrb
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e13irradianceSrb',
+      )
+      from ..QtGui import QRhiShaderResourceBindings
+      return QRhiShaderResourceBindings._cuteAt(address)
+
+    @envMapPipeline.GET
+    def _getEnvMapPipeline(self) -> Optional[QRhiGraphicsPipeline]:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envMapPipeline'.
+      """
+      #  reads the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      envMapPipeline
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e14envMapPipeline',
+      )
+      from ..QtGui import QRhiGraphicsPipeline
+      return QRhiGraphicsPipeline._cuteAt(address)
+
+    @slicePipeline.GET
+    def _getSlicePipeline(self) -> Optional[QRhiGraphicsPipeline]:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::slicePipeline'.
+      """
+      #  reads the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      slicePipeline
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e13slicePipeline',
+      )
+      from ..QtGui import QRhiGraphicsPipeline
+      return QRhiGraphicsPipeline._cuteAt(address)
+
+    @normalizeCubePipeline.GET
+    def _getNormalizeCubePipeline(self) -> Optional[QRhiGraphicsPipeline]:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::normalizeCubePipeline'.
+      """
+      #  reads the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      normalizeCubePipeline
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e21normalizeCubePipeline',
+      )
+      from ..QtGui import QRhiGraphicsPipeline
+      return QRhiGraphicsPipeline._cuteAt(address)
+
+    @irradiancePipeline.GET
+    def _getIrradiancePipeline(self) -> Optional[QRhiGraphicsPipeline]:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::irradiancePipeline'.
+      """
+      #  reads the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      irradiancePipeline
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e18irradiancePipeline',
+      )
+      from ..QtGui import QRhiGraphicsPipeline
+      return QRhiGraphicsPipeline._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @environmentMapSize.SET
+    def _setEnvironmentMapSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::environmentMapSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('environmentMapSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      environmentMapSize
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e18environmentMapSize',
+          self._valueOf(value),
+      )
+
+    @enableIBL.SET
+    def _setEnableIBL(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::enableIBL'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('enableIBL', value, bool)
+      #  writes the data member bool
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::enableIBL
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e9enableIBL',
+          value,
+      )
+
+    @prefilterTotalMipCount.SET
+    def _setPrefilterTotalMipCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilterTotalMipCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prefilterTotalMipCount', value, int)
+      #  writes the data member int
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilterTotalMipCount
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e22prefilterTotalMipCount',
+          value,
+      )
+
+    @envCubeMap.SET
+    def _setEnvCubeMap(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envCubeMap'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('envCubeMap', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envCubeMap
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e10envCubeMap',
+          self._addressOf(value),
+      )
+
+    @prefilteredCubeMap.SET
+    def _setPrefilteredCubeMap(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilteredCubeMap'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException(
+            'prefilteredCubeMap', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilteredCubeMap
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e18prefilteredCubeMap',
+          self._addressOf(value),
+      )
+
+    @prefilterAccumulators.SET
+    def _setPrefilterAccumulators(self, value: QList[QRhiTexture]) -> None:
+      """
+      Writes Qt's data member 'QList<QRhiTexture *>
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilterAccumulators'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if isinstance(value, (list, tuple)):
+        value = QList[QRhiTexture](value)
+      if not isinstance(value, QList[QRhiTexture]):
+        raise TypeException(
+            'prefilterAccumulators', value, QList[QRhiTexture])
+      #  writes the data member QList<QRhiTexture *>
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilterAccumulators
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e21prefilterAccumulators',
+          self._valueOf(value),
+      )
+
+    @envShaderPipeline.SET
+    def _setEnvShaderPipeline(self, value: QSSGRhiShaderPipeline) -> None:
+      """
+      Writes Qt's data member 'QSSGRhiShaderPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envShaderPipeline'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGRhiShaderPipeline
+      if not isinstance(value, (QSSGRhiShaderPipeline, NoneType)):
+        raise TypeException(
+            'envShaderPipeline', value, QSSGRhiShaderPipeline, NoneType)
+      #  writes the data member QSSGRhiShaderPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      envShaderPipeline
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e17envShaderPipeline',
+          self._addressOf(value),
+      )
+
+    @vertexBuffer.SET
+    def _setVertexBuffer(self, value: QRhiBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::vertexBuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiBuffer
+      if not isinstance(value, (QRhiBuffer, NoneType)):
+        raise TypeException('vertexBuffer', value, QRhiBuffer, NoneType)
+      #  writes the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      vertexBuffer
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e12vertexBuffer',
+          self._addressOf(value),
+      )
+
+    @uBuf.SET
+    def _setUBuf(self, value: QRhiBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBuf'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiBuffer
+      if not isinstance(value, (QRhiBuffer, NoneType)):
+        raise TypeException('uBuf', value, QRhiBuffer, NoneType)
+      #  writes the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBuf
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e4uBuf',
+          self._addressOf(value),
+      )
+
+    @uBufSlice.SET
+    def _setUBufSlice(self, value: QRhiBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufSlice'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiBuffer
+      if not isinstance(value, (QRhiBuffer, NoneType)):
+        raise TypeException('uBufSlice', value, QRhiBuffer, NoneType)
+      #  writes the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufSlice
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e9uBufSlice',
+          self._addressOf(value),
+      )
+
+    @uBufNormalize.SET
+    def _setUBufNormalize(self, value: QRhiBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufNormalize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiBuffer
+      if not isinstance(value, (QRhiBuffer, NoneType)):
+        raise TypeException('uBufNormalize', value, QRhiBuffer, NoneType)
+      #  writes the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      uBufNormalize
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e13uBufNormalize',
+          self._addressOf(value),
+      )
+
+    @uBufIrradiance.SET
+    def _setUBufIrradiance(self, value: QRhiBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiBuffer *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::uBufIrradiance'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiBuffer
+      if not isinstance(value, (QRhiBuffer, NoneType)):
+        raise TypeException('uBufIrradiance', value, QRhiBuffer, NoneType)
+      #  writes the data member QRhiBuffer *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      uBufIrradiance
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e14uBufIrradiance',
+          self._addressOf(value),
+      )
+
+    @envFaceTargets.SET
+    def _setEnvFaceTargets(self, value: QSSGSkyIblFaceTargets) -> None:
+      """
+      Writes Qt's data member 'QSSGSkyIblFaceTargets
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envFaceTargets'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGSkyIblFaceTargets
+      if not isinstance(value, QSSGSkyIblFaceTargets):
+        raise TypeException('envFaceTargets', value, QSSGSkyIblFaceTargets)
+      #  writes the data member QSSGSkyIblFaceTargets
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      envFaceTargets
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e14envFaceTargets',
+          self._valueOf(value),
+      )
+
+    @prefilterTargets.SET
+    def _setPrefilterTargets(
+        self,
+        value: QSSGSkyIblPrefilterTargets,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGSkyIblPrefilterTargets
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::prefilterTargets'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGSkyIblPrefilterTargets
+      if not isinstance(value, QSSGSkyIblPrefilterTargets):
+        raise TypeException(
+            'prefilterTargets', value, QSSGSkyIblPrefilterTargets)
+      #  writes the data member QSSGSkyIblPrefilterTargets
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      prefilterTargets
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e16prefilterTargets',
+          self._valueOf(value),
+      )
+
+    @accumPreserveFaceTargets.SET
+    def _setAccumPreserveFaceTargets(
+        self,
+        value: QList[QSSGSkyIblFaceTargets],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QSSGSkyIblFaceTargets>
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::accumPreserveFaceTargets'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGSkyIblFaceTargets
+      if isinstance(value, (list, tuple)):
+        value = QList[QSSGSkyIblFaceTargets](value)
+      if not isinstance(value, QList[QSSGSkyIblFaceTargets]):
+        raise TypeException(
+            'accumPreserveFaceTargets', value, QList[QSSGSkyIblFaceTargets])
+      #  writes the data member QList<QSSGSkyIblFaceTargets>
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      accumPreserveFaceTargets
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e24accumPreserveFaceTargets',
+          self._valueOf(value),
+      )
+
+    @accumClearFaceTargets.SET
+    def _setAccumClearFaceTargets(
+        self,
+        value: QList[QSSGSkyIblFaceTargets],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QSSGSkyIblFaceTargets>
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::accumClearFaceTargets'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGSkyIblFaceTargets
+      if isinstance(value, (list, tuple)):
+        value = QList[QSSGSkyIblFaceTargets](value)
+      if not isinstance(value, QList[QSSGSkyIblFaceTargets]):
+        raise TypeException(
+            'accumClearFaceTargets', value, QList[QSSGSkyIblFaceTargets])
+      #  writes the data member QList<QSSGSkyIblFaceTargets>
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      accumClearFaceTargets
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e21accumClearFaceTargets',
+          self._valueOf(value),
+      )
+
+    @sliceSrb.SET
+    def _setSliceSrb(self, value: QRhiShaderResourceBindings) -> None:
+      """
+      Writes Qt's data member 'QRhiShaderResourceBindings *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::sliceSrb'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiShaderResourceBindings
+      if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+        raise TypeException(
+            'sliceSrb', value, QRhiShaderResourceBindings, NoneType)
+      #  writes the data member QRhiShaderResourceBindings *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::sliceSrb
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e8sliceSrb',
+          self._addressOf(value),
+      )
+
+    @irradianceSrb.SET
+    def _setIrradianceSrb(self, value: QRhiShaderResourceBindings) -> None:
+      """
+      Writes Qt's data member 'QRhiShaderResourceBindings *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::irradianceSrb'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiShaderResourceBindings
+      if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+        raise TypeException(
+            'irradianceSrb', value, QRhiShaderResourceBindings, NoneType)
+      #  writes the data member QRhiShaderResourceBindings *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      irradianceSrb
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e13irradianceSrb',
+          self._addressOf(value),
+      )
+
+    @envMapPipeline.SET
+    def _setEnvMapPipeline(self, value: QRhiGraphicsPipeline) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::envMapPipeline'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiGraphicsPipeline
+      if not isinstance(value, (QRhiGraphicsPipeline, NoneType)):
+        raise TypeException(
+            'envMapPipeline', value, QRhiGraphicsPipeline, NoneType)
+      #  writes the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      envMapPipeline
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e14envMapPipeline',
+          self._addressOf(value),
+      )
+
+    @slicePipeline.SET
+    def _setSlicePipeline(self, value: QRhiGraphicsPipeline) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::slicePipeline'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiGraphicsPipeline
+      if not isinstance(value, (QRhiGraphicsPipeline, NoneType)):
+        raise TypeException(
+            'slicePipeline', value, QRhiGraphicsPipeline, NoneType)
+      #  writes the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      slicePipeline
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e13slicePipeline',
+          self._addressOf(value),
+      )
+
+    @normalizeCubePipeline.SET
+    def _setNormalizeCubePipeline(self, value: QRhiGraphicsPipeline) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::normalizeCubePipeline'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiGraphicsPipeline
+      if not isinstance(value, (QRhiGraphicsPipeline, NoneType)):
+        raise TypeException(
+            'normalizeCubePipeline', value, QRhiGraphicsPipeline, NoneType)
+      #  writes the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      normalizeCubePipeline
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e21normalizeCubePipeline',
+          self._addressOf(value),
+      )
+
+    @irradiancePipeline.SET
+    def _setIrradiancePipeline(self, value: QRhiGraphicsPipeline) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline *
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache::irradiancePipeline'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiGraphicsPipeline
+      if not isinstance(value, (QRhiGraphicsPipeline, NoneType)):
+        raise TypeException(
+            'irradiancePipeline', value, QRhiGraphicsPipeline, NoneType)
+      #  writes the data member QRhiGraphicsPipeline *
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      irradiancePipeline
+      self.uglySide.call(
+          'ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCach'
+          'e18irradiancePipeline',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PrefilterResourceCache:
+      """
+      Gives a new QSSGRenderSkyMaterialManager::PrefilterResourceCache made
+      by Qt's copy constructor: a C++
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRenderSkyMaterialManager.PrefilterResourceCache(self)
+
+    def __deepcopy__(self, memo: dict) -> PrefilterResourceCache:
+      """As '__copy__': C++ copies a QSSGRenderSkyMaterialManager::PrefilterResourceCache whole."""
+      return QSSGRenderSkyMaterialManager.PrefilterResourceCache(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      PrefilterResourceCache()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrenderskymaterialmanager-prefilterresourcecache.html
+      """
+      #  QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      PrefilterResourceCache()
+      self._noteCreation(
+          QSSGRenderSkyMaterialManager.PrefilterResourceCache, lambda: Rituals.call(
+              'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCa'
+              'cheC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGRenderSkyMaterialManager.PrefilterResourceCache,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      PrefilterResourceCache(const
+      QSSGRenderSkyMaterialManager::PrefilterResourceCache &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrenderskymaterialmanager-prefilterresourcecache.html
+
+      Parameters
+      ----------
+
+      other : QSSGRenderSkyMaterialManager.PrefilterResourceCache
+        Passed on as a value: Qt reads the C++
+        QSSGRenderSkyMaterialManager::PrefilterResourceCache, which stays
+        Python's own.
+      """
+      #  QSSGRenderSkyMaterialManager::PrefilterResourceCache::
+      #      PrefilterResourceCache(const
+      #      QSSGRenderSkyMaterialManager::PrefilterResourceCache &other)
+      self._noteCreation(
+          QSSGRenderSkyMaterialManager.PrefilterResourceCache, lambda: Rituals.call(
+              'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCa'
+              'cheC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +1149,7 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
   m_haveConvergedResult = Field()
   m_envTailMipsInitialized = Field()
   m_prefilteredTailMipsInitialized = Field()
+  m_cache = Field()
 
   #  Virtual Variables
 
@@ -312,6 +1335,23 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
         'ritual_get_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsIn'
         'itialized',
     )
+
+  @m_cache.GET
+  def _getM_cache(self) -> PrefilterResourceCache:
+    """
+    Reads Qt's data member
+    'QSSGRenderSkyMaterialManager::PrefilterResourceCache
+    QSSGRenderSkyMaterialManager::m_cache' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRenderSkyMaterialManager. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member PrefilterResourceCache
+    #      QSSGRenderSkyMaterialManager::m_cache
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRenderSkyMaterialManager7m_cache',
+    )
+    return QSSGRenderSkyMaterialManager.PrefilterResourceCache._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,6 +1558,24 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
         'ritual_set_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsIn'
         'itialized',
         value,
+    )
+
+  @m_cache.SET
+  def _setM_cache(self, value: PrefilterResourceCache) -> None:
+    """
+    Writes Qt's data member
+    'QSSGRenderSkyMaterialManager::PrefilterResourceCache
+    QSSGRenderSkyMaterialManager::m_cache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderSkyMaterialManager.PrefilterResourceCache):
+      raise TypeException(
+          'm_cache', value, QSSGRenderSkyMaterialManager.PrefilterResourceCache)
+    #  writes the data member PrefilterResourceCache
+    #      QSSGRenderSkyMaterialManager::m_cache
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderSkyMaterialManager7m_cache',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

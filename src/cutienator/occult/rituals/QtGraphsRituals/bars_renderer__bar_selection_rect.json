@@ -1,0 +1,31 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/barsrenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN12BarsRenderer16BarSelectionRectC1Ev": ["address"],
+    "ritual_get_12BarsRenderer16BarSelectionRect6series": [
+      "address", "address"
+    ],
+    "ritual_set_12BarsRenderer16BarSelectionRect6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer16BarSelectionRect6barSet": [
+      "address", "address"
+    ],
+    "ritual_set_12BarsRenderer16BarSelectionRect6barSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer16BarSelectionRect5rects": [
+      "address", "address"
+    ],
+    "ritual_set_12BarsRenderer16BarSelectionRect5rects": [
+      "nothing", "address", "address"
+    ]
+  }
+}

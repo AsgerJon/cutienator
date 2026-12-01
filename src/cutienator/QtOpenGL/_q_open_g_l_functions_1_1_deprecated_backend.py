@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_1_1_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
@@ -93,7 +94,14 @@ class QOpenGLFunctions_1_1_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_1_1_DeprecatedBackend::Functions
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QOpenGLFunctions_1_1_DeprecatedBackend::Functions that
+    Python can read are attributes, 17 in all: 'PushClientAttrib',
+    'PopClientAttrib', 'PrioritizeTextures', 'AreTexturesResident',
+    'VertexPointer', 'TexCoordPointer', 'NormalPointer', 'InterleavedArrays',
+    'IndexPointer', 'EnableClientState', 'EdgeFlagPointer',
+    'DisableClientState', 'ColorPointer', 'ArrayElement', 'Indexubv',
+    'Indexub', 'GetPointerv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -102,61 +110,62 @@ class QOpenGLFunctions_1_1_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
       the destructor: Python removes its C++
       QOpenGLFunctions_1_1_DeprecatedBackend::Functions by it, and has no
       other use for it.
-    - Qt's 'reads the data member void (*)(GLbitfield)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PushClientAttrib':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)()
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PopClientAttrib':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLsizei, const GLuint *, const
+    - Qt's 'writes the data member void (*)(GLbitfield)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PushClientAttrib': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)()
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PopClientAttrib': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLsizei, const GLuint *, const
       GLfloat *)
       QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PrioritizeTextures':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member GLboolean (*)(GLsizei, const GLuint *,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member GLboolean (*)(GLsizei, const GLuint *,
       GLboolean *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
-      AreTexturesResident': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLenum, GLsizei, const
+      AreTexturesResident': a data member of a type Python has no way to hand
+      over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLenum, GLsizei, const
       GLvoid *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::VertexPointer':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLenum, GLsizei, const
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::VertexPointer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLenum, GLsizei, const
       GLvoid *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::TexCoordPointer':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, const GLvoid *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::NormalPointer':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::TexCoordPointer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::NormalPointer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, const GLvoid *)
       QOpenGLFunctions_1_1_DeprecatedBackend::Functions::InterleavedArrays':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, const GLvoid *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::IndexPointer': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum)
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::IndexPointer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum)
       QOpenGLFunctions_1_1_DeprecatedBackend::Functions::EnableClientState':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLsizei, const GLvoid *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::EdgeFlagPointer':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum)
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::EdgeFlagPointer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum)
       QOpenGLFunctions_1_1_DeprecatedBackend::Functions::DisableClientState':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLenum, GLsizei, const
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLenum, GLsizei, const
       GLvoid *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ColorPointer': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ArrayElement': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(const GLubyte *)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexubv': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLubyte)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexub': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLvoid **)
-      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::GetPointerv': gives
-      a type Python has no way to take yet.
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ColorPointer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ArrayElement': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(const GLubyte *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexubv': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLubyte)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexub': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLvoid **)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::GetPointerv': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -198,12 +207,270 @@ class QOpenGLFunctions_1_1_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QOpenGLFunctions_1_1_DeprecatedBackend::Functions, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    PushClientAttrib = Field()
+    PopClientAttrib = Field()
+    PrioritizeTextures = Field()
+    AreTexturesResident = Field()
+    VertexPointer = Field()
+    TexCoordPointer = Field()
+    NormalPointer = Field()
+    InterleavedArrays = Field()
+    IndexPointer = Field()
+    EnableClientState = Field()
+    EdgeFlagPointer = Field()
+    DisableClientState = Field()
+    ColorPointer = Field()
+    ArrayElement = Field()
+    Indexubv = Field()
+    Indexub = Field()
+    GetPointerv = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @PushClientAttrib.GET
+    def _getPushClientAttrib(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLbitfield)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PushClientAttrib'.
+      """
+      #  reads the data member void (*)(GLbitfield)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      PushClientAttrib
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions16P'
+          'ushClientAttrib',
+      )
+
+    @PopClientAttrib.GET
+    def _getPopClientAttrib(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)()
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PopClientAttrib'.
+      """
+      #  reads the data member void (*)()
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      PopClientAttrib
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15P'
+          'opClientAttrib',
+      )
+
+    @PrioritizeTextures.GET
+    def _getPrioritizeTextures(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLsizei, const GLuint *, const GLfloat
+      *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::PrioritizeTextures'.
+      """
+      #  reads the data member void (*)(GLsizei, const GLuint *, const
+      #      GLfloat *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      PrioritizeTextures
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions18P'
+          'rioritizeTextures',
+      )
+
+    @AreTexturesResident.GET
+    def _getAreTexturesResident(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'GLboolean (*)(GLsizei, const GLuint *,
+      GLboolean *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::AreTexturesResident'.
+      """
+      #  reads the data member GLboolean (*)(GLsizei, const GLuint *,
+      #      GLboolean *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      AreTexturesResident
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions19A'
+          'reTexturesResident',
+      )
+
+    @VertexPointer.GET
+    def _getVertexPointer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLenum, GLsizei, const GLvoid
+      *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::VertexPointer'.
+      """
+      #  reads the data member void (*)(GLint, GLenum, GLsizei, const GLvoid
+      #      *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::VertexPointer
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions13V'
+          'ertexPointer',
+      )
+
+    @TexCoordPointer.GET
+    def _getTexCoordPointer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLenum, GLsizei, const GLvoid
+      *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::TexCoordPointer'.
+      """
+      #  reads the data member void (*)(GLint, GLenum, GLsizei, const GLvoid
+      #      *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      TexCoordPointer
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15T'
+          'exCoordPointer',
+      )
+
+    @NormalPointer.GET
+    def _getNormalPointer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::NormalPointer'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::NormalPointer
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions13N'
+          'ormalPointer',
+      )
+
+    @InterleavedArrays.GET
+    def _getInterleavedArrays(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::InterleavedArrays'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      InterleavedArrays
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions17I'
+          'nterleavedArrays',
+      )
+
+    @IndexPointer.GET
+    def _getIndexPointer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::IndexPointer'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::IndexPointer
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12I'
+          'ndexPointer',
+      )
+
+    @EnableClientState.GET
+    def _getEnableClientState(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::EnableClientState'.
+      """
+      #  reads the data member void (*)(GLenum)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      EnableClientState
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions17E'
+          'nableClientState',
+      )
+
+    @EdgeFlagPointer.GET
+    def _getEdgeFlagPointer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::EdgeFlagPointer'.
+      """
+      #  reads the data member void (*)(GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      EdgeFlagPointer
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15E'
+          'dgeFlagPointer',
+      )
+
+    @DisableClientState.GET
+    def _getDisableClientState(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::DisableClientState'.
+      """
+      #  reads the data member void (*)(GLenum)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::
+      #      DisableClientState
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions18D'
+          'isableClientState',
+      )
+
+    @ColorPointer.GET
+    def _getColorPointer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLenum, GLsizei, const GLvoid
+      *) QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ColorPointer'.
+      """
+      #  reads the data member void (*)(GLint, GLenum, GLsizei, const GLvoid
+      #      *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ColorPointer
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12C'
+          'olorPointer',
+      )
+
+    @ArrayElement.GET
+    def _getArrayElement(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ArrayElement'.
+      """
+      #  reads the data member void (*)(GLint)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::ArrayElement
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12A'
+          'rrayElement',
+      )
+
+    @Indexubv.GET
+    def _getIndexubv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(const GLubyte *)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexubv'.
+      """
+      #  reads the data member void (*)(const GLubyte *)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexubv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions8In'
+          'dexubv',
+      )
+
+    @Indexub.GET
+    def _getIndexub(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLubyte)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexub'.
+      """
+      #  reads the data member void (*)(GLubyte)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::Indexub
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions7In'
+          'dexub',
+      )
+
+    @GetPointerv.GET
+    def _getGetPointerv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLvoid **)
+      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::GetPointerv'.
+      """
+      #  reads the data member void (*)(GLenum, GLvoid **)
+      #      QOpenGLFunctions_1_1_DeprecatedBackend::Functions::GetPointerv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions11G'
+          'etPointerv',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

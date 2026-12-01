@@ -64,6 +64,10 @@ class QTextDocumentPrivate(QObjectPrivate):
   It is built on the cute 'QObjectPrivate', as Qt's QTextDocumentPrivate is
   built on Qt's QObjectPrivate, and has everything that class has.
 
+  C++ hands a QTextDocumentPrivate around as a copy, so every C++
+  QTextDocumentPrivate behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -107,16 +111,23 @@ class QTextDocumentPrivate(QObjectPrivate):
   - Qt's 'const QTextDocument *QTextDocumentPrivate::q_func() const': takes
     in Python what 'QTextDocument *QTextDocumentPrivate::q_func()' takes.
   - Qt's 'QTextDocumentPrivate::~QTextDocumentPrivate()': the destructor:
-    Python never removes a C++ QTextDocumentPrivate.
+    Python removes its C++ QTextDocumentPrivate by it, and has no other use
+    for it.
   - Qt's 'const QTextFormatCollection
     *QTextDocumentPrivate::formatCollection() const': takes in Python what
     'QTextFormatCollection *QTextDocumentPrivate::formatCollection()' takes.
   - Qt's 'FragmentIterator QTextDocumentPrivate::find(int pos) const': gives
-    a type Python has no way to take yet.
-  - Qt's 'FragmentIterator QTextDocumentPrivate::begin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'FragmentIterator QTextDocumentPrivate::end() const': gives a type
-    Python has no way to take yet.
+    an iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
+  - Qt's 'FragmentIterator QTextDocumentPrivate::begin() const': gives an
+    iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'FragmentIterator QTextDocumentPrivate::end() const': gives an
+    iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'const BlockMap &QTextDocumentPrivate::blockMap() const': gives
     'QFragmentMap<QTextBlockData>', which has no cute class yet.
   - Qt's 'const FragmentMap &QTextDocumentPrivate::fragmentMap() const':
@@ -152,7 +163,8 @@ class QTextDocumentPrivate(QObjectPrivate):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QTextDocumentPrivate.
+  - A function giving a QTextDocumentPrivate back gives a copy the ritual
+    made for Python, in a new cute QTextDocumentPrivate.
   - Each name of Qt's QTextDocumentPrivate that has no cute function yet,
     'begin', 'blockMap', 'end', 'find', 'fragmentMap', holds a function that
     raises 'NotImplementedError', and its docstring says why.
@@ -331,6 +343,11 @@ class QTextDocumentPrivate(QObjectPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextDocumentPrivate'
+
+  #  Qt's '~QTextDocumentPrivate()'. Naming it makes this a value class:
+  #  Python owns every C++ QTextDocumentPrivate behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN20QTextDocumentPrivateD1Ev'
 
   #  Fallback Variables
 
@@ -1982,6 +1999,18 @@ class QTextDocumentPrivate(QObjectPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextDocumentPrivate:
+    """
+    Gives a new QTextDocumentPrivate made by Qt's copy constructor: a C++
+    QTextDocumentPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextDocumentPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextDocumentPrivate:
+    """As '__copy__': C++ copies a QTextDocumentPrivate whole."""
+    return QTextDocumentPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2015,13 +2044,13 @@ class QTextDocumentPrivate(QObjectPrivate):
     ----------
 
     m : QTextDocumentPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QTextDocumentPrivate, which
+      stays Python's own.
     """
     #  QTextDocumentPrivate::QTextDocumentPrivate(const QTextDocumentPrivate
     #      &m)
     self._noteCreation(QTextDocumentPrivate, lambda: Rituals.call(
-        'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._addressOf(m),
+        'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._valueOf(m),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3192,13 +3221,17 @@ class QTextDocumentPrivate(QObjectPrivate):
   @staticmethod
   def begin(*__, **_) -> Never:
     """
-    Qt's 'FragmentIterator QTextDocumentPrivate::begin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'FragmentIterator QTextDocumentPrivate::begin() const': gives an
+    iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QTextDocumentPrivate.begin' has no cute function yet. Qt's "
-        "'FragmentIterator QTextDocumentPrivate::begin() const': gives a "
-        "type Python has no way to take yet.")
+        "'FragmentIterator QTextDocumentPrivate::begin() const': gives an "
+        "iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def blockMap(*__, **_) -> Never:
@@ -3218,24 +3251,33 @@ class QTextDocumentPrivate(QObjectPrivate):
   @staticmethod
   def end(*__, **_) -> Never:
     """
-    Qt's 'FragmentIterator QTextDocumentPrivate::end() const': gives a type
-    Python has no way to take yet.
+    Qt's 'FragmentIterator QTextDocumentPrivate::end() const': gives an
+    iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QTextDocumentPrivate.end' has no cute function yet. Qt's "
-        "'FragmentIterator QTextDocumentPrivate::end() const': gives a type "
-        "Python has no way to take yet.")
+        "'FragmentIterator QTextDocumentPrivate::end() const': gives an "
+        "iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def find(*__, **_) -> Never:
     """
     Qt's 'FragmentIterator QTextDocumentPrivate::find(int pos) const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QTextDocumentPrivate::FragmentIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QTextDocumentPrivate.find' has no cute function yet. Qt's "
         "'FragmentIterator QTextDocumentPrivate::find(int pos) const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, "
+        "'QTextDocumentPrivate::FragmentIterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def fragmentMap(*__, **_) -> Never:

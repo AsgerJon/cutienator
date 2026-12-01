@@ -160,6 +160,12 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::QDesignerPropertyEditor'
+  #  The signals Qt declares in qdesigner_internal::QDesignerPropertyEditor,
+  #  by name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'propertyValueChanged', 'resetProperty', 'addDynamicProperty',
+      'removeDynamicProperty', 'editorOpened', 'editorClosed',
+  )
 
   #  The functions Qt calls itself that
   #  qdesigner_internal::QDesignerPropertyEditor is the first to declare. A

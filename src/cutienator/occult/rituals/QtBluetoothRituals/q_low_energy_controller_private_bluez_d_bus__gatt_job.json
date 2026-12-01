@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtBluet",
+    "ooth/6.12.0/QtBluetooth/private/qlowenergycontroller_bluezdbus_p.h",
+    ", Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev": [
+      "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob5flags": [
+      "int", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob6handle": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob6handle": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob5value": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeMode": [
+      "int", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeMode": [
+      "nothing", "address", "int"
+    ]
+  }
+}

@@ -16,10 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QQC2
-from ..QtWidgets import QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,10 +38,13 @@ else:
 NoneType = type(None)
 
 
-class QWindowsStyle(CuteMixin, metaclass=MetaCute):
+class QWindowsStyle(QQC2.QCommonStyle):
   """
   The cute side of Qt's QQC2::QWindowsStyle: a plain Python object standing
   in front of one C++ QQC2::QWindowsStyle.
+
+  It is built on the cute 'QQC2::QCommonStyle', as Qt's QQC2::QWindowsStyle
+  is built on Qt's QQC2::QCommonStyle, and has everything that class has.
 
   What exists
   -----------
@@ -154,114 +156,6 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQC2_QWindowsStyle'
 
-  #  The functions Qt calls itself that QQC2::QWindowsStyle is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'drawPrimitive': (
-          ('_ZNK4QQC213QWindowsStyle13drawPrimitiveENS_6QStyle16PrimitiveEl'
-           'ementEPKNS_12QStyleOptionEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.PrimitiveElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'drawControl': (
-          ('_ZNK4QQC213QWindowsStyle11drawControlENS_6QStyle14ControlElemen'
-           'tEPKNS_12QStyleOptionEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ControlElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'drawComplexControl': (
-          ('_ZNK4QQC213QWindowsStyle18drawComplexControlENS_6QStyle14Comple'
-           'xControlEPKNS_19QStyleOptionComplexEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'subElementRect': (
-          ('_ZNK4QQC213QWindowsStyle14subElementRectENS_6QStyle10SubElement'
-           'EPKNS_12QStyleOptionE',
-           ('address', 'value', 'QtCore:QRect'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.SubElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'sizeFromContents': (
-          ('_ZNK4QQC213QWindowsStyle16sizeFromContentsENS_6QStyle12Contents'
-           'TypeEPKNS_12QStyleOptionERK5QSize',
-           ('address', 'value', 'QtCore:QSize'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ContentsType'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'value', 'QtCore:QSize'),
-           )),
-      ),
-      'pixelMetric': (
-          ('_ZNK4QQC213QWindowsStyle11pixelMetricENS_6QStyle11PixelMetricEP'
-           'KNS_12QStyleOptionE',
-           ('int', 'number', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.PixelMetric'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'styleHint': (
-          ('_ZNK4QQC213QWindowsStyle9styleHintENS_6QStyle9StyleHintEPKNS_12'
-           'QStyleOptionEPNS_16QStyleHintReturnE',
-           ('int', 'number', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StyleHint'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleHintReturn'),
-           )),
-      ),
-      'standardPixmap': (
-          ('_ZNK4QQC213QWindowsStyle14standardPixmapENS_6QStyle14StandardPi'
-           'xmapEPKNS_12QStyleOptionE',
-           ('address', 'value', 'QtGui:QPixmap'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StandardPixmap'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'standardIcon': (
-          ('_ZNK4QQC213QWindowsStyle12standardIconENS_6QStyle14StandardPixm'
-           'apEPKNS_12QStyleOptionE',
-           ('address', 'value', 'QtGui:QIcon'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StandardPixmap'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'polish': (
-          ('_ZN4QQC213QWindowsStyle6polishEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-  }
-
   #  Fallback Variables
 
   #  Private Variables
@@ -294,11 +188,11 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @overload(QStyle.SubElement, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.SubElement, NoneType)
+  @overload(QQC2.QStyle.SubElement, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.SubElement, NoneType)
   def subElementRect(
       self,
-      r: QStyle.SubElement,
+      r: QQC2.QStyle.SubElement,
       opt: Optional[QQC2.QStyleOption],
   ) -> QRect:
     """
@@ -311,7 +205,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    r : QStyle.SubElement
+    r : QQC2.QStyle.SubElement
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -337,11 +231,11 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
-  @overload(QStyle.ContentsType, WAIT['QQC2.QStyleOption'], QSize)
-  @overload(QStyle.ContentsType, NoneType, QSize)
+  @overload(QQC2.QStyle.ContentsType, WAIT['QQC2.QStyleOption'], QSize)
+  @overload(QQC2.QStyle.ContentsType, NoneType, QSize)
   def sizeFromContents(
       self,
-      ct: QStyle.ContentsType,
+      ct: QQC2.QStyle.ContentsType,
       opt: Optional[QQC2.QStyleOption],
       contentsSize: QSize,
   ) -> QSize:
@@ -355,7 +249,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ct : QStyle.ContentsType
+    ct : QQC2.QStyle.ContentsType
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -386,12 +280,12 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
-  @overload(QStyle.PixelMetric)
-  @overload(QStyle.PixelMetric, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.PixelMetric, NoneType)
+  @overload(QQC2.QStyle.PixelMetric)
+  @overload(QQC2.QStyle.PixelMetric, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.PixelMetric, NoneType)
   def pixelMetric(
       self,
-      pm: QStyle.PixelMetric,
+      pm: QQC2.QStyle.PixelMetric,
       option: Optional[QQC2.QStyleOption] = None,
   ) -> int:
     """
@@ -404,7 +298,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pm : QStyle.PixelMetric
+    pm : QQC2.QStyle.PixelMetric
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -422,19 +316,19 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
           'lMetricEPKNS_12QStyleOptionE')
     return self.uglySide.call(ritual, pm.value, self._addressOf(option))
 
-  @overload(QStyle.StyleHint)
-  @overload(QStyle.StyleHint, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StyleHint, NoneType)
+  @overload(QQC2.QStyle.StyleHint)
+  @overload(QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StyleHint, NoneType)
   @overload(
-      QStyle.StyleHint, WAIT['QQC2.QStyleOption'],
+      QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'],
       WAIT['QQC2.QStyleHintReturn'],
   )
-  @overload(QStyle.StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
-  @overload(QStyle.StyleHint, NoneType, NoneType)
+  @overload(QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
+  @overload(QQC2.QStyle.StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
+  @overload(QQC2.QStyle.StyleHint, NoneType, NoneType)
   def styleHint(
       self,
-      hint: QStyle.StyleHint,
+      hint: QQC2.QStyle.StyleHint,
       opt: Optional[QQC2.QStyleOption] = None,
       returnData: Optional[QQC2.QStyleHintReturn] = None,
   ) -> int:
@@ -447,7 +341,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    hint : QStyle.StyleHint
+    hint : QQC2.QStyle.StyleHint
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -472,11 +366,11 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
         hint.value, self._addressOf(opt), self._addressOf(returnData),
     )
 
-  @overload(QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StandardPixmap, NoneType)
+  @overload(QQC2.QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StandardPixmap, NoneType)
   def standardPixmap(
       self,
-      standardPixmap: QStyle.StandardPixmap,
+      standardPixmap: QQC2.QStyle.StandardPixmap,
       opt: Optional[QQC2.QStyleOption],
   ) -> QPixmap:
     """
@@ -489,7 +383,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    standardPixmap : QStyle.StandardPixmap
+    standardPixmap : QQC2.QStyle.StandardPixmap
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -517,12 +411,12 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
-  @overload(QStyle.StandardPixmap)
-  @overload(QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StandardPixmap, NoneType)
+  @overload(QQC2.QStyle.StandardPixmap)
+  @overload(QQC2.QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StandardPixmap, NoneType)
   def standardIcon(
       self,
-      standardIcon: QStyle.StandardPixmap,
+      standardIcon: QQC2.QStyle.StandardPixmap,
       option: Optional[QQC2.QStyleOption] = None,
   ) -> QIcon:
     """
@@ -535,7 +429,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    standardIcon : QStyle.StandardPixmap
+    standardIcon : QQC2.QStyle.StandardPixmap
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -636,13 +530,17 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], QPainter)
-  @overload(QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType)
+  @overload(
+      QQC2.QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], QPainter,
+  )
+  @overload(
+      QQC2.QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType,
+  )
+  @overload(QQC2.QStyle.PrimitiveElement, NoneType, QPainter)
+  @overload(QQC2.QStyle.PrimitiveElement, NoneType, NoneType)
   def drawPrimitive(
       self,
-      pe: QStyle.PrimitiveElement,
+      pe: QQC2.QStyle.PrimitiveElement,
       opt: Optional[QQC2.QStyleOption],
       p: Optional[QPainter],
   ) -> None:
@@ -656,7 +554,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pe : QStyle.PrimitiveElement
+    pe : QQC2.QStyle.PrimitiveElement
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -680,13 +578,13 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
         ritual, pe.value, self._addressOf(opt), self._addressOf(p),
     )
 
-  @overload(QStyle.ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
-  @overload(QStyle.ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.ControlElement, NoneType, QPainter)
-  @overload(QStyle.ControlElement, NoneType, NoneType)
+  @overload(QQC2.QStyle.ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
+  @overload(QQC2.QStyle.ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
+  @overload(QQC2.QStyle.ControlElement, NoneType, QPainter)
+  @overload(QQC2.QStyle.ControlElement, NoneType, NoneType)
   def drawControl(
       self,
-      element: QStyle.ControlElement,
+      element: QQC2.QStyle.ControlElement,
       opt: Optional[QQC2.QStyleOption],
       p: Optional[QPainter],
   ) -> None:
@@ -700,7 +598,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    element : QStyle.ControlElement
+    element : QQC2.QStyle.ControlElement
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -725,16 +623,16 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter,
   )
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType,
   )
-  @overload(QStyle.ComplexControl, NoneType, QPainter)
-  @overload(QStyle.ComplexControl, NoneType, NoneType)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QPainter)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, NoneType)
   def drawComplexControl(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       opt: Optional[QQC2.QStyleOptionComplex],
       p: Optional[QPainter],
   ) -> None:
@@ -748,7 +646,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOptionComplex]

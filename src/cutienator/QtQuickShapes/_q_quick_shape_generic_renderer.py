@@ -24,15 +24,17 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import Qt, QList
 from . import QQuickAbstractPathRenderer, QQuickShapePath
-from ..QtQuick import QSGRendererInterface
+from ..QtQuick import QSGGeometry, QSGGradientCache, QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQuickShapeGenericNode, QQuickShapeGradient
-  from ..QtGui import QColor, QPainterPath
+  from ..QtCore import QSize
+  from . import QQuickShapeGenericNode, QQuickShapeGenericStrokeFillNode
+  from . import QQuickShapeGradient
+  from ..QtGui import QColor, QPainterPath, QPen
   from ..QtQuick import QQuickItem, QQuickWindow, QSGTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,11 +42,14 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QPainterPath = WAIT['QPainterPath']
+  QPen = WAIT['QPen']
   QQuickItem = WAIT['QQuickItem']
   QQuickShapeGenericNode = WAIT['QQuickShapeGenericNode']
+  QQuickShapeGenericStrokeFillNode = WAIT['QQuickShapeGenericStrokeFillNode']
   QQuickShapeGradient = WAIT['QQuickShapeGradient']
   QQuickWindow = WAIT['QQuickWindow']
   QSGTransform = WAIT['QSGTransform']
+  QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -69,17 +74,20 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   -----------
 
   Every function of Qt's QQuickShapeGenericRenderer that has a ritual and
-  that Python can call so far, 21 names in all: 'beginSync', 'setPath',
+  that Python can call so far, 27 names in all: 'beginSync', 'setPath',
   'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
   'setFillRule', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
   'setFillGradient', 'setStrokeGradient', 'setFillTextureProvider',
-  'setFillTransform', 'setTriangulationScale', 'endSync', 'flags',
-  'handleSceneChange', 'updateNode', 'setRootNode', 'maybeUpdateAsyncItem'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QQuickShapeGenericRenderer
-  that Python can read are attributes, 6 in all: 'm_item', 'm_api',
-  'm_rootNode', 'm_accDirty', 'm_rhiBackendInitialized',
-  'm_supportsElementIndexUint'; see the section 'NAMESPACE'.
+  'setFillTransform', 'setTriangulationScale', 'endSync', 'setAsyncCallback',
+  'flags', 'handleSceneChange', 'updateNode', 'setRootNode',
+  'triangulateFill', 'triangulateStroke', 'maybeUpdateAsyncItem',
+  'updateShadowDataInNode', 'updateFillNode', 'updateStrokeNode'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QQuickShapeGenericRenderer that Python
+  can read are attributes, 9 in all: 'm_item', 'm_api', 'm_rootNode', 'm_sp',
+  'm_accDirty', 'm_asyncCallback', 'm_asyncCallbackData',
+  'm_rhiBackendInitialized', 'm_supportsElementIndexUint'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,27 +95,17 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   - Qt's 'QQuickShapeGenericRenderer::~QQuickShapeGenericRenderer()': the
     destructor: Python removes its C++ QQuickShapeGenericRenderer by it, and
     has no other use for it.
-  - Qt's 'void QQuickShapeGenericRenderer::setAsyncCallback(void (*)(void *)
-    a0, void *a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickShapeGenericRenderer::triangulateFill(const QPainterPath
-    &path, const Color4ub &fillColor, VertexContainerType *fillVertices,
-    IndexContainerType *fillIndices, QSGGeometry::Type *indexType, bool
-    supportsElementIndexUint, qreal triangulationScale)': names
-    'QQuickShapeGenericRenderer::VertexContainerType', which has no cute
-    class yet.
-  - Qt's 'reads the data member void (*)(void *)
-    QQuickShapeGenericRenderer::m_asyncCallback': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member void *
-    QQuickShapeGenericRenderer::m_asyncCallbackData': gives 'void', which has
-    no cute class yet.
+  - Qt's 'writes the data member void (*)(void *)
+    QQuickShapeGenericRenderer::m_asyncCallback': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member void *
+    QQuickShapeGenericRenderer::m_asyncCallbackData': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 30 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QQuickShapeGenericRenderer; 1 leans on 'QQuickShapeGenericStrokeFillNode.
+  2 of the 30 functions Qt declares: 2 leans on 'QQuickShapeGenericRenderer.
 
   What to expect
   --------------
@@ -122,9 +120,8 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   - A function giving a QQuickShapeGenericRenderer back gives a copy the
     ritual made for Python, in a new cute QQuickShapeGenericRenderer.
   - Each name of Qt's QQuickShapeGenericRenderer that has no cute function
-    yet, '__init__', 'triangulateFill', 'triangulateStroke',
-    'updateFillNode', 'updateShadowDataInNode', 'updateStrokeNode', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickShapeGenericRenderer, each a class in
@@ -428,9 +425,930 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class ShapePathData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickShapeGenericRenderer::ShapePathData: a plain
+    Python object standing in front of one C++
+    QQuickShapeGenericRenderer::ShapePathData.
+
+    C++ hands a QQuickShapeGenericRenderer::ShapePathData around as a copy,
+    so every C++ QQuickShapeGenericRenderer::ShapePathData behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickShapeGenericRenderer::ShapePathData yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickShapeGenericRenderer::ShapePathData that Python can read are
+    attributes, 17 in all: 'strokeWidth', 'triangulationScale', 'pen',
+    'fillRule', 'path', 'fillGradient', 'strokeGradient',
+    'fillTextureProviderItem', 'fillTransform', 'fillVertices',
+    'fillIndices', 'indexType', 'strokeVertices', 'syncDirty',
+    'effectiveDirty', 'pendingFill', 'pendingStroke'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickShapeGenericRenderer::ShapePathData::~ShapePathData()': the
+      destructor: Python removes its C++
+      QQuickShapeGenericRenderer::ShapePathData by it, and has no other use
+      for it.
+    - Qt's 'reads the data member Color4ub
+      QQuickShapeGenericRenderer::ShapePathData::strokeColor': names
+      'QQuickShapeGenericRenderer::Color4ub', which stands beside this class
+      inside 'QQuickShapeGenericRenderer' and cannot be named from here.
+    - Qt's 'reads the data member Color4ub
+      QQuickShapeGenericRenderer::ShapePathData::fillColor': names
+      'QQuickShapeGenericRenderer::Color4ub', which stands beside this class
+      inside 'QQuickShapeGenericRenderer' and cannot be named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickShapeGenericRenderer::ShapePathData is created at the
+      first use, not by 'QQuickShapeGenericRenderer::ShapePathData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickShapeGenericRenderer::ShapePathData back
+      gives a copy the ritual made for Python, in a new cute
+      QQuickShapeGenericRenderer::ShapePathData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickShapeGenericRenderer::ShapePathData'
+
+    #  Qt's '~QQuickShapeGenericRenderer::ShapePathData()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQuickShapeGenericRenderer::ShapePathData behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickShapeGenericRenderer::ShapePathData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    strokeWidth = Field()
+    triangulationScale = Field()
+    pen = Field()
+    fillRule = Field()
+    path = Field()
+    fillGradient = Field()
+    strokeGradient = Field()
+    fillTextureProviderItem = Field()
+    fillTransform = Field()
+    fillVertices = Field()
+    fillIndices = Field()
+    indexType = Field()
+    strokeVertices = Field()
+    syncDirty = Field()
+    effectiveDirty = Field()
+    pendingFill = Field()
+    pendingStroke = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @strokeWidth.GET
+    def _getStrokeWidth(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuickShapeGenericRenderer::ShapePathData::strokeWidth'.
+      """
+      #  reads the data member float
+      #      QQuickShapeGenericRenderer::ShapePathData::strokeWidth
+      return self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData11strokeWi'
+          'dth',
+      )
+
+    @triangulationScale.GET
+    def _getTriangulationScale(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuickShapeGenericRenderer::ShapePathData::triangulationScale'.
+      """
+      #  reads the data member float
+      #      QQuickShapeGenericRenderer::ShapePathData::triangulationScale
+      return self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData18triangul'
+          'ationScale',
+      )
+
+    @pen.GET
+    def _getPen(self) -> QPen:
+      """
+      Reads Qt's data member 'QPen
+      QQuickShapeGenericRenderer::ShapePathData::pen' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickShapeGenericRenderer::ShapePathData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QPen
+      #      QQuickShapeGenericRenderer::ShapePathData::pen
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData3pen',
+      )
+      from ..QtGui import QPen
+      return QPen._cuteInside(address, self)
+
+    @fillRule.GET
+    def _getFillRule(self) -> Qt.FillRule:
+      """
+      Reads Qt's data member 'Qt::FillRule
+      QQuickShapeGenericRenderer::ShapePathData::fillRule'.
+      """
+      #  reads the data member Qt::FillRule
+      #      QQuickShapeGenericRenderer::ShapePathData::fillRule
+      return Qt.FillRule(self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData8fillRule',
+      ))
+
+    @path.GET
+    def _getPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      QQuickShapeGenericRenderer::ShapePathData::path' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeGenericRenderer::ShapePathData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPainterPath
+      #      QQuickShapeGenericRenderer::ShapePathData::path
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData4path',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @fillGradient.GET
+    def _getFillGradient(self) -> QSGGradientCache.GradientDesc:
+      """
+      Reads Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeGenericRenderer::ShapePathData::fillGradient' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickShapeGenericRenderer::ShapePathData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeGenericRenderer::ShapePathData::fillGradient
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData12fillGrad'
+          'ient',
+      )
+      return QSGGradientCache.GradientDesc._cuteInside(address, self)
+
+    @strokeGradient.GET
+    def _getStrokeGradient(self) -> QSGGradientCache.GradientDesc:
+      """
+      Reads Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeGenericRenderer::ShapePathData::strokeGradient' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuickShapeGenericRenderer::ShapePathData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeGenericRenderer::ShapePathData::strokeGradient
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData14strokeGr'
+          'adient',
+      )
+      return QSGGradientCache.GradientDesc._cuteInside(address, self)
+
+    @fillTextureProviderItem.GET
+    def _getFillTextureProviderItem(self) -> Optional[QQuickItem]:
+      """
+      Reads Qt's data member 'QQuickItem *
+      QQuickShapeGenericRenderer::ShapePathData::fillTextureProviderItem'.
+      """
+      #  reads the data member QQuickItem *
+      #      QQuickShapeGenericRenderer::ShapePathData::
+      #      fillTextureProviderItem
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData23fillText'
+          'ureProviderItem',
+      )
+      from ..QtQuick import QQuickItem
+      return QQuickItem._cuteAt(address)
+
+    @fillTransform.GET
+    def _getFillTransform(self) -> QSGTransform:
+      """
+      Reads Qt's data member 'QSGTransform
+      QQuickShapeGenericRenderer::ShapePathData::fillTransform' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuickShapeGenericRenderer::ShapePathData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QSGTransform
+      #      QQuickShapeGenericRenderer::ShapePathData::fillTransform
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData13fillTran'
+          'sform',
+      )
+      from ..QtQuick import QSGTransform
+      return QSGTransform._cuteInside(address, self)
+
+    @fillVertices.GET
+    def _getFillVertices(self) -> QList[QSGGeometry.ColoredPoint2D]:
+      """
+      Reads Qt's data member 'QQuickShapeGenericRenderer::VertexContainerType
+      QQuickShapeGenericRenderer::ShapePathData::fillVertices' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickShapeGenericRenderer::ShapePathData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member VertexContainerType
+      #      QQuickShapeGenericRenderer::ShapePathData::fillVertices
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData12fillVert'
+          'ices',
+      )
+      return QList[QSGGeometry.ColoredPoint2D]._cuteInside(address, self)
+
+    @fillIndices.GET
+    def _getFillIndices(self) -> QList['quint32']:
+      """
+      Reads Qt's data member 'QQuickShapeGenericRenderer::IndexContainerType
+      QQuickShapeGenericRenderer::ShapePathData::fillIndices' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickShapeGenericRenderer::ShapePathData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member IndexContainerType
+      #      QQuickShapeGenericRenderer::ShapePathData::fillIndices
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData11fillIndi'
+          'ces',
+      )
+      return QList['quint32']._cuteInside(address, self)
+
+    @indexType.GET
+    def _getIndexType(self) -> QSGGeometry.Type:
+      """
+      Reads Qt's data member 'QSGGeometry::Type
+      QQuickShapeGenericRenderer::ShapePathData::indexType'.
+      """
+      #  reads the data member QSGGeometry::Type
+      #      QQuickShapeGenericRenderer::ShapePathData::indexType
+      return QSGGeometry.Type(self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData9indexType',
+      ))
+
+    @strokeVertices.GET
+    def _getStrokeVertices(self) -> QList[QSGGeometry.ColoredPoint2D]:
+      """
+      Reads Qt's data member 'QQuickShapeGenericRenderer::VertexContainerType
+      QQuickShapeGenericRenderer::ShapePathData::strokeVertices' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuickShapeGenericRenderer::ShapePathData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member VertexContainerType
+      #      QQuickShapeGenericRenderer::ShapePathData::strokeVertices
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData14strokeVe'
+          'rtices',
+      )
+      return QList[QSGGeometry.ColoredPoint2D]._cuteInside(address, self)
+
+    @syncDirty.GET
+    def _getSyncDirty(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickShapeGenericRenderer::ShapePathData::syncDirty'.
+      """
+      #  reads the data member int
+      #      QQuickShapeGenericRenderer::ShapePathData::syncDirty
+      return self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData9syncDirty',
+      )
+
+    @effectiveDirty.GET
+    def _getEffectiveDirty(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickShapeGenericRenderer::ShapePathData::effectiveDirty'.
+      """
+      #  reads the data member int
+      #      QQuickShapeGenericRenderer::ShapePathData::effectiveDirty
+      return self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData14effectiv'
+          'eDirty',
+      )
+
+    @pendingFill.GET
+    def _getPendingFill(self) -> Optional[QQuickShapeFillRunnable]:
+      """
+      Reads Qt's data member 'QQuickShapeFillRunnable *
+      QQuickShapeGenericRenderer::ShapePathData::pendingFill'.
+      """
+      #  reads the data member QQuickShapeFillRunnable *
+      #      QQuickShapeGenericRenderer::ShapePathData::pendingFill
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData11pendingF'
+          'ill',
+      )
+      from . import QQuickShapeFillRunnable
+      return QQuickShapeFillRunnable._cuteAt(address)
+
+    @pendingStroke.GET
+    def _getPendingStroke(self) -> Optional[QQuickShapeStrokeRunnable]:
+      """
+      Reads Qt's data member 'QQuickShapeStrokeRunnable *
+      QQuickShapeGenericRenderer::ShapePathData::pendingStroke'.
+      """
+      #  reads the data member QQuickShapeStrokeRunnable *
+      #      QQuickShapeGenericRenderer::ShapePathData::pendingStroke
+      address = self.uglySide.call(
+          'ritual_get_26QQuickShapeGenericRenderer13ShapePathData13pendingS'
+          'troke',
+      )
+      from . import QQuickShapeStrokeRunnable
+      return QQuickShapeStrokeRunnable._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @strokeWidth.SET
+    def _setStrokeWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickShapeGenericRenderer::ShapePathData::strokeWidth'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('strokeWidth', value, int, float)
+      #  writes the data member float
+      #      QQuickShapeGenericRenderer::ShapePathData::strokeWidth
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData11strokeWi'
+          'dth',
+          value,
+      )
+
+    @triangulationScale.SET
+    def _setTriangulationScale(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickShapeGenericRenderer::ShapePathData::triangulationScale'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('triangulationScale', value, int, float)
+      #  writes the data member float
+      #      QQuickShapeGenericRenderer::ShapePathData::triangulationScale
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData18triangul'
+          'ationScale',
+          value,
+      )
+
+    @pen.SET
+    def _setPen(self, value: QPen) -> None:
+      """
+      Writes Qt's data member 'QPen
+      QQuickShapeGenericRenderer::ShapePathData::pen'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPen
+      if not isinstance(value, QPen):
+        raise TypeException('pen', value, QPen)
+      #  writes the data member QPen
+      #      QQuickShapeGenericRenderer::ShapePathData::pen
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData3pen',
+          self._valueOf(value),
+      )
+
+    @fillRule.SET
+    def _setFillRule(self, value: Qt.FillRule) -> None:
+      """
+      Writes Qt's data member 'Qt::FillRule
+      QQuickShapeGenericRenderer::ShapePathData::fillRule'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.FillRule):
+        raise TypeException('fillRule', value, Qt.FillRule)
+      #  writes the data member Qt::FillRule
+      #      QQuickShapeGenericRenderer::ShapePathData::fillRule
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData8fillRule',
+          value.value,
+      )
+
+    @path.SET
+    def _setPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      QQuickShapeGenericRenderer::ShapePathData::path'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('path', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      QQuickShapeGenericRenderer::ShapePathData::path
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData4path',
+          self._valueOf(value),
+      )
+
+    @fillGradient.SET
+    def _setFillGradient(self, value: QSGGradientCache.GradientDesc) -> None:
+      """
+      Writes Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeGenericRenderer::ShapePathData::fillGradient'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGradientCache.GradientDesc):
+        raise TypeException(
+            'fillGradient', value, QSGGradientCache.GradientDesc)
+      #  writes the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeGenericRenderer::ShapePathData::fillGradient
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData12fillGrad'
+          'ient',
+          self._valueOf(value),
+      )
+
+    @strokeGradient.SET
+    def _setStrokeGradient(
+        self,
+        value: QSGGradientCache.GradientDesc,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeGenericRenderer::ShapePathData::strokeGradient'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGradientCache.GradientDesc):
+        raise TypeException(
+            'strokeGradient', value, QSGGradientCache.GradientDesc)
+      #  writes the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeGenericRenderer::ShapePathData::strokeGradient
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData14strokeGr'
+          'adient',
+          self._valueOf(value),
+      )
+
+    @fillTextureProviderItem.SET
+    def _setFillTextureProviderItem(self, value: QQuickItem) -> None:
+      """
+      Writes Qt's data member 'QQuickItem *
+      QQuickShapeGenericRenderer::ShapePathData::fillTextureProviderItem'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuickItem
+      if not isinstance(value, (QQuickItem, NoneType)):
+        raise TypeException(
+            'fillTextureProviderItem', value, QQuickItem, NoneType)
+      #  writes the data member QQuickItem *
+      #      QQuickShapeGenericRenderer::ShapePathData::
+      #      fillTextureProviderItem
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData23fillText'
+          'ureProviderItem',
+          self._addressOf(value),
+      )
+
+    @fillTransform.SET
+    def _setFillTransform(self, value: QSGTransform) -> None:
+      """
+      Writes Qt's data member 'QSGTransform
+      QQuickShapeGenericRenderer::ShapePathData::fillTransform'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QSGTransform
+      if not isinstance(value, QSGTransform):
+        raise TypeException('fillTransform', value, QSGTransform)
+      #  writes the data member QSGTransform
+      #      QQuickShapeGenericRenderer::ShapePathData::fillTransform
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData13fillTran'
+          'sform',
+          self._valueOf(value),
+      )
+
+    @fillVertices.SET
+    def _setFillVertices(
+        self,
+        value: QList[QSGGeometry.ColoredPoint2D],
+    ) -> None:
+      """
+      Writes Qt's data member
+      'QQuickShapeGenericRenderer::VertexContainerType
+      QQuickShapeGenericRenderer::ShapePathData::fillVertices'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QSGGeometry.ColoredPoint2D](value)
+      if not isinstance(value, QList[QSGGeometry.ColoredPoint2D]):
+        raise TypeException(
+            'fillVertices', value, QList[QSGGeometry.ColoredPoint2D])
+      #  writes the data member VertexContainerType
+      #      QQuickShapeGenericRenderer::ShapePathData::fillVertices
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData12fillVert'
+          'ices',
+          self._valueOf(value),
+      )
+
+    @fillIndices.SET
+    def _setFillIndices(self, value: QList['quint32']) -> None:
+      """
+      Writes Qt's data member 'QQuickShapeGenericRenderer::IndexContainerType
+      QQuickShapeGenericRenderer::ShapePathData::fillIndices'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['quint32'](value)
+      if not isinstance(value, QList['quint32']):
+        raise TypeException('fillIndices', value, QList['quint32'])
+      #  writes the data member IndexContainerType
+      #      QQuickShapeGenericRenderer::ShapePathData::fillIndices
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData11fillIndi'
+          'ces',
+          self._valueOf(value),
+      )
+
+    @indexType.SET
+    def _setIndexType(self, value: QSGGeometry.Type) -> None:
+      """
+      Writes Qt's data member 'QSGGeometry::Type
+      QQuickShapeGenericRenderer::ShapePathData::indexType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGeometry.Type):
+        raise TypeException('indexType', value, QSGGeometry.Type)
+      #  writes the data member QSGGeometry::Type
+      #      QQuickShapeGenericRenderer::ShapePathData::indexType
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData9indexType',
+          value.value,
+      )
+
+    @strokeVertices.SET
+    def _setStrokeVertices(
+        self,
+        value: QList[QSGGeometry.ColoredPoint2D],
+    ) -> None:
+      """
+      Writes Qt's data member
+      'QQuickShapeGenericRenderer::VertexContainerType
+      QQuickShapeGenericRenderer::ShapePathData::strokeVertices'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QSGGeometry.ColoredPoint2D](value)
+      if not isinstance(value, QList[QSGGeometry.ColoredPoint2D]):
+        raise TypeException(
+            'strokeVertices', value, QList[QSGGeometry.ColoredPoint2D])
+      #  writes the data member VertexContainerType
+      #      QQuickShapeGenericRenderer::ShapePathData::strokeVertices
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData14strokeVe'
+          'rtices',
+          self._valueOf(value),
+      )
+
+    @syncDirty.SET
+    def _setSyncDirty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickShapeGenericRenderer::ShapePathData::syncDirty'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('syncDirty', value, int)
+      #  writes the data member int
+      #      QQuickShapeGenericRenderer::ShapePathData::syncDirty
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData9syncDirty',
+          value,
+      )
+
+    @effectiveDirty.SET
+    def _setEffectiveDirty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickShapeGenericRenderer::ShapePathData::effectiveDirty'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('effectiveDirty', value, int)
+      #  writes the data member int
+      #      QQuickShapeGenericRenderer::ShapePathData::effectiveDirty
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData14effectiv'
+          'eDirty',
+          value,
+      )
+
+    @pendingFill.SET
+    def _setPendingFill(self, value: QQuickShapeFillRunnable) -> None:
+      """
+      Writes Qt's data member 'QQuickShapeFillRunnable *
+      QQuickShapeGenericRenderer::ShapePathData::pendingFill'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QQuickShapeFillRunnable
+      if not isinstance(value, (QQuickShapeFillRunnable, NoneType)):
+        raise TypeException(
+            'pendingFill', value, QQuickShapeFillRunnable, NoneType)
+      #  writes the data member QQuickShapeFillRunnable *
+      #      QQuickShapeGenericRenderer::ShapePathData::pendingFill
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData11pendingF'
+          'ill',
+          self._addressOf(value),
+      )
+
+    @pendingStroke.SET
+    def _setPendingStroke(self, value: QQuickShapeStrokeRunnable) -> None:
+      """
+      Writes Qt's data member 'QQuickShapeStrokeRunnable *
+      QQuickShapeGenericRenderer::ShapePathData::pendingStroke'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QQuickShapeStrokeRunnable
+      if not isinstance(value, (QQuickShapeStrokeRunnable, NoneType)):
+        raise TypeException(
+            'pendingStroke', value, QQuickShapeStrokeRunnable, NoneType)
+      #  writes the data member QQuickShapeStrokeRunnable *
+      #      QQuickShapeGenericRenderer::ShapePathData::pendingStroke
+      self.uglySide.call(
+          'ritual_set_26QQuickShapeGenericRenderer13ShapePathData13pendingS'
+          'troke',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ShapePathData:
+      """
+      Gives a new QQuickShapeGenericRenderer::ShapePathData made by Qt's copy
+      constructor: a C++ QQuickShapeGenericRenderer::ShapePathData of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QQuickShapeGenericRenderer.ShapePathData(self)
+
+    def __deepcopy__(self, memo: dict) -> ShapePathData:
+      """As '__copy__': C++ copies a QQuickShapeGenericRenderer::ShapePathData whole."""
+      return QQuickShapeGenericRenderer.ShapePathData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShapeGenericRenderer::ShapePathData::ShapePathData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapegenericrenderer-shapepathdata.html
+      """
+      #  QQuickShapeGenericRenderer::ShapePathData::ShapePathData()
+      self._noteCreation(
+          QQuickShapeGenericRenderer.ShapePathData, lambda: Rituals.call(
+              'ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickShapeGenericRenderer.ShapePathData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShapeGenericRenderer::ShapePathData::ShapePathData(const
+      QQuickShapeGenericRenderer::ShapePathData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapegenericrenderer-shapepathdata.html
+
+      Parameters
+      ----------
+
+      other : QQuickShapeGenericRenderer.ShapePathData
+        Passed on as a value: Qt reads the C++
+        QQuickShapeGenericRenderer::ShapePathData, which stays Python's own.
+      """
+      #  QQuickShapeGenericRenderer::ShapePathData::ShapePathData(const
+      #      QQuickShapeGenericRenderer::ShapePathData &other)
+      self._noteCreation(
+          QQuickShapeGenericRenderer.ShapePathData, lambda: Rituals.call(
+              'ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickShapeGenericRenderer::ShapePathData>': the list of
+  #  QQuickShapeGenericRenderer::ShapePathData, which 'QList[ShapePathData]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQuickShapeGenericRenderer::ShapePathData.
+  QList.createKind(
+      ShapePathData, 'value',
+      make='ritual_list_make_QQuickShapeGenericRenderer__ShapePathData',
+      add='ritual_list_add_QQuickShapeGenericRenderer__ShapePathData',
+      size='ritual_list_size_QQuickShapeGenericRenderer__ShapePathData',
+      at='ritual_list_at_QQuickShapeGenericRenderer__ShapePathData',
+      drop='ritual_list_drop_QQuickShapeGenericRenderer__ShapePathData',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QPainterPath, Color4ub, int, int, int, bool, float)
+  @overload(QPainterPath, Color4ub, int, int, NoneType, bool, float)
+  @overload(QPainterPath, Color4ub, int, NoneType, int, bool, float)
+  @overload(QPainterPath, Color4ub, int, NoneType, NoneType, bool, float)
+  @overload(QPainterPath, Color4ub, NoneType, int, int, bool, float)
+  @overload(QPainterPath, Color4ub, NoneType, int, NoneType, bool, float)
+  @overload(QPainterPath, Color4ub, NoneType, NoneType, int, bool, float)
+  @overload(
+      QPainterPath, Color4ub, NoneType, NoneType, NoneType, bool, float,
+  )
+  def triangulateFill(
+      path: QPainterPath,
+      fillColor: Color4ub,
+      fillVertices: Optional[int],
+      fillIndices: Optional[int],
+      indexType: Optional[int],
+      supportsElementIndexUint: bool,
+      triangulationScale: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickShapeGenericRenderer::triangulateFill(const
+    QPainterPath &path, const Color4ub &fillColor, VertexContainerType
+    *fillVertices, IndexContainerType *fillIndices, QSGGeometry::Type
+    *indexType, bool supportsElementIndexUint, qreal triangulationScale)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html#triangulateFill
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+
+    fillColor : Color4ub
+      Passed on as a value: Qt reads the C++
+      QQuickShapeGenericRenderer::Color4ub, which stays Python's own.
+
+    fillVertices : Optional[int]
+      The address of a 'QQuickShapeGenericRenderer::VertexContainerType',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    fillIndices : Optional[int]
+      The address of a 'QQuickShapeGenericRenderer::IndexContainerType',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    indexType : Optional[int]
+      The address of a 'QSGGeometry::Type', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    supportsElementIndexUint : bool
+      Passed on as it is.
+
+    triangulationScale : float
+      Passed on as it is.
+    """
+    #  void QQuickShapeGenericRenderer::triangulateFill(const QPainterPath
+    #      &path, const Color4ub &fillColor, VertexContainerType
+    #      *fillVertices, IndexContainerType *fillIndices, QSGGeometry::Type
+    #      *indexType, bool supportsElementIndexUint, qreal
+    #      triangulationScale)
+    Rituals.call(
+        'ritual_ZN26QQuickShapeGenericRenderer15triangulateFillERK12QPainte'
+        'rPathRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2DEEPS6_Ij'
+        'EPNS7_4TypeEbd',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(fillColor),
+        fillVertices, fillIndices, indexType, supportsElementIndexUint,
+        triangulationScale,
+    )
+
+  @staticmethod
+  @overload(QPainterPath, QPen, Color4ub, int, QSize, float)
+  @overload(QPainterPath, QPen, Color4ub, NoneType, QSize, float)
+  def triangulateStroke(
+      path: QPainterPath,
+      pen: QPen,
+      strokeColor: Color4ub,
+      strokeVertices: Optional[int],
+      clipSize: QSize,
+      triangulationScale: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickShapeGenericRenderer::triangulateStroke(const
+    QPainterPath &path, const QPen &pen, const Color4ub &strokeColor,
+    VertexContainerType *strokeVertices, const QSize &clipSize, qreal
+    triangulationScale)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html#triangulateStroke
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+
+    strokeColor : Color4ub
+      Passed on as a value: Qt reads the C++
+      QQuickShapeGenericRenderer::Color4ub, which stays Python's own.
+
+    strokeVertices : Optional[int]
+      The address of a 'QQuickShapeGenericRenderer::VertexContainerType',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    clipSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    triangulationScale : float
+      Passed on as it is.
+    """
+    #  void QQuickShapeGenericRenderer::triangulateStroke(const QPainterPath
+    #      &path, const QPen &pen, const Color4ub &strokeColor,
+    #      VertexContainerType *strokeVertices, const QSize &clipSize, qreal
+    #      triangulationScale)
+    Rituals.call(
+        'ritual_ZN26QQuickShapeGenericRenderer17triangulateStrokeERK12QPain'
+        'terPathRK4QPenRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2'
+        'DEERK5QSized',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(pen),
+        CuteMixin._valueOf(strokeColor), strokeVertices,
+        CuteMixin._valueOf(clipSize), triangulationScale,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,7 +1381,10 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   m_item = Field()
   m_api = Field()
   m_rootNode = Field()
+  m_sp = Field()
   m_accDirty = Field()
+  m_asyncCallback = Field()
+  m_asyncCallbackData = Field()
   m_rhiBackendInitialized = Field()
   m_supportsElementIndexUint = Field()
 
@@ -511,6 +1432,21 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     from . import QQuickShapeGenericNode
     return QQuickShapeGenericNode._cuteAt(address)
 
+  @m_sp.GET
+  def _getM_sp(self) -> QList[ShapePathData]:
+    """
+    Reads Qt's data member 'QList<QQuickShapeGenericRenderer::ShapePathData>
+    QQuickShapeGenericRenderer::m_sp' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickShapeGenericRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ShapePathData>
+    #      QQuickShapeGenericRenderer::m_sp
+    address = self.uglySide.call(
+        'ritual_get_26QQuickShapeGenericRenderer4m_sp',
+    )
+    return QList[QQuickShapeGenericRenderer.ShapePathData]._cuteInside(address, self)
+
   @m_accDirty.GET
   def _getM_accDirty(self) -> int:
     """
@@ -519,6 +1455,30 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     #  reads the data member int QQuickShapeGenericRenderer::m_accDirty
     return self.uglySide.call(
         'ritual_get_26QQuickShapeGenericRenderer10m_accDirty',
+    )
+
+  @m_asyncCallback.GET
+  def _getM_asyncCallback(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(void *)
+    QQuickShapeGenericRenderer::m_asyncCallback'.
+    """
+    #  reads the data member void (*)(void *)
+    #      QQuickShapeGenericRenderer::m_asyncCallback
+    return self.uglySide.call(
+        'ritual_get_26QQuickShapeGenericRenderer15m_asyncCallback',
+    )
+
+  @m_asyncCallbackData.GET
+  def _getM_asyncCallbackData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QQuickShapeGenericRenderer::m_asyncCallbackData'.
+    """
+    #  reads the data member void *
+    #      QQuickShapeGenericRenderer::m_asyncCallbackData
+    return self.uglySide.call(
+        'ritual_get_26QQuickShapeGenericRenderer19m_asyncCallbackData',
     )
 
   @m_rhiBackendInitialized.GET
@@ -616,6 +1576,24 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     self.uglySide.call(
         'ritual_set_26QQuickShapeGenericRenderer10m_rootNode',
         self._addressOf(value),
+    )
+
+  @m_sp.SET
+  def _setM_sp(self, value: QList[ShapePathData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickShapeGenericRenderer::ShapePathData>
+    QQuickShapeGenericRenderer::m_sp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickShapeGenericRenderer.ShapePathData](value)
+    if not isinstance(value, QList[QQuickShapeGenericRenderer.ShapePathData]):
+      raise TypeException(
+          'm_sp', value, QList[QQuickShapeGenericRenderer.ShapePathData])
+    #  writes the data member QList<ShapePathData>
+    #      QQuickShapeGenericRenderer::m_sp
+    self.uglySide.call(
+        'ritual_set_26QQuickShapeGenericRenderer4m_sp', self._valueOf(value),
     )
 
   @m_accDirty.SET
@@ -725,10 +1703,13 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     """
     #  void QQuickShapeGenericRenderer::setStrokeColor(int index, const
     #      QColor &color)
-    self.uglySide.call(
-        'ritual_ZN26QQuickShapeGenericRenderer14setStrokeColorEiRK6QColor',
-        index, self._valueOf(color),
-    )
+    ritual = (
+        'ritual_ZN26QQuickShapeGenericRenderer14setStrokeColorEiRK6QColor')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQuickShapeGenericRenderer14setStrokeColorEiRK6QC'
+          'olor')
+    self.uglySide.call(ritual, index, self._valueOf(color))
 
   @overload(int, float)
   def setStrokeWidth(self, index: int, w: float) -> None:
@@ -1013,11 +1994,14 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     """
     #  void QQuickShapeGenericRenderer::setStrokeGradient(int index,
     #      QQuickShapeGradient *gradient)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN26QQuickShapeGenericRenderer17setStrokeGradientEiP19QQuic'
-        'kShapeGradient',
-        index, self._addressOf(gradient),
-    )
+        'kShapeGradient')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQuickShapeGenericRenderer17setStrokeGradientEiP1'
+          '9QQuickShapeGradient')
+    self.uglySide.call(ritual, index, self._addressOf(gradient))
 
   @overload(int, QQuickItem)
   @overload(int, NoneType)
@@ -1112,6 +2096,38 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
           'Eid')
     self.uglySide.call(ritual, index, scale)
 
+  @overload(int, object)
+  @overload(NoneType, object)
+  def setAsyncCallback(self, a0: Optional[int], data: object) -> None:
+    """
+    Calls Qt's 'void QQuickShapeGenericRenderer::setAsyncCallback(void
+    (*)(void *) a0, void *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html#setAsyncCallback
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickShapeGenericRenderer::setAsyncCallback(void (*)(void *) a0,
+    #      void *a1)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN26QQuickShapeGenericRenderer16setAsyncCallbackEPFvPvES0_',
+        a0, data[0],
+    )
+
   @overload(QQuickShapeGenericNode)
   @overload(NoneType)
   def setRootNode(self, node: Optional[QQuickShapeGenericNode]) -> None:
@@ -1153,27 +2169,26 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QQuickShapeGenericRenderer::QQuickShapeGenericRenderer(QQuickItem
-      *item)': leans on 'QQuickShapeGenericRenderer::setStrokeColor(int,
-      QColor const&)', which Qt's source does not mark for use from outside
-      Qt and has no code for that could be taken.
-    - Qt's 'QQuickShapeGenericRenderer::QQuickShapeGenericRenderer(const
-      QQuickShapeGenericRenderer &other)': leans on
-      'QQuickShapeGenericRenderer::setStrokeColor(int, QColor const&)', which
+      *item)': leans on 'QQuickShapeGenericRenderer::endSync(bool)', which
       Qt's source does not mark for use from outside Qt and has no code for
       that could be taken.
+    - Qt's 'QQuickShapeGenericRenderer::QQuickShapeGenericRenderer(const
+      QQuickShapeGenericRenderer &other)': leans on
+      'QQuickShapeGenericRenderer::endSync(bool)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickShapeGenericRenderer.__init__' has no cute function yet. "
         "Qt's "
         "'QQuickShapeGenericRenderer::QQuickShapeGenericRenderer(QQuickItem "
-        "*item)': leans on 'QQuickShapeGenericRenderer::setStrokeColor(int, "
-        "QColor const&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
+        "*item)': leans on 'QQuickShapeGenericRenderer::endSync(bool)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken. Qt's "
         "'QQuickShapeGenericRenderer::QQuickShapeGenericRenderer(const "
         "QQuickShapeGenericRenderer &other)': leans on "
-        "'QQuickShapeGenericRenderer::setStrokeColor(int, QColor const&)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'QQuickShapeGenericRenderer::endSync(bool)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1294,93 +2309,109 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
         'ritual_ZN26QQuickShapeGenericRenderer20maybeUpdateAsyncItemEv',
     )
 
-  @staticmethod
-  def triangulateFill(*__, **_) -> Never:
+  @overload(ShapePathData, QQuickShapeGenericStrokeFillNode)
+  @overload(ShapePathData, NoneType)
+  @overload(NoneType, QQuickShapeGenericStrokeFillNode)
+  @overload(NoneType, NoneType)
+  def updateShadowDataInNode(
+      self,
+      d: Optional[ShapePathData],
+      n: Optional[QQuickShapeGenericStrokeFillNode],
+  ) -> None:
     """
-    Qt's 'void QQuickShapeGenericRenderer::triangulateFill(const QPainterPath
-    &path, const Color4ub &fillColor, VertexContainerType *fillVertices,
-    IndexContainerType *fillIndices, QSGGeometry::Type *indexType, bool
-    supportsElementIndexUint, qreal triangulationScale)': names
-    'QQuickShapeGenericRenderer::VertexContainerType', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickShapeGenericRenderer.triangulateFill' has no cute function "
-        "yet. Qt's 'void QQuickShapeGenericRenderer::triangulateFill(const "
-        "QPainterPath &path, const Color4ub &fillColor, VertexContainerType "
-        "*fillVertices, IndexContainerType *fillIndices, QSGGeometry::Type "
-        "*indexType, bool supportsElementIndexUint, qreal "
-        "triangulationScale)': names "
-        "'QQuickShapeGenericRenderer::VertexContainerType', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def triangulateStroke(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickShapeGenericRenderer::triangulateStroke(const
-    QPainterPath &path, const QPen &pen, const Color4ub &strokeColor,
-    VertexContainerType *strokeVertices, const QSize &clipSize, qreal
-    triangulationScale)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: unknown type name
-    'ColoredVertex'.
-    """
-    raise NotImplementedError(
-        "'QQuickShapeGenericRenderer.triangulateStroke' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickShapeGenericRenderer::triangulateStroke(const QPainterPath "
-        "&path, const QPen &pen, const Color4ub &strokeColor, "
-        "VertexContainerType *strokeVertices, const QSize &clipSize, qreal "
-        "triangulationScale)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: unknown "
-        "type name 'ColoredVertex'.")
-
-  @staticmethod
-  def updateFillNode(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickShapeGenericRenderer::updateFillNode(ShapePathData *d,
-    QQuickShapeGenericNode *node)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: unknown type
-    name 'ColoredVertex'.
-    """
-    raise NotImplementedError(
-        "'QQuickShapeGenericRenderer.updateFillNode' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickShapeGenericRenderer::updateFillNode(ShapePathData *d, "
-        "QQuickShapeGenericNode *node)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'ColoredVertex'.")
-
-  @staticmethod
-  def updateShadowDataInNode(*__, **_) -> Never:
-    """
-    Qt's 'void
+    Calls Qt's 'void
     QQuickShapeGenericRenderer::updateShadowDataInNode(ShapePathData *d,
-    QQuickShapeGenericStrokeFillNode *n)': leans on
-    'QQuickShapeGenericStrokeFillNode::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QQuickShapeGenericRenderer.updateShadowDataInNode' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickShapeGenericRenderer::updateShadowDataInNode(ShapePathData "
-        "*d, QQuickShapeGenericStrokeFillNode *n)': leans on "
-        "'QQuickShapeGenericStrokeFillNode::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    QQuickShapeGenericStrokeFillNode *n)'.
 
-  @staticmethod
-  def updateStrokeNode(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html
+
+    Parameters
+    ----------
+
+    d : Optional[ShapePathData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    n : Optional[QQuickShapeGenericStrokeFillNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    Qt's 'void QQuickShapeGenericRenderer::updateStrokeNode(ShapePathData *d,
-    QQuickShapeGenericNode *node)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: unknown type
-    name 'ColoredVertex'.
+    #  void QQuickShapeGenericRenderer::updateShadowDataInNode(ShapePathData
+    #      *d, QQuickShapeGenericStrokeFillNode *n)
+    self.uglySide.call(
+        'ritual_ZN26QQuickShapeGenericRenderer22updateShadowDataInNodeEPNS_'
+        '13ShapePathDataEP32QQuickShapeGenericStrokeFillNode',
+        self._addressOf(d), self._addressOf(n),
+    )
+
+  @overload(ShapePathData, QQuickShapeGenericNode)
+  @overload(ShapePathData, NoneType)
+  @overload(NoneType, QQuickShapeGenericNode)
+  @overload(NoneType, NoneType)
+  def updateFillNode(
+      self,
+      d: Optional[ShapePathData],
+      node: Optional[QQuickShapeGenericNode],
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QQuickShapeGenericRenderer.updateStrokeNode' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickShapeGenericRenderer::updateStrokeNode(ShapePathData *d, "
-        "QQuickShapeGenericNode *node)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'ColoredVertex'.")
+    Calls Qt's 'void QQuickShapeGenericRenderer::updateFillNode(ShapePathData
+    *d, QQuickShapeGenericNode *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html#updateFillNode
+
+    Parameters
+    ----------
+
+    d : Optional[ShapePathData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QQuickShapeGenericNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickShapeGenericRenderer::updateFillNode(ShapePathData *d,
+    #      QQuickShapeGenericNode *node)
+    self.uglySide.call(
+        'ritual_ZN26QQuickShapeGenericRenderer14updateFillNodeEPNS_13ShapeP'
+        'athDataEP22QQuickShapeGenericNode',
+        self._addressOf(d), self._addressOf(node),
+    )
+
+  @overload(ShapePathData, QQuickShapeGenericNode)
+  @overload(ShapePathData, NoneType)
+  @overload(NoneType, QQuickShapeGenericNode)
+  @overload(NoneType, NoneType)
+  def updateStrokeNode(
+      self,
+      d: Optional[ShapePathData],
+      node: Optional[QQuickShapeGenericNode],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickShapeGenericRenderer::updateStrokeNode(ShapePathData *d,
+    QQuickShapeGenericNode *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html#updateStrokeNode
+
+    Parameters
+    ----------
+
+    d : Optional[ShapePathData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QQuickShapeGenericNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickShapeGenericRenderer::updateStrokeNode(ShapePathData *d,
+    #      QQuickShapeGenericNode *node)
+    self.uglySide.call(
+        'ritual_ZN26QQuickShapeGenericRenderer16updateStrokeNodeEPNS_13Shap'
+        'ePathDataEP22QQuickShapeGenericNode',
+        self._addressOf(d), self._addressOf(node),
+    )

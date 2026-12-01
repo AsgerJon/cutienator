@@ -189,6 +189,9 @@ class QFileSystemModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileSystemModel'
+  #  The signals Qt declares in QFileSystemModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('rootPathChanged', 'fileRenamed', 'directoryLoaded')
 
   #  What C++ makes a QFileSystemModel of, unasked, where a QFileSystemModel
   #  is taken: the one argument of each constructor Qt does not declare

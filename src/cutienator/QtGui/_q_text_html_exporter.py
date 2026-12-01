@@ -28,17 +28,19 @@ from . import QTextFormat, QTextFrameFormat
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QTextBlock, QTextDocument, QTextFragment, QTextFrame
-  from . import QTextLength
+  from . import QTextBlock, QTextCharFormat, QTextDocument, QTextFragment
+  from . import QTextFrame, QTextLength, QTextTable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextBlock = WAIT['QTextBlock']
+  QTextCharFormat = WAIT['QTextCharFormat']
   QTextDocument = WAIT['QTextDocument']
   QTextFragment = WAIT['QTextFragment']
   QTextFrame = WAIT['QTextFrame']
   QTextLength = WAIT['QTextLength']
+  QTextTable = WAIT['QTextTable']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -58,9 +60,11 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextHtmlExporter that has a ritual and that Python
-  can call so far, 11 names in all: 'toHtml', 'emitTextFrame', 'emitBlock',
-  'emitFragment', 'emitTextLength', 'emitAlignment', 'emitMargins',
-  'emitAttribute', 'emitPageBreakPolicy', 'emitFontFamily',
+  can call so far, 18 names in all: 'toHtml', 'emitTextFrame', 'emitBlock',
+  'emitTable', 'emitFragment', 'emitBlockAttributes', 'emitCharFormatStyle',
+  'emitTextLength', 'emitAlignment', 'emitFloatStyle', 'emitMargins',
+  'emitAttribute', 'emitFrameStyle', 'emitBorderStyle',
+  'emitPageBreakPolicy', 'emitFontFamily', 'emitBackgroundAttribute',
   'findUrlForImage'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QTextHtmlExporter that Python can read are
   attributes, 5 in all: 'html', 'defaultCharFormat', 'doc',
@@ -71,17 +75,8 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
     &frameIt)': names 'QTextFrame::Iterator', which has no cute class yet.
-  - Qt's 'void QTextHtmlExporter::emitFloatStyle(QTextFrameFormat::Position
-    pos, StyleMode mode)': names the enum 'QTextHtmlExporter::StyleMode',
-    whose class cannot be named here.
   - Qt's 'QTextHtmlExporter::~QTextHtmlExporter()': the destructor: Python
     removes its C++ QTextHtmlExporter by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  6 of the 22 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -96,9 +91,7 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextHtmlExporter back gives a copy the ritual made
     for Python, in a new cute QTextHtmlExporter.
   - Each name of Qt's QTextHtmlExporter that has no cute function yet,
-    'emitBackgroundAttribute', 'emitBlockAttributes', 'emitBorderStyle',
-    'emitCharFormatStyle', 'emitFloatStyle', 'emitFrame', 'emitFrameStyle',
-    'emitTable', holds a function that raises 'NotImplementedError', and its
+    'emitFrame', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
 
@@ -113,6 +106,25 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
 
     ExportEntireDocument = Kee[int](0)
     ExportFragment = Kee[int](1)
+
+  class FrameType(CuteNum):
+    """
+    The enum 'QTextHtmlExporter::FrameType' of Qt, with the 3 names Qt gives
+    in it.
+    """
+
+    TextFrame = Kee[int](0)
+    TableFrame = Kee[int](1)
+    RootFrame = Kee[int](2)
+
+  class StyleMode(CuteNum):
+    """
+    The enum 'QTextHtmlExporter::StyleMode' of Qt, with the 2 names Qt gives
+    in it.
+    """
+
+    EmitStyleTag = Kee[int](0)
+    OmitStyleTag = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,6 +465,27 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
         self._valueOf(block),
     )
 
+  @overload(QTextTable)
+  @overload(NoneType)
+  def emitTable(self, table: Optional[QTextTable]) -> None:
+    """
+    Calls Qt's 'void QTextHtmlExporter::emitTable(const QTextTable *table)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitTable
+
+    Parameters
+    ----------
+
+    table : Optional[QTextTable]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QTextHtmlExporter::emitTable(const QTextTable *table)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter9emitTableEPK10QTextTable',
+        self._addressOf(table),
+    )
+
   @overload(QTextFragment)
   def emitFragment(self, fragment: QTextFragment) -> None:
     """
@@ -473,6 +506,52 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QTextHtmlExporter12emitFragmentERK13QTextFragment',
         self._valueOf(fragment),
+    )
+
+  @overload(QTextBlock)
+  def emitBlockAttributes(self, block: QTextBlock) -> None:
+    """
+    Calls Qt's 'void QTextHtmlExporter::emitBlockAttributes(const QTextBlock
+    &block)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitBlockAttributes
+
+    Parameters
+    ----------
+
+    block : QTextBlock
+      Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
+      own.
+    """
+    #  void QTextHtmlExporter::emitBlockAttributes(const QTextBlock &block)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter19emitBlockAttributesERK10QTextBlock',
+        self._valueOf(block),
+    )
+
+  @overload(QTextCharFormat)
+  def emitCharFormatStyle(self, format: QTextCharFormat) -> bool:
+    """
+    Calls Qt's 'bool QTextHtmlExporter::emitCharFormatStyle(const
+    QTextCharFormat &format)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitCharFormatStyle
+
+    Parameters
+    ----------
+
+    format : QTextCharFormat
+      Passed on as a value: Qt reads the C++ QTextCharFormat, which stays
+      Python's own.
+    """
+    #  bool QTextHtmlExporter::emitCharFormatStyle(const QTextCharFormat
+    #      &format)
+    return self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter19emitCharFormatStyleERK15QTextCharFor'
+        'mat',
+        self._valueOf(format),
     )
 
   @overload(str, QTextLength)
@@ -526,6 +605,39 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QTextHtmlExporter13emitAlignmentE6QFlagsIN2Qt13Alignmen'
         'tFlagEE',
         alignment.value,
+    )
+
+  @overload(QTextFrameFormat.Position)
+  @overload(QTextFrameFormat.Position, StyleMode)
+  def emitFloatStyle(
+      self,
+      pos: QTextFrameFormat.Position,
+      mode: StyleMode = StyleMode.EmitStyleTag,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QTextHtmlExporter::emitFloatStyle(QTextFrameFormat::Position pos,
+    StyleMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitFloatStyle
+
+    Parameters
+    ----------
+
+    pos : QTextFrameFormat.Position
+      Passed on as its number.
+
+    mode : StyleMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      StyleMode.EmitStyleTag.
+    """
+    #  void QTextHtmlExporter::emitFloatStyle(QTextFrameFormat::Position pos,
+    #      StyleMode mode)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter14emitFloatStyleEN16QTextFrameFormat8P'
+        'ositionENS_9StyleModeE',
+        pos.value, mode.value,
     )
 
   @overload(str, str, str, str)
@@ -590,6 +702,60 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
         self._bytesOf(attribute), value,
     )
 
+  @overload(QTextFrameFormat, FrameType)
+  def emitFrameStyle(
+      self,
+      format: QTextFrameFormat,
+      frameType: FrameType,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextHtmlExporter::emitFrameStyle(const QTextFrameFormat
+    &format, FrameType frameType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitFrameStyle
+
+    Parameters
+    ----------
+
+    format : QTextFrameFormat
+      Passed on as a value: Qt reads the C++ QTextFrameFormat, which stays
+      Python's own.
+
+    frameType : FrameType
+      Passed on as its number.
+    """
+    #  void QTextHtmlExporter::emitFrameStyle(const QTextFrameFormat &format,
+    #      FrameType frameType)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter14emitFrameStyleERK16QTextFrameFormatN'
+        'S_9FrameTypeE',
+        self._valueOf(format), frameType.value,
+    )
+
+  @overload(QTextFrameFormat.BorderStyle)
+  def emitBorderStyle(self, style: QTextFrameFormat.BorderStyle) -> None:
+    """
+    Calls Qt's 'void
+    QTextHtmlExporter::emitBorderStyle(QTextFrameFormat::BorderStyle style)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitBorderStyle
+
+    Parameters
+    ----------
+
+    style : QTextFrameFormat.BorderStyle
+      Passed on as its number.
+    """
+    #  void QTextHtmlExporter::emitBorderStyle(QTextFrameFormat::BorderStyle
+    #      style)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter15emitBorderStyleEN16QTextFrameFormat1'
+        '1BorderStyleE',
+        style.value,
+    )
+
   @overload(QTextFormat.PageBreakFlags)
   def emitPageBreakPolicy(self, policy: QTextFormat.PageBreakFlags) -> None:
     """
@@ -638,6 +804,30 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
         self._valueOf(families),
     )
 
+  @overload(QTextFormat)
+  def emitBackgroundAttribute(self, format: QTextFormat) -> None:
+    """
+    Calls Qt's 'void QTextHtmlExporter::emitBackgroundAttribute(const
+    QTextFormat &format)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitBackgroundAttribute
+
+    Parameters
+    ----------
+
+    format : QTextFormat
+      Passed on as a value: Qt reads the C++ QTextFormat, which stays
+      Python's own.
+    """
+    #  void QTextHtmlExporter::emitBackgroundAttribute(const QTextFormat
+    #      &format)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter23emitBackgroundAttributeERK11QTextFor'
+        'mat',
+        self._valueOf(format),
+    )
+
   @overload(QTextDocument, int, bool)
   @overload(NoneType, int, bool)
   def findUrlForImage(
@@ -680,81 +870,6 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def emitBackgroundAttribute(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlExporter::emitBackgroundAttribute(const QTextFormat
-    &format)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'colorValue'; did you mean 'QCborValue'?.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitBackgroundAttribute' has no cute function "
-        "yet. Qt's 'void QTextHtmlExporter::emitBackgroundAttribute(const "
-        "QTextFormat &format)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'colorValue'; did you mean 'QCborValue'?.")
-
-  @staticmethod
-  def emitBlockAttributes(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlExporter::emitBlockAttributes(const QTextBlock
-    &block)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'formatDifference'.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitBlockAttributes' has no cute function yet. "
-        "Qt's 'void QTextHtmlExporter::emitBlockAttributes(const QTextBlock "
-        "&block)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'formatDifference'.")
-
-  @staticmethod
-  def emitBorderStyle(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QTextHtmlExporter::emitBorderStyle(QTextFrameFormat::BorderStyle style)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'richtextBorderStyleToHtmlBorderStyle'.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitBorderStyle' has no cute function yet. Qt's "
-        "'void "
-        "QTextHtmlExporter::emitBorderStyle(QTextFrameFormat::BorderStyle "
-        "style)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'richtextBorderStyleToHtmlBorderStyle'.")
-
-  @staticmethod
-  def emitCharFormatStyle(*__, **_) -> Never:
-    """
-    Qt's 'bool QTextHtmlExporter::emitCharFormatStyle(const QTextCharFormat
-    &format)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'resolvedFontFamilies'.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitCharFormatStyle' has no cute function yet. "
-        "Qt's 'bool QTextHtmlExporter::emitCharFormatStyle(const "
-        "QTextCharFormat &format)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'resolvedFontFamilies'.")
-
-  @staticmethod
-  def emitFloatStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlExporter::emitFloatStyle(QTextFrameFormat::Position
-    pos, StyleMode mode)': names the enum 'QTextHtmlExporter::StyleMode',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitFloatStyle' has no cute function yet. Qt's "
-        "'void QTextHtmlExporter::emitFloatStyle(QTextFrameFormat::Position "
-        "pos, StyleMode mode)': names the enum "
-        "'QTextHtmlExporter::StyleMode', whose class cannot be named here.")
-
-  @staticmethod
   def emitFrame(*__, **_) -> Never:
     """
     Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
@@ -765,34 +880,3 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
         "QTextHtmlExporter::emitFrame(const QTextFrame::Iterator "
         "&frameIt)': names 'QTextFrame::Iterator', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def emitFrameStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlExporter::emitFrameStyle(const QTextFrameFormat
-    &format, FrameType frameType)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'colorValue'; did you mean 'QCborValue'?.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitFrameStyle' has no cute function yet. Qt's "
-        "'void QTextHtmlExporter::emitFrameStyle(const QTextFrameFormat "
-        "&format, FrameType frameType)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'colorValue'; did you mean "
-        "'QCborValue'?.")
-
-  @staticmethod
-  def emitTable(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlExporter::emitTable(const QTextTable *table)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'richtextBorderStyleToHtmlBorderStyle'.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitTable' has no cute function yet. Qt's 'void "
-        "QTextHtmlExporter::emitTable(const QTextTable *table)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'richtextBorderStyleToHtmlBorderStyle'.")

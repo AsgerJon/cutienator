@@ -7,6 +7,7 @@ QHttpHeaders binding of the Qt C++
 #  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -47,9 +48,10 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaders that has a ritual and that Python can
-  call so far, 22 names in all: 'swap', 'append', 'insert', 'replace',
+  call so far, 27 names in all: 'swap', 'append', 'insert', 'replace',
   'replaceOrAppend', 'contains', 'clear', 'removeAll', 'removeAt', 'value',
-  'values', 'valueAt', 'nameAt', 'combinedValue', 'setDateTimeValue',
+  'values', 'valueAt', 'nameAt', 'combinedValue', 'intValue', 'intValueAt',
+  'dateTimeValue', 'dateTimeValueAt', 'setDateTimeValue', 'rangeValues',
   'setRangeValues', 'size', 'reserve', 'isEmpty', 'wellKnownHeaderName',
   '__rlshift__', 'verify'. It can be made from Python, in 2 ways; see
   '__init__'.
@@ -65,32 +67,17 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHttpHeaders &QHttpHeaders::operator=(QHttpHeaders &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader name)
-    const': gives a type Python has no way to take yet.
   - Qt's 'std::optional<QList<qint64>> QHttpHeaders::intValues(QAnyStringView
     name) const': gives a type Python has no way to take yet.
   - Qt's 'std::optional<QList<qint64>>
     QHttpHeaders::intValues(WellKnownHeader name) const': gives a type Python
     has no way to take yet.
-  - Qt's 'std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i) const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::optional<QDateTime> QHttpHeaders::dateTimeValue(QAnyStringView
-    name) const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<QDateTime>
-    QHttpHeaders::dateTimeValue(WellKnownHeader name) const': gives a type
-    Python has no way to take yet.
   - Qt's 'std::optional<QList<QDateTime>>
     QHttpHeaders::dateTimeValues(QAnyStringView name) const': gives a type
     Python has no way to take yet.
   - Qt's 'std::optional<QList<QDateTime>>
     QHttpHeaders::dateTimeValues(WellKnownHeader name) const': gives a type
     Python has no way to take yet.
-  - Qt's 'std::optional<QDateTime> QHttpHeaders::dateTimeValueAt(qsizetype i)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
     QList<std::pair<QByteArray, QByteArray>> &headers)': names
     'QList<std::pair<QByteArray, QByteArray>>', which has no cute class yet.
@@ -128,9 +115,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpHeaders back gives a copy the ritual made for
     Python, in a new cute QHttpHeaders.
   - Each name of Qt's QHttpHeaders that has no cute function yet,
-    'dateTimeValue', 'dateTimeValueAt', 'dateTimeValues', 'fromListOfPairs',
-    'fromMultiHash', 'fromMultiMap', 'intValue', 'intValueAt', 'intValues',
-    'rangeValues', 'toListOfPairs', 'toMultiHash', 'toMultiMap', holds a
+    'dateTimeValues', 'fromListOfPairs', 'fromMultiHash', 'fromMultiMap',
+    'intValues', 'toListOfPairs', 'toMultiHash', 'toMultiMap', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
 
@@ -671,6 +657,209 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(str)
+  def intValue(self, name: str) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<qint64> QHttpHeaders::intValue(QAnyStringView
+    name) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#intValue
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders8intValueE14QAnyStringView', name,
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  @overload(WellKnownHeader)
+  def intValue(self, name: WellKnownHeader) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader
+    name) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#intValue
+
+    Parameters
+    ----------
+
+    name : WellKnownHeader
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader name)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders8intValueENS_15WellKnownHeaderE',
+        name.value,
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  @overload(int)
+  def intValueAt(self, i: int) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#intValueAt
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i) const
+    address = self.uglySide.call('ritual_ZNK12QHttpHeaders10intValueAtEx', i)
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  @overload(str)
+  def dateTimeValue(self, name: str) -> Optional[QDateTime]:
+    """
+    Calls Qt's 'std::optional<QDateTime>
+    QHttpHeaders::dateTimeValue(QAnyStringView name) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#dateTimeValue
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QDateTime]
+      A new cute QDateTime around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QDateTime> QHttpHeaders::dateTimeValue(QAnyStringView
+    #      name) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders13dateTimeValueE14QAnyStringView', name,
+    )
+    if address is None:
+      return None
+    from ..QtCore import QDateTime
+    return QDateTime._cuteOwning(address)
+
+  @overload(WellKnownHeader)
+  def dateTimeValue(self, name: WellKnownHeader) -> Optional[QDateTime]:
+    """
+    Calls Qt's 'std::optional<QDateTime>
+    QHttpHeaders::dateTimeValue(WellKnownHeader name) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#dateTimeValue
+
+    Parameters
+    ----------
+
+    name : WellKnownHeader
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QDateTime]
+      A new cute QDateTime around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QDateTime> QHttpHeaders::dateTimeValue(WellKnownHeader
+    #      name) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders13dateTimeValueENS_15WellKnownHeaderE',
+        name.value,
+    )
+    if address is None:
+      return None
+    from ..QtCore import QDateTime
+    return QDateTime._cuteOwning(address)
+
+  @overload(int)
+  def dateTimeValueAt(self, i: int) -> Optional[QDateTime]:
+    """
+    Calls Qt's 'std::optional<QDateTime>
+    QHttpHeaders::dateTimeValueAt(qsizetype i) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#dateTimeValueAt
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDateTime]
+      A new cute QDateTime around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QDateTime> QHttpHeaders::dateTimeValueAt(qsizetype i)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders15dateTimeValueAtEx', i,
+    )
+    if address is None:
+      return None
+    from ..QtCore import QDateTime
+    return QDateTime._cuteOwning(address)
+
+  def rangeValues(self) -> Optional[QHttpHeaderRangeSet]:
+    """
+    Calls Qt's 'std::optional<QHttpHeaderRangeSet>
+    QHttpHeaders::rangeValues() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#rangeValues
+
+    Returns
+    -------
+
+    Optional[QHttpHeaderRangeSet]
+      A new cute QHttpHeaderRangeSet around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues() const
+    address = self.uglySide.call('ritual_ZNK12QHttpHeaders11rangeValuesEv')
+    if address is None:
+      return None
+    from . import QHttpHeaderRangeSet
+    return QHttpHeaderRangeSet._cuteOwning(address)
 
   def size(self) -> int:
     """
@@ -1240,35 +1429,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK12QHttpHeaders6verifyExx', pos, n)
 
   @staticmethod
-  def dateTimeValue(*__, **_) -> Never:
-    """
-    - Qt's 'std::optional<QDateTime>
-      QHttpHeaders::dateTimeValue(QAnyStringView name) const': gives a type
-      Python has no way to take yet.
-    - Qt's 'std::optional<QDateTime>
-      QHttpHeaders::dateTimeValue(WellKnownHeader name) const': gives a type
-      Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.dateTimeValue' has no cute function yet. Qt's "
-        "'std::optional<QDateTime> "
-        "QHttpHeaders::dateTimeValue(QAnyStringView name) const': gives a "
-        "type Python has no way to take yet. Qt's 'std::optional<QDateTime> "
-        "QHttpHeaders::dateTimeValue(WellKnownHeader name) const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def dateTimeValueAt(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QDateTime> QHttpHeaders::dateTimeValueAt(qsizetype i)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.dateTimeValueAt' has no cute function yet. Qt's "
-        "'std::optional<QDateTime> QHttpHeaders::dateTimeValueAt(qsizetype "
-        "i) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def dateTimeValues(*__, **_) -> Never:
     """
     - Qt's 'std::optional<QList<QDateTime>>
@@ -1328,32 +1488,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         "'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
-  def intValue(*__, **_) -> Never:
-    """
-    - Qt's 'std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name)
-      const': gives a type Python has no way to take yet.
-    - Qt's 'std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader
-      name) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.intValue' has no cute function yet. Qt's "
-        "'std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name) "
-        "const': gives a type Python has no way to take yet. Qt's "
-        "'std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader "
-        "name) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def intValueAt(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.intValueAt' has no cute function yet. Qt's "
-        "'std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def intValues(*__, **_) -> Never:
     """
     - Qt's 'std::optional<QList<qint64>>
@@ -1370,17 +1504,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet. Qt's 'std::optional<QList<qint64>> "
         "QHttpHeaders::intValues(WellKnownHeader name) const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def rangeValues(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.rangeValues' has no cute function yet. Qt's "
-        "'std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def toListOfPairs(*__, **_) -> Never:

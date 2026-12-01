@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject
   from . import QAbstractNetworkCache, QAuthenticator, QHstsPolicy
@@ -61,7 +61,7 @@ class QNetworkAccessManager(QObject):
   -----------
 
   Every function of Qt's QNetworkAccessManager that has a ritual and that
-  Python can call so far, 42 names in all: 'metaObject', 'tr',
+  Python can call so far, 43 names in all: 'metaObject', 'tr',
   'supportedSchemes', 'clearAccessCache', 'clearConnectionCache', 'proxy',
   'setProxy', 'proxyFactory', 'setProxyFactory', 'cache', 'setCache',
   'cookieJar', 'setCookieJar', 'setStrictTransportSecurityEnabled',
@@ -71,11 +71,11 @@ class QNetworkAccessManager(QObject):
   'deleteResource', 'sendCustomRequest', 'connectToHostEncrypted',
   'connectToHost', 'setRedirectPolicy', 'redirectPolicy',
   'autoDeleteReplies', 'setAutoDeleteReplies', 'transferTimeout',
-  'setTransferTimeout', 'proxyAuthenticationRequired',
-  'authenticationRequired', 'finished', 'encrypted', 'sslErrors',
-  'preSharedKeyAuthenticationRequired', 'createRequest',
-  'supportedSchemesImplementation', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  'setTransferTimeout', 'transferTimeoutAsDuration',
+  'proxyAuthenticationRequired', 'authenticationRequired', 'finished',
+  'encrypted', 'sslErrors', 'preSharedKeyAuthenticationRequired',
+  'createRequest', 'supportedSchemesImplementation', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +86,10 @@ class QNetworkAccessManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkAccessManager::~QNetworkAccessManager()': the destructor:
     Python never removes a C++ QNetworkAccessManager.
-  - Qt's 'std::chrono::milliseconds
-    QNetworkAccessManager::transferTimeoutAsDuration() const': gives a type
-    Python has no way to take yet.
   - Qt's 'void
     QNetworkAccessManager::setTransferTimeout(std::chrono::milliseconds
-    duration)': takes a type Python has no way to hand over yet.
+    duration)': takes in Python what 'void
+    QNetworkAccessManager::setTransferTimeout(int timeout)' takes.
   - Qt's 'const QNetworkAccessManagerPrivate *QNetworkAccessManager::d_func()
     const': takes in Python what 'QNetworkAccessManagerPrivate
     *QNetworkAccessManager::d_func()' takes.
@@ -115,9 +113,6 @@ class QNetworkAccessManager(QObject):
   - Qt tells when it has removed the C++ QNetworkAccessManager. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QNetworkAccessManager that has no cute function yet,
-    'transferTimeoutAsDuration', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkAccessManager, each a class in here
@@ -191,6 +186,12 @@ class QNetworkAccessManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkAccessManager'
+  #  The signals Qt declares in QNetworkAccessManager, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'proxyAuthenticationRequired', 'authenticationRequired', 'finished',
+      'encrypted', 'sslErrors', 'preSharedKeyAuthenticationRequired',
+  )
 
   #  A C++ QNetworkAccessManager Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -450,6 +451,27 @@ class QNetworkAccessManager(QObject):
     #  int QNetworkAccessManager::transferTimeout() const
     return self.uglySide.call(
         'ritual_ZNK21QNetworkAccessManager15transferTimeoutEv',
+    )
+
+  def transferTimeoutAsDuration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QNetworkAccessManager::transferTimeoutAsDuration() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkaccessmanager.html
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds
+    #      QNetworkAccessManager::transferTimeoutAsDuration() const
+    return self.uglySide.call(
+        'ritual_ZNK21QNetworkAccessManager25transferTimeoutAsDurationEv',
     )
 
   def supportedSchemesImplementation(self) -> QStringList:
@@ -1433,12 +1455,14 @@ class QNetworkAccessManager(QObject):
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(str)
+  @overload(str, int)
   @overload(str, int, QSslConfiguration)
   def connectToHostEncrypted(
       self,
       hostName: str,
-      port: int,
-      sslConfiguration: QSslConfiguration,
+      port: int = 443,
+      sslConfiguration: Optional[QSslConfiguration] = None,
   ) -> None:
     """
     Calls Qt's 'void QNetworkAccessManager::connectToHostEncrypted(const
@@ -1455,15 +1479,19 @@ class QNetworkAccessManager(QObject):
       Passed on as it is: a QString is made of it for the call.
 
     port : int
-      Passed on as it is.
+      Passed on as it is. May be left out, as in Qt: it is then 443.
 
     sslConfiguration : QSslConfiguration
       Passed on as a value: Qt reads the C++ QSslConfiguration, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: what
+      'QSslConfiguration.defaultConfiguration()' gives is then passed on.
     """
     #  void QNetworkAccessManager::connectToHostEncrypted(const QString
     #      &hostName, quint16 port, const QSslConfiguration
     #      &sslConfiguration)
+    if sslConfiguration is None:
+      from . import QSslConfiguration
+      sslConfiguration = QSslConfiguration.defaultConfiguration()
     self.uglySide.call(
         'ritual_ZN21QNetworkAccessManager22connectToHostEncryptedERK7QStrin'
         'gtRK17QSslConfiguration',
@@ -1792,16 +1820,3 @@ class QNetworkAccessManager(QObject):
     address = self.uglySide.call('ritual_ZN21QNetworkAccessManager6d_funcEv')
     from . import QNetworkAccessManagerPrivate
     return QNetworkAccessManagerPrivate._cuteAt(address)
-
-  @staticmethod
-  def transferTimeoutAsDuration(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds
-    QNetworkAccessManager::transferTimeoutAsDuration() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkAccessManager.transferTimeoutAsDuration' has no cute "
-        "function yet. Qt's 'std::chrono::milliseconds "
-        "QNetworkAccessManager::transferTimeoutAsDuration() const': gives a "
-        "type Python has no way to take yet.")

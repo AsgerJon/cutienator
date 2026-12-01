@@ -13,6 +13,7 @@ QGraphicsAnchorLayoutPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -63,12 +64,16 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   -----------
 
   Every function of Qt's QGraphicsAnchorLayoutPrivate that has a ritual and
-  that Python can call so far, 16 names in all: 'q_func', 'get',
+  that Python can call so far, 25 names in all: 'q_func', 'get',
   'oppositeEdge', 'edgeOrientation', 'pickEdge', 'removeCenterConstraints',
-  'getAnchor', 'styleInfo', 'restoreSimplifiedGraph', 'findPaths',
-  'updateAnchorSizes', 'getGraphParts', 'setItemsGeometries',
-  'calculateVertexPositions', 'setupEdgesInterpolation', 'dumpGraph'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  'acquireGraphicsAnchor', 'getAnchor', 'styleInfo',
+  'restoreSimplifiedGraph', 'restoreSimplifiedAnchor',
+  'restoreSimplifiedConstraints', 'restoreVertices', 'findPaths',
+  'updateAnchorSizes', 'getGraphParts', 'identifyNonFloatItems_helper',
+  'internalVertex', 'changeLayoutVertex', 'addInternalVertex',
+  'setItemsGeometries', 'calculateVertexPositions',
+  'setupEdgesInterpolation', 'interpolateEdge', 'dumpGraph'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
   QGraphicsAnchorLayoutPrivate that Python can read are attributes, 4 in all:
   'items', 'calculateGraphCacheDirty', 'styleInfoDirty', 'cachedStyleInfo';
   see the section 'NAMESPACE'.
@@ -79,41 +84,30 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   - Qt's 'const QGraphicsAnchorLayout *QGraphicsAnchorLayoutPrivate::q_func()
     const': takes in Python what 'QGraphicsAnchorLayout
     *QGraphicsAnchorLayoutPrivate::q_func()' takes.
-  - Qt's 'QGraphicsAnchor
-    *QGraphicsAnchorLayoutPrivate::acquireGraphicsAnchor(AnchorData *data)':
-    names 'AnchorData', which has no cute class yet.
-  - Qt's 'void
-    QGraphicsAnchorLayoutPrivate::restoreSimplifiedAnchor(AnchorData *edge)':
-    names 'AnchorData', which has no cute class yet.
-  - Qt's 'void QGraphicsAnchorLayoutPrivate::restoreSimplifiedConstraints(
-    ParallelAnchorData *parallel)': names 'ParallelAnchorData', which has no
+  - Qt's 'bool QGraphicsAnchorLayoutPrivate::calculateTrunk(Qt::Orientation
+    orientation, const GraphPath &trunkPath, const QList<QSimplexConstraint
+    *> &constraints, const QList<AnchorData *> &variables)': names
+    'GraphPath', which has no cute class yet.
+  - Qt's 'bool QGraphicsAnchorLayoutPrivate::calculateNonTrunk(const
+    QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
+    &variables)': names 'QList<AnchorData *>', which has no cute class yet.
+  - Qt's 'QList<QSimplexConstraint *>
+    QGraphicsAnchorLayoutPrivate::constraintsFromSizeHints(const
+    QList<AnchorData *> &anchors)': names 'QList<AnchorData *>', which has no
     cute class yet.
   - Qt's 'void QGraphicsAnchorLayoutPrivate::identifyFloatItems(const
     QSet<AnchorData *> &visited, Qt::Orientation orientation)': names
     'QSet<AnchorData *>', which has no cute class yet.
-  - Qt's 'void
-    QGraphicsAnchorLayoutPrivate::identifyNonFloatItems_helper(const
-    AnchorData *ad, QSet<QGraphicsLayoutItem *>
-    *nonFloatingItemsIdentifiedSoFar)': names 'AnchorData', which has no cute
-    class yet.
   - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
     std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint> &itemEdge) const':
     names 'std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint>', which has no
     cute class yet.
-  - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
-    QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const': gives
-    'AnchorVertex', which has no cute class yet.
-  - Qt's 'void
-    QGraphicsAnchorLayoutPrivate::changeLayoutVertex(Qt::Orientation
-    orientation, AnchorVertex *oldV, AnchorVertex *newV)': names
-    'AnchorVertex', which has no cute class yet.
-  - Qt's 'AnchorVertex
-    *QGraphicsAnchorLayoutPrivate::addInternalVertex(QGraphicsLayoutItem
-    *item, Qt::AnchorPoint edge)': gives 'AnchorVertex', which has no cute
-    class yet.
-  - Qt's 'void QGraphicsAnchorLayoutPrivate::interpolateEdge(AnchorVertex
-    *base, AnchorData *edge)': names 'AnchorVertex', which has no cute class
-    yet.
+  - Qt's 'bool QGraphicsAnchorLayoutPrivate::solveMinMax(const
+    QList<QSimplexConstraint *> &constraints, const GraphPath &path, qreal
+    *min, qreal *max)': names 'GraphPath', which has no cute class yet.
+  - Qt's 'bool QGraphicsAnchorLayoutPrivate::solvePreferred(const
+    QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
+    &variables)': names 'QList<AnchorData *>', which has no cute class yet.
   - Qt's 'QGraphicsAnchorLayoutPrivate::~QGraphicsAnchorLayoutPrivate()': the
     destructor: Python removes its C++ QGraphicsAnchorLayoutPrivate by it,
     and has no other use for it.
@@ -121,10 +115,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   What has no ritual
   ------------------
 
-  29 of the 59 functions Qt declares: 21 leans on 'QtGraphicsAnchorLayout; 7
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 1 takes or gives a type that cannot be passed
-  yet.
+  23 of the 59 functions Qt declares: 22 leans on 'QtGraphicsAnchorLayout; 1
+  takes or gives a type that cannot be passed yet.
 
   What to expect
   --------------
@@ -139,20 +131,17 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   - A function giving a QGraphicsAnchorLayoutPrivate back gives a copy the
     ritual made for Python, in a new cute QGraphicsAnchorLayoutPrivate.
   - Each name of Qt's QGraphicsAnchorLayoutPrivate that has no cute function
-    yet, 'acquireGraphicsAnchor', 'addAnchor', 'addAnchorMaybeParallel',
-    'addAnchor_helper', 'addInternalVertex', 'calculateGraphs',
-    'calculateNonTrunk', 'calculateTrunk', 'changeLayoutVertex',
+    yet, 'addAnchor', 'addAnchorMaybeParallel', 'addAnchor_helper',
+    'calculateGraphs', 'calculateNonTrunk', 'calculateTrunk',
     'constraintsFromPaths', 'constraintsFromSizeHints',
     'correctEdgeDirection', 'createCenterAnchors', 'createItemEdges',
     'createLayoutEdges', 'deleteLayoutEdges', 'hasConflicts',
-    'identifyFloatItems', 'identifyNonFloatItems_helper', 'internalVertex',
-    'interpolateEdge', 'refreshAllSizeHints', 'removeAnchor',
+    'identifyFloatItems', 'refreshAllSizeHints', 'removeAnchor',
     'removeAnchor_helper', 'removeAnchors', 'removeCenterAnchors',
-    'removeInternalVertex', 'removeVertex', 'replaceVertex',
-    'restoreSimplifiedAnchor', 'restoreSimplifiedConstraints',
-    'restoreVertices', 'simplifyGraph', 'simplifyGraphIteration',
-    'simplifyVertices', 'solveMinMax', 'solvePreferred', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'removeInternalVertex', 'removeVertex', 'replaceVertex', 'simplifyGraph',
+    'simplifyGraphIteration', 'simplifyVertices', 'solveMinMax',
+    'solvePreferred', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsAnchorLayoutPrivate, each a class in
@@ -688,6 +677,46 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     from . import QLayoutStyleInfo
     return QLayoutStyleInfo._cuteAt(address)
 
+  @overload(QGraphicsLayoutItem, Qt.AnchorPoint)
+  @overload(NoneType, Qt.AnchorPoint)
+  def internalVertex(
+      self,
+      item: Optional[QGraphicsLayoutItem],
+      edge: Qt.AnchorPoint,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'AnchorVertex
+    *QGraphicsAnchorLayoutPrivate::internalVertex(const QGraphicsLayoutItem
+    *item, Qt::AnchorPoint edge) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html#internalVertex
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsLayoutItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    edge : Qt.AnchorPoint
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'AnchorVertex *', as a number; None when Qt
+      gave back no address.
+    """
+    #  AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
+    #      QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const
+    return self.uglySide.call(
+        'ritual_ZNK28QGraphicsAnchorLayoutPrivate14internalVertexEPK19QGrap'
+        'hicsLayoutItemN2Qt11AnchorPointE',
+        self._addressOf(item, 'QGraphicsLayoutItem'), edge.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,6 +951,44 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         self._addressOf(item, 'QGraphicsLayoutItem'), orientation.value,
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def acquireGraphicsAnchor(
+      self,
+      data: Optional[int],
+  ) -> Optional[QGraphicsAnchor]:
+    """
+    Calls Qt's 'QGraphicsAnchor
+    *QGraphicsAnchorLayoutPrivate::acquireGraphicsAnchor(AnchorData *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    data : Optional[int]
+      The address of a 'AnchorData', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QGraphicsAnchor]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QGraphicsAnchor
+    #      *QGraphicsAnchorLayoutPrivate::acquireGraphicsAnchor(AnchorData
+    #      *data)
+    address = self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate21acquireGraphicsAnchorEPN2'
+        '2QtGraphicsAnchorLayout10AnchorDataE',
+        data,
+    )
+    from . import QGraphicsAnchor
+    return QGraphicsAnchor._cuteAt(address)
+
   @overload(
       QGraphicsLayoutItem, Qt.AnchorPoint, QGraphicsLayoutItem,
       Qt.AnchorPoint,
@@ -1006,6 +1073,82 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         orientation.value,
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def restoreSimplifiedAnchor(self, edge: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsAnchorLayoutPrivate::restoreSimplifiedAnchor(AnchorData *edge)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    edge : Optional[int]
+      The address of a 'AnchorData', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QGraphicsAnchorLayoutPrivate::restoreSimplifiedAnchor(AnchorData
+    #      *edge)
+    self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate23restoreSimplifiedAnchorEP'
+        'N22QtGraphicsAnchorLayout10AnchorDataE',
+        edge,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def restoreSimplifiedConstraints(self, parallel: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsAnchorLayoutPrivate::restoreSimplifiedConstraints(
+    ParallelAnchorData *parallel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    parallel : Optional[int]
+      The address of a 'ParallelAnchorData', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QGraphicsAnchorLayoutPrivate::restoreSimplifiedConstraints(
+    #      ParallelAnchorData *parallel)
+    self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate28restoreSimplifiedConstrai'
+        'ntsEPN22QtGraphicsAnchorLayout18ParallelAnchorDataE',
+        parallel,
+    )
+
+  @overload(Qt.Orientation)
+  def restoreVertices(self, orientation: Qt.Orientation) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsAnchorLayoutPrivate::restoreVertices(Qt::Orientation
+    orientation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html#restoreVertices
+
+    Parameters
+    ----------
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+    """
+    #  void QGraphicsAnchorLayoutPrivate::restoreVertices(Qt::Orientation
+    #      orientation)
+    self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate15restoreVerticesEN2Qt11Ori'
+        'entationE',
+        orientation.value,
+    )
+
   @overload(Qt.Orientation)
   def findPaths(self, orientation: Qt.Orientation) -> None:
     """
@@ -1085,6 +1228,128 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     )
     return QGraphicsAnchorLayoutPrivate.GraphParts._cuteOwning(address)
 
+  @overload(int, object)
+  @overload(NoneType, object)
+  def identifyNonFloatItems_helper(
+      self,
+      ad: Optional[int],
+      nonFloatingItemsIdentifiedSoFar: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsAnchorLayoutPrivate::identifyNonFloatItems_helper(const
+    AnchorData *ad, QSet<QGraphicsLayoutItem *>
+    *nonFloatingItemsIdentifiedSoFar)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    ad : Optional[int]
+      The address of a 'AnchorData', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    nonFloatingItemsIdentifiedSoFar : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QGraphicsAnchorLayoutPrivate::identifyNonFloatItems_helper(const
+    #      AnchorData *ad, QSet<QGraphicsLayoutItem *>
+    #      *nonFloatingItemsIdentifiedSoFar)
+    nonFloatingItemsIdentifiedSoFar = self._memoryOf(
+        nonFloatingItemsIdentifiedSoFar, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate28identifyNonFloatItems_hel'
+        'perEPKN22QtGraphicsAnchorLayout10AnchorDataEP4QSetIP19QGraphicsLay'
+        'outItemE',
+        ad, nonFloatingItemsIdentifiedSoFar[0],
+    )
+
+  @overload(Qt.Orientation, int, int)
+  @overload(Qt.Orientation, int, NoneType)
+  @overload(Qt.Orientation, NoneType, int)
+  @overload(Qt.Orientation, NoneType, NoneType)
+  def changeLayoutVertex(
+      self,
+      orientation: Qt.Orientation,
+      oldV: Optional[int],
+      newV: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsAnchorLayoutPrivate::changeLayoutVertex(Qt::Orientation
+    orientation, AnchorVertex *oldV, AnchorVertex *newV)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+
+    oldV : Optional[int]
+      The address of a 'AnchorVertex', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    newV : Optional[int]
+      The address of a 'AnchorVertex', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QGraphicsAnchorLayoutPrivate::changeLayoutVertex(Qt::Orientation
+    #      orientation, AnchorVertex *oldV, AnchorVertex *newV)
+    self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate18changeLayoutVertexEN2Qt11'
+        'OrientationEPN22QtGraphicsAnchorLayout12AnchorVertexES4_',
+        orientation.value, oldV, newV,
+    )
+
+  @overload(QGraphicsLayoutItem, Qt.AnchorPoint)
+  @overload(NoneType, Qt.AnchorPoint)
+  def addInternalVertex(
+      self,
+      item: Optional[QGraphicsLayoutItem],
+      edge: Qt.AnchorPoint,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'AnchorVertex
+    *QGraphicsAnchorLayoutPrivate::addInternalVertex(QGraphicsLayoutItem
+    *item, Qt::AnchorPoint edge)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsLayoutItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    edge : Qt.AnchorPoint
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'AnchorVertex *', as a number; None when Qt
+      gave back no address.
+    """
+    #  AnchorVertex *QGraphicsAnchorLayoutPrivate::addInternalVertex(
+    #      QGraphicsLayoutItem *item, Qt::AnchorPoint edge)
+    return self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate17addInternalVertexEP19QGra'
+        'phicsLayoutItemN2Qt11AnchorPointE',
+        self._addressOf(item, 'QGraphicsLayoutItem'), edge.value,
+    )
+
   @overload(Qt.Orientation)
   def calculateVertexPositions(self, orientation: Qt.Orientation) -> None:
     """
@@ -1133,6 +1398,42 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         orientation.value,
     )
 
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def interpolateEdge(
+      self,
+      base: Optional[int],
+      edge: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsAnchorLayoutPrivate::interpolateEdge(AnchorVertex *base,
+    AnchorData *edge)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html#interpolateEdge
+
+    Parameters
+    ----------
+
+    base : Optional[int]
+      The address of a 'AnchorVertex', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    edge : Optional[int]
+      The address of a 'AnchorData', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QGraphicsAnchorLayoutPrivate::interpolateEdge(AnchorVertex *base,
+    #      AnchorData *edge)
+    self.uglySide.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivate15interpolateEdgeEPN22QtGra'
+        'phicsAnchorLayout12AnchorVertexEPNS0_10AnchorDataE',
+        base, edge,
+    )
+
   @overload()
   @overload(str)
   def dumpGraph(self, name: str = '') -> None:
@@ -1154,19 +1455,6 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     self.uglySide.call(
         'ritual_ZN28QGraphicsAnchorLayoutPrivate9dumpGraphERK7QString', name,
     )
-
-  @staticmethod
-  def acquireGraphicsAnchor(*__, **_) -> Never:
-    """
-    Qt's 'QGraphicsAnchor
-    *QGraphicsAnchorLayoutPrivate::acquireGraphicsAnchor(AnchorData *data)':
-    names 'AnchorData', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.acquireGraphicsAnchor' has no cute "
-        "function yet. Qt's 'QGraphicsAnchor "
-        "*QGraphicsAnchorLayoutPrivate::acquireGraphicsAnchor(AnchorData "
-        "*data)': names 'AnchorData', which has no cute class yet.")
 
   @staticmethod
   def addAnchor(*__, **_) -> Never:
@@ -1196,18 +1484,18 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     Qt's 'AnchorData
     *QGraphicsAnchorLayoutPrivate::addAnchorMaybeParallel(AnchorData
     *newAnchor, bool *feasible)': leans on
-    'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.addAnchorMaybeParallel' has no cute "
         "function yet. Qt's 'AnchorData "
         "*QGraphicsAnchorLayoutPrivate::addAnchorMaybeParallel(AnchorData "
         "*newAnchor, bool *feasible)': leans on "
-        "'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()',"
+        " which Qt's source does not mark for use from outside Qt and has "
+        "no code for that could be taken.")
 
   @staticmethod
   def addAnchor_helper(*__, **_) -> Never:
@@ -1232,29 +1520,15 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         "Qt and has no code for that could be taken.")
 
   @staticmethod
-  def addInternalVertex(*__, **_) -> Never:
-    """
-    Qt's 'AnchorVertex
-    *QGraphicsAnchorLayoutPrivate::addInternalVertex(QGraphicsLayoutItem
-    *item, Qt::AnchorPoint edge)': gives 'AnchorVertex', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.addInternalVertex' has no cute "
-        "function yet. Qt's 'AnchorVertex "
-        "*QGraphicsAnchorLayoutPrivate::addInternalVertex(QGraphicsLayoutIte"
-        "m *item, Qt::AnchorPoint edge)': gives 'AnchorVertex', which has "
-        "no cute class yet.")
-
-  @staticmethod
   def calculateGraphs(*__, **_) -> Never:
     """
+    - Qt's 'void QGraphicsAnchorLayoutPrivate::calculateGraphs()': leans on
+      'QtGraphicsAnchorLayout::AnchorData::refreshSizeHints(QLayoutStyleInfo
+      const*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
     - Qt's 'void
       QGraphicsAnchorLayoutPrivate::calculateGraphs(Qt::Orientation
-      orientation)': Qt's library has no name for it, and its code in Qt's
-      source does not compile apart from its file: use of undeclared
-      identifier 'getVariables'.
-    - Qt's 'void QGraphicsAnchorLayoutPrivate::calculateGraphs()': leans on
+      orientation)': leans on
       'QtGraphicsAnchorLayout::AnchorData::refreshSizeHints(QLayoutStyleInfo
       const*)', which Qt's source does not mark for use from outside Qt and
       has no code for that could be taken.
@@ -1262,11 +1536,12 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.calculateGraphs' has no cute "
         "function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::calculateGraphs(Qt::Orientation "
-        "orientation)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'getVariables'. Qt's 'void "
         "QGraphicsAnchorLayoutPrivate::calculateGraphs()': leans on "
+        "'QtGraphicsAnchorLayout::AnchorData::refreshSizeHints(QLayoutStyleI"
+        "nfo const*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken. Qt's 'void "
+        "QGraphicsAnchorLayoutPrivate::calculateGraphs(Qt::Orientation "
+        "orientation)': leans on "
         "'QtGraphicsAnchorLayout::AnchorData::refreshSizeHints(QLayoutStyleI"
         "nfo const*)', which Qt's source does not mark for use from outside "
         "Qt and has no code for that could be taken.")
@@ -1276,27 +1551,23 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     """
     Qt's 'bool QGraphicsAnchorLayoutPrivate::calculateNonTrunk(const
     QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
-    &variables)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'g_offset'.
+    &variables)': names 'QList<AnchorData *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.calculateNonTrunk' has no cute "
         "function yet. Qt's 'bool "
         "QGraphicsAnchorLayoutPrivate::calculateNonTrunk(const "
         "QList<QSimplexConstraint *> &constraints, const QList<AnchorData "
-        "*> &variables)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'g_offset'.")
+        "*> &variables)': names 'QList<AnchorData *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def calculateTrunk(*__, **_) -> Never:
     """
     Qt's 'bool QGraphicsAnchorLayoutPrivate::calculateTrunk(Qt::Orientation
     orientation, const GraphPath &trunkPath, const QList<QSimplexConstraint
-    *> &constraints, const QList<AnchorData *> &variables)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'g_offset'.
+    *> &constraints, const QList<AnchorData *> &variables)': names
+    'GraphPath', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.calculateTrunk' has no cute function "
@@ -1304,24 +1575,7 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         "QGraphicsAnchorLayoutPrivate::calculateTrunk(Qt::Orientation "
         "orientation, const GraphPath &trunkPath, const "
         "QList<QSimplexConstraint *> &constraints, const QList<AnchorData "
-        "*> &variables)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'g_offset'.")
-
-  @staticmethod
-  def changeLayoutVertex(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphicsAnchorLayoutPrivate::changeLayoutVertex(Qt::Orientation
-    orientation, AnchorVertex *oldV, AnchorVertex *newV)': names
-    'AnchorVertex', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.changeLayoutVertex' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::changeLayoutVertex(Qt::Orientation "
-        "orientation, AnchorVertex *oldV, AnchorVertex *newV)': names "
-        "'AnchorVertex', which has no cute class yet.")
+        "*> &variables)': names 'GraphPath', which has no cute class yet.")
 
   @staticmethod
   def constraintsFromPaths(*__, **_) -> Never:
@@ -1347,17 +1601,15 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     """
     Qt's 'QList<QSimplexConstraint *>
     QGraphicsAnchorLayoutPrivate::constraintsFromSizeHints(const
-    QList<AnchorData *> &anchors)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'g_offset'.
+    QList<AnchorData *> &anchors)': names 'QList<AnchorData *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.constraintsFromSizeHints' has no "
         "cute function yet. Qt's 'QList<QSimplexConstraint *> "
         "QGraphicsAnchorLayoutPrivate::constraintsFromSizeHints(const "
-        "QList<AnchorData *> &anchors)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'g_offset'.")
+        "QList<AnchorData *> &anchors)': names 'QList<AnchorData *>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def correctEdgeDirection(*__, **_) -> Never:
@@ -1475,59 +1727,6 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         "QGraphicsAnchorLayoutPrivate::identifyFloatItems(const "
         "QSet<AnchorData *> &visited, Qt::Orientation orientation)': names "
         "'QSet<AnchorData *>', which has no cute class yet.")
-
-  @staticmethod
-  def identifyNonFloatItems_helper(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphicsAnchorLayoutPrivate::identifyNonFloatItems_helper(const
-    AnchorData *ad, QSet<QGraphicsLayoutItem *>
-    *nonFloatingItemsIdentifiedSoFar)': names 'AnchorData', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.identifyNonFloatItems_helper' has no "
-        "cute function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::identifyNonFloatItems_helper(const "
-        "AnchorData *ad, QSet<QGraphicsLayoutItem *> "
-        "*nonFloatingItemsIdentifiedSoFar)': names 'AnchorData', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def internalVertex(*__, **_) -> Never:
-    """
-    - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
-      std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint> &itemEdge) const':
-      names 'std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint>', which has no
-      cute class yet.
-    - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
-      QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const': gives
-      'AnchorVertex', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.internalVertex' has no cute function "
-        "yet. Qt's 'AnchorVertex "
-        "*QGraphicsAnchorLayoutPrivate::internalVertex(const "
-        "std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint> &itemEdge) "
-        "const': names 'std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint>', "
-        "which has no cute class yet. Qt's 'AnchorVertex "
-        "*QGraphicsAnchorLayoutPrivate::internalVertex(const "
-        "QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const': gives "
-        "'AnchorVertex', which has no cute class yet.")
-
-  @staticmethod
-  def interpolateEdge(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsAnchorLayoutPrivate::interpolateEdge(AnchorVertex
-    *base, AnchorData *edge)': names 'AnchorVertex', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.interpolateEdge' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::interpolateEdge(AnchorVertex *base, "
-        "AnchorData *edge)': names 'AnchorVertex', which has no cute class "
-        "yet.")
 
   @staticmethod
   def refreshAllSizeHints(*__, **_) -> Never:
@@ -1665,9 +1864,9 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     Qt's 'bool QGraphicsAnchorLayoutPrivate::replaceVertex(Qt::Orientation
     orientation, AnchorVertex *oldV, AnchorVertex *newV, const
     QList<AnchorData *> &edges)': leans on
-    'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.replaceVertex' has no cute function "
@@ -1675,70 +1874,27 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         "QGraphicsAnchorLayoutPrivate::replaceVertex(Qt::Orientation "
         "orientation, AnchorVertex *oldV, AnchorVertex *newV, const "
         "QList<AnchorData *> &edges)': leans on "
-        "'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def restoreSimplifiedAnchor(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphicsAnchorLayoutPrivate::restoreSimplifiedAnchor(AnchorData *edge)':
-    names 'AnchorData', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.restoreSimplifiedAnchor' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::restoreSimplifiedAnchor(AnchorData "
-        "*edge)': names 'AnchorData', which has no cute class yet.")
-
-  @staticmethod
-  def restoreSimplifiedConstraints(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsAnchorLayoutPrivate::restoreSimplifiedConstraints(
-    ParallelAnchorData *parallel)': names 'ParallelAnchorData', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.restoreSimplifiedConstraints' has no "
-        "cute function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::restoreSimplifiedConstraints(Parallel"
-        "AnchorData *parallel)': names 'ParallelAnchorData', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def restoreVertices(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsAnchorLayoutPrivate::restoreVertices(Qt::Orientation
-    orientation)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'replaceVertex_helper'.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.restoreVertices' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsAnchorLayoutPrivate::restoreVertices(Qt::Orientation "
-        "orientation)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'replaceVertex_helper'.")
+        "'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()',"
+        " which Qt's source does not mark for use from outside Qt and has "
+        "no code for that could be taken.")
 
   @staticmethod
   def simplifyGraph(*__, **_) -> Never:
     """
     Qt's 'bool QGraphicsAnchorLayoutPrivate::simplifyGraph(Qt::Orientation
     orientation)': leans on
-    'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.simplifyGraph' has no cute function "
         "yet. Qt's 'bool "
         "QGraphicsAnchorLayoutPrivate::simplifyGraph(Qt::Orientation "
         "orientation)': leans on "
-        "'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()',"
+        " which Qt's source does not mark for use from outside Qt and has "
+        "no code for that could be taken.")
 
   @staticmethod
   def simplifyGraphIteration(*__, **_) -> Never:
@@ -1746,67 +1902,61 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     Qt's 'bool
     QGraphicsAnchorLayoutPrivate::simplifyGraphIteration(Qt::Orientation
     orientation, bool *feasible)': leans on
-    'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.simplifyGraphIteration' has no cute "
         "function yet. Qt's 'bool "
         "QGraphicsAnchorLayoutPrivate::simplifyGraphIteration(Qt::Orientatio"
         "n orientation, bool *feasible)': leans on "
-        "'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()',"
+        " which Qt's source does not mark for use from outside Qt and has "
+        "no code for that could be taken.")
 
   @staticmethod
   def simplifyVertices(*__, **_) -> Never:
     """
     Qt's 'bool QGraphicsAnchorLayoutPrivate::simplifyVertices(Qt::Orientation
     orientation)': leans on
-    'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.simplifyVertices' has no cute "
         "function yet. Qt's 'bool "
         "QGraphicsAnchorLayoutPrivate::simplifyVertices(Qt::Orientation "
         "orientation)': leans on "
-        "'QtGraphicsAnchorLayout::AnchorData::~AnchorData()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QtGraphicsAnchorLayout::ParallelAnchorData::calculateSizeHints()',"
+        " which Qt's source does not mark for use from outside Qt and has "
+        "no code for that could be taken.")
 
   @staticmethod
   def solveMinMax(*__, **_) -> Never:
     """
     Qt's 'bool QGraphicsAnchorLayoutPrivate::solveMinMax(const
     QList<QSimplexConstraint *> &constraints, const GraphPath &path, qreal
-    *min, qreal *max)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'g_offset'.
+    *min, qreal *max)': names 'GraphPath', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.solveMinMax' has no cute function "
         "yet. Qt's 'bool QGraphicsAnchorLayoutPrivate::solveMinMax(const "
         "QList<QSimplexConstraint *> &constraints, const GraphPath &path, "
-        "qreal *min, qreal *max)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'g_offset'.")
+        "qreal *min, qreal *max)': names 'GraphPath', which has no cute "
+        "class yet.")
 
   @staticmethod
   def solvePreferred(*__, **_) -> Never:
     """
     Qt's 'bool QGraphicsAnchorLayoutPrivate::solvePreferred(const
     QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
-    &variables)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'g_offset'.
+    &variables)': names 'QList<AnchorData *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.solvePreferred' has no cute function "
         "yet. Qt's 'bool QGraphicsAnchorLayoutPrivate::solvePreferred(const "
         "QList<QSimplexConstraint *> &constraints, const QList<AnchorData "
-        "*> &variables)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'g_offset'.")
+        "*> &variables)': names 'QList<AnchorData *>', which has no cute "
+        "class yet.")

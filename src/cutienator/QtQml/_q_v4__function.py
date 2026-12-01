@@ -12,6 +12,7 @@ QV4::Function binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,15 +27,17 @@ from ..QtCore import QList
 from . import QQmlPrivate, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArray, QUrl
+  from ..QtCore import QByteArray, QMetaType, QObject, QUrl
   from . import QQmlSourceLocation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QMetaType = WAIT['QMetaType']
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,28 +56,24 @@ class Function(QV4.FunctionData):
   -----------
 
   Every function of Qt's QV4::Function that has a ritual and that Python can
-  call so far, 17 names in all: 'executableCompilationUnit', 'runtimeString',
+  call so far, 18 names in all: 'executableCompilationUnit', 'runtimeString',
   'call', 'create', 'destroy', 'mark', 'updateInternalClass', 'name',
-  'sourceFile', 'finalUrl', 'isStrict', 'isArrowFunction', 'isGenerator',
-  'isClosureWrapper', 'sourceLocation', 'nestedFunction', 'isJittable'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QV4::Function that Python can read are attributes, 6 in all:
-  'compiledFunction', 'codeData', 'interpreterCallCount', 'nFormals', 'kind',
-  'detectedInjectedParameters'; see the section 'NAMESPACE'.
+  'prettyName', 'sourceFile', 'finalUrl', 'isStrict', 'isArrowFunction',
+  'isGenerator', 'isClosureWrapper', 'sourceLocation', 'nestedFunction',
+  'isJittable'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QV4::Function that Python can read are attributes, 7
+  in all: 'compiledFunction', 'codeData', 'codeRef', 'interpreterCallCount',
+  'nFormals', 'kind', 'detectedInjectedParameters'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::Function::~Function()': the destructor: Python never removes a
     C++ QV4::Function.
-  - Qt's 'bool QV4::Function::call(QObject *thisObject, void **a, const
-    QMetaType *types, int argc, ExecutionContext *context)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QString QV4::Function::prettyName(const Function *function, const
-    void *address)': names 'void', which has no cute class yet.
-  - Qt's 'reads the data member JSC::MacroAssemblerCodeRef *
-    QV4::Function::codeRef': gives 'JSC::MacroAssemblerCodeRef', which has no
-    cute class yet.
+  - Qt's 'writes the data member JSC::MacroAssemblerCodeRef *
+    QV4::Function::codeRef': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -87,9 +86,6 @@ class Function(QV4.FunctionData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Function.
-  - Each name of Qt's QV4::Function that has no cute function yet,
-    'prettyName', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Function, each a class in here as in
@@ -530,6 +526,43 @@ class Function(QV4.FunctionData):
     )
     return Function._cuteAt(address)
 
+  @staticmethod
+  @overload(THIS, object)
+  @overload(NoneType, object)
+  def prettyName(function: Optional[Function], address: object) -> str:
+    """
+    Calls Qt's 'QString QV4::Function::prettyName(const Function *function,
+    const void *address)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-function.html#prettyName
+
+    Parameters
+    ----------
+
+    function : Optional[Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    address : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QV4::Function::prettyName(const Function *function, const void
+    #      *address)
+    address = CuteMixin._memoryOf(address, None, False)
+    return Rituals.call(
+        'ritual_ZN3QV48Function10prettyNameEPKS0_PKv',
+        CuteMixin._addressOf(function), address[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,6 +583,7 @@ class Function(QV4.FunctionData):
   #  function writing it, and writing it is refused.
   compiledFunction = Field()
   codeData = Field()
+  codeRef = Field()
   interpreterCallCount = Field()
   nFormals = Field()
   kind = Field()
@@ -582,6 +616,16 @@ class Function(QV4.FunctionData):
     #  reads the data member const char * QV4::Function::codeData
     chars = self.uglySide.call('ritual_get_3QV48Function8codeData')
     return None if not chars else ctypes.string_at(chars).decode()
+
+  @codeRef.GET
+  def _getCodeRef(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'JSC::MacroAssemblerCodeRef *
+    QV4::Function::codeRef'.
+    """
+    #  reads the data member JSC::MacroAssemblerCodeRef *
+    #      QV4::Function::codeRef
+    return self.uglySide.call('ritual_get_3QV48Function7codeRef')
 
   @interpreterCallCount.GET
   def _getInterpreterCallCount(self) -> int:
@@ -1064,6 +1108,63 @@ class Function(QV4.FunctionData):
         self._addressOf(context),
     )
 
+  @overload(QObject, object, QMetaType, int, WAIT['QV4.ExecutionContext'])
+  @overload(QObject, object, QMetaType, int, NoneType)
+  @overload(QObject, object, NoneType, int, WAIT['QV4.ExecutionContext'])
+  @overload(QObject, object, NoneType, int, NoneType)
+  @overload(NoneType, object, QMetaType, int, WAIT['QV4.ExecutionContext'])
+  @overload(NoneType, object, QMetaType, int, NoneType)
+  @overload(NoneType, object, NoneType, int, WAIT['QV4.ExecutionContext'])
+  @overload(NoneType, object, NoneType, int, NoneType)
+  def call(
+      self,
+      thisObject: Optional[QObject],
+      a: object,
+      types: Optional[QMetaType],
+      argc: int,
+      context: Optional[QV4.ExecutionContext],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Function::call(QObject *thisObject, void **a, const
+    QMetaType *types, int argc, ExecutionContext *context)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-function.html#call
+
+    Parameters
+    ----------
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+
+    context : Optional[QV4.ExecutionContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QV4::Function::call(QObject *thisObject, void **a, const
+    #      QMetaType *types, int argc, ExecutionContext *context)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN3QV48Function4callEP7QObjectPPvPK9QMetaTypeiPNS_16Executi'
+        'onContextE',
+        self._addressOf(thisObject, 'QObject'), a[0], self._addressOf(types),
+        argc, self._addressOf(context),
+    )
+
   def destroy(self) -> None:
     """
     Calls Qt's 'void QV4::Function::destroy()'.
@@ -1126,17 +1227,6 @@ class Function(QV4.FunctionData):
         'RK5QListI10QByteArrayE',
         self._addressOf(engine), self._valueOf(parameters),
     )
-
-  @staticmethod
-  def prettyName(*__, **_) -> Never:
-    """
-    Qt's 'QString QV4::Function::prettyName(const Function *function, const
-    void *address)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Function.prettyName' has no cute function yet. Qt's 'QString "
-        "QV4::Function::prettyName(const Function *function, const void "
-        "*address)': names 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QV4::Function *>': the list of QV4::Function, which

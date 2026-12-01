@@ -14,18 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtGui import QClipboard, QInputControl, QTextLine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QChar, QMetaObject, QPoint, QRect, QTimerEvent
   from ..QtGui import QFont, QInputMethodEvent, QKeyEvent, QPainter, QPalette
@@ -64,7 +65,7 @@ class QWidgetLineControl(QInputControl):
   -----------
 
   Every function of Qt's QWidgetLineControl that has a ritual and that Python
-  can call so far, 135 names in all: 'metaObject', 'tr',
+  can call so far, 136 names in all: 'metaObject', 'tr',
   'setAccessibleObject', 'accessibleObject', 'nextMaskBlank',
   'prevMaskBlank', 'isUndoAvailable', 'isRedoAvailable', 'clearUndo',
   'isModified', 'setModified', 'allSelected', 'hasSelectedText', 'width',
@@ -91,22 +92,23 @@ class QWidgetLineControl(QInputControl):
   'internalSetText', 'updateDisplayText', 'internalInsert', 'internalDelete',
   'internalDeselect', 'internalUndo', 'internalRedo',
   'emitCursorPositionChanged', 'finishChange', 'advanceToEnabledItem',
-  'separate', 'parseInputMask', 'isValidInput', 'maskString', 'clearString',
-  'stripString', 'findInMask', 'cancelPasswordEchoTimer', 'redoTextLayout',
-  'cursorPositionChanged', 'selectionChanged', 'displayTextChanged',
-  'textChanged', 'textEdited', 'resetInputContext', 'updateMicroFocus',
-  'accepted', 'editingFinished', 'updateNeeded', 'inputRejected',
-  'timerEvent', '_q_deleteSelected'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QWidgetLineControl that Python can
-  read are attributes, 33 in all: 'm_text', 'm_palette', 'm_cursor',
-  'm_preeditCursor', 'm_cursorWidth', 'm_layoutDirection', 'm_hideCursor',
-  'm_separator', 'm_readOnly', 'm_dragEnabled', 'm_echoMode', 'm_textDirty',
-  'm_selDirty', 'm_validInput', 'm_blinkStatus', 'm_blinkEnabled',
-  'm_ascent', 'm_maxLength', 'm_lastCursorPos', 'm_transactions',
-  'm_tripleClick', 'm_cancelText', 'm_inputMask', 'm_blank',
-  'm_modifiedState', 'm_undoState', 'm_selstart', 'm_selend',
-  'm_passwordEchoEditing', 'm_passwordCharacter', 'm_passwordMaskDelay',
-  'm_keyboardScheme', 'm_accessibleObject'; see the section 'NAMESPACE'.
+  'addCommand', 'separate', 'parseInputMask', 'isValidInput', 'maskString',
+  'clearString', 'stripString', 'findInMask', 'cancelPasswordEchoTimer',
+  'redoTextLayout', 'cursorPositionChanged', 'selectionChanged',
+  'displayTextChanged', 'textChanged', 'textEdited', 'resetInputContext',
+  'updateMicroFocus', 'accepted', 'editingFinished', 'updateNeeded',
+  'inputRejected', 'timerEvent', '_q_deleteSelected'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QWidgetLineControl that Python can read are attributes, 33 in all:
+  'm_text', 'm_palette', 'm_cursor', 'm_preeditCursor', 'm_cursorWidth',
+  'm_layoutDirection', 'm_hideCursor', 'm_separator', 'm_readOnly',
+  'm_dragEnabled', 'm_echoMode', 'm_textDirty', 'm_selDirty', 'm_validInput',
+  'm_blinkStatus', 'm_blinkEnabled', 'm_ascent', 'm_maxLength',
+  'm_lastCursorPos', 'm_transactions', 'm_tripleClick', 'm_cancelText',
+  'm_inputMask', 'm_blank', 'm_modifiedState', 'm_undoState', 'm_selstart',
+  'm_selend', 'm_passwordEchoEditing', 'm_passwordCharacter',
+  'm_passwordMaskDelay', 'm_keyboardScheme', 'm_accessibleObject'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,8 +119,6 @@ class QWidgetLineControl(QInputControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QWidgetLineControl::~QWidgetLineControl()': the destructor: Python
     never removes a C++ QWidgetLineControl.
-  - Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)': names
-    'QWidgetLineControl::Command', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -139,13 +139,24 @@ class QWidgetLineControl(QInputControl):
   - Qt tells when it has removed the C++ QWidgetLineControl. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWidgetLineControl that has no cute function yet,
-    'addCommand', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QWidgetLineControl, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class CommandType(CuteNum):
+    """
+    The enum 'QWidgetLineControl::CommandType' of Qt, with the 7 names Qt
+    gives in it.
+    """
+
+    Separator = Kee[int](0)
+    Insert = Kee[int](1)
+    Remove = Kee[int](2)
+    Delete = Kee[int](3)
+    RemoveSelection = Kee[int](4)
+    DeleteSelection = Kee[int](5)
+    SetSelection = Kee[int](6)
 
   class DrawFlags(CuteNum):
     """
@@ -157,6 +168,557 @@ class QWidgetLineControl(QInputControl):
     DrawSelections = Kee[int](2)
     DrawCursor = Kee[int](4)
     DrawAll = Kee[int](7)
+
+  #  The classes Qt writes inside QWidgetLineControl, each a class in here as
+  #  in C++.
+
+  class Command(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWidgetLineControl::Command: a plain Python object
+    standing in front of one C++ QWidgetLineControl::Command.
+
+    C++ hands a QWidgetLineControl::Command around as a copy, so every C++
+    QWidgetLineControl::Command behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWidgetLineControl::Command yet. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QWidgetLineControl::Command that Python can read are attributes, 5 in
+    all: 'type', 'uc', 'pos', 'selStart', 'selEnd'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWidgetLineControl::Command::Command(CommandType t, int p, QChar
+      c, int ss, int se)': names the enum 'QWidgetLineControl::CommandType',
+      whose class cannot be named here.
+    - Qt's 'QWidgetLineControl::Command::~Command()': the destructor: Python
+      removes its C++ QWidgetLineControl::Command by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QWidgetLineControl::Command is created at the first use, not by
+      'QWidgetLineControl::Command(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWidgetLineControl::Command back gives a copy the
+      ritual made for Python, in a new cute QWidgetLineControl::Command.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWidgetLineControl::Command'
+
+    #  Qt's '~QWidgetLineControl::Command()'. Naming it makes this a value
+    #  class: Python owns every C++ QWidgetLineControl::Command behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN18QWidgetLineControl7CommandD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QWidgetLineControl::Command, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
+    uc = Field()
+    pos = Field()
+    selStart = Field()
+    selEnd = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.GET
+    def _getType(self) -> int:
+      """
+      Reads Qt's data member 'uint QWidgetLineControl::Command::type'.
+      """
+      #  reads the data member uint QWidgetLineControl::Command::type
+      return self.uglySide.call(
+          'ritual_get_18QWidgetLineControl7Command4type',
+      )
+
+    @uc.GET
+    def _getUc(self) -> QChar:
+      """
+      Reads Qt's data member 'QChar QWidgetLineControl::Command::uc' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QWidgetLineControl::Command. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QChar QWidgetLineControl::Command::uc
+      address = self.uglySide.call(
+          'ritual_get_18QWidgetLineControl7Command2uc',
+      )
+      from ..QtCore import QChar
+      return QChar._cuteInside(address, self)
+
+    @pos.GET
+    def _getPos(self) -> int:
+      """
+      Reads Qt's data member 'int QWidgetLineControl::Command::pos'.
+      """
+      #  reads the data member int QWidgetLineControl::Command::pos
+      return self.uglySide.call(
+          'ritual_get_18QWidgetLineControl7Command3pos',
+      )
+
+    @selStart.GET
+    def _getSelStart(self) -> int:
+      """
+      Reads Qt's data member 'int QWidgetLineControl::Command::selStart'.
+      """
+      #  reads the data member int QWidgetLineControl::Command::selStart
+      return self.uglySide.call(
+          'ritual_get_18QWidgetLineControl7Command8selStart',
+      )
+
+    @selEnd.GET
+    def _getSelEnd(self) -> int:
+      """
+      Reads Qt's data member 'int QWidgetLineControl::Command::selEnd'.
+      """
+      #  reads the data member int QWidgetLineControl::Command::selEnd
+      return self.uglySide.call(
+          'ritual_get_18QWidgetLineControl7Command6selEnd',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QWidgetLineControl::Command::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('type', value, int)
+      #  writes the data member uint QWidgetLineControl::Command::type
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl7Command4type', value,
+      )
+
+    @uc.SET
+    def _setUc(self, value: QChar) -> None:
+      """
+      Writes Qt's data member 'QChar QWidgetLineControl::Command::uc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QChar
+      if not isinstance(value, QChar):
+        raise TypeException('uc', value, QChar)
+      #  writes the data member QChar QWidgetLineControl::Command::uc
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl7Command2uc', self._valueOf(value),
+      )
+
+    @pos.SET
+    def _setPos(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QWidgetLineControl::Command::pos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pos', value, int)
+      #  writes the data member int QWidgetLineControl::Command::pos
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl7Command3pos', value,
+      )
+
+    @selStart.SET
+    def _setSelStart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QWidgetLineControl::Command::selStart'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selStart', value, int)
+      #  writes the data member int QWidgetLineControl::Command::selStart
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl7Command8selStart', value,
+      )
+
+    @selEnd.SET
+    def _setSelEnd(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QWidgetLineControl::Command::selEnd'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selEnd', value, int)
+      #  writes the data member int QWidgetLineControl::Command::selEnd
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl7Command6selEnd', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Command:
+      """
+      Gives a new QWidgetLineControl::Command made by Qt's copy constructor:
+      a C++ QWidgetLineControl::Command of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QWidgetLineControl.Command(self)
+
+    def __deepcopy__(self, memo: dict) -> Command:
+      """As '__copy__': C++ copies a QWidgetLineControl::Command whole."""
+      return QWidgetLineControl.Command(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(self, other: QWidgetLineControl.Command) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWidgetLineControl::Command::Command(const QWidgetLineControl::Command
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwidgetlinecontrol-command.html#Command
+
+      Parameters
+      ----------
+
+      other : QWidgetLineControl.Command
+        Passed on as a value: Qt reads the C++ QWidgetLineControl::Command,
+        which stays Python's own.
+      """
+      #  QWidgetLineControl::Command::Command(const
+      #      QWidgetLineControl::Command &other)
+      self._noteCreation(QWidgetLineControl.Command, lambda: Rituals.call(
+          'ritual_ZN18QWidgetLineControl7CommandC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class MaskInputData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWidgetLineControl::MaskInputData: a plain Python
+    object standing in front of one C++ QWidgetLineControl::MaskInputData.
+
+    C++ hands a QWidgetLineControl::MaskInputData around as a copy, so every
+    C++ QWidgetLineControl::MaskInputData behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWidgetLineControl::MaskInputData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWidgetLineControl::MaskInputData that Python can read are attributes, 3
+    in all: 'maskChar', 'separator', 'caseMode'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWidgetLineControl::MaskInputData::~MaskInputData()': the
+      destructor: Python removes its C++ QWidgetLineControl::MaskInputData by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QWidgetLineControl::MaskInputData is created at the first use,
+      not by 'QWidgetLineControl::MaskInputData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWidgetLineControl::MaskInputData back gives a copy
+      the ritual made for Python, in a new cute
+      QWidgetLineControl::MaskInputData.
+    """
+
+    #  The enums Qt writes inside QWidgetLineControl::MaskInputData, each a
+    #  class in here as in C++, and the names Qt has for the combinations of
+    #  its flags enums.
+
+    class Casemode(CuteNum):
+      """
+      The enum 'QWidgetLineControl::MaskInputData::Casemode' of Qt, with the
+      3 names Qt gives in it.
+      """
+
+      NoCaseMode = Kee[int](0)
+      Upper = Kee[int](1)
+      Lower = Kee[int](2)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWidgetLineControl::MaskInputData'
+
+    #  Qt's '~QWidgetLineControl::MaskInputData()'. Naming it makes this a
+    #  value class: Python owns every C++ QWidgetLineControl::MaskInputData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN18QWidgetLineControl13MaskInputDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QWidgetLineControl::MaskInputData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    maskChar = Field()
+    separator = Field()
+    caseMode = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @maskChar.GET
+    def _getMaskChar(self) -> QChar:
+      """
+      Reads Qt's data member 'QChar
+      QWidgetLineControl::MaskInputData::maskChar' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QWidgetLineControl::MaskInputData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QChar
+      #      QWidgetLineControl::MaskInputData::maskChar
+      address = self.uglySide.call(
+          'ritual_get_18QWidgetLineControl13MaskInputData8maskChar',
+      )
+      from ..QtCore import QChar
+      return QChar._cuteInside(address, self)
+
+    @separator.GET
+    def _getSeparator(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWidgetLineControl::MaskInputData::separator'.
+      """
+      #  reads the data member bool
+      #      QWidgetLineControl::MaskInputData::separator
+      return self.uglySide.call(
+          'ritual_get_18QWidgetLineControl13MaskInputData9separator',
+      )
+
+    @caseMode.GET
+    def _getCaseMode(self) -> Casemode:
+      """
+      Reads Qt's data member 'QWidgetLineControl::MaskInputData::Casemode
+      QWidgetLineControl::MaskInputData::caseMode'.
+      """
+      #  reads the data member Casemode
+      #      QWidgetLineControl::MaskInputData::caseMode
+      return QWidgetLineControl.MaskInputData.Casemode(self.uglySide.call(
+          'ritual_get_18QWidgetLineControl13MaskInputData8caseMode',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @maskChar.SET
+    def _setMaskChar(self, value: QChar) -> None:
+      """
+      Writes Qt's data member 'QChar
+      QWidgetLineControl::MaskInputData::maskChar'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QChar
+      if not isinstance(value, QChar):
+        raise TypeException('maskChar', value, QChar)
+      #  writes the data member QChar
+      #      QWidgetLineControl::MaskInputData::maskChar
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl13MaskInputData8maskChar',
+          self._valueOf(value),
+      )
+
+    @separator.SET
+    def _setSeparator(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWidgetLineControl::MaskInputData::separator'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('separator', value, bool)
+      #  writes the data member bool
+      #      QWidgetLineControl::MaskInputData::separator
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl13MaskInputData9separator', value,
+      )
+
+    @caseMode.SET
+    def _setCaseMode(self, value: Casemode) -> None:
+      """
+      Writes Qt's data member 'QWidgetLineControl::MaskInputData::Casemode
+      QWidgetLineControl::MaskInputData::caseMode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QWidgetLineControl.MaskInputData.Casemode):
+        raise TypeException(
+            'caseMode', value, QWidgetLineControl.MaskInputData.Casemode)
+      #  writes the data member Casemode
+      #      QWidgetLineControl::MaskInputData::caseMode
+      self.uglySide.call(
+          'ritual_set_18QWidgetLineControl13MaskInputData8caseMode',
+          value.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MaskInputData:
+      """
+      Gives a new QWidgetLineControl::MaskInputData made by Qt's copy
+      constructor: a C++ QWidgetLineControl::MaskInputData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWidgetLineControl.MaskInputData(self)
+
+    def __deepcopy__(self, memo: dict) -> MaskInputData:
+      """As '__copy__': C++ copies a QWidgetLineControl::MaskInputData whole."""
+      return QWidgetLineControl.MaskInputData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWidgetLineControl::MaskInputData::MaskInputData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwidgetlinecontrol-maskinputdata.html
+      """
+      #  QWidgetLineControl::MaskInputData::MaskInputData()
+      self._noteCreation(
+          QWidgetLineControl.MaskInputData, lambda: Rituals.call(
+              'ritual_ZN18QWidgetLineControl13MaskInputDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QWidgetLineControl.MaskInputData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWidgetLineControl::MaskInputData::MaskInputData(const
+      QWidgetLineControl::MaskInputData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwidgetlinecontrol-maskinputdata.html
+
+      Parameters
+      ----------
+
+      other : QWidgetLineControl.MaskInputData
+        Passed on as a value: Qt reads the C++
+        QWidgetLineControl::MaskInputData, which stays Python's own.
+      """
+      #  QWidgetLineControl::MaskInputData::MaskInputData(const
+      #      QWidgetLineControl::MaskInputData &other)
+      self._noteCreation(
+          QWidgetLineControl.MaskInputData, lambda: Rituals.call(
+              'ritual_ZN18QWidgetLineControl13MaskInputDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,6 +774,13 @@ class QWidgetLineControl(QInputControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidgetLineControl'
+  #  The signals Qt declares in QWidgetLineControl, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'cursorPositionChanged', 'selectionChanged', 'displayTextChanged',
+      'textChanged', 'textEdited', 'resetInputContext', 'updateMicroFocus',
+      'accepted', 'editingFinished', 'updateNeeded', 'inputRejected',
+  )
 
   #  What C++ makes a QWidgetLineControl of, unasked, where a
   #  QWidgetLineControl is taken: the one argument of each constructor Qt
@@ -3177,6 +3746,26 @@ class QWidgetLineControl(QInputControl):
         'ritual_ZN18QWidgetLineControl20advanceToEnabledItemEi', dir,
     )
 
+  @overload(Command)
+  def addCommand(self, cmd: Command) -> None:
+    """
+    Calls Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidgetlinecontrol.html#addCommand
+
+    Parameters
+    ----------
+
+    cmd : Command
+      Passed on as a value: Qt reads the C++ QWidgetLineControl::Command,
+      which stays Python's own.
+    """
+    #  void QWidgetLineControl::addCommand(const Command &cmd)
+    self.uglySide.call(
+        'ritual_ZN18QWidgetLineControl10addCommandERKNS_7CommandE',
+        self._valueOf(cmd),
+    )
+
   def separate(self) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::separate()'.
@@ -3408,14 +3997,3 @@ class QWidgetLineControl(QInputControl):
     """
     #  void QWidgetLineControl::_q_deleteSelected()
     self.uglySide.call('ritual_ZN18QWidgetLineControl17_q_deleteSelectedEv')
-
-  @staticmethod
-  def addCommand(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)': names
-    'QWidgetLineControl::Command', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetLineControl.addCommand' has no cute function yet. Qt's "
-        "'void QWidgetLineControl::addCommand(const Command &cmd)': names "
-        "'QWidgetLineControl::Command', which has no cute class yet.")

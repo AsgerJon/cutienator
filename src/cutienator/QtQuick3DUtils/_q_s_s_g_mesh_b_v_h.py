@@ -38,8 +38,8 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMeshBVH that has a ritual and that Python can
-  call so far, 3 names in all: 'newHandle', 'mutableValue', 'value'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  call so far, 4 names in all: 'newHandle', 'getNodeIndex', 'mutableValue',
+  'value'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +52,6 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
     'std::vector<QSSGMeshBVHNode::Handle>', which has no cute class yet.
   - Qt's 'const QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives
     'std::vector<QSSGMeshBVHNode>', which has no cute class yet.
-  - Qt's 'size_t QSSGMeshBVH::getNodeIndex(size_t idx, FallbackIndex op)
-    const': names the enum 'QSSGMeshBVHNode::FallbackIndex', whose class
-    cannot be named here.
 
   What to expect
   --------------
@@ -68,9 +65,9 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGMeshBVH back gives a copy the ritual made for
     Python, in a new cute QSSGMeshBVH.
-  - Each name of Qt's QSSGMeshBVH that has no cute function yet,
-    'getNodeIndex', 'nodes', 'roots', 'triangles', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QSSGMeshBVH that has no cute function yet, 'nodes',
+    'roots', 'triangles', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +97,30 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, QSSGMeshBVHNode.FallbackIndex)
+  def getNodeIndex(self, idx: int, op: QSSGMeshBVHNode.FallbackIndex) -> int:
+    """
+    Calls Qt's 'size_t QSSGMeshBVH::getNodeIndex(size_t idx, FallbackIndex
+    op) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmeshbvh.html#getNodeIndex
+
+    Parameters
+    ----------
+
+    idx : int
+      Passed on as it is.
+
+    op : QSSGMeshBVHNode.FallbackIndex
+      Passed on as its number.
+    """
+    #  size_t QSSGMeshBVH::getNodeIndex(size_t idx, FallbackIndex op) const
+    return self.uglySide.call(
+        'ritual_ZNK11QSSGMeshBVH12getNodeIndexEmN15QSSGMeshBVHNode13Fallbac'
+        'kIndexE',
+        idx, op.value,
+    )
 
   @overload(int)
   def value(self, idx: int) -> QSSGMeshBVHNode:
@@ -248,19 +269,6 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QSSGMeshBVH12mutableValueEx', idx,
     )
     return QSSGMeshBVHNode._cuteAt(address)
-
-  @staticmethod
-  def getNodeIndex(*__, **_) -> Never:
-    """
-    Qt's 'size_t QSSGMeshBVH::getNodeIndex(size_t idx, FallbackIndex op)
-    const': names the enum 'QSSGMeshBVHNode::FallbackIndex', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMeshBVH.getNodeIndex' has no cute function yet. Qt's 'size_t "
-        "QSSGMeshBVH::getNodeIndex(size_t idx, FallbackIndex op) const': "
-        "names the enum 'QSSGMeshBVHNode::FallbackIndex', whose class "
-        "cannot be named here.")
 
   @staticmethod
   def nodes(*__, **_) -> Never:

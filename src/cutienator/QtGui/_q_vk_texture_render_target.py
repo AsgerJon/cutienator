@@ -43,21 +43,22 @@ class QVkTextureRenderTarget(QRhiTextureRenderTarget):
   'devicePixelRatio', 'sampleCount', 'newCompatibleRenderPassDescriptor',
   'create'. None can be made from Python: one comes out of a function of
   another class that gives one back. The data members of Qt's
-  QVkTextureRenderTarget that Python can read are attributes, 2 in all: 'd',
-  'lastActiveFrameSlot'; see the section 'NAMESPACE'.
+  QVkTextureRenderTarget that Python can read are attributes, 5 in all: 'd',
+  'dsv', 'resdsv', 'shadingRateMapView', 'lastActiveFrameSlot'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkTextureRenderTarget::~QVkTextureRenderTarget()': the destructor:
     Python never removes a C++ QVkTextureRenderTarget.
-  - Qt's 'reads the data member VkImageView QVkTextureRenderTarget::dsv':
-    gives 'VkImageView', which has no cute class yet.
-  - Qt's 'reads the data member VkImageView QVkTextureRenderTarget::resdsv':
-    gives 'VkImageView', which has no cute class yet.
-  - Qt's 'reads the data member VkImageView
-    QVkTextureRenderTarget::shadingRateMapView': gives 'VkImageView', which
-    has no cute class yet.
+  - Qt's 'writes the data member VkImageView QVkTextureRenderTarget::dsv': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImageView QVkTextureRenderTarget::resdsv':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImageView
+    QVkTextureRenderTarget::shadingRateMapView': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -108,6 +109,9 @@ class QVkTextureRenderTarget(QRhiTextureRenderTarget):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   d = Field()
+  dsv = Field()
+  resdsv = Field()
+  shadingRateMapView = Field()
   lastActiveFrameSlot = Field()
 
   #  Virtual Variables
@@ -128,6 +132,34 @@ class QVkTextureRenderTarget(QRhiTextureRenderTarget):
     address = self.uglySide.call('ritual_get_22QVkTextureRenderTarget1d')
     from . import QVkRenderTargetData
     return QVkRenderTargetData._cuteInside(address, self)
+
+  @dsv.GET
+  def _getDsv(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView QVkTextureRenderTarget::dsv'.
+    """
+    #  reads the data member VkImageView QVkTextureRenderTarget::dsv
+    return self.uglySide.call('ritual_get_22QVkTextureRenderTarget3dsv')
+
+  @resdsv.GET
+  def _getResdsv(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView QVkTextureRenderTarget::resdsv'.
+    """
+    #  reads the data member VkImageView QVkTextureRenderTarget::resdsv
+    return self.uglySide.call('ritual_get_22QVkTextureRenderTarget6resdsv')
+
+  @shadingRateMapView.GET
+  def _getShadingRateMapView(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView
+    QVkTextureRenderTarget::shadingRateMapView'.
+    """
+    #  reads the data member VkImageView
+    #      QVkTextureRenderTarget::shadingRateMapView
+    return self.uglySide.call(
+        'ritual_get_22QVkTextureRenderTarget18shadingRateMapView',
+    )
 
   @lastActiveFrameSlot.GET
   def _getLastActiveFrameSlot(self) -> int:

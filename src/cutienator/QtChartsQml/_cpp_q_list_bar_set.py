@@ -16,8 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 
@@ -66,6 +67,27 @@ class CppQListBarSet(CuteMixin, metaclass=MetaCute):
   - A function giving a CppQListBarSet back gives a copy the ritual made for
     Python, in a new cute CppQListBarSet.
   """
+
+  #  The enums Qt writes inside CppQListBarSet, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'CppQListBarSet::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  class QmlIsSequence(CuteNum, scoped=True):
+    """
+    The enum 'CppQListBarSet::QmlIsSequence' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

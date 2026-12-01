@@ -53,9 +53,9 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuick3DPhysicsMesh that has a ritual and that
   Python can call so far, 2 names in all: 'ref', 'deref'. It can be made from
   Python, in 3 ways; see '__init__'. The data members of Qt's
-  QQuick3DPhysicsMesh that Python can read are attributes, 5 in all:
-  'm_meshPath', 'm_meshGeometry', 'm_ssgMesh', 'm_posOffset', 'refCount'; see
-  the section 'NAMESPACE'.
+  QQuick3DPhysicsMesh that Python can read are attributes, 7 in all:
+  'm_meshPath', 'm_meshGeometry', 'm_ssgMesh', 'm_posOffset', 'm_convexMesh',
+  'm_triangleMesh', 'refCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +63,12 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DPhysicsMesh::~QQuick3DPhysicsMesh()': the destructor:
     Python removes its C++ QQuick3DPhysicsMesh by it, and has no other use
     for it.
-  - Qt's 'reads the data member physx::PxConvexMesh *
-    QQuick3DPhysicsMesh::m_convexMesh': gives 'physx::PxConvexMesh', which
-    has no cute class yet.
-  - Qt's 'reads the data member physx::PxTriangleMesh *
-    QQuick3DPhysicsMesh::m_triangleMesh': gives 'physx::PxTriangleMesh',
-    which has no cute class yet.
+  - Qt's 'writes the data member physx::PxConvexMesh *
+    QQuick3DPhysicsMesh::m_convexMesh': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member physx::PxTriangleMesh *
+    QQuick3DPhysicsMesh::m_triangleMesh': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -148,6 +148,8 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   m_meshGeometry = Field()
   m_ssgMesh = Field()
   m_posOffset = Field()
+  m_convexMesh = Field()
+  m_triangleMesh = Field()
   refCount = Field()
 
   #  Virtual Variables
@@ -200,6 +202,30 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     #  reads the data member int QQuick3DPhysicsMesh::m_posOffset
     return self.uglySide.call(
         'ritual_get_19QQuick3DPhysicsMesh11m_posOffset',
+    )
+
+  @m_convexMesh.GET
+  def _getM_convexMesh(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxConvexMesh *
+    QQuick3DPhysicsMesh::m_convexMesh'.
+    """
+    #  reads the data member physx::PxConvexMesh *
+    #      QQuick3DPhysicsMesh::m_convexMesh
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DPhysicsMesh12m_convexMesh',
+    )
+
+  @m_triangleMesh.GET
+  def _getM_triangleMesh(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxTriangleMesh *
+    QQuick3DPhysicsMesh::m_triangleMesh'.
+    """
+    #  reads the data member physx::PxTriangleMesh *
+    #      QQuick3DPhysicsMesh::m_triangleMesh
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DPhysicsMesh14m_triangleMesh',
     )
 
   @refCount.GET
@@ -444,15 +470,16 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     Qt's 'physx::PxConvexMesh
     *QQuick3DPhysicsMesh::convexMeshGeometrySource()': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValidPositionLayout'.
+    file: no type named 'PxConvexMeshDesc' in namespace 'physx'; did you mean
+    'PxConvexMesh'?.
     """
     raise NotImplementedError(
         "'QQuick3DPhysicsMesh.convexMeshGeometrySource' has no cute "
         "function yet. Qt's 'physx::PxConvexMesh "
         "*QQuick3DPhysicsMesh::convexMeshGeometrySource()': Qt's library "
         "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'isValidPositionLayout'.")
+        "apart from its file: no type named 'PxConvexMeshDesc' in namespace "
+        "'physx'; did you mean 'PxConvexMesh'?.")
 
   @staticmethod
   def convexMeshQmlSource(*__, **_) -> Never:
@@ -524,15 +551,16 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     Qt's 'physx::PxTriangleMesh
     *QQuick3DPhysicsMesh::triangleMeshGeometrySource()': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'attributeBySemantic'.
+    file: no type named 'PxTriangleMeshDesc' in namespace 'physx'; did you
+    mean 'PxTriangleMesh'?.
     """
     raise NotImplementedError(
         "'QQuick3DPhysicsMesh.triangleMeshGeometrySource' has no cute "
         "function yet. Qt's 'physx::PxTriangleMesh "
         "*QQuick3DPhysicsMesh::triangleMeshGeometrySource()': Qt's library "
         "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'attributeBySemantic'.")
+        "apart from its file: no type named 'PxTriangleMeshDesc' in "
+        "namespace 'physx'; did you mean 'PxTriangleMesh'?.")
 
   @staticmethod
   def triangleMeshQmlSource(*__, **_) -> Never:
@@ -540,12 +568,13 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     Qt's 'physx::PxTriangleMesh
     *QQuick3DPhysicsMesh::triangleMeshQmlSource()': Qt's library has no name
     for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'isValidPositionLayout'.
+    no type named 'PxTriangleMeshDesc' in namespace 'physx'; did you mean
+    'PxTriangleMesh'?.
     """
     raise NotImplementedError(
         "'QQuick3DPhysicsMesh.triangleMeshQmlSource' has no cute function "
         "yet. Qt's 'physx::PxTriangleMesh "
         "*QQuick3DPhysicsMesh::triangleMeshQmlSource()': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'isValidPositionLayout'.")
+        "from its file: no type named 'PxTriangleMeshDesc' in namespace "
+        "'physx'; did you mean 'PxTriangleMesh'?.")

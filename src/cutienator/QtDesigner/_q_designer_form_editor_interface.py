@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QIcon
@@ -73,19 +73,20 @@ class QDesignerFormEditorInterface(QObject):
   -----------
 
   Every function of Qt's QDesignerFormEditorInterface that has a ritual and
-  that Python can call so far, 41 names in all: 'metaObject', 'tr',
+  that Python can call so far, 43 names in all: 'metaObject', 'tr',
   'extensionManager', 'topLevel', 'widgetBox', 'propertyEditor',
   'objectInspector', 'formWindowManager', 'widgetDataBase', 'metaDataBase',
   'promotion', 'widgetFactory', 'actionEditor', 'integration',
   'pluginManager', 'introspection', 'dialogGui', 'settingsManager',
-  'resourceLocation', 'resourceModel', 'optionsPages', 'setTopLevel',
-  'setWidgetBox', 'setPropertyEditor', 'setObjectInspector',
+  'resourceLocation', 'resourceModel', 'gradientManager', 'optionsPages',
+  'setTopLevel', 'setWidgetBox', 'setPropertyEditor', 'setObjectInspector',
   'setPluginManager', 'setActionEditor', 'setIntegration',
   'setIntrospection', 'setDialogGui', 'setSettingsManager',
-  'setResourceModel', 'setOptionsPages', 'pluginInstances', 'createIcon',
-  'setFormManager', 'setMetaDataBase', 'setWidgetDataBase', 'setPromotion',
-  'setWidgetFactory', 'setExtensionManager'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setResourceModel', 'setGradientManager', 'setOptionsPages',
+  'pluginInstances', 'createIcon', 'setFormManager', 'setMetaDataBase',
+  'setWidgetDataBase', 'setPromotion', 'setWidgetFactory',
+  'setExtensionManager'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,11 +97,6 @@ class QDesignerFormEditorInterface(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerFormEditorInterface::~QDesignerFormEditorInterface()': the
     destructor: Python never removes a C++ QDesignerFormEditorInterface.
-  - Qt's 'QtGradientManager *QDesignerFormEditorInterface::gradientManager()
-    const': gives 'QtGradientManager', which has no cute class yet.
-  - Qt's 'void
-    QDesignerFormEditorInterface::setGradientManager(QtGradientManager
-    *manager)': names 'QtGradientManager', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -121,9 +117,6 @@ class QDesignerFormEditorInterface(QObject):
   - Qt tells when it has removed the C++ QDesignerFormEditorInterface. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDesignerFormEditorInterface that has no cute function
-    yet, 'gradientManager', 'setGradientManager', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,6 +654,27 @@ class QDesignerFormEditorInterface(QObject):
     from . import QtResourceModel
     return QtResourceModel._cuteAt(address)
 
+  def gradientManager(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtGradientManager
+    *QDesignerFormEditorInterface::gradientManager() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#gradientManager
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtGradientManager *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QtGradientManager *QDesignerFormEditorInterface::gradientManager()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK28QDesignerFormEditorInterface15gradientManagerEv',
+    )
+
   def optionsPages(self) -> QList[QDesignerOptionsPageInterface]:
     """
     Calls Qt's 'QList<QDesignerOptionsPageInterface *>
@@ -1010,6 +1024,34 @@ class QDesignerFormEditorInterface(QObject):
         self._addressOf(model),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def setGradientManager(self, manager: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QDesignerFormEditorInterface::setGradientManager(QtGradientManager
+    *manager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html
+
+    Parameters
+    ----------
+
+    manager : Optional[int]
+      The address of a 'QtGradientManager', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void
+    #      QDesignerFormEditorInterface::setGradientManager(QtGradientManager
+    #      *manager)
+    self.uglySide.call(
+        'ritual_ZN28QDesignerFormEditorInterface18setGradientManagerEP17QtG'
+        'radientManager',
+        manager,
+    )
+
   @overload(QList[QDesignerOptionsPageInterface])
   def setOptionsPages(
       self,
@@ -1265,29 +1307,3 @@ class QDesignerFormEditorInterface(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def gradientManager(*__, **_) -> Never:
-    """
-    Qt's 'QtGradientManager *QDesignerFormEditorInterface::gradientManager()
-    const': gives 'QtGradientManager', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDesignerFormEditorInterface.gradientManager' has no cute "
-        "function yet. Qt's 'QtGradientManager "
-        "*QDesignerFormEditorInterface::gradientManager() const': gives "
-        "'QtGradientManager', which has no cute class yet.")
-
-  @staticmethod
-  def setGradientManager(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDesignerFormEditorInterface::setGradientManager(QtGradientManager
-    *manager)': names 'QtGradientManager', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDesignerFormEditorInterface.setGradientManager' has no cute "
-        "function yet. Qt's 'void "
-        "QDesignerFormEditorInterface::setGradientManager(QtGradientManager "
-        "*manager)': names 'QtGradientManager', which has no cute class yet."
-    )

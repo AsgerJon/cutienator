@@ -129,6 +129,9 @@ class QClock(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QClock'
+  #  The signals Qt declares in Qt3DAnimation::QClock, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('playbackRateChanged',)
 
   #  What C++ makes a Qt3DAnimation::QClock of, unasked, where a
   #  Qt3DAnimation::QClock is taken: the one argument of each constructor Qt

@@ -138,6 +138,12 @@ class QValue3DAxis(QAbstract3DAxis):
   __qt_class__ = 'QValue3DAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in QValue3DAxis, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'segmentCountChanged', 'subSegmentCountChanged', 'labelFormatChanged',
+      'formatterChanged', 'reversedChanged',
+  )
 
   #  A C++ QValue3DAxis Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

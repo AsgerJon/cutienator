@@ -64,10 +64,9 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file; 1 leans on
-  'QQmlPropertyData.
+  3 of the 12 functions Qt declares: 1 forbidden; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file; 1
+  leans on 'QV4.
 
   What to expect
   --------------
@@ -81,8 +80,8 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
     is as in C++.
   - Python never removes the C++ QV4::Heap::QQmlTypeWrapper.
   - Each name of Qt's QV4::Heap::QQmlTypeWrapper that has no cute function
-    yet, '__init__', 'ensureConstructorsCache', 'warnIfUncreatable', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'ensureConstructorsCache', 'warnIfUncreatable', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::QQmlTypeWrapper, each a class in
@@ -319,19 +318,6 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::QQmlTypeWrapper::QQmlTypeWrapper()': the compiler
-    refuses its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QQmlTypeWrapper.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::QQmlTypeWrapper::QQmlTypeWrapper()': the compiler "
-        "refuses its ritual as it would be written here: call to deleted "
-        "function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,17 +440,18 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
     Qt's 'const QQmlPropertyData
     *QV4::Heap::QQmlTypeWrapper::ensureConstructorsCache(const QMetaObject
     *metaObject, QMetaType metaType)': leans on
-    'QQmlPropertyData::load(QMetaMethod const&)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    'QV4::Heap::QQmlTypeWrapper::warnIfUncreatable() const', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QV4.Heap.QQmlTypeWrapper.ensureConstructorsCache' has no cute "
         "function yet. Qt's 'const QQmlPropertyData "
         "*QV4::Heap::QQmlTypeWrapper::ensureConstructorsCache(const "
         "QMetaObject *metaObject, QMetaType metaType)': leans on "
-        "'QQmlPropertyData::load(QMetaMethod const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QV4::Heap::QQmlTypeWrapper::warnIfUncreatable() const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def warnIfUncreatable(*__, **_) -> Never:

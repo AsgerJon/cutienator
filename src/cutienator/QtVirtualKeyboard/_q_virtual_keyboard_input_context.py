@@ -11,8 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtGui import QInputMethodEvent
@@ -101,6 +102,19 @@ class QVirtualKeyboardInputContext(QObject):
     'RuntimeError', and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside QVirtualKeyboardInputContext, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QVirtualKeyboardInputContext::QmlIsSingleton' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +171,19 @@ class QVirtualKeyboardInputContext(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVirtualKeyboardInputContext'
+  #  The signals Qt declares in QVirtualKeyboardInputContext, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'preeditTextChanged', 'inputMethodHintsChanged',
+      'surroundingTextChanged', 'selectedTextChanged',
+      'anchorPositionChanged', 'cursorPositionChanged',
+      'anchorRectangleChanged', 'cursorRectangleChanged',
+      'shiftActiveChanged', 'capsLockActiveChanged', 'uppercaseChanged',
+      'animatingChanged', 'localeChanged', 'inputItemChanged',
+      'selectionControlVisibleChanged',
+      'anchorRectIntersectsClipRectChanged',
+      'cursorRectIntersectsClipRectChanged',
+  )
 
   #  A C++ QVirtualKeyboardInputContext Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -562,13 +589,14 @@ class QVirtualKeyboardInputContext(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
   @overload(str, QList[QInputMethodEvent.Attribute])
   @overload(str, QList[QInputMethodEvent.Attribute], int)
   @overload(str, QList[QInputMethodEvent.Attribute], int, int)
   def setPreeditText(
       self,
       text: str,
-      attributes: QList[QInputMethodEvent.Attribute],
+      attributes: Optional[QList[QInputMethodEvent.Attribute]] = None,
       replaceFrom: int = 0,
       replaceLength: int = 0,
   ) -> None:
@@ -586,10 +614,11 @@ class QVirtualKeyboardInputContext(QObject):
     text : str
       Passed on as it is: a QString is made of it for the call.
 
-    attributes : QList[QInputMethodEvent.Attribute]
+    attributes : Optional[QList[QInputMethodEvent.Attribute]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QInputMethodEvent.Attribute]()' is then passed on.
 
     replaceFrom : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -600,6 +629,8 @@ class QVirtualKeyboardInputContext(QObject):
     #  void QVirtualKeyboardInputContext::setPreeditText(const QString &text,
     #      QList<QInputMethodEvent::Attribute> attributes, int replaceFrom,
     #      int replaceLength)
+    if attributes is None:
+      attributes = QList[QInputMethodEvent.Attribute]()
     self.uglySide.call(
         'ritual_ZN28QVirtualKeyboardInputContext14setPreeditTextERK7QString'
         '5QListIN17QInputMethodEvent9AttributeEEii',

@@ -58,8 +58,7 @@ class QQuickDropEventEx(QDropEvent):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 7 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -243,13 +242,13 @@ class QQuickDropEventEx(QDropEvent):
     ----------
 
     from_ : QDropEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QDropEvent, which stays Python's
+      own.
     """
     #  void QQuickDropEventEx::copyActions(const QDropEvent &from)
     self.uglySide.call(
         'ritual_ZN17QQuickDropEventEx11copyActionsERK10QDropEvent',
-        self._addressOf(from_),
+        self._valueOf(from_),
     )
 
   @staticmethod
@@ -270,12 +269,12 @@ class QQuickDropEventEx(QDropEvent):
       object.
 
     from_ : QDropEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QDropEvent, which stays Python's
+      own.
     """
     #  void QQuickDropEventEx::copyActions(QDropEvent *to, const QDropEvent
     #      &from)
     Rituals.call(
         'ritual_ZN17QQuickDropEventEx11copyActionsEP10QDropEventRKS0_',
-        CuteMixin._addressOf(to), CuteMixin._addressOf(from_),
+        CuteMixin._addressOf(to), CuteMixin._valueOf(from_),
     )

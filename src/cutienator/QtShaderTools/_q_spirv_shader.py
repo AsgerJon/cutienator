@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtGui import QShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QString
   from ..QtGui import QShaderDescription
@@ -49,31 +49,19 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSpirvShader that has a ritual and that Python can
-  call so far, 5 names in all: 'setSpirvBinary', 'shaderDescription',
-  'spirvBinary', 'remappedSpirvBinary', 'translationErrorMessage'. It can be
-  made from Python, in 1 way; see '__init__'.
+  call so far, 8 names in all: 'setSpirvBinary', 'shaderDescription',
+  'spirvBinary', 'remappedSpirvBinary', 'translateToGLSL', 'translateToHLSL',
+  'translateToMSL', 'translationErrorMessage'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QSpirvShader that Python
+  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSpirvShader::~QSpirvShader()': the destructor: Python never
     removes a C++ QSpirvShader.
-  - Qt's 'QByteArray QSpirvShader::translateToGLSL(int version, GlslFlags
-    flags, QShader::Stage stage, const MultiViewInfo &multiViewInfo,
-    QVector<SeparateToCombinedImageSamplerMapping>
-    *separateToCombinedImageSamplerMappings) const': names
-    'QVector<QSpirvShader::SeparateToCombinedImageSamplerMapping>', which has
-    no cute class yet.
-  - Qt's 'QByteArray QSpirvShader::translateToHLSL(int version,
-    QShader::NativeResourceBindingMap *nativeBindings) const': names
-    'QShader::NativeResourceBindingMap', which has no cute class yet.
-  - Qt's 'QByteArray QSpirvShader::translateToMSL(int version, MslFlags
-    flags, QShader::Stage stage, QShader::NativeResourceBindingMap
-    *nativeBindings, QShader::NativeShaderInfo *shaderInfo, const
-    MultiViewInfo &multiViewInfo, const TessellationInfo &tessInfo) const':
-    names 'QShader::NativeResourceBindingMap', which has no cute class yet.
-  - Qt's 'reads the data member QSpirvShaderPrivate * QSpirvShader::d': gives
-    'QSpirvShaderPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QSpirvShaderPrivate * QSpirvShader::d': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -91,9 +79,6 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSpirvShader.
-  - Each name of Qt's QSpirvShader that has no cute function yet,
-    'translateToGLSL', 'translateToHLSL', 'translateToMSL', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSpirvShader, each a class in here as in C++,
@@ -799,12 +784,26 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpirvShader, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSpirvShaderPrivate * QSpirvShader::d'.
+    """
+    #  reads the data member QSpirvShaderPrivate * QSpirvShader::d
+    return self.uglySide.call('ritual_get_12QSpirvShader1d')
 
   def shaderDescription(self) -> QShaderDescription:
     """
@@ -883,6 +882,190 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QSpirvShader19remappedSpirvBinaryE6QFlagsINS_9RemapFla'
         'gEEP7QString',
         flags.value, self._addressOf(errorMessage),
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(int, GlslFlags, QShader.Stage, MultiViewInfo, int)
+  @overload(int, GlslFlags, QShader.Stage, MultiViewInfo, NoneType)
+  def translateToGLSL(
+      self,
+      version: int,
+      flags: GlslFlags,
+      stage: QShader.Stage,
+      multiViewInfo: MultiViewInfo,
+      separateToCombinedImageSamplerMappings: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSpirvShader::translateToGLSL(int version,
+    GlslFlags flags, QShader::Stage stage, const MultiViewInfo
+    &multiViewInfo, QVector<SeparateToCombinedImageSamplerMapping>
+    *separateToCombinedImageSamplerMappings) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspirvshader.html#translateToGLSL
+
+    Parameters
+    ----------
+
+    version : int
+      Passed on as it is.
+
+    flags : GlslFlags
+      Passed on as its number.
+
+    stage : QShader.Stage
+      Passed on as its number.
+
+    multiViewInfo : MultiViewInfo
+      Passed on as a value: Qt reads the C++ QSpirvShader::MultiViewInfo,
+      which stays Python's own.
+
+    separateToCombinedImageSamplerMappings : Optional[int]
+      The address of a
+      'QVector<QSpirvShader::SeparateToCombinedImageSamplerMapping>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSpirvShader::translateToGLSL(int version, GlslFlags flags,
+    #      QShader::Stage stage, const MultiViewInfo &multiViewInfo,
+    #      QVector<SeparateToCombinedImageSamplerMapping>
+    #      *separateToCombinedImageSamplerMappings) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSpirvShader15translateToGLSLEi6QFlagsINS_8GlslFlagEEN'
+        '7QShader5StageERKNS_13MultiViewInfoEP5QListINS_37SeparateToCombine'
+        'dImageSamplerMappingEE',
+        version, flags.value, stage.value, self._valueOf(multiViewInfo),
+        separateToCombinedImageSamplerMappings,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  def translateToHLSL(
+      self,
+      version: int,
+      nativeBindings: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSpirvShader::translateToHLSL(int version,
+    QShader::NativeResourceBindingMap *nativeBindings) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspirvshader.html#translateToHLSL
+
+    Parameters
+    ----------
+
+    version : int
+      Passed on as it is.
+
+    nativeBindings : Optional[int]
+      The address of a 'QShader::NativeResourceBindingMap', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSpirvShader::translateToHLSL(int version,
+    #      QShader::NativeResourceBindingMap *nativeBindings) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSpirvShader15translateToHLSLEiP4QMapIiSt4pairIiiEE',
+        version, nativeBindings,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(
+      int, MslFlags, QShader.Stage, int, QShader.NativeShaderInfo,
+      MultiViewInfo, TessellationInfo,
+  )
+  @overload(
+      int, MslFlags, QShader.Stage, int, NoneType, MultiViewInfo,
+      TessellationInfo,
+  )
+  @overload(
+      int, MslFlags, QShader.Stage, NoneType, QShader.NativeShaderInfo,
+      MultiViewInfo, TessellationInfo,
+  )
+  @overload(
+      int, MslFlags, QShader.Stage, NoneType, NoneType, MultiViewInfo,
+      TessellationInfo,
+  )
+  def translateToMSL(
+      self,
+      version: int,
+      flags: MslFlags,
+      stage: QShader.Stage,
+      nativeBindings: Optional[int],
+      shaderInfo: Optional[QShader.NativeShaderInfo],
+      multiViewInfo: MultiViewInfo,
+      tessInfo: TessellationInfo,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSpirvShader::translateToMSL(int version, MslFlags
+    flags, QShader::Stage stage, QShader::NativeResourceBindingMap
+    *nativeBindings, QShader::NativeShaderInfo *shaderInfo, const
+    MultiViewInfo &multiViewInfo, const TessellationInfo &tessInfo) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspirvshader.html#translateToMSL
+
+    Parameters
+    ----------
+
+    version : int
+      Passed on as it is.
+
+    flags : MslFlags
+      Passed on as its number.
+
+    stage : QShader.Stage
+      Passed on as its number.
+
+    nativeBindings : Optional[int]
+      The address of a 'QShader::NativeResourceBindingMap', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    shaderInfo : Optional[QShader.NativeShaderInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    multiViewInfo : MultiViewInfo
+      Passed on as a value: Qt reads the C++ QSpirvShader::MultiViewInfo,
+      which stays Python's own.
+
+    tessInfo : TessellationInfo
+      Passed on as a value: Qt reads the C++ QSpirvShader::TessellationInfo,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSpirvShader::translateToMSL(int version, MslFlags flags,
+    #      QShader::Stage stage, QShader::NativeResourceBindingMap
+    #      *nativeBindings, QShader::NativeShaderInfo *shaderInfo, const
+    #      MultiViewInfo &multiViewInfo, const TessellationInfo &tessInfo)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSpirvShader14translateToMSLEi6QFlagsINS_7MslFlagEEN7Q'
+        'Shader5StageEP4QMapIiSt4pairIiiEEPNS3_16NativeShaderInfoERKNS_13Mu'
+        'ltiViewInfoERKNS_16TessellationInfoE',
+        version, flags.value, stage.value, nativeBindings,
+        self._addressOf(shaderInfo), self._valueOf(multiViewInfo),
+        self._valueOf(tessInfo),
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
@@ -979,53 +1162,3 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def translateToGLSL(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QSpirvShader::translateToGLSL(int version, GlslFlags
-    flags, QShader::Stage stage, const MultiViewInfo &multiViewInfo,
-    QVector<SeparateToCombinedImageSamplerMapping>
-    *separateToCombinedImageSamplerMappings) const': names
-    'QVector<QSpirvShader::SeparateToCombinedImageSamplerMapping>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSpirvShader.translateToGLSL' has no cute function yet. Qt's "
-        "'QByteArray QSpirvShader::translateToGLSL(int version, GlslFlags "
-        "flags, QShader::Stage stage, const MultiViewInfo &multiViewInfo, "
-        "QVector<SeparateToCombinedImageSamplerMapping> "
-        "*separateToCombinedImageSamplerMappings) const': names "
-        "'QVector<QSpirvShader::SeparateToCombinedImageSamplerMapping>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def translateToHLSL(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QSpirvShader::translateToHLSL(int version,
-    QShader::NativeResourceBindingMap *nativeBindings) const': names
-    'QShader::NativeResourceBindingMap', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSpirvShader.translateToHLSL' has no cute function yet. Qt's "
-        "'QByteArray QSpirvShader::translateToHLSL(int version, "
-        "QShader::NativeResourceBindingMap *nativeBindings) const': names "
-        "'QShader::NativeResourceBindingMap', which has no cute class yet.")
-
-  @staticmethod
-  def translateToMSL(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QSpirvShader::translateToMSL(int version, MslFlags
-    flags, QShader::Stage stage, QShader::NativeResourceBindingMap
-    *nativeBindings, QShader::NativeShaderInfo *shaderInfo, const
-    MultiViewInfo &multiViewInfo, const TessellationInfo &tessInfo) const':
-    names 'QShader::NativeResourceBindingMap', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSpirvShader.translateToMSL' has no cute function yet. Qt's "
-        "'QByteArray QSpirvShader::translateToMSL(int version, MslFlags "
-        "flags, QShader::Stage stage, QShader::NativeResourceBindingMap "
-        "*nativeBindings, QShader::NativeShaderInfo *shaderInfo, const "
-        "MultiViewInfo &multiViewInfo, const TessellationInfo &tessInfo) "
-        "const': names 'QShader::NativeResourceBindingMap', which has no "
-        "cute class yet.")

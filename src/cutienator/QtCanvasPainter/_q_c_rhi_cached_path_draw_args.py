@@ -44,8 +44,9 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QCRhiCachedPathDrawArgs yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QCRhiCachedPathDrawArgs that Python can read are attributes, 3 in all:
-  'canvasPath', 'pathGroup', 'pathTransform'; see the section 'NAMESPACE'.
+  QCRhiCachedPathDrawArgs that Python can read are attributes, 4 in all:
+  'canvasPath', 'pathGroup', 'pathTransform', 'updateData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +58,7 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 3 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -104,6 +104,7 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   canvasPath = Field()
   pathGroup = Field()
   pathTransform = Field()
+  updateData = Field()
 
   #  Virtual Variables
 
@@ -148,6 +149,22 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QTransform
     return QTransform._cuteOwning(address)
+
+  @updateData.GET
+  def _getUpdateData(self) -> Optional[QCRhiUncachedPathDrawArgs]:
+    """
+    Reads Qt's data member 'std::optional<QCRhiUncachedPathDrawArgs>
+    QCRhiCachedPathDrawArgs::updateData'.
+    """
+    #  reads the data member std::optional<QCRhiUncachedPathDrawArgs>
+    #      QCRhiCachedPathDrawArgs::updateData
+    address = self.uglySide.call(
+        'ritual_get_23QCRhiCachedPathDrawArgs10updateData',
+    )
+    if address is None:
+      return None
+    from . import QCRhiUncachedPathDrawArgs
+    return QCRhiUncachedPathDrawArgs._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

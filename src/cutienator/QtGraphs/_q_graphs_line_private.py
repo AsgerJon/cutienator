@@ -40,9 +40,9 @@ class QGraphsLinePrivate(QSharedData):
   -----------
 
   Every function of Qt's QGraphsLinePrivate that has a ritual and that Python
-  can call so far, 1 name in all: 'resetCustomBits'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGraphsLinePrivate that Python can read are attributes, 9 in all:
+  can call so far, 3 names in all: 'resetCustomBits', '__eq__', '__ne__'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QGraphsLinePrivate that Python can read are attributes, 9 in all:
   'm_mainColor', 'm_subColor', 'm_mainWidth', 'm_subWidth',
   'm_labelTextColor', 'm_mainThemeColor', 'm_subThemeColor',
   'm_labelTextThemeColor', 'm_bits'; see the section 'NAMESPACE'.
@@ -52,14 +52,6 @@ class QGraphsLinePrivate(QSharedData):
 
   - Qt's 'QGraphsLinePrivate::~QGraphsLinePrivate()': the destructor: Python
     removes its C++ QGraphsLinePrivate by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 6 functions Qt declares: 2 leans on
-  'comparesEqual(QGraphsLinePrivate const&, QGraphsLinePrivate const&)',
-  which Qt's source does not mark for use from outside Qt and has no code for
-  that could be taken.
 
   What to expect
   --------------
@@ -660,6 +652,68 @@ class QGraphsLinePrivate(QSharedData):
   def __deepcopy__(self, memo: dict) -> QGraphsLinePrivate:
     """As '__copy__': C++ copies a QGraphsLinePrivate whole."""
     return QGraphsLinePrivate(self)
+
+  @overload(THIS)
+  def __eq__(self, rhs: QGraphsLinePrivate) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QGraphsLinePrivate &lhs, const
+    QGraphsLinePrivate &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphslineprivate.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : QGraphsLinePrivate
+      Passed on as a value: Qt reads the C++ QGraphsLinePrivate, which stays
+      Python's own.
+    """
+    #  bool operator==(const QGraphsLinePrivate &lhs, const
+    #      QGraphsLinePrivate &rhs)
+    return Rituals.call(
+        'ritual_ZeqRK18QGraphsLinePrivateS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  def __ne__(self, rhs: QGraphsLinePrivate) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QGraphsLinePrivate &lhs, const
+    QGraphsLinePrivate &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphslineprivate.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : QGraphsLinePrivate
+      Passed on as a value: Qt reads the C++ QGraphsLinePrivate, which stays
+      Python's own.
+    """
+    #  bool operator!=(const QGraphsLinePrivate &lhs, const
+    #      QGraphsLinePrivate &rhs)
+    return Rituals.call(
+        'ritual_ZneRK18QGraphsLinePrivateS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload.fallback
+  def __ne__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

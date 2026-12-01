@@ -21,14 +21,19 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteNum
 from ..occult import Rituals
+from . import QQC2
 
 
-class QStyleHintReturnMask(CuteMixin, metaclass=MetaCute):
+class QStyleHintReturnMask(QQC2.QStyleHintReturn):
   """
   The cute side of Qt's QQC2::QStyleHintReturnMask: a plain Python object
   standing in front of one C++ QQC2::QStyleHintReturnMask.
+
+  It is built on the cute 'QQC2::QStyleHintReturn', as Qt's
+  QQC2::QStyleHintReturnMask is built on Qt's QQC2::QStyleHintReturn, and has
+  everything that class has.
 
   C++ hands a QQC2::QStyleHintReturnMask around as a copy, so every C++
   QQC2::QStyleHintReturnMask behind a cute one is Python's own: it is

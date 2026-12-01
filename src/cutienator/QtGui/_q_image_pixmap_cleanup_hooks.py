@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QImage, QPixmap, QPlatformPixmap
 else:
@@ -50,8 +50,11 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QImagePixmapCleanupHooks that has a ritual and that
-  Python can call so far, 7 names in all: 'instance', 'enableCleanupHooks',
-  'isImageCached', 'isPixmapCached',
+  Python can call so far, 13 names in all: 'instance', 'enableCleanupHooks',
+  'isImageCached', 'isPixmapCached', 'addPlatformPixmapModificationHook',
+  'addPlatformPixmapDestructionHook', 'addImageHook',
+  'removePlatformPixmapModificationHook',
+  'removePlatformPixmapDestructionHook', 'removeImageHook',
   'executePlatformPixmapModificationHooks',
   'executePlatformPixmapDestructionHooks', 'executeImageHooks'. It can be
   made from Python, in 2 ways; see '__init__'.
@@ -59,25 +62,6 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QImagePixmapCleanupHooks::addPlatformPixmapModificationHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QImagePixmapCleanupHooks::addPlatformPixmapDestructionHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void
-    QImagePixmapCleanupHooks::addImageHook(_qt_image_cleanup_hook_64 a0)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QImagePixmapCleanupHooks::removePlatformPixmapModificationHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QImagePixmapCleanupHooks::removePlatformPixmapDestructionHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void
-    QImagePixmapCleanupHooks::removeImageHook(_qt_image_cleanup_hook_64 a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QImagePixmapCleanupHooks::~QImagePixmapCleanupHooks()': the
     destructor: Python removes its C++ QImagePixmapCleanupHooks by it, and
     has no other use for it.
@@ -94,12 +78,6 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QImagePixmapCleanupHooks back gives a copy the ritual
     made for Python, in a new cute QImagePixmapCleanupHooks.
-  - Each name of Qt's QImagePixmapCleanupHooks that has no cute function yet,
-    'addImageHook', 'addPlatformPixmapDestructionHook',
-    'addPlatformPixmapModificationHook', 'removeImageHook',
-    'removePlatformPixmapDestructionHook',
-    'removePlatformPixmapModificationHook', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,85 +413,159 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def addImageHook(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def addPlatformPixmapModificationHook(self, hook: Optional[int]) -> None:
     """
-    Qt's 'void
-    QImagePixmapCleanupHooks::addImageHook(_qt_image_cleanup_hook_64 a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QImagePixmapCleanupHooks.addImageHook' has no cute function yet. "
-        "Qt's 'void "
-        "QImagePixmapCleanupHooks::addImageHook(_qt_image_cleanup_hook_64 "
-        "a0)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void
+    QImagePixmapCleanupHooks::addPlatformPixmapModificationHook(
+    _qt_pixmap_cleanup_hook_pmd a0)'.
 
-  @staticmethod
-  def addPlatformPixmapDestructionHook(*__, **_) -> Never:
-    """
-    Qt's 'void QImagePixmapCleanupHooks::addPlatformPixmapDestructionHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QImagePixmapCleanupHooks.addPlatformPixmapDestructionHook' has no "
-        "cute function yet. Qt's 'void "
-        "QImagePixmapCleanupHooks::addPlatformPixmapDestructionHook(_qt_pixm"
-        "ap_cleanup_hook_pmd a0)': takes a type Python has no way to hand "
-        "over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html
 
-  @staticmethod
-  def addPlatformPixmapModificationHook(*__, **_) -> Never:
-    """
-    Qt's 'void QImagePixmapCleanupHooks::addPlatformPixmapModificationHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QImagePixmapCleanupHooks.addPlatformPixmapModificationHook' has "
-        "no cute function yet. Qt's 'void "
-        "QImagePixmapCleanupHooks::addPlatformPixmapModificationHook(_qt_pix"
-        "map_cleanup_hook_pmd a0)': takes a type Python has no way to hand "
-        "over yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def removeImageHook(*__, **_) -> Never:
+    hook : Optional[int]
+      The address of a 'void (*)(QPlatformPixmap *)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    Qt's 'void
-    QImagePixmapCleanupHooks::removeImageHook(_qt_image_cleanup_hook_64 a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QImagePixmapCleanupHooks.removeImageHook' has no cute function "
-        "yet. Qt's 'void "
-        "QImagePixmapCleanupHooks::removeImageHook(_qt_image_cleanup_hook_64"
-        " a0)': takes a type Python has no way to hand over yet.")
+    #  void QImagePixmapCleanupHooks::addPlatformPixmapModificationHook(
+    #      _qt_pixmap_cleanup_hook_pmd a0)
+    self.uglySide.call(
+        'ritual_ZN24QImagePixmapCleanupHooks33addPlatformPixmapModification'
+        'HookEPFvP15QPlatformPixmapE',
+        hook,
+    )
 
-  @staticmethod
-  def removePlatformPixmapDestructionHook(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def addPlatformPixmapDestructionHook(self, hook: Optional[int]) -> None:
     """
-    Qt's 'void QImagePixmapCleanupHooks::removePlatformPixmapDestructionHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QImagePixmapCleanupHooks.removePlatformPixmapDestructionHook' has "
-        "no cute function yet. Qt's 'void "
-        "QImagePixmapCleanupHooks::removePlatformPixmapDestructionHook(_qt_p"
-        "ixmap_cleanup_hook_pmd a0)': takes a type Python has no way to "
-        "hand over yet.")
+    Calls Qt's 'void
+    QImagePixmapCleanupHooks::addPlatformPixmapDestructionHook(
+    _qt_pixmap_cleanup_hook_pmd a0)'.
 
-  @staticmethod
-  def removePlatformPixmapModificationHook(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html
+
+    Parameters
+    ----------
+
+    hook : Optional[int]
+      The address of a 'void (*)(QPlatformPixmap *)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    Qt's 'void
+    #  void QImagePixmapCleanupHooks::addPlatformPixmapDestructionHook(
+    #      _qt_pixmap_cleanup_hook_pmd a0)
+    self.uglySide.call(
+        'ritual_ZN24QImagePixmapCleanupHooks32addPlatformPixmapDestructionH'
+        'ookEPFvP15QPlatformPixmapE',
+        hook,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def addImageHook(self, hook: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QImagePixmapCleanupHooks::addImageHook(_qt_image_cleanup_hook_64 a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html#addImageHook
+
+    Parameters
+    ----------
+
+    hook : Optional[int]
+      The address of a 'void (*)(qint64)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QImagePixmapCleanupHooks::addImageHook(_qt_image_cleanup_hook_64
+    #      a0)
+    self.uglySide.call(
+        'ritual_ZN24QImagePixmapCleanupHooks12addImageHookEPFvxE', hook,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def removePlatformPixmapModificationHook(
+      self,
+      hook: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
     QImagePixmapCleanupHooks::removePlatformPixmapModificationHook(
-    _qt_pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to hand
-    over yet.
+    _qt_pixmap_cleanup_hook_pmd a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html
+
+    Parameters
+    ----------
+
+    hook : Optional[int]
+      The address of a 'void (*)(QPlatformPixmap *)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QImagePixmapCleanupHooks.removePlatformPixmapModificationHook' "
-        "has no cute function yet. Qt's 'void "
-        "QImagePixmapCleanupHooks::removePlatformPixmapModificationHook(_qt_"
-        "pixmap_cleanup_hook_pmd a0)': takes a type Python has no way to "
-        "hand over yet.")
+    #  void QImagePixmapCleanupHooks::removePlatformPixmapModificationHook(
+    #      _qt_pixmap_cleanup_hook_pmd a0)
+    self.uglySide.call(
+        'ritual_ZN24QImagePixmapCleanupHooks36removePlatformPixmapModificat'
+        'ionHookEPFvP15QPlatformPixmapE',
+        hook,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def removePlatformPixmapDestructionHook(self, hook: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QImagePixmapCleanupHooks::removePlatformPixmapDestructionHook(
+    _qt_pixmap_cleanup_hook_pmd a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html
+
+    Parameters
+    ----------
+
+    hook : Optional[int]
+      The address of a 'void (*)(QPlatformPixmap *)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QImagePixmapCleanupHooks::removePlatformPixmapDestructionHook(
+    #      _qt_pixmap_cleanup_hook_pmd a0)
+    self.uglySide.call(
+        'ritual_ZN24QImagePixmapCleanupHooks35removePlatformPixmapDestructi'
+        'onHookEPFvP15QPlatformPixmapE',
+        hook,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def removeImageHook(self, hook: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QImagePixmapCleanupHooks::removeImageHook(_qt_image_cleanup_hook_64 a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagepixmapcleanuphooks.html#removeImageHook
+
+    Parameters
+    ----------
+
+    hook : Optional[int]
+      The address of a 'void (*)(qint64)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QImagePixmapCleanupHooks::removeImageHook(
+    #      _qt_image_cleanup_hook_64 a0)
+    self.uglySide.call(
+        'ritual_ZN24QImagePixmapCleanupHooks15removeImageHookEPFvxE', hook,
+    )

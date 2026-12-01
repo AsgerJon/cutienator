@@ -13,9 +13,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QQuick3DObject
 
@@ -107,6 +108,18 @@ class QQuick3DInstancing(QQuick3DObject):
     '__init__', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DInstancing, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DInstancing::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   #  The classes Qt writes inside QQuick3DInstancing, each a class in here as
   #  in C++.
@@ -731,6 +744,14 @@ class QQuick3DInstancing(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DInstancing'
+  #  The signals Qt declares in QQuick3DInstancing, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'instanceTableChanged', 'instanceNodeDirty',
+      'instanceCountOverrideChanged', 'hasTransparencyChanged',
+      'depthSortingEnabledChanged', 'shadowBoundsMinimumChanged',
+      'shadowBoundsMaximumChanged',
+  )
 
   #  A C++ QQuick3DInstancing Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

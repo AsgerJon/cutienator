@@ -11,11 +11,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import Qt, QStringList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QRegExp(CuteMixin, metaclass=MetaCute):
@@ -37,7 +41,9 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   'exactMatch', 'indexIn', 'lastIndexIn', 'matchedLength', 'captureCount',
   'capturedTexts', 'cap', 'pos', 'errorString', 'replaceIn', 'removeIn',
   'containedIn', 'countIn', 'splitString', 'filterList', 'escape'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QRegExp that Python can read are attributes, 1 in all: 'priv'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +64,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     QRegExp::pos(int nth) const' takes.
   - Qt's 'QString QRegExp::errorString()': takes in Python what 'QString
     QRegExp::errorString() const' takes.
-  - Qt's 'reads the data member QRegExpPrivate * QRegExp::priv': gives
-    'QRegExpPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QRegExpPrivate * QRegExp::priv': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -142,12 +148,26 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRegExp, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  priv = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @priv.GET
+  def _getPriv(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QRegExpPrivate * QRegExp::priv'.
+    """
+    #  reads the data member QRegExpPrivate * QRegExp::priv
+    return self.uglySide.call('ritual_get_7QRegExp4priv')
 
   def isEmpty(self) -> bool:
     """

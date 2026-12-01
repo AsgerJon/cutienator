@@ -75,9 +75,11 @@ QString *ritual_ZN28QQmlPropertyCacheCreatorBase2trEPKcS1_i(
 //  std::optional<QMetaType> QQmlPropertyCacheCreatorBase::metaTypeForPropert
 //      yType(QV4::CompiledData::CommonType type)
 extern "C" Q_DECL_EXPORT
-std::optional<QMetaType> *ritual_ZN28QQmlPropertyCacheCreatorBase23metaTypeForPropertyTypeEN3QV412CompiledData10CommonTypeE(
+QMetaType *ritual_ZN28QQmlPropertyCacheCreatorBase23metaTypeForPropertyTypeEN3QV412CompiledData10CommonTypeE(
     QV4::CompiledData::CommonType type) {
-  return new std::optional<QMetaType>(
+  return [](std::optional<QMetaType> given) -> QMetaType * {
+    return given ? new QMetaType(std::move(*given)) : nullptr;
+  }(
       QQmlPropertyCacheCreatorBase::metaTypeForPropertyType(
           type));
 }
@@ -85,9 +87,11 @@ std::optional<QMetaType> *ritual_ZN28QQmlPropertyCacheCreatorBase23metaTypeForPr
 //  std::optional<QMetaType> QQmlPropertyCacheCreatorBase::listTypeForPropert
 //      yType(QV4::CompiledData::CommonType type)
 extern "C" Q_DECL_EXPORT
-std::optional<QMetaType> *ritual_ZN28QQmlPropertyCacheCreatorBase23listTypeForPropertyTypeEN3QV412CompiledData10CommonTypeE(
+QMetaType *ritual_ZN28QQmlPropertyCacheCreatorBase23listTypeForPropertyTypeEN3QV412CompiledData10CommonTypeE(
     QV4::CompiledData::CommonType type) {
-  return new std::optional<QMetaType>(
+  return [](std::optional<QMetaType> given) -> QMetaType * {
+    return given ? new QMetaType(std::move(*given)) : nullptr;
+  }(
       QQmlPropertyCacheCreatorBase::listTypeForPropertyType(
           type));
 }

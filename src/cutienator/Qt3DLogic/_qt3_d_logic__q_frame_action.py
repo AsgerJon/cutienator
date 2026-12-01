@@ -132,6 +132,9 @@ class QFrameAction(Qt3DCore.QComponent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DLogic::QFrameAction'
+  #  The signals Qt declares in Qt3DLogic::QFrameAction, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('triggered',)
 
   #  What C++ makes a Qt3DLogic::QFrameAction of, unasked, where a
   #  Qt3DLogic::QFrameAction is taken: the one argument of each constructor

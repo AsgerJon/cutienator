@@ -20,7 +20,7 @@ from ..QtCore import QList
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Never, Optional, Tuple
 
   from . import QIPv6Address
 else:
@@ -28,6 +28,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QIPv6Address = WAIT['QIPv6Address']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QHostAddress(CuteMixin, metaclass=MetaCute):
@@ -48,13 +52,11 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   'isEqual', '__eq__', '__ne__', 'isNull', 'clear', 'isInSubnet',
   'isLoopback', 'isGlobal', 'isLinkLocal', 'isSiteLocal',
   'isUniqueLocalUnicast', 'isMulticast', 'isBroadcast', 'isPrivateUse'. It
-  can be made from Python, in 7 ways; see '__init__'.
+  can be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHostAddress::QHostAddress(const sockaddr *address)': names
-    'sockaddr', which has no cute class yet.
   - Qt's 'QHostAddress::QHostAddress(QHostAddress &&other)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QHostAddress::~QHostAddress()': the destructor: Python removes its
@@ -65,8 +67,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHostAddress &QHostAddress::operator=(SpecialAddress address)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHostAddress::setAddress(const sockaddr *address)': names
-    'sockaddr', which has no cute class yet.
   - Qt's 'bool QHostAddress::isInSubnet(const std::pair<QHostAddress, int>
     &subnet) const': names 'std::pair<QHostAddress, int>', which has no cute
     class yet.
@@ -414,26 +414,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  void QHostAddress::setAddress(quint32 ip4Addr)
     self.uglySide.call('ritual_ZN12QHostAddress10setAddressEj', ip4Addr)
 
-  @overload(list)
-  def setAddress(self, ip6Addr: list) -> None:
-    """
-    Calls Qt's 'void QHostAddress::setAddress(const quint8 *ip6Addr)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#setAddress
-
-    Parameters
-    ----------
-
-    ip6Addr : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-    """
-    #  void QHostAddress::setAddress(const quint8 *ip6Addr)
-    ip6Addr = (ctypes.c_ubyte * len(ip6Addr))(*ip6Addr)
-    self.uglySide.call(
-        'ritual_ZN12QHostAddress10setAddressEPKh', ctypes.addressof(ip6Addr),
-    )
-
   @overload(QIPv6Address)
   def setAddress(self, ip6Addr: QIPv6Address) -> None:
     """
@@ -490,6 +470,46 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QHostAddress10setAddressENS_14SpecialAddressE',
         address.value,
     )
+
+  @overload(NoneType)
+  def setAddress(self, address: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QHostAddress::setAddress(const sockaddr *address)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#setAddress
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      The address of a 'sockaddr', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QHostAddress::setAddress(const sockaddr *address)
+    self.uglySide.call(
+        'ritual_ZN12QHostAddress10setAddressEPK8sockaddr', address,
+    )
+
+  @overload(object)
+  def setAddress(self, ip6Addr: object) -> None:
+    """
+    Calls Qt's 'void QHostAddress::setAddress(const quint8 *ip6Addr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#setAddress
+
+    Parameters
+    ----------
+
+    ip6Addr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  void QHostAddress::setAddress(const quint8 *ip6Addr)
+    ip6Addr = self._memoryOf(ip6Addr, ctypes.c_ubyte, False)
+    self.uglySide.call('ritual_ZN12QHostAddress10setAddressEPKh', ip6Addr[0])
 
   @overload(str)
   def setScopeId(self, id: str) -> None:
@@ -656,27 +676,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QHostAddressC1Ej', ip4Addr,
     ))
 
-  @overload(list)
-  def __init__(self, ip6Addr: list) -> None:
-    """
-    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const quint8
-    *ip6Addr)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
-
-    Parameters
-    ----------
-
-    ip6Addr : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-    """
-    #  QHostAddress::QHostAddress(const quint8 *ip6Addr)
-    ip6Addr = (ctypes.c_ubyte * len(ip6Addr))(*ip6Addr)
-    self._noteCreation(QHostAddress, lambda: Rituals.call(
-        'ritual_ZN12QHostAddressC1EPKh', ctypes.addressof(ip6Addr),
-    ))
-
   @overload(QIPv6Address)
   def __init__(self, ip6Addr: QIPv6Address) -> None:
     """
@@ -753,6 +752,50 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  QHostAddress::QHostAddress(SpecialAddress address)
     self._noteCreation(QHostAddress, lambda: Rituals.call(
         'ritual_ZN12QHostAddressC1ENS_14SpecialAddressE', address.value,
+    ))
+
+  @overload(NoneType)
+  def __init__(self, address: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const sockaddr
+    *address)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      The address of a 'sockaddr', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  QHostAddress::QHostAddress(const sockaddr *address)
+    self._noteCreation(QHostAddress, lambda: Rituals.call(
+        'ritual_ZN12QHostAddressC1EPK8sockaddr', address,
+    ))
+
+  @overload(object)
+  def __init__(self, ip6Addr: object) -> None:
+    """
+    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const quint8
+    *ip6Addr)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
+
+    Parameters
+    ----------
+
+    ip6Addr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  QHostAddress::QHostAddress(const quint8 *ip6Addr)
+    ip6Addr = self._memoryOf(ip6Addr, ctypes.c_ubyte, False)
+    self._noteCreation(QHostAddress, lambda: Rituals.call(
+        'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

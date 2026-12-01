@@ -25,12 +25,13 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QByteArray, QIODevice
+  from ..QtCore import QByteArray, QIODevice, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -62,17 +63,10 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QPdf::ByteStream::~ByteStream()': the destructor: Python removes
     its C++ QPdf::ByteStream by it, and has no other use for it.
-  - Qt's 'ByteStream &QPdf::ByteStream::operator<<(char chr)': takes a single
-    letter as C has it.
-
-  What has no ritual
-  ------------------
-
-  5 of the 18 functions Qt declares: 3 leans on 'qt_int_to_string(int,
-  char*)', which Qt's source does not mark for use from outside Qt and has no
-  code for that could be taken; 2 leans on 'qt_real_to_string(double,
-  char*)', which Qt's source does not mark for use from outside Qt and has no
-  code for that could be taken.
+  - Qt's 'ByteStream &QPdf::ByteStream::operator<<(uint val)': takes in
+    Python what 'ByteStream &QPdf::ByteStream::operator<<(int val)' takes.
+  - Qt's 'ByteStream &QPdf::ByteStream::operator<<(qint64 val)': takes in
+    Python what 'ByteStream &QPdf::ByteStream::operator<<(int val)' takes.
 
   What to expect
   --------------
@@ -288,6 +282,32 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     return ByteStream(self)
 
   @overload(str)
+  def __lshift__(self, chr: str) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(char chr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    chr : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(char chr)
+    address = self.uglySide.call(
+        'ritual_ZN4QPdf10ByteStreamlsEc', chr.encode('latin-1'),
+    )
+    return ByteStream._cuteAt(address)
+
   @overload(NoneType)
   def __lshift__(self, str: Optional[str]) -> Optional[ByteStream]:
     """
@@ -367,6 +387,82 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     #  ByteStream &QPdf::ByteStream::operator<<(const ByteStream &src)
     address = self.uglySide.call(
         'ritual_ZN4QPdf10ByteStreamlsERKS0_', self._valueOf(src),
+    )
+    return ByteStream._cuteAt(address)
+
+  @overload(float)
+  def __lshift__(self, val: float) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(qreal val)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    val : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(qreal val)
+    address = self.uglySide.call('ritual_ZN4QPdf10ByteStreamlsEd', val)
+    return ByteStream._cuteAt(address)
+
+  @overload(int)
+  def __lshift__(self, val: int) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(int val)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    val : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(int val)
+    address = self.uglySide.call('ritual_ZN4QPdf10ByteStreamlsEi', val)
+    return ByteStream._cuteAt(address)
+
+  @overload(QPointF)
+  def __lshift__(self, p: QPointF) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(const QPointF &p)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    p : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(const QPointF &p)
+    address = self.uglySide.call(
+        'ritual_ZN4QPdf10ByteStreamlsERK7QPointF',
+        self._valueOf(p, 'QPointF'),
     )
     return ByteStream._cuteAt(address)
 

@@ -29,7 +29,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractAnimation = WAIT['QAbstractAnimation']
-  QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,15 +47,15 @@ class QStateMachine(QState):
   -----------
 
   Every function of Qt's QStateMachine that has a ritual and that Python can
-  call so far, 32 names in all: 'metaObject', 'tr', 'addState',
+  call so far, 33 names in all: 'metaObject', 'tr', 'addState',
   'removeState', 'error', 'errorString', 'clearError', 'isRunning',
   'isAnimated', 'setAnimated', 'addDefaultAnimation', 'defaultAnimations',
   'removeDefaultAnimation', 'globalRestorePolicy', 'setGlobalRestorePolicy',
   'postEvent', 'postDelayedEvent', 'cancelDelayedEvent', 'eventFilter',
   'start', 'stop', 'setRunning', 'started', 'stopped', 'runningChanged',
   'onEntry', 'onExit', 'beginSelectTransitions', 'endSelectTransitions',
-  'beginMicrostep', 'endMicrostep', 'event'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'beginMicrostep', 'endMicrostep', 'event', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,23 +67,25 @@ class QStateMachine(QState):
   - Qt's 'QStateMachine::~QStateMachine()': the destructor: Python never
     removes a C++ QStateMachine.
   - Qt's 'QBindable<QString> QStateMachine::bindableErrorString() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a type
-    Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QString>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
+  - Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a binding
+    of Qt's properties, 'QBindable<bool>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<QState::RestorePolicy>
-    QStateMachine::bindableGlobalRestorePolicy()': gives a type Python has no
-    way to take yet.
+    QStateMachine::bindableGlobalRestorePolicy()': gives a binding of Qt's
+    properties, 'QBindable<QState::RestorePolicy>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QSet<QAbstractState *> QStateMachine::configuration() const': gives
     a type Python has no way to take yet.
   - Qt's 'int QStateMachine::postDelayedEvent(QEvent *event,
-    std::chrono::milliseconds delay)': takes a type Python has no way to hand
-    over yet.
+    std::chrono::milliseconds delay)': takes in Python what 'int
+    QStateMachine::postDelayedEvent(QEvent *event, int delay)' takes.
   - Qt's 'QStateMachine::QStateMachine(QStateMachinePrivate &dd, QObject
     *parent)': names 'QStateMachinePrivate', which has no cute class yet.
-  - Qt's 'QStateMachinePrivate *QStateMachine::d_func()': gives
-    'QStateMachinePrivate', which has no cute class yet.
-  - Qt's 'const QStateMachinePrivate *QStateMachine::d_func() const': gives
-    'QStateMachinePrivate', which has no cute class yet.
+  - Qt's 'const QStateMachinePrivate *QStateMachine::d_func() const': takes
+    in Python what 'QStateMachinePrivate *QStateMachine::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -838,6 +839,9 @@ class QStateMachine(QState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStateMachine'
+  #  The signals Qt declares in QStateMachine, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('started', 'stopped', 'runningChanged')
 
   #  A C++ QStateMachine Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1575,40 +1579,66 @@ class QStateMachine(QState):
       ritual = 'ritual_own_ZN13QStateMachine5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QStateMachinePrivate *QStateMachine::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStateMachinePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QStateMachinePrivate *QStateMachine::d_func()
+    return self.uglySide.call('ritual_ZN13QStateMachine6d_funcEv')
+
   @staticmethod
   def bindableAnimated(*__, **_) -> Never:
     """
-    Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a binding
+    of Qt's properties, 'QBindable<bool>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QStateMachine.bindableAnimated' has no cute function yet. Qt's "
-        "'QBindable<bool> QStateMachine::bindableAnimated()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<bool> QStateMachine::bindableAnimated()': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableErrorString(*__, **_) -> Never:
     """
     Qt's 'QBindable<QString> QStateMachine::bindableErrorString() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QString>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QStateMachine.bindableErrorString' has no cute function yet. Qt's "
         "'QBindable<QString> QStateMachine::bindableErrorString() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<QString>', which "
+        "has no cute class: the property is read and written by its own "
+        "getter and setter.")
 
   @staticmethod
   def bindableGlobalRestorePolicy(*__, **_) -> Never:
     """
     Qt's 'QBindable<QState::RestorePolicy>
-    QStateMachine::bindableGlobalRestorePolicy()': gives a type Python has no
-    way to take yet.
+    QStateMachine::bindableGlobalRestorePolicy()': gives a binding of Qt's
+    properties, 'QBindable<QState::RestorePolicy>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QStateMachine.bindableGlobalRestorePolicy' has no cute function "
         "yet. Qt's 'QBindable<QState::RestorePolicy> "
-        "QStateMachine::bindableGlobalRestorePolicy()': gives a type Python "
-        "has no way to take yet.")
+        "QStateMachine::bindableGlobalRestorePolicy()': gives a binding of "
+        "Qt's properties, 'QBindable<QState::RestorePolicy>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def configuration(*__, **_) -> Never:

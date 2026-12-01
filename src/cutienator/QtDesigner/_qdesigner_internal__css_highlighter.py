@@ -17,8 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtGui import QSyntaxHighlighter
 from . import qdesigner_internal
@@ -87,6 +88,27 @@ class CssHighlighter(QSyntaxHighlighter):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside qdesigner_internal::CssHighlighter, each a
+  #  class in here as in C++, and the names Qt has for the combinations of
+  #  its flags enums.
+
+  class State(CuteNum):
+    """
+    The enum 'qdesigner_internal::CssHighlighter::State' of Qt, with the 10
+    names Qt gives in it.
+    """
+
+    Selector = Kee[int](0)
+    Property = Kee[int](1)
+    Value = Kee[int](2)
+    Pseudo = Kee[int](3)
+    Pseudo1 = Kee[int](4)
+    Pseudo2 = Kee[int](5)
+    Quote = Kee[int](6)
+    MaybeComment = Kee[int](7)
+    Comment = Kee[int](8)
+    MaybeCommentEnd = Kee[int](9)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,6 +123,9 @@
     "ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN28QBasicPlatformVulkanInstanceC1Ev": ["address"]
+    "ritual_ZN28QBasicPlatformVulkanInstanceC1Ev": ["address"],
+    "ritual_own_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow": [
+      "bool", "address", "address", "unsigned int", "address"
+    ]
   }
 }

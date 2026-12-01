@@ -1,0 +1,31 @@
+//  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
+//  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgperframeallocator_p.h,
+//  Qt 6.12.0. Changes made here are lost.
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgperframeallocator_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QSSGPerFrameAllocator::LargeAllocator::Slab::Slab()
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::LargeAllocator::Slab *ritual_ZN21QSSGPerFrameAllocator14LargeAllocator4SlabC1Ev() {
+  return new QSSGPerFrameAllocator::LargeAllocator::Slab();
+}
+
+//  reads the data member Slab *
+//      QSSGPerFrameAllocator::LargeAllocator::Slab::next
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::LargeAllocator::Slab *ritual_get_21QSSGPerFrameAllocator14LargeAllocator4Slab4next(
+    QSSGPerFrameAllocator::LargeAllocator::Slab *self) {
+  return self->next;
+}
+
+//  writes the data member Slab *
+//      QSSGPerFrameAllocator::LargeAllocator::Slab::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGPerFrameAllocator14LargeAllocator4Slab4next(
+    QSSGPerFrameAllocator::LargeAllocator::Slab *self,
+    QSSGPerFrameAllocator::LargeAllocator::Slab *value) {
+  self->next = value;
+}

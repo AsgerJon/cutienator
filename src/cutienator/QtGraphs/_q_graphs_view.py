@@ -67,9 +67,10 @@ class QGraphsView(QQuickItem):
   -----------
 
   Every function of Qt's QGraphsView that has a ritual and that Python can
-  call so far, 118 names in all: 'metaObject', 'tr', 'addSeries',
+  call so far, 123 names in all: 'metaObject', 'tr', 'addSeries',
   'insertSeries', 'removeSeries', 'hasSeries', 'getSeriesList',
-  'getDataPointCoordinates', 'theme', 'setTheme', 'marginTop',
+  'getDataPointCoordinates', 'appendSeriesFunc', 'countSeriesFunc',
+  'atSeriesFunc', 'clearSeriesFunc', 'theme', 'setTheme', 'marginTop',
   'setMarginTop', 'marginBottom', 'setMarginBottom', 'marginLeft',
   'setMarginLeft', 'marginRight', 'setMarginRight', 'clipPlotArea',
   'setClipPlotArea', 'plotArea', 'updatePlotArea', 'updateAxisAreas',
@@ -85,7 +86,7 @@ class QGraphsView(QQuickItem):
   'setAxisY', 'orientation', 'setOrientation', 'zoomStyle', 'setZoomStyle',
   'panStyle', 'setPanStyle', 'zoomAreaEnabled', 'setZoomAreaEnabled',
   'zoomAreaDelegate', 'setZoomAreaDelegate', 'zoomSensitivity',
-  'setZoomSensitivity', 'mapX', 'mapY', 'useCanvasPainter',
+  'setZoomSensitivity', 'mapX', 'mapY', 'customRenderer', 'useCanvasPainter',
   'setUseCanvasPainter', 'dynamicLabelMargins', 'setDynamicLabelMargins',
   'handleHoverEnter', 'handleHoverExit', 'handleHover',
   'updateComponentSizes', 'componentComplete', 'geometryChange',
@@ -102,14 +103,15 @@ class QGraphsView(QQuickItem):
   'dynamicLabelMarginsChanged', 'polishAndUpdate', 'getSeriesRendererIndex',
   'onPinchScaleChanged', 'onPinchGrabChanged'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QGraphsView that Python can
-  read are attributes, 46 in all: 'm_axisRenderer', 'm_barsRenderer',
-  'm_pointRenderer', 'm_areaRenderer', 'm_seriesList',
-  'm_backgroundRectangle', 'm_axisX', 'm_axisY', 'm_orientation', 'm_theme',
-  'm_defaultTheme', 'm_graphSeriesCount', 'm_clipPlotArea', 'm_marginTop',
-  'm_marginBottom', 'm_marginLeft', 'm_marginRight', 'm_plotArea',
-  'm_x1AxisArea', 'm_x2AxisArea', 'm_y1AxisArea', 'm_y2AxisArea',
-  'm_y1AxisWidth', 'm_y2AxisWidth', 'm_x1AxisHeight', 'm_x2AxisHeight',
-  'm_hoverCount', 'm_axisXSmoothing', 'm_axisYSmoothing', 'm_gridSmoothing',
+  read are attributes, 49 in all: 'm_axisRenderer', 'm_barsRenderer',
+  'm_pointRenderer', 'm_pieRenderer', 'm_areaRenderer', 'm_customRenderer',
+  'm_seriesList', 'm_backgroundRectangle', 'm_painterItem', 'm_axisX',
+  'm_axisY', 'm_orientation', 'm_theme', 'm_defaultTheme',
+  'm_graphSeriesCount', 'm_clipPlotArea', 'm_marginTop', 'm_marginBottom',
+  'm_marginLeft', 'm_marginRight', 'm_plotArea', 'm_x1AxisArea',
+  'm_x2AxisArea', 'm_y1AxisArea', 'm_y2AxisArea', 'm_y1AxisWidth',
+  'm_y2AxisWidth', 'm_x1AxisHeight', 'm_x2AxisHeight', 'm_hoverCount',
+  'm_axisXSmoothing', 'm_axisYSmoothing', 'm_gridSmoothing',
   'm_isShadowVisible', 'm_shadowColor', 'm_shadowBarWidth',
   'm_shadowXOffset', 'm_shadowYOffset', 'm_shadowSmoothing', 'm_zoomStyle',
   'm_panStyle', 'm_zoomSensitivity', 'm_zoomAreaEnabled',
@@ -127,25 +129,13 @@ class QGraphsView(QQuickItem):
     a C++ QGraphsView.
   - Qt's 'QQmlListProperty<QObject> QGraphsView::seriesList()': gives a type
     Python has no way to take yet.
-  - Qt's 'void QGraphsView::appendSeriesFunc(QQmlListProperty<QObject> *list,
-    QObject *series)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype QGraphsView::countSeriesFunc(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QGraphsView::atSeriesFunc(QQmlListProperty<QObject> *list,
-    qsizetype index)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void QGraphsView::clearSeriesFunc(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'CustomRenderer *QGraphsView::customRenderer() const': gives
-    'CustomRenderer', which has no cute class yet.
-  - Qt's 'reads the data member PieRenderer * QGraphsView::m_pieRenderer':
-    gives 'PieRenderer', which has no cute class yet.
-  - Qt's 'reads the data member CustomRenderer *
-    QGraphsView::m_customRenderer': gives 'CustomRenderer', which has no cute
-    class yet.
-  - Qt's 'reads the data member QCPainterItem * QGraphsView::m_painterItem':
-    gives 'QCPainterItem', which has no cute class yet.
+  - Qt's 'writes the data member PieRenderer * QGraphsView::m_pieRenderer': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CustomRenderer *
+    QGraphsView::m_customRenderer': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QCPainterItem * QGraphsView::m_painterItem':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -167,9 +157,8 @@ class QGraphsView(QQuickItem):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QGraphsView that has no cute function yet,
-    'appendSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'countSeriesFunc',
-    'customRenderer', 'seriesList', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'seriesList', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QGraphsView, each a class in here as in C++,
@@ -242,6 +231,129 @@ class QGraphsView(QQuickItem):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendSeriesFunc(
+      list: Optional[int],
+      series: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphsView::appendSeriesFunc(QQmlListProperty<QObject>
+    *list, QObject *series)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphsview.html#appendSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    series : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGraphsView::appendSeriesFunc(QQmlListProperty<QObject> *list,
+    #      QObject *series)
+    Rituals.call(
+        'ritual_ZN11QGraphsView16appendSeriesFuncEP16QQmlListPropertyI7QObj'
+        'ectEPS1_',
+        list, CuteMixin._addressOf(series, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countSeriesFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QGraphsView::countSeriesFunc(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphsview.html#countSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QGraphsView::countSeriesFunc(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN11QGraphsView15countSeriesFuncEP16QQmlListPropertyI7QObje'
+        'ctE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atSeriesFunc(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject *QGraphsView::atSeriesFunc(QQmlListProperty<QObject>
+    *list, qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphsview.html#atSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QGraphsView::atSeriesFunc(QQmlListProperty<QObject> *list,
+    #      qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN11QGraphsView12atSeriesFuncEP16QQmlListPropertyI7QObjectE'
+        'x',
+        list, index,
+    )
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearSeriesFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QGraphsView::clearSeriesFunc(QQmlListProperty<QObject>
+    *list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphsview.html#clearSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QGraphsView::clearSeriesFunc(QQmlListProperty<QObject> *list)
+    Rituals.call(
+        'ritual_ZN11QGraphsView15clearSeriesFuncEP16QQmlListPropertyI7QObje'
+        'ctE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +361,21 @@ class QGraphsView(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphsView'
+  #  The signals Qt declares in QGraphsView, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'themeChanged', 'marginTopChanged', 'marginBottomChanged',
+      'marginLeftChanged', 'marginRightChanged', 'clipPlotAreaChanged',
+      'plotAreaChanged', 'hoverEnter', 'hoverExit', 'hover',
+      'axisXSmoothingChanged', 'axisYSmoothingChanged',
+      'gridSmoothingChanged', 'shadowVisibleChanged', 'shadowColorChanged',
+      'shadowBarWidthChanged', 'shadowXOffsetChanged',
+      'shadowYOffsetChanged', 'shadowSmoothingChanged', 'axisXChanged',
+      'axisYChanged', 'orientationChanged', 'zoomStyleChanged',
+      'panStyleChanged', 'zoomAreaEnabledChanged', 'zoomAreaDelegateChanged',
+      'zoomSensitivityChanged', 'useCanvasPainterChanged',
+      'dynamicLabelMarginsChanged',
+  )
 
   #  A C++ QGraphsView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -268,9 +395,12 @@ class QGraphsView(QQuickItem):
   m_axisRenderer = Field()
   m_barsRenderer = Field()
   m_pointRenderer = Field()
+  m_pieRenderer = Field()
   m_areaRenderer = Field()
+  m_customRenderer = Field()
   m_seriesList = Field()
   m_backgroundRectangle = Field()
+  m_painterItem = Field()
   m_axisX = Field()
   m_axisY = Field()
   m_orientation = Field()
@@ -348,6 +478,14 @@ class QGraphsView(QQuickItem):
     from . import PointRenderer
     return PointRenderer._cuteAt(address)
 
+  @m_pieRenderer.GET
+  def _getM_pieRenderer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PieRenderer * QGraphsView::m_pieRenderer'.
+    """
+    #  reads the data member PieRenderer * QGraphsView::m_pieRenderer
+    return self.uglySide.call('ritual_get_11QGraphsView13m_pieRenderer')
+
   @m_areaRenderer.GET
   def _getM_areaRenderer(self) -> Optional[AreaRenderer]:
     """
@@ -357,6 +495,14 @@ class QGraphsView(QQuickItem):
     address = self.uglySide.call('ritual_get_11QGraphsView14m_areaRenderer')
     from . import AreaRenderer
     return AreaRenderer._cuteAt(address)
+
+  @m_customRenderer.GET
+  def _getM_customRenderer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CustomRenderer * QGraphsView::m_customRenderer'.
+    """
+    #  reads the data member CustomRenderer * QGraphsView::m_customRenderer
+    return self.uglySide.call('ritual_get_11QGraphsView16m_customRenderer')
 
   @m_seriesList.GET
   def _getM_seriesList(self) -> QList[QObject]:
@@ -383,6 +529,14 @@ class QGraphsView(QQuickItem):
     )
     from ..QtQuick import QQuickRectangle
     return QQuickRectangle._cuteAt(address)
+
+  @m_painterItem.GET
+  def _getM_painterItem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QCPainterItem * QGraphsView::m_painterItem'.
+    """
+    #  reads the data member QCPainterItem * QGraphsView::m_painterItem
+    return self.uglySide.call('ritual_get_11QGraphsView13m_painterItem')
 
   @m_axisX.GET
   def _getM_axisX(self) -> Optional[QAbstractAxis]:
@@ -1092,6 +1246,22 @@ class QGraphsView(QQuickItem):
     """
     #  qreal QGraphsView::zoomSensitivity() const
     return self.uglySide.call('ritual_ZNK11QGraphsView15zoomSensitivityEv')
+
+  def customRenderer(self) -> Optional[int]:
+    """
+    Calls Qt's 'CustomRenderer *QGraphsView::customRenderer() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphsview.html#customRenderer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'CustomRenderer *', as a number; None when
+      Qt gave back no address.
+    """
+    #  CustomRenderer *QGraphsView::customRenderer() const
+    return self.uglySide.call('ritual_ZNK11QGraphsView14customRendererEv')
 
   def useCanvasPainter(self) -> bool:
     """
@@ -3279,66 +3449,6 @@ class QGraphsView(QQuickItem):
         'bTransitionE11QEventPoint',
         transition.value, self._valueOf(point),
     )
-
-  @staticmethod
-  def appendSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphsView::appendSeriesFunc(QQmlListProperty<QObject> *list,
-    QObject *series)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsView.appendSeriesFunc' has no cute function yet. Qt's "
-        "'void QGraphsView::appendSeriesFunc(QQmlListProperty<QObject> "
-        "*list, QObject *series)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QGraphsView::atSeriesFunc(QQmlListProperty<QObject> *list,
-    qsizetype index)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsView.atSeriesFunc' has no cute function yet. Qt's 'QObject "
-        "*QGraphsView::atSeriesFunc(QQmlListProperty<QObject> *list, "
-        "qsizetype index)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def clearSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphsView::clearSeriesFunc(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsView.clearSeriesFunc' has no cute function yet. Qt's 'void "
-        "QGraphsView::clearSeriesFunc(QQmlListProperty<QObject> *list)': "
-        "names 'QQmlListProperty<QObject>', which has no cute class yet.")
-
-  @staticmethod
-  def countSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QGraphsView::countSeriesFunc(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsView.countSeriesFunc' has no cute function yet. Qt's "
-        "'qsizetype QGraphsView::countSeriesFunc(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def customRenderer(*__, **_) -> Never:
-    """
-    Qt's 'CustomRenderer *QGraphsView::customRenderer() const': gives
-    'CustomRenderer', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsView.customRenderer' has no cute function yet. Qt's "
-        "'CustomRenderer *QGraphsView::customRenderer() const': gives "
-        "'CustomRenderer', which has no cute class yet.")
 
   @staticmethod
   def seriesList(*__, **_) -> Never:

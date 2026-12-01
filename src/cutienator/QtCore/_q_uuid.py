@@ -20,8 +20,6 @@ from ..occult import Rituals
 from . import Qt, QSysInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QByteArray, QByteArrayView
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,20 +41,18 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUuid that has a ritual and that Python can call so
-  far, 21 names in all: 'fromString', 'toString', 'toByteArray', 'toBytes',
-  'toRfc4122', 'fromRfc4122', 'isNull', 'compareThreeWay_helper', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'createUuid',
-  'createUuidV5', 'createUuidV3', 'createUuidV7', 'isKnownVersion',
-  'variant', 'version'. It can be made from Python, in 6 ways; see
-  '__init__'. The data members of Qt's QUuid that Python can read are
-  attributes, 3 in all: 'data1', 'data2', 'data3'; see the section
+  far, 22 names in all: 'fromString', 'toString', 'toByteArray', 'toBytes',
+  'toRfc4122', 'fromBytes', 'fromRfc4122', 'isNull',
+  'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
+  '__ge__', 'createUuid', 'createUuidV5', 'createUuidV3', 'createUuidV7',
+  'isKnownVersion', 'variant', 'version'. It can be made from Python, in 6
+  ways; see '__init__'. The data members of Qt's QUuid that Python can read
+  are attributes, 3 in all: 'data1', 'data2', 'data3'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QUuid QUuid::fromBytes(const void *bytes, QSysInfo::Endian order)':
-    names 'void', which has no cute class yet.
   - Qt's 'QUuid::~QUuid()': the destructor: Python removes its C++ QUuid by
     it, and has no other use for it.
 
@@ -76,8 +72,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QUuid back gives a copy the ritual made for Python,
     in a new cute QUuid.
-  - Each name of Qt's QUuid that has no cute function yet, 'fromBytes', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QUuid, each a class in here as in C++, and
@@ -289,6 +283,46 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     #  QUuid QUuid::fromString(QAnyStringView string)
     address = Rituals.call(
         'ritual_ZN5QUuid10fromStringE14QAnyStringView', string,
+    )
+    return QUuid._cuteOwning(address)
+
+  @staticmethod
+  @overload(object)
+  @overload(object, QSysInfo.Endian)
+  def fromBytes(
+      bytes: object,
+      order: QSysInfo.Endian = QSysInfo.Endian.BigEndian,
+  ) -> QUuid:
+    """
+    Calls Qt's 'QUuid QUuid::fromBytes(const void *bytes, QSysInfo::Endian
+    order)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid.html#fromBytes
+
+    Parameters
+    ----------
+
+    bytes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    order : QSysInfo.Endian
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSysInfo.Endian.BigEndian.
+
+    Returns
+    -------
+
+    QUuid
+      A new cute QUuid around the copy Qt gave back. Python owns it.
+    """
+    #  QUuid QUuid::fromBytes(const void *bytes, QSysInfo::Endian order)
+    bytes = CuteMixin._memoryOf(bytes, None, False)
+    address = Rituals.call(
+        'ritual_ZN5QUuid9fromBytesEPKvN8QSysInfo6EndianE',
+        bytes[0], order.value,
     )
     return QUuid._cuteOwning(address)
 
@@ -1118,14 +1152,3 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def fromBytes(*__, **_) -> Never:
-    """
-    Qt's 'QUuid QUuid::fromBytes(const void *bytes, QSysInfo::Endian order)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QUuid.fromBytes' has no cute function yet. Qt's 'QUuid "
-        "QUuid::fromBytes(const void *bytes, QSysInfo::Endian order)': "
-        "names 'void', which has no cute class yet.")

@@ -19,12 +19,18 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QDBusMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusMessage = WAIT['QDBusMessage']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusError(CuteMixin, metaclass=MetaCute):
@@ -41,15 +47,13 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusError that has a ritual and that Python can
   call so far, 6 names in all: 'swap', 'type', 'name', 'message', 'isValid',
-  'errorString'. It can be made from Python, in 4 ways; see '__init__'. The
-  data members of Qt's QDBusError that Python can read are attributes, 3 in
-  all: 'code', 'msg', 'nm'; see the section 'NAMESPACE'.
+  'errorString'. It can be made from Python, in 5 ways; see '__init__'. The
+  data members of Qt's QDBusError that Python can read are attributes, 4 in
+  all: 'code', 'msg', 'nm', 'unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDBusError::QDBusError(const DBusError *error)': names 'DBusError',
-    which has no cute class yet.
   - Qt's 'QDBusError::QDBusError(QDBusError &&other)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QDBusError &QDBusError::operator=(QDBusError &&other)': assignment:
@@ -60,8 +64,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusError::~QDBusError()': the destructor: Python removes its C++
     QDBusError by it, and has no other use for it.
-  - Qt's 'reads the data member void * QDBusError::unused': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void * QDBusError::unused': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -179,6 +183,7 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   code = Field()
   msg = Field()
   nm = Field()
+  unused = Field()
 
   #  Virtual Variables
 
@@ -211,6 +216,14 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member QString QDBusError::nm
     return self.uglySide.call('ritual_get_10QDBusError2nm')
+
+  @unused.GET
+  def _getUnused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QDBusError::unused'.
+    """
+    #  reads the data member void * QDBusError::unused
+    return self.uglySide.call('ritual_get_10QDBusError6unused')
 
   def type(self) -> ErrorType:
     """
@@ -403,6 +416,27 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     #  QDBusError::QDBusError(const QDBusError &other)
     self._noteCreation(QDBusError, lambda: Rituals.call(
         'ritual_ZN10QDBusErrorC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, error: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusError::QDBusError(const DBusError
+    *error)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbuserror.html#QDBusError
+
+    Parameters
+    ----------
+
+    error : Optional[int]
+      The address of a 'DBusError', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  QDBusError::QDBusError(const DBusError *error)
+    self._noteCreation(QDBusError, lambda: Rituals.call(
+        'ritual_ZN10QDBusErrorC1EPK9DBusError', error,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

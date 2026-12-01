@@ -26,7 +26,7 @@ from ..QtQuick import QQuickWindowQmlImplPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QRectF
+  from ..QtCore import QObject, QRectF
   from ..QtGui import QFont, QPalette
   from ..QtQuick import QQuickGeometryChange, QQuickItem
   from . import QQuickApplicationWindow
@@ -35,6 +35,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFont = WAIT['QFont']
+  QObject = WAIT['QObject']
   QPalette = WAIT['QPalette']
   QQuickApplicationWindow = WAIT['QQuickApplicationWindow']
   QQuickGeometryChange = WAIT['QQuickGeometryChange']
@@ -61,14 +62,14 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
   -----------
 
   Every function of Qt's QQuickApplicationWindowPrivate that has a ritual and
-  that Python can call so far, 18 names in all: 'q_func', 'get',
+  that Python can call so far, 19 names in all: 'q_func', 'get',
   'updateHasBackgroundFlags', 'relayout', 'itemGeometryChanged',
   'itemVisibilityChanged', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged', 'windowPalette', 'updateFont',
   'setFont_helper', 'resolveFont', '_q_updateActiveFocus',
-  'setActiveFocusControl', 'cancelBackground', 'executeBackground',
-  'defaultPalette', 'updateChildrenPalettes'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's
+  'setActiveFocusControl', 'contentData_append', 'cancelBackground',
+  'executeBackground', 'defaultPalette', 'updateChildrenPalettes'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQuickApplicationWindowPrivate that Python can read are attributes, 10 in
   all: 'control', 'menuBar', 'header', 'footer', 'font', 'locale',
   'activeFocusControl', 'insideRelayout', 'hasBackgroundWidth',
@@ -84,9 +85,6 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
   - Qt's 'QQmlListProperty<QObject>
     QQuickApplicationWindowPrivate::contentData()': gives a type Python has
     no way to take yet.
-  - Qt's 'void QQuickApplicationWindowPrivate::contentData_append(
-    QQmlListProperty<QObject> *prop, QObject *obj)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
 
   What to expect
   --------------
@@ -100,8 +98,8 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
     is as in C++.
   - Python never removes the C++ QQuickApplicationWindowPrivate.
   - Each name of Qt's QQuickApplicationWindowPrivate that has no cute
-    function yet, 'contentData', 'contentData_append', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'contentData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +142,42 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
         CuteMixin._addressOf(window),
     )
     return QQuickApplicationWindowPrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def contentData_append(
+      prop: Optional[int],
+      obj: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickApplicationWindowPrivate::contentData_append(
+    QQmlListProperty<QObject> *prop, QObject *obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickapplicationwindowprivate.html
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    obj : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickApplicationWindowPrivate::contentData_append(
+    #      QQmlListProperty<QObject> *prop, QObject *obj)
+    Rituals.call(
+        'ritual_ZN30QQuickApplicationWindowPrivate18contentData_appendEP16Q'
+        'QmlListPropertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(obj, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -970,17 +1004,3 @@ class QQuickApplicationWindowPrivate(QQuickWindowQmlImplPrivate):
         "yet. Qt's 'QQmlListProperty<QObject> "
         "QQuickApplicationWindowPrivate::contentData()': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def contentData_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickApplicationWindowPrivate::contentData_append(
-    QQmlListProperty<QObject> *prop, QObject *obj)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickApplicationWindowPrivate.contentData_append' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickApplicationWindowPrivate::contentData_append(QQmlListProperty"
-        "<QObject> *prop, QObject *obj)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")

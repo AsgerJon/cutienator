@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QQuickStyledText(CuteMixin, metaclass=MetaCute):
@@ -25,27 +30,35 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QQuickStyledText: a plain Python object standing in
   front of one C++ QQuickStyledText.
 
+  C++ hands a QQuickStyledText around as a copy, so every C++
+  QQuickStyledText behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
-  No function of Qt's QQuickStyledText yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QQuickStyledText yet. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickStyledText that Python
+  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QQuickStyledText::QQuickStyledText(const QString &string,
+    QTextLayout &layout, QList<QQuickStyledTextImgTag *> &imgTags, const QUrl
+    &baseUrl, QQmlContext *context, bool preloadImages, bool
+    *fontSizeModified)': names 'QList<QQuickStyledTextImgTag *>', which has
+    no cute class yet.
   - Qt's 'QQuickStyledText::~QQuickStyledText()': the destructor: Python
-    never removes a C++ QQuickStyledText.
-  - Qt's 'reads the data member QQuickStyledTextPrivate *
-    QQuickStyledText::d': gives 'QQuickStyledTextPrivate', which has no cute
-    class yet.
+    removes its C++ QQuickStyledText by it, and has no other use for it.
+  - Qt's 'writes the data member QQuickStyledTextPrivate *
+    QQuickStyledText::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QQuickStyledTextPrivate.
+  1 of the 4 functions Qt declares: 1 leans on 'QQuickStyledTextPrivate.
 
   What to expect
   --------------
@@ -57,10 +70,11 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QQuickStyledText.
+  - A function giving a QQuickStyledText back gives a copy the ritual made
+    for Python, in a new cute QQuickStyledText.
   - Each name of Qt's QQuickStyledText that has no cute function yet,
-    '__init__', 'parse', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'parse', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,17 +89,36 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStyledText'
 
+  #  Qt's '~QQuickStyledText()'. Naming it makes this a value class: Python
+  #  owns every C++ QQuickStyledText behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN16QQuickStyledTextD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStyledText, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickStyledTextPrivate * QQuickStyledText::d'.
+    """
+    #  reads the data member QQuickStyledTextPrivate * QQuickStyledText::d
+    return self.uglySide.call('ritual_get_16QQuickStyledText1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,28 +132,42 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickStyledText:
+    """
+    Gives a new QQuickStyledText made by Qt's copy constructor: a C++
+    QQuickStyledText of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickStyledText(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickStyledText:
+    """As '__copy__': C++ copies a QQuickStyledText whole."""
+    return QQuickStyledText(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QQuickStyledText) -> None:
     """
-    Qt's 'QQuickStyledText::QQuickStyledText(const QString &string,
-    QTextLayout &layout, QList<QQuickStyledTextImgTag *> &imgTags, const QUrl
-    &baseUrl, QQmlContext *context, bool preloadImages, bool
-    *fontSizeModified)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: allocation of
-    incomplete type 'QQuickStyledTextPrivate'.
+    Notes what was given, for Qt's 'QQuickStyledText::QQuickStyledText(const
+    QQuickStyledText &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyledtext.html#QQuickStyledText
+
+    Parameters
+    ----------
+
+    other : QQuickStyledText
+      Passed on as a value: Qt reads the C++ QQuickStyledText, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QQuickStyledText.__init__' has no cute function yet. Qt's "
-        "'QQuickStyledText::QQuickStyledText(const QString &string, "
-        "QTextLayout &layout, QList<QQuickStyledTextImgTag *> &imgTags, "
-        "const QUrl &baseUrl, QQmlContext *context, bool preloadImages, "
-        "bool *fontSizeModified)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: "
-        "allocation of incomplete type 'QQuickStyledTextPrivate'.")
+    #  QQuickStyledText::QQuickStyledText(const QQuickStyledText &other)
+    self._noteCreation(QQuickStyledText, lambda: Rituals.call(
+        'ritual_ZN16QQuickStyledTextC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,14 +195,15 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
     Qt's 'void QQuickStyledText::parse(const QString &string, QTextLayout
     &layout, QList<QQuickStyledTextImgTag *> &imgTags, const QUrl &baseUrl,
     QQmlContext *context, bool preloadImages, bool *fontSizeModified)': leans
-    on 'QQuickStyledTextPrivate::slash', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    on 'QQuickStyledTextPrivate::doubleQuote', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickStyledText.parse' has no cute function yet. Qt's 'void "
         "QQuickStyledText::parse(const QString &string, QTextLayout "
         "&layout, QList<QQuickStyledTextImgTag *> &imgTags, const QUrl "
         "&baseUrl, QQmlContext *context, bool preloadImages, bool "
-        "*fontSizeModified)': leans on 'QQuickStyledTextPrivate::slash', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "*fontSizeModified)': leans on "
+        "'QQuickStyledTextPrivate::doubleQuote', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

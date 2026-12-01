@@ -153,6 +153,12 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrSpatialAnchorListModel'
+  #  The signals Qt declares in QQuick3DXrSpatialAnchorListModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'filterModeChanged', 'identifierFilterChanged',
+      'classificationFilterChanged', 'classificationStringFilterChanged',
+  )
 
   #  Fallback Variables
 

@@ -17,10 +17,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..Qt3DRender import Qt3DRender
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,8 +47,9 @@ class Quick3DScreenRayCaster(Qt3DRender.QScreenRayCaster):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Quick::Quick3DScreenRayCaster
-  that has a ritual and that Python can call so far, 2 names in all:
-  'metaObject', 'tr'. It can be made from Python, in 1 way; see '__init__'.
+  that has a ritual and that Python can call so far, 3 names in all:
+  'metaObject', 'tr', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +63,10 @@ class Quick3DScreenRayCaster(Qt3DRender.QScreenRayCaster):
   - Qt's 'QQmlListProperty<QLayer>
     Qt3DRender::Render::Quick::Quick3DScreenRayCaster::qmlLayers()': gives a
     type Python has no way to take yet.
-  - Qt's 'Quick3DScreenRayCasterPrivate
-    *Qt3DRender::Render::Quick::Quick3DScreenRayCaster::d_func()': gives
-    'Qt3DRender::Render::Quick::Quick3DScreenRayCasterPrivate', which has no
-    cute class yet.
   - Qt's 'const Quick3DScreenRayCasterPrivate
     *Qt3DRender::Render::Quick::Quick3DScreenRayCaster::d_func() const':
-    gives 'Qt3DRender::Render::Quick::Quick3DScreenRayCasterPrivate', which
-    has no cute class yet.
+    takes in Python what 'Quick3DScreenRayCasterPrivate
+    *Qt3DRender::Render::Quick::Quick3DScreenRayCaster::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -256,6 +254,31 @@ class Quick3DScreenRayCaster(Qt3DRender.QScreenRayCaster):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(
+      self,
+  ) -> Optional[Qt3DRender.Render.Quick.Quick3DScreenRayCasterPrivate]:
+    """
+    Calls Qt's 'Quick3DScreenRayCasterPrivate
+    *Qt3DRender::Render::Quick::Quick3DScreenRayCaster::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-quick-quick3dscreenraycaster.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.Render.Quick.Quick3DScreenRayCasterPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Quick3DScreenRayCasterPrivate
+    #      *Qt3DRender::Render::Quick::Quick3DScreenRayCaster::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render5Quick22Quick3DScreenRayCaster6d_funcE'
+        'v',
+    )
+    return Qt3DRender.Render.Quick.Quick3DScreenRayCasterPrivate._cuteAt(address)
 
   @staticmethod
   def qmlLayers(*__, **_) -> Never:

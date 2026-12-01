@@ -18,12 +18,13 @@ from . import QAbstractAnimation, QAnimationGroup, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QEvent, QMetaObject
+  from . import QEvent, QMetaObject, QParallelAnimationGroupPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QParallelAnimationGroupPrivate = WAIT['QParallelAnimationGroupPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,9 +43,9 @@ class QParallelAnimationGroup(QAnimationGroup):
   -----------
 
   Every function of Qt's QParallelAnimationGroup that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'duration',
-  'event', 'updateCurrentTime', 'updateState', 'updateDirection'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'duration',
+  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +56,10 @@ class QParallelAnimationGroup(QAnimationGroup):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QParallelAnimationGroup::~QParallelAnimationGroup()': the
     destructor: Python never removes a C++ QParallelAnimationGroup.
-  - Qt's 'QParallelAnimationGroup::QParallelAnimationGroup(
-    QParallelAnimationGroupPrivate &dd, QObject *parent)': names
-    'QParallelAnimationGroupPrivate', which has no cute class yet.
-  - Qt's 'QParallelAnimationGroupPrivate *QParallelAnimationGroup::d_func()':
-    gives 'QParallelAnimationGroupPrivate', which has no cute class yet.
   - Qt's 'const QParallelAnimationGroupPrivate
-    *QParallelAnimationGroup::d_func() const': gives
-    'QParallelAnimationGroupPrivate', which has no cute class yet.
+    *QParallelAnimationGroup::d_func() const': takes in Python what
+    'QParallelAnimationGroupPrivate *QParallelAnimationGroup::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -240,6 +237,41 @@ class QParallelAnimationGroup(QAnimationGroup):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QParallelAnimationGroupPrivate, QObject)
+  @overload(QParallelAnimationGroupPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QParallelAnimationGroupPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QParallelAnimationGroup::QParallelAnimationGroup(
+    QParallelAnimationGroupPrivate &dd, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qparallelanimationgroup.html
+
+    Parameters
+    ----------
+
+    dd : QParallelAnimationGroupPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QParallelAnimationGroup::QParallelAnimationGroup(
+    #      QParallelAnimationGroupPrivate &dd, QObject *parent)
+    self._noteCreation(QParallelAnimationGroup, lambda: Rituals.call(
+        'ritual_ZN23QParallelAnimationGroupC1ER30QParallelAnimationGroupPri'
+        'vateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,3 +394,25 @@ class QParallelAnimationGroup(QAnimationGroup):
           'ritual_own_ZN23QParallelAnimationGroup15updateDirectionEN18QAbst'
           'ractAnimation9DirectionE')
     self.uglySide.call(ritual, direction.value)
+
+  def d_func(self) -> Optional[QParallelAnimationGroupPrivate]:
+    """
+    Calls Qt's 'QParallelAnimationGroupPrivate
+    *QParallelAnimationGroup::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qparallelanimationgroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[QParallelAnimationGroupPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QParallelAnimationGroupPrivate *QParallelAnimationGroup::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN23QParallelAnimationGroup6d_funcEv',
+    )
+    from . import QParallelAnimationGroupPrivate
+    return QParallelAnimationGroupPrivate._cuteAt(address)

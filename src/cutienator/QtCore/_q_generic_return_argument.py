@@ -15,6 +15,13 @@ from worktoy.dispatch import overload
 from ..occult import Rituals
 from . import QGenericArgument
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QGenericReturnArgument(QGenericArgument):
   """
@@ -32,13 +39,11 @@ class QGenericReturnArgument(QGenericArgument):
   -----------
 
   No function of Qt's QGenericReturnArgument yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGenericReturnArgument::QGenericReturnArgument(const char *aName,
-    void *aData)': names 'void', which has no cute class yet.
   - Qt's 'QGenericReturnArgument::~QGenericReturnArgument()': the destructor:
     Python removes its C++ QGenericReturnArgument by it, and has no other use
     for it.
@@ -135,6 +140,46 @@ class QGenericReturnArgument(QGenericArgument):
     #      QGenericReturnArgument &other)
     self._noteCreation(QGenericReturnArgument, lambda: Rituals.call(
         'ritual_ZN22QGenericReturnArgumentC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload()
+  @overload(str)
+  @overload(NoneType)
+  @overload(str, object)
+  @overload(NoneType, object)
+  def __init__(
+      self,
+      aName: Optional[str] = None,
+      aData: object = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGenericReturnArgument::QGenericReturnArgument(const char *aName, void
+    *aData)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgenericreturnargument.html#QGenericReturnArgument
+
+    Parameters
+    ----------
+
+    aName : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    aData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  QGenericReturnArgument::QGenericReturnArgument(const char *aName, void
+    #      *aData)
+    aData = self._memoryOf(aData, None, True)
+    self._noteCreation(QGenericReturnArgument, lambda: Rituals.call(
+        'ritual_ZN22QGenericReturnArgumentC1EPKcPv',
+        self._bytesOf(aName), aData[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

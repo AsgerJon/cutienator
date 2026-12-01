@@ -26,11 +26,12 @@ from ..QtCore import QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QLatin1String, QMetaObject, QModelIndex, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QLatin1String = WAIT['QLatin1String']
   QModelIndex = WAIT['QModelIndex']
   QVariant = WAIT['QVariant']
 
@@ -51,13 +52,14 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   -----------
 
   Every function of Qt's QQmlTreeModel that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'rows', 'setRows',
+  call so far, 23 names in all: 'metaObject', 'tr', 'rows', 'setRows',
   'appendRow', 'clear', 'getRow', 'insertRow', 'moveRows', 'removeRow',
   'setRow', 'index', 'rowCount', 'columnCount', 'parent', 'firstRow',
   'setInitialRows', 'treeSize', 'setRowsPrivate', 'dataPrivate',
-  'setDataPrivate', 'doInsert'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlTreeModel that Python can read are
-  attributes, 1 in all: 'mInitialRows'; see the section 'NAMESPACE'.
+  'setDataPrivate', 'validateNewRow', 'doInsert'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQmlTreeModel that
+  Python can read are attributes, 1 in all: 'mInitialRows'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +75,6 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   - Qt's 'QQmlTreeRow *QQmlTreeModel::getPointerToTreeRow(QModelIndex &index,
     const std::vector<int> &rowIndex) const': names 'std::vector<int>', which
     has no cute class yet.
-  - Qt's 'bool QQmlTreeModel::validateNewRow(QLatin1StringView functionName,
-    const QVariant &row, NewRowOperationFlag a2) const': names the enum
-    'QQmlAbstractColumnModel::NewRowOperationFlag', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -448,6 +446,52 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
     address = self.uglySide.call(ritual, self._valueOf(index), roleName)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(QLatin1String, QVariant)
+  @overload(
+      QLatin1String, QVariant, QQmlAbstractColumnModel.NewRowOperationFlag,
+  )
+  def validateNewRow(
+      self,
+      functionName: QLatin1String,
+      row: QVariant,
+      operation: QQmlAbstractColumnModel.NewRowOperationFlag = (
+          QQmlAbstractColumnModel.NewRowOperationFlag.OtherOperation),
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlTreeModel::validateNewRow(QLatin1StringView
+    functionName, const QVariant &row, NewRowOperationFlag a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltreemodel.html#validateNewRow
+
+    Parameters
+    ----------
+
+    functionName : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    row : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    operation : QQmlAbstractColumnModel.NewRowOperationFlag
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlAbstractColumnModel.NewRowOperationFlag.OtherOperation.
+    """
+    #  bool QQmlTreeModel::validateNewRow(QLatin1StringView functionName,
+    #      const QVariant &row, NewRowOperationFlag a2) const
+    ritual = (
+        'ritual_ZNK13QQmlTreeModel14validateNewRowE13QLatin1StringRK8QVaria'
+        'ntN23QQmlAbstractColumnModel19NewRowOperationFlagE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13QQmlTreeModel14validateNewRowE13QLatin1StringRK8'
+          'QVariantN23QQmlAbstractColumnModel19NewRowOperationFlagE')
+    return self.uglySide.call(
+        ritual,
+        self._valueOf(functionName), self._valueOf(row), operation.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

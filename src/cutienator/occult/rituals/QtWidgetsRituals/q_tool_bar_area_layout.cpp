@@ -1325,10 +1325,15 @@ void ritual_ZN18QToolBarAreaLayout10insertItemEP8QToolBarP11QLayoutItem(
 //  std::optional<QInternal::DockPosition>
 //      QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const
 extern "C" Q_DECL_EXPORT
-std::optional<QInternal::DockPosition> *ritual_ZNK18QToolBarAreaLayout11findToolBarEPK8QToolBar(
+long long *ritual_ZNK18QToolBarAreaLayout11findToolBarEPK8QToolBar(
     const QToolBarAreaLayout *self,
     const QToolBar *toolBar) {
-  return new std::optional<QInternal::DockPosition>(
+  static thread_local long long held;
+  return [](const std::optional<QInternal::DockPosition> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       self->findToolBar(
           toolBar));
 }

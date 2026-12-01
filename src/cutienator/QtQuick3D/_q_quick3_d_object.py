@@ -115,6 +115,15 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     ItemDevicePixelRatioHasChanged = Kee[int](9)
     ItemEnabledHasChanged = Kee[int](10)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DObject::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   #  The classes Qt writes inside QQuick3DObject, each a class in here as in
   #  C++.
 
@@ -546,6 +555,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DObject'
+  #  The signals Qt declares in QQuick3DObject, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('parentChanged', 'childrenChanged', 'stateChanged')
 
   #  Qt's QQuick3DObject is built on more than one class. The part of a C++
   #  QQuick3DObject that belongs to a class after the first begins somewhere

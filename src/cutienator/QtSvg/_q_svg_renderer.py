@@ -49,14 +49,14 @@ class QSvgRenderer(QObject):
   -----------
 
   Every function of Qt's QSvgRenderer that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'isValid', 'defaultSize',
+  call so far, 27 names in all: 'metaObject', 'tr', 'isValid', 'defaultSize',
   'viewBox', 'viewBoxF', 'setViewBox', 'aspectRatioMode',
   'setAspectRatioMode', 'options', 'setOptions', 'animated',
   'framesPerSecond', 'setFramesPerSecond', 'currentFrame', 'setCurrentFrame',
   'animationDuration', 'isAnimationEnabled', 'setAnimationEnabled',
   'boundsOnElement', 'elementExists', 'transformForElement',
-  'setDefaultOptions', 'load', 'render', 'repaintNeeded'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'setDefaultOptions', 'load', 'render', 'repaintNeeded', 'd_func'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,8 @@ class QSvgRenderer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSvgRenderer::~QSvgRenderer()': the destructor: Python never
     removes a C++ QSvgRenderer.
-  - Qt's 'QSvgRendererPrivate *QSvgRenderer::d_func()': gives
-    'QSvgRendererPrivate', which has no cute class yet.
-  - Qt's 'const QSvgRendererPrivate *QSvgRenderer::d_func() const': gives
-    'QSvgRendererPrivate', which has no cute class yet.
+  - Qt's 'const QSvgRendererPrivate *QSvgRenderer::d_func() const': takes in
+    Python what 'QSvgRendererPrivate *QSvgRenderer::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -169,6 +167,9 @@ class QSvgRenderer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgRenderer'
+  #  The signals Qt declares in QSvgRenderer, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('repaintNeeded',)
 
   #  What C++ makes a QSvgRenderer of, unasked, where a QSvgRenderer is
   #  taken: the one argument of each constructor Qt does not declare
@@ -872,3 +873,19 @@ class QSvgRenderer(QObject):
     """
     #  void QSvgRenderer::repaintNeeded()
     self.uglySide.call('ritual_ZN12QSvgRenderer13repaintNeededEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSvgRendererPrivate *QSvgRenderer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgrenderer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSvgRendererPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSvgRendererPrivate *QSvgRenderer::d_func()
+    return self.uglySide.call('ritual_ZN12QSvgRenderer6d_funcEv')

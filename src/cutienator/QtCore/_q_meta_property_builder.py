@@ -51,7 +51,7 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaPropertyBuilder that has a ritual and that
-  Python can call so far, 41 names in all: 'index', 'name', 'type',
+  Python can call so far, 42 names in all: 'index', 'name', 'type',
   'hasNotifySignal', 'notifySignal', 'setNotifySignal', 'removeNotifySignal',
   'isReadable', 'isWritable', 'isResettable', 'isDesignable', 'isScriptable',
   'isStored', 'isUser', 'hasStdCppSet', 'isEnumOrFlag', 'isConstant',
@@ -59,16 +59,14 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   'isRequired', 'setReadable', 'setWritable', 'setResettable',
   'setDesignable', 'setScriptable', 'setStored', 'setUser', 'setStdCppSet',
   'setEnumOrFlag', 'setConstant', 'setFinal', 'setVirtual', 'setOverride',
-  'setAlias', 'setBindable', 'setRequired', 'revision', 'setRevision'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QMetaPropertyBuilder that Python can read are attributes, 2 in all:
-  '_mobj', '_index'; see the section 'NAMESPACE'.
+  'setAlias', 'setBindable', 'setRequired', 'revision', 'setRevision',
+  'd_func'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QMetaPropertyBuilder that Python can read are attributes, 2
+  in all: '_mobj', '_index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMetaPropertyBuilderPrivate *QMetaPropertyBuilder::d_func() const':
-    gives 'QMetaPropertyBuilderPrivate', which has no cute class yet.
   - Qt's 'QMetaPropertyBuilder::~QMetaPropertyBuilder()': the destructor:
     Python removes its C++ QMetaPropertyBuilder by it, and has no other use
     for it.
@@ -92,8 +90,8 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaPropertyBuilder back gives a copy the ritual
     made for Python, in a new cute QMetaPropertyBuilder.
   - Each name of Qt's QMetaPropertyBuilder that has no cute function yet,
-    'd_func', 'isEditable', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'isEditable', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,6 +413,23 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaPropertyBuilder::revision() const
     return self.uglySide.call('ritual_ZNK20QMetaPropertyBuilder8revisionEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMetaPropertyBuilderPrivate *QMetaPropertyBuilder::d_func()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetapropertybuilder.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMetaPropertyBuilderPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QMetaPropertyBuilderPrivate *QMetaPropertyBuilder::d_func() const
+    return self.uglySide.call('ritual_ZNK20QMetaPropertyBuilder6d_funcEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -904,18 +919,6 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QMetaPropertyBuilder18removeNotifySignalEv',
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    Qt's 'QMetaPropertyBuilderPrivate *QMetaPropertyBuilder::d_func() const':
-    gives 'QMetaPropertyBuilderPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaPropertyBuilder.d_func' has no cute function yet. Qt's "
-        "'QMetaPropertyBuilderPrivate *QMetaPropertyBuilder::d_func() "
-        "const': gives 'QMetaPropertyBuilderPrivate', which has no cute "
-        "class yet.")
 
   @staticmethod
   def isEditable(*__, **_) -> Never:

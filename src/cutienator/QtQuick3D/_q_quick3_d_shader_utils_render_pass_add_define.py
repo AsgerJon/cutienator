@@ -149,6 +149,9 @@ class QQuick3DShaderUtilsRenderPassAddDefine(QQuick3DShaderUtilsRenderCommand):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DShaderUtilsRenderPassAddDefine'
+  #  The signals Qt declares in QQuick3DShaderUtilsRenderPassAddDefine, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('nameChanged', 'valueChanged')
 
   #  A C++ QQuick3DShaderUtilsRenderPassAddDefine Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

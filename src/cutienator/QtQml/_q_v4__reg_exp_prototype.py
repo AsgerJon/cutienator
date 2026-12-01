@@ -40,19 +40,18 @@ class RegExpPrototype(QV4.Object):
   -----------
 
   Every function of Qt's QV4::RegExpPrototype that has a ritual and that
-  Python can call so far, 10 names in all: 'method_exec', 'method_get_flags',
-  'method_search', 'method_get_source', 'method_test', 'method_toString',
-  'method_compile', 'method_get_lastParen', 'method_get_input', 'exec'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 11 names in all: 'method_exec', 'method_get_flags',
+  'method_search', 'method_get_source', 'method_split', 'method_test',
+  'method_toString', 'method_compile', 'method_get_lastParen',
+  'method_get_input', 'exec'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  14 of the 24 functions Qt declares: 9 Qt's library has no name for it, and
+  13 of the 24 functions Qt declares: 8 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
-  'QV4; 1 a template; 1 the compiler refuses its ritual as it would be
-  written here.
+  'QV4; 1 a template; 1 forbidden.
 
   What to expect
   --------------
@@ -66,12 +65,11 @@ class RegExpPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::RegExpPrototype.
   - Each name of Qt's QV4::RegExpPrototype that has no cute function yet,
-    '__init__', 'execFirstMatch', 'init', 'method_get_global',
-    'method_get_ignoreCase', 'method_get_lastMatch_n',
-    'method_get_leftContext', 'method_get_multiline',
-    'method_get_rightContext', 'method_get_sticky', 'method_get_unicode',
-    'method_match', 'method_replace', 'method_split', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'execFirstMatch', 'init', 'method_get_global', 'method_get_ignoreCase',
+    'method_get_lastMatch_n', 'method_get_leftContext',
+    'method_get_multiline', 'method_get_rightContext', 'method_get_sticky',
+    'method_get_unicode', 'method_match', 'method_replace', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,6 +274,56 @@ class RegExpPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV415RegExpPrototype17method_get_sourceEPKNS_14FunctionO'
         'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_split(
+      f: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::RegExpPrototype::method_split(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-regexpprototype.html#method_split
+
+    Parameters
+    ----------
+
+    f : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::RegExpPrototype::method_split(const FunctionObject
+    #      *a0, const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV415RegExpPrototype12method_splitEPKNS_14FunctionObject'
+        'EPKNS_5ValueES6_i',
         CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
@@ -614,19 +662,6 @@ class RegExpPrototype(QV4.Object):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::RegExpPrototype::RegExpPrototype()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::RegExpPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.RegExpPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::RegExpPrototype::RegExpPrototype()': the compiler refuses "
-        "its ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::RegExpPrototype'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -831,7 +866,7 @@ class RegExpPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::RegExpPrototype::method_replace(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
+    not compile apart from its file: no matching function for call to
     'advanceLastIndexOnEmptyMatch'.
     """
     raise NotImplementedError(
@@ -839,22 +874,5 @@ class RegExpPrototype(QV4.Object):
         "Qt's 'ReturnedValue QV4::RegExpPrototype::method_replace(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'advanceLastIndexOnEmptyMatch'.")
-
-  @staticmethod
-  def method_split(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::RegExpPrototype::method_split(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'advanceStringIndex'.
-    """
-    raise NotImplementedError(
-        "'QV4.RegExpPrototype.method_split' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::RegExpPrototype::method_split(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'advanceStringIndex'.")
+        "source does not compile apart from its file: no matching function "
+        "for call to 'advanceLastIndexOnEmptyMatch'.")

@@ -13,6 +13,7 @@ QGraphicsSceneIndexPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,9 +25,10 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtGui import QPainterPath
+  from ..QtCore import QRectF
+  from ..QtGui import QPainterPath, QTransform
   from . import QGraphicsItem, QGraphicsScene, QGraphicsSceneIndex
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -35,6 +37,8 @@ else:
   QGraphicsItem = WAIT['QGraphicsItem']
   QGraphicsScene = WAIT['QGraphicsScene']
   QPainterPath = WAIT['QPainterPath']
+  QRectF = WAIT['QRectF']
+  QTransform = WAIT['QTransform']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,10 +58,11 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGraphicsSceneIndexPrivate that has a ritual and
-  that Python can call so far, 3 names in all: 'q_func', 'init',
-  'itemCollidesWithPath'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QGraphicsSceneIndexPrivate that Python
-  can read are attributes, 1 in all: 'scene'; see the section 'NAMESPACE'.
+  that Python can call so far, 5 names in all: 'q_func', 'init',
+  'itemCollidesWithPath', 'recursive_items_helper', 'items_helper'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsSceneIndexPrivate that Python can read are attributes, 1 in all:
+  'scene'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,17 +72,6 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
     *QGraphicsSceneIndexPrivate::q_func()' takes.
   - Qt's 'QGraphicsSceneIndexPrivate::~QGraphicsSceneIndexPrivate()': the
     destructor: Python never removes a C++ QGraphicsSceneIndexPrivate.
-  - Qt's 'void
-    QGraphicsSceneIndexPrivate::recursive_items_helper(QGraphicsItem *item,
-    QRectF exposeRect, QGraphicsSceneIndexIntersector intersect,
-    QList<QGraphicsItem *> *items, const QTransform &viewTransform,
-    Qt::ItemSelectionMode mode, qreal parentOpacity, const void
-    *intersectData) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QGraphicsSceneIndexPrivate::items_helper(const QRectF &rect,
-    QGraphicsSceneIndexIntersector intersect, QList<QGraphicsItem *> *items,
-    const QTransform &viewTransform, Qt::ItemSelectionMode mode,
-    Qt::SortOrder order, const void *intersectData) const': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -90,9 +84,6 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsSceneIndexPrivate.
-  - Each name of Qt's QGraphicsSceneIndexPrivate that has no cute function
-    yet, 'items_helper', 'recursive_items_helper', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,40 +286,174 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
     #  void QGraphicsSceneIndexPrivate::init()
     self.uglySide.call('ritual_ZN26QGraphicsSceneIndexPrivate4initEv')
 
-  @staticmethod
-  def items_helper(*__, **_) -> Never:
+  @overload(
+      QGraphicsItem, QRectF, int, object, QTransform, Qt.ItemSelectionMode,
+      float, object,
+  )
+  @overload(
+      QGraphicsItem, QRectF, NoneType, object, QTransform,
+      Qt.ItemSelectionMode, float, object,
+  )
+  @overload(
+      NoneType, QRectF, int, object, QTransform, Qt.ItemSelectionMode, float,
+      object,
+  )
+  @overload(
+      NoneType, QRectF, NoneType, object, QTransform, Qt.ItemSelectionMode,
+      float, object,
+  )
+  def recursive_items_helper(
+      self,
+      item: Optional[QGraphicsItem],
+      exposeRect: QRectF,
+      intersect: Optional[int],
+      items: object,
+      viewTransform: QTransform,
+      mode: Qt.ItemSelectionMode,
+      parentOpacity: float,
+      intersectData: object,
+  ) -> None:
     """
-    Qt's 'void QGraphicsSceneIndexPrivate::items_helper(const QRectF &rect,
-    QGraphicsSceneIndexIntersector intersect, QList<QGraphicsItem *> *items,
-    const QTransform &viewTransform, Qt::ItemSelectionMode mode,
-    Qt::SortOrder order, const void *intersectData) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsSceneIndexPrivate.items_helper' has no cute function "
-        "yet. Qt's 'void QGraphicsSceneIndexPrivate::items_helper(const "
-        "QRectF &rect, QGraphicsSceneIndexIntersector intersect, "
-        "QList<QGraphicsItem *> *items, const QTransform &viewTransform, "
-        "Qt::ItemSelectionMode mode, Qt::SortOrder order, const void "
-        "*intersectData) const': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def recursive_items_helper(*__, **_) -> Never:
-    """
-    Qt's 'void
+    Calls Qt's 'void
     QGraphicsSceneIndexPrivate::recursive_items_helper(QGraphicsItem *item,
     QRectF exposeRect, QGraphicsSceneIndexIntersector intersect,
     QList<QGraphicsItem *> *items, const QTransform &viewTransform,
     Qt::ItemSelectionMode mode, qreal parentOpacity, const void
-    *intersectData) const': takes a type Python has no way to hand over yet.
+    *intersectData) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneindexprivate.html
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    exposeRect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    intersect : Optional[int]
+      The address of a 'bool (*)(const QGraphicsItem *, const QRectF &,
+      Qt::ItemSelectionMode, const QTransform &, const void *)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    items : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    viewTransform : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    mode : Qt.ItemSelectionMode
+      Passed on as its number.
+
+    parentOpacity : float
+      Passed on as it is.
+
+    intersectData : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
     """
-    raise NotImplementedError(
-        "'QGraphicsSceneIndexPrivate.recursive_items_helper' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsSceneIndexPrivate::recursive_items_helper(QGraphicsItem "
-        "*item, QRectF exposeRect, QGraphicsSceneIndexIntersector "
-        "intersect, QList<QGraphicsItem *> *items, const QTransform "
-        "&viewTransform, Qt::ItemSelectionMode mode, qreal parentOpacity, "
-        "const void *intersectData) const': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QGraphicsSceneIndexPrivate::recursive_items_helper(QGraphicsItem
+    #      *item, QRectF exposeRect, QGraphicsSceneIndexIntersector
+    #      intersect, QList<QGraphicsItem *> *items, const QTransform
+    #      &viewTransform, Qt::ItemSelectionMode mode, qreal parentOpacity,
+    #      const void *intersectData) const
+    items = self._memoryOf(items, ctypes.c_void_p, True)
+    intersectData = self._memoryOf(intersectData, None, False)
+    self.uglySide.call(
+        'ritual_ZNK26QGraphicsSceneIndexPrivate22recursive_items_helperEP13'
+        'QGraphicsItem6QRectFPFbPKS0_RKS2_N2Qt17ItemSelectionModeERK10QTran'
+        'sformPKvEP5QListIS1_ESB_S8_dSD_',
+        self._addressOf(item, 'QGraphicsItem'), self._valueOf(exposeRect),
+        intersect, items[0], self._valueOf(viewTransform), mode.value,
+        parentOpacity, intersectData[0],
+    )
+
+  @overload(
+      QRectF, int, object, QTransform, Qt.ItemSelectionMode, Qt.SortOrder,
+      object,
+  )
+  @overload(
+      QRectF, NoneType, object, QTransform, Qt.ItemSelectionMode,
+      Qt.SortOrder, object,
+  )
+  def items_helper(
+      self,
+      rect: QRectF,
+      intersect: Optional[int],
+      items: object,
+      viewTransform: QTransform,
+      mode: Qt.ItemSelectionMode,
+      order: Qt.SortOrder,
+      intersectData: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsSceneIndexPrivate::items_helper(const QRectF
+    &rect, QGraphicsSceneIndexIntersector intersect, QList<QGraphicsItem *>
+    *items, const QTransform &viewTransform, Qt::ItemSelectionMode mode,
+    Qt::SortOrder order, const void *intersectData) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneindexprivate.html#items_helper
+
+    Parameters
+    ----------
+
+    rect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    intersect : Optional[int]
+      The address of a 'bool (*)(const QGraphicsItem *, const QRectF &,
+      Qt::ItemSelectionMode, const QTransform &, const void *)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    items : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    viewTransform : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    mode : Qt.ItemSelectionMode
+      Passed on as its number.
+
+    order : Qt.SortOrder
+      Passed on as its number.
+
+    intersectData : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QGraphicsSceneIndexPrivate::items_helper(const QRectF &rect,
+    #      QGraphicsSceneIndexIntersector intersect, QList<QGraphicsItem *>
+    #      *items, const QTransform &viewTransform, Qt::ItemSelectionMode
+    #      mode, Qt::SortOrder order, const void *intersectData) const
+    items = self._memoryOf(items, ctypes.c_void_p, True)
+    intersectData = self._memoryOf(intersectData, None, False)
+    self.uglySide.call(
+        'ritual_ZNK26QGraphicsSceneIndexPrivate12items_helperERK6QRectFPFbP'
+        'K13QGraphicsItemS2_N2Qt17ItemSelectionModeERK10QTransformPKvEP5QLi'
+        'stIPS3_ESA_S7_NS6_9SortOrderESC_',
+        self._valueOf(rect), intersect, items[0],
+        self._valueOf(viewTransform), mode.value, order.value,
+        intersectData[0],
+    )

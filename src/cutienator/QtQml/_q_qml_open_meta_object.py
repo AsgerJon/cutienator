@@ -12,10 +12,13 @@ QQmlOpenMetaObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,13 +61,14 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   -----------
 
   Every function of Qt's QQmlOpenMetaObject that has a ritual and that Python
-  can call so far, 22 names in all: 'value', 'setValue', 'valueRef',
+  can call so far, 23 names in all: 'value', 'setValue', 'valueRef',
   'hasValue', 'count', 'name', 'object', 'initialValue', 'setCached',
   'autoCreatesProperties', 'setAutoCreatesProperties', 'type', 'parent',
-  'emitPropertyNotification', 'unparent', 'createProperty', 'propertyRead',
-  'propertyWrite', 'propertyWriteValue', 'propertyWritten',
+  'emitPropertyNotification', 'unparent', 'metaCall', 'createProperty',
+  'propertyRead', 'propertyWrite', 'propertyWriteValue', 'propertyWritten',
   'propertyCreated', 'checkedSetValue'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QQmlOpenMetaObject that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,11 +81,9 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   - Qt's 'void QQmlOpenMetaObject::setValues(const QHash<QByteArray,
     QVariant> &a0, bool force)': names 'QHash<QByteArray, QVariant>', which
     has no cute class yet.
-  - Qt's 'int QQmlOpenMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
-    int _id, void **_a)': takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member QQmlOpenMetaObjectPrivate *
-    QQmlOpenMetaObject::d': gives 'QQmlOpenMetaObjectPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QQmlOpenMetaObjectPrivate *
+    QQmlOpenMetaObject::d': a data member of a type Python has no way to hand
+    over yet.
 
   What to expect
   --------------
@@ -187,12 +189,28 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlOpenMetaObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlOpenMetaObjectPrivate *
+    QQmlOpenMetaObject::d'.
+    """
+    #  reads the data member QQmlOpenMetaObjectPrivate *
+    #      QQmlOpenMetaObject::d
+    return self.uglySide.call('ritual_get_18QQmlOpenMetaObject1d')
 
   @overload(QByteArray)
   def value(self, a0: QByteArray) -> QVariant:
@@ -661,6 +679,50 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     """
     #  void QQmlOpenMetaObject::unparent()
     self.uglySide.call('ritual_ZN18QQmlOpenMetaObject8unparentEv')
+
+  @overload(QObject, QMetaObject.Call, int, builtins.object)
+  @overload(NoneType, QMetaObject.Call, int, builtins.object)
+  def metaCall(
+      self,
+      o: Optional[QObject],
+      _c: QMetaObject.Call,
+      _id: int,
+      _a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QQmlOpenMetaObject::metaCall(QObject *o,
+    QMetaObject::Call _c, int _id, void **_a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlopenmetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    _c : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    _a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlOpenMetaObject::metaCall(QObject *o, QMetaObject::Call _c, int
+    #      _id, void **_a)
+    _a = self._memoryOf(_a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN18QQmlOpenMetaObject8metaCallEP7QObjectN11QMetaObject4Cal'
+        'lEiPPv',
+        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
+    )
 
   @overload(str, str)
   @overload(str, NoneType)

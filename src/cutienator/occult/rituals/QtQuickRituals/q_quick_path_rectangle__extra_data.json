@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qquickpath_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QQuickPathRectangle9ExtraDataC1Ev": ["address"],
+    "ritual_ZN19QQuickPathRectangle9ExtraData11isRadiusSetEN2Qt6CornerE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN19QQuickPathRectangle9ExtraData10isBevelSetEN2Qt6CornerE": [
+      "bool", "address", "int"
+    ],
+    "ritual_get_19QQuickPathRectangle9ExtraData6radius": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickPathRectangle9ExtraData6radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickPathRectangle9ExtraData16cornerProperties": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickPathRectangle9ExtraData16cornerProperties": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

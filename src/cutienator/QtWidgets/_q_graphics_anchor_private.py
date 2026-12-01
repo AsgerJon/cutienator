@@ -54,8 +54,8 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
   'unsetSpacing', 'spacing', 'setSizePolicy', 'get'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QGraphicsAnchorPrivate that Python can read are
-  attributes, 4 in all: 'layoutPrivate', 'sizePolicy', 'preferredSize',
-  'hasSize'; see the section 'NAMESPACE'.
+  attributes, 5 in all: 'layoutPrivate', 'data', 'sizePolicy',
+  'preferredSize', 'hasSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,8 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
     takes.
   - Qt's 'QGraphicsAnchorPrivate::~QGraphicsAnchorPrivate()': the destructor:
     Python never removes a C++ QGraphicsAnchorPrivate.
-  - Qt's 'reads the data member AnchorData * QGraphicsAnchorPrivate::data':
-    gives 'AnchorData', which has no cute class yet.
+  - Qt's 'writes the data member AnchorData * QGraphicsAnchorPrivate::data':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -144,6 +144,7 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   layoutPrivate = Field()
+  data = Field()
   sizePolicy = Field()
   preferredSize = Field()
   hasSize = Field()
@@ -167,6 +168,14 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
     )
     from . import QGraphicsAnchorLayoutPrivate
     return QGraphicsAnchorLayoutPrivate._cuteAt(address)
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'AnchorData * QGraphicsAnchorPrivate::data'.
+    """
+    #  reads the data member AnchorData * QGraphicsAnchorPrivate::data
+    return self.uglySide.call('ritual_get_22QGraphicsAnchorPrivate4data')
 
   @sizePolicy.GET
   def _getSizePolicy(self) -> QSizePolicy.Policy:

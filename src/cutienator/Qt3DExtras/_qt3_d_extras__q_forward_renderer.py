@@ -151,6 +151,14 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QForwardRenderer'
+  #  The signals Qt declares in Qt3DExtras::QForwardRenderer, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'viewportRectChanged', 'clearColorChanged', 'buffersToClearChanged',
+      'cameraChanged', 'surfaceChanged', 'externalRenderTargetSizeChanged',
+      'frustumCullingEnabledChanged', 'gammaChanged',
+      'showDebugOverlayChanged',
+  )
 
   #  A C++ Qt3DExtras::QForwardRenderer Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

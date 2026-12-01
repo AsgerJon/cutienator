@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QTcpSocket
@@ -51,7 +51,7 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSocks5Authenticator that has a ritual and that
-  Python can call so far, 5 names in all: 'beginAuthenticate',
+  Python can call so far, 6 names in all: 'methodId', 'beginAuthenticate',
   'continueAuthenticate', 'seal', 'unSeal', 'errorString'. It can be made
   from Python, in 2 ways; see '__init__'.
 
@@ -61,8 +61,6 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSocks5Authenticator::~QSocks5Authenticator()': the destructor:
     Python removes its C++ QSocks5Authenticator by it, and has no other use
     for it.
-  - Qt's 'char QSocks5Authenticator::methodId()': gives a single letter as C
-    has it.
 
   What to expect
   --------------
@@ -76,9 +74,6 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSocks5Authenticator back gives a copy the ritual
     made for Python, in a new cute QSocks5Authenticator.
-  - Each name of Qt's QSocks5Authenticator that has no cute function yet,
-    'methodId', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,6 +227,25 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def methodId(self) -> str:
+    """
+    Calls Qt's 'char QSocks5Authenticator::methodId()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsocks5authenticator.html#methodId
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QSocks5Authenticator::methodId()
+    ritual = 'ritual_ZN20QSocks5Authenticator8methodIdEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN20QSocks5Authenticator8methodIdEv'
+    letter = self.uglySide.call(ritual)
+    return letter.decode('latin-1')
 
   @overload(QTcpSocket)
   @overload(NoneType)
@@ -409,14 +423,3 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QSocks5Authenticator11errorStringEv'
     return self.uglySide.call(ritual)
-
-  @staticmethod
-  def methodId(*__, **_) -> Never:
-    """
-    Qt's 'char QSocks5Authenticator::methodId()': gives a single letter as C
-    has it.
-    """
-    raise NotImplementedError(
-        "'QSocks5Authenticator.methodId' has no cute function yet. Qt's "
-        "'char QSocks5Authenticator::methodId()': gives a single letter as "
-        "C has it.")

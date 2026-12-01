@@ -69,8 +69,11 @@ class QSample(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSpan<const float> QSample::dataAsFloatSpan() const': gives a type
     Python has no way to take yet.
   - Qt's 'QSample::QSample(QUrl url, QSampleCache *parent,
-    std::optional<SampleRate> targetSampleRate)': takes a type Python has no
-    way to hand over yet.
+    std::optional<SampleRate> targetSampleRate)': names the enum
+    'QtMultimediaPrivate::SampleRate', whose class cannot be named here.
+  - Qt's 'reads the data member const std::optional<SampleRate>
+    QSample::m_targetSampleRate': gives the enum
+    'QtMultimediaPrivate::SampleRate', whose class cannot be named here.
 
   What to expect
   --------------

@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -32,6 +33,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QLayoutItem = WAIT['QLayoutItem']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,9 +54,10 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMainWindowLayoutState that has a ritual and that
-  Python can call so far, 7 names in all: 'deleteCentralWidgetItem',
-  'itemAt', 'contains', 'setCentralWidget', 'centralWidget', 'clear',
-  'isValid'. It can be made from Python, in 1 way; see '__init__'. The data
+  Python can call so far, 11 names in all: 'deleteAllLayoutItems',
+  'deleteCentralWidgetItem', 'itemAt', 'item', 'contains',
+  'setCentralWidget', 'centralWidget', 'remove', 'clear', 'isValid',
+  'unplug'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QMainWindowLayoutState that Python can read are attributes,
   4 in all: 'rect', 'mainWindow', 'toolBarAreaLayout', 'dockAreaLayout'; see
   the section 'NAMESPACE'.
@@ -69,15 +72,13 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  24 of the 33 functions Qt declares: 5 leans on 'QDockWidgetGroupWindow; 4
+  19 of the 33 functions Qt declares: 6 leans on 'QDockWidgetGroupWindow; 4
   cannot be called and cannot be called through the meta-object and cannot be
-  copied; 4 leans on 'QDockAreaLayoutItem; 3 leans on 'QDockAreaLayout; 3
-  leans on 'QSize QDockAreaLayout; 2 leans on 'QToolBarAreaLayout; 1 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 1 leans on 'operator>>(QDataStream&,
-  QMainWindowLayoutState; 1 leans on 'lcQpaDockWidgets()', which Qt's source
-  does not mark for use from outside Qt and has no code for that could be
-  taken.
+  copied; 3 leans on 'QSize QDockAreaLayout; 2 leans on 'QDockAreaLayout; 2
+  leans on 'lcQpaDockWidgets()', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken; 1 Qt's library has no
+  name for it, and its code in Qt's source does not compile apart from its
+  file; 1 leans on 'operator>>(QDataStream&, QMainWindowLayoutState.
 
   What to expect
   --------------
@@ -92,11 +93,10 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   - A function giving a QMainWindowLayoutState back gives a copy the ritual
     made for Python, in a new cute QMainWindowLayoutState.
   - Each name of Qt's QMainWindowLayoutState that has no cute function yet,
-    'apply', 'checkFormat', 'deleteAllLayoutItems', 'fitLayout', 'fits',
-    'gapIndex', 'gapRect', 'indexOf', 'insertGap', 'item', 'itemRect',
-    'minimumSize', 'plug', 'remove', 'restoreState', 'saveState', 'sizeHint',
-    'takeAt', 'unplug', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'apply', 'checkFormat', 'fitLayout', 'fits', 'gapIndex', 'gapRect',
+    'indexOf', 'insertGap', 'itemRect', 'minimumSize', 'plug',
+    'restoreState', 'saveState', 'sizeHint', 'takeAt', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMainWindowLayoutState, each a class in here
@@ -457,6 +457,18 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def deleteAllLayoutItems(self) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayoutState::deleteAllLayoutItems()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#deleteAllLayoutItems
+    """
+    #  void QMainWindowLayoutState::deleteAllLayoutItems()
+    self.uglySide.call(
+        'ritual_ZN22QMainWindowLayoutState20deleteAllLayoutItemsEv',
+    )
+
   def deleteCentralWidgetItem(self) -> None:
     """
     Calls Qt's 'void QMainWindowLayoutState::deleteCentralWidgetItem()'.
@@ -469,6 +481,79 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QMainWindowLayoutState23deleteCentralWidgetItemEv',
     )
 
+  @overload(QList[int])
+  def item(self, path: QList[int]) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's 'QLayoutItem *QMainWindowLayoutState::item(const QList<int>
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#item
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QLayoutItem *QMainWindowLayoutState::item(const QList<int> &path)
+    address = self.uglySide.call(
+        'ritual_ZN22QMainWindowLayoutState4itemERK5QListIiE',
+        self._valueOf(path),
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @overload(QList[int])
+  def remove(self, path: QList[int]) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayoutState::remove(const QList<int> &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#remove
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QMainWindowLayoutState::remove(const QList<int> &path)
+    self.uglySide.call(
+        'ritual_ZN22QMainWindowLayoutState6removeERK5QListIiE',
+        self._valueOf(path),
+    )
+
+  @overload(QLayoutItem)
+  @overload(NoneType)
+  def remove(self, item: Optional[QLayoutItem]) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayoutState::remove(QLayoutItem *item)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#remove
+
+    Parameters
+    ----------
+
+    item : Optional[QLayoutItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMainWindowLayoutState::remove(QLayoutItem *item)
+    self.uglySide.call(
+        'ritual_ZN22QMainWindowLayoutState6removeEP11QLayoutItem',
+        self._addressOf(item, 'QLayoutItem'),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QMainWindowLayoutState::clear()'.
@@ -477,6 +562,48 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
     """
     #  void QMainWindowLayoutState::clear()
     self.uglySide.call('ritual_ZN22QMainWindowLayoutState5clearEv')
+
+  @overload(QList[int])
+  @overload(QList[int], THIS)
+  @overload(QList[int], NoneType)
+  def unplug(
+      self,
+      path: QList[int],
+      savedState: Optional[QMainWindowLayoutState] = None,
+  ) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's 'QLayoutItem *QMainWindowLayoutState::unplug(const QList<int>
+    &path, QMainWindowLayoutState *savedState)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#unplug
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    savedState : Optional[QMainWindowLayoutState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QLayoutItem *QMainWindowLayoutState::unplug(const QList<int> &path,
+    #      QMainWindowLayoutState *savedState)
+    address = self.uglySide.call(
+        'ritual_ZN22QMainWindowLayoutState6unplugERK5QListIiEPS_',
+        self._valueOf(path), self._addressOf(savedState),
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
 
   @staticmethod
   def apply(*__, **_) -> Never:
@@ -510,22 +637,6 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
         "QMainWindowLayoutState::StateMarkers&)', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def deleteAllLayoutItems(*__, **_) -> Never:
-    """
-    Qt's 'void QMainWindowLayoutState::deleteAllLayoutItems()': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayoutState.deleteAllLayoutItems' has no cute function "
-        "yet. Qt's 'void QMainWindowLayoutState::deleteAllLayoutItems()': "
-        "leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
 
   @staticmethod
   def fitLayout(*__, **_) -> Never:
@@ -580,16 +691,16 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   def gapRect(*__, **_) -> Never:
     """
     Qt's 'QRect QMainWindowLayoutState::gapRect(const QList<int> &path)
-    const': leans on 'QDockAreaLayout::gapRect(QList<int> const&) const',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    const': leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayoutState.gapRect' has no cute function yet. Qt's "
         "'QRect QMainWindowLayoutState::gapRect(const QList<int> &path) "
-        "const': leans on 'QDockAreaLayout::gapRect(QList<int> const&) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "const': leans on 'QDockWidgetGroupWindow::staticMetaObject', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def indexOf(*__, **_) -> Never:
@@ -610,33 +721,16 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   def insertGap(*__, **_) -> Never:
     """
     Qt's 'bool QMainWindowLayoutState::insertGap(const QList<int> &path,
-    QLayoutItem *item)': leans on 'QDockWidgetGroupWindow::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    QLayoutItem *item)': leans on 'lcQpaDockWidgets()', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayoutState.insertGap' has no cute function yet. Qt's "
         "'bool QMainWindowLayoutState::insertGap(const QList<int> &path, "
-        "QLayoutItem *item)': leans on "
-        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def item(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QMainWindowLayoutState::item(const QList<int> &path)':
-    leans on 'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayoutState.item' has no cute function yet. Qt's "
-        "'QLayoutItem *QMainWindowLayoutState::item(const QList<int> "
-        "&path)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "QLayoutItem *item)': leans on 'lcQpaDockWidgets()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def itemRect(*__, **_) -> Never:
@@ -675,39 +769,16 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   def plug(*__, **_) -> Never:
     """
     Qt's 'QLayoutItem *QMainWindowLayoutState::plug(const QList<int> &path)':
-    leans on 'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayoutState.plug' has no cute function yet. Qt's "
         "'QLayoutItem *QMainWindowLayoutState::plug(const QList<int> "
-        "&path)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
-  def remove(*__, **_) -> Never:
-    """
-    - Qt's 'void QMainWindowLayoutState::remove(const QList<int> &path)':
-      leans on 'QToolBarAreaLayout::remove(QList<int> const&)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
-    - Qt's 'void QMainWindowLayoutState::remove(QLayoutItem *item)': leans on
-      'QToolBarAreaLayout::remove(QLayoutItem*)', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayoutState.remove' has no cute function yet. Qt's "
-        "'void QMainWindowLayoutState::remove(const QList<int> &path)': "
-        "leans on 'QToolBarAreaLayout::remove(QList<int> const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's 'void "
-        "QMainWindowLayoutState::remove(QLayoutItem *item)': leans on "
-        "'QToolBarAreaLayout::remove(QLayoutItem*)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "&path)': leans on 'QDockWidgetGroupWindow::staticMetaObject', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def restoreState(*__, **_) -> Never:
@@ -770,20 +841,3 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
         "'QLayoutItem *QMainWindowLayoutState::takeAt(int index, int *x)': "
         "leans on 'lcQpaDockWidgets()', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def unplug(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QMainWindowLayoutState::unplug(const QList<int> &path,
-    QMainWindowLayoutState *savedState)': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayoutState.unplug' has no cute function yet. Qt's "
-        "'QLayoutItem *QMainWindowLayoutState::unplug(const QList<int> "
-        "&path, QMainWindowLayoutState *savedState)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")

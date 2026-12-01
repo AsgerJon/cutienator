@@ -157,6 +157,9 @@ class QQuickAnimatedNode(QObject, QSGTransformNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimatedNode'
+  #  The signals Qt declares in QQuickAnimatedNode, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('started', 'stopped')
 
   #  Qt's QQuickAnimatedNode is built on more than one class. The part of a
   #  C++ QQuickAnimatedNode that belongs to a class after the first begins

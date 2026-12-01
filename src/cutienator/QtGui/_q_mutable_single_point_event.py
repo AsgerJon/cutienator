@@ -255,14 +255,14 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     ----------
 
     other : QSinglePointEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QSinglePointEvent, which stays
+      Python's own.
     """
     #  QMutableSinglePointEvent::QMutableSinglePointEvent(const
     #      QSinglePointEvent &other)
     self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.call(
         'ritual_ZN24QMutableSinglePointEventC1ERK17QSinglePointEvent',
-        self._addressOf(other),
+        self._valueOf(other),
     ))
 
   @overload(QEvent.Type, QPointingDevice, QEventPoint)

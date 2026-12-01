@@ -70,12 +70,11 @@ class QQStyleKitDebug(QObject):
   What has no ritual
   ------------------
 
-  18 of the 26 functions Qt declares: 8 leans on 'QQStyleKitDebug; 3 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 2 not a gap; 2 leans on 'QString QQStyleKitDebug; 1 a
-  template; 1 leans on 'QQStyleKitControl; 1 leans on 'vtable for
-  QQStyleKitDebug', which Qt's source does not mark for use from outside Qt
-  and has no code for that could be taken.
+  18 of the 26 functions Qt declares: 7 leans on 'QQStyleKitDebug; 6 leans on
+  'QString QQStyleKitDebug; 2 not a gap; 1 a template; 1 leans on
+  'QQStyleKitControl; 1 leans on 'vtable for QQStyleKitDebug', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken.
 
   What to expect
   --------------
@@ -182,6 +181,9 @@ class QQStyleKitDebug(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitDebug'
+  #  The signals Qt declares in QQStyleKitDebug, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('controlChanged', 'filterChanged')
 
   #  Fallback Variables
 
@@ -364,34 +366,38 @@ class QQStyleKitDebug(QObject):
   def notifyPropertyNotResolved(*__, **_) -> Never:
     """
     Qt's 'void QQStyleKitDebug::notifyPropertyNotResolved(const
-    PropertyPathId property)': leans on 'QQStyleKitDebug::m_outputCount',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    PropertyPathId property)': leans on 'QString
+    QQStyleKitDebug::enumToString<QFlags<QQSK::StateFlag>
+    >(QFlags<QQSK::StateFlag>)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitDebug.notifyPropertyNotResolved' has no cute function "
         "yet. Qt's 'void QQStyleKitDebug::notifyPropertyNotResolved(const "
-        "PropertyPathId property)': leans on "
-        "'QQStyleKitDebug::m_outputCount', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "PropertyPathId property)': leans on 'QString "
+        "QQStyleKitDebug::enumToString<QFlags<QQSK::StateFlag> "
+        ">(QFlags<QQSK::StateFlag>)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def notifyPropertyRead(*__, **_) -> Never:
     """
     Qt's 'void QQStyleKitDebug::notifyPropertyRead(const PropertyPathId
     property, const QQStyleKitControlProperties *resolvedControl, const
-    QQSK::State state, const QVariant &value)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'kDot'.
+    QQSK::State state, const QVariant &value)': leans on 'QString
+    QQStyleKitDebug::enumToString<QFlags<QQSK::StateFlag>
+    >(QFlags<QQSK::StateFlag>)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitDebug.notifyPropertyRead' has no cute function yet. "
         "Qt's 'void QQStyleKitDebug::notifyPropertyRead(const "
         "PropertyPathId property, const QQStyleKitControlProperties "
         "*resolvedControl, const QQSK::State state, const QVariant "
-        "&value)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'kDot'.")
+        "&value)': leans on 'QString "
+        "QQStyleKitDebug::enumToString<QFlags<QQSK::StateFlag> "
+        ">(QFlags<QQSK::StateFlag>)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def notifyPropertyWrite(*__, **_) -> Never:
@@ -414,32 +420,36 @@ class QQStyleKitDebug(QObject):
   def objectPath(*__, **_) -> Never:
     """
     Qt's 'QString QQStyleKitDebug::objectPath(const
-    QQStyleKitControlProperties *properties, QObject *from)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'kDot'.
+    QQStyleKitControlProperties *properties, QObject *from)': leans on
+    'QString QQStyleKitDebug::enumToString<QFlags<QQSK::StateFlag>
+    >(QFlags<QQSK::StateFlag>)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitDebug.objectPath' has no cute function yet. Qt's "
         "'QString QQStyleKitDebug::objectPath(const "
-        "QQStyleKitControlProperties *properties, QObject *from)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier 'kDot'.")
+        "QQStyleKitControlProperties *properties, QObject *from)': leans on "
+        "'QString QQStyleKitDebug::enumToString<QFlags<QQSK::StateFlag> "
+        ">(QFlags<QQSK::StateFlag>)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def propertyPath(*__, **_) -> Never:
     """
     Qt's 'QString QQStyleKitDebug::propertyPath(const QQStyleKitPropertyGroup
-    *group, const PropertyPathId property)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'kDot'.
+    *group, const PropertyPathId property)': leans on 'QString
+    QQStyleKitDebug::enumToString<QQSK::Property>(QQSK::Property)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitDebug.propertyPath' has no cute function yet. Qt's "
         "'QString QQStyleKitDebug::propertyPath(const "
         "QQStyleKitPropertyGroup *group, const PropertyPathId property)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'kDot'.")
+        "leans on 'QString "
+        "QQStyleKitDebug::enumToString<QQSK::Property>(QQSK::Property)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setControl(*__, **_) -> Never:

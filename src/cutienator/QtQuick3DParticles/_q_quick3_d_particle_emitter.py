@@ -14,12 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
@@ -92,7 +93,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   'emitBurstCount', 'emitBurst', 'clearEmitBursts', 'replaceEmitBurst',
   'removeLastEmitBurst'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuick3DParticleEmitter that Python
-  can read are attributes, 26 in all: 'm_velocity', 'm_system', 'm_emitRate',
+  can read are attributes, 27 in all: 'm_velocity', 'm_system', 'm_emitRate',
   'm_prevEmitTime', 'm_prevBurstTime', 'm_particleScale',
   'm_particleEndScale', 'm_particleScaleVariation',
   'm_particleEndScaleVariation', 'm_lifeSpan', 'm_lifeSpanVariation',
@@ -100,7 +101,8 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   'm_particleRotation', 'm_particleRotationVariation',
   'm_particleRotationVelocity', 'm_particleRotationVelocityVariation',
   'm_enabled', 'm_clearData', 'm_burstGenerated', 'm_systemSharedParent',
-  'm_emitBursts', 'm_reversed', 'm_emitMode'; see the section 'NAMESPACE'.
+  'm_emitBursts', 'm_burstEmitData', 'm_reversed', 'm_emitMode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,32 +116,6 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   - Qt's 'QQmlListProperty<QQuick3DParticleEmitBurst>
     QQuick3DParticleEmitter::emitBursts()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuick3DParticleEmitter::appendEmitBurst(
-    QQmlListProperty<QQuick3DParticleEmitBurst> *a0,
-    QQuick3DParticleEmitBurst *a1)': names
-    'QQmlListProperty<QQuick3DParticleEmitBurst>', which has no cute class
-    yet.
-  - Qt's 'qsizetype QQuick3DParticleEmitter::emitBurstCount(
-    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)': names
-    'QQmlListProperty<QQuick3DParticleEmitBurst>', which has no cute class
-    yet.
-  - Qt's 'QQuick3DParticleEmitBurst *QQuick3DParticleEmitter::emitBurst(
-    QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1)': names
-    'QQmlListProperty<QQuick3DParticleEmitBurst>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DParticleEmitter::clearEmitBursts(
-    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)': names
-    'QQmlListProperty<QQuick3DParticleEmitBurst>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DParticleEmitter::replaceEmitBurst(
-    QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1,
-    QQuick3DParticleEmitBurst *a2)': names
-    'QQmlListProperty<QQuick3DParticleEmitBurst>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DParticleEmitter::removeLastEmitBurst(
-    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)': names
-    'QQmlListProperty<QQuick3DParticleEmitBurst>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -177,6 +153,339 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Default = Kee[int](0)
     SurfaceNormal = Kee[int](1)
     SurfaceReflected = Kee[int](2)
+
+  #  The classes Qt writes inside QQuick3DParticleEmitter, each a class in
+  #  here as in C++.
+
+  class BurstEmitData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DParticleEmitter::BurstEmitData: a plain
+    Python object standing in front of one C++
+    QQuick3DParticleEmitter::BurstEmitData.
+
+    C++ hands a QQuick3DParticleEmitter::BurstEmitData around as a copy, so
+    every C++ QQuick3DParticleEmitter::BurstEmitData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DParticleEmitter::BurstEmitData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DParticleEmitter::BurstEmitData that Python can read are
+    attributes, 5 in all: 'startTime', 'endTime', 'emitAmount',
+    'emitCounter', 'prevBurstTime'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DParticleEmitter::BurstEmitData::~BurstEmitData()': the
+      destructor: Python removes its C++
+      QQuick3DParticleEmitter::BurstEmitData by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleEmitter::BurstEmitData is created at the first
+      use, not by 'QQuick3DParticleEmitter::BurstEmitData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DParticleEmitter::BurstEmitData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuick3DParticleEmitter::BurstEmitData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleEmitter::BurstEmitData'
+
+    #  Qt's '~QQuick3DParticleEmitter::BurstEmitData()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QQuick3DParticleEmitter::BurstEmitData behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DParticleEmitter::BurstEmitData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    startTime = Field()
+    endTime = Field()
+    emitAmount = Field()
+    emitCounter = Field()
+    prevBurstTime = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @startTime.GET
+    def _getStartTime(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::startTime'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::startTime
+      return self.uglySide.call(
+          'ritual_get_23QQuick3DParticleEmitter13BurstEmitData9startTime',
+      )
+
+    @endTime.GET
+    def _getEndTime(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::endTime'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::endTime
+      return self.uglySide.call(
+          'ritual_get_23QQuick3DParticleEmitter13BurstEmitData7endTime',
+      )
+
+    @emitAmount.GET
+    def _getEmitAmount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::emitAmount'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::emitAmount
+      return self.uglySide.call(
+          'ritual_get_23QQuick3DParticleEmitter13BurstEmitData10emitAmount',
+      )
+
+    @emitCounter.GET
+    def _getEmitCounter(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::emitCounter'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::emitCounter
+      return self.uglySide.call(
+          'ritual_get_23QQuick3DParticleEmitter13BurstEmitData11emitCounter',
+      )
+
+    @prevBurstTime.GET
+    def _getPrevBurstTime(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::prevBurstTime'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::prevBurstTime
+      return self.uglySide.call(
+          'ritual_get_23QQuick3DParticleEmitter13BurstEmitData13prevBurstTi'
+          'me',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @startTime.SET
+    def _setStartTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::startTime'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startTime', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::startTime
+      self.uglySide.call(
+          'ritual_set_23QQuick3DParticleEmitter13BurstEmitData9startTime',
+          value,
+      )
+
+    @endTime.SET
+    def _setEndTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::endTime'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('endTime', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::endTime
+      self.uglySide.call(
+          'ritual_set_23QQuick3DParticleEmitter13BurstEmitData7endTime',
+          value,
+      )
+
+    @emitAmount.SET
+    def _setEmitAmount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::emitAmount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitAmount', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::emitAmount
+      self.uglySide.call(
+          'ritual_set_23QQuick3DParticleEmitter13BurstEmitData10emitAmount',
+          value,
+      )
+
+    @emitCounter.SET
+    def _setEmitCounter(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::emitCounter'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitCounter', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::emitCounter
+      self.uglySide.call(
+          'ritual_set_23QQuick3DParticleEmitter13BurstEmitData11emitCounter',
+          value,
+      )
+
+    @prevBurstTime.SET
+    def _setPrevBurstTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleEmitter::BurstEmitData::prevBurstTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prevBurstTime', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleEmitter::BurstEmitData::prevBurstTime
+      self.uglySide.call(
+          'ritual_set_23QQuick3DParticleEmitter13BurstEmitData13prevBurstTi'
+          'me',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BurstEmitData:
+      """
+      Gives a new QQuick3DParticleEmitter::BurstEmitData made by Qt's copy
+      constructor: a C++ QQuick3DParticleEmitter::BurstEmitData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleEmitter.BurstEmitData(self)
+
+    def __deepcopy__(self, memo: dict) -> BurstEmitData:
+      """As '__copy__': C++ copies a QQuick3DParticleEmitter::BurstEmitData whole."""
+      return QQuick3DParticleEmitter.BurstEmitData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleEmitter::BurstEmitData::BurstEmitData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticleemitter-burstemitdata.html
+      """
+      #  QQuick3DParticleEmitter::BurstEmitData::BurstEmitData()
+      self._noteCreation(
+          QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.call(
+              'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DParticleEmitter.BurstEmitData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleEmitter::BurstEmitData::BurstEmitData(const
+      QQuick3DParticleEmitter::BurstEmitData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticleemitter-burstemitdata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleEmitter.BurstEmitData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleEmitter::BurstEmitData, which stays Python's own.
+      """
+      #  QQuick3DParticleEmitter::BurstEmitData::BurstEmitData(const
+      #      QQuick3DParticleEmitter::BurstEmitData &other)
+      self._noteCreation(
+          QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.call(
+              'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleEmitter::BurstEmitData>': the list of
+  #  QQuick3DParticleEmitter::BurstEmitData, which 'QList[BurstEmitData]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQuick3DParticleEmitter::BurstEmitData.
+  QList.createKind(
+      BurstEmitData, 'value',
+      make='ritual_list_make_QQuick3DParticleEmitter__BurstEmitData',
+      add='ritual_list_add_QQuick3DParticleEmitter__BurstEmitData',
+      size='ritual_list_size_QQuick3DParticleEmitter__BurstEmitData',
+      at='ritual_list_at_QQuick3DParticleEmitter__BurstEmitData',
+      drop='ritual_list_drop_QQuick3DParticleEmitter__BurstEmitData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +542,18 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleEmitter'
+  #  The signals Qt declares in QQuick3DParticleEmitter, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'velocityChanged', 'systemChanged', 'emitRateChanged',
+      'particleScaleChanged', 'particleEndScaleChanged',
+      'particleScaleVariationChanged', 'particleEndScaleVariationChanged',
+      'lifeSpanChanged', 'lifeSpanVariationChanged', 'particleChanged',
+      'shapeChanged', 'particleRotationChanged',
+      'particleRotationVariationChanged', 'particleRotationVelocityChanged',
+      'particleRotationVariationVelocityChanged', 'enabledChanged',
+      'depthBiasChanged', 'reversedChanged', 'emitModeChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleEmitter of, unasked, where a
   #  QQuick3DParticleEmitter is taken: the one argument of each constructor
@@ -306,6 +627,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   m_burstGenerated = Field()
   m_systemSharedParent = Field()
   m_emitBursts = Field()
+  m_burstEmitData = Field()
   m_reversed = Field()
   m_emitMode = Field()
 
@@ -618,6 +940,21 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     )
     from . import QQuick3DParticleEmitBurst
     return QList[QQuick3DParticleEmitBurst]._cuteInside(address, self)
+
+  @m_burstEmitData.GET
+  def _getM_burstEmitData(self) -> QList[BurstEmitData]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleEmitter::BurstEmitData>
+    QQuick3DParticleEmitter::m_burstEmitData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleEmitter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<BurstEmitData>
+    #      QQuick3DParticleEmitter::m_burstEmitData
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter15m_burstEmitData',
+    )
+    return QList[QQuick3DParticleEmitter.BurstEmitData]._cuteInside(address, self)
 
   @m_reversed.GET
   def _getM_reversed(self) -> bool:
@@ -974,6 +1311,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         'ritual_ZNK23QQuick3DParticleEmitter8emitModeEv',
     ))
 
+  @overload()
   def emitBurstCount(self) -> int:
     """
     Calls Qt's 'qsizetype QQuick3DParticleEmitter::emitBurstCount() const'.
@@ -984,6 +1322,33 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #  qsizetype QQuick3DParticleEmitter::emitBurstCount() const
     return self.uglySide.call(
         'ritual_ZNK23QQuick3DParticleEmitter14emitBurstCountEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def emitBurstCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DParticleEmitter::emitBurstCount(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleemitter.html#emitBurstCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticleEmitBurst>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype QQuick3DParticleEmitter::emitBurstCount(
+    #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0)
+    return Rituals.call(
+        'ritual_ZN23QQuick3DParticleEmitter14emitBurstCountEP16QQmlListProp'
+        'ertyI25QQuick3DParticleEmitBurstE',
+        list,
     )
 
   @overload(int)
@@ -1012,6 +1377,49 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #      *QQuick3DParticleEmitter::emitBurst(qsizetype a0) const
     address = self.uglySide.call(
         'ritual_ZNK23QQuick3DParticleEmitter9emitBurstEx', index,
+    )
+    from . import QQuick3DParticleEmitBurst
+    return QQuick3DParticleEmitBurst._cuteAt(address)
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def emitBurst(
+      list: Optional[int],
+      i: int,
+  ) -> Optional[QQuick3DParticleEmitBurst]:
+    """
+    Calls Qt's 'QQuick3DParticleEmitBurst
+    *QQuick3DParticleEmitter::emitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleemitter.html#emitBurst
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticleEmitBurst>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DParticleEmitBurst]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DParticleEmitBurst *QQuick3DParticleEmitter::emitBurst(
+    #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN23QQuick3DParticleEmitter9emitBurstEP16QQmlListPropertyI2'
+        '5QQuick3DParticleEmitBurstEx',
+        list, i,
     )
     from . import QQuick3DParticleEmitBurst
     return QQuick3DParticleEmitBurst._cuteAt(address)
@@ -1380,6 +1788,25 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #      QQuick3DParticleEmitter::m_emitBursts
     self.uglySide.call(
         'ritual_set_23QQuick3DParticleEmitter12m_emitBursts',
+        self._valueOf(value),
+    )
+
+  @m_burstEmitData.SET
+  def _setM_burstEmitData(self, value: QList[BurstEmitData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleEmitter::BurstEmitData>
+    QQuick3DParticleEmitter::m_burstEmitData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleEmitter.BurstEmitData](value)
+    if not isinstance(value, QList[QQuick3DParticleEmitter.BurstEmitData]):
+      raise TypeException(
+          'm_burstEmitData', value, QList[QQuick3DParticleEmitter.BurstEmitData])
+    #  writes the data member QList<BurstEmitData>
+    #      QQuick3DParticleEmitter::m_burstEmitData
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter15m_burstEmitData',
         self._valueOf(value),
     )
 
@@ -2520,6 +2947,45 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         self._addressOf(n),
     )
 
+  @staticmethod
+  @overload(int, QQuick3DParticleEmitBurst)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DParticleEmitBurst)
+  @overload(NoneType, NoneType)
+  def appendEmitBurst(
+      list: Optional[int],
+      p: Optional[QQuick3DParticleEmitBurst],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleEmitter::appendEmitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0,
+    QQuick3DParticleEmitBurst *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleemitter.html#appendEmitBurst
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticleEmitBurst>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    p : Optional[QQuick3DParticleEmitBurst]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleEmitter::appendEmitBurst(
+    #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0,
+    #      QQuick3DParticleEmitBurst *a1)
+    Rituals.call(
+        'ritual_ZN23QQuick3DParticleEmitter15appendEmitBurstEP16QQmlListPro'
+        'pertyI25QQuick3DParticleEmitBurstEPS1_',
+        list, CuteMixin._addressOf(p),
+    )
+
+  @overload()
   def clearEmitBursts(self) -> None:
     """
     Calls Qt's 'void QQuick3DParticleEmitter::clearEmitBursts()'.
@@ -2530,6 +2996,33 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #  void QQuick3DParticleEmitter::clearEmitBursts()
     self.uglySide.call(
         'ritual_ZN23QQuick3DParticleEmitter15clearEmitBurstsEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearEmitBursts(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleEmitter::clearEmitBursts(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleemitter.html#clearEmitBursts
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticleEmitBurst>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QQuick3DParticleEmitter::clearEmitBursts(
+    #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0)
+    Rituals.call(
+        'ritual_ZN23QQuick3DParticleEmitter15clearEmitBurstsEP16QQmlListPro'
+        'pertyI25QQuick3DParticleEmitBurstE',
+        list,
     )
 
   @overload(int, QQuick3DParticleEmitBurst)
@@ -2564,6 +3057,49 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         index, self._addressOf(n),
     )
 
+  @staticmethod
+  @overload(int, int, QQuick3DParticleEmitBurst)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQuick3DParticleEmitBurst)
+  @overload(NoneType, int, NoneType)
+  def replaceEmitBurst(
+      list: Optional[int],
+      i: int,
+      p: Optional[QQuick3DParticleEmitBurst],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleEmitter::replaceEmitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1,
+    QQuick3DParticleEmitBurst *a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleemitter.html#replaceEmitBurst
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticleEmitBurst>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    i : int
+      Passed on as it is.
+
+    p : Optional[QQuick3DParticleEmitBurst]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleEmitter::replaceEmitBurst(
+    #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1,
+    #      QQuick3DParticleEmitBurst *a2)
+    Rituals.call(
+        'ritual_ZN23QQuick3DParticleEmitter16replaceEmitBurstEP16QQmlListPr'
+        'opertyI25QQuick3DParticleEmitBurstExPS1_',
+        list, i, CuteMixin._addressOf(p),
+    )
+
+  @overload()
   def removeLastEmitBurst(self) -> None:
     """
     Calls Qt's 'void QQuick3DParticleEmitter::removeLastEmitBurst()'.
@@ -2574,6 +3110,33 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #  void QQuick3DParticleEmitter::removeLastEmitBurst()
     self.uglySide.call(
         'ritual_ZN23QQuick3DParticleEmitter19removeLastEmitBurstEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def removeLastEmitBurst(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleEmitter::removeLastEmitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleemitter.html#removeLastEmitBurst
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticleEmitBurst>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QQuick3DParticleEmitter::removeLastEmitBurst(
+    #      QQmlListProperty<QQuick3DParticleEmitBurst> *a0)
+    Rituals.call(
+        'ritual_ZN23QQuick3DParticleEmitter19removeLastEmitBurstEP16QQmlLis'
+        'tPropertyI25QQuick3DParticleEmitBurstE',
+        list,
     )
 
   @staticmethod

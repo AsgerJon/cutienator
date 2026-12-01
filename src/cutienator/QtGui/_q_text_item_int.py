@@ -12,6 +12,7 @@ QTextItemInt binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -61,19 +62,19 @@ class QTextItemInt(QTextItem):
   Every function of Qt's QTextItemInt that has a ritual and that Python can
   call so far, 2 names in all: 'midItem', 'initWithScriptItem'. It can be
   made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QTextItemInt that Python can read are attributes, 12 in all: 'descent',
+  QTextItemInt that Python can read are attributes, 13 in all: 'descent',
   'ascent', 'width', 'flags', 'justified', 'underlineStyle', 'charFormat',
-  'num_chars', 'chars', 'f', 'glyphs', 'fontEngine'; see the section
-  'NAMESPACE'.
+  'num_chars', 'chars', 'logClusters', 'f', 'glyphs', 'fontEngine'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextItemInt::~QTextItemInt()': the destructor: Python removes its
     C++ QTextItemInt by it, and has no other use for it.
-  - Qt's 'reads the data member const unsigned short *
-    QTextItemInt::logClusters': gives 'unsigned short', which has no cute
-    class yet.
+  - Qt's 'writes the data member const unsigned short *
+    QTextItemInt::logClusters': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -124,6 +125,7 @@ class QTextItemInt(QTextItem):
   charFormat = Field()
   num_chars = Field()
   chars = Field()
+  logClusters = Field()
   f = Field()
   glyphs = Field()
   fontEngine = Field()
@@ -226,6 +228,15 @@ class QTextItemInt(QTextItem):
     address = self.uglySide.call('ritual_get_12QTextItemInt5chars')
     from ..QtCore import QChar
     return QChar._cuteAt(address)
+
+  @logClusters.GET
+  def _getLogClusters(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const unsigned short *
+    QTextItemInt::logClusters'.
+    """
+    #  reads the data member const unsigned short * QTextItemInt::logClusters
+    return self.uglySide.call('ritual_get_12QTextItemInt11logClusters')
 
   @f.GET
   def _getF(self) -> Optional[QFont]:

@@ -290,6 +290,9 @@ class TextPropertyEditor(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::TextPropertyEditor'
+  #  The signals Qt declares in qdesigner_internal::TextPropertyEditor, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('textChanged', 'editingFinished')
 
   #  A C++ qdesigner_internal::TextPropertyEditor Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

@@ -56,13 +56,14 @@ class QOpenGLContextPrivate(QObjectPrivate):
   'setCurrentContext', 'maxTextureSize', 'get', 'toggleMakeCurrentTracker',
   'cleanMakeCurrentTracker', '_q_screenDestroyed'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLContextPrivate that Python can read are attributes, 18 in all:
+  QOpenGLContextPrivate that Python can read are attributes, 19 in all:
   'requestedFormat', 'platformGLContext', 'shareContext', 'shareGroup',
   'screen', 'surface', 'functions', 'textureFunctions', 'versionFunctions',
-  'vaoHelper', 'max_texture_size', 'workaround_brokenFBOReadBack',
-  'workaround_brokenTexSubImage', 'workaround_missingPrecisionQualifiers',
-  'active_engine', 'qgl_current_fbo_invalid', 'qgl_current_fbo',
-  'defaultFboRedirect'; see the section 'NAMESPACE'.
+  'vaoHelper', 'vaoHelperDestroyCallback', 'max_texture_size',
+  'workaround_brokenFBOReadBack', 'workaround_brokenTexSubImage',
+  'workaround_missingPrecisionQualifiers', 'active_engine',
+  'qgl_current_fbo_invalid', 'qgl_current_fbo', 'defaultFboRedirect'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,10 @@ class QOpenGLContextPrivate(QObjectPrivate):
     in Python what 'QOpenGLContext *QOpenGLContextPrivate::q_func()' takes.
   - Qt's 'QOpenGLContextPrivate::~QOpenGLContextPrivate()': the destructor:
     Python never removes a C++ QOpenGLContextPrivate.
-  - Qt's 'reads the data member
+  - Qt's 'writes the data member
     QOpenGLVertexArrayObjectHelperDestroyCallback_t
-    QOpenGLContextPrivate::vaoHelperDestroyCallback': gives a type Python has
-    no way to take yet.
+    QOpenGLContextPrivate::vaoHelperDestroyCallback': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -251,6 +252,7 @@ class QOpenGLContextPrivate(QObjectPrivate):
   textureFunctions = Field()
   versionFunctions = Field()
   vaoHelper = Field()
+  vaoHelperDestroyCallback = Field()
   max_texture_size = Field()
   workaround_brokenFBOReadBack = Field()
   workaround_brokenTexSubImage = Field()
@@ -403,6 +405,19 @@ class QOpenGLContextPrivate(QObjectPrivate):
     )
     from ..QtOpenGL import QOpenGLVertexArrayObjectHelper
     return QOpenGLVertexArrayObjectHelper._cuteAt(address)
+
+  @vaoHelperDestroyCallback.GET
+  def _getVaoHelperDestroyCallback(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QOpenGLContextPrivate::QOpenGLVertexArrayObjectHelperDestroyCallback_t
+    QOpenGLContextPrivate::vaoHelperDestroyCallback'.
+    """
+    #  reads the data member QOpenGLVertexArrayObjectHelperDestroyCallback_t
+    #      QOpenGLContextPrivate::vaoHelperDestroyCallback
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLContextPrivate24vaoHelperDestroyCallback',
+    )
 
   @max_texture_size.GET
   def _getMax_texture_size(self) -> int:

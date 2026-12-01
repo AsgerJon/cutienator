@@ -153,6 +153,12 @@ class QQuickColorDialogImplAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickColorDialogImplAttached'
+  #  The signals Qt declares in QQuickColorDialogImplAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'buttonBoxChanged', 'eyeDropperButtonChanged', 'colorPickerChanged',
+      'colorInputsChanged', 'alphaSliderChanged',
+  )
 
   #  Fallback Variables
 

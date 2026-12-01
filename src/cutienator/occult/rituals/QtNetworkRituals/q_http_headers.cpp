@@ -268,18 +268,32 @@ QByteArray *ritual_ZNK12QHttpHeaders13combinedValueENS_15WellKnownHeaderE(
 
 //  std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name) const
 extern "C" Q_DECL_EXPORT
-std::optional<qint64> *ritual_ZNK12QHttpHeaders8intValueE14QAnyStringView(
+long long *ritual_ZNK12QHttpHeaders8intValueE14QAnyStringView(
     const QHttpHeaders *self,
     const QString *name) {
-  return new std::optional<qint64>(self->intValue(QAnyStringView(*name)));
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->intValue(
+          QAnyStringView(*name)));
 }
 
 //  std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader name) const
 extern "C" Q_DECL_EXPORT
-std::optional<qint64> *ritual_ZNK12QHttpHeaders8intValueENS_15WellKnownHeaderE(
+long long *ritual_ZNK12QHttpHeaders8intValueENS_15WellKnownHeaderE(
     const QHttpHeaders *self,
     QHttpHeaders::WellKnownHeader name) {
-  return new std::optional<qint64>(self->intValue(name));
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->intValue(
+          name));
 }
 
 //  std::optional<QList<qint64>> QHttpHeaders::intValues(QAnyStringView name)
@@ -304,19 +318,28 @@ std::optional<QList<qint64>> *ritual_ZNK12QHttpHeaders9intValuesENS_15WellKnownH
 
 //  std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i) const
 extern "C" Q_DECL_EXPORT
-std::optional<qint64> *ritual_ZNK12QHttpHeaders10intValueAtEx(
+long long *ritual_ZNK12QHttpHeaders10intValueAtEx(
     const QHttpHeaders *self,
     qsizetype i) {
-  return new std::optional<qint64>(self->intValueAt(i));
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->intValueAt(
+          i));
 }
 
 //  std::optional<QDateTime> QHttpHeaders::dateTimeValue(QAnyStringView name)
 //      const
 extern "C" Q_DECL_EXPORT
-std::optional<QDateTime> *ritual_ZNK12QHttpHeaders13dateTimeValueE14QAnyStringView(
+QDateTime *ritual_ZNK12QHttpHeaders13dateTimeValueE14QAnyStringView(
     const QHttpHeaders *self,
     const QString *name) {
-  return new std::optional<QDateTime>(
+  return [](std::optional<QDateTime> given) -> QDateTime * {
+    return given ? new QDateTime(std::move(*given)) : nullptr;
+  }(
       self->dateTimeValue(
           QAnyStringView(*name)));
 }
@@ -324,10 +347,14 @@ std::optional<QDateTime> *ritual_ZNK12QHttpHeaders13dateTimeValueE14QAnyStringVi
 //  std::optional<QDateTime> QHttpHeaders::dateTimeValue(WellKnownHeader
 //      name) const
 extern "C" Q_DECL_EXPORT
-std::optional<QDateTime> *ritual_ZNK12QHttpHeaders13dateTimeValueENS_15WellKnownHeaderE(
+QDateTime *ritual_ZNK12QHttpHeaders13dateTimeValueENS_15WellKnownHeaderE(
     const QHttpHeaders *self,
     QHttpHeaders::WellKnownHeader name) {
-  return new std::optional<QDateTime>(self->dateTimeValue(name));
+  return [](std::optional<QDateTime> given) -> QDateTime * {
+    return given ? new QDateTime(std::move(*given)) : nullptr;
+  }(
+      self->dateTimeValue(
+          name));
 }
 
 //  std::optional<QList<QDateTime>>
@@ -352,10 +379,14 @@ std::optional<QList<QDateTime>> *ritual_ZNK12QHttpHeaders14dateTimeValuesENS_15W
 
 //  std::optional<QDateTime> QHttpHeaders::dateTimeValueAt(qsizetype i) const
 extern "C" Q_DECL_EXPORT
-std::optional<QDateTime> *ritual_ZNK12QHttpHeaders15dateTimeValueAtEx(
+QDateTime *ritual_ZNK12QHttpHeaders15dateTimeValueAtEx(
     const QHttpHeaders *self,
     qsizetype i) {
-  return new std::optional<QDateTime>(self->dateTimeValueAt(i));
+  return [](std::optional<QDateTime> given) -> QDateTime * {
+    return given ? new QDateTime(std::move(*given)) : nullptr;
+  }(
+      self->dateTimeValueAt(
+          i));
 }
 
 //  void QHttpHeaders::setDateTimeValue(QAnyStringView name, const QDateTime
@@ -380,9 +411,12 @@ void ritual_ZN12QHttpHeaders16setDateTimeValueENS_15WellKnownHeaderERK9QDateTime
 
 //  std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues() const
 extern "C" Q_DECL_EXPORT
-std::optional<QHttpHeaderRangeSet> *ritual_ZNK12QHttpHeaders11rangeValuesEv(
+QHttpHeaderRangeSet *ritual_ZNK12QHttpHeaders11rangeValuesEv(
     const QHttpHeaders *self) {
-  return new std::optional<QHttpHeaderRangeSet>(self->rangeValues());
+  return [](std::optional<QHttpHeaderRangeSet> given) -> QHttpHeaderRangeSet * {
+    return given ? new QHttpHeaderRangeSet(std::move(*given)) : nullptr;
+  }(
+      self->rangeValues());
 }
 
 //  void QHttpHeaders::setRangeValues(const QHttpHeaderRangeSet &ranges)

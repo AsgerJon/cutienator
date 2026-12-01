@@ -147,6 +147,12 @@ class QQuickPinchArea(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPinchArea'
+  #  The signals Qt declares in QQuickPinchArea, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'enabledChanged', 'pinchStarted', 'pinchUpdated', 'pinchFinished',
+      'smartZoom',
+  )
 
   #  What C++ makes a QQuickPinchArea of, unasked, where a QQuickPinchArea is
   #  taken: the one argument of each constructor Qt does not declare

@@ -18,11 +18,13 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from . import QVariant
+  from . import QMetaAssociation, QMetaType, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMetaAssociation = WAIT['QMetaAssociation']
+  QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
 
 
@@ -42,17 +44,16 @@ class Association(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtMetaContainerPrivate::Association that has a
   ritual and that Python can call so far, 5 names in all: 'containsKey',
   'insertKey', 'removeKey', 'value', 'setValue'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtMetaContainerPrivate::Association::Association(const
-    QMetaAssociation &metaAssociation, QMetaType metaType, void *iterable)':
-    names 'void', which has no cute class yet.
-  - Qt's 'QtMetaContainerPrivate::Association::Association(const
     QMetaAssociation &metaAssociation, QMetaType metaType, const void
-    *iterable)': names 'void', which has no cute class yet.
+    *iterable)': takes in Python what
+    'QtMetaContainerPrivate::Association::Association(const QMetaAssociation
+    &metaAssociation, QMetaType metaType, void *iterable)' takes.
   - Qt's 'QtMetaContainerPrivate::Association::Association(
     QIterable<QMetaAssociation> &&other)': takes a type Python has no way to
     hand over yet.
@@ -60,23 +61,47 @@ class Association(CuteMixin, metaclass=MetaCute):
     QIterable<QMetaAssociation> &&other)': assignment: Python binds a name
     and has no operator for it.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Association::begin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Association::end() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Association::constBegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Association::constEnd()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'Iterator QtMetaContainerPrivate::Association::mutableBegin()':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::Iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'Iterator QtMetaContainerPrivate::Association::mutableEnd()': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QtMetaContainerPrivate::Association::Iterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Association::find(const
-    QVariant &key) const': gives a type Python has no way to take yet.
+    QVariant &key) const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Association::constFind(const
-    QVariant &key) const': gives a type Python has no way to take yet.
+    QVariant &key) const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'Iterator QtMetaContainerPrivate::Association::mutableFind(const
-    QVariant &key)': gives a type Python has no way to take yet.
+    QVariant &key)': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::Iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'QtMetaContainerPrivate::Association::~Association()': the
     destructor: Python removes its C++ QtMetaContainerPrivate::Association by
     it, and has no other use for it.
@@ -285,6 +310,50 @@ class Association(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
+  @overload(QMetaAssociation, QMetaType, object)
+  def __init__(
+      self,
+      metaAssociation: QMetaAssociation,
+      metaType: QMetaType,
+      iterable: object,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMetaContainerPrivate::Association::Association(const QMetaAssociation
+    &metaAssociation, QMetaType metaType, void *iterable)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html
+
+    Parameters
+    ----------
+
+    metaAssociation : QMetaAssociation
+      Passed on as a value: Qt reads the C++ QMetaAssociation, which stays
+      Python's own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    iterable : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  QtMetaContainerPrivate::Association::Association(const
+    #      QMetaAssociation &metaAssociation, QMetaType metaType, void
+    #      *iterable)
+    iterable = self._memoryOf(iterable, None, True)
+    self._noteCreation(Association, lambda: Rituals.call(
+        'ritual_ZN22QtMetaContainerPrivate11AssociationC1ERK16QMetaAssociat'
+        'ion9QMetaTypePv',
+        self._valueOf(metaAssociation), self._valueOf(metaType), iterable[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,105 +426,154 @@ class Association(CuteMixin, metaclass=MetaCute):
   def begin(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Association::begin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.begin' has no cute function "
         "yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Association::begin() const': gives a type "
-        "Python has no way to take yet.")
+        "QtMetaContainerPrivate::Association::begin() const': gives an "
+        "iterator of C++, "
+        "'QtMetaContainerPrivate::Association::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def constBegin(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Association::constBegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.constBegin' has no cute "
         "function yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Association::constBegin() const': gives a "
-        "type Python has no way to take yet.")
+        "QtMetaContainerPrivate::Association::constBegin() const': gives an "
+        "iterator of C++, "
+        "'QtMetaContainerPrivate::Association::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def constEnd(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Association::constEnd()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.constEnd' has no cute function "
         "yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Association::constEnd() const': gives a "
-        "type Python has no way to take yet.")
+        "QtMetaContainerPrivate::Association::constEnd() const': gives an "
+        "iterator of C++, "
+        "'QtMetaContainerPrivate::Association::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def constFind(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Association::constFind(const
-    QVariant &key) const': gives a type Python has no way to take yet.
+    QVariant &key) const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.constFind' has no cute "
         "function yet. Qt's 'ConstIterator "
         "QtMetaContainerPrivate::Association::constFind(const QVariant "
-        "&key) const': gives a type Python has no way to take yet.")
+        "&key) const': gives an iterator of C++, "
+        "'QtMetaContainerPrivate::Association::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def end(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Association::end() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.end' has no cute function yet. "
         "Qt's 'ConstIterator QtMetaContainerPrivate::Association::end() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QtMetaContainerPrivate::Association::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def find(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Association::find(const
-    QVariant &key) const': gives a type Python has no way to take yet.
+    QVariant &key) const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.find' has no cute function "
         "yet. Qt's 'ConstIterator "
         "QtMetaContainerPrivate::Association::find(const QVariant &key) "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QtMetaContainerPrivate::Association::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def mutableBegin(*__, **_) -> Never:
     """
     Qt's 'Iterator QtMetaContainerPrivate::Association::mutableBegin()':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::Iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.mutableBegin' has no cute "
         "function yet. Qt's 'Iterator "
-        "QtMetaContainerPrivate::Association::mutableBegin()': gives a type "
-        "Python has no way to take yet.")
+        "QtMetaContainerPrivate::Association::mutableBegin()': gives an "
+        "iterator of C++, 'QtMetaContainerPrivate::Association::Iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def mutableEnd(*__, **_) -> Never:
     """
     Qt's 'Iterator QtMetaContainerPrivate::Association::mutableEnd()': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QtMetaContainerPrivate::Association::Iterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.mutableEnd' has no cute "
         "function yet. Qt's 'Iterator "
-        "QtMetaContainerPrivate::Association::mutableEnd()': gives a type "
-        "Python has no way to take yet.")
+        "QtMetaContainerPrivate::Association::mutableEnd()': gives an "
+        "iterator of C++, 'QtMetaContainerPrivate::Association::Iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def mutableFind(*__, **_) -> Never:
     """
     Qt's 'Iterator QtMetaContainerPrivate::Association::mutableFind(const
-    QVariant &key)': gives a type Python has no way to take yet.
+    QVariant &key)': gives an iterator of C++,
+    'QtMetaContainerPrivate::Association::Iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Association.mutableFind' has no cute "
         "function yet. Qt's 'Iterator "
         "QtMetaContainerPrivate::Association::mutableFind(const QVariant "
-        "&key)': gives a type Python has no way to take yet.")
+        "&key)': gives an iterator of C++, "
+        "'QtMetaContainerPrivate::Association::Iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")

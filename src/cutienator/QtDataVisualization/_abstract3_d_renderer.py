@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from ..QtGui import QOpenGLFunctions
@@ -63,13 +64,13 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   -----------
 
   Every function of Qt's Abstract3DRenderer that has a ritual and that Python
-  can call so far, 75 names in all: 'metaObject', 'updateData',
+  can call so far, 76 names in all: 'metaObject', 'updateData',
   'updateSeries', 'updateCustomData', 'updateCustomItems',
   'updateCustomItemPositions', 'createNewCache', 'cleanCache', 'render',
   'updateTheme', 'updateSelectionMode', 'updateOptimizationHint',
   'updateScene', 'updateTextures', 'initSelectionBuffer',
-  'updateDepthBuffer', 'updateShadowQuality', 'initShaders',
-  'initGradientShaders', 'initStaticSelectedItemShaders',
+  'updateSelectionState', 'updateDepthBuffer', 'updateShadowQuality',
+  'initShaders', 'initGradientShaders', 'initStaticSelectedItemShaders',
   'initBackgroundShaders', 'initCustomItemShaders',
   'initVolumeTextureShaders', 'initLabelShaders',
   'initCursorPositionShaders', 'initCursorPositionBuffer', 'updateAxisType',
@@ -93,23 +94,23 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   'recalculateCustomItemScalingAndPos', 'getVisibleItemBounds'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's Abstract3DRenderer that Python can read
-  are attributes, 73 in all: 'm_hasNegativeValues', 'm_cachedTheme',
+  are attributes, 74 in all: 'm_hasNegativeValues', 'm_cachedTheme',
   'm_drawer', 'm_viewport', 'm_cachedShadowQuality', 'm_autoScaleAdjustment',
   'm_cachedSelectionMode', 'm_cachedOptimizationHint', 'm_textureHelper',
-  'm_depthTexture', 'm_cachedScene', 'm_selectionDirty', 'm_inputPosition',
-  'm_customItemDrawOrder', 'm_primarySubViewport', 'm_secondarySubViewport',
-  'm_devicePixelRatio', 'm_selectionLabelDirty', 'm_clickResolved',
-  'm_graphPositionQueryPending', 'm_graphPositionQueryResolved',
-  'm_clickedSeries', 'm_clickedType', 'm_selectedLabelIndex',
-  'm_selectedCustomItemIndex', 'm_queriedGraphPosition',
-  'm_graphPositionQuery', 'm_selectionLabel', 'm_selectionLabelItem',
-  'm_visibleSeriesCount', 'm_customItemShader', 'm_volumeTextureShader',
-  'm_volumeTextureLowDefShader', 'm_volumeTextureSliceShader',
-  'm_volumeSliceFrameShader', 'm_labelShader', 'm_cursorPositionShader',
-  'm_cursorPositionFrameBuffer', 'm_cursorPositionTexture',
-  'm_useOrthoProjection', 'm_xFlipped', 'm_yFlipped', 'm_zFlipped',
-  'm_yFlippedForGrid', 'm_backgroundObj', 'm_gridLineObj', 'm_labelObj',
-  'm_positionMapperObj', 'm_graphAspectRatio',
+  'm_depthTexture', 'm_cachedScene', 'm_selectionDirty', 'm_selectionState',
+  'm_inputPosition', 'm_customItemDrawOrder', 'm_primarySubViewport',
+  'm_secondarySubViewport', 'm_devicePixelRatio', 'm_selectionLabelDirty',
+  'm_clickResolved', 'm_graphPositionQueryPending',
+  'm_graphPositionQueryResolved', 'm_clickedSeries', 'm_clickedType',
+  'm_selectedLabelIndex', 'm_selectedCustomItemIndex',
+  'm_queriedGraphPosition', 'm_graphPositionQuery', 'm_selectionLabel',
+  'm_selectionLabelItem', 'm_visibleSeriesCount', 'm_customItemShader',
+  'm_volumeTextureShader', 'm_volumeTextureLowDefShader',
+  'm_volumeTextureSliceShader', 'm_volumeSliceFrameShader', 'm_labelShader',
+  'm_cursorPositionShader', 'm_cursorPositionFrameBuffer',
+  'm_cursorPositionTexture', 'm_useOrthoProjection', 'm_xFlipped',
+  'm_yFlipped', 'm_zFlipped', 'm_yFlippedForGrid', 'm_backgroundObj',
+  'm_gridLineObj', 'm_labelObj', 'm_positionMapperObj', 'm_graphAspectRatio',
   'm_graphHorizontalAspectRatio', 'm_polarGraph', 'm_radialLabelOffset',
   'm_polarRadius', 'm_xRightAngleRotation', 'm_yRightAngleRotation',
   'm_zRightAngleRotation', 'm_xRightAngleRotationNeg',
@@ -129,18 +130,12 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Abstract3DRenderer::~Abstract3DRenderer()': the destructor: Python
     never removes a C++ Abstract3DRenderer.
-  - Qt's 'void Abstract3DRenderer::updateSelectionState(SelectionState
-    state)': names the enum 'Abstract3DRenderer::SelectionState', whose class
-    cannot be named here.
-  - Qt's 'reads the data member SelectionState
-    Abstract3DRenderer::m_selectionState': gives the enum
-    'Abstract3DRenderer::SelectionState', whose class cannot be named here.
 
   What has no ritual
   ------------------
 
   20 of the 99 functions Qt declares: 7 leans on 'ShaderHelper; 3 leans on
-  'ObjectHelper; 2 not a gap; 2 Qt's library has no name for it, and its code
+  'MeshLoader; 2 not a gap; 2 Qt's library has no name for it, and its code
   in Qt's source does not compile apart from its file; 2 leans on 'Utils; 1
   the class is abstract, so C++ cannot make one, and the C++ class of ours
   does not fill in every function it leaves open; 1 cannot be called and
@@ -166,10 +161,33 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     'drawAxisTitleY', 'drawAxisTitleZ', 'drawCustomItems', 'drawRadialGrid',
     'drawVolumeSliceFrame', 'fixGradient', 'fixGradientAndGenerateTexture',
     'generateBaseColorTexture', 'loadGridLineMesh', 'loadLabelMesh',
-    'loadPositionMapperMesh', 'updateCameraViewport', 'updateSelectionState',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'loadPositionMapperMesh', 'updateCameraViewport', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside Abstract3DRenderer, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class RenderingState(CuteNum):
+    """
+    The enum 'Abstract3DRenderer::RenderingState' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    RenderingNormal = Kee[int](0)
+    RenderingSelection = Kee[int](1)
+    RenderingDepth = Kee[int](2)
+
+  class SelectionState(CuteNum):
+    """
+    The enum 'Abstract3DRenderer::SelectionState' of Qt, with the 4 names Qt
+    gives in it.
+    """
+
+    SelectNone = Kee[int](0)
+    SelectOnScene = Kee[int](1)
+    SelectOnOverview = Kee[int](2)
+    SelectOnSlice = Kee[int](3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +200,9 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Abstract3DRenderer'
+  #  The signals Qt declares in Abstract3DRenderer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('needRender', 'requestShadowQuality')
 
   #  Qt's Abstract3DRenderer is built on more than one class. The part of a
   #  C++ Abstract3DRenderer that belongs to a class after the first begins
@@ -208,9 +229,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
       'updateCustomData': (
           'void Abstract3DRenderer::updateCustomData(const '
           'QList<QCustom3DItem *> &)',
-      ),
-      'updateSelectionState': (
-          'void Abstract3DRenderer::updateSelectionState(SelectionState)',
       ),
       'updateAxisLabels': (
           'void '
@@ -318,6 +336,15 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
           ('_ZN18Abstract3DRenderer19initSelectionBufferEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'updateSelectionState': (
+          ('_ZN18Abstract3DRenderer20updateSelectionStateENS_14SelectionSta'
+           'teE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum',
+                'QtDataVisualization:Abstract3DRenderer.SelectionState'),
+           )),
       ),
       'updateDepthBuffer': (
           ('_ZN18Abstract3DRenderer17updateDepthBufferEv',
@@ -632,6 +659,7 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   m_depthTexture = Field()
   m_cachedScene = Field()
   m_selectionDirty = Field()
+  m_selectionState = Field()
   m_inputPosition = Field()
   m_customItemDrawOrder = Field()
   m_primarySubViewport = Field()
@@ -842,6 +870,18 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     return self.uglySide.call(
         'ritual_get_18Abstract3DRenderer16m_selectionDirty',
     )
+
+  @m_selectionState.GET
+  def _getM_selectionState(self) -> SelectionState:
+    """
+    Reads Qt's data member 'Abstract3DRenderer::SelectionState
+    Abstract3DRenderer::m_selectionState'.
+    """
+    #  reads the data member SelectionState
+    #      Abstract3DRenderer::m_selectionState
+    return Abstract3DRenderer.SelectionState(self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer16m_selectionState',
+    ))
 
   @m_inputPosition.GET
   def _getM_inputPosition(self) -> QPoint:
@@ -1918,6 +1958,22 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     #  writes the data member bool Abstract3DRenderer::m_selectionDirty
     self.uglySide.call(
         'ritual_set_18Abstract3DRenderer16m_selectionDirty', value,
+    )
+
+  @m_selectionState.SET
+  def _setM_selectionState(self, value: SelectionState) -> None:
+    """
+    Writes Qt's data member 'Abstract3DRenderer::SelectionState
+    Abstract3DRenderer::m_selectionState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Abstract3DRenderer.SelectionState):
+      raise TypeException(
+          'm_selectionState', value, Abstract3DRenderer.SelectionState)
+    #  writes the data member SelectionState
+    #      Abstract3DRenderer::m_selectionState
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer16m_selectionState', value.value,
     )
 
   @m_inputPosition.SET
@@ -3206,6 +3262,31 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN18Abstract3DRenderer19initSelectionBufferEv',
     )
+
+  @overload(SelectionState)
+  def updateSelectionState(self, state: SelectionState) -> None:
+    """
+    Calls Qt's 'void Abstract3DRenderer::updateSelectionState(SelectionState
+    state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#updateSelectionState
+
+    Parameters
+    ----------
+
+    state : SelectionState
+      Passed on as its number.
+    """
+    #  void Abstract3DRenderer::updateSelectionState(SelectionState state)
+    ritual = (
+        'ritual_ZN18Abstract3DRenderer20updateSelectionStateENS_14Selection'
+        'StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18Abstract3DRenderer20updateSelectionStateENS_14Sel'
+          'ectionStateE')
+    self.uglySide.call(ritual, state.value)
 
   def updateDepthBuffer(self) -> None:
     """
@@ -4796,46 +4877,49 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   def loadGridLineMesh(*__, **_) -> Never:
     """
     Qt's 'void Abstract3DRenderer::loadGridLineMesh()': leans on
-    'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&,
+    QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Abstract3DRenderer.loadGridLineMesh' has no cute function yet. "
         "Qt's 'void Abstract3DRenderer::loadGridLineMesh()': leans on "
-        "'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&, "
+        "QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def loadLabelMesh(*__, **_) -> Never:
     """
     Qt's 'void Abstract3DRenderer::loadLabelMesh()': leans on
-    'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&,
+    QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Abstract3DRenderer.loadLabelMesh' has no cute function yet. Qt's "
         "'void Abstract3DRenderer::loadLabelMesh()': leans on "
-        "'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&, "
+        "QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def loadPositionMapperMesh(*__, **_) -> Never:
     """
     Qt's 'void Abstract3DRenderer::loadPositionMapperMesh()': leans on
-    'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&,
+    QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Abstract3DRenderer.loadPositionMapperMesh' has no cute function "
         "yet. Qt's 'void Abstract3DRenderer::loadPositionMapperMesh()': "
-        "leans on 'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, "
-        "QString const&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "leans on 'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&, "
+        "QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def updateCameraViewport(*__, **_) -> Never:
@@ -4851,17 +4935,3 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         "on 'Q3DCameraPrivate::viewMatrixChanged(QMatrix4x4 const&)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def updateSelectionState(*__, **_) -> Never:
-    """
-    Qt's 'void Abstract3DRenderer::updateSelectionState(SelectionState
-    state)': names the enum 'Abstract3DRenderer::SelectionState', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.updateSelectionState' has no cute function "
-        "yet. Qt's 'void "
-        "Abstract3DRenderer::updateSelectionState(SelectionState state)': "
-        "names the enum 'Abstract3DRenderer::SelectionState', whose class "
-        "cannot be named here.")

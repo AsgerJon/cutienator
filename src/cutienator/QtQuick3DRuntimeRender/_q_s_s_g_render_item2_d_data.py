@@ -66,12 +66,15 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QSSGGlobalRenderNodeDataPtr
     &QSSGRenderItem2DData::globalNodeData() const': gives
     'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
+  - Qt's 'void QSSGRenderItem2DData::updateItem2DData(QSSGItem2DsView &items,
+    QSSGRenderer *renderer, const QSSGRenderCameraDataList
+    &renderCameraData)': names 'QSSGItem2DsView', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 4 forbidden; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  4 of the 13 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -288,14 +291,12 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGRenderItem2DData::updateItem2DData(QSSGItem2DsView &items,
     QSSGRenderer *renderer, const QSSGRenderCameraDataList
-    &renderCameraData)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'const QSSGRenderItem2D'.
+    &renderCameraData)': names 'QSSGItem2DsView', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderItem2DData.updateItem2DData' has no cute function yet. "
         "Qt's 'void QSSGRenderItem2DData::updateItem2DData(QSSGItem2DsView "
         "&items, QSSGRenderer *renderer, const QSSGRenderCameraDataList "
-        "&renderCameraData)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'const QSSGRenderItem2D'.")
+        "&renderCameraData)': names 'QSSGItem2DsView', which has no cute "
+        "class yet.")

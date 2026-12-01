@@ -145,6 +145,9 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformFontDialogHelper'
+  #  The signals Qt declares in QPlatformFontDialogHelper, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('currentFontChanged', 'fontSelected')
 
   #  The functions Qt calls itself that QPlatformFontDialogHelper is the
   #  first to declare. A class of a program built on it can write one anew,

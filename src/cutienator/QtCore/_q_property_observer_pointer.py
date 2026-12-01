@@ -52,9 +52,9 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPropertyObserverPointer that has a ritual and that
-  Python can call so far, 10 names in all: 'unlink', 'unlink_fast',
-  'setBindingToNotify', 'setBindingToNotify_unsafe', 'notify',
-  'noSelfDependencies', '__bool__', 'nextObserver', 'binding',
+  Python can call so far, 11 names in all: 'unlink', 'unlink_fast',
+  'setBindingToNotify', 'setBindingToNotify_unsafe', 'setChangeHandler',
+  'notify', 'noSelfDependencies', '__bool__', 'nextObserver', 'binding',
   'unlink_common'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QPropertyObserverPointer that Python can read are
   attributes, 1 in all: 'ptr'; see the section 'NAMESPACE'.
@@ -62,9 +62,6 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QPropertyObserverPointer::setChangeHandler(QPropertyObserver::
-    ChangeHandler changeHandler)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void
     QPropertyObserverPointer::evaluateBindings(PendingBindingObserverList
     &bindingObservers, QBindingStatus *status)': names
@@ -91,8 +88,8 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   - A function giving a QPropertyObserverPointer back gives a copy the ritual
     made for Python, in a new cute QPropertyObserverPointer.
   - Each name of Qt's QPropertyObserverPointer that has no cute function yet,
-    'evaluateBindings', 'observeProperty', 'setChangeHandler', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'evaluateBindings', 'observeProperty', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPropertyObserverPointer, each a class in
@@ -275,6 +272,33 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QPropertyObserverPointer25setBindingToNotify_unsafeEP23'
         'QPropertyBindingPrivate',
         self._addressOf(binding),
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def setChangeHandler(self, changeHandler: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QPropertyObserverPointer::setChangeHandler(QPropertyObserver::
+    ChangeHandler changeHandler)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserverpointer.html#setChangeHandler
+
+    Parameters
+    ----------
+
+    changeHandler : Optional[int]
+      The address of a 'void (*)(QPropertyObserver *, QUntypedPropertyData
+      *)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+    """
+    #  void QPropertyObserverPointer::setChangeHandler(QPropertyObserver::
+    #      ChangeHandler changeHandler)
+    self.uglySide.call(
+        'ritual_ZN24QPropertyObserverPointer16setChangeHandlerEPFvP17QPrope'
+        'rtyObserverP20QUntypedPropertyDataE',
+        changeHandler,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,17 +511,3 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
         "'QPropertyBindingDataPointer::addObserver(QPropertyObserver*)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def setChangeHandler(*__, **_) -> Never:
-    """
-    Qt's 'void QPropertyObserverPointer::setChangeHandler(QPropertyObserver::
-    ChangeHandler changeHandler)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QPropertyObserverPointer.setChangeHandler' has no cute function "
-        "yet. Qt's 'void "
-        "QPropertyObserverPointer::setChangeHandler(QPropertyObserver::Chang"
-        "eHandler changeHandler)': takes a type Python has no way to hand "
-        "over yet.")

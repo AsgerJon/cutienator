@@ -162,6 +162,11 @@ class AreaChartItem(ChartItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'AreaChartItem'
+  #  The signals Qt declares in AreaChartItem, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+  )
 
   #  What C++ makes a AreaChartItem of, unasked, where a AreaChartItem is
   #  taken: the one argument of each constructor Qt does not declare

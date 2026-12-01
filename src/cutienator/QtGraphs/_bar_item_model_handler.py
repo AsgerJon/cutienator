@@ -470,12 +470,13 @@ class BarItemModelHandler(AbstractItemModelHandler):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def handleDataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void BarItemModelHandler::handleDataChanged(const QModelIndex
@@ -495,13 +496,16 @@ class BarItemModelHandler(AbstractItemModelHandler):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void BarItemModelHandler::handleDataChanged(const QModelIndex
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN19BarItemModelHandler17handleDataChangedERK11QModelIndexS'
         '2_RK5QListIiE',

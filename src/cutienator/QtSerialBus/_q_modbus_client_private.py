@@ -53,10 +53,15 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   -----------
 
   Every function of Qt's QModbusClientPrivate that has a ritual and that
-  Python can call so far, 13 names in all: 'q_func', 'createReadRequest',
+  Python can call so far, 21 names in all: 'q_func', 'createReadRequest',
   'createWriteRequest', 'createRWRequest', 'processResponse',
-  'processReadCoilsResponse', 'collateBits', 'collateBytes',
-  'collateSingleValue', 'collateMultipleValues', 'enqueueRequest', 'isOpen',
+  'processReadCoilsResponse', 'processReadDiscreteInputsResponse',
+  'collateBits', 'processReadHoldingRegistersResponse',
+  'processReadInputRegistersResponse', 'collateBytes',
+  'processWriteSingleCoilResponse', 'processWriteSingleRegisterResponse',
+  'collateSingleValue', 'processWriteMultipleCoilsResponse',
+  'processWriteMultipleRegistersResponse', 'collateMultipleValues',
+  'processReadWriteMultipleRegistersResponse', 'enqueueRequest', 'isOpen',
   'processQueueElement'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QModbusClientPrivate that Python can
   read are attributes, 2 in all: 'm_numberOfRetries',
@@ -71,7 +76,7 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   What has no ritual
   ------------------
 
-  9 of the 24 functions Qt declares: 9 Qt's library has no name for it, and
+  1 of the 24 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -86,13 +91,6 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     is as in C++.
   - Python never removes the C++ QModbusClientPrivate.
   - Each name of Qt's QModbusClientPrivate that has no cute function yet,
-    'processReadDiscreteInputsResponse',
-    'processReadHoldingRegistersResponse',
-    'processReadInputRegistersResponse',
-    'processReadWriteMultipleRegistersResponse',
-    'processWriteMultipleCoilsResponse',
-    'processWriteMultipleRegistersResponse',
-    'processWriteSingleCoilResponse', 'processWriteSingleRegisterResponse',
     'sendRequest', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -912,6 +910,40 @@ class QModbusClientPrivate(QModbusDevicePrivate):
         self._valueOf(response), self._addressOf(data),
     )
 
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processReadDiscreteInputsResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processReadDiscreteInputsResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processReadDiscreteInputsResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate33processReadDiscreteInputsResponse'
+        'ERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
+    )
+
   @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
   @overload(QModbusPdu, QModbusDataUnit.RegisterType, NoneType)
   def collateBits(
@@ -931,8 +963,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     ----------
 
     pdu : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     type : QModbusDataUnit.RegisterType
       Passed on as its number.
@@ -946,7 +978,75 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     return self.uglySide.call(
         'ritual_ZN20QModbusClientPrivate11collateBitsERK10QModbusPduN15QMod'
         'busDataUnit12RegisterTypeEPS3_',
-        self._addressOf(pdu), type.value, self._addressOf(data),
+        self._valueOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processReadHoldingRegistersResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processReadHoldingRegistersResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processReadHoldingRegistersResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate35processReadHoldingRegistersRespon'
+        'seERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processReadInputRegistersResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processReadInputRegistersResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processReadInputRegistersResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate33processReadInputRegistersResponse'
+        'ERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
     )
 
   @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
@@ -968,8 +1068,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     ----------
 
     pdu : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     type : QModbusDataUnit.RegisterType
       Passed on as its number.
@@ -983,7 +1083,75 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     return self.uglySide.call(
         'ritual_ZN20QModbusClientPrivate12collateBytesERK10QModbusPduN15QMo'
         'dbusDataUnit12RegisterTypeEPS3_',
-        self._addressOf(pdu), type.value, self._addressOf(data),
+        self._valueOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processWriteSingleCoilResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processWriteSingleCoilResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processWriteSingleCoilResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate30processWriteSingleCoilResponseERK'
+        '15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processWriteSingleRegisterResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processWriteSingleRegisterResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processWriteSingleRegisterResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate34processWriteSingleRegisterRespons'
+        'eERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
     )
 
   @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
@@ -1006,8 +1174,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     ----------
 
     pdu : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     type : QModbusDataUnit.RegisterType
       Passed on as its number.
@@ -1021,7 +1189,75 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     return self.uglySide.call(
         'ritual_ZN20QModbusClientPrivate18collateSingleValueERK10QModbusPdu'
         'N15QModbusDataUnit12RegisterTypeEPS3_',
-        self._addressOf(pdu), type.value, self._addressOf(data),
+        self._valueOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processWriteMultipleCoilsResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processWriteMultipleCoilsResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processWriteMultipleCoilsResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate33processWriteMultipleCoilsResponse'
+        'ERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processWriteMultipleRegistersResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processWriteMultipleRegistersResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processWriteMultipleRegistersResponse(const
+    #      QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate37processWriteMultipleRegistersResp'
+        'onseERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
     )
 
   @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
@@ -1044,8 +1280,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     ----------
 
     pdu : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     type : QModbusDataUnit.RegisterType
       Passed on as its number.
@@ -1059,7 +1295,41 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     return self.uglySide.call(
         'ritual_ZN20QModbusClientPrivate21collateMultipleValuesERK10QModbus'
         'PduN15QModbusDataUnit12RegisterTypeEPS3_',
-        self._addressOf(pdu), type.value, self._addressOf(data),
+        self._valueOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusResponse, QModbusDataUnit)
+  @overload(QModbusResponse, NoneType)
+  def processReadWriteMultipleRegistersResponse(
+      self,
+      response: QModbusResponse,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QModbusClientPrivate::processReadWriteMultipleRegistersResponse(const
+    QModbusResponse &response, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html
+
+    Parameters
+    ----------
+
+    response : QModbusResponse
+      Passed on as a value: Qt reads the C++ QModbusResponse, which stays
+      Python's own.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::processReadWriteMultipleRegistersResponse(
+    #      const QModbusResponse &response, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate41processReadWriteMultipleRegisters'
+        'ResponseERK15QModbusResponseP15QModbusDataUnit',
+        self._valueOf(response), self._addressOf(data),
     )
 
   @overload(QModbusRequest, int, QModbusDataUnit, QModbusReply.ReplyType)
@@ -1148,138 +1418,6 @@ class QModbusClientPrivate(QModbusDevicePrivate):
         'sponseRKNS_12QueueElementE',
         self._valueOf(pdu), self._valueOf(element),
     )
-
-  @staticmethod
-  def processReadDiscreteInputsResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::processReadDiscreteInputsResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processReadDiscreteInputsResponse' has no "
-        "cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processReadDiscreteInputsResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
-
-  @staticmethod
-  def processReadHoldingRegistersResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QModbusClientPrivate::processReadHoldingRegistersResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processReadHoldingRegistersResponse' has no "
-        "cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processReadHoldingRegistersResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
-
-  @staticmethod
-  def processReadInputRegistersResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::processReadInputRegistersResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processReadInputRegistersResponse' has no "
-        "cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processReadInputRegistersResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
-
-  @staticmethod
-  def processReadWriteMultipleRegistersResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QModbusClientPrivate::processReadWriteMultipleRegistersResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processReadWriteMultipleRegistersResponse' "
-        "has no cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processReadWriteMultipleRegistersResponse(con"
-        "st QModbusResponse &response, QModbusDataUnit *data)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'isValid'.")
-
-  @staticmethod
-  def processWriteMultipleCoilsResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::processWriteMultipleCoilsResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processWriteMultipleCoilsResponse' has no "
-        "cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processWriteMultipleCoilsResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
-
-  @staticmethod
-  def processWriteMultipleRegistersResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QModbusClientPrivate::processWriteMultipleRegistersResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processWriteMultipleRegistersResponse' has "
-        "no cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processWriteMultipleRegistersResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
-
-  @staticmethod
-  def processWriteSingleCoilResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::processWriteSingleCoilResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processWriteSingleCoilResponse' has no cute "
-        "function yet. Qt's 'bool "
-        "QModbusClientPrivate::processWriteSingleCoilResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
-
-  @staticmethod
-  def processWriteSingleRegisterResponse(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::processWriteSingleRegisterResponse(const
-    QModbusResponse &response, QModbusDataUnit *data)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.processWriteSingleRegisterResponse' has no "
-        "cute function yet. Qt's 'bool "
-        "QModbusClientPrivate::processWriteSingleRegisterResponse(const "
-        "QModbusResponse &response, QModbusDataUnit *data)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isValid'.")
 
   @staticmethod
   def sendRequest(*__, **_) -> Never:

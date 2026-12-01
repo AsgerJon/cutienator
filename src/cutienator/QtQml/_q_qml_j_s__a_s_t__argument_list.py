@@ -14,48 +14,41 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class ArgumentList(CuteMixin, metaclass=MetaCute):
+class ArgumentList(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::ArgumentList: a plain Python object
   standing in front of one C++ QQmlJS::AST::ArgumentList.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::ArgumentList is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::ArgumentList that has a ritual and that
-  Python can call so far, 3 names in all: 'firstSourceLocation',
-  'lastSourceLocation', 'finish'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QQmlJS::AST::ArgumentList that Python can read are attributes, 3 in
-  all: 'next', 'commaToken', 'spreadToken'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::ArgumentList::ArgumentList(ExpressionNode *e)': names
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'QQmlJS::AST::ArgumentList::ArgumentList(ArgumentList *previous,
-    ExpressionNode *e)': names 'QQmlJS::AST::ExpressionNode', which has no
-    cute class yet.
-  - Qt's 'void QQmlJS::AST::ArgumentList::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::ArgumentList::expression': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  Python can call so far, 4 names in all: 'accept0', 'firstSourceLocation',
+  'lastSourceLocation', 'finish'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQmlJS::AST::ArgumentList that Python
+  can read are attributes, 4 in all: 'expression', 'next', 'commaToken',
+  'spreadToken'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -68,9 +61,6 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::ArgumentList.
-  - Each name of Qt's QQmlJS::AST::ArgumentList that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +90,7 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  expression = Field()
   next = Field()
   commaToken = Field()
   spreadToken = Field()
@@ -109,6 +100,19 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expression.GET
+  def _getExpression(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ArgumentList::expression'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::ArgumentList::expression
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArgumentList10expression',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @next.GET
   def _getNext(self) -> Optional[ArgumentList]:
@@ -200,6 +204,23 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @expression.SET
+  def _setExpression(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ArgumentList::expression'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException(
+          'expression', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::ArgumentList::expression
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArgumentList10expression',
+        self._addressOf(value),
+    )
+
   @next.SET
   def _setNext(self, value: ArgumentList) -> None:
     """
@@ -258,22 +279,87 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      e: Optional[QQmlJS.AST.ExpressionNode],
+  ) -> None:
     """
-    - Qt's 'QQmlJS::AST::ArgumentList::ArgumentList(ExpressionNode *e)':
-      names 'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-    - Qt's 'QQmlJS::AST::ArgumentList::ArgumentList(ArgumentList *previous,
-      ExpressionNode *e)': names 'QQmlJS::AST::ExpressionNode', which has no
-      cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::ArgumentList::ArgumentList(ExpressionNode *e)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-argumentlist.html#ArgumentList
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    e : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.ArgumentList.__init__' has no cute function yet. Qt's "
-        "'QQmlJS::AST::ArgumentList::ArgumentList(ExpressionNode *e)': "
-        "names 'QQmlJS::AST::ExpressionNode', which has no cute class yet. "
-        "Qt's 'QQmlJS::AST::ArgumentList::ArgumentList(ArgumentList "
-        "*previous, ExpressionNode *e)': names "
-        "'QQmlJS::AST::ExpressionNode', which has no cute class yet.")
+    #  QQmlJS::AST::ArgumentList::ArgumentList(ExpressionNode *e)
+    self._noteCreation(ArgumentList, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST12ArgumentListC1EPNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(e),
+    ))
+
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], THIS, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType)
+  @overload(NoneType, THIS, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, THIS, NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      previous: Optional[ArgumentList],
+      e: Optional[QQmlJS.AST.ExpressionNode],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::ArgumentList::ArgumentList(ArgumentList *previous,
+    ExpressionNode *e)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-argumentlist.html#ArgumentList
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    previous : Optional[ArgumentList]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    e : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlJS::AST::ArgumentList::ArgumentList(ArgumentList *previous,
+    #      ExpressionNode *e)
+    self._noteCreation(ArgumentList, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST12ArgumentListC1EPS1_PNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(previous), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +381,31 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::ArgumentList::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-argumentlist.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::ArgumentList::accept0(BaseVisitor *visitor)
+    ritual = 'ritual_ZN6QQmlJS3AST12ArgumentList7accept0EPNS0_11BaseVisitorE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST12ArgumentList7accept0EPNS0_11BaseVisito'
+          'rE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
+
   def finish(self) -> Optional[ArgumentList]:
     """
     Calls Qt's 'ArgumentList *QQmlJS::AST::ArgumentList::finish()'.
@@ -314,14 +425,3 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS3AST12ArgumentList6finishEv',
     )
     return ArgumentList._cuteAt(address)
-
-  @staticmethod
-  def accept0(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::ArgumentList::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.ArgumentList.accept0' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::ArgumentList::accept0(BaseVisitor *visitor)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")

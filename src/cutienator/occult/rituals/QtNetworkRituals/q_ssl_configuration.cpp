@@ -566,10 +566,12 @@ QList<QSslKeyingMaterial> *ritual_ZN17QSslConfiguration18takeKeyingMaterialEv(
 //      QSslConfiguration::takeKeyingMaterial(const QSslKeyingMaterial
 //      &material)
 extern "C" Q_DECL_EXPORT
-std::optional<QSslKeyingMaterial> *ritual_ZN17QSslConfiguration18takeKeyingMaterialERK18QSslKeyingMaterial(
+QSslKeyingMaterial *ritual_ZN17QSslConfiguration18takeKeyingMaterialERK18QSslKeyingMaterial(
     QSslConfiguration *self,
     const QSslKeyingMaterial *material) {
-  return new std::optional<QSslKeyingMaterial>(
+  return [](std::optional<QSslKeyingMaterial> given) -> QSslKeyingMaterial * {
+    return given ? new QSslKeyingMaterial(std::move(*given)) : nullptr;
+  }(
       self->takeKeyingMaterial(
           *material));
 }

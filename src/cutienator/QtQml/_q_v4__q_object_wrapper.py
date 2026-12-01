@@ -13,6 +13,7 @@ QV4::QObjectWrapper binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -51,21 +52,20 @@ class QObjectWrapper(QV4.Object):
   -----------
 
   Every function of Qt's QV4::QObjectWrapper that has a ritual and that
-  Python can call so far, 26 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'initializeBindings', 'metaObject', 'object', 'wrap',
-  'wrapConst', 'ensureWrapper', 'markWrapper', 'setProperty',
-  'destroyObject', 'getProperty', 'virtualResolveLookupGetter',
-  'virtualResolveLookupSetter', 'objectToString', 'virtualIsEqualTo',
-  'create', 'virtualGet', 'virtualPut', 'virtualGetOwnProperty',
-  'method_connect', 'method_disconnect', 'wrap_slowPath',
-  'wrapConst_slowPath'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 29 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'initializeBindings', 'metaObject',
+  'object', 'wrap', 'wrapConst', 'ensureWrapper', 'markWrapper',
+  'setProperty', 'destroyObject', 'getProperty',
+  'virtualResolveLookupGetter', 'virtualResolveLookupSetter',
+  'virtualOwnPropertyKeys', 'virtualMetacall', 'objectToString',
+  'virtualIsEqualTo', 'create', 'virtualGet', 'virtualPut',
+  'virtualGetOwnProperty', 'method_connect', 'method_disconnect',
+  'wrap_slowPath', 'wrapConst_slowPath'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::QObjectWrapper::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'ReturnedValue QV4::QObjectWrapper::getQmlProperty(const
     QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags flags,
     bool *hasProperty) const': names 'QQmlRefPointer<QQmlContextData>', which
@@ -79,13 +79,6 @@ class QObjectWrapper(QV4.Object):
     const QQmlRefPointer<QQmlContextData> &qmlContext, QObject *object,
     String *name, Flags flags, const Value &value)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'OwnPropertyKeyIterator
-    *QV4::QObjectWrapper::virtualOwnPropertyKeys(const Object *m, Value
-    *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
-    yet.
-  - Qt's 'int QV4::QObjectWrapper::virtualMetacall(Object *object,
-    QMetaObject::Call call, int index, void **a)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QQmlPropertyData *QV4::QObjectWrapper::findProperty(QObject
     *o, const QQmlRefPointer<QQmlContextData> &qmlContext, String *name,
     Flags flags, QQmlPropertyData *local)': names
@@ -138,6 +131,25 @@ class QObjectWrapper(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::QObjectWrapper::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectwrapper.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::QObjectWrapper::staticVTable()
+    address = Rituals.call('ritual_ZN3QV414QObjectWrapper12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])
@@ -653,6 +665,96 @@ class QObjectWrapper(QV4.Object):
         'ectEPNS_15ExecutionEngineEPNS_6LookupERKNS_5ValueE',
         CuteMixin._addressOf(object), CuteMixin._addressOf(engine),
         CuteMixin._addressOf(lookup), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::QObjectWrapper::virtualOwnPropertyKeys(const Object *m, Value
+    *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectwrapper.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator
+    #      *QV4::QObjectWrapper::virtualOwnPropertyKeys(const Object *m,
+    #      Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV414QObjectWrapper22virtualOwnPropertyKeysEPKNS_6Object'
+        'EPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
+  @staticmethod
+  @overload(QV4.Object, QMetaObject.Call, int, builtins.object)
+  @overload(NoneType, QMetaObject.Call, int, builtins.object)
+  def virtualMetacall(
+      object: Optional[QV4.Object],
+      call: QMetaObject.Call,
+      index: int,
+      a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QV4::QObjectWrapper::virtualMetacall(Object *object,
+    QMetaObject::Call call, int index, void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectwrapper.html#virtualMetacall
+
+    Parameters
+    ----------
+
+    object : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QV4::QObjectWrapper::virtualMetacall(Object *object,
+    #      QMetaObject::Call call, int index, void **a)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN3QV414QObjectWrapper15virtualMetacallEPNS_6ObjectEN11QMet'
+        'aObject4CallEiPPv',
+        CuteMixin._addressOf(object), call.value, index, a[0],
     )
 
   @staticmethod

@@ -264,15 +264,22 @@ QString *ritual_ZNK14QScreenCapture11errorStringEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QScreenCapture19setMaximumFrameRateESt8optionalIdE(
     QScreenCapture *self,
-    const std::optional<qreal> *frameRate) {
-  self->setMaximumFrameRate(*frameRate);
+    const double *frameRate) {
+  self->setMaximumFrameRate(
+      frameRate ? std::optional<qreal>(static_cast<qreal>(*frameRate)) : std::optional<qreal>());
 }
 
 //  std::optional<qreal> QScreenCapture::maximumFrameRate() const
 extern "C" Q_DECL_EXPORT
-std::optional<qreal> *ritual_ZNK14QScreenCapture16maximumFrameRateEv(
+double *ritual_ZNK14QScreenCapture16maximumFrameRateEv(
     const QScreenCapture *self) {
-  return new std::optional<qreal>(self->maximumFrameRate());
+  static thread_local double held;
+  return [](const std::optional<qreal> &given) -> double * {
+    if (!given) return nullptr;
+    held = static_cast<double>(*given);
+    return &held;
+  }(
+      self->maximumFrameRate());
 }
 
 //  void QScreenCapture::setActive(bool active)

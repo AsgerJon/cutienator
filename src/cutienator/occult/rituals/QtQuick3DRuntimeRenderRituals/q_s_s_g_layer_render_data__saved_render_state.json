@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssglayerren",
+    "derdata_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1Ev": ["address"],
+    "ritual_get_19QSSGLayerRenderData16SavedRenderState8viewport": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16SavedRenderState8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16SavedRenderState11scissorRect": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16SavedRenderState11scissorRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16SavedRenderState3dpr": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16SavedRenderState3dpr": [
+      "nothing", "address", "float"
+    ]
+  }
+}

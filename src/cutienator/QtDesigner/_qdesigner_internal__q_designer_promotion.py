@@ -57,8 +57,8 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerPromotion that has a
-  ritual and that Python can call so far, 8 names in all: 'promotedClasses',
-  'addPromotedClass', 'removePromotedClass', 'changePromotedClassName',
+  ritual and that Python can call so far, 7 names in all: 'addPromotedClass',
+  'removePromotedClass', 'changePromotedClassName',
   'setPromotedClassIncludeFile', 'promotionBaseClasses', 'canBePromoted',
   'refreshObjectInspector'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's qdesigner_internal::QDesignerPromotion
@@ -68,6 +68,10 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'PromotedClasses
+    qdesigner_internal::QDesignerPromotion::promotedClasses() const': gives a
+    list of 'QDesignerPromotionInterface::PromotedClass', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
   - Qt's 'QSet<QString>
     qdesigner_internal::QDesignerPromotion::referencedPromotedClassNames()
     const': gives a type Python has no way to take yet.
@@ -129,30 +133,6 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     )
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
-
-  def promotedClasses(
-      self,
-  ) -> QList[QDesignerPromotionInterface.PromotedClass]:
-    """
-    Calls Qt's 'PromotedClasses
-    qdesigner_internal::QDesignerPromotion::promotedClasses() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerpromotion.html
-
-    Returns
-    -------
-
-    QList[QDesignerPromotionInterface.PromotedClass]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  PromotedClasses
-    #      qdesigner_internal::QDesignerPromotion::promotedClasses() const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal18QDesignerPromotion15promotedClasse'
-        'sEv',
-    )
-    return QList[QDesignerPromotionInterface.PromotedClass]._cuteOwning(address)
 
   def promotionBaseClasses(
       self,

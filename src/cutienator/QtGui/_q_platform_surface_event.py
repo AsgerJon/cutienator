@@ -31,6 +31,10 @@ class QPlatformSurfaceEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QPlatformSurfaceEvent is built on
   Qt's QEvent, and has everything that class has.
 
+  C++ hands a QPlatformSurfaceEvent around as a copy, so every C++
+  QPlatformSurfaceEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -47,7 +51,8 @@ class QPlatformSurfaceEvent(QEvent):
     QPlatformSurfaceEvent &other)': assignment: Python binds a name and has
     no operator for it.
   - Qt's 'QPlatformSurfaceEvent::~QPlatformSurfaceEvent()': the destructor:
-    Python never removes a C++ QPlatformSurfaceEvent.
+    Python removes its C++ QPlatformSurfaceEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -64,7 +69,8 @@ class QPlatformSurfaceEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QPlatformSurfaceEvent.
+  - A function giving a QPlatformSurfaceEvent back gives a copy the ritual
+    made for Python, in a new cute QPlatformSurfaceEvent.
   """
 
   #  The enums Qt writes inside QPlatformSurfaceEvent, each a class in here
@@ -95,6 +101,11 @@ class QPlatformSurfaceEvent(QEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformSurfaceEvent'
+
+  #  Qt's '~QPlatformSurfaceEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QPlatformSurfaceEvent behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN21QPlatformSurfaceEventD1Ev'
 
   #  Fallback Variables
 
@@ -196,6 +207,18 @@ class QPlatformSurfaceEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformSurfaceEvent:
+    """
+    Gives a new QPlatformSurfaceEvent made by Qt's copy constructor: a C++
+    QPlatformSurfaceEvent of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlatformSurfaceEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformSurfaceEvent:
+    """As '__copy__': C++ copies a QPlatformSurfaceEvent whole."""
+    return QPlatformSurfaceEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,14 +237,14 @@ class QPlatformSurfaceEvent(QEvent):
     ----------
 
     surfaceEventType : QPlatformSurfaceEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QPlatformSurfaceEvent, which
+      stays Python's own.
     """
     #  QPlatformSurfaceEvent::QPlatformSurfaceEvent(const
     #      QPlatformSurfaceEvent &a0)
     self._noteCreation(QPlatformSurfaceEvent, lambda: Rituals.call(
         'ritual_ZN21QPlatformSurfaceEventC1ERKS_',
-        self._addressOf(surfaceEventType),
+        self._valueOf(surfaceEventType),
     ))
 
   @overload(SurfaceEventType)

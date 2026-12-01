@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgrhivisualizer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCache8pipelineEPS0_P4QRhiP26QRhiShaderResourceBindingsP24QRhiRenderPassDescriptorN20QRhiGraphicsPipeline8TopologyEN24QRhiVertexInputAttribute6FormatEjb": [
+      "address", "address", "address", "address", "address", "address",
+      "int", "int", "unsigned int", "bool"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCache16releaseResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheC1Ev": [
+      "address"
+    ]
+  }
+}

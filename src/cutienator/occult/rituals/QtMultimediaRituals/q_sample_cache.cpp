@@ -210,13 +210,13 @@ extern "C" Q_DECL_EXPORT
 QFuture<SharedSamplePtr> *ritual_ZN12QSampleCache19requestSampleFutureERK4QUrlSt8optionalIiES3_INS_16SampleSourceTypeEE(
     QSampleCache *self,
     const QUrl *a0,
-    const std::optional<int> *targetSampleRate,
-    const std::optional<QSampleCache::SampleSourceType> *forceSourceType) {
+    const long long *targetSampleRate,
+    const long long *forceSourceType) {
   return new QFuture<SharedSamplePtr>(
       self->requestSampleFuture(
           *a0,
-          *targetSampleRate,
-          *forceSourceType));
+          targetSampleRate ? std::optional<int>(static_cast<int>(*targetSampleRate)) : std::optional<int>(),
+          forceSourceType ? std::optional<QSampleCache::SampleSourceType>(static_cast<QSampleCache::SampleSourceType>(*forceSourceType)) : std::optional<QSampleCache::SampleSourceType>()));
 }
 
 //  bool QSampleCache::isCached(const QUrl &url, std::optional<int>
@@ -225,8 +225,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK12QSampleCache8isCachedERK4QUrlSt8optionalIiE(
     const QSampleCache *self,
     const QUrl *url,
-    const std::optional<int> *targetSampleRate) {
-  return self->isCached(*url, *targetSampleRate);
+    const long long *targetSampleRate) {
+  return self->isCached(
+      *url,
+      targetSampleRate ? std::optional<int>(static_cast<int>(*targetSampleRate)) : std::optional<int>());
 }
 
 //  SampleLoadResult QSampleCache::loadSample(QSpan<const char> a0)
@@ -270,8 +272,10 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QSampleCache24removeUnreferencedSampleERK4QUrlSt8optionalIN19QtMultimediaPrivate10SampleRateEE(
     QSampleCache *self,
     const QUrl *a0,
-    const std::optional<QSampleCache::SampleRate> *targetSampleRate) {
-  self->removeUnreferencedSample(*a0, *targetSampleRate);
+    const long long *targetSampleRate) {
+  self->removeUnreferencedSample(
+      *a0,
+      targetSampleRate ? std::optional<QSampleCache::SampleRate>(static_cast<QSampleCache::SampleRate>(*targetSampleRate)) : std::optional<QSampleCache::SampleRate>());
 }
 
 #if QT_CONFIG(thread)
@@ -280,11 +284,11 @@ void ritual_ZN12QSampleCache24removeUnreferencedSampleERK4QUrlSt8optionalIN19QtM
 extern "C" Q_DECL_EXPORT
 QSampleCache::SampleLoadResult *ritual_ZN12QSampleCache10loadSampleERK4QUrlSt8optionalINS_16SampleSourceTypeEE(
     const QUrl *a0,
-    const std::optional<QSampleCache::SampleSourceType> *a1) {
+    const long long *a1) {
   return new QSampleCache::SampleLoadResult(
       QSampleCache::loadSample(
           *a0,
-          *a1));
+          a1 ? std::optional<QSampleCache::SampleSourceType>(static_cast<QSampleCache::SampleSourceType>(*a1)) : std::optional<QSampleCache::SampleSourceType>()));
 }
 #endif  // QT_CONFIG(thread)
 
@@ -294,11 +298,11 @@ extern "C" Q_DECL_EXPORT
 QFuture<QSampleCache::SampleLoadResult> *ritual_ZN12QSampleCache15loadSampleAsyncERK4QUrlSt8optionalINS_16SampleSourceTypeEE(
     QSampleCache *self,
     const QUrl *a0,
-    const std::optional<QSampleCache::SampleSourceType> *a1) {
+    const long long *a1) {
   return new QFuture<QSampleCache::SampleLoadResult>(
       self->loadSampleAsync(
           *a0,
-          *a1));
+          a1 ? std::optional<QSampleCache::SampleSourceType>(static_cast<QSampleCache::SampleSourceType>(*a1)) : std::optional<QSampleCache::SampleSourceType>()));
 }
 
 //  a Python function taken by a CuteQSampleCache, for the function named by

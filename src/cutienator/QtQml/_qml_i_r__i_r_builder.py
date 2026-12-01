@@ -52,50 +52,22 @@ class IRBuilder(QQmlJS.AST.Visitor):
   -----------
 
   Every function of Qt's QmlIR::IRBuilder that has a ritual and that Python
-  can call so far, 17 names in all: 'tr', 'generateFromQml', 'visit',
-  'throwRecursionDepthError', 'defineQMLObject', 'asString',
-  'extractVersion', 'textRefAt', 'tryGeneratingTranslationBinding',
-  'appendBinding', 'appendAlias', 'registerFunctionExpr', 'bindingsTarget',
-  'recordError', 'registerString', 'stringAt', 'sanityCheckFunctionNames'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QmlIR::IRBuilder that Python can read are attributes, 10 in all:
-  'errors', '_pragmas', '_objects', '_typeReferences', '_object',
-  '_propertyDeclaration', 'pool', 'sourceCode', 'jsGenerator',
-  'insideInlineComponent'; see the section 'NAMESPACE'.
+  can call so far, 24 names in all: 'tr', 'generateFromQml', 'visit',
+  'throwRecursionDepthError', 'accept', 'defineQMLObject', 'asString',
+  'asStringRef', 'extractVersion', 'textRefAt', 'setBindingValue',
+  'tryGeneratingTranslationBinding', 'appendBinding', 'appendAlias',
+  'registerFunctionExpr', 'bindingsTarget', 'setId', 'resolveQualifiedId',
+  'recordError', 'registerString', 'stringAt', 'isStatementNodeScript',
+  'isRedundantNullInitializerForPropertyDeclaration',
+  'sanityCheckFunctionNames'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QmlIR::IRBuilder that Python can read
+  are attributes, 10 in all: 'errors', '_pragmas', '_objects',
+  '_typeReferences', '_object', '_propertyDeclaration', 'pool', 'sourceCode',
+  'jsGenerator', 'insideInlineComponent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QmlIR::IRBuilder::accept(QQmlJS::AST::Node *node)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'QStringView QmlIR::IRBuilder::asStringRef(QQmlJS::AST::Node
-    *node)': names 'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'void QmlIR::IRBuilder::setBindingValue(QV4::CompiledData::Binding
-    *binding, QQmlJS::AST::Statement *statement, QQmlJS::AST::Node
-    *parentNode)': names 'QQmlJS::AST::Statement', which has no cute class
-    yet.
-  - Qt's 'void QmlIR::IRBuilder::appendBinding(QQmlJS::AST::UiQualifiedId
-    *name, QQmlJS::AST::Statement *value, QQmlJS::AST::Node *parentNode)':
-    names 'QQmlJS::AST::Statement', which has no cute class yet.
-  - Qt's 'void QmlIR::IRBuilder::appendBinding(const QQmlJS::SourceLocation
-    &qualifiedNameLocation, const QQmlJS::SourceLocation &nameLocation,
-    quint32 propertyNameIndex, QQmlJS::AST::Statement *value,
-    QQmlJS::AST::Node *parentNode)': names 'QQmlJS::AST::Statement', which
-    has no cute class yet.
-  - Qt's 'bool QmlIR::IRBuilder::setId(const QQmlJS::SourceLocation
-    &idLocation, QQmlJS::AST::Statement *value)': names
-    'QQmlJS::AST::Statement', which has no cute class yet.
-  - Qt's 'bool
-    QmlIR::IRBuilder::resolveQualifiedId(QQmlJS::AST::UiQualifiedId
-    **nameToResolve, Object **object, bool onAssignment)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QmlIR::IRBuilder::isStatementNodeScript(QQmlJS::AST::Statement
-    *statement)': names 'QQmlJS::AST::Statement', which has no cute class
-    yet.
-  - Qt's 'bool
-    QmlIR::IRBuilder::isRedundantNullInitializerForPropertyDeclaration(
-    Property *property, QQmlJS::AST::Statement *statement)': names
-    'QQmlJS::AST::Statement', which has no cute class yet.
   - Qt's 'QmlIR::IRBuilder::~IRBuilder()': the destructor: Python removes its
     C++ QmlIR::IRBuilder by it, and has no other use for it.
 
@@ -117,11 +89,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
   - A function giving a QmlIR::IRBuilder back gives a copy the ritual made
     for Python, in a new cute QmlIR::IRBuilder.
   - Each name of Qt's QmlIR::IRBuilder that has no cute function yet, 'New',
-    'accept', 'asStringRef',
-    'isRedundantNullInitializerForPropertyDeclaration',
-    'isStatementNodeScript', 'resolveQualifiedId', 'setBindingValue',
-    'setId', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QmlIR::IRBuilder, each a class in here as in
@@ -248,6 +217,72 @@ class IRBuilder(QQmlJS.AST.Visitor):
     from ..QtCore import QTypeRevision
     return QTypeRevision._cuteOwning(address)
 
+  @staticmethod
+  @overload(WAIT['QQmlJS.AST.Statement'])
+  @overload(NoneType)
+  def isStatementNodeScript(
+      statement: Optional[QQmlJS.AST.Statement],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QmlIR::IRBuilder::isStatementNodeScript(QQmlJS::AST::Statement
+    *statement)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-irbuilder.html#isStatementNodeScript
+
+    Parameters
+    ----------
+
+    statement : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QmlIR::IRBuilder::isStatementNodeScript(QQmlJS::AST::Statement
+    #      *statement)
+    return Rituals.call(
+        'ritual_ZN5QmlIR9IRBuilder21isStatementNodeScriptEPN6QQmlJS3AST9Sta'
+        'tementE',
+        CuteMixin._addressOf(statement),
+    )
+
+  @staticmethod
+  @overload(WAIT['QmlIR.Property'], WAIT['QQmlJS.AST.Statement'])
+  @overload(WAIT['QmlIR.Property'], NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'])
+  @overload(NoneType, NoneType)
+  def isRedundantNullInitializerForPropertyDeclaration(
+      property: Optional[QmlIR.Property],
+      statement: Optional[QQmlJS.AST.Statement],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QmlIR::IRBuilder::isRedundantNullInitializerForPropertyDeclaration(
+    Property *property, QQmlJS::AST::Statement *statement)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-irbuilder.html
+
+    Parameters
+    ----------
+
+    property : Optional[QmlIR.Property]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    statement : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QmlIR::IRBuilder::
+    #      isRedundantNullInitializerForPropertyDeclaration(Property
+    #      *property, QQmlJS::AST::Statement *statement)
+    return Rituals.call(
+        'ritual_ZN5QmlIR9IRBuilder48isRedundantNullInitializerForPropertyDe'
+        'clarationEPNS_8PropertyEPN6QQmlJS3AST9StatementE',
+        CuteMixin._addressOf(property), CuteMixin._addressOf(statement),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,22 +297,20 @@ class IRBuilder(QQmlJS.AST.Visitor):
   __take_ritual__ = 'ritual_take_QmlIR_IRBuilder'
 
   #  The functions Qt calls itself that QmlIR::IRBuilder is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setBindingValue': (
-          'void '
-          'QmlIR::IRBuilder::setBindingValue(QV4::CompiledData::Binding *, '
-          'QQmlJS::AST::Statement *, QQmlJS::AST::Node *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QmlIR::IRBuilder is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'setBindingValue': (
+          ('_ZN5QmlIR9IRBuilder15setBindingValueEPN3QV412CompiledData7Bindi'
+           'ngEPN6QQmlJS3AST9StatementEPNS6_4NodeE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtQml:QV4.CompiledData.Binding'),
+               ('address', 'address', 'QtQml:QQmlJS.AST.Statement'),
+               ('address', 'address', 'QtQml:QQmlJS.AST.Node'),
+           )),
+      ),
       'registerFunctionExpr': (
           ('_ZN5QmlIR9IRBuilder20registerFunctionExprEPN6QQmlJS3AST18Functi'
            'onExpressionENS0_13IsQmlFunctionE',
@@ -716,6 +749,99 @@ class IRBuilder(QQmlJS.AST.Visitor):
         'ritual_set_5QmlIR9IRBuilder21insideInlineComponent', value,
     )
 
+  @overload(
+      WAIT['QV4.CompiledData.Binding'], WAIT['QQmlJS.AST.Statement'],
+      WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Binding'], WAIT['QQmlJS.AST.Statement'],
+      NoneType,
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Binding'], NoneType, WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(WAIT['QV4.CompiledData.Binding'], NoneType, NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'], WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'], NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, NoneType, NoneType)
+  def setBindingValue(
+      self,
+      binding: Optional[QV4.CompiledData.Binding],
+      statement: Optional[QQmlJS.AST.Statement],
+      parentNode: Optional[QQmlJS.AST.Node],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QmlIR::IRBuilder::setBindingValue(QV4::CompiledData::Binding *binding,
+    QQmlJS::AST::Statement *statement, QQmlJS::AST::Node *parentNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-irbuilder.html#setBindingValue
+
+    Parameters
+    ----------
+
+    binding : Optional[QV4.CompiledData.Binding]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    statement : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QmlIR::IRBuilder::setBindingValue(QV4::CompiledData::Binding
+    #      *binding, QQmlJS::AST::Statement *statement, QQmlJS::AST::Node
+    #      *parentNode)
+    ritual = (
+        'ritual_ZN5QmlIR9IRBuilder15setBindingValueEPN3QV412CompiledData7Bi'
+        'ndingEPN6QQmlJS3AST9StatementEPNS6_4NodeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN5QmlIR9IRBuilder15setBindingValueEPN3QV412CompiledD'
+          'ata7BindingEPN6QQmlJS3AST9StatementEPNS6_4NodeE')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(binding), self._addressOf(statement),
+        self._addressOf(parentNode),
+    )
+
+  @overload(WAIT['QQmlJS.SourceLocation'], WAIT['QQmlJS.AST.Statement'])
+  @overload(WAIT['QQmlJS.SourceLocation'], NoneType)
+  def setId(
+      self,
+      idLocation: QQmlJS.SourceLocation,
+      value: Optional[QQmlJS.AST.Statement],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QmlIR::IRBuilder::setId(const QQmlJS::SourceLocation
+    &idLocation, QQmlJS::AST::Statement *value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#setId
+
+    Parameters
+    ----------
+
+    idLocation : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    value : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QmlIR::IRBuilder::setId(const QQmlJS::SourceLocation &idLocation,
+    #      QQmlJS::AST::Statement *value)
+    return self.uglySide.call(
+        'ritual_ZN5QmlIR9IRBuilder5setIdERKN6QQmlJS14SourceLocationEPNS1_3A'
+        'ST9StatementE',
+        self._valueOf(idLocation), self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1114,6 +1240,27 @@ class IRBuilder(QQmlJS.AST.Visitor):
       ritual = 'ritual_own_ZN5QmlIR9IRBuilder24throwRecursionDepthErrorEv'
     self.uglySide.call(ritual)
 
+  @overload(WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType)
+  def accept(self, node: Optional[QQmlJS.AST.Node]) -> None:
+    """
+    Calls Qt's 'void QmlIR::IRBuilder::accept(QQmlJS::AST::Node *node)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#accept
+
+    Parameters
+    ----------
+
+    node : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QmlIR::IRBuilder::accept(QQmlJS::AST::Node *node)
+    self.uglySide.call(
+        'ritual_ZN5QmlIR9IRBuilder6acceptEPN6QQmlJS3AST4NodeE',
+        self._addressOf(node),
+    )
+
   @overload(
       WAIT['QQmlJS.AST.UiQualifiedId'], WAIT['QV4.CompiledData.Location'],
       WAIT['QQmlJS.AST.UiObjectInitializer'],
@@ -1260,6 +1407,34 @@ class IRBuilder(QQmlJS.AST.Visitor):
     )
     return given, objectIndex.value
 
+  @overload(WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType)
+  def asStringRef(self, node: Optional[QQmlJS.AST.Node]) -> str:
+    """
+    Calls Qt's 'QStringView QmlIR::IRBuilder::asStringRef(QQmlJS::AST::Node
+    *node)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#asStringRef
+
+    Parameters
+    ----------
+
+    node : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QStringView QmlIR::IRBuilder::asStringRef(QQmlJS::AST::Node *node)
+    return self.uglySide.call(
+        'ritual_ZN5QmlIR9IRBuilder11asStringRefEPN6QQmlJS3AST4NodeE',
+        self._addressOf(node),
+    )
+
   @overload(
       str, WAIT['QQmlJS.AST.ArgumentList'], WAIT['QV4.CompiledData.Binding'],
   )
@@ -1303,6 +1478,59 @@ class IRBuilder(QQmlJS.AST.Visitor):
         base, self._addressOf(args), self._addressOf(binding),
     )
 
+  @overload(
+      WAIT['QQmlJS.AST.UiQualifiedId'], WAIT['QQmlJS.AST.Statement'],
+      WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(
+      WAIT['QQmlJS.AST.UiQualifiedId'], WAIT['QQmlJS.AST.Statement'],
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.AST.UiQualifiedId'], NoneType, WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(WAIT['QQmlJS.AST.UiQualifiedId'], NoneType, NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'], WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'], NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, NoneType, NoneType)
+  def appendBinding(
+      self,
+      name: Optional[QQmlJS.AST.UiQualifiedId],
+      value: Optional[QQmlJS.AST.Statement],
+      parentNode: Optional[QQmlJS.AST.Node],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QmlIR::IRBuilder::appendBinding(QQmlJS::AST::UiQualifiedId *name,
+    QQmlJS::AST::Statement *value, QQmlJS::AST::Node *parentNode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#appendBinding
+
+    Parameters
+    ----------
+
+    name : Optional[QQmlJS.AST.UiQualifiedId]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    value : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QmlIR::IRBuilder::appendBinding(QQmlJS::AST::UiQualifiedId *name,
+    #      QQmlJS::AST::Statement *value, QQmlJS::AST::Node *parentNode)
+    self.uglySide.call(
+        'ritual_ZN5QmlIR9IRBuilder13appendBindingEPN6QQmlJS3AST13UiQualifie'
+        'dIdEPNS2_9StatementEPNS2_4NodeE',
+        self._addressOf(name), self._addressOf(value),
+        self._addressOf(parentNode),
+    )
+
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'], int)
   @overload(NoneType, int)
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'], int, bool)
@@ -1339,6 +1567,72 @@ class IRBuilder(QQmlJS.AST.Visitor):
         'ritual_ZN5QmlIR9IRBuilder13appendBindingEPN6QQmlJS3AST13UiQualifie'
         'dIdEib',
         self._addressOf(name), objectIndex, isOnAssignment,
+    )
+
+  @overload(
+      WAIT['QQmlJS.SourceLocation'], WAIT['QQmlJS.SourceLocation'], int,
+      WAIT['QQmlJS.AST.Statement'], WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(
+      WAIT['QQmlJS.SourceLocation'], WAIT['QQmlJS.SourceLocation'], int,
+      WAIT['QQmlJS.AST.Statement'], NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.SourceLocation'], WAIT['QQmlJS.SourceLocation'], int,
+      NoneType, WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(
+      WAIT['QQmlJS.SourceLocation'], WAIT['QQmlJS.SourceLocation'], int,
+      NoneType, NoneType,
+  )
+  def appendBinding(
+      self,
+      qualifiedNameLocation: QQmlJS.SourceLocation,
+      nameLocation: QQmlJS.SourceLocation,
+      propertyNameIndex: int,
+      value: Optional[QQmlJS.AST.Statement],
+      parentNode: Optional[QQmlJS.AST.Node],
+  ) -> None:
+    """
+    Calls Qt's 'void QmlIR::IRBuilder::appendBinding(const
+    QQmlJS::SourceLocation &qualifiedNameLocation, const
+    QQmlJS::SourceLocation &nameLocation, quint32 propertyNameIndex,
+    QQmlJS::AST::Statement *value, QQmlJS::AST::Node *parentNode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#appendBinding
+
+    Parameters
+    ----------
+
+    qualifiedNameLocation : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    nameLocation : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    propertyNameIndex : int
+      Passed on as it is.
+
+    value : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QmlIR::IRBuilder::appendBinding(const QQmlJS::SourceLocation
+    #      &qualifiedNameLocation, const QQmlJS::SourceLocation
+    #      &nameLocation, quint32 propertyNameIndex, QQmlJS::AST::Statement
+    #      *value, QQmlJS::AST::Node *parentNode)
+    self.uglySide.call(
+        'ritual_ZN5QmlIR9IRBuilder13appendBindingERKN6QQmlJS14SourceLocatio'
+        'nES4_jPNS1_3AST9StatementEPNS5_4NodeE',
+        self._valueOf(qualifiedNameLocation), self._valueOf(nameLocation),
+        propertyNameIndex, self._addressOf(value),
+        self._addressOf(parentNode),
     )
 
   @overload(
@@ -1462,6 +1756,52 @@ class IRBuilder(QQmlJS.AST.Visitor):
           'T18FunctionExpressionENS0_13IsQmlFunctionE')
     self.uglySide.call(ritual, self._addressOf(fexp), isQmlFunction.value)
 
+  @overload(object, object)
+  @overload(object, object, bool)
+  def resolveQualifiedId(
+      self,
+      nameToResolve: object,
+      object: object,
+      onAssignment: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QmlIR::IRBuilder::resolveQualifiedId(QQmlJS::AST::UiQualifiedId
+    **nameToResolve, Object **object, bool onAssignment)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-irbuilder.html#resolveQualifiedId
+
+    Parameters
+    ----------
+
+    nameToResolve : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    object : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    onAssignment : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  bool QmlIR::IRBuilder::resolveQualifiedId(QQmlJS::AST::UiQualifiedId
+    #      **nameToResolve, Object **object, bool onAssignment)
+    nameToResolve = self._memoryOf(nameToResolve, ctypes.c_void_p, True)
+    object = self._memoryOf(object, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN5QmlIR9IRBuilder18resolveQualifiedIdEPPN6QQmlJS3AST13UiQu'
+        'alifiedIdEPPNS_6ObjectEb',
+        nameToResolve[0], object[0], onAssignment,
+    )
+
   @overload(WAIT['QQmlJS.SourceLocation'], str)
   def recordError(
       self,
@@ -1543,97 +1883,3 @@ class IRBuilder(QQmlJS.AST.Visitor):
         "'QmlIR.IRBuilder.New' has no cute function yet. Qt's "
         "'QmlIR::IRBuilder::New': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def accept(*__, **_) -> Never:
-    """
-    Qt's 'void QmlIR::IRBuilder::accept(QQmlJS::AST::Node *node)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.accept' has no cute function yet. Qt's 'void "
-        "QmlIR::IRBuilder::accept(QQmlJS::AST::Node *node)': names "
-        "'QQmlJS::AST::Node', which has no cute class yet.")
-
-  @staticmethod
-  def asStringRef(*__, **_) -> Never:
-    """
-    Qt's 'QStringView QmlIR::IRBuilder::asStringRef(QQmlJS::AST::Node
-    *node)': names 'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.asStringRef' has no cute function yet. Qt's "
-        "'QStringView QmlIR::IRBuilder::asStringRef(QQmlJS::AST::Node "
-        "*node)': names 'QQmlJS::AST::Node', which has no cute class yet.")
-
-  @staticmethod
-  def isRedundantNullInitializerForPropertyDeclaration(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QmlIR::IRBuilder::isRedundantNullInitializerForPropertyDeclaration(
-    Property *property, QQmlJS::AST::Statement *statement)': names
-    'QQmlJS::AST::Statement', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.isRedundantNullInitializerForPropertyDeclaration' "
-        "has no cute function yet. Qt's 'bool "
-        "QmlIR::IRBuilder::isRedundantNullInitializerForPropertyDeclaration("
-        "Property *property, QQmlJS::AST::Statement *statement)': names "
-        "'QQmlJS::AST::Statement', which has no cute class yet.")
-
-  @staticmethod
-  def isStatementNodeScript(*__, **_) -> Never:
-    """
-    Qt's 'bool QmlIR::IRBuilder::isStatementNodeScript(QQmlJS::AST::Statement
-    *statement)': names 'QQmlJS::AST::Statement', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.isStatementNodeScript' has no cute function yet. "
-        "Qt's 'bool "
-        "QmlIR::IRBuilder::isStatementNodeScript(QQmlJS::AST::Statement "
-        "*statement)': names 'QQmlJS::AST::Statement', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def resolveQualifiedId(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QmlIR::IRBuilder::resolveQualifiedId(QQmlJS::AST::UiQualifiedId
-    **nameToResolve, Object **object, bool onAssignment)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.resolveQualifiedId' has no cute function yet. "
-        "Qt's 'bool "
-        "QmlIR::IRBuilder::resolveQualifiedId(QQmlJS::AST::UiQualifiedId "
-        "**nameToResolve, Object **object, bool onAssignment)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setBindingValue(*__, **_) -> Never:
-    """
-    Qt's 'void QmlIR::IRBuilder::setBindingValue(QV4::CompiledData::Binding
-    *binding, QQmlJS::AST::Statement *statement, QQmlJS::AST::Node
-    *parentNode)': names 'QQmlJS::AST::Statement', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.setBindingValue' has no cute function yet. Qt's "
-        "'void QmlIR::IRBuilder::setBindingValue(QV4::CompiledData::Binding "
-        "*binding, QQmlJS::AST::Statement *statement, QQmlJS::AST::Node "
-        "*parentNode)': names 'QQmlJS::AST::Statement', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setId(*__, **_) -> Never:
-    """
-    Qt's 'bool QmlIR::IRBuilder::setId(const QQmlJS::SourceLocation
-    &idLocation, QQmlJS::AST::Statement *value)': names
-    'QQmlJS::AST::Statement', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.IRBuilder.setId' has no cute function yet. Qt's 'bool "
-        "QmlIR::IRBuilder::setId(const QQmlJS::SourceLocation &idLocation, "
-        "QQmlJS::AST::Statement *value)': names 'QQmlJS::AST::Statement', "
-        "which has no cute class yet.")

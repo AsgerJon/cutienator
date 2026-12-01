@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,15 +36,9 @@ class IndexedBuiltinFunction(QV4.DynamicFunctionObject):
   -----------
 
   Every function of Qt's QV4::IndexedBuiltinFunction that has a ritual and
-  that Python can call so far, 3 names in all: '__dataTest', 'd_unchecked',
-  'd'. None can be made from Python: one comes out of a function of another
-  class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::IndexedBuiltinFunction::staticVTable()':
-    gives 'QV4::VTable', which has no cute class yet.
+  that Python can call so far, 4 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -66,6 +61,28 @@ class IndexedBuiltinFunction(QV4.DynamicFunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable
+    *QV4::IndexedBuiltinFunction::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-indexedbuiltinfunction.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::IndexedBuiltinFunction::staticVTable()
+    address = Rituals.call(
+        'ritual_ZN3QV422IndexedBuiltinFunction12staticVTableEv',
+    )
+    return QV4.VTable._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

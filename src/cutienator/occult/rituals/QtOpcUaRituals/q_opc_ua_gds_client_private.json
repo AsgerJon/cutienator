@@ -5,6 +5,194 @@
     "Qt 6.12.0, from Qt's source."
   ],
   "sigils": {
-    "ritual_ZN22QOpcUaGdsClientPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN22QOpcUaGdsClientPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN22QOpcUaGdsClientPrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN22QOpcUaGdsClientPrivateC1Ev": ["address"],
+    "ritual_ZN22QOpcUaGdsClientPrivate28initializePrivateConnectionsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate11setEndpointERK25QOpcUaEndpointDescription": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate8endpointEv": ["address", "address"],
+    "ritual_ZN22QOpcUaGdsClientPrivate10setBackendERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate7backendEv": ["text", "address"],
+    "ritual_ZN22QOpcUaGdsClientPrivate19setPkiConfigurationERK22QOpcUaPkiConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate16pkiConfigurationEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate22setApplicationIdentityERK25QOpcUaApplicationIdentity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate19applicationIdentityEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate20setApplicationRecordERK31QOpcUaApplicationRecordDataType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate17applicationRecordEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate35setCertificateSigningRequestPresetsERK27QOpcUaX509DistinguishedNameRK7QString": [
+      "nothing", "address", "address", "text"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate48distinguishedNameCertificateSigningRequestPresetEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate34dnsCertificateSigningRequestPresetEv": [
+      "text", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate27setCertificateCheckIntervalEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate24certificateCheckIntervalEv": [
+      "int", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate26setTrustListUpdateIntervalEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate23trustListUpdateIntervalEv": [
+      "int", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate13applicationIdEv": [
+      "text", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate5errorEv": ["int", "address"],
+    "ritual_ZNK22QOpcUaGdsClientPrivate5stateEv": ["int", "address"],
+    "ritual_ZN22QOpcUaGdsClientPrivate8setErrorEN15QOpcUaGdsClient5ErrorE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate8setStateEN15QOpcUaGdsClient5StateE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate18resolveMethodNodesEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QOpcUaGdsClientPrivate16registrationDoneEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate20createSigningRequestEv": [
+      "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate8m_client": ["address", "address"],
+    "ritual_set_22QOpcUaGdsClientPrivate8m_client": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate10m_endpoint": ["address", "address"],
+    "ritual_set_22QOpcUaGdsClientPrivate10m_endpoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate11m_pkiConfig": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate11m_pkiConfig": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate14m_appIdentitiy": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate14m_appIdentitiy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate11m_appRecord": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate11m_appRecord": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate9m_backend": ["text", "address"],
+    "ritual_set_22QOpcUaGdsClientPrivate9m_backend": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate19m_certificateGroups": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate19m_certificateGroups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate7m_error": ["int", "address"],
+    "ritual_set_22QOpcUaGdsClientPrivate7m_error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate7m_state": ["int", "address"],
+    "ritual_set_22QOpcUaGdsClientPrivate7m_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate15m_directoryNode": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate15m_directoryNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate22m_certificateGroupNode": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate22m_certificateGroupNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate24m_certificateTypesNodeId": [
+      "text", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate24m_certificateTypesNodeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate19m_gdsNamespaceIndex": [
+      "int", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate19m_gdsNamespaceIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate22m_certificateTypesNode": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate22m_certificateTypesNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate15m_trustListNode": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate15m_trustListNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate24m_certificateFinishTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate24m_certificateFinishTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate23m_certificateCheckTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate23m_certificateCheckTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate22m_certificateRequestId": [
+      "text", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate22m_certificateRequestId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate22m_trustListUpdateTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate22m_trustListUpdateTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate17m_restartRequired": [
+      "bool", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate17m_restartRequired": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QOpcUaGdsClientPrivate16m_configFilePath": [
+      "text", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate16m_configFilePath": [
+      "nothing", "address", "text"
+    ]
   }
 }

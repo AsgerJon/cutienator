@@ -178,6 +178,12 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformFileDialogHelper'
+  #  The signals Qt declares in QPlatformFileDialogHelper, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'fileSelected', 'filesSelected', 'currentChanged', 'directoryEntered',
+      'filterSelected',
+  )
 
   #  The functions Qt calls itself that QPlatformFileDialogHelper is the
   #  first to declare and that cannot be handed to Python yet, each as Qt

@@ -7,6 +7,7 @@ QSctpSocket binding of the Qt C++
 #  QtNetwork/qsctpsocket.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -44,10 +45,11 @@ class QSctpSocket(QTcpSocket):
   -----------
 
   Every function of Qt's QSctpSocket that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'tr', 'close',
+  call so far, 12 names in all: 'metaObject', 'tr', 'close',
   'disconnectFromHost', 'setMaximumChannelCount', 'maximumChannelCount',
-  'isInDatagramMode', 'readDatagram', 'writeDatagram', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'isInDatagramMode', 'readDatagram', 'writeDatagram', 'readData',
+  'readLineData', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +60,6 @@ class QSctpSocket(QTcpSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSctpSocket::~QSctpSocket()': the destructor: Python never removes
     a C++ QSctpSocket.
-  - Qt's 'qint64 QSctpSocket::readData(char *data, qint64 maxlen)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'qint64 QSctpSocket::readLineData(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
   - Qt's 'const QSctpSocketPrivate *QSctpSocket::d_func() const': takes in
     Python what 'QSctpSocketPrivate *QSctpSocket::d_func()' takes.
 
@@ -340,6 +336,60 @@ class QSctpSocket(QTcpSocket):
         'ritual_ZN11QSctpSocket13writeDatagramERK16QNetworkDatagram',
         self._valueOf(datagram),
     )
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QSctpSocket::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsctpsocket.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QSctpSocket::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN11QSctpSocket8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QSctpSocket8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
+  @overload(object, int)
+  def readLineData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QSctpSocket::readLineData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsctpsocket.html#readLineData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QSctpSocket::readLineData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN11QSctpSocket12readLineDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QSctpSocket12readLineDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   def d_func(self) -> Optional[QSctpSocketPrivate]:
     """

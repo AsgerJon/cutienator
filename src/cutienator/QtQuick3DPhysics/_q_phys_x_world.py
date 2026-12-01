@@ -23,7 +23,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QPhysXWorld(CuteMixin, metaclass=MetaCute):
@@ -40,21 +40,22 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QPhysXWorld yet. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QPhysXWorld that Python can read
-  are attributes, 1 in all: 'isRunning'; see the section 'NAMESPACE'.
+  are attributes, 4 in all: 'controllerManager', 'callback', 'scene',
+  'isRunning'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPhysXWorld::~QPhysXWorld()': the destructor: Python removes its
     C++ QPhysXWorld by it, and has no other use for it.
-  - Qt's 'reads the data member physx::PxControllerManager *
-    QPhysXWorld::controllerManager': gives 'physx::PxControllerManager',
-    which has no cute class yet.
-  - Qt's 'reads the data member SimulationEventCallback *
-    QPhysXWorld::callback': gives 'SimulationEventCallback', which has no
-    cute class yet.
-  - Qt's 'reads the data member physx::PxScene * QPhysXWorld::scene': gives
-    'physx::PxScene', which has no cute class yet.
+  - Qt's 'writes the data member physx::PxControllerManager *
+    QPhysXWorld::controllerManager': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member SimulationEventCallback *
+    QPhysXWorld::callback': a data member of a type Python has no way to hand
+    over yet.
+  - Qt's 'writes the data member physx::PxScene * QPhysXWorld::scene': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -105,6 +106,9 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  controllerManager = Field()
+  callback = Field()
+  scene = Field()
   isRunning = Field()
 
   #  Virtual Variables
@@ -112,6 +116,32 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @controllerManager.GET
+  def _getControllerManager(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxControllerManager *
+    QPhysXWorld::controllerManager'.
+    """
+    #  reads the data member physx::PxControllerManager *
+    #      QPhysXWorld::controllerManager
+    return self.uglySide.call('ritual_get_11QPhysXWorld17controllerManager')
+
+  @callback.GET
+  def _getCallback(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'SimulationEventCallback * QPhysXWorld::callback'.
+    """
+    #  reads the data member SimulationEventCallback * QPhysXWorld::callback
+    return self.uglySide.call('ritual_get_11QPhysXWorld8callback')
+
+  @scene.GET
+  def _getScene(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxScene * QPhysXWorld::scene'.
+    """
+    #  reads the data member physx::PxScene * QPhysXWorld::scene
+    return self.uglySide.call('ritual_get_11QPhysXWorld5scene')
 
   @isRunning.GET
   def _getIsRunning(self) -> bool:

@@ -169,6 +169,9 @@ class QGraphicsEffect(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsEffect'
+  #  The signals Qt declares in QGraphicsEffect, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('enabledChanged',)
 
   #  What C++ makes a QGraphicsEffect of, unasked, where a QGraphicsEffect is
   #  taken: the one argument of each constructor Qt does not declare

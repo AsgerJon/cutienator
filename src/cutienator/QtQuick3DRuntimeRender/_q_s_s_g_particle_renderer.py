@@ -12,6 +12,7 @@ QSSGParticleRenderer binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -53,9 +54,10 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGParticleRenderer that has a ritual and that
-  Python can call so far, 3 names in all: 'prepareParticlesForModel',
-  'particleShaderFeatures', 'setShaderCacheEnabled'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'updateUniformsForParticleModel',
+  'prepareParticlesForModel', 'particleShaderFeatures',
+  'setShaderCacheEnabled'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +65,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGParticleRenderer::updateUniformsForParticles(const
     QSSGLayerRenderData &inData, QSSGRhiShaderPipeline &shaderPipeline,
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
-    &renderable, const QSSGRenderCameraList &cameras)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
-  - Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
-    QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
-    QSSGRenderModel *model, quint32 offset)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
+    &renderable, const QSSGRenderCameraList &cameras)': names
+    'QSSGRenderCameraList', which has no cute class yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
     QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
@@ -87,8 +84,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
     *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
     *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
-    QSSGReflectionMapEntry *entry, bool oit)': names 'void', which has no
-    cute class yet.
+    QSSGReflectionMapEntry *entry, bool oit)': names the enum
+    'QSSGRenderTextureCubeFace', whose class cannot be named here.
   - Qt's 'void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGParticlesRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
@@ -113,13 +110,62 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QSSGParticleRenderer that has no cute function yet,
     'generateRhiShaderPipeline', 'getShaderPipelineParticles',
     'rhiPrepareRenderable', 'rhiRenderRenderable',
-    'updateUniformsForParticleModel', 'updateUniformsForParticles', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'updateUniformsForParticles', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGRhiShaderPipeline, object, QSSGRenderModel, int)
+  @overload(QSSGRhiShaderPipeline, object, NoneType, int)
+  def updateUniformsForParticleModel(
+      shaderPipeline: QSSGRhiShaderPipeline,
+      ubufData: object,
+      model: Optional[QSSGRenderModel],
+      offset: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
+    QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
+    QSSGRenderModel *model, quint32 offset)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html
+
+    Parameters
+    ----------
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    model : Optional[QSSGRenderModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    offset : int
+      Passed on as it is.
+    """
+    #  void QSSGParticleRenderer::updateUniformsForParticleModel(
+    #      QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
+    #      QSSGRenderModel *model, quint32 offset)
+    ubufData = CuteMixin._memoryOf(ubufData, ctypes.c_char, True)
+    Rituals.call(
+        'ritual_ZN20QSSGParticleRenderer30updateUniformsForParticleModelER2'
+        '1QSSGRhiShaderPipelinePcPK15QSSGRenderModelj',
+        CuteMixin._addressOf(shaderPipeline), ubufData[0],
+        CuteMixin._addressOf(model), offset,
+    )
 
   @staticmethod
   @overload(
@@ -398,8 +444,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
     *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
     *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
-    QSSGReflectionMapEntry *entry, bool oit)': names 'void', which has no
-    cute class yet.
+    QSSGReflectionMapEntry *entry, bool oit)': names the enum
+    'QSSGRenderTextureCubeFace', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.rhiPrepareRenderable' has no cute function "
@@ -411,7 +457,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "QRhiRenderPassDescriptor *renderPassDescriptor, int samples, int "
         "viewCount, QSSGRenderCamera *alteredCamera, "
         "QSSGRenderTextureCubeFace cubeFace, QSSGReflectionMapEntry *entry, "
-        "bool oit)': names 'void', which has no cute class yet.")
+        "bool oit)': names the enum 'QSSGRenderTextureCubeFace', whose "
+        "class cannot be named here.")
 
   @staticmethod
   def rhiRenderRenderable(*__, **_) -> Never:
@@ -432,30 +479,13 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "'QSSGRenderTextureCubeFace', whose class cannot be named here.")
 
   @staticmethod
-  def updateUniformsForParticleModel(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
-    QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
-    QSSGRenderModel *model, quint32 offset)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSSGParticleRenderer.updateUniformsForParticleModel' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGParticleRenderer::updateUniformsForParticleModel(QSSGRhiShaderP"
-        "ipeline &shaderPipeline, char *ubufData, const QSSGRenderModel "
-        "*model, quint32 offset)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")
-
-  @staticmethod
   def updateUniformsForParticles(*__, **_) -> Never:
     """
     Qt's 'void QSSGParticleRenderer::updateUniformsForParticles(const
     QSSGLayerRenderData &inData, QSSGRhiShaderPipeline &shaderPipeline,
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
-    &renderable, const QSSGRenderCameraList &cameras)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
+    &renderable, const QSSGRenderCameraList &cameras)': names
+    'QSSGRenderCameraList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.updateUniformsForParticles' has no cute "
@@ -464,5 +494,5 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "QSSGLayerRenderData &inData, QSSGRhiShaderPipeline "
         "&shaderPipeline, QSSGRhiContext *rhiCtx, char *ubufData, "
         "QSSGParticlesRenderable &renderable, const QSSGRenderCameraList "
-        "&cameras)': takes the address of numbers Qt writes, 'char', and "
-        "Python cannot know how many Qt writes there.")
+        "&cameras)': names 'QSSGRenderCameraList', which has no cute class "
+        "yet.")

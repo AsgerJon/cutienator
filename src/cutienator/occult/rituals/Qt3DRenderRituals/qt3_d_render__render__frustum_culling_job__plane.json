@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "Qt3DRender/6.12.0/Qt3DRender/private/frustumcullingjob_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneC1ERK9QVector4D": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane13planeEquation": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane6normal": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane1d": [
+      "float", "address"
+    ]
+  }
+}

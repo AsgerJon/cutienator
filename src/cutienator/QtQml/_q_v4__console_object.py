@@ -463,7 +463,8 @@ class ConsoleObject(QV4.Object):
     Qt's 'ReturnedValue QV4::ConsoleObject::method_exception(const
     FunctionObject *b, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'Error'.
+    not compile apart from its file: use of undeclared identifier
+    'writeToConsole'.
     """
     raise NotImplementedError(
         "'QV4.ConsoleObject.method_exception' has no cute function yet. "
@@ -471,7 +472,7 @@ class ConsoleObject(QV4.Object):
         "FunctionObject *b, const Value *thisObject, const Value *argv, int "
         "argc)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'Error'.")
+        "identifier 'writeToConsole'.")
 
   @staticmethod
   def method_info(*__, **_) -> Never:

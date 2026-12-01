@@ -64,8 +64,9 @@ class QGeoCoordinateObject(QObject):
   - Qt's 'QGeoCoordinateObject::~QGeoCoordinateObject()': the destructor:
     Python never removes a C++ QGeoCoordinateObject.
   - Qt's 'QBindable<QGeoCoordinate>
-    QGeoCoordinateObject::bindableCoordinate()': gives a type Python has no
-    way to take yet.
+    QGeoCoordinateObject::bindableCoordinate()': gives a binding of Qt's
+    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
+    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -160,6 +161,9 @@ class QGeoCoordinateObject(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoCoordinateObject'
+  #  The signals Qt declares in QGeoCoordinateObject, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('coordinateChanged',)
 
   #  What C++ makes a QGeoCoordinateObject of, unasked, where a
   #  QGeoCoordinateObject is taken: the one argument of each constructor Qt
@@ -466,11 +470,14 @@ class QGeoCoordinateObject(QObject):
   def bindableCoordinate(*__, **_) -> Never:
     """
     Qt's 'QBindable<QGeoCoordinate>
-    QGeoCoordinateObject::bindableCoordinate()': gives a type Python has no
-    way to take yet.
+    QGeoCoordinateObject::bindableCoordinate()': gives a binding of Qt's
+    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QGeoCoordinateObject.bindableCoordinate' has no cute function "
         "yet. Qt's 'QBindable<QGeoCoordinate> "
-        "QGeoCoordinateObject::bindableCoordinate()': gives a type Python "
-        "has no way to take yet.")
+        "QGeoCoordinateObject::bindableCoordinate()': gives a binding of "
+        "Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

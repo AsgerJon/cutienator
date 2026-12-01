@@ -94,6 +94,9 @@ class QQStyleKitCustomTheme(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitCustomTheme'
+  #  The signals Qt declares in QQStyleKitCustomTheme, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('nameChanged', 'themeChanged')
 
   #  Fallback Variables
 

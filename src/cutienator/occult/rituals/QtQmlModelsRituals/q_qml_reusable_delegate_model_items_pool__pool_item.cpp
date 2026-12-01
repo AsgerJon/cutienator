@@ -1,0 +1,55 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQmlModels/6.12.0/QtQmlModels/private/qqmldelegatemodel_p_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtQmlModels/qtqmlmodelsglobal.h>
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/QtQmlModels>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmldelegatemodel_p_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QQmlReusableDelegateModelItemsPool::PoolItem::PoolItem()
+extern "C" Q_DECL_EXPORT
+QQmlReusableDelegateModelItemsPool::PoolItem *ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemC1Ev() {
+  return new QQmlReusableDelegateModelItemsPool::PoolItem();
+}
+
+//  reads the data member QQmlDelegateModelItem *
+//      QQmlReusableDelegateModelItemsPool::PoolItem::item
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItem *ritual_get_34QQmlReusableDelegateModelItemsPool8PoolItem4item(
+    QQmlReusableDelegateModelItemsPool::PoolItem *self) {
+  return self->item;
+}
+
+//  writes the data member QQmlDelegateModelItem *
+//      QQmlReusableDelegateModelItemsPool::PoolItem::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQmlReusableDelegateModelItemsPool8PoolItem4item(
+    QQmlReusableDelegateModelItemsPool::PoolItem *self,
+    QQmlDelegateModelItem *value) {
+  self->item = value;
+}
+
+//  reads the data member int
+//      QQmlReusableDelegateModelItemsPool::PoolItem::poolTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QQmlReusableDelegateModelItemsPool8PoolItem8poolTime(
+    QQmlReusableDelegateModelItemsPool::PoolItem *self) {
+  return self->poolTime;
+}
+
+//  writes the data member int
+//      QQmlReusableDelegateModelItemsPool::PoolItem::poolTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQmlReusableDelegateModelItemsPool8PoolItem8poolTime(
+    QQmlReusableDelegateModelItemsPool::PoolItem *self,
+    int value) {
+  self->poolTime = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

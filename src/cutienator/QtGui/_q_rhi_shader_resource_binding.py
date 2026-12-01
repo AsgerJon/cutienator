@@ -7,6 +7,7 @@ QRhiShaderResourceBinding binding of the Qt C++
 #  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -48,20 +49,17 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiShaderResourceBinding that has a ritual and that
-  Python can call so far, 13 names in all: 'isLayoutCompatible',
+  Python can call so far, 14 names in all: 'isLayoutCompatible',
   'uniformBuffer', 'uniformBufferWithDynamicOffset', 'sampledTexture',
-  'sampledTextures', 'texture', 'sampler', 'imageLoad', 'imageStore',
-  'imageLoadStore', 'bufferLoad', 'bufferStore', 'bufferLoadStore'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QRhiShaderResourceBinding that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  'sampledTextures', 'texture', 'textures', 'sampler', 'imageLoad',
+  'imageStore', 'imageLoadStore', 'bufferLoad', 'bufferStore',
+  'bufferLoadStore'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QRhiShaderResourceBinding that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRhiShaderResourceBinding QRhiShaderResourceBinding::textures(int
-    binding, StageFlags stage, int count, QRhiTexture **tex)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QRhiShaderResourceBinding::~QRhiShaderResourceBinding()': the
     destructor: Python removes its C++ QRhiShaderResourceBinding by it, and
     has no other use for it.
@@ -84,8 +82,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   - A function giving a QRhiShaderResourceBinding back gives a copy the
     ritual made for Python, in a new cute QRhiShaderResourceBinding.
   - Each name of Qt's QRhiShaderResourceBinding that has no cute function
-    yet, 'serializeLayoutDescription', 'textures', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'serializeLayoutDescription', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhiShaderResourceBinding, each a class in
@@ -1965,6 +1963,58 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     return QRhiShaderResourceBinding._cuteOwning(address)
 
   @staticmethod
+  @overload(int, StageFlags, int, object)
+  def textures(
+      binding: int,
+      stage: StageFlags,
+      count: int,
+      tex: object,
+  ) -> QRhiShaderResourceBinding:
+    """
+    Calls Qt's 'QRhiShaderResourceBinding
+    QRhiShaderResourceBinding::textures(int binding, StageFlags stage, int
+    count, QRhiTexture **tex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhishaderresourcebinding.html#textures
+
+    Parameters
+    ----------
+
+    binding : int
+      Passed on as it is.
+
+    stage : StageFlags
+      Passed on as its number.
+
+    count : int
+      Passed on as it is.
+
+    tex : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QRhiShaderResourceBinding
+      A new cute QRhiShaderResourceBinding around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QRhiShaderResourceBinding QRhiShaderResourceBinding::textures(int
+    #      binding, StageFlags stage, int count, QRhiTexture **tex)
+    tex = CuteMixin._memoryOf(tex, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN25QRhiShaderResourceBinding8texturesEi6QFlagsINS_9StageFl'
+        'agEEiPP11QRhiTexture',
+        binding, stage.value, count, tex[0],
+    )
+    return QRhiShaderResourceBinding._cuteOwning(address)
+
+  @staticmethod
   @overload(int, StageFlags, QRhiSampler)
   @overload(int, StageFlags, NoneType)
   def sampler(
@@ -2632,17 +2682,3 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         "function yet. Qt's "
         "'QRhiShaderResourceBinding::serializeLayoutDescription': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def textures(*__, **_) -> Never:
-    """
-    Qt's 'QRhiShaderResourceBinding QRhiShaderResourceBinding::textures(int
-    binding, StageFlags stage, int count, QRhiTexture **tex)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRhiShaderResourceBinding.textures' has no cute function yet. "
-        "Qt's 'QRhiShaderResourceBinding "
-        "QRhiShaderResourceBinding::textures(int binding, StageFlags stage, "
-        "int count, QRhiTexture **tex)': takes a type Python has no way to "
-        "hand over yet.")

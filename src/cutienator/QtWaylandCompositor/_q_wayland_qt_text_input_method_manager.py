@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QWaylandCompositor
@@ -40,9 +40,9 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQtTextInputMethodManager that has a ritual
-  and that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'initialize', 'interfaceName'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  and that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'd_func', 'initialize', 'interface', 'interfaceName'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,15 +51,10 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QWaylandQtTextInputMethodManager::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandQtTextInputMethodManagerPrivate
-    *QWaylandQtTextInputMethodManager::d_func()': gives
-    'QWaylandQtTextInputMethodManagerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandQtTextInputMethodManagerPrivate
-    *QWaylandQtTextInputMethodManager::d_func() const': gives
-    'QWaylandQtTextInputMethodManagerPrivate', which has no cute class yet.
-  - Qt's 'const struct wl_interface
-    *QWaylandQtTextInputMethodManager::interface()': gives 'struct
-    wl_interface', which has no cute class yet.
+    *QWaylandQtTextInputMethodManager::d_func() const': takes in Python what
+    'QWaylandQtTextInputMethodManagerPrivate
+    *QWaylandQtTextInputMethodManager::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -77,9 +72,6 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandQtTextInputMethodManager.
-  - Each name of Qt's QWaylandQtTextInputMethodManager that has no cute
-    function yet, 'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +121,28 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN32QWaylandQtTextInputMethodManager2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandQtTextInputMethodManager::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqttextinputmethodmanager.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface
+    #      *QWaylandQtTextInputMethodManager::interface()
+    return Rituals.call(
+        'ritual_ZN32QWaylandQtTextInputMethodManager9interfaceEv',
     )
 
   @staticmethod
@@ -299,6 +313,27 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandQtTextInputMethodManagerPrivate
+    *QWaylandQtTextInputMethodManager::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqttextinputmethodmanager.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandQtTextInputMethodManagerPrivate
+      *', as a number; None when Qt gave back no address.
+    """
+    #  QWaylandQtTextInputMethodManagerPrivate
+    #      *QWaylandQtTextInputMethodManager::d_func()
+    return self.uglySide.call(
+        'ritual_ZN32QWaylandQtTextInputMethodManager6d_funcEv',
+    )
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandQtTextInputMethodManager::initialize()'.
@@ -312,36 +347,3 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN32QWaylandQtTextInputMethodManager10initializeEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandQtTextInputMethodManagerPrivate
-      *QWaylandQtTextInputMethodManager::d_func()': gives
-      'QWaylandQtTextInputMethodManagerPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandQtTextInputMethodManagerPrivate
-      *QWaylandQtTextInputMethodManager::d_func() const': gives
-      'QWaylandQtTextInputMethodManagerPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQtTextInputMethodManager.d_func' has no cute function "
-        "yet. Qt's 'QWaylandQtTextInputMethodManagerPrivate "
-        "*QWaylandQtTextInputMethodManager::d_func()': gives "
-        "'QWaylandQtTextInputMethodManagerPrivate', which has no cute class "
-        "yet. Qt's 'const QWaylandQtTextInputMethodManagerPrivate "
-        "*QWaylandQtTextInputMethodManager::d_func() const': gives "
-        "'QWaylandQtTextInputMethodManagerPrivate', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface
-    *QWaylandQtTextInputMethodManager::interface()': gives 'struct
-    wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQtTextInputMethodManager.interface' has no cute function "
-        "yet. Qt's 'const struct wl_interface "
-        "*QWaylandQtTextInputMethodManager::interface()': gives 'struct "
-        "wl_interface', which has no cute class yet.")

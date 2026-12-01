@@ -11,8 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 
@@ -45,13 +46,13 @@ class QVirtualKeyboardTrace(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardTrace that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr', 'traceId',
-  'setTraceId', 'channels', 'setChannels', 'length', 'points', 'addPoint',
-  'setChannelData', 'channelData', 'isFinal', 'setFinal', 'isCanceled',
-  'setCanceled', 'opacity', 'setOpacity', 'startHideTimer', 'timerEvent',
-  'traceIdChanged', 'channelsChanged', 'lengthChanged', 'finalChanged',
-  'canceledChanged', 'opacityChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  Python can call so far, 26 names in all: 'metaObject', 'tr', 'd_func',
+  'traceId', 'setTraceId', 'channels', 'setChannels', 'length', 'points',
+  'addPoint', 'setChannelData', 'channelData', 'isFinal', 'setFinal',
+  'isCanceled', 'setCanceled', 'opacity', 'setOpacity', 'startHideTimer',
+  'timerEvent', 'traceIdChanged', 'channelsChanged', 'lengthChanged',
+  'finalChanged', 'canceledChanged', 'opacityChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +61,9 @@ class QVirtualKeyboardTrace(QObject):
     Qt's own inner workings.
   - Qt's 'int QVirtualKeyboardTrace::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QVirtualKeyboardTracePrivate *QVirtualKeyboardTrace::d_func()':
-    gives 'QVirtualKeyboardTracePrivate', which has no cute class yet.
   - Qt's 'const QVirtualKeyboardTracePrivate *QVirtualKeyboardTrace::d_func()
-    const': gives 'QVirtualKeyboardTracePrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QVirtualKeyboardTracePrivate
+    *QVirtualKeyboardTrace::d_func()' takes.
   - Qt's 'void QVirtualKeyboardTrace::qt_qmlMarker_uncreatable()': one of
     Qt's own inner workings.
   - Qt's 'QVirtualKeyboardTrace::~QVirtualKeyboardTrace()': the destructor:
@@ -90,6 +89,18 @@ class QVirtualKeyboardTrace(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QVirtualKeyboardTrace, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QVirtualKeyboardTrace::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +156,12 @@ class QVirtualKeyboardTrace(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVirtualKeyboardTrace'
+  #  The signals Qt declares in QVirtualKeyboardTrace, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'traceIdChanged', 'channelsChanged', 'lengthChanged', 'finalChanged',
+      'canceledChanged', 'opacityChanged',
+  )
 
   #  A C++ QVirtualKeyboardTrace Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -512,6 +529,23 @@ class QVirtualKeyboardTrace(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QVirtualKeyboardTracePrivate
+    *QVirtualKeyboardTrace::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvirtualkeyboardtrace.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVirtualKeyboardTracePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QVirtualKeyboardTracePrivate *QVirtualKeyboardTrace::d_func()
+    return self.uglySide.call('ritual_ZN21QVirtualKeyboardTrace6d_funcEv')
 
   @overload(QPointF)
   def addPoint(self, point: QPointF) -> int:

@@ -197,6 +197,12 @@ class QShaderImage(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QShaderImage'
+  #  The signals Qt declares in Qt3DRender::QShaderImage, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'textureChanged', 'layeredChanged', 'mipLevelChanged', 'layerChanged',
+      'accessChanged', 'formatChanged',
+  )
 
   #  A C++ Qt3DRender::QShaderImage Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

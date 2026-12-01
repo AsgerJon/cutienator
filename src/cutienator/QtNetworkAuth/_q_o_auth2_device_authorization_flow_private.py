@@ -28,6 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QDateTime, QUrl
   from ..QtNetwork import QNetworkAccessManager, QRestAccessManager
+  from ..QtNetwork import QRestReply
   from . import QOAuth2DeviceAuthorizationFlow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -35,6 +36,7 @@ else:
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
   QNetworkAccessManager = WAIT['QNetworkAccessManager']
+  QRestReply = WAIT['QRestReply']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,10 +57,11 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   -----------
 
   Every function of Qt's QOAuth2DeviceAuthorizationFlowPrivate that has a
-  ritual and that Python can call so far, 11 names in all: 'q_func',
-  'tokenAcquisitionFailed', 'setUserCode', 'setVerificationUrl',
-  'setVerificationUrlComplete', 'setUserCodeExpiration', 'stopTokenPolling',
-  'isNextPollAfterExpiration', 'resetCurrentTokenReply',
+  ritual and that Python can call so far, 14 names in all: 'q_func',
+  'authorizationReplyFinished', 'tokenAcquisitionFailed', 'setUserCode',
+  'setVerificationUrl', 'setVerificationUrlComplete',
+  'setUserCodeExpiration', 'startTokenPolling', 'stopTokenPolling',
+  'isNextPollAfterExpiration', 'reset', 'resetCurrentTokenReply',
   'resetCurrentAuthorizationReply', 'network'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's
   QOAuth2DeviceAuthorizationFlowPrivate that Python can read are attributes,
@@ -80,9 +83,10 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   What has no ritual
   ------------------
 
-  7 of the 21 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QAbstractOAuth2Private.
+  4 of the 21 functions Qt declares: 2 leans on
+  'QOAuth2DeviceAuthorizationFlowPrivate; 1 Qt's library has no name for it,
+  and its code in Qt's source does not compile apart from its file; 1 leans
+  on 'QAbstractOAuth2Private.
 
   What to expect
   --------------
@@ -96,10 +100,9 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
     is as in C++.
   - Python never removes the C++ QOAuth2DeviceAuthorizationFlowPrivate.
   - Each name of Qt's QOAuth2DeviceAuthorizationFlowPrivate that has no cute
-    function yet, 'authorizationReplyFinished', 'handleTokenErrorResponse',
-    'handleTokenSuccessResponse', 'pollTokens', 'reset', 'startTokenPolling',
-    'tokenReplyFinished', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    function yet, 'handleTokenErrorResponse', 'handleTokenSuccessResponse',
+    'pollTokens', 'tokenReplyFinished', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,6 +582,32 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
     from . import QOAuth2DeviceAuthorizationFlow
     return QOAuth2DeviceAuthorizationFlow._cuteAt(address)
 
+  @overload(QRestReply)
+  def authorizationReplyFinished(self, reply: QRestReply) -> None:
+    """
+    Calls Qt's 'void
+    QOAuth2DeviceAuthorizationFlowPrivate::authorizationReplyFinished(
+    QRestReply &reply)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth2deviceauthorizationflowprivate.html
+
+    Parameters
+    ----------
+
+    reply : QRestReply
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void
+    #      QOAuth2DeviceAuthorizationFlowPrivate::authorizationReplyFinished(
+    #      QRestReply &reply)
+    self.uglySide.call(
+        'ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate26authorizationRep'
+        'lyFinishedER10QRestReply',
+        self._addressOf(reply),
+    )
+
   @overload(QAbstractOAuth.Error)
   @overload(QAbstractOAuth.Error, str)
   def tokenAcquisitionFailed(
@@ -612,6 +641,20 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
         error.value, errorString,
     )
 
+  def startTokenPolling(self) -> bool:
+    """
+    Calls Qt's 'bool
+    QOAuth2DeviceAuthorizationFlowPrivate::startTokenPolling()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth2deviceauthorizationflowprivate.html
+    """
+    #  bool QOAuth2DeviceAuthorizationFlowPrivate::startTokenPolling()
+    return self.uglySide.call(
+        'ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate17startTokenPollin'
+        'gEv',
+    )
+
   def stopTokenPolling(self) -> None:
     """
     Calls Qt's 'void
@@ -624,6 +667,18 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
     self.uglySide.call(
         'ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate16stopTokenPolling'
         'Ev',
+    )
+
+  def reset(self) -> None:
+    """
+    Calls Qt's 'void QOAuth2DeviceAuthorizationFlowPrivate::reset()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth2deviceauthorizationflowprivate.html#reset
+    """
+    #  void QOAuth2DeviceAuthorizationFlowPrivate::reset()
+    self.uglySide.call(
+        'ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate5resetEv',
     )
 
   def resetCurrentTokenReply(self) -> None:
@@ -678,23 +733,6 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
     return QRestAccessManager._cuteAt(address)
 
   @staticmethod
-  def authorizationReplyFinished(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOAuth2DeviceAuthorizationFlowPrivate::authorizationReplyFinished(
-    QRestReply &reply)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'Error'.
-    """
-    raise NotImplementedError(
-        "'QOAuth2DeviceAuthorizationFlowPrivate.authorizationReplyFinished' "
-        "has no cute function yet. Qt's 'void "
-        "QOAuth2DeviceAuthorizationFlowPrivate::authorizationReplyFinished(Q"
-        "RestReply &reply)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'Error'.")
-
-  @staticmethod
   def handleTokenErrorResponse(*__, **_) -> Never:
     """
     Qt's 'void
@@ -736,59 +774,34 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   @staticmethod
   def pollTokens(*__, **_) -> Never:
     """
-    Qt's 'void QOAuth2DeviceAuthorizationFlowPrivate::pollTokens()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'Error'.
+    Qt's 'void QOAuth2DeviceAuthorizationFlowPrivate::pollTokens()': leans on
+    'QOAuth2DeviceAuthorizationFlowPrivate::handleTokenErrorResponse(
+    QJsonObject const&)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QOAuth2DeviceAuthorizationFlowPrivate.pollTokens' has no cute "
         "function yet. Qt's 'void "
-        "QOAuth2DeviceAuthorizationFlowPrivate::pollTokens()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'Error'.")
-
-  @staticmethod
-  def reset(*__, **_) -> Never:
-    """
-    Qt's 'void QOAuth2DeviceAuthorizationFlowPrivate::reset()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'Status'; did you mean
-    'QAbstractOAuth2::Status'?.
-    """
-    raise NotImplementedError(
-        "'QOAuth2DeviceAuthorizationFlowPrivate.reset' has no cute function "
-        "yet. Qt's 'void QOAuth2DeviceAuthorizationFlowPrivate::reset()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'Status'; did you mean 'QAbstractOAuth2::Status'?.")
-
-  @staticmethod
-  def startTokenPolling(*__, **_) -> Never:
-    """
-    Qt's 'bool QOAuth2DeviceAuthorizationFlowPrivate::startTokenPolling()':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'Error'.
-    """
-    raise NotImplementedError(
-        "'QOAuth2DeviceAuthorizationFlowPrivate.startTokenPolling' has no "
-        "cute function yet. Qt's 'bool "
-        "QOAuth2DeviceAuthorizationFlowPrivate::startTokenPolling()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier 'Error'.")
+        "QOAuth2DeviceAuthorizationFlowPrivate::pollTokens()': leans on "
+        "'QOAuth2DeviceAuthorizationFlowPrivate::handleTokenErrorResponse(QJ"
+        "sonObject const&)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def tokenReplyFinished(*__, **_) -> Never:
     """
     Qt's 'void
     QOAuth2DeviceAuthorizationFlowPrivate::tokenReplyFinished(QRestReply
-    &reply)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'Error'.
+    &reply)': leans on
+    'QOAuth2DeviceAuthorizationFlowPrivate::handleTokenErrorResponse(
+    QJsonObject const&)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QOAuth2DeviceAuthorizationFlowPrivate.tokenReplyFinished' has no "
         "cute function yet. Qt's 'void "
         "QOAuth2DeviceAuthorizationFlowPrivate::tokenReplyFinished(QRestRepl"
-        "y &reply)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'Error'.")
+        "y &reply)': leans on "
+        "'QOAuth2DeviceAuthorizationFlowPrivate::handleTokenErrorResponse(QJ"
+        "sonObject const&)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")

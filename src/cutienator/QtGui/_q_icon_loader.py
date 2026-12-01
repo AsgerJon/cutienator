@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QStringList
 
@@ -84,6 +85,17 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
     'findIconHelper', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
+
+  #  The enums Qt writes inside QIconLoader, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class DashRule(CuteNum):
+    """
+    The enum 'QIconLoader::DashRule' of Qt, with the 2 names Qt gives in it.
+    """
+
+    FallBack = Kee[int](0)
+    NoFallBack = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

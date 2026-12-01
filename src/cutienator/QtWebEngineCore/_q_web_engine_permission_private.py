@@ -52,7 +52,7 @@ class QWebEnginePermissionPrivate(QSharedData):
   - Qt's 'QWebEnginePermissionPrivate::QWebEnginePermissionPrivate(const QUrl
     &a0, QWebEnginePermission::PermissionType a1,
     QtWebEngineCore::ProfileAdapter *a2, int a3, const std::string &a4)':
-    names 'QtWebEngineCore::ProfileAdapter', which has no cute class yet.
+    names 'std::string', which has no cute class yet.
   - Qt's 'QWebEnginePermissionPrivate::~QWebEnginePermissionPrivate()': the
     destructor: Python removes its C++ QWebEnginePermissionPrivate by it, and
     has no other use for it.

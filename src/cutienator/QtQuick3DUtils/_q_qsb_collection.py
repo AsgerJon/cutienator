@@ -18,21 +18,27 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QByteArray, QDataStream
+  from ..QtCore import QByteArray, QDataStream, QIODevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QDataStream = WAIT['QDataStream']
+  QIODevice = WAIT['QIODevice']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQsbCollection(CuteMixin, metaclass=MetaCute):
@@ -55,9 +61,6 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     removes a C++ QQsbCollection.
   - Qt's 'EntryMap QQsbCollection::availableEntries() const': gives a type
     Python has no way to take yet.
-  - Qt's 'bool QQsbCollection::readEndHeader(QIODevice *device, EntryMap
-    *entries, quint8 *version)': names 'QQsbCollection::EntryMap', which has
-    no cute class yet.
   - Qt's 'void QQsbCollection::writeEndHeader(QIODevice *device, const
     EntryMap &entries)': names 'QQsbCollection::EntryMap', which has no cute
     class yet.
@@ -84,6 +87,19 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     '__init__', 'availableEntries', 'toFeatureSet', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQsbCollection, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Version(CuteNum):
+    """
+    The enum 'QQsbCollection::Version' of Qt, with the 3 names Qt gives in
+    it.
+    """
+
+    Unknown = Kee[int](0)
+    One = Kee[int](16)
+    Two = Kee[int](32)
 
   #  The classes Qt writes inside QQsbCollection, each a class in here as in
   #  C++.
@@ -850,6 +866,49 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         ctypes.addressof(version),
     )
     return given, startPos.value, version.value
+
+  @overload(QIODevice, int)
+  @overload(QIODevice, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def readEndHeader(
+      self,
+      device: Optional[QIODevice],
+      entries: Optional[int],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQsbCollection::readEndHeader(QIODevice *device,
+    EntryMap *entries, quint8 *version)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#readEndHeader
+
+    Parameters
+    ----------
+
+    device : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    entries : Optional[int]
+      The address of a 'QQsbCollection::EntryMap', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'version'.
+    """
+    #  bool QQsbCollection::readEndHeader(QIODevice *device, EntryMap
+    #      *entries, quint8 *version)
+    version = ctypes.c_ubyte()
+    given = self.uglySide.call(
+        'ritual_ZN14QQsbCollection13readEndHeaderEP9QIODeviceP4QSetINS_5Ent'
+        'ryEEPh',
+        self._addressOf(device), entries, ctypes.addressof(version),
+    )
+    return given, version.value
 
   @overload(QDataStream, int, int, int)
   def writeEndHeader(

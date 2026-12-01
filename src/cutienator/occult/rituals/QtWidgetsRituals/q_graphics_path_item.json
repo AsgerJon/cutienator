@@ -59,6 +59,12 @@
     "ritual_own_ZNK17QGraphicsPathItem4typeEv": ["int", "address"],
     "ritual_own_ZNK17QGraphicsPathItem9extensionERK8QVariant": [
       "address", "address", "address"
+    ],
+    "ritual_own_ZNK17QGraphicsPathItem17supportsExtensionEN13QGraphicsItem9ExtensionE": [
+      "bool", "address", "int"
+    ],
+    "ritual_own_ZN17QGraphicsPathItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant": [
+      "nothing", "address", "int", "address"
     ]
   }
 }

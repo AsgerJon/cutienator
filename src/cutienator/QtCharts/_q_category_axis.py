@@ -150,6 +150,9 @@ class QCategoryAxis(QValueAxis):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCategoryAxis'
+  #  The signals Qt declares in QCategoryAxis, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('categoriesChanged', 'labelsPositionChanged')
 
   #  What C++ makes a QCategoryAxis of, unasked, where a QCategoryAxis is
   #  taken: the one argument of each constructor Qt does not declare

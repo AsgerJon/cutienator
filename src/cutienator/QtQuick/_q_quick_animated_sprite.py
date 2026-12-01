@@ -176,6 +176,16 @@ class QQuickAnimatedSprite(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimatedSprite'
+  #  The signals Qt declares in QQuickAnimatedSprite, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'pausedChanged', 'runningChanged', 'interpolateChanged',
+      'sourceChanged', 'reverseChanged', 'frameSyncChanged',
+      'frameCountChanged', 'frameHeightChanged', 'frameWidthChanged',
+      'frameXChanged', 'frameYChanged', 'frameRateChanged',
+      'frameDurationChanged', 'loopsChanged', 'currentFrameChanged',
+      'finishBehaviorChanged', 'finished',
+  )
 
   #  Fallback Variables
 

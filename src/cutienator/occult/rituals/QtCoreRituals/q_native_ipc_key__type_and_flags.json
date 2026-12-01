@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QNativeIpcKey12TypeAndFlags4swapERS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZeqRKN13QNativeIpcKey12TypeAndFlagsES2_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13QNativeIpcKey12TypeAndFlagsC1Ev": ["address"],
+    "ritual_get_13QNativeIpcKey12TypeAndFlags4type": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_13QNativeIpcKey12TypeAndFlags4type": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_13QNativeIpcKey12TypeAndFlags9reserved1": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_13QNativeIpcKey12TypeAndFlags9reserved1": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_13QNativeIpcKey12TypeAndFlags9reserved2": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QNativeIpcKey12TypeAndFlags9reserved2": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

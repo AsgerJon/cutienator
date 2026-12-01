@@ -1,0 +1,65 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h, Qt 6.12.0. Changes
+//  made here are lost.
+#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/QtQml>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QQmlJS::SourceLocation::LocationInfo::LocationInfo()
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation::LocationInfo *ritual_ZN6QQmlJS14SourceLocation12LocationInfoC1Ev() {
+  return new QQmlJS::SourceLocation::LocationInfo();
+}
+
+//  reads the data member quint32
+//      QQmlJS::SourceLocation::LocationInfo::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation12LocationInfo6offset(
+    QQmlJS::SourceLocation::LocationInfo *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32
+//      QQmlJS::SourceLocation::LocationInfo::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation12LocationInfo6offset(
+    QQmlJS::SourceLocation::LocationInfo *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member quint32
+//      QQmlJS::SourceLocation::LocationInfo::startLine
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation12LocationInfo9startLine(
+    QQmlJS::SourceLocation::LocationInfo *self) {
+  return self->startLine;
+}
+
+//  writes the data member quint32
+//      QQmlJS::SourceLocation::LocationInfo::startLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation12LocationInfo9startLine(
+    QQmlJS::SourceLocation::LocationInfo *self,
+    quint32 value) {
+  self->startLine = value;
+}
+
+//  reads the data member quint32
+//      QQmlJS::SourceLocation::LocationInfo::startColumn
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation12LocationInfo11startColumn(
+    QQmlJS::SourceLocation::LocationInfo *self) {
+  return self->startColumn;
+}
+
+//  writes the data member quint32
+//      QQmlJS::SourceLocation::LocationInfo::startColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation12LocationInfo11startColumn(
+    QQmlJS::SourceLocation::LocationInfo *self,
+    quint32 value) {
+  self->startColumn = value;
+}

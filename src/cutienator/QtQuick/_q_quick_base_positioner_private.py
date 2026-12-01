@@ -26,7 +26,7 @@ from ..QtCore import Qt
 from . import QQuickBasePositioner, QQuickImplicitSizeItemPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
   from . import QQuickGeometryChange, QQuickItem
@@ -58,16 +58,17 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
   -----------
 
   Every function of Qt's QQuickBasePositionerPrivate that has a ritual and
-  that Python can call so far, 18 names in all: 'q_func', 'init',
-  'watchChanges', 'setPositioningDirty', 'mirrorChange', 'isLeftToRight',
-  'itemSiblingOrderChanged', 'itemGeometryChanged', 'itemVisibilityChanged',
-  'itemDestroyed', 'getLayoutDirection', 'getEffectiveLayoutDirection',
-  'effectiveLayoutDirectionChange', 'padding', 'setTopPadding',
-  'setLeftPadding', 'setRightPadding', 'setBottomPadding'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickBasePositionerPrivate that Python can read are attributes, 7 in all:
-  'spacing', 'type', 'transitioner', 'positioningDirty', 'doingPositioning',
-  'anchorConflict', 'layoutDirection'; see the section 'NAMESPACE'.
+  that Python can call so far, 19 names in all: 'q_func', 'init',
+  'watchChanges', 'unwatchChanges', 'setPositioningDirty', 'mirrorChange',
+  'isLeftToRight', 'itemSiblingOrderChanged', 'itemGeometryChanged',
+  'itemVisibilityChanged', 'itemDestroyed', 'getLayoutDirection',
+  'getEffectiveLayoutDirection', 'effectiveLayoutDirectionChange', 'padding',
+  'setTopPadding', 'setLeftPadding', 'setRightPadding', 'setBottomPadding'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickBasePositionerPrivate that Python can read are attributes, 7 in
+  all: 'spacing', 'type', 'transitioner', 'positioningDirty',
+  'doingPositioning', 'anchorConflict', 'layoutDirection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,12 +76,6 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
   - Qt's 'const QQuickBasePositioner *QQuickBasePositionerPrivate::q_func()
     const': takes in Python what 'QQuickBasePositioner
     *QQuickBasePositionerPrivate::q_func()' takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 21 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -93,9 +88,6 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickBasePositionerPrivate.
-  - Each name of Qt's QQuickBasePositionerPrivate that has no cute function
-    yet, 'unwatchChanges', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuickBasePositionerPrivate, each a class
@@ -1155,6 +1147,30 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
         self._addressOf(other),
     )
 
+  @overload(QQuickItem)
+  @overload(NoneType)
+  def unwatchChanges(self, other: Optional[QQuickItem]) -> None:
+    """
+    Calls Qt's 'void QQuickBasePositionerPrivate::unwatchChanges(QQuickItem
+    *other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickbasepositionerprivate.html#unwatchChanges
+
+    Parameters
+    ----------
+
+    other : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickBasePositionerPrivate::unwatchChanges(QQuickItem *other)
+    self.uglySide.call(
+        'ritual_ZN27QQuickBasePositionerPrivate14unwatchChangesEP10QQuickIt'
+        'em',
+        self._addressOf(other),
+    )
+
   def mirrorChange(self) -> None:
     """
     Calls Qt's 'void QQuickBasePositionerPrivate::mirrorChange()'.
@@ -1313,19 +1329,3 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
           'ritual_own_ZN27QQuickBasePositionerPrivate30effectiveLayoutDirec'
           'tionChangeEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def unwatchChanges(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickBasePositionerPrivate::unwatchChanges(QQuickItem
-    *other)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'positionerWatchedChanges'.
-    """
-    raise NotImplementedError(
-        "'QQuickBasePositionerPrivate.unwatchChanges' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickBasePositionerPrivate::unwatchChanges(QQuickItem *other)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'positionerWatchedChanges'.")

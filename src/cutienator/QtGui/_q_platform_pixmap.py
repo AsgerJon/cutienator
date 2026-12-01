@@ -1091,11 +1091,11 @@ class QPlatformPixmap(QSharedData):
         filename, self._bytesOf(format), flags.value,
     )
 
-  @overload(list, int, str, Qt.ImageConversionFlags)
-  @overload(list, int, NoneType, Qt.ImageConversionFlags)
+  @overload(object, int, str, Qt.ImageConversionFlags)
+  @overload(object, int, NoneType, Qt.ImageConversionFlags)
   def fromData(
       self,
-      buffer: list,
+      buffer: object,
       len: int,
       format: Optional[str],
       flags: Qt.ImageConversionFlags,
@@ -1109,9 +1109,12 @@ class QPlatformPixmap(QSharedData):
     Parameters
     ----------
 
-    buffer : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    buffer : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     len : int
       Passed on as it is.
@@ -1124,11 +1127,11 @@ class QPlatformPixmap(QSharedData):
     """
     #  bool QPlatformPixmap::fromData(const uchar *buffer, uint len, const
     #      char *format, Qt::ImageConversionFlags flags)
-    buffer = (ctypes.c_ubyte * len(buffer))(*buffer)
+    buffer = self._memoryOf(buffer, ctypes.c_ubyte, False)
     return self.uglySide.call(
         'ritual_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConv'
         'ersionFlagEE',
-        ctypes.addressof(buffer), len, self._bytesOf(format), flags.value,
+        buffer[0], len, self._bytesOf(format), flags.value,
     )
 
   @overload(THIS, QRect)

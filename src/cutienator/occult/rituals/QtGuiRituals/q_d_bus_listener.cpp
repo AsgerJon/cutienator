@@ -144,11 +144,13 @@ void ritual_ZN13QDBusListener14settingChangedENS_8ProviderENS_7SettingERK8QVaria
 //  std::optional<ChangeSignal> QDBusListener::findSignal(const QString
 //      &location, const QString &key) const
 extern "C" Q_DECL_EXPORT
-std::optional<QDBusListener::ChangeSignal> *ritual_ZNK13QDBusListener10findSignalERK7QStringS2_(
+QDBusListener::ChangeSignal *ritual_ZNK13QDBusListener10findSignalERK7QStringS2_(
     const QDBusListener *self,
     const QString *location,
     const QString *key) {
-  return new std::optional<QDBusListener::ChangeSignal>(
+  return [](std::optional<QDBusListener::ChangeSignal> given) -> QDBusListener::ChangeSignal * {
+    return given ? new QDBusListener::ChangeSignal(std::move(*given)) : nullptr;
+  }(
       self->findSignal(
           *location,
           *key));

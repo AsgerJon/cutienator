@@ -5,6 +5,21 @@
     "source. Kept as it is when the generator runs again."
   ],
   "sigils": {
-    "ritual_ZNK11NeardHelper10metaObjectEv": ["address", "address"]
+    "ritual_ZNK11NeardHelper10metaObjectEv": ["address", "address"],
+    "ritual_ZN11NeardHelper8tagFoundERK15QDBusObjectPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11NeardHelper10tagRemovedERK15QDBusObjectPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11NeardHelper11recordFoundERK15QDBusObjectPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11NeardHelper13recordRemovedERK15QDBusObjectPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11NeardHelper17interfacesRemovedERK15QDBusObjectPathRK5QListI7QStringE": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

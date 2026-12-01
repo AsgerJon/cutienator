@@ -1,0 +1,66 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgcurvefillnode_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGCurveFillNode15CurveNodeVertexC1Ev": ["address"],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex1x": ["float", "address"],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex1x": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex1y": ["float", "address"],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex1y": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex1u": ["float", "address"],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex1u": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex1v": ["float", "address"],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex1v": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex1w": ["float", "address"],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex1w": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex4dudx": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex4dudx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex4dvdx": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex4dvdx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex4dudy": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex4dudy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex4dvdy": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex4dvdy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex2nx": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex2nx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGCurveFillNode15CurveNodeVertex2ny": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode15CurveNodeVertex2ny": [
+      "nothing", "address", "float"
+    ]
+  }
+}

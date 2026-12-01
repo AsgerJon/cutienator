@@ -130,6 +130,9 @@ class QQuickDoubleValidator(QDoubleValidator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDoubleValidator'
+  #  The signals Qt declares in QQuickDoubleValidator, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('localeNameChanged',)
 
   #  What C++ makes a QQuickDoubleValidator of, unasked, where a
   #  QQuickDoubleValidator is taken: the one argument of each constructor Qt

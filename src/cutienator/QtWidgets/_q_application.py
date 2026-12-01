@@ -51,7 +51,7 @@ class QApplication(QGuiApplication):
   -----------
 
   Every function of Qt's QApplication that has a ritual and that Python can
-  call so far, 46 names in all: 'metaObject', 'tr', 'style', 'setStyle',
+  call so far, 47 names in all: 'metaObject', 'tr', 'style', 'setStyle',
   'palette', 'setPalette', 'font', 'setFont', 'fontMetrics', 'allWidgets',
   'topLevelWidgets', 'activePopupWidget', 'activeModalWidget', 'focusWidget',
   'activeWindow', 'setActiveWindow', 'widgetAt', 'topLevelAt', 'beep',
@@ -59,10 +59,11 @@ class QApplication(QGuiApplication):
   'doubleClickInterval', 'setKeyboardInputInterval', 'keyboardInputInterval',
   'setWheelScrollLines', 'wheelScrollLines', 'setStartDragTime',
   'startDragTime', 'setStartDragDistance', 'startDragDistance',
-  'isEffectEnabled', 'setEffectEnabled', 'exec', 'notify', 'focusChanged',
-  'styleSheet', 'autoSipEnabled', 'setStyleSheet', 'setAutoSipEnabled',
-  'closeAllWindows', 'aboutQt', 'event', 'compressEvent', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'isEffectEnabled', 'setEffectEnabled', 'exec', 'notify',
+  'resolveInterface', 'focusChanged', 'styleSheet', 'autoSipEnabled',
+  'setStyleSheet', 'setAutoSipEnabled', 'closeAllWindows', 'aboutQt',
+  'event', 'compressEvent', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +74,6 @@ class QApplication(QGuiApplication):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QApplication::~QApplication()': the destructor: Python never
     removes a C++ QApplication.
-  - Qt's 'void *QApplication::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
   - Qt's 'const QApplicationPrivate *QApplication::d_func() const': takes in
     Python what 'QApplicationPrivate *QApplication::d_func()' takes.
 
@@ -963,6 +962,9 @@ class QApplication(QGuiApplication):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QApplication'
+  #  The signals Qt declares in QApplication, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('focusChanged',)
 
   #  A C++ QApplication Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -998,6 +1000,42 @@ class QApplication(QGuiApplication):
     address = self.uglySide.call('ritual_ZNK12QApplication10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QApplication::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qapplication.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QApplication::resolveInterface(const char *name, int revision)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK12QApplication16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
 
   def styleSheet(self) -> str:
     """

@@ -161,6 +161,13 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlAbstractProfilerAdapter'
+  #  The signals Qt declares in QQmlAbstractProfilerAdapter, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'profilingEnabled', 'profilingEnabledWhileWaiting',
+      'profilingDisabled', 'profilingDisabledWhileWaiting', 'dataRequested',
+      'referenceTimeKnown',
+  )
 
   #  Qt's QQmlAbstractProfilerAdapter is built on more than one class. The
   #  part of a C++ QQmlAbstractProfilerAdapter that belongs to a class after

@@ -7,13 +7,15 @@ QWaveDecoder binding of the Qt C++
 #  QtMultimedia/qwavedecoder.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QIODevice, QIODeviceBase, QObject
 
@@ -45,10 +47,10 @@ class QWaveDecoder(QIODevice):
   -----------
 
   Every function of Qt's QWaveDecoder that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'audioFormat',
+  call so far, 22 names in all: 'metaObject', 'tr', 'audioFormat',
   'getDevice', 'duration', 'headerLength', 'open', 'close', 'seek', 'pos',
   'setIODevice', 'size', 'isSequential', 'bytesAvailable', 'formatKnown',
-  'parsingError', 'handleData', 'writeData', 'writeHeader',
+  'parsingError', 'handleData', 'readData', 'writeData', 'writeHeader',
   'writeDataLength', 'parsingFailed'. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QWaveDecoder that Python can read
   are attributes, 6 in all: 'haveFormat', 'haveHeader', 'dataSize', 'device',
@@ -63,9 +65,6 @@ class QWaveDecoder(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWaveDecoder::~QWaveDecoder()': the destructor: Python never
     removes a C++ QWaveDecoder.
-  - Qt's 'qint64 QWaveDecoder::readData(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
 
   What has no ritual
   ------------------
@@ -87,6 +86,977 @@ class QWaveDecoder(QIODevice):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QWaveDecoder, each a class in here as in
+  #  C++.
+
+  class CombinedHeader(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWaveDecoder::CombinedHeader: a plain Python object
+    standing in front of one C++ QWaveDecoder::CombinedHeader.
+
+    C++ hands a QWaveDecoder::CombinedHeader around as a copy, so every C++
+    QWaveDecoder::CombinedHeader behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWaveDecoder::CombinedHeader yet. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWaveDecoder::CombinedHeader::~CombinedHeader()': the destructor:
+      Python removes its C++ QWaveDecoder::CombinedHeader by it, and has no
+      other use for it.
+    - Qt's 'reads the data member RIFFHeader
+      QWaveDecoder::CombinedHeader::riff': names 'QWaveDecoder::RIFFHeader',
+      which stands beside this class inside 'QWaveDecoder' and cannot be
+      named from here.
+    - Qt's 'reads the data member WAVEHeader
+      QWaveDecoder::CombinedHeader::wave': names 'QWaveDecoder::WAVEHeader',
+      which stands beside this class inside 'QWaveDecoder' and cannot be
+      named from here.
+    - Qt's 'reads the data member DATAHeader
+      QWaveDecoder::CombinedHeader::data': names 'QWaveDecoder::DATAHeader',
+      which stands beside this class inside 'QWaveDecoder' and cannot be
+      named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QWaveDecoder::CombinedHeader is created at the first use, not
+      by 'QWaveDecoder::CombinedHeader(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWaveDecoder::CombinedHeader back gives a copy the
+      ritual made for Python, in a new cute QWaveDecoder::CombinedHeader.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWaveDecoder::CombinedHeader'
+
+    #  Qt's '~QWaveDecoder::CombinedHeader()'. Naming it makes this a value
+    #  class: Python owns every C++ QWaveDecoder::CombinedHeader behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12QWaveDecoder14CombinedHeaderD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CombinedHeader:
+      """
+      Gives a new QWaveDecoder::CombinedHeader made by Qt's copy constructor:
+      a C++ QWaveDecoder::CombinedHeader of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QWaveDecoder.CombinedHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> CombinedHeader:
+      """As '__copy__': C++ copies a QWaveDecoder::CombinedHeader whole."""
+      return QWaveDecoder.CombinedHeader(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::CombinedHeader::CombinedHeader()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-combinedheader.html#CombinedHeader
+      """
+      #  QWaveDecoder::CombinedHeader::CombinedHeader()
+      self._noteCreation(QWaveDecoder.CombinedHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder14CombinedHeaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaveDecoder.CombinedHeader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::CombinedHeader::CombinedHeader(const
+      QWaveDecoder::CombinedHeader &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-combinedheader.html#CombinedHeader
+
+      Parameters
+      ----------
+
+      other : QWaveDecoder.CombinedHeader
+        Passed on as a value: Qt reads the C++ QWaveDecoder::CombinedHeader,
+        which stays Python's own.
+      """
+      #  QWaveDecoder::CombinedHeader::CombinedHeader(const
+      #      QWaveDecoder::CombinedHeader &other)
+      self._noteCreation(QWaveDecoder.CombinedHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder14CombinedHeaderC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class DATAHeader(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWaveDecoder::DATAHeader: a plain Python object
+    standing in front of one C++ QWaveDecoder::DATAHeader.
+
+    C++ hands a QWaveDecoder::DATAHeader around as a copy, so every C++
+    QWaveDecoder::DATAHeader behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWaveDecoder::DATAHeader yet. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWaveDecoder::DATAHeader::~DATAHeader()': the destructor: Python
+      removes its C++ QWaveDecoder::DATAHeader by it, and has no other use
+      for it.
+    - Qt's 'reads the data member chunk
+      QWaveDecoder::DATAHeader::descriptor': names 'QWaveDecoder::chunk',
+      which stands beside this class inside 'QWaveDecoder' and cannot be
+      named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QWaveDecoder::DATAHeader is created at the first use, not by
+      'QWaveDecoder::DATAHeader(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWaveDecoder::DATAHeader back gives a copy the
+      ritual made for Python, in a new cute QWaveDecoder::DATAHeader.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWaveDecoder::DATAHeader'
+
+    #  Qt's '~QWaveDecoder::DATAHeader()'. Naming it makes this a value
+    #  class: Python owns every C++ QWaveDecoder::DATAHeader behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12QWaveDecoder10DATAHeaderD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DATAHeader:
+      """
+      Gives a new QWaveDecoder::DATAHeader made by Qt's copy constructor: a
+      C++ QWaveDecoder::DATAHeader of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QWaveDecoder.DATAHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> DATAHeader:
+      """As '__copy__': C++ copies a QWaveDecoder::DATAHeader whole."""
+      return QWaveDecoder.DATAHeader(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::DATAHeader::DATAHeader()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-dataheader.html#DATAHeader
+      """
+      #  QWaveDecoder::DATAHeader::DATAHeader()
+      self._noteCreation(QWaveDecoder.DATAHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder10DATAHeaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaveDecoder.DATAHeader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::DATAHeader::DATAHeader(const QWaveDecoder::DATAHeader
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-dataheader.html#DATAHeader
+
+      Parameters
+      ----------
+
+      other : QWaveDecoder.DATAHeader
+        Passed on as a value: Qt reads the C++ QWaveDecoder::DATAHeader,
+        which stays Python's own.
+      """
+      #  QWaveDecoder::DATAHeader::DATAHeader(const QWaveDecoder::DATAHeader
+      #      &other)
+      self._noteCreation(QWaveDecoder.DATAHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder10DATAHeaderC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class RIFFHeader(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWaveDecoder::RIFFHeader: a plain Python object
+    standing in front of one C++ QWaveDecoder::RIFFHeader.
+
+    C++ hands a QWaveDecoder::RIFFHeader around as a copy, so every C++
+    QWaveDecoder::RIFFHeader behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWaveDecoder::RIFFHeader yet. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWaveDecoder::RIFFHeader::~RIFFHeader()': the destructor: Python
+      removes its C++ QWaveDecoder::RIFFHeader by it, and has no other use
+      for it.
+    - Qt's 'reads the data member chunk
+      QWaveDecoder::RIFFHeader::descriptor': names 'QWaveDecoder::chunk',
+      which stands beside this class inside 'QWaveDecoder' and cannot be
+      named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QWaveDecoder::RIFFHeader is created at the first use, not by
+      'QWaveDecoder::RIFFHeader(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWaveDecoder::RIFFHeader back gives a copy the
+      ritual made for Python, in a new cute QWaveDecoder::RIFFHeader.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWaveDecoder::RIFFHeader'
+
+    #  Qt's '~QWaveDecoder::RIFFHeader()'. Naming it makes this a value
+    #  class: Python owns every C++ QWaveDecoder::RIFFHeader behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12QWaveDecoder10RIFFHeaderD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RIFFHeader:
+      """
+      Gives a new QWaveDecoder::RIFFHeader made by Qt's copy constructor: a
+      C++ QWaveDecoder::RIFFHeader of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QWaveDecoder.RIFFHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> RIFFHeader:
+      """As '__copy__': C++ copies a QWaveDecoder::RIFFHeader whole."""
+      return QWaveDecoder.RIFFHeader(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::RIFFHeader::RIFFHeader()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-riffheader.html#RIFFHeader
+      """
+      #  QWaveDecoder::RIFFHeader::RIFFHeader()
+      self._noteCreation(QWaveDecoder.RIFFHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder10RIFFHeaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaveDecoder.RIFFHeader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::RIFFHeader::RIFFHeader(const QWaveDecoder::RIFFHeader
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-riffheader.html#RIFFHeader
+
+      Parameters
+      ----------
+
+      other : QWaveDecoder.RIFFHeader
+        Passed on as a value: Qt reads the C++ QWaveDecoder::RIFFHeader,
+        which stays Python's own.
+      """
+      #  QWaveDecoder::RIFFHeader::RIFFHeader(const QWaveDecoder::RIFFHeader
+      #      &other)
+      self._noteCreation(QWaveDecoder.RIFFHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder10RIFFHeaderC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class WAVEHeader(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWaveDecoder::WAVEHeader: a plain Python object
+    standing in front of one C++ QWaveDecoder::WAVEHeader.
+
+    C++ hands a QWaveDecoder::WAVEHeader around as a copy, so every C++
+    QWaveDecoder::WAVEHeader behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWaveDecoder::WAVEHeader yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWaveDecoder::WAVEHeader that Python can read are attributes, 6 in all:
+    'audioFormat', 'numChannels', 'sampleRate', 'byteRate', 'blockAlign',
+    'bitsPerSample'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWaveDecoder::WAVEHeader::~WAVEHeader()': the destructor: Python
+      removes its C++ QWaveDecoder::WAVEHeader by it, and has no other use
+      for it.
+    - Qt's 'reads the data member chunk
+      QWaveDecoder::WAVEHeader::descriptor': names 'QWaveDecoder::chunk',
+      which stands beside this class inside 'QWaveDecoder' and cannot be
+      named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QWaveDecoder::WAVEHeader is created at the first use, not by
+      'QWaveDecoder::WAVEHeader(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWaveDecoder::WAVEHeader back gives a copy the
+      ritual made for Python, in a new cute QWaveDecoder::WAVEHeader.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWaveDecoder::WAVEHeader'
+
+    #  Qt's '~QWaveDecoder::WAVEHeader()'. Naming it makes this a value
+    #  class: Python owns every C++ QWaveDecoder::WAVEHeader behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12QWaveDecoder10WAVEHeaderD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QWaveDecoder::WAVEHeader, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    audioFormat = Field()
+    numChannels = Field()
+    sampleRate = Field()
+    byteRate = Field()
+    blockAlign = Field()
+    bitsPerSample = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @audioFormat.GET
+    def _getAudioFormat(self) -> int:
+      """
+      Reads Qt's data member 'quint16 QWaveDecoder::WAVEHeader::audioFormat'.
+      """
+      #  reads the data member quint16 QWaveDecoder::WAVEHeader::audioFormat
+      return self.uglySide.call(
+          'ritual_get_12QWaveDecoder10WAVEHeader11audioFormat',
+      )
+
+    @numChannels.GET
+    def _getNumChannels(self) -> int:
+      """
+      Reads Qt's data member 'quint16 QWaveDecoder::WAVEHeader::numChannels'.
+      """
+      #  reads the data member quint16 QWaveDecoder::WAVEHeader::numChannels
+      return self.uglySide.call(
+          'ritual_get_12QWaveDecoder10WAVEHeader11numChannels',
+      )
+
+    @sampleRate.GET
+    def _getSampleRate(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QWaveDecoder::WAVEHeader::sampleRate'.
+      """
+      #  reads the data member quint32 QWaveDecoder::WAVEHeader::sampleRate
+      return self.uglySide.call(
+          'ritual_get_12QWaveDecoder10WAVEHeader10sampleRate',
+      )
+
+    @byteRate.GET
+    def _getByteRate(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QWaveDecoder::WAVEHeader::byteRate'.
+      """
+      #  reads the data member quint32 QWaveDecoder::WAVEHeader::byteRate
+      return self.uglySide.call(
+          'ritual_get_12QWaveDecoder10WAVEHeader8byteRate',
+      )
+
+    @blockAlign.GET
+    def _getBlockAlign(self) -> int:
+      """
+      Reads Qt's data member 'quint16 QWaveDecoder::WAVEHeader::blockAlign'.
+      """
+      #  reads the data member quint16 QWaveDecoder::WAVEHeader::blockAlign
+      return self.uglySide.call(
+          'ritual_get_12QWaveDecoder10WAVEHeader10blockAlign',
+      )
+
+    @bitsPerSample.GET
+    def _getBitsPerSample(self) -> int:
+      """
+      Reads Qt's data member 'quint16
+      QWaveDecoder::WAVEHeader::bitsPerSample'.
+      """
+      #  reads the data member quint16
+      #      QWaveDecoder::WAVEHeader::bitsPerSample
+      return self.uglySide.call(
+          'ritual_get_12QWaveDecoder10WAVEHeader13bitsPerSample',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @audioFormat.SET
+    def _setAudioFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint16
+      QWaveDecoder::WAVEHeader::audioFormat'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('audioFormat', value, int)
+      #  writes the data member quint16 QWaveDecoder::WAVEHeader::audioFormat
+      self.uglySide.call(
+          'ritual_set_12QWaveDecoder10WAVEHeader11audioFormat', value,
+      )
+
+    @numChannels.SET
+    def _setNumChannels(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint16
+      QWaveDecoder::WAVEHeader::numChannels'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('numChannels', value, int)
+      #  writes the data member quint16 QWaveDecoder::WAVEHeader::numChannels
+      self.uglySide.call(
+          'ritual_set_12QWaveDecoder10WAVEHeader11numChannels', value,
+      )
+
+    @sampleRate.SET
+    def _setSampleRate(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QWaveDecoder::WAVEHeader::sampleRate'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sampleRate', value, int)
+      #  writes the data member quint32 QWaveDecoder::WAVEHeader::sampleRate
+      self.uglySide.call(
+          'ritual_set_12QWaveDecoder10WAVEHeader10sampleRate', value,
+      )
+
+    @byteRate.SET
+    def _setByteRate(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QWaveDecoder::WAVEHeader::byteRate'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteRate', value, int)
+      #  writes the data member quint32 QWaveDecoder::WAVEHeader::byteRate
+      self.uglySide.call(
+          'ritual_set_12QWaveDecoder10WAVEHeader8byteRate', value,
+      )
+
+    @blockAlign.SET
+    def _setBlockAlign(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint16 QWaveDecoder::WAVEHeader::blockAlign'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('blockAlign', value, int)
+      #  writes the data member quint16 QWaveDecoder::WAVEHeader::blockAlign
+      self.uglySide.call(
+          'ritual_set_12QWaveDecoder10WAVEHeader10blockAlign', value,
+      )
+
+    @bitsPerSample.SET
+    def _setBitsPerSample(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint16
+      QWaveDecoder::WAVEHeader::bitsPerSample'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bitsPerSample', value, int)
+      #  writes the data member quint16
+      #      QWaveDecoder::WAVEHeader::bitsPerSample
+      self.uglySide.call(
+          'ritual_set_12QWaveDecoder10WAVEHeader13bitsPerSample', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WAVEHeader:
+      """
+      Gives a new QWaveDecoder::WAVEHeader made by Qt's copy constructor: a
+      C++ QWaveDecoder::WAVEHeader of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QWaveDecoder.WAVEHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> WAVEHeader:
+      """As '__copy__': C++ copies a QWaveDecoder::WAVEHeader whole."""
+      return QWaveDecoder.WAVEHeader(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::WAVEHeader::WAVEHeader()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-waveheader.html#WAVEHeader
+      """
+      #  QWaveDecoder::WAVEHeader::WAVEHeader()
+      self._noteCreation(QWaveDecoder.WAVEHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder10WAVEHeaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaveDecoder.WAVEHeader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWaveDecoder::WAVEHeader::WAVEHeader(const QWaveDecoder::WAVEHeader
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwavedecoder-waveheader.html#WAVEHeader
+
+      Parameters
+      ----------
+
+      other : QWaveDecoder.WAVEHeader
+        Passed on as a value: Qt reads the C++ QWaveDecoder::WAVEHeader,
+        which stays Python's own.
+      """
+      #  QWaveDecoder::WAVEHeader::WAVEHeader(const QWaveDecoder::WAVEHeader
+      #      &other)
+      self._noteCreation(QWaveDecoder.WAVEHeader, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder10WAVEHeaderC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class chunk(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWaveDecoder::chunk: a plain Python object standing
+    in front of one C++ QWaveDecoder::chunk.
+
+    C++ hands a QWaveDecoder::chunk around as a copy, so every C++
+    QWaveDecoder::chunk behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWaveDecoder::chunk yet. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's QWaveDecoder::chunk
+    that Python can read are attributes, 1 in all: 'size'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWaveDecoder::chunk::~chunk()': the destructor: Python removes
+      its C++ QWaveDecoder::chunk by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QWaveDecoder::chunk is created at the first use, not by
+      'QWaveDecoder::chunk(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWaveDecoder::chunk back gives a copy the ritual
+      made for Python, in a new cute QWaveDecoder::chunk.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWaveDecoder::chunk'
+
+    #  Qt's '~QWaveDecoder::chunk()'. Naming it makes this a value class:
+    #  Python owns every C++ QWaveDecoder::chunk behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12QWaveDecoder5chunkD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QWaveDecoder::chunk, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    size = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QWaveDecoder::chunk::size'.
+      """
+      #  reads the data member quint32 QWaveDecoder::chunk::size
+      return self.uglySide.call('ritual_get_12QWaveDecoder5chunk4size')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QWaveDecoder::chunk::size'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member quint32 QWaveDecoder::chunk::size
+      self.uglySide.call('ritual_set_12QWaveDecoder5chunk4size', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> chunk:
+      """
+      Gives a new QWaveDecoder::chunk made by Qt's copy constructor: a C++
+      QWaveDecoder::chunk of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QWaveDecoder.chunk(self)
+
+    def __deepcopy__(self, memo: dict) -> chunk:
+      """As '__copy__': C++ copies a QWaveDecoder::chunk whole."""
+      return QWaveDecoder.chunk(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QWaveDecoder::chunk::chunk()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qwavedecoder-chunk.html#chunk
+      """
+      #  QWaveDecoder::chunk::chunk()
+      self._noteCreation(QWaveDecoder.chunk, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder5chunkC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaveDecoder.chunk) -> None:
+      """
+      Notes what was given, for Qt's 'QWaveDecoder::chunk::chunk(const
+      QWaveDecoder::chunk &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qwavedecoder-chunk.html#chunk
+
+      Parameters
+      ----------
+
+      other : QWaveDecoder.chunk
+        Passed on as a value: Qt reads the C++ QWaveDecoder::chunk, which
+        stays Python's own.
+      """
+      #  QWaveDecoder::chunk::chunk(const QWaveDecoder::chunk &other)
+      self._noteCreation(QWaveDecoder.chunk, lambda: Rituals.call(
+          'ritual_ZN12QWaveDecoder5chunkC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +1122,9 @@ class QWaveDecoder(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaveDecoder'
+  #  The signals Qt declares in QWaveDecoder, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('formatKnown', 'parsingError')
 
   #  A C++ QWaveDecoder Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -641,6 +1614,33 @@ class QWaveDecoder(QIODevice):
     """
     #  void QWaveDecoder::handleData()
     self.uglySide.call('ritual_ZN12QWaveDecoder10handleDataEv')
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QWaveDecoder::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwavedecoder.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QWaveDecoder::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN12QWaveDecoder8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QWaveDecoder8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

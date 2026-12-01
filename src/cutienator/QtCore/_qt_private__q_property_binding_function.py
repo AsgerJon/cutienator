@@ -40,8 +40,8 @@ class QPropertyBindingFunction(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QtPrivate::QPropertyBindingFunction yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QtPrivate::QPropertyBindingFunction that Python can read are attributes, 1
-  in all: 'vtable'; see the section 'NAMESPACE'.
+  QtPrivate::QPropertyBindingFunction that Python can read are attributes, 2
+  in all: 'vtable', 'functor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +49,9 @@ class QPropertyBindingFunction(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::QPropertyBindingFunction::~QPropertyBindingFunction()':
     the destructor: Python removes its C++
     QtPrivate::QPropertyBindingFunction by it, and has no other use for it.
-  - Qt's 'reads the data member void *
-    QtPrivate::QPropertyBindingFunction::functor': gives 'void', which has no
-    cute class yet.
+  - Qt's 'writes the data member void *
+    QtPrivate::QPropertyBindingFunction::functor': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -96,6 +96,7 @@ class QPropertyBindingFunction(CuteMixin, metaclass=MetaCute):
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   vtable = Field()
+  functor = Field()
 
   #  Virtual Variables
 
@@ -115,6 +116,18 @@ class QPropertyBindingFunction(CuteMixin, metaclass=MetaCute):
         'ritual_get_9QtPrivate24QPropertyBindingFunction6vtable',
     )
     return QtPrivate.BindingFunctionVTable._cuteAt(address)
+
+  @functor.GET
+  def _getFunctor(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QtPrivate::QPropertyBindingFunction::functor'.
+    """
+    #  reads the data member void *
+    #      QtPrivate::QPropertyBindingFunction::functor
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate24QPropertyBindingFunction7functor',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

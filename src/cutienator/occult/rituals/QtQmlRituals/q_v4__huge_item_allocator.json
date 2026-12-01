@@ -8,6 +8,14 @@
     "ritual_ZN3QV417HugeItemAllocatorD1Ev": ["nothing", "address"],
     "ritual_ZNK3QV417HugeItemAllocator7usedMemEv": [
       "unsigned long long", "address"
+    ],
+    "ritual_ZN3QV417HugeItemAllocator14resetBlackBitsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN3QV417HugeItemAllocatorC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV417HugeItemAllocator6engine": ["address", "address"],
+    "ritual_set_3QV417HugeItemAllocator6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

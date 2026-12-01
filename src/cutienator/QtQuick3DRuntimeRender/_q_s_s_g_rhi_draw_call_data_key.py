@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
   """
@@ -37,8 +40,8 @@ class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGRhiDrawCallDataKey yet. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QSSGRhiDrawCallDataKey
-  that Python can read are attributes, 1 in all: 'entryIdx'; see the section
-  'NAMESPACE'.
+  that Python can read are attributes, 4 in all: 'cid', 'model', 'entry',
+  'entryIdx'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,12 +49,12 @@ class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRhiDrawCallDataKey::~QSSGRhiDrawCallDataKey()': the destructor:
     Python removes its C++ QSSGRhiDrawCallDataKey by it, and has no other use
     for it.
-  - Qt's 'reads the data member const void * QSSGRhiDrawCallDataKey::cid':
-    gives 'void', which has no cute class yet.
-  - Qt's 'reads the data member const void * QSSGRhiDrawCallDataKey::model':
-    gives 'void', which has no cute class yet.
-  - Qt's 'reads the data member const void * QSSGRhiDrawCallDataKey::entry':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member const void * QSSGRhiDrawCallDataKey::cid': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member const void * QSSGRhiDrawCallDataKey::model':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member const void * QSSGRhiDrawCallDataKey::entry':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,6 +97,9 @@ class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  cid = Field()
+  model = Field()
+  entry = Field()
   entryIdx = Field()
 
   #  Virtual Variables
@@ -101,6 +107,30 @@ class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cid.GET
+  def _getCid(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QSSGRhiDrawCallDataKey::cid'.
+    """
+    #  reads the data member const void * QSSGRhiDrawCallDataKey::cid
+    return self.uglySide.call('ritual_get_22QSSGRhiDrawCallDataKey3cid')
+
+  @model.GET
+  def _getModel(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QSSGRhiDrawCallDataKey::model'.
+    """
+    #  reads the data member const void * QSSGRhiDrawCallDataKey::model
+    return self.uglySide.call('ritual_get_22QSSGRhiDrawCallDataKey5model')
+
+  @entry.GET
+  def _getEntry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QSSGRhiDrawCallDataKey::entry'.
+    """
+    #  reads the data member const void * QSSGRhiDrawCallDataKey::entry
+    return self.uglySide.call('ritual_get_22QSSGRhiDrawCallDataKey5entry')
 
   @entryIdx.GET
   def _getEntryIdx(self) -> int:

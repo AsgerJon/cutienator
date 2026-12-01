@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -47,13 +48,14 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's SphereGeometry that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'radius', 'setRadius',
+  call so far, 21 names in all: 'metaObject', 'tr', 'radius', 'setRadius',
   'rings', 'setRings', 'segments', 'setSegments', 'asynchronous',
   'setAsynchronous', 'status', 'doUpdateGeometry', 'requestFinished',
   'radiusChanged', 'ringsChanged', 'segmentsChanged', 'asynchronousChanged',
-  'statusChanged', 'scheduleGeometryUpdate'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's SphereGeometry that Python
-  can read are attributes, 7 in all: 'm_radius', 'm_rings', 'm_segments',
+  'statusChanged', 'scheduleGeometryUpdate', 'updateGeometry',
+  'generateSphereGeometry'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's SphereGeometry that Python can read
+  are attributes, 7 in all: 'm_radius', 'm_rings', 'm_segments',
   'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
   'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
@@ -66,12 +68,6 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'SphereGeometry::~SphereGeometry()': the destructor: Python never
     removes a C++ SphereGeometry.
-  - Qt's 'void SphereGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'SphereGeometry::GeometryData', which has no cute
-    class yet.
-  - Qt's 'SphereGeometry::GeometryData
-    SphereGeometry::generateSphereGeometry(float radius, int rings, int
-    segments)': gives a type Python has no way to take yet.
   - Qt's 'void
     SphereGeometry::generateSphereGeometryAsync(QPromise<SphereGeometry::
     GeometryData> &promise, float radius, int rings, int segments)': names
@@ -97,9 +93,8 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's SphereGeometry that has no cute function yet,
-    'generateSphereGeometry', 'generateSphereGeometryAsync',
-    'updateGeometry', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'generateSphereGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside SphereGeometry, each a class in here as in
@@ -114,6 +109,312 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside SphereGeometry, each a class in here as in
+  #  C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's SphereGeometry::GeometryData: a plain Python object
+    standing in front of one C++ SphereGeometry::GeometryData.
+
+    C++ hands a SphereGeometry::GeometryData around as a copy, so every C++
+    SphereGeometry::GeometryData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's SphereGeometry::GeometryData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    SphereGeometry::GeometryData that Python can read are attributes, 4 in
+    all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'SphereGeometry::GeometryData::~GeometryData()': the destructor:
+      Python removes its C++ SphereGeometry::GeometryData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ SphereGeometry::GeometryData is created at the first use, not
+      by 'SphereGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a SphereGeometry::GeometryData back gives a copy the
+      ritual made for Python, in a new cute SphereGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'SphereGeometry::GeometryData'
+
+    #  Qt's '~SphereGeometry::GeometryData()'. Naming it makes this a value
+    #  class: Python owns every C++ SphereGeometry::GeometryData behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14SphereGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's SphereGeometry::GeometryData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      SphereGeometry::GeometryData::vertexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      SphereGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      SphereGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_14SphereGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      SphereGeometry::GeometryData::indexData' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      SphereGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      SphereGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_14SphereGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      SphereGeometry::GeometryData::boundsMin' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      SphereGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      SphereGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_14SphereGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      SphereGeometry::GeometryData::boundsMax' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      SphereGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      SphereGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_14SphereGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      SphereGeometry::GeometryData::vertexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      SphereGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_14SphereGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      SphereGeometry::GeometryData::indexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      SphereGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_14SphereGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      SphereGeometry::GeometryData::boundsMin'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      SphereGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_14SphereGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      SphereGeometry::GeometryData::boundsMax'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      SphereGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_14SphereGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new SphereGeometry::GeometryData made by Qt's copy constructor:
+      a C++ SphereGeometry::GeometryData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return SphereGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a SphereGeometry::GeometryData whole."""
+      return SphereGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'SphereGeometry::GeometryData::GeometryData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/spheregeometry-geometrydata.html#GeometryData
+      """
+      #  SphereGeometry::GeometryData::GeometryData()
+      self._noteCreation(SphereGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN14SphereGeometry12GeometryDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: SphereGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'SphereGeometry::GeometryData::GeometryData(const
+      SphereGeometry::GeometryData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/spheregeometry-geometrydata.html#GeometryData
+
+      Parameters
+      ----------
+
+      other : SphereGeometry.GeometryData
+        Passed on as a value: Qt reads the C++ SphereGeometry::GeometryData,
+        which stays Python's own.
+      """
+      #  SphereGeometry::GeometryData::GeometryData(const
+      #      SphereGeometry::GeometryData &other)
+      self._noteCreation(SphereGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN14SphereGeometry12GeometryDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +463,49 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(float, int, int)
+  def generateSphereGeometry(
+      radius: float,
+      rings: int,
+      segments: int,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'SphereGeometry::GeometryData
+    SphereGeometry::generateSphereGeometry(float radius, int rings, int
+    segments)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/spheregeometry.html#generateSphereGeometry
+
+    Parameters
+    ----------
+
+    radius : float
+      Passed on as it is.
+
+    rings : int
+      Passed on as it is.
+
+    segments : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute SphereGeometry::GeometryData around the copy Qt gave back.
+      Python owns it.
+    """
+    #  SphereGeometry::GeometryData
+    #      SphereGeometry::generateSphereGeometry(float radius, int rings,
+    #      int segments)
+    address = Rituals.call(
+        'ritual_ZN14SphereGeometry22generateSphereGeometryEfii',
+        radius, rings, segments,
+    )
+    return SphereGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +513,12 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'SphereGeometry'
+  #  The signals Qt declares in SphereGeometry, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'radiusChanged', 'ringsChanged', 'segmentsChanged',
+      'asynchronousChanged', 'statusChanged',
+  )
 
   #  A C++ SphereGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -621,18 +971,26 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     #  void SphereGeometry::scheduleGeometryUpdate()
     self.uglySide.call('ritual_ZN14SphereGeometry22scheduleGeometryUpdateEv')
 
-  @staticmethod
-  def generateSphereGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'SphereGeometry::GeometryData
-    SphereGeometry::generateSphereGeometry(float radius, int rings, int
-    segments)': gives a type Python has no way to take yet.
+    Calls Qt's 'void SphereGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/spheregeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++ SphereGeometry::GeometryData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'SphereGeometry.generateSphereGeometry' has no cute function yet. "
-        "Qt's 'SphereGeometry::GeometryData "
-        "SphereGeometry::generateSphereGeometry(float radius, int rings, "
-        "int segments)': gives a type Python has no way to take yet.")
+    #  void SphereGeometry::updateGeometry(const GeometryData &geometryData)
+    self.uglySide.call(
+        'ritual_ZN14SphereGeometry14updateGeometryERKNS_12GeometryDataE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generateSphereGeometryAsync(*__, **_) -> Never:
@@ -649,16 +1007,3 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
         "::GeometryData> &promise, float radius, int rings, int segments)': "
         "names 'QPromise<SphereGeometry::GeometryData>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void SphereGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'SphereGeometry::GeometryData', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'SphereGeometry.updateGeometry' has no cute function yet. Qt's "
-        "'void SphereGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'SphereGeometry::GeometryData', which has "
-        "no cute class yet.")

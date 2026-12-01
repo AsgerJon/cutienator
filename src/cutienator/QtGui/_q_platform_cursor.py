@@ -165,20 +165,17 @@ class QPlatformCursor(QObject):
   __qt_class__ = 'QPlatformCursor'
 
   #  The functions Qt calls itself that QPlatformCursor is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'pointerEvent': (
-          'void QPlatformCursor::pointerEvent(const QMouseEvent &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformCursor is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'pointerEvent': (
+          ('_ZN15QPlatformCursor12pointerEventERK11QMouseEvent',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtGui:QMouseEvent'),
+           )),
+      ),
       'changeCursor': (
           ('_ZN15QPlatformCursor12changeCursorEP7QCursorP7QWindow',
            ('nothing', 'nothing', ''),
@@ -372,14 +369,14 @@ class QPlatformCursor(QObject):
     ----------
 
     event : QMouseEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QMouseEvent, which stays
+      Python's own.
     """
     #  void QPlatformCursor::pointerEvent(const QMouseEvent &event)
-    self.uglySide.call(
-        'ritual_ZN15QPlatformCursor12pointerEventERK11QMouseEvent',
-        self._addressOf(event),
-    )
+    ritual = 'ritual_ZN15QPlatformCursor12pointerEventERK11QMouseEvent'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QPlatformCursor12pointerEventERK11QMouseEvent'
+    self.uglySide.call(ritual, self._valueOf(event))
 
   @overload(QCursor, QWindow)
   @overload(QCursor, NoneType)

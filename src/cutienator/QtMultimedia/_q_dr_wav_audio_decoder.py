@@ -66,9 +66,9 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
   What has no ritual
   ------------------
 
-  7 of the 14 functions Qt declares: 4 leans on 'QDrWavAudioDecoder; 3 Qt's
+  7 of the 14 functions Qt declares: 4 leans on 'QDrWavAudioDecoder; 2 Qt's
   library has no name for it, and its code in Qt's source does not compile
-  apart from its file.
+  apart from its file; 1 leans on 'QtMultimediaPrivate.
 
   What to expect
   --------------
@@ -394,18 +394,21 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
     """
     Qt's 'QDrWavDecodeResult QDrWavAudioDecoder::loadAndDecodeFile(const QUrl
     &a0, QIODevice *a1, const QAudioFormat &a2,
-    std::shared_ptr<std::atomic_bool> decodingStopped)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'makeResourceError'.
+    std::shared_ptr<std::atomic_bool> decodingStopped)': leans on
+    'QtMultimediaPrivate::loadWaveAndDecodeData(QSpan<std::byte const,
+    18446744073709551615ul>, QAudioFormat const&)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDrWavAudioDecoder.loadAndDecodeFile' has no cute function yet. "
         "Qt's 'QDrWavDecodeResult "
         "QDrWavAudioDecoder::loadAndDecodeFile(const QUrl &a0, QIODevice "
         "*a1, const QAudioFormat &a2, std::shared_ptr<std::atomic_bool> "
-        "decodingStopped)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'makeResourceError'.")
+        "decodingStopped)': leans on "
+        "'QtMultimediaPrivate::loadWaveAndDecodeData(QSpan<std::byte const, "
+        "18446744073709551615ul>, QAudioFormat const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def onDecodeFinished(*__, **_) -> Never:

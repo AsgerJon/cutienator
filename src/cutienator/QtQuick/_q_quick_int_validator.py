@@ -130,6 +130,9 @@ class QQuickIntValidator(QIntValidator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickIntValidator'
+  #  The signals Qt declares in QQuickIntValidator, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('localeNameChanged',)
 
   #  What C++ makes a QQuickIntValidator of, unasked, where a
   #  QQuickIntValidator is taken: the one argument of each constructor Qt

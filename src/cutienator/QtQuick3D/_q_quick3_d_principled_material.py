@@ -59,7 +59,7 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   -----------
 
   Every function of Qt's QQuick3DPrincipledMaterial that has a ritual and
-  that Python can call so far, 218 names in all: 'metaObject', 'tr',
+  that Python can call so far, 219 names in all: 'metaObject', 'tr',
   'lighting', 'blendMode', 'baseColor', 'baseColorMap',
   'baseColorSingleChannelEnabled', 'baseColorChannel',
   'specularSingleChannelEnabled', 'specularChannel',
@@ -139,16 +139,17 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   'vertexColorRedMaskChanged', 'vertexColorGreenMaskChanged',
   'vertexColorBlueMaskChanged', 'vertexColorAlphaMaskChanged',
   'updateSpatialNode', 'markAllDirty', 'itemChange', 'updateSceneManager',
-  'ensureNormalized'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQuick3DPrincipledMaterial that Python can read
-  are attributes, 72 in all: 'm_lighting', 'm_blendMode', 'm_alphaMode',
-  'm_baseColor', 'm_baseColorMap', 'm_baseColorSingleChannelEnabled',
-  'm_baseColorChannel', 'm_specularSingleChannelEnabled',
-  'm_specularChannel', 'm_emissiveChannel', 'm_emissiveSingleChannelEnabled',
-  'm_emissiveFactor', 'm_emissiveMap', 'm_specularReflectionMap',
-  'm_specularMap', 'm_roughnessMap', 'm_opacityMap', 'm_normalMap',
-  'm_metalnessMap', 'm_occlusionMap', 'm_specularTint', 'm_specularAmount',
-  'm_roughness', 'm_invertOpacityMapValue', 'm_opacity', 'm_metalnessAmount',
+  'markDirty', 'ensureNormalized'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuick3DPrincipledMaterial that Python
+  can read are attributes, 72 in all: 'm_lighting', 'm_blendMode',
+  'm_alphaMode', 'm_baseColor', 'm_baseColorMap',
+  'm_baseColorSingleChannelEnabled', 'm_baseColorChannel',
+  'm_specularSingleChannelEnabled', 'm_specularChannel', 'm_emissiveChannel',
+  'm_emissiveSingleChannelEnabled', 'm_emissiveFactor', 'm_emissiveMap',
+  'm_specularReflectionMap', 'm_specularMap', 'm_roughnessMap',
+  'm_opacityMap', 'm_normalMap', 'm_metalnessMap', 'm_occlusionMap',
+  'm_specularTint', 'm_specularAmount', 'm_roughness',
+  'm_invertOpacityMapValue', 'm_opacity', 'm_metalnessAmount',
   'm_normalStrength', 'm_occlusionAmount', 'm_alphaCutoff',
   'm_metalnessChannel', 'm_roughnessChannel', 'm_opacityChannel',
   'm_occlusionChannel', 'm_pointSize', 'm_lineWidth', 'm_heightMap',
@@ -182,9 +183,6 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   - Qt's 'void QQuick3DPrincipledMaterial::setThicknessChannel(const
     QQuick3DMaterial::TextureChannelMapping &newThicknessChannel)': names
     'QQuick3DMaterial::TextureChannelMapping', which has no cute class yet.
-  - Qt's 'void QQuick3DPrincipledMaterial::markDirty(DirtyType type)': names
-    the enum 'QQuick3DPrincipledMaterial::DirtyType', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -206,8 +204,8 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DPrincipledMaterial that has no cute function
-    yet, 'markDirty', 'setThicknessChannel', 'thicknessChannel', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'setThicknessChannel', 'thicknessChannel', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DPrincipledMaterial, each a class in
@@ -234,6 +232,31 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
     SourceOver = Kee[int](0)
     Screen = Kee[int](1)
     Multiply = Kee[int](2)
+
+  class DirtyType(CuteNum):
+    """
+    The enum 'QQuick3DPrincipledMaterial::DirtyType' of Qt, with the 18 names
+    Qt gives in it.
+    """
+
+    LightingModeDirty = Kee[int](1)
+    BlendModeDirty = Kee[int](2)
+    BaseColorDirty = Kee[int](4)
+    EmissiveDirty = Kee[int](8)
+    SpecularDirty = Kee[int](16)
+    OpacityDirty = Kee[int](32)
+    NormalDirty = Kee[int](64)
+    MetalnessDirty = Kee[int](128)
+    RoughnessDirty = Kee[int](256)
+    OcclusionDirty = Kee[int](512)
+    AlphaModeDirty = Kee[int](1024)
+    PointSizeDirty = Kee[int](2048)
+    LineWidthDirty = Kee[int](4096)
+    HeightDirty = Kee[int](8192)
+    ClearcoatDirty = Kee[int](16384)
+    TransmissionDirty = Kee[int](32768)
+    VolumeDirty = Kee[int](65536)
+    VertexColorsDirty = Kee[int](131072)
 
   class Lighting(CuteNum):
     """
@@ -342,6 +365,43 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DPrincipledMaterial'
+  #  The signals Qt declares in QQuick3DPrincipledMaterial, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'lightingChanged', 'blendModeChanged', 'baseColorChanged',
+      'baseColorMapChanged', 'baseColorSingleChannelEnabledChanged',
+      'baseColorChannelChanged', 'specularSingleChannelEnabledChanged',
+      'specularChannelChanged', 'emissiveSingleChannelEnabledChanged',
+      'emissiveChannelChanged', 'emissiveMapChanged',
+      'emissiveFactorChanged', 'specularReflectionMapChanged',
+      'specularMapChanged', 'specularTintChanged', 'specularAmountChanged',
+      'roughnessChanged', 'roughnessMapChanged',
+      'invertOpacityMapValueChanged', 'opacityChanged', 'opacityMapChanged',
+      'normalMapChanged', 'metalnessChanged', 'metalnessMapChanged',
+      'normalStrengthChanged', 'occlusionMapChanged',
+      'occlusionAmountChanged', 'alphaModeChanged', 'alphaCutoffChanged',
+      'metalnessChannelChanged', 'roughnessChannelChanged',
+      'opacityChannelChanged', 'occlusionChannelChanged', 'pointSizeChanged',
+      'lineWidthChanged', 'heightMapChanged', 'heightChannelChanged',
+      'heightAmountChanged', 'minHeightMapSamplesChanged',
+      'maxHeightMapSamplesChanged', 'clearcoatAmountChanged',
+      'clearcoatMapChanged', 'clearcoatChannelChanged',
+      'clearcoatRoughnessAmountChanged', 'clearcoatRoughnessChannelChanged',
+      'clearcoatRoughnessMapChanged', 'clearcoatNormalMapChanged',
+      'clearcoatNormalStrengthChanged', 'transmissionFactorChanged',
+      'transmissionMapChanged', 'transmissionChannelChanged',
+      'thicknessFactorChanged', 'thicknessMapChanged',
+      'thicknessChannelChanged', 'attenuationDistanceChanged',
+      'attenuationColorChanged', 'indexOfRefractionChanged',
+      'fresnelScaleBiasEnabledChanged', 'fresnelScaleChanged',
+      'fresnelBiasChanged', 'fresnelPowerChanged',
+      'clearcoatFresnelScaleBiasEnabledChanged',
+      'clearcoatFresnelScaleChanged', 'clearcoatFresnelBiasChanged',
+      'clearcoatFresnelPowerChanged', 'vertexColorsEnabledChanged',
+      'vertexColorsMaskEnabledChanged', 'vertexColorRedMaskChanged',
+      'vertexColorGreenMaskChanged', 'vertexColorBlueMaskChanged',
+      'vertexColorAlphaMaskChanged',
+  )
 
   #  A C++ QQuick3DPrincipledMaterial Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -7379,18 +7439,25 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
         self._addressOf(window),
     )
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(DirtyType)
+  def markDirty(self, type: DirtyType) -> None:
     """
-    Qt's 'void QQuick3DPrincipledMaterial::markDirty(DirtyType type)': names
-    the enum 'QQuick3DPrincipledMaterial::DirtyType', whose class cannot be
-    named here.
+    Calls Qt's 'void QQuick3DPrincipledMaterial::markDirty(DirtyType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dprincipledmaterial.html#markDirty
+
+    Parameters
+    ----------
+
+    type : DirtyType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DPrincipledMaterial.markDirty' has no cute function yet. "
-        "Qt's 'void QQuick3DPrincipledMaterial::markDirty(DirtyType type)': "
-        "names the enum 'QQuick3DPrincipledMaterial::DirtyType', whose "
-        "class cannot be named here.")
+    #  void QQuick3DPrincipledMaterial::markDirty(DirtyType type)
+    self.uglySide.call(
+        'ritual_ZN26QQuick3DPrincipledMaterial9markDirtyENS_9DirtyTypeE',
+        type.value,
+    )
 
   @staticmethod
   def setThicknessChannel(*__, **_) -> Never:

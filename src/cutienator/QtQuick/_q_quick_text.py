@@ -288,6 +288,22 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickText'
+  #  The signals Qt declares in QQuickText, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'linkActivated', 'linkHovered', 'fontChanged',
+      'colorChanged', 'linkColorChanged', 'styleChanged',
+      'styleColorChanged', 'horizontalAlignmentChanged',
+      'verticalAlignmentChanged', 'wrapModeChanged', 'lineCountChanged',
+      'truncatedChanged', 'maximumLineCountChanged', 'textFormatChanged',
+      'elideModeChanged', 'contentSizeChanged', 'contentWidthChanged',
+      'contentHeightChanged', 'lineHeightChanged', 'lineHeightModeChanged',
+      'fontSizeModeChanged', 'minimumPixelSizeChanged',
+      'minimumPointSizeChanged', 'effectiveHorizontalAlignmentChanged',
+      'lineLaidOut', 'baseUrlChanged', 'renderTypeChanged', 'paddingChanged',
+      'topPaddingChanged', 'leftPaddingChanged', 'rightPaddingChanged',
+      'bottomPaddingChanged', 'fontInfoChanged', 'renderTypeQualityChanged',
+  )
 
   #  Qt's QQuickText is built on more than one class. The part of a C++
   #  QQuickText that belongs to a class after the first begins somewhere

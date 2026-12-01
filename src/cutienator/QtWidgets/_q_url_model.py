@@ -14,12 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QList, QStringList
 from ..QtGui import QStandardItemModel
 
@@ -27,12 +29,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QMimeData, QModelIndex, QUrl, QVariant
-  from ..QtGui import QDragEnterEvent
+  from ..QtGui import QDragEnterEvent, QFileSystemModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDragEnterEvent = WAIT['QDragEnterEvent']
+  QFileSystemModel = WAIT['QFileSystemModel']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
   QUrl = WAIT['QUrl']
@@ -55,13 +58,13 @@ class QUrlModel(QStandardItemModel):
   -----------
 
   Every function of Qt's QUrlModel that has a ritual and that Python can call
-  so far, 14 names in all: 'metaObject', 'mimeTypes', 'mimeData', 'canDrop',
+  so far, 15 names in all: 'metaObject', 'mimeTypes', 'mimeData', 'canDrop',
   'dropMimeData', 'flags', 'setData', 'setUrls', 'addUrls', 'urls',
-  'dataChanged', 'layoutChanged', 'setUrl', 'changed'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QUrlModel that Python can read are attributes, 3
-  in all: 'showFullPath', 'fileSystemModel', 'invalidUrls'; see the section
-  'NAMESPACE'.
+  'setFileSystemModel', 'dataChanged', 'layoutChanged', 'setUrl', 'changed'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QUrlModel that Python can
+  read are attributes, 4 in all: 'showFullPath', 'fileSystemModel',
+  'watching', 'invalidUrls'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +79,7 @@ class QUrlModel(QStandardItemModel):
   What has no ritual
   ------------------
 
-  6 of the 23 functions Qt declares: 3 not a gap; 3 leans on 'QUrlModel.
+  5 of the 23 functions Qt declares: 3 not a gap; 2 leans on 'QUrlModel.
 
   What to expect
   --------------
@@ -92,8 +95,8 @@ class QUrlModel(QStandardItemModel):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QUrlModel that has no cute function yet, '__init__',
-    'setFileSystemModel', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QUrlModel, each a class in here as in C++,
@@ -104,6 +107,223 @@ class QUrlModel(QStandardItemModel):
 
     UrlRole = Kee[int](257)
     EnabledRole = Kee[int](258)
+
+  #  The classes Qt writes inside QUrlModel, each a class in here as in C++.
+
+  class WatchItem(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QUrlModel::WatchItem: a plain Python object
+    standing in front of one C++ QUrlModel::WatchItem.
+
+    C++ hands a QUrlModel::WatchItem around as a copy, so every C++
+    QUrlModel::WatchItem behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QUrlModel::WatchItem yet. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's QUrlModel::WatchItem
+    that Python can read are attributes, 2 in all: 'index', 'path'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QUrlModel::WatchItem::~WatchItem()': the destructor: Python
+      removes its C++ QUrlModel::WatchItem by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QUrlModel::WatchItem is created at the first use, not by
+      'QUrlModel::WatchItem(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QUrlModel::WatchItem back gives a copy the ritual
+      made for Python, in a new cute QUrlModel::WatchItem.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QUrlModel::WatchItem'
+
+    #  Qt's '~QUrlModel::WatchItem()'. Naming it makes this a value class:
+    #  Python owns every C++ QUrlModel::WatchItem behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN9QUrlModel9WatchItemD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QUrlModel::WatchItem, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    index = Field()
+    path = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.GET
+    def _getIndex(self) -> QModelIndex:
+      """
+      Reads Qt's data member 'QModelIndex QUrlModel::WatchItem::index' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QUrlModel::WatchItem. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QModelIndex QUrlModel::WatchItem::index
+      address = self.uglySide.call('ritual_get_9QUrlModel9WatchItem5index')
+      from ..QtCore import QModelIndex
+      return QModelIndex._cuteInside(address, self)
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString QUrlModel::WatchItem::path'.
+      """
+      #  reads the data member QString QUrlModel::WatchItem::path
+      return self.uglySide.call('ritual_get_9QUrlModel9WatchItem4path')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: QModelIndex) -> None:
+      """
+      Writes Qt's data member 'QModelIndex QUrlModel::WatchItem::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QModelIndex
+      if not isinstance(value, QModelIndex):
+        raise TypeException('index', value, QModelIndex)
+      #  writes the data member QModelIndex QUrlModel::WatchItem::index
+      self.uglySide.call(
+          'ritual_set_9QUrlModel9WatchItem5index', self._valueOf(value),
+      )
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QUrlModel::WatchItem::path'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString QUrlModel::WatchItem::path
+      self.uglySide.call('ritual_set_9QUrlModel9WatchItem4path', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WatchItem:
+      """
+      Gives a new QUrlModel::WatchItem made by Qt's copy constructor: a C++
+      QUrlModel::WatchItem of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QUrlModel.WatchItem(self)
+
+    def __deepcopy__(self, memo: dict) -> WatchItem:
+      """As '__copy__': C++ copies a QUrlModel::WatchItem whole."""
+      return QUrlModel.WatchItem(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QUrlModel::WatchItem::WatchItem()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qurlmodel-watchitem.html#WatchItem
+      """
+      #  QUrlModel::WatchItem::WatchItem()
+      self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.call(
+          'ritual_ZN9QUrlModel9WatchItemC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QUrlModel.WatchItem) -> None:
+      """
+      Notes what was given, for Qt's 'QUrlModel::WatchItem::WatchItem(const
+      QUrlModel::WatchItem &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qurlmodel-watchitem.html#WatchItem
+
+      Parameters
+      ----------
+
+      other : QUrlModel.WatchItem
+        Passed on as a value: Qt reads the C++ QUrlModel::WatchItem, which
+        stays Python's own.
+      """
+      #  QUrlModel::WatchItem::WatchItem(const QUrlModel::WatchItem &other)
+      self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.call(
+          'ritual_ZN9QUrlModel9WatchItemC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QUrlModel::WatchItem>': the list of QUrlModel::WatchItem,
+  #  which 'QList[WatchItem]' gives. It is made here, so that there is one as
+  #  soon as there can be a QUrlModel::WatchItem.
+  QList.createKind(
+      WatchItem, 'value',
+      make='ritual_list_make_QUrlModel__WatchItem',
+      add='ritual_list_add_QUrlModel__WatchItem',
+      size='ritual_list_size_QUrlModel__WatchItem',
+      at='ritual_list_at_QUrlModel__WatchItem',
+      drop='ritual_list_drop_QUrlModel__WatchItem',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +354,7 @@ class QUrlModel(QStandardItemModel):
   #  function writing it, and writing it is refused.
   showFullPath = Field()
   fileSystemModel = Field()
+  watching = Field()
   invalidUrls = Field()
 
   #  Virtual Variables
@@ -159,6 +380,18 @@ class QUrlModel(QStandardItemModel):
     address = self.uglySide.call('ritual_get_9QUrlModel15fileSystemModel')
     from ..QtGui import QFileSystemModel
     return QFileSystemModel._cuteAt(address)
+
+  @watching.GET
+  def _getWatching(self) -> QList[WatchItem]:
+    """
+    Reads Qt's data member 'QList<QUrlModel::WatchItem> QUrlModel::watching'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QUrlModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<WatchItem> QUrlModel::watching
+    address = self.uglySide.call('ritual_get_9QUrlModel8watching')
+    return QList[QUrlModel.WatchItem]._cuteInside(address, self)
 
   @invalidUrls.GET
   def _getInvalidUrls(self) -> QList[QUrl]:
@@ -311,6 +544,22 @@ class QUrlModel(QStandardItemModel):
         'ritual_set_9QUrlModel15fileSystemModel', self._addressOf(value),
     )
 
+  @watching.SET
+  def _setWatching(self, value: QList[WatchItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrlModel::WatchItem>
+    QUrlModel::watching'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrlModel.WatchItem](value)
+    if not isinstance(value, QList[QUrlModel.WatchItem]):
+      raise TypeException('watching', value, QList[QUrlModel.WatchItem])
+    #  writes the data member QList<WatchItem> QUrlModel::watching
+    self.uglySide.call(
+        'ritual_set_9QUrlModel8watching', self._valueOf(value),
+    )
+
   @invalidUrls.SET
   def _setInvalidUrls(self, value: QList[QUrl]) -> None:
     """
@@ -382,6 +631,27 @@ class QUrlModel(QStandardItemModel):
     #  void QUrlModel::setUrls(const QList<QUrl> &list)
     self.uglySide.call(
         'ritual_ZN9QUrlModel7setUrlsERK5QListI4QUrlE', self._valueOf(list),
+    )
+
+  @overload(QFileSystemModel)
+  @overload(NoneType)
+  def setFileSystemModel(self, model: Optional[QFileSystemModel]) -> None:
+    """
+    Calls Qt's 'void QUrlModel::setFileSystemModel(QFileSystemModel *model)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurlmodel.html#setFileSystemModel
+
+    Parameters
+    ----------
+
+    model : Optional[QFileSystemModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QUrlModel::setFileSystemModel(QFileSystemModel *model)
+    self.uglySide.call(
+        'ritual_ZN9QUrlModel18setFileSystemModelEP16QFileSystemModel',
+        self._addressOf(model),
     )
 
   @overload(QModelIndex, QUrl, QModelIndex)
@@ -626,17 +896,3 @@ class QUrlModel(QStandardItemModel):
     """
     #  void QUrlModel::changed(const QString &path)
     self.uglySide.call('ritual_ZN9QUrlModel7changedERK7QString', path)
-
-  @staticmethod
-  def setFileSystemModel(*__, **_) -> Never:
-    """
-    Qt's 'void QUrlModel::setFileSystemModel(QFileSystemModel *model)': leans
-    on 'QUrlModel::staticMetaObject', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QUrlModel.setFileSystemModel' has no cute function yet. Qt's "
-        "'void QUrlModel::setFileSystemModel(QFileSystemModel *model)': "
-        "leans on 'QUrlModel::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")

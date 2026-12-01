@@ -153,6 +153,12 @@ class QQuickFolderBreadcrumbBar(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFolderBreadcrumbBar'
+  #  The signals Qt declares in QQuickFolderBreadcrumbBar, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'dialogChanged', 'buttonDelegateChanged', 'separatorDelegateChanged',
+      'upButtonChanged', 'upButtonSpacingChanged', 'textFieldChanged',
+  )
 
   #  Fallback Variables
 

@@ -12,6 +12,7 @@ QQmlImports binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,11 +24,12 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
+from . import QQmlType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QTypeRevision, QUrl
+  from ..QtCore import QString, QTypeRevision, QUrl
   from . import QHashedStringRef, QQmlError, QQmlImportInstance
   from . import QQmlImportNamespace, QQmlTypeLoader
   from . import QQmlTypeLoaderQmldirContent, QQmlTypeNameCache
@@ -41,6 +43,7 @@ else:
   QQmlTypeLoader = WAIT['QQmlTypeLoader']
   QQmlTypeLoaderQmldirContent = WAIT['QQmlTypeLoaderQmldirContent']
   QQmlTypeNameCache = WAIT['QQmlTypeNameCache']
+  QString = WAIT['QString']
   QTypeRevision = WAIT['QTypeRevision']
   QUrl = WAIT['QUrl']
 
@@ -58,66 +61,29 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlImports that has a ritual and that Python can
-  call so far, 19 names in all: 'tr', 'setBaseUrl', 'baseUrl',
-  'populateCache', 'resolvedScripts', 'resolvedCompositeSingletons',
-  'completeQmldirPaths', 'versionString', 'isLocal',
-  'urlFromLocalFileOrQrcOrUrl', 'setDesignerSupportRequired', 'validVersion',
-  'moduleNotFoundError', 'redirectQmldirContent', 'insertImport',
-  'importNamespace', 'findQualifiedNamespace', 'registerBuiltinModuleTypes',
-  'resolvedUri'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlImports that Python can read are attributes, 3 in
-  all: 'm_baseUrl', 'm_base', 'm_unqualifiedset'; see the section
-  'NAMESPACE'.
+  call so far, 27 names in all: 'tr', 'setBaseUrl', 'baseUrl', 'resolveType',
+  'addImplicitImport', 'addInlineComponentImport', 'addFileImport',
+  'addLibraryImport', 'updateQmldirContent', 'populateCache',
+  'resolvedScripts', 'resolvedCompositeSingletons', 'completeQmldirPaths',
+  'versionString', 'isLocal', 'urlFromLocalFileOrQrcOrUrl',
+  'setDesignerSupportRequired', 'validVersion', 'moduleNotFoundError',
+  'redirectQmldirContent', 'insertImport', 'importNamespace',
+  'findQualifiedNamespace', 'importExtension', 'registerBuiltinModuleTypes',
+  'getQmldirContent', 'resolvedUri'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQmlImports that Python can read
+  are attributes, 3 in all: 'm_baseUrl', 'm_base', 'm_unqualifiedset'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlImports::~QQmlImports()': the destructor: Python never removes
     a C++ QQmlImports.
-  - Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
-    QHashedStringRef &type, QQmlType *type_return, QTypeRevision
-    *version_return, QQmlImportNamespace **ns_return, QList<QQmlError>
-    *errors, QQmlType::RegistrationType registrationType, bool
-    *typeRecursionDetected) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'bool QQmlImports::addInlineComponentImport(QQmlImportInstance
-    *const importInstance, const QString &name, const QUrl &importUrl)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QTypeRevision QQmlImports::addFileImport(QQmlTypeLoader
-    *typeLoader, const QString &uri, const QString &prefix, QTypeRevision
-    requestedVersion, ImportFlags flags, quint8 precedence, QString
-    *localQmldir, QList<QQmlError> *errors)': names 'QList<QQmlError>', which
-    has no cute class yet.
-  - Qt's 'QTypeRevision QQmlImports::addLibraryImport(QQmlTypeLoader
-    *typeLoader, const QString &uri, const QString &prefix, QTypeRevision
-    requestedVersion, const QString &qmldirIdentifier, const QString
-    &qmldirUrl, ImportFlags flags, quint8 precedence, QList<QQmlError>
-    *errors)': names 'QList<QQmlError>', which has no cute class yet.
-  - Qt's 'QTypeRevision QQmlImports::updateQmldirContent(QQmlTypeLoader
-    *typeLoader, const QString &uri, QTypeRevision version, const QString
-    &prefix, const QString &qmldirIdentifier, const QString &qmldirUrl,
-    QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no cute
-    class yet.
-  - Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
-    QHashedStringRef &type, QTypeRevision *version_return, QQmlType
-    *type_return, QList<QQmlError> *errors, QQmlType::RegistrationType
-    registrationType, bool *typeRecursionDetected) const': names
-    'QList<QQmlError>', which has no cute class yet.
-  - Qt's 'QTypeRevision QQmlImports::importExtension(QQmlTypeLoader
-    *typeLoader, const QString &uri, QTypeRevision version, const
-    QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
-  - Qt's 'bool QQmlImports::getQmldirContent(QQmlTypeLoader *typeLoader,
-    const QString &qmldirIdentifier, const QString &uri,
-    QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  8 of the 38 functions Qt declares: 4 forbidden; 3 a template; 1 leans on
-  'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-  and has no code for that could be taken.
+  7 of the 38 functions Qt declares: 4 forbidden; 3 a template.
 
   What to expect
   --------------
@@ -131,10 +97,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlImports.
   - Each name of Qt's QQmlImports that has no cute function yet,
-    'addFileImport', 'addImplicitImport', 'addImportToNamespace',
-    'addInlineComponentImport', 'addLibraryImport', 'finalizeImport',
-    'getQmldirContent', 'importExtension', 'resolveType',
-    'updateQmldirContent', holds a function that raises
+    'addImportToNamespace', 'finalizeImport', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -161,6 +124,16 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     FullyVersioned = Kee[int](0)
     PartiallyVersioned = Kee[int](1)
     Unversioned = Kee[int](2)
+
+  class IsLibrary(CuteNum, scoped=True):
+    """
+    The enum 'QQmlImports::IsLibrary' of Qt, with the 2 names Qt gives in it.
+    C++ keeps these names inside the enum, so the class that holds the enum
+    does not have them.
+    """
+
+    No = Kee[int](0)
+    Yes = Kee[int](1)
 
   #  The classes Qt writes inside QQmlImports, each a class in here as in
   #  C++.
@@ -1185,6 +1158,328 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, QTypeRevision, object,
+  )
+  @overload(QQmlTypeLoader, QHashedStringRef, QQmlType, NoneType, object)
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QTypeRevision, object,
+  )
+  @overload(QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, object)
+  @overload(NoneType, QHashedStringRef, QQmlType, QTypeRevision, object)
+  @overload(NoneType, QHashedStringRef, QQmlType, NoneType, object)
+  @overload(NoneType, QHashedStringRef, NoneType, QTypeRevision, object)
+  @overload(NoneType, QHashedStringRef, NoneType, NoneType, object)
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, QTypeRevision, object, int,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, QTypeRevision, object,
+      NoneType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, NoneType, object, int,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, NoneType, object, NoneType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QTypeRevision, object, int,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QTypeRevision, object,
+      NoneType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, object, int,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, object, NoneType,
+  )
+  @overload(NoneType, QHashedStringRef, QQmlType, QTypeRevision, object, int)
+  @overload(
+      NoneType, QHashedStringRef, QQmlType, QTypeRevision, object, NoneType,
+  )
+  @overload(NoneType, QHashedStringRef, QQmlType, NoneType, object, int)
+  @overload(NoneType, QHashedStringRef, QQmlType, NoneType, object, NoneType)
+  @overload(NoneType, QHashedStringRef, NoneType, QTypeRevision, object, int)
+  @overload(
+      NoneType, QHashedStringRef, NoneType, QTypeRevision, object, NoneType,
+  )
+  @overload(NoneType, QHashedStringRef, NoneType, NoneType, object, int)
+  @overload(NoneType, QHashedStringRef, NoneType, NoneType, object, NoneType)
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, QTypeRevision, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, QTypeRevision, object,
+      NoneType, QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, NoneType, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QQmlType, NoneType, object, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QTypeRevision, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QTypeRevision, object,
+      NoneType, QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, object, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QQmlType, QTypeRevision, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QQmlType, QTypeRevision, object, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QQmlType, NoneType, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QQmlType, NoneType, object, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, QTypeRevision, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, QTypeRevision, object, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, NoneType, object, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, NoneType, object, NoneType,
+      QQmlType.RegistrationType,
+  )
+  def resolveType(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      type: QHashedStringRef,
+      type_return: Optional[QQmlType],
+      version_return: Optional[QTypeRevision],
+      ns_return: object,
+      errors: Optional[int] = None,
+      registrationType: QQmlType.RegistrationType = (
+          QQmlType.RegistrationType.AnyRegistrationType),
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader,
+    const QHashedStringRef &type, QQmlType *type_return, QTypeRevision
+    *version_return, QQmlImportNamespace **ns_return, QList<QQmlError>
+    *errors, QQmlType::RegistrationType registrationType, bool
+    *typeRecursionDetected) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#resolveType
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    type_return : Optional[QQmlType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    version_return : Optional[QTypeRevision]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ns_return : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    registrationType : QQmlType.RegistrationType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlType.RegistrationType.AnyRegistrationType.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'typeRecursionDetected'.
+    """
+    #  bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
+    #      QHashedStringRef &type, QQmlType *type_return, QTypeRevision
+    #      *version_return, QQmlImportNamespace **ns_return, QList<QQmlError>
+    #      *errors, QQmlType::RegistrationType registrationType, bool
+    #      *typeRecursionDetected) const
+    ns_return = self._memoryOf(ns_return, ctypes.c_void_p, True)
+    typeRecursionDetected = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QQmlImports11resolveTypeEP14QQmlTypeLoaderRK16QHashedS'
+        'tringRefP8QQmlTypeP13QTypeRevisionPP19QQmlImportNamespaceP5QListI9'
+        'QQmlErrorENS5_16RegistrationTypeEPb',
+        self._addressOf(typeLoader), self._valueOf(type),
+        self._addressOf(type_return), self._addressOf(version_return),
+        ns_return[0], errors, registrationType.value,
+        ctypes.addressof(typeRecursionDetected),
+    )
+    return given, typeRecursionDetected.value
+
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QTypeRevision, QQmlType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QTypeRevision, QQmlType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QTypeRevision, NoneType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, QTypeRevision, NoneType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QQmlType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, QQmlType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      QQmlTypeLoader, QHashedStringRef, NoneType, NoneType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QTypeRevision, QQmlType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QTypeRevision, QQmlType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QTypeRevision, NoneType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, QTypeRevision, NoneType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, QQmlType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, QQmlType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, NoneType, int,
+      QQmlType.RegistrationType,
+  )
+  @overload(
+      NoneType, QHashedStringRef, NoneType, NoneType, NoneType,
+      QQmlType.RegistrationType,
+  )
+  def resolveType(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      type: QHashedStringRef,
+      version_return: Optional[QTypeRevision],
+      type_return: Optional[QQmlType],
+      errors: Optional[int],
+      registrationType: QQmlType.RegistrationType,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader,
+    const QHashedStringRef &type, QTypeRevision *version_return, QQmlType
+    *type_return, QList<QQmlError> *errors, QQmlType::RegistrationType
+    registrationType, bool *typeRecursionDetected) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#resolveType
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    version_return : Optional[QTypeRevision]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type_return : Optional[QQmlType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    registrationType : QQmlType.RegistrationType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'typeRecursionDetected'.
+    """
+    #  bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
+    #      QHashedStringRef &type, QTypeRevision *version_return, QQmlType
+    #      *type_return, QList<QQmlError> *errors, QQmlType::RegistrationType
+    #      registrationType, bool *typeRecursionDetected) const
+    typeRecursionDetected = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QQmlImports11resolveTypeEP14QQmlTypeLoaderRK16QHashedS'
+        'tringRefP13QTypeRevisionP8QQmlTypeP5QListI9QQmlErrorENS7_16Registr'
+        'ationTypeEPb',
+        self._addressOf(typeLoader), self._valueOf(type),
+        self._addressOf(version_return), self._addressOf(type_return),
+        errors, registrationType.value,
+        ctypes.addressof(typeRecursionDetected),
+    )
+    return given, typeRecursionDetected.value
+
   def resolvedScripts(self) -> QList[ScriptReference]:
     """
     Calls Qt's 'QList<ScriptReference> QQmlImports::resolvedScripts() const'.
@@ -1378,6 +1673,352 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlTypeLoader, QString, int)
+  @overload(QQmlTypeLoader, QString, NoneType)
+  @overload(QQmlTypeLoader, NoneType, int)
+  @overload(QQmlTypeLoader, NoneType, NoneType)
+  @overload(NoneType, QString, int)
+  @overload(NoneType, QString, NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def addImplicitImport(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      localQmldir: Optional[QString],
+      errors: Optional[int],
+  ) -> QTypeRevision:
+    """
+    Calls Qt's 'QTypeRevision QQmlImports::addImplicitImport(QQmlTypeLoader
+    *typeLoader, QString *localQmldir, QList<QQmlError> *errors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#addImplicitImport
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    localQmldir : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+    """
+    #  QTypeRevision QQmlImports::addImplicitImport(QQmlTypeLoader
+    #      *typeLoader, QString *localQmldir, QList<QQmlError> *errors)
+    address = self.uglySide.call(
+        'ritual_ZN11QQmlImports17addImplicitImportEP14QQmlTypeLoaderP7QStri'
+        'ngP5QListI9QQmlErrorE',
+        self._addressOf(typeLoader), self._addressOf(localQmldir), errors,
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteOwning(address)
+
+  @overload(QQmlImportInstance, str, QUrl)
+  @overload(NoneType, str, QUrl)
+  def addInlineComponentImport(
+      self,
+      importInstance: Optional[QQmlImportInstance],
+      name: str,
+      importUrl: QUrl,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlImports::addInlineComponentImport(QQmlImportInstance
+    *const importInstance, const QString &name, const QUrl &importUrl)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlimports.html#addInlineComponentImport
+
+    Parameters
+    ----------
+
+    importInstance : Optional[QQmlImportInstance]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    importUrl : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+    """
+    #  bool QQmlImports::addInlineComponentImport(QQmlImportInstance *const
+    #      importInstance, const QString &name, const QUrl &importUrl)
+    return self.uglySide.call(
+        'ritual_ZN11QQmlImports24addInlineComponentImportEP18QQmlImportInst'
+        'anceRK7QStringRK4QUrl',
+        self._addressOf(importInstance), name, self._valueOf(importUrl),
+    )
+
+  @overload(
+      QQmlTypeLoader, str, str, QTypeRevision, ImportFlags, int, QString,
+      int,
+  )
+  @overload(
+      QQmlTypeLoader, str, str, QTypeRevision, ImportFlags, int, QString,
+      NoneType,
+  )
+  @overload(
+      QQmlTypeLoader, str, str, QTypeRevision, ImportFlags, int, NoneType,
+      int,
+  )
+  @overload(
+      QQmlTypeLoader, str, str, QTypeRevision, ImportFlags, int, NoneType,
+      NoneType,
+  )
+  @overload(
+      NoneType, str, str, QTypeRevision, ImportFlags, int, QString, int,
+  )
+  @overload(
+      NoneType, str, str, QTypeRevision, ImportFlags, int, QString, NoneType,
+  )
+  @overload(
+      NoneType, str, str, QTypeRevision, ImportFlags, int, NoneType, int,
+  )
+  @overload(
+      NoneType, str, str, QTypeRevision, ImportFlags, int, NoneType,
+      NoneType,
+  )
+  def addFileImport(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      uri: str,
+      prefix: str,
+      requestedVersion: QTypeRevision,
+      flags: ImportFlags,
+      precedence: int,
+      localQmldir: Optional[QString],
+      errors: Optional[int],
+  ) -> QTypeRevision:
+    """
+    Calls Qt's 'QTypeRevision QQmlImports::addFileImport(QQmlTypeLoader
+    *typeLoader, const QString &uri, const QString &prefix, QTypeRevision
+    requestedVersion, ImportFlags flags, quint8 precedence, QString
+    *localQmldir, QList<QQmlError> *errors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#addFileImport
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call.
+
+    requestedVersion : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    flags : ImportFlags
+      Passed on as its number.
+
+    precedence : int
+      Passed on as it is.
+
+    localQmldir : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+    """
+    #  QTypeRevision QQmlImports::addFileImport(QQmlTypeLoader *typeLoader,
+    #      const QString &uri, const QString &prefix, QTypeRevision
+    #      requestedVersion, ImportFlags flags, quint8 precedence, QString
+    #      *localQmldir, QList<QQmlError> *errors)
+    address = self.uglySide.call(
+        'ritual_ZN11QQmlImports13addFileImportEP14QQmlTypeLoaderRK7QStringS'
+        '4_13QTypeRevision6QFlagsINS_10ImportFlagEEhPS2_P5QListI9QQmlErrorE',
+        self._addressOf(typeLoader), uri, prefix,
+        self._valueOf(requestedVersion), flags.value, precedence,
+        self._addressOf(localQmldir), errors,
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteOwning(address)
+
+  @overload(
+      QQmlTypeLoader, str, str, QTypeRevision, str, str, ImportFlags, int,
+      int,
+  )
+  @overload(
+      QQmlTypeLoader, str, str, QTypeRevision, str, str, ImportFlags, int,
+      NoneType,
+  )
+  @overload(
+      NoneType, str, str, QTypeRevision, str, str, ImportFlags, int, int,
+  )
+  @overload(
+      NoneType, str, str, QTypeRevision, str, str, ImportFlags, int,
+      NoneType,
+  )
+  def addLibraryImport(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      uri: str,
+      prefix: str,
+      requestedVersion: QTypeRevision,
+      qmldirIdentifier: str,
+      qmldirUrl: str,
+      flags: ImportFlags,
+      precedence: int,
+      errors: Optional[int],
+  ) -> QTypeRevision:
+    """
+    Calls Qt's 'QTypeRevision QQmlImports::addLibraryImport(QQmlTypeLoader
+    *typeLoader, const QString &uri, const QString &prefix, QTypeRevision
+    requestedVersion, const QString &qmldirIdentifier, const QString
+    &qmldirUrl, ImportFlags flags, quint8 precedence, QList<QQmlError>
+    *errors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#addLibraryImport
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call.
+
+    requestedVersion : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    qmldirIdentifier : str
+      Passed on as it is: a QString is made of it for the call.
+
+    qmldirUrl : str
+      Passed on as it is: a QString is made of it for the call.
+
+    flags : ImportFlags
+      Passed on as its number.
+
+    precedence : int
+      Passed on as it is.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+    """
+    #  QTypeRevision QQmlImports::addLibraryImport(QQmlTypeLoader
+    #      *typeLoader, const QString &uri, const QString &prefix,
+    #      QTypeRevision requestedVersion, const QString &qmldirIdentifier,
+    #      const QString &qmldirUrl, ImportFlags flags, quint8 precedence,
+    #      QList<QQmlError> *errors)
+    address = self.uglySide.call(
+        'ritual_ZN11QQmlImports16addLibraryImportEP14QQmlTypeLoaderRK7QStri'
+        'ngS4_13QTypeRevisionS4_S4_6QFlagsINS_10ImportFlagEEhP5QListI9QQmlE'
+        'rrorE',
+        self._addressOf(typeLoader), uri, prefix,
+        self._valueOf(requestedVersion), qmldirIdentifier, qmldirUrl,
+        flags.value, precedence, errors,
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteOwning(address)
+
+  @overload(QQmlTypeLoader, str, QTypeRevision, str, str, str, int)
+  @overload(QQmlTypeLoader, str, QTypeRevision, str, str, str, NoneType)
+  @overload(NoneType, str, QTypeRevision, str, str, str, int)
+  @overload(NoneType, str, QTypeRevision, str, str, str, NoneType)
+  def updateQmldirContent(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      uri: str,
+      version: QTypeRevision,
+      prefix: str,
+      qmldirIdentifier: str,
+      qmldirUrl: str,
+      errors: Optional[int],
+  ) -> QTypeRevision:
+    """
+    Calls Qt's 'QTypeRevision QQmlImports::updateQmldirContent(QQmlTypeLoader
+    *typeLoader, const QString &uri, QTypeRevision version, const QString
+    &prefix, const QString &qmldirIdentifier, const QString &qmldirUrl,
+    QList<QQmlError> *errors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlimports.html#updateQmldirContent
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call.
+
+    qmldirIdentifier : str
+      Passed on as it is: a QString is made of it for the call.
+
+    qmldirUrl : str
+      Passed on as it is: a QString is made of it for the call.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+    """
+    #  QTypeRevision QQmlImports::updateQmldirContent(QQmlTypeLoader
+    #      *typeLoader, const QString &uri, QTypeRevision version, const
+    #      QString &prefix, const QString &qmldirIdentifier, const QString
+    #      &qmldirUrl, QList<QQmlError> *errors)
+    address = self.uglySide.call(
+        'ritual_ZN11QQmlImports19updateQmldirContentEP14QQmlTypeLoaderRK7QS'
+        'tring13QTypeRevisionS4_S4_S4_P5QListI9QQmlErrorE',
+        self._addressOf(typeLoader), uri, self._valueOf(version), prefix,
+        qmldirIdentifier, qmldirUrl, errors,
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteOwning(address)
+
   @overload(QQmlTypeNameCache)
   @overload(NoneType)
   def populateCache(self, cache: Optional[QQmlTypeNameCache]) -> None:
@@ -1429,6 +2070,76 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     from . import QQmlImportNamespace
     return QQmlImportNamespace._cuteAt(address)
 
+  @overload(
+      QQmlTypeLoader, str, QTypeRevision, QQmlTypeLoaderQmldirContent, int,
+  )
+  @overload(
+      QQmlTypeLoader, str, QTypeRevision, QQmlTypeLoaderQmldirContent,
+      NoneType,
+  )
+  @overload(QQmlTypeLoader, str, QTypeRevision, NoneType, int)
+  @overload(QQmlTypeLoader, str, QTypeRevision, NoneType, NoneType)
+  @overload(NoneType, str, QTypeRevision, QQmlTypeLoaderQmldirContent, int)
+  @overload(
+      NoneType, str, QTypeRevision, QQmlTypeLoaderQmldirContent, NoneType,
+  )
+  @overload(NoneType, str, QTypeRevision, NoneType, int)
+  @overload(NoneType, str, QTypeRevision, NoneType, NoneType)
+  def importExtension(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      uri: str,
+      version: QTypeRevision,
+      qmldir: Optional[QQmlTypeLoaderQmldirContent],
+      errors: Optional[int],
+  ) -> QTypeRevision:
+    """
+    Calls Qt's 'QTypeRevision QQmlImports::importExtension(QQmlTypeLoader
+    *typeLoader, const QString &uri, QTypeRevision version, const
+    QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#importExtension
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    qmldir : Optional[QQmlTypeLoaderQmldirContent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+    """
+    #  QTypeRevision QQmlImports::importExtension(QQmlTypeLoader *typeLoader,
+    #      const QString &uri, QTypeRevision version, const
+    #      QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)
+    address = self.uglySide.call(
+        'ritual_ZN11QQmlImports15importExtensionEP14QQmlTypeLoaderRK7QStrin'
+        'g13QTypeRevisionPK27QQmlTypeLoaderQmldirContentP5QListI9QQmlErrorE',
+        self._addressOf(typeLoader), uri, self._valueOf(version),
+        self._addressOf(qmldir), errors,
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteOwning(address)
+
   @overload(QQmlTypeLoaderQmldirContent, QTypeRevision)
   def registerBuiltinModuleTypes(
       self,
@@ -1459,6 +2170,60 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QQmlImports26registerBuiltinModuleTypesERK27QQmlTypeLoa'
         'derQmldirContent13QTypeRevision',
         self._valueOf(qmldir), self._valueOf(version),
+    )
+
+  @overload(QQmlTypeLoader, str, str, QQmlTypeLoaderQmldirContent, int)
+  @overload(QQmlTypeLoader, str, str, QQmlTypeLoaderQmldirContent, NoneType)
+  @overload(QQmlTypeLoader, str, str, NoneType, int)
+  @overload(QQmlTypeLoader, str, str, NoneType, NoneType)
+  @overload(NoneType, str, str, QQmlTypeLoaderQmldirContent, int)
+  @overload(NoneType, str, str, QQmlTypeLoaderQmldirContent, NoneType)
+  @overload(NoneType, str, str, NoneType, int)
+  @overload(NoneType, str, str, NoneType, NoneType)
+  def getQmldirContent(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      qmldirIdentifier: str,
+      uri: str,
+      qmldir: Optional[QQmlTypeLoaderQmldirContent],
+      errors: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlImports::getQmldirContent(QQmlTypeLoader
+    *typeLoader, const QString &qmldirIdentifier, const QString &uri,
+    QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#getQmldirContent
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    qmldirIdentifier : str
+      Passed on as it is: a QString is made of it for the call.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    qmldir : Optional[QQmlTypeLoaderQmldirContent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QQmlImports::getQmldirContent(QQmlTypeLoader *typeLoader, const
+    #      QString &qmldirIdentifier, const QString &uri,
+    #      QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)
+    return self.uglySide.call(
+        'ritual_ZN11QQmlImports16getQmldirContentEP14QQmlTypeLoaderRK7QStri'
+        'ngS4_P27QQmlTypeLoaderQmldirContentP5QListI9QQmlErrorE',
+        self._addressOf(typeLoader), qmldirIdentifier, uri,
+        self._addressOf(qmldir), errors,
     )
 
   @overload(str, QQmlTypeLoader)
@@ -1498,38 +2263,6 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def addFileImport(*__, **_) -> Never:
-    """
-    Qt's 'QTypeRevision QQmlImports::addFileImport(QQmlTypeLoader
-    *typeLoader, const QString &uri, const QString &prefix, QTypeRevision
-    requestedVersion, ImportFlags flags, quint8 precedence, QString
-    *localQmldir, QList<QQmlError> *errors)': names 'QList<QQmlError>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.addFileImport' has no cute function yet. Qt's "
-        "'QTypeRevision QQmlImports::addFileImport(QQmlTypeLoader "
-        "*typeLoader, const QString &uri, const QString &prefix, "
-        "QTypeRevision requestedVersion, ImportFlags flags, quint8 "
-        "precedence, QString *localQmldir, QList<QQmlError> *errors)': "
-        "names 'QList<QQmlError>', which has no cute class yet.")
-
-  @staticmethod
-  def addImplicitImport(*__, **_) -> Never:
-    """
-    Qt's 'QTypeRevision QQmlImports::addImplicitImport(QQmlTypeLoader
-    *typeLoader, QString *localQmldir, QList<QQmlError> *errors)': leans on
-    'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.addImplicitImport' has no cute function yet. Qt's "
-        "'QTypeRevision QQmlImports::addImplicitImport(QQmlTypeLoader "
-        "*typeLoader, QString *localQmldir, QList<QQmlError> *errors)': "
-        "leans on 'lcQmlImport()', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
   def addImportToNamespace(*__, **_) -> Never:
     """
     Qt's 'QQmlImports::addImportToNamespace': a template: a pattern and no
@@ -1541,38 +2274,6 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
         "single function.")
 
   @staticmethod
-  def addInlineComponentImport(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlImports::addInlineComponentImport(QQmlImportInstance
-    *const importInstance, const QString &name, const QUrl &importUrl)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.addInlineComponentImport' has no cute function yet. "
-        "Qt's 'bool "
-        "QQmlImports::addInlineComponentImport(QQmlImportInstance *const "
-        "importInstance, const QString &name, const QUrl &importUrl)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def addLibraryImport(*__, **_) -> Never:
-    """
-    Qt's 'QTypeRevision QQmlImports::addLibraryImport(QQmlTypeLoader
-    *typeLoader, const QString &uri, const QString &prefix, QTypeRevision
-    requestedVersion, const QString &qmldirIdentifier, const QString
-    &qmldirUrl, ImportFlags flags, quint8 precedence, QList<QQmlError>
-    *errors)': names 'QList<QQmlError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.addLibraryImport' has no cute function yet. Qt's "
-        "'QTypeRevision QQmlImports::addLibraryImport(QQmlTypeLoader "
-        "*typeLoader, const QString &uri, const QString &prefix, "
-        "QTypeRevision requestedVersion, const QString &qmldirIdentifier, "
-        "const QString &qmldirUrl, ImportFlags flags, quint8 precedence, "
-        "QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def finalizeImport(*__, **_) -> Never:
     """
     Qt's 'QQmlImports::finalizeImport': a template: a pattern and no single
@@ -1582,79 +2283,3 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
         "'QQmlImports.finalizeImport' has no cute function yet. Qt's "
         "'QQmlImports::finalizeImport': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def getQmldirContent(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlImports::getQmldirContent(QQmlTypeLoader *typeLoader,
-    const QString &qmldirIdentifier, const QString &uri,
-    QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.getQmldirContent' has no cute function yet. Qt's "
-        "'bool QQmlImports::getQmldirContent(QQmlTypeLoader *typeLoader, "
-        "const QString &qmldirIdentifier, const QString &uri, "
-        "QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)': "
-        "names 'QList<QQmlError>', which has no cute class yet.")
-
-  @staticmethod
-  def importExtension(*__, **_) -> Never:
-    """
-    Qt's 'QTypeRevision QQmlImports::importExtension(QQmlTypeLoader
-    *typeLoader, const QString &uri, QTypeRevision version, const
-    QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.importExtension' has no cute function yet. Qt's "
-        "'QTypeRevision QQmlImports::importExtension(QQmlTypeLoader "
-        "*typeLoader, const QString &uri, QTypeRevision version, const "
-        "QQmlTypeLoaderQmldirContent *qmldir, QList<QQmlError> *errors)': "
-        "names 'QList<QQmlError>', which has no cute class yet.")
-
-  @staticmethod
-  def resolveType(*__, **_) -> Never:
-    """
-    - Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
-      QHashedStringRef &type, QQmlType *type_return, QTypeRevision
-      *version_return, QQmlImportNamespace **ns_return, QList<QQmlError>
-      *errors, QQmlType::RegistrationType registrationType, bool
-      *typeRecursionDetected) const': takes a type Python has no way to hand
-      over yet.
-    - Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
-      QHashedStringRef &type, QTypeRevision *version_return, QQmlType
-      *type_return, QList<QQmlError> *errors, QQmlType::RegistrationType
-      registrationType, bool *typeRecursionDetected) const': names
-      'QList<QQmlError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.resolveType' has no cute function yet. Qt's 'bool "
-        "QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const "
-        "QHashedStringRef &type, QQmlType *type_return, QTypeRevision "
-        "*version_return, QQmlImportNamespace **ns_return, QList<QQmlError> "
-        "*errors, QQmlType::RegistrationType registrationType, bool "
-        "*typeRecursionDetected) const': takes a type Python has no way to "
-        "hand over yet. Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader "
-        "*typeLoader, const QHashedStringRef &type, QTypeRevision "
-        "*version_return, QQmlType *type_return, QList<QQmlError> *errors, "
-        "QQmlType::RegistrationType registrationType, bool "
-        "*typeRecursionDetected) const': names 'QList<QQmlError>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def updateQmldirContent(*__, **_) -> Never:
-    """
-    Qt's 'QTypeRevision QQmlImports::updateQmldirContent(QQmlTypeLoader
-    *typeLoader, const QString &uri, QTypeRevision version, const QString
-    &prefix, const QString &qmldirIdentifier, const QString &qmldirUrl,
-    QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.updateQmldirContent' has no cute function yet. Qt's "
-        "'QTypeRevision QQmlImports::updateQmldirContent(QQmlTypeLoader "
-        "*typeLoader, const QString &uri, QTypeRevision version, const "
-        "QString &prefix, const QString &qmldirIdentifier, const QString "
-        "&qmldirUrl, QList<QQmlError> *errors)': names 'QList<QQmlError>', "
-        "which has no cute class yet.")

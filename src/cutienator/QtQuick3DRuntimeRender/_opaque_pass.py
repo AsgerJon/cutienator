@@ -14,14 +14,37 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtGui import QRhiRenderPassDescriptor
+  from . import QSSGLayerRenderData, QSSGRenderContextInterface
+  from . import QSSGRenderableObjectHandle, QSSGRenderer
+  from . import QSSGRhiGraphicsPipelineState, QSSGShaderFeatures
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderableObjectHandle = WAIT['QSSGRenderableObjectHandle']
+  QSSGRenderer = WAIT['QSSGRenderer']
+  QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
+  QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class OpaquePass(QSSGRenderPass):
@@ -40,30 +63,24 @@ class OpaquePass(QSSGRenderPass):
   -----------
 
   Every function of Qt's OpaquePass that has a ritual and that Python can
-  call so far, 2 names in all: 'passType', 'resetForFrame'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's OpaquePass that Python can read are
-  attributes, 3 in all: 'sortedOpaqueObjects', 'ps', 'shaderFeatures'; see
-  the section 'NAMESPACE'.
+  call so far, 5 names in all: 'prep', 'render', 'renderPrep', 'passType',
+  'resetForFrame'. None can be made from Python: one comes out of a function
+  of another class that gives one back. The data members of Qt's OpaquePass
+  that Python can read are attributes, 3 in all: 'sortedOpaqueObjects', 'ps',
+  'shaderFeatures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void OpaquePass::prep(const QSSGRenderContextInterface &ctx,
-    QSSGLayerRenderData &data, QSSGPassKey passKey,
-    QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
-    QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedOpaqueObjects)': names 'void', which has no cute class yet.
   - Qt's 'OpaquePass::~OpaquePass()': the destructor: Python removes its C++
     OpaquePass by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  5 of the 9 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'vtable for OpaquePass', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  3 of the 9 functions Qt declares: 2 leans on 'OpaquePass; 1 Qt's library
+  has no name for it, and its code in Qt's source does not compile apart from
+  its file.
 
   What to expect
   --------------
@@ -77,13 +94,136 @@ class OpaquePass(QSSGRenderPass):
   - A function giving a OpaquePass back gives a copy the ritual made for
     Python, in a new cute OpaquePass.
   - Each name of Qt's OpaquePass that has no cute function yet, '__init__',
-    'prep', 'render', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QSSGRenderContextInterface, QSSGLayerRenderData, object,
+      QSSGRhiGraphicsPipelineState, QSSGShaderFeatures,
+      QRhiRenderPassDescriptor, QList[QSSGRenderableObjectHandle],
+  )
+  @overload(
+      QSSGRenderContextInterface, QSSGLayerRenderData, object,
+      QSSGRhiGraphicsPipelineState, QSSGShaderFeatures, NoneType,
+      QList[QSSGRenderableObjectHandle],
+  )
+  def prep(
+      ctx: QSSGRenderContextInterface,
+      data: QSSGLayerRenderData,
+      passKey: object,
+      ps: QSSGRhiGraphicsPipelineState,
+      shaderFeatures: QSSGShaderFeatures,
+      rpDesc: Optional[QRhiRenderPassDescriptor],
+      sortedOpaqueObjects: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Calls Qt's 'void OpaquePass::prep(const QSSGRenderContextInterface &ctx,
+    QSSGLayerRenderData &data, QSSGPassKey passKey,
+    QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
+    QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
+    &sortedOpaqueObjects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/opaquepass.html#prep
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    passKey : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    rpDesc : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sortedOpaqueObjects : QList[QSSGRenderableObjectHandle]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void OpaquePass::prep(const QSSGRenderContextInterface &ctx,
+    #      QSSGLayerRenderData &data, QSSGPassKey passKey,
+    #      QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures
+    #      shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const
+    #      QSSGRenderableObjectList &sortedOpaqueObjects)
+    passKey = CuteMixin._memoryOf(passKey, None, True)
+    Rituals.call(
+        'ritual_ZN10OpaquePass4prepERK26QSSGRenderContextInterfaceR19QSSGLa'
+        'yerRenderDataPvR28QSSGRhiGraphicsPipelineState18QSSGShaderFeatures'
+        'P24QRhiRenderPassDescriptorRK5QListI26QSSGRenderableObjectHandleE',
+        CuteMixin._addressOf(ctx), CuteMixin._addressOf(data), passKey[0],
+        CuteMixin._addressOf(ps), CuteMixin._valueOf(shaderFeatures),
+        CuteMixin._addressOf(rpDesc),
+        CuteMixin._valueOf(sortedOpaqueObjects),
+    )
+
+  @staticmethod
+  @overload(
+      QSSGRenderContextInterface, QSSGRhiGraphicsPipelineState,
+      QList[QSSGRenderableObjectHandle],
+  )
+  def render(
+      ctx: QSSGRenderContextInterface,
+      ps: QSSGRhiGraphicsPipelineState,
+      sortedOpaqueObjects: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Calls Qt's 'void OpaquePass::render(const QSSGRenderContextInterface
+    &ctx, const QSSGRhiGraphicsPipelineState &ps, const
+    QSSGRenderableObjectList &sortedOpaqueObjects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/opaquepass.html#render
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+
+    sortedOpaqueObjects : QList[QSSGRenderableObjectHandle]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void OpaquePass::render(const QSSGRenderContextInterface &ctx, const
+    #      QSSGRhiGraphicsPipelineState &ps, const QSSGRenderableObjectList
+    #      &sortedOpaqueObjects)
+    Rituals.call(
+        'ritual_ZN10OpaquePass6renderERK26QSSGRenderContextInterfaceRK28QSS'
+        'GRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandleE',
+        CuteMixin._addressOf(ctx), CuteMixin._valueOf(ps),
+        CuteMixin._valueOf(sortedOpaqueObjects),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,19 +385,20 @@ class OpaquePass(QSSGRenderPass):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'OpaquePass::OpaquePass()': leans on 'vtable for OpaquePass',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+    - Qt's 'OpaquePass::OpaquePass()': leans on
+      'OpaquePass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'OpaquePass::OpaquePass(const OpaquePass &other)': leans on
-      'vtable for OpaquePass', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+      'OpaquePass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'OpaquePass.__init__' has no cute function yet. Qt's "
-        "'OpaquePass::OpaquePass()': leans on 'vtable for OpaquePass', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's 'OpaquePass::OpaquePass(const "
-        "OpaquePass &other)': leans on 'vtable for OpaquePass', which Qt's "
+        "'OpaquePass::OpaquePass()': leans on "
+        "'OpaquePass::renderPass(QSSGRenderer&)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'OpaquePass::OpaquePass(const OpaquePass &other)': "
+        "leans on 'OpaquePass::renderPass(QSSGRenderer&)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
 
@@ -281,6 +422,37 @@ class OpaquePass(QSSGRenderPass):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void OpaquePass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/opaquepass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void OpaquePass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN10OpaquePass10renderPrepER12QSSGRendererR19QSSGLayerRende'
+        'rData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
+
   def resetForFrame(self) -> None:
     """
     Calls Qt's 'void OpaquePass::resetForFrame()'.
@@ -289,38 +461,3 @@ class OpaquePass(QSSGRenderPass):
     """
     #  void OpaquePass::resetForFrame()
     self.uglySide.call('ritual_ZN10OpaquePass13resetForFrameEv')
-
-  @staticmethod
-  def prep(*__, **_) -> Never:
-    """
-    Qt's 'void OpaquePass::prep(const QSSGRenderContextInterface &ctx,
-    QSSGLayerRenderData &data, QSSGPassKey passKey,
-    QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
-    QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedOpaqueObjects)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'OpaquePass.prep' has no cute function yet. Qt's 'void "
-        "OpaquePass::prep(const QSSGRenderContextInterface &ctx, "
-        "QSSGLayerRenderData &data, QSSGPassKey passKey, "
-        "QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures "
-        "shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const "
-        "QSSGRenderableObjectList &sortedOpaqueObjects)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def render(*__, **_) -> Never:
-    """
-    Qt's 'void OpaquePass::render(const QSSGRenderContextInterface &ctx,
-    const QSSGRhiGraphicsPipelineState &ps, const QSSGRenderableObjectList
-    &sortedOpaqueObjects)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'const QSSGRenderContextInterface'.
-    """
-    raise NotImplementedError(
-        "'OpaquePass.render' has no cute function yet. Qt's 'void "
-        "OpaquePass::render(const QSSGRenderContextInterface &ctx, const "
-        "QSSGRhiGraphicsPipelineState &ps, const QSSGRenderableObjectList "
-        "&sortedOpaqueObjects)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'const QSSGRenderContextInterface'.")

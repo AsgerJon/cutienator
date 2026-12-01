@@ -43,16 +43,16 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStatusNotifierItemAdaptor that has a ritual and
-  that Python can call so far, 25 names in all: 'metaObject',
-  'attentionIconName', 'attentionMovieName', 'category', 'iconName', 'id',
-  'itemIsMenu', 'menu', 'overlayIconName', 'overlayIconPixmap', 'status',
-  'title', 'toolTip', 'Activate', 'ContextMenu', 'ProvideXdgActivationToken',
-  'Scroll', 'SecondaryActivate', 'NewAttentionIcon', 'NewIcon',
-  'NewOverlayIcon', 'NewMenu', 'NewStatus', 'NewTitle', 'NewToolTip'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QStatusNotifierItemAdaptor that
-  Python can read are attributes, 1 in all: 'm_trayIcon'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 27 names in all: 'metaObject',
+  'attentionIconName', 'attentionIconPixmap', 'attentionMovieName',
+  'category', 'iconName', 'iconPixmap', 'id', 'itemIsMenu', 'menu',
+  'overlayIconName', 'overlayIconPixmap', 'status', 'title', 'toolTip',
+  'Activate', 'ContextMenu', 'ProvideXdgActivationToken', 'Scroll',
+  'SecondaryActivate', 'NewAttentionIcon', 'NewIcon', 'NewOverlayIcon',
+  'NewMenu', 'NewStatus', 'NewTitle', 'NewToolTip'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QStatusNotifierItemAdaptor that Python can read
+  are attributes, 1 in all: 'm_trayIcon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,8 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 34 functions Qt declares: 2 not a gap; 2 leans on
-  'QStatusNotifierItemAdaptor; 2 leans on 'iconToQXdgDBusImageVector(QIcon
-  const&)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken.
+  4 of the 34 functions Qt declares: 2 not a gap; 2 leans on
+  'QStatusNotifierItemAdaptor.
 
   What to expect
   --------------
@@ -87,8 +85,8 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QStatusNotifierItemAdaptor that has no cute function
-    yet, '__init__', 'attentionIconPixmap', 'iconPixmap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +100,12 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStatusNotifierItemAdaptor'
+  #  The signals Qt declares in QStatusNotifierItemAdaptor, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'NewAttentionIcon', 'NewIcon', 'NewOverlayIcon', 'NewMenu',
+      'NewStatus', 'NewTitle', 'NewToolTip',
+  )
 
   #  A C++ QStatusNotifierItemAdaptor Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -181,6 +185,28 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK26QStatusNotifierItemAdaptor17attentionIconNameEv',
     )
 
+  def attentionIconPixmap(self) -> QList[QXdgDBusImageStruct]:
+    """
+    Calls Qt's 'QXdgDBusImageVector
+    QStatusNotifierItemAdaptor::attentionIconPixmap() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstatusnotifieritemadaptor.html
+
+    Returns
+    -------
+
+    QList[QXdgDBusImageStruct]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QXdgDBusImageVector QStatusNotifierItemAdaptor::attentionIconPixmap()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK26QStatusNotifierItemAdaptor19attentionIconPixmapEv',
+    )
+    from . import QXdgDBusImageStruct
+    return QList[QXdgDBusImageStruct]._cuteOwning(address)
+
   def attentionMovieName(self) -> str:
     """
     Calls Qt's 'QString QStatusNotifierItemAdaptor::attentionMovieName()
@@ -235,6 +261,27 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK26QStatusNotifierItemAdaptor8iconNameEv',
     )
+
+  def iconPixmap(self) -> QList[QXdgDBusImageStruct]:
+    """
+    Calls Qt's 'QXdgDBusImageVector QStatusNotifierItemAdaptor::iconPixmap()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstatusnotifieritemadaptor.html#iconPixmap
+
+    Returns
+    -------
+
+    QList[QXdgDBusImageStruct]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QXdgDBusImageVector QStatusNotifierItemAdaptor::iconPixmap() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QStatusNotifierItemAdaptor10iconPixmapEv',
+    )
+    from . import QXdgDBusImageStruct
+    return QList[QXdgDBusImageStruct]._cuteOwning(address)
 
   def id(self) -> str:
     """
@@ -653,34 +700,3 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
     """
     #  void QStatusNotifierItemAdaptor::NewToolTip()
     self.uglySide.call('ritual_ZN26QStatusNotifierItemAdaptor10NewToolTipEv')
-
-  @staticmethod
-  def attentionIconPixmap(*__, **_) -> Never:
-    """
-    Qt's 'QXdgDBusImageVector
-    QStatusNotifierItemAdaptor::attentionIconPixmap() const': leans on
-    'iconToQXdgDBusImageVector(QIcon const&)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QStatusNotifierItemAdaptor.attentionIconPixmap' has no cute "
-        "function yet. Qt's 'QXdgDBusImageVector "
-        "QStatusNotifierItemAdaptor::attentionIconPixmap() const': leans on "
-        "'iconToQXdgDBusImageVector(QIcon const&)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def iconPixmap(*__, **_) -> Never:
-    """
-    Qt's 'QXdgDBusImageVector QStatusNotifierItemAdaptor::iconPixmap()
-    const': leans on 'iconToQXdgDBusImageVector(QIcon const&)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QStatusNotifierItemAdaptor.iconPixmap' has no cute function yet. "
-        "Qt's 'QXdgDBusImageVector QStatusNotifierItemAdaptor::iconPixmap() "
-        "const': leans on 'iconToQXdgDBusImageVector(QIcon const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")

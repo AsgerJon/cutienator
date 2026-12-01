@@ -51,24 +51,19 @@ class QmlListWrapper(QV4.Object):
   -----------
 
   Every function of Qt's QV4::QmlListWrapper that has a ritual and that
-  Python can call so far, 12 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'defaultPrototype', 'create', 'createOwned', 'toVariant',
-  'toListReference', 'virtualGet', 'virtualGetLength', 'virtualPut'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 14 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'defaultPrototype', 'create',
+  'createOwned', 'toVariant', 'toListReference', 'virtualGet',
+  'virtualGetLength', 'virtualPut', 'virtualOwnPropertyKeys'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::QmlListWrapper::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'ReturnedValue QV4::QmlListWrapper::create(ExecutionEngine *engine,
     const QQmlListProperty<QObject> &prop, QMetaType propType)': names
     'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'OwnPropertyKeyIterator
-    *QV4::QmlListWrapper::virtualOwnPropertyKeys(const Object *m, Value
-    *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -91,6 +86,25 @@ class QmlListWrapper(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::QmlListWrapper::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qmllistwrapper.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::QmlListWrapper::staticVTable()
+    address = Rituals.call('ritual_ZN3QV414QmlListWrapper12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])
@@ -378,6 +392,51 @@ class QmlListWrapper(QV4.Object):
         CuteMixin._addressOf(m), CuteMixin._valueOf(id),
         CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
     )
+
+  @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::QmlListWrapper::virtualOwnPropertyKeys(const Object *m, Value
+    *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qmllistwrapper.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator
+    #      *QV4::QmlListWrapper::virtualOwnPropertyKeys(const Object *m,
+    #      Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV414QmlListWrapper22virtualOwnPropertyKeysEPKNS_6Object'
+        'EPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

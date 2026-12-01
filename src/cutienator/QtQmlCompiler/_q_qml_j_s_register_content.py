@@ -16,16 +16,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QQmlJSMetaEnum, QQmlJSMetaMethod, QQmlJSMetaProperty
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
@@ -49,7 +54,9 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   'conversionResultScope', 'conversionOrigins', 'isMethodCall', 'methodCall',
   'isJavaScriptReturnValue', 'attacher', 'attachee', 'scope', 'storage',
   'original', 'shadowed', 'id', '__eq__', '__ne__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlJSRegisterContent that Python can read are attributes, 1 in all: 'd';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,15 +81,12 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     const': gives a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSRegisterContent::conversionResultType()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QQmlJSRegisterContent::QQmlJSRegisterContent(
-    QQmlJSRegisterContentPrivate *dd)': names 'QQmlJSRegisterContentPrivate',
-    which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent::~QQmlJSRegisterContent()': the destructor:
     Python removes its C++ QQmlJSRegisterContent by it, and has no other use
     for it.
-  - Qt's 'reads the data member QQmlJSRegisterContentPrivate *
-    QQmlJSRegisterContent::d': gives 'QQmlJSRegisterContentPrivate', which
-    has no cute class yet.
+  - Qt's 'writes the data member QQmlJSRegisterContentPrivate *
+    QQmlJSRegisterContent::d': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -157,12 +161,28 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSRegisterContent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlJSRegisterContentPrivate *
+    QQmlJSRegisterContent::d'.
+    """
+    #  reads the data member QQmlJSRegisterContentPrivate *
+    #      QQmlJSRegisterContent::d
+    return self.uglySide.call('ritual_get_21QQmlJSRegisterContent1d')
 
   def isNull(self) -> bool:
     """
@@ -786,6 +806,32 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QQmlJSRegisterContentC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, dd: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSRegisterContent::QQmlJSRegisterContent(
+    QQmlJSRegisterContentPrivate *dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsregistercontent.html#QQmlJSRegisterContent
+
+    Parameters
+    ----------
+
+    dd : Optional[int]
+      The address of a 'QQmlJSRegisterContentPrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  QQmlJSRegisterContent::QQmlJSRegisterContent(
+    #      QQmlJSRegisterContentPrivate *dd)
+    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.call(
+        'ritual_ZN21QQmlJSRegisterContentC1EP28QQmlJSRegisterContentPrivate',
+        dd,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,4 +968,20 @@ QList.createKind(
     size='ritual_list_size_QQmlJSRegisterContent',
     at='ritual_list_at_QQmlJSRegisterContent',
     drop='ritual_list_drop_QQmlJSRegisterContent',
+)
+
+
+#  Qt's 'QHash<int, QQmlJSRegisterContent>': the QHash from a number to
+#  QQmlJSRegisterContent, which 'QHash[int, QQmlJSRegisterContent]' gives. It
+#  is completed here, in the file of the class of its values.
+QHash.createKind(
+    int, QQmlJSRegisterContent, 'value',
+    make='ritual_map_make_QHash_int_QQmlJSRegisterContent',
+    put='ritual_map_put_QHash_int_QQmlJSRegisterContent',
+    size='ritual_map_size_QHash_int_QQmlJSRegisterContent',
+    key='ritual_map_key_QHash_int_QQmlJSRegisterContent',
+    value='ritual_map_value_QHash_int_QQmlJSRegisterContent',
+    has='ritual_map_has_QHash_int_QQmlJSRegisterContent',
+    get='ritual_map_get_QHash_int_QQmlJSRegisterContent',
+    drop='ritual_map_drop_QHash_int_QQmlJSRegisterContent',
 )

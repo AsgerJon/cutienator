@@ -49,10 +49,11 @@ class QScxmlStateMachineInfo(QObject):
   -----------
 
   Every function of Qt's QScxmlStateMachineInfo that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr',
+  Python can call so far, 11 names in all: 'metaObject', 'tr',
   'stateMachine', 'stateName', 'stateParent', 'stateType',
   'initialTransition', 'transitionType', 'transitionSource',
-  'transitionEvents'. It can be made from Python, in 1 way; see '__init__'.
+  'transitionEvents', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,11 +83,9 @@ class QScxmlStateMachineInfo(QObject):
     QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
     'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
     yet.
-  - Qt's 'QScxmlStateMachineInfoPrivate *QScxmlStateMachineInfo::d_func()':
-    gives 'QScxmlStateMachineInfoPrivate', which has no cute class yet.
   - Qt's 'const QScxmlStateMachineInfoPrivate
-    *QScxmlStateMachineInfo::d_func() const': gives
-    'QScxmlStateMachineInfoPrivate', which has no cute class yet.
+    *QScxmlStateMachineInfo::d_func() const': takes in Python what
+    'QScxmlStateMachineInfoPrivate *QScxmlStateMachineInfo::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -196,6 +195,9 @@ class QScxmlStateMachineInfo(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachineInfo'
+  #  The signals Qt declares in QScxmlStateMachineInfo, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('statesEntered', 'statesExited', 'transitionsTriggered')
 
   #  What C++ makes a QScxmlStateMachineInfo of, unasked, where a
   #  QScxmlStateMachineInfo is taken: the one argument of each constructor Qt
@@ -494,6 +496,23 @@ class QScxmlStateMachineInfo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QScxmlStateMachineInfoPrivate
+    *QScxmlStateMachineInfo::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QScxmlStateMachineInfoPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QScxmlStateMachineInfoPrivate *QScxmlStateMachineInfo::d_func()
+    return self.uglySide.call('ritual_ZN22QScxmlStateMachineInfo6d_funcEv')
 
   @staticmethod
   def allStates(*__, **_) -> Never:

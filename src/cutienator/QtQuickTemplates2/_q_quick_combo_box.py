@@ -66,7 +66,7 @@ class QQuickComboBox(QQuickControl):
   -----------
 
   Every function of Qt's QQuickComboBox that has a ritual and that Python can
-  call so far, 104 names in all: 'metaObject', 'tr', 'count', 'model',
+  call so far, 105 names in all: 'metaObject', 'tr', 'count', 'model',
   'setModel', 'delegateModel', 'isPressed', 'setPressed', 'highlightedIndex',
   'currentIndex', 'setCurrentIndex', 'currentText', 'displayText',
   'setDisplayText', 'resetDisplayText', 'textRole', 'setTextRole',
@@ -94,8 +94,8 @@ class QQuickComboBox(QQuickControl):
   'keyPressEvent', 'keyReleaseEvent', 'wheelEvent', 'event',
   'componentComplete', 'itemChange', 'fontChange', 'contentItemChange',
   'localeChange', 'defaultFont', 'accessibleRole',
-  'accessibilityActiveChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'accessibilityActiveChanged', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,10 +106,8 @@ class QQuickComboBox(QQuickControl):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickComboBox::~QQuickComboBox()': the destructor: Python never
     removes a C++ QQuickComboBox.
-  - Qt's 'QQuickComboBoxPrivate *QQuickComboBox::d_func()': gives
-    'QQuickComboBoxPrivate', which has no cute class yet.
-  - Qt's 'const QQuickComboBoxPrivate *QQuickComboBox::d_func() const': gives
-    'QQuickComboBoxPrivate', which has no cute class yet.
+  - Qt's 'const QQuickComboBoxPrivate *QQuickComboBox::d_func() const': takes
+    in Python what 'QQuickComboBoxPrivate *QQuickComboBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -199,6 +197,21 @@ class QQuickComboBox(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickComboBox'
+  #  The signals Qt declares in QQuickComboBox, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activated', 'highlighted', 'countChanged', 'modelChanged',
+      'delegateModelChanged', 'pressedChanged', 'highlightedIndexChanged',
+      'currentIndexChanged', 'currentTextChanged', 'displayTextChanged',
+      'textRoleChanged', 'delegateChanged', 'indicatorChanged',
+      'popupChanged', 'flatChanged', 'accepted', 'downChanged',
+      'editableChanged', 'editTextChanged', 'validatorChanged',
+      'inputMethodHintsChanged', 'inputMethodComposingChanged',
+      'acceptableInputChanged', 'implicitIndicatorWidthChanged',
+      'implicitIndicatorHeightChanged', 'valueRoleChanged',
+      'currentValueChanged', 'selectTextByMouseChanged',
+      'implicitContentWidthPolicyChanged', 'highlightOnHoverChanged',
+  )
 
   #  A C++ QQuickComboBox Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1901,3 +1914,19 @@ class QQuickComboBox(QQuickControl):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickComboBox26accessibilityActiveChangedEb'
     self.uglySide.call(ritual, active)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickComboBoxPrivate *QQuickComboBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcombobox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickComboBoxPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickComboBoxPrivate *QQuickComboBox::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickComboBox6d_funcEv')

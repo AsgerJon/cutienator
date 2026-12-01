@@ -63,9 +63,9 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   'particleShaderCollectionFile', 'initBakerForPersistentUse'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QSSGShaderCache that Python can read are
-  attributes, 5 in all: 'm_rhiContext', 'm_insertStr', 'm_cacheKeyStr',
-  'm_persistentShaderStorageFileName', 'm_builtInShaders'; see the section
-  'NAMESPACE'.
+  attributes, 6 in all: 'm_rhiContext', 'm_insertStr', 'm_cacheKeyStr',
+  'm_initBaker', 'm_persistentShaderStorageFileName', 'm_builtInShaders'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,8 +95,8 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     stageFlags, const QSSGUserShaderAugmentation &shaderAugmentation, int
     viewCount, bool perTargetCompilation)': gives a type Python has no way to
     take yet.
-  - Qt's 'reads the data member InitBakerFunc QSSGShaderCache::m_initBaker':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member InitBakerFunc QSSGShaderCache::m_initBaker':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -256,6 +256,7 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   m_rhiContext = Field()
   m_insertStr = Field()
   m_cacheKeyStr = Field()
+  m_initBaker = Field()
   m_persistentShaderStorageFileName = Field()
   m_builtInShaders = Field()
 
@@ -304,6 +305,15 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @m_initBaker.GET
+  def _getM_initBaker(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSSGShaderCache::InitBakerFunc
+    QSSGShaderCache::m_initBaker'.
+    """
+    #  reads the data member InitBakerFunc QSSGShaderCache::m_initBaker
+    return self.uglySide.call('ritual_get_15QSSGShaderCache11m_initBaker')
 
   @m_persistentShaderStorageFileName.GET
   def _getM_persistentShaderStorageFileName(self) -> str:

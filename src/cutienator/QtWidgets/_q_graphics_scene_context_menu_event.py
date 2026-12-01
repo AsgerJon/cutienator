@@ -18,6 +18,8 @@ from ..QtCore import Qt, QEvent
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,9 +42,9 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneContextMenuEvent that has a ritual and
-  that Python can call so far, 10 names in all: 'pos', 'setPos', 'scenePos',
+  that Python can call so far, 11 names in all: 'pos', 'setPos', 'scenePos',
   'setScenePos', 'screenPos', 'setScreenPos', 'modifiers', 'setModifiers',
-  'reason', 'setReason'. It can be made from Python, in 1 way; see
+  'reason', 'setReason', 'd_func'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -51,12 +53,10 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
   - Qt's 'QGraphicsSceneContextMenuEvent::~QGraphicsSceneContextMenuEvent()':
     the destructor: Python never removes a C++
     QGraphicsSceneContextMenuEvent.
-  - Qt's 'QGraphicsSceneContextMenuEventPrivate
-    *QGraphicsSceneContextMenuEvent::d_func()': gives
-    'QGraphicsSceneContextMenuEventPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsSceneContextMenuEventPrivate
-    *QGraphicsSceneContextMenuEvent::d_func() const': gives
-    'QGraphicsSceneContextMenuEventPrivate', which has no cute class yet.
+    *QGraphicsSceneContextMenuEvent::d_func() const': takes in Python what
+    'QGraphicsSceneContextMenuEventPrivate
+    *QGraphicsSceneContextMenuEvent::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -390,3 +390,24 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsSceneContextMenuEventPrivate
+    *QGraphicsSceneContextMenuEvent::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenecontextmenuevent.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsSceneContextMenuEventPrivate *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QGraphicsSceneContextMenuEventPrivate
+    #      *QGraphicsSceneContextMenuEvent::d_func()
+    return self.uglySide.call(
+        'ritual_ZN30QGraphicsSceneContextMenuEvent6d_funcEv',
+    )

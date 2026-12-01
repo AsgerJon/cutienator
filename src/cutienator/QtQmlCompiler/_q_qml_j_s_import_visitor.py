@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from ..QtQml import QQmlJS
@@ -28,12 +29,14 @@ from . import QQmlSA, QQmlJSImporter, QQmlJSScope
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlJSAnnotation, QQmlJSLogger, QQmlJSMetaPropertyBinding
-  from . import QQmlJSResourceFileMapper, QQmlJSScopesById
+  from . import QQmlJSAnnotation, QQmlJSFixSuggestion, QQmlJSLogger
+  from . import QQmlJSMetaPropertyBinding, QQmlJSResourceFileMapper
+  from . import QQmlJSScopesById
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQmlJSFixSuggestion = WAIT['QQmlJSFixSuggestion']
   QQmlJSLogger = WAIT['QQmlJSLogger']
   QQmlJSMetaPropertyBinding = WAIT['QQmlJSMetaPropertyBinding']
   QQmlJSResourceFileMapper = WAIT['QQmlJSResourceFileMapper']
@@ -55,27 +58,31 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   -----------
 
   Every function of Qt's QQmlJSImportVisitor that has a ritual and that
-  Python can call so far, 41 names in all: 'logger', 'imports',
-  'addressableScopes', 'implicitImportDirectory', 'importer',
-  'seenModuleQualifiers', 'visit', 'endVisit', 'throwRecursionDepthError',
-  'createAttachedAndGroupedScopes', 'openAttachedAndGroupedScopes',
-  'forgetFunctionExpression', 'populateRuntimeFunctionIndicesForDocument',
-  'enterEnvironment', 'enterEnvironmentNonUnique', 'leaveEnvironment',
-  'parseAnnotations', 'setAllBindings', 'addDefaultProperties',
-  'processDefaultProperties', 'processPropertyBindings',
-  'checkRequiredProperties', 'processPropertyTypes', 'processMethodTypes',
+  Python can call so far, 44 names in all: 'logger', 'imports',
+  'addressableScopes', 'knownUnresolvedTypes', 'implicitImportDirectory',
+  'importer', 'seenModuleQualifiers', 'visit', 'endVisit',
+  'throwRecursionDepthError', 'createAttachedAndGroupedScopes',
+  'openAttachedAndGroupedScopes', 'forgetFunctionExpression',
+  'populateRuntimeFunctionIndicesForDocument', 'enterEnvironment',
+  'enterEnvironmentNonUnique', 'leaveEnvironment',
+  'warnMissingPropertyForBinding', 'parseAnnotations', 'setAllBindings',
+  'addDefaultProperties', 'processDefaultProperties',
+  'processPropertyBindings', 'checkRequiredProperties',
+  'processPropertyTypes', 'processMethodTypes',
   'processPropertyBindingObjects', 'flushPendingSignalParameters',
-  'rootScopeIsValid', 'isImportPrefix', 'importBaseModules',
-  'resolveAliases', 'populatePropertyAliases', 'resolveGroupProperties',
-  'handleIdDeclaration', 'handleLiteralBinding',
+  'rootScopeIsValid', 'parseBindingExpression', 'isImportPrefix',
+  'importBaseModules', 'resolveAliases', 'populatePropertyAliases',
+  'resolveGroupProperties', 'handleIdDeclaration', 'handleLiteralBinding',
   'visitFunctionExpressionHelper', 'processImportWarnings',
   'addImportWithLocation', 'populateCurrentScope', 'enterRootScope',
   'importFromHost', 'importFromQrc'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQmlJSImportVisitor that Python
-  can read are attributes, 13 in all: 'm_implicitImportDirectory',
+  can read are attributes, 17 in all: 'm_implicitImportDirectory',
   'm_qmldirFiles', 'm_importer', 'm_logger', 'm_nextIsInlineComponent',
   'm_rootIsSingleton', 'm_scopesById', 'm_rootScopeImports', 'm_bindings',
   'm_thisScriptBindingIsJavaScript', 'm_pendingMethodAnnotations',
+  'm_pendingPropertyTypes', 'm_pendingMethodTypeAnnotations',
+  'm_pendingPropertyObjectBindings', 'm_requiredProperties',
   'm_pendingSignalHandler', 'm_seenModuleQualifiers'; see the section
   'NAMESPACE'.
 
@@ -88,9 +95,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     Python has no way to take yet.
   - Qt's 'QQmlJSLogger *QQmlJSImportVisitor::logger()': takes in Python what
     'const QQmlJSLogger *QQmlJSImportVisitor::logger() const' takes.
-  - Qt's 'QDuplicateTracker<QQmlJSScope::ConstPtr>
-    *QQmlJSImportVisitor::knownUnresolvedTypes()': gives
-    'QDuplicateTracker<QQmlJSScope::ConstPtr>', which has no cute class yet.
   - Qt's 'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
     QQmlJSImportVisitor::signalHandlers() const': gives a type Python has no
     way to take yet.
@@ -124,10 +128,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   - Qt's 'void QQmlJSImportVisitor::warnUnresolvedType(const
     QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
     has no cute class yet.
-  - Qt's 'void QQmlJSImportVisitor::warnMissingPropertyForBinding(const
-    QString &property, const QQmlJS::SourceLocation &location, const
-    std::optional<QQmlJSFixSuggestion> &fixSuggestion)': names
-    'std::optional<QQmlJSFixSuggestion>', which has no cute class yet.
   - Qt's 'void QQmlJSImportVisitor::breakInheritanceCycles(const
     QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no cute
     class yet.
@@ -140,12 +140,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   - Qt's 'void QQmlJSImportVisitor::checkForComponentTypeWithProperties(const
     QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
     no cute class yet.
-  - Qt's 'BindingExpressionParseResult
-    QQmlJSImportVisitor::parseBindingExpression(const QString &name, const
-    QQmlJS::AST::Statement *statement, const QQmlJS::AST::UiPublicMember
-    *associatedPropertyDefinition)': gives the enum
-    'QQmlJSImportVisitor::BindingExpressionParseResult', whose class cannot
-    be named here.
   - Qt's 'void QQmlJSImportVisitor::checkSignal(const QQmlJSScope::ConstPtr
     &signalScope, const QQmlJS::SourceLocation &location, const QString
     &handlerName, const QStringList &handlerParameters)': names
@@ -171,15 +165,1051 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     'addFunctionOrExpression', 'breakInheritanceCycles', 'checkCustomParser',
     'checkDeprecation', 'checkForComponentTypeWithProperties',
     'checkGroupedAndAttachedScopes', 'checkSignal', 'checkTypeResolved',
-    'knownUnresolvedTypes', 'parseBindingExpression', 'qmlTypes', 'result',
-    'safeInsertJSIdentifier', 'scopesBylocation', 'setScopeName',
-    'signalHandlers', 'synthesizeCompilationUnitRuntimeFunctionIndices',
-    'warnMissingPropertyForBinding', 'warnUnresolvedType', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'qmlTypes', 'result', 'safeInsertJSIdentifier', 'scopesBylocation',
+    'setScopeName', 'signalHandlers',
+    'synthesizeCompilationUnitRuntimeFunctionIndices', 'warnUnresolvedType',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
+
+  #  The enums Qt writes inside QQmlJSImportVisitor, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class BindingExpressionParseResult(CuteNum, scoped=True):
+    """
+    The enum 'QQmlJSImportVisitor::BindingExpressionParseResult' of Qt, with
+    the 4 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    Invalid = Kee[int](0)
+    Script = Kee[int](1)
+    Literal = Kee[int](2)
+    Translation = Kee[int](3)
+
+  class BindingForPropertyDefintion(CuteNum, scoped=True):
+    """
+    The enum 'QQmlJSImportVisitor::BindingForPropertyDefintion' of Qt, with
+    the 2 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    Yes = Kee[int](0)
+    No = Kee[int](1)
 
   #  The classes Qt writes inside QQmlJSImportVisitor, each a class in here
   #  as in C++.
+
+  class PendingMethodTypeAnnotations(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSImportVisitor::PendingMethodTypeAnnotations:
+    a plain Python object standing in front of one C++
+    QQmlJSImportVisitor::PendingMethodTypeAnnotations.
+
+    C++ hands a QQmlJSImportVisitor::PendingMethodTypeAnnotations around as a
+    copy, so every C++ QQmlJSImportVisitor::PendingMethodTypeAnnotations
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSImportVisitor::PendingMethodTypeAnnotations
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQmlJSImportVisitor::PendingMethodTypeAnnotations that
+    Python can read are attributes, 1 in all: 'methodName'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSImportVisitor::PendingMethodTypeAnnotations::
+      ~PendingMethodTypeAnnotations()': the destructor: Python removes its
+      C++ QQmlJSImportVisitor::PendingMethodTypeAnnotations by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSImportVisitor::PendingMethodTypeAnnotations is created at
+      the first use, not by
+      'QQmlJSImportVisitor::PendingMethodTypeAnnotations(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSImportVisitor::PendingMethodTypeAnnotations
+      back gives a copy the ritual made for Python, in a new cute
+      QQmlJSImportVisitor::PendingMethodTypeAnnotations.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSImportVisitor::PendingMethodTypeAnnotations'
+
+    #  Qt's '~QQmlJSImportVisitor::PendingMethodTypeAnnotations()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQmlJSImportVisitor::PendingMethodTypeAnnotations behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotationsD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQmlJSImportVisitor::PendingMethodTypeAnnotations, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    methodName = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @methodName.GET
+    def _getMethodName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSImportVisitor::PendingMethodTypeAnnotations::methodName'.
+      """
+      #  reads the data member QString
+      #      QQmlJSImportVisitor::PendingMethodTypeAnnotations::methodName
+      return self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor28PendingMethodTypeAnnotations10'
+          'methodName',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @methodName.SET
+    def _setMethodName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSImportVisitor::PendingMethodTypeAnnotations::methodName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('methodName', value, str)
+      #  writes the data member QString
+      #      QQmlJSImportVisitor::PendingMethodTypeAnnotations::methodName
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor28PendingMethodTypeAnnotations10'
+          'methodName',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PendingMethodTypeAnnotations:
+      """
+      Gives a new QQmlJSImportVisitor::PendingMethodTypeAnnotations made by
+      Qt's copy constructor: a C++
+      QQmlJSImportVisitor::PendingMethodTypeAnnotations of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSImportVisitor.PendingMethodTypeAnnotations(self)
+
+    def __deepcopy__(self, memo: dict) -> PendingMethodTypeAnnotations:
+      """As '__copy__': C++ copies a QQmlJSImportVisitor::PendingMethodTypeAnnotations whole."""
+      return QQmlJSImportVisitor.PendingMethodTypeAnnotations(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::PendingMethodTypeAnnotations::
+      PendingMethodTypeAnnotations()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-pendingmethodtypeannotations.html
+      """
+      #  QQmlJSImportVisitor::PendingMethodTypeAnnotations::
+      #      PendingMethodTypeAnnotations()
+      self._noteCreation(
+          QQmlJSImportVisitor.PendingMethodTypeAnnotations, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotations'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSImportVisitor.PendingMethodTypeAnnotations,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::PendingMethodTypeAnnotations::
+      PendingMethodTypeAnnotations(const
+      QQmlJSImportVisitor::PendingMethodTypeAnnotations &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-pendingmethodtypeannotations.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSImportVisitor.PendingMethodTypeAnnotations
+        Passed on as a value: Qt reads the C++
+        QQmlJSImportVisitor::PendingMethodTypeAnnotations, which stays
+        Python's own.
+      """
+      #  QQmlJSImportVisitor::PendingMethodTypeAnnotations::
+      #      PendingMethodTypeAnnotations(const
+      #      QQmlJSImportVisitor::PendingMethodTypeAnnotations &other)
+      self._noteCreation(
+          QQmlJSImportVisitor.PendingMethodTypeAnnotations, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotations'
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>': the
+  #  list of QQmlJSImportVisitor::PendingMethodTypeAnnotations, which
+  #  'QList[PendingMethodTypeAnnotations]' gives. It is made here, so that
+  #  there is one as soon as there can be a
+  #  QQmlJSImportVisitor::PendingMethodTypeAnnotations.
+  QList.createKind(
+      PendingMethodTypeAnnotations, 'value',
+      make='ritual_list_make_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
+      add='ritual_list_add_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
+      size='ritual_list_size_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
+      at='ritual_list_at_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
+      drop='ritual_list_drop_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
+  )
+
+  class PendingPropertyObjectBinding(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSImportVisitor::PendingPropertyObjectBinding:
+    a plain Python object standing in front of one C++
+    QQmlJSImportVisitor::PendingPropertyObjectBinding.
+
+    C++ hands a QQmlJSImportVisitor::PendingPropertyObjectBinding around as a
+    copy, so every C++ QQmlJSImportVisitor::PendingPropertyObjectBinding
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSImportVisitor::PendingPropertyObjectBinding
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQmlJSImportVisitor::PendingPropertyObjectBinding that
+    Python can read are attributes, 3 in all: 'name', 'location', 'onToken';
+    see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSImportVisitor::PendingPropertyObjectBinding::
+      ~PendingPropertyObjectBinding()': the destructor: Python removes its
+      C++ QQmlJSImportVisitor::PendingPropertyObjectBinding by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSImportVisitor::PendingPropertyObjectBinding is created at
+      the first use, not by
+      'QQmlJSImportVisitor::PendingPropertyObjectBinding(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSImportVisitor::PendingPropertyObjectBinding
+      back gives a copy the ritual made for Python, in a new cute
+      QQmlJSImportVisitor::PendingPropertyObjectBinding.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSImportVisitor::PendingPropertyObjectBinding'
+
+    #  Qt's '~QQmlJSImportVisitor::PendingPropertyObjectBinding()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQmlJSImportVisitor::PendingPropertyObjectBinding behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBindingD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQmlJSImportVisitor::PendingPropertyObjectBinding, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    location = Field()
+    onToken = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSImportVisitor::PendingPropertyObjectBinding::name'.
+      """
+      #  reads the data member QString
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding::name
+      return self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor28PendingPropertyObjectBinding4n'
+          'ame',
+      )
+
+    @location.GET
+    def _getLocation(self) -> QQmlJS.SourceLocation:
+      """
+      Reads Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSImportVisitor::PendingPropertyObjectBinding::location' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQmlJSImportVisitor::PendingPropertyObjectBinding. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QQmlJS::SourceLocation
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding::location
+      address = self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor28PendingPropertyObjectBinding8l'
+          'ocation',
+      )
+      return QQmlJS.SourceLocation._cuteInside(address, self)
+
+    @onToken.GET
+    def _getOnToken(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSImportVisitor::PendingPropertyObjectBinding::onToken'.
+      """
+      #  reads the data member bool
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding::onToken
+      return self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor28PendingPropertyObjectBinding7o'
+          'nToken',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSImportVisitor::PendingPropertyObjectBinding::name'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding::name
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor28PendingPropertyObjectBinding4n'
+          'ame',
+          value,
+      )
+
+    @location.SET
+    def _setLocation(self, value: QQmlJS.SourceLocation) -> None:
+      """
+      Writes Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSImportVisitor::PendingPropertyObjectBinding::location'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJS.SourceLocation):
+        raise TypeException('location', value, QQmlJS.SourceLocation)
+      #  writes the data member QQmlJS::SourceLocation
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding::location
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor28PendingPropertyObjectBinding8l'
+          'ocation',
+          self._valueOf(value),
+      )
+
+    @onToken.SET
+    def _setOnToken(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSImportVisitor::PendingPropertyObjectBinding::onToken'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('onToken', value, bool)
+      #  writes the data member bool
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding::onToken
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor28PendingPropertyObjectBinding7o'
+          'nToken',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PendingPropertyObjectBinding:
+      """
+      Gives a new QQmlJSImportVisitor::PendingPropertyObjectBinding made by
+      Qt's copy constructor: a C++
+      QQmlJSImportVisitor::PendingPropertyObjectBinding of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSImportVisitor.PendingPropertyObjectBinding(self)
+
+    def __deepcopy__(self, memo: dict) -> PendingPropertyObjectBinding:
+      """As '__copy__': C++ copies a QQmlJSImportVisitor::PendingPropertyObjectBinding whole."""
+      return QQmlJSImportVisitor.PendingPropertyObjectBinding(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::PendingPropertyObjectBinding::
+      PendingPropertyObjectBinding()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-pendingpropertyobjectbinding.html
+      """
+      #  QQmlJSImportVisitor::PendingPropertyObjectBinding::
+      #      PendingPropertyObjectBinding()
+      self._noteCreation(
+          QQmlJSImportVisitor.PendingPropertyObjectBinding, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBinding'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSImportVisitor.PendingPropertyObjectBinding,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::PendingPropertyObjectBinding::
+      PendingPropertyObjectBinding(const
+      QQmlJSImportVisitor::PendingPropertyObjectBinding &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-pendingpropertyobjectbinding.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSImportVisitor.PendingPropertyObjectBinding
+        Passed on as a value: Qt reads the C++
+        QQmlJSImportVisitor::PendingPropertyObjectBinding, which stays
+        Python's own.
+      """
+      #  QQmlJSImportVisitor::PendingPropertyObjectBinding::
+      #      PendingPropertyObjectBinding(const
+      #      QQmlJSImportVisitor::PendingPropertyObjectBinding &other)
+      self._noteCreation(
+          QQmlJSImportVisitor.PendingPropertyObjectBinding, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBinding'
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>': the
+  #  list of QQmlJSImportVisitor::PendingPropertyObjectBinding, which
+  #  'QList[PendingPropertyObjectBinding]' gives. It is made here, so that
+  #  there is one as soon as there can be a
+  #  QQmlJSImportVisitor::PendingPropertyObjectBinding.
+  QList.createKind(
+      PendingPropertyObjectBinding, 'value',
+      make='ritual_list_make_QQmlJSImportVisitor__PendingPropertyObjectBinding',
+      add='ritual_list_add_QQmlJSImportVisitor__PendingPropertyObjectBinding',
+      size='ritual_list_size_QQmlJSImportVisitor__PendingPropertyObjectBinding',
+      at='ritual_list_at_QQmlJSImportVisitor__PendingPropertyObjectBinding',
+      drop='ritual_list_drop_QQmlJSImportVisitor__PendingPropertyObjectBinding',
+  )
+
+  class PendingPropertyType(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSImportVisitor::PendingPropertyType: a plain
+    Python object standing in front of one C++
+    QQmlJSImportVisitor::PendingPropertyType.
+
+    C++ hands a QQmlJSImportVisitor::PendingPropertyType around as a copy, so
+    every C++ QQmlJSImportVisitor::PendingPropertyType behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSImportVisitor::PendingPropertyType yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSImportVisitor::PendingPropertyType that Python can read are
+    attributes, 2 in all: 'name', 'location'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQmlJSImportVisitor::PendingPropertyType::~PendingPropertyType()': the
+      destructor: Python removes its C++
+      QQmlJSImportVisitor::PendingPropertyType by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSImportVisitor::PendingPropertyType is created at the
+      first use, not by 'QQmlJSImportVisitor::PendingPropertyType(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSImportVisitor::PendingPropertyType back gives
+      a copy the ritual made for Python, in a new cute
+      QQmlJSImportVisitor::PendingPropertyType.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSImportVisitor::PendingPropertyType'
+
+    #  Qt's '~QQmlJSImportVisitor::PendingPropertyType()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlJSImportVisitor::PendingPropertyType behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSImportVisitor::PendingPropertyType,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    location = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSImportVisitor::PendingPropertyType::name'.
+      """
+      #  reads the data member QString
+      #      QQmlJSImportVisitor::PendingPropertyType::name
+      return self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor19PendingPropertyType4name',
+      )
+
+    @location.GET
+    def _getLocation(self) -> QQmlJS.SourceLocation:
+      """
+      Reads Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSImportVisitor::PendingPropertyType::location' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlJSImportVisitor::PendingPropertyType. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QQmlJS::SourceLocation
+      #      QQmlJSImportVisitor::PendingPropertyType::location
+      address = self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor19PendingPropertyType8location',
+      )
+      return QQmlJS.SourceLocation._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSImportVisitor::PendingPropertyType::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QQmlJSImportVisitor::PendingPropertyType::name
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor19PendingPropertyType4name',
+          value,
+      )
+
+    @location.SET
+    def _setLocation(self, value: QQmlJS.SourceLocation) -> None:
+      """
+      Writes Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSImportVisitor::PendingPropertyType::location'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJS.SourceLocation):
+        raise TypeException('location', value, QQmlJS.SourceLocation)
+      #  writes the data member QQmlJS::SourceLocation
+      #      QQmlJSImportVisitor::PendingPropertyType::location
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor19PendingPropertyType8location',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PendingPropertyType:
+      """
+      Gives a new QQmlJSImportVisitor::PendingPropertyType made by Qt's copy
+      constructor: a C++ QQmlJSImportVisitor::PendingPropertyType of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJSImportVisitor.PendingPropertyType(self)
+
+    def __deepcopy__(self, memo: dict) -> PendingPropertyType:
+      """As '__copy__': C++ copies a QQmlJSImportVisitor::PendingPropertyType whole."""
+      return QQmlJSImportVisitor.PendingPropertyType(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::PendingPropertyType::PendingPropertyType()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-pendingpropertytype.html
+      """
+      #  QQmlJSImportVisitor::PendingPropertyType::PendingPropertyType()
+      self._noteCreation(
+          QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSImportVisitor.PendingPropertyType,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::PendingPropertyType::PendingPropertyType(const
+      QQmlJSImportVisitor::PendingPropertyType &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-pendingpropertytype.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSImportVisitor.PendingPropertyType
+        Passed on as a value: Qt reads the C++
+        QQmlJSImportVisitor::PendingPropertyType, which stays Python's own.
+      """
+      #  QQmlJSImportVisitor::PendingPropertyType::PendingPropertyType(const
+      #      QQmlJSImportVisitor::PendingPropertyType &other)
+      self._noteCreation(
+          QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSImportVisitor::PendingPropertyType>': the list of
+  #  QQmlJSImportVisitor::PendingPropertyType, which
+  #  'QList[PendingPropertyType]' gives. It is made here, so that there is
+  #  one as soon as there can be a QQmlJSImportVisitor::PendingPropertyType.
+  QList.createKind(
+      PendingPropertyType, 'value',
+      make='ritual_list_make_QQmlJSImportVisitor__PendingPropertyType',
+      add='ritual_list_add_QQmlJSImportVisitor__PendingPropertyType',
+      size='ritual_list_size_QQmlJSImportVisitor__PendingPropertyType',
+      at='ritual_list_at_QQmlJSImportVisitor__PendingPropertyType',
+      drop='ritual_list_drop_QQmlJSImportVisitor__PendingPropertyType',
+  )
+
+  class RequiredProperty(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSImportVisitor::RequiredProperty: a plain
+    Python object standing in front of one C++
+    QQmlJSImportVisitor::RequiredProperty.
+
+    C++ hands a QQmlJSImportVisitor::RequiredProperty around as a copy, so
+    every C++ QQmlJSImportVisitor::RequiredProperty behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSImportVisitor::RequiredProperty yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSImportVisitor::RequiredProperty that Python can read are
+    attributes, 2 in all: 'name', 'location'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSImportVisitor::RequiredProperty::~RequiredProperty()': the
+      destructor: Python removes its C++
+      QQmlJSImportVisitor::RequiredProperty by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSImportVisitor::RequiredProperty is created at the first
+      use, not by 'QQmlJSImportVisitor::RequiredProperty(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSImportVisitor::RequiredProperty back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlJSImportVisitor::RequiredProperty.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSImportVisitor::RequiredProperty'
+
+    #  Qt's '~QQmlJSImportVisitor::RequiredProperty()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QQmlJSImportVisitor::RequiredProperty behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSImportVisitor::RequiredProperty, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
+    location = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSImportVisitor::RequiredProperty::name'.
+      """
+      #  reads the data member QString
+      #      QQmlJSImportVisitor::RequiredProperty::name
+      return self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor16RequiredProperty4name',
+      )
+
+    @location.GET
+    def _getLocation(self) -> QQmlJS.SourceLocation:
+      """
+      Reads Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSImportVisitor::RequiredProperty::location' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlJSImportVisitor::RequiredProperty. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QQmlJS::SourceLocation
+      #      QQmlJSImportVisitor::RequiredProperty::location
+      address = self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor16RequiredProperty8location',
+      )
+      return QQmlJS.SourceLocation._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSImportVisitor::RequiredProperty::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QQmlJSImportVisitor::RequiredProperty::name
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor16RequiredProperty4name', value,
+      )
+
+    @location.SET
+    def _setLocation(self, value: QQmlJS.SourceLocation) -> None:
+      """
+      Writes Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSImportVisitor::RequiredProperty::location'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJS.SourceLocation):
+        raise TypeException('location', value, QQmlJS.SourceLocation)
+      #  writes the data member QQmlJS::SourceLocation
+      #      QQmlJSImportVisitor::RequiredProperty::location
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor16RequiredProperty8location',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RequiredProperty:
+      """
+      Gives a new QQmlJSImportVisitor::RequiredProperty made by Qt's copy
+      constructor: a C++ QQmlJSImportVisitor::RequiredProperty of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJSImportVisitor.RequiredProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> RequiredProperty:
+      """As '__copy__': C++ copies a QQmlJSImportVisitor::RequiredProperty whole."""
+      return QQmlJSImportVisitor.RequiredProperty(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::RequiredProperty::RequiredProperty()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-requiredproperty.html
+      """
+      #  QQmlJSImportVisitor::RequiredProperty::RequiredProperty()
+      self._noteCreation(
+          QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSImportVisitor.RequiredProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::RequiredProperty::RequiredProperty(const
+      QQmlJSImportVisitor::RequiredProperty &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-requiredproperty.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSImportVisitor.RequiredProperty
+        Passed on as a value: Qt reads the C++
+        QQmlJSImportVisitor::RequiredProperty, which stays Python's own.
+      """
+      #  QQmlJSImportVisitor::RequiredProperty::RequiredProperty(const
+      #      QQmlJSImportVisitor::RequiredProperty &other)
+      self._noteCreation(
+          QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSImportVisitor::RequiredProperty>': the list of
+  #  QQmlJSImportVisitor::RequiredProperty, which 'QList[RequiredProperty]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQmlJSImportVisitor::RequiredProperty.
+  QList.createKind(
+      RequiredProperty, 'value',
+      make='ritual_list_make_QQmlJSImportVisitor__RequiredProperty',
+      add='ritual_list_add_QQmlJSImportVisitor__RequiredProperty',
+      size='ritual_list_size_QQmlJSImportVisitor__RequiredProperty',
+      at='ritual_list_at_QQmlJSImportVisitor__RequiredProperty',
+      drop='ritual_list_drop_QQmlJSImportVisitor__RequiredProperty',
+  )
 
   class UnfinishedBinding(CuteMixin, metaclass=MetaCute):
     """
@@ -465,12 +1495,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           'QQmlJSImportVisitor::safeInsertJSIdentifier(QQmlJSScope::Ptr &, '
           'const QString &, const QQmlJSScope::JavaScriptIdentifier &)',
       ),
-      'parseBindingExpression': (
-          'BindingExpressionParseResult '
-          'QQmlJSImportVisitor::parseBindingExpression(const QString &, '
-          'const QQmlJS::AST::Statement *, const '
-          'QQmlJS::AST::UiPublicMember *)',
-      ),
   }
 
   #  The functions Qt calls itself that QQmlJSImportVisitor is the first to
@@ -482,6 +1506,17 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           ('_ZN19QQmlJSImportVisitor16leaveEnvironmentEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'parseBindingExpression': (
+          ('_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStringPKN6'
+           'QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE',
+           ('int', 'enum',
+            'QtQmlCompiler:QQmlJSImportVisitor.BindingExpressionParseResult'),
+           (
+               ('address', 'text', ''),
+               ('address', 'address', 'QtQml:QQmlJS.AST.Statement'),
+               ('address', 'address', 'QtQml:QQmlJS.AST.UiPublicMember'),
+           )),
       ),
       'handleLiteralBinding': (
           ('_ZN19QQmlJSImportVisitor20handleLiteralBindingERK25QQmlJSMetaPr'
@@ -516,6 +1551,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   m_bindings = Field()
   m_thisScriptBindingIsJavaScript = Field()
   m_pendingMethodAnnotations = Field()
+  m_pendingPropertyTypes = Field()
+  m_pendingMethodTypeAnnotations = Field()
+  m_pendingPropertyObjectBindings = Field()
+  m_requiredProperties = Field()
   m_pendingSignalHandler = Field()
   m_seenModuleQualifiers = Field()
 
@@ -668,6 +1707,72 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     )
     from . import QQmlJSAnnotation
     return QList[QQmlJSAnnotation]._cuteInside(address, self)
+
+  @m_pendingPropertyTypes.GET
+  def _getM_pendingPropertyTypes(self) -> QList[PendingPropertyType]:
+    """
+    Reads Qt's data member 'QList<QQmlJSImportVisitor::PendingPropertyType>
+    QQmlJSImportVisitor::m_pendingPropertyTypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<PendingPropertyType>
+    #      QQmlJSImportVisitor::m_pendingPropertyTypes
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor22m_pendingPropertyTypes',
+    )
+    return QList[QQmlJSImportVisitor.PendingPropertyType]._cuteInside(address, self)
+
+  @m_pendingMethodTypeAnnotations.GET
+  def _getM_pendingMethodTypeAnnotations(
+      self,
+  ) -> QList[PendingMethodTypeAnnotations]:
+    """
+    Reads Qt's data member
+    'QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>
+    QQmlJSImportVisitor::m_pendingMethodTypeAnnotations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<PendingMethodTypeAnnotations>
+    #      QQmlJSImportVisitor::m_pendingMethodTypeAnnotations
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor30m_pendingMethodTypeAnnotations',
+    )
+    return QList[QQmlJSImportVisitor.PendingMethodTypeAnnotations]._cuteInside(address, self)
+
+  @m_pendingPropertyObjectBindings.GET
+  def _getM_pendingPropertyObjectBindings(
+      self,
+  ) -> QList[PendingPropertyObjectBinding]:
+    """
+    Reads Qt's data member
+    'QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>
+    QQmlJSImportVisitor::m_pendingPropertyObjectBindings' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<PendingPropertyObjectBinding>
+    #      QQmlJSImportVisitor::m_pendingPropertyObjectBindings
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor31m_pendingPropertyObjectBindings',
+    )
+    return QList[QQmlJSImportVisitor.PendingPropertyObjectBinding]._cuteInside(address, self)
+
+  @m_requiredProperties.GET
+  def _getM_requiredProperties(self) -> QList[RequiredProperty]:
+    """
+    Reads Qt's data member 'QList<QQmlJSImportVisitor::RequiredProperty>
+    QQmlJSImportVisitor::m_requiredProperties' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<RequiredProperty>
+    #      QQmlJSImportVisitor::m_requiredProperties
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor20m_requiredProperties',
+    )
+    return QList[QQmlJSImportVisitor.RequiredProperty]._cuteInside(address, self)
 
   @m_pendingSignalHandler.GET
   def _getM_pendingSignalHandler(self) -> QQmlJS.SourceLocation:
@@ -996,6 +2101,93 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         self._valueOf(value),
     )
 
+  @m_pendingPropertyTypes.SET
+  def _setM_pendingPropertyTypes(
+      self,
+      value: QList[PendingPropertyType],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSImportVisitor::PendingPropertyType>
+    QQmlJSImportVisitor::m_pendingPropertyTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSImportVisitor.PendingPropertyType](value)
+    if not isinstance(value, QList[QQmlJSImportVisitor.PendingPropertyType]):
+      raise TypeException(
+          'm_pendingPropertyTypes', value, QList[QQmlJSImportVisitor.PendingPropertyType])
+    #  writes the data member QList<PendingPropertyType>
+    #      QQmlJSImportVisitor::m_pendingPropertyTypes
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor22m_pendingPropertyTypes',
+        self._valueOf(value),
+    )
+
+  @m_pendingMethodTypeAnnotations.SET
+  def _setM_pendingMethodTypeAnnotations(
+      self,
+      value: QList[PendingMethodTypeAnnotations],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>
+    QQmlJSImportVisitor::m_pendingMethodTypeAnnotations'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSImportVisitor.PendingMethodTypeAnnotations](value)
+    if not isinstance(value, QList[QQmlJSImportVisitor.PendingMethodTypeAnnotations]):
+      raise TypeException(
+          'm_pendingMethodTypeAnnotations', value, QList[QQmlJSImportVisitor.PendingMethodTypeAnnotations])
+    #  writes the data member QList<PendingMethodTypeAnnotations>
+    #      QQmlJSImportVisitor::m_pendingMethodTypeAnnotations
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor30m_pendingMethodTypeAnnotations',
+        self._valueOf(value),
+    )
+
+  @m_pendingPropertyObjectBindings.SET
+  def _setM_pendingPropertyObjectBindings(
+      self,
+      value: QList[PendingPropertyObjectBinding],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>
+    QQmlJSImportVisitor::m_pendingPropertyObjectBindings'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSImportVisitor.PendingPropertyObjectBinding](value)
+    if not isinstance(value, QList[QQmlJSImportVisitor.PendingPropertyObjectBinding]):
+      raise TypeException(
+          'm_pendingPropertyObjectBindings', value, QList[QQmlJSImportVisitor.PendingPropertyObjectBinding])
+    #  writes the data member QList<PendingPropertyObjectBinding>
+    #      QQmlJSImportVisitor::m_pendingPropertyObjectBindings
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor31m_pendingPropertyObjectBindings',
+        self._valueOf(value),
+    )
+
+  @m_requiredProperties.SET
+  def _setM_requiredProperties(self, value: QList[RequiredProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSImportVisitor::RequiredProperty>
+    QQmlJSImportVisitor::m_requiredProperties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSImportVisitor.RequiredProperty](value)
+    if not isinstance(value, QList[QQmlJSImportVisitor.RequiredProperty]):
+      raise TypeException(
+          'm_requiredProperties', value, QList[QQmlJSImportVisitor.RequiredProperty])
+    #  writes the data member QList<RequiredProperty>
+    #      QQmlJSImportVisitor::m_requiredProperties
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor20m_requiredProperties',
+        self._valueOf(value),
+    )
+
   @m_pendingSignalHandler.SET
   def _setM_pendingSignalHandler(self, value: QQmlJS.SourceLocation) -> None:
     """
@@ -1053,6 +2245,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlJSImporter, QQmlJSLogger, str)
+  @overload(QQmlJSImporter, NoneType, str)
+  @overload(NoneType, QQmlJSLogger, str)
+  @overload(NoneType, NoneType, str)
   @overload(QQmlJSImporter, QQmlJSLogger, str, QStringList)
   @overload(QQmlJSImporter, NoneType, str, QStringList)
   @overload(NoneType, QQmlJSLogger, str, QStringList)
@@ -1062,7 +2258,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       importer: Optional[QQmlJSImporter],
       logger: Optional[QQmlJSLogger],
       implicitImportDirectory: str,
-      qmldirFiles: QStringList,
+      qmldirFiles: Optional[QStringList] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -1087,14 +2283,17 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     implicitImportDirectory : str
       Passed on as it is: a QString is made of it for the call.
 
-    qmldirFiles : QStringList
+    qmldirFiles : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
     """
     #  QQmlJSImportVisitor::QQmlJSImportVisitor(QQmlJSImporter *importer,
     #      QQmlJSLogger *logger, const QString &implicitImportDirectory,
     #      const QStringList &qmldirFiles)
+    if qmldirFiles is None:
+      qmldirFiles = QStringList()
     self._noteCreation(QQmlJSImportVisitor, lambda: Rituals.call(
         'ritual_ZN19QQmlJSImportVisitorC1EP14QQmlJSImporterP12QQmlJSLoggerR'
         'K7QStringRK5QListIS4_E',
@@ -1121,6 +2320,27 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def knownUnresolvedTypes(self) -> Optional[int]:
+    """
+    Calls Qt's 'QDuplicateTracker<QQmlJSScope::ConstPtr>
+    *QQmlJSImportVisitor::knownUnresolvedTypes()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html#knownUnresolvedTypes
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QDuplicateTracker<QQmlJSScope::ConstPtr>
+      *', as a number; None when Qt gave back no address.
+    """
+    #  QDuplicateTracker<QQmlJSScope::ConstPtr>
+    #      *QQmlJSImportVisitor::knownUnresolvedTypes()
+    return self.uglySide.call(
+        'ritual_ZN19QQmlJSImportVisitor20knownUnresolvedTypesEv',
+    )
 
   def importer(self) -> Optional[QQmlJSImporter]:
     """
@@ -2605,6 +3825,49 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       ritual = 'ritual_own_ZN19QQmlJSImportVisitor16leaveEnvironmentEv'
     self.uglySide.call(ritual)
 
+  @overload(str, WAIT['QQmlJS.SourceLocation'])
+  @overload(str, WAIT['QQmlJS.SourceLocation'], QQmlJSFixSuggestion)
+  @overload(str, WAIT['QQmlJS.SourceLocation'], NoneType)
+  def warnMissingPropertyForBinding(
+      self,
+      property: str,
+      location: QQmlJS.SourceLocation,
+      fixSuggestion: Optional[QQmlJSFixSuggestion] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSImportVisitor::warnMissingPropertyForBinding(const
+    QString &property, const QQmlJS::SourceLocation &location, const
+    std::optional<QQmlJSFixSuggestion> &fixSuggestion)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html
+
+    Parameters
+    ----------
+
+    property : str
+      Passed on as it is: a QString is made of it for the call.
+
+    location : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    fixSuggestion : Optional[QQmlJSFixSuggestion]
+      Passed on as a value: Qt reads the C++ QQmlJSFixSuggestion, which stays
+      Python's own. None is passed on as no value. May be left out, as in Qt:
+      it is then None.
+    """
+    #  void QQmlJSImportVisitor::warnMissingPropertyForBinding(const QString
+    #      &property, const QQmlJS::SourceLocation &location, const
+    #      std::optional<QQmlJSFixSuggestion> &fixSuggestion)
+    self.uglySide.call(
+        'ritual_ZN19QQmlJSImportVisitor29warnMissingPropertyForBindingERK7Q'
+        'StringRKN6QQmlJS14SourceLocationERKSt8optionalI19QQmlJSFixSuggesti'
+        'onE',
+        property, self._valueOf(location), None if fixSuggestion is None else
+        self._valueOf(fixSuggestion),
+    )
+
   @overload(WAIT['QQmlJS.AST.UiAnnotationList'])
   @overload(NoneType)
   def parseAnnotations(
@@ -2738,6 +4001,71 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     self.uglySide.call(
         'ritual_ZN19QQmlJSImportVisitor28flushPendingSignalParametersEv',
     )
+
+  @overload(str, WAIT['QQmlJS.AST.Statement'])
+  @overload(str, NoneType)
+  @overload(
+      str, WAIT['QQmlJS.AST.Statement'], WAIT['QQmlJS.AST.UiPublicMember'],
+  )
+  @overload(str, WAIT['QQmlJS.AST.Statement'], NoneType)
+  @overload(str, NoneType, WAIT['QQmlJS.AST.UiPublicMember'])
+  @overload(str, NoneType, NoneType)
+  def parseBindingExpression(
+      self,
+      name: str,
+      statement: Optional[QQmlJS.AST.Statement],
+      associatedPropertyDefinition: Optional[QQmlJS.AST.UiPublicMember] = (
+          None),
+  ) -> BindingExpressionParseResult:
+    """
+    Calls Qt's 'BindingExpressionParseResult
+    QQmlJSImportVisitor::parseBindingExpression(const QString &name, const
+    QQmlJS::AST::Statement *statement, const QQmlJS::AST::UiPublicMember
+    *associatedPropertyDefinition)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html#parseBindingExpression
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    statement : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    associatedPropertyDefinition : Optional[QQmlJS.AST.UiPublicMember]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    BindingExpressionParseResult
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'BindingExpressionParseResult(number)' gives.
+    """
+    #  BindingExpressionParseResult
+    #      QQmlJSImportVisitor::parseBindingExpression(const QString &name,
+    #      const QQmlJS::AST::Statement *statement, const
+    #      QQmlJS::AST::UiPublicMember *associatedPropertyDefinition)
+    ritual = (
+        'ritual_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStringP'
+        'KN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QS'
+          'tringPKN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE')
+    return QQmlJSImportVisitor.BindingExpressionParseResult(
+        self.uglySide.call(
+            'ritual_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStr'
+            'ingPKN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE',
+            name, self._addressOf(statement),
+            self._addressOf(associatedPropertyDefinition),
+        ))
 
   def importBaseModules(self) -> None:
     """
@@ -3233,39 +4561,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         "and no single function.")
 
   @staticmethod
-  def knownUnresolvedTypes(*__, **_) -> Never:
-    """
-    Qt's 'QDuplicateTracker<QQmlJSScope::ConstPtr>
-    *QQmlJSImportVisitor::knownUnresolvedTypes()': gives
-    'QDuplicateTracker<QQmlJSScope::ConstPtr>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.knownUnresolvedTypes' has no cute function "
-        "yet. Qt's 'QDuplicateTracker<QQmlJSScope::ConstPtr> "
-        "*QQmlJSImportVisitor::knownUnresolvedTypes()': gives "
-        "'QDuplicateTracker<QQmlJSScope::ConstPtr>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parseBindingExpression(*__, **_) -> Never:
-    """
-    Qt's 'BindingExpressionParseResult
-    QQmlJSImportVisitor::parseBindingExpression(const QString &name, const
-    QQmlJS::AST::Statement *statement, const QQmlJS::AST::UiPublicMember
-    *associatedPropertyDefinition)': gives the enum
-    'QQmlJSImportVisitor::BindingExpressionParseResult', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.parseBindingExpression' has no cute function "
-        "yet. Qt's 'BindingExpressionParseResult "
-        "QQmlJSImportVisitor::parseBindingExpression(const QString &name, "
-        "const QQmlJS::AST::Statement *statement, const "
-        "QQmlJS::AST::UiPublicMember *associatedPropertyDefinition)': gives "
-        "the enum 'QQmlJSImportVisitor::BindingExpressionParseResult', "
-        "whose class cannot be named here.")
-
-  @staticmethod
   def qmlTypes(*__, **_) -> Never:
     """
     Qt's 'QList<QQmlJSScope::ConstPtr> QQmlJSImportVisitor::qmlTypes()
@@ -3355,22 +4650,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         "QQmlJSImportVisitor::synthesizeCompilationUnitRuntimeFunctionIndice"
         "s(const QQmlJSScope::Ptr &scope, int count) const': names "
         "'QQmlJSScope::Ptr', which has no cute class yet.")
-
-  @staticmethod
-  def warnMissingPropertyForBinding(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImportVisitor::warnMissingPropertyForBinding(const
-    QString &property, const QQmlJS::SourceLocation &location, const
-    std::optional<QQmlJSFixSuggestion> &fixSuggestion)': names
-    'std::optional<QQmlJSFixSuggestion>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.warnMissingPropertyForBinding' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlJSImportVisitor::warnMissingPropertyForBinding(const QString "
-        "&property, const QQmlJS::SourceLocation &location, const "
-        "std::optional<QQmlJSFixSuggestion> &fixSuggestion)': names "
-        "'std::optional<QQmlJSFixSuggestion>', which has no cute class yet.")
 
   @staticmethod
   def warnUnresolvedType(*__, **_) -> Never:

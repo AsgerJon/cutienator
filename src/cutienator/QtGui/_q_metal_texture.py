@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QMetalTexture(QRhiTexture):
@@ -39,15 +39,15 @@ class QMetalTexture(QRhiTexture):
   call so far, 4 names in all: 'destroy', 'create', 'createFrom',
   'nativeTexture'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  QMetalTexture that Python can read are attributes, 4 in all:
+  QMetalTexture that Python can read are attributes, 5 in all: 'd',
   'mipLevelCount', 'samples', 'generation', 'lastActiveFrameSlot'; see the
   section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalTextureData * QMetalTexture::d': gives
-    'QMetalTextureData', which has no cute class yet.
+  - Qt's 'writes the data member QMetalTextureData * QMetalTexture::d': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -98,6 +98,7 @@ class QMetalTexture(QRhiTexture):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  d = Field()
   mipLevelCount = Field()
   samples = Field()
   generation = Field()
@@ -108,6 +109,14 @@ class QMetalTexture(QRhiTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalTextureData * QMetalTexture::d'.
+    """
+    #  reads the data member QMetalTextureData * QMetalTexture::d
+    return self.uglySide.call('ritual_get_13QMetalTexture1d')
 
   @mipLevelCount.GET
   def _getMipLevelCount(self) -> int:

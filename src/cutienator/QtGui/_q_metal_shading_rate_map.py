@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiShadingRateMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QMetalShadingRateMap(QRhiShadingRateMap):
@@ -39,15 +39,15 @@ class QMetalShadingRateMap(QRhiShadingRateMap):
   Python can call so far, 2 names in all: 'destroy', 'createFrom'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QMetalShadingRateMap that Python
-  can read are attributes, 2 in all: 'generation', 'lastActiveFrameSlot'; see
-  the section 'NAMESPACE'.
+  can read are attributes, 3 in all: 'd', 'generation',
+  'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalShadingRateMapData *
-    QMetalShadingRateMap::d': gives 'QMetalShadingRateMapData', which has no
-    cute class yet.
+  - Qt's 'writes the data member QMetalShadingRateMapData *
+    QMetalShadingRateMap::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -98,6 +98,7 @@ class QMetalShadingRateMap(QRhiShadingRateMap):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d = Field()
   generation = Field()
   lastActiveFrameSlot = Field()
 
@@ -106,6 +107,16 @@ class QMetalShadingRateMap(QRhiShadingRateMap):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalShadingRateMapData *
+    QMetalShadingRateMap::d'.
+    """
+    #  reads the data member QMetalShadingRateMapData *
+    #      QMetalShadingRateMap::d
+    return self.uglySide.call('ritual_get_20QMetalShadingRateMap1d')
 
   @generation.GET
   def _getGeneration(self) -> int:

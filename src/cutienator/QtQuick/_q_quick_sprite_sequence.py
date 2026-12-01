@@ -147,6 +147,12 @@ class QQuickSpriteSequence(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSpriteSequence'
+  #  The signals Qt declares in QQuickSpriteSequence, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'runningChanged', 'interpolateChanged', 'goalSpriteChanged',
+      'currentSpriteChanged',
+  )
 
   #  Fallback Variables
 

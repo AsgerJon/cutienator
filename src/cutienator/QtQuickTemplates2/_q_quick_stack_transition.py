@@ -25,7 +25,7 @@ from ..QtQuick import QQuickItemViewTransitioner
 from . import QQuickStackView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQuickStackElement
 else:
@@ -52,11 +52,11 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickStackTransition that has a ritual and that
-  Python can call so far, 1 name in all: 'popExit'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickStackTransition that Python can read are attributes, 6 in all:
-  'target', 'status', 'type', 'viewBounds', 'element', 'transition'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'popExit', 'popEnter', 'pushExit',
+  'pushEnter', 'replaceExit', 'replaceEnter'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QQuickStackTransition that
+  Python can read are attributes, 6 in all: 'target', 'status', 'type',
+  'viewBounds', 'element', 'transition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +64,6 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickStackTransition::~QQuickStackTransition()': the destructor:
     Python removes its C++ QQuickStackTransition by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  5 of the 9 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -83,9 +77,6 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickStackTransition back gives a copy the ritual
     made for Python, in a new cute QQuickStackTransition.
-  - Each name of Qt's QQuickStackTransition that has no cute function yet,
-    'popEnter', 'pushEnter', 'pushExit', 'replaceEnter', 'replaceExit', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +127,256 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN21QQuickStackTransition7popExitEN15QQuickStackView9Operat'
         'ionEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
+    return QQuickStackTransition._cuteOwning(address)
+
+  @staticmethod
+  @overload(QQuickStackView.Operation, QQuickStackElement, QQuickStackView)
+  @overload(QQuickStackView.Operation, QQuickStackElement, NoneType)
+  @overload(QQuickStackView.Operation, NoneType, QQuickStackView)
+  @overload(QQuickStackView.Operation, NoneType, NoneType)
+  def popEnter(
+      operation: QQuickStackView.Operation,
+      element: Optional[QQuickStackElement],
+      view: Optional[QQuickStackView],
+  ) -> QQuickStackTransition:
+    """
+    Calls Qt's 'QQuickStackTransition
+    QQuickStackTransition::popEnter(QQuickStackView::Operation operation,
+    QQuickStackElement *element, QQuickStackView *view)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacktransition.html#popEnter
+
+    Parameters
+    ----------
+
+    operation : QQuickStackView.Operation
+      Passed on as its number.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    view : Optional[QQuickStackView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQuickStackTransition
+      A new cute QQuickStackTransition around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickStackTransition
+    #      QQuickStackTransition::popEnter(QQuickStackView::Operation
+    #      operation, QQuickStackElement *element, QQuickStackView *view)
+    address = Rituals.call(
+        'ritual_ZN21QQuickStackTransition8popEnterEN15QQuickStackView9Opera'
+        'tionEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
+    return QQuickStackTransition._cuteOwning(address)
+
+  @staticmethod
+  @overload(QQuickStackView.Operation, QQuickStackElement, QQuickStackView)
+  @overload(QQuickStackView.Operation, QQuickStackElement, NoneType)
+  @overload(QQuickStackView.Operation, NoneType, QQuickStackView)
+  @overload(QQuickStackView.Operation, NoneType, NoneType)
+  def pushExit(
+      operation: QQuickStackView.Operation,
+      element: Optional[QQuickStackElement],
+      view: Optional[QQuickStackView],
+  ) -> QQuickStackTransition:
+    """
+    Calls Qt's 'QQuickStackTransition
+    QQuickStackTransition::pushExit(QQuickStackView::Operation operation,
+    QQuickStackElement *element, QQuickStackView *view)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacktransition.html#pushExit
+
+    Parameters
+    ----------
+
+    operation : QQuickStackView.Operation
+      Passed on as its number.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    view : Optional[QQuickStackView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQuickStackTransition
+      A new cute QQuickStackTransition around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickStackTransition
+    #      QQuickStackTransition::pushExit(QQuickStackView::Operation
+    #      operation, QQuickStackElement *element, QQuickStackView *view)
+    address = Rituals.call(
+        'ritual_ZN21QQuickStackTransition8pushExitEN15QQuickStackView9Opera'
+        'tionEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
+    return QQuickStackTransition._cuteOwning(address)
+
+  @staticmethod
+  @overload(QQuickStackView.Operation, QQuickStackElement, QQuickStackView)
+  @overload(QQuickStackView.Operation, QQuickStackElement, NoneType)
+  @overload(QQuickStackView.Operation, NoneType, QQuickStackView)
+  @overload(QQuickStackView.Operation, NoneType, NoneType)
+  def pushEnter(
+      operation: QQuickStackView.Operation,
+      element: Optional[QQuickStackElement],
+      view: Optional[QQuickStackView],
+  ) -> QQuickStackTransition:
+    """
+    Calls Qt's 'QQuickStackTransition
+    QQuickStackTransition::pushEnter(QQuickStackView::Operation operation,
+    QQuickStackElement *element, QQuickStackView *view)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacktransition.html#pushEnter
+
+    Parameters
+    ----------
+
+    operation : QQuickStackView.Operation
+      Passed on as its number.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    view : Optional[QQuickStackView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQuickStackTransition
+      A new cute QQuickStackTransition around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickStackTransition
+    #      QQuickStackTransition::pushEnter(QQuickStackView::Operation
+    #      operation, QQuickStackElement *element, QQuickStackView *view)
+    address = Rituals.call(
+        'ritual_ZN21QQuickStackTransition9pushEnterEN15QQuickStackView9Oper'
+        'ationEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
+    return QQuickStackTransition._cuteOwning(address)
+
+  @staticmethod
+  @overload(QQuickStackView.Operation, QQuickStackElement, QQuickStackView)
+  @overload(QQuickStackView.Operation, QQuickStackElement, NoneType)
+  @overload(QQuickStackView.Operation, NoneType, QQuickStackView)
+  @overload(QQuickStackView.Operation, NoneType, NoneType)
+  def replaceExit(
+      operation: QQuickStackView.Operation,
+      element: Optional[QQuickStackElement],
+      view: Optional[QQuickStackView],
+  ) -> QQuickStackTransition:
+    """
+    Calls Qt's 'QQuickStackTransition
+    QQuickStackTransition::replaceExit(QQuickStackView::Operation operation,
+    QQuickStackElement *element, QQuickStackView *view)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacktransition.html#replaceExit
+
+    Parameters
+    ----------
+
+    operation : QQuickStackView.Operation
+      Passed on as its number.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    view : Optional[QQuickStackView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQuickStackTransition
+      A new cute QQuickStackTransition around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickStackTransition
+    #      QQuickStackTransition::replaceExit(QQuickStackView::Operation
+    #      operation, QQuickStackElement *element, QQuickStackView *view)
+    address = Rituals.call(
+        'ritual_ZN21QQuickStackTransition11replaceExitEN15QQuickStackView9O'
+        'perationEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
+    return QQuickStackTransition._cuteOwning(address)
+
+  @staticmethod
+  @overload(QQuickStackView.Operation, QQuickStackElement, QQuickStackView)
+  @overload(QQuickStackView.Operation, QQuickStackElement, NoneType)
+  @overload(QQuickStackView.Operation, NoneType, QQuickStackView)
+  @overload(QQuickStackView.Operation, NoneType, NoneType)
+  def replaceEnter(
+      operation: QQuickStackView.Operation,
+      element: Optional[QQuickStackElement],
+      view: Optional[QQuickStackView],
+  ) -> QQuickStackTransition:
+    """
+    Calls Qt's 'QQuickStackTransition
+    QQuickStackTransition::replaceEnter(QQuickStackView::Operation operation,
+    QQuickStackElement *element, QQuickStackView *view)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacktransition.html#replaceEnter
+
+    Parameters
+    ----------
+
+    operation : QQuickStackView.Operation
+      Passed on as its number.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    view : Optional[QQuickStackView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQuickStackTransition
+      A new cute QQuickStackTransition around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickStackTransition
+    #      QQuickStackTransition::replaceEnter(QQuickStackView::Operation
+    #      operation, QQuickStackElement *element, QQuickStackView *view)
+    address = Rituals.call(
+        'ritual_ZN21QQuickStackTransition12replaceEnterEN15QQuickStackView9'
+        'OperationEP18QQuickStackElementPS0_',
         operation.value, CuteMixin._addressOf(element),
         CuteMixin._addressOf(view),
     )
@@ -430,93 +671,3 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def popEnter(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStackTransition
-    QQuickStackTransition::popEnter(QQuickStackView::Operation operation,
-    QQuickStackElement *element, QQuickStackView *view)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'operationTransition'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackTransition.popEnter' has no cute function yet. Qt's "
-        "'QQuickStackTransition "
-        "QQuickStackTransition::popEnter(QQuickStackView::Operation "
-        "operation, QQuickStackElement *element, QQuickStackView *view)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'operationTransition'.")
-
-  @staticmethod
-  def pushEnter(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStackTransition
-    QQuickStackTransition::pushEnter(QQuickStackView::Operation operation,
-    QQuickStackElement *element, QQuickStackView *view)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'operationTransition'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackTransition.pushEnter' has no cute function yet. Qt's "
-        "'QQuickStackTransition "
-        "QQuickStackTransition::pushEnter(QQuickStackView::Operation "
-        "operation, QQuickStackElement *element, QQuickStackView *view)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'operationTransition'.")
-
-  @staticmethod
-  def pushExit(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStackTransition
-    QQuickStackTransition::pushExit(QQuickStackView::Operation operation,
-    QQuickStackElement *element, QQuickStackView *view)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'operationTransition'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackTransition.pushExit' has no cute function yet. Qt's "
-        "'QQuickStackTransition "
-        "QQuickStackTransition::pushExit(QQuickStackView::Operation "
-        "operation, QQuickStackElement *element, QQuickStackView *view)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'operationTransition'.")
-
-  @staticmethod
-  def replaceEnter(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStackTransition
-    QQuickStackTransition::replaceEnter(QQuickStackView::Operation operation,
-    QQuickStackElement *element, QQuickStackView *view)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'operationTransition'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackTransition.replaceEnter' has no cute function yet. "
-        "Qt's 'QQuickStackTransition "
-        "QQuickStackTransition::replaceEnter(QQuickStackView::Operation "
-        "operation, QQuickStackElement *element, QQuickStackView *view)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'operationTransition'.")
-
-  @staticmethod
-  def replaceExit(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStackTransition
-    QQuickStackTransition::replaceExit(QQuickStackView::Operation operation,
-    QQuickStackElement *element, QQuickStackView *view)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'operationTransition'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackTransition.replaceExit' has no cute function yet. Qt's "
-        "'QQuickStackTransition "
-        "QQuickStackTransition::replaceExit(QQuickStackView::Operation "
-        "operation, QQuickStackElement *element, QQuickStackView *view)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'operationTransition'.")

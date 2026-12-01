@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qvarlengtharray.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK12QVLABaseBase12free_deleterclEPv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN12QVLABaseBase12free_deleterC1Ev": ["address"]
+  }
+}

@@ -133,6 +133,9 @@ class QQuickPathPercent(QQuickPathElement):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathPercent'
+  #  The signals Qt declares in QQuickPathPercent, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('valueChanged',)
 
   #  What C++ makes a QQuickPathPercent of, unasked, where a
   #  QQuickPathPercent is taken: the one argument of each constructor Qt does

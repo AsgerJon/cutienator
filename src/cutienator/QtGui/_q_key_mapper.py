@@ -48,8 +48,9 @@ class QKeyMapper(QObject):
   -----------
 
   Every function of Qt's QKeyMapper that has a ritual and that Python can
-  call so far, 4 names in all: 'metaObject', 'tr', 'instance',
-  'possibleKeys'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 5 names in all: 'metaObject', 'tr', 'instance',
+  'possibleKeys', 'resolveInterface'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class QKeyMapper(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QKeyMapper::~QKeyMapper()': the destructor: Python never removes a
     C++ QKeyMapper.
-  - Qt's 'void *QKeyMapper::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -82,8 +81,8 @@ class QKeyMapper(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QKeyMapper that has no cute function yet,
-    'nativeInterface', 'resolveInterface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nativeInterface', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +223,42 @@ class QKeyMapper(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QKeyMapper::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qkeymapper.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QKeyMapper::resolveInterface(const char *name, int revision)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK10QKeyMapper16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,14 +318,3 @@ class QKeyMapper(QObject):
         "'QKeyMapper.nativeInterface' has no cute function yet. Qt's "
         "'QKeyMapper::nativeInterface': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QKeyMapper::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QKeyMapper.resolveInterface' has no cute function yet. Qt's 'void "
-        "*QKeyMapper::resolveInterface(const char *name, int revision) "
-        "const': gives 'void', which has no cute class yet.")

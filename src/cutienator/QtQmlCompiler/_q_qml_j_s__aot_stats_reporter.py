@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,8 +49,9 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   Python can call so far, 4 names in all: 'format', 'formatDetailedStats',
   'formatSummary', 'formatSuccessRate'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QQmlJS::AotStatsReporter
-  that Python can read are attributes, 3 in all: 'm_aotstats',
-  'm_emptyModules', 'm_onlyBytecodeModules'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 4 in all: 'm_aotstats',
+  'm_emptyModules', 'm_onlyBytecodeModules', 'm_totalCounters'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +73,253 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJS::AotStatsReporter back gives a copy the ritual
     made for Python, in a new cute QQmlJS::AotStatsReporter.
   """
+
+  #  The classes Qt writes inside QQmlJS::AotStatsReporter, each a class in
+  #  here as in C++.
+
+  class Counters(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJS::AotStatsReporter::Counters: a plain Python
+    object standing in front of one C++ QQmlJS::AotStatsReporter::Counters.
+
+    C++ hands a QQmlJS::AotStatsReporter::Counters around as a copy, so every
+    C++ QQmlJS::AotStatsReporter::Counters behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJS::AotStatsReporter::Counters yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJS::AotStatsReporter::Counters that Python can read are attributes, 3
+    in all: 'successes', 'skips', 'codegens'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJS::AotStatsReporter::Counters::~Counters()': the destructor:
+      Python removes its C++ QQmlJS::AotStatsReporter::Counters by it, and
+      has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJS::AotStatsReporter::Counters is created at the first use,
+      not by 'QQmlJS::AotStatsReporter::Counters(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJS::AotStatsReporter::Counters back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlJS::AotStatsReporter::Counters.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJS::AotStatsReporter::Counters'
+
+    #  Qt's '~QQmlJS::AotStatsReporter::Counters()'. Naming it makes this a
+    #  value class: Python owns every C++ QQmlJS::AotStatsReporter::Counters
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN6QQmlJS16AotStatsReporter8CountersD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJS::AotStatsReporter::Counters, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    successes = Field()
+    skips = Field()
+    codegens = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @successes.GET
+    def _getSuccesses(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJS::AotStatsReporter::Counters::successes'.
+      """
+      #  reads the data member int
+      #      QQmlJS::AotStatsReporter::Counters::successes
+      return self.uglySide.call(
+          'ritual_get_6QQmlJS16AotStatsReporter8Counters9successes',
+      )
+
+    @skips.GET
+    def _getSkips(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlJS::AotStatsReporter::Counters::skips'.
+      """
+      #  reads the data member int QQmlJS::AotStatsReporter::Counters::skips
+      return self.uglySide.call(
+          'ritual_get_6QQmlJS16AotStatsReporter8Counters5skips',
+      )
+
+    @codegens.GET
+    def _getCodegens(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJS::AotStatsReporter::Counters::codegens'.
+      """
+      #  reads the data member int
+      #      QQmlJS::AotStatsReporter::Counters::codegens
+      return self.uglySide.call(
+          'ritual_get_6QQmlJS16AotStatsReporter8Counters8codegens',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @successes.SET
+    def _setSuccesses(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJS::AotStatsReporter::Counters::successes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('successes', value, int)
+      #  writes the data member int
+      #      QQmlJS::AotStatsReporter::Counters::successes
+      self.uglySide.call(
+          'ritual_set_6QQmlJS16AotStatsReporter8Counters9successes', value,
+      )
+
+    @skips.SET
+    def _setSkips(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJS::AotStatsReporter::Counters::skips'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('skips', value, int)
+      #  writes the data member int QQmlJS::AotStatsReporter::Counters::skips
+      self.uglySide.call(
+          'ritual_set_6QQmlJS16AotStatsReporter8Counters5skips', value,
+      )
+
+    @codegens.SET
+    def _setCodegens(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJS::AotStatsReporter::Counters::codegens'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('codegens', value, int)
+      #  writes the data member int
+      #      QQmlJS::AotStatsReporter::Counters::codegens
+      self.uglySide.call(
+          'ritual_set_6QQmlJS16AotStatsReporter8Counters8codegens', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Counters:
+      """
+      Gives a new QQmlJS::AotStatsReporter::Counters made by Qt's copy
+      constructor: a C++ QQmlJS::AotStatsReporter::Counters of its own, which
+      Python owns, holding what this one holds.
+      """
+      return AotStatsReporter.Counters(self)
+
+    def __deepcopy__(self, memo: dict) -> Counters:
+      """As '__copy__': C++ copies a QQmlJS::AotStatsReporter::Counters whole."""
+      return AotStatsReporter.Counters(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJS::AotStatsReporter::Counters::Counters()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljs-aotstatsreporter-counters.html#Counters
+      """
+      #  QQmlJS::AotStatsReporter::Counters::Counters()
+      self._noteCreation(AotStatsReporter.Counters, lambda: Rituals.call(
+          'ritual_ZN6QQmlJS16AotStatsReporter8CountersC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: AotStatsReporter.Counters) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJS::AotStatsReporter::Counters::Counters(const
+      QQmlJS::AotStatsReporter::Counters &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljs-aotstatsreporter-counters.html#Counters
+
+      Parameters
+      ----------
+
+      other : AotStatsReporter.Counters
+        Passed on as a value: Qt reads the C++
+        QQmlJS::AotStatsReporter::Counters, which stays Python's own.
+      """
+      #  QQmlJS::AotStatsReporter::Counters::Counters(const
+      #      QQmlJS::AotStatsReporter::Counters &other)
+      self._noteCreation(AotStatsReporter.Counters, lambda: Rituals.call(
+          'ritual_ZN6QQmlJS16AotStatsReporter8CountersC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +351,7 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   m_aotstats = Field()
   m_emptyModules = Field()
   m_onlyBytecodeModules = Field()
+  m_totalCounters = Field()
 
   #  Virtual Variables
 
@@ -147,6 +397,21 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
         'ritual_get_6QQmlJS16AotStatsReporter21m_onlyBytecodeModules',
     )
     return QStringList._cuteOwning(address)
+
+  @m_totalCounters.GET
+  def _getM_totalCounters(self) -> Counters:
+    """
+    Reads Qt's data member 'QQmlJS::AotStatsReporter::Counters
+    QQmlJS::AotStatsReporter::m_totalCounters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AotStatsReporter. It keeps this object alive while it is held.
+    """
+    #  reads the data member Counters
+    #      QQmlJS::AotStatsReporter::m_totalCounters
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS16AotStatsReporter15m_totalCounters',
+    )
+    return QQmlJS.AotStatsReporter.Counters._cuteInside(address, self)
 
   def format(self) -> str:
     """
@@ -206,6 +471,23 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_totalCounters.SET
+  def _setM_totalCounters(self, value: Counters) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AotStatsReporter::Counters
+    QQmlJS::AotStatsReporter::m_totalCounters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.AotStatsReporter.Counters):
+      raise TypeException(
+          'm_totalCounters', value, QQmlJS.AotStatsReporter.Counters)
+    #  writes the data member Counters
+    #      QQmlJS::AotStatsReporter::m_totalCounters
+    self.uglySide.call(
+        'ritual_set_6QQmlJS16AotStatsReporter15m_totalCounters',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

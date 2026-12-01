@@ -57,25 +57,28 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
   -----------
 
   Every function of Qt's QPreviewPaintEngine that has a ritual and that
-  Python can call so far, 15 names in all: 'begin', 'end', 'updateState',
-  'drawPath', 'drawPolygon', 'drawTextItem', 'drawPixmap', 'drawTiledPixmap',
-  'type', 'setProperty', 'property', 'newPage', 'abort', 'metric',
-  'printerState'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  Python can call so far, 17 names in all: 'd_func', 'begin', 'end',
+  'updateState', 'drawPath', 'drawPolygon', 'drawTextItem', 'drawPixmap',
+  'drawTiledPixmap', 'type', 'setProxyEngines', 'setProperty', 'property',
+  'newPage', 'abort', 'metric', 'printerState'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPreviewPaintEnginePrivate *QPreviewPaintEngine::d_func()': gives
-    'QPreviewPaintEnginePrivate', which has no cute class yet.
   - Qt's 'const QPreviewPaintEnginePrivate *QPreviewPaintEngine::d_func()
-    const': gives 'QPreviewPaintEnginePrivate', which has no cute class yet.
+    const': takes in Python what 'QPreviewPaintEnginePrivate
+    *QPreviewPaintEngine::d_func()' takes.
+  - Qt's 'QPreviewPaintEngine::~QPreviewPaintEngine()': the destructor:
+    Python never removes a C++ QPreviewPaintEngine.
+  - Qt's 'QList<const QPicture *> QPreviewPaintEngine::pages()': gives a type
+    Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  1 of the 21 functions Qt declares: 1 leans on 'non-virtual thunk to
+  QPreviewPaintEngine.
 
   What to expect
   --------------
@@ -89,8 +92,8 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
     is as in C++.
   - Python never removes the C++ QPreviewPaintEngine.
   - Each name of Qt's QPreviewPaintEngine that has no cute function yet,
-    '__init__', 'pages', 'setProxyEngines', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'pages', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +237,42 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPrintEngine, QPaintEngine)
+  @overload(QPrintEngine, NoneType)
+  @overload(NoneType, QPaintEngine)
+  @overload(NoneType, NoneType)
+  def setProxyEngines(
+      self,
+      printEngine: Optional[QPrintEngine],
+      paintEngine: Optional[QPaintEngine],
+  ) -> None:
+    """
+    Calls Qt's 'void QPreviewPaintEngine::setProxyEngines(QPrintEngine
+    *printEngine, QPaintEngine *paintEngine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpreviewpaintengine.html#setProxyEngines
+
+    Parameters
+    ----------
+
+    printEngine : Optional[QPrintEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    paintEngine : Optional[QPaintEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QPreviewPaintEngine::setProxyEngines(QPrintEngine *printEngine,
+    #      QPaintEngine *paintEngine)
+    self.uglySide.call(
+        'ritual_ZN19QPreviewPaintEngine15setProxyEnginesEP12QPrintEngineP12'
+        'QPaintEngine',
+        self._addressOf(printEngine, 'QPrintEngine'),
+        self._addressOf(paintEngine),
+    )
+
   @overload(QPrintEngine.PrintEnginePropertyKey, QVariant)
   def setProperty(
       self,
@@ -283,16 +322,19 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QPreviewPaintEngine::QPreviewPaintEngine()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QPreviewPaintEnginePrivate'.
+    Qt's 'QPreviewPaintEngine::QPreviewPaintEngine()': leans on 'non-virtual
+    thunk to
+    QPreviewPaintEngine::setProperty(QPrintEngine::PrintEnginePropertyKey,
+    QVariant const&)', which Qt's source does not mark for use from outside
+    Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QPreviewPaintEngine.__init__' has no cute function yet. Qt's "
-        "'QPreviewPaintEngine::QPreviewPaintEngine()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QPreviewPaintEnginePrivate'.")
+        "'QPreviewPaintEngine::QPreviewPaintEngine()': leans on "
+        "'non-virtual thunk to "
+        "QPreviewPaintEngine::setProperty(QPrintEngine::PrintEnginePropertyK"
+        "ey, QVariant const&)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,6 +355,22 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPreviewPaintEnginePrivate *QPreviewPaintEngine::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpreviewpaintengine.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPreviewPaintEnginePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPreviewPaintEnginePrivate *QPreviewPaintEngine::d_func()
+    return self.uglySide.call('ritual_ZN19QPreviewPaintEngine6d_funcEv')
 
   @overload(QPaintDevice)
   @overload(NoneType)
@@ -595,30 +653,10 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
   @staticmethod
   def pages(*__, **_) -> Never:
     """
-    Qt's 'QList<const QPicture *> QPreviewPaintEngine::pages()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type
-    'QPreviewPaintEnginePrivate'.
+    Qt's 'QList<const QPicture *> QPreviewPaintEngine::pages()': gives a type
+    Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QPreviewPaintEngine.pages' has no cute function yet. Qt's "
-        "'QList<const QPicture *> QPreviewPaintEngine::pages()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QPreviewPaintEnginePrivate'.")
-
-  @staticmethod
-  def setProxyEngines(*__, **_) -> Never:
-    """
-    Qt's 'void QPreviewPaintEngine::setProxyEngines(QPrintEngine
-    *printEngine, QPaintEngine *paintEngine)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QPreviewPaintEnginePrivate'.
-    """
-    raise NotImplementedError(
-        "'QPreviewPaintEngine.setProxyEngines' has no cute function yet. "
-        "Qt's 'void QPreviewPaintEngine::setProxyEngines(QPrintEngine "
-        "*printEngine, QPaintEngine *paintEngine)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QPreviewPaintEnginePrivate'.")
+        "'QList<const QPicture *> QPreviewPaintEngine::pages()': gives a "
+        "type Python has no way to take yet.")

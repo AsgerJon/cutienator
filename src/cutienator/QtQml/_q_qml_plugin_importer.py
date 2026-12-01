@@ -18,11 +18,22 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QObject, QTypeRevision
+  from . import QQmlTypeLoader, QQmlTypeLoaderQmldirContent
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QObject = WAIT['QObject']
+  QQmlTypeLoader = WAIT['QQmlTypeLoader']
+  QQmlTypeLoaderQmldirContent = WAIT['QQmlTypeLoaderQmldirContent']
+  QTypeRevision = WAIT['QTypeRevision']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,32 +49,27 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPluginImporter that has a ritual and that Python
-  can call so far, 1 name in all: 'truncateToDirectory'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QQmlPluginImporter that Python can read are
-  attributes, 5 in all: 'uri', 'qmldirPath', 'qmldir', 'typeLoader',
-  'version'; see the section 'NAMESPACE'.
+  can call so far, 3 names in all: 'truncateToDirectory', 'resolvePlugin',
+  'finalizePlugin'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlPluginImporter that Python can read are
+  attributes, 6 in all: 'uri', 'qmldirPath', 'qmldir', 'typeLoader',
+  'errors', 'version'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlPluginImporter::QQmlPluginImporter(const QString &uri,
-    QTypeRevision version, const QQmlTypeLoaderQmldirContent *qmldir,
-    QQmlTypeLoader *typeLoader, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
   - Qt's 'QQmlPluginImporter::~QQmlPluginImporter()': the destructor: Python
     never removes a C++ QQmlPluginImporter.
-  - Qt's 'reads the data member QList<QQmlError> *
-    QQmlPluginImporter::errors': gives 'QList<QQmlError>', which has no cute
-    class yet.
+  - Qt's 'writes the data member QList<QQmlError> *
+    QQmlPluginImporter::errors': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
 
-  11 of the 14 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 forbidden;
-  1 leans on 'lcQmlImport()', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken; 1 leans on 'QQmlThread.
+  9 of the 14 functions Qt declares: 4 forbidden; 4 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file; 1
+  leans on 'QQmlPluginImporter.
 
   What to expect
   --------------
@@ -77,9 +83,9 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlPluginImporter.
   - Each name of Qt's QQmlPluginImporter that has no cute function yet,
-    '__init__', 'finalizePlugin', 'importDynamicPlugin', 'importPlugins',
-    'importStaticPlugin', 'plugins', 'removePlugin', 'resolvePlugin', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'importDynamicPlugin', 'importPlugins', 'importStaticPlugin', 'plugins',
+    'removePlugin', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +143,7 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   qmldirPath = Field()
   qmldir = Field()
   typeLoader = Field()
+  errors = Field()
   version = Field()
 
   #  Virtual Variables
@@ -184,6 +191,14 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlTypeLoader
     return QQmlTypeLoader._cuteAt(address)
+
+  @errors.GET
+  def _getErrors(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QQmlError> * QQmlPluginImporter::errors'.
+    """
+    #  reads the data member QList<QQmlError> * QQmlPluginImporter::errors
+    return self.uglySide.call('ritual_get_18QQmlPluginImporter6errors')
 
   @version.GET
   def _getVersion(self) -> QTypeRevision:
@@ -244,20 +259,70 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      str, QTypeRevision, QQmlTypeLoaderQmldirContent, QQmlTypeLoader, int,
+  )
+  @overload(
+      str, QTypeRevision, QQmlTypeLoaderQmldirContent, QQmlTypeLoader,
+      NoneType,
+  )
+  @overload(str, QTypeRevision, QQmlTypeLoaderQmldirContent, NoneType, int)
+  @overload(
+      str, QTypeRevision, QQmlTypeLoaderQmldirContent, NoneType, NoneType,
+  )
+  @overload(str, QTypeRevision, NoneType, QQmlTypeLoader, int)
+  @overload(str, QTypeRevision, NoneType, QQmlTypeLoader, NoneType)
+  @overload(str, QTypeRevision, NoneType, NoneType, int)
+  @overload(str, QTypeRevision, NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      uri: str,
+      version: QTypeRevision,
+      qmldir: Optional[QQmlTypeLoaderQmldirContent],
+      typeLoader: Optional[QQmlTypeLoader],
+      errors: Optional[int],
+  ) -> None:
     """
-    Qt's 'QQmlPluginImporter::QQmlPluginImporter(const QString &uri,
-    QTypeRevision version, const QQmlTypeLoaderQmldirContent *qmldir,
-    QQmlTypeLoader *typeLoader, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlPluginImporter::QQmlPluginImporter(const QString &uri, QTypeRevision
+    version, const QQmlTypeLoaderQmldirContent *qmldir, QQmlTypeLoader
+    *typeLoader, QList<QQmlError> *errors)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpluginimporter.html#QQmlPluginImporter
+
+    Parameters
+    ----------
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    qmldir : Optional[QQmlTypeLoaderQmldirContent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QQmlPluginImporter.__init__' has no cute function yet. Qt's "
-        "'QQmlPluginImporter::QQmlPluginImporter(const QString &uri, "
-        "QTypeRevision version, const QQmlTypeLoaderQmldirContent *qmldir, "
-        "QQmlTypeLoader *typeLoader, QList<QQmlError> *errors)': names "
-        "'QList<QQmlError>', which has no cute class yet.")
+    #  QQmlPluginImporter::QQmlPluginImporter(const QString &uri,
+    #      QTypeRevision version, const QQmlTypeLoaderQmldirContent *qmldir,
+    #      QQmlTypeLoader *typeLoader, QList<QQmlError> *errors)
+    self._noteCreation(QQmlPluginImporter, lambda: Rituals.call(
+        'ritual_ZN18QQmlPluginImporterC1ERK7QString13QTypeRevisionPK27QQmlT'
+        'ypeLoaderQmldirContentP14QQmlTypeLoaderP5QListI9QQmlErrorE',
+        uri, self._valueOf(version), self._addressOf(qmldir),
+        self._addressOf(typeLoader), errors,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,20 +344,63 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def finalizePlugin(*__, **_) -> Never:
+  @overload(str, str)
+  def resolvePlugin(self, qmldirPluginPath: str, baseName: str) -> str:
     """
-    Qt's 'void QQmlPluginImporter::finalizePlugin(QObject *instance, const
-    QString &path)': leans on 'QQmlThread::isThisThread() const', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    Calls Qt's 'QString QQmlPluginImporter::resolvePlugin(const QString
+    &qmldirPluginPath, const QString &baseName)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpluginimporter.html#resolvePlugin
+
+    Parameters
+    ----------
+
+    qmldirPluginPath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    baseName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
     """
-    raise NotImplementedError(
-        "'QQmlPluginImporter.finalizePlugin' has no cute function yet. Qt's "
-        "'void QQmlPluginImporter::finalizePlugin(QObject *instance, const "
-        "QString &path)': leans on 'QQmlThread::isThisThread() const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QString QQmlPluginImporter::resolvePlugin(const QString
+    #      &qmldirPluginPath, const QString &baseName)
+    return self.uglySide.call(
+        'ritual_ZN18QQmlPluginImporter13resolvePluginERK7QStringS2_',
+        qmldirPluginPath, baseName,
+    )
+
+  @overload(QObject, str)
+  @overload(NoneType, str)
+  def finalizePlugin(self, instance: Optional[QObject], path: str) -> None:
+    """
+    Calls Qt's 'void QQmlPluginImporter::finalizePlugin(QObject *instance,
+    const QString &path)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpluginimporter.html#finalizePlugin
+
+    Parameters
+    ----------
+
+    instance : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QQmlPluginImporter::finalizePlugin(QObject *instance, const
+    #      QString &path)
+    self.uglySide.call(
+        'ritual_ZN18QQmlPluginImporter14finalizePluginEP7QObjectRK7QString',
+        self._addressOf(instance, 'QObject'), path,
+    )
 
   @staticmethod
   def importDynamicPlugin(*__, **_) -> Never:
@@ -300,82 +408,70 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     Qt's 'QTypeRevision QQmlPluginImporter::importDynamicPlugin(const QString
     &filePath, const QString &pluginId, bool optional)': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: unknown type name 'QmlPlugin'.
+    file: use of undeclared identifier 'qmlPluginsById'.
     """
     raise NotImplementedError(
         "'QQmlPluginImporter.importDynamicPlugin' has no cute function yet. "
         "Qt's 'QTypeRevision QQmlPluginImporter::importDynamicPlugin(const "
         "QString &filePath, const QString &pluginId, bool optional)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: unknown type name 'QmlPlugin'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'qmlPluginsById'.")
 
   @staticmethod
   def importPlugins(*__, **_) -> Never:
     """
-    Qt's 'QTypeRevision QQmlPluginImporter::importPlugins()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier
-    'staticQmlPluginsMatchingURI'.
+    Qt's 'QTypeRevision QQmlPluginImporter::importPlugins()': leans on
+    'QQmlPluginImporter::importStaticPlugin(QObject*, QString const&)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QQmlPluginImporter.importPlugins' has no cute function yet. Qt's "
-        "'QTypeRevision QQmlPluginImporter::importPlugins()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'staticQmlPluginsMatchingURI'.")
+        "'QTypeRevision QQmlPluginImporter::importPlugins()': leans on "
+        "'QQmlPluginImporter::importStaticPlugin(QObject*, QString "
+        "const&)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def importStaticPlugin(*__, **_) -> Never:
     """
     Qt's 'QTypeRevision QQmlPluginImporter::importStaticPlugin(QObject
     *instance, const QString &pluginId)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: unknown
-    type name 'PluginMapPtr'.
+    and its code in Qt's source does not compile apart from its file: use of
+    undeclared identifier 'qmlPluginsById'.
     """
     raise NotImplementedError(
         "'QQmlPluginImporter.importStaticPlugin' has no cute function yet. "
         "Qt's 'QTypeRevision QQmlPluginImporter::importStaticPlugin(QObject "
         "*instance, const QString &pluginId)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: unknown type name 'PluginMapPtr'.")
+        "file: use of undeclared identifier 'qmlPluginsById'.")
 
   @staticmethod
   def plugins(*__, **_) -> Never:
     """
     Qt's 'QStringList QQmlPluginImporter::plugins()': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: unknown type name 'PluginMapPtr'.
+    file: use of undeclared identifier 'qmlPluginsById'.
     """
     raise NotImplementedError(
         "'QQmlPluginImporter.plugins' has no cute function yet. Qt's "
         "'QStringList QQmlPluginImporter::plugins()': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: unknown type name 'PluginMapPtr'.")
+        "from its file: use of undeclared identifier 'qmlPluginsById'.")
 
   @staticmethod
   def removePlugin(*__, **_) -> Never:
     """
     Qt's 'bool QQmlPluginImporter::removePlugin(const QString &pluginId)':
     Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: unknown type name 'PluginMapPtr'.
+    compile apart from its file: use of undeclared identifier
+    'qmlPluginsById'.
     """
     raise NotImplementedError(
         "'QQmlPluginImporter.removePlugin' has no cute function yet. Qt's "
         "'bool QQmlPluginImporter::removePlugin(const QString &pluginId)': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: unknown type name 'PluginMapPtr'.")
-
-  @staticmethod
-  def resolvePlugin(*__, **_) -> Never:
-    """
-    Qt's 'QString QQmlPluginImporter::resolvePlugin(const QString
-    &qmldirPluginPath, const QString &baseName)': leans on 'lcQmlImport()',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlPluginImporter.resolvePlugin' has no cute function yet. Qt's "
-        "'QString QQmlPluginImporter::resolvePlugin(const QString "
-        "&qmldirPluginPath, const QString &baseName)': leans on "
-        "'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "not compile apart from its file: use of undeclared identifier "
+        "'qmlPluginsById'.")

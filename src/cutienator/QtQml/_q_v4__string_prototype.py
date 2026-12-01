@@ -49,7 +49,7 @@ class StringPrototype(QV4.StringObject):
 
   30 of the 31 functions Qt declares: 25 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 4 leans on
-  'QV4; 1 the compiler refuses its ritual as it would be written here.
+  'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -63,13 +63,12 @@ class StringPrototype(QV4.StringObject):
     is as in C++.
   - Python never removes the C++ QV4::StringPrototype.
   - Each name of Qt's QV4::StringPrototype that has no cute function yet,
-    '__init__', 'init', 'method_charAt', 'method_charCodeAt',
-    'method_codePointAt', 'method_concat', 'method_endsWith',
-    'method_includes', 'method_indexOf', 'method_iterator',
-    'method_lastIndexOf', 'method_localeCompare', 'method_match',
-    'method_normalize', 'method_padEnd', 'method_padStart', 'method_repeat',
-    'method_replace', 'method_search', 'method_slice', 'method_split',
-    'method_startsWith', 'method_substr', 'method_substring',
+    'init', 'method_charAt', 'method_charCodeAt', 'method_codePointAt',
+    'method_concat', 'method_endsWith', 'method_includes', 'method_indexOf',
+    'method_iterator', 'method_lastIndexOf', 'method_localeCompare',
+    'method_match', 'method_normalize', 'method_padEnd', 'method_padStart',
+    'method_repeat', 'method_replace', 'method_search', 'method_slice',
+    'method_split', 'method_startsWith', 'method_substr', 'method_substring',
     'method_toLocaleLowerCase', 'method_toLocaleUpperCase',
     'method_toLowerCase', 'method_toString', 'method_toUpperCase',
     'method_trim', holds a function that raises 'NotImplementedError', and
@@ -151,19 +150,6 @@ class StringPrototype(QV4.StringObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::StringPrototype::StringPrototype()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::StringPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.StringPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::StringPrototype::StringPrototype()': the compiler refuses "
-        "its ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::StringPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,16 +468,16 @@ class StringPrototype(QV4.StringObject):
     Qt's 'ReturnedValue QV4::StringPrototype::method_search(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'getThisString'.
+    not compile apart from its file: incomplete type 'QV4::RegExp' named in
+    nested name specifier.
     """
     raise NotImplementedError(
         "'QV4.StringPrototype.method_search' has no cute function yet. Qt's "
         "'ReturnedValue QV4::StringPrototype::method_search(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'getThisString'.")
+        "source does not compile apart from its file: incomplete type "
+        "'QV4::RegExp' named in nested name specifier.")
 
   @staticmethod
   def method_slice(*__, **_) -> Never:
@@ -516,16 +502,16 @@ class StringPrototype(QV4.StringObject):
     Qt's 'ReturnedValue QV4::StringPrototype::method_split(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'getThisString'.
+    not compile apart from its file: member access into incomplete type
+    'QV4::Heap::RegExp'.
     """
     raise NotImplementedError(
         "'QV4.StringPrototype.method_split' has no cute function yet. Qt's "
         "'ReturnedValue QV4::StringPrototype::method_split(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'getThisString'.")
+        "source does not compile apart from its file: member access into "
+        "incomplete type 'QV4::Heap::RegExp'.")
 
   @staticmethod
   def method_startsWith(*__, **_) -> Never:

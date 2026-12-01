@@ -21,9 +21,14 @@ QTimerInfoList *ritual_ZN14QTimerInfoListC1Ev() {
 
 //  std::optional<Duration> QTimerInfoList::timerWait()
 extern "C" Q_DECL_EXPORT
-std::optional<QTimerInfoList::Duration> *ritual_ZN14QTimerInfoList9timerWaitEv(
-    QTimerInfoList *self) {
-  return new std::optional<QTimerInfoList::Duration>(self->timerWait());
+long long *ritual_ZN14QTimerInfoList9timerWaitEv(QTimerInfoList *self) {
+  static thread_local long long held;
+  return [](const std::optional<QTimerInfoList::Duration> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(given->count());
+    return &held;
+  }(
+      self->timerWait());
 }
 
 //  void QTimerInfoList::timerInsert(QTimerInfo *a0)

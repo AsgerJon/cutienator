@@ -46,8 +46,10 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QtPrivate::ResultIteratorBase::ResultIteratorBase(QMap<int,
-    ResultItem>::const_iterator _mapIterator, int _vectorIndex)': takes a
-    type Python has no way to hand over yet.
+    ResultItem>::const_iterator _mapIterator, int _vectorIndex)': takes an
+    iterator of C++, 'QMap<int, QtPrivate::ResultItem>::const_iterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'ResultIteratorBase QtPrivate::ResultIteratorBase::operator++()': an
     operator Python has no name for.
   - Qt's 'QtPrivate::ResultIteratorBase::~ResultIteratorBase()': the

@@ -1,9 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/6.12.0/QtCore/private/qvariantanimation_p.h, Qt 6.12.0. Edited
-//  by hand on 2026-11-25: completed by hand: getInterpolator (exported),
-//  and Qt's code taken from its source for updateInterpolator,
+//  QtCore/6.12.0/QtCore/private/qvariantanimation_p.h, Qt 6.12.0. Edited by
+//  hand on 2026-11-25: completed by hand: getInterpolator (exported), and
+//  Qt's code taken from its source for updateInterpolator,
 //  recalculateCurrentInterval, valueAt, setValueAt and
-//  setDefaultStartEndValue. Kept as it is when the generator runs again.
+//  setDefaultStartEndValue. Edited by hand on 2026-11-30 (the hand fix): the
+//  rituals the cute class calls that this file lacked are added at its end,
+//  under the heading of that day: written by dev_tooling.RitualGenerator,
+//  with its probe compiled as the summon compiles the file, which its probe
+//  of every part at once refused. Kept as it is when the generator runs
+//  again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(animation)
@@ -278,4 +283,112 @@ void ritual_ZN24QVariantAnimationPrivate23setDefaultStartEndValueERK8QVariant(
   self->setDefaultStartEndValue(*value);
 }
 
+#endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+#include <QtCore/qvariant.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/private/qvariantanimation_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/animation/qvariantanimation.cpp, line 156, as _ZN24QVariantAnimationPrivateD1Ev
+inline QVariantAnimationPrivate::~QVariantAnimationPrivate()
+    = default;
+
+//  from src/corelib/animation/qvariantanimation.cpp, line 153, as _ZN24QVariantAnimationPrivateC1Ev
+inline QVariantAnimationPrivate::QVariantAnimationPrivate() : duration(250), interpolator(&defaultInterpolator)
+{ }
+
+//  from src/corelib/animation/qvariantanimation.cpp, line 159, as _ZN24QVariantAnimationPrivate13convertValuesEi
+inline void QVariantAnimationPrivate::convertValues(int t)
+{
+    auto type = QMetaType(t);
+    //this ensures that all the keyValues are of type t
+    for (int i = 0; i < keyValues.size(); ++i) {
+        QVariantAnimation::KeyValue &pair = keyValues[i];
+        pair.second.convert(type);
+    }
+    //we also need update to the current interval if needed
+    currentInterval.start.second.convert(type);
+    currentInterval.end.second.convert(type);
+
+    //... and the interpolator
+    updateInterpolator();
+}
+
+//  -----------------------------------------------------------------------
+
+//  QVariantAnimationPrivate::QVariantAnimationPrivate()
+extern "C" Q_DECL_EXPORT
+QVariantAnimationPrivate *ritual_ZN24QVariantAnimationPrivateC1Ev() {
+  return new QVariantAnimationPrivate();
+}
+
+//  size_t QVariantAnimationPrivate::_qt_property_easing_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN24QVariantAnimationPrivate26_qt_property_easing_offsetEv() {
+  return QVariantAnimationPrivate::_qt_property_easing_offset();
+}
+
+//  size_t QVariantAnimationPrivate::_qt_property_duration_offset()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN24QVariantAnimationPrivate28_qt_property_duration_offsetEv() {
+  return QVariantAnimationPrivate::_qt_property_duration_offset();
+}
+
+//  void QVariantAnimationPrivate::convertValues(int t)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QVariantAnimationPrivate13convertValuesEi(
+    QVariantAnimationPrivate *self,
+    int t) {
+  self->convertValues(t);
+}
+
+//  reads the data member QVariant QVariantAnimationPrivate::currentValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_24QVariantAnimationPrivate12currentValue(
+    QVariantAnimationPrivate *self) {
+  return &self->currentValue;
+}
+
+//  writes the data member QVariant QVariantAnimationPrivate::currentValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QVariantAnimationPrivate12currentValue(
+    QVariantAnimationPrivate *self,
+    const QVariant *value) {
+  self->currentValue = *value;
+}
+
+//  reads the data member QVariant
+//      QVariantAnimationPrivate::defaultStartEndValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_24QVariantAnimationPrivate20defaultStartEndValue(
+    QVariantAnimationPrivate *self) {
+  return &self->defaultStartEndValue;
+}
+
+//  writes the data member QVariant
+//      QVariantAnimationPrivate::defaultStartEndValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QVariantAnimationPrivate20defaultStartEndValue(
+    QVariantAnimationPrivate *self,
+    const QVariant *value) {
+  self->defaultStartEndValue = *value;
+}
+
+#endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)

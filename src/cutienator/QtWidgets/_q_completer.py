@@ -170,6 +170,9 @@ class QCompleter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCompleter'
+  #  The signals Qt declares in QCompleter, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('activated', 'highlighted')
 
   #  What C++ makes a QCompleter of, unasked, where a QCompleter is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

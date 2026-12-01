@@ -20,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QChar, QLatin1String, QString
 else:
@@ -90,14 +90,21 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QStringRef &QStringRef::operator=(const QString *string)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const_reverse_iterator QStringRef::rbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QStringRef::crbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QStringRef::rend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QStringRef::crend() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'const_reverse_iterator QStringRef::rbegin() const': gives an
+    iterator of C++, 'QStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QStringRef::crbegin() const': gives an
+    iterator of C++, 'QStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QStringRef::rend() const': gives an iterator
+    of C++, 'QStringRef::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QStringRef::crend() const': gives an
+    iterator of C++, 'QStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'bool operator==(const char *s1, const QStringRef &s2)': takes in
     Python what 'bool QStringRef::operator==(const char *s) const' takes.
   - Qt's 'bool operator!=(const char *s1, const QStringRef &s2)': takes in
@@ -2361,6 +2368,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QStringRef whole."""
     return QStringRef(self)
 
+  def __iter__(self) -> Iterator[QChar]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
+
   @overload(int)
   def __getitem__(self, i: int) -> QChar:
     """
@@ -2767,46 +2783,61 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringRef::crbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringRef::crbegin() const': gives an
+    iterator of C++, 'QStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringRef.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringRef::crbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QStringRef::crbegin() const': gives an "
+        "iterator of C++, 'QStringRef::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringRef::crend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringRef::crend() const': gives an
+    iterator of C++, 'QStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringRef.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringRef::crend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QStringRef::crend() const': gives an "
+        "iterator of C++, 'QStringRef::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringRef::rbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringRef::rbegin() const': gives an
+    iterator of C++, 'QStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringRef.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringRef::rbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QStringRef::rbegin() const': gives an "
+        "iterator of C++, 'QStringRef::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringRef::rend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringRef::rend() const': gives an iterator
+    of C++, 'QStringRef::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QStringRef.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringRef::rend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QStringRef::rend() const': gives an "
+        "iterator of C++, 'QStringRef::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
 
 #  Qt's 'QList<QStringRef>': the list of QStringRef, which

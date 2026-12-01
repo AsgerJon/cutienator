@@ -14,17 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtWidgets import QGraphicsLayout, QGraphicsLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF, QSizeF
   from . import QLegend
@@ -53,22 +54,19 @@ class LegendLayout(QGraphicsLayout):
   -----------
 
   Every function of Qt's LegendLayout that has a ritual and that Python can
-  call so far, 10 names in all: 'setGeometry', 'setOffset', 'offset',
+  call so far, 11 names in all: 'setGeometry', 'setOffset', 'offset',
   'invalidate', 'sizeHint', 'count', 'itemAt', 'removeAt',
-  'setAttachedGeometry', 'setDettachedGeometry'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's LegendLayout that Python
-  can read are attributes, 9 in all: 'm_legend', 'm_offsetX', 'm_offsetY',
-  'm_minOffsetX', 'm_minOffsetY', 'm_maxOffsetX', 'm_maxOffsetY', 'm_width',
-  'm_height'; see the section 'NAMESPACE'.
+  'setAttachedGeometry', 'setDettachedGeometry', 'widthLongerThan'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  LegendLayout that Python can read are attributes, 9 in all: 'm_legend',
+  'm_offsetX', 'm_offsetY', 'm_minOffsetX', 'm_minOffsetY', 'm_maxOffsetX',
+  'm_maxOffsetY', 'm_width', 'm_height'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'LegendLayout::~LegendLayout()': the destructor: Python never
     removes a C++ LegendLayout.
-  - Qt's 'bool LegendLayout::widthLongerThan(const LegendWidthStruct *item1,
-    const LegendWidthStruct *item2)': names
-    'LegendLayout::LegendWidthStruct', which has no cute class yet.
 
   What to expect
   --------------
@@ -81,14 +79,269 @@ class LegendLayout(QGraphicsLayout):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ LegendLayout.
-  - Each name of Qt's LegendLayout that has no cute function yet,
-    'widthLongerThan', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
+
+  #  The classes Qt writes inside LegendLayout, each a class in here as in
+  #  C++.
+
+  class LegendWidthStruct(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's LegendLayout::LegendWidthStruct: a plain Python
+    object standing in front of one C++ LegendLayout::LegendWidthStruct.
+
+    C++ hands a LegendLayout::LegendWidthStruct around as a copy, so every
+    C++ LegendLayout::LegendWidthStruct behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's LegendLayout::LegendWidthStruct yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    LegendLayout::LegendWidthStruct that Python can read are attributes, 2 in
+    all: 'item', 'width'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'LegendLayout::LegendWidthStruct::~LegendWidthStruct()': the
+      destructor: Python removes its C++ LegendLayout::LegendWidthStruct by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ LegendLayout::LegendWidthStruct is created at the first use,
+      not by 'LegendLayout::LegendWidthStruct(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a LegendLayout::LegendWidthStruct back gives a copy
+      the ritual made for Python, in a new cute
+      LegendLayout::LegendWidthStruct.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'LegendLayout::LegendWidthStruct'
+
+    #  Qt's '~LegendLayout::LegendWidthStruct()'. Naming it makes this a
+    #  value class: Python owns every C++ LegendLayout::LegendWidthStruct
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12LegendLayout17LegendWidthStructD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's LegendLayout::LegendWidthStruct, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    item = Field()
+    width = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> Optional[LegendMarkerItem]:
+      """
+      Reads Qt's data member 'LegendMarkerItem *
+      LegendLayout::LegendWidthStruct::item'.
+      """
+      #  reads the data member LegendMarkerItem *
+      #      LegendLayout::LegendWidthStruct::item
+      address = self.uglySide.call(
+          'ritual_get_12LegendLayout17LegendWidthStruct4item',
+      )
+      from . import LegendMarkerItem
+      return LegendMarkerItem._cuteAt(address)
+
+    @width.GET
+    def _getWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal LegendLayout::LegendWidthStruct::width'.
+      """
+      #  reads the data member qreal LegendLayout::LegendWidthStruct::width
+      return self.uglySide.call(
+          'ritual_get_12LegendLayout17LegendWidthStruct5width',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: LegendMarkerItem) -> None:
+      """
+      Writes Qt's data member 'LegendMarkerItem *
+      LegendLayout::LegendWidthStruct::item'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import LegendMarkerItem
+      if not isinstance(value, (LegendMarkerItem, NoneType)):
+        raise TypeException('item', value, LegendMarkerItem, NoneType)
+      #  writes the data member LegendMarkerItem *
+      #      LegendLayout::LegendWidthStruct::item
+      self.uglySide.call(
+          'ritual_set_12LegendLayout17LegendWidthStruct4item',
+          self._addressOf(value),
+      )
+
+    @width.SET
+    def _setWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal LegendLayout::LegendWidthStruct::width'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('width', value, int, float)
+      #  writes the data member qreal LegendLayout::LegendWidthStruct::width
+      self.uglySide.call(
+          'ritual_set_12LegendLayout17LegendWidthStruct5width', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> LegendWidthStruct:
+      """
+      Gives a new LegendLayout::LegendWidthStruct made by Qt's copy
+      constructor: a C++ LegendLayout::LegendWidthStruct of its own, which
+      Python owns, holding what this one holds.
+      """
+      return LegendLayout.LegendWidthStruct(self)
+
+    def __deepcopy__(self, memo: dict) -> LegendWidthStruct:
+      """As '__copy__': C++ copies a LegendLayout::LegendWidthStruct whole."""
+      return LegendLayout.LegendWidthStruct(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'LegendLayout::LegendWidthStruct::LegendWidthStruct()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/legendlayout-legendwidthstruct.html
+      """
+      #  LegendLayout::LegendWidthStruct::LegendWidthStruct()
+      self._noteCreation(
+          LegendLayout.LegendWidthStruct, lambda: Rituals.call(
+              'ritual_ZN12LegendLayout17LegendWidthStructC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: LegendLayout.LegendWidthStruct) -> None:
+      """
+      Notes what was given, for Qt's
+      'LegendLayout::LegendWidthStruct::LegendWidthStruct(const
+      LegendLayout::LegendWidthStruct &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/legendlayout-legendwidthstruct.html
+
+      Parameters
+      ----------
+
+      other : LegendLayout.LegendWidthStruct
+        Passed on as a value: Qt reads the C++
+        LegendLayout::LegendWidthStruct, which stays Python's own.
+      """
+      #  LegendLayout::LegendWidthStruct::LegendWidthStruct(const
+      #      LegendLayout::LegendWidthStruct &other)
+      self._noteCreation(
+          LegendLayout.LegendWidthStruct, lambda: Rituals.call(
+              'ritual_ZN12LegendLayout17LegendWidthStructC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(LegendWidthStruct, LegendWidthStruct)
+  @overload(LegendWidthStruct, NoneType)
+  @overload(NoneType, LegendWidthStruct)
+  @overload(NoneType, NoneType)
+  def widthLongerThan(
+      item1: Optional[LegendWidthStruct],
+      item2: Optional[LegendWidthStruct],
+  ) -> bool:
+    """
+    Calls Qt's 'bool LegendLayout::widthLongerThan(const LegendWidthStruct
+    *item1, const LegendWidthStruct *item2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/legendlayout.html#widthLongerThan
+
+    Parameters
+    ----------
+
+    item1 : Optional[LegendWidthStruct]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item2 : Optional[LegendWidthStruct]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool LegendLayout::widthLongerThan(const LegendWidthStruct *item1,
+    #      const LegendWidthStruct *item2)
+    return Rituals.call(
+        'ritual_ZN12LegendLayout15widthLongerThanEPKNS_17LegendWidthStructE'
+        'S2_',
+        CuteMixin._addressOf(item1), CuteMixin._addressOf(item2),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,16 +832,3 @@ class LegendLayout(QGraphicsLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12LegendLayout8removeAtEi'
     self.uglySide.call(ritual, a0)
-
-  @staticmethod
-  def widthLongerThan(*__, **_) -> Never:
-    """
-    Qt's 'bool LegendLayout::widthLongerThan(const LegendWidthStruct *item1,
-    const LegendWidthStruct *item2)': names
-    'LegendLayout::LegendWidthStruct', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'LegendLayout.widthLongerThan' has no cute function yet. Qt's "
-        "'bool LegendLayout::widthLongerThan(const LegendWidthStruct "
-        "*item1, const LegendWidthStruct *item2)': names "
-        "'LegendLayout::LegendWidthStruct', which has no cute class yet.")

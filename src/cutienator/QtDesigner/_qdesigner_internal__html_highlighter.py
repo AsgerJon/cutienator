@@ -101,6 +101,16 @@ class HtmlHighlighter(QSyntaxHighlighter):
     Value = Kee[int](4)
     LastConstruct = Kee[int](4)
 
+  class State(CuteNum):
+    """
+    The enum 'qdesigner_internal::HtmlHighlighter::State' of Qt, with the 3
+    names Qt gives in it.
+    """
+
+    NormalState = Kee[int](-1)
+    InComment = Kee[int](0)
+    InTag = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

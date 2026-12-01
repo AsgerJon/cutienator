@@ -17,14 +17,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import Qt
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
@@ -40,23 +38,18 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeGlobPattern that has a ritual and that Python
-  can call so far, 6 names in all: 'swap', 'matchFileName', 'pattern',
-  'weight', 'mimeType', 'isCaseSensitive'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QMimeGlobPattern that Python
-  can read are attributes, 4 in all: 'm_pattern', 'm_mimeType', 'm_weight',
-  'm_caseSensitivity'; see the section 'NAMESPACE'.
+  can call so far, 7 names in all: 'swap', 'matchFileName', 'pattern',
+  'weight', 'mimeType', 'isCaseSensitive', 'detectPatternType'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMimeGlobPattern that Python can read are attributes, 5 in all:
+  'm_pattern', 'm_mimeType', 'm_weight', 'm_caseSensitivity',
+  'm_patternType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'PatternType QMimeGlobPattern::detectPatternType(QStringView
-    pattern) const': gives the enum 'QMimeGlobPattern::PatternType', whose
-    class cannot be named here.
   - Qt's 'QMimeGlobPattern::~QMimeGlobPattern()': the destructor: Python
     removes its C++ QMimeGlobPattern by it, and has no other use for it.
-  - Qt's 'reads the data member PatternType QMimeGlobPattern::m_patternType':
-    gives the enum 'QMimeGlobPattern::PatternType', whose class cannot be
-    named here.
 
   What to expect
   --------------
@@ -70,10 +63,23 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMimeGlobPattern back gives a copy the ritual made
     for Python, in a new cute QMimeGlobPattern.
-  - Each name of Qt's QMimeGlobPattern that has no cute function yet,
-    'detectPatternType', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QMimeGlobPattern, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class PatternType(CuteNum):
+    """
+    The enum 'QMimeGlobPattern::PatternType' of Qt, with the 6 names Qt gives
+    in it.
+    """
+
+    SuffixPattern = Kee[int](0)
+    PrefixPattern = Kee[int](1)
+    LiteralPattern = Kee[int](2)
+    VdrPattern = Kee[int](3)
+    AnimPattern = Kee[int](4)
+    OtherPattern = Kee[int](5)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +112,7 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
   m_mimeType = Field()
   m_weight = Field()
   m_caseSensitivity = Field()
+  m_patternType = Field()
 
   #  Virtual Variables
 
@@ -147,6 +154,17 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
     #      QMimeGlobPattern::m_caseSensitivity
     return Qt.CaseSensitivity(self.uglySide.call(
         'ritual_get_16QMimeGlobPattern17m_caseSensitivity',
+    ))
+
+  @m_patternType.GET
+  def _getM_patternType(self) -> PatternType:
+    """
+    Reads Qt's data member 'QMimeGlobPattern::PatternType
+    QMimeGlobPattern::m_patternType'.
+    """
+    #  reads the data member PatternType QMimeGlobPattern::m_patternType
+    return QMimeGlobPattern.PatternType(self.uglySide.call(
+        'ritual_get_16QMimeGlobPattern13m_patternType',
     ))
 
   @overload(str)
@@ -220,6 +238,36 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QMimeGlobPattern15isCaseSensitiveEv',
     )
 
+  @overload(str)
+  def detectPatternType(self, pattern: str) -> PatternType:
+    """
+    Calls Qt's 'PatternType QMimeGlobPattern::detectPatternType(QStringView
+    pattern) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeglobpattern.html#detectPatternType
+
+    Parameters
+    ----------
+
+    pattern : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    PatternType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'PatternType(number)'
+      gives.
+    """
+    #  PatternType QMimeGlobPattern::detectPatternType(QStringView pattern)
+    #      const
+    return QMimeGlobPattern.PatternType(self.uglySide.call(
+        'ritual_ZNK16QMimeGlobPattern17detectPatternTypeE11QStringView',
+        pattern,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,6 +318,21 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
     #      QMimeGlobPattern::m_caseSensitivity
     self.uglySide.call(
         'ritual_set_16QMimeGlobPattern17m_caseSensitivity', value.value,
+    )
+
+  @m_patternType.SET
+  def _setM_patternType(self, value: PatternType) -> None:
+    """
+    Writes Qt's data member 'QMimeGlobPattern::PatternType
+    QMimeGlobPattern::m_patternType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMimeGlobPattern.PatternType):
+      raise TypeException(
+          'm_patternType', value, QMimeGlobPattern.PatternType)
+    #  writes the data member PatternType QMimeGlobPattern::m_patternType
+    self.uglySide.call(
+        'ritual_set_16QMimeGlobPattern13m_patternType', value.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,16 +459,3 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QMimeGlobPattern4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def detectPatternType(*__, **_) -> Never:
-    """
-    Qt's 'PatternType QMimeGlobPattern::detectPatternType(QStringView
-    pattern) const': gives the enum 'QMimeGlobPattern::PatternType', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QMimeGlobPattern.detectPatternType' has no cute function yet. "
-        "Qt's 'PatternType QMimeGlobPattern::detectPatternType(QStringView "
-        "pattern) const': gives the enum 'QMimeGlobPattern::PatternType', "
-        "whose class cannot be named here.")

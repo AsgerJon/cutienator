@@ -52,10 +52,11 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::JsonParser that has a ritual and that Python
-  can call so far, 1 name in all: 'nextToken'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QV4::JsonParser that
-  Python can read are attributes, 6 in all: 'engine', 'head', 'json', 'end',
-  'nestingLevel', 'lastError'; see the section 'NAMESPACE'.
+  can call so far, 2 names in all: 'eatSpace', 'nextToken'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::JsonParser that Python can read are attributes, 6 in all: 'engine',
+  'head', 'json', 'end', 'nestingLevel', 'lastError'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +67,7 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 12 functions Qt declares: 8 Qt's library has no name for it, and
+  7 of the 12 functions Qt declares: 7 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -81,10 +82,10 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::JsonParser back gives a copy the ritual made for
     Python, in a new cute QV4::JsonParser.
-  - Each name of Qt's QV4::JsonParser that has no cute function yet,
-    'eatSpace', 'parse', 'parseArray', 'parseMember', 'parseNumber',
-    'parseObject', 'parseString', 'parseValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QV4::JsonParser that has no cute function yet, 'parse',
+    'parseArray', 'parseMember', 'parseNumber', 'parseObject', 'parseString',
+    'parseValue', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,6 +372,15 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def eatSpace(self) -> bool:
+    """
+    Calls Qt's 'bool QV4::JsonParser::eatSpace()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-jsonparser.html#eatSpace
+    """
+    #  bool QV4::JsonParser::eatSpace()
+    return self.uglySide.call('ritual_ZN3QV410JsonParser8eatSpaceEv')
+
   def nextToken(self) -> QChar:
     """
     Calls Qt's 'QChar QV4::JsonParser::nextToken()'.
@@ -387,19 +397,6 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN3QV410JsonParser9nextTokenEv')
     from ..QtCore import QChar
     return QChar._cuteOwning(address)
-
-  @staticmethod
-  def eatSpace(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::JsonParser::eatSpace()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'Space'.
-    """
-    raise NotImplementedError(
-        "'QV4.JsonParser.eatSpace' has no cute function yet. Qt's 'bool "
-        "QV4::JsonParser::eatSpace()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'Space'.")
 
   @staticmethod
   def parse(*__, **_) -> Never:
@@ -459,13 +456,13 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'ReturnedValue QV4::JsonParser::parseObject()': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'Quote'.
+    file: use of undeclared identifier 'BEGIN'.
     """
     raise NotImplementedError(
         "'QV4.JsonParser.parseObject' has no cute function yet. Qt's "
         "'ReturnedValue QV4::JsonParser::parseObject()': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'Quote'.")
+        "from its file: use of undeclared identifier 'BEGIN'.")
 
   @staticmethod
   def parseString(*__, **_) -> Never:

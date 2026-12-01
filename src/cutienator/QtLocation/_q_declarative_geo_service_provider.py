@@ -28,6 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
+  from ..QtPositioningQuick import QDeclarativePluginParameter
   from . import QDeclarativeGeoServiceProviderRequirements
   from . import QGeoServiceProvider
 else:
@@ -35,6 +36,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDeclarativeGeoServiceProviderRequirements = WAIT['QDeclarativeGeoServiceProviderRequirements']
+  QDeclarativePluginParameter = WAIT['QDeclarativePluginParameter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,16 +57,17 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QDeclarativeGeoServiceProvider that has a ritual and
-  that Python can call so far, 25 names in all: 'metaObject', 'tr',
+  that Python can call so far, 29 names in all: 'metaObject', 'tr',
   'classBegin', 'componentComplete', 'setName', 'name', 'parameterMap',
   'availableServiceProviders', 'requirements', 'setRequirements',
   'preferred', 'setPreferred', 'sharedGeoServiceProvider', 'locales',
   'setLocales', 'isAttached', 'setAllowExperimental', 'allowExperimental',
   'nameChanged', 'localesChanged', 'attached', 'preferredChanged',
-  'allowExperimentalChanged', 'parametersReady', 'tryAttach'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDeclarativeGeoServiceProvider that Python can read are attributes, 6 in
-  all: 'name_', 'parameters_', 'complete_', 'experimental_', 'locales_',
+  'allowExperimentalChanged', 'parametersReady', 'tryAttach',
+  'parameter_append', 'parameter_count', 'parameter_at', 'parameter_clear'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QDeclarativeGeoServiceProvider that Python can read are attributes, 6
+  in all: 'name_', 'parameters_', 'complete_', 'experimental_', 'locales_',
   'prefer_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -100,24 +103,6 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     NavigationFeature &feature) const': names
     'QDeclarativeGeoServiceProvider::NavigationFeature', which has no cute
     class yet.
-  - Qt's 'void QDeclarativeGeoServiceProvider::parameter_append(
-    QQmlListProperty<QDeclarativePluginParameter> *prop,
-    QDeclarativePluginParameter *mapObject)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-  - Qt's 'qsizetype QDeclarativeGeoServiceProvider::parameter_count(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-  - Qt's 'QDeclarativePluginParameter
-    *QDeclarativeGeoServiceProvider::parameter_at(
-    QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype index)':
-    names 'QQmlListProperty<QDeclarativePluginParameter>', which has no cute
-    class yet.
-  - Qt's 'void QDeclarativeGeoServiceProvider::parameter_clear(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -139,8 +124,7 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDeclarativeGeoServiceProvider that has no cute
-    function yet, 'parameter_append', 'parameter_at', 'parameter_clear',
-    'parameter_count', 'parameters', 'supportsGeocoding', 'supportsMapping',
+    function yet, 'parameters', 'supportsGeocoding', 'supportsMapping',
     'supportsNavigation', 'supportsPlaces', 'supportsRouting', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -284,6 +268,143 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QDeclarativePluginParameter)
+  @overload(int, NoneType)
+  @overload(NoneType, QDeclarativePluginParameter)
+  @overload(NoneType, NoneType)
+  def parameter_append(
+      prop: Optional[int],
+      mapObject: Optional[QDeclarativePluginParameter],
+  ) -> None:
+    """
+    Calls Qt's 'void QDeclarativeGeoServiceProvider::parameter_append(
+    QQmlListProperty<QDeclarativePluginParameter> *prop,
+    QDeclarativePluginParameter *mapObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeoserviceprovider.html
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    mapObject : Optional[QDeclarativePluginParameter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDeclarativeGeoServiceProvider::parameter_append(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop,
+    #      QDeclarativePluginParameter *mapObject)
+    Rituals.call(
+        'ritual_ZN30QDeclarativeGeoServiceProvider16parameter_appendEP16QQm'
+        'lListPropertyI27QDeclarativePluginParameterEPS1_',
+        prop, CuteMixin._addressOf(mapObject),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def parameter_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QDeclarativeGeoServiceProvider::parameter_count(
+    QQmlListProperty<QDeclarativePluginParameter> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeoserviceprovider.html
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype QDeclarativeGeoServiceProvider::parameter_count(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop)
+    return Rituals.call(
+        'ritual_ZN30QDeclarativeGeoServiceProvider15parameter_countEP16QQml'
+        'ListPropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def parameter_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QDeclarativePluginParameter]:
+    """
+    Calls Qt's 'QDeclarativePluginParameter
+    *QDeclarativeGeoServiceProvider::parameter_at(
+    QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeoserviceprovider.html#parameter_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDeclarativePluginParameter]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDeclarativePluginParameter
+    #      *QDeclarativeGeoServiceProvider::parameter_at(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN30QDeclarativeGeoServiceProvider12parameter_atEP16QQmlLis'
+        'tPropertyI27QDeclarativePluginParameterEx',
+        prop, index,
+    )
+    from ..QtPositioningQuick import QDeclarativePluginParameter
+    return QDeclarativePluginParameter._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def parameter_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QDeclarativeGeoServiceProvider::parameter_clear(
+    QQmlListProperty<QDeclarativePluginParameter> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeoserviceprovider.html
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QDeclarativeGeoServiceProvider::parameter_clear(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop)
+    Rituals.call(
+        'ritual_ZN30QDeclarativeGeoServiceProvider15parameter_clearEP16QQml'
+        'ListPropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +412,12 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoServiceProvider'
+  #  The signals Qt declares in QDeclarativeGeoServiceProvider, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'nameChanged', 'localesChanged', 'attached', 'preferredChanged',
+      'allowExperimentalChanged',
+  )
 
   #  Qt's QDeclarativeGeoServiceProvider is built on more than one class. The
   #  part of a C++ QDeclarativeGeoServiceProvider that belongs to a class
@@ -1031,73 +1158,6 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN30QDeclarativeGeoServiceProvider9tryAttachEv',
     )
-
-  @staticmethod
-  def parameter_append(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativeGeoServiceProvider::parameter_append(
-    QQmlListProperty<QDeclarativePluginParameter> *prop,
-    QDeclarativePluginParameter *mapObject)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoServiceProvider.parameter_append' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativeGeoServiceProvider::parameter_append(QQmlListProperty<Q"
-        "DeclarativePluginParameter> *prop, QDeclarativePluginParameter "
-        "*mapObject)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameter_at(*__, **_) -> Never:
-    """
-    Qt's 'QDeclarativePluginParameter
-    *QDeclarativeGeoServiceProvider::parameter_at(
-    QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype index)':
-    names 'QQmlListProperty<QDeclarativePluginParameter>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoServiceProvider.parameter_at' has no cute function "
-        "yet. Qt's 'QDeclarativePluginParameter "
-        "*QDeclarativeGeoServiceProvider::parameter_at(QQmlListProperty<QDec"
-        "larativePluginParameter> *prop, qsizetype index)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameter_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativeGeoServiceProvider::parameter_clear(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoServiceProvider.parameter_clear' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativeGeoServiceProvider::parameter_clear(QQmlListProperty<QD"
-        "eclarativePluginParameter> *prop)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameter_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QDeclarativeGeoServiceProvider::parameter_count(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoServiceProvider.parameter_count' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QDeclarativeGeoServiceProvider::parameter_count(QQmlListProperty<QD"
-        "eclarativePluginParameter> *prop)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def parameters(*__, **_) -> Never:

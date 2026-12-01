@@ -31,6 +31,10 @@ class QDeferredDeleteEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QDeferredDeleteEvent is built on
   Qt's QEvent, and has everything that class has.
 
+  C++ hands a QDeferredDeleteEvent around as a copy, so every C++
+  QDeferredDeleteEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -48,7 +52,8 @@ class QDeferredDeleteEvent(QEvent):
     QDeferredDeleteEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QDeferredDeleteEvent::~QDeferredDeleteEvent()': the destructor:
-    Python never removes a C++ QDeferredDeleteEvent.
+    Python removes its C++ QDeferredDeleteEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -66,7 +71,8 @@ class QDeferredDeleteEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QDeferredDeleteEvent.
+  - A function giving a QDeferredDeleteEvent back gives a copy the ritual
+    made for Python, in a new cute QDeferredDeleteEvent.
   - Each name of Qt's QDeferredDeleteEvent that has no cute function yet,
     '__init__', holds a function that raises 'NotImplementedError', and its
     docstring says why.
@@ -88,6 +94,11 @@ class QDeferredDeleteEvent(QEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeferredDeleteEvent'
+
+  #  Qt's '~QDeferredDeleteEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QDeferredDeleteEvent behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN20QDeferredDeleteEventD1Ev'
 
   #  Fallback Variables
 

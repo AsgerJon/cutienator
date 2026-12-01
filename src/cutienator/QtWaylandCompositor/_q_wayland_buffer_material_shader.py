@@ -13,6 +13,7 @@ QWaylandBufferMaterialShader binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -44,17 +45,9 @@ class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandBufferMaterialShader that has a ritual and
-  that Python can call so far, 2 names in all: 'updateUniformData',
-  'setupExternalOESShader'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QWaylandBufferMaterialShader::updateSampledImage(RenderState
-    &state, int binding, QSGTexture **texture, QSGMaterial *newMaterial,
-    QSGMaterial *oldMaterial)': takes a type Python has no way to hand over
-    yet.
+  that Python can call so far, 3 names in all: 'updateUniformData',
+  'updateSampledImage', 'setupExternalOESShader'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -194,6 +187,69 @@ class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
         'MaterialShader11RenderStateEP11QSGMaterialS4_',
         self._addressOf(state), self._addressOf(newMaterial),
         self._addressOf(oldMaterial),
+    )
+
+  @overload(
+      QSGMaterialShader.RenderState, int, object, QSGMaterial, QSGMaterial,
+  )
+  @overload(
+      QSGMaterialShader.RenderState, int, object, QSGMaterial, NoneType,
+  )
+  @overload(
+      QSGMaterialShader.RenderState, int, object, NoneType, QSGMaterial,
+  )
+  @overload(QSGMaterialShader.RenderState, int, object, NoneType, NoneType)
+  def updateSampledImage(
+      self,
+      state: QSGMaterialShader.RenderState,
+      binding: int,
+      texture: object,
+      newMaterial: Optional[QSGMaterial],
+      oldMaterial: Optional[QSGMaterial],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandBufferMaterialShader::updateSampledImage(RenderState &state, int
+    binding, QSGTexture **texture, QSGMaterial *newMaterial, QSGMaterial
+    *oldMaterial)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandbuffermaterialshader.html
+
+    Parameters
+    ----------
+
+    state : QSGMaterialShader.RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    binding : int
+      Passed on as it is.
+
+    texture : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    newMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    oldMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandBufferMaterialShader::updateSampledImage(RenderState
+    #      &state, int binding, QSGTexture **texture, QSGMaterial
+    #      *newMaterial, QSGMaterial *oldMaterial)
+    texture = self._memoryOf(texture, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN28QWaylandBufferMaterialShader18updateSampledImageERN17QS'
+        'GMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_',
+        self._addressOf(state), binding, texture[0],
+        self._addressOf(newMaterial), self._addressOf(oldMaterial),
     )
 
   @overload(str)

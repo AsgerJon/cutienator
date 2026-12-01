@@ -142,6 +142,21 @@ class QKeyboardHandler(Qt3DCore.QComponent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QKeyboardHandler'
+  #  The signals Qt declares in Qt3DInput::QKeyboardHandler, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceDeviceChanged', 'focusChanged', 'digit0Pressed',
+      'digit1Pressed', 'digit2Pressed', 'digit3Pressed', 'digit4Pressed',
+      'digit5Pressed', 'digit6Pressed', 'digit7Pressed', 'digit8Pressed',
+      'digit9Pressed', 'leftPressed', 'rightPressed', 'upPressed',
+      'downPressed', 'tabPressed', 'backtabPressed', 'asteriskPressed',
+      'numberSignPressed', 'escapePressed', 'returnPressed', 'enterPressed',
+      'deletePressed', 'spacePressed', 'backPressed', 'cancelPressed',
+      'selectPressed', 'yesPressed', 'noPressed', 'context1Pressed',
+      'context2Pressed', 'context3Pressed', 'context4Pressed', 'callPressed',
+      'hangupPressed', 'flipPressed', 'menuPressed', 'volumeUpPressed',
+      'volumeDownPressed', 'pressed', 'released',
+  )
 
   #  A C++ Qt3DInput::QKeyboardHandler Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

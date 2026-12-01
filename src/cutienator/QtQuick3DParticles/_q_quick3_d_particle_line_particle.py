@@ -15,17 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QQuick3DParticleSpriteParticle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D, QVector4D
@@ -61,7 +62,7 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   -----------
 
   Every function of Qt's QQuick3DParticleLineParticle that has a ritual and
-  that Python can call so far, 41 names in all: 'metaObject', 'tr',
+  that Python can call so far, 42 names in all: 'metaObject', 'tr',
   'segmentCount', 'alphaFade', 'scaleMultiplier', 'texcoordMultiplier',
   'length', 'lengthVariation', 'lengthDeltaMin', 'eolFadeOutDuration',
   'texcoordMode', 'setSegmentCount', 'setAlphaFade', 'setScaleMultiplier',
@@ -70,15 +71,16 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   'segmentCountChanged', 'alphaFadeChanged', 'scaleMultiplierChanged',
   'texcoordMultiplierChanged', 'lengthChanged', 'lengthVariationChanged',
   'lengthDeltaMinChanged', 'eolFadeOutDurationChanged',
-  'texcoordModeChanged', 'updateLineNode', 'handleSegmentCountChanged',
-  'updateLineSegment', 'clearSegment', 'handleMaxAmountChanged',
-  'handleSystemChanged', 'reset', 'commitParticles', 'nextCurrentIndex',
-  'saveLineSegment', 'setParticleData', 'resetParticleData'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DParticleLineParticle that Python can read are attributes, 9 in all:
-  'm_alphaFade', 'm_scaleMultiplier', 'm_texcoordMultiplier',
-  'm_lengthDeltaMin', 'm_length', 'm_lengthVariation', 'm_segmentCount',
-  'm_eolFadeOutDuration', 'm_texcoordMode'; see the section 'NAMESPACE'.
+  'texcoordModeChanged', 'updateLineBuffer', 'updateLineNode',
+  'handleSegmentCountChanged', 'updateLineSegment', 'clearSegment',
+  'handleMaxAmountChanged', 'handleSystemChanged', 'reset',
+  'commitParticles', 'nextCurrentIndex', 'saveLineSegment',
+  'setParticleData', 'resetParticleData'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuick3DParticleLineParticle
+  that Python can read are attributes, 9 in all: 'm_alphaFade',
+  'm_scaleMultiplier', 'm_texcoordMultiplier', 'm_lengthDeltaMin',
+  'm_length', 'm_lengthVariation', 'm_segmentCount', 'm_eolFadeOutDuration',
+  'm_texcoordMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,11 +91,18 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DParticleLineParticle::~QQuick3DParticleLineParticle()': the
     destructor: Python never removes a C++ QQuick3DParticleLineParticle.
-  - Qt's 'void
-    QQuick3DParticleLineParticle::updateLineBuffer(LineParticleUpdateNode
-    *updateNode, QSSGRenderGraphObject *node)': names
-    'QQuick3DParticleLineParticle::LineParticleUpdateNode', which has no cute
-    class yet.
+  - Qt's 'reads the data member QVector<LineDataHeader>
+    QQuick3DParticleLineParticle::m_lineHeaderData': a list of
+    'QQuick3DParticleLineParticle::LineDataHeader', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
+  - Qt's 'reads the data member QVector<LineData>
+    QQuick3DParticleLineParticle::m_lineData': a list of
+    'QQuick3DParticleLineParticle::LineData', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
+  - Qt's 'reads the data member QVector<FadeOutLineData>
+    QQuick3DParticleLineParticle::m_fadeOutData': a list of
+    'QQuick3DParticleLineParticle::FadeOutLineData', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -114,9 +123,6 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   - Qt tells when it has removed the C++ QQuick3DParticleLineParticle. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DParticleLineParticle that has no cute function
-    yet, 'updateLineBuffer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DParticleLineParticle, each a class in
@@ -132,6 +138,1218 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     Absolute = Kee[int](0)
     Relative = Kee[int](1)
     Fill = Kee[int](2)
+
+  #  The classes Qt writes inside QQuick3DParticleLineParticle, each a class
+  #  in here as in C++.
+
+  class FadeOutLineData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DParticleLineParticle::FadeOutLineData: a
+    plain Python object standing in front of one C++
+    QQuick3DParticleLineParticle::FadeOutLineData.
+
+    C++ hands a QQuick3DParticleLineParticle::FadeOutLineData around as a
+    copy, so every C++ QQuick3DParticleLineParticle::FadeOutLineData behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DParticleLineParticle::FadeOutLineData yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuick3DParticleLineParticle::FadeOutLineData that Python can read
+    are attributes, 4 in all: 'emitterIndex', 'beginTime', 'endTime',
+    'timeFactor'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQuick3DParticleLineParticle::FadeOutLineData::~FadeOutLineData()':
+      the destructor: Python removes its C++
+      QQuick3DParticleLineParticle::FadeOutLineData by it, and has no other
+      use for it.
+    - Qt's 'reads the data member LineDataHeader
+      QQuick3DParticleLineParticle::FadeOutLineData::header': names
+      'QQuick3DParticleLineParticle::LineDataHeader', which stands beside
+      this class inside 'QQuick3DParticleLineParticle' and cannot be named
+      from here.
+    - Qt's 'reads the data member QVector<LineData>
+      QQuick3DParticleLineParticle::FadeOutLineData::lineData': a list of
+      'QQuick3DParticleLineParticle::LineData': names
+      'QQuick3DParticleLineParticle::LineData', which stands beside this
+      class inside 'QQuick3DParticleLineParticle' and cannot be named from
+      here.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleLineParticle::FadeOutLineData is created at the
+      first use, not by 'QQuick3DParticleLineParticle::FadeOutLineData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DParticleLineParticle::FadeOutLineData back
+      gives a copy the ritual made for Python, in a new cute
+      QQuick3DParticleLineParticle::FadeOutLineData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleLineParticle::FadeOutLineData'
+
+    #  Qt's '~QQuick3DParticleLineParticle::FadeOutLineData()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQuick3DParticleLineParticle::FadeOutLineData behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQuick3DParticleLineParticle::FadeOutLineData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    emitterIndex = Field()
+    beginTime = Field()
+    endTime = Field()
+    timeFactor = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @emitterIndex.GET
+    def _getEmitterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleLineParticle::FadeOutLineData::emitterIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleLineParticle::FadeOutLineData::emitterIndex
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle15FadeOutLineData12emit'
+          'terIndex',
+      )
+
+    @beginTime.GET
+    def _getBeginTime(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleLineParticle::FadeOutLineData::beginTime'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleLineParticle::FadeOutLineData::beginTime
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle15FadeOutLineData9begin'
+          'Time',
+      )
+
+    @endTime.GET
+    def _getEndTime(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleLineParticle::FadeOutLineData::endTime'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleLineParticle::FadeOutLineData::endTime
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle15FadeOutLineData7endTi'
+          'me',
+      )
+
+    @timeFactor.GET
+    def _getTimeFactor(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleLineParticle::FadeOutLineData::timeFactor'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleLineParticle::FadeOutLineData::timeFactor
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle15FadeOutLineData10time'
+          'Factor',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @emitterIndex.SET
+    def _setEmitterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleLineParticle::FadeOutLineData::emitterIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitterIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleLineParticle::FadeOutLineData::emitterIndex
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData12emit'
+          'terIndex',
+          value,
+      )
+
+    @beginTime.SET
+    def _setBeginTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleLineParticle::FadeOutLineData::beginTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('beginTime', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleLineParticle::FadeOutLineData::beginTime
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData9begin'
+          'Time',
+          value,
+      )
+
+    @endTime.SET
+    def _setEndTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleLineParticle::FadeOutLineData::endTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('endTime', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleLineParticle::FadeOutLineData::endTime
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData7endTi'
+          'me',
+          value,
+      )
+
+    @timeFactor.SET
+    def _setTimeFactor(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleLineParticle::FadeOutLineData::timeFactor'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('timeFactor', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleLineParticle::FadeOutLineData::timeFactor
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData10time'
+          'Factor',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FadeOutLineData:
+      """
+      Gives a new QQuick3DParticleLineParticle::FadeOutLineData made by Qt's
+      copy constructor: a C++ QQuick3DParticleLineParticle::FadeOutLineData
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleLineParticle.FadeOutLineData(self)
+
+    def __deepcopy__(self, memo: dict) -> FadeOutLineData:
+      """As '__copy__': C++ copies a QQuick3DParticleLineParticle::FadeOutLineData whole."""
+      return QQuick3DParticleLineParticle.FadeOutLineData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::FadeOutLineData::FadeOutLineData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-fadeoutlinedata.html
+      """
+      #  QQuick3DParticleLineParticle::FadeOutLineData::FadeOutLineData()
+      self._noteCreation(
+          QQuick3DParticleLineParticle.FadeOutLineData, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DParticleLineParticle.FadeOutLineData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::FadeOutLineData::FadeOutLineData(const
+      QQuick3DParticleLineParticle::FadeOutLineData &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-fadeoutlinedata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleLineParticle.FadeOutLineData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleLineParticle::FadeOutLineData, which stays Python's
+        own.
+      """
+      #  QQuick3DParticleLineParticle::FadeOutLineData::FadeOutLineData(const
+      #      QQuick3DParticleLineParticle::FadeOutLineData &other)
+      self._noteCreation(
+          QQuick3DParticleLineParticle.FadeOutLineData, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1ER'
+              'KS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class LineData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DParticleLineParticle::LineData: a plain
+    Python object standing in front of one C++
+    QQuick3DParticleLineParticle::LineData.
+
+    C++ hands a QQuick3DParticleLineParticle::LineData around as a copy, so
+    every C++ QQuick3DParticleLineParticle::LineData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DParticleLineParticle::LineData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DParticleLineParticle::LineData that Python can read are
+    attributes, 7 in all: 'position', 'normal', 'color', 'tangent',
+    'binormal', 'size', 'length'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DParticleLineParticle::LineData::~LineData()': the
+      destructor: Python removes its C++
+      QQuick3DParticleLineParticle::LineData by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleLineParticle::LineData is created at the first
+      use, not by 'QQuick3DParticleLineParticle::LineData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DParticleLineParticle::LineData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuick3DParticleLineParticle::LineData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleLineParticle::LineData'
+
+    #  Qt's '~QQuick3DParticleLineParticle::LineData()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QQuick3DParticleLineParticle::LineData behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QQuick3DParticleLineParticle8LineDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DParticleLineParticle::LineData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    position = Field()
+    normal = Field()
+    color = Field()
+    tangent = Field()
+    binormal = Field()
+    size = Field()
+    length = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.GET
+    def _getPosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::position' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DParticleLineParticle::LineData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::position
+      address = self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData8position',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @normal.GET
+    def _getNormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::normal' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DParticleLineParticle::LineData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::normal
+      address = self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData6normal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @color.GET
+    def _getColor(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DParticleLineParticle::LineData::color' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DParticleLineParticle::LineData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DParticleLineParticle::LineData::color
+      address = self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData5color',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @tangent.GET
+    def _getTangent(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::tangent' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DParticleLineParticle::LineData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::tangent
+      address = self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData7tangent',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @binormal.GET
+    def _getBinormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::binormal' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DParticleLineParticle::LineData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::binormal
+      address = self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData8binormal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @size.GET
+    def _getSize(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleLineParticle::LineData::size'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleLineParticle::LineData::size
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData4size',
+      )
+
+    @length.GET
+    def _getLength(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleLineParticle::LineData::length'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleLineParticle::LineData::length
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle8LineData6length',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::position'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('position', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::position
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData8position',
+          self._valueOf(value),
+      )
+
+    @normal.SET
+    def _setNormal(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::normal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('normal', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::normal
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData6normal',
+          self._valueOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DParticleLineParticle::LineData::color'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('color', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DParticleLineParticle::LineData::color
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData5color',
+          self._valueOf(value),
+      )
+
+    @tangent.SET
+    def _setTangent(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::tangent'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('tangent', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::tangent
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData7tangent',
+          self._valueOf(value),
+      )
+
+    @binormal.SET
+    def _setBinormal(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleLineParticle::LineData::binormal'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('binormal', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleLineParticle::LineData::binormal
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData8binormal',
+          self._valueOf(value),
+      )
+
+    @size.SET
+    def _setSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleLineParticle::LineData::size'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('size', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleLineParticle::LineData::size
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData4size', value,
+      )
+
+    @length.SET
+    def _setLength(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleLineParticle::LineData::length'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('length', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleLineParticle::LineData::length
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle8LineData6length', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> LineData:
+      """
+      Gives a new QQuick3DParticleLineParticle::LineData made by Qt's copy
+      constructor: a C++ QQuick3DParticleLineParticle::LineData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleLineParticle.LineData(self)
+
+    def __deepcopy__(self, memo: dict) -> LineData:
+      """As '__copy__': C++ copies a QQuick3DParticleLineParticle::LineData whole."""
+      return QQuick3DParticleLineParticle.LineData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::LineData::LineData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-linedata.html
+      """
+      #  QQuick3DParticleLineParticle::LineData::LineData()
+      self._noteCreation(
+          QQuick3DParticleLineParticle.LineData, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DParticleLineParticle.LineData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::LineData::LineData(const
+      QQuick3DParticleLineParticle::LineData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-linedata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleLineParticle.LineData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleLineParticle::LineData, which stays Python's own.
+      """
+      #  QQuick3DParticleLineParticle::LineData::LineData(const
+      #      QQuick3DParticleLineParticle::LineData &other)
+      self._noteCreation(
+          QQuick3DParticleLineParticle.LineData, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class LineDataHeader(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DParticleLineParticle::LineDataHeader: a
+    plain Python object standing in front of one C++
+    QQuick3DParticleLineParticle::LineDataHeader.
+
+    C++ hands a QQuick3DParticleLineParticle::LineDataHeader around as a
+    copy, so every C++ QQuick3DParticleLineParticle::LineDataHeader behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DParticleLineParticle::LineDataHeader yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuick3DParticleLineParticle::LineDataHeader that Python can read
+    are attributes, 4 in all: 'emitterIndex', 'pointCount', 'currentIndex',
+    'length'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DParticleLineParticle::LineDataHeader::~LineDataHeader()':
+      the destructor: Python removes its C++
+      QQuick3DParticleLineParticle::LineDataHeader by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleLineParticle::LineDataHeader is created at the
+      first use, not by 'QQuick3DParticleLineParticle::LineDataHeader(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DParticleLineParticle::LineDataHeader back
+      gives a copy the ritual made for Python, in a new cute
+      QQuick3DParticleLineParticle::LineDataHeader.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleLineParticle::LineDataHeader'
+
+    #  Qt's '~QQuick3DParticleLineParticle::LineDataHeader()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQuick3DParticleLineParticle::LineDataHeader behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DParticleLineParticle::LineDataHeader,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    emitterIndex = Field()
+    pointCount = Field()
+    currentIndex = Field()
+    length = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @emitterIndex.GET
+    def _getEmitterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleLineParticle::LineDataHeader::emitterIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleLineParticle::LineDataHeader::emitterIndex
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle14LineDataHeader12emitt'
+          'erIndex',
+      )
+
+    @pointCount.GET
+    def _getPointCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleLineParticle::LineDataHeader::pointCount'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleLineParticle::LineDataHeader::pointCount
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle14LineDataHeader10point'
+          'Count',
+      )
+
+    @currentIndex.GET
+    def _getCurrentIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleLineParticle::LineDataHeader::currentIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleLineParticle::LineDataHeader::currentIndex
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle14LineDataHeader12curre'
+          'ntIndex',
+      )
+
+    @length.GET
+    def _getLength(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleLineParticle::LineDataHeader::length'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleLineParticle::LineDataHeader::length
+      return self.uglySide.call(
+          'ritual_get_28QQuick3DParticleLineParticle14LineDataHeader6length',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @emitterIndex.SET
+    def _setEmitterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleLineParticle::LineDataHeader::emitterIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitterIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleLineParticle::LineDataHeader::emitterIndex
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle14LineDataHeader12emitt'
+          'erIndex',
+          value,
+      )
+
+    @pointCount.SET
+    def _setPointCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleLineParticle::LineDataHeader::pointCount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pointCount', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleLineParticle::LineDataHeader::pointCount
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle14LineDataHeader10point'
+          'Count',
+          value,
+      )
+
+    @currentIndex.SET
+    def _setCurrentIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleLineParticle::LineDataHeader::currentIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('currentIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleLineParticle::LineDataHeader::currentIndex
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle14LineDataHeader12curre'
+          'ntIndex',
+          value,
+      )
+
+    @length.SET
+    def _setLength(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleLineParticle::LineDataHeader::length'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('length', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleLineParticle::LineDataHeader::length
+      self.uglySide.call(
+          'ritual_set_28QQuick3DParticleLineParticle14LineDataHeader6length',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> LineDataHeader:
+      """
+      Gives a new QQuick3DParticleLineParticle::LineDataHeader made by Qt's
+      copy constructor: a C++ QQuick3DParticleLineParticle::LineDataHeader of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleLineParticle.LineDataHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> LineDataHeader:
+      """As '__copy__': C++ copies a QQuick3DParticleLineParticle::LineDataHeader whole."""
+      return QQuick3DParticleLineParticle.LineDataHeader(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::LineDataHeader::LineDataHeader()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-linedataheader.html
+      """
+      #  QQuick3DParticleLineParticle::LineDataHeader::LineDataHeader()
+      self._noteCreation(
+          QQuick3DParticleLineParticle.LineDataHeader, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DParticleLineParticle.LineDataHeader,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::LineDataHeader::LineDataHeader(const
+      QQuick3DParticleLineParticle::LineDataHeader &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-linedataheader.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleLineParticle.LineDataHeader
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleLineParticle::LineDataHeader, which stays Python's
+        own.
+      """
+      #  QQuick3DParticleLineParticle::LineDataHeader::LineDataHeader(const
+      #      QQuick3DParticleLineParticle::LineDataHeader &other)
+      self._noteCreation(
+          QQuick3DParticleLineParticle.LineDataHeader, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class LineParticleUpdateNode(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QQuick3DParticleLineParticle::LineParticleUpdateNode: a plain Python
+    object standing in front of one C++
+    QQuick3DParticleLineParticle::LineParticleUpdateNode.
+
+    What exists
+    -----------
+
+    Every function of Qt's
+    QQuick3DParticleLineParticle::LineParticleUpdateNode that has a ritual
+    and that Python can call so far, 1 name in all: 'updateSpatialNode'. It
+    can be made from Python, in 1 way; see '__init__'.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleLineParticle::LineParticleUpdateNode is created
+      at the first use, not by
+      'QQuick3DParticleLineParticle::LineParticleUpdateNode(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++
+      QQuick3DParticleLineParticle::LineParticleUpdateNode.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QQuick3DNode = WAIT['QQuick3DNode']
+      QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleLineParticle::LineParticleUpdateNode'
+
+    #  What C++ makes a QQuick3DParticleLineParticle::LineParticleUpdateNode
+    #  of, unasked, where a
+    #  QQuick3DParticleLineParticle::LineParticleUpdateNode is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a
+    #  QQuick3DParticleLineParticle::LineParticleUpdateNode is taken makes
+    #  one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQuick3DNode',)
+
+    #  A C++ QQuick3DParticleLineParticle::LineParticleUpdateNode Python
+    #  makes is of a C++ class of ours, in which Python can take functions
+    #  over. This ritual hands one over; see 'CuteMixin._takeOver'.
+    __take_ritual__ = 'ritual_take_QQuick3DParticleLineParticle_LineParticleUpdateNode'
+
+    #  The functions Qt calls itself that
+    #  QQuick3DParticleLineParticle::LineParticleUpdateNode is the first to
+    #  declare. A class of a program built on it can write one anew, and Qt
+    #  then calls that. For each name: the key C++ knows the function by,
+    #  what it gives, and what it takes.
+    __virtual_functions__ = {
+        'updateSpatialNode': (
+            ('_ZN28QQuick3DParticleLineParticle22LineParticleUpdateNode17up'
+             'dateSpatialNodeEP21QSSGRenderGraphObject',
+             ('address', 'address',
+              'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
+             (
+                 ('address', 'address',
+                  'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
+             )),
+        ),
+    }
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    @overload(QQuick3DNode)
+    @overload(NoneType)
+    def __init__(self, parent: Optional[QQuick3DNode] = None) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleLineParticle::LineParticleUpdateNode::
+      LineParticleUpdateNode(QQuick3DNode *parent)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-lineparticleupdatenode.html
+
+      Parameters
+      ----------
+
+      parent : Optional[QQuick3DNode]
+        Passed on as the address of its C++ object. None is passed on as no
+        object. May be left out, as in Qt: it is then None.
+      """
+      #  QQuick3DParticleLineParticle::LineParticleUpdateNode::
+      #      LineParticleUpdateNode(QQuick3DNode *parent)
+      self._noteCreation(
+          QQuick3DParticleLineParticle.LineParticleUpdateNode, lambda: Rituals.call(
+              'ritual_ZN28QQuick3DParticleLineParticle22LineParticleUpdateN'
+              'odeC1EP12QQuick3DNode',
+              self._addressOf(parent),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QSSGRenderGraphObject)
+    @overload(NoneType)
+    def updateSpatialNode(
+        self,
+        node: Optional[QSSGRenderGraphObject],
+    ) -> Optional[QSSGRenderGraphObject]:
+      """
+      Calls Qt's 'QSSGRenderGraphObject
+      *QQuick3DParticleLineParticle::LineParticleUpdateNode::
+      updateSpatialNode(QSSGRenderGraphObject *node)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlelineparticle-lineparticleupdatenode.html
+
+      Parameters
+      ----------
+
+      node : Optional[QSSGRenderGraphObject]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      Returns
+      -------
+
+      Optional[QSSGRenderGraphObject]
+        The cute object standing for what Qt gave back. None when Qt gave
+        back no object.
+      """
+      #  QSSGRenderGraphObject
+      #      *QQuick3DParticleLineParticle::LineParticleUpdateNode::
+      #      updateSpatialNode(QSSGRenderGraphObject *node)
+      ritual = (
+          'ritual_ZN28QQuick3DParticleLineParticle22LineParticleUpdateNode1'
+          '7updateSpatialNodeEP21QSSGRenderGraphObject')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN28QQuick3DParticleLineParticle22LineParticleUpdat'
+            'eNode17updateSpatialNodeEP21QSSGRenderGraphObject')
+      address = self.uglySide.call(ritual, self._addressOf(node))
+      from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+      return QSSGRenderGraphObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +1407,14 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleLineParticle'
+  #  The signals Qt declares in QQuick3DParticleLineParticle, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'segmentCountChanged', 'alphaFadeChanged', 'scaleMultiplierChanged',
+      'texcoordMultiplierChanged', 'lengthChanged', 'lengthVariationChanged',
+      'lengthDeltaMinChanged', 'eolFadeOutDurationChanged',
+      'texcoordModeChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleLineParticle of, unasked, where a
   #  QQuick3DParticleLineParticle is taken: the one argument of each
@@ -1033,6 +2259,42 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
         'ritual_ZN28QQuick3DParticleLineParticle19texcoordModeChangedEv',
     )
 
+  @overload(LineParticleUpdateNode, QSSGRenderGraphObject)
+  @overload(LineParticleUpdateNode, NoneType)
+  @overload(NoneType, QSSGRenderGraphObject)
+  @overload(NoneType, NoneType)
+  def updateLineBuffer(
+      self,
+      updateNode: Optional[LineParticleUpdateNode],
+      node: Optional[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DParticleLineParticle::updateLineBuffer(LineParticleUpdateNode
+    *updateNode, QSSGRenderGraphObject *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlelineparticle.html#updateLineBuffer
+
+    Parameters
+    ----------
+
+    updateNode : Optional[LineParticleUpdateNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSSGRenderGraphObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleLineParticle::updateLineBuffer(
+    #      LineParticleUpdateNode *updateNode, QSSGRenderGraphObject *node)
+    self.uglySide.call(
+        'ritual_ZN28QQuick3DParticleLineParticle16updateLineBufferEPNS_22Li'
+        'neParticleUpdateNodeEP21QSSGRenderGraphObject',
+        self._addressOf(updateNode), self._addressOf(node),
+    )
+
   @overload(QSSGRenderGraphObject)
   @overload(NoneType)
   def updateLineNode(
@@ -1297,20 +2559,3 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       ritual = (
           'ritual_own_ZN28QQuick3DParticleLineParticle17resetParticleDataEi')
     self.uglySide.call(ritual, particleIndex)
-
-  @staticmethod
-  def updateLineBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DParticleLineParticle::updateLineBuffer(LineParticleUpdateNode
-    *updateNode, QSSGRenderGraphObject *node)': names
-    'QQuick3DParticleLineParticle::LineParticleUpdateNode', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleLineParticle.updateLineBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleLineParticle::updateLineBuffer(LineParticleUpdateNo"
-        "de *updateNode, QSSGRenderGraphObject *node)': names "
-        "'QQuick3DParticleLineParticle::LineParticleUpdateNode', which has "
-        "no cute class yet.")

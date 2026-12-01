@@ -140,6 +140,9 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformMessageDialogHelper'
+  #  The signals Qt declares in QPlatformMessageDialogHelper, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('clicked', 'checkBoxStateChanged')
 
   #  Fallback Variables
 

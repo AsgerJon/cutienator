@@ -25,7 +25,7 @@ from ..QtCore import QList
 from . import QDnsLookup
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
@@ -44,11 +44,11 @@ class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
   can call so far, 4 names in all: 'makeResolverSystemError',
   'makeTimeoutError', 'makeDnsRcodeError', 'allAreEmpty'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's QDnsLookupReply
-  that Python can read are attributes, 11 in all: 'error', 'authenticData',
+  that Python can read are attributes, 12 in all: 'error', 'authenticData',
   'errorString', 'canonicalNameRecords', 'hostAddressRecords',
   'mailExchangeRecords', 'nameServerRecords', 'pointerRecords',
-  'serviceRecords', 'tlsAssociationRecords', 'textRecords'; see the section
-  'NAMESPACE'.
+  'serviceRecords', 'tlsAssociationRecords', 'textRecords',
+  'sslConfiguration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +59,9 @@ class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
     a type Python has no way to hand over yet.
   - Qt's 'QDnsLookupReply::~QDnsLookupReply()': the destructor: Python
     removes its C++ QDnsLookupReply by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<QSslConfiguration>
+    QDnsLookupReply::sslConfiguration': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -115,6 +118,7 @@ class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
   serviceRecords = Field()
   tlsAssociationRecords = Field()
   textRecords = Field()
+  sslConfiguration = Field()
 
   #  Virtual Variables
 
@@ -273,6 +277,22 @@ class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_15QDnsLookupReply11textRecords')
     from . import QDnsTextRecord
     return QList[QDnsTextRecord]._cuteInside(address, self)
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> Optional[QSslConfiguration]:
+    """
+    Reads Qt's data member 'std::optional<QSslConfiguration>
+    QDnsLookupReply::sslConfiguration'.
+    """
+    #  reads the data member std::optional<QSslConfiguration>
+    #      QDnsLookupReply::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_15QDnsLookupReply16sslConfiguration',
+    )
+    if address is None:
+      return None
+    from . import QSslConfiguration
+    return QSslConfiguration._cuteOwning(address)
 
   def allAreEmpty(self) -> bool:
     """

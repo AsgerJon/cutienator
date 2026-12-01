@@ -150,6 +150,9 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnchorAnimation'
+  #  The signals Qt declares in QQuickAnchorAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('durationChanged', 'easingChanged')
 
   #  What C++ makes a QQuickAnchorAnimation of, unasked, where a
   #  QQuickAnchorAnimation is taken: the one argument of each constructor Qt

@@ -38,10 +38,11 @@ class Parser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJsonPrivate::Parser that has a ritual and that
-  Python can call so far, 2 names in all: 'eatBOM', 'parseNumber'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QJsonPrivate::Parser that Python can read are attributes, 5 in all: 'head',
-  'json', 'end', 'nestingLevel', 'lastError'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'eatBOM', 'eatSpace', 'nextToken',
+  'parseNumber'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QJsonPrivate::Parser that Python can read are
+  attributes, 5 in all: 'head', 'json', 'end', 'nestingLevel', 'lastError';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,10 +53,10 @@ class Parser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  10 of the 14 functions Qt declares: 7 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QJsonPrivate; 1 leans on
-  'QExplicitlySharedDataPointer<QCborContainerPrivate>.
+  8 of the 14 functions Qt declares: 7 leans on
+  'QExplicitlySharedDataPointer<QCborContainerPrivate>; 1 Qt's library has no
+  name for it, and its code in Qt's source does not compile apart from its
+  file.
 
   What to expect
   --------------
@@ -69,10 +70,9 @@ class Parser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QJsonPrivate::Parser.
   - Each name of Qt's QJsonPrivate::Parser that has no cute function yet,
-    'eatSpace', 'nextToken', 'parse', 'parseArray', 'parseMember',
-    'parseObject', 'parseString', 'parseValue', 'parseValueIntoContainer',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'parse', 'parseArray', 'parseMember', 'parseObject', 'parseString',
+    'parseValue', 'parseValueIntoContainer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,6 +290,31 @@ class Parser(CuteMixin, metaclass=MetaCute):
     #  void QJsonPrivate::Parser::eatBOM()
     self.uglySide.call('ritual_ZN12QJsonPrivate6Parser6eatBOMEv')
 
+  def eatSpace(self) -> bool:
+    """
+    Calls Qt's 'bool QJsonPrivate::Parser::eatSpace()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-parser.html#eatSpace
+    """
+    #  bool QJsonPrivate::Parser::eatSpace()
+    return self.uglySide.call('ritual_ZN12QJsonPrivate6Parser8eatSpaceEv')
+
+  def nextToken(self) -> str:
+    """
+    Calls Qt's 'char QJsonPrivate::Parser::nextToken()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-parser.html#nextToken
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QJsonPrivate::Parser::nextToken()
+    letter = self.uglySide.call('ritual_ZN12QJsonPrivate6Parser9nextTokenEv')
+    return letter.decode('latin-1')
+
   def parseNumber(self) -> QCborValue:
     """
     Calls Qt's 'QCborValue QJsonPrivate::Parser::parseNumber()'.
@@ -311,122 +336,106 @@ class Parser(CuteMixin, metaclass=MetaCute):
     return QCborValue._cuteOwning(address)
 
   @staticmethod
-  def eatSpace(*__, **_) -> Never:
-    """
-    Qt's 'bool QJsonPrivate::Parser::eatSpace()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'Space'.
-    """
-    raise NotImplementedError(
-        "'QJsonPrivate.Parser.eatSpace' has no cute function yet. Qt's "
-        "'bool QJsonPrivate::Parser::eatSpace()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'Space'.")
-
-  @staticmethod
-  def nextToken(*__, **_) -> Never:
-    """
-    Qt's 'char QJsonPrivate::Parser::nextToken()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'Quote'.
-    """
-    raise NotImplementedError(
-        "'QJsonPrivate.Parser.nextToken' has no cute function yet. Qt's "
-        "'char QJsonPrivate::Parser::nextToken()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'Quote'.")
-
-  @staticmethod
   def parse(*__, **_) -> Never:
     """
     Qt's 'QCborValue QJsonPrivate::Parser::parse(QJsonParseError *error)':
-    leans on 'QJsonPrivate::Parser::parseValue()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    leans on 'QExplicitlySharedDataPointer<QCborContainerPrivate>::
+    ~QExplicitlySharedDataPointer()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parse' has no cute function yet. Qt's "
         "'QCborValue QJsonPrivate::Parser::parse(QJsonParseError *error)': "
-        "leans on 'QJsonPrivate::Parser::parseValue()', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on "
+        "'QExplicitlySharedDataPointer<QCborContainerPrivate>::~QExplicitlyS"
+        "haredDataPointer()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def parseArray(*__, **_) -> Never:
     """
-    Qt's 'bool QJsonPrivate::Parser::parseArray()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'nestingLimit'; did you mean
-    'nestingLevel'?.
+    Qt's 'bool QJsonPrivate::Parser::parseArray()': leans on
+    'QExplicitlySharedDataPointer<QCborContainerPrivate>::
+    ~QExplicitlySharedDataPointer()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parseArray' has no cute function yet. Qt's "
-        "'bool QJsonPrivate::Parser::parseArray()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'nestingLimit'; did "
-        "you mean 'nestingLevel'?.")
+        "'bool QJsonPrivate::Parser::parseArray()': leans on "
+        "'QExplicitlySharedDataPointer<QCborContainerPrivate>::~QExplicitlyS"
+        "haredDataPointer()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def parseMember(*__, **_) -> Never:
     """
-    Qt's 'bool QJsonPrivate::Parser::parseMember()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'NameSeparator'.
+    Qt's 'bool QJsonPrivate::Parser::parseMember()': leans on
+    'QExplicitlySharedDataPointer<QCborContainerPrivate>::
+    ~QExplicitlySharedDataPointer()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parseMember' has no cute function yet. Qt's "
-        "'bool QJsonPrivate::Parser::parseMember()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'NameSeparator'.")
+        "'bool QJsonPrivate::Parser::parseMember()': leans on "
+        "'QExplicitlySharedDataPointer<QCborContainerPrivate>::~QExplicitlyS"
+        "haredDataPointer()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def parseObject(*__, **_) -> Never:
     """
-    Qt's 'bool QJsonPrivate::Parser::parseObject()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'Quote'.
+    Qt's 'bool QJsonPrivate::Parser::parseObject()': leans on
+    'QExplicitlySharedDataPointer<QCborContainerPrivate>::
+    ~QExplicitlySharedDataPointer()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parseObject' has no cute function yet. Qt's "
-        "'bool QJsonPrivate::Parser::parseObject()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'Quote'.")
+        "'bool QJsonPrivate::Parser::parseObject()': leans on "
+        "'QExplicitlySharedDataPointer<QCborContainerPrivate>::~QExplicitlyS"
+        "haredDataPointer()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def parseString(*__, **_) -> Never:
     """
     Qt's 'bool QJsonPrivate::Parser::parseString()': Qt's library has no name
     for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'scanUtf8Char'.
+    use of undeclared identifier 'scanEscapeSequence'.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parseString' has no cute function yet. Qt's "
         "'bool QJsonPrivate::Parser::parseString()': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'scanUtf8Char'.")
+        "from its file: use of undeclared identifier 'scanEscapeSequence'.")
 
   @staticmethod
   def parseValue(*__, **_) -> Never:
     """
-    Qt's 'QCborValue QJsonPrivate::Parser::parseValue()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'Quote'.
+    Qt's 'QCborValue QJsonPrivate::Parser::parseValue()': leans on
+    'QExplicitlySharedDataPointer<QCborContainerPrivate>::
+    ~QExplicitlySharedDataPointer()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parseValue' has no cute function yet. Qt's "
-        "'QCborValue QJsonPrivate::Parser::parseValue()': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'Quote'.")
+        "'QCborValue QJsonPrivate::Parser::parseValue()': leans on "
+        "'QExplicitlySharedDataPointer<QCborContainerPrivate>::~QExplicitlyS"
+        "haredDataPointer()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def parseValueIntoContainer(*__, **_) -> Never:
     """
     Qt's 'bool QJsonPrivate::Parser::parseValueIntoContainer()': leans on
-    'QJsonPrivate::Parser::parseValue()', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QExplicitlySharedDataPointer<QCborContainerPrivate>::
+    ~QExplicitlySharedDataPointer()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Parser.parseValueIntoContainer' has no cute function "
         "yet. Qt's 'bool QJsonPrivate::Parser::parseValueIntoContainer()': "
-        "leans on 'QJsonPrivate::Parser::parseValue()', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on "
+        "'QExplicitlySharedDataPointer<QCborContainerPrivate>::~QExplicitlyS"
+        "haredDataPointer()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")

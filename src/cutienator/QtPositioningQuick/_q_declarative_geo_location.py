@@ -72,17 +72,21 @@ class QDeclarativeGeoLocation(QObject):
   - Qt's 'QDeclarativeGeoLocation::~QDeclarativeGeoLocation()': the
     destructor: Python never removes a C++ QDeclarativeGeoLocation.
   - Qt's 'QBindable<QDeclarativeGeoAddress *>
-    QDeclarativeGeoLocation::bindableAddress()': gives a type Python has no
-    way to take yet.
+    QDeclarativeGeoLocation::bindableAddress()': gives a binding of Qt's
+    properties, 'QBindable<QDeclarativeGeoAddress *>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativeGeoLocation::bindableCoordinate()': gives a type Python has
-    no way to take yet.
+    QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of Qt's
+    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<QGeoShape>
-    QDeclarativeGeoLocation::bindableBoundingShape()': gives a type Python
-    has no way to take yet.
+    QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding of
+    Qt's properties, 'QBindable<QGeoShape>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<QVariantMap>
-    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a type
-    Python has no way to take yet.
+    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a binding
+    of Qt's properties, 'QBindable<QVariantMap>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -610,53 +614,65 @@ class QDeclarativeGeoLocation(QObject):
   def bindableAddress(*__, **_) -> Never:
     """
     Qt's 'QBindable<QDeclarativeGeoAddress *>
-    QDeclarativeGeoLocation::bindableAddress()': gives a type Python has no
-    way to take yet.
+    QDeclarativeGeoLocation::bindableAddress()': gives a binding of Qt's
+    properties, 'QBindable<QDeclarativeGeoAddress *>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoLocation.bindableAddress' has no cute function "
         "yet. Qt's 'QBindable<QDeclarativeGeoAddress *> "
-        "QDeclarativeGeoLocation::bindableAddress()': gives a type Python "
-        "has no way to take yet.")
+        "QDeclarativeGeoLocation::bindableAddress()': gives a binding of "
+        "Qt's properties, 'QBindable<QDeclarativeGeoAddress *>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableBoundingShape(*__, **_) -> Never:
     """
     Qt's 'QBindable<QGeoShape>
-    QDeclarativeGeoLocation::bindableBoundingShape()': gives a type Python
-    has no way to take yet.
+    QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding of
+    Qt's properties, 'QBindable<QGeoShape>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoLocation.bindableBoundingShape' has no cute "
         "function yet. Qt's 'QBindable<QGeoShape> "
-        "QDeclarativeGeoLocation::bindableBoundingShape()': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding "
+        "of Qt's properties, 'QBindable<QGeoShape>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableCoordinate(*__, **_) -> Never:
     """
     Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativeGeoLocation::bindableCoordinate()': gives a type Python has
-    no way to take yet.
+    QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of Qt's
+    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoLocation.bindableCoordinate' has no cute function "
         "yet. Qt's 'QBindable<QGeoCoordinate> "
-        "QDeclarativeGeoLocation::bindableCoordinate()': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of "
+        "Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableExtendedAttributes(*__, **_) -> Never:
     """
     Qt's 'QBindable<QVariantMap>
-    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a type
-    Python has no way to take yet.
+    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a binding
+    of Qt's properties, 'QBindable<QVariantMap>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoLocation.bindableExtendedAttributes' has no cute "
         "function yet. Qt's 'QBindable<QVariantMap> "
         "QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<QVariantMap>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
 
 #  Qt's 'QList<QDeclarativeGeoLocation *>': the list of

@@ -44,10 +44,10 @@ class QWebEngineNavigationRequest(QObject):
   -----------
 
   Every function of Qt's QWebEngineNavigationRequest that has a ritual and
-  that Python can call so far, 13 names in all: 'metaObject', 'tr', 'url',
+  that Python can call so far, 14 names in all: 'metaObject', 'tr', 'url',
   'isMainFrame', 'hasFormData', 'navigationType', 'isUserInitiated',
-  'accept', 'reject', 'action', 'setAction', 'actionChanged', 'isAccepted'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'accept', 'reject', 'action', 'setAction', 'actionChanged', 'isAccepted',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +58,10 @@ class QWebEngineNavigationRequest(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineNavigationRequest::~QWebEngineNavigationRequest()': the
     destructor: Python never removes a C++ QWebEngineNavigationRequest.
-  - Qt's 'QWebEngineNavigationRequestPrivate
-    *QWebEngineNavigationRequest::d_func()': gives
-    'QWebEngineNavigationRequestPrivate', which has no cute class yet.
   - Qt's 'const QWebEngineNavigationRequestPrivate
-    *QWebEngineNavigationRequest::d_func() const': gives
-    'QWebEngineNavigationRequestPrivate', which has no cute class yet.
+    *QWebEngineNavigationRequest::d_func() const': takes in Python what
+    'QWebEngineNavigationRequestPrivate
+    *QWebEngineNavigationRequest::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -169,6 +167,9 @@ class QWebEngineNavigationRequest(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineNavigationRequest'
+  #  The signals Qt declares in QWebEngineNavigationRequest, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('actionChanged',)
 
   #  A C++ QWebEngineNavigationRequest Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -462,4 +463,25 @@ class QWebEngineNavigationRequest(QObject):
     #  void QWebEngineNavigationRequest::actionChanged()
     self.uglySide.call(
         'ritual_ZN27QWebEngineNavigationRequest13actionChangedEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWebEngineNavigationRequestPrivate
+    *QWebEngineNavigationRequest::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginenavigationrequest.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWebEngineNavigationRequestPrivate *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QWebEngineNavigationRequestPrivate
+    #      *QWebEngineNavigationRequest::d_func()
+    return self.uglySide.call(
+        'ritual_ZN27QWebEngineNavigationRequest6d_funcEv',
     )

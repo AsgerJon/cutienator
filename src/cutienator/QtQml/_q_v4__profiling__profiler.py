@@ -389,6 +389,9 @@ class Profiler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::Profiling::Profiler'
+  #  The signals Qt declares in QV4::Profiling::Profiler, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('dataReady',)
 
   #  What C++ makes a QV4::Profiling::Profiler of, unasked, where a
   #  QV4::Profiling::Profiler is taken: the one argument of each constructor

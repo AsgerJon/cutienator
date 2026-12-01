@@ -46,10 +46,10 @@ class QModbusReply(QObject):
   -----------
 
   Every function of Qt's QModbusReply that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'type', 'serverAddress',
-  'isFinished', 'result', 'rawResult', 'errorString', 'error', 'setResult',
-  'setRawResult', 'setFinished', 'setError', 'intermediateErrors',
-  'addIntermediateError', 'finished', 'errorOccurred',
+  call so far, 19 names in all: 'metaObject', 'tr', 'd_func', 'type',
+  'serverAddress', 'isFinished', 'result', 'rawResult', 'errorString',
+  'error', 'setResult', 'setRawResult', 'setFinished', 'setError',
+  'intermediateErrors', 'addIntermediateError', 'finished', 'errorOccurred',
   'intermediateErrorOccurred'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -60,10 +60,8 @@ class QModbusReply(QObject):
     inner workings.
   - Qt's 'int QModbusReply::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QModbusReplyPrivate *QModbusReply::d_func()': gives
-    'QModbusReplyPrivate', which has no cute class yet.
-  - Qt's 'const QModbusReplyPrivate *QModbusReply::d_func() const': gives
-    'QModbusReplyPrivate', which has no cute class yet.
+  - Qt's 'const QModbusReplyPrivate *QModbusReply::d_func() const': takes in
+    Python what 'QModbusReplyPrivate *QModbusReply::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -153,6 +151,9 @@ class QModbusReply(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusReply'
+  #  The signals Qt declares in QModbusReply, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('finished', 'errorOccurred', 'intermediateErrorOccurred')
 
   #  A C++ QModbusReply Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -468,6 +469,22 @@ class QModbusReply(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QModbusReplyPrivate *QModbusReply::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusreply.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QModbusReplyPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QModbusReplyPrivate *QModbusReply::d_func()
+    return self.uglySide.call('ritual_ZN12QModbusReply6d_funcEv')
 
   @overload(QModbusDevice.IntermediateError)
   def addIntermediateError(

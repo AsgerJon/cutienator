@@ -18,7 +18,7 @@ from ..occult import Rituals
 from . import QSGGeometryNode, QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
 else:
@@ -44,12 +44,12 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   -----------
 
   Every function of Qt's QSGSimpleTextureNode that has a ritual and that
-  Python can call so far, 12 names in all: 'setRect', 'rect',
+  Python can call so far, 13 names in all: 'setRect', 'rect',
   'setSourceRect', 'sourceRect', 'setTexture', 'texture', 'setFiltering',
   'filtering', 'setTextureCoordinatesTransform',
-  'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSGSimpleTextureNode that Python can read are attributes, 1 in all:
+  'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSGSimpleTextureNode that Python can read are attributes, 1 in all:
   'm_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -57,10 +57,9 @@ class QSGSimpleTextureNode(QSGGeometryNode):
 
   - Qt's 'QSGSimpleTextureNode::~QSGSimpleTextureNode()': the destructor:
     Python never removes a C++ QSGSimpleTextureNode.
-  - Qt's 'QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()': gives
-    'QSGSimpleTextureNodePrivate', which has no cute class yet.
   - Qt's 'const QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()
-    const': gives 'QSGSimpleTextureNodePrivate', which has no cute class yet.
+    const': takes in Python what 'QSGSimpleTextureNodePrivate
+    *QSGSimpleTextureNode::d_func()' takes.
 
   What to expect
   --------------
@@ -73,9 +72,6 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGSimpleTextureNode.
-  - Each name of Qt's QSGSimpleTextureNode that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSGSimpleTextureNode, each a class in here as
@@ -525,19 +521,20 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()':
-      gives 'QSGSimpleTextureNodePrivate', which has no cute class yet.
-    - Qt's 'const QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()
-      const': gives 'QSGSimpleTextureNodePrivate', which has no cute class
-      yet.
+    Calls Qt's 'QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgsimpletexturenode.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSGSimpleTextureNodePrivate *', as a
+      number; None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QSGSimpleTextureNode.d_func' has no cute function yet. Qt's "
-        "'QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()': "
-        "gives 'QSGSimpleTextureNodePrivate', which has no cute class yet. "
-        "Qt's 'const QSGSimpleTextureNodePrivate "
-        "*QSGSimpleTextureNode::d_func() const': gives "
-        "'QSGSimpleTextureNodePrivate', which has no cute class yet.")
+    #  QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()
+    return self._callAs(
+        'QSGSimpleTextureNode', 'ritual_ZN20QSGSimpleTextureNode6d_funcEv',
+    )

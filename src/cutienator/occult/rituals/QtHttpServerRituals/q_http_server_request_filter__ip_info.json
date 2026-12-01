@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtHttpS",
+    "erver/6.12.0/QtHttpServer/private/qhttpserverrequestfilter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ev": ["address"],
+    "ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ex": [
+      "address", "long long"
+    ],
+    "ritual_ZNK24QHttpServerRequestFilter6IpInfo9isGarbageEx": [
+      "bool", "address", "long long"
+    ],
+    "ritual_get_24QHttpServerRequestFilter6IpInfo15m_thisPeriodEnd": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpServerRequestFilter6IpInfo15m_thisPeriodEnd": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpServerRequestFilter6IpInfo11m_nRequests": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QHttpServerRequestFilter6IpInfo11m_nRequests": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

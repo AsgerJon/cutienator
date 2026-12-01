@@ -22,9 +22,9 @@ from ..occult import Rituals
 from ..QtWidgets import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QEvent, QMetaObject
+  from ..QtCore import QEvent, QMetaObject, QMimeData, QString
   from . import QDesignerFormEditorInterface, QtResourceModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -32,6 +32,8 @@ else:
   #  see 'WAIT'.
   QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
   QEvent = WAIT['QEvent']
+  QMimeData = WAIT['QMimeData']
+  QString = WAIT['QString']
   QtResourceModel = WAIT['QtResourceModel']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,12 +53,12 @@ class QtResourceView(QWidget):
   -----------
 
   Every function of Qt's QtResourceView that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'setDragEnabled',
+  call so far, 18 names in all: 'metaObject', 'tr', 'setDragEnabled',
   'dragEnabled', 'model', 'setResourceModel', 'selectedResource',
   'selectResource', 'settingsKey', 'setSettingsKey',
   'isResourceEditingEnabled', 'setResourceEditingEnabled', 'encodeMimeData',
-  'resourceSelected', 'resourceActivated', 'event'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'decodeMimeData', 'resourceSelected', 'resourceActivated', 'event',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,16 +69,8 @@ class QtResourceView(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QtResourceView::~QtResourceView()': the destructor: Python never
     removes a C++ QtResourceView.
-  - Qt's 'bool QtResourceView::decodeMimeData(const QMimeData *md,
-    ResourceType *t, QString *file)': names 'QtResourceView::ResourceType',
-    which has no cute class yet.
-  - Qt's 'bool QtResourceView::decodeMimeData(const QString &text,
-    ResourceType *t, QString *file)': names 'QtResourceView::ResourceType',
-    which has no cute class yet.
-  - Qt's 'QtResourceViewPrivate *QtResourceView::d_func()': gives
-    'QtResourceViewPrivate', which has no cute class yet.
-  - Qt's 'const QtResourceViewPrivate *QtResourceView::d_func() const': gives
-    'QtResourceViewPrivate', which has no cute class yet.
+  - Qt's 'const QtResourceViewPrivate *QtResourceView::d_func() const': takes
+    in Python what 'QtResourceViewPrivate *QtResourceView::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -97,9 +91,6 @@ class QtResourceView(QWidget):
   - Qt tells when it has removed the C++ QtResourceView. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QtResourceView that has no cute function yet,
-    'decodeMimeData', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QtResourceView, each a class in here as in
@@ -194,6 +185,98 @@ class QtResourceView(QWidget):
         resourceType.value, path,
     )
 
+  @staticmethod
+  @overload(QMimeData)
+  @overload(NoneType)
+  @overload(QMimeData, int)
+  @overload(QMimeData, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  @overload(QMimeData, int, QString)
+  @overload(QMimeData, int, NoneType)
+  @overload(QMimeData, NoneType, QString)
+  @overload(QMimeData, NoneType, NoneType)
+  @overload(NoneType, int, QString)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, QString)
+  @overload(NoneType, NoneType, NoneType)
+  def decodeMimeData(
+      md: Optional[QMimeData],
+      t: Optional[int] = None,
+      file: Optional[QString] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QtResourceView::decodeMimeData(const QMimeData *md,
+    ResourceType *t, QString *file)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourceview.html#decodeMimeData
+
+    Parameters
+    ----------
+
+    md : Optional[QMimeData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    t : Optional[int]
+      The address of a 'QtResourceView::ResourceType', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address. May be left out, as in Qt: it is then None.
+
+    file : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  bool QtResourceView::decodeMimeData(const QMimeData *md, ResourceType
+    #      *t, QString *file)
+    return Rituals.call(
+        'ritual_ZN14QtResourceView14decodeMimeDataEPK9QMimeDataPNS_12Resour'
+        'ceTypeEP7QString',
+        CuteMixin._addressOf(md), t, CuteMixin._addressOf(file),
+    )
+
+  @staticmethod
+  @overload(str)
+  @overload(str, int)
+  @overload(str, NoneType)
+  @overload(str, int, QString)
+  @overload(str, int, NoneType)
+  @overload(str, NoneType, QString)
+  @overload(str, NoneType, NoneType)
+  def decodeMimeData(
+      text: str,
+      t: Optional[int] = None,
+      file: Optional[QString] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QtResourceView::decodeMimeData(const QString &text,
+    ResourceType *t, QString *file)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourceview.html#decodeMimeData
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    t : Optional[int]
+      The address of a 'QtResourceView::ResourceType', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address. May be left out, as in Qt: it is then None.
+
+    file : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  bool QtResourceView::decodeMimeData(const QString &text, ResourceType
+    #      *t, QString *file)
+    return Rituals.call(
+        'ritual_ZN14QtResourceView14decodeMimeDataERK7QStringPNS_12Resource'
+        'TypeEPS0_',
+        text, t, CuteMixin._addressOf(file),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +284,9 @@ class QtResourceView(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtResourceView'
+  #  The signals Qt declares in QtResourceView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('resourceSelected', 'resourceActivated')
 
   #  A C++ QtResourceView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -540,21 +626,18 @@ class QtResourceView(QWidget):
       ritual = 'ritual_own_ZN14QtResourceView5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
-  @staticmethod
-  def decodeMimeData(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'bool QtResourceView::decodeMimeData(const QMimeData *md,
-      ResourceType *t, QString *file)': names 'QtResourceView::ResourceType',
-      which has no cute class yet.
-    - Qt's 'bool QtResourceView::decodeMimeData(const QString &text,
-      ResourceType *t, QString *file)': names 'QtResourceView::ResourceType',
-      which has no cute class yet.
+    Calls Qt's 'QtResourceViewPrivate *QtResourceView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourceview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtResourceViewPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QtResourceView.decodeMimeData' has no cute function yet. Qt's "
-        "'bool QtResourceView::decodeMimeData(const QMimeData *md, "
-        "ResourceType *t, QString *file)': names "
-        "'QtResourceView::ResourceType', which has no cute class yet. Qt's "
-        "'bool QtResourceView::decodeMimeData(const QString &text, "
-        "ResourceType *t, QString *file)': names "
-        "'QtResourceView::ResourceType', which has no cute class yet.")
+    #  QtResourceViewPrivate *QtResourceView::d_func()
+    return self.uglySide.call('ritual_ZN14QtResourceView6d_funcEv')

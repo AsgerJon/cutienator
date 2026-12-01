@@ -15,11 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -71,9 +73,11 @@ class QtBluezPeripheralConnectionManager(QObject):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 2 not a gap; 2 leans on
-  'QtBluezPeripheralConnectionManager; 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  5 of the 13 functions Qt declares: 2 not a gap; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file; 1
+  leans on 'QtBluezPeripheralConnectionManager; 1 leans on 'vtable for
+  QtBluezPeripheralConnectionManager', which Qt's source does not mark for
+  use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -94,6 +98,295 @@ class QtBluezPeripheralConnectionManager(QObject):
     raises 'NotImplementedError', and its docstring says why.
   """
 
+  #  The classes Qt writes inside QtBluezPeripheralConnectionManager, each a
+  #  class in here as in C++.
+
+  class RemoteDeviceDetails(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails: a plain Python
+    object standing in front of one C++
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails.
+
+    C++ hands a QtBluezPeripheralConnectionManager::RemoteDeviceDetails
+    around as a copy, so every C++
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails that Python can
+    read are attributes, 3 in all: 'address', 'name', 'mtu'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QtBluezPeripheralConnectionManager::RemoteDeviceDetails::
+      ~RemoteDeviceDetails()': the destructor: Python removes its C++
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QtBluezPeripheralConnectionManager::RemoteDeviceDetails is
+      created at the first use, not by
+      'QtBluezPeripheralConnectionManager::RemoteDeviceDetails(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails back gives a
+      copy the ritual made for Python, in a new cute
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QtBluezPeripheralConnectionManager::RemoteDeviceDetails'
+
+    #  Qt's '~QtBluezPeripheralConnectionManager::RemoteDeviceDetails()'.
+    #  Naming it makes this a value class: Python owns every C++
+    #  QtBluezPeripheralConnectionManager::RemoteDeviceDetails behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceDetailsD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QtBluezPeripheralConnectionManager::RemoteDeviceDetails, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    address = Field()
+    name = Field()
+    mtu = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @address.GET
+    def _getAddress(self) -> QBluetoothAddress:
+      """
+      Reads Qt's data member 'QBluetoothAddress
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::address' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QBluetoothAddress
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::address
+      address = self.uglySide.call(
+          'ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDet'
+          'ails7address',
+      )
+      from . import QBluetoothAddress
+      return QBluetoothAddress._cuteInside(address, self)
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::name'.
+      """
+      #  reads the data member QString
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::name
+      return self.uglySide.call(
+          'ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDet'
+          'ails4name',
+      )
+
+    @mtu.GET
+    def _getMtu(self) -> int:
+      """
+      Reads Qt's data member 'quint16
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::mtu'.
+      """
+      #  reads the data member quint16
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::mtu
+      return self.uglySide.call(
+          'ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDet'
+          'ails3mtu',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @address.SET
+    def _setAddress(self, value: QBluetoothAddress) -> None:
+      """
+      Writes Qt's data member 'QBluetoothAddress
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::address'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QBluetoothAddress
+      if not isinstance(value, QBluetoothAddress):
+        raise TypeException('address', value, QBluetoothAddress)
+      #  writes the data member QBluetoothAddress
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::address
+      self.uglySide.call(
+          'ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDet'
+          'ails7address',
+          self._valueOf(value),
+      )
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::name
+      self.uglySide.call(
+          'ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDet'
+          'ails4name',
+          value,
+      )
+
+    @mtu.SET
+    def _setMtu(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint16
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::mtu'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('mtu', value, int)
+      #  writes the data member quint16
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::mtu
+      self.uglySide.call(
+          'ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDet'
+          'ails3mtu',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RemoteDeviceDetails:
+      """
+      Gives a new QtBluezPeripheralConnectionManager::RemoteDeviceDetails
+      made by Qt's copy constructor: a C++
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QtBluezPeripheralConnectionManager.RemoteDeviceDetails(self)
+
+    def __deepcopy__(self, memo: dict) -> RemoteDeviceDetails:
+      """As '__copy__': C++ copies a QtBluezPeripheralConnectionManager::RemoteDeviceDetails whole."""
+      return QtBluezPeripheralConnectionManager.RemoteDeviceDetails(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QtBluezPeripheralConnectionManager::RemoteDeviceDetails::
+      RemoteDeviceDetails()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtbluezperipheralconnectionmanager-remotedevicedetails.html
+      """
+      #  QtBluezPeripheralConnectionManager::RemoteDeviceDetails::
+      #      RemoteDeviceDetails()
+      self._noteCreation(
+          QtBluezPeripheralConnectionManager.RemoteDeviceDetails, lambda: Rituals.call(
+              'ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceD'
+              'etailsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QtBluezPeripheralConnectionManager.RemoteDeviceDetails,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QtBluezPeripheralConnectionManager::RemoteDeviceDetails::
+      RemoteDeviceDetails(const
+      QtBluezPeripheralConnectionManager::RemoteDeviceDetails &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtbluezperipheralconnectionmanager-remotedevicedetails.html
+
+      Parameters
+      ----------
+
+      other : QtBluezPeripheralConnectionManager.RemoteDeviceDetails
+        Passed on as a value: Qt reads the C++
+        QtBluezPeripheralConnectionManager::RemoteDeviceDetails, which stays
+        Python's own.
+      """
+      #  QtBluezPeripheralConnectionManager::RemoteDeviceDetails::
+      #      RemoteDeviceDetails(const
+      #      QtBluezPeripheralConnectionManager::RemoteDeviceDetails &other)
+      self._noteCreation(
+          QtBluezPeripheralConnectionManager.RemoteDeviceDetails, lambda: Rituals.call(
+              'ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceD'
+              'etailsC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +398,9 @@ class QtBluezPeripheralConnectionManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtBluezPeripheralConnectionManager'
+  #  The signals Qt declares in QtBluezPeripheralConnectionManager, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('connectivityStateChanged', 'remoteDeviceChanged')
 
   #  Fallback Variables
 
@@ -259,18 +555,17 @@ class QtBluezPeripheralConnectionManager(QObject):
     Qt's
     'QtBluezPeripheralConnectionManager::QtBluezPeripheralConnectionManager(
     const QBluetoothAddress &localAddress, QObject *parent)': leans on
-    'QtBluezPeripheralConnectionManager::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'vtable for QtBluezPeripheralConnectionManager', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QtBluezPeripheralConnectionManager.__init__' has no cute function "
         "yet. Qt's "
         "'QtBluezPeripheralConnectionManager::QtBluezPeripheralConnectionMan"
         "ager(const QBluetoothAddress &localAddress, QObject *parent)': "
-        "leans on 'QtBluezPeripheralConnectionManager::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "leans on 'vtable for QtBluezPeripheralConnectionManager', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

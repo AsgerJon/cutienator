@@ -15,10 +15,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class StrictArgumentsObject(QV4.Heap.Object, QV4.Heap.StrictArgumentsObjectData):
@@ -37,15 +44,15 @@ class StrictArgumentsObject(QV4.Heap.Object, QV4.Heap.StrictArgumentsObjectData)
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::StrictArgumentsObject yet. None can be made
+  Every function of Qt's QV4::Heap::StrictArgumentsObject that has a ritual
+  and that Python can call so far, 1 name in all: 'init'. None can be made
   from Python: one comes out of a function of another class that gives one
   back.
 
   What has no ritual
   ------------------
 
-  2 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 leans on 'QV4.
+  1 of the 2 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -58,9 +65,6 @@ class StrictArgumentsObject(QV4.Heap.Object, QV4.Heap.StrictArgumentsObjectData)
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::StrictArgumentsObject.
-  - Each name of Qt's QV4::Heap::StrictArgumentsObject that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,20 +116,6 @@ class StrictArgumentsObject(QV4.Heap.Object, QV4.Heap.StrictArgumentsObjectData)
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::StrictArgumentsObject::StrictArgumentsObject()': the
-    compiler refuses its ritual as it would be written here: call to deleted
-    function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.StrictArgumentsObject.__init__' has no cute function "
-        "yet. Qt's "
-        "'QV4::Heap::StrictArgumentsObject::StrictArgumentsObject()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,3 +135,27 @@ class StrictArgumentsObject(QV4.Heap.Object, QV4.Heap.StrictArgumentsObjectData)
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.JSTypesStackFrame'])
+  @overload(NoneType)
+  def init(self, frame: Optional[QV4.JSTypesStackFrame]) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::StrictArgumentsObject::init(JSTypesStackFrame
+    *frame)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-strictargumentsobject.html#init
+
+    Parameters
+    ----------
+
+    frame : Optional[QV4.JSTypesStackFrame]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::Heap::StrictArgumentsObject::init(JSTypesStackFrame *frame)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap21StrictArgumentsObject4initEPNS_17JSTypesStackF'
+        'rameE',
+        self._addressOf(frame),
+    )

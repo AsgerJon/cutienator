@@ -49,9 +49,10 @@ class QCtfLib(QObject):
   -----------
 
   Every function of Qt's QCtfLib that has a ritual and that Python can call
-  so far, 6 names in all: 'metaObject', 'tr', 'tracepointEnabled',
-  'doTracepoint', 'sessionEnabled', 'shutdown'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  so far, 7 names in all: 'metaObject', 'tr', 'tracepointEnabled',
+  'doTracepoint', 'sessionEnabled', 'initializeTracepoint', 'shutdown'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +63,6 @@ class QCtfLib(QObject):
     one of Qt's own inner workings.
   - Qt's 'QCtfLib::~QCtfLib()': the destructor: Python never removes a C++
     QCtfLib.
-  - Qt's 'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
-    QCtfTracePointEvent &point)': gives 'QCtfTracePointPrivate', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -87,8 +85,8 @@ class QCtfLib(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QCtfLib that has no cute function yet, '__init__',
-    'initializeTracepoint', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,6 +329,38 @@ class QCtfLib(QObject):
     #  bool QCtfLib::sessionEnabled()
     return self.uglySide.call('ritual_ZN7QCtfLib14sessionEnabledEv')
 
+  @overload(QCtfTracePointEvent)
+  def initializeTracepoint(
+      self,
+      point: QCtfTracePointEvent,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
+    QCtfTracePointEvent &point)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qctflib.html#initializeTracepoint
+
+    Parameters
+    ----------
+
+    point : QCtfTracePointEvent
+      Passed on as a value: Qt reads the C++ QCtfTracePointEvent, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QCtfTracePointPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
+    #      QCtfTracePointEvent &point)
+    return self.uglySide.call(
+        'ritual_ZN7QCtfLib20initializeTracepointERK19QCtfTracePointEvent',
+        self._valueOf(point),
+    )
+
   def shutdown(self) -> bool:
     """
     Calls Qt's 'void QCtfLib::shutdown(bool *shutdown)'.
@@ -349,16 +379,3 @@ class QCtfLib(QObject):
         'ritual_ZN7QCtfLib8shutdownEPb', ctypes.addressof(shutdown),
     )
     return shutdown.value
-
-  @staticmethod
-  def initializeTracepoint(*__, **_) -> Never:
-    """
-    Qt's 'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
-    QCtfTracePointEvent &point)': gives 'QCtfTracePointPrivate', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCtfLib.initializeTracepoint' has no cute function yet. Qt's "
-        "'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const "
-        "QCtfTracePointEvent &point)': gives 'QCtfTracePointPrivate', which "
-        "has no cute class yet.")

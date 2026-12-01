@@ -383,6 +383,13 @@ class QLowEnergyController(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLowEnergyController'
+  #  The signals Qt declares in QLowEnergyController, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'connected', 'disconnected', 'stateChanged', 'errorOccurred',
+      'mtuChanged', 'rssiRead', 'serviceDiscovered', 'discoveryFinished',
+      'connectionUpdated',
+  )
 
   #  A C++ QLowEnergyController Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

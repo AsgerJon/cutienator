@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
   from . import QWebEnginePage
@@ -40,7 +40,7 @@ class QWebEngineDownloadRequest(QObject):
   -----------
 
   Every function of Qt's QWebEngineDownloadRequest that has a ritual and that
-  Python can call so far, 34 names in all: 'metaObject', 'tr', 'id', 'state',
+  Python can call so far, 35 names in all: 'metaObject', 'tr', 'id', 'state',
   'totalBytes', 'receivedBytes', 'url', 'mimeType', 'isFinished', 'isPaused',
   'savePageFormat', 'setSavePageFormat', 'interruptReason',
   'interruptReasonString', 'isSavePageDownload', 'suggestedFileName',
@@ -48,9 +48,8 @@ class QWebEngineDownloadRequest(QObject):
   'setDownloadFileName', 'page', 'accept', 'cancel', 'pause', 'resume',
   'stateChanged', 'savePageFormatChanged', 'receivedBytesChanged',
   'totalBytesChanged', 'interruptReasonChanged', 'isFinishedChanged',
-  'isPausedChanged', 'downloadDirectoryChanged', 'downloadFileNameChanged'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'isPausedChanged', 'downloadDirectoryChanged', 'downloadFileNameChanged',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +60,10 @@ class QWebEngineDownloadRequest(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineDownloadRequest::~QWebEngineDownloadRequest()': the
     destructor: Python never removes a C++ QWebEngineDownloadRequest.
-  - Qt's 'QWebEngineDownloadRequestPrivate
-    *QWebEngineDownloadRequest::d_func()': gives
-    'QWebEngineDownloadRequestPrivate', which has no cute class yet.
   - Qt's 'const QWebEngineDownloadRequestPrivate
-    *QWebEngineDownloadRequest::d_func() const': gives
-    'QWebEngineDownloadRequestPrivate', which has no cute class yet.
-  - Qt's 'QWebEngineDownloadRequest::QWebEngineDownloadRequest(
-    QWebEngineDownloadRequestPrivate *a0, QObject *parent)': names
-    'QWebEngineDownloadRequestPrivate', which has no cute class yet.
+    *QWebEngineDownloadRequest::d_func() const': takes in Python what
+    'QWebEngineDownloadRequestPrivate *QWebEngineDownloadRequest::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -90,9 +84,6 @@ class QWebEngineDownloadRequest(QObject):
   - Qt tells when it has removed the C++ QWebEngineDownloadRequest. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineDownloadRequest that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineDownloadRequest, each a class in
@@ -208,6 +199,14 @@ class QWebEngineDownloadRequest(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineDownloadRequest'
+  #  The signals Qt declares in QWebEngineDownloadRequest, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'stateChanged', 'savePageFormatChanged', 'receivedBytesChanged',
+      'totalBytesChanged', 'interruptReasonChanged', 'isFinishedChanged',
+      'isPausedChanged', 'downloadDirectoryChanged',
+      'downloadFileNameChanged',
+  )
 
   #  A C++ QWebEngineDownloadRequest Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -599,19 +598,45 @@ class QWebEngineDownloadRequest(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      p: Optional[int],
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QWebEngineDownloadRequest::QWebEngineDownloadRequest(
-    QWebEngineDownloadRequestPrivate *a0, QObject *parent)': names
-    'QWebEngineDownloadRequestPrivate', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QWebEngineDownloadRequest::QWebEngineDownloadRequest(
+    QWebEngineDownloadRequestPrivate *a0, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginedownloadrequest.html
+
+    Parameters
+    ----------
+
+    p : Optional[int]
+      The address of a 'QWebEngineDownloadRequestPrivate', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QWebEngineDownloadRequest.__init__' has no cute function yet. "
-        "Qt's "
-        "'QWebEngineDownloadRequest::QWebEngineDownloadRequest(QWebEngineDow"
-        "nloadRequestPrivate *a0, QObject *parent)': names "
-        "'QWebEngineDownloadRequestPrivate', which has no cute class yet.")
+    #  QWebEngineDownloadRequest::QWebEngineDownloadRequest(
+    #      QWebEngineDownloadRequestPrivate *a0, QObject *parent)
+    self._noteCreation(QWebEngineDownloadRequest, lambda: Rituals.call(
+        'ritual_ZN25QWebEngineDownloadRequestC1EP32QWebEngineDownloadReques'
+        'tPrivateP7QObject',
+        p, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -791,4 +816,24 @@ class QWebEngineDownloadRequest(QObject):
     #  void QWebEngineDownloadRequest::downloadFileNameChanged()
     self.uglySide.call(
         'ritual_ZN25QWebEngineDownloadRequest23downloadFileNameChangedEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWebEngineDownloadRequestPrivate
+    *QWebEngineDownloadRequest::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginedownloadrequest.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWebEngineDownloadRequestPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWebEngineDownloadRequestPrivate *QWebEngineDownloadRequest::d_func()
+    return self.uglySide.call(
+        'ritual_ZN25QWebEngineDownloadRequest6d_funcEv',
     )

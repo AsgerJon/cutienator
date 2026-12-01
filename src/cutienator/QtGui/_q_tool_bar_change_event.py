@@ -29,6 +29,10 @@ class QToolBarChangeEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QToolBarChangeEvent is built on
   Qt's QEvent, and has everything that class has.
 
+  C++ hands a QToolBarChangeEvent around as a copy, so every C++
+  QToolBarChangeEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -45,7 +49,8 @@ class QToolBarChangeEvent(QEvent):
     QToolBarChangeEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QToolBarChangeEvent::~QToolBarChangeEvent()': the destructor:
-    Python never removes a C++ QToolBarChangeEvent.
+    Python removes its C++ QToolBarChangeEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -62,7 +67,8 @@ class QToolBarChangeEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QToolBarChangeEvent.
+  - A function giving a QToolBarChangeEvent back gives a copy the ritual made
+    for Python, in a new cute QToolBarChangeEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +87,11 @@ class QToolBarChangeEvent(QEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QToolBarChangeEvent'
+
+  #  Qt's '~QToolBarChangeEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QToolBarChangeEvent behind a cute one, and removes
+  #  it by this ritual.
+  __delete_ritual__ = 'ritual_ZN19QToolBarChangeEventD1Ev'
 
   #  Fallback Variables
 
@@ -160,6 +171,18 @@ class QToolBarChangeEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QToolBarChangeEvent:
+    """
+    Gives a new QToolBarChangeEvent made by Qt's copy constructor: a C++
+    QToolBarChangeEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QToolBarChangeEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QToolBarChangeEvent:
+    """As '__copy__': C++ copies a QToolBarChangeEvent whole."""
+    return QToolBarChangeEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,13 +201,13 @@ class QToolBarChangeEvent(QEvent):
     ----------
 
     t : QToolBarChangeEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QToolBarChangeEvent, which stays
+      Python's own.
     """
     #  QToolBarChangeEvent::QToolBarChangeEvent(const QToolBarChangeEvent
     #      &a0)
     self._noteCreation(QToolBarChangeEvent, lambda: Rituals.call(
-        'ritual_ZN19QToolBarChangeEventC1ERKS_', self._addressOf(t),
+        'ritual_ZN19QToolBarChangeEventC1ERKS_', self._valueOf(t),
     ))
 
   @overload(bool)

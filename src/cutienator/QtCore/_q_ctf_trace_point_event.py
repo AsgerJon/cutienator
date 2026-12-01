@@ -22,6 +22,8 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QCtfTracePointProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -44,8 +46,8 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QCtfTracePointEvent yet. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QCtfTracePointEvent that
-  Python can read are attributes, 5 in all: 'provider', 'eventName',
-  'metadata', 'size', 'variableSize'; see the section 'NAMESPACE'.
+  Python can read are attributes, 6 in all: 'provider', 'eventName',
+  'metadata', 'size', 'variableSize', 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +55,9 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCtfTracePointEvent::~QCtfTracePointEvent()': the destructor:
     Python removes its C++ QCtfTracePointEvent by it, and has no other use
     for it.
-  - Qt's 'reads the data member QCtfTracePointPrivate *
-    QCtfTracePointEvent::d': gives 'QCtfTracePointPrivate', which has no cute
-    class yet.
+  - Qt's 'writes the data member QCtfTracePointPrivate *
+    QCtfTracePointEvent::d': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -103,6 +105,7 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
   metadata = Field()
   size = Field()
   variableSize = Field()
+  d = Field()
 
   #  Virtual Variables
 
@@ -155,6 +158,14 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_19QCtfTracePointEvent12variableSize',
     )
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QCtfTracePointPrivate * QCtfTracePointEvent::d'.
+    """
+    #  reads the data member QCtfTracePointPrivate * QCtfTracePointEvent::d
+    return self.uglySide.call('ritual_get_19QCtfTracePointEvent1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

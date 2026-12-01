@@ -145,6 +145,9 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformColorDialogHelper'
+  #  The signals Qt declares in QPlatformColorDialogHelper, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('currentColorChanged', 'colorSelected')
 
   #  The functions Qt calls itself that QPlatformColorDialogHelper is the
   #  first to declare. A class of a program built on it can write one anew,

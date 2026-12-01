@@ -6,6 +6,11 @@
 //  no constructor and no Cute class: the sorters built on it (as
 //  QQmlFunctionSorter) are made with theirs. 'compare' is called
 //  through the object. Not written: 'qt_metacast'.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtCore/qglobal.h>
 #include <QtQmlModels/qtqmlmodelsglobal.h>
 #include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
@@ -171,6 +176,282 @@ extern "C" Q_DECL_EXPORT
 const QQmlSorterBasePrivate *ritual_ZNK14QQmlSorterBase6d_funcEv(
     const QQmlSorterBase *self) {
   return self->d_func();
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
+#include <cstring>
+
+//  A QQmlSorterBase that Python can take functions over in. Every QQmlSorterBase
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef const QPartialOrdering * (*CuteQQmlSorterBaseCall0)(const void *, const QModelIndex *, const QModelIndex *, const QQmlSortFilterProxyModel *, int *);
+typedef void (*CuteQQmlSorterBaseCall1)(const void *, const QQmlSortFilterProxyModel *, int *);
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQQmlSorterBaseCall2)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQQmlSorterBaseCall3)(const void *, QObject *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlSorterBaseCall4)(const void *, QTimerEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlSorterBaseCall5)(const void *, QChildEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlSorterBaseCall6)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlSorterBaseCall7)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlSorterBaseCall8)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+class CuteQQmlSorterBase : public QQmlSorterBase {
+public:
+  using QQmlSorterBase::QQmlSorterBase;
+  void *taken[9] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK14QQmlSorterBase7compareERK11QModelIndexS2_PK24QQmlSortFilterProxyModel")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QQmlSorterBase6updateEPK24QQmlSortFilterProxyModel")) {
+      taken[1] = call;
+      return true;
+    }
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[5] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+    return false;
+  }
+
+  //  QPartialOrdering QQmlSorterBase::compare(const QModelIndex &a0, const
+  //      QModelIndex &a1, const QQmlSortFilterProxyModel *a2) const
+  QPartialOrdering compare(
+      const QModelIndex &a0,
+      const QModelIndex &a1,
+      const QQmlSortFilterProxyModel *a2) const override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall0 call = reinterpret_cast<CuteQQmlSorterBaseCall0>(taken[0]);
+      const QPartialOrdering * given = call(this, &a0, &a1, a2, &handled);
+      if (handled && given) return *given;
+    }
+    return QPartialOrdering::Unordered;
+  }
+
+  //  void QQmlSorterBase::update(const QQmlSortFilterProxyModel *a0)
+  void update(const QQmlSortFilterProxyModel *a0) override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall1 call = reinterpret_cast<CuteQQmlSorterBaseCall1>(taken[1]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQmlSorterBase::update(a0);
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall2 call = reinterpret_cast<CuteQQmlSorterBaseCall2>(taken[2]);
+      bool given = call(this, event, &handled);
+      if (handled) return given;
+    }
+    return QObject::event(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::eventFilter(QObject *watched, QEvent *event)
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall3 call = reinterpret_cast<CuteQQmlSorterBaseCall3>(taken[3]);
+      bool given = call(this, watched, event, &handled);
+      if (handled) return given;
+    }
+    return QObject::eventFilter(watched, event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::timerEvent(QTimerEvent *event)
+  void timerEvent(QTimerEvent *event) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall4 call = reinterpret_cast<CuteQQmlSorterBaseCall4>(taken[4]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::timerEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::childEvent(QChildEvent *event)
+  void childEvent(QChildEvent *event) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall5 call = reinterpret_cast<CuteQQmlSorterBaseCall5>(taken[5]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::childEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::customEvent(QEvent *event)
+  void customEvent(QEvent *event) override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall6 call = reinterpret_cast<CuteQQmlSorterBaseCall6>(taken[6]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::customEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::connectNotify(const QMetaMethod &signal)
+  void connectNotify(const QMetaMethod &signal) override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall7 call = reinterpret_cast<CuteQQmlSorterBaseCall7>(taken[7]);
+      call(this, &signal, &handled);
+      if (handled) return;
+    }
+    QObject::connectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::disconnectNotify(const QMetaMethod &signal)
+  void disconnectNotify(const QMetaMethod &signal) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQQmlSorterBaseCall8 call = reinterpret_cast<CuteQQmlSorterBaseCall8>(taken[8]);
+      call(this, &signal, &handled);
+      if (handled) return;
+    }
+    QObject::disconnectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+};
+
+//  QQmlSorterBase::QQmlSorterBase(QQmlSorterBasePrivate *privObj, QObject
+//      *parent)
+extern "C" Q_DECL_EXPORT
+QQmlSorterBase *ritual_ZN14QQmlSorterBaseC1EP21QQmlSorterBasePrivateP7QObject(
+    QQmlSorterBasePrivate *privObj,
+    QObject *parent) {
+  return new CuteQQmlSorterBase(privObj, parent);
+}
+
+//  a Python function taken by a CuteQQmlSorterBase, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQmlSorterBase(
+    QQmlSorterBase *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQmlSorterBase *>(self)->take(key, call);
+}
+
+//  void QQmlSorterBase::update(const QQmlSortFilterProxyModel *a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN14QQmlSorterBase6updateEPK24QQmlSortFilterProxyModel(
+    QQmlSorterBase *self,
+    const QQmlSortFilterProxyModel *a0) {
+  self->QQmlSorterBase::update(a0);
+}
+
+//  QList<QQmlSorterBase *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlSorterBase *> *ritual_list_make_QQmlSorterBase_ptr() {
+  return new QList<QQmlSorterBase *>();
+}
+
+//  void QList<QQmlSorterBase *>::append(const QQmlSorterBase * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlSorterBase_ptr(
+    QList<QQmlSorterBase *> *self,
+    QQmlSorterBase *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlSorterBase *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlSorterBase_ptr(
+    const QList<QQmlSorterBase *> *self) {
+  return self->size();
+}
+
+//  const QQmlSorterBase * &QList<QQmlSorterBase *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlSorterBase *ritual_list_at_QQmlSorterBase_ptr(
+    const QList<QQmlSorterBase *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlSorterBase *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlSorterBase_ptr(QList<QQmlSorterBase *> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

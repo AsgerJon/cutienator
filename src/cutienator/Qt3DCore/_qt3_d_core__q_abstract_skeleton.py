@@ -131,6 +131,9 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QAbstractSkeleton'
+  #  The signals Qt declares in Qt3DCore::QAbstractSkeleton, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('jointCountChanged',)
 
   #  What C++ makes a Qt3DCore::QAbstractSkeleton of, unasked, where a
   #  Qt3DCore::QAbstractSkeleton is taken: the one argument of each

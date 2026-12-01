@@ -43,8 +43,8 @@ class Encoder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  10 of the 16 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 leans on
+  10 of the 16 functions Qt declares: 4 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 4 leans on
   'HPack; 2 the compiler refuses its ritual as it would be written here.
 
   What to expect
@@ -374,18 +374,19 @@ class Encoder(CuteMixin, metaclass=MetaCute):
   def encodeResponsePseudoHeaders(*__, **_) -> Never:
     """
     Qt's 'bool HPack::Encoder::encodeResponsePseudoHeaders(BitOStream
-    &outputStream, const HttpHeader &header)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'is_request_pseudo_header'.
+    &outputStream, const HttpHeader &header)': leans on
+    'HPack::Encoder::encodeHeaderField(HPack::BitOStream&, HPack::HeaderField
+    const&)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'HPack.Encoder.encodeResponsePseudoHeaders' has no cute function "
         "yet. Qt's 'bool "
         "HPack::Encoder::encodeResponsePseudoHeaders(BitOStream "
-        "&outputStream, const HttpHeader &header)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'is_request_pseudo_header'.")
+        "&outputStream, const HttpHeader &header)': leans on "
+        "'HPack::Encoder::encodeHeaderField(HPack::BitOStream&, "
+        "HPack::HeaderField const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def encodeSizeUpdate(*__, **_) -> Never:

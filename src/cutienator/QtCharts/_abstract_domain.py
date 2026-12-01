@@ -258,6 +258,11 @@ class AbstractDomain(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'AbstractDomain'
+  #  The signals Qt declares in AbstractDomain, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'updated', 'rangeHorizontalChanged', 'rangeVerticalChanged',
+  )
 
   #  A C++ AbstractDomain Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

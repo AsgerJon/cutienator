@@ -27,11 +27,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtCore import QByteArray
+  from . import QModbusPdu
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QModbusPdu = WAIT['QModbusPdu']
 
 
 class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
@@ -47,20 +49,16 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModbusSerialAdu that has a ritual and that Python
-  can call so far, 9 names in all: 'size', 'data', 'rawSize', 'rawData',
-  'serverAddress', 'matchingChecksum', 'calculateLRC', 'calculateCRC',
-  'crc_reflect'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QModbusSerialAdu that Python can read are attributes,
-  3 in all: 'm_type', 'm_data', 'm_rawData'; see the section 'NAMESPACE'.
+  can call so far, 11 names in all: 'size', 'data', 'rawSize', 'rawData',
+  'serverAddress', 'pdu', 'matchingChecksum', 'calculateLRC', 'calculateCRC',
+  'create', 'crc_reflect'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QModbusSerialAdu that Python can read
+  are attributes, 3 in all: 'm_type', 'm_data', 'm_rawData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModbusPdu QModbusSerialAdu::pdu() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'QByteArray QModbusSerialAdu::create(Type type, int serverAddress,
-    const QModbusPdu &pdu, char delimiter)': takes a single letter as C has
-    it.
   - Qt's 'QModbusSerialAdu::~QModbusSerialAdu()': the destructor: Python
     removes its C++ QModbusSerialAdu by it, and has no other use for it.
 
@@ -82,8 +80,8 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   - A function giving a QModbusSerialAdu back gives a copy the ritual made
     for Python, in a new cute QModbusSerialAdu.
   - Each name of Qt's QModbusSerialAdu that has no cute function yet,
-    'checksum', 'create', 'pdu', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'checksum', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QModbusSerialAdu, each a class in here as in
@@ -142,6 +140,53 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN16QModbusSerialAdu12calculateCRCEPKci', data, len(data),
     )
+
+  @staticmethod
+  @overload(Type, int, QModbusPdu, str)
+  def create(
+      type: Type,
+      serverAddress: int,
+      pdu: QModbusPdu,
+      delimiter: str,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QModbusSerialAdu::create(Type type, int
+    serverAddress, const QModbusPdu &pdu, char delimiter)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserialadu.html#create
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
+
+    serverAddress : int
+      Passed on as it is.
+
+    pdu : QModbusPdu
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
+
+    delimiter : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QModbusSerialAdu::create(Type type, int serverAddress,
+    #      const QModbusPdu &pdu, char delimiter)
+    address = Rituals.call(
+        'ritual_ZN16QModbusSerialAdu6createENS_4TypeEiRK10QModbusPduc',
+        type.value, serverAddress, CuteMixin._valueOf(pdu),
+        delimiter.encode('latin-1'),
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @staticmethod
   @overload(int, int)
@@ -299,6 +344,23 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QModbusSerialAdu13serverAddressEv',
     )
 
+  def pdu(self) -> QModbusPdu:
+    """
+    Calls Qt's 'QModbusPdu QModbusSerialAdu::pdu() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserialadu.html#pdu
+
+    Returns
+    -------
+
+    QModbusPdu
+      A new cute QModbusPdu around the copy Qt gave back. Python owns it.
+    """
+    #  QModbusPdu QModbusSerialAdu::pdu() const
+    address = self.uglySide.call('ritual_ZNK16QModbusSerialAdu3pduEv')
+    from . import QModbusPdu
+    return QModbusPdu._cuteOwning(address)
+
   def matchingChecksum(self) -> bool:
     """
     Calls Qt's 'bool QModbusSerialAdu::matchingChecksum() const'.
@@ -455,27 +517,3 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
         "'QModbusSerialAdu.checksum' has no cute function yet. Qt's "
         "'QModbusSerialAdu::checksum': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QModbusSerialAdu::create(Type type, int serverAddress,
-    const QModbusPdu &pdu, char delimiter)': takes a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QModbusSerialAdu.create' has no cute function yet. Qt's "
-        "'QByteArray QModbusSerialAdu::create(Type type, int serverAddress, "
-        "const QModbusPdu &pdu, char delimiter)': takes a single letter as "
-        "C has it.")
-
-  @staticmethod
-  def pdu(*__, **_) -> Never:
-    """
-    Qt's 'QModbusPdu QModbusSerialAdu::pdu() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QModbusSerialAdu.pdu' has no cute function yet. Qt's 'QModbusPdu "
-        "QModbusSerialAdu::pdu() const': gives a type Python has no way to "
-        "take yet.")

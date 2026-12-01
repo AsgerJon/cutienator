@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QAbstractItemModel, QHash, QList, QObject
 
@@ -53,28 +54,30 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QQmlTreeModelToTableModel that has a ritual and that
-  Python can call so far, 63 names in all: 'metaObject', 'tr', 'model',
+  Python can call so far, 64 names in all: 'metaObject', 'tr', 'model',
   'rootIndex', 'setRootIndex', 'resetRootIndex', 'index', 'parent',
   'rowCount', 'columnCount', 'roleNames', 'data', 'setData', 'headerData',
   'flags', 'clearModelData', 'isVisible', 'childrenVisible', 'mapToModel',
   'mapFromModel', 'selectionForRowRange', 'showModelTopLevelItems',
-  'itemIndex', 'expandPendingRows', 'lastChildIndex', 'removeVisibleRows',
-  'dump', 'testConsistency', 'modelChanged', 'rootIndexChanged', 'expanded',
-  'collapsed', 'expand', 'collapse', 'setModel', 'isExpanded', 'hasChildren',
-  'hasSiblings', 'depthAtRow', 'expandRow', 'expandRecursively',
-  'collapseRow', 'collapseRecursively', 'modelHasBeenDestroyed',
-  'modelHasBeenReset', 'modelDataChanged', 'modelLayoutAboutToBeChanged',
-  'modelLayoutChanged', 'modelRowsAboutToBeInserted',
-  'modelRowsAboutToBeMoved', 'modelRowsAboutToBeRemoved',
-  'modelRowsInserted', 'modelRowsMoved', 'modelRowsRemoved',
-  'modelColumnsAboutToBeInserted', 'modelColumnsAboutToBeRemoved',
-  'modelColumnsInserted', 'modelColumnsRemoved', 'enableSignalAggregation',
+  'showModelChildItems', 'itemIndex', 'expandPendingRows', 'lastChildIndex',
+  'removeVisibleRows', 'dump', 'testConsistency', 'modelChanged',
+  'rootIndexChanged', 'expanded', 'collapsed', 'expand', 'collapse',
+  'setModel', 'isExpanded', 'hasChildren', 'hasSiblings', 'depthAtRow',
+  'expandRow', 'expandRecursively', 'collapseRow', 'collapseRecursively',
+  'modelHasBeenDestroyed', 'modelHasBeenReset', 'modelDataChanged',
+  'modelLayoutAboutToBeChanged', 'modelLayoutChanged',
+  'modelRowsAboutToBeInserted', 'modelRowsAboutToBeMoved',
+  'modelRowsAboutToBeRemoved', 'modelRowsInserted', 'modelRowsMoved',
+  'modelRowsRemoved', 'modelColumnsAboutToBeInserted',
+  'modelColumnsAboutToBeRemoved', 'modelColumnsInserted',
+  'modelColumnsRemoved', 'enableSignalAggregation',
   'disableSignalAggregation', 'isAggregatingSignals', 'emitQueuedSignals',
   'connectToModel'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQmlTreeModelToTableModel that Python can read are
-  attributes, 5 in all: 'm_rootIndex', 'm_lastItemIndex',
-  'm_visibleRowsMoved', 'm_modelLayoutChanged', 'm_signalAggregatorStack';
-  see the section 'NAMESPACE'.
+  attributes, 8 in all: 'm_rootIndex', 'm_items', 'm_itemsToExpand',
+  'm_lastItemIndex', 'm_visibleRowsMoved', 'm_modelLayoutChanged',
+  'm_signalAggregatorStack', 'm_queuedDataChanged'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,10 +86,6 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     of Qt's own inner workings.
   - Qt's 'int QQmlTreeModelToTableModel::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQmlTreeModelToTableModel::showModelChildItems(const TreeItem
-    &parent, int start, int end, bool doInsertRows, bool
-    doExpandPendingRows)': names 'QQmlTreeModelToTableModel::TreeItem', which
-    has no cute class yet.
   - Qt's 'void QQmlTreeModelToTableModel::queueDataChanged(int top, int
     bottom, std::initializer_list<int> roles)': takes a type Python has no
     way to hand over yet.
@@ -111,9 +110,819 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlTreeModelToTableModel that has no cute function
-    yet, 'queueDataChanged', 'showModelChildItems', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'queueDataChanged', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQmlTreeModelToTableModel, each a class in
+  #  here as in C++.
+
+  class DataChangedParams(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlTreeModelToTableModel::DataChangedParams: a
+    plain Python object standing in front of one C++
+    QQmlTreeModelToTableModel::DataChangedParams.
+
+    C++ hands a QQmlTreeModelToTableModel::DataChangedParams around as a
+    copy, so every C++ QQmlTreeModelToTableModel::DataChangedParams behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlTreeModelToTableModel::DataChangedParams yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQmlTreeModelToTableModel::DataChangedParams that Python can read
+    are attributes, 2 in all: 'top', 'bottom'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQmlTreeModelToTableModel::DataChangedParams::~DataChangedParams()':
+      the destructor: Python removes its C++
+      QQmlTreeModelToTableModel::DataChangedParams by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlTreeModelToTableModel::DataChangedParams is created at the
+      first use, not by 'QQmlTreeModelToTableModel::DataChangedParams(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlTreeModelToTableModel::DataChangedParams back
+      gives a copy the ritual made for Python, in a new cute
+      QQmlTreeModelToTableModel::DataChangedParams.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlTreeModelToTableModel::DataChangedParams'
+
+    #  Qt's '~QQmlTreeModelToTableModel::DataChangedParams()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQmlTreeModelToTableModel::DataChangedParams behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QQmlTreeModelToTableModel17DataChangedParamsD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlTreeModelToTableModel::DataChangedParams,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    top = Field()
+    bottom = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @top.GET
+    def _getTop(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTreeModelToTableModel::DataChangedParams::top'.
+      """
+      #  reads the data member int
+      #      QQmlTreeModelToTableModel::DataChangedParams::top
+      return self.uglySide.call(
+          'ritual_get_25QQmlTreeModelToTableModel17DataChangedParams3top',
+      )
+
+    @bottom.GET
+    def _getBottom(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTreeModelToTableModel::DataChangedParams::bottom'.
+      """
+      #  reads the data member int
+      #      QQmlTreeModelToTableModel::DataChangedParams::bottom
+      return self.uglySide.call(
+          'ritual_get_25QQmlTreeModelToTableModel17DataChangedParams6bottom',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @top.SET
+    def _setTop(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTreeModelToTableModel::DataChangedParams::top'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('top', value, int)
+      #  writes the data member int
+      #      QQmlTreeModelToTableModel::DataChangedParams::top
+      self.uglySide.call(
+          'ritual_set_25QQmlTreeModelToTableModel17DataChangedParams3top',
+          value,
+      )
+
+    @bottom.SET
+    def _setBottom(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTreeModelToTableModel::DataChangedParams::bottom'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bottom', value, int)
+      #  writes the data member int
+      #      QQmlTreeModelToTableModel::DataChangedParams::bottom
+      self.uglySide.call(
+          'ritual_set_25QQmlTreeModelToTableModel17DataChangedParams6bottom',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DataChangedParams:
+      """
+      Gives a new QQmlTreeModelToTableModel::DataChangedParams made by Qt's
+      copy constructor: a C++ QQmlTreeModelToTableModel::DataChangedParams of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQmlTreeModelToTableModel.DataChangedParams(self)
+
+    def __deepcopy__(self, memo: dict) -> DataChangedParams:
+      """As '__copy__': C++ copies a QQmlTreeModelToTableModel::DataChangedParams whole."""
+      return QQmlTreeModelToTableModel.DataChangedParams(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTreeModelToTableModel::DataChangedParams::DataChangedParams()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-datachangedparams.html
+      """
+      #  QQmlTreeModelToTableModel::DataChangedParams::DataChangedParams()
+      self._noteCreation(
+          QQmlTreeModelToTableModel.DataChangedParams, lambda: Rituals.call(
+              'ritual_ZN25QQmlTreeModelToTableModel17DataChangedParamsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlTreeModelToTableModel.DataChangedParams,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTreeModelToTableModel::DataChangedParams::DataChangedParams(const
+      QQmlTreeModelToTableModel::DataChangedParams &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-datachangedparams.html
+
+      Parameters
+      ----------
+
+      other : QQmlTreeModelToTableModel.DataChangedParams
+        Passed on as a value: Qt reads the C++
+        QQmlTreeModelToTableModel::DataChangedParams, which stays Python's
+        own.
+      """
+      #  QQmlTreeModelToTableModel::DataChangedParams::DataChangedParams(
+      #      const QQmlTreeModelToTableModel::DataChangedParams &other)
+      self._noteCreation(
+          QQmlTreeModelToTableModel.DataChangedParams, lambda: Rituals.call(
+              'ritual_ZN25QQmlTreeModelToTableModel17DataChangedParamsC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlTreeModelToTableModel::DataChangedParams>': the list of
+  #  QQmlTreeModelToTableModel::DataChangedParams, which
+  #  'QList[DataChangedParams]' gives. It is made here, so that there is one
+  #  as soon as there can be a QQmlTreeModelToTableModel::DataChangedParams.
+  QList.createKind(
+      DataChangedParams, 'value',
+      make='ritual_list_make_QQmlTreeModelToTableModel__DataChangedParams',
+      add='ritual_list_add_QQmlTreeModelToTableModel__DataChangedParams',
+      size='ritual_list_size_QQmlTreeModelToTableModel__DataChangedParams',
+      at='ritual_list_at_QQmlTreeModelToTableModel__DataChangedParams',
+      drop='ritual_list_drop_QQmlTreeModelToTableModel__DataChangedParams',
+  )
+
+  class SignalFreezer(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlTreeModelToTableModel::SignalFreezer: a plain
+    Python object standing in front of one C++
+    QQmlTreeModelToTableModel::SignalFreezer.
+
+    C++ hands a QQmlTreeModelToTableModel::SignalFreezer around as a copy, so
+    every C++ QQmlTreeModelToTableModel::SignalFreezer behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlTreeModelToTableModel::SignalFreezer yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlTreeModelToTableModel::SignalFreezer that Python can read are
+    attributes, 1 in all: 'm_parent'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlTreeModelToTableModel::SignalFreezer::~SignalFreezer()': the
+      destructor: Python removes its C++
+      QQmlTreeModelToTableModel::SignalFreezer by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlTreeModelToTableModel::SignalFreezer is created at the
+      first use, not by 'QQmlTreeModelToTableModel::SignalFreezer(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlTreeModelToTableModel::SignalFreezer back gives
+      a copy the ritual made for Python, in a new cute
+      QQmlTreeModelToTableModel::SignalFreezer.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QQmlTreeModelToTableModel = WAIT['QQmlTreeModelToTableModel']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlTreeModelToTableModel::SignalFreezer'
+
+    #  What C++ makes a QQmlTreeModelToTableModel::SignalFreezer of, unasked,
+    #  where a QQmlTreeModelToTableModel::SignalFreezer is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QQmlTreeModelToTableModel::SignalFreezer is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQmlTreeModelToTableModel',)
+
+    #  Qt's '~QQmlTreeModelToTableModel::SignalFreezer()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlTreeModelToTableModel::SignalFreezer behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QQmlTreeModelToTableModel13SignalFreezerD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlTreeModelToTableModel::SignalFreezer,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    m_parent = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_parent.GET
+    def _getM_parent(self) -> Optional[QQmlTreeModelToTableModel]:
+      """
+      Reads Qt's data member 'QQmlTreeModelToTableModel *
+      QQmlTreeModelToTableModel::SignalFreezer::m_parent'.
+      """
+      #  reads the data member QQmlTreeModelToTableModel *
+      #      QQmlTreeModelToTableModel::SignalFreezer::m_parent
+      address = self.uglySide.call(
+          'ritual_get_25QQmlTreeModelToTableModel13SignalFreezer8m_parent',
+      )
+      return QQmlTreeModelToTableModel._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_parent.SET
+    def _setM_parent(self, value: QQmlTreeModelToTableModel) -> None:
+      """
+      Writes Qt's data member 'QQmlTreeModelToTableModel *
+      QQmlTreeModelToTableModel::SignalFreezer::m_parent'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQmlTreeModelToTableModel, NoneType)):
+        raise TypeException(
+            'm_parent', value, QQmlTreeModelToTableModel, NoneType)
+      #  writes the data member QQmlTreeModelToTableModel *
+      #      QQmlTreeModelToTableModel::SignalFreezer::m_parent
+      self.uglySide.call(
+          'ritual_set_25QQmlTreeModelToTableModel13SignalFreezer8m_parent',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SignalFreezer:
+      """
+      Gives a new QQmlTreeModelToTableModel::SignalFreezer made by Qt's copy
+      constructor: a C++ QQmlTreeModelToTableModel::SignalFreezer of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlTreeModelToTableModel.SignalFreezer(self)
+
+    def __deepcopy__(self, memo: dict) -> SignalFreezer:
+      """As '__copy__': C++ copies a QQmlTreeModelToTableModel::SignalFreezer whole."""
+      return QQmlTreeModelToTableModel.SignalFreezer(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QQmlTreeModelToTableModel)
+    @overload(NoneType)
+    def __init__(self, parent: Optional[QQmlTreeModelToTableModel]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTreeModelToTableModel::SignalFreezer::SignalFreezer(
+      QQmlTreeModelToTableModel *parent)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-signalfreezer.html
+
+      Parameters
+      ----------
+
+      parent : Optional[QQmlTreeModelToTableModel]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QQmlTreeModelToTableModel::SignalFreezer::SignalFreezer(
+      #      QQmlTreeModelToTableModel *parent)
+      self._noteCreation(
+          QQmlTreeModelToTableModel.SignalFreezer, lambda: Rituals.call(
+              'ritual_ZN25QQmlTreeModelToTableModel13SignalFreezerC1EPS_',
+              self._addressOf(parent),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlTreeModelToTableModel.SignalFreezer,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTreeModelToTableModel::SignalFreezer::SignalFreezer(const
+      QQmlTreeModelToTableModel::SignalFreezer &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-signalfreezer.html
+
+      Parameters
+      ----------
+
+      other : QQmlTreeModelToTableModel.SignalFreezer
+        Passed on as a value: Qt reads the C++
+        QQmlTreeModelToTableModel::SignalFreezer, which stays Python's own.
+      """
+      #  QQmlTreeModelToTableModel::SignalFreezer::SignalFreezer(const
+      #      QQmlTreeModelToTableModel::SignalFreezer &other)
+      self._noteCreation(
+          QQmlTreeModelToTableModel.SignalFreezer, lambda: Rituals.call(
+              'ritual_ZN25QQmlTreeModelToTableModel13SignalFreezerC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class TreeItem(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlTreeModelToTableModel::TreeItem: a plain Python
+    object standing in front of one C++ QQmlTreeModelToTableModel::TreeItem.
+
+    C++ hands a QQmlTreeModelToTableModel::TreeItem around as a copy, so
+    every C++ QQmlTreeModelToTableModel::TreeItem behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQmlTreeModelToTableModel::TreeItem that has a
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlTreeModelToTableModel::TreeItem that Python can read are attributes,
+    3 in all: 'index', 'depth', 'expanded'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlTreeModelToTableModel::TreeItem::~TreeItem()': the
+      destructor: Python removes its C++ QQmlTreeModelToTableModel::TreeItem
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlTreeModelToTableModel::TreeItem is created at the first
+      use, not by 'QQmlTreeModelToTableModel::TreeItem(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlTreeModelToTableModel::TreeItem back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlTreeModelToTableModel::TreeItem.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QModelIndex = WAIT['QModelIndex']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlTreeModelToTableModel::TreeItem'
+
+    #  Qt's '~QQmlTreeModelToTableModel::TreeItem()'. Naming it makes this a
+    #  value class: Python owns every C++ QQmlTreeModelToTableModel::TreeItem
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN25QQmlTreeModelToTableModel8TreeItemD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlTreeModelToTableModel::TreeItem, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    index = Field()
+    depth = Field()
+    expanded = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.GET
+    def _getIndex(self) -> QPersistentModelIndex:
+      """
+      Reads Qt's data member 'QPersistentModelIndex
+      QQmlTreeModelToTableModel::TreeItem::index' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlTreeModelToTableModel::TreeItem. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QPersistentModelIndex
+      #      QQmlTreeModelToTableModel::TreeItem::index
+      address = self.uglySide.call(
+          'ritual_get_25QQmlTreeModelToTableModel8TreeItem5index',
+      )
+      from ..QtCore import QPersistentModelIndex
+      return QPersistentModelIndex._cuteInside(address, self)
+
+    @depth.GET
+    def _getDepth(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTreeModelToTableModel::TreeItem::depth'.
+      """
+      #  reads the data member int QQmlTreeModelToTableModel::TreeItem::depth
+      return self.uglySide.call(
+          'ritual_get_25QQmlTreeModelToTableModel8TreeItem5depth',
+      )
+
+    @expanded.GET
+    def _getExpanded(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlTreeModelToTableModel::TreeItem::expanded'.
+      """
+      #  reads the data member bool
+      #      QQmlTreeModelToTableModel::TreeItem::expanded
+      return self.uglySide.call(
+          'ritual_get_25QQmlTreeModelToTableModel8TreeItem8expanded',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: QPersistentModelIndex) -> None:
+      """
+      Writes Qt's data member 'QPersistentModelIndex
+      QQmlTreeModelToTableModel::TreeItem::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPersistentModelIndex
+      if not isinstance(value, QPersistentModelIndex):
+        raise TypeException('index', value, QPersistentModelIndex)
+      #  writes the data member QPersistentModelIndex
+      #      QQmlTreeModelToTableModel::TreeItem::index
+      self.uglySide.call(
+          'ritual_set_25QQmlTreeModelToTableModel8TreeItem5index',
+          self._valueOf(value),
+      )
+
+    @depth.SET
+    def _setDepth(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTreeModelToTableModel::TreeItem::depth'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('depth', value, int)
+      #  writes the data member int
+      #      QQmlTreeModelToTableModel::TreeItem::depth
+      self.uglySide.call(
+          'ritual_set_25QQmlTreeModelToTableModel8TreeItem5depth', value,
+      )
+
+    @expanded.SET
+    def _setExpanded(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlTreeModelToTableModel::TreeItem::expanded'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('expanded', value, bool)
+      #  writes the data member bool
+      #      QQmlTreeModelToTableModel::TreeItem::expanded
+      self.uglySide.call(
+          'ritual_set_25QQmlTreeModelToTableModel8TreeItem8expanded', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TreeItem:
+      """
+      Gives a new QQmlTreeModelToTableModel::TreeItem made by Qt's copy
+      constructor: a C++ QQmlTreeModelToTableModel::TreeItem of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlTreeModelToTableModel.TreeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> TreeItem:
+      """As '__copy__': C++ copies a QQmlTreeModelToTableModel::TreeItem whole."""
+      return QQmlTreeModelToTableModel.TreeItem(self)
+
+    @overload(THIS)
+    def __eq__(self, other: QQmlTreeModelToTableModel.TreeItem) -> bool:
+      """
+      Calls Qt's 'bool QQmlTreeModelToTableModel::TreeItem::operator==(const
+      TreeItem &other) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-treeitem.html
+
+      Parameters
+      ----------
+
+      other : QQmlTreeModelToTableModel.TreeItem
+        Passed on as a value: Qt reads the C++
+        QQmlTreeModelToTableModel::TreeItem, which stays Python's own.
+      """
+      #  bool QQmlTreeModelToTableModel::TreeItem::operator==(const TreeItem
+      #      &other) const
+      return self.uglySide.call(
+          'ritual_ZNK25QQmlTreeModelToTableModel8TreeItemeqERKS0_',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    @overload(QModelIndex)
+    @overload(QModelIndex, int)
+    @overload(QModelIndex, int, int)
+    def __init__(
+        self,
+        idx: Optional[QModelIndex] = None,
+        d: int = 0,
+        e: int = 0,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTreeModelToTableModel::TreeItem::TreeItem(const QModelIndex &idx,
+      int d, int e)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-treeitem.html#TreeItem
+
+      Parameters
+      ----------
+
+      idx : Optional[QModelIndex]
+        Passed on as a value: Qt reads the C++ QModelIndex, which stays
+        Python's own. May be left out, as in Qt: a new 'QModelIndex()' is
+        then passed on.
+
+      d : int
+        Passed on as it is. May be left out, as in Qt: it is then 0.
+
+      e : int
+        Passed on as it is. May be left out, as in Qt: it is then 0.
+      """
+      #  QQmlTreeModelToTableModel::TreeItem::TreeItem(const QModelIndex
+      #      &idx, int d, int e)
+      if idx is None:
+        from ..QtCore import QModelIndex
+        idx = QModelIndex()
+      self._noteCreation(
+          QQmlTreeModelToTableModel.TreeItem, lambda: Rituals.call(
+              'ritual_ZN25QQmlTreeModelToTableModel8TreeItemC1ERK11QModelIn'
+              'dexii',
+              self._valueOf(idx), d, e,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTreeModelToTableModel.TreeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTreeModelToTableModel::TreeItem::TreeItem(const
+      QQmlTreeModelToTableModel::TreeItem &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltreemodeltotablemodel-treeitem.html#TreeItem
+
+      Parameters
+      ----------
+
+      other : QQmlTreeModelToTableModel.TreeItem
+        Passed on as a value: Qt reads the C++
+        QQmlTreeModelToTableModel::TreeItem, which stays Python's own.
+      """
+      #  QQmlTreeModelToTableModel::TreeItem::TreeItem(const
+      #      QQmlTreeModelToTableModel::TreeItem &other)
+      self._noteCreation(
+          QQmlTreeModelToTableModel.TreeItem, lambda: Rituals.call(
+              'ritual_ZN25QQmlTreeModelToTableModel8TreeItemC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlTreeModelToTableModel::TreeItem>': the list of
+  #  QQmlTreeModelToTableModel::TreeItem, which 'QList[TreeItem]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QQmlTreeModelToTableModel::TreeItem.
+  QList.createKind(
+      TreeItem, 'value',
+      make='ritual_list_make_QQmlTreeModelToTableModel__TreeItem',
+      add='ritual_list_add_QQmlTreeModelToTableModel__TreeItem',
+      size='ritual_list_size_QQmlTreeModelToTableModel__TreeItem',
+      at='ritual_list_at_QQmlTreeModelToTableModel__TreeItem',
+      drop='ritual_list_drop_QQmlTreeModelToTableModel__TreeItem',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +979,11 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTreeModelToTableModel'
+  #  The signals Qt declares in QQmlTreeModelToTableModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'rootIndexChanged', 'expanded', 'collapsed',
+  )
 
   #  Fallback Variables
 
@@ -182,10 +996,13 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_rootIndex = Field()
+  m_items = Field()
+  m_itemsToExpand = Field()
   m_lastItemIndex = Field()
   m_visibleRowsMoved = Field()
   m_modelLayoutChanged = Field()
   m_signalAggregatorStack = Field()
+  m_queuedDataChanged = Field()
 
   #  Virtual Variables
 
@@ -208,6 +1025,36 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     )
     from ..QtCore import QPersistentModelIndex
     return QPersistentModelIndex._cuteInside(address, self)
+
+  @m_items.GET
+  def _getM_items(self) -> QList[TreeItem]:
+    """
+    Reads Qt's data member 'QList<QQmlTreeModelToTableModel::TreeItem>
+    QQmlTreeModelToTableModel::m_items' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlTreeModelToTableModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<TreeItem>
+    #      QQmlTreeModelToTableModel::m_items
+    address = self.uglySide.call(
+        'ritual_get_25QQmlTreeModelToTableModel7m_items',
+    )
+    return QList[QQmlTreeModelToTableModel.TreeItem]._cuteInside(address, self)
+
+  @m_itemsToExpand.GET
+  def _getM_itemsToExpand(self) -> QList[TreeItem]:
+    """
+    Reads Qt's data member 'QList<QQmlTreeModelToTableModel::TreeItem>
+    QQmlTreeModelToTableModel::m_itemsToExpand' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlTreeModelToTableModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<TreeItem>
+    #      QQmlTreeModelToTableModel::m_itemsToExpand
+    address = self.uglySide.call(
+        'ritual_get_25QQmlTreeModelToTableModel15m_itemsToExpand',
+    )
+    return QList[QQmlTreeModelToTableModel.TreeItem]._cuteInside(address, self)
 
   @m_lastItemIndex.GET
   def _getM_lastItemIndex(self) -> int:
@@ -254,6 +1101,22 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     return self.uglySide.call(
         'ritual_get_25QQmlTreeModelToTableModel23m_signalAggregatorStack',
     )
+
+  @m_queuedDataChanged.GET
+  def _getM_queuedDataChanged(self) -> QList[DataChangedParams]:
+    """
+    Reads Qt's data member
+    'QList<QQmlTreeModelToTableModel::DataChangedParams>
+    QQmlTreeModelToTableModel::m_queuedDataChanged' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlTreeModelToTableModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DataChangedParams>
+    #      QQmlTreeModelToTableModel::m_queuedDataChanged
+    address = self.uglySide.call(
+        'ritual_get_25QQmlTreeModelToTableModel19m_queuedDataChanged',
+    )
+    return QList[QQmlTreeModelToTableModel.DataChangedParams]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -925,6 +1788,44 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
         self._valueOf(value),
     )
 
+  @m_items.SET
+  def _setM_items(self, value: QList[TreeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlTreeModelToTableModel::TreeItem>
+    QQmlTreeModelToTableModel::m_items'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlTreeModelToTableModel.TreeItem](value)
+    if not isinstance(value, QList[QQmlTreeModelToTableModel.TreeItem]):
+      raise TypeException(
+          'm_items', value, QList[QQmlTreeModelToTableModel.TreeItem])
+    #  writes the data member QList<TreeItem>
+    #      QQmlTreeModelToTableModel::m_items
+    self.uglySide.call(
+        'ritual_set_25QQmlTreeModelToTableModel7m_items',
+        self._valueOf(value),
+    )
+
+  @m_itemsToExpand.SET
+  def _setM_itemsToExpand(self, value: QList[TreeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlTreeModelToTableModel::TreeItem>
+    QQmlTreeModelToTableModel::m_itemsToExpand'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlTreeModelToTableModel.TreeItem](value)
+    if not isinstance(value, QList[QQmlTreeModelToTableModel.TreeItem]):
+      raise TypeException(
+          'm_itemsToExpand', value, QList[QQmlTreeModelToTableModel.TreeItem])
+    #  writes the data member QList<TreeItem>
+    #      QQmlTreeModelToTableModel::m_itemsToExpand
+    self.uglySide.call(
+        'ritual_set_25QQmlTreeModelToTableModel15m_itemsToExpand',
+        self._valueOf(value),
+    )
+
   @m_lastItemIndex.SET
   def _setM_lastItemIndex(self, value: int) -> None:
     """
@@ -983,6 +1884,26 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     self.uglySide.call(
         'ritual_set_25QQmlTreeModelToTableModel23m_signalAggregatorStack',
         value,
+    )
+
+  @m_queuedDataChanged.SET
+  def _setM_queuedDataChanged(self, value: QList[DataChangedParams]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQmlTreeModelToTableModel::DataChangedParams>
+    QQmlTreeModelToTableModel::m_queuedDataChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlTreeModelToTableModel.DataChangedParams](value)
+    if not isinstance(value, QList[QQmlTreeModelToTableModel.DataChangedParams]):
+      raise TypeException(
+          'm_queuedDataChanged', value, QList[QQmlTreeModelToTableModel.DataChangedParams])
+    #  writes the data member QList<DataChangedParams>
+    #      QQmlTreeModelToTableModel::m_queuedDataChanged
+    self.uglySide.call(
+        'ritual_set_25QQmlTreeModelToTableModel19m_queuedDataChanged',
+        self._valueOf(value),
     )
 
   @overload(QModelIndex)
@@ -1215,6 +2136,53 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     self.uglySide.call(
         'ritual_ZN25QQmlTreeModelToTableModel22showModelTopLevelItemsEb',
         doInsertRows,
+    )
+
+  @overload(TreeItem, int, int)
+  @overload(TreeItem, int, int, bool)
+  @overload(TreeItem, int, int, bool, bool)
+  def showModelChildItems(
+      self,
+      parent: TreeItem,
+      start: int,
+      end: int,
+      doInsertRows: bool = True,
+      doExpandPendingRows: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlTreeModelToTableModel::showModelChildItems(const
+    TreeItem &parent, int start, int end, bool doInsertRows, bool
+    doExpandPendingRows)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltreemodeltotablemodel.html#showModelChildItems
+
+    Parameters
+    ----------
+
+    parent : TreeItem
+      Passed on as a value: Qt reads the C++
+      QQmlTreeModelToTableModel::TreeItem, which stays Python's own.
+
+    start : int
+      Passed on as it is.
+
+    end : int
+      Passed on as it is.
+
+    doInsertRows : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    doExpandPendingRows : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QQmlTreeModelToTableModel::showModelChildItems(const TreeItem
+    #      &parent, int start, int end, bool doInsertRows, bool
+    #      doExpandPendingRows)
+    self.uglySide.call(
+        'ritual_ZN25QQmlTreeModelToTableModel19showModelChildItemsERKNS_8Tr'
+        'eeItemEiibb',
+        self._valueOf(parent), start, end, doInsertRows, doExpandPendingRows,
     )
 
   @overload()
@@ -2064,20 +3032,3 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
         "yet. Qt's 'void QQmlTreeModelToTableModel::queueDataChanged(int "
         "top, int bottom, std::initializer_list<int> roles)': takes a type "
         "Python has no way to hand over yet.")
-
-  @staticmethod
-  def showModelChildItems(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTreeModelToTableModel::showModelChildItems(const TreeItem
-    &parent, int start, int end, bool doInsertRows, bool
-    doExpandPendingRows)': names 'QQmlTreeModelToTableModel::TreeItem', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTreeModelToTableModel.showModelChildItems' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlTreeModelToTableModel::showModelChildItems(const TreeItem "
-        "&parent, int start, int end, bool doInsertRows, bool "
-        "doExpandPendingRows)': names "
-        "'QQmlTreeModelToTableModel::TreeItem', which has no cute class yet."
-    )

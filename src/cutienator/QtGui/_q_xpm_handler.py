@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from . import QImageIOHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,15 +54,9 @@ class QXpmHandler(QImageIOHandler):
   call so far, 6 names in all: 'canRead', 'read', 'write', 'option',
   'setOption', 'supportsOption'. None can be made from Python: one comes out
   of a function of another class that gives one back. The data members of
-  Qt's QXpmHandler that Python can read are attributes, 7 in all: 'width',
-  'height', 'ncols', 'cpp', 'buffer', 'index', 'fileName'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member State QXpmHandler::state': gives the enum
-    'QXpmHandler::State', whose class cannot be named here.
+  Qt's QXpmHandler that Python can read are attributes, 8 in all: 'state',
+  'width', 'height', 'ncols', 'cpp', 'buffer', 'index', 'fileName'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -85,6 +80,18 @@ class QXpmHandler(QImageIOHandler):
     'NotImplementedError', and its docstring says why.
   """
 
+  #  The enums Qt writes inside QXpmHandler, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class State(CuteNum):
+    """
+    The enum 'QXpmHandler::State' of Qt, with the 3 names Qt gives in it.
+    """
+
+    Ready = Kee[int](0)
+    ReadHeader = Kee[int](1)
+    Error = Kee[int](2)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +114,7 @@ class QXpmHandler(QImageIOHandler):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  state = Field()
   width = Field()
   height = Field()
   ncols = Field()
@@ -120,6 +128,16 @@ class QXpmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.GET
+  def _getState(self) -> State:
+    """
+    Reads Qt's data member 'QXpmHandler::State QXpmHandler::state'.
+    """
+    #  reads the data member State QXpmHandler::state
+    return QXpmHandler.State(self.uglySide.call(
+        'ritual_get_11QXpmHandler5state',
+    ))
 
   @width.GET
   def _getWidth(self) -> int:
@@ -240,6 +258,17 @@ class QXpmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QXpmHandler::State QXpmHandler::state'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QXpmHandler.State):
+      raise TypeException('state', value, QXpmHandler.State)
+    #  writes the data member State QXpmHandler::state
+    self.uglySide.call('ritual_set_11QXpmHandler5state', value.value)
 
   @width.SET
   def _setWidth(self, value: int) -> None:

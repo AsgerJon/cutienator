@@ -221,6 +221,9 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsWidget'
+  #  The signals Qt declares in QGraphicsWidget, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('geometryChanged', 'layoutChanged')
 
   #  Qt's QGraphicsWidget is built on more than one class. The part of a C++
   #  QGraphicsWidget that belongs to a class after the first begins somewhere

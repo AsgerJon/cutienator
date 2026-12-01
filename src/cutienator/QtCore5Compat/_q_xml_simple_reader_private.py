@@ -12,24 +12,28 @@ QXmlSimpleReaderPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QString
+  from ..QtCore import QChar, QString
   from . import QXmlInputSource, QXmlSimpleReader
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QChar = WAIT['QChar']
   QString = WAIT['QString']
   QXmlInputSource = WAIT['QXmlInputSource']
   QXmlSimpleReader = WAIT['QXmlSimpleReader']
@@ -48,25 +52,36 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlSimpleReaderPrivate that has a ritual and that
-  Python can call so far, 21 names in all: 'initIncrementalParsing',
-  'string', 'stringClear', 'stringAddC', 'nameClear', 'nameAddC', 'refClear',
-  'refAddC', 'next', 'atEnd', 'init', 'initData', 'entityExist',
-  'processElementEmptyTag', 'processElementAttribute', 'processReference',
-  'insertXmlRef', 'reportEndEntities', 'reportParseError',
-  'isExpandedEntityValueTooLarge', 'q_func'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QXmlSimpleReaderPrivate that
-  Python can read are attributes, 47 in all: 'doctype', 'xmlVersion',
-  'encoding', 'publicId', 'systemId', 'thisPublicId', 'thisSystemId',
-  'attDeclEName', 'attDeclAName', 'useNamespaces', 'useNamespacePrefixes',
+  Python can call so far, 55 names in all: 'initIncrementalParsing',
+  'resumeSuspendedCall', 'string', 'stringClear', 'stringAddC', 'name',
+  'nameClear', 'nameAddC', 'ref', 'refClear', 'refAddC', 'eat_ws',
+  'next_eat_ws', 'next', 'atEnd', 'init', 'initData', 'entityExist',
+  'parseBeginOrContinue', 'parseNestedFrames', 'parseElementFrame',
+  'parseContentFrame', 'parseChoiceSeqFrame', 'parseProlog', 'parseElement',
+  'processElementEmptyTag', 'processElementETagBegin2',
+  'processElementAttribute', 'parseMisc', 'parseContent', 'parsePI',
+  'parseDoctype', 'parseComment', 'parseName', 'parseNmtoken',
+  'parseAttribute', 'parseReference', 'processReference', 'parseExternalID',
+  'parsePEReference', 'parseMarkupdecl', 'parseAttlistDecl', 'parseAttType',
+  'parseAttValue', 'parseElementDecl', 'parseNotationDecl', 'parseChoiceSeq',
+  'parseEntityDecl', 'parseEntityValue', 'parseString', 'insertXmlRef',
+  'reportEndEntities', 'reportParseError', 'isExpandedEntityValueTooLarge',
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QXmlSimpleReaderPrivate that Python can read are
+  attributes, 51 in all: 'doctype', 'xmlVersion', 'encoding', 'standalone',
+  'publicId', 'systemId', 'thisPublicId', 'thisSystemId', 'attDeclEName',
+  'attDeclAName', 'useNamespaces', 'useNamespacePrefixes',
   'reportWhitespaceCharData', 'reportEntities', 'attList',
   'contentCharDataRead', 'skipped_entity_in_content', 'error',
   'parsePI_xmldecl', 'parseName_useRef', 'parseReference_charDataRead',
-  'parseExternalID_allowPublicID', 'parseString_s', 'xmldecl_possible',
-  'doctype_read', 'startDTDwasReported', 'Done', 'contentHnd', 'errorHnd',
-  'dtdHnd', 'entityRes', 'lexicalHnd', 'declHnd', 'inputSource', 'c',
-  'lineNr', 'columnNr', 'nameValue', 'nameArrayPos', 'nameValueLen',
-  'refValue', 'refArrayPos', 'refValueLen', 'stringValue', 'stringArrayPos',
-  'stringValueLen', 'emptyStr', 'q_ptr'; see the section 'NAMESPACE'.
+  'parseReference_context', 'parseExternalID_allowPublicID',
+  'parsePEReference_context', 'parseString_s', 'parseStack',
+  'xmldecl_possible', 'doctype_read', 'startDTDwasReported', 'Done',
+  'contentHnd', 'errorHnd', 'dtdHnd', 'entityRes', 'lexicalHnd', 'declHnd',
+  'inputSource', 'c', 'lineNr', 'columnNr', 'nameValue', 'nameArrayPos',
+  'nameValueLen', 'refValue', 'refArrayPos', 'refValueLen', 'stringValue',
+  'stringArrayPos', 'stringValueLen', 'emptyStr', 'q_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,29 +91,15 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QXmlSimpleReader *QXmlSimpleReaderPrivate::q_func() const':
     takes in Python what 'QXmlSimpleReader
     *QXmlSimpleReaderPrivate::q_func()' takes.
-  - Qt's 'reads the data member Standalone
-    QXmlSimpleReaderPrivate::standalone': gives the enum
-    'QXmlSimpleReaderPrivate::Standalone', whose class cannot be named here.
-  - Qt's 'reads the data member EntityRecognitionContext
-    QXmlSimpleReaderPrivate::parseReference_context': gives the enum
-    'QXmlSimpleReaderPrivate::EntityRecognitionContext', whose class cannot
-    be named here.
-  - Qt's 'reads the data member EntityRecognitionContext
-    QXmlSimpleReaderPrivate::parsePEReference_context': gives the enum
-    'QXmlSimpleReaderPrivate::EntityRecognitionContext', whose class cannot
-    be named here.
-  - Qt's 'reads the data member QStack<ParseState> *
-    QXmlSimpleReaderPrivate::parseStack': gives
-    'QStack<QXmlSimpleReaderPrivate::ParseState>', which has no cute class
-    yet.
+  - Qt's 'writes the data member QStack<ParseState> *
+    QXmlSimpleReaderPrivate::parseStack': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  41 of the 65 functions Qt declares: 29 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 8 leans on
-  'QXmlSimpleReaderPrivate; 4 takes or gives a type that cannot be passed
-  yet.
+  4 of the 65 functions Qt declares: 4 takes or gives a type that cannot be
+  passed yet.
 
   What to expect
   --------------
@@ -112,18 +113,1306 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QXmlSimpleReaderPrivate.
   - Each name of Qt's QXmlSimpleReaderPrivate that has no cute function yet,
-    'eat_ws', 'name', 'next_eat_ws', 'parseAttType', 'parseAttValue',
-    'parseAttlistDecl', 'parseAttribute', 'parseBeginOrContinue',
-    'parseChoiceSeq', 'parseChoiceSeqFrame', 'parseComment', 'parseContent',
-    'parseContentFrame', 'parseDoctype', 'parseElement', 'parseElementDecl',
-    'parseElementFrame', 'parseEntityDecl', 'parseEntityValue',
-    'parseExternalID', 'parseFailed', 'parseMarkupdecl', 'parseMisc',
-    'parseName', 'parseNestedFrames', 'parseNmtoken', 'parseNotationDecl',
-    'parsePEReference', 'parsePI', 'parseProlog', 'parseReference',
-    'parseString', 'processElementETagBegin2', 'pushParseState', 'ref',
-    'resumeSuspendedCall', 'tryUnwindParseStack', 'unexpectedEof', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'parseFailed', 'pushParseState', 'tryUnwindParseStack', 'unexpectedEof',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
+
+  #  The enums Qt writes inside QXmlSimpleReaderPrivate, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class EntityRecognitionContext(CuteNum):
+    """
+    The enum 'QXmlSimpleReaderPrivate::EntityRecognitionContext' of Qt, with
+    the 4 names Qt gives in it.
+    """
+
+    InContent = Kee[int](0)
+    InAttributeValue = Kee[int](1)
+    InEntityValue = Kee[int](2)
+    InDTD = Kee[int](3)
+
+  class FrameParseResult(CuteNum, scoped=True):
+    """
+    The enum 'QXmlSimpleReaderPrivate::FrameParseResult' of Qt, with the 5
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    Done = Kee[int](0)
+    Failed = Kee[int](1)
+    EnterElement = Kee[int](2)
+    EnterContent = Kee[int](3)
+    EnterChoiceSeq = Kee[int](4)
+
+  class FrameType(CuteNum, scoped=True):
+    """
+    The enum 'QXmlSimpleReaderPrivate::FrameType' of Qt, with the 3 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Element = Kee[int](0)
+    Content = Kee[int](1)
+    ChoiceSeq = Kee[int](2)
+
+  class Standalone(CuteNum):
+    """
+    The enum 'QXmlSimpleReaderPrivate::Standalone' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    Yes = Kee[int](0)
+    No = Kee[int](1)
+    Unknown = Kee[int](2)
+
+  #  The classes Qt writes inside QXmlSimpleReaderPrivate, each a class in
+  #  here as in C++.
+
+  class ExternEntity(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QXmlSimpleReaderPrivate::ExternEntity: a plain
+    Python object standing in front of one C++
+    QXmlSimpleReaderPrivate::ExternEntity.
+
+    C++ hands a QXmlSimpleReaderPrivate::ExternEntity around as a copy, so
+    every C++ QXmlSimpleReaderPrivate::ExternEntity behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QXmlSimpleReaderPrivate::ExternEntity yet. It can be
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QXmlSimpleReaderPrivate::ExternEntity that Python can read are
+    attributes, 3 in all: 'publicId', 'systemId', 'notation'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QXmlSimpleReaderPrivate::ExternEntity::~ExternEntity()': the
+      destructor: Python removes its C++
+      QXmlSimpleReaderPrivate::ExternEntity by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QXmlSimpleReaderPrivate::ExternEntity is created at the first
+      use, not by 'QXmlSimpleReaderPrivate::ExternEntity(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QXmlSimpleReaderPrivate::ExternEntity back gives a
+      copy the ritual made for Python, in a new cute
+      QXmlSimpleReaderPrivate::ExternEntity.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QXmlSimpleReaderPrivate::ExternEntity'
+
+    #  Qt's '~QXmlSimpleReaderPrivate::ExternEntity()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QXmlSimpleReaderPrivate::ExternEntity behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QXmlSimpleReaderPrivate::ExternEntity, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    publicId = Field()
+    systemId = Field()
+    notation = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @publicId.GET
+    def _getPublicId(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternEntity::publicId'.
+      """
+      #  reads the data member QString
+      #      QXmlSimpleReaderPrivate::ExternEntity::publicId
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate12ExternEntity8publicId',
+      )
+
+    @systemId.GET
+    def _getSystemId(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternEntity::systemId'.
+      """
+      #  reads the data member QString
+      #      QXmlSimpleReaderPrivate::ExternEntity::systemId
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate12ExternEntity8systemId',
+      )
+
+    @notation.GET
+    def _getNotation(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternEntity::notation'.
+      """
+      #  reads the data member QString
+      #      QXmlSimpleReaderPrivate::ExternEntity::notation
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate12ExternEntity8notation',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @publicId.SET
+    def _setPublicId(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternEntity::publicId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('publicId', value, str)
+      #  writes the data member QString
+      #      QXmlSimpleReaderPrivate::ExternEntity::publicId
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate12ExternEntity8publicId',
+          value,
+      )
+
+    @systemId.SET
+    def _setSystemId(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternEntity::systemId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('systemId', value, str)
+      #  writes the data member QString
+      #      QXmlSimpleReaderPrivate::ExternEntity::systemId
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate12ExternEntity8systemId',
+          value,
+      )
+
+    @notation.SET
+    def _setNotation(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternEntity::notation'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('notation', value, str)
+      #  writes the data member QString
+      #      QXmlSimpleReaderPrivate::ExternEntity::notation
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate12ExternEntity8notation',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExternEntity:
+      """
+      Gives a new QXmlSimpleReaderPrivate::ExternEntity made by Qt's copy
+      constructor: a C++ QXmlSimpleReaderPrivate::ExternEntity of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QXmlSimpleReaderPrivate.ExternEntity(self)
+
+    def __deepcopy__(self, memo: dict) -> ExternEntity:
+      """As '__copy__': C++ copies a QXmlSimpleReaderPrivate::ExternEntity whole."""
+      return QXmlSimpleReaderPrivate.ExternEntity(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ExternEntity::ExternEntity()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-externentity.html
+      """
+      #  QXmlSimpleReaderPrivate::ExternEntity::ExternEntity()
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1Ev',
+          ))
+
+    @overload(str, str, str)
+    def __init__(self, p: str, s: str, n: str) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ExternEntity::ExternEntity(const QString &p,
+      const QString &s, const QString &n)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-externentity.html
+
+      Parameters
+      ----------
+
+      p : str
+        Passed on as it is: a QString is made of it for the call.
+
+      s : str
+        Passed on as it is: a QString is made of it for the call.
+
+      n : str
+        Passed on as it is: a QString is made of it for the call.
+      """
+      #  QXmlSimpleReaderPrivate::ExternEntity::ExternEntity(const QString
+      #      &p, const QString &s, const QString &n)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1ERK7QStrin'
+              'gS3_S3_',
+              p, s, n,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlSimpleReaderPrivate.ExternEntity) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ExternEntity::ExternEntity(const
+      QXmlSimpleReaderPrivate::ExternEntity &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-externentity.html
+
+      Parameters
+      ----------
+
+      other : QXmlSimpleReaderPrivate.ExternEntity
+        Passed on as a value: Qt reads the C++
+        QXmlSimpleReaderPrivate::ExternEntity, which stays Python's own.
+      """
+      #  QXmlSimpleReaderPrivate::ExternEntity::ExternEntity(const
+      #      QXmlSimpleReaderPrivate::ExternEntity &other)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ExternEntity, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class ExternParameterEntity(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QXmlSimpleReaderPrivate::ExternParameterEntity: a
+    plain Python object standing in front of one C++
+    QXmlSimpleReaderPrivate::ExternParameterEntity.
+
+    C++ hands a QXmlSimpleReaderPrivate::ExternParameterEntity around as a
+    copy, so every C++ QXmlSimpleReaderPrivate::ExternParameterEntity behind
+    a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QXmlSimpleReaderPrivate::ExternParameterEntity yet.
+    It can be made from Python, in 3 ways; see '__init__'. The data members
+    of Qt's QXmlSimpleReaderPrivate::ExternParameterEntity that Python can
+    read are attributes, 2 in all: 'publicId', 'systemId'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QXmlSimpleReaderPrivate::ExternParameterEntity::
+      ~ExternParameterEntity()': the destructor: Python removes its C++
+      QXmlSimpleReaderPrivate::ExternParameterEntity by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QXmlSimpleReaderPrivate::ExternParameterEntity is created at
+      the first use, not by
+      'QXmlSimpleReaderPrivate::ExternParameterEntity(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QXmlSimpleReaderPrivate::ExternParameterEntity back
+      gives a copy the ritual made for Python, in a new cute
+      QXmlSimpleReaderPrivate::ExternParameterEntity.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QXmlSimpleReaderPrivate::ExternParameterEntity'
+
+    #  Qt's '~QXmlSimpleReaderPrivate::ExternParameterEntity()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QXmlSimpleReaderPrivate::ExternParameterEntity behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QXmlSimpleReaderPrivate::ExternParameterEntity, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    publicId = Field()
+    systemId = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @publicId.GET
+    def _getPublicId(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternParameterEntity::publicId'.
+      """
+      #  reads the data member QString
+      #      QXmlSimpleReaderPrivate::ExternParameterEntity::publicId
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate21ExternParameterEntity8publ'
+          'icId',
+      )
+
+    @systemId.GET
+    def _getSystemId(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternParameterEntity::systemId'.
+      """
+      #  reads the data member QString
+      #      QXmlSimpleReaderPrivate::ExternParameterEntity::systemId
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate21ExternParameterEntity8syst'
+          'emId',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @publicId.SET
+    def _setPublicId(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternParameterEntity::publicId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('publicId', value, str)
+      #  writes the data member QString
+      #      QXmlSimpleReaderPrivate::ExternParameterEntity::publicId
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate21ExternParameterEntity8publ'
+          'icId',
+          value,
+      )
+
+    @systemId.SET
+    def _setSystemId(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::ExternParameterEntity::systemId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('systemId', value, str)
+      #  writes the data member QString
+      #      QXmlSimpleReaderPrivate::ExternParameterEntity::systemId
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate21ExternParameterEntity8syst'
+          'emId',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExternParameterEntity:
+      """
+      Gives a new QXmlSimpleReaderPrivate::ExternParameterEntity made by Qt's
+      copy constructor: a C++ QXmlSimpleReaderPrivate::ExternParameterEntity
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QXmlSimpleReaderPrivate.ExternParameterEntity(self)
+
+    def __deepcopy__(self, memo: dict) -> ExternParameterEntity:
+      """As '__copy__': C++ copies a QXmlSimpleReaderPrivate::ExternParameterEntity whole."""
+      return QXmlSimpleReaderPrivate.ExternParameterEntity(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ExternParameterEntity::ExternParameterEntity(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-externparameterentity.html
+      """
+      #  QXmlSimpleReaderPrivate::ExternParameterEntity::
+      #      ExternParameterEntity()
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ExternParameterEntity, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1E'
+              'v',
+          ))
+
+    @overload(str, str)
+    def __init__(self, p: str, s: str) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ExternParameterEntity::ExternParameterEntity(
+      const QString &p, const QString &s)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-externparameterentity.html
+
+      Parameters
+      ----------
+
+      p : str
+        Passed on as it is: a QString is made of it for the call.
+
+      s : str
+        Passed on as it is: a QString is made of it for the call.
+      """
+      #  QXmlSimpleReaderPrivate::ExternParameterEntity::
+      #      ExternParameterEntity(const QString &p, const QString &s)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ExternParameterEntity, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1E'
+              'RK7QStringS3_',
+              p, s,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QXmlSimpleReaderPrivate.ExternParameterEntity,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ExternParameterEntity::ExternParameterEntity(
+      const QXmlSimpleReaderPrivate::ExternParameterEntity &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-externparameterentity.html
+
+      Parameters
+      ----------
+
+      other : QXmlSimpleReaderPrivate.ExternParameterEntity
+        Passed on as a value: Qt reads the C++
+        QXmlSimpleReaderPrivate::ExternParameterEntity, which stays Python's
+        own.
+      """
+      #  QXmlSimpleReaderPrivate::ExternParameterEntity::
+      #      ExternParameterEntity(const
+      #      QXmlSimpleReaderPrivate::ExternParameterEntity &other)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ExternParameterEntity, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1E'
+              'RKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class FrameState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QXmlSimpleReaderPrivate::FrameState: a plain Python
+    object standing in front of one C++ QXmlSimpleReaderPrivate::FrameState.
+
+    C++ hands a QXmlSimpleReaderPrivate::FrameState around as a copy, so
+    every C++ QXmlSimpleReaderPrivate::FrameState behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QXmlSimpleReaderPrivate::FrameState yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QXmlSimpleReaderPrivate::FrameState that Python can read are attributes,
+    1 in all: 'state'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QXmlSimpleReaderPrivate::FrameState::~FrameState()': the
+      destructor: Python removes its C++ QXmlSimpleReaderPrivate::FrameState
+      by it, and has no other use for it.
+    - Qt's 'reads the data member FrameType
+      QXmlSimpleReaderPrivate::FrameState::frame': gives the enum
+      'QXmlSimpleReaderPrivate::FrameType', whose class cannot be named here.
+
+    What to expect
+    --------------
+
+    - The C++ QXmlSimpleReaderPrivate::FrameState is created at the first
+      use, not by 'QXmlSimpleReaderPrivate::FrameState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QXmlSimpleReaderPrivate::FrameState back gives a
+      copy the ritual made for Python, in a new cute
+      QXmlSimpleReaderPrivate::FrameState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QXmlSimpleReaderPrivate::FrameState'
+
+    #  Qt's '~QXmlSimpleReaderPrivate::FrameState()'. Naming it makes this a
+    #  value class: Python owns every C++ QXmlSimpleReaderPrivate::FrameState
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN23QXmlSimpleReaderPrivate10FrameStateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QXmlSimpleReaderPrivate::FrameState, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    state = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @state.GET
+    def _getState(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QXmlSimpleReaderPrivate::FrameState::state'.
+      """
+      #  reads the data member int QXmlSimpleReaderPrivate::FrameState::state
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate10FrameState5state',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @state.SET
+    def _setState(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QXmlSimpleReaderPrivate::FrameState::state'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('state', value, int)
+      #  writes the data member int
+      #      QXmlSimpleReaderPrivate::FrameState::state
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate10FrameState5state', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FrameState:
+      """
+      Gives a new QXmlSimpleReaderPrivate::FrameState made by Qt's copy
+      constructor: a C++ QXmlSimpleReaderPrivate::FrameState of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QXmlSimpleReaderPrivate.FrameState(self)
+
+    def __deepcopy__(self, memo: dict) -> FrameState:
+      """As '__copy__': C++ copies a QXmlSimpleReaderPrivate::FrameState whole."""
+      return QXmlSimpleReaderPrivate.FrameState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::FrameState::FrameState()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-framestate.html
+      """
+      #  QXmlSimpleReaderPrivate::FrameState::FrameState()
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.FrameState, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate10FrameStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlSimpleReaderPrivate.FrameState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::FrameState::FrameState(const
+      QXmlSimpleReaderPrivate::FrameState &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-framestate.html
+
+      Parameters
+      ----------
+
+      other : QXmlSimpleReaderPrivate.FrameState
+        Passed on as a value: Qt reads the C++
+        QXmlSimpleReaderPrivate::FrameState, which stays Python's own.
+      """
+      #  QXmlSimpleReaderPrivate::FrameState::FrameState(const
+      #      QXmlSimpleReaderPrivate::FrameState &other)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.FrameState, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate10FrameStateC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class ParseState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QXmlSimpleReaderPrivate::ParseState: a plain Python
+    object standing in front of one C++ QXmlSimpleReaderPrivate::ParseState.
+
+    C++ hands a QXmlSimpleReaderPrivate::ParseState around as a copy, so
+    every C++ QXmlSimpleReaderPrivate::ParseState behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QXmlSimpleReaderPrivate::ParseState yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QXmlSimpleReaderPrivate::ParseState that Python can read are attributes,
+    1 in all: 'state'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QXmlSimpleReaderPrivate::ParseState::~ParseState()': the
+      destructor: Python removes its C++ QXmlSimpleReaderPrivate::ParseState
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QXmlSimpleReaderPrivate::ParseState is created at the first
+      use, not by 'QXmlSimpleReaderPrivate::ParseState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QXmlSimpleReaderPrivate::ParseState back gives a
+      copy the ritual made for Python, in a new cute
+      QXmlSimpleReaderPrivate::ParseState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QXmlSimpleReaderPrivate::ParseState'
+
+    #  Qt's '~QXmlSimpleReaderPrivate::ParseState()'. Naming it makes this a
+    #  value class: Python owns every C++ QXmlSimpleReaderPrivate::ParseState
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN23QXmlSimpleReaderPrivate10ParseStateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QXmlSimpleReaderPrivate::ParseState, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    state = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @state.GET
+    def _getState(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QXmlSimpleReaderPrivate::ParseState::state'.
+      """
+      #  reads the data member int QXmlSimpleReaderPrivate::ParseState::state
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate10ParseState5state',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @state.SET
+    def _setState(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QXmlSimpleReaderPrivate::ParseState::state'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('state', value, int)
+      #  writes the data member int
+      #      QXmlSimpleReaderPrivate::ParseState::state
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate10ParseState5state', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ParseState:
+      """
+      Gives a new QXmlSimpleReaderPrivate::ParseState made by Qt's copy
+      constructor: a C++ QXmlSimpleReaderPrivate::ParseState of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QXmlSimpleReaderPrivate.ParseState(self)
+
+    def __deepcopy__(self, memo: dict) -> ParseState:
+      """As '__copy__': C++ copies a QXmlSimpleReaderPrivate::ParseState whole."""
+      return QXmlSimpleReaderPrivate.ParseState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ParseState::ParseState()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-parsestate.html
+      """
+      #  QXmlSimpleReaderPrivate::ParseState::ParseState()
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ParseState, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate10ParseStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlSimpleReaderPrivate.ParseState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::ParseState::ParseState(const
+      QXmlSimpleReaderPrivate::ParseState &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-parsestate.html
+
+      Parameters
+      ----------
+
+      other : QXmlSimpleReaderPrivate.ParseState
+        Passed on as a value: Qt reads the C++
+        QXmlSimpleReaderPrivate::ParseState, which stays Python's own.
+      """
+      #  QXmlSimpleReaderPrivate::ParseState::ParseState(const
+      #      QXmlSimpleReaderPrivate::ParseState &other)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.ParseState, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate10ParseStateC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class XmlRef(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QXmlSimpleReaderPrivate::XmlRef: a plain Python
+    object standing in front of one C++ QXmlSimpleReaderPrivate::XmlRef.
+
+    C++ hands a QXmlSimpleReaderPrivate::XmlRef around as a copy, so every
+    C++ QXmlSimpleReaderPrivate::XmlRef behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QXmlSimpleReaderPrivate::XmlRef that has a ritual
+    and that Python can call so far, 2 names in all: 'isEmpty', 'next'. It
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QXmlSimpleReaderPrivate::XmlRef that Python can read are attributes,
+    3 in all: 'name', 'value', 'index'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QXmlSimpleReaderPrivate::XmlRef::~XmlRef()': the destructor:
+      Python removes its C++ QXmlSimpleReaderPrivate::XmlRef by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QXmlSimpleReaderPrivate::XmlRef is created at the first use,
+      not by 'QXmlSimpleReaderPrivate::XmlRef(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QXmlSimpleReaderPrivate::XmlRef back gives a copy
+      the ritual made for Python, in a new cute
+      QXmlSimpleReaderPrivate::XmlRef.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QXmlSimpleReaderPrivate::XmlRef'
+
+    #  Qt's '~QXmlSimpleReaderPrivate::XmlRef()'. Naming it makes this a
+    #  value class: Python owns every C++ QXmlSimpleReaderPrivate::XmlRef
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QXmlSimpleReaderPrivate::XmlRef, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    value = Field()
+    index = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QXmlSimpleReaderPrivate::XmlRef::name'.
+      """
+      #  reads the data member QString QXmlSimpleReaderPrivate::XmlRef::name
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate6XmlRef4name',
+      )
+
+    @value.GET
+    def _getValue(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlSimpleReaderPrivate::XmlRef::value'.
+      """
+      #  reads the data member QString QXmlSimpleReaderPrivate::XmlRef::value
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate6XmlRef5value',
+      )
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QXmlSimpleReaderPrivate::XmlRef::index'.
+      """
+      #  reads the data member int QXmlSimpleReaderPrivate::XmlRef::index
+      return self.uglySide.call(
+          'ritual_get_23QXmlSimpleReaderPrivate6XmlRef5index',
+      )
+
+    def isEmpty(self) -> bool:
+      """
+      Calls Qt's 'bool QXmlSimpleReaderPrivate::XmlRef::isEmpty() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-xmlref.html#isEmpty
+      """
+      #  bool QXmlSimpleReaderPrivate::XmlRef::isEmpty() const
+      return self.uglySide.call(
+          'ritual_ZNK23QXmlSimpleReaderPrivate6XmlRef7isEmptyEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::XmlRef::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QXmlSimpleReaderPrivate::XmlRef::name
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate6XmlRef4name', value,
+      )
+
+    @value.SET
+    def _setValue(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlSimpleReaderPrivate::XmlRef::value'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('value', value, str)
+      #  writes the data member QString
+      #      QXmlSimpleReaderPrivate::XmlRef::value
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate6XmlRef5value', value,
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QXmlSimpleReaderPrivate::XmlRef::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QXmlSimpleReaderPrivate::XmlRef::index
+      self.uglySide.call(
+          'ritual_set_23QXmlSimpleReaderPrivate6XmlRef5index', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> XmlRef:
+      """
+      Gives a new QXmlSimpleReaderPrivate::XmlRef made by Qt's copy
+      constructor: a C++ QXmlSimpleReaderPrivate::XmlRef of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QXmlSimpleReaderPrivate.XmlRef(self)
+
+    def __deepcopy__(self, memo: dict) -> XmlRef:
+      """As '__copy__': C++ copies a QXmlSimpleReaderPrivate::XmlRef whole."""
+      return QXmlSimpleReaderPrivate.XmlRef(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::XmlRef::XmlRef()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-xmlref.html#XmlRef
+      """
+      #  QXmlSimpleReaderPrivate::XmlRef::XmlRef()
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1Ev',
+          ))
+
+    @overload(str, str)
+    def __init__(self, _name: str, _value: str) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::XmlRef::XmlRef(const QString &_name, const
+      QString &_value)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-xmlref.html#XmlRef
+
+      Parameters
+      ----------
+
+      _name : str
+        Passed on as it is: a QString is made of it for the call.
+
+      _value : str
+        Passed on as it is: a QString is made of it for the call.
+      """
+      #  QXmlSimpleReaderPrivate::XmlRef::XmlRef(const QString &_name, const
+      #      QString &_value)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1ERK7QStringS3_',
+              _name, _value,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlSimpleReaderPrivate.XmlRef) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlSimpleReaderPrivate::XmlRef::XmlRef(const
+      QXmlSimpleReaderPrivate::XmlRef &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-xmlref.html#XmlRef
+
+      Parameters
+      ----------
+
+      other : QXmlSimpleReaderPrivate.XmlRef
+        Passed on as a value: Qt reads the C++
+        QXmlSimpleReaderPrivate::XmlRef, which stays Python's own.
+      """
+      #  QXmlSimpleReaderPrivate::XmlRef::XmlRef(const
+      #      QXmlSimpleReaderPrivate::XmlRef &other)
+      self._noteCreation(
+          QXmlSimpleReaderPrivate.XmlRef, lambda: Rituals.call(
+              'ritual_ZN23QXmlSimpleReaderPrivate6XmlRefC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def next(self) -> QChar:
+      """
+      Calls Qt's 'QChar QXmlSimpleReaderPrivate::XmlRef::next()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlsimplereaderprivate-xmlref.html#next
+
+      Returns
+      -------
+
+      QChar
+        A new cute QChar around the copy Qt gave back. Python owns it.
+      """
+      #  QChar QXmlSimpleReaderPrivate::XmlRef::next()
+      address = self.uglySide.call(
+          'ritual_ZN23QXmlSimpleReaderPrivate6XmlRef4nextEv',
+      )
+      from ..QtCore import QChar
+      return QChar._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +1445,7 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
   doctype = Field()
   xmlVersion = Field()
   encoding = Field()
+  standalone = Field()
   publicId = Field()
   systemId = Field()
   thisPublicId = Field()
@@ -173,8 +1463,11 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
   parsePI_xmldecl = Field()
   parseName_useRef = Field()
   parseReference_charDataRead = Field()
+  parseReference_context = Field()
   parseExternalID_allowPublicID = Field()
+  parsePEReference_context = Field()
   parseString_s = Field()
+  parseStack = Field()
   xmldecl_possible = Field()
   doctype_read = Field()
   startDTDwasReported = Field()
@@ -234,6 +1527,17 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_23QXmlSimpleReaderPrivate8encoding',
     )
+
+  @standalone.GET
+  def _getStandalone(self) -> Standalone:
+    """
+    Reads Qt's data member 'QXmlSimpleReaderPrivate::Standalone
+    QXmlSimpleReaderPrivate::standalone'.
+    """
+    #  reads the data member Standalone QXmlSimpleReaderPrivate::standalone
+    return QXmlSimpleReaderPrivate.Standalone(self.uglySide.call(
+        'ritual_get_23QXmlSimpleReaderPrivate10standalone',
+    ))
 
   @publicId.GET
   def _getPublicId(self) -> str:
@@ -418,6 +1722,19 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_get_23QXmlSimpleReaderPrivate27parseReference_charDataRead',
     )
 
+  @parseReference_context.GET
+  def _getParseReference_context(self) -> EntityRecognitionContext:
+    """
+    Reads Qt's data member 'QXmlSimpleReaderPrivate::EntityRecognitionContext
+    QXmlSimpleReaderPrivate::parseReference_context'.
+    """
+    #  reads the data member EntityRecognitionContext
+    #      QXmlSimpleReaderPrivate::parseReference_context
+    return QXmlSimpleReaderPrivate.EntityRecognitionContext(
+        self.uglySide.call(
+            'ritual_get_23QXmlSimpleReaderPrivate22parseReference_context',
+        ))
+
   @parseExternalID_allowPublicID.GET
   def _getParseExternalID_allowPublicID(self) -> bool:
     """
@@ -431,6 +1748,19 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         'D',
     )
 
+  @parsePEReference_context.GET
+  def _getParsePEReference_context(self) -> EntityRecognitionContext:
+    """
+    Reads Qt's data member 'QXmlSimpleReaderPrivate::EntityRecognitionContext
+    QXmlSimpleReaderPrivate::parsePEReference_context'.
+    """
+    #  reads the data member EntityRecognitionContext
+    #      QXmlSimpleReaderPrivate::parsePEReference_context
+    return QXmlSimpleReaderPrivate.EntityRecognitionContext(
+        self.uglySide.call(
+            'ritual_get_23QXmlSimpleReaderPrivate24parsePEReference_context',
+        ))
+
   @parseString_s.GET
   def _getParseString_s(self) -> str:
     """
@@ -439,6 +1769,18 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  reads the data member QString QXmlSimpleReaderPrivate::parseString_s
     return self.uglySide.call(
         'ritual_get_23QXmlSimpleReaderPrivate13parseString_s',
+    )
+
+  @parseStack.GET
+  def _getParseStack(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QStack<QXmlSimpleReaderPrivate::ParseState> *
+    QXmlSimpleReaderPrivate::parseStack'.
+    """
+    #  reads the data member QStack<ParseState> *
+    #      QXmlSimpleReaderPrivate::parseStack
+    return self.uglySide.call(
+        'ritual_get_23QXmlSimpleReaderPrivate10parseStack',
     )
 
   @xmldecl_possible.GET
@@ -784,6 +2126,21 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_23QXmlSimpleReaderPrivate8encoding', value,
     )
 
+  @standalone.SET
+  def _setStandalone(self, value: Standalone) -> None:
+    """
+    Writes Qt's data member 'QXmlSimpleReaderPrivate::Standalone
+    QXmlSimpleReaderPrivate::standalone'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QXmlSimpleReaderPrivate.Standalone):
+      raise TypeException(
+          'standalone', value, QXmlSimpleReaderPrivate.Standalone)
+    #  writes the data member Standalone QXmlSimpleReaderPrivate::standalone
+    self.uglySide.call(
+        'ritual_set_23QXmlSimpleReaderPrivate10standalone', value.value,
+    )
+
   @publicId.SET
   def _setPublicId(self, value: str) -> None:
     """
@@ -1018,6 +2375,27 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         value,
     )
 
+  @parseReference_context.SET
+  def _setParseReference_context(
+      self,
+      value: EntityRecognitionContext,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QXmlSimpleReaderPrivate::EntityRecognitionContext
+    QXmlSimpleReaderPrivate::parseReference_context'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QXmlSimpleReaderPrivate.EntityRecognitionContext):
+      raise TypeException(
+          'parseReference_context', value, QXmlSimpleReaderPrivate.EntityRecognitionContext)
+    #  writes the data member EntityRecognitionContext
+    #      QXmlSimpleReaderPrivate::parseReference_context
+    self.uglySide.call(
+        'ritual_set_23QXmlSimpleReaderPrivate22parseReference_context',
+        value.value,
+    )
+
   @parseExternalID_allowPublicID.SET
   def _setParseExternalID_allowPublicID(self, value: bool) -> None:
     """
@@ -1033,6 +2411,27 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_23QXmlSimpleReaderPrivate29parseExternalID_allowPublicI'
         'D',
         value,
+    )
+
+  @parsePEReference_context.SET
+  def _setParsePEReference_context(
+      self,
+      value: EntityRecognitionContext,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QXmlSimpleReaderPrivate::EntityRecognitionContext
+    QXmlSimpleReaderPrivate::parsePEReference_context'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QXmlSimpleReaderPrivate.EntityRecognitionContext):
+      raise TypeException(
+          'parsePEReference_context', value, QXmlSimpleReaderPrivate.EntityRecognitionContext)
+    #  writes the data member EntityRecognitionContext
+    #      QXmlSimpleReaderPrivate::parsePEReference_context
+    self.uglySide.call(
+        'ritual_set_23QXmlSimpleReaderPrivate24parsePEReference_context',
+        value.value,
     )
 
   @parseString_s.SET
@@ -1472,6 +2871,18 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN23QXmlSimpleReaderPrivate22initIncrementalParsingEv',
     )
 
+  def resumeSuspendedCall(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::resumeSuspendedCall()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#resumeSuspendedCall
+    """
+    #  bool QXmlSimpleReaderPrivate::resumeSuspendedCall()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate19resumeSuspendedCallEv',
+    )
+
   def string(self) -> str:
     """
     Calls Qt's 'const QString &QXmlSimpleReaderPrivate::string()'.
@@ -1498,6 +2909,27 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  void QXmlSimpleReaderPrivate::stringClear()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate11stringClearEv')
 
+  @overload(QChar)
+  def stringAddC(self, ch: QChar) -> None:
+    """
+    Calls Qt's 'void QXmlSimpleReaderPrivate::stringAddC(QChar a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#stringAddC
+
+    Parameters
+    ----------
+
+    ch : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+    """
+    #  void QXmlSimpleReaderPrivate::stringAddC(QChar a0)
+    self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate10stringAddCE5QChar',
+        self._valueOf(ch),
+    )
+
+  @overload()
   def stringAddC(self) -> None:
     """
     Calls Qt's 'void QXmlSimpleReaderPrivate::stringAddC()'.
@@ -1507,6 +2939,21 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QXmlSimpleReaderPrivate::stringAddC()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate10stringAddCEv')
+
+  def name(self) -> str:
+    """
+    Calls Qt's 'const QString &QXmlSimpleReaderPrivate::name()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#name
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  const QString &QXmlSimpleReaderPrivate::name()
+    return self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate4nameEv')
 
   def nameClear(self) -> None:
     """
@@ -1518,6 +2965,27 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  void QXmlSimpleReaderPrivate::nameClear()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate9nameClearEv')
 
+  @overload(QChar)
+  def nameAddC(self, ch: QChar) -> None:
+    """
+    Calls Qt's 'void QXmlSimpleReaderPrivate::nameAddC(QChar a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#nameAddC
+
+    Parameters
+    ----------
+
+    ch : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+    """
+    #  void QXmlSimpleReaderPrivate::nameAddC(QChar a0)
+    self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate8nameAddCE5QChar',
+        self._valueOf(ch),
+    )
+
+  @overload()
   def nameAddC(self) -> None:
     """
     Calls Qt's 'void QXmlSimpleReaderPrivate::nameAddC()'.
@@ -1527,6 +2995,21 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QXmlSimpleReaderPrivate::nameAddC()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate8nameAddCEv')
+
+  def ref(self) -> str:
+    """
+    Calls Qt's 'const QString &QXmlSimpleReaderPrivate::ref()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#ref
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  const QString &QXmlSimpleReaderPrivate::ref()
+    return self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate3refEv')
 
   def refClear(self) -> None:
     """
@@ -1538,6 +3021,27 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  void QXmlSimpleReaderPrivate::refClear()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate8refClearEv')
 
+  @overload(QChar)
+  def refAddC(self, ch: QChar) -> None:
+    """
+    Calls Qt's 'void QXmlSimpleReaderPrivate::refAddC(QChar a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#refAddC
+
+    Parameters
+    ----------
+
+    ch : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+    """
+    #  void QXmlSimpleReaderPrivate::refAddC(QChar a0)
+    self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate7refAddCE5QChar',
+        self._valueOf(ch),
+    )
+
+  @overload()
   def refAddC(self) -> None:
     """
     Calls Qt's 'void QXmlSimpleReaderPrivate::refAddC()'.
@@ -1547,6 +3051,28 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QXmlSimpleReaderPrivate::refAddC()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate7refAddCEv')
+
+  def eat_ws(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::eat_ws()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#eat_ws
+    """
+    #  bool QXmlSimpleReaderPrivate::eat_ws()
+    return self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate6eat_wsEv')
+
+  def next_eat_ws(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::next_eat_ws()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#next_eat_ws
+    """
+    #  bool QXmlSimpleReaderPrivate::next_eat_ws()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate11next_eat_wsEv',
+    )
 
   def next(self) -> None:
     """
@@ -1598,6 +3124,176 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  void QXmlSimpleReaderPrivate::initData()
     self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate8initDataEv')
 
+  @overload(int, bool)
+  def parseBeginOrContinue(self, state: int, incremental: bool) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseBeginOrContinue(int state,
+    bool incremental)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseBeginOrContinue
+
+    Parameters
+    ----------
+
+    state : int
+      Passed on as it is.
+
+    incremental : bool
+      Passed on as it is.
+    """
+    #  bool QXmlSimpleReaderPrivate::parseBeginOrContinue(int state, bool
+    #      incremental)
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate20parseBeginOrContinueEib',
+        state, incremental,
+    )
+
+  @overload(FrameType)
+  def parseNestedFrames(self, outermost: FrameType) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseNestedFrames(FrameType
+    outermost)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseNestedFrames
+
+    Parameters
+    ----------
+
+    outermost : FrameType
+      Passed on as its number.
+    """
+    #  bool QXmlSimpleReaderPrivate::parseNestedFrames(FrameType outermost)
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate17parseNestedFramesENS_9FrameTyp'
+        'eE',
+        outermost.value,
+    )
+
+  @overload(int)
+  def parseElementFrame(self, state: int) -> Tuple[FrameParseResult, int]:
+    """
+    Calls Qt's 'FrameParseResult
+    QXmlSimpleReaderPrivate::parseElementFrame(int &state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseElementFrame
+
+    Parameters
+    ----------
+
+    state : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[FrameParseResult, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'FrameParseResult(number)'
+      gives. Then what Qt left in 'state'.
+    """
+    #  FrameParseResult QXmlSimpleReaderPrivate::parseElementFrame(int
+    #      &state)
+    state = ctypes.c_int(state)
+    given = QXmlSimpleReaderPrivate.FrameParseResult(self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate17parseElementFrameERi',
+        ctypes.addressof(state),
+    ))
+    return given, state.value
+
+  @overload(int)
+  def parseContentFrame(self, state: int) -> Tuple[FrameParseResult, int]:
+    """
+    Calls Qt's 'FrameParseResult
+    QXmlSimpleReaderPrivate::parseContentFrame(int &state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseContentFrame
+
+    Parameters
+    ----------
+
+    state : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[FrameParseResult, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'FrameParseResult(number)'
+      gives. Then what Qt left in 'state'.
+    """
+    #  FrameParseResult QXmlSimpleReaderPrivate::parseContentFrame(int
+    #      &state)
+    state = ctypes.c_int(state)
+    given = QXmlSimpleReaderPrivate.FrameParseResult(self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate17parseContentFrameERi',
+        ctypes.addressof(state),
+    ))
+    return given, state.value
+
+  @overload(int)
+  def parseChoiceSeqFrame(self, state: int) -> Tuple[FrameParseResult, int]:
+    """
+    Calls Qt's 'FrameParseResult
+    QXmlSimpleReaderPrivate::parseChoiceSeqFrame(int &state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseChoiceSeqFrame
+
+    Parameters
+    ----------
+
+    state : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[FrameParseResult, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'FrameParseResult(number)'
+      gives. Then what Qt left in 'state'.
+    """
+    #  FrameParseResult QXmlSimpleReaderPrivate::parseChoiceSeqFrame(int
+    #      &state)
+    state = ctypes.c_int(state)
+    given = QXmlSimpleReaderPrivate.FrameParseResult(self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate19parseChoiceSeqFrameERi',
+        ctypes.addressof(state),
+    ))
+    return given, state.value
+
+  def parseProlog(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseProlog()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseProlog
+    """
+    #  bool QXmlSimpleReaderPrivate::parseProlog()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate11parsePrologEv',
+    )
+
+  def parseElement(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseElement()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseElement
+    """
+    #  bool QXmlSimpleReaderPrivate::parseElement()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate12parseElementEv',
+    )
+
   def processElementEmptyTag(self) -> bool:
     """
     Calls Qt's 'bool QXmlSimpleReaderPrivate::processElementEmptyTag()'.
@@ -1608,6 +3304,18 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  bool QXmlSimpleReaderPrivate::processElementEmptyTag()
     return self.uglySide.call(
         'ritual_ZN23QXmlSimpleReaderPrivate22processElementEmptyTagEv',
+    )
+
+  def processElementETagBegin2(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::processElementETagBegin2()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html
+    """
+    #  bool QXmlSimpleReaderPrivate::processElementETagBegin2()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate24processElementETagBegin2Ev',
     )
 
   def processElementAttribute(self) -> bool:
@@ -1622,6 +3330,112 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN23QXmlSimpleReaderPrivate23processElementAttributeEv',
     )
 
+  def parseMisc(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseMisc()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseMisc
+    """
+    #  bool QXmlSimpleReaderPrivate::parseMisc()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate9parseMiscEv',
+    )
+
+  def parseContent(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseContent()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseContent
+    """
+    #  bool QXmlSimpleReaderPrivate::parseContent()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate12parseContentEv',
+    )
+
+  def parsePI(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parsePI()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parsePI
+    """
+    #  bool QXmlSimpleReaderPrivate::parsePI()
+    return self.uglySide.call('ritual_ZN23QXmlSimpleReaderPrivate7parsePIEv')
+
+  def parseDoctype(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseDoctype()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseDoctype
+    """
+    #  bool QXmlSimpleReaderPrivate::parseDoctype()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate12parseDoctypeEv',
+    )
+
+  def parseComment(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseComment()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseComment
+    """
+    #  bool QXmlSimpleReaderPrivate::parseComment()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate12parseCommentEv',
+    )
+
+  def parseName(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseName()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseName
+    """
+    #  bool QXmlSimpleReaderPrivate::parseName()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate9parseNameEv',
+    )
+
+  def parseNmtoken(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseNmtoken()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseNmtoken
+    """
+    #  bool QXmlSimpleReaderPrivate::parseNmtoken()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate12parseNmtokenEv',
+    )
+
+  def parseAttribute(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseAttribute()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseAttribute
+    """
+    #  bool QXmlSimpleReaderPrivate::parseAttribute()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate14parseAttributeEv',
+    )
+
+  def parseReference(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseReference()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseReference
+    """
+    #  bool QXmlSimpleReaderPrivate::parseReference()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate14parseReferenceEv',
+    )
+
   def processReference(self) -> bool:
     """
     Calls Qt's 'bool QXmlSimpleReaderPrivate::processReference()'.
@@ -1632,6 +3446,150 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     #  bool QXmlSimpleReaderPrivate::processReference()
     return self.uglySide.call(
         'ritual_ZN23QXmlSimpleReaderPrivate16processReferenceEv',
+    )
+
+  def parseExternalID(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseExternalID()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseExternalID
+    """
+    #  bool QXmlSimpleReaderPrivate::parseExternalID()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate15parseExternalIDEv',
+    )
+
+  def parsePEReference(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parsePEReference()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parsePEReference
+    """
+    #  bool QXmlSimpleReaderPrivate::parsePEReference()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate16parsePEReferenceEv',
+    )
+
+  def parseMarkupdecl(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseMarkupdecl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseMarkupdecl
+    """
+    #  bool QXmlSimpleReaderPrivate::parseMarkupdecl()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate15parseMarkupdeclEv',
+    )
+
+  def parseAttlistDecl(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseAttlistDecl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseAttlistDecl
+    """
+    #  bool QXmlSimpleReaderPrivate::parseAttlistDecl()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate16parseAttlistDeclEv',
+    )
+
+  def parseAttType(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseAttType()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseAttType
+    """
+    #  bool QXmlSimpleReaderPrivate::parseAttType()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate12parseAttTypeEv',
+    )
+
+  def parseAttValue(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseAttValue()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseAttValue
+    """
+    #  bool QXmlSimpleReaderPrivate::parseAttValue()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate13parseAttValueEv',
+    )
+
+  def parseElementDecl(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseElementDecl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseElementDecl
+    """
+    #  bool QXmlSimpleReaderPrivate::parseElementDecl()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate16parseElementDeclEv',
+    )
+
+  def parseNotationDecl(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseNotationDecl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseNotationDecl
+    """
+    #  bool QXmlSimpleReaderPrivate::parseNotationDecl()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate17parseNotationDeclEv',
+    )
+
+  def parseChoiceSeq(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseChoiceSeq()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseChoiceSeq
+    """
+    #  bool QXmlSimpleReaderPrivate::parseChoiceSeq()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate14parseChoiceSeqEv',
+    )
+
+  def parseEntityDecl(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseEntityDecl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseEntityDecl
+    """
+    #  bool QXmlSimpleReaderPrivate::parseEntityDecl()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate15parseEntityDeclEv',
+    )
+
+  def parseEntityValue(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseEntityValue()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseEntityValue
+    """
+    #  bool QXmlSimpleReaderPrivate::parseEntityValue()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate16parseEntityValueEv',
+    )
+
+  def parseString(self) -> bool:
+    """
+    Calls Qt's 'bool QXmlSimpleReaderPrivate::parseString()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlsimplereaderprivate.html#parseString
+    """
+    #  bool QXmlSimpleReaderPrivate::parseString()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlSimpleReaderPrivate11parseStringEv',
     )
 
   @overload(str, str, bool)
@@ -1746,299 +3704,6 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     return QXmlSimpleReader._cuteAt(address)
 
   @staticmethod
-  def eat_ws(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::eat_ws()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.eat_ws' has no cute function yet. Qt's "
-        "'bool QXmlSimpleReaderPrivate::eat_ws()': leans on "
-        "'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def name(*__, **_) -> Never:
-    """
-    Qt's 'const QString &QXmlSimpleReaderPrivate::name()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'updateValue'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.name' has no cute function yet. Qt's "
-        "'const QString &QXmlSimpleReaderPrivate::name()': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'updateValue'.")
-
-  @staticmethod
-  def next_eat_ws(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::next_eat_ws()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.next_eat_ws' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::next_eat_ws()': leans on "
-        "'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def parseAttType(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseAttType()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseAttType' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseAttType()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseAttValue(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseAttValue()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseAttValue' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseAttValue()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseAttlistDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseAttlistDecl()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseAttlistDecl' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseAttlistDecl()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseAttribute(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseAttribute()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseAttribute' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseAttribute()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseBeginOrContinue(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseBeginOrContinue(int state, bool
-    incremental)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'clear'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseBeginOrContinue' has no cute "
-        "function yet. Qt's 'bool "
-        "QXmlSimpleReaderPrivate::parseBeginOrContinue(int state, bool "
-        "incremental)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'clear'.")
-
-  @staticmethod
-  def parseChoiceSeq(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseChoiceSeq()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseChoiceSeq' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseChoiceSeq()': leans on "
-        "'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def parseChoiceSeqFrame(*__, **_) -> Never:
-    """
-    Qt's 'FrameParseResult QXmlSimpleReaderPrivate::parseChoiceSeqFrame(int
-    &state)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseChoiceSeqFrame' has no cute function "
-        "yet. Qt's 'FrameParseResult "
-        "QXmlSimpleReaderPrivate::parseChoiceSeqFrame(int &state)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseComment(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseComment()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseComment' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseComment()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseContent(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseContent()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseContent' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseContent()': leans on "
-        "'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def parseContentFrame(*__, **_) -> Never:
-    """
-    Qt's 'FrameParseResult QXmlSimpleReaderPrivate::parseContentFrame(int
-    &state)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseContentFrame' has no cute function "
-        "yet. Qt's 'FrameParseResult "
-        "QXmlSimpleReaderPrivate::parseContentFrame(int &state)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseDoctype(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseDoctype()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseDoctype' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseDoctype()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseElement(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseElement()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseElement' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseElement()': leans on "
-        "'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def parseElementDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseElementDecl()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseElementDecl' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseElementDecl()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseElementFrame(*__, **_) -> Never:
-    """
-    Qt's 'FrameParseResult QXmlSimpleReaderPrivate::parseElementFrame(int
-    &state)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseElementFrame' has no cute function "
-        "yet. Qt's 'FrameParseResult "
-        "QXmlSimpleReaderPrivate::parseElementFrame(int &state)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseEntityDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseEntityDecl()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseEntityDecl' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseEntityDecl()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseEntityValue(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseEntityValue()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseEntityValue' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseEntityValue()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseExternalID(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseExternalID()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseExternalID' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseExternalID()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
   def parseFailed(*__, **_) -> Never:
     """
     Qt's 'void QXmlSimpleReaderPrivate::parseFailed(ParseFunction where, int
@@ -2052,174 +3717,6 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         "yet: bool (QXmlSimpleReaderPrivate::*)().")
 
   @staticmethod
-  def parseMarkupdecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseMarkupdecl()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseMarkupdecl' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseMarkupdecl()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseMisc(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseMisc()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseMisc' has no cute function yet. Qt's "
-        "'bool QXmlSimpleReaderPrivate::parseMisc()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseName(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseName()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseName' has no cute function yet. Qt's "
-        "'bool QXmlSimpleReaderPrivate::parseName()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseNestedFrames(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseNestedFrames(FrameType
-    outermost)': leans on 'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseNestedFrames' has no cute function "
-        "yet. Qt's 'bool "
-        "QXmlSimpleReaderPrivate::parseNestedFrames(FrameType outermost)': "
-        "leans on 'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def parseNmtoken(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseNmtoken()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseNmtoken' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseNmtoken()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseNotationDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseNotationDecl()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseNotationDecl' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parseNotationDecl()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parsePEReference(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parsePEReference()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parsePEReference' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::parsePEReference()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parsePI(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parsePI()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parsePI' has no cute function yet. Qt's "
-        "'bool QXmlSimpleReaderPrivate::parsePI()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseProlog(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseProlog()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseProlog' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseProlog()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'ItemInitState'.")
-
-  @staticmethod
-  def parseReference(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseReference()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'ItemInitState'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseReference' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseReference()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ItemInitState'.")
-
-  @staticmethod
-  def parseString(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::parseString()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.parseString' has no cute function yet. "
-        "Qt's 'bool QXmlSimpleReaderPrivate::parseString()': leans on "
-        "'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def processElementETagBegin2(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::processElementETagBegin2()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'prefixesAfter'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.processElementETagBegin2' has no cute "
-        "function yet. Qt's 'bool "
-        "QXmlSimpleReaderPrivate::processElementETagBegin2()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'prefixesAfter'.")
-
-  @staticmethod
   def pushParseState(*__, **_) -> Never:
     """
     Qt's 'void QXmlSimpleReaderPrivate::pushParseState(ParseFunction
@@ -2231,35 +3728,6 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QXmlSimpleReaderPrivate::pushParseState(ParseFunction "
         "function, int state)': takes or gives a type that cannot be passed "
         "yet: bool (QXmlSimpleReaderPrivate::*)().")
-
-  @staticmethod
-  def ref(*__, **_) -> Never:
-    """
-    Qt's 'const QString &QXmlSimpleReaderPrivate::ref()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'updateValue'.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.ref' has no cute function yet. Qt's "
-        "'const QString &QXmlSimpleReaderPrivate::ref()': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'updateValue'.")
-
-  @staticmethod
-  def resumeSuspendedCall(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlSimpleReaderPrivate::resumeSuspendedCall()': leans on
-    'QXmlSimpleReaderPrivate::unexpectedEof(bool
-    (QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QXmlSimpleReaderPrivate.resumeSuspendedCall' has no cute function "
-        "yet. Qt's 'bool QXmlSimpleReaderPrivate::resumeSuspendedCall()': "
-        "leans on 'QXmlSimpleReaderPrivate::unexpectedEof(bool "
-        "(QXmlSimpleReaderPrivate::*)(), int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def tryUnwindParseStack(*__, **_) -> Never:

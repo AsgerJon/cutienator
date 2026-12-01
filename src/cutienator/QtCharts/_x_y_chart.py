@@ -179,6 +179,11 @@ class XYChart(ChartItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'XYChart'
+  #  The signals Qt declares in XYChart, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+  )
 
   #  A C++ XYChart Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

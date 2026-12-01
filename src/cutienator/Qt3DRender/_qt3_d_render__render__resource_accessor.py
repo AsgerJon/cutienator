@@ -13,6 +13,7 @@ Qt3DRender::Render::ResourceAccessor binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,19 +53,16 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Render::ResourceAccessor yet. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::ResourceAccessor that Python can read are attributes, 4
-  in all: 'm_renderer', 'm_textureManager', 'm_attachmentManager',
-  'm_entityManager'; see the section 'NAMESPACE'.
+  Every function of Qt's Qt3DRender::Render::ResourceAccessor that has a
+  ritual and that Python can call so far, 1 name in all: 'accessResource'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::ResourceAccessor that Python can read are
+  attributes, 4 in all: 'm_renderer', 'm_textureManager',
+  'm_attachmentManager', 'm_entityManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    Qt3DRender::Render::ResourceAccessor::accessResource(ResourceType type,
-    Qt3DCore::QNodeId nodeId, void **handle, QMutex **lock)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'Qt3DRender::Render::ResourceAccessor::~ResourceAccessor()': the
     destructor: Python removes its C++ Qt3DRender::Render::ResourceAccessor
     by it, and has no other use for it.
@@ -370,3 +369,57 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      Qt3DRender.Render.RenderBackendResourceAccessor.ResourceType,
+      WAIT['Qt3DCore.QNodeId'], object, object,
+  )
+  def accessResource(
+      self,
+      type: Qt3DRender.Render.RenderBackendResourceAccessor.ResourceType,
+      nodeId: Qt3DCore.QNodeId,
+      handle: object,
+      lock: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    Qt3DRender::Render::ResourceAccessor::accessResource(ResourceType type,
+    Qt3DCore::QNodeId nodeId, void **handle, QMutex **lock)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-resourceaccessor.html
+
+    Parameters
+    ----------
+
+    type : Qt3DRender.Render.RenderBackendResourceAccessor.ResourceType
+      Passed on as its number.
+
+    nodeId : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    lock : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool Qt3DRender::Render::ResourceAccessor::accessResource(ResourceType
+    #      type, Qt3DCore::QNodeId nodeId, void **handle, QMutex **lock)
+    handle = self._memoryOf(handle, ctypes.c_void_p, True)
+    lock = self._memoryOf(lock, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render16ResourceAccessor14accessResourceENS0'
+        '_29RenderBackendResourceAccessor12ResourceTypeEN8Qt3DCore7QNodeIdE'
+        'PPvPP6QMutex',
+        type.value, self._valueOf(nodeId), handle[0], lock[0],
+    )

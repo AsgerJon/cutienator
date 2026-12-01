@@ -24,7 +24,7 @@ from ..QtCore import QList
 from . import QQuickShape
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtQuick import QQuickWindow, QSGNode
 else:
@@ -47,16 +47,17 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickShapePrivate that has a ritual and that Python
-  can call so far, 12 names in all: 'q_func', 'init', 'selectRendererType',
+  can call so far, 13 names in all: 'q_func', 'init', 'selectRendererType',
   'createRenderer', 'createNode', 'sync', '_q_shapePathChanged', 'setStatus',
-  'handleSceneChange', 'get', 'getImplicitWidth', 'getImplicitHeight'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickShapePrivate that Python can read are attributes, 19 in all:
-  'effectRefCount', 'sp', 'syncTimer', 'renderer', 'syncTimingTotalDirty',
-  'syncTimeCounter', 'status', 'rendererType', 'preferredType',
-  'containsMode', 'fillMode', 'horizontalAlignment', 'verticalAlignment',
-  'spChanged', 'rendererChanged', 'async_', 'enableVendorExts',
-  'syncTimingActive', 'triangulationScale'; see the section 'NAMESPACE'.
+  'handleSceneChange', 'get', 'asyncShapeReady', 'getImplicitWidth',
+  'getImplicitHeight'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickShapePrivate that Python can read are
+  attributes, 19 in all: 'effectRefCount', 'sp', 'syncTimer', 'renderer',
+  'syncTimingTotalDirty', 'syncTimeCounter', 'status', 'rendererType',
+  'preferredType', 'containsMode', 'fillMode', 'horizontalAlignment',
+  'verticalAlignment', 'spChanged', 'rendererChanged', 'async_',
+  'enableVendorExts', 'syncTimingActive', 'triangulationScale'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
     Python what 'QQuickShape *QQuickShapePrivate::q_func()' takes.
   - Qt's 'QQuickShapePrivate::~QQuickShapePrivate()': the destructor: Python
     never removes a C++ QQuickShapePrivate.
-  - Qt's 'void QQuickShapePrivate::asyncShapeReady(void *data)': names
-    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -79,9 +78,6 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickShapePrivate.
-  - Each name of Qt's QQuickShapePrivate that has no cute function yet,
-    'asyncShapeReady', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +114,31 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(item),
     )
     return QQuickShapePrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(object)
+  def asyncShapeReady(data: object) -> None:
+    """
+    Calls Qt's 'void QQuickShapePrivate::asyncShapeReady(void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapeprivate.html#asyncShapeReady
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickShapePrivate::asyncShapeReady(void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    Rituals.call(
+        'ritual_ZN18QQuickShapePrivate15asyncShapeReadyEPv', data[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -853,14 +874,3 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QQuickShapePrivate17handleSceneChangeEP12QQuickWindow',
         self._addressOf(w),
     )
-
-  @staticmethod
-  def asyncShapeReady(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickShapePrivate::asyncShapeReady(void *data)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickShapePrivate.asyncShapeReady' has no cute function yet. "
-        "Qt's 'void QQuickShapePrivate::asyncShapeReady(void *data)': names "
-        "'void', which has no cute class yet.")

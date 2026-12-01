@@ -12,6 +12,8 @@ QQmlProxyMetaObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -55,28 +57,24 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
   -----------
 
   Every function of Qt's QQmlProxyMetaObject that has a ritual and that
-  Python can call so far, 4 names in all: 'extensionObjectId',
+  Python can call so far, 5 names in all: 'extensionObjectId', 'metaCall',
   'toDynamicMetaObject', 'objectDestroyed', 'getProxy'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlProxyMetaObject that Python can read are attributes, 3 in all:
-  'parent', 'metaObject', 'object'; see the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlProxyMetaObject that Python can read are attributes, 5 in all:
+  'metaObjects', 'proxies', 'parent', 'metaObject', 'object'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlProxyMetaObject::QQmlProxyMetaObject(QObject *a0, const
-    QList<ProxyData> *a1)': names 'QList<QQmlProxyMetaObject::ProxyData>',
-    which has no cute class yet.
   - Qt's 'QQmlProxyMetaObject::~QQmlProxyMetaObject()': the destructor:
     Python removes its C++ QQmlProxyMetaObject by it, and has no other use
     for it.
-  - Qt's 'int QQmlProxyMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
-    int _id, void **_a)': takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member const QList<ProxyData> *
-    QQmlProxyMetaObject::metaObjects': gives
-    'QList<QQmlProxyMetaObject::ProxyData>', which has no cute class yet.
-  - Qt's 'reads the data member QObject ** QQmlProxyMetaObject::proxies':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member const QList<ProxyData> *
+    QQmlProxyMetaObject::metaObjects': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QObject ** QQmlProxyMetaObject::proxies': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -110,9 +108,9 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
 
     No function of Qt's QQmlProxyMetaObject::ProxyData yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQmlProxyMetaObject::ProxyData that Python can read are attributes, 3 in
-    all: 'metaObject', 'propertyOffset', 'methodOffset'; see the section
-    'NAMESPACE'.
+    QQmlProxyMetaObject::ProxyData that Python can read are attributes, 4 in
+    all: 'metaObject', 'createFunc', 'propertyOffset', 'methodOffset'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -120,9 +118,9 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     - Qt's 'QQmlProxyMetaObject::ProxyData::~ProxyData()': the destructor:
       Python removes its C++ QQmlProxyMetaObject::ProxyData by it, and has no
       other use for it.
-    - Qt's 'reads the data member CreateFunc
-      QQmlProxyMetaObject::ProxyData::createFunc': gives a type Python has no
-      way to take yet.
+    - Qt's 'writes the data member CreateFunc
+      QQmlProxyMetaObject::ProxyData::createFunc': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -168,6 +166,7 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     metaObject = Field()
+    createFunc = Field()
     propertyOffset = Field()
     methodOffset = Field()
 
@@ -190,6 +189,18 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
       )
       from ..QtCore import QMetaObject
       return QMetaObject._cuteAt(address)
+
+    @createFunc.GET
+    def _getCreateFunc(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QQmlProxyMetaObject::ProxyData::CreateFunc
+      QQmlProxyMetaObject::ProxyData::createFunc'.
+      """
+      #  reads the data member CreateFunc
+      #      QQmlProxyMetaObject::ProxyData::createFunc
+      return self.uglySide.call(
+          'ritual_get_19QQmlProxyMetaObject9ProxyData10createFunc',
+      )
 
     @propertyOffset.GET
     def _getPropertyOffset(self) -> int:
@@ -416,6 +427,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  metaObjects = Field()
+  proxies = Field()
   parent = Field()
   metaObject = Field()
   object = Field()
@@ -425,6 +438,26 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metaObjects.GET
+  def _getMetaObjects(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QList<QQmlProxyMetaObject::ProxyData> *
+    QQmlProxyMetaObject::metaObjects'.
+    """
+    #  reads the data member const QList<ProxyData> *
+    #      QQmlProxyMetaObject::metaObjects
+    return self.uglySide.call(
+        'ritual_get_19QQmlProxyMetaObject11metaObjects',
+    )
+
+  @proxies.GET
+  def _getProxies(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QObject ** QQmlProxyMetaObject::proxies'.
+    """
+    #  reads the data member QObject ** QQmlProxyMetaObject::proxies
+    return self.uglySide.call('ritual_get_19QQmlProxyMetaObject7proxies')
 
   @parent.GET
   def _getParent(self) -> Optional[QDynamicMetaObjectData]:
@@ -554,6 +587,38 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
         'ritual_ZN19QQmlProxyMetaObjectC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QObject, int)
+  @overload(QObject, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def __init__(self, obj: Optional[QObject], mList: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlProxyMetaObject::QQmlProxyMetaObject(QObject *a0, const
+    QList<ProxyData> *a1)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlproxymetaobject.html#QQmlProxyMetaObject
+
+    Parameters
+    ----------
+
+    obj : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mList : Optional[int]
+      The address of a 'QList<QQmlProxyMetaObject::ProxyData>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  QQmlProxyMetaObject::QQmlProxyMetaObject(QObject *a0, const
+    #      QList<ProxyData> *a1)
+    self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.call(
+        'ritual_ZN19QQmlProxyMetaObjectC1EP7QObjectPK5QListINS_9ProxyDataEE',
+        self._addressOf(obj, 'QObject'), mList,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,6 +638,50 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QObject, QMetaObject.Call, int, builtins.object)
+  @overload(NoneType, QMetaObject.Call, int, builtins.object)
+  def metaCall(
+      self,
+      o: Optional[QObject],
+      _c: QMetaObject.Call,
+      _id: int,
+      _a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QQmlProxyMetaObject::metaCall(QObject *o,
+    QMetaObject::Call _c, int _id, void **_a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlproxymetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    _c : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    _a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlProxyMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
+    #      int _id, void **_a)
+    _a = self._memoryOf(_a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN19QQmlProxyMetaObject8metaCallEP7QObjectN11QMetaObject4Ca'
+        'llEiPPv',
+        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
+    )
 
   @overload(QObject)
   @overload(NoneType)

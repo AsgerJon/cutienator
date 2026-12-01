@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QImage
@@ -26,7 +27,18 @@ from . import QCustom3DItemPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtGui import QQuaternion, QVector3D
   from . import QCustom3DVolume
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuaternion = WAIT['QQuaternion']
+  QVector3D = WAIT['QVector3D']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCustom3DVolumePrivate(QCustom3DItemPrivate):
@@ -43,11 +55,11 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
 
   Every function of Qt's QCustom3DVolumePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'resetDirtyBits',
-  'multipliedAlphaValue'. It can be made from Python, in 1 way; see
+  'multipliedAlphaValue'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QCustom3DVolumePrivate that Python can
-  read are attributes, 18 in all: 'm_textureWidth', 'm_textureHeight',
+  read are attributes, 19 in all: 'm_textureWidth', 'm_textureHeight',
   'm_textureDepth', 'm_sliceIndexX', 'm_sliceIndexY', 'm_sliceIndexZ',
-  'm_textureFormat', 'm_colorTable', 'm_alphaMultiplier',
+  'm_textureFormat', 'm_colorTable', 'm_textureData', 'm_alphaMultiplier',
   'm_preserveOpacity', 'm_useHighDefShader', 'm_drawSlices',
   'm_drawSliceFrames', 'm_sliceFrameColor', 'm_sliceFrameWidths',
   'm_sliceFrameGaps', 'm_sliceFrameThicknesses', 'm_dirtyBitsVolume'; see the
@@ -59,16 +71,11 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   - Qt's 'const QCustom3DVolume *QCustom3DVolumePrivate::q_func() const':
     takes in Python what 'QCustom3DVolume *QCustom3DVolumePrivate::q_func()'
     takes.
-  - Qt's 'QCustom3DVolumePrivate::QCustom3DVolumePrivate(QVector3D position,
-    QVector3D scaling, const QQuaternion &rotation, int textureWidth, int
-    textureHeight, int textureDepth, QList<uchar> *textureData,
-    QImage::Format textureFormat, const QList<QRgb> &colorTable)': names
-    'QList<uchar>', which has no cute class yet.
   - Qt's 'QCustom3DVolumePrivate::~QCustom3DVolumePrivate()': the destructor:
     Python never removes a C++ QCustom3DVolumePrivate.
-  - Qt's 'reads the data member QList<uchar> *
-    QCustom3DVolumePrivate::m_textureData': gives 'QList<uchar>', which has
-    no cute class yet.
+  - Qt's 'writes the data member QList<uchar> *
+    QCustom3DVolumePrivate::m_textureData': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -124,6 +131,7 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   m_sliceIndexZ = Field()
   m_textureFormat = Field()
   m_colorTable = Field()
+  m_textureData = Field()
   m_alphaMultiplier = Field()
   m_preserveOpacity = Field()
   m_useHighDefShader = Field()
@@ -226,6 +234,18 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
         'ritual_get_22QCustom3DVolumePrivate12m_colorTable',
     )
     return QList['quint32']._cuteInside(address, self)
+
+  @m_textureData.GET
+  def _getM_textureData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<uchar> *
+    QCustom3DVolumePrivate::m_textureData'.
+    """
+    #  reads the data member QList<uchar> *
+    #      QCustom3DVolumePrivate::m_textureData
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate13m_textureData',
+    )
 
   @m_alphaMultiplier.GET
   def _getM_alphaMultiplier(self) -> float:
@@ -649,6 +669,85 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     #  QCustom3DVolumePrivate::QCustom3DVolumePrivate()
     self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.call(
         'ritual_ZN22QCustom3DVolumePrivateC1Ev',
+    ))
+
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
+      QList['quint32'],
+  )
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QImage.Format, QList['quint32'],
+  )
+  def __init__(
+      self,
+      position: QVector3D,
+      scaling: QVector3D,
+      rotation: QQuaternion,
+      textureWidth: int,
+      textureHeight: int,
+      textureDepth: int,
+      textureData: Optional[int],
+      textureFormat: QImage.Format,
+      colorTable: QList['quint32'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCustom3DVolumePrivate::QCustom3DVolumePrivate(QVector3D position,
+    QVector3D scaling, const QQuaternion &rotation, int textureWidth, int
+    textureHeight, int textureDepth, QList<uchar> *textureData,
+    QImage::Format textureFormat, const QList<QRgb> &colorTable)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcustom3dvolumeprivate.html#QCustom3DVolumePrivate
+
+    Parameters
+    ----------
+
+    position : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    scaling : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    rotation : QQuaternion
+      Passed on as a value: Qt reads the C++ QQuaternion, which stays
+      Python's own.
+
+    textureWidth : int
+      Passed on as it is.
+
+    textureHeight : int
+      Passed on as it is.
+
+    textureDepth : int
+      Passed on as it is.
+
+    textureData : Optional[int]
+      The address of a 'QList<uchar>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    textureFormat : QImage.Format
+      Passed on as its number.
+
+    colorTable : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QCustom3DVolumePrivate::QCustom3DVolumePrivate(QVector3D position,
+    #      QVector3D scaling, const QQuaternion &rotation, int textureWidth,
+    #      int textureHeight, int textureDepth, QList<uchar> *textureData,
+    #      QImage::Format textureFormat, const QList<QRgb> &colorTable)
+    self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.call(
+        'ritual_ZN22QCustom3DVolumePrivateC1E9QVector3DS0_RK11QQuaternionii'
+        'iP5QListIhEN6QImage6FormatERKS4_IjE',
+        self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
+        textureData, textureFormat.value, self._valueOf(colorTable),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

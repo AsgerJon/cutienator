@@ -21,7 +21,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from ..QtGui import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,15 +54,20 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   'setCustomMatrix', 'resetDebugCounters', 'textureFormatInfo'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
   QCPainterRhiRenderer that Python can read are attributes, 10 in all: 'ctx',
-  'm_painter', 'm_e', 'm_canvases', 'logFillDrawCallCount',
+  'rhiCtx', 'm_painter', 'm_e', 'logFillDrawCallCount',
   'logStrokeDrawCallCount', 'logTextDrawCallCount', 'logFillTriCount',
   'logStrokeTriCount', 'logTextTriCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QCRHIContext * QCPainterRhiRenderer::rhiCtx':
-    gives 'QCRHIContext', which has no cute class yet.
+  - Qt's 'writes the data member QCRHIContext *
+    QCPainterRhiRenderer::rhiCtx': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'reads the data member QVector<QCRhiCanvas>
+    QCPainterRhiRenderer::m_canvases': a list of 'QCRhiCanvas', whose class
+    has no rituals of that list, so its cute class makes no kind of list of
+    it.
 
   What has no ritual
   ------------------
@@ -195,9 +199,9 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   ctx = Field()
+  rhiCtx = Field()
   m_painter = Field()
   m_e = Field()
-  m_canvases = Field()
   logFillDrawCallCount = Field()
   logStrokeDrawCallCount = Field()
   logTextDrawCallCount = Field()
@@ -221,6 +225,14 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     from . import QCContext
     return QCContext._cuteAt(address)
 
+  @rhiCtx.GET
+  def _getRhiCtx(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QCRHIContext * QCPainterRhiRenderer::rhiCtx'.
+    """
+    #  reads the data member QCRHIContext * QCPainterRhiRenderer::rhiCtx
+    return self.uglySide.call('ritual_get_20QCPainterRhiRenderer6rhiCtx')
+
   @m_painter.GET
   def _getM_painter(self) -> Optional[QCanvasPainter]:
     """
@@ -243,22 +255,6 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_20QCPainterRhiRenderer3m_e')
     from . import QCPainterEngine
     return QCPainterEngine._cuteAt(address)
-
-  @m_canvases.GET
-  def _getM_canvases(self) -> QList[QCRhiCanvas]:
-    """
-    Reads Qt's data member 'QVector<QCRhiCanvas>
-    QCPainterRhiRenderer::m_canvases' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QCPainterRhiRenderer. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QCRhiCanvas>
-    #      QCPainterRhiRenderer::m_canvases
-    address = self.uglySide.call(
-        'ritual_get_20QCPainterRhiRenderer10m_canvases',
-    )
-    from . import QCRhiCanvas
-    return QList[QCRhiCanvas]._cuteInside(address, self)
 
   @logFillDrawCallCount.GET
   def _getLogFillDrawCallCount(self) -> int:
@@ -377,25 +373,6 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     #  writes the data member QCPainterEngine * QCPainterRhiRenderer::m_e
     self.uglySide.call(
         'ritual_set_20QCPainterRhiRenderer3m_e', self._addressOf(value),
-    )
-
-  @m_canvases.SET
-  def _setM_canvases(self, value: QList[QCRhiCanvas]) -> None:
-    """
-    Writes Qt's data member 'QVector<QCRhiCanvas>
-    QCPainterRhiRenderer::m_canvases'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QCRhiCanvas
-    if isinstance(value, (list, tuple)):
-      value = QList[QCRhiCanvas](value)
-    if not isinstance(value, QList[QCRhiCanvas]):
-      raise TypeException('m_canvases', value, QList[QCRhiCanvas])
-    #  writes the data member QVector<QCRhiCanvas>
-    #      QCPainterRhiRenderer::m_canvases
-    self.uglySide.call(
-        'ritual_set_20QCPainterRhiRenderer10m_canvases',
-        self._valueOf(value),
     )
 
   @logFillDrawCallCount.SET
@@ -582,13 +559,13 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QCRHICall *QCPainterRhiRenderer::allocCall()': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QCRHIContext'.
+    file: no viable overloaded '='.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.allocCall' has no cute function yet. Qt's "
         "'QCRHICall *QCPainterRhiRenderer::allocCall()': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'QCRHIContext'.")
+        "from its file: no viable overloaded '='.")
 
   @staticmethod
   def allocCommonUniforms(*__, **_) -> Never:
@@ -713,7 +690,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     &vertDynamicOffset, const QRhiCommandBuffer::DynamicOffset
     &dynamicOffset, bool indexedDraw, bool *needsViewport)': Qt's library has
     no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'QCRHIContext'.
+    its file: unknown type name 'QCRhiCachedPathGroup'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.bindPipeline' has no cute function yet. Qt's "
@@ -722,8 +699,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "QRhiCommandBuffer::DynamicOffset &vertDynamicOffset, const "
         "QRhiCommandBuffer::DynamicOffset &dynamicOffset, bool indexedDraw, "
         "bool *needsViewport)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QCRHIContext'.")
+        "code in Qt's source does not compile apart from its file: unknown "
+        "type name 'QCRhiCachedPathGroup'.")
 
   @staticmethod
   def canvasRenderTarget(*__, **_) -> Never:
@@ -792,15 +769,16 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'QCanvasOffscreenCanvas QCPainterRhiRenderer::createCanvas(QSize
     pixelSize, int sampleCount, QCanvasOffscreenCanvas::Flags flags)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QCRHIContext'.
+    apart from its file: incomplete type 'QCanvasOffscreenCanvasPrivate'
+    named in nested name specifier.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.createCanvas' has no cute function yet. Qt's "
         "'QCanvasOffscreenCanvas QCPainterRhiRenderer::createCanvas(QSize "
         "pixelSize, int sampleCount, QCanvasOffscreenCanvas::Flags flags)': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QCRHIContext'.")
+        "not compile apart from its file: incomplete type "
+        "'QCanvasOffscreenCanvasPrivate' named in nested name specifier.")
 
   @staticmethod
   def createRhiContext(*__, **_) -> Never:
@@ -882,13 +860,13 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QCPainterRhiRenderer::endPrepare()': Qt's library has no name
     for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QCRHIContext'.
+    unknown type name 'QCRhiCachedPathFillData'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.endPrepare' has no cute function yet. Qt's "
         "'void QCPainterRhiRenderer::endPrepare()': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'QCRHIContext'.")
+        "from its file: unknown type name 'QCRhiCachedPathFillData'.")
 
   @staticmethod
   def endPrepareAndPaint(*__, **_) -> Never:
@@ -1008,8 +986,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QCPainterRhiRenderer::isPathCachedForFill(QCanvasPath *path,
     int pathGroup, const QCState &state)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QCRHIContext'.
+    and its code in Qt's source does not compile apart from its file:
+    incomplete type 'QCanvasPathPrivate' named in nested name specifier.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.isPathCachedForFill' has no cute function "
@@ -1017,15 +995,16 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "QCPainterRhiRenderer::isPathCachedForFill(QCanvasPath *path, int "
         "pathGroup, const QCState &state)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHIContext'.")
+        "file: incomplete type 'QCanvasPathPrivate' named in nested name "
+        "specifier.")
 
   @staticmethod
   def isPathCachedForStroke(*__, **_) -> Never:
     """
     Qt's 'bool QCPainterRhiRenderer::isPathCachedForStroke(QCanvasPath *path,
     int pathGroup, const QCState &state)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QCRHIContext'.
+    and its code in Qt's source does not compile apart from its file:
+    incomplete type 'QCanvasPathPrivate' named in nested name specifier.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.isPathCachedForStroke' has no cute function "
@@ -1033,7 +1012,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "QCPainterRhiRenderer::isPathCachedForStroke(QCanvasPath *path, int "
         "pathGroup, const QCState &state)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHIContext'.")
+        "file: incomplete type 'QCanvasPathPrivate' named in nested name "
+        "specifier.")
 
   @staticmethod
   def isYUpInNDC(*__, **_) -> Never:
@@ -1054,8 +1034,10 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'QRhiGraphicsPipeline *QCPainterRhiRenderer::pipeline(const
     QCRHIPipelineStateKey &key, QRhiRenderPassDescriptor *rpDesc,
     QRhiShaderResourceBindings *srb)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QCRHIContext'.
+    its code in Qt's source does not compile apart from its file: static
+    assertion failed due to requirement
+    'QtPrivate::type_dependent_false<QCRHIPipelineStateKey>()': The key type
+    must have a qHash overload or a std::hash specialization.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.pipeline' has no cute function yet. Qt's "
@@ -1063,7 +1045,9 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "QCRHIPipelineStateKey &key, QRhiRenderPassDescriptor *rpDesc, "
         "QRhiShaderResourceBindings *srb)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHIContext'.")
+        "file: static assertion failed due to requirement "
+        "'QtPrivate::type_dependent_false<QCRHIPipelineStateKey>()': The "
+        "key type must have a qHash overload or a std::hash specialization.")
 
   @staticmethod
   def populateColorFont(*__, **_) -> Never:
@@ -1177,7 +1161,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     const QCPaint &paint, const QCState &state, float width, float aa, float
     strokeThr, float fontAlphaMin, float fontAlphaMax)': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QCRHICommonUniforms'.
+    file: member access into incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.preparePaint' has no cute function yet. Qt's "
@@ -1186,7 +1170,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "float aa, float strokeThr, float fontAlphaMin, float "
         "fontAlphaMax)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QCRHICommonUniforms'.")
+        "into incomplete type 'QCRHIContext'.")
 
   @staticmethod
   def recordCanvasRenderPass(*__, **_) -> Never:
@@ -1241,13 +1225,13 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QCPainterRhiRenderer::render()': Qt's library has no name for
     it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QCRHIContext'.
+    unknown type name 'QCRhiCachedPathGroup'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.render' has no cute function yet. Qt's 'void "
         "QCPainterRhiRenderer::render()': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QCRHIContext'.")
+        "unknown type name 'QCRhiCachedPathGroup'.")
 
   @staticmethod
   def renderCreate(*__, **_) -> Never:
@@ -1315,14 +1299,18 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QCPainterRhiRenderer::renderDeleteTexture(int image)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QCRHIContext'.
+    apart from its file: static assertion failed due to requirement
+    'QtPrivate::type_dependent_false<QCRHISrbKey>()': The key type must have
+    a qHash overload or a std::hash specialization.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderDeleteTexture' has no cute function "
         "yet. Qt's 'bool QCPainterRhiRenderer::renderDeleteTexture(int "
         "image)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QCRHIContext'.")
+        "source does not compile apart from its file: static assertion "
+        "failed due to requirement "
+        "'QtPrivate::type_dependent_false<QCRHISrbKey>()': The key type "
+        "must have a qHash overload or a std::hash specialization.")
 
   @staticmethod
   def renderFill(*__, **_) -> Never:
@@ -1332,8 +1320,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     std::optional<QCRhiUncachedPathDrawArgs> uncachedPathInfo,
     std::optional<QCRhiCachedPathDrawArgs> cachedPathInfo,
     QCanvasPainter::FillRule fillRule)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QCRHICall'.
+    its code in Qt's source does not compile apart from its file: unknown
+    type name 'QCRhiCachedPath'; did you mean 'QCCachedPath'?.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderFill' has no cute function yet. Qt's "
@@ -1343,7 +1331,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "std::optional<QCRhiCachedPathDrawArgs> cachedPathInfo, "
         "QCanvasPainter::FillRule fillRule)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHICall'.")
+        "file: unknown type name 'QCRhiCachedPath'; did you mean "
+        "'QCCachedPath'?.")
 
   @staticmethod
   def renderStencil(*__, **_) -> Never:
@@ -1351,22 +1340,22 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     - Qt's 'void QCPainterRhiRenderer::renderStencil(const QCState &state,
       const QList<QRectF> &rects)': Qt's library has no name for it, and its
       code in Qt's source does not compile apart from its file: member access
-      into incomplete type 'QCRHICall'.
+      into incomplete type 'QCRHIContext'.
     - Qt's 'void QCPainterRhiRenderer::renderStencil(const QCState &state,
       const QVectorPath &clipPath)': Qt's library has no name for it, and its
       code in Qt's source does not compile apart from its file: member access
-      into incomplete type 'QCRHICall'.
+      into incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderStencil' has no cute function yet. "
         "Qt's 'void QCPainterRhiRenderer::renderStencil(const QCState "
         "&state, const QList<QRectF> &rects)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHICall'. Qt's 'void "
-        "QCPainterRhiRenderer::renderStencil(const QCState &state, const "
-        "QVectorPath &clipPath)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QCRHICall'.")
+        "file: member access into incomplete type 'QCRHIContext'. Qt's "
+        "'void QCPainterRhiRenderer::renderStencil(const QCState &state, "
+        "const QVectorPath &clipPath)': Qt's library has no name for it, "
+        "and its code in Qt's source does not compile apart from its file: "
+        "member access into incomplete type 'QCRHIContext'.")
 
   @staticmethod
   def renderStroke(*__, **_) -> Never:
@@ -1376,7 +1365,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     std::optional<QCRhiUncachedPathDrawArgs> uncachedPathInfo,
     std::optional<QCRhiCachedPathDrawArgs> cachedPathInfo)': Qt's library has
     no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'QCRHICall'.
+    its file: unknown type name 'QCRhiCachedPath'; did you mean
+    'QCCachedPath'?.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderStroke' has no cute function yet. Qt's "
@@ -1385,8 +1375,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "std::optional<QCRhiUncachedPathDrawArgs> uncachedPathInfo, "
         "std::optional<QCRhiCachedPathDrawArgs> cachedPathInfo)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QCRHICall'.")
+        "compile apart from its file: unknown type name 'QCRhiCachedPath'; "
+        "did you mean 'QCCachedPath'?.")
 
   @staticmethod
   def renderTextFill(*__, **_) -> Never:
@@ -1396,7 +1386,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     &verts, const QCRhiDistanceFieldGlyphCache::IndexList &indices, bool
     colorGlyphs)': Qt's library has no name for it, and its code in Qt's
     source does not compile apart from its file: member access into
-    incomplete type 'QCRHICall'.
+    incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderTextFill' has no cute function yet. "
@@ -1406,7 +1396,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "QCRhiDistanceFieldGlyphCache::IndexList &indices, bool "
         "colorGlyphs)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QCRHICall'.")
+        "into incomplete type 'QCRHIContext'.")
 
   @staticmethod
   def renderTextFillCustom(*__, **_) -> Never:
@@ -1416,7 +1406,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     QCRhiDistanceFieldGlyphCache::VertexList &verts, const
     QCRhiDistanceFieldGlyphCache::IndexList &indices)': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QCRHICall'.
+    file: member access into incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderTextFillCustom' has no cute function "
@@ -1426,7 +1416,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "const QCRhiDistanceFieldGlyphCache::IndexList &indices)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: member access into incomplete type "
-        "'QCRHICall'.")
+        "'QCRHIContext'.")
 
   @staticmethod
   def renderUpdateNativeTexture(*__, **_) -> Never:
@@ -1434,8 +1424,9 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'QCRHITexture
     *QCPainterRhiRenderer::renderUpdateNativeTexture(QRhiTexture *oldTexture,
     QRhiTexture *texture)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'QCRHIContext'.
+    Qt's source does not compile apart from its file: static assertion failed
+    due to requirement 'QtPrivate::type_dependent_false<QCRHISrbKey>()': The
+    key type must have a qHash overload or a std::hash specialization.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderUpdateNativeTexture' has no cute "
@@ -1443,21 +1434,23 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "*QCPainterRhiRenderer::renderUpdateNativeTexture(QRhiTexture "
         "*oldTexture, QRhiTexture *texture)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHIContext'.")
+        "file: static assertion failed due to requirement "
+        "'QtPrivate::type_dependent_false<QCRHISrbKey>()': The key type "
+        "must have a qHash overload or a std::hash specialization.")
 
   @staticmethod
   def renderUpdateTexture(*__, **_) -> Never:
     """
     Qt's 'bool QCPainterRhiRenderer::renderUpdateTexture(int image, int x,
     int y, int w, int h, const uchar *data)': leans on
-    'QCPainterRhiRenderer::findTexture(int) const', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QCPainterRhiRenderer::resourceUpdateBatch()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.renderUpdateTexture' has no cute function "
         "yet. Qt's 'bool QCPainterRhiRenderer::renderUpdateTexture(int "
         "image, int x, int y, int w, int h, const uchar *data)': leans on "
-        "'QCPainterRhiRenderer::findTexture(int) const', which Qt's source "
+        "'QCPainterRhiRenderer::resourceUpdateBatch()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -1508,15 +1501,17 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QRhiSampler *QCPainterRhiRenderer::sampler(const QCRHISamplerDesc
     &samplerDescription)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: field has incomplete
-    type 'QCRHISamplerDesc'.
+    Qt's source does not compile apart from its file: invalid operands to
+    binary expression ('const QCRHISamplerDesc' and 'const
+    QCRHISamplerDesc').
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.sampler' has no cute function yet. Qt's "
         "'QRhiSampler *QCPainterRhiRenderer::sampler(const QCRHISamplerDesc "
         "&samplerDescription)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: field "
-        "has incomplete type 'QCRHISamplerDesc'.")
+        "code in Qt's source does not compile apart from its file: invalid "
+        "operands to binary expression ('const QCRHISamplerDesc' and 'const "
+        "QCRHISamplerDesc').")
 
   @staticmethod
   def setFlag(*__, **_) -> Never:
@@ -1591,7 +1586,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
       vertexCount, const QCVertex *vertices, int indexCount, int pathCount,
       const QCPath *pathInfos)': Qt's library has no name for it, and its
       code in Qt's source does not compile apart from its file: member access
-      into incomplete type 'QCRHICall'.
+      into incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.transferFillGeom' has no cute function yet. "
@@ -1608,7 +1603,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "vertexCount, const QCVertex *vertices, int indexCount, int "
         "pathCount, const QCPath *pathInfos)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QCRHICall'.")
+        "file: member access into incomplete type 'QCRHIContext'.")
 
   @staticmethod
   def transferPathsFromCachedPathGroup(*__, **_) -> Never:
@@ -1617,7 +1612,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     QCPainterRhiRenderer::transferPathsFromCachedPathGroup(QCRHICall *call,
     int pathCount, const QCRHIPath *paths)': Qt's library has no name for it,
     and its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QCRHICall'.
+    access into incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.transferPathsFromCachedPathGroup' has no "
@@ -1625,7 +1620,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "QCPainterRhiRenderer::transferPathsFromCachedPathGroup(QCRHICall "
         "*call, int pathCount, const QCRHIPath *paths)': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'QCRHICall'.")
+        "from its file: member access into incomplete type 'QCRHIContext'.")
 
   @staticmethod
   def transferStrokeGeom(*__, **_) -> Never:
@@ -1642,7 +1637,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
       int vertexCount, const QCVertex *vertices, int pathCount, const QCPath
       *pathInfos)': Qt's library has no name for it, and its code in Qt's
       source does not compile apart from its file: member access into
-      incomplete type 'QCRHICall'.
+      incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.transferStrokeGeom' has no cute function "
@@ -1659,7 +1654,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "vertexCount, const QCVertex *vertices, int pathCount, const QCPath "
         "*pathInfos)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QCRHICall'.")
+        "into incomplete type 'QCRHIContext'.")
 
   @staticmethod
   def uniformPtr(*__, **_) -> Never:

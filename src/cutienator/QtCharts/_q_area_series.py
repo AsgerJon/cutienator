@@ -152,6 +152,15 @@ class QAreaSeries(QAbstractSeries):
   __qt_class__ = 'QAreaSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QAreaSeries, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+      'selected', 'colorChanged', 'borderColorChanged',
+      'pointLabelsFormatChanged', 'pointLabelsVisibilityChanged',
+      'pointLabelsFontChanged', 'pointLabelsColorChanged',
+      'pointLabelsClippingChanged',
+  )
 
   #  A C++ QAreaSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

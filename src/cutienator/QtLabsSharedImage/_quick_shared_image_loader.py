@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum
@@ -23,6 +24,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QImage
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QuickSharedImageLoader(QSharedImageLoader):
@@ -38,8 +44,9 @@ class QuickSharedImageLoader(QSharedImageLoader):
   -----------
 
   Every function of Qt's QuickSharedImageLoader that has a ritual and that
-  Python can call so far, 1 name in all: 'metaObject'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'loadFile', 'key'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,12 +55,6 @@ class QuickSharedImageLoader(QSharedImageLoader):
     Qt's own inner workings.
   - Qt's 'int QuickSharedImageLoader::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QImage QuickSharedImageLoader::loadFile(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
-  - Qt's 'QString QuickSharedImageLoader::key(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -195,3 +196,73 @@ class QuickSharedImageLoader(QSharedImageLoader):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str, int)
+  @overload(str, NoneType)
+  def loadFile(self, path: str, params: Optional[int]) -> QImage:
+    """
+    Calls Qt's 'QImage QuickSharedImageLoader::loadFile(const QString &path,
+    ImageParameters *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/quicksharedimageloader.html#loadFile
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    params : Optional[int]
+      The address of a 'QSharedImageLoader::ImageParameters', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QuickSharedImageLoader::loadFile(const QString &path,
+    #      ImageParameters *params)
+    address = self.uglySide.call(
+        'ritual_ZN22QuickSharedImageLoader8loadFileERK7QStringP5QListI8QVar'
+        'iantE',
+        path, params,
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
+  @overload(str, int)
+  @overload(str, NoneType)
+  def key(self, path: str, params: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QuickSharedImageLoader::key(const QString &path,
+    ImageParameters *params)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/quicksharedimageloader.html#key
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    params : Optional[int]
+      The address of a 'QSharedImageLoader::ImageParameters', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QuickSharedImageLoader::key(const QString &path,
+    #      ImageParameters *params)
+    return self.uglySide.call(
+        'ritual_ZN22QuickSharedImageLoader3keyERK7QStringP5QListI8QVariantE',
+        path, params,
+    )

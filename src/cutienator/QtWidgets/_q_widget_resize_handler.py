@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,14 +51,14 @@ class QWidgetResizeHandler(QObject):
   -----------
 
   Every function of Qt's QWidgetResizeHandler that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'setEnabled',
+  Python can call so far, 11 names in all: 'metaObject', 'setEnabled',
   'isEnabled', 'isButtonDown', 'setExtraHeight', 'setFrameWidth', 'activate',
-  'eventFilter', 'mouseMoveEvent', 'isResizing'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QWidgetResizeHandler that Python can read are
-  attributes, 10 in all: 'widget', 'childWidget', 'moveOffset',
-  'invertedMoveOffset', 'fw', 'extrahei', 'range', 'buttonDown', 'active',
-  'enabled'; see the section 'NAMESPACE'.
+  'eventFilter', 'mouseMoveEvent', 'setMouseCursor', 'isResizing'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QWidgetResizeHandler that Python
+  can read are attributes, 11 in all: 'widget', 'childWidget', 'moveOffset',
+  'invertedMoveOffset', 'mode', 'fw', 'extrahei', 'range', 'buttonDown',
+  'active', 'enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,19 +67,15 @@ class QWidgetResizeHandler(QObject):
     Qt's own inner workings.
   - Qt's 'int QWidgetResizeHandler::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QWidgetResizeHandler::setMouseCursor(MousePosition m)': names
-    the enum 'QWidgetResizeHandler::MousePosition', whose class cannot be
-    named here.
-  - Qt's 'reads the data member MousePosition QWidgetResizeHandler::mode':
-    gives the enum 'QWidgetResizeHandler::MousePosition', whose class cannot
-    be named here.
 
   What has no ritual
   ------------------
 
-  10 of the 23 functions Qt declares: 4 forbidden; 3 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  not a gap; 1 leans on 'QWidgetResizeHandler.
+  10 of the 23 functions Qt declares: 4 forbidden; 2 not a gap; 2 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file; 1 leans on 'QWidgetResizeHandler; 1 leans on 'vtable
+  for QWidgetResizeHandler', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -95,9 +92,29 @@ class QWidgetResizeHandler(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWidgetResizeHandler that has no cute function yet,
-    '__init__', 'doResize', 'keyPressEvent', 'setMouseCursor', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'doResize', 'keyPressEvent', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QWidgetResizeHandler, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class MousePosition(CuteNum):
+    """
+    The enum 'QWidgetResizeHandler::MousePosition' of Qt, with the 10 names
+    Qt gives in it.
+    """
+
+    Nowhere = Kee[int](0)
+    TopLeft = Kee[int](1)
+    BottomRight = Kee[int](2)
+    BottomLeft = Kee[int](3)
+    TopRight = Kee[int](4)
+    Top = Kee[int](5)
+    Bottom = Kee[int](6)
+    Left = Kee[int](7)
+    Right = Kee[int](8)
+    Center = Kee[int](9)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +127,9 @@ class QWidgetResizeHandler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidgetResizeHandler'
+  #  The signals Qt declares in QWidgetResizeHandler, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('activate',)
 
   #  Fallback Variables
 
@@ -125,6 +145,7 @@ class QWidgetResizeHandler(QObject):
   childWidget = Field()
   moveOffset = Field()
   invertedMoveOffset = Field()
+  mode = Field()
   fw = Field()
   extrahei = Field()
   range = Field()
@@ -189,6 +210,17 @@ class QWidgetResizeHandler(QObject):
     )
     from ..QtCore import QPoint
     return QPoint._cuteInside(address, self)
+
+  @mode.GET
+  def _getMode(self) -> MousePosition:
+    """
+    Reads Qt's data member 'QWidgetResizeHandler::MousePosition
+    QWidgetResizeHandler::mode'.
+    """
+    #  reads the data member MousePosition QWidgetResizeHandler::mode
+    return QWidgetResizeHandler.MousePosition(self.uglySide.call(
+        'ritual_get_20QWidgetResizeHandler4mode',
+    ))
 
   @fw.GET
   def _getFw(self) -> int:
@@ -359,6 +391,18 @@ class QWidgetResizeHandler(QObject):
         self._valueOf(value),
     )
 
+  @mode.SET
+  def _setMode(self, value: MousePosition) -> None:
+    """
+    Writes Qt's data member 'QWidgetResizeHandler::MousePosition
+    QWidgetResizeHandler::mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWidgetResizeHandler.MousePosition):
+      raise TypeException('mode', value, QWidgetResizeHandler.MousePosition)
+    #  writes the data member MousePosition QWidgetResizeHandler::mode
+    self.uglySide.call('ritual_set_20QWidgetResizeHandler4mode', value.value)
+
   @fw.SET
   def _setFw(self, value: int) -> None:
     """
@@ -480,6 +524,27 @@ class QWidgetResizeHandler(QObject):
     #  void QWidgetResizeHandler::setFrameWidth(int w)
     self.uglySide.call('ritual_ZN20QWidgetResizeHandler13setFrameWidthEi', w)
 
+  @overload(MousePosition)
+  def setMouseCursor(self, m: MousePosition) -> None:
+    """
+    Calls Qt's 'void QWidgetResizeHandler::setMouseCursor(MousePosition m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetresizehandler.html#setMouseCursor
+
+    Parameters
+    ----------
+
+    m : MousePosition
+      Passed on as its number.
+    """
+    #  void QWidgetResizeHandler::setMouseCursor(MousePosition m)
+    self.uglySide.call(
+        'ritual_ZN20QWidgetResizeHandler14setMouseCursorENS_13MousePosition'
+        'E',
+        m.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,15 +561,15 @@ class QWidgetResizeHandler(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QWidgetResizeHandler::QWidgetResizeHandler(QWidget *parent, QWidget
-    *cw)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'RANGE'.
+    *cw)': leans on 'vtable for QWidgetResizeHandler', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QWidgetResizeHandler.__init__' has no cute function yet. Qt's "
         "'QWidgetResizeHandler::QWidgetResizeHandler(QWidget *parent, "
-        "QWidget *cw)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'RANGE'.")
+        "QWidget *cw)': leans on 'vtable for QWidgetResizeHandler', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -614,16 +679,3 @@ class QWidgetResizeHandler(QObject):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
         "'resizeHorizontalDirectionFixed'.")
-
-  @staticmethod
-  def setMouseCursor(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetResizeHandler::setMouseCursor(MousePosition m)': names
-    the enum 'QWidgetResizeHandler::MousePosition', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QWidgetResizeHandler.setMouseCursor' has no cute function yet. "
-        "Qt's 'void QWidgetResizeHandler::setMouseCursor(MousePosition m)': "
-        "names the enum 'QWidgetResizeHandler::MousePosition', whose class "
-        "cannot be named here.")

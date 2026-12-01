@@ -50,14 +50,14 @@ class GeneratedTableData(QScxmlTableData):
   -----------
 
   Every function of Qt's QScxmlInternal::GeneratedTableData that has a ritual
-  and that Python can call so far, 8 names in all: 'toString', 'string',
+  and that Python can call so far, 9 names in all: 'toString', 'string',
   'evaluatorInfo', 'assignmentInfo', 'foreachInfo', 'initialSetup', 'name',
-  'serviceFactory'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QScxmlInternal::GeneratedTableData that Python can
-  read are attributes, 9 in all: 'theStateMachineTable', 'theStrings',
-  'theInstructions', 'theEvaluators', 'theAssignments', 'theForeaches',
-  'theDataNameIds', 'theInitialSetup', 'theName'; see the section
-  'NAMESPACE'.
+  'stateMachineTable', 'serviceFactory'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
+  QScxmlInternal::GeneratedTableData that Python can read are attributes, 9
+  in all: 'theStateMachineTable', 'theStrings', 'theInstructions',
+  'theEvaluators', 'theAssignments', 'theForeaches', 'theDataNameIds',
+  'theInitialSetup', 'theName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +67,6 @@ class GeneratedTableData(QScxmlTableData):
     *doc, GeneratedTableData *table, MetaDataInfo *metaDataInfo,
     DataModelInfo *dataModelInfo, CreateFactoryId func)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'const qint32
-    *QScxmlInternal::GeneratedTableData::stateMachineTable() const': gives
-    'int', which has no cute class yet.
   - Qt's 'QScxmlInternal::GeneratedTableData::~GeneratedTableData()': the
     destructor: Python removes its C++ QScxmlInternal::GeneratedTableData by
     it, and has no other use for it.
@@ -487,8 +484,8 @@ class GeneratedTableData(QScxmlTableData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(list)
-  def toString(stateMachineTable: list) -> str:
+  @overload(object)
+  def toString(stateMachineTable: object) -> str:
     """
     Calls Qt's 'QString QScxmlInternal::GeneratedTableData::toString(const
     int *stateMachineTable)'.
@@ -499,9 +496,12 @@ class GeneratedTableData(QScxmlTableData):
     Parameters
     ----------
 
-    stateMachineTable : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    stateMachineTable : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -511,10 +511,11 @@ class GeneratedTableData(QScxmlTableData):
     """
     #  QString QScxmlInternal::GeneratedTableData::toString(const int
     #      *stateMachineTable)
-    stateMachineTable = (ctypes.c_int * len(stateMachineTable))(*stateMachineTable)
+    stateMachineTable = CuteMixin._memoryOf(
+        stateMachineTable, ctypes.c_int, False)
     return Rituals.call(
         'ritual_ZN14QScxmlInternal18GeneratedTableData8toStringEPKi',
-        ctypes.addressof(stateMachineTable),
+        stateMachineTable[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -863,6 +864,28 @@ class GeneratedTableData(QScxmlTableData):
     #  QString QScxmlInternal::GeneratedTableData::name() const
     return self.uglySide.call(
         'ritual_ZNK14QScxmlInternal18GeneratedTableData4nameEv',
+    )
+
+  def stateMachineTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const qint32
+    *QScxmlInternal::GeneratedTableData::stateMachineTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const qint32 *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const qint32 *QScxmlInternal::GeneratedTableData::stateMachineTable()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK14QScxmlInternal18GeneratedTableData17stateMachineTableE'
+        'v',
     )
 
   @overload(int)

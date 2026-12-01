@@ -34,13 +34,17 @@ class QInputEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QInputEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QInputEvent around as a copy, so every C++ QInputEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's QInputEvent that has a ritual and that Python can
   call so far, 7 names in all: 'clone', 'device', 'deviceType', 'modifiers',
   'setModifiers', 'timestamp', 'setTimestamp'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QInputEvent that Python
+  4 ways; see '__init__'. The data members of Qt's QInputEvent that Python
   can read are attributes, 4 in all: 'm_dev', 'm_timeStamp', 'm_modState',
   'm_reserved'; see the section 'NAMESPACE'.
 
@@ -49,14 +53,8 @@ class QInputEvent(QEvent):
 
   - Qt's 'QInputEvent &QInputEvent::operator=(const QInputEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QInputEvent::~QInputEvent()': the destructor: Python never removes
-    a C++ QInputEvent.
-  - Qt's 'QInputEvent::QInputEvent(Type type, PointerEventTag a1, const
-    QInputDevice *dev, Qt::KeyboardModifiers modifiers)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QInputEvent::QInputEvent(Type type, SinglePointEventTag a1, const
-    QInputDevice *dev, Qt::KeyboardModifiers modifiers)': takes a type Python
-    has no way to hand over yet.
+  - Qt's 'QInputEvent::~QInputEvent()': the destructor: Python removes its
+    C++ QInputEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -73,7 +71,8 @@ class QInputEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QInputEvent.
+  - A function giving a QInputEvent back gives a copy the ritual made for
+    Python, in a new cute QInputEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +105,10 @@ class QInputEvent(QEvent):
            )),
       ),
   }
+
+  #  Qt's '~QInputEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QInputEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QInputEventD1Ev'
 
   #  Fallback Variables
 
@@ -343,6 +346,17 @@ class QInputEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputEvent:
+    """
+    Gives a new QInputEvent made by Qt's copy constructor: a C++ QInputEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QInputEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputEvent:
+    """As '__copy__': C++ copies a QInputEvent whole."""
+    return QInputEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,12 +373,12 @@ class QInputEvent(QEvent):
     ----------
 
     a0 : QInputEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QInputEvent, which stays
+      Python's own.
     """
     #  QInputEvent::QInputEvent(const QInputEvent &a0)
     self._noteCreation(QInputEvent, lambda: Rituals.call(
-        'ritual_ZN11QInputEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN11QInputEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QEvent.Type, QInputDevice)
@@ -404,6 +418,105 @@ class QInputEvent(QEvent):
         'ritual_ZN11QInputEventC1EN6QEvent4TypeEPK12QInputDevice6QFlagsIN2Q'
         't16KeyboardModifierEE',
         type.value, self._addressOf(m_dev), modifiers.value,
+    ))
+
+  @overload(QEvent.Type, QEvent.PointerEventTag, QInputDevice)
+  @overload(QEvent.Type, QEvent.PointerEventTag, NoneType)
+  @overload(
+      QEvent.Type, QEvent.PointerEventTag, QInputDevice,
+      Qt.KeyboardModifiers,
+  )
+  @overload(
+      QEvent.Type, QEvent.PointerEventTag, NoneType, Qt.KeyboardModifiers,
+  )
+  def __init__(
+      self,
+      type: QEvent.Type,
+      a1: QEvent.PointerEventTag,
+      dev: Optional[QInputDevice],
+      modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QInputEvent::QInputEvent(Type type,
+    PointerEventTag a1, const QInputDevice *dev, Qt::KeyboardModifiers
+    modifiers)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
+
+    Parameters
+    ----------
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    a1 : QEvent.PointerEventTag
+      Passed on as a value: Qt reads the C++ QEvent::PointerEventTag, which
+      stays Python's own.
+
+    dev : Optional[QInputDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+    """
+    #  QInputEvent::QInputEvent(Type type, PointerEventTag a1, const
+    #      QInputDevice *dev, Qt::KeyboardModifiers modifiers)
+    self._noteCreation(QInputEvent, lambda: Rituals.call(
+        'ritual_ZN11QInputEventC1EN6QEvent4TypeENS0_15PointerEventTagEPK12Q'
+        'InputDevice6QFlagsIN2Qt16KeyboardModifierEE',
+        type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
+    ))
+
+  @overload(QEvent.Type, QEvent.SinglePointEventTag, QInputDevice)
+  @overload(QEvent.Type, QEvent.SinglePointEventTag, NoneType)
+  @overload(
+      QEvent.Type, QEvent.SinglePointEventTag, QInputDevice,
+      Qt.KeyboardModifiers,
+  )
+  @overload(
+      QEvent.Type, QEvent.SinglePointEventTag, NoneType,
+      Qt.KeyboardModifiers,
+  )
+  def __init__(
+      self,
+      type: QEvent.Type,
+      a1: QEvent.SinglePointEventTag,
+      dev: Optional[QInputDevice],
+      modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QInputEvent::QInputEvent(Type type,
+    SinglePointEventTag a1, const QInputDevice *dev, Qt::KeyboardModifiers
+    modifiers)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
+
+    Parameters
+    ----------
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    a1 : QEvent.SinglePointEventTag
+      Passed on as a value: Qt reads the C++ QEvent::SinglePointEventTag,
+      which stays Python's own.
+
+    dev : Optional[QInputDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+    """
+    #  QInputEvent::QInputEvent(Type type, SinglePointEventTag a1, const
+    #      QInputDevice *dev, Qt::KeyboardModifiers modifiers)
+    self._noteCreation(QInputEvent, lambda: Rituals.call(
+        'ritual_ZN11QInputEventC1EN6QEvent4TypeENS0_19SinglePointEventTagEP'
+        'K12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE',
+        type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,10 +50,10 @@ class QSizeGrip(QWidget):
   -----------
 
   Every function of Qt's QSizeGrip that has a ritual and that Python can call
-  so far, 13 names in all: 'metaObject', 'tr', 'sizeHint', 'setVisible',
+  so far, 14 names in all: 'metaObject', 'tr', 'sizeHint', 'setVisible',
   'paintEvent', 'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
-  'moveEvent', 'showEvent', 'hideEvent', 'eventFilter', 'event'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'moveEvent', 'showEvent', 'hideEvent', 'eventFilter', 'event', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +64,8 @@ class QSizeGrip(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSizeGrip::~QSizeGrip()': the destructor: Python never removes a
     C++ QSizeGrip.
-  - Qt's 'QSizeGripPrivate *QSizeGrip::d_func()': gives 'QSizeGripPrivate',
-    which has no cute class yet.
-  - Qt's 'const QSizeGripPrivate *QSizeGrip::d_func() const': gives
-    'QSizeGripPrivate', which has no cute class yet.
+  - Qt's 'const QSizeGripPrivate *QSizeGrip::d_func() const': takes in Python
+    what 'QSizeGripPrivate *QSizeGrip::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -470,3 +468,19 @@ class QSizeGrip(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSizeGripPrivate *QSizeGrip::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsizegrip.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSizeGripPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSizeGripPrivate *QSizeGrip::d_func()
+    return self.uglySide.call('ritual_ZN9QSizeGrip6d_funcEv')

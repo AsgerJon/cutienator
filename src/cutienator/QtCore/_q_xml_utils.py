@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QChar
 else:
@@ -29,6 +29,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QChar = WAIT['QChar']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QXmlUtils(CuteMixin, metaclass=MetaCute):
@@ -44,16 +48,14 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlUtils that has a ritual and that Python can call
-  so far, 11 names in all: 'isEncName', 'isChar', 'isNameChar', 'isLetter',
-  'isNCName', 'isPublicID', 'isBaseChar', 'isDigit', 'isExtender',
-  'isIdeographic', 'isCombiningChar'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  so far, 12 names in all: 'isEncName', 'isChar', 'isNameChar', 'isLetter',
+  'isNCName', 'isPublicID', 'rangeContains', 'isBaseChar', 'isDigit',
+  'isExtender', 'isIdeographic', 'isCombiningChar'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QXmlUtils::rangeContains(RangeIter begin, RangeIter end, const
-    QChar c)': names 'QXmlCharRange', which has no cute class yet.
   - Qt's 'QXmlUtils::~QXmlUtils()': the destructor: Python removes its C++
     QXmlUtils by it, and has no other use for it.
 
@@ -68,9 +70,6 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QXmlUtils back gives a copy the ritual made for
     Python, in a new cute QXmlUtils.
-  - Each name of Qt's QXmlUtils that has no cute function yet,
-    'rangeContains', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +184,43 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isPublicID(QStringView candidate)
     return Rituals.call(
         'ritual_ZN9QXmlUtils10isPublicIDE11QStringView', candidate,
+    )
+
+  @staticmethod
+  @overload(int, int, QChar)
+  @overload(int, NoneType, QChar)
+  @overload(NoneType, int, QChar)
+  @overload(NoneType, NoneType, QChar)
+  def rangeContains(
+      begin: Optional[int],
+      end: Optional[int],
+      c: QChar,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QXmlUtils::rangeContains(RangeIter begin, RangeIter end,
+    const QChar c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlutils.html#rangeContains
+
+    Parameters
+    ----------
+
+    begin : Optional[int]
+      The address of a 'QXmlCharRange', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    end : Optional[int]
+      The address of a 'QXmlCharRange', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+    """
+    #  bool QXmlUtils::rangeContains(RangeIter begin, RangeIter end, const
+    #      QChar c)
+    return Rituals.call(
+        'ritual_ZN9QXmlUtils13rangeContainsEPK13QXmlCharRangeS2_5QChar',
+        begin, end, CuteMixin._valueOf(c),
     )
 
   @staticmethod
@@ -385,14 +421,3 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def rangeContains(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlUtils::rangeContains(RangeIter begin, RangeIter end, const
-    QChar c)': names 'QXmlCharRange', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXmlUtils.rangeContains' has no cute function yet. Qt's 'bool "
-        "QXmlUtils::rangeContains(RangeIter begin, RangeIter end, const "
-        "QChar c)': names 'QXmlCharRange', which has no cute class yet.")

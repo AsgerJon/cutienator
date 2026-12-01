@@ -81,6 +81,261 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     'NotImplementedError', and its docstring says why.
   """
 
+  #  The classes Qt writes inside QQmlJS::SourceLocation, each a class in
+  #  here as in C++.
+
+  class LocationInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJS::SourceLocation::LocationInfo: a plain
+    Python object standing in front of one C++
+    QQmlJS::SourceLocation::LocationInfo.
+
+    C++ hands a QQmlJS::SourceLocation::LocationInfo around as a copy, so
+    every C++ QQmlJS::SourceLocation::LocationInfo behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJS::SourceLocation::LocationInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJS::SourceLocation::LocationInfo that Python can read are attributes,
+    3 in all: 'offset', 'startLine', 'startColumn'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJS::SourceLocation::LocationInfo::~LocationInfo()': the
+      destructor: Python removes its C++ QQmlJS::SourceLocation::LocationInfo
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJS::SourceLocation::LocationInfo is created at the first
+      use, not by 'QQmlJS::SourceLocation::LocationInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJS::SourceLocation::LocationInfo back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlJS::SourceLocation::LocationInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJS::SourceLocation::LocationInfo'
+
+    #  Qt's '~QQmlJS::SourceLocation::LocationInfo()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QQmlJS::SourceLocation::LocationInfo behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN6QQmlJS14SourceLocation12LocationInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJS::SourceLocation::LocationInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    offset = Field()
+    startLine = Field()
+    startColumn = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QQmlJS::SourceLocation::LocationInfo::offset'.
+      """
+      #  reads the data member quint32
+      #      QQmlJS::SourceLocation::LocationInfo::offset
+      return self.uglySide.call(
+          'ritual_get_6QQmlJS14SourceLocation12LocationInfo6offset',
+      )
+
+    @startLine.GET
+    def _getStartLine(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QQmlJS::SourceLocation::LocationInfo::startLine'.
+      """
+      #  reads the data member quint32
+      #      QQmlJS::SourceLocation::LocationInfo::startLine
+      return self.uglySide.call(
+          'ritual_get_6QQmlJS14SourceLocation12LocationInfo9startLine',
+      )
+
+    @startColumn.GET
+    def _getStartColumn(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QQmlJS::SourceLocation::LocationInfo::startColumn'.
+      """
+      #  reads the data member quint32
+      #      QQmlJS::SourceLocation::LocationInfo::startColumn
+      return self.uglySide.call(
+          'ritual_get_6QQmlJS14SourceLocation12LocationInfo11startColumn',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QQmlJS::SourceLocation::LocationInfo::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member quint32
+      #      QQmlJS::SourceLocation::LocationInfo::offset
+      self.uglySide.call(
+          'ritual_set_6QQmlJS14SourceLocation12LocationInfo6offset', value,
+      )
+
+    @startLine.SET
+    def _setStartLine(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QQmlJS::SourceLocation::LocationInfo::startLine'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startLine', value, int)
+      #  writes the data member quint32
+      #      QQmlJS::SourceLocation::LocationInfo::startLine
+      self.uglySide.call(
+          'ritual_set_6QQmlJS14SourceLocation12LocationInfo9startLine',
+          value,
+      )
+
+    @startColumn.SET
+    def _setStartColumn(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QQmlJS::SourceLocation::LocationInfo::startColumn'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startColumn', value, int)
+      #  writes the data member quint32
+      #      QQmlJS::SourceLocation::LocationInfo::startColumn
+      self.uglySide.call(
+          'ritual_set_6QQmlJS14SourceLocation12LocationInfo11startColumn',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> LocationInfo:
+      """
+      Gives a new QQmlJS::SourceLocation::LocationInfo made by Qt's copy
+      constructor: a C++ QQmlJS::SourceLocation::LocationInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return SourceLocation.LocationInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> LocationInfo:
+      """As '__copy__': C++ copies a QQmlJS::SourceLocation::LocationInfo whole."""
+      return SourceLocation.LocationInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJS::SourceLocation::LocationInfo::LocationInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljs-sourcelocation-locationinfo.html
+      """
+      #  QQmlJS::SourceLocation::LocationInfo::LocationInfo()
+      self._noteCreation(SourceLocation.LocationInfo, lambda: Rituals.call(
+          'ritual_ZN6QQmlJS14SourceLocation12LocationInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: SourceLocation.LocationInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJS::SourceLocation::LocationInfo::LocationInfo(const
+      QQmlJS::SourceLocation::LocationInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljs-sourcelocation-locationinfo.html
+
+      Parameters
+      ----------
+
+      other : SourceLocation.LocationInfo
+        Passed on as a value: Qt reads the C++
+        QQmlJS::SourceLocation::LocationInfo, which stays Python's own.
+      """
+      #  QQmlJS::SourceLocation::LocationInfo::LocationInfo(const
+      #      QQmlJS::SourceLocation::LocationInfo &other)
+      self._noteCreation(SourceLocation.LocationInfo, lambda: Rituals.call(
+          'ritual_ZN6QQmlJS14SourceLocation12LocationInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QSsl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice
 else:
@@ -45,15 +45,13 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslKey that has a ritual and that Python can call
-  so far, 10 names in all: 'swap', 'isNull', 'clear', 'length', 'type',
-  'algorithm', 'toPem', 'toDer', '__eq__', '__ne__'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  so far, 11 names in all: 'swap', 'isNull', 'clear', 'length', 'type',
+  'algorithm', 'toPem', 'toDer', 'handle', '__eq__', '__ne__'. It can be made
+  from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSslKey::QSslKey(Qt::HANDLE handle, QSsl::KeyType type)': names
-    'void', which has no cute class yet.
   - Qt's 'QSslKey::QSslKey(QSslKey &&other)': takes a type Python has no way
     to hand over yet.
   - Qt's 'QSslKey &QSslKey::operator=(QSslKey &&other)': assignment: Python
@@ -62,8 +60,6 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSslKey::~QSslKey()': the destructor: Python removes its C++
     QSslKey by it, and has no other use for it.
-  - Qt's 'Qt::HANDLE QSslKey::handle() const': gives 'void', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -76,8 +72,6 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslKey back gives a copy the ritual made for Python,
     in a new cute QSslKey.
-  - Each name of Qt's QSslKey that has no cute function yet, 'handle', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +219,22 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QSslKey::handle() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QSslKey::handle() const
+    return self.uglySide.call('ritual_ZNK7QSslKey6handleEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,6 +474,39 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QSslKeyC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(object)
+  @overload(object, QSsl.KeyType)
+  def __init__(
+      self,
+      handle: object,
+      type: QSsl.KeyType = QSsl.KeyType.PrivateKey,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QSslKey::QSslKey(Qt::HANDLE handle,
+    QSsl::KeyType type)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#QSslKey
+
+    Parameters
+    ----------
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    type : QSsl.KeyType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSsl.KeyType.PrivateKey.
+    """
+    #  QSslKey::QSslKey(Qt::HANDLE handle, QSsl::KeyType type)
+    handle = self._memoryOf(handle, None, True)
+    self._noteCreation(QSslKey, lambda: Rituals.call(
+        'ritual_ZN7QSslKeyC1EPvN4QSsl7KeyTypeE', handle[0], type.value,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,14 +552,3 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslKey::clear()
     self.uglySide.call('ritual_ZN7QSslKey5clearEv')
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QSslKey::handle() const': gives 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSslKey.handle' has no cute function yet. Qt's 'Qt::HANDLE "
-        "QSslKey::handle() const': gives 'void', which has no cute class "
-        "yet.")

@@ -56,11 +56,11 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
   -----------
 
   Every function of Qt's QQuickWindowContainer that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr',
+  Python can call so far, 20 names in all: 'metaObject', 'tr',
   'containedWindow', 'setContainedWindow', 'containedWindowChanged',
   'classBegin', 'componentComplete', 'geometryChange', 'itemChange',
   'updatePolish', 'eventFilter', 'focusInEvent', 'clipRect',
-  'releaseResources', 'initializeContainedWindow', 'windowUpdated',
+  'releaseResources', 'd_func', 'initializeContainedWindow', 'windowUpdated',
   'syncWindowToItem', 'parentWindowChanged', 'windowDestroyed'. It can be
   made from Python, in 1 way; see '__init__'.
 
@@ -73,11 +73,9 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickWindowContainer::~QQuickWindowContainer()': the destructor:
     Python never removes a C++ QQuickWindowContainer.
-  - Qt's 'QQuickWindowContainerPrivate *QQuickWindowContainer::d_func()':
-    gives 'QQuickWindowContainerPrivate', which has no cute class yet.
   - Qt's 'const QQuickWindowContainerPrivate *QQuickWindowContainer::d_func()
-    const': gives 'QQuickWindowContainerPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickWindowContainerPrivate
+    *QQuickWindowContainer::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -166,6 +164,9 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindowContainer'
+  #  The signals Qt declares in QQuickWindowContainer, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('containedWindowChanged',)
 
   #  A C++ QQuickWindowContainer Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -546,6 +547,23 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QQuickWindowContainer16releaseResourcesEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickWindowContainerPrivate
+    *QQuickWindowContainer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwindowcontainer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickWindowContainerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickWindowContainerPrivate *QQuickWindowContainer::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickWindowContainer6d_funcEv')
 
   def initializeContainedWindow(self) -> None:
     """

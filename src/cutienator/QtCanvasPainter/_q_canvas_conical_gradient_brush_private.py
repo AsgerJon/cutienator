@@ -15,13 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QCanvasBrushPrivate, QCanvasGradientBrushPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QColor
   from . import QCPaint, QCanvasPainter
@@ -56,8 +58,8 @@ class QCanvasConicalGradientBrushPrivate(QCanvasGradientBrushPrivate):
 
   Every function of Qt's QCanvasConicalGradientBrushPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'createPaint',
-  'createConicalGradient', 'clone'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'createConicalGradient', 'clone'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +68,6 @@ class QCanvasConicalGradientBrushPrivate(QCanvasGradientBrushPrivate):
     'QCanvasConicalGradientBrushPrivate::~QCanvasConicalGradientBrushPrivate(
     )': the destructor: Python removes its C++
     QCanvasConicalGradientBrushPrivate by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 6 functions Qt declares: 2 leans on 'QCanvasGradientBrushPrivate.
 
   What to expect
   --------------
@@ -85,9 +82,6 @@ class QCanvasConicalGradientBrushPrivate(QCanvasGradientBrushPrivate):
   - A function giving a QCanvasConicalGradientBrushPrivate back gives a copy
     the ritual made for Python, in a new cute
     QCanvasConicalGradientBrushPrivate.
-  - Each name of Qt's QCanvasConicalGradientBrushPrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,11 +144,14 @@ class QCanvasConicalGradientBrushPrivate(QCanvasGradientBrushPrivate):
     """
     #  QCPaint QCanvasConicalGradientBrushPrivate::createPaint(QCanvasPainter
     #      *painter) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK34QCanvasConicalGradientBrushPrivate11createPaintEP14QCa'
-        'nvasPainter',
-        self._addressOf(painter),
-    )
+        'nvasPainter')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK34QCanvasConicalGradientBrushPrivate11createPaintE'
+          'P14QCanvasPainter')
+    address = self.uglySide.call(ritual, self._addressOf(painter))
     from . import QCPaint
     return QCPaint._cuteOwning(address)
 
@@ -170,38 +167,65 @@ class QCanvasConicalGradientBrushPrivate(QCanvasGradientBrushPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasConicalGradientBrushPrivate:
+    """
+    Gives a new QCanvasConicalGradientBrushPrivate made by Qt's copy
+    constructor: a C++ QCanvasConicalGradientBrushPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QCanvasConicalGradientBrushPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasConicalGradientBrushPrivate:
+    """As '__copy__': C++ copies a QCanvasConicalGradientBrushPrivate whole."""
+    return QCanvasConicalGradientBrushPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QCanvasConicalGradientBrushPrivate::
-      QCanvasConicalGradientBrushPrivate()': leans on
-      'QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter*)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
-    - Qt's 'QCanvasConicalGradientBrushPrivate::
-      QCanvasConicalGradientBrushPrivate(const
-      QCanvasConicalGradientBrushPrivate &a0)': leans on
-      'QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter*)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+    Notes what was given, for Qt's
+    'QCanvasConicalGradientBrushPrivate::QCanvasConicalGradientBrushPrivate(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasconicalgradientbrushprivate.html
     """
-    raise NotImplementedError(
-        "'QCanvasConicalGradientBrushPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QCanvasConicalGradientBrushPrivate::QCanvasConicalGradientBrushPri"
-        "vate()': leans on "
-        "'QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter*"
-        ")', which Qt's source does not mark for use from outside Qt and "
-        "has no code for that could be taken. Qt's "
-        "'QCanvasConicalGradientBrushPrivate::QCanvasConicalGradientBrushPri"
-        "vate(const QCanvasConicalGradientBrushPrivate &a0)': leans on "
-        "'QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter*"
-        ")', which Qt's source does not mark for use from outside Qt and "
-        "has no code for that could be taken.")
+    #  QCanvasConicalGradientBrushPrivate::
+    #      QCanvasConicalGradientBrushPrivate()
+    self._noteCreation(
+        QCanvasConicalGradientBrushPrivate, lambda: Rituals.call(
+            'ritual_ZN34QCanvasConicalGradientBrushPrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, a0: QCanvasConicalGradientBrushPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasConicalGradientBrushPrivate::QCanvasConicalGradientBrushPrivate(
+    const QCanvasConicalGradientBrushPrivate &a0)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasconicalgradientbrushprivate.html
+
+    Parameters
+    ----------
+
+    a0 : QCanvasConicalGradientBrushPrivate
+      Passed on as a value: Qt reads the C++
+      QCanvasConicalGradientBrushPrivate, which stays Python's own.
+    """
+    #  QCanvasConicalGradientBrushPrivate::
+    #      QCanvasConicalGradientBrushPrivate(const
+    #      QCanvasConicalGradientBrushPrivate &a0)
+    self._noteCreation(
+        QCanvasConicalGradientBrushPrivate, lambda: Rituals.call(
+            'ritual_ZN34QCanvasConicalGradientBrushPrivateC1ERKS_',
+            self._valueOf(a0),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,7 +300,8 @@ class QCanvasConicalGradientBrushPrivate(QCanvasGradientBrushPrivate):
       no object.
     """
     #  QCanvasBrushPrivate *QCanvasConicalGradientBrushPrivate::clone()
-    address = self.uglySide.call(
-        'ritual_ZN34QCanvasConicalGradientBrushPrivate5cloneEv',
-    )
+    ritual = 'ritual_ZN34QCanvasConicalGradientBrushPrivate5cloneEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN34QCanvasConicalGradientBrushPrivate5cloneEv'
+    address = self.uglySide.call(ritual)
     return QCanvasBrushPrivate._cuteAt(address)

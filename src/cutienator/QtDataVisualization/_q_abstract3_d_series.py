@@ -189,6 +189,16 @@ class QAbstract3DSeries(QObject):
   __qt_class__ = 'QAbstract3DSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in QAbstract3DSeries, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'itemLabelFormatChanged', 'visibilityChanged', 'meshChanged',
+      'meshSmoothChanged', 'meshRotationChanged', 'userDefinedMeshChanged',
+      'colorStyleChanged', 'baseColorChanged', 'baseGradientChanged',
+      'singleHighlightColorChanged', 'singleHighlightGradientChanged',
+      'multiHighlightColorChanged', 'multiHighlightGradientChanged',
+      'nameChanged', 'itemLabelChanged', 'itemLabelVisibilityChanged',
+  )
 
   #  A C++ QAbstract3DSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

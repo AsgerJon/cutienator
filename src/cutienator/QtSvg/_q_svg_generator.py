@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtGui import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QIODevice, QRect, QRectF, QSize
   from ..QtGui import QPaintEngine, QPainter
@@ -48,7 +48,7 @@ class QSvgGenerator(QPaintDevice):
   -----------
 
   Every function of Qt's QSvgGenerator that has a ritual and that Python can
-  call so far, 19 names in all: 'title', 'setTitle', 'description',
+  call so far, 20 names in all: 'd_func', 'title', 'setTitle', 'description',
   'setDescription', 'size', 'setSize', 'viewBox', 'viewBoxF', 'setViewBox',
   'fileName', 'setFileName', 'outputDevice', 'setOutputDevice',
   'setResolution', 'resolution', 'svgVersion', 'paintEngine', 'metric',
@@ -57,10 +57,8 @@ class QSvgGenerator(QPaintDevice):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSvgGeneratorPrivate *QSvgGenerator::d_func()': gives
-    'QSvgGeneratorPrivate', which has no cute class yet.
-  - Qt's 'const QSvgGeneratorPrivate *QSvgGenerator::d_func() const': gives
-    'QSvgGeneratorPrivate', which has no cute class yet.
+  - Qt's 'const QSvgGeneratorPrivate *QSvgGenerator::d_func() const': takes
+    in Python what 'QSvgGeneratorPrivate *QSvgGenerator::d_func()' takes.
   - Qt's 'QSvgGenerator::~QSvgGenerator()': the destructor: Python never
     removes a C++ QSvgGenerator.
 
@@ -75,9 +73,6 @@ class QSvgGenerator(QPaintDevice):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgGenerator.
-  - Each name of Qt's QSvgGenerator that has no cute function yet, 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QSvgGenerator, each a class in here as in
@@ -526,6 +521,22 @@ class QSvgGenerator(QPaintDevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSvgGeneratorPrivate *QSvgGenerator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvggenerator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSvgGeneratorPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSvgGeneratorPrivate *QSvgGenerator::d_func()
+    return self.uglySide.call('ritual_ZN13QSvgGenerator6d_funcEv')
+
   @overload(QPainter)
   @overload(NoneType)
   def initPainter(self, painter: Optional[QPainter]) -> None:
@@ -546,18 +557,3 @@ class QSvgGenerator(QPaintDevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QSvgGenerator11initPainterEP8QPainter'
     self.uglySide.call(ritual, self._addressOf(painter))
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QSvgGeneratorPrivate *QSvgGenerator::d_func()': gives
-      'QSvgGeneratorPrivate', which has no cute class yet.
-    - Qt's 'const QSvgGeneratorPrivate *QSvgGenerator::d_func() const': gives
-      'QSvgGeneratorPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSvgGenerator.d_func' has no cute function yet. Qt's "
-        "'QSvgGeneratorPrivate *QSvgGenerator::d_func()': gives "
-        "'QSvgGeneratorPrivate', which has no cute class yet. Qt's 'const "
-        "QSvgGeneratorPrivate *QSvgGenerator::d_func() const': gives "
-        "'QSvgGeneratorPrivate', which has no cute class yet.")

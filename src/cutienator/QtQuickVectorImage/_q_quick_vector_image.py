@@ -183,6 +183,14 @@ class QQuickVectorImage(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVectorImage'
+  #  The signals Qt declares in QQuickVectorImage, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'fillModeChanged', 'preferredRendererTypeChanged',
+      'asynchronousShapesChanged', 'assumeTrustedSourceChanged',
+      'asynchronousChanged', 'statusChanged', 'retainWhileLoadingChanged',
+      'generatedItemChanged',
+  )
 
   #  What C++ makes a QQuickVectorImage of, unasked, where a
   #  QQuickVectorImage is taken: the one argument of each constructor Qt does

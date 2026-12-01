@@ -12,6 +12,7 @@ QQuickScrollBarPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +26,7 @@ from ..QtCore import Qt
 from . import QQuickControlPrivate, QQuickScrollBar
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from ..QtQuick import QQuickItem
@@ -54,17 +55,17 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
   -----------
 
   Every function of Qt's QQuickScrollBarPrivate that has a ritual and that
-  Python can call so far, 17 names in all: 'q_func', 'get', 'visualArea',
+  Python can call so far, 18 names in all: 'q_func', 'get', 'visualArea',
   'logicalPosition', 'setPosition', 'snapPosition', 'positionAt',
   'setInteractive', 'updateActive', 'resizeContent',
   'itemImplicitWidthChanged', 'itemImplicitHeightChanged', 'handlePress',
-  'handleMove', 'handleRelease', 'handleUngrab', 'visualAreaChange'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickScrollBarPrivate that Python can read are attributes, 15 in all:
-  'decreaseVisual', 'increaseVisual', 'size', 'position', 'stepSize',
-  'offset', 'minimumSize', 'active', 'pressed', 'moving', 'interactive',
-  'explicitInteractive', 'orientation', 'snapMode', 'policy'; see the section
-  'NAMESPACE'.
+  'handleMove', 'handleRelease', 'handleUngrab', 'visualAreaChange',
+  'updateHover'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickScrollBarPrivate that Python can read are
+  attributes, 15 in all: 'decreaseVisual', 'increaseVisual', 'size',
+  'position', 'stepSize', 'offset', 'minimumSize', 'active', 'pressed',
+  'moving', 'interactive', 'explicitInteractive', 'orientation', 'snapMode',
+  'policy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +73,6 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
   - Qt's 'const QQuickScrollBar *QQuickScrollBarPrivate::q_func() const':
     takes in Python what 'QQuickScrollBar *QQuickScrollBarPrivate::q_func()'
     takes.
-  - Qt's 'void QQuickScrollBarPrivate::updateHover(const QPointF &pos,
-    std::optional<bool> newHoverState)': takes a type Python has no way to
-    hand over yet.
 
   What to expect
   --------------
@@ -87,9 +85,6 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickScrollBarPrivate.
-  - Each name of Qt's QQuickScrollBarPrivate that has no cute function yet,
-    'updateHover', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The classes Qt writes inside QQuickScrollBarPrivate, each a class in
@@ -1170,15 +1165,38 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
         self._valueOf(newVisualArea), self._valueOf(oldVisualArea),
     )
 
-  @staticmethod
-  def updateHover(*__, **_) -> Never:
+  @overload(QPointF)
+  @overload(QPointF, bool)
+  @overload(QPointF, NoneType)
+  def updateHover(
+      self,
+      pos: QPointF,
+      newHoverState: Optional[bool] = None,
+  ) -> None:
     """
-    Qt's 'void QQuickScrollBarPrivate::updateHover(const QPointF &pos,
-    std::optional<bool> newHoverState)': takes a type Python has no way to
-    hand over yet.
+    Calls Qt's 'void QQuickScrollBarPrivate::updateHover(const QPointF &pos,
+    std::optional<bool> newHoverState)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickscrollbarprivate.html#updateHover
+
+    Parameters
+    ----------
+
+    pos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    newHoverState : Optional[bool]
+      Passed on as it is. None is passed on as no value. May be left out, as
+      in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickScrollBarPrivate.updateHover' has no cute function yet. "
-        "Qt's 'void QQuickScrollBarPrivate::updateHover(const QPointF &pos, "
-        "std::optional<bool> newHoverState)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QQuickScrollBarPrivate::updateHover(const QPointF &pos,
+    #      std::optional<bool> newHoverState)
+    newHoverState = self._memoryOf(
+        None if newHoverState is None else [newHoverState], ctypes.c_bool)
+    self.uglySide.call(
+        'ritual_ZN22QQuickScrollBarPrivate11updateHoverERK7QPointFSt8option'
+        'alIbE',
+        self._valueOf(pos, 'QPointF'), newHoverState[0],
+    )

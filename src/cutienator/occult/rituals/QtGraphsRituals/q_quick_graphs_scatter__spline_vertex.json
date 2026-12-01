@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphsscatter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN19QQuickGraphsScatter12SplineVertexC1Ev": ["address"],
+    "ritual_get_19QQuickGraphsScatter12SplineVertex8position": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12SplineVertex8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12SplineVertex2uv": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12SplineVertex2uv": [
+      "nothing", "address", "address"
+    ]
+  }
+}

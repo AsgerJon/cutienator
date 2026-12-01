@@ -39,15 +39,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QChar that has a ritual and that Python can call so
-  far, 55 names in all: 'fromUcs2', 'category', 'direction', 'joiningType',
+  far, 57 names in all: 'fromUcs2', 'category', 'direction', 'joiningType',
   'combiningClass', 'mirroredChar', 'hasMirrored', 'decomposition',
   'decompositionTag', 'digitValue', 'toLower', 'toUpper', 'toTitleCase',
-  'toCaseFolded', 'script', 'unicodeVersion', 'unicode', 'isNull', 'isPrint',
-  'isSpace', 'isMark', 'isPunct', 'isSymbol', 'isLetter', 'isNumber',
-  'isLetterOrNumber', 'isDigit', 'isLower', 'isUpper', 'isTitleCase',
-  'isNonCharacter', 'isHighSurrogate', 'isLowSurrogate', 'isSurrogate',
-  'cell', 'row', 'setCell', 'setRow', 'requiresSurrogates',
-  'surrogateToUcs4', 'highSurrogate', 'lowSurrogate',
+  'toCaseFolded', 'script', 'unicodeVersion', 'toLatin1', 'unicode',
+  'fromLatin1', 'isNull', 'isPrint', 'isSpace', 'isMark', 'isPunct',
+  'isSymbol', 'isLetter', 'isNumber', 'isLetterOrNumber', 'isDigit',
+  'isLower', 'isUpper', 'isTitleCase', 'isNonCharacter', 'isHighSurrogate',
+  'isLowSurrogate', 'isSurrogate', 'cell', 'row', 'setCell', 'setRow',
+  'requiresSurrogates', 'surrogateToUcs4', 'highSurrogate', 'lowSurrogate',
   'currentUnicodeVersion', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
   '__ge__', 'isSpace_helper', 'isLetter_helper', 'isNumber_helper',
   'isLetterOrNumber_helper', 'equal_helper', 'compare_helper'. It can be made
@@ -58,9 +58,6 @@ class QChar(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char QChar::toLatin1() const': gives a single letter as C has it.
-  - Qt's 'QChar QChar::fromLatin1(char c)': takes a single letter as C has
-    it.
   - Qt's 'bool operator==(const QChar &lhs, const std::nullptr_t &rhs)': an
     operator Python has no name for.
   - Qt's 'bool operator!=(const QChar &lhs, const std::nullptr_t &rhs)': an
@@ -106,9 +103,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QChar back gives a copy the ritual made for Python,
     in a new cute QChar.
-  - Each name of Qt's QChar that has no cute function yet, 'fromLatin1',
-    'fromUcs4', 'toLatin1', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QChar that has no cute function yet, 'fromUcs4', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QChar, each a class in here as in C++, and
@@ -502,6 +498,33 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  QChar QChar::fromUcs2(char16_t c)
     address = Rituals.call('ritual_ZN5QChar8fromUcs2EDs', c)
+    return QChar._cuteOwning(address)
+
+  @staticmethod
+  @overload(str)
+  def fromLatin1(c: str) -> QChar:
+    """
+    Calls Qt's 'QChar QChar::fromLatin1(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#fromLatin1
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QChar
+      A new cute QChar around the copy Qt gave back. Python owns it.
+    """
+    #  QChar QChar::fromLatin1(char c)
+    address = Rituals.call(
+        'ritual_ZN5QChar10fromLatin1Ec', c.encode('latin-1'),
+    )
     return QChar._cuteOwning(address)
 
   @staticmethod
@@ -1331,6 +1354,22 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'ritual_ZN5QChar14unicodeVersionEDi', ucs4,
     ))
 
+  def toLatin1(self) -> str:
+    """
+    Calls Qt's 'char QChar::toLatin1() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#toLatin1
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QChar::toLatin1() const
+    letter = self.uglySide.call('ritual_ZNK5QChar8toLatin1Ev')
+    return letter.decode('latin-1')
+
   def unicode(self) -> int:
     """
     Calls Qt's 'char16_t QChar::unicode() const'.
@@ -2110,16 +2149,6 @@ class QChar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def fromLatin1(*__, **_) -> Never:
-    """
-    Qt's 'QChar QChar::fromLatin1(char c)': takes a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QChar.fromLatin1' has no cute function yet. Qt's 'QChar "
-        "QChar::fromLatin1(char c)': takes a single letter as C has it.")
-
-  @staticmethod
   def fromUcs4(*__, **_) -> Never:
     """
     Qt's 'R QChar::fromUcs4(char32_t c)': the compiler refuses its ritual as
@@ -2129,12 +2158,3 @@ class QChar(CuteMixin, metaclass=MetaCute):
         "'QChar.fromUcs4' has no cute function yet. Qt's 'R "
         "QChar::fromUcs4(char32_t c)': the compiler refuses its ritual as "
         "it would be written here: unknown type name 'R'.")
-
-  @staticmethod
-  def toLatin1(*__, **_) -> Never:
-    """
-    Qt's 'char QChar::toLatin1() const': gives a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QChar.toLatin1' has no cute function yet. Qt's 'char "
-        "QChar::toLatin1() const': gives a single letter as C has it.")

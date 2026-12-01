@@ -130,6 +130,15 @@ class QQuickTextControl(QInputControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextControl'
+  #  The signals Qt declares in QQuickTextControl, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'preeditTextChanged', 'contentsChange', 'undoAvailable',
+      'redoAvailable', 'currentCharFormatChanged', 'copyAvailable',
+      'selectionChanged', 'cursorPositionChanged', 'overwriteModeChanged',
+      'updateCursorRequest', 'updateRequest', 'cursorRectangleChanged',
+      'linkActivated', 'linkHovered', 'markerClicked', 'markerHovered',
+  )
 
   #  A C++ QQuickTextControl Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1467,15 +1476,15 @@ class QQuickTextControl(QInputControl):
   def setCursorVisible(*__, **_) -> Never:
     """
     Qt's 'void QQuickTextControl::setCursorVisible(bool visible)': leans on
-    'QQuickTextControl::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    'QQuickTextControl::updateCursorRequest()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickTextControl.setCursorVisible' has no cute function yet. "
         "Qt's 'void QQuickTextControl::setCursorVisible(bool visible)': "
-        "leans on 'QQuickTextControl::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on 'QQuickTextControl::updateCursorRequest()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setCursorWidth(*__, **_) -> Never:
@@ -1546,7 +1555,7 @@ class QQuickTextControl(QInputControl):
     """
     Qt's 'void
     QQuickTextControl::setTextInteractionFlags(Qt::TextInteractionFlags
-    flags)': leans on 'QQuickTextControl::staticMetaObject', which Qt's
+    flags)': leans on 'QQuickTextControl::updateCursorRequest()', which Qt's
     source does not mark for use from outside Qt and has no code for that
     could be taken.
     """
@@ -1554,9 +1563,9 @@ class QQuickTextControl(QInputControl):
         "'QQuickTextControl.setTextInteractionFlags' has no cute function "
         "yet. Qt's 'void "
         "QQuickTextControl::setTextInteractionFlags(Qt::TextInteractionFlags"
-        " flags)': leans on 'QQuickTextControl::staticMetaObject', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        " flags)': leans on 'QQuickTextControl::updateCursorRequest()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def updateCursorRectangle(*__, **_) -> Never:

@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QByteArray
 else:
@@ -43,13 +43,15 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRingBuffer that has a ritual and that Python can
-  call so far, 16 names in all: 'setChunkSize', 'chunkSize',
+  call so far, 24 names in all: 'setChunkSize', 'chunkSize',
   'nextDataBlockSize', 'readPointer', 'readPointerAtPosition', 'free',
-  'truncate', 'chop', 'isEmpty', 'getChar', 'size', 'clear', 'read',
-  'append', 'skip', 'canReadLine'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QRingBuffer that Python can read are
-  attributes, 3 in all: 'buffers', 'bufferSize', 'basicBlockSize'; see the
-  section 'NAMESPACE'.
+  'reserve', 'reserveFront', 'truncate', 'chop', 'isEmpty', 'getChar',
+  'putChar', 'ungetChar', 'size', 'clear', 'indexOf', 'read', 'peek',
+  'append', 'skip', 'readLineWithoutTerminatingNull', 'readLine',
+  'canReadLine'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QRingBuffer that Python can read are attributes, 3 in
+  all: 'buffers', 'bufferSize', 'basicBlockSize'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,32 +60,8 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QRingBuffer &QRingBuffer::operator=(QRingBuffer &&a0)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'char *QRingBuffer::reserve(qint64 bytes)': gives 'char', which has
-    no cute class yet.
-  - Qt's 'char *QRingBuffer::reserveFront(qint64 bytes)': gives 'char', which
-    has no cute class yet.
-  - Qt's 'void QRingBuffer::putChar(char c)': takes a single letter as C has
-    it.
-  - Qt's 'void QRingBuffer::ungetChar(char c)': takes a single letter as C
-    has it.
-  - Qt's 'qint64 QRingBuffer::indexOf(char c) const': takes a single letter
-    as C has it.
-  - Qt's 'qint64 QRingBuffer::indexOf(char c, qint64 maxLength, qint64 pos)
-    const': takes a single letter as C has it.
-  - Qt's 'qint64 QRingBuffer::read(char *data, qint64 maxLength)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'qint64 QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos)
-    const': takes the address of numbers Qt writes, 'char', and Python cannot
-    know how many Qt writes there.
   - Qt's 'void QRingBuffer::append(QByteArray &&qba)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char *data,
-    qint64 maxLength)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-  - Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
 
   What has no ritual
   ------------------
@@ -101,10 +79,6 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRingBuffer.
-  - Each name of Qt's QRingBuffer that has no cute function yet, 'indexOf',
-    'peek', 'putChar', 'readLine', 'readLineWithoutTerminatingNull',
-    'reserve', 'reserveFront', 'ungetChar', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +233,86 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     #  qint64 QRingBuffer::size() const
     return self.uglySide.call('ritual_ZNK11QRingBuffer4sizeEv')
 
+  @overload(str)
+  def indexOf(self, c: str) -> int:
+    """
+    Calls Qt's 'qint64 QRingBuffer::indexOf(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#indexOf
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  qint64 QRingBuffer::indexOf(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK11QRingBuffer7indexOfEc', c.encode('latin-1'),
+    )
+
+  @overload(str, int)
+  @overload(str, int, int)
+  def indexOf(self, c: str, maxLength: int, pos: int = 0) -> int:
+    """
+    Calls Qt's 'qint64 QRingBuffer::indexOf(char c, qint64 maxLength, qint64
+    pos) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#indexOf
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    maxLength : int
+      Passed on as it is.
+
+    pos : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  qint64 QRingBuffer::indexOf(char c, qint64 maxLength, qint64 pos)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK11QRingBuffer7indexOfEcxx',
+        c.encode('latin-1'), maxLength, pos,
+    )
+
+  @overload(object, int)
+  @overload(object, int, int)
+  def peek(self, data: object, maxLength: int, pos: int = 0) -> int:
+    """
+    Calls Qt's 'qint64 QRingBuffer::peek(char *data, qint64 maxLength, qint64
+    pos) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#peek
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxLength : int
+      Passed on as it is.
+
+    pos : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  qint64 QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos)
+    #      const
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QRingBuffer4peekEPcxx', data[0], maxLength, pos,
+    )
+
   def canReadLine(self) -> bool:
     """
     Calls Qt's 'bool QRingBuffer::canReadLine() const'.
@@ -395,6 +449,54 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN11QRingBuffer4freeEx', bytes)
 
   @overload(int)
+  def reserve(self, bytes: int) -> Optional[int]:
+    """
+    Calls Qt's 'char *QRingBuffer::reserve(qint64 bytes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#reserve
+
+    Parameters
+    ----------
+
+    bytes : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QRingBuffer::reserve(qint64 bytes)
+    return self.uglySide.call('ritual_ZN11QRingBuffer7reserveEx', bytes)
+
+  @overload(int)
+  def reserveFront(self, bytes: int) -> Optional[int]:
+    """
+    Calls Qt's 'char *QRingBuffer::reserveFront(qint64 bytes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#reserveFront
+
+    Parameters
+    ----------
+
+    bytes : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QRingBuffer::reserveFront(qint64 bytes)
+    return self.uglySide.call(
+        'ritual_ZN11QRingBuffer12reserveFrontEx', bytes,
+    )
+
+  @overload(int)
   def truncate(self, pos: int) -> None:
     """
     Calls Qt's 'void QRingBuffer::truncate(qint64 pos)'.
@@ -435,6 +537,44 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     #  int QRingBuffer::getChar()
     return self.uglySide.call('ritual_ZN11QRingBuffer7getCharEv')
 
+  @overload(str)
+  def putChar(self, c: str) -> None:
+    """
+    Calls Qt's 'void QRingBuffer::putChar(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#putChar
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QRingBuffer::putChar(char c)
+    self.uglySide.call(
+        'ritual_ZN11QRingBuffer7putCharEc', c.encode('latin-1'),
+    )
+
+  @overload(str)
+  def ungetChar(self, c: str) -> None:
+    """
+    Calls Qt's 'void QRingBuffer::ungetChar(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#ungetChar
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QRingBuffer::ungetChar(char c)
+    self.uglySide.call(
+        'ritual_ZN11QRingBuffer9ungetCharEc', c.encode('latin-1'),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QRingBuffer::clear()'.
@@ -444,6 +584,7 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     #  void QRingBuffer::clear()
     self.uglySide.call('ritual_ZN11QRingBuffer5clearEv')
 
+  @overload()
   def read(self) -> QByteArray:
     """
     Calls Qt's 'QByteArray QRingBuffer::read()'.
@@ -460,6 +601,32 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN11QRingBuffer4readEv')
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(object, int)
+  def read(self, data: object, maxLength: int) -> int:
+    """
+    Calls Qt's 'qint64 QRingBuffer::read(char *data, qint64 maxLength)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxLength : int
+      Passed on as it is.
+    """
+    #  qint64 QRingBuffer::read(char *data, qint64 maxLength)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN11QRingBuffer4readEPcx', data[0], maxLength,
+    )
 
   @overload(bytes)
   def append(self, data: bytes) -> None:
@@ -513,98 +680,62 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     #  qint64 QRingBuffer::skip(qint64 length)
     return self.uglySide.call('ritual_ZN11QRingBuffer4skipEx', length)
 
-  @staticmethod
-  def indexOf(*__, **_) -> Never:
+  @overload(object, int)
+  def readLineWithoutTerminatingNull(
+      self,
+      data: object,
+      maxLength: int,
+  ) -> int:
     """
-    - Qt's 'qint64 QRingBuffer::indexOf(char c) const': takes a single letter
-      as C has it.
-    - Qt's 'qint64 QRingBuffer::indexOf(char c, qint64 maxLength, qint64 pos)
-      const': takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.indexOf' has no cute function yet. Qt's 'qint64 "
-        "QRingBuffer::indexOf(char c) const': takes a single letter as C "
-        "has it. Qt's 'qint64 QRingBuffer::indexOf(char c, qint64 "
-        "maxLength, qint64 pos) const': takes a single letter as C has it.")
+    Calls Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char
+    *data, qint64 maxLength)'.
 
-  @staticmethod
-  def peek(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos)
-    const': takes the address of numbers Qt writes, 'char', and Python cannot
-    know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.peek' has no cute function yet. Qt's 'qint64 "
-        "QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos) "
-        "const': takes the address of numbers Qt writes, 'char', and Python "
-        "cannot know how many Qt writes there.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qringbuffer.html#readLineWithoutTerminatingNull
 
-  @staticmethod
-  def putChar(*__, **_) -> Never:
-    """
-    Qt's 'void QRingBuffer::putChar(char c)': takes a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.putChar' has no cute function yet. Qt's 'void "
-        "QRingBuffer::putChar(char c)': takes a single letter as C has it.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def readLine(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.readLine' has no cute function yet. Qt's 'qint64 "
-        "QRingBuffer::readLine(char *data, qint64 maxLength)': takes the "
-        "address of numbers Qt writes, 'char', and Python cannot know how "
-        "many Qt writes there.")
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
 
-  @staticmethod
-  def readLineWithoutTerminatingNull(*__, **_) -> Never:
+    maxLength : int
+      Passed on as it is.
     """
-    Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char *data,
-    qint64 maxLength)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.readLineWithoutTerminatingNull' has no cute function "
-        "yet. Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char "
-        "*data, qint64 maxLength)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")
+    #  qint64 QRingBuffer::readLineWithoutTerminatingNull(char *data, qint64
+    #      maxLength)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN11QRingBuffer30readLineWithoutTerminatingNullEPcx',
+        data[0], maxLength,
+    )
 
-  @staticmethod
-  def reserve(*__, **_) -> Never:
+  @overload(object, int)
+  def readLine(self, data: object, maxLength: int) -> int:
     """
-    Qt's 'char *QRingBuffer::reserve(qint64 bytes)': gives 'char', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.reserve' has no cute function yet. Qt's 'char "
-        "*QRingBuffer::reserve(qint64 bytes)': gives 'char', which has no "
-        "cute class yet.")
+    Calls Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)'.
 
-  @staticmethod
-  def reserveFront(*__, **_) -> Never:
-    """
-    Qt's 'char *QRingBuffer::reserveFront(qint64 bytes)': gives 'char', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.reserveFront' has no cute function yet. Qt's 'char "
-        "*QRingBuffer::reserveFront(qint64 bytes)': gives 'char', which has "
-        "no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qringbuffer.html#readLine
 
-  @staticmethod
-  def ungetChar(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxLength : int
+      Passed on as it is.
     """
-    Qt's 'void QRingBuffer::ungetChar(char c)': takes a single letter as C
-    has it.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.ungetChar' has no cute function yet. Qt's 'void "
-        "QRingBuffer::ungetChar(char c)': takes a single letter as C has it."
+    #  qint64 QRingBuffer::readLine(char *data, qint64 maxLength)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN11QRingBuffer8readLineEPcx', data[0], maxLength,
     )

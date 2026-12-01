@@ -21,6 +21,11 @@ from worktoy.waitaminute import TypeException
 from ..occult import Rituals
 from ..QtCore import Qt, QObjectPrivate
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from . import QQmlSorterBase
+
 
 class QQmlSorterBasePrivate(QObjectPrivate):
   """
@@ -33,18 +38,18 @@ class QQmlSorterBasePrivate(QObjectPrivate):
   What exists
   -----------
 
-  No function of Qt's QQmlSorterBasePrivate yet. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QQmlSorterBasePrivate
-  that Python can read are attributes, 4 in all: 'm_enabled', 'm_sortOrder',
-  'm_sorterPriority', 'm_sortColumn'; see the section 'NAMESPACE'.
+  Every function of Qt's QQmlSorterBasePrivate that has a ritual and that
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlSorterBasePrivate that Python can read are attributes, 4 in all:
+  'm_enabled', 'm_sortOrder', 'm_sorterPriority', 'm_sortColumn'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlSorterBase *QQmlSorterBasePrivate::q_func()': gives
-    'QQmlSorterBase', which has no cute class yet.
-  - Qt's 'const QQmlSorterBase *QQmlSorterBasePrivate::q_func() const': gives
-    'QQmlSorterBase', which has no cute class yet.
+  - Qt's 'const QQmlSorterBase *QQmlSorterBasePrivate::q_func() const': takes
+    in Python what 'QQmlSorterBase *QQmlSorterBasePrivate::q_func()' takes.
   - Qt's 'QQmlSorterBasePrivate::~QQmlSorterBasePrivate()': the destructor:
     Python never removes a C++ QQmlSorterBasePrivate.
 
@@ -235,3 +240,21 @@ class QQmlSorterBasePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def q_func(self) -> Optional[QQmlSorterBase]:
+    """
+    Calls Qt's 'QQmlSorterBase *QQmlSorterBasePrivate::q_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsorterbaseprivate.html#q_func
+
+    Returns
+    -------
+
+    Optional[QQmlSorterBase]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlSorterBase *QQmlSorterBasePrivate::q_func()
+    address = self.uglySide.call('ritual_ZN21QQmlSorterBasePrivate6q_funcEv')
+    from . import QQmlSorterBase
+    return QQmlSorterBase._cuteAt(address)

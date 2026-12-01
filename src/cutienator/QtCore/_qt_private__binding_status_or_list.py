@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QBindingStatus, QObject
 else:
@@ -45,27 +45,17 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::BindingStatusOrList that has a ritual and
-  that Python can call so far, 8 names in all:
+  that Python can call so far, 11 names in all:
   'addObjectUnlessAlreadyStatus', 'removeObject', 'setStatusAndClearList',
-  'isBindingStatus', 'isList', 'isNull', 'bindingStatus',
-  'encodeBindingStatus'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'isBindingStatus', 'isList', 'isNull', 'bindingStatus', 'list',
+  'decodeList', 'encodeBindingStatus', 'encodeList'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtPrivate::BindingStatusOrList::BindingStatusOrList(List *list)':
-    names 'QtPrivate::BindingStatusOrList::List', which has no cute class
-    yet.
   - Qt's 'QtPrivate::BindingStatusOrList::~BindingStatusOrList()': the
     destructor: Python never removes a C++ QtPrivate::BindingStatusOrList.
-  - Qt's 'List *QtPrivate::BindingStatusOrList::list() const': gives
-    'std::vector<QObject *>', which has no cute class yet.
-  - Qt's 'List *QtPrivate::BindingStatusOrList::decodeList(quintptr ptr)':
-    gives 'std::vector<QObject *>', which has no cute class yet.
-  - Qt's 'quintptr QtPrivate::BindingStatusOrList::encodeList(List *list)':
-    names 'QtPrivate::BindingStatusOrList::List', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -83,9 +73,6 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtPrivate::BindingStatusOrList.
-  - Each name of Qt's QtPrivate::BindingStatusOrList that has no cute
-    function yet, 'decodeList', 'encodeList', 'list', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +141,34 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(int)
+  def decodeList(ptr: int) -> Optional[int]:
+    """
+    Calls Qt's 'List *QtPrivate::BindingStatusOrList::decodeList(quintptr
+    ptr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-bindingstatusorlist.html#decodeList
+
+    Parameters
+    ----------
+
+    ptr : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::BindingStatusOrList::List *',
+      as a number; None when Qt gave back no address.
+    """
+    #  List *QtPrivate::BindingStatusOrList::decodeList(quintptr ptr)
+    return Rituals.call(
+        'ritual_ZN9QtPrivate19BindingStatusOrList10decodeListEy', ptr,
+    )
+
+  @staticmethod
   @overload(QBindingStatus)
   @overload(NoneType)
   def encodeBindingStatus(status: Optional[QBindingStatus]) -> int:
@@ -179,6 +194,32 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate19BindingStatusOrList19encodeBindingStatusEP14Q'
         'BindingStatus',
         CuteMixin._addressOf(status),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def encodeList(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'quintptr QtPrivate::BindingStatusOrList::encodeList(List
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-bindingstatusorlist.html#encodeList
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QtPrivate::BindingStatusOrList::List', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  quintptr QtPrivate::BindingStatusOrList::encodeList(List *list)
+    return Rituals.call(
+        'ritual_ZN9QtPrivate19BindingStatusOrList10encodeListEPSt6vectorIP7'
+        'QObjectSaIS3_EE',
+        list,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +263,25 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     )
     from . import QBindingStatus
     return QBindingStatus._cuteAt(address)
+
+  def list(self) -> Optional[int]:
+    """
+    Calls Qt's 'List *QtPrivate::BindingStatusOrList::list() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-bindingstatusorlist.html#list
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::BindingStatusOrList::List *',
+      as a number; None when Qt gave back no address.
+    """
+    #  List *QtPrivate::BindingStatusOrList::list() const
+    return self.uglySide.call(
+        'ritual_ZNK9QtPrivate19BindingStatusOrList4listEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,6 +365,31 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
         self._addressOf(status),
     ))
 
+  @overload(int)
+  def __init__(self, list: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::BindingStatusOrList::BindingStatusOrList(List *list)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-bindingstatusorlist.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QtPrivate::BindingStatusOrList::List', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  QtPrivate::BindingStatusOrList::BindingStatusOrList(List *list)
+    self._noteCreation(BindingStatusOrList, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate19BindingStatusOrListC1EPSt6vectorIP7QObjectSaI'
+        'S3_EE',
+        list,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,40 +471,3 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate19BindingStatusOrList12removeObjectEP7QObject',
         self._addressOf(object, 'QObject'),
     )
-
-  @staticmethod
-  def decodeList(*__, **_) -> Never:
-    """
-    Qt's 'List *QtPrivate::BindingStatusOrList::decodeList(quintptr ptr)':
-    gives 'std::vector<QObject *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.BindingStatusOrList.decodeList' has no cute function "
-        "yet. Qt's 'List "
-        "*QtPrivate::BindingStatusOrList::decodeList(quintptr ptr)': gives "
-        "'std::vector<QObject *>', which has no cute class yet.")
-
-  @staticmethod
-  def encodeList(*__, **_) -> Never:
-    """
-    Qt's 'quintptr QtPrivate::BindingStatusOrList::encodeList(List *list)':
-    names 'QtPrivate::BindingStatusOrList::List', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.BindingStatusOrList.encodeList' has no cute function "
-        "yet. Qt's 'quintptr "
-        "QtPrivate::BindingStatusOrList::encodeList(List *list)': names "
-        "'QtPrivate::BindingStatusOrList::List', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def list(*__, **_) -> Never:
-    """
-    Qt's 'List *QtPrivate::BindingStatusOrList::list() const': gives
-    'std::vector<QObject *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.BindingStatusOrList.list' has no cute function yet. "
-        "Qt's 'List *QtPrivate::BindingStatusOrList::list() const': gives "
-        "'std::vector<QObject *>', which has no cute class yet.")

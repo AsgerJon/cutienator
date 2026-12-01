@@ -1581,52 +1581,57 @@ typedef const QRect * (*CuteQHeaderViewPrivateCall9)(const void *, const QRect *
 typedef void (*CuteQHeaderViewPrivateCall10)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQHeaderViewPrivateCall11)(const void *, QStyleOptionViewItem *, const QModelIndex *, int *);
+#if QT_CONFIG(draganddrop)
+typedef int (*CuteQHeaderViewPrivateCall11)(const void *, const QPoint *, const QRect *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQHeaderViewPrivateCall12)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQHeaderViewPrivateCall12)(const void *, QStyleOptionViewItem *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef bool (*CuteQHeaderViewPrivateCall13)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQHeaderViewPrivateCall13)(const void *, const QModelIndex *, int *);
+typedef int (*CuteQHeaderViewPrivateCall14)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
-typedef const QPoint * (*CuteQHeaderViewPrivateCall14)(const void *, int *);
+typedef const QPoint * (*CuteQHeaderViewPrivateCall15)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
-typedef const QRect * (*CuteQHeaderViewPrivateCall15)(const void *, const QModelIndex *, int *);
+typedef const QRect * (*CuteQHeaderViewPrivateCall16)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
-typedef void (*CuteQHeaderViewPrivateCall16)(const void *, int, int, int *);
+typedef void (*CuteQHeaderViewPrivateCall17)(const void *, int, int, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
-typedef bool (*CuteQHeaderViewPrivateCall17)(const void *, const QPoint *, int *);
+typedef bool (*CuteQHeaderViewPrivateCall18)(const void *, const QPoint *, int *);
 #endif  // QT_CONFIG(scrollarea)
-typedef void (*CuteQHeaderViewPrivateCall18)(const void *, bool, int *);
-typedef void (*CuteQHeaderViewPrivateCall19)(const void *, int, int *);
-typedef void (*CuteQHeaderViewPrivateCall20)(const void *, int *);
+typedef void (*CuteQHeaderViewPrivateCall19)(const void *, bool, int *);
+typedef void (*CuteQHeaderViewPrivateCall20)(const void *, int, int *);
 typedef void (*CuteQHeaderViewPrivateCall21)(const void *, int *);
-typedef void * (*CuteQHeaderViewPrivateCall22)(const void *, int *);
-typedef const QPlatformBackingStoreRhiConfig * (*CuteQHeaderViewPrivateCall23)(const void *, int *);
-typedef const QWidgetPrivate::TextureData * (*CuteQHeaderViewPrivateCall24)(const void *, int *);
-typedef int (*CuteQHeaderViewPrivateCall25)(const void *, int *);
-typedef const QImage * (*CuteQHeaderViewPrivateCall26)(const void *, int *);
-typedef void (*CuteQHeaderViewPrivateCall27)(const void *, int *);
+typedef void (*CuteQHeaderViewPrivateCall22)(const void *, int *);
+typedef void * (*CuteQHeaderViewPrivateCall23)(const void *, int *);
+typedef const QPlatformBackingStoreRhiConfig * (*CuteQHeaderViewPrivateCall24)(const void *, int *);
+typedef const QWidgetPrivate::TextureData * (*CuteQHeaderViewPrivateCall25)(const void *, int *);
+typedef int (*CuteQHeaderViewPrivateCall26)(const void *, int *);
+typedef const QImage * (*CuteQHeaderViewPrivateCall27)(const void *, int *);
 typedef void (*CuteQHeaderViewPrivateCall28)(const void *, int *);
 typedef void (*CuteQHeaderViewPrivateCall29)(const void *, int *);
 typedef void (*CuteQHeaderViewPrivateCall30)(const void *, int *);
 typedef void (*CuteQHeaderViewPrivateCall31)(const void *, int *);
 typedef void (*CuteQHeaderViewPrivateCall32)(const void *, int *);
 typedef void (*CuteQHeaderViewPrivateCall33)(const void *, int *);
-typedef bool (*CuteQHeaderViewPrivateCall34)(const void *, int *);
+typedef void (*CuteQHeaderViewPrivateCall34)(const void *, int *);
 typedef bool (*CuteQHeaderViewPrivateCall35)(const void *, int *);
+typedef bool (*CuteQHeaderViewPrivateCall36)(const void *, int *);
 class CuteQHeaderViewPrivate : public QHeaderViewPrivate {
 public:
   using QHeaderViewPrivate::QHeaderViewPrivate;
-  void *taken[36] = {};
+  void *taken[37] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -1696,21 +1701,29 @@ public:
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK24QAbstractItemViewPrivate25adjustViewOptionsForIndexEP20QStyleOptionViewItemRK11QModelIndex")) {
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZNK24QAbstractItemViewPrivate8positionERK6QPointRK5QRectRK11QModelIndex")) {
       taken[11] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZNK24QAbstractItemViewPrivate25adjustViewOptionsForIndexEP20QStyleOptionViewItemRK11QModelIndex")) {
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZNK24QAbstractItemViewPrivate16selectionAllowedERK11QModelIndex")) {
-      taken[12] = call;
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZNK24QAbstractItemViewPrivate20accessibleChildIndexERK11QModelIndex")) {
-      taken[13] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -1718,99 +1731,99 @@ public:
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZNK26QAbstractScrollAreaPrivate14contentsOffsetEv")) {
-      taken[14] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZNK24QAbstractItemViewPrivate10visualRectERK11QModelIndex")) {
-      taken[15] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN26QAbstractScrollAreaPrivate22scrollBarPolicyChangedEN2Qt11OrientationENS0_15ScrollBarPolicyE")) {
-      taken[16] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZNK26QAbstractScrollAreaPrivate19canStartScrollingAtERK6QPoint")) {
-      taken[17] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN14QWidgetPrivate10setVisibleEb")) {
-      taken[18] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate14setWindowFlagsE6QFlagsIN2Qt10WindowTypeEE")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate14aboutToDestroyEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate14setWindowFlagsE6QFlagsIN2Qt10WindowTypeEE")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate8recreateEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate14aboutToDestroyEv")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate11focusObjectEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate8recreateEv")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QWidgetPrivate9rhiConfigEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate11focusObjectEv")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK14QWidgetPrivate7textureEv")) {
+    if (!std::strcmp(key, "_ZNK14QWidgetPrivate9rhiConfigEv")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate16textureListFlagsEv")) {
+    if (!std::strcmp(key, "_ZNK14QWidgetPrivate7textureEv")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate15grabFramebufferEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate16textureListFlagsEv")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate25beginBackingStorePaintingEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate15grabFramebufferEv")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate23endBackingStorePaintingEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate25beginBackingStorePaintingEv")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate12beginComposeEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate23endBackingStorePaintingEv")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate10endComposeEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate12beginComposeEv")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate29initializeViewportFramebufferEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate10endComposeEv")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate25resizeViewportFramebufferEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate29initializeViewportFramebufferEv")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate14resolveSamplesEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate25resizeViewportFramebufferEv")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate15isStereoEnabledEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate14resolveSamplesEv")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWidgetPrivate24toggleStereoTargetBufferEv")) {
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate15isStereoEnabledEv")) {
       taken[35] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QWidgetPrivate24toggleStereoTargetBufferEv")) {
+      taken[36] = call;
       return true;
     }
     return false;
@@ -1993,14 +2006,34 @@ public:
 #endif  // QT_CONFIG(itemviews)
 
 #if QT_CONFIG(itemviews)
+#if QT_CONFIG(draganddrop)
+  //  QAbstractItemView::DropIndicatorPosition
+  //      QAbstractItemViewPrivate::position(const QPoint &pos, const QRect
+  //      &rect, const QModelIndex &idx) const
+  QAbstractItemView::DropIndicatorPosition position(
+      const QPoint &pos,
+      const QRect &rect,
+      const QModelIndex &idx) const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQHeaderViewPrivateCall11 call = reinterpret_cast<CuteQHeaderViewPrivateCall11>(taken[11]);
+      int given = call(this, &pos, &rect, &idx, &handled);
+      if (handled) return static_cast<QAbstractItemView::DropIndicatorPosition>(given);
+    }
+    return QAbstractItemViewPrivate::position(pos, rect, idx);
+  }
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
   //  void QAbstractItemViewPrivate::adjustViewOptionsForIndex(QStyleOption
   //      ViewItem *a0, const QModelIndex &a1) const
   void adjustViewOptionsForIndex(
       QStyleOptionViewItem *a0,
       const QModelIndex &a1) const override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall11 call = reinterpret_cast<CuteQHeaderViewPrivateCall11>(taken[11]);
+      CuteQHeaderViewPrivateCall12 call = reinterpret_cast<CuteQHeaderViewPrivateCall12>(taken[12]);
       call(this, a0, &a1, &handled);
       if (handled) return;
     }
@@ -2012,9 +2045,9 @@ public:
   //  bool QAbstractItemViewPrivate::selectionAllowed(const QModelIndex
   //      &index) const
   bool selectionAllowed(const QModelIndex &index) const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall12 call = reinterpret_cast<CuteQHeaderViewPrivateCall12>(taken[12]);
+      CuteQHeaderViewPrivateCall13 call = reinterpret_cast<CuteQHeaderViewPrivateCall13>(taken[13]);
       bool given = call(this, &index, &handled);
       if (handled) return given;
     }
@@ -2027,9 +2060,9 @@ public:
   //  int QAbstractItemViewPrivate::accessibleChildIndex(const QModelIndex
   //      &index) const
   int accessibleChildIndex(const QModelIndex &index) const override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall13 call = reinterpret_cast<CuteQHeaderViewPrivateCall13>(taken[13]);
+      CuteQHeaderViewPrivateCall14 call = reinterpret_cast<CuteQHeaderViewPrivateCall14>(taken[14]);
       int given = call(this, &index, &handled);
       if (handled) return given;
     }
@@ -2042,9 +2075,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  QPoint QAbstractItemViewPrivate::contentsOffset() const
   QPoint contentsOffset() const override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall14 call = reinterpret_cast<CuteQHeaderViewPrivateCall14>(taken[14]);
+      CuteQHeaderViewPrivateCall15 call = reinterpret_cast<CuteQHeaderViewPrivateCall15>(taken[15]);
       const QPoint * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -2057,9 +2090,9 @@ public:
   //  QRect QAbstractItemViewPrivate::visualRect(const QModelIndex &index)
   //      const
   QRect visualRect(const QModelIndex &index) const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall15 call = reinterpret_cast<CuteQHeaderViewPrivateCall15>(taken[15]);
+      CuteQHeaderViewPrivateCall16 call = reinterpret_cast<CuteQHeaderViewPrivateCall16>(taken[16]);
       const QRect * given = call(this, &index, &handled);
       if (handled && given) return *given;
     }
@@ -2074,9 +2107,9 @@ public:
   void scrollBarPolicyChanged(
       Qt::Orientation a0,
       Qt::ScrollBarPolicy a1) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall16 call = reinterpret_cast<CuteQHeaderViewPrivateCall16>(taken[16]);
+      CuteQHeaderViewPrivateCall17 call = reinterpret_cast<CuteQHeaderViewPrivateCall17>(taken[17]);
       call(this, static_cast<int>(a0), static_cast<int>(a1), &handled);
       if (handled) return;
     }
@@ -2088,9 +2121,9 @@ public:
   //  bool QAbstractScrollAreaPrivate::canStartScrollingAt(const QPoint
   //      &startPos) const
   bool canStartScrollingAt(const QPoint &startPos) const override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall17 call = reinterpret_cast<CuteQHeaderViewPrivateCall17>(taken[17]);
+      CuteQHeaderViewPrivateCall18 call = reinterpret_cast<CuteQHeaderViewPrivateCall18>(taken[18]);
       bool given = call(this, &startPos, &handled);
       if (handled) return given;
     }
@@ -2100,9 +2133,9 @@ public:
 
   //  void QWidgetPrivate::setVisible(bool a0)
   void setVisible(bool a0) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall18 call = reinterpret_cast<CuteQHeaderViewPrivateCall18>(taken[18]);
+      CuteQHeaderViewPrivateCall19 call = reinterpret_cast<CuteQHeaderViewPrivateCall19>(taken[19]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -2111,9 +2144,9 @@ public:
 
   //  void QWidgetPrivate::setWindowFlags(Qt::WindowFlags windowFlags)
   void setWindowFlags(Qt::WindowFlags windowFlags) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall19 call = reinterpret_cast<CuteQHeaderViewPrivateCall19>(taken[19]);
+      CuteQHeaderViewPrivateCall20 call = reinterpret_cast<CuteQHeaderViewPrivateCall20>(taken[20]);
       call(this, static_cast<int>(windowFlags.toInt()), &handled);
       if (handled) return;
     }
@@ -2122,9 +2155,9 @@ public:
 
   //  void QWidgetPrivate::aboutToDestroy()
   void aboutToDestroy() override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall20 call = reinterpret_cast<CuteQHeaderViewPrivateCall20>(taken[20]);
+      CuteQHeaderViewPrivateCall21 call = reinterpret_cast<CuteQHeaderViewPrivateCall21>(taken[21]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2133,9 +2166,9 @@ public:
 
   //  void QWidgetPrivate::recreate()
   void recreate() override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall21 call = reinterpret_cast<CuteQHeaderViewPrivateCall21>(taken[21]);
+      CuteQHeaderViewPrivateCall22 call = reinterpret_cast<CuteQHeaderViewPrivateCall22>(taken[22]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2144,9 +2177,9 @@ public:
 
   //  QObject *QWidgetPrivate::focusObject()
   QObject *focusObject() override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall22 call = reinterpret_cast<CuteQHeaderViewPrivateCall22>(taken[22]);
+      CuteQHeaderViewPrivateCall23 call = reinterpret_cast<CuteQHeaderViewPrivateCall23>(taken[23]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QObject *>(given);
     }
@@ -2155,9 +2188,9 @@ public:
 
   //  QPlatformBackingStoreRhiConfig QWidgetPrivate::rhiConfig() const
   QPlatformBackingStoreRhiConfig rhiConfig() const override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall23 call = reinterpret_cast<CuteQHeaderViewPrivateCall23>(taken[23]);
+      CuteQHeaderViewPrivateCall24 call = reinterpret_cast<CuteQHeaderViewPrivateCall24>(taken[24]);
       const QPlatformBackingStoreRhiConfig * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -2166,9 +2199,9 @@ public:
 
   //  TextureData QWidgetPrivate::texture() const
   QWidgetPrivate::TextureData texture() const override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall24 call = reinterpret_cast<CuteQHeaderViewPrivateCall24>(taken[24]);
+      CuteQHeaderViewPrivateCall25 call = reinterpret_cast<CuteQHeaderViewPrivateCall25>(taken[25]);
       const QWidgetPrivate::TextureData * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -2177,9 +2210,9 @@ public:
 
   //  QPlatformTextureList::Flags QWidgetPrivate::textureListFlags()
   QPlatformTextureList::Flags textureListFlags() override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall25 call = reinterpret_cast<CuteQHeaderViewPrivateCall25>(taken[25]);
+      CuteQHeaderViewPrivateCall26 call = reinterpret_cast<CuteQHeaderViewPrivateCall26>(taken[26]);
       int given = call(this, &handled);
       if (handled) return QFlags<QPlatformTextureList::Flag>::fromInt(given);
     }
@@ -2188,9 +2221,9 @@ public:
 
   //  QImage QWidgetPrivate::grabFramebuffer()
   QImage grabFramebuffer() override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall26 call = reinterpret_cast<CuteQHeaderViewPrivateCall26>(taken[26]);
+      CuteQHeaderViewPrivateCall27 call = reinterpret_cast<CuteQHeaderViewPrivateCall27>(taken[27]);
       const QImage * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -2199,9 +2232,9 @@ public:
 
   //  void QWidgetPrivate::beginBackingStorePainting()
   void beginBackingStorePainting() override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall27 call = reinterpret_cast<CuteQHeaderViewPrivateCall27>(taken[27]);
+      CuteQHeaderViewPrivateCall28 call = reinterpret_cast<CuteQHeaderViewPrivateCall28>(taken[28]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2210,9 +2243,9 @@ public:
 
   //  void QWidgetPrivate::endBackingStorePainting()
   void endBackingStorePainting() override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall28 call = reinterpret_cast<CuteQHeaderViewPrivateCall28>(taken[28]);
+      CuteQHeaderViewPrivateCall29 call = reinterpret_cast<CuteQHeaderViewPrivateCall29>(taken[29]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2221,9 +2254,9 @@ public:
 
   //  void QWidgetPrivate::beginCompose()
   void beginCompose() override {
-    if (taken[29]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall29 call = reinterpret_cast<CuteQHeaderViewPrivateCall29>(taken[29]);
+      CuteQHeaderViewPrivateCall30 call = reinterpret_cast<CuteQHeaderViewPrivateCall30>(taken[30]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2232,9 +2265,9 @@ public:
 
   //  void QWidgetPrivate::endCompose()
   void endCompose() override {
-    if (taken[30]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall30 call = reinterpret_cast<CuteQHeaderViewPrivateCall30>(taken[30]);
+      CuteQHeaderViewPrivateCall31 call = reinterpret_cast<CuteQHeaderViewPrivateCall31>(taken[31]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2243,9 +2276,9 @@ public:
 
   //  void QWidgetPrivate::initializeViewportFramebuffer()
   void initializeViewportFramebuffer() override {
-    if (taken[31]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall31 call = reinterpret_cast<CuteQHeaderViewPrivateCall31>(taken[31]);
+      CuteQHeaderViewPrivateCall32 call = reinterpret_cast<CuteQHeaderViewPrivateCall32>(taken[32]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2254,9 +2287,9 @@ public:
 
   //  void QWidgetPrivate::resizeViewportFramebuffer()
   void resizeViewportFramebuffer() override {
-    if (taken[32]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall32 call = reinterpret_cast<CuteQHeaderViewPrivateCall32>(taken[32]);
+      CuteQHeaderViewPrivateCall33 call = reinterpret_cast<CuteQHeaderViewPrivateCall33>(taken[33]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2265,9 +2298,9 @@ public:
 
   //  void QWidgetPrivate::resolveSamples()
   void resolveSamples() override {
-    if (taken[33]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall33 call = reinterpret_cast<CuteQHeaderViewPrivateCall33>(taken[33]);
+      CuteQHeaderViewPrivateCall34 call = reinterpret_cast<CuteQHeaderViewPrivateCall34>(taken[34]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2276,9 +2309,9 @@ public:
 
   //  bool QWidgetPrivate::isStereoEnabled()
   bool isStereoEnabled() override {
-    if (taken[34]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall34 call = reinterpret_cast<CuteQHeaderViewPrivateCall34>(taken[34]);
+      CuteQHeaderViewPrivateCall35 call = reinterpret_cast<CuteQHeaderViewPrivateCall35>(taken[35]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -2287,9 +2320,9 @@ public:
 
   //  bool QWidgetPrivate::toggleStereoTargetBuffer()
   bool toggleStereoTargetBuffer() override {
-    if (taken[35]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQHeaderViewPrivateCall35 call = reinterpret_cast<CuteQHeaderViewPrivateCall35>(taken[35]);
+      CuteQHeaderViewPrivateCall36 call = reinterpret_cast<CuteQHeaderViewPrivateCall36>(taken[36]);
       bool given = call(this, &handled);
       if (handled) return given;
     }

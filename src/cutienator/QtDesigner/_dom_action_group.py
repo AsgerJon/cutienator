@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -77,6 +78,19 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomActionGroup.
   """
+
+  #  The enums Qt writes inside DomActionGroup, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """
+    The enum 'DomActionGroup::Child' of Qt, with the 4 names Qt gives in it.
+    """
+
+    Action = Kee[int](1)
+    ActionGroup = Kee[int](2)
+    Property = Kee[int](4)
+    Attribute = Kee[int](8)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

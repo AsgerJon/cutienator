@@ -47,8 +47,8 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
   Python can call so far, 3 names in all: 'q_func', 'replayClipOperations',
   'hasClipOperations'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QPaintEngineExPrivate that Python can read are
-  attributes, 3 in all: 'activeStroker', 'strokerPen', 'exDeviceRect'; see
-  the section 'NAMESPACE'.
+  attributes, 4 in all: 'strokeHandler', 'activeStroker', 'strokerPen',
+  'exDeviceRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +57,9 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
     in Python what 'QPaintEngineEx *QPaintEngineExPrivate::q_func()' takes.
   - Qt's 'QPaintEngineExPrivate::~QPaintEngineExPrivate()': the destructor:
     Python never removes a C++ QPaintEngineExPrivate.
-  - Qt's 'reads the data member StrokeHandler *
-    QPaintEngineExPrivate::strokeHandler': gives 'StrokeHandler', which has
-    no cute class yet.
+  - Qt's 'writes the data member StrokeHandler *
+    QPaintEngineExPrivate::strokeHandler': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -101,6 +101,7 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  strokeHandler = Field()
   activeStroker = Field()
   strokerPen = Field()
   exDeviceRect = Field()
@@ -110,6 +111,18 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @strokeHandler.GET
+  def _getStrokeHandler(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'StrokeHandler *
+    QPaintEngineExPrivate::strokeHandler'.
+    """
+    #  reads the data member StrokeHandler *
+    #      QPaintEngineExPrivate::strokeHandler
+    return self.uglySide.call(
+        'ritual_get_21QPaintEngineExPrivate13strokeHandler',
+    )
 
   @activeStroker.GET
   def _getActiveStroker(self) -> Optional[QStrokerOps]:

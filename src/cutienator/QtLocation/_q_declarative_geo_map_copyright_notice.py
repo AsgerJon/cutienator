@@ -57,19 +57,19 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   -----------
 
   Every function of Qt's QDeclarativeGeoMapCopyrightNotice that has a ritual
-  and that Python can call so far, 24 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 25 names in all: 'metaObject', 'tr',
   'setCopyrightsZ', 'setCopyrightsVisible', 'copyrightsVisible',
   'anchorToBottomLeft', 'setMapSource', 'mapSource', 'styleSheet',
   'setStyleSheet', 'copyrightsImageChanged', 'copyrightsChanged',
   'onCopyrightsStyleSheetChanged', 'linkActivated', 'mapSourceChanged',
   'backgroundColorChanged', 'styleSheetChanged', 'copyrightsVisibleChanged',
   'paint', 'mousePressEvent', 'mouseReleaseEvent', 'rasterizeHtmlAndUpdate',
-  'connectMap', 'createCopyright'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QDeclarativeGeoMapCopyrightNotice that
-  Python can read are attributes, 8 in all: 'm_copyrightsHtml', 'm_html',
-  'm_copyrightsImage', 'm_activeAnchor', 'm_copyrightsVisible',
-  'm_backgroundColor', 'm_styleSheet', 'm_userDefinedStyleSheet'; see the
-  section 'NAMESPACE'.
+  'connectMap', 'createCopyright', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoMapCopyrightNotice that Python can read are attributes, 8 in
+  all: 'm_copyrightsHtml', 'm_html', 'm_copyrightsImage', 'm_activeAnchor',
+  'm_copyrightsVisible', 'm_backgroundColor', 'm_styleSheet',
+  'm_userDefinedStyleSheet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +83,10 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
     'QDeclarativeGeoMapCopyrightNotice::~QDeclarativeGeoMapCopyrightNotice(
     )': the destructor: Python never removes a C++
     QDeclarativeGeoMapCopyrightNotice.
-  - Qt's 'QDeclarativeGeoMapCopyrightNoticePrivate
-    *QDeclarativeGeoMapCopyrightNotice::d_func()': gives
-    'QDeclarativeGeoMapCopyrightNoticePrivate', which has no cute class yet.
   - Qt's 'const QDeclarativeGeoMapCopyrightNoticePrivate
-    *QDeclarativeGeoMapCopyrightNotice::d_func() const': gives
-    'QDeclarativeGeoMapCopyrightNoticePrivate', which has no cute class yet.
+    *QDeclarativeGeoMapCopyrightNotice::d_func() const': takes in Python what
+    'QDeclarativeGeoMapCopyrightNoticePrivate
+    *QDeclarativeGeoMapCopyrightNotice::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -167,6 +165,12 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoMapCopyrightNotice'
+  #  The signals Qt declares in QDeclarativeGeoMapCopyrightNotice, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'linkActivated', 'mapSourceChanged', 'backgroundColorChanged',
+      'styleSheetChanged', 'copyrightsVisibleChanged',
+  )
 
   #  What C++ makes a QDeclarativeGeoMapCopyrightNotice of, unasked, where a
   #  QDeclarativeGeoMapCopyrightNotice is taken: the one argument of each
@@ -984,4 +988,25 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
     #  void QDeclarativeGeoMapCopyrightNotice::createCopyright()
     self.uglySide.call(
         'ritual_ZN33QDeclarativeGeoMapCopyrightNotice15createCopyrightEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QDeclarativeGeoMapCopyrightNoticePrivate
+    *QDeclarativeGeoMapCopyrightNotice::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeomapcopyrightnotice.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QDeclarativeGeoMapCopyrightNoticePrivate
+      *', as a number; None when Qt gave back no address.
+    """
+    #  QDeclarativeGeoMapCopyrightNoticePrivate
+    #      *QDeclarativeGeoMapCopyrightNotice::d_func()
+    return self.uglySide.call(
+        'ritual_ZN33QDeclarativeGeoMapCopyrightNotice6d_funcEv',
     )

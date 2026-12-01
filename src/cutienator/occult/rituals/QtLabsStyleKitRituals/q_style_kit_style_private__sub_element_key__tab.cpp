@@ -1,0 +1,44 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtLabsStyleKit/qtlabsstylekitexports.h>
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#if 1
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/QtLabsStyleKit>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  bool operator==(const Tab &l, const Tab &r)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKey3TabES3_(
+    const QStyleKitStylePrivate::SubElementKey::Tab *l,
+    const QStyleKitStylePrivate::SubElementKey::Tab *r) {
+  return operator==(*l, *r);
+}
+
+//  QStyleKitStylePrivate::SubElementKey::Tab::Tab()
+extern "C" Q_DECL_EXPORT
+QStyleKitStylePrivate::SubElementKey::Tab *ritual_ZN21QStyleKitStylePrivate13SubElementKey3TabC1Ev() {
+  return new QStyleKitStylePrivate::SubElementKey::Tab();
+}
+
+//  reads the data member int
+//      QStyleKitStylePrivate::SubElementKey::Tab::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QStyleKitStylePrivate13SubElementKey3Tab5index(
+    QStyleKitStylePrivate::SubElementKey::Tab *self) {
+  return self->index;
+}
+
+//  writes the data member int
+//      QStyleKitStylePrivate::SubElementKey::Tab::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate13SubElementKey3Tab5index(
+    QStyleKitStylePrivate::SubElementKey::Tab *self,
+    int value) {
+  self->index = value;
+}
+
+#endif  // 1

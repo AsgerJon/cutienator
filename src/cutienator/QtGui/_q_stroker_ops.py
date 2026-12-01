@@ -25,16 +25,21 @@ from ..QtCore import QList
 from . import QPainterPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QRectF
+  from ..QtCore import QPointF, QRectF
   from . import QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
   QTransform = WAIT['QTransform']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStrokerOps(CuteMixin, metaclass=MetaCute):
@@ -46,42 +51,29 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStrokerOps that has a ritual and that Python can
-  call so far, 13 names in all: 'end', 'moveTo', 'lineTo', 'cubicTo',
-  'clipRect', 'setClipRect', 'setCurveThresholdFromTransform',
-  'setCurveThreshold', 'curveThreshold', 'emitMoveTo', 'emitLineTo',
-  'emitCubicTo', 'processCurrentSubpath'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QStrokerOps that Python can
-  read are attributes, 3 in all: 'm_clip_rect', 'm_curveThreshold',
-  'm_dashThreshold'; see the section 'NAMESPACE'.
+  call so far, 20 names in all: 'setMoveToHook', 'setLineToHook',
+  'setCubicToHook', 'begin', 'end', 'moveTo', 'lineTo', 'cubicTo',
+  'strokePath', 'strokePolygon', 'strokeEllipse', 'clipRect', 'setClipRect',
+  'setCurveThresholdFromTransform', 'setCurveThreshold', 'curveThreshold',
+  'emitMoveTo', 'emitLineTo', 'emitCubicTo', 'processCurrentSubpath'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QStrokerOps that Python can read are attributes, 7 in all: 'm_clip_rect',
+  'm_curveThreshold', 'm_dashThreshold', 'm_customData', 'm_moveTo',
+  'm_lineTo', 'm_cubicTo'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QStrokerOps::~QStrokerOps()': the destructor: Python never removes
     a C++ QStrokerOps.
-  - Qt's 'void QStrokerOps::setMoveToHook(qStrokerMoveToHook moveToHook)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QStrokerOps::setLineToHook(qStrokerLineToHook lineToHook)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QStrokerOps::setCubicToHook(qStrokerCubicToHook cubicToHook)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QStrokerOps::begin(void *customData)': names 'void', which has
-    no cute class yet.
-  - Qt's 'void QStrokerOps::strokePath(const QPainterPath &path, void *data,
-    const QTransform &matrix)': names 'void', which has no cute class yet.
-  - Qt's 'void QStrokerOps::strokePolygon(const QList<QPointF> &points, bool
-    implicit_close, void *data, const QTransform &matrix)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QStrokerOps::strokeEllipse(const QRectF &ellipse, void *data,
-    const QTransform &matrix)': names 'void', which has no cute class yet.
-  - Qt's 'reads the data member void * QStrokerOps::m_customData': gives
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member qStrokerMoveToHook QStrokerOps::m_moveTo':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member qStrokerLineToHook QStrokerOps::m_lineTo':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member qStrokerCubicToHook QStrokerOps::m_cubicTo':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member void * QStrokerOps::m_customData': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member qStrokerMoveToHook QStrokerOps::m_moveTo': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member qStrokerLineToHook QStrokerOps::m_lineTo': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member qStrokerCubicToHook QStrokerOps::m_cubicTo':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,10 +86,6 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStrokerOps.
-  - Each name of Qt's QStrokerOps that has no cute function yet, 'begin',
-    'setCubicToHook', 'setLineToHook', 'setMoveToHook', 'strokeEllipse',
-    'strokePath', 'strokePolygon', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QStrokerOps, each a class in here as in
@@ -415,6 +403,10 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   m_clip_rect = Field()
   m_curveThreshold = Field()
   m_dashThreshold = Field()
+  m_customData = Field()
+  m_moveTo = Field()
+  m_lineTo = Field()
+  m_cubicTo = Field()
 
   #  Virtual Variables
 
@@ -449,6 +441,38 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member qfixed QStrokerOps::m_dashThreshold
     return self.uglySide.call('ritual_get_11QStrokerOps15m_dashThreshold')
+
+  @m_customData.GET
+  def _getM_customData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QStrokerOps::m_customData'.
+    """
+    #  reads the data member void * QStrokerOps::m_customData
+    return self.uglySide.call('ritual_get_11QStrokerOps12m_customData')
+
+  @m_moveTo.GET
+  def _getM_moveTo(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'qStrokerMoveToHook QStrokerOps::m_moveTo'.
+    """
+    #  reads the data member qStrokerMoveToHook QStrokerOps::m_moveTo
+    return self.uglySide.call('ritual_get_11QStrokerOps8m_moveTo')
+
+  @m_lineTo.GET
+  def _getM_lineTo(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'qStrokerLineToHook QStrokerOps::m_lineTo'.
+    """
+    #  reads the data member qStrokerLineToHook QStrokerOps::m_lineTo
+    return self.uglySide.call('ritual_get_11QStrokerOps8m_lineTo')
+
+  @m_cubicTo.GET
+  def _getM_cubicTo(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'qStrokerCubicToHook QStrokerOps::m_cubicTo'.
+    """
+    #  reads the data member qStrokerCubicToHook QStrokerOps::m_cubicTo
+    return self.uglySide.call('ritual_get_11QStrokerOps9m_cubicTo')
 
   def clipRect(self) -> QRectF:
     """
@@ -515,6 +539,72 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
       raise TypeException('m_dashThreshold', value, int, float)
     #  writes the data member qfixed QStrokerOps::m_dashThreshold
     self.uglySide.call('ritual_set_11QStrokerOps15m_dashThreshold', value)
+
+  @overload(int)
+  @overload(NoneType)
+  def setMoveToHook(self, moveToHook: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::setMoveToHook(qStrokerMoveToHook
+    moveToHook)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#setMoveToHook
+
+    Parameters
+    ----------
+
+    moveToHook : Optional[int]
+      The address of a 'void (*)(qfixed, qfixed, void *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QStrokerOps::setMoveToHook(qStrokerMoveToHook moveToHook)
+    self.uglySide.call(
+        'ritual_ZN11QStrokerOps13setMoveToHookEPFvddPvE', moveToHook,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def setLineToHook(self, lineToHook: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::setLineToHook(qStrokerLineToHook
+    lineToHook)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#setLineToHook
+
+    Parameters
+    ----------
+
+    lineToHook : Optional[int]
+      The address of a 'void (*)(qfixed, qfixed, void *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QStrokerOps::setLineToHook(qStrokerLineToHook lineToHook)
+    self.uglySide.call(
+        'ritual_ZN11QStrokerOps13setLineToHookEPFvddPvE', lineToHook,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def setCubicToHook(self, cubicToHook: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::setCubicToHook(qStrokerCubicToHook
+    cubicToHook)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#setCubicToHook
+
+    Parameters
+    ----------
+
+    cubicToHook : Optional[int]
+      The address of a 'void (*)(qfixed, qfixed, qfixed, qfixed, qfixed,
+      qfixed, void *)', which no cute class stands for, as a number: an int,
+      passed on as it is. None is passed on as no address.
+    """
+    #  void QStrokerOps::setCubicToHook(qStrokerCubicToHook cubicToHook)
+    self.uglySide.call(
+        'ritual_ZN11QStrokerOps14setCubicToHookEPFvddddddPvE', cubicToHook,
+    )
 
   @overload(QRectF)
   def setClipRect(self, clip: QRectF) -> None:
@@ -622,6 +712,30 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object)
+  def begin(self, customData: object) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::begin(void *customData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#begin
+
+    Parameters
+    ----------
+
+    customData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QStrokerOps::begin(void *customData)
+    customData = self._memoryOf(customData, None, True)
+    ritual = 'ritual_ZN11QStrokerOps5beginEPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QStrokerOps5beginEPv'
+    self.uglySide.call(ritual, customData[0])
+
   def end(self) -> None:
     """
     Calls Qt's 'void QStrokerOps::end()'.
@@ -715,6 +829,131 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QStrokerOps7cubicToEdddddd', x1, y1, x2, y2, ex, ey,
     )
 
+  @overload(QPainterPath, object, QTransform)
+  def strokePath(
+      self,
+      path: QPainterPath,
+      data: object,
+      matrix: QTransform,
+  ) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::strokePath(const QPainterPath &path, void
+    *data, const QTransform &matrix)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#strokePath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    matrix : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+    """
+    #  void QStrokerOps::strokePath(const QPainterPath &path, void *data,
+    #      const QTransform &matrix)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN11QStrokerOps10strokePathERK12QPainterPathPvRK10QTransfor'
+        'm',
+        self._valueOf(path), data[0], self._valueOf(matrix),
+    )
+
+  @overload(QList[QPointF], bool, object, QTransform)
+  def strokePolygon(
+      self,
+      points: QList[QPointF],
+      implicit_close: bool,
+      data: object,
+      matrix: QTransform,
+  ) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::strokePolygon(const QList<QPointF> &points,
+    bool implicit_close, void *data, const QTransform &matrix)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#strokePolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    implicit_close : bool
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    matrix : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+    """
+    #  void QStrokerOps::strokePolygon(const QList<QPointF> &points, bool
+    #      implicit_close, void *data, const QTransform &matrix)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_listed_ZN11QStrokerOps13strokePolygonEPK7QPointFibPvRK10QTr'
+        'ansform',
+        self._valueOf(points), implicit_close, data[0],
+        self._valueOf(matrix),
+    )
+
+  @overload(QRectF, object, QTransform)
+  def strokeEllipse(
+      self,
+      ellipse: QRectF,
+      data: object,
+      matrix: QTransform,
+  ) -> None:
+    """
+    Calls Qt's 'void QStrokerOps::strokeEllipse(const QRectF &ellipse, void
+    *data, const QTransform &matrix)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstrokerops.html#strokeEllipse
+
+    Parameters
+    ----------
+
+    ellipse : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    matrix : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+    """
+    #  void QStrokerOps::strokeEllipse(const QRectF &ellipse, void *data,
+    #      const QTransform &matrix)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN11QStrokerOps13strokeEllipseERK6QRectFPvRK10QTransform',
+        self._valueOf(ellipse), data[0], self._valueOf(matrix),
+    )
+
   @overload(float, float)
   def emitMoveTo(self, x: float, y: float) -> None:
     """
@@ -806,84 +1045,3 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     """
     #  void QStrokerOps::processCurrentSubpath()
     self.uglySide.call('ritual_ZN11QStrokerOps21processCurrentSubpathEv')
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::begin(void *customData)': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.begin' has no cute function yet. Qt's 'void "
-        "QStrokerOps::begin(void *customData)': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def setCubicToHook(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::setCubicToHook(qStrokerCubicToHook cubicToHook)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.setCubicToHook' has no cute function yet. Qt's 'void "
-        "QStrokerOps::setCubicToHook(qStrokerCubicToHook cubicToHook)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setLineToHook(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::setLineToHook(qStrokerLineToHook lineToHook)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.setLineToHook' has no cute function yet. Qt's 'void "
-        "QStrokerOps::setLineToHook(qStrokerLineToHook lineToHook)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setMoveToHook(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::setMoveToHook(qStrokerMoveToHook moveToHook)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.setMoveToHook' has no cute function yet. Qt's 'void "
-        "QStrokerOps::setMoveToHook(qStrokerMoveToHook moveToHook)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def strokeEllipse(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::strokeEllipse(const QRectF &ellipse, void *data,
-    const QTransform &matrix)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.strokeEllipse' has no cute function yet. Qt's 'void "
-        "QStrokerOps::strokeEllipse(const QRectF &ellipse, void *data, "
-        "const QTransform &matrix)': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def strokePath(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::strokePath(const QPainterPath &path, void *data,
-    const QTransform &matrix)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.strokePath' has no cute function yet. Qt's 'void "
-        "QStrokerOps::strokePath(const QPainterPath &path, void *data, "
-        "const QTransform &matrix)': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def strokePolygon(*__, **_) -> Never:
-    """
-    Qt's 'void QStrokerOps::strokePolygon(const QList<QPointF> &points, bool
-    implicit_close, void *data, const QTransform &matrix)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStrokerOps.strokePolygon' has no cute function yet. Qt's 'void "
-        "QStrokerOps::strokePolygon(const QList<QPointF> &points, bool "
-        "implicit_close, void *data, const QTransform &matrix)': names "
-        "'void', which has no cute class yet.")

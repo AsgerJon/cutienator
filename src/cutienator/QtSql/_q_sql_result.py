@@ -11,15 +11,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList, Qt
 from . import QSql
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from . import QSqlDriver, QSqlError, QSqlRecord, QSqlResultPrivate
@@ -46,20 +47,21 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlResult that has a ritual and that Python can
-  call so far, 50 names in all: 'd_func', 'handle', 'at', 'lastQuery',
+  call so far, 52 names in all: 'd_func', 'handle', 'at', 'lastQuery',
   'lastError', 'isValid', 'isActive', 'isSelect', 'isForwardOnly', 'driver',
   'setAt', 'setActive', 'setLastError', 'setQuery', 'setSelect',
   'setForwardOnly', 'exec', 'prepare', 'savePrepare', 'bindValue',
   'addBindValue', 'boundValue', 'bindValueType', 'boundValueCount',
   'boundValues', 'executedQuery', 'boundValueNames', 'boundValueName',
-  'clear', 'hasOutValues', 'data', 'isNull', 'reset', 'fetch', 'fetchNext',
-  'fetchPrevious', 'fetchFirst', 'fetchLast', 'size', 'numRowsAffected',
-  'record', 'lastInsertId', 'execBatch', 'detachFromResultSet',
-  'setNumericalPrecisionPolicy', 'numericalPrecisionPolicy',
-  'setPositionalBindingEnabled', 'isPositionalBindingEnabled', 'nextResult',
-  'resetBindCount'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QSqlResult that Python can read are attributes, 1
-  in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'clear', 'hasOutValues', 'bindingSyntax', 'data', 'isNull', 'reset',
+  'fetch', 'fetchNext', 'fetchPrevious', 'fetchFirst', 'fetchLast', 'size',
+  'numRowsAffected', 'record', 'lastInsertId', 'virtual_hook', 'execBatch',
+  'detachFromResultSet', 'setNumericalPrecisionPolicy',
+  'numericalPrecisionPolicy', 'setPositionalBindingEnabled',
+  'isPositionalBindingEnabled', 'nextResult', 'resetBindCount'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSqlResult that Python can read are attributes, 1 in all: 'd_ptr'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +72,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     C++ QSqlResult.
   - Qt's 'QVariantList &QSqlResult::boundValues(Qt::Disambiguated_t a0)':
     gives 'QList<QVariant>', which has no cute class yet.
-  - Qt's 'BindingSyntax QSqlResult::bindingSyntax() const': gives the enum
-    'QSqlResult::BindingSyntax', whose class cannot be named here.
-  - Qt's 'void QSqlResult::virtual_hook(int id, void *data)': names 'void',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,10 +88,19 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSqlResult.
-  - Each name of Qt's QSqlResult that has no cute function yet,
-    'bindingSyntax', 'virtual_hook', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSqlResult, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class BindingSyntax(CuteNum):
+    """
+    The enum 'QSqlResult::BindingSyntax' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    PositionalBinding = Kee[int](0)
+    NamedBinding = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -657,6 +664,25 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSqlResult::hasOutValues() const
     return self.uglySide.call('ritual_ZNK10QSqlResult12hasOutValuesEv')
+
+  def bindingSyntax(self) -> BindingSyntax:
+    """
+    Calls Qt's 'BindingSyntax QSqlResult::bindingSyntax() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#bindingSyntax
+
+    Returns
+    -------
+
+    BindingSyntax
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'BindingSyntax(number)'
+      gives.
+    """
+    #  BindingSyntax QSqlResult::bindingSyntax() const
+    return QSqlResult.BindingSyntax(self.uglySide.call(
+        'ritual_ZNK10QSqlResult13bindingSyntaxEv',
+    ))
 
   def record(self) -> QSqlRecord:
     """
@@ -1293,6 +1319,33 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     #  int QSqlResult::numRowsAffected()
     return self.uglySide.call('ritual_ZN10QSqlResult15numRowsAffectedEv')
 
+  @overload(int, object)
+  def virtual_hook(self, id: int, data: object) -> None:
+    """
+    Calls Qt's 'void QSqlResult::virtual_hook(int id, void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#virtual_hook
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSqlResult::virtual_hook(int id, void *data)
+    data = self._memoryOf(data, None, True)
+    ritual = 'ritual_ZN10QSqlResult12virtual_hookEiPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QSqlResult12virtual_hookEiPv'
+    self.uglySide.call(ritual, id, data[0])
+
   @overload()
   @overload(bool)
   def execBatch(self, arrayBind: bool = False) -> bool:
@@ -1346,25 +1399,3 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     """
     #  void QSqlResult::resetBindCount()
     self.uglySide.call('ritual_ZN10QSqlResult14resetBindCountEv')
-
-  @staticmethod
-  def bindingSyntax(*__, **_) -> Never:
-    """
-    Qt's 'BindingSyntax QSqlResult::bindingSyntax() const': gives the enum
-    'QSqlResult::BindingSyntax', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSqlResult.bindingSyntax' has no cute function yet. Qt's "
-        "'BindingSyntax QSqlResult::bindingSyntax() const': gives the enum "
-        "'QSqlResult::BindingSyntax', whose class cannot be named here.")
-
-  @staticmethod
-  def virtual_hook(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlResult::virtual_hook(int id, void *data)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSqlResult.virtual_hook' has no cute function yet. Qt's 'void "
-        "QSqlResult::virtual_hook(int id, void *data)': names 'void', which "
-        "has no cute class yet.")

@@ -23,15 +23,22 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtGui import QVector3D
   from ..QtQuick import QSGRenderContext
-  from . import QSSGLayerRenderData, QSSGRenderContextInterface, QSSGRenderer
+  from . import QSSGBufferManager, QSSGLayerRenderData
+  from . import QSSGRenderContextInterface, QSSGRenderLayer, QSSGRenderNode
+  from . import QSSGRenderPickResult, QSSGRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSGRenderContext = WAIT['QSGRenderContext']
+  QSSGBufferManager = WAIT['QSSGBufferManager']
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderLayer = WAIT['QSSGRenderLayer']
+  QSSGRenderNode = WAIT['QSSGRenderNode']
   QSSGRenderer = WAIT['QSSGRenderer']
+  QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,7 +58,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRendererPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'isGlobalPickingEnabled',
+  Python can call so far, 8 names in all: 'closestPointOnSubsetRenderable',
+  'syncPickClosestPoint', 'isGlobalPickingEnabled',
   'setGlobalPickingEnabled', 'setRenderContextInterface',
   'setSgRenderContext', 'getCurrentRenderData', 'getSgRenderContext'. It can
   be made from Python, in 2 ways; see '__init__'.
@@ -91,11 +99,6 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     QSSGRenderLayer &layer, const QSSGRenderRay &inRay, const
     QSSGRenderItem2D &item2D, PickResultList &outIntersectionResultList)':
     names 'QSSGRendererPrivate::PickResultList', which has no cute class yet.
-  - Qt's 'std::optional<QSSGRenderPickResult>
-    QSSGRendererPrivate::closestPointOnSubsetRenderable(const QSSGRenderLayer
-    &layer, QSSGBufferManager &bufferManager, const QVector3D &center, float
-    radiusSquared, const QSSGRenderNode &node)': gives a type Python has no
-    way to take yet.
   - Qt's 'PickResultList QSSGRendererPrivate::syncPickAll(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
     QSSGRenderRay &ray)': gives a type Python has no way to take yet.
@@ -107,11 +110,6 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &ray, QVarLengthArray<QSSGRenderNode *> subset)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'std::optional<QSSGRenderPickResult>
-    QSSGRendererPrivate::syncPickClosestPoint(const
-    QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
-    QVector3D &center, const float radiusSquared, QSSGRenderNode *target)':
-    gives a type Python has no way to take yet.
   - Qt's 'QList<const QSSGRenderNode *>
     QSSGRendererPrivate::syncPickInFrustum(const QSSGRenderContextInterface
     &ctx, const QSSGRenderLayer &layer, const QSSGFrustum &frustum)': gives a
@@ -133,17 +131,155 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRendererPrivate back gives a copy the ritual made
     for Python, in a new cute QSSGRendererPrivate.
   - Each name of Qt's QSSGRendererPrivate that has no cute function yet,
-    'closestPointOnSubsetRenderable', 'generateRhiShaderPipeline',
-    'generateRhiShaderPipelineImpl', 'getLayerHitObjectList',
-    'getShaderPipelineForDefaultMaterial', 'intersectRayWithItem2D',
-    'intersectRayWithSubsetRenderable', 'syncPick', 'syncPickAll',
-    'syncPickClosestPoint', 'syncPickInFrustum', 'syncPickSubset', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'generateRhiShaderPipeline', 'generateRhiShaderPipelineImpl',
+    'getLayerHitObjectList', 'getShaderPipelineForDefaultMaterial',
+    'intersectRayWithItem2D', 'intersectRayWithSubsetRenderable', 'syncPick',
+    'syncPickAll', 'syncPickInFrustum', 'syncPickSubset', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QSSGRenderLayer, QSSGBufferManager, QVector3D, float, QSSGRenderNode,
+  )
+  def closestPointOnSubsetRenderable(
+      layer: QSSGRenderLayer,
+      bufferManager: QSSGBufferManager,
+      center: QVector3D,
+      radiusSquared: float,
+      node: QSSGRenderNode,
+  ) -> Optional[QSSGRenderPickResult]:
+    """
+    Calls Qt's 'std::optional<QSSGRenderPickResult>
+    QSSGRendererPrivate::closestPointOnSubsetRenderable(const QSSGRenderLayer
+    &layer, QSSGBufferManager &bufferManager, const QVector3D &center, float
+    radiusSquared, const QSSGRenderNode &node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html
+
+    Parameters
+    ----------
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    bufferManager : QSSGBufferManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    center : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    radiusSquared : float
+      Passed on as it is.
+
+    node : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderPickResult]
+      A new cute QSSGRenderPickResult around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<QSSGRenderPickResult>
+    #      QSSGRendererPrivate::closestPointOnSubsetRenderable(const
+    #      QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
+    #      QVector3D &center, float radiusSquared, const QSSGRenderNode
+    #      &node)
+    address = Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate30closestPointOnSubsetRenderableERK1'
+        '5QSSGRenderLayerR17QSSGBufferManagerRK9QVector3DfRK14QSSGRenderNod'
+        'e',
+        CuteMixin._addressOf(layer), CuteMixin._addressOf(bufferManager),
+        CuteMixin._valueOf(center), radiusSquared,
+        CuteMixin._addressOf(node),
+    )
+    if address is None:
+      return None
+    from . import QSSGRenderPickResult
+    return QSSGRenderPickResult._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSSGRenderContextInterface, QSSGRenderLayer, QVector3D, float)
+  @overload(
+      QSSGRenderContextInterface, QSSGRenderLayer, QVector3D, float,
+      QSSGRenderNode,
+  )
+  @overload(
+      QSSGRenderContextInterface, QSSGRenderLayer, QVector3D, float,
+      NoneType,
+  )
+  def syncPickClosestPoint(
+      ctx: QSSGRenderContextInterface,
+      layer: QSSGRenderLayer,
+      center: QVector3D,
+      radiusSquared: float,
+      target: Optional[QSSGRenderNode] = None,
+  ) -> Optional[QSSGRenderPickResult]:
+    """
+    Calls Qt's 'std::optional<QSSGRenderPickResult>
+    QSSGRendererPrivate::syncPickClosestPoint(const
+    QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
+    QVector3D &center, const float radiusSquared, QSSGRenderNode *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#syncPickClosestPoint
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    center : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    radiusSquared : float
+      Passed on as it is.
+
+    target : Optional[QSSGRenderNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderPickResult]
+      A new cute QSSGRenderPickResult around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<QSSGRenderPickResult>
+    #      QSSGRendererPrivate::syncPickClosestPoint(const
+    #      QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer,
+    #      const QVector3D &center, const float radiusSquared, QSSGRenderNode
+    #      *target)
+    address = Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate20syncPickClosestPointERK26QSSGRende'
+        'rContextInterfaceRK15QSSGRenderLayerRK9QVector3DfP14QSSGRenderNode',
+        CuteMixin._addressOf(ctx), CuteMixin._addressOf(layer),
+        CuteMixin._valueOf(center), radiusSquared,
+        CuteMixin._addressOf(target),
+    )
+    if address is None:
+      return None
+    from . import QSSGRenderPickResult
+    return QSSGRenderPickResult._cuteOwning(address)
 
   @staticmethod
   @overload(QSSGRenderer)
@@ -454,23 +590,6 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def closestPointOnSubsetRenderable(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QSSGRenderPickResult>
-    QSSGRendererPrivate::closestPointOnSubsetRenderable(const QSSGRenderLayer
-    &layer, QSSGBufferManager &bufferManager, const QVector3D &center, float
-    radiusSquared, const QSSGRenderNode &node)': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.closestPointOnSubsetRenderable' has no cute "
-        "function yet. Qt's 'std::optional<QSSGRenderPickResult> "
-        "QSSGRendererPrivate::closestPointOnSubsetRenderable(const "
-        "QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const "
-        "QVector3D &center, float radiusSquared, const QSSGRenderNode "
-        "&node)': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def generateRhiShaderPipeline(*__, **_) -> Never:
     """
     Qt's 'QSSGRhiShaderPipelinePtr
@@ -610,23 +729,6 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, "
         "const QSSGRenderRay &ray)': gives a type Python has no way to take "
         "yet.")
-
-  @staticmethod
-  def syncPickClosestPoint(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QSSGRenderPickResult>
-    QSSGRendererPrivate::syncPickClosestPoint(const
-    QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
-    QVector3D &center, const float radiusSquared, QSSGRenderNode *target)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.syncPickClosestPoint' has no cute function "
-        "yet. Qt's 'std::optional<QSSGRenderPickResult> "
-        "QSSGRendererPrivate::syncPickClosestPoint(const "
-        "QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, "
-        "const QVector3D &center, const float radiusSquared, QSSGRenderNode "
-        "*target)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def syncPickInFrustum(*__, **_) -> Never:

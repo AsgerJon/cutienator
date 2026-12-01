@@ -13,7 +13,6 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,12 +35,15 @@ class Group(QtTaskTree.ExecutableItem):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::Group yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's QtTaskTree::Group yet. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': names a list
+    of 'QtTaskTree::GroupItem', whose class has no rituals of that list, so
+    its cute class makes no kind of list of it.
   - Qt's 'QtTaskTree::Group::Group(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'QtTaskTree::Group::~Group()': the destructor: Python removes its
@@ -125,28 +127,6 @@ class Group(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QList[QtTaskTree.GroupItem])
-  def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
-    """
-    Notes what was given, for Qt's 'QtTaskTree::Group::Group(const GroupItems
-    &children)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qttasktree-group.html#Group
-
-    Parameters
-    ----------
-
-    children : QList[QtTaskTree.GroupItem]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  QtTaskTree::Group::Group(const GroupItems &children)
-    self._noteCreation(Group, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree5GroupC1ERK5QListINS_9GroupItemEE',
-        self._valueOf(children),
-    ))
 
   @overload(THIS)
   def __init__(self, other: Group) -> None:

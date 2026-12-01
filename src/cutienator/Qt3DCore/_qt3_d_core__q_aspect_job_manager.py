@@ -46,11 +46,12 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectJobManager that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'initialize', 'waitForAllJobs', 'idealThreadCount'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DCore::QAspectJobManager that Python can read are attributes, 2 in all:
-  'm_threadPooler', 'm_aspectManager'; see the section 'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'initialize', 'waitForAllJobs', 'waitForPerThreadFunction',
+  'idealThreadCount'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DCore::QAspectJobManager that Python can read
+  are attributes, 2 in all: 'm_threadPooler', 'm_aspectManager'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,6 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
   - Qt's 'void Qt3DCore::QAspectJobManager::enqueueJobs(const
     std::vector<QAspectJobPtr> &jobQueue)': names
     'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class yet.
-  - Qt's 'void
-    Qt3DCore::QAspectJobManager::waitForPerThreadFunction(JobFunction func,
-    void *arg)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -353,3 +351,41 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8Qt3DCore17QAspectJobManager14waitForAllJobsEv'
     return self.uglySide.call(ritual)
+
+  @overload(int, object)
+  @overload(NoneType, object)
+  def waitForPerThreadFunction(
+      self,
+      func: Optional[int],
+      arg: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAspectJobManager::waitForPerThreadFunction(JobFunction func,
+    void *arg)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectjobmanager.html
+
+    Parameters
+    ----------
+
+    func : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    arg : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void Qt3DCore::QAspectJobManager::waitForPerThreadFunction(JobFunction
+    #      func, void *arg)
+    arg = self._memoryOf(arg, None, True)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore17QAspectJobManager24waitForPerThreadFunctionEPF'
+        'vPvES1_',
+        func, arg[0],
+    )

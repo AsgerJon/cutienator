@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import Qt, QArrayData, QHash, QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from . import QByteArrayView, QChar
 else:
@@ -51,30 +51,30 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArray that has a ritual and that Python can
-  call so far, 97 names in all: 'swap', 'isEmpty', 'resize',
-  'resizeForOverwrite', 'capacity', 'reserve', 'squeeze', 'data',
-  'constData', 'detach', 'isDetached', 'isSharedWith', 'clear', 'indexOf',
-  'lastIndexOf', 'contains', 'count', 'compare', 'left', 'right', 'mid',
-  'first', 'last', 'sliced', 'chopped', 'startsWith', 'endsWith', 'isUpper',
-  'isLower', 'isValidUtf8', 'truncate', 'chop', 'slice', 'toLower',
-  'toUpper', 'trimmed', 'simplified', 'prepend', 'append', 'assign',
-  'insert', 'remove', 'removeAt', 'removeFirst', 'removeLast', 'replace',
-  '__iadd__', 'repeated', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
+  call so far, 110 names in all: 'swap', 'isEmpty', 'resize',
+  'resizeForOverwrite', 'fill', 'capacity', 'reserve', 'squeeze', 'data',
+  'constData', 'detach', 'isDetached', 'isSharedWith', 'clear', 'at',
+  '__getitem__', 'front', 'back', 'indexOf', 'lastIndexOf', 'contains',
+  'count', 'compare', 'left', 'right', 'mid', 'first', 'last', 'sliced',
+  'chopped', 'startsWith', 'endsWith', 'isUpper', 'isLower', 'isValidUtf8',
+  'truncate', 'chop', 'slice', 'toLower', 'toUpper', 'trimmed', 'simplified',
+  'leftJustified', 'rightJustified', 'prepend', 'append', 'assign', 'insert',
+  'remove', 'removeAt', 'removeFirst', 'removeLast', 'replace', '__iadd__',
+  'split', 'repeated', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
   'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toBase64',
-  'setNum', 'setRawData', 'number', 'fromRawData', 'fromBase64Encoding',
-  'fromBase64', 'fromHex', 'begin', 'cbegin', 'constBegin', 'end', 'cend',
-  'constEnd', 'push_back', 'push_front', 'shrink_to_fit', 'max_size',
-  'maxSize', 'size', 'length', 'isNull', 'nullTerminated', 'nullTerminate',
-  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'reallocData',
-  'reallocGrowData', 'expand', 'verify', 'sliced_helper', 'toLower_helper',
-  'toUpper_helper', 'trimmed_helper', 'simplified_helper'. It can be made
-  from Python, in 5 ways; see '__init__'.
+  'toHex', 'toPercentEncoding', 'percentDecoded', 'setNum', 'setRawData',
+  'number', 'fromRawData', 'fromBase64Encoding', 'fromBase64', 'fromHex',
+  'fromPercentEncoding', 'begin', 'cbegin', 'constBegin', 'end', 'cend',
+  'constEnd', 'push_back', 'push_front', 'shrink_to_fit', 'erase',
+  'max_size', 'maxSize', 'size', 'length', 'isNull', 'nullTerminated',
+  'nullTerminate', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
+  '__ge__', 'reallocData', 'reallocGrowData', 'expand', 'verify',
+  'sliced_helper', 'toLower_helper', 'toUpper_helper', 'trimmed_helper',
+  'simplified_helper'. It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QByteArray::QByteArray(qsizetype size, char c)': takes a single
-    letter as C has it.
   - Qt's 'QByteArray::~QByteArray()': the destructor: Python removes its C++
     QByteArray by it, and has no other use for it.
   - Qt's 'QByteArray &QByteArray::operator=(const QByteArray &a0)':
@@ -85,75 +85,23 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QByteArray &QByteArray::operator=(QByteArray &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QByteArray::resize(qsizetype size, char c)': takes a single
-    letter as C has it.
-  - Qt's 'QByteArray &QByteArray::fill(char c, qsizetype size)': takes a
-    single letter as C has it.
   - Qt's 'const char *QByteArray::operator const char *() const': an operator
     Python has no name for.
   - Qt's 'const void *QByteArray::operator const void *() const': an operator
     Python has no name for.
   - Qt's 'std::string_view QByteArray::operator basic_string_view() const':
     an operator Python has no name for.
-  - Qt's 'char *QByteArray::data()': gives 'char', which has no cute class
-    yet.
-  - Qt's 'char QByteArray::at(qsizetype i) const': gives a single letter as C
-    has it.
-  - Qt's 'char QByteArray::operator[](qsizetype i) const': gives a single
-    letter as C has it.
+  - Qt's 'char *QByteArray::data()': takes in Python what 'const char
+    *QByteArray::data() const' takes.
   - Qt's 'char &QByteArray::operator[](qsizetype i)': gives 'char', which has
     no cute class yet.
-  - Qt's 'char QByteArray::front() const': gives a single letter as C has it.
   - Qt's 'char &QByteArray::front()': gives 'char', which has no cute class
     yet.
-  - Qt's 'char QByteArray::back() const': gives a single letter as C has it.
   - Qt's 'char &QByteArray::back()': gives 'char', which has no cute class
     yet.
-  - Qt's 'qsizetype QByteArray::indexOf(char c, qsizetype from) const': takes
-    a single letter as C has it.
-  - Qt's 'qsizetype QByteArray::lastIndexOf(char c, qsizetype from) const':
-    takes a single letter as C has it.
-  - Qt's 'bool QByteArray::contains(char c) const': takes a single letter as
-    C has it.
-  - Qt's 'qsizetype QByteArray::count(char c) const': takes a single letter
-    as C has it.
-  - Qt's 'bool QByteArray::startsWith(char c) const': takes a single letter
-    as C has it.
-  - Qt's 'bool QByteArray::endsWith(char c) const': takes a single letter as
-    C has it.
-  - Qt's 'QByteArray QByteArray::leftJustified(qsizetype width, char fill,
-    bool truncate) const': takes a single letter as C has it.
-  - Qt's 'QByteArray QByteArray::rightJustified(qsizetype width, char fill,
-    bool truncate) const': takes a single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::prepend(char c)': takes a single letter as
-    C has it.
-  - Qt's 'QByteArray &QByteArray::prepend(qsizetype count, char c)': takes a
-    single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::append(char c)': takes a single letter as C
-    has it.
-  - Qt's 'QByteArray &QByteArray::append(qsizetype count, char c)': takes a
-    single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::assign(qsizetype n, char c)': takes a
-    single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, qsizetype count, char
-    c)': takes a single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, char c)': takes a
-    single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::replace(char before, QByteArrayView
-    after)': takes a single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::replace(char before, char after)': takes a
-    single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::operator+=(char c)': takes a single letter
-    as C has it.
-  - Qt's 'QList<QByteArray> QByteArray::split(char sep) const': takes a
-    single letter as C has it.
-  - Qt's 'QByteArray QByteArray::toHex(char separator) const': takes a single
-    letter as C has it.
-  - Qt's 'QByteArray QByteArray::toPercentEncoding(const QByteArray &exclude,
-    const QByteArray &include, char percent) const': takes a single letter as
-    C has it.
-  - Qt's 'QByteArray QByteArray::percentDecoded(char percent) const': takes a
-    single letter as C has it.
+  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, char c)': takes in
+    Python what 'QByteArray &QByteArray::insert(qsizetype i, const char *s)'
+    takes.
   - Qt's 'QByteArray &QByteArray::setNum(ushort a0, int base)': takes in
     Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
   - Qt's 'QByteArray &QByteArray::setNum(int a0, int base)': takes in Python
@@ -168,10 +116,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
   - Qt's 'QByteArray &QByteArray::setNum(qulonglong a0, int base)': takes in
     Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
-  - Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
-    precision)': takes a single letter as C has it.
   - Qt's 'QByteArray &QByteArray::setNum(double a0, char format, int
-    precision)': takes a single letter as C has it.
+    precision)': takes in Python what 'QByteArray &QByteArray::setNum(float
+    a0, char format, int precision)' takes.
   - Qt's 'QByteArray QByteArray::number(uint a0, int base)': takes in Python
     what 'QByteArray QByteArray::number(int a0, int base)' takes.
   - Qt's 'QByteArray QByteArray::number(long a0, int base)': takes in Python
@@ -182,39 +129,36 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Python what 'QByteArray QByteArray::number(int a0, int base)' takes.
   - Qt's 'QByteArray QByteArray::number(qulonglong a0, int base)': takes in
     Python what 'QByteArray QByteArray::number(int a0, int base)' takes.
-  - Qt's 'QByteArray QByteArray::number(double a0, char format, int
-    precision)': takes a single letter as C has it.
   - Qt's 'FromBase64Result QByteArray::fromBase64Encoding(QByteArray
     &&base64, Base64Options options)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'QByteArray QByteArray::fromPercentEncoding(const QByteArray
-    &pctEncoded, char percent)': takes a single letter as C has it.
   - Qt's 'QByteArray QByteArray::fromPercentEncoding(QByteArray &&pctEncoded,
     char percent)': takes a type Python has no way to hand over yet.
-  - Qt's 'iterator QByteArray::begin()': gives 'char', which has no cute
-    class yet.
-  - Qt's 'iterator QByteArray::end()': gives 'char', which has no cute class
-    yet.
-  - Qt's 'reverse_iterator QByteArray::rbegin()': gives a type Python has no
-    way to take yet.
-  - Qt's 'reverse_iterator QByteArray::rend()': gives a type Python has no
-    way to take yet.
-  - Qt's 'const_reverse_iterator QByteArray::rbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QByteArray::rend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QByteArray::crbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QByteArray::crend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QByteArray::push_back(char c)': takes a single letter as C has
-    it.
-  - Qt's 'void QByteArray::push_front(char c)': takes a single letter as C
-    has it.
-  - Qt's 'iterator QByteArray::erase(const_iterator first, const_iterator
-    last)': gives 'char', which has no cute class yet.
-  - Qt's 'iterator QByteArray::erase(const_iterator it)': gives 'char', which
-    has no cute class yet.
+  - Qt's 'iterator QByteArray::begin()': takes in Python what 'const_iterator
+    QByteArray::begin() const' takes.
+  - Qt's 'iterator QByteArray::end()': takes in Python what 'const_iterator
+    QByteArray::end() const' takes.
+  - Qt's 'reverse_iterator QByteArray::rbegin()': gives an iterator of C++,
+    'QByteArray::reverse_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'reverse_iterator QByteArray::rend()': gives an iterator of C++,
+    'QByteArray::reverse_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QByteArray::rbegin() const': gives an
+    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QByteArray::rend() const': gives an iterator
+    of C++, 'QByteArray::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QByteArray::crbegin() const': gives an
+    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QByteArray::crend() const': gives an
+    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': names
     'std::string', which has no cute class yet.
   - Qt's 'std::string QByteArray::toStdString() const': gives a type Python
@@ -227,30 +171,24 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     'QByteArray::DataPointer', which has no cute class yet.
   - Qt's 'QByteArray::QByteArray(DataPointer &&dd)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'bool operator==(const QByteArray &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator!=(const QByteArray &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<(const QByteArray &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>(const QByteArray &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<=(const QByteArray &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>=(const QByteArray &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator==(const char &lhs, const QByteArray &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator!=(const char &lhs, const QByteArray &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<(const char &lhs, const QByteArray &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>(const char &lhs, const QByteArray &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<=(const char &lhs, const QByteArray &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>=(const char &lhs, const QByteArray &rhs)': takes a
-    single letter as C has it.
+  - Qt's 'bool operator==(const char &lhs, const QByteArray &rhs)': takes in
+    Python what 'bool operator==(const QByteArray &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator!=(const char &lhs, const QByteArray &rhs)': takes in
+    Python what 'bool operator!=(const QByteArray &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator<(const char &lhs, const QByteArray &rhs)': takes in
+    Python what 'bool operator>(const QByteArray &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator>(const char &lhs, const QByteArray &rhs)': takes in
+    Python what 'bool operator<(const QByteArray &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator<=(const char &lhs, const QByteArray &rhs)': takes in
+    Python what 'bool operator>=(const QByteArray &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator>=(const char &lhs, const QByteArray &rhs)': takes in
+    Python what 'bool operator<=(const QByteArray &lhs, const char &rhs)'
+    takes.
   - Qt's 'bool operator==(const QByteArray &lhs, const char *const &rhs)':
     names 'char *const', which has no cute class yet.
   - Qt's 'bool operator!=(const QByteArray &lhs, const char *const &rhs)':
@@ -364,11 +302,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QByteArray back gives a copy the ritual made for
     Python, in a new cute QByteArray.
-  - Each name of Qt's QByteArray that has no cute function yet, 'at', 'back',
-    'crbegin', 'crend', 'data_ptr', 'erase', 'fill', 'fromPercentEncoding',
-    'fromStdString', 'front', 'leftJustified', 'percentDecoded', 'rbegin',
-    'removeIf', 'removeIf_helper', 'rend', 'rightJustified', 'split',
-    'toHex', 'toPercentEncoding', 'toStdString', holds a function that raises
+  - Each name of Qt's QByteArray that has no cute function yet, 'crbegin',
+    'crend', 'data_ptr', 'fromStdString', 'rbegin', 'removeIf',
+    'removeIf_helper', 'rend', 'toStdString', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -537,6 +473,195 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __bytes__(self) -> bytes:
+    """
+    Gives every byte the array holds, zero bytes too, as Python's
+    'bytes'. Written by hand: 'data' gives the bytes as a text of C,
+    which ends at the first zero byte. Here the address of the bytes is
+    read for as many bytes as 'size' says.
+    """
+    size = self.size()
+    if not size:
+      return b''
+    address = self.uglySide.call('ritual_ZN10QByteArray4dataEv')
+    return ctypes.string_at(address, size)
+
+    def __copy__(self) -> FromBase64Result:
+      """
+      Gives a new QByteArray::FromBase64Result made by Qt's copy constructor:
+      a C++ QByteArray::FromBase64Result of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QByteArray.FromBase64Result(self)
+
+    def __deepcopy__(self, memo: dict) -> FromBase64Result:
+      """As '__copy__': C++ copies a QByteArray::FromBase64Result whole."""
+      return QByteArray.FromBase64Result(self)
+
+    def __bool__(self) -> bool:
+      """
+      Calls Qt's 'bool QByteArray::FromBase64Result::operator bool() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#operator bool
+      """
+      #  bool QByteArray::FromBase64Result::operator bool() const
+      return self.uglySide.call(
+          'ritual_ZNK10QByteArray16FromBase64ResultcvbEv',
+      )
+
+    @overload(THIS)
+    def __eq__(self, rhs: QByteArray.FromBase64Result) -> bool:
+      """
+      Calls Qt's 'bool operator==(const QByteArray::FromBase64Result &lhs,
+      const QByteArray::FromBase64Result &rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#operator==
+
+      Parameters
+      ----------
+
+      rhs : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  bool operator==(const QByteArray::FromBase64Result &lhs, const
+      #      QByteArray::FromBase64Result &rhs)
+      return Rituals.call(
+          'ritual_ZeqRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, rhs: QByteArray.FromBase64Result) -> bool:
+      """
+      Calls Qt's 'bool operator!=(const QByteArray::FromBase64Result &lhs,
+      const QByteArray::FromBase64Result &rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#operator!=
+
+      Parameters
+      ----------
+
+      rhs : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  bool operator!=(const QByteArray::FromBase64Result &lhs, const
+      #      QByteArray::FromBase64Result &rhs)
+      return Rituals.call(
+          'ritual_ZneRKN10QByteArray16FromBase64ResultES2_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QByteArray::FromBase64Result::FromBase64Result()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html
+      """
+      #  QByteArray::FromBase64Result::FromBase64Result()
+      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
+          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QByteArray.FromBase64Result) -> None:
+      """
+      Notes what was given, for Qt's
+      'QByteArray::FromBase64Result::FromBase64Result(const
+      QByteArray::FromBase64Result &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html
+
+      Parameters
+      ----------
+
+      other : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  QByteArray::FromBase64Result::FromBase64Result(const
+      #      QByteArray::FromBase64Result &other)
+      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
+          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def swap(self, other: QByteArray.FromBase64Result) -> None:
+      """
+      Calls Qt's 'void
+      QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
+      &other)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#swap
+
+      Parameters
+      ----------
+
+      other : QByteArray.FromBase64Result
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  void QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
+      #      &other)
+      self.uglySide.call(
+          'ritual_ZN10QByteArray16FromBase64Result4swapERS0_',
+          self._addressOf(other),
+      )
 
     def __copy__(self) -> FromBase64Result:
       """
@@ -747,6 +872,42 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
+  @overload(float, str)
+  @overload(float, str, int)
+  def number(n: float, format: str, precision: int = 6) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::number(double a0, char format, int
+    precision)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#number
+
+    Parameters
+    ----------
+
+    n : float
+      Passed on as it is.
+
+    format : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    precision : int
+      Passed on as it is. May be left out, as in Qt: it is then 6.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::number(double a0, char format, int precision)
+    address = Rituals.call(
+        'ritual_ZN10QByteArray6numberEdci',
+        n, format.encode('latin-1'), precision,
+    )
+    return QByteArray._cuteOwning(address)
+
+  @staticmethod
   @overload(bytes)
   def fromRawData(data: bytes) -> QByteArray:
     """
@@ -877,6 +1038,44 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  QByteArray QByteArray::fromHex(const QByteArray &hexEncoded)
     address = Rituals.call(
         'ritual_ZN10QByteArray7fromHexERKS_', CuteMixin._valueOf(hexEncoded),
+    )
+    return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(THIS, str)
+  def fromPercentEncoding(
+      pctEncoded: QByteArray,
+      percent: str,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::fromPercentEncoding(const QByteArray
+    &pctEncoded, char percent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytearray.html#fromPercentEncoding
+
+    Parameters
+    ----------
+
+    pctEncoded : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    percent : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::fromPercentEncoding(const QByteArray
+    #      &pctEncoded, char percent)
+    address = Rituals.call(
+        'ritual_ZN10QByteArray19fromPercentEncodingERKS_c',
+        CuteMixin._valueOf(pctEncoded), percent.encode('latin-1'),
     )
     return QByteArray._cuteOwning(address)
 
@@ -1139,6 +1338,84 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK10QByteArray12isSharedWithERKS_', self._valueOf(other),
     )
 
+  @overload(int)
+  def at(self, i: int) -> str:
+    """
+    Calls Qt's 'char QByteArray::at(qsizetype i) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#at
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArray::at(qsizetype i) const
+    letter = self.uglySide.call('ritual_ZNK10QByteArray2atEx', i)
+    return letter.decode('latin-1')
+
+  def front(self) -> str:
+    """
+    Calls Qt's 'char QByteArray::front() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#front
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArray::front() const
+    letter = self.uglySide.call('ritual_ZNK10QByteArray5frontEv')
+    return letter.decode('latin-1')
+
+  def back(self) -> str:
+    """
+    Calls Qt's 'char QByteArray::back() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#back
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArray::back() const
+    letter = self.uglySide.call('ritual_ZNK10QByteArray4backEv')
+    return letter.decode('latin-1')
+
+  @overload(str)
+  @overload(str, int)
+  def indexOf(self, c: str, from_: int = 0) -> int:
+    """
+    Calls Qt's 'qsizetype QByteArray::indexOf(char c, qsizetype from) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#indexOf
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    from_ : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  qsizetype QByteArray::indexOf(char c, qsizetype from) const
+    return self.uglySide.call(
+        'ritual_ZNK10QByteArray7indexOfEcx', c.encode('latin-1'), from_,
+    )
+
   @overload(QByteArrayView)
   @overload(QByteArrayView, int)
   def indexOf(self, bv: QByteArrayView, from_: int = 0) -> int:
@@ -1162,6 +1439,30 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK10QByteArray7indexOfE14QByteArrayViewx',
         self._valueOf(bv), from_,
+    )
+
+  @overload(str)
+  @overload(str, int)
+  def lastIndexOf(self, c: str, from_: int = -1) -> int:
+    """
+    Calls Qt's 'qsizetype QByteArray::lastIndexOf(char c, qsizetype from)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#lastIndexOf
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    from_ : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  qsizetype QByteArray::lastIndexOf(char c, qsizetype from) const
+    return self.uglySide.call(
+        'ritual_ZNK10QByteArray11lastIndexOfEcx', c.encode('latin-1'), from_,
     )
 
   @overload(QByteArrayView)
@@ -1209,6 +1510,25 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         self._valueOf(bv), from_,
     )
 
+  @overload(str)
+  def contains(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QByteArray::contains(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#contains
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QByteArray::contains(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK10QByteArray8containsEc', c.encode('latin-1'),
+    )
+
   @overload(QByteArrayView)
   def contains(self, bv: QByteArrayView) -> bool:
     """
@@ -1227,6 +1547,25 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK10QByteArray8containsE14QByteArrayView',
         self._valueOf(bv),
+    )
+
+  @overload(str)
+  def count(self, c: str) -> int:
+    """
+    Calls Qt's 'qsizetype QByteArray::count(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#count
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  qsizetype QByteArray::count(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK10QByteArray5countEc', c.encode('latin-1'),
     )
 
   @overload(QByteArrayView)
@@ -1518,6 +1857,44 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         self._valueOf(bv),
     )
 
+  @overload(str)
+  def startsWith(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QByteArray::startsWith(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#startsWith
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QByteArray::startsWith(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK10QByteArray10startsWithEc', c.encode('latin-1'),
+    )
+
+  @overload(str)
+  def endsWith(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QByteArray::endsWith(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#endsWith
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QByteArray::endsWith(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK10QByteArray8endsWithEc', c.encode('latin-1'),
+    )
+
   @overload(QByteArrayView)
   def endsWith(self, bv: QByteArrayView) -> bool:
     """
@@ -1628,6 +2005,114 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  QByteArray QByteArray::simplified() const
     address = self.uglySide.call('ritual_ZNKR10QByteArray10simplifiedEv')
     return QByteArray._cuteOwning(address)
+
+  @overload(int, str)
+  @overload(int, str, bool)
+  def leftJustified(
+      self,
+      width: int,
+      fill: str,
+      truncate: bool = False,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::leftJustified(qsizetype width, char
+    fill, bool truncate) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#leftJustified
+
+    Parameters
+    ----------
+
+    width : int
+      Passed on as it is.
+
+    fill : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    truncate : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::leftJustified(qsizetype width, char fill, bool
+    #      truncate) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QByteArray13leftJustifiedExcb',
+        width, fill.encode('latin-1'), truncate,
+    )
+    return QByteArray._cuteOwning(address)
+
+  @overload(int, str)
+  @overload(int, str, bool)
+  def rightJustified(
+      self,
+      width: int,
+      fill: str,
+      truncate: bool = False,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::rightJustified(qsizetype width, char
+    fill, bool truncate) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#rightJustified
+
+    Parameters
+    ----------
+
+    width : int
+      Passed on as it is.
+
+    fill : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    truncate : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::rightJustified(qsizetype width, char fill, bool
+    #      truncate) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QByteArray14rightJustifiedExcb',
+        width, fill.encode('latin-1'), truncate,
+    )
+    return QByteArray._cuteOwning(address)
+
+  @overload(str)
+  def split(self, sep: str) -> QList[QByteArray]:
+    """
+    Calls Qt's 'QList<QByteArray> QByteArray::split(char sep) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#split
+
+    Parameters
+    ----------
+
+    sep : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QList[QByteArray]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QByteArray> QByteArray::split(char sep) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QByteArray5splitEc', sep.encode('latin-1'),
+    )
+    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
   def repeated(self, times: int) -> QByteArray:
@@ -1940,6 +2425,102 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteOwning(address)
 
+  @overload(str)
+  def toHex(self, separator: str) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::toHex(char separator) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toHex
+
+    Parameters
+    ----------
+
+    separator : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::toHex(char separator) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QByteArray5toHexEc', separator.encode('latin-1'),
+    )
+    return QByteArray._cuteOwning(address)
+
+  @overload(THIS, THIS, str)
+  def toPercentEncoding(
+      self,
+      exclude: QByteArray,
+      include: QByteArray,
+      percent: str,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::toPercentEncoding(const QByteArray
+    &exclude, const QByteArray &include, char percent) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toPercentEncoding
+
+    Parameters
+    ----------
+
+    exclude : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    include : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    percent : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::toPercentEncoding(const QByteArray &exclude,
+    #      const QByteArray &include, char percent) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QByteArray17toPercentEncodingERKS_S1_c',
+        self._valueOf(exclude), self._valueOf(include),
+        percent.encode('latin-1'),
+    )
+    return QByteArray._cuteOwning(address)
+
+  @overload(str)
+  def percentDecoded(self, percent: str) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::percentDecoded(char percent) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#percentDecoded
+
+    Parameters
+    ----------
+
+    percent : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::percentDecoded(char percent) const
+    address = self.uglySide.call(
+        'ritual_ZNKR10QByteArray14percentDecodedEc',
+        percent.encode('latin-1'),
+    )
+    return QByteArray._cuteOwning(address)
+
   def begin(self) -> Optional[str]:
     """
     Calls Qt's 'const_iterator QByteArray::begin() const'.
@@ -2120,6 +2701,47 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN10QByteArray6setNumEsi', n, base)
     return QByteArray._cuteAt(address)
 
+  @overload(float, str)
+  @overload(float, str, int)
+  def setNum(
+      self,
+      n: float,
+      format: str,
+      precision: int = 6,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
+    precision)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#setNum
+
+    Parameters
+    ----------
+
+    n : float
+      Passed on as it is.
+
+    format : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    precision : int
+      Passed on as it is. May be left out, as in Qt: it is then 6.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::setNum(float a0, char format, int precision)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6setNumEfci',
+        n, format.encode('latin-1'), precision,
+    )
+    return QByteArray._cuteAt(address)
+
   @overload(str, int)
   @overload(NoneType, int)
   def setRawData(self, a: Optional[str], n: int) -> Optional[QByteArray]:
@@ -2159,19 +2781,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __bytes__(self) -> bytes:
-    """
-    Gives every byte the array holds, zero bytes too, as Python's
-    'bytes'. Written by hand: 'data' gives the bytes as a text of C,
-    which ends at the first zero byte. Here the address of the bytes is
-    read for as many bytes as 'size' says.
-    """
-    size = self.size()
-    if not size:
-      return b''
-    address = self.uglySide.call('ritual_ZN10QByteArray4dataEv')
-    return ctypes.string_at(address, size)
-
   def __copy__(self) -> QByteArray:
     """
     Gives a new QByteArray made by Qt's copy constructor: a C++ QByteArray of
@@ -2183,7 +2792,56 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QByteArray whole."""
     return QByteArray(self)
 
+  def __iter__(self) -> Iterator[str]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
+
+  @overload(int)
+  def __getitem__(self, i: int) -> str:
+    """
+    Calls Qt's 'char QByteArray::operator[](qsizetype i) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator[]
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArray::operator[](qsizetype i) const
+    letter = self.uglySide.call('ritual_ZNK10QByteArrayixEx', i)
+    return letter.decode('latin-1')
+
   @overload(str)
+  def __iadd__(self, c: str) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray &QByteArray::operator+=(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator+=
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  QByteArray &QByteArray::operator+=(char c)
+    self.uglySide.call('ritual_ZN10QByteArraypLEc', c.encode('latin-1'))
+    return self
+
   @overload(NoneType)
   def __iadd__(self, s: Optional[str]) -> QByteArray:
     """
@@ -2269,6 +2927,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __eq__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QByteArray &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator==(const QByteArray &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZeqRK10QByteArrayRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload(QChar)
   def __eq__(self, rhs: QChar) -> bool:
     """
@@ -2334,6 +3012,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZneRK10QByteArrayS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __ne__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QByteArray &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator!=(const QByteArray &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZneRK10QByteArrayRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -2403,6 +3101,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __lt__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator<(const QByteArray &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator<
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator<(const QByteArray &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZltRK10QByteArrayRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload(QChar)
   def __lt__(self, rhs: QChar) -> bool:
     """
@@ -2468,6 +3186,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZgtRK10QByteArrayS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __gt__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator>(const QByteArray &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator>
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator>(const QByteArray &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZgtRK10QByteArrayRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -2537,6 +3275,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __le__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator<=(const QByteArray &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator<=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator<=(const QByteArray &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZleRK10QByteArrayRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload(QChar)
   def __le__(self, rhs: QChar) -> bool:
     """
@@ -2602,6 +3360,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZgeRK10QByteArrayS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __ge__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator>=(const QByteArray &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator>=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator>=(const QByteArray &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZgeRK10QByteArrayRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -2685,6 +3463,29 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  QByteArray::QByteArray(const char *a0, qsizetype size)
     self._noteCreation(QByteArray, lambda: Rituals.call(
         'ritual_ZN10QByteArrayC1EPKcx', a0, len(a0),
+    ))
+
+  @overload(int, str)
+  def __init__(self, size: int, c: str) -> None:
+    """
+    Notes what was given, for Qt's 'QByteArray::QByteArray(qsizetype size,
+    char c)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#QByteArray
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  QByteArray::QByteArray(qsizetype size, char c)
+    self._noteCreation(QByteArray, lambda: Rituals.call(
+        'ritual_ZN10QByteArrayC1Exc', size, c.encode('latin-1'),
     ))
 
   @overload(int, Qt.Initialization)
@@ -2804,6 +3605,28 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  void QByteArray::resize(qsizetype size)
     self.uglySide.call('ritual_ZN10QByteArray6resizeEx', size)
 
+  @overload(int, str)
+  def resize(self, size: int, c: str) -> None:
+    """
+    Calls Qt's 'void QByteArray::resize(qsizetype size, char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#resize
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QByteArray::resize(qsizetype size, char c)
+    self.uglySide.call(
+        'ritual_ZN10QByteArray6resizeExc', size, c.encode('latin-1'),
+    )
+
   @overload(int)
   def resizeForOverwrite(self, size: int) -> None:
     """
@@ -2819,6 +3642,37 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QByteArray::resizeForOverwrite(qsizetype size)
     self.uglySide.call('ritual_ZN10QByteArray18resizeForOverwriteEx', size)
+
+  @overload(str)
+  @overload(str, int)
+  def fill(self, c: str, size: int = -1) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::fill(char c, qsizetype size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#fill
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    size : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::fill(char c, qsizetype size)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray4fillEcx', c.encode('latin-1'), size,
+    )
+    return QByteArray._cuteAt(address)
 
   @overload(int)
   def reserve(self, size: int) -> None:
@@ -2947,6 +3801,62 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteAt(address)
 
   @overload(str)
+  def prepend(self, c: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::prepend(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::prepend(char c)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7prependEc', c.encode('latin-1'),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, str)
+  def prepend(self, count: int, c: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::prepend(qsizetype count, char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
+
+    Parameters
+    ----------
+
+    count : int
+      Passed on as it is.
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::prepend(qsizetype count, char c)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7prependExc', count, c.encode('latin-1'),
+    )
+    return QByteArray._cuteAt(address)
+
   @overload(NoneType)
   def prepend(self, s: Optional[str]) -> Optional[QByteArray]:
     """
@@ -3056,6 +3966,62 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteAt(address)
 
   @overload(str)
+  def append(self, c: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::append(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::append(char c)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6appendEc', c.encode('latin-1'),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, str)
+  def append(self, count: int, c: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::append(qsizetype count, char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
+
+    Parameters
+    ----------
+
+    count : int
+      Passed on as it is.
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::append(qsizetype count, char c)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6appendExc', count, c.encode('latin-1'),
+    )
+    return QByteArray._cuteAt(address)
+
   @overload(NoneType)
   def append(self, s: Optional[str]) -> Optional[QByteArray]:
     """
@@ -3191,6 +4157,36 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteAt(address)
 
+  @overload(int, str)
+  def assign(self, n: int, c: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::assign(qsizetype n, char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#assign
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::assign(qsizetype n, char c)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6assignExc', n, c.encode('latin-1'),
+    )
+    return QByteArray._cuteAt(address)
+
   @overload(int, QByteArrayView)
   def insert(self, i: int, data: QByteArrayView) -> Optional[QByteArray]:
     """
@@ -3281,6 +4277,40 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  QByteArray &QByteArray::insert(qsizetype i, const QByteArray &data)
     address = self.uglySide.call(
         'ritual_ZN10QByteArray6insertExRKS_', i, self._valueOf(data),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, int, str)
+  def insert(self, i: int, count: int, c: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::insert(qsizetype i, qsizetype count,
+    char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::insert(qsizetype i, qsizetype count, char c)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6insertExxc', i, count, c.encode('latin-1'),
     )
     return QByteArray._cuteAt(address)
 
@@ -3490,6 +4520,43 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteAt(address)
 
+  @overload(str, QByteArrayView)
+  def replace(
+      self,
+      before: str,
+      after: QByteArrayView,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::replace(char before, QByteArrayView
+    after)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#replace
+
+    Parameters
+    ----------
+
+    before : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    after : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::replace(char before, QByteArrayView after)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7replaceEc14QByteArrayView',
+        before.encode('latin-1'), self._valueOf(after),
+    )
+    return QByteArray._cuteAt(address)
+
   @overload(str, int, str, int)
   @overload(str, int, NoneType, int)
   @overload(NoneType, int, str, int)
@@ -3575,7 +4642,57 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteAt(address)
 
+  @overload(str, str)
+  def replace(self, before: str, after: str) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::replace(char before, char after)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#replace
+
+    Parameters
+    ----------
+
+    before : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    after : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::replace(char before, char after)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7replaceEcc',
+        before.encode('latin-1'), after.encode('latin-1'),
+    )
+    return QByteArray._cuteAt(address)
+
   @overload(str)
+  def push_back(self, c: str) -> None:
+    """
+    Calls Qt's 'void QByteArray::push_back(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#push_back
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QByteArray::push_back(char c)
+    self.uglySide.call(
+        'ritual_ZN10QByteArray9push_backEc', c.encode('latin-1'),
+    )
+
   @overload(NoneType)
   def push_back(self, s: Optional[str]) -> None:
     """
@@ -3633,6 +4750,24 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str)
+  def push_front(self, c: str) -> None:
+    """
+    Calls Qt's 'void QByteArray::push_front(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#push_front
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QByteArray::push_front(char c)
+    self.uglySide.call(
+        'ritual_ZN10QByteArray10push_frontEc', c.encode('latin-1'),
+    )
+
   @overload(NoneType)
   def push_front(self, c: Optional[str]) -> None:
     """
@@ -3698,6 +4833,69 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QByteArray::shrink_to_fit()
     self.uglySide.call('ritual_ZN10QByteArray13shrink_to_fitEv')
+
+  @overload(str, str)
+  @overload(str, NoneType)
+  @overload(NoneType, str)
+  @overload(NoneType, NoneType)
+  def erase(
+      self,
+      first: Optional[str],
+      last: Optional[str],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'iterator QByteArray::erase(const_iterator first,
+    const_iterator last)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#erase
+
+    Parameters
+    ----------
+
+    first : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    last : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArray::iterator', as a number; None
+      when Qt gave back no address.
+    """
+    #  iterator QByteArray::erase(const_iterator first, const_iterator last)
+    return self.uglySide.call(
+        'ritual_ZN10QByteArray5eraseEPKcS1_',
+        self._bytesOf(first), self._bytesOf(last),
+    )
+
+  @overload(str)
+  @overload(NoneType)
+  def erase(self, it: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'iterator QByteArray::erase(const_iterator it)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#erase
+
+    Parameters
+    ----------
+
+    it : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArray::iterator', as a number; None
+      when Qt gave back no address.
+    """
+    #  iterator QByteArray::erase(const_iterator it)
+    return self.uglySide.call(
+        'ritual_ZN10QByteArray5eraseEPKc', self._bytesOf(it),
+    )
 
   def nullTerminate(self) -> Optional[QByteArray]:
     """
@@ -3799,51 +4997,34 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK10QByteArray6verifyExx', pos, n)
 
   @staticmethod
-  def at(*__, **_) -> Never:
-    """
-    Qt's 'char QByteArray::at(qsizetype i) const': gives a single letter as C
-    has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.at' has no cute function yet. Qt's 'char "
-        "QByteArray::at(qsizetype i) const': gives a single letter as C has "
-        "it.")
-
-  @staticmethod
-  def back(*__, **_) -> Never:
-    """
-    - Qt's 'char QByteArray::back() const': gives a single letter as C has
-      it.
-    - Qt's 'char &QByteArray::back()': gives 'char', which has no cute class
-      yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.back' has no cute function yet. Qt's 'char "
-        "QByteArray::back() const': gives a single letter as C has it. Qt's "
-        "'char &QByteArray::back()': gives 'char', which has no cute class "
-        "yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArray::crbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QByteArray::crbegin() const': gives an
+    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QByteArray.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArray::crbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QByteArray::crbegin() const': gives an "
+        "iterator of C++, 'QByteArray::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArray::crend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QByteArray::crend() const': gives an
+    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QByteArray.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArray::crend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QByteArray::crend() const': gives an "
+        "iterator of C++, 'QByteArray::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -3861,49 +5042,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "'QArrayDataPointer<char>', which has no cute class yet.")
 
   @staticmethod
-  def erase(*__, **_) -> Never:
-    """
-    - Qt's 'iterator QByteArray::erase(const_iterator first, const_iterator
-      last)': gives 'char', which has no cute class yet.
-    - Qt's 'iterator QByteArray::erase(const_iterator it)': gives 'char',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.erase' has no cute function yet. Qt's 'iterator "
-        "QByteArray::erase(const_iterator first, const_iterator last)': "
-        "gives 'char', which has no cute class yet. Qt's 'iterator "
-        "QByteArray::erase(const_iterator it)': gives 'char', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def fill(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::fill(char c, qsizetype size)': takes a
-    single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.fill' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::fill(char c, qsizetype size)': takes a single letter "
-        "as C has it.")
-
-  @staticmethod
-  def fromPercentEncoding(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray QByteArray::fromPercentEncoding(const QByteArray
-      &pctEncoded, char percent)': takes a single letter as C has it.
-    - Qt's 'QByteArray QByteArray::fromPercentEncoding(QByteArray
-      &&pctEncoded, char percent)': takes a type Python has no way to hand
-      over yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.fromPercentEncoding' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::fromPercentEncoding(const QByteArray "
-        "&pctEncoded, char percent)': takes a single letter as C has it. "
-        "Qt's 'QByteArray QByteArray::fromPercentEncoding(QByteArray "
-        "&&pctEncoded, char percent)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def fromStdString(*__, **_) -> Never:
     """
     Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': names
@@ -3915,55 +5053,25 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "names 'std::string', which has no cute class yet.")
 
   @staticmethod
-  def front(*__, **_) -> Never:
-    """
-    - Qt's 'char QByteArray::front() const': gives a single letter as C has
-      it.
-    - Qt's 'char &QByteArray::front()': gives 'char', which has no cute class
-      yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.front' has no cute function yet. Qt's 'char "
-        "QByteArray::front() const': gives a single letter as C has it. "
-        "Qt's 'char &QByteArray::front()': gives 'char', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def leftJustified(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QByteArray::leftJustified(qsizetype width, char fill,
-    bool truncate) const': takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.leftJustified' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::leftJustified(qsizetype width, char fill, "
-        "bool truncate) const': takes a single letter as C has it.")
-
-  @staticmethod
-  def percentDecoded(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QByteArray::percentDecoded(char percent) const': takes a
-    single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.percentDecoded' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::percentDecoded(char percent) const': takes "
-        "a single letter as C has it.")
-
-  @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    - Qt's 'reverse_iterator QByteArray::rbegin()': gives a type Python has
-      no way to take yet.
-    - Qt's 'const_reverse_iterator QByteArray::rbegin() const': gives a type
-      Python has no way to take yet.
+    - Qt's 'reverse_iterator QByteArray::rbegin()': gives an iterator of C++,
+      'QByteArray::reverse_iterator', which has no cute class: '__iter__'
+      goes through the elements where the class has 'at' and 'size'.
+    - Qt's 'const_reverse_iterator QByteArray::rbegin() const': gives an
+      iterator of C++, 'QByteArray::const_reverse_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QByteArray.rbegin' has no cute function yet. Qt's "
-        "'reverse_iterator QByteArray::rbegin()': gives a type Python has "
-        "no way to take yet. Qt's 'const_reverse_iterator "
-        "QByteArray::rbegin() const': gives a type Python has no way to "
-        "take yet.")
+        "'reverse_iterator QByteArray::rbegin()': gives an iterator of C++, "
+        "'QByteArray::reverse_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'const_reverse_iterator QByteArray::rbegin() const': "
+        "gives an iterator of C++, 'QByteArray::const_reverse_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def removeIf(*__, **_) -> Never:
@@ -3990,62 +5098,23 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    - Qt's 'reverse_iterator QByteArray::rend()': gives a type Python has no
-      way to take yet.
-    - Qt's 'const_reverse_iterator QByteArray::rend() const': gives a type
-      Python has no way to take yet.
+    - Qt's 'reverse_iterator QByteArray::rend()': gives an iterator of C++,
+      'QByteArray::reverse_iterator', which has no cute class: '__iter__'
+      goes through the elements where the class has 'at' and 'size'.
+    - Qt's 'const_reverse_iterator QByteArray::rend() const': gives an
+      iterator of C++, 'QByteArray::const_reverse_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QByteArray.rend' has no cute function yet. Qt's 'reverse_iterator "
-        "QByteArray::rend()': gives a type Python has no way to take yet. "
-        "Qt's 'const_reverse_iterator QByteArray::rend() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def rightJustified(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QByteArray::rightJustified(qsizetype width, char fill,
-    bool truncate) const': takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.rightJustified' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::rightJustified(qsizetype width, char fill, "
-        "bool truncate) const': takes a single letter as C has it.")
-
-  @staticmethod
-  def split(*__, **_) -> Never:
-    """
-    Qt's 'QList<QByteArray> QByteArray::split(char sep) const': takes a
-    single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.split' has no cute function yet. Qt's "
-        "'QList<QByteArray> QByteArray::split(char sep) const': takes a "
-        "single letter as C has it.")
-
-  @staticmethod
-  def toHex(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QByteArray::toHex(char separator) const': takes a single
-    letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toHex' has no cute function yet. Qt's 'QByteArray "
-        "QByteArray::toHex(char separator) const': takes a single letter as "
-        "C has it.")
-
-  @staticmethod
-  def toPercentEncoding(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QByteArray::toPercentEncoding(const QByteArray &exclude,
-    const QByteArray &include, char percent) const': takes a single letter as
-    C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toPercentEncoding' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::toPercentEncoding(const QByteArray "
-        "&exclude, const QByteArray &include, char percent) const': takes a "
-        "single letter as C has it.")
+        "QByteArray::rend()': gives an iterator of C++, "
+        "'QByteArray::reverse_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'const_reverse_iterator QByteArray::rend() const': "
+        "gives an iterator of C++, 'QByteArray::const_reverse_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def toStdString(*__, **_) -> Never:

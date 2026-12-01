@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QAnimationClipData(CuteMixin, metaclass=MetaCute):
@@ -34,10 +34,10 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAnimationClipData that has a ritual
-  and that Python can call so far, 10 names in all: 'setName', 'name',
+  and that Python can call so far, 14 names in all: 'setName', 'name',
   'channelCount', 'appendChannel', 'insertChannel', 'removeChannel',
-  'clearChannels', 'isValid', '__eq__', '__ne__'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'clearChannels', 'isValid', 'begin', 'cbegin', 'end', 'cend', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,22 +48,26 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DAnimation::QAnimationClipData::~QAnimationClipData()': the
     destructor: Python removes its C++ Qt3DAnimation::QAnimationClipData by
     it, and has no other use for it.
-  - Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::begin() const':
-    gives 'QChannel', which has no cute class yet.
-  - Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cbegin() const':
-    gives 'QChannel', which has no cute class yet.
-  - Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::end() const':
-    gives 'QChannel', which has no cute class yet.
-  - Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cend() const':
-    gives 'QChannel', which has no cute class yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rbegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crbegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rend()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crend()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
 
   What to expect
   --------------
@@ -79,9 +83,8 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     Qt3DAnimation::QAnimationClipData.
   - Each name of Qt's Qt3DAnimation::QAnimationClipData that has no cute
-    function yet, 'begin', 'cbegin', 'cend', 'crbegin', 'crend', 'end',
-    'rbegin', 'rend', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    function yet, 'crbegin', 'crend', 'rbegin', 'rend', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +156,90 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     #  bool Qt3DAnimation::QAnimationClipData::isValid() const
     return self.uglySide.call(
         'ritual_ZNK13Qt3DAnimation18QAnimationClipData7isValidEv',
+    )
+
+  def begin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::begin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationclipdata.html#begin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a
+      'Qt3DAnimation::QAnimationClipData::const_iterator', as a number; None
+      when Qt gave back no address.
+    """
+    #  const_iterator Qt3DAnimation::QAnimationClipData::begin() const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QAnimationClipData5beginEv',
+    )
+
+  def cbegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cbegin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationclipdata.html#cbegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a
+      'Qt3DAnimation::QAnimationClipData::const_iterator', as a number; None
+      when Qt gave back no address.
+    """
+    #  const_iterator Qt3DAnimation::QAnimationClipData::cbegin() const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QAnimationClipData6cbeginEv',
+    )
+
+  def end(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::end()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationclipdata.html#end
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a
+      'Qt3DAnimation::QAnimationClipData::const_iterator', as a number; None
+      when Qt gave back no address.
+    """
+    #  const_iterator Qt3DAnimation::QAnimationClipData::end() const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QAnimationClipData3endEv',
+    )
+
+  def cend(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cend()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationclipdata.html#cend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a
+      'Qt3DAnimation::QAnimationClipData::const_iterator', as a number; None
+      when Qt gave back no address.
+    """
+    #  const_iterator Qt3DAnimation::QAnimationClipData::cend() const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QAnimationClipData4cendEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,94 +499,73 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::begin() const':
-    gives 'QChannel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationClipData.begin' has no cute function yet. "
-        "Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::begin() "
-        "const': gives 'QChannel', which has no cute class yet.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cbegin() const':
-    gives 'QChannel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationClipData.cbegin' has no cute function "
-        "yet. Qt's 'const_iterator "
-        "Qt3DAnimation::QAnimationClipData::cbegin() const': gives "
-        "'QChannel', which has no cute class yet.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cend() const':
-    gives 'QChannel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationClipData.cend' has no cute function yet. "
-        "Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::cend() "
-        "const': gives 'QChannel', which has no cute class yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crbegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.crbegin' has no cute function "
         "yet. Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::crbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "Qt3DAnimation::QAnimationClipData::crbegin() const': gives an "
+        "iterator of C++, "
+        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crend()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.crend' has no cute function yet. "
         "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::crend() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::end() const':
-    gives 'QChannel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationClipData.end' has no cute function yet. "
-        "Qt's 'const_iterator Qt3DAnimation::QAnimationClipData::end() "
-        "const': gives 'QChannel', which has no cute class yet.")
+        "Qt3DAnimation::QAnimationClipData::crend() const': gives an "
+        "iterator of C++, "
+        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rbegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.rbegin' has no cute function "
         "yet. Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::rbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "Qt3DAnimation::QAnimationClipData::rbegin() const': gives an "
+        "iterator of C++, "
+        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rend()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.rend' has no cute function yet. "
         "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::rend() const': gives a type "
-        "Python has no way to take yet.")
+        "Qt3DAnimation::QAnimationClipData::rend() const': gives an "
+        "iterator of C++, "
+        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")

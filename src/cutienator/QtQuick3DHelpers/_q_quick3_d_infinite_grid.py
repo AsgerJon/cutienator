@@ -141,6 +141,11 @@ class QQuick3DInfiniteGrid(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DInfiniteGrid'
+  #  The signals Qt declares in QQuick3DInfiniteGrid, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'visibleChanged', 'gridIntervalChanged', 'gridAxesChanged',
+  )
 
   #  Qt's QQuick3DInfiniteGrid is built on more than one class. The part of a
   #  C++ QQuick3DInfiniteGrid that belongs to a class after the first begins

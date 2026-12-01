@@ -21,7 +21,7 @@ from ..QtCore import QList
 from . import QIcon
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDataStream, QRect, QSize
   from . import QPainter, QPixmap
@@ -49,18 +49,16 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QIconEngine that has a ritual and that Python can
-  call so far, 13 names in all: 'paint', 'actualSize', 'pixmap', 'addPixmap',
+  call so far, 14 names in all: 'paint', 'actualSize', 'pixmap', 'addPixmap',
   'addFile', 'key', 'clone', 'read', 'write', 'availableSizes', 'iconName',
-  'isNull', 'scaledPixmap'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'isNull', 'scaledPixmap', 'virtual_hook'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QIconEngine::~QIconEngine()': the destructor: Python never removes
     a C++ QIconEngine.
-  - Qt's 'void QIconEngine::virtual_hook(int id, void *data)': names 'void',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,9 +76,6 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QIconEngine.
-  - Each name of Qt's QIconEngine that has no cute function yet,
-    'virtual_hook', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QIconEngine, each a class in here as in C++,
@@ -1024,13 +1019,29 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     from . import QPixmap
     return QPixmap._cuteOwning(address)
 
-  @staticmethod
-  def virtual_hook(*__, **_) -> Never:
+  @overload(int, object)
+  def virtual_hook(self, id: int, data: object) -> None:
     """
-    Qt's 'void QIconEngine::virtual_hook(int id, void *data)': names 'void',
-    which has no cute class yet.
+    Calls Qt's 'void QIconEngine::virtual_hook(int id, void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#virtual_hook
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QIconEngine.virtual_hook' has no cute function yet. Qt's 'void "
-        "QIconEngine::virtual_hook(int id, void *data)': names 'void', "
-        "which has no cute class yet.")
+    #  void QIconEngine::virtual_hook(int id, void *data)
+    data = self._memoryOf(data, None, True)
+    ritual = 'ritual_ZN11QIconEngine12virtual_hookEiPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QIconEngine12virtual_hookEiPv'
+    self.uglySide.call(ritual, id, data[0])

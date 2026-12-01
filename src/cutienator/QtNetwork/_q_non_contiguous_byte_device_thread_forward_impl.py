@@ -53,9 +53,9 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   'haveDataSlot', 'wantData', 'processedData', 'resetData'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QNonContiguousByteDeviceThreadForwardImpl
-  that Python can read are attributes, 6 in all: 'wantDataPending',
-  'm_amount', 'm_dataArray', 'm_atEnd', 'm_size', 'm_pos'; see the section
-  'NAMESPACE'.
+  that Python can read are attributes, 7 in all: 'wantDataPending',
+  'm_amount', 'm_data', 'm_dataArray', 'm_atEnd', 'm_size', 'm_pos'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,9 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   - Qt's 'QNonContiguousByteDeviceThreadForwardImpl::
     ~QNonContiguousByteDeviceThreadForwardImpl()': the destructor: Python
     never removes a C++ QNonContiguousByteDeviceThreadForwardImpl.
-  - Qt's 'reads the data member char *
-    QNonContiguousByteDeviceThreadForwardImpl::m_data': gives 'char', which
-    has no cute class yet.
+  - Qt's 'writes the data member char *
+    QNonContiguousByteDeviceThreadForwardImpl::m_data': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -109,6 +109,9 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNonContiguousByteDeviceThreadForwardImpl'
+  #  The signals Qt declares in QNonContiguousByteDeviceThreadForwardImpl, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('wantData', 'processedData', 'resetData')
 
   #  A C++ QNonContiguousByteDeviceThreadForwardImpl Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -128,6 +131,7 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   #  refused.
   wantDataPending = Field()
   m_amount = Field()
+  m_data = Field()
   m_dataArray = Field()
   m_atEnd = Field()
   m_size = Field()
@@ -162,6 +166,18 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
     #      QNonContiguousByteDeviceThreadForwardImpl::m_amount
     return self.uglySide.call(
         'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl8m_amount',
+    )
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char *
+    QNonContiguousByteDeviceThreadForwardImpl::m_data'.
+    """
+    #  reads the data member char *
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_data
+    return self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl6m_data',
     )
 
   @m_dataArray.GET

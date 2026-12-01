@@ -12,6 +12,7 @@ QQmlJSLogger binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -25,7 +26,7 @@ from ..QtQml import QQmlJS
 from . import QQmlSA, QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import Message, QQmlJSFixSuggestion
 else:
@@ -34,6 +35,10 @@ else:
   #  see 'WAIT'.
   Message = WAIT['Message']
   QQmlJSFixSuggestion = WAIT['QQmlJSFixSuggestion']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
@@ -45,12 +50,12 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSLogger that has a ritual and that Python can
-  call so far, 41 names in all: 'categories', 'builtinCategories',
+  call so far, 42 names in all: 'categories', 'builtinCategories',
   'registerCategory', 'hasWarnings', 'hasErrors', 'numWarnings', 'numErrors',
   'categorySeverity', 'setCategorySeverity', 'wasCategoryChanged',
   'compileErrorSeverity', 'setCompileErrorSeverity', 'compileErrorPrefix',
   'setCompileErrorPrefix', 'compileSkipPrefix', 'setCompileSkipPrefix',
-  'logCompileError', 'logCompileSkip', 'setSilent', 'isSilent',
+  'log', 'logCompileError', 'logCompileSkip', 'setSilent', 'isSilent',
   'setManualFlush', 'hasManualFlush', 'manualFlush', 'setIsDisabled',
   'isDisabled', 'setCode', 'code', 'setFilePath', 'filePath',
   'currentFunctionHasCompileError', 'currentFunctionWasSkipped',
@@ -71,12 +76,6 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlJSLogger::~QQmlJSLogger()': the destructor: Python never
     removes a C++ QQmlJSLogger.
-  - Qt's 'void QQmlJSLogger::log(const QString &message,
-    QQmlJS::LoggerWarningId id, const QQmlJS::SourceLocation &srcLocation,
-    bool showContext, bool showFileName, const
-    std::optional<QQmlJSFixSuggestion> &suggestion, std::optional<quint32>
-    customLineForDisabling)': names 'std::optional<QQmlJSFixSuggestion>',
-    which has no cute class yet.
   - Qt's 'void QQmlJSLogger::processMessages(QSpan<const
     QQmlJS::DiagnosticMessage> messages, const QQmlJS::LoggerWarningId id,
     const QQmlJS::SourceLocation &sourceLocation)': takes a type Python has
@@ -105,8 +104,8 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QQmlJSLogger.
   - Each name of Qt's QQmlJSLogger that has no cute function yet,
     'ignoreWarnings', 'iterateAllMessages', 'iterateCurrentFunctionMessages',
-    'log', 'processMessages', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'processMessages', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1127,6 +1126,83 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
         self._valueOf(category),
     )
 
+  @overload(
+      str, WAIT['QQmlSA.LoggerWarningId'], WAIT['QQmlJS.SourceLocation'],
+      bool, bool, QQmlJSFixSuggestion, int,
+  )
+  @overload(
+      str, WAIT['QQmlSA.LoggerWarningId'], WAIT['QQmlJS.SourceLocation'],
+      bool, bool, QQmlJSFixSuggestion, NoneType,
+  )
+  @overload(
+      str, WAIT['QQmlSA.LoggerWarningId'], WAIT['QQmlJS.SourceLocation'],
+      bool, bool, NoneType, int,
+  )
+  @overload(
+      str, WAIT['QQmlSA.LoggerWarningId'], WAIT['QQmlJS.SourceLocation'],
+      bool, bool, NoneType, NoneType,
+  )
+  def log(
+      self,
+      message: str,
+      id: QQmlSA.LoggerWarningId,
+      srcLocation: QQmlJS.SourceLocation,
+      showContext: bool,
+      showFileName: bool,
+      suggestion: Optional[QQmlJSFixSuggestion],
+      customLineForDisabling: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSLogger::log(const QString &message,
+    QQmlJS::LoggerWarningId id, const QQmlJS::SourceLocation &srcLocation,
+    bool showContext, bool showFileName, const
+    std::optional<QQmlJSFixSuggestion> &suggestion, std::optional<quint32>
+    customLineForDisabling)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljslogger.html#log
+
+    Parameters
+    ----------
+
+    message : str
+      Passed on as it is: a QString is made of it for the call.
+
+    id : QQmlSA.LoggerWarningId
+      Passed on as a value: Qt reads the C++ QQmlSA::LoggerWarningId, which
+      stays Python's own.
+
+    srcLocation : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    showContext : bool
+      Passed on as it is.
+
+    showFileName : bool
+      Passed on as it is.
+
+    suggestion : Optional[QQmlJSFixSuggestion]
+      Passed on as a value: Qt reads the C++ QQmlJSFixSuggestion, which stays
+      Python's own. None is passed on as no value.
+
+    customLineForDisabling : Optional[int]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QQmlJSLogger::log(const QString &message, QQmlJS::LoggerWarningId
+    #      id, const QQmlJS::SourceLocation &srcLocation, bool showContext,
+    #      bool showFileName, const std::optional<QQmlJSFixSuggestion>
+    #      &suggestion, std::optional<quint32> customLineForDisabling)
+    customLineForDisabling = self._memoryOf(
+        None if customLineForDisabling is None else [customLineForDisabling], ctypes.c_ulonglong)
+    self.uglySide.call(
+        'ritual_ZN12QQmlJSLogger3logERK7QStringN6QQmlSA15LoggerWarningIdERK'
+        'N6QQmlJS14SourceLocationEbbRKSt8optionalI19QQmlJSFixSuggestionES9_'
+        'IjE',
+        message, self._valueOf(id), self._valueOf(srcLocation), showContext,
+        showFileName, None if suggestion is None else
+        self._valueOf(suggestion), customLineForDisabling[0],
+    )
+
   @overload(str, WAIT['QQmlJS.SourceLocation'])
   def logCompileError(
       self,
@@ -1327,29 +1403,6 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
         "'QQmlJSLogger.iterateCurrentFunctionMessages' has no cute function "
         "yet. Qt's 'QQmlJSLogger::iterateCurrentFunctionMessages': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def log(*__, **_) -> Never:
-    """
-    - Qt's 'void QQmlJSLogger::log(const QString &message,
-      QQmlJS::LoggerWarningId id, const QQmlJS::SourceLocation &srcLocation,
-      bool showContext, bool showFileName, const
-      std::optional<QQmlJSFixSuggestion> &suggestion, std::optional<quint32>
-      customLineForDisabling)': names 'std::optional<QQmlJSFixSuggestion>',
-      which has no cute class yet.
-    - Qt's 'void QQmlJSLogger::log(Message &&diagMsg, bool showContext, bool
-      showFileName)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSLogger.log' has no cute function yet. Qt's 'void "
-        "QQmlJSLogger::log(const QString &message, QQmlJS::LoggerWarningId "
-        "id, const QQmlJS::SourceLocation &srcLocation, bool showContext, "
-        "bool showFileName, const std::optional<QQmlJSFixSuggestion> "
-        "&suggestion, std::optional<quint32> customLineForDisabling)': "
-        "names 'std::optional<QQmlJSFixSuggestion>', which has no cute "
-        "class yet. Qt's 'void QQmlJSLogger::log(Message &&diagMsg, bool "
-        "showContext, bool showFileName)': takes a type Python has no way "
-        "to hand over yet.")
 
   @staticmethod
   def processMessages(*__, **_) -> Never:

@@ -20,7 +20,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QV4
 
@@ -32,10 +32,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class ObjectOwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
+class ObjectOwnPropertyKeyIterator(QV4.OwnPropertyKeyIterator):
   """
   The cute side of Qt's QV4::ObjectOwnPropertyKeyIterator: a plain Python
   object standing in front of one C++ QV4::ObjectOwnPropertyKeyIterator.
+
+  It is built on the cute 'QV4::OwnPropertyKeyIterator', as Qt's
+  QV4::ObjectOwnPropertyKeyIterator is built on Qt's
+  QV4::OwnPropertyKeyIterator, and has everything that class has.
 
   C++ hands a QV4::ObjectOwnPropertyKeyIterator around as a copy, so every
   C++ QV4::ObjectOwnPropertyKeyIterator behind a cute one is Python's own: it

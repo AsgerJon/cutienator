@@ -53,17 +53,17 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
   Python can call so far, 6 names in all: 'isRunning', 'transition',
   'cancel', 'finished', 'complete', 'setState'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QQuickTransitionManager
-  that Python can read are attributes, 1 in all: 'm_selfDeletable'; see the
-  section 'NAMESPACE'.
+  that Python can read are attributes, 2 in all: 'm_selfDeletable', 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickTransitionManager::~QQuickTransitionManager()': the
     destructor: Python never removes a C++ QQuickTransitionManager.
-  - Qt's 'reads the data member QQuickTransitionManagerPrivate *
-    QQuickTransitionManager::d': gives 'QQuickTransitionManagerPrivate',
-    which has no cute class yet.
+  - Qt's 'writes the data member QQuickTransitionManagerPrivate *
+    QQuickTransitionManager::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -123,6 +123,7 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_selfDeletable = Field()
+  d = Field()
 
   #  Virtual Variables
 
@@ -145,6 +146,16 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
     )
     from ..QtQml import SelfDeletable
     return SelfDeletable._cuteInside(address, self)
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickTransitionManagerPrivate *
+    QQuickTransitionManager::d'.
+    """
+    #  reads the data member QQuickTransitionManagerPrivate *
+    #      QQuickTransitionManager::d
+    return self.uglySide.call('ritual_get_23QQuickTransitionManager1d')
 
   def isRunning(self) -> bool:
     """

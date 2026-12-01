@@ -56,7 +56,9 @@ class TcpClientIo(QtROClientIoDevice):
   What has no ritual
   ------------------
 
-  9 of the 15 functions Qt declares: 7 leans on 'TcpClientIo; 2 not a gap.
+  9 of the 15 functions Qt declares: 6 leans on 'TcpClientIo; 2 not a gap; 1
+  leans on 'vtable for TcpClientIo', which Qt's source does not mark for use
+  from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -177,15 +179,15 @@ class TcpClientIo(QtROClientIoDevice):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'TcpClientIo::TcpClientIo(QObject *parent)': leans on
-    'TcpClientIo::staticMetaObject', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    Qt's 'TcpClientIo::TcpClientIo(QObject *parent)': leans on 'vtable for
+    TcpClientIo', which Qt's source does not mark for use from outside Qt and
+    has no code for that could be taken.
     """
     raise NotImplementedError(
         "'TcpClientIo.__init__' has no cute function yet. Qt's "
-        "'TcpClientIo::TcpClientIo(QObject *parent)': leans on "
-        "'TcpClientIo::staticMetaObject', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'TcpClientIo::TcpClientIo(QObject *parent)': leans on 'vtable for "
+        "TcpClientIo', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

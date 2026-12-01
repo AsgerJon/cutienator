@@ -51,7 +51,8 @@ class QQuickPixmapCache(QObject):
   can call so far, 2 names in all: 'metaObject', 'timerEvent'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QQuickPixmapCache that Python can read
-  are attributes, 3 in all: 'm_unreferencedCost', 'm_timerId',
+  are attributes, 5 in all: 'm_unreferencedPixmaps',
+  'm_lastUnreferencedPixmap', 'm_unreferencedCost', 'm_timerId',
   'm_destroying'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -63,12 +64,12 @@ class QQuickPixmapCache(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickPixmapCache::~QQuickPixmapCache()': the destructor: Python
     never removes a C++ QQuickPixmapCache.
-  - Qt's 'reads the data member QQuickPixmapData *
-    QQuickPixmapCache::m_unreferencedPixmaps': gives 'QQuickPixmapData',
-    which has no cute class yet.
-  - Qt's 'reads the data member QQuickPixmapData *
-    QQuickPixmapCache::m_lastUnreferencedPixmap': gives 'QQuickPixmapData',
-    which has no cute class yet.
+  - Qt's 'writes the data member QQuickPixmapData *
+    QQuickPixmapCache::m_unreferencedPixmaps': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QQuickPixmapData *
+    QQuickPixmapCache::m_lastUnreferencedPixmap': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -126,6 +127,8 @@ class QQuickPixmapCache(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_unreferencedPixmaps = Field()
+  m_lastUnreferencedPixmap = Field()
   m_unreferencedCost = Field()
   m_timerId = Field()
   m_destroying = Field()
@@ -135,6 +138,30 @@ class QQuickPixmapCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unreferencedPixmaps.GET
+  def _getM_unreferencedPixmaps(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickPixmapData *
+    QQuickPixmapCache::m_unreferencedPixmaps'.
+    """
+    #  reads the data member QQuickPixmapData *
+    #      QQuickPixmapCache::m_unreferencedPixmaps
+    return self.uglySide.call(
+        'ritual_get_17QQuickPixmapCache21m_unreferencedPixmaps',
+    )
+
+  @m_lastUnreferencedPixmap.GET
+  def _getM_lastUnreferencedPixmap(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickPixmapData *
+    QQuickPixmapCache::m_lastUnreferencedPixmap'.
+    """
+    #  reads the data member QQuickPixmapData *
+    #      QQuickPixmapCache::m_lastUnreferencedPixmap
+    return self.uglySide.call(
+        'ritual_get_17QQuickPixmapCache24m_lastUnreferencedPixmap',
+    )
 
   @m_unreferencedCost.GET
   def _getM_unreferencedCost(self) -> int:

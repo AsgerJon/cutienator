@@ -146,6 +146,12 @@ class QWebView(QWindow):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebView'
+  #  The signals Qt declares in QWebView, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'urlChanged', 'loadingChanged', 'loadProgressChanged',
+      'httpUserAgentStringChanged', 'cookieAdded', 'cookieRemoved',
+  )
 
   #  A C++ QWebView Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

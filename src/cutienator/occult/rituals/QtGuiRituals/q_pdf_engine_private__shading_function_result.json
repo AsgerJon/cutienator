@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qpdf_p.h, Qt 6.12.0. Changes made here",
+    "are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1Ev": ["address"],
+    "ritual_get_17QPdfEnginePrivate21ShadingFunctionResult8function": [
+      "int", "address"
+    ],
+    "ritual_set_17QPdfEnginePrivate21ShadingFunctionResult8function": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QPdfEnginePrivate21ShadingFunctionResult10colorModel": [
+      "int", "address"
+    ],
+    "ritual_set_17QPdfEnginePrivate21ShadingFunctionResult10colorModel": [
+      "nothing", "address", "int"
+    ]
+  }
+}

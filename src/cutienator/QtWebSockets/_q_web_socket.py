@@ -197,6 +197,17 @@ class QWebSocket(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebSocket'
+  #  The signals Qt declares in QWebSocket, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'aboutToClose', 'connected', 'disconnected', 'stateChanged',
+      'proxyAuthenticationRequired', 'authenticationRequired',
+      'readChannelFinished', 'textFrameReceived', 'binaryFrameReceived',
+      'textMessageReceived', 'binaryMessageReceived', 'error',
+      'errorOccurred', 'pong', 'bytesWritten', 'peerVerifyError',
+      'sslErrors', 'preSharedKeyAuthenticationRequired', 'alertSent',
+      'alertReceived', 'handshakeInterruptedOnError',
+  )
 
   #  A C++ QWebSocket Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

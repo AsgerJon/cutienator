@@ -113,6 +113,15 @@ class QQuickPaintedItem(QQuickItem):
 
   PerformanceHints = PerformanceHint
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickPaintedItem::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class RenderTarget(CuteNum):
     """
     The enum 'QQuickPaintedItem::RenderTarget' of Qt, with the 3 names Qt
@@ -177,6 +186,12 @@ class QQuickPaintedItem(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPaintedItem'
+  #  The signals Qt declares in QQuickPaintedItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fillColorChanged', 'contentsSizeChanged', 'contentsScaleChanged',
+      'renderTargetChanged', 'textureSizeChanged',
+  )
 
   #  What C++ makes a QQuickPaintedItem of, unasked, where a
   #  QQuickPaintedItem is taken: the one argument of each constructor Qt does

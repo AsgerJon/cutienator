@@ -1,0 +1,57 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtCore/6.12.0/QtCore/private/qmimeprovider_p.h, Qt 6.12.0. Changes made
+//  here are lost.
+#include <QtCore/qglobal.h>
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/QtCore>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/6.12.0/QtCore/private/qmimeprovider_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QMimeBinaryProvider::MimeTypeExtra::MimeTypeExtra()
+extern "C" Q_DECL_EXPORT
+QMimeBinaryProvider::MimeTypeExtra *ritual_ZN19QMimeBinaryProvider13MimeTypeExtraC1Ev() {
+  return new QMimeBinaryProvider::MimeTypeExtra();
+}
+
+//  reads the data member QStringList
+//      QMimeBinaryProvider::MimeTypeExtra::globPatterns
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QMimeBinaryProvider13MimeTypeExtra12globPatterns(
+    QMimeBinaryProvider::MimeTypeExtra *self) {
+  return &self->globPatterns;
+}
+
+//  writes the data member QStringList
+//      QMimeBinaryProvider::MimeTypeExtra::globPatterns
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMimeBinaryProvider13MimeTypeExtra12globPatterns(
+    QMimeBinaryProvider::MimeTypeExtra *self,
+    const QList<QString> *value) {
+  self->globPatterns = *value;
+}
+
+//  reads the data member bool
+//      QMimeBinaryProvider::MimeTypeExtra::hasGlobDeleteAll
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QMimeBinaryProvider13MimeTypeExtra16hasGlobDeleteAll(
+    QMimeBinaryProvider::MimeTypeExtra *self) {
+  return self->hasGlobDeleteAll;
+}
+
+//  writes the data member bool
+//      QMimeBinaryProvider::MimeTypeExtra::hasGlobDeleteAll
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMimeBinaryProvider13MimeTypeExtra16hasGlobDeleteAll(
+    QMimeBinaryProvider::MimeTypeExtra *self,
+    bool value) {
+  self->hasGlobDeleteAll = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

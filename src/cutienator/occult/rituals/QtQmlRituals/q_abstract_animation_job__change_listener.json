@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qabstractanimationjob_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QAbstractAnimationJob14ChangeListenerC1EP27QAnimationJobChangeListener6QFlagsINS_10ChangeTypeEE": [
+      "address", "address", "int"
+    ],
+    "ritual_ZNK21QAbstractAnimationJob14ChangeListenereqERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_21QAbstractAnimationJob14ChangeListener8listener": [
+      "address", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob14ChangeListener8listener": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAbstractAnimationJob14ChangeListener5types": [
+      "int", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob14ChangeListener5types": [
+      "nothing", "address", "int"
+    ]
+  }
+}

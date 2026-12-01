@@ -183,6 +183,20 @@ class QAbstractAxis(QObject):
   __qt_class__ = 'QAbstractAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QAbstractAxis, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'visibleChanged', 'linePenChanged', 'lineVisibleChanged',
+      'labelsVisibleChanged', 'labelsBrushChanged', 'labelsFontChanged',
+      'labelsAngleChanged', 'gridLinePenChanged', 'gridVisibleChanged',
+      'minorGridVisibleChanged', 'minorGridLinePenChanged',
+      'gridLineColorChanged', 'minorGridLineColorChanged', 'colorChanged',
+      'labelsColorChanged', 'titleTextChanged', 'titleBrushChanged',
+      'titleVisibleChanged', 'titleFontChanged', 'shadesVisibleChanged',
+      'shadesColorChanged', 'shadesBorderColorChanged', 'shadesPenChanged',
+      'shadesBrushChanged', 'reverseChanged', 'labelsEditableChanged',
+      'labelsTruncatedChanged', 'truncateLabelsChanged',
+  )
 
   #  A C++ QAbstractAxis Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

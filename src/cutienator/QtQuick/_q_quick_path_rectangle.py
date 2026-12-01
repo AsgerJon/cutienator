@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from . import QQuickCurve
@@ -105,6 +106,271 @@ class QQuickPathRectangle(QQuickCurve):
     'RuntimeError', and nothing reaches C++.
   """
 
+  #  The classes Qt writes inside QQuickPathRectangle, each a class in here
+  #  as in C++.
+
+  class ExtraData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickPathRectangle::ExtraData: a plain Python
+    object standing in front of one C++ QQuickPathRectangle::ExtraData.
+
+    C++ hands a QQuickPathRectangle::ExtraData around as a copy, so every C++
+    QQuickPathRectangle::ExtraData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickPathRectangle::ExtraData that has a ritual
+    and that Python can call so far, 2 names in all: 'isRadiusSet',
+    'isBevelSet'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QQuickPathRectangle::ExtraData that Python can read
+    are attributes, 2 in all: 'radius', 'cornerProperties'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickPathRectangle::ExtraData::~ExtraData()': the destructor:
+      Python removes its C++ QQuickPathRectangle::ExtraData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickPathRectangle::ExtraData is created at the first use, not
+      by 'QQuickPathRectangle::ExtraData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickPathRectangle::ExtraData back gives a copy
+      the ritual made for Python, in a new cute
+      QQuickPathRectangle::ExtraData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickPathRectangle::ExtraData'
+
+    #  Qt's '~QQuickPathRectangle::ExtraData()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuickPathRectangle::ExtraData behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN19QQuickPathRectangle9ExtraDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickPathRectangle::ExtraData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    radius = Field()
+    cornerProperties = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @radius.GET
+    def _getRadius(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickPathRectangle::ExtraData::radius'.
+      """
+      #  reads the data member qreal QQuickPathRectangle::ExtraData::radius
+      return self.uglySide.call(
+          'ritual_get_19QQuickPathRectangle9ExtraData6radius',
+      )
+
+    @cornerProperties.GET
+    def _getCornerProperties(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQuickPathRectangle::ExtraData::cornerProperties'.
+      """
+      #  reads the data member unsigned int
+      #      QQuickPathRectangle::ExtraData::cornerProperties
+      return self.uglySide.call(
+          'ritual_get_19QQuickPathRectangle9ExtraData16cornerProperties',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @radius.SET
+    def _setRadius(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickPathRectangle::ExtraData::radius'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('radius', value, int, float)
+      #  writes the data member qreal QQuickPathRectangle::ExtraData::radius
+      self.uglySide.call(
+          'ritual_set_19QQuickPathRectangle9ExtraData6radius', value,
+      )
+
+    @cornerProperties.SET
+    def _setCornerProperties(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQuickPathRectangle::ExtraData::cornerProperties'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('cornerProperties', value, int)
+      #  writes the data member unsigned int
+      #      QQuickPathRectangle::ExtraData::cornerProperties
+      self.uglySide.call(
+          'ritual_set_19QQuickPathRectangle9ExtraData16cornerProperties',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuickPathRectangle::ExtraData made by Qt's copy
+      constructor: a C++ QQuickPathRectangle::ExtraData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickPathRectangle.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuickPathRectangle::ExtraData whole."""
+      return QQuickPathRectangle.ExtraData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickPathRectangle::ExtraData::ExtraData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickpathrectangle-extradata.html#ExtraData
+      """
+      #  QQuickPathRectangle::ExtraData::ExtraData()
+      self._noteCreation(QQuickPathRectangle.ExtraData, lambda: Rituals.call(
+          'ritual_ZN19QQuickPathRectangle9ExtraDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickPathRectangle.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickPathRectangle::ExtraData::ExtraData(const
+      QQuickPathRectangle::ExtraData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickpathrectangle-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QQuickPathRectangle.ExtraData
+        Passed on as a value: Qt reads the C++
+        QQuickPathRectangle::ExtraData, which stays Python's own.
+      """
+      #  QQuickPathRectangle::ExtraData::ExtraData(const
+      #      QQuickPathRectangle::ExtraData &other)
+      self._noteCreation(QQuickPathRectangle.ExtraData, lambda: Rituals.call(
+          'ritual_ZN19QQuickPathRectangle9ExtraDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(Qt.Corner)
+    def isRadiusSet(self, corner: Qt.Corner) -> bool:
+      """
+      Calls Qt's 'bool QQuickPathRectangle::ExtraData::isRadiusSet(Qt::Corner
+      corner)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickpathrectangle-extradata.html#isRadiusSet
+
+      Parameters
+      ----------
+
+      corner : Qt.Corner
+        Passed on as its number.
+      """
+      #  bool QQuickPathRectangle::ExtraData::isRadiusSet(Qt::Corner corner)
+      return self.uglySide.call(
+          'ritual_ZN19QQuickPathRectangle9ExtraData11isRadiusSetEN2Qt6Corne'
+          'rE',
+          corner.value,
+      )
+
+    @overload(Qt.Corner)
+    def isBevelSet(self, corner: Qt.Corner) -> bool:
+      """
+      Calls Qt's 'bool QQuickPathRectangle::ExtraData::isBevelSet(Qt::Corner
+      corner)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickpathrectangle-extradata.html#isBevelSet
+
+      Parameters
+      ----------
+
+      corner : Qt.Corner
+        Passed on as its number.
+      """
+      #  bool QQuickPathRectangle::ExtraData::isBevelSet(Qt::Corner corner)
+      return self.uglySide.call(
+          'ritual_ZN19QQuickPathRectangle9ExtraData10isBevelSetEN2Qt6Corner'
+          'E',
+          corner.value,
+      )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,6 +425,15 @@ class QQuickPathRectangle(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathRectangle'
+  #  The signals Qt declares in QQuickPathRectangle, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'widthChanged', 'heightChanged', 'strokeAdjustmentChanged',
+      'radiusChanged', 'topLeftRadiusChanged', 'topRightRadiusChanged',
+      'bottomLeftRadiusChanged', 'bottomRightRadiusChanged', 'bevelChanged',
+      'topLeftBevelChanged', 'topRightBevelChanged',
+      'bottomLeftBevelChanged', 'bottomRightBevelChanged',
+  )
 
   #  What C++ makes a QQuickPathRectangle of, unasked, where a
   #  QQuickPathRectangle is taken: the one argument of each constructor Qt

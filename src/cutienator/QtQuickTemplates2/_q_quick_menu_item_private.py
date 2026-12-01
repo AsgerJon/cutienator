@@ -24,7 +24,7 @@ from ..QtCore import Qt
 from . import QQuickAbstractButtonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QPalette
   from . import QQuickMenu, QQuickMenuItem
@@ -53,24 +53,18 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   -----------
 
   Every function of Qt's QQuickMenuItemPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'q_func', 'get', 'setMenu',
-  'setSubMenu', 'updateEnabled', 'cancelArrow', 'acceptKeyClick',
-  'defaultPalette'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQuickMenuItemPrivate that Python can read are
-  attributes, 3 in all: 'highlighted', 'menu', 'implicitTextPadding'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 9 names in all: 'q_func', 'get', 'setMenu',
+  'setSubMenu', 'updateEnabled', 'cancelArrow', 'executeArrow',
+  'acceptKeyClick', 'defaultPalette'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQuickMenuItemPrivate that Python
+  can read are attributes, 3 in all: 'highlighted', 'menu',
+  'implicitTextPadding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickMenuItem *QQuickMenuItemPrivate::q_func() const': takes
     in Python what 'QQuickMenuItem *QQuickMenuItemPrivate::q_func()' takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -83,9 +77,6 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickMenuItemPrivate.
-  - Each name of Qt's QQuickMenuItemPrivate that has no cute function yet,
-    'executeArrow', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,16 +396,22 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
     #  void QQuickMenuItemPrivate::cancelArrow()
     self.uglySide.call('ritual_ZN21QQuickMenuItemPrivate11cancelArrowEv')
 
-  @staticmethod
-  def executeArrow(*__, **_) -> Never:
+  @overload()
+  @overload(bool)
+  def executeArrow(self, complete: bool = False) -> None:
     """
-    Qt's 'void QQuickMenuItemPrivate::executeArrow(bool complete)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'arrowName'.
+    Calls Qt's 'void QQuickMenuItemPrivate::executeArrow(bool complete)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenuitemprivate.html#executeArrow
+
+    Parameters
+    ----------
+
+    complete : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'QQuickMenuItemPrivate.executeArrow' has no cute function yet. "
-        "Qt's 'void QQuickMenuItemPrivate::executeArrow(bool complete)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'arrowName'.")
+    #  void QQuickMenuItemPrivate::executeArrow(bool complete)
+    self.uglySide.call(
+        'ritual_ZN21QQuickMenuItemPrivate12executeArrowEb', complete,
+    )

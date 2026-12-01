@@ -16,8 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from . import QQuickFocusFrame
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -36,10 +37,13 @@ else:
 NoneType = type(None)
 
 
-class QQuickMacFocusFrame(CuteMixin, metaclass=MetaCute):
+class QQuickMacFocusFrame(QQuickFocusFrame):
   """
   The cute side of Qt's QQuickMacFocusFrame: a plain Python object standing
   in front of one C++ QQuickMacFocusFrame.
+
+  It is built on the cute 'QQuickFocusFrame', as Qt's QQuickMacFocusFrame is
+  built on Qt's QQuickFocusFrame, and has everything that class has.
 
   What exists
   -----------

@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from . import QQSK, QQStyleKitPropertyGroup
@@ -120,6 +121,19 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
     and its docstring says why.
   """
 
+  #  The enums Qt writes inside QQStyleKitDelegateProperties, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQStyleKitDelegateProperties::QmlIsUncreatable' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +190,20 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitDelegateProperties'
+  #  The signals Qt declares in QQStyleKitDelegateProperties, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'colorChanged', 'radiusChanged', 'topLeftRadiusChanged',
+      'topRightRadiusChanged', 'bottomLeftRadiusChanged',
+      'bottomRightRadiusChanged', 'scaleChanged', 'rotationChanged',
+      'visibleChanged', 'clipChanged', 'borderChanged', 'shadowChanged',
+      'imageChanged', 'gradientChanged', 'colorImageChanged', 'widthChanged',
+      'heightChanged', 'minimumWidthChanged', 'minimumHeightChanged',
+      'marginsChanged', 'leftMarginChanged', 'rightMarginChanged',
+      'topMarginChanged', 'bottomMarginChanged', 'alignmentChanged',
+      'opacityChanged', 'dataChanged', 'delegateChanged', 'fillWidthChanged',
+      'fillHeightChanged',
+  )
 
   #  What C++ makes a QQStyleKitDelegateProperties of, unasked, where a
   #  QQStyleKitDelegateProperties is taken: the one argument of each

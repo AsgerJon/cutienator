@@ -135,6 +135,9 @@ class QRenderPass(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QRenderPass'
+  #  The signals Qt declares in Qt3DRender::QRenderPass, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('shaderProgramChanged',)
 
   #  A C++ Qt3DRender::QRenderPass Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

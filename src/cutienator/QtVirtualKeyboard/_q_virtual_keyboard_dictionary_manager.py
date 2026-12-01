@@ -40,8 +40,8 @@ class QVirtualKeyboardDictionaryManager(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardDictionaryManager that has a ritual
-  and that Python can call so far, 15 names in all: 'metaObject', 'tr',
-  'instance', 'availableDictionaries', 'baseDictionaries',
+  and that Python can call so far, 16 names in all: 'metaObject', 'tr',
+  'd_func', 'instance', 'availableDictionaries', 'baseDictionaries',
   'setBaseDictionaries', 'extraDictionaries', 'setExtraDictionaries',
   'activeDictionaries', 'createDictionary', 'dictionary',
   'availableDictionariesChanged', 'baseDictionariesChanged',
@@ -56,12 +56,10 @@ class QVirtualKeyboardDictionaryManager(QObject):
   - Qt's 'int
     QVirtualKeyboardDictionaryManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QVirtualKeyboardDictionaryManagerPrivate
-    *QVirtualKeyboardDictionaryManager::d_func()': gives
-    'QVirtualKeyboardDictionaryManagerPrivate', which has no cute class yet.
   - Qt's 'const QVirtualKeyboardDictionaryManagerPrivate
-    *QVirtualKeyboardDictionaryManager::d_func() const': gives
-    'QVirtualKeyboardDictionaryManagerPrivate', which has no cute class yet.
+    *QVirtualKeyboardDictionaryManager::d_func() const': takes in Python what
+    'QVirtualKeyboardDictionaryManagerPrivate
+    *QVirtualKeyboardDictionaryManager::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -163,6 +161,12 @@ class QVirtualKeyboardDictionaryManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVirtualKeyboardDictionaryManager'
+  #  The signals Qt declares in QVirtualKeyboardDictionaryManager, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'availableDictionariesChanged', 'baseDictionariesChanged',
+      'extraDictionariesChanged', 'activeDictionariesChanged',
+  )
 
   #  A C++ QVirtualKeyboardDictionaryManager Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -438,6 +442,27 @@ class QVirtualKeyboardDictionaryManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QVirtualKeyboardDictionaryManagerPrivate
+    *QVirtualKeyboardDictionaryManager::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboarddictionarymanager.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVirtualKeyboardDictionaryManagerPrivate
+      *', as a number; None when Qt gave back no address.
+    """
+    #  QVirtualKeyboardDictionaryManagerPrivate
+    #      *QVirtualKeyboardDictionaryManager::d_func()
+    return self.uglySide.call(
+        'ritual_ZN33QVirtualKeyboardDictionaryManager6d_funcEv',
+    )
 
   @overload(str)
   def createDictionary(

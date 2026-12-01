@@ -53,23 +53,24 @@ class QStyleHintsPrivate(QObjectPrivate):
   can call so far, 6 names in all: 'q_func', 'colorScheme',
   'updateColorScheme', 'update', 'accessibilityHints', 'get'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QStyleHintsPrivate that Python can read are attributes, 16 in all:
+  QStyleHintsPrivate that Python can read are attributes, 17 in all:
   'm_mouseDoubleClickInterval', 'm_mousePressAndHoldInterval',
   'm_startDragDistance', 'm_startDragTime', 'm_keyboardInputInterval',
   'm_cursorFlashTime', 'm_tabFocusBehavior', 'm_uiEffects',
   'm_showShortcutsInContextMenus', 'm_contextMenuTrigger',
   'm_wheelScrollLines', 'm_mouseQuickSelectionThreshold',
-  'm_mouseDoubleClickDistance', 'm_touchDoubleTapDistance', 'm_colorScheme',
-  'm_accessibilityHints'; see the section 'NAMESPACE'.
+  'm_mouseDoubleClickDistance', 'm_touchDoubleTapDistance',
+  'm_toolTipWakeUpDelay', 'm_colorScheme', 'm_accessibilityHints'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QStyleHints *QStyleHintsPrivate::q_func() const': takes in
     Python what 'QStyleHints *QStyleHintsPrivate::q_func()' takes.
-  - Qt's 'reads the data member std::chrono::milliseconds
-    QStyleHintsPrivate::m_toolTipWakeUpDelay': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member std::chrono::milliseconds
+    QStyleHintsPrivate::m_toolTipWakeUpDelay': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -150,6 +151,7 @@ class QStyleHintsPrivate(QObjectPrivate):
   m_mouseQuickSelectionThreshold = Field()
   m_mouseDoubleClickDistance = Field()
   m_touchDoubleTapDistance = Field()
+  m_toolTipWakeUpDelay = Field()
   m_colorScheme = Field()
   m_accessibilityHints = Field()
 
@@ -306,6 +308,18 @@ class QStyleHintsPrivate(QObjectPrivate):
     #  reads the data member int QStyleHintsPrivate::m_touchDoubleTapDistance
     return self.uglySide.call(
         'ritual_get_18QStyleHintsPrivate24m_touchDoubleTapDistance',
+    )
+
+  @m_toolTipWakeUpDelay.GET
+  def _getM_toolTipWakeUpDelay(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::milliseconds
+    QStyleHintsPrivate::m_toolTipWakeUpDelay'.
+    """
+    #  reads the data member std::chrono::milliseconds
+    #      QStyleHintsPrivate::m_toolTipWakeUpDelay
+    return self.uglySide.call(
+        'ritual_get_18QStyleHintsPrivate20m_toolTipWakeUpDelay',
     )
 
   @m_colorScheme.GET

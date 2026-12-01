@@ -639,13 +639,13 @@ class LayoutHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'LayoutHelper
     *qdesigner_internal::LayoutHelper::createLayoutHelper(int type)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: unknown type name 'BoxLayoutHelper'; did you mean
-    'LayoutHelper'?.
+    apart from its file: incompatible pointer types assigning to
+    'LayoutHelper *' from 'GridLayoutHelper *'.
     """
     raise NotImplementedError(
         "'qdesigner_internal.LayoutHelper.createLayoutHelper' has no cute "
         "function yet. Qt's 'LayoutHelper "
         "*qdesigner_internal::LayoutHelper::createLayoutHelper(int type)': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: unknown type name "
-        "'BoxLayoutHelper'; did you mean 'LayoutHelper'?.")
+        "not compile apart from its file: incompatible pointer types "
+        "assigning to 'LayoutHelper *' from 'GridLayoutHelper *'.")

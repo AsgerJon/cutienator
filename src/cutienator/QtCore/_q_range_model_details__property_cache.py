@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
@@ -23,12 +24,17 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QRangeModelDetails::PropertyCache: a plain Python
   object standing in front of one C++ QRangeModelDetails::PropertyCache.
 
+  C++ hands a QRangeModelDetails::PropertyCache around as a copy, so every
+  C++ QRangeModelDetails::PropertyCache behind a cute one is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes.
+
   What exists
   -----------
 
   Every function of Qt's QRangeModelDetails::PropertyCache that has a ritual
   and that Python can call so far, 1 name in all: 'invalidateCaches'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QRangeModelDetails::PropertyCache that Python can read are attributes, 1 in
   all: 'properties'; see the section 'NAMESPACE'.
 
@@ -36,7 +42,8 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QRangeModelDetails::PropertyCache::~PropertyCache()': the
-    destructor: Python never removes a C++ QRangeModelDetails::PropertyCache.
+    destructor: Python removes its C++ QRangeModelDetails::PropertyCache by
+    it, and has no other use for it.
 
   What to expect
   --------------
@@ -48,7 +55,9 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QRangeModelDetails::PropertyCache.
+  - A function giving a QRangeModelDetails::PropertyCache back gives a copy
+    the ritual made for Python, in a new cute
+    QRangeModelDetails::PropertyCache.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -62,6 +71,11 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRangeModelDetails::PropertyCache'
+
+  #  Qt's '~QRangeModelDetails::PropertyCache()'. Naming it makes this a
+  #  value class: Python owns every C++ QRangeModelDetails::PropertyCache
+  #  behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN18QRangeModelDetails13PropertyCacheD1Ev'
 
   #  Fallback Variables
 
@@ -129,6 +143,18 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PropertyCache:
+    """
+    Gives a new QRangeModelDetails::PropertyCache made by Qt's copy
+    constructor: a C++ QRangeModelDetails::PropertyCache of its own, which
+    Python owns, holding what this one holds.
+    """
+    return PropertyCache(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertyCache:
+    """As '__copy__': C++ copies a QRangeModelDetails::PropertyCache whole."""
+    return PropertyCache(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +172,31 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
     #  QRangeModelDetails::PropertyCache::PropertyCache()
     self._noteCreation(PropertyCache, lambda: Rituals.call(
         'ritual_ZN18QRangeModelDetails13PropertyCacheC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertyCache) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRangeModelDetails::PropertyCache::PropertyCache(const
+    QRangeModelDetails::PropertyCache &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodeldetails-propertycache.html
+
+    Parameters
+    ----------
+
+    other : PropertyCache
+      Passed on as a value: Qt reads the C++
+      QRangeModelDetails::PropertyCache, which stays Python's own.
+    """
+    #  QRangeModelDetails::PropertyCache::PropertyCache(const
+    #      QRangeModelDetails::PropertyCache &other)
+    self._noteCreation(PropertyCache, lambda: Rituals.call(
+        'ritual_ZN18QRangeModelDetails13PropertyCacheC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

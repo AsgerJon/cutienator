@@ -145,6 +145,9 @@ class QQuickTreeView(QQuickTableView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTreeView'
+  #  The signals Qt declares in QQuickTreeView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('expanded', 'collapsed', 'rootIndexChanged')
 
   #  What C++ makes a QQuickTreeView of, unasked, where a QQuickTreeView is
   #  taken: the one argument of each constructor Qt does not declare

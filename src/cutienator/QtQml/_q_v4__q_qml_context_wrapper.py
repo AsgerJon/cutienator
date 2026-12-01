@@ -44,9 +44,9 @@ class QQmlContextWrapper(QV4.Object):
   -----------
 
   Every function of Qt's QV4::QQmlContextWrapper that has a ritual and that
-  Python can call so far, 23 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'defaultInternalClass', 'getScopeObject',
-  'getPropertyAndBase', 'virtualGet', 'virtualPut',
+  Python can call so far, 24 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'defaultInternalClass',
+  'getScopeObject', 'getPropertyAndBase', 'virtualGet', 'virtualPut',
   'resolveQmlContextPropertyLookupGetter', 'lookupScript', 'lookupSingleton',
   'lookupValueSingleton', 'lookupIdObject', 'lookupIdObjectInParentContext',
   'lookupScopeObjectProperty', 'lookupScopeObjectMethod',
@@ -58,8 +58,6 @@ class QQmlContextWrapper(QV4.Object):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::QQmlContextWrapper::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QV4::QQmlContextWrapper::getContext() const': gives a type Python has no
     way to take yet.
@@ -88,6 +86,27 @@ class QQmlContextWrapper(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::QQmlContextWrapper::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlcontextwrapper.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::QQmlContextWrapper::staticVTable()
+    address = Rituals.call(
+        'ritual_ZN3QV418QQmlContextWrapper12staticVTableEv',
+    )
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])

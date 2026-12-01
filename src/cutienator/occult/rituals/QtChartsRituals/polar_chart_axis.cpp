@@ -172,12 +172,18 @@ typedef const QVariant * (*CutePolarChartAxisCall59)(const void *, int, int *);
 typedef const QVariant * (*CutePolarChartAxisCall60)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartAxisCall61)(const void *, const QVariant *, int *);
+typedef bool (*CutePolarChartAxisCall61)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CutePolarChartAxisCall62)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CutePolarChartAxisCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CutePolarChartAxis : public PolarChartAxis {
 public:
   using PolarChartAxis::PolarChartAxis;
-  void *taken[62] = {};
+  void *taken[64] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16ChartAxisElement11setGeometryERK6QRectFS2_")) {
@@ -513,8 +519,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[61] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[62] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -541,7 +559,7 @@ public:
       qreal given = call(this, &maxSize, &handled);
       if (handled) return given;
     }
-    return {};
+    return qreal();
   }
 
   //  QRectF PolarChartAxis::gridGeometry() const
@@ -888,7 +906,7 @@ public:
       const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QSizeF();
   }
 #endif  // QT_CONFIG(graphicsview)
 
@@ -1299,11 +1317,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[61]) {
       int handled = 0;
       CutePolarChartAxisCall61 call = reinterpret_cast<CutePolarChartAxisCall61>(taken[61]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[62]) {
+      int handled = 0;
+      CutePolarChartAxisCall62 call = reinterpret_cast<CutePolarChartAxisCall62>(taken[62]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[63]) {
+      int handled = 0;
+      CutePolarChartAxisCall63 call = reinterpret_cast<CutePolarChartAxisCall63>(taken[63]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

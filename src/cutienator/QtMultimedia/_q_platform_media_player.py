@@ -79,12 +79,14 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QPlatformMediaPlayer::~QPlatformMediaPlayer()': the destructor:
     Python never removes a C++ QPlatformMediaPlayer.
-  - Qt's 'void
-    QPlatformMediaPlayer::durationChanged(std::chrono::milliseconds ms)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QPlatformMediaPlayer::positionChanged(std::chrono::milliseconds ms)':
-    takes a type Python has no way to hand over yet.
+  - Qt's 'void QPlatformMediaPlayer::durationChanged(qint64 duration)': takes
+    in Python what 'void
+    QPlatformMediaPlayer::durationChanged(std::chrono::milliseconds ms)'
+    takes.
+  - Qt's 'void QPlatformMediaPlayer::positionChanged(qint64 position)': takes
+    in Python what 'void
+    QPlatformMediaPlayer::positionChanged(std::chrono::milliseconds ms)'
+    takes.
 
   What to expect
   --------------
@@ -1301,9 +1303,10 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual, a0.value)
 
   @overload(int)
-  def durationChanged(self, duration: int) -> None:
+  def durationChanged(self, ms: int) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::durationChanged(qint64 duration)'.
+    Calls Qt's 'void
+    QPlatformMediaPlayer::durationChanged(std::chrono::milliseconds ms)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#durationChanged
@@ -1311,18 +1314,23 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    duration : int
-      Passed on as it is.
+    ms : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
     """
-    #  void QPlatformMediaPlayer::durationChanged(qint64 duration)
+    #  void QPlatformMediaPlayer::durationChanged(std::chrono::milliseconds
+    #      ms)
     self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlayer15durationChangedEx', duration,
+        'ritual_ZN20QPlatformMediaPlayer15durationChangedENSt6chrono8durati'
+        'onIlSt5ratioILl1ELl1000EEEE',
+        ms,
     )
 
   @overload(int)
-  def positionChanged(self, position: int) -> None:
+  def positionChanged(self, ms: int) -> None:
     """
-    Calls Qt's 'void QPlatformMediaPlayer::positionChanged(qint64 position)'.
+    Calls Qt's 'void
+    QPlatformMediaPlayer::positionChanged(std::chrono::milliseconds ms)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformmediaplayer.html#positionChanged
@@ -1330,12 +1338,16 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    position : int
-      Passed on as it is.
+    ms : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
     """
-    #  void QPlatformMediaPlayer::positionChanged(qint64 position)
+    #  void QPlatformMediaPlayer::positionChanged(std::chrono::milliseconds
+    #      ms)
     self.uglySide.call(
-        'ritual_ZN20QPlatformMediaPlayer15positionChangedEx', position,
+        'ritual_ZN20QPlatformMediaPlayer15positionChangedENSt6chrono8durati'
+        'onIlSt5ratioILl1ELl1000EEEE',
+        ms,
     )
 
   @overload(bool)

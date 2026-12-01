@@ -12,6 +12,7 @@ QQuickTextDocumentPrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate, QStringConverter
 from . import QQuickTextDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,8 +56,9 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
   Python can call so far, 6 names in all: 'q_func', 'get', 'writeTo',
   'document', 'setDocument', 'setStatus'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickTextDocumentPrivate
-  that Python can read are attributes, 5 in all: 'editor', 'url',
-  'errorString', 'detectedFormat', 'status'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 6 in all: 'editor', 'url',
+  'errorString', 'detectedFormat', 'encoding', 'status'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +70,9 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
     *QQuickTextDocumentPrivate::get(const QQuickTextDocument *doc)': takes in
     Python what 'QQuickTextDocumentPrivate
     *QQuickTextDocumentPrivate::get(QQuickTextDocument *doc)' takes.
+  - Qt's 'writes the data member std::optional<QStringConverter::Encoding>
+    QQuickTextDocumentPrivate::encoding': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -151,6 +156,7 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
   url = Field()
   errorString = Field()
   detectedFormat = Field()
+  encoding = Field()
   status = Field()
 
   #  Virtual Variables
@@ -209,6 +215,22 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
     return Qt.TextFormat(self.uglySide.call(
         'ritual_get_25QQuickTextDocumentPrivate14detectedFormat',
     ))
+
+  @encoding.GET
+  def _getEncoding(self) -> Optional[QStringConverter.Encoding]:
+    """
+    Reads Qt's data member 'std::optional<QStringConverter::Encoding>
+    QQuickTextDocumentPrivate::encoding'.
+    """
+    #  reads the data member std::optional<QStringConverter::Encoding>
+    #      QQuickTextDocumentPrivate::encoding
+    address = self.uglySide.call(
+        'ritual_get_25QQuickTextDocumentPrivate8encoding',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QStringConverter.Encoding(found)
 
   @status.GET
   def _getStatus(self) -> QQuickTextDocument.Status:

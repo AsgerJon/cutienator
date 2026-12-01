@@ -26,7 +26,7 @@ from ..QtCore import Qt, QList
 from . import QAbstractItemView, QCommonListViewBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QDragMoveEvent, QDropEvent
@@ -43,6 +43,7 @@ else:
   QListViewLayoutInfo = WAIT['QListViewLayoutInfo']
   QListViewPrivate = WAIT['QListViewPrivate']
   QModelIndex = WAIT['QModelIndex']
+  QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
 
@@ -67,16 +68,17 @@ class QListModeViewBase(QCommonListViewBase):
   -----------
 
   Every function of Qt's QListModeViewBase that has a ritual and that Python
-  can call so far, 20 names in all: 'itemIndex', 'indexToListViewItem',
+  can call so far, 21 names in all: 'itemIndex', 'indexToListViewItem',
   'doBatchedItemLayout', 'clear', 'setRowCount', 'intersectingSet',
   'dataChanged', 'scrollContentsBy', 'mapToViewport', 'horizontalOffset',
   'verticalOffset', 'viewportSize', 'updateHorizontalScrollBar',
-  'updateVerticalScrollBar', 'dragMoveEvent', 'dropOn', 'initStaticLayout',
-  'doStaticLayout', 'perItemScrollToValue', 'perItemScrollingPageSteps'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QListModeViewBase that Python can read are attributes, 6 in all:
-  'flowPositions', 'segmentPositions', 'segmentStartRows', 'segmentExtents',
-  'scrollValueMap', 'batchSavedPosition'; see the section 'NAMESPACE'.
+  'updateVerticalScrollBar', 'position', 'dragMoveEvent', 'dropOn',
+  'initStaticLayout', 'doStaticLayout', 'perItemScrollToValue',
+  'perItemScrollingPageSteps'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QListModeViewBase that Python can read
+  are attributes, 6 in all: 'flowPositions', 'segmentPositions',
+  'segmentStartRows', 'segmentExtents', 'scrollValueMap',
+  'batchSavedPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,11 +91,6 @@ class QListModeViewBase(QCommonListViewBase):
     QListView::ScrollHint hint, bool above, bool below, const QRect &area,
     const QRect &rect) const': takes a type Python has no way to hand over
     yet.
-  - Qt's 'QAbstractItemView::DropIndicatorPosition
-    QListModeViewBase::position(const QPoint &pos, const QRect &rect, const
-    QModelIndex &idx) const': gives the enum
-    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
-    here.
   - Qt's 'QListModeViewBase::~QListModeViewBase()': the destructor: Python
     removes its C++ QListModeViewBase by it, and has no other use for it.
 
@@ -109,9 +106,6 @@ class QListModeViewBase(QCommonListViewBase):
     is as in C++.
   - A function giving a QListModeViewBase back gives a copy the ritual made
     for Python, in a new cute QListModeViewBase.
-  - Each name of Qt's QListModeViewBase that has no cute function yet,
-    'position', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,6 +400,51 @@ class QListModeViewBase(QCommonListViewBase):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QListModeViewBase14verticalOffsetEv'
     return self.uglySide.call(ritual)
+
+  @overload(QPoint, QRect, QModelIndex)
+  def position(
+      self,
+      pos: QPoint,
+      rect: QRect,
+      idx: QModelIndex,
+  ) -> QAbstractItemView.DropIndicatorPosition:
+    """
+    Calls Qt's 'QAbstractItemView::DropIndicatorPosition
+    QListModeViewBase::position(const QPoint &pos, const QRect &rect, const
+    QModelIndex &idx) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistmodeviewbase.html#position
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    idx : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QAbstractItemView.DropIndicatorPosition
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QAbstractItemView.DropIndicatorPosition(number)' gives.
+    """
+    #  QAbstractItemView::DropIndicatorPosition
+    #      QListModeViewBase::position(const QPoint &pos, const QRect &rect,
+    #      const QModelIndex &idx) const
+    return QAbstractItemView.DropIndicatorPosition(self.uglySide.call(
+        'ritual_ZNK17QListModeViewBase8positionERK6QPointRK5QRectRK11QModel'
+        'Index',
+        self._valueOf(pos), self._valueOf(rect), self._valueOf(idx),
+    ))
 
   @overload(
       int, int, int, QAbstractItemView.ScrollHint, Qt.Orientation, bool, int,
@@ -981,20 +1020,3 @@ class QListModeViewBase(QCommonListViewBase):
         'fo',
         self._valueOf(info),
     )
-
-  @staticmethod
-  def position(*__, **_) -> Never:
-    """
-    Qt's 'QAbstractItemView::DropIndicatorPosition
-    QListModeViewBase::position(const QPoint &pos, const QRect &rect, const
-    QModelIndex &idx) const': gives the enum
-    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QListModeViewBase.position' has no cute function yet. Qt's "
-        "'QAbstractItemView::DropIndicatorPosition "
-        "QListModeViewBase::position(const QPoint &pos, const QRect &rect, "
-        "const QModelIndex &idx) const': gives the enum "
-        "'QAbstractItemView::DropIndicatorPosition', whose class cannot be "
-        "named here.")

@@ -364,8 +364,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     from . import QDBusMessagePrivate
     return QDBusMessagePrivate._cuteAt(address)
 
+  @overload()
   @overload(QList[QVariant])
-  def createReply(self, arguments: QList[QVariant]) -> QDBusMessage:
+  def createReply(
+      self,
+      arguments: Optional[QList[QVariant]] = None,
+  ) -> QDBusMessage:
     """
     Calls Qt's 'QDBusMessage QDBusMessage::createReply(const QList<QVariant>
     &arguments) const'.
@@ -375,10 +379,11 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    arguments : QList[QVariant]
+    arguments : Optional[QList[QVariant]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QVariant]()' is then passed on.
 
     Returns
     -------
@@ -388,6 +393,9 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMessage QDBusMessage::createReply(const QList<QVariant>
     #      &arguments) const
+    if arguments is None:
+      from ..QtCore import QVariant
+      arguments = QList[QVariant]()
     address = self.uglySide.call(
         'ritual_ZNK12QDBusMessage11createReplyERK5QListI8QVariantE',
         self._valueOf(arguments),

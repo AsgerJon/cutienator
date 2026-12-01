@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 from ..QtQml import QQmlOpenMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
@@ -46,8 +46,8 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   that Python can call so far, 2 names in all: 'propertyWrite',
   'propertyWritten'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  DynamicRoleModelNodeMetaObject that Python can read are attributes, 1 in
-  all: 'm_enabled'; see the section 'NAMESPACE'.
+  DynamicRoleModelNodeMetaObject that Python can read are attributes, 2 in
+  all: 'm_enabled', 'm_owner'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +55,9 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   - Qt's 'DynamicRoleModelNodeMetaObject::~DynamicRoleModelNodeMetaObject()':
     the destructor: Python removes its C++ DynamicRoleModelNodeMetaObject by
     it, and has no other use for it.
-  - Qt's 'reads the data member DynamicRoleModelNode *
-    DynamicRoleModelNodeMetaObject::m_owner': gives 'DynamicRoleModelNode',
-    which has no cute class yet.
+  - Qt's 'writes the data member DynamicRoleModelNode *
+    DynamicRoleModelNodeMetaObject::m_owner': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -114,6 +114,7 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_enabled = Field()
+  m_owner = Field()
 
   #  Virtual Variables
 
@@ -129,6 +130,18 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
     #  reads the data member bool DynamicRoleModelNodeMetaObject::m_enabled
     return self.uglySide.call(
         'ritual_get_30DynamicRoleModelNodeMetaObject9m_enabled',
+    )
+
+  @m_owner.GET
+  def _getM_owner(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DynamicRoleModelNode *
+    DynamicRoleModelNodeMetaObject::m_owner'.
+    """
+    #  reads the data member DynamicRoleModelNode *
+    #      DynamicRoleModelNodeMetaObject::m_owner
+    return self.uglySide.call(
+        'ritual_get_30DynamicRoleModelNodeMetaObject7m_owner',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

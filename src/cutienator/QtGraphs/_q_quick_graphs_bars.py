@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from ..QtQuick import QQuickItem
@@ -74,15 +75,16 @@ class QQuickGraphsBars(QQuickGraphsItem):
   -----------
 
   Every function of Qt's QQuickGraphsBars that has a ritual and that Python
-  can call so far, 120 names in all: 'metaObject', 'tr', 'rowAxis',
+  can call so far, 126 names in all: 'metaObject', 'tr', 'rowAxis',
   'setRowAxis', 'valueAxis', 'setValueAxis', 'columnAxis', 'setColumnAxis',
   'setMultiSeriesUniform', 'isMultiSeriesUniform', 'setBarThickness',
   'barThickness', 'setBarSpacing', 'barSpacing', 'setBarSpacingRelative',
   'isBarSpacingRelative', 'setBarSeriesMargin', 'barSeriesMargin',
   'setMultiSeriesScaling', 'multiSeriesScaling', 'setBarSpecs',
-  'setFloorLevel', 'floorLevel', 'addSeries', 'removeSeries', 'insertSeries',
-  'clearSelection', 'setPrimarySeries', 'primarySeries', 'selectedSeries',
-  'invalidSelectionPosition', 'setSelectionMode',
+  'setFloorLevel', 'floorLevel', 'appendSeriesFunc', 'countSeriesFunc',
+  'atSeriesFunc', 'clearSeriesFunc', 'addSeries', 'removeSeries',
+  'insertSeries', 'clearSelection', 'setPrimarySeries', 'primarySeries',
+  'selectedSeries', 'invalidSelectionPosition', 'setSelectionMode',
   'handleAxisAutoAdjustRangeChangedInOrientation',
   'handleSeriesVisibilityChangedBySender',
   'handleItemLabelVisibleChangedBySender', 'handleAxisRangeChangedBySender',
@@ -112,12 +114,12 @@ class QQuickGraphsBars(QQuickGraphsItem):
   'fixMeshFileName', 'updateBarVisuality', 'updateBarPositions',
   'updateBarHeightParameters', 'updateBarVisuals', 'updateItemMaterial',
   'updateMaterialProperties', 'removeBarModels', 'deleteBarModels',
-  'deleteBarItemHolders', 'createTexture', 'updateSelectedBar',
-  'resetClickedStatus', 'removeSlicedBarModels', 'updateBarSpecs',
-  'updateBarSeriesMargin', 'adjustSelectionPosition'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QQuickGraphsBars
-  that Python can read are attributes, 58 in all: 'm_changeTracker',
-  'm_changedItems', 'm_changedRows', 'm_primarySeries',
+  'deleteBarItemHolders', 'createTexture', 'updateSelectedBar', 'isSelected',
+  'resetClickedStatus', 'removeSlicedBarModels', 'createBarItemHolders',
+  'updateBarSpecs', 'updateBarSeriesMargin', 'adjustSelectionPosition'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickGraphsBars that Python can read are attributes, 58 in all:
+  'm_changeTracker', 'm_changedItems', 'm_changedRows', 'm_primarySeries',
   'm_isMultiSeriesUniform', 'm_isBarSpecRelative', 'm_barThicknessRatio',
   'm_barSpacing', 'm_floorLevel', 'm_barSeriesMargin', 'm_cachedRowCount',
   'm_cachedColumnCount', 'm_minRow', 'm_maxRow', 'm_minCol', 'm_maxCol',
@@ -146,29 +148,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
     never removes a C++ QQuickGraphsBars.
   - Qt's 'QQmlListProperty<QBar3DSeries> QQuickGraphsBars::seriesList()':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    QQuickGraphsBars::appendSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
-    QBar3DSeries *series)': names 'QQmlListProperty<QBar3DSeries>', which has
-    no cute class yet.
-  - Qt's 'qsizetype
-    QQuickGraphsBars::countSeriesFunc(QQmlListProperty<QBar3DSeries> *list)':
-    names 'QQmlListProperty<QBar3DSeries>', which has no cute class yet.
-  - Qt's 'QBar3DSeries
-    *QQuickGraphsBars::atSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
-    qsizetype index)': names 'QQmlListProperty<QBar3DSeries>', which has no
-    cute class yet.
-  - Qt's 'void
-    QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries> *list)':
-    names 'QQmlListProperty<QBar3DSeries>', which has no cute class yet.
   - Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
     &barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute class
     yet.
-  - Qt's 'SelectionType QQuickGraphsBars::isSelected(int row, int bar,
-    QBar3DSeries *series)': gives the enum 'QQuickGraphsBars::SelectionType',
-    whose class cannot be named here.
-  - Qt's 'void QQuickGraphsBars::createBarItemHolders(QBar3DSeries *series,
-    QList<BarModel *> barList, bool slice)': takes a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
@@ -190,13 +172,542 @@ class QQuickGraphsBars(QQuickGraphsItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickGraphsBars that has no cute function yet,
-    'appendSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'countSeriesFunc',
-    'createBarItemHolders', 'generateBars', 'isSelected', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'generateBars', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickGraphsBars, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class SelectionType(CuteNum):
+    """
+    The enum 'QQuickGraphsBars::SelectionType' of Qt, with the 4 names Qt
+    gives in it.
+    """
+
+    SelectionNone = Kee[int](0)
+    SelectionItem = Kee[int](1)
+    SelectionRow = Kee[int](2)
+    SelectionColumn = Kee[int](3)
 
   #  The classes Qt writes inside QQuickGraphsBars, each a class in here as
   #  in C++.
+
+  class BarModel(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGraphsBars::BarModel: a plain Python object
+    standing in front of one C++ QQuickGraphsBars::BarModel.
+
+    C++ hands a QQuickGraphsBars::BarModel around as a copy, so every C++
+    QQuickGraphsBars::BarModel behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGraphsBars::BarModel yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsBars::BarModel that Python can read are attributes, 11 in
+    all: 'model', 'barItem', 'coord', 'visualIndex', 'heightValue',
+    'texture', 'instancing', 'selectionInstancing', 'selectedModel',
+    'multiSelectionInstancing', 'multiSelectedModel'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickGraphsBars::BarModel::~BarModel()': the destructor: Python
+      removes its C++ QQuickGraphsBars::BarModel by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGraphsBars::BarModel is created at the first use, not by
+      'QQuickGraphsBars::BarModel(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGraphsBars::BarModel back gives a copy the
+      ritual made for Python, in a new cute QQuickGraphsBars::BarModel.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGraphsBars::BarModel'
+
+    #  Qt's '~QQuickGraphsBars::BarModel()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuickGraphsBars::BarModel behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QQuickGraphsBars8BarModelD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickGraphsBars::BarModel, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    model = Field()
+    barItem = Field()
+    coord = Field()
+    visualIndex = Field()
+    heightValue = Field()
+    texture = Field()
+    instancing = Field()
+    selectionInstancing = Field()
+    selectedModel = Field()
+    multiSelectionInstancing = Field()
+    multiSelectedModel = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.GET
+    def _getModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsBars::BarModel::model'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsBars::BarModel::model
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel5model',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @barItem.GET
+    def _getBarItem(self) -> Optional[QBarDataItem]:
+      """
+      Reads Qt's data member 'QBarDataItem *
+      QQuickGraphsBars::BarModel::barItem'.
+      """
+      #  reads the data member QBarDataItem *
+      #      QQuickGraphsBars::BarModel::barItem
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel7barItem',
+      )
+      from . import QBarDataItem
+      return QBarDataItem._cuteAt(address)
+
+    @coord.GET
+    def _getCoord(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint QQuickGraphsBars::BarModel::coord' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickGraphsBars::BarModel. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint QQuickGraphsBars::BarModel::coord
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel5coord',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
+    @visualIndex.GET
+    def _getVisualIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QQuickGraphsBars::BarModel::visualIndex'.
+      """
+      #  reads the data member int QQuickGraphsBars::BarModel::visualIndex
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel11visualIndex',
+      )
+
+    @heightValue.GET
+    def _getHeightValue(self) -> float:
+      """
+      Reads Qt's data member 'float QQuickGraphsBars::BarModel::heightValue'.
+      """
+      #  reads the data member float QQuickGraphsBars::BarModel::heightValue
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel11heightValue',
+      )
+
+    @texture.GET
+    def _getTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QQuickGraphsBars::BarModel::texture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QQuickGraphsBars::BarModel::texture
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel7texture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    @instancing.GET
+    def _getInstancing(self) -> Optional[BarInstancing]:
+      """
+      Reads Qt's data member 'BarInstancing *
+      QQuickGraphsBars::BarModel::instancing'.
+      """
+      #  reads the data member BarInstancing *
+      #      QQuickGraphsBars::BarModel::instancing
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel10instancing',
+      )
+      from . import BarInstancing
+      return BarInstancing._cuteAt(address)
+
+    @selectionInstancing.GET
+    def _getSelectionInstancing(self) -> Optional[BarInstancing]:
+      """
+      Reads Qt's data member 'BarInstancing *
+      QQuickGraphsBars::BarModel::selectionInstancing'.
+      """
+      #  reads the data member BarInstancing *
+      #      QQuickGraphsBars::BarModel::selectionInstancing
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel19selectionInstancing',
+      )
+      from . import BarInstancing
+      return BarInstancing._cuteAt(address)
+
+    @selectedModel.GET
+    def _getSelectedModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsBars::BarModel::selectedModel'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsBars::BarModel::selectedModel
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel13selectedModel',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @multiSelectionInstancing.GET
+    def _getMultiSelectionInstancing(self) -> Optional[BarInstancing]:
+      """
+      Reads Qt's data member 'BarInstancing *
+      QQuickGraphsBars::BarModel::multiSelectionInstancing'.
+      """
+      #  reads the data member BarInstancing *
+      #      QQuickGraphsBars::BarModel::multiSelectionInstancing
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel24multiSelectionInstancing',
+      )
+      from . import BarInstancing
+      return BarInstancing._cuteAt(address)
+
+    @multiSelectedModel.GET
+    def _getMultiSelectedModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsBars::BarModel::multiSelectedModel'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsBars::BarModel::multiSelectedModel
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars8BarModel18multiSelectedModel',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.SET
+    def _setModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsBars::BarModel::model'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('model', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsBars::BarModel::model
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel5model',
+          self._addressOf(value),
+      )
+
+    @barItem.SET
+    def _setBarItem(self, value: QBarDataItem) -> None:
+      """
+      Writes Qt's data member 'QBarDataItem *
+      QQuickGraphsBars::BarModel::barItem'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBarDataItem
+      if not isinstance(value, (QBarDataItem, NoneType)):
+        raise TypeException('barItem', value, QBarDataItem, NoneType)
+      #  writes the data member QBarDataItem *
+      #      QQuickGraphsBars::BarModel::barItem
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel7barItem',
+          self._addressOf(value),
+      )
+
+    @coord.SET
+    def _setCoord(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint QQuickGraphsBars::BarModel::coord'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('coord', value, QPoint)
+      #  writes the data member QPoint QQuickGraphsBars::BarModel::coord
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel5coord',
+          self._valueOf(value),
+      )
+
+    @visualIndex.SET
+    def _setVisualIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuickGraphsBars::BarModel::visualIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('visualIndex', value, int)
+      #  writes the data member int QQuickGraphsBars::BarModel::visualIndex
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel11visualIndex', value,
+      )
+
+    @heightValue.SET
+    def _setHeightValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickGraphsBars::BarModel::heightValue'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('heightValue', value, int, float)
+      #  writes the data member float QQuickGraphsBars::BarModel::heightValue
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel11heightValue', value,
+      )
+
+    @texture.SET
+    def _setTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QQuickGraphsBars::BarModel::texture'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException('texture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QQuickGraphsBars::BarModel::texture
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel7texture',
+          self._addressOf(value),
+      )
+
+    @instancing.SET
+    def _setInstancing(self, value: BarInstancing) -> None:
+      """
+      Writes Qt's data member 'BarInstancing *
+      QQuickGraphsBars::BarModel::instancing'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import BarInstancing
+      if not isinstance(value, (BarInstancing, NoneType)):
+        raise TypeException('instancing', value, BarInstancing, NoneType)
+      #  writes the data member BarInstancing *
+      #      QQuickGraphsBars::BarModel::instancing
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel10instancing',
+          self._addressOf(value),
+      )
+
+    @selectionInstancing.SET
+    def _setSelectionInstancing(self, value: BarInstancing) -> None:
+      """
+      Writes Qt's data member 'BarInstancing *
+      QQuickGraphsBars::BarModel::selectionInstancing'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import BarInstancing
+      if not isinstance(value, (BarInstancing, NoneType)):
+        raise TypeException(
+            'selectionInstancing', value, BarInstancing, NoneType)
+      #  writes the data member BarInstancing *
+      #      QQuickGraphsBars::BarModel::selectionInstancing
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel19selectionInstancing',
+          self._addressOf(value),
+      )
+
+    @selectedModel.SET
+    def _setSelectedModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsBars::BarModel::selectedModel'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('selectedModel', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsBars::BarModel::selectedModel
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel13selectedModel',
+          self._addressOf(value),
+      )
+
+    @multiSelectionInstancing.SET
+    def _setMultiSelectionInstancing(self, value: BarInstancing) -> None:
+      """
+      Writes Qt's data member 'BarInstancing *
+      QQuickGraphsBars::BarModel::multiSelectionInstancing'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import BarInstancing
+      if not isinstance(value, (BarInstancing, NoneType)):
+        raise TypeException(
+            'multiSelectionInstancing', value, BarInstancing, NoneType)
+      #  writes the data member BarInstancing *
+      #      QQuickGraphsBars::BarModel::multiSelectionInstancing
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel24multiSelectionInstancing',
+          self._addressOf(value),
+      )
+
+    @multiSelectedModel.SET
+    def _setMultiSelectedModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsBars::BarModel::multiSelectedModel'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException(
+            'multiSelectedModel', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsBars::BarModel::multiSelectedModel
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars8BarModel18multiSelectedModel',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BarModel:
+      """
+      Gives a new QQuickGraphsBars::BarModel made by Qt's copy constructor: a
+      C++ QQuickGraphsBars::BarModel of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQuickGraphsBars.BarModel(self)
+
+    def __deepcopy__(self, memo: dict) -> BarModel:
+      """As '__copy__': C++ copies a QQuickGraphsBars::BarModel whole."""
+      return QQuickGraphsBars.BarModel(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsBars::BarModel::BarModel()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsbars-barmodel.html#BarModel
+      """
+      #  QQuickGraphsBars::BarModel::BarModel()
+      self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsBars8BarModelC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsBars.BarModel) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsBars::BarModel::BarModel(const QQuickGraphsBars::BarModel
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsbars-barmodel.html#BarModel
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsBars.BarModel
+        Passed on as a value: Qt reads the C++ QQuickGraphsBars::BarModel,
+        which stays Python's own.
+      """
+      #  QQuickGraphsBars::BarModel::BarModel(const
+      #      QQuickGraphsBars::BarModel &other)
+      self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsBars8BarModelC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsBars::BarModel *>': the list of
+  #  QQuickGraphsBars::BarModel, which 'QList[BarModel]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQuickGraphsBars::BarModel.
+  QList.createKind(
+      BarModel, 'address',
+      make='ritual_list_make_QQuickGraphsBars__BarModel_ptr',
+      add='ritual_list_add_QQuickGraphsBars__BarModel_ptr',
+      size='ritual_list_size_QQuickGraphsBars__BarModel_ptr',
+      at='ritual_list_at_QQuickGraphsBars__BarModel_ptr',
+      drop='ritual_list_drop_QQuickGraphsBars__BarModel_ptr',
+  )
 
   class ChangeItem(CuteMixin, metaclass=MetaCute):
     """
@@ -714,6 +1225,141 @@ class QQuickGraphsBars(QQuickGraphsItem):
     )
 
   @staticmethod
+  @overload(int, QBar3DSeries)
+  @overload(int, NoneType)
+  @overload(NoneType, QBar3DSeries)
+  @overload(NoneType, NoneType)
+  def appendSeriesFunc(
+      list: Optional[int],
+      series: Optional[QBar3DSeries],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsBars::appendSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
+    QBar3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbars.html#appendSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    series : Optional[QBar3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsBars::appendSeriesFunc(QQmlListProperty<QBar3DSeries>
+    #      *list, QBar3DSeries *series)
+    Rituals.call(
+        'ritual_ZN16QQuickGraphsBars16appendSeriesFuncEP16QQmlListPropertyI'
+        '12QBar3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countSeriesFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickGraphsBars::countSeriesFunc(QQmlListProperty<QBar3DSeries> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbars.html#countSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QQuickGraphsBars::countSeriesFunc(QQmlListProperty<QBar3DSeries>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN16QQuickGraphsBars15countSeriesFuncEP16QQmlListPropertyI1'
+        '2QBar3DSeriesE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atSeriesFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QBar3DSeries]:
+    """
+    Calls Qt's 'QBar3DSeries
+    *QQuickGraphsBars::atSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgraphsbars.html#atSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QBar3DSeries]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QBar3DSeries
+    #      *QQuickGraphsBars::atSeriesFunc(QQmlListProperty<QBar3DSeries>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN16QQuickGraphsBars12atSeriesFuncEP16QQmlListPropertyI12QB'
+        'ar3DSeriesEx',
+        list, index,
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearSeriesFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbars.html#clearSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN16QQuickGraphsBars15clearSeriesFuncEP16QQmlListPropertyI1'
+        '2QBar3DSeriesE',
+        list,
+    )
+
+  @staticmethod
   def invalidSelectionPosition() -> QPoint:
     """
     Calls Qt's 'QPoint QQuickGraphsBars::invalidSelectionPosition()'.
@@ -741,6 +1387,16 @@ class QQuickGraphsBars(QQuickGraphsItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphsBars'
+  #  The signals Qt declares in QQuickGraphsBars, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'rowAxisChanged', 'valueAxisChanged', 'columnAxisChanged',
+      'multiSeriesUniformChanged', 'barThicknessChanged',
+      'barSpacingChanged', 'barSpacingRelativeChanged',
+      'barSeriesMarginChanged', 'meshFileNameChanged',
+      'primarySeriesChanged', 'selectedSeriesChanged', 'floorLevelChanged',
+      'sliceImageChanged',
+  )
 
   #  A C++ QQuickGraphsBars Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -4839,6 +5495,48 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  void QQuickGraphsBars::updateSelectedBar()
     self.uglySide.call('ritual_ZN16QQuickGraphsBars17updateSelectedBarEv')
 
+  @overload(int, int, QBar3DSeries)
+  @overload(int, int, NoneType)
+  def isSelected(
+      self,
+      row: int,
+      bar: int,
+      series: Optional[QBar3DSeries],
+  ) -> SelectionType:
+    """
+    Calls Qt's 'SelectionType QQuickGraphsBars::isSelected(int row, int bar,
+    QBar3DSeries *series)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgraphsbars.html#isSelected
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    bar : int
+      Passed on as it is.
+
+    series : Optional[QBar3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    SelectionType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'SelectionType(number)'
+      gives.
+    """
+    #  SelectionType QQuickGraphsBars::isSelected(int row, int bar,
+    #      QBar3DSeries *series)
+    return QQuickGraphsBars.SelectionType(self.uglySide.call(
+        'ritual_ZN16QQuickGraphsBars10isSelectedEiiP12QBar3DSeries',
+        row, bar, self._addressOf(series),
+    ))
+
   def resetClickedStatus(self) -> None:
     """
     Calls Qt's 'void QQuickGraphsBars::resetClickedStatus()'.
@@ -4859,6 +5557,44 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  void QQuickGraphsBars::removeSlicedBarModels()
     self.uglySide.call(
         'ritual_ZN16QQuickGraphsBars21removeSlicedBarModelsEv',
+    )
+
+  @overload(QBar3DSeries, QList[BarModel], bool)
+  @overload(NoneType, QList[BarModel], bool)
+  def createBarItemHolders(
+      self,
+      series: Optional[QBar3DSeries],
+      barList: QList[BarModel],
+      slice: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsBars::createBarItemHolders(QBar3DSeries
+    *series, QList<BarModel *> barList, bool slice)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbars.html#createBarItemHolders
+
+    Parameters
+    ----------
+
+    series : Optional[QBar3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    barList : QList[BarModel]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    slice : bool
+      Passed on as it is.
+    """
+    #  void QQuickGraphsBars::createBarItemHolders(QBar3DSeries *series,
+    #      QList<BarModel *> barList, bool slice)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsBars20createBarItemHoldersEP12QBar3DSeries5'
+        'QListIPNS_8BarModelEEb',
+        self._addressOf(series), self._valueOf(barList), slice,
     )
 
   @overload(float, QSizeF, bool)
@@ -4950,77 +5686,6 @@ class QQuickGraphsBars(QQuickGraphsItem):
     )
 
   @staticmethod
-  def appendSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsBars::appendSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
-    QBar3DSeries *series)': names 'QQmlListProperty<QBar3DSeries>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.appendSeriesFunc' has no cute function yet. Qt's "
-        "'void "
-        "QQuickGraphsBars::appendSeriesFunc(QQmlListProperty<QBar3DSeries> "
-        "*list, QBar3DSeries *series)': names "
-        "'QQmlListProperty<QBar3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def atSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QBar3DSeries
-    *QQuickGraphsBars::atSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
-    qsizetype index)': names 'QQmlListProperty<QBar3DSeries>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.atSeriesFunc' has no cute function yet. Qt's "
-        "'QBar3DSeries "
-        "*QQuickGraphsBars::atSeriesFunc(QQmlListProperty<QBar3DSeries> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QBar3DSeries>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def clearSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries> *list)':
-    names 'QQmlListProperty<QBar3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.clearSeriesFunc' has no cute function yet. Qt's "
-        "'void "
-        "QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries> "
-        "*list)': names 'QQmlListProperty<QBar3DSeries>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickGraphsBars::countSeriesFunc(QQmlListProperty<QBar3DSeries> *list)':
-    names 'QQmlListProperty<QBar3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.countSeriesFunc' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickGraphsBars::countSeriesFunc(QQmlListProperty<QBar3DSeries> "
-        "*list)': names 'QQmlListProperty<QBar3DSeries>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def createBarItemHolders(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsBars::createBarItemHolders(QBar3DSeries *series,
-    QList<BarModel *> barList, bool slice)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.createBarItemHolders' has no cute function yet. "
-        "Qt's 'void QQuickGraphsBars::createBarItemHolders(QBar3DSeries "
-        "*series, QList<BarModel *> barList, bool slice)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
   def generateBars(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
@@ -5032,17 +5697,3 @@ class QQuickGraphsBars(QQuickGraphsItem):
         "'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *> "
         "&barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def isSelected(*__, **_) -> Never:
-    """
-    Qt's 'SelectionType QQuickGraphsBars::isSelected(int row, int bar,
-    QBar3DSeries *series)': gives the enum 'QQuickGraphsBars::SelectionType',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.isSelected' has no cute function yet. Qt's "
-        "'SelectionType QQuickGraphsBars::isSelected(int row, int bar, "
-        "QBar3DSeries *series)': gives the enum "
-        "'QQuickGraphsBars::SelectionType', whose class cannot be named "
-        "here.")

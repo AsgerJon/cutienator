@@ -15,14 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtGui import QWindow
 from ..QtQuick import QQuickWindowQmlImpl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect
   from ..QtGui import QHideEvent, QMoveEvent, QResizeEvent
@@ -55,12 +56,12 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
   -----------
 
   Every function of Qt's QQuickPopupWindow that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'popup', 'hideEvent',
-  'moveEvent', 'resizeEvent', 'event', 'windowChanged',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'popup', 'hideEvent',
+  'moveEvent', 'resizeEvent', 'event', 'windowChanged', 'global2Local',
   'parentWindowXChanged', 'parentWindowYChanged',
   'handlePopupPositionChangeFromWindowSystem', 'implicitWidthChanged',
-  'implicitHeightChanged', 'parentControlGeometry'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'implicitHeightChanged', 'parentControlGeometry', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,12 +72,9 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickPopupWindow::qt_qmlMarker_anonymous()': one of Qt's own
     inner workings.
-  - Qt's 'std::optional<QPoint> QQuickPopupWindow::global2Local(const QPoint
-    &pos) const': gives a type Python has no way to take yet.
-  - Qt's 'QQuickPopupWindowPrivate *QQuickPopupWindow::d_func()': gives
-    'QQuickPopupWindowPrivate', which has no cute class yet.
   - Qt's 'const QQuickPopupWindowPrivate *QQuickPopupWindow::d_func() const':
-    gives 'QQuickPopupWindowPrivate', which has no cute class yet.
+    takes in Python what 'QQuickPopupWindowPrivate
+    *QQuickPopupWindow::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -97,10 +95,19 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
   - Qt tells when it has removed the C++ QQuickPopupWindow. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickPopupWindow that has no cute function yet,
-    'global2Local', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickPopupWindow, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickPopupWindow::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +213,40 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
     address = self.uglySide.call('ritual_ZNK17QQuickPopupWindow5popupEv')
     from . import QQuickPopup
     return QQuickPopup._cuteAt(address)
+
+  @overload(QPoint)
+  def global2Local(self, pos: QPoint) -> Optional[QPoint]:
+    """
+    Calls Qt's 'std::optional<QPoint> QQuickPopupWindow::global2Local(const
+    QPoint &pos) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpopupwindow.html#global2Local
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QPoint]
+      A new cute QPoint around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QPoint> QQuickPopupWindow::global2Local(const QPoint
+    #      &pos) const
+    address = self.uglySide.call(
+        'ritual_ZNK17QQuickPopupWindow12global2LocalERK6QPoint',
+        self._valueOf(pos),
+    )
+    if address is None:
+      return None
+    from ..QtCore import QPoint
+    return QPoint._cuteOwning(address)
 
   def parentControlGeometry(self) -> QRect:
     """
@@ -495,13 +536,18 @@ class QQuickPopupWindow(QQuickWindowQmlImpl):
         'ritual_ZN17QQuickPopupWindow21implicitHeightChangedEv',
     )
 
-  @staticmethod
-  def global2Local(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'std::optional<QPoint> QQuickPopupWindow::global2Local(const QPoint
-    &pos) const': gives a type Python has no way to take yet.
+    Calls Qt's 'QQuickPopupWindowPrivate *QQuickPopupWindow::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpopupwindow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickPopupWindowPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QQuickPopupWindow.global2Local' has no cute function yet. Qt's "
-        "'std::optional<QPoint> QQuickPopupWindow::global2Local(const "
-        "QPoint &pos) const': gives a type Python has no way to take yet.")
+    #  QQuickPopupWindowPrivate *QQuickPopupWindow::d_func()
+    return self.uglySide.call('ritual_ZN17QQuickPopupWindow6d_funcEv')

@@ -282,6 +282,27 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextEdit'
+  #  The signals Qt declares in QQuickTextEdit, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'preeditTextChanged', 'contentSizeChanged',
+      'cursorPositionChanged', 'cursorRectangleChanged',
+      'selectionStartChanged', 'selectionEndChanged', 'selectedTextChanged',
+      'colorChanged', 'selectionColorChanged', 'selectedTextColorChanged',
+      'fontChanged', 'horizontalAlignmentChanged',
+      'verticalAlignmentChanged', 'wrapModeChanged', 'lineCountChanged',
+      'textFormatChanged', 'readOnlyChanged', 'cursorVisibleChanged',
+      'cursorDelegateChanged', 'overwriteModeChanged',
+      'activeFocusOnPressChanged', 'persistentSelectionChanged',
+      'textMarginChanged', 'selectByKeyboardChanged', 'selectByMouseChanged',
+      'mouseSelectionModeChanged', 'linkActivated', 'linkHovered',
+      'canPasteChanged', 'canUndoChanged', 'canRedoChanged',
+      'inputMethodComposingChanged', 'effectiveHorizontalAlignmentChanged',
+      'baseUrlChanged', 'inputMethodHintsChanged', 'renderTypeChanged',
+      'editingFinished', 'paddingChanged', 'topPaddingChanged',
+      'leftPaddingChanged', 'rightPaddingChanged', 'bottomPaddingChanged',
+      'tabStopDistanceChanged', 'textEdited',
+  )
 
   #  Qt's QQuickTextEdit is built on more than one class. The part of a C++
   #  QQuickTextEdit that belongs to a class after the first begins somewhere

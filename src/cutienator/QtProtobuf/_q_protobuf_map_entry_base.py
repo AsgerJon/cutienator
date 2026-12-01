@@ -9,10 +9,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QProtobufMessage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QMetaType
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QProtobufMapEntryBase(QProtobufMessage):
@@ -26,22 +41,18 @@ class QProtobufMapEntryBase(QProtobufMessage):
   What exists
   -----------
 
-  No function of Qt's QProtobufMapEntryBase yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Every function of Qt's QProtobufMapEntryBase that has a ritual and that
+  Python can call so far, 1 name in all: 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key,
-    QMetaType value, StaticMetaCallFn metaCall)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QProtobufMapEntryBase::~QProtobufMapEntryBase()': the destructor:
     Python never removes a C++ QProtobufMapEntryBase.
-  - Qt's 'QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func()':
-    gives 'QProtobufMapEntryBasePrivate', which has no cute class yet.
   - Qt's 'const QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func()
-    const': gives 'QProtobufMapEntryBasePrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QProtobufMapEntryBasePrivate
+    *QProtobufMapEntryBase::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -59,9 +70,6 @@ class QProtobufMapEntryBase(QProtobufMessage):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QProtobufMapEntryBase.
-  - Each name of Qt's QProtobufMapEntryBase that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,18 +112,45 @@ class QProtobufMapEntryBase(QProtobufMessage):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QMetaType, QMetaType, int)
+  @overload(QMetaType, QMetaType, NoneType)
+  def __init__(
+      self,
+      key: QMetaType,
+      value: QMetaType,
+      metaCall: Optional[int],
+  ) -> None:
     """
-    Qt's 'QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key,
-    QMetaType value, StaticMetaCallFn metaCall)': takes a type Python has no
-    way to hand over yet.
+    Notes what was given, for Qt's
+    'QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key, QMetaType
+    value, StaticMetaCallFn metaCall)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmapentrybase.html#QProtobufMapEntryBase
+
+    Parameters
+    ----------
+
+    key : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    value : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaCall : Optional[int]
+      The address of a 'void (*)(QObject *, QMetaObject::Call, int, void
+      **)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QProtobufMapEntryBase.__init__' has no cute function yet. Qt's "
-        "'QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key, "
-        "QMetaType value, StaticMetaCallFn metaCall)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key, QMetaType
+    #      value, StaticMetaCallFn metaCall)
+    self._noteCreation(QProtobufMapEntryBase, lambda: Rituals.call(
+        'ritual_ZN21QProtobufMapEntryBaseC1E9QMetaTypeS0_PFvP7QObjectN11QMe'
+        'taObject4CallEiPPvE',
+        self._valueOf(key), self._valueOf(value), metaCall,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,3 +171,20 @@ class QProtobufMapEntryBase(QProtobufMessage):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QProtobufMapEntryBasePrivate
+    *QProtobufMapEntryBase::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprotobufmapentrybase.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QProtobufMapEntryBasePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func()
+    return self.uglySide.call('ritual_ZN21QProtobufMapEntryBase6d_funcEv')

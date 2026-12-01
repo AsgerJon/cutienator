@@ -44,26 +44,19 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlListCompositor that has a ritual and that Python
-  can call so far, 9 names in all: 'defaultGroups', 'setDefaultGroups',
+  can call so far, 11 names in all: 'defaultGroups', 'setDefaultGroups',
   'setDefaultGroup', 'clearDefaultGroup', 'setRemoveGroups', 'setGroupCount',
-  'count', 'end', 'erase'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QQmlListCompositor that Python can
-  read are attributes, 7 in all: 'm_ranges', 'm_end', 'm_cacheIt',
-  'm_groupCount', 'm_defaultFlags', 'm_removeFlags', 'm_moveId'; see the
-  section 'NAMESPACE'.
+  'count', 'end', 'transition', 'insert', 'erase'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlListCompositor that Python can read are attributes, 7 in all:
+  'm_ranges', 'm_end', 'm_cacheIt', 'm_groupCount', 'm_defaultFlags',
+  'm_removeFlags', 'm_moveId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlListCompositor::~QQmlListCompositor()': the destructor: Python
     removes its C++ QQmlListCompositor by it, and has no other use for it.
-  - Qt's 'void QQmlListCompositor::transition(Group from, Group to,
-    QList<QQmlChangeSet::Change> *removes, QList<QQmlChangeSet::Change>
-    *inserts)': names 'QList<QQmlChangeSet::Change>', which has no cute class
-    yet.
-  - Qt's 'Range *QQmlListCompositor::insert(Range *before, void *list, int
-    index, int count, uint flags)': names 'void', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -86,11 +79,10 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlListCompositor back gives a copy the ritual made
     for Python, in a new cute QQmlListCompositor.
   - Each name of Qt's QQmlListCompositor that has no cute function yet,
-    'append', 'clear', 'clearFlags', 'find', 'findInsertPosition', 'insert',
+    'append', 'clear', 'clearFlags', 'find', 'findInsertPosition',
     'listItemsChanged', 'listItemsInserted', 'listItemsMoved',
-    'listItemsRemoved', 'move', 'setFlags', 'transition', 'verifyMoveTo',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'listItemsRemoved', 'move', 'setFlags', 'verifyMoveTo', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlListCompositor, each a class in here as
@@ -619,6 +611,241 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class MovedFlags(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlListCompositor::MovedFlags: a plain Python
+    object standing in front of one C++ QQmlListCompositor::MovedFlags.
+
+    C++ hands a QQmlListCompositor::MovedFlags around as a copy, so every C++
+    QQmlListCompositor::MovedFlags behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlListCompositor::MovedFlags yet. It can be made
+    from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlListCompositor::MovedFlags that Python can read are attributes, 2 in
+    all: 'moveId', 'flags'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlListCompositor::MovedFlags::~MovedFlags()': the destructor:
+      Python removes its C++ QQmlListCompositor::MovedFlags by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlListCompositor::MovedFlags is created at the first use, not
+      by 'QQmlListCompositor::MovedFlags(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlListCompositor::MovedFlags back gives a copy
+      the ritual made for Python, in a new cute
+      QQmlListCompositor::MovedFlags.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlListCompositor::MovedFlags'
+
+    #  Qt's '~QQmlListCompositor::MovedFlags()'. Naming it makes this a value
+    #  class: Python owns every C++ QQmlListCompositor::MovedFlags behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN18QQmlListCompositor10MovedFlagsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlListCompositor::MovedFlags, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    moveId = Field()
+    flags = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @moveId.GET
+    def _getMoveId(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlListCompositor::MovedFlags::moveId'.
+      """
+      #  reads the data member int QQmlListCompositor::MovedFlags::moveId
+      return self.uglySide.call(
+          'ritual_get_18QQmlListCompositor10MovedFlags6moveId',
+      )
+
+    @flags.GET
+    def _getFlags(self) -> int:
+      """
+      Reads Qt's data member 'uint QQmlListCompositor::MovedFlags::flags'.
+      """
+      #  reads the data member uint QQmlListCompositor::MovedFlags::flags
+      return self.uglySide.call(
+          'ritual_get_18QQmlListCompositor10MovedFlags5flags',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @moveId.SET
+    def _setMoveId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlListCompositor::MovedFlags::moveId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('moveId', value, int)
+      #  writes the data member int QQmlListCompositor::MovedFlags::moveId
+      self.uglySide.call(
+          'ritual_set_18QQmlListCompositor10MovedFlags6moveId', value,
+      )
+
+    @flags.SET
+    def _setFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QQmlListCompositor::MovedFlags::flags'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flags', value, int)
+      #  writes the data member uint QQmlListCompositor::MovedFlags::flags
+      self.uglySide.call(
+          'ritual_set_18QQmlListCompositor10MovedFlags5flags', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MovedFlags:
+      """
+      Gives a new QQmlListCompositor::MovedFlags made by Qt's copy
+      constructor: a C++ QQmlListCompositor::MovedFlags of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlListCompositor.MovedFlags(self)
+
+    def __deepcopy__(self, memo: dict) -> MovedFlags:
+      """As '__copy__': C++ copies a QQmlListCompositor::MovedFlags whole."""
+      return QQmlListCompositor.MovedFlags(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListCompositor::MovedFlags::MovedFlags()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistcompositor-movedflags.html#MovedFlags
+      """
+      #  QQmlListCompositor::MovedFlags::MovedFlags()
+      self._noteCreation(QQmlListCompositor.MovedFlags, lambda: Rituals.call(
+          'ritual_ZN18QQmlListCompositor10MovedFlagsC1Ev',
+      ))
+
+    @overload(int, int)
+    def __init__(self, moveId: int, flags: int) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListCompositor::MovedFlags::MovedFlags(int moveId, uint flags)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistcompositor-movedflags.html#MovedFlags
+
+      Parameters
+      ----------
+
+      moveId : int
+        Passed on as it is.
+
+      flags : int
+        Passed on as it is.
+      """
+      #  QQmlListCompositor::MovedFlags::MovedFlags(int moveId, uint flags)
+      self._noteCreation(QQmlListCompositor.MovedFlags, lambda: Rituals.call(
+          'ritual_ZN18QQmlListCompositor10MovedFlagsC1Eij', moveId, flags,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlListCompositor.MovedFlags) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListCompositor::MovedFlags::MovedFlags(const
+      QQmlListCompositor::MovedFlags &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistcompositor-movedflags.html#MovedFlags
+
+      Parameters
+      ----------
+
+      other : QQmlListCompositor.MovedFlags
+        Passed on as a value: Qt reads the C++
+        QQmlListCompositor::MovedFlags, which stays Python's own.
+      """
+      #  QQmlListCompositor::MovedFlags::MovedFlags(const
+      #      QQmlListCompositor::MovedFlags &other)
+      self._noteCreation(QQmlListCompositor.MovedFlags, lambda: Rituals.call(
+          'ritual_ZN18QQmlListCompositor10MovedFlagsC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   class Range(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlListCompositor::Range: a plain Python object
@@ -635,22 +862,19 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QQmlListCompositor::Range that has a ritual and
     that Python can call so far, 8 names in all: 'start', 'end', 'groups',
     'inGroup', 'inCache', 'isUnresolved', 'prepend', 'append'. It can be made
-    from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQmlListCompositor::Range that Python can read are attributes, 5 in all:
-    'next', 'previous', 'index', 'count', 'flags'; see the section
+    from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlListCompositor::Range that Python can read are attributes, 6 in all:
+    'next', 'previous', 'list', 'index', 'count', 'flags'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QQmlListCompositor::Range::Range(Range *next, void *list, int
-      index, int count, uint flags)': names 'void', which has no cute class
-      yet.
     - Qt's 'QQmlListCompositor::Range::~Range()': the destructor: Python
       removes its C++ QQmlListCompositor::Range by it, and has no other use
       for it.
-    - Qt's 'reads the data member void * QQmlListCompositor::Range::list':
-      gives 'void', which has no cute class yet.
+    - Qt's 'writes the data member void * QQmlListCompositor::Range::list': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -696,6 +920,7 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
     #  refused.
     next = Field()
     previous = Field()
+    list = Field()
     index = Field()
     count = Field()
     flags = Field()
@@ -729,6 +954,14 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
           'ritual_get_18QQmlListCompositor5Range8previous',
       )
       return QQmlListCompositor.Range._cuteAt(address)
+
+    @list.GET
+    def _getList(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QQmlListCompositor::Range::list'.
+      """
+      #  reads the data member void * QQmlListCompositor::Range::list
+      return self.uglySide.call('ritual_get_18QQmlListCompositor5Range4list')
 
     @index.GET
     def _getIndex(self) -> int:
@@ -1008,6 +1241,55 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.call(
           'ritual_ZN18QQmlListCompositor5RangeC1ERKS0_',
           self._valueOf(other),
+      ))
+
+    @overload(THIS, object, int, int, int)
+    @overload(NoneType, object, int, int, int)
+    def __init__(
+        self,
+        next: Optional[QQmlListCompositor.Range],
+        list: object,
+        index: int,
+        count: int,
+        flags: int,
+    ) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlListCompositor::Range::Range(Range
+      *next, void *list, int index, int count, uint flags)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistcompositor-range.html#Range
+
+      Parameters
+      ----------
+
+      next : Optional[QQmlListCompositor.Range]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      list : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+
+      index : int
+        Passed on as it is.
+
+      count : int
+        Passed on as it is.
+
+      flags : int
+        Passed on as it is.
+      """
+      #  QQmlListCompositor::Range::Range(Range *next, void *list, int index,
+      #      int count, uint flags)
+      list = self._memoryOf(list, None, True)
+      self._noteCreation(QQmlListCompositor.Range, lambda: Rituals.call(
+          'ritual_ZN18QQmlListCompositor5RangeC1EPS0_Pviij',
+          self._addressOf(next), list[0], index, count, flags,
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2348,6 +2630,107 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN18QQmlListCompositor3endEv')
     return QQmlListCompositor.iterator._cuteOwning(address)
 
+  @overload(Group, Group, int, int)
+  @overload(Group, Group, int, NoneType)
+  @overload(Group, Group, NoneType, int)
+  @overload(Group, Group, NoneType, NoneType)
+  def transition(
+      self,
+      from_: Group,
+      to: Group,
+      removes: Optional[int],
+      inserts: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlListCompositor::transition(Group from, Group to,
+    QList<QQmlChangeSet::Change> *removes, QList<QQmlChangeSet::Change>
+    *inserts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmllistcompositor.html#transition
+
+    Parameters
+    ----------
+
+    from_ : Group
+      Passed on as its number.
+
+    to : Group
+      Passed on as its number.
+
+    removes : Optional[int]
+      The address of a 'QList<QQmlChangeSet::Change>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    inserts : Optional[int]
+      The address of a 'QList<QQmlChangeSet::Change>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlListCompositor::transition(Group from, Group to,
+    #      QList<QQmlChangeSet::Change> *removes,
+    #      QList<QQmlChangeSet::Change> *inserts)
+    self.uglySide.call(
+        'ritual_ZN18QQmlListCompositor10transitionENS_5GroupES0_P5QListIN13'
+        'QQmlChangeSet6ChangeEES5_',
+        from_.value, to.value, removes, inserts,
+    )
+
+  @overload(Range, object, int, int, int)
+  @overload(NoneType, object, int, int, int)
+  def insert(
+      self,
+      before: Optional[Range],
+      list: object,
+      index: int,
+      count: int,
+      flags: int,
+  ) -> Optional[Range]:
+    """
+    Calls Qt's 'Range *QQmlListCompositor::insert(Range *before, void *list,
+    int index, int count, uint flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmllistcompositor.html#insert
+
+    Parameters
+    ----------
+
+    before : Optional[Range]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    list : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    index : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    flags : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[Range]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Range *QQmlListCompositor::insert(Range *before, void *list, int
+    #      index, int count, uint flags)
+    list = self._memoryOf(list, None, True)
+    address = self.uglySide.call(
+        'ritual_ZN18QQmlListCompositor6insertEPNS_5RangeEPviij',
+        self._addressOf(before), list[0], index, count, flags,
+    )
+    return QQmlListCompositor.Range._cuteAt(address)
+
   @overload(Range)
   @overload(NoneType)
   def erase(self, range: Optional[Range]) -> Optional[Range]:
@@ -2486,35 +2869,6 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
         "Qt's 'insert_iterator QQmlListCompositor::findInsertPosition(Group "
         "group, int index)': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: expected "
-        "expression.")
-
-  @staticmethod
-  def insert(*__, **_) -> Never:
-    """
-    - Qt's 'Range *QQmlListCompositor::insert(Range *before, void *list, int
-      index, int count, uint flags)': names 'void', which has no cute class
-      yet.
-    - Qt's 'void QQmlListCompositor::insert(Group group, int before, void
-      *list, int index, int count, uint flags, QList<Insert> *inserts)': Qt's
-      library has no name for it, and its code in Qt's source does not
-      compile apart from its file: expected expression.
-    - Qt's 'iterator QQmlListCompositor::insert(iterator before, void *list,
-      int index, int count, uint flags, QList<Insert> *inserts)': Qt's
-      library has no name for it, and its code in Qt's source does not
-      compile apart from its file: expected expression.
-    """
-    raise NotImplementedError(
-        "'QQmlListCompositor.insert' has no cute function yet. Qt's 'Range "
-        "*QQmlListCompositor::insert(Range *before, void *list, int index, "
-        "int count, uint flags)': names 'void', which has no cute class "
-        "yet. Qt's 'void QQmlListCompositor::insert(Group group, int "
-        "before, void *list, int index, int count, uint flags, "
-        "QList<Insert> *inserts)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: expected "
-        "expression. Qt's 'iterator QQmlListCompositor::insert(iterator "
-        "before, void *list, int index, int count, uint flags, "
-        "QList<Insert> *inserts)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: expected "
         "expression.")
 
   @staticmethod
@@ -2670,21 +3024,6 @@ class QQmlListCompositor(CuteMixin, metaclass=MetaCute):
         "QList<QQmlListCompositor::Insert>*)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def transition(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlListCompositor::transition(Group from, Group to,
-    QList<QQmlChangeSet::Change> *removes, QList<QQmlChangeSet::Change>
-    *inserts)': names 'QList<QQmlChangeSet::Change>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlListCompositor.transition' has no cute function yet. Qt's "
-        "'void QQmlListCompositor::transition(Group from, Group to, "
-        "QList<QQmlChangeSet::Change> *removes, "
-        "QList<QQmlChangeSet::Change> *inserts)': names "
-        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
 
   @staticmethod
   def verifyMoveTo(*__, **_) -> Never:

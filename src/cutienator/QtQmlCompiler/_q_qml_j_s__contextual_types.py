@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class ContextualTypes(CuteMixin, metaclass=MetaCute):
@@ -41,13 +41,13 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJS::ContextualTypes that has a ritual and that
-  Python can call so far, 12 names in all: 'context', 'hasType', 'type',
+  Python can call so far, 13 names in all: 'context', 'hasType', 'type',
   'setType', 'setFileSelectedType', 'clearType', 'isNullType', 'addTypes',
   'hasFileSelectors', 'currentFileSelector', 'setCurrentFileSelector',
-  'clearTypes'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlJS::ContextualTypes that Python can read are
-  attributes, 2 in all: 'm_currentFileSelector', 'm_context'; see the section
-  'NAMESPACE'.
+  'fileSelectedTypeFor', 'clearTypes'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQmlJS::ContextualTypes that
+  Python can read are attributes, 2 in all: 'm_currentFileSelector',
+  'm_context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +72,6 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
     &QQmlJS::ContextualTypes::names() const': gives
     'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
     yet.
-  - Qt's 'std::optional<ContextualType>
-    QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name, const
-    QString &selector) const': gives a type Python has no way to take yet.
   - Qt's 'QQmlJS::ContextualTypes::~ContextualTypes()': the destructor:
     Python removes its C++ QQmlJS::ContextualTypes by it, and has no other
     use for it.
@@ -98,9 +95,9 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJS::ContextualTypes back gives a copy the ritual
     made for Python, in a new cute QQmlJS::ContextualTypes.
   - Each name of Qt's QQmlJS::ContextualTypes that has no cute function yet,
-    'arrayType', 'fileSelectedTypeFor', 'fileSelectionsEqualRange',
-    'fileSelectorInfoFor', 'name', 'names', 'types', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'arrayType', 'fileSelectionsEqualRange', 'fileSelectorInfoFor', 'name',
+    'names', 'types', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJS::ContextualTypes, each a class in here
@@ -293,6 +290,48 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK6QQmlJS15ContextualTypes19currentFileSelectorEv',
     )
+
+  @overload(str, str)
+  def fileSelectedTypeFor(
+      self,
+      name: str,
+      selector: str,
+  ) -> Optional[QQmlJS.ContextualType]:
+    """
+    Calls Qt's 'std::optional<ContextualType>
+    QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name, const
+    QString &selector) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-contextualtypes.html#fileSelectedTypeFor
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    selector : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QQmlJS.ContextualType]
+      A new cute QQmlJS::ContextualType around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<ContextualType>
+    #      QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name,
+    #      const QString &selector) const
+    address = self.uglySide.call(
+        'ritual_ZNK6QQmlJS15ContextualTypes19fileSelectedTypeForERK7QString'
+        'S3_',
+        name, selector,
+    )
+    if address is None:
+      return None
+    return QQmlJS.ContextualType._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,20 +581,6 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
         "'QQmlJS.ContextualTypes.arrayType' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJS::ContextualTypes::arrayType() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def fileSelectedTypeFor(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<ContextualType>
-    QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name, const
-    QString &selector) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.ContextualTypes.fileSelectedTypeFor' has no cute function "
-        "yet. Qt's 'std::optional<ContextualType> "
-        "QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name, "
-        "const QString &selector) const': gives a type Python has no way to "
-        "take yet.")
 
   @staticmethod
   def fileSelectionsEqualRange(*__, **_) -> Never:

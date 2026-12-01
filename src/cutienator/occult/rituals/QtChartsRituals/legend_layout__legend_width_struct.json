@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCharts/6.12.0/QtCharts/private/legendlayout_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN12LegendLayout17LegendWidthStructC1Ev": ["address"],
+    "ritual_get_12LegendLayout17LegendWidthStruct4item": [
+      "address", "address"
+    ],
+    "ritual_set_12LegendLayout17LegendWidthStruct4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12LegendLayout17LegendWidthStruct5width": [
+      "double", "address"
+    ],
+    "ritual_set_12LegendLayout17LegendWidthStruct5width": [
+      "nothing", "address", "double"
+    ]
+  }
+}

@@ -26,12 +26,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from ..QtQuick3D import QQuick3DSceneManager, QQuick3DTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,11 +49,12 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DSimpleQuadRenderer that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'texture',
-  'textureChanged', 'itemChange', 'updateSceneManager'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QQuick3DSimpleQuadRenderer that Python can read
-  are attributes, 1 in all: 'm_source'; see the section 'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'metaObject', 'texture',
+  'textureChanged', 'updateSpatialNode', 'itemChange', 'updateSceneManager'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QQuick3DSimpleQuadRenderer
+  that Python can read are attributes, 1 in all: 'm_source'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +67,10 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 13 functions Qt declares: 3 leans on 'QQuick3DSimpleQuadRenderer;
-  2 not a gap; 1 leans on 'vtable for QQuick3DSimpleQuadRenderer', which Qt's
-  source does not mark for use from outside Qt and has no code for that could
-  be taken.
+  5 of the 13 functions Qt declares: 2 not a gap; 2 leans on
+  'QQuick3DSimpleQuadRenderer; 1 leans on 'vtable for
+  QQuick3DSimpleQuadRenderer', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -99,6 +102,9 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSimpleQuadRenderer'
+  #  The signals Qt declares in QQuick3DSimpleQuadRenderer, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('textureChanged',)
 
   #  Fallback Variables
 
@@ -254,6 +260,44 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN26QQuick3DSimpleQuadRenderer14textureChangedEv',
     )
+
+  @overload(QSSGRenderGraphObject)
+  @overload(NoneType)
+  def updateSpatialNode(
+      self,
+      node: Optional[QSSGRenderGraphObject],
+  ) -> Optional[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'QSSGRenderGraphObject
+    *QQuick3DSimpleQuadRenderer::updateSpatialNode(QSSGRenderGraphObject
+    *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dsimplequadrenderer.html#updateSpatialNode
+
+    Parameters
+    ----------
+
+    node : Optional[QSSGRenderGraphObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderGraphObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGRenderGraphObject *QQuick3DSimpleQuadRenderer::updateSpatialNode(
+    #      QSSGRenderGraphObject *node)
+    address = self.uglySide.call(
+        'ritual_ZN26QQuick3DSimpleQuadRenderer17updateSpatialNodeEP21QSSGRe'
+        'nderGraphObject',
+        self._addressOf(node),
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    return QSSGRenderGraphObject._cuteAt(address)
 
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(

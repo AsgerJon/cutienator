@@ -47,11 +47,12 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DocumentModel::ScxmlDocument that has a ritual and
-  that Python can call so far, 3 names in all: 'newState', 'newHistoryState',
-  'newTransition'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's DocumentModel::ScxmlDocument that Python can read are
-  attributes, 7 in all: 'fileName', 'root', 'allStates', 'allTransitions',
-  'allNodes', 'allSubDocuments', 'isVerified'; see the section 'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'newState', 'newHistoryState',
+  'newTransition', 'newSequence'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's DocumentModel::ScxmlDocument that
+  Python can read are attributes, 7 in all: 'fileName', 'root', 'allStates',
+  'allTransitions', 'allNodes', 'allSubDocuments', 'isVerified'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +60,6 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
   - Qt's 'DocumentModel::ScxmlDocument::~ScxmlDocument()': the destructor:
     Python removes its C++ DocumentModel::ScxmlDocument by it, and has no
     other use for it.
-  - Qt's 'InstructionSequence
-    *DocumentModel::ScxmlDocument::newSequence(InstructionSequences
-    *container)': names 'DocumentModel::InstructionSequences', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -82,8 +79,8 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
   - A function giving a DocumentModel::ScxmlDocument back gives a copy the
     ritual made for Python, in a new cute DocumentModel::ScxmlDocument.
   - Each name of Qt's DocumentModel::ScxmlDocument that has no cute function
-    yet, 'newNode', 'newSequence', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'newNode', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,6 +567,41 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
     )
     return DocumentModel.Transition._cuteAt(address)
 
+  @overload(int)
+  @overload(NoneType)
+  def newSequence(self, container: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'InstructionSequence
+    *DocumentModel::ScxmlDocument::newSequence(InstructionSequences
+    *container)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-scxmldocument.html#newSequence
+
+    Parameters
+    ----------
+
+    container : Optional[int]
+      The address of a 'DocumentModel::InstructionSequences', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'DocumentModel::InstructionSequence *', as
+      a number; None when Qt gave back no address.
+    """
+    #  InstructionSequence
+    #      *DocumentModel::ScxmlDocument::newSequence(InstructionSequences
+    #      *container)
+    return self.uglySide.call(
+        'ritual_ZN13DocumentModel13ScxmlDocument11newSequenceEP5QListIPS1_I'
+        'PNS_11InstructionEEE',
+        container,
+    )
+
   @staticmethod
   def newNode(*__, **_) -> Never:
     """
@@ -580,21 +612,6 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
         "'DocumentModel.ScxmlDocument.newNode' has no cute function yet. "
         "Qt's 'DocumentModel::ScxmlDocument::newNode': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def newSequence(*__, **_) -> Never:
-    """
-    Qt's 'InstructionSequence
-    *DocumentModel::ScxmlDocument::newSequence(InstructionSequences
-    *container)': names 'DocumentModel::InstructionSequences', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'DocumentModel.ScxmlDocument.newSequence' has no cute function "
-        "yet. Qt's 'InstructionSequence "
-        "*DocumentModel::ScxmlDocument::newSequence(InstructionSequences "
-        "*container)': names 'DocumentModel::InstructionSequences', which "
-        "has no cute class yet.")
 
 
 #  Qt's 'QList<DocumentModel::ScxmlDocument *>': the list of

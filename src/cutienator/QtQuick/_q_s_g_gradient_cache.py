@@ -403,6 +403,192 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class IndexHolder(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGGradientCache::IndexHolder: a plain Python
+    object standing in front of one C++ QSGGradientCache::IndexHolder.
+
+    C++ hands a QSGGradientCache::IndexHolder around as a copy, so every C++
+    QSGGradientCache::IndexHolder behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGGradientCache::IndexHolder yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGGradientCache::IndexHolder that Python can read are attributes, 1 in
+    all: 'idx'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGGradientCache::IndexHolder::~IndexHolder()': the destructor:
+      Python removes its C++ QSGGradientCache::IndexHolder by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGGradientCache::IndexHolder is created at the first use, not
+      by 'QSGGradientCache::IndexHolder(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGGradientCache::IndexHolder back gives a copy the
+      ritual made for Python, in a new cute QSGGradientCache::IndexHolder.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGGradientCache::IndexHolder'
+
+    #  Qt's '~QSGGradientCache::IndexHolder()'. Naming it makes this a value
+    #  class: Python owns every C++ QSGGradientCache::IndexHolder behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QSGGradientCache11IndexHolderD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGGradientCache::IndexHolder, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    idx = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @idx.GET
+    def _getIdx(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype QSGGradientCache::IndexHolder::idx'.
+      """
+      #  reads the data member qsizetype QSGGradientCache::IndexHolder::idx
+      return self.uglySide.call(
+          'ritual_get_16QSGGradientCache11IndexHolder3idx',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @idx.SET
+    def _setIdx(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype QSGGradientCache::IndexHolder::idx'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('idx', value, int)
+      #  writes the data member qsizetype QSGGradientCache::IndexHolder::idx
+      self.uglySide.call(
+          'ritual_set_16QSGGradientCache11IndexHolder3idx', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> IndexHolder:
+      """
+      Gives a new QSGGradientCache::IndexHolder made by Qt's copy
+      constructor: a C++ QSGGradientCache::IndexHolder of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGGradientCache.IndexHolder(self)
+
+    def __deepcopy__(self, memo: dict) -> IndexHolder:
+      """As '__copy__': C++ copies a QSGGradientCache::IndexHolder whole."""
+      return QSGGradientCache.IndexHolder(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGGradientCache::IndexHolder::IndexHolder()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsggradientcache-indexholder.html#IndexHolder
+      """
+      #  QSGGradientCache::IndexHolder::IndexHolder()
+      self._noteCreation(QSGGradientCache.IndexHolder, lambda: Rituals.call(
+          'ritual_ZN16QSGGradientCache11IndexHolderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGGradientCache.IndexHolder) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGGradientCache::IndexHolder::IndexHolder(const
+      QSGGradientCache::IndexHolder &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsggradientcache-indexholder.html#IndexHolder
+
+      Parameters
+      ----------
+
+      other : QSGGradientCache.IndexHolder
+        Passed on as a value: Qt reads the C++ QSGGradientCache::IndexHolder,
+        which stays Python's own.
+      """
+      #  QSGGradientCache::IndexHolder::IndexHolder(const
+      #      QSGGradientCache::IndexHolder &other)
+      self._noteCreation(QSGGradientCache.IndexHolder, lambda: Rituals.call(
+          'ritual_ZN16QSGGradientCache11IndexHolderC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

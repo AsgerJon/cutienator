@@ -96,15 +96,22 @@ QString *ritual_ZNK23QPlatformSurfaceCapture11errorStringEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN23QPlatformSurfaceCapture12setFrameRateESt8optionalIdE(
     QPlatformSurfaceCapture *self,
-    const std::optional<qreal> *a0) {
-  self->setFrameRate(*a0);
+    const double *a0) {
+  self->setFrameRate(
+      a0 ? std::optional<qreal>(static_cast<qreal>(*a0)) : std::optional<qreal>());
 }
 
 //  std::optional<qreal> QPlatformSurfaceCapture::frameRate() const
 extern "C" Q_DECL_EXPORT
-std::optional<qreal> *ritual_ZNK23QPlatformSurfaceCapture9frameRateEv(
+double *ritual_ZNK23QPlatformSurfaceCapture9frameRateEv(
     const QPlatformSurfaceCapture *self) {
-  return new std::optional<qreal>(self->frameRate());
+  static thread_local double held;
+  return [](const std::optional<qreal> &given) -> double * {
+    if (!given) return nullptr;
+    held = static_cast<double>(*given);
+    return &held;
+  }(
+      self->frameRate());
 }
 
 //  void QPlatformSurfaceCapture::setIgnoreCursor(bool a0)
@@ -193,8 +200,9 @@ void ritual_ZN23QPlatformSurfaceCapture13errorOccurredENS_5ErrorE7QString(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN23QPlatformSurfaceCapture16frameRateChangedESt8optionalIdE(
     QPlatformSurfaceCapture *self,
-    const std::optional<qreal> *a0) {
-  self->frameRateChanged(*a0);
+    const double *a0) {
+  self->frameRateChanged(
+      a0 ? std::optional<qreal>(static_cast<qreal>(*a0)) : std::optional<qreal>());
 }
 
 //  void QPlatformSurfaceCapture::setActive(bool active)

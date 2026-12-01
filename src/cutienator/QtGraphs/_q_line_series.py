@@ -168,6 +168,13 @@ class QLineSeries(QXYSeries):
   __qt_class__ = 'QLineSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QLineSeries, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'widthChanged', 'capStyleChanged', 'joinStyleChanged',
+      'lineStyleChanged', 'strokeStyleChanged', 'dashOffsetChanged',
+      'dashPatternChanged',
+  )
 
   #  What C++ makes a QLineSeries of, unasked, where a QLineSeries is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

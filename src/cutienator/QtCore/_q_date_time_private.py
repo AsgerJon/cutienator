@@ -629,17 +629,15 @@ class QDateTimePrivate(QSharedData):
     """
     Qt's 'ZoneState QDateTimePrivate::expressUtcAsLocal(qint64 utcMSecs)':
     Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'MSECS_PER_SEC'; did you mean
-    'QtPrivate::DateTimeConstants::MSECS_PER_SEC'?.
+    compile apart from its file: member access into incomplete type 'const
+    QTimeZonePrivate'.
     """
     raise NotImplementedError(
         "'QDateTimePrivate.expressUtcAsLocal' has no cute function yet. "
         "Qt's 'ZoneState QDateTimePrivate::expressUtcAsLocal(qint64 "
         "utcMSecs)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'MSECS_PER_SEC'; did you mean "
-        "'QtPrivate::DateTimeConstants::MSECS_PER_SEC'?.")
+        "source does not compile apart from its file: member access into "
+        "incomplete type 'const QTimeZonePrivate'.")
 
   @staticmethod
   def localNameAtMillis(*__, **_) -> Never:
@@ -647,15 +645,16 @@ class QDateTimePrivate(QSharedData):
     Qt's 'QString QDateTimePrivate::localNameAtMillis(qint64 millis,
     DaylightStatus dst)': Qt's library has no name for it, and its code in
     Qt's source does not compile apart from its file: use of undeclared
-    identifier 'toTransitionOptions'; did you mean 'TransitionOptions'?.
+    identifier 'MSECS_PER_DAY'; did you mean
+    'QtPrivate::DateTimeConstants::MSECS_PER_DAY'?.
     """
     raise NotImplementedError(
         "'QDateTimePrivate.localNameAtMillis' has no cute function yet. "
         "Qt's 'QString QDateTimePrivate::localNameAtMillis(qint64 millis, "
         "DaylightStatus dst)': Qt's library has no name for it, and its "
         "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'toTransitionOptions'; did you mean "
-        "'TransitionOptions'?.")
+        "undeclared identifier 'MSECS_PER_DAY'; did you mean "
+        "'QtPrivate::DateTimeConstants::MSECS_PER_DAY'?.")
 
   @staticmethod
   def localStateAtMillis(*__, **_) -> Never:

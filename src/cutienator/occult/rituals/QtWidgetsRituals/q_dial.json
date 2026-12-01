@@ -66,6 +66,9 @@
     ],
     "ritual_own_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN5QDial12sliderChangeEN15QAbstractSlider12SliderChangeE": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsimporter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QQmlJSImporter14AvailableTypesC1EN6QQmlJS15ContextualTypesE": [
+      "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter14AvailableTypes8cppNames": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter14AvailableTypes8cppNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter14AvailableTypes8qmlNames": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter14AvailableTypes8qmlNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter14AvailableTypes13staticModules": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter14AvailableTypes13staticModules": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter14AvailableTypes8warnings": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter14AvailableTypes8warnings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter14AvailableTypes15hasSystemModule": [
+      "bool", "address"
+    ],
+    "ritual_set_14QQmlJSImporter14AvailableTypes15hasSystemModule": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

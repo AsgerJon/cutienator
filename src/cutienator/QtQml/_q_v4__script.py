@@ -56,7 +56,7 @@ class Script(CuteMixin, metaclass=MetaCute):
     *jsEngine, Compiler::JSUnitGenerator *unitGenerator, const QString
     &fileName, const QString &source, QList<QQmlError> *reportedErrors,
     QV4::Compiler::ContextType contextType, InheritContext inheritContext)':
-    names 'QList<QQmlError>', which has no cute class yet.
+    gives a type Python has no way to take yet.
   - Qt's 'QV4::Script::Script(ExecutionEngine *engine, QmlContext *qml, const
     QQmlRefPointer<ExecutableCompilationUnit> &compilationUnit)': names
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
@@ -619,7 +619,7 @@ class Script(CuteMixin, metaclass=MetaCute):
     *jsEngine, Compiler::JSUnitGenerator *unitGenerator, const QString
     &fileName, const QString &source, QList<QQmlError> *reportedErrors,
     QV4::Compiler::ContextType contextType, InheritContext inheritContext)':
-    names 'QList<QQmlError>', which has no cute class yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QV4.Script.precompile' has no cute function yet. Qt's "
@@ -628,5 +628,5 @@ class Script(CuteMixin, metaclass=MetaCute):
         "QQmlJS::Engine *jsEngine, Compiler::JSUnitGenerator "
         "*unitGenerator, const QString &fileName, const QString &source, "
         "QList<QQmlError> *reportedErrors, QV4::Compiler::ContextType "
-        "contextType, InheritContext inheritContext)': names "
-        "'QList<QQmlError>', which has no cute class yet.")
+        "contextType, InheritContext inheritContext)': gives a type Python "
+        "has no way to take yet.")

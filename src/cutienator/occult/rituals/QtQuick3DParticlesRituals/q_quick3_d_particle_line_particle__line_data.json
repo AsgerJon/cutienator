@@ -1,0 +1,52 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleline",
+    "particle_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN28QQuick3DParticleLineParticle8LineDataC1Ev": ["address"],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData8position": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData6normal": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData6normal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData5color": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData7tangent": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData7tangent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData8binormal": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData8binormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData4size": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData4size": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle8LineData6length": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle8LineData6length": [
+      "nothing", "address", "float"
+    ]
+  }
+}

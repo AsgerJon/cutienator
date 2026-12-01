@@ -99,6 +99,9 @@ class QHelpSearchIndexReader(QThread):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'fulltextsearch::QHelpSearchIndexReader'
+  #  The signals Qt declares in fulltextsearch::QHelpSearchIndexReader, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('searchingStarted', 'searchingFinished')
 
   #  A C++ fulltextsearch::QHelpSearchIndexReader Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

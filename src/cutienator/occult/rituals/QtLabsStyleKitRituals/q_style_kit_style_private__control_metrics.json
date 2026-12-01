@@ -1,0 +1,76 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QStyleKitStylePrivate14ControlMetricsC1Ev": ["address"],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics11textPadding": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics11textPadding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics7padding": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics7padding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics7margins": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics7margins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics14bgImplicitSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics14bgImplicitSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics21indicatorImplicitSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics21indicatorImplicitSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics16indicatorMargins": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics16indicatorMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics22foregroundImplicitSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics22foregroundImplicitSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics17foregroundMargins": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics17foregroundMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics18handleImplicitSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics18handleImplicitSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics13handleMargins": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics13handleMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate14ControlMetrics7spacing": [
+      "int", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate14ControlMetrics7spacing": [
+      "nothing", "address", "int"
+    ]
+  }
+}

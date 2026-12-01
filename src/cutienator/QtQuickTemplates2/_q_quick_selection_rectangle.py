@@ -202,6 +202,13 @@ class QQuickSelectionRectangle(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSelectionRectangle'
+  #  The signals Qt declares in QQuickSelectionRectangle, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'targetChanged', 'activeChanged', 'draggingChanged',
+      'topLeftHandleChanged', 'bottomRightHandleChanged',
+      'selectionModeChanged',
+  )
 
   #  Fallback Variables
 

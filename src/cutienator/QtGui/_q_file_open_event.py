@@ -38,6 +38,10 @@ class QFileOpenEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QFileOpenEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QFileOpenEvent around as a copy, so every C++ QFileOpenEvent
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -52,8 +56,8 @@ class QFileOpenEvent(QEvent):
 
   - Qt's 'QFileOpenEvent &QFileOpenEvent::operator=(const QFileOpenEvent
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QFileOpenEvent::~QFileOpenEvent()': the destructor: Python never
-    removes a C++ QFileOpenEvent.
+  - Qt's 'QFileOpenEvent::~QFileOpenEvent()': the destructor: Python removes
+    its C++ QFileOpenEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -70,7 +74,8 @@ class QFileOpenEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QFileOpenEvent.
+  - A function giving a QFileOpenEvent back gives a copy the ritual made for
+    Python, in a new cute QFileOpenEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,6 +94,11 @@ class QFileOpenEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFileOpenEvent'
+
+  #  Qt's '~QFileOpenEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QFileOpenEvent behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN14QFileOpenEventD1Ev'
 
   #  Fallback Variables
 
@@ -244,6 +254,18 @@ class QFileOpenEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFileOpenEvent:
+    """
+    Gives a new QFileOpenEvent made by Qt's copy constructor: a C++
+    QFileOpenEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFileOpenEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QFileOpenEvent:
+    """As '__copy__': C++ copies a QFileOpenEvent whole."""
+    return QFileOpenEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,12 +282,12 @@ class QFileOpenEvent(QEvent):
     ----------
 
     a0 : QFileOpenEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFileOpenEvent, which stays
+      Python's own.
     """
     #  QFileOpenEvent::QFileOpenEvent(const QFileOpenEvent &a0)
     self._noteCreation(QFileOpenEvent, lambda: Rituals.call(
-        'ritual_ZN14QFileOpenEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN14QFileOpenEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(str)

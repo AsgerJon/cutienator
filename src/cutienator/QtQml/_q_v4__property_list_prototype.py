@@ -41,16 +41,16 @@ class PropertyListPrototype(QV4.Object):
   -----------
 
   Every function of Qt's QV4::PropertyListPrototype that has a ritual and
-  that Python can call so far, 1 name in all: 'defaultPrototype'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 3 names in all: 'defaultPrototype',
+  'method_pop', 'method_shift'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  12 of the 13 functions Qt declares: 9 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QV4; 1 the compiler refuses its ritual as it would be written here.
+  10 of the 13 functions Qt declares: 8 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 forbidden;
+  1 leans on 'QV4.
 
   What to expect
   --------------
@@ -64,10 +64,10 @@ class PropertyListPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::PropertyListPrototype.
   - Each name of Qt's QV4::PropertyListPrototype that has no cute function
-    yet, '__init__', 'init', 'method_get_length', 'method_indexOf',
-    'method_lastIndexOf', 'method_pop', 'method_push', 'method_set_length',
-    'method_shift', 'method_sort', 'method_splice', 'method_unshift', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'init', 'method_get_length', 'method_indexOf', 'method_lastIndexOf',
+    'method_push', 'method_set_length', 'method_sort', 'method_splice',
+    'method_unshift', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +111,108 @@ class PropertyListPrototype(QV4.Object):
     )
     return QV4.Object._cuteAt(address)
 
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_pop(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::PropertyListPrototype::method_pop(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-propertylistprototype.html#method_pop
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::PropertyListPrototype::method_pop(const
+    #      FunctionObject *a0, const Value *thisObject, const Value *argv,
+    #      int argc)
+    return Rituals.call(
+        'ritual_ZN3QV421PropertyListPrototype10method_popEPKNS_14FunctionOb'
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_shift(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::PropertyListPrototype::method_shift(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-propertylistprototype.html#method_shift
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::PropertyListPrototype::method_shift(const
+    #      FunctionObject *a0, const Value *thisObject, const Value *argv,
+    #      int argc)
+    return Rituals.call(
+        'ritual_ZN3QV421PropertyListPrototype12method_shiftEPKNS_14Function'
+        'ObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,20 +249,6 @@ class PropertyListPrototype(QV4.Object):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::PropertyListPrototype::PropertyListPrototype()': the compiler
-    refuses its ritual as it would be written here: call to
-    implicitly-deleted default constructor of 'QV4::PropertyListPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.PropertyListPrototype.__init__' has no cute function yet. "
-        "Qt's 'QV4::PropertyListPrototype::PropertyListPrototype()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "implicitly-deleted default constructor of "
-        "'QV4::PropertyListPrototype'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,16 +273,17 @@ class PropertyListPrototype(QV4.Object):
   def init(*__, **_) -> Never:
     """
     Qt's 'void QV4::PropertyListPrototype::init()': leans on
-    'QV4::ArrayElementLessThan::operator()(QV4::Value, QV4::Value) const',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QV4::PropertyListPrototype::method_indexOf(QV4::FunctionObject const*,
+    QV4::Value const*, QV4::Value const*, int)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.init' has no cute function yet. Qt's "
         "'void QV4::PropertyListPrototype::init()': leans on "
-        "'QV4::ArrayElementLessThan::operator()(QV4::Value, QV4::Value) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'QV4::PropertyListPrototype::method_indexOf(QV4::FunctionObject "
+        "const*, QV4::Value const*, QV4::Value const*, int)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def method_get_length(*__, **_) -> Never:
@@ -202,8 +291,8 @@ class PropertyListPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_get_length(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'Scope'.
+    not compile apart from its file: use of undeclared identifier
+    'qIsAtMostUintLimit'.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.method_get_length' has no cute function "
@@ -211,8 +300,8 @@ class PropertyListPrototype(QV4.Object):
         "QV4::PropertyListPrototype::method_get_length(const FunctionObject "
         "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: no matching constructor for "
-        "initialization of 'Scope'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'qIsAtMostUintLimit'.")
 
   @staticmethod
   def method_indexOf(*__, **_) -> Never:
@@ -238,7 +327,7 @@ class PropertyListPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_lastIndexOf(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
+    not compile apart from its file: no matching function for call to
     'firstOrLastIndexOf'.
     """
     raise NotImplementedError(
@@ -247,25 +336,8 @@ class PropertyListPrototype(QV4.Object):
         "QV4::PropertyListPrototype::method_lastIndexOf(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'firstOrLastIndexOf'.")
-
-  @staticmethod
-  def method_pop(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::PropertyListPrototype::method_pop(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'Scope'.
-    """
-    raise NotImplementedError(
-        "'QV4.PropertyListPrototype.method_pop' has no cute function yet. "
-        "Qt's 'ReturnedValue QV4::PropertyListPrototype::method_pop(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no matching "
-        "constructor for initialization of 'Scope'.")
+        "source does not compile apart from its file: no matching function "
+        "for call to 'firstOrLastIndexOf'.")
 
   @staticmethod
   def method_push(*__, **_) -> Never:
@@ -273,16 +345,16 @@ class PropertyListPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_push(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'Scope'.
+    not compile apart from its file: use of undeclared identifier
+    'qIsAtMostUintLimit'.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.method_push' has no cute function yet. "
         "Qt's 'ReturnedValue QV4::PropertyListPrototype::method_push(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no matching "
-        "constructor for initialization of 'Scope'.")
+        "source does not compile apart from its file: use of undeclared "
+        "identifier 'qIsAtMostUintLimit'.")
 
   @staticmethod
   def method_set_length(*__, **_) -> Never:
@@ -290,8 +362,8 @@ class PropertyListPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_set_length(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'QV4::Scope'.
+    not compile apart from its file: use of undeclared identifier
+    'qIsAtMostUintLimit'.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.method_set_length' has no cute function "
@@ -299,43 +371,25 @@ class PropertyListPrototype(QV4.Object):
         "QV4::PropertyListPrototype::method_set_length(const FunctionObject "
         "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: no matching constructor for "
-        "initialization of 'QV4::Scope'.")
-
-  @staticmethod
-  def method_shift(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::PropertyListPrototype::method_shift(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'Scope'.
-    """
-    raise NotImplementedError(
-        "'QV4.PropertyListPrototype.method_shift' has no cute function yet. "
-        "Qt's 'ReturnedValue QV4::PropertyListPrototype::method_shift(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no matching "
-        "constructor for initialization of 'Scope'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'qIsAtMostUintLimit'.")
 
   @staticmethod
   def method_sort(*__, **_) -> Never:
     """
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_sort(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': leans on 'QV4::ArrayElementLessThan::operator()(QV4::Value,
-    QV4::Value) const', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    argc)': Qt's library has no name for it, and its code in Qt's source does
+    not compile apart from its file: use of undeclared identifier 'begin';
+    did you mean 'QRangeModelDetails::begin'?.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.method_sort' has no cute function yet. "
         "Qt's 'ReturnedValue QV4::PropertyListPrototype::method_sort(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': leans on "
-        "'QV4::ArrayElementLessThan::operator()(QV4::Value, QV4::Value) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "int argc)': Qt's library has no name for it, and its code in Qt's "
+        "source does not compile apart from its file: use of undeclared "
+        "identifier 'begin'; did you mean 'QRangeModelDetails::begin'?.")
 
   @staticmethod
   def method_splice(*__, **_) -> Never:
@@ -343,8 +397,8 @@ class PropertyListPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_splice(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'Scope'.
+    not compile apart from its file: use of undeclared identifier
+    'qIsAtMostUintLimit'.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.method_splice' has no cute function "
@@ -352,8 +406,8 @@ class PropertyListPrototype(QV4.Object):
         "QV4::PropertyListPrototype::method_splice(const FunctionObject "
         "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: no matching constructor for "
-        "initialization of 'Scope'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'qIsAtMostUintLimit'.")
 
   @staticmethod
   def method_unshift(*__, **_) -> Never:
@@ -361,8 +415,8 @@ class PropertyListPrototype(QV4.Object):
     Qt's 'ReturnedValue QV4::PropertyListPrototype::method_unshift(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no matching constructor for
-    initialization of 'Scope'.
+    not compile apart from its file: use of undeclared identifier
+    'qIsAtMostUintLimit'.
     """
     raise NotImplementedError(
         "'QV4.PropertyListPrototype.method_unshift' has no cute function "
@@ -370,5 +424,5 @@ class PropertyListPrototype(QV4.Object):
         "QV4::PropertyListPrototype::method_unshift(const FunctionObject "
         "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: no matching constructor for "
-        "initialization of 'Scope'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'qIsAtMostUintLimit'.")

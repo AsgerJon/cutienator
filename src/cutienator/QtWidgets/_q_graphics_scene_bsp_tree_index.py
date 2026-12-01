@@ -51,11 +51,11 @@ class QGraphicsSceneBspTreeIndex(QGraphicsSceneIndex):
   -----------
 
   Every function of Qt's QGraphicsSceneBspTreeIndex that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject',
+  that Python can call so far, 13 names in all: 'metaObject',
   'estimateItems', 'estimateTopLevelItems', 'items', 'bspTreeDepth',
   'updateSceneRect', 'event', 'clear', 'addItem', 'removeItem',
-  'prepareBoundingRectChange', 'd_func'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'prepareBoundingRectChange', 'itemChange', 'd_func'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,6 @@ class QGraphicsSceneBspTreeIndex(QGraphicsSceneIndex):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsSceneBspTreeIndex::~QGraphicsSceneBspTreeIndex()': the
     destructor: Python never removes a C++ QGraphicsSceneBspTreeIndex.
-  - Qt's 'void QGraphicsSceneBspTreeIndex::itemChange(const QGraphicsItem
-    *item, QGraphicsItem::GraphicsItemChange change, const void *const
-    value)': takes a type Python has no way to hand over yet.
   - Qt's 'const QGraphicsSceneBspTreeIndexPrivate
     *QGraphicsSceneBspTreeIndex::d_func() const': takes in Python what
     'QGraphicsSceneBspTreeIndexPrivate *QGraphicsSceneBspTreeIndex::d_func()'
@@ -457,6 +454,47 @@ class QGraphicsSceneBspTreeIndex(QGraphicsSceneIndex):
         'ritual_ZN26QGraphicsSceneBspTreeIndex25prepareBoundingRectChangeEP'
         'K13QGraphicsItem',
         self._addressOf(item, 'QGraphicsItem'),
+    )
+
+  @overload(QGraphicsItem, QGraphicsItem.GraphicsItemChange, object)
+  @overload(NoneType, QGraphicsItem.GraphicsItemChange, object)
+  def itemChange(
+      self,
+      item: Optional[QGraphicsItem],
+      change: QGraphicsItem.GraphicsItemChange,
+      value: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsSceneBspTreeIndex::itemChange(const
+    QGraphicsItem *item, QGraphicsItem::GraphicsItemChange change, const void
+    *const value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenebsptreeindex.html#itemChange
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    change : QGraphicsItem.GraphicsItemChange
+      Passed on as its number.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QGraphicsSceneBspTreeIndex::itemChange(const QGraphicsItem *item,
+    #      QGraphicsItem::GraphicsItemChange change, const void *const value)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZN26QGraphicsSceneBspTreeIndex10itemChangeEPK13QGraphicsIte'
+        'mNS0_18GraphicsItemChangeEPKv',
+        self._addressOf(item, 'QGraphicsItem'), change.value, value[0],
     )
 
   def d_func(self) -> Optional[QGraphicsSceneBspTreeIndexPrivate]:

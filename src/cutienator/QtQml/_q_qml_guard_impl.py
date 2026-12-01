@@ -12,6 +12,7 @@ QQmlGuardImpl binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -42,25 +43,29 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QQmlGuardImpl: a plain Python object standing in
   front of one C++ QQmlGuardImpl.
 
+  C++ hands a QQmlGuardImpl around as a copy, so every C++ QQmlGuardImpl
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's QQmlGuardImpl that has a ritual and that Python can
   call so far, 4 names in all: 'addGuard', 'remGuard', 'setObject', 'isNull'.
   It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QQmlGuardImpl that Python can read are attributes, 2 in all: 'o',
-  'next'; see the section 'NAMESPACE'.
+  Qt's QQmlGuardImpl that Python can read are attributes, 4 in all: 'o',
+  'next', 'prev', 'objectDestroyed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlGuardImpl::~QQmlGuardImpl()': the destructor: Python never
-    removes a C++ QQmlGuardImpl.
-  - Qt's 'reads the data member QQmlGuardImpl ** QQmlGuardImpl::prev': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member ObjectDestroyedFn
-    QQmlGuardImpl::objectDestroyed': gives a type Python has no way to take
-    yet.
+  - Qt's 'QQmlGuardImpl::~QQmlGuardImpl()': the destructor: Python removes
+    its C++ QQmlGuardImpl by it, and has no other use for it.
+  - Qt's 'writes the data member QQmlGuardImpl ** QQmlGuardImpl::prev': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ObjectDestroyedFn
+    QQmlGuardImpl::objectDestroyed': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -72,7 +77,8 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QQmlGuardImpl.
+  - A function giving a QQmlGuardImpl back gives a copy the ritual made for
+    Python, in a new cute QQmlGuardImpl.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +99,11 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
+  #  Qt's '~QQmlGuardImpl()'. Naming it makes this a value class: Python owns
+  #  every C++ QQmlGuardImpl behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN13QQmlGuardImplD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -105,6 +116,8 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   o = Field()
   next = Field()
+  prev = Field()
+  objectDestroyed = Field()
 
   #  Virtual Variables
 
@@ -130,6 +143,23 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
     #  reads the data member QQmlGuardImpl * QQmlGuardImpl::next
     address = self.uglySide.call('ritual_get_13QQmlGuardImpl4next')
     return QQmlGuardImpl._cuteAt(address)
+
+  @prev.GET
+  def _getPrev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlGuardImpl ** QQmlGuardImpl::prev'.
+    """
+    #  reads the data member QQmlGuardImpl ** QQmlGuardImpl::prev
+    return self.uglySide.call('ritual_get_13QQmlGuardImpl4prev')
+
+  @objectDestroyed.GET
+  def _getObjectDestroyed(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlGuardImpl::ObjectDestroyedFn
+    QQmlGuardImpl::objectDestroyed'.
+    """
+    #  reads the data member ObjectDestroyedFn QQmlGuardImpl::objectDestroyed
+    return self.uglySide.call('ritual_get_13QQmlGuardImpl15objectDestroyed')
 
   def isNull(self) -> bool:
     """
@@ -200,6 +230,17 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlGuardImpl:
+    """
+    Gives a new QQmlGuardImpl made by Qt's copy constructor: a C++
+    QQmlGuardImpl of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlGuardImpl(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlGuardImpl:
+    """As '__copy__': C++ copies a QQmlGuardImpl whole."""
+    return QQmlGuardImpl(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,12 +292,12 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
     ----------
 
     a0 : QQmlGuardImpl
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QQmlGuardImpl, which stays
+      Python's own.
     """
     #  QQmlGuardImpl::QQmlGuardImpl(const QQmlGuardImpl &a0)
     self._noteCreation(QQmlGuardImpl, lambda: Rituals.call(
-        'ritual_ZN13QQmlGuardImplC1ERKS_', self._addressOf(a0),
+        'ritual_ZN13QQmlGuardImplC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

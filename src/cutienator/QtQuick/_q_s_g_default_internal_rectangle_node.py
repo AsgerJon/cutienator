@@ -20,6 +20,13 @@ from worktoy.dispatch import overload
 from ..occult import Rituals
 from . import QSGBasicInternalRectangleNode
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QSGDefaultInternalRectangleNode(QSGBasicInternalRectangleNode):
   """
@@ -34,17 +41,9 @@ class QSGDefaultInternalRectangleNode(QSGBasicInternalRectangleNode):
   -----------
 
   Every function of Qt's QSGDefaultInternalRectangleNode that has a ritual
-  and that Python can call so far, 1 name in all:
-  'updateMaterialAntialiasing'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    QSGDefaultInternalRectangleNode::updateMaterialBlending(QSGNode::
-    DirtyState *state)': names 'QSGNode::DirtyState', which has no cute class
-    yet.
+  and that Python can call so far, 2 names in all:
+  'updateMaterialAntialiasing', 'updateMaterialBlending'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -151,3 +150,33 @@ class QSGDefaultInternalRectangleNode(QSGBasicInternalRectangleNode):
           'ritual_own_ZN31QSGDefaultInternalRectangleNode26updateMaterialAn'
           'tialiasingEv')
     self.uglySide.call(ritual)
+
+  @overload(int)
+  @overload(NoneType)
+  def updateMaterialBlending(self, state: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QSGDefaultInternalRectangleNode::updateMaterialBlending(QSGNode::
+    DirtyState *state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdefaultinternalrectanglenode.html
+
+    Parameters
+    ----------
+
+    state : Optional[int]
+      The address of a 'QSGNode::DirtyState', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QSGDefaultInternalRectangleNode::updateMaterialBlending(QSGNode::
+    #      DirtyState *state)
+    ritual = (
+        'ritual_ZN31QSGDefaultInternalRectangleNode22updateMaterialBlending'
+        'EP6QFlagsIN7QSGNode13DirtyStateBitEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QSGDefaultInternalRectangleNode22updateMaterialBl'
+          'endingEP6QFlagsIN7QSGNode13DirtyStateBitEE')
+    self.uglySide.call(ritual, state)

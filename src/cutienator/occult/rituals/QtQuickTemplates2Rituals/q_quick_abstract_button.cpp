@@ -40,6 +40,7 @@ struct OwnQQuickAbstractButton : QQuickAbstractButton {
   using QQuickAbstractButton::mouseDoubleClickEvent;
   using QQuickAbstractButton::timerEvent;
   using QQuickAbstractButton::itemChange;
+  using QQuickAbstractButton::buttonChange;
   using QQuickAbstractButton::nextCheckState;
   using QQuickAbstractButton::accessibilityActiveChanged;
   using QQuickAbstractButton::accessibleRole;
@@ -61,95 +62,96 @@ typedef void (*CuteQQuickAbstractButtonCall6)(const void *, QMouseEvent *, int *
 typedef void (*CuteQQuickAbstractButtonCall7)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickAbstractButtonCall8)(const void *, int, const QQuickItem::ItemChangeData *, int *);
-typedef void (*CuteQQuickAbstractButtonCall9)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall9)(const void *, int, int *);
+typedef void (*CuteQQuickAbstractButtonCall10)(const void *, int *);
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQQuickAbstractButtonCall10)(const void *, bool, int *);
+typedef void (*CuteQQuickAbstractButtonCall11)(const void *, bool, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQQuickAbstractButtonCall11)(const void *, int *);
+typedef int (*CuteQQuickAbstractButtonCall12)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
-typedef const QFont * (*CuteQQuickAbstractButtonCall12)(const void *, int *);
-typedef void (*CuteQQuickAbstractButtonCall13)(const void *, int *);
-typedef void (*CuteQQuickAbstractButtonCall14)(const void *, QFocusEvent *, int *);
-#if QT_CONFIG(quicktemplates2_hover)
-typedef void (*CuteQQuickAbstractButtonCall15)(const void *, QHoverEvent *, int *);
-#endif  // QT_CONFIG(quicktemplates2_hover)
+typedef const QFont * (*CuteQQuickAbstractButtonCall13)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall14)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall15)(const void *, QFocusEvent *, int *);
 #if QT_CONFIG(quicktemplates2_hover)
 typedef void (*CuteQQuickAbstractButtonCall16)(const void *, QHoverEvent *, int *);
 #endif  // QT_CONFIG(quicktemplates2_hover)
 #if QT_CONFIG(quicktemplates2_hover)
 typedef void (*CuteQQuickAbstractButtonCall17)(const void *, QHoverEvent *, int *);
 #endif  // QT_CONFIG(quicktemplates2_hover)
-typedef void (*CuteQQuickAbstractButtonCall18)(const void *, QMouseEvent *, int *);
+#if QT_CONFIG(quicktemplates2_hover)
+typedef void (*CuteQQuickAbstractButtonCall18)(const void *, QHoverEvent *, int *);
+#endif  // QT_CONFIG(quicktemplates2_hover)
 typedef void (*CuteQQuickAbstractButtonCall19)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQQuickAbstractButtonCall20)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall20)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall21)(const void *, int *);
 #if QT_CONFIG(quicktemplates2_multitouch)
-typedef void (*CuteQQuickAbstractButtonCall21)(const void *, QTouchEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall22)(const void *, QTouchEvent *, int *);
 #endif  // QT_CONFIG(quicktemplates2_multitouch)
 #if QT_CONFIG(quicktemplates2_multitouch)
-typedef void (*CuteQQuickAbstractButtonCall22)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall23)(const void *, int *);
 #endif  // QT_CONFIG(quicktemplates2_multitouch)
 #if QT_CONFIG(wheelevent)
-typedef void (*CuteQQuickAbstractButtonCall23)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall24)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(wheelevent)
-typedef void (*CuteQQuickAbstractButtonCall24)(const void *, const QRectF *, const QRectF *, int *);
-typedef void (*CuteQQuickAbstractButtonCall25)(const void *, const QFont *, const QFont *, int *);
+typedef void (*CuteQQuickAbstractButtonCall25)(const void *, const QRectF *, const QRectF *, int *);
+typedef void (*CuteQQuickAbstractButtonCall26)(const void *, const QFont *, const QFont *, int *);
 #if QT_CONFIG(quicktemplates2_hover)
-typedef void (*CuteQQuickAbstractButtonCall26)(const void *, int *);
-#endif  // QT_CONFIG(quicktemplates2_hover)
 typedef void (*CuteQQuickAbstractButtonCall27)(const void *, int *);
-typedef void (*CuteQQuickAbstractButtonCall28)(const void *, qreal, qreal, int *);
-typedef void (*CuteQQuickAbstractButtonCall29)(const void *, const QMarginsF *, const QMarginsF *, int *);
-typedef void (*CuteQQuickAbstractButtonCall30)(const void *, QQuickItem *, QQuickItem *, int *);
-typedef void (*CuteQQuickAbstractButtonCall31)(const void *, const QLocale *, const QLocale *, int *);
-typedef void (*CuteQQuickAbstractButtonCall32)(const void *, const QMarginsF *, const QMarginsF *, int *);
-typedef void (*CuteQQuickAbstractButtonCall33)(const void *, int *);
-typedef const QRectF * (*CuteQQuickAbstractButtonCall34)(const void *, int *);
+#endif  // QT_CONFIG(quicktemplates2_hover)
+typedef void (*CuteQQuickAbstractButtonCall28)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall29)(const void *, qreal, qreal, int *);
+typedef void (*CuteQQuickAbstractButtonCall30)(const void *, const QMarginsF *, const QMarginsF *, int *);
+typedef void (*CuteQQuickAbstractButtonCall31)(const void *, QQuickItem *, QQuickItem *, int *);
+typedef void (*CuteQQuickAbstractButtonCall32)(const void *, const QLocale *, const QLocale *, int *);
+typedef void (*CuteQQuickAbstractButtonCall33)(const void *, const QMarginsF *, const QMarginsF *, int *);
+typedef void (*CuteQQuickAbstractButtonCall34)(const void *, int *);
 typedef const QRectF * (*CuteQQuickAbstractButtonCall35)(const void *, int *);
-typedef bool (*CuteQQuickAbstractButtonCall36)(const void *, const QPointF *, int *);
+typedef const QRectF * (*CuteQQuickAbstractButtonCall36)(const void *, int *);
+typedef bool (*CuteQQuickAbstractButtonCall37)(const void *, const QPointF *, int *);
 #if QT_CONFIG(im)
-typedef const QVariant * (*CuteQQuickAbstractButtonCall37)(const void *, int, int *);
+typedef const QVariant * (*CuteQQuickAbstractButtonCall38)(const void *, int, int *);
 #endif  // QT_CONFIG(im)
-typedef bool (*CuteQQuickAbstractButtonCall38)(const void *, int *);
-typedef void * (*CuteQQuickAbstractButtonCall39)(const void *, int *);
+typedef bool (*CuteQQuickAbstractButtonCall39)(const void *, int *);
+typedef void * (*CuteQQuickAbstractButtonCall40)(const void *, int *);
 #if QT_CONFIG(im)
-typedef void (*CuteQQuickAbstractButtonCall40)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall41)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(im)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickAbstractButtonCall41)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall42)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickAbstractButtonCall42)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall43)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickAbstractButtonCall43)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall44)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickAbstractButtonCall44)(const void *, QDropEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall45)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
-typedef bool (*CuteQQuickAbstractButtonCall45)(const void *, QQuickItem *, QEvent *, int *);
-typedef void * (*CuteQQuickAbstractButtonCall46)(const void *, QSGNode *, QQuickItem::UpdatePaintNodeData *, int *);
-typedef void (*CuteQQuickAbstractButtonCall47)(const void *, int *);
+typedef bool (*CuteQQuickAbstractButtonCall46)(const void *, QQuickItem *, QEvent *, int *);
+typedef void * (*CuteQQuickAbstractButtonCall47)(const void *, QSGNode *, QQuickItem::UpdatePaintNodeData *, int *);
 typedef void (*CuteQQuickAbstractButtonCall48)(const void *, int *);
+typedef void (*CuteQQuickAbstractButtonCall49)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickAbstractButtonCall49)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickAbstractButtonCall50)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickAbstractButtonCall50)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickAbstractButtonCall51)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickAbstractButtonCall51)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickAbstractButtonCall52)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickAbstractButtonCall52)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickAbstractButtonCall53)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickAbstractButtonCall54)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickAbstractButton : public QQuickAbstractButton {
 public:
   using QQuickAbstractButton::QQuickAbstractButton;
-  void *taken[54] = {};
+  void *taken[55] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
@@ -192,223 +194,227 @@ public:
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQuickAbstractButton14nextCheckStateEv")) {
+    if (!std::strcmp(key, "_ZN20QQuickAbstractButton12buttonChangeENS_12ButtonChangeE")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QQuickAbstractButton14nextCheckStateEv")) {
+      taken[10] = call;
       return true;
     }
 #if QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZN13QQuickControl26accessibilityActiveChangedEb")) {
-      taken[10] = call;
+      taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZNK13QQuickControl14accessibleRoleEv")) {
-      taken[11] = call;
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZNK13QQuickControl11defaultFontEv")) {
-      taken[12] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
       taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem12focusInEventEP11QFocusEvent")) {
+      taken[15] = call;
       return true;
     }
 #if QT_CONFIG(quicktemplates2_hover)
     if (!std::strcmp(key, "_ZN10QQuickItem15hoverEnterEventEP11QHoverEvent")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(quicktemplates2_hover)
-#if QT_CONFIG(quicktemplates2_hover)
-    if (!std::strcmp(key, "_ZN10QQuickItem14hoverMoveEventEP11QHoverEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(quicktemplates2_hover)
 #if QT_CONFIG(quicktemplates2_hover)
-    if (!std::strcmp(key, "_ZN10QQuickItem15hoverLeaveEventEP11QHoverEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem14hoverMoveEventEP11QHoverEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(quicktemplates2_hover)
-    if (!std::strcmp(key, "_ZN10QQuickItem14mouseMoveEventEP11QMouseEvent")) {
+#if QT_CONFIG(quicktemplates2_hover)
+    if (!std::strcmp(key, "_ZN10QQuickItem15hoverLeaveEventEP11QHoverEvent")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem17mouseReleaseEventEP11QMouseEvent")) {
+#endif  // QT_CONFIG(quicktemplates2_hover)
+    if (!std::strcmp(key, "_ZN10QQuickItem14mouseMoveEventEP11QMouseEvent")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem16mouseUngrabEventEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem17mouseReleaseEventEP11QMouseEvent")) {
       taken[20] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem16mouseUngrabEventEv")) {
+      taken[21] = call;
       return true;
     }
 #if QT_CONFIG(quicktemplates2_multitouch)
     if (!std::strcmp(key, "_ZN10QQuickItem10touchEventEP11QTouchEvent")) {
-      taken[21] = call;
+      taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(quicktemplates2_multitouch)
 #if QT_CONFIG(quicktemplates2_multitouch)
     if (!std::strcmp(key, "_ZN10QQuickItem16touchUngrabEventEv")) {
-      taken[22] = call;
+      taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(quicktemplates2_multitouch)
 #if QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN10QQuickItem10wheelEventEP11QWheelEvent")) {
-      taken[23] = call;
+      taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN10QQuickItem14geometryChangeERK6QRectFS2_")) {
-      taken[24] = call;
+      taken[25] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZN13QQuickControl10fontChangeERK5QFontS2_")) {
-      taken[25] = call;
+      taken[26] = call;
       return true;
     }
 #if QT_CONFIG(quicktemplates2_hover)
     if (!std::strcmp(key, "_ZN13QQuickControl11hoverChangeEv")) {
-      taken[26] = call;
+      taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(quicktemplates2_hover)
     if (!std::strcmp(key, "_ZN13QQuickControl12mirrorChangeEv")) {
-      taken[27] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN13QQuickControl13spacingChangeEdd")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QQuickControl13paddingChangeERK9QMarginsFS2_")) {
+    if (!std::strcmp(key, "_ZN13QQuickControl13spacingChangeEdd")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QQuickControl17contentItemChangeEP10QQuickItemS1_")) {
+    if (!std::strcmp(key, "_ZN13QQuickControl13paddingChangeERK9QMarginsFS2_")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QQuickControl12localeChangeERK7QLocaleS2_")) {
+    if (!std::strcmp(key, "_ZN13QQuickControl17contentItemChangeEP10QQuickItemS1_")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QQuickControl11insetChangeERK9QMarginsFS2_")) {
+    if (!std::strcmp(key, "_ZN13QQuickControl12localeChangeERK7QLocaleS2_")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QQuickControl13enabledChangeEv")) {
+    if (!std::strcmp(key, "_ZN13QQuickControl11insetChangeERK9QMarginsFS2_")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem12boundingRectEv")) {
+    if (!std::strcmp(key, "_ZN13QQuickControl13enabledChangeEv")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem8clipRectEv")) {
+    if (!std::strcmp(key, "_ZNK10QQuickItem12boundingRectEv")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK10QQuickItem8clipRectEv")) {
       taken[36] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QQuickItem8containsERK7QPointF")) {
+      taken[37] = call;
       return true;
     }
 #if QT_CONFIG(im)
     if (!std::strcmp(key, "_ZNK10QQuickItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
-      taken[37] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(im)
     if (!std::strcmp(key, "_ZNK10QQuickItem17isTextureProviderEv")) {
-      taken[38] = call;
+      taken[39] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZNK10QQuickItem15textureProviderEv")) {
-      taken[39] = call;
+      taken[40] = call;
       return true;
     }
 #if QT_CONFIG(im)
     if (!std::strcmp(key, "_ZN10QQuickItem16inputMethodEventEP17QInputMethodEvent")) {
-      taken[40] = call;
+      taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(im)
 #if QT_CONFIG(quick_draganddrop)
     if (!std::strcmp(key, "_ZN10QQuickItem14dragEnterEventEP15QDragEnterEvent")) {
-      taken[41] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(quick_draganddrop)
-#if QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem21childMouseEventFilterEPS_P6QEvent")) {
+#if QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem9dropEventEP10QDropEvent")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem15updatePaintNodeEP7QSGNodePNS_19UpdatePaintNodeDataE")) {
+#endif  // QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem21childMouseEventFilterEPS_P6QEvent")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem16releaseResourcesEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem15updatePaintNodeEP7QSGNodePNS_19UpdatePaintNodeDataE")) {
       taken[47] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem12updatePolishEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem16releaseResourcesEv")) {
       taken[48] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem12updatePolishEv")) {
+      taken[49] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[49] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[52] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[53] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[54] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -521,11 +527,22 @@ public:
     QQuickAbstractButton::itemChange(change, value);
   }
 
-  //  void QQuickAbstractButton::nextCheckState()
-  void nextCheckState() override {
+  //  void QQuickAbstractButton::buttonChange(ButtonChange change)
+  void buttonChange(QQuickAbstractButton::ButtonChange change) override {
     if (taken[9]) {
       int handled = 0;
       CuteQQuickAbstractButtonCall9 call = reinterpret_cast<CuteQQuickAbstractButtonCall9>(taken[9]);
+      call(this, static_cast<int>(change), &handled);
+      if (handled) return;
+    }
+    QQuickAbstractButton::buttonChange(change);
+  }
+
+  //  void QQuickAbstractButton::nextCheckState()
+  void nextCheckState() override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQQuickAbstractButtonCall10 call = reinterpret_cast<CuteQQuickAbstractButtonCall10>(taken[10]);
       call(this, &handled);
       if (handled) return;
     }
@@ -535,9 +552,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QQuickAbstractButton::accessibilityActiveChanged(bool active)
   void accessibilityActiveChanged(bool active) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall10 call = reinterpret_cast<CuteQQuickAbstractButtonCall10>(taken[10]);
+      CuteQQuickAbstractButtonCall11 call = reinterpret_cast<CuteQQuickAbstractButtonCall11>(taken[11]);
       call(this, active, &handled);
       if (handled) return;
     }
@@ -548,9 +565,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessible::Role QQuickAbstractButton::accessibleRole() const
   QAccessible::Role accessibleRole() const override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall11 call = reinterpret_cast<CuteQQuickAbstractButtonCall11>(taken[11]);
+      CuteQQuickAbstractButtonCall12 call = reinterpret_cast<CuteQQuickAbstractButtonCall12>(taken[12]);
       int given = call(this, &handled);
       if (handled) return static_cast<QAccessible::Role>(given);
     }
@@ -560,9 +577,9 @@ public:
 
   //  QFont QQuickControl::defaultFont() const
   QFont defaultFont() const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall12 call = reinterpret_cast<CuteQQuickAbstractButtonCall12>(taken[12]);
+      CuteQQuickAbstractButtonCall13 call = reinterpret_cast<CuteQQuickAbstractButtonCall13>(taken[13]);
       const QFont * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -571,9 +588,9 @@ public:
 
   //  void QQuickControl::classBegin()
   void classBegin() override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall13 call = reinterpret_cast<CuteQQuickAbstractButtonCall13>(taken[13]);
+      CuteQQuickAbstractButtonCall14 call = reinterpret_cast<CuteQQuickAbstractButtonCall14>(taken[14]);
       call(this, &handled);
       if (handled) return;
     }
@@ -582,9 +599,9 @@ public:
 
   //  void QQuickControl::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall14 call = reinterpret_cast<CuteQQuickAbstractButtonCall14>(taken[14]);
+      CuteQQuickAbstractButtonCall15 call = reinterpret_cast<CuteQQuickAbstractButtonCall15>(taken[15]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -594,9 +611,9 @@ public:
 #if QT_CONFIG(quicktemplates2_hover)
   //  void QQuickControl::hoverEnterEvent(QHoverEvent *event)
   void hoverEnterEvent(QHoverEvent *event) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall15 call = reinterpret_cast<CuteQQuickAbstractButtonCall15>(taken[15]);
+      CuteQQuickAbstractButtonCall16 call = reinterpret_cast<CuteQQuickAbstractButtonCall16>(taken[16]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -607,9 +624,9 @@ public:
 #if QT_CONFIG(quicktemplates2_hover)
   //  void QQuickControl::hoverMoveEvent(QHoverEvent *event)
   void hoverMoveEvent(QHoverEvent *event) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall16 call = reinterpret_cast<CuteQQuickAbstractButtonCall16>(taken[16]);
+      CuteQQuickAbstractButtonCall17 call = reinterpret_cast<CuteQQuickAbstractButtonCall17>(taken[17]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -620,9 +637,9 @@ public:
 #if QT_CONFIG(quicktemplates2_hover)
   //  void QQuickControl::hoverLeaveEvent(QHoverEvent *event)
   void hoverLeaveEvent(QHoverEvent *event) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall17 call = reinterpret_cast<CuteQQuickAbstractButtonCall17>(taken[17]);
+      CuteQQuickAbstractButtonCall18 call = reinterpret_cast<CuteQQuickAbstractButtonCall18>(taken[18]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -632,9 +649,9 @@ public:
 
   //  void QQuickControl::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall18 call = reinterpret_cast<CuteQQuickAbstractButtonCall18>(taken[18]);
+      CuteQQuickAbstractButtonCall19 call = reinterpret_cast<CuteQQuickAbstractButtonCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -643,9 +660,9 @@ public:
 
   //  void QQuickControl::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall19 call = reinterpret_cast<CuteQQuickAbstractButtonCall19>(taken[19]);
+      CuteQQuickAbstractButtonCall20 call = reinterpret_cast<CuteQQuickAbstractButtonCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -654,9 +671,9 @@ public:
 
   //  void QQuickControl::mouseUngrabEvent()
   void mouseUngrabEvent() override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall20 call = reinterpret_cast<CuteQQuickAbstractButtonCall20>(taken[20]);
+      CuteQQuickAbstractButtonCall21 call = reinterpret_cast<CuteQQuickAbstractButtonCall21>(taken[21]);
       call(this, &handled);
       if (handled) return;
     }
@@ -666,9 +683,9 @@ public:
 #if QT_CONFIG(quicktemplates2_multitouch)
   //  void QQuickControl::touchEvent(QTouchEvent *event)
   void touchEvent(QTouchEvent *event) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall21 call = reinterpret_cast<CuteQQuickAbstractButtonCall21>(taken[21]);
+      CuteQQuickAbstractButtonCall22 call = reinterpret_cast<CuteQQuickAbstractButtonCall22>(taken[22]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -679,9 +696,9 @@ public:
 #if QT_CONFIG(quicktemplates2_multitouch)
   //  void QQuickControl::touchUngrabEvent()
   void touchUngrabEvent() override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall22 call = reinterpret_cast<CuteQQuickAbstractButtonCall22>(taken[22]);
+      CuteQQuickAbstractButtonCall23 call = reinterpret_cast<CuteQQuickAbstractButtonCall23>(taken[23]);
       call(this, &handled);
       if (handled) return;
     }
@@ -692,9 +709,9 @@ public:
 #if QT_CONFIG(wheelevent)
   //  void QQuickControl::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall23 call = reinterpret_cast<CuteQQuickAbstractButtonCall23>(taken[23]);
+      CuteQQuickAbstractButtonCall24 call = reinterpret_cast<CuteQQuickAbstractButtonCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -707,9 +724,9 @@ public:
   void geometryChange(
       const QRectF &newGeometry,
       const QRectF &oldGeometry) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall24 call = reinterpret_cast<CuteQQuickAbstractButtonCall24>(taken[24]);
+      CuteQQuickAbstractButtonCall25 call = reinterpret_cast<CuteQQuickAbstractButtonCall25>(taken[25]);
       call(this, &newGeometry, &oldGeometry, &handled);
       if (handled) return;
     }
@@ -719,9 +736,9 @@ public:
   //  void QQuickControl::fontChange(const QFont &newFont, const QFont
   //      &oldFont)
   void fontChange(const QFont &newFont, const QFont &oldFont) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall25 call = reinterpret_cast<CuteQQuickAbstractButtonCall25>(taken[25]);
+      CuteQQuickAbstractButtonCall26 call = reinterpret_cast<CuteQQuickAbstractButtonCall26>(taken[26]);
       call(this, &newFont, &oldFont, &handled);
       if (handled) return;
     }
@@ -731,9 +748,9 @@ public:
 #if QT_CONFIG(quicktemplates2_hover)
   //  void QQuickControl::hoverChange()
   void hoverChange() override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall26 call = reinterpret_cast<CuteQQuickAbstractButtonCall26>(taken[26]);
+      CuteQQuickAbstractButtonCall27 call = reinterpret_cast<CuteQQuickAbstractButtonCall27>(taken[27]);
       call(this, &handled);
       if (handled) return;
     }
@@ -743,9 +760,9 @@ public:
 
   //  void QQuickControl::mirrorChange()
   void mirrorChange() override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall27 call = reinterpret_cast<CuteQQuickAbstractButtonCall27>(taken[27]);
+      CuteQQuickAbstractButtonCall28 call = reinterpret_cast<CuteQQuickAbstractButtonCall28>(taken[28]);
       call(this, &handled);
       if (handled) return;
     }
@@ -754,9 +771,9 @@ public:
 
   //  void QQuickControl::spacingChange(qreal newSpacing, qreal oldSpacing)
   void spacingChange(qreal newSpacing, qreal oldSpacing) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall28 call = reinterpret_cast<CuteQQuickAbstractButtonCall28>(taken[28]);
+      CuteQQuickAbstractButtonCall29 call = reinterpret_cast<CuteQQuickAbstractButtonCall29>(taken[29]);
       call(this, newSpacing, oldSpacing, &handled);
       if (handled) return;
     }
@@ -768,9 +785,9 @@ public:
   void paddingChange(
       const QMarginsF &newPadding,
       const QMarginsF &oldPadding) override {
-    if (taken[29]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall29 call = reinterpret_cast<CuteQQuickAbstractButtonCall29>(taken[29]);
+      CuteQQuickAbstractButtonCall30 call = reinterpret_cast<CuteQQuickAbstractButtonCall30>(taken[30]);
       call(this, &newPadding, &oldPadding, &handled);
       if (handled) return;
     }
@@ -780,9 +797,9 @@ public:
   //  void QQuickControl::contentItemChange(QQuickItem *newItem, QQuickItem
   //      *oldItem)
   void contentItemChange(QQuickItem *newItem, QQuickItem *oldItem) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall30 call = reinterpret_cast<CuteQQuickAbstractButtonCall30>(taken[30]);
+      CuteQQuickAbstractButtonCall31 call = reinterpret_cast<CuteQQuickAbstractButtonCall31>(taken[31]);
       call(this, newItem, oldItem, &handled);
       if (handled) return;
     }
@@ -794,9 +811,9 @@ public:
   void localeChange(
       const QLocale &newLocale,
       const QLocale &oldLocale) override {
-    if (taken[31]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall31 call = reinterpret_cast<CuteQQuickAbstractButtonCall31>(taken[31]);
+      CuteQQuickAbstractButtonCall32 call = reinterpret_cast<CuteQQuickAbstractButtonCall32>(taken[32]);
       call(this, &newLocale, &oldLocale, &handled);
       if (handled) return;
     }
@@ -808,9 +825,9 @@ public:
   void insetChange(
       const QMarginsF &newInset,
       const QMarginsF &oldInset) override {
-    if (taken[32]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall32 call = reinterpret_cast<CuteQQuickAbstractButtonCall32>(taken[32]);
+      CuteQQuickAbstractButtonCall33 call = reinterpret_cast<CuteQQuickAbstractButtonCall33>(taken[33]);
       call(this, &newInset, &oldInset, &handled);
       if (handled) return;
     }
@@ -819,9 +836,9 @@ public:
 
   //  void QQuickControl::enabledChange()
   void enabledChange() override {
-    if (taken[33]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall33 call = reinterpret_cast<CuteQQuickAbstractButtonCall33>(taken[33]);
+      CuteQQuickAbstractButtonCall34 call = reinterpret_cast<CuteQQuickAbstractButtonCall34>(taken[34]);
       call(this, &handled);
       if (handled) return;
     }
@@ -830,9 +847,9 @@ public:
 
   //  QRectF QQuickItem::boundingRect() const
   QRectF boundingRect() const override {
-    if (taken[34]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall34 call = reinterpret_cast<CuteQQuickAbstractButtonCall34>(taken[34]);
+      CuteQQuickAbstractButtonCall35 call = reinterpret_cast<CuteQQuickAbstractButtonCall35>(taken[35]);
       const QRectF * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -841,9 +858,9 @@ public:
 
   //  QRectF QQuickItem::clipRect() const
   QRectF clipRect() const override {
-    if (taken[35]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall35 call = reinterpret_cast<CuteQQuickAbstractButtonCall35>(taken[35]);
+      CuteQQuickAbstractButtonCall36 call = reinterpret_cast<CuteQQuickAbstractButtonCall36>(taken[36]);
       const QRectF * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -852,9 +869,9 @@ public:
 
   //  bool QQuickItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[36]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall36 call = reinterpret_cast<CuteQQuickAbstractButtonCall36>(taken[36]);
+      CuteQQuickAbstractButtonCall37 call = reinterpret_cast<CuteQQuickAbstractButtonCall37>(taken[37]);
       bool given = call(this, &point, &handled);
       if (handled) return given;
     }
@@ -865,9 +882,9 @@ public:
   //  QVariant QQuickItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall37 call = reinterpret_cast<CuteQQuickAbstractButtonCall37>(taken[37]);
+      CuteQQuickAbstractButtonCall38 call = reinterpret_cast<CuteQQuickAbstractButtonCall38>(taken[38]);
       const QVariant * given = call(this, static_cast<int>(query), &handled);
       if (handled && given) return *given;
     }
@@ -877,9 +894,9 @@ public:
 
   //  bool QQuickItem::isTextureProvider() const
   bool isTextureProvider() const override {
-    if (taken[38]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall38 call = reinterpret_cast<CuteQQuickAbstractButtonCall38>(taken[38]);
+      CuteQQuickAbstractButtonCall39 call = reinterpret_cast<CuteQQuickAbstractButtonCall39>(taken[39]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -888,9 +905,9 @@ public:
 
   //  QSGTextureProvider *QQuickItem::textureProvider() const
   QSGTextureProvider *textureProvider() const override {
-    if (taken[39]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall39 call = reinterpret_cast<CuteQQuickAbstractButtonCall39>(taken[39]);
+      CuteQQuickAbstractButtonCall40 call = reinterpret_cast<CuteQQuickAbstractButtonCall40>(taken[40]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QSGTextureProvider *>(given);
     }
@@ -900,9 +917,9 @@ public:
 #if QT_CONFIG(im)
   //  void QQuickItem::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[40]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall40 call = reinterpret_cast<CuteQQuickAbstractButtonCall40>(taken[40]);
+      CuteQQuickAbstractButtonCall41 call = reinterpret_cast<CuteQQuickAbstractButtonCall41>(taken[41]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -913,9 +930,9 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dragEnterEvent(QDragEnterEvent *a0)
   void dragEnterEvent(QDragEnterEvent *a0) override {
-    if (taken[41]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall41 call = reinterpret_cast<CuteQQuickAbstractButtonCall41>(taken[41]);
+      CuteQQuickAbstractButtonCall42 call = reinterpret_cast<CuteQQuickAbstractButtonCall42>(taken[42]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -926,9 +943,9 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dragMoveEvent(QDragMoveEvent *a0)
   void dragMoveEvent(QDragMoveEvent *a0) override {
-    if (taken[42]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall42 call = reinterpret_cast<CuteQQuickAbstractButtonCall42>(taken[42]);
+      CuteQQuickAbstractButtonCall43 call = reinterpret_cast<CuteQQuickAbstractButtonCall43>(taken[43]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -939,9 +956,9 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dragLeaveEvent(QDragLeaveEvent *a0)
   void dragLeaveEvent(QDragLeaveEvent *a0) override {
-    if (taken[43]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall43 call = reinterpret_cast<CuteQQuickAbstractButtonCall43>(taken[43]);
+      CuteQQuickAbstractButtonCall44 call = reinterpret_cast<CuteQQuickAbstractButtonCall44>(taken[44]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -952,9 +969,9 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dropEvent(QDropEvent *a0)
   void dropEvent(QDropEvent *a0) override {
-    if (taken[44]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall44 call = reinterpret_cast<CuteQQuickAbstractButtonCall44>(taken[44]);
+      CuteQQuickAbstractButtonCall45 call = reinterpret_cast<CuteQQuickAbstractButtonCall45>(taken[45]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -964,9 +981,9 @@ public:
 
   //  bool QQuickItem::childMouseEventFilter(QQuickItem *a0, QEvent *a1)
   bool childMouseEventFilter(QQuickItem *a0, QEvent *a1) override {
-    if (taken[45]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall45 call = reinterpret_cast<CuteQQuickAbstractButtonCall45>(taken[45]);
+      CuteQQuickAbstractButtonCall46 call = reinterpret_cast<CuteQQuickAbstractButtonCall46>(taken[46]);
       bool given = call(this, a0, a1, &handled);
       if (handled) return given;
     }
@@ -978,9 +995,9 @@ public:
   QSGNode *updatePaintNode(
       QSGNode *a0,
       QQuickItem::UpdatePaintNodeData *a1) override {
-    if (taken[46]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall46 call = reinterpret_cast<CuteQQuickAbstractButtonCall46>(taken[46]);
+      CuteQQuickAbstractButtonCall47 call = reinterpret_cast<CuteQQuickAbstractButtonCall47>(taken[47]);
       void * given = call(this, a0, a1, &handled);
       if (handled) return static_cast<QSGNode *>(given);
     }
@@ -989,9 +1006,9 @@ public:
 
   //  void QQuickItem::releaseResources()
   void releaseResources() override {
-    if (taken[47]) {
+    if (taken[48]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall47 call = reinterpret_cast<CuteQQuickAbstractButtonCall47>(taken[47]);
+      CuteQQuickAbstractButtonCall48 call = reinterpret_cast<CuteQQuickAbstractButtonCall48>(taken[48]);
       call(this, &handled);
       if (handled) return;
     }
@@ -1000,9 +1017,9 @@ public:
 
   //  void QQuickItem::updatePolish()
   void updatePolish() override {
-    if (taken[48]) {
+    if (taken[49]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall48 call = reinterpret_cast<CuteQQuickAbstractButtonCall48>(taken[48]);
+      CuteQQuickAbstractButtonCall49 call = reinterpret_cast<CuteQQuickAbstractButtonCall49>(taken[49]);
       call(this, &handled);
       if (handled) return;
     }
@@ -1012,9 +1029,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[49]) {
+    if (taken[50]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall49 call = reinterpret_cast<CuteQQuickAbstractButtonCall49>(taken[49]);
+      CuteQQuickAbstractButtonCall50 call = reinterpret_cast<CuteQQuickAbstractButtonCall50>(taken[50]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -1025,9 +1042,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[50]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall50 call = reinterpret_cast<CuteQQuickAbstractButtonCall50>(taken[50]);
+      CuteQQuickAbstractButtonCall51 call = reinterpret_cast<CuteQQuickAbstractButtonCall51>(taken[51]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1038,9 +1055,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[51]) {
+    if (taken[52]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall51 call = reinterpret_cast<CuteQQuickAbstractButtonCall51>(taken[51]);
+      CuteQQuickAbstractButtonCall52 call = reinterpret_cast<CuteQQuickAbstractButtonCall52>(taken[52]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1051,9 +1068,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[52]) {
+    if (taken[53]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall52 call = reinterpret_cast<CuteQQuickAbstractButtonCall52>(taken[52]);
+      CuteQQuickAbstractButtonCall53 call = reinterpret_cast<CuteQQuickAbstractButtonCall53>(taken[53]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1064,9 +1081,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[53]) {
+    if (taken[54]) {
       int handled = 0;
-      CuteQQuickAbstractButtonCall53 call = reinterpret_cast<CuteQQuickAbstractButtonCall53>(taken[53]);
+      CuteQQuickAbstractButtonCall54 call = reinterpret_cast<CuteQQuickAbstractButtonCall54>(taken[54]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1864,4 +1881,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuickAbstractButton_ptr(
     QList<QQuickAbstractButton *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+//  void QQuickAbstractButton::buttonChange(ButtonChange change)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QQuickAbstractButton12buttonChangeENS_12ButtonChangeE(
+    QQuickAbstractButton *self,
+    QQuickAbstractButton::ButtonChange change) {
+  static_cast<OwnQQuickAbstractButton *>(self)->OwnQQuickAbstractButton::buttonChange(
+      change);
 }

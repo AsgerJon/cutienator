@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qsequentialanimationgroupjob_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1Ev": [
+      "address"
+    ],
+    "ritual_get_28QSequentialAnimationGroupJob14AnimationIndex12afterCurrent": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSequentialAnimationGroupJob14AnimationIndex12afterCurrent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSequentialAnimationGroupJob14AnimationIndex10timeOffset": [
+      "int", "address"
+    ],
+    "ritual_set_28QSequentialAnimationGroupJob14AnimationIndex10timeOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSequentialAnimationGroupJob14AnimationIndex9animation": [
+      "address", "address"
+    ],
+    "ritual_set_28QSequentialAnimationGroupJob14AnimationIndex9animation": [
+      "nothing", "address", "address"
+    ]
+  }
+}

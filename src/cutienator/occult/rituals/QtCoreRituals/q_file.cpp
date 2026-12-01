@@ -597,9 +597,9 @@ QString *ritual_ZNK5QFile8fileNameEv(const QFile *self) {
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFile::filesystemFileName() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK5QFile18filesystemFileNameB5cxx11Ev(
-    const QFile *self) {
-  return new std::filesystem::path(self->filesystemFileName());
+QString *ritual_ZNK5QFile18filesystemFileNameB5cxx11Ev(const QFile *self) {
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemFileName()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
@@ -663,9 +663,10 @@ QString *ritual_ZN5QFile13symLinkTargetERK7QString(const QString *fileName) {
 #if (!(defined(Q_QDOC))) && (QT_CONFIG(cxx17_filesystem))
 //  std::filesystem::path QFile::filesystemSymLinkTarget() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK5QFile23filesystemSymLinkTargetB5cxx11Ev(
+QString *ritual_ZNK5QFile23filesystemSymLinkTargetB5cxx11Ev(
     const QFile *self) {
-  return new std::filesystem::path(self->filesystemSymLinkTarget());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemSymLinkTarget()));
 }
 #endif  // (!(defined(Q_QDOC))) && (QT_CONFIG(cxx17_filesystem))
 
@@ -736,8 +737,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN5QFile4copyERK7QStringSt8optionalI6QFlagsIN11QFileDevice10PermissionEEE(
     QFile *self,
     const QString *newName,
-    const std::optional<QFileDevice::Permissions> *perm) {
-  return self->copy(*newName, *perm);
+    const long long *perm) {
+  return self->copy(
+      *newName,
+      perm ? std::optional<QFileDevice::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*perm))) : std::optional<QFileDevice::Permissions>());
 }
 #endif  // QT_CONFIG(temporaryfile)
 
@@ -748,8 +751,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN5QFile4copyERK7QStringS2_St8optionalI6QFlagsIN11QFileDevice10PermissionEEE(
     const QString *fileName,
     const QString *newName,
-    const std::optional<QFileDevice::Permissions> *perm) {
-  return QFile::copy(*fileName, *newName, *perm);
+    const long long *perm) {
+  return QFile::copy(
+      *fileName,
+      *newName,
+      perm ? std::optional<QFileDevice::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*perm))) : std::optional<QFileDevice::Permissions>());
 }
 #endif  // QT_CONFIG(temporaryfile)
 

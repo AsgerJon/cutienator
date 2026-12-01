@@ -138,6 +138,9 @@ class QQuickShapeConicalGradient(QQuickShapeGradient):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeConicalGradient'
+  #  The signals Qt declares in QQuickShapeConicalGradient, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('centerXChanged', 'centerYChanged', 'angleChanged')
 
   #  What C++ makes a QQuickShapeConicalGradient of, unasked, where a
   #  QQuickShapeConicalGradient is taken: the one argument of each

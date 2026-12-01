@@ -47,10 +47,10 @@ class QMouseEventTransition(QEventTransition):
   -----------
 
   Every function of Qt's QMouseEventTransition that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'button',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'button',
   'setButton', 'modifierMask', 'setModifierMask', 'hitTestPath',
-  'setHitTestPath', 'onTransition', 'eventTest'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'setHitTestPath', 'onTransition', 'eventTest', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,16 +62,16 @@ class QMouseEventTransition(QEventTransition):
   - Qt's 'QMouseEventTransition::~QMouseEventTransition()': the destructor:
     Python never removes a C++ QMouseEventTransition.
   - Qt's 'QBindable<Qt::MouseButton>
-    QMouseEventTransition::bindableButton()': gives a type Python has no way
-    to take yet.
+    QMouseEventTransition::bindableButton()': gives a binding of Qt's
+    properties, 'QBindable<Qt::MouseButton>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<Qt::KeyboardModifiers>
-    QMouseEventTransition::bindableModifierMask()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QMouseEventTransitionPrivate *QMouseEventTransition::d_func()':
-    gives 'QMouseEventTransitionPrivate', which has no cute class yet.
+    QMouseEventTransition::bindableModifierMask()': gives a binding of Qt's
+    properties, 'QBindable<Qt::KeyboardModifiers>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'const QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
-    const': gives 'QMouseEventTransitionPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QMouseEventTransitionPrivate
+    *QMouseEventTransition::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -474,28 +474,50 @@ class QMouseEventTransition(QEventTransition):
       ritual = 'ritual_own_ZN21QMouseEventTransition9eventTestEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMouseEventTransitionPrivate
+    *QMouseEventTransition::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmouseeventtransition.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMouseEventTransitionPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
+    return self.uglySide.call('ritual_ZN21QMouseEventTransition6d_funcEv')
+
   @staticmethod
   def bindableButton(*__, **_) -> Never:
     """
     Qt's 'QBindable<Qt::MouseButton>
-    QMouseEventTransition::bindableButton()': gives a type Python has no way
-    to take yet.
+    QMouseEventTransition::bindableButton()': gives a binding of Qt's
+    properties, 'QBindable<Qt::MouseButton>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QMouseEventTransition.bindableButton' has no cute function yet. "
         "Qt's 'QBindable<Qt::MouseButton> "
-        "QMouseEventTransition::bindableButton()': gives a type Python has "
-        "no way to take yet.")
+        "QMouseEventTransition::bindableButton()': gives a binding of Qt's "
+        "properties, 'QBindable<Qt::MouseButton>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableModifierMask(*__, **_) -> Never:
     """
     Qt's 'QBindable<Qt::KeyboardModifiers>
-    QMouseEventTransition::bindableModifierMask()': gives a type Python has
-    no way to take yet.
+    QMouseEventTransition::bindableModifierMask()': gives a binding of Qt's
+    properties, 'QBindable<Qt::KeyboardModifiers>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QMouseEventTransition.bindableModifierMask' has no cute function "
         "yet. Qt's 'QBindable<Qt::KeyboardModifiers> "
-        "QMouseEventTransition::bindableModifierMask()': gives a type "
-        "Python has no way to take yet.")
+        "QMouseEventTransition::bindableModifierMask()': gives a binding of "
+        "Qt's properties, 'QBindable<Qt::KeyboardModifiers>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

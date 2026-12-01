@@ -58,22 +58,23 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhi that has a ritual and that Python can call so
-  far, 46 names in all: 'create', 'probe', 'enumerateAdapters', 'backend',
-  'backendName', 'driverInfo', 'thread', 'newGraphicsPipeline',
-  'newComputePipeline', 'newShaderResourceBindings', 'newBuffer',
-  'newRenderBuffer', 'newTexture', 'newTextureArray', 'newSampler',
-  'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain', 'endFrame',
-  'isRecordingFrame', 'currentFrameSlot', 'endOffscreenFrame', 'finish',
-  'nextResourceUpdateBatch', 'supportedSampleCounts', 'ubufAlignment',
-  'ubufAligned', 'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
-  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
-  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
-  'nativeHandles', 'makeThreadLocalNativeContextCurrent',
-  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData', 'statistics',
-  'updateSwapChainProxyData', 'supportedShadingRates'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QRhi that Python
-  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  far, 47 names in all: 'create', 'probe', 'enumerateAdapters', 'backend',
+  'backendName', 'driverInfo', 'thread', 'removeCleanupCallback',
+  'newGraphicsPipeline', 'newComputePipeline', 'newShaderResourceBindings',
+  'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
+  'newSampler', 'newShadingRateMap', 'newTextureRenderTarget',
+  'newSwapChain', 'endFrame', 'isRecordingFrame', 'currentFrameSlot',
+  'endOffscreenFrame', 'finish', 'nextResourceUpdateBatch',
+  'supportedSampleCounts', 'ubufAlignment', 'ubufAligned',
+  'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer', 'isYUpInNDC',
+  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
+  'isFeatureSupported', 'resourceLimit', 'nativeHandles',
+  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
+  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
+  'setPipelineCacheData', 'statistics', 'updateSwapChainProxyData',
+  'supportedShadingRates'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QRhi that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,14 +83,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QRhi::addCleanupCallback(const CleanupCallback &callback)':
     names 'QRhi::CleanupCallback', which has no cute class yet.
   - Qt's 'void QRhi::addCleanupCallback(const void *key, const
-    CleanupCallback &callback)': names 'void', which has no cute class yet.
-  - Qt's 'void QRhi::removeCleanupCallback(const void *key)': names 'void',
-    which has no cute class yet.
+    CleanupCallback &callback)': names 'QRhi::CleanupCallback', which has no
+    cute class yet.
   - Qt's 'FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
     BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
     class cannot be named here.
   - Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    BeginFrameFlags flags)': takes a type Python has no way to hand over yet.
+    BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
+    class cannot be named here.
 
   What has no ritual
   ------------------
@@ -107,9 +108,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QRhi.
   - Each name of Qt's QRhi that has no cute function yet,
-    'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
-    'removeCleanupCallback', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhi, each a class in here as in C++, and the
@@ -989,6 +989,26 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object)
+  def removeCleanupCallback(self, key: object) -> None:
+    """
+    Calls Qt's 'void QRhi::removeCleanupCallback(const void *key)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhi.html#removeCleanupCallback
+
+    Parameters
+    ----------
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QRhi::removeCleanupCallback(const void *key)
+    key = self._memoryOf(key, None, False)
+    self.uglySide.call('ritual_ZN4QRhi21removeCleanupCallbackEPKv', key[0])
+
   def newGraphicsPipeline(self) -> Optional[QRhiGraphicsPipeline]:
     """
     Calls Qt's 'QRhiGraphicsPipeline *QRhi::newGraphicsPipeline()'.
@@ -1630,14 +1650,16 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     - Qt's 'void QRhi::addCleanupCallback(const CleanupCallback &callback)':
       names 'QRhi::CleanupCallback', which has no cute class yet.
     - Qt's 'void QRhi::addCleanupCallback(const void *key, const
-      CleanupCallback &callback)': names 'void', which has no cute class yet.
+      CleanupCallback &callback)': names 'QRhi::CleanupCallback', which has
+      no cute class yet.
     """
     raise NotImplementedError(
         "'QRhi.addCleanupCallback' has no cute function yet. Qt's 'void "
         "QRhi::addCleanupCallback(const CleanupCallback &callback)': names "
         "'QRhi::CleanupCallback', which has no cute class yet. Qt's 'void "
         "QRhi::addCleanupCallback(const void *key, const CleanupCallback "
-        "&callback)': names 'void', which has no cute class yet.")
+        "&callback)': names 'QRhi::CleanupCallback', which has no cute "
+        "class yet.")
 
   @staticmethod
   def beginFrame(*__, **_) -> Never:
@@ -1656,21 +1678,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   def beginOffscreenFrame(*__, **_) -> Never:
     """
     Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    BeginFrameFlags flags)': takes a type Python has no way to hand over yet.
+    BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
+    class cannot be named here.
     """
     raise NotImplementedError(
         "'QRhi.beginOffscreenFrame' has no cute function yet. Qt's "
         "'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb, "
-        "BeginFrameFlags flags)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def removeCleanupCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QRhi::removeCleanupCallback(const void *key)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhi.removeCleanupCallback' has no cute function yet. Qt's 'void "
-        "QRhi::removeCleanupCallback(const void *key)': names 'void', which "
-        "has no cute class yet.")
+        "BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', "
+        "whose class cannot be named here.")

@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -50,7 +51,9 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
   'count', 'memberName', 'memberGroup', 'setMemberGroup', 'isVisible',
   'setVisible', 'isSignal', 'isSlot', 'inheritedFromWidget',
   'signalMatchesSlot', 'declaredInClass', 'signature', 'parameterTypes',
-  'parameterNames'. It can be made from Python, in 1 way; see '__init__'.
+  'parameterNames'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QDesignerMemberSheet that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +64,9 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerMemberSheet::~QDesignerMemberSheet()': the destructor:
     Python never removes a C++ QDesignerMemberSheet.
-  - Qt's 'reads the data member QDesignerMemberSheetPrivate *
-    QDesignerMemberSheet::d': gives 'QDesignerMemberSheetPrivate', which has
-    no cute class yet.
+  - Qt's 'writes the data member QDesignerMemberSheetPrivate *
+    QDesignerMemberSheet::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -186,12 +189,28 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerMemberSheet, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QDesignerMemberSheetPrivate *
+    QDesignerMemberSheet::d'.
+    """
+    #  reads the data member QDesignerMemberSheetPrivate *
+    #      QDesignerMemberSheet::d
+    return self.uglySide.call('ritual_get_20QDesignerMemberSheet1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

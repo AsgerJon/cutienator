@@ -111,7 +111,7 @@ class QQuickWebEngineView(QQuickItem):
   -----------
 
   Every function of Qt's QQuickWebEngineView that has a ritual and that
-  Python can call so far, 121 names in all: 'metaObject', 'tr', 'url',
+  Python can call so far, 122 names in all: 'metaObject', 'tr', 'url',
   'setUrl', 'icon', 'isLoading', 'loadProgress', 'title', 'canGoBack',
   'canGoForward', 'isFullScreen', 'zoomFactor', 'setZoomFactor',
   'backgroundColor', 'setBackgroundColor', 'contentsSize', 'scrollPosition',
@@ -147,7 +147,8 @@ class QQuickWebEngineView(QQuickItem):
   'fileSystemAccessRequested', 'webAuthUxRequested', 'desktopMediaRequested',
   'printRequestedByFrame', 'permissionRequested', 'geometryChange',
   'itemChange', 'dragEnterEvent', 'dragLeaveEvent', 'dragMoveEvent',
-  'dropEvent'. It can be made from Python, in 1 way; see '__init__'.
+  'dropEvent', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,10 +162,9 @@ class QQuickWebEngineView(QQuickItem):
   - Qt's 'void QQuickWebEngineView::runJavaScript(const QString &script,
     const std::function<void (const QVariant &)> &resultCallback)': names
     'std::function<void (const QVariant &)>', which has no cute class yet.
-  - Qt's 'QQuickWebEngineViewPrivate *QQuickWebEngineView::d_func()': gives
-    'QQuickWebEngineViewPrivate', which has no cute class yet.
   - Qt's 'const QQuickWebEngineViewPrivate *QQuickWebEngineView::d_func()
-    const': gives 'QQuickWebEngineViewPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickWebEngineViewPrivate
+    *QQuickWebEngineView::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -560,6 +560,31 @@ class QQuickWebEngineView(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineView'
+  #  The signals Qt declares in QQuickWebEngineView, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'urlChanged', 'iconChanged', 'loadingChanged',
+      'loadProgressChanged', 'linkHovered', 'navigationRequested',
+      'javaScriptConsoleMessage', 'certificateError', 'fullScreenRequested',
+      'isFullScreenChanged', 'featurePermissionRequested',
+      'zoomFactorChanged', 'profileChanged', 'webChannelChanged',
+      'activeFocusOnPressChanged', 'backgroundColorChanged',
+      'renderProcessTerminated', 'windowCloseRequested',
+      'contentsSizeChanged', 'scrollPositionChanged', 'audioMutedChanged',
+      'recentlyAudibleChanged', 'webChannelWorldChanged',
+      'contextMenuRequested', 'authenticationDialogRequested',
+      'javaScriptDialogRequested', 'colorDialogRequested',
+      'fileDialogRequested', 'pdfPrintingFinished', 'quotaRequested',
+      'geometryChangeRequested', 'inspectedViewChanged',
+      'devToolsViewChanged', 'registerProtocolHandlerRequested',
+      'printRequested', 'selectClientCertificate', 'tooltipRequested',
+      'lifecycleStateChanged', 'recommendedStateChanged', 'findTextFinished',
+      'renderProcessPidChanged', 'canGoBackChanged', 'canGoForwardChanged',
+      'newWindowRequested', 'touchSelectionMenuRequested',
+      'touchHandleDelegateChanged', 'fileSystemAccessRequested',
+      'webAuthUxRequested', 'desktopMediaRequested', 'printRequestedByFrame',
+      'permissionRequested',
+  )
 
   #  What C++ makes a QQuickWebEngineView of, unasked, where a
   #  QQuickWebEngineView is taken: the one argument of each constructor Qt
@@ -3191,3 +3216,19 @@ class QQuickWebEngineView(QQuickItem):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QQuickWebEngineView9dropEventEP10QDropEvent'
     self.uglySide.call(ritual, self._addressOf(e))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickWebEngineViewPrivate *QQuickWebEngineView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwebengineview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickWebEngineViewPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickWebEngineViewPrivate *QQuickWebEngineView::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickWebEngineView6d_funcEv')

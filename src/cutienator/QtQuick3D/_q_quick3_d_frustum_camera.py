@@ -142,6 +142,11 @@ class QQuick3DFrustumCamera(QQuick3DPerspectiveCamera):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DFrustumCamera'
+  #  The signals Qt declares in QQuick3DFrustumCamera, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'topChanged', 'bottomChanged', 'rightChanged', 'leftChanged',
+  )
 
   #  Fallback Variables
 

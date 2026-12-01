@@ -185,12 +185,18 @@ typedef const QVariant * (*CuteXYChartCall47)(const void *, int, int *);
 typedef const QVariant * (*CuteXYChartCall48)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteXYChartCall49)(const void *, const QVariant *, int *);
+typedef bool (*CuteXYChartCall49)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteXYChartCall50)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteXYChartCall51)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteXYChart : public XYChart {
 public:
   using XYChart::XYChart;
-  void *taken[50] = {};
+  void *taken[52] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12ChartElement9animationEv")) {
@@ -470,8 +476,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[49] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[50] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -702,7 +720,7 @@ public:
       const QRectF * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QRectF();
   }
 #endif  // QT_CONFIG(graphicsview)
 
@@ -1116,11 +1134,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[49]) {
       int handled = 0;
       CuteXYChartCall49 call = reinterpret_cast<CuteXYChartCall49>(taken[49]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[50]) {
+      int handled = 0;
+      CuteXYChartCall50 call = reinterpret_cast<CuteXYChartCall50>(taken[50]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[51]) {
+      int handled = 0;
+      CuteXYChartCall51 call = reinterpret_cast<CuteXYChartCall51>(taken[51]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

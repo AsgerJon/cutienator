@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtNetwork import QSsl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
 else:
@@ -41,9 +41,9 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapPrivateKey that has a ritual and that Python
-  can call so far, 6 names in all: 'swap', 'isNull', 'key', 'algorithm',
-  'encodingFormat', 'passPhrase'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  can call so far, 7 names in all: 'swap', 'isNull', 'key', 'handle',
+  'algorithm', 'encodingFormat', 'passPhrase'. It can be made from Python, in
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +58,6 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QCoapPrivateKey &QCoapPrivateKey::operator=(const QCoapPrivateKey
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'Qt::HANDLE QCoapPrivateKey::handle() const': gives 'void', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -73,9 +71,6 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCoapPrivateKey back gives a copy the ritual made for
     Python, in a new cute QCoapPrivateKey.
-  - Each name of Qt's QCoapPrivateKey that has no cute function yet,
-    'handle', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +127,22 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK15QCoapPrivateKey3keyEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QCoapPrivateKey::handle() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapprivatekey.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QCoapPrivateKey::handle() const
+    return self.uglySide.call('ritual_ZNK15QCoapPrivateKey6handleEv')
 
   def algorithm(self) -> QSsl.KeyAlgorithm:
     """
@@ -340,14 +351,3 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QCoapPrivateKey4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QCoapPrivateKey::handle() const': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCoapPrivateKey.handle' has no cute function yet. Qt's "
-        "'Qt::HANDLE QCoapPrivateKey::handle() const': gives 'void', which "
-        "has no cute class yet.")

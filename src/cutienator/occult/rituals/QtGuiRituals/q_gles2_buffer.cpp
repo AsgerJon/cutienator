@@ -192,12 +192,14 @@ inline void QGles2Buffer::endFullDynamicBufferUpdateForCurrentFrame()
 typedef void (*CuteQGles2BufferCall0)(const void *, int *);
 typedef bool (*CuteQGles2BufferCall1)(const void *, int *);
 typedef const QRhiBuffer::NativeBuffer * (*CuteQGles2BufferCall2)(const void *, int *);
-typedef void (*CuteQGles2BufferCall3)(const void *, int *);
-typedef int (*CuteQGles2BufferCall4)(const void *, int *);
+typedef void * (*CuteQGles2BufferCall3)(const void *, int *);
+typedef void (*CuteQGles2BufferCall4)(const void *, int *);
+typedef void (*CuteQGles2BufferCall5)(const void *, const void *, quint32, int *);
+typedef int (*CuteQGles2BufferCall6)(const void *, int *);
 class CuteQGles2Buffer : public QGles2Buffer {
 public:
   using QGles2Buffer::QGles2Buffer;
-  void *taken[5] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QRhiResource7destroyEv")) {
@@ -212,12 +214,20 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QRhiBuffer41endFullDynamicBufferUpdateForCurrentFrameEv")) {
+    if (!std::strcmp(key, "_ZN10QRhiBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+    if (!std::strcmp(key, "_ZN10QRhiBuffer41endFullDynamicBufferUpdateForCurrentFrameEv")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QRhiBuffer38fullDynamicBufferUpdateForCurrentFrameEPKvj")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+      taken[6] = call;
       return true;
     }
     return false;
@@ -256,22 +266,47 @@ public:
     return QGles2Buffer::nativeBuffer();
   }
 
-  //  void QGles2Buffer::endFullDynamicBufferUpdateForCurrentFrame()
-  void endFullDynamicBufferUpdateForCurrentFrame() override {
+  //  char *QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame()
+  char *beginFullDynamicBufferUpdateForCurrentFrame() override {
     if (taken[3]) {
       int handled = 0;
       CuteQGles2BufferCall3 call = reinterpret_cast<CuteQGles2BufferCall3>(taken[3]);
+      void * given = call(this, &handled);
+      if (handled) return static_cast<char *>(given);
+    }
+    return QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame();
+  }
+
+  //  void QGles2Buffer::endFullDynamicBufferUpdateForCurrentFrame()
+  void endFullDynamicBufferUpdateForCurrentFrame() override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQGles2BufferCall4 call = reinterpret_cast<CuteQGles2BufferCall4>(taken[4]);
       call(this, &handled);
       if (handled) return;
     }
     QGles2Buffer::endFullDynamicBufferUpdateForCurrentFrame();
   }
 
+  //  void QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(const void
+  //      *data, quint32 size)
+  void fullDynamicBufferUpdateForCurrentFrame(
+      const void *data,
+      quint32 size) override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQGles2BufferCall5 call = reinterpret_cast<CuteQGles2BufferCall5>(taken[5]);
+      call(this, data, size, &handled);
+      if (handled) return;
+    }
+    QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(data, size);
+  }
+
   //  QRhiResource::Type QRhiBuffer::resourceType() const
   QRhiResource::Type resourceType() const override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQGles2BufferCall4 call = reinterpret_cast<CuteQGles2BufferCall4>(taken[4]);
+      CuteQGles2BufferCall6 call = reinterpret_cast<CuteQGles2BufferCall6>(taken[6]);
       int given = call(this, &handled);
       if (handled) return static_cast<QRhiResource::Type>(given);
     }
@@ -417,6 +452,38 @@ void ritual_set_12QGles2Buffer10usageState(
     QGles2Buffer *self,
     const QGles2Buffer::UsageState *value) {
   self->usageState = *value;
+}
+
+#endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if QT_CONFIG(opengl)
+
+#if defined(Q_OS_LINUX)
+//  bool QGles2Buffer::create()
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN12QGles2Buffer6createEv(QGles2Buffer *self) {
+  return self->QGles2Buffer::create();
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  char *QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame()
+extern "C" Q_DECL_EXPORT
+char *ritual_own_ZN12QGles2Buffer43beginFullDynamicBufferUpdateForCurrentFrameEv(
+    QGles2Buffer *self) {
+  return self->QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame();
+}
+
+//  void QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(const void
+//      *data, quint32 size)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj(
+    QGles2Buffer *self,
+    const void *data,
+    quint32 size) {
+  self->QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(data, size);
 }
 
 #endif  // QT_CONFIG(opengl)

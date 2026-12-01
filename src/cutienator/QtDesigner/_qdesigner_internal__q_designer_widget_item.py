@@ -25,7 +25,7 @@ from ..QtCore import Qt, QObject
 from ..QtWidgets import QWidgetItemV2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtWidgets import QLayout, QWidget
@@ -61,10 +61,10 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerWidgetItem that has a
-  ritual and that Python can call so far, 17 names in all: 'metaObject',
+  ritual and that Python can call so far, 18 names in all: 'metaObject',
   'tr', 'containingLayout', 'constWidget', 'minimumSize', 'sizeHint',
   'nonLaidOutMinSize', 'setNonLaidOutMinSize', 'nonLaidOutSizeHint',
-  'setNonLaidOutSizeHint', 'install', 'deinstall', 'isContainer',
+  'setNonLaidOutSizeHint', 'check', 'install', 'deinstall', 'isContainer',
   'subjectToStretch', 'eventFilter', 'layoutChanged', 'expand'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::QDesignerWidgetItem that Python can read are
@@ -80,9 +80,6 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
   - Qt's 'int
     qdesigner_internal::QDesignerWidgetItem::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'bool qdesigner_internal::QDesignerWidgetItem::check(const QLayout
-    *layout, QWidget *w, Qt::Orientations *ptrToOrientations)': names
-    'Qt::Orientations', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -104,9 +101,6 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     qdesigner_internal::QDesignerWidgetItem. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::QDesignerWidgetItem that has no
-    cute function yet, 'check', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +150,56 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     return Rituals.call(
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem2trEPKcS2_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  @overload(QLayout, QWidget)
+  @overload(QLayout, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  @overload(QLayout, QWidget, int)
+  @overload(QLayout, QWidget, NoneType)
+  @overload(QLayout, NoneType, int)
+  @overload(QLayout, NoneType, NoneType)
+  @overload(NoneType, QWidget, int)
+  @overload(NoneType, QWidget, NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def check(
+      layout: Optional[QLayout],
+      w: Optional[QWidget],
+      ptrToOrientations: Optional[int] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool qdesigner_internal::QDesignerWidgetItem::check(const
+    QLayout *layout, QWidget *w, Qt::Orientations *ptrToOrientations)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerwidgetitem.html#check
+
+    Parameters
+    ----------
+
+    layout : Optional[QLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ptrToOrientations : Optional[int]
+      The address of a 'Qt::Orientations', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  bool qdesigner_internal::QDesignerWidgetItem::check(const QLayout
+    #      *layout, QWidget *w, Qt::Orientations *ptrToOrientations)
+    return Rituals.call(
+        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem5checkEPK7QLayou'
+        'tP7QWidgetP6QFlagsIN2Qt11OrientationEE',
+        CuteMixin._addressOf(layout), CuteMixin._addressOf(w),
+        ptrToOrientations,
     )
 
   @staticmethod
@@ -802,17 +846,3 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
         'ritual_ZNK18qdesigner_internal19QDesignerWidgetItem6expandEP5QSize',
         self._addressOf(s),
     )
-
-  @staticmethod
-  def check(*__, **_) -> Never:
-    """
-    Qt's 'bool qdesigner_internal::QDesignerWidgetItem::check(const QLayout
-    *layout, QWidget *w, Qt::Orientations *ptrToOrientations)': names
-    'Qt::Orientations', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QDesignerWidgetItem.check' has no cute "
-        "function yet. Qt's 'bool "
-        "qdesigner_internal::QDesignerWidgetItem::check(const QLayout "
-        "*layout, QWidget *w, Qt::Orientations *ptrToOrientations)': names "
-        "'Qt::Orientations', which has no cute class yet.")

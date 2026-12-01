@@ -45,6 +45,10 @@ class QWheelEvent(QSinglePointEvent):
   It is built on the cute 'QSinglePointEvent', as Qt's QWheelEvent is built
   on Qt's QSinglePointEvent, and has everything that class has.
 
+  C++ hands a QWheelEvent around as a copy, so every C++ QWheelEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -61,8 +65,8 @@ class QWheelEvent(QSinglePointEvent):
 
   - Qt's 'QWheelEvent &QWheelEvent::operator=(const QWheelEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QWheelEvent::~QWheelEvent()': the destructor: Python never removes
-    a C++ QWheelEvent.
+  - Qt's 'QWheelEvent::~QWheelEvent()': the destructor: Python removes its
+    C++ QWheelEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -79,7 +83,8 @@ class QWheelEvent(QSinglePointEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QWheelEvent.
+  - A function giving a QWheelEvent back gives a copy the ritual made for
+    Python, in a new cute QWheelEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +103,10 @@ class QWheelEvent(QSinglePointEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWheelEvent'
+
+  #  Qt's '~QWheelEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QWheelEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QWheelEventD1Ev'
 
   #  Fallback Variables
 
@@ -337,6 +346,17 @@ class QWheelEvent(QSinglePointEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWheelEvent:
+    """
+    Gives a new QWheelEvent made by Qt's copy constructor: a C++ QWheelEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QWheelEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QWheelEvent:
+    """As '__copy__': C++ copies a QWheelEvent whole."""
+    return QWheelEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,12 +373,12 @@ class QWheelEvent(QSinglePointEvent):
     ----------
 
     a0 : QWheelEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QWheelEvent, which stays
+      Python's own.
     """
     #  QWheelEvent::QWheelEvent(const QWheelEvent &a0)
     self._noteCreation(QWheelEvent, lambda: Rituals.call(
-        'ritual_ZN11QWheelEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN11QWheelEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(

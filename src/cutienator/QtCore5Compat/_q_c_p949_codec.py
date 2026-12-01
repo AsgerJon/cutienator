@@ -16,12 +16,24 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from typing import Optional
+
+  from ..QtCore import QByteArray, QChar
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCP949Codec(QTextCodec):
@@ -36,18 +48,9 @@ class QCP949Codec(QTextCodec):
   -----------
 
   Every function of Qt's QCP949Codec that has a ritual and that Python can
-  call so far, 6 names in all: '_name', '_aliases', '_mibEnum', 'name',
-  'aliases', 'mibEnum'. It can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QString QCP949Codec::convertToUnicode(const char *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
-  - Qt's 'QByteArray QCP949Codec::convertFromUnicode(const QChar *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
+  call so far, 8 names in all: '_name', '_aliases', '_mibEnum', 'name',
+  'aliases', 'mibEnum', 'convertToUnicode', 'convertFromUnicode'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -185,6 +188,92 @@ class QCP949Codec(QTextCodec):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QCP949Codec7mibEnumEv'
     return self.uglySide.call(ritual)
+
+  @overload(bytes, int)
+  @overload(bytes, NoneType)
+  def convertToUnicode(self, chars: bytes, state: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QCP949Codec::convertToUnicode(const char *a0, int a1,
+    ConverterState *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcp949codec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QCP949Codec::convertToUnicode(const char *a0, int a1,
+    #      ConverterState *a2) const
+    return self.uglySide.call(
+        'ritual_ZNK11QCP949Codec16convertToUnicodeEPKciPN20QStringConverter'
+        'Base5StateE',
+        chars, len(chars), state,
+    )
+
+  @overload(QChar, int, int)
+  @overload(QChar, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def convertFromUnicode(
+      self,
+      uc: Optional[QChar],
+      len: int,
+      state: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QCP949Codec::convertFromUnicode(const QChar *a0,
+    int a1, ConverterState *a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcp949codec.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QCP949Codec::convertFromUnicode(const QChar *a0, int a1,
+    #      ConverterState *a2) const
+    ritual = (
+        'ritual_ZNK11QCP949Codec18convertFromUnicodeEPK5QChariPN20QStringCo'
+        'nverterBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QCP949Codec18convertFromUnicodeEPK5QChariPN20QSt'
+          'ringConverterBase5StateE')
+    address = self.uglySide.call(ritual, self._addressOf(uc), len, state)
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

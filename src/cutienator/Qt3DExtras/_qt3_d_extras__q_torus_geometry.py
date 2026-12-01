@@ -135,6 +135,11 @@ class QTorusGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QTorusGeometry'
+  #  The signals Qt declares in Qt3DExtras::QTorusGeometry, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'radiusChanged', 'ringsChanged', 'slicesChanged', 'minorRadiusChanged',
+  )
 
   #  What C++ makes a Qt3DExtras::QTorusGeometry of, unasked, where a
   #  Qt3DExtras::QTorusGeometry is taken: the one argument of each

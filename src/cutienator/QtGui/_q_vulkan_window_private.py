@@ -47,19 +47,27 @@ class QVulkanWindowPrivate(QWindowPrivate):
   -----------
 
   Every function of Qt's QVulkanWindowPrivate that has a ritual and that
-  Python can call so far, 15 names in all: 'q_func', 'ensureStarted', 'init',
+  Python can call so far, 16 names in all: 'q_func', 'ensureStarted', 'init',
   'reset', 'createDefaultRenderPass', 'surfacePixelSize',
-  'recreateSwapChain', 'createSwapChainResources',
-  'destroySwapChainResources', 'releaseSwapChain', 'beginFrame', 'endFrame',
-  'addReadback', 'releaseReadbackResources', 'finishBlockingReadback'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QVulkanWindowPrivate that Python can read are attributes, 20 in all:
-  'status', 'renderer', 'inst', 'physDevIndex', 'flags',
-  'requestedDevExtensions', 'gfxQueueFamilyIdx', 'presQueueFamilyIdx',
-  'hostVisibleMemIndex', 'deviceLocalMemIndex', 'swapChainBufferCount',
-  'frameLag', 'swapChainImageSize', 'swapChainSupportsReadBack',
-  'currentImage', 'currentFrame', 'framePending', 'frameGrabbing',
-  'frameGrabTargetImage', 'm_clipCorrect'; see the section 'NAMESPACE'.
+  'recreateSwapChain', 'chooseTransientImageMemType',
+  'createSwapChainResources', 'destroySwapChainResources',
+  'releaseSwapChain', 'beginFrame', 'endFrame', 'addReadback',
+  'releaseReadbackResources', 'finishBlockingReadback'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QVulkanWindowPrivate that Python can read are attributes, 42 in all:
+  'status', 'renderer', 'inst', 'surface', 'physDevIndex', 'flags',
+  'requestedDevExtensions', 'dev', 'devFuncs', 'gfxQueueFamilyIdx',
+  'presQueueFamilyIdx', 'gfxQueue', 'presQueue', 'cmdPool', 'presCmdPool',
+  'hostVisibleMemIndex', 'deviceLocalMemIndex', 'vkCreateSwapchainKHR',
+  'vkDestroySwapchainKHR', 'vkGetSwapchainImagesKHR',
+  'vkAcquireNextImageKHR', 'vkQueuePresentKHR',
+  'vkGetPhysicalDeviceSurfaceCapabilitiesKHR',
+  'vkGetPhysicalDeviceSurfaceFormatsKHR', 'swapChainBufferCount', 'frameLag',
+  'swapChainImageSize', 'swapChain', 'swapChainSupportsReadBack',
+  'msaaImageMem', 'currentImage', 'currentFrame', 'defaultRenderPass',
+  'dsMem', 'dsImage', 'dsView', 'framePending', 'frameGrabbing',
+  'frameGrabTargetImage', 'frameGrabImage', 'frameGrabImageMem',
+  'm_clipCorrect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,73 +76,72 @@ class QVulkanWindowPrivate(QWindowPrivate):
     in Python what 'QVulkanWindow *QVulkanWindowPrivate::q_func()' takes.
   - Qt's 'QVulkanWindowPrivate::~QVulkanWindowPrivate()': the destructor:
     Python never removes a C++ QVulkanWindowPrivate.
-  - Qt's 'uint32_t QVulkanWindowPrivate::chooseTransientImageMemType(VkImage
-    img, uint32_t startIndex)': names 'struct VkImage_T', which has no cute
-    class yet.
   - Qt's 'bool QVulkanWindowPrivate::createTransientImage(VkFormat format,
     VkImageUsageFlags usage, VkImageAspectFlags aspectMask, VkImage *images,
     VkDeviceMemory *mem, VkImageView *views, int count)': takes a type Python
     has no way to hand over yet.
   - Qt's 'bool QVulkanWindowPrivate::checkDeviceLost(VkResult err)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'reads the data member VkSurfaceKHR QVulkanWindowPrivate::surface':
-    gives 'VkSurfaceKHR', which has no cute class yet.
-  - Qt's 'reads the data member VkDevice QVulkanWindowPrivate::dev': gives
-    'VkDevice', which has no cute class yet.
-  - Qt's 'reads the data member QVulkanDeviceFunctions *
-    QVulkanWindowPrivate::devFuncs': gives 'QVulkanDeviceFunctions', which
-    has no cute class yet.
-  - Qt's 'reads the data member VkQueue QVulkanWindowPrivate::gfxQueue':
-    gives 'VkQueue', which has no cute class yet.
-  - Qt's 'reads the data member VkQueue QVulkanWindowPrivate::presQueue':
-    gives 'VkQueue', which has no cute class yet.
-  - Qt's 'reads the data member VkCommandPool QVulkanWindowPrivate::cmdPool':
-    gives 'VkCommandPool', which has no cute class yet.
-  - Qt's 'reads the data member VkCommandPool
-    QVulkanWindowPrivate::presCmdPool': gives 'VkCommandPool', which has no
-    cute class yet.
-  - Qt's 'reads the data member PFN_vkCreateSwapchainKHR
-    QVulkanWindowPrivate::vkCreateSwapchainKHR': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member PFN_vkDestroySwapchainKHR
-    QVulkanWindowPrivate::vkDestroySwapchainKHR': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member PFN_vkGetSwapchainImagesKHR
-    QVulkanWindowPrivate::vkGetSwapchainImagesKHR': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member PFN_vkAcquireNextImageKHR
-    QVulkanWindowPrivate::vkAcquireNextImageKHR': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member PFN_vkQueuePresentKHR
-    QVulkanWindowPrivate::vkQueuePresentKHR': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
-    QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceCapabilitiesKHR': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
-    QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceFormatsKHR': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member VkSwapchainKHR
-    QVulkanWindowPrivate::swapChain': gives 'VkSwapchainKHR', which has no
-    cute class yet.
-  - Qt's 'reads the data member VkDeviceMemory
-    QVulkanWindowPrivate::msaaImageMem': gives 'VkDeviceMemory', which has no
-    cute class yet.
-  - Qt's 'reads the data member VkRenderPass
-    QVulkanWindowPrivate::defaultRenderPass': gives 'VkRenderPass', which has
-    no cute class yet.
-  - Qt's 'reads the data member VkDeviceMemory QVulkanWindowPrivate::dsMem':
-    gives 'VkDeviceMemory', which has no cute class yet.
-  - Qt's 'reads the data member VkImage QVulkanWindowPrivate::dsImage': gives
-    'VkImage', which has no cute class yet.
-  - Qt's 'reads the data member VkImageView QVulkanWindowPrivate::dsView':
-    gives 'VkImageView', which has no cute class yet.
-  - Qt's 'reads the data member VkImage
-    QVulkanWindowPrivate::frameGrabImage': gives 'VkImage', which has no cute
-    class yet.
-  - Qt's 'reads the data member VkDeviceMemory
-    QVulkanWindowPrivate::frameGrabImageMem': gives 'VkDeviceMemory', which
-    has no cute class yet.
+  - Qt's 'writes the data member VkSurfaceKHR QVulkanWindowPrivate::surface':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkDevice QVulkanWindowPrivate::dev': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QVulkanDeviceFunctions *
+    QVulkanWindowPrivate::devFuncs': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member VkQueue QVulkanWindowPrivate::gfxQueue': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkQueue QVulkanWindowPrivate::presQueue': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkCommandPool
+    QVulkanWindowPrivate::cmdPool': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member VkCommandPool
+    QVulkanWindowPrivate::presCmdPool': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCreateSwapchainKHR
+    QVulkanWindowPrivate::vkCreateSwapchainKHR': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkDestroySwapchainKHR
+    QVulkanWindowPrivate::vkDestroySwapchainKHR': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetSwapchainImagesKHR
+    QVulkanWindowPrivate::vkGetSwapchainImagesKHR': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkAcquireNextImageKHR
+    QVulkanWindowPrivate::vkAcquireNextImageKHR': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkQueuePresentKHR
+    QVulkanWindowPrivate::vkQueuePresentKHR': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member
+    PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceCapabilitiesKHR': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceFormatsKHR': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkSwapchainKHR
+    QVulkanWindowPrivate::swapChain': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member VkDeviceMemory
+    QVulkanWindowPrivate::msaaImageMem': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member VkRenderPass
+    QVulkanWindowPrivate::defaultRenderPass': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member VkDeviceMemory QVulkanWindowPrivate::dsMem':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImage QVulkanWindowPrivate::dsImage': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImageView QVulkanWindowPrivate::dsView': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImage
+    QVulkanWindowPrivate::frameGrabImage': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member VkDeviceMemory
+    QVulkanWindowPrivate::frameGrabImageMem': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -148,9 +155,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
     is as in C++.
   - Python never removes the C++ QVulkanWindowPrivate.
   - Each name of Qt's QVulkanWindowPrivate that has no cute function yet,
-    'checkDeviceLost', 'chooseTransientImageMemType', 'createTransientImage',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'checkDeviceLost', 'createTransientImage', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVulkanWindowPrivate, each a class in here as
@@ -188,8 +194,9 @@ class QVulkanWindowPrivate(QWindowPrivate):
     No function of Qt's QVulkanWindowPrivate::FrameResources yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QVulkanWindowPrivate::FrameResources that Python can read are attributes,
-    3 in all: 'imageAcquired', 'imageSemWaitable', 'cmdFenceWaitable'; see
-    the section 'NAMESPACE'.
+    8 in all: 'imageSem', 'drawSem', 'presTransSem', 'cmdFence', 'cmdBuf',
+    'imageAcquired', 'imageSemWaitable', 'cmdFenceWaitable'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,21 +204,21 @@ class QVulkanWindowPrivate(QWindowPrivate):
     - Qt's 'QVulkanWindowPrivate::FrameResources::~FrameResources()': the
       destructor: Python removes its C++ QVulkanWindowPrivate::FrameResources
       by it, and has no other use for it.
-    - Qt's 'reads the data member VkSemaphore
-      QVulkanWindowPrivate::FrameResources::imageSem': gives 'VkSemaphore',
-      which has no cute class yet.
-    - Qt's 'reads the data member VkSemaphore
-      QVulkanWindowPrivate::FrameResources::drawSem': gives 'VkSemaphore',
-      which has no cute class yet.
-    - Qt's 'reads the data member VkSemaphore
-      QVulkanWindowPrivate::FrameResources::presTransSem': gives
-      'VkSemaphore', which has no cute class yet.
-    - Qt's 'reads the data member VkFence
-      QVulkanWindowPrivate::FrameResources::cmdFence': gives 'VkFence', which
-      has no cute class yet.
-    - Qt's 'reads the data member VkCommandBuffer
-      QVulkanWindowPrivate::FrameResources::cmdBuf': gives 'VkCommandBuffer',
-      which has no cute class yet.
+    - Qt's 'writes the data member VkSemaphore
+      QVulkanWindowPrivate::FrameResources::imageSem': a data member of a
+      type Python has no way to hand over yet.
+    - Qt's 'writes the data member VkSemaphore
+      QVulkanWindowPrivate::FrameResources::drawSem': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member VkSemaphore
+      QVulkanWindowPrivate::FrameResources::presTransSem': a data member of a
+      type Python has no way to hand over yet.
+    - Qt's 'writes the data member VkFence
+      QVulkanWindowPrivate::FrameResources::cmdFence': a data member of a
+      type Python has no way to hand over yet.
+    - Qt's 'writes the data member VkCommandBuffer
+      QVulkanWindowPrivate::FrameResources::cmdBuf': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -257,6 +264,11 @@ class QVulkanWindowPrivate(QWindowPrivate):
     #  itself, so a change made through it changes this object, as in C++.
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
+    imageSem = Field()
+    drawSem = Field()
+    presTransSem = Field()
+    cmdFence = Field()
+    cmdBuf = Field()
     imageAcquired = Field()
     imageSemWaitable = Field()
     cmdFenceWaitable = Field()
@@ -266,6 +278,66 @@ class QVulkanWindowPrivate(QWindowPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @imageSem.GET
+    def _getImageSem(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkSemaphore
+      QVulkanWindowPrivate::FrameResources::imageSem'.
+      """
+      #  reads the data member VkSemaphore
+      #      QVulkanWindowPrivate::FrameResources::imageSem
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14FrameResources8imageSem',
+      )
+
+    @drawSem.GET
+    def _getDrawSem(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkSemaphore
+      QVulkanWindowPrivate::FrameResources::drawSem'.
+      """
+      #  reads the data member VkSemaphore
+      #      QVulkanWindowPrivate::FrameResources::drawSem
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14FrameResources7drawSem',
+      )
+
+    @presTransSem.GET
+    def _getPresTransSem(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkSemaphore
+      QVulkanWindowPrivate::FrameResources::presTransSem'.
+      """
+      #  reads the data member VkSemaphore
+      #      QVulkanWindowPrivate::FrameResources::presTransSem
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14FrameResources12presTransSem',
+      )
+
+    @cmdFence.GET
+    def _getCmdFence(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkFence
+      QVulkanWindowPrivate::FrameResources::cmdFence'.
+      """
+      #  reads the data member VkFence
+      #      QVulkanWindowPrivate::FrameResources::cmdFence
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14FrameResources8cmdFence',
+      )
+
+    @cmdBuf.GET
+    def _getCmdBuf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkCommandBuffer
+      QVulkanWindowPrivate::FrameResources::cmdBuf'.
+      """
+      #  reads the data member VkCommandBuffer
+      #      QVulkanWindowPrivate::FrameResources::cmdBuf
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14FrameResources6cmdBuf',
+      )
 
     @imageAcquired.GET
     def _getImageAcquired(self) -> bool:
@@ -460,7 +532,10 @@ class QVulkanWindowPrivate(QWindowPrivate):
     -----------
 
     No function of Qt's QVulkanWindowPrivate::ImageResources yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVulkanWindowPrivate::ImageResources that Python can read are attributes,
+    6 in all: 'image', 'imageView', 'fb', 'presTransCmdBuf', 'msaaImage',
+    'msaaImageView'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -468,24 +543,24 @@ class QVulkanWindowPrivate(QWindowPrivate):
     - Qt's 'QVulkanWindowPrivate::ImageResources::~ImageResources()': the
       destructor: Python removes its C++ QVulkanWindowPrivate::ImageResources
       by it, and has no other use for it.
-    - Qt's 'reads the data member VkImage
-      QVulkanWindowPrivate::ImageResources::image': gives 'VkImage', which
-      has no cute class yet.
-    - Qt's 'reads the data member VkImageView
-      QVulkanWindowPrivate::ImageResources::imageView': gives 'VkImageView',
-      which has no cute class yet.
-    - Qt's 'reads the data member VkFramebuffer
-      QVulkanWindowPrivate::ImageResources::fb': gives 'VkFramebuffer', which
-      has no cute class yet.
-    - Qt's 'reads the data member VkCommandBuffer
-      QVulkanWindowPrivate::ImageResources::presTransCmdBuf': gives
-      'VkCommandBuffer', which has no cute class yet.
-    - Qt's 'reads the data member VkImage
-      QVulkanWindowPrivate::ImageResources::msaaImage': gives 'VkImage',
-      which has no cute class yet.
-    - Qt's 'reads the data member VkImageView
-      QVulkanWindowPrivate::ImageResources::msaaImageView': gives
-      'VkImageView', which has no cute class yet.
+    - Qt's 'writes the data member VkImage
+      QVulkanWindowPrivate::ImageResources::image': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member VkImageView
+      QVulkanWindowPrivate::ImageResources::imageView': a data member of a
+      type Python has no way to hand over yet.
+    - Qt's 'writes the data member VkFramebuffer
+      QVulkanWindowPrivate::ImageResources::fb': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member VkCommandBuffer
+      QVulkanWindowPrivate::ImageResources::presTransCmdBuf': a data member
+      of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member VkImage
+      QVulkanWindowPrivate::ImageResources::msaaImage': a data member of a
+      type Python has no way to hand over yet.
+    - Qt's 'writes the data member VkImageView
+      QVulkanWindowPrivate::ImageResources::msaaImageView': a data member of
+      a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -525,12 +600,97 @@ class QVulkanWindowPrivate(QWindowPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVulkanWindowPrivate::ImageResources, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    image = Field()
+    imageView = Field()
+    fb = Field()
+    presTransCmdBuf = Field()
+    msaaImage = Field()
+    msaaImageView = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @image.GET
+    def _getImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImage
+      QVulkanWindowPrivate::ImageResources::image'.
+      """
+      #  reads the data member VkImage
+      #      QVulkanWindowPrivate::ImageResources::image
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14ImageResources5image',
+      )
+
+    @imageView.GET
+    def _getImageView(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImageView
+      QVulkanWindowPrivate::ImageResources::imageView'.
+      """
+      #  reads the data member VkImageView
+      #      QVulkanWindowPrivate::ImageResources::imageView
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14ImageResources9imageView',
+      )
+
+    @fb.GET
+    def _getFb(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkFramebuffer
+      QVulkanWindowPrivate::ImageResources::fb'.
+      """
+      #  reads the data member VkFramebuffer
+      #      QVulkanWindowPrivate::ImageResources::fb
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14ImageResources2fb',
+      )
+
+    @presTransCmdBuf.GET
+    def _getPresTransCmdBuf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkCommandBuffer
+      QVulkanWindowPrivate::ImageResources::presTransCmdBuf'.
+      """
+      #  reads the data member VkCommandBuffer
+      #      QVulkanWindowPrivate::ImageResources::presTransCmdBuf
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14ImageResources15presTransCmdB'
+          'uf',
+      )
+
+    @msaaImage.GET
+    def _getMsaaImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImage
+      QVulkanWindowPrivate::ImageResources::msaaImage'.
+      """
+      #  reads the data member VkImage
+      #      QVulkanWindowPrivate::ImageResources::msaaImage
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14ImageResources9msaaImage',
+      )
+
+    @msaaImageView.GET
+    def _getMsaaImageView(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImageView
+      QVulkanWindowPrivate::ImageResources::msaaImageView'.
+      """
+      #  reads the data member VkImageView
+      #      QVulkanWindowPrivate::ImageResources::msaaImageView
+      return self.uglySide.call(
+          'ritual_get_20QVulkanWindowPrivate14ImageResources13msaaImageView',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,22 +812,44 @@ class QVulkanWindowPrivate(QWindowPrivate):
   status = Field()
   renderer = Field()
   inst = Field()
+  surface = Field()
   physDevIndex = Field()
   flags = Field()
   requestedDevExtensions = Field()
+  dev = Field()
+  devFuncs = Field()
   gfxQueueFamilyIdx = Field()
   presQueueFamilyIdx = Field()
+  gfxQueue = Field()
+  presQueue = Field()
+  cmdPool = Field()
+  presCmdPool = Field()
   hostVisibleMemIndex = Field()
   deviceLocalMemIndex = Field()
+  vkCreateSwapchainKHR = Field()
+  vkDestroySwapchainKHR = Field()
+  vkGetSwapchainImagesKHR = Field()
+  vkAcquireNextImageKHR = Field()
+  vkQueuePresentKHR = Field()
+  vkGetPhysicalDeviceSurfaceCapabilitiesKHR = Field()
+  vkGetPhysicalDeviceSurfaceFormatsKHR = Field()
   swapChainBufferCount = Field()
   frameLag = Field()
   swapChainImageSize = Field()
+  swapChain = Field()
   swapChainSupportsReadBack = Field()
+  msaaImageMem = Field()
   currentImage = Field()
   currentFrame = Field()
+  defaultRenderPass = Field()
+  dsMem = Field()
+  dsImage = Field()
+  dsView = Field()
   framePending = Field()
   frameGrabbing = Field()
   frameGrabTargetImage = Field()
+  frameGrabImage = Field()
+  frameGrabImageMem = Field()
   m_clipCorrect = Field()
 
   #  Virtual Variables
@@ -711,6 +893,14 @@ class QVulkanWindowPrivate(QWindowPrivate):
     from . import QVulkanInstance
     return QVulkanInstance._cuteAt(address)
 
+  @surface.GET
+  def _getSurface(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSurfaceKHR QVulkanWindowPrivate::surface'.
+    """
+    #  reads the data member VkSurfaceKHR QVulkanWindowPrivate::surface
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate7surface')
+
   @physDevIndex.GET
   def _getPhysDevIndex(self) -> int:
     """
@@ -748,6 +938,24 @@ class QVulkanWindowPrivate(QWindowPrivate):
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteInside(address, self)
 
+  @dev.GET
+  def _getDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDevice QVulkanWindowPrivate::dev'.
+    """
+    #  reads the data member VkDevice QVulkanWindowPrivate::dev
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate3dev')
+
+  @devFuncs.GET
+  def _getDevFuncs(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVulkanDeviceFunctions *
+    QVulkanWindowPrivate::devFuncs'.
+    """
+    #  reads the data member QVulkanDeviceFunctions *
+    #      QVulkanWindowPrivate::devFuncs
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate8devFuncs')
+
   @gfxQueueFamilyIdx.GET
   def _getGfxQueueFamilyIdx(self) -> int:
     """
@@ -769,6 +977,40 @@ class QVulkanWindowPrivate(QWindowPrivate):
     #      QVulkanWindowPrivate::presQueueFamilyIdx
     return self.uglySide.call(
         'ritual_get_20QVulkanWindowPrivate18presQueueFamilyIdx',
+    )
+
+  @gfxQueue.GET
+  def _getGfxQueue(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkQueue QVulkanWindowPrivate::gfxQueue'.
+    """
+    #  reads the data member VkQueue QVulkanWindowPrivate::gfxQueue
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate8gfxQueue')
+
+  @presQueue.GET
+  def _getPresQueue(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkQueue QVulkanWindowPrivate::presQueue'.
+    """
+    #  reads the data member VkQueue QVulkanWindowPrivate::presQueue
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate9presQueue')
+
+  @cmdPool.GET
+  def _getCmdPool(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkCommandPool QVulkanWindowPrivate::cmdPool'.
+    """
+    #  reads the data member VkCommandPool QVulkanWindowPrivate::cmdPool
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate7cmdPool')
+
+  @presCmdPool.GET
+  def _getPresCmdPool(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkCommandPool QVulkanWindowPrivate::presCmdPool'.
+    """
+    #  reads the data member VkCommandPool QVulkanWindowPrivate::presCmdPool
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate11presCmdPool',
     )
 
   @hostVisibleMemIndex.GET
@@ -793,6 +1035,92 @@ class QVulkanWindowPrivate(QWindowPrivate):
     #      QVulkanWindowPrivate::deviceLocalMemIndex
     return self.uglySide.call(
         'ritual_get_20QVulkanWindowPrivate19deviceLocalMemIndex',
+    )
+
+  @vkCreateSwapchainKHR.GET
+  def _getVkCreateSwapchainKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCreateSwapchainKHR
+    QVulkanWindowPrivate::vkCreateSwapchainKHR'.
+    """
+    #  reads the data member PFN_vkCreateSwapchainKHR
+    #      QVulkanWindowPrivate::vkCreateSwapchainKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate20vkCreateSwapchainKHR',
+    )
+
+  @vkDestroySwapchainKHR.GET
+  def _getVkDestroySwapchainKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkDestroySwapchainKHR
+    QVulkanWindowPrivate::vkDestroySwapchainKHR'.
+    """
+    #  reads the data member PFN_vkDestroySwapchainKHR
+    #      QVulkanWindowPrivate::vkDestroySwapchainKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate21vkDestroySwapchainKHR',
+    )
+
+  @vkGetSwapchainImagesKHR.GET
+  def _getVkGetSwapchainImagesKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetSwapchainImagesKHR
+    QVulkanWindowPrivate::vkGetSwapchainImagesKHR'.
+    """
+    #  reads the data member PFN_vkGetSwapchainImagesKHR
+    #      QVulkanWindowPrivate::vkGetSwapchainImagesKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate23vkGetSwapchainImagesKHR',
+    )
+
+  @vkAcquireNextImageKHR.GET
+  def _getVkAcquireNextImageKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkAcquireNextImageKHR
+    QVulkanWindowPrivate::vkAcquireNextImageKHR'.
+    """
+    #  reads the data member PFN_vkAcquireNextImageKHR
+    #      QVulkanWindowPrivate::vkAcquireNextImageKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate21vkAcquireNextImageKHR',
+    )
+
+  @vkQueuePresentKHR.GET
+  def _getVkQueuePresentKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkQueuePresentKHR
+    QVulkanWindowPrivate::vkQueuePresentKHR'.
+    """
+    #  reads the data member PFN_vkQueuePresentKHR
+    #      QVulkanWindowPrivate::vkQueuePresentKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate17vkQueuePresentKHR',
+    )
+
+  @vkGetPhysicalDeviceSurfaceCapabilitiesKHR.GET
+  def _getVkGetPhysicalDeviceSurfaceCapabilitiesKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceCapabilitiesKHR'.
+    """
+    #  reads the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    #      QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate41vkGetPhysicalDeviceSurfaceCapab'
+        'ilitiesKHR',
+    )
+
+  @vkGetPhysicalDeviceSurfaceFormatsKHR.GET
+  def _getVkGetPhysicalDeviceSurfaceFormatsKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceFormatsKHR'.
+    """
+    #  reads the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    #      QVulkanWindowPrivate::vkGetPhysicalDeviceSurfaceFormatsKHR
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate36vkGetPhysicalDeviceSurfaceForma'
+        'tsKHR',
     )
 
   @swapChainBufferCount.GET
@@ -828,6 +1156,14 @@ class QVulkanWindowPrivate(QWindowPrivate):
     from ..QtCore import QSize
     return QSize._cuteInside(address, self)
 
+  @swapChain.GET
+  def _getSwapChain(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSwapchainKHR QVulkanWindowPrivate::swapChain'.
+    """
+    #  reads the data member VkSwapchainKHR QVulkanWindowPrivate::swapChain
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate9swapChain')
+
   @swapChainSupportsReadBack.GET
   def _getSwapChainSupportsReadBack(self) -> bool:
     """
@@ -838,6 +1174,18 @@ class QVulkanWindowPrivate(QWindowPrivate):
     #      QVulkanWindowPrivate::swapChainSupportsReadBack
     return self.uglySide.call(
         'ritual_get_20QVulkanWindowPrivate25swapChainSupportsReadBack',
+    )
+
+  @msaaImageMem.GET
+  def _getMsaaImageMem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDeviceMemory
+    QVulkanWindowPrivate::msaaImageMem'.
+    """
+    #  reads the data member VkDeviceMemory
+    #      QVulkanWindowPrivate::msaaImageMem
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate12msaaImageMem',
     )
 
   @currentImage.GET
@@ -859,6 +1207,42 @@ class QVulkanWindowPrivate(QWindowPrivate):
     return self.uglySide.call(
         'ritual_get_20QVulkanWindowPrivate12currentFrame',
     )
+
+  @defaultRenderPass.GET
+  def _getDefaultRenderPass(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkRenderPass
+    QVulkanWindowPrivate::defaultRenderPass'.
+    """
+    #  reads the data member VkRenderPass
+    #      QVulkanWindowPrivate::defaultRenderPass
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate17defaultRenderPass',
+    )
+
+  @dsMem.GET
+  def _getDsMem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDeviceMemory QVulkanWindowPrivate::dsMem'.
+    """
+    #  reads the data member VkDeviceMemory QVulkanWindowPrivate::dsMem
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate5dsMem')
+
+  @dsImage.GET
+  def _getDsImage(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImage QVulkanWindowPrivate::dsImage'.
+    """
+    #  reads the data member VkImage QVulkanWindowPrivate::dsImage
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate7dsImage')
+
+  @dsView.GET
+  def _getDsView(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView QVulkanWindowPrivate::dsView'.
+    """
+    #  reads the data member VkImageView QVulkanWindowPrivate::dsView
+    return self.uglySide.call('ritual_get_20QVulkanWindowPrivate6dsView')
 
   @framePending.GET
   def _getFramePending(self) -> bool:
@@ -895,6 +1279,28 @@ class QVulkanWindowPrivate(QWindowPrivate):
     )
     from . import QImage
     return QImage._cuteInside(address, self)
+
+  @frameGrabImage.GET
+  def _getFrameGrabImage(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImage QVulkanWindowPrivate::frameGrabImage'.
+    """
+    #  reads the data member VkImage QVulkanWindowPrivate::frameGrabImage
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate14frameGrabImage',
+    )
+
+  @frameGrabImageMem.GET
+  def _getFrameGrabImageMem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDeviceMemory
+    QVulkanWindowPrivate::frameGrabImageMem'.
+    """
+    #  reads the data member VkDeviceMemory
+    #      QVulkanWindowPrivate::frameGrabImageMem
+    return self.uglySide.call(
+        'ritual_get_20QVulkanWindowPrivate17frameGrabImageMem',
+    )
 
   @m_clipCorrect.GET
   def _getM_clipCorrect(self) -> QMatrix4x4:
@@ -1341,6 +1747,39 @@ class QVulkanWindowPrivate(QWindowPrivate):
         'ritual_ZN20QVulkanWindowPrivate17recreateSwapChainEv',
     )
 
+  @overload(int, int)
+  @overload(NoneType, int)
+  def chooseTransientImageMemType(
+      self,
+      img: Optional[int],
+      startIndex: int,
+  ) -> int:
+    """
+    Calls Qt's 'uint32_t
+    QVulkanWindowPrivate::chooseTransientImageMemType(VkImage img, uint32_t
+    startIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkanwindowprivate.html
+
+    Parameters
+    ----------
+
+    img : Optional[int]
+      The address of a 'struct VkImage_T', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    startIndex : int
+      Passed on as it is.
+    """
+    #  uint32_t QVulkanWindowPrivate::chooseTransientImageMemType(VkImage
+    #      img, uint32_t startIndex)
+    return self.uglySide.call(
+        'ritual_ZN20QVulkanWindowPrivate27chooseTransientImageMemTypeEP9VkI'
+        'mage_Tj',
+        img, startIndex,
+    )
+
   def createSwapChainResources(self) -> bool:
     """
     Calls Qt's 'bool QVulkanWindowPrivate::createSwapChainResources()'.
@@ -1440,20 +1879,6 @@ class QVulkanWindowPrivate(QWindowPrivate):
         "'QVulkanWindowPrivate.checkDeviceLost' has no cute function yet. "
         "Qt's 'bool QVulkanWindowPrivate::checkDeviceLost(VkResult err)': "
         "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def chooseTransientImageMemType(*__, **_) -> Never:
-    """
-    Qt's 'uint32_t QVulkanWindowPrivate::chooseTransientImageMemType(VkImage
-    img, uint32_t startIndex)': names 'struct VkImage_T', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanWindowPrivate.chooseTransientImageMemType' has no cute "
-        "function yet. Qt's 'uint32_t "
-        "QVulkanWindowPrivate::chooseTransientImageMemType(VkImage img, "
-        "uint32_t startIndex)': names 'struct VkImage_T', which has no cute "
-        "class yet.")
 
   @staticmethod
   def createTransientImage(*__, **_) -> Never:

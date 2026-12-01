@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 from ..QtCharts import QStackedBarSeries
 
@@ -61,13 +61,14 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
   -----------
 
   Every function of Qt's DeclarativeStackedBarSeries that has a ritual and
-  that Python can call so far, 21 names in all: 'metaObject', 'tr', 'axisX',
+  that Python can call so far, 22 names in all: 'metaObject', 'tr', 'axisX',
   'setAxisX', 'axisY', 'setAxisY', 'axisXTop', 'setAxisXTop', 'axisYRight',
   'setAxisYRight', 'at', 'append', 'insert', 'remove', 'clear', 'classBegin',
   'componentComplete', 'axisXChanged', 'axisYChanged', 'axisXTopChanged',
-  'axisYRightChanged'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's DeclarativeStackedBarSeries that Python can read
-  are attributes, 1 in all: 'm_axes'; see the section 'NAMESPACE'.
+  'axisYRightChanged', 'appendSeriesChildren'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's DeclarativeStackedBarSeries
+  that Python can read are attributes, 1 in all: 'm_axes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,9 +80,6 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QObject>
     DeclarativeStackedBarSeries::seriesChildren()': gives a type Python has
     no way to take yet.
-  - Qt's 'void DeclarativeStackedBarSeries::appendSeriesChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -103,8 +101,8 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeStackedBarSeries that has no cute function
-    yet, 'appendSeriesChildren', 'seriesChildren', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'seriesChildren', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +154,42 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendSeriesChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void DeclarativeStackedBarSeries::appendSeriesChildren(
+    QQmlListProperty<QObject> *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativestackedbarseries.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeStackedBarSeries::appendSeriesChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN27DeclarativeStackedBarSeries20appendSeriesChildrenEP16QQ'
+        'mlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +197,11 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeStackedBarSeries'
+  #  The signals Qt declares in DeclarativeStackedBarSeries, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisXTopChanged', 'axisYRightChanged',
+  )
 
   #  Qt's DeclarativeStackedBarSeries is built on more than one class. The
   #  part of a C++ DeclarativeStackedBarSeries that belongs to a class after
@@ -760,20 +799,6 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
         'ractAxis',
         self._addressOf(axis),
     )
-
-  @staticmethod
-  def appendSeriesChildren(*__, **_) -> Never:
-    """
-    Qt's 'void DeclarativeStackedBarSeries::appendSeriesChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeStackedBarSeries.appendSeriesChildren' has no cute "
-        "function yet. Qt's 'void "
-        "DeclarativeStackedBarSeries::appendSeriesChildren(QQmlListProperty<"
-        "QObject> *list, QObject *element)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")
 
   @staticmethod
   def seriesChildren(*__, **_) -> Never:

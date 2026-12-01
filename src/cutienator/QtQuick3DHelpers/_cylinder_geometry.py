@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -47,16 +48,17 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's CylinderGeometry that has a ritual and that Python
-  can call so far, 22 names in all: 'metaObject', 'tr', 'radius',
+  can call so far, 24 names in all: 'metaObject', 'tr', 'radius',
   'setRadius', 'length', 'setLength', 'rings', 'setRings', 'segments',
   'setSegments', 'asynchronous', 'setAsynchronous', 'status',
   'doUpdateGeometry', 'requestFinished', 'radiusChanged', 'lengthChanged',
   'ringsChanged', 'segmentsChanged', 'asynchronousChanged', 'statusChanged',
-  'scheduleGeometryUpdate'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's CylinderGeometry that Python can read
-  are attributes, 8 in all: 'm_radius', 'm_length', 'm_rings', 'm_segments',
-  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
-  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
+  'scheduleGeometryUpdate', 'updateGeometry', 'generateCylinderGeometry'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  CylinderGeometry that Python can read are attributes, 8 in all: 'm_radius',
+  'm_length', 'm_rings', 'm_segments', 'm_asynchronous', 'm_status',
+  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,12 +69,6 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'CylinderGeometry::~CylinderGeometry()': the destructor: Python
     never removes a C++ CylinderGeometry.
-  - Qt's 'void CylinderGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'CylinderGeometry::GeometryData', which has no
-    cute class yet.
-  - Qt's 'CylinderGeometry::GeometryData
-    CylinderGeometry::generateCylinderGeometry(float radius, float length,
-    int rings, int slices)': gives a type Python has no way to take yet.
   - Qt's 'void CylinderGeometry::generateCylinderGeometryAsync(
     QPromise<CylinderGeometry::GeometryData> &promise, float radius, float
     length, int rings, int segments)': names
@@ -98,9 +94,8 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's CylinderGeometry that has no cute function yet,
-    'generateCylinderGeometry', 'generateCylinderGeometryAsync',
-    'updateGeometry', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'generateCylinderGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside CylinderGeometry, each a class in here as in
@@ -116,6 +111,313 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside CylinderGeometry, each a class in here as
+  #  in C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's CylinderGeometry::GeometryData: a plain Python
+    object standing in front of one C++ CylinderGeometry::GeometryData.
+
+    C++ hands a CylinderGeometry::GeometryData around as a copy, so every C++
+    CylinderGeometry::GeometryData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's CylinderGeometry::GeometryData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    CylinderGeometry::GeometryData that Python can read are attributes, 4 in
+    all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'CylinderGeometry::GeometryData::~GeometryData()': the destructor:
+      Python removes its C++ CylinderGeometry::GeometryData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ CylinderGeometry::GeometryData is created at the first use, not
+      by 'CylinderGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a CylinderGeometry::GeometryData back gives a copy
+      the ritual made for Python, in a new cute
+      CylinderGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'CylinderGeometry::GeometryData'
+
+    #  Qt's '~CylinderGeometry::GeometryData()'. Naming it makes this a value
+    #  class: Python owns every C++ CylinderGeometry::GeometryData behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16CylinderGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's CylinderGeometry::GeometryData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      CylinderGeometry::GeometryData::vertexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CylinderGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      CylinderGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_16CylinderGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      CylinderGeometry::GeometryData::indexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CylinderGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      CylinderGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_16CylinderGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      CylinderGeometry::GeometryData::boundsMin' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CylinderGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      CylinderGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_16CylinderGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      CylinderGeometry::GeometryData::boundsMax' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CylinderGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      CylinderGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_16CylinderGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      CylinderGeometry::GeometryData::vertexData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      CylinderGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_16CylinderGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      CylinderGeometry::GeometryData::indexData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      CylinderGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_16CylinderGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      CylinderGeometry::GeometryData::boundsMin'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      CylinderGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_16CylinderGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      CylinderGeometry::GeometryData::boundsMax'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      CylinderGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_16CylinderGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new CylinderGeometry::GeometryData made by Qt's copy
+      constructor: a C++ CylinderGeometry::GeometryData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return CylinderGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a CylinderGeometry::GeometryData whole."""
+      return CylinderGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'CylinderGeometry::GeometryData::GeometryData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/cylindergeometry-geometrydata.html#GeometryData
+      """
+      #  CylinderGeometry::GeometryData::GeometryData()
+      self._noteCreation(CylinderGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN16CylinderGeometry12GeometryDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: CylinderGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'CylinderGeometry::GeometryData::GeometryData(const
+      CylinderGeometry::GeometryData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/cylindergeometry-geometrydata.html#GeometryData
+
+      Parameters
+      ----------
+
+      other : CylinderGeometry.GeometryData
+        Passed on as a value: Qt reads the C++
+        CylinderGeometry::GeometryData, which stays Python's own.
+      """
+      #  CylinderGeometry::GeometryData::GeometryData(const
+      #      CylinderGeometry::GeometryData &other)
+      self._noteCreation(CylinderGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN16CylinderGeometry12GeometryDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +466,53 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(float, float, int, int)
+  def generateCylinderGeometry(
+      radius: float,
+      length: float,
+      rings: int,
+      slices: int,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'CylinderGeometry::GeometryData
+    CylinderGeometry::generateCylinderGeometry(float radius, float length,
+    int rings, int slices)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cylindergeometry.html#generateCylinderGeometry
+
+    Parameters
+    ----------
+
+    radius : float
+      Passed on as it is.
+
+    length : float
+      Passed on as it is.
+
+    rings : int
+      Passed on as it is.
+
+    slices : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute CylinderGeometry::GeometryData around the copy Qt gave back.
+      Python owns it.
+    """
+    #  CylinderGeometry::GeometryData
+    #      CylinderGeometry::generateCylinderGeometry(float radius, float
+    #      length, int rings, int slices)
+    address = Rituals.call(
+        'ritual_ZN16CylinderGeometry24generateCylinderGeometryEffii',
+        radius, length, rings, slices,
+    )
+    return CylinderGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +520,12 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'CylinderGeometry'
+  #  The signals Qt declares in CylinderGeometry, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'radiusChanged', 'lengthChanged', 'ringsChanged', 'segmentsChanged',
+      'asynchronousChanged', 'statusChanged',
+  )
 
   #  A C++ CylinderGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -694,19 +1049,28 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16CylinderGeometry22scheduleGeometryUpdateEv',
     )
 
-  @staticmethod
-  def generateCylinderGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'CylinderGeometry::GeometryData
-    CylinderGeometry::generateCylinderGeometry(float radius, float length,
-    int rings, int slices)': gives a type Python has no way to take yet.
+    Calls Qt's 'void CylinderGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cylindergeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++ CylinderGeometry::GeometryData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'CylinderGeometry.generateCylinderGeometry' has no cute function "
-        "yet. Qt's 'CylinderGeometry::GeometryData "
-        "CylinderGeometry::generateCylinderGeometry(float radius, float "
-        "length, int rings, int slices)': gives a type Python has no way to "
-        "take yet.")
+    #  void CylinderGeometry::updateGeometry(const GeometryData
+    #      &geometryData)
+    self.uglySide.call(
+        'ritual_ZN16CylinderGeometry14updateGeometryERKNS_12GeometryDataE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generateCylinderGeometryAsync(*__, **_) -> Never:
@@ -724,16 +1088,3 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
         "rings, int segments)': names "
         "'QPromise<CylinderGeometry::GeometryData>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void CylinderGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'CylinderGeometry::GeometryData', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'CylinderGeometry.updateGeometry' has no cute function yet. Qt's "
-        "'void CylinderGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'CylinderGeometry::GeometryData', which has "
-        "no cute class yet.")

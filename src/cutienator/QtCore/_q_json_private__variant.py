@@ -184,14 +184,14 @@ class Variant(CuteMixin, metaclass=MetaCute):
     Qt's 'QJsonArray QJsonPrivate::Variant::toJsonArray(const QVariantList
     &list)': Qt's library has no name for it, and its code in Qt's source
     does not compile apart from its file: use of undeclared identifier
-    'ConversionMode'.
+    'convertToJsonArray'.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Variant.toJsonArray' has no cute function yet. Qt's "
         "'QJsonArray QJsonPrivate::Variant::toJsonArray(const QVariantList "
         "&list)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'ConversionMode'.")
+        "identifier 'convertToJsonArray'.")
 
   @staticmethod
   def toJsonObject(*__, **_) -> Never:

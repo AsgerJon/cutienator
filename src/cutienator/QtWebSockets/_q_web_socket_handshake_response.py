@@ -69,10 +69,9 @@ class QWebSocketHandshakeResponse(QObject):
   What has no ritual
   ------------------
 
-  8 of the 21 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
-  'QWebSocketHandshakeResponse; 1 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  8 of the 21 functions Qt declares: 3 leans on 'QWebSocketHandshakeResponse;
+  2 not a gap; 2 forbidden; 1 cannot be called and cannot be called through
+  the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -620,9 +619,9 @@ class QWebSocketHandshakeResponse(QObject):
     QWebSocketHandshakeRequest &request, const QString &serverName, bool
     isOriginAllowed, const QList<QWebSocketProtocol::Version>
     &supportedVersions, const QList<QString> &supportedProtocols, const
-    QList<QString> &supportedExtensions)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'listIntersection'.
+    QList<QString> &supportedExtensions)': leans on
+    'QWebSocketHandshakeResponse::staticMetaObject', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QWebSocketHandshakeResponse.getHandshakeResponse' has no cute "
@@ -631,6 +630,7 @@ class QWebSocketHandshakeResponse(QObject):
         "QWebSocketHandshakeRequest &request, const QString &serverName, "
         "bool isOriginAllowed, const QList<QWebSocketProtocol::Version> "
         "&supportedVersions, const QList<QString> &supportedProtocols, "
-        "const QList<QString> &supportedExtensions)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'listIntersection'.")
+        "const QList<QString> &supportedExtensions)': leans on "
+        "'QWebSocketHandshakeResponse::staticMetaObject', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtQml import QQmlJS, QmlIR
+from ..QtQml import QQmlJS, QV4, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,16 +45,12 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
   -----------
 
   Every function of Qt's QQmlJSAOTIRBuilder that has a ritual and that Python
-  can call so far, 2 names in all: 'visit', 'registerFunctionExpr'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  can call so far, 3 names in all: 'visit', 'registerFunctionExpr',
+  'setBindingValue'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlJSAOTIRBuilder::setBindingValue(QV4::CompiledData::Binding
-    *binding, QQmlJS::AST::Statement *statement, QQmlJS::AST::Node
-    *parentNode)': names 'QQmlJS::AST::Statement', which has no cute class
-    yet.
   - Qt's 'QQmlJSAOTIRBuilder::~QQmlJSAOTIRBuilder()': the destructor: Python
     removes its C++ QQmlJSAOTIRBuilder by it, and has no other use for it.
 
@@ -109,6 +105,67 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      WAIT['QV4.CompiledData.Binding'], WAIT['QQmlJS.AST.Statement'],
+      WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Binding'], WAIT['QQmlJS.AST.Statement'],
+      NoneType,
+  )
+  @overload(
+      WAIT['QV4.CompiledData.Binding'], NoneType, WAIT['QQmlJS.AST.Node'],
+  )
+  @overload(WAIT['QV4.CompiledData.Binding'], NoneType, NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'], WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, WAIT['QQmlJS.AST.Statement'], NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, NoneType, NoneType)
+  def setBindingValue(
+      self,
+      binding: Optional[QV4.CompiledData.Binding],
+      statement: Optional[QQmlJS.AST.Statement],
+      parentNode: Optional[QQmlJS.AST.Node],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlJSAOTIRBuilder::setBindingValue(QV4::CompiledData::Binding *binding,
+    QQmlJS::AST::Statement *statement, QQmlJS::AST::Node *parentNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsaotirbuilder.html#setBindingValue
+
+    Parameters
+    ----------
+
+    binding : Optional[QV4.CompiledData.Binding]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    statement : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJSAOTIRBuilder::setBindingValue(QV4::CompiledData::Binding
+    #      *binding, QQmlJS::AST::Statement *statement, QQmlJS::AST::Node
+    #      *parentNode)
+    ritual = (
+        'ritual_ZN18QQmlJSAOTIRBuilder15setBindingValueEPN3QV412CompiledDat'
+        'a7BindingEPN6QQmlJS3AST9StatementEPNS5_4NodeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QQmlJSAOTIRBuilder15setBindingValueEPN3QV412Compi'
+          'ledData7BindingEPN6QQmlJS3AST9StatementEPNS5_4NodeE')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(binding), self._addressOf(statement),
+        self._addressOf(parentNode),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -213,6 +213,9 @@ class QAbstractSpinBox(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSpinBox'
+  #  The signals Qt declares in QAbstractSpinBox, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('editingFinished', 'returnPressed')
 
   #  What C++ makes a QAbstractSpinBox of, unasked, where a QAbstractSpinBox
   #  is taken: the one argument of each constructor Qt does not declare

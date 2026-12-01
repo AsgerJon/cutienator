@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +55,7 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   Python can call so far, 3 names in all: 'delegateModel', 'instanceModel',
   '__bool__'. It can be made from Python, in 4 ways; see '__init__'. The data
   members of Qt's QQmlDelegateModelPointer that Python can read are
-  attributes, 1 in all: 'model'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'model', 'concrete'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,10 +78,6 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlDelegateModelPointer::~QQmlDelegateModelPointer()': the
     destructor: Python removes its C++ QQmlDelegateModelPointer by it, and
     has no other use for it.
-  - Qt's 'reads the data member ConcreteType
-    QQmlDelegateModelPointer::concrete': gives the enum
-    'QQmlDelegateModelPointer::ConcreteType', whose class cannot be named
-    here.
 
   What to expect
   --------------
@@ -95,6 +92,20 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlDelegateModelPointer back gives a copy the ritual
     made for Python, in a new cute QQmlDelegateModelPointer.
   """
+
+  #  The enums Qt writes inside QQmlDelegateModelPointer, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class ConcreteType(CuteNum):
+    """
+    The enum 'QQmlDelegateModelPointer::ConcreteType' of Qt, with the 3 names
+    Qt gives in it.
+    """
+
+    Unknown = Kee[int](0)
+    InstanceModel = Kee[int](1)
+    DelegateModel = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +141,7 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   model = Field()
+  concrete = Field()
 
   #  Virtual Variables
 
@@ -151,6 +163,17 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     from . import QQmlInstanceModel
     return QQmlInstanceModel._cuteAt(address)
 
+  @concrete.GET
+  def _getConcrete(self) -> ConcreteType:
+    """
+    Reads Qt's data member 'QQmlDelegateModelPointer::ConcreteType
+    QQmlDelegateModelPointer::concrete'.
+    """
+    #  reads the data member ConcreteType QQmlDelegateModelPointer::concrete
+    return QQmlDelegateModelPointer.ConcreteType(self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPointer8concrete',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +193,21 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_24QQmlDelegateModelPointer5model',
         self._addressOf(value),
+    )
+
+  @concrete.SET
+  def _setConcrete(self, value: ConcreteType) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelPointer::ConcreteType
+    QQmlDelegateModelPointer::concrete'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDelegateModelPointer.ConcreteType):
+      raise TypeException(
+          'concrete', value, QQmlDelegateModelPointer.ConcreteType)
+    #  writes the data member ConcreteType QQmlDelegateModelPointer::concrete
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPointer8concrete', value.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

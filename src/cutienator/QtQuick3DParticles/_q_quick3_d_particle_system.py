@@ -440,6 +440,13 @@ class QQuick3DParticleSystem(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSystem'
+  #  The signals Qt declares in QQuick3DParticleSystem, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'runningChanged', 'pausedChanged', 'timeChanged', 'startTimeChanged',
+      'useRandomSeedChanged', 'seedChanged', 'loggingChanged',
+      'loggingDataChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleSystem of, unasked, where a
   #  QQuick3DParticleSystem is taken: the one argument of each constructor Qt

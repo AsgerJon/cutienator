@@ -1,0 +1,64 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgthreadedrenderloop_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QSGThreadedRenderLoop6WindowC1Ev": ["address"],
+    "ritual_get_21QSGThreadedRenderLoop6Window6window": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window6thread": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window6thread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window18actualWindowFormat": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window18actualWindowFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window25timeBetweenPolishAndSyncs": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window25timeBetweenPolishAndSyncs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window17psTimeAccumulator": [
+      "float", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window17psTimeAccumulator": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window17psTimeSampleCount": [
+      "int", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window17psTimeSampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window16updateDuringSync": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window16updateDuringSync": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window15forceRenderPass": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window15forceRenderPass": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop6Window8badVSync": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop6Window8badVSync": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

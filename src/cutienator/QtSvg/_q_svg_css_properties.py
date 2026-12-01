@@ -48,12 +48,12 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgCssProperties that has a ritual and that Python
-  can call so far, 1 name in all: 'offset'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QSvgCssProperties that
-  Python can read are attributes, 11 in all: 'm_names', 'm_durations',
-  'm_delays', 'm_iterationCounts', 'm_directions', 'm_timingFunctions',
-  'm_fillModes', 'm_playStates', 'm_offsetPath', 'm_offsetDistance',
-  'm_offsetRotate'; see the section 'NAMESPACE'.
+  can call so far, 2 names in all: 'offset', 'shortHandtoLonghandForm'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSvgCssProperties that Python can read are attributes, 11 in all:
+  'm_names', 'm_durations', 'm_delays', 'm_iterationCounts', 'm_directions',
+  'm_timingFunctions', 'm_fillModes', 'm_playStates', 'm_offsetPath',
+  'm_offsetDistance', 'm_offsetRotate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +64,7 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
+  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -80,8 +80,8 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   - A function giving a QSvgCssProperties back gives a copy the ritual made
     for Python, in a new cute QSvgCssProperties.
   - Each name of Qt's QSvgCssProperties that has no cute function yet,
-    'animations', 'shortHandtoLonghandForm', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'animations', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,33 +577,40 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def shortHandtoLonghandForm(self, value: str) -> None:
+    """
+    Calls Qt's 'void QSvgCssProperties::shortHandtoLonghandForm(QStringView
+    value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcssproperties.html#shortHandtoLonghandForm
+
+    Parameters
+    ----------
+
+    value : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QSvgCssProperties::shortHandtoLonghandForm(QStringView value)
+    self.uglySide.call(
+        'ritual_ZN17QSvgCssProperties23shortHandtoLonghandFormE11QStringVie'
+        'w',
+        value,
+    )
+
   @staticmethod
   def animations(*__, **_) -> Never:
     """
     Qt's 'QList<QSvgAnimationProperty> QSvgCssProperties::animations()
     const': Qt's library has no name for it, and its code in Qt's source does
     not compile apart from its file: use of undeclared identifier
-    'parseCssClockValue'.
+    'EasingFunction'; did you mean 'QSvgCssValues::EasingFunction'?.
     """
     raise NotImplementedError(
         "'QSvgCssProperties.animations' has no cute function yet. Qt's "
         "'QList<QSvgAnimationProperty> QSvgCssProperties::animations() "
         "const': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'parseCssClockValue'.")
-
-  @staticmethod
-  def shortHandtoLonghandForm(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgCssProperties::shortHandtoLonghandForm(QStringView
-    value)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'isTimeValue'.
-    """
-    raise NotImplementedError(
-        "'QSvgCssProperties.shortHandtoLonghandForm' has no cute function "
-        "yet. Qt's 'void "
-        "QSvgCssProperties::shortHandtoLonghandForm(QStringView value)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'isTimeValue'.")
+        "identifier 'EasingFunction'; did you mean "
+        "'QSvgCssValues::EasingFunction'?.")

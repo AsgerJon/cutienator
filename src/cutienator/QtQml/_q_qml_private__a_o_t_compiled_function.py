@@ -17,6 +17,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +36,9 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQmlPrivate::AOTCompiledFunction yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::AOTCompiledFunction that Python can read are attributes, 2 in
-  all: 'functionIndex', 'numArguments'; see the section 'NAMESPACE'.
+  QQmlPrivate::AOTCompiledFunction that Python can read are attributes, 4 in
+  all: 'functionIndex', 'numArguments', 'signature', 'functionPtr'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,12 +46,12 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::AOTCompiledFunction::~AOTCompiledFunction()': the
     destructor: Python removes its C++ QQmlPrivate::AOTCompiledFunction by
     it, and has no other use for it.
-  - Qt's 'reads the data member void (*)(QV4::ExecutableCompilationUnit *,
-    QMetaType *) QQmlPrivate::AOTCompiledFunction::signature': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(const AOTCompiledContext *, void **)
-    QQmlPrivate::AOTCompiledFunction::functionPtr': gives a type Python has
-    no way to take yet.
+  - Qt's 'writes the data member void (*)(QV4::ExecutableCompilationUnit *,
+    QMetaType *) QQmlPrivate::AOTCompiledFunction::signature': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(const AOTCompiledContext *, void
+    **) QQmlPrivate::AOTCompiledFunction::functionPtr': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -93,6 +97,8 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   functionIndex = Field()
   numArguments = Field()
+  signature = Field()
+  functionPtr = Field()
 
   #  Virtual Variables
 
@@ -122,6 +128,30 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::AOTCompiledFunction::numArguments
     return self.uglySide.call(
         'ritual_get_11QQmlPrivate19AOTCompiledFunction12numArguments',
+    )
+
+  @signature.GET
+  def _getSignature(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(QV4::ExecutableCompilationUnit *,
+    QMetaType *) QQmlPrivate::AOTCompiledFunction::signature'.
+    """
+    #  reads the data member void (*)(QV4::ExecutableCompilationUnit *,
+    #      QMetaType *) QQmlPrivate::AOTCompiledFunction::signature
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTCompiledFunction9signature',
+    )
+
+  @functionPtr.GET
+  def _getFunctionPtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(const QQmlPrivate::AOTCompiledContext *,
+    void **) QQmlPrivate::AOTCompiledFunction::functionPtr'.
+    """
+    #  reads the data member void (*)(const AOTCompiledContext *, void **)
+    #      QQmlPrivate::AOTCompiledFunction::functionPtr
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTCompiledFunction11functionPtr',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

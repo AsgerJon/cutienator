@@ -18,7 +18,7 @@ from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class ComplexString(QV4.String):
@@ -39,8 +39,7 @@ class ComplexString(QV4.String):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 3 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -53,9 +52,6 @@ class ComplexString(QV4.String):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::ComplexString.
-  - Each name of Qt's QV4::ComplexString that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,19 +130,6 @@ class ComplexString(QV4.String):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::ComplexString::ComplexString()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::ComplexString'.
-    """
-    raise NotImplementedError(
-        "'QV4.ComplexString.__init__' has no cute function yet. Qt's "
-        "'QV4::ComplexString::ComplexString()': the compiler refuses its "
-        "ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::ComplexString'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

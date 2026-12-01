@@ -191,6 +191,12 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindowQmlImpl'
+  #  The signals Qt declares in QQuickWindowQmlImpl, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'visibleChanged', 'visibilityChanged', 'screenChanged', 'xChanged',
+      'yChanged',
+  )
 
   #  Qt's QQuickWindowQmlImpl is built on more than one class. The part of a
   #  C++ QQuickWindowQmlImpl that belongs to a class after the first begins

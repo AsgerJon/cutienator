@@ -57,12 +57,13 @@ class QValue3DAxisFormatterPrivate(QObject):
   'positionAt', 'valueAt', 'markDirtyNoLabelChange'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QValue3DAxisFormatterPrivate that Python can read
-  are attributes, 20 in all: 'q_ptr', 'm_needsRecalculate', 'm_min', 'm_max',
+  are attributes, 21 in all: 'q_ptr', 'm_needsRecalculate', 'm_min', 'm_max',
   'm_rangeNormalizer', 'm_gridPositions', 'm_subGridPositions',
   'm_labelPositions', 'm_labelStrings', 'm_axis', 'm_previousLabelFormat',
   'm_labelFormatArray', 'm_preparsedParamType', 'm_allowNegatives',
   'm_allowZero', 'm_locale', 'm_formatPreStr', 'm_formatPostStr',
-  'm_formatPrecision', 'm_cLocaleInUse'; see the section 'NAMESPACE'.
+  'm_formatPrecision', 'm_formatSpec', 'm_cLocaleInUse'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,16 +74,15 @@ class QValue3DAxisFormatterPrivate(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QValue3DAxisFormatterPrivate::~QValue3DAxisFormatterPrivate()': the
     destructor: Python never removes a C++ QValue3DAxisFormatterPrivate.
-  - Qt's 'reads the data member char
-    QValue3DAxisFormatterPrivate::m_formatSpec': gives a single letter as C
-    has it.
+  - Qt's 'writes the data member char
+    QValue3DAxisFormatterPrivate::m_formatSpec': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 18 functions Qt declares: 3 leans on
-  'QValue3DAxisFormatterPrivate; 2 not a gap; 1 leans on
-  'QValue3DAxisPrivate.
+  6 of the 18 functions Qt declares: 2 not a gap; 2 leans on
+  'QValue3DAxisFormatterPrivate; 2 leans on 'QValue3DAxisPrivate.
 
   What to expect
   --------------
@@ -149,6 +149,7 @@ class QValue3DAxisFormatterPrivate(QObject):
   m_formatPreStr = Field()
   m_formatPostStr = Field()
   m_formatPrecision = Field()
+  m_formatSpec = Field()
   m_cLocaleInUse = Field()
 
   #  Virtual Variables
@@ -406,6 +407,17 @@ class QValue3DAxisFormatterPrivate(QObject):
     return self.uglySide.call(
         'ritual_get_28QValue3DAxisFormatterPrivate17m_formatPrecision',
     )
+
+  @m_formatSpec.GET
+  def _getM_formatSpec(self) -> str:
+    """
+    Reads Qt's data member 'char QValue3DAxisFormatterPrivate::m_formatSpec'.
+    """
+    #  reads the data member char QValue3DAxisFormatterPrivate::m_formatSpec
+    letter = self.uglySide.call(
+        'ritual_get_28QValue3DAxisFormatterPrivate12m_formatSpec',
+    )
+    return letter.decode('latin-1')
 
   @m_cLocaleInUse.GET
   def _getM_cLocaleInUse(self) -> bool:
@@ -986,14 +998,12 @@ class QValue3DAxisFormatterPrivate(QObject):
   def setAxis(*__, **_) -> Never:
     """
     Qt's 'void QValue3DAxisFormatterPrivate::setAxis(QValue3DAxis *axis)':
-    leans on 'QValue3DAxisFormatterPrivate::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    leans on 'QValue3DAxisPrivate::formatterDirty()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QValue3DAxisFormatterPrivate.setAxis' has no cute function yet. "
         "Qt's 'void QValue3DAxisFormatterPrivate::setAxis(QValue3DAxis "
-        "*axis)': leans on "
-        "'QValue3DAxisFormatterPrivate::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "*axis)': leans on 'QValue3DAxisPrivate::formatterDirty()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")

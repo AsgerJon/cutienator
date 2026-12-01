@@ -134,6 +134,12 @@ class QQuickLabsPlatformSystemTrayIcon(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformSystemTrayIcon'
+  #  The signals Qt declares in QQuickLabsPlatformSystemTrayIcon, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'activated', 'messageClicked', 'visibleChanged', 'tooltipChanged',
+      'menuChanged', 'geometryChanged', 'iconChanged',
+  )
 
   #  A C++ QQuickLabsPlatformSystemTrayIcon Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

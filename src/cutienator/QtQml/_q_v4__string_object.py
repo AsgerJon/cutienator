@@ -40,17 +40,17 @@ class StringObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::StringObject that has a ritual and that Python
-  can call so far, 8 names in all: '__dataTest', 'd_unchecked', 'd',
+  can call so far, 9 names in all: '__dataTest', 'd_unchecked', 'd',
   'defaultInternalClass', 'defaultPrototype', 'getIndex', 'length',
-  'virtualGetOwnProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'virtualDeleteProperty', 'virtualGetOwnProperty'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  7 of the 15 functions Qt declares: 3 forbidden; 2 leans on 'QV4; 1 not a
-  gap; 1 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file.
+  6 of the 15 functions Qt declares: 3 forbidden; 1 not a gap; 1 Qt's library
+  has no name for it, and its code in Qt's source does not compile apart from
+  its file; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -140,6 +140,39 @@ class StringObject(QV4.Object):
         CuteMixin._addressOf(e),
     )
     return QV4.Object._cuteAt(address)
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'])
+  @overload(NoneType, WAIT['QV4.PropertyKey'])
+  def virtualDeleteProperty(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::StringObject::virtualDeleteProperty(Managed *m,
+    PropertyKey id)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-stringobject.html#virtualDeleteProperty
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+    """
+    #  bool QV4::StringObject::virtualDeleteProperty(Managed *m, PropertyKey
+    #      id)
+    return Rituals.call(
+        'ritual_ZN3QV412StringObject21virtualDeletePropertyEPNS_7ManagedENS'
+        '_11PropertyKeyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])

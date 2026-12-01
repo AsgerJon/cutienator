@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -38,12 +39,12 @@ class QTemporaryFilePrivate(QFilePrivate):
   -----------
 
   Every function of Qt's QTemporaryFilePrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'q_func', 'engine',
-  'materializeUnnamedFile', 'defaultTemplateName'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QTemporaryFilePrivate that Python can read are
-  attributes, 2 in all: 'autoRemove', 'templateName'; see the section
-  'NAMESPACE'.
+  Python can call so far, 6 names in all: 'q_func', 'rename', 'engine',
+  'resetFileEngine', 'materializeUnnamedFile', 'defaultTemplateName'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QTemporaryFilePrivate that Python
+  can read are attributes, 2 in all: 'autoRemove', 'templateName'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +57,7 @@ class QTemporaryFilePrivate(QFilePrivate):
   What has no ritual
   ------------------
 
-  4 of the 10 functions Qt declares: 3 leans on 'QFileSystemEntry; 1 leans on
-  'QFileDevicePrivate.
+  2 of the 10 functions Qt declares: 2 leans on 'QTemporaryFileEngine.
 
   What to expect
   --------------
@@ -71,8 +71,8 @@ class QTemporaryFilePrivate(QFilePrivate):
     is as in C++.
   - Python never removes the C++ QTemporaryFilePrivate.
   - Each name of Qt's QTemporaryFilePrivate that has no cute function yet,
-    '__init__', 'rename', 'resetFileEngine', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,23 +216,28 @@ class QTemporaryFilePrivate(QFilePrivate):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QTemporaryFilePrivate::QTemporaryFilePrivate()': leans on
-      'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's source
+      'QTemporaryFileEngine::open(QFlags<QIODeviceBase::OpenModeFlag>,
+      std::optional<QFlags<QFileDevice::Permission> >)', which Qt's source
       does not mark for use from outside Qt and has no code for that could be
       taken.
     - Qt's 'QTemporaryFilePrivate::QTemporaryFilePrivate(const QString
-      &templateNameIn)': leans on 'QFileSystemEntry::QFileSystemEntry(QString
-      const&)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
+      &templateNameIn)': leans on
+      'QTemporaryFileEngine::open(QFlags<QIODeviceBase::OpenModeFlag>,
+      std::optional<QFlags<QFileDevice::Permission> >)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QTemporaryFilePrivate.__init__' has no cute function yet. Qt's "
         "'QTemporaryFilePrivate::QTemporaryFilePrivate()': leans on "
-        "'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's "
+        "'QTemporaryFileEngine::open(QFlags<QIODeviceBase::OpenModeFlag>, "
+        "std::optional<QFlags<QFileDevice::Permission> >)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken. Qt's "
         "'QTemporaryFilePrivate::QTemporaryFilePrivate(const QString "
         "&templateNameIn)': leans on "
-        "'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's "
+        "'QTemporaryFileEngine::open(QFlags<QIODeviceBase::OpenModeFlag>, "
+        "std::optional<QFlags<QFileDevice::Permission> >)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
 
@@ -274,6 +279,42 @@ class QTemporaryFilePrivate(QFilePrivate):
     from . import QTemporaryFile
     return QTemporaryFile._cuteAt(address)
 
+  @overload(str, bool)
+  def rename(self, newName: str, overwrite: bool) -> bool:
+    """
+    Calls Qt's 'bool QTemporaryFilePrivate::rename(const QString &newName,
+    bool overwrite)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtemporaryfileprivate.html#rename
+
+    Parameters
+    ----------
+
+    newName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    overwrite : bool
+      Passed on as it is.
+    """
+    #  bool QTemporaryFilePrivate::rename(const QString &newName, bool
+    #      overwrite)
+    return self.uglySide.call(
+        'ritual_ZN21QTemporaryFilePrivate6renameERK7QStringb',
+        newName, overwrite,
+    )
+
+  def resetFileEngine(self) -> None:
+    """
+    Calls Qt's 'void QTemporaryFilePrivate::resetFileEngine() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtemporaryfileprivate.html#resetFileEngine
+    """
+    #  void QTemporaryFilePrivate::resetFileEngine() const
+    self.uglySide.call(
+        'ritual_ZNK21QTemporaryFilePrivate15resetFileEngineEv',
+    )
+
   def materializeUnnamedFile(self) -> None:
     """
     Calls Qt's 'void QTemporaryFilePrivate::materializeUnnamedFile()'.
@@ -285,35 +326,3 @@ class QTemporaryFilePrivate(QFilePrivate):
     self.uglySide.call(
         'ritual_ZN21QTemporaryFilePrivate22materializeUnnamedFileEv',
     )
-
-  @staticmethod
-  def rename(*__, **_) -> Never:
-    """
-    Qt's 'bool QTemporaryFilePrivate::rename(const QString &newName, bool
-    overwrite)': leans on
-    'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QTemporaryFilePrivate.rename' has no cute function yet. Qt's "
-        "'bool QTemporaryFilePrivate::rename(const QString &newName, bool "
-        "overwrite)': leans on "
-        "'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def resetFileEngine(*__, **_) -> Never:
-    """
-    Qt's 'void QTemporaryFilePrivate::resetFileEngine() const': leans on
-    'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QTemporaryFilePrivate.resetFileEngine' has no cute function yet. "
-        "Qt's 'void QTemporaryFilePrivate::resetFileEngine() const': leans "
-        "on 'QFileSystemEntry::QFileSystemEntry(QString const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")

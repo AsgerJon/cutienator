@@ -1,6 +1,5 @@
 """
-QQuickFramePrivate stands in for the class 'QQuickFramePrivate' of Qt, which
-has no cute class yet.
+QQuickFramePrivate binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -13,17 +12,112 @@ has no cute class yet.
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
-from ..cute import UnsupportedMeta
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
+from . import QQuickPanePrivate
 
 
-class QQuickFramePrivate(metaclass=UnsupportedMeta):
+class QQuickFramePrivate(QQuickPanePrivate):
   """
-  Qt's class 'QQuickFramePrivate' of QtQuickTemplates2: writing its cute
-  class raised RuntimeError: The compiler refuses the ritual file of
-  'QQuickFramePrivate' as it would be written, for what no code taken from
-  Qt's source is to blame: line 7: static_cast from 'QObject *' to
-  'QQuickPane *', which are not related by inheritance, is not allowed
+  The cute side of Qt's QQuickFramePrivate: a plain Python object standing in
+  front of one C++ QQuickFramePrivate.
+
+  It is built on the cute 'QQuickPanePrivate', as Qt's QQuickFramePrivate is
+  built on Qt's QQuickPanePrivate, and has everything that class has.
+
+  What exists
+  -----------
+
+  No function of Qt's QQuickFramePrivate yet. It can be made from Python, in
+  1 way; see '__init__'.
+
+  What to expect
+  --------------
+
+  - The C++ QQuickFramePrivate is created at the first use, not by
+    'QQuickFramePrivate(...)'.
+  - A wrong argument is refused in Python, with 'DispatchException', and
+    never reaches C++.
+  - None is taken wherever Qt takes an object by its address, or text as C
+    has it, and is passed on as nothing. Whether Qt can do with nothing there
+    is as in C++.
+  - Python never removes the C++ QQuickFramePrivate.
   """
 
-  #  The class of Qt this class stands in for.
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFramePrivate'
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFramePrivate::QQuickFramePrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickframeprivate.html#QQuickFramePrivate
+    """
+    #  QQuickFramePrivate::QQuickFramePrivate()
+    self._noteCreation(QQuickFramePrivate, lambda: Rituals.call(
+        'ritual_ZN18QQuickFramePrivateC1Ev',
+    ))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

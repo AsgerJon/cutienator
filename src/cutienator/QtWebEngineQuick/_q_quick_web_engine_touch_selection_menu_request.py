@@ -18,14 +18,19 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRect
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRect = WAIT['QRect']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,8 +53,8 @@ class QQuickWebEngineTouchSelectionMenuRequest(QObject):
   Every function of Qt's QQuickWebEngineTouchSelectionMenuRequest that has a
   ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'buttonCount', 'isAccepted', 'setAccepted', 'selectionBounds',
-  'touchSelectionCommandFlags'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'touchSelectionCommandFlags'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +67,6 @@ class QQuickWebEngineTouchSelectionMenuRequest(QObject):
   - Qt's 'void
     QQuickWebEngineTouchSelectionMenuRequest::qt_qmlMarker_uncreatable()':
     one of Qt's own inner workings.
-  - Qt's 'QQuickWebEngineTouchSelectionMenuRequest::
-    QQuickWebEngineTouchSelectionMenuRequest(QRect bounds,
-    QtWebEngineCore::TouchSelectionMenuController
-    *touchSelectionMenuController)': names
-    'QtWebEngineCore::TouchSelectionMenuController', which has no cute class
-    yet.
   - Qt's 'QQuickWebEngineTouchSelectionMenuRequest::
     ~QQuickWebEngineTouchSelectionMenuRequest()': the destructor: Python
     never removes a C++ QQuickWebEngineTouchSelectionMenuRequest.
@@ -92,9 +91,6 @@ class QQuickWebEngineTouchSelectionMenuRequest(QObject):
     QQuickWebEngineTouchSelectionMenuRequest. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
-  - Each name of Qt's QQuickWebEngineTouchSelectionMenuRequest that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickWebEngineTouchSelectionMenuRequest,
@@ -296,25 +292,44 @@ class QQuickWebEngineTouchSelectionMenuRequest(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QRect, int)
+  @overload(QRect, NoneType)
+  def __init__(
+      self,
+      bounds: QRect,
+      touchSelectionMenuController: Optional[int],
+  ) -> None:
     """
-    Qt's 'QQuickWebEngineTouchSelectionMenuRequest::
+    Notes what was given, for Qt's
+    'QQuickWebEngineTouchSelectionMenuRequest::
     QQuickWebEngineTouchSelectionMenuRequest(QRect bounds,
     QtWebEngineCore::TouchSelectionMenuController
-    *touchSelectionMenuController)': names
-    'QtWebEngineCore::TouchSelectionMenuController', which has no cute class
-    yet.
+    *touchSelectionMenuController)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebenginetouchselectionmenurequest.html
+
+    Parameters
+    ----------
+
+    bounds : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    touchSelectionMenuController : Optional[int]
+      The address of a 'QtWebEngineCore::TouchSelectionMenuController', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QQuickWebEngineTouchSelectionMenuRequest.__init__' has no cute "
-        "function yet. Qt's "
-        "'QQuickWebEngineTouchSelectionMenuRequest::QQuickWebEngineTouchSele"
-        "ctionMenuRequest(QRect bounds, "
-        "QtWebEngineCore::TouchSelectionMenuController "
-        "*touchSelectionMenuController)': names "
-        "'QtWebEngineCore::TouchSelectionMenuController', which has no cute "
-        "class yet.")
+    #  QQuickWebEngineTouchSelectionMenuRequest::
+    #      QQuickWebEngineTouchSelectionMenuRequest(QRect bounds,
+    #      QtWebEngineCore::TouchSelectionMenuController
+    #      *touchSelectionMenuController)
+    self._noteCreation(
+        QQuickWebEngineTouchSelectionMenuRequest, lambda: Rituals.call(
+            'ritual_ZN40QQuickWebEngineTouchSelectionMenuRequestC1E5QRectPN'
+            '15QtWebEngineCore28TouchSelectionMenuControllerE',
+            self._valueOf(bounds), touchSelectionMenuController,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

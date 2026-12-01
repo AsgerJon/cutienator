@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
@@ -128,6 +129,15 @@ class QQuickAnchors(QObject):
 
   Anchors = Anchor
 
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAnchors::QmlIsAnonymous' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +192,17 @@ class QQuickAnchors(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnchors'
+  #  The signals Qt declares in QQuickAnchors, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'leftChanged', 'rightChanged', 'topChanged', 'bottomChanged',
+      'verticalCenterChanged', 'horizontalCenterChanged', 'baselineChanged',
+      'fillChanged', 'centerInChanged', 'leftMarginChanged',
+      'rightMarginChanged', 'topMarginChanged', 'bottomMarginChanged',
+      'marginsChanged', 'verticalCenterOffsetChanged',
+      'horizontalCenterOffsetChanged', 'baselineOffsetChanged',
+      'centerAlignedChanged',
+  )
 
   #  What C++ makes a QQuickAnchors of, unasked, where a QQuickAnchors is
   #  taken: the one argument of each constructor Qt does not declare

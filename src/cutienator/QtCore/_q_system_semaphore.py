@@ -165,8 +165,12 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str)
   @overload(str, QNativeIpcKey.Type)
-  def platformSafeKey(key: str, type: QNativeIpcKey.Type) -> QNativeIpcKey:
+  def platformSafeKey(
+      key: str,
+      type: QNativeIpcKey.Type = QNativeIpcKey.Type(256),
+  ) -> QNativeIpcKey:
     """
     Calls Qt's 'QNativeIpcKey QSystemSemaphore::platformSafeKey(const QString
     &key, QNativeIpcKey::Type type)'.
@@ -181,7 +185,8 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     type : QNativeIpcKey.Type
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      QNativeIpcKey.Type(256).
 
     Returns
     -------

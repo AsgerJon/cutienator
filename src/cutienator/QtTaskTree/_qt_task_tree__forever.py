@@ -13,7 +13,6 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QtTaskTree
 
 
@@ -34,11 +33,14 @@ class Forever(QtTaskTree.ExecutableItem):
   -----------
 
   No function of Qt's QtTaskTree::Forever yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names a
+    list of 'QtTaskTree::GroupItem', whose class has no rituals of that list,
+    so its cute class makes no kind of list of it.
   - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'Group QtTaskTree::Forever::operator Group() const': an operator
@@ -116,28 +118,6 @@ class Forever(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QList[QtTaskTree.GroupItem])
-  def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
-    """
-    Notes what was given, for Qt's 'QtTaskTree::Forever::Forever(const
-    GroupItems &children)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qttasktree-forever.html#Forever
-
-    Parameters
-    ----------
-
-    children : QList[QtTaskTree.GroupItem]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  QtTaskTree::Forever::Forever(const GroupItems &children)
-    self._noteCreation(Forever, lambda: Rituals.call(
-        'ritual_ZN10QtTaskTree7ForeverC1ERK5QListINS_9GroupItemEE',
-        self._valueOf(children),
-    ))
 
   @overload(THIS)
   def __init__(self, other: Forever) -> None:

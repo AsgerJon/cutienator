@@ -1329,6 +1329,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     from . import QTextLine
     return QTextLine._cuteOwning(address)
 
+  @overload(QPainter, QPointF)
+  @overload(NoneType, QPointF)
   @overload(QPainter, QPointF, QList[FormatRange])
   @overload(NoneType, QPointF, QList[FormatRange])
   @overload(QPainter, QPointF, QList[FormatRange], QRectF)
@@ -1337,7 +1339,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       self,
       p: Optional[QPainter],
       pos: QPointF,
-      selections: QList[FormatRange],
+      selections: Optional[QList[FormatRange]] = None,
       clip: Optional[QRectF] = None,
   ) -> None:
     """
@@ -1357,10 +1359,11 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
-    selections : QList[FormatRange]
+    selections : Optional[QList[FormatRange]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QTextLayout.FormatRange]()' is then passed on.
 
     clip : Optional[QRectF]
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -1368,6 +1371,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextLayout::draw(QPainter *p, const QPointF &pos, const
     #      QList<FormatRange> &selections, const QRectF &clip) const
+    if selections is None:
+      selections = QList[QTextLayout.FormatRange]()
     if clip is None:
       from ..QtCore import QRectF
       clip = QRectF()

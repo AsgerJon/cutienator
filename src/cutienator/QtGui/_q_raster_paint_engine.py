@@ -24,7 +24,7 @@ from ..QtCore import Qt, QList
 from . import QPaintEngine, QPaintEngineEx
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF
   from . import QBrush, QClipData, QColor, QFixedPoint, QFontEngine, QImage
@@ -77,7 +77,7 @@ class QRasterPaintEngine(QPaintEngineEx):
   -----------
 
   Every function of Qt's QRasterPaintEngine that has a ritual and that Python
-  can call so far, 52 names in all: 'd_func', 'begin', 'end', 'penChanged',
+  can call so far, 53 names in all: 'd_func', 'begin', 'end', 'penChanged',
   'brushChanged', 'brushOriginChanged', 'opacityChanged',
   'compositionModeChanged', 'renderHintsChanged', 'transformChanged',
   'clipEnabledChanged', 'setState', 'createState', 'state', 'updateBrush',
@@ -85,10 +85,11 @@ class QRasterPaintEngine(QPaintEngineEx):
   'drawEllipse', 'fillRect', 'drawRects', 'drawPixmap', 'drawImage',
   'drawTiledPixmap', 'drawTextItem', 'drawLines', 'drawPoints', 'stroke',
   'fill', 'clip', 'clipData', 'drawStaticTextItem', 'drawCachedGlyphs',
-  'clipType', 'clipBoundingRect', 'rasterBuffer', 'type', 'coordinateOffset',
-  'requiresPretransformedGlyphPositions', 'shouldDrawCachedGlyphs', 'init',
-  'drawBitmap', 'setClipRectInDeviceCoords', 'toNormalizedFillRect',
-  'ensureBrush', 'ensurePen', 'updateOutlineMapper', 'ensureOutlineMapper',
+  'clipType', 'clipBoundingRect', 'rasterBuffer', 'alphaPenBlt', 'type',
+  'coordinateOffset', 'requiresPretransformedGlyphPositions',
+  'shouldDrawCachedGlyphs', 'init', 'drawBitmap',
+  'setClipRectInDeviceCoords', 'toNormalizedFillRect', 'ensureBrush',
+  'ensurePen', 'updateOutlineMapper', 'ensureOutlineMapper',
   'updateRasterState', 'ensureRasterState'. It can be made from Python, in 2
   ways; see '__init__'.
 
@@ -103,9 +104,6 @@ class QRasterPaintEngine(QPaintEngineEx):
   - Qt's 'const QRasterPaintEngineState *QRasterPaintEngine::state() const':
     takes in Python what 'QRasterPaintEngineState
     *QRasterPaintEngine::state()' takes.
-  - Qt's 'void QRasterPaintEngine::alphaPenBlt(const void *src, int bpl, int
-    depth, int rx, int ry, int w, int h, bool useGammaCorrection)': names
-    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -118,9 +116,6 @@ class QRasterPaintEngine(QPaintEngineEx):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRasterPaintEngine.
-  - Each name of Qt's QRasterPaintEngine that has no cute function yet,
-    'alphaPenBlt', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QRasterPaintEngine, each a class in here as
@@ -1789,14 +1784,14 @@ class QRasterPaintEngine(QPaintEngineEx):
           'TextItem')
     self.uglySide.call(ritual, self._addressOf(textItem))
 
-  @overload(int, list, QFixedPoint, QFontEngine)
-  @overload(int, list, QFixedPoint, NoneType)
-  @overload(int, list, NoneType, QFontEngine)
-  @overload(int, list, NoneType, NoneType)
+  @overload(int, object, QFixedPoint, QFontEngine)
+  @overload(int, object, QFixedPoint, NoneType)
+  @overload(int, object, NoneType, QFontEngine)
+  @overload(int, object, NoneType, NoneType)
   def drawCachedGlyphs(
       self,
       numGlyphs: int,
-      glyphs: list,
+      glyphs: object,
       positions: Optional[QFixedPoint],
       fontEngine: Optional[QFontEngine],
   ) -> bool:
@@ -1814,9 +1809,12 @@ class QRasterPaintEngine(QPaintEngineEx):
     numGlyphs : int
       Passed on as it is.
 
-    glyphs : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     positions : Optional[QFixedPoint]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1828,7 +1826,7 @@ class QRasterPaintEngine(QPaintEngineEx):
     """
     #  bool QRasterPaintEngine::drawCachedGlyphs(int numGlyphs, const glyph_t
     #      *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)
-    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    glyphs = self._memoryOf(glyphs, ctypes.c_uint, False)
     ritual = (
         'ritual_ZN18QRasterPaintEngine16drawCachedGlyphsEiPKjPK11QFixedPoin'
         'tP11QFontEngine')
@@ -1838,7 +1836,7 @@ class QRasterPaintEngine(QPaintEngineEx):
           'edPointP11QFontEngine')
     return self.uglySide.call(
         ritual,
-        numGlyphs, ctypes.addressof(glyphs), self._addressOf(positions),
+        numGlyphs, glyphs[0], self._addressOf(positions),
         self._addressOf(fontEngine),
     )
 
@@ -1862,6 +1860,63 @@ class QRasterPaintEngine(QPaintEngineEx):
     )
     from . import QRasterBuffer
     return QRasterBuffer._cuteAt(address)
+
+  @overload(object, int, int, int, int, int, int, bool)
+  def alphaPenBlt(
+      self,
+      src: object,
+      bpl: int,
+      depth: int,
+      rx: int,
+      ry: int,
+      w: int,
+      h: int,
+      useGammaCorrection: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QRasterPaintEngine::alphaPenBlt(const void *src, int
+    bpl, int depth, int rx, int ry, int w, int h, bool useGammaCorrection)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengine.html#alphaPenBlt
+
+    Parameters
+    ----------
+
+    src : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    bpl : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    rx : int
+      Passed on as it is.
+
+    ry : int
+      Passed on as it is.
+
+    w : int
+      Passed on as it is.
+
+    h : int
+      Passed on as it is.
+
+    useGammaCorrection : bool
+      Passed on as it is.
+    """
+    #  void QRasterPaintEngine::alphaPenBlt(const void *src, int bpl, int
+    #      depth, int rx, int ry, int w, int h, bool useGammaCorrection)
+    src = self._memoryOf(src, None, False)
+    self.uglySide.call(
+        'ritual_ZN18QRasterPaintEngine11alphaPenBltEPKviiiiiib',
+        src[0], bpl, depth, rx, ry, w, h, useGammaCorrection,
+    )
 
   def init(self) -> None:
     """
@@ -2044,16 +2099,3 @@ class QRasterPaintEngine(QPaintEngineEx):
     """
     #  void QRasterPaintEngine::ensureRasterState()
     self.uglySide.call('ritual_ZN18QRasterPaintEngine17ensureRasterStateEv')
-
-  @staticmethod
-  def alphaPenBlt(*__, **_) -> Never:
-    """
-    Qt's 'void QRasterPaintEngine::alphaPenBlt(const void *src, int bpl, int
-    depth, int rx, int ry, int w, int h, bool useGammaCorrection)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRasterPaintEngine.alphaPenBlt' has no cute function yet. Qt's "
-        "'void QRasterPaintEngine::alphaPenBlt(const void *src, int bpl, "
-        "int depth, int rx, int ry, int w, int h, bool "
-        "useGammaCorrection)': names 'void', which has no cute class yet.")

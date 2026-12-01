@@ -21,14 +21,19 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteNum
 from ..occult import Rituals
+from . import QQC2
 
 
-class QStyleOptionMenuItem(CuteMixin, metaclass=MetaCute):
+class QStyleOptionMenuItem(QQC2.QStyleOption):
   """
   The cute side of Qt's QQC2::QStyleOptionMenuItem: a plain Python object
   standing in front of one C++ QQC2::QStyleOptionMenuItem.
+
+  It is built on the cute 'QQC2::QStyleOption', as Qt's
+  QQC2::QStyleOptionMenuItem is built on Qt's QQC2::QStyleOption, and has
+  everything that class has.
 
   C++ hands a QQC2::QStyleOptionMenuItem around as a copy, so every C++
   QQC2::QStyleOptionMenuItem behind a cute one is Python's own: it is

@@ -132,6 +132,15 @@ class QQuick3DSpatialSound(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSpatialSound'
+  #  The signals Qt declares in QQuick3DSpatialSound, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'volumeChanged', 'distanceModelChanged',
+      'sizeChanged', 'distanceCutoffChanged', 'manualAttenuationChanged',
+      'occlusionIntensityChanged', 'directivityChanged',
+      'directivityOrderChanged', 'nearFieldGainChanged', 'loopsChanged',
+      'autoPlayChanged',
+  )
 
   #  A C++ QQuick3DSpatialSound Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

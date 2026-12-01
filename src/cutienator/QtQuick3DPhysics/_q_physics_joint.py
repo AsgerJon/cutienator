@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -53,17 +54,18 @@ class QPhysicsJoint(QObject):
   -----------
 
   Every function of Qt's QPhysicsJoint that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'bodyA', 'setBodyA',
+  call so far, 24 names in all: 'metaObject', 'tr', 'bodyA', 'setBodyA',
   'bodyB', 'setBodyB', 'positionA', 'setPositionA', 'positionB',
   'setPositionB', 'orientationA', 'setOrientationA', 'orientationB',
-  'setOrientationB', 'updatePhysXBackend', 'bodyAChanged', 'bodyBChanged',
-  'positionAChanged', 'positionBChanged', 'orientationAChanged',
-  'orientationBChanged', 'setJointProperties', 'onBodyDestroyed'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QPhysicsJoint that Python can read are
-  attributes, 8 in all: 'm_bodyA', 'm_bodyB', 'm_positionA', 'm_positionB',
-  'm_orientationA', 'm_orientationB', 'm_needsRebuild', 'm_dirtyProperties';
-  see the section 'NAMESPACE'.
+  'setOrientationB', 'updatePhysXBackend', 'getPhysXBackend', 'bodyAChanged',
+  'bodyBChanged', 'positionAChanged', 'positionBChanged',
+  'orientationAChanged', 'orientationBChanged', 'setJointProperties',
+  'onBodyDestroyed'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QPhysicsJoint that Python can read are attributes, 9 in all: 'm_bodyA',
+  'm_bodyB', 'm_positionA', 'm_positionB', 'm_orientationA',
+  'm_orientationB', 'm_joint', 'm_needsRebuild', 'm_dirtyProperties'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,14 +78,12 @@ class QPhysicsJoint(QObject):
     inner workings.
   - Qt's 'QPhysicsJoint::~QPhysicsJoint()': the destructor: Python never
     removes a C++ QPhysicsJoint.
-  - Qt's 'physx::PxJoint *QPhysicsJoint::getPhysXBackend() const': gives
-    'physx::PxJoint', which has no cute class yet.
   - Qt's 'physx::PxJoint *QPhysicsJoint::createPhysxJoint(physx::PxRigidActor
     *actorA, physx::PxRigidActor *actorB, const physx::PxTransform &trfA,
-    const physx::PxTransform &trfB)': names 'physx::PxRigidActor', which has
+    const physx::PxTransform &trfB)': names 'physx::PxTransform', which has
     no cute class yet.
-  - Qt's 'reads the data member physx::PxJoint * QPhysicsJoint::m_joint':
-    gives 'physx::PxJoint', which has no cute class yet.
+  - Qt's 'writes the data member physx::PxJoint * QPhysicsJoint::m_joint': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -107,9 +107,21 @@ class QPhysicsJoint(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPhysicsJoint that has no cute function yet,
-    '__init__', 'createPhysxJoint', 'getPhysXBackend', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createPhysxJoint', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QPhysicsJoint, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QPhysicsJoint::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +177,12 @@ class QPhysicsJoint(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPhysicsJoint'
+  #  The signals Qt declares in QPhysicsJoint, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'bodyAChanged', 'bodyBChanged', 'positionAChanged', 'positionBChanged',
+      'orientationAChanged', 'orientationBChanged',
+  )
 
   #  A C++ QPhysicsJoint Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -212,6 +230,7 @@ class QPhysicsJoint(QObject):
   m_positionB = Field()
   m_orientationA = Field()
   m_orientationB = Field()
+  m_joint = Field()
   m_needsRebuild = Field()
   m_dirtyProperties = Field()
 
@@ -294,6 +313,14 @@ class QPhysicsJoint(QObject):
     )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteInside(address, self)
+
+  @m_joint.GET
+  def _getM_joint(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxJoint * QPhysicsJoint::m_joint'.
+    """
+    #  reads the data member physx::PxJoint * QPhysicsJoint::m_joint
+    return self.uglySide.call('ritual_get_13QPhysicsJoint7m_joint')
 
   @m_needsRebuild.GET
   def _getM_needsRebuild(self) -> bool:
@@ -434,6 +461,22 @@ class QPhysicsJoint(QObject):
     address = self.uglySide.call('ritual_ZNK13QPhysicsJoint12orientationBEv')
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
+
+  def getPhysXBackend(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxJoint *QPhysicsJoint::getPhysXBackend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qphysicsjoint.html#getPhysXBackend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxJoint *', as a number; None when
+      Qt gave back no address.
+    """
+    #  physx::PxJoint *QPhysicsJoint::getPhysXBackend() const
+    return self.uglySide.call('ritual_ZNK13QPhysicsJoint15getPhysXBackendEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -826,7 +869,7 @@ class QPhysicsJoint(QObject):
     """
     Qt's 'physx::PxJoint *QPhysicsJoint::createPhysxJoint(physx::PxRigidActor
     *actorA, physx::PxRigidActor *actorB, const physx::PxTransform &trfA,
-    const physx::PxTransform &trfB)': names 'physx::PxRigidActor', which has
+    const physx::PxTransform &trfB)': names 'physx::PxTransform', which has
     no cute class yet.
     """
     raise NotImplementedError(
@@ -834,19 +877,8 @@ class QPhysicsJoint(QObject):
         "'physx::PxJoint "
         "*QPhysicsJoint::createPhysxJoint(physx::PxRigidActor *actorA, "
         "physx::PxRigidActor *actorB, const physx::PxTransform &trfA, const "
-        "physx::PxTransform &trfB)': names 'physx::PxRigidActor', which has "
+        "physx::PxTransform &trfB)': names 'physx::PxTransform', which has "
         "no cute class yet.")
-
-  @staticmethod
-  def getPhysXBackend(*__, **_) -> Never:
-    """
-    Qt's 'physx::PxJoint *QPhysicsJoint::getPhysXBackend() const': gives
-    'physx::PxJoint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPhysicsJoint.getPhysXBackend' has no cute function yet. Qt's "
-        "'physx::PxJoint *QPhysicsJoint::getPhysXBackend() const': gives "
-        "'physx::PxJoint', which has no cute class yet.")
 
 
 #  Qt's 'QList<QPhysicsJoint *>': the list of QPhysicsJoint, which

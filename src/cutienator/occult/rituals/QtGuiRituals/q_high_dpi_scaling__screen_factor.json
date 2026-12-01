@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qhighdpiscaling_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QHighDpiScaling12ScreenFactorC1E7QStringd": [
+      "address", "text", "double"
+    ],
+    "ritual_get_15QHighDpiScaling12ScreenFactor4name": ["text", "address"],
+    "ritual_set_15QHighDpiScaling12ScreenFactor4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QHighDpiScaling12ScreenFactor6factor": [
+      "double", "address"
+    ],
+    "ritual_set_15QHighDpiScaling12ScreenFactor6factor": [
+      "nothing", "address", "double"
+    ]
+  }
+}

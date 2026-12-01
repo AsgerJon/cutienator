@@ -25,12 +25,13 @@ from . import Q3DInputHandlerPrivate, QAbstract3DInputHandlerPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QPoint
+  from ..QtCore import QMetaObject, QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
+  QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,11 +51,11 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
   -----------
 
   Every function of Qt's QTouch3DInputHandlerPrivate that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject',
-  'handlePinchZoom', 'handleTapAndHold'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QTouch3DInputHandlerPrivate that Python can read are
-  attributes, 5 in all: 'q_ptr', 'm_holdTimer', 'm_inputState',
+  that Python can call so far, 4 names in all: 'metaObject',
+  'handlePinchZoom', 'handleTapAndHold', 'handleRotation'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QTouch3DInputHandlerPrivate that Python can
+  read are attributes, 5 in all: 'q_ptr', 'm_holdTimer', 'm_inputState',
   'm_startHoldPos', 'm_touchHoldPos'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -70,9 +71,9 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 2 not a gap; 2 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  leans on 'QTouch3DInputHandlerPrivate.
+  5 of the 12 functions Qt declares: 2 not a gap; 2 leans on
+  'QTouch3DInputHandlerPrivate; 1 Qt's library has no name for it, and its
+  code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -89,8 +90,8 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QTouch3DInputHandlerPrivate that has no cute function
-    yet, '__init__', 'handleRotation', 'handleSelection', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'handleSelection', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,20 +407,28 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
         'ritual_ZN27QTouch3DInputHandlerPrivate16handleTapAndHoldEv',
     )
 
-  @staticmethod
-  def handleRotation(*__, **_) -> Never:
+  @overload(QPointF)
+  def handleRotation(self, position: QPointF) -> None:
     """
-    Qt's 'void QTouch3DInputHandlerPrivate::handleRotation(const QPointF
-    &position)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    't3ihRotationSpeed'.
+    Calls Qt's 'void QTouch3DInputHandlerPrivate::handleRotation(const
+    QPointF &position)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtouch3dinputhandlerprivate.html#handleRotation
+
+    Parameters
+    ----------
+
+    position : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QTouch3DInputHandlerPrivate.handleRotation' has no cute function "
-        "yet. Qt's 'void QTouch3DInputHandlerPrivate::handleRotation(const "
-        "QPointF &position)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 't3ihRotationSpeed'.")
+    #  void QTouch3DInputHandlerPrivate::handleRotation(const QPointF
+    #      &position)
+    self.uglySide.call(
+        'ritual_ZN27QTouch3DInputHandlerPrivate14handleRotationERK7QPointF',
+        self._valueOf(position, 'QPointF'),
+    )
 
   @staticmethod
   def handleSelection(*__, **_) -> Never:

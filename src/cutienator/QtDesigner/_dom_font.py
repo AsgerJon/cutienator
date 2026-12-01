@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -86,6 +87,25 @@ class DomFont(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomFont.
   """
+
+  #  The enums Qt writes inside DomFont, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """The enum 'DomFont::Child' of Qt, with the 12 names Qt gives in it."""
+
+    Family = Kee[int](1)
+    PointSize = Kee[int](2)
+    Weight = Kee[int](4)
+    Italic = Kee[int](8)
+    Bold = Kee[int](16)
+    Underline = Kee[int](32)
+    StrikeOut = Kee[int](64)
+    Antialiasing = Kee[int](128)
+    StyleStrategy = Kee[int](256)
+    Kerning = Kee[int](512)
+    HintingPreference = Kee[int](1024)
+    FontWeight = Kee[int](2048)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

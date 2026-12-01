@@ -20,10 +20,18 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from ..QtCore import QAtomicInt
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QAtomicInt = WAIT['QAtomicInt']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,25 +52,22 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
 
   Every function of Qt's Qt3DCore::SyncTaskRunnable that has a ritual and
   that Python can call so far, 8 names in all: 'isRequired', 'run',
-  'setPooler', 'setReserved', 'reserved', 'id', 'setId', 'type'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's Qt3DCore::SyncTaskRunnable that Python
-  can read are attributes, 4 in all: 'm_atomicCount', 'm_pooler',
-  'm_reserved', 'm_id'; see the section 'NAMESPACE'.
+  'setPooler', 'setReserved', 'reserved', 'id', 'setId', 'type'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::SyncTaskRunnable that Python can read are attributes, 6 in all:
+  'm_func', 'm_arg', 'm_atomicCount', 'm_pooler', 'm_reserved', 'm_id'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Qt3DCore::SyncTaskRunnable::SyncTaskRunnable(
-    QAbstractAspectJobManager::JobFunction func, void *arg, QAtomicInt
-    *atomicCount)': takes a type Python has no way to hand over yet.
   - Qt's 'Qt3DCore::SyncTaskRunnable::~SyncTaskRunnable()': the destructor:
     Python never removes a C++ Qt3DCore::SyncTaskRunnable.
-  - Qt's 'reads the data member QAbstractAspectJobManager::JobFunction
-    Qt3DCore::SyncTaskRunnable::m_func': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void * Qt3DCore::SyncTaskRunnable::m_arg':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member QAbstractAspectJobManager::JobFunction
+    Qt3DCore::SyncTaskRunnable::m_func': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member void * Qt3DCore::SyncTaskRunnable::m_arg': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,9 +80,6 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::SyncTaskRunnable.
-  - Each name of Qt's Qt3DCore::SyncTaskRunnable that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +109,8 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_func = Field()
+  m_arg = Field()
   m_atomicCount = Field()
   m_pooler = Field()
   m_reserved = Field()
@@ -117,6 +121,26 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_func.GET
+  def _getM_func(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAbstractAspectJobManager::JobFunction
+    Qt3DCore::SyncTaskRunnable::m_func'.
+    """
+    #  reads the data member QAbstractAspectJobManager::JobFunction
+    #      Qt3DCore::SyncTaskRunnable::m_func
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore16SyncTaskRunnable6m_func',
+    )
+
+  @m_arg.GET
+  def _getM_arg(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * Qt3DCore::SyncTaskRunnable::m_arg'.
+    """
+    #  reads the data member void * Qt3DCore::SyncTaskRunnable::m_arg
+    return self.uglySide.call('ritual_get_8Qt3DCore16SyncTaskRunnable5m_arg')
 
   @m_atomicCount.GET
   def _getM_atomicCount(self) -> Optional[QAtomicInt]:
@@ -340,19 +364,51 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int, object, QAtomicInt)
+  @overload(int, object, NoneType)
+  @overload(NoneType, object, QAtomicInt)
+  @overload(NoneType, object, NoneType)
+  def __init__(
+      self,
+      func: Optional[int],
+      arg: object,
+      atomicCount: Optional[QAtomicInt],
+  ) -> None:
     """
-    Qt's 'Qt3DCore::SyncTaskRunnable::SyncTaskRunnable(
+    Notes what was given, for Qt's
+    'Qt3DCore::SyncTaskRunnable::SyncTaskRunnable(
     QAbstractAspectJobManager::JobFunction func, void *arg, QAtomicInt
-    *atomicCount)': takes a type Python has no way to hand over yet.
+    *atomicCount)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-synctaskrunnable.html#SyncTaskRunnable
+
+    Parameters
+    ----------
+
+    func : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    arg : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    atomicCount : Optional[QAtomicInt]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.SyncTaskRunnable.__init__' has no cute function yet. "
-        "Qt's "
-        "'Qt3DCore::SyncTaskRunnable::SyncTaskRunnable(QAbstractAspectJobMan"
-        "ager::JobFunction func, void *arg, QAtomicInt *atomicCount)': "
-        "takes a type Python has no way to hand over yet.")
+    #  Qt3DCore::SyncTaskRunnable::SyncTaskRunnable(
+    #      QAbstractAspectJobManager::JobFunction func, void *arg, QAtomicInt
+    #      *atomicCount)
+    arg = self._memoryOf(arg, None, True)
+    self._noteCreation(SyncTaskRunnable, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore16SyncTaskRunnableC1EPFvPvES1_P10QAtomicInt',
+        func, arg[0], self._addressOf(atomicCount),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

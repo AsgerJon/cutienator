@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +57,9 @@ class QHelpEngineCore(QObject):
   'setAutoSaveFilter', 'autoSaveFilter', 'setUsesFilterEngine',
   'usesFilterEngine', 'setupStarted', 'setupFinished', 'warning',
   'currentFilterChanged', 'readersAboutToBeInvalidated'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QHelpEngineCore
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,11 +84,9 @@ class QHelpEngineCore(QObject):
     Python has no way to take yet.
   - Qt's 'QFuture<QStringList> QHelpEngineCore::requestIndex(const QString
     &filter) const': gives a type Python has no way to take yet.
-  - Qt's 'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
-    *helpEngineCorePrivate, QObject *parent)': names
-    'QHelpEngineCorePrivate', which has no cute class yet.
-  - Qt's 'reads the data member QHelpEngineCorePrivate * QHelpEngineCore::d':
-    gives 'QHelpEngineCorePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QHelpEngineCorePrivate *
+    QHelpEngineCore::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -228,6 +229,12 @@ class QHelpEngineCore(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpEngineCore'
+  #  The signals Qt declares in QHelpEngineCore, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'setupStarted', 'setupFinished', 'warning', 'currentFilterChanged',
+      'readersAboutToBeInvalidated',
+  )
 
   #  A C++ QHelpEngineCore Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -239,12 +246,26 @@ class QHelpEngineCore(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpEngineCore, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QHelpEngineCorePrivate * QHelpEngineCore::d'.
+    """
+    #  reads the data member QHelpEngineCorePrivate * QHelpEngineCore::d
+    return self.uglySide.call('ritual_get_15QHelpEngineCore1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -847,6 +868,43 @@ class QHelpEngineCore(QObject):
     self._noteCreation(QHelpEngineCore, lambda: Rituals.call(
         'ritual_ZN15QHelpEngineCoreC1ERK7QStringP7QObject',
         collectionFile, self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      helpEngineCorePrivate: Optional[int],
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
+    *helpEngineCorePrivate, QObject *parent)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpenginecore.html#QHelpEngineCore
+
+    Parameters
+    ----------
+
+    helpEngineCorePrivate : Optional[int]
+      The address of a 'QHelpEngineCorePrivate', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
+    #      *helpEngineCorePrivate, QObject *parent)
+    self._noteCreation(QHelpEngineCore, lambda: Rituals.call(
+        'ritual_ZN15QHelpEngineCoreC1EP22QHelpEngineCorePrivateP7QObject',
+        helpEngineCorePrivate, self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -169,9 +169,14 @@ void ritual_ZN18QGrpcCommonOptionsD1Ev(QGrpcCommonOptions *self) {
 //  std::optional<std::chrono::milliseconds>
 //      QGrpcCommonOptions::deadlineTimeout() const
 extern "C" Q_DECL_EXPORT
-std::optional<std::chrono::milliseconds> *ritual_ZNK18QGrpcCommonOptions15deadlineTimeoutEv(
+long long *ritual_ZNK18QGrpcCommonOptions15deadlineTimeoutEv(
     const QGrpcCommonOptions *self) {
-  return new std::optional<std::chrono::milliseconds>(
+  static thread_local long long held;
+  return [](const std::optional<std::chrono::milliseconds> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(given->count());
+    return &held;
+  }(
       self->deadlineTimeout());
 }
 
@@ -266,9 +271,15 @@ bool ritual_ZNK18QGrpcCommonOptions16containsMetadataE14QByteArrayViewS0_(
 
 //  std::optional<bool> QGrpcCommonOptions::filterServerMetadata() const
 extern "C" Q_DECL_EXPORT
-std::optional<bool> *ritual_ZNK18QGrpcCommonOptions20filterServerMetadataEv(
+bool *ritual_ZNK18QGrpcCommonOptions20filterServerMetadataEv(
     const QGrpcCommonOptions *self) {
-  return new std::optional<bool>(self->filterServerMetadata());
+  static thread_local bool held;
+  return [](const std::optional<bool> &given) -> bool * {
+    if (!given) return nullptr;
+    held = static_cast<bool>(*given);
+    return &held;
+  }(
+      self->filterServerMetadata());
 }
 
 //  void QGrpcCommonOptions::setFilterServerMetadata(bool value)
@@ -282,9 +293,15 @@ void ritual_ZN18QGrpcCommonOptions23setFilterServerMetadataEb(
 //  std::optional<quint64> QGrpcCommonOptions::maximumReceiveMessageSize()
 //      const
 extern "C" Q_DECL_EXPORT
-std::optional<quint64> *ritual_ZNK18QGrpcCommonOptions25maximumReceiveMessageSizeEv(
+unsigned long long *ritual_ZNK18QGrpcCommonOptions25maximumReceiveMessageSizeEv(
     const QGrpcCommonOptions *self) {
-  return new std::optional<quint64>(self->maximumReceiveMessageSize());
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->maximumReceiveMessageSize());
 }
 
 //  void QGrpcCommonOptions::setMaximumReceiveMessageSize(quint64 size)
@@ -298,9 +315,14 @@ void ritual_ZN18QGrpcCommonOptions28setMaximumReceiveMessageSizeEy(
 //  std::optional<QtGrpc::CompressionAlgorithm>
 //      QGrpcCommonOptions::requestCompression() const
 extern "C" Q_DECL_EXPORT
-std::optional<QtGrpc::CompressionAlgorithm> *ritual_ZNK18QGrpcCommonOptions18requestCompressionEv(
+long long *ritual_ZNK18QGrpcCommonOptions18requestCompressionEv(
     const QGrpcCommonOptions *self) {
-  return new std::optional<QtGrpc::CompressionAlgorithm>(
+  static thread_local long long held;
+  return [](const std::optional<QtGrpc::CompressionAlgorithm> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       self->requestCompression());
 }
 

@@ -56,7 +56,7 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   'placeBelowSibling', 'placeAboveParent', 'placeBelowParent', 'raise_',
   'lower'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QWaylandQuickItemPrivate that Python can read are
-  attributes, 15 in all: 'texProviderConnection', 'paintEnabled',
+  attributes, 16 in all: 'provider', 'texProviderConnection', 'paintEnabled',
   'touchEventsEnabled', 'inputEventsEnabled', 'isDragging', 'newTexture',
   'focusOnClick', 'belowParent', 'paintByProvider', 'hoverPos', 'lastMatrix',
   'connectedWindow', 'connectedOutput', 'origin', 'touchingSeats'; see the
@@ -68,9 +68,9 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QWaylandQuickItem *QWaylandQuickItemPrivate::q_func() const':
     takes in Python what 'QWaylandQuickItem
     *QWaylandQuickItemPrivate::q_func()' takes.
-  - Qt's 'reads the data member QWaylandSurfaceTextureProvider *
-    QWaylandQuickItemPrivate::provider': gives
-    'QWaylandSurfaceTextureProvider', which has no cute class yet.
+  - Qt's 'writes the data member QWaylandSurfaceTextureProvider *
+    QWaylandQuickItemPrivate::provider': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -168,6 +168,7 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  provider = Field()
   texProviderConnection = Field()
   paintEnabled = Field()
   touchEventsEnabled = Field()
@@ -189,6 +190,18 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @provider.GET
+  def _getProvider(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QWaylandSurfaceTextureProvider *
+    QWaylandQuickItemPrivate::provider'.
+    """
+    #  reads the data member QWaylandSurfaceTextureProvider *
+    #      QWaylandQuickItemPrivate::provider
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate8provider',
+    )
 
   @texProviderConnection.GET
   def _getTexProviderConnection(self) -> QMetaObject.Connection:

@@ -72,10 +72,10 @@ int ritual_ZNK19QtMultimediaPrivate17QSoundEffectVoice14loopsRemainingEv(
 extern "C" Q_DECL_EXPORT
 std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> *ritual_ZNK19QtMultimediaPrivate17QSoundEffectVoice5cloneESt8optionalI12QAudioFormatE(
     const QtMultimediaPrivate::QSoundEffectVoice *self,
-    const std::optional<QAudioFormat> *newEngineFormat) {
+    const QAudioFormat *newEngineFormat) {
   return new std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice>(
       self->clone(
-          *newEngineFormat));
+          newEngineFormat ? std::optional<QAudioFormat>(*newEngineFormat) : std::optional<QAudioFormat>()));
 }
 
 //  a std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> a ritual of

@@ -728,6 +728,10 @@ class CuteSpace(BaseSpace):
       #  which builds the dispatcher again.
       CuteSpace.makeLateClasses(owner, methodName)
       dispatcher = owner.__dict__[methodName]
+      #  At the name of a signal of Qt stands its 'Signal', which emits
+      #  through the function built there.
+      dispatcher = getattr(dispatcher, 'getEmitFunction', lambda: (
+          dispatcher))() or dispatcher
       if doorKind is staticmethod:
         receiver, given = owner, args
       else:

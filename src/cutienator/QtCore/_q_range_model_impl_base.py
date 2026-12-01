@@ -52,9 +52,9 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRangeModelImplBase that has a ritual and that
-  Python can call so far, 37 names in all: 'roleNames', 'getImplementation',
-  'persistentIndexList', 'changePersistentIndex', 'dataChanged',
-  'beginResetModel', 'endResetModel', 'beginInsertColumns',
+  Python can call so far, 38 names in all: 'roleNames', 'getImplementation',
+  'createIndex', 'persistentIndexList', 'changePersistentIndex',
+  'dataChanged', 'beginResetModel', 'endResetModel', 'beginInsertColumns',
   'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns',
   'beginMoveColumns', 'endMoveColumns', 'beginInsertRows', 'endInsertRows',
   'beginRemoveRows', 'endRemoveRows', 'beginMoveRows', 'endMoveRows',
@@ -74,8 +74,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     *QRangeModelImplBase::getImplementation(const QRangeModel *model)': takes
     in Python what 'QRangeModelImplBase
     *QRangeModelImplBase::getImplementation(QRangeModel *model)' takes.
-  - Qt's 'QModelIndex QRangeModelImplBase::createIndex(int row, int column,
-    const void *ptr) const': names 'void', which has no cute class yet.
   - Qt's 'const QAbstractItemModel &QRangeModelImplBase::itemModel() const':
     takes in Python what 'QAbstractItemModel
     &QRangeModelImplBase::itemModel()' takes.
@@ -103,13 +101,13 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QRangeModelImplBase that has no cute function yet,
     'adjustSupportedDragActions', 'adjustSupportedDropActions',
     'blockDataChangedDispatch', 'canDropMimeData', 'clearItemData',
-    'columnCount', 'createIndex', 'data', 'dropMimeData', 'flags',
-    'headerData', 'index', 'insertColumns', 'insertRows', 'interfaceVersion',
-    'invalidateCaches', 'itemData', 'match', 'mimeData', 'mimeTypes',
-    'moveColumns', 'moveRows', 'multiData', 'parent', 'removeColumns',
-    'removeRows', 'rowCount', 'setAutoConnectPolicy', 'setData',
-    'setHeaderData', 'setItemData', 'sibling', 'sort', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'columnCount', 'data', 'dropMimeData', 'flags', 'headerData', 'index',
+    'insertColumns', 'insertRows', 'interfaceVersion', 'invalidateCaches',
+    'itemData', 'match', 'mimeData', 'mimeTypes', 'moveColumns', 'moveRows',
+    'multiData', 'parent', 'removeColumns', 'removeRows', 'rowCount',
+    'setAutoConnectPolicy', 'setData', 'setHeaderData', 'setItemData',
+    'sibling', 'sort', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QRangeModelImplBase, each a class in here as
@@ -763,6 +761,53 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     )
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
+
+  @overload(int, int)
+  @overload(int, int, object)
+  def createIndex(
+      self,
+      row: int,
+      column: int,
+      ptr: object = None,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QRangeModelImplBase::createIndex(int row, int
+    column, const void *ptr) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodelimplbase.html#createIndex
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QRangeModelImplBase::createIndex(int row, int column,
+    #      const void *ptr) const
+    ptr = self._memoryOf(ptr, None, False)
+    address = self.uglySide.call(
+        'ritual_ZNK19QRangeModelImplBase11createIndexEiiPKv',
+        row, column, ptr[0],
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   def persistentIndexList(self) -> QList[QModelIndex]:
     """
@@ -1495,18 +1540,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def createIndex(*__, **_) -> Never:
-    """
-    Qt's 'QModelIndex QRangeModelImplBase::createIndex(int row, int column,
-    const void *ptr) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRangeModelImplBase.createIndex' has no cute function yet. Qt's "
-        "'QModelIndex QRangeModelImplBase::createIndex(int row, int column, "
-        "const void *ptr) const': names 'void', which has no cute class yet."
-    )
 
   @staticmethod
   def data(*__, **_) -> Never:

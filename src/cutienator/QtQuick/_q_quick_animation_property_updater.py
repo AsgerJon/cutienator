@@ -26,6 +26,8 @@ from ..QtCore import QList
 from . import QQuickBulkValueUpdater
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -54,9 +56,10 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   Every function of Qt's QQuickAnimationPropertyUpdater that has a ritual and
   that Python can call so far, 2 names in all: 'setValue', 'debugUpdater'. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QQuickAnimationPropertyUpdater that Python can read are attributes, 6
-  in all: 'actions', 'interpolatorType', 'prevInterpolatorType', 'reverse',
-  'fromIsSourced', 'fromIsDefined'; see the section 'NAMESPACE'.
+  Qt's QQuickAnimationPropertyUpdater that Python can read are attributes, 8
+  in all: 'actions', 'interpolatorType', 'interpolator',
+  'extendedInterpolator', 'prevInterpolatorType', 'reverse', 'fromIsSourced',
+  'fromIsDefined'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +67,13 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   - Qt's 'QQuickAnimationPropertyUpdater::~QQuickAnimationPropertyUpdater()':
     the destructor: Python removes its C++ QQuickAnimationPropertyUpdater by
     it, and has no other use for it.
-  - Qt's 'reads the data member QVariantAnimation::Interpolator
-    QQuickAnimationPropertyUpdater::interpolator': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member
+  - Qt's 'writes the data member QVariantAnimation::Interpolator
+    QQuickAnimationPropertyUpdater::interpolator': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member
     QQuickPropertyAnimationPrivate::ExtendedInterpolator
-    QQuickAnimationPropertyUpdater::extendedInterpolator': gives a type
-    Python has no way to take yet.
+    QQuickAnimationPropertyUpdater::extendedInterpolator': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -120,6 +123,8 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   #  be changed has no function writing it, and writing it is refused.
   actions = Field()
   interpolatorType = Field()
+  interpolator = Field()
+  extendedInterpolator = Field()
   prevInterpolatorType = Field()
   reverse = Field()
   fromIsSourced = Field()
@@ -158,6 +163,32 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
     #      QQuickAnimationPropertyUpdater::interpolatorType
     return self.uglySide.call(
         'ritual_get_30QQuickAnimationPropertyUpdater16interpolatorType',
+    )
+
+  @interpolator.GET
+  def _getInterpolator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVariantAnimation::Interpolator
+    QQuickAnimationPropertyUpdater::interpolator'.
+    """
+    #  reads the data member QVariantAnimation::Interpolator
+    #      QQuickAnimationPropertyUpdater::interpolator
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater12interpolator',
+    )
+
+  @extendedInterpolator.GET
+  def _getExtendedInterpolator(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QQuickPropertyAnimationPrivate::ExtendedInterpolator
+    QQuickAnimationPropertyUpdater::extendedInterpolator'.
+    """
+    #  reads the data member
+    #      QQuickPropertyAnimationPrivate::ExtendedInterpolator
+    #      QQuickAnimationPropertyUpdater::extendedInterpolator
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater20extendedInterpolator',
     )
 
   @prevInterpolatorType.GET

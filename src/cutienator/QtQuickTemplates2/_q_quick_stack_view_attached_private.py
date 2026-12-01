@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtQuick import QQuickItem
   from . import QQuickStackViewAttached
@@ -56,10 +56,10 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickStackViewAttachedPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'q_func', 'get',
-  'itemParentChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQuickStackViewAttachedPrivate that Python can read are attributes, 2 in
-  all: 'explicitVisible', 'element'; see the section 'NAMESPACE'.
+  'itemParentChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickStackViewAttachedPrivate that Python can
+  read are attributes, 2 in all: 'explicitVisible', 'element'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,11 +68,6 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     *QQuickStackViewAttachedPrivate::q_func() const': takes in Python what
     'QQuickStackViewAttached *QQuickStackViewAttachedPrivate::q_func()'
     takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 leans on 'QQuickStackViewPrivate.
 
   What to expect
   --------------
@@ -85,9 +80,6 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickStackViewAttachedPrivate.
-  - Each name of Qt's QQuickStackViewAttachedPrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,21 +246,20 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()':
-    leans on 'QQuickStackViewPrivate::findElement(QQuickItem*) const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's
+    'QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewattachedprivate.html
     """
-    raise NotImplementedError(
-        "'QQuickStackViewAttachedPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()':"
-        " leans on 'QQuickStackViewPrivate::findElement(QQuickItem*) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()
+    self._noteCreation(QQuickStackViewAttachedPrivate, lambda: Rituals.call(
+        'ritual_ZN30QQuickStackViewAttachedPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,8 +333,13 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     """
     #  void QQuickStackViewAttachedPrivate::itemParentChanged(QQuickItem
     #      *item, QQuickItem *parent)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN30QQuickStackViewAttachedPrivate17itemParentChangedEP10QQ'
-        'uickItemS1_',
-        self._addressOf(item), self._addressOf(parent),
+        'uickItemS1_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN30QQuickStackViewAttachedPrivate17itemParentChanged'
+          'EP10QQuickItemS1_')
+    self.uglySide.call(
+        ritual, self._addressOf(item), self._addressOf(parent),
     )

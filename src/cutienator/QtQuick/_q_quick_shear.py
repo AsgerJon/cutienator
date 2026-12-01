@@ -50,11 +50,11 @@ class QQuickShear(QQuickTransform):
   -----------
 
   Every function of Qt's QQuickShear that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'origin', 'setOrigin',
+  call so far, 19 names in all: 'metaObject', 'tr', 'origin', 'setOrigin',
   'xFactor', 'setXFactor', 'yFactor', 'setYFactor', 'xAngle', 'setXAngle',
   'yAngle', 'setYAngle', 'applyTo', 'originChanged', 'xFactorChanged',
-  'yFactorChanged', 'xAngleChanged', 'yAngleChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'yFactorChanged', 'xAngleChanged', 'yAngleChanged', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,8 @@ class QQuickShear(QQuickTransform):
     inner workings.
   - Qt's 'int QQuickShear::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickShearPrivate *QQuickShear::d_func()': gives
-    'QQuickShearPrivate', which has no cute class yet.
-  - Qt's 'const QQuickShearPrivate *QQuickShear::d_func() const': gives
-    'QQuickShearPrivate', which has no cute class yet.
+  - Qt's 'const QQuickShearPrivate *QQuickShear::d_func() const': takes in
+    Python what 'QQuickShearPrivate *QQuickShear::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -143,6 +141,12 @@ class QQuickShear(QQuickTransform):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShear'
+  #  The signals Qt declares in QQuickShear, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'originChanged', 'xFactorChanged', 'yFactorChanged', 'xAngleChanged',
+      'yAngleChanged',
+  )
 
   #  What C++ makes a QQuickShear of, unasked, where a QQuickShear is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -441,3 +445,19 @@ class QQuickShear(QQuickTransform):
     """
     #  void QQuickShear::yAngleChanged()
     self.uglySide.call('ritual_ZN11QQuickShear13yAngleChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickShearPrivate *QQuickShear::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickshear.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickShearPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickShearPrivate *QQuickShear::d_func()
+    return self.uglySide.call('ritual_ZN11QQuickShear6d_funcEv')

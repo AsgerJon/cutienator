@@ -13,6 +13,7 @@ QSSGShaderCustomMaterialAdapter binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -31,15 +32,22 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray
   from ..QtGui import QVector3D, QVector4D
-  from . import QSSGRenderCustomMaterial, QSSGRenderImage
+  from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
+  from . import QSSGRenderImage, QSSGRhiShaderPipeline
   from . import QSSGShaderLibraryManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
+  QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
   QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
@@ -60,7 +68,7 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   -----------
 
   Every function of Qt's QSSGShaderCustomMaterialAdapter that has a ritual
-  and that Python can call so far, 59 names in all: 'isPrincipled',
+  and that Python can call so far, 61 names in all: 'isPrincipled',
   'isSpecularGlossy', 'isMetalnessEnabled', 'isSpecularEnabled',
   'isVertexColorsEnabled', 'isVertexColorsMaskEnabled',
   'isInvertOpacityMapValue', 'isBaseColorSingleChannelEnabled',
@@ -78,25 +86,16 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   'clearcoatAmount', 'clearcoatRoughnessAmount', 'clearcoatNormalStrength',
   'transmissionFactor', 'thicknessFactor', 'attenuationDistance',
   'attenuationColor', 'isUnshaded', 'hasCustomShaderSnippet',
-  'customShaderSnippet', 'hasCustomShaderFunction', 'usesSharedVariables'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QSSGShaderCustomMaterialAdapter that Python can read are attributes, 1
-  in all: 'm_material'; see the section 'NAMESPACE'.
+  'customShaderSnippet', 'hasCustomShaderFunction',
+  'setCustomPropertyUniforms', 'usesSharedVariables',
+  'beginPrepareCustomShader'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSSGShaderCustomMaterialAdapter that
+  Python can read are attributes, 1 in all: 'm_material'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QSSGShaderCustomMaterialAdapter::setCustomPropertyUniforms(char
-    *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
-    QSSGRenderContextInterface &context)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
-  - Qt's 'void QSSGShaderCustomMaterialAdapter::beginPrepareCustomShader(
-    CustomShaderPrepWorkData *workData, ShaderCodeAndMetaData
-    *codeAndMetaData, const QByteArray &shaderCode,
-    QSSGShaderCache::ShaderType type, bool multiViewCompatible)': names
-    'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which has no
-    cute class yet.
   - Qt's 'void
     QSSGShaderCustomMaterialAdapter::finishPrepareCustomShader(QByteArray
     *dst, const CustomShaderPrepWorkData &workData, const
@@ -125,9 +124,8 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   - A function giving a QSSGShaderCustomMaterialAdapter back gives a copy the
     ritual made for Python, in a new cute QSSGShaderCustomMaterialAdapter.
   - Each name of Qt's QSSGShaderCustomMaterialAdapter that has no cute
-    function yet, 'beginPrepareCustomShader', 'finishPrepareCustomShader',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, 'finishPrepareCustomShader', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGShaderCustomMaterialAdapter, each a
@@ -408,6 +406,69 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(
+      CustomShaderPrepWorkData, int, QByteArray, QSSGShaderCache.ShaderType,
+      bool,
+  )
+  @overload(
+      CustomShaderPrepWorkData, NoneType, QByteArray,
+      QSSGShaderCache.ShaderType, bool,
+  )
+  @overload(NoneType, int, QByteArray, QSSGShaderCache.ShaderType, bool)
+  @overload(NoneType, NoneType, QByteArray, QSSGShaderCache.ShaderType, bool)
+  def beginPrepareCustomShader(
+      workData: Optional[CustomShaderPrepWorkData],
+      codeAndMetaData: Optional[int],
+      shaderCode: QByteArray,
+      type: QSSGShaderCache.ShaderType,
+      multiViewCompatible: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGShaderCustomMaterialAdapter::beginPrepareCustomShader(
+    CustomShaderPrepWorkData *workData, ShaderCodeAndMetaData
+    *codeAndMetaData, const QByteArray &shaderCode,
+    QSSGShaderCache::ShaderType type, bool multiViewCompatible)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercustommaterialadapter.html
+
+    Parameters
+    ----------
+
+    workData : Optional[CustomShaderPrepWorkData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    codeAndMetaData : Optional[int]
+      The address of a
+      'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    shaderCode : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    type : QSSGShaderCache.ShaderType
+      Passed on as its number.
+
+    multiViewCompatible : bool
+      Passed on as it is.
+    """
+    #  void QSSGShaderCustomMaterialAdapter::beginPrepareCustomShader(
+    #      CustomShaderPrepWorkData *workData, ShaderCodeAndMetaData
+    #      *codeAndMetaData, const QByteArray &shaderCode,
+    #      QSSGShaderCache::ShaderType type, bool multiViewCompatible)
+    Rituals.call(
+        'ritual_ZN31QSSGShaderCustomMaterialAdapter24beginPrepareCustomShad'
+        'erEPNS_24CustomShaderPrepWorkDataEPSt4pairI10QByteArray24QSSGCusto'
+        'mShaderMetaDataERKS3_N15QSSGShaderCache10ShaderTypeEb',
+        CuteMixin._addressOf(workData), codeAndMetaData,
+        CuteMixin._valueOf(shaderCode), type.value, multiViewCompatible,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,6 +524,51 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object, QSSGRhiShaderPipeline, QSSGRenderContextInterface)
+  def setCustomPropertyUniforms(
+      self,
+      ubufData: object,
+      shaderPipeline: QSSGRhiShaderPipeline,
+      context: QSSGRenderContextInterface,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGShaderCustomMaterialAdapter::setCustomPropertyUniforms(char
+    *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
+    QSSGRenderContextInterface &context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercustommaterialadapter.html
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    context : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGShaderCustomMaterialAdapter::setCustomPropertyUniforms(char
+    #      *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
+    #      QSSGRenderContextInterface &context)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN31QSSGShaderCustomMaterialAdapter25setCustomPropertyUnifo'
+        'rmsEPcR21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface',
+        ubufData[0], self._addressOf(shaderPipeline),
+        self._addressOf(context),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1475,26 +1581,6 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     return self.uglySide.call(
         'ritual_ZN31QSSGShaderCustomMaterialAdapter19usesSharedVariablesEv',
     )
-
-  @staticmethod
-  def beginPrepareCustomShader(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGShaderCustomMaterialAdapter::beginPrepareCustomShader(
-    CustomShaderPrepWorkData *workData, ShaderCodeAndMetaData
-    *codeAndMetaData, const QByteArray &shaderCode,
-    QSSGShaderCache::ShaderType type, bool multiViewCompatible)': names
-    'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderCustomMaterialAdapter.beginPrepareCustomShader' has no "
-        "cute function yet. Qt's 'void "
-        "QSSGShaderCustomMaterialAdapter::beginPrepareCustomShader(CustomSha"
-        "derPrepWorkData *workData, ShaderCodeAndMetaData *codeAndMetaData, "
-        "const QByteArray &shaderCode, QSSGShaderCache::ShaderType type, "
-        "bool multiViewCompatible)': names "
-        "'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which "
-        "has no cute class yet.")
 
   @staticmethod
   def finishPrepareCustomShader(*__, **_) -> Never:

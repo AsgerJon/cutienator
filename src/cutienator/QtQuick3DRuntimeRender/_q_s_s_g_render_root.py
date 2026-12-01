@@ -12,6 +12,7 @@ QSSGRenderRoot binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from . import QSSGRenderNode
 
@@ -43,10 +44,10 @@ class QSSGRenderRoot(QSSGRenderNode):
   -----------
 
   Every function of Qt's QSSGRenderRoot that has a ritual and that Python can
-  call so far, 6 names in all: 'isDirty', 'markDirty', 'clearDirty',
-  'setStartVersion', 'startVersion', 'reindex'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QSSGRenderRoot that
-  Python can read are attributes, 3 in all: 'self', 'm_startVersion',
+  call so far, 7 names in all: 'isDirty', 'markDirty', 'clearDirty',
+  'setStartVersion', 'startVersion', 'get', 'reindex'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QSSGRenderRoot
+  that Python can read are attributes, 3 in all: 'self', 'm_startVersion',
   'm_rootDirtyFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -57,8 +58,6 @@ class QSSGRenderRoot(QSSGRenderNode):
   - Qt's 'const std::shared_ptr<QSSGGlobalRenderNodeData>
     &QSSGRenderRoot::globalNodeData() const': gives
     'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
-  - Qt's 'QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -71,7 +70,7 @@ class QSSGRenderRoot(QSSGRenderNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderRoot.
-  - Each name of Qt's QSSGRenderRoot that has no cute function yet, 'get',
+  - Each name of Qt's QSSGRenderRoot that has no cute function yet,
     'globalNodeData', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -91,6 +90,36 @@ class QSSGRenderRoot(QSSGRenderNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object)
+  def get(ref: object) -> Optional[QSSGRenderRoot]:
+    """
+    Calls Qt's 'QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderroot.html#get
+
+    Parameters
+    ----------
+
+    ref : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderRoot]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)
+    ref = CuteMixin._memoryOf(ref, ctypes.c_void_p, True)
+    address = Rituals.call('ritual_ZN14QSSGRenderRoot3getEPPS_', ref[0])
+    return QSSGRenderRoot._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,17 +359,6 @@ class QSSGRenderRoot(QSSGRenderNode):
     """
     #  void QSSGRenderRoot::reindex()
     self.uglySide.call('ritual_ZN14QSSGRenderRoot7reindexEv')
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderRoot.get' has no cute function yet. Qt's "
-        "'QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)': takes "
-        "a type Python has no way to hand over yet.")
 
   @staticmethod
   def globalNodeData(*__, **_) -> Never:

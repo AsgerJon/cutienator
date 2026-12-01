@@ -149,6 +149,12 @@ class QQuickRepeater(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRepeater'
+  #  The signals Qt declares in QQuickRepeater, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'delegateChanged', 'countChanged', 'itemAdded',
+      'itemRemoved', 'delegateModelAccessChanged',
+  )
 
   #  What C++ makes a QQuickRepeater of, unasked, where a QQuickRepeater is
   #  taken: the one argument of each constructor Qt does not declare

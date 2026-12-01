@@ -151,6 +151,15 @@ class QQuick3DLightmapper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DLightmapper'
+  #  The signals Qt declares in QQuick3DLightmapper, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'changed', 'opacityThresholdChanged', 'biasChanged',
+      'adaptiveBiasEnabledChanged', 'indirectLightEnabledChanged',
+      'samplesChanged', 'indirectLightWorkgroupSizeChanged',
+      'bouncesChanged', 'indirectLightFactorChanged', 'sourceChanged',
+      'denoiseSigmaChanged', 'texelsPerUnitChanged',
+  )
 
   #  Fallback Variables
 

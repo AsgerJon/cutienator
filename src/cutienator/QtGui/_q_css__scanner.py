@@ -22,7 +22,11 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Optional, Tuple
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Scanner(CuteMixin, metaclass=MetaCute):
@@ -38,15 +42,12 @@ class Scanner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Scanner that has a ritual and that Python can
-  call so far, 1 name in all: 'preprocess'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 2 names in all: 'preprocess', 'scan'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QCss::Scanner::scan(const QString &preprocessedInput,
-    QList<Symbol> *symbols)': names 'QList<QCss::Symbol>', which has no cute
-    class yet.
   - Qt's 'QCss::Scanner::~Scanner()': the destructor: Python removes its C++
     QCss::Scanner by it, and has no other use for it.
 
@@ -62,9 +63,6 @@ class Scanner(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCss::Scanner back gives a copy the ritual made for
     Python, in a new cute QCss::Scanner.
-  - Each name of Qt's QCss::Scanner that has no cute function yet, 'scan',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +98,34 @@ class Scanner(CuteMixin, metaclass=MetaCute):
         input, ctypes.addressof(hasEscapeSequences),
     )
     return given, hasEscapeSequences.value
+
+  @staticmethod
+  @overload(str, int)
+  @overload(str, NoneType)
+  def scan(preprocessedInput: str, symbols: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QCss::Scanner::scan(const QString &preprocessedInput,
+    QList<Symbol> *symbols)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-scanner.html#scan
+
+    Parameters
+    ----------
+
+    preprocessedInput : str
+      Passed on as it is: a QString is made of it for the call.
+
+    symbols : Optional[int]
+      The address of a 'QList<QCss::Symbol>', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QCss::Scanner::scan(const QString &preprocessedInput,
+    #      QList<Symbol> *symbols)
+    Rituals.call(
+        'ritual_ZN4QCss7Scanner4scanERK7QStringP5QListINS_6SymbolEE',
+        preprocessedInput, symbols,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,16 +231,3 @@ class Scanner(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def scan(*__, **_) -> Never:
-    """
-    Qt's 'void QCss::Scanner::scan(const QString &preprocessedInput,
-    QList<Symbol> *symbols)': names 'QList<QCss::Symbol>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Scanner.scan' has no cute function yet. Qt's 'void "
-        "QCss::Scanner::scan(const QString &preprocessedInput, "
-        "QList<Symbol> *symbols)': names 'QList<QCss::Symbol>', which has "
-        "no cute class yet.")

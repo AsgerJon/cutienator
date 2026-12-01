@@ -20,7 +20,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -47,8 +47,9 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QmlIR::CompiledFunctionOrExpression yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QmlIR::CompiledFunctionOrExpression that Python can read are attributes, 2
-  in all: 'nameIndex', 'next'; see the section 'NAMESPACE'.
+  QmlIR::CompiledFunctionOrExpression that Python can read are attributes, 4
+  in all: 'parentNode', 'node', 'nameIndex', 'next'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,12 +58,6 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     'QmlIR::CompiledFunctionOrExpression::~CompiledFunctionOrExpression()':
     the destructor: Python removes its C++
     QmlIR::CompiledFunctionOrExpression by it, and has no other use for it.
-  - Qt's 'reads the data member QQmlJS::AST::Node *
-    QmlIR::CompiledFunctionOrExpression::parentNode': gives
-    'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'reads the data member QQmlJS::AST::Node *
-    QmlIR::CompiledFunctionOrExpression::node': gives 'QQmlJS::AST::Node',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -106,6 +101,8 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  parentNode = Field()
+  node = Field()
   nameIndex = Field()
   next = Field()
 
@@ -114,6 +111,32 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parentNode.GET
+  def _getParentNode(self) -> Optional[QQmlJS.AST.Node]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Node *
+    QmlIR::CompiledFunctionOrExpression::parentNode'.
+    """
+    #  reads the data member QQmlJS::AST::Node *
+    #      QmlIR::CompiledFunctionOrExpression::parentNode
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR28CompiledFunctionOrExpression10parentNode',
+    )
+    return QQmlJS.AST.Node._cuteAt(address)
+
+  @node.GET
+  def _getNode(self) -> Optional[QQmlJS.AST.Node]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Node *
+    QmlIR::CompiledFunctionOrExpression::node'.
+    """
+    #  reads the data member QQmlJS::AST::Node *
+    #      QmlIR::CompiledFunctionOrExpression::node
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR28CompiledFunctionOrExpression4node',
+    )
+    return QQmlJS.AST.Node._cuteAt(address)
 
   @nameIndex.GET
   def _getNameIndex(self) -> int:
@@ -143,6 +166,38 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parentNode.SET
+  def _setParentNode(self, value: QQmlJS.AST.Node) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Node *
+    QmlIR::CompiledFunctionOrExpression::parentNode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Node, NoneType)):
+      raise TypeException('parentNode', value, QQmlJS.AST.Node, NoneType)
+    #  writes the data member QQmlJS::AST::Node *
+    #      QmlIR::CompiledFunctionOrExpression::parentNode
+    self.uglySide.call(
+        'ritual_set_5QmlIR28CompiledFunctionOrExpression10parentNode',
+        self._addressOf(value),
+    )
+
+  @node.SET
+  def _setNode(self, value: QQmlJS.AST.Node) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Node *
+    QmlIR::CompiledFunctionOrExpression::node'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Node, NoneType)):
+      raise TypeException('node', value, QQmlJS.AST.Node, NoneType)
+    #  writes the data member QQmlJS::AST::Node *
+    #      QmlIR::CompiledFunctionOrExpression::node
+    self.uglySide.call(
+        'ritual_set_5QmlIR28CompiledFunctionOrExpression4node',
+        self._addressOf(value),
+    )
 
   @nameIndex.SET
   def _setNameIndex(self, value: int) -> None:

@@ -176,6 +176,13 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitStyle'
+  #  The signals Qt declares in QQStyleKitStyle, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'paletteChanged', 'fallbackStyleChanged', 'lightChanged',
+      'darkChanged', 'themeChanged', 'themeNameChanged',
+      'availableThemeNamesChanged', 'customThemeNamesChanged',
+  )
 
   #  What C++ makes a QQStyleKitStyle of, unasked, where a QQStyleKitStyle is
   #  taken: the one argument of each constructor Qt does not declare

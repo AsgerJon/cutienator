@@ -18,6 +18,13 @@
     "ritual_ZN3QV45Chunk16lowestNonZeroBitEPy": ["unsigned int", "address"],
     "ritual_ZNK3QV45Chunk10nFreeSlotsEv": ["unsigned int", "address"],
     "ritual_ZNK3QV45Chunk10nUsedSlotsEv": ["unsigned int", "address"],
-    "ritual_ZN3QV45ChunkD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV45ChunkD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV45Chunk11bitmapIndexEm": ["size_t", "size_t"],
+    "ritual_ZN3QV45Chunk14resetBlackBitsEv": ["nothing", "address"],
+    "ritual_ZN3QV45Chunk7freeAllEPNS_15ExecutionEngineE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV45ChunkC1Ev": ["address"],
+    "ritual_ZN3QV45ChunkC1ERKS0_": ["address", "address"]
   }
 }

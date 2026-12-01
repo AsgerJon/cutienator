@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QList, QMetaMethod
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QByteArrayView, QMetaObjectBuilder
 else:
@@ -52,19 +52,17 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaMethodBuilder that has a ritual and that Python
-  can call so far, 18 names in all: 'index', 'methodType', 'signature',
+  can call so far, 19 names in all: 'index', 'methodType', 'signature',
   'returnType', 'setReturnType', 'parameterTypes', 'parameterNames',
   'setParameterNames', 'tag', 'setTag', 'access', 'setAccess', 'attributes',
-  'setAttributes', 'isConst', 'setConst', 'revision', 'setRevision'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QMetaMethodBuilder that Python can read are attributes, 3 in all: '_mobj',
-  '_index', '_type'; see the section 'NAMESPACE'.
+  'setAttributes', 'isConst', 'setConst', 'revision', 'setRevision',
+  'd_func'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QMetaMethodBuilder that Python can read are attributes, 3
+  in all: '_mobj', '_index', '_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMetaMethodBuilderPrivate *QMetaMethodBuilder::d_func() const':
-    gives 'QMetaMethodBuilderPrivate', which has no cute class yet.
   - Qt's 'QMetaMethodBuilder::~QMetaMethodBuilder()': the destructor: Python
     removes its C++ QMetaMethodBuilder by it, and has no other use for it.
 
@@ -80,9 +78,6 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaMethodBuilder back gives a copy the ritual made
     for Python, in a new cute QMetaMethodBuilder.
-  - Each name of Qt's QMetaMethodBuilder that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,6 +320,23 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaMethodBuilder::revision() const
     return self.uglySide.call('ritual_ZNK18QMetaMethodBuilder8revisionEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMetaMethodBuilderPrivate *QMetaMethodBuilder::d_func()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethodbuilder.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMetaMethodBuilderPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QMetaMethodBuilderPrivate *QMetaMethodBuilder::d_func() const
+    return self.uglySide.call('ritual_ZNK18QMetaMethodBuilder6d_funcEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -633,14 +645,3 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    Qt's 'QMetaMethodBuilderPrivate *QMetaMethodBuilder::d_func() const':
-    gives 'QMetaMethodBuilderPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaMethodBuilder.d_func' has no cute function yet. Qt's "
-        "'QMetaMethodBuilderPrivate *QMetaMethodBuilder::d_func() const': "
-        "gives 'QMetaMethodBuilderPrivate', which has no cute class yet.")

@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -95,6 +96,19 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
     'RuntimeError', and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside QQuickAbstractColorPicker, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAbstractColorPicker::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +164,13 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAbstractColorPicker'
+  #  The signals Qt declares in QQuickAbstractColorPicker, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'colorChanged', 'pressedChanged', 'handleChanged',
+      'implicitHandleWidthChanged', 'implicitHandleHeightChanged',
+      'colorPicked',
+  )
 
   #  A C++ QQuickAbstractColorPicker Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

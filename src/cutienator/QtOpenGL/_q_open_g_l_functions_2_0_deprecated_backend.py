@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_2_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
@@ -93,7 +94,20 @@ class QOpenGLFunctions_2_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_2_0_DeprecatedBackend::Functions
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QOpenGLFunctions_2_0_DeprecatedBackend::Functions that
+    Python can read are attributes, 36 in all: 'VertexAttrib4usv',
+    'VertexAttrib4uiv', 'VertexAttrib4ubv', 'VertexAttrib4sv',
+    'VertexAttrib4s', 'VertexAttrib4iv', 'VertexAttrib4fv', 'VertexAttrib4f',
+    'VertexAttrib4dv', 'VertexAttrib4d', 'VertexAttrib4bv',
+    'VertexAttrib4Nusv', 'VertexAttrib4Nuiv', 'VertexAttrib4Nubv',
+    'VertexAttrib4Nub', 'VertexAttrib4Nsv', 'VertexAttrib4Niv',
+    'VertexAttrib4Nbv', 'VertexAttrib3sv', 'VertexAttrib3s',
+    'VertexAttrib3fv', 'VertexAttrib3f', 'VertexAttrib3dv', 'VertexAttrib3d',
+    'VertexAttrib2sv', 'VertexAttrib2s', 'VertexAttrib2fv', 'VertexAttrib2f',
+    'VertexAttrib2dv', 'VertexAttrib2d', 'VertexAttrib1sv', 'VertexAttrib1s',
+    'VertexAttrib1fv', 'VertexAttrib1f', 'VertexAttrib1dv', 'VertexAttrib1d';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -102,119 +116,121 @@ class QOpenGLFunctions_2_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
       the destructor: Python removes its C++
       QOpenGLFunctions_2_0_DeprecatedBackend::Functions by it, and has no
       other use for it.
-    - Qt's 'reads the data member void (*)(GLuint, const GLushort *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4usv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLuint *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4uiv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLubyte *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4ubv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLshort *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLshort, GLshort, GLshort,
-      GLshort)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLint *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4iv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLfloat *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLfloat, GLfloat, GLfloat,
-      GLfloat)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLdouble *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLdouble, GLdouble,
+    - Qt's 'writes the data member void (*)(GLuint, const GLushort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4usv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLuint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4uiv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLubyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4ubv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLshort, GLshort,
+      GLshort, GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4iv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLfloat, GLfloat,
+      GLfloat, GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLdouble, GLdouble,
       GLdouble, GLdouble)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLbyte *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4bv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLushort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLbyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4bv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLushort *)
       QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nusv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLuint *)
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLuint *)
       QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nuiv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLubyte *)
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLubyte *)
       QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nubv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLubyte, GLubyte, GLubyte,
-      GLubyte)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nub':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLshort *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nsv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLint *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Niv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLbyte *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nbv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLshort *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLshort, GLshort, GLshort)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLfloat *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLfloat, GLfloat, GLfloat)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLdouble *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLdouble, GLdouble,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLubyte, GLubyte,
+      GLubyte, GLubyte)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nub': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nsv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Niv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLbyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nbv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLshort, GLshort,
+      GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLfloat, GLfloat,
+      GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLdouble, GLdouble,
       GLdouble)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLshort *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLshort, GLshort)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLfloat *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLfloat, GLfloat)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLdouble *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLdouble, GLdouble)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLshort *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLshort)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLfloat *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLfloat)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, const GLdouble *)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLdouble)
-      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1d':
-      gives a type Python has no way to take yet.
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLshort, GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLfloat, GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLdouble, GLdouble)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLdouble)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1d': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -256,12 +272,563 @@ class QOpenGLFunctions_2_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QOpenGLFunctions_2_0_DeprecatedBackend::Functions, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    VertexAttrib4usv = Field()
+    VertexAttrib4uiv = Field()
+    VertexAttrib4ubv = Field()
+    VertexAttrib4sv = Field()
+    VertexAttrib4s = Field()
+    VertexAttrib4iv = Field()
+    VertexAttrib4fv = Field()
+    VertexAttrib4f = Field()
+    VertexAttrib4dv = Field()
+    VertexAttrib4d = Field()
+    VertexAttrib4bv = Field()
+    VertexAttrib4Nusv = Field()
+    VertexAttrib4Nuiv = Field()
+    VertexAttrib4Nubv = Field()
+    VertexAttrib4Nub = Field()
+    VertexAttrib4Nsv = Field()
+    VertexAttrib4Niv = Field()
+    VertexAttrib4Nbv = Field()
+    VertexAttrib3sv = Field()
+    VertexAttrib3s = Field()
+    VertexAttrib3fv = Field()
+    VertexAttrib3f = Field()
+    VertexAttrib3dv = Field()
+    VertexAttrib3d = Field()
+    VertexAttrib2sv = Field()
+    VertexAttrib2s = Field()
+    VertexAttrib2fv = Field()
+    VertexAttrib2f = Field()
+    VertexAttrib2dv = Field()
+    VertexAttrib2d = Field()
+    VertexAttrib1sv = Field()
+    VertexAttrib1s = Field()
+    VertexAttrib1fv = Field()
+    VertexAttrib1f = Field()
+    VertexAttrib1dv = Field()
+    VertexAttrib1d = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @VertexAttrib4usv.GET
+    def _getVertexAttrib4usv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLushort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4usv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLushort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4usv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4usv',
+      )
+
+    @VertexAttrib4uiv.GET
+    def _getVertexAttrib4uiv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLuint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4uiv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLuint *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4uiv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4uiv',
+      )
+
+    @VertexAttrib4ubv.GET
+    def _getVertexAttrib4ubv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLubyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4ubv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLubyte *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4ubv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4ubv',
+      )
+
+    @VertexAttrib4sv.GET
+    def _getVertexAttrib4sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4sv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLshort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib4sv',
+      )
+
+    @VertexAttrib4s.GET
+    def _getVertexAttrib4s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLshort, GLshort, GLshort,
+      GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4s'.
+      """
+      #  reads the data member void (*)(GLuint, GLshort, GLshort, GLshort,
+      #      GLshort) QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib4s',
+      )
+
+    @VertexAttrib4iv.GET
+    def _getVertexAttrib4iv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4iv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLint *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4iv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib4iv',
+      )
+
+    @VertexAttrib4fv.GET
+    def _getVertexAttrib4fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4fv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLfloat *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib4fv',
+      )
+
+    @VertexAttrib4f.GET
+    def _getVertexAttrib4f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLfloat, GLfloat, GLfloat,
+      GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4f'.
+      """
+      #  reads the data member void (*)(GLuint, GLfloat, GLfloat, GLfloat,
+      #      GLfloat) QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib4f',
+      )
+
+    @VertexAttrib4dv.GET
+    def _getVertexAttrib4dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4dv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLdouble *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib4dv',
+      )
+
+    @VertexAttrib4d.GET
+    def _getVertexAttrib4d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLdouble, GLdouble, GLdouble,
+      GLdouble)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4d'.
+      """
+      #  reads the data member void (*)(GLuint, GLdouble, GLdouble, GLdouble,
+      #      GLdouble) QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib4d',
+      )
+
+    @VertexAttrib4bv.GET
+    def _getVertexAttrib4bv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLbyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4bv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLbyte *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4bv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib4bv',
+      )
+
+    @VertexAttrib4Nusv.GET
+    def _getVertexAttrib4Nusv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLushort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nusv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLushort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Nusv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17V'
+          'ertexAttrib4Nusv',
+      )
+
+    @VertexAttrib4Nuiv.GET
+    def _getVertexAttrib4Nuiv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLuint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nuiv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLuint *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Nuiv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17V'
+          'ertexAttrib4Nuiv',
+      )
+
+    @VertexAttrib4Nubv.GET
+    def _getVertexAttrib4Nubv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLubyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nubv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLubyte *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Nubv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17V'
+          'ertexAttrib4Nubv',
+      )
+
+    @VertexAttrib4Nub.GET
+    def _getVertexAttrib4Nub(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLubyte, GLubyte, GLubyte,
+      GLubyte)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nub'.
+      """
+      #  reads the data member void (*)(GLuint, GLubyte, GLubyte, GLubyte,
+      #      GLubyte) QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Nub
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4Nub',
+      )
+
+    @VertexAttrib4Nsv.GET
+    def _getVertexAttrib4Nsv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nsv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLshort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Nsv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4Nsv',
+      )
+
+    @VertexAttrib4Niv.GET
+    def _getVertexAttrib4Niv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLint *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Niv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLint *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Niv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4Niv',
+      )
+
+    @VertexAttrib4Nbv.GET
+    def _getVertexAttrib4Nbv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLbyte *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib4Nbv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLbyte *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib4Nbv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16V'
+          'ertexAttrib4Nbv',
+      )
+
+    @VertexAttrib3sv.GET
+    def _getVertexAttrib3sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3sv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLshort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib3sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib3sv',
+      )
+
+    @VertexAttrib3s.GET
+    def _getVertexAttrib3s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLshort, GLshort, GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3s'.
+      """
+      #  reads the data member void (*)(GLuint, GLshort, GLshort, GLshort)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib3s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib3s',
+      )
+
+    @VertexAttrib3fv.GET
+    def _getVertexAttrib3fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3fv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLfloat *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib3fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib3fv',
+      )
+
+    @VertexAttrib3f.GET
+    def _getVertexAttrib3f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLfloat, GLfloat, GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3f'.
+      """
+      #  reads the data member void (*)(GLuint, GLfloat, GLfloat, GLfloat)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib3f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib3f',
+      )
+
+    @VertexAttrib3dv.GET
+    def _getVertexAttrib3dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3dv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLdouble *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib3dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib3dv',
+      )
+
+    @VertexAttrib3d.GET
+    def _getVertexAttrib3d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLdouble, GLdouble, GLdouble)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib3d'.
+      """
+      #  reads the data member void (*)(GLuint, GLdouble, GLdouble, GLdouble)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib3d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib3d',
+      )
+
+    @VertexAttrib2sv.GET
+    def _getVertexAttrib2sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2sv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLshort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib2sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib2sv',
+      )
+
+    @VertexAttrib2s.GET
+    def _getVertexAttrib2s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLshort, GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2s'.
+      """
+      #  reads the data member void (*)(GLuint, GLshort, GLshort)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib2s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib2s',
+      )
+
+    @VertexAttrib2fv.GET
+    def _getVertexAttrib2fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2fv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLfloat *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib2fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib2fv',
+      )
+
+    @VertexAttrib2f.GET
+    def _getVertexAttrib2f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLfloat, GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2f'.
+      """
+      #  reads the data member void (*)(GLuint, GLfloat, GLfloat)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib2f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib2f',
+      )
+
+    @VertexAttrib2dv.GET
+    def _getVertexAttrib2dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2dv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLdouble *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib2dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib2dv',
+      )
+
+    @VertexAttrib2d.GET
+    def _getVertexAttrib2d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLdouble, GLdouble)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib2d'.
+      """
+      #  reads the data member void (*)(GLuint, GLdouble, GLdouble)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib2d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib2d',
+      )
+
+    @VertexAttrib1sv.GET
+    def _getVertexAttrib1sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLshort *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1sv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLshort *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib1sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib1sv',
+      )
+
+    @VertexAttrib1s.GET
+    def _getVertexAttrib1s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLshort)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1s'.
+      """
+      #  reads the data member void (*)(GLuint, GLshort)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib1s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib1s',
+      )
+
+    @VertexAttrib1fv.GET
+    def _getVertexAttrib1fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLfloat *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1fv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLfloat *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib1fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib1fv',
+      )
+
+    @VertexAttrib1f.GET
+    def _getVertexAttrib1f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLfloat)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1f'.
+      """
+      #  reads the data member void (*)(GLuint, GLfloat)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib1f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib1f',
+      )
+
+    @VertexAttrib1dv.GET
+    def _getVertexAttrib1dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, const GLdouble *)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1dv'.
+      """
+      #  reads the data member void (*)(GLuint, const GLdouble *)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib1dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15V'
+          'ertexAttrib1dv',
+      )
+
+    @VertexAttrib1d.GET
+    def _getVertexAttrib1d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLdouble)
+      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::VertexAttrib1d'.
+      """
+      #  reads the data member void (*)(GLuint, GLdouble)
+      #      QOpenGLFunctions_2_0_DeprecatedBackend::Functions::
+      #      VertexAttrib1d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14V'
+          'ertexAttrib1d',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

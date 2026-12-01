@@ -51,12 +51,12 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickButtonGroup that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr',
+  can call so far, 19 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'checkedButton', 'setCheckedButton',
   'isExclusive', 'setExclusive', 'checkState', 'setCheckState', 'addButton',
   'removeButton', 'checkedButtonChanged', 'buttonsChanged', 'clicked',
-  'exclusiveChanged', 'checkStateChanged', 'classBegin', 'componentComplete'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'exclusiveChanged', 'checkStateChanged', 'classBegin', 'componentComplete',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,10 +72,9 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QQuickAbstractButton>
     QQuickButtonGroup::buttons()': gives a type Python has no way to take
     yet.
-  - Qt's 'QQuickButtonGroupPrivate *QQuickButtonGroup::d_func()': gives
-    'QQuickButtonGroupPrivate', which has no cute class yet.
   - Qt's 'const QQuickButtonGroupPrivate *QQuickButtonGroup::d_func() const':
-    gives 'QQuickButtonGroupPrivate', which has no cute class yet.
+    takes in Python what 'QQuickButtonGroupPrivate
+    *QQuickButtonGroup::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -191,6 +190,12 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickButtonGroup'
+  #  The signals Qt declares in QQuickButtonGroup, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'checkedButtonChanged', 'buttonsChanged', 'clicked',
+      'exclusiveChanged', 'checkStateChanged',
+  )
 
   #  Qt's QQuickButtonGroup is built on more than one class. The part of a
   #  C++ QQuickButtonGroup that belongs to a class after the first begins
@@ -548,6 +553,22 @@ class QQuickButtonGroup(QObject, QQmlParserStatus):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQuickButtonGroup17componentCompleteEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickButtonGroupPrivate *QQuickButtonGroup::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickbuttongroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickButtonGroupPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickButtonGroupPrivate *QQuickButtonGroup::d_func()
+    return self.uglySide.call('ritual_ZN17QQuickButtonGroup6d_funcEv')
 
   @staticmethod
   def buttons(*__, **_) -> Never:

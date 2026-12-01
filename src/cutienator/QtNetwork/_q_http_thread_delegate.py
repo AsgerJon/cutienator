@@ -12,6 +12,7 @@ QHttpThreadDelegate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -58,31 +59,31 @@ class QHttpThreadDelegate(QObject):
   -----------
 
   Every function of Qt's QHttpThreadDelegate that has a ritual and that
-  Python can call so far, 32 names in all: 'metaObject',
+  Python can call so far, 33 names in all: 'metaObject',
   'authenticationRequired', 'proxyAuthenticationRequired', 'encrypted',
-  'sslConfigurationChanged', 'preSharedKeyAuthenticationRequired',
-  'socketStartedConnecting', 'requestSent', 'downloadProgress',
-  'downloadData', 'error', 'downloadFinished', 'redirected', 'startRequest',
-  'abortRequest', 'readBufferSizeChanged', 'readBufferFreed',
-  'startRequestSynchronously', 'readyReadSlot', 'finishedSlot',
-  'finishedWithErrorSlot', 'synchronousFinishedSlot',
-  'synchronousFinishedWithErrorSlot', 'headerChangedSlot',
-  'synchronousHeaderChangedSlot', 'dataReadProgressSlot',
-  'cacheCredentialsSlot', 'encryptedSlot', 'sslErrorsSlot',
-  'preSharedKeyAuthenticationRequiredSlot',
+  'sslErrors', 'sslConfigurationChanged',
+  'preSharedKeyAuthenticationRequired', 'socketStartedConnecting',
+  'requestSent', 'downloadProgress', 'downloadData', 'error',
+  'downloadFinished', 'redirected', 'startRequest', 'abortRequest',
+  'readBufferSizeChanged', 'readBufferFreed', 'startRequestSynchronously',
+  'readyReadSlot', 'finishedSlot', 'finishedWithErrorSlot',
+  'synchronousFinishedSlot', 'synchronousFinishedWithErrorSlot',
+  'headerChangedSlot', 'synchronousHeaderChangedSlot',
+  'dataReadProgressSlot', 'cacheCredentialsSlot', 'encryptedSlot',
+  'sslErrorsSlot', 'preSharedKeyAuthenticationRequiredSlot',
   'synchronousAuthenticationRequiredSlot',
   'synchronousProxyAuthenticationRequiredSlot'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QHttpThreadDelegate that Python can read are attributes, 26
+  members of Qt's QHttpThreadDelegate that Python can read are attributes, 28
   in all: 'ssl', 'httpRequest', 'downloadBufferMaximumSize',
   'readBufferMaxSize', 'bytesEmitted', 'cacheProxy', 'transparentProxy',
-  'synchronous', 'synchronousDownloadData', 'incomingHeaders',
-  'incomingStatusCode', 'incomingReasonPhrase', 'isPipeliningUsed',
-  'isHttp2Used', 'isCompressed', 'incomingContentLength',
-  'removedContentLength', 'incomingErrorCode', 'incomingErrorDetail',
-  'http1Parameters', 'http2Parameters', 'tcpKeepAliveParameters', 'cacheKey',
-  'httpReply', 'notifiedFinished', 'synchronousRequestLoop'; see the section
-  'NAMESPACE'.
+  'synchronous', 'connectionCacheExpiryTimeoutSeconds',
+  'synchronousDownloadData', 'incomingHeaders', 'incomingStatusCode',
+  'incomingReasonPhrase', 'isPipeliningUsed', 'isHttp2Used', 'isCompressed',
+  'incomingContentLength', 'removedContentLength', 'incomingErrorCode',
+  'incomingErrorDetail', 'http1Parameters', 'http2Parameters',
+  'tcpKeepAliveParameters', 'httpConnection', 'cacheKey', 'httpReply',
+  'notifiedFinished', 'synchronousRequestLoop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,16 +94,16 @@ class QHttpThreadDelegate(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHttpThreadDelegate::~QHttpThreadDelegate()': the destructor:
     Python never removes a C++ QHttpThreadDelegate.
-  - Qt's 'void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0,
-    bool *a1, QList<QSslError> *a2)': names 'QList<QSslError>', which has no
-    cute class yet.
   - Qt's 'void QHttpThreadDelegate::downloadMetaData(const QHttpHeaders &a0,
     int a1, const QString &a2, bool a3, QSharedPointer<char> a4, qint64 a5,
     qint64 a6, bool a7, bool a8)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'reads the data member QNetworkAccessCachedHttpConnection *
-    QHttpThreadDelegate::httpConnection': gives
-    'QNetworkAccessCachedHttpConnection', which has no cute class yet.
+  - Qt's 'writes the data member std::optional<qint64>
+    QHttpThreadDelegate::connectionCacheExpiryTimeoutSeconds': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QNetworkAccessCachedHttpConnection *
+    QHttpThreadDelegate::httpConnection': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -125,7 +126,7 @@ class QHttpThreadDelegate(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHttpThreadDelegate that has no cute function yet,
-    '__init__', 'downloadMetaData', 'sslErrors', holds a function that raises
+    '__init__', 'downloadMetaData', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -140,6 +141,15 @@ class QHttpThreadDelegate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpThreadDelegate'
+  #  The signals Qt declares in QHttpThreadDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'authenticationRequired', 'proxyAuthenticationRequired', 'encrypted',
+      'sslErrors', 'sslConfigurationChanged',
+      'preSharedKeyAuthenticationRequired', 'socketStartedConnecting',
+      'requestSent', 'downloadMetaData', 'downloadProgress', 'downloadData',
+      'error', 'downloadFinished', 'redirected',
+  )
 
   #  A C++ QHttpThreadDelegate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -164,6 +174,7 @@ class QHttpThreadDelegate(QObject):
   cacheProxy = Field()
   transparentProxy = Field()
   synchronous = Field()
+  connectionCacheExpiryTimeoutSeconds = Field()
   synchronousDownloadData = Field()
   incomingHeaders = Field()
   incomingStatusCode = Field()
@@ -178,6 +189,7 @@ class QHttpThreadDelegate(QObject):
   http1Parameters = Field()
   http2Parameters = Field()
   tcpKeepAliveParameters = Field()
+  httpConnection = Field()
   cacheKey = Field()
   httpReply = Field()
   notifiedFinished = Field()
@@ -285,6 +297,23 @@ class QHttpThreadDelegate(QObject):
     return self.uglySide.call(
         'ritual_get_19QHttpThreadDelegate11synchronous',
     )
+
+  @connectionCacheExpiryTimeoutSeconds.GET
+  def _getConnectionCacheExpiryTimeoutSeconds(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<qint64>
+    QHttpThreadDelegate::connectionCacheExpiryTimeoutSeconds'.
+    """
+    #  reads the data member std::optional<qint64>
+    #      QHttpThreadDelegate::connectionCacheExpiryTimeoutSeconds
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeco'
+        'nds',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   @synchronousDownloadData.GET
   def _getSynchronousDownloadData(self) -> QByteArray:
@@ -463,6 +492,18 @@ class QHttpThreadDelegate(QObject):
     )
     from . import QTcpKeepAliveConfiguration
     return QTcpKeepAliveConfiguration._cuteInside(address, self)
+
+  @httpConnection.GET
+  def _getHttpConnection(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QNetworkAccessCachedHttpConnection *
+    QHttpThreadDelegate::httpConnection'.
+    """
+    #  reads the data member QNetworkAccessCachedHttpConnection *
+    #      QHttpThreadDelegate::httpConnection
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate14httpConnection',
+    )
 
   @cacheKey.GET
   def _getCacheKey(self) -> QByteArray:
@@ -1052,6 +1093,43 @@ class QHttpThreadDelegate(QObject):
     #  void QHttpThreadDelegate::encrypted()
     self.uglySide.call('ritual_ZN19QHttpThreadDelegate9encryptedEv')
 
+  @overload(QList[QSslError], int)
+  @overload(QList[QSslError], NoneType)
+  def sslErrors(self, a0: QList[QSslError], a2: Optional[int]) -> bool:
+    """
+    Calls Qt's 'void QHttpThreadDelegate::sslErrors(const QList<QSslError>
+    &a0, bool *a1, QList<QSslError> *a2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpthreaddelegate.html#sslErrors
+
+    Parameters
+    ----------
+
+    a0 : QList[QSslError]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    a2 : Optional[int]
+      The address of a 'QList<QSslError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'a1', in that order.
+    """
+    #  void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0, bool
+    #      *a1, QList<QSslError> *a2)
+    a1 = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN19QHttpThreadDelegate9sslErrorsERK5QListI9QSslErrorEPbPS2'
+        '_',
+        self._valueOf(a0), ctypes.addressof(a1), a2,
+    )
+    return a1.value
+
   @overload(QSslConfiguration)
   def sslConfigurationChanged(self, a0: QSslConfiguration) -> None:
     """
@@ -1633,16 +1711,3 @@ class QHttpThreadDelegate(QObject):
         "QHttpHeaders &a0, int a1, const QString &a2, bool a3, "
         "QSharedPointer<char> a4, qint64 a5, qint64 a6, bool a7, bool a8)': "
         "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def sslErrors(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0,
-    bool *a1, QList<QSslError> *a2)': names 'QList<QSslError>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpThreadDelegate.sslErrors' has no cute function yet. Qt's "
-        "'void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0, "
-        "bool *a1, QList<QSslError> *a2)': names 'QList<QSslError>', which "
-        "has no cute class yet.")

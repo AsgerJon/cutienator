@@ -136,14 +136,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     C++ QQuickItem.
   - Qt's 'QQmlListProperty<QQuickTransform> QQuickItem::transform()': gives a
     type Python has no way to take yet.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableX()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableY()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableWidth()': gives a type Python
-    has no way to take yet.
-  - Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a type Python
-    has no way to take yet.
+  - Qt's 'QBindable<qreal> QQuickItem::bindableX()': gives a binding of Qt's
+    properties, 'QBindable<qreal>', which has no cute class: the property is
+    read and written by its own getter and setter.
+  - Qt's 'QBindable<qreal> QQuickItem::bindableY()': gives a binding of Qt's
+    properties, 'QBindable<qreal>', which has no cute class: the property is
+    read and written by its own getter and setter.
+  - Qt's 'QBindable<qreal> QQuickItem::bindableWidth()': gives a binding of
+    Qt's properties, 'QBindable<qreal>', which has no cute class: the
+    property is read and written by its own getter and setter.
+  - Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a binding of
+    Qt's properties, 'QBindable<qreal>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
     QSize &targetSize)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, QQuickItem *item)': an operator
@@ -849,6 +853,20 @@ class QQuickItem(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItem'
+  #  The signals Qt declares in QQuickItem, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'childrenRectChanged', 'baselineOffsetChanged', 'stateChanged',
+      'focusChanged', 'activeFocusChanged', 'focusPolicyChanged',
+      'activeFocusOnTabChanged', 'parentChanged', 'transformOriginChanged',
+      'smoothChanged', 'antialiasingChanged', 'clipChanged', 'windowChanged',
+      'childrenChanged', 'opacityChanged', 'enabledChanged',
+      'visibleChanged', 'visibleChildrenChanged', 'rotationChanged',
+      'scaleChanged', 'xChanged', 'yChanged', 'widthChanged',
+      'heightChanged', 'zChanged', 'implicitWidthChanged',
+      'implicitHeightChanged', 'containmentMaskChanged', 'paletteChanged',
+      'paletteCreated', 'mutabilityGroupChanged',
+  )
 
   #  Qt's QQuickItem is built on more than one class. The part of a C++
   #  QQuickItem that belongs to a class after the first begins somewhere
@@ -4695,46 +4713,54 @@ class QQuickItem(QObject, QQmlParserStatus):
   @staticmethod
   def bindableHeight(*__, **_) -> Never:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a type Python
-    has no way to take yet.
+    Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a binding of
+    Qt's properties, 'QBindable<qreal>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QQuickItem.bindableHeight' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableHeight()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<qreal> QQuickItem::bindableHeight()': gives a binding "
+        "of Qt's properties, 'QBindable<qreal>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableWidth(*__, **_) -> Never:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableWidth()': gives a type Python
-    has no way to take yet.
+    Qt's 'QBindable<qreal> QQuickItem::bindableWidth()': gives a binding of
+    Qt's properties, 'QBindable<qreal>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QQuickItem.bindableWidth' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableWidth()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<qreal> QQuickItem::bindableWidth()': gives a binding of "
+        "Qt's properties, 'QBindable<qreal>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableX(*__, **_) -> Never:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableX()': gives a type Python has
-    no way to take yet.
+    Qt's 'QBindable<qreal> QQuickItem::bindableX()': gives a binding of Qt's
+    properties, 'QBindable<qreal>', which has no cute class: the property is
+    read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QQuickItem.bindableX' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableX()': gives a type Python "
-        "has no way to take yet.")
+        "'QBindable<qreal> QQuickItem::bindableX()': gives a binding of "
+        "Qt's properties, 'QBindable<qreal>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableY(*__, **_) -> Never:
     """
-    Qt's 'QBindable<qreal> QQuickItem::bindableY()': gives a type Python has
-    no way to take yet.
+    Qt's 'QBindable<qreal> QQuickItem::bindableY()': gives a binding of Qt's
+    properties, 'QBindable<qreal>', which has no cute class: the property is
+    read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QQuickItem.bindableY' has no cute function yet. Qt's "
-        "'QBindable<qreal> QQuickItem::bindableY()': gives a type Python "
-        "has no way to take yet.")
+        "'QBindable<qreal> QQuickItem::bindableY()': gives a binding of "
+        "Qt's properties, 'QBindable<qreal>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def transform(*__, **_) -> Never:

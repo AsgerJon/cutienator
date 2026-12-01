@@ -53,7 +53,9 @@ class QAS_(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'QRemoteObjectPackets.
+  1 of the 4 functions Qt declares: 1 leans on 'operator<<(QDataStream&,
+  QtROAssociativeContainer const&)', which Qt's source does not mark for use
+  from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------

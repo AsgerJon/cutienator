@@ -45,7 +45,7 @@ class QStackedLayout(QLayout):
   -----------
 
   Every function of Qt's QStackedLayout that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'addWidget',
+  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'addWidget',
   'insertWidget', 'currentWidget', 'currentIndex', 'widget', 'count',
   'stackingMode', 'setStackingMode', 'addItem', 'sizeHint', 'minimumSize',
   'itemAt', 'takeAt', 'setGeometry', 'hasHeightForWidth', 'heightForWidth',
@@ -59,10 +59,8 @@ class QStackedLayout(QLayout):
     inner workings.
   - Qt's 'int QStackedLayout::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QStackedLayoutPrivate *QStackedLayout::d_func()': gives
-    'QStackedLayoutPrivate', which has no cute class yet.
-  - Qt's 'const QStackedLayoutPrivate *QStackedLayout::d_func() const': gives
-    'QStackedLayoutPrivate', which has no cute class yet.
+  - Qt's 'const QStackedLayoutPrivate *QStackedLayout::d_func() const': takes
+    in Python what 'QStackedLayoutPrivate *QStackedLayout::d_func()' takes.
   - Qt's 'QStackedLayout::~QStackedLayout()': the destructor: Python never
     removes a C++ QStackedLayout.
 
@@ -153,6 +151,9 @@ class QStackedLayout(QLayout):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStackedLayout'
+  #  The signals Qt declares in QStackedLayout, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('widgetRemoved', 'currentChanged', 'widgetAdded')
 
   #  A C++ QStackedLayout Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -544,6 +545,22 @@ class QStackedLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QStackedLayoutPrivate *QStackedLayout::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstackedlayout.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStackedLayoutPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QStackedLayoutPrivate *QStackedLayout::d_func()
+    return self.uglySide.call('ritual_ZN14QStackedLayout6d_funcEv')
 
   @overload(QWidget)
   @overload(NoneType)

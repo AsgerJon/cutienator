@@ -1848,7 +1848,7 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
     Qt's 'void QQuickContext2DCommandBuffer::replay(QPainter *painter,
     QQuickContext2D::State &state, const QVector2D &scaleFactor)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'HAS_SHADOW'.
+    apart from its file: use of undeclared identifier 'fillRectShadow'.
     """
     raise NotImplementedError(
         "'QQuickContext2DCommandBuffer.replay' has no cute function yet. "
@@ -1856,7 +1856,7 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
         "QQuickContext2D::State &state, const QVector2D &scaleFactor)': "
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
-        "'HAS_SHADOW'.")
+        "'fillRectShadow'.")
 
   @staticmethod
   def takePixmap(*__, **_) -> Never:

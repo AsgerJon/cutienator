@@ -43,7 +43,7 @@ class QQuickSplitViewAttached(QObject):
   -----------
 
   Every function of Qt's QQuickSplitViewAttached that has a ritual and that
-  Python can call so far, 34 names in all: 'metaObject', 'tr', 'view',
+  Python can call so far, 35 names in all: 'metaObject', 'tr', 'view',
   'minimumWidth', 'setMinimumWidth', 'resetMinimumWidth', 'minimumHeight',
   'setMinimumHeight', 'resetMinimumHeight', 'preferredWidth',
   'setPreferredWidth', 'resetPreferredWidth', 'preferredHeight',
@@ -53,7 +53,8 @@ class QQuickSplitViewAttached(QObject):
   'fillHeight', 'setFillHeight', 'viewChanged', 'minimumWidthChanged',
   'minimumHeightChanged', 'preferredWidthChanged', 'preferredHeightChanged',
   'maximumWidthChanged', 'maximumHeightChanged', 'fillWidthChanged',
-  'fillHeightChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'fillHeightChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +63,10 @@ class QQuickSplitViewAttached(QObject):
     Qt's own inner workings.
   - Qt's 'int QQuickSplitViewAttached::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickSplitViewAttachedPrivate *QQuickSplitViewAttached::d_func()':
-    gives 'QQuickSplitViewAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickSplitViewAttachedPrivate
-    *QQuickSplitViewAttached::d_func() const': gives
-    'QQuickSplitViewAttachedPrivate', which has no cute class yet.
+    *QQuickSplitViewAttached::d_func() const': takes in Python what
+    'QQuickSplitViewAttachedPrivate *QQuickSplitViewAttached::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -144,6 +144,14 @@ class QQuickSplitViewAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSplitViewAttached'
+  #  The signals Qt declares in QQuickSplitViewAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'viewChanged', 'minimumWidthChanged', 'minimumHeightChanged',
+      'preferredWidthChanged', 'preferredHeightChanged',
+      'maximumWidthChanged', 'maximumHeightChanged', 'fillWidthChanged',
+      'fillHeightChanged',
+  )
 
   #  Fallback Variables
 
@@ -689,3 +697,21 @@ class QQuickSplitViewAttached(QObject):
     self.uglySide.call(
         'ritual_ZN23QQuickSplitViewAttached17fillHeightChangedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSplitViewAttachedPrivate
+    *QQuickSplitViewAttached::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksplitviewattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSplitViewAttachedPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickSplitViewAttachedPrivate *QQuickSplitViewAttached::d_func()
+    return self.uglySide.call('ritual_ZN23QQuickSplitViewAttached6d_funcEv')

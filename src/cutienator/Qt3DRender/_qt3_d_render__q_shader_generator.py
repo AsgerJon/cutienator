@@ -25,6 +25,8 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray
 
 
@@ -135,8 +137,12 @@ class QShaderGenerator(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DRender.QShaderFormat._cuteInside(address, self)
 
+  @overload()
   @overload(QStringList)
-  def createShaderCode(self, enabledLayers: QStringList) -> QByteArray:
+  def createShaderCode(
+      self,
+      enabledLayers: Optional[QStringList] = None,
+  ) -> QByteArray:
     """
     Calls Qt's 'QByteArray
     Qt3DRender::QShaderGenerator::createShaderCode(const QStringList
@@ -148,10 +154,11 @@ class QShaderGenerator(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    enabledLayers : QStringList
+    enabledLayers : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -161,6 +168,8 @@ class QShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray Qt3DRender::QShaderGenerator::createShaderCode(const
     #      QStringList &enabledLayers) const
+    if enabledLayers is None:
+      enabledLayers = QStringList()
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender16QShaderGenerator16createShaderCodeERK5QLis'
         'tI7QStringE',

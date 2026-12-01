@@ -22,9 +22,14 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBoundingVolume(CuteMixin, metaclass=MetaCute):
@@ -37,8 +42,8 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::RayCasting::QBoundingVolume that has a
-  ritual and that Python can call so far, 2 names in all: 'id', 'type'. It
-  can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 3 names in all: 'id', 'intersects',
+  'type'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,9 +51,6 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::RayCasting::QBoundingVolume::~QBoundingVolume()': the
     destructor: Python never removes a C++
     Qt3DRender::RayCasting::QBoundingVolume.
-  - Qt's 'bool Qt3DRender::RayCasting::QBoundingVolume::intersects(const
-    QRay3D &ray, Vector3D *q, Vector3D *uvw) const': names 'Vector3D', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -61,9 +63,6 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::RayCasting::QBoundingVolume.
-  - Each name of Qt's Qt3DRender::RayCasting::QBoundingVolume that has no
-    cute function yet, 'intersects', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::RayCasting::QBoundingVolume, each
@@ -160,6 +159,52 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DCore.QNodeId._cuteOwning(address)
 
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'])
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, NoneType)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, NoneType)
+  def intersects(
+      self,
+      ray: Qt3DRender.RayCasting.QRay3D,
+      q: Optional[int] = None,
+      uvw: Optional[int] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    Qt3DRender::RayCasting::QBoundingVolume::intersects(const QRay3D &ray,
+    Vector3D *q, Vector3D *uvw) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolume.html
+
+    Parameters
+    ----------
+
+    ray : Qt3DRender.RayCasting.QRay3D
+      Passed on as a value: Qt reads the C++ Qt3DRender::RayCasting::QRay3D,
+      which stays Python's own.
+
+    q : Optional[int]
+      The address of a 'Vector3D', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    uvw : Optional[int]
+      The address of a 'Vector3D', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  bool Qt3DRender::RayCasting::QBoundingVolume::intersects(const QRay3D
+    #      &ray, Vector3D *q, Vector3D *uvw) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10RayCasting15QBoundingVolume10intersectsERK'
+        'NS0_6QRay3DEP9QVector3DS6_',
+        self._valueOf(ray), q, uvw,
+    )
+
   def type(self) -> Type:
     """
     Calls Qt's 'Type Qt3DRender::RayCasting::QBoundingVolume::type() const'.
@@ -229,20 +274,6 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def intersects(*__, **_) -> Never:
-    """
-    Qt's 'bool Qt3DRender::RayCasting::QBoundingVolume::intersects(const
-    QRay3D &ray, Vector3D *q, Vector3D *uvw) const': names 'Vector3D', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QBoundingVolume.intersects' has no cute "
-        "function yet. Qt's 'bool "
-        "Qt3DRender::RayCasting::QBoundingVolume::intersects(const QRay3D "
-        "&ray, Vector3D *q, Vector3D *uvw) const': names 'Vector3D', which "
-        "has no cute class yet.")
 
 
 #  Qt's 'QList<Qt3DRender::RayCasting::QBoundingVolume *>': the list of

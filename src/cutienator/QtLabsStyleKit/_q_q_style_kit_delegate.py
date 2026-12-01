@@ -32,8 +32,9 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQStyleKitDelegate that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'delegateStyle',
-  'delegateStyleChanged', 'updateImplicitSize'. None can be made from Python:
+  can call so far, 7 names in all: 'metaObject', 'delegateStyle',
+  'delegateStyleChanged', 'updateImplicitSize', 'maybeCreateColor',
+  'maybeCreateGradient', 'maybeCreateImage'. None can be made from Python:
   one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -47,9 +48,10 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 14 functions Qt declares: 5 leans on 'QQStyleKitDelegate; 2 not a
-  gap; 1 leans on 'vtable for QQStyleKitDelegate', which Qt's source does not
-  mark for use from outside Qt and has no code for that could be taken.
+  5 of the 14 functions Qt declares: 2 not a gap; 2 leans on
+  'QQStyleKitDelegate; 1 leans on 'vtable for QQStyleKitDelegate', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken.
 
   What to expect
   --------------
@@ -66,8 +68,7 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQStyleKitDelegate that has no cute function yet,
-    '__init__', 'maybeCreateColor', 'maybeCreateGradient',
-    'maybeCreateImage', 'setDelegateStyle', holds a function that raises
+    '__init__', 'setDelegateStyle', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -82,6 +83,9 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitDelegate'
+  #  The signals Qt declares in QQStyleKitDelegate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('delegateStyleChanged',)
 
   #  Fallback Variables
 
@@ -210,61 +214,52 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
     #  void QQStyleKitDelegate::updateImplicitSize()
     self.uglySide.call('ritual_ZN18QQStyleKitDelegate18updateImplicitSizeEv')
 
-  @staticmethod
-  def maybeCreateColor(*__, **_) -> Never:
+  def maybeCreateColor(self) -> None:
     """
-    Qt's 'void QQStyleKitDelegate::maybeCreateColor()': leans on
-    'QQStyleKitDelegate::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitDelegate.maybeCreateColor' has no cute function yet. "
-        "Qt's 'void QQStyleKitDelegate::maybeCreateColor()': leans on "
-        "'QQStyleKitDelegate::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    Calls Qt's 'void QQStyleKitDelegate::maybeCreateColor()'.
 
-  @staticmethod
-  def maybeCreateGradient(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitdelegate.html#maybeCreateColor
     """
-    Qt's 'void QQStyleKitDelegate::maybeCreateGradient()': leans on
-    'QQStyleKitDelegate::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitDelegate.maybeCreateGradient' has no cute function yet. "
-        "Qt's 'void QQStyleKitDelegate::maybeCreateGradient()': leans on "
-        "'QQStyleKitDelegate::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  void QQStyleKitDelegate::maybeCreateColor()
+    self.uglySide.call('ritual_ZN18QQStyleKitDelegate16maybeCreateColorEv')
 
-  @staticmethod
-  def maybeCreateImage(*__, **_) -> Never:
+  def maybeCreateGradient(self) -> None:
     """
-    Qt's 'void QQStyleKitDelegate::maybeCreateImage()': leans on
-    'QQStyleKitDelegate::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Calls Qt's 'void QQStyleKitDelegate::maybeCreateGradient()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitdelegate.html#maybeCreateGradient
     """
-    raise NotImplementedError(
-        "'QQStyleKitDelegate.maybeCreateImage' has no cute function yet. "
-        "Qt's 'void QQStyleKitDelegate::maybeCreateImage()': leans on "
-        "'QQStyleKitDelegate::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  void QQStyleKitDelegate::maybeCreateGradient()
+    self.uglySide.call(
+        'ritual_ZN18QQStyleKitDelegate19maybeCreateGradientEv',
+    )
+
+  def maybeCreateImage(self) -> None:
+    """
+    Calls Qt's 'void QQStyleKitDelegate::maybeCreateImage()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitdelegate.html#maybeCreateImage
+    """
+    #  void QQStyleKitDelegate::maybeCreateImage()
+    self.uglySide.call('ritual_ZN18QQStyleKitDelegate16maybeCreateImageEv')
 
   @staticmethod
   def setDelegateStyle(*__, **_) -> Never:
     """
     Qt's 'void
     QQStyleKitDelegate::setDelegateStyle(QQStyleKitDelegateProperties
-    *delegateStyle)': leans on 'QQStyleKitDelegate::staticMetaObject', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    *delegateStyle)': leans on 'QQStyleKitDelegate::delegateStyleChanged()',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitDelegate.setDelegateStyle' has no cute function yet. "
         "Qt's 'void "
         "QQStyleKitDelegate::setDelegateStyle(QQStyleKitDelegateProperties "
-        "*delegateStyle)': leans on 'QQStyleKitDelegate::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "*delegateStyle)': leans on "
+        "'QQStyleKitDelegate::delegateStyleChanged()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

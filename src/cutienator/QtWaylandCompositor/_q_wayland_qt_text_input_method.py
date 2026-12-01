@@ -27,8 +27,9 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQtTextInputMethod that has a ritual and that
-  Python can call so far, 1 name in all: 'metaObject'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 2 names in all: 'metaObject', 'd_func'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -37,12 +38,10 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'int QWaylandQtTextInputMethod::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandQtTextInputMethodPrivate
-    *QWaylandQtTextInputMethod::d_func()': gives
-    'QWaylandQtTextInputMethodPrivate', which has no cute class yet.
   - Qt's 'const QWaylandQtTextInputMethodPrivate
-    *QWaylandQtTextInputMethod::d_func() const': gives
-    'QWaylandQtTextInputMethodPrivate', which has no cute class yet.
+    *QWaylandQtTextInputMethod::d_func() const': takes in Python what
+    'QWaylandQtTextInputMethodPrivate *QWaylandQtTextInputMethod::d_func()'
+    takes.
   - Qt's 'QWaylandQtTextInputMethod::~QWaylandQtTextInputMethod()': the
     destructor: Python never removes a C++ QWaylandQtTextInputMethod.
 
@@ -66,10 +65,10 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWaylandQtTextInputMethod.
   - Each name of Qt's QWaylandQtTextInputMethod that has no cute function
-    yet, '__init__', 'add', 'd_func', 'focusSurfaceDestroyed',
-    'focusedSurface', 'inputMethodQuery', 'interface', 'interfaceName',
-    'isSurfaceEnabled', 'sendInputDirectionChanged', 'sendInputMethodEvent',
-    'sendKeyEvent', 'sendKeyboardRectangleChanged', 'sendLocaleChanged',
+    yet, '__init__', 'add', 'focusSurfaceDestroyed', 'focusedSurface',
+    'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
+    'sendInputDirectionChanged', 'sendInputMethodEvent', 'sendKeyEvent',
+    'sendKeyboardRectangleChanged', 'sendLocaleChanged',
     'sendVisibleChanged', 'setFocus', 'surfaceDisabled', 'surfaceEnabled',
     'tr', 'updateInputMethod', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -86,6 +85,9 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQtTextInputMethod'
+  #  The signals Qt declares in QWaylandQtTextInputMethod, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('updateInputMethod', 'surfaceEnabled', 'surfaceDisabled')
 
   #  Fallback Variables
 
@@ -143,7 +145,7 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     Qt's 'QWaylandQtTextInputMethod::QWaylandQtTextInputMethod(QWaylandObject
     *container, QWaylandCompositor *compositor)': Qt's library has no name
     for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QWaylandQtTextInputMethodPrivate'.
+    allocation of incomplete type 'QWaylandQtTextInputMethodPrivate'.
     """
     raise NotImplementedError(
         "'QWaylandQtTextInputMethod.__init__' has no cute function yet. "
@@ -151,7 +153,7 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
         "'QWaylandQtTextInputMethod::QWaylandQtTextInputMethod(QWaylandObjec"
         "t *container, QWaylandCompositor *compositor)': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
+        "from its file: allocation of incomplete type "
         "'QWaylandQtTextInputMethodPrivate'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +176,26 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandQtTextInputMethodPrivate
+    *QWaylandQtTextInputMethod::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqttextinputmethod.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandQtTextInputMethodPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandQtTextInputMethodPrivate *QWaylandQtTextInputMethod::d_func()
+    return self.uglySide.call(
+        'ritual_ZN25QWaylandQtTextInputMethod6d_funcEv',
+    )
+
   @staticmethod
   def add(*__, **_) -> Never:
     """
@@ -188,25 +210,6 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
         "id, int version)': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: member access "
         "into incomplete type 'QWaylandQtTextInputMethodPrivate'.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandQtTextInputMethodPrivate
-      *QWaylandQtTextInputMethod::d_func()': gives
-      'QWaylandQtTextInputMethodPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandQtTextInputMethodPrivate
-      *QWaylandQtTextInputMethod::d_func() const': gives
-      'QWaylandQtTextInputMethodPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQtTextInputMethod.d_func' has no cute function yet. Qt's "
-        "'QWaylandQtTextInputMethodPrivate "
-        "*QWaylandQtTextInputMethod::d_func()': gives "
-        "'QWaylandQtTextInputMethodPrivate', which has no cute class yet. "
-        "Qt's 'const QWaylandQtTextInputMethodPrivate "
-        "*QWaylandQtTextInputMethod::d_func() const': gives "
-        "'QWaylandQtTextInputMethodPrivate', which has no cute class yet.")
 
   @staticmethod
   def focusSurfaceDestroyed(*__, **_) -> Never:

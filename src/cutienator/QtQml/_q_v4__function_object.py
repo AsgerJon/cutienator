@@ -12,8 +12,10 @@ QV4::FunctionObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -22,6 +24,14 @@ from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QMetaType, QObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,30 +50,15 @@ class FunctionObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::FunctionObject that has a ritual and that
-  Python can call so far, 20 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultInternalClass', 'defaultPrototype', 'canBeTailCalled', 'name',
-  'setName', 'createDefaultPrototypeProperty', 'callAsConstructor', 'call',
-  'failCall', 'failCallAsConstructor', 'createScriptFunction',
-  'createConstructorFunction', 'createMemberFunction', 'isConstructor',
-  'getHomeObject', 'protoProperty', 'hasHasInstanceProperty'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::FunctionObject::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'void QV4::FunctionObject::call(QObject *thisObject, void **argv,
-    const QMetaType *types, int argc) const': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'void QV4::FunctionObject::virtualConvertAndCall(const
-    FunctionObject *f, QObject *thisObject, void **argv, const QMetaType
-    *types, int argc)': takes a type Python has no way to hand over yet.
-  - Qt's 'Heap::FunctionObject
-    *QV4::FunctionObject::createBuiltinFunction(ExecutionEngine *engine,
-    StringOrSymbol *nameOrSymbol, VTable::Call code, int argumentCount)':
-    takes a type Python has no way to hand over yet.
+  Python can call so far, 23 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'defaultInternalClass', 'defaultPrototype',
+  'canBeTailCalled', 'name', 'setName', 'createDefaultPrototypeProperty',
+  'callAsConstructor', 'call', 'failCall', 'failCallAsConstructor',
+  'virtualConvertAndCall', 'createScriptFunction',
+  'createConstructorFunction', 'createMemberFunction',
+  'createBuiltinFunction', 'isConstructor', 'getHomeObject', 'protoProperty',
+  'hasHasInstanceProperty'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -83,14 +78,32 @@ class FunctionObject(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::FunctionObject.
   - Each name of Qt's QV4::FunctionObject that has no cute function yet,
-    'createBuiltinFunction', 'isBinding', 'isBoundFunction',
-    'virtualConvertAndCall', holds a function that raises
+    'isBinding', 'isBoundFunction', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::FunctionObject::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-functionobject.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::FunctionObject::staticVTable()
+    address = Rituals.call('ritual_ZN3QV414FunctionObject12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'])
@@ -163,6 +176,66 @@ class FunctionObject(QV4.Object):
         CuteMixin._addressOf(e),
     )
     return QV4.Object._cuteAt(address)
+
+  @staticmethod
+  @overload(THIS, QObject, object, QMetaType, int)
+  @overload(THIS, QObject, object, NoneType, int)
+  @overload(THIS, NoneType, object, QMetaType, int)
+  @overload(THIS, NoneType, object, NoneType, int)
+  @overload(NoneType, QObject, object, QMetaType, int)
+  @overload(NoneType, QObject, object, NoneType, int)
+  @overload(NoneType, NoneType, object, QMetaType, int)
+  @overload(NoneType, NoneType, object, NoneType, int)
+  def virtualConvertAndCall(
+      f: Optional[FunctionObject],
+      thisObject: Optional[QObject],
+      argv: object,
+      types: Optional[QMetaType],
+      argc: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::FunctionObject::virtualConvertAndCall(const
+    FunctionObject *f, QObject *thisObject, void **argv, const QMetaType
+    *types, int argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-functionobject.html#virtualConvertAndCall
+
+    Parameters
+    ----------
+
+    f : Optional[FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  void QV4::FunctionObject::virtualConvertAndCall(const FunctionObject
+    #      *f, QObject *thisObject, void **argv, const QMetaType *types, int
+    #      argc)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN3QV414FunctionObject21virtualConvertAndCallEPKS0_P7QObjec'
+        'tPPvPK9QMetaTypei',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject, 'QObject'),
+        argv[0], CuteMixin._addressOf(types), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionContext'], WAIT['QV4.Function'])
@@ -353,6 +426,72 @@ class FunctionObject(QV4.Object):
         'nContextEPNS_8FunctionEPNS_6ObjectEPNS_6StringE',
         CuteMixin._addressOf(scope), CuteMixin._addressOf(function),
         CuteMixin._addressOf(homeObject), CuteMixin._addressOf(name),
+    )
+    return QV4.Heap.FunctionObject._cuteAt(address)
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.StringOrSymbol'], int, int,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.StringOrSymbol'], NoneType, int,
+  )
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, int, int)
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, NoneType, int)
+  @overload(NoneType, WAIT['QV4.StringOrSymbol'], int, int)
+  @overload(NoneType, WAIT['QV4.StringOrSymbol'], NoneType, int)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def createBuiltinFunction(
+      engine: Optional[QV4.ExecutionEngine],
+      nameOrSymbol: Optional[QV4.StringOrSymbol],
+      code: Optional[int],
+      argumentCount: int,
+  ) -> Optional[QV4.Heap.FunctionObject]:
+    """
+    Calls Qt's 'Heap::FunctionObject
+    *QV4::FunctionObject::createBuiltinFunction(ExecutionEngine *engine,
+    StringOrSymbol *nameOrSymbol, VTable::Call code, int argumentCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-functionobject.html#createBuiltinFunction
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nameOrSymbol : Optional[QV4.StringOrSymbol]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    code : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    argumentCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QV4.Heap.FunctionObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Heap::FunctionObject
+    #      *QV4::FunctionObject::createBuiltinFunction(ExecutionEngine
+    #      *engine, StringOrSymbol *nameOrSymbol, VTable::Call code, int
+    #      argumentCount)
+    address = Rituals.call(
+        'ritual_ZN3QV414FunctionObject21createBuiltinFunctionEPNS_15Executi'
+        'onEngineEPNS_14StringOrSymbolEPFyPKS0_PKNS_5ValueES9_iEi',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(nameOrSymbol),
+        code, argumentCount,
     )
     return QV4.Heap.FunctionObject._cuteAt(address)
 
@@ -557,6 +696,53 @@ class FunctionObject(QV4.Object):
         self._valueOf(data),
     )
 
+  @overload(QObject, object, QMetaType, int)
+  @overload(QObject, object, NoneType, int)
+  @overload(NoneType, object, QMetaType, int)
+  @overload(NoneType, object, NoneType, int)
+  def call(
+      self,
+      thisObject: Optional[QObject],
+      argv: object,
+      types: Optional[QMetaType],
+      argc: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::FunctionObject::call(QObject *thisObject, void
+    **argv, const QMetaType *types, int argc) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-functionobject.html#call
+
+    Parameters
+    ----------
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  void QV4::FunctionObject::call(QObject *thisObject, void **argv, const
+    #      QMetaType *types, int argc) const
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZNK3QV414FunctionObject4callEP7QObjectPPvPK9QMetaTypei',
+        self._addressOf(thisObject, 'QObject'), argv[0],
+        self._addressOf(types), argc,
+    )
+
   def failCall(self) -> int:
     """
     Calls Qt's 'ReturnedValue QV4::FunctionObject::failCall() const'.
@@ -719,21 +905,6 @@ class FunctionObject(QV4.Object):
     )
 
   @staticmethod
-  def createBuiltinFunction(*__, **_) -> Never:
-    """
-    Qt's 'Heap::FunctionObject
-    *QV4::FunctionObject::createBuiltinFunction(ExecutionEngine *engine,
-    StringOrSymbol *nameOrSymbol, VTable::Call code, int argumentCount)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.FunctionObject.createBuiltinFunction' has no cute function "
-        "yet. Qt's 'Heap::FunctionObject "
-        "*QV4::FunctionObject::createBuiltinFunction(ExecutionEngine "
-        "*engine, StringOrSymbol *nameOrSymbol, VTable::Call code, int "
-        "argumentCount)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def isBinding(*__, **_) -> Never:
     """
     Qt's 'bool QV4::FunctionObject::isBinding() const': leans on
@@ -759,17 +930,3 @@ class FunctionObject(QV4.Object):
         "Qt's 'bool QV4::FunctionObject::isBoundFunction() const': leans on "
         "'QV4::BoundFunction::static_vtbl', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def virtualConvertAndCall(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::FunctionObject::virtualConvertAndCall(const
-    FunctionObject *f, QObject *thisObject, void **argv, const QMetaType
-    *types, int argc)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.FunctionObject.virtualConvertAndCall' has no cute function "
-        "yet. Qt's 'void QV4::FunctionObject::virtualConvertAndCall(const "
-        "FunctionObject *f, QObject *thisObject, void **argv, const "
-        "QMetaType *types, int argc)': takes a type Python has no way to "
-        "hand over yet.")

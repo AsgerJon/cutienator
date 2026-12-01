@@ -143,6 +143,9 @@ class QNetworkReplyWrapper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::QNetworkReplyWrapper'
+  #  The signals Qt declares in QtTaskTree::QNetworkReplyWrapper, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('started', 'downloadProgress', 'sslErrors', 'done')
 
   #  A C++ QtTaskTree::QNetworkReplyWrapper Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

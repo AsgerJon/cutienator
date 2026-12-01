@@ -1,0 +1,97 @@
+//  Written by dev_tooling.RitualGenerator from the records of QtDataVisualiz
+//  ation/6.12.0/QtDataVisualization/private/scatter3dcontroller_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualization/QtDataVisualization>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatter3dcontroller_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Scatter3DController::InsertRemoveRecord::InsertRemoveRecord()
+extern "C" Q_DECL_EXPORT
+Scatter3DController::InsertRemoveRecord *ritual_ZN19Scatter3DController18InsertRemoveRecordC1Ev() {
+  return new Scatter3DController::InsertRemoveRecord();
+}
+
+//  Scatter3DController::InsertRemoveRecord::InsertRemoveRecord(bool
+//      isInsert, int startIndex, int count, QAbstract3DSeries *series)
+extern "C" Q_DECL_EXPORT
+Scatter3DController::InsertRemoveRecord *ritual_ZN19Scatter3DController18InsertRemoveRecordC1EbiiP17QAbstract3DSeries(
+    bool isInsert,
+    int startIndex,
+    int count,
+    QAbstract3DSeries *series) {
+  return new Scatter3DController::InsertRemoveRecord(
+      isInsert,
+      startIndex,
+      count,
+      series);
+}
+
+//  reads the data member bool
+//      Scatter3DController::InsertRemoveRecord::m_isInsert
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19Scatter3DController18InsertRemoveRecord10m_isInsert(
+    Scatter3DController::InsertRemoveRecord *self) {
+  return self->m_isInsert;
+}
+
+//  writes the data member bool
+//      Scatter3DController::InsertRemoveRecord::m_isInsert
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController18InsertRemoveRecord10m_isInsert(
+    Scatter3DController::InsertRemoveRecord *self,
+    bool value) {
+  self->m_isInsert = value;
+}
+
+//  reads the data member int
+//      Scatter3DController::InsertRemoveRecord::m_startIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_19Scatter3DController18InsertRemoveRecord12m_startIndex(
+    Scatter3DController::InsertRemoveRecord *self) {
+  return self->m_startIndex;
+}
+
+//  writes the data member int
+//      Scatter3DController::InsertRemoveRecord::m_startIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController18InsertRemoveRecord12m_startIndex(
+    Scatter3DController::InsertRemoveRecord *self,
+    int value) {
+  self->m_startIndex = value;
+}
+
+//  reads the data member int
+//      Scatter3DController::InsertRemoveRecord::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_19Scatter3DController18InsertRemoveRecord7m_count(
+    Scatter3DController::InsertRemoveRecord *self) {
+  return self->m_count;
+}
+
+//  writes the data member int
+//      Scatter3DController::InsertRemoveRecord::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController18InsertRemoveRecord7m_count(
+    Scatter3DController::InsertRemoveRecord *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member QAbstract3DSeries *
+//      Scatter3DController::InsertRemoveRecord::m_series
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries *ritual_get_19Scatter3DController18InsertRemoveRecord8m_series(
+    Scatter3DController::InsertRemoveRecord *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAbstract3DSeries *
+//      Scatter3DController::InsertRemoveRecord::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController18InsertRemoveRecord8m_series(
+    Scatter3DController::InsertRemoveRecord *self,
+    QAbstract3DSeries *value) {
+  self->m_series = value;
+}

@@ -174,6 +174,15 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     Filled = Kee[int](0)
     Outlined = Kee[int](1)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickMaterialStyle::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class RoundedScale(CuteNum, scoped=True):
     """
     The enum 'QQuickMaterialStyle::RoundedScale' of Qt, with the 7 names Qt
@@ -348,6 +357,15 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMaterialStyle'
+  #  The signals Qt declares in QQuickMaterialStyle, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'themeChanged', 'primaryChanged', 'accentChanged', 'foregroundChanged',
+      'backgroundChanged', 'elevationChanged', 'themeOrAccentChanged',
+      'primaryHighlightedTextColorChanged', 'dialogColorChanged',
+      'tooltipColorChanged', 'toolBarColorChanged', 'toolTextColorChanged',
+      'roundedScaleChanged', 'containerStyleChanged',
+  )
 
   #  Fallback Variables
 

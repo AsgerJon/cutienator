@@ -1231,13 +1231,13 @@ class SurfaceObject(AbstractObjectHelper):
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
-  @overload(QList[QVector3D], QList[QVector2D], QList[QVector3D], list)
+  @overload(QList[QVector3D], QList[QVector2D], QList[QVector3D], object)
   def createBuffers(
       self,
       vertices: QList[QVector3D],
       uvs: QList[QVector2D],
       normals: QList[QVector3D],
-      indices: list,
+      indices: object,
   ) -> None:
     """
     Calls Qt's 'void SurfaceObject::createBuffers(const QList<QVector3D>
@@ -1264,19 +1264,22 @@ class SurfaceObject(AbstractObjectHelper):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
 
-    indices : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    indices : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void SurfaceObject::createBuffers(const QList<QVector3D> &vertices,
     #      const QList<QVector2D> &uvs, const QList<QVector3D> &normals,
     #      const GLint *indices)
-    indices = (ctypes.c_int * len(indices))(*indices)
+    indices = self._memoryOf(indices, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN13SurfaceObject13createBuffersERK5QListI9QVector3DERKS0_I'
         '9QVector2DES4_PKi',
         self._valueOf(vertices), self._valueOf(uvs), self._valueOf(normals),
-        ctypes.addressof(indices),
+        indices[0],
     )
 
   @staticmethod

@@ -1034,10 +1034,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN20QTemporaryFileEngine4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEESt8optionalIS0_IN11QFileDevice10PermissionEEE(
     QTemporaryFileEngine *self,
     int flags,
-    const std::optional<QFile::Permissions> *permissions) {
+    const long long *permissions) {
   return self->open(
       QFlags<QIODeviceBase::OpenModeFlag>::fromInt(flags),
-      *permissions);
+      permissions ? std::optional<QFile::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*permissions))) : std::optional<QFile::Permissions>());
 }
 
 //  bool QTemporaryFileEngine::remove()

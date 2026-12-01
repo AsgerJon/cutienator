@@ -48,6 +48,11 @@ class PreviewConfigurationWidget(QGroupBox):
   qdesigner_internal::PreviewConfigurationWidget is built on Qt's QGroupBox,
   and has everything that class has.
 
+  C++ hands a qdesigner_internal::PreviewConfigurationWidget around as a
+  copy, so every C++ qdesigner_internal::PreviewConfigurationWidget behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -66,8 +71,9 @@ class PreviewConfigurationWidget(QGroupBox):
     QMetaObject::Call a0, int a1, void **a2)': one of Qt's own inner
     workings.
   - Qt's 'qdesigner_internal::PreviewConfigurationWidget::
-    ~PreviewConfigurationWidget()': the destructor: Python never removes a
-    C++ qdesigner_internal::PreviewConfigurationWidget.
+    ~PreviewConfigurationWidget()': the destructor: Python removes its C++
+    qdesigner_internal::PreviewConfigurationWidget by it, and has no other
+    use for it.
 
   What has no ritual
   ------------------
@@ -84,7 +90,8 @@ class PreviewConfigurationWidget(QGroupBox):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++
+  - A function giving a qdesigner_internal::PreviewConfigurationWidget back
+    gives a copy the ritual made for Python, in a new cute
     qdesigner_internal::PreviewConfigurationWidget.
   - Qt tells when it has removed the C++
     qdesigner_internal::PreviewConfigurationWidget. Every call on the cute
@@ -156,6 +163,13 @@ class PreviewConfigurationWidget(QGroupBox):
   #  ritual hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_PreviewConfigurationWidget'
 
+  #  Qt's '~qdesigner_internal::PreviewConfigurationWidget()'. Naming it
+  #  makes this a value class: Python owns every C++
+  #  qdesigner_internal::PreviewConfigurationWidget behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = (
+      'ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetD1Ev')
+
   #  Fallback Variables
 
   #  Private Variables
@@ -204,6 +218,18 @@ class PreviewConfigurationWidget(QGroupBox):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PreviewConfigurationWidget:
+    """
+    Gives a new qdesigner_internal::PreviewConfigurationWidget made by Qt's
+    copy constructor: a C++ qdesigner_internal::PreviewConfigurationWidget of
+    its own, which Python owns, holding what this one holds.
+    """
+    return PreviewConfigurationWidget(self)
+
+  def __deepcopy__(self, memo: dict) -> PreviewConfigurationWidget:
+    """As '__copy__': C++ copies a qdesigner_internal::PreviewConfigurationWidget whole."""
+    return PreviewConfigurationWidget(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,15 +290,16 @@ class PreviewConfigurationWidget(QGroupBox):
     ----------
 
     other : PreviewConfigurationWidget
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::PreviewConfigurationWidget, which stays Python's
+      own.
     """
     #  qdesigner_internal::PreviewConfigurationWidget::
     #      PreviewConfigurationWidget(const PreviewConfigurationWidget
     #      &other)
     self._noteCreation(PreviewConfigurationWidget, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetC1ERKS0_',
-        self._addressOf(other),
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

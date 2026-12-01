@@ -23,17 +23,23 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QPointF, QRect
-  from . import QTransform
+  from . import QPainterPath, QTransform, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
   QPointF = WAIT['QPointF']
   QRect = WAIT['QRect']
   QTransform = WAIT['QTransform']
+  QVectorPath = WAIT['QVectorPath']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QOutlineMapper(CuteMixin, metaclass=MetaCute):
@@ -45,34 +51,14 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOutlineMapper that has a ritual and that Python can
-  call so far, 8 names in all: 'setMatrix', 'setClipRect', 'beginOutline',
-  'endOutline', 'moveTo', 'lineTo', 'curveTo', 'closeSubpath'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  call so far, 13 names in all: 'setMatrix', 'setClipRect', 'beginOutline',
+  'endOutline', 'clipElements', 'convertElements', 'moveTo', 'lineTo',
+  'curveTo', 'closeSubpath', 'outline', 'convertPath', 'elementTypes'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QOutlineMapper that Python can read are attributes, 8 in all:
   'm_clip_rect', 'm_clip_trigger_rect', 'controlPointRect',
   'm_subpath_start', 'm_transform', 'm_curve_threshold', 'm_valid',
   'm_in_clip_elements'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QOutlineMapper::clipElements(const QPointF *points, const
-    QPainterPath::ElementType *types, int count)': names
-    'QPainterPath::ElementType', which has no cute class yet.
-  - Qt's 'QT_FT_Outline *QOutlineMapper::outline()': gives 'struct
-    QT_FT_Outline_', which has no cute class yet.
-  - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath
-    &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
-  - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QVectorPath
-    &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
-  - Qt's 'QPainterPath::ElementType *QOutlineMapper::elementTypes() const':
-    gives 'QPainterPath::ElementType', which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 15 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -85,10 +71,6 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOutlineMapper.
-  - Each name of Qt's QOutlineMapper that has no cute function yet,
-    'clipElements', 'convertElements', 'convertPath', 'elementTypes',
-    'outline', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +199,23 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_14QOutlineMapper18m_in_clip_elements',
     )
+
+  def elementTypes(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPainterPath::ElementType *QOutlineMapper::elementTypes()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoutlinemapper.html#elementTypes
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPainterPath::ElementType *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QPainterPath::ElementType *QOutlineMapper::elementTypes() const
+    return self.uglySide.call('ritual_ZNK14QOutlineMapper12elementTypesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,6 +439,85 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
     #  void QOutlineMapper::endOutline()
     self.uglySide.call('ritual_ZN14QOutlineMapper10endOutlineEv')
 
+  @overload(QPointF, int, int)
+  @overload(QPointF, NoneType, int)
+  @overload(NoneType, int, int)
+  @overload(NoneType, NoneType, int)
+  def clipElements(
+      self,
+      points: Optional[QPointF],
+      types: Optional[int],
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOutlineMapper::clipElements(const QPointF *points,
+    const QPainterPath::ElementType *types, int count)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoutlinemapper.html#clipElements
+
+    Parameters
+    ----------
+
+    points : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    types : Optional[int]
+      The address of a 'QPainterPath::ElementType', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOutlineMapper::clipElements(const QPointF *points, const
+    #      QPainterPath::ElementType *types, int count)
+    self.uglySide.call(
+        'ritual_ZN14QOutlineMapper12clipElementsEPK7QPointFPKN12QPainterPat'
+        'h11ElementTypeEi',
+        self._addressOf(points, 'QPointF'), types, count,
+    )
+
+  @overload(QPointF, int, int)
+  @overload(QPointF, NoneType, int)
+  @overload(NoneType, int, int)
+  @overload(NoneType, NoneType, int)
+  def convertElements(
+      self,
+      points: Optional[QPointF],
+      types: Optional[int],
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOutlineMapper::convertElements(const QPointF *points,
+    const QPainterPath::ElementType *types, int count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoutlinemapper.html#convertElements
+
+    Parameters
+    ----------
+
+    points : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    types : Optional[int]
+      The address of a 'QPainterPath::ElementType', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOutlineMapper::convertElements(const QPointF *points, const
+    #      QPainterPath::ElementType *types, int count)
+    self.uglySide.call(
+        'ritual_ZN14QOutlineMapper15convertElementsEPK7QPointFPKN12QPainter'
+        'Path11ElementTypeEi',
+        self._addressOf(points, 'QPointF'), types, count,
+    )
+
   @overload(QPointF)
   def moveTo(self, pt: QPointF) -> None:
     """
@@ -520,68 +598,74 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
     #  void QOutlineMapper::closeSubpath()
     self.uglySide.call('ritual_ZN14QOutlineMapper12closeSubpathEv')
 
-  @staticmethod
-  def clipElements(*__, **_) -> Never:
+  def outline(self) -> Optional[int]:
     """
-    Qt's 'void QOutlineMapper::clipElements(const QPointF *points, const
-    QPainterPath::ElementType *types, int count)': names
-    'QPainterPath::ElementType', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOutlineMapper.clipElements' has no cute function yet. Qt's 'void "
-        "QOutlineMapper::clipElements(const QPointF *points, const "
-        "QPainterPath::ElementType *types, int count)': names "
-        "'QPainterPath::ElementType', which has no cute class yet.")
+    Calls Qt's 'QT_FT_Outline *QOutlineMapper::outline()'.
 
-  @staticmethod
-  def convertElements(*__, **_) -> Never:
-    """
-    Qt's 'void QOutlineMapper::convertElements(const QPointF *points, const
-    QPainterPath::ElementType *types, int count)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'qreal_to_fixed_26_6'.
-    """
-    raise NotImplementedError(
-        "'QOutlineMapper.convertElements' has no cute function yet. Qt's "
-        "'void QOutlineMapper::convertElements(const QPointF *points, const "
-        "QPainterPath::ElementType *types, int count)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qreal_to_fixed_26_6'.")
+    Qt's own words: https://doc.qt.io/qt-6/qoutlinemapper.html#outline
 
-  @staticmethod
-  def convertPath(*__, **_) -> Never:
-    """
-    - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath
-      &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
-    - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QVectorPath
-      &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOutlineMapper.convertPath' has no cute function yet. Qt's "
-        "'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath "
-        "&path)': gives 'struct QT_FT_Outline_', which has no cute class "
-        "yet. Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const "
-        "QVectorPath &path)': gives 'struct QT_FT_Outline_', which has no "
-        "cute class yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def elementTypes(*__, **_) -> Never:
+    Optional[int]
+      The address Qt gave back, a 'QT_FT_Outline *', as a number; None when
+      Qt gave back no address.
     """
-    Qt's 'QPainterPath::ElementType *QOutlineMapper::elementTypes() const':
-    gives 'QPainterPath::ElementType', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOutlineMapper.elementTypes' has no cute function yet. Qt's "
-        "'QPainterPath::ElementType *QOutlineMapper::elementTypes() const': "
-        "gives 'QPainterPath::ElementType', which has no cute class yet.")
+    #  QT_FT_Outline *QOutlineMapper::outline()
+    return self.uglySide.call('ritual_ZN14QOutlineMapper7outlineEv')
 
-  @staticmethod
-  def outline(*__, **_) -> Never:
+  @overload(QPainterPath)
+  def convertPath(self, path: QPainterPath) -> Optional[int]:
     """
-    Qt's 'QT_FT_Outline *QOutlineMapper::outline()': gives 'struct
-    QT_FT_Outline_', which has no cute class yet.
+    Calls Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoutlinemapper.html#convertPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QT_FT_Outline *', as a number; None when
+      Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QOutlineMapper.outline' has no cute function yet. Qt's "
-        "'QT_FT_Outline *QOutlineMapper::outline()': gives 'struct "
-        "QT_FT_Outline_', which has no cute class yet.")
+    #  QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath &path)
+    return self.uglySide.call(
+        'ritual_ZN14QOutlineMapper11convertPathERK12QPainterPath',
+        self._valueOf(path),
+    )
+
+  @overload(QVectorPath)
+  def convertPath(self, path: QVectorPath) -> Optional[int]:
+    """
+    Calls Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QVectorPath
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoutlinemapper.html#convertPath
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QT_FT_Outline *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QT_FT_Outline *QOutlineMapper::convertPath(const QVectorPath &path)
+    return self.uglySide.call(
+        'ritual_ZN14QOutlineMapper11convertPathERK11QVectorPath',
+        self._addressOf(path),
+    )

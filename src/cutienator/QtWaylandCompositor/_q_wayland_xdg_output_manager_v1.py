@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWaylandCompositor
@@ -40,8 +40,9 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgOutputManagerV1 that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'initialize'. It can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'interface'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,14 +51,10 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'int QWaylandXdgOutputManagerV1::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgOutputManagerV1Private
-    *QWaylandXdgOutputManagerV1::d_func()': gives
-    'QWaylandXdgOutputManagerV1Private', which has no cute class yet.
   - Qt's 'const QWaylandXdgOutputManagerV1Private
-    *QWaylandXdgOutputManagerV1::d_func() const': gives
-    'QWaylandXdgOutputManagerV1Private', which has no cute class yet.
-  - Qt's 'const wl_interface *QWaylandXdgOutputManagerV1::interface()': gives
-    'wl_interface', which has no cute class yet.
+    *QWaylandXdgOutputManagerV1::d_func() const': takes in Python what
+    'QWaylandXdgOutputManagerV1Private *QWaylandXdgOutputManagerV1::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -75,9 +72,6 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandXdgOutputManagerV1.
-  - Each name of Qt's QWaylandXdgOutputManagerV1 that has no cute function
-    yet, 'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +121,24 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QWaylandXdgOutputManagerV12trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const wl_interface *QWaylandXdgOutputManagerV1::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgoutputmanagerv1.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const wl_interface *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const wl_interface *QWaylandXdgOutputManagerV1::interface()
+    return Rituals.call('ritual_ZN26QWaylandXdgOutputManagerV19interfaceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,6 +282,27 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgOutputManagerV1Private
+    *QWaylandXdgOutputManagerV1::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgoutputmanagerv1.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgOutputManagerV1Private *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandXdgOutputManagerV1Private
+    #      *QWaylandXdgOutputManagerV1::d_func()
+    return self.uglySide.call(
+        'ritual_ZN26QWaylandXdgOutputManagerV16d_funcEv',
+    )
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandXdgOutputManagerV1::initialize()'.
@@ -282,34 +315,3 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN26QWaylandXdgOutputManagerV110initializeEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandXdgOutputManagerV1Private
-      *QWaylandXdgOutputManagerV1::d_func()': gives
-      'QWaylandXdgOutputManagerV1Private', which has no cute class yet.
-    - Qt's 'const QWaylandXdgOutputManagerV1Private
-      *QWaylandXdgOutputManagerV1::d_func() const': gives
-      'QWaylandXdgOutputManagerV1Private', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgOutputManagerV1.d_func' has no cute function yet. Qt's "
-        "'QWaylandXdgOutputManagerV1Private "
-        "*QWaylandXdgOutputManagerV1::d_func()': gives "
-        "'QWaylandXdgOutputManagerV1Private', which has no cute class yet. "
-        "Qt's 'const QWaylandXdgOutputManagerV1Private "
-        "*QWaylandXdgOutputManagerV1::d_func() const': gives "
-        "'QWaylandXdgOutputManagerV1Private', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const wl_interface *QWaylandXdgOutputManagerV1::interface()': gives
-    'wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgOutputManagerV1.interface' has no cute function yet. "
-        "Qt's 'const wl_interface "
-        "*QWaylandXdgOutputManagerV1::interface()': gives 'wl_interface', "
-        "which has no cute class yet.")

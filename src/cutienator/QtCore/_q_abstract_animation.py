@@ -63,16 +63,22 @@ class QAbstractAnimation(QObject):
   - Qt's 'QAbstractAnimation::~QAbstractAnimation()': the destructor: Python
     never removes a C++ QAbstractAnimation.
   - Qt's 'QBindable<QAbstractAnimation::State>
-    QAbstractAnimation::bindableState() const': gives a type Python has no
-    way to take yet.
+    QAbstractAnimation::bindableState() const': gives a binding of Qt's
+    properties, 'QBindable<QAbstractAnimation::State>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<Direction> QAbstractAnimation::bindableDirection()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QAbstractAnimation::Direction>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentTime()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<int> QAbstractAnimation::bindableLoopCount()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'const QAbstractAnimationPrivate *QAbstractAnimation::d_func()
     const': takes in Python what 'QAbstractAnimationPrivate
     *QAbstractAnimation::d_func()' takes.
@@ -187,6 +193,11 @@ class QAbstractAnimation(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractAnimation'
+  #  The signals Qt declares in QAbstractAnimation, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'finished', 'stateChanged', 'currentLoopChanged', 'directionChanged',
+  )
 
   #  What C++ makes a QAbstractAnimation of, unasked, where a
   #  QAbstractAnimation is taken: the one argument of each constructor Qt
@@ -799,59 +810,75 @@ class QAbstractAnimation(QObject):
   def bindableCurrentLoop(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractAnimation.bindableCurrentLoop' has no cute function yet. "
         "Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<int>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableCurrentTime(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentTime()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractAnimation.bindableCurrentTime' has no cute function yet. "
         "Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentTime()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableDirection(*__, **_) -> Never:
     """
     Qt's 'QBindable<Direction> QAbstractAnimation::bindableDirection()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QAbstractAnimation::Direction>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractAnimation.bindableDirection' has no cute function yet. "
         "Qt's 'QBindable<Direction> "
-        "QAbstractAnimation::bindableDirection()': gives a type Python has "
-        "no way to take yet.")
+        "QAbstractAnimation::bindableDirection()': gives a binding of Qt's "
+        "properties, 'QBindable<QAbstractAnimation::Direction>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableLoopCount(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QAbstractAnimation::bindableLoopCount()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractAnimation.bindableLoopCount' has no cute function yet. "
         "Qt's 'QBindable<int> QAbstractAnimation::bindableLoopCount()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableState(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractAnimation::State>
-    QAbstractAnimation::bindableState() const': gives a type Python has no
-    way to take yet.
+    QAbstractAnimation::bindableState() const': gives a binding of Qt's
+    properties, 'QBindable<QAbstractAnimation::State>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractAnimation.bindableState' has no cute function yet. Qt's "
         "'QBindable<QAbstractAnimation::State> "
-        "QAbstractAnimation::bindableState() const': gives a type Python "
-        "has no way to take yet.")
+        "QAbstractAnimation::bindableState() const': gives a binding of "
+        "Qt's properties, 'QBindable<QAbstractAnimation::State>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
 
 #  Qt's 'QList<QAbstractAnimation *>': the list of QAbstractAnimation, which

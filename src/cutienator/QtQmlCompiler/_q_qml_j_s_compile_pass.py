@@ -117,6 +117,11 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QQmlJSCompilePass::QQmlJSCompilePass(const
+    QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const QQmlJSTypeResolver
+    *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
+    const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
   - Qt's 'State QQmlJSCompilePass::nextStateFromAnnotations(const State
     &oldState, const InstructionAnnotations &annotations)': names
     'QQmlJSCompilePass::InstructionAnnotations', which has no cute class yet.
@@ -124,10 +129,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   What has no ritual
   ------------------
 
-  6 of the 155 functions Qt declares: 4 forbidden; 1 the class is abstract,
-  so C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 the compiler refuses its ritual as it would be
-  written here.
+  5 of the 155 functions Qt declares: 4 forbidden; 1 the compiler refuses its
+  ritual as it would be written here.
 
   What to expect
   --------------
@@ -702,8 +705,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       removes its C++ QQmlJSCompilePass::Function by it, and has no other use
       for it.
     - Qt's 'writes the data member const SourceLocationTable *
-      QQmlJSCompilePass::Function::sourceLocations': names
-      'QQmlJSCompilePass::SourceLocationTable', which has no cute class yet.
+      QQmlJSCompilePass::Function::sourceLocations': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -3459,9 +3462,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Qt's 'QQmlJSCompilePass::QQmlJSCompilePass(const
     QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations)': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCompilePass.__init__' has no cute function yet. Qt's "
@@ -3469,9 +3471,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
         "QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const "
         "QQmlJSTypeResolver *typeResolver, QQmlJSLogger *logger, const "
         "BasicBlocks &basicBlocks, const InstructionAnnotations "
-        "&annotations)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+        "&annotations)': names 'QQmlJSCompilePass::BasicBlocks', which has "
+        "no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

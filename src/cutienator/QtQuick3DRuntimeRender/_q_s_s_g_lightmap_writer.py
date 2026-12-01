@@ -15,12 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
@@ -33,7 +34,8 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGLightmapWriter that has a ritual and that Python
   can call so far, 1 name in all: 'close'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSSGLightmapWriter that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +59,9 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QSSGLightmapWriter::writeMap(const QString &key,
     QSSGLightmapIODataTag tag, const QVariantMap &data)': names the enum
     'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'reads the data member struct QSSGLightmapIOPrivate *
-    QSSGLightmapWriter::d': gives 'struct QSSGLightmapIOPrivate', which has
-    no cute class yet.
+  - Qt's 'writes the data member struct QSSGLightmapIOPrivate *
+    QSSGLightmapWriter::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -99,12 +101,28 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGLightmapWriter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct QSSGLightmapIOPrivate *
+    QSSGLightmapWriter::d'.
+    """
+    #  reads the data member struct QSSGLightmapIOPrivate *
+    #      QSSGLightmapWriter::d
+    return self.uglySide.call('ritual_get_18QSSGLightmapWriter1d')
 
   def close(self) -> bool:
     """

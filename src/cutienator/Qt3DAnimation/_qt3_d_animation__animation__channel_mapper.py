@@ -51,8 +51,8 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
   'syncFromFrontEnd', 'setMappingIds', 'mappingIds', 'updateMappings'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::ChannelMapper that Python can read are
-  attributes, 3 in all: 'm_mappingIds', 'm_mappings', 'm_isDirty'; see the
-  section 'NAMESPACE'.
+  attributes, 2 in all: 'm_mappingIds', 'm_isDirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +60,10 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
   - Qt's 'QVector<ChannelMapping *>
     Qt3DAnimation::Animation::ChannelMapper::mappings() const': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member QVector<ChannelMapping *>
+    Qt3DAnimation::Animation::ChannelMapper::m_mappings': a list of
+    'Qt3DAnimation::Animation::ChannelMapping', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -101,7 +105,6 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   m_mappingIds = Field()
-  m_mappings = Field()
   m_isDirty = Field()
 
   #  Virtual Variables
@@ -125,22 +128,6 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
         'ritual_get_13Qt3DAnimation9Animation13ChannelMapper12m_mappingIds',
     )
     return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
-
-  @m_mappings.GET
-  def _getM_mappings(self) -> QList[Qt3DAnimation.Animation.ChannelMapping]:
-    """
-    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::ChannelMapping
-    *> Qt3DAnimation::Animation::ChannelMapper::m_mappings' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this Qt3DAnimation::Animation::ChannelMapper. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QVector<ChannelMapping *>
-    #      Qt3DAnimation::Animation::ChannelMapper::m_mappings
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9Animation13ChannelMapper10m_mappings',
-    )
-    return QList[Qt3DAnimation.Animation.ChannelMapping]._cuteInside(address, self)
 
   @m_isDirty.GET
   def _getM_isDirty(self) -> bool:
@@ -194,28 +181,6 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
     #      Qt3DAnimation::Animation::ChannelMapper::m_mappingIds
     self.uglySide.call(
         'ritual_set_13Qt3DAnimation9Animation13ChannelMapper12m_mappingIds',
-        self._valueOf(value),
-    )
-
-  @m_mappings.SET
-  def _setM_mappings(
-      self,
-      value: QList[Qt3DAnimation.Animation.ChannelMapping],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::ChannelMapping
-    *> Qt3DAnimation::Animation::ChannelMapper::m_mappings'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Qt3DAnimation.Animation.ChannelMapping](value)
-    if not isinstance(value, QList[Qt3DAnimation.Animation.ChannelMapping]):
-      raise TypeException(
-          'm_mappings', value, QList[Qt3DAnimation.Animation.ChannelMapping])
-    #  writes the data member QVector<ChannelMapping *>
-    #      Qt3DAnimation::Animation::ChannelMapper::m_mappings
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9Animation13ChannelMapper10m_mappings',
         self._valueOf(value),
     )
 

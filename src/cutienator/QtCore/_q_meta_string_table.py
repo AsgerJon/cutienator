@@ -12,6 +12,7 @@ QMetaStringTable binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,8 +23,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,17 +40,10 @@ class QMetaStringTable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaStringTable that has a ritual and that Python
-  can call so far, 3 names in all: 'enter', 'preferredAlignment', 'blobSize'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QMetaStringTable that Python can read are attributes, 2 in all:
-  'm_index', 'm_className'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QMetaStringTable::writeBlob(char *out) const': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
+  can call so far, 4 names in all: 'enter', 'preferredAlignment', 'blobSize',
+  'writeBlob'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QMetaStringTable that Python can read are attributes, 2 in
+  all: 'm_index', 'm_className'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -69,9 +61,6 @@ class QMetaStringTable(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMetaStringTable.
-  - Each name of Qt's QMetaStringTable that has no cute function yet,
-    'writeBlob', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,15 +240,23 @@ class QMetaStringTable(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
-  @staticmethod
-  def writeBlob(*__, **_) -> Never:
+  @overload(object)
+  def writeBlob(self, out: object) -> None:
     """
-    Qt's 'void QMetaStringTable::writeBlob(char *out) const': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
+    Calls Qt's 'void QMetaStringTable::writeBlob(char *out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetastringtable.html#writeBlob
+
+    Parameters
+    ----------
+
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QMetaStringTable.writeBlob' has no cute function yet. Qt's 'void "
-        "QMetaStringTable::writeBlob(char *out) const': takes the address "
-        "of numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")
+    #  void QMetaStringTable::writeBlob(char *out) const
+    out = self._memoryOf(out, ctypes.c_char, True)
+    self.uglySide.call('ritual_ZNK16QMetaStringTable9writeBlobEPc', out[0])

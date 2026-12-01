@@ -12,6 +12,7 @@ QBinaryJsonArray binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,10 +39,10 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBinaryJsonArray that has a ritual and that Python
-  can call so far, 2 names in all: 'compact', 'detach'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QBinaryJsonArray
-  that Python can read are attributes, 2 in all: 'd', 'a'; see the section
-  'NAMESPACE'.
+  can call so far, 3 names in all: 'takeRawData', 'compact', 'detach'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBinaryJsonArray that Python can read are attributes, 2 in all: 'd', 'a';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +53,6 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QBinaryJsonArray &QBinaryJsonArray::operator=(QBinaryJsonArray
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'char *QBinaryJsonArray::takeRawData(uint *size)': gives 'char',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -73,7 +72,7 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QBinaryJsonArray.
   - Each name of Qt's QBinaryJsonArray that has no cute function yet,
-    'append', 'fromJsonArray', 'takeRawData', holds a function that raises
+    'append', 'fromJsonArray', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -208,6 +207,27 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def takeRawData(self) -> Tuple[Optional[int], int]:
+    """
+    Calls Qt's 'char *QBinaryJsonArray::takeRawData(uint *size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbinaryjsonarray.html#takeRawData
+
+    Returns
+    -------
+
+    Tuple[Optional[int], int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address. Then what Qt left in 'size'.
+    """
+    #  char *QBinaryJsonArray::takeRawData(uint *size)
+    size = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZN16QBinaryJsonArray11takeRawDataEPj',
+        ctypes.addressof(size),
+    )
+    return given, size.value
+
   def compact(self) -> None:
     """
     Calls Qt's 'void QBinaryJsonArray::compact()'.
@@ -266,14 +286,3 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
         "'QBinaryJsonPrivate::Value::copyData(QBinaryJsonValue const&, "
         "char*, bool)', which Qt's source does not mark for use from "
         "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def takeRawData(*__, **_) -> Never:
-    """
-    Qt's 'char *QBinaryJsonArray::takeRawData(uint *size)': gives 'char',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonArray.takeRawData' has no cute function yet. Qt's "
-        "'char *QBinaryJsonArray::takeRawData(uint *size)': gives 'char', "
-        "which has no cute class yet.")

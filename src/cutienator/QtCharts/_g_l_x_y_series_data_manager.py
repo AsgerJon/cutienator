@@ -151,6 +151,9 @@ class GLXYSeriesDataManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'GLXYSeriesDataManager'
+  #  The signals Qt declares in GLXYSeriesDataManager, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('seriesRemoved',)
 
   #  What C++ makes a GLXYSeriesDataManager of, unasked, where a
   #  GLXYSeriesDataManager is taken: the one argument of each constructor Qt

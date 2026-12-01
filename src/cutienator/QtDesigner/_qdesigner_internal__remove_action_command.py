@@ -22,7 +22,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,8 +60,16 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
   'undo'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's qdesigner_internal::RemoveActionCommand that Python can
-  read are attributes, 2 in all: 'm_action', 'm_actionData'; see the section
-  'NAMESPACE'.
+  read are attributes, 1 in all: 'm_action'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member ActionData
+    qdesigner_internal::RemoveActionCommand::m_actionData': a list of
+    'qdesigner_internal::RemoveActionCommand::ActionDataItem', whose class
+    has no rituals of that list, so its cute class makes no kind of list of
+    it.
 
   What to expect
   --------------
@@ -394,7 +401,6 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   m_action = Field()
-  m_actionData = Field()
 
   #  Virtual Variables
 
@@ -416,23 +422,6 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
-  @m_actionData.GET
-  def _getM_actionData(self) -> QList[ActionDataItem]:
-    """
-    Reads Qt's data member
-    'qdesigner_internal::RemoveActionCommand::ActionData
-    qdesigner_internal::RemoveActionCommand::m_actionData' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this qdesigner_internal::RemoveActionCommand. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member ActionData
-    #      qdesigner_internal::RemoveActionCommand::m_actionData
-    address = self.uglySide.call(
-        'ritual_get_18qdesigner_internal19RemoveActionCommand12m_actionData',
-    )
-    return QList[qdesigner_internal.RemoveActionCommand.ActionDataItem]._cuteInside(address, self)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,26 +441,6 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self.uglySide.call(
         'ritual_set_18qdesigner_internal19RemoveActionCommand8m_action',
         self._addressOf(value),
-    )
-
-  @m_actionData.SET
-  def _setM_actionData(self, value: QList[ActionDataItem]) -> None:
-    """
-    Writes Qt's data member
-    'qdesigner_internal::RemoveActionCommand::ActionData
-    qdesigner_internal::RemoveActionCommand::m_actionData'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[qdesigner_internal.RemoveActionCommand.ActionDataItem](value)
-    if not isinstance(value, QList[qdesigner_internal.RemoveActionCommand.ActionDataItem]):
-      raise TypeException(
-          'm_actionData', value, QList[qdesigner_internal.RemoveActionCommand.ActionDataItem])
-    #  writes the data member ActionData
-    #      qdesigner_internal::RemoveActionCommand::m_actionData
-    self.uglySide.call(
-        'ritual_set_18qdesigner_internal19RemoveActionCommand12m_actionData',
-        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

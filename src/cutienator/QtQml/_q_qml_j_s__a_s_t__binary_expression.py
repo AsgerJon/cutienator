@@ -15,45 +15,40 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
-class BinaryExpression(CuteMixin, metaclass=MetaCute):
+class BinaryExpression(QQmlJS.AST.ExpressionNode):
   """
   The cute side of Qt's QQmlJS::AST::BinaryExpression: a plain Python object
   standing in front of one C++ QQmlJS::AST::BinaryExpression.
+
+  It is built on the cute 'QQmlJS::AST::ExpressionNode', as Qt's
+  QQmlJS::AST::BinaryExpression is built on Qt's QQmlJS::AST::ExpressionNode,
+  and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::BinaryExpression that has a ritual and
-  that Python can call so far, 3 names in all: 'binaryExpressionCast',
-  'firstSourceLocation', 'lastSourceLocation'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QQmlJS::AST::BinaryExpression that Python can read are
-  attributes, 2 in all: 'op', 'operatorToken'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::BinaryExpression::BinaryExpression(ExpressionNode *l,
-    int o, ExpressionNode *r)': names 'QQmlJS::AST::ExpressionNode', which
-    has no cute class yet.
-  - Qt's 'void QQmlJS::AST::BinaryExpression::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::BinaryExpression::left': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::BinaryExpression::right': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  that Python can call so far, 4 names in all: 'binaryExpressionCast',
+  'accept0', 'firstSourceLocation', 'lastSourceLocation'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::BinaryExpression that Python can read are attributes, 4 in
+  all: 'left', 'op', 'right', 'operatorToken'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -66,9 +61,6 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::BinaryExpression.
-  - Each name of Qt's QQmlJS::AST::BinaryExpression that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,7 +90,9 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  left = Field()
   op = Field()
+  right = Field()
   operatorToken = Field()
 
   #  Virtual Variables
@@ -107,6 +101,19 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @left.GET
+  def _getLeft(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::BinaryExpression::left'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::BinaryExpression::left
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16BinaryExpression4left',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
+
   @op.GET
   def _getOp(self) -> int:
     """
@@ -114,6 +121,19 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QQmlJS::AST::BinaryExpression::op
     return self.uglySide.call('ritual_get_6QQmlJS3AST16BinaryExpression2op')
+
+  @right.GET
+  def _getRight(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::BinaryExpression::right'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::BinaryExpression::right
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16BinaryExpression5right',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @operatorToken.GET
   def _getOperatorToken(self) -> QQmlJS.SourceLocation:
@@ -185,6 +205,22 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @left.SET
+  def _setLeft(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::BinaryExpression::left'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException('left', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::BinaryExpression::left
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16BinaryExpression4left',
+        self._addressOf(value),
+    )
+
   @op.SET
   def _setOp(self, value: int) -> None:
     """
@@ -195,6 +231,23 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
       raise TypeException('op', value, int)
     #  writes the data member int QQmlJS::AST::BinaryExpression::op
     self.uglySide.call('ritual_set_6QQmlJS3AST16BinaryExpression2op', value)
+
+  @right.SET
+  def _setRight(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::BinaryExpression::right'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException(
+          'right', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::BinaryExpression::right
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16BinaryExpression5right',
+        self._addressOf(value),
+    )
 
   @operatorToken.SET
   def _setOperatorToken(self, value: QQmlJS.SourceLocation) -> None:
@@ -224,19 +277,63 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode, int,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode, int, NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, int, QQmlJS.AST.ExpressionNode,
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, int, NoneType)
+  @overload(
+      NoneType, QQmlJS.AST.ExpressionNode, int, QQmlJS.AST.ExpressionNode,
+  )
+  @overload(NoneType, QQmlJS.AST.ExpressionNode, int, NoneType)
+  @overload(NoneType, NoneType, int, QQmlJS.AST.ExpressionNode)
+  @overload(NoneType, NoneType, int, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      l: Optional[QQmlJS.AST.ExpressionNode],
+      o: int,
+      r: Optional[QQmlJS.AST.ExpressionNode],
+  ) -> None:
     """
-    Qt's 'QQmlJS::AST::BinaryExpression::BinaryExpression(ExpressionNode *l,
-    int o, ExpressionNode *r)': names 'QQmlJS::AST::ExpressionNode', which
-    has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::BinaryExpression::BinaryExpression(ExpressionNode *l, int
+    o, ExpressionNode *r)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-binaryexpression.html#BinaryExpression
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    l : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    o : int
+      Passed on as it is.
+
+    r : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.BinaryExpression.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQmlJS::AST::BinaryExpression::BinaryExpression(ExpressionNode "
-        "*l, int o, ExpressionNode *r)': names "
-        "'QQmlJS::AST::ExpressionNode', which has no cute class yet.")
+    #  QQmlJS::AST::BinaryExpression::BinaryExpression(ExpressionNode *l, int
+    #      o, ExpressionNode *r)
+    self._noteCreation(BinaryExpression, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST16BinaryExpressionC1EPNS0_14ExpressionNodeEiS3'
+        '_',
+        self._addressOf(pool), self._addressOf(l), o, self._addressOf(r),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,14 +380,28 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual)
     return BinaryExpression._cuteAt(address)
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::BinaryExpression::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+    Calls Qt's 'void QQmlJS::AST::BinaryExpression::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-binaryexpression.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.BinaryExpression.accept0' has no cute function yet. "
-        "Qt's 'void QQmlJS::AST::BinaryExpression::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")
+    #  void QQmlJS::AST::BinaryExpression::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST16BinaryExpression7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST16BinaryExpression7accept0EPNS0_11BaseVi'
+          'sitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

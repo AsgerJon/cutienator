@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -48,18 +49,19 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's PlaneGeometry that has a ritual and that Python can
-  call so far, 28 names in all: 'metaObject', 'tr', 'width', 'setWidth',
+  call so far, 30 names in all: 'metaObject', 'tr', 'width', 'setWidth',
   'height', 'setHeight', 'meshResolution', 'setMeshResolution', 'plane',
   'setPlane', 'mirrored', 'setMirrored', 'asynchronous', 'setAsynchronous',
   'status', 'reversed', 'setReversed', 'doUpdateGeometry', 'requestFinished',
   'widthChanged', 'heightChanged', 'meshResolutionChanged', 'planeChanged',
   'mirroredChanged', 'asynchronousChanged', 'statusChanged',
-  'reversedChanged', 'scheduleGeometryUpdate'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's PlaneGeometry that Python
-  can read are attributes, 10 in all: 'm_width', 'm_height',
-  'm_meshResolution', 'm_plane', 'm_reversed', 'm_mirrored',
-  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
-  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
+  'reversedChanged', 'scheduleGeometryUpdate', 'updateGeometry',
+  'generatePlaneGeometry'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's PlaneGeometry that Python can read are
+  attributes, 10 in all: 'm_width', 'm_height', 'm_meshResolution',
+  'm_plane', 'm_reversed', 'm_mirrored', 'm_asynchronous', 'm_status',
+  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,13 +72,6 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'PlaneGeometry::~PlaneGeometry()': the destructor: Python never
     removes a C++ PlaneGeometry.
-  - Qt's 'void PlaneGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'PlaneGeometry::GeometryData', which has no cute
-    class yet.
-  - Qt's 'PlaneGeometry::GeometryData
-    PlaneGeometry::generatePlaneGeometry(float width, float height, QSize
-    meshResolution, Plane plane, bool reversed, bool mirrored)': gives a type
-    Python has no way to take yet.
   - Qt's 'void
     PlaneGeometry::generatePlaneGeometryAsync(QPromise<PlaneGeometry::
     GeometryData> &promise, float width, float height, QSize meshResolution,
@@ -103,9 +98,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's PlaneGeometry that has no cute function yet,
-    'generatePlaneGeometry', 'generatePlaneGeometryAsync', 'updateGeometry',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'generatePlaneGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside PlaneGeometry, each a class in here as in
@@ -129,6 +123,311 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside PlaneGeometry, each a class in here as in
+  #  C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's PlaneGeometry::GeometryData: a plain Python object
+    standing in front of one C++ PlaneGeometry::GeometryData.
+
+    C++ hands a PlaneGeometry::GeometryData around as a copy, so every C++
+    PlaneGeometry::GeometryData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's PlaneGeometry::GeometryData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    PlaneGeometry::GeometryData that Python can read are attributes, 4 in
+    all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'PlaneGeometry::GeometryData::~GeometryData()': the destructor:
+      Python removes its C++ PlaneGeometry::GeometryData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ PlaneGeometry::GeometryData is created at the first use, not by
+      'PlaneGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a PlaneGeometry::GeometryData back gives a copy the
+      ritual made for Python, in a new cute PlaneGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'PlaneGeometry::GeometryData'
+
+    #  Qt's '~PlaneGeometry::GeometryData()'. Naming it makes this a value
+    #  class: Python owns every C++ PlaneGeometry::GeometryData behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13PlaneGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's PlaneGeometry::GeometryData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      PlaneGeometry::GeometryData::vertexData' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      PlaneGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      PlaneGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_13PlaneGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      PlaneGeometry::GeometryData::indexData' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      PlaneGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      PlaneGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_13PlaneGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      PlaneGeometry::GeometryData::boundsMin' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      PlaneGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      PlaneGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_13PlaneGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      PlaneGeometry::GeometryData::boundsMax' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      PlaneGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      PlaneGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_13PlaneGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      PlaneGeometry::GeometryData::vertexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      PlaneGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_13PlaneGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      PlaneGeometry::GeometryData::indexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      PlaneGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_13PlaneGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      PlaneGeometry::GeometryData::boundsMin'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      PlaneGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_13PlaneGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      PlaneGeometry::GeometryData::boundsMax'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      PlaneGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_13PlaneGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new PlaneGeometry::GeometryData made by Qt's copy constructor:
+      a C++ PlaneGeometry::GeometryData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return PlaneGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a PlaneGeometry::GeometryData whole."""
+      return PlaneGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'PlaneGeometry::GeometryData::GeometryData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/planegeometry-geometrydata.html#GeometryData
+      """
+      #  PlaneGeometry::GeometryData::GeometryData()
+      self._noteCreation(PlaneGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN13PlaneGeometry12GeometryDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: PlaneGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'PlaneGeometry::GeometryData::GeometryData(const
+      PlaneGeometry::GeometryData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/planegeometry-geometrydata.html#GeometryData
+
+      Parameters
+      ----------
+
+      other : PlaneGeometry.GeometryData
+        Passed on as a value: Qt reads the C++ PlaneGeometry::GeometryData,
+        which stays Python's own.
+      """
+      #  PlaneGeometry::GeometryData::GeometryData(const
+      #      PlaneGeometry::GeometryData &other)
+      self._noteCreation(PlaneGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN13PlaneGeometry12GeometryDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +476,63 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(float, float, QSize, Plane, bool, bool)
+  def generatePlaneGeometry(
+      width: float,
+      height: float,
+      meshResolution: QSize,
+      plane: Plane,
+      reversed: bool,
+      mirrored: bool,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'PlaneGeometry::GeometryData
+    PlaneGeometry::generatePlaneGeometry(float width, float height, QSize
+    meshResolution, Plane plane, bool reversed, bool mirrored)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/planegeometry.html#generatePlaneGeometry
+
+    Parameters
+    ----------
+
+    width : float
+      Passed on as it is.
+
+    height : float
+      Passed on as it is.
+
+    meshResolution : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    plane : Plane
+      Passed on as its number.
+
+    reversed : bool
+      Passed on as it is.
+
+    mirrored : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute PlaneGeometry::GeometryData around the copy Qt gave back.
+      Python owns it.
+    """
+    #  PlaneGeometry::GeometryData PlaneGeometry::generatePlaneGeometry(float
+    #      width, float height, QSize meshResolution, Plane plane, bool
+    #      reversed, bool mirrored)
+    address = Rituals.call(
+        'ritual_ZN13PlaneGeometry21generatePlaneGeometryEff5QSizeNS_5PlaneE'
+        'bb',
+        width, height, CuteMixin._valueOf(meshResolution), plane.value,
+        reversed, mirrored,
+    )
+    return PlaneGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +540,13 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'PlaneGeometry'
+  #  The signals Qt declares in PlaneGeometry, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'widthChanged', 'heightChanged', 'meshResolutionChanged',
+      'planeChanged', 'mirroredChanged', 'asynchronousChanged',
+      'statusChanged', 'reversedChanged',
+  )
 
   #  A C++ PlaneGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -834,20 +1197,26 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     #  void PlaneGeometry::scheduleGeometryUpdate()
     self.uglySide.call('ritual_ZN13PlaneGeometry22scheduleGeometryUpdateEv')
 
-  @staticmethod
-  def generatePlaneGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'PlaneGeometry::GeometryData
-    PlaneGeometry::generatePlaneGeometry(float width, float height, QSize
-    meshResolution, Plane plane, bool reversed, bool mirrored)': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'void PlaneGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/planegeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++ PlaneGeometry::GeometryData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'PlaneGeometry.generatePlaneGeometry' has no cute function yet. "
-        "Qt's 'PlaneGeometry::GeometryData "
-        "PlaneGeometry::generatePlaneGeometry(float width, float height, "
-        "QSize meshResolution, Plane plane, bool reversed, bool mirrored)': "
-        "gives a type Python has no way to take yet.")
+    #  void PlaneGeometry::updateGeometry(const GeometryData &geometryData)
+    self.uglySide.call(
+        'ritual_ZN13PlaneGeometry14updateGeometryERKNS_12GeometryDataE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generatePlaneGeometryAsync(*__, **_) -> Never:
@@ -866,16 +1235,3 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
         "meshResolution, Plane plane, bool reversed, bool mirrored)': names "
         "'QPromise<PlaneGeometry::GeometryData>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void PlaneGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'PlaneGeometry::GeometryData', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'PlaneGeometry.updateGeometry' has no cute function yet. Qt's "
-        "'void PlaneGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'PlaneGeometry::GeometryData', which has no "
-        "cute class yet.")

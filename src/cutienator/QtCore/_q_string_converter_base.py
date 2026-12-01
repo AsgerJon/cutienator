@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QStringConverterBase(CuteMixin, metaclass=MetaCute):
@@ -90,8 +90,8 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     that Python can call so far, 2 names in all: 'clear', 'reset'. None can
     be made from Python: one comes out of a function of another class that
     gives one back. The data members of Qt's QStringConverterBase::State that
-    Python can read are attributes, 3 in all: 'internalState',
-    'remainingChars', 'invalidChars'; see the section 'NAMESPACE'.
+    Python can read are attributes, 4 in all: 'internalState',
+    'remainingChars', 'invalidChars', 'clearFn'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -107,9 +107,9 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     - Qt's 'reads the data member Flags QStringConverterBase::State::flags':
       gives the enum 'QStringConverterBase::Flag', whose class cannot be
       named here.
-    - Qt's 'reads the data member ClearDataFn
-      QStringConverterBase::State::clearFn': gives a type Python has no way
-      to take yet.
+    - Qt's 'writes the data member ClearDataFn
+      QStringConverterBase::State::clearFn': a data member of a type Python
+      has no way to hand over yet.
 
     What has no ritual
     ------------------
@@ -158,6 +158,7 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     internalState = Field()
     remainingChars = Field()
     invalidChars = Field()
+    clearFn = Field()
 
     #  Virtual Variables
 
@@ -198,6 +199,18 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
       #      QStringConverterBase::State::invalidChars
       return self.uglySide.call(
           'ritual_get_20QStringConverterBase5State12invalidChars',
+      )
+
+    @clearFn.GET
+    def _getClearFn(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QStringConverterBase::State::ClearDataFn
+      QStringConverterBase::State::clearFn'.
+      """
+      #  reads the data member ClearDataFn
+      #      QStringConverterBase::State::clearFn
+      return self.uglySide.call(
+          'ritual_get_20QStringConverterBase5State7clearFn',
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

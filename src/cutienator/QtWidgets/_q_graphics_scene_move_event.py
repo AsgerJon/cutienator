@@ -16,6 +16,8 @@ from ..occult import Rituals
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -37,17 +39,17 @@ class QGraphicsSceneMoveEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneMoveEvent that has a ritual and that
-  Python can call so far, 4 names in all: 'oldPos', 'setOldPos', 'newPos',
-  'setNewPos'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'd_func', 'oldPos', 'setOldPos',
+  'newPos', 'setNewPos'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGraphicsSceneMoveEventPrivate *QGraphicsSceneMoveEvent::d_func()':
-    gives 'QGraphicsSceneMoveEventPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsSceneMoveEventPrivate
-    *QGraphicsSceneMoveEvent::d_func() const': gives
-    'QGraphicsSceneMoveEventPrivate', which has no cute class yet.
+    *QGraphicsSceneMoveEvent::d_func() const': takes in Python what
+    'QGraphicsSceneMoveEventPrivate *QGraphicsSceneMoveEvent::d_func()'
+    takes.
   - Qt's 'QGraphicsSceneMoveEvent::~QGraphicsSceneMoveEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneMoveEvent.
 
@@ -230,3 +232,21 @@ class QGraphicsSceneMoveEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsSceneMoveEventPrivate
+    *QGraphicsSceneMoveEvent::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenemoveevent.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsSceneMoveEventPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsSceneMoveEventPrivate *QGraphicsSceneMoveEvent::d_func()
+    return self.uglySide.call('ritual_ZN23QGraphicsSceneMoveEvent6d_funcEv')

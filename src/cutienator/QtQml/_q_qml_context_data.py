@@ -12,14 +12,17 @@ QQmlContextData binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -27,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QObject, QUrl
   from . import QQmlComponentAttached, QQmlContext, QQmlContextPrivate
-  from . import QQmlData, QQmlEngine, QQmlIncubatorPrivate
+  from . import QQmlData, QQmlEngine, QQmlGuardImpl, QQmlIncubatorPrivate
   from . import QQmlJavaScriptExpression, QQmlNotifier
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -55,7 +58,7 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlContextData that has a ritual and that Python
-  can call so far, 70 names in all: 'addref', 'release', 'count', 'refCount',
+  can call so far, 72 names in all: 'addref', 'release', 'count', 'refCount',
   'emitDestruction', 'clearExpressions', 'clearContextRecursively',
   'clearChildrenAndSiblings', 'clearImportedScripts', 'clearOwnedObjects',
   'clearContextGuards', 'clearIdValues', 'invalidate', 'isValid',
@@ -64,27 +67,29 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   'refreshExpressions', 'addOwnedObject', 'ownedObjects', 'setOwnedObjects',
   'installContext', 'resolvedUrl', 'asQQmlContext', 'asQQmlContextPrivate',
   'contextObject', 'setContextObject', 'deepClearContextObject', 'engine',
-  'setEngine', 'publicContext', 'clearPublicContext', 'setExpressions',
-  'expressions', 'takeExpressions', 'numIdValues', 'setIdValue',
-  'isIdValueSet', 'idValueBindings', 'idValue', 'findObjectId', 'url',
-  'urlString', 'setBaseUrlString', 'baseUrlString', 'setBaseUrl', 'baseUrl',
-  'incubator', 'setIncubator', 'extraObject', 'setExtraObject',
-  'isRootObjectInCreation', 'setRootObjectInCreation', 'importedScripts',
-  'setImportedScripts', 'hasUnresolvedNames', 'setUnresolvedNames',
-  'componentAttacheds', 'addComponentAttached', 'addExpression',
-  'valueTypesAreAddressable', 'valueTypesAreAssertable',
-  'hasExpressionsToRun', 'refreshExpressionsRecursive', 'initPropertyNames',
-  'ensurePropertyNames'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlContextData that Python can read are attributes, 27 in all: 'm_parent',
-  'm_engine', 'm_refCount', 'm_isInternal', 'm_isJSContext',
-  'm_isPragmaLibraryContext', 'm_unresolvedNames', 'm_hasEmittedDestruction',
-  'm_isRootObjectInCreation', 'm_ownedByParent', 'm_ownedByPublicContext',
-  'm_hasExtraObject', 'm_hasWeakImportedScripts', 'm_dummy',
-  'm_publicContext', 'm_componentObjectIndex', 'm_propertyNameCache',
-  'm_contextObject', 'm_baseUrl', 'm_baseUrlString', 'm_childContexts',
-  'm_nextChild', 'm_expressions', 'm_ownedObjects', 'm_contextGuards',
-  'm_idValueCount', 'm_componentAttacheds'; see the section 'NAMESPACE'.
+  'setEngine', 'publicContext', 'clearPublicContext', 'propertyIndex',
+  'addPropertyNameAndIndex', 'setExpressions', 'expressions',
+  'takeExpressions', 'numIdValues', 'setIdValue', 'isIdValueSet',
+  'idValueBindings', 'idValue', 'findObjectId', 'url', 'urlString',
+  'setBaseUrlString', 'baseUrlString', 'setBaseUrl', 'baseUrl', 'incubator',
+  'setIncubator', 'extraObject', 'setExtraObject', 'isRootObjectInCreation',
+  'setRootObjectInCreation', 'importedScripts', 'setImportedScripts',
+  'hasUnresolvedNames', 'setUnresolvedNames', 'componentAttacheds',
+  'addComponentAttached', 'addExpression', 'valueTypesAreAddressable',
+  'valueTypesAreAssertable', 'hasExpressionsToRun',
+  'refreshExpressionsRecursive', 'initPropertyNames', 'ensurePropertyNames'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QQmlContextData that Python
+  can read are attributes, 29 in all: 'm_parent', 'm_engine', 'm_refCount',
+  'm_isInternal', 'm_isJSContext', 'm_isPragmaLibraryContext',
+  'm_unresolvedNames', 'm_hasEmittedDestruction', 'm_isRootObjectInCreation',
+  'm_ownedByParent', 'm_ownedByPublicContext', 'm_hasExtraObject',
+  'm_hasWeakImportedScripts', 'm_dummy', 'm_publicContext',
+  'm_componentObjectIndex', 'm_propertyNameCache', 'm_contextObject',
+  'm_baseUrl', 'm_baseUrlString', 'm_childContexts', 'm_nextChild',
+  'm_prevChild', 'm_expressions', 'm_ownedObjects', 'm_contextGuards',
+  'm_idValues', 'm_idValueCount', 'm_componentAttacheds'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,21 +139,18 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlContextData::QQmlContextData(Ownership ownership, QQmlContext
     *publicContext, const QQmlRefPointer<QQmlContextData> &parent, QQmlEngine
-    *engine)': names the enum 'QQmlContextData::Ownership', whose class
-    cannot be named here.
+    *engine)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
   - Qt's 'QQmlContextData::~QQmlContextData()': the destructor: Python never
     removes a C++ QQmlContextData.
-  - Qt's 'reads the data member QQmlContextData **
-    QQmlContextData::m_prevChild': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member ContextGuard * QQmlContextData::m_idValues':
-    gives 'QQmlContextData::ContextGuard', which has no cute class yet.
+  - Qt's 'writes the data member QQmlContextData **
+    QQmlContextData::m_prevChild': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
 
-  5 of the 94 functions Qt declares: 3 leans on 'QV4; 1 a template; 1 leans
-  on 'QString QV4.
+  2 of the 94 functions Qt declares: 1 a template; 1 leans on 'QString QV4.
 
   What to expect
   --------------
@@ -162,17 +164,26 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlContextData.
   - Each name of Qt's QQmlContextData that has no cute function yet,
-    '__init__', 'addPropertyNameAndIndex', 'childContexts', 'createChild',
-    'createRefCounted', 'get', 'imports', 'initFromTypeCompilationUnit',
-    'linkedContext', 'nextChild', 'parent', 'propertyIndex', 'propertyName',
-    'setChildContexts', 'setImports', 'setLinkedContext',
-    'setTypeCompilationUnit', 'takeChildContexts', 'typeCompilationUnit',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'childContexts', 'createChild', 'createRefCounted', 'get',
+    'imports', 'initFromTypeCompilationUnit', 'linkedContext', 'nextChild',
+    'parent', 'propertyName', 'setChildContexts', 'setImports',
+    'setLinkedContext', 'setTypeCompilationUnit', 'takeChildContexts',
+    'typeCompilationUnit', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlContextData, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Ownership(CuteNum):
+    """
+    The enum 'QQmlContextData::Ownership' of Qt, with the 3 names Qt gives in
+    it.
+    """
+
+    RefCounted = Kee[int](0)
+    OwnedByParent = Kee[int](1)
+    OwnedByPublicContext = Kee[int](2)
 
   class QmlObjectKind(CuteNum):
     """
@@ -182,6 +193,308 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
 
     OrdinaryObject = Kee[int](0)
     DocumentRoot = Kee[int](1)
+
+  #  The classes Qt writes inside QQmlContextData, each a class in here as in
+  #  C++.
+
+  class ContextGuard(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlContextData::ContextGuard: a plain Python
+    object standing in front of one C++ QQmlContextData::ContextGuard.
+
+    C++ hands a QQmlContextData::ContextGuard around as a copy, so every C++
+    QQmlContextData::ContextGuard behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQmlContextData::ContextGuard that has a ritual
+    and that Python can call so far, 3 names in all: 'wasSet', 'bindings',
+    'objectDestroyedImpl'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QQmlContextData::ContextGuard that
+    Python can read are attributes, 1 in all: 'm_bindings'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'ContextGuard &QQmlContextData::ContextGuard::operator=(QObject
+      *obj)': assignment: Python binds a name and has no operator for it.
+    - Qt's 'void QQmlContextData::ContextGuard::setContext(const
+      QQmlRefPointer<QQmlContextData> &context)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
+    - Qt's 'QQmlContextData::ContextGuard::~ContextGuard()': the destructor:
+      Python removes its C++ QQmlContextData::ContextGuard by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlContextData::ContextGuard is created at the first use, not
+      by 'QQmlContextData::ContextGuard(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlContextData::ContextGuard back gives a copy the
+      ritual made for Python, in a new cute QQmlContextData::ContextGuard.
+    - Each name of Qt's QQmlContextData::ContextGuard that has no cute
+      function yet, 'setContext', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QQmlGuardImpl = WAIT['QQmlGuardImpl']
+
+    #  The enums Qt writes inside QQmlContextData::ContextGuard, each a class
+    #  in here as in C++, and the names Qt has for the combinations of its
+    #  flags enums.
+
+    class Tag(CuteNum):
+      """
+      The enum 'QQmlContextData::ContextGuard::Tag' of Qt, with the 2 names
+      Qt gives in it.
+      """
+
+      NoTag = Kee[int](0)
+      ObjectWasSet = Kee[int](1)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(QQmlGuardImpl)
+    @overload(NoneType)
+    def objectDestroyedImpl(guard: Optional[QQmlGuardImpl]) -> None:
+      """
+      Calls Qt's 'void
+      QQmlContextData::ContextGuard::objectDestroyedImpl(QQmlGuardImpl *a0)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontextdata-contextguard.html
+
+      Parameters
+      ----------
+
+      guard : Optional[QQmlGuardImpl]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void
+      #      QQmlContextData::ContextGuard::objectDestroyedImpl(QQmlGuardImpl
+      #      *a0)
+      Rituals.call(
+          'ritual_ZN15QQmlContextData12ContextGuard19objectDestroyedImplEP1'
+          '3QQmlGuardImpl',
+          CuteMixin._addressOf(guard),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlContextData::ContextGuard'
+
+    #  Qt's '~QQmlContextData::ContextGuard()'. Naming it makes this a value
+    #  class: Python owns every C++ QQmlContextData::ContextGuard behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QQmlContextData12ContextGuardD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlContextData::ContextGuard, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_bindings = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_bindings.GET
+    def _getM_bindings(self) -> QQmlNotifier:
+      """
+      Reads Qt's data member 'QQmlNotifier
+      QQmlContextData::ContextGuard::m_bindings' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlContextData::ContextGuard. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlNotifier
+      #      QQmlContextData::ContextGuard::m_bindings
+      address = self.uglySide.call(
+          'ritual_get_15QQmlContextData12ContextGuard10m_bindings',
+      )
+      from . import QQmlNotifier
+      return QQmlNotifier._cuteInside(address, self)
+
+    def wasSet(self) -> bool:
+      """
+      Calls Qt's 'bool QQmlContextData::ContextGuard::wasSet() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontextdata-contextguard.html#wasSet
+      """
+      #  bool QQmlContextData::ContextGuard::wasSet() const
+      return self.uglySide.call(
+          'ritual_ZNK15QQmlContextData12ContextGuard6wasSetEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_bindings.SET
+    def _setM_bindings(self, value: QQmlNotifier) -> None:
+      """
+      Writes Qt's data member 'QQmlNotifier
+      QQmlContextData::ContextGuard::m_bindings'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlNotifier
+      if not isinstance(value, QQmlNotifier):
+        raise TypeException('m_bindings', value, QQmlNotifier)
+      #  writes the data member QQmlNotifier
+      #      QQmlContextData::ContextGuard::m_bindings
+      self.uglySide.call(
+          'ritual_set_15QQmlContextData12ContextGuard10m_bindings',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ContextGuard:
+      """
+      Gives a new QQmlContextData::ContextGuard made by Qt's copy
+      constructor: a C++ QQmlContextData::ContextGuard of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlContextData.ContextGuard(self)
+
+    def __deepcopy__(self, memo: dict) -> ContextGuard:
+      """As '__copy__': C++ copies a QQmlContextData::ContextGuard whole."""
+      return QQmlContextData.ContextGuard(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlContextData::ContextGuard::ContextGuard()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontextdata-contextguard.html#ContextGuard
+      """
+      #  QQmlContextData::ContextGuard::ContextGuard()
+      self._noteCreation(QQmlContextData.ContextGuard, lambda: Rituals.call(
+          'ritual_ZN15QQmlContextData12ContextGuardC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlContextData.ContextGuard) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlContextData::ContextGuard::ContextGuard(const
+      QQmlContextData::ContextGuard &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontextdata-contextguard.html#ContextGuard
+
+      Parameters
+      ----------
+
+      other : QQmlContextData.ContextGuard
+        Passed on as a value: Qt reads the C++ QQmlContextData::ContextGuard,
+        which stays Python's own.
+      """
+      #  QQmlContextData::ContextGuard::ContextGuard(const
+      #      QQmlContextData::ContextGuard &other)
+      self._noteCreation(QQmlContextData.ContextGuard, lambda: Rituals.call(
+          'ritual_ZN15QQmlContextData12ContextGuardC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def bindings(self) -> Optional[QQmlNotifier]:
+      """
+      Calls Qt's 'QQmlNotifier *QQmlContextData::ContextGuard::bindings()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontextdata-contextguard.html#bindings
+
+      Returns
+      -------
+
+      Optional[QQmlNotifier]
+        The cute object standing for what Qt gave back. None when Qt gave
+        back no object.
+      """
+      #  QQmlNotifier *QQmlContextData::ContextGuard::bindings()
+      address = self.uglySide.call(
+          'ritual_ZN15QQmlContextData12ContextGuard8bindingsEv',
+      )
+      from . import QQmlNotifier
+      return QQmlNotifier._cuteAt(address)
+
+    @staticmethod
+    def setContext(*__, **_) -> Never:
+      """
+      Qt's 'void QQmlContextData::ContextGuard::setContext(const
+      QQmlRefPointer<QQmlContextData> &context)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
+      """
+      raise NotImplementedError(
+          "'QQmlContextData.ContextGuard.setContext' has no cute function "
+          "yet. Qt's 'void QQmlContextData::ContextGuard::setContext(const "
+          "QQmlRefPointer<QQmlContextData> &context)': names "
+          "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,9 +540,11 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   m_baseUrlString = Field()
   m_childContexts = Field()
   m_nextChild = Field()
+  m_prevChild = Field()
   m_expressions = Field()
   m_ownedObjects = Field()
   m_contextGuards = Field()
+  m_idValues = Field()
   m_idValueCount = Field()
   m_componentAttacheds = Field()
 
@@ -471,6 +786,14 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_15QQmlContextData11m_nextChild')
     return QQmlContextData._cuteAt(address)
 
+  @m_prevChild.GET
+  def _getM_prevChild(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlContextData ** QQmlContextData::m_prevChild'.
+    """
+    #  reads the data member QQmlContextData ** QQmlContextData::m_prevChild
+    return self.uglySide.call('ritual_get_15QQmlContextData11m_prevChild')
+
   @m_expressions.GET
   def _getM_expressions(self) -> Optional[QQmlJavaScriptExpression]:
     """
@@ -510,6 +833,16 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlGuardedContextData
     return QQmlGuardedContextData._cuteAt(address)
+
+  @m_idValues.GET
+  def _getM_idValues(self) -> Optional[ContextGuard]:
+    """
+    Reads Qt's data member 'QQmlContextData::ContextGuard *
+    QQmlContextData::m_idValues'.
+    """
+    #  reads the data member ContextGuard * QQmlContextData::m_idValues
+    address = self.uglySide.call('ritual_get_15QQmlContextData10m_idValues')
+    return QQmlContextData.ContextGuard._cuteAt(address)
 
   @m_idValueCount.GET
   def _getM_idValueCount(self) -> int:
@@ -694,6 +1027,47 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
+
+  @overload(str)
+  def propertyIndex(self, name: str) -> int:
+    """
+    Calls Qt's 'int QQmlContextData::propertyIndex(const QString &name)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlcontextdata.html#propertyIndex
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  int QQmlContextData::propertyIndex(const QString &name) const
+    return self.uglySide.call(
+        'ritual_ZNK15QQmlContextData13propertyIndexERK7QString', name,
+    )
+
+  @overload(WAIT['QV4.Heap.String'])
+  @overload(NoneType)
+  def propertyIndex(self, name: Optional[QV4.Heap.String]) -> int:
+    """
+    Calls Qt's 'int QQmlContextData::propertyIndex(QV4::Heap::String *name)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlcontextdata.html#propertyIndex
+
+    Parameters
+    ----------
+
+    name : Optional[QV4.Heap.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  int QQmlContextData::propertyIndex(QV4::Heap::String *name) const
+    return self.uglySide.call(
+        'ritual_ZNK15QQmlContextData13propertyIndexEPN3QV44Heap6StringE',
+        self._addressOf(name),
+    )
 
   def expressions(self) -> Optional[QQmlJavaScriptExpression]:
     """
@@ -1371,6 +1745,21 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @m_idValues.SET
+  def _setM_idValues(self, value: ContextGuard) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData::ContextGuard *
+    QQmlContextData::m_idValues'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlContextData.ContextGuard, NoneType)):
+      raise TypeException(
+          'm_idValues', value, QQmlContextData.ContextGuard, NoneType)
+    #  writes the data member ContextGuard * QQmlContextData::m_idValues
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData10m_idValues', self._addressOf(value),
+    )
+
   @m_idValueCount.SET
   def _setM_idValueCount(self, value: int) -> None:
     """
@@ -1783,15 +2172,15 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlContextData::QQmlContextData(Ownership ownership, QQmlContext
     *publicContext, const QQmlRefPointer<QQmlContextData> &parent, QQmlEngine
-    *engine)': names the enum 'QQmlContextData::Ownership', whose class
-    cannot be named here.
+    *engine)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.__init__' has no cute function yet. Qt's "
         "'QQmlContextData::QQmlContextData(Ownership ownership, QQmlContext "
         "*publicContext, const QQmlRefPointer<QQmlContextData> &parent, "
-        "QQmlEngine *engine)': names the enum 'QQmlContextData::Ownership', "
-        "whose class cannot be named here.")
+        "QQmlEngine *engine)': names 'QQmlRefPointer<QQmlContextData>', "
+        "which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2070,6 +2459,31 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     #  void QQmlContextData::clearPublicContext()
     self.uglySide.call('ritual_ZN15QQmlContextData18clearPublicContextEv')
 
+  @overload(str, int)
+  def addPropertyNameAndIndex(self, name: str, index: int) -> None:
+    """
+    Calls Qt's 'void QQmlContextData::addPropertyNameAndIndex(const QString
+    &name, int index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcontextdata.html#addPropertyNameAndIndex
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    index : int
+      Passed on as it is.
+    """
+    #  void QQmlContextData::addPropertyNameAndIndex(const QString &name, int
+    #      index)
+    self.uglySide.call(
+        'ritual_ZN15QQmlContextData23addPropertyNameAndIndexERK7QStringi',
+        name, index,
+    )
+
   def takeExpressions(self) -> Optional[QQmlJavaScriptExpression]:
     """
     Calls Qt's 'QQmlJavaScriptExpression
@@ -2218,22 +2632,6 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK15QQmlContextData19ensurePropertyNamesEv')
 
   @staticmethod
-  def addPropertyNameAndIndex(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlContextData::addPropertyNameAndIndex(const QString &name,
-    int index)': leans on 'QV4::IdentifierHash::toIdentifier(QString const&)
-    const', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlContextData.addPropertyNameAndIndex' has no cute function "
-        "yet. Qt's 'void QQmlContextData::addPropertyNameAndIndex(const "
-        "QString &name, int index)': leans on "
-        "'QV4::IdentifierHash::toIdentifier(QString const&) const', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
-
-  @staticmethod
   def childContexts(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::childContexts()
@@ -2344,29 +2742,6 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
         "'QQmlContextData.parent' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlContextData> QQmlContextData::parent() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def propertyIndex(*__, **_) -> Never:
-    """
-    - Qt's 'int QQmlContextData::propertyIndex(const QString &name) const':
-      leans on 'QV4::IdentifierHash::toIdentifier(QString const&) const',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
-    - Qt's 'int QQmlContextData::propertyIndex(QV4::Heap::String *name)
-      const': leans on 'QV4::IdentifierHash::toIdentifier(QV4::Heap::String*)
-      const', which Qt's source does not mark for use from outside Qt and has
-      no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlContextData.propertyIndex' has no cute function yet. Qt's "
-        "'int QQmlContextData::propertyIndex(const QString &name) const': "
-        "leans on 'QV4::IdentifierHash::toIdentifier(QString const&) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken. Qt's 'int "
-        "QQmlContextData::propertyIndex(QV4::Heap::String *name) const': "
-        "leans on 'QV4::IdentifierHash::toIdentifier(QV4::Heap::String*) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
 
   @staticmethod
   def propertyName(*__, **_) -> Never:

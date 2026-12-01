@@ -1,0 +1,60 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of Qt3DQui",
+    "ckScene3D/6.12.0/Qt3DQuickScene3D/private/scene3drenderer_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer35createMultisampledFramebufferObjectERK5QSize": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer23createFramebufferObjectERK5QSize": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer10initializeEPS0_PNS_6Render16AbstractRendererE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer17beforeSynchronizeEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer15beforeRenderingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer25beforeRenderPassRecordingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer8shutdownEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender15Scene3DRenderer10GLRenderer5isYUpEv": [
+      "bool", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer10GLRenderer13m_multisample": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer10GLRenderer13m_multisample": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer10GLRenderer11m_textureId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer10GLRenderer11m_textureId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer10initializeEPS0_PNS_6Render16AbstractRendererE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer15beforeRenderingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer25beforeRenderPassRecordingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer8shutdownEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK10Qt3DRender15Scene3DRenderer10GLRenderer5isYUpEv": [
+      "bool", "address"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK21QStyleKitStylePrivate18QQStyleKitResolved7isValidEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK21QStyleKitStylePrivate18QQStyleKitResolved4textEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK21QStyleKitStylePrivate18QQStyleKitResolved10backgroundEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK21QStyleKitStylePrivate18QQStyleKitResolved6handleEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK21QStyleKitStylePrivate18QQStyleKitResolved9indicatorEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK21QStyleKitStylePrivate18QQStyleKitResolved4fontEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QStyleKitStylePrivate18QQStyleKitResolvedC1Ev": ["address"],
+    "ritual_get_21QStyleKitStylePrivate18QQStyleKitResolved6reader": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate18QQStyleKitResolved6reader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate18QQStyleKitResolved7metrics": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate18QQStyleKitResolved7metrics": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate18QQStyleKitResolved6widget": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate18QQStyleKitResolved6widget": [
+      "nothing", "address", "address"
+    ]
+  }
+}

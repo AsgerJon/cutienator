@@ -14,12 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
-from ..QtCore import QObject
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList, QObject
 from . import QSGRenderLoop
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,17 +56,18 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   -----------
 
   Every function of Qt's QSGThreadedRenderLoop that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'show', 'hide',
+  Python can call so far, 25 names in all: 'metaObject', 'show', 'hide',
   'resize', 'windowDestroyed', 'exposureChanged', 'grab', 'update',
   'maybeUpdate', 'handleUpdateRequest', 'sceneGraphContext',
   'createRenderContext', 'animationDriver', 'releaseResources', 'event',
   'postJob', 'interleaveIncubation', 'animationStarted', 'animationStopped',
-  'anyoneShowing', 'startOrStopAnimationTimer', 'releaseSwapchain',
-  'eventFilter'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QSGThreadedRenderLoop that Python can read are attributes, 5 in all: 'sg',
-  'm_animation_driver', 'm_animation_timer', 'm_lockedForSync', 'm_inPolish';
-  see the section 'NAMESPACE'.
+  'windowFor', 'anyoneShowing', 'startOrStopAnimationTimer',
+  'postUpdateRequest', 'releaseSwapchain', 'eventFilter'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QSGThreadedRenderLoop that Python can read
+  are attributes, 6 in all: 'sg', 'm_animation_driver', 'm_windows',
+  'm_animation_timer', 'm_lockedForSync', 'm_inPolish'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +78,6 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSGThreadedRenderLoop::~QSGThreadedRenderLoop()': the destructor:
     Python never removes a C++ QSGThreadedRenderLoop.
-  - Qt's 'Window *QSGThreadedRenderLoop::windowFor(QQuickWindow *window)':
-    gives 'QSGThreadedRenderLoop::Window', which has no cute class yet.
-  - Qt's 'void QSGThreadedRenderLoop::postUpdateRequest(Window *w)': names
-    'QSGThreadedRenderLoop::Window', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -102,10 +101,451 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QSGThreadedRenderLoop that has no cute function yet,
-    '__init__', 'handleExposure', 'handleObscurity', 'polishAndSync',
-    'postUpdateRequest', 'windowFor', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'handleExposure', 'handleObscurity', 'polishAndSync', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QSGThreadedRenderLoop, each a class in here
+  #  as in C++.
+
+  class Window(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGThreadedRenderLoop::Window: a plain Python
+    object standing in front of one C++ QSGThreadedRenderLoop::Window.
+
+    C++ hands a QSGThreadedRenderLoop::Window around as a copy, so every C++
+    QSGThreadedRenderLoop::Window behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGThreadedRenderLoop::Window yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGThreadedRenderLoop::Window that Python can read are attributes, 9 in
+    all: 'window', 'thread', 'actualWindowFormat',
+    'timeBetweenPolishAndSyncs', 'psTimeAccumulator', 'psTimeSampleCount',
+    'updateDuringSync', 'forceRenderPass', 'badVSync'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGThreadedRenderLoop::Window::~Window()': the destructor: Python
+      removes its C++ QSGThreadedRenderLoop::Window by it, and has no other
+      use for it.
+    - Qt's 'writes the data member QSGRenderThread *
+      QSGThreadedRenderLoop::Window::thread': a data member of a type Python
+      has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QSGThreadedRenderLoop::Window is created at the first use, not
+      by 'QSGThreadedRenderLoop::Window(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGThreadedRenderLoop::Window back gives a copy the
+      ritual made for Python, in a new cute QSGThreadedRenderLoop::Window.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGThreadedRenderLoop::Window'
+
+    #  Qt's '~QSGThreadedRenderLoop::Window()'. Naming it makes this a value
+    #  class: Python owns every C++ QSGThreadedRenderLoop::Window behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN21QSGThreadedRenderLoop6WindowD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGThreadedRenderLoop::Window, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    window = Field()
+    thread = Field()
+    actualWindowFormat = Field()
+    timeBetweenPolishAndSyncs = Field()
+    psTimeAccumulator = Field()
+    psTimeSampleCount = Field()
+    updateDuringSync = Field()
+    forceRenderPass = Field()
+    badVSync = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QQuickWindow]:
+      """
+      Reads Qt's data member 'QQuickWindow *
+      QSGThreadedRenderLoop::Window::window'.
+      """
+      #  reads the data member QQuickWindow *
+      #      QSGThreadedRenderLoop::Window::window
+      address = self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window6window',
+      )
+      from . import QQuickWindow
+      return QQuickWindow._cuteAt(address)
+
+    @thread.GET
+    def _getThread(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QSGRenderThread *
+      QSGThreadedRenderLoop::Window::thread'.
+      """
+      #  reads the data member QSGRenderThread *
+      #      QSGThreadedRenderLoop::Window::thread
+      return self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window6thread',
+      )
+
+    @actualWindowFormat.GET
+    def _getActualWindowFormat(self) -> QSurfaceFormat:
+      """
+      Reads Qt's data member 'QSurfaceFormat
+      QSGThreadedRenderLoop::Window::actualWindowFormat' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGThreadedRenderLoop::Window. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QSurfaceFormat
+      #      QSGThreadedRenderLoop::Window::actualWindowFormat
+      address = self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window18actualWindowFormat',
+      )
+      from ..QtGui import QSurfaceFormat
+      return QSurfaceFormat._cuteInside(address, self)
+
+    @timeBetweenPolishAndSyncs.GET
+    def _getTimeBetweenPolishAndSyncs(self) -> QElapsedTimer:
+      """
+      Reads Qt's data member 'QElapsedTimer
+      QSGThreadedRenderLoop::Window::timeBetweenPolishAndSyncs' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QSGThreadedRenderLoop::Window. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QElapsedTimer
+      #      QSGThreadedRenderLoop::Window::timeBetweenPolishAndSyncs
+      address = self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window25timeBetweenPolishAndS'
+          'yncs',
+      )
+      from ..QtCore import QElapsedTimer
+      return QElapsedTimer._cuteInside(address, self)
+
+    @psTimeAccumulator.GET
+    def _getPsTimeAccumulator(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QSGThreadedRenderLoop::Window::psTimeAccumulator'.
+      """
+      #  reads the data member float
+      #      QSGThreadedRenderLoop::Window::psTimeAccumulator
+      return self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window17psTimeAccumulator',
+      )
+
+    @psTimeSampleCount.GET
+    def _getPsTimeSampleCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSGThreadedRenderLoop::Window::psTimeSampleCount'.
+      """
+      #  reads the data member int
+      #      QSGThreadedRenderLoop::Window::psTimeSampleCount
+      return self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window17psTimeSampleCount',
+      )
+
+    @updateDuringSync.GET
+    def _getUpdateDuringSync(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QSGThreadedRenderLoop::Window::updateDuringSync'.
+      """
+      #  reads the data member uint
+      #      QSGThreadedRenderLoop::Window::updateDuringSync
+      return self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window16updateDuringSync',
+      )
+
+    @forceRenderPass.GET
+    def _getForceRenderPass(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QSGThreadedRenderLoop::Window::forceRenderPass'.
+      """
+      #  reads the data member uint
+      #      QSGThreadedRenderLoop::Window::forceRenderPass
+      return self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window15forceRenderPass',
+      )
+
+    @badVSync.GET
+    def _getBadVSync(self) -> int:
+      """
+      Reads Qt's data member 'uint QSGThreadedRenderLoop::Window::badVSync'.
+      """
+      #  reads the data member uint QSGThreadedRenderLoop::Window::badVSync
+      return self.uglySide.call(
+          'ritual_get_21QSGThreadedRenderLoop6Window8badVSync',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.SET
+    def _setWindow(self, value: QQuickWindow) -> None:
+      """
+      Writes Qt's data member 'QQuickWindow *
+      QSGThreadedRenderLoop::Window::window'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuickWindow
+      if not isinstance(value, (QQuickWindow, NoneType)):
+        raise TypeException('window', value, QQuickWindow, NoneType)
+      #  writes the data member QQuickWindow *
+      #      QSGThreadedRenderLoop::Window::window
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window6window',
+          self._addressOf(value),
+      )
+
+    @actualWindowFormat.SET
+    def _setActualWindowFormat(self, value: QSurfaceFormat) -> None:
+      """
+      Writes Qt's data member 'QSurfaceFormat
+      QSGThreadedRenderLoop::Window::actualWindowFormat'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QSurfaceFormat
+      if not isinstance(value, QSurfaceFormat):
+        raise TypeException('actualWindowFormat', value, QSurfaceFormat)
+      #  writes the data member QSurfaceFormat
+      #      QSGThreadedRenderLoop::Window::actualWindowFormat
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window18actualWindowFormat',
+          self._valueOf(value),
+      )
+
+    @timeBetweenPolishAndSyncs.SET
+    def _setTimeBetweenPolishAndSyncs(self, value: QElapsedTimer) -> None:
+      """
+      Writes Qt's data member 'QElapsedTimer
+      QSGThreadedRenderLoop::Window::timeBetweenPolishAndSyncs'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QElapsedTimer
+      if not isinstance(value, QElapsedTimer):
+        raise TypeException(
+            'timeBetweenPolishAndSyncs', value, QElapsedTimer)
+      #  writes the data member QElapsedTimer
+      #      QSGThreadedRenderLoop::Window::timeBetweenPolishAndSyncs
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window25timeBetweenPolishAndS'
+          'yncs',
+          self._valueOf(value),
+      )
+
+    @psTimeAccumulator.SET
+    def _setPsTimeAccumulator(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QSGThreadedRenderLoop::Window::psTimeAccumulator'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('psTimeAccumulator', value, int, float)
+      #  writes the data member float
+      #      QSGThreadedRenderLoop::Window::psTimeAccumulator
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window17psTimeAccumulator',
+          value,
+      )
+
+    @psTimeSampleCount.SET
+    def _setPsTimeSampleCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSGThreadedRenderLoop::Window::psTimeSampleCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('psTimeSampleCount', value, int)
+      #  writes the data member int
+      #      QSGThreadedRenderLoop::Window::psTimeSampleCount
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window17psTimeSampleCount',
+          value,
+      )
+
+    @updateDuringSync.SET
+    def _setUpdateDuringSync(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QSGThreadedRenderLoop::Window::updateDuringSync'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('updateDuringSync', value, int)
+      #  writes the data member uint
+      #      QSGThreadedRenderLoop::Window::updateDuringSync
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window16updateDuringSync',
+          value,
+      )
+
+    @forceRenderPass.SET
+    def _setForceRenderPass(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QSGThreadedRenderLoop::Window::forceRenderPass'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('forceRenderPass', value, int)
+      #  writes the data member uint
+      #      QSGThreadedRenderLoop::Window::forceRenderPass
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window15forceRenderPass',
+          value,
+      )
+
+    @badVSync.SET
+    def _setBadVSync(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QSGThreadedRenderLoop::Window::badVSync'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('badVSync', value, int)
+      #  writes the data member uint QSGThreadedRenderLoop::Window::badVSync
+      self.uglySide.call(
+          'ritual_set_21QSGThreadedRenderLoop6Window8badVSync', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Window:
+      """
+      Gives a new QSGThreadedRenderLoop::Window made by Qt's copy
+      constructor: a C++ QSGThreadedRenderLoop::Window of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGThreadedRenderLoop.Window(self)
+
+    def __deepcopy__(self, memo: dict) -> Window:
+      """As '__copy__': C++ copies a QSGThreadedRenderLoop::Window whole."""
+      return QSGThreadedRenderLoop.Window(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGThreadedRenderLoop::Window::Window()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgthreadedrenderloop-window.html#Window
+      """
+      #  QSGThreadedRenderLoop::Window::Window()
+      self._noteCreation(QSGThreadedRenderLoop.Window, lambda: Rituals.call(
+          'ritual_ZN21QSGThreadedRenderLoop6WindowC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGThreadedRenderLoop.Window) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGThreadedRenderLoop::Window::Window(const
+      QSGThreadedRenderLoop::Window &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgthreadedrenderloop-window.html#Window
+
+      Parameters
+      ----------
+
+      other : QSGThreadedRenderLoop.Window
+        Passed on as a value: Qt reads the C++ QSGThreadedRenderLoop::Window,
+        which stays Python's own.
+      """
+      #  QSGThreadedRenderLoop::Window::Window(const
+      #      QSGThreadedRenderLoop::Window &other)
+      self._noteCreation(QSGThreadedRenderLoop.Window, lambda: Rituals.call(
+          'ritual_ZN21QSGThreadedRenderLoop6WindowC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSGThreadedRenderLoop::Window>': the list of
+  #  QSGThreadedRenderLoop::Window, which 'QList[Window]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QSGThreadedRenderLoop::Window.
+  QList.createKind(
+      Window, 'value',
+      make='ritual_list_make_QSGThreadedRenderLoop__Window',
+      add='ritual_list_add_QSGThreadedRenderLoop__Window',
+      size='ritual_list_size_QSGThreadedRenderLoop__Window',
+      at='ritual_list_at_QSGThreadedRenderLoop__Window',
+      drop='ritual_list_drop_QSGThreadedRenderLoop__Window',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +576,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   #  changed has no function writing it, and writing it is refused.
   sg = Field()
   m_animation_driver = Field()
+  m_windows = Field()
   m_animation_timer = Field()
   m_lockedForSync = Field()
   m_inPolish = Field()
@@ -169,6 +610,20 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     )
     from ..QtCore import QAnimationDriver
     return QAnimationDriver._cuteAt(address)
+
+  @m_windows.GET
+  def _getM_windows(self) -> QList[Window]:
+    """
+    Reads Qt's data member 'QList<QSGThreadedRenderLoop::Window>
+    QSGThreadedRenderLoop::m_windows' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSGThreadedRenderLoop. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Window> QSGThreadedRenderLoop::m_windows
+    address = self.uglySide.call(
+        'ritual_get_21QSGThreadedRenderLoop9m_windows',
+    )
+    return QList[QSGThreadedRenderLoop.Window]._cuteInside(address, self)
 
   @m_animation_timer.GET
   def _getM_animation_timer(self) -> int:
@@ -370,6 +825,23 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
         self._addressOf(value),
     )
 
+  @m_windows.SET
+  def _setM_windows(self, value: QList[Window]) -> None:
+    """
+    Writes Qt's data member 'QList<QSGThreadedRenderLoop::Window>
+    QSGThreadedRenderLoop::m_windows'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGThreadedRenderLoop.Window](value)
+    if not isinstance(value, QList[QSGThreadedRenderLoop.Window]):
+      raise TypeException(
+          'm_windows', value, QList[QSGThreadedRenderLoop.Window])
+    #  writes the data member QList<Window> QSGThreadedRenderLoop::m_windows
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop9m_windows', self._valueOf(value),
+    )
+
   @m_animation_timer.SET
   def _setM_animation_timer(self, value: int) -> None:
     """
@@ -425,16 +897,16 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSGThreadedRenderLoop::QSGThreadedRenderLoop()': leans on
-    'QSGThreadedRenderLoop::maybeUpdate(QQuickWindow*)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QSGThreadedRenderLoop::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QSGThreadedRenderLoop.__init__' has no cute function yet. Qt's "
         "'QSGThreadedRenderLoop::QSGThreadedRenderLoop()': leans on "
-        "'QSGThreadedRenderLoop::maybeUpdate(QQuickWindow*)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QSGThreadedRenderLoop::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,10 +1085,10 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       object.
     """
     #  void QSGThreadedRenderLoop::update(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN21QSGThreadedRenderLoop6updateEP12QQuickWindow',
-        self._addressOf(window),
-    )
+    ritual = 'ritual_ZN21QSGThreadedRenderLoop6updateEP12QQuickWindow'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QSGThreadedRenderLoop6updateEP12QQuickWindow'
+    self.uglySide.call(ritual, self._addressOf(window))
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -636,10 +1108,12 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       object.
     """
     #  void QSGThreadedRenderLoop::maybeUpdate(QQuickWindow *window)
-    self.uglySide.call(
-        'ritual_ZN21QSGThreadedRenderLoop11maybeUpdateEP12QQuickWindow',
-        self._addressOf(window),
-    )
+    ritual = 'ritual_ZN21QSGThreadedRenderLoop11maybeUpdateEP12QQuickWindow'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QSGThreadedRenderLoop11maybeUpdateEP12QQuickWindo'
+          'w')
+    self.uglySide.call(ritual, self._addressOf(window))
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -775,6 +1249,37 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
         'ritual_ZN21QSGThreadedRenderLoop16animationStoppedEv',
     )
 
+  @overload(QQuickWindow)
+  @overload(NoneType)
+  def windowFor(self, window: Optional[QQuickWindow]) -> Optional[Window]:
+    """
+    Calls Qt's 'Window *QSGThreadedRenderLoop::windowFor(QQuickWindow
+    *window)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgthreadedrenderloop.html#windowFor
+
+    Parameters
+    ----------
+
+    window : Optional[QQuickWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[Window]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Window *QSGThreadedRenderLoop::windowFor(QQuickWindow *window)
+    address = self.uglySide.call(
+        'ritual_ZN21QSGThreadedRenderLoop9windowForEP12QQuickWindow',
+        self._addressOf(window),
+    )
+    return QSGThreadedRenderLoop.Window._cuteAt(address)
+
   def startOrStopAnimationTimer(self) -> None:
     """
     Calls Qt's 'void QSGThreadedRenderLoop::startOrStopAnimationTimer()'.
@@ -785,6 +1290,28 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     #  void QSGThreadedRenderLoop::startOrStopAnimationTimer()
     self.uglySide.call(
         'ritual_ZN21QSGThreadedRenderLoop25startOrStopAnimationTimerEv',
+    )
+
+  @overload(Window)
+  @overload(NoneType)
+  def postUpdateRequest(self, w: Optional[Window]) -> None:
+    """
+    Calls Qt's 'void QSGThreadedRenderLoop::postUpdateRequest(Window *w)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgthreadedrenderloop.html#postUpdateRequest
+
+    Parameters
+    ----------
+
+    w : Optional[Window]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGThreadedRenderLoop::postUpdateRequest(Window *w)
+    self.uglySide.call(
+        'ritual_ZN21QSGThreadedRenderLoop17postUpdateRequestEPNS_6WindowE',
+        self._addressOf(w),
     )
 
   @overload(QQuickWindow)
@@ -854,65 +1381,44 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     """
     Qt's 'void QSGThreadedRenderLoop::handleExposure(QQuickWindow *w)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: allocation of incomplete type 'QSGRenderThread'.
+    apart from its file: cannot initialize object parameter of type 'const
+    QThread' with an expression of type 'QSGRenderThread'.
     """
     raise NotImplementedError(
         "'QSGThreadedRenderLoop.handleExposure' has no cute function yet. "
         "Qt's 'void QSGThreadedRenderLoop::handleExposure(QQuickWindow "
         "*w)': Qt's library has no name for it, and its code in Qt's source "
-        "does not compile apart from its file: allocation of incomplete "
-        "type 'QSGRenderThread'.")
+        "does not compile apart from its file: cannot initialize object "
+        "parameter of type 'const QThread' with an expression of type "
+        "'QSGRenderThread'.")
 
   @staticmethod
   def handleObscurity(*__, **_) -> Never:
     """
     Qt's 'void QSGThreadedRenderLoop::handleObscurity(Window *w)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QSGRenderThread'.
+    apart from its file: cannot initialize object parameter of type 'const
+    QThread' with an expression of type 'QSGRenderThread'.
     """
     raise NotImplementedError(
         "'QSGThreadedRenderLoop.handleObscurity' has no cute function yet. "
         "Qt's 'void QSGThreadedRenderLoop::handleObscurity(Window *w)': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QSGRenderThread'.")
+        "not compile apart from its file: cannot initialize object "
+        "parameter of type 'const QThread' with an expression of type "
+        "'QSGRenderThread'.")
 
   @staticmethod
   def polishAndSync(*__, **_) -> Never:
     """
     Qt's 'void QSGThreadedRenderLoop::polishAndSync(Window *w, bool
     inExpose)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'QSGRenderThread'.
+    does not compile apart from its file: use of undeclared identifier
+    'QSG_polishAndSync'.
     """
     raise NotImplementedError(
         "'QSGThreadedRenderLoop.polishAndSync' has no cute function yet. "
         "Qt's 'void QSGThreadedRenderLoop::polishAndSync(Window *w, bool "
         "inExpose)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QSGRenderThread'.")
-
-  @staticmethod
-  def postUpdateRequest(*__, **_) -> Never:
-    """
-    Qt's 'void QSGThreadedRenderLoop::postUpdateRequest(Window *w)': names
-    'QSGThreadedRenderLoop::Window', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGThreadedRenderLoop.postUpdateRequest' has no cute function "
-        "yet. Qt's 'void QSGThreadedRenderLoop::postUpdateRequest(Window "
-        "*w)': names 'QSGThreadedRenderLoop::Window', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def windowFor(*__, **_) -> Never:
-    """
-    Qt's 'Window *QSGThreadedRenderLoop::windowFor(QQuickWindow *window)':
-    gives 'QSGThreadedRenderLoop::Window', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGThreadedRenderLoop.windowFor' has no cute function yet. Qt's "
-        "'Window *QSGThreadedRenderLoop::windowFor(QQuickWindow *window)': "
-        "gives 'QSGThreadedRenderLoop::Window', which has no cute class yet."
-    )
+        "source does not compile apart from its file: use of undeclared "
+        "identifier 'QSG_polishAndSync'.")

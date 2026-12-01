@@ -19,6 +19,9 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QtMetaContainerPrivate
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
   """
@@ -37,8 +40,12 @@ class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
   No function of Qt's QtMetaContainerPrivate::QMetaContainerInterface yet. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's QtMetaContainerPrivate::QMetaContainerInterface that Python can read
-  are attributes, 2 in all: 'revision', 'iteratorCapabilities'; see the
-  section 'NAMESPACE'.
+  are attributes, 16 in all: 'revision', 'iteratorCapabilities', 'sizeFn',
+  'clearFn', 'createIteratorFn', 'destroyIteratorFn', 'compareIteratorFn',
+  'copyIteratorFn', 'advanceIteratorFn', 'diffIteratorFn',
+  'createConstIteratorFn', 'destroyConstIteratorFn',
+  'compareConstIteratorFn', 'copyConstIteratorFn', 'advanceConstIteratorFn',
+  'diffConstIteratorFn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,48 +54,48 @@ class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
     ~QMetaContainerInterface()': the destructor: Python removes its C++
     QtMetaContainerPrivate::QMetaContainerInterface by it, and has no other
     use for it.
-  - Qt's 'reads the data member SizeFn
-    QtMetaContainerPrivate::QMetaContainerInterface::sizeFn': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member ClearFn
-    QtMetaContainerPrivate::QMetaContainerInterface::clearFn': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member CreateIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::createIteratorFn': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member DestroyIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::destroyIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompareIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::compareIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CopyIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::copyIteratorFn': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member AdvanceIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::advanceIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member DiffIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::diffIteratorFn': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member CreateConstIteratorFn
+  - Qt's 'writes the data member SizeFn
+    QtMetaContainerPrivate::QMetaContainerInterface::sizeFn': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ClearFn
+    QtMetaContainerPrivate::QMetaContainerInterface::clearFn': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CreateIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::createIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestroyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::destroyIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CompareIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::compareIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CopyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::copyIteratorFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AdvanceIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::advanceIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DiffIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::diffIteratorFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CreateConstIteratorFn
     QtMetaContainerPrivate::QMetaContainerInterface::createConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member DestroyIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestroyIteratorFn
     QtMetaContainerPrivate::QMetaContainerInterface::destroyConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompareIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CompareIteratorFn
     QtMetaContainerPrivate::QMetaContainerInterface::compareConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CopyIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::copyConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member AdvanceIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CopyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::copyConstIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AdvanceIteratorFn
     QtMetaContainerPrivate::QMetaContainerInterface::advanceConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member DiffIteratorFn
-    QtMetaContainerPrivate::QMetaContainerInterface::diffConstIteratorFn':
-    gives a type Python has no way to take yet.
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DiffIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::diffConstIteratorFn': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -156,6 +163,20 @@ class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   revision = Field()
   iteratorCapabilities = Field()
+  sizeFn = Field()
+  clearFn = Field()
+  createIteratorFn = Field()
+  destroyIteratorFn = Field()
+  compareIteratorFn = Field()
+  copyIteratorFn = Field()
+  advanceIteratorFn = Field()
+  diffIteratorFn = Field()
+  createConstIteratorFn = Field()
+  destroyConstIteratorFn = Field()
+  compareConstIteratorFn = Field()
+  copyConstIteratorFn = Field()
+  advanceConstIteratorFn = Field()
+  diffConstIteratorFn = Field()
 
   #  Virtual Variables
 
@@ -191,6 +212,208 @@ class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
         'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface20iter'
         'atorCapabilities',
     ))
+
+  @sizeFn.GET
+  def _getSizeFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::SizeFn
+    QtMetaContainerPrivate::QMetaContainerInterface::sizeFn'.
+    """
+    #  reads the data member SizeFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::sizeFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface6sizeF'
+        'n',
+    )
+
+  @clearFn.GET
+  def _getClearFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::ClearFn
+    QtMetaContainerPrivate::QMetaContainerInterface::clearFn'.
+    """
+    #  reads the data member ClearFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::clearFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface7clear'
+        'Fn',
+    )
+
+  @createIteratorFn.GET
+  def _getCreateIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::CreateIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::createIteratorFn'.
+    """
+    #  reads the data member CreateIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::createIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface16crea'
+        'teIteratorFn',
+    )
+
+  @destroyIteratorFn.GET
+  def _getDestroyIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::DestroyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::destroyIteratorFn'.
+    """
+    #  reads the data member DestroyIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::destroyIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface17dest'
+        'royIteratorFn',
+    )
+
+  @compareIteratorFn.GET
+  def _getCompareIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::CompareIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::compareIteratorFn'.
+    """
+    #  reads the data member CompareIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::compareIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface17comp'
+        'areIteratorFn',
+    )
+
+  @copyIteratorFn.GET
+  def _getCopyIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::CopyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::copyIteratorFn'.
+    """
+    #  reads the data member CopyIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::copyIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface14copy'
+        'IteratorFn',
+    )
+
+  @advanceIteratorFn.GET
+  def _getAdvanceIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::AdvanceIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::advanceIteratorFn'.
+    """
+    #  reads the data member AdvanceIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::advanceIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface17adva'
+        'nceIteratorFn',
+    )
+
+  @diffIteratorFn.GET
+  def _getDiffIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::DiffIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::diffIteratorFn'.
+    """
+    #  reads the data member DiffIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::diffIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface14diff'
+        'IteratorFn',
+    )
+
+  @createConstIteratorFn.GET
+  def _getCreateConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::CreateConstIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::createConstIteratorFn'.
+    """
+    #  reads the data member CreateConstIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::
+    #      createConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface21crea'
+        'teConstIteratorFn',
+    )
+
+  @destroyConstIteratorFn.GET
+  def _getDestroyConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::DestroyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::destroyConstIteratorFn'.
+    """
+    #  reads the data member DestroyIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::
+    #      destroyConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface22dest'
+        'royConstIteratorFn',
+    )
+
+  @compareConstIteratorFn.GET
+  def _getCompareConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::CompareIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::compareConstIteratorFn'.
+    """
+    #  reads the data member CompareIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::
+    #      compareConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface22comp'
+        'areConstIteratorFn',
+    )
+
+  @copyConstIteratorFn.GET
+  def _getCopyConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::CopyIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::copyConstIteratorFn'.
+    """
+    #  reads the data member CopyIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::
+    #      copyConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface19copy'
+        'ConstIteratorFn',
+    )
+
+  @advanceConstIteratorFn.GET
+  def _getAdvanceConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::AdvanceIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::advanceConstIteratorFn'.
+    """
+    #  reads the data member AdvanceIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::
+    #      advanceConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface22adva'
+        'nceConstIteratorFn',
+    )
+
+  @diffConstIteratorFn.GET
+  def _getDiffConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaContainerInterface::DiffIteratorFn
+    QtMetaContainerPrivate::QMetaContainerInterface::diffConstIteratorFn'.
+    """
+    #  reads the data member DiffIteratorFn
+    #      QtMetaContainerPrivate::QMetaContainerInterface::
+    #      diffConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate23QMetaContainerInterface19diff'
+        'ConstIteratorFn',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

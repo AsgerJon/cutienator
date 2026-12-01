@@ -23,15 +23,17 @@ from ..QtCore import QStringList
 from . import QFont, QFontDatabasePrivate, QPlatformFontDatabase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
-  from . import QFontEngine
+  from . import QFontDef, QFontEngine, QSupportedWritingSystems
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QFontDef = WAIT['QFontDef']
+  QSupportedWritingSystems = WAIT['QSupportedWritingSystems']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,24 +57,15 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
   -----------
 
   Every function of Qt's QFreeTypeFontDatabase that has a ritual and that
-  Python can call so far, 6 names in all: 'populateFontDatabase',
-  'fontEngine', 'addApplicationFont', 'supportsVariableApplicationFonts',
-  'supportsColrv0Fonts', 'addTTFile'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 8 names in all: 'populateFontDatabase',
+  'fontEngine', 'addApplicationFont', 'releaseHandle',
+  'supportsVariableApplicationFonts', 'supportsColrv0Fonts',
+  'addNamedInstancesForFace', 'addTTFile'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFontEngine *QFreeTypeFontDatabase::fontEngine(const QFontDef
-    &fontDef, void *handle)': names 'void', which has no cute class yet.
-  - Qt's 'void QFreeTypeFontDatabase::releaseHandle(void *handle)': names
-    'void', which has no cute class yet.
-  - Qt's 'void QFreeTypeFontDatabase::addNamedInstancesForFace(void *face,
-    int faceIndex, const QString &family, const QString &styleName,
-    QFont::Weight weight, QFont::Stretch stretch, QFont::Style style, bool
-    fixedPitch, bool isColor, const QSupportedWritingSystems &writingSystems,
-    const QByteArray &fileName, const QByteArray &fontData)': names 'void',
-    which has no cute class yet.
   - Qt's 'QFreeTypeFontDatabase::~QFreeTypeFontDatabase()': the destructor:
     Python removes its C++ QFreeTypeFontDatabase by it, and has no other use
     for it.
@@ -89,14 +82,102 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     is as in C++.
   - A function giving a QFreeTypeFontDatabase back gives a copy the ritual
     made for Python, in a new cute QFreeTypeFontDatabase.
-  - Each name of Qt's QFreeTypeFontDatabase that has no cute function yet,
-    'addNamedInstancesForFace', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      object, int, str, str, QFont.Weight, QFont.Stretch, QFont.Style, bool,
+      bool, QSupportedWritingSystems, QByteArray, QByteArray,
+  )
+  def addNamedInstancesForFace(
+      face: object,
+      faceIndex: int,
+      family: str,
+      styleName: str,
+      weight: QFont.Weight,
+      stretch: QFont.Stretch,
+      style: QFont.Style,
+      fixedPitch: bool,
+      isColor: bool,
+      writingSystems: QSupportedWritingSystems,
+      fileName: QByteArray,
+      fontData: QByteArray,
+  ) -> None:
+    """
+    Calls Qt's 'void QFreeTypeFontDatabase::addNamedInstancesForFace(void
+    *face, int faceIndex, const QString &family, const QString &styleName,
+    QFont::Weight weight, QFont::Stretch stretch, QFont::Style style, bool
+    fixedPitch, bool isColor, const QSupportedWritingSystems &writingSystems,
+    const QByteArray &fileName, const QByteArray &fontData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfreetypefontdatabase.html
+
+    Parameters
+    ----------
+
+    face : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    faceIndex : int
+      Passed on as it is.
+
+    family : str
+      Passed on as it is: a QString is made of it for the call.
+
+    styleName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    weight : QFont.Weight
+      Passed on as its number.
+
+    stretch : QFont.Stretch
+      Passed on as its number.
+
+    style : QFont.Style
+      Passed on as its number.
+
+    fixedPitch : bool
+      Passed on as it is.
+
+    isColor : bool
+      Passed on as it is.
+
+    writingSystems : QSupportedWritingSystems
+      Passed on as a value: Qt reads the C++ QSupportedWritingSystems, which
+      stays Python's own.
+
+    fileName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    fontData : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QFreeTypeFontDatabase::addNamedInstancesForFace(void *face, int
+    #      faceIndex, const QString &family, const QString &styleName,
+    #      QFont::Weight weight, QFont::Stretch stretch, QFont::Style style,
+    #      bool fixedPitch, bool isColor, const QSupportedWritingSystems
+    #      &writingSystems, const QByteArray &fileName, const QByteArray
+    #      &fontData)
+    face = CuteMixin._memoryOf(face, None, True)
+    Rituals.call(
+        'ritual_ZN21QFreeTypeFontDatabase24addNamedInstancesForFaceEPviRK7Q'
+        'StringS3_N5QFont6WeightENS4_7StretchENS4_5StyleEbbRK24QSupportedWr'
+        'itingSystemsRK10QByteArraySD_',
+        face[0], faceIndex, family, styleName, weight.value, stretch.value,
+        style.value, fixedPitch, isColor, CuteMixin._valueOf(writingSystems),
+        CuteMixin._valueOf(fileName), CuteMixin._valueOf(fontData),
+    )
 
   @staticmethod
   @overload(QByteArray, QByteArray)
@@ -358,6 +439,51 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
+  @overload(QFontDef, object)
+  def fontEngine(
+      self,
+      fontDef: QFontDef,
+      handle: object,
+  ) -> Optional[QFontEngine]:
+    """
+    Calls Qt's 'QFontEngine *QFreeTypeFontDatabase::fontEngine(const QFontDef
+    &fontDef, void *handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfreetypefontdatabase.html#fontEngine
+
+    Parameters
+    ----------
+
+    fontDef : QFontDef
+      Passed on as a value: Qt reads the C++ QFontDef, which stays Python's
+      own.
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QFontEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QFontEngine *QFreeTypeFontDatabase::fontEngine(const QFontDef
+    #      &fontDef, void *handle)
+    handle = self._memoryOf(handle, None, True)
+    ritual = 'ritual_ZN21QFreeTypeFontDatabase10fontEngineERK8QFontDefPv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QFreeTypeFontDatabase10fontEngineERK8QFontDefPv')
+    address = self.uglySide.call(ritual, self._valueOf(fontDef), handle[0])
+    from . import QFontEngine
+    return QFontEngine._cuteAt(address)
+
   @overload(QByteArray, str)
   @overload(QByteArray, str, QFontDatabasePrivate.ApplicationFont)
   @overload(QByteArray, str, NoneType)
@@ -405,22 +531,27 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     )
     return QStringList._cuteOwning(address)
 
-  @staticmethod
-  def addNamedInstancesForFace(*__, **_) -> Never:
+  @overload(object)
+  def releaseHandle(self, handle: object) -> None:
     """
-    Qt's 'void QFreeTypeFontDatabase::addNamedInstancesForFace(void *face,
-    int faceIndex, const QString &family, const QString &styleName,
-    QFont::Weight weight, QFont::Stretch stretch, QFont::Style style, bool
-    fixedPitch, bool isColor, const QSupportedWritingSystems &writingSystems,
-    const QByteArray &fileName, const QByteArray &fontData)': names 'void',
-    which has no cute class yet.
+    Calls Qt's 'void QFreeTypeFontDatabase::releaseHandle(void *handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfreetypefontdatabase.html#releaseHandle
+
+    Parameters
+    ----------
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QFreeTypeFontDatabase.addNamedInstancesForFace' has no cute "
-        "function yet. Qt's 'void "
-        "QFreeTypeFontDatabase::addNamedInstancesForFace(void *face, int "
-        "faceIndex, const QString &family, const QString &styleName, "
-        "QFont::Weight weight, QFont::Stretch stretch, QFont::Style style, "
-        "bool fixedPitch, bool isColor, const QSupportedWritingSystems "
-        "&writingSystems, const QByteArray &fileName, const QByteArray "
-        "&fontData)': names 'void', which has no cute class yet.")
+    #  void QFreeTypeFontDatabase::releaseHandle(void *handle)
+    handle = self._memoryOf(handle, None, True)
+    ritual = 'ritual_ZN21QFreeTypeFontDatabase13releaseHandleEPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QFreeTypeFontDatabase13releaseHandleEPv'
+    self.uglySide.call(ritual, handle[0])

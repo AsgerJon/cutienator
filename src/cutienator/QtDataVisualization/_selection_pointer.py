@@ -83,9 +83,7 @@ class SelectionPointer(QObject, QOpenGLFunctions):
   ------------------
 
   10 of the 22 functions Qt declares: 3 leans on 'TextureHelper; 2 not a gap;
-  2 leans on 'SelectionPointer; 1 Qt's library has no name for it, and its
-  code in Qt's source does not compile apart from its file; 1 leans on
-  'ShaderHelper; 1 leans on 'Utils.
+  2 leans on 'SelectionPointer; 2 leans on 'ShaderHelper; 1 leans on 'Utils.
 
   What to expect
   --------------
@@ -877,16 +875,18 @@ class SelectionPointer(QObject, QOpenGLFunctions):
   def renderSelectionLabel(*__, **_) -> Never:
     """
     Qt's 'void SelectionPointer::renderSelectionLabel(GLuint
-    defaultFboHandle, bool useOrtho)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'spSliceUnits'.
+    defaultFboHandle, bool useOrtho)': leans on
+    'ShaderHelper::setUniformValue(int, QMatrix4x4 const&)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'SelectionPointer.renderSelectionLabel' has no cute function yet. "
         "Qt's 'void SelectionPointer::renderSelectionLabel(GLuint "
-        "defaultFboHandle, bool useOrtho)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'spSliceUnits'.")
+        "defaultFboHandle, bool useOrtho)': leans on "
+        "'ShaderHelper::setUniformValue(int, QMatrix4x4 const&)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def renderSelectionPointer(*__, **_) -> Never:

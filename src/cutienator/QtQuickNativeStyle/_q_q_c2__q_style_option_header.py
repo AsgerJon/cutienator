@@ -20,15 +20,20 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteNum
 from ..occult import Rituals
 from ..QtCore import Qt
+from . import QQC2
 
 
-class QStyleOptionHeader(CuteMixin, metaclass=MetaCute):
+class QStyleOptionHeader(QQC2.QStyleOption):
   """
   The cute side of Qt's QQC2::QStyleOptionHeader: a plain Python object
   standing in front of one C++ QQC2::QStyleOptionHeader.
+
+  It is built on the cute 'QQC2::QStyleOption', as Qt's
+  QQC2::QStyleOptionHeader is built on Qt's QQC2::QStyleOption, and has
+  everything that class has.
 
   C++ hands a QQC2::QStyleOptionHeader around as a copy, so every C++
   QQC2::QStyleOptionHeader behind a cute one is Python's own: it is removed,

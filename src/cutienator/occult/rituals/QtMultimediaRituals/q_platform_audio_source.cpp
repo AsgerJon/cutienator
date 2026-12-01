@@ -525,16 +525,22 @@ void ritual_ZN20QPlatformAudioSource13setBufferSizeEx(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPlatformAudioSource21setNativePeriodFramesESt8optionalIN19QtMultimediaPrivate18NativePeriodFramesEE(
     QPlatformAudioSource *self,
-    const std::optional<QPlatformAudioEndpointBase::NativePeriodFrames> *a0) {
-  self->setNativePeriodFrames(*a0);
+    const long long *a0) {
+  self->setNativePeriodFrames(
+      a0 ? std::optional<QPlatformAudioEndpointBase::NativePeriodFrames>(static_cast<QPlatformAudioEndpointBase::NativePeriodFrames>(*a0)) : std::optional<QPlatformAudioEndpointBase::NativePeriodFrames>());
 }
 
 //  std::optional<NativePeriodFrames>
 //      QPlatformAudioSource::nativePeriodFrames()
 extern "C" Q_DECL_EXPORT
-std::optional<QPlatformAudioEndpointBase::NativePeriodFrames> *ritual_ZN20QPlatformAudioSource18nativePeriodFramesEv(
+long long *ritual_ZN20QPlatformAudioSource18nativePeriodFramesEv(
     QPlatformAudioSource *self) {
-  return new std::optional<QPlatformAudioEndpointBase::NativePeriodFrames>(
+  static thread_local long long held;
+  return [](const std::optional<QPlatformAudioEndpointBase::NativePeriodFrames> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       self->nativePeriodFrames());
 }
 

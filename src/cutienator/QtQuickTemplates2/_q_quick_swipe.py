@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickSwipeDelegate
@@ -52,15 +53,15 @@ class QQuickSwipe(QObject):
   -----------
 
   Every function of Qt's QQuickSwipe that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'position',
+  call so far, 38 names in all: 'metaObject', 'tr', 'position',
   'setPosition', 'isComplete', 'setComplete', 'left', 'setLeft', 'behind',
   'setBehind', 'right', 'setRight', 'leftItem', 'setLeftItem', 'behindItem',
   'setBehindItem', 'rightItem', 'setRightItem', 'close', 'isEnabled',
   'setEnabled', 'transition', 'setTransition', 'open', 'positionChanged',
   'completeChanged', 'leftChanged', 'behindChanged', 'rightChanged',
   'leftItemChanged', 'behindItemChanged', 'rightItemChanged', 'completed',
-  'opened', 'closed', 'enabledChanged', 'transitionChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'opened', 'closed', 'enabledChanged', 'transitionChanged', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,8 @@ class QQuickSwipe(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickSwipe::qt_qmlMarker_anonymous()': one of Qt's own inner
     workings.
-  - Qt's 'QQuickSwipePrivate *QQuickSwipe::d_func()': gives
-    'QQuickSwipePrivate', which has no cute class yet.
-  - Qt's 'const QQuickSwipePrivate *QQuickSwipe::d_func() const': gives
-    'QQuickSwipePrivate', which has no cute class yet.
+  - Qt's 'const QQuickSwipePrivate *QQuickSwipe::d_func() const': takes in
+    Python what 'QQuickSwipePrivate *QQuickSwipe::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -96,6 +95,18 @@ class QQuickSwipe(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QQuickSwipe, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickSwipe::QmlIsAnonymous' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +162,14 @@ class QQuickSwipe(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSwipe'
+  #  The signals Qt declares in QQuickSwipe, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'positionChanged', 'completeChanged', 'leftChanged', 'behindChanged',
+      'rightChanged', 'leftItemChanged', 'behindItemChanged',
+      'rightItemChanged', 'completed', 'opened', 'closed', 'enabledChanged',
+      'transitionChanged',
+  )
 
   #  Fallback Variables
 
@@ -734,3 +753,19 @@ class QQuickSwipe(QObject):
     """
     #  void QQuickSwipe::transitionChanged()
     self.uglySide.call('ritual_ZN11QQuickSwipe17transitionChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSwipePrivate *QQuickSwipe::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickswipe.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSwipePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickSwipePrivate *QQuickSwipe::d_func()
+    return self.uglySide.call('ritual_ZN11QQuickSwipe6d_funcEv')

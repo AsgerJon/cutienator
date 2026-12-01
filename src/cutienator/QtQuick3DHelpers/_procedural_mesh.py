@@ -28,10 +28,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QObject
   from ..QtGui import QVector2D, QVector3D, QVector4D
+  from . import ProceduralMeshSubset
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  ProceduralMeshSubset = WAIT['ProceduralMeshSubset']
   QObject = WAIT['QObject']
   QVector2D = WAIT['QVector2D']
   QVector3D = WAIT['QVector3D']
@@ -51,7 +53,7 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ProceduralMesh that has a ritual and that Python can
-  call so far, 39 names in all: 'metaObject', 'tr', 'positions',
+  call so far, 43 names in all: 'metaObject', 'tr', 'positions',
   'setPositions', 'primitiveMode', 'setPrimitiveMode', 'indexes',
   'setIndexes', 'normals', 'setNormals', 'tangents', 'setTangents',
   'binormals', 'setBinormals', 'uv0s', 'setUv0s', 'uv1s', 'setUv1s',
@@ -60,7 +62,9 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   'normalsChanged', 'tangentsChanged', 'binormalsChanged', 'uv0sChanged',
   'uv1sChanged', 'colorsChanged', 'jointsChanged', 'weightsChanged',
   'requestUpdate', 'updateGeometry', 'subsetDestroyed',
-  'supportsTriangleFanPrimitive'. It can be made from Python, in 1 way; see
+  'supportsTriangleFanPrimitive', 'qmlAppendProceduralMeshSubset',
+  'qmlProceduralMeshSubsetAt', 'qmlProceduralMeshSubsetCount',
+  'qmlClearProceduralMeshSubset'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's ProceduralMesh that Python can read
   are attributes, 13 in all: 'm_updateRequested', 'm_primitiveMode',
   'm_positions', 'm_indexes', 'm_normals', 'm_tangents', 'm_binormals',
@@ -76,19 +80,6 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListProperty<ProceduralMeshSubset> ProceduralMesh::subsets()':
     gives a type Python has no way to take yet.
-  - Qt's 'void ProceduralMesh::qmlAppendProceduralMeshSubset(
-    QQmlListProperty<ProceduralMeshSubset> *list, ProceduralMeshSubset
-    *subset)': names 'QQmlListProperty<ProceduralMeshSubset>', which has no
-    cute class yet.
-  - Qt's 'ProceduralMeshSubset *ProceduralMesh::qmlProceduralMeshSubsetAt(
-    QQmlListProperty<ProceduralMeshSubset> *list, qsizetype index)': names
-    'QQmlListProperty<ProceduralMeshSubset>', which has no cute class yet.
-  - Qt's 'qsizetype ProceduralMesh::qmlProceduralMeshSubsetCount(
-    QQmlListProperty<ProceduralMeshSubset> *list)': names
-    'QQmlListProperty<ProceduralMeshSubset>', which has no cute class yet.
-  - Qt's 'void ProceduralMesh::qmlClearProceduralMeshSubset(
-    QQmlListProperty<ProceduralMeshSubset> *list)': names
-    'QQmlListProperty<ProceduralMeshSubset>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -110,10 +101,8 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ProceduralMesh that has no cute function yet,
-    'qmlAppendProceduralMeshSubset', 'qmlClearProceduralMeshSubset',
-    'qmlProceduralMeshSubsetAt', 'qmlProceduralMeshSubsetCount', 'subsets',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'subsets', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside ProceduralMesh, each a class in here as in
@@ -179,6 +168,141 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, ProceduralMeshSubset)
+  @overload(int, NoneType)
+  @overload(NoneType, ProceduralMeshSubset)
+  @overload(NoneType, NoneType)
+  def qmlAppendProceduralMeshSubset(
+      list: Optional[int],
+      subset: Optional[ProceduralMeshSubset],
+  ) -> None:
+    """
+    Calls Qt's 'void ProceduralMesh::qmlAppendProceduralMeshSubset(
+    QQmlListProperty<ProceduralMeshSubset> *list, ProceduralMeshSubset
+    *subset)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/proceduralmesh.html#qmlAppendProceduralMeshSubset
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<ProceduralMeshSubset>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    subset : Optional[ProceduralMeshSubset]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void ProceduralMesh::qmlAppendProceduralMeshSubset(
+    #      QQmlListProperty<ProceduralMeshSubset> *list, ProceduralMeshSubset
+    #      *subset)
+    Rituals.call(
+        'ritual_ZN14ProceduralMesh29qmlAppendProceduralMeshSubsetEP16QQmlLi'
+        'stPropertyI20ProceduralMeshSubsetEPS1_',
+        list, CuteMixin._addressOf(subset),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlProceduralMeshSubsetAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[ProceduralMeshSubset]:
+    """
+    Calls Qt's 'ProceduralMeshSubset
+    *ProceduralMesh::qmlProceduralMeshSubsetAt(
+    QQmlListProperty<ProceduralMeshSubset> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/proceduralmesh.html#qmlProceduralMeshSubsetAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<ProceduralMeshSubset>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[ProceduralMeshSubset]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  ProceduralMeshSubset *ProceduralMesh::qmlProceduralMeshSubsetAt(
+    #      QQmlListProperty<ProceduralMeshSubset> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN14ProceduralMesh25qmlProceduralMeshSubsetAtEP16QQmlListPr'
+        'opertyI20ProceduralMeshSubsetEx',
+        list, index,
+    )
+    from . import ProceduralMeshSubset
+    return ProceduralMeshSubset._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlProceduralMeshSubsetCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype ProceduralMesh::qmlProceduralMeshSubsetCount(
+    QQmlListProperty<ProceduralMeshSubset> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/proceduralmesh.html#qmlProceduralMeshSubsetCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<ProceduralMeshSubset>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype ProceduralMesh::qmlProceduralMeshSubsetCount(
+    #      QQmlListProperty<ProceduralMeshSubset> *list)
+    return Rituals.call(
+        'ritual_ZN14ProceduralMesh28qmlProceduralMeshSubsetCountEP16QQmlLis'
+        'tPropertyI20ProceduralMeshSubsetE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearProceduralMeshSubset(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void ProceduralMesh::qmlClearProceduralMeshSubset(
+    QQmlListProperty<ProceduralMeshSubset> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/proceduralmesh.html#qmlClearProceduralMeshSubset
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<ProceduralMeshSubset>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void ProceduralMesh::qmlClearProceduralMeshSubset(
+    #      QQmlListProperty<ProceduralMeshSubset> *list)
+    Rituals.call(
+        'ritual_ZN14ProceduralMesh28qmlClearProceduralMeshSubsetEP16QQmlLis'
+        'tPropertyI20ProceduralMeshSubsetE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +310,13 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ProceduralMesh'
+  #  The signals Qt declares in ProceduralMesh, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'positionsChanged', 'primitiveModeChanged', 'indexesChanged',
+      'normalsChanged', 'tangentsChanged', 'binormalsChanged', 'uv0sChanged',
+      'uv1sChanged', 'colorsChanged', 'jointsChanged', 'weightsChanged',
+  )
 
   #  Fallback Variables
 
@@ -1238,67 +1369,6 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14ProceduralMesh15subsetDestroyedEP7QObject',
         self._addressOf(subset, 'QObject'),
     )
-
-  @staticmethod
-  def qmlAppendProceduralMeshSubset(*__, **_) -> Never:
-    """
-    Qt's 'void ProceduralMesh::qmlAppendProceduralMeshSubset(
-    QQmlListProperty<ProceduralMeshSubset> *list, ProceduralMeshSubset
-    *subset)': names 'QQmlListProperty<ProceduralMeshSubset>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralMesh.qmlAppendProceduralMeshSubset' has no cute "
-        "function yet. Qt's 'void "
-        "ProceduralMesh::qmlAppendProceduralMeshSubset(QQmlListProperty<Proc"
-        "eduralMeshSubset> *list, ProceduralMeshSubset *subset)': names "
-        "'QQmlListProperty<ProceduralMeshSubset>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlClearProceduralMeshSubset(*__, **_) -> Never:
-    """
-    Qt's 'void ProceduralMesh::qmlClearProceduralMeshSubset(
-    QQmlListProperty<ProceduralMeshSubset> *list)': names
-    'QQmlListProperty<ProceduralMeshSubset>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralMesh.qmlClearProceduralMeshSubset' has no cute function "
-        "yet. Qt's 'void "
-        "ProceduralMesh::qmlClearProceduralMeshSubset(QQmlListProperty<Proce"
-        "duralMeshSubset> *list)': names "
-        "'QQmlListProperty<ProceduralMeshSubset>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlProceduralMeshSubsetAt(*__, **_) -> Never:
-    """
-    Qt's 'ProceduralMeshSubset *ProceduralMesh::qmlProceduralMeshSubsetAt(
-    QQmlListProperty<ProceduralMeshSubset> *list, qsizetype index)': names
-    'QQmlListProperty<ProceduralMeshSubset>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralMesh.qmlProceduralMeshSubsetAt' has no cute function "
-        "yet. Qt's 'ProceduralMeshSubset "
-        "*ProceduralMesh::qmlProceduralMeshSubsetAt(QQmlListProperty<Procedu"
-        "ralMeshSubset> *list, qsizetype index)': names "
-        "'QQmlListProperty<ProceduralMeshSubset>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlProceduralMeshSubsetCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype ProceduralMesh::qmlProceduralMeshSubsetCount(
-    QQmlListProperty<ProceduralMeshSubset> *list)': names
-    'QQmlListProperty<ProceduralMeshSubset>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralMesh.qmlProceduralMeshSubsetCount' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "ProceduralMesh::qmlProceduralMeshSubsetCount(QQmlListProperty<Proce"
-        "duralMeshSubset> *list)': names "
-        "'QQmlListProperty<ProceduralMeshSubset>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def subsets(*__, **_) -> Never:

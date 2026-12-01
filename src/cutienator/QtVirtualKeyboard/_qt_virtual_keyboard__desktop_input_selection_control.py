@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -105,6 +106,19 @@ class DesktopInputSelectionControl(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside
+  #  QtVirtualKeyboard::DesktopInputSelectionControl, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class HandleType(CuteNum):
+    """
+    The enum 'QtVirtualKeyboard::DesktopInputSelectionControl::HandleType' of
+    Qt, with the 2 names Qt gives in it.
+    """
+
+    AnchorHandle = Kee[int](0)
+    CursorHandle = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick3D/6.12.0/QtQuick3D/private/qquick3dviewport_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QQuick3DViewport12SubsceneInfoC1Ev": ["address"],
+    "ritual_get_16QQuick3DViewport12SubsceneInfo3obj": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuick3DViewport12SubsceneInfo3obj": [
+      "nothing", "address", "address"
+    ]
+  }
+}

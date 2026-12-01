@@ -48,17 +48,14 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
   Python can call so far, 3 names in all: 'next', 'nextPropertyName',
   'nextPropertyNameAsString'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QV4::ObjectIterator that Python can
-  read are attributes, 3 in all: 'engine', 'object', 'flags'; see the section
-  'NAMESPACE'.
+  read are attributes, 4 in all: 'engine', 'object', 'iterator', 'flags'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::ObjectIterator::~ObjectIterator()': the destructor: Python
     removes its C++ QV4::ObjectIterator by it, and has no other use for it.
-  - Qt's 'reads the data member OwnPropertyKeyIterator *
-    QV4::ObjectIterator::iterator': gives 'QV4::OwnPropertyKeyIterator',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -116,6 +113,7 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   engine = Field()
   object = Field()
+  iterator = Field()
   flags = Field()
 
   #  Virtual Variables
@@ -142,6 +140,17 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
     #  reads the data member Object * QV4::ObjectIterator::object
     address = self.uglySide.call('ritual_get_3QV414ObjectIterator6object')
     return QV4.Object._cuteAt(address)
+
+  @iterator.GET
+  def _getIterator(self) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Reads Qt's data member 'QV4::OwnPropertyKeyIterator *
+    QV4::ObjectIterator::iterator'.
+    """
+    #  reads the data member OwnPropertyKeyIterator *
+    #      QV4::ObjectIterator::iterator
+    address = self.uglySide.call('ritual_get_3QV414ObjectIterator8iterator')
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   @flags.GET
   def _getFlags(self) -> int:
@@ -180,6 +189,22 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
     #  writes the data member Object * QV4::ObjectIterator::object
     self.uglySide.call(
         'ritual_set_3QV414ObjectIterator6object', self._addressOf(value),
+    )
+
+  @iterator.SET
+  def _setIterator(self, value: QV4.OwnPropertyKeyIterator) -> None:
+    """
+    Writes Qt's data member 'QV4::OwnPropertyKeyIterator *
+    QV4::ObjectIterator::iterator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.OwnPropertyKeyIterator, NoneType)):
+      raise TypeException(
+          'iterator', value, QV4.OwnPropertyKeyIterator, NoneType)
+    #  writes the data member OwnPropertyKeyIterator *
+    #      QV4::ObjectIterator::iterator
+    self.uglySide.call(
+        'ritual_set_3QV414ObjectIterator8iterator', self._addressOf(value),
     )
 
   @flags.SET

@@ -180,6 +180,13 @@ class QRhiWidget(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiWidget'
+  #  The signals Qt declares in QRhiWidget, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'frameSubmitted', 'renderFailed', 'sampleCountChanged',
+      'colorBufferFormatChanged', 'fixedColorBufferSizeChanged',
+      'mirrorVerticallyChanged',
+  )
 
   #  A C++ QRhiWidget Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

@@ -34,10 +34,12 @@ QString *ritual_ZN11QQmlJSUtils11constRefifyE7QString(const QString *type) {
 //      QQmlJSUtils::changeHandlerProperty(const QQmlJSScope::ConstPtr
 //      &scope, QStringView signalName)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJSMetaProperty> *ritual_ZN11QQmlJSUtils21changeHandlerPropertyERK22QDeferredSharedPointerIK11QQmlJSScopeE11QStringView(
+QQmlJSMetaProperty *ritual_ZN11QQmlJSUtils21changeHandlerPropertyERK22QDeferredSharedPointerIK11QQmlJSScopeE11QStringView(
     const QQmlJSScope::ConstPtr *scope,
     const QString *signalName) {
-  return new std::optional<QQmlJSMetaProperty>(
+  return [](std::optional<QQmlJSMetaProperty> given) -> QQmlJSMetaProperty * {
+    return given ? new QQmlJSMetaProperty(std::move(*given)) : nullptr;
+  }(
       QQmlJSUtils::changeHandlerProperty(
           *scope,
           QStringView(*signalName)));
@@ -47,10 +49,12 @@ std::optional<QQmlJSMetaProperty> *ritual_ZN11QQmlJSUtils21changeHandlerProperty
 //      QQmlJSUtils::propertyFromChangedHandler(const QQmlJSScope::ConstPtr
 //      &scope, QStringView changedHandler)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJSMetaProperty> *ritual_ZN11QQmlJSUtils26propertyFromChangedHandlerERK22QDeferredSharedPointerIK11QQmlJSScopeE11QStringView(
+QQmlJSMetaProperty *ritual_ZN11QQmlJSUtils26propertyFromChangedHandlerERK22QDeferredSharedPointerIK11QQmlJSScopeE11QStringView(
     const QQmlJSScope::ConstPtr *scope,
     const QString *changedHandler) {
-  return new std::optional<QQmlJSMetaProperty>(
+  return [](std::optional<QQmlJSMetaProperty> given) -> QQmlJSMetaProperty * {
+    return given ? new QQmlJSMetaProperty(std::move(*given)) : nullptr;
+  }(
       QQmlJSUtils::propertyFromChangedHandler(
           *scope,
           QStringView(*changedHandler)));
@@ -110,12 +114,14 @@ QQmlJSUtils::ResolvedAlias *ritual_ZN11QQmlJSUtils12resolveAliasERK16QQmlJSScope
 //      &userInput, QStringList candidates, const QString &filename, const
 //      QQmlJS::SourceLocation &location)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJSFixSuggestion> *ritual_ZN11QQmlJSUtils10didYouMeanERK7QString5QListIS0_ES2_RKN6QQmlJS14SourceLocationE(
+QQmlJSFixSuggestion *ritual_ZN11QQmlJSUtils10didYouMeanERK7QString5QListIS0_ES2_RKN6QQmlJS14SourceLocationE(
     const QString *userInput,
     const QList<QString> *candidates,
     const QString *filename,
     const QQmlJS::SourceLocation *location) {
-  return new std::optional<QQmlJSFixSuggestion>(
+  return [](std::optional<QQmlJSFixSuggestion> given) -> QQmlJSFixSuggestion * {
+    return given ? new QQmlJSFixSuggestion(std::move(*given)) : nullptr;
+  }(
       QQmlJSUtils::didYouMean(
           *userInput,
           *candidates,

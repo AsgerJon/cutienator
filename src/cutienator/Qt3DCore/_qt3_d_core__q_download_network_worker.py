@@ -116,6 +116,12 @@ class QDownloadNetworkWorker(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QDownloadNetworkWorker'
+  #  The signals Qt declares in Qt3DCore::QDownloadNetworkWorker, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'submitRequest', 'cancelRequest', 'cancelAllRequests',
+      'requestDownloaded',
+  )
 
   #  Fallback Variables
 

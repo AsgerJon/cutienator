@@ -15,18 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QAbstractItemModel, QHash, QObject, QStringList
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
   from . import QDeclarativeGeoServiceProvider, QPlaceCategory, QPlaceManager
@@ -59,15 +60,15 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
   -----------
 
   Every function of Qt's QDeclarativeSupportedCategoriesModel that has a
-  ritual and that Python can call so far, 30 names in all: 'metaObject',
+  ritual and that Python can call so far, 31 names in all: 'metaObject',
   'tr', 'classBegin', 'componentComplete', 'rowCount', 'columnCount',
   'index', 'parent', 'data', 'roleNames', 'setPlugin', 'plugin',
   'setHierarchical', 'hierarchical', 'errorString', 'status', 'setStatus',
   'pluginChanged', 'hierarchicalChanged', 'statusChanged', 'dataChanged',
   'update', 'replyFinished', 'addedCategory', 'updatedCategory',
   'removedCategory', 'connectNotificationSignals', 'populateCategories',
-  'updateLayout', 'emitDataChanged'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's
+  'rowToAddChild', 'updateLayout', 'emitDataChanged'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
   QDeclarativeSupportedCategoriesModel that Python can read are attributes, 6
   in all: 'm_response', 'm_plugin', 'm_hierarchical', 'm_complete',
   'm_status', 'm_errorString'; see the section 'NAMESPACE'.
@@ -83,11 +84,6 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
   - Qt's 'QDeclarativeSupportedCategoriesModel::
     ~QDeclarativeSupportedCategoriesModel()': the destructor: Python never
     removes a C++ QDeclarativeSupportedCategoriesModel.
-  - Qt's 'int
-    QDeclarativeSupportedCategoriesModel::rowToAddChild(PlaceCategoryNode
-    *a0, const QPlaceCategory &category)': names
-    'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -109,9 +105,6 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     QDeclarativeSupportedCategoriesModel. Every call on the cute object, and
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
-  - Each name of Qt's QDeclarativeSupportedCategoriesModel that has no cute
-    function yet, 'rowToAddChild', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDeclarativeSupportedCategoriesModel, each a
@@ -137,6 +130,268 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside QDeclarativeSupportedCategoriesModel, each
+  #  a class in here as in C++.
+
+  class PlaceCategoryNode(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QDeclarativeSupportedCategoriesModel::PlaceCategoryNode: a plain Python
+    object standing in front of one C++
+    QDeclarativeSupportedCategoriesModel::PlaceCategoryNode.
+
+    C++ hands a QDeclarativeSupportedCategoriesModel::PlaceCategoryNode
+    around as a copy, so every C++
+    QDeclarativeSupportedCategoriesModel::PlaceCategoryNode behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's
+    QDeclarativeSupportedCategoriesModel::PlaceCategoryNode yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDeclarativeSupportedCategoriesModel::PlaceCategoryNode that Python can
+    read are attributes, 2 in all: 'parentId', 'childIds'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      ~PlaceCategoryNode()': the destructor: Python removes its C++
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QDeclarativeSupportedCategoriesModel::PlaceCategoryNode is
+      created at the first use, not by
+      'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode back gives a
+      copy the ritual made for Python, in a new cute
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode'
+
+    #  Qt's '~QDeclarativeSupportedCategoriesModel::PlaceCategoryNode()'.
+    #  Naming it makes this a value class: Python owns every C++
+    #  QDeclarativeSupportedCategoriesModel::PlaceCategoryNode behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCategoryNodeD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QDeclarativeSupportedCategoriesModel::PlaceCategoryNode, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    parentId = Field()
+    childIds = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @parentId.GET
+    def _getParentId(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::parentId'.
+      """
+      #  reads the data member QString
+      #      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      parentId
+      return self.uglySide.call(
+          'ritual_get_36QDeclarativeSupportedCategoriesModel17PlaceCategory'
+          'Node8parentId',
+      )
+
+    @childIds.GET
+    def _getChildIds(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::childIds' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QStringList
+      #      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      childIds
+      address = self.uglySide.call(
+          'ritual_get_36QDeclarativeSupportedCategoriesModel17PlaceCategory'
+          'Node8childIds',
+      )
+      return QStringList._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @parentId.SET
+    def _setParentId(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::parentId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('parentId', value, str)
+      #  writes the data member QString
+      #      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      parentId
+      self.uglySide.call(
+          'ritual_set_36QDeclarativeSupportedCategoriesModel17PlaceCategory'
+          'Node8parentId',
+          value,
+      )
+
+    @childIds.SET
+    def _setChildIds(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::childIds'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('childIds', value, QStringList)
+      #  writes the data member QStringList
+      #      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      childIds
+      self.uglySide.call(
+          'ritual_set_36QDeclarativeSupportedCategoriesModel17PlaceCategory'
+          'Node8childIds',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PlaceCategoryNode:
+      """
+      Gives a new QDeclarativeSupportedCategoriesModel::PlaceCategoryNode
+      made by Qt's copy constructor: a C++
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QDeclarativeSupportedCategoriesModel.PlaceCategoryNode(self)
+
+    def __deepcopy__(self, memo: dict) -> PlaceCategoryNode:
+      """As '__copy__': C++ copies a QDeclarativeSupportedCategoriesModel::PlaceCategoryNode whole."""
+      return QDeclarativeSupportedCategoriesModel.PlaceCategoryNode(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      PlaceCategoryNode()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdeclarativesupportedcategoriesmodel-placecategorynode.html
+      """
+      #  QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      PlaceCategoryNode()
+      self._noteCreation(
+          QDeclarativeSupportedCategoriesModel.PlaceCategoryNode, lambda: Rituals.call(
+              'ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCatego'
+              'ryNodeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QDeclarativeSupportedCategoriesModel.PlaceCategoryNode,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      PlaceCategoryNode(const
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdeclarativesupportedcategoriesmodel-placecategorynode.html
+
+      Parameters
+      ----------
+
+      other : QDeclarativeSupportedCategoriesModel.PlaceCategoryNode
+        Passed on as a value: Qt reads the C++
+        QDeclarativeSupportedCategoriesModel::PlaceCategoryNode, which stays
+        Python's own.
+      """
+      #  QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      PlaceCategoryNode(const
+      #      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode &other)
+      self._noteCreation(
+          QDeclarativeSupportedCategoriesModel.PlaceCategoryNode, lambda: Rituals.call(
+              'ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCatego'
+              'ryNodeC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +449,11 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeSupportedCategoriesModel'
+  #  The signals Qt declares in QDeclarativeSupportedCategoriesModel, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'pluginChanged', 'hierarchicalChanged', 'statusChanged', 'dataChanged',
+  )
 
   #  Qt's QDeclarativeSupportedCategoriesModel is built on more than one
   #  class. The part of a C++ QDeclarativeSupportedCategoriesModel that
@@ -1115,6 +1375,40 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     )
     return QStringList._cuteOwning(address)
 
+  @overload(PlaceCategoryNode, QPlaceCategory)
+  @overload(NoneType, QPlaceCategory)
+  def rowToAddChild(
+      self,
+      node: Optional[PlaceCategoryNode],
+      category: QPlaceCategory,
+  ) -> int:
+    """
+    Calls Qt's 'int
+    QDeclarativeSupportedCategoriesModel::rowToAddChild(PlaceCategoryNode
+    *a0, const QPlaceCategory &category)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesupportedcategoriesmodel.html
+
+    Parameters
+    ----------
+
+    node : Optional[PlaceCategoryNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    category : QPlaceCategory
+      Passed on as a value: Qt reads the C++ QPlaceCategory, which stays
+      Python's own.
+    """
+    #  int QDeclarativeSupportedCategoriesModel::rowToAddChild(
+    #      PlaceCategoryNode *a0, const QPlaceCategory &category)
+    return self.uglySide.call(
+        'ritual_ZN36QDeclarativeSupportedCategoriesModel13rowToAddChildEPNS'
+        '_17PlaceCategoryNodeERK14QPlaceCategory',
+        self._addressOf(node), self._valueOf(category),
+    )
+
   def updateLayout(self) -> None:
     """
     Calls Qt's 'void QDeclarativeSupportedCategoriesModel::updateLayout()'.
@@ -1139,20 +1433,3 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     self.uglySide.call(
         'ritual_ZN36QDeclarativeSupportedCategoriesModel15emitDataChangedEv',
     )
-
-  @staticmethod
-  def rowToAddChild(*__, **_) -> Never:
-    """
-    Qt's 'int
-    QDeclarativeSupportedCategoriesModel::rowToAddChild(PlaceCategoryNode
-    *a0, const QPlaceCategory &category)': names
-    'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSupportedCategoriesModel.rowToAddChild' has no cute "
-        "function yet. Qt's 'int "
-        "QDeclarativeSupportedCategoriesModel::rowToAddChild(PlaceCategoryNo"
-        "de *a0, const QPlaceCategory &category)': names "
-        "'QDeclarativeSupportedCategoriesModel::PlaceCategoryNode', which "
-        "has no cute class yet.")

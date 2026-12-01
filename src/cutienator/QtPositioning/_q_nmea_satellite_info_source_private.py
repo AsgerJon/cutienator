@@ -52,9 +52,9 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
   -----------
 
   Every function of Qt's QNmeaSatelliteInfoSourcePrivate that has a ritual
-  and that Python can call so far, 14 names in all: 'metaObject',
+  and that Python can call so far, 15 names in all: 'metaObject',
   'startUpdates', 'stopUpdates', 'requestUpdate', 'notifyNewUpdate',
-  'readyRead', 'emitPendingUpdate', 'sourceDataClosed',
+  'processNmeaData', 'readyRead', 'emitPendingUpdate', 'sourceDataClosed',
   'updateRequestTimeout', 'openSourceDevice', 'initialize',
   'prepareSourceDevice', 'emitUpdated', 'timerEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
@@ -80,9 +80,8 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
   What has no ritual
   ------------------
 
-  5 of the 22 functions Qt declares: 2 not a gap; 2 leans on
-  'QNmeaSatelliteInfoSourcePrivate; 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 22 functions Qt declares: 2 not a gap; 2 leans on
+  'QNmeaSatelliteInfoSourcePrivate.
 
   What to expect
   --------------
@@ -99,7 +98,7 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QNmeaSatelliteInfoSourcePrivate that has no cute
-    function yet, '__init__', 'processNmeaData', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -651,6 +650,31 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
         'ritual_ZN31QNmeaSatelliteInfoSourcePrivate15notifyNewUpdateEv',
     )
 
+  @overload(QNmeaSatelliteInfoUpdate)
+  def processNmeaData(self, updateInfo: QNmeaSatelliteInfoUpdate) -> None:
+    """
+    Calls Qt's 'void
+    QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInfoUpdate
+    &updateInfo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeasatelliteinfosourceprivate.html
+
+    Parameters
+    ----------
+
+    updateInfo : QNmeaSatelliteInfoUpdate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNmeaSatelliteInfoSourcePrivate::processNmeaData(
+    #      QNmeaSatelliteInfoUpdate &updateInfo)
+    self.uglySide.call(
+        'ritual_ZN31QNmeaSatelliteInfoSourcePrivate15processNmeaDataER24QNm'
+        'eaSatelliteInfoUpdate',
+        self._addressOf(updateInfo),
+    )
+
   def readyRead(self) -> None:
     """
     Calls Qt's 'void QNmeaSatelliteInfoSourcePrivate::readyRead()'.
@@ -794,20 +818,3 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
           'ritual_own_ZN31QNmeaSatelliteInfoSourcePrivate10timerEventEP11QT'
           'imerEvent')
     self.uglySide.call(ritual, self._addressOf(event))
-
-  @staticmethod
-  def processNmeaData(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInfoUpdate
-    &updateInfo)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: no member named
-    'nmeaSentences' in 'QGeoSatelliteInfoPrivate'.
-    """
-    raise NotImplementedError(
-        "'QNmeaSatelliteInfoSourcePrivate.processNmeaData' has no cute "
-        "function yet. Qt's 'void "
-        "QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInfo"
-        "Update &updateInfo)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: no "
-        "member named 'nmeaSentences' in 'QGeoSatelliteInfoPrivate'.")

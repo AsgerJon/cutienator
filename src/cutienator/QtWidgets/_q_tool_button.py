@@ -56,15 +56,15 @@ class QToolButton(QAbstractButton):
   -----------
 
   Every function of Qt's QToolButton that has a ritual and that Python can
-  call so far, 31 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 32 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'toolButtonStyle', 'arrowType', 'setArrowType',
   'setMenu', 'menu', 'setPopupMode', 'popupMode', 'defaultAction',
   'setAutoRaise', 'autoRaise', 'showMenu', 'setToolButtonStyle',
   'setDefaultAction', 'triggered', 'event', 'mousePressEvent',
   'mouseReleaseEvent', 'paintEvent', 'actionEvent', 'enterEvent',
   'leaveEvent', 'timerEvent', 'changeEvent', 'hitButton', 'checkStateSet',
-  'nextCheckState', 'initStyleOption'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'nextCheckState', 'initStyleOption', 'd_func'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +75,8 @@ class QToolButton(QAbstractButton):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QToolButton::~QToolButton()': the destructor: Python never removes
     a C++ QToolButton.
-  - Qt's 'QToolButtonPrivate *QToolButton::d_func()': gives
-    'QToolButtonPrivate', which has no cute class yet.
-  - Qt's 'const QToolButtonPrivate *QToolButton::d_func() const': gives
-    'QToolButtonPrivate', which has no cute class yet.
+  - Qt's 'const QToolButtonPrivate *QToolButton::d_func() const': takes in
+    Python what 'QToolButtonPrivate *QToolButton::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -168,6 +166,9 @@ class QToolButton(QAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QToolButton'
+  #  The signals Qt declares in QToolButton, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('triggered',)
 
   #  A C++ QToolButton Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -823,3 +824,19 @@ class QToolButton(QAbstractButton):
           'ritual_own_ZNK11QToolButton15initStyleOptionEP22QStyleOptionTool'
           'Button')
     self.uglySide.call(ritual, self._addressOf(option))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QToolButtonPrivate *QToolButton::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbutton.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QToolButtonPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QToolButtonPrivate *QToolButton::d_func()
+    return self.uglySide.call('ritual_ZN11QToolButton6d_funcEv')

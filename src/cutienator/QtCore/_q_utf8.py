@@ -12,6 +12,7 @@ QUtf8 binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QByteArrayView, QChar, QLatin1String
 else:
@@ -53,36 +54,23 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUtf8 that has a ritual and that Python can call so
-  far, 3 names in all: 'convertToUnicode', 'convertFromUnicode',
-  'compareUtf8'. It can be made from Python, in 2 ways; see '__init__'.
+  far, 5 names in all: 'convertToUnicode', 'convertFromUnicode',
+  'convertFromLatin1', 'isValidUtf8', 'compareUtf8'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QString QUtf8::convertToUnicode(QByteArrayView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
-  - Qt's 'QChar *QUtf8::convertToUnicode(QChar *out, QByteArrayView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
-  - Qt's 'char *QUtf8::convertFromUnicode(char *dst, QStringView in)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'QByteArray QUtf8::convertFromUnicode(QStringView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
-  - Qt's 'char *QUtf8::convertFromLatin1(char *out, QLatin1StringView in)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'QUtf8::~QUtf8()': the destructor: Python removes its C++ QUtf8 by
     it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  8 of the 20 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 takes or
-  gives a type that cannot be passed yet; 2 a template.
+  6 of the 20 functions Qt declares: 2 takes or gives a type that cannot be
+  passed yet; 2 a template; 1 Qt's library has no name for it, and its code
+  in Qt's source does not compile apart from its file; 1 leans on 'char*
+  QUtf8.
 
   What to expect
   --------------
@@ -95,9 +83,6 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QUtf8 back gives a copy the ritual made for Python,
     in a new cute QUtf8.
-  - Each name of Qt's QUtf8 that has no cute function yet,
-    'convertFromLatin1', 'isValidUtf8', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QUtf8, each a class in here as in C++.
@@ -379,6 +364,91 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QByteArrayView, int)
+  @overload(QByteArrayView, NoneType)
+  def convertToUnicode(in_: QByteArrayView, state: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QUtf8::convertToUnicode(QByteArrayView in,
+    QStringConverter::State *state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    in_ : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    state : Optional[int]
+      The address of a 'QStringConverter::State', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QUtf8::convertToUnicode(QByteArrayView in,
+    #      QStringConverter::State *state)
+    return Rituals.call(
+        'ritual_ZN5QUtf816convertToUnicodeE14QByteArrayViewPN20QStringConve'
+        'rterBase5StateE',
+        CuteMixin._valueOf(in_), state,
+    )
+
+  @staticmethod
+  @overload(QChar, QByteArrayView, int)
+  @overload(QChar, QByteArrayView, NoneType)
+  @overload(NoneType, QByteArrayView, int)
+  @overload(NoneType, QByteArrayView, NoneType)
+  def convertToUnicode(
+      out: Optional[QChar],
+      in_: QByteArrayView,
+      state: Optional[int],
+  ) -> Optional[QChar]:
+    """
+    Calls Qt's 'QChar *QUtf8::convertToUnicode(QChar *out, QByteArrayView in,
+    QStringConverter::State *state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    out : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    in_ : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    state : Optional[int]
+      The address of a 'QStringConverter::State', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[QChar]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QChar *QUtf8::convertToUnicode(QChar *out, QByteArrayView in,
+    #      QStringConverter::State *state)
+    address = Rituals.call(
+        'ritual_ZN5QUtf816convertToUnicodeEP5QChar14QByteArrayViewPN20QStri'
+        'ngConverterBase5StateE',
+        CuteMixin._addressOf(out), CuteMixin._valueOf(in_), state,
+    )
+    from . import QChar
+    return QChar._cuteAt(address)
+
+  @staticmethod
   @overload(str)
   def convertFromUnicode(in_: str) -> QByteArray:
     """
@@ -404,6 +474,179 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
     )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(object, str)
+  def convertFromUnicode(dst: object, in_: str) -> Optional[int]:
+    """
+    Calls Qt's 'char *QUtf8::convertFromUnicode(char *dst, QStringView in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    dst : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QUtf8::convertFromUnicode(char *dst, QStringView in)
+    dst = CuteMixin._memoryOf(dst, ctypes.c_char, True)
+    return Rituals.call(
+        'ritual_ZN5QUtf818convertFromUnicodeEPc11QStringView', dst[0], in_,
+    )
+
+  @staticmethod
+  @overload(str, int)
+  @overload(str, NoneType)
+  def convertFromUnicode(in_: str, state: Optional[int]) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QUtf8::convertFromUnicode(QStringView in,
+    QStringConverter::State *state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    state : Optional[int]
+      The address of a 'QStringConverter::State', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QUtf8::convertFromUnicode(QStringView in,
+    #      QStringConverter::State *state)
+    address = Rituals.call(
+        'ritual_ZN5QUtf818convertFromUnicodeE11QStringViewPN20QStringConver'
+        'terBase5StateE',
+        in_, state,
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(object, QLatin1String)
+  def convertFromLatin1(out: object, in_: QLatin1String) -> Optional[int]:
+    """
+    Calls Qt's 'char *QUtf8::convertFromLatin1(char *out, QLatin1StringView
+    in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#convertFromLatin1
+
+    Parameters
+    ----------
+
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    in_ : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QUtf8::convertFromLatin1(char *out, QLatin1StringView in)
+    out = CuteMixin._memoryOf(out, ctypes.c_char, True)
+    return Rituals.call(
+        'ritual_ZN5QUtf817convertFromLatin1EPc13QLatin1String',
+        out[0], CuteMixin._valueOf(in_),
+    )
+
+  @staticmethod
+  @overload(QByteArrayView)
+  def isValidUtf8(in_: QByteArrayView) -> ValidUtf8Result:
+    """
+    Calls Qt's 'ValidUtf8Result QUtf8::isValidUtf8(QByteArrayView in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#isValidUtf8
+
+    Parameters
+    ----------
+
+    in_ : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    ValidUtf8Result
+      A new cute QUtf8::ValidUtf8Result around the copy Qt gave back. Python
+      owns it.
+    """
+    #  ValidUtf8Result QUtf8::isValidUtf8(QByteArrayView in)
+    address = Rituals.call(
+        'ritual_ZN5QUtf811isValidUtf8E14QByteArrayView',
+        CuteMixin._valueOf(in_),
+    )
+    return QUtf8.ValidUtf8Result._cuteOwning(address)
+
+  @staticmethod
+  @overload(QByteArrayView, str)
+  @overload(QByteArrayView, str, Qt.CaseSensitivity)
+  def compareUtf8(
+      utf8: QByteArrayView,
+      utf16: str,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> int:
+    """
+    Calls Qt's 'int QUtf8::compareUtf8(QByteArrayView utf8, QStringView
+    utf16, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8.html#compareUtf8
+
+    Parameters
+    ----------
+
+    utf8 : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    utf16 : str
+      Passed on as it is: a QString is made of it for the call.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+    """
+    #  int QUtf8::compareUtf8(QByteArrayView utf8, QStringView utf16,
+    #      Qt::CaseSensitivity cs)
+    return Rituals.call(
+        'ritual_ZN5QUtf811compareUtf8E14QByteArrayView11QStringViewN2Qt15Ca'
+        'seSensitivityE',
+        CuteMixin._valueOf(utf8), utf16, cs.value,
+    )
 
   @staticmethod
   @overload(QByteArrayView, QLatin1String)
@@ -542,30 +785,3 @@ class QUtf8(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def convertFromLatin1(*__, **_) -> Never:
-    """
-    Qt's 'char *QUtf8::convertFromLatin1(char *out, QLatin1StringView in)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QUtf8.convertFromLatin1' has no cute function yet. Qt's 'char "
-        "*QUtf8::convertFromLatin1(char *out, QLatin1StringView in)': takes "
-        "the address of numbers Qt writes, 'char', and Python cannot know "
-        "how many Qt writes there.")
-
-  @staticmethod
-  def isValidUtf8(*__, **_) -> Never:
-    """
-    Qt's 'ValidUtf8Result QUtf8::isValidUtf8(QByteArrayView in)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'QUtf8NoOutputTraits'.
-    """
-    raise NotImplementedError(
-        "'QUtf8.isValidUtf8' has no cute function yet. Qt's "
-        "'ValidUtf8Result QUtf8::isValidUtf8(QByteArrayView in)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'QUtf8NoOutputTraits'.")

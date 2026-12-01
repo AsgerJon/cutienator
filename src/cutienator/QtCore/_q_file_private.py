@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QFileDevice, QFileDevicePrivate, QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QFilePrivate(QFileDevicePrivate):
@@ -45,10 +50,9 @@ class QFilePrivate(QFileDevicePrivate):
 
   Every function of Qt's QFilePrivate that has a ritual and that Python can
   call so far, 4 names in all: 'q_func', 'openExternalFile', 'engine',
-  'writeToDebugStream'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QFilePrivate that Python can read are attributes, 1 in all: 'fileName'; see
-  the section 'NAMESPACE'.
+  'writeToDebugStream'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QFilePrivate that Python can read are attributes,
+  1 in all: 'fileName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +61,11 @@ class QFilePrivate(QFileDevicePrivate):
     'QFile *QFilePrivate::q_func()' takes.
   - Qt's 'QFilePrivate::~QFilePrivate()': the destructor: Python never
     removes a C++ QFilePrivate.
-  - Qt's 'bool QFilePrivate::openExternalFile(QIODevice::OpenMode flags, FILE
-    *fh, QFile::FileHandleFlags handleFlags)': names 'FILE', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 2 leans on 'QFileDevicePrivate.
+  1 of the 9 functions Qt declares: 1 leans on 'QFileSystemEngine.
 
   What to expect
   --------------
@@ -77,9 +78,9 @@ class QFilePrivate(QFileDevicePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFilePrivate.
-  - Each name of Qt's QFilePrivate that has no cute function yet, '__init__',
-    'copy', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QFilePrivate that has no cute function yet, 'copy',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,20 +174,18 @@ class QFilePrivate(QFileDevicePrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QFilePrivate::QFilePrivate()': leans on
-    'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's 'QFilePrivate::QFilePrivate()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileprivate.html#QFilePrivate
     """
-    raise NotImplementedError(
-        "'QFilePrivate.__init__' has no cute function yet. Qt's "
-        "'QFilePrivate::QFilePrivate()': leans on "
-        "'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QFilePrivate::QFilePrivate()
+    self._noteCreation(QFilePrivate, lambda: Rituals.call(
+        'ritual_ZN12QFilePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +258,40 @@ class QFilePrivate(QFileDevicePrivate):
         flags.value, fd, handleFlags.value,
     )
 
+  @overload(QIODeviceBase.OpenMode, NoneType, QFileDevice.FileHandleFlags)
+  def openExternalFile(
+      self,
+      flags: QIODeviceBase.OpenMode,
+      fh: Optional[int],
+      handleFlags: QFileDevice.FileHandleFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFilePrivate::openExternalFile(QIODevice::OpenMode
+    flags, FILE *fh, QFile::FileHandleFlags handleFlags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileprivate.html#openExternalFile
+
+    Parameters
+    ----------
+
+    flags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    fh : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+
+    handleFlags : QFileDevice.FileHandleFlags
+      Passed on as its number.
+    """
+    #  bool QFilePrivate::openExternalFile(QIODevice::OpenMode flags, FILE
+    #      *fh, QFile::FileHandleFlags handleFlags)
+    return self.uglySide.call(
+        'ritual_ZN12QFilePrivate16openExternalFileE6QFlagsIN13QIODeviceBase'
+        '12OpenModeFlagEEP8_IO_FILES0_IN11QFileDevice14FileHandleFlagEE',
+        flags.value, fh, handleFlags.value,
+    )
+
   @overload(QDebug)
   def writeToDebugStream(self, dbg: QDebug) -> None:
     """
@@ -285,7 +318,8 @@ class QFilePrivate(QFileDevicePrivate):
     """
     Qt's 'bool QFilePrivate::copy(const QString &newName,
     QFileDevice::Permissions permissions)': leans on
-    'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', which
+    'QFileSystemEngine::fillMetaData(QFileSystemEntry const&,
+    QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)', which
     Qt's source does not mark for use from outside Qt and has no code for
     that could be taken.
     """
@@ -293,6 +327,7 @@ class QFilePrivate(QFileDevicePrivate):
         "'QFilePrivate.copy' has no cute function yet. Qt's 'bool "
         "QFilePrivate::copy(const QString &newName, "
         "QFileDevice::Permissions permissions)': leans on "
-        "'QFileDevicePrivate::setError(QFileDevice::FileError, QString)', "
+        "'QFileSystemEngine::fillMetaData(QFileSystemEntry const&, "
+        "QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")

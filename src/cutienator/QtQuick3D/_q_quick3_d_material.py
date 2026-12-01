@@ -121,6 +121,15 @@ class QQuick3DMaterial(QQuick3DObject):
     NeverDepthDraw = Kee[int](2)
     OpaquePrePassDepthDraw = Kee[int](3)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DMaterial::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class TextureChannelMapping(CuteNum):
     """
     The enum 'QQuick3DMaterial::TextureChannelMapping' of Qt, with the 4
@@ -208,6 +217,11 @@ class QQuick3DMaterial(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DMaterial'
+  #  The signals Qt declares in QQuick3DMaterial, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'lightProbeChanged', 'cullModeChanged', 'depthDrawModeChanged',
+  )
 
   #  A C++ QQuick3DMaterial Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

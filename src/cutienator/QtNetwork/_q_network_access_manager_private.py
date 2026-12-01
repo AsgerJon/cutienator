@@ -66,10 +66,11 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   'postProcess', 'createCookieJar', 'queryProxy', 'prepareMultipart',
   'clearConnectionCache', 'q_func'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QNetworkAccessManagerPrivate that Python can read are attributes, 11
+  Qt's QNetworkAccessManagerPrivate that Python can read are attributes, 12
   in all: 'networkCache', 'cookieJar', 'thread', 'proxy', 'proxyFactory',
   'cookieJarCreated', 'defaultAccessControl', 'redirectPolicy', 'stsCache',
-  'stsEnabled', 'autoDeleteReplies'; see the section 'NAMESPACE'.
+  'stsEnabled', 'autoDeleteReplies', 'transferTimeout'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,20 +80,19 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   - Qt's 'const QNetworkAccessManager *QNetworkAccessManagerPrivate::q_func()
     const': takes in Python what 'QNetworkAccessManager
     *QNetworkAccessManagerPrivate::q_func()' takes.
-  - Qt's 'reads the data member std::chrono::milliseconds
-    QNetworkAccessManagerPrivate::transferTimeout': gives a type Python has
-    no way to take yet.
+  - Qt's 'writes the data member std::chrono::milliseconds
+    QNetworkAccessManagerPrivate::transferTimeout': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
   11 of the 25 functions Qt declares: 4 cannot be called and cannot be called
   through the meta-object and cannot be copied; 3 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  leans on 'QNetworkAccessAuthenticationManager; 1 leans on 'vtable for
-  QNetworkAccessCache', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken; 1 leans on
-  'QNetworkAccessCache.
+  for it, and its code in Qt's source does not compile apart from its file; 3
+  leans on 'QNetworkAccessCache; 1 leans on 'vtable for QNetworkAccessCache',
+  which Qt's source does not mark for use from outside Qt and has no code for
+  that could be taken.
 
   What to expect
   --------------
@@ -174,6 +174,7 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   stsCache = Field()
   stsEnabled = Field()
   autoDeleteReplies = Field()
+  transferTimeout = Field()
 
   #  Virtual Variables
 
@@ -325,6 +326,18 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
     #      QNetworkAccessManagerPrivate::autoDeleteReplies
     return self.uglySide.call(
         'ritual_get_28QNetworkAccessManagerPrivate17autoDeleteReplies',
+    )
+
+  @transferTimeout.GET
+  def _getTransferTimeout(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::milliseconds
+    QNetworkAccessManagerPrivate::transferTimeout'.
+    """
+    #  reads the data member std::chrono::milliseconds
+    #      QNetworkAccessManagerPrivate::transferTimeout
+    return self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate15transferTimeout',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -851,9 +864,9 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
     QNetworkAccessManagerPrivate::authenticationRequired(QAuthenticator
     *authenticator, QNetworkReply *reply, bool synchronous, QUrl &url, QUrl
     *urlForLastAuthentication, bool allowAuthenticationReuse)': leans on
-    'QNetworkAccessAuthenticationManager::cacheCredentials(QUrl const&,
-    QAuthenticator const*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkAccessManagerPrivate.authenticationRequired' has no cute "
@@ -862,9 +875,9 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
         " *authenticator, QNetworkReply *reply, bool synchronous, QUrl "
         "&url, QUrl *urlForLastAuthentication, bool "
         "allowAuthenticationReuse)': leans on "
-        "'QNetworkAccessAuthenticationManager::cacheCredentials(QUrl "
-        "const&, QAuthenticator const*)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def backendSupportedSchemes(*__, **_) -> Never:
@@ -872,8 +885,7 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
     Qt's 'QStringList QNetworkAccessManagerPrivate::backendSupportedSchemes()
     const': Qt's library has no name for it, and its code in Qt's source does
     not compile apart from its file: use of undeclared identifier
-    'QNetworkAccessBackendFactoryData'; did you mean
-    'QNetworkAccessBackendFactory'?.
+    'factoryData'.
     """
     raise NotImplementedError(
         "'QNetworkAccessManagerPrivate.backendSupportedSchemes' has no cute "
@@ -881,8 +893,7 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
         "QNetworkAccessManagerPrivate::backendSupportedSchemes() const': "
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
-        "'QNetworkAccessBackendFactoryData'; did you mean "
-        "'QNetworkAccessBackendFactory'?.")
+        "'factoryData'.")
 
   @staticmethod
   def cacheCredentials(*__, **_) -> Never:
@@ -1033,9 +1044,9 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
     QNetworkAccessManagerPrivate::proxyAuthenticationRequired(const QUrl
     &url, const QNetworkProxy &proxy, bool synchronous, QAuthenticator
     *authenticator, QNetworkProxy *lastProxyAuthentication)': leans on
-    'QNetworkAccessAuthenticationManager::cacheProxyCredentials(QNetworkProxy
-    const&, QAuthenticator const*)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkAccessManagerPrivate.proxyAuthenticationRequired' has no "
@@ -1044,7 +1055,6 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
         "QUrl &url, const QNetworkProxy &proxy, bool synchronous, "
         "QAuthenticator *authenticator, QNetworkProxy "
         "*lastProxyAuthentication)': leans on "
-        "'QNetworkAccessAuthenticationManager::cacheProxyCredentials(QNetwor"
-        "kProxy const&, QAuthenticator const*)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

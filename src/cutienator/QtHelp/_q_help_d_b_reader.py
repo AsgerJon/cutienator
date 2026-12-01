@@ -41,13 +41,14 @@ class QHelpDBReader(QObject):
   -----------
 
   Every function of Qt's QHelpDBReader that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'namespaceName',
-  'virtualFolder', 'version', 'fileData', 'customFilters',
-  'filterAttributes', 'metaData', 'versionHeuristic', 'quote'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QHelpDBReader that Python can read are
-  attributes, 5 in all: 'm_initDone', 'm_dbName', 'm_uniqueId', 'm_error',
-  'm_namespace'; see the section 'NAMESPACE'.
+  call so far, 12 names in all: 'metaObject', 'namespaceName',
+  'virtualFolder', 'version', 'indexTable', 'fileData', 'customFilters',
+  'filterAttributes', 'metaData', 'versionHeuristic', 'quote',
+  'qtVersionHeuristic'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QHelpDBReader that Python can read are attributes, 5 in all: 'm_initDone',
+  'm_dbName', 'm_uniqueId', 'm_error', 'm_namespace'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +68,7 @@ class QHelpDBReader(QObject):
   What has no ritual
   ------------------
 
-  9 of the 24 functions Qt declares: 5 leans on 'QHelpDBReader; 2 not a gap;
-  2 Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
+  7 of the 24 functions Qt declares: 5 leans on 'QHelpDBReader; 2 not a gap.
 
   What to expect
   --------------
@@ -86,9 +85,8 @@ class QHelpDBReader(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHelpDBReader that has no cute function yet,
-    '__init__', 'filesData', 'filterAttributeSets', 'indexTable', 'init',
-    'initDB', 'qtVersionHeuristic', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'filesData', 'filterAttributeSets', 'init', 'initDB', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QHelpDBReader, each a class in here as in
@@ -1260,6 +1258,23 @@ class QHelpDBReader(QObject):
     #  QString QHelpDBReader::version() const
     return self.uglySide.call('ritual_ZNK13QHelpDBReader7versionEv')
 
+  def indexTable(self) -> IndexTable:
+    """
+    Calls Qt's 'IndexTable QHelpDBReader::indexTable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpdbreader.html#indexTable
+
+    Returns
+    -------
+
+    IndexTable
+      A new cute QHelpDBReader::IndexTable around the copy Qt gave back.
+      Python owns it.
+    """
+    #  IndexTable QHelpDBReader::indexTable() const
+    address = self.uglySide.call('ritual_ZNK13QHelpDBReader10indexTableEv')
+    return QHelpDBReader.IndexTable._cuteOwning(address)
+
   @overload(str, str)
   def fileData(self, virtualFolder: str, filePath: str) -> QByteArray:
     """
@@ -1388,6 +1403,24 @@ class QHelpDBReader(QObject):
     #  QString QHelpDBReader::quote(const QString &string) const
     return self.uglySide.call(
         'ritual_ZNK13QHelpDBReader5quoteERK7QString', string,
+    )
+
+  def qtVersionHeuristic(self) -> str:
+    """
+    Calls Qt's 'QString QHelpDBReader::qtVersionHeuristic() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpdbreader.html#qtVersionHeuristic
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QHelpDBReader::qtVersionHeuristic() const
+    return self.uglySide.call(
+        'ritual_ZNK13QHelpDBReader18qtVersionHeuristicEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1531,19 +1564,6 @@ class QHelpDBReader(QObject):
         "gives a type Python has no way to take yet.")
 
   @staticmethod
-  def indexTable(*__, **_) -> Never:
-    """
-    Qt's 'IndexTable QHelpDBReader::indexTable() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'isAttributeUsed'.
-    """
-    raise NotImplementedError(
-        "'QHelpDBReader.indexTable' has no cute function yet. Qt's "
-        "'IndexTable QHelpDBReader::indexTable() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'isAttributeUsed'.")
-
-  @staticmethod
   def init(*__, **_) -> Never:
     """
     Qt's 'bool QHelpDBReader::init()': leans on
@@ -1568,16 +1588,3 @@ class QHelpDBReader(QObject):
         "QHelpDBReader::initDB()': leans on "
         "'QHelpDBReader::staticMetaObject', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def qtVersionHeuristic(*__, **_) -> Never:
-    """
-    Qt's 'QString QHelpDBReader::qtVersionHeuristic() const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: unknown type name 'VersionData'.
-    """
-    raise NotImplementedError(
-        "'QHelpDBReader.qtVersionHeuristic' has no cute function yet. Qt's "
-        "'QString QHelpDBReader::qtVersionHeuristic() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: unknown type name 'VersionData'.")

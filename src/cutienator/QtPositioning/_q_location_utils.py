@@ -56,7 +56,7 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocationUtils that has a ritual and that Python can
-  call so far, 26 names in all: 'isValidLat', 'isValidLong', 'clipLat',
+  call so far, 27 names in all: 'isValidLat', 'isValidLong', 'clipLat',
   'wrapLong', 'azimuthToCardinalDirection4', 'azimuthToCardinalDirection8',
   'azimuthToCardinalDirection16', 'wrapLongExt', 'mirrorAzimuthX',
   'mirrorAzimuthY', 'radians', 'degrees', 'earthMeanRadius',
@@ -64,8 +64,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   'mapLeftLongitude', 'mapRightLongitude', 'split_double', 'metersPerPixel',
   'getNmeaSentenceType', 'getSatelliteSystem',
   'getSatelliteSystemBySatelliteId', 'getPosInfoFromNmea',
-  'hasValidNmeaChecksum', 'getNmeaTime'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'hasValidNmeaChecksum', 'getNmeaTime', 'getNmeaLatLong'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,9 +77,6 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoSatelliteInfo::SatelliteSystem
     QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
     &pnrsInUse)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'bool QLocationUtils::getNmeaLatLong(const QByteArray &latString,
-    char latDirection, const QByteArray &lngString, char lngDirection, double
-    *lat, double *lon)': takes a single letter as C has it.
   - Qt's 'QLocationUtils::~QLocationUtils()': the destructor: Python removes
     its C++ QLocationUtils by it, and has no other use for it.
 
@@ -96,8 +93,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   - A function giving a QLocationUtils back gives a copy the ritual made for
     Python, in a new cute QLocationUtils.
   - Each name of Qt's QLocationUtils that has no cute function yet,
-    'getNmeaLatLong', 'getSatInUseFromNmea', 'getSatInfoFromNmea', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'getSatInUseFromNmea', 'getSatInfoFromNmea', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocationUtils, each a class in here as in
@@ -757,6 +754,59 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(bytes), CuteMixin._addressOf(time),
     )
 
+  @staticmethod
+  @overload(QByteArray, str, QByteArray, str)
+  def getNmeaLatLong(
+      latString: QByteArray,
+      latDirection: str,
+      lngString: QByteArray,
+      lngDirection: str,
+  ) -> Tuple[bool, float, float]:
+    """
+    Calls Qt's 'bool QLocationUtils::getNmeaLatLong(const QByteArray
+    &latString, char latDirection, const QByteArray &lngString, char
+    lngDirection, double *lat, double *lon)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocationutils.html#getNmeaLatLong
+
+    Parameters
+    ----------
+
+    latString : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    latDirection : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    lngString : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    lngDirection : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Tuple[bool, float, float]
+      What Qt gave back. Then what Qt left in 'lat' and 'lon'.
+    """
+    #  bool QLocationUtils::getNmeaLatLong(const QByteArray &latString, char
+    #      latDirection, const QByteArray &lngString, char lngDirection,
+    #      double *lat, double *lon)
+    lat = ctypes.c_double()
+    lon = ctypes.c_double()
+    given = Rituals.call(
+        'ritual_ZN14QLocationUtils14getNmeaLatLongERK10QByteArraycS2_cPdS3_',
+        CuteMixin._valueOf(latString), latDirection.encode('latin-1'),
+        CuteMixin._valueOf(lngString), lngDirection.encode('latin-1'),
+        ctypes.addressof(lat), ctypes.addressof(lon),
+    )
+    return given, lat.value, lon.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -862,19 +912,6 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getNmeaLatLong(*__, **_) -> Never:
-    """
-    Qt's 'bool QLocationUtils::getNmeaLatLong(const QByteArray &latString,
-    char latDirection, const QByteArray &lngString, char lngDirection, double
-    *lat, double *lon)': takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QLocationUtils.getNmeaLatLong' has no cute function yet. Qt's "
-        "'bool QLocationUtils::getNmeaLatLong(const QByteArray &latString, "
-        "char latDirection, const QByteArray &lngString, char lngDirection, "
-        "double *lat, double *lon)': takes a single letter as C has it.")
 
   @staticmethod
   def getSatInUseFromNmea(*__, **_) -> Never:

@@ -44,8 +44,9 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   Every function of Qt's QQuickAnchorAnimationPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickAnchorAnimationPrivate that Python can read are attributes, 3 in all:
-  'duration', 'easing', 'targets'; see the section 'NAMESPACE'.
+  QQuickAnchorAnimationPrivate that Python can read are attributes, 4 in all:
+  'interpolator', 'duration', 'easing', 'targets'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +54,9 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   - Qt's 'const QQuickAnchorAnimation *QQuickAnchorAnimationPrivate::q_func()
     const': takes in Python what 'QQuickAnchorAnimation
     *QQuickAnchorAnimationPrivate::q_func()' takes.
-  - Qt's 'reads the data member QVariantAnimation::Interpolator
-    QQuickAnchorAnimationPrivate::interpolator': gives a type Python has no
-    way to take yet.
+  - Qt's 'writes the data member QVariantAnimation::Interpolator
+    QQuickAnchorAnimationPrivate::interpolator': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -97,6 +98,7 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  interpolator = Field()
   duration = Field()
   easing = Field()
   targets = Field()
@@ -106,6 +108,18 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @interpolator.GET
+  def _getInterpolator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVariantAnimation::Interpolator
+    QQuickAnchorAnimationPrivate::interpolator'.
+    """
+    #  reads the data member QVariantAnimation::Interpolator
+    #      QQuickAnchorAnimationPrivate::interpolator
+    return self.uglySide.call(
+        'ritual_get_28QQuickAnchorAnimationPrivate12interpolator',
+    )
 
   @duration.GET
   def _getDuration(self) -> int:

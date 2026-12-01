@@ -1,0 +1,54 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticlemode",
+    "lblendparticle_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParticleDataC1Ev": [
+      "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData8position": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData8rotation": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData8rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData6center": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData6center": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData5color": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData3age": [
+      "float", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData3age": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData4size": [
+      "float", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData4size": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticleData12emitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData12emitterIndex": [
+      "nothing", "address", "int"
+    ]
+  }
+}

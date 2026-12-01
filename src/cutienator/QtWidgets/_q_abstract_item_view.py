@@ -18,7 +18,7 @@ from ..QtCore import Qt, QItemSelectionModel, QList, QObject
 from . import QAbstractItemDelegate, QAbstractScrollArea, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QEvent, QItemSelection
   from ..QtCore import QMetaObject, QModelIndex, QPoint, QRect, QSize
@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
+  QAbstractItemViewPrivate = WAIT['QAbstractItemViewPrivate']
   QDragEnterEvent = WAIT['QDragEnterEvent']
   QDragLeaveEvent = WAIT['QDragLeaveEvent']
   QDragMoveEvent = WAIT['QDragMoveEvent']
@@ -68,7 +69,7 @@ class QAbstractItemView(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QAbstractItemView that has a ritual and that Python
-  can call so far, 135 names in all: 'metaObject', 'tr', 'setModel', 'model',
+  can call so far, 139 names in all: 'metaObject', 'tr', 'setModel', 'model',
   'setSelectionModel', 'selectionModel', 'setItemDelegate', 'itemDelegate',
   'setSelectionMode', 'selectionMode', 'setSelectionBehavior',
   'selectionBehavior', 'currentIndex', 'rootIndex', 'setEditTriggers',
@@ -97,19 +98,19 @@ class QAbstractItemView(QAbstractScrollArea):
   'verticalScrollbarValueChanged', 'horizontalScrollbarValueChanged',
   'closeEditor', 'commitData', 'editorDestroyed', 'pressed', 'clicked',
   'doubleClicked', 'activated', 'entered', 'viewportEntered',
-  'iconSizeChanged', 'horizontalOffset', 'verticalOffset', 'isIndexHidden',
-  'setSelection', 'visualRegionForSelection', 'selectedIndexes',
-  'selectionCommand', 'startDrag', 'initViewItemOption',
-  'scheduleDelayedItemsLayout', 'executeDelayedItemsLayout',
-  'setDirtyRegion', 'scrollDirtyRegion', 'dirtyRegionOffset',
-  'startAutoScroll', 'stopAutoScroll', 'doAutoScroll', 'focusNextPrevChild',
-  'event', 'viewportEvent', 'mousePressEvent', 'mouseMoveEvent',
-  'mouseReleaseEvent', 'mouseDoubleClickEvent', 'dragEnterEvent',
-  'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'focusInEvent',
-  'focusOutEvent', 'keyPressEvent', 'resizeEvent', 'timerEvent',
-  'inputMethodEvent', 'eventFilter', 'viewportSizeHint', 'd_func'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'iconSizeChanged', 'moveCursor', 'horizontalOffset', 'verticalOffset',
+  'isIndexHidden', 'setSelection', 'visualRegionForSelection',
+  'selectedIndexes', 'selectionCommand', 'startDrag', 'initViewItemOption',
+  'state', 'setState', 'scheduleDelayedItemsLayout',
+  'executeDelayedItemsLayout', 'setDirtyRegion', 'scrollDirtyRegion',
+  'dirtyRegionOffset', 'startAutoScroll', 'stopAutoScroll', 'doAutoScroll',
+  'focusNextPrevChild', 'event', 'viewportEvent', 'mousePressEvent',
+  'mouseMoveEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
+  'dragEnterEvent', 'dragMoveEvent', 'dragLeaveEvent', 'dropEvent',
+  'focusInEvent', 'focusOutEvent', 'keyPressEvent', 'resizeEvent',
+  'timerEvent', 'inputMethodEvent', 'eventFilter', 'dropIndicatorPosition',
+  'viewportSizeHint', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,16 +121,6 @@ class QAbstractItemView(QAbstractScrollArea):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemView::~QAbstractItemView()': the destructor: Python
     never removes a C++ QAbstractItemView.
-  - Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
-    cursorAction, Qt::KeyboardModifiers modifiers)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
-  - Qt's 'State QAbstractItemView::state() const': gives the enum
-    'QAbstractItemView::State', whose class cannot be named here.
-  - Qt's 'void QAbstractItemView::setState(State state)': names the enum
-    'QAbstractItemView::State', whose class cannot be named here.
-  - Qt's 'DropIndicatorPosition QAbstractItemView::dropIndicatorPosition()
-    const': gives the enum 'QAbstractItemView::DropIndicatorPosition', whose
-    class cannot be named here.
   - Qt's 'const QAbstractItemViewPrivate *QAbstractItemView::d_func() const':
     takes in Python what 'QAbstractItemViewPrivate
     *QAbstractItemView::d_func()' takes.
@@ -137,9 +128,7 @@ class QAbstractItemView(QAbstractScrollArea):
   What has no ritual
   ------------------
 
-  6 of the 151 functions Qt declares: 2 not a gap; 2 the class is abstract,
-  so C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 2 forbidden.
+  4 of the 151 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -155,14 +144,27 @@ class QAbstractItemView(QAbstractScrollArea):
   - Qt tells when it has removed the C++ QAbstractItemView. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractItemView that has no cute function yet,
-    '__init__', 'dropIndicatorPosition', 'moveCursor', 'setState', 'state',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QAbstractItemView, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class CursorAction(CuteNum):
+    """
+    The enum 'QAbstractItemView::CursorAction' of Qt, with the 10 names Qt
+    gives in it.
+    """
+
+    MoveUp = Kee[int](0)
+    MoveDown = Kee[int](1)
+    MoveLeft = Kee[int](2)
+    MoveRight = Kee[int](3)
+    MoveHome = Kee[int](4)
+    MoveEnd = Kee[int](5)
+    MovePageUp = Kee[int](6)
+    MovePageDown = Kee[int](7)
+    MoveNext = Kee[int](8)
+    MovePrevious = Kee[int](9)
 
   class DragDropMode(CuteNum):
     """
@@ -175,6 +177,17 @@ class QAbstractItemView(QAbstractScrollArea):
     DropOnly = Kee[int](2)
     DragDrop = Kee[int](3)
     InternalMove = Kee[int](4)
+
+  class DropIndicatorPosition(CuteNum):
+    """
+    The enum 'QAbstractItemView::DropIndicatorPosition' of Qt, with the 4
+    names Qt gives in it.
+    """
+
+    OnItem = Kee[int](0)
+    AboveItem = Kee[int](1)
+    BelowItem = Kee[int](2)
+    OnViewport = Kee[int](3)
 
   class EditTrigger(CuteFlags):
     """
@@ -235,6 +248,20 @@ class QAbstractItemView(QAbstractScrollArea):
     ExtendedSelection = Kee[int](3)
     ContiguousSelection = Kee[int](4)
 
+  class State(CuteNum):
+    """
+    The enum 'QAbstractItemView::State' of Qt, with the 7 names Qt gives in
+    it.
+    """
+
+    NoState = Kee[int](0)
+    DraggingState = Kee[int](1)
+    DragSelectingState = Kee[int](2)
+    EditingState = Kee[int](3)
+    ExpandingState = Kee[int](4)
+    CollapsingState = Kee[int](5)
+    AnimatingState = Kee[int](6)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,6 +316,18 @@ class QAbstractItemView(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemView'
+  #  The signals Qt declares in QAbstractItemView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'pressed', 'clicked', 'doubleClicked', 'activated', 'entered',
+      'viewportEntered', 'iconSizeChanged',
+  )
+
+  #  What C++ makes a QAbstractItemView of, unasked, where a
+  #  QAbstractItemView is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QAbstractItemView is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractItemViewPrivate',)
 
   #  A C++ QAbstractItemView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -303,10 +342,6 @@ class QAbstractItemView(QAbstractScrollArea):
       'dataChanged': (
           'void QAbstractItemView::dataChanged(const QModelIndex &, const '
           'QModelIndex &, const QList<int> &)',
-      ),
-      'moveCursor': (
-          'QModelIndex QAbstractItemView::moveCursor(CursorAction, '
-          'Qt::KeyboardModifiers)',
       ),
       'selectedIndexes': (
           'QModelIndexList QAbstractItemView::selectedIndexes() const',
@@ -504,6 +539,15 @@ class QAbstractItemView(QAbstractScrollArea):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtCore:QObject'),
+           )),
+      ),
+      'moveCursor': (
+          ('_ZN17QAbstractItemView10moveCursorENS_12CursorActionE6QFlagsIN2'
+           'Qt16KeyboardModifierEE',
+           ('address', 'value', 'QtCore:QModelIndex'),
+           (
+               ('int', 'enum', 'QtWidgets:QAbstractItemView.CursorAction'),
+               ('int', 'flags', 'QtCore:Qt.KeyboardModifier'),
            )),
       ),
       'horizontalOffset': (
@@ -1493,6 +1537,24 @@ class QAbstractItemView(QAbstractScrollArea):
         ritual, self._valueOf(index), self._addressOf(event),
     ))
 
+  def state(self) -> State:
+    """
+    Calls Qt's 'State QAbstractItemView::state() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#state
+
+    Returns
+    -------
+
+    State
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'State(number)' gives.
+    """
+    #  State QAbstractItemView::state() const
+    return QAbstractItemView.State(self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView5stateEv',
+    ))
+
   def dirtyRegionOffset(self) -> QPoint:
     """
     Calls Qt's 'QPoint QAbstractItemView::dirtyRegionOffset() const'.
@@ -1512,6 +1574,27 @@ class QAbstractItemView(QAbstractScrollArea):
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
+
+  def dropIndicatorPosition(self) -> DropIndicatorPosition:
+    """
+    Calls Qt's 'DropIndicatorPosition
+    QAbstractItemView::dropIndicatorPosition() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemview.html#dropIndicatorPosition
+
+    Returns
+    -------
+
+    DropIndicatorPosition
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'DropIndicatorPosition(number)' gives.
+    """
+    #  DropIndicatorPosition QAbstractItemView::dropIndicatorPosition() const
+    return QAbstractItemView.DropIndicatorPosition(self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView21dropIndicatorPositionEv',
+    ))
 
   def viewportSizeHint(self) -> QSize:
     """
@@ -2167,6 +2250,24 @@ class QAbstractItemView(QAbstractScrollArea):
         self._valueOf(rect), command.value,
     )
 
+  @overload(State)
+  def setState(self, state: State) -> None:
+    """
+    Calls Qt's 'void QAbstractItemView::setState(State state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#setState
+
+    Parameters
+    ----------
+
+    state : State
+      Passed on as its number.
+    """
+    #  void QAbstractItemView::setState(State state)
+    self.uglySide.call(
+        'ritual_ZN17QAbstractItemView8setStateENS_5StateE', state.value,
+    )
+
   @overload(QRegion)
   def setDirtyRegion(self, region: QRegion) -> None:
     """
@@ -2201,26 +2302,64 @@ class QAbstractItemView(QAbstractScrollArea):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    - Qt's 'QAbstractItemView::QAbstractItemView(QWidget *parent)': the class
-      is abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
-    - Qt's 'QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate
-      &a0, QWidget *parent)': the class is abstract, so C++ cannot make one,
-      and the C++ class of ours does not fill in every function it leaves
-      open.
+    Notes what was given, for Qt's
+    'QAbstractItemView::QAbstractItemView(QWidget *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemview.html#QAbstractItemView
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractItemView.__init__' has no cute function yet. Qt's "
-        "'QAbstractItemView::QAbstractItemView(QWidget *parent)': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open. Qt's "
-        "'QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate "
-        "&a0, QWidget *parent)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+    #  QAbstractItemView::QAbstractItemView(QWidget *parent)
+    self._noteCreation(QAbstractItemView, lambda: Rituals.call(
+        'ritual_ZN17QAbstractItemViewC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QAbstractItemViewPrivate)
+  @overload(QAbstractItemViewPrivate, QWidget)
+  @overload(QAbstractItemViewPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractItemViewPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate &a0,
+    QWidget *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemview.html#QAbstractItemView
+
+    Parameters
+    ----------
+
+    dd : QAbstractItemViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate &a0,
+    #      QWidget *parent)
+    self._noteCreation(QAbstractItemView, lambda: Rituals.call(
+        'ritual_ZN17QAbstractItemViewC1ER24QAbstractItemViewPrivateP7QWidge'
+        't',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2512,12 +2651,13 @@ class QAbstractItemView(QAbstractScrollArea):
         self._valueOf(index),
     )
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def dataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void QAbstractItemView::dataChanged(const QModelIndex
@@ -2536,13 +2676,16 @@ class QAbstractItemView(QAbstractScrollArea):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_RK5QLi'
         'stIiE',
@@ -3027,6 +3170,43 @@ class QAbstractItemView(QAbstractScrollArea):
         'ritual_ZN17QAbstractItemView15iconSizeChangedERK5QSize',
         self._valueOf(size),
     )
+
+  @overload(CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      cursorAction: CursorAction,
+      modifiers: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
+    cursorAction, Qt::KeyboardModifiers modifiers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#moveCursor
+
+    Parameters
+    ----------
+
+    cursorAction : CursorAction
+      Passed on as its number.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QAbstractItemView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    address = self.uglySide.call(
+        'ritual_ZN17QAbstractItemView10moveCursorENS_12CursorActionE6QFlags'
+        'IN2Qt16KeyboardModifierEE',
+        cursorAction.value, modifiers.value,
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(Qt.DropActions)
   def startDrag(self, supportedActions: Qt.DropActions) -> None:
@@ -3607,56 +3787,6 @@ class QAbstractItemView(QAbstractScrollArea):
     address = self.uglySide.call('ritual_ZN17QAbstractItemView6d_funcEv')
     from . import QAbstractItemViewPrivate
     return QAbstractItemViewPrivate._cuteAt(address)
-
-  @staticmethod
-  def dropIndicatorPosition(*__, **_) -> Never:
-    """
-    Qt's 'DropIndicatorPosition QAbstractItemView::dropIndicatorPosition()
-    const': gives the enum 'QAbstractItemView::DropIndicatorPosition', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemView.dropIndicatorPosition' has no cute function "
-        "yet. Qt's 'DropIndicatorPosition "
-        "QAbstractItemView::dropIndicatorPosition() const': gives the enum "
-        "'QAbstractItemView::DropIndicatorPosition', whose class cannot be "
-        "named here.")
-
-  @staticmethod
-  def moveCursor(*__, **_) -> Never:
-    """
-    Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
-    cursorAction, Qt::KeyboardModifiers modifiers)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemView.moveCursor' has no cute function yet. Qt's "
-        "'QModelIndex QAbstractItemView::moveCursor(CursorAction "
-        "cursorAction, Qt::KeyboardModifiers modifiers)': names the enum "
-        "'QAbstractItemView::CursorAction', whose class cannot be named "
-        "here.")
-
-  @staticmethod
-  def setState(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractItemView::setState(State state)': names the enum
-    'QAbstractItemView::State', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemView.setState' has no cute function yet. Qt's 'void "
-        "QAbstractItemView::setState(State state)': names the enum "
-        "'QAbstractItemView::State', whose class cannot be named here.")
-
-  @staticmethod
-  def state(*__, **_) -> Never:
-    """
-    Qt's 'State QAbstractItemView::state() const': gives the enum
-    'QAbstractItemView::State', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemView.state' has no cute function yet. Qt's 'State "
-        "QAbstractItemView::state() const': gives the enum "
-        "'QAbstractItemView::State', whose class cannot be named here.")
 
 
 #  Qt's 'QList<QAbstractItemView *>': the list of QAbstractItemView, which

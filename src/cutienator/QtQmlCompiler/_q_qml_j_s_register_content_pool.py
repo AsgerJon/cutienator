@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -25,7 +26,7 @@ from ..QtCore import QList
 from . import QQmlJSRegisterContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QQmlJSMetaEnum, QQmlJSMetaProperty
 else:
@@ -34,6 +35,10 @@ else:
   #  see 'WAIT'.
   QQmlJSMetaEnum = WAIT['QQmlJSMetaEnum']
   QQmlJSMetaProperty = WAIT['QQmlJSMetaProperty']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
@@ -45,11 +50,11 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSRegisterContentPool that has a ritual and that
-  Python can call so far, 5 names in all: 'createProperty',
-  'createEnumeration', 'clone', 'setAllocationMode', 'clearTemporaries'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJSRegisterContentPool that Python can read are attributes, 1 in all:
-  'm_checkpoint'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'createProperty',
+  'createEnumeration', 'clone', 'setAllocationMode', 'clearTemporaries',
+  'create'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQmlJSRegisterContentPool that Python can read are
+  attributes, 1 in all: 'm_checkpoint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,16 +102,6 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     QQmlJSRegisterContentPool::generalizeType(QQmlJSRegisterContent content,
     const QQmlJSScope::ConstPtr &generalized)': names
     'QQmlJSScope::ConstPtr', which has no cute class yet.
-  - Qt's 'QQmlJSRegisterContentPrivate
-    *QQmlJSRegisterContentPool::clone(const QQmlJSRegisterContentPrivate
-    *from)': names 'QQmlJSRegisterContentPrivate', which has no cute class
-    yet.
-  - Qt's 'QQmlJSRegisterContentPrivate *QQmlJSRegisterContentPool::create()':
-    gives 'QQmlJSRegisterContentPrivate', which has no cute class yet.
-  - Qt's 'QQmlJSRegisterContentPrivate
-    *QQmlJSRegisterContentPool::create(QQmlJSRegisterContent scope,
-    ContentVariant variant)': gives 'QQmlJSRegisterContentPrivate', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -125,10 +120,10 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJSRegisterContentPool.
   - Each name of Qt's QQmlJSRegisterContentPool that has no cute function
-    yet, 'adjustType', 'castTo', 'create', 'createConversion',
-    'createImportNamespace', 'createMethod', 'createMethodCall',
-    'createType', 'generalizeType', 'storeType', 'storedIn', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'adjustType', 'castTo', 'createConversion', 'createImportNamespace',
+    'createMethod', 'createMethodCall', 'createType', 'generalizeType',
+    'storeType', 'storedIn', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSRegisterContentPool, each a class in
@@ -143,6 +138,171 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
 
     Permanent = Kee[int](0)
     Temporary = Kee[int](1)
+
+  #  The classes Qt writes inside QQmlJSRegisterContentPool, each a class in
+  #  here as in C++.
+
+  class Deleter(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSRegisterContentPool::Deleter: a plain Python
+    object standing in front of one C++ QQmlJSRegisterContentPool::Deleter.
+
+    C++ hands a QQmlJSRegisterContentPool::Deleter around as a copy, so every
+    C++ QQmlJSRegisterContentPool::Deleter behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSRegisterContentPool::Deleter yet. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSRegisterContentPool::Deleter::~Deleter()': the destructor:
+      Python removes its C++ QQmlJSRegisterContentPool::Deleter by it, and
+      has no other use for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 4 functions Qt declares: 1 a template.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSRegisterContentPool::Deleter is created at the first use,
+      not by 'QQmlJSRegisterContentPool::Deleter(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSRegisterContentPool::Deleter back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlJSRegisterContentPool::Deleter.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSRegisterContentPool::Deleter'
+
+    #  Qt's '~QQmlJSRegisterContentPool::Deleter()'. Naming it makes this a
+    #  value class: Python owns every C++ QQmlJSRegisterContentPool::Deleter
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN25QQmlJSRegisterContentPool7DeleterD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Deleter:
+      """
+      Gives a new QQmlJSRegisterContentPool::Deleter made by Qt's copy
+      constructor: a C++ QQmlJSRegisterContentPool::Deleter of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSRegisterContentPool.Deleter(self)
+
+    def __deepcopy__(self, memo: dict) -> Deleter:
+      """As '__copy__': C++ copies a QQmlJSRegisterContentPool::Deleter whole."""
+      return QQmlJSRegisterContentPool.Deleter(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSRegisterContentPool::Deleter::Deleter()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsregistercontentpool-deleter.html#Deleter
+      """
+      #  QQmlJSRegisterContentPool::Deleter::Deleter()
+      self._noteCreation(
+          QQmlJSRegisterContentPool.Deleter, lambda: Rituals.call(
+              'ritual_ZN25QQmlJSRegisterContentPool7DeleterC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSRegisterContentPool.Deleter) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSRegisterContentPool::Deleter::Deleter(const
+      QQmlJSRegisterContentPool::Deleter &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsregistercontentpool-deleter.html#Deleter
+
+      Parameters
+      ----------
+
+      other : QQmlJSRegisterContentPool.Deleter
+        Passed on as a value: Qt reads the C++
+        QQmlJSRegisterContentPool::Deleter, which stays Python's own.
+      """
+      #  QQmlJSRegisterContentPool::Deleter::Deleter(const
+      #      QQmlJSRegisterContentPool::Deleter &other)
+      self._noteCreation(
+          QQmlJSRegisterContentPool.Deleter, lambda: Rituals.call(
+              'ritual_ZN25QQmlJSRegisterContentPool7DeleterC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,6 +581,40 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     )
     return QQmlJSRegisterContent._cuteOwning(address)
 
+  @overload(int)
+  @overload(NoneType)
+  def clone(self, from_: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlJSRegisterContentPrivate
+    *QQmlJSRegisterContentPool::clone(const QQmlJSRegisterContentPrivate
+    *from)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsregistercontentpool.html#clone
+
+    Parameters
+    ----------
+
+    from_ : Optional[int]
+      The address of a 'QQmlJSRegisterContentPrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlJSRegisterContentPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQmlJSRegisterContentPrivate *QQmlJSRegisterContentPool::clone(const
+    #      QQmlJSRegisterContentPrivate *from)
+    return self.uglySide.call(
+        'ritual_ZN25QQmlJSRegisterContentPool5cloneEPK28QQmlJSRegisterConte'
+        'ntPrivate',
+        from_,
+    )
+
   def clearTemporaries(self) -> None:
     """
     Calls Qt's 'void QQmlJSRegisterContentPool::clearTemporaries()'.
@@ -431,6 +625,67 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     #  void QQmlJSRegisterContentPool::clearTemporaries()
     self.uglySide.call(
         'ritual_ZN25QQmlJSRegisterContentPool16clearTemporariesEv',
+    )
+
+  @overload()
+  def create(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlJSRegisterContentPrivate
+    *QQmlJSRegisterContentPool::create()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsregistercontentpool.html#create
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlJSRegisterContentPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQmlJSRegisterContentPrivate *QQmlJSRegisterContentPool::create()
+    return self.uglySide.call(
+        'ritual_ZN25QQmlJSRegisterContentPool6createEv',
+    )
+
+  @overload(QQmlJSRegisterContent, QQmlJSRegisterContent.ContentVariant)
+  def create(
+      self,
+      scope: QQmlJSRegisterContent,
+      variant: QQmlJSRegisterContent.ContentVariant,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlJSRegisterContentPrivate
+    *QQmlJSRegisterContentPool::create(QQmlJSRegisterContent scope,
+    ContentVariant variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsregistercontentpool.html#create
+
+    Parameters
+    ----------
+
+    scope : QQmlJSRegisterContent
+      Passed on as a value: Qt reads the C++ QQmlJSRegisterContent, which
+      stays Python's own.
+
+    variant : QQmlJSRegisterContent.ContentVariant
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlJSRegisterContentPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQmlJSRegisterContentPrivate
+    #      *QQmlJSRegisterContentPool::create(QQmlJSRegisterContent scope,
+    #      ContentVariant variant)
+    return self.uglySide.call(
+        'ritual_ZN25QQmlJSRegisterContentPool6createE21QQmlJSRegisterConten'
+        'tNS0_14ContentVariantE',
+        self._valueOf(scope), variant.value,
     )
 
   @staticmethod
@@ -461,27 +716,6 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
         "QQmlJSRegisterContentPool::castTo(QQmlJSRegisterContent content, "
         "const QQmlJSScope::ConstPtr &newContainedType)': names "
         "'QQmlJSScope::ConstPtr', which has no cute class yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    - Qt's 'QQmlJSRegisterContentPrivate
-      *QQmlJSRegisterContentPool::create()': gives
-      'QQmlJSRegisterContentPrivate', which has no cute class yet.
-    - Qt's 'QQmlJSRegisterContentPrivate
-      *QQmlJSRegisterContentPool::create(QQmlJSRegisterContent scope,
-      ContentVariant variant)': gives 'QQmlJSRegisterContentPrivate', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSRegisterContentPool.create' has no cute function yet. Qt's "
-        "'QQmlJSRegisterContentPrivate "
-        "*QQmlJSRegisterContentPool::create()': gives "
-        "'QQmlJSRegisterContentPrivate', which has no cute class yet. Qt's "
-        "'QQmlJSRegisterContentPrivate "
-        "*QQmlJSRegisterContentPool::create(QQmlJSRegisterContent scope, "
-        "ContentVariant variant)': gives 'QQmlJSRegisterContentPrivate', "
-        "which has no cute class yet.")
 
   @staticmethod
   def createConversion(*__, **_) -> Never:

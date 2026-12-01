@@ -12,6 +12,7 @@ QV4::Heap::Sequence binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaSequence, QMetaType, QVariant
 else:
@@ -51,9 +52,10 @@ class Sequence(QV4.Heap.ReferenceObject):
   -----------
 
   Every function of Qt's QV4::Heap::Sequence that has a ritual and that
-  Python can call so far, 12 names in all: 'detached', 'destroy',
-  'isStoredInline', 'isReadOnly', 'setVariant', 'toVariant', 'listType',
-  'valueMetaType', 'metaSequence', 'initTypes', 'loadReference',
+  Python can call so far, 16 names in all: 'init', 'detached', 'destroy',
+  'storagePointer', 'isStoredInline', 'isReadOnly', 'setVariant',
+  'toVariant', 'listType', 'valueMetaType', 'metaSequence', 'initTypes',
+  'createElementWrappers', 'createInlineStorage', 'loadReference',
   'storeReference'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
   QV4::Heap::Sequence that Python can read are attributes, 2 in all:
@@ -62,26 +64,13 @@ class Sequence(QV4.Heap.ReferenceObject):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QV4::Heap::Sequence::init(QMetaType listType, QMetaSequence
-    metaSequence, const void *container)': names 'void', which has no cute
-    class yet.
-  - Qt's 'void QV4::Heap::Sequence::init(QMetaType listType, QMetaSequence
-    metaSequence, const void *container, Object *object, int propertyIndex,
-    Heap::ReferenceObject::Flags flags)': names 'void', which has no cute
-    class yet.
-  - Qt's 'void *QV4::Heap::Sequence::storagePointer()': gives 'void', which
-    has no cute class yet.
-  - Qt's 'const void *QV4::Heap::Sequence::storagePointer() const': gives
-    'void', which has no cute class yet.
-  - Qt's 'void QV4::Heap::Sequence::createInlineStorage(const void
-    *container)': names 'void', which has no cute class yet.
+  - Qt's 'const void *QV4::Heap::Sequence::storagePointer() const': takes in
+    Python what 'void *QV4::Heap::Sequence::storagePointer()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  1 of the 19 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -94,10 +83,6 @@ class Sequence(QV4.Heap.ReferenceObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::Sequence.
-  - Each name of Qt's QV4::Heap::Sequence that has no cute function yet,
-    '__init__', 'createElementWrappers', 'createInlineStorage',
-    'storagePointer', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,18 +314,6 @@ class Sequence(QV4.Heap.ReferenceObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::Sequence::Sequence()': the compiler refuses its ritual
-    as it would be written here: call to deleted function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.Sequence.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::Sequence::Sequence()': the compiler refuses its ritual "
-        "as it would be written here: call to deleted function 'operator "
-        "new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,6 +333,106 @@ class Sequence(QV4.Heap.ReferenceObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QMetaType, QMetaSequence, builtins.object)
+  def init(
+      self,
+      listType: QMetaType,
+      metaSequence: QMetaSequence,
+      container: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::Sequence::init(QMetaType listType,
+    QMetaSequence metaSequence, const void *container)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-sequence.html#init
+
+    Parameters
+    ----------
+
+    listType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaSequence : QMetaSequence
+      Passed on as a value: Qt reads the C++ QMetaSequence, which stays
+      Python's own.
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QV4::Heap::Sequence::init(QMetaType listType, QMetaSequence
+    #      metaSequence, const void *container)
+    container = self._memoryOf(container, None, False)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap8Sequence4initE9QMetaType13QMetaSequencePKv',
+        self._valueOf(listType), self._valueOf(metaSequence), container[0],
+    )
+
+  @overload(
+      QMetaType, QMetaSequence, builtins.object, QV4.Heap.Object, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      QMetaType, QMetaSequence, builtins.object, NoneType, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  def init(
+      self,
+      listType: QMetaType,
+      metaSequence: QMetaSequence,
+      container: object,
+      object: Optional[QV4.Heap.Object],
+      propertyIndex: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::Sequence::init(QMetaType listType,
+    QMetaSequence metaSequence, const void *container, Object *object, int
+    propertyIndex, Heap::ReferenceObject::Flags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-sequence.html#init
+
+    Parameters
+    ----------
+
+    listType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaSequence : QMetaSequence
+      Passed on as a value: Qt reads the C++ QMetaSequence, which stays
+      Python's own.
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    object : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    propertyIndex : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  void QV4::Heap::Sequence::init(QMetaType listType, QMetaSequence
+    #      metaSequence, const void *container, Object *object, int
+    #      propertyIndex, Heap::ReferenceObject::Flags flags)
+    container = self._memoryOf(container, None, False)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap8Sequence4initE9QMetaType13QMetaSequencePKvPNS0_'
+        '6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE',
+        self._valueOf(listType), self._valueOf(metaSequence), container[0],
+        self._addressOf(object), propertyIndex, flags.value,
+    )
 
   def detached(self) -> Optional[Sequence]:
     """
@@ -386,6 +459,25 @@ class Sequence(QV4.Heap.ReferenceObject):
     """
     #  void QV4::Heap::Sequence::destroy()
     self.uglySide.call('ritual_ZN3QV44Heap8Sequence7destroyEv')
+
+  def storagePointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::Heap::Sequence::storagePointer()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-sequence.html#storagePointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::Heap::Sequence::storagePointer()
+    return self.uglySide.call(
+        'ritual_ZN3QV44Heap8Sequence14storagePointerEv',
+    )
 
   @overload(QMetaType, QMetaSequence)
   def initTypes(
@@ -417,6 +509,55 @@ class Sequence(QV4.Heap.ReferenceObject):
         self._valueOf(listType), self._valueOf(metaSequence),
     )
 
+  @overload(builtins.object)
+  def createElementWrappers(self, container: object) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::Sequence::createElementWrappers(const void
+    *container)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-sequence.html#createElementWrappers
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QV4::Heap::Sequence::createElementWrappers(const void *container)
+    container = self._memoryOf(container, None, False)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap8Sequence21createElementWrappersEPKv',
+        container[0],
+    )
+
+  @overload(builtins.object)
+  def createInlineStorage(self, container: object) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::Sequence::createInlineStorage(const void
+    *container)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-sequence.html#createInlineStorage
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QV4::Heap::Sequence::createInlineStorage(const void *container)
+    container = self._memoryOf(container, None, False)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap8Sequence19createInlineStorageEPKv', container[0],
+    )
+
   def loadReference(self) -> bool:
     """
     Calls Qt's 'bool QV4::Heap::Sequence::loadReference()'.
@@ -438,44 +579,3 @@ class Sequence(QV4.Heap.ReferenceObject):
     return self.uglySide.call(
         'ritual_ZN3QV44Heap8Sequence14storeReferenceEv',
     )
-
-  @staticmethod
-  def createElementWrappers(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Heap::Sequence::createElementWrappers(const void
-    *container)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'generateWarning'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.Sequence.createElementWrappers' has no cute function "
-        "yet. Qt's 'void QV4::Heap::Sequence::createElementWrappers(const "
-        "void *container)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'generateWarning'.")
-
-  @staticmethod
-  def createInlineStorage(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Heap::Sequence::createInlineStorage(const void
-    *container)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.Sequence.createInlineStorage' has no cute function yet. "
-        "Qt's 'void QV4::Heap::Sequence::createInlineStorage(const void "
-        "*container)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def storagePointer(*__, **_) -> Never:
-    """
-    - Qt's 'void *QV4::Heap::Sequence::storagePointer()': gives 'void', which
-      has no cute class yet.
-    - Qt's 'const void *QV4::Heap::Sequence::storagePointer() const': gives
-      'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.Sequence.storagePointer' has no cute function yet. Qt's "
-        "'void *QV4::Heap::Sequence::storagePointer()': gives 'void', which "
-        "has no cute class yet. Qt's 'const void "
-        "*QV4::Heap::Sequence::storagePointer() const': gives 'void', which "
-        "has no cute class yet.")

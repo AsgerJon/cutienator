@@ -134,6 +134,9 @@ class QQuickMediaPlayer(QMediaPlayer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMediaPlayer'
+  #  The signals Qt declares in QQuickMediaPlayer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('autoPlayChanged',)
 
   #  What C++ makes a QQuickMediaPlayer of, unasked, where a
   #  QQuickMediaPlayer is taken: the one argument of each constructor Qt does

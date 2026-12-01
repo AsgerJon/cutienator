@@ -139,6 +139,12 @@ class QAbstractOAuthReplyHandler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractOAuthReplyHandler'
+  #  The signals Qt declares in QAbstractOAuthReplyHandler, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'callbackReceived', 'tokensReceived', 'tokenRequestErrorOccurred',
+      'replyDataReceived', 'callbackDataReceived',
+  )
 
   #  What C++ makes a QAbstractOAuthReplyHandler of, unasked, where a
   #  QAbstractOAuthReplyHandler is taken: the one argument of each

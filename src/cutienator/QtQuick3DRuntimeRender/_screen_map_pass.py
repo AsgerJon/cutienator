@@ -62,8 +62,7 @@ class ScreenMapPass(QSSGRenderPass):
 
   4 of the 7 functions Qt declares: 3 leans on 'vtable for SkyboxPass', which
   Qt's source does not mark for use from outside Qt and has no code for that
-  could be taken; 1 Qt's library has no name for it, and its code in Qt's
-  source does not compile apart from its file.
+  could be taken; 1 leans on 'SkyboxPass.
 
   What to expect
   --------------

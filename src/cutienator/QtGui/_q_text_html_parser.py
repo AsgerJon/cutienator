@@ -54,18 +54,18 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextHtmlParser that has a ritual and that Python
-  can call so far, 32 names in all: 'at', '__getitem__', 'count', 'last',
+  can call so far, 33 names in all: 'at', '__getitem__', 'count', 'last',
   'depth', 'topMargin', 'bottomMargin', 'leftMargin', 'rightMargin',
   'topPadding', 'bottomPadding', 'leftPadding', 'rightPadding',
   'tableCellBorder', 'tableCellBorderStyle', 'tableCellBorderBrush',
   'dumpHtml', 'lookupElement', 'parseEntity', 'newNode', 'parseCloseTag',
   'parseExclamationTag', 'parseWord', 'resolveParent', 'resolveNode',
-  'parseAttributes', 'eatSpace', 'hasPrefix', 'margin',
+  'parseAttributes', 'applyAttributes', 'eatSpace', 'hasPrefix', 'margin',
   'declarationsForNode', 'resolveStyleSheetImports', 'importStyleSheet'. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QTextHtmlParser that Python can read are attributes, 7 in all:
-  'nodes', 'txt', 'pos', 'len', 'textEditMode', 'inlineStyleSheets',
-  'resourceProvider'; see the section 'NAMESPACE'.
+  Qt's QTextHtmlParser that Python can read are attributes, 8 in all:
+  'nodes', 'txt', 'pos', 'len', 'textEditMode', 'externalStyleSheets',
+  'inlineStyleSheets', 'resourceProvider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,9 +79,9 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 41 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QTextHtmlParser.
+  3 of the 41 functions Qt declares: 2 leans on 'QTextHtmlParser; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -96,8 +96,8 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextHtmlParser back gives a copy the ritual made for
     Python, in a new cute QTextHtmlParser.
   - Each name of Qt's QTextHtmlParser that has no cute function yet,
-    'applyAttributes', 'nodeIsChildOf', 'parse', 'parseTag', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'nodeIsChildOf', 'parse', 'parseTag', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextHtmlParser, each a class in here as in
@@ -113,6 +113,278 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     MarginRight = Kee[int](1)
     MarginBottom = Kee[int](2)
     MarginLeft = Kee[int](3)
+
+  #  The classes Qt writes inside QTextHtmlParser, each a class in here as in
+  #  C++.
+
+  class ExternalStyleSheet(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QTextHtmlParser::ExternalStyleSheet: a plain Python
+    object standing in front of one C++ QTextHtmlParser::ExternalStyleSheet.
+
+    C++ hands a QTextHtmlParser::ExternalStyleSheet around as a copy, so
+    every C++ QTextHtmlParser::ExternalStyleSheet behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QTextHtmlParser::ExternalStyleSheet yet. It can be
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QTextHtmlParser::ExternalStyleSheet that Python can read are attributes,
+    2 in all: 'url', 'sheet'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QTextHtmlParser::ExternalStyleSheet::~ExternalStyleSheet()': the
+      destructor: Python removes its C++ QTextHtmlParser::ExternalStyleSheet
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QTextHtmlParser::ExternalStyleSheet is created at the first
+      use, not by 'QTextHtmlParser::ExternalStyleSheet(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QTextHtmlParser::ExternalStyleSheet back gives a
+      copy the ritual made for Python, in a new cute
+      QTextHtmlParser::ExternalStyleSheet.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QTextHtmlParser::ExternalStyleSheet'
+
+    #  Qt's '~QTextHtmlParser::ExternalStyleSheet()'. Naming it makes this a
+    #  value class: Python owns every C++ QTextHtmlParser::ExternalStyleSheet
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QTextHtmlParser18ExternalStyleSheetD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QTextHtmlParser::ExternalStyleSheet, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    url = Field()
+    sheet = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @url.GET
+    def _getUrl(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QTextHtmlParser::ExternalStyleSheet::url'.
+      """
+      #  reads the data member QString
+      #      QTextHtmlParser::ExternalStyleSheet::url
+      return self.uglySide.call(
+          'ritual_get_15QTextHtmlParser18ExternalStyleSheet3url',
+      )
+
+    @sheet.GET
+    def _getSheet(self) -> QCss.StyleSheet:
+      """
+      Reads Qt's data member 'QCss::StyleSheet
+      QTextHtmlParser::ExternalStyleSheet::sheet' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QTextHtmlParser::ExternalStyleSheet. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QCss::StyleSheet
+      #      QTextHtmlParser::ExternalStyleSheet::sheet
+      address = self.uglySide.call(
+          'ritual_get_15QTextHtmlParser18ExternalStyleSheet5sheet',
+      )
+      return QCss.StyleSheet._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @url.SET
+    def _setUrl(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QTextHtmlParser::ExternalStyleSheet::url'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('url', value, str)
+      #  writes the data member QString
+      #      QTextHtmlParser::ExternalStyleSheet::url
+      self.uglySide.call(
+          'ritual_set_15QTextHtmlParser18ExternalStyleSheet3url', value,
+      )
+
+    @sheet.SET
+    def _setSheet(self, value: QCss.StyleSheet) -> None:
+      """
+      Writes Qt's data member 'QCss::StyleSheet
+      QTextHtmlParser::ExternalStyleSheet::sheet'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCss.StyleSheet):
+        raise TypeException('sheet', value, QCss.StyleSheet)
+      #  writes the data member QCss::StyleSheet
+      #      QTextHtmlParser::ExternalStyleSheet::sheet
+      self.uglySide.call(
+          'ritual_set_15QTextHtmlParser18ExternalStyleSheet5sheet',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExternalStyleSheet:
+      """
+      Gives a new QTextHtmlParser::ExternalStyleSheet made by Qt's copy
+      constructor: a C++ QTextHtmlParser::ExternalStyleSheet of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QTextHtmlParser.ExternalStyleSheet(self)
+
+    def __deepcopy__(self, memo: dict) -> ExternalStyleSheet:
+      """As '__copy__': C++ copies a QTextHtmlParser::ExternalStyleSheet whole."""
+      return QTextHtmlParser.ExternalStyleSheet(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtexthtmlparser-externalstylesheet.html
+      """
+      #  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet()
+      self._noteCreation(
+          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.call(
+              'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1Ev',
+          ))
+
+    @overload(str, WAIT['QCss.StyleSheet'])
+    def __init__(self, _url: str, _sheet: QCss.StyleSheet) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet(const QString
+      &_url, const QCss::StyleSheet &_sheet)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtexthtmlparser-externalstylesheet.html
+
+      Parameters
+      ----------
+
+      _url : str
+        Passed on as it is: a QString is made of it for the call.
+
+      _sheet : QCss.StyleSheet
+        Passed on as a value: Qt reads the C++ QCss::StyleSheet, which stays
+        Python's own.
+      """
+      #  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet(const
+      #      QString &_url, const QCss::StyleSheet &_sheet)
+      self._noteCreation(
+          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.call(
+              'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1ERK7QStringR'
+              'KN4QCss10StyleSheetE',
+              _url, self._valueOf(_sheet),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QTextHtmlParser.ExternalStyleSheet) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet(const
+      QTextHtmlParser::ExternalStyleSheet &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtexthtmlparser-externalstylesheet.html
+
+      Parameters
+      ----------
+
+      other : QTextHtmlParser.ExternalStyleSheet
+        Passed on as a value: Qt reads the C++
+        QTextHtmlParser::ExternalStyleSheet, which stays Python's own.
+      """
+      #  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet(const
+      #      QTextHtmlParser::ExternalStyleSheet &other)
+      self._noteCreation(
+          QTextHtmlParser.ExternalStyleSheet, lambda: Rituals.call(
+              'ritual_ZN15QTextHtmlParser18ExternalStyleSheetC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QTextHtmlParser::ExternalStyleSheet>': the list of
+  #  QTextHtmlParser::ExternalStyleSheet, which 'QList[ExternalStyleSheet]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QTextHtmlParser::ExternalStyleSheet.
+  QList.createKind(
+      ExternalStyleSheet, 'value',
+      make='ritual_list_make_QTextHtmlParser__ExternalStyleSheet',
+      add='ritual_list_add_QTextHtmlParser__ExternalStyleSheet',
+      size='ritual_list_size_QTextHtmlParser__ExternalStyleSheet',
+      at='ritual_list_at_QTextHtmlParser__ExternalStyleSheet',
+      drop='ritual_list_drop_QTextHtmlParser__ExternalStyleSheet',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +479,7 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   pos = Field()
   len = Field()
   textEditMode = Field()
+  externalStyleSheets = Field()
   inlineStyleSheets = Field()
   resourceProvider = Field()
 
@@ -261,6 +534,21 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member bool QTextHtmlParser::textEditMode
     return self.uglySide.call('ritual_get_15QTextHtmlParser12textEditMode')
+
+  @externalStyleSheets.GET
+  def _getExternalStyleSheets(self) -> QList[ExternalStyleSheet]:
+    """
+    Reads Qt's data member 'QList<QTextHtmlParser::ExternalStyleSheet>
+    QTextHtmlParser::externalStyleSheets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextHtmlParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ExternalStyleSheet>
+    #      QTextHtmlParser::externalStyleSheets
+    address = self.uglySide.call(
+        'ritual_get_15QTextHtmlParser19externalStyleSheets',
+    )
+    return QList[QTextHtmlParser.ExternalStyleSheet]._cuteInside(address, self)
 
   @inlineStyleSheets.GET
   def _getInlineStyleSheets(self) -> QList[QCss.StyleSheet]:
@@ -717,6 +1005,28 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     #  writes the data member bool QTextHtmlParser::textEditMode
     self.uglySide.call('ritual_set_15QTextHtmlParser12textEditMode', value)
 
+  @externalStyleSheets.SET
+  def _setExternalStyleSheets(
+      self,
+      value: QList[ExternalStyleSheet],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QTextHtmlParser::ExternalStyleSheet>
+    QTextHtmlParser::externalStyleSheets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextHtmlParser.ExternalStyleSheet](value)
+    if not isinstance(value, QList[QTextHtmlParser.ExternalStyleSheet]):
+      raise TypeException(
+          'externalStyleSheets', value, QList[QTextHtmlParser.ExternalStyleSheet])
+    #  writes the data member QList<ExternalStyleSheet>
+    #      QTextHtmlParser::externalStyleSheets
+    self.uglySide.call(
+        'ritual_set_15QTextHtmlParser19externalStyleSheets',
+        self._valueOf(value),
+    )
+
   @inlineStyleSheets.SET
   def _setInlineStyleSheets(self, value: QList[QCss.StyleSheet]) -> None:
     """
@@ -974,6 +1284,29 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     )
     return QStringList._cuteOwning(address)
 
+  @overload(QStringList)
+  def applyAttributes(self, attributes: QStringList) -> None:
+    """
+    Calls Qt's 'void QTextHtmlParser::applyAttributes(const QStringList
+    &attributes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlparser.html#applyAttributes
+
+    Parameters
+    ----------
+
+    attributes : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTextHtmlParser::applyAttributes(const QStringList &attributes)
+    self.uglySide.call(
+        'ritual_ZN15QTextHtmlParser15applyAttributesERK5QListI7QStringE',
+        self._valueOf(attributes),
+    )
+
   def eatSpace(self) -> None:
     """
     Calls Qt's 'void QTextHtmlParser::eatSpace()'.
@@ -1025,21 +1358,6 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QTextHtmlParser16importStyleSheetERK7QString', href,
     )
-
-  @staticmethod
-  def applyAttributes(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlParser::applyAttributes(const QStringList
-    &attributes)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'setFloatAttribute'.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlParser.applyAttributes' has no cute function yet. Qt's "
-        "'void QTextHtmlParser::applyAttributes(const QStringList "
-        "&attributes)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'setFloatAttribute'.")
 
   @staticmethod
   def nodeIsChildOf(*__, **_) -> Never:

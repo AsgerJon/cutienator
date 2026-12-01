@@ -15,14 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
@@ -38,26 +44,12 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   -----------
 
   Every function of Qt's QQmlJS::AST::FieldMemberExpression that has a ritual
-  and that Python can call so far, 2 names in all: 'firstSourceLocation',
-  'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlJS::AST::FieldMemberExpression that Python can read are attributes, 4
-  in all: 'name', 'dotToken', 'identifierToken', 'isOptional'; see the
-  section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's
-    'QQmlJS::AST::FieldMemberExpression::FieldMemberExpression(ExpressionNode
-    *b, QStringView n)': names 'QQmlJS::AST::ExpressionNode', which has no
-    cute class yet.
-  - Qt's 'void QQmlJS::AST::FieldMemberExpression::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::FieldMemberExpression::base': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  and that Python can call so far, 3 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::FieldMemberExpression that Python can read are attributes, 5
+  in all: 'base', 'name', 'dotToken', 'identifierToken', 'isOptional'; see
+  the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -70,9 +62,6 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::FieldMemberExpression.
-  - Each name of Qt's QQmlJS::AST::FieldMemberExpression that has no cute
-    function yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +91,7 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  base = Field()
   name = Field()
   dotToken = Field()
   identifierToken = Field()
@@ -112,6 +102,19 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.GET
+  def _getBase(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::FieldMemberExpression::base'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::FieldMemberExpression::base
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21FieldMemberExpression4base',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @name.GET
   def _getName(self) -> str:
@@ -226,6 +229,22 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @base.SET
+  def _setBase(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::FieldMemberExpression::base'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException('base', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::FieldMemberExpression::base
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21FieldMemberExpression4base',
+        self._addressOf(value),
+    )
+
   @name.SET
   def _setName(self, value: str) -> None:
     """
@@ -300,20 +319,45 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode, str)
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str)
+  @overload(NoneType, QQmlJS.AST.ExpressionNode, str)
+  @overload(NoneType, NoneType, str)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      b: Optional[QQmlJS.AST.ExpressionNode],
+      n: str,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QQmlJS::AST::FieldMemberExpression::FieldMemberExpression(ExpressionNode
-    *b, QStringView n)': names 'QQmlJS::AST::ExpressionNode', which has no
-    cute class yet.
+    *b, QStringView n)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-fieldmemberexpression.html
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    b : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    n : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.FieldMemberExpression.__init__' has no cute function "
-        "yet. Qt's "
-        "'QQmlJS::AST::FieldMemberExpression::FieldMemberExpression(Expressi"
-        "onNode *b, QStringView n)': names 'QQmlJS::AST::ExpressionNode', "
-        "which has no cute class yet.")
+    #  QQmlJS::AST::FieldMemberExpression::FieldMemberExpression(
+    #      ExpressionNode *b, QStringView n)
+    self._noteCreation(FieldMemberExpression, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST21FieldMemberExpressionC1EPNS0_14ExpressionNod'
+        'eE11QStringView',
+        self._addressOf(pool), self._addressOf(b), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,16 +379,29 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::FieldMemberExpression::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+    Calls Qt's 'void QQmlJS::AST::FieldMemberExpression::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-fieldmemberexpression.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.FieldMemberExpression.accept0' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlJS::AST::FieldMemberExpression::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")
+    #  void QQmlJS::AST::FieldMemberExpression::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST21FieldMemberExpression7accept0EPNS0_11BaseVis'
+        'itorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST21FieldMemberExpression7accept0EPNS0_11B'
+          'aseVisitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

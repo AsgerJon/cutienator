@@ -348,9 +348,15 @@ bool ritual_ZNK16QHttp2Connection11isGoingAwayEv(
 
 //  std::optional<quint32> QHttp2Connection::lastGoAwayStreamID() const
 extern "C" Q_DECL_EXPORT
-std::optional<quint32> *ritual_ZNK16QHttp2Connection18lastGoAwayStreamIDEv(
+unsigned long long *ritual_ZNK16QHttp2Connection18lastGoAwayStreamIDEv(
     const QHttp2Connection *self) {
-  return new std::optional<quint32>(self->lastGoAwayStreamID());
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint32> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->lastGoAwayStreamID());
 }
 
 //  quint32 QHttp2Connection::maxConcurrentStreams() const

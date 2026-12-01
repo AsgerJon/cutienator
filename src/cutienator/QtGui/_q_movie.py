@@ -49,8 +49,8 @@ class QMovie(QObject):
   -----------
 
   Every function of Qt's QMovie that has a ritual and that Python can call so
-  far, 40 names in all: 'metaObject', 'tr', 'supportedFormats', 'setDevice',
-  'device', 'setFileName', 'fileName', 'setFormat', 'format',
+  far, 41 names in all: 'metaObject', 'tr', 'd_func', 'supportedFormats',
+  'setDevice', 'device', 'setFileName', 'fileName', 'setFormat', 'format',
   'setBackgroundColor', 'backgroundColor', 'state', 'frameRect',
   'currentImage', 'currentPixmap', 'isValid', 'lastError', 'lastErrorString',
   'jumpToFrame', 'loopCount', 'frameCount', 'nextFrameDelay',
@@ -66,16 +66,16 @@ class QMovie(QObject):
     workings.
   - Qt's 'int QMovie::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'QMoviePrivate *QMovie::d_func()': gives 'QMoviePrivate', which has
-    no cute class yet.
-  - Qt's 'const QMoviePrivate *QMovie::d_func() const': gives
-    'QMoviePrivate', which has no cute class yet.
+  - Qt's 'const QMoviePrivate *QMovie::d_func() const': takes in Python what
+    'QMoviePrivate *QMovie::d_func()' takes.
   - Qt's 'QMovie::~QMovie()': the destructor: Python never removes a C++
     QMovie.
-  - Qt's 'QBindable<int> QMovie::bindableSpeed()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<int> QMovie::bindableSpeed()': gives a binding of Qt's
+    properties, 'QBindable<int>', which has no cute class: the property is
+    read and written by its own getter and setter.
+  - Qt's 'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a binding
+    of Qt's properties, 'QBindable<QMovie::CacheMode>', which has no cute
+    class: the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -191,6 +191,12 @@ class QMovie(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMovie'
+  #  The signals Qt declares in QMovie, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'started', 'resized', 'updated', 'stateChanged', 'error', 'finished',
+      'frameChanged',
+  )
 
   #  A C++ QMovie Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -755,6 +761,22 @@ class QMovie(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMoviePrivate *QMovie::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmovie.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMoviePrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QMoviePrivate *QMovie::d_func()
+    return self.uglySide.call('ritual_ZN6QMovie6d_funcEv')
+
   @overload(int)
   def jumpToFrame(self, frameNumber: int) -> bool:
     """
@@ -925,21 +947,26 @@ class QMovie(QObject):
   @staticmethod
   def bindableCacheMode(*__, **_) -> Never:
     """
-    Qt's 'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a binding
+    of Qt's properties, 'QBindable<QMovie::CacheMode>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QMovie.bindableCacheMode' has no cute function yet. Qt's "
-        "'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<CacheMode> QMovie::bindableCacheMode()': gives a "
+        "binding of Qt's properties, 'QBindable<QMovie::CacheMode>', which "
+        "has no cute class: the property is read and written by its own "
+        "getter and setter.")
 
   @staticmethod
   def bindableSpeed(*__, **_) -> Never:
     """
-    Qt's 'QBindable<int> QMovie::bindableSpeed()': gives a type Python has no
-    way to take yet.
+    Qt's 'QBindable<int> QMovie::bindableSpeed()': gives a binding of Qt's
+    properties, 'QBindable<int>', which has no cute class: the property is
+    read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QMovie.bindableSpeed' has no cute function yet. Qt's "
-        "'QBindable<int> QMovie::bindableSpeed()': gives a type Python has "
-        "no way to take yet.")
+        "'QBindable<int> QMovie::bindableSpeed()': gives a binding of Qt's "
+        "properties, 'QBindable<int>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")

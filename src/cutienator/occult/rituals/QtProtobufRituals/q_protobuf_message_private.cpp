@@ -66,10 +66,12 @@ void ritual_ZN23QProtobufMessagePrivate17storeUnknownEntryEP16QProtobufMessage14
 //  std::optional<QMetaProperty>
 //      QProtobufMessagePrivate::metaProperty(QAnyStringView name) const
 extern "C" Q_DECL_EXPORT
-std::optional<QMetaProperty> *ritual_ZNK23QProtobufMessagePrivate12metaPropertyE14QAnyStringView(
+QMetaProperty *ritual_ZNK23QProtobufMessagePrivate12metaPropertyE14QAnyStringView(
     const QProtobufMessagePrivate *self,
     const QString *name) {
-  return new std::optional<QMetaProperty>(
+  return [](std::optional<QMetaProperty> given) -> QMetaProperty * {
+    return given ? new QMetaProperty(std::move(*given)) : nullptr;
+  }(
       self->metaProperty(
           QAnyStringView(*name)));
 }
@@ -77,10 +79,14 @@ std::optional<QMetaProperty> *ritual_ZNK23QProtobufMessagePrivate12metaPropertyE
 //  std::optional<QMetaProperty> QProtobufMessagePrivate::metaProperty(QtProt
 //      obufPrivate::QProtobufFieldInfo ord) const
 extern "C" Q_DECL_EXPORT
-std::optional<QMetaProperty> *ritual_ZNK23QProtobufMessagePrivate12metaPropertyEN17QtProtobufPrivate18QProtobufFieldInfoE(
+QMetaProperty *ritual_ZNK23QProtobufMessagePrivate12metaPropertyEN17QtProtobufPrivate18QProtobufFieldInfoE(
     const QProtobufMessagePrivate *self,
     const QtProtobufPrivate::QProtobufFieldInfo *ord) {
-  return new std::optional<QMetaProperty>(self->metaProperty(*ord));
+  return [](std::optional<QMetaProperty> given) -> QMetaProperty * {
+    return given ? new QMetaProperty(std::move(*given)) : nullptr;
+  }(
+      self->metaProperty(
+          *ord));
 }
 
 //  QProtobufMessagePrivate *QProtobufMessagePrivate::get(QProtobufMessage

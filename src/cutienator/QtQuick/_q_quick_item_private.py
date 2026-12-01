@@ -12,6 +12,7 @@ QQuickItemPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -39,8 +40,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QQuickDeliveryAgent, QQuickDeliveryAgentPrivate
   from . import QQuickGeometryChange, QQuickItemChangeListener
   from . import QQuickItemLayer, QQuickPointerHandler, QQuickStateGroup
-  from . import QQuickWindow, QSGContext, QSGNode, QSGOpacityNode
-  from . import QSGRenderContext, QSGRootNode, QSGTransformNode
+  from . import QQuickTransform, QQuickWindow, QSGContext, QSGNode
+  from . import QSGOpacityNode, QSGRenderContext, QSGRootNode
+  from . import QSGTransformNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -58,6 +60,7 @@ else:
   QQuickGeometryChange = WAIT['QQuickGeometryChange']
   QQuickItemChangeListener = WAIT['QQuickItemChangeListener']
   QQuickPointerHandler = WAIT['QQuickPointerHandler']
+  QQuickTransform = WAIT['QQuickTransform']
   QQuickWindow = WAIT['QQuickWindow']
   QRectF = WAIT['QRectF']
   QTouchEvent = WAIT['QTouchEvent']
@@ -84,12 +87,18 @@ class QQuickItemPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickItemPrivate that has a ritual and that Python
-  can call so far, 136 names in all: 'q_func', 'get', 'init', 'state',
+  can call so far, 157 names in all: 'q_func', 'get', 'init', 'state',
   'setState', 'left', 'right', 'horizontalCenter', 'top', 'bottom',
   'verticalCenter', 'baseline', 'layer', 'localizedTouchEvent',
   'hasPointerHandlers', 'hasEnabledHoverHandlers', 'addPointerHandler',
   'removePointerHandler', 'setContextMenu',
-  'attachedPropertyPropagator_parent', '_q_resourceObjectDeleted',
+  'attachedPropertyPropagator_parent', 'data_append', 'data_count',
+  'data_at', 'data_clear', 'data_removeLast', 'resources_at',
+  'resources_append', 'resources_count', 'resources_clear',
+  'resources_removeLast', 'children_append', 'children_count', 'children_at',
+  'children_clear', 'children_removeLast', 'visibleChildren_count',
+  'visibleChildren_at', 'transform_count', 'transform_append',
+  'transform_at', 'transform_clear', '_q_resourceObjectDeleted',
   '_q_createJSWrapper', 'registerAsContainmentMask', 'anchors',
   'acceptedMouseButtons', 'addItemChangeListener',
   'updateOrAddItemChangeListener', 'removeItemChangeListener',
@@ -130,7 +139,7 @@ class QQuickItemPrivate(QObjectPrivate):
   'effectiveCursor', 'effectiveCursorHandler', 'updatePolish',
   'dumpItemTree', 'sizePolicy'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickItemPrivate that Python can read
-  are attributes, 60 in all: '_anchors', 'changeListeners', '_stateGroup',
+  are attributes, 62 in all: '_anchors', 'changeListeners', '_stateGroup',
   'flags', 'widthValidFlag', 'heightValidFlag', 'componentComplete',
   'keepMouse', 'keepTouch', 'hoverEnabled', 'smooth', 'antialiasing',
   'focus', 'activeFocus', 'notifiedFocus', 'notifiedActiveFocus',
@@ -145,9 +154,10 @@ class QQuickItemPrivate(QObjectPrivate):
   'inDestructor', 'focusReason', 'focusPolicy',
   'eventHandlingChildrenWithinBounds',
   'eventHandlingChildrenWithinBoundsSet', 'customOverlay', 'dirtyAttributes',
-  'nextDirtyItem', 'window', 'windowRefCount', 'parentItem', 'childItems',
-  'implicitWidth', 'implicitHeight', 'baselineOffset', 'transforms',
-  'itemNodeInstance', 'paintNode', 'szPolicy'; see the section 'NAMESPACE'.
+  'nextDirtyItem', 'prevDirtyItem', 'window', 'windowRefCount', 'parentItem',
+  'childItems', 'sortedChildItems', 'implicitWidth', 'implicitHeight',
+  'baselineOffset', 'transforms', 'itemNodeInstance', 'paintNode',
+  'szPolicy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,83 +182,17 @@ class QQuickItemPrivate(QObjectPrivate):
   - Qt's 'QQmlListProperty<QQuickTransition>
     QQuickItemPrivate::transitions()': gives a type Python has no way to take
     yet.
-  - Qt's 'void QQuickItemPrivate::data_append(QQmlListProperty<QObject> *a0,
-    QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-  - Qt's 'qsizetype QQuickItemPrivate::data_count(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQuickItemPrivate::data_at(QQmlListProperty<QObject> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void QQuickItemPrivate::data_clear(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void QQuickItemPrivate::data_removeLast(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQuickItemPrivate::resources_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void QQuickItemPrivate::resources_append(QQmlListProperty<QObject>
-    *a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QQuickItemPrivate::resources_count(QQmlListProperty<QObject> *a0)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void QQuickItemPrivate::resources_clear(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void
-    QQuickItemPrivate::resources_removeLast(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void
-    QQuickItemPrivate::children_append(QQmlListProperty<QQuickItem> *a0,
-    QQuickItem *a1)': names 'QQmlListProperty<QQuickItem>', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QQuickItemPrivate::children_count(QQmlListProperty<QQuickItem> *a0)':
-    names 'QQmlListProperty<QQuickItem>', which has no cute class yet.
-  - Qt's 'QQuickItem
-    *QQuickItemPrivate::children_at(QQmlListProperty<QQuickItem> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QQuickItem>', which has no cute
-    class yet.
-  - Qt's 'void QQuickItemPrivate::children_clear(QQmlListProperty<QQuickItem>
-    *a0)': names 'QQmlListProperty<QQuickItem>', which has no cute class yet.
-  - Qt's 'void
-    QQuickItemPrivate::children_removeLast(QQmlListProperty<QQuickItem>
-    *a0)': names 'QQmlListProperty<QQuickItem>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QQuickItemPrivate::visibleChildren_count(QQmlListProperty<QQuickItem>
-    *prop)': names 'QQmlListProperty<QQuickItem>', which has no cute class
-    yet.
-  - Qt's 'QQuickItem
-    *QQuickItemPrivate::visibleChildren_at(QQmlListProperty<QQuickItem>
-    *prop, qsizetype index)': names 'QQmlListProperty<QQuickItem>', which has
-    no cute class yet.
-  - Qt's 'qsizetype
-    QQuickItemPrivate::transform_count(QQmlListProperty<QQuickTransform>
-    *list)': names 'QQmlListProperty<QQuickTransform>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuickItemPrivate::transform_append(QQmlListProperty<QQuickTransform>
-    *list, QQuickTransform *a1)': names 'QQmlListProperty<QQuickTransform>',
-    which has no cute class yet.
-  - Qt's 'QQuickTransform
-    *QQuickItemPrivate::transform_at(QQmlListProperty<QQuickTransform> *list,
-    qsizetype a1)': names 'QQmlListProperty<QQuickTransform>', which has no
-    cute class yet.
-  - Qt's 'void
-    QQuickItemPrivate::transform_clear(QQmlListProperty<QQuickTransform>
-    *list)': names 'QQmlListProperty<QQuickTransform>', which has no cute
-    class yet.
   - Qt's 'QDebug &operator<<(QDebug &dbg, QQuickItemPrivate::ChangeTypes
     types)': an operator between other classes, written inside this one.
   - Qt's 'void QQuickItemPrivate::setSizePolicy(const QLayoutPolicy::Policy
     &horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': names
     'QLayoutPolicy::Policy', which has no cute class yet.
-  - Qt's 'reads the data member QQuickItem **
-    QQuickItemPrivate::prevDirtyItem': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member QList<QQuickItem *> *
-    QQuickItemPrivate::sortedChildItems': gives 'QList<QQuickItem *>', which
-    has no cute class yet.
+  - Qt's 'writes the data member QQuickItem **
+    QQuickItemPrivate::prevDirtyItem': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QList<QQuickItem *> *
+    QQuickItemPrivate::sortedChildItems': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -267,14 +211,9 @@ class QQuickItemPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQuickItemPrivate.
   - Each name of Qt's QQuickItemPrivate that has no cute function yet,
-    'children_append', 'children_at', 'children_clear', 'children_count',
-    'children_removeLast', 'data', 'data_append', 'data_at', 'data_clear',
-    'data_count', 'data_removeLast', 'notifyChangeListeners', 'resources',
-    'resources_append', 'resources_at', 'resources_clear', 'resources_count',
-    'resources_removeLast', 'setSizePolicy', 'states', 'transform_append',
-    'transform_at', 'transform_clear', 'transform_count', 'transitions',
-    'visibleChildren', 'visibleChildren_at', 'visibleChildren_count', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'data', 'notifyChangeListeners', 'resources', 'setSizePolicy', 'states',
+    'transitions', 'visibleChildren', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickItemPrivate, each a class in here as in
@@ -284,7 +223,7 @@ class QQuickItemPrivate(QObjectPrivate):
     """
     The flags enum 'QQuickItemPrivate::ChangeType' of Qt, with the 15 names
     Qt gives in it. Qt names the type of its combinations
-    'QQuickItemPrivate::ChangeListener::ChangeTypes'.
+    'QQuickItemPrivate::ChangeTypes'.
     """
 
     Geometry = 0x1
@@ -1802,6 +1741,672 @@ class QQuickItemPrivate(QObjectPrivate):
     return QQuickItemPrivate._cuteAt(address)
 
   @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def data_append(prop: Optional[int], o: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void QQuickItemPrivate::data_append(QQmlListProperty<QObject>
+    *a0, QObject *a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitemprivate.html#data_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickItemPrivate::data_append(QQmlListProperty<QObject> *a0,
+    #      QObject *a1)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate11data_appendEP16QQmlListPropertyI7QOb'
+        'jectEPS1_',
+        prop, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickItemPrivate::data_count(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitemprivate.html#data_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickItemPrivate::data_count(QQmlListProperty<QObject> *a0)
+    return Rituals.call(
+        'ritual_ZN17QQuickItemPrivate10data_countEP16QQmlListPropertyI7QObj'
+        'ectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def data_at(property: Optional[int], i: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject *QQuickItemPrivate::data_at(QQmlListProperty<QObject>
+    *a0, qsizetype a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitemprivate.html#data_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQuickItemPrivate::data_at(QQmlListProperty<QObject> *a0,
+    #      qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN17QQuickItemPrivate7data_atEP16QQmlListPropertyI7QObjectE'
+        'x',
+        property, i,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_clear(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickItemPrivate::data_clear(QQmlListProperty<QObject>
+    *a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitemprivate.html#data_clear
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickItemPrivate::data_clear(QQmlListProperty<QObject> *a0)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate10data_clearEP16QQmlListPropertyI7QObj'
+        'ectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_removeLast(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::data_removeLast(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#data_removeLast
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickItemPrivate::data_removeLast(QQmlListProperty<QObject> *a0)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate15data_removeLastEP16QQmlListPropertyI'
+        '7QObjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def resources_at(prop: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQuickItemPrivate::resources_at(QQmlListProperty<QObject> *a0, qsizetype
+    a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#resources_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQuickItemPrivate::resources_at(QQmlListProperty<QObject>
+    #      *a0, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN17QQuickItemPrivate12resources_atEP16QQmlListPropertyI7QO'
+        'bjectEx',
+        prop, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def resources_append(
+      prop: Optional[int],
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::resources_append(QQmlListProperty<QObject> *a0,
+    QObject *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#resources_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickItemPrivate::resources_append(QQmlListProperty<QObject>
+    #      *a0, QObject *a1)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate16resources_appendEP16QQmlListProperty'
+        'I7QObjectEPS1_',
+        prop, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def resources_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickItemPrivate::resources_count(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#resources_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickItemPrivate::resources_count(QQmlListProperty<QObject>
+    #      *a0)
+    return Rituals.call(
+        'ritual_ZN17QQuickItemPrivate15resources_countEP16QQmlListPropertyI'
+        '7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def resources_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::resources_clear(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#resources_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickItemPrivate::resources_clear(QQmlListProperty<QObject> *a0)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate15resources_clearEP16QQmlListPropertyI'
+        '7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def resources_removeLast(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::resources_removeLast(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#resources_removeLast
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickItemPrivate::resources_removeLast(QQmlListProperty<QObject>
+    #      *a0)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate20resources_removeLastEP16QQmlListProp'
+        'ertyI7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, QQuickItem)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickItem)
+  @overload(NoneType, NoneType)
+  def children_append(prop: Optional[int], o: Optional[QQuickItem]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::children_append(QQmlListProperty<QQuickItem> *a0,
+    QQuickItem *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#children_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickItemPrivate::children_append(QQmlListProperty<QQuickItem>
+    #      *a0, QQuickItem *a1)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate15children_appendEP16QQmlListPropertyI'
+        '10QQuickItemEPS1_',
+        prop, CuteMixin._addressOf(o),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def children_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickItemPrivate::children_count(QQmlListProperty<QQuickItem> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#children_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QQuickItemPrivate::children_count(QQmlListProperty<QQuickItem>
+    #      *a0)
+    return Rituals.call(
+        'ritual_ZN17QQuickItemPrivate14children_countEP16QQmlListPropertyI1'
+        '0QQuickItemE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def children_at(prop: Optional[int], index: int) -> Optional[QQuickItem]:
+    """
+    Calls Qt's 'QQuickItem
+    *QQuickItemPrivate::children_at(QQmlListProperty<QQuickItem> *a0,
+    qsizetype a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitemprivate.html#children_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickItem
+    #      *QQuickItemPrivate::children_at(QQmlListProperty<QQuickItem> *a0,
+    #      qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN17QQuickItemPrivate11children_atEP16QQmlListPropertyI10QQ'
+        'uickItemEx',
+        prop, index,
+    )
+    return QQuickItem._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def children_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::children_clear(QQmlListProperty<QQuickItem> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#children_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickItemPrivate::children_clear(QQmlListProperty<QQuickItem>
+    #      *a0)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate14children_clearEP16QQmlListPropertyI1'
+        '0QQuickItemE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def children_removeLast(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::children_removeLast(QQmlListProperty<QQuickItem>
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#children_removeLast
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickItemPrivate::children_removeLast(
+    #      QQmlListProperty<QQuickItem> *a0)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate19children_removeLastEP16QQmlListPrope'
+        'rtyI10QQuickItemE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def visibleChildren_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickItemPrivate::visibleChildren_count(QQmlListProperty<QQuickItem>
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#visibleChildren_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickItemPrivate::visibleChildren_count(
+    #      QQmlListProperty<QQuickItem> *prop)
+    return Rituals.call(
+        'ritual_ZN17QQuickItemPrivate21visibleChildren_countEP16QQmlListPro'
+        'pertyI10QQuickItemE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def visibleChildren_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QQuickItem]:
+    """
+    Calls Qt's 'QQuickItem
+    *QQuickItemPrivate::visibleChildren_at(QQmlListProperty<QQuickItem>
+    *prop, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#visibleChildren_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickItem *QQuickItemPrivate::visibleChildren_at(
+    #      QQmlListProperty<QQuickItem> *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN17QQuickItemPrivate18visibleChildren_atEP16QQmlListProper'
+        'tyI10QQuickItemEx',
+        prop, index,
+    )
+    return QQuickItem._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def transform_count(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickItemPrivate::transform_count(QQmlListProperty<QQuickTransform>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#transform_count
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTransform>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickItemPrivate::transform_count(
+    #      QQmlListProperty<QQuickTransform> *list)
+    return Rituals.call(
+        'ritual_ZN17QQuickItemPrivate15transform_countEP16QQmlListPropertyI'
+        '15QQuickTransformE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, QQuickTransform)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickTransform)
+  @overload(NoneType, NoneType)
+  def transform_append(
+      list: Optional[int],
+      transform: Optional[QQuickTransform],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::transform_append(QQmlListProperty<QQuickTransform>
+    *list, QQuickTransform *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#transform_append
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTransform>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    transform : Optional[QQuickTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickItemPrivate::transform_append(
+    #      QQmlListProperty<QQuickTransform> *list, QQuickTransform *a1)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate16transform_appendEP16QQmlListProperty'
+        'I15QQuickTransformEPS1_',
+        list, CuteMixin._addressOf(transform),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def transform_at(
+      list: Optional[int],
+      idx: int,
+  ) -> Optional[QQuickTransform]:
+    """
+    Calls Qt's 'QQuickTransform
+    *QQuickItemPrivate::transform_at(QQmlListProperty<QQuickTransform> *list,
+    qsizetype a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#transform_at
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTransform>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    idx : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickTransform]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickTransform
+    #      *QQuickItemPrivate::transform_at(QQmlListProperty<QQuickTransform>
+    #      *list, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN17QQuickItemPrivate12transform_atEP16QQmlListPropertyI15Q'
+        'QuickTransformEx',
+        list, idx,
+    )
+    from . import QQuickTransform
+    return QQuickTransform._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def transform_clear(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickItemPrivate::transform_clear(QQmlListProperty<QQuickTransform>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemprivate.html#transform_clear
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTransform>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickItemPrivate::transform_clear(
+    #      QQmlListProperty<QQuickTransform> *list)
+    Rituals.call(
+        'ritual_ZN17QQuickItemPrivate15transform_clearEP16QQmlListPropertyI'
+        '15QQuickTransformE',
+        list,
+    )
+
+  @staticmethod
   @overload(QQuickItem, bool)
   @overload(NoneType, bool)
   def focusNextPrev(item: Optional[QQuickItem], forward: bool) -> bool:
@@ -2226,10 +2831,12 @@ class QQuickItemPrivate(QObjectPrivate):
   customOverlay = Field()
   dirtyAttributes = Field()
   nextDirtyItem = Field()
+  prevDirtyItem = Field()
   window = Field()
   windowRefCount = Field()
   parentItem = Field()
   childItems = Field()
+  sortedChildItems = Field()
   implicitWidth = Field()
   implicitHeight = Field()
   baselineOffset = Field()
@@ -2728,6 +3335,16 @@ class QQuickItemPrivate(QObjectPrivate):
     )
     return QQuickItem._cuteAt(address)
 
+  @prevDirtyItem.GET
+  def _getPrevDirtyItem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickItem ** QQuickItemPrivate::prevDirtyItem'.
+    """
+    #  reads the data member QQuickItem ** QQuickItemPrivate::prevDirtyItem
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate13prevDirtyItem',
+    )
+
   @window.GET
   def _getWindow(self) -> Optional[QQuickWindow]:
     """
@@ -2773,6 +3390,18 @@ class QQuickItemPrivate(QObjectPrivate):
         'ritual_get_17QQuickItemPrivate10childItems',
     )
     return QList[QQuickItem]._cuteInside(address, self)
+
+  @sortedChildItems.GET
+  def _getSortedChildItems(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *> *
+    QQuickItemPrivate::sortedChildItems'.
+    """
+    #  reads the data member QList<QQuickItem *> *
+    #      QQuickItemPrivate::sortedChildItems
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate16sortedChildItems',
+    )
 
   @implicitWidth.GET
   def _getImplicitWidth(self) -> float:
@@ -6248,77 +6877,6 @@ class QQuickItemPrivate(QObjectPrivate):
     self.uglySide.call(ritual, indent)
 
   @staticmethod
-  def children_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickItemPrivate::children_append(QQmlListProperty<QQuickItem> *a0,
-    QQuickItem *a1)': names 'QQmlListProperty<QQuickItem>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.children_append' has no cute function yet. Qt's "
-        "'void "
-        "QQuickItemPrivate::children_append(QQmlListProperty<QQuickItem> "
-        "*a0, QQuickItem *a1)': names 'QQmlListProperty<QQuickItem>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def children_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickItem
-    *QQuickItemPrivate::children_at(QQmlListProperty<QQuickItem> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QQuickItem>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.children_at' has no cute function yet. Qt's "
-        "'QQuickItem "
-        "*QQuickItemPrivate::children_at(QQmlListProperty<QQuickItem> *a0, "
-        "qsizetype a1)': names 'QQmlListProperty<QQuickItem>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def children_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemPrivate::children_clear(QQmlListProperty<QQuickItem>
-    *a0)': names 'QQmlListProperty<QQuickItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.children_clear' has no cute function yet. Qt's "
-        "'void "
-        "QQuickItemPrivate::children_clear(QQmlListProperty<QQuickItem> "
-        "*a0)': names 'QQmlListProperty<QQuickItem>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def children_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickItemPrivate::children_count(QQmlListProperty<QQuickItem> *a0)':
-    names 'QQmlListProperty<QQuickItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.children_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickItemPrivate::children_count(QQmlListProperty<QQuickItem> "
-        "*a0)': names 'QQmlListProperty<QQuickItem>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def children_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickItemPrivate::children_removeLast(QQmlListProperty<QQuickItem>
-    *a0)': names 'QQmlListProperty<QQuickItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.children_removeLast' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickItemPrivate::children_removeLast(QQmlListProperty<QQuickItem>"
-        " *a0)': names 'QQmlListProperty<QQuickItem>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def data(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QObject> QQuickItemPrivate::data()': gives a type
@@ -6328,68 +6886,6 @@ class QQuickItemPrivate(QObjectPrivate):
         "'QQuickItemPrivate.data' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QQuickItemPrivate::data()': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def data_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemPrivate::data_append(QQmlListProperty<QObject> *a0,
-    QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.data_append' has no cute function yet. Qt's "
-        "'void QQuickItemPrivate::data_append(QQmlListProperty<QObject> "
-        "*a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQuickItemPrivate::data_at(QQmlListProperty<QObject> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.data_at' has no cute function yet. Qt's "
-        "'QObject *QQuickItemPrivate::data_at(QQmlListProperty<QObject> "
-        "*a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemPrivate::data_clear(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.data_clear' has no cute function yet. Qt's "
-        "'void QQuickItemPrivate::data_clear(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def data_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickItemPrivate::data_count(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.data_count' has no cute function yet. Qt's "
-        "'qsizetype QQuickItemPrivate::data_count(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def data_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemPrivate::data_removeLast(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.data_removeLast' has no cute function yet. Qt's "
-        "'void QQuickItemPrivate::data_removeLast(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def notifyChangeListeners(*__, **_) -> Never:
@@ -6412,74 +6908,6 @@ class QQuickItemPrivate(QObjectPrivate):
         "'QQuickItemPrivate.resources' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QQuickItemPrivate::resources()': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def resources_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemPrivate::resources_append(QQmlListProperty<QObject>
-    *a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.resources_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickItemPrivate::resources_append(QQmlListProperty<QObject> *a0, "
-        "QObject *a1)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def resources_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQuickItemPrivate::resources_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.resources_at' has no cute function yet. Qt's "
-        "'QObject "
-        "*QQuickItemPrivate::resources_at(QQmlListProperty<QObject> *a0, "
-        "qsizetype a1)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def resources_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemPrivate::resources_clear(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.resources_clear' has no cute function yet. Qt's "
-        "'void QQuickItemPrivate::resources_clear(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def resources_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickItemPrivate::resources_count(QQmlListProperty<QObject> *a0)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.resources_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickItemPrivate::resources_count(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def resources_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickItemPrivate::resources_removeLast(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.resources_removeLast' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickItemPrivate::resources_removeLast(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def setSizePolicy(*__, **_) -> Never:
@@ -6506,66 +6934,6 @@ class QQuickItemPrivate(QObjectPrivate):
         "a type Python has no way to take yet.")
 
   @staticmethod
-  def transform_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickItemPrivate::transform_append(QQmlListProperty<QQuickTransform>
-    *list, QQuickTransform *a1)': names 'QQmlListProperty<QQuickTransform>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.transform_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickItemPrivate::transform_append(QQmlListProperty<QQuickTransfor"
-        "m> *list, QQuickTransform *a1)': names "
-        "'QQmlListProperty<QQuickTransform>', which has no cute class yet.")
-
-  @staticmethod
-  def transform_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickTransform
-    *QQuickItemPrivate::transform_at(QQmlListProperty<QQuickTransform> *list,
-    qsizetype a1)': names 'QQmlListProperty<QQuickTransform>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.transform_at' has no cute function yet. Qt's "
-        "'QQuickTransform "
-        "*QQuickItemPrivate::transform_at(QQmlListProperty<QQuickTransform> "
-        "*list, qsizetype a1)': names 'QQmlListProperty<QQuickTransform>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def transform_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickItemPrivate::transform_clear(QQmlListProperty<QQuickTransform>
-    *list)': names 'QQmlListProperty<QQuickTransform>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.transform_clear' has no cute function yet. Qt's "
-        "'void "
-        "QQuickItemPrivate::transform_clear(QQmlListProperty<QQuickTransform"
-        "> *list)': names 'QQmlListProperty<QQuickTransform>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def transform_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickItemPrivate::transform_count(QQmlListProperty<QQuickTransform>
-    *list)': names 'QQmlListProperty<QQuickTransform>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.transform_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickItemPrivate::transform_count(QQmlListProperty<QQuickTransform"
-        "> *list)': names 'QQmlListProperty<QQuickTransform>', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def transitions(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QQuickTransition>
@@ -6589,33 +6957,3 @@ class QQuickItemPrivate(QObjectPrivate):
         "'QQmlListProperty<QQuickItem> "
         "QQuickItemPrivate::visibleChildren()': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def visibleChildren_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickItem
-    *QQuickItemPrivate::visibleChildren_at(QQmlListProperty<QQuickItem>
-    *prop, qsizetype index)': names 'QQmlListProperty<QQuickItem>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.visibleChildren_at' has no cute function yet. "
-        "Qt's 'QQuickItem "
-        "*QQuickItemPrivate::visibleChildren_at(QQmlListProperty<QQuickItem>"
-        " *prop, qsizetype index)': names 'QQmlListProperty<QQuickItem>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def visibleChildren_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickItemPrivate::visibleChildren_count(QQmlListProperty<QQuickItem>
-    *prop)': names 'QQmlListProperty<QQuickItem>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemPrivate.visibleChildren_count' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuickItemPrivate::visibleChildren_count(QQmlListProperty<QQuickIte"
-        "m> *prop)': names 'QQmlListProperty<QQuickItem>', which has no "
-        "cute class yet.")

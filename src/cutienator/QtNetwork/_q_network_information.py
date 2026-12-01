@@ -44,7 +44,7 @@ class QNetworkInformation(QObject):
   -----------
 
   Every function of Qt's QNetworkInformation that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'd_func',
   'reachability', 'isBehindCaptivePortal', 'transportMedium', 'isMetered',
   'backendName', 'supports', 'supportedFeatures', 'loadDefaultBackend',
   'loadBackendByName', 'loadBackendByFeatures', 'load', 'availableBackends',
@@ -59,10 +59,9 @@ class QNetworkInformation(QObject):
     Qt's own inner workings.
   - Qt's 'int QNetworkInformation::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QNetworkInformationPrivate *QNetworkInformation::d_func()': gives
-    'QNetworkInformationPrivate', which has no cute class yet.
   - Qt's 'const QNetworkInformationPrivate *QNetworkInformation::d_func()
-    const': gives 'QNetworkInformationPrivate', which has no cute class yet.
+    const': takes in Python what 'QNetworkInformationPrivate
+    *QNetworkInformation::d_func()' takes.
   - Qt's 'QNetworkInformation::~QNetworkInformation()': the destructor:
     Python never removes a C++ QNetworkInformation.
 
@@ -320,6 +319,12 @@ class QNetworkInformation(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkInformation'
+  #  The signals Qt declares in QNetworkInformation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'reachabilityChanged', 'isBehindCaptivePortalChanged',
+      'transportMediumChanged', 'isMeteredChanged',
+  )
 
   #  What C++ makes a QNetworkInformation of, unasked, where a
   #  QNetworkInformation is taken: the one argument of each constructor Qt
@@ -537,6 +542,22 @@ class QNetworkInformation(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QNetworkInformationPrivate *QNetworkInformation::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkinformation.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QNetworkInformationPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QNetworkInformationPrivate *QNetworkInformation::d_func()
+    return self.uglySide.call('ritual_ZN19QNetworkInformation6d_funcEv')
 
   @overload(Reachability)
   def reachabilityChanged(self, newReachability: Reachability) -> None:

@@ -141,6 +141,12 @@ class QQuickStochasticState(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStochasticState'
+  #  The signals Qt declares in QQuickStochasticState, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'durationChanged', 'nameChanged', 'toChanged',
+      'durationVariationChanged', 'entered', 'randomStartChanged',
+  )
 
   #  What C++ makes a QQuickStochasticState of, unasked, where a
   #  QQuickStochasticState is taken: the one argument of each constructor Qt

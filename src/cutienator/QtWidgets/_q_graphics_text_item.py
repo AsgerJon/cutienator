@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -65,7 +66,7 @@ class QGraphicsTextItem(QGraphicsObject):
   -----------
 
   Every function of Qt's QGraphicsTextItem that has a ritual and that Python
-  can call so far, 52 names in all: 'metaObject', 'tr', 'toHtml', 'setHtml',
+  can call so far, 54 names in all: 'metaObject', 'tr', 'toHtml', 'setHtml',
   'toPlainText', 'setPlainText', 'font', 'setFont', 'setDefaultTextColor',
   'defaultTextColor', 'boundingRect', 'shape', 'contains', 'paint',
   'isObscuredBy', 'opaqueArea', 'type', 'setTextWidth', 'textWidth',
@@ -77,8 +78,10 @@ class QGraphicsTextItem(QGraphicsObject):
   'contextMenuEvent', 'keyPressEvent', 'keyReleaseEvent', 'focusInEvent',
   'focusOutEvent', 'dragEnterEvent', 'dragLeaveEvent', 'dragMoveEvent',
   'dropEvent', 'inputMethodEvent', 'hoverEnterEvent', 'hoverMoveEvent',
-  'hoverLeaveEvent', 'inputMethodQuery', 'extension'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'hoverLeaveEvent', 'inputMethodQuery', 'supportsExtension', 'setExtension',
+  'extension'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QGraphicsTextItem that Python can read are attributes,
+  1 in all: 'dd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,15 +92,9 @@ class QGraphicsTextItem(QGraphicsObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsTextItem::~QGraphicsTextItem()': the destructor: Python
     never removes a C++ QGraphicsTextItem.
-  - Qt's 'bool QGraphicsTextItem::supportsExtension(Extension extension)
-    const': names the enum 'QGraphicsItem::Extension', whose class cannot be
-    named here.
-  - Qt's 'void QGraphicsTextItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
-  - Qt's 'reads the data member QGraphicsTextItemPrivate *
-    QGraphicsTextItem::dd': gives 'QGraphicsTextItemPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QGraphicsTextItemPrivate *
+    QGraphicsTextItem::dd': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -174,6 +171,9 @@ class QGraphicsTextItem(QGraphicsObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsTextItem'
+  #  The signals Qt declares in QGraphicsTextItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('linkActivated', 'linkHovered')
 
   #  A C++ QGraphicsTextItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -185,12 +185,27 @@ class QGraphicsTextItem(QGraphicsObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsTextItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dd.GET
+  def _getDd(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QGraphicsTextItemPrivate *
+    QGraphicsTextItem::dd'.
+    """
+    #  reads the data member QGraphicsTextItemPrivate * QGraphicsTextItem::dd
+    return self.uglySide.call('ritual_get_17QGraphicsTextItem2dd')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -522,6 +537,31 @@ class QGraphicsTextItem(QGraphicsObject):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(QGraphicsItem.Extension)
+  def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsTextItem::supportsExtension(Extension
+    extension) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicstextitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsTextItem::supportsExtension(Extension extension) const
+    ritual = (
+        'ritual_ZNK17QGraphicsTextItem17supportsExtensionEN13QGraphicsItem9'
+        'ExtensionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QGraphicsTextItem17supportsExtensionEN13QGraphic'
+          'sItem9ExtensionE')
+    return self.uglySide.call(ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -754,6 +794,40 @@ class QGraphicsTextItem(QGraphicsObject):
         'ritual_ZN17QGraphicsTextItem13setTextCursorERK11QTextCursor',
         self._valueOf(cursor),
     )
+
+  @overload(QGraphicsItem.Extension, QVariant)
+  def setExtension(
+      self,
+      extension: QGraphicsItem.Extension,
+      variant: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsTextItem::setExtension(Extension extension,
+    const QVariant &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicstextitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsTextItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    ritual = (
+        'ritual_ZN17QGraphicsTextItem12setExtensionEN13QGraphicsItem9Extens'
+        'ionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QGraphicsTextItem12setExtensionEN13QGraphicsItem9'
+          'ExtensionERK8QVariant')
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

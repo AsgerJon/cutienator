@@ -20,6 +20,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,9 +47,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 7 names in all: 'swap', 'type',
   'denyStatus', 'denyMessage', 'accept', 'deny', 'passToNext'. It can be made
   from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QHttpServerWebSocketUpgradeResponse that Python can read are attributes, 3
-  in all: 'responseType', 'errorStatus', 'errorMessage'; see the section
-  'NAMESPACE'.
+  QHttpServerWebSocketUpgradeResponse that Python can read are attributes, 4
+  in all: 'responseType', 'errorStatus', 'errorMessage', 'reserved'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +69,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     &QHttpServerWebSocketUpgradeResponse::operator=(
     QHttpServerWebSocketUpgradeResponse &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'reads the data member void *
-    QHttpServerWebSocketUpgradeResponse::reserved': gives 'void', which has
-    no cute class yet.
+  - Qt's 'writes the data member void *
+    QHttpServerWebSocketUpgradeResponse::reserved': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -253,6 +255,7 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   responseType = Field()
   errorStatus = Field()
   errorMessage = Field()
+  reserved = Field()
 
   #  Virtual Variables
 
@@ -301,6 +304,18 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @reserved.GET
+  def _getReserved(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QHttpServerWebSocketUpgradeResponse::reserved'.
+    """
+    #  reads the data member void *
+    #      QHttpServerWebSocketUpgradeResponse::reserved
+    return self.uglySide.call(
+        'ritual_get_35QHttpServerWebSocketUpgradeResponse8reserved',
+    )
 
   def type(self) -> ResponseType:
     """

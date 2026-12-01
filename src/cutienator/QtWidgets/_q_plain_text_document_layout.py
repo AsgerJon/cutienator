@@ -17,7 +17,7 @@ from ..QtCore import Qt
 from ..QtGui import QAbstractTextDocumentLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QRectF, QSizeF
   from ..QtGui import QPainter, QTextBlock, QTextDocument, QTextFrame
@@ -49,12 +49,12 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   -----------
 
   Every function of Qt's QPlainTextDocumentLayout that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'draw',
-  'hitTest', 'pageCount', 'documentSize', 'frameBoundingRect',
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  'draw', 'hitTest', 'pageCount', 'documentSize', 'frameBoundingRect',
   'blockBoundingRect', 'ensureBlockLayout', 'setCursorWidth', 'cursorWidth',
   'requestUpdate', 'documentChanged', 'setTextWidth', 'textWidth',
-  'layoutBlock', 'blockWidth'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'layoutBlock', 'blockWidth', 'priv'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,17 +63,12 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     of Qt's own inner workings.
   - Qt's 'int QPlainTextDocumentLayout::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPlainTextDocumentLayoutPrivate
-    *QPlainTextDocumentLayout::d_func()': gives
-    'QPlainTextDocumentLayoutPrivate', which has no cute class yet.
   - Qt's 'const QPlainTextDocumentLayoutPrivate
-    *QPlainTextDocumentLayout::d_func() const': gives
-    'QPlainTextDocumentLayoutPrivate', which has no cute class yet.
+    *QPlainTextDocumentLayout::d_func() const': takes in Python what
+    'QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::d_func()'
+    takes.
   - Qt's 'QPlainTextDocumentLayout::~QPlainTextDocumentLayout()': the
     destructor: Python never removes a C++ QPlainTextDocumentLayout.
-  - Qt's 'QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::priv()
-    const': gives 'QPlainTextDocumentLayoutPrivate', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -94,9 +89,6 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   - Qt tells when it has removed the C++ QPlainTextDocumentLayout. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlainTextDocumentLayout that has no cute function yet,
-    'priv', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,6 +353,24 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
         'ritual_ZNK24QPlainTextDocumentLayout9textWidthEv',
     )
 
+  def priv(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlainTextDocumentLayoutPrivate
+    *QPlainTextDocumentLayout::priv() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#priv
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlainTextDocumentLayoutPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::priv()
+    #      const
+    return self.uglySide.call('ritual_ZNK24QPlainTextDocumentLayout4privEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,6 +469,24 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlainTextDocumentLayoutPrivate
+    *QPlainTextDocumentLayout::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlainTextDocumentLayoutPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::d_func()
+    return self.uglySide.call('ritual_ZN24QPlainTextDocumentLayout6d_funcEv')
 
   @overload(QPainter, QAbstractTextDocumentLayout.PaintContext)
   @overload(NoneType, QAbstractTextDocumentLayout.PaintContext)
@@ -607,16 +635,3 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
         'ritual_ZN24QPlainTextDocumentLayout10blockWidthERK10QTextBlock',
         self._valueOf(block),
     )
-
-  @staticmethod
-  def priv(*__, **_) -> Never:
-    """
-    Qt's 'QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::priv()
-    const': gives 'QPlainTextDocumentLayoutPrivate', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QPlainTextDocumentLayout.priv' has no cute function yet. Qt's "
-        "'QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::priv() "
-        "const': gives 'QPlainTextDocumentLayoutPrivate', which has no cute "
-        "class yet.")

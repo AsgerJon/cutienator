@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -53,7 +54,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   'isDetached', 'fromPercentEncoding', 'toPercentEncoding', 'fromAce',
   'toAce', 'idnWhitelist', 'fromStringList', 'setIdnWhitelist', '__eq__',
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'detachToClear'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QUrl that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,8 +88,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
     cute class yet.
-  - Qt's 'reads the data member QUrlPrivate * QUrl::d': gives 'QUrlPrivate',
-    which has no cute class yet.
+  - Qt's 'writes the data member QUrlPrivate * QUrl::d': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -545,12 +548,26 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUrl, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QUrlPrivate * QUrl::d'.
+    """
+    #  reads the data member QUrlPrivate * QUrl::d
+    return self.uglySide.call('ritual_get_4QUrl1d')
 
   def isValid(self) -> bool:
     """

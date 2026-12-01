@@ -25,6 +25,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QRect, QRectF
+  from ..QtGui import QImage
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QImage = WAIT['QImage']
 
 
 class QTextureAtlas(Qt3DRender.QAbstractTexture):
@@ -40,10 +46,11 @@ class QTextureAtlas(Qt3DRender.QAbstractTexture):
   -----------
 
   Every function of Qt's Qt3DExtras::QTextureAtlas that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'pixelFormat',
-  'setPixelFormat', 'removeImage', 'imageCount', 'hasImage', 'imagePosition',
-  'imageTexCoords', 'imagePadding', 'd_func'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 11 names in all: 'metaObject', 'pixelFormat',
+  'setPixelFormat', 'addImage', 'removeImage', 'imageCount', 'hasImage',
+  'imagePosition', 'imageTexCoords', 'imagePadding', 'd_func'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +68,7 @@ class QTextureAtlas(Qt3DRender.QAbstractTexture):
   What has no ritual
   ------------------
 
-  5 of the 19 functions Qt declares: 3 leans on 'Qt3DExtras; 2 not a gap.
+  4 of the 19 functions Qt declares: 2 not a gap; 2 leans on 'Qt3DExtras.
 
   What to expect
   --------------
@@ -78,8 +85,8 @@ class QTextureAtlas(Qt3DRender.QAbstractTexture):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DExtras::QTextureAtlas that has no cute function
-    yet, '__init__', 'addImage', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +346,32 @@ class QTextureAtlas(Qt3DRender.QAbstractTexture):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QImage, int)
+  def addImage(self, image: QImage, padding: int) -> int:
+    """
+    Calls Qt's 'TextureId Qt3DExtras::QTextureAtlas::addImage(const QImage
+    &image, int padding)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtextureatlas.html#addImage
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    padding : int
+      Passed on as it is.
+    """
+    #  TextureId Qt3DExtras::QTextureAtlas::addImage(const QImage &image, int
+    #      padding)
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DExtras13QTextureAtlas8addImageERK6QImagei',
+        self._valueOf(image), padding,
+    )
+
   @overload(int)
   def removeImage(self, id: int) -> None:
     """
@@ -377,20 +410,3 @@ class QTextureAtlas(Qt3DRender.QAbstractTexture):
         'ritual_ZN10Qt3DExtras13QTextureAtlas6d_funcEv',
     )
     return Qt3DExtras.QTextureAtlasPrivate._cuteAt(address)
-
-  @staticmethod
-  def addImage(*__, **_) -> Never:
-    """
-    Qt's 'TextureId Qt3DExtras::QTextureAtlas::addImage(const QImage &image,
-    int padding)': leans on
-    'Qt3DExtras::QTextureAtlasGenerator::operator()()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QTextureAtlas.addImage' has no cute function yet. Qt's "
-        "'TextureId Qt3DExtras::QTextureAtlas::addImage(const QImage "
-        "&image, int padding)': leans on "
-        "'Qt3DExtras::QTextureAtlasGenerator::operator()()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")

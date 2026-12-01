@@ -71,16 +71,20 @@ class QScxmlStateMachineLoader(QObject):
   - Qt's 'int QScxmlStateMachineLoader::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlStateMachineLoader::bindableStateMachine()': gives a type Python
-    has no way to take yet.
+    QScxmlStateMachineLoader::bindableStateMachine()': gives a binding of
+    Qt's properties, 'QBindable<QScxmlStateMachine *>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QUrl> QScxmlStateMachineLoader::bindableSource()': gives
-    a type Python has no way to take yet.
+    a binding of Qt's properties, 'QBindable<QUrl>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QVariantMap>
-    QScxmlStateMachineLoader::bindableInitialValues()': gives a type Python
-    has no way to take yet.
+    QScxmlStateMachineLoader::bindableInitialValues()': gives a binding of
+    Qt's properties, 'QBindable<QVariantMap>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<QScxmlDataModel *>
-    QScxmlStateMachineLoader::bindableDataModel()': gives a type Python has
-    no way to take yet.
+    QScxmlStateMachineLoader::bindableDataModel()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlDataModel *>', which has no cute class: the
+    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -222,6 +226,12 @@ class QScxmlStateMachineLoader(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachineLoader'
+  #  The signals Qt declares in QScxmlStateMachineLoader, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'initialValuesChanged', 'stateMachineChanged',
+      'dataModelChanged',
+  )
 
   #  Fallback Variables
 
@@ -612,49 +622,60 @@ class QScxmlStateMachineLoader(QObject):
   def bindableDataModel(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlDataModel *>
-    QScxmlStateMachineLoader::bindableDataModel()': gives a type Python has
-    no way to take yet.
+    QScxmlStateMachineLoader::bindableDataModel()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlDataModel *>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineLoader.bindableDataModel' has no cute function "
         "yet. Qt's 'QBindable<QScxmlDataModel *> "
-        "QScxmlStateMachineLoader::bindableDataModel()': gives a type "
-        "Python has no way to take yet.")
+        "QScxmlStateMachineLoader::bindableDataModel()': gives a binding of "
+        "Qt's properties, 'QBindable<QScxmlDataModel *>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableInitialValues(*__, **_) -> Never:
     """
     Qt's 'QBindable<QVariantMap>
-    QScxmlStateMachineLoader::bindableInitialValues()': gives a type Python
-    has no way to take yet.
+    QScxmlStateMachineLoader::bindableInitialValues()': gives a binding of
+    Qt's properties, 'QBindable<QVariantMap>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineLoader.bindableInitialValues' has no cute "
         "function yet. Qt's 'QBindable<QVariantMap> "
-        "QScxmlStateMachineLoader::bindableInitialValues()': gives a type "
-        "Python has no way to take yet.")
+        "QScxmlStateMachineLoader::bindableInitialValues()': gives a "
+        "binding of Qt's properties, 'QBindable<QVariantMap>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableSource(*__, **_) -> Never:
     """
     Qt's 'QBindable<QUrl> QScxmlStateMachineLoader::bindableSource()': gives
-    a type Python has no way to take yet.
+    a binding of Qt's properties, 'QBindable<QUrl>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineLoader.bindableSource' has no cute function "
         "yet. Qt's 'QBindable<QUrl> "
-        "QScxmlStateMachineLoader::bindableSource()': gives a type Python "
-        "has no way to take yet.")
+        "QScxmlStateMachineLoader::bindableSource()': gives a binding of "
+        "Qt's properties, 'QBindable<QUrl>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableStateMachine(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlStateMachineLoader::bindableStateMachine()': gives a type Python
-    has no way to take yet.
+    QScxmlStateMachineLoader::bindableStateMachine()': gives a binding of
+    Qt's properties, 'QBindable<QScxmlStateMachine *>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineLoader.bindableStateMachine' has no cute "
         "function yet. Qt's 'QBindable<QScxmlStateMachine *> "
-        "QScxmlStateMachineLoader::bindableStateMachine()': gives a type "
-        "Python has no way to take yet.")
+        "QScxmlStateMachineLoader::bindableStateMachine()': gives a binding "
+        "of Qt's properties, 'QBindable<QScxmlStateMachine *>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")

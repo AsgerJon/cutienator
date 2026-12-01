@@ -153,6 +153,14 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRegularPolygonShape'
+  #  The signals Qt declares in QQuickRegularPolygonShape, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'cornerRadiusChanged', 'sideCountChanged', 'strokeColorChanged',
+      'strokeWidthChanged', 'fillColorChanged', 'joinStyleChanged',
+      'capStyleChanged', 'strokeStyleChanged', 'dashOffsetChanged',
+      'dashPatternChanged', 'fillGradientChanged', 'fillItemChanged',
+  )
 
   #  What C++ makes a QQuickRegularPolygonShape of, unasked, where a
   #  QQuickRegularPolygonShape is taken: the one argument of each constructor

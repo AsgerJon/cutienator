@@ -160,6 +160,12 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DPerspectiveCamera'
+  #  The signals Qt declares in QQuick3DPerspectiveCamera, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'clipNearChanged', 'clipFarChanged', 'fieldOfViewChanged',
+      'fieldOfViewOrientationChanged',
+  )
 
   #  Fallback Variables
 

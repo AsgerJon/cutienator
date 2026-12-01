@@ -158,6 +158,9 @@ class Q3DScenePrivate(QObject):
   __qt_class__ = 'Q3DScenePrivate'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in Q3DScenePrivate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('needRender',)
 
   #  What C++ makes a Q3DScenePrivate of, unasked, where a Q3DScenePrivate is
   #  taken: the one argument of each constructor Qt does not declare

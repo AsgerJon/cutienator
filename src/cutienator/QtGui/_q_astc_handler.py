@@ -61,8 +61,9 @@ class QAstcHandler(QTextureFileHandler):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 leans on 'QAstcHandler.
+  2 of the 6 functions Qt declares: 1 forbidden; 1 leans on
+  'lcQtGuiTextureIO()', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -183,21 +184,15 @@ class QAstcHandler(QTextureFileHandler):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QAstcHandler::QAstcHandler()': the compiler refuses its ritual as
-      it would be written here: call to implicitly-deleted default
-      constructor of 'CuteQAstcHandler'.
-    - Qt's 'QAstcHandler::QAstcHandler(const QAstcHandler &other)': leans on
-      'QAstcHandler::read()', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+    Qt's 'QAstcHandler::QAstcHandler(const QAstcHandler &other)': leans on
+    'lcQtGuiTextureIO()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QAstcHandler.__init__' has no cute function yet. Qt's "
-        "'QAstcHandler::QAstcHandler()': the compiler refuses its ritual as "
-        "it would be written here: call to implicitly-deleted default "
-        "constructor of 'CuteQAstcHandler'. Qt's "
         "'QAstcHandler::QAstcHandler(const QAstcHandler &other)': leans on "
-        "'QAstcHandler::read()', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'lcQtGuiTextureIO()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

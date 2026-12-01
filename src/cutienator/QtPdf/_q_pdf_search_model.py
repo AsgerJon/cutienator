@@ -49,13 +49,14 @@ class QPdfSearchModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QPdfSearchModel that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'resultsOnPage',
+  can call so far, 20 names in all: 'metaObject', 'tr', 'resultsOnPage',
   'resultAtIndex', 'document', 'searchString', 'roleNames', 'rowCount',
   'data', 'count', 'status', 'setSearchString', 'setDocument',
   'documentChanged', 'searchStringChanged', 'countChanged', 'statusChanged',
-  'updatePage', 'timerEvent'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QPdfSearchModel that Python can read
-  are attributes, 1 in all: 'm_roleNames'; see the section 'NAMESPACE'.
+  'updatePage', 'timerEvent', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QPdfSearchModel that Python
+  can read are attributes, 1 in all: 'm_roleNames'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +67,9 @@ class QPdfSearchModel(QAbstractListModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfSearchModel::~QPdfSearchModel()': the destructor: Python never
     removes a C++ QPdfSearchModel.
-  - Qt's 'QPdfSearchModelPrivate *QPdfSearchModel::d_func()': gives
-    'QPdfSearchModelPrivate', which has no cute class yet.
   - Qt's 'const QPdfSearchModelPrivate *QPdfSearchModel::d_func() const':
-    gives 'QPdfSearchModelPrivate', which has no cute class yet.
+    takes in Python what 'QPdfSearchModelPrivate *QPdfSearchModel::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -174,6 +174,12 @@ class QPdfSearchModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfSearchModel'
+  #  The signals Qt declares in QPdfSearchModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'documentChanged', 'searchStringChanged', 'countChanged',
+      'statusChanged',
+  )
 
   #  A C++ QPdfSearchModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -632,3 +638,19 @@ class QPdfSearchModel(QAbstractListModel):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QPdfSearchModel10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPdfSearchModelPrivate *QPdfSearchModel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfsearchmodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPdfSearchModelPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QPdfSearchModelPrivate *QPdfSearchModel::d_func()
+    return self.uglySide.call('ritual_ZN15QPdfSearchModel6d_funcEv')

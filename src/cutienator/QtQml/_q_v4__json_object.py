@@ -402,13 +402,13 @@ class JsonObject(QV4.Object):
     Qt's 'ReturnedValue QV4::JsonObject::method_stringify(const
     FunctionObject *a0, const Value *thisObject, const Value *argv, int
     argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: no member named 'replacerFunction' in
-    'QV4::String'.
+    not compile apart from its file: unknown type name 'Stringify'; did you
+    mean 'String'?.
     """
     raise NotImplementedError(
         "'QV4.JsonObject.method_stringify' has no cute function yet. Qt's "
         "'ReturnedValue QV4::JsonObject::method_stringify(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no member named "
-        "'replacerFunction' in 'QV4::String'.")
+        "source does not compile apart from its file: unknown type name "
+        "'Stringify'; did you mean 'String'?.")

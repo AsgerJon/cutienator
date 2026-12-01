@@ -3,7 +3,7 @@ The 'cutienator.QtWaylandCompositor' package provides the cute classes
 of the part of Qt named QtWaylandCompositor, under the name PySide6 has
 for it.
 
-  from cutienator.QtWaylandCompositor import QWaylandBufferRef, QWaylandOutputMode
+  from cutienator.QtWaylandCompositor import QWaylandBufferRef, QWaylandOutputModePrivate
 
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QWaylandBufferRef',
+    'QWaylandOutputModePrivate',
     'QWaylandOutputMode',
     'QWaylandSurfaceRole',
     'QWaylandCompositorExtensionPrivate',
@@ -93,6 +94,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_wayland_buffer_ref import QWaylandBufferRef
+  from ._q_wayland_output_mode_private import QWaylandOutputModePrivate
   from ._q_wayland_output_mode import QWaylandOutputMode
   from ._q_wayland_surface_role import QWaylandSurfaceRole
   from ._q_wayland_compositor_extension_private import QWaylandCompositorExtensionPrivate
@@ -167,6 +169,7 @@ else:
   #  time the class is asked for.
   __class_files__ = {
       'QWaylandBufferRef': '_q_wayland_buffer_ref',
+      'QWaylandOutputModePrivate': '_q_wayland_output_mode_private',
       'QWaylandOutputMode': '_q_wayland_output_mode',
       'QWaylandSurfaceRole': '_q_wayland_surface_role',
       'QWaylandCompositorExtensionPrivate': '_q_wayland_compositor_extension_private',

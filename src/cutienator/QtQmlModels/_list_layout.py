@@ -28,6 +28,13 @@ from ..QtQml import QV4
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QVariant = WAIT['QVariant']
+
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
@@ -46,10 +53,11 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ListLayout that has a ritual and that Python can
-  call so far, 3 names in all: 'getExistingRole', 'roleCount', 'sync'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  ListLayout that Python can read are attributes, 3 in all: 'currentBlock',
-  'currentBlockOffset', 'roles'; see the section 'NAMESPACE'.
+  call so far, 4 names in all: 'getRoleOrCreate', 'getExistingRole',
+  'roleCount', 'sync'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's ListLayout that Python can read are attributes, 3
+  in all: 'currentBlock', 'currentBlockOffset', 'roles'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,18 +67,14 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   - Qt's 'const Role &ListLayout::getRoleOrCreate(QV4::String *key,
     Role::DataType type)': names the enum 'ListLayout::Role::DataType', whose
     class cannot be named here.
+  - Qt's 'const Role &ListLayout::getRoleOrCreate(const QString &key,
+    Role::DataType type)': names the enum 'ListLayout::Role::DataType', whose
+    class cannot be named here.
   - Qt's 'const Role &ListLayout::createRole(const QString &key,
     Role::DataType type)': names the enum 'ListLayout::Role::DataType', whose
     class cannot be named here.
   - Qt's 'ListLayout::ListLayout(const ListLayout &other)': takes in Python
     what 'ListLayout::ListLayout(const ListLayout *other)' takes.
-
-  What has no ritual
-  ------------------
-
-  2 of the 13 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'ListLayout.
 
   What to expect
   --------------
@@ -84,8 +88,8 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   - A function giving a ListLayout back gives a copy the ritual made for
     Python, in a new cute ListLayout.
   - Each name of Qt's ListLayout that has no cute function yet, 'createRole',
-    'getRoleOrCreate', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside ListLayout, each a class in here as in C++.
@@ -682,6 +686,39 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str, QVariant)
+  def getRoleOrCreate(self, key: str, data: QVariant) -> Optional[Role]:
+    """
+    Calls Qt's 'const Role *ListLayout::getRoleOrCreate(const QString &key,
+    const QVariant &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/listlayout.html#getRoleOrCreate
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    data : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[Role]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const Role *ListLayout::getRoleOrCreate(const QString &key, const
+    #      QVariant &data)
+    address = self.uglySide.call(
+        'ritual_ZN10ListLayout15getRoleOrCreateERK7QStringRK8QVariant',
+        key, self._valueOf(data),
+    )
+    return ListLayout.Role._cuteAt(address)
+
   @staticmethod
   def createRole(*__, **_) -> Never:
     """
@@ -694,32 +731,3 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
         "&ListLayout::createRole(const QString &key, Role::DataType type)': "
         "names the enum 'ListLayout::Role::DataType', whose class cannot be "
         "named here.")
-
-  @staticmethod
-  def getRoleOrCreate(*__, **_) -> Never:
-    """
-    - Qt's 'const Role &ListLayout::getRoleOrCreate(QV4::String *key,
-      Role::DataType type)': names the enum 'ListLayout::Role::DataType',
-      whose class cannot be named here.
-    - Qt's 'const Role &ListLayout::getRoleOrCreate(const QString &key,
-      Role::DataType type)': Qt's library has no name for it, and its code in
-      Qt's source does not compile apart from its file: use of undeclared
-      identifier 'roleTypeName'.
-    - Qt's 'const Role *ListLayout::getRoleOrCreate(const QString &key, const
-      QVariant &data)': leans on 'ListLayout::getRoleOrCreate(QString const&,
-      ListLayout::Role::DataType)', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'ListLayout.getRoleOrCreate' has no cute function yet. Qt's 'const "
-        "Role &ListLayout::getRoleOrCreate(QV4::String *key, Role::DataType "
-        "type)': names the enum 'ListLayout::Role::DataType', whose class "
-        "cannot be named here. Qt's 'const Role "
-        "&ListLayout::getRoleOrCreate(const QString &key, Role::DataType "
-        "type)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'roleTypeName'. Qt's 'const Role "
-        "*ListLayout::getRoleOrCreate(const QString &key, const QVariant "
-        "&data)': leans on 'ListLayout::getRoleOrCreate(QString const&, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")

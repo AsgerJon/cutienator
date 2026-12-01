@@ -12,6 +12,7 @@ QQuickVideoOutput binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtMultimedia import QtVideo
@@ -59,7 +60,7 @@ class QQuickVideoOutput(QQuickItem):
   -----------
 
   Every function of Qt's QQuickVideoOutput that has a ritual and that Python
-  can call so far, 34 names in all: 'metaObject', 'tr', 'videoSink',
+  can call so far, 35 names in all: 'metaObject', 'tr', 'videoSink',
   'fillMode', 'setFillMode', 'orientation', 'setOrientation', 'mirrored',
   'setMirrored', 'sourceRect', 'contentRect', 'endOfStreamPolicy',
   'setEndOfStreamPolicy', 'clearOutput', 'sourceChanged', 'fillModeChanged',
@@ -68,10 +69,10 @@ class QQuickVideoOutput(QQuickItem):
   'itemChange', 'geometryChange', 'releaseResources', 'nativeSize',
   'updateGeometry', 'adjustedViewport', 'setFrame', 'initRhiForSink',
   'updateHdr', 'disconnectWindowConnections', '_q_newFrame',
-  '_q_updateGeometry'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQuickVideoOutput that Python can read are
-  attributes, 15 in all: 'm_nativeSize', 'm_geometryDirty', 'm_lastRect',
-  'm_contentRect', 'm_orientation', 'm_mirrored',
+  '_q_updateGeometry', 'setSignalBackoff'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickVideoOutput that Python
+  can read are attributes, 15 in all: 'm_nativeSize', 'm_geometryDirty',
+  'm_lastRect', 'm_contentRect', 'm_orientation', 'm_mirrored',
   'm_frameDisplayingRotation', 'm_aspectRatioMode', 'm_sink',
   'm_videoFormat', 'm_frame', 'm_frameChanged', 'm_renderedRect',
   'm_sourceTextureRect', 'm_endOfStreamPolicy'; see the section 'NAMESPACE'.
@@ -85,9 +86,6 @@ class QQuickVideoOutput(QQuickItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickVideoOutput::~QQuickVideoOutput()': the destructor: Python
     never removes a C++ QQuickVideoOutput.
-  - Qt's 'void
-    QQuickVideoOutput::setSignalBackoff(std::optional<std::chrono::
-    nanoseconds> a0)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -109,8 +107,8 @@ class QQuickVideoOutput(QQuickItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickVideoOutput that has no cute function yet,
-    'makeGuardedCall', 'setSignalBackoff', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'makeGuardedCall', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickVideoOutput, each a class in here as in
@@ -134,6 +132,165 @@ class QQuickVideoOutput(QQuickItem):
     Stretch = Kee[int](0)
     PreserveAspectFit = Kee[int](1)
     PreserveAspectCrop = Kee[int](2)
+
+  #  The classes Qt writes inside QQuickVideoOutput, each a class in here as
+  #  in C++.
+
+  class DestructorGuard(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickVideoOutput::DestructorGuard: a plain Python
+    object standing in front of one C++ QQuickVideoOutput::DestructorGuard.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickVideoOutput::DestructorGuard yet. It can be
+    made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQuickVideoOutput::DestructorGuard that Python can read are attributes, 1
+    in all: 'm_isAlive'; see the section 'NAMESPACE'.
+
+    What has no ritual
+    ------------------
+
+    1 of the 2 functions Qt declares: 1 a template.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickVideoOutput::DestructorGuard is created at the first use,
+      not by 'QQuickVideoOutput::DestructorGuard(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QQuickVideoOutput::DestructorGuard.
+    - Each name of Qt's QQuickVideoOutput::DestructorGuard that has no cute
+      function yet, 'runWhileAlive', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickVideoOutput::DestructorGuard'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickVideoOutput::DestructorGuard, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_isAlive = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_isAlive.GET
+    def _getM_isAlive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickVideoOutput::DestructorGuard::m_isAlive'.
+      """
+      #  reads the data member bool
+      #      QQuickVideoOutput::DestructorGuard::m_isAlive
+      return self.uglySide.call(
+          'ritual_get_17QQuickVideoOutput15DestructorGuard9m_isAlive',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_isAlive.SET
+    def _setM_isAlive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickVideoOutput::DestructorGuard::m_isAlive'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_isAlive', value, bool)
+      #  writes the data member bool
+      #      QQuickVideoOutput::DestructorGuard::m_isAlive
+      self.uglySide.call(
+          'ritual_set_17QQuickVideoOutput15DestructorGuard9m_isAlive', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickVideoOutput::DestructorGuard::DestructorGuard()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickvideooutput-destructorguard.html
+      """
+      #  QQuickVideoOutput::DestructorGuard::DestructorGuard()
+      self._noteCreation(
+          QQuickVideoOutput.DestructorGuard, lambda: Rituals.call(
+              'ritual_ZN17QQuickVideoOutput15DestructorGuardC1Ev',
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def runWhileAlive(*__, **_) -> Never:
+      """
+      Qt's 'QQuickVideoOutput::DestructorGuard::runWhileAlive': a template: a
+      pattern and no single function.
+      """
+      raise NotImplementedError(
+          "'QQuickVideoOutput.DestructorGuard.runWhileAlive' has no cute "
+          "function yet. Qt's "
+          "'QQuickVideoOutput::DestructorGuard::runWhileAlive': a template: "
+          "a pattern and no single function.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +339,36 @@ class QQuickVideoOutput(QQuickItem):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def setSignalBackoff(ns: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickVideoOutput::setSignalBackoff(std::optional<std::chrono::
+    nanoseconds> a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickvideooutput.html#setSignalBackoff
+
+    Parameters
+    ----------
+
+    ns : Optional[int]
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::nanoseconds' says. Passed on as it is. None is passed on
+      as no value.
+    """
+    #  void QQuickVideoOutput::setSignalBackoff(std::optional<std::chrono::
+    #      nanoseconds> a0)
+    ns = CuteMixin._memoryOf(
+        None if ns is None else [ns.value], ctypes.c_longlong)
+    Rituals.call(
+        'ritual_ZN17QQuickVideoOutput16setSignalBackoffESt8optionalINSt6chr'
+        'ono8durationIlSt5ratioILl1ELl1000000000EEEEE',
+        ns[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +376,13 @@ class QQuickVideoOutput(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVideoOutput'
+  #  The signals Qt declares in QQuickVideoOutput, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'fillModeChanged', 'orientationChanged',
+      'mirroredChanged', 'sourceRectChanged', 'contentRectChanged',
+      'endOfStreamPolicyChanged',
+  )
 
   #  What C++ makes a QQuickVideoOutput of, unasked, where a
   #  QQuickVideoOutput is taken: the one argument of each constructor Qt does
@@ -1290,16 +1484,3 @@ class QQuickVideoOutput(QQuickItem):
         "'QQuickVideoOutput.makeGuardedCall' has no cute function yet. Qt's "
         "'QQuickVideoOutput::makeGuardedCall': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def setSignalBackoff(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickVideoOutput::setSignalBackoff(std::optional<std::chrono::
-    nanoseconds> a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickVideoOutput.setSignalBackoff' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickVideoOutput::setSignalBackoff(std::optional<std::chrono::nano"
-        "seconds> a0)': takes a type Python has no way to hand over yet.")

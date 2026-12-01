@@ -16,8 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtGui import QColorSpace
 from . import QQuickColorSpaceEnums
@@ -84,6 +85,19 @@ class QQuickColorSpaceValueType(QColorSpace):
   - A function giving a QQuickColorSpaceValueType back gives a copy the
     ritual made for Python, in a new cute QQuickColorSpaceValueType.
   """
+
+  #  The enums Qt writes inside QQuickColorSpaceValueType, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickColorSpaceValueType::QmlIsAnonymous' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

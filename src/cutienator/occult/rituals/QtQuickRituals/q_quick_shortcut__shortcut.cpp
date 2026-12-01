@@ -1,0 +1,99 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQuick/6.12.0/QtQuick/private/qquickshortcut_p.h, Qt 6.12.0. Changes
+//  made here are lost.
+#include <QtCore/qglobal.h>
+#include <QtQuick/qtquickglobal.h>
+#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#if QT_CONFIG(shortcut)
+#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/QtQuick>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick/6.12.0/QtQuick/private/qquickshortcut_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qvariant.h>
+#include <QtGui/qkeysequence.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick/private/qquickshortcut_p.h>
+#include <QtQuick/qquickitem.h>
+#include <QtQuick/qquickwindow.h>
+#include <QtQuick/private/qquickrendercontrol_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtQml/qqmlinfo.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/quick/util/qquickshortcut.cpp, line 430, as _ZNK14QQuickShortcut8Shortcut7matchesEP14QShortcutEvent
+inline bool QQuickShortcut::Shortcut::matches(QShortcutEvent *event) const
+{
+    return event->shortcutId() == id && event->key() == keySequence;
+}
+//  -----------------------------------------------------------------------
+
+//  QQuickShortcut::Shortcut::Shortcut()
+extern "C" Q_DECL_EXPORT
+QQuickShortcut::Shortcut *ritual_ZN14QQuickShortcut8ShortcutC1Ev() {
+  return new QQuickShortcut::Shortcut();
+}
+
+//  bool QQuickShortcut::Shortcut::matches(QShortcutEvent *event) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK14QQuickShortcut8Shortcut7matchesEP14QShortcutEvent(
+    const QQuickShortcut::Shortcut *self,
+    QShortcutEvent *event) {
+  return self->matches(event);
+}
+
+//  reads the data member int QQuickShortcut::Shortcut::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQuickShortcut8Shortcut2id(QQuickShortcut::Shortcut *self) {
+  return self->id;
+}
+
+//  writes the data member int QQuickShortcut::Shortcut::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut8Shortcut2id(
+    QQuickShortcut::Shortcut *self,
+    int value) {
+  self->id = value;
+}
+
+//  reads the data member QVariant QQuickShortcut::Shortcut::userValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_14QQuickShortcut8Shortcut9userValue(
+    QQuickShortcut::Shortcut *self) {
+  return &self->userValue;
+}
+
+//  writes the data member QVariant QQuickShortcut::Shortcut::userValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut8Shortcut9userValue(
+    QQuickShortcut::Shortcut *self,
+    const QVariant *value) {
+  self->userValue = *value;
+}
+
+//  reads the data member QKeySequence QQuickShortcut::Shortcut::keySequence
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_14QQuickShortcut8Shortcut11keySequence(
+    QQuickShortcut::Shortcut *self) {
+  return &self->keySequence;
+}
+
+//  writes the data member QKeySequence QQuickShortcut::Shortcut::keySequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut8Shortcut11keySequence(
+    QQuickShortcut::Shortcut *self,
+    const QKeySequence *value) {
+  self->keySequence = *value;
+}
+
+#endif  // QT_CONFIG(shortcut)

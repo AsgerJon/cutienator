@@ -49,10 +49,18 @@ class Scxml(DocumentModel.StateContainer, DocumentModel.Node):
   Every function of Qt's DocumentModel::Scxml that has a ritual and that
   Python can call so far, 3 names in all: 'add', 'asScxml', 'accept'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  DocumentModel::Scxml that Python can read are attributes, 10 in all:
+  DocumentModel::Scxml that Python can read are attributes, 9 in all:
   'initial', 'name', 'dataModel', 'cppDataModelClassName',
   'cppDataModelHeaderName', 'binding', 'children', 'dataElements',
-  'initialSetup', 'initialTransition'; see the section 'NAMESPACE'.
+  'initialTransition'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member InstructionSequence
+    DocumentModel::Scxml::initialSetup': a list of
+    'DocumentModel::Instruction', whose class has no rituals of that list, so
+    its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -139,7 +147,6 @@ class Scxml(DocumentModel.StateContainer, DocumentModel.Node):
   binding = Field()
   children = Field()
   dataElements = Field()
-  initialSetup = Field()
   initialTransition = Field()
 
   #  Virtual Variables
@@ -241,21 +248,6 @@ class Scxml(DocumentModel.StateContainer, DocumentModel.Node):
         'ritual_get_13DocumentModel5Scxml12dataElements',
     )
     return QList[DocumentModel.DataElement]._cuteInside(address, self)
-
-  @initialSetup.GET
-  def _getInitialSetup(self) -> QList[DocumentModel.Instruction]:
-    """
-    Reads Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Scxml::initialSetup' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    DocumentModel::Scxml. It keeps this object alive while it is held.
-    """
-    #  reads the data member InstructionSequence
-    #      DocumentModel::Scxml::initialSetup
-    address = self.uglySide.call(
-        'ritual_get_13DocumentModel5Scxml12initialSetup',
-    )
-    return QList[DocumentModel.Instruction]._cuteInside(address, self)
 
   @initialTransition.GET
   def _getInitialTransition(self) -> Optional[DocumentModel.Transition]:
@@ -398,28 +390,6 @@ class Scxml(DocumentModel.StateContainer, DocumentModel.Node):
     #      DocumentModel::Scxml::dataElements
     self.uglySide.call(
         'ritual_set_13DocumentModel5Scxml12dataElements',
-        self._valueOf(value),
-    )
-
-  @initialSetup.SET
-  def _setInitialSetup(
-      self,
-      value: QList[DocumentModel.Instruction],
-  ) -> None:
-    """
-    Writes Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Scxml::initialSetup'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[DocumentModel.Instruction](value)
-    if not isinstance(value, QList[DocumentModel.Instruction]):
-      raise TypeException(
-          'initialSetup', value, QList[DocumentModel.Instruction])
-    #  writes the data member InstructionSequence
-    #      DocumentModel::Scxml::initialSetup
-    self.uglySide.call(
-        'ritual_set_13DocumentModel5Scxml12initialSetup',
         self._valueOf(value),
     )
 

@@ -136,7 +136,7 @@ class QWidgetPrivate(QObjectPrivate):
   'setNetWmWindowTypes', 'stealKeyboardGrab', 'stealMouseGrab',
   'hasChildWithFocusPolicy'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QWidgetPrivate that Python can read are attributes, 56 in all:
+  QWidgetPrivate that Python can read are attributes, 57 in all:
   'focus_next', 'focus_prev', 'focus_child', 'layout', 'needsFlush',
   'redirectDev', 'widgetItem', 'extraPaintEngine', 'polished',
   'graphicsEffect', 'imHints', 'opaqueChildren', 'dirty', 'toolTip',
@@ -145,8 +145,8 @@ class QWidgetPrivate(QObjectPrivate):
   'inheritedFontResolveMask', 'directPaletteResolveMask',
   'inheritedPaletteResolveMask', 'leftmargin', 'topmargin', 'rightmargin',
   'bottommargin', 'leftLayoutItemMargin', 'topLayoutItemMargin',
-  'rightLayoutItemMargin', 'bottomLayoutItemMargin', 'data', 'size_policy',
-  'locale', 'redirectOffset', 'actions', 'fg_role', 'bg_role',
+  'rightLayoutItemMargin', 'bottomLayoutItemMargin', 'hd', 'data',
+  'size_policy', 'locale', 'redirectOffset', 'actions', 'fg_role', 'bg_role',
   'dirtyOpaqueChildren', 'isOpaque', 'retainSizeWhenHiddenChanged',
   'inDirtyList', 'isScrolled', 'isMoved', 'usesDoubleBufferedGLContext',
   'mustHaveWindowHandle', 'renderToTexture', 'textureChildSeen',
@@ -171,8 +171,8 @@ class QWidgetPrivate(QObjectPrivate):
     *w)': names 'Qt::WindowFlags', which has no cute class yet.
   - Qt's 'std::string QWidgetPrivate::flagsForDumping() const': gives a type
     Python has no way to take yet.
-  - Qt's 'reads the data member Qt::HANDLE QWidgetPrivate::hd': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member Qt::HANDLE QWidgetPrivate::hd': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1111,6 +1111,7 @@ class QWidgetPrivate(QObjectPrivate):
   topLayoutItemMargin = Field()
   rightLayoutItemMargin = Field()
   bottomLayoutItemMargin = Field()
+  hd = Field()
   data = Field()
   size_policy = Field()
   locale = Field()
@@ -1460,6 +1461,14 @@ class QWidgetPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_14QWidgetPrivate22bottomLayoutItemMargin',
     )
+
+  @hd.GET
+  def _getHd(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE QWidgetPrivate::hd'.
+    """
+    #  reads the data member Qt::HANDLE QWidgetPrivate::hd
+    return self.uglySide.call('ritual_get_14QWidgetPrivate2hd')
 
   @data.GET
   def _getData(self) -> QWidgetData:

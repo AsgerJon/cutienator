@@ -24,10 +24,16 @@ from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QObject
   from ..QtQml import QQmlGuardImpl
-  from . import QQuickState, QQuickStateAction
+  from . import QQuickState, QQuickStateAction, QQuickStateOperation
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickStateOperation = WAIT['QQuickStateOperation']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,38 +52,23 @@ class QQuickStatePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickStatePrivate that has a ritual and that Python
-  can call so far, 3 names in all: 'q_func', 'generateActionList',
+  can call so far, 9 names in all: 'q_func', 'operations_append',
+  'operations_clear', 'operations_count', 'operations_at',
+  'operations_replace', 'operations_removeLast', 'generateActionList',
   'complete'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QQuickStatePrivate that Python can read are attributes, 10
-  in all: 'name', 'when', 'whenKnown', 'named', 'operations', 'revertList',
-  'reverting', 'extends', 'inState', 'group'; see the section 'NAMESPACE'.
+  members of Qt's QQuickStatePrivate that Python can read are attributes, 9
+  in all: 'name', 'when', 'whenKnown', 'named', 'operations', 'reverting',
+  'extends', 'inState', 'group'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickState *QQuickStatePrivate::q_func() const': takes in
     Python what 'QQuickState *QQuickStatePrivate::q_func()' takes.
-  - Qt's 'void QQuickStatePrivate::operations_append(
-    QQmlListProperty<QQuickStateOperation> *prop, QQuickStateOperation *op)':
-    names 'QQmlListProperty<QQuickStateOperation>', which has no cute class
-    yet.
-  - Qt's 'void QQuickStatePrivate::operations_clear(
-    QQmlListProperty<QQuickStateOperation> *prop)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-  - Qt's 'qsizetype QQuickStatePrivate::operations_count(
-    QQmlListProperty<QQuickStateOperation> *prop)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-  - Qt's 'QQuickStateOperation
-    *QQuickStatePrivate::operations_at(QQmlListProperty<QQuickStateOperation>
-    *prop, qsizetype index)': names 'QQmlListProperty<QQuickStateOperation>',
-    which has no cute class yet.
-  - Qt's 'void QQuickStatePrivate::operations_replace(
-    QQmlListProperty<QQuickStateOperation> *prop, qsizetype index,
-    QQuickStateOperation *op)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-  - Qt's 'void QQuickStatePrivate::operations_removeLast(
-    QQmlListProperty<QQuickStateOperation> *prop)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
+  - Qt's 'reads the data member SimpleActionList
+    QQuickStatePrivate::revertList': a list of 'QQuickSimpleAction', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
 
   What to expect
   --------------
@@ -90,10 +81,6 @@ class QQuickStatePrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickStatePrivate.
-  - Each name of Qt's QQuickStatePrivate that has no cute function yet,
-    'operations_append', 'operations_at', 'operations_clear',
-    'operations_count', 'operations_removeLast', 'operations_replace', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuickStatePrivate, each a class in here as
@@ -114,23 +101,20 @@ class QQuickStatePrivate(QObjectPrivate):
 
     Every function of Qt's QQuickStatePrivate::OperationGuard that has a
     ritual and that Python can call so far, 1 name in all:
-    'objectDestroyedImpl'. It can be made from Python, in 1 way; see
-    '__init__'.
+    'objectDestroyedImpl'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QQuickStatePrivate::OperationGuard
+    that Python can read are attributes, 1 in all: 'list'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QQuickStatePrivate::OperationGuard::OperationGuard(QObject *obj,
-      QList<OperationGuard> *l)': names
-      'QList<QQuickStatePrivate::OperationGuard>', which has no cute class
-      yet.
     - Qt's 'QQuickStatePrivate::OperationGuard::~OperationGuard()': the
       destructor: Python removes its C++ QQuickStatePrivate::OperationGuard
       by it, and has no other use for it.
-    - Qt's 'reads the data member QList<OperationGuard> *
-      QQuickStatePrivate::OperationGuard::list': gives
-      'QList<QQuickStatePrivate::OperationGuard>', which has no cute class
-      yet.
+    - Qt's 'writes the data member QList<OperationGuard> *
+      QQuickStatePrivate::OperationGuard::list': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -151,6 +135,7 @@ class QQuickStatePrivate(QObjectPrivate):
     #  until it is made; see 'WAIT'. A type checker reads the imports at the
     #  top of the file instead.
     if not TYPE_CHECKING:
+      QObject = WAIT['QObject']
       QQmlGuardImpl = WAIT['QQmlGuardImpl']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,12 +187,31 @@ class QQuickStatePrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickStatePrivate::OperationGuard, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    list = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @list.GET
+    def _getList(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QList<QQuickStatePrivate::OperationGuard> *
+      QQuickStatePrivate::OperationGuard::list'.
+      """
+      #  reads the data member QList<OperationGuard> *
+      #      QQuickStatePrivate::OperationGuard::list
+      return self.uglySide.call(
+          'ritual_get_18QQuickStatePrivate14OperationGuard4list',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +267,40 @@ class QQuickStatePrivate(QObjectPrivate):
               self._valueOf(other),
           ))
 
+    @overload(QObject, int)
+    @overload(QObject, NoneType)
+    @overload(NoneType, int)
+    @overload(NoneType, NoneType)
+    def __init__(self, obj: Optional[QObject], l: Optional[int]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickStatePrivate::OperationGuard::OperationGuard(QObject *obj,
+      QList<OperationGuard> *l)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstateprivate-operationguard.html
+
+      Parameters
+      ----------
+
+      obj : Optional[QObject]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      l : Optional[int]
+        The address of a 'QList<QQuickStatePrivate::OperationGuard>', which
+        no cute class stands for, as a number: an int, passed on as it is.
+        None is passed on as no address.
+      """
+      #  QQuickStatePrivate::OperationGuard::OperationGuard(QObject *obj,
+      #      QList<OperationGuard> *l)
+      self._noteCreation(
+          QQuickStatePrivate.OperationGuard, lambda: Rituals.call(
+              'ritual_ZN18QQuickStatePrivate14OperationGuardC1EP7QObjectP5Q'
+              'ListIS0_E',
+              self._addressOf(obj, 'QObject'), l,
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,6 +338,209 @@ class QQuickStatePrivate(QObjectPrivate):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(int, QQuickStateOperation)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickStateOperation)
+  @overload(NoneType, NoneType)
+  def operations_append(
+      prop: Optional[int],
+      op: Optional[QQuickStateOperation],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickStatePrivate::operations_append(
+    QQmlListProperty<QQuickStateOperation> *prop, QQuickStateOperation *op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateprivate.html#operations_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickStateOperation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    op : Optional[QQuickStateOperation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickStatePrivate::operations_append(
+    #      QQmlListProperty<QQuickStateOperation> *prop, QQuickStateOperation
+    #      *op)
+    Rituals.call(
+        'ritual_ZN18QQuickStatePrivate17operations_appendEP16QQmlListProper'
+        'tyI20QQuickStateOperationEPS1_',
+        prop, CuteMixin._addressOf(op),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def operations_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickStatePrivate::operations_clear(
+    QQmlListProperty<QQuickStateOperation> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateprivate.html#operations_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickStateOperation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickStatePrivate::operations_clear(
+    #      QQmlListProperty<QQuickStateOperation> *prop)
+    Rituals.call(
+        'ritual_ZN18QQuickStatePrivate16operations_clearEP16QQmlListPropert'
+        'yI20QQuickStateOperationE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def operations_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuickStatePrivate::operations_count(
+    QQmlListProperty<QQuickStateOperation> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateprivate.html#operations_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickStateOperation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickStatePrivate::operations_count(
+    #      QQmlListProperty<QQuickStateOperation> *prop)
+    return Rituals.call(
+        'ritual_ZN18QQuickStatePrivate16operations_countEP16QQmlListPropert'
+        'yI20QQuickStateOperationE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def operations_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QQuickStateOperation]:
+    """
+    Calls Qt's 'QQuickStateOperation
+    *QQuickStatePrivate::operations_at(QQmlListProperty<QQuickStateOperation>
+    *prop, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateprivate.html#operations_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickStateOperation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickStateOperation]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickStateOperation *QQuickStatePrivate::operations_at(
+    #      QQmlListProperty<QQuickStateOperation> *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN18QQuickStatePrivate13operations_atEP16QQmlListPropertyI2'
+        '0QQuickStateOperationEx',
+        prop, index,
+    )
+    from . import QQuickStateOperation
+    return QQuickStateOperation._cuteAt(address)
+
+  @staticmethod
+  @overload(int, int, QQuickStateOperation)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQuickStateOperation)
+  @overload(NoneType, int, NoneType)
+  def operations_replace(
+      prop: Optional[int],
+      index: int,
+      op: Optional[QQuickStateOperation],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickStatePrivate::operations_replace(
+    QQmlListProperty<QQuickStateOperation> *prop, qsizetype index,
+    QQuickStateOperation *op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateprivate.html#operations_replace
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickStateOperation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    op : Optional[QQuickStateOperation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickStatePrivate::operations_replace(
+    #      QQmlListProperty<QQuickStateOperation> *prop, qsizetype index,
+    #      QQuickStateOperation *op)
+    Rituals.call(
+        'ritual_ZN18QQuickStatePrivate18operations_replaceEP16QQmlListPrope'
+        'rtyI20QQuickStateOperationExPS1_',
+        prop, index, CuteMixin._addressOf(op),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def operations_removeLast(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickStatePrivate::operations_removeLast(
+    QQmlListProperty<QQuickStateOperation> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateprivate.html#operations_removeLast
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickStateOperation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickStatePrivate::operations_removeLast(
+    #      QQmlListProperty<QQuickStateOperation> *prop)
+    Rituals.call(
+        'ritual_ZN18QQuickStatePrivate21operations_removeLastEP16QQmlListPr'
+        'opertyI20QQuickStateOperationE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +564,6 @@ class QQuickStatePrivate(QObjectPrivate):
   whenKnown = Field()
   named = Field()
   operations = Field()
-  revertList = Field()
   reverting = Field()
   extends = Field()
   inState = Field()
@@ -381,21 +621,6 @@ class QQuickStatePrivate(QObjectPrivate):
         'ritual_get_18QQuickStatePrivate10operations',
     )
     return QList[QQuickStatePrivate.OperationGuard]._cuteInside(address, self)
-
-  @revertList.GET
-  def _getRevertList(self) -> QList[QQuickSimpleAction]:
-    """
-    Reads Qt's data member 'QQuickStatePrivate::SimpleActionList
-    QQuickStatePrivate::revertList' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QQuickStatePrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member SimpleActionList QQuickStatePrivate::revertList
-    address = self.uglySide.call(
-        'ritual_get_18QQuickStatePrivate10revertList',
-    )
-    from . import QQuickSimpleAction
-    return QList[QQuickSimpleAction]._cuteInside(address, self)
 
   @reverting.GET
   def _getReverting(self) -> QList[QQuickRevertAction]:
@@ -525,23 +750,6 @@ class QQuickStatePrivate(QObjectPrivate):
         'ritual_set_18QQuickStatePrivate10operations', self._valueOf(value),
     )
 
-  @revertList.SET
-  def _setRevertList(self, value: QList[QQuickSimpleAction]) -> None:
-    """
-    Writes Qt's data member 'QQuickStatePrivate::SimpleActionList
-    QQuickStatePrivate::revertList'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QQuickSimpleAction
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuickSimpleAction](value)
-    if not isinstance(value, QList[QQuickSimpleAction]):
-      raise TypeException('revertList', value, QList[QQuickSimpleAction])
-    #  writes the data member SimpleActionList QQuickStatePrivate::revertList
-    self.uglySide.call(
-        'ritual_set_18QQuickStatePrivate10revertList', self._valueOf(value),
-    )
-
   @reverting.SET
   def _setReverting(self, value: QList[QQuickRevertAction]) -> None:
     """
@@ -669,94 +877,3 @@ class QQuickStatePrivate(QObjectPrivate):
     """
     #  void QQuickStatePrivate::complete()
     self.uglySide.call('ritual_ZN18QQuickStatePrivate8completeEv')
-
-  @staticmethod
-  def operations_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStatePrivate::operations_append(
-    QQmlListProperty<QQuickStateOperation> *prop, QQuickStateOperation *op)':
-    names 'QQmlListProperty<QQuickStateOperation>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStatePrivate.operations_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickStatePrivate::operations_append(QQmlListProperty<QQuickStateO"
-        "peration> *prop, QQuickStateOperation *op)': names "
-        "'QQmlListProperty<QQuickStateOperation>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def operations_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStateOperation
-    *QQuickStatePrivate::operations_at(QQmlListProperty<QQuickStateOperation>
-    *prop, qsizetype index)': names 'QQmlListProperty<QQuickStateOperation>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStatePrivate.operations_at' has no cute function yet. Qt's "
-        "'QQuickStateOperation "
-        "*QQuickStatePrivate::operations_at(QQmlListProperty<QQuickStateOper"
-        "ation> *prop, qsizetype index)': names "
-        "'QQmlListProperty<QQuickStateOperation>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def operations_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStatePrivate::operations_clear(
-    QQmlListProperty<QQuickStateOperation> *prop)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStatePrivate.operations_clear' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickStatePrivate::operations_clear(QQmlListProperty<QQuickStateOp"
-        "eration> *prop)': names 'QQmlListProperty<QQuickStateOperation>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def operations_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickStatePrivate::operations_count(
-    QQmlListProperty<QQuickStateOperation> *prop)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStatePrivate.operations_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuickStatePrivate::operations_count(QQmlListProperty<QQuickStateOp"
-        "eration> *prop)': names 'QQmlListProperty<QQuickStateOperation>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def operations_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStatePrivate::operations_removeLast(
-    QQmlListProperty<QQuickStateOperation> *prop)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStatePrivate.operations_removeLast' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickStatePrivate::operations_removeLast(QQmlListProperty<QQuickSt"
-        "ateOperation> *prop)': names "
-        "'QQmlListProperty<QQuickStateOperation>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def operations_replace(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStatePrivate::operations_replace(
-    QQmlListProperty<QQuickStateOperation> *prop, qsizetype index,
-    QQuickStateOperation *op)': names
-    'QQmlListProperty<QQuickStateOperation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStatePrivate.operations_replace' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickStatePrivate::operations_replace(QQmlListProperty<QQuickState"
-        "Operation> *prop, qsizetype index, QQuickStateOperation *op)': "
-        "names 'QQmlListProperty<QQuickStateOperation>', which has no cute "
-        "class yet.")

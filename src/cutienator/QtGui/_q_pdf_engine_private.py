@@ -15,11 +15,13 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QPaintEnginePrivate, QPdfEngine
@@ -67,25 +69,27 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   -----------
 
   Every function of Qt's QPdfEnginePrivate that has a ritual and that Python
-  can call so far, 30 names in all: 'q_func', 'requestObject', 'writeHeader',
+  can call so far, 33 names in all: 'q_func', 'requestObject', 'writeHeader',
   'writeTail', 'addImage', 'addConstantAlphaObject', 'addBrushPattern',
   'drawTextItem', 'pageMatrix', 'newPage', 'gradientBrush',
   'generateGradientShader', 'generateLinearGradientShader',
-  'generateRadialGradientShader', 'colorModelForColor', 'writeInfo',
+  'generateRadialGradientShader', 'createShadingFunction',
+  'colorModelForColor', 'writeColor', 'writeInfo',
   'writeXmpDocumentMetaData', 'writeOutputIntent', 'writePageRoot',
   'writeDestsRoot', 'writeAttachmentRoot', 'writeNamesRoot', 'writeFonts',
-  'embedFont', 'calcUserUnit', 'writePage', 'addXrefEntry', 'printString',
-  'write', 'writeCompressed'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QPdfEnginePrivate that Python can read
-  are attributes, 42 in all: 'currentObject', 'currentPage', 'brushOrigin',
-  'brush', 'pen', 'clips', 'clipEnabled', 'allClipped', 'hasPen', 'hasBrush',
-  'simplePen', 'needsTransform', 'opacity', 'pdfVersion', 'colorModel',
-  'pdev', 'outDevice', 'ownsDevice', 'outputFileName', 'title', 'creator',
-  'author', 'documentId', 'embedFonts', 'resolution', 'outputIntent',
-  'm_pageLayout', 'xrefPositions', 'stream', 'streampos', 'pageRoot',
-  'namesRoot', 'destsRoot', 'attachmentsRoot', 'catalog', 'info',
-  'graphicsState', 'patternColorSpaceRGB', 'patternColorSpaceGrayscale',
-  'patternColorSpaceCMYK', 'pages', 'xmpDocumentMetadata'; see the section
+  'embedFont', 'calcUserUnit', 'writeImage', 'writePage', 'addXrefEntry',
+  'printString', 'write', 'writeCompressed'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QPdfEnginePrivate that Python
+  can read are attributes, 44 in all: 'currentObject', 'currentPage',
+  'brushOrigin', 'brush', 'pen', 'clips', 'clipEnabled', 'allClipped',
+  'hasPen', 'hasBrush', 'simplePen', 'needsTransform', 'opacity',
+  'pdfVersion', 'colorModel', 'pdev', 'outDevice', 'ownsDevice',
+  'outputFileName', 'title', 'creator', 'author', 'documentId', 'embedFonts',
+  'resolution', 'outputIntent', 'm_pageLayout', 'xrefPositions', 'stream',
+  'streampos', 'pageRoot', 'namesRoot', 'destsRoot', 'attachmentsRoot',
+  'catalog', 'info', 'graphicsState', 'patternColorSpaceRGB',
+  'patternColorSpaceGrayscale', 'patternColorSpaceCMYK', 'pages',
+  'destCache', 'fileCache', 'xmpDocumentMetadata'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -95,17 +99,6 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     Python what 'QPdfEngine *QPdfEnginePrivate::q_func()' takes.
   - Qt's 'QPdfEnginePrivate::~QPdfEnginePrivate()': the destructor: Python
     never removes a C++ QPdfEnginePrivate.
-  - Qt's 'ShadingFunctionResult
-    QPdfEnginePrivate::createShadingFunction(const QGradient *gradient, int
-    from, int to, bool reflect, bool alpha)': gives a type Python has no way
-    to take yet.
-  - Qt's 'void QPdfEnginePrivate::writeColor(ColorDomain domain, const QColor
-    &color)': names the enum 'QPdfEnginePrivate::ColorDomain', whose class
-    cannot be named here.
-  - Qt's 'int QPdfEnginePrivate::writeImage(const QByteArray &data, int
-    width, int height, WriteImageOption option, int maskObject, int
-    softMaskObject, bool dct, bool isMono)': names the enum
-    'QPdfEnginePrivate::WriteImageOption', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -124,9 +117,848 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     is as in C++.
   - Python never removes the C++ QPdfEnginePrivate.
   - Each name of Qt's QPdfEnginePrivate that has no cute function yet,
-    'createShadingFunction', 'writeColor', 'writeImage', 'xprintf', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'xprintf', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
+
+  #  The enums Qt writes inside QPdfEnginePrivate, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class ColorDomain(CuteNum, scoped=True):
+    """
+    The enum 'QPdfEnginePrivate::ColorDomain' of Qt, with the 3 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Stroking = Kee[int](0)
+    NonStroking = Kee[int](1)
+    NonStrokingPattern = Kee[int](2)
+
+  class WriteImageOption(CuteNum, scoped=True):
+    """
+    The enum 'QPdfEnginePrivate::WriteImageOption' of Qt, with the 4 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Monochrome = Kee[int](0)
+    Grayscale = Kee[int](1)
+    RGB = Kee[int](2)
+    CMYK = Kee[int](3)
+
+  #  The classes Qt writes inside QPdfEnginePrivate, each a class in here as
+  #  in C++.
+
+  class AttachmentInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QPdfEnginePrivate::AttachmentInfo: a plain Python
+    object standing in front of one C++ QPdfEnginePrivate::AttachmentInfo.
+
+    C++ hands a QPdfEnginePrivate::AttachmentInfo around as a copy, so every
+    C++ QPdfEnginePrivate::AttachmentInfo behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QPdfEnginePrivate::AttachmentInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPdfEnginePrivate::AttachmentInfo that Python can read are attributes, 3
+    in all: 'fileName', 'data', 'mimeType'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QPdfEnginePrivate::AttachmentInfo::~AttachmentInfo()': the
+      destructor: Python removes its C++ QPdfEnginePrivate::AttachmentInfo by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QPdfEnginePrivate::AttachmentInfo is created at the first use,
+      not by 'QPdfEnginePrivate::AttachmentInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QPdfEnginePrivate::AttachmentInfo back gives a copy
+      the ritual made for Python, in a new cute
+      QPdfEnginePrivate::AttachmentInfo.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QByteArray = WAIT['QByteArray']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QPdfEnginePrivate::AttachmentInfo'
+
+    #  Qt's '~QPdfEnginePrivate::AttachmentInfo()'. Naming it makes this a
+    #  value class: Python owns every C++ QPdfEnginePrivate::AttachmentInfo
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QPdfEnginePrivate14AttachmentInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QPdfEnginePrivate::AttachmentInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    fileName = Field()
+    data = Field()
+    mimeType = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QPdfEnginePrivate::AttachmentInfo::fileName'.
+      """
+      #  reads the data member QString
+      #      QPdfEnginePrivate::AttachmentInfo::fileName
+      return self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate14AttachmentInfo8fileName',
+      )
+
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QPdfEnginePrivate::AttachmentInfo::data' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QPdfEnginePrivate::AttachmentInfo. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QPdfEnginePrivate::AttachmentInfo::data
+      address = self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate14AttachmentInfo4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @mimeType.GET
+    def _getMimeType(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QPdfEnginePrivate::AttachmentInfo::mimeType'.
+      """
+      #  reads the data member QString
+      #      QPdfEnginePrivate::AttachmentInfo::mimeType
+      return self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate14AttachmentInfo8mimeType',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QPdfEnginePrivate::AttachmentInfo::fileName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString
+      #      QPdfEnginePrivate::AttachmentInfo::fileName
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate14AttachmentInfo8fileName', value,
+      )
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QPdfEnginePrivate::AttachmentInfo::data'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QPdfEnginePrivate::AttachmentInfo::data
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate14AttachmentInfo4data',
+          self._valueOf(value),
+      )
+
+    @mimeType.SET
+    def _setMimeType(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QPdfEnginePrivate::AttachmentInfo::mimeType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('mimeType', value, str)
+      #  writes the data member QString
+      #      QPdfEnginePrivate::AttachmentInfo::mimeType
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate14AttachmentInfo8mimeType', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AttachmentInfo:
+      """
+      Gives a new QPdfEnginePrivate::AttachmentInfo made by Qt's copy
+      constructor: a C++ QPdfEnginePrivate::AttachmentInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QPdfEnginePrivate.AttachmentInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> AttachmentInfo:
+      """As '__copy__': C++ copies a QPdfEnginePrivate::AttachmentInfo whole."""
+      return QPdfEnginePrivate.AttachmentInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(str, QByteArray, str)
+    def __init__(
+        self,
+        fileName: str,
+        data: QByteArray,
+        mimeType: str,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfEnginePrivate::AttachmentInfo::AttachmentInfo(const QString
+      &fileName, const QByteArray &data, const QString &mimeType)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfengineprivate-attachmentinfo.html
+
+      Parameters
+      ----------
+
+      fileName : str
+        Passed on as it is: a QString is made of it for the call.
+
+      data : QByteArray
+        Passed on as a value: Qt reads the C++ QByteArray, which stays
+        Python's own.
+
+      mimeType : str
+        Passed on as it is: a QString is made of it for the call.
+      """
+      #  QPdfEnginePrivate::AttachmentInfo::AttachmentInfo(const QString
+      #      &fileName, const QByteArray &data, const QString &mimeType)
+      self._noteCreation(
+          QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.call(
+              'ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERK7QStringRK1'
+              '0QByteArrayS3_',
+              fileName, self._valueOf(data), mimeType,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QPdfEnginePrivate.AttachmentInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfEnginePrivate::AttachmentInfo::AttachmentInfo(const
+      QPdfEnginePrivate::AttachmentInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfengineprivate-attachmentinfo.html
+
+      Parameters
+      ----------
+
+      other : QPdfEnginePrivate.AttachmentInfo
+        Passed on as a value: Qt reads the C++
+        QPdfEnginePrivate::AttachmentInfo, which stays Python's own.
+      """
+      #  QPdfEnginePrivate::AttachmentInfo::AttachmentInfo(const
+      #      QPdfEnginePrivate::AttachmentInfo &other)
+      self._noteCreation(
+          QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.call(
+              'ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPdfEnginePrivate::AttachmentInfo>': the list of
+  #  QPdfEnginePrivate::AttachmentInfo, which 'QList[AttachmentInfo]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QPdfEnginePrivate::AttachmentInfo.
+  QList.createKind(
+      AttachmentInfo, 'value',
+      make='ritual_list_make_QPdfEnginePrivate__AttachmentInfo',
+      add='ritual_list_add_QPdfEnginePrivate__AttachmentInfo',
+      size='ritual_list_size_QPdfEnginePrivate__AttachmentInfo',
+      at='ritual_list_at_QPdfEnginePrivate__AttachmentInfo',
+      drop='ritual_list_drop_QPdfEnginePrivate__AttachmentInfo',
+  )
+
+  class DestInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QPdfEnginePrivate::DestInfo: a plain Python object
+    standing in front of one C++ QPdfEnginePrivate::DestInfo.
+
+    C++ hands a QPdfEnginePrivate::DestInfo around as a copy, so every C++
+    QPdfEnginePrivate::DestInfo behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QPdfEnginePrivate::DestInfo yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPdfEnginePrivate::DestInfo that Python can read are attributes, 3 in
+    all: 'anchor', 'pageObj', 'coords'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QPdfEnginePrivate::DestInfo::~DestInfo()': the destructor: Python
+      removes its C++ QPdfEnginePrivate::DestInfo by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QPdfEnginePrivate::DestInfo is created at the first use, not by
+      'QPdfEnginePrivate::DestInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QPdfEnginePrivate::DestInfo back gives a copy the
+      ritual made for Python, in a new cute QPdfEnginePrivate::DestInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QPdfEnginePrivate::DestInfo'
+
+    #  Qt's '~QPdfEnginePrivate::DestInfo()'. Naming it makes this a value
+    #  class: Python owns every C++ QPdfEnginePrivate::DestInfo behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QPdfEnginePrivate8DestInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QPdfEnginePrivate::DestInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    anchor = Field()
+    pageObj = Field()
+    coords = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @anchor.GET
+    def _getAnchor(self) -> str:
+      """
+      Reads Qt's data member 'QString QPdfEnginePrivate::DestInfo::anchor'.
+      """
+      #  reads the data member QString QPdfEnginePrivate::DestInfo::anchor
+      return self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate8DestInfo6anchor',
+      )
+
+    @pageObj.GET
+    def _getPageObj(self) -> int:
+      """
+      Reads Qt's data member 'uint QPdfEnginePrivate::DestInfo::pageObj'.
+      """
+      #  reads the data member uint QPdfEnginePrivate::DestInfo::pageObj
+      return self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate8DestInfo7pageObj',
+      )
+
+    @coords.GET
+    def _getCoords(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QPdfEnginePrivate::DestInfo::coords' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QPdfEnginePrivate::DestInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QPdfEnginePrivate::DestInfo::coords
+      address = self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate8DestInfo6coords',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @anchor.SET
+    def _setAnchor(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QPdfEnginePrivate::DestInfo::anchor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('anchor', value, str)
+      #  writes the data member QString QPdfEnginePrivate::DestInfo::anchor
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate8DestInfo6anchor', value,
+      )
+
+    @pageObj.SET
+    def _setPageObj(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QPdfEnginePrivate::DestInfo::pageObj'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pageObj', value, int)
+      #  writes the data member uint QPdfEnginePrivate::DestInfo::pageObj
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate8DestInfo7pageObj', value,
+      )
+
+    @coords.SET
+    def _setCoords(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF QPdfEnginePrivate::DestInfo::coords'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('coords', value, QPointF)
+      #  writes the data member QPointF QPdfEnginePrivate::DestInfo::coords
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate8DestInfo6coords',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DestInfo:
+      """
+      Gives a new QPdfEnginePrivate::DestInfo made by Qt's copy constructor:
+      a C++ QPdfEnginePrivate::DestInfo of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QPdfEnginePrivate.DestInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> DestInfo:
+      """As '__copy__': C++ copies a QPdfEnginePrivate::DestInfo whole."""
+      return QPdfEnginePrivate.DestInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfEnginePrivate::DestInfo::DestInfo()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfengineprivate-destinfo.html#DestInfo
+      """
+      #  QPdfEnginePrivate::DestInfo::DestInfo()
+      self._noteCreation(QPdfEnginePrivate.DestInfo, lambda: Rituals.call(
+          'ritual_ZN17QPdfEnginePrivate8DestInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPdfEnginePrivate.DestInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfEnginePrivate::DestInfo::DestInfo(const
+      QPdfEnginePrivate::DestInfo &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfengineprivate-destinfo.html#DestInfo
+
+      Parameters
+      ----------
+
+      other : QPdfEnginePrivate.DestInfo
+        Passed on as a value: Qt reads the C++ QPdfEnginePrivate::DestInfo,
+        which stays Python's own.
+      """
+      #  QPdfEnginePrivate::DestInfo::DestInfo(const
+      #      QPdfEnginePrivate::DestInfo &other)
+      self._noteCreation(QPdfEnginePrivate.DestInfo, lambda: Rituals.call(
+          'ritual_ZN17QPdfEnginePrivate8DestInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPdfEnginePrivate::DestInfo>': the list of
+  #  QPdfEnginePrivate::DestInfo, which 'QList[DestInfo]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QPdfEnginePrivate::DestInfo.
+  QList.createKind(
+      DestInfo, 'value',
+      make='ritual_list_make_QPdfEnginePrivate__DestInfo',
+      add='ritual_list_add_QPdfEnginePrivate__DestInfo',
+      size='ritual_list_size_QPdfEnginePrivate__DestInfo',
+      at='ritual_list_at_QPdfEnginePrivate__DestInfo',
+      drop='ritual_list_drop_QPdfEnginePrivate__DestInfo',
+  )
+
+  class ShadingFunctionResult(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QPdfEnginePrivate::ShadingFunctionResult: a plain
+    Python object standing in front of one C++
+    QPdfEnginePrivate::ShadingFunctionResult.
+
+    C++ hands a QPdfEnginePrivate::ShadingFunctionResult around as a copy, so
+    every C++ QPdfEnginePrivate::ShadingFunctionResult behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QPdfEnginePrivate::ShadingFunctionResult yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPdfEnginePrivate::ShadingFunctionResult that Python can read are
+    attributes, 2 in all: 'function', 'colorModel'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QPdfEnginePrivate::ShadingFunctionResult::~ShadingFunctionResult()':
+      the destructor: Python removes its C++
+      QPdfEnginePrivate::ShadingFunctionResult by it, and has no other use
+      for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 4 functions Qt declares: 1 leans on 'QPdf.
+
+    What to expect
+    --------------
+
+    - The C++ QPdfEnginePrivate::ShadingFunctionResult is created at the
+      first use, not by 'QPdfEnginePrivate::ShadingFunctionResult(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QPdfEnginePrivate::ShadingFunctionResult back gives
+      a copy the ritual made for Python, in a new cute
+      QPdfEnginePrivate::ShadingFunctionResult.
+    - Each name of Qt's QPdfEnginePrivate::ShadingFunctionResult that has no
+      cute function yet, 'writeColorSpace', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QPdfEnginePrivate::ShadingFunctionResult'
+
+    #  Qt's '~QPdfEnginePrivate::ShadingFunctionResult()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QPdfEnginePrivate::ShadingFunctionResult behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QPdfEnginePrivate::ShadingFunctionResult,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    function = Field()
+    colorModel = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @function.GET
+    def _getFunction(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QPdfEnginePrivate::ShadingFunctionResult::function'.
+      """
+      #  reads the data member int
+      #      QPdfEnginePrivate::ShadingFunctionResult::function
+      return self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate21ShadingFunctionResult8function',
+      )
+
+    @colorModel.GET
+    def _getColorModel(self) -> QPdfEngine.ColorModel:
+      """
+      Reads Qt's data member 'QPdfEngine::ColorModel
+      QPdfEnginePrivate::ShadingFunctionResult::colorModel'.
+      """
+      #  reads the data member QPdfEngine::ColorModel
+      #      QPdfEnginePrivate::ShadingFunctionResult::colorModel
+      return QPdfEngine.ColorModel(self.uglySide.call(
+          'ritual_get_17QPdfEnginePrivate21ShadingFunctionResult10colorMode'
+          'l',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @function.SET
+    def _setFunction(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QPdfEnginePrivate::ShadingFunctionResult::function'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('function', value, int)
+      #  writes the data member int
+      #      QPdfEnginePrivate::ShadingFunctionResult::function
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate21ShadingFunctionResult8function',
+          value,
+      )
+
+    @colorModel.SET
+    def _setColorModel(self, value: QPdfEngine.ColorModel) -> None:
+      """
+      Writes Qt's data member 'QPdfEngine::ColorModel
+      QPdfEnginePrivate::ShadingFunctionResult::colorModel'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QPdfEngine.ColorModel):
+        raise TypeException('colorModel', value, QPdfEngine.ColorModel)
+      #  writes the data member QPdfEngine::ColorModel
+      #      QPdfEnginePrivate::ShadingFunctionResult::colorModel
+      self.uglySide.call(
+          'ritual_set_17QPdfEnginePrivate21ShadingFunctionResult10colorMode'
+          'l',
+          value.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ShadingFunctionResult:
+      """
+      Gives a new QPdfEnginePrivate::ShadingFunctionResult made by Qt's copy
+      constructor: a C++ QPdfEnginePrivate::ShadingFunctionResult of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QPdfEnginePrivate.ShadingFunctionResult(self)
+
+    def __deepcopy__(self, memo: dict) -> ShadingFunctionResult:
+      """As '__copy__': C++ copies a QPdfEnginePrivate::ShadingFunctionResult whole."""
+      return QPdfEnginePrivate.ShadingFunctionResult(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfEnginePrivate::ShadingFunctionResult::ShadingFunctionResult()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfengineprivate-shadingfunctionresult.html
+      """
+      #  QPdfEnginePrivate::ShadingFunctionResult::ShadingFunctionResult()
+      self._noteCreation(
+          QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.call(
+              'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QPdfEnginePrivate.ShadingFunctionResult,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfEnginePrivate::ShadingFunctionResult::ShadingFunctionResult(const
+      QPdfEnginePrivate::ShadingFunctionResult &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfengineprivate-shadingfunctionresult.html
+
+      Parameters
+      ----------
+
+      other : QPdfEnginePrivate.ShadingFunctionResult
+        Passed on as a value: Qt reads the C++
+        QPdfEnginePrivate::ShadingFunctionResult, which stays Python's own.
+      """
+      #  QPdfEnginePrivate::ShadingFunctionResult::ShadingFunctionResult(
+      #      const QPdfEnginePrivate::ShadingFunctionResult &other)
+      self._noteCreation(
+          QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.call(
+              'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def writeColorSpace(*__, **_) -> Never:
+      """
+      Qt's 'void
+      QPdfEnginePrivate::ShadingFunctionResult::writeColorSpace(QPdf::
+      ByteStream *stream) const': leans on 'QPdf::ByteStream::operator<<(char
+      const*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
+      """
+      raise NotImplementedError(
+          "'QPdfEnginePrivate.ShadingFunctionResult.writeColorSpace' has no "
+          "cute function yet. Qt's 'void "
+          "QPdfEnginePrivate::ShadingFunctionResult::writeColorSpace(QPdf::B"
+          "yteStream *stream) const': leans on "
+          "'QPdf::ByteStream::operator<<(char const*)', which Qt's source "
+          "does not mark for use from outside Qt and has no code for that "
+          "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +1028,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   patternColorSpaceGrayscale = Field()
   patternColorSpaceCMYK = Field()
   pages = Field()
+  destCache = Field()
+  fileCache = Field()
   xmpDocumentMetadata = Field()
 
   #  Virtual Variables
@@ -619,6 +1453,31 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     #  reads the data member QList<uint> QPdfEnginePrivate::pages
     address = self.uglySide.call('ritual_get_17QPdfEnginePrivate5pages')
     return QList['quint32']._cuteInside(address, self)
+
+  @destCache.GET
+  def _getDestCache(self) -> QList[DestInfo]:
+    """
+    Reads Qt's data member 'QList<QPdfEnginePrivate::DestInfo>
+    QPdfEnginePrivate::destCache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPdfEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DestInfo> QPdfEnginePrivate::destCache
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate9destCache')
+    return QList[QPdfEnginePrivate.DestInfo]._cuteInside(address, self)
+
+  @fileCache.GET
+  def _getFileCache(self) -> QList[AttachmentInfo]:
+    """
+    Reads Qt's data member 'QList<QPdfEnginePrivate::AttachmentInfo>
+    QPdfEnginePrivate::fileCache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPdfEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<AttachmentInfo>
+    #      QPdfEnginePrivate::fileCache
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate9fileCache')
+    return QList[QPdfEnginePrivate.AttachmentInfo]._cuteInside(address, self)
 
   @xmpDocumentMetadata.GET
   def _getXmpDocumentMetadata(self) -> QByteArray:
@@ -1228,6 +2087,41 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         'ritual_set_17QPdfEnginePrivate5pages', self._valueOf(value),
     )
 
+  @destCache.SET
+  def _setDestCache(self, value: QList[DestInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<QPdfEnginePrivate::DestInfo>
+    QPdfEnginePrivate::destCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPdfEnginePrivate.DestInfo](value)
+    if not isinstance(value, QList[QPdfEnginePrivate.DestInfo]):
+      raise TypeException(
+          'destCache', value, QList[QPdfEnginePrivate.DestInfo])
+    #  writes the data member QList<DestInfo> QPdfEnginePrivate::destCache
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate9destCache', self._valueOf(value),
+    )
+
+  @fileCache.SET
+  def _setFileCache(self, value: QList[AttachmentInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<QPdfEnginePrivate::AttachmentInfo>
+    QPdfEnginePrivate::fileCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPdfEnginePrivate.AttachmentInfo](value)
+    if not isinstance(value, QList[QPdfEnginePrivate.AttachmentInfo]):
+      raise TypeException(
+          'fileCache', value, QList[QPdfEnginePrivate.AttachmentInfo])
+    #  writes the data member QList<AttachmentInfo>
+    #      QPdfEnginePrivate::fileCache
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate9fileCache', self._valueOf(value),
+    )
+
   @xmpDocumentMetadata.SET
   def _setXmpDocumentMetadata(self, value: QByteArray) -> None:
     """
@@ -1630,6 +2524,85 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         self._addressOf(gradient), self._valueOf(matrix), alpha,
     )
 
+  @overload(QGradient, int, int, bool, bool)
+  @overload(NoneType, int, int, bool, bool)
+  def createShadingFunction(
+      self,
+      gradient: Optional[QGradient],
+      from_: int,
+      to: int,
+      reflect: bool,
+      alpha: bool,
+  ) -> ShadingFunctionResult:
+    """
+    Calls Qt's 'ShadingFunctionResult
+    QPdfEnginePrivate::createShadingFunction(const QGradient *gradient, int
+    from, int to, bool reflect, bool alpha)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpdfengineprivate.html#createShadingFunction
+
+    Parameters
+    ----------
+
+    gradient : Optional[QGradient]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    from_ : int
+      Passed on as it is.
+
+    to : int
+      Passed on as it is.
+
+    reflect : bool
+      Passed on as it is.
+
+    alpha : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    ShadingFunctionResult
+      A new cute QPdfEnginePrivate::ShadingFunctionResult around the copy Qt
+      gave back. Python owns it.
+    """
+    #  ShadingFunctionResult QPdfEnginePrivate::createShadingFunction(const
+    #      QGradient *gradient, int from, int to, bool reflect, bool alpha)
+    address = self.uglySide.call(
+        'ritual_ZN17QPdfEnginePrivate21createShadingFunctionEPK9QGradientii'
+        'bb',
+        self._addressOf(gradient), from_, to, reflect, alpha,
+    )
+    return QPdfEnginePrivate.ShadingFunctionResult._cuteOwning(address)
+
+  @overload(ColorDomain, QColor)
+  def writeColor(self, domain: ColorDomain, color: QColor) -> None:
+    """
+    Calls Qt's 'void QPdfEnginePrivate::writeColor(ColorDomain domain, const
+    QColor &color)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengineprivate.html#writeColor
+
+    Parameters
+    ----------
+
+    domain : ColorDomain
+      Passed on as its number.
+
+    color : QColor
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own.
+    """
+    #  void QPdfEnginePrivate::writeColor(ColorDomain domain, const QColor
+    #      &color)
+    self.uglySide.call(
+        'ritual_ZN17QPdfEnginePrivate10writeColorENS_11ColorDomainERK6QColo'
+        'r',
+        domain.value, self._valueOf(color),
+    )
+
   @overload(QDateTime)
   def writeInfo(self, date: QDateTime) -> None:
     """
@@ -1753,6 +2726,65 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     self.uglySide.call(
         'ritual_ZN17QPdfEnginePrivate9embedFontEP11QFontSubset',
         self._addressOf(font),
+    )
+
+  @overload(QByteArray, int, int, WriteImageOption, int, int)
+  @overload(QByteArray, int, int, WriteImageOption, int, int, bool)
+  @overload(QByteArray, int, int, WriteImageOption, int, int, bool, bool)
+  def writeImage(
+      self,
+      data: QByteArray,
+      width: int,
+      height: int,
+      option: WriteImageOption,
+      maskObject: int,
+      softMaskObject: int,
+      dct: bool = False,
+      isMono: bool = False,
+  ) -> int:
+    """
+    Calls Qt's 'int QPdfEnginePrivate::writeImage(const QByteArray &data, int
+    width, int height, WriteImageOption option, int maskObject, int
+    softMaskObject, bool dct, bool isMono)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengineprivate.html#writeImage
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    option : WriteImageOption
+      Passed on as its number.
+
+    maskObject : int
+      Passed on as it is.
+
+    softMaskObject : int
+      Passed on as it is.
+
+    dct : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    isMono : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  int QPdfEnginePrivate::writeImage(const QByteArray &data, int width,
+    #      int height, WriteImageOption option, int maskObject, int
+    #      softMaskObject, bool dct, bool isMono)
+    return self.uglySide.call(
+        'ritual_ZN17QPdfEnginePrivate10writeImageERK10QByteArrayiiNS_16Writ'
+        'eImageOptionEiibb',
+        self._valueOf(data), width, height, option.value, maskObject,
+        softMaskObject, dct, isMono,
     )
 
   def writePage(self) -> None:
@@ -1890,50 +2922,6 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         'ritual_ZN17QPdfEnginePrivate15writeCompressedEP9QIODevice',
         self._addressOf(dev),
     )
-
-  @staticmethod
-  def createShadingFunction(*__, **_) -> Never:
-    """
-    Qt's 'ShadingFunctionResult
-    QPdfEnginePrivate::createShadingFunction(const QGradient *gradient, int
-    from, int to, bool reflect, bool alpha)': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QPdfEnginePrivate.createShadingFunction' has no cute function "
-        "yet. Qt's 'ShadingFunctionResult "
-        "QPdfEnginePrivate::createShadingFunction(const QGradient "
-        "*gradient, int from, int to, bool reflect, bool alpha)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def writeColor(*__, **_) -> Never:
-    """
-    Qt's 'void QPdfEnginePrivate::writeColor(ColorDomain domain, const QColor
-    &color)': names the enum 'QPdfEnginePrivate::ColorDomain', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QPdfEnginePrivate.writeColor' has no cute function yet. Qt's "
-        "'void QPdfEnginePrivate::writeColor(ColorDomain domain, const "
-        "QColor &color)': names the enum 'QPdfEnginePrivate::ColorDomain', "
-        "whose class cannot be named here.")
-
-  @staticmethod
-  def writeImage(*__, **_) -> Never:
-    """
-    Qt's 'int QPdfEnginePrivate::writeImage(const QByteArray &data, int
-    width, int height, WriteImageOption option, int maskObject, int
-    softMaskObject, bool dct, bool isMono)': names the enum
-    'QPdfEnginePrivate::WriteImageOption', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QPdfEnginePrivate.writeImage' has no cute function yet. Qt's 'int "
-        "QPdfEnginePrivate::writeImage(const QByteArray &data, int width, "
-        "int height, WriteImageOption option, int maskObject, int "
-        "softMaskObject, bool dct, bool isMono)': names the enum "
-        "'QPdfEnginePrivate::WriteImageOption', whose class cannot be named "
-        "here.")
 
   @staticmethod
   def xprintf(*__, **_) -> Never:

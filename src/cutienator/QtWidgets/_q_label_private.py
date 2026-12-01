@@ -61,10 +61,10 @@ class QLabelPrivate(QFramePrivate):
   'linkHovered', 'layoutRect', 'documentRect', 'layoutPoint',
   'textDirection', 'createStandardContextMenu'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QLabelPrivate that
-  Python can read are attributes, 24 in all: 'sh', 'msh', 'text',
-  'pixmapSize', 'control', 'shortcutCursor', 'cursor', 'shortcutId',
-  'textformat', 'effectiveTextFormat', 'textInteractionFlags', 'sizePolicy',
-  'margin', 'align', 'indent', 'valid_hints', 'scaledcontents',
+  Python can read are attributes, 26 in all: 'sh', 'msh', 'text', 'icon',
+  'pixmapSize', 'picture', 'control', 'shortcutCursor', 'cursor',
+  'shortcutId', 'textformat', 'effectiveTextFormat', 'textInteractionFlags',
+  'sizePolicy', 'margin', 'align', 'indent', 'valid_hints', 'scaledcontents',
   'textLayoutDirty', 'textDirty', 'isTextLabel', 'hasShortcut',
   'validCursor', 'onAnchor', 'openExternalLinks'; see the section
   'NAMESPACE'.
@@ -76,6 +76,11 @@ class QLabelPrivate(QFramePrivate):
     'QLabel *QLabelPrivate::q_func()' takes.
   - Qt's 'QLabelPrivate::~QLabelPrivate()': the destructor: Python never
     removes a C++ QLabelPrivate.
+  - Qt's 'writes the data member std::optional<QIcon> QLabelPrivate::icon': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<QPicture>
+    QLabelPrivate::picture': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -120,7 +125,9 @@ class QLabelPrivate(QFramePrivate):
   sh = Field()
   msh = Field()
   text = Field()
+  icon = Field()
   pixmapSize = Field()
+  picture = Field()
   control = Field()
   shortcutCursor = Field()
   cursor = Field()
@@ -180,6 +187,18 @@ class QLabelPrivate(QFramePrivate):
     #  reads the data member QString QLabelPrivate::text
     return self.uglySide.call('ritual_get_13QLabelPrivate4text')
 
+  @icon.GET
+  def _getIcon(self) -> Optional[QIcon]:
+    """
+    Reads Qt's data member 'std::optional<QIcon> QLabelPrivate::icon'.
+    """
+    #  reads the data member std::optional<QIcon> QLabelPrivate::icon
+    address = self.uglySide.call('ritual_get_13QLabelPrivate4icon')
+    if address is None:
+      return None
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
+
   @pixmapSize.GET
   def _getPixmapSize(self) -> QSize:
     """
@@ -191,6 +210,18 @@ class QLabelPrivate(QFramePrivate):
     address = self.uglySide.call('ritual_get_13QLabelPrivate10pixmapSize')
     from ..QtCore import QSize
     return QSize._cuteInside(address, self)
+
+  @picture.GET
+  def _getPicture(self) -> Optional[QPicture]:
+    """
+    Reads Qt's data member 'std::optional<QPicture> QLabelPrivate::picture'.
+    """
+    #  reads the data member std::optional<QPicture> QLabelPrivate::picture
+    address = self.uglySide.call('ritual_get_13QLabelPrivate7picture')
+    if address is None:
+      return None
+    from ..QtGui import QPicture
+    return QPicture._cuteOwning(address)
 
   @control.GET
   def _getControl(self) -> Optional[QWidgetTextControl]:

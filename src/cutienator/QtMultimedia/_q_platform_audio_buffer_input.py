@@ -142,6 +142,9 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformAudioBufferInput'
+  #  The signals Qt declares in QPlatformAudioBufferInput, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('encoderUpdated',)
 
   #  What C++ makes a QPlatformAudioBufferInput of, unasked, where a
   #  QPlatformAudioBufferInput is taken: the one argument of each constructor

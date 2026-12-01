@@ -23,7 +23,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize
   from ..QtOpenGL import QOpenGLTexture
@@ -32,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSize = WAIT['QSize']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ServerBuffer(CuteMixin, metaclass=MetaCute):
@@ -43,10 +47,10 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtWayland::ServerBuffer that has a ritual and that
-  Python can call so far, 6 names in all: 'bufferInUse', 'toOpenGlTexture',
-  'releaseOpenGlTexture', 'isYInverted', 'size', 'format'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QtWayland::ServerBuffer that Python can read are attributes, 2 in all:
+  Python can call so far, 7 names in all: 'resourceForClient', 'bufferInUse',
+  'toOpenGlTexture', 'releaseOpenGlTexture', 'isYInverted', 'size', 'format'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QtWayland::ServerBuffer that Python can read are attributes, 2 in all:
   'm_size', 'm_format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -54,9 +58,6 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QtWayland::ServerBuffer::~ServerBuffer()': the destructor: Python
     never removes a C++ QtWayland::ServerBuffer.
-  - Qt's 'struct ::wl_resource
-    *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client *a0)':
-    names 'struct ::wl_client', which has no cute class yet.
 
   What to expect
   --------------
@@ -69,9 +70,6 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtWayland::ServerBuffer.
-  - Each name of Qt's QtWayland::ServerBuffer that has no cute function yet,
-    'resourceForClient', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QtWayland::ServerBuffer, each a class in here
@@ -326,6 +324,39 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  @overload(NoneType)
+  def resourceForClient(self, client: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'struct ::wl_resource
+    *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-serverbuffer.html#resourceForClient
+
+    Parameters
+    ----------
+
+    client : Optional[int]
+      The address of a 'struct ::wl_client', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'struct ::wl_resource *', as a number; None
+      when Qt gave back no address.
+    """
+    #  struct ::wl_resource
+    #      *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client
+    #      *a0)
+    return self.uglySide.call(
+        'ritual_ZN9QtWayland12ServerBuffer17resourceForClientEP9wl_client',
+        client,
+    )
+
   def bufferInUse(self) -> bool:
     """
     Calls Qt's 'bool QtWayland::ServerBuffer::bufferInUse()'.
@@ -373,16 +404,3 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN9QtWayland12ServerBuffer20releaseOpenGlTextureEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def resourceForClient(*__, **_) -> Never:
-    """
-    Qt's 'struct ::wl_resource
-    *QtWayland::ServerBuffer::resourceForClient(struct ::wl_client *a0)':
-    names 'struct ::wl_client', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtWayland.ServerBuffer.resourceForClient' has no cute function "
-        "yet. Qt's 'struct ::wl_resource "
-        "*QtWayland::ServerBuffer::resourceForClient(struct ::wl_client "
-        "*a0)': names 'struct ::wl_client', which has no cute class yet.")

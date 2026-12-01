@@ -143,6 +143,9 @@ class QQuickFrictionAffector(QQuickParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFrictionAffector'
+  #  The signals Qt declares in QQuickFrictionAffector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('factorChanged', 'thresholdChanged')
 
   #  Fallback Variables
 

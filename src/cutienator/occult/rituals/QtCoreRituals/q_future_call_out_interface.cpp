@@ -16,17 +16,26 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(future)
-typedef void (*CuteQFutureCallOutInterfaceCall0)(const void *, int *);
+typedef void (*CuteQFutureCallOutInterfaceCall0)(const void *, const QFutureCallOutEvent *, int *);
+#endif  // QT_CONFIG(future)
+#if QT_CONFIG(future)
+typedef void (*CuteQFutureCallOutInterfaceCall1)(const void *, int *);
 #endif  // QT_CONFIG(future)
 class CuteQFutureCallOutInterface : public QFutureCallOutInterface {
 public:
   using QFutureCallOutInterface::QFutureCallOutInterface;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(future)
-    if (!std::strcmp(key, "_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv")) {
+    if (!std::strcmp(key, "_ZN23QFutureCallOutInterface16postCallOutEventERK19QFutureCallOutEvent")) {
       taken[0] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(future)
+#if QT_CONFIG(future)
+    if (!std::strcmp(key, "_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv")) {
+      taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(future)
@@ -34,11 +43,24 @@ public:
   }
 
 #if QT_CONFIG(future)
-  //  void QFutureCallOutInterface::callOutInterfaceDisconnected()
-  void callOutInterfaceDisconnected() override {
+  //  void QFutureCallOutInterface::postCallOutEvent(const
+  //      QFutureCallOutEvent &a0)
+  void postCallOutEvent(const QFutureCallOutEvent &a0) override {
     if (taken[0]) {
       int handled = 0;
       CuteQFutureCallOutInterfaceCall0 call = reinterpret_cast<CuteQFutureCallOutInterfaceCall0>(taken[0]);
+      call(this, &a0, &handled);
+      if (handled) return;
+    }
+  }
+#endif  // QT_CONFIG(future)
+
+#if QT_CONFIG(future)
+  //  void QFutureCallOutInterface::callOutInterfaceDisconnected()
+  void callOutInterfaceDisconnected() override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQFutureCallOutInterfaceCall1 call = reinterpret_cast<CuteQFutureCallOutInterfaceCall1>(taken[1]);
       call(this, &handled);
       if (handled) return;
     }

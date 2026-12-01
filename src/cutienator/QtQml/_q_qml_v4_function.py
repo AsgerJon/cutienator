@@ -35,6 +35,10 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QQmlV4Function: a plain Python object standing in
   front of one C++ QQmlV4Function.
 
+  C++ hands a QQmlV4Function around as a copy, so every C++ QQmlV4Function
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -44,10 +48,16 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
   members of Qt's QQmlV4Function that Python can read are attributes, 3 in
   all: 'callData', 'retVal', 'e'; see the section 'NAMESPACE'.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'QQmlV4Function::~QQmlV4Function()': the destructor: Python removes
+    its C++ QQmlV4Function by it, and has no other use for it.
+
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -59,7 +69,8 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QQmlV4Function.
+  - A function giving a QQmlV4Function back gives a copy the ritual made for
+    Python, in a new cute QQmlV4Function.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -73,6 +84,11 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlV4Function'
+
+  #  Qt's '~QQmlV4Function()'. Naming it makes this a value class: Python
+  #  owns every C++ QQmlV4Function behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN14QQmlV4FunctionD1Ev'
 
   #  Fallback Variables
 

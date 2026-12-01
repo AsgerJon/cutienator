@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QLatin1String, QRect, QRectF
-  from ..QtGui import QImage, QPainter
+  from ..QtGui import QImage, QPainter, QPainterPath
   from . import QSvgDocument, QSvgExtraStates, QSvgStaticStyle
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -37,6 +37,7 @@ else:
   #  see 'WAIT'.
   QImage = WAIT['QImage']
   QPainter = WAIT['QPainter']
+  QPainterPath = WAIT['QPainterPath']
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
   QSvgDocument = WAIT['QSvgDocument']
@@ -56,7 +57,7 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgNode that has a ritual and that Python can call
-  so far, 65 names in all: 'draw', 'separateFillStroke', 'drawCommand',
+  so far, 66 names in all: 'draw', 'separateFillStroke', 'drawCommand',
   'fillThenStroke', 'drawIntoBuffer', 'applyMaskToBuffer', 'drawWithMask',
   'applyBufferToCanvas', 'parent', 'isDescendantOf', 'applyStyle',
   'applyStyleRecursive', 'revertStyle', 'revertStyleRecursive',
@@ -72,10 +73,10 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   'hasMarkerStart', 'markerMidId', 'setMarkerMidId', 'hasMarkerMid',
   'markerEndId', 'setMarkerEndId', 'hasMarkerEnd', 'hasAnyMarker',
   'requiresGroupRendering', 'shouldDrawNode', 'style', 'filterRegion',
-  'strokeWidth', 'initPainter'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QSvgNode that Python can read are attributes, 17 in all:
-  'm_animatedStyle', 'm_parent', 'm_requiredFeatures',
+  'strokeWidth', 'initPainter', 'boundsOnStroke'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSvgNode that Python can read are attributes, 17
+  in all: 'm_animatedStyle', 'm_parent', 'm_requiredFeatures',
   'm_requiredExtensions', 'm_requiredLanguages', 'm_requiredFormats',
   'm_requiredFonts', 'm_id', 'm_class', 'm_maskId', 'm_filterId',
   'm_markerStartId', 'm_markerMidId', 'm_markerEndId', 'm_cachedBounds',
@@ -86,9 +87,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSvgNode::~QSvgNode()': the destructor: Python never removes a C++
     QSvgNode.
-  - Qt's 'QRectF QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath
-    &path, qreal width, BoundsMode mode)': names the enum
-    'QSvgNode::BoundsMode', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -109,12 +107,20 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSvgNode.
   - Each name of Qt's QSvgNode that has no cute function yet, '__init__',
-    'appendStyleProperty', 'boundsOnStroke', holds a function that raises
+    'appendStyleProperty', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSvgNode, each a class in here as in C++, and
   #  the names Qt has for the combinations of its flags enums.
+
+  class BoundsMode(CuteNum):
+    """
+    The enum 'QSvgNode::BoundsMode' of Qt, with the 2 names Qt gives in it.
+    """
+
+    Simplistic = Kee[int](0)
+    IncludeMiterLimit = Kee[int](1)
 
   class DisplayMode(CuteNum):
     """
@@ -225,6 +231,54 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QSvgNode11initPainterEP8QPainter',
         CuteMixin._addressOf(p),
     )
+
+  @staticmethod
+  @overload(QPainter, QPainterPath, float, BoundsMode)
+  @overload(NoneType, QPainterPath, float, BoundsMode)
+  def boundsOnStroke(
+      p: Optional[QPainter],
+      path: QPainterPath,
+      width: float,
+      mode: BoundsMode,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgNode::boundsOnStroke(QPainter *p, const
+    QPainterPath &path, qreal width, BoundsMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#boundsOnStroke
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+
+    width : float
+      Passed on as it is.
+
+    mode : BoundsMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath &path,
+    #      qreal width, BoundsMode mode)
+    address = Rituals.call(
+        'ritual_ZN8QSvgNode14boundsOnStrokeEP8QPainterRK12QPainterPathdNS_1'
+        '0BoundsModeE',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(path), width, mode.value,
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2194,19 +2248,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         "the compiler refuses its ritual as it would be written here: call "
         "to deleted constructor of 'QSvgStylePropertyPtr' (aka "
         "'std::unique_ptr<QSvgStyleProperty>').")
-
-  @staticmethod
-  def boundsOnStroke(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath
-    &path, qreal width, BoundsMode mode)': names the enum
-    'QSvgNode::BoundsMode', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.boundsOnStroke' has no cute function yet. Qt's 'QRectF "
-        "QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath &path, "
-        "qreal width, BoundsMode mode)': names the enum "
-        "'QSvgNode::BoundsMode', whose class cannot be named here.")
 
 
 #  Qt's 'QList<QSvgNode *>': the list of QSvgNode, which 'QList[QSvgNode]'

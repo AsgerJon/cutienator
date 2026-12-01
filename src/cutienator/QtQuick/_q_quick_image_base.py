@@ -124,6 +124,15 @@ class QQuickImageBase(QQuickImplicitSizeItem):
 
   LoadPixmapOptions = LoadPixmapOption
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickImageBase::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class Status(CuteNum):
     """
     The enum 'QQuickImageBase::Status' of Qt, with the 4 names Qt gives in
@@ -236,6 +245,15 @@ class QQuickImageBase(QQuickImplicitSizeItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImageBase'
+  #  The signals Qt declares in QQuickImageBase, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'sourceSizeChanged', 'statusChanged',
+      'progressChanged', 'asynchronousChanged', 'cacheChanged',
+      'mirrorChanged', 'currentFrameChanged', 'frameCountChanged',
+      'sourceClipRectChanged', 'colorSpaceChanged',
+      'mirrorVerticallyChanged', 'retainWhileLoadingChanged',
+  )
 
   #  What C++ makes a QQuickImageBase of, unasked, where a QQuickImageBase is
   #  taken: the one argument of each constructor Qt does not declare

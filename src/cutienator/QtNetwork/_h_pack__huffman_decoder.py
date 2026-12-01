@@ -25,7 +25,12 @@ from ..occult import Rituals
 from . import HPack
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QByteArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
 
 
 class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
@@ -41,22 +46,17 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's HPack::HuffmanDecoder that has a ritual and that
-  Python can call so far, 3 names in all: 'addTable', 'tableEntry',
-  'setTableEntry'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's HPack::HuffmanDecoder that Python can read are
-  attributes, 1 in all: 'minCodeLength'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'decodeStream', 'addTable',
+  'tableEntry', 'setTableEntry'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's HPack::HuffmanDecoder that Python can
+  read are attributes, 1 in all: 'minCodeLength'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'HPack::HuffmanDecoder::~HuffmanDecoder()': the destructor: Python
     removes its C++ HPack::HuffmanDecoder by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -70,9 +70,6 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a HPack::HuffmanDecoder back gives a copy the ritual
     made for Python, in a new cute HPack::HuffmanDecoder.
-  - Each name of Qt's HPack::HuffmanDecoder that has no cute function yet,
-    'decodeStream', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside HPack::HuffmanDecoder, each a class in here
@@ -210,6 +207,20 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'HPack::HuffmanDecoder::HuffmanDecoder()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/hpack-huffmandecoder.html#HuffmanDecoder
+    """
+    #  HPack::HuffmanDecoder::HuffmanDecoder()
+    self._noteCreation(HuffmanDecoder, lambda: Rituals.call(
+        'ritual_ZN5HPack14HuffmanDecoderC1Ev',
+    ))
+
   @overload(THIS)
   def __init__(self, other: HuffmanDecoder) -> None:
     """
@@ -252,6 +263,38 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['HPack.BitIStream'], QByteArray)
+  def decodeStream(
+      self,
+      inputStream: HPack.BitIStream,
+      outputBuffer: QByteArray,
+  ) -> bool:
+    """
+    Calls Qt's 'bool HPack::HuffmanDecoder::decodeStream(BitIStream
+    &inputStream, QByteArray &outputBuffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/hpack-huffmandecoder.html#decodeStream
+
+    Parameters
+    ----------
+
+    inputStream : HPack.BitIStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    outputBuffer : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool HPack::HuffmanDecoder::decodeStream(BitIStream &inputStream,
+    #      QByteArray &outputBuffer)
+    return self.uglySide.call(
+        'ritual_ZN5HPack14HuffmanDecoder12decodeStreamERNS_10BitIStreamER10'
+        'QByteArray',
+        self._addressOf(inputStream), self._addressOf(outputBuffer),
+    )
 
   @overload(int, int)
   def addTable(self, prefixLength: int, indexLength: int) -> int:
@@ -314,18 +357,3 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
         self._valueOf(table), index,
     )
     return HPack.PrefixTableEntry._cuteOwning(address)
-
-  @staticmethod
-  def decodeStream(*__, **_) -> Never:
-    """
-    Qt's 'bool HPack::HuffmanDecoder::decodeStream(BitIStream &inputStream,
-    QByteArray &outputBuffer)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'padding_is_valid'.
-    """
-    raise NotImplementedError(
-        "'HPack.HuffmanDecoder.decodeStream' has no cute function yet. Qt's "
-        "'bool HPack::HuffmanDecoder::decodeStream(BitIStream &inputStream, "
-        "QByteArray &outputBuffer)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'padding_is_valid'.")

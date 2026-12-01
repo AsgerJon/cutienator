@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -68,6 +69,15 @@ class DomPointF(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomPointF.
   """
+
+  #  The enums Qt writes inside DomPointF, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """The enum 'DomPointF::Child' of Qt, with the 2 names Qt gives in it."""
+
+    X = Kee[int](1)
+    Y = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

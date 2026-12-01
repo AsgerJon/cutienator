@@ -25,7 +25,7 @@ from . import QQuickGraphsNode
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QSizeF
   from ..QtGui import QVector3D
@@ -58,17 +58,18 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
   -----------
 
   Every function of Qt's QQuickGraphsBarsNode that has a ritual and that
-  Python can call so far, 43 names in all: 'metaObject', 'tr', 'setRowAxis',
+  Python can call so far, 47 names in all: 'metaObject', 'tr', 'setRowAxis',
   'rowAxis', 'setValueAxis', 'valueAxis', 'setColumnAxis', 'columnAxis',
   'setMultiSeriesUniform', 'isMultiSeriesUniform', 'setBarThickness',
   'barThickness', 'setBarSpacing', 'barSpacing', 'setBarSpacingRelative',
   'isBarSpacingRelative', 'setBarSeriesMargin', 'barSeriesMargin',
   'selectedSeries', 'setPrimarySeries', 'primarySeries', 'setFloorLevel',
-  'floorLevel', 'barSeriesList', 'addSeries', 'removeSeries', 'insertSeries',
-  'clearSelection', 'doPicking', 'doRayPicking', 'componentComplete',
-  'rowAxisChanged', 'valueAxisChanged', 'columnAxisChanged',
-  'multiSeriesUniformChanged', 'barThicknessChanged', 'barSpacingChanged',
-  'barSpacingRelativeChanged', 'barSeriesMarginChanged',
+  'floorLevel', 'barSeriesList', 'appendSeriesFunc', 'countSeriesFunc',
+  'atSeriesFunc', 'clearSeriesFunc', 'addSeries', 'removeSeries',
+  'insertSeries', 'clearSelection', 'doPicking', 'doRayPicking',
+  'componentComplete', 'rowAxisChanged', 'valueAxisChanged',
+  'columnAxisChanged', 'multiSeriesUniformChanged', 'barThicknessChanged',
+  'barSpacingChanged', 'barSpacingRelativeChanged', 'barSeriesMarginChanged',
   'primarySeriesChanged', 'selectedSeriesChanged', 'floorLevelChanged',
   'graphBars'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QQuickGraphsBarsNode that Python can read are attributes, 8
@@ -87,22 +88,6 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     Python never removes a C++ QQuickGraphsBarsNode.
   - Qt's 'QQmlListProperty<QBar3DSeries> QQuickGraphsBarsNode::seriesList()':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    QQuickGraphsBarsNode::appendSeriesFunc(QQmlListProperty<QBar3DSeries>
-    *list, QBar3DSeries *series)': names 'QQmlListProperty<QBar3DSeries>',
-    which has no cute class yet.
-  - Qt's 'qsizetype
-    QQuickGraphsBarsNode::countSeriesFunc(QQmlListProperty<QBar3DSeries>
-    *list)': names 'QQmlListProperty<QBar3DSeries>', which has no cute class
-    yet.
-  - Qt's 'QBar3DSeries
-    *QQuickGraphsBarsNode::atSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
-    qsizetype index)': names 'QQmlListProperty<QBar3DSeries>', which has no
-    cute class yet.
-  - Qt's 'void
-    QQuickGraphsBarsNode::clearSeriesFunc(QQmlListProperty<QBar3DSeries>
-    *list)': names 'QQmlListProperty<QBar3DSeries>', which has no cute class
-    yet.
   - Qt's 'const QQuickGraphsBars *QQuickGraphsBarsNode::graphBars() const':
     takes in Python what 'QQuickGraphsBars
     *QQuickGraphsBarsNode::graphBars()' takes.
@@ -126,10 +111,6 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
   - Qt tells when it has removed the C++ QQuickGraphsBarsNode. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickGraphsBarsNode that has no cute function yet,
-    'appendSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'countSeriesFunc',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +160,143 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QBar3DSeries)
+  @overload(int, NoneType)
+  @overload(NoneType, QBar3DSeries)
+  @overload(NoneType, NoneType)
+  def appendSeriesFunc(
+      list: Optional[int],
+      series: Optional[QBar3DSeries],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsBarsNode::appendSeriesFunc(QQmlListProperty<QBar3DSeries>
+    *list, QBar3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbarsnode.html#appendSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    series : Optional[QBar3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsBarsNode::appendSeriesFunc(
+    #      QQmlListProperty<QBar3DSeries> *list, QBar3DSeries *series)
+    Rituals.call(
+        'ritual_ZN20QQuickGraphsBarsNode16appendSeriesFuncEP16QQmlListPrope'
+        'rtyI12QBar3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countSeriesFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickGraphsBarsNode::countSeriesFunc(QQmlListProperty<QBar3DSeries>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbarsnode.html#countSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickGraphsBarsNode::countSeriesFunc(
+    #      QQmlListProperty<QBar3DSeries> *list)
+    return Rituals.call(
+        'ritual_ZN20QQuickGraphsBarsNode15countSeriesFuncEP16QQmlListProper'
+        'tyI12QBar3DSeriesE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atSeriesFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QBar3DSeries]:
+    """
+    Calls Qt's 'QBar3DSeries
+    *QQuickGraphsBarsNode::atSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbarsnode.html#atSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QBar3DSeries]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QBar3DSeries
+    #      *QQuickGraphsBarsNode::atSeriesFunc(QQmlListProperty<QBar3DSeries>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN20QQuickGraphsBarsNode12atSeriesFuncEP16QQmlListPropertyI'
+        '12QBar3DSeriesEx',
+        list, index,
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearSeriesFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsBarsNode::clearSeriesFunc(QQmlListProperty<QBar3DSeries>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbarsnode.html#clearSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QBar3DSeries>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickGraphsBarsNode::clearSeriesFunc(
+    #      QQmlListProperty<QBar3DSeries> *list)
+    Rituals.call(
+        'ritual_ZN20QQuickGraphsBarsNode15clearSeriesFuncEP16QQmlListProper'
+        'tyI12QBar3DSeriesE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +304,15 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphsBarsNode'
+  #  The signals Qt declares in QQuickGraphsBarsNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'rowAxisChanged', 'valueAxisChanged', 'columnAxisChanged',
+      'multiSeriesUniformChanged', 'barThicknessChanged',
+      'barSpacingChanged', 'barSpacingRelativeChanged',
+      'barSeriesMarginChanged', 'primarySeriesChanged',
+      'selectedSeriesChanged', 'floorLevelChanged',
+  )
 
   #  A C++ QQuickGraphsBarsNode Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1353,63 +1480,3 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     )
     from . import QQuickGraphsBars
     return QQuickGraphsBars._cuteAt(address)
-
-  @staticmethod
-  def appendSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsBarsNode::appendSeriesFunc(QQmlListProperty<QBar3DSeries>
-    *list, QBar3DSeries *series)': names 'QQmlListProperty<QBar3DSeries>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBarsNode.appendSeriesFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickGraphsBarsNode::appendSeriesFunc(QQmlListProperty<QBar3DSerie"
-        "s> *list, QBar3DSeries *series)': names "
-        "'QQmlListProperty<QBar3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def atSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QBar3DSeries
-    *QQuickGraphsBarsNode::atSeriesFunc(QQmlListProperty<QBar3DSeries> *list,
-    qsizetype index)': names 'QQmlListProperty<QBar3DSeries>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBarsNode.atSeriesFunc' has no cute function yet. Qt's "
-        "'QBar3DSeries "
-        "*QQuickGraphsBarsNode::atSeriesFunc(QQmlListProperty<QBar3DSeries> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QBar3DSeries>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def clearSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsBarsNode::clearSeriesFunc(QQmlListProperty<QBar3DSeries>
-    *list)': names 'QQmlListProperty<QBar3DSeries>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBarsNode.clearSeriesFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickGraphsBarsNode::clearSeriesFunc(QQmlListProperty<QBar3DSeries"
-        "> *list)': names 'QQmlListProperty<QBar3DSeries>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def countSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickGraphsBarsNode::countSeriesFunc(QQmlListProperty<QBar3DSeries>
-    *list)': names 'QQmlListProperty<QBar3DSeries>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBarsNode.countSeriesFunc' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuickGraphsBarsNode::countSeriesFunc(QQmlListProperty<QBar3DSeries"
-        "> *list)': names 'QQmlListProperty<QBar3DSeries>', which has no "
-        "cute class yet.")

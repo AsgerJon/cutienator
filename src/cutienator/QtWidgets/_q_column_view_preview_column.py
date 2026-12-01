@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QItemSelectionModel
+from ..QtCore import Qt, QItemSelectionModel
 from . import QAbstractItemView, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,20 +56,13 @@ class QColumnViewPreviewColumn(QAbstractItemView):
   -----------
 
   Every function of Qt's QColumnViewPreviewColumn that has a ritual and that
-  Python can call so far, 11 names in all: 'setPreviewWidget', 'resizeEvent',
-  'scrollContentsBy', 'visualRect', 'scrollTo', 'indexAt',
+  Python can call so far, 12 names in all: 'setPreviewWidget', 'resizeEvent',
+  'scrollContentsBy', 'visualRect', 'scrollTo', 'indexAt', 'moveCursor',
   'horizontalOffset', 'verticalOffset', 'visualRegionForSelection',
   'isIndexHidden', 'setSelection'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QColumnViewPreviewColumn that Python
   can read are attributes, 1 in all: 'previewWidget'; see the section
   'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QModelIndex QColumnViewPreviewColumn::moveCursor(CursorAction a0,
-    Qt::KeyboardModifiers a1)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
 
   What to expect
   --------------
@@ -498,3 +491,44 @@ class QColumnViewPreviewColumn(QAbstractItemView):
           'ritual_own_ZN24QColumnViewPreviewColumn8scrollToERK11QModelIndex'
           'N17QAbstractItemView10ScrollHintE')
     self.uglySide.call(ritual, self._valueOf(a0), a1.value)
+
+  @overload(QAbstractItemView.CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      a0: QAbstractItemView.CursorAction,
+      a1: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QColumnViewPreviewColumn::moveCursor(CursorAction
+    a0, Qt::KeyboardModifiers a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolumnviewpreviewcolumn.html#moveCursor
+
+    Parameters
+    ----------
+
+    a0 : QAbstractItemView.CursorAction
+      Passed on as its number.
+
+    a1 : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QColumnViewPreviewColumn::moveCursor(CursorAction a0,
+    #      Qt::KeyboardModifiers a1)
+    ritual = (
+        'ritual_ZN24QColumnViewPreviewColumn10moveCursorEN17QAbstractItemVi'
+        'ew12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QColumnViewPreviewColumn10moveCursorEN17QAbstract'
+          'ItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    address = self.uglySide.call(ritual, a0.value, a1.value)
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)

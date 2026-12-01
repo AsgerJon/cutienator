@@ -18,11 +18,16 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ControlFlowUnwind(QV4.Compiler.ControlFlow):
@@ -44,13 +49,11 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
 
   Every function of Qt's QV4::Compiler::ControlFlowUnwind that has a ritual
   and that Python can call so far, 1 name in all: 'setupUnwindHandler'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(Codegen *cg,
-    Type type)': names 'QV4::Compiler::Codegen', which has no cute class yet.
   - Qt's 'QV4::Compiler::ControlFlowUnwind::~ControlFlowUnwind()': the
     destructor: Python removes its C++ QV4::Compiler::ControlFlowUnwind by
     it, and has no other use for it.
@@ -140,6 +143,39 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.Compiler.Codegen'], QV4.Compiler.ControlFlow.Type)
+  @overload(NoneType, QV4.Compiler.ControlFlow.Type)
+  def __init__(
+      self,
+      cg: Optional[QV4.Compiler.Codegen],
+      type: QV4.Compiler.ControlFlow.Type,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(Codegen *cg, Type
+    type)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-controlflowunwind.html
+
+    Parameters
+    ----------
+
+    cg : Optional[QV4.Compiler.Codegen]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QV4.Compiler.ControlFlow.Type
+      Passed on as its number.
+    """
+    #  QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(Codegen *cg, Type
+    #      type)
+    self._noteCreation(ControlFlowUnwind, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler17ControlFlowUnwindC1EPNS0_7CodegenENS0_11Co'
+        'ntrolFlow4TypeE',
+        self._addressOf(cg), type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ControlFlowUnwind) -> None:

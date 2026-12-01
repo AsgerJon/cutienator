@@ -65,8 +65,8 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 leans on 'QRegistrySource; 1 leans on
-  'QRemoteObjectSourceBase.
+  2 of the 6 functions Qt declares: 1 leans on 'QRemoteObjectSourceIo; 1
+  leans on 'QRemoteObjectSourceBase.
 
   What to expect
   --------------
@@ -255,15 +255,15 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
     """
     Qt's 'bool
     QRemoteObjectRegistryHostPrivate::setRegistryUrlRegistryHostImpl(const
-    QUrl &registryUrl)': leans on 'QRegistrySource::staticMetaObject', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    QUrl &registryUrl)': leans on 'QRemoteObjectSourceIo::serverRemoved(QUrl
+    const&)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QRemoteObjectRegistryHostPrivate.setRegistryUrlRegistryHostImpl' "
         "has no cute function yet. Qt's 'bool "
         "QRemoteObjectRegistryHostPrivate::setRegistryUrlRegistryHostImpl(co"
         "nst QUrl &registryUrl)': leans on "
-        "'QRegistrySource::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QRemoteObjectSourceIo::serverRemoved(QUrl const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

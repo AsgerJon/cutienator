@@ -27,13 +27,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QItemSelection, QMetaObject, QModelIndex
   from ..QtCore import QVariant
-  from . import QQmlSortFilterProxyModelPrivate
+  from . import QQmlSortFilterProxyModelPrivate, QQmlSorterBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
+  QQmlSorterBase = WAIT['QQmlSorterBase']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,13 +57,13 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlSortFilterProxyModel that has a ritual and that
-  Python can call so far, 51 names in all: 'metaObject', 'tr', 'model',
+  Python can call so far, 52 names in all: 'metaObject', 'tr', 'model',
   'setModel', 'dynamicSortFilter', 'setDynamicSortFilter',
   'recursiveFiltering', 'setRecursiveFiltering', 'autoAcceptChildRows',
-  'setAutoAcceptChildRows', 'invalidate', 'invalidateSorter', 'mapToSource',
-  'mapFromSource', 'index', 'parent', 'sibling', 'hasChildren',
-  'columnCount', 'rowCount', 'data', 'setData', 'headerData',
-  'setHeaderData', 'insertRows', 'insertColumns', 'removeRows',
+  'setAutoAcceptChildRows', 'invalidate', 'invalidateSorter',
+  'setPrimarySorter', 'mapToSource', 'mapFromSource', 'index', 'parent',
+  'sibling', 'hasChildren', 'columnCount', 'rowCount', 'data', 'setData',
+  'headerData', 'setHeaderData', 'insertRows', 'insertColumns', 'removeRows',
   'removeColumns', 'mapSelectionToSource', 'mapSelectionFromSource',
   'setSourceModel', 'setPrimarySortColumn', 'sourceData', 'roleNames',
   'itemRoleForName', 'compareData', 'filterAcceptsRow',
@@ -87,8 +88,6 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QQmlSorterBase>
     QQmlSortFilterProxyModel::sorters()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQmlSortFilterProxyModel::setPrimarySorter(QQmlSorterBase
-    *sorter)': names 'QQmlSorterBase', which has no cute class yet.
   - Qt's 'void QQmlSortFilterProxyModel::setPrimarySortOrder(const
     Qt::SortOrder sortOrder)': takes a type Python has no way to hand over
     yet.
@@ -117,8 +116,8 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlSortFilterProxyModel that has no cute function yet,
-    'filters', 'setPrimarySortOrder', 'setPrimarySorter', 'sorters', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'filters', 'setPrimarySortOrder', 'sorters', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +175,13 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSortFilterProxyModel'
+  #  The signals Qt declares in QQmlSortFilterProxyModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'dynamicSortFilterChanged', 'recursiveFilteringChanged',
+      'autoAcceptChildRowsChanged', 'filtersChanged', 'sortersChanged',
+      'modelChanged', 'primarySorterChanged',
+  )
 
   #  Qt's QQmlSortFilterProxyModel is built on more than one class. The part
   #  of a C++ QQmlSortFilterProxyModel that belongs to a class after the
@@ -963,6 +969,31 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
         enabled,
     )
 
+  @overload(QQmlSorterBase)
+  @overload(NoneType)
+  def setPrimarySorter(self, sorter: Optional[QQmlSorterBase]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlSortFilterProxyModel::setPrimarySorter(QQmlSorterBase *sorter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsortfilterproxymodel.html#setPrimarySorter
+
+    Parameters
+    ----------
+
+    sorter : Optional[QQmlSorterBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlSortFilterProxyModel::setPrimarySorter(QQmlSorterBase
+    #      *sorter)
+    self.uglySide.call(
+        'ritual_ZN24QQmlSortFilterProxyModel16setPrimarySorterEP14QQmlSorte'
+        'rBase',
+        self._addressOf(sorter),
+    )
+
   @overload(QModelIndex, QVariant)
   @overload(QModelIndex, QVariant, int)
   def setData(
@@ -1606,18 +1637,6 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
         "function yet. Qt's 'void "
         "QQmlSortFilterProxyModel::setPrimarySortOrder(const Qt::SortOrder "
         "sortOrder)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setPrimarySorter(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlSortFilterProxyModel::setPrimarySorter(QQmlSorterBase
-    *sorter)': names 'QQmlSorterBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSortFilterProxyModel.setPrimarySorter' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlSortFilterProxyModel::setPrimarySorter(QQmlSorterBase "
-        "*sorter)': names 'QQmlSorterBase', which has no cute class yet.")
 
   @staticmethod
   def sorters(*__, **_) -> Never:

@@ -50,14 +50,14 @@ class QGeoAreaMonitorSource(QObject):
   -----------
 
   Every function of Qt's QGeoAreaMonitorSource that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr',
+  Python can call so far, 21 names in all: 'metaObject', 'tr',
   'createDefaultSource', 'createSource', 'availableSources',
   'setPositionInfoSource', 'positionInfoSource', 'sourceName', 'error',
   'supportedAreaMonitorFeatures', 'startMonitoring', 'stopMonitoring',
   'requestUpdate', 'activeMonitors', 'setBackendProperty', 'backendProperty',
-  'areaEntered', 'areaExited', 'monitorExpired', 'errorOccurred'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'areaEntered', 'areaExited', 'monitorExpired', 'errorOccurred', 'd_func'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,11 +68,9 @@ class QGeoAreaMonitorSource(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoAreaMonitorSource::~QGeoAreaMonitorSource()': the destructor:
     Python never removes a C++ QGeoAreaMonitorSource.
-  - Qt's 'QGeoAreaMonitorSourcePrivate *QGeoAreaMonitorSource::d_func()':
-    gives 'QGeoAreaMonitorSourcePrivate', which has no cute class yet.
   - Qt's 'const QGeoAreaMonitorSourcePrivate *QGeoAreaMonitorSource::d_func()
-    const': gives 'QGeoAreaMonitorSourcePrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QGeoAreaMonitorSourcePrivate
+    *QGeoAreaMonitorSource::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -275,6 +273,11 @@ class QGeoAreaMonitorSource(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoAreaMonitorSource'
+  #  The signals Qt declares in QGeoAreaMonitorSource, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'areaEntered', 'areaExited', 'monitorExpired', 'errorOccurred',
+  )
 
   #  A C++ QGeoAreaMonitorSource Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -867,3 +870,20 @@ class QGeoAreaMonitorSource(QObject):
         'ritual_ZN21QGeoAreaMonitorSource13errorOccurredENS_5ErrorE',
         error.value,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGeoAreaMonitorSourcePrivate
+    *QGeoAreaMonitorSource::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoareamonitorsource.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGeoAreaMonitorSourcePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGeoAreaMonitorSourcePrivate *QGeoAreaMonitorSource::d_func()
+    return self.uglySide.call('ritual_ZN21QGeoAreaMonitorSource6d_funcEv')

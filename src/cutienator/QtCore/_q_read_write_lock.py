@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QBasicReadWriteLock
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QReadWriteLockPrivate
 else:
@@ -43,19 +43,16 @@ class QReadWriteLock(QBasicReadWriteLock):
   -----------
 
   Every function of Qt's QReadWriteLock that has a ritual and that Python can
-  call so far, 4 names in all: 'tryLockForRead', 'tryLockForWrite',
-  'initRecursiveInline', 'destroyRecursiveInline'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'tryLockForRead', 'tryLockForWrite',
+  'initRecursiveHelper', 'destroyRecursiveHelper', 'initRecursiveInline',
+  'destroyRecursiveInline'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QReadWriteLock::~QReadWriteLock()': the destructor: Python never
     removes a C++ QReadWriteLock.
-  - Qt's 'void *QReadWriteLock::initRecursiveHelper()': gives 'void', which
-    has no cute class yet.
-  - Qt's 'void QReadWriteLock::destroyRecursiveHelper(void *a0)': names
-    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -68,9 +65,6 @@ class QReadWriteLock(QBasicReadWriteLock):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QReadWriteLock.
-  - Each name of Qt's QReadWriteLock that has no cute function yet,
-    'destroyRecursiveHelper', 'initRecursiveHelper', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QReadWriteLock, each a class in here as in
@@ -88,6 +82,49 @@ class QReadWriteLock(QBasicReadWriteLock):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def initRecursiveHelper() -> Optional[int]:
+    """
+    Calls Qt's 'void *QReadWriteLock::initRecursiveHelper()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qreadwritelock.html#initRecursiveHelper
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QReadWriteLock::initRecursiveHelper()
+    return Rituals.call('ritual_ZN14QReadWriteLock19initRecursiveHelperEv')
+
+  @staticmethod
+  @overload(object)
+  def destroyRecursiveHelper(dd: object) -> None:
+    """
+    Calls Qt's 'void QReadWriteLock::destroyRecursiveHelper(void *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qreadwritelock.html#destroyRecursiveHelper
+
+    Parameters
+    ----------
+
+    dd : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QReadWriteLock::destroyRecursiveHelper(void *a0)
+    dd = CuteMixin._memoryOf(dd, None, True)
+    Rituals.call(
+        'ritual_ZN14QReadWriteLock22destroyRecursiveHelperEPv', dd[0],
+    )
 
   @staticmethod
   def initRecursiveInline() -> Optional[QReadWriteLockPrivate]:
@@ -255,25 +292,3 @@ class QReadWriteLock(QBasicReadWriteLock):
     return self.uglySide.call(
         'ritual_ZN14QReadWriteLock15tryLockForWriteEi', timeout,
     )
-
-  @staticmethod
-  def destroyRecursiveHelper(*__, **_) -> Never:
-    """
-    Qt's 'void QReadWriteLock::destroyRecursiveHelper(void *a0)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QReadWriteLock.destroyRecursiveHelper' has no cute function yet. "
-        "Qt's 'void QReadWriteLock::destroyRecursiveHelper(void *a0)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def initRecursiveHelper(*__, **_) -> Never:
-    """
-    Qt's 'void *QReadWriteLock::initRecursiveHelper()': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QReadWriteLock.initRecursiveHelper' has no cute function yet. "
-        "Qt's 'void *QReadWriteLock::initRecursiveHelper()': gives 'void', "
-        "which has no cute class yet.")

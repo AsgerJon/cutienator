@@ -18,10 +18,17 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QByteArrayView
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
 
 
 class BitOStream(CuteMixin, metaclass=MetaCute):
@@ -33,21 +40,17 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's HPack::BitOStream that has a ritual and that Python
-  can call so far, 5 names in all: 'writeBits', 'write', 'bitLength',
-  'byteLength', 'clear'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  HPack::BitOStream that Python can read are attributes, 1 in all: 'bitsSet';
-  see the section 'NAMESPACE'.
+  can call so far, 7 names in all: 'writeBits', 'write', 'bitLength',
+  'byteLength', 'begin', 'end', 'clear'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's HPack::BitOStream that Python can read are attributes, 1 in
+  all: 'bitsSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': names
     'std::vector<uchar>', which has no cute class yet.
-  - Qt's 'const uchar *HPack::BitOStream::begin() const': gives 'unsigned
-    char', which has no cute class yet.
-  - Qt's 'const uchar *HPack::BitOStream::end() const': gives 'unsigned
-    char', which has no cute class yet.
   - Qt's 'reads the data member std::vector<uchar> &
     HPack::BitOStream::buffer': gives 'std::vector<uchar>', which has no cute
     class yet.
@@ -55,7 +58,7 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 4 forbidden; 1 leans on 'HPack.
+  4 of the 13 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -69,8 +72,8 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ HPack::BitOStream.
   - Each name of Qt's HPack::BitOStream that has no cute function yet,
-    '__init__', 'begin', 'end', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +131,38 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
     """
     #  quint64 HPack::BitOStream::byteLength() const
     return self.uglySide.call('ritual_ZNK5HPack10BitOStream10byteLengthEv')
+
+  def begin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *HPack::BitOStream::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-bitostream.html#begin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *HPack::BitOStream::begin() const
+    return self.uglySide.call('ritual_ZNK5HPack10BitOStream5beginEv')
+
+  def end(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *HPack::BitOStream::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-bitostream.html#end
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *HPack::BitOStream::end() const
+    return self.uglySide.call('ritual_ZNK5HPack10BitOStream3endEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +260,30 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
     #  void HPack::BitOStream::write(quint32 src)
     self.uglySide.call('ritual_ZN5HPack10BitOStream5writeEj', src)
 
+  @overload(QByteArrayView, bool)
+  def write(self, src: QByteArrayView, compressed: bool) -> None:
+    """
+    Calls Qt's 'void HPack::BitOStream::write(QByteArrayView src, bool
+    compressed)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-bitostream.html#write
+
+    Parameters
+    ----------
+
+    src : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    compressed : bool
+      Passed on as it is.
+    """
+    #  void HPack::BitOStream::write(QByteArrayView src, bool compressed)
+    self.uglySide.call(
+        'ritual_ZN5HPack10BitOStream5writeE14QByteArrayViewb',
+        self._valueOf(src), compressed,
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void HPack::BitOStream::clear()'.
@@ -233,25 +292,3 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
     """
     #  void HPack::BitOStream::clear()
     self.uglySide.call('ritual_ZN5HPack10BitOStream5clearEv')
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *HPack::BitOStream::begin() const': gives 'unsigned
-    char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'HPack.BitOStream.begin' has no cute function yet. Qt's 'const "
-        "uchar *HPack::BitOStream::begin() const': gives 'unsigned char', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *HPack::BitOStream::end() const': gives 'unsigned
-    char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'HPack.BitOStream.end' has no cute function yet. Qt's 'const uchar "
-        "*HPack::BitOStream::end() const': gives 'unsigned char', which has "
-        "no cute class yet.")

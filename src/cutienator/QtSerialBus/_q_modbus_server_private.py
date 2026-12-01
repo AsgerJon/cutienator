@@ -51,13 +51,19 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   -----------
 
   Every function of Qt's QModbusServerPrivate that has a ritual and that
-  Python can call so far, 12 names in all: 'q_func',
+  Python can call so far, 23 names in all: 'q_func',
   'resetCommunicationCounters', 'incrementCounter',
   'processReadCoilsRequest', 'processReadDiscreteInputsRequest', 'readBits',
   'processReadHoldingRegistersRequest', 'processReadInputRegistersRequest',
-  'processWriteSingleCoilRequest', 'processWriteSingleRegisterRequest',
-  'processWriteMultipleCoilsRequest', 'storeModbusCommEvent'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  'readBytes', 'processWriteSingleCoilRequest',
+  'processWriteSingleRegisterRequest', 'writeSingle',
+  'processReadExceptionStatusRequest', 'processGetCommEventCounterRequest',
+  'processGetCommEventLogRequest', 'processWriteMultipleCoilsRequest',
+  'processWriteMultipleRegistersRequest', 'processReportServerIdRequest',
+  'processMaskWriteRegisterRequest',
+  'processReadWriteMultipleRegistersRequest', 'processReadFifoQueueRequest',
+  'processEncapsulatedInterfaceTransportRequest', 'storeModbusCommEvent'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QModbusServerPrivate that Python can read are attributes, 2 in all:
   'm_serverAddress', 'm_serverOptions'; see the section 'NAMESPACE'.
 
@@ -72,7 +78,7 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   What has no ritual
   ------------------
 
-  13 of the 28 functions Qt declares: 12 Qt's library has no name for it, and
+  2 of the 28 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QModbusServerPrivate.
 
@@ -88,16 +94,8 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     is as in C++.
   - Python never removes the C++ QModbusServerPrivate.
   - Each name of Qt's QModbusServerPrivate that has no cute function yet,
-    'processDiagnosticsRequest',
-    'processEncapsulatedInterfaceTransportRequest',
-    'processGetCommEventCounterRequest', 'processGetCommEventLogRequest',
-    'processMaskWriteRegisterRequest', 'processReadExceptionStatusRequest',
-    'processReadFifoQueueRequest',
-    'processReadWriteMultipleRegistersRequest',
-    'processReportServerIdRequest', 'processRequest',
-    'processWriteMultipleRegistersRequest', 'readBytes', 'setMap',
-    'writeSingle', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'processDiagnosticsRequest', 'processRequest', 'setMap', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QModbusServerPrivate, each a class in here as
@@ -408,8 +406,8 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     ----------
 
     request : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     unitType : QModbusDataUnit.RegisterType
       Passed on as its number.
@@ -426,7 +424,7 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     address = self.uglySide.call(
         'ritual_ZN20QModbusServerPrivate8readBitsERK10QModbusPduN15QModbusD'
         'ataUnit12RegisterTypeE',
-        self._addressOf(request), unitType.value,
+        self._valueOf(request), unitType.value,
     )
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
@@ -507,6 +505,46 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
 
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType)
+  def readBytes(
+      self,
+      request: QModbusPdu,
+      unitType: QModbusDataUnit.RegisterType,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse QModbusServerPrivate::readBytes(const
+    QModbusPdu &request, QModbusDataUnit::RegisterType unitType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html#readBytes
+
+    Parameters
+    ----------
+
+    request : QModbusPdu
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
+
+    unitType : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse QModbusServerPrivate::readBytes(const QModbusPdu
+    #      &request, QModbusDataUnit::RegisterType unitType)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate9readBytesERK10QModbusPduN15QModbus'
+        'DataUnit12RegisterTypeE',
+        self._valueOf(request), unitType.value,
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
   @overload(QModbusRequest)
   def processWriteSingleCoilRequest(
       self,
@@ -583,6 +621,160 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
 
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType)
+  def writeSingle(
+      self,
+      request: QModbusPdu,
+      unitType: QModbusDataUnit.RegisterType,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse QModbusServerPrivate::writeSingle(const
+    QModbusPdu &request, QModbusDataUnit::RegisterType unitType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html#writeSingle
+
+    Parameters
+    ----------
+
+    request : QModbusPdu
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
+
+    unitType : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse QModbusServerPrivate::writeSingle(const QModbusPdu
+    #      &request, QModbusDataUnit::RegisterType unitType)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate11writeSingleERK10QModbusPduN15QMod'
+        'busDataUnit12RegisterTypeE',
+        self._valueOf(request), unitType.value,
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processReadExceptionStatusRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processReadExceptionStatusRequest(const
+    QModbusRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processReadExceptionStatusRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate33processReadExceptionStatusRequest'
+        'ERK14QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processGetCommEventCounterRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processGetCommEventCounterRequest(const
+    QModbusRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processGetCommEventCounterRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate33processGetCommEventCounterRequest'
+        'ERK14QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processGetCommEventLogRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processGetCommEventLogRequest(const QModbusRequest
+    &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processGetCommEventLogRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate29processGetCommEventLogRequestERK1'
+        '4QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
   @overload(QModbusRequest)
   def processWriteMultipleCoilsRequest(
       self,
@@ -621,6 +813,234 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
 
+  @overload(QModbusRequest)
+  def processWriteMultipleRegistersRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processWriteMultipleRegistersRequest(const
+    QModbusRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processWriteMultipleRegistersRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate36processWriteMultipleRegistersRequ'
+        'estERK14QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processReportServerIdRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processReportServerIdRequest(const QModbusRequest
+    &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processReportServerIdRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate28processReportServerIdRequestERK14'
+        'QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processMaskWriteRegisterRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processMaskWriteRegisterRequest(const
+    QModbusRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processMaskWriteRegisterRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate31processMaskWriteRegisterRequestER'
+        'K14QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processReadWriteMultipleRegistersRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processReadWriteMultipleRegistersRequest(const
+    QModbusRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processReadWriteMultipleRegistersRequest(
+    #      const QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate40processReadWriteMultipleRegisters'
+        'RequestERK14QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processReadFifoQueueRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processReadFifoQueueRequest(const QModbusRequest
+    &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse
+    #      QModbusServerPrivate::processReadFifoQueueRequest(const
+    #      QModbusRequest &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate27processReadFifoQueueRequestERK14Q'
+        'ModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusRequest)
+  def processEncapsulatedInterfaceTransportRequest(
+      self,
+      request: QModbusRequest,
+  ) -> QModbusResponse:
+    """
+    Calls Qt's 'QModbusResponse
+    QModbusServerPrivate::processEncapsulatedInterfaceTransportRequest(const
+    QModbusRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserverprivate.html
+
+    Parameters
+    ----------
+
+    request : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse QModbusServerPrivate::
+    #      processEncapsulatedInterfaceTransportRequest(const QModbusRequest
+    #      &request)
+    address = self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate44processEncapsulatedInterfaceTrans'
+        'portRequestERK14QModbusRequest',
+        self._valueOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
   @overload(QModbusCommEvent)
   def storeModbusCommEvent(self, eventByte: QModbusCommEvent) -> None:
     """
@@ -652,7 +1072,7 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     QModbusServerPrivate::processDiagnosticsRequest(const QModbusRequest
     &request)': Qt's library has no name for it, and its code in Qt's source
     does not compile apart from its file: use of undeclared identifier
-    'CHECK_SIZE_EQUALS'.
+    'QT_MODBUS'.
     """
     raise NotImplementedError(
         "'QModbusServerPrivate.processDiagnosticsRequest' has no cute "
@@ -660,143 +1080,7 @@ class QModbusServerPrivate(QModbusDevicePrivate):
         "QModbusServerPrivate::processDiagnosticsRequest(const "
         "QModbusRequest &request)': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_EQUALS'.")
-
-  @staticmethod
-  def processEncapsulatedInterfaceTransportRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processEncapsulatedInterfaceTransportRequest(const
-    QModbusRequest &request)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'CHECK_SIZE_LESS_THAN'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processEncapsulatedInterfaceTransportRequest'"
-        " has no cute function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processEncapsulatedInterfaceTransportRequest("
-        "const QModbusRequest &request)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'CHECK_SIZE_LESS_THAN'.")
-
-  @staticmethod
-  def processGetCommEventCounterRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processGetCommEventCounterRequest(const
-    QModbusRequest &request)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processGetCommEventCounterRequest' has no "
-        "cute function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processGetCommEventCounterRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_EQUALS'.")
-
-  @staticmethod
-  def processGetCommEventLogRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processGetCommEventLogRequest(const QModbusRequest
-    &request)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processGetCommEventLogRequest' has no cute "
-        "function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processGetCommEventLogRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_EQUALS'.")
-
-  @staticmethod
-  def processMaskWriteRegisterRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processMaskWriteRegisterRequest(const
-    QModbusRequest &request)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processMaskWriteRegisterRequest' has no cute "
-        "function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processMaskWriteRegisterRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_EQUALS'.")
-
-  @staticmethod
-  def processReadExceptionStatusRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processReadExceptionStatusRequest(const
-    QModbusRequest &request)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processReadExceptionStatusRequest' has no "
-        "cute function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processReadExceptionStatusRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_EQUALS'.")
-
-  @staticmethod
-  def processReadFifoQueueRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processReadFifoQueueRequest(const QModbusRequest
-    &request)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'CHECK_SIZE_LESS_THAN'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processReadFifoQueueRequest' has no cute "
-        "function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processReadFifoQueueRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_LESS_THAN'.")
-
-  @staticmethod
-  def processReadWriteMultipleRegistersRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processReadWriteMultipleRegistersRequest(const
-    QModbusRequest &request)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'CHECK_SIZE_LESS_THAN'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processReadWriteMultipleRegistersRequest' "
-        "has no cute function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processReadWriteMultipleRegistersRequest(cons"
-        "t QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_LESS_THAN'.")
-
-  @staticmethod
-  def processReportServerIdRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processReportServerIdRequest(const QModbusRequest
-    &request)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processReportServerIdRequest' has no cute "
-        "function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processReportServerIdRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_EQUALS'.")
+        "of undeclared identifier 'QT_MODBUS'.")
 
   @staticmethod
   def processRequest(*__, **_) -> Never:
@@ -816,39 +1100,6 @@ class QModbusServerPrivate(QModbusDevicePrivate):
         "and has no code for that could be taken.")
 
   @staticmethod
-  def processWriteMultipleRegistersRequest(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse
-    QModbusServerPrivate::processWriteMultipleRegistersRequest(const
-    QModbusRequest &request)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'CHECK_SIZE_LESS_THAN'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.processWriteMultipleRegistersRequest' has no "
-        "cute function yet. Qt's 'QModbusResponse "
-        "QModbusServerPrivate::processWriteMultipleRegistersRequest(const "
-        "QModbusRequest &request)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'CHECK_SIZE_LESS_THAN'.")
-
-  @staticmethod
-  def readBytes(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse QModbusServerPrivate::readBytes(const QModbusPdu
-    &request, QModbusDataUnit::RegisterType unitType)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.readBytes' has no cute function yet. Qt's "
-        "'QModbusResponse QModbusServerPrivate::readBytes(const QModbusPdu "
-        "&request, QModbusDataUnit::RegisterType unitType)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'CHECK_SIZE_EQUALS'.")
-
-  @staticmethod
   def setMap(*__, **_) -> Never:
     """
     Qt's 'bool QModbusServerPrivate::setMap(const QModbusDataUnitMap &map)':
@@ -858,19 +1109,3 @@ class QModbusServerPrivate(QModbusDevicePrivate):
         "'QModbusServerPrivate.setMap' has no cute function yet. Qt's 'bool "
         "QModbusServerPrivate::setMap(const QModbusDataUnitMap &map)': "
         "names 'QModbusDataUnitMap', which has no cute class yet.")
-
-  @staticmethod
-  def writeSingle(*__, **_) -> Never:
-    """
-    Qt's 'QModbusResponse QModbusServerPrivate::writeSingle(const QModbusPdu
-    &request, QModbusDataUnit::RegisterType unitType)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'CHECK_SIZE_EQUALS'.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.writeSingle' has no cute function yet. Qt's "
-        "'QModbusResponse QModbusServerPrivate::writeSingle(const "
-        "QModbusPdu &request, QModbusDataUnit::RegisterType unitType)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'CHECK_SIZE_EQUALS'.")

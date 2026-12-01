@@ -184,6 +184,14 @@ class QQuickTapHandler(QQuickSinglePointHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTapHandler'
+  #  The signals Qt declares in QQuickTapHandler, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'pressedChanged', 'tapCountChanged', 'timeHeldChanged',
+      'longPressThresholdChanged', 'gesturePolicyChanged',
+      'exclusiveSignalsChanged', 'tapped', 'singleTapped', 'doubleTapped',
+      'longPressed',
+  )
 
   #  Fallback Variables
 

@@ -22,18 +22,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QWidgetPrivate
+from . import QLineEdit, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtGui import QAction, QIcon
-  from . import QLineEdit, QWidget
+  from . import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QLineEdit = WAIT['QLineEdit']
+  QAction = WAIT['QAction']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,20 +52,21 @@ class QLineEditPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QLineEditPrivate that has a ritual and that Python
-  can call so far, 24 names in all: 'q_func', 'initMouseYThreshold',
+  can call so far, 27 names in all: 'q_func', 'initMouseYThreshold',
   'setText', 'textBeforeCursor', 'textAfterCursor',
   'updatePasswordEchoEditing', 'resetInputMethod', 'shouldEnableInputMethod',
   'shouldShowPlaceholderText', 'get', 'handleWindowActivate', 'textEdited',
   'cursorPositionChanged', 'connectCompleter', 'disconnectCompleter',
-  'completionHighlighted', 'drag', 'clearButtonClicked',
-  'controlEditingFinished', 'sideWidgetParameters', 'clearButtonIcon',
-  'setClearButtonEnabled', 'positionSideWidgets', 'hasSideWidgets'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QLineEditPrivate that Python can read are attributes, 16 in all: 'control',
-  'tripleClick', 'frame', 'contextMenuEnabled', 'cursorVisible',
-  'dragEnabled', 'clickCausedFocus', 'edited', 'hscroll', 'vscroll',
-  'alignment', 'mousePressPos', 'textMargins', 'placeholderText',
-  'lastTextSize', 'mouseYThreshold'; see the section 'NAMESPACE'.
+  'completionHighlighted', 'drag', 'textChanged', 'clearButtonClicked',
+  'controlEditingFinished', 'removeAction', 'sideWidgetParameters',
+  'clearButtonIcon', 'setClearButtonEnabled', 'positionSideWidgets',
+  'hasSideWidgets', 'findSideWidget'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QLineEditPrivate that Python can
+  read are attributes, 16 in all: 'control', 'tripleClick', 'frame',
+  'contextMenuEnabled', 'cursorVisible', 'dragEnabled', 'clickCausedFocus',
+  'edited', 'hscroll', 'vscroll', 'alignment', 'mousePressPos',
+  'textMargins', 'placeholderText', 'lastTextSize', 'mouseYThreshold'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,17 +81,14 @@ class QLineEditPrivate(QWidgetPrivate):
   - Qt's 'const SideWidgetEntryList &QLineEditPrivate::rightSideWidgetList()
     const': gives 'std::vector<QLineEditPrivate::SideWidgetEntry>', which has
     no cute class yet.
-  - Qt's 'SideWidgetLocation QLineEditPrivate::findSideWidget(const QAction
-    *a) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  14 of the 44 functions Qt declares: 9 leans on 'QLineEditPrivate; 2 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 2 leans on 'QLineEditIconButton; 1 leans on 'vtable
-  for QLineEditIconButton', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  12 of the 44 functions Qt declares: 9 leans on 'QLineEditPrivate; 2 leans
+  on 'QLineEditIconButton; 1 leans on 'vtable for QLineEditIconButton', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -105,11 +103,11 @@ class QLineEditPrivate(QWidgetPrivate):
   - Python never removes the C++ QLineEditPrivate.
   - Each name of Qt's QLineEditPrivate that has no cute function yet,
     'addAction', 'adjustedContentsRect', 'adjustedControlRect', 'cursorRect',
-    'effectiveTextMargins', 'findSideWidget', 'inSelection',
-    'leftSideWidgetList', 'removeAction', 'rightSideWidgetList',
-    'selectionChanged', 'sendMouseEventToInputContext', 'setCursorVisible',
-    'textChanged', 'updateNeeded', 'xToPos', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'effectiveTextMargins', 'inSelection', 'leftSideWidgetList',
+    'rightSideWidgetList', 'selectionChanged',
+    'sendMouseEventToInputContext', 'setCursorVisible', 'updateNeeded',
+    'xToPos', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QLineEditPrivate, each a class in here as in
@@ -397,6 +395,244 @@ class QLineEditPrivate(QWidgetPrivate):
       self._noteCreation(
           QLineEditPrivate.SideWidgetEntry, lambda: Rituals.call(
               'ritual_ZN16QLineEditPrivate15SideWidgetEntryC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class SideWidgetLocation(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLineEditPrivate::SideWidgetLocation: a plain
+    Python object standing in front of one C++
+    QLineEditPrivate::SideWidgetLocation.
+
+    C++ hands a QLineEditPrivate::SideWidgetLocation around as a copy, so
+    every C++ QLineEditPrivate::SideWidgetLocation behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QLineEditPrivate::SideWidgetLocation that has a
+    ritual and that Python can call so far, 1 name in all: 'isValid'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLineEditPrivate::SideWidgetLocation that Python can read are attributes,
+    2 in all: 'position', 'index'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLineEditPrivate::SideWidgetLocation::~SideWidgetLocation()': the
+      destructor: Python removes its C++ QLineEditPrivate::SideWidgetLocation
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QLineEditPrivate::SideWidgetLocation is created at the first
+      use, not by 'QLineEditPrivate::SideWidgetLocation(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QLineEditPrivate::SideWidgetLocation back gives a
+      copy the ritual made for Python, in a new cute
+      QLineEditPrivate::SideWidgetLocation.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLineEditPrivate::SideWidgetLocation'
+
+    #  Qt's '~QLineEditPrivate::SideWidgetLocation()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QLineEditPrivate::SideWidgetLocation behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QLineEditPrivate18SideWidgetLocationD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QLineEditPrivate::SideWidgetLocation, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    position = Field()
+    index = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.GET
+    def _getPosition(self) -> QLineEdit.ActionPosition:
+      """
+      Reads Qt's data member 'QLineEdit::ActionPosition
+      QLineEditPrivate::SideWidgetLocation::position'.
+      """
+      #  reads the data member QLineEdit::ActionPosition
+      #      QLineEditPrivate::SideWidgetLocation::position
+      return QLineEdit.ActionPosition(self.uglySide.call(
+          'ritual_get_16QLineEditPrivate18SideWidgetLocation8position',
+      ))
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QLineEditPrivate::SideWidgetLocation::index'.
+      """
+      #  reads the data member int
+      #      QLineEditPrivate::SideWidgetLocation::index
+      return self.uglySide.call(
+          'ritual_get_16QLineEditPrivate18SideWidgetLocation5index',
+      )
+
+    def isValid(self) -> bool:
+      """
+      Calls Qt's 'bool QLineEditPrivate::SideWidgetLocation::isValid()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlineeditprivate-sidewidgetlocation.html#isValid
+      """
+      #  bool QLineEditPrivate::SideWidgetLocation::isValid() const
+      return self.uglySide.call(
+          'ritual_ZNK16QLineEditPrivate18SideWidgetLocation7isValidEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: QLineEdit.ActionPosition) -> None:
+      """
+      Writes Qt's data member 'QLineEdit::ActionPosition
+      QLineEditPrivate::SideWidgetLocation::position'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QLineEdit.ActionPosition):
+        raise TypeException('position', value, QLineEdit.ActionPosition)
+      #  writes the data member QLineEdit::ActionPosition
+      #      QLineEditPrivate::SideWidgetLocation::position
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate18SideWidgetLocation8position',
+          value.value,
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QLineEditPrivate::SideWidgetLocation::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QLineEditPrivate::SideWidgetLocation::index
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate18SideWidgetLocation5index', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SideWidgetLocation:
+      """
+      Gives a new QLineEditPrivate::SideWidgetLocation made by Qt's copy
+      constructor: a C++ QLineEditPrivate::SideWidgetLocation of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QLineEditPrivate.SideWidgetLocation(self)
+
+    def __deepcopy__(self, memo: dict) -> SideWidgetLocation:
+      """As '__copy__': C++ copies a QLineEditPrivate::SideWidgetLocation whole."""
+      return QLineEditPrivate.SideWidgetLocation(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLineEditPrivate::SideWidgetLocation::SideWidgetLocation()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlineeditprivate-sidewidgetlocation.html
+      """
+      #  QLineEditPrivate::SideWidgetLocation::SideWidgetLocation()
+      self._noteCreation(
+          QLineEditPrivate.SideWidgetLocation, lambda: Rituals.call(
+              'ritual_ZN16QLineEditPrivate18SideWidgetLocationC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLineEditPrivate.SideWidgetLocation) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLineEditPrivate::SideWidgetLocation::SideWidgetLocation(const
+      QLineEditPrivate::SideWidgetLocation &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlineeditprivate-sidewidgetlocation.html
+
+      Parameters
+      ----------
+
+      other : QLineEditPrivate.SideWidgetLocation
+        Passed on as a value: Qt reads the C++
+        QLineEditPrivate::SideWidgetLocation, which stays Python's own.
+      """
+      #  QLineEditPrivate::SideWidgetLocation::SideWidgetLocation(const
+      #      QLineEditPrivate::SideWidgetLocation &other)
+      self._noteCreation(
+          QLineEditPrivate.SideWidgetLocation, lambda: Rituals.call(
+              'ritual_ZN16QLineEditPrivate18SideWidgetLocationC1ERKS0_',
               self._valueOf(other),
           ))
 
@@ -1076,6 +1312,38 @@ class QLineEditPrivate(QWidgetPrivate):
         'ritual_ZNK16QLineEditPrivate14hasSideWidgetsEv',
     )
 
+  @overload(QAction)
+  @overload(NoneType)
+  def findSideWidget(self, a: Optional[QAction]) -> SideWidgetLocation:
+    """
+    Calls Qt's 'SideWidgetLocation QLineEditPrivate::findSideWidget(const
+    QAction *a) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlineeditprivate.html#findSideWidget
+
+    Parameters
+    ----------
+
+    a : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    SideWidgetLocation
+      A new cute QLineEditPrivate::SideWidgetLocation around the copy Qt gave
+      back. Python owns it.
+    """
+    #  SideWidgetLocation QLineEditPrivate::findSideWidget(const QAction *a)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK16QLineEditPrivate14findSideWidgetEPK7QAction',
+        self._addressOf(a),
+    )
+    return QLineEditPrivate.SideWidgetLocation._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1518,6 +1786,24 @@ class QLineEditPrivate(QWidgetPrivate):
     #  void QLineEditPrivate::drag()
     self.uglySide.call('ritual_ZN16QLineEditPrivate4dragEv')
 
+  @overload(str)
+  def textChanged(self, text: str) -> None:
+    """
+    Calls Qt's 'void QLineEditPrivate::textChanged(const QString &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlineeditprivate.html#textChanged
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QLineEditPrivate::textChanged(const QString &a0)
+    self.uglySide.call(
+        'ritual_ZN16QLineEditPrivate11textChangedERK7QString', text,
+    )
+
   def clearButtonClicked(self) -> None:
     """
     Calls Qt's 'void QLineEditPrivate::clearButtonClicked()'.
@@ -1538,6 +1824,27 @@ class QLineEditPrivate(QWidgetPrivate):
     #  void QLineEditPrivate::controlEditingFinished()
     self.uglySide.call(
         'ritual_ZN16QLineEditPrivate22controlEditingFinishedEv',
+    )
+
+  @overload(QAction)
+  @overload(NoneType)
+  def removeAction(self, action: Optional[QAction]) -> None:
+    """
+    Calls Qt's 'void QLineEditPrivate::removeAction(QAction *action)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlineeditprivate.html#removeAction
+
+    Parameters
+    ----------
+
+    action : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QLineEditPrivate::removeAction(QAction *action)
+    self.uglySide.call(
+        'ritual_ZN16QLineEditPrivate12removeActionEP7QAction',
+        self._addressOf(action),
     )
 
   def positionSideWidgets(self) -> None:
@@ -1611,27 +1918,16 @@ class QLineEditPrivate(QWidgetPrivate):
   @staticmethod
   def effectiveTextMargins(*__, **_) -> Never:
     """
-    Qt's 'QMargins QLineEditPrivate::effectiveTextMargins() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'effectiveTextMargin'.
+    Qt's 'QMargins QLineEditPrivate::effectiveTextMargins() const': leans on
+    'QLineEditIconButton::staticMetaObject', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QLineEditPrivate.effectiveTextMargins' has no cute function yet. "
         "Qt's 'QMargins QLineEditPrivate::effectiveTextMargins() const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'effectiveTextMargin'.")
-
-  @staticmethod
-  def findSideWidget(*__, **_) -> Never:
-    """
-    Qt's 'SideWidgetLocation QLineEditPrivate::findSideWidget(const QAction
-    *a) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLineEditPrivate.findSideWidget' has no cute function yet. Qt's "
-        "'SideWidgetLocation QLineEditPrivate::findSideWidget(const QAction "
-        "*a) const': gives a type Python has no way to take yet.")
+        "leans on 'QLineEditIconButton::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def inSelection(*__, **_) -> Never:
@@ -1660,20 +1956,6 @@ class QLineEditPrivate(QWidgetPrivate):
         "&QLineEditPrivate::leftSideWidgetList() const': gives "
         "'std::vector<QLineEditPrivate::SideWidgetEntry>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def removeAction(*__, **_) -> Never:
-    """
-    Qt's 'void QLineEditPrivate::removeAction(QAction *action)': leans on
-    'QLineEditIconButton::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QLineEditPrivate.removeAction' has no cute function yet. Qt's "
-        "'void QLineEditPrivate::removeAction(QAction *action)': leans on "
-        "'QLineEditIconButton::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def rightSideWidgetList(*__, **_) -> Never:
@@ -1732,20 +2014,6 @@ class QLineEditPrivate(QWidgetPrivate):
         "'QLineEditPrivate::horizontalMargin', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def textChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QLineEditPrivate::textChanged(const QString &a0)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'displayWidgets'.
-    """
-    raise NotImplementedError(
-        "'QLineEditPrivate.textChanged' has no cute function yet. Qt's "
-        "'void QLineEditPrivate::textChanged(const QString &a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'displayWidgets'.")
 
   @staticmethod
   def updateNeeded(*__, **_) -> Never:

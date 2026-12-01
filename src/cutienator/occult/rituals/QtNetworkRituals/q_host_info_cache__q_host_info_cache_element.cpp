@@ -1,0 +1,55 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtNetwork/6.12.0/QtNetwork/private/qhostinfo_p.h, Qt 6.12.0. Changes made
+//  here are lost.
+#include <QtNetwork/qtnetworkglobal.h>
+#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#if defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/QtNetwork>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtNetwork/6.12.0/QtNetwork/private/qhostinfo_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtNetwork/qhostinfo.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  QHostInfoCache::QHostInfoCacheElement::QHostInfoCacheElement()
+extern "C" Q_DECL_EXPORT
+QHostInfoCache::QHostInfoCacheElement *ritual_ZN14QHostInfoCache21QHostInfoCacheElementC1Ev() {
+  return new QHostInfoCache::QHostInfoCacheElement();
+}
+
+//  reads the data member QHostInfo
+//      QHostInfoCache::QHostInfoCacheElement::info
+extern "C" Q_DECL_EXPORT
+QHostInfo *ritual_get_14QHostInfoCache21QHostInfoCacheElement4info(
+    QHostInfoCache::QHostInfoCacheElement *self) {
+  return &self->info;
+}
+
+//  writes the data member QHostInfo
+//      QHostInfoCache::QHostInfoCacheElement::info
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QHostInfoCache21QHostInfoCacheElement4info(
+    QHostInfoCache::QHostInfoCacheElement *self,
+    const QHostInfo *value) {
+  self->info = *value;
+}
+
+//  reads the data member QElapsedTimer
+//      QHostInfoCache::QHostInfoCacheElement::age
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_14QHostInfoCache21QHostInfoCacheElement3age(
+    QHostInfoCache::QHostInfoCacheElement *self) {
+  return &self->age;
+}
+
+//  writes the data member QElapsedTimer
+//      QHostInfoCache::QHostInfoCacheElement::age
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QHostInfoCache21QHostInfoCacheElement3age(
+    QHostInfoCache::QHostInfoCacheElement *self,
+    const QElapsedTimer *value) {
+  self->age = *value;
+}
+
+#endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)

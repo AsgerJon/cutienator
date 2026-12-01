@@ -581,6 +581,9 @@
     ],
     "ritual_set_19QQmlJSImportVisitor22m_seenModuleQualifiers": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN19QQmlJSImportVisitor22parseBindingExpressionERK7QStringPKN6QQmlJS3AST9StatementEPKNS4_14UiPublicMemberE": [
+      "int", "address", "text", "address", "address"
     ]
   }
 }

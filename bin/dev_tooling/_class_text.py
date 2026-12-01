@@ -13,7 +13,8 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import MissingVariable
 
 from . import HeaderReader
-from .class_tables import SECTION_NAMES, WATCHED_NAME
+from .class_tables import (
+    LIST_ROLES, MAP_ROLES, SECTION_NAMES, WATCHED_NAME)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Tuple
@@ -166,12 +167,18 @@ class ClassText:
     lines = ['from __future__ import annotations', '']
     if 'ctypes' in top:
       lines.append('import ctypes')
+    if 'builtins' in top:
+      lines.append('import builtins')
+    if 'os' in top:
+      lines.append('import os')
     lines.extend(('from typing import TYPE_CHECKING', ''))
     worktoy = []
     if 'THIS' in top:
       worktoy.append('from worktoy.core.sentinels import THIS')
     if 'overload' in top:
       worktoy.append('from worktoy.dispatch import overload')
+    if 'desc' in top:
+      worktoy.append('from worktoy import desc')
     if 'Field' in top:
       worktoy.append('from worktoy.desc import Field')
     if 'Kee' in top:
@@ -216,7 +223,12 @@ class ClassText:
     typing = sorted(needed['typing'])
     #  What this class waits for. A class written inside it binds its
     #  own 'WAIT' lines, in its body.
-    late = sorted(viewer.__needed_names__['late'])
+    #  A class the file brings in, as one a class written inside this
+    #  one is built on, is there already, and waits for nothing: bound
+    #  to its 'WAIT' it would no longer be the class a class can be
+    #  built on.
+    late = sorted(
+        n for n in viewer.__needed_names__['late'] if n not in classes)
     #  What the annotations name and the file does not bring in.
     hinted = {*late, *needed['hinted']}
     hinted = sorted(hinted - {className, *classes})
@@ -230,6 +242,12 @@ class ClassText:
     #  A type checker is shown each class the cute way, from the
     #  package of its part. Python never runs these lines, so they
     #  bring nothing in.
+    #  A class written inside this one waits for the class around it by
+    #  its name in this file, as 'ExecutableAllocator' in
+    #  'QV4::ExecutableAllocator': that one is made right here.
+    here = {one.getLocalName() for one in viewer.getAllGenerators()}
+    here.update(one.getPythonName() for one in viewer.getAllGenerators())
+    hinted = {n for n in hinted if n not in here or viewer._isCute(n)}
     showing = {viewer.getImportName(n) for n in hinted} - asking
     shown = {partName for partName, _ in showing}
     for partName in viewer.getImportOrder(shown):
@@ -553,6 +571,23 @@ class ClassText:
       lines.append('  #  The part of Qt it is of, as another part has a '
                    'class of its name too.')
       lines.append("  __qt_part__ = '%s'" % viewer.getPartName())
+    signals = viewer.getSignalNames()
+    if signals:
+      infoSpec = """The signals Qt declares in %s, by name; 'MetaCute'
+      makes each a 'Signal'."""
+      lines.extend(self._wrapWords(infoSpec % className, '  #  '))
+      quoted = ', '.join("'%s'" % name for name in signals)
+      if len(signals) == 1:
+        quoted = '%s,' % quoted
+      whole = '  __qt_signals__ = (%s)' % quoted
+      if len(whole) <= _width():
+        lines.append(whole)
+      else:
+        lines.append('  __qt_signals__ = (')
+        lines.extend(textwrap.wrap(
+            '%s,' % quoted, _width(), initial_indent='      ',
+            subsequent_indent='      ', break_long_words=False))
+        lines.append('  )')
     if className == WATCHED_NAME:
       infoSpec = """Qt can watch a %s and tell when it has removed it.
       Every class built on this one is a %s too, and inherits this."""
@@ -762,8 +797,14 @@ class ClassText:
     static = function['kind'] == 'static method'
     if static:
       lines.append('  @staticmethod')
+    shadowed = viewer.getShadowedNames()
     if function['overloaded']:
       for signature in function['signatures']:
+        #  Python's own class, where the body binds its name.
+        signature = [
+            'builtins.%s' % entry if entry in shadowed and (
+                entry != 'Field') else entry
+            for entry in signature]
         line = '  @overload(%s)' % ', '.join(signature)
         if len(line) <= _width():
           lines.append(line)
@@ -850,6 +891,10 @@ class ClassText:
           annotation = 'Optional[%s]' % annotation
           if parameter['kind'] == 'chars':
             words = '%s None is passed on as no text.' % words
+          elif parameter['kind'] == 'handle':
+            words = '%s None is passed on as no address.' % words
+          elif parameter['kind'] == 'optional':
+            words = '%s None is passed on as no value.' % words
           else:
             words = '%s None is passed on as no object.' % words
         default = parameter['default'] if stacked else None
@@ -916,11 +961,16 @@ class ClassText:
         lines.append('      %s = %s' % (name, default['made']))
       passed.append(parameter['passed'])
     for parameter in function['parameters']:
-      if parameter['kind'] == 'numbers':
-        #  The numbers as C has them, kept for the call by the name.
-        name = parameter['name']
-        lines.append('    %s = (%s * len(%s))(*%s)' % (
-            name, parameter['maker'], name, name))
+      if parameter.get('memory'):
+        #  Where the memory begins, and what was made for the call,
+        #  kept by the name until the call is done; see
+        #  'CuteMixin._memoryOf'.
+        line = '    %s = %s' % (parameter['name'], parameter['memory'])
+        if len(line) > _width():
+          called, _, handed = parameter['memory'].partition('(')
+          lines.append('    %s = %s(' % (parameter['name'], called))
+          line = '        %s' % handed
+        lines.append(line)
     changed = self._findChanged(function)
     for parameter in changed:
       name = parameter['name']
@@ -987,9 +1037,14 @@ class ClassText:
     if givenKind == 'nothing':
       lines.extend(self._writeCall(
           '    ', called, ritualName, passed, ')', leading, named))
-    elif givenKind in ('number', 'text'):
+    elif givenKind in ('number', 'text', 'handle'):
       lines.extend(self._writeCall(
           giving, called, ritualName, passed, ')', leading, named))
+    elif givenKind == 'letter':
+      #  The ritual gives the one byte C has for a letter.
+      lines.extend(self._writeCall(
+          '    letter = ', called, ritualName, passed, ')', leading, named))
+      lines.append("%sletter.decode('latin-1')" % giving)
     elif givenKind == 'chars':
       #  The ritual gives the address of the letters, which are read up
       #  to their end here; see 'Rituals.__sigil_words__'.
@@ -1003,6 +1058,25 @@ class ClassText:
           '%s%s(' % (giving, gives['maker']), called, ritualName, passed,
           '))', leading, named,
       ))
+    elif givenKind in ('optional number', 'optional value'):
+      #  No address is no value.
+      lines.extend(self._writeCall(
+          '    address = ', called, ritualName, passed, ')', leading, named))
+      lines.append('    if address is None:')
+      lines.append('  %sNone' % giving)
+      if changed:
+        lines.append('    else:')
+      indent = '      ' if changed else '    '
+      if givenKind == 'optional number':
+        lines.append('%sfound = %s' % (indent, gives['reader']))
+        made = 'found' if not gives.get('made') else '%s(found)' % (
+            gives['made'],)
+        lines.append('%s%s %s' % (indent, giving.strip(), made))
+      else:
+        if gives['late'] and gives['bring']:
+          lines.append(self._writeBringing(gives['bring'], indent))
+        lines.append('%s%s %s._cuteOwning(address)' % (
+            indent, giving.strip(), gives['holder']))
     elif givenKind == 'text reference':
       lines.extend(self._writeCall(
           '    address = ', called, ritualName, passed, ')', leading, named))
@@ -1345,6 +1419,9 @@ class ClassText:
           for plan in generator.getWritten()
           if plan['kind'] == 'map' and plan['mapped'] is mapped
       }
+      if any(role not in rituals for role in MAP_ROLES):
+        #  The compiler refused a ritual of the kind: no kind is made.
+        continue
       key = 'str' if mapped['keyWord'] == 'text' else 'int'
       pattern = mapped['pattern']
       infoSpec = """Qt's '%s': the %s from %s to %s, which '%s[%s, %s]'
@@ -1362,8 +1439,7 @@ class ClassText:
           key, className, mapped['crossing']))
       if names:
         lines.append("    name='%s'," % names[0])
-      for role in ('make', 'put', 'size', 'key', 'value', 'has', 'get',
-                   'drop'):
+      for role in MAP_ROLES:
         lines.append("    %s='%s'," % (role, rituals[role]))
       lines.append(')')
     return lines
@@ -1406,6 +1482,10 @@ class ClassText:
         for plan in generator.getWritten()
         if plan['kind'] == 'list' and plan['listed'] is listed
     }
+    if any(role not in rituals for role in LIST_ROLES):
+      #  The compiler refused a ritual of the kind: no kind is made, and
+      #  no function names it; see 'ClassGenerator._hasListRituals'.
+      return []
     infoSpec = """Qt's '%s': the list of %s, which 'QList[%s]' gives.
     It is made here, so that there is one as soon as there can be a
     %s.""" % (listed['listType'], shownName, element, shownName)
@@ -1417,7 +1497,7 @@ class ClassText:
     lines.append("%s    %s, '%s'," % (indent, element, listed['crossing']))
     if names:
       lines.append("%s    name='%s'," % (indent, names[0]))
-    for role in ('make', 'add', 'size', 'at', 'drop'):
+    for role in LIST_ROLES:
       lines.append("%s    %s='%s'," % (indent, role, rituals[role]))
     lines.append('%s)' % indent)
     return lines
@@ -1448,6 +1528,30 @@ class ClassText:
     lines.append('    return %s(self)' % localName)
     return lines
 
+  def _writeIteration(self) -> List[str]:
+    """
+    Gives '__iter__' for a class Qt goes through by 'begin()' and
+    'end()', where the cute class has 'at' and 'size' to do the same;
+    see 'ClassGenerator.getIteration'.
+    """
+    iteration = self.getViewer().getIteration()
+    if iteration is None:
+      return []
+    infoSpec = """Gives each element in turn, as 'at' gives it, from
+    the first up to the count 'size' gives. Qt goes through them by
+    'begin()' and 'end()', whose iterators have no cute class: this
+    stands in for them."""
+    head = '  def __iter__(self) -> Iterator[%s]:' % iteration['annotation']
+    if len(head) > _width():
+      head = '  def __iter__(\n      self,\n  ) -> Iterator[%s]:' % (
+          iteration['annotation'],)
+    lines = ['', *head.split('\n'), '    """']
+    lines.extend(self._wrapWords(' '.join(infoSpec.split()), '    '))
+    lines.extend((
+        '    """', '    for index in range(self.size()):',
+        '      yield self.at(index)'))
+    return lines
+
   def _writeFields(self) -> List[str]:
     """Gives the lines of the section 'NAMESPACE' that make each data
     member of Qt's class an attribute: a 'Field' of worktoy, read and
@@ -1466,7 +1570,9 @@ class ClassText:
     refused."""
     lines.extend(self._wrapWords(infoSpec % className, '  #  '))
     for field in fields:
-      lines.append('  %s = Field()' % field['name'])
+      maker = 'desc.Field' if 'Field' in viewer.getShadowedNames() else (
+          'Field')
+      lines.append('  %s = %s()' % (field['name'], maker))
     return lines
 
   def _writeAccessor(self, field: Record, role: str) -> List[str]:
@@ -1546,6 +1652,7 @@ class ClassText:
         lines.extend(namespace)
       if sectionName == 'Python API':
         lines.extend(self._writeCopying())
+        lines.extend(self._writeIteration())
       if sectionName in ('GETTERS', 'SETTERS'):
         role = 'getter' if sectionName == 'GETTERS' else 'setter'
         for field in viewer.getFields():

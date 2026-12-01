@@ -48,9 +48,9 @@ class QQuickButtonGroupAttached(QObject):
   -----------
 
   Every function of Qt's QQuickButtonGroupAttached that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'group',
-  'setGroup', 'groupChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'group',
+  'setGroup', 'groupChanged', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,12 +59,10 @@ class QQuickButtonGroupAttached(QObject):
     of Qt's own inner workings.
   - Qt's 'int QQuickButtonGroupAttached::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickButtonGroupAttachedPrivate
-    *QQuickButtonGroupAttached::d_func()': gives
-    'QQuickButtonGroupAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickButtonGroupAttachedPrivate
-    *QQuickButtonGroupAttached::d_func() const': gives
-    'QQuickButtonGroupAttachedPrivate', which has no cute class yet.
+    *QQuickButtonGroupAttached::d_func() const': takes in Python what
+    'QQuickButtonGroupAttachedPrivate *QQuickButtonGroupAttached::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -142,6 +140,9 @@ class QQuickButtonGroupAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickButtonGroupAttached'
+  #  The signals Qt declares in QQuickButtonGroupAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('groupChanged',)
 
   #  Fallback Variables
 
@@ -292,4 +293,24 @@ class QQuickButtonGroupAttached(QObject):
     #  void QQuickButtonGroupAttached::groupChanged()
     self.uglySide.call(
         'ritual_ZN25QQuickButtonGroupAttached12groupChangedEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickButtonGroupAttachedPrivate
+    *QQuickButtonGroupAttached::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickbuttongroupattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickButtonGroupAttachedPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickButtonGroupAttachedPrivate *QQuickButtonGroupAttached::d_func()
+    return self.uglySide.call(
+        'ritual_ZN25QQuickButtonGroupAttached6d_funcEv',
     )

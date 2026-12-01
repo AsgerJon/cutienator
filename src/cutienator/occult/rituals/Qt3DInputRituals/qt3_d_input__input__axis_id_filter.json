@@ -5,5 +5,31 @@
     "Qt 6.12.0, from Qt's source."
   ],
   "sigils": {
+    "ritual_ZN9Qt3DInput5Input12AxisIdFilterC1Ev": ["address"],
+    "ritual_ZN9Qt3DInput5Input12AxisIdFilterC1ERKS1_": ["address", "address"],
+    "ritual_ZN9Qt3DInput5Input12AxisIdFilterD1Ev": ["nothing", "address"],
+    "ritual_get_9Qt3DInput5Input12AxisIdFilter16m_axisIdentifier": [
+      "int", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12AxisIdFilter16m_axisIdentifier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput5Input12AxisIdFilter8m_filter": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12AxisIdFilter8m_filter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DInput__Input__AxisIdFilter": ["address"],
+    "ritual_list_add_Qt3DInput__Input__AxisIdFilter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DInput__Input__AxisIdFilter": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DInput__Input__AxisIdFilter": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DInput__Input__AxisIdFilter": ["nothing", "address"]
   }
 }

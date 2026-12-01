@@ -26,16 +26,17 @@ from ..QtCore import QHash, QList, QObject, QStringList
 from . import QDBusConnection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QTimerEvent, QVariant
-  from . import QDBusError, QDBusMessage
+  from . import QDBusError, QDBusMessage, QDBusPendingCallPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusError = WAIT['QDBusError']
   QDBusMessage = WAIT['QDBusMessage']
+  QDBusPendingCallPrivate = WAIT['QDBusPendingCallPrivate']
   QEvent = WAIT['QEvent']
   QMetaObject = WAIT['QMetaObject']
   QTimerEvent = WAIT['QTimerEvent']
@@ -58,22 +59,22 @@ class QDBusConnectionPrivate(QObject):
   -----------
 
   Every function of Qt's QDBusConnectionPrivate that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject',
+  Python can call so far, 28 names in all: 'metaObject',
   'shouldWatchService', 'unregisterObject', 'registerService',
-  'unregisterService', 'postEventToThread', 'isServiceRegisteredByThread',
-  'timerEvent', 'setDispatchEnabled', 'doDispatch', 'socketRead',
-  'socketWrite', 'objectDestroyed', 'relaySignal',
-  'serviceOwnerChangedNoLock', 'registerServiceNoLock',
+  'unregisterService', 'postEventToThread', 'checkThread',
+  'isServiceRegisteredByThread', 'timerEvent', 'setDispatchEnabled',
+  'doDispatch', 'socketRead', 'socketWrite', 'objectDestroyed',
+  'relaySignal', 'serviceOwnerChangedNoLock', 'registerServiceNoLock',
   'unregisterServiceNoLock', 'handleDBusDisconnection',
-  'dispatchStatusChanged', 'spyHooksFinished', 'serviceOwnerChanged',
-  'callWithCallbackFailed', 'connectionCapabilities', 'd', 'q'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QDBusConnectionPrivate that Python can
-  read are attributes, 15 in all: 'ref', 'capabilities', 'name',
-  'baseService', 'serverConnectionNames', 'mode', 'pendingMessages',
-  'lastError', 'serviceNames', 'rootNode', 'cachedMetaObjects',
-  'pendingCalls', 'anonymousAuthenticationAllowed', 'dispatchEnabled',
-  'isAuthenticated'; see the section 'NAMESPACE'.
+  'dispatchStatusChanged', 'spyHooksFinished', 'messageNeedsSending',
+  'serviceOwnerChanged', 'callWithCallbackFailed', 'connectionCapabilities',
+  'prepareHook', 'd', 'q'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QDBusConnectionPrivate that Python can read are attributes, 12 in all:
+  'ref', 'capabilities', 'name', 'baseService', 'serverConnectionNames',
+  'mode', 'lastError', 'serviceNames', 'rootNode',
+  'anonymousAuthenticationAllowed', 'dispatchEnabled', 'isAuthenticated'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,26 +86,32 @@ class QDBusConnectionPrivate(QObject):
   - Qt's 'void QDBusConnectionPrivate::collectAllObjects(ObjectTreeNode
     &node, QSet<QObject *> &set)': names 'QSet<QObject *>', which has no cute
     class yet.
-  - Qt's 'void
-    QDBusConnectionPrivate::messageNeedsSending(QDBusPendingCallPrivate
-    *pcall, void *msg, int timeout)': names 'void', which has no cute class
-    yet.
+  - Qt's 'int QDBusConnectionPrivate::findSlot(QObject *obj, const QByteArray
+    &normalizedName, QList<QMetaType> &params, QString &errorMsg)': names
+    'QList<QMetaType>', which has no cute class yet.
+  - Qt's 'reads the data member PendingMessageList
+    QDBusConnectionPrivate::pendingMessages': a list of 'QDBusMessage', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
+  - Qt's 'reads the data member MetaObjectHash
+    QDBusConnectionPrivate::cachedMetaObjects': a map to 'QDBusMetaObject',
+    whose class has no rituals of that map, so its cute class makes no kind
+    of map of it.
+  - Qt's 'reads the data member PendingCallList
+    QDBusConnectionPrivate::pendingCalls': a list of
+    'QDBusPendingCallPrivate', whose class has no rituals of that list, so
+    its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
 
-  51 of the 80 functions Qt declares: 23 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 15 leans on
+  48 of the 80 functions Qt declares: 21 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 17 leans on
   'QDBusConnectionPrivate; 3 leans on 'qdbus_resolve_me(char const*)', which
   Qt's source does not mark for use from outside Qt and has no code for that
-  could be taken; 3 leans on 'qDBusPropertyGet(QDBusConnectionPrivate; 2 not
-  a gap; 2 leans on 'qDBusParametersForMethod(QMetaMethod const&,
-  QList<QMetaType>&, QString&)', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken; 1 the compiler refuses
-  its ritual as it would be written here; 1 leans on
-  'qDBusCreateAdaptorConnector(QObject*)', which Qt's source does not mark
-  for use from outside Qt and has no code for that could be taken; 1 leans on
-  'QDBusConnectionManager.
+  could be taken; 3 leans on 'qDBusPropertyGetAll(QDBusConnectionPrivate; 2
+  not a gap; 1 the compiler refuses its ritual as it would be written here; 1
+  leans on 'QDBusAdaptorConnector.
 
   What to expect
   --------------
@@ -122,13 +129,12 @@ class QDBusConnectionPrivate(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDBusConnectionPrivate that has no cute function yet,
     '__init__', 'activateCall', 'activateInternalFilters', 'activateObject',
-    'activateSignal', 'addSignalHook', 'addSignalHookImpl', 'checkThread',
+    'activateSignal', 'addSignalHook', 'addSignalHookImpl',
     'closeConnection', 'collectAllObjects', 'connectRelay', 'connectSignal',
     'createBusService', 'deliverCall', 'disconnectRelay', 'disconnectSignal',
     'enableDispatchDelayed', 'findMetaObject', 'findSlot', 'getNameOwner',
     'getNameOwnerNoCache', 'handleAuthentication', 'handleError',
-    'handleMessage', 'handleObjectCall', 'handleSignal',
-    'messageNeedsSending', 'prepareHook', 'prepareReply',
+    'handleMessage', 'handleObjectCall', 'handleSignal', 'prepareReply',
     'processFinishedCall', 'registerObject', 'removeSignalHook',
     'removeSignalHookImpl', 'removeSignalHookNoLock', 'send', 'sendError',
     'sendInternal', 'sendWithReply', 'sendWithReplyAsync',
@@ -451,8 +457,8 @@ class QDBusConnectionPrivate(QObject):
     ritual and that Python can call so far, 2 names in all: '__lt__',
     'isActive'. It can be made from Python, in 3 ways; see '__init__'. The
     data members of Qt's QDBusConnectionPrivate::ObjectTreeNode that Python
-    can read are attributes, 4 in all: 'name', 'interfaceName', 'flags',
-    'children'; see the section 'NAMESPACE'.
+    can read are attributes, 3 in all: 'name', 'interfaceName', 'flags'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -466,6 +472,10 @@ class QDBusConnectionPrivate(QObject):
       destructor: Python removes its C++
       QDBusConnectionPrivate::ObjectTreeNode by it, and has no other use for
       it.
+    - Qt's 'reads the data member DataList
+      QDBusConnectionPrivate::ObjectTreeNode::children': a list of
+      'QDBusConnectionPrivate::ObjectTreeNode', whose class has no rituals of
+      that list, so its cute class makes no kind of list of it.
 
     What to expect
     --------------
@@ -522,7 +532,6 @@ class QDBusConnectionPrivate(QObject):
     name = Field()
     interfaceName = Field()
     flags = Field()
-    children = Field()
 
     #  Virtual Variables
 
@@ -566,23 +575,6 @@ class QDBusConnectionPrivate(QObject):
       return QDBusConnection.RegisterOptions(self.uglySide.call(
           'ritual_get_22QDBusConnectionPrivate14ObjectTreeNode5flags',
       ))
-
-    @children.GET
-    def _getChildren(self) -> QList[QDBusConnectionPrivate.ObjectTreeNode]:
-      """
-      Reads Qt's data member
-      'QDBusConnectionPrivate::ObjectTreeNode::DataList
-      QDBusConnectionPrivate::ObjectTreeNode::children' in place: what it
-      gives stands for the member itself, and a change made through it
-      changes this QDBusConnectionPrivate::ObjectTreeNode. It keeps this
-      object alive while it is held.
-      """
-      #  reads the data member DataList
-      #      QDBusConnectionPrivate::ObjectTreeNode::children
-      address = self.uglySide.call(
-          'ritual_get_22QDBusConnectionPrivate14ObjectTreeNode8children',
-      )
-      return QList[QDBusConnectionPrivate.ObjectTreeNode]._cuteInside(address, self)
 
     def isActive(self) -> bool:
       """
@@ -647,29 +639,6 @@ class QDBusConnectionPrivate(QObject):
       self.uglySide.call(
           'ritual_set_22QDBusConnectionPrivate14ObjectTreeNode5flags',
           value.value,
-      )
-
-    @children.SET
-    def _setChildren(
-        self,
-        value: QList[QDBusConnectionPrivate.ObjectTreeNode],
-    ) -> None:
-      """
-      Writes Qt's data member
-      'QDBusConnectionPrivate::ObjectTreeNode::DataList
-      QDBusConnectionPrivate::ObjectTreeNode::children'. Anything but what
-      the member holds is refused with 'TypeException'.
-      """
-      if isinstance(value, (list, tuple)):
-        value = QList[QDBusConnectionPrivate.ObjectTreeNode](value)
-      if not isinstance(value, QList[QDBusConnectionPrivate.ObjectTreeNode]):
-        raise TypeException(
-            'children', value, QList[QDBusConnectionPrivate.ObjectTreeNode])
-      #  writes the data member DataList
-      #      QDBusConnectionPrivate::ObjectTreeNode::children
-      self.uglySide.call(
-          'ritual_set_22QDBusConnectionPrivate14ObjectTreeNode8children',
-          self._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1481,8 +1450,8 @@ class QDBusConnectionPrivate(QObject):
 
     No function of Qt's QDBusConnectionPrivate::Watcher yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QDBusConnectionPrivate::Watcher that Python can read are attributes, 2 in
-    all: 'read', 'write'; see the section 'NAMESPACE'.
+    QDBusConnectionPrivate::Watcher that Python can read are attributes, 3 in
+    all: 'watch', 'read', 'write'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1490,9 +1459,9 @@ class QDBusConnectionPrivate(QObject):
     - Qt's 'QDBusConnectionPrivate::Watcher::~Watcher()': the destructor:
       Python removes its C++ QDBusConnectionPrivate::Watcher by it, and has
       no other use for it.
-    - Qt's 'reads the data member DBusWatch *
-      QDBusConnectionPrivate::Watcher::watch': gives 'DBusWatch', which has
-      no cute class yet.
+    - Qt's 'writes the data member DBusWatch *
+      QDBusConnectionPrivate::Watcher::watch': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -1537,6 +1506,7 @@ class QDBusConnectionPrivate(QObject):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    watch = Field()
     read = Field()
     write = Field()
 
@@ -1545,6 +1515,18 @@ class QDBusConnectionPrivate(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @watch.GET
+    def _getWatch(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'DBusWatch *
+      QDBusConnectionPrivate::Watcher::watch'.
+      """
+      #  reads the data member DBusWatch *
+      #      QDBusConnectionPrivate::Watcher::watch
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate7Watcher5watch',
+      )
 
     @read.GET
     def _getRead(self) -> Optional[QSocketNotifier]:
@@ -1703,6 +1685,115 @@ class QDBusConnectionPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(
+      SignalHook, str, str, str, str, str, ArgMatchRules, QObject, str, int,
+      bool, str,
+  )
+  @overload(
+      SignalHook, str, str, str, str, str, ArgMatchRules, QObject, NoneType,
+      int, bool, str,
+  )
+  @overload(
+      SignalHook, str, str, str, str, str, ArgMatchRules, NoneType, str, int,
+      bool, str,
+  )
+  @overload(
+      SignalHook, str, str, str, str, str, ArgMatchRules, NoneType, NoneType,
+      int, bool, str,
+  )
+  def prepareHook(
+      hook: SignalHook,
+      key: str,
+      service: str,
+      path: str,
+      interface: str,
+      name: str,
+      argMatch: ArgMatchRules,
+      receiver: Optional[QObject],
+      signal: Optional[str],
+      minMIdx: int,
+      buildSignature: bool,
+      errorMsg: str,
+  ) -> Tuple[bool, str, str]:
+    """
+    Calls Qt's 'bool
+    QDBusConnectionPrivate::prepareHook(QDBusConnectionPrivate::SignalHook
+    &hook, QString &key, const QString &service, const QString &path, const
+    QString &interface, const QString &name, const ArgMatchRules &argMatch,
+    QObject *receiver, const char *signal, int minMIdx, bool buildSignature,
+    QString &errorMsg)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusconnectionprivate.html#prepareHook
+
+    Parameters
+    ----------
+
+    hook : SignalHook
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    key : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    service : str
+      Passed on as it is: a QString is made of it for the call.
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    interface : str
+      Passed on as it is: a QString is made of it for the call.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    argMatch : ArgMatchRules
+      Passed on as a value: Qt reads the C++
+      QDBusConnectionPrivate::ArgMatchRules, which stays Python's own.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    minMIdx : int
+      Passed on as it is.
+
+    buildSignature : bool
+      Passed on as it is.
+
+    errorMsg : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, str, str]
+      What Qt gave back. Then what Qt left in 'key' and 'errorMsg'.
+    """
+    #  bool QDBusConnectionPrivate::prepareHook(QDBusConnectionPrivate::
+    #      SignalHook &hook, QString &key, const QString &service, const
+    #      QString &path, const QString &interface, const QString &name,
+    #      const ArgMatchRules &argMatch, QObject *receiver, const char
+    #      *signal, int minMIdx, bool buildSignature, QString &errorMsg)
+    key = Rituals.holdText(key)
+    errorMsg = Rituals.holdText(errorMsg)
+    given = Rituals.call(
+        'ritual_ZN22QDBusConnectionPrivate11prepareHookERNS_10SignalHookER7'
+        'QStringRKS2_S5_S5_S5_RKNS_13ArgMatchRulesEP7QObjectPKcibS3_',
+        CuteMixin._addressOf(hook), key, service, path, interface, name,
+        CuteMixin._valueOf(argMatch), CuteMixin._addressOf(receiver,
+        'QObject'), CuteMixin._bytesOf(signal), minMIdx, buildSignature,
+        errorMsg,
+    )
+    return given, Rituals.releaseText(key), Rituals.releaseText(errorMsg)
+
+  @staticmethod
   @overload(QDBusConnection)
   def d(q: QDBusConnection) -> Optional[QDBusConnectionPrivate]:
     """
@@ -1772,6 +1863,12 @@ class QDBusConnectionPrivate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusConnectionPrivate'
+  #  The signals Qt declares in QDBusConnectionPrivate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'dispatchStatusChanged', 'spyHooksFinished', 'messageNeedsSending',
+      'serviceOwnerChanged', 'callWithCallbackFailed',
+  )
 
   #  A C++ QDBusConnectionPrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1794,12 +1891,9 @@ class QDBusConnectionPrivate(QObject):
   baseService = Field()
   serverConnectionNames = Field()
   mode = Field()
-  pendingMessages = Field()
   lastError = Field()
   serviceNames = Field()
   rootNode = Field()
-  cachedMetaObjects = Field()
-  pendingCalls = Field()
   anonymousAuthenticationAllowed = Field()
   dispatchEnabled = Field()
   isAuthenticated = Field()
@@ -1882,22 +1976,6 @@ class QDBusConnectionPrivate(QObject):
         'ritual_get_22QDBusConnectionPrivate4mode',
     ))
 
-  @pendingMessages.GET
-  def _getPendingMessages(self) -> QList[QDBusMessage]:
-    """
-    Reads Qt's data member 'QDBusConnectionPrivate::PendingMessageList
-    QDBusConnectionPrivate::pendingMessages' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QDBusConnectionPrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member PendingMessageList
-    #      QDBusConnectionPrivate::pendingMessages
-    address = self.uglySide.call(
-        'ritual_get_22QDBusConnectionPrivate15pendingMessages',
-    )
-    from . import QDBusMessage
-    return QList[QDBusMessage]._cuteInside(address, self)
-
   @lastError.GET
   def _getLastError(self) -> QDBusError:
     """
@@ -1940,38 +2018,6 @@ class QDBusConnectionPrivate(QObject):
         'ritual_get_22QDBusConnectionPrivate8rootNode',
     )
     return QDBusConnectionPrivate.ObjectTreeNode._cuteInside(address, self)
-
-  @cachedMetaObjects.GET
-  def _getCachedMetaObjects(self) -> QHash[str, QDBusMetaObject]:
-    """
-    Reads Qt's data member 'QDBusConnectionPrivate::MetaObjectHash
-    QDBusConnectionPrivate::cachedMetaObjects' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QDBusConnectionPrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member MetaObjectHash
-    #      QDBusConnectionPrivate::cachedMetaObjects
-    address = self.uglySide.call(
-        'ritual_get_22QDBusConnectionPrivate17cachedMetaObjects',
-    )
-    from . import QDBusMetaObject
-    return QHash[str, QDBusMetaObject]._cuteInside(address, self)
-
-  @pendingCalls.GET
-  def _getPendingCalls(self) -> QList[QDBusPendingCallPrivate]:
-    """
-    Reads Qt's data member 'QDBusConnectionPrivate::PendingCallList
-    QDBusConnectionPrivate::pendingCalls' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QDBusConnectionPrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member PendingCallList
-    #      QDBusConnectionPrivate::pendingCalls
-    address = self.uglySide.call(
-        'ritual_get_22QDBusConnectionPrivate12pendingCalls',
-    )
-    from . import QDBusPendingCallPrivate
-    return QList[QDBusPendingCallPrivate]._cuteInside(address, self)
 
   @anonymousAuthenticationAllowed.GET
   def _getAnonymousAuthenticationAllowed(self) -> bool:
@@ -2139,25 +2185,6 @@ class QDBusConnectionPrivate(QObject):
         'ritual_set_22QDBusConnectionPrivate4mode', value.value,
     )
 
-  @pendingMessages.SET
-  def _setPendingMessages(self, value: QList[QDBusMessage]) -> None:
-    """
-    Writes Qt's data member 'QDBusConnectionPrivate::PendingMessageList
-    QDBusConnectionPrivate::pendingMessages'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QDBusMessage
-    if isinstance(value, (list, tuple)):
-      value = QList[QDBusMessage](value)
-    if not isinstance(value, QList[QDBusMessage]):
-      raise TypeException('pendingMessages', value, QList[QDBusMessage])
-    #  writes the data member PendingMessageList
-    #      QDBusConnectionPrivate::pendingMessages
-    self.uglySide.call(
-        'ritual_set_22QDBusConnectionPrivate15pendingMessages',
-        self._valueOf(value),
-    )
-
   @lastError.SET
   def _setLastError(self, value: QDBusError) -> None:
     """
@@ -2204,49 +2231,6 @@ class QDBusConnectionPrivate(QObject):
     #  writes the data member ObjectTreeNode QDBusConnectionPrivate::rootNode
     self.uglySide.call(
         'ritual_set_22QDBusConnectionPrivate8rootNode', self._valueOf(value),
-    )
-
-  @cachedMetaObjects.SET
-  def _setCachedMetaObjects(
-      self,
-      value: QHash[str, QDBusMetaObject],
-  ) -> None:
-    """
-    Writes Qt's data member 'QDBusConnectionPrivate::MetaObjectHash
-    QDBusConnectionPrivate::cachedMetaObjects'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QDBusMetaObject
-    if isinstance(value, (list, tuple)):
-      value = QHash[str, QDBusMetaObject](value)
-    if not isinstance(value, QHash[str, QDBusMetaObject]):
-      raise TypeException(
-          'cachedMetaObjects', value, QHash[str, QDBusMetaObject])
-    #  writes the data member MetaObjectHash
-    #      QDBusConnectionPrivate::cachedMetaObjects
-    self.uglySide.call(
-        'ritual_set_22QDBusConnectionPrivate17cachedMetaObjects',
-        self._valueOf(value),
-    )
-
-  @pendingCalls.SET
-  def _setPendingCalls(self, value: QList[QDBusPendingCallPrivate]) -> None:
-    """
-    Writes Qt's data member 'QDBusConnectionPrivate::PendingCallList
-    QDBusConnectionPrivate::pendingCalls'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    from . import QDBusPendingCallPrivate
-    if isinstance(value, (list, tuple)):
-      value = QList[QDBusPendingCallPrivate](value)
-    if not isinstance(value, QList[QDBusPendingCallPrivate]):
-      raise TypeException(
-          'pendingCalls', value, QList[QDBusPendingCallPrivate])
-    #  writes the data member PendingCallList
-    #      QDBusConnectionPrivate::pendingCalls
-    self.uglySide.call(
-        'ritual_set_22QDBusConnectionPrivate12pendingCalls',
-        self._valueOf(value),
     )
 
   @anonymousAuthenticationAllowed.SET
@@ -2492,6 +2476,16 @@ class QDBusConnectionPrivate(QObject):
         'Event',
         action, self._addressOf(target, 'QObject'), self._addressOf(event),
     )
+
+  def checkThread(self) -> None:
+    """
+    Calls Qt's 'void QDBusConnectionPrivate::checkThread()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusconnectionprivate.html#checkThread
+    """
+    #  void QDBusConnectionPrivate::checkThread()
+    self.uglySide.call('ritual_ZN22QDBusConnectionPrivate11checkThreadEv')
 
   @overload(str)
   def isServiceRegisteredByThread(self, serviceName: str) -> bool:
@@ -2780,6 +2774,50 @@ class QDBusConnectionPrivate(QObject):
         self._valueOf(msg),
     )
 
+  @overload(QDBusPendingCallPrivate, object)
+  @overload(NoneType, object)
+  @overload(QDBusPendingCallPrivate, object, int)
+  @overload(NoneType, object, int)
+  def messageNeedsSending(
+      self,
+      pcall: Optional[QDBusPendingCallPrivate],
+      msg: object,
+      timeout: int = -1,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QDBusConnectionPrivate::messageNeedsSending(QDBusPendingCallPrivate
+    *pcall, void *msg, int timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusconnectionprivate.html#messageNeedsSending
+
+    Parameters
+    ----------
+
+    pcall : Optional[QDBusPendingCallPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    msg : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    timeout : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  void QDBusConnectionPrivate::messageNeedsSending(
+    #      QDBusPendingCallPrivate *pcall, void *msg, int timeout)
+    msg = self._memoryOf(msg, None, True)
+    self.uglySide.call(
+        'ritual_ZN22QDBusConnectionPrivate19messageNeedsSendingEP23QDBusPen'
+        'dingCallPrivatePvi',
+        self._addressOf(pcall), msg[0], timeout,
+    )
+
   @overload(str, str, str)
   def serviceOwnerChanged(
       self,
@@ -2867,7 +2905,7 @@ class QDBusConnectionPrivate(QObject):
     """
     Qt's 'bool QDBusConnectionPrivate::activateInternalFilters(const
     ObjectTreeNode &node, const QDBusMessage &msg)': leans on
-    'qDBusPropertyGet(QDBusConnectionPrivate::ObjectTreeNode const&,
+    'qDBusPropertyGetAll(QDBusConnectionPrivate::ObjectTreeNode const&,
     QDBusMessage const&)', which Qt's source does not mark for use from
     outside Qt and has no code for that could be taken.
     """
@@ -2876,16 +2914,16 @@ class QDBusConnectionPrivate(QObject):
         "function yet. Qt's 'bool "
         "QDBusConnectionPrivate::activateInternalFilters(const "
         "ObjectTreeNode &node, const QDBusMessage &msg)': leans on "
-        "'qDBusPropertyGet(QDBusConnectionPrivate::ObjectTreeNode const&, "
-        "QDBusMessage const&)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'qDBusPropertyGetAll(QDBusConnectionPrivate::ObjectTreeNode "
+        "const&, QDBusMessage const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def activateObject(*__, **_) -> Never:
     """
     Qt's 'void QDBusConnectionPrivate::activateObject(ObjectTreeNode &node,
     const QDBusMessage &msg, int pathStartPos)': leans on
-    'qDBusPropertyGet(QDBusConnectionPrivate::ObjectTreeNode const&,
+    'qDBusPropertyGetAll(QDBusConnectionPrivate::ObjectTreeNode const&,
     QDBusMessage const&)', which Qt's source does not mark for use from
     outside Qt and has no code for that could be taken.
     """
@@ -2893,9 +2931,9 @@ class QDBusConnectionPrivate(QObject):
         "'QDBusConnectionPrivate.activateObject' has no cute function yet. "
         "Qt's 'void QDBusConnectionPrivate::activateObject(ObjectTreeNode "
         "&node, const QDBusMessage &msg, int pathStartPos)': leans on "
-        "'qDBusPropertyGet(QDBusConnectionPrivate::ObjectTreeNode const&, "
-        "QDBusMessage const&)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'qDBusPropertyGetAll(QDBusConnectionPrivate::ObjectTreeNode "
+        "const&, QDBusMessage const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def activateSignal(*__, **_) -> Never:
@@ -2920,59 +2958,47 @@ class QDBusConnectionPrivate(QObject):
     """
     Qt's 'bool QDBusConnectionPrivate::addSignalHook(const QString &key,
     const SignalHook &hook)': leans on
-    'QDBusConnectionPrivate::staticMetaObject', which Qt's source does not
+    'QDBusConnectionPrivate::addSignalHookImpl(QString const&,
+    QDBusConnectionPrivate::SignalHook const&)', which Qt's source does not
     mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.addSignalHook' has no cute function yet. "
         "Qt's 'bool QDBusConnectionPrivate::addSignalHook(const QString "
         "&key, const SignalHook &hook)': leans on "
-        "'QDBusConnectionPrivate::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QDBusConnectionPrivate::addSignalHookImpl(QString const&, "
+        "QDBusConnectionPrivate::SignalHook const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def addSignalHookImpl(*__, **_) -> Never:
     """
     Qt's 'bool QDBusConnectionPrivate::addSignalHookImpl(const QString &key,
     const SignalHook &hook)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'qDBusDebug'.
+    in Qt's source does not compile apart from its file: no member named
+    'isDebugging' in the global namespace.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.addSignalHookImpl' has no cute function "
         "yet. Qt's 'bool QDBusConnectionPrivate::addSignalHookImpl(const "
         "QString &key, const SignalHook &hook)': Qt's library has no name "
         "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'qDBusDebug'.")
-
-  @staticmethod
-  def checkThread(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusConnectionPrivate::checkThread()': leans on
-    'QDBusConnectionManager::instance()', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDBusConnectionPrivate.checkThread' has no cute function yet. "
-        "Qt's 'void QDBusConnectionPrivate::checkThread()': leans on "
-        "'QDBusConnectionManager::instance()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "its file: no member named 'isDebugging' in the global namespace.")
 
   @staticmethod
   def closeConnection(*__, **_) -> Never:
     """
     Qt's 'void QDBusConnectionPrivate::closeConnection()': Qt's library has
     no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'server_slot'.
+    its file: no member named 'isDebugging' in the global namespace.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.closeConnection' has no cute function yet. "
         "Qt's 'void QDBusConnectionPrivate::closeConnection()': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'server_slot'.")
+        "compile apart from its file: no member named 'isDebugging' in the "
+        "global namespace.")
 
   @staticmethod
   def collectAllObjects(*__, **_) -> Never:
@@ -3064,15 +3090,16 @@ class QDBusConnectionPrivate(QObject):
     Qt's 'void QDBusConnectionPrivate::deliverCall(QObject *object, const
     QDBusMessage &msg, const QList<QMetaType> &metaTypes, int slotIdx)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'qDBusDebug'.
+    apart from its file: no member named 'isDebugging' in the global
+    namespace.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.deliverCall' has no cute function yet. "
         "Qt's 'void QDBusConnectionPrivate::deliverCall(QObject *object, "
         "const QDBusMessage &msg, const QList<QMetaType> &metaTypes, int "
         "slotIdx)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'qDBusDebug'.")
+        "source does not compile apart from its file: no member named "
+        "'isDebugging' in the global namespace.")
 
   @staticmethod
   def disconnectRelay(*__, **_) -> Never:
@@ -3134,17 +3161,17 @@ class QDBusConnectionPrivate(QObject):
   def enableDispatchDelayed(*__, **_) -> Never:
     """
     Qt's 'void QDBusConnectionPrivate::enableDispatchDelayed(QObject
-    *context)': leans on 'QDBusConnectionPrivate::staticMetaObject', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    *context)': leans on 'QDBusConnectionPrivate::dispatchStatusChanged()',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.enableDispatchDelayed' has no cute "
         "function yet. Qt's 'void "
         "QDBusConnectionPrivate::enableDispatchDelayed(QObject *context)': "
-        "leans on 'QDBusConnectionPrivate::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "leans on 'QDBusConnectionPrivate::dispatchStatusChanged()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def findMetaObject(*__, **_) -> Never:
@@ -3170,19 +3197,15 @@ class QDBusConnectionPrivate(QObject):
   def findSlot(*__, **_) -> Never:
     """
     Qt's 'int QDBusConnectionPrivate::findSlot(QObject *obj, const QByteArray
-    &normalizedName, QList<QMetaType> &params, QString &errorMsg)': leans on
-    'qDBusParametersForMethod(QMetaMethod const&, QList<QMetaType>&,
-    QString&)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    &normalizedName, QList<QMetaType> &params, QString &errorMsg)': names
+    'QList<QMetaType>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.findSlot' has no cute function yet. Qt's "
         "'int QDBusConnectionPrivate::findSlot(QObject *obj, const "
         "QByteArray &normalizedName, QList<QMetaType> &params, QString "
-        "&errorMsg)': leans on 'qDBusParametersForMethod(QMetaMethod "
-        "const&, QList<QMetaType>&, QString&)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "&errorMsg)': names 'QList<QMetaType>', which has no cute class yet."
+    )
 
   @staticmethod
   def getNameOwner(*__, **_) -> Never:
@@ -3250,22 +3273,22 @@ class QDBusConnectionPrivate(QObject):
     """
     Qt's 'bool QDBusConnectionPrivate::handleMessage(const QDBusMessage
     &msg)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'qDBusDebug'.
+    not compile apart from its file: no member named 'isDebugging' in the
+    global namespace.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.handleMessage' has no cute function yet. "
         "Qt's 'bool QDBusConnectionPrivate::handleMessage(const "
         "QDBusMessage &msg)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'qDBusDebug'.")
+        "in Qt's source does not compile apart from its file: no member "
+        "named 'isDebugging' in the global namespace.")
 
   @staticmethod
   def handleObjectCall(*__, **_) -> Never:
     """
     Qt's 'void QDBusConnectionPrivate::handleObjectCall(const QDBusMessage
     &message)': leans on
-    'qDBusPropertyGet(QDBusConnectionPrivate::ObjectTreeNode const&,
+    'qDBusPropertyGetAll(QDBusConnectionPrivate::ObjectTreeNode const&,
     QDBusMessage const&)', which Qt's source does not mark for use from
     outside Qt and has no code for that could be taken.
     """
@@ -3273,9 +3296,9 @@ class QDBusConnectionPrivate(QObject):
         "'QDBusConnectionPrivate.handleObjectCall' has no cute function "
         "yet. Qt's 'void QDBusConnectionPrivate::handleObjectCall(const "
         "QDBusMessage &message)': leans on "
-        "'qDBusPropertyGet(QDBusConnectionPrivate::ObjectTreeNode const&, "
-        "QDBusMessage const&)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'qDBusPropertyGetAll(QDBusConnectionPrivate::ObjectTreeNode "
+        "const&, QDBusMessage const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def handleSignal(*__, **_) -> Never:
@@ -3306,62 +3329,26 @@ class QDBusConnectionPrivate(QObject):
         "taken.")
 
   @staticmethod
-  def messageNeedsSending(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDBusConnectionPrivate::messageNeedsSending(QDBusPendingCallPrivate
-    *pcall, void *msg, int timeout)': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDBusConnectionPrivate.messageNeedsSending' has no cute function "
-        "yet. Qt's 'void "
-        "QDBusConnectionPrivate::messageNeedsSending(QDBusPendingCallPrivate"
-        " *pcall, void *msg, int timeout)': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def prepareHook(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QDBusConnectionPrivate::prepareHook(QDBusConnectionPrivate::SignalHook
-    &hook, QString &key, const QString &service, const QString &path, const
-    QString &interface, const QString &name, const ArgMatchRules &argMatch,
-    QObject *receiver, const char *signal, int minMIdx, bool buildSignature,
-    QString &errorMsg)': leans on 'qDBusParametersForMethod(QMetaMethod
-    const&, QList<QMetaType>&, QString&)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDBusConnectionPrivate.prepareHook' has no cute function yet. "
-        "Qt's 'bool "
-        "QDBusConnectionPrivate::prepareHook(QDBusConnectionPrivate::SignalH"
-        "ook &hook, QString &key, const QString &service, const QString "
-        "&path, const QString &interface, const QString &name, const "
-        "ArgMatchRules &argMatch, QObject *receiver, const char *signal, "
-        "int minMIdx, bool buildSignature, QString &errorMsg)': leans on "
-        "'qDBusParametersForMethod(QMetaMethod const&, QList<QMetaType>&, "
-        "QString&)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
-
-  @staticmethod
   def prepareReply(*__, **_) -> Never:
     """
     Qt's 'QDBusCallDeliveryEvent
     *QDBusConnectionPrivate::prepareReply(QDBusConnectionPrivate *target,
     QObject *object, int idx, const QList<QMetaType> &metaTypes, const
-    QDBusMessage &msg)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'DIRECT_DELIVERY'.
+    QDBusMessage &msg)': leans on
+    'QDBusConnectionPrivate::deliverCall(QObject*, QDBusMessage const&,
+    QList<QMetaType> const&, int)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.prepareReply' has no cute function yet. "
         "Qt's 'QDBusCallDeliveryEvent "
         "*QDBusConnectionPrivate::prepareReply(QDBusConnectionPrivate "
         "*target, QObject *object, int idx, const QList<QMetaType> "
-        "&metaTypes, const QDBusMessage &msg)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'DIRECT_DELIVERY'.")
+        "&metaTypes, const QDBusMessage &msg)': leans on "
+        "'QDBusConnectionPrivate::deliverCall(QObject*, QDBusMessage "
+        "const&, QList<QMetaType> const&, int)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def processFinishedCall(*__, **_) -> Never:
@@ -3369,48 +3356,50 @@ class QDBusConnectionPrivate(QObject):
     Qt's 'void
     QDBusConnectionPrivate::processFinishedCall(QDBusPendingCallPrivate
     *call)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'qDBusDebug'.
+    does not compile apart from its file: no member named 'isDebugging' in
+    the global namespace.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.processFinishedCall' has no cute function "
         "yet. Qt's 'void "
         "QDBusConnectionPrivate::processFinishedCall(QDBusPendingCallPrivate"
         " *call)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'qDBusDebug'.")
+        "source does not compile apart from its file: no member named "
+        "'isDebugging' in the global namespace.")
 
   @staticmethod
   def registerObject(*__, **_) -> Never:
     """
     Qt's 'void QDBusConnectionPrivate::registerObject(const ObjectTreeNode
-    *node)': leans on 'qDBusCreateAdaptorConnector(QObject*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    *node)': leans on 'QDBusAdaptorConnector::relaySignal(QObject*,
+    QMetaObject const*, int, QList<QVariant> const&)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.registerObject' has no cute function yet. "
         "Qt's 'void QDBusConnectionPrivate::registerObject(const "
         "ObjectTreeNode *node)': leans on "
-        "'qDBusCreateAdaptorConnector(QObject*)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QDBusAdaptorConnector::relaySignal(QObject*, QMetaObject const*, "
+        "int, QList<QVariant> const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def removeSignalHook(*__, **_) -> Never:
     """
     Qt's 'bool QDBusConnectionPrivate::removeSignalHook(const QString &key,
     const SignalHook &hook)': leans on
-    'QDBusConnectionPrivate::staticMetaObject', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    'QDBusConnectionPrivate::removeSignalHookNoLock(QMultiHash<QString,
+    QDBusConnectionPrivate::SignalHook>::iterator)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.removeSignalHook' has no cute function "
         "yet. Qt's 'bool QDBusConnectionPrivate::removeSignalHook(const "
         "QString &key, const SignalHook &hook)': leans on "
-        "'QDBusConnectionPrivate::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QDBusConnectionPrivate::removeSignalHookNoLock(QMultiHash<QString,"
+        " QDBusConnectionPrivate::SignalHook>::iterator)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def removeSignalHookImpl(*__, **_) -> Never:
@@ -3537,16 +3526,16 @@ class QDBusConnectionPrivate(QObject):
     """
     Qt's 'QDBusMessage QDBusConnectionPrivate::sendWithReplyLocal(const
     QDBusMessage &message)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'qDBusDebug'.
+    Qt's source does not compile apart from its file: no member named
+    'isDebugging' in the global namespace.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.sendWithReplyLocal' has no cute function "
         "yet. Qt's 'QDBusMessage "
         "QDBusConnectionPrivate::sendWithReplyLocal(const QDBusMessage "
         "&message)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'qDBusDebug'.")
+        "source does not compile apart from its file: no member named "
+        "'isDebugging' in the global namespace.")
 
   @staticmethod
   def setConnection(*__, **_) -> Never:
@@ -3599,17 +3588,22 @@ class QDBusConnectionPrivate(QObject):
     """
     Qt's 'void QDBusConnectionPrivate::unwatchService(const QString &service,
     QDBusServiceWatcher::WatchMode mode, QObject *obj, const char *member)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'matchArgsForService'.
+    leans on 'QDBusConnectionPrivate::disconnectSignal(QString const&,
+    QString const&, QString const&, QString const&,
+    QDBusConnectionPrivate::ArgMatchRules const&, QString const&, QObject*,
+    char const*)', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.unwatchService' has no cute function yet. "
         "Qt's 'void QDBusConnectionPrivate::unwatchService(const QString "
         "&service, QDBusServiceWatcher::WatchMode mode, QObject *obj, const "
-        "char *member)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'matchArgsForService'.")
+        "char *member)': leans on "
+        "'QDBusConnectionPrivate::disconnectSignal(QString const&, QString "
+        "const&, QString const&, QString const&, "
+        "QDBusConnectionPrivate::ArgMatchRules const&, QString const&, "
+        "QObject*, char const*)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def watchForDBusDisconnection(*__, **_) -> Never:

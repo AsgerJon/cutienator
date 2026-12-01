@@ -58,6 +58,19 @@
     "ritual_ZN30QParallelAnimationGroupPrivate32_q_uncontrolledAnimationFinishedEv": [
       "nothing",
       "address"
+    ],
+    "ritual_ZN30QParallelAnimationGroupPrivateC1Ev": ["address"],
+    "ritual_get_30QParallelAnimationGroupPrivate8lastLoop": [
+      "int", "address"
+    ],
+    "ritual_set_30QParallelAnimationGroupPrivate8lastLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QParallelAnimationGroupPrivate15lastCurrentTime": [
+      "int", "address"
+    ],
+    "ritual_set_30QParallelAnimationGroupPrivate15lastCurrentTime": [
+      "nothing", "address", "int"
     ]
   }
 }

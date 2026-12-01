@@ -43,6 +43,10 @@ class QAudioDevicePrivate(QSharedData):
   It is built on the cute 'QSharedData', as Qt's QAudioDevicePrivate is built
   on Qt's QSharedData, and has everything that class has.
 
+  C++ hands a QAudioDevicePrivate around as a copy, so every C++
+  QAudioDevicePrivate behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -56,7 +60,8 @@ class QAudioDevicePrivate(QSharedData):
   ------------------------------------------
 
   - Qt's 'QAudioDevicePrivate::~QAudioDevicePrivate()': the destructor:
-    Python never removes a C++ QAudioDevicePrivate.
+    Python removes its C++ QAudioDevicePrivate by it, and has no other use
+    for it.
   - Qt's 'QAudioDeviceExpected<AudioDeviceFormat>
     QAudioDevicePrivate::format() const': gives a type Python has no way to
     take yet.
@@ -102,7 +107,8 @@ class QAudioDevicePrivate(QSharedData):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QAudioDevicePrivate.
+  - A function giving a QAudioDevicePrivate back gives a copy the ritual made
+    for Python, in a new cute QAudioDevicePrivate.
   - Each name of Qt's QAudioDevicePrivate that has no cute function yet,
     'channelConfiguration', 'createQAudioDevice', 'doWithDeviceFormat',
     'format', 'isFormatSupported', 'maximumChannelCount',
@@ -597,6 +603,11 @@ class QAudioDevicePrivate(QSharedData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAudioDevicePrivate'
 
+  #  Qt's '~QAudioDevicePrivate()'. Naming it makes this a value class:
+  #  Python owns every C++ QAudioDevicePrivate behind a cute one, and removes
+  #  it by this ritual.
+  __delete_ritual__ = 'ritual_ZN19QAudioDevicePrivateD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -680,6 +691,18 @@ class QAudioDevicePrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAudioDevicePrivate:
+    """
+    Gives a new QAudioDevicePrivate made by Qt's copy constructor: a C++
+    QAudioDevicePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QAudioDevicePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioDevicePrivate:
+    """As '__copy__': C++ copies a QAudioDevicePrivate whole."""
+    return QAudioDevicePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,13 +769,13 @@ class QAudioDevicePrivate(QSharedData):
     ----------
 
     a0 : QAudioDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QAudioDevicePrivate, which stays
+      Python's own.
     """
     #  QAudioDevicePrivate::QAudioDevicePrivate(const QAudioDevicePrivate
     #      &a0)
     self._noteCreation(QAudioDevicePrivate, lambda: Rituals.call(
-        'ritual_ZN19QAudioDevicePrivateC1ERKS_', self._addressOf(a0),
+        'ritual_ZN19QAudioDevicePrivateC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

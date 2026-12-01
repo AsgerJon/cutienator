@@ -40,32 +40,23 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QTypeNormalizer that has a ritual and
-  that Python can call so far, 6 names in all: 'starts_with_token',
-  'skipString', 'skipTemplate', 'appendStr', 'normalizeTypeFromSignature',
-  'normalizeType'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QtPrivate::QTypeNormalizer that Python can read are
-  attributes, 1 in all: 'len'; see the section 'NAMESPACE'.
+  that Python can call so far, 11 names in all: 'is_ident_char', 'is_space',
+  'is_number', 'starts_with_token', 'skipString', 'skipTemplate', 'append',
+  'replaceLast', 'appendStr', 'normalizeTypeFromSignature', 'normalizeType'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QtPrivate::QTypeNormalizer that Python can read are attributes, 3 in
+  all: 'output', 'len', 'last'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QtPrivate::QTypeNormalizer::is_ident_char(char s)': takes a
-    single letter as C has it.
-  - Qt's 'bool QtPrivate::QTypeNormalizer::is_space(char s)': takes a single
-    letter as C has it.
-  - Qt's 'bool QtPrivate::QTypeNormalizer::is_number(char s)': takes a single
-    letter as C has it.
-  - Qt's 'void QtPrivate::QTypeNormalizer::append(char x)': takes a single
-    letter as C has it.
-  - Qt's 'void QtPrivate::QTypeNormalizer::replaceLast(char x)': takes a
-    single letter as C has it.
   - Qt's 'QtPrivate::QTypeNormalizer::~QTypeNormalizer()': the destructor:
     Python removes its C++ QtPrivate::QTypeNormalizer by it, and has no other
     use for it.
-  - Qt's 'reads the data member char * QtPrivate::QTypeNormalizer::output':
-    gives 'char', which has no cute class yet.
-  - Qt's 'reads the data member char QtPrivate::QTypeNormalizer::last': gives
-    a single letter as C has it.
+  - Qt's 'writes the data member char * QtPrivate::QTypeNormalizer::output':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member char QtPrivate::QTypeNormalizer::last': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,15 +77,80 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
   - A function giving a QtPrivate::QTypeNormalizer back gives a copy the
     ritual made for Python, in a new cute QtPrivate::QTypeNormalizer.
   - Each name of Qt's QtPrivate::QTypeNormalizer that has no cute function
-    yet, 'append', 'is_ident_char', 'is_number', 'is_space',
-    'normalizeIntegerTypes', 'replaceLast', 'skipQtNamespace',
-    'skipStructClassOrEnum', 'skipToken', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'normalizeIntegerTypes', 'skipQtNamespace', 'skipStructClassOrEnum',
+    'skipToken', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  def is_ident_char(s: str) -> bool:
+    """
+    Calls Qt's 'bool QtPrivate::QTypeNormalizer::is_ident_char(char s)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html#is_ident_char
+
+    Parameters
+    ----------
+
+    s : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QtPrivate::QTypeNormalizer::is_ident_char(char s)
+    return Rituals.call(
+        'ritual_ZN9QtPrivate15QTypeNormalizer13is_ident_charEc',
+        s.encode('latin-1'),
+    )
+
+  @staticmethod
+  @overload(str)
+  def is_space(s: str) -> bool:
+    """
+    Calls Qt's 'bool QtPrivate::QTypeNormalizer::is_space(char s)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html#is_space
+
+    Parameters
+    ----------
+
+    s : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QtPrivate::QTypeNormalizer::is_space(char s)
+    return Rituals.call(
+        'ritual_ZN9QtPrivate15QTypeNormalizer8is_spaceEc',
+        s.encode('latin-1'),
+    )
+
+  @staticmethod
+  @overload(str)
+  def is_number(s: str) -> bool:
+    """
+    Calls Qt's 'bool QtPrivate::QTypeNormalizer::is_number(char s)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html#is_number
+
+    Parameters
+    ----------
+
+    s : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QtPrivate::QTypeNormalizer::is_number(char s)
+    return Rituals.call(
+        'ritual_ZN9QtPrivate15QTypeNormalizer9is_numberEc',
+        s.encode('latin-1'),
+    )
 
   @staticmethod
   @overload(str, str, str)
@@ -255,13 +311,25 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  output = Field()
   len = Field()
+  last = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @output.GET
+  def _getOutput(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QtPrivate::QTypeNormalizer::output'.
+    """
+    #  reads the data member char * QtPrivate::QTypeNormalizer::output
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate15QTypeNormalizer6output',
+    )
 
   @len.GET
   def _getLen(self) -> int:
@@ -270,6 +338,17 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QtPrivate::QTypeNormalizer::len
     return self.uglySide.call('ritual_get_9QtPrivate15QTypeNormalizer3len')
+
+  @last.GET
+  def _getLast(self) -> str:
+    """
+    Reads Qt's data member 'char QtPrivate::QTypeNormalizer::last'.
+    """
+    #  reads the data member char QtPrivate::QTypeNormalizer::last
+    letter = self.uglySide.call(
+        'ritual_get_9QtPrivate15QTypeNormalizer4last',
+    )
+    return letter.decode('latin-1')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,6 +448,47 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  def append(self, x: str) -> None:
+    """
+    Calls Qt's 'void QtPrivate::QTypeNormalizer::append(char x)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html#append
+
+    Parameters
+    ----------
+
+    x : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QtPrivate::QTypeNormalizer::append(char x)
+    self.uglySide.call(
+        'ritual_ZN9QtPrivate15QTypeNormalizer6appendEc', x.encode('latin-1'),
+    )
+
+  @overload(str)
+  def replaceLast(self, x: str) -> None:
+    """
+    Calls Qt's 'void QtPrivate::QTypeNormalizer::replaceLast(char x)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html#replaceLast
+
+    Parameters
+    ----------
+
+    x : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QtPrivate::QTypeNormalizer::replaceLast(char x)
+    self.uglySide.call(
+        'ritual_ZN9QtPrivate15QTypeNormalizer11replaceLastEc',
+        x.encode('latin-1'),
+    )
+
+  @overload(str)
   @overload(NoneType)
   def appendStr(self, x: Optional[str]) -> None:
     """
@@ -464,50 +584,6 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def append(*__, **_) -> Never:
-    """
-    Qt's 'void QtPrivate::QTypeNormalizer::append(char x)': takes a single
-    letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.append' has no cute function yet. Qt's "
-        "'void QtPrivate::QTypeNormalizer::append(char x)': takes a single "
-        "letter as C has it.")
-
-  @staticmethod
-  def is_ident_char(*__, **_) -> Never:
-    """
-    Qt's 'bool QtPrivate::QTypeNormalizer::is_ident_char(char s)': takes a
-    single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.is_ident_char' has no cute function "
-        "yet. Qt's 'bool QtPrivate::QTypeNormalizer::is_ident_char(char "
-        "s)': takes a single letter as C has it.")
-
-  @staticmethod
-  def is_number(*__, **_) -> Never:
-    """
-    Qt's 'bool QtPrivate::QTypeNormalizer::is_number(char s)': takes a single
-    letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.is_number' has no cute function yet. "
-        "Qt's 'bool QtPrivate::QTypeNormalizer::is_number(char s)': takes a "
-        "single letter as C has it.")
-
-  @staticmethod
-  def is_space(*__, **_) -> Never:
-    """
-    Qt's 'bool QtPrivate::QTypeNormalizer::is_space(char s)': takes a single
-    letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.is_space' has no cute function yet. "
-        "Qt's 'bool QtPrivate::QTypeNormalizer::is_space(char s)': takes a "
-        "single letter as C has it.")
-
-  @staticmethod
   def normalizeIntegerTypes(*__, **_) -> Never:
     """
     Qt's 'void QtPrivate::QTypeNormalizer::normalizeIntegerTypes(const char
@@ -520,17 +596,6 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
         "QtPrivate::QTypeNormalizer::normalizeIntegerTypes(const char "
         "*&begin, const char *end)': takes or gives a type that cannot be "
         "passed yet: const char *&.")
-
-  @staticmethod
-  def replaceLast(*__, **_) -> Never:
-    """
-    Qt's 'void QtPrivate::QTypeNormalizer::replaceLast(char x)': takes a
-    single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.replaceLast' has no cute function yet. "
-        "Qt's 'void QtPrivate::QTypeNormalizer::replaceLast(char x)': takes "
-        "a single letter as C has it.")
 
   @staticmethod
   def skipQtNamespace(*__, **_) -> Never:

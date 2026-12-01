@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qdebug.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN6QDebug6StreamC1EP9QIODevice": ["address", "address"],
+    "ritual_ZN6QDebug6StreamC1EP7QString": ["address", "address"],
+    "ritual_ZN6QDebug6StreamC1EP10QByteArray": ["address", "address"],
+    "ritual_ZN6QDebug6StreamC1E9QtMsgType": ["address", "int"],
+    "ritual_get_6QDebug6Stream6buffer": ["text", "address"],
+    "ritual_set_6QDebug6Stream6buffer": ["nothing", "address", "text"],
+    "ritual_get_6QDebug6Stream3ref": ["int", "address"],
+    "ritual_set_6QDebug6Stream3ref": ["nothing", "address", "int"],
+    "ritual_get_6QDebug6Stream4type": ["int", "address"],
+    "ritual_set_6QDebug6Stream4type": ["nothing", "address", "int"],
+    "ritual_get_6QDebug6Stream5space": ["bool", "address"],
+    "ritual_set_6QDebug6Stream5space": ["nothing", "address", "bool"],
+    "ritual_get_6QDebug6Stream8noQuotes": ["bool", "address"],
+    "ritual_set_6QDebug6Stream8noQuotes": ["nothing", "address", "bool"],
+    "ritual_get_6QDebug6Stream14message_output": ["bool", "address"],
+    "ritual_set_6QDebug6Stream14message_output": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QDebug6Stream9verbosity": ["int", "address"],
+    "ritual_set_6QDebug6Stream9verbosity": ["nothing", "address", "int"]
+  }
+}

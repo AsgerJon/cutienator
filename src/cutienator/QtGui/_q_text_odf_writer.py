@@ -27,17 +27,23 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QIODevice, QXmlStreamWriter
-  from . import QTextBlock, QTextDocument, QTextFormat, QTextFrame
-  from . import QTextTableCellFormat, QTextTableFormat
+  from . import QTextBlock, QTextBlockFormat, QTextCharFormat, QTextDocument
+  from . import QTextFormat, QTextFragment, QTextFrame, QTextFrameFormat
+  from . import QTextListFormat, QTextTableCellFormat, QTextTableFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QIODevice = WAIT['QIODevice']
   QTextBlock = WAIT['QTextBlock']
+  QTextBlockFormat = WAIT['QTextBlockFormat']
+  QTextCharFormat = WAIT['QTextCharFormat']
   QTextDocument = WAIT['QTextDocument']
   QTextFormat = WAIT['QTextFormat']
+  QTextFragment = WAIT['QTextFragment']
   QTextFrame = WAIT['QTextFrame']
+  QTextFrameFormat = WAIT['QTextFrameFormat']
+  QTextListFormat = WAIT['QTextListFormat']
   QTextTableCellFormat = WAIT['QTextTableCellFormat']
   QTextTableFormat = WAIT['QTextTableFormat']
   QXmlStreamWriter = WAIT['QXmlStreamWriter']
@@ -60,13 +66,16 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextOdfWriter that has a ritual and that Python can
-  call so far, 8 names in all: 'writeAll', 'setCreateArchive',
-  'createArchive', 'writeBlock', 'writeTableFormat', 'writeTableCellFormat',
-  'writeFrame', 'mergeFormats'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QTextOdfWriter that Python can read
-  are attributes, 12 in all: 'officeNS', 'textNS', 'styleNS', 'foNS',
-  'tableNS', 'drawNS', 'xlinkNS', 'svgNS', 'defaultImageResolution',
-  'm_document', 'm_device', 'm_createArchive'; see the section 'NAMESPACE'.
+  call so far, 13 names in all: 'setCreateArchive', 'createArchive',
+  'writeBlock', 'writeBlockFormat', 'writeCharacterFormat',
+  'writeListFormat', 'writeFrameFormat', 'writeTableFormat',
+  'writeTableCellFormat', 'writeFrame', 'writeInlineCharacter',
+  'mergeFormats', 'tableCellStyleElement'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QTextOdfWriter that Python
+  can read are attributes, 13 in all: 'officeNS', 'textNS', 'styleNS',
+  'foNS', 'tableNS', 'drawNS', 'xlinkNS', 'svgNS', 'defaultImageResolution',
+  'm_document', 'm_device', 'm_strategy', 'm_createArchive'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,14 +85,14 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'QTextOdfWriter::~QTextOdfWriter()': the destructor: Python removes
     its C++ QTextOdfWriter by it, and has no other use for it.
-  - Qt's 'reads the data member QOutputStrategy *
-    QTextOdfWriter::m_strategy': gives 'QOutputStrategy', which has no cute
-    class yet.
+  - Qt's 'writes the data member QOutputStrategy *
+    QTextOdfWriter::m_strategy': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 18 functions Qt declares: 6 Qt's library has no name for it, and
+  1 of the 18 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -99,10 +108,8 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextOdfWriter back gives a copy the ritual made for
     Python, in a new cute QTextOdfWriter.
   - Each name of Qt's QTextOdfWriter that has no cute function yet,
-    'tableCellStyleElement', 'writeBlockFormat', 'writeCharacterFormat',
-    'writeFormats', 'writeFrameFormat', 'writeInlineCharacter',
-    'writeListFormat', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'writeAll', 'writeFormats', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +190,7 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   defaultImageResolution = Field()
   m_document = Field()
   m_device = Field()
+  m_strategy = Field()
   m_createArchive = Field()
 
   #  Virtual Variables
@@ -285,6 +293,14 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_14QTextOdfWriter8m_device')
     from ..QtCore import QIODevice
     return QIODevice._cuteAt(address)
+
+  @m_strategy.GET
+  def _getM_strategy(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QOutputStrategy * QTextOdfWriter::m_strategy'.
+    """
+    #  reads the data member QOutputStrategy * QTextOdfWriter::m_strategy
+    return self.uglySide.call('ritual_get_14QTextOdfWriter10m_strategy')
 
   @m_createArchive.GET
   def _getM_createArchive(self) -> bool:
@@ -461,15 +477,6 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def writeAll(self) -> bool:
-    """
-    Calls Qt's 'bool QTextOdfWriter::writeAll()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextodfwriter.html#writeAll
-    """
-    #  bool QTextOdfWriter::writeAll()
-    return self.uglySide.call('ritual_ZN14QTextOdfWriter8writeAllEv')
-
   @overload(QXmlStreamWriter, QTextBlock)
   def writeBlock(self, writer: QXmlStreamWriter, block: QTextBlock) -> None:
     """
@@ -495,6 +502,150 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QTextOdfWriter10writeBlockER16QXmlStreamWriterRK10QText'
         'Block',
         self._addressOf(writer), self._valueOf(block),
+    )
+
+  @overload(QXmlStreamWriter, QTextBlockFormat, int)
+  def writeBlockFormat(
+      self,
+      writer: QXmlStreamWriter,
+      format: QTextBlockFormat,
+      formatIndex: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextOdfWriter::writeBlockFormat(QXmlStreamWriter
+    &writer, const QTextBlockFormat &format, int formatIndex) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextodfwriter.html#writeBlockFormat
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    format : QTextBlockFormat
+      Passed on as a value: Qt reads the C++ QTextBlockFormat, which stays
+      Python's own.
+
+    formatIndex : int
+      Passed on as it is.
+    """
+    #  void QTextOdfWriter::writeBlockFormat(QXmlStreamWriter &writer, const
+    #      QTextBlockFormat &format, int formatIndex) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter16writeBlockFormatER16QXmlStreamWriterRK'
+        '16QTextBlockFormati',
+        self._addressOf(writer), self._valueOf(format), formatIndex,
+    )
+
+  @overload(QXmlStreamWriter, QTextCharFormat, int)
+  def writeCharacterFormat(
+      self,
+      writer: QXmlStreamWriter,
+      format: QTextCharFormat,
+      formatIndex: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextOdfWriter::writeCharacterFormat(QXmlStreamWriter
+    &writer, const QTextCharFormat &format, int formatIndex) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextodfwriter.html#writeCharacterFormat
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    format : QTextCharFormat
+      Passed on as a value: Qt reads the C++ QTextCharFormat, which stays
+      Python's own.
+
+    formatIndex : int
+      Passed on as it is.
+    """
+    #  void QTextOdfWriter::writeCharacterFormat(QXmlStreamWriter &writer,
+    #      const QTextCharFormat &format, int formatIndex) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter20writeCharacterFormatER16QXmlStreamWrit'
+        'erRK15QTextCharFormati',
+        self._addressOf(writer), self._valueOf(format), formatIndex,
+    )
+
+  @overload(QXmlStreamWriter, QTextListFormat, int)
+  def writeListFormat(
+      self,
+      writer: QXmlStreamWriter,
+      format: QTextListFormat,
+      formatIndex: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextOdfWriter::writeListFormat(QXmlStreamWriter
+    &writer, const QTextListFormat &format, int formatIndex) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextodfwriter.html#writeListFormat
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    format : QTextListFormat
+      Passed on as a value: Qt reads the C++ QTextListFormat, which stays
+      Python's own.
+
+    formatIndex : int
+      Passed on as it is.
+    """
+    #  void QTextOdfWriter::writeListFormat(QXmlStreamWriter &writer, const
+    #      QTextListFormat &format, int formatIndex) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter15writeListFormatER16QXmlStreamWriterRK1'
+        '5QTextListFormati',
+        self._addressOf(writer), self._valueOf(format), formatIndex,
+    )
+
+  @overload(QXmlStreamWriter, QTextFrameFormat, int)
+  def writeFrameFormat(
+      self,
+      writer: QXmlStreamWriter,
+      format: QTextFrameFormat,
+      formatIndex: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextOdfWriter::writeFrameFormat(QXmlStreamWriter
+    &writer, const QTextFrameFormat &format, int formatIndex) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextodfwriter.html#writeFrameFormat
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    format : QTextFrameFormat
+      Passed on as a value: Qt reads the C++ QTextFrameFormat, which stays
+      Python's own.
+
+    formatIndex : int
+      Passed on as it is.
+    """
+    #  void QTextOdfWriter::writeFrameFormat(QXmlStreamWriter &writer, const
+    #      QTextFrameFormat &format, int formatIndex) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter16writeFrameFormatER16QXmlStreamWriterRK'
+        '16QTextFrameFormati',
+        self._addressOf(writer), self._valueOf(format), formatIndex,
     )
 
   @overload(QXmlStreamWriter, QTextTableFormat, int)
@@ -610,54 +761,95 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
         self._addressOf(writer), self._addressOf(frame),
     )
 
-  @staticmethod
-  def tableCellStyleElement(*__, **_) -> Never:
+  @overload(QXmlStreamWriter, QTextFragment)
+  def writeInlineCharacter(
+      self,
+      writer: QXmlStreamWriter,
+      fragment: QTextFragment,
+  ) -> None:
     """
-    Qt's 'void QTextOdfWriter::tableCellStyleElement(QXmlStreamWriter
+    Calls Qt's 'void QTextOdfWriter::writeInlineCharacter(QXmlStreamWriter
+    &writer, const QTextFragment &fragment) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextodfwriter.html#writeInlineCharacter
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    fragment : QTextFragment
+      Passed on as a value: Qt reads the C++ QTextFragment, which stays
+      Python's own.
+    """
+    #  void QTextOdfWriter::writeInlineCharacter(QXmlStreamWriter &writer,
+    #      const QTextFragment &fragment) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter20writeInlineCharacterER16QXmlStreamWrit'
+        'erRK13QTextFragment',
+        self._addressOf(writer), self._valueOf(fragment),
+    )
+
+  @overload(QXmlStreamWriter, int, QTextTableCellFormat, bool)
+  def tableCellStyleElement(
+      self,
+      writer: QXmlStreamWriter,
+      formatIndex: int,
+      format: QTextTableCellFormat,
+      hasBorder: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextOdfWriter::tableCellStyleElement(QXmlStreamWriter
     &writer, int formatIndex, const QTextTableCellFormat &format, bool
-    hasBorder) const': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'pixelToPoint'.
+    hasBorder) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextodfwriter.html#tableCellStyleElement
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    formatIndex : int
+      Passed on as it is.
+
+    format : QTextTableCellFormat
+      Passed on as a value: Qt reads the C++ QTextTableCellFormat, which
+      stays Python's own.
+
+    hasBorder : bool
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QTextOdfWriter.tableCellStyleElement' has no cute function yet. "
-        "Qt's 'void QTextOdfWriter::tableCellStyleElement(QXmlStreamWriter "
-        "&writer, int formatIndex, const QTextTableCellFormat &format, bool "
-        "hasBorder) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'pixelToPoint'.")
+    #  void QTextOdfWriter::tableCellStyleElement(QXmlStreamWriter &writer,
+    #      int formatIndex, const QTextTableCellFormat &format, bool
+    #      hasBorder) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter21tableCellStyleElementER16QXmlStreamWri'
+        'teriRK20QTextTableCellFormatb',
+        self._addressOf(writer), formatIndex, self._valueOf(format),
+        hasBorder,
+    )
 
   @staticmethod
-  def writeBlockFormat(*__, **_) -> Never:
+  def writeAll(*__, **_) -> Never:
     """
-    Qt's 'void QTextOdfWriter::writeBlockFormat(QXmlStreamWriter &writer,
-    const QTextBlockFormat &format, int formatIndex) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'pixelToPoint'.
-    """
-    raise NotImplementedError(
-        "'QTextOdfWriter.writeBlockFormat' has no cute function yet. Qt's "
-        "'void QTextOdfWriter::writeBlockFormat(QXmlStreamWriter &writer, "
-        "const QTextBlockFormat &format, int formatIndex) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'pixelToPoint'.")
-
-  @staticmethod
-  def writeCharacterFormat(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOdfWriter::writeCharacterFormat(QXmlStreamWriter &writer,
-    const QTextCharFormat &format, int formatIndex) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'pixelToPoint'.
+    Qt's 'bool QTextOdfWriter::writeAll()': Qt's library has no name for it,
+    and its code in Qt's source does not compile apart from its file:
+    incompatible pointer types assigning to 'QOutputStrategy *' from
+    'QZipStreamStrategy *'.
     """
     raise NotImplementedError(
-        "'QTextOdfWriter.writeCharacterFormat' has no cute function yet. "
-        "Qt's 'void QTextOdfWriter::writeCharacterFormat(QXmlStreamWriter "
-        "&writer, const QTextCharFormat &format, int formatIndex) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'pixelToPoint'.")
+        "'QTextOdfWriter.writeAll' has no cute function yet. Qt's 'bool "
+        "QTextOdfWriter::writeAll()': Qt's library has no name for it, and "
+        "its code in Qt's source does not compile apart from its file: "
+        "incompatible pointer types assigning to 'QOutputStrategy *' from "
+        "'QZipStreamStrategy *'.")
 
   @staticmethod
   def writeFormats(*__, **_) -> Never:
@@ -671,50 +863,3 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
         "QTextOdfWriter::writeFormats(QXmlStreamWriter &writer, const "
         "QSet<int> &formatIds) const': names 'QSet<int>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def writeFrameFormat(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOdfWriter::writeFrameFormat(QXmlStreamWriter &writer,
-    const QTextFrameFormat &format, int formatIndex) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'pixelToPoint'.
-    """
-    raise NotImplementedError(
-        "'QTextOdfWriter.writeFrameFormat' has no cute function yet. Qt's "
-        "'void QTextOdfWriter::writeFrameFormat(QXmlStreamWriter &writer, "
-        "const QTextFrameFormat &format, int formatIndex) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'pixelToPoint'.")
-
-  @staticmethod
-  def writeInlineCharacter(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOdfWriter::writeInlineCharacter(QXmlStreamWriter &writer,
-    const QTextFragment &fragment) const': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'probeImageData'.
-    """
-    raise NotImplementedError(
-        "'QTextOdfWriter.writeInlineCharacter' has no cute function yet. "
-        "Qt's 'void QTextOdfWriter::writeInlineCharacter(QXmlStreamWriter "
-        "&writer, const QTextFragment &fragment) const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'probeImageData'.")
-
-  @staticmethod
-  def writeListFormat(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOdfWriter::writeListFormat(QXmlStreamWriter &writer,
-    const QTextListFormat &format, int formatIndex) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'bulletChar'.
-    """
-    raise NotImplementedError(
-        "'QTextOdfWriter.writeListFormat' has no cute function yet. Qt's "
-        "'void QTextOdfWriter::writeListFormat(QXmlStreamWriter &writer, "
-        "const QTextListFormat &format, int formatIndex) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'bulletChar'.")

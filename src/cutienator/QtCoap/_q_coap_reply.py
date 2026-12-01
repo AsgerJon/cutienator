@@ -7,6 +7,7 @@ QCoapReply binding of the Qt C++
 #  QtCoap/qcoapreply.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -47,11 +48,11 @@ class QCoapReply(QIODevice):
   -----------
 
   Every function of Qt's QCoapReply that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'responseCode',
+  call so far, 20 names in all: 'metaObject', 'tr', 'responseCode',
   'message', 'request', 'url', 'method', 'errorReceived', 'isRunning',
   'isFinished', 'isAborted', 'isSuccessful', 'abortRequest', 'finished',
-  'notified', 'error', 'aborted', 'writeData', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'notified', 'error', 'aborted', 'readData', 'writeData', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +63,6 @@ class QCoapReply(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCoapReply::~QCoapReply()': the destructor: Python never removes a
     C++ QCoapReply.
-  - Qt's 'qint64 QCoapReply::readData(char *data, qint64 maxSize)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
   - Qt's 'const QCoapReplyPrivate *QCoapReply::d_func() const': takes in
     Python what 'QCoapReplyPrivate *QCoapReply::d_func()' takes.
 
@@ -141,6 +139,9 @@ class QCoapReply(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoapReply'
+  #  The signals Qt declares in QCoapReply, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('finished', 'notified', 'error', 'aborted')
 
   #  A C++ QCoapReply Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -491,6 +492,33 @@ class QCoapReply(QIODevice):
     self.uglySide.call(
         'ritual_ZN10QCoapReply7abortedERK10QByteArray', self._valueOf(token),
     )
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QCoapReply::readData(char *data, qint64 maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapreply.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QCoapReply::readData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN10QCoapReply8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QCoapReply8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

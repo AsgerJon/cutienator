@@ -15,13 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from . import QtMocConstants
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QMetaEnum, QMetaEnumBuilder, QMetaMethod
   from . import QMetaMethodBuilder, QMetaObject, QMetaProperty
@@ -51,7 +52,7 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObjectBuilder that has a ritual and that Python
-  can call so far, 44 names in all: 'className', 'setClassName',
+  can call so far, 46 names in all: 'className', 'setClassName',
   'superClass', 'setSuperClass', 'flags', 'setFlags', 'methodCount',
   'constructorCount', 'propertyCount', 'enumeratorCount', 'classInfoCount',
   'relatedMetaObjectCount', 'addMethod', 'addSlot', 'addSignal',
@@ -62,24 +63,19 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
   'removeProperty', 'removeEnumerator', 'removeClassInfo',
   'removeRelatedMetaObject', 'indexOfMethod', 'indexOfSignal', 'indexOfSlot',
   'indexOfConstructor', 'indexOfProperty', 'indexOfEnumerator',
-  'indexOfClassInfo', 'toMetaObject'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'indexOfClassInfo', 'staticMetacallFunction', 'setStaticMetacallFunction',
+  'toMetaObject'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QMetaObjectBuilder that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMetaObjectBuilder::~QMetaObjectBuilder()': the destructor: Python
     never removes a C++ QMetaObjectBuilder.
-  - Qt's 'QMetaObjectBuilder::StaticMetacallFunction
-    QMetaObjectBuilder::staticMetacallFunction() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void
-    QMetaObjectBuilder::setStaticMetacallFunction(QMetaObjectBuilder::
-    StaticMetacallFunction value)': takes a type Python has no way to hand
+  - Qt's 'writes the data member QMetaObjectBuilderPrivate *
+    QMetaObjectBuilder::d': a data member of a type Python has no way to hand
     over yet.
-  - Qt's 'reads the data member QMetaObjectBuilderPrivate *
-    QMetaObjectBuilder::d': gives 'QMetaObjectBuilderPrivate', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -97,9 +93,6 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMetaObjectBuilder.
-  - Each name of Qt's QMetaObjectBuilder that has no cute function yet,
-    'setStaticMetacallFunction', 'staticMetacallFunction', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMetaObjectBuilder, each a class in here as
@@ -148,12 +141,28 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaObjectBuilder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetaObjectBuilderPrivate *
+    QMetaObjectBuilder::d'.
+    """
+    #  reads the data member QMetaObjectBuilderPrivate *
+    #      QMetaObjectBuilder::d
+    return self.uglySide.call('ritual_get_18QMetaObjectBuilder1d')
 
   def className(self) -> QByteArray:
     """
@@ -194,7 +203,7 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  def flags(self) -> QtMocConstants.MetaObjectFlags:
+  def flags(self) -> QtMocConstants.MetaObjectFlag:
     """
     Calls Qt's 'MetaObjectFlags QMetaObjectBuilder::flags() const'.
 
@@ -203,11 +212,11 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    QtMocConstants.MetaObjectFlags
+    QtMocConstants.MetaObjectFlag
       The value standing for the combination Qt gave back.
     """
     #  MetaObjectFlags QMetaObjectBuilder::flags() const
-    return QtMocConstants.MetaObjectFlags(self.uglySide.call(
+    return QtMocConstants.MetaObjectFlag(self.uglySide.call(
         'ritual_ZNK18QMetaObjectBuilder5flagsEv',
     ))
 
@@ -510,6 +519,27 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
+  def staticMetacallFunction(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMetaObjectBuilder::StaticMetacallFunction
+    QMetaObjectBuilder::staticMetacallFunction() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectbuilder.html#staticMetacallFunction
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(QObject *, QMetaObject::Call,
+      int, void **)', as a number; None when Qt gave back no address.
+    """
+    #  QMetaObjectBuilder::StaticMetacallFunction
+    #      QMetaObjectBuilder::staticMetacallFunction() const
+    return self.uglySide.call(
+        'ritual_ZNK18QMetaObjectBuilder22staticMetacallFunctionEv',
+    )
+
   def toMetaObject(self) -> Optional[QMetaObject]:
     """
     Calls Qt's 'QMetaObject *QMetaObjectBuilder::toMetaObject() const'.
@@ -580,8 +610,8 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
         self._addressOf(meta, 'QMetaObject'),
     )
 
-  @overload(QtMocConstants.MetaObjectFlags)
-  def setFlags(self, flags: QtMocConstants.MetaObjectFlags) -> None:
+  @overload(QtMocConstants.MetaObjectFlag)
+  def setFlags(self, flags: QtMocConstants.MetaObjectFlag) -> None:
     """
     Calls Qt's 'void QMetaObjectBuilder::setFlags(MetaObjectFlags a0)'.
 
@@ -590,7 +620,7 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    flags : QtMocConstants.MetaObjectFlags
+    flags : QtMocConstants.MetaObjectFlag
       Passed on as its number.
     """
     #  void QMetaObjectBuilder::setFlags(MetaObjectFlags a0)
@@ -598,6 +628,33 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QMetaObjectBuilder8setFlagsE6QFlagsIN14QtMocConstants14'
         'MetaObjectFlagEE',
         flags.value,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def setStaticMetacallFunction(self, value: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QMetaObjectBuilder::setStaticMetacallFunction(QMetaObjectBuilder::
+    StaticMetacallFunction value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectbuilder.html#setStaticMetacallFunction
+
+    Parameters
+    ----------
+
+    value : Optional[int]
+      The address of a 'void (*)(QObject *, QMetaObject::Call, int, void
+      **)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+    """
+    #  void QMetaObjectBuilder::setStaticMetacallFunction(
+    #      QMetaObjectBuilder::StaticMetacallFunction value)
+    self.uglySide.call(
+        'ritual_ZN18QMetaObjectBuilder25setStaticMetacallFunctionEPFvP7QObj'
+        'ectN11QMetaObject4CallEiPPvE',
+        value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1478,31 +1535,3 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QMetaObjectBuilder16indexOfClassInfoERK10QByteArray',
         self._valueOf(name),
     )
-
-  @staticmethod
-  def setStaticMetacallFunction(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QMetaObjectBuilder::setStaticMetacallFunction(QMetaObjectBuilder::
-    StaticMetacallFunction value)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectBuilder.setStaticMetacallFunction' has no cute "
-        "function yet. Qt's 'void "
-        "QMetaObjectBuilder::setStaticMetacallFunction(QMetaObjectBuilder::S"
-        "taticMetacallFunction value)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def staticMetacallFunction(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObjectBuilder::StaticMetacallFunction
-    QMetaObjectBuilder::staticMetacallFunction() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectBuilder.staticMetacallFunction' has no cute function "
-        "yet. Qt's 'QMetaObjectBuilder::StaticMetacallFunction "
-        "QMetaObjectBuilder::staticMetacallFunction() const': gives a type "
-        "Python has no way to take yet.")

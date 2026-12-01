@@ -20,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRect, QSize
   from . import QPixelFormat
@@ -49,10 +49,10 @@ class QPlatformGraphicsBuffer(QObject):
   -----------
 
   Every function of Qt's QPlatformGraphicsBuffer that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'isLocked',
-  'lock', 'unlock', 'bindToTexture', 'bytesPerLine', 'byteCount', 'origin',
-  'size', 'format', 'unlocked', 'doLock', 'doUnlock'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  Python can call so far, 15 names in all: 'metaObject', 'tr', 'isLocked',
+  'lock', 'unlock', 'bindToTexture', 'data', 'bytesPerLine', 'byteCount',
+  'origin', 'size', 'format', 'unlocked', 'doLock', 'doUnlock'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
   QPlatformGraphicsBuffer that Python can read are attributes, 3 in all:
   'm_size', 'm_format', 'm_lock_access'; see the section 'NAMESPACE'.
 
@@ -65,8 +65,6 @@ class QPlatformGraphicsBuffer(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlatformGraphicsBuffer::~QPlatformGraphicsBuffer()': the
     destructor: Python never removes a C++ QPlatformGraphicsBuffer.
-  - Qt's 'const uchar *QPlatformGraphicsBuffer::data() const': gives
-    'unsigned char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -88,9 +86,6 @@ class QPlatformGraphicsBuffer(QObject):
   - Qt tells when it has removed the C++ QPlatformGraphicsBuffer. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformGraphicsBuffer that has no cute function yet,
-    'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformGraphicsBuffer, each a class in here
@@ -175,6 +170,9 @@ class QPlatformGraphicsBuffer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformGraphicsBuffer'
+  #  The signals Qt declares in QPlatformGraphicsBuffer, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('unlocked',)
 
   #  A C++ QPlatformGraphicsBuffer Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -358,6 +356,25 @@ class QPlatformGraphicsBuffer(QObject):
       ritual = (
           'ritual_own_ZNK23QPlatformGraphicsBuffer13bindToTextureERK5QRect')
     return self.uglySide.call(ritual, self._valueOf(rect))
+
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QPlatformGraphicsBuffer::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformgraphicsbuffer.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QPlatformGraphicsBuffer::data() const
+    ritual = 'ritual_ZNK23QPlatformGraphicsBuffer4dataEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QPlatformGraphicsBuffer4dataEv'
+    return self.uglySide.call(ritual)
 
   def bytesPerLine(self) -> int:
     """
@@ -658,18 +675,3 @@ class QPlatformGraphicsBuffer(QObject):
     """
     #  void QPlatformGraphicsBuffer::doUnlock()
     self.uglySide.call('ritual_ZN23QPlatformGraphicsBuffer8doUnlockEv')
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    - Qt's 'const uchar *QPlatformGraphicsBuffer::data() const': gives
-      'unsigned char', which has no cute class yet.
-    - Qt's 'uchar *QPlatformGraphicsBuffer::data()': takes or gives a type
-      that cannot be passed yet: uchar *.
-    """
-    raise NotImplementedError(
-        "'QPlatformGraphicsBuffer.data' has no cute function yet. Qt's "
-        "'const uchar *QPlatformGraphicsBuffer::data() const': gives "
-        "'unsigned char', which has no cute class yet. Qt's 'uchar "
-        "*QPlatformGraphicsBuffer::data()': takes or gives a type that "
-        "cannot be passed yet: uchar *.")

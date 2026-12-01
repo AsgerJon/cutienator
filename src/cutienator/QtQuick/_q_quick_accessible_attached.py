@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtGui import QAccessible
@@ -53,7 +54,7 @@ class QQuickAccessibleAttached(QObject):
   -----------
 
   Every function of Qt's QQuickAccessibleAttached that has a ritual and that
-  Python can call so far, 87 names in all: 'metaObject', 'tr',
+  Python can call so far, 88 names in all: 'metaObject', 'tr',
   'qmlExtendedNamespace', 'checkable', 'set_checkable', 'checked',
   'set_checked', 'editable', 'set_editable', 'expandable', 'set_expandable',
   'expanded', 'set_expanded', 'focusable', 'set_focusable', 'focused',
@@ -67,18 +68,19 @@ class QQuickAccessibleAttached(QObject):
   'labelledBy', 'setLabelledBy', 'setLabelledByInternal', 'labelFor',
   'setLabelFor', 'setLabelForInternal', 'qmlAttachedProperties',
   'attachedProperties', 'property', 'setProperty', 'findAccessible', 'state',
-  'ignored', 'doAction', 'stripHtml', 'setProxying', 'announce',
-  'valueChanged', 'cursorPositionChanged', 'setIgnored', 'roleChanged',
-  'nameChanged', 'descriptionChanged', 'idChanged', 'ignoredChanged',
-  'labelledByChanged', 'labelForChanged', 'pressAction', 'toggleAction',
-  'increaseAction', 'decreaseAction', 'showOnScreenAction', 'scrollUpAction',
-  'scrollDownAction', 'scrollLeftAction', 'scrollRightAction',
-  'previousPageAction', 'nextPageAction', 'findRelation'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickAccessibleAttached that Python can read are attributes, 9 in all:
-  'm_role', 'm_state', 'm_stateExplicitlySet', 'm_name',
-  'm_nameExplicitlySet', 'm_description', 'm_descriptionExplicitlySet',
-  'm_proxying', 'm_id'; see the section 'NAMESPACE'.
+  'ignored', 'doAction', 'availableActions', 'stripHtml', 'setProxying',
+  'announce', 'valueChanged', 'cursorPositionChanged', 'setIgnored',
+  'roleChanged', 'nameChanged', 'descriptionChanged', 'idChanged',
+  'ignoredChanged', 'labelledByChanged', 'labelForChanged', 'pressAction',
+  'toggleAction', 'increaseAction', 'decreaseAction', 'showOnScreenAction',
+  'scrollUpAction', 'scrollDownAction', 'scrollLeftAction',
+  'scrollRightAction', 'previousPageAction', 'nextPageAction',
+  'findRelation'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickAccessibleAttached that Python can read are
+  attributes, 9 in all: 'm_role', 'm_state', 'm_stateExplicitlySet',
+  'm_name', 'm_nameExplicitlySet', 'm_description',
+  'm_descriptionExplicitlySet', 'm_proxying', 'm_id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,8 +97,6 @@ class QQuickAccessibleAttached(QObject):
     one of Qt's own inner workings.
   - Qt's 'QQuickAccessibleAttached::~QQuickAccessibleAttached()': the
     destructor: Python never removes a C++ QQuickAccessibleAttached.
-  - Qt's 'void QQuickAccessibleAttached::availableActions(QStringList
-    *actions) const': names 'QStringList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -119,14 +119,27 @@ class QQuickAccessibleAttached(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickAccessibleAttached that has no cute function yet,
-    'availableActions', 'checkStateMixedChanged', 'checkableChanged',
-    'checkedChanged', 'defaultButtonChanged', 'editableChanged',
-    'expandableChanged', 'expandedChanged', 'focusableChanged',
-    'focusedChanged', 'multiLineChanged', 'passwordEditChanged',
-    'pressedChanged', 'readOnlyChanged', 'searchEditChanged',
-    'selectableChanged', 'selectableTextChanged', 'selectedChanged', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'checkStateMixedChanged', 'checkableChanged', 'checkedChanged',
+    'defaultButtonChanged', 'editableChanged', 'expandableChanged',
+    'expandedChanged', 'focusableChanged', 'focusedChanged',
+    'multiLineChanged', 'passwordEditChanged', 'pressedChanged',
+    'readOnlyChanged', 'searchEditChanged', 'selectableChanged',
+    'selectableTextChanged', 'selectedChanged', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickAccessibleAttached, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAccessibleAttached::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,6 +442,16 @@ class QQuickAccessibleAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAccessibleAttached'
+  #  The signals Qt declares in QQuickAccessibleAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'roleChanged', 'nameChanged', 'descriptionChanged', 'idChanged',
+      'ignoredChanged', 'labelledByChanged', 'labelForChanged',
+      'pressAction', 'toggleAction', 'increaseAction', 'decreaseAction',
+      'showOnScreenAction', 'scrollUpAction', 'scrollDownAction',
+      'scrollLeftAction', 'scrollRightAction', 'previousPageAction',
+      'nextPageAction',
+  )
 
   #  What C++ makes a QQuickAccessibleAttached of, unasked, where a
   #  QQuickAccessibleAttached is taken: the one argument of each constructor
@@ -1792,6 +1815,31 @@ class QQuickAccessibleAttached(QObject):
         actionName,
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def availableActions(self, actions: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickAccessibleAttached::availableActions(QStringList
+    *actions) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickaccessibleattached.html#availableActions
+
+    Parameters
+    ----------
+
+    actions : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QQuickAccessibleAttached::availableActions(QStringList *actions)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK24QQuickAccessibleAttached16availableActionsEP5QListI7QS'
+        'tringE',
+        actions,
+    )
+
   @overload(str)
   @overload(str, QAccessible.AnnouncementPoliteness)
   def announce(
@@ -2052,18 +2100,6 @@ class QQuickAccessibleAttached(QObject):
     self.uglySide.call(
         'ritual_ZN24QQuickAccessibleAttached14nextPageActionEv',
     )
-
-  @staticmethod
-  def availableActions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAccessibleAttached::availableActions(QStringList
-    *actions) const': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAccessibleAttached.availableActions' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickAccessibleAttached::availableActions(QStringList *actions) "
-        "const': names 'QStringList', which has no cute class yet.")
 
   @staticmethod
   def checkStateMixedChanged(*__, **_) -> Never:

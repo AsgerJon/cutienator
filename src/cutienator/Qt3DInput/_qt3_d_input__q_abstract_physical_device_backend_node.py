@@ -44,27 +44,18 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAbstractPhysicalDeviceBackendNode that
-  has a ritual and that Python can call so far, 7 names in all: 'cleanup',
+  has a ritual and that Python can call so far, 8 names in all: 'cleanup',
   'syncFromFrontEnd', 'setInputAspect', 'inputAspect', 'processedAxisValue',
-  'axisValue', 'isButtonPressed'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'axisValue', 'isButtonPressed', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Qt3DInput::QAbstractPhysicalDeviceBackendNode::
-    QAbstractPhysicalDeviceBackendNode(
-    QAbstractPhysicalDeviceBackendNodePrivate &dd)': names
-    'Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate', which has no cute
-    class yet.
-  - Qt's 'QAbstractPhysicalDeviceBackendNodePrivate
-    *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func()': gives
-    'Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate', which has no cute
-    class yet.
   - Qt's 'const QAbstractPhysicalDeviceBackendNodePrivate
-    *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func() const': gives
-    'Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate', which has no cute
-    class yet.
+    *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func() const': takes in
+    Python what 'QAbstractPhysicalDeviceBackendNodePrivate
+    *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func()' takes.
 
   What to expect
   --------------
@@ -91,6 +82,16 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAbstractPhysicalDeviceBackendNode'
+
+  #  What C++ makes a Qt3DInput::QAbstractPhysicalDeviceBackendNode of,
+  #  unasked, where a Qt3DInput::QAbstractPhysicalDeviceBackendNode is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  Qt3DInput::QAbstractPhysicalDeviceBackendNode is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = (
+      'Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate',
+  )
 
   #  A C++ Qt3DInput::QAbstractPhysicalDeviceBackendNode Python makes is of a
   #  C++ class of ours, in which Python can take functions over. This ritual
@@ -278,6 +279,38 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
             mode.value,
         ))
 
+  @overload(WAIT['Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate'])
+  def __init__(
+      self,
+      dd: Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractPhysicalDeviceBackendNode::
+    QAbstractPhysicalDeviceBackendNode(
+    QAbstractPhysicalDeviceBackendNodePrivate &dd)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevicebackendnode.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DInput::QAbstractPhysicalDeviceBackendNode::
+    #      QAbstractPhysicalDeviceBackendNode(
+    #      QAbstractPhysicalDeviceBackendNodePrivate &dd)
+    self._noteCreation(
+        QAbstractPhysicalDeviceBackendNode, lambda: Rituals.call(
+            'ritual_ZN9Qt3DInput34QAbstractPhysicalDeviceBackendNodeC1ERNS_'
+            '41QAbstractPhysicalDeviceBackendNodePrivateE',
+            self._addressOf(dd),
+        ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,3 +408,27 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
         'AxisValueEi',
         axisIdentifier,
     )
+
+  def d_func(
+      self,
+  ) -> Optional[Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate]:
+    """
+    Calls Qt's 'QAbstractPhysicalDeviceBackendNodePrivate
+    *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevicebackendnode.html
+
+    Returns
+    -------
+
+    Optional[Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QAbstractPhysicalDeviceBackendNodePrivate
+    #      *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN9Qt3DInput34QAbstractPhysicalDeviceBackendNode6d_funcEv',
+    )
+    return Qt3DInput.QAbstractPhysicalDeviceBackendNodePrivate._cuteAt(address)

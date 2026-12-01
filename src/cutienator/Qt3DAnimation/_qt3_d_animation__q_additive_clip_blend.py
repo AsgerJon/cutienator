@@ -137,6 +137,11 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAdditiveClipBlend'
+  #  The signals Qt declares in Qt3DAnimation::QAdditiveClipBlend, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'additiveFactorChanged', 'baseClipChanged', 'additiveClipChanged',
+  )
 
   #  A C++ Qt3DAnimation::QAdditiveClipBlend Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one

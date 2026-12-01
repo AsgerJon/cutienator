@@ -149,6 +149,12 @@ class QQuickCustomAffector(QQuickParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCustomAffector'
+  #  The signals Qt declares in QQuickCustomAffector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'affectParticles', 'positionChanged', 'velocityChanged',
+      'accelerationChanged', 'relativeChanged',
+  )
 
   #  Fallback Variables
 

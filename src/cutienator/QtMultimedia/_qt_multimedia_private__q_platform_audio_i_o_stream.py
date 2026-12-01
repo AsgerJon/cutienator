@@ -13,6 +13,7 @@ QtMultimediaPrivate::QPlatformAudioIOStream binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,11 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
@@ -35,12 +40,13 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::QPlatformAudioIOStream that has
-  a ritual and that Python can call so far, 4 names in all: 'setVolume',
-  'volume', 'ringbufferSizeInBytes', 'requestStop'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QtMultimediaPrivate::QPlatformAudioIOStream that
-  Python can read are attributes, 2 in all: 'm_audioDevice', 'm_format'; see
-  the section 'NAMESPACE'.
+  a ritual and that Python can call so far, 5 names in all: 'setVolume',
+  'volume', 'prepareRingbuffer', 'ringbufferSizeInBytes', 'requestStop'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's
+  QtMultimediaPrivate::QPlatformAudioIOStream that Python can read are
+  attributes, 2 in all: 'm_audioDevice', 'm_format'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,29 +55,32 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': names 'std::optional<int>', which has no cute class yet.
+    &a2)': names the enum 'QtMultimediaPrivate::NativePeriodFrames', whose
+    class cannot be named here.
   - Qt's 'qsizetype
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': names 'std::optional<int>', which has no cute class yet.
+    &a2)': names the enum 'QtMultimediaPrivate::NativePeriodFrames', whose
+    class cannot be named here.
   - Qt's
     'QtMultimediaPrivate::QPlatformAudioIOStream::QPlatformAudioIOStream(
     QAudioDevice m_audioDevice, QAudioFormat m_format, std::optional<int>
     ringbufferSize, std::optional<NativePeriodFrames> nativePeriodFrames,
-    float volume)': takes a type Python has no way to hand over yet.
+    float volume)': names the enum 'QtMultimediaPrivate::NativePeriodFrames',
+    whose class cannot be named here.
   - Qt's
     'QtMultimediaPrivate::QPlatformAudioIOStream::~QPlatformAudioIOStream()':
     the destructor: Python never removes a C++
     QtMultimediaPrivate::QPlatformAudioIOStream.
-  - Qt's 'void
-    QtMultimediaPrivate::QPlatformAudioIOStream::prepareRingbuffer(std::
-    optional<int> ringbufferSize)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'bool
     QtMultimediaPrivate::QPlatformAudioIOStream::isStopRequested(std::
     memory_order memory_order) const': takes a type Python has no way to hand
     over yet.
+  - Qt's 'reads the data member const std::optional<NativePeriodFrames>
+    QtMultimediaPrivate::QPlatformAudioIOStream::m_nativePeriodFrames': gives
+    the enum 'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be
+    named here.
 
   What has no ritual
   ------------------
@@ -91,9 +100,8 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QtMultimediaPrivate::QPlatformAudioIOStream.
   - Each name of Qt's QtMultimediaPrivate::QPlatformAudioIOStream that has no
     cute function yet, '__init__', 'inferRingbufferBytes',
-    'inferRingbufferFrames', 'isStopRequested', 'prepareRingbuffer',
-    'visitRingbuffer', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'inferRingbufferFrames', 'isStopRequested', 'visitRingbuffer', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QtMultimediaPrivate::QPlatformAudioIOStream,
@@ -228,7 +236,8 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     'QtMultimediaPrivate::QPlatformAudioIOStream::QPlatformAudioIOStream(
     QAudioDevice m_audioDevice, QAudioFormat m_format, std::optional<int>
     ringbufferSize, std::optional<NativePeriodFrames> nativePeriodFrames,
-    float volume)': takes a type Python has no way to hand over yet.
+    float volume)': names the enum 'QtMultimediaPrivate::NativePeriodFrames',
+    whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QPlatformAudioIOStream.__init__' has no cute "
@@ -237,7 +246,9 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
         "m(QAudioDevice m_audioDevice, QAudioFormat m_format, "
         "std::optional<int> ringbufferSize, "
         "std::optional<NativePeriodFrames> nativePeriodFrames, float "
-        "volume)': takes a type Python has no way to hand over yet.")
+        "volume)': names the enum "
+        "'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be "
+        "named here.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +269,33 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  @overload(NoneType)
+  def prepareRingbuffer(self, ringbufferSize: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QtMultimediaPrivate::QPlatformAudioIOStream::prepareRingbuffer(std::
+    optional<int> ringbufferSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qplatformaudioiostream.html
+
+    Parameters
+    ----------
+
+    ringbufferSize : Optional[int]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QtMultimediaPrivate::QPlatformAudioIOStream::prepareRingbuffer(
+    #      std::optional<int> ringbufferSize)
+    ringbufferSize = self._memoryOf(
+        None if ringbufferSize is None else [ringbufferSize], ctypes.c_longlong)
+    self.uglySide.call(
+        'ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStream17prepareRin'
+        'gbufferESt8optionalIiE',
+        ringbufferSize[0],
+    )
 
   def ringbufferSizeInBytes(self) -> int:
     """
@@ -295,7 +333,8 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': names 'std::optional<int>', which has no cute class yet.
+    &a2)': names the enum 'QtMultimediaPrivate::NativePeriodFrames', whose
+    class cannot be named here.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QPlatformAudioIOStream.inferRingbufferBytes' "
@@ -303,8 +342,9 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
         "QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(c"
         "onst std::optional<int> &ringbufferSize, const "
         "std::optional<NativePeriodFrames> &nativePeriodFrames, const "
-        "QAudioFormat &a2)': names 'std::optional<int>', which has no cute "
-        "class yet.")
+        "QAudioFormat &a2)': names the enum "
+        "'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be "
+        "named here.")
 
   @staticmethod
   def inferRingbufferFrames(*__, **_) -> Never:
@@ -313,7 +353,8 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': names 'std::optional<int>', which has no cute class yet.
+    &a2)': names the enum 'QtMultimediaPrivate::NativePeriodFrames', whose
+    class cannot be named here.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QPlatformAudioIOStream.inferRingbufferFrames' "
@@ -321,8 +362,9 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
         "QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames("
         "const std::optional<int> &ringbufferSize, const "
         "std::optional<NativePeriodFrames> &nativePeriodFrames, const "
-        "QAudioFormat &a2)': names 'std::optional<int>', which has no cute "
-        "class yet.")
+        "QAudioFormat &a2)': names the enum "
+        "'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be "
+        "named here.")
 
   @staticmethod
   def isStopRequested(*__, **_) -> Never:
@@ -338,21 +380,6 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
         "QtMultimediaPrivate::QPlatformAudioIOStream::isStopRequested(std::m"
         "emory_order memory_order) const': takes a type Python has no way "
         "to hand over yet.")
-
-  @staticmethod
-  def prepareRingbuffer(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QtMultimediaPrivate::QPlatformAudioIOStream::prepareRingbuffer(std::
-    optional<int> ringbufferSize)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.QPlatformAudioIOStream.prepareRingbuffer' has "
-        "no cute function yet. Qt's 'void "
-        "QtMultimediaPrivate::QPlatformAudioIOStream::prepareRingbuffer(std:"
-        ":optional<int> ringbufferSize)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def visitRingbuffer(*__, **_) -> Never:

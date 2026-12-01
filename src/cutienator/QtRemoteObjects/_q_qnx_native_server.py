@@ -39,10 +39,10 @@ class QQnxNativeServer(QObject):
   -----------
 
   Every function of Qt's QQnxNativeServer that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'newConnection',
-  'close', 'hasPendingConnections', 'isListening', 'listen', 'serverName',
-  'waitForNewConnection', 'onSourceClosed'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
+  'newConnection', 'close', 'hasPendingConnections', 'isListening', 'listen',
+  'serverName', 'waitForNewConnection', 'onSourceClosed'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +51,9 @@ class QQnxNativeServer(QObject):
     own inner workings.
   - Qt's 'int QQnxNativeServer::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQnxNativeServerPrivate *QQnxNativeServer::d_func()': gives
-    'QQnxNativeServerPrivate', which has no cute class yet.
   - Qt's 'const QQnxNativeServerPrivate *QQnxNativeServer::d_func() const':
-    gives 'QQnxNativeServerPrivate', which has no cute class yet.
+    takes in Python what 'QQnxNativeServerPrivate
+    *QQnxNativeServer::d_func()' takes.
   - Qt's 'QQnxNativeServer::~QQnxNativeServer()': the destructor: Python
     never removes a C++ QQnxNativeServer.
   - Qt's 'QSharedPointer<QIOQnxSource>
@@ -139,6 +138,9 @@ class QQnxNativeServer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQnxNativeServer'
+  #  The signals Qt declares in QQnxNativeServer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('newConnection',)
 
   #  A C++ QQnxNativeServer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -273,6 +275,22 @@ class QQnxNativeServer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQnxNativeServerPrivate *QQnxNativeServer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqnxnativeserver.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQnxNativeServerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQnxNativeServerPrivate *QQnxNativeServer::d_func()
+    return self.uglySide.call('ritual_ZN16QQnxNativeServer6d_funcEv')
 
   def newConnection(self) -> None:
     """

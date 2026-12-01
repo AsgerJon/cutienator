@@ -23,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QDeadlineTimer
 else:
@@ -42,12 +42,12 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QReadWriteLockPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'unlock', 'recursiveLockForWrite',
-  'recursiveLockForRead'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QReadWriteLockPrivate that Python can
-  read are attributes, 6 in all: 'readerCount', 'writerCount',
-  'waitingReaders', 'waitingWriters', 'recursive', 'id'; see the section
-  'NAMESPACE'.
+  Python can call so far, 5 names in all: 'unlock', 'recursiveLockForWrite',
+  'recursiveLockForRead', 'recursiveUnlock', 'describeState'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QReadWriteLockPrivate that Python can read are attributes, 7 in all:
+  'readerCount', 'writerCount', 'waitingReaders', 'waitingWriters',
+  'recursive', 'id', 'currentWriter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,16 +60,14 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     QReadWriteLockPrivate::lockForRead(std::unique_lock<std::mutex> &lock,
     QDeadlineTimer timeout)': names 'std::unique_lock<std::mutex>', which has
     no cute class yet.
-  - Qt's 'quintptr QReadWriteLockPrivate::describeState(void *dd)': names
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member Qt::HANDLE
-    QReadWriteLockPrivate::currentWriter': gives 'void', which has no cute
-    class yet.
+  - Qt's 'writes the data member Qt::HANDLE
+    QReadWriteLockPrivate::currentWriter': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 a template.
 
   What to expect
@@ -84,9 +82,9 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QReadWriteLockPrivate.
   - Each name of Qt's QReadWriteLockPrivate that has no cute function yet,
-    'allocate', 'describeState', 'lockForRead', 'lockForWrite',
-    'recursiveUnlock', 'release', 'waitConditionWait', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'allocate', 'lockForRead', 'lockForWrite', 'release',
+    'waitConditionWait', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QReadWriteLockPrivate, each a class in here
@@ -107,8 +105,8 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QReadWriteLockPrivate::Reader yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QReadWriteLockPrivate::Reader that Python can read are attributes, 1 in
-    all: 'recursionLevel'; see the section 'NAMESPACE'.
+    QReadWriteLockPrivate::Reader that Python can read are attributes, 2 in
+    all: 'handle', 'recursionLevel'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -116,9 +114,9 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     - Qt's 'QReadWriteLockPrivate::Reader::~Reader()': the destructor: Python
       removes its C++ QReadWriteLockPrivate::Reader by it, and has no other
       use for it.
-    - Qt's 'reads the data member Qt::HANDLE
-      QReadWriteLockPrivate::Reader::handle': gives 'void', which has no cute
-      class yet.
+    - Qt's 'writes the data member Qt::HANDLE
+      QReadWriteLockPrivate::Reader::handle': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -162,6 +160,7 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    handle = Field()
     recursionLevel = Field()
 
     #  Virtual Variables
@@ -169,6 +168,18 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @handle.GET
+    def _getHandle(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'Qt::HANDLE
+      QReadWriteLockPrivate::Reader::handle'.
+      """
+      #  reads the data member Qt::HANDLE
+      #      QReadWriteLockPrivate::Reader::handle
+      return self.uglySide.call(
+          'ritual_get_21QReadWriteLockPrivate6Reader6handle',
+      )
 
     @recursionLevel.GET
     def _getRecursionLevel(self) -> int:
@@ -289,6 +300,31 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(object)
+  def describeState(dd: object) -> int:
+    """
+    Calls Qt's 'quintptr QReadWriteLockPrivate::describeState(void *dd)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qreadwritelockprivate.html#describeState
+
+    Parameters
+    ----------
+
+    dd : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  quintptr QReadWriteLockPrivate::describeState(void *dd)
+    dd = CuteMixin._memoryOf(dd, None, True)
+    return Rituals.call(
+        'ritual_ZN21QReadWriteLockPrivate13describeStateEPv', dd[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,6 +349,7 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
   waitingWriters = Field()
   recursive = Field()
   id = Field()
+  currentWriter = Field()
 
   #  Virtual Variables
 
@@ -375,6 +412,16 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QReadWriteLockPrivate::id
     return self.uglySide.call('ritual_get_21QReadWriteLockPrivate2id')
+
+  @currentWriter.GET
+  def _getCurrentWriter(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE QReadWriteLockPrivate::currentWriter'.
+    """
+    #  reads the data member Qt::HANDLE QReadWriteLockPrivate::currentWriter
+    return self.uglySide.call(
+        'ritual_get_21QReadWriteLockPrivate13currentWriter',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,6 +601,16 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
         self._valueOf(timeout),
     )
 
+  def recursiveUnlock(self) -> None:
+    """
+    Calls Qt's 'void QReadWriteLockPrivate::recursiveUnlock()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qreadwritelockprivate.html#recursiveUnlock
+    """
+    #  void QReadWriteLockPrivate::recursiveUnlock()
+    self.uglySide.call('ritual_ZN21QReadWriteLockPrivate15recursiveUnlockEv')
+
   @staticmethod
   def allocate(*__, **_) -> Never:
     """
@@ -567,17 +624,6 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'qrwl_freelist'.")
-
-  @staticmethod
-  def describeState(*__, **_) -> Never:
-    """
-    Qt's 'quintptr QReadWriteLockPrivate::describeState(void *dd)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QReadWriteLockPrivate.describeState' has no cute function yet. "
-        "Qt's 'quintptr QReadWriteLockPrivate::describeState(void *dd)': "
-        "names 'void', which has no cute class yet.")
 
   @staticmethod
   def lockForRead(*__, **_) -> Never:
@@ -608,19 +654,6 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
         "QReadWriteLockPrivate::lockForWrite(std::unique_lock<std::mutex> "
         "&lock, QDeadlineTimer timeout)': names "
         "'std::unique_lock<std::mutex>', which has no cute class yet.")
-
-  @staticmethod
-  def recursiveUnlock(*__, **_) -> Never:
-    """
-    Qt's 'void QReadWriteLockPrivate::recursiveUnlock()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'handleEquals'.
-    """
-    raise NotImplementedError(
-        "'QReadWriteLockPrivate.recursiveUnlock' has no cute function yet. "
-        "Qt's 'void QReadWriteLockPrivate::recursiveUnlock()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'handleEquals'.")
 
   @staticmethod
   def release(*__, **_) -> Never:

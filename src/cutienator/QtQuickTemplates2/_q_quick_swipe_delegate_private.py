@@ -20,10 +20,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQuickItemDelegatePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from ..QtGui import QMouseEvent, QPalette
@@ -36,6 +37,7 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPointF = WAIT['QPointF']
   QQuickItem = WAIT['QQuickItem']
+  QQuickSwipeDelegate = WAIT['QQuickSwipeDelegate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,12 +57,13 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   -----------
 
   Every function of Qt's QQuickSwipeDelegatePrivate that has a ritual and
-  that Python can call so far, 6 names in all: 'q_func', 'forwardMouseEvent',
-  'getPressedItem', 'resizeContent', 'resizeBackground', 'defaultPalette'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QQuickSwipeDelegatePrivate
-  that Python can read are attributes, 1 in all: 'pressedItem'; see the
-  section 'NAMESPACE'.
+  that Python can call so far, 10 names in all: 'q_func',
+  'handleMousePressEvent', 'handleMouseMoveEvent', 'handleMouseReleaseEvent',
+  'forwardMouseEvent', 'attachedObjectsSetPressed', 'getPressedItem',
+  'resizeContent', 'resizeBackground', 'defaultPalette'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickSwipeDelegatePrivate that Python can read are attributes, 1 in all:
+  'pressedItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,13 +71,6 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   - Qt's 'const QQuickSwipeDelegate *QQuickSwipeDelegatePrivate::q_func()
     const': takes in Python what 'QQuickSwipeDelegate
     *QQuickSwipeDelegatePrivate::q_func()' takes.
-
-  What has no ritual
-  ------------------
-
-  5 of the 12 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QQuickSwipeDelegatePrivate.
 
   What to expect
   --------------
@@ -87,10 +83,6 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickSwipeDelegatePrivate.
-  - Each name of Qt's QQuickSwipeDelegatePrivate that has no cute function
-    yet, '__init__', 'attachedObjectsSetPressed', 'handleMouseMoveEvent',
-    'handleMousePressEvent', 'handleMouseReleaseEvent', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +96,13 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSwipeDelegatePrivate'
+
+  #  What C++ makes a QQuickSwipeDelegatePrivate of, unasked, where a
+  #  QQuickSwipeDelegatePrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickSwipeDelegatePrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickSwipeDelegate',)
 
   #  A C++ QQuickSwipeDelegatePrivate Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -241,22 +240,30 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickSwipeDelegate)
+  @overload(NoneType)
+  def __init__(self, control: Optional[QQuickSwipeDelegate]) -> None:
     """
-    Qt's 'QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(
-    QQuickSwipeDelegate *control)': leans on
-    'QQuickSwipeDelegatePrivate::resizeContent()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(
+    QQuickSwipeDelegate *control)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswipedelegateprivate.html
+
+    Parameters
+    ----------
+
+    control : Optional[QQuickSwipeDelegate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickSwipeDelegatePrivate.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(QQuickSwipe"
-        "Delegate *control)': leans on "
-        "'QQuickSwipeDelegatePrivate::resizeContent()', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+    #  QQuickSwipeDelegatePrivate::QQuickSwipeDelegatePrivate(
+    #      QQuickSwipeDelegate *control)
+    self._noteCreation(QQuickSwipeDelegatePrivate, lambda: Rituals.call(
+        'ritual_ZN26QQuickSwipeDelegatePrivateC1EP19QQuickSwipeDelegate',
+        self._addressOf(control),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,6 +305,114 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
     )
     from . import QQuickSwipeDelegate
     return QQuickSwipeDelegate._cuteAt(address)
+
+  @overload(QQuickItem, QMouseEvent)
+  @overload(QQuickItem, NoneType)
+  @overload(NoneType, QMouseEvent)
+  @overload(NoneType, NoneType)
+  def handleMousePressEvent(
+      self,
+      item: Optional[QQuickItem],
+      event: Optional[QMouseEvent],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickSwipeDelegatePrivate::handleMousePressEvent(QQuickItem *item,
+    QMouseEvent *event)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswipedelegateprivate.html
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    event : Optional[QMouseEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickSwipeDelegatePrivate::handleMousePressEvent(QQuickItem
+    #      *item, QMouseEvent *event)
+    return self.uglySide.call(
+        'ritual_ZN26QQuickSwipeDelegatePrivate21handleMousePressEventEP10QQ'
+        'uickItemP11QMouseEvent',
+        self._addressOf(item), self._addressOf(event),
+    )
+
+  @overload(QQuickItem, QMouseEvent)
+  @overload(QQuickItem, NoneType)
+  @overload(NoneType, QMouseEvent)
+  @overload(NoneType, NoneType)
+  def handleMouseMoveEvent(
+      self,
+      item: Optional[QQuickItem],
+      event: Optional[QMouseEvent],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickSwipeDelegatePrivate::handleMouseMoveEvent(QQuickItem *item,
+    QMouseEvent *event)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswipedelegateprivate.html
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    event : Optional[QMouseEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickSwipeDelegatePrivate::handleMouseMoveEvent(QQuickItem
+    #      *item, QMouseEvent *event)
+    return self.uglySide.call(
+        'ritual_ZN26QQuickSwipeDelegatePrivate20handleMouseMoveEventEP10QQu'
+        'ickItemP11QMouseEvent',
+        self._addressOf(item), self._addressOf(event),
+    )
+
+  @overload(QQuickItem, QMouseEvent)
+  @overload(QQuickItem, NoneType)
+  @overload(NoneType, QMouseEvent)
+  @overload(NoneType, NoneType)
+  def handleMouseReleaseEvent(
+      self,
+      item: Optional[QQuickItem],
+      event: Optional[QMouseEvent],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickSwipeDelegatePrivate::handleMouseReleaseEvent(QQuickItem *item,
+    QMouseEvent *event)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswipedelegateprivate.html
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    event : Optional[QMouseEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickSwipeDelegatePrivate::handleMouseReleaseEvent(QQuickItem
+    #      *item, QMouseEvent *event)
+    return self.uglySide.call(
+        'ritual_ZN26QQuickSwipeDelegatePrivate23handleMouseReleaseEventEP10'
+        'QQuickItemP11QMouseEvent',
+        self._addressOf(item), self._addressOf(event),
+    )
 
   @overload(QMouseEvent, QQuickItem, QPointF)
   @overload(QMouseEvent, NoneType, QPointF)
@@ -341,6 +456,51 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
         self._valueOf(localPos, 'QPointF'),
     )
 
+  @overload(QQuickItem, QPointF, bool)
+  @overload(NoneType, QPointF, bool)
+  @overload(QQuickItem, QPointF, bool, bool)
+  @overload(NoneType, QPointF, bool, bool)
+  def attachedObjectsSetPressed(
+      self,
+      item: Optional[QQuickItem],
+      scenePos: QPointF,
+      pressed: bool,
+      cancel: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickSwipeDelegatePrivate::attachedObjectsSetPressed(QQuickItem *item,
+    QPointF scenePos, bool pressed, bool cancel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswipedelegateprivate.html
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    scenePos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    pressed : bool
+      Passed on as it is.
+
+    cancel : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  bool QQuickSwipeDelegatePrivate::attachedObjectsSetPressed(QQuickItem
+    #      *item, QPointF scenePos, bool pressed, bool cancel)
+    return self.uglySide.call(
+        'ritual_ZN26QQuickSwipeDelegatePrivate25attachedObjectsSetPressedEP'
+        '10QQuickItem7QPointFbb',
+        self._addressOf(item), self._valueOf(scenePos, 'QPointF'), pressed,
+        cancel,
+    )
+
   def resizeContent(self) -> None:
     """
     Calls Qt's 'void QQuickSwipeDelegatePrivate::resizeContent()'.
@@ -349,9 +509,10 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
     https://doc.qt.io/qt-6/qquickswipedelegateprivate.html#resizeContent
     """
     #  void QQuickSwipeDelegatePrivate::resizeContent()
-    self.uglySide.call(
-        'ritual_ZN26QQuickSwipeDelegatePrivate13resizeContentEv',
-    )
+    ritual = 'ritual_ZN26QQuickSwipeDelegatePrivate13resizeContentEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN26QQuickSwipeDelegatePrivate13resizeContentEv'
+    self.uglySide.call(ritual)
 
   def resizeBackground(self) -> None:
     """
@@ -366,70 +527,3 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
       ritual = (
           'ritual_own_ZN26QQuickSwipeDelegatePrivate16resizeBackgroundEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def attachedObjectsSetPressed(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQuickSwipeDelegatePrivate::attachedObjectsSetPressed(QQuickItem *item,
-    QPointF scenePos, bool pressed, bool cancel)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'attached'.
-    """
-    raise NotImplementedError(
-        "'QQuickSwipeDelegatePrivate.attachedObjectsSetPressed' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickSwipeDelegatePrivate::attachedObjectsSetPressed(QQuickItem "
-        "*item, QPointF scenePos, bool pressed, bool cancel)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'attached'.")
-
-  @staticmethod
-  def handleMouseMoveEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickSwipeDelegatePrivate::handleMouseMoveEvent(QQuickItem
-    *item, QMouseEvent *event)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: incomplete type
-    'QQuickSwipePrivate' named in nested name specifier.
-    """
-    raise NotImplementedError(
-        "'QQuickSwipeDelegatePrivate.handleMouseMoveEvent' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickSwipeDelegatePrivate::handleMouseMoveEvent(QQuickItem *item, "
-        "QMouseEvent *event)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: "
-        "incomplete type 'QQuickSwipePrivate' named in nested name "
-        "specifier.")
-
-  @staticmethod
-  def handleMousePressEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickSwipeDelegatePrivate::handleMousePressEvent(QQuickItem
-    *item, QMouseEvent *event)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: member access
-    into incomplete type 'QQuickSwipePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickSwipeDelegatePrivate.handleMousePressEvent' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickSwipeDelegatePrivate::handleMousePressEvent(QQuickItem "
-        "*item, QMouseEvent *event)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QQuickSwipePrivate'.")
-
-  @staticmethod
-  def handleMouseReleaseEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickSwipeDelegatePrivate::handleMouseReleaseEvent(QQuickItem
-    *item, QMouseEvent *event)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: incomplete type
-    'QQuickSwipePrivate' named in nested name specifier.
-    """
-    raise NotImplementedError(
-        "'QQuickSwipeDelegatePrivate.handleMouseReleaseEvent' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickSwipeDelegatePrivate::handleMouseReleaseEvent(QQuickItem "
-        "*item, QMouseEvent *event)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "incomplete type 'QQuickSwipePrivate' named in nested name "
-        "specifier.")

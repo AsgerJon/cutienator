@@ -104,6 +104,9 @@ class NewPromotedClassPanel(QGroupBox):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::NewPromotedClassPanel'
+  #  The signals Qt declares in qdesigner_internal::NewPromotedClassPanel, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('newPromotedClass',)
 
   #  Fallback Variables
 

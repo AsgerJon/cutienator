@@ -203,6 +203,14 @@ class QGeoMap(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoMap'
+  #  The signals Qt declares in QGeoMap, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'cameraDataChanged', 'sgNodeChanged', 'activeMapTypeChanged',
+      'cameraCapabilitiesChanged', 'copyrightsImageChanged',
+      'copyrightsChanged', 'copyrightsStyleSheetChanged',
+      'visibleAreaChanged',
+  )
 
   #  What C++ makes a QGeoMap of, unasked, where a QGeoMap is taken: the one
   #  argument of each constructor Qt does not declare 'explicit'. A call

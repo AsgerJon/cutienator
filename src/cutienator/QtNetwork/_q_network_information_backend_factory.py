@@ -23,7 +23,7 @@ from ..QtCore import QObject
 from . import QNetworkInformation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QNetworkInformationBackend
@@ -47,8 +47,8 @@ class QNetworkInformationBackendFactory(QObject):
 
   Every function of Qt's QNetworkInformationBackendFactory that has a ritual
   and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'name', 'create', 'featuresSupported'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'name', 'create', 'featuresSupported'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,7 @@ class QNetworkInformationBackendFactory(QObject):
   What has no ritual
   ------------------
 
-  7 of the 15 functions Qt declares: 4 forbidden; 2 not a gap; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open.
+  6 of the 15 functions Qt declares: 4 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QNetworkInformationBackendFactory(QObject):
   - Qt tells when it has removed the C++ QNetworkInformationBackendFactory.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QNetworkInformationBackendFactory that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,22 +147,6 @@ class QNetworkInformationBackendFactory(QObject):
   __take_ritual__ = 'ritual_take_QNetworkInformationBackendFactory'
 
   #  The functions Qt calls itself that QNetworkInformationBackendFactory is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'create': (
-          'QNetworkInformationBackend '
-          '*QNetworkInformationBackendFactory::create(Features) const',
-      ),
-      'featuresSupported': (
-          'Features QNetworkInformationBackendFactory::featuresSupported() '
-          'const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QNetworkInformationBackendFactory is
   #  the first to declare. A class of a program built on it can write one
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
@@ -175,6 +154,19 @@ class QNetworkInformationBackendFactory(QObject):
       'name': (
           ('_ZNK33QNetworkInformationBackendFactory4nameEv',
            ('address', 'text', ''),
+           ()),
+      ),
+      'create': (
+          ('_ZNK33QNetworkInformationBackendFactory6createE6QFlagsIN19QNetw'
+           'orkInformation7FeatureEE',
+           ('address', 'address', 'QtNetwork:QNetworkInformationBackend'),
+           (
+               ('int', 'flags', 'QtNetwork:QNetworkInformation.Feature'),
+           )),
+      ),
+      'featuresSupported': (
+          ('_ZNK33QNetworkInformationBackendFactory17featuresSupportedEv',
+           ('int', 'flags', 'QtNetwork:QNetworkInformation.Feature'),
            ()),
       ),
   }
@@ -304,20 +296,21 @@ class QNetworkInformationBackendFactory(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
-    'QNetworkInformationBackendFactory::QNetworkInformationBackendFactory()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QNetworkInformationBackendFactory::QNetworkInformationBackendFactory()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkinformationbackendfactory.html
     """
-    raise NotImplementedError(
-        "'QNetworkInformationBackendFactory.__init__' has no cute function "
-        "yet. Qt's "
-        "'QNetworkInformationBackendFactory::QNetworkInformationBackendFacto"
-        "ry()': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+    #  QNetworkInformationBackendFactory::QNetworkInformationBackendFactory()
+    self._noteCreation(
+        QNetworkInformationBackendFactory, lambda: Rituals.call(
+            'ritual_ZN33QNetworkInformationBackendFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

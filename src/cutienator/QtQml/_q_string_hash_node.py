@@ -26,7 +26,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QHashedCStringRef, QHashedString, QHashedStringRef
 else:
@@ -55,22 +55,20 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringHashNode that has a ritual and that Python
-  can call so far, 6 names in all: 'key', 'isQString', 'setQString', 'size',
-  'cStrData', 'equals'. It can be made from Python, in 4 ways; see
-  '__init__'. The data members of Qt's QStringHashNode that Python can read
-  are attributes, 3 in all: 'length', 'hash', 'symbolId'; see the section
-  'NAMESPACE'.
+  can call so far, 7 names in all: 'key', 'isQString', 'setQString', 'size',
+  'cStrData', 'utf16Data', 'equals'. It can be made from Python, in 4 ways;
+  see '__init__'. The data members of Qt's QStringHashNode that Python can
+  read are attributes, 4 in all: 'length', 'hash', 'symbolId', 'arrayData';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QStringHashNode::~QStringHashNode()': the destructor: Python
     removes its C++ QStringHashNode by it, and has no other use for it.
-  - Qt's 'const char16_t *QStringHashNode::utf16Data() const': gives
-    'unsigned short', which has no cute class yet.
-  - Qt's 'reads the data member QTypedArrayData<char16_t> *
-    QStringHashNode::arrayData': gives 'QTypedArrayData<char16_t>', which has
-    no cute class yet.
+  - Qt's 'writes the data member QTypedArrayData<char16_t> *
+    QStringHashNode::arrayData': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QStringHashNode back gives a copy the ritual made for
     Python, in a new cute QStringHashNode.
-  - Each name of Qt's QStringHashNode that has no cute function yet,
-    'utf16Data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QStringHashNode, each a class in here as in
@@ -136,6 +131,7 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   length = Field()
   hash = Field()
   symbolId = Field()
+  arrayData = Field()
 
   #  Virtual Variables
 
@@ -166,6 +162,16 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quint32 QStringHashNode::symbolId
     return self.uglySide.call('ritual_get_15QStringHashNode8symbolId')
+
+  @arrayData.GET
+  def _getArrayData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QTypedArrayData<char16_t> *
+    QStringHashNode::arrayData'.
+    """
+    #  reads the data member QTypedArrayData<char16_t> *
+    #      QStringHashNode::arrayData
+    return self.uglySide.call('ritual_get_15QStringHashNode9arrayData')
 
   def key(self) -> QHashedString:
     """
@@ -217,6 +223,22 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
     #  const char *QStringHashNode::cStrData() const
     chars = self.uglySide.call('ritual_ZNK15QStringHashNode8cStrDataEv')
     return None if not chars else ctypes.string_at(chars).decode()
+
+  def utf16Data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const char16_t *QStringHashNode::utf16Data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringhashnode.html#utf16Data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const char16_t *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const char16_t *QStringHashNode::utf16Data() const
+    return self.uglySide.call('ritual_ZNK15QStringHashNode9utf16DataEv')
 
   @overload(WAIT['QV4.Value'])
   def equals(self, string: QV4.Value) -> bool:
@@ -477,14 +499,3 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def utf16Data(*__, **_) -> Never:
-    """
-    Qt's 'const char16_t *QStringHashNode::utf16Data() const': gives
-    'unsigned short', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringHashNode.utf16Data' has no cute function yet. Qt's 'const "
-        "char16_t *QStringHashNode::utf16Data() const': gives 'unsigned "
-        "short', which has no cute class yet.")

@@ -53,10 +53,10 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDomParser that has a ritual and that Python can
-  call so far, 2 names in all: 'tr', 'result'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QDomParser that Python can
-  read are attributes, 2 in all: 'reader', 'domBuilder'; see the section
-  'NAMESPACE'.
+  call so far, 3 names in all: 'tr', 'result', 'parseMarkupDecl'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDomParser that Python can read are attributes, 2 in all: 'reader',
+  'domBuilder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +67,7 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 9 functions Qt declares: 4 leans on 'QDomNodePrivate.
+  3 of the 9 functions Qt declares: 3 leans on 'QDomImplementationPrivate.
 
   What to expect
   --------------
@@ -81,8 +81,8 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QDomParser back gives a copy the ritual made for
     Python, in a new cute QDomParser.
   - Each name of Qt's QDomParser that has no cute function yet, 'parse',
-    'parseBody', 'parseMarkupDecl', 'parseProlog', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'parseBody', 'parseProlog', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,62 +342,53 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def parseMarkupDecl(self) -> bool:
+    """
+    Calls Qt's 'bool QDomParser::parseMarkupDecl()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomparser.html#parseMarkupDecl
+    """
+    #  bool QDomParser::parseMarkupDecl()
+    return self.uglySide.call('ritual_ZN10QDomParser15parseMarkupDeclEv')
+
   @staticmethod
   def parse(*__, **_) -> Never:
     """
     Qt's 'bool QDomParser::parse()': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    'QDomImplementationPrivate::invalidDataPolicy', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomParser.parse' has no cute function yet. Qt's 'bool "
         "QDomParser::parse()': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QDomImplementationPrivate::invalidDataPolicy', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def parseBody(*__, **_) -> Never:
     """
     Qt's 'bool QDomParser::parseBody()': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    'QDomImplementationPrivate::invalidDataPolicy', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomParser.parseBody' has no cute function yet. Qt's 'bool "
         "QDomParser::parseBody()': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def parseMarkupDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QDomParser::parseMarkupDecl()': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDomParser.parseMarkupDecl' has no cute function yet. Qt's 'bool "
-        "QDomParser::parseMarkupDecl()': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QDomImplementationPrivate::invalidDataPolicy', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def parseProlog(*__, **_) -> Never:
     """
     Qt's 'bool QDomParser::parseProlog()': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    'QDomImplementationPrivate::invalidDataPolicy', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomParser.parseProlog' has no cute function yet. Qt's 'bool "
         "QDomParser::parseProlog()': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QDomImplementationPrivate::invalidDataPolicy', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

@@ -122,6 +122,183 @@ class QColor(CuteMixin, metaclass=MetaCute):
     Hsl = Kee[int](4)
     ExtendedRgb = Kee[int](5)
 
+  #  The classes Qt writes inside QColor, each a class in here as in C++.
+
+  class CT(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QColor::CT: a plain Python object standing in front
+    of one C++ QColor::CT.
+
+    C++ hands a QColor::CT around as a copy, so every C++ QColor::CT behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QColor::CT yet. It can be made from Python, in 3
+    ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QColor::CT::~CT()': the destructor: Python removes its C++
+      QColor::CT by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QColor::CT is created at the first use, not by
+      'QColor::CT(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QColor::CT back gives a copy the ritual made for
+      Python, in a new cute QColor::CT.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QColor::CT'
+
+    #  Qt's '~QColor::CT()'. Naming it makes this a value class: Python owns
+    #  every C++ QColor::CT behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN6QColor2CTD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CT:
+      """
+      Gives a new QColor::CT made by Qt's copy constructor: a C++ QColor::CT
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QColor.CT(self)
+
+    def __deepcopy__(self, memo: dict) -> CT:
+      """As '__copy__': C++ copies a QColor::CT whole."""
+      return QColor.CT(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QColor::CT::CT()', which is called at
+      the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qcolor-ct.html#CT
+      """
+      #  QColor::CT::CT()
+      self._noteCreation(QColor.CT, lambda: Rituals.call(
+          'ritual_ZN6QColor2CTC1Ev',
+      ))
+
+    @overload(int, int, int, int, int)
+    def __init__(self, a1: int, a2: int, a3: int, a4: int, a5: int) -> None:
+      """
+      Notes what was given, for Qt's 'QColor::CT::CT(ushort a1, ushort a2,
+      ushort a3, ushort a4, ushort a5)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qcolor-ct.html#CT
+
+      Parameters
+      ----------
+
+      a1 : int
+        Passed on as it is.
+
+      a2 : int
+        Passed on as it is.
+
+      a3 : int
+        Passed on as it is.
+
+      a4 : int
+        Passed on as it is.
+
+      a5 : int
+        Passed on as it is.
+      """
+      #  QColor::CT::CT(ushort a1, ushort a2, ushort a3, ushort a4, ushort
+      #      a5)
+      self._noteCreation(QColor.CT, lambda: Rituals.call(
+          'ritual_ZN6QColor2CTC1Ettttt', a1, a2, a3, a4, a5,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QColor.CT) -> None:
+      """
+      Notes what was given, for Qt's 'QColor::CT::CT(const QColor::CT
+      &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qcolor-ct.html#CT
+
+      Parameters
+      ----------
+
+      other : QColor.CT
+        Passed on as a value: Qt reads the C++ QColor::CT, which stays
+        Python's own.
+      """
+      #  QColor::CT::CT(const QColor::CT &other)
+      self._noteCreation(QColor.CT, lambda: Rituals.call(
+          'ritual_ZN6QColor2CTC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

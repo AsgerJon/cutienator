@@ -51,8 +51,7 @@ class CallContext(QV4.Heap.ExecutionContext, QV4.Heap.CallContextData):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 a template; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 7 functions Qt declares: 1 a template; 1 forbidden.
 
   What to expect
   --------------
@@ -66,7 +65,7 @@ class CallContext(QV4.Heap.ExecutionContext, QV4.Heap.CallContextData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::CallContext.
   - Each name of Qt's QV4::Heap::CallContext that has no cute function yet,
-    '__init__', 'setupLocalTemporalDeadZone', holds a function that raises
+    'setupLocalTemporalDeadZone', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -202,19 +201,6 @@ class CallContext(QV4.Heap.ExecutionContext, QV4.Heap.CallContextData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::CallContext::CallContext()': the compiler refuses its
-    ritual as it would be written here: call to deleted function 'operator
-    new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.CallContext.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::CallContext::CallContext()': the compiler refuses its "
-        "ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

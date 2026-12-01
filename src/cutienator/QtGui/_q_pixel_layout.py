@@ -23,6 +23,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QPixelLayout(CuteMixin, metaclass=MetaCute):
   """
@@ -38,33 +41,36 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QPixelLayout yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QPixelLayout that Python can
-  read are attributes, 3 in all: 'hasAlphaChannel', 'premultiplied', 'bpp';
-  see the section 'NAMESPACE'.
+  read are attributes, 10 in all: 'hasAlphaChannel', 'premultiplied', 'bpp',
+  'rbSwap', 'convertToARGB32PM', 'convertToRGBA64PM', 'fetchToARGB32PM',
+  'fetchToRGBA64PM', 'storeFromARGB32PM', 'storeFromRGB32'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPixelLayout::~QPixelLayout()': the destructor: Python removes its
     C++ QPixelLayout by it, and has no other use for it.
-  - Qt's 'reads the data member RbSwapFunc QPixelLayout::rbSwap': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member ConvertFunc QPixelLayout::convertToARGB32PM':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member ConvertTo64Func
-    QPixelLayout::convertToRGBA64PM': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member FetchAndConvertPixelsFunc
-    QPixelLayout::fetchToARGB32PM': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member FetchAndConvertPixelsFunc64
-    QPixelLayout::fetchToRGBA64PM': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member ConvertAndStorePixelsFunc
-    QPixelLayout::storeFromARGB32PM': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member ConvertAndStorePixelsFunc
-    QPixelLayout::storeFromRGB32': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member RbSwapFunc QPixelLayout::rbSwap': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ConvertFunc
+    QPixelLayout::convertToARGB32PM': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member ConvertTo64Func
+    QPixelLayout::convertToRGBA64PM': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member FetchAndConvertPixelsFunc
+    QPixelLayout::fetchToARGB32PM': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member FetchAndConvertPixelsFunc64
+    QPixelLayout::fetchToRGBA64PM': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member ConvertAndStorePixelsFunc
+    QPixelLayout::storeFromARGB32PM': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member ConvertAndStorePixelsFunc
+    QPixelLayout::storeFromRGB32': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -129,6 +135,13 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
   hasAlphaChannel = Field()
   premultiplied = Field()
   bpp = Field()
+  rbSwap = Field()
+  convertToARGB32PM = Field()
+  convertToRGBA64PM = Field()
+  fetchToARGB32PM = Field()
+  fetchToRGBA64PM = Field()
+  storeFromARGB32PM = Field()
+  storeFromRGB32 = Field()
 
   #  Virtual Variables
 
@@ -161,6 +174,70 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
     return QPixelLayout.BPP(self.uglySide.call(
         'ritual_get_12QPixelLayout3bpp',
     ))
+
+  @rbSwap.GET
+  def _getRbSwap(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'RbSwapFunc QPixelLayout::rbSwap'.
+    """
+    #  reads the data member RbSwapFunc QPixelLayout::rbSwap
+    return self.uglySide.call('ritual_get_12QPixelLayout6rbSwap')
+
+  @convertToARGB32PM.GET
+  def _getConvertToARGB32PM(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ConvertFunc QPixelLayout::convertToARGB32PM'.
+    """
+    #  reads the data member ConvertFunc QPixelLayout::convertToARGB32PM
+    return self.uglySide.call('ritual_get_12QPixelLayout17convertToARGB32PM')
+
+  @convertToRGBA64PM.GET
+  def _getConvertToRGBA64PM(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ConvertTo64Func QPixelLayout::convertToRGBA64PM'.
+    """
+    #  reads the data member ConvertTo64Func QPixelLayout::convertToRGBA64PM
+    return self.uglySide.call('ritual_get_12QPixelLayout17convertToRGBA64PM')
+
+  @fetchToARGB32PM.GET
+  def _getFetchToARGB32PM(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'FetchAndConvertPixelsFunc
+    QPixelLayout::fetchToARGB32PM'.
+    """
+    #  reads the data member FetchAndConvertPixelsFunc
+    #      QPixelLayout::fetchToARGB32PM
+    return self.uglySide.call('ritual_get_12QPixelLayout15fetchToARGB32PM')
+
+  @fetchToRGBA64PM.GET
+  def _getFetchToRGBA64PM(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'FetchAndConvertPixelsFunc64
+    QPixelLayout::fetchToRGBA64PM'.
+    """
+    #  reads the data member FetchAndConvertPixelsFunc64
+    #      QPixelLayout::fetchToRGBA64PM
+    return self.uglySide.call('ritual_get_12QPixelLayout15fetchToRGBA64PM')
+
+  @storeFromARGB32PM.GET
+  def _getStoreFromARGB32PM(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ConvertAndStorePixelsFunc
+    QPixelLayout::storeFromARGB32PM'.
+    """
+    #  reads the data member ConvertAndStorePixelsFunc
+    #      QPixelLayout::storeFromARGB32PM
+    return self.uglySide.call('ritual_get_12QPixelLayout17storeFromARGB32PM')
+
+  @storeFromRGB32.GET
+  def _getStoreFromRGB32(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ConvertAndStorePixelsFunc
+    QPixelLayout::storeFromRGB32'.
+    """
+    #  reads the data member ConvertAndStorePixelsFunc
+    #      QPixelLayout::storeFromRGB32
+    return self.uglySide.call('ritual_get_12QPixelLayout14storeFromRGB32')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

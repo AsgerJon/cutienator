@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -90,6 +93,351 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
     and its docstring says why.
   """
 
+  #  The classes Qt writes inside QBatchRenderer, each a class in here as in
+  #  C++.
+
+  class Entry(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QBatchRenderer::Entry: a plain Python object
+    standing in front of one C++ QBatchRenderer::Entry.
+
+    C++ hands a QBatchRenderer::Entry around as a copy, so every C++
+    QBatchRenderer::Entry behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QBatchRenderer::Entry yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QBatchRenderer::Entry that Python can read are attributes, 7 in all:
+    'animator', 'lottieTreeBlueprint', 'startFrame', 'endFrame',
+    'currentFrame', 'animDir', 'frameCache'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QBatchRenderer::Entry::~Entry()': the destructor: Python removes
+      its C++ QBatchRenderer::Entry by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QBatchRenderer::Entry is created at the first use, not by
+      'QBatchRenderer::Entry(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QBatchRenderer::Entry back gives a copy the ritual
+      made for Python, in a new cute QBatchRenderer::Entry.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QBatchRenderer::Entry'
+
+    #  Qt's '~QBatchRenderer::Entry()'. Naming it makes this a value class:
+    #  Python owns every C++ QBatchRenderer::Entry behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14QBatchRenderer5EntryD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QBatchRenderer::Entry, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    animator = Field()
+    lottieTreeBlueprint = Field()
+    startFrame = Field()
+    endFrame = Field()
+    currentFrame = Field()
+    animDir = Field()
+    frameCache = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @animator.GET
+    def _getAnimator(self) -> Optional[QLottieAnimation]:
+      """
+      Reads Qt's data member 'QLottieAnimation *
+      QBatchRenderer::Entry::animator'.
+      """
+      #  reads the data member QLottieAnimation *
+      #      QBatchRenderer::Entry::animator
+      address = self.uglySide.call(
+          'ritual_get_14QBatchRenderer5Entry8animator',
+      )
+      from . import QLottieAnimation
+      return QLottieAnimation._cuteAt(address)
+
+    @lottieTreeBlueprint.GET
+    def _getLottieTreeBlueprint(self) -> Optional[QLottieRoot]:
+      """
+      Reads Qt's data member 'QLottieRoot *
+      QBatchRenderer::Entry::lottieTreeBlueprint'.
+      """
+      #  reads the data member QLottieRoot *
+      #      QBatchRenderer::Entry::lottieTreeBlueprint
+      address = self.uglySide.call(
+          'ritual_get_14QBatchRenderer5Entry19lottieTreeBlueprint',
+      )
+      from . import QLottieRoot
+      return QLottieRoot._cuteAt(address)
+
+    @startFrame.GET
+    def _getStartFrame(self) -> int:
+      """
+      Reads Qt's data member 'int QBatchRenderer::Entry::startFrame'.
+      """
+      #  reads the data member int QBatchRenderer::Entry::startFrame
+      return self.uglySide.call(
+          'ritual_get_14QBatchRenderer5Entry10startFrame',
+      )
+
+    @endFrame.GET
+    def _getEndFrame(self) -> int:
+      """
+      Reads Qt's data member 'int QBatchRenderer::Entry::endFrame'.
+      """
+      #  reads the data member int QBatchRenderer::Entry::endFrame
+      return self.uglySide.call('ritual_get_14QBatchRenderer5Entry8endFrame')
+
+    @currentFrame.GET
+    def _getCurrentFrame(self) -> int:
+      """
+      Reads Qt's data member 'int QBatchRenderer::Entry::currentFrame'.
+      """
+      #  reads the data member int QBatchRenderer::Entry::currentFrame
+      return self.uglySide.call(
+          'ritual_get_14QBatchRenderer5Entry12currentFrame',
+      )
+
+    @animDir.GET
+    def _getAnimDir(self) -> int:
+      """
+      Reads Qt's data member 'int QBatchRenderer::Entry::animDir'.
+      """
+      #  reads the data member int QBatchRenderer::Entry::animDir
+      return self.uglySide.call('ritual_get_14QBatchRenderer5Entry7animDir')
+
+    @frameCache.GET
+    def _getFrameCache(self) -> QHash[int, QLottieRoot]:
+      """
+      Reads Qt's data member 'QHash<int, QLottieRoot *>
+      QBatchRenderer::Entry::frameCache' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QBatchRenderer::Entry. It keeps this object alive while it is held.
+      """
+      #  reads the data member QHash<int, QLottieRoot *>
+      #      QBatchRenderer::Entry::frameCache
+      address = self.uglySide.call(
+          'ritual_get_14QBatchRenderer5Entry10frameCache',
+      )
+      from . import QLottieRoot
+      return QHash[int, QLottieRoot]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @animator.SET
+    def _setAnimator(self, value: QLottieAnimation) -> None:
+      """
+      Writes Qt's data member 'QLottieAnimation *
+      QBatchRenderer::Entry::animator'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from . import QLottieAnimation
+      if not isinstance(value, (QLottieAnimation, NoneType)):
+        raise TypeException('animator', value, QLottieAnimation, NoneType)
+      #  writes the data member QLottieAnimation *
+      #      QBatchRenderer::Entry::animator
+      self.uglySide.call(
+          'ritual_set_14QBatchRenderer5Entry8animator',
+          self._addressOf(value),
+      )
+
+    @lottieTreeBlueprint.SET
+    def _setLottieTreeBlueprint(self, value: QLottieRoot) -> None:
+      """
+      Writes Qt's data member 'QLottieRoot *
+      QBatchRenderer::Entry::lottieTreeBlueprint'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QLottieRoot
+      if not isinstance(value, (QLottieRoot, NoneType)):
+        raise TypeException(
+            'lottieTreeBlueprint', value, QLottieRoot, NoneType)
+      #  writes the data member QLottieRoot *
+      #      QBatchRenderer::Entry::lottieTreeBlueprint
+      self.uglySide.call(
+          'ritual_set_14QBatchRenderer5Entry19lottieTreeBlueprint',
+          self._addressOf(value),
+      )
+
+    @startFrame.SET
+    def _setStartFrame(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QBatchRenderer::Entry::startFrame'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startFrame', value, int)
+      #  writes the data member int QBatchRenderer::Entry::startFrame
+      self.uglySide.call(
+          'ritual_set_14QBatchRenderer5Entry10startFrame', value,
+      )
+
+    @endFrame.SET
+    def _setEndFrame(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QBatchRenderer::Entry::endFrame'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('endFrame', value, int)
+      #  writes the data member int QBatchRenderer::Entry::endFrame
+      self.uglySide.call('ritual_set_14QBatchRenderer5Entry8endFrame', value)
+
+    @currentFrame.SET
+    def _setCurrentFrame(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QBatchRenderer::Entry::currentFrame'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('currentFrame', value, int)
+      #  writes the data member int QBatchRenderer::Entry::currentFrame
+      self.uglySide.call(
+          'ritual_set_14QBatchRenderer5Entry12currentFrame', value,
+      )
+
+    @animDir.SET
+    def _setAnimDir(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QBatchRenderer::Entry::animDir'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('animDir', value, int)
+      #  writes the data member int QBatchRenderer::Entry::animDir
+      self.uglySide.call('ritual_set_14QBatchRenderer5Entry7animDir', value)
+
+    @frameCache.SET
+    def _setFrameCache(self, value: QHash[int, QLottieRoot]) -> None:
+      """
+      Writes Qt's data member 'QHash<int, QLottieRoot *>
+      QBatchRenderer::Entry::frameCache'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QLottieRoot
+      if isinstance(value, (list, tuple)):
+        value = QHash[int, QLottieRoot](value)
+      if not isinstance(value, QHash[int, QLottieRoot]):
+        raise TypeException('frameCache', value, QHash[int, QLottieRoot])
+      #  writes the data member QHash<int, QLottieRoot *>
+      #      QBatchRenderer::Entry::frameCache
+      self.uglySide.call(
+          'ritual_set_14QBatchRenderer5Entry10frameCache',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Entry:
+      """
+      Gives a new QBatchRenderer::Entry made by Qt's copy constructor: a C++
+      QBatchRenderer::Entry of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QBatchRenderer.Entry(self)
+
+    def __deepcopy__(self, memo: dict) -> Entry:
+      """As '__copy__': C++ copies a QBatchRenderer::Entry whole."""
+      return QBatchRenderer.Entry(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QBatchRenderer::Entry::Entry()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qbatchrenderer-entry.html#Entry
+      """
+      #  QBatchRenderer::Entry::Entry()
+      self._noteCreation(QBatchRenderer.Entry, lambda: Rituals.call(
+          'ritual_ZN14QBatchRenderer5EntryC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QBatchRenderer.Entry) -> None:
+      """
+      Notes what was given, for Qt's 'QBatchRenderer::Entry::Entry(const
+      QBatchRenderer::Entry &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qbatchrenderer-entry.html#Entry
+
+      Parameters
+      ----------
+
+      other : QBatchRenderer.Entry
+        Passed on as a value: Qt reads the C++ QBatchRenderer::Entry, which
+        stays Python's own.
+      """
+      #  QBatchRenderer::Entry::Entry(const QBatchRenderer::Entry &other)
+      self._noteCreation(QBatchRenderer.Entry, lambda: Rituals.call(
+          'ritual_ZN14QBatchRenderer5EntryC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +449,9 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBatchRenderer'
+  #  The signals Qt declares in QBatchRenderer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('frameReady',)
 
   #  A C++ QBatchRenderer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -5,5 +5,130 @@
     "Qt 6.12.0, from Qt's source."
   ],
   "sigils": {
+    "ritual_ZN22QSSGReflectionMapEntryC1Ev": ["address"],
+    "ritual_ZN22QSSGReflectionMapEntry22withRhiTexturedCubeMapEjP11QRhiTexture": [
+      "address", "unsigned int", "address"
+    ],
+    "ritual_ZN22QSSGReflectionMapEntry14withRhiCubeMapEjP11QRhiTextureS1_P16QRhiRenderBuffer": [
+      "address", "unsigned int", "address", "address", "address"
+    ],
+    "ritual_ZN22QSSGReflectionMapEntry10renderMipsEP14QSSGRhiContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QSSGReflectionMapEntry19destroyRhiResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QSSGReflectionMapEntryC1ERKS_": ["address", "address"],
+    "ritual_ZN22QSSGReflectionMapEntryD1Ev": ["nothing", "address"],
+    "ritual_get_22QSSGReflectionMapEntry12m_probeIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry12m_probeIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry9m_rhiCube": ["address", "address"],
+    "ritual_set_22QSSGReflectionMapEntry9m_rhiCube": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry20m_rhiPrefilteredCube": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry20m_rhiPrefilteredCube": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry17m_rhiDepthStencil": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry17m_rhiDepthStencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry19m_rhiRenderPassDesc": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry19m_rhiRenderPassDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry19m_prefilterPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry19m_prefilterPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry20m_irradiancePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry20m_irradiancePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry14m_prefilterSrb": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry14m_prefilterSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry15m_irradianceSrb": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry15m_irradianceSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry21m_prefilterVertBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry21m_prefilterVertBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry21m_prefilterFragBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry21m_prefilterFragBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry22m_irradianceFragBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry22m_irradianceFragBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry28m_rhiPrefilterRenderPassDesc": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry28m_rhiPrefilterRenderPassDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry24m_prefilterMipLevelSizes": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry24m_prefilterMipLevelSizes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry16m_viewProjection": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry16m_viewProjection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry13m_needsRender": ["bool", "address"],
+    "ritual_set_22QSSGReflectionMapEntry13m_needsRender": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry10m_rendered": ["bool", "address"],
+    "ritual_set_22QSSGReflectionMapEntry10m_rendered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry13m_timeSlicing": ["int", "address"],
+    "ritual_set_22QSSGReflectionMapEntry13m_timeSlicing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry16m_timeSliceFrame": [
+      "int", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry16m_timeSliceFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry11profilingId": ["int", "address"],
+    "ritual_set_22QSSGReflectionMapEntry11profilingId": [
+      "nothing", "address", "int"
+    ]
   }
 }

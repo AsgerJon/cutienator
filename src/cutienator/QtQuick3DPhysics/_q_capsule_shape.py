@@ -44,12 +44,12 @@ class QCapsuleShape(QAbstractCollisionShape):
   -----------
 
   Every function of Qt's QCapsuleShape that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'tr', 'diameter',
-  'setDiameter', 'height', 'setHeight', 'isStaticShape', 'diameterChanged',
-  'heightChanged', 'updatePhysXGeometry'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QCapsuleShape that Python can
-  read are attributes, 2 in all: 'm_diameter', 'm_height'; see the section
-  'NAMESPACE'.
+  call so far, 11 names in all: 'metaObject', 'tr', 'diameter',
+  'setDiameter', 'height', 'setHeight', 'getPhysXGeometry', 'isStaticShape',
+  'diameterChanged', 'heightChanged', 'updatePhysXGeometry'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCapsuleShape that Python can read are attributes, 3 in all:
+  'm_physXGeometry', 'm_diameter', 'm_height'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +60,9 @@ class QCapsuleShape(QAbstractCollisionShape):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCapsuleShape::~QCapsuleShape()': the destructor: Python never
     removes a C++ QCapsuleShape.
-  - Qt's 'physx::PxGeometry *QCapsuleShape::getPhysXGeometry()': gives
-    'physx::PxGeometry', which has no cute class yet.
-  - Qt's 'reads the data member physx::PxCapsuleGeometry *
-    QCapsuleShape::m_physXGeometry': gives 'physx::PxCapsuleGeometry', which
-    has no cute class yet.
+  - Qt's 'writes the data member physx::PxCapsuleGeometry *
+    QCapsuleShape::m_physXGeometry': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -141,6 +139,9 @@ class QCapsuleShape(QAbstractCollisionShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCapsuleShape'
+  #  The signals Qt declares in QCapsuleShape, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('diameterChanged', 'heightChanged')
 
   #  A C++ QCapsuleShape Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -157,6 +158,7 @@ class QCapsuleShape(QAbstractCollisionShape):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  m_physXGeometry = Field()
   m_diameter = Field()
   m_height = Field()
 
@@ -165,6 +167,16 @@ class QCapsuleShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_physXGeometry.GET
+  def _getM_physXGeometry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxCapsuleGeometry *
+    QCapsuleShape::m_physXGeometry'.
+    """
+    #  reads the data member physx::PxCapsuleGeometry *
+    #      QCapsuleShape::m_physXGeometry
+    return self.uglySide.call('ritual_get_13QCapsuleShape15m_physXGeometry')
 
   @m_diameter.GET
   def _getM_diameter(self) -> float:
@@ -334,6 +346,26 @@ class QCapsuleShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getPhysXGeometry(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxGeometry *QCapsuleShape::getPhysXGeometry()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcapsuleshape.html#getPhysXGeometry
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxGeometry *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxGeometry *QCapsuleShape::getPhysXGeometry()
+    ritual = 'ritual_ZN13QCapsuleShape16getPhysXGeometryEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QCapsuleShape16getPhysXGeometryEv'
+    return self.uglySide.call(ritual)
 
   def diameterChanged(self) -> None:
     """

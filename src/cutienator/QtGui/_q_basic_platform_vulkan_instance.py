@@ -28,7 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QLibrary, QVersionNumber
-  from . import QVulkanInstance
+  from . import QVulkanInstance, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,6 +36,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QLibrary = WAIT['QLibrary']
   QVulkanInstance = WAIT['QVulkanInstance']
+  QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,13 +56,18 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   -----------
 
   Every function of Qt's QBasicPlatformVulkanInstance that has a ritual and
-  that Python can call so far, 8 names in all: 'supportedApiVersion',
-  'isValid', 'enabledLayers', 'enabledExtensions', 'loadVulkanLibrary',
-  'init', 'initInstance', 'setupDebugOutput'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's
-  QBasicPlatformVulkanInstance that Python can read are attributes, 4 in all:
-  'm_ownsVkInst', 'm_supportedApiVersion', 'm_enabledLayers',
-  'm_enabledExtensions'; see the section 'NAMESPACE'.
+  that Python can call so far, 10 names in all: 'supportedApiVersion',
+  'isValid', 'enabledLayers', 'enabledExtensions', 'supportsPresent',
+  'destroySurface', 'loadVulkanLibrary', 'init', 'initInstance',
+  'setupDebugOutput'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QBasicPlatformVulkanInstance that Python can read
+  are attributes, 14 in all: 'm_vkInst', 'm_vkGetInstanceProcAddr',
+  'm_getPhysDevSurfaceSupport', 'm_destroySurface', 'm_ownsVkInst',
+  'm_supportedApiVersion', 'm_enabledLayers', 'm_enabledExtensions',
+  'm_vkCreateInstance', 'm_vkEnumerateInstanceLayerProperties',
+  'm_vkEnumerateInstanceExtensionProperties', 'm_vkDestroyInstance',
+  'm_debugMessenger', 'm_vkDestroyDebugUtilsMessengerEXT'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,54 +87,48 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   - Qt's 'PFN_vkVoidFunction
     QBasicPlatformVulkanInstance::getInstanceProcAddr(const char *name)':
     gives a type Python has no way to take yet.
-  - Qt's 'bool QBasicPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
-    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
-    'struct VkPhysicalDevice_T', which has no cute class yet.
   - Qt's 'void QBasicPlatformVulkanInstance::setDebugFilters(const
     QList<QVulkanInstance::DebugFilter> &filters)': names
     'QList<QVulkanInstance::DebugFilter>', which has no cute class yet.
   - Qt's 'void QBasicPlatformVulkanInstance::setDebugUtilsFilters(const
     QList<QVulkanInstance::DebugUtilsFilter> &filters)': names
     'QList<QVulkanInstance::DebugUtilsFilter>', which has no cute class yet.
-  - Qt's 'void QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR
-    surface) const': names 'struct VkSurfaceKHR_T', which has no cute class
-    yet.
   - Qt's 'QList<QVulkanInstance::DebugFilter>
     QBasicPlatformVulkanInstance::debugFilters() const': gives a type Python
     has no way to take yet.
   - Qt's 'QList<QVulkanInstance::DebugUtilsFilter>
     QBasicPlatformVulkanInstance::debugUtilsFilters() const': gives a type
     Python has no way to take yet.
-  - Qt's 'reads the data member VkInstance
-    QBasicPlatformVulkanInstance::m_vkInst': gives 'VkInstance', which has no
-    cute class yet.
-  - Qt's 'reads the data member PFN_vkGetInstanceProcAddr
-    QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceSupportKHR
-    QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkDestroySurfaceKHR
-    QBasicPlatformVulkanInstance::m_destroySurface': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member PFN_vkCreateInstance
-    QBasicPlatformVulkanInstance::m_vkCreateInstance': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member PFN_vkEnumerateInstanceLayerProperties
-    QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkEnumerateInstanceExtensionProperties
+  - Qt's 'writes the data member VkInstance
+    QBasicPlatformVulkanInstance::m_vkInst': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetInstanceProcAddr
+    QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetPhysicalDeviceSurfaceSupportKHR
+    QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkDestroySurfaceKHR
+    QBasicPlatformVulkanInstance::m_destroySurface': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCreateInstance
+    QBasicPlatformVulkanInstance::m_vkCreateInstance': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkEnumerateInstanceLayerProperties
+    QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkEnumerateInstanceExtensionProperties
     QBasicPlatformVulkanInstance::m_vkEnumerateInstanceExtensionProperties':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkDestroyInstance
-    QBasicPlatformVulkanInstance::m_vkDestroyInstance': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member VkDebugUtilsMessengerEXT
-    QBasicPlatformVulkanInstance::m_debugMessenger': gives
-    'VkDebugUtilsMessengerEXT', which has no cute class yet.
-  - Qt's 'reads the data member PFN_vkDestroyDebugUtilsMessengerEXT
-    QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT': gives a
-    type Python has no way to take yet.
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkDestroyInstance
+    QBasicPlatformVulkanInstance::m_vkDestroyInstance': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkDebugUtilsMessengerEXT
+    QBasicPlatformVulkanInstance::m_debugMessenger': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkDestroyDebugUtilsMessengerEXT
+    QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -142,8 +142,8 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
     is as in C++.
   - Python never removes the C++ QBasicPlatformVulkanInstance.
   - Each name of Qt's QBasicPlatformVulkanInstance that has no cute function
-    yet, 'debugFilters', 'debugUtilsFilters', 'destroySurface', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'debugFilters', 'debugUtilsFilters', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,16 +173,75 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_vkInst = Field()
+  m_vkGetInstanceProcAddr = Field()
+  m_getPhysDevSurfaceSupport = Field()
+  m_destroySurface = Field()
   m_ownsVkInst = Field()
   m_supportedApiVersion = Field()
   m_enabledLayers = Field()
   m_enabledExtensions = Field()
+  m_vkCreateInstance = Field()
+  m_vkEnumerateInstanceLayerProperties = Field()
+  m_vkEnumerateInstanceExtensionProperties = Field()
+  m_vkDestroyInstance = Field()
+  m_debugMessenger = Field()
+  m_vkDestroyDebugUtilsMessengerEXT = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vkInst.GET
+  def _getM_vkInst(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkInstance
+    QBasicPlatformVulkanInstance::m_vkInst'.
+    """
+    #  reads the data member VkInstance
+    #      QBasicPlatformVulkanInstance::m_vkInst
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance8m_vkInst',
+    )
+
+  @m_vkGetInstanceProcAddr.GET
+  def _getM_vkGetInstanceProcAddr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetInstanceProcAddr
+    QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr'.
+    """
+    #  reads the data member PFN_vkGetInstanceProcAddr
+    #      QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance23m_vkGetInstanceProcAddr',
+    )
+
+  @m_getPhysDevSurfaceSupport.GET
+  def _getM_getPhysDevSurfaceSupport(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetPhysicalDeviceSurfaceSupportKHR
+    QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport'.
+    """
+    #  reads the data member PFN_vkGetPhysicalDeviceSurfaceSupportKHR
+    #      QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance26m_getPhysDevSurfaceSupp'
+        'ort',
+    )
+
+  @m_destroySurface.GET
+  def _getM_destroySurface(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkDestroySurfaceKHR
+    QBasicPlatformVulkanInstance::m_destroySurface'.
+    """
+    #  reads the data member PFN_vkDestroySurfaceKHR
+    #      QBasicPlatformVulkanInstance::m_destroySurface
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance16m_destroySurface',
+    )
 
   @m_ownsVkInst.GET
   def _getM_ownsVkInst(self) -> bool:
@@ -244,6 +303,82 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
     )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteInside(address, self)
+
+  @m_vkCreateInstance.GET
+  def _getM_vkCreateInstance(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCreateInstance
+    QBasicPlatformVulkanInstance::m_vkCreateInstance'.
+    """
+    #  reads the data member PFN_vkCreateInstance
+    #      QBasicPlatformVulkanInstance::m_vkCreateInstance
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance18m_vkCreateInstance',
+    )
+
+  @m_vkEnumerateInstanceLayerProperties.GET
+  def _getM_vkEnumerateInstanceLayerProperties(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkEnumerateInstanceLayerProperties
+    QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties'.
+    """
+    #  reads the data member PFN_vkEnumerateInstanceLayerProperties
+    #      QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance36m_vkEnumerateInstanceLa'
+        'yerProperties',
+    )
+
+  @m_vkEnumerateInstanceExtensionProperties.GET
+  def _getM_vkEnumerateInstanceExtensionProperties(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkEnumerateInstanceExtensionProperties
+    QBasicPlatformVulkanInstance::m_vkEnumerateInstanceExtensionProperties'.
+    """
+    #  reads the data member PFN_vkEnumerateInstanceExtensionProperties
+    #      QBasicPlatformVulkanInstance::
+    #      m_vkEnumerateInstanceExtensionProperties
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance40m_vkEnumerateInstanceEx'
+        'tensionProperties',
+    )
+
+  @m_vkDestroyInstance.GET
+  def _getM_vkDestroyInstance(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkDestroyInstance
+    QBasicPlatformVulkanInstance::m_vkDestroyInstance'.
+    """
+    #  reads the data member PFN_vkDestroyInstance
+    #      QBasicPlatformVulkanInstance::m_vkDestroyInstance
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance19m_vkDestroyInstance',
+    )
+
+  @m_debugMessenger.GET
+  def _getM_debugMessenger(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDebugUtilsMessengerEXT
+    QBasicPlatformVulkanInstance::m_debugMessenger'.
+    """
+    #  reads the data member VkDebugUtilsMessengerEXT
+    #      QBasicPlatformVulkanInstance::m_debugMessenger
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance16m_debugMessenger',
+    )
+
+  @m_vkDestroyDebugUtilsMessengerEXT.GET
+  def _getM_vkDestroyDebugUtilsMessengerEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkDestroyDebugUtilsMessengerEXT
+    QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT'.
+    """
+    #  reads the data member PFN_vkDestroyDebugUtilsMessengerEXT
+    #      QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMe'
+        'ssengerEXT',
+    )
 
   def supportedApiVersion(self) -> QVersionNumber:
     """
@@ -446,6 +581,79 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, int, QWindow)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QWindow)
+  @overload(NoneType, int, NoneType)
+  def supportsPresent(
+      self,
+      physicalDevice: Optional[int],
+      queueFamilyIndex: int,
+      window: Optional[QWindow],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QBasicPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicplatformvulkaninstance.html#supportsPresent
+
+    Parameters
+    ----------
+
+    physicalDevice : Optional[int]
+      The address of a 'struct VkPhysicalDevice_T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    queueFamilyIndex : int
+      Passed on as it is.
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QBasicPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+    #      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+    ritual = (
+        'ritual_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18VkPhys'
+        'icalDevice_TjP7QWindow')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18'
+          'VkPhysicalDevice_TjP7QWindow')
+    return self.uglySide.call(
+        ritual, physicalDevice, queueFamilyIndex, self._addressOf(window),
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def destroySurface(self, surface: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR surface)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicplatformvulkaninstance.html#destroySurface
+
+    Parameters
+    ----------
+
+    surface : Optional[int]
+      The address of a 'struct VkSurfaceKHR_T', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR
+    #      surface) const
+    self.uglySide.call(
+        'ritual_ZNK28QBasicPlatformVulkanInstance14destroySurfaceEP14VkSurf'
+        'aceKHR_T',
+        surface,
+    )
+
   @overload(str)
   @overload(str, int)
   def loadVulkanLibrary(
@@ -571,17 +779,3 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
         "function yet. Qt's 'QList<QVulkanInstance::DebugUtilsFilter> "
         "QBasicPlatformVulkanInstance::debugUtilsFilters() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def destroySurface(*__, **_) -> Never:
-    """
-    Qt's 'void QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR
-    surface) const': names 'struct VkSurfaceKHR_T', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QBasicPlatformVulkanInstance.destroySurface' has no cute function "
-        "yet. Qt's 'void "
-        "QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR surface) "
-        "const': names 'struct VkSurfaceKHR_T', which has no cute class yet."
-    )

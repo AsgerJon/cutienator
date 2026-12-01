@@ -8,6 +8,7 @@ QPlatformWindow binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,7 +20,7 @@ from ..QtCore import Qt
 from . import QPlatformSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMargins, QPoint, QPointF, QRect, QRectF
   from ..QtCore import QSize
@@ -56,7 +57,7 @@ class QPlatformWindow(QPlatformSurface):
   -----------
 
   Every function of Qt's QPlatformWindow that has a ritual and that Python
-  can call so far, 65 names in all: 'd_func', 'initialize', 'window',
+  can call so far, 66 names in all: 'd_func', 'initialize', 'window',
   'parent', 'screen', 'format', 'setGeometry', 'geometry', 'normalGeometry',
   'frameMargins', 'safeAreaMargins', 'setVisible', 'setWindowFlags',
   'setWindowState', 'winId', 'setParent', 'setWindowTitle', 'windowTitle',
@@ -68,7 +69,7 @@ class QPlatformWindow(QPlatformSurface):
   'setKeyboardGrabEnabled', 'setMouseGrabEnabled', 'setWindowModified',
   'windowEvent', 'startSystemResize', 'startSystemMove',
   'setFrameStrutEventsEnabled', 'frameStrutEventsEnabled', 'setAlertState',
-  'isAlertState', 'invalidateSurface', 'requestUpdate',
+  'isAlertState', 'invalidateSurface', 'initialGeometry', 'requestUpdate',
   'hasPendingUpdateRequest', 'deliverUpdateRequest',
   'allowsIndependentThreadedRendering', 'windowMinimumSize',
   'windowMaximumSize', 'windowBaseSize', 'windowSizeIncrement',
@@ -85,10 +86,6 @@ class QPlatformWindow(QPlatformSurface):
     takes.
   - Qt's 'QPlatformWindow::~QPlatformWindow()': the destructor: Python never
     removes a C++ QPlatformWindow.
-  - Qt's 'QRect QPlatformWindow::initialGeometry(const QWindow *w, const
-    QRect &initialGeometry, int defaultWidth, int defaultHeight, const
-    QScreen **resultingScreenReturn)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -106,14 +103,74 @@ class QPlatformWindow(QPlatformSurface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformWindow.
-  - Each name of Qt's QPlatformWindow that has no cute function yet,
-    'initialGeometry', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QWindow, QRect, int, int)
+  @overload(NoneType, QRect, int, int)
+  @overload(QWindow, QRect, int, int, object)
+  @overload(NoneType, QRect, int, int, object)
+  def initialGeometry(
+      w: Optional[QWindow],
+      initialGeometry: QRect,
+      defaultWidth: int,
+      defaultHeight: int,
+      resultingScreenReturn: object = None,
+  ) -> QRect:
+    """
+    Calls Qt's 'QRect QPlatformWindow::initialGeometry(const QWindow *w,
+    const QRect &initialGeometry, int defaultWidth, int defaultHeight, const
+    QScreen **resultingScreenReturn)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformwindow.html#initialGeometry
+
+    Parameters
+    ----------
+
+    w : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    initialGeometry : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    defaultWidth : int
+      Passed on as it is.
+
+    defaultHeight : int
+      Passed on as it is.
+
+    resultingScreenReturn : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+    """
+    #  QRect QPlatformWindow::initialGeometry(const QWindow *w, const QRect
+    #      &initialGeometry, int defaultWidth, int defaultHeight, const
+    #      QScreen **resultingScreenReturn)
+    resultingScreenReturn = CuteMixin._memoryOf(
+        resultingScreenReturn, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN15QPlatformWindow15initialGeometryEPK7QWindowRK5QRectiiPP'
+        'K7QScreen',
+        CuteMixin._addressOf(w), CuteMixin._valueOf(initialGeometry),
+        defaultWidth, defaultHeight, resultingScreenReturn[0],
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @staticmethod
   @overload(QWindow, QRectF)
@@ -1752,18 +1809,3 @@ class QPlatformWindow(QPlatformSurface):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QPlatformWindow20deliverUpdateRequestEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def initialGeometry(*__, **_) -> Never:
-    """
-    Qt's 'QRect QPlatformWindow::initialGeometry(const QWindow *w, const
-    QRect &initialGeometry, int defaultWidth, int defaultHeight, const
-    QScreen **resultingScreenReturn)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformWindow.initialGeometry' has no cute function yet. Qt's "
-        "'QRect QPlatformWindow::initialGeometry(const QWindow *w, const "
-        "QRect &initialGeometry, int defaultWidth, int defaultHeight, const "
-        "QScreen **resultingScreenReturn)': takes a type Python has no way "
-        "to hand over yet.")

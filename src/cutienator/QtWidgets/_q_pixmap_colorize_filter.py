@@ -53,9 +53,9 @@ class QPixmapColorizeFilter(QPixmapFilter):
   -----------
 
   Every function of Qt's QPixmapColorizeFilter that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'setColor',
-  'color', 'setStrength', 'strength', 'draw'. It can be made from Python, in
-  1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
+  'setColor', 'color', 'setStrength', 'strength', 'draw'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +64,9 @@ class QPixmapColorizeFilter(QPixmapFilter):
     Qt's own inner workings.
   - Qt's 'int QPixmapColorizeFilter::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPixmapColorizeFilterPrivate *QPixmapColorizeFilter::d_func()':
-    gives 'QPixmapColorizeFilterPrivate', which has no cute class yet.
   - Qt's 'const QPixmapColorizeFilterPrivate *QPixmapColorizeFilter::d_func()
-    const': gives 'QPixmapColorizeFilterPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QPixmapColorizeFilterPrivate
+    *QPixmapColorizeFilter::d_func()' takes.
   - Qt's 'QPixmapColorizeFilter::~QPixmapColorizeFilter()': the destructor:
     Python never removes a C++ QPixmapColorizeFilter.
 
@@ -320,6 +318,23 @@ class QPixmapColorizeFilter(QPixmapFilter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPixmapColorizeFilterPrivate
+    *QPixmapColorizeFilter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmapcolorizefilter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPixmapColorizeFilterPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPixmapColorizeFilterPrivate *QPixmapColorizeFilter::d_func()
+    return self.uglySide.call('ritual_ZN21QPixmapColorizeFilter6d_funcEv')
 
   @overload(QPainter, QPointF, QPixmap)
   @overload(NoneType, QPointF, QPixmap)

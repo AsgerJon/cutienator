@@ -20,12 +20,24 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QRhiShaderResourceBinding
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QRhiBuffer, QRhiTexture
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiBuffer = WAIT['QRhiBuffer']
+  QRhiTexture = WAIT['QRhiTexture']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
@@ -41,17 +53,14 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiPassResourceTracker that has a ritual and that
-  Python can call so far, 4 names in all: 'isEmpty', 'reset',
-  'toPassTrackerBufferStage', 'toPassTrackerTextureStage'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 6 names in all: 'isEmpty', 'reset',
+  'registerBuffer', 'registerTexture', 'toPassTrackerBufferStage',
+  'toPassTrackerTextureStage'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf, int
-    slot, BufferAccess *access, BufferStage *stage, const UsageState
-    &state)': names 'QRhiPassResourceTracker::BufferAccess', which has no
-    cute class yet.
   - Qt's 'const QVarLengthFlatMap<QRhiBuffer *, Buffer, 12>
     &QRhiPassResourceTracker::buffers() const': gives
     'QVarLengthFlatMap<QRhiBuffer *, QRhiPassResourceTracker::Buffer, 12>',
@@ -63,12 +72,6 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QRhiPassResourceTracker::~QRhiPassResourceTracker()': the
     destructor: Python removes its C++ QRhiPassResourceTracker by it, and has
     no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -83,8 +86,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   - A function giving a QRhiPassResourceTracker back gives a copy the ritual
     made for Python, in a new cute QRhiPassResourceTracker.
   - Each name of Qt's QRhiPassResourceTracker that has no cute function yet,
-    'buffers', 'registerBuffer', 'registerTexture', 'textures', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'buffers', 'textures', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhiPassResourceTracker, each a class in here
@@ -976,6 +979,116 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  void QRhiPassResourceTracker::reset()
     self.uglySide.call('ritual_ZN23QRhiPassResourceTracker5resetEv')
 
+  @overload(QRhiBuffer, int, int, int, UsageState)
+  @overload(QRhiBuffer, int, int, NoneType, UsageState)
+  @overload(QRhiBuffer, int, NoneType, int, UsageState)
+  @overload(QRhiBuffer, int, NoneType, NoneType, UsageState)
+  @overload(NoneType, int, int, int, UsageState)
+  @overload(NoneType, int, int, NoneType, UsageState)
+  @overload(NoneType, int, NoneType, int, UsageState)
+  @overload(NoneType, int, NoneType, NoneType, UsageState)
+  def registerBuffer(
+      self,
+      buf: Optional[QRhiBuffer],
+      slot: int,
+      access: Optional[int],
+      stage: Optional[int],
+      state: UsageState,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf,
+    int slot, BufferAccess *access, BufferStage *stage, const UsageState
+    &state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhipassresourcetracker.html#registerBuffer
+
+    Parameters
+    ----------
+
+    buf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : int
+      Passed on as it is.
+
+    access : Optional[int]
+      The address of a 'QRhiPassResourceTracker::BufferAccess', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    stage : Optional[int]
+      The address of a 'QRhiPassResourceTracker::BufferStage', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    state : UsageState
+      Passed on as a value: Qt reads the C++
+      QRhiPassResourceTracker::UsageState, which stays Python's own.
+    """
+    #  void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf, int
+    #      slot, BufferAccess *access, BufferStage *stage, const UsageState
+    #      &state)
+    self.uglySide.call(
+        'ritual_ZN23QRhiPassResourceTracker14registerBufferEP10QRhiBufferiP'
+        'NS_12BufferAccessEPNS_11BufferStageERKNS_10UsageStateE',
+        self._addressOf(buf), slot, access, stage, self._valueOf(state),
+    )
+
+  @overload(QRhiTexture, int, int, UsageState)
+  @overload(QRhiTexture, int, NoneType, UsageState)
+  @overload(QRhiTexture, NoneType, int, UsageState)
+  @overload(QRhiTexture, NoneType, NoneType, UsageState)
+  @overload(NoneType, int, int, UsageState)
+  @overload(NoneType, int, NoneType, UsageState)
+  @overload(NoneType, NoneType, int, UsageState)
+  @overload(NoneType, NoneType, NoneType, UsageState)
+  def registerTexture(
+      self,
+      tex: Optional[QRhiTexture],
+      access: Optional[int],
+      stage: Optional[int],
+      state: UsageState,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiPassResourceTracker::registerTexture(QRhiTexture
+    *tex, TextureAccess *access, TextureStage *stage, const UsageState
+    &state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhipassresourcetracker.html#registerTexture
+
+    Parameters
+    ----------
+
+    tex : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    access : Optional[int]
+      The address of a 'QRhiPassResourceTracker::TextureAccess', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    stage : Optional[int]
+      The address of a 'QRhiPassResourceTracker::TextureStage', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    state : UsageState
+      Passed on as a value: Qt reads the C++
+      QRhiPassResourceTracker::UsageState, which stays Python's own.
+    """
+    #  void QRhiPassResourceTracker::registerTexture(QRhiTexture *tex,
+    #      TextureAccess *access, TextureStage *stage, const UsageState
+    #      &state)
+    self.uglySide.call(
+        'ritual_ZN23QRhiPassResourceTracker15registerTextureEP11QRhiTexture'
+        'PNS_13TextureAccessEPNS_12TextureStageERKNS_10UsageStateE',
+        self._addressOf(tex), access, stage, self._valueOf(state),
+    )
+
   @staticmethod
   def buffers(*__, **_) -> Never:
     """
@@ -990,39 +1103,6 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
         "&QRhiPassResourceTracker::buffers() const': gives "
         "'QVarLengthFlatMap<QRhiBuffer *, QRhiPassResourceTracker::Buffer, "
         "12>', which has no cute class yet.")
-
-  @staticmethod
-  def registerBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf, int
-    slot, BufferAccess *access, BufferStage *stage, const UsageState
-    &state)': names 'QRhiPassResourceTracker::BufferAccess', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiPassResourceTracker.registerBuffer' has no cute function yet. "
-        "Qt's 'void QRhiPassResourceTracker::registerBuffer(QRhiBuffer "
-        "*buf, int slot, BufferAccess *access, BufferStage *stage, const "
-        "UsageState &state)': names "
-        "'QRhiPassResourceTracker::BufferAccess', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def registerTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiPassResourceTracker::registerTexture(QRhiTexture *tex,
-    TextureAccess *access, TextureStage *stage, const UsageState &state)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'earlierStage'.
-    """
-    raise NotImplementedError(
-        "'QRhiPassResourceTracker.registerTexture' has no cute function "
-        "yet. Qt's 'void "
-        "QRhiPassResourceTracker::registerTexture(QRhiTexture *tex, "
-        "TextureAccess *access, TextureStage *stage, const UsageState "
-        "&state)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'earlierStage'.")
 
   @staticmethod
   def textures(*__, **_) -> Never:

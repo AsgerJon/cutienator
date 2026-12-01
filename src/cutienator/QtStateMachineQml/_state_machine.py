@@ -66,8 +66,9 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QObject> StateMachine::children()': gives a type
     Python has no way to take yet.
   - Qt's 'QBindable<QQmlListProperty<QObject>>
-    StateMachine::bindableChildren() const': gives a type Python has no way
-    to take yet.
+    StateMachine::bindableChildren() const': gives a binding of Qt's
+    properties, 'QBindable<QQmlListProperty<QObject>>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QQmlListProperty<QObject> StateMachine::childrenActualCalculation()
     const': gives a type Python has no way to take yet.
 
@@ -164,6 +165,9 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'StateMachine'
+  #  The signals Qt declares in StateMachine, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('childrenChanged', 'qmlRunningChanged')
 
   #  Qt's StateMachine is built on more than one class. The part of a C++
   #  StateMachine that belongs to a class after the first begins somewhere
@@ -399,14 +403,17 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   def bindableChildren(*__, **_) -> Never:
     """
     Qt's 'QBindable<QQmlListProperty<QObject>>
-    StateMachine::bindableChildren() const': gives a type Python has no way
-    to take yet.
+    StateMachine::bindableChildren() const': gives a binding of Qt's
+    properties, 'QBindable<QQmlListProperty<QObject>>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'StateMachine.bindableChildren' has no cute function yet. Qt's "
         "'QBindable<QQmlListProperty<QObject>> "
-        "StateMachine::bindableChildren() const': gives a type Python has "
-        "no way to take yet.")
+        "StateMachine::bindableChildren() const': gives a binding of Qt's "
+        "properties, 'QBindable<QQmlListProperty<QObject>>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def childrenActualCalculation(*__, **_) -> Never:

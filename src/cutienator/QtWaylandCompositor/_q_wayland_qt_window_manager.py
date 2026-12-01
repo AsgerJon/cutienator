@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl
   from . import QWaylandClient, QWaylandCompositor
@@ -42,10 +42,10 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQtWindowManager that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
   'showIsFullScreen', 'setShowIsFullScreen', 'sendQuitMessage', 'initialize',
-  'interfaceName', 'showIsFullScreenChanged', 'openUrl'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'interface', 'interfaceName', 'showIsFullScreenChanged', 'openUrl'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,13 +54,10 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QWaylandQtWindowManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()':
-    gives 'QWaylandQtWindowManagerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandQtWindowManagerPrivate
-    *QWaylandQtWindowManager::d_func() const': gives
-    'QWaylandQtWindowManagerPrivate', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandQtWindowManager::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
+    *QWaylandQtWindowManager::d_func() const': takes in Python what
+    'QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -78,9 +75,6 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandQtWindowManager.
-  - Each name of Qt's QWaylandQtWindowManager that has no cute function yet,
-    'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +126,25 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandQtWindowManager::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtwindowmanager.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandQtWindowManager::interface()
+    return Rituals.call('ritual_ZN23QWaylandQtWindowManager9interfaceEv')
+
+  @staticmethod
   def interfaceName() -> QByteArray:
     """
     Calls Qt's 'QByteArray QWaylandQtWindowManager::interfaceName()'.
@@ -159,6 +172,9 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQtWindowManager'
+  #  The signals Qt declares in QWaylandQtWindowManager, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('showIsFullScreenChanged', 'openUrl')
 
   #  A C++ QWaylandQtWindowManager Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -319,6 +335,24 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandQtWindowManagerPrivate
+    *QWaylandQtWindowManager::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtwindowmanager.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandQtWindowManagerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()
+    return self.uglySide.call('ritual_ZN23QWaylandQtWindowManager6d_funcEv')
+
   @overload(QWaylandClient)
   @overload(NoneType)
   def sendQuitMessage(self, client: Optional[QWaylandClient]) -> None:
@@ -395,33 +429,3 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
         'l',
         self._addressOf(client), self._valueOf(url),
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandQtWindowManagerPrivate
-      *QWaylandQtWindowManager::d_func()': gives
-      'QWaylandQtWindowManagerPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandQtWindowManagerPrivate
-      *QWaylandQtWindowManager::d_func() const': gives
-      'QWaylandQtWindowManagerPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQtWindowManager.d_func' has no cute function yet. Qt's "
-        "'QWaylandQtWindowManagerPrivate "
-        "*QWaylandQtWindowManager::d_func()': gives "
-        "'QWaylandQtWindowManagerPrivate', which has no cute class yet. "
-        "Qt's 'const QWaylandQtWindowManagerPrivate "
-        "*QWaylandQtWindowManager::d_func() const': gives "
-        "'QWaylandQtWindowManagerPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandQtWindowManager::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQtWindowManager.interface' has no cute function yet. Qt's "
-        "'const struct wl_interface *QWaylandQtWindowManager::interface()': "
-        "gives 'struct wl_interface', which has no cute class yet.")

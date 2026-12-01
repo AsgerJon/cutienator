@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLottie/6.12.0/QtLottie/private/qlottiefreeformshape_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1Ev": ["address"],
+    "ritual_get_20QLottieFreeFormShape15VertexBuildInfo12posKeyframes": [
+      "address", "address"
+    ],
+    "ritual_set_20QLottieFreeFormShape15VertexBuildInfo12posKeyframes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QLottieFreeFormShape15VertexBuildInfo11ciKeyframes": [
+      "address", "address"
+    ],
+    "ritual_set_20QLottieFreeFormShape15VertexBuildInfo11ciKeyframes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QLottieFreeFormShape15VertexBuildInfo11coKeyframes": [
+      "address", "address"
+    ],
+    "ritual_set_20QLottieFreeFormShape15VertexBuildInfo11coKeyframes": [
+      "nothing", "address", "address"
+    ]
+  }
+}

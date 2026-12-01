@@ -145,6 +145,9 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsDropShadowEffect'
+  #  The signals Qt declares in QGraphicsDropShadowEffect, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('offsetChanged', 'blurRadiusChanged', 'colorChanged')
 
   #  What C++ makes a QGraphicsDropShadowEffect of, unasked, where a
   #  QGraphicsDropShadowEffect is taken: the one argument of each constructor

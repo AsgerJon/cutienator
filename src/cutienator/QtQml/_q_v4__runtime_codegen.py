@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS, QV4
 
@@ -30,10 +30,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class RuntimeCodegen(CuteMixin, metaclass=MetaCute):
+class RuntimeCodegen(QV4.Compiler.Codegen):
   """
   The cute side of Qt's QV4::RuntimeCodegen: a plain Python object standing
   in front of one C++ QV4::RuntimeCodegen.
+
+  It is built on the cute 'QV4::Compiler::Codegen', as Qt's
+  QV4::RuntimeCodegen is built on Qt's QV4::Compiler::Codegen, and has
+  everything that class has.
 
   What exists
   -----------
@@ -273,9 +277,9 @@ class RuntimeCodegen(CuteMixin, metaclass=MetaCute):
     Qt's 'void QV4::RuntimeCodegen::generateFromFunctionExpression(const
     QString &sourceCode, QQmlJS::AST::FunctionExpression *ast,
     Compiler::Module *module)': leans on
-    'QV4::Compiler::ScanFunctions::operator()(QQmlJS::AST::Node*)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.RuntimeCodegen.generateFromFunctionExpression' has no cute "
@@ -283,6 +287,6 @@ class RuntimeCodegen(CuteMixin, metaclass=MetaCute):
         "QV4::RuntimeCodegen::generateFromFunctionExpression(const QString "
         "&sourceCode, QQmlJS::AST::FunctionExpression *ast, "
         "Compiler::Module *module)': leans on "
-        "'QV4::Compiler::ScanFunctions::operator()(QQmlJS::AST::Node*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration"
+        "*)', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken.")

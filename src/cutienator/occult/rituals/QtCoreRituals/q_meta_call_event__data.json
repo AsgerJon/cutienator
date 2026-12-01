@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/6.12.0/QtCore/private/qobject_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QMetaCallEvent4DataC1Ev": ["address"],
+    "ritual_get_14QMetaCallEvent4Data5args_": ["address", "address"],
+    "ritual_set_14QMetaCallEvent4Data5args_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QMetaCallEvent4Data13callFunction_": [
+      "address", "address"
+    ],
+    "ritual_set_14QMetaCallEvent4Data13callFunction_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QMetaCallEvent4Data6nargs_": ["int", "address"],
+    "ritual_set_14QMetaCallEvent4Data6nargs_": ["nothing", "address", "int"],
+    "ritual_get_14QMetaCallEvent4Data14method_offset_": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QMetaCallEvent4Data14method_offset_": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QMetaCallEvent4Data16method_relative_": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QMetaCallEvent4Data16method_relative_": [
+      "nothing", "address", "unsigned short"
+    ]
+  }
+}

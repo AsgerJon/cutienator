@@ -110,6 +110,9 @@ class QQuick3DXrHandModel(QQuick3DModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrHandModel'
+  #  The signals Qt declares in QQuick3DXrHandModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('handChanged', 'handTrackerChanged')
 
   #  Fallback Variables
 

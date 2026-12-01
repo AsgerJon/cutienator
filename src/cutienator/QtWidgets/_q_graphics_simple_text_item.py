@@ -50,27 +50,20 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsSimpleTextItem that has a ritual and that
-  Python can call so far, 12 names in all: 'setText', 'text', 'setFont',
+  Python can call so far, 15 names in all: 'setText', 'text', 'setFont',
   'font', 'boundingRect', 'shape', 'contains', 'paint', 'isObscuredBy',
-  'opaqueArea', 'type', 'extension'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'opaqueArea', 'type', 'supportsExtension', 'setExtension', 'extension',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSimpleTextItem::~QGraphicsSimpleTextItem()': the
     destructor: Python never removes a C++ QGraphicsSimpleTextItem.
-  - Qt's 'bool QGraphicsSimpleTextItem::supportsExtension(Extension
-    extension) const': names the enum 'QGraphicsItem::Extension', whose class
-    cannot be named here.
-  - Qt's 'void QGraphicsSimpleTextItem::setExtension(Extension extension,
-    const QVariant &variant)': names the enum 'QGraphicsItem::Extension',
-    whose class cannot be named here.
-  - Qt's 'QGraphicsSimpleTextItemPrivate *QGraphicsSimpleTextItem::d_func()':
-    gives 'QGraphicsSimpleTextItemPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsSimpleTextItemPrivate
-    *QGraphicsSimpleTextItem::d_func() const': gives
-    'QGraphicsSimpleTextItemPrivate', which has no cute class yet.
+    *QGraphicsSimpleTextItem::d_func() const': takes in Python what
+    'QGraphicsSimpleTextItemPrivate *QGraphicsSimpleTextItem::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -277,6 +270,32 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
       ritual = 'ritual_own_ZNK23QGraphicsSimpleTextItem4typeEv'
     return self.uglySide.call(ritual)
 
+  @overload(QGraphicsItem.Extension)
+  def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsSimpleTextItem::supportsExtension(Extension
+    extension) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssimpletextitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsSimpleTextItem::supportsExtension(Extension extension)
+    #      const
+    ritual = (
+        'ritual_ZNK23QGraphicsSimpleTextItem17supportsExtensionEN13QGraphic'
+        'sItem9ExtensionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK23QGraphicsSimpleTextItem17supportsExtensionEN13QG'
+          'raphicsItem9ExtensionE')
+    return self.uglySide.call(ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -351,6 +370,40 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
         'ritual_ZN23QGraphicsSimpleTextItem7setFontERK5QFont',
         self._valueOf(font),
     )
+
+  @overload(QGraphicsItem.Extension, QVariant)
+  def setExtension(
+      self,
+      extension: QGraphicsItem.Extension,
+      variant: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsSimpleTextItem::setExtension(Extension
+    extension, const QVariant &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssimpletextitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsSimpleTextItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    ritual = (
+        'ritual_ZN23QGraphicsSimpleTextItem12setExtensionEN13QGraphicsItem9'
+        'ExtensionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QGraphicsSimpleTextItem12setExtensionEN13QGraphic'
+          'sItem9ExtensionERK8QVariant')
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,3 +545,21 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsSimpleTextItemPrivate
+    *QGraphicsSimpleTextItem::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssimpletextitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsSimpleTextItemPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsSimpleTextItemPrivate *QGraphicsSimpleTextItem::d_func()
+    return self.uglySide.call('ritual_ZN23QGraphicsSimpleTextItem6d_funcEv')

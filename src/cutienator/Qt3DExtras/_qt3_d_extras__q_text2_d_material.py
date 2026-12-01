@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..Qt3DRender import Qt3DRender
+from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,9 +50,9 @@ class QText2DMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QText2DMaterial that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'setColor',
-  'setDistanceFieldTexture'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  that Python can call so far, 4 names in all: 'metaObject', 'setColor',
+  'setDistanceFieldTexture', 'd_func'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +63,9 @@ class QText2DMaterial(Qt3DRender.QMaterial):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QText2DMaterial::~QText2DMaterial()': the destructor:
     Python never removes a C++ Qt3DExtras::QText2DMaterial.
-  - Qt's 'QText2DMaterialPrivate *Qt3DExtras::QText2DMaterial::d_func()':
-    gives 'Qt3DExtras::QText2DMaterialPrivate', which has no cute class yet.
   - Qt's 'const QText2DMaterialPrivate *Qt3DExtras::QText2DMaterial::d_func()
-    const': gives 'Qt3DExtras::QText2DMaterialPrivate', which has no cute
-    class yet.
+    const': takes in Python what 'QText2DMaterialPrivate
+    *Qt3DExtras::QText2DMaterial::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -246,3 +245,24 @@ class QText2DMaterial(Qt3DRender.QMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[Qt3DExtras.QText2DMaterialPrivate]:
+    """
+    Calls Qt's 'QText2DMaterialPrivate
+    *Qt3DExtras::QText2DMaterial::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtext2dmaterial.html#d_func
+
+    Returns
+    -------
+
+    Optional[Qt3DExtras.QText2DMaterialPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QText2DMaterialPrivate *Qt3DExtras::QText2DMaterial::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DExtras15QText2DMaterial6d_funcEv',
+    )
+    return Qt3DExtras.QText2DMaterialPrivate._cuteAt(address)

@@ -47,19 +47,18 @@ class SharedArrayBuffer(QV4.Heap.Object):
   -----------
 
   Every function of Qt's QV4::Heap::SharedArrayBuffer that has a ritual and
-  that Python can call so far, 10 names in all: 'init', 'destroy',
-  'setSharedArrayBuffer', 'isSharedArrayBuffer', 'constArrayData',
-  'arrayDataLength', 'hasSharedArrayData', 'hasDetachedArrayData',
-  'detachArrayData', 'arrayDataNeedsDetach'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QV4::Heap::SharedArrayBuffer that Python can read are
-  attributes, 1 in all: 'isShared'; see the section 'NAMESPACE'.
+  that Python can call so far, 11 names in all: 'init', 'destroy',
+  'setSharedArrayBuffer', 'isSharedArrayBuffer', 'arrayData',
+  'constArrayData', 'arrayDataLength', 'hasSharedArrayData',
+  'hasDetachedArrayData', 'detachArrayData', 'arrayDataNeedsDetach'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QV4::Heap::SharedArrayBuffer that
+  Python can read are attributes, 1 in all: 'isShared'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char *QV4::Heap::SharedArrayBuffer::arrayData()': gives 'char',
-    which has no cute class yet.
   - Qt's 'const QArrayDataPointer<const char>
     &QV4::Heap::SharedArrayBuffer::constArrayDataPointer() const': gives
     'QArrayDataPointer<const char>', which has no cute class yet.
@@ -70,8 +69,7 @@ class SharedArrayBuffer(QV4.Heap.Object):
   What has no ritual
   ------------------
 
-  1 of the 15 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 15 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -85,8 +83,8 @@ class SharedArrayBuffer(QV4.Heap.Object):
     is as in C++.
   - Python never removes the C++ QV4::Heap::SharedArrayBuffer.
   - Each name of Qt's QV4::Heap::SharedArrayBuffer that has no cute function
-    yet, '__init__', 'arrayDataPointer', 'constArrayDataPointer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'arrayDataPointer', 'constArrayDataPointer', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,19 +261,6 @@ class SharedArrayBuffer(QV4.Heap.Object):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::SharedArrayBuffer::SharedArrayBuffer()': the compiler
-    refuses its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.SharedArrayBuffer.__init__' has no cute function yet. "
-        "Qt's 'QV4::Heap::SharedArrayBuffer::SharedArrayBuffer()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,6 +331,25 @@ class SharedArrayBuffer(QV4.Heap.Object):
     """
     #  void QV4::Heap::SharedArrayBuffer::destroy()
     self.uglySide.call('ritual_ZN3QV44Heap17SharedArrayBuffer7destroyEv')
+
+  def arrayData(self) -> Optional[int]:
+    """
+    Calls Qt's 'char *QV4::Heap::SharedArrayBuffer::arrayData()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-sharedarraybuffer.html#arrayData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QV4::Heap::SharedArrayBuffer::arrayData()
+    return self.uglySide.call(
+        'ritual_ZN3QV44Heap17SharedArrayBuffer9arrayDataEv',
+    )
 
   def detachArrayData(self) -> None:
     """

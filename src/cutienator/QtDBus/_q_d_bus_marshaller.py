@@ -52,22 +52,22 @@ class QDBusMarshaller(QDBusArgumentPrivate):
   can call so far, 3 names in all: 'error', 'appendRegisteredType',
   'unregisteredTypeError'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QDBusMarshaller that Python can read are attributes, 5 in all: 'parent',
-  'ba', 'errorString', 'ok', 'skipSignature'; see the section 'NAMESPACE'.
+  QDBusMarshaller that Python can read are attributes, 6 in all: 'parent',
+  'ba', 'errorString', 'closeCode', 'ok', 'skipSignature'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member char QDBusMarshaller::closeCode': gives a
-    single letter as C has it.
+  - Qt's 'writes the data member char QDBusMarshaller::closeCode': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  37 of the 40 functions Qt declares: 21 leans on 'qdbus_resolve_me(char
+  37 of the 40 functions Qt declares: 33 leans on 'qdbus_resolve_me(char
   const*)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken; 12 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 forbidden.
+  no code for that could be taken; 4 forbidden.
 
   What to expect
   --------------
@@ -113,6 +113,7 @@ class QDBusMarshaller(QDBusArgumentPrivate):
   parent = Field()
   ba = Field()
   errorString = Field()
+  closeCode = Field()
   ok = Field()
   skipSignature = Field()
 
@@ -148,6 +149,15 @@ class QDBusMarshaller(QDBusArgumentPrivate):
     """
     #  reads the data member QString QDBusMarshaller::errorString
     return self.uglySide.call('ritual_get_15QDBusMarshaller11errorString')
+
+  @closeCode.GET
+  def _getCloseCode(self) -> str:
+    """
+    Reads Qt's data member 'char QDBusMarshaller::closeCode'.
+    """
+    #  reads the data member char QDBusMarshaller::closeCode
+    letter = self.uglySide.call('ritual_get_15QDBusMarshaller9closeCode')
+    return letter.decode('latin-1')
 
   @ok.GET
   def _getOk(self) -> bool:
@@ -340,48 +350,46 @@ class QDBusMarshaller(QDBusArgumentPrivate):
   @staticmethod
   def append(*__, **_) -> Never:
     """
-    - Qt's 'void QDBusMarshaller::append(bool arg)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(short arg)': Qt's library has no
-      name for it, and its code in Qt's source does not compile apart from
-      its file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(ushort arg)': Qt's library has no
-      name for it, and its code in Qt's source does not compile apart from
-      its file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(int arg)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(uint arg)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(qlonglong arg)': Qt's library has no
-      name for it, and its code in Qt's source does not compile apart from
-      its file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(qulonglong arg)': Qt's library has
-      no name for it, and its code in Qt's source does not compile apart from
-      its file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(double arg)': Qt's library has no
-      name for it, and its code in Qt's source does not compile apart from
-      its file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(const QString &arg)': Qt's library
-      has no name for it, and its code in Qt's source does not compile apart
-      from its file: use of undeclared identifier 'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(const QDBusObjectPath &arg)': Qt's
-      library has no name for it, and its code in Qt's source does not
-      compile apart from its file: use of undeclared identifier
-      'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(const QDBusSignature &arg)': Qt's
-      library has no name for it, and its code in Qt's source does not
-      compile apart from its file: use of undeclared identifier
-      'qIterAppend'.
-    - Qt's 'void QDBusMarshaller::append(const QDBusUnixFileDescriptor
-      &arg)': Qt's library has no name for it, and its code in Qt's source
-      does not compile apart from its file: use of undeclared identifier
-      'qIterAppend'.
     - Qt's 'void QDBusMarshaller::append(uchar arg)': leans on
       'qdbus_resolve_me(char const*)', which Qt's source does not mark for
       use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(bool arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(short arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(ushort arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(int arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(uint arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(qlonglong arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(qulonglong arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(double arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(const QString &arg)': leans on
+      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(const QDBusObjectPath &arg)': leans
+      on 'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(const QDBusSignature &arg)': leans
+      on 'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QDBusMarshaller::append(const QDBusUnixFileDescriptor
+      &arg)': leans on 'qdbus_resolve_me(char const*)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     - Qt's 'void QDBusMarshaller::append(const QStringList &arg)': leans on
       'qdbus_resolve_me(char const*)', which Qt's source does not mark for
       use from outside Qt and has no code for that could be taken.
@@ -394,56 +402,56 @@ class QDBusMarshaller(QDBusArgumentPrivate):
     """
     raise NotImplementedError(
         "'QDBusMarshaller.append' has no cute function yet. Qt's 'void "
-        "QDBusMarshaller::append(bool arg)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(short arg)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(ushort arg)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(int arg)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(uint arg)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(qlonglong arg)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(qulonglong arg)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(double arg)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(const QString &arg)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qIterAppend'. Qt's "
-        "'void QDBusMarshaller::append(const QDBusObjectPath &arg)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'qIterAppend'. Qt's 'void QDBusMarshaller::append(const "
-        "QDBusSignature &arg)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'qIterAppend'. Qt's 'void "
-        "QDBusMarshaller::append(const QDBusUnixFileDescriptor &arg)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'qIterAppend'. Qt's 'void QDBusMarshaller::append(uchar arg)': "
+        "QDBusMarshaller::append(uchar arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(bool arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(short arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(ushort arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(int arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(uint arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(qlonglong arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(qulonglong arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(double arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(const QString &arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(const QDBusObjectPath &arg)': "
         "leans on 'qdbus_resolve_me(char const*)', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
-        "taken. Qt's 'void QDBusMarshaller::append(const QStringList "
+        "taken. Qt's 'void QDBusMarshaller::append(const QDBusSignature "
         "&arg)': leans on 'qdbus_resolve_me(char const*)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken. Qt's 'void QDBusMarshaller::append(const "
-        "QByteArray &arg)': leans on 'qdbus_resolve_me(char const*)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's 'bool QDBusMarshaller::append(const "
-        "QDBusVariant &arg)': leans on 'qdbus_resolve_me(char const*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "QDBusUnixFileDescriptor &arg)': leans on 'qdbus_resolve_me(char "
+        "const*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken. Qt's 'void "
+        "QDBusMarshaller::append(const QStringList &arg)': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'void QDBusMarshaller::append(const QByteArray &arg)': leans "
+        "on 'qdbus_resolve_me(char const*)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'bool QDBusMarshaller::append(const QDBusVariant "
+        "&arg)': leans on 'qdbus_resolve_me(char const*)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def appendCrossMarshalling(*__, **_) -> Never:

@@ -25,7 +25,11 @@ from ..occult import Rituals
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQueryServicePrivate):
@@ -44,10 +48,11 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
   -----------
 
   Every function of Qt's Qt3DRender::RayCasting::QRayCastingServicePrivate
-  that has a ritual and that Python can call so far, 1 name in all: 'q_func'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's Qt3DRender::RayCasting::QRayCastingServicePrivate that Python can read
-  are attributes, 1 in all: 'm_handlesCount'; see the section 'NAMESPACE'.
+  that has a ritual and that Python can call so far, 2 names in all:
+  'collides', 'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::RayCasting::QRayCastingServicePrivate
+  that Python can read are attributes, 1 in all: 'm_handlesCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,12 +61,6 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     *Qt3DRender::RayCasting::QRayCastingServicePrivate::q_func() const':
     takes in Python what 'QRayCastingService
     *Qt3DRender::RayCasting::QRayCastingServicePrivate::q_func()' takes.
-
-  What has no ritual
-  ------------------
-
-  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -76,9 +75,6 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     is as in C++.
   - Python never removes the C++
     Qt3DRender::RayCasting::QRayCastingServicePrivate.
-  - Each name of Qt's Qt3DRender::RayCasting::QRayCastingServicePrivate that
-    has no cute function yet, 'collides', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside
@@ -471,6 +467,115 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(
+      WAIT['Qt3DRender.RayCasting.QRay3D'],
+      WAIT['Qt3DRender.RayCasting.QBoundingVolumeProvider'],
+      Qt3DRender.RayCasting.QAbstractCollisionQueryService.QueryMode, int,
+  )
+  @overload(
+      WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType,
+      Qt3DRender.RayCasting.QAbstractCollisionQueryService.QueryMode, int,
+  )
+  def collides(
+      self,
+      ray: Qt3DRender.RayCasting.QRay3D,
+      provider: Optional[Qt3DRender.RayCasting.QBoundingVolumeProvider],
+      mode: Qt3DRender.RayCasting.QAbstractCollisionQueryService.QueryMode,
+      handle: int,
+  ) -> Qt3DRender.RayCasting.QCollisionQueryResult:
+    """
+    Calls Qt's 'QCollisionQueryResult
+    Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const QRay3D
+    &ray, QBoundingVolumeProvider *provider,
+    QAbstractCollisionQueryService::QueryMode mode, const QQueryHandle
+    &handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingserviceprivate.html
+
+    Parameters
+    ----------
+
+    ray : Qt3DRender.RayCasting.QRay3D
+      Passed on as a value: Qt reads the C++ Qt3DRender::RayCasting::QRay3D,
+      which stays Python's own.
+
+    provider : Optional[Qt3DRender.RayCasting.QBoundingVolumeProvider]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mode : Qt3DRender.RayCasting.QAbstractCollisionQueryService.QueryMode
+      Passed on as its number.
+
+    handle : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Qt3DRender.RayCasting.QCollisionQueryResult
+      A new cute Qt3DRender::RayCasting::QCollisionQueryResult around the
+      copy Qt gave back. Python owns it.
+    """
+    #  QCollisionQueryResult
+    #      Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const
+    #      QRay3D &ray, QBoundingVolumeProvider *provider,
+    #      QAbstractCollisionQueryService::QueryMode mode, const QQueryHandle
+    #      &handle)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8colli'
+        'desERKNS0_6QRay3DEPNS0_23QBoundingVolumeProviderENS0_30QAbstractCo'
+        'llisionQueryService9QueryModeERKi',
+        self._valueOf(ray), self._addressOf(provider), mode.value, handle,
+    )
+    return Qt3DRender.RayCasting.QCollisionQueryResult._cuteOwning(address)
+
+  @overload(
+      WAIT['Qt3DRender.RayCasting.QRay3D'],
+      WAIT['Qt3DRender.RayCasting.QBoundingVolume'],
+  )
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType)
+  def collides(
+      self,
+      ray: Qt3DRender.RayCasting.QRay3D,
+      volume: Optional[Qt3DRender.RayCasting.QBoundingVolume],
+  ) -> Qt3DRender.RayCasting.QCollisionQueryResult.Hit:
+    """
+    Calls Qt's 'QCollisionQueryResult::Hit
+    Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const QRay3D
+    &ray, const QBoundingVolume *volume)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingserviceprivate.html
+
+    Parameters
+    ----------
+
+    ray : Qt3DRender.RayCasting.QRay3D
+      Passed on as a value: Qt reads the C++ Qt3DRender::RayCasting::QRay3D,
+      which stays Python's own.
+
+    volume : Optional[Qt3DRender.RayCasting.QBoundingVolume]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Qt3DRender.RayCasting.QCollisionQueryResult.Hit
+      A new cute Qt3DRender::RayCasting::QCollisionQueryResult::Hit around
+      the copy Qt gave back. Python owns it.
+    """
+    #  QCollisionQueryResult::Hit
+    #      Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const
+    #      QRay3D &ray, const QBoundingVolume *volume)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8colli'
+        'desERKNS0_6QRay3DEPKNS0_15QBoundingVolumeE',
+        self._valueOf(ray), self._addressOf(volume),
+    )
+    return Qt3DRender.RayCasting.QCollisionQueryResult.Hit._cuteOwning(address)
+
   def q_func(self) -> Optional[Qt3DRender.RayCasting.QRayCastingService]:
     """
     Calls Qt's 'QRayCastingService
@@ -493,37 +598,3 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
         'cEv',
     )
     return Qt3DRender.RayCasting.QRayCastingService._cuteAt(address)
-
-  @staticmethod
-  def collides(*__, **_) -> Never:
-    """
-    - Qt's 'QCollisionQueryResult
-      Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const
-      QRay3D &ray, QBoundingVolumeProvider *provider,
-      QAbstractCollisionQueryService::QueryMode mode, const QQueryHandle
-      &handle)': Qt's library has no name for it, and its code in Qt's source
-      does not compile apart from its file: no member named 'intersects' in
-      'Qt3DRender::RayCasting::QCollisionQueryResult::Hit'.
-    - Qt's 'QCollisionQueryResult::Hit
-      Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const
-      QRay3D &ray, const QBoundingVolume *volume)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: unknown type name 'Hit'; did you mean
-      'QCollisionQueryResult::Hit'?.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QRayCastingServicePrivate.collides' has no "
-        "cute function yet. Qt's 'QCollisionQueryResult "
-        "Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const "
-        "QRay3D &ray, QBoundingVolumeProvider *provider, "
-        "QAbstractCollisionQueryService::QueryMode mode, const QQueryHandle "
-        "&handle)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no member named "
-        "'intersects' in "
-        "'Qt3DRender::RayCasting::QCollisionQueryResult::Hit'. Qt's "
-        "'QCollisionQueryResult::Hit "
-        "Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const "
-        "QRay3D &ray, const QBoundingVolume *volume)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: unknown type name 'Hit'; did you mean "
-        "'QCollisionQueryResult::Hit'?.")

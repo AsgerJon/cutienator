@@ -387,8 +387,8 @@ class QModbusRtuSerialServer(QModbusServer):
     ----------
 
     request : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     Returns
     -------
@@ -399,9 +399,12 @@ class QModbusRtuSerialServer(QModbusServer):
     """
     #  QModbusResponse QModbusRtuSerialServer::processRequest(const
     #      QModbusPdu &request)
-    address = self.uglySide.call(
-        'ritual_ZN22QModbusRtuSerialServer14processRequestERK10QModbusPdu',
-        self._addressOf(request),
-    )
+    ritual = (
+        'ritual_ZN22QModbusRtuSerialServer14processRequestERK10QModbusPdu')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QModbusRtuSerialServer14processRequestERK10QModbu'
+          'sPdu')
+    address = self.uglySide.call(ritual, self._valueOf(request))
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)

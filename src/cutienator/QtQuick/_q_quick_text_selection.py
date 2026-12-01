@@ -190,6 +190,12 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextSelection'
+  #  The signals Qt declares in QQuickTextSelection, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'documentChanged', 'selectionStartChanged', 'selectionEndChanged',
+      'textChanged', 'fontChanged', 'colorChanged', 'alignmentChanged',
+  )
 
   #  Qt's QQuickTextSelection is built on more than one class. The part of a
   #  C++ QQuickTextSelection that belongs to a class after the first begins

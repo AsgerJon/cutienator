@@ -12,11 +12,13 @@ QResourceFileEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from . import QAbstractFileEngine, QDirListing, QIODeviceBase, QStringList
+from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
+from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -38,26 +40,20 @@ class QResourceFileEngine(QAbstractFileEngine):
   -----------
 
   Every function of Qt's QResourceFileEngine that has a ritual and that
-  Python can call so far, 13 names in all: 'setFileName', 'close', 'flush',
-  'size', 'pos', 'atEnd', 'seek', 'caseSensitive', 'fileFlags', 'fileName',
-  'ownerId', 'extension', 'supportsExtension'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 16 names in all: 'd_func', 'setFileName', 'open',
+  'close', 'flush', 'size', 'pos', 'atEnd', 'seek', 'read', 'caseSensitive',
+  'fileFlags', 'fileName', 'ownerId', 'extension', 'supportsExtension'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QResourceFileEnginePrivate *QResourceFileEngine::d_func()': gives
-    'QResourceFileEnginePrivate', which has no cute class yet.
   - Qt's 'const QResourceFileEnginePrivate *QResourceFileEngine::d_func()
-    const': gives 'QResourceFileEnginePrivate', which has no cute class yet.
+    const': takes in Python what 'QResourceFileEnginePrivate
+    *QResourceFileEngine::d_func()' takes.
   - Qt's 'QResourceFileEngine::~QResourceFileEngine()': the destructor:
     Python never removes a C++ QResourceFileEngine.
-  - Qt's 'bool QResourceFileEngine::open(QIODevice::OpenMode flags,
-    std::optional<QFile::Permissions> permissions)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'qint64 QResourceFileEngine::read(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
   - Qt's 'QDateTime QResourceFileEngine::fileTime(QFile::FileTime time)
     const': takes a type Python has no way to hand over yet.
   - Qt's 'IteratorUniquePtr QResourceFileEngine::beginEntryList(const QString
@@ -67,8 +63,7 @@ class QResourceFileEngine(QAbstractFileEngine):
   What has no ritual
   ------------------
 
-  1 of the 21 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  1 of the 21 functions Qt declares: 1 leans on 'QResourceFileEnginePrivate.
 
   What to expect
   --------------
@@ -321,16 +316,16 @@ class QResourceFileEngine(QAbstractFileEngine):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QResourceFileEngine::QResourceFileEngine(const QString &path)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QResourceFileEnginePrivate'.
+    leans on 'QResourceFileEnginePrivate::unmapUncompressed_sys()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QResourceFileEngine.__init__' has no cute function yet. Qt's "
         "'QResourceFileEngine::QResourceFileEngine(const QString &path)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QResourceFileEnginePrivate'.")
+        "leans on 'QResourceFileEnginePrivate::unmapUncompressed_sys()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,6 +346,54 @@ class QResourceFileEngine(QAbstractFileEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QResourceFileEnginePrivate *QResourceFileEngine::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresourcefileengine.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QResourceFileEnginePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QResourceFileEnginePrivate *QResourceFileEngine::d_func()
+    return self.uglySide.call('ritual_ZN19QResourceFileEngine6d_funcEv')
+
+  @overload(QIODeviceBase.OpenMode, QFileDevice.Permissions)
+  @overload(QIODeviceBase.OpenMode, NoneType)
+  def open(
+      self,
+      flags: QIODeviceBase.OpenMode,
+      permissions: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QResourceFileEngine::open(QIODevice::OpenMode flags,
+    std::optional<QFile::Permissions> permissions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresourcefileengine.html#open
+
+    Parameters
+    ----------
+
+    flags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    permissions : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QResourceFileEngine::open(QIODevice::OpenMode flags,
+    #      std::optional<QFile::Permissions> permissions)
+    permissions = self._memoryOf(
+        None if permissions is None else [permissions.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZN19QResourceFileEngine4openE6QFlagsIN13QIODeviceBase12Open'
+        'ModeFlagEESt8optionalIS0_IN11QFileDevice10PermissionEEE',
+        flags.value, permissions[0],
+    )
 
   def close(self) -> bool:
     """
@@ -394,6 +437,33 @@ class QResourceFileEngine(QAbstractFileEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QResourceFileEngine4seekEx'
     return self.uglySide.call(ritual, pos)
+
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QResourceFileEngine::read(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresourcefileengine.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QResourceFileEngine::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN19QResourceFileEngine4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19QResourceFileEngine4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   @overload(QAbstractFileEngine.Extension)
   @overload(

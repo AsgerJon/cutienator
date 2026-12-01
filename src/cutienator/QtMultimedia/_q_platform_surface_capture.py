@@ -12,6 +12,7 @@ QPlatformSurfaceCapture binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -52,14 +53,15 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   -----------
 
   Every function of Qt's QPlatformSurfaceCapture that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'setActive',
-  'isActive', 'error', 'errorString', 'setIgnoreCursor', 'ignoreCursor',
-  'setIgnoreDropShadow', 'ignoreDropShadow', 'setActiveInternal',
-  'updateError', 'sourceChanged', 'errorOccurred'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QPlatformSurfaceCapture that Python can read are
-  attributes, 3 in all: 'm_active', 'm_ignoreCursor', 'm_ignoreDropShadow';
-  see the section 'NAMESPACE'.
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'setActive',
+  'isActive', 'error', 'errorString', 'setFrameRate', 'frameRate',
+  'setIgnoreCursor', 'ignoreCursor', 'setIgnoreDropShadow',
+  'ignoreDropShadow', 'setActiveInternal', 'updateError', 'sourceChanged',
+  'errorOccurred', 'frameRateChanged'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QPlatformSurfaceCapture that Python can read are
+  attributes, 4 in all: 'm_frameRate', 'm_active', 'm_ignoreCursor',
+  'm_ignoreDropShadow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,17 +74,14 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     type Python has no way to hand over yet.
   - Qt's 'Source QPlatformSurfaceCapture::source() const': gives a type
     Python has no way to take yet.
-  - Qt's 'void QPlatformSurfaceCapture::setFrameRate(std::optional<qreal>
-    a0)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::optional<qreal> QPlatformSurfaceCapture::frameRate() const':
-    gives a type Python has no way to take yet.
   - Qt's 'bool QPlatformSurfaceCapture::checkScreenWithError(ScreenSource
     &screen)': names 'QPlatformSurfaceCapture::ScreenSource', which has no
     cute class yet.
   - Qt's 'void QPlatformSurfaceCapture::sourceChanged(ScreenSource a0)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'void QPlatformSurfaceCapture::frameRateChanged(std::optional<qreal>
-    a0)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<qreal>
+    QPlatformSurfaceCapture::m_frameRate': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,9 +105,8 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformSurfaceCapture that has no cute function yet,
-    '__init__', 'checkScreenWithError', 'frameRate', 'frameRateChanged',
-    'setFrameRate', 'setSource', 'source', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'checkScreenWithError', 'setSource', 'source', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformSurfaceCapture, each a class in here
@@ -182,6 +180,9 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformSurfaceCapture'
+  #  The signals Qt declares in QPlatformSurfaceCapture, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('sourceChanged', 'errorOccurred', 'frameRateChanged')
 
   #  The functions Qt calls itself that QPlatformSurfaceCapture is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -207,6 +208,7 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_frameRate = Field()
   m_active = Field()
   m_ignoreCursor = Field()
   m_ignoreDropShadow = Field()
@@ -216,6 +218,22 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameRate.GET
+  def _getM_frameRate(self) -> Optional[float]:
+    """
+    Reads Qt's data member 'std::optional<qreal>
+    QPlatformSurfaceCapture::m_frameRate'.
+    """
+    #  reads the data member std::optional<qreal>
+    #      QPlatformSurfaceCapture::m_frameRate
+    address = self.uglySide.call(
+        'ritual_get_23QPlatformSurfaceCapture11m_frameRate',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_double.from_address(address).value
+    return found
 
   @m_active.GET
   def _getM_active(self) -> bool:
@@ -319,6 +337,29 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
         'ritual_ZNK23QPlatformSurfaceCapture11errorStringEv',
     )
 
+  def frameRate(self) -> Optional[float]:
+    """
+    Calls Qt's 'std::optional<qreal> QPlatformSurfaceCapture::frameRate()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsurfacecapture.html#frameRate
+
+    Returns
+    -------
+
+    Optional[float]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qreal> QPlatformSurfaceCapture::frameRate() const
+    address = self.uglySide.call(
+        'ritual_ZNK23QPlatformSurfaceCapture9frameRateEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_double.from_address(address).value
+    return found
+
   def ignoreCursor(self) -> bool:
     """
     Calls Qt's 'bool QPlatformSurfaceCapture::ignoreCursor() const'.
@@ -407,6 +448,30 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN23QPlatformSurfaceCapture9setActiveEb'
     self.uglySide.call(ritual, active)
+
+  @overload(float)
+  @overload(NoneType)
+  def setFrameRate(self, frameRate: Optional[float]) -> None:
+    """
+    Calls Qt's 'void
+    QPlatformSurfaceCapture::setFrameRate(std::optional<qreal> a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsurfacecapture.html#setFrameRate
+
+    Parameters
+    ----------
+
+    frameRate : Optional[float]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QPlatformSurfaceCapture::setFrameRate(std::optional<qreal> a0)
+    frameRate = self._memoryOf(
+        None if frameRate is None else [frameRate], ctypes.c_double)
+    self.uglySide.call(
+        'ritual_ZN23QPlatformSurfaceCapture12setFrameRateESt8optionalIdE',
+        frameRate[0],
+    )
 
   @overload(bool)
   def setIgnoreCursor(self, ignore: bool) -> None:
@@ -586,6 +651,31 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
         error.value, errorString,
     )
 
+  @overload(float)
+  @overload(NoneType)
+  def frameRateChanged(self, a0: Optional[float]) -> None:
+    """
+    Calls Qt's 'void
+    QPlatformSurfaceCapture::frameRateChanged(std::optional<qreal> a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsurfacecapture.html#frameRateChanged
+
+    Parameters
+    ----------
+
+    a0 : Optional[float]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QPlatformSurfaceCapture::frameRateChanged(std::optional<qreal>
+    #      a0)
+    a0 = self._memoryOf(None if a0 is None else [a0], ctypes.c_double)
+    self.uglySide.call(
+        'ritual_ZN23QPlatformSurfaceCapture16frameRateChangedESt8optionalId'
+        'E',
+        a0[0],
+    )
+
   @staticmethod
   def checkScreenWithError(*__, **_) -> Never:
     """
@@ -599,41 +689,6 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
         "QPlatformSurfaceCapture::checkScreenWithError(ScreenSource "
         "&screen)': names 'QPlatformSurfaceCapture::ScreenSource', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def frameRate(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<qreal> QPlatformSurfaceCapture::frameRate() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSurfaceCapture.frameRate' has no cute function yet. Qt's "
-        "'std::optional<qreal> QPlatformSurfaceCapture::frameRate() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def frameRateChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSurfaceCapture::frameRateChanged(std::optional<qreal>
-    a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSurfaceCapture.frameRateChanged' has no cute function "
-        "yet. Qt's 'void "
-        "QPlatformSurfaceCapture::frameRateChanged(std::optional<qreal> "
-        "a0)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setFrameRate(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSurfaceCapture::setFrameRate(std::optional<qreal>
-    a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSurfaceCapture.setFrameRate' has no cute function yet. "
-        "Qt's 'void "
-        "QPlatformSurfaceCapture::setFrameRate(std::optional<qreal> a0)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def setSource(*__, **_) -> Never:

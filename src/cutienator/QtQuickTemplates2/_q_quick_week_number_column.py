@@ -22,7 +22,8 @@ from . import QQuickControl
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QLocale, QMarginsF, QMetaObject, QRectF
+  from ..QtCore import QLocale, QMarginsF, QMetaObject, QRectF, QVariant
+  from ..QtQml import QQmlComponent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,10 +45,11 @@ class QQuickWeekNumberColumn(QQuickControl):
   -----------
 
   Every function of Qt's QQuickWeekNumberColumn that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'monthChanged',
-  'yearChanged', 'sourceChanged', 'delegateChanged', 'componentComplete',
-  'geometryChange', 'localeChange', 'paddingChange'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 14 names in all: 'metaObject', 'month', 'year',
+  'source', 'delegate', 'monthChanged', 'yearChanged', 'sourceChanged',
+  'delegateChanged', 'componentComplete', 'geometryChange', 'localeChange',
+  'paddingChange', 'd_func'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,18 +58,15 @@ class QQuickWeekNumberColumn(QQuickControl):
     Qt's own inner workings.
   - Qt's 'int QQuickWeekNumberColumn::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickWeekNumberColumnPrivate *QQuickWeekNumberColumn::d_func()':
-    gives 'QQuickWeekNumberColumnPrivate', which has no cute class yet.
   - Qt's 'const QQuickWeekNumberColumnPrivate
-    *QQuickWeekNumberColumn::d_func() const': gives
-    'QQuickWeekNumberColumnPrivate', which has no cute class yet.
+    *QQuickWeekNumberColumn::d_func() const': takes in Python what
+    'QQuickWeekNumberColumnPrivate *QQuickWeekNumberColumn::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  14 of the 27 functions Qt declares: 9 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickWeekNumberColumn.
+  10 of the 27 functions Qt declares: 3 leans on 'QQuickWeekNumberColumn; 3
+  leans on 'QQuickWeekNumberModel; 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -84,9 +83,8 @@ class QQuickWeekNumberColumn(QQuickControl):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickWeekNumberColumn that has no cute function yet,
-    '__init__', 'delegate', 'month', 'setDelegate', 'setMonth', 'setSource',
-    'setYear', 'source', 'year', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'setDelegate', 'setMonth', 'setSource', 'setYear', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +98,11 @@ class QQuickWeekNumberColumn(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWeekNumberColumn'
+  #  The signals Qt declares in QQuickWeekNumberColumn, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'monthChanged', 'yearChanged', 'sourceChanged', 'delegateChanged',
+  )
 
   #  Fallback Variables
 
@@ -135,6 +138,64 @@ class QQuickWeekNumberColumn(QQuickControl):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def month(self) -> int:
+    """
+    Calls Qt's 'int QQuickWeekNumberColumn::month() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbercolumn.html#month
+    """
+    #  int QQuickWeekNumberColumn::month() const
+    return self.uglySide.call('ritual_ZNK22QQuickWeekNumberColumn5monthEv')
+
+  def year(self) -> int:
+    """
+    Calls Qt's 'int QQuickWeekNumberColumn::year() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbercolumn.html#year
+    """
+    #  int QQuickWeekNumberColumn::year() const
+    return self.uglySide.call('ritual_ZNK22QQuickWeekNumberColumn4yearEv')
+
+  def source(self) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQuickWeekNumberColumn::source() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbercolumn.html#source
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQuickWeekNumberColumn::source() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QQuickWeekNumberColumn6sourceEv',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  def delegate(self) -> Optional[QQmlComponent]:
+    """
+    Calls Qt's 'QQmlComponent *QQuickWeekNumberColumn::delegate() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickweeknumbercolumn.html#delegate
+
+    Returns
+    -------
+
+    Optional[QQmlComponent]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlComponent *QQuickWeekNumberColumn::delegate() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QQuickWeekNumberColumn8delegateEv',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,16 +216,16 @@ class QQuickWeekNumberColumn(QQuickControl):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQuickWeekNumberColumn::QQuickWeekNumberColumn(QQuickItem
-    *parent)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'QQuickWeekNumberColumnPrivate'.
+    *parent)': leans on 'QQuickWeekNumberModel::yearChanged()', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberColumn.__init__' has no cute function yet. Qt's "
         "'QQuickWeekNumberColumn::QQuickWeekNumberColumn(QQuickItem "
-        "*parent)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QQuickWeekNumberColumnPrivate'.")
+        "*parent)': leans on 'QQuickWeekNumberModel::yearChanged()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,121 +396,77 @@ class QQuickWeekNumberColumn(QQuickControl):
         ritual, self._valueOf(newPadding), self._valueOf(oldPadding),
     )
 
-  @staticmethod
-  def delegate(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'QQmlComponent *QQuickWeekNumberColumn::delegate() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickWeekNumberColumnPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberColumn.delegate' has no cute function yet. Qt's "
-        "'QQmlComponent *QQuickWeekNumberColumn::delegate() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickWeekNumberColumnPrivate'.")
+    Calls Qt's 'QQuickWeekNumberColumnPrivate
+    *QQuickWeekNumberColumn::d_func()'.
 
-  @staticmethod
-  def month(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbercolumn.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickWeekNumberColumnPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    Qt's 'int QQuickWeekNumberColumn::month() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const
-    QQuickWeekNumberColumnPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberColumn.month' has no cute function yet. Qt's 'int "
-        "QQuickWeekNumberColumn::month() const': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type 'const "
-        "QQuickWeekNumberColumnPrivate'.")
+    #  QQuickWeekNumberColumnPrivate *QQuickWeekNumberColumn::d_func()
+    return self.uglySide.call('ritual_ZN22QQuickWeekNumberColumn6d_funcEv')
 
   @staticmethod
   def setDelegate(*__, **_) -> Never:
     """
     Qt's 'void QQuickWeekNumberColumn::setDelegate(QQmlComponent *delegate)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickWeekNumberColumnPrivate'.
+    leans on 'QQuickWeekNumberColumn::delegateChanged()', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberColumn.setDelegate' has no cute function yet. "
         "Qt's 'void QQuickWeekNumberColumn::setDelegate(QQmlComponent "
-        "*delegate)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QQuickWeekNumberColumnPrivate'.")
+        "*delegate)': leans on 'QQuickWeekNumberColumn::delegateChanged()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setMonth(*__, **_) -> Never:
     """
-    Qt's 'void QQuickWeekNumberColumn::setMonth(int month)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type
-    'QQuickWeekNumberColumnPrivate'.
+    Qt's 'void QQuickWeekNumberColumn::setMonth(int month)': leans on
+    'QQuickWeekNumberModel::monthChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberColumn.setMonth' has no cute function yet. Qt's "
-        "'void QQuickWeekNumberColumn::setMonth(int month)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QQuickWeekNumberColumnPrivate'.")
+        "'void QQuickWeekNumberColumn::setMonth(int month)': leans on "
+        "'QQuickWeekNumberModel::monthChanged()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setSource(*__, **_) -> Never:
     """
     Qt's 'void QQuickWeekNumberColumn::setSource(const QVariant &source)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickWeekNumberColumnPrivate'.
+    leans on 'QQuickWeekNumberColumn::sourceChanged()', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberColumn.setSource' has no cute function yet. Qt's "
         "'void QQuickWeekNumberColumn::setSource(const QVariant &source)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuickWeekNumberColumnPrivate'.")
+        "leans on 'QQuickWeekNumberColumn::sourceChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setYear(*__, **_) -> Never:
     """
-    Qt's 'void QQuickWeekNumberColumn::setYear(int year)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type
-    'QQuickWeekNumberColumnPrivate'.
+    Qt's 'void QQuickWeekNumberColumn::setYear(int year)': leans on
+    'QQuickWeekNumberModel::yearChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberColumn.setYear' has no cute function yet. Qt's "
-        "'void QQuickWeekNumberColumn::setYear(int year)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QQuickWeekNumberColumnPrivate'.")
-
-  @staticmethod
-  def source(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQuickWeekNumberColumn::source() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickWeekNumberColumnPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberColumn.source' has no cute function yet. Qt's "
-        "'QVariant QQuickWeekNumberColumn::source() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuickWeekNumberColumnPrivate'.")
-
-  @staticmethod
-  def year(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickWeekNumberColumn::year() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickWeekNumberColumnPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberColumn.year' has no cute function yet. Qt's 'int "
-        "QQuickWeekNumberColumn::year() const': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type 'const "
-        "QQuickWeekNumberColumnPrivate'.")
+        "'void QQuickWeekNumberColumn::setYear(int year)': leans on "
+        "'QQuickWeekNumberModel::yearChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

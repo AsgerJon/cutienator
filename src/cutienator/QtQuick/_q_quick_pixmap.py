@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -63,15 +64,16 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   'load', 'loadImageFromDevice', 'clear', 'connectFinished',
   'connectDownloadProgress', 'purgeCache', 'isCached',
   'isScalableImageFormat'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPixmap that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickPixmap::~QQuickPixmap()': the destructor: Python never
     removes a C++ QQuickPixmap.
-  - Qt's 'reads the data member QQuickPixmapData * QQuickPixmap::d': gives
-    'QQuickPixmapData', which has no cute class yet.
+  - Qt's 'writes the data member QQuickPixmapData * QQuickPixmap::d': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -257,12 +259,26 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPixmap, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickPixmapData * QQuickPixmap::d'.
+    """
+    #  reads the data member QQuickPixmapData * QQuickPixmap::d
+    return self.uglySide.call('ritual_get_12QQuickPixmap1d')
 
   def isNull(self) -> bool:
     """

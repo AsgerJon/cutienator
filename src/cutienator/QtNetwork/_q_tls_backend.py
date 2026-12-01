@@ -55,25 +55,27 @@ class QTlsBackend(QObject):
   -----------
 
   Every function of Qt's QTlsBackend that has a ritual and that Python can
-  call so far, 49 names in all: 'metaObject', 'tr', 'isValid',
+  call so far, 54 names in all: 'metaObject', 'tr', 'isValid',
   'tlsLibraryVersionNumber', 'tlsLibraryVersionString',
   'tlsLibraryBuildVersionNumber', 'tlsLibraryBuildVersionString',
   'ensureInitialized', 'backendName', 'createKey', 'createCertificate',
-  'systemCaCertificates', 'createTlsCryptograph', 'createDtlsCookieVerifier',
-  'ellipticCurvesIds', 'curveIdFromShortName', 'curveIdFromLongName',
-  'shortNameForId', 'longNameForId', 'isTlsNamedCurve',
-  'dhParametersFromDer', 'dhParametersFromPem', 'availableBackendNames',
-  'defaultBackendName', 'findBackend', 'activeOrAnyBackend', 'resetBackend',
-  'setupClientPskAuth', 'setupServerPskAuth', 'createCiphersuite',
-  'defaultCiphers', 'defaultDtlsCiphers', 'setDefaultCiphers',
-  'setDefaultDtlsCiphers', 'setDefaultSupportedCiphers',
-  'resetDefaultEllipticCurves', 'setDefaultCaCertificates',
-  'rootLoadingOnDemandAllowed', 'storePeerCertificate',
-  'storePeerCertificateChain', 'clearPeerCertificates',
-  'setPeerSessionShared', 'setSessionAsn1', 'setSessionLifetimeHint',
-  'setAlpnStatus', 'setNegotiatedProtocol', 'addTrustedRoot',
-  'setEphemeralKey', 'forceAutotestSecurityLevel'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'systemCaCertificates', 'createTlsCryptograph', 'createDtlsCryptograph',
+  'createDtlsCookieVerifier', 'X509Verifier', 'X509PemReader',
+  'X509DerReader', 'X509Pkcs12Reader', 'ellipticCurvesIds',
+  'curveIdFromShortName', 'curveIdFromLongName', 'shortNameForId',
+  'longNameForId', 'isTlsNamedCurve', 'dhParametersFromDer',
+  'dhParametersFromPem', 'availableBackendNames', 'defaultBackendName',
+  'findBackend', 'activeOrAnyBackend', 'resetBackend', 'setupClientPskAuth',
+  'setupServerPskAuth', 'createCiphersuite', 'defaultCiphers',
+  'defaultDtlsCiphers', 'setDefaultCiphers', 'setDefaultDtlsCiphers',
+  'setDefaultSupportedCiphers', 'resetDefaultEllipticCurves',
+  'setDefaultCaCertificates', 'rootLoadingOnDemandAllowed',
+  'storePeerCertificate', 'storePeerCertificateChain',
+  'clearPeerCertificates', 'setPeerSessionShared', 'setSessionAsn1',
+  'setSessionLifetimeHint', 'setAlpnStatus', 'setNegotiatedProtocol',
+  'addTrustedRoot', 'setEphemeralKey', 'forceAutotestSecurityLevel'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,17 +95,6 @@ class QTlsBackend(QObject):
   - Qt's 'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses()
     const': gives a list of the enum 'QSsl::ImplementedClass', which no class
     declares, so no class has the rituals of its list.
-  - Qt's 'QTlsPrivate::DtlsCryptograph
-    *QTlsBackend::createDtlsCryptograph(class QDtls *qObject, int mode)
-    const': names 'class QDtls', which has no cute class yet.
-  - Qt's 'QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols(const
     QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
     which no class declares, so no class has the rituals of its list.
@@ -137,11 +128,10 @@ class QTlsBackend(QObject):
   - Qt tells when it has removed the C++ QTlsBackend. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QTlsBackend that has no cute function yet,
-    'X509DerReader', 'X509PemReader', 'X509Pkcs12Reader', 'X509Verifier',
-    '__init__', 'backend', 'createDtlsCryptograph', 'implementedClasses',
-    'supportedFeatures', 'supportedProtocols', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QTlsBackend that has no cute function yet, '__init__',
+    'backend', 'implementedClasses', 'supportedFeatures',
+    'supportedProtocols', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1497,6 +1487,46 @@ class QTlsBackend(QObject):
     address = self.uglySide.call(ritual)
     return QTlsPrivate.TlsCryptograph._cuteAt(address)
 
+  @overload(int, int)
+  @overload(NoneType, int)
+  def createDtlsCryptograph(
+      self,
+      qObject: Optional[int],
+      mode: int,
+  ) -> Optional[QTlsPrivate.DtlsCryptograph]:
+    """
+    Calls Qt's 'QTlsPrivate::DtlsCryptograph
+    *QTlsBackend::createDtlsCryptograph(class QDtls *qObject, int mode)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsbackend.html#createDtlsCryptograph
+
+    Parameters
+    ----------
+
+    qObject : Optional[int]
+      The address of a 'class QDtls', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    mode : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTlsPrivate.DtlsCryptograph]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QTlsPrivate::DtlsCryptograph *QTlsBackend::createDtlsCryptograph(class
+    #      QDtls *qObject, int mode) const
+    ritual = 'ritual_ZNK11QTlsBackend21createDtlsCryptographEP5QDtlsi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend21createDtlsCryptographEP5QDtlsi'
+    address = self.uglySide.call(ritual, qObject, mode)
+    return QTlsPrivate.DtlsCryptograph._cuteAt(address)
+
   def createDtlsCookieVerifier(
       self,
   ) -> Optional[QTlsPrivate.DtlsCookieVerifier]:
@@ -1521,6 +1551,76 @@ class QTlsBackend(QObject):
       ritual = 'ritual_own_ZNK11QTlsBackend24createDtlsCookieVerifierEv'
     address = self.uglySide.call(ritual)
     return QTlsPrivate.DtlsCookieVerifier._cuteAt(address)
+
+  def X509Verifier(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#X509Verifier
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QList<QSslError> (*)(const
+      QList<QSslCertificate> &, const QString &)', as a number; None when Qt
+      gave back no address.
+    """
+    #  QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() const
+    return self.uglySide.call('ritual_ZNK11QTlsBackend12X509VerifierEv')
+
+  def X509PemReader(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#X509PemReader
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QList<QSslCertificate> (*)(const
+      QByteArray &, int)', as a number; None when Qt gave back no address.
+    """
+    #  QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const
+    return self.uglySide.call('ritual_ZNK11QTlsBackend13X509PemReaderEv')
+
+  def X509DerReader(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#X509DerReader
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QList<QSslCertificate> (*)(const
+      QByteArray &, int)', as a number; None when Qt gave back no address.
+    """
+    #  QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const
+    return self.uglySide.call('ritual_ZNK11QTlsBackend13X509DerReaderEv')
+
+  def X509Pkcs12Reader(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTlsPrivate::X509Pkcs12ReaderPtr
+    QTlsBackend::X509Pkcs12Reader() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#X509Pkcs12Reader
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'bool (*)(QIODevice *, QSslKey *,
+      QSslCertificate *, QList<QSslCertificate> *, const QByteArray &)', as a
+      number; None when Qt gave back no address.
+    """
+    #  QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader() const
+    return self.uglySide.call('ritual_ZNK11QTlsBackend16X509Pkcs12ReaderEv')
 
   def ellipticCurvesIds(self) -> QList[int]:
     """
@@ -1800,50 +1900,6 @@ class QTlsBackend(QObject):
     self.uglySide.call(ritual)
 
   @staticmethod
-  def X509DerReader(*__, **_) -> Never:
-    """
-    Qt's 'QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.X509DerReader' has no cute function yet. Qt's "
-        "'QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def X509PemReader(*__, **_) -> Never:
-    """
-    Qt's 'QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.X509PemReader' has no cute function yet. Qt's "
-        "'QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def X509Pkcs12Reader(*__, **_) -> Never:
-    """
-    Qt's 'QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.X509Pkcs12Reader' has no cute function yet. Qt's "
-        "'QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def X509Verifier(*__, **_) -> Never:
-    """
-    Qt's 'QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.X509Verifier' has no cute function yet. Qt's "
-        "'QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def backend(*__, **_) -> Never:
     """
     Qt's 'QTlsBackend::backend': a template: a pattern and no single
@@ -1853,19 +1909,6 @@ class QTlsBackend(QObject):
         "'QTlsBackend.backend' has no cute function yet. Qt's "
         "'QTlsBackend::backend': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def createDtlsCryptograph(*__, **_) -> Never:
-    """
-    Qt's 'QTlsPrivate::DtlsCryptograph
-    *QTlsBackend::createDtlsCryptograph(class QDtls *qObject, int mode)
-    const': names 'class QDtls', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.createDtlsCryptograph' has no cute function yet. Qt's "
-        "'QTlsPrivate::DtlsCryptograph "
-        "*QTlsBackend::createDtlsCryptograph(class QDtls *qObject, int "
-        "mode) const': names 'class QDtls', which has no cute class yet.")
 
   @staticmethod
   def implementedClasses(*__, **_) -> Never:

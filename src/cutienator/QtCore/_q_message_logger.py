@@ -41,20 +41,6 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
   call so far, 5 names in all: 'debug', 'info', 'warning', 'critical',
   'fatal'. It can be made from Python, in 3 ways; see '__init__'.
 
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QDebug QMessageLogger::debug(CategoryFunction catFunc) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::info(CategoryFunction catFunc) const': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::warning(CategoryFunction catFunc) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::critical(CategoryFunction catFunc) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::fatal(CategoryFunction catFunc) const':
-    takes a type Python has no way to hand over yet.
-
   What has no ritual
   ------------------
 
@@ -148,6 +134,36 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(int)
+  @overload(NoneType)
+  def debug(self, catFunc: Optional[int]) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::debug(CategoryFunction catFunc)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#debug
+
+    Parameters
+    ----------
+
+    catFunc : Optional[int]
+      The address of a 'const QLoggingCategory &(*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::debug(CategoryFunction catFunc) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger5debugEPFRK16QLoggingCategoryvE', catFunc,
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
   @overload()
   def info(self) -> QDebug:
     """
@@ -191,6 +207,35 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK14QMessageLogger4infoERK16QLoggingCategory',
         self._addressOf(cat),
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def info(self, catFunc: Optional[int]) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::info(CategoryFunction catFunc) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#info
+
+    Parameters
+    ----------
+
+    catFunc : Optional[int]
+      The address of a 'const QLoggingCategory &(*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::info(CategoryFunction catFunc) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger4infoEPFRK16QLoggingCategoryvE', catFunc,
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -242,6 +287,37 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(int)
+  @overload(NoneType)
+  def warning(self, catFunc: Optional[int]) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::warning(CategoryFunction catFunc)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#warning
+
+    Parameters
+    ----------
+
+    catFunc : Optional[int]
+      The address of a 'const QLoggingCategory &(*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::warning(CategoryFunction catFunc) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger7warningEPFRK16QLoggingCategoryvE',
+        catFunc,
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
   @overload()
   def critical(self) -> QDebug:
     """
@@ -289,6 +365,37 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(int)
+  @overload(NoneType)
+  def critical(self, catFunc: Optional[int]) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::critical(CategoryFunction catFunc)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#critical
+
+    Parameters
+    ----------
+
+    catFunc : Optional[int]
+      The address of a 'const QLoggingCategory &(*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::critical(CategoryFunction catFunc) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger8criticalEPFRK16QLoggingCategoryvE',
+        catFunc,
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
   @overload()
   def fatal(self) -> QDebug:
     """
@@ -332,6 +439,36 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK14QMessageLogger5fatalERK16QLoggingCategory',
         self._addressOf(cat),
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def fatal(self, catFunc: Optional[int]) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::fatal(CategoryFunction catFunc)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#fatal
+
+    Parameters
+    ----------
+
+    catFunc : Optional[int]
+      The address of a 'const QLoggingCategory &(*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::fatal(CategoryFunction catFunc) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger5fatalEPFRK16QLoggingCategoryvE', catFunc,
     )
     from . import QDebug
     return QDebug._cuteOwning(address)

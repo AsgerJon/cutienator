@@ -8,6 +8,16 @@
 //  'qrhi.cpp' QRhiImplementation's 'effectiveSampleCount', line 9043, and
 //  'clampedSubResourceUploadSize', line 12217, which Qt's library for macOS
 //  keeps to itself. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-11-30, after four-horsemen run 46491689893: Qt
+//  for macOS exports nothing of QRhiImplementation, so every function of
+//  it the code taken calls is taken too, from 'qrhi.cpp', each with
+//  'inline' put before it: shaderDescVariableFormatToVertexInputFormat,
+//  byteSizePerVertexForVertexInputFormat, updateLayoutDesc,
+//  isCompressedFormat, compressedFormatInfo, textureFormatInfo,
+//  isStencilSupportingFormat, the three sanity checks and
+//  clampedSubResourceUploadSizeForSourceData; with them the static
+//  'resourceTypeStr', QRhiResourceUpdateBatchPrivate's 'free' and the
+//  logging categories QRHI_LOG_INFO and QRHI_LOG_RUB, lines 33 and 35.
 //  Objective-C++: Qt writes these functions only in 'qrhimetal.mm', the
 //  Metal backend of QRhi, and Qt's library has no name for them, so their
 //  code is copied here, with the structures of private data of the backend
@@ -47,6 +57,7 @@
 #include <qmath.h>
 #include <QOperatingSystemVersion>
 #include <QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qloggingregistry_p.h>
 #include <QtGui/private/qmetallayer_p.h>
 #include <QtGui/qpa/qplatformwindow_p.h>
 #ifdef Q_OS_MACOS
@@ -7226,6 +7237,689 @@ inline QSize QRhiImplementation::clampedSubResourceUploadSize(QSize size, QPoint
             size.setHeight(subResSize.height() - dstPos.y());
     }
     return size;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 33, as _Z13QRHI_LOG_INFOv
+inline const QLoggingCategory &QRHI_LOG_INFO()
+{
+    static constexpr char cname[] = "qt.rhi.general";
+    static const QLoggingCategoryWithEnvironmentOverride category(cname, "QSG_INFO");
+    return category;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 35, as _Z12QRHI_LOG_RUBv
+inline const QLoggingCategory &QRHI_LOG_RUB()
+{
+    static const QLoggingCategory category("qt.rhi.rub");
+    return category;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 1966
+inline QRhiVertexInputAttribute::Format QRhiImplementation::shaderDescVariableFormatToVertexInputFormat(QShaderDescription::VariableType type) const
+{
+    switch (type) {
+    case QShaderDescription::Vec4:
+        return QRhiVertexInputAttribute::Float4;
+    case QShaderDescription::Vec3:
+        return QRhiVertexInputAttribute::Float3;
+    case QShaderDescription::Vec2:
+        return QRhiVertexInputAttribute::Float2;
+    case QShaderDescription::Float:
+        return QRhiVertexInputAttribute::Float;
+
+    case QShaderDescription::Int4:
+        return QRhiVertexInputAttribute::SInt4;
+    case QShaderDescription::Int3:
+        return QRhiVertexInputAttribute::SInt3;
+    case QShaderDescription::Int2:
+        return QRhiVertexInputAttribute::SInt2;
+    case QShaderDescription::Int:
+        return QRhiVertexInputAttribute::SInt;
+
+    case QShaderDescription::Uint4:
+        return QRhiVertexInputAttribute::UInt4;
+    case QShaderDescription::Uint3:
+        return QRhiVertexInputAttribute::UInt3;
+    case QShaderDescription::Uint2:
+        return QRhiVertexInputAttribute::UInt2;
+    case QShaderDescription::Uint:
+        return QRhiVertexInputAttribute::UInt;
+
+    case QShaderDescription::Half4:
+        return QRhiVertexInputAttribute::Half4;
+    case QShaderDescription::Half3:
+        return QRhiVertexInputAttribute::Half3;
+    case QShaderDescription::Half2:
+        return QRhiVertexInputAttribute::Half2;
+    case QShaderDescription::Half:
+        return QRhiVertexInputAttribute::Half;
+
+    default:
+        Q_UNREACHABLE_RETURN(QRhiVertexInputAttribute::Float);
+    }
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 2010
+inline quint32 QRhiImplementation::byteSizePerVertexForVertexInputFormat(QRhiVertexInputAttribute::Format format) const
+{
+    switch (format) {
+    case QRhiVertexInputAttribute::Float4:
+        return 4 * sizeof(float);
+    case QRhiVertexInputAttribute::Float3:
+        return 4 * sizeof(float); // vec3 still takes 16 bytes
+    case QRhiVertexInputAttribute::Float2:
+        return 2 * sizeof(float);
+    case QRhiVertexInputAttribute::Float:
+        return sizeof(float);
+
+    case QRhiVertexInputAttribute::UNormByte4:
+        return 4 * sizeof(quint8);
+    case QRhiVertexInputAttribute::UNormByte2:
+        return 2 * sizeof(quint8);
+    case QRhiVertexInputAttribute::UNormByte:
+        return sizeof(quint8);
+
+    case QRhiVertexInputAttribute::UInt4:
+        return 4 * sizeof(quint32);
+    case QRhiVertexInputAttribute::UInt3:
+        return 4 * sizeof(quint32); // ivec3 still takes 16 bytes
+    case QRhiVertexInputAttribute::UInt2:
+        return 2 * sizeof(quint32);
+    case QRhiVertexInputAttribute::UInt:
+        return sizeof(quint32);
+
+    case QRhiVertexInputAttribute::SInt4:
+        return 4 * sizeof(qint32);
+    case QRhiVertexInputAttribute::SInt3:
+        return 4 * sizeof(qint32); // uvec3 still takes 16 bytes
+    case QRhiVertexInputAttribute::SInt2:
+        return 2 * sizeof(qint32);
+    case QRhiVertexInputAttribute::SInt:
+        return sizeof(qint32);
+
+    case QRhiVertexInputAttribute::Half4:
+        return 4 * sizeof(qfloat16);
+    case QRhiVertexInputAttribute::Half3:
+        return 4 * sizeof(qfloat16); // half3 still takes 8 bytes
+    case QRhiVertexInputAttribute::Half2:
+        return 2 * sizeof(qfloat16);
+    case QRhiVertexInputAttribute::Half:
+        return sizeof(qfloat16);
+
+    case QRhiVertexInputAttribute::UShort4:
+        return 4 * sizeof(quint16);
+    case QRhiVertexInputAttribute::UShort3:
+        return 4 * sizeof(quint16); // ivec3 still takes 8 bytes
+    case QRhiVertexInputAttribute::UShort2:
+        return 2 * sizeof(quint16);
+    case QRhiVertexInputAttribute::UShort:
+        return sizeof(quint16);
+
+    case QRhiVertexInputAttribute::SShort4:
+        return 4 * sizeof(qint16);
+    case QRhiVertexInputAttribute::SShort3:
+        return 4 * sizeof(qint16); // uvec3 still takes 8 bytes
+    case QRhiVertexInputAttribute::SShort2:
+        return 2 * sizeof(qint16);
+    case QRhiVertexInputAttribute::SShort:
+        return sizeof(qint16);
+
+    default:
+        Q_UNREACHABLE_RETURN(1);
+    }
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 5819
+inline void QRhiImplementation::updateLayoutDesc(QRhiShaderResourceBindings *srb)
+{
+    srb->m_layoutDescHash = 0;
+    srb->m_layoutDesc.clear();
+    auto layoutDescAppender = std::back_inserter(srb->m_layoutDesc);
+    for (const QRhiShaderResourceBinding &b : std::as_const(srb->m_bindings)) {
+        const QRhiShaderResourceBinding::Data *d = &b.d;
+        srb->m_layoutDescHash ^= uint(d->binding) ^ uint(d->stage) ^ uint(d->type)
+            ^ uint(d->arraySize());
+        layoutDescAppender = d->serialize(layoutDescAppender);
+    }
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8567
+static const char *resourceTypeStr(const QRhiResource *res)
+{
+    switch (res->resourceType()) {
+    case QRhiResource::Buffer:
+        return "Buffer";
+    case QRhiResource::Texture:
+        return "Texture";
+    case QRhiResource::Sampler:
+        return "Sampler";
+    case QRhiResource::RenderBuffer:
+        return "RenderBuffer";
+    case QRhiResource::RenderPassDescriptor:
+        return "RenderPassDescriptor";
+    case QRhiResource::SwapChainRenderTarget:
+        return "SwapChainRenderTarget";
+    case QRhiResource::TextureRenderTarget:
+        return "TextureRenderTarget";
+    case QRhiResource::ShaderResourceBindings:
+        return "ShaderResourceBindings";
+    case QRhiResource::GraphicsPipeline:
+        return "GraphicsPipeline";
+    case QRhiResource::SwapChain:
+        return "SwapChain";
+    case QRhiResource::ComputePipeline:
+        return "ComputePipeline";
+    case QRhiResource::CommandBuffer:
+        return "CommandBuffer";
+    case QRhiResource::ShadingRateMap:
+        return "ShadingRateMap";
+    }
+
+    Q_UNREACHABLE_RETURN("");
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8635
+inline bool QRhiImplementation::isCompressedFormat(QRhiTexture::Format format) const
+{
+    return (format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7)
+            || (format >= QRhiTexture::ETC2_RGB8 && format <= QRhiTexture::ETC2_RGBA8)
+            || (format >= QRhiTexture::ASTC_4x4 && format <= QRhiTexture::ASTC_12x12);
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8642
+inline bool QRhiImplementation::compressedFormatInfo(QRhiTexture::Format format, const QSize &size,
+                                              quint32 *bpl, quint32 *byteSize,
+                                              QSize *blockDim) const
+{
+    int xdim = 4;
+    int ydim = 4;
+    quint32 blockSize = 0;
+
+    switch (format) {
+    case QRhiTexture::BC1:
+        blockSize = 8;
+        break;
+    case QRhiTexture::BC2:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC3:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC4:
+        blockSize = 8;
+        break;
+    case QRhiTexture::BC5:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC6H:
+        blockSize = 16;
+        break;
+    case QRhiTexture::BC7:
+        blockSize = 16;
+        break;
+
+    case QRhiTexture::ETC2_RGB8:
+        blockSize = 8;
+        break;
+    case QRhiTexture::ETC2_RGB8A1:
+        blockSize = 8;
+        break;
+    case QRhiTexture::ETC2_RGBA8:
+        blockSize = 16;
+        break;
+
+    case QRhiTexture::ASTC_4x4:
+        blockSize = 16;
+        break;
+    case QRhiTexture::ASTC_5x4:
+        blockSize = 16;
+        xdim = 5;
+        break;
+    case QRhiTexture::ASTC_5x5:
+        blockSize = 16;
+        xdim = ydim = 5;
+        break;
+    case QRhiTexture::ASTC_6x5:
+        blockSize = 16;
+        xdim = 6;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_6x6:
+        blockSize = 16;
+        xdim = ydim = 6;
+        break;
+    case QRhiTexture::ASTC_8x5:
+        blockSize = 16;
+        xdim = 8;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_8x6:
+        blockSize = 16;
+        xdim = 8;
+        ydim = 6;
+        break;
+    case QRhiTexture::ASTC_8x8:
+        blockSize = 16;
+        xdim = ydim = 8;
+        break;
+    case QRhiTexture::ASTC_10x5:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 5;
+        break;
+    case QRhiTexture::ASTC_10x6:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 6;
+        break;
+    case QRhiTexture::ASTC_10x8:
+        blockSize = 16;
+        xdim = 10;
+        ydim = 8;
+        break;
+    case QRhiTexture::ASTC_10x10:
+        blockSize = 16;
+        xdim = ydim = 10;
+        break;
+    case QRhiTexture::ASTC_12x10:
+        blockSize = 16;
+        xdim = 12;
+        ydim = 10;
+        break;
+    case QRhiTexture::ASTC_12x12:
+        blockSize = 16;
+        xdim = ydim = 12;
+        break;
+
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    const quint32 wblocks = quint32((qint64(qMax(0, size.width())) + xdim - 1) / xdim);
+    const quint32 hblocks = quint32((qint64(qMax(0, size.height())) + ydim - 1) / ydim);
+
+    if (blockDim)
+        *blockDim = QSize(xdim, ydim);
+
+    // Compute in 64-bit, as safety for extreme geometry that would not fit.
+    // wblocks and hblocks are at most 2^29 and blockSize at most 16.
+    const quint64 bytesPerLine = quint64(wblocks) * quint64(blockSize);
+    const quint64 totalSize = quint64(wblocks) * quint64(hblocks) * quint64(blockSize);
+    if (bytesPerLine > std::numeric_limits<quint32>::max()
+        || totalSize > std::numeric_limits<quint32>::max())
+    {
+        qWarning("Compressed texture of size %dx%d with format %d has a byte size of %llu "
+                 "which is too large to be handled",
+                 size.width(), size.height(), int(format), totalSize);
+        if (bpl)
+            *bpl = 0;
+        if (byteSize)
+            *byteSize = 0;
+        return false;
+    }
+
+    if (bpl)
+        *bpl = quint32(bytesPerLine);
+    if (byteSize)
+        *byteSize = quint32(totalSize);
+
+    return true;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8782
+inline bool QRhiImplementation::textureFormatInfo(QRhiTexture::Format format, const QSize &size,
+                                           quint32 *bpl, quint32 *byteSize, quint32 *bytesPerPixel) const
+{
+    if (isCompressedFormat(format))
+        return compressedFormatInfo(format, size, bpl, byteSize, nullptr);
+
+    quint32 bpc = 0;
+    switch (format) {
+    case QRhiTexture::RGBA8:
+        bpc = 4;
+        break;
+    case QRhiTexture::BGRA8:
+        bpc = 4;
+        break;
+    case QRhiTexture::R8:
+        bpc = 1;
+        break;
+    case QRhiTexture::RG8:
+        bpc = 2;
+        break;
+    case QRhiTexture::R16:
+        bpc = 2;
+        break;
+    case QRhiTexture::RG16:
+        bpc = 4;
+        break;
+    case QRhiTexture::RED_OR_ALPHA8:
+        bpc = 1;
+        break;
+
+    case QRhiTexture::RGBA16F:
+        bpc = 8;
+        break;
+    case QRhiTexture::RGBA32F:
+        bpc = 16;
+        break;
+    case QRhiTexture::R16F:
+        bpc = 2;
+        break;
+    case QRhiTexture::R32F:
+        bpc = 4;
+        break;
+
+    case QRhiTexture::RGB10A2:
+        bpc = 4;
+        break;
+
+    case QRhiTexture::D16:
+        bpc = 2;
+        break;
+    case QRhiTexture::D24:
+    case QRhiTexture::D24S8:
+    case QRhiTexture::D32F:
+        bpc = 4;
+        break;
+
+    case QRhiTexture::D32FS8:
+        bpc = 8;
+        break;
+
+    case QRhiTexture::R8SI:
+    case QRhiTexture::R8UI:
+        bpc = 1;
+        break;
+    case QRhiTexture::R32SI:
+    case QRhiTexture::R32UI:
+        bpc = 4;
+        break;
+    case QRhiTexture::RG32SI:
+    case QRhiTexture::RG32UI:
+        bpc = 8;
+        break;
+    case QRhiTexture::RGBA32SI:
+    case QRhiTexture::RGBA32UI:
+        bpc = 16;
+        break;
+
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    const quint32 width = uint(qMax(0, size.width()));
+    const quint32 height = uint(qMax(0, size.height()));
+
+    if (bytesPerPixel)
+        *bytesPerPixel = bpc;
+
+    // Compute in 64-bit, as safety for extreme geometry that would not fit.
+    const quint64 bytesPerLine = quint64(width) * quint64(bpc);
+    const quint64 pixelCount = quint64(width) * quint64(height);
+    if (bytesPerLine > std::numeric_limits<quint32>::max()
+        || pixelCount > std::numeric_limits<quint32>::max() / bpc)
+    {
+        qWarning("Texture of size %dx%d with format %d has a byte size "
+                 "which is too large to be handled",
+                 size.width(), size.height(), int(format));
+        if (bpl)
+            *bpl = 0;
+        if (byteSize)
+            *byteSize = 0;
+        return false;
+    }
+
+    if (bpl)
+        *bpl = quint32(bytesPerLine);
+    if (byteSize)
+        *byteSize = quint32(pixelCount * quint64(bpc));
+
+    return true;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8894
+inline bool QRhiImplementation::isStencilSupportingFormat(QRhiTexture::Format format) const
+{
+    switch (format) {
+    case QRhiTexture::D24S8:
+    case QRhiTexture::D32FS8:
+        return true;
+    default:
+        break;
+    }
+    return false;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8906
+inline bool QRhiImplementation::sanityCheckGraphicsPipeline(QRhiGraphicsPipeline *ps)
+{
+    if (ps->cbeginShaderStages() == ps->cendShaderStages()) {
+        qWarning("Cannot build a graphics pipeline without any stages");
+        return false;
+    }
+
+    bool hasVertexStage = false;
+    for (auto it = ps->cbeginShaderStages(), itEnd = ps->cendShaderStages(); it != itEnd; ++it) {
+        if (!it->shader().isValid()) {
+            qWarning("Empty shader passed to graphics pipeline");
+            return false;
+        }
+        if (it->type() == QRhiShaderStage::Vertex)
+            hasVertexStage = true;
+    }
+    if (!hasVertexStage) {
+        qWarning("Cannot build a graphics pipeline without a vertex stage");
+        return false;
+    }
+
+    if (!ps->renderPassDescriptor()) {
+        qWarning("Cannot build a graphics pipeline without a QRhiRenderPassDescriptor");
+        return false;
+    }
+
+    if (!ps->shaderResourceBindings()) {
+        qWarning("Cannot build a graphics pipeline without QRhiShaderResourceBindings");
+        return false;
+    }
+
+    return true;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 8940
+inline bool QRhiImplementation::sanityCheckShaderResourceBindings(QRhiShaderResourceBindings *srb)
+{
+#ifndef QT_NO_DEBUG
+    bool bindingsOk = true;
+    const int CHECKED_BINDINGS_COUNT = 64;
+    bool bindingSeen[CHECKED_BINDINGS_COUNT] = {};
+    for (auto it = srb->cbeginBindings(), end = srb->cendBindings(); it != end; ++it) {
+        const int binding = shaderResourceBindingData(*it)->binding;
+        if (binding >= CHECKED_BINDINGS_COUNT)
+            continue;
+        if (binding < 0) {
+            qWarning("Invalid binding number %d", binding);
+            bindingsOk = false;
+            continue;
+        }
+        switch (shaderResourceBindingData(*it)->type) {
+        case QRhiShaderResourceBinding::UniformBuffer:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Uniform buffer duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::SampledTexture:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Combined image sampler duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::Texture:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Texture duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::Sampler:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Sampler duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::ImageLoad:
+        case QRhiShaderResourceBinding::ImageStore:
+        case QRhiShaderResourceBinding::ImageLoadStore:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Image duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        case QRhiShaderResourceBinding::BufferLoad:
+        case QRhiShaderResourceBinding::BufferStore:
+        case QRhiShaderResourceBinding::BufferLoadStore:
+            if (!bindingSeen[binding]) {
+                bindingSeen[binding] = true;
+            } else {
+                qWarning("Buffer duplicates an existing binding number %d", binding);
+                bindingsOk = false;
+            }
+            break;
+        default:
+            qWarning("Unknown binding type %d", int(shaderResourceBindingData(*it)->type));
+            bindingsOk = false;
+            break;
+        }
+    }
+
+    if (!bindingsOk) {
+        qWarning() << *srb;
+        return false;
+    }
+#else
+    Q_UNUSED(srb);
+#endif
+    return true;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 9025
+inline bool QRhiImplementation::sanityCheckResourceOwnership(QRhiResource *maybeResource)
+{
+    if (maybeResource == nullptr || maybeResource->m_rhi == nullptr)
+        return true;
+
+    if (maybeResource->m_rhi->q != q) {
+        qWarning("%s %p (%s) belongs to QRhi %p, but client code attempted to use it with QRhi %p. This is wrong.",
+                  resourceTypeStr(maybeResource),
+                  maybeResource,
+                  maybeResource->m_objectName.constData(),
+                  maybeResource->m_rhi->q,
+                  q);
+        return false;
+    }
+
+    return true;
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 10208
+inline void QRhiResourceUpdateBatchPrivate::free()
+{
+    Q_ASSERT(poolIndex >= 0 && rhi->resUpdPool[poolIndex] == q);
+
+    quint32 bufferDataTotal = 0;
+    quint32 bufferLargeAllocTotal = 0;
+    for (const BufferOp &op : std::as_const(bufferOps)) {
+        bufferDataTotal += op.data.size();
+        bufferLargeAllocTotal += op.data.largeAlloc(); // alloc when > 1 KB
+    }
+
+    if (QRHI_LOG_RUB().isDebugEnabled()) {
+        qDebug() << "[rub] release to pool upd.batch #" << poolIndex
+                << "/ bufferOps active" << activeBufferOpCount
+                << "of" << bufferOps.count()
+                << "data" << bufferDataTotal
+                << "largeAlloc" << bufferLargeAllocTotal
+                << "textureOps active" << activeTextureOpCount
+                << "of" << textureOps.count();
+    }
+
+    activeBufferOpCount = 0;
+    activeTextureOpCount = 0;
+
+    const quint64 mask = 1ULL << quint64(poolIndex);
+    rhi->resUpdPoolMap &= ~mask;
+    poolIndex = -1;
+
+    // textureOps is cleared, to not keep the potentially large image pixel
+    // data alive, but it is expected that the container keeps the list alloc
+    // at least. Only trimOpList() goes for the more aggressive route with squeeze.
+    textureOps.clear();
+
+    // bufferOps is not touched in many cases, to allow reusing allocations
+    // (incl. in the elements' QRhiBufferData) as much as possible when this
+    // batch is used again in the future, which is important for performance, in
+    // particular with Qt Quick where it is easy for scenes to produce lots of,
+    // typically small buffer changes on every frame.
+    //
+    // However, ensure that even in the unlikely case of having the max number
+    // of batches (64) created in resUpdPool, no more than 64 MB in total is
+    // used up by buffer data just to help future reuse. For simplicity, if
+    // there is more than 1 MB data -> clear. Applications with frequent, huge
+    // buffer updates probably have other bottlenecks anyway.
+    if (bufferLargeAllocTotal > 1024 * 1024)
+        bufferOps.clear();
+}
+
+//  from qtbase/src/gui/rhi/qrhi.cpp, line 12239
+inline QSize QRhiImplementation::clampedSubResourceUploadSizeForSourceData(QSize size, quint32 bpl,
+                                                                    quint32 bytesPerPixel,
+                                                                    qsizetype dataSize, bool warn)
+{
+    if (size.isEmpty() || !bytesPerPixel)
+        return size;
+
+    const quint64 rowBytes = quint64(bytesPerPixel) * quint64(size.width());
+    if (!bpl)
+        bpl = quint32(qMin(rowBytes, quint64(std::numeric_limits<quint32>::max())));
+
+    if (quint64(bpl) < rowBytes) {
+        if (warn) {
+            qWarning("Invalid texture upload issued; source row stride %u is smaller than the %llu "
+                     "bytes a row of %d pixels needs; upload will be skipped",
+                     bpl, rowBytes, size.width());
+        }
+        return QSize(size.width(), 0);
+    }
+
+    // Row y is read from y * bpl and needs rowBytes bytes, so the last row ends
+    // at (height - 1) * bpl + rowBytes.
+    const quint64 needed = quint64(bpl) * quint64(size.height() - 1) + rowBytes;
+    if (quint64(dataSize) >= needed)
+        return size;
+
+    int rows = 0;
+    if (quint64(dataSize) >= rowBytes)
+        rows = int((quint64(dataSize) - rowBytes) / quint64(bpl)) + 1;
+
+    if (warn) {
+        qWarning("Invalid texture upload issued; %lld bytes of data cannot back a %dx%d upload with "
+                 "source row stride %u (needs %llu bytes); height will be clamped to %d",
+                 qint64(dataSize), size.width(), size.height(), bpl, needed, rows);
+    }
+
+    return QSize(size.width(), rows);
 }
 
 QT_END_NAMESPACE

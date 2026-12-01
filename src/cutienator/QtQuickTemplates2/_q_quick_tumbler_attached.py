@@ -133,6 +133,9 @@ class QQuickTumblerAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTumblerAttached'
+  #  The signals Qt declares in QQuickTumblerAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('displacementChanged',)
 
   #  Fallback Variables
 

@@ -1,0 +1,30 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsmetatypes_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtQmlCompiler/QtQmlCompiler>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsmetatypes_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  bool operator==(Null a0, Null a1)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqN25QQmlJSMetaPropertyBinding7Content4NullES1_(
+    const QQmlJSMetaPropertyBinding::Content::Null *a0,
+    const QQmlJSMetaPropertyBinding::Content::Null *a1) {
+  return operator==(*a0, *a1);
+}
+
+//  bool operator!=(Null a, Null b)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneN25QQmlJSMetaPropertyBinding7Content4NullES1_(
+    const QQmlJSMetaPropertyBinding::Content::Null *a,
+    const QQmlJSMetaPropertyBinding::Content::Null *b) {
+  return operator!=(*a, *b);
+}
+
+//  QQmlJSMetaPropertyBinding::Content::Null::Null()
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaPropertyBinding::Content::Null *ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullC1Ev() {
+  return new QQmlJSMetaPropertyBinding::Content::Null();
+}

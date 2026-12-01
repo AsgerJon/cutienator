@@ -20,7 +20,7 @@ from ..occult import Rituals
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QRhiImplementation
 else:
@@ -46,20 +46,14 @@ class QRhiBuffer(QRhiResource):
   -----------
 
   Every function of Qt's QRhiBuffer that has a ritual and that Python can
-  call so far, 10 names in all: 'resourceType', 'type', 'setType', 'usage',
+  call so far, 12 names in all: 'resourceType', 'type', 'setType', 'usage',
   'setUsage', 'size', 'setSize', 'create', 'nativeBuffer',
-  'endFullDynamicBufferUpdateForCurrentFrame'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QRhiBuffer that Python can
+  'beginFullDynamicBufferUpdateForCurrentFrame',
+  'endFullDynamicBufferUpdateForCurrentFrame',
+  'fullDynamicBufferUpdateForCurrentFrame'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QRhiBuffer that Python can
   read are attributes, 3 in all: 'm_type', 'm_usage', 'm_size'; see the
   section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'char *QRhiBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
-    gives 'char', which has no cute class yet.
-  - Qt's 'void QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const void
-    *data, quint32 size)': names 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -71,10 +65,6 @@ class QRhiBuffer(QRhiResource):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhiBuffer.
-  - Each name of Qt's QRhiBuffer that has no cute function yet,
-    'beginFullDynamicBufferUpdateForCurrentFrame',
-    'fullDynamicBufferUpdateForCurrentFrame', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhiBuffer, each a class in here as in C++,
@@ -641,6 +631,31 @@ class QRhiBuffer(QRhiResource):
     address = self.uglySide.call(ritual)
     return QRhiBuffer.NativeBuffer._cuteOwning(address)
 
+  def beginFullDynamicBufferUpdateForCurrentFrame(self) -> Optional[int]:
+    """
+    Calls Qt's 'char
+    *QRhiBuffer::beginFullDynamicBufferUpdateForCurrentFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhibuffer.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QRhiBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
+    ritual = (
+        'ritual_ZN10QRhiBuffer43beginFullDynamicBufferUpdateForCurrentFrame'
+        'Ev')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QRhiBuffer43beginFullDynamicBufferUpdateForCurren'
+          'tFrameEv')
+    return self.uglySide.call(ritual)
+
   def endFullDynamicBufferUpdateForCurrentFrame(self) -> None:
     """
     Calls Qt's 'void
@@ -658,26 +673,39 @@ class QRhiBuffer(QRhiResource):
           'rameEv')
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def beginFullDynamicBufferUpdateForCurrentFrame(*__, **_) -> Never:
+  @overload(object)
+  @overload(object, int)
+  def fullDynamicBufferUpdateForCurrentFrame(
+      self,
+      data: object,
+      size: int = 0,
+  ) -> None:
     """
-    Qt's 'char *QRhiBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
-    gives 'char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiBuffer.beginFullDynamicBufferUpdateForCurrentFrame' has no "
-        "cute function yet. Qt's 'char "
-        "*QRhiBuffer::beginFullDynamicBufferUpdateForCurrentFrame()': gives "
-        "'char', which has no cute class yet.")
+    Calls Qt's 'void QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const
+    void *data, quint32 size)'.
 
-  @staticmethod
-  def fullDynamicBufferUpdateForCurrentFrame(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhibuffer.html
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    size : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
     """
-    Qt's 'void QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const void
-    *data, quint32 size)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiBuffer.fullDynamicBufferUpdateForCurrentFrame' has no cute "
-        "function yet. Qt's 'void "
-        "QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const void "
-        "*data, quint32 size)': names 'void', which has no cute class yet.")
+    #  void QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const void
+    #      *data, quint32 size)
+    data = self._memoryOf(data, None, False)
+    ritual = (
+        'ritual_ZN10QRhiBuffer38fullDynamicBufferUpdateForCurrentFrameEPKvj')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QRhiBuffer38fullDynamicBufferUpdateForCurrentFram'
+          'eEPKvj')
+    self.uglySide.call(ritual, data[0], size)

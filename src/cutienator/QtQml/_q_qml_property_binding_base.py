@@ -14,15 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QPropertyBindingPrivate, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaType, QObject
   from . import QQmlPropertyIndex
@@ -52,17 +55,17 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
   -----------
 
   Every function of Qt's QQmlPropertyBindingBase that has a ritual and that
-  Python can call so far, 7 names in all: 'bindingKind', 'isUndefined',
+  Python can call so far, 8 names in all: 'bindingKind', 'isUndefined',
   'target', 'targetIndex', 'hasBoundFunction', 'setIsUndefined',
-  'kindOffset'. It can be made from Python, in 1 way; see '__init__'.
+  'kindOffset', 'targetData'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'TargetData *QQmlPropertyBindingBase::targetData()': gives
-    'QQmlPropertyBindingBase::TargetData', which has no cute class yet.
   - Qt's 'const TargetData *QQmlPropertyBindingBase::targetData() const':
-    gives 'QQmlPropertyBindingBase::TargetData', which has no cute class yet.
+    takes in Python what 'TargetData *QQmlPropertyBindingBase::targetData()'
+    takes.
 
   What to expect
   --------------
@@ -75,9 +78,6 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlPropertyBindingBase.
-  - Each name of Qt's QQmlPropertyBindingBase that has no cute function yet,
-    'targetData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlPropertyBindingBase, each a class in here
@@ -112,6 +112,253 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
 
     No = Kee[int](0)
     Yes = Kee[int](1)
+
+  #  The classes Qt writes inside QQmlPropertyBindingBase, each a class in
+  #  here as in C++.
+
+  class TargetData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlPropertyBindingBase::TargetData: a plain Python
+    object standing in front of one C++ QQmlPropertyBindingBase::TargetData.
+
+    C++ hands a QQmlPropertyBindingBase::TargetData around as a copy, so
+    every C++ QQmlPropertyBindingBase::TargetData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlPropertyBindingBase::TargetData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlPropertyBindingBase::TargetData that Python can read are attributes,
+    2 in all: 'target', 'targetIndex'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlPropertyBindingBase::TargetData::~TargetData()': the
+      destructor: Python removes its C++ QQmlPropertyBindingBase::TargetData
+      by it, and has no other use for it.
+    - Qt's 'reads the data member HasBoundFunction
+      QQmlPropertyBindingBase::TargetData::hasBoundFunction': gives the enum
+      'QQmlPropertyBindingBase::HasBoundFunction', whose class cannot be
+      named here.
+    - Qt's 'reads the data member IsUndefined
+      QQmlPropertyBindingBase::TargetData::isUndefined': gives the enum
+      'QQmlPropertyBindingBase::IsUndefined', whose class cannot be named
+      here.
+    - Qt's 'reads the data member BindingKind
+      QQmlPropertyBindingBase::TargetData::bindingKind': gives the enum
+      'QQmlPropertyBindingBase::BindingKind', whose class cannot be named
+      here.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlPropertyBindingBase::TargetData is created at the first
+      use, not by 'QQmlPropertyBindingBase::TargetData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlPropertyBindingBase::TargetData back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlPropertyBindingBase::TargetData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlPropertyBindingBase::TargetData'
+
+    #  Qt's '~QQmlPropertyBindingBase::TargetData()'. Naming it makes this a
+    #  value class: Python owns every C++ QQmlPropertyBindingBase::TargetData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN23QQmlPropertyBindingBase10TargetDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlPropertyBindingBase::TargetData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    target = Field()
+    targetIndex = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @target.GET
+    def _getTarget(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QQmlPropertyBindingBase::TargetData::target'.
+      """
+      #  reads the data member QObject *
+      #      QQmlPropertyBindingBase::TargetData::target
+      address = self.uglySide.call(
+          'ritual_get_23QQmlPropertyBindingBase10TargetData6target',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @targetIndex.GET
+    def _getTargetIndex(self) -> QQmlPropertyIndex:
+      """
+      Reads Qt's data member 'QQmlPropertyIndex
+      QQmlPropertyBindingBase::TargetData::targetIndex' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlPropertyBindingBase::TargetData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QQmlPropertyIndex
+      #      QQmlPropertyBindingBase::TargetData::targetIndex
+      address = self.uglySide.call(
+          'ritual_get_23QQmlPropertyBindingBase10TargetData11targetIndex',
+      )
+      from . import QQmlPropertyIndex
+      return QQmlPropertyIndex._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @target.SET
+    def _setTarget(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QQmlPropertyBindingBase::TargetData::target'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('target', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QQmlPropertyBindingBase::TargetData::target
+      self.uglySide.call(
+          'ritual_set_23QQmlPropertyBindingBase10TargetData6target',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @targetIndex.SET
+    def _setTargetIndex(self, value: QQmlPropertyIndex) -> None:
+      """
+      Writes Qt's data member 'QQmlPropertyIndex
+      QQmlPropertyBindingBase::TargetData::targetIndex'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QQmlPropertyIndex
+      if not isinstance(value, QQmlPropertyIndex):
+        raise TypeException('targetIndex', value, QQmlPropertyIndex)
+      #  writes the data member QQmlPropertyIndex
+      #      QQmlPropertyBindingBase::TargetData::targetIndex
+      self.uglySide.call(
+          'ritual_set_23QQmlPropertyBindingBase10TargetData11targetIndex',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TargetData:
+      """
+      Gives a new QQmlPropertyBindingBase::TargetData made by Qt's copy
+      constructor: a C++ QQmlPropertyBindingBase::TargetData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlPropertyBindingBase.TargetData(self)
+
+    def __deepcopy__(self, memo: dict) -> TargetData:
+      """As '__copy__': C++ copies a QQmlPropertyBindingBase::TargetData whole."""
+      return QQmlPropertyBindingBase.TargetData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlPropertyBindingBase::TargetData::TargetData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertybindingbase-targetdata.html
+      """
+      #  QQmlPropertyBindingBase::TargetData::TargetData()
+      self._noteCreation(
+          QQmlPropertyBindingBase.TargetData, lambda: Rituals.call(
+              'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlPropertyBindingBase.TargetData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlPropertyBindingBase::TargetData::TargetData(const
+      QQmlPropertyBindingBase::TargetData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertybindingbase-targetdata.html
+
+      Parameters
+      ----------
+
+      other : QQmlPropertyBindingBase.TargetData
+        Passed on as a value: Qt reads the C++
+        QQmlPropertyBindingBase::TargetData, which stays Python's own.
+      """
+      #  QQmlPropertyBindingBase::TargetData::TargetData(const
+      #      QQmlPropertyBindingBase::TargetData &other)
+      self._noteCreation(
+          QQmlPropertyBindingBase.TargetData, lambda: Rituals.call(
+              'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,19 +622,22 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def targetData(*__, **_) -> Never:
+  def targetData(self) -> Optional[TargetData]:
     """
-    - Qt's 'TargetData *QQmlPropertyBindingBase::targetData()': gives
-      'QQmlPropertyBindingBase::TargetData', which has no cute class yet.
-    - Qt's 'const TargetData *QQmlPropertyBindingBase::targetData() const':
-      gives 'QQmlPropertyBindingBase::TargetData', which has no cute class
-      yet.
+    Calls Qt's 'TargetData *QQmlPropertyBindingBase::targetData()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertybindingbase.html#targetData
+
+    Returns
+    -------
+
+    Optional[TargetData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
     """
-    raise NotImplementedError(
-        "'QQmlPropertyBindingBase.targetData' has no cute function yet. "
-        "Qt's 'TargetData *QQmlPropertyBindingBase::targetData()': gives "
-        "'QQmlPropertyBindingBase::TargetData', which has no cute class "
-        "yet. Qt's 'const TargetData *QQmlPropertyBindingBase::targetData() "
-        "const': gives 'QQmlPropertyBindingBase::TargetData', which has no "
-        "cute class yet.")
+    #  TargetData *QQmlPropertyBindingBase::targetData()
+    address = self.uglySide.call(
+        'ritual_ZN23QQmlPropertyBindingBase10targetDataEv',
+    )
+    return QQmlPropertyBindingBase.TargetData._cuteAt(address)

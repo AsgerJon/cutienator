@@ -23,6 +23,9 @@
     ],
     "ritual_ZNK23QQuickStyleItemCheckBox15initStyleOptionERN4QQC218QStyleOptionButtonE": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK23QQuickStyleItemCheckBox16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

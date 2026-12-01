@@ -156,6 +156,12 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPropertyAction'
+  #  The signals Qt declares in QQuickPropertyAction, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'valueChanged', 'propertiesChanged', 'targetChanged',
+      'propertyChanged',
+  )
 
   #  What C++ makes a QQuickPropertyAction of, unasked, where a
   #  QQuickPropertyAction is taken: the one argument of each constructor Qt

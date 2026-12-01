@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -61,9 +62,10 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
   'deleteCookie', 'deleteSessionCookies', 'deleteAllCookies',
   'getAllCookies', 'canAccessCookies', 'onCookieChanged'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWebEngineCookieStorePrivate that Python can read are attributes, 4 in all:
-  'q_ptr', 'm_deleteSessionCookiesPending', 'm_deleteAllCookiesPending',
-  'm_getAllCookiesPending'; see the section 'NAMESPACE'.
+  QWebEngineCookieStorePrivate that Python can read are attributes, 6 in all:
+  'q_ptr', 'm_pendingUserCookies', 'm_deleteSessionCookiesPending',
+  'm_deleteAllCookiesPending', 'm_getAllCookiesPending', 'delegate'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +76,9 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineCookieStorePrivate::~QWebEngineCookieStorePrivate()': the
     destructor: Python removes its C++ QWebEngineCookieStorePrivate by it,
     and has no other use for it.
-  - Qt's 'reads the data member QtWebEngineCore::CookieMonsterDelegateQt *
-    QWebEngineCookieStorePrivate::delegate': gives
-    'QtWebEngineCore::CookieMonsterDelegateQt', which has no cute class yet.
+  - Qt's 'writes the data member QtWebEngineCore::CookieMonsterDelegateQt *
+    QWebEngineCookieStorePrivate::delegate': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -91,6 +93,294 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QWebEngineCookieStorePrivate back gives a copy the
     ritual made for Python, in a new cute QWebEngineCookieStorePrivate.
   """
+
+  #  The classes Qt writes inside QWebEngineCookieStorePrivate, each a class
+  #  in here as in C++.
+
+  class CookieData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QWebEngineCookieStorePrivate::CookieData: a plain
+    Python object standing in front of one C++
+    QWebEngineCookieStorePrivate::CookieData.
+
+    C++ hands a QWebEngineCookieStorePrivate::CookieData around as a copy, so
+    every C++ QWebEngineCookieStorePrivate::CookieData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QWebEngineCookieStorePrivate::CookieData yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWebEngineCookieStorePrivate::CookieData that Python can read are
+    attributes, 3 in all: 'wasDelete', 'cookie', 'origin'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QWebEngineCookieStorePrivate::CookieData::~CookieData()': the
+      destructor: Python removes its C++
+      QWebEngineCookieStorePrivate::CookieData by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QWebEngineCookieStorePrivate::CookieData is created at the
+      first use, not by 'QWebEngineCookieStorePrivate::CookieData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QWebEngineCookieStorePrivate::CookieData back gives
+      a copy the ritual made for Python, in a new cute
+      QWebEngineCookieStorePrivate::CookieData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QWebEngineCookieStorePrivate::CookieData'
+
+    #  Qt's '~QWebEngineCookieStorePrivate::CookieData()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QWebEngineCookieStorePrivate::CookieData behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QWebEngineCookieStorePrivate10CookieDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QWebEngineCookieStorePrivate::CookieData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    wasDelete = Field()
+    cookie = Field()
+    origin = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @wasDelete.GET
+    def _getWasDelete(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWebEngineCookieStorePrivate::CookieData::wasDelete'.
+      """
+      #  reads the data member bool
+      #      QWebEngineCookieStorePrivate::CookieData::wasDelete
+      return self.uglySide.call(
+          'ritual_get_28QWebEngineCookieStorePrivate10CookieData9wasDelete',
+      )
+
+    @cookie.GET
+    def _getCookie(self) -> QNetworkCookie:
+      """
+      Reads Qt's data member 'QNetworkCookie
+      QWebEngineCookieStorePrivate::CookieData::cookie' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWebEngineCookieStorePrivate::CookieData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QNetworkCookie
+      #      QWebEngineCookieStorePrivate::CookieData::cookie
+      address = self.uglySide.call(
+          'ritual_get_28QWebEngineCookieStorePrivate10CookieData6cookie',
+      )
+      from ..QtNetwork import QNetworkCookie
+      return QNetworkCookie._cuteInside(address, self)
+
+    @origin.GET
+    def _getOrigin(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl
+      QWebEngineCookieStorePrivate::CookieData::origin' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWebEngineCookieStorePrivate::CookieData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QUrl
+      #      QWebEngineCookieStorePrivate::CookieData::origin
+      address = self.uglySide.call(
+          'ritual_get_28QWebEngineCookieStorePrivate10CookieData6origin',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @wasDelete.SET
+    def _setWasDelete(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWebEngineCookieStorePrivate::CookieData::wasDelete'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('wasDelete', value, bool)
+      #  writes the data member bool
+      #      QWebEngineCookieStorePrivate::CookieData::wasDelete
+      self.uglySide.call(
+          'ritual_set_28QWebEngineCookieStorePrivate10CookieData9wasDelete',
+          value,
+      )
+
+    @cookie.SET
+    def _setCookie(self, value: QNetworkCookie) -> None:
+      """
+      Writes Qt's data member 'QNetworkCookie
+      QWebEngineCookieStorePrivate::CookieData::cookie'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtNetwork import QNetworkCookie
+      if not isinstance(value, QNetworkCookie):
+        raise TypeException('cookie', value, QNetworkCookie)
+      #  writes the data member QNetworkCookie
+      #      QWebEngineCookieStorePrivate::CookieData::cookie
+      self.uglySide.call(
+          'ritual_set_28QWebEngineCookieStorePrivate10CookieData6cookie',
+          self._valueOf(value),
+      )
+
+    @origin.SET
+    def _setOrigin(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl
+      QWebEngineCookieStorePrivate::CookieData::origin'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('origin', value, QUrl)
+      #  writes the data member QUrl
+      #      QWebEngineCookieStorePrivate::CookieData::origin
+      self.uglySide.call(
+          'ritual_set_28QWebEngineCookieStorePrivate10CookieData6origin',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CookieData:
+      """
+      Gives a new QWebEngineCookieStorePrivate::CookieData made by Qt's copy
+      constructor: a C++ QWebEngineCookieStorePrivate::CookieData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWebEngineCookieStorePrivate.CookieData(self)
+
+    def __deepcopy__(self, memo: dict) -> CookieData:
+      """As '__copy__': C++ copies a QWebEngineCookieStorePrivate::CookieData whole."""
+      return QWebEngineCookieStorePrivate.CookieData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWebEngineCookieStorePrivate::CookieData::CookieData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwebenginecookiestoreprivate-cookiedata.html
+      """
+      #  QWebEngineCookieStorePrivate::CookieData::CookieData()
+      self._noteCreation(
+          QWebEngineCookieStorePrivate.CookieData, lambda: Rituals.call(
+              'ritual_ZN28QWebEngineCookieStorePrivate10CookieDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWebEngineCookieStorePrivate.CookieData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWebEngineCookieStorePrivate::CookieData::CookieData(const
+      QWebEngineCookieStorePrivate::CookieData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwebenginecookiestoreprivate-cookiedata.html
+
+      Parameters
+      ----------
+
+      other : QWebEngineCookieStorePrivate.CookieData
+        Passed on as a value: Qt reads the C++
+        QWebEngineCookieStorePrivate::CookieData, which stays Python's own.
+      """
+      #  QWebEngineCookieStorePrivate::CookieData::CookieData(const
+      #      QWebEngineCookieStorePrivate::CookieData &other)
+      self._noteCreation(
+          QWebEngineCookieStorePrivate.CookieData, lambda: Rituals.call(
+              'ritual_ZN28QWebEngineCookieStorePrivate10CookieDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QWebEngineCookieStorePrivate::CookieData>': the list of
+  #  QWebEngineCookieStorePrivate::CookieData, which 'QList[CookieData]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QWebEngineCookieStorePrivate::CookieData.
+  QList.createKind(
+      CookieData, 'value',
+      make='ritual_list_make_QWebEngineCookieStorePrivate__CookieData',
+      add='ritual_list_add_QWebEngineCookieStorePrivate__CookieData',
+      size='ritual_list_size_QWebEngineCookieStorePrivate__CookieData',
+      at='ritual_list_at_QWebEngineCookieStorePrivate__CookieData',
+      drop='ritual_list_drop_QWebEngineCookieStorePrivate__CookieData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,9 +417,11 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   q_ptr = Field()
+  m_pendingUserCookies = Field()
   m_deleteSessionCookiesPending = Field()
   m_deleteAllCookiesPending = Field()
   m_getAllCookiesPending = Field()
+  delegate = Field()
 
   #  Virtual Variables
 
@@ -150,6 +442,22 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QWebEngineCookieStore
     return QWebEngineCookieStore._cuteAt(address)
+
+  @m_pendingUserCookies.GET
+  def _getM_pendingUserCookies(self) -> QList[CookieData]:
+    """
+    Reads Qt's data member 'QList<QWebEngineCookieStorePrivate::CookieData>
+    QWebEngineCookieStorePrivate::m_pendingUserCookies' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWebEngineCookieStorePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<CookieData>
+    #      QWebEngineCookieStorePrivate::m_pendingUserCookies
+    address = self.uglySide.call(
+        'ritual_get_28QWebEngineCookieStorePrivate20m_pendingUserCookies',
+    )
+    return QList[QWebEngineCookieStorePrivate.CookieData]._cuteInside(address, self)
 
   @m_deleteSessionCookiesPending.GET
   def _getM_deleteSessionCookiesPending(self) -> bool:
@@ -187,6 +495,18 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
     #      QWebEngineCookieStorePrivate::m_getAllCookiesPending
     return self.uglySide.call(
         'ritual_get_28QWebEngineCookieStorePrivate22m_getAllCookiesPending',
+    )
+
+  @delegate.GET
+  def _getDelegate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::CookieMonsterDelegateQt *
+    QWebEngineCookieStorePrivate::delegate'.
+    """
+    #  reads the data member QtWebEngineCore::CookieMonsterDelegateQt *
+    #      QWebEngineCookieStorePrivate::delegate
+    return self.uglySide.call(
+        'ritual_get_28QWebEngineCookieStorePrivate8delegate',
     )
 
   @overload(QUrl, QUrl)
@@ -234,6 +554,25 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_28QWebEngineCookieStorePrivate5q_ptr',
         self._addressOf(value),
+    )
+
+  @m_pendingUserCookies.SET
+  def _setM_pendingUserCookies(self, value: QList[CookieData]) -> None:
+    """
+    Writes Qt's data member 'QList<QWebEngineCookieStorePrivate::CookieData>
+    QWebEngineCookieStorePrivate::m_pendingUserCookies'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QWebEngineCookieStorePrivate.CookieData](value)
+    if not isinstance(value, QList[QWebEngineCookieStorePrivate.CookieData]):
+      raise TypeException(
+          'm_pendingUserCookies', value, QList[QWebEngineCookieStorePrivate.CookieData])
+    #  writes the data member QList<CookieData>
+    #      QWebEngineCookieStorePrivate::m_pendingUserCookies
+    self.uglySide.call(
+        'ritual_set_28QWebEngineCookieStorePrivate20m_pendingUserCookies',
+        self._valueOf(value),
     )
 
   @m_deleteSessionCookiesPending.SET

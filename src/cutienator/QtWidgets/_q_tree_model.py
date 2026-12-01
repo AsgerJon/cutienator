@@ -12,6 +12,7 @@ QTreeModel binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -56,7 +57,7 @@ class QTreeModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QTreeModel that has a ritual and that Python can
-  call so far, 39 names in all: 'metaObject', 'view', 'clear',
+  call so far, 40 names in all: 'metaObject', 'view', 'clear',
   'setColumnCount', 'item', 'itemChanged', 'index', 'parent', 'rowCount',
   'columnCount', 'hasChildren', 'data', 'setData', 'clearItemData',
   'itemData', 'headerData', 'setHeaderData', 'flags', 'sort', 'ensureSorted',
@@ -64,10 +65,10 @@ class QTreeModel(QAbstractItemModel):
   'dropMimeData', 'supportedDropActions', 'supportedDragActions',
   'internalMimeData', 'createIndexFromItem', 'emitDataChanged',
   'beginInsertItems', 'endInsertItems', 'beginRemoveItems', 'endRemoveItems',
-  'timerEvent', 'executePendingSort', 'isChanging', 'd_func'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QTreeModel that Python can read are
-  attributes, 5 in all: 'rootItem', 'headerItem', 'cachedIndexes',
+  'sortItems', 'timerEvent', 'executePendingSort', 'isChanging', 'd_func'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QTreeModel that Python can
+  read are attributes, 5 in all: 'rootItem', 'headerItem', 'cachedIndexes',
   'iterators', 'skipPendingSort'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -90,9 +91,6 @@ class QTreeModel(QAbstractItemModel):
     *>::iterator &begin, const QList<QTreeWidgetItem *>::iterator &end,
     Qt::SortOrder order, QTreeWidgetItem *item)': names
     'QList<QTreeWidgetItem *>::iterator', which has no cute class yet.
-  - Qt's 'void QTreeModel::sortItems(QList<QTreeWidgetItem *> *items, int
-    column, Qt::SortOrder order)': names 'QList<QTreeWidgetItem *>', which
-    has no cute class yet.
   - Qt's 'const QTreeModelPrivate *QTreeModel::d_func() const': takes in
     Python what 'QTreeModelPrivate *QTreeModel::d_func()' takes.
 
@@ -115,9 +113,8 @@ class QTreeModel(QAbstractItemModel):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QTreeModel that has no cute function yet, '__init__',
-    'itemGreaterThan', 'itemLessThan', 'sortItems',
-    'sortedInsertionIterator', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'itemGreaterThan', 'itemLessThan', 'sortedInsertionIterator', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QTreeModel, each a class in here as in C++.
@@ -1560,6 +1557,44 @@ class QTreeModel(QAbstractItemModel):
     #  void QTreeModel::endRemoveItems()
     self.uglySide.call('ritual_ZN10QTreeModel14endRemoveItemsEv')
 
+  @overload(object, int, Qt.SortOrder)
+  def sortItems(
+      self,
+      items: object,
+      column: int,
+      order: Qt.SortOrder,
+  ) -> None:
+    """
+    Calls Qt's 'void QTreeModel::sortItems(QList<QTreeWidgetItem *> *items,
+    int column, Qt::SortOrder order)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreemodel.html#sortItems
+
+    Parameters
+    ----------
+
+    items : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    column : int
+      Passed on as it is.
+
+    order : Qt.SortOrder
+      Passed on as its number.
+    """
+    #  void QTreeModel::sortItems(QList<QTreeWidgetItem *> *items, int
+    #      column, Qt::SortOrder order)
+    items = self._memoryOf(items, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN10QTreeModel9sortItemsEP5QListIP15QTreeWidgetItemEiN2Qt9S'
+        'ortOrderE',
+        items[0], column, order.value,
+    )
+
   @overload(QTimerEvent)
   @overload(NoneType)
   def timerEvent(self, ev: Optional[QTimerEvent]) -> None:
@@ -1625,19 +1660,6 @@ class QTreeModel(QAbstractItemModel):
         "QTreeModel::itemLessThan(const std::pair<QTreeWidgetItem *, int> "
         "&left, const std::pair<QTreeWidgetItem *, int> &right)': names "
         "'std::pair<QTreeWidgetItem *, int>', which has no cute class yet.")
-
-  @staticmethod
-  def sortItems(*__, **_) -> Never:
-    """
-    Qt's 'void QTreeModel::sortItems(QList<QTreeWidgetItem *> *items, int
-    column, Qt::SortOrder order)': names 'QList<QTreeWidgetItem *>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTreeModel.sortItems' has no cute function yet. Qt's 'void "
-        "QTreeModel::sortItems(QList<QTreeWidgetItem *> *items, int column, "
-        "Qt::SortOrder order)': names 'QList<QTreeWidgetItem *>', which has "
-        "no cute class yet.")
 
   @staticmethod
   def sortedInsertionIterator(*__, **_) -> Never:

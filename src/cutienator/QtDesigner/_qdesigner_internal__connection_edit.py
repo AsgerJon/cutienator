@@ -17,11 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from ..QtWidgets import QWidget
 from . import qdesigner_internal
 
@@ -69,7 +70,7 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   -----------
 
   Every function of Qt's qdesigner_internal::ConnectionEdit that has a ritual
-  and that Python can call so far, 58 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 59 names in all: 'metaObject', 'tr',
   'setSelected', 'selected', 'connectionCount', 'connection',
   'indexOfConnection', 'setSource', 'setTarget', 'undoStack', 'clear',
   'showEvent', 'aboutToAddConnection', 'connectionAdded',
@@ -80,15 +81,15 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   'mouseMoveEvent', 'mousePressEvent', 'mouseReleaseEvent', 'keyPressEvent',
   'mouseDoubleClickEvent', 'resizeEvent', 'contextMenuEvent',
   'createConnection', 'modifyConnection', 'widgetAt', 'createContextMenu',
-  'addConnection', 'widgetRect', 'endConnection', 'connectionList',
-  'takeConnection', 'newlyAddedConnection', 'clearNewlyAddedConnection',
+  'addConnection', 'widgetRect', 'state', 'endConnection', 'takeConnection',
+  'newlyAddedConnection', 'clearNewlyAddedConnection',
   'findObjectsUnderMouse', 'startConnection', 'continueConnection',
   'abortConnection', 'startDrag', 'continueDrag', 'endDrag', 'adjustHotSopt',
-  'connectionAt', 'endPointAt', 'paintLabel'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's
-  qdesigner_internal::ConnectionEdit that Python can read are attributes, 11
+  'connectionAt', 'endPointAt', 'paintConnection', 'paintLabel'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::ConnectionEdit that Python can read are attributes, 10
   in all: 'm_undo_stack', 'm_enable_update_background', 'm_tmp_con',
-  'm_con_list', 'm_start_connection_on_drag', 'm_end_point_under_mouse',
+  'm_start_connection_on_drag', 'm_end_point_under_mouse',
   'm_drag_end_point', 'm_old_source_pos', 'm_old_target_pos',
   'm_inactive_color', 'm_active_color'; see the section 'NAMESPACE'.
 
@@ -106,17 +107,18 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   - Qt's 'const QPointer<QWidget>
     &qdesigner_internal::ConnectionEdit::background() const': gives
     'QPointer<QWidget>', which has no cute class yet.
-  - Qt's 'State qdesigner_internal::ConnectionEdit::state() const': gives the
-    enum 'qdesigner_internal::ConnectionEdit::State', whose class cannot be
-    named here.
+  - Qt's 'const ConnectionList
+    &qdesigner_internal::ConnectionEdit::connectionList() const': gives a
+    list of 'qdesigner_internal::Connection', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
   - Qt's 'const ConnectionSet
     &qdesigner_internal::ConnectionEdit::selection() const': gives
     'QHash<qdesigner_internal::Connection *, qdesigner_internal::Connection
     *>', which has no cute class yet.
-  - Qt's 'void qdesigner_internal::ConnectionEdit::paintConnection(QPainter
-    *p, Connection *con, WidgetSet *heavy_highlight_set, WidgetSet
-    *light_highlight_set) const': names
-    'qdesigner_internal::CETypes::WidgetSet', which has no cute class yet.
+  - Qt's 'reads the data member ConnectionList
+    qdesigner_internal::ConnectionEdit::m_con_list': a list of
+    'qdesigner_internal::Connection', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -138,10 +140,23 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::ConnectionEdit that has no cute
-    function yet, 'background', 'paintConnection', 'selection', 'state',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, 'background', 'connectionList', 'selection', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside qdesigner_internal::ConnectionEdit, each a
+  #  class in here as in C++, and the names Qt has for the combinations of
+  #  its flags enums.
+
+  class State(CuteNum):
+    """
+    The enum 'qdesigner_internal::ConnectionEdit::State' of Qt, with the 3
+    names Qt gives in it.
+    """
+
+    Editing = Kee[int](0)
+    Connecting = Kee[int](1)
+    Dragging = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +214,13 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ConnectionEdit'
+  #  The signals Qt declares in qdesigner_internal::ConnectionEdit, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'aboutToAddConnection', 'connectionAdded', 'aboutToRemoveConnection',
+      'connectionRemoved', 'connectionSelected', 'widgetActivated',
+      'connectionChanged',
+  )
 
   #  Qt's qdesigner_internal::ConnectionEdit is built on more than one class.
   #  The part of a C++ qdesigner_internal::ConnectionEdit that belongs to a
@@ -335,7 +357,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   m_undo_stack = Field()
   m_enable_update_background = Field()
   m_tmp_con = Field()
-  m_con_list = Field()
   m_start_connection_on_drag = Field()
   m_end_point_under_mouse = Field()
   m_drag_end_point = Field()
@@ -389,22 +410,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         'ritual_get_18qdesigner_internal14ConnectionEdit9m_tmp_con',
     )
     return qdesigner_internal.Connection._cuteAt(address)
-
-  @m_con_list.GET
-  def _getM_con_list(self) -> QList[qdesigner_internal.Connection]:
-    """
-    Reads Qt's data member 'qdesigner_internal::CETypes::ConnectionList
-    qdesigner_internal::ConnectionEdit::m_con_list' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    qdesigner_internal::ConnectionEdit. It keeps this object alive while it
-    is held.
-    """
-    #  reads the data member ConnectionList
-    #      qdesigner_internal::ConnectionEdit::m_con_list
-    address = self.uglySide.call(
-        'ritual_get_18qdesigner_internal14ConnectionEdit10m_con_list',
-    )
-    return QList[qdesigner_internal.Connection]._cuteInside(address, self)
 
   @m_start_connection_on_drag.GET
   def _getM_start_connection_on_drag(self) -> bool:
@@ -723,26 +728,24 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
-  def connectionList(self) -> QList[qdesigner_internal.Connection]:
+  def state(self) -> State:
     """
-    Calls Qt's 'const ConnectionList
-    &qdesigner_internal::ConnectionEdit::connectionList() const'.
+    Calls Qt's 'State qdesigner_internal::ConnectionEdit::state() const'.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qdesigner_internal-connectionedit.html
+    https://doc.qt.io/qt-6/qdesigner_internal-connectionedit.html#state
 
     Returns
     -------
 
-    QList[qdesigner_internal.Connection]
-      A new cute list around the copy Qt gave back. Python owns it.
+    State
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'State(number)' gives.
     """
-    #  const ConnectionList
-    #      &qdesigner_internal::ConnectionEdit::connectionList() const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal14ConnectionEdit14connectionListEv',
-    )
-    return QList[qdesigner_internal.Connection]._cuteOwning(address)
+    #  State qdesigner_internal::ConnectionEdit::state() const
+    return ConnectionEdit.State(self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal14ConnectionEdit5stateEv',
+    ))
 
   @overload(QPoint)
   def connectionAt(
@@ -865,28 +868,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     self.uglySide.call(
         'ritual_set_18qdesigner_internal14ConnectionEdit9m_tmp_con',
         self._addressOf(value),
-    )
-
-  @m_con_list.SET
-  def _setM_con_list(
-      self,
-      value: QList[qdesigner_internal.Connection],
-  ) -> None:
-    """
-    Writes Qt's data member 'qdesigner_internal::CETypes::ConnectionList
-    qdesigner_internal::ConnectionEdit::m_con_list'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[qdesigner_internal.Connection](value)
-    if not isinstance(value, QList[qdesigner_internal.Connection]):
-      raise TypeException(
-          'm_con_list', value, QList[qdesigner_internal.Connection])
-    #  writes the data member ConnectionList
-    #      qdesigner_internal::ConnectionEdit::m_con_list
-    self.uglySide.call(
-        'ritual_set_18qdesigner_internal14ConnectionEdit10m_con_list',
-        self._valueOf(value),
     )
 
   @m_start_connection_on_drag.SET
@@ -2218,6 +2199,73 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         self._valueOf(end_point), self._valueOf(pos),
     )
 
+  @overload(QPainter, WAIT['qdesigner_internal.Connection'], int, int)
+  @overload(QPainter, WAIT['qdesigner_internal.Connection'], int, NoneType)
+  @overload(QPainter, WAIT['qdesigner_internal.Connection'], NoneType, int)
+  @overload(
+      QPainter, WAIT['qdesigner_internal.Connection'], NoneType, NoneType,
+  )
+  @overload(QPainter, NoneType, int, int)
+  @overload(QPainter, NoneType, int, NoneType)
+  @overload(QPainter, NoneType, NoneType, int)
+  @overload(QPainter, NoneType, NoneType, NoneType)
+  @overload(NoneType, WAIT['qdesigner_internal.Connection'], int, int)
+  @overload(NoneType, WAIT['qdesigner_internal.Connection'], int, NoneType)
+  @overload(NoneType, WAIT['qdesigner_internal.Connection'], NoneType, int)
+  @overload(
+      NoneType, WAIT['qdesigner_internal.Connection'], NoneType, NoneType,
+  )
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  @overload(NoneType, NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def paintConnection(
+      self,
+      p: Optional[QPainter],
+      con: Optional[qdesigner_internal.Connection],
+      heavy_highlight_set: Optional[int],
+      light_highlight_set: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::ConnectionEdit::paintConnection(QPainter *p,
+    Connection *con, WidgetSet *heavy_highlight_set, WidgetSet
+    *light_highlight_set) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-connectionedit.html
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    con : Optional[qdesigner_internal.Connection]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    heavy_highlight_set : Optional[int]
+      The address of a 'qdesigner_internal::CETypes::WidgetSet', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    light_highlight_set : Optional[int]
+      The address of a 'qdesigner_internal::CETypes::WidgetSet', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void qdesigner_internal::ConnectionEdit::paintConnection(QPainter *p,
+    #      Connection *con, WidgetSet *heavy_highlight_set, WidgetSet
+    #      *light_highlight_set) const
+    self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal14ConnectionEdit15paintConnectionEP8'
+        'QPainterPNS_10ConnectionEP5QHashIP7QWidgetS7_ES9_',
+        self._addressOf(p), self._addressOf(con), heavy_highlight_set,
+        light_highlight_set,
+    )
+
   @overload(
       QPainter, qdesigner_internal.CETypes.EndPoint.Type,
       WAIT['qdesigner_internal.Connection'],
@@ -2277,21 +2325,20 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         "'QPointer<QWidget>', which has no cute class yet.")
 
   @staticmethod
-  def paintConnection(*__, **_) -> Never:
+  def connectionList(*__, **_) -> Never:
     """
-    Qt's 'void qdesigner_internal::ConnectionEdit::paintConnection(QPainter
-    *p, Connection *con, WidgetSet *heavy_highlight_set, WidgetSet
-    *light_highlight_set) const': names
-    'qdesigner_internal::CETypes::WidgetSet', which has no cute class yet.
+    Qt's 'const ConnectionList
+    &qdesigner_internal::ConnectionEdit::connectionList() const': gives a
+    list of 'qdesigner_internal::Connection', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
-        "'qdesigner_internal.ConnectionEdit.paintConnection' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::ConnectionEdit::paintConnection(QPainter *p, "
-        "Connection *con, WidgetSet *heavy_highlight_set, WidgetSet "
-        "*light_highlight_set) const': names "
-        "'qdesigner_internal::CETypes::WidgetSet', which has no cute class "
-        "yet.")
+        "'qdesigner_internal.ConnectionEdit.connectionList' has no cute "
+        "function yet. Qt's 'const ConnectionList "
+        "&qdesigner_internal::ConnectionEdit::connectionList() const': "
+        "gives a list of 'qdesigner_internal::Connection', whose class has "
+        "no rituals of that list, so its cute class makes no kind of list "
+        "of it.")
 
   @staticmethod
   def selection(*__, **_) -> Never:
@@ -2307,17 +2354,3 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         "&qdesigner_internal::ConnectionEdit::selection() const': gives "
         "'QHash<qdesigner_internal::Connection *, "
         "qdesigner_internal::Connection *>', which has no cute class yet.")
-
-  @staticmethod
-  def state(*__, **_) -> Never:
-    """
-    Qt's 'State qdesigner_internal::ConnectionEdit::state() const': gives the
-    enum 'qdesigner_internal::ConnectionEdit::State', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ConnectionEdit.state' has no cute function "
-        "yet. Qt's 'State qdesigner_internal::ConnectionEdit::state() "
-        "const': gives the enum "
-        "'qdesigner_internal::ConnectionEdit::State', whose class cannot be "
-        "named here.")

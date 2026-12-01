@@ -42,9 +42,10 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
   No function of Qt's QQmlPrivate::RegisterSingletonTypeAndRevisions yet. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's QQmlPrivate::RegisterSingletonTypeAndRevisions that Python can read
-  are attributes, 7 in all: 'structVersion', 'uri', 'version',
+  are attributes, 9 in all: 'structVersion', 'uri', 'version',
   'instanceMetaObject', 'classInfoMetaObject', 'typeId',
-  'extensionMetaObject'; see the section 'NAMESPACE'.
+  'extensionObjectCreate', 'extensionMetaObject', 'qmlTypeIds'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,12 +54,12 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     ~RegisterSingletonTypeAndRevisions()': the destructor: Python removes its
     C++ QQmlPrivate::RegisterSingletonTypeAndRevisions by it, and has no
     other use for it.
-  - Qt's 'reads the data member QObject *(*)(QObject *)
-    QQmlPrivate::RegisterSingletonTypeAndRevisions::extensionObjectCreate':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QList<int> *
-    QQmlPrivate::RegisterSingletonTypeAndRevisions::qmlTypeIds': gives
-    'QList<int>', which has no cute class yet.
+  - Qt's 'writes the data member QObject *(*)(QObject *)
+    QQmlPrivate::RegisterSingletonTypeAndRevisions::extensionObjectCreate': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QList<int> *
+    QQmlPrivate::RegisterSingletonTypeAndRevisions::qmlTypeIds': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -111,7 +112,9 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
   instanceMetaObject = Field()
   classInfoMetaObject = Field()
   typeId = Field()
+  extensionObjectCreate = Field()
   extensionMetaObject = Field()
+  qmlTypeIds = Field()
 
   #  Virtual Variables
 
@@ -211,6 +214,20 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaType
     return QMetaType._cuteInside(address, self)
 
+  @extensionObjectCreate.GET
+  def _getExtensionObjectCreate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QObject *(*)(QObject *)
+    QQmlPrivate::RegisterSingletonTypeAndRevisions::extensionObjectCreate'.
+    """
+    #  reads the data member QObject *(*)(QObject *)
+    #      QQmlPrivate::RegisterSingletonTypeAndRevisions::
+    #      extensionObjectCreate
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions21exten'
+        'sionObjectCreate',
+    )
+
   @extensionMetaObject.GET
   def _getExtensionMetaObject(self) -> Optional[QMetaObject]:
     """
@@ -226,6 +243,19 @@ class RegisterSingletonTypeAndRevisions(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @qmlTypeIds.GET
+  def _getQmlTypeIds(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<int> *
+    QQmlPrivate::RegisterSingletonTypeAndRevisions::qmlTypeIds'.
+    """
+    #  reads the data member QList<int> *
+    #      QQmlPrivate::RegisterSingletonTypeAndRevisions::qmlTypeIds
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions10qmlTy'
+        'peIds',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

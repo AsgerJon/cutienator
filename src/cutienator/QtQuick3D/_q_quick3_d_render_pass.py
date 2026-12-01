@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from . import QQuick3DObject, QQuick3DPropertyChangedTracker
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -31,6 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QColor
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from . import QQuick3DMaterial, QQuick3DSceneManager
+  from . import QQuick3DShaderUtilsRenderCommand
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,6 +40,7 @@ else:
   QMetaProperty = WAIT['QMetaProperty']
   QQuick3DMaterial = WAIT['QQuick3DMaterial']
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
+  QQuick3DShaderUtilsRenderCommand = WAIT['QQuick3DShaderUtilsRenderCommand']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QUrl = WAIT['QUrl']
 
@@ -62,7 +64,7 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   -----------
 
   Every function of Qt's QQuick3DRenderPass that has a ritual and that Python
-  can call so far, 34 names in all: 'metaObject', 'tr', 'clearColor',
+  can call so far, 40 names in all: 'metaObject', 'tr', 'clearColor',
   'setClearColor', 'materialMode', 'setMaterialMode', 'overrideMaterial',
   'setOverrideMaterial', 'augmentShader', 'setAugmentShader', 'passMode',
   'setPassMode', 'depthClearValue', 'setDepthClearValue',
@@ -72,13 +74,14 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   'augmentShaderChanged', 'passModeChanged', 'depthClearValueChanged',
   'stencilClearValueChanged', 'renderTargetFlagsChanged',
   'updateSpatialNode', 'itemChange', 'markTrackedPropertyDirty',
-  'onMaterialDestroyed', 'onCommandChanged', 'updateSceneManager'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DRenderPass that Python can read are attributes, 11 in all:
-  'm_dirtyAttributes', 'm_commands', 'm_clearColor', 'm_materialMode',
-  'm_overrideMaterial', 'm_overrideMaterialRefed', 'm_augmentShader',
-  'm_passMode', 'm_depthClearValue', 'm_stencilClearValue',
-  'm_renderTargetFlags'; see the section 'NAMESPACE'.
+  'onMaterialDestroyed', 'onCommandChanged', 'qmlAppendCommand',
+  'qmlCommandAt', 'qmlCommandCount', 'qmlCommandClear', 'updateSceneManager',
+  'markDirty', 'clearDirty'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuick3DRenderPass that Python can
+  read are attributes, 10 in all: 'm_dirtyAttributes', 'm_clearColor',
+  'm_materialMode', 'm_overrideMaterial', 'm_overrideMaterialRefed',
+  'm_augmentShader', 'm_passMode', 'm_depthClearValue',
+  'm_stencilClearValue', 'm_renderTargetFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,29 +93,10 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   - Qt's 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>
     QQuick3DRenderPass::commands()': gives a type Python has no way to take
     yet.
-  - Qt's 'void QQuick3DRenderPass::qmlAppendCommand(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
-    QQuick3DShaderUtilsRenderCommand *command)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-  - Qt's 'QQuick3DShaderUtilsRenderCommand *QQuick3DRenderPass::qmlCommandAt(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list, qsizetype
-    index)': names 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
-    which has no cute class yet.
-  - Qt's 'qsizetype QQuick3DRenderPass::qmlCommandCount(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-  - Qt's 'void QQuick3DRenderPass::qmlCommandClear(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-  - Qt's 'void QQuick3DRenderPass::markDirty(QQuick3DRenderPass::Dirty type,
-    bool requestSecondaryUpdate)': names the enum
-    'QQuick3DRenderPass::Dirty', whose class cannot be named here.
-  - Qt's 'void QQuick3DRenderPass::clearDirty(QQuick3DRenderPass::Dirty
-    type)': names the enum 'QQuick3DRenderPass::Dirty', whose class cannot be
-    named here.
+  - Qt's 'reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DRenderPass::m_commands': a list of
+    'QQuick3DShaderUtilsRenderCommand', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -134,13 +118,27 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DRenderPass that has no cute function yet,
-    'clearDirty', 'commands', 'markDirty', 'qmlAppendCommand',
-    'qmlCommandAt', 'qmlCommandClear', 'qmlCommandCount', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'commands', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DRenderPass, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class Dirty(CuteNum):
+    """
+    The enum 'QQuick3DRenderPass::Dirty' of Qt, with the 8 names Qt gives in
+    it.
+    """
+
+    TextureDirty = Kee[int](1)
+    PropertyDirty = Kee[int](2)
+    CommandsDirty = Kee[int](8)
+    ClearDirty = Kee[int](16)
+    MaterialModeDirty = Kee[int](32)
+    OverrideMaterialDirty = Kee[int](64)
+    AugmentShaderDirty = Kee[int](128)
+    PassTypeDirty = Kee[int](256)
 
   class MaterialModes(CuteNum):
     """
@@ -224,6 +222,143 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuick3DShaderUtilsRenderCommand)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DShaderUtilsRenderCommand)
+  @overload(NoneType, NoneType)
+  def qmlAppendCommand(
+      list: Optional[int],
+      command: Optional[QQuick3DShaderUtilsRenderCommand],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DRenderPass::qmlAppendCommand(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
+    QQuick3DShaderUtilsRenderCommand *command)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderpass.html#qmlAppendCommand
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    command : Optional[QQuick3DShaderUtilsRenderCommand]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DRenderPass::qmlAppendCommand(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
+    #      QQuick3DShaderUtilsRenderCommand *command)
+    Rituals.call(
+        'ritual_ZN18QQuick3DRenderPass16qmlAppendCommandEP16QQmlListPropert'
+        'yI32QQuick3DShaderUtilsRenderCommandEPS1_',
+        list, CuteMixin._addressOf(command),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlCommandAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DShaderUtilsRenderCommand]:
+    """
+    Calls Qt's 'QQuick3DShaderUtilsRenderCommand
+    *QQuick3DRenderPass::qmlCommandAt(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list, qsizetype
+    index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderpass.html#qmlCommandAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DShaderUtilsRenderCommand]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DShaderUtilsRenderCommand *QQuick3DRenderPass::qmlCommandAt(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
+    #      qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN18QQuick3DRenderPass12qmlCommandAtEP16QQmlListPropertyI32'
+        'QQuick3DShaderUtilsRenderCommandEx',
+        list, index,
+    )
+    from . import QQuick3DShaderUtilsRenderCommand
+    return QQuick3DShaderUtilsRenderCommand._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlCommandCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DRenderPass::qmlCommandCount(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderpass.html#qmlCommandCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+    """
+    #  qsizetype QQuick3DRenderPass::qmlCommandCount(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
+    return Rituals.call(
+        'ritual_ZN18QQuick3DRenderPass15qmlCommandCountEP16QQmlListProperty'
+        'I32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlCommandClear(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DRenderPass::qmlCommandClear(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderpass.html#qmlCommandClear
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+    """
+    #  void QQuick3DRenderPass::qmlCommandClear(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
+    Rituals.call(
+        'ritual_ZN18QQuick3DRenderPass15qmlCommandClearEP16QQmlListProperty'
+        'I32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +366,14 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DRenderPass'
+  #  The signals Qt declares in QQuick3DRenderPass, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'outputChanged', 'materialModeChanged', 'clearColorChanged',
+      'overrideMaterialChanged', 'augmentShaderChanged', 'passModeChanged',
+      'depthClearValueChanged', 'stencilClearValueChanged',
+      'renderTargetFlagsChanged',
+  )
 
   #  Qt's QQuick3DRenderPass is built on more than one class. The part of a
   #  C++ QQuick3DRenderPass that belongs to a class after the first begins
@@ -252,7 +395,6 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_dirtyAttributes = Field()
-  m_commands = Field()
   m_clearColor = Field()
   m_materialMode = Field()
   m_overrideMaterial = Field()
@@ -278,22 +420,6 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     return self.uglySide.call(
         'ritual_get_18QQuick3DRenderPass17m_dirtyAttributes',
     )
-
-  @m_commands.GET
-  def _getM_commands(self) -> QList[QQuick3DShaderUtilsRenderCommand]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
-    QQuick3DRenderPass::m_commands' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QQuick3DRenderPass. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
-    #      QQuick3DRenderPass::m_commands
-    address = self.uglySide.call(
-        'ritual_get_18QQuick3DRenderPass10m_commands',
-    )
-    from . import QQuick3DShaderUtilsRenderCommand
-    return QList[QQuick3DShaderUtilsRenderCommand]._cuteInside(address, self)
 
   @m_clearColor.GET
   def _getM_clearColor(self) -> QColor:
@@ -581,28 +707,6 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  writes the data member quint32 QQuick3DRenderPass::m_dirtyAttributes
     self.uglySide.call(
         'ritual_set_18QQuick3DRenderPass17m_dirtyAttributes', value,
-    )
-
-  @m_commands.SET
-  def _setM_commands(
-      self,
-      value: QList[QQuick3DShaderUtilsRenderCommand],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
-    QQuick3DRenderPass::m_commands'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QQuick3DShaderUtilsRenderCommand
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DShaderUtilsRenderCommand](value)
-    if not isinstance(value, QList[QQuick3DShaderUtilsRenderCommand]):
-      raise TypeException(
-          'm_commands', value, QList[QQuick3DShaderUtilsRenderCommand])
-    #  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
-    #      QQuick3DRenderPass::m_commands
-    self.uglySide.call(
-        'ritual_set_18QQuick3DRenderPass10m_commands', self._valueOf(value),
     )
 
   @m_clearColor.SET
@@ -1269,18 +1373,53 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
         self._addressOf(sceneManager),
     )
 
-  @staticmethod
-  def clearDirty(*__, **_) -> Never:
+  @overload(Dirty)
+  @overload(Dirty, bool)
+  def markDirty(
+      self,
+      type: Dirty,
+      requestSecondaryUpdate: bool = False,
+  ) -> None:
     """
-    Qt's 'void QQuick3DRenderPass::clearDirty(QQuick3DRenderPass::Dirty
-    type)': names the enum 'QQuick3DRenderPass::Dirty', whose class cannot be
-    named here.
+    Calls Qt's 'void QQuick3DRenderPass::markDirty(QQuick3DRenderPass::Dirty
+    type, bool requestSecondaryUpdate)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3drenderpass.html#markDirty
+
+    Parameters
+    ----------
+
+    type : Dirty
+      Passed on as its number.
+
+    requestSecondaryUpdate : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'QQuick3DRenderPass.clearDirty' has no cute function yet. Qt's "
-        "'void QQuick3DRenderPass::clearDirty(QQuick3DRenderPass::Dirty "
-        "type)': names the enum 'QQuick3DRenderPass::Dirty', whose class "
-        "cannot be named here.")
+    #  void QQuick3DRenderPass::markDirty(QQuick3DRenderPass::Dirty type,
+    #      bool requestSecondaryUpdate)
+    self.uglySide.call(
+        'ritual_ZN18QQuick3DRenderPass9markDirtyENS_5DirtyEb',
+        type.value, requestSecondaryUpdate,
+    )
+
+  @overload(Dirty)
+  def clearDirty(self, type: Dirty) -> None:
+    """
+    Calls Qt's 'void QQuick3DRenderPass::clearDirty(QQuick3DRenderPass::Dirty
+    type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3drenderpass.html#clearDirty
+
+    Parameters
+    ----------
+
+    type : Dirty
+      Passed on as its number.
+    """
+    #  void QQuick3DRenderPass::clearDirty(QQuick3DRenderPass::Dirty type)
+    self.uglySide.call(
+        'ritual_ZN18QQuick3DRenderPass10clearDirtyENS_5DirtyE', type.value,
+    )
 
   @staticmethod
   def commands(*__, **_) -> Never:
@@ -1294,82 +1433,3 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
         "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand> "
         "QQuick3DRenderPass::commands()': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DRenderPass::markDirty(QQuick3DRenderPass::Dirty type,
-    bool requestSecondaryUpdate)': names the enum
-    'QQuick3DRenderPass::Dirty', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DRenderPass.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DRenderPass::markDirty(QQuick3DRenderPass::Dirty "
-        "type, bool requestSecondaryUpdate)': names the enum "
-        "'QQuick3DRenderPass::Dirty', whose class cannot be named here.")
-
-  @staticmethod
-  def qmlAppendCommand(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DRenderPass::qmlAppendCommand(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
-    QQuick3DShaderUtilsRenderCommand *command)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DRenderPass.qmlAppendCommand' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DRenderPass::qmlAppendCommand(QQmlListProperty<QQuick3DShade"
-        "rUtilsRenderCommand> *list, QQuick3DShaderUtilsRenderCommand "
-        "*command)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlCommandAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DShaderUtilsRenderCommand *QQuick3DRenderPass::qmlCommandAt(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list, qsizetype
-    index)': names 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DRenderPass.qmlCommandAt' has no cute function yet. Qt's "
-        "'QQuick3DShaderUtilsRenderCommand "
-        "*QQuick3DRenderPass::qmlCommandAt(QQmlListProperty<QQuick3DShaderUt"
-        "ilsRenderCommand> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlCommandClear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DRenderPass::qmlCommandClear(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DRenderPass.qmlCommandClear' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DRenderPass::qmlCommandClear(QQmlListProperty<QQuick3DShader"
-        "UtilsRenderCommand> *list)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlCommandCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DRenderPass::qmlCommandCount(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DRenderPass.qmlCommandCount' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuick3DRenderPass::qmlCommandCount(QQmlListProperty<QQuick3DShader"
-        "UtilsRenderCommand> *list)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")

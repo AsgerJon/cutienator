@@ -143,6 +143,13 @@ class QSpotLight(Qt3DRender.QAbstractLight):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QSpotLight'
+  #  The signals Qt declares in Qt3DRender::QSpotLight, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'constantAttenuationChanged', 'linearAttenuationChanged',
+      'quadraticAttenuationChanged', 'localDirectionChanged',
+      'cutOffAngleChanged',
+  )
 
   #  A C++ Qt3DRender::QSpotLight Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

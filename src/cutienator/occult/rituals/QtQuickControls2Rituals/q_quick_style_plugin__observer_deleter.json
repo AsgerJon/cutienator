@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Controls2/6.12.0/QtQuickControls2/private/qquickstyleplugin_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QQuickStylePlugin15ObserverDeleterclEP25QQuickThemeChangeObserver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev": ["address"]
+  }
+}

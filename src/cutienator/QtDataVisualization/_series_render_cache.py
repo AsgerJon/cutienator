@@ -1098,10 +1098,10 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void SeriesRenderCache::cleanup(TextureHelper *texHelper)
-    self.uglySide.call(
-        'ritual_ZN17SeriesRenderCache7cleanupEP13TextureHelper',
-        self._addressOf(texHelper),
-    )
+    ritual = 'ritual_ZN17SeriesRenderCache7cleanupEP13TextureHelper'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17SeriesRenderCache7cleanupEP13TextureHelper'
+    self.uglySide.call(ritual, self._addressOf(texHelper))
 
   def staticObjectUVDirty(self) -> bool:
     """

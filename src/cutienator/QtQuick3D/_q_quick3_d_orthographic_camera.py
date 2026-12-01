@@ -147,6 +147,12 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DOrthographicCamera'
+  #  The signals Qt declares in QQuick3DOrthographicCamera, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'clipNearChanged', 'clipFarChanged', 'horizontalMagnificationChanged',
+      'verticalMagnificationChanged',
+  )
 
   #  Fallback Variables
 

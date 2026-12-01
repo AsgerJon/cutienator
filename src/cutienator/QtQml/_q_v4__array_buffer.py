@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
 
@@ -43,19 +43,11 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
   -----------
 
   Every function of Qt's QV4::ArrayBuffer that has a ritual and that Python
-  can call so far, 11 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'defaultPrototype', 'asByteArray', 'arrayDataLength',
-  'constArrayData', 'hasSharedArrayData', 'detachArrayData', 'detach'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::ArrayBuffer::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'char *QV4::ArrayBuffer::dataData()': gives 'char', which has no
-    cute class yet.
+  can call so far, 13 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'defaultPrototype', 'asByteArray',
+  'arrayDataLength', 'dataData', 'constArrayData', 'hasSharedArrayData',
+  'detachArrayData', 'detach'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -73,14 +65,29 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::ArrayBuffer.
-  - Each name of Qt's QV4::ArrayBuffer that has no cute function yet,
-    'dataData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::ArrayBuffer::staticVTable()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-arraybuffer.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::ArrayBuffer::staticVTable()
+    address = Rituals.call('ritual_ZN3QV411ArrayBuffer12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])
@@ -293,6 +300,22 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
     #  void QV4::ArrayBuffer::__dataTest()
     self.uglySide.call('ritual_ZN3QV411ArrayBuffer10__dataTestEv')
 
+  def dataData(self) -> Optional[int]:
+    """
+    Calls Qt's 'char *QV4::ArrayBuffer::dataData()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-arraybuffer.html#dataData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QV4::ArrayBuffer::dataData()
+    return self.uglySide.call('ritual_ZN3QV411ArrayBuffer8dataDataEv')
+
   def hasSharedArrayData(self) -> bool:
     """
     Calls Qt's 'bool QV4::ArrayBuffer::hasSharedArrayData()'.
@@ -323,14 +346,3 @@ class ArrayBuffer(QV4.SharedArrayBuffer):
     """
     #  void QV4::ArrayBuffer::detach()
     self.uglySide.call('ritual_ZN3QV411ArrayBuffer6detachEv')
-
-  @staticmethod
-  def dataData(*__, **_) -> Never:
-    """
-    Qt's 'char *QV4::ArrayBuffer::dataData()': gives 'char', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ArrayBuffer.dataData' has no cute function yet. Qt's 'char "
-        "*QV4::ArrayBuffer::dataData()': gives 'char', which has no cute "
-        "class yet.")

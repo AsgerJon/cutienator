@@ -22,7 +22,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QRhiCommandBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,25 +54,30 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   can call so far, 6 names in all: 'destroy', 'nativeHandles', 'resetState',
   'resetPerPassState', 'resetCommands', 'resetPools'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's QVkCommandBuffer
-  that Python can read are attributes, 19 in all: 'nativeHandlesStruct',
-  'recordingPass', 'passUsesSecondaryCb', 'lastGpuTime', 'currentTarget',
-  'currentGraphicsPipeline', 'currentComputePipeline',
-  'currentPipelineGeneration', 'currentGraphicsSrb', 'currentComputeSrb',
-  'currentSrbGeneration', 'currentDescSetSlot', 'currentIndexOffset',
+  that Python can read are attributes, 20 in all: 'cb',
+  'nativeHandlesStruct', 'recordingPass', 'passUsesSecondaryCb',
+  'lastGpuTime', 'currentTarget', 'currentGraphicsPipeline',
+  'currentComputePipeline', 'currentPipelineGeneration',
+  'currentGraphicsSrb', 'currentComputeSrb', 'currentSrbGeneration',
+  'currentDescSetSlot', 'currentIndexBuffer', 'currentIndexOffset',
   'inExternal', 'hasShadingRateSet', 'hasCustomScissorSet',
-  'currentViewport', 'passResTrackers', 'currentPassResTrackerIndex'; see the
-  section 'NAMESPACE'.
+  'currentViewport', 'currentPassResTrackerIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkCommandBuffer::~QVkCommandBuffer()': the destructor: Python
     never removes a C++ QVkCommandBuffer.
-  - Qt's 'reads the data member VkCommandBuffer QVkCommandBuffer::cb': gives
-    'VkCommandBuffer', which has no cute class yet.
-  - Qt's 'reads the data member VkBuffer
-    QVkCommandBuffer::currentIndexBuffer': gives 'VkBuffer', which has no
-    cute class yet.
+  - Qt's 'writes the data member VkCommandBuffer QVkCommandBuffer::cb': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkBuffer
+    QVkCommandBuffer::currentIndexBuffer': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'reads the data member QVector<QRhiPassResourceTracker>
+    QVkCommandBuffer::passResTrackers': a list of 'QRhiPassResourceTracker',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
 
   What to expect
   --------------
@@ -948,6 +952,7 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  cb = Field()
   nativeHandlesStruct = Field()
   recordingPass = Field()
   passUsesSecondaryCb = Field()
@@ -960,12 +965,12 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   currentComputeSrb = Field()
   currentSrbGeneration = Field()
   currentDescSetSlot = Field()
+  currentIndexBuffer = Field()
   currentIndexOffset = Field()
   inExternal = Field()
   hasShadingRateSet = Field()
   hasCustomScissorSet = Field()
   currentViewport = Field()
-  passResTrackers = Field()
   currentPassResTrackerIndex = Field()
 
   #  Virtual Variables
@@ -973,6 +978,14 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cb.GET
+  def _getCb(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkCommandBuffer QVkCommandBuffer::cb'.
+    """
+    #  reads the data member VkCommandBuffer QVkCommandBuffer::cb
+    return self.uglySide.call('ritual_get_16QVkCommandBuffer2cb')
 
   @nativeHandlesStruct.GET
   def _getNativeHandlesStruct(self) -> QRhiVulkanCommandBufferNativeHandles:
@@ -1120,6 +1133,16 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         'ritual_get_16QVkCommandBuffer18currentDescSetSlot',
     )
 
+  @currentIndexBuffer.GET
+  def _getCurrentIndexBuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkBuffer QVkCommandBuffer::currentIndexBuffer'.
+    """
+    #  reads the data member VkBuffer QVkCommandBuffer::currentIndexBuffer
+    return self.uglySide.call(
+        'ritual_get_16QVkCommandBuffer18currentIndexBuffer',
+    )
+
   @currentIndexOffset.GET
   def _getCurrentIndexOffset(self) -> int:
     """
@@ -1172,22 +1195,6 @@ class QVkCommandBuffer(QRhiCommandBuffer):
     )
     from . import QRhiViewport
     return QRhiViewport._cuteInside(address, self)
-
-  @passResTrackers.GET
-  def _getPassResTrackers(self) -> QList[QRhiPassResourceTracker]:
-    """
-    Reads Qt's data member 'QVector<QRhiPassResourceTracker>
-    QVkCommandBuffer::passResTrackers' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QVkCommandBuffer. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QRhiPassResourceTracker>
-    #      QVkCommandBuffer::passResTrackers
-    address = self.uglySide.call(
-        'ritual_get_16QVkCommandBuffer15passResTrackers',
-    )
-    from . import QRhiPassResourceTracker
-    return QList[QRhiPassResourceTracker]._cuteInside(address, self)
 
   @currentPassResTrackerIndex.GET
   def _getCurrentPassResTrackerIndex(self) -> int:
@@ -1458,29 +1465,6 @@ class QVkCommandBuffer(QRhiCommandBuffer):
     #  writes the data member QRhiViewport QVkCommandBuffer::currentViewport
     self.uglySide.call(
         'ritual_set_16QVkCommandBuffer15currentViewport',
-        self._valueOf(value),
-    )
-
-  @passResTrackers.SET
-  def _setPassResTrackers(
-      self,
-      value: QList[QRhiPassResourceTracker],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<QRhiPassResourceTracker>
-    QVkCommandBuffer::passResTrackers'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QRhiPassResourceTracker
-    if isinstance(value, (list, tuple)):
-      value = QList[QRhiPassResourceTracker](value)
-    if not isinstance(value, QList[QRhiPassResourceTracker]):
-      raise TypeException(
-          'passResTrackers', value, QList[QRhiPassResourceTracker])
-    #  writes the data member QVector<QRhiPassResourceTracker>
-    #      QVkCommandBuffer::passResTrackers
-    self.uglySide.call(
-        'ritual_set_16QVkCommandBuffer15passResTrackers',
         self._valueOf(value),
     )
 

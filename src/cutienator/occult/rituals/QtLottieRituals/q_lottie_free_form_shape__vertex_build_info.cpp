@@ -1,0 +1,66 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtLottie/6.12.0/QtLottie/private/qlottiefreeformshape_p.h, Qt 6.12.0.
+//  Changes made here are lost.
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtLottie/QtLottie>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtLottie/6.12.0/QtLottie/private/qlottiefreeformshape_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qjsonarray.h>
+
+//  QLottieFreeFormShape::VertexBuildInfo::VertexBuildInfo()
+extern "C" Q_DECL_EXPORT
+QLottieFreeFormShape::VertexBuildInfo *ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1Ev() {
+  return new QLottieFreeFormShape::VertexBuildInfo();
+}
+
+//  reads the data member QJsonArray
+//      QLottieFreeFormShape::VertexBuildInfo::posKeyframes
+extern "C" Q_DECL_EXPORT
+QJsonArray *ritual_get_20QLottieFreeFormShape15VertexBuildInfo12posKeyframes(
+    QLottieFreeFormShape::VertexBuildInfo *self) {
+  return &self->posKeyframes;
+}
+
+//  writes the data member QJsonArray
+//      QLottieFreeFormShape::VertexBuildInfo::posKeyframes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLottieFreeFormShape15VertexBuildInfo12posKeyframes(
+    QLottieFreeFormShape::VertexBuildInfo *self,
+    const QJsonArray *value) {
+  self->posKeyframes = *value;
+}
+
+//  reads the data member QJsonArray
+//      QLottieFreeFormShape::VertexBuildInfo::ciKeyframes
+extern "C" Q_DECL_EXPORT
+QJsonArray *ritual_get_20QLottieFreeFormShape15VertexBuildInfo11ciKeyframes(
+    QLottieFreeFormShape::VertexBuildInfo *self) {
+  return &self->ciKeyframes;
+}
+
+//  writes the data member QJsonArray
+//      QLottieFreeFormShape::VertexBuildInfo::ciKeyframes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLottieFreeFormShape15VertexBuildInfo11ciKeyframes(
+    QLottieFreeFormShape::VertexBuildInfo *self,
+    const QJsonArray *value) {
+  self->ciKeyframes = *value;
+}
+
+//  reads the data member QJsonArray
+//      QLottieFreeFormShape::VertexBuildInfo::coKeyframes
+extern "C" Q_DECL_EXPORT
+QJsonArray *ritual_get_20QLottieFreeFormShape15VertexBuildInfo11coKeyframes(
+    QLottieFreeFormShape::VertexBuildInfo *self) {
+  return &self->coKeyframes;
+}
+
+//  writes the data member QJsonArray
+//      QLottieFreeFormShape::VertexBuildInfo::coKeyframes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLottieFreeFormShape15VertexBuildInfo11coKeyframes(
+    QLottieFreeFormShape::VertexBuildInfo *self,
+    const QJsonArray *value) {
+  self->coKeyframes = *value;
+}

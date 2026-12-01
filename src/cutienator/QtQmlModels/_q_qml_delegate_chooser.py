@@ -28,12 +28,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QQmlAdaptorModel
+  from . import QQmlAdaptorModel, QQmlDelegateChoice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
+  QQmlDelegateChoice = WAIT['QQmlDelegateChoice']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,11 +54,12 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   -----------
 
   Every function of Qt's QQmlDelegateChooser that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'role',
-  'setRole', 'delegate', 'roleChanged'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QQmlDelegateChooser that Python
-  can read are attributes, 2 in all: 'm_role', 'm_choices'; see the section
-  'NAMESPACE'.
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'role',
+  'setRole', 'choices_append', 'choices_count', 'choices_at',
+  'choices_clear', 'choices_replace', 'choices_removeLast', 'delegate',
+  'roleChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlDelegateChooser that Python can read are
+  attributes, 2 in all: 'm_role', 'm_choices'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,29 +71,6 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   - Qt's 'QQmlListProperty<QQmlDelegateChoice>
     QQmlDelegateChooser::choices()': gives a type Python has no way to take
     yet.
-  - Qt's 'void
-    QQmlDelegateChooser::choices_append(QQmlListProperty<QQmlDelegateChoice>
-    *a0, QQmlDelegateChoice *a1)': names
-    'QQmlListProperty<QQmlDelegateChoice>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QQmlDelegateChooser::choices_count(QQmlListProperty<QQmlDelegateChoice>
-    *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', which has no cute
-    class yet.
-  - Qt's 'QQmlDelegateChoice
-    *QQmlDelegateChooser::choices_at(QQmlListProperty<QQmlDelegateChoice>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QQmlDelegateChoice>', which
-    has no cute class yet.
-  - Qt's 'void
-    QQmlDelegateChooser::choices_clear(QQmlListProperty<QQmlDelegateChoice>
-    *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQmlDelegateChooser::choices_replace(QQmlListProperty<QQmlDelegateChoice>
-    *a0, qsizetype a1, QQmlDelegateChoice *a2)': names
-    'QQmlListProperty<QQmlDelegateChoice>', which has no cute class yet.
-  - Qt's 'void QQmlDelegateChooser::choices_removeLast(
-    QQmlListProperty<QQmlDelegateChoice> *a0)': names
-    'QQmlListProperty<QQmlDelegateChoice>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -113,9 +92,8 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlDelegateChooser that has no cute function yet,
-    'choices', 'choices_append', 'choices_at', 'choices_clear',
-    'choices_count', 'choices_removeLast', 'choices_replace', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'choices', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +143,211 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQmlDelegateChoice)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlDelegateChoice)
+  @overload(NoneType, NoneType)
+  def choices_append(
+      prop: Optional[int],
+      choice: Optional[QQmlDelegateChoice],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateChooser::choices_append(QQmlListProperty<QQmlDelegateChoice>
+    *a0, QQmlDelegateChoice *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#choices_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateChoice>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    choice : Optional[QQmlDelegateChoice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateChooser::choices_append(
+    #      QQmlListProperty<QQmlDelegateChoice> *a0, QQmlDelegateChoice *a1)
+    Rituals.call(
+        'ritual_ZN19QQmlDelegateChooser14choices_appendEP16QQmlListProperty'
+        'I18QQmlDelegateChoiceEPS1_',
+        prop, CuteMixin._addressOf(choice),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def choices_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQmlDelegateChooser::choices_count(QQmlListProperty<QQmlDelegateChoice>
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#choices_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateChoice>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQmlDelegateChooser::choices_count(
+    #      QQmlListProperty<QQmlDelegateChoice> *a0)
+    return Rituals.call(
+        'ritual_ZN19QQmlDelegateChooser13choices_countEP16QQmlListPropertyI'
+        '18QQmlDelegateChoiceE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def choices_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QQmlDelegateChoice]:
+    """
+    Calls Qt's 'QQmlDelegateChoice
+    *QQmlDelegateChooser::choices_at(QQmlListProperty<QQmlDelegateChoice>
+    *a0, qsizetype a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#choices_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateChoice>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlDelegateChoice]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlDelegateChoice *QQmlDelegateChooser::choices_at(
+    #      QQmlListProperty<QQmlDelegateChoice> *a0, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN19QQmlDelegateChooser10choices_atEP16QQmlListPropertyI18Q'
+        'QmlDelegateChoiceEx',
+        prop, index,
+    )
+    from . import QQmlDelegateChoice
+    return QQmlDelegateChoice._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def choices_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateChooser::choices_clear(QQmlListProperty<QQmlDelegateChoice>
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#choices_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateChoice>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlDelegateChooser::choices_clear(
+    #      QQmlListProperty<QQmlDelegateChoice> *a0)
+    Rituals.call(
+        'ritual_ZN19QQmlDelegateChooser13choices_clearEP16QQmlListPropertyI'
+        '18QQmlDelegateChoiceE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int, QQmlDelegateChoice)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQmlDelegateChoice)
+  @overload(NoneType, int, NoneType)
+  def choices_replace(
+      prop: Optional[int],
+      index: int,
+      choice: Optional[QQmlDelegateChoice],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateChooser::choices_replace(QQmlListProperty<QQmlDelegateChoice>
+    *a0, qsizetype a1, QQmlDelegateChoice *a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#choices_replace
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateChoice>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    choice : Optional[QQmlDelegateChoice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateChooser::choices_replace(
+    #      QQmlListProperty<QQmlDelegateChoice> *a0, qsizetype a1,
+    #      QQmlDelegateChoice *a2)
+    Rituals.call(
+        'ritual_ZN19QQmlDelegateChooser15choices_replaceEP16QQmlListPropert'
+        'yI18QQmlDelegateChoiceExPS1_',
+        prop, index, CuteMixin._addressOf(choice),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def choices_removeLast(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQmlDelegateChooser::choices_removeLast(
+    QQmlListProperty<QQmlDelegateChoice> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#choices_removeLast
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateChoice>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlDelegateChooser::choices_removeLast(
+    #      QQmlListProperty<QQmlDelegateChoice> *a0)
+    Rituals.call(
+        'ritual_ZN19QQmlDelegateChooser18choices_removeLastEP16QQmlListProp'
+        'ertyI18QQmlDelegateChoiceE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +355,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDelegateChooser'
+  #  The signals Qt declares in QQmlDelegateChooser, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('roleChanged',)
 
   #  The functions Qt calls itself that QQmlDelegateChooser is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
@@ -431,95 +617,3 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
         "'QQmlListProperty<QQmlDelegateChoice> "
         "QQmlDelegateChooser::choices()': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def choices_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlDelegateChooser::choices_append(QQmlListProperty<QQmlDelegateChoice>
-    *a0, QQmlDelegateChoice *a1)': names
-    'QQmlListProperty<QQmlDelegateChoice>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateChooser.choices_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlDelegateChooser::choices_append(QQmlListProperty<QQmlDelegateCh"
-        "oice> *a0, QQmlDelegateChoice *a1)': names "
-        "'QQmlListProperty<QQmlDelegateChoice>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def choices_at(*__, **_) -> Never:
-    """
-    Qt's 'QQmlDelegateChoice
-    *QQmlDelegateChooser::choices_at(QQmlListProperty<QQmlDelegateChoice>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QQmlDelegateChoice>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateChooser.choices_at' has no cute function yet. Qt's "
-        "'QQmlDelegateChoice "
-        "*QQmlDelegateChooser::choices_at(QQmlListProperty<QQmlDelegateChoic"
-        "e> *a0, qsizetype a1)': names "
-        "'QQmlListProperty<QQmlDelegateChoice>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def choices_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlDelegateChooser::choices_clear(QQmlListProperty<QQmlDelegateChoice>
-    *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateChooser.choices_clear' has no cute function yet. Qt's "
-        "'void "
-        "QQmlDelegateChooser::choices_clear(QQmlListProperty<QQmlDelegateCho"
-        "ice> *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def choices_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQmlDelegateChooser::choices_count(QQmlListProperty<QQmlDelegateChoice>
-    *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateChooser.choices_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQmlDelegateChooser::choices_count(QQmlListProperty<QQmlDelegateCho"
-        "ice> *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def choices_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateChooser::choices_removeLast(
-    QQmlListProperty<QQmlDelegateChoice> *a0)': names
-    'QQmlListProperty<QQmlDelegateChoice>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateChooser.choices_removeLast' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlDelegateChooser::choices_removeLast(QQmlListProperty<QQmlDelega"
-        "teChoice> *a0)': names 'QQmlListProperty<QQmlDelegateChoice>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def choices_replace(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlDelegateChooser::choices_replace(QQmlListProperty<QQmlDelegateChoice>
-    *a0, qsizetype a1, QQmlDelegateChoice *a2)': names
-    'QQmlListProperty<QQmlDelegateChoice>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateChooser.choices_replace' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlDelegateChooser::choices_replace(QQmlListProperty<QQmlDelegateC"
-        "hoice> *a0, qsizetype a1, QQmlDelegateChoice *a2)': names "
-        "'QQmlListProperty<QQmlDelegateChoice>', which has no cute class "
-        "yet.")

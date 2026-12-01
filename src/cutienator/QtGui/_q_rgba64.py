@@ -12,9 +12,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 
@@ -62,6 +63,17 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   - A function giving a QRgba64 back gives a copy the ritual made for Python,
     in a new cute QRgba64.
   """
+
+  #  The enums Qt writes inside QRgba64, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class Shifts(CuteNum):
+    """The enum 'QRgba64::Shifts' of Qt, with the 4 names Qt gives in it."""
+
+    RedShift = Kee[int](0)
+    GreenShift = Kee[int](16)
+    BlueShift = Kee[int](32)
+    AlphaShift = Kee[int](48)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

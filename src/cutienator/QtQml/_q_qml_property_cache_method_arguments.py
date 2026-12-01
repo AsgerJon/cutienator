@@ -46,8 +46,8 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQmlPropertyCacheMethodArguments yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPropertyCacheMethodArguments that Python can read are attributes, 1 in
-  all: 'next'; see the section 'NAMESPACE'.
+  QQmlPropertyCacheMethodArguments that Python can read are attributes, 2 in
+  all: 'next', 'names'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +56,9 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
     'QQmlPropertyCacheMethodArguments::~QQmlPropertyCacheMethodArguments()':
     the destructor: Python removes its C++ QQmlPropertyCacheMethodArguments
     by it, and has no other use for it.
-  - Qt's 'reads the data member QList<QByteArray> *
-    QQmlPropertyCacheMethodArguments::names': gives 'QList<QByteArray>',
-    which has no cute class yet.
+  - Qt's 'writes the data member QList<QByteArray> *
+    QQmlPropertyCacheMethodArguments::names': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -103,6 +103,7 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   next = Field()
+  names = Field()
 
   #  Virtual Variables
 
@@ -122,6 +123,18 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
         'ritual_get_32QQmlPropertyCacheMethodArguments4next',
     )
     return QQmlPropertyCacheMethodArguments._cuteAt(address)
+
+  @names.GET
+  def _getNames(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QByteArray> *
+    QQmlPropertyCacheMethodArguments::names'.
+    """
+    #  reads the data member QList<QByteArray> *
+    #      QQmlPropertyCacheMethodArguments::names
+    return self.uglySide.call(
+        'ritual_get_32QQmlPropertyCacheMethodArguments5names',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

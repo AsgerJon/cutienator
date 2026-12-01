@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject, QStringList
+from . import QHelpDBReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,19 +55,19 @@ class QHelpCollectionHandler(QObject):
   -----------
 
   Every function of Qt's QHelpCollectionHandler that has a ritual and that
-  Python can call so far, 28 names in all: 'metaObject', 'collectionFile',
+  Python can call so far, 29 names in all: 'metaObject', 'collectionFile',
   'customFilters', 'filterAttributes', 'filters', 'availableComponents',
   'availableVersions', 'namespaceToVersion', 'filterData', 'setFilterData',
-  'removeFilter', 'registeredDocumentation', 'registeredDocumentations',
-  'customValue', 'registerComponent', 'registerVersion', 'setReadOnly',
-  'buildQUrl', 'error', 'namespaceVersion', 'createTables', 'closeDB',
-  'recreateIndexAndNamespaceFilterTables', 'unregisterIndexTable',
-  'absoluteDocPath', 'isTimeStampCorrect', 'hasTimeStampInfo', 'execVacuum'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QHelpCollectionHandler that
-  Python can read are attributes, 4 in all: 'm_collectionFile',
-  'm_connectionName', 'm_vacuumScheduled', 'm_readOnly'; see the section
-  'NAMESPACE'.
+  'removeFilter', 'registeredDocumentation', 'customValue',
+  'registerComponent', 'registerVersion', 'setReadOnly', 'buildQUrl',
+  'error', 'namespaceVersion', 'createTables', 'closeDB',
+  'recreateIndexAndNamespaceFilterTables', 'registerIndexTable',
+  'unregisterIndexTable', 'absoluteDocPath', 'isTimeStampCorrect',
+  'hasTimeStampInfo', 'scheduleVacuum', 'execVacuum'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QHelpCollectionHandler that Python can read are
+  attributes, 4 in all: 'm_collectionFile', 'm_connectionName',
+  'm_vacuumScheduled', 'm_readOnly'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,13 +81,16 @@ class QHelpCollectionHandler(QObject):
   - Qt's 'QMap<QString, QString>
     QHelpCollectionHandler::namespaceToComponent() const': gives a type
     Python has no way to take yet.
+  - Qt's 'FileInfoList QHelpCollectionHandler::registeredDocumentations()
+    const': gives a list of 'QHelpCollectionHandler::FileInfo', whose class
+    has no rituals of that list, so its cute class makes no kind of list of
+    it.
 
   What has no ritual
   ------------------
 
-  42 of the 75 functions Qt declares: 25 leans on 'QHelpCollectionHandler; 15
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 2 not a gap.
+  40 of the 75 functions Qt declares: 38 leans on 'QHelpCollectionHandler; 2
+  not a gap.
 
   What to expect
   --------------
@@ -110,9 +114,9 @@ class QHelpCollectionHandler(QObject):
     'linksForField', 'namespaceForFile', 'namespaceToComponent',
     'namespacesForFilter', 'openCollectionFile', 'registerDocumentation',
     'registerFileAttributeSets', 'registerFilterAttributes',
-    'registerIndexAndNamespaceFilterTables', 'registerIndexTable',
-    'registerNamespace', 'registerVirtualFolder', 'removeCustomFilter',
-    'removeCustomValue', 'scheduleVacuum', 'setCustomValue',
+    'registerIndexAndNamespaceFilterTables', 'registerNamespace',
+    'registerVirtualFolder', 'registeredDocumentations',
+    'removeCustomFilter', 'removeCustomValue', 'setCustomValue',
     'unregisterDocumentation', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -1010,6 +1014,9 @@ class QHelpCollectionHandler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpCollectionHandler'
+  #  The signals Qt declares in QHelpCollectionHandler, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('error',)
 
   #  A C++ QHelpCollectionHandler Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1333,26 +1340,6 @@ class QHelpCollectionHandler(QObject):
         namespaceName,
     )
     return QHelpCollectionHandler.FileInfo._cuteOwning(address)
-
-  def registeredDocumentations(self) -> QList[FileInfo]:
-    """
-    Calls Qt's 'FileInfoList
-    QHelpCollectionHandler::registeredDocumentations() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpcollectionhandler.html
-
-    Returns
-    -------
-
-    QList[FileInfo]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  FileInfoList QHelpCollectionHandler::registeredDocumentations() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QHelpCollectionHandler24registeredDocumentationsEv',
-    )
-    return QList[QHelpCollectionHandler.FileInfo]._cuteOwning(address)
 
   @overload(str, QVariant)
   def customValue(self, key: str, defaultValue: QVariant) -> QVariant:
@@ -1800,6 +1787,47 @@ class QHelpCollectionHandler(QObject):
         self._addressOf(query),
     )
 
+  @overload(QHelpDBReader.IndexTable, int, int, str)
+  def registerIndexTable(
+      self,
+      indexTable: QHelpDBReader.IndexTable,
+      nsId: int,
+      vfId: int,
+      fileName: str,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QHelpCollectionHandler::registerIndexTable(const
+    QHelpDBReader::IndexTable &indexTable, int nsId, int vfId, const QString
+    &fileName)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpcollectionhandler.html#registerIndexTable
+
+    Parameters
+    ----------
+
+    indexTable : QHelpDBReader.IndexTable
+      Passed on as a value: Qt reads the C++ QHelpDBReader::IndexTable, which
+      stays Python's own.
+
+    nsId : int
+      Passed on as it is.
+
+    vfId : int
+      Passed on as it is.
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QHelpCollectionHandler::registerIndexTable(const
+    #      QHelpDBReader::IndexTable &indexTable, int nsId, int vfId, const
+    #      QString &fileName)
+    return self.uglySide.call(
+        'ritual_ZN22QHelpCollectionHandler18registerIndexTableERKN13QHelpDB'
+        'Reader10IndexTableEiiRK7QString',
+        self._valueOf(indexTable), nsId, vfId, fileName,
+    )
+
   @overload(int, int)
   def unregisterIndexTable(self, nsId: int, vfId: int) -> bool:
     """
@@ -1823,6 +1851,16 @@ class QHelpCollectionHandler(QObject):
         'ritual_ZN22QHelpCollectionHandler20unregisterIndexTableEii',
         nsId, vfId,
     )
+
+  def scheduleVacuum(self) -> None:
+    """
+    Calls Qt's 'void QHelpCollectionHandler::scheduleVacuum()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpcollectionhandler.html#scheduleVacuum
+    """
+    #  void QHelpCollectionHandler::scheduleVacuum()
+    self.uglySide.call('ritual_ZN22QHelpCollectionHandler14scheduleVacuumEv')
 
   def execVacuum(self) -> None:
     """
@@ -1855,27 +1893,28 @@ class QHelpCollectionHandler(QObject):
     """
     - Qt's 'QList<ContentsData>
       QHelpCollectionHandler::contentsForFilter(const QStringList
-      &filterAttributes) const': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'prepareFilterQuery'.
+      &filterAttributes) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QList<ContentsData>
       QHelpCollectionHandler::contentsForFilter(const QString &filterName)
-      const': Qt's library has no name for it, and its code in Qt's source
-      does not compile apart from its file: use of undeclared identifier
-      'prepareFilterQuery'.
+      const': leans on 'QHelpCollectionHandler::staticMetaObject', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.contentsForFilter' has no cute function "
         "yet. Qt's 'QList<ContentsData> "
         "QHelpCollectionHandler::contentsForFilter(const QStringList "
-        "&filterAttributes) const': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'prepareFilterQuery'. Qt's "
-        "'QList<ContentsData> "
+        "&filterAttributes) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QList<ContentsData> "
         "QHelpCollectionHandler::contentsForFilter(const QString "
-        "&filterName) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'prepareFilterQuery'.")
+        "&filterName) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def copyCollectionFile(*__, **_) -> Never:
@@ -1914,28 +1953,29 @@ class QHelpCollectionHandler(QObject):
     """
     - Qt's 'QList<QHelpLink> QHelpCollectionHandler::documentsForField(const
       QString &fieldName, const QString &fieldValue, const QStringList
-      &filterAttributes) const': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'prepareFilterQuery'.
+      &filterAttributes) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QList<QHelpLink> QHelpCollectionHandler::documentsForField(const
       QString &fieldName, const QString &fieldValue, const QString
-      &filterName) const': Qt's library has no name for it, and its code in
-      Qt's source does not compile apart from its file: use of undeclared
-      identifier 'prepareFilterQuery'.
+      &filterName) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.documentsForField' has no cute function "
         "yet. Qt's 'QList<QHelpLink> "
         "QHelpCollectionHandler::documentsForField(const QString "
         "&fieldName, const QString &fieldValue, const QStringList "
-        "&filterAttributes) const': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'prepareFilterQuery'. Qt's "
-        "'QList<QHelpLink> QHelpCollectionHandler::documentsForField(const "
-        "QString &fieldName, const QString &fieldValue, const QString "
-        "&filterName) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'prepareFilterQuery'.")
+        "&filterAttributes) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QList<QHelpLink> "
+        "QHelpCollectionHandler::documentsForField(const QString "
+        "&fieldName, const QString &fieldValue, const QString &filterName) "
+        "const': leans on 'QHelpCollectionHandler::staticMetaObject', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def documentsForIdentifier(*__, **_) -> Never:
@@ -1943,30 +1983,26 @@ class QHelpCollectionHandler(QObject):
     - Qt's 'QList<QHelpLink>
       QHelpCollectionHandler::documentsForIdentifier(const QString &id, const
       QString &filterName) const': leans on
-      'QHelpCollectionHandler::documentsForField(QString const&, QString
-      const&, QString const&) const', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QList<QHelpLink>
       QHelpCollectionHandler::documentsForIdentifier(const QString &id, const
       QStringList &filterAttributes) const': leans on
-      'QHelpCollectionHandler::documentsForField(QString const&, QString
-      const&, QList<QString> const&) const', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.documentsForIdentifier' has no cute "
         "function yet. Qt's 'QList<QHelpLink> "
         "QHelpCollectionHandler::documentsForIdentifier(const QString &id, "
         "const QString &filterName) const': leans on "
-        "'QHelpCollectionHandler::documentsForField(QString const&, QString "
-        "const&, QString const&) const', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken. "
-        "Qt's 'QList<QHelpLink> "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QList<QHelpLink> "
         "QHelpCollectionHandler::documentsForIdentifier(const QString &id, "
         "const QStringList &filterAttributes) const': leans on "
-        "'QHelpCollectionHandler::documentsForField(QString const&, QString "
-        "const&, QList<QString> const&) const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
         "taken.")
 
   @staticmethod
@@ -1975,88 +2011,85 @@ class QHelpCollectionHandler(QObject):
     - Qt's 'QList<QHelpLink>
       QHelpCollectionHandler::documentsForKeyword(const QString &keyword,
       const QString &filterName) const': leans on
-      'QHelpCollectionHandler::documentsForField(QString const&, QString
-      const&, QString const&) const', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QList<QHelpLink>
       QHelpCollectionHandler::documentsForKeyword(const QString &keyword,
       const QStringList &filterAttributes) const': leans on
-      'QHelpCollectionHandler::documentsForField(QString const&, QString
-      const&, QList<QString> const&) const', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.documentsForKeyword' has no cute function "
         "yet. Qt's 'QList<QHelpLink> "
         "QHelpCollectionHandler::documentsForKeyword(const QString "
         "&keyword, const QString &filterName) const': leans on "
-        "'QHelpCollectionHandler::documentsForField(QString const&, QString "
-        "const&, QString const&) const', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken. "
-        "Qt's 'QList<QHelpLink> "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QList<QHelpLink> "
         "QHelpCollectionHandler::documentsForKeyword(const QString "
         "&keyword, const QStringList &filterAttributes) const': leans on "
-        "'QHelpCollectionHandler::documentsForField(QString const&, QString "
-        "const&, QList<QString> const&) const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
         "taken.")
 
   @staticmethod
   def fileData(*__, **_) -> Never:
     """
     Qt's 'QByteArray QHelpCollectionHandler::fileData(const QUrl &url)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'extractFileInfo'.
+    const': leans on 'QHelpCollectionHandler::staticMetaObject', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.fileData' has no cute function yet. Qt's "
         "'QByteArray QHelpCollectionHandler::fileData(const QUrl &url) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'extractFileInfo'.")
+        "const': leans on 'QHelpCollectionHandler::staticMetaObject', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def fileExists(*__, **_) -> Never:
     """
     Qt's 'bool QHelpCollectionHandler::fileExists(const QUrl &url) const':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'extractFileInfo'.
+    leans on 'QHelpCollectionHandler::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.fileExists' has no cute function yet. Qt's "
         "'bool QHelpCollectionHandler::fileExists(const QUrl &url) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'extractFileInfo'.")
+        "leans on 'QHelpCollectionHandler::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def files(*__, **_) -> Never:
     """
     - Qt's 'QStringList QHelpCollectionHandler::files(const QString
-      &namespaceName, const QString &filterName, const QString
-      &extensionFilter) const': Qt's library has no name for it, and its code
-      in Qt's source does not compile apart from its file: use of undeclared
-      identifier 'prepareFilterQuery'.
-    - Qt's 'QStringList QHelpCollectionHandler::files(const QString
       &namespaceName, const QStringList &filterAttributes, const QString
-      &extensionFilter) const': Qt's library has no name for it, and its code
-      in Qt's source does not compile apart from its file: no matching
-      function for call to 'prepareFilterQuery'.
+      &extensionFilter) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QStringList QHelpCollectionHandler::files(const QString
+      &namespaceName, const QString &filterName, const QString
+      &extensionFilter) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.files' has no cute function yet. Qt's "
         "'QStringList QHelpCollectionHandler::files(const QString "
-        "&namespaceName, const QString &filterName, const QString "
-        "&extensionFilter) const': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'prepareFilterQuery'. Qt's 'QStringList "
-        "QHelpCollectionHandler::files(const QString &namespaceName, const "
-        "QStringList &filterAttributes, const QString &extensionFilter) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no matching function "
-        "for call to 'prepareFilterQuery'.")
+        "&namespaceName, const QStringList &filterAttributes, const QString "
+        "&extensionFilter) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QStringList QHelpCollectionHandler::files(const "
+        "QString &namespaceName, const QString &filterName, const QString "
+        "&extensionFilter) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def filterAttributeSets(*__, **_) -> Never:
@@ -2104,25 +2137,27 @@ class QHelpCollectionHandler(QObject):
   def indicesForFilter(*__, **_) -> Never:
     """
     - Qt's 'QStringList QHelpCollectionHandler::indicesForFilter(const
-      QStringList &filterAttributes) const': Qt's library has no name for it,
-      and its code in Qt's source does not compile apart from its file: use
-      of undeclared identifier 'prepareFilterQuery'.
+      QStringList &filterAttributes) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QStringList QHelpCollectionHandler::indicesForFilter(const
-      QString &filterName) const': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'prepareFilterQuery'.
+      QString &filterName) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.indicesForFilter' has no cute function "
         "yet. Qt's 'QStringList "
         "QHelpCollectionHandler::indicesForFilter(const QStringList "
-        "&filterAttributes) const': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'prepareFilterQuery'. Qt's 'QStringList "
+        "&filterAttributes) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QStringList "
         "QHelpCollectionHandler::indicesForFilter(const QString "
-        "&filterName) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'prepareFilterQuery'.")
+        "&filterName) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def isDBOpened(*__, **_) -> Never:
@@ -2144,43 +2179,42 @@ class QHelpCollectionHandler(QObject):
     Qt's 'QMultiMap<QString, QUrl>
     QHelpCollectionHandler::linksForField(const QString &fieldName, const
     QString &fieldValue, const QString &filterName) const': leans on
-    'QHelpCollectionHandler::documentsForField(QString const&, QString
-    const&, QString const&) const', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.linksForField' has no cute function yet. "
         "Qt's 'QMultiMap<QString, QUrl> "
         "QHelpCollectionHandler::linksForField(const QString &fieldName, "
         "const QString &fieldValue, const QString &filterName) const': "
-        "leans on 'QHelpCollectionHandler::documentsForField(QString "
-        "const&, QString const&, QString const&) const', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on 'QHelpCollectionHandler::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def namespaceForFile(*__, **_) -> Never:
     """
     - Qt's 'QString QHelpCollectionHandler::namespaceForFile(const QUrl &url,
-      const QStringList &filterAttributes) const': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'prepareFilterQuery'.
+      const QStringList &filterAttributes) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QString QHelpCollectionHandler::namespaceForFile(const QUrl &url,
-      const QString &filterName) const': Qt's library has no name for it, and
-      its code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'extractFileInfo'.
+      const QString &filterName) const': leans on
+      'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.namespaceForFile' has no cute function "
         "yet. Qt's 'QString QHelpCollectionHandler::namespaceForFile(const "
-        "QUrl &url, const QStringList &filterAttributes) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'prepareFilterQuery'. Qt's 'QString "
+        "QUrl &url, const QStringList &filterAttributes) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QString "
         "QHelpCollectionHandler::namespaceForFile(const QUrl &url, const "
-        "QString &filterName) const': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'extractFileInfo'.")
+        "QString &filterName) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def namespaceToComponent(*__, **_) -> Never:
@@ -2199,32 +2233,32 @@ class QHelpCollectionHandler(QObject):
   def namespacesForFilter(*__, **_) -> Never:
     """
     Qt's 'QStringList QHelpCollectionHandler::namespacesForFilter(const
-    QString &filterName) const': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'prepareFilterQuery'.
+    QString &filterName) const': leans on
+    'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.namespacesForFilter' has no cute function "
         "yet. Qt's 'QStringList "
         "QHelpCollectionHandler::namespacesForFilter(const QString "
-        "&filterName) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'prepareFilterQuery'.")
+        "&filterName) const': leans on "
+        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def openCollectionFile(*__, **_) -> Never:
     """
-    Qt's 'bool QHelpCollectionHandler::openCollectionFile()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'transaction'; did you mean
-    'QSqlDatabase::transaction'?.
+    Qt's 'bool QHelpCollectionHandler::openCollectionFile()': leans on
+    'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHelpCollectionHandler.openCollectionFile' has no cute function "
         "yet. Qt's 'bool QHelpCollectionHandler::openCollectionFile()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'transaction'; did you mean 'QSqlDatabase::transaction'?.")
+        "leans on 'QHelpCollectionHandler::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def registerDocumentation(*__, **_) -> Never:
@@ -2295,24 +2329,6 @@ class QHelpCollectionHandler(QObject):
         "taken.")
 
   @staticmethod
-  def registerIndexTable(*__, **_) -> Never:
-    """
-    Qt's 'bool QHelpCollectionHandler::registerIndexTable(const
-    QHelpDBReader::IndexTable &indexTable, int nsId, int vfId, const QString
-    &fileName)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'Transaction'; did you mean 'QSqlDatabase::transaction'?.
-    """
-    raise NotImplementedError(
-        "'QHelpCollectionHandler.registerIndexTable' has no cute function "
-        "yet. Qt's 'bool QHelpCollectionHandler::registerIndexTable(const "
-        "QHelpDBReader::IndexTable &indexTable, int nsId, int vfId, const "
-        "QString &fileName)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'Transaction'; did you mean "
-        "'QSqlDatabase::transaction'?.")
-
-  @staticmethod
   def registerNamespace(*__, **_) -> Never:
     """
     Qt's 'int QHelpCollectionHandler::registerNamespace(const QString
@@ -2346,6 +2362,22 @@ class QHelpCollectionHandler(QObject):
         "taken.")
 
   @staticmethod
+  def registeredDocumentations(*__, **_) -> Never:
+    """
+    Qt's 'FileInfoList QHelpCollectionHandler::registeredDocumentations()
+    const': gives a list of 'QHelpCollectionHandler::FileInfo', whose class
+    has no rituals of that list, so its cute class makes no kind of list of
+    it.
+    """
+    raise NotImplementedError(
+        "'QHelpCollectionHandler.registeredDocumentations' has no cute "
+        "function yet. Qt's 'FileInfoList "
+        "QHelpCollectionHandler::registeredDocumentations() const': gives a "
+        "list of 'QHelpCollectionHandler::FileInfo', whose class has no "
+        "rituals of that list, so its cute class makes no kind of list of "
+        "it.")
+
+  @staticmethod
   def removeCustomFilter(*__, **_) -> Never:
     """
     Qt's 'bool QHelpCollectionHandler::removeCustomFilter(const QString
@@ -2373,20 +2405,6 @@ class QHelpCollectionHandler(QObject):
         "'QHelpCollectionHandler.removeCustomValue' has no cute function "
         "yet. Qt's 'bool QHelpCollectionHandler::removeCustomValue(const "
         "QString &key)': leans on "
-        "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def scheduleVacuum(*__, **_) -> Never:
-    """
-    Qt's 'void QHelpCollectionHandler::scheduleVacuum()': leans on
-    'QHelpCollectionHandler::staticMetaObject', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHelpCollectionHandler.scheduleVacuum' has no cute function yet. "
-        "Qt's 'void QHelpCollectionHandler::scheduleVacuum()': leans on "
         "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")

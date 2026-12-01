@@ -143,6 +143,9 @@ class QQuickFileDialogDelegate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFileDialogDelegate'
+  #  The signals Qt declares in QQuickFileDialogDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('dialogChanged', 'fileChanged')
 
   #  Fallback Variables
 

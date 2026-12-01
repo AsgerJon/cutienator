@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtQml import QQmlExtensionPlugin
@@ -83,6 +84,193 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QQuickStylePlugin, each a class in here as
+  #  in C++.
+
+  class ObserverDeleter(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickStylePlugin::ObserverDeleter: a plain Python
+    object standing in front of one C++ QQuickStylePlugin::ObserverDeleter.
+
+    C++ hands a QQuickStylePlugin::ObserverDeleter around as a copy, so every
+    C++ QQuickStylePlugin::ObserverDeleter behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickStylePlugin::ObserverDeleter that has a
+    ritual and that Python can call so far, 1 name in all: '__call__'. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickStylePlugin::ObserverDeleter::~ObserverDeleter()': the
+      destructor: Python removes its C++ QQuickStylePlugin::ObserverDeleter
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickStylePlugin::ObserverDeleter is created at the first use,
+      not by 'QQuickStylePlugin::ObserverDeleter(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickStylePlugin::ObserverDeleter back gives a
+      copy the ritual made for Python, in a new cute
+      QQuickStylePlugin::ObserverDeleter.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickStylePlugin::ObserverDeleter'
+
+    #  Qt's '~QQuickStylePlugin::ObserverDeleter()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuickStylePlugin::ObserverDeleter
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QQuickStylePlugin15ObserverDeleterD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ObserverDeleter:
+      """
+      Gives a new QQuickStylePlugin::ObserverDeleter made by Qt's copy
+      constructor: a C++ QQuickStylePlugin::ObserverDeleter of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickStylePlugin.ObserverDeleter(self)
+
+    def __deepcopy__(self, memo: dict) -> ObserverDeleter:
+      """As '__copy__': C++ copies a QQuickStylePlugin::ObserverDeleter whole."""
+      return QQuickStylePlugin.ObserverDeleter(self)
+
+    @overload(int)
+    @overload(NoneType)
+    def __call__(self, observer: Optional[int]) -> None:
+      """
+      Calls Qt's 'void QQuickStylePlugin::ObserverDeleter::operator()(
+      QQuickThemeChangeObserver *observer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstyleplugin-observerdeleter.html
+
+      Parameters
+      ----------
+
+      observer : Optional[int]
+        The address of a 'QQuickThemeChangeObserver', which no cute class
+        stands for, as a number: an int, passed on as it is. None is passed
+        on as no address.
+      """
+      #  void QQuickStylePlugin::ObserverDeleter::operator()(
+      #      QQuickThemeChangeObserver *observer)
+      self.uglySide.call(
+          'ritual_ZN17QQuickStylePlugin15ObserverDeleterclEP25QQuickThemeCh'
+          'angeObserver',
+          observer,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickStylePlugin::ObserverDeleter::ObserverDeleter()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstyleplugin-observerdeleter.html
+      """
+      #  QQuickStylePlugin::ObserverDeleter::ObserverDeleter()
+      self._noteCreation(
+          QQuickStylePlugin.ObserverDeleter, lambda: Rituals.call(
+              'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickStylePlugin.ObserverDeleter) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickStylePlugin::ObserverDeleter::ObserverDeleter(const
+      QQuickStylePlugin::ObserverDeleter &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstyleplugin-observerdeleter.html
+
+      Parameters
+      ----------
+
+      other : QQuickStylePlugin.ObserverDeleter
+        Passed on as a value: Qt reads the C++
+        QQuickStylePlugin::ObserverDeleter, which stays Python's own.
+      """
+      #  QQuickStylePlugin::ObserverDeleter::ObserverDeleter(const
+      #      QQuickStylePlugin::ObserverDeleter &other)
+      self._noteCreation(
+          QQuickStylePlugin.ObserverDeleter, lambda: Rituals.call(
+              'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

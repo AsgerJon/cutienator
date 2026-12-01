@@ -44,8 +44,8 @@ class QQuickToolButton(QQuickButton):
   -----------
 
   Every function of Qt's QQuickToolButton that has a ritual and that Python
-  can call so far, 3 names in all: 'metaObject', 'tr', 'defaultFont'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 4 names in all: 'metaObject', 'tr', 'defaultFont',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,10 +54,9 @@ class QQuickToolButton(QQuickButton):
     own inner workings.
   - Qt's 'int QQuickToolButton::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickToolButtonPrivate *QQuickToolButton::d_func()': gives
-    'QQuickToolButtonPrivate', which has no cute class yet.
   - Qt's 'const QQuickToolButtonPrivate *QQuickToolButton::d_func() const':
-    gives 'QQuickToolButtonPrivate', which has no cute class yet.
+    takes in Python what 'QQuickToolButtonPrivate
+    *QQuickToolButton::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -247,3 +246,19 @@ class QQuickToolButton(QQuickButton):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickToolButtonPrivate *QQuickToolButton::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktoolbutton.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickToolButtonPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickToolButtonPrivate *QQuickToolButton::d_func()
+    return self.uglySide.call('ritual_ZN16QQuickToolButton6d_funcEv')

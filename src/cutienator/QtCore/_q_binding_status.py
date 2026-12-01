@@ -39,19 +39,20 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QBindingStatus yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QBindingStatus that Python
-  can read are attributes, 2 in all: 'currentlyEvaluatingBinding',
-  'currentCompatProperty'; see the section 'NAMESPACE'.
+  can read are attributes, 4 in all: 'currentlyEvaluatingBinding',
+  'currentCompatProperty', 'threadId', 'groupUpdateData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QBindingStatus::~QBindingStatus()': the destructor: Python removes
     its C++ QBindingStatus by it, and has no other use for it.
-  - Qt's 'reads the data member Qt::HANDLE QBindingStatus::threadId': gives
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member QPropertyDelayedNotifications *
-    QBindingStatus::groupUpdateData': gives 'QPropertyDelayedNotifications',
-    which has no cute class yet.
+  - Qt's 'writes the data member Qt::HANDLE QBindingStatus::threadId': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPropertyDelayedNotifications *
+    QBindingStatus::groupUpdateData': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -96,6 +97,8 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   currentlyEvaluatingBinding = Field()
   currentCompatProperty = Field()
+  threadId = Field()
+  groupUpdateData = Field()
 
   #  Virtual Variables
 
@@ -132,6 +135,24 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
         'ritual_get_14QBindingStatus21currentCompatProperty',
     )
     return QtPrivate.CompatPropertySafePoint._cuteAt(address)
+
+  @threadId.GET
+  def _getThreadId(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE QBindingStatus::threadId'.
+    """
+    #  reads the data member Qt::HANDLE QBindingStatus::threadId
+    return self.uglySide.call('ritual_get_14QBindingStatus8threadId')
+
+  @groupUpdateData.GET
+  def _getGroupUpdateData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPropertyDelayedNotifications *
+    QBindingStatus::groupUpdateData'.
+    """
+    #  reads the data member QPropertyDelayedNotifications *
+    #      QBindingStatus::groupUpdateData
+    return self.uglySide.call('ritual_get_14QBindingStatus15groupUpdateData')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

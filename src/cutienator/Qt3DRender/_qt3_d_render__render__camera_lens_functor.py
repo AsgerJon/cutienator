@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +52,7 @@ class CameraLensFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DRender::Render::CameraLensFunctor that has a
   ritual and that Python can call so far, 3 names in all: 'create', 'get',
-  'destroy'. It can be made from Python, in 1 way; see '__init__'. The data
+  'destroy'. It can be made from Python, in 2 ways; see '__init__'. The data
   members of Qt's Qt3DRender::Render::CameraLensFunctor that Python can read
   are attributes, 3 in all: 'm_manager', 'm_renderer', 'm_renderAspect'; see
   the section 'NAMESPACE'.
@@ -62,11 +63,6 @@ class CameraLensFunctor(Qt3DCore.QBackendNodeMapper):
   - Qt's 'Qt3DRender::Render::CameraLensFunctor::~CameraLensFunctor()': the
     destructor: Python removes its C++ Qt3DRender::Render::CameraLensFunctor
     by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 leans on 'Qt3DRender.
 
   What to expect
   --------------
@@ -314,6 +310,46 @@ class CameraLensFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      WAIT['Qt3DRender.Render.AbstractRenderer'],
+      WAIT['Qt3DRender.QRenderAspect'],
+  )
+  @overload(WAIT['Qt3DRender.Render.AbstractRenderer'], NoneType)
+  @overload(NoneType, WAIT['Qt3DRender.QRenderAspect'])
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      renderer: Optional[Qt3DRender.Render.AbstractRenderer],
+      renderAspect: Optional[Qt3DRender.QRenderAspect],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::CameraLensFunctor::CameraLensFunctor(
+    AbstractRenderer *renderer, QRenderAspect *renderAspect)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-cameralensfunctor.html
+
+    Parameters
+    ----------
+
+    renderer : Optional[Qt3DRender.Render.AbstractRenderer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderAspect : Optional[Qt3DRender.QRenderAspect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  Qt3DRender::Render::CameraLensFunctor::CameraLensFunctor(
+    #      AbstractRenderer *renderer, QRenderAspect *renderAspect)
+    self._noteCreation(CameraLensFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render17CameraLensFunctorC1EPNS0_16AbstractR'
+        'endererEPNS_13QRenderAspectE',
+        self._addressOf(renderer), self._addressOf(renderAspect),
+    ))
 
   @overload(THIS)
   def __init__(self, other: CameraLensFunctor) -> None:

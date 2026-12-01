@@ -53,13 +53,13 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   -----------
 
   Every function of Qt's QHttpServerHttp2ProtocolHandler that has a ritual
-  and that Python can call so far, 16 names in all: 'metaObject',
+  and that Python can call so far, 17 names in all: 'metaObject',
   'responderDestroyed', 'startHandlingRequest', 'socketDisconnected',
   'write', 'writeBeginChunked', 'writeChunk', 'writeEndChunked',
   'writeHeadersAndStatus', 'checkKeepAliveTimeout', 'onStreamCreated',
   'onStreamClosed', 'onStreamHalfClosed', 'sendToStream', 'onDataReceived',
-  'getStream'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
+  'getStream', 'enqueueChunk'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
   QHttpServerHttp2ProtocolHandler that Python can read are attributes, 7 in
   all: 'm_server', 'm_socket', 'm_tcpSocket', 'm_filter', 'm_connection',
   'm_responderCounter', 'lastActiveTimer'; see the section 'NAMESPACE'.
@@ -78,9 +78,11 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   What has no ritual
   ------------------
 
-  6 of the 26 functions Qt declares: 2 not a gap; 2 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  leans on 'QHttpServerHttp2ProtocolHandler.
+  5 of the 26 functions Qt declares: 2 not a gap; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file; 1
+  leans on 'QHttpServerHttp2ProtocolHandler; 1 leans on 'vtable for
+  QHttpServerStream', which Qt's source does not mark for use from outside Qt
+  and has no code for that could be taken.
 
   What to expect
   --------------
@@ -97,8 +99,8 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHttpServerHttp2ProtocolHandler that has no cute
-    function yet, '__init__', 'enqueueChunk', 'onHeadersReceived', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'onHeadersReceived', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,19 +430,18 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
     """
     Qt's 'QHttpServerHttp2ProtocolHandler::QHttpServerHttp2ProtocolHandler(
     QAbstractHttpServer *server, QIODevice *socket, QHttpServerRequestFilter
-    *filter)': leans on 'QHttpServerHttp2ProtocolHandler::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    *filter)': leans on 'vtable for QHttpServerStream', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QHttpServerHttp2ProtocolHandler.__init__' has no cute function "
         "yet. Qt's "
         "'QHttpServerHttp2ProtocolHandler::QHttpServerHttp2ProtocolHandler(Q"
         "AbstractHttpServer *server, QIODevice *socket, "
-        "QHttpServerRequestFilter *filter)': leans on "
-        "'QHttpServerHttp2ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "QHttpServerRequestFilter *filter)': leans on 'vtable for "
+        "QHttpServerStream', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -852,23 +853,47 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
         id, size,
     )
 
-  @staticmethod
-  def enqueueChunk(*__, **_) -> Never:
+  @overload(QByteArray, bool, QHttpHeaders, int)
+  def enqueueChunk(
+      self,
+      body: QByteArray,
+      allEnqueued: bool,
+      trailers: QHttpHeaders,
+      streamId: int,
+  ) -> None:
     """
-    Qt's 'void QHttpServerHttp2ProtocolHandler::enqueueChunk(const QByteArray
-    &body, bool allEnqueued, const QHttpHeaders &trailers, quint32
-    streamId)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'toHeaderPairs'.
+    Calls Qt's 'void QHttpServerHttp2ProtocolHandler::enqueueChunk(const
+    QByteArray &body, bool allEnqueued, const QHttpHeaders &trailers, quint32
+    streamId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverhttp2protocolhandler.html#enqueueChunk
+
+    Parameters
+    ----------
+
+    body : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    allEnqueued : bool
+      Passed on as it is.
+
+    trailers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+
+    streamId : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QHttpServerHttp2ProtocolHandler.enqueueChunk' has no cute "
-        "function yet. Qt's 'void "
-        "QHttpServerHttp2ProtocolHandler::enqueueChunk(const QByteArray "
-        "&body, bool allEnqueued, const QHttpHeaders &trailers, quint32 "
-        "streamId)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'toHeaderPairs'.")
+    #  void QHttpServerHttp2ProtocolHandler::enqueueChunk(const QByteArray
+    #      &body, bool allEnqueued, const QHttpHeaders &trailers, quint32
+    #      streamId)
+    self.uglySide.call(
+        'ritual_ZN31QHttpServerHttp2ProtocolHandler12enqueueChunkERK10QByte'
+        'ArraybRK12QHttpHeadersj',
+        self._valueOf(body), allEnqueued, self._valueOf(trailers), streamId,
+    )
 
   @staticmethod
   def onHeadersReceived(*__, **_) -> Never:

@@ -16,9 +16,6 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class TypedArrayCtor(QV4.Heap.FunctionObject):
   """
@@ -45,9 +42,8 @@ class TypedArrayCtor(QV4.Heap.FunctionObject):
   What has no ritual
   ------------------
 
-  2 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  2 of the 2 functions Qt declares: 1 forbidden; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -60,9 +56,6 @@ class TypedArrayCtor(QV4.Heap.FunctionObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::TypedArrayCtor.
-  - Each name of Qt's QV4::Heap::TypedArrayCtor that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,19 +97,6 @@ class TypedArrayCtor(QV4.Heap.FunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::TypedArrayCtor::TypedArrayCtor()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.TypedArrayCtor.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::TypedArrayCtor::TypedArrayCtor()': the compiler "
-        "refuses its ritual as it would be written here: call to deleted "
-        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

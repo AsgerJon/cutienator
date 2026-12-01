@@ -12,6 +12,7 @@ QtFontFamily binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -46,16 +47,16 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
   call so far, 3 names in all: 'matchesFamilyName', 'foundry',
   'ensurePopulated'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QtFontFamily that Python can read are attributes,
-  6 in all: 'populated', 'fixedPitch', 'colorFont', 'name', 'aliases',
-  'count'; see the section 'NAMESPACE'.
+  7 in all: 'populated', 'fixedPitch', 'colorFont', 'name', 'aliases',
+  'count', 'foundries'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtFontFamily::~QtFontFamily()': the destructor: Python removes its
     C++ QtFontFamily by it, and has no other use for it.
-  - Qt's 'reads the data member QtFontFoundry ** QtFontFamily::foundries':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QtFontFoundry ** QtFontFamily::foundries': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -123,6 +124,7 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
   name = Field()
   aliases = Field()
   count = Field()
+  foundries = Field()
 
   #  Virtual Variables
 
@@ -180,6 +182,14 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QtFontFamily::count
     return self.uglySide.call('ritual_get_12QtFontFamily5count')
+
+  @foundries.GET
+  def _getFoundries(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtFontFoundry ** QtFontFamily::foundries'.
+    """
+    #  reads the data member QtFontFoundry ** QtFontFamily::foundries
+    return self.uglySide.call('ritual_get_12QtFontFamily9foundries')
 
   @overload(str)
   def matchesFamilyName(self, familyName: str) -> bool:

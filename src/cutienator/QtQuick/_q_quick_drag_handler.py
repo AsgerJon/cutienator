@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QPointingDevice
 from . import QQuickMultiPointHandler, QQuickPointerHandler
 
@@ -167,6 +168,9 @@ class QQuickDragHandler(QQuickMultiPointHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDragHandler'
+  #  The signals Qt declares in QQuickDragHandler, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('translationChanged', 'snapModeChanged')
 
   #  Fallback Variables
 
@@ -747,3 +751,16 @@ class QQuickDragHandler(QQuickMultiPointHandler):
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
+
+
+#  Qt's 'QList<QQuickDragHandler *>': the list of QQuickDragHandler, which
+#  'QList[QQuickDragHandler]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickDragHandler.
+QList.createKind(
+    QQuickDragHandler, 'address',
+    make='ritual_list_make_QQuickDragHandler_ptr',
+    add='ritual_list_add_QQuickDragHandler_ptr',
+    size='ritual_list_size_QQuickDragHandler_ptr',
+    at='ritual_list_at_QQuickDragHandler_ptr',
+    drop='ritual_list_drop_QQuickDragHandler_ptr',
+)

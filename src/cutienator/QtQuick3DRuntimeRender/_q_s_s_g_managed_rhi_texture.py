@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -72,6 +73,18 @@ class QSSGManagedRhiTexture(CuteMixin, metaclass=MetaCute):
     'make_copy', 'texture', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSSGManagedRhiTexture, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class Private(CuteNum, scoped=True):
+    """
+    The enum 'QSSGManagedRhiTexture::Private' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Initialize = Kee[int](0)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

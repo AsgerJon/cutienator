@@ -138,6 +138,11 @@ class HeightFieldGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'HeightFieldGeometry'
+  #  The signals Qt declares in HeightFieldGeometry, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'smoothShadingChanged', 'extentsChanged',
+  )
 
   #  Fallback Variables
 

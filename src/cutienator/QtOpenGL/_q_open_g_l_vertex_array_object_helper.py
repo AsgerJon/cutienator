@@ -17,6 +17,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,23 +49,26 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 7 names in all: 'initializeFromContext',
   'vertexArrayObjectHelperForContext', 'isValid', 'glGenVertexArrays',
   'glDeleteVertexArrays', 'glBindVertexArray', 'glIsVertexArray'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpenGLVertexArrayObjectHelper that Python can read are attributes, 4 in
+  all: 'GenVertexArrays', 'DeleteVertexArrays', 'BindVertexArray',
+  'IsVertexArray'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member qt_GenVertexArrays_t
-    QOpenGLVertexArrayObjectHelper::GenVertexArrays': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member qt_DeleteVertexArrays_t
-    QOpenGLVertexArrayObjectHelper::DeleteVertexArrays': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member qt_BindVertexArray_t
-    QOpenGLVertexArrayObjectHelper::BindVertexArray': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member qt_IsVertexArray_t
-    QOpenGLVertexArrayObjectHelper::IsVertexArray': gives a type Python has
-    no way to take yet.
+  - Qt's 'writes the data member qt_GenVertexArrays_t
+    QOpenGLVertexArrayObjectHelper::GenVertexArrays': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member qt_DeleteVertexArrays_t
+    QOpenGLVertexArrayObjectHelper::DeleteVertexArrays': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member qt_BindVertexArray_t
+    QOpenGLVertexArrayObjectHelper::BindVertexArray': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member qt_IsVertexArray_t
+    QOpenGLVertexArrayObjectHelper::IsVertexArray': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,12 +142,73 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLVertexArrayObjectHelper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  GenVertexArrays = Field()
+  DeleteVertexArrays = Field()
+  BindVertexArray = Field()
+  IsVertexArray = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @GenVertexArrays.GET
+  def _getGenVertexArrays(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QOpenGLVertexArrayObjectHelper::qt_GenVertexArrays_t
+    QOpenGLVertexArrayObjectHelper::GenVertexArrays'.
+    """
+    #  reads the data member qt_GenVertexArrays_t
+    #      QOpenGLVertexArrayObjectHelper::GenVertexArrays
+    return self.uglySide.call(
+        'ritual_get_30QOpenGLVertexArrayObjectHelper15GenVertexArrays',
+    )
+
+  @DeleteVertexArrays.GET
+  def _getDeleteVertexArrays(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QOpenGLVertexArrayObjectHelper::qt_DeleteVertexArrays_t
+    QOpenGLVertexArrayObjectHelper::DeleteVertexArrays'.
+    """
+    #  reads the data member qt_DeleteVertexArrays_t
+    #      QOpenGLVertexArrayObjectHelper::DeleteVertexArrays
+    return self.uglySide.call(
+        'ritual_get_30QOpenGLVertexArrayObjectHelper18DeleteVertexArrays',
+    )
+
+  @BindVertexArray.GET
+  def _getBindVertexArray(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QOpenGLVertexArrayObjectHelper::qt_BindVertexArray_t
+    QOpenGLVertexArrayObjectHelper::BindVertexArray'.
+    """
+    #  reads the data member qt_BindVertexArray_t
+    #      QOpenGLVertexArrayObjectHelper::BindVertexArray
+    return self.uglySide.call(
+        'ritual_get_30QOpenGLVertexArrayObjectHelper15BindVertexArray',
+    )
+
+  @IsVertexArray.GET
+  def _getIsVertexArray(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QOpenGLVertexArrayObjectHelper::qt_IsVertexArray_t
+    QOpenGLVertexArrayObjectHelper::IsVertexArray'.
+    """
+    #  reads the data member qt_IsVertexArray_t
+    #      QOpenGLVertexArrayObjectHelper::IsVertexArray
+    return self.uglySide.call(
+        'ritual_get_30QOpenGLVertexArrayObjectHelper13IsVertexArray',
+    )
 
   def isValid(self) -> bool:
     """
@@ -297,8 +362,8 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     )
     return arrays.value
 
-  @overload(int, list)
-  def glDeleteVertexArrays(self, n: int, arrays: list) -> None:
+  @overload(int, object)
+  def glDeleteVertexArrays(self, n: int, arrays: object) -> None:
     """
     Calls Qt's 'void
     QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei n, const
@@ -313,17 +378,20 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     n : int
       Passed on as it is.
 
-    arrays : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    arrays : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei n,
     #      const GLuint *arrays) const
-    arrays = (ctypes.c_uint * len(arrays))(*arrays)
+    arrays = self._memoryOf(arrays, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZNK30QOpenGLVertexArrayObjectHelper20glDeleteVertexArraysEi'
         'PKj',
-        n, ctypes.addressof(arrays),
+        n, arrays[0],
     )
 
   @overload(int)

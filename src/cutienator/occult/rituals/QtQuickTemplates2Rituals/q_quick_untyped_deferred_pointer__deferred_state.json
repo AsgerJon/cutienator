@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Templates2/6.12.0/QtQuickTemplates2/private/qquickdeferredpointer_",
+    "p_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev": [
+      "address"
+    ],
+    "ritual_get_28QQuickUntypedDeferredPointer13DeferredState5value": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickUntypedDeferredPointer13DeferredState5value": [
+      "nothing", "address", "address"
+    ]
+  }
+}

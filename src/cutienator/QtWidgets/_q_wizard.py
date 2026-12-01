@@ -52,7 +52,7 @@ class QWizard(QDialog):
   -----------
 
   Every function of Qt's QWizard that has a ritual and that Python can call
-  so far, 54 names in all: 'metaObject', 'tr', 'addPage', 'setPage',
+  so far, 55 names in all: 'metaObject', 'tr', 'addPage', 'setPage',
   'removePage', 'page', 'hasVisitedPage', 'visitedIds', 'pageIds',
   'setStartId', 'startId', 'currentPage', 'currentId', 'validateCurrentPage',
   'nextId', 'setField', 'field', 'setWizardStyle', 'wizardStyle',
@@ -63,8 +63,8 @@ class QWizard(QDialog):
   'setVisible', 'sizeHint', 'currentIdChanged', 'helpRequested',
   'customButtonClicked', 'pageAdded', 'pageRemoved', 'back', 'next',
   'setCurrentId', 'restart', 'event', 'resizeEvent', 'paintEvent', 'done',
-  'initializePage', 'cleanupPage'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'initializePage', 'cleanupPage', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +75,8 @@ class QWizard(QDialog):
     one of Qt's own inner workings.
   - Qt's 'QWizard::~QWizard()': the destructor: Python never removes a C++
     QWizard.
-  - Qt's 'QWizardPrivate *QWizard::d_func()': gives 'QWizardPrivate', which
-    has no cute class yet.
-  - Qt's 'const QWizardPrivate *QWizard::d_func() const': gives
-    'QWizardPrivate', which has no cute class yet.
+  - Qt's 'const QWizardPrivate *QWizard::d_func() const': takes in Python
+    what 'QWizardPrivate *QWizard::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -236,6 +234,12 @@ class QWizard(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWizard'
+  #  The signals Qt declares in QWizard, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'currentIdChanged', 'helpRequested', 'customButtonClicked',
+      'pageAdded', 'pageRemoved',
+  )
 
   #  A C++ QWizard Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1344,3 +1348,19 @@ class QWizard(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWizard11cleanupPageEi'
     self.uglySide.call(ritual, id)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWizardPrivate *QWizard::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwizard.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWizardPrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QWizardPrivate *QWizard::d_func()
+    return self.uglySide.call('ritual_ZN7QWizard6d_funcEv')

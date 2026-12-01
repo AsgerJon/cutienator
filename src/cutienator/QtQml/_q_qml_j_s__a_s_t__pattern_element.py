@@ -20,11 +20,12 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
 else:
@@ -38,49 +39,29 @@ else:
 NoneType = type(None)
 
 
-class PatternElement(CuteMixin, metaclass=MetaCute):
+class PatternElement(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::PatternElement: a plain Python object
   standing in front of one C++ QQmlJS::AST::PatternElement.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::PatternElement is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::PatternElement that has a ritual and
-  that Python can call so far, 9 names in all: 'unwrapInitializer',
-  'convertLiteralToAssignmentPattern', 'firstSourceLocation',
-  'lastSourceLocation', 'elementList', 'propertyList',
-  'isVariableDeclaration', 'isLexicallyScoped', 'boundNames'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QQmlJS::AST::PatternElement that Python
-  can read are attributes, 9 in all: 'identifierToken', 'equalToken',
-  'bindingIdentifier', 'type', 'typeAnnotation', 'declarationKindToken',
-  'scope', 'isForDeclaration', 'isInjectedSignalParameter'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::PatternElement::PatternElement(ExpressionNode *i, Type
-    t)': names 'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'QQmlJS::AST::PatternElement::PatternElement(QStringView n,
-    TypeAnnotation *typeAnnotation, ExpressionNode *i, Type t)': names
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'QQmlJS::AST::PatternElement::PatternElement(Pattern *pattern,
-    ExpressionNode *i, Type t)': names 'QQmlJS::AST::Pattern', which has no
-    cute class yet.
-  - Qt's 'void QQmlJS::AST::PatternElement::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'ExpressionNode *QQmlJS::AST::PatternElement::destructuringTarget()
-    const': gives 'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'Pattern *QQmlJS::AST::PatternElement::destructuringPattern()
-    const': gives 'QQmlJS::AST::Pattern', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::PatternElement::bindingTarget': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::PatternElement::initializer': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  that Python can call so far, 12 names in all: 'unwrapInitializer',
+  'accept0', 'convertLiteralToAssignmentPattern', 'firstSourceLocation',
+  'lastSourceLocation', 'destructuringTarget', 'destructuringPattern',
+  'elementList', 'propertyList', 'isVariableDeclaration',
+  'isLexicallyScoped', 'boundNames'. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QQmlJS::AST::PatternElement that
+  Python can read are attributes, 11 in all: 'identifierToken', 'equalToken',
+  'bindingIdentifier', 'bindingTarget', 'initializer', 'type',
+  'typeAnnotation', 'declarationKindToken', 'scope', 'isForDeclaration',
+  'isInjectedSignalParameter'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -93,10 +74,6 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::PatternElement.
-  - Each name of Qt's QQmlJS::AST::PatternElement that has no cute function
-    yet, '__init__', 'accept0', 'destructuringPattern',
-    'destructuringTarget', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJS::AST::PatternElement, each a class in
@@ -128,6 +105,13 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJS::AST::PatternElement'
+
+  #  What C++ makes a QQmlJS::AST::PatternElement of, unasked, where a
+  #  QQmlJS::AST::PatternElement is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQmlJS::AST::PatternElement is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQmlJS.MemoryPool',)
 
   #  A C++ QQmlJS::AST::PatternElement Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -170,6 +154,8 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
   identifierToken = Field()
   equalToken = Field()
   bindingIdentifier = Field()
+  bindingTarget = Field()
+  initializer = Field()
   type = Field()
   typeAnnotation = Field()
   declarationKindToken = Field()
@@ -224,6 +210,32 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_6QQmlJS3AST14PatternElement17bindingIdentifier',
     )
+
+  @bindingTarget.GET
+  def _getBindingTarget(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::PatternElement::bindingTarget'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::PatternElement::bindingTarget
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement13bindingTarget',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
+
+  @initializer.GET
+  def _getInitializer(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::PatternElement::initializer'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::PatternElement::initializer
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement11initializer',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @type.GET
   def _getType(self) -> Type:
@@ -347,6 +359,49 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual)
     return QQmlJS.SourceLocation._cuteOwning(address)
 
+  def destructuringTarget(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Calls Qt's 'ExpressionNode
+    *QQmlJS::AST::PatternElement::destructuringTarget() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternelement.html#destructuringTarget
+
+    Returns
+    -------
+
+    Optional[QQmlJS.AST.ExpressionNode]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  ExpressionNode *QQmlJS::AST::PatternElement::destructuringTarget()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK6QQmlJS3AST14PatternElement19destructuringTargetEv',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
+
+  def destructuringPattern(self) -> Optional[QQmlJS.AST.Pattern]:
+    """
+    Calls Qt's 'Pattern *QQmlJS::AST::PatternElement::destructuringPattern()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternelement.html
+
+    Returns
+    -------
+
+    Optional[QQmlJS.AST.Pattern]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Pattern *QQmlJS::AST::PatternElement::destructuringPattern() const
+    address = self.uglySide.call(
+        'ritual_ZNK6QQmlJS3AST14PatternElement20destructuringPatternEv',
+    )
+    return QQmlJS.AST.Pattern._cuteAt(address)
+
   def elementList(self) -> Optional[QQmlJS.AST.PatternElementList]:
     """
     Calls Qt's 'PatternElementList
@@ -465,6 +520,40 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
         'ritual_set_6QQmlJS3AST14PatternElement17bindingIdentifier', value,
     )
 
+  @bindingTarget.SET
+  def _setBindingTarget(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::PatternElement::bindingTarget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException(
+          'bindingTarget', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::PatternElement::bindingTarget
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement13bindingTarget',
+        self._addressOf(value),
+    )
+
+  @initializer.SET
+  def _setInitializer(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::PatternElement::initializer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException(
+          'initializer', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::PatternElement::initializer
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement11initializer',
+        self._addressOf(value),
+    )
+
   @type.SET
   def _setType(self, value: Type) -> None:
     """
@@ -571,30 +660,229 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'])
+  @overload(NoneType)
+  @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ExpressionNode'], Type,
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, Type)
+  @overload(NoneType, WAIT['QQmlJS.AST.ExpressionNode'], Type)
+  @overload(NoneType, NoneType, Type)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      i: Optional[QQmlJS.AST.ExpressionNode] = None,
+      t: Type = Type.Literal,
+  ) -> None:
     """
-    - Qt's 'QQmlJS::AST::PatternElement::PatternElement(ExpressionNode *i,
-      Type t)': names 'QQmlJS::AST::ExpressionNode', which has no cute class
-      yet.
-    - Qt's 'QQmlJS::AST::PatternElement::PatternElement(QStringView n,
-      TypeAnnotation *typeAnnotation, ExpressionNode *i, Type t)': names
-      'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-    - Qt's 'QQmlJS::AST::PatternElement::PatternElement(Pattern *pattern,
-      ExpressionNode *i, Type t)': names 'QQmlJS::AST::Pattern', which has no
-      cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::PatternElement::PatternElement(ExpressionNode *i, Type t)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternelement.html#PatternElement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    i : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    t : Type
+      Passed on as its number. May be left out, as in Qt: it is then
+      Type.Literal.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.PatternElement.__init__' has no cute function yet. "
-        "Qt's 'QQmlJS::AST::PatternElement::PatternElement(ExpressionNode "
-        "*i, Type t)': names 'QQmlJS::AST::ExpressionNode', which has no "
-        "cute class yet. Qt's "
-        "'QQmlJS::AST::PatternElement::PatternElement(QStringView n, "
-        "TypeAnnotation *typeAnnotation, ExpressionNode *i, Type t)': names "
-        "'QQmlJS::AST::ExpressionNode', which has no cute class yet. Qt's "
-        "'QQmlJS::AST::PatternElement::PatternElement(Pattern *pattern, "
-        "ExpressionNode *i, Type t)': names 'QQmlJS::AST::Pattern', which "
-        "has no cute class yet.")
+    #  QQmlJS::AST::PatternElement::PatternElement(ExpressionNode *i, Type t)
+    self._noteCreation(PatternElement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST14PatternElementC1EPNS0_14ExpressionNodeENS1_4'
+        'TypeE',
+        self._addressOf(pool), self._addressOf(i), t.value,
+    ))
+
+  @overload(WAIT['QQmlJS.MemoryPool'], str)
+  @overload(NoneType, str)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.TypeAnnotation'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], str, NoneType)
+  @overload(NoneType, str, WAIT['QQmlJS.AST.TypeAnnotation'])
+  @overload(NoneType, str, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.TypeAnnotation'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.TypeAnnotation'],
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, NoneType,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], str, NoneType, NoneType)
+  @overload(
+      NoneType, str, WAIT['QQmlJS.AST.TypeAnnotation'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(NoneType, str, WAIT['QQmlJS.AST.TypeAnnotation'], NoneType)
+  @overload(NoneType, str, NoneType, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, str, NoneType, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.TypeAnnotation'],
+      WAIT['QQmlJS.AST.ExpressionNode'], Type,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.TypeAnnotation'],
+      NoneType, Type,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], str, NoneType,
+      WAIT['QQmlJS.AST.ExpressionNode'], Type,
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], str, NoneType, NoneType, Type)
+  @overload(
+      NoneType, str, WAIT['QQmlJS.AST.TypeAnnotation'],
+      WAIT['QQmlJS.AST.ExpressionNode'], Type,
+  )
+  @overload(NoneType, str, WAIT['QQmlJS.AST.TypeAnnotation'], NoneType, Type)
+  @overload(NoneType, str, NoneType, WAIT['QQmlJS.AST.ExpressionNode'], Type)
+  @overload(NoneType, str, NoneType, NoneType, Type)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      n: str,
+      typeAnnotation: Optional[QQmlJS.AST.TypeAnnotation] = None,
+      i: Optional[QQmlJS.AST.ExpressionNode] = None,
+      t: Type = Type.Binding,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::PatternElement::PatternElement(QStringView n,
+    TypeAnnotation *typeAnnotation, ExpressionNode *i, Type t)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternelement.html#PatternElement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    n : str
+      Passed on as it is: a QString is made of it for the call.
+
+    typeAnnotation : Optional[QQmlJS.AST.TypeAnnotation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    i : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    t : Type
+      Passed on as its number. May be left out, as in Qt: it is then
+      Type.Binding.
+    """
+    #  QQmlJS::AST::PatternElement::PatternElement(QStringView n,
+    #      TypeAnnotation *typeAnnotation, ExpressionNode *i, Type t)
+    self._noteCreation(PatternElement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST14PatternElementC1E11QStringViewPNS0_14TypeAnn'
+        'otationEPNS0_14ExpressionNodeENS1_4TypeE',
+        self._addressOf(pool), n, self._addressOf(typeAnnotation),
+        self._addressOf(i), t.value,
+    ))
+
+  @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'])
+  @overload(NoneType, WAIT['QQmlJS.AST.Pattern'])
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'], NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType)
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(NoneType, WAIT['QQmlJS.AST.Pattern'], NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, NoneType, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'], Type,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'], NoneType, Type,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.ExpressionNode'],
+      Type,
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType, Type)
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'], Type,
+  )
+  @overload(NoneType, WAIT['QQmlJS.AST.Pattern'], NoneType, Type)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.ExpressionNode'], Type)
+  @overload(NoneType, NoneType, NoneType, Type)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      pattern: Optional[QQmlJS.AST.Pattern],
+      i: Optional[QQmlJS.AST.ExpressionNode] = None,
+      t: Type = Type.Binding,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::PatternElement::PatternElement(Pattern *pattern,
+    ExpressionNode *i, Type t)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternelement.html#PatternElement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    pattern : Optional[QQmlJS.AST.Pattern]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    i : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    t : Type
+      Passed on as its number. May be left out, as in Qt: it is then
+      Type.Binding.
+    """
+    #  QQmlJS::AST::PatternElement::PatternElement(Pattern *pattern,
+    #      ExpressionNode *i, Type t)
+    self._noteCreation(PatternElement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST14PatternElementC1EPNS0_7PatternEPNS0_14Expres'
+        'sionNodeENS1_4TypeE',
+        self._addressOf(pool), self._addressOf(pattern), self._addressOf(i),
+        t.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -627,6 +915,32 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN6QQmlJS3AST14PatternElement17unwrapInitializerEv',
     )
+
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::PatternElement::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternelement.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::PatternElement::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST14PatternElement7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST14PatternElement7accept0EPNS0_11BaseVisi'
+          'torE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
 
   @overload(WAIT['QQmlJS.SourceLocation'], QString)
   @overload(WAIT['QQmlJS.SourceLocation'], NoneType)
@@ -696,38 +1010,3 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN6QQmlJS3AST14PatternElement10boundNamesEPNS0_10Boun'
           'dNamesE')
     self.uglySide.call(ritual, self._addressOf(names))
-
-  @staticmethod
-  def accept0(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::PatternElement::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.PatternElement.accept0' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::PatternElement::accept0(BaseVisitor *visitor)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")
-
-  @staticmethod
-  def destructuringPattern(*__, **_) -> Never:
-    """
-    Qt's 'Pattern *QQmlJS::AST::PatternElement::destructuringPattern()
-    const': gives 'QQmlJS::AST::Pattern', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.PatternElement.destructuringPattern' has no cute "
-        "function yet. Qt's 'Pattern "
-        "*QQmlJS::AST::PatternElement::destructuringPattern() const': gives "
-        "'QQmlJS::AST::Pattern', which has no cute class yet.")
-
-  @staticmethod
-  def destructuringTarget(*__, **_) -> Never:
-    """
-    Qt's 'ExpressionNode *QQmlJS::AST::PatternElement::destructuringTarget()
-    const': gives 'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.PatternElement.destructuringTarget' has no cute "
-        "function yet. Qt's 'ExpressionNode "
-        "*QQmlJS::AST::PatternElement::destructuringTarget() const': gives "
-        "'QQmlJS::AST::ExpressionNode', which has no cute class yet.")

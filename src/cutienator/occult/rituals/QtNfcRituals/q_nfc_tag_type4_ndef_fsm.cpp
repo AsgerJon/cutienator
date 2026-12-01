@@ -1,8 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNfc/6.12.0/QtNfc/private/qnfctagtype4ndeffsm_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: completed by hand: getCommand and getMessage, with
-//  the inline copy of Qt's code they need (QCommandApdu::build). Kept as it
-//  is when the generator runs again.
+//  the inline copy of Qt's code they need (QCommandApdu::build). Edited by
+//  hand on 2026-11-30 (the hand fix): the rituals the cute class calls that
+//  this file lacked are added at its end, under the heading of that day:
+//  written by dev_tooling.RitualGenerator, with its probe compiled as the
+//  summon compiles the file, which its probe of every part at once refused.
+//  Kept as it is when the generator runs again.
 #include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/QtNfc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -451,3 +455,134 @@ QNdefMessage *ritual_ZN19QNfcTagType4NdefFsm10getMessageERN14QNdefAccessFsm6Acti
     QNdefAccessFsm::Action *nextAction) {
   return new QNdefMessage(self->getMessage(*nextAction));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  Edited by hand on 2026-11-30: the list of switches the line below
+//  asks, which no header pulled in before it names.
+#include <QtNfc/qtnfc-config.h>
+#if QT_CONFIG(pcsclite)
+
+//  reads the data member uint16_t QNfcTagType4NdefFsm::m_maxReadSize
+extern "C" Q_DECL_EXPORT
+uint16_t ritual_get_19QNfcTagType4NdefFsm13m_maxReadSize(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_maxReadSize;
+}
+
+//  writes the data member uint16_t QNfcTagType4NdefFsm::m_maxReadSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm13m_maxReadSize(
+    QNfcTagType4NdefFsm *self,
+    uint16_t value) {
+  self->m_maxReadSize = value;
+}
+
+//  reads the data member uint16_t QNfcTagType4NdefFsm::m_maxUpdateSize
+extern "C" Q_DECL_EXPORT
+uint16_t ritual_get_19QNfcTagType4NdefFsm15m_maxUpdateSize(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_maxUpdateSize;
+}
+
+//  writes the data member uint16_t QNfcTagType4NdefFsm::m_maxUpdateSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm15m_maxUpdateSize(
+    QNfcTagType4NdefFsm *self,
+    uint16_t value) {
+  self->m_maxUpdateSize = value;
+}
+
+//  reads the data member QByteArray QNfcTagType4NdefFsm::m_ndefFileId
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QNfcTagType4NdefFsm12m_ndefFileId(
+    QNfcTagType4NdefFsm *self) {
+  return &self->m_ndefFileId;
+}
+
+//  writes the data member QByteArray QNfcTagType4NdefFsm::m_ndefFileId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm12m_ndefFileId(
+    QNfcTagType4NdefFsm *self,
+    const QByteArray *value) {
+  self->m_ndefFileId = *value;
+}
+
+//  reads the data member uint16_t QNfcTagType4NdefFsm::m_maxNdefSize
+extern "C" Q_DECL_EXPORT
+uint16_t ritual_get_19QNfcTagType4NdefFsm13m_maxNdefSize(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_maxNdefSize;
+}
+
+//  writes the data member uint16_t QNfcTagType4NdefFsm::m_maxNdefSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm13m_maxNdefSize(
+    QNfcTagType4NdefFsm *self,
+    uint16_t value) {
+  self->m_maxNdefSize = value;
+}
+
+//  reads the data member bool QNfcTagType4NdefFsm::m_writable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QNfcTagType4NdefFsm10m_writable(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_writable;
+}
+
+//  writes the data member bool QNfcTagType4NdefFsm::m_writable
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm10m_writable(
+    QNfcTagType4NdefFsm *self,
+    bool value) {
+  self->m_writable = value;
+}
+
+//  reads the data member uint16_t QNfcTagType4NdefFsm::m_fileSize
+extern "C" Q_DECL_EXPORT
+uint16_t ritual_get_19QNfcTagType4NdefFsm10m_fileSize(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_fileSize;
+}
+
+//  writes the data member uint16_t QNfcTagType4NdefFsm::m_fileSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm10m_fileSize(
+    QNfcTagType4NdefFsm *self,
+    uint16_t value) {
+  self->m_fileSize = value;
+}
+
+//  reads the data member uint16_t QNfcTagType4NdefFsm::m_fileOffset
+extern "C" Q_DECL_EXPORT
+uint16_t ritual_get_19QNfcTagType4NdefFsm12m_fileOffset(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_fileOffset;
+}
+
+//  writes the data member uint16_t QNfcTagType4NdefFsm::m_fileOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm12m_fileOffset(
+    QNfcTagType4NdefFsm *self,
+    uint16_t value) {
+  self->m_fileOffset = value;
+}
+
+//  reads the data member QByteArray QNfcTagType4NdefFsm::m_ndefData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QNfcTagType4NdefFsm10m_ndefData(
+    QNfcTagType4NdefFsm *self) {
+  return &self->m_ndefData;
+}
+
+//  writes the data member QByteArray QNfcTagType4NdefFsm::m_ndefData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm10m_ndefData(
+    QNfcTagType4NdefFsm *self,
+    const QByteArray *value) {
+  self->m_ndefData = *value;
+}
+
+#endif  // QT_CONFIG(pcsclite)

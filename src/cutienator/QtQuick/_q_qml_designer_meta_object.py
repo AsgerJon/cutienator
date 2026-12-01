@@ -12,6 +12,8 @@ QQmlDesignerMetaObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -28,6 +30,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObject = WAIT['QObject']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,26 +51,24 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
   -----------
 
   Every function of Qt's QQmlDesignerMetaObject that has a ritual and that
-  Python can call so far, 8 names in all: 'createNewDynamicProperty',
-  'createProperty', 'propertyWriteValue', 'myObject',
-  'dynamicMetaObjectParent', 'propertyOffset', 'count', 'name'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 11 names in all: 'createNewDynamicProperty',
+  'createProperty', 'openMetaCall', 'metaCall', 'setValue',
+  'propertyWriteValue', 'myObject', 'dynamicMetaObjectParent',
+  'propertyOffset', 'count', 'name'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QQmlDesignerMetaObject::metaCall(QObject *o, QMetaObject::Call
-    _c, int _id, void **_a)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QQmlPropertyCache::Ptr QQmlDesignerMetaObject::cache() const':
     gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  8 of the 18 functions Qt declares: 8 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  6 of the 18 functions Qt declares: 5 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 leans on
+  'QQmlDesignerMetaObject.
 
   What to expect
   --------------
@@ -82,9 +83,8 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
   - Python never removes the C++ QQmlDesignerMetaObject.
   - Each name of Qt's QQmlDesignerMetaObject that has no cute function yet,
     '__init__', 'cache', 'getNodeInstanceMetaObject', 'init',
-    'notifyPropertyChange', 'openMetaCall',
-    'registerNotifyPropertyChangeCallBack', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'notifyPropertyChange', 'registerNotifyPropertyChangeCallBack', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +210,31 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, QVariant)
+  def setValue(self, id: int, value: QVariant) -> None:
+    """
+    Calls Qt's 'void QQmlDesignerMetaObject::setValue(int id, const QVariant
+    &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldesignermetaobject.html#setValue
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QQmlDesignerMetaObject::setValue(int id, const QVariant &value)
+    self.uglySide.call(
+        'ritual_ZN22QQmlDesignerMetaObject8setValueEiRK8QVariant',
+        id, self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,16 +251,17 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQmlDesignerMetaObject::QQmlDesignerMetaObject(QObject *object,
-    QQmlEngine *engine)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: allocation of
-    incomplete type 'MetaPropertyData'.
+    QQmlEngine *engine)': leans on 'QQmlDesignerMetaObject::init(QObject*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlDesignerMetaObject.__init__' has no cute function yet. Qt's "
         "'QQmlDesignerMetaObject::QQmlDesignerMetaObject(QObject *object, "
-        "QQmlEngine *engine)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: "
-        "allocation of incomplete type 'MetaPropertyData'.")
+        "QQmlEngine *engine)': leans on "
+        "'QQmlDesignerMetaObject::init(QObject*)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +336,96 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     return self.uglySide.call(
         'ritual_ZN22QQmlDesignerMetaObject14createPropertyEPKcS1_',
         self._bytesOf(name), self._bytesOf(passAlong),
+    )
+
+  @overload(QObject, QMetaObject.Call, int, builtins.object)
+  @overload(NoneType, QMetaObject.Call, int, builtins.object)
+  def openMetaCall(
+      self,
+      o: Optional[QObject],
+      _c: QMetaObject.Call,
+      _id: int,
+      _a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QQmlDesignerMetaObject::openMetaCall(QObject *o,
+    QMetaObject::Call _c, int _id, void **_a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldesignermetaobject.html#openMetaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    _c : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    _a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlDesignerMetaObject::openMetaCall(QObject *o, QMetaObject::Call
+    #      _c, int _id, void **_a)
+    _a = self._memoryOf(_a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN22QQmlDesignerMetaObject12openMetaCallEP7QObjectN11QMetaO'
+        'bject4CallEiPPv',
+        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
+    )
+
+  @overload(QObject, QMetaObject.Call, int, builtins.object)
+  @overload(NoneType, QMetaObject.Call, int, builtins.object)
+  def metaCall(
+      self,
+      o: Optional[QObject],
+      _c: QMetaObject.Call,
+      _id: int,
+      _a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QQmlDesignerMetaObject::metaCall(QObject *o,
+    QMetaObject::Call _c, int _id, void **_a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldesignermetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    _c : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    _a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlDesignerMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
+    #      int _id, void **_a)
+    _a = self._memoryOf(_a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN22QQmlDesignerMetaObject8metaCallEP7QObjectN11QMetaObject'
+        '4CallEiPPv',
+        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
     )
 
   @overload(int, QVariant)
@@ -411,22 +527,6 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
         "does not compile apart from its file: use of undeclared identifier "
         "'notifyPropertyChangeCallBack'; did you mean "
         "'registerNotifyPropertyChangeCallBack'?.")
-
-  @staticmethod
-  def openMetaCall(*__, **_) -> Never:
-    """
-    Qt's 'int QQmlDesignerMetaObject::openMetaCall(QObject *o,
-    QMetaObject::Call _c, int _id, void **_a)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'MetaPropertyData'.
-    """
-    raise NotImplementedError(
-        "'QQmlDesignerMetaObject.openMetaCall' has no cute function yet. "
-        "Qt's 'int QQmlDesignerMetaObject::openMetaCall(QObject *o, "
-        "QMetaObject::Call _c, int _id, void **_a)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'MetaPropertyData'.")
 
   @staticmethod
   def registerNotifyPropertyChangeCallBack(*__, **_) -> Never:

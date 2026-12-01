@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWidgets/6.12.0/QtWidgets/private/qsidebar_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN9QUrlModel9WatchItemC1Ev": ["address"],
+    "ritual_get_9QUrlModel9WatchItem5index": ["address", "address"],
+    "ritual_set_9QUrlModel9WatchItem5index": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QUrlModel9WatchItem4path": ["text", "address"],
+    "ritual_set_9QUrlModel9WatchItem4path": ["nothing", "address", "text"]
+  }
+}

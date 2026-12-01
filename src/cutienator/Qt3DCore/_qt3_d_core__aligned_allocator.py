@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class AlignedAllocator(CuteMixin, metaclass=MetaCute):
@@ -38,16 +38,13 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::AlignedAllocator yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Every function of Qt's Qt3DCore::AlignedAllocator that has a ritual and
+  that Python can call so far, 2 names in all: 'allocate', 'release'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void *Qt3DCore::AlignedAllocator::allocate(uint size)': gives
-    'void', which has no cute class yet.
-  - Qt's 'void Qt3DCore::AlignedAllocator::release(void *p)': names 'void',
-    which has no cute class yet.
   - Qt's 'Qt3DCore::AlignedAllocator::~AlignedAllocator()': the destructor:
     Python removes its C++ Qt3DCore::AlignedAllocator by it, and has no other
     use for it.
@@ -64,14 +61,61 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DCore::AlignedAllocator back gives a copy the
     ritual made for Python, in a new cute Qt3DCore::AlignedAllocator.
-  - Each name of Qt's Qt3DCore::AlignedAllocator that has no cute function
-    yet, 'allocate', 'release', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int)
+  def allocate(size: int) -> Optional[int]:
+    """
+    Calls Qt's 'void *Qt3DCore::AlignedAllocator::allocate(uint size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-alignedallocator.html#allocate
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *Qt3DCore::AlignedAllocator::allocate(uint size)
+    return Rituals.call(
+        'ritual_ZN8Qt3DCore16AlignedAllocator8allocateEj', size,
+    )
+
+  @staticmethod
+  @overload(object)
+  def release(p: object) -> None:
+    """
+    Calls Qt's 'void Qt3DCore::AlignedAllocator::release(void *p)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-alignedallocator.html#release
+
+    Parameters
+    ----------
+
+    p : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void Qt3DCore::AlignedAllocator::release(void *p)
+    p = CuteMixin._memoryOf(p, None, True)
+    Rituals.call('ritual_ZN8Qt3DCore16AlignedAllocator7releaseEPv', p[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,25 +227,3 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def allocate(*__, **_) -> Never:
-    """
-    Qt's 'void *Qt3DCore::AlignedAllocator::allocate(uint size)': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.AlignedAllocator.allocate' has no cute function yet. "
-        "Qt's 'void *Qt3DCore::AlignedAllocator::allocate(uint size)': "
-        "gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def release(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::AlignedAllocator::release(void *p)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.AlignedAllocator.release' has no cute function yet. Qt's "
-        "'void Qt3DCore::AlignedAllocator::release(void *p)': names 'void', "
-        "which has no cute class yet.")

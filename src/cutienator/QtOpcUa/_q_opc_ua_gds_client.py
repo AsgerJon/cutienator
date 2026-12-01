@@ -22,7 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from . import QOpcUaApplicationIdentity, QOpcUaApplicationRecordDataType
   from . import QOpcUaAuthenticationInformation, QOpcUaEndpointDescription
-  from . import QOpcUaPkiConfiguration, QOpcUaX509DistinguishedName
+  from . import QOpcUaGdsClientPrivate, QOpcUaPkiConfiguration
+  from . import QOpcUaX509DistinguishedName
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,8 +52,8 @@ class QOpcUaGdsClient(QObject):
   -----------
 
   Every function of Qt's QOpcUaGdsClient that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'setBackend',
-  'backend', 'setEndpoint', 'endpoint', 'setPkiConfiguration',
+  can call so far, 34 names in all: 'metaObject', 'tr', 'd_func',
+  'setBackend', 'backend', 'setEndpoint', 'endpoint', 'setPkiConfiguration',
   'pkiConfiguration', 'setApplicationIdentity', 'applicationIdentity',
   'setApplicationRecord', 'applicationRecord', 'applicationId',
   'setCertificateSigningRequestPresets',
@@ -73,10 +74,9 @@ class QOpcUaGdsClient(QObject):
     own inner workings.
   - Qt's 'int QOpcUaGdsClient::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func()': gives
-    'QOpcUaGdsClientPrivate', which has no cute class yet.
   - Qt's 'const QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func() const':
-    gives 'QOpcUaGdsClientPrivate', which has no cute class yet.
+    takes in Python what 'QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func()'
+    takes.
   - Qt's 'QOpcUaGdsClient::~QOpcUaGdsClient()': the destructor: Python never
     removes a C++ QOpcUaGdsClient.
 
@@ -190,6 +190,14 @@ class QOpcUaGdsClient(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaGdsClient'
+  #  The signals Qt declares in QOpcUaGdsClient, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'stateChanged', 'errorChanged', 'applicationRegistered',
+      'certificateGroupsReceived', 'certificateUpdateRequired',
+      'certificateUpdated', 'unregistered', 'trustListUpdated',
+      'authenticationRequired',
+  )
 
   #  What C++ makes a QOpcUaGdsClient of, unasked, where a QOpcUaGdsClient is
   #  taken: the one argument of each constructor Qt does not declare
@@ -708,6 +716,24 @@ class QOpcUaGdsClient(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[QOpcUaGdsClientPrivate]:
+    """
+    Calls Qt's 'QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuagdsclient.html#d_func
+
+    Returns
+    -------
+
+    Optional[QOpcUaGdsClientPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func()
+    address = self.uglySide.call('ritual_ZN15QOpcUaGdsClient6d_funcEv')
+    from . import QOpcUaGdsClientPrivate
+    return QOpcUaGdsClientPrivate._cuteAt(address)
 
   def start(self) -> None:
     """

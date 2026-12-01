@@ -49,12 +49,12 @@ class QVulkanWindow(QWindow):
   -----------
 
   Every function of Qt's QVulkanWindow that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'd_func', 'setFlags',
+  call so far, 28 names in all: 'metaObject', 'tr', 'd_func', 'setFlags',
   'flags', 'setPhysicalDeviceIndex', 'setDeviceExtensions',
   'supportedSampleCounts', 'setSampleCount', 'isValid', 'createRenderer',
-  'frameReady', 'graphicsQueueFamilyIndex', 'hostVisibleMemoryIndex',
-  'deviceLocalMemoryIndex', 'swapChainImageSize', 'currentFrame',
-  'concurrentFrameCount', 'swapChainImageCount',
+  'frameReady', 'physicalDeviceProperties', 'graphicsQueueFamilyIndex',
+  'hostVisibleMemoryIndex', 'deviceLocalMemoryIndex', 'swapChainImageSize',
+  'currentFrame', 'concurrentFrameCount', 'swapChainImageCount',
   'currentSwapChainImageIndex', 'supportsGrab', 'grab',
   'clipCorrectionMatrix', 'frameGrabbed', 'exposeEvent', 'resizeEvent',
   'event'. It can be made from Python, in 1 way; see '__init__'.
@@ -89,9 +89,6 @@ class QVulkanWindow(QWindow):
     'QVulkanWindow::QueueCreateInfoModifier', which has no cute class yet.
   - Qt's 'VkPhysicalDevice QVulkanWindow::physicalDevice() const': gives a
     type Python has no way to take yet.
-  - Qt's 'const VkPhysicalDeviceProperties
-    *QVulkanWindow::physicalDeviceProperties() const': gives
-    'VkPhysicalDeviceProperties', which has no cute class yet.
   - Qt's 'VkDevice QVulkanWindow::device() const': gives a type Python has no
     way to take yet.
   - Qt's 'VkQueue QVulkanWindow::graphicsQueue() const': gives a type Python
@@ -147,12 +144,11 @@ class QVulkanWindow(QWindow):
     'currentFramebuffer', 'defaultRenderPass', 'depthStencilFormat',
     'depthStencilImage', 'depthStencilImageView', 'device',
     'graphicsCommandPool', 'graphicsQueue', 'msaaColorImage',
-    'msaaColorImageView', 'physicalDevice', 'physicalDeviceProperties',
-    'sampleCountFlagBits', 'setEnabledFeaturesModifier',
-    'setPreferredColorFormats', 'setQueueCreateInfoModifier',
-    'supportedDeviceExtensions', 'swapChainImage', 'swapChainImageView',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'msaaColorImageView', 'physicalDevice', 'sampleCountFlagBits',
+    'setEnabledFeaturesModifier', 'setPreferredColorFormats',
+    'setQueueCreateInfoModifier', 'supportedDeviceExtensions',
+    'swapChainImage', 'swapChainImageView', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVulkanWindow, each a class in here as in
@@ -222,6 +218,9 @@ class QVulkanWindow(QWindow):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVulkanWindow'
+  #  The signals Qt declares in QVulkanWindow, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('frameGrabbed',)
 
   #  A C++ QVulkanWindow Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -295,6 +294,27 @@ class QVulkanWindow(QWindow):
     """
     #  bool QVulkanWindow::isValid() const
     return self.uglySide.call('ritual_ZNK13QVulkanWindow7isValidEv')
+
+  def physicalDeviceProperties(self) -> Optional[int]:
+    """
+    Calls Qt's 'const VkPhysicalDeviceProperties
+    *QVulkanWindow::physicalDeviceProperties() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkanwindow.html#physicalDeviceProperties
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const VkPhysicalDeviceProperties *', as a
+      number; None when Qt gave back no address.
+    """
+    #  const VkPhysicalDeviceProperties
+    #      *QVulkanWindow::physicalDeviceProperties() const
+    return self.uglySide.call(
+        'ritual_ZNK13QVulkanWindow24physicalDevicePropertiesEv',
+    )
 
   def graphicsQueueFamilyIndex(self) -> int:
     """
@@ -886,19 +906,6 @@ class QVulkanWindow(QWindow):
         "'QVulkanWindow.physicalDevice' has no cute function yet. Qt's "
         "'VkPhysicalDevice QVulkanWindow::physicalDevice() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def physicalDeviceProperties(*__, **_) -> Never:
-    """
-    Qt's 'const VkPhysicalDeviceProperties
-    *QVulkanWindow::physicalDeviceProperties() const': gives
-    'VkPhysicalDeviceProperties', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanWindow.physicalDeviceProperties' has no cute function yet. "
-        "Qt's 'const VkPhysicalDeviceProperties "
-        "*QVulkanWindow::physicalDeviceProperties() const': gives "
-        "'VkPhysicalDeviceProperties', which has no cute class yet.")
 
   @staticmethod
   def sampleCountFlagBits(*__, **_) -> Never:

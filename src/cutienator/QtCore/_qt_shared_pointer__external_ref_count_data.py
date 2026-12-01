@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +42,9 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 4 names in all: 'destroy',
   'getAndRef', 'setQObjectShared', 'checkQObjectShared'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QtSharedPointer::ExternalRefCountData that
+  Python can read are attributes, 1 in all: 'destroyer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +58,9 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     *ptr)': an operator Python has no name for.
   - Qt's 'void QtSharedPointer::ExternalRefCountData::operator delete(void
     *a0, void *a1)': an operator Python has no name for.
-  - Qt's 'reads the data member DestroyerFn
-    QtSharedPointer::ExternalRefCountData::destroyer': gives a type Python
-    has no way to take yet.
+  - Qt's 'writes the data member DestroyerFn
+    QtSharedPointer::ExternalRefCountData::destroyer': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -133,12 +136,32 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtSharedPointer::ExternalRefCountData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  destroyer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @destroyer.GET
+  def _getDestroyer(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtSharedPointer::ExternalRefCountData::DestroyerFn
+    QtSharedPointer::ExternalRefCountData::destroyer'.
+    """
+    #  reads the data member DestroyerFn
+    #      QtSharedPointer::ExternalRefCountData::destroyer
+    return self.uglySide.call(
+        'ritual_get_15QtSharedPointer20ExternalRefCountData9destroyer',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

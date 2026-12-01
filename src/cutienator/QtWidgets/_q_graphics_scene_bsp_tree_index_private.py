@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import Qt, QList
 from . import QGraphicsSceneIndexPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,10 +54,10 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   -----------
 
   Every function of Qt's QGraphicsSceneBspTreeIndexPrivate that has a ritual
-  and that Python can call so far, 6 names in all: 'q_func',
+  and that Python can call so far, 7 names in all: 'q_func',
   'purgeRemovedItems', 'invalidateSortCache', 'climbTree',
-  'closestItemFirst_withCache', 'closestItemLast_withCache'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  'closestItemFirst_withCache', 'closestItemLast_withCache', 'sortItems'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QGraphicsSceneBspTreeIndexPrivate that Python can read are attributes, 13
   in all: 'bsp', 'sceneRect', 'bspTreeDepth', 'restartIndexTimer',
   'regenerateIndex', 'lastItemCount', 'indexedItems', 'unindexedItems',
@@ -71,18 +71,13 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     *QGraphicsSceneBspTreeIndexPrivate::q_func() const': takes in Python what
     'QGraphicsSceneBspTreeIndex *QGraphicsSceneBspTreeIndexPrivate::q_func()'
     takes.
-  - Qt's 'void
-    QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem *>
-    *itemList, Qt::SortOrder order, bool cached, bool onlyTopLevelItems)':
-    names 'QList<QGraphicsItem *>', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  7 of the 16 functions Qt declares: 3 leans on
-  'QGraphicsSceneBspTreeIndexPrivate; 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'void QGraphicsSceneBspTree.
+  7 of the 16 functions Qt declares: 3 leans on 'void QGraphicsSceneBspTree;
+  3 leans on 'QGraphicsSceneBspTreeIndexPrivate; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -97,9 +92,8 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   - Python never removes the C++ QGraphicsSceneBspTreeIndexPrivate.
   - Each name of Qt's QGraphicsSceneBspTreeIndexPrivate that has no cute
     function yet, '_q_updateIndex', '_q_updateSortCache', 'addItem',
-    'estimateItems', 'removeItem', 'resetIndex', 'sortItems',
-    'startIndexTimer', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'estimateItems', 'removeItem', 'resetIndex', 'startIndexTimer', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +209,52 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
         'CacheEPK13QGraphicsItemS2_',
         CuteMixin._addressOf(item1, 'QGraphicsItem'),
         CuteMixin._addressOf(item2, 'QGraphicsItem'),
+    )
+
+  @staticmethod
+  @overload(object, Qt.SortOrder, bool)
+  @overload(object, Qt.SortOrder, bool, bool)
+  def sortItems(
+      itemList: object,
+      order: Qt.SortOrder,
+      cached: bool,
+      onlyTopLevelItems: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem *>
+    *itemList, Qt::SortOrder order, bool cached, bool onlyTopLevelItems)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenebsptreeindexprivate.html#sortItems
+
+    Parameters
+    ----------
+
+    itemList : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    order : Qt.SortOrder
+      Passed on as its number.
+
+    cached : bool
+      Passed on as it is.
+
+    onlyTopLevelItems : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem
+    #      *> *itemList, Qt::SortOrder order, bool cached, bool
+    #      onlyTopLevelItems)
+    itemList = CuteMixin._memoryOf(itemList, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN33QGraphicsSceneBspTreeIndexPrivate9sortItemsEP5QListIP13'
+        'QGraphicsItemEN2Qt9SortOrderEbb',
+        itemList[0], order.value, cached, onlyTopLevelItems,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -786,18 +826,27 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   @staticmethod
   def _q_updateIndex(*__, **_) -> Never:
     """
-    Qt's 'void QGraphicsSceneBspTreeIndexPrivate::_q_updateIndex()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'intmaxlog'; did you
-    mean 'intmax_t'?.
+    Qt's 'void QGraphicsSceneBspTreeIndexPrivate::_q_updateIndex()': leans on
+    'void QGraphicsSceneBspTree::climbTree<QGraphicsSceneBspTree::insertItem(
+    QGraphicsItem*, QRectF
+    const&)::{lambda(QList<QGraphicsItem*>*)#1}>(QGraphicsSceneBspTree::
+    insertItem(QGraphicsItem*, QRectF
+    const&)::{lambda(QList<QGraphicsItem*>*)#1}&&, QRectF const&, int)
+    const', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsSceneBspTreeIndexPrivate._q_updateIndex' has no cute "
         "function yet. Qt's 'void "
-        "QGraphicsSceneBspTreeIndexPrivate::_q_updateIndex()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'intmaxlog'; did "
-        "you mean 'intmax_t'?.")
+        "QGraphicsSceneBspTreeIndexPrivate::_q_updateIndex()': leans on "
+        "'void "
+        "QGraphicsSceneBspTree::climbTree<QGraphicsSceneBspTree::insertItem("
+        "QGraphicsItem*, QRectF "
+        "const&)::{lambda(QList<QGraphicsItem*>*)#1}>(QGraphicsSceneBspTree:"
+        ":insertItem(QGraphicsItem*, QRectF "
+        "const&)::{lambda(QList<QGraphicsItem*>*)#1}&&, QRectF const&, int) "
+        "const', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def _q_updateSortCache(*__, **_) -> Never:
@@ -902,22 +951,6 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
         "'QGraphicsSceneBspTreeIndexPrivate::startIndexTimer(int)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def sortItems(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem *>
-    *itemList, Qt::SortOrder order, bool cached, bool onlyTopLevelItems)':
-    names 'QList<QGraphicsItem *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsSceneBspTreeIndexPrivate.sortItems' has no cute function "
-        "yet. Qt's 'void "
-        "QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem "
-        "*> *itemList, Qt::SortOrder order, bool cached, bool "
-        "onlyTopLevelItems)': names 'QList<QGraphicsItem *>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def startIndexTimer(*__, **_) -> Never:

@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qpdf_p.h, Qt 6.12.0. Changes made here",
+    "are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERK7QStringRK10QByteArrayS3_": [
+      "address", "text", "address", "text"
+    ],
+    "ritual_get_17QPdfEnginePrivate14AttachmentInfo8fileName": [
+      "text", "address"
+    ],
+    "ritual_set_17QPdfEnginePrivate14AttachmentInfo8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QPdfEnginePrivate14AttachmentInfo4data": [
+      "address", "address"
+    ],
+    "ritual_set_17QPdfEnginePrivate14AttachmentInfo4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QPdfEnginePrivate14AttachmentInfo8mimeType": [
+      "text", "address"
+    ],
+    "ritual_set_17QPdfEnginePrivate14AttachmentInfo8mimeType": [
+      "nothing", "address", "text"
+    ]
+  }
+}

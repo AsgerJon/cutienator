@@ -64,7 +64,7 @@ class QListView(QAbstractItemView):
   -----------
 
   Every function of Qt's QListView that has a ritual and that Python can call
-  so far, 72 names in all: 'metaObject', 'tr', 'setMovement', 'movement',
+  so far, 73 names in all: 'metaObject', 'tr', 'setMovement', 'movement',
   'setFlow', 'flow', 'setWrapping', 'isWrapping', 'setResizeMode',
   'resizeMode', 'setLayoutMode', 'layoutMode', 'setSpacing', 'spacing',
   'setBatchSize', 'batchSize', 'setGridSize', 'gridSize', 'setViewMode',
@@ -78,11 +78,12 @@ class QListView(QAbstractItemView):
   'rowsAboutToBeRemoved', 'mouseMoveEvent', 'mouseReleaseEvent',
   'wheelEvent', 'timerEvent', 'resizeEvent', 'dragMoveEvent',
   'dragLeaveEvent', 'dropEvent', 'startDrag', 'initViewItemOption',
-  'paintEvent', 'horizontalOffset', 'verticalOffset', 'rectForIndex',
-  'setPositionForIndex', 'setSelection', 'visualRegionForSelection',
-  'selectedIndexes', 'updateGeometries', 'isIndexHidden', 'selectionChanged',
-  'currentChanged', 'viewportSizeHint', 'visualIndex', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'paintEvent', 'horizontalOffset', 'verticalOffset', 'moveCursor',
+  'rectForIndex', 'setPositionForIndex', 'setSelection',
+  'visualRegionForSelection', 'selectedIndexes', 'updateGeometries',
+  'isIndexHidden', 'selectionChanged', 'currentChanged', 'viewportSizeHint',
+  'visualIndex', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +94,6 @@ class QListView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QListView::~QListView()': the destructor: Python never removes a
     C++ QListView.
-  - Qt's 'QModelIndex QListView::moveCursor(CursorAction cursorAction,
-    Qt::KeyboardModifiers modifiers)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
   - Qt's 'const QListViewPrivate *QListView::d_func() const': takes in Python
     what 'QListViewPrivate *QListView::d_func()' takes.
 
@@ -214,6 +212,9 @@ class QListView(QAbstractItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QListView'
+  #  The signals Qt declares in QListView, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('indexesMoved',)
 
   #  What C++ makes a QListView of, unasked, where a QListView is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
@@ -1285,12 +1286,13 @@ class QListView(QAbstractItemView):
         'ritual_ZN9QListView14resizeContentsEii', width, height,
     )
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def dataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void QListView::dataChanged(const QModelIndex &topLeft, const
@@ -1309,13 +1311,16 @@ class QListView(QAbstractItemView):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void QListView::dataChanged(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE',
         self._valueOf(topLeft), self._valueOf(bottomRight),
@@ -1620,6 +1625,46 @@ class QListView(QAbstractItemView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QListView10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(e))
+
+  @overload(QAbstractItemView.CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      cursorAction: QAbstractItemView.CursorAction,
+      modifiers: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QListView::moveCursor(CursorAction cursorAction,
+    Qt::KeyboardModifiers modifiers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistview.html#moveCursor
+
+    Parameters
+    ----------
+
+    cursorAction : QAbstractItemView.CursorAction
+      Passed on as its number.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QListView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    ritual = (
+        'ritual_ZN9QListView10moveCursorEN17QAbstractItemView12CursorAction'
+        'E6QFlagsIN2Qt16KeyboardModifierEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QListView10moveCursorEN17QAbstractItemView12Cursor'
+          'ActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    address = self.uglySide.call(ritual, cursorAction.value, modifiers.value)
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   def updateGeometries(self) -> None:
     """

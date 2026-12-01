@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlEngine
 
@@ -35,20 +35,17 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlIncubationController that has a ritual and that
-  Python can call so far, 4 names in all: 'engine', 'incubatingObjectCount',
-  'incubateFor', 'incubatingObjectCountChanged'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QQmlIncubationController
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  Python can call so far, 5 names in all: 'engine', 'incubatingObjectCount',
+  'incubateFor', 'incubateWhile', 'incubatingObjectCountChanged'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlIncubationController that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlIncubationController::~QQmlIncubationController()': the
     destructor: Python never removes a C++ QQmlIncubationController.
-  - Qt's 'void QQmlIncubationController::incubateWhile(std::atomic<bool>
-    *flag, int msecs)': names 'std::atomic<bool>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -66,9 +63,6 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlIncubationController.
-  - Each name of Qt's QQmlIncubationController that has no cute function yet,
-    'incubateWhile', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +243,37 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  @overload(NoneType)
+  @overload(int, int)
+  @overload(NoneType, int)
+  def incubateWhile(self, flag: Optional[int], msecs: int = 0) -> None:
+    """
+    Calls Qt's 'void
+    QQmlIncubationController::incubateWhile(std::atomic<bool> *flag, int
+    msecs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlincubationcontroller.html#incubateWhile
+
+    Parameters
+    ----------
+
+    flag : Optional[int]
+      The address of a 'std::atomic<bool>', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    msecs : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void QQmlIncubationController::incubateWhile(std::atomic<bool> *flag,
+    #      int msecs)
+    self.uglySide.call(
+        'ritual_ZN24QQmlIncubationController13incubateWhileEPSt6atomicIbEi',
+        flag, msecs,
+    )
+
+  @overload(int)
   def incubatingObjectCountChanged(self, incubatingObjectCount: int) -> None:
     """
     Calls Qt's 'void
@@ -272,17 +297,3 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN24QQmlIncubationController28incubatingObjectCountCh'
           'angedEi')
     self.uglySide.call(ritual, incubatingObjectCount)
-
-  @staticmethod
-  def incubateWhile(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlIncubationController::incubateWhile(std::atomic<bool>
-    *flag, int msecs)': names 'std::atomic<bool>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlIncubationController.incubateWhile' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlIncubationController::incubateWhile(std::atomic<bool> *flag, "
-        "int msecs)': names 'std::atomic<bool>', which has no cute class "
-        "yet.")

@@ -12,12 +12,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QFontDatabase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,7 +44,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSupportedWritingSystems that has a ritual and that
   Python can call so far, 6 names in all: 'setSupported', 'supported',
   'detach', '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QSupportedWritingSystems
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +57,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSupportedWritingSystems::~QSupportedWritingSystems()': the
     destructor: Python removes its C++ QSupportedWritingSystems by it, and
     has no other use for it.
-  - Qt's 'reads the data member QWritingSystemsPrivate *
-    QSupportedWritingSystems::d': gives 'QWritingSystemsPrivate', which has
-    no cute class yet.
+  - Qt's 'writes the data member QWritingSystemsPrivate *
+    QSupportedWritingSystems::d': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -92,12 +97,28 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSupportedWritingSystems, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QWritingSystemsPrivate *
+    QSupportedWritingSystems::d'.
+    """
+    #  reads the data member QWritingSystemsPrivate *
+    #      QSupportedWritingSystems::d
+    return self.uglySide.call('ritual_get_24QSupportedWritingSystems1d')
 
   @overload(QFontDatabase.WritingSystem)
   def supported(self, writingSystem: QFontDatabase.WritingSystem) -> bool:

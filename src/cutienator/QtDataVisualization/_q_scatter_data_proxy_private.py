@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -54,11 +55,13 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
   -----------
 
   Every function of Qt's QScatterDataProxyPrivate that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'setItem',
-  'setItems', 'addItem', 'addItems', 'insertItem', 'insertItems',
+  Python can call so far, 13 names in all: 'metaObject', 'resetArray',
+  'setItem', 'setItems', 'addItem', 'addItems', 'insertItem', 'insertItems',
   'removeItems', 'limitValues', 'isValidValue', 'setSeries', 'qptr'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QScatterDataProxyPrivate that
+  Python can read are attributes, 1 in all: 'm_dataArray'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,11 +72,9 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QScatterDataProxyPrivate::~QScatterDataProxyPrivate()': the
     destructor: Python never removes a C++ QScatterDataProxyPrivate.
-  - Qt's 'void QScatterDataProxyPrivate::resetArray(QScatterDataArray
-    *newArray)': names 'QScatterDataArray', which has no cute class yet.
-  - Qt's 'reads the data member QScatterDataArray *
-    QScatterDataProxyPrivate::m_dataArray': gives 'QList<QScatterDataItem>',
-    which has no cute class yet.
+  - Qt's 'writes the data member QScatterDataArray *
+    QScatterDataProxyPrivate::m_dataArray': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,8 +97,8 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QScatterDataProxyPrivate that has no cute function yet,
-    '__init__', 'resetArray', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,12 +125,30 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScatterDataProxyPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dataArray = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QScatterDataArray *
+    QScatterDataProxyPrivate::m_dataArray'.
+    """
+    #  reads the data member QScatterDataArray *
+    #      QScatterDataProxyPrivate::m_dataArray
+    return self.uglySide.call(
+        'ritual_get_24QScatterDataProxyPrivate11m_dataArray',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -321,6 +340,31 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  @overload(NoneType)
+  def resetArray(self, newArray: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QScatterDataProxyPrivate::resetArray(QScatterDataArray
+    *newArray)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscatterdataproxyprivate.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : Optional[int]
+      The address of a 'QScatterDataArray', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QScatterDataProxyPrivate::resetArray(QScatterDataArray *newArray)
+    self.uglySide.call(
+        'ritual_ZN24QScatterDataProxyPrivate10resetArrayEP5QListI16QScatter'
+        'DataItemE',
+        newArray,
+    )
 
   @overload(QScatterDataItem)
   def addItem(self, item: QScatterDataItem) -> int:
@@ -527,15 +571,3 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
     )
     from . import QScatterDataProxy
     return QScatterDataProxy._cuteAt(address)
-
-  @staticmethod
-  def resetArray(*__, **_) -> Never:
-    """
-    Qt's 'void QScatterDataProxyPrivate::resetArray(QScatterDataArray
-    *newArray)': names 'QScatterDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScatterDataProxyPrivate.resetArray' has no cute function yet. "
-        "Qt's 'void QScatterDataProxyPrivate::resetArray(QScatterDataArray "
-        "*newArray)': names 'QScatterDataArray', which has no cute class "
-        "yet.")

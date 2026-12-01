@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice
-  from ..QtNetwork import QHostAddress
+  from ..QtNetwork import QHostAddress, QHttp2Stream
   from . import QHttpServerRequestFilter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -38,6 +38,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QHostAddress = WAIT['QHostAddress']
+  QHttp2Stream = WAIT['QHttp2Stream']
   QHttpServerRequestFilter = WAIT['QHttpServerRequestFilter']
   QIODevice = WAIT['QIODevice']
 
@@ -59,9 +60,9 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerParser that has a ritual and that Python
-  can call so far, 11 names in all: 'parseRequestLine', 'sendContinue',
+  can call so far, 12 names in all: 'parseRequestLine', 'sendContinue',
   'readBodyFast', 'readRequestBodyRaw', 'getChunkSize', 'sendError',
-  'isUrlSizeAllowed', 'clear', 'contentLength', 'headerField',
+  'isUrlSizeAllowed', 'parse', 'clear', 'contentLength', 'headerField',
   'getClientIpAddressAndPort'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QHttpServerParser that Python can read
   are attributes, 23 in all: 'port', 'headerParser', 'remoteAddress',
@@ -80,7 +81,7 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 19 functions Qt declares: 4 Qt's library has no name for it, and
+  4 of the 19 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QHttpServerParser.
 
@@ -97,8 +98,8 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpServerParser back gives a copy the ritual made
     for Python, in a new cute QHttpServerParser.
   - Each name of Qt's QHttpServerParser that has no cute function yet,
-    'parse', 'readHeader', 'readRequestBodyChunked', 'readRequestLine', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'readHeader', 'readRequestBodyChunked', 'readRequestLine', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpServerParser, each a class in here as in
@@ -1086,6 +1087,27 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
         self._valueOf(requestLine),
     )
 
+  @overload(QHttp2Stream)
+  @overload(NoneType)
+  def parse(self, socket: Optional[QHttp2Stream]) -> bool:
+    """
+    Calls Qt's 'bool QHttpServerParser::parse(QHttp2Stream *socket)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverparser.html#parse
+
+    Parameters
+    ----------
+
+    socket : Optional[QHttp2Stream]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QHttpServerParser::parse(QHttp2Stream *socket)
+    return self.uglySide.call(
+        'ritual_ZN17QHttpServerParser5parseEP12QHttp2Stream',
+        self._addressOf(socket),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QHttpServerParser::clear()'.
@@ -1094,28 +1116,6 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerParser::clear()
     self.uglySide.call('ritual_ZN17QHttpServerParser5clearEv')
-
-  @staticmethod
-  def parse(*__, **_) -> Never:
-    """
-    - Qt's 'bool QHttpServerParser::parse(QHttp2Stream *socket)': Qt's
-      library has no name for it, and its code in Qt's source does not
-      compile apart from its file: use of undeclared identifier
-      'parseRequestMethod'; did you mean 'parseRequestLine'?.
-    - Qt's 'bool QHttpServerParser::parse(QIODevice *socket)': leans on
-      'QHttpServerParser::readHeader(QIODevice*)', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHttpServerParser.parse' has no cute function yet. Qt's 'bool "
-        "QHttpServerParser::parse(QHttp2Stream *socket)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'parseRequestMethod'; "
-        "did you mean 'parseRequestLine'?. Qt's 'bool "
-        "QHttpServerParser::parse(QIODevice *socket)': leans on "
-        "'QHttpServerParser::readHeader(QIODevice*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
 
   @staticmethod
   def readHeader(*__, **_) -> Never:

@@ -27,12 +27,17 @@ from . import QDir, QDirListing, QList, QSharedData, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QChar
+  from . import QChar, QFileInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QChar = WAIT['QChar']
+  QFileInfo = WAIT['QFileInfo']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDirPrivate(QSharedData):
@@ -51,19 +56,16 @@ class QDirPrivate(QSharedData):
   -----------
 
   Every function of Qt's QDirPrivate that has a ritual and that Python can
-  call so far, 5 names in all: 'toDirListingFlags',
-  'checkNonDirListingFlags', 'initFileLists', 'getFilterSepChar',
-  'splitFilters'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QDirPrivate that Python can read are attributes, 4 in
-  all: 'nameFilters', 'sort', 'filters', 'dirEntry'; see the section
-  'NAMESPACE'.
+  call so far, 6 names in all: 'toDirListingFlags',
+  'checkNonDirListingFlags', 'initFileLists', 'sortFileList',
+  'getFilterSepChar', 'splitFilters'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QDirPrivate that Python can read
+  are attributes, 4 in all: 'nameFilters', 'sort', 'filters', 'dirEntry'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDirPrivate::sortFileList(QDir::SortFlags a0, const
-    QFileInfoList &a1, QStringList *a2, QFileInfoList *a3)': names
-    'QStringList', which has no cute class yet.
   - Qt's 'QDirPrivate::~QDirPrivate()': the destructor: Python removes its
     C++ QDirPrivate by it, and has no other use for it.
 
@@ -86,9 +88,8 @@ class QDirPrivate(QSharedData):
   - A function giving a QDirPrivate back gives a copy the ritual made for
     Python, in a new cute QDirPrivate.
   - Each name of Qt's QDirPrivate that has no cute function yet,
-    'clearCache', 'exists', 'resolveAbsoluteEntry', 'setPath',
-    'sortFileList', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'clearCache', 'exists', 'resolveAbsoluteEntry', 'setPath', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDirPrivate, each a class in here as in C++,
@@ -420,6 +421,50 @@ class QDirPrivate(QSharedData):
         'ritual_ZN11QDirPrivate23checkNonDirListingFlagsERKN11QDirListing8D'
         'irEntryE6QFlagsIN4QDir6FilterEE',
         CuteMixin._valueOf(dirEntry), filters.value,
+    )
+
+  @staticmethod
+  @overload(QDir.SortFlags, QList[QFileInfo], int, int)
+  @overload(QDir.SortFlags, QList[QFileInfo], int, NoneType)
+  @overload(QDir.SortFlags, QList[QFileInfo], NoneType, int)
+  @overload(QDir.SortFlags, QList[QFileInfo], NoneType, NoneType)
+  def sortFileList(
+      sort: QDir.SortFlags,
+      l: QList[QFileInfo],
+      names: Optional[int],
+      infos: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QDirPrivate::sortFileList(QDir::SortFlags a0, const
+    QFileInfoList &a1, QStringList *a2, QFileInfoList *a3)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirprivate.html#sortFileList
+
+    Parameters
+    ----------
+
+    sort : QDir.SortFlags
+      Passed on as its number.
+
+    l : QList[QFileInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    names : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    infos : Optional[int]
+      The address of a 'QFileInfoList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QDirPrivate::sortFileList(QDir::SortFlags a0, const QFileInfoList
+    #      &a1, QStringList *a2, QFileInfoList *a3)
+    Rituals.call(
+        'ritual_ZN11QDirPrivate12sortFileListE6QFlagsIN4QDir8SortFlagEERK5Q'
+        'ListI9QFileInfoEPS4_I7QStringEPS6_',
+        sort.value, CuteMixin._valueOf(l), names, infos,
     )
 
   @staticmethod
@@ -767,16 +812,3 @@ class QDirPrivate(QSharedData):
         "QFileSystemEntry::FromInternalPath)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def sortFileList(*__, **_) -> Never:
-    """
-    Qt's 'void QDirPrivate::sortFileList(QDir::SortFlags a0, const
-    QFileInfoList &a1, QStringList *a2, QFileInfoList *a3)': names
-    'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDirPrivate.sortFileList' has no cute function yet. Qt's 'void "
-        "QDirPrivate::sortFileList(QDir::SortFlags a0, const QFileInfoList "
-        "&a1, QStringList *a2, QFileInfoList *a3)': names 'QStringList', "
-        "which has no cute class yet.")

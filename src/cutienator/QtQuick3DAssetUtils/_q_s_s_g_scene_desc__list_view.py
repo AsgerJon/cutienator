@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class ListView(CuteMixin, metaclass=MetaCute):
   """
@@ -37,8 +40,8 @@ class ListView(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGSceneDesc::ListView yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGSceneDesc::ListView that Python can read are attributes, 2 in all:
-  'mt', 'count'; see the section 'NAMESPACE'.
+  QSSGSceneDesc::ListView that Python can read are attributes, 3 in all:
+  'mt', 'data', 'count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +49,8 @@ class ListView(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGSceneDesc::ListView::~ListView()': the destructor: Python
     removes its C++ QSSGSceneDesc::ListView by it, and has no other use for
     it.
-  - Qt's 'reads the data member void * QSSGSceneDesc::ListView::data': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSSGSceneDesc::ListView::data': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -91,6 +94,7 @@ class ListView(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   mt = Field()
+  data = Field()
   count = Field()
 
   #  Virtual Variables
@@ -111,6 +115,14 @@ class ListView(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_13QSSGSceneDesc8ListView2mt')
     from ..QtCore import QMetaType
     return QMetaType._cuteInside(address, self)
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSSGSceneDesc::ListView::data'.
+    """
+    #  reads the data member void * QSSGSceneDesc::ListView::data
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc8ListView4data')
 
   @count.GET
   def _getCount(self) -> int:

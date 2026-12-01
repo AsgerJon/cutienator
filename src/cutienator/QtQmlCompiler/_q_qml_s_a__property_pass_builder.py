@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,28 +40,17 @@ class PropertyPassBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::PropertyPassBuilder that has a ritual and
-  that Python can call so far, 2 names in all: 'registerOn',
-  'registerOnBuiltin'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQmlSA::PropertyPassBuilder that Python can read
-  are attributes, 1 in all: 'm_passManager'; see the section 'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'withOnBinding', 'withOnRead',
+  'withOnCall', 'withOnWrite', 'registerOn', 'registerOnBuiltin'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlSA::PropertyPassBuilder that Python can read are attributes, 1 in all:
+  'm_passManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlSA::PropertyPassBuilder::~PropertyPassBuilder()': the
     destructor: Python never removes a C++ QQmlSA::PropertyPassBuilder.
-  - Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnBinding(GenericPropertyPass::
-    OnBinding onBinding)': takes a type Python has no way to hand over yet.
-  - Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnRead(GenericPropertyPass::OnRead
-    onRead)': takes a type Python has no way to hand over yet.
-  - Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnCall(GenericPropertyPass::OnCall
-    onCall)': takes a type Python has no way to hand over yet.
-  - Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnWrite(GenericPropertyPass::OnWrite
-    onWrite)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -79,9 +68,6 @@ class PropertyPassBuilder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlSA::PropertyPassBuilder.
-  - Each name of Qt's QQmlSA::PropertyPassBuilder that has no cute function
-    yet, 'withOnBinding', 'withOnCall', 'withOnRead', 'withOnWrite', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,6 +198,168 @@ class PropertyPassBuilder(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  @overload(NoneType)
+  def withOnBinding(
+      self,
+      onBinding: Optional[int],
+  ) -> Optional[PropertyPassBuilder]:
+    """
+    Calls Qt's 'PropertyPassBuilder
+    &QQmlSA::PropertyPassBuilder::withOnBinding(GenericPropertyPass::
+    OnBinding onBinding)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-propertypassbuilder.html#withOnBinding
+
+    Parameters
+    ----------
+
+    onBinding : Optional[int]
+      The address of a 'void (*)(QQmlSA::PropertyPass *, const
+      QQmlSA::Element &, const QString &, const QQmlSA::Binding &, const
+      QQmlSA::Element &, const QQmlSA::Element &)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    Optional[PropertyPassBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  PropertyPassBuilder
+    #      &QQmlSA::PropertyPassBuilder::withOnBinding(GenericPropertyPass::
+    #      OnBinding onBinding)
+    address = self.uglySide.call(
+        'ritual_ZN6QQmlSA19PropertyPassBuilder13withOnBindingEPFvPNS_12Prop'
+        'ertyPassERKNS_7ElementERK7QStringRKNS_7BindingES5_S5_E',
+        onBinding,
+    )
+    return PropertyPassBuilder._cuteAt(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def withOnRead(
+      self,
+      onRead: Optional[int],
+  ) -> Optional[PropertyPassBuilder]:
+    """
+    Calls Qt's 'PropertyPassBuilder
+    &QQmlSA::PropertyPassBuilder::withOnRead(GenericPropertyPass::OnRead
+    onRead)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-propertypassbuilder.html#withOnRead
+
+    Parameters
+    ----------
+
+    onRead : Optional[int]
+      The address of a 'void (*)(QQmlSA::PropertyPass *, const
+      QQmlSA::Element &, const QString &, const QQmlSA::Element &,
+      QQmlSA::SourceLocation)', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[PropertyPassBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  PropertyPassBuilder
+    #      &QQmlSA::PropertyPassBuilder::withOnRead(GenericPropertyPass::
+    #      OnRead onRead)
+    address = self.uglySide.call(
+        'ritual_ZN6QQmlSA19PropertyPassBuilder10withOnReadEPFvPNS_12Propert'
+        'yPassERKNS_7ElementERK7QStringS5_NS_14SourceLocationEE',
+        onRead,
+    )
+    return PropertyPassBuilder._cuteAt(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def withOnCall(
+      self,
+      onCall: Optional[int],
+  ) -> Optional[PropertyPassBuilder]:
+    """
+    Calls Qt's 'PropertyPassBuilder
+    &QQmlSA::PropertyPassBuilder::withOnCall(GenericPropertyPass::OnCall
+    onCall)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-propertypassbuilder.html#withOnCall
+
+    Parameters
+    ----------
+
+    onCall : Optional[int]
+      The address of a 'void (*)(QQmlSA::PropertyPass *, const
+      QQmlSA::Element &, const QString &, const QQmlSA::Element &,
+      QQmlSA::SourceLocation)', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[PropertyPassBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  PropertyPassBuilder
+    #      &QQmlSA::PropertyPassBuilder::withOnCall(GenericPropertyPass::
+    #      OnCall onCall)
+    address = self.uglySide.call(
+        'ritual_ZN6QQmlSA19PropertyPassBuilder10withOnCallEPFvPNS_12Propert'
+        'yPassERKNS_7ElementERK7QStringS5_NS_14SourceLocationEE',
+        onCall,
+    )
+    return PropertyPassBuilder._cuteAt(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def withOnWrite(
+      self,
+      onWrite: Optional[int],
+  ) -> Optional[PropertyPassBuilder]:
+    """
+    Calls Qt's 'PropertyPassBuilder
+    &QQmlSA::PropertyPassBuilder::withOnWrite(GenericPropertyPass::OnWrite
+    onWrite)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-propertypassbuilder.html#withOnWrite
+
+    Parameters
+    ----------
+
+    onWrite : Optional[int]
+      The address of a 'void (*)(QQmlSA::PropertyPass *, const
+      QQmlSA::Element &, const QString &, const QQmlSA::Element &, const
+      QQmlSA::Element &, QQmlSA::SourceLocation)', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[PropertyPassBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  PropertyPassBuilder
+    #      &QQmlSA::PropertyPassBuilder::withOnWrite(GenericPropertyPass::
+    #      OnWrite onWrite)
+    address = self.uglySide.call(
+        'ritual_ZN6QQmlSA19PropertyPassBuilder11withOnWriteEPFvPNS_12Proper'
+        'tyPassERKNS_7ElementERK7QStringS5_S5_NS_14SourceLocationEE',
+        onWrite,
+    )
+    return PropertyPassBuilder._cuteAt(address)
+
   @overload(str, str, str)
   def registerOn(self, module: str, type: str, property: str) -> None:
     """
@@ -267,56 +415,3 @@ class PropertyPassBuilder(CuteMixin, metaclass=MetaCute):
         'ingViewS1_',
         type, property,
     )
-
-  @staticmethod
-  def withOnBinding(*__, **_) -> Never:
-    """
-    Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnBinding(GenericPropertyPass::
-    OnBinding onBinding)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PropertyPassBuilder.withOnBinding' has no cute function "
-        "yet. Qt's 'PropertyPassBuilder "
-        "&QQmlSA::PropertyPassBuilder::withOnBinding(GenericPropertyPass::On"
-        "Binding onBinding)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def withOnCall(*__, **_) -> Never:
-    """
-    Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnCall(GenericPropertyPass::OnCall
-    onCall)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PropertyPassBuilder.withOnCall' has no cute function yet. "
-        "Qt's 'PropertyPassBuilder "
-        "&QQmlSA::PropertyPassBuilder::withOnCall(GenericPropertyPass::OnCal"
-        "l onCall)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def withOnRead(*__, **_) -> Never:
-    """
-    Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnRead(GenericPropertyPass::OnRead
-    onRead)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PropertyPassBuilder.withOnRead' has no cute function yet. "
-        "Qt's 'PropertyPassBuilder "
-        "&QQmlSA::PropertyPassBuilder::withOnRead(GenericPropertyPass::OnRea"
-        "d onRead)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def withOnWrite(*__, **_) -> Never:
-    """
-    Qt's 'PropertyPassBuilder
-    &QQmlSA::PropertyPassBuilder::withOnWrite(GenericPropertyPass::OnWrite
-    onWrite)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PropertyPassBuilder.withOnWrite' has no cute function yet. "
-        "Qt's 'PropertyPassBuilder "
-        "&QQmlSA::PropertyPassBuilder::withOnWrite(GenericPropertyPass::OnWr"
-        "ite onWrite)': takes a type Python has no way to hand over yet.")

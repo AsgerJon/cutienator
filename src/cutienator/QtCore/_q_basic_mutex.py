@@ -15,7 +15,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDeadlineTimer, QMutexPrivate
 else:
@@ -34,19 +34,10 @@ class QBasicMutex(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBasicMutex that has a ritual and that Python can
-  call so far, 8 names in all: 'lock', 'unlock', 'tryLock', 'try_lock',
-  'fastTryLock', 'lockInternal', 'unlockInternal', 'dummyLocked'. It can be
-  made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QBasicMutex::unlockInternalFutex(void *d)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QBasicMutex::unlockInternal(void *d)': names 'void', which has
-    no cute class yet.
-  - Qt's 'void QBasicMutex::destroyInternal(void *d)': names 'void', which
-    has no cute class yet.
+  call so far, 10 names in all: 'lock', 'unlock', 'tryLock', 'try_lock',
+  'fastTryLock', 'lockInternal', 'unlockInternal', 'unlockInternalFutex',
+  'destroyInternal', 'dummyLocked'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has no ritual
   ------------------
@@ -64,9 +55,6 @@ class QBasicMutex(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBasicMutex.
-  - Each name of Qt's QBasicMutex that has no cute function yet,
-    'destroyInternal', 'unlockInternalFutex', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +242,7 @@ class QBasicMutex(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QBasicMutex12lockInternalEi', timeout,
     )
 
+  @overload()
   def unlockInternal(self) -> None:
     """
     Calls Qt's 'void QBasicMutex::unlockInternal()'.
@@ -263,24 +252,68 @@ class QBasicMutex(CuteMixin, metaclass=MetaCute):
     #  void QBasicMutex::unlockInternal()
     self.uglySide.call('ritual_ZN11QBasicMutex14unlockInternalEv')
 
-  @staticmethod
-  def destroyInternal(*__, **_) -> Never:
+  @overload(object)
+  def unlockInternal(self, d: object) -> None:
     """
-    Qt's 'void QBasicMutex::destroyInternal(void *d)': names 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBasicMutex.destroyInternal' has no cute function yet. Qt's 'void "
-        "QBasicMutex::destroyInternal(void *d)': names 'void', which has no "
-        "cute class yet.")
+    Calls Qt's 'void QBasicMutex::unlockInternal(void *d)'.
 
-  @staticmethod
-  def unlockInternalFutex(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qbasicmutex.html#unlockInternal
+
+    Parameters
+    ----------
+
+    d : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'void QBasicMutex::unlockInternalFutex(void *d)': names 'void',
-    which has no cute class yet.
+    #  void QBasicMutex::unlockInternal(void *d)
+    d = self._memoryOf(d, None, True)
+    self.uglySide.call('ritual_ZN11QBasicMutex14unlockInternalEPv', d[0])
+
+  @overload(object)
+  def unlockInternalFutex(self, d: object) -> None:
     """
-    raise NotImplementedError(
-        "'QBasicMutex.unlockInternalFutex' has no cute function yet. Qt's "
-        "'void QBasicMutex::unlockInternalFutex(void *d)': names 'void', "
-        "which has no cute class yet.")
+    Calls Qt's 'void QBasicMutex::unlockInternalFutex(void *d)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicmutex.html#unlockInternalFutex
+
+    Parameters
+    ----------
+
+    d : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QBasicMutex::unlockInternalFutex(void *d)
+    d = self._memoryOf(d, None, True)
+    self.uglySide.call(
+        'ritual_ZN11QBasicMutex19unlockInternalFutexEPv', d[0],
+    )
+
+  @overload(object)
+  def destroyInternal(self, d: object) -> None:
+    """
+    Calls Qt's 'void QBasicMutex::destroyInternal(void *d)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbasicmutex.html#destroyInternal
+
+    Parameters
+    ----------
+
+    d : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QBasicMutex::destroyInternal(void *d)
+    d = self._memoryOf(d, None, True)
+    self.uglySide.call('ritual_ZN11QBasicMutex15destroyInternalEPv', d[0])

@@ -12,6 +12,7 @@ QGuiApplicationPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,9 +26,10 @@ from ..QtCore import Qt, QCoreApplicationPrivate, QEvent, QList
 from . import QIcon, QWindowSystemInterfacePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMimeData, QObject, QPoint, QPointF, QThreadPool
+  from ..QtCore import QByteArray, QMimeData, QObject, QPoint, QPointF
+  from ..QtCore import QThreadPool
   from . import QActionPrivate, QColorTrcLut, QDrag, QGuiApplication
   from . import QInputDeviceManager, QPalette, QPixmap
   from . import QPlatformDragQtResponse, QPlatformDropQtResponse
@@ -37,6 +39,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QDrag = WAIT['QDrag']
   QMimeData = WAIT['QMimeData']
   QObject = WAIT['QObject']
@@ -63,10 +66,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   -----------
 
   Every function of Qt's QGuiApplicationPrivate that has a ritual and that
-  Python can call so far, 85 names in all: 'q_func', 'init',
+  Python can call so far, 88 names in all: 'q_func', 'init',
   'createPlatformIntegration', 'createEventDispatcher',
   'eventDispatcherReady', 'notifyLayoutDirectionChange',
-  'notifyActiveWindowChange', 'canQuitAutomatically', 'quit',
+  'notifyActiveWindowChange', 'addQtOptions', 'canQuitAutomatically', 'quit',
   'maybeLastWindowClosed', 'lastWindowClosed', 'captureGlobalModifierState',
   'platformIntegration', 'platformTheme', 'processMouseEvent',
   'processKeyEvent', 'processWheelEvent', 'processTouchEvent',
@@ -82,14 +85,14 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   'processTabletEvent', 'processTabletEnterProximityEvent',
   'processTabletLeaveProximityEvent', 'processGestureEvent',
   'processPlatformPanelEvent', 'processContextMenuEvent', 'processDrag',
-  'processDrop', 'sendQWindowEventToQPlatformWindow',
+  'processDrop', 'processNativeEvent', 'sendQWindowEventToQPlatformWindow',
   'maybeForwardEventToVirtualKeyboard', 'isUsingVirtualKeyboard',
   'visualAlignment', 'getPixmapCursor', '_q_updateFocusObject', 'instance',
   'showModalWindow', 'hideModalWindow', 'updateBlockedStatus',
-  'defaultModality', 'windowNeverBlocked', 'popupCount', 'activePopupWindow',
-  'activatePopup', 'closePopup', 'closeAllPopups', 'tabletDevicePoint',
-  'commitData', 'saveState', 'inputDeviceManager', 'colorProfileForA8Text',
-  'colorProfileForA32Text', 'applyQIconStyleHelper',
+  'defaultModality', 'windowNeverBlocked', 'isWindowBlocked', 'popupCount',
+  'activePopupWindow', 'activatePopup', 'closePopup', 'closeAllPopups',
+  'tabletDevicePoint', 'commitData', 'saveState', 'inputDeviceManager',
+  'colorProfileForA8Text', 'colorProfileForA32Text', 'applyQIconStyleHelper',
   'notifyWindowIconChanged', 'applyWindowGeometrySpecificationTo',
   'setApplicationState', 'resetCachedDevicePixelRatio',
   'createActionPrivate', 'createShortcutPrivate', 'updatePalette',
@@ -110,18 +113,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     takes.
   - Qt's 'QGuiApplicationPrivate::~QGuiApplicationPrivate()': the destructor:
     Python never removes a C++ QGuiApplicationPrivate.
-  - Qt's 'void QGuiApplicationPrivate::addQtOptions(QList<QCommandLineOption>
-    *options)': names 'QList<QCommandLineOption>', which has no cute class
-    yet.
   - Qt's 'QAbstractEventDispatcher
     *QGuiApplicationPrivate::qt_qpa_core_dispatcher()': one of Qt's own inner
     workings.
-  - Qt's 'bool QGuiApplicationPrivate::processNativeEvent(QWindow *window,
-    const QByteArray &eventType, void *message, qintptr *result)': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QGuiApplicationPrivate::isWindowBlocked(QWindow *window,
-    QWindow **blockingWindow) const': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -141,7 +135,6 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     is as in C++.
   - Python never removes the C++ QGuiApplicationPrivate.
   - Each name of Qt's QGuiApplicationPrivate that has no cute function yet,
-    'isWindowBlocked', 'processNativeEvent',
     'updateFilteredScreenOrientation', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -2156,6 +2149,57 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     return QPlatformDropQtResponse._cuteOwning(address)
 
   @staticmethod
+  @overload(QWindow, QByteArray, object)
+  @overload(NoneType, QByteArray, object)
+  def processNativeEvent(
+      window: Optional[QWindow],
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QGuiApplicationPrivate::processNativeEvent(QWindow
+    *window, const QByteArray &eventType, void *message, qintptr *result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplicationprivate.html#processNativeEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QGuiApplicationPrivate::processNativeEvent(QWindow *window, const
+    #      QByteArray &eventType, void *message, qintptr *result)
+    message = CuteMixin._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = Rituals.call(
+        'ritual_ZN22QGuiApplicationPrivate18processNativeEventEP7QWindowRK1'
+        '0QByteArrayPvPx',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(eventType),
+        message[0], ctypes.addressof(result),
+    )
+    return given, result.value
+
+  @staticmethod
   @overload(QWindow, QEvent)
   @overload(QWindow, NoneType)
   @overload(NoneType, QEvent)
@@ -2977,6 +3021,44 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
           'ndow')
     return self.uglySide.call(ritual, self._addressOf(window))
 
+  @overload(QWindow)
+  @overload(NoneType)
+  @overload(QWindow, object)
+  @overload(NoneType, object)
+  def isWindowBlocked(
+      self,
+      window: Optional[QWindow],
+      blockingWindow: object = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QGuiApplicationPrivate::isWindowBlocked(QWindow *window,
+    QWindow **blockingWindow) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplicationprivate.html#isWindowBlocked
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    blockingWindow : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  bool QGuiApplicationPrivate::isWindowBlocked(QWindow *window, QWindow
+    #      **blockingWindow) const
+    blockingWindow = self._memoryOf(blockingWindow, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZNK22QGuiApplicationPrivate15isWindowBlockedEP7QWindowPS1_',
+        self._addressOf(window), blockingWindow[0],
+    )
+
   @overload(QIcon.Mode, QPixmap)
   def applyQIconStyleHelper(
       self,
@@ -3422,6 +3504,36 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
           'P7QWindow')
     self.uglySide.call(ritual, self._addressOf(previous))
 
+  @overload(int)
+  @overload(NoneType)
+  def addQtOptions(self, options: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGuiApplicationPrivate::addQtOptions(QList<QCommandLineOption>
+    *options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplicationprivate.html#addQtOptions
+
+    Parameters
+    ----------
+
+    options : Optional[int]
+      The address of a 'QList<QCommandLineOption>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QGuiApplicationPrivate::addQtOptions(QList<QCommandLineOption>
+    #      *options)
+    ritual = (
+        'ritual_ZN22QGuiApplicationPrivate12addQtOptionsEP5QListI18QCommand'
+        'LineOptionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QGuiApplicationPrivate12addQtOptionsEP5QListI18QC'
+          'ommandLineOptionE')
+    self.uglySide.call(ritual, options)
+
   def canQuitAutomatically(self) -> bool:
     """
     Calls Qt's 'bool QGuiApplicationPrivate::canQuitAutomatically()'.
@@ -3666,32 +3778,6 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
           'ritual_own_ZN22QGuiApplicationPrivate17notifyDragStartedEPK5QDra'
           'g')
     self.uglySide.call(ritual, self._addressOf(drag))
-
-  @staticmethod
-  def isWindowBlocked(*__, **_) -> Never:
-    """
-    Qt's 'bool QGuiApplicationPrivate::isWindowBlocked(QWindow *window,
-    QWindow **blockingWindow) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QGuiApplicationPrivate.isWindowBlocked' has no cute function yet. "
-        "Qt's 'bool QGuiApplicationPrivate::isWindowBlocked(QWindow "
-        "*window, QWindow **blockingWindow) const': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def processNativeEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QGuiApplicationPrivate::processNativeEvent(QWindow *window,
-    const QByteArray &eventType, void *message, qintptr *result)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGuiApplicationPrivate.processNativeEvent' has no cute function "
-        "yet. Qt's 'bool QGuiApplicationPrivate::processNativeEvent(QWindow "
-        "*window, const QByteArray &eventType, void *message, qintptr "
-        "*result)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def updateFilteredScreenOrientation(*__, **_) -> Never:

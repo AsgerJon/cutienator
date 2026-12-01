@@ -84,75 +84,117 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCborValueRef QCborMap::operator[](const QCborValue &key)': takes
     in Python what 'const QCborValue QCborMap::operator[](const QCborValue
     &key) const' takes.
-  - Qt's 'iterator QCborMap::begin()': gives a type Python has no way to take
-    yet.
-  - Qt's 'const_iterator QCborMap::constBegin() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'const_iterator QCborMap::begin() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'const_iterator QCborMap::cbegin() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'iterator QCborMap::end()': gives a type Python has no way to take
-    yet.
-  - Qt's 'const_iterator QCborMap::constEnd() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'const_iterator QCborMap::end() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'const_iterator QCborMap::cend() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'iterator QCborMap::erase(iterator it)': gives a type Python has no
-    way to take yet.
-  - Qt's 'iterator QCborMap::erase(const_iterator it)': gives a type Python
-    has no way to take yet.
-  - Qt's 'key_value_iterator QCborMap::keyValueBegin()': gives a type Python
-    has no way to take yet.
-  - Qt's 'key_value_iterator QCborMap::keyValueEnd()': gives a type Python
-    has no way to take yet.
-  - Qt's 'const_key_value_iterator QCborMap::keyValueBegin() const': gives a
-    type Python has no way to take yet.
+  - Qt's 'iterator QCborMap::begin()': gives an iterator of C++,
+    'QCborMap::iterator', which has no cute class: '__iter__' goes through
+    the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::constBegin() const': gives an iterator of
+    C++, 'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::begin() const': gives an iterator of C++,
+    'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::cbegin() const': gives an iterator of C++,
+    'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QCborMap::end()': gives an iterator of C++,
+    'QCborMap::iterator', which has no cute class: '__iter__' goes through
+    the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::constEnd() const': gives an iterator of
+    C++, 'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::end() const': gives an iterator of C++,
+    'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::cend() const': gives an iterator of C++,
+    'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QCborMap::erase(iterator it)': gives an iterator of C++,
+    'QCborMap::iterator', which has no cute class: '__iter__' goes through
+    the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QCborMap::erase(const_iterator it)': gives an iterator of
+    C++, 'QCborMap::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'key_value_iterator QCborMap::keyValueBegin()': gives an iterator of
+    C++, 'QCborMap::key_value_iterator', which has no cute class: '__iter__'
+    goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'key_value_iterator QCborMap::keyValueEnd()': gives an iterator of
+    C++, 'QCborMap::key_value_iterator', which has no cute class: '__iter__'
+    goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_key_value_iterator QCborMap::keyValueBegin() const': gives an
+    iterator of C++, 'QCborMap::const_key_value_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_key_value_iterator QCborMap::constKeyValueBegin() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': gives a
-    type Python has no way to take yet.
+    gives an iterator of C++, 'QCborMap::const_key_value_iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
+  - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': gives an
+    iterator of C++, 'QCborMap::const_key_value_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_key_value_iterator QCborMap::constKeyValueEnd() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QCborMap::const_key_value_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'QtPrivate::QKeyValueRange<QCborMap &> QCborMap::asKeyValueRange()':
     gives a type Python has no way to take yet.
   - Qt's 'QtPrivate::QKeyValueRange<const QCborMap &>
     QCborMap::asKeyValueRange() const': gives a type Python has no way to
     take yet.
-  - Qt's 'iterator QCborMap::find(qint64 key)': gives a type Python has no
-    way to take yet.
-  - Qt's 'iterator QCborMap::find(QLatin1StringView key)': gives a type
-    Python has no way to take yet.
-  - Qt's 'iterator QCborMap::find(const QString &key)': gives a type Python
-    has no way to take yet.
-  - Qt's 'iterator QCborMap::find(const QCborValue &key)': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_iterator QCborMap::constFind(qint64 key) const': gives a type
-    Python has no way to take yet.
+  - Qt's 'iterator QCborMap::find(qint64 key)': gives an iterator of C++,
+    'QCborMap::iterator', which has no cute class: '__iter__' goes through
+    the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QCborMap::find(QLatin1StringView key)': gives an iterator
+    of C++, 'QCborMap::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QCborMap::find(const QString &key)': gives an iterator of
+    C++, 'QCborMap::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QCborMap::find(const QCborValue &key)': gives an iterator
+    of C++, 'QCborMap::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::constFind(qint64 key) const': gives an
+    iterator of C++, 'QCborMap::const_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'const_iterator QCborMap::constFind(QLatin1StringView key) const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_iterator QCborMap::constFind(const QString &key) const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_iterator QCborMap::constFind(const QCborValue &key) const':
-    gives a type Python has no way to take yet.
-  - Qt's 'const_iterator QCborMap::find(qint64 key) const': gives a type
-    Python has no way to take yet.
+    gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_iterator QCborMap::find(qint64 key) const': gives an iterator
+    of C++, 'QCborMap::const_iterator', which has no cute class: '__iter__'
+    goes through the elements where the class has 'at' and 'size'.
   - Qt's 'const_iterator QCborMap::find(QLatin1StringView key) const': gives
-    a type Python has no way to take yet.
-  - Qt's 'const_iterator QCborMap::find(const QString &key) const': gives a
-    type Python has no way to take yet.
+    an iterator of C++, 'QCborMap::const_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborMap::find(const QString &key) const': gives an
+    iterator of C++, 'QCborMap::const_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'const_iterator QCborMap::find(const QCborValue &key) const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QCborMap::const_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'iterator QCborMap::insert(qint64 key, const QCborValue &value_)':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QCborMap::iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'iterator QCborMap::insert(QLatin1StringView key, const QCborValue
-    &value_)': gives a type Python has no way to take yet.
+    &value_)': gives an iterator of C++, 'QCborMap::iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'iterator QCborMap::insert(const QString &key, const QCborValue
-    &value_)': gives a type Python has no way to take yet.
+    &value_)': gives an iterator of C++, 'QCborMap::iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'iterator QCborMap::insert(const QCborValue &key, const QCborValue
-    &value_)': gives a type Python has no way to take yet.
+    &value_)': gives an iterator of C++, 'QCborMap::iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'iterator QCborMap::insert(value_type v)': takes a type Python has
     no way to hand over yet.
   - Qt's 'QCborMap QCborMap::fromJsonObject(QJsonObject &&o)': takes a type
@@ -3135,226 +3177,332 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def begin(*__, **_) -> Never:
     """
-    - Qt's 'iterator QCborMap::begin()': gives a type Python has no way to
-      take yet.
-    - Qt's 'const_iterator QCborMap::begin() const': gives a type Python has
-      no way to take yet.
+    - Qt's 'iterator QCborMap::begin()': gives an iterator of C++,
+      'QCborMap::iterator', which has no cute class: '__iter__' goes through
+      the elements where the class has 'at' and 'size'.
+    - Qt's 'const_iterator QCborMap::begin() const': gives an iterator of
+      C++, 'QCborMap::const_iterator', which has no cute class: '__iter__'
+      goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.begin' has no cute function yet. Qt's 'iterator "
-        "QCborMap::begin()': gives a type Python has no way to take yet. "
-        "Qt's 'const_iterator QCborMap::begin() const': gives a type Python "
-        "has no way to take yet.")
+        "QCborMap::begin()': gives an iterator of C++, "
+        "'QCborMap::iterator', which has no cute class: '__iter__' goes "
+        "through the elements where the class has 'at' and 'size'. Qt's "
+        "'const_iterator QCborMap::begin() const': gives an iterator of "
+        "C++, 'QCborMap::const_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def cbegin(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QCborMap::cbegin() const': gives a type Python has
-    no way to take yet.
+    Qt's 'const_iterator QCborMap::cbegin() const': gives an iterator of C++,
+    'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.cbegin' has no cute function yet. Qt's 'const_iterator "
-        "QCborMap::cbegin() const': gives a type Python has no way to take "
-        "yet.")
+        "QCborMap::cbegin() const': gives an iterator of C++, "
+        "'QCborMap::const_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def cend(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QCborMap::cend() const': gives a type Python has no
-    way to take yet.
+    Qt's 'const_iterator QCborMap::cend() const': gives an iterator of C++,
+    'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.cend' has no cute function yet. Qt's 'const_iterator "
-        "QCborMap::cend() const': gives a type Python has no way to take "
-        "yet.")
+        "QCborMap::cend() const': gives an iterator of C++, "
+        "'QCborMap::const_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def constBegin(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QCborMap::constBegin() const': gives a type Python
-    has no way to take yet.
+    Qt's 'const_iterator QCborMap::constBegin() const': gives an iterator of
+    C++, 'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QCborMap::constBegin() const': gives a type Python "
-        "has no way to take yet.")
+        "'const_iterator QCborMap::constBegin() const': gives an iterator "
+        "of C++, 'QCborMap::const_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def constEnd(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QCborMap::constEnd() const': gives a type Python has
-    no way to take yet.
+    Qt's 'const_iterator QCborMap::constEnd() const': gives an iterator of
+    C++, 'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.constEnd' has no cute function yet. Qt's 'const_iterator "
-        "QCborMap::constEnd() const': gives a type Python has no way to "
-        "take yet.")
+        "QCborMap::constEnd() const': gives an iterator of C++, "
+        "'QCborMap::const_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def constFind(*__, **_) -> Never:
     """
-    - Qt's 'const_iterator QCborMap::constFind(qint64 key) const': gives a
-      type Python has no way to take yet.
+    - Qt's 'const_iterator QCborMap::constFind(qint64 key) const': gives an
+      iterator of C++, 'QCborMap::const_iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
     - Qt's 'const_iterator QCborMap::constFind(QLatin1StringView key) const':
-      gives a type Python has no way to take yet.
+      gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     - Qt's 'const_iterator QCborMap::constFind(const QString &key) const':
-      gives a type Python has no way to take yet.
+      gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     - Qt's 'const_iterator QCborMap::constFind(const QCborValue &key) const':
-      gives a type Python has no way to take yet.
+      gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.constFind' has no cute function yet. Qt's "
-        "'const_iterator QCborMap::constFind(qint64 key) const': gives a "
-        "type Python has no way to take yet. Qt's 'const_iterator "
-        "QCborMap::constFind(QLatin1StringView key) const': gives a type "
-        "Python has no way to take yet. Qt's 'const_iterator "
-        "QCborMap::constFind(const QString &key) const': gives a type "
-        "Python has no way to take yet. Qt's 'const_iterator "
-        "QCborMap::constFind(const QCborValue &key) const': gives a type "
-        "Python has no way to take yet.")
+        "'const_iterator QCborMap::constFind(qint64 key) const': gives an "
+        "iterator of C++, 'QCborMap::const_iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'. Qt's 'const_iterator "
+        "QCborMap::constFind(QLatin1StringView key) const': gives an "
+        "iterator of C++, 'QCborMap::const_iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'. Qt's 'const_iterator QCborMap::constFind(const "
+        "QString &key) const': gives an iterator of C++, "
+        "'QCborMap::const_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'. "
+        "Qt's 'const_iterator QCborMap::constFind(const QCborValue &key) "
+        "const': gives an iterator of C++, 'QCborMap::const_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def constKeyValueBegin(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QCborMap::constKeyValueBegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QCborMap::const_key_value_iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.constKeyValueBegin' has no cute function yet. Qt's "
         "'const_key_value_iterator QCborMap::constKeyValueBegin() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, 'QCborMap::const_key_value_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def constKeyValueEnd(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QCborMap::constKeyValueEnd() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QCborMap::const_key_value_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.constKeyValueEnd' has no cute function yet. Qt's "
         "'const_key_value_iterator QCborMap::constKeyValueEnd() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, 'QCborMap::const_key_value_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def end(*__, **_) -> Never:
     """
-    - Qt's 'iterator QCborMap::end()': gives a type Python has no way to take
-      yet.
-    - Qt's 'const_iterator QCborMap::end() const': gives a type Python has no
-      way to take yet.
+    - Qt's 'iterator QCborMap::end()': gives an iterator of C++,
+      'QCborMap::iterator', which has no cute class: '__iter__' goes through
+      the elements where the class has 'at' and 'size'.
+    - Qt's 'const_iterator QCborMap::end() const': gives an iterator of C++,
+      'QCborMap::const_iterator', which has no cute class: '__iter__' goes
+      through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.end' has no cute function yet. Qt's 'iterator "
-        "QCborMap::end()': gives a type Python has no way to take yet. Qt's "
-        "'const_iterator QCborMap::end() const': gives a type Python has no "
-        "way to take yet.")
+        "QCborMap::end()': gives an iterator of C++, 'QCborMap::iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'. Qt's 'const_iterator "
+        "QCborMap::end() const': gives an iterator of C++, "
+        "'QCborMap::const_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def erase(*__, **_) -> Never:
     """
-    - Qt's 'iterator QCborMap::erase(iterator it)': gives a type Python has
-      no way to take yet.
-    - Qt's 'iterator QCborMap::erase(const_iterator it)': gives a type Python
-      has no way to take yet.
+    - Qt's 'iterator QCborMap::erase(iterator it)': gives an iterator of C++,
+      'QCborMap::iterator', which has no cute class: '__iter__' goes through
+      the elements where the class has 'at' and 'size'.
+    - Qt's 'iterator QCborMap::erase(const_iterator it)': gives an iterator
+      of C++, 'QCborMap::iterator', which has no cute class: '__iter__' goes
+      through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.erase' has no cute function yet. Qt's 'iterator "
-        "QCborMap::erase(iterator it)': gives a type Python has no way to "
-        "take yet. Qt's 'iterator QCborMap::erase(const_iterator it)': "
-        "gives a type Python has no way to take yet.")
+        "QCborMap::erase(iterator it)': gives an iterator of C++, "
+        "'QCborMap::iterator', which has no cute class: '__iter__' goes "
+        "through the elements where the class has 'at' and 'size'. Qt's "
+        "'iterator QCborMap::erase(const_iterator it)': gives an iterator "
+        "of C++, 'QCborMap::iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def find(*__, **_) -> Never:
     """
-    - Qt's 'iterator QCborMap::find(qint64 key)': gives a type Python has no
-      way to take yet.
-    - Qt's 'iterator QCborMap::find(QLatin1StringView key)': gives a type
-      Python has no way to take yet.
-    - Qt's 'iterator QCborMap::find(const QString &key)': gives a type Python
-      has no way to take yet.
-    - Qt's 'iterator QCborMap::find(const QCborValue &key)': gives a type
-      Python has no way to take yet.
-    - Qt's 'const_iterator QCborMap::find(qint64 key) const': gives a type
-      Python has no way to take yet.
+    - Qt's 'iterator QCborMap::find(qint64 key)': gives an iterator of C++,
+      'QCborMap::iterator', which has no cute class: '__iter__' goes through
+      the elements where the class has 'at' and 'size'.
+    - Qt's 'iterator QCborMap::find(QLatin1StringView key)': gives an
+      iterator of C++, 'QCborMap::iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
+    - Qt's 'iterator QCborMap::find(const QString &key)': gives an iterator
+      of C++, 'QCborMap::iterator', which has no cute class: '__iter__' goes
+      through the elements where the class has 'at' and 'size'.
+    - Qt's 'iterator QCborMap::find(const QCborValue &key)': gives an
+      iterator of C++, 'QCborMap::iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
+    - Qt's 'const_iterator QCborMap::find(qint64 key) const': gives an
+      iterator of C++, 'QCborMap::const_iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
     - Qt's 'const_iterator QCborMap::find(QLatin1StringView key) const':
-      gives a type Python has no way to take yet.
-    - Qt's 'const_iterator QCborMap::find(const QString &key) const': gives a
-      type Python has no way to take yet.
+      gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
+    - Qt's 'const_iterator QCborMap::find(const QString &key) const': gives
+      an iterator of C++, 'QCborMap::const_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     - Qt's 'const_iterator QCborMap::find(const QCborValue &key) const':
-      gives a type Python has no way to take yet.
+      gives an iterator of C++, 'QCborMap::const_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.find' has no cute function yet. Qt's 'iterator "
-        "QCborMap::find(qint64 key)': gives a type Python has no way to "
-        "take yet. Qt's 'iterator QCborMap::find(QLatin1StringView key)': "
-        "gives a type Python has no way to take yet. Qt's 'iterator "
-        "QCborMap::find(const QString &key)': gives a type Python has no "
-        "way to take yet. Qt's 'iterator QCborMap::find(const QCborValue "
-        "&key)': gives a type Python has no way to take yet. Qt's "
-        "'const_iterator QCborMap::find(qint64 key) const': gives a type "
-        "Python has no way to take yet. Qt's 'const_iterator "
-        "QCborMap::find(QLatin1StringView key) const': gives a type Python "
-        "has no way to take yet. Qt's 'const_iterator QCborMap::find(const "
-        "QString &key) const': gives a type Python has no way to take yet. "
-        "Qt's 'const_iterator QCborMap::find(const QCborValue &key) const': "
-        "gives a type Python has no way to take yet.")
+        "QCborMap::find(qint64 key)': gives an iterator of C++, "
+        "'QCborMap::iterator', which has no cute class: '__iter__' goes "
+        "through the elements where the class has 'at' and 'size'. Qt's "
+        "'iterator QCborMap::find(QLatin1StringView key)': gives an "
+        "iterator of C++, 'QCborMap::iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'iterator QCborMap::find(const QString &key)': gives "
+        "an iterator of C++, 'QCborMap::iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'iterator QCborMap::find(const QCborValue &key)': "
+        "gives an iterator of C++, 'QCborMap::iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'. Qt's 'const_iterator QCborMap::find(qint64 key) "
+        "const': gives an iterator of C++, 'QCborMap::const_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'. Qt's 'const_iterator "
+        "QCborMap::find(QLatin1StringView key) const': gives an iterator of "
+        "C++, 'QCborMap::const_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'const_iterator QCborMap::find(const QString &key) "
+        "const': gives an iterator of C++, 'QCborMap::const_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'. Qt's 'const_iterator "
+        "QCborMap::find(const QCborValue &key) const': gives an iterator of "
+        "C++, 'QCborMap::const_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def insert(*__, **_) -> Never:
     """
     - Qt's 'iterator QCborMap::insert(qint64 key, const QCborValue &value_)':
-      gives a type Python has no way to take yet.
+      gives an iterator of C++, 'QCborMap::iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     - Qt's 'iterator QCborMap::insert(QLatin1StringView key, const QCborValue
-      &value_)': gives a type Python has no way to take yet.
+      &value_)': gives an iterator of C++, 'QCborMap::iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'iterator QCborMap::insert(const QString &key, const QCborValue
-      &value_)': gives a type Python has no way to take yet.
+      &value_)': gives an iterator of C++, 'QCborMap::iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'iterator QCborMap::insert(const QCborValue &key, const QCborValue
-      &value_)': gives a type Python has no way to take yet.
+      &value_)': gives an iterator of C++, 'QCborMap::iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'iterator QCborMap::insert(value_type v)': takes a type Python has
       no way to hand over yet.
     """
     raise NotImplementedError(
         "'QCborMap.insert' has no cute function yet. Qt's 'iterator "
-        "QCborMap::insert(qint64 key, const QCborValue &value_)': gives a "
-        "type Python has no way to take yet. Qt's 'iterator "
-        "QCborMap::insert(QLatin1StringView key, const QCborValue "
-        "&value_)': gives a type Python has no way to take yet. Qt's "
+        "QCborMap::insert(qint64 key, const QCborValue &value_)': gives an "
+        "iterator of C++, 'QCborMap::iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'iterator QCborMap::insert(QLatin1StringView key, "
+        "const QCborValue &value_)': gives an iterator of C++, "
+        "'QCborMap::iterator', which has no cute class: '__iter__' goes "
+        "through the elements where the class has 'at' and 'size'. Qt's "
         "'iterator QCborMap::insert(const QString &key, const QCborValue "
-        "&value_)': gives a type Python has no way to take yet. Qt's "
-        "'iterator QCborMap::insert(const QCborValue &key, const QCborValue "
-        "&value_)': gives a type Python has no way to take yet. Qt's "
-        "'iterator QCborMap::insert(value_type v)': takes a type Python has "
-        "no way to hand over yet.")
+        "&value_)': gives an iterator of C++, 'QCborMap::iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'. Qt's 'iterator QCborMap::insert(const "
+        "QCborValue &key, const QCborValue &value_)': gives an iterator of "
+        "C++, 'QCborMap::iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'. "
+        "Qt's 'iterator QCborMap::insert(value_type v)': takes a type "
+        "Python has no way to hand over yet.")
 
   @staticmethod
   def keyValueBegin(*__, **_) -> Never:
     """
-    - Qt's 'key_value_iterator QCborMap::keyValueBegin()': gives a type
-      Python has no way to take yet.
+    - Qt's 'key_value_iterator QCborMap::keyValueBegin()': gives an iterator
+      of C++, 'QCborMap::key_value_iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
     - Qt's 'const_key_value_iterator QCborMap::keyValueBegin() const': gives
-      a type Python has no way to take yet.
+      an iterator of C++, 'QCborMap::const_key_value_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.keyValueBegin' has no cute function yet. Qt's "
-        "'key_value_iterator QCborMap::keyValueBegin()': gives a type "
-        "Python has no way to take yet. Qt's 'const_key_value_iterator "
-        "QCborMap::keyValueBegin() const': gives a type Python has no way "
-        "to take yet.")
+        "'key_value_iterator QCborMap::keyValueBegin()': gives an iterator "
+        "of C++, 'QCborMap::key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'const_key_value_iterator QCborMap::keyValueBegin() "
+        "const': gives an iterator of C++, "
+        "'QCborMap::const_key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def keyValueEnd(*__, **_) -> Never:
     """
-    - Qt's 'key_value_iterator QCborMap::keyValueEnd()': gives a type Python
-      has no way to take yet.
-    - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': gives a
-      type Python has no way to take yet.
+    - Qt's 'key_value_iterator QCborMap::keyValueEnd()': gives an iterator of
+      C++, 'QCborMap::key_value_iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
+    - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': gives an
+      iterator of C++, 'QCborMap::const_key_value_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QCborMap.keyValueEnd' has no cute function yet. Qt's "
-        "'key_value_iterator QCborMap::keyValueEnd()': gives a type Python "
-        "has no way to take yet. Qt's 'const_key_value_iterator "
-        "QCborMap::keyValueEnd() const': gives a type Python has no way to "
-        "take yet.")
+        "'key_value_iterator QCborMap::keyValueEnd()': gives an iterator of "
+        "C++, 'QCborMap::key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'. Qt's 'const_key_value_iterator QCborMap::keyValueEnd() "
+        "const': gives an iterator of C++, "
+        "'QCborMap::const_key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
 
 #  Qt's 'QList<QCborMap>': the list of QCborMap, which 'QList[QCborMap]'

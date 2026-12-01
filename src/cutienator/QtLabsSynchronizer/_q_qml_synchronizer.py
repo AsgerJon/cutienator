@@ -51,9 +51,9 @@ class QQmlSynchronizer(QObject):
   -----------
 
   Every function of Qt's QQmlSynchronizer that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'sourceObject',
-  'setSourceObject', 'sourceProperty', 'setSourceProperty', 'targetObject',
-  'setTargetObject', 'targetProperty', 'setTargetProperty',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  'sourceObject', 'setSourceObject', 'sourceProperty', 'setSourceProperty',
+  'targetObject', 'setTargetObject', 'targetProperty', 'setTargetProperty',
   'sourceObjectChanged', 'sourcePropertyChanged', 'targetObjectChanged',
   'targetPropertyChanged', 'valueBounced', 'valueIgnored', 'setTarget',
   'componentFinalized'. It can be made from Python, in 1 way; see '__init__'.
@@ -65,10 +65,9 @@ class QQmlSynchronizer(QObject):
     own inner workings.
   - Qt's 'int QQmlSynchronizer::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlSynchronizerPrivate *QQmlSynchronizer::d_func()': gives
-    'QQmlSynchronizerPrivate', which has no cute class yet.
   - Qt's 'const QQmlSynchronizerPrivate *QQmlSynchronizer::d_func() const':
-    gives 'QQmlSynchronizerPrivate', which has no cute class yet.
+    takes in Python what 'QQmlSynchronizerPrivate
+    *QQmlSynchronizer::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -145,6 +144,12 @@ class QQmlSynchronizer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSynchronizer'
+  #  The signals Qt declares in QQmlSynchronizer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceObjectChanged', 'sourcePropertyChanged', 'targetObjectChanged',
+      'targetPropertyChanged', 'valueBounced', 'valueIgnored',
+  )
 
   #  What C++ makes a QQmlSynchronizer of, unasked, where a QQmlSynchronizer
   #  is taken: the one argument of each constructor Qt does not declare
@@ -430,6 +435,22 @@ class QQmlSynchronizer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlSynchronizerPrivate *QQmlSynchronizer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsynchronizer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlSynchronizerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlSynchronizerPrivate *QQmlSynchronizer::d_func()
+    return self.uglySide.call('ritual_ZN16QQmlSynchronizer6d_funcEv')
 
   def sourceObjectChanged(self) -> None:
     """

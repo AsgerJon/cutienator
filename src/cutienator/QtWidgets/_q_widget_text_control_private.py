@@ -62,35 +62,37 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QWidgetTextControlPrivate that has a ritual and that
-  Python can call so far, 49 names in all: 'q_func',
+  Python can call so far, 52 names in all: 'q_func', 'cursorMoveKeyEvent',
   'updateCurrentCharFormat', 'indent', 'outdent', 'gotoNextTableCell',
   'gotoPreviousTableCell', 'createAutoBulletList', 'init', 'setContent',
   'startDrag', 'setCursorPosition', 'repaintCursor', 'repaintSelection',
   'repaintOldAndNewSelection', 'selectionChanged',
   '_q_updateCurrentCharFormatAndSelection', 'setClipboardSelection',
   '_q_emitCursorPosChanged', '_q_contentsChanged', 'setCursorVisible',
-  'updateCursorBlinking', 'extendBlockwiseSelection', '_q_deleteSelected',
+  'updateCursorBlinking', 'extendWordwiseSelection',
+  'extendBlockwiseSelection', '_q_deleteSelected',
   'cursorRectPlusUnicodeDirectionMarkers', 'rectForPosition',
   'anchorForCursor', 'updateHighlightedAnchor', 'resetHighlightedAnchor',
   'keyPressEvent', 'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
-  'sendMouseEventToInputContext', 'contextMenuEvent', 'focusEvent',
-  'dragEnterEvent', 'dragLeaveEvent', 'dragMoveEvent', 'dropEvent',
-  'inputMethodEvent', 'activateLinkUnderCursor', 'showToolTip',
-  'isPreediting', 'commitPreedit', 'insertParagraphSeparator', 'append',
-  '_q_copyLink', '_q_updateBlock', '_q_documentLayoutChanged'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWidgetTextControlPrivate that Python can read are attributes, 34 in all:
-  'doc', 'cursorOn', 'cursorVisible', 'cursor', 'cursorIsFocusIndicator',
-  'lastCharFormat', 'dndFeedbackCursor', 'interactionFlags',
-  'trippleClickPoint', 'dragEnabled', 'mousePressed', 'mightStartDrag',
-  'mousePressPos', 'lastSelectionPosition', 'lastSelectionAnchor',
-  'ignoreAutomaticScrollbarAdjustement', 'selectedWordOnDoubleClick',
-  'selectedBlockOnTrippleClick', 'overwriteMode', 'acceptRichText',
-  'preeditCursor', 'hideCursor', 'extraSelections', 'palette', 'hasFocus',
-  'isEnabled', 'highlightedAnchor', 'anchorOnMousePress',
-  'blockWithMarkerUnderMouse', 'hadSelectionOnMousePress',
-  'ignoreUnusedNavigationEvents', 'openExternalLinks',
-  'wordSelectionEnabled', 'linkToCopy'; see the section 'NAMESPACE'.
+  'mouseDoubleClickEvent', 'sendMouseEventToInputContext',
+  'contextMenuEvent', 'focusEvent', 'dragEnterEvent', 'dragLeaveEvent',
+  'dragMoveEvent', 'dropEvent', 'inputMethodEvent',
+  'activateLinkUnderCursor', 'showToolTip', 'isPreediting', 'commitPreedit',
+  'insertParagraphSeparator', 'append', '_q_copyLink', '_q_updateBlock',
+  '_q_documentLayoutChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QWidgetTextControlPrivate that Python
+  can read are attributes, 34 in all: 'doc', 'cursorOn', 'cursorVisible',
+  'cursor', 'cursorIsFocusIndicator', 'lastCharFormat', 'dndFeedbackCursor',
+  'interactionFlags', 'trippleClickPoint', 'dragEnabled', 'mousePressed',
+  'mightStartDrag', 'mousePressPos', 'lastSelectionPosition',
+  'lastSelectionAnchor', 'ignoreAutomaticScrollbarAdjustement',
+  'selectedWordOnDoubleClick', 'selectedBlockOnTrippleClick',
+  'overwriteMode', 'acceptRichText', 'preeditCursor', 'hideCursor',
+  'extraSelections', 'palette', 'hasFocus', 'isEnabled', 'highlightedAnchor',
+  'anchorOnMousePress', 'blockWithMarkerUnderMouse',
+  'hadSelectionOnMousePress', 'ignoreUnusedNavigationEvents',
+  'openExternalLinks', 'wordSelectionEnabled', 'linkToCopy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,10 +104,9 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  8 of the 60 functions Qt declares: 4 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 3 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 1
-  leans on 'QWidgetTextControlPrivate.
+  5 of the 60 functions Qt declares: 4 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 1 leans on
+  'QWidgetTextControlPrivate.
 
   What to expect
   --------------
@@ -119,9 +120,8 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QWidgetTextControlPrivate.
   - Each name of Qt's QWidgetTextControlPrivate that has no cute function
-    yet, '_q_setCursorAfterUndoRedo', 'cursorMoveKeyEvent',
-    'extendWordwiseSelection', 'mouseDoubleClickEvent', 'paste',
-    'selectionRect', 'setBlinkingCursorEnabled', holds a function that raises
+    yet, '_q_setCursorAfterUndoRedo', 'paste', 'selectionRect',
+    'setBlinkingCursorEnabled', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -1430,6 +1430,30 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     from . import QWidgetTextControl
     return QWidgetTextControl._cuteAt(address)
 
+  @overload(QKeyEvent)
+  @overload(NoneType)
+  def cursorMoveKeyEvent(self, e: Optional[QKeyEvent]) -> bool:
+    """
+    Calls Qt's 'bool QWidgetTextControlPrivate::cursorMoveKeyEvent(QKeyEvent
+    *e)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgettextcontrolprivate.html#cursorMoveKeyEvent
+
+    Parameters
+    ----------
+
+    e : Optional[QKeyEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QWidgetTextControlPrivate::cursorMoveKeyEvent(QKeyEvent *e)
+    return self.uglySide.call(
+        'ritual_ZN25QWidgetTextControlPrivate18cursorMoveKeyEventEP9QKeyEve'
+        'nt',
+        self._addressOf(e),
+    )
+
   def updateCurrentCharFormat(self) -> None:
     """
     Calls Qt's 'void QWidgetTextControlPrivate::updateCurrentCharFormat()'.
@@ -1709,6 +1733,35 @@ class QWidgetTextControlPrivate(QObjectPrivate):
         'ritual_ZN25QWidgetTextControlPrivate20updateCursorBlinkingEv',
     )
 
+  @overload(int, float)
+  def extendWordwiseSelection(
+      self,
+      suggestedNewPosition: int,
+      mouseXPosition: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QWidgetTextControlPrivate::extendWordwiseSelection(int
+    suggestedNewPosition, qreal mouseXPosition)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgettextcontrolprivate.html
+
+    Parameters
+    ----------
+
+    suggestedNewPosition : int
+      Passed on as it is.
+
+    mouseXPosition : float
+      Passed on as it is.
+    """
+    #  void QWidgetTextControlPrivate::extendWordwiseSelection(int
+    #      suggestedNewPosition, qreal mouseXPosition)
+    self.uglySide.call(
+        'ritual_ZN25QWidgetTextControlPrivate23extendWordwiseSelectionEid',
+        suggestedNewPosition, mouseXPosition,
+    )
+
   @overload(int)
   def extendBlockwiseSelection(self, suggestedNewPosition: int) -> None:
     """
@@ -1976,6 +2029,66 @@ class QWidgetTextControlPrivate(QObjectPrivate):
         'ritual_ZN25QWidgetTextControlPrivate17mouseReleaseEventEP6QEventN2'
         'Qt11MouseButtonERK7QPointF6QFlagsINS2_16KeyboardModifierEES7_IS3_E'
         'S6_',
+        self._addressOf(e), button.value, self._valueOf(pos, 'QPointF'),
+        modifiers.value, buttons.value, self._valueOf(globalPos, 'QPointF'),
+    )
+
+  @overload(
+      QEvent, Qt.MouseButton, QPointF, Qt.KeyboardModifiers, Qt.MouseButtons,
+      QPointF,
+  )
+  @overload(
+      NoneType, Qt.MouseButton, QPointF, Qt.KeyboardModifiers,
+      Qt.MouseButtons, QPointF,
+  )
+  def mouseDoubleClickEvent(
+      self,
+      e: Optional[QEvent],
+      button: Qt.MouseButton,
+      pos: QPointF,
+      modifiers: Qt.KeyboardModifiers,
+      buttons: Qt.MouseButtons,
+      globalPos: QPointF,
+  ) -> None:
+    """
+    Calls Qt's 'void QWidgetTextControlPrivate::mouseDoubleClickEvent(QEvent
+    *e, Qt::MouseButton button, const QPointF &pos, Qt::KeyboardModifiers
+    modifiers, Qt::MouseButtons buttons, const QPointF &globalPos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgettextcontrolprivate.html
+
+    Parameters
+    ----------
+
+    e : Optional[QEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    button : Qt.MouseButton
+      Passed on as its number.
+
+    pos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    buttons : Qt.MouseButtons
+      Passed on as its number.
+
+    globalPos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+    """
+    #  void QWidgetTextControlPrivate::mouseDoubleClickEvent(QEvent *e,
+    #      Qt::MouseButton button, const QPointF &pos, Qt::KeyboardModifiers
+    #      modifiers, Qt::MouseButtons buttons, const QPointF &globalPos)
+    self.uglySide.call(
+        'ritual_ZN25QWidgetTextControlPrivate21mouseDoubleClickEventEP6QEve'
+        'ntN2Qt11MouseButtonERK7QPointF6QFlagsINS2_16KeyboardModifierEES7_I'
+        'S3_ES6_',
         self._addressOf(e), button.value, self._valueOf(pos, 'QPointF'),
         modifiers.value, buttons.value, self._valueOf(globalPos, 'QPointF'),
     )
@@ -2454,57 +2567,6 @@ class QWidgetTextControlPrivate(QObjectPrivate):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def cursorMoveKeyEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QWidgetTextControlPrivate::cursorMoveKeyEvent(QKeyEvent *e)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'currentTextLine'.
-    """
-    raise NotImplementedError(
-        "'QWidgetTextControlPrivate.cursorMoveKeyEvent' has no cute "
-        "function yet. Qt's 'bool "
-        "QWidgetTextControlPrivate::cursorMoveKeyEvent(QKeyEvent *e)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'currentTextLine'.")
-
-  @staticmethod
-  def extendWordwiseSelection(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetTextControlPrivate::extendWordwiseSelection(int
-    suggestedNewPosition, qreal mouseXPosition)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'currentTextLine'.
-    """
-    raise NotImplementedError(
-        "'QWidgetTextControlPrivate.extendWordwiseSelection' has no cute "
-        "function yet. Qt's 'void "
-        "QWidgetTextControlPrivate::extendWordwiseSelection(int "
-        "suggestedNewPosition, qreal mouseXPosition)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'currentTextLine'.")
-
-  @staticmethod
-  def mouseDoubleClickEvent(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetTextControlPrivate::mouseDoubleClickEvent(QEvent *e,
-    Qt::MouseButton button, const QPointF &pos, Qt::KeyboardModifiers
-    modifiers, Qt::MouseButtons buttons, const QPointF &globalPos)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'currentTextLine'.
-    """
-    raise NotImplementedError(
-        "'QWidgetTextControlPrivate.mouseDoubleClickEvent' has no cute "
-        "function yet. Qt's 'void "
-        "QWidgetTextControlPrivate::mouseDoubleClickEvent(QEvent *e, "
-        "Qt::MouseButton button, const QPointF &pos, Qt::KeyboardModifiers "
-        "modifiers, Qt::MouseButtons buttons, const QPointF &globalPos)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'currentTextLine'.")
 
   @staticmethod
   def paste(*__, **_) -> Never:

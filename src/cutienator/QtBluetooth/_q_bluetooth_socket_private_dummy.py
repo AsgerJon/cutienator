@@ -13,6 +13,7 @@ QBluetoothSocketPrivateDummy binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -47,19 +48,12 @@ class QBluetoothSocketPrivateDummy(QBluetoothSocketBasePrivate):
   -----------
 
   Every function of Qt's QBluetoothSocketPrivateDummy that has a ritual and
-  that Python can call so far, 16 names in all: 'connectToServiceHelper',
+  that Python can call so far, 17 names in all: 'connectToServiceHelper',
   'connectToService', 'ensureNativeSocket', 'localName', 'localAddress',
   'localPort', 'peerName', 'peerAddress', 'peerPort', 'abort', 'close',
-  'writeData', 'setSocketDescriptor', 'bytesAvailable', 'canReadLine',
-  'bytesToWrite'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'qint64 QBluetoothSocketPrivateDummy::readData(char *data, qint64
-    maxSize)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
+  'writeData', 'readData', 'setSocketDescriptor', 'bytesAvailable',
+  'canReadLine', 'bytesToWrite'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -566,4 +560,34 @@ class QBluetoothSocketPrivateDummy(QBluetoothSocketBasePrivate):
     return self.uglySide.call(
         'ritual_ZN28QBluetoothSocketPrivateDummy9writeDataEPKcx',
         data, len(data),
+    )
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QBluetoothSocketPrivateDummy::readData(char *data,
+    qint64 maxSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatedummy.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QBluetoothSocketPrivateDummy::readData(char *data, qint64
+    #      maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN28QBluetoothSocketPrivateDummy8readDataEPcx',
+        data[0], maxSize,
     )

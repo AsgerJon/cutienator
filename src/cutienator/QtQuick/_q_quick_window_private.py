@@ -12,6 +12,7 @@ QQuickWindowPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -29,7 +30,7 @@ from . import QQuickItem, QQuickWindow
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QPointF, QSize, QString
+  from ..QtCore import QObject, QPointF, QSize, QString
   from ..QtGui import QMouseEvent, QOpenGLContext, QPalette
   from ..QtGui import QRhiCommandBuffer, QRhiRenderTarget
   from . import QQuickDeliveryAgentPrivate, QQuickPalette
@@ -39,6 +40,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMouseEvent = WAIT['QMouseEvent']
+  QObject = WAIT['QObject']
   QPalette = WAIT['QPalette']
   QPointF = WAIT['QPointF']
   QQuickPalette = WAIT['QQuickPalette']
@@ -68,7 +70,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   -----------
 
   Every function of Qt's QQuickWindowPrivate that has a ritual and that
-  Python can call so far, 34 names in all: 'q_func', 'get', 'setPalette',
+  Python can call so far, 42 names in all: 'q_func', 'get', 'setPalette',
   'updateWindowPalette', 'updateChildrenPalettes', 'init',
   'deliveryAgentPrivate', 'updateCursor', 'clearFocusObject',
   'setFocusToTarget', 'maybeSynthesizeContextMenuEvent', 'dirtyItem',
@@ -78,19 +80,21 @@ class QQuickWindowPrivate(QWindowPrivate):
   'createTextureFromNativeTexture', 'updateDirtyNodes', 'cleanupNodes',
   'cleanupNodesOnShutdown', 'updateDirtyNode', 'fireFrameSwapped',
   'fireAboutToStop', 'updateChildWindowStackingOrder', 'multiViewCount',
-  'activeCustomRhiRenderTarget', 'rhiCreationFailureMessage',
-  'openglContext'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQuickWindowPrivate that Python can read are
-  attributes, 40 in all: 'contentItem', 'deliveryAgent', 'cursorItem',
-  'cursorHandler', 'updatePaintNodeData', 'dirtyItemList', 'cleanupNodeList',
-  'itemsToPolish', 'lastReportedItemDevicePixelRatio',
+  'activeCustomRhiRenderTarget', 'data_append', 'data_count', 'data_at',
+  'data_clear', 'data_removeLast', 'rhiCreationFailureMessage',
+  'emitBeforeRenderPassRecording', 'emitAfterRenderPassRecording',
+  'runAndClearJobs', 'openglContext'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQuickWindowPrivate that Python
+  can read are attributes, 41 in all: 'contentItem', 'deliveryAgent',
+  'cursorItem', 'cursorHandler', 'updatePaintNodeData', 'dirtyItemList',
+  'cleanupNodeList', 'itemsToPolish', 'lastReportedItemDevicePixelRatio',
   'physicalDpiChangedConnection', 'needsChildWindowStackingOrderUpdate',
   'context', 'renderer', 'visualizationMode', 'windowManager',
   'renderControl', 'clearColor', 'persistentGraphics',
   'persistentSceneGraph', 'inDestructor', 'customRenderTarget',
-  'customDeviceObjects', 'graphicsConfig', 'beforeSynchronizingJobs',
-  'afterSynchronizingJobs', 'beforeRenderingJobs', 'afterRenderingJobs',
-  'afterSwapJobs', 'rhiStateInfo', 'rhi', 'swapchain',
+  'customDeviceObjects', 'graphicsConfig', 'incubationController',
+  'beforeSynchronizingJobs', 'afterSynchronizingJobs', 'beforeRenderingJobs',
+  'afterRenderingJobs', 'afterSwapJobs', 'rhiStateInfo', 'rhi', 'swapchain',
   'depthStencilForSwapchain', 'rpDescForSwapchain', 'hasActiveSwapchain',
   'hasRenderableSwapchain', 'swapchainJustBecameRenderable',
   'updatesEnabled', 'pendingFontUpdate', 'windowEventDispatch',
@@ -112,27 +116,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     QQuickWindowPrivate::findCursorItemAndHandler(QQuickItem *item, const
     QPointF &localPos, const QPointF &scenePos) const': gives a type Python
     has no way to take yet.
-  - Qt's 'void QQuickWindowPrivate::data_append(QQmlListProperty<QObject>
-    *a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype QQuickWindowPrivate::data_count(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQuickWindowPrivate::data_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void QQuickWindowPrivate::data_clear(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void QQuickWindowPrivate::data_removeLast(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void QQuickWindowPrivate::emitBeforeRenderPassRecording(void *ud)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QQuickWindowPrivate::emitAfterRenderPassRecording(void *ud)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QQuickWindowPrivate::runAndClearJobs(QList<QRunnable *>
-    *jobs)': names 'QList<QRunnable *>', which has no cute class yet.
-  - Qt's 'reads the data member QQuickWindowIncubationController *
-    QQuickWindowPrivate::incubationController': gives
-    'QQuickWindowIncubationController', which has no cute class yet.
+  - Qt's 'writes the data member QQuickWindowIncubationController *
+    QQuickWindowPrivate::incubationController': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -152,10 +138,7 @@ class QQuickWindowPrivate(QWindowPrivate):
     is as in C++.
   - Python never removes the C++ QQuickWindowPrivate.
   - Each name of Qt's QQuickWindowPrivate that has no cute function yet,
-    'data', 'data_append', 'data_at', 'data_clear', 'data_count',
-    'data_removeLast', 'emitAfterRenderPassRecording',
-    'emitBeforeRenderPassRecording', 'findCursorItemAndHandler',
-    'runAndClearJobs', 'updateEffectiveOpacity',
+    'data', 'findCursorItemAndHandler', 'updateEffectiveOpacity',
     'updateEffectiveOpacityRoot', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -482,6 +465,159 @@ class QQuickWindowPrivate(QWindowPrivate):
     return QQuickWindowPrivate._cuteAt(address)
 
   @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def data_append(property: Optional[int], o: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickWindowPrivate::data_append(QQmlListProperty<QObject> *a0, QObject
+    *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html#data_append
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickWindowPrivate::data_append(QQmlListProperty<QObject> *a0,
+    #      QObject *a1)
+    Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate11data_appendEP16QQmlListPropertyI7Q'
+        'ObjectEPS1_',
+        property, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickWindowPrivate::data_count(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html#data_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickWindowPrivate::data_count(QQmlListProperty<QObject>
+    #      *a0)
+    return Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate10data_countEP16QQmlListPropertyI7QO'
+        'bjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def data_at(property: Optional[int], i: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQuickWindowPrivate::data_at(QQmlListProperty<QObject> *a0, qsizetype
+    a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwindowprivate.html#data_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQuickWindowPrivate::data_at(QQmlListProperty<QObject> *a0,
+    #      qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate7data_atEP16QQmlListPropertyI7QObjec'
+        'tEx',
+        property, i,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_clear(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickWindowPrivate::data_clear(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html#data_clear
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickWindowPrivate::data_clear(QQmlListProperty<QObject> *a0)
+    Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate10data_clearEP16QQmlListPropertyI7QO'
+        'bjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_removeLast(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickWindowPrivate::data_removeLast(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html#data_removeLast
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickWindowPrivate::data_removeLast(QQmlListProperty<QObject>
+    #      *a0)
+    Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate15data_removeLastEP16QQmlListPropert'
+        'yI7QObjectE',
+        property,
+    )
+
+  @staticmethod
   @overload(str, QString, QString)
   @overload(str, QString, NoneType)
   @overload(str, NoneType, QString)
@@ -521,6 +657,60 @@ class QQuickWindowPrivate(QWindowPrivate):
         'ngPS0_S3_',
         backendName, CuteMixin._addressOf(translatedMessage),
         CuteMixin._addressOf(untranslatedMessage),
+    )
+
+  @staticmethod
+  @overload(object)
+  def emitBeforeRenderPassRecording(ud: object) -> None:
+    """
+    Calls Qt's 'void QQuickWindowPrivate::emitBeforeRenderPassRecording(void
+    *ud)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html
+
+    Parameters
+    ----------
+
+    ud : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickWindowPrivate::emitBeforeRenderPassRecording(void *ud)
+    ud = CuteMixin._memoryOf(ud, None, True)
+    Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate29emitBeforeRenderPassRecordingEPv',
+        ud[0],
+    )
+
+  @staticmethod
+  @overload(object)
+  def emitAfterRenderPassRecording(ud: object) -> None:
+    """
+    Calls Qt's 'void QQuickWindowPrivate::emitAfterRenderPassRecording(void
+    *ud)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html
+
+    Parameters
+    ----------
+
+    ud : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickWindowPrivate::emitAfterRenderPassRecording(void *ud)
+    ud = CuteMixin._memoryOf(ud, None, True)
+    Rituals.call(
+        'ritual_ZN19QQuickWindowPrivate28emitAfterRenderPassRecordingEPv',
+        ud[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,6 +780,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   customRenderTarget = Field()
   customDeviceObjects = Field()
   graphicsConfig = Field()
+  incubationController = Field()
   beforeSynchronizingJobs = Field()
   afterSynchronizingJobs = Field()
   beforeRenderingJobs = Field()
@@ -920,6 +1111,18 @@ class QQuickWindowPrivate(QWindowPrivate):
     )
     from . import QQuickGraphicsConfiguration
     return QQuickGraphicsConfiguration._cuteInside(address, self)
+
+  @incubationController.GET
+  def _getIncubationController(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickWindowIncubationController *
+    QQuickWindowPrivate::incubationController'.
+    """
+    #  reads the data member QQuickWindowIncubationController *
+    #      QQuickWindowPrivate::incubationController
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate20incubationController',
+    )
 
   @beforeSynchronizingJobs.GET
   def _getBeforeSynchronizingJobs(self) -> QList[QRunnable]:
@@ -2581,6 +2784,33 @@ class QQuickWindowPrivate(QWindowPrivate):
     from ..QtGui import QRhiRenderTarget
     return QRhiRenderTarget._cuteAt(address)
 
+  @overload(object)
+  def runAndClearJobs(self, jobs: object) -> None:
+    """
+    Calls Qt's 'void QQuickWindowPrivate::runAndClearJobs(QList<QRunnable *>
+    *jobs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowprivate.html#runAndClearJobs
+
+    Parameters
+    ----------
+
+    jobs : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickWindowPrivate::runAndClearJobs(QList<QRunnable *> *jobs)
+    jobs = self._memoryOf(jobs, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN19QQuickWindowPrivate15runAndClearJobsEP5QListIP9QRunnabl'
+        'eE',
+        jobs[0],
+    )
+
   def openglContext(self) -> Optional[QOpenGLContext]:
     """
     Calls Qt's 'QOpenGLContext *QQuickWindowPrivate::openglContext()'.
@@ -2614,93 +2844,6 @@ class QQuickWindowPrivate(QWindowPrivate):
         "type Python has no way to take yet.")
 
   @staticmethod
-  def data_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickWindowPrivate::data_append(QQmlListProperty<QObject>
-    *a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.data_append' has no cute function yet. Qt's "
-        "'void QQuickWindowPrivate::data_append(QQmlListProperty<QObject> "
-        "*a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQuickWindowPrivate::data_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.data_at' has no cute function yet. Qt's "
-        "'QObject *QQuickWindowPrivate::data_at(QQmlListProperty<QObject> "
-        "*a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickWindowPrivate::data_clear(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.data_clear' has no cute function yet. Qt's "
-        "'void QQuickWindowPrivate::data_clear(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def data_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickWindowPrivate::data_count(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.data_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickWindowPrivate::data_count(QQmlListProperty<QObject> *a0)': "
-        "names 'QQmlListProperty<QObject>', which has no cute class yet.")
-
-  @staticmethod
-  def data_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickWindowPrivate::data_removeLast(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.data_removeLast' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickWindowPrivate::data_removeLast(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def emitAfterRenderPassRecording(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickWindowPrivate::emitAfterRenderPassRecording(void *ud)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.emitAfterRenderPassRecording' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickWindowPrivate::emitAfterRenderPassRecording(void *ud)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def emitBeforeRenderPassRecording(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickWindowPrivate::emitBeforeRenderPassRecording(void *ud)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.emitBeforeRenderPassRecording' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickWindowPrivate::emitBeforeRenderPassRecording(void *ud)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
   def findCursorItemAndHandler(*__, **_) -> Never:
     """
     Qt's 'std::pair<QQuickItem *, QQuickPointerHandler *>
@@ -2714,17 +2857,6 @@ class QQuickWindowPrivate(QWindowPrivate):
         "*> QQuickWindowPrivate::findCursorItemAndHandler(QQuickItem *item, "
         "const QPointF &localPos, const QPointF &scenePos) const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def runAndClearJobs(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickWindowPrivate::runAndClearJobs(QList<QRunnable *>
-    *jobs)': names 'QList<QRunnable *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWindowPrivate.runAndClearJobs' has no cute function yet. "
-        "Qt's 'void QQuickWindowPrivate::runAndClearJobs(QList<QRunnable *> "
-        "*jobs)': names 'QList<QRunnable *>', which has no cute class yet.")
 
   @staticmethod
   def updateEffectiveOpacity(*__, **_) -> Never:

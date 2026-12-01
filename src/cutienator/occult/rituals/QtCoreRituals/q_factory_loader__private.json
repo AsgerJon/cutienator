@@ -1,0 +1,38 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/6.12.0/QtCore/private/qfactoryloader_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QFactoryLoader7PrivateptEv": ["address", "address"],
+    "ritual_ZNK14QFactoryLoader7PrivateptEv": ["address", "address"],
+    "ritual_ZN14QFactoryLoader7PrivateC1Ev": ["address"],
+    "ritual_get_14QFactoryLoader7Private3iid": ["address", "address"],
+    "ritual_set_14QFactoryLoader7Private3iid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QFactoryLoader7Private15loadedLibraries": [
+      "address", "address"
+    ],
+    "ritual_set_14QFactoryLoader7Private15loadedLibraries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QFactoryLoader7Private6suffix": ["text", "address"],
+    "ritual_set_14QFactoryLoader7Private6suffix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QFactoryLoader7Private15extraSearchPath": [
+      "text", "address"
+    ],
+    "ritual_set_14QFactoryLoader7Private15extraSearchPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QFactoryLoader7Private2cs": ["int", "address"],
+    "ritual_set_14QFactoryLoader7Private2cs": ["nothing", "address", "int"],
+    "ritual_get_14QFactoryLoader7Private9loadHints": ["int", "address"],
+    "ritual_set_14QFactoryLoader7Private9loadHints": [
+      "nothing", "address", "int"
+    ]
+  }
+}

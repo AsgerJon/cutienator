@@ -12,8 +12,14 @@ QTableWidgetPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+
+from ..occult import Rituals
+from ..QtCore import Qt
 from . import QTableViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,20 +41,23 @@ class QTableWidgetPrivate(QTableViewPrivate):
 
   Every function of Qt's QTableWidgetPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'clearConnections',
-  'sort'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'sort'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QTableWidgetPrivate that Python can read are attributes, 1
+  in all: 'supportedDragActions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QTableWidget *QTableWidgetPrivate::q_func() const': takes in
     Python what 'QTableWidget *QTableWidgetPrivate::q_func()' takes.
+  - Qt's 'writes the data member std::optional<Qt::DropActions>
+    QTableWidgetPrivate::supportedDragActions': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  11 of the 15 functions Qt declares: 10 leans on 'QTableModel; 1 leans on
-  'QAbstractItemViewPrivate.
+  10 of the 15 functions Qt declares: 10 leans on 'QTableModel.
 
   What to expect
   --------------
@@ -62,7 +71,7 @@ class QTableWidgetPrivate(QTableViewPrivate):
     is as in C++.
   - Python never removes the C++ QTableWidgetPrivate.
   - Each name of Qt's QTableWidgetPrivate that has no cute function yet,
-    '__init__', 'dataChanged', 'emitCurrentItemChanged', 'emitItemActivated',
+    'dataChanged', 'emitCurrentItemChanged', 'emitItemActivated',
     'emitItemChanged', 'emitItemClicked', 'emitItemDoubleClicked',
     'emitItemEntered', 'emitItemPressed', 'setup', 'tableModel', holds a
     function that raises 'NotImplementedError', and its docstring says why.
@@ -90,12 +99,34 @@ class QTableWidgetPrivate(QTableViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTableWidgetPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  supportedDragActions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @supportedDragActions.GET
+  def _getSupportedDragActions(self) -> Optional[Qt.DropActions]:
+    """
+    Reads Qt's data member 'std::optional<Qt::DropActions>
+    QTableWidgetPrivate::supportedDragActions'.
+    """
+    #  reads the data member std::optional<Qt::DropActions>
+    #      QTableWidgetPrivate::supportedDragActions
+    address = self.uglySide.call(
+        'ritual_get_19QTableWidgetPrivate20supportedDragActions',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return Qt.DropActions(found)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,20 +144,20 @@ class QTableWidgetPrivate(QTableViewPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTableWidgetPrivate::QTableWidgetPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QTableWidgetPrivate::QTableWidgetPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtablewidgetprivate.html#QTableWidgetPrivate
     """
-    raise NotImplementedError(
-        "'QTableWidgetPrivate.__init__' has no cute function yet. Qt's "
-        "'QTableWidgetPrivate::QTableWidgetPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QTableWidgetPrivate::QTableWidgetPrivate()
+    self._noteCreation(QTableWidgetPrivate, lambda: Rituals.call(
+        'ritual_ZN19QTableWidgetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -342,12 +342,13 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(QDBus.CallMode, str)
   @overload(QDBus.CallMode, str, QList[QVariant])
   def internalConstCall(
       self,
       mode: QDBus.CallMode,
       method: str,
-      args: QList[QVariant],
+      args: Optional[QList[QVariant]] = None,
   ) -> QDBusMessage:
     """
     Calls Qt's 'QDBusMessage
@@ -366,10 +367,11 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     method : str
       Passed on as it is: a QString is made of it for the call.
 
-    args : QList[QVariant]
+    args : Optional[QList[QVariant]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QVariant]()' is then passed on.
 
     Returns
     -------
@@ -379,6 +381,9 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     """
     #  QDBusMessage QDBusAbstractInterface::internalConstCall(QDBus::CallMode
     #      mode, const QString &method, const QList<QVariant> &args) const
+    if args is None:
+      from ..QtCore import QVariant
+      args = QList[QVariant]()
     address = self.uglySide.call(
         'ritual_ZNK22QDBusAbstractInterface17internalConstCallEN5QDBus8Call'
         'ModeERK7QStringRK5QListI8QVariantE',

@@ -13,13 +13,15 @@ QSoundEffectPrivateSynchronous binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QIODevice
 from . import QAudio, QSoundEffect, QSoundEffectPrivate
@@ -28,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QUrl
-  from . import QAudioDevice, QSampleCache
+  from . import QAudioDevice, QAudioSink, QSampleCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -57,8 +59,8 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   -----------
 
   Every function of Qt's QSoundEffectPrivateSynchronous that has a ritual and
-  that Python can call so far, 25 names in all: 'writeData', 'size',
-  'bytesAvailable', 'isSequential', 'atEnd', 'setLoopsRemaining',
+  that Python can call so far, 26 names in all: 'readData', 'writeData',
+  'size', 'bytesAvailable', 'isSequential', 'atEnd', 'setLoopsRemaining',
   'setStatus', 'setPlaying', 'updateAudioOutput', 'decoderError',
   'loopCount', 'setLoopCount', 'loopsRemaining', 'volume', 'setVolume',
   'muted', 'setMuted', 'play', 'stop', 'playing', 'setAudioDevice',
@@ -75,9 +77,6 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   - Qt's 'QSoundEffectPrivateSynchronous::~QSoundEffectPrivateSynchronous()':
     the destructor: Python never removes a C++
     QSoundEffectPrivateSynchronous.
-  - Qt's 'qint64 QSoundEffectPrivateSynchronous::readData(char *data, qint64
-    len)': takes the address of numbers Qt writes, 'char', and Python cannot
-    know how many Qt writes there.
   - Qt's 'void QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr
     a0)': takes a type Python has no way to hand over yet.
 
@@ -99,6 +98,213 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     function yet, 'sampleReady', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QSoundEffectPrivateSynchronous, each a
+  #  class in here as in C++.
+
+  class AudioSinkDeleter(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSoundEffectPrivateSynchronous::AudioSinkDeleter: a
+    plain Python object standing in front of one C++
+    QSoundEffectPrivateSynchronous::AudioSinkDeleter.
+
+    C++ hands a QSoundEffectPrivateSynchronous::AudioSinkDeleter around as a
+    copy, so every C++ QSoundEffectPrivateSynchronous::AudioSinkDeleter
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QSoundEffectPrivateSynchronous::AudioSinkDeleter
+    that has a ritual and that Python can call so far, 1 name in all:
+    '__call__'. It can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QSoundEffectPrivateSynchronous::AudioSinkDeleter::~AudioSinkDeleter(
+      )': the destructor: Python removes its C++
+      QSoundEffectPrivateSynchronous::AudioSinkDeleter by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSoundEffectPrivateSynchronous::AudioSinkDeleter is created at
+      the first use, not by
+      'QSoundEffectPrivateSynchronous::AudioSinkDeleter(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSoundEffectPrivateSynchronous::AudioSinkDeleter
+      back gives a copy the ritual made for Python, in a new cute
+      QSoundEffectPrivateSynchronous::AudioSinkDeleter.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QAudioSink = WAIT['QAudioSink']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSoundEffectPrivateSynchronous::AudioSinkDeleter'
+
+    #  Qt's '~QSoundEffectPrivateSynchronous::AudioSinkDeleter()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QSoundEffectPrivateSynchronous::AudioSinkDeleter behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AudioSinkDeleter:
+      """
+      Gives a new QSoundEffectPrivateSynchronous::AudioSinkDeleter made by
+      Qt's copy constructor: a C++
+      QSoundEffectPrivateSynchronous::AudioSinkDeleter of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSoundEffectPrivateSynchronous.AudioSinkDeleter(self)
+
+    def __deepcopy__(self, memo: dict) -> AudioSinkDeleter:
+      """As '__copy__': C++ copies a QSoundEffectPrivateSynchronous::AudioSinkDeleter whole."""
+      return QSoundEffectPrivateSynchronous.AudioSinkDeleter(self)
+
+    @overload(QAudioSink)
+    @overload(NoneType)
+    def __call__(self, sink: Optional[QAudioSink]) -> None:
+      """
+      Calls Qt's 'void
+      QSoundEffectPrivateSynchronous::AudioSinkDeleter::operator()(QAudioSink
+      *sink) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsoundeffectprivatesynchronous-audiosinkdeleter.html
+
+      Parameters
+      ----------
+
+      sink : Optional[QAudioSink]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void QSoundEffectPrivateSynchronous::AudioSinkDeleter::operator()(
+      #      QAudioSink *sink) const
+      self.uglySide.call(
+          'ritual_ZNK30QSoundEffectPrivateSynchronous16AudioSinkDeleterclEP'
+          '10QAudioSink',
+          self._addressOf(sink),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSoundEffectPrivateSynchronous::AudioSinkDeleter::AudioSinkDeleter()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsoundeffectprivatesynchronous-audiosinkdeleter.html
+      """
+      #  QSoundEffectPrivateSynchronous::AudioSinkDeleter::AudioSinkDeleter()
+      self._noteCreation(
+          QSoundEffectPrivateSynchronous.AudioSinkDeleter, lambda: Rituals.call(
+              'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC'
+              '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSoundEffectPrivateSynchronous.AudioSinkDeleter,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSoundEffectPrivateSynchronous::AudioSinkDeleter::AudioSinkDeleter(
+      const QSoundEffectPrivateSynchronous::AudioSinkDeleter &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsoundeffectprivatesynchronous-audiosinkdeleter.html
+
+      Parameters
+      ----------
+
+      other : QSoundEffectPrivateSynchronous.AudioSinkDeleter
+        Passed on as a value: Qt reads the C++
+        QSoundEffectPrivateSynchronous::AudioSinkDeleter, which stays
+        Python's own.
+      """
+      #  QSoundEffectPrivateSynchronous::AudioSinkDeleter::
+      #      AudioSinkDeleter(const
+      #      QSoundEffectPrivateSynchronous::AudioSinkDeleter &other)
+      self._noteCreation(
+          QSoundEffectPrivateSynchronous.AudioSinkDeleter, lambda: Rituals.call(
+              'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC'
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,6 +1104,36 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object, int)
+  def readData(self, data: object, len: int) -> int:
+    """
+    Calls Qt's 'qint64 QSoundEffectPrivateSynchronous::readData(char *data,
+    qint64 len)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsoundeffectprivatesynchronous.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    len : int
+      Passed on as it is.
+    """
+    #  qint64 QSoundEffectPrivateSynchronous::readData(char *data, qint64
+    #      len)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN30QSoundEffectPrivateSynchronous8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN30QSoundEffectPrivateSynchronous8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], len)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

@@ -46,11 +46,11 @@ class QHistoryState(QAbstractState):
   -----------
 
   Every function of Qt's QHistoryState that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'defaultTransition',
+  call so far, 15 names in all: 'metaObject', 'tr', 'defaultTransition',
   'setDefaultTransition', 'defaultState', 'setDefaultState', 'historyType',
   'setHistoryType', 'defaultTransitionChanged', 'defaultStateChanged',
-  'historyTypeChanged', 'onEntry', 'onExit', 'event'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'historyTypeChanged', 'onEntry', 'onExit', 'event', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,15 +62,15 @@ class QHistoryState(QAbstractState):
   - Qt's 'QHistoryState::~QHistoryState()': the destructor: Python never
     removes a C++ QHistoryState.
   - Qt's 'QBindable<QAbstractTransition *>
-    QHistoryState::bindableDefaultTransition()': gives a type Python has no
-    way to take yet.
+    QHistoryState::bindableDefaultTransition()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractTransition *>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QHistoryState::HistoryType>
-    QHistoryState::bindableHistoryType()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QHistoryStatePrivate *QHistoryState::d_func()': gives
-    'QHistoryStatePrivate', which has no cute class yet.
-  - Qt's 'const QHistoryStatePrivate *QHistoryState::d_func() const': gives
-    'QHistoryStatePrivate', which has no cute class yet.
+    QHistoryState::bindableHistoryType()': gives a binding of Qt's
+    properties, 'QBindable<QHistoryState::HistoryType>', which has no cute
+    class: the property is read and written by its own getter and setter.
+  - Qt's 'const QHistoryStatePrivate *QHistoryState::d_func() const': takes
+    in Python what 'QHistoryStatePrivate *QHistoryState::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -162,6 +162,12 @@ class QHistoryState(QAbstractState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHistoryState'
+  #  The signals Qt declares in QHistoryState, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'defaultTransitionChanged', 'defaultStateChanged',
+      'historyTypeChanged',
+  )
 
   #  What C++ makes a QHistoryState of, unasked, where a QHistoryState is
   #  taken: the one argument of each constructor Qt does not declare
@@ -519,28 +525,50 @@ class QHistoryState(QAbstractState):
       ritual = 'ritual_own_ZN13QHistoryState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QHistoryStatePrivate *QHistoryState::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhistorystate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QHistoryStatePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QHistoryStatePrivate *QHistoryState::d_func()
+    return self.uglySide.call('ritual_ZN13QHistoryState6d_funcEv')
+
   @staticmethod
   def bindableDefaultTransition(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractTransition *>
-    QHistoryState::bindableDefaultTransition()': gives a type Python has no
-    way to take yet.
+    QHistoryState::bindableDefaultTransition()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractTransition *>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QHistoryState.bindableDefaultTransition' has no cute function "
         "yet. Qt's 'QBindable<QAbstractTransition *> "
-        "QHistoryState::bindableDefaultTransition()': gives a type Python "
-        "has no way to take yet.")
+        "QHistoryState::bindableDefaultTransition()': gives a binding of "
+        "Qt's properties, 'QBindable<QAbstractTransition *>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableHistoryType(*__, **_) -> Never:
     """
     Qt's 'QBindable<QHistoryState::HistoryType>
-    QHistoryState::bindableHistoryType()': gives a type Python has no way to
-    take yet.
+    QHistoryState::bindableHistoryType()': gives a binding of Qt's
+    properties, 'QBindable<QHistoryState::HistoryType>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QHistoryState.bindableHistoryType' has no cute function yet. Qt's "
         "'QBindable<QHistoryState::HistoryType> "
-        "QHistoryState::bindableHistoryType()': gives a type Python has no "
-        "way to take yet.")
+        "QHistoryState::bindableHistoryType()': gives a binding of Qt's "
+        "properties, 'QBindable<QHistoryState::HistoryType>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

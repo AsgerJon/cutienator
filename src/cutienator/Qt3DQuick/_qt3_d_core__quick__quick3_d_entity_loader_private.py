@@ -21,11 +21,19 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtQml import QQmlComponent
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from ..QtCore import QUrl
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,7 +54,8 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
   -----------
 
   Every function of Qt's Qt3DCore::Quick::Quick3DEntityLoaderPrivate that has
-  a ritual and that Python can call so far, 3 names in all: 'q_func',
+  a ritual and that Python can call so far, 7 names in all: 'q_func',
+  'clear', 'loadFromSource', 'loadComponent', '_q_componentStatusChanged',
   'setStatus', 'get'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's Qt3DCore::Quick::Quick3DEntityLoaderPrivate that
   Python can read are attributes, 6 in all: 'm_source', 'm_context',
@@ -61,13 +70,6 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     Python what 'Quick3DEntityLoader
     *Qt3DCore::Quick::Quick3DEntityLoaderPrivate::q_func()' takes.
 
-  What has no ritual
-  ------------------
-
-  5 of the 10 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'Qt3DCore.
-
   What to expect
   --------------
 
@@ -79,10 +81,6 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::Quick::Quick3DEntityLoaderPrivate.
-  - Each name of Qt's Qt3DCore::Quick::Quick3DEntityLoaderPrivate that has no
-    cute function yet, '_q_componentStatusChanged', 'clear', 'loadComponent',
-    'loadFromSource', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,7 +205,6 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
         'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_componen'
         't',
     )
-    from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
 
   @m_sourceComponent.GET
@@ -222,7 +219,6 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
         'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceCo'
         'mponent',
     )
-    from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
 
   @m_entity.GET
@@ -295,7 +291,6 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component'. Anything but
     what the member holds is refused with 'TypeException'.
     """
-    from ..QtQml import QQmlComponent
     if not isinstance(value, (QQmlComponent, NoneType)):
       raise TypeException('m_component', value, QQmlComponent, NoneType)
     #  writes the data member QQmlComponent *
@@ -313,7 +308,6 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent'. Anything
     but what the member holds is refused with 'TypeException'.
     """
-    from ..QtQml import QQmlComponent
     if not isinstance(value, (QQmlComponent, NoneType)):
       raise TypeException(
           'm_sourceComponent', value, QQmlComponent, NoneType)
@@ -457,81 +451,102 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
     )
     return Qt3DCore.Quick.Quick3DEntityLoader._cuteAt(address)
 
-  @staticmethod
-  def _q_componentStatusChanged(*__, **_) -> Never:
+  def clear(self) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::clear()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-quick3dentityloaderprivate.html
+    """
+    #  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::clear()
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate5clearEv',
+    )
+
+  def loadFromSource(self) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadFromSource()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-quick3dentityloaderprivate.html
+    """
+    #  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadFromSource()
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate14loadFromSour'
+        'ceEv',
+    )
+
+  @overload(QUrl)
+  def loadComponent(self, source: QUrl) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(const QUrl
+    &source)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-quick3dentityloaderprivate.html
+
+    Parameters
+    ----------
+
+    source : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+    """
+    #  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(const
+    #      QUrl &source)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponen'
+        'tERK4QUrl',
+        self._valueOf(source),
+    )
+
+  @overload(QQmlComponent)
+  @overload(NoneType)
+  def loadComponent(self, component: Optional[QQmlComponent]) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(QQmlComponent
+    *component)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-quick3dentityloaderprivate.html
+
+    Parameters
+    ----------
+
+    component : Optional[QQmlComponent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(
+    #      QQmlComponent *component)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponen'
+        'tEP13QQmlComponent',
+        self._addressOf(component),
+    )
+
+  @overload(QQmlComponent.Status)
+  def _q_componentStatusChanged(self, status: QQmlComponent.Status) -> None:
+    """
+    Calls Qt's 'void
     Qt3DCore::Quick::Quick3DEntityLoaderPrivate::_q_componentStatusChanged(
-    QQmlComponent::Status status)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier '_q_findQmlOwner'.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.Quick.Quick3DEntityLoaderPrivate._q_componentStatusChange"
-        "d' has no cute function yet. Qt's 'void "
-        "Qt3DCore::Quick::Quick3DEntityLoaderPrivate::_q_componentStatusChan"
-        "ged(QQmlComponent::Status status)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier '_q_findQmlOwner'.")
+    QQmlComponent::Status status)'.
 
-  @staticmethod
-  def clear(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::clear()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'Quick3DEntityLoaderIncubator'.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.Quick.Quick3DEntityLoaderPrivate.clear' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DCore::Quick::Quick3DEntityLoaderPrivate::clear()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'Quick3DEntityLoaderIncubator'.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-quick3dentityloaderprivate.html
 
-  @staticmethod
-  def loadComponent(*__, **_) -> Never:
-    """
-    - Qt's 'void
-      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(const QUrl
-      &source)': Qt's library has no name for it, and its code in Qt's source
-      does not compile apart from its file: use of undeclared identifier
-      '_q_findQmlOwner'.
-    - Qt's 'void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(
-      QQmlComponent *component)': leans on
-      'Qt3DCore::Quick::Quick3DEntityLoaderPrivate::
-      _q_componentStatusChanged(QQmlComponent::Status)', which Qt's source
-      does not mark for use from outside Qt and has no code for that could be
-      taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.Quick.Quick3DEntityLoaderPrivate.loadComponent' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(const "
-        "QUrl &source)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier '_q_findQmlOwner'. Qt's 'void "
-        "Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(QQmlComp"
-        "onent *component)': leans on "
-        "'Qt3DCore::Quick::Quick3DEntityLoaderPrivate::_q_componentStatusCha"
-        "nged(QQmlComponent::Status)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def loadFromSource(*__, **_) -> Never:
+    status : QQmlComponent.Status
+      Passed on as its number.
     """
-    Qt's 'void
-    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadFromSource()': leans on
-    'Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(QUrl
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.Quick.Quick3DEntityLoaderPrivate.loadFromSource' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadFromSource()': "
-        "leans on "
-        "'Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(QUrl "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::
+    #      _q_componentStatusChanged(QQmlComponent::Status status)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate25_q_component'
+        'StatusChangedEN13QQmlComponent6StatusE',
+        status.value,
+    )

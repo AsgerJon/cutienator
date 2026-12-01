@@ -14,11 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMetaObject, QObject
 
@@ -74,13 +76,13 @@ class QQuick3DRenderStats(QObject):
   'lastCompletedGpuTimeChanged', 'onFrameSwapped', 'timestamp',
   'processRhiContextStats', 'notifyRhiContextStats'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DRenderStats that Python can read are attributes, 17 in all:
+  QQuick3DRenderStats that Python can read are attributes, 19 in all:
   'm_frameTimer', 'm_frameCount', 'm_secTimer', 'm_notifyTimer',
   'm_renderStartTime', 'm_renderPrepareStartTime', 'm_syncStartTime',
-  'm_internalMaxFrameTime', 'm_maxFrameTime', 'm_fps', 'm_contextStats',
-  'm_extendedDataCollectionEnabled', 'm_layer', 'm_frameSwappedConnection',
-  'm_window', 'm_renderingThisFrame', 'm_graphicsApiName'; see the section
-  'NAMESPACE'.
+  'm_internalMaxFrameTime', 'm_maxFrameTime', 'm_fps', 'm_results',
+  'm_notifiedResults', 'm_contextStats', 'm_extendedDataCollectionEnabled',
+  'm_layer', 'm_frameSwappedConnection', 'm_window', 'm_renderingThisFrame',
+  'm_graphicsApiName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +114,668 @@ class QQuick3DRenderStats(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QQuick3DRenderStats, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DRenderStats::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  #  The classes Qt writes inside QQuick3DRenderStats, each a class in here
+  #  as in C++.
+
+  class Results(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DRenderStats::Results: a plain Python object
+    standing in front of one C++ QQuick3DRenderStats::Results.
+
+    C++ hands a QQuick3DRenderStats::Results around as a copy, so every C++
+    QQuick3DRenderStats::Results behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DRenderStats::Results yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DRenderStats::Results that Python can read are attributes, 17 in
+    all: 'frameTime', 'renderTime', 'renderPrepareTime', 'syncTime',
+    'lastCompletedGpuTime', 'drawCallCount', 'drawVertexCount',
+    'imageDataSize', 'meshDataSize', 'renderPassCount', 'renderPassDetails',
+    'textureDetails', 'meshDetails', 'pipelineCount',
+    'materialGenerationTime', 'effectGenerationTime', 'rhiStats'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DRenderStats::Results::~Results()': the destructor: Python
+      removes its C++ QQuick3DRenderStats::Results by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DRenderStats::Results is created at the first use, not
+      by 'QQuick3DRenderStats::Results(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DRenderStats::Results back gives a copy the
+      ritual made for Python, in a new cute QQuick3DRenderStats::Results.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DRenderStats::Results'
+
+    #  Qt's '~QQuick3DRenderStats::Results()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuick3DRenderStats::Results behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN19QQuick3DRenderStats7ResultsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DRenderStats::Results, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    frameTime = Field()
+    renderTime = Field()
+    renderPrepareTime = Field()
+    syncTime = Field()
+    lastCompletedGpuTime = Field()
+    drawCallCount = Field()
+    drawVertexCount = Field()
+    imageDataSize = Field()
+    meshDataSize = Field()
+    renderPassCount = Field()
+    renderPassDetails = Field()
+    textureDetails = Field()
+    meshDetails = Field()
+    pipelineCount = Field()
+    materialGenerationTime = Field()
+    effectGenerationTime = Field()
+    rhiStats = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @frameTime.GET
+    def _getFrameTime(self) -> float:
+      """
+      Reads Qt's data member 'float QQuick3DRenderStats::Results::frameTime'.
+      """
+      #  reads the data member float QQuick3DRenderStats::Results::frameTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results9frameTime',
+      )
+
+    @renderTime.GET
+    def _getRenderTime(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DRenderStats::Results::renderTime'.
+      """
+      #  reads the data member float QQuick3DRenderStats::Results::renderTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results10renderTime',
+      )
+
+    @renderPrepareTime.GET
+    def _getRenderPrepareTime(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DRenderStats::Results::renderPrepareTime'.
+      """
+      #  reads the data member float
+      #      QQuick3DRenderStats::Results::renderPrepareTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results17renderPrepareTime',
+      )
+
+    @syncTime.GET
+    def _getSyncTime(self) -> float:
+      """
+      Reads Qt's data member 'float QQuick3DRenderStats::Results::syncTime'.
+      """
+      #  reads the data member float QQuick3DRenderStats::Results::syncTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results8syncTime',
+      )
+
+    @lastCompletedGpuTime.GET
+    def _getLastCompletedGpuTime(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DRenderStats::Results::lastCompletedGpuTime'.
+      """
+      #  reads the data member float
+      #      QQuick3DRenderStats::Results::lastCompletedGpuTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results20lastCompletedGpuTime',
+      )
+
+    @drawCallCount.GET
+    def _getDrawCallCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QQuick3DRenderStats::Results::drawCallCount'.
+      """
+      #  reads the data member quint64
+      #      QQuick3DRenderStats::Results::drawCallCount
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results13drawCallCount',
+      )
+
+    @drawVertexCount.GET
+    def _getDrawVertexCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QQuick3DRenderStats::Results::drawVertexCount'.
+      """
+      #  reads the data member quint64
+      #      QQuick3DRenderStats::Results::drawVertexCount
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results15drawVertexCount',
+      )
+
+    @imageDataSize.GET
+    def _getImageDataSize(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QQuick3DRenderStats::Results::imageDataSize'.
+      """
+      #  reads the data member quint64
+      #      QQuick3DRenderStats::Results::imageDataSize
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results13imageDataSize',
+      )
+
+    @meshDataSize.GET
+    def _getMeshDataSize(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QQuick3DRenderStats::Results::meshDataSize'.
+      """
+      #  reads the data member quint64
+      #      QQuick3DRenderStats::Results::meshDataSize
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results12meshDataSize',
+      )
+
+    @renderPassCount.GET
+    def _getRenderPassCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DRenderStats::Results::renderPassCount'.
+      """
+      #  reads the data member int
+      #      QQuick3DRenderStats::Results::renderPassCount
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results15renderPassCount',
+      )
+
+    @renderPassDetails.GET
+    def _getRenderPassDetails(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQuick3DRenderStats::Results::renderPassDetails'.
+      """
+      #  reads the data member QString
+      #      QQuick3DRenderStats::Results::renderPassDetails
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results17renderPassDetails',
+      )
+
+    @textureDetails.GET
+    def _getTextureDetails(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQuick3DRenderStats::Results::textureDetails'.
+      """
+      #  reads the data member QString
+      #      QQuick3DRenderStats::Results::textureDetails
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results14textureDetails',
+      )
+
+    @meshDetails.GET
+    def _getMeshDetails(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQuick3DRenderStats::Results::meshDetails'.
+      """
+      #  reads the data member QString
+      #      QQuick3DRenderStats::Results::meshDetails
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results11meshDetails',
+      )
+
+    @pipelineCount.GET
+    def _getPipelineCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DRenderStats::Results::pipelineCount'.
+      """
+      #  reads the data member int
+      #      QQuick3DRenderStats::Results::pipelineCount
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results13pipelineCount',
+      )
+
+    @materialGenerationTime.GET
+    def _getMaterialGenerationTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QQuick3DRenderStats::Results::materialGenerationTime'.
+      """
+      #  reads the data member qint64
+      #      QQuick3DRenderStats::Results::materialGenerationTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results22materialGenerationTime',
+      )
+
+    @effectGenerationTime.GET
+    def _getEffectGenerationTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QQuick3DRenderStats::Results::effectGenerationTime'.
+      """
+      #  reads the data member qint64
+      #      QQuick3DRenderStats::Results::effectGenerationTime
+      return self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results20effectGenerationTime',
+      )
+
+    @rhiStats.GET
+    def _getRhiStats(self) -> QRhiStats:
+      """
+      Reads Qt's data member 'QRhiStats
+      QQuick3DRenderStats::Results::rhiStats' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQuick3DRenderStats::Results. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QRhiStats
+      #      QQuick3DRenderStats::Results::rhiStats
+      address = self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results8rhiStats',
+      )
+      from ..QtGui import QRhiStats
+      return QRhiStats._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @frameTime.SET
+    def _setFrameTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DRenderStats::Results::frameTime'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('frameTime', value, int, float)
+      #  writes the data member float QQuick3DRenderStats::Results::frameTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results9frameTime', value,
+      )
+
+    @renderTime.SET
+    def _setRenderTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DRenderStats::Results::renderTime'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('renderTime', value, int, float)
+      #  writes the data member float
+      #      QQuick3DRenderStats::Results::renderTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results10renderTime', value,
+      )
+
+    @renderPrepareTime.SET
+    def _setRenderPrepareTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DRenderStats::Results::renderPrepareTime'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('renderPrepareTime', value, int, float)
+      #  writes the data member float
+      #      QQuick3DRenderStats::Results::renderPrepareTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results17renderPrepareTime',
+          value,
+      )
+
+    @syncTime.SET
+    def _setSyncTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuick3DRenderStats::Results::syncTime'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('syncTime', value, int, float)
+      #  writes the data member float QQuick3DRenderStats::Results::syncTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results8syncTime', value,
+      )
+
+    @lastCompletedGpuTime.SET
+    def _setLastCompletedGpuTime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DRenderStats::Results::lastCompletedGpuTime'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('lastCompletedGpuTime', value, int, float)
+      #  writes the data member float
+      #      QQuick3DRenderStats::Results::lastCompletedGpuTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results20lastCompletedGpuTime',
+          value,
+      )
+
+    @drawCallCount.SET
+    def _setDrawCallCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QQuick3DRenderStats::Results::drawCallCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('drawCallCount', value, int)
+      #  writes the data member quint64
+      #      QQuick3DRenderStats::Results::drawCallCount
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results13drawCallCount', value,
+      )
+
+    @drawVertexCount.SET
+    def _setDrawVertexCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QQuick3DRenderStats::Results::drawVertexCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('drawVertexCount', value, int)
+      #  writes the data member quint64
+      #      QQuick3DRenderStats::Results::drawVertexCount
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results15drawVertexCount', value,
+      )
+
+    @imageDataSize.SET
+    def _setImageDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QQuick3DRenderStats::Results::imageDataSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('imageDataSize', value, int)
+      #  writes the data member quint64
+      #      QQuick3DRenderStats::Results::imageDataSize
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results13imageDataSize', value,
+      )
+
+    @meshDataSize.SET
+    def _setMeshDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QQuick3DRenderStats::Results::meshDataSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('meshDataSize', value, int)
+      #  writes the data member quint64
+      #      QQuick3DRenderStats::Results::meshDataSize
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results12meshDataSize', value,
+      )
+
+    @renderPassCount.SET
+    def _setRenderPassCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DRenderStats::Results::renderPassCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('renderPassCount', value, int)
+      #  writes the data member int
+      #      QQuick3DRenderStats::Results::renderPassCount
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results15renderPassCount', value,
+      )
+
+    @renderPassDetails.SET
+    def _setRenderPassDetails(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQuick3DRenderStats::Results::renderPassDetails'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('renderPassDetails', value, str)
+      #  writes the data member QString
+      #      QQuick3DRenderStats::Results::renderPassDetails
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results17renderPassDetails',
+          value,
+      )
+
+    @textureDetails.SET
+    def _setTextureDetails(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQuick3DRenderStats::Results::textureDetails'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('textureDetails', value, str)
+      #  writes the data member QString
+      #      QQuick3DRenderStats::Results::textureDetails
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results14textureDetails', value,
+      )
+
+    @meshDetails.SET
+    def _setMeshDetails(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQuick3DRenderStats::Results::meshDetails'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('meshDetails', value, str)
+      #  writes the data member QString
+      #      QQuick3DRenderStats::Results::meshDetails
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results11meshDetails', value,
+      )
+
+    @pipelineCount.SET
+    def _setPipelineCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DRenderStats::Results::pipelineCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pipelineCount', value, int)
+      #  writes the data member int
+      #      QQuick3DRenderStats::Results::pipelineCount
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results13pipelineCount', value,
+      )
+
+    @materialGenerationTime.SET
+    def _setMaterialGenerationTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QQuick3DRenderStats::Results::materialGenerationTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('materialGenerationTime', value, int)
+      #  writes the data member qint64
+      #      QQuick3DRenderStats::Results::materialGenerationTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results22materialGenerationTime',
+          value,
+      )
+
+    @effectGenerationTime.SET
+    def _setEffectGenerationTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QQuick3DRenderStats::Results::effectGenerationTime'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('effectGenerationTime', value, int)
+      #  writes the data member qint64
+      #      QQuick3DRenderStats::Results::effectGenerationTime
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results20effectGenerationTime',
+          value,
+      )
+
+    @rhiStats.SET
+    def _setRhiStats(self, value: QRhiStats) -> None:
+      """
+      Writes Qt's data member 'QRhiStats
+      QQuick3DRenderStats::Results::rhiStats'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiStats
+      if not isinstance(value, QRhiStats):
+        raise TypeException('rhiStats', value, QRhiStats)
+      #  writes the data member QRhiStats
+      #      QQuick3DRenderStats::Results::rhiStats
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results8rhiStats',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Results:
+      """
+      Gives a new QQuick3DRenderStats::Results made by Qt's copy constructor:
+      a C++ QQuick3DRenderStats::Results of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuick3DRenderStats.Results(self)
+
+    def __deepcopy__(self, memo: dict) -> Results:
+      """As '__copy__': C++ copies a QQuick3DRenderStats::Results whole."""
+      return QQuick3DRenderStats.Results(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DRenderStats::Results::Results()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3drenderstats-results.html#Results
+      """
+      #  QQuick3DRenderStats::Results::Results()
+      self._noteCreation(QQuick3DRenderStats.Results, lambda: Rituals.call(
+          'ritual_ZN19QQuick3DRenderStats7ResultsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DRenderStats.Results) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DRenderStats::Results::Results(const
+      QQuick3DRenderStats::Results &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3drenderstats-results.html#Results
+
+      Parameters
+      ----------
+
+      other : QQuick3DRenderStats.Results
+        Passed on as a value: Qt reads the C++ QQuick3DRenderStats::Results,
+        which stays Python's own.
+      """
+      #  QQuick3DRenderStats::Results::Results(const
+      #      QQuick3DRenderStats::Results &other)
+      self._noteCreation(QQuick3DRenderStats.Results, lambda: Rituals.call(
+          'ritual_ZN19QQuick3DRenderStats7ResultsC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +831,21 @@ class QQuick3DRenderStats(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DRenderStats'
+  #  The signals Qt declares in QQuick3DRenderStats, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'fpsChanged', 'frameTimeChanged', 'renderTimeChanged',
+      'syncTimeChanged', 'maxFrameTimeChanged',
+      'extendedDataCollectionEnabledChanged', 'drawCallCountChanged',
+      'drawVertexCountChanged', 'imageDataSizeChanged',
+      'meshDataSizeChanged', 'renderPassCountChanged',
+      'renderPassDetailsChanged', 'textureDetailsChanged',
+      'meshDetailsChanged', 'pipelineCountChanged',
+      'materialGenerationTimeChanged', 'effectGenerationTimeChanged',
+      'pipelineCreationTimeChanged', 'vmemAllocCountChanged',
+      'vmemUsedBytesChanged', 'graphicsApiNameChanged',
+      'lastCompletedGpuTimeChanged',
+  )
 
   #  What C++ makes a QQuick3DRenderStats of, unasked, where a
   #  QQuick3DRenderStats is taken: the one argument of each constructor Qt
@@ -194,6 +873,8 @@ class QQuick3DRenderStats(QObject):
   m_internalMaxFrameTime = Field()
   m_maxFrameTime = Field()
   m_fps = Field()
+  m_results = Field()
+  m_notifiedResults = Field()
   m_contextStats = Field()
   m_extendedDataCollectionEnabled = Field()
   m_layer = Field()
@@ -312,6 +993,34 @@ class QQuick3DRenderStats(QObject):
     """
     #  reads the data member int QQuick3DRenderStats::m_fps
     return self.uglySide.call('ritual_get_19QQuick3DRenderStats5m_fps')
+
+  @m_results.GET
+  def _getM_results(self) -> Results:
+    """
+    Reads Qt's data member 'QQuick3DRenderStats::Results
+    QQuick3DRenderStats::m_results' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DRenderStats. It keeps this object alive while it is held.
+    """
+    #  reads the data member Results QQuick3DRenderStats::m_results
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats9m_results',
+    )
+    return QQuick3DRenderStats.Results._cuteInside(address, self)
+
+  @m_notifiedResults.GET
+  def _getM_notifiedResults(self) -> Results:
+    """
+    Reads Qt's data member 'QQuick3DRenderStats::Results
+    QQuick3DRenderStats::m_notifiedResults' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DRenderStats. It keeps this object alive while it is held.
+    """
+    #  reads the data member Results QQuick3DRenderStats::m_notifiedResults
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats17m_notifiedResults',
+    )
+    return QQuick3DRenderStats.Results._cuteInside(address, self)
 
   @m_contextStats.GET
   def _getM_contextStats(self) -> Optional[QSSGRhiContextStats]:
@@ -851,6 +1560,36 @@ class QQuick3DRenderStats(QObject):
       raise TypeException('m_fps', value, int)
     #  writes the data member int QQuick3DRenderStats::m_fps
     self.uglySide.call('ritual_set_19QQuick3DRenderStats5m_fps', value)
+
+  @m_results.SET
+  def _setM_results(self, value: Results) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderStats::Results
+    QQuick3DRenderStats::m_results'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderStats.Results):
+      raise TypeException('m_results', value, QQuick3DRenderStats.Results)
+    #  writes the data member Results QQuick3DRenderStats::m_results
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats9m_results', self._valueOf(value),
+    )
+
+  @m_notifiedResults.SET
+  def _setM_notifiedResults(self, value: Results) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderStats::Results
+    QQuick3DRenderStats::m_notifiedResults'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderStats.Results):
+      raise TypeException(
+          'm_notifiedResults', value, QQuick3DRenderStats.Results)
+    #  writes the data member Results QQuick3DRenderStats::m_notifiedResults
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats17m_notifiedResults',
+        self._valueOf(value),
+    )
 
   @m_contextStats.SET
   def _setM_contextStats(self, value: QSSGRhiContextStats) -> None:

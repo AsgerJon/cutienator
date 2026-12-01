@@ -85,6 +85,9 @@ class QQmlDMObjectData(QQmlDelegateModelItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDMObjectData'
+  #  The signals Qt declares in QQmlDMObjectData, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('modelDataChanged',)
 
   #  Fallback Variables
 

@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiComputePipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QVkComputePipeline(QRhiComputePipeline):
@@ -38,18 +38,19 @@ class QVkComputePipeline(QRhiComputePipeline):
   can call so far, 2 names in all: 'destroy', 'create'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QVkComputePipeline that Python can read are
-  attributes, 2 in all: 'lastActiveFrameSlot', 'generation'; see the section
-  'NAMESPACE'.
+  attributes, 4 in all: 'layout', 'pipeline', 'lastActiveFrameSlot',
+  'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkComputePipeline::~QVkComputePipeline()': the destructor: Python
     never removes a C++ QVkComputePipeline.
-  - Qt's 'reads the data member VkPipelineLayout QVkComputePipeline::layout':
-    gives 'VkPipelineLayout', which has no cute class yet.
-  - Qt's 'reads the data member VkPipeline QVkComputePipeline::pipeline':
-    gives 'VkPipeline', which has no cute class yet.
+  - Qt's 'writes the data member VkPipelineLayout
+    QVkComputePipeline::layout': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member VkPipeline QVkComputePipeline::pipeline': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -99,6 +100,8 @@ class QVkComputePipeline(QRhiComputePipeline):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  layout = Field()
+  pipeline = Field()
   lastActiveFrameSlot = Field()
   generation = Field()
 
@@ -107,6 +110,22 @@ class QVkComputePipeline(QRhiComputePipeline):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layout.GET
+  def _getLayout(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkPipelineLayout QVkComputePipeline::layout'.
+    """
+    #  reads the data member VkPipelineLayout QVkComputePipeline::layout
+    return self.uglySide.call('ritual_get_18QVkComputePipeline6layout')
+
+  @pipeline.GET
+  def _getPipeline(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkPipeline QVkComputePipeline::pipeline'.
+    """
+    #  reads the data member VkPipeline QVkComputePipeline::pipeline
+    return self.uglySide.call('ritual_get_18QVkComputePipeline8pipeline')
 
   @lastActiveFrameSlot.GET
   def _getLastActiveFrameSlot(self) -> int:

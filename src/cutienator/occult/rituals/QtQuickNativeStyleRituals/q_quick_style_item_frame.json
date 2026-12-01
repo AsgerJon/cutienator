@@ -12,6 +12,9 @@
     ],
     "ritual_ZN20QQuickStyleItemFrame17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK20QQuickStyleItemFrame15initStyleOptionERN4QQC217QStyleOptionFrameE": [
+      "nothing", "address", "address"
     ]
   }
 }

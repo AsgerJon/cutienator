@@ -143,6 +143,9 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QExtrudedTextGeometry'
+  #  The signals Qt declares in Qt3DExtras::QExtrudedTextGeometry, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('textChanged', 'fontChanged', 'depthChanged')
 
   #  A C++ Qt3DExtras::QExtrudedTextGeometry Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one

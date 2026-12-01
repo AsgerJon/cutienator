@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class StorageBase(CuteMixin, metaclass=MetaCute):
@@ -28,8 +28,8 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::StorageBase that has a ritual and that
-  Python can call so far, 3 names in all: 'swap', '__eq__', '__ne__'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'swap', 'activeStorageVoid',
+  '__eq__', '__ne__'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,8 +39,6 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtTaskTree::StorageBase::StorageBase(const StorageCreator
     &creator)': names 'QtTaskTree::StorageBase::StorageCreator', which has no
     cute class yet.
-  - Qt's 'void *QtTaskTree::StorageBase::activeStorageVoid() const': gives
-    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -60,9 +58,6 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::StorageBase.
-  - Each name of Qt's QtTaskTree::StorageBase that has no cute function yet,
-    'activeStorageVoid', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +83,25 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def activeStorageVoid(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QtTaskTree::StorageBase::activeStorageVoid() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-storagebase.html#activeStorageVoid
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QtTaskTree::StorageBase::activeStorageVoid() const
+    return self.uglySide.call(
+        'ritual_ZNK10QtTaskTree11StorageBase17activeStorageVoidEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,14 +242,3 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree11StorageBase4swapERS0_',
         self._addressOf(other),
     )
-
-  @staticmethod
-  def activeStorageVoid(*__, **_) -> Never:
-    """
-    Qt's 'void *QtTaskTree::StorageBase::activeStorageVoid() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.StorageBase.activeStorageVoid' has no cute function "
-        "yet. Qt's 'void *QtTaskTree::StorageBase::activeStorageVoid() "
-        "const': gives 'void', which has no cute class yet.")

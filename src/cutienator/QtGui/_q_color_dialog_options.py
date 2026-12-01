@@ -11,12 +11,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
@@ -30,24 +35,23 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QColorDialogOptions that has a ritual and that
   Python can call so far, 11 names in all: 'windowTitle', 'setWindowTitle',
   'setOption', 'testOption', 'setOptions', 'options', 'customColorCount',
-  'customColor', 'setCustomColor', 'standardColor', 'setStandardColor'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'customColor', 'setCustomColor', 'standardColor', 'setStandardColor'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QColorDialogOptions that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QColorDialogOptions::QColorDialogOptions(QColorDialogOptionsPrivate
-    *dd)': names 'QColorDialogOptionsPrivate', which has no cute class yet.
   - Qt's 'QColorDialogOptions::~QColorDialogOptions()': the destructor:
     Python never removes a C++ QColorDialogOptions.
   - Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::create()':
     gives a type Python has no way to take yet.
   - Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::clone()
     const': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QColorDialogOptionsPrivate *
-    QColorDialogOptions::d': gives 'QColorDialogOptionsPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QColorDialogOptionsPrivate *
+    QColorDialogOptions::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -67,8 +71,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QColorDialogOptions.
   - Each name of Qt's QColorDialogOptions that has no cute function yet,
-    '__init__', 'clone', 'create', 'customColors', 'standardColors', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'clone', 'create', 'customColors', 'standardColors', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorDialogOptions, each a class in here as
@@ -204,12 +208,28 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorDialogOptions, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QColorDialogOptionsPrivate *
+    QColorDialogOptions::d'.
+    """
+    #  reads the data member QColorDialogOptionsPrivate *
+    #      QColorDialogOptions::d
+    return self.uglySide.call('ritual_get_19QColorDialogOptions1d')
 
   def windowTitle(self) -> str:
     """
@@ -349,17 +369,30 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, dd: Optional[int]) -> None:
     """
-    Qt's 'QColorDialogOptions::QColorDialogOptions(QColorDialogOptionsPrivate
-    *dd)': names 'QColorDialogOptionsPrivate', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QColorDialogOptions::QColorDialogOptions(QColorDialogOptionsPrivate
+    *dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolordialogoptions.html#QColorDialogOptions
+
+    Parameters
+    ----------
+
+    dd : Optional[int]
+      The address of a 'QColorDialogOptionsPrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QColorDialogOptions.__init__' has no cute function yet. Qt's "
-        "'QColorDialogOptions::QColorDialogOptions(QColorDialogOptionsPrivat"
-        "e *dd)': names 'QColorDialogOptionsPrivate', which has no cute "
-        "class yet.")
+    #  QColorDialogOptions::QColorDialogOptions(QColorDialogOptionsPrivate
+    #      *dd)
+    self._noteCreation(QColorDialogOptions, lambda: Rituals.call(
+        'ritual_ZN19QColorDialogOptionsC1EP26QColorDialogOptionsPrivate', dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

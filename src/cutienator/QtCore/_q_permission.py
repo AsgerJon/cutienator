@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QDebug, QMetaType
 else:
@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
+  QMetaType = WAIT['QMetaType']
 
 
 class QPermission(CuteMixin, metaclass=MetaCute):
@@ -42,16 +43,14 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPermission that has a ritual and that Python can
-  call so far, 3 names in all: 'status', 'type', '__rlshift__'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QPermission that Python can read are attributes, 2 in all: 'm_status',
+  call so far, 4 names in all: 'status', 'type', '__rlshift__', 'data'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QPermission that Python can read are attributes, 2 in all: 'm_status',
   'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const void *QPermission::data(QMetaType id) const': gives 'void',
-    which has no cute class yet.
   - Qt's 'QPermission::~QPermission()': the destructor: Python removes its
     C++ QPermission by it, and has no other use for it.
 
@@ -72,9 +71,9 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPermission back gives a copy the ritual made for
     Python, in a new cute QPermission.
-  - Each name of Qt's QPermission that has no cute function yet, 'data',
-    'value', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QPermission that has no cute function yet, 'value',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +168,32 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QPermission4typeEv')
     from . import QMetaType
     return QMetaType._cuteOwning(address)
+
+  @overload(QMetaType)
+  def data(self, id: QMetaType) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QPermission::data(QMetaType id) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpermission.html#data
+
+    Parameters
+    ----------
+
+    id : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QPermission::data(QMetaType id) const
+    return self.uglySide.call(
+        'ritual_ZNK11QPermission4dataE9QMetaType', self._valueOf(id),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,17 +336,6 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'const void *QPermission::data(QMetaType id) const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPermission.data' has no cute function yet. Qt's 'const void "
-        "*QPermission::data(QMetaType id) const': gives 'void', which has "
-        "no cute class yet.")
 
   @staticmethod
   def value(*__, **_) -> Never:

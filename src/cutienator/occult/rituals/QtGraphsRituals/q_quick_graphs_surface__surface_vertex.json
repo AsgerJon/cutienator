@@ -1,0 +1,31 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphssurface_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1Ev": ["address"],
+    "ritual_get_19QQuickGraphsSurface13SurfaceVertex8position": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface13SurfaceVertex8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface13SurfaceVertex2uv": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface13SurfaceVertex2uv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface13SurfaceVertex5coord": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface13SurfaceVertex5coord": [
+      "nothing", "address", "address"
+    ]
+  }
+}

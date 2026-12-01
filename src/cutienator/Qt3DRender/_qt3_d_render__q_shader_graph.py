@@ -25,6 +25,8 @@ from ..QtCore import QList, QStringList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QUuid
 
 
@@ -845,8 +847,12 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     )
     return QList[Qt3DRender.QShaderGraph.Edge]._cuteOwning(address)
 
+  @overload()
   @overload(QStringList)
-  def createStatements(self, enabledLayers: QStringList) -> QList[Statement]:
+  def createStatements(
+      self,
+      enabledLayers: Optional[QStringList] = None,
+  ) -> QList[Statement]:
     """
     Calls Qt's 'QList<Statement>
     Qt3DRender::QShaderGraph::createStatements(const QStringList
@@ -858,10 +864,11 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    enabledLayers : QStringList
+    enabledLayers : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -871,6 +878,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     """
     #  QList<Statement> Qt3DRender::QShaderGraph::createStatements(const
     #      QStringList &enabledLayers) const
+    if enabledLayers is None:
+      enabledLayers = QStringList()
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender12QShaderGraph16createStatementsERK5QListI7Q'
         'StringE',

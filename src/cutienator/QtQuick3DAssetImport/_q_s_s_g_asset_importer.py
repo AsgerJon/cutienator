@@ -24,11 +24,12 @@ from ..QtQuick3DAssetUtils import QSSGSceneDesc
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QJsonObject, QMetaObject, QUrl
+  from ..QtCore import QDir, QJsonObject, QMetaObject, QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDir = WAIT['QDir']
   QJsonObject = WAIT['QJsonObject']
   QUrl = WAIT['QUrl']
 
@@ -61,9 +62,6 @@ class QSSGAssetImporter(QObject):
     own inner workings.
   - Qt's 'int QSSGAssetImporter::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QString QSSGAssetImporter::import(const QString &sourceFile, const
-    QDir &savePath, const QJsonObject &options, QStringList
-    *generatedFiles)': names 'QStringList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -424,6 +422,57 @@ class QSSGAssetImporter(QObject):
         'ritual_ZN17QSSGAssetImporter6importERK4QUrlRK11QJsonObjectRN13QSSG'
         'SceneDesc5SceneE',
         self._valueOf(url), self._valueOf(options), self._addressOf(scene),
+    )
+
+  @overload(str, QDir, QJsonObject)
+  @overload(str, QDir, QJsonObject, int)
+  @overload(str, QDir, QJsonObject, NoneType)
+  def import_(
+      self,
+      sourceFile: str,
+      savePath: QDir,
+      options: QJsonObject,
+      generatedFiles: Optional[int] = None,
+  ) -> str:
+    """
+    Calls Qt's 'QString QSSGAssetImporter::import(const QString &sourceFile,
+    const QDir &savePath, const QJsonObject &options, QStringList
+    *generatedFiles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgassetimporter.html#import
+
+    Parameters
+    ----------
+
+    sourceFile : str
+      Passed on as it is: a QString is made of it for the call.
+
+    savePath : QDir
+      Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
+
+    options : QJsonObject
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own.
+
+    generatedFiles : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QSSGAssetImporter::import(const QString &sourceFile, const
+    #      QDir &savePath, const QJsonObject &options, QStringList
+    #      *generatedFiles)
+    return self.uglySide.call(
+        'ritual_ZN17QSSGAssetImporter6importERK7QStringRK4QDirRK11QJsonObje'
+        'ctP5QListIS0_E',
+        sourceFile, self._valueOf(savePath), self._valueOf(options),
+        generatedFiles,
     )
 
 

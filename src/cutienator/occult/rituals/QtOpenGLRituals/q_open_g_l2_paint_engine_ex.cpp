@@ -10,6 +10,11 @@
 //  rituals, not taken.
 //  'setRenderTextActive' is left out: Qt declares it but its library does
 //  not offer it.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtOpenGL/QtOpenGL>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -209,6 +214,13 @@ public:
     }
     if (!std::strcmp(key, "_ZN12QPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmapRK7QPointF")) {
       taken[30] = call;
+      return true;
+    }
+    //  Edited by hand on 2026-11-30: the cute class hands this function
+    //  over under the name QOpenGL2PaintEngineEx declares it by too; one
+    //  and the same function of C++, so one and the same place.
+    if (!std::strcmp(key, "_ZN21QOpenGL2PaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE")) {
+      taken[31] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE")) {
@@ -1372,4 +1384,26 @@ bool ritual_own_ZNK21QOpenGL2PaintEngineEx22shouldDrawCachedGlyphsEP11QFontEngin
     QFontEngine *fontEngine,
     const QTransform *m) {
   return self->QOpenGL2PaintEngineEx::shouldDrawCachedGlyphs(fontEngine, *m);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#include <QtGui/qpainter.h>
+#include <QtCore/qlist.h>
+
+//  void QOpenGL2PaintEngineEx::drawPixmapFragments(const
+//      QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+//      QPainter::PixmapFragmentHints hints)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN21QOpenGL2PaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE(
+    QOpenGL2PaintEngineEx *self,
+    const QList<QPainter::PixmapFragment> *fragments,
+    const QPixmap *pixmap,
+    int hints) {
+  self->drawPixmapFragments(
+      fragments->constData(), int(fragments->size()),
+      *pixmap,
+      QFlags<QPainter::PixmapFragmentHint>::fromInt(hints));
 }

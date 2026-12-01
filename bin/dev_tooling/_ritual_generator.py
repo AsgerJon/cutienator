@@ -20,6 +20,7 @@ from .ritual_experts import (AddressExpert, CallExpert, CharsExpert,
                              ListExpert, MapExpert, MetaExpert,
                              MovedExpert, NothingExpert, NullExpert,
                              NumberAddressExpert, NumberExpert,
+                             OptionalExpert, PathExpert,
                              ProbeExpert, RawAddressExpert, ReachExpert,
                              ReferenceExpert, RitualExpert,
                              RitualFileExpert, SpellingExpert,
@@ -290,7 +291,8 @@ class RitualGenerator:
   __type_experts__ = (
       NothingExpert, NumberExpert, CharsExpert, TextsAddressExpert,
       NumberAddressExpert, NullExpert, EnumExpert, FlagsExpert,
-      DurationExpert, AddressExpert, FunctionAddressExpert,
+      DurationExpert, OptionalExpert, PathExpert, AddressExpert,
+      FunctionAddressExpert,
       RawAddressExpert, ListExpert, MapExpert, ValueExpert, MovedExpert,
       ReferenceExpert, HeldValueExpert,
   )

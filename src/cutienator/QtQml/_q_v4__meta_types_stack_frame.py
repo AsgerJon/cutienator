@@ -12,6 +12,7 @@ QV4::MetaTypesStackFrame binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,9 +23,15 @@ from ..occult import Rituals
 from . import QQmlPrivate, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaType, QObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,25 +55,15 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
   -----------
 
   Every function of Qt's QV4::MetaTypesStackFrame that has a ritual and that
-  Python can call so far, 11 names in all: 'returnType',
-  'isReturnValueUndefined', 'setReturnValueUndefined', 'argTypes',
-  'returnAndArgTypes', 'thisObject', 'context', 'setContext', 'locals',
-  'setLocals', 'callContext'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 15 names in all: 'init', 'returnType',
+  'returnValue', 'isReturnValueUndefined', 'setReturnValueUndefined',
+  'argTypes', 'argv', 'returnAndArgTypes', 'returnAndArgValues',
+  'thisObject', 'context', 'setContext', 'locals', 'setLocals',
+  'callContext'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QV4::MetaTypesStackFrame::init(Function *v4Function, QObject
-    *thisObject, ExecutionContext *context, void **returnAndArgs, const
-    QMetaType *metaTypes, int argc)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void *QV4::MetaTypesStackFrame::returnValue() const': gives 'void',
-    which has no cute class yet.
-  - Qt's 'void **QV4::MetaTypesStackFrame::argv() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void **QV4::MetaTypesStackFrame::returnAndArgValues() const': gives
-    a type Python has no way to take yet.
   - Qt's 'QV4::MetaTypesStackFrame::~MetaTypesStackFrame()': the destructor:
     Python removes its C++ QV4::MetaTypesStackFrame by it, and has no other
     use for it.
@@ -83,9 +80,6 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
     is as in C++.
   - A function giving a QV4::MetaTypesStackFrame back gives a copy the ritual
     made for Python, in a new cute QV4::MetaTypesStackFrame.
-  - Each name of Qt's QV4::MetaTypesStackFrame that has no cute function yet,
-    'argv', 'returnAndArgValues', 'returnValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +131,25 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
+  def returnValue(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::MetaTypesStackFrame::returnValue() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#returnValue
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::MetaTypesStackFrame::returnValue() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV419MetaTypesStackFrame11returnValueEv',
+    )
+
   def isReturnValueUndefined(self) -> bool:
     """
     Calls Qt's 'bool QV4::MetaTypesStackFrame::isReturnValueUndefined()
@@ -171,6 +184,22 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
     from ..QtCore import QMetaType
     return QMetaType._cuteAt(address)
 
+  def argv(self) -> Optional[int]:
+    """
+    Calls Qt's 'void **QV4::MetaTypesStackFrame::argv() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#argv
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void **', as a number; None when Qt gave
+      back no address.
+    """
+    #  void **QV4::MetaTypesStackFrame::argv() const
+    return self.uglySide.call('ritual_ZNK3QV419MetaTypesStackFrame4argvEv')
+
   def returnAndArgTypes(self) -> Optional[QMetaType]:
     """
     Calls Qt's 'const QMetaType
@@ -192,6 +221,25 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
     )
     from ..QtCore import QMetaType
     return QMetaType._cuteAt(address)
+
+  def returnAndArgValues(self) -> Optional[int]:
+    """
+    Calls Qt's 'void **QV4::MetaTypesStackFrame::returnAndArgValues() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#returnAndArgValues
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void **', as a number; None when Qt gave
+      back no address.
+    """
+    #  void **QV4::MetaTypesStackFrame::returnAndArgValues() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV419MetaTypesStackFrame18returnAndArgValuesEv',
+    )
 
   def thisObject(self) -> Optional[QObject]:
     """
@@ -427,35 +475,98 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def argv(*__, **_) -> Never:
+  @overload(
+      WAIT['QV4.Function'], QObject, WAIT['QV4.ExecutionContext'], object,
+      QMetaType, int,
+  )
+  @overload(
+      WAIT['QV4.Function'], QObject, WAIT['QV4.ExecutionContext'], object,
+      NoneType, int,
+  )
+  @overload(WAIT['QV4.Function'], QObject, NoneType, object, QMetaType, int)
+  @overload(WAIT['QV4.Function'], QObject, NoneType, object, NoneType, int)
+  @overload(
+      WAIT['QV4.Function'], NoneType, WAIT['QV4.ExecutionContext'], object,
+      QMetaType, int,
+  )
+  @overload(
+      WAIT['QV4.Function'], NoneType, WAIT['QV4.ExecutionContext'], object,
+      NoneType, int,
+  )
+  @overload(WAIT['QV4.Function'], NoneType, NoneType, object, QMetaType, int)
+  @overload(WAIT['QV4.Function'], NoneType, NoneType, object, NoneType, int)
+  @overload(
+      NoneType, QObject, WAIT['QV4.ExecutionContext'], object, QMetaType,
+      int,
+  )
+  @overload(
+      NoneType, QObject, WAIT['QV4.ExecutionContext'], object, NoneType, int,
+  )
+  @overload(NoneType, QObject, NoneType, object, QMetaType, int)
+  @overload(NoneType, QObject, NoneType, object, NoneType, int)
+  @overload(
+      NoneType, NoneType, WAIT['QV4.ExecutionContext'], object, QMetaType,
+      int,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.ExecutionContext'], object, NoneType,
+      int,
+  )
+  @overload(NoneType, NoneType, NoneType, object, QMetaType, int)
+  @overload(NoneType, NoneType, NoneType, object, NoneType, int)
+  def init(
+      self,
+      v4Function: Optional[QV4.Function],
+      thisObject: Optional[QObject],
+      context: Optional[QV4.ExecutionContext],
+      returnAndArgs: object,
+      metaTypes: Optional[QMetaType],
+      argc: int,
+  ) -> None:
     """
-    Qt's 'void **QV4::MetaTypesStackFrame::argv() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QV4.MetaTypesStackFrame.argv' has no cute function yet. Qt's "
-        "'void **QV4::MetaTypesStackFrame::argv() const': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'void QV4::MetaTypesStackFrame::init(Function *v4Function,
+    QObject *thisObject, ExecutionContext *context, void **returnAndArgs,
+    const QMetaType *metaTypes, int argc)'.
 
-  @staticmethod
-  def returnAndArgValues(*__, **_) -> Never:
-    """
-    Qt's 'void **QV4::MetaTypesStackFrame::returnAndArgValues() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QV4.MetaTypesStackFrame.returnAndArgValues' has no cute function "
-        "yet. Qt's 'void **QV4::MetaTypesStackFrame::returnAndArgValues() "
-        "const': gives a type Python has no way to take yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#init
 
-  @staticmethod
-  def returnValue(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    v4Function : Optional[QV4.Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QV4.ExecutionContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    returnAndArgs : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    metaTypes : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
     """
-    Qt's 'void *QV4::MetaTypesStackFrame::returnValue() const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.MetaTypesStackFrame.returnValue' has no cute function yet. "
-        "Qt's 'void *QV4::MetaTypesStackFrame::returnValue() const': gives "
-        "'void', which has no cute class yet.")
+    #  void QV4::MetaTypesStackFrame::init(Function *v4Function, QObject
+    #      *thisObject, ExecutionContext *context, void **returnAndArgs,
+    #      const QMetaType *metaTypes, int argc)
+    returnAndArgs = self._memoryOf(returnAndArgs, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN3QV419MetaTypesStackFrame4initEPNS_8FunctionEP7QObjectPNS'
+        '_16ExecutionContextEPPvPK9QMetaTypei',
+        self._addressOf(v4Function), self._addressOf(thisObject, 'QObject'),
+        self._addressOf(context), returnAndArgs[0],
+        self._addressOf(metaTypes), argc,
+    )

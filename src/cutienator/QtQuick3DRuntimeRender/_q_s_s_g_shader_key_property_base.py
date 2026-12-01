@@ -274,9 +274,10 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(str)
   @overload(NoneType)
-  def __init__(self, inName: Optional[str]) -> None:
+  def __init__(self, inName: Optional[str] = '') -> None:
     """
     Notes what was given, for Qt's
     'QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const char
@@ -289,7 +290,8 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     ----------
 
     inName : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then ''.
     """
     #  QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const char
     #      *inName)

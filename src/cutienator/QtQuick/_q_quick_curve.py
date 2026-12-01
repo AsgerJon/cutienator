@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QQuickPathElement
@@ -90,6 +91,18 @@ class QQuickCurve(QQuickPathElement):
     and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside QQuickCurve, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickCurve::QmlIsAnonymous' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +157,11 @@ class QQuickCurve(QQuickPathElement):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCurve'
+  #  The signals Qt declares in QQuickCurve, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'xChanged', 'yChanged', 'relativeXChanged', 'relativeYChanged',
+  )
 
   #  What C++ makes a QQuickCurve of, unasked, where a QQuickCurve is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

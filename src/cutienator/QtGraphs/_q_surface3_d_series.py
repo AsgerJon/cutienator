@@ -131,6 +131,15 @@ class QSurface3DSeries(QAbstract3DSeries):
 
   DrawFlags = DrawFlag
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QSurface3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class Shading(CuteNum, scoped=True):
     """
     The enum 'QSurface3DSeries::Shading' of Qt, with the 2 names Qt gives in
@@ -218,6 +227,15 @@ class QSurface3DSeries(QAbstract3DSeries):
   __qt_class__ = 'QSurface3DSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QSurface3DSeries, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'dataProxyChanged', 'selectedPointChanged',
+      'flatShadingSupportedChanged', 'drawModeChanged', 'textureChanged',
+      'textureFileChanged', 'wireframeColorChanged', 'dataArrayChanged',
+      'shadingChanged', 'rowsSanitizedChanged', 'axisXChanged',
+      'axisYChanged', 'axisZChanged',
+  )
 
   #  A C++ QSurface3DSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

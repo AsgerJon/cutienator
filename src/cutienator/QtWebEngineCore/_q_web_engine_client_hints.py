@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
 else:
@@ -49,8 +49,7 @@ class QWebEngineClientHints(QObject):
   'setPlatform', 'setModel', 'setIsMobile', 'setFullVersion',
   'setPlatformVersion', 'setBitness', 'setFullVersionList', 'setIsWow64',
   'setFormFactors', 'isAllClientHintsEnabled', 'setAllClientHintsEnabled',
-  'resetAll'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'resetAll'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +60,6 @@ class QWebEngineClientHints(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineClientHints::~QWebEngineClientHints()': the destructor:
     Python never removes a C++ QWebEngineClientHints.
-  - Qt's 'QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
-    ProfileAdapter *profileAdapter)': names
-    'QtWebEngineCore::ProfileAdapter', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -84,9 +80,6 @@ class QWebEngineClientHints(QObject):
   - Qt tells when it has removed the C++ QWebEngineClientHints. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineClientHints that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,18 +571,32 @@ class QWebEngineClientHints(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, profileAdapter: Optional[int]) -> None:
     """
-    Qt's 'QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
-    ProfileAdapter *profileAdapter)': names
-    'QtWebEngineCore::ProfileAdapter', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
+    ProfileAdapter *profileAdapter)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineclienthints.html#QWebEngineClientHints
+
+    Parameters
+    ----------
+
+    profileAdapter : Optional[int]
+      The address of a 'QtWebEngineCore::ProfileAdapter', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QWebEngineClientHints.__init__' has no cute function yet. Qt's "
-        "'QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::Prof"
-        "ileAdapter *profileAdapter)': names "
-        "'QtWebEngineCore::ProfileAdapter', which has no cute class yet.")
+    #  QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
+    #      ProfileAdapter *profileAdapter)
+    self._noteCreation(QWebEngineClientHints, lambda: Rituals.call(
+        'ritual_ZN21QWebEngineClientHintsC1EPN15QtWebEngineCore14ProfileAda'
+        'pterE',
+        profileAdapter,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

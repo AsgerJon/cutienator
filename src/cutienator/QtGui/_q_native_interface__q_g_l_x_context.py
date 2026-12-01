@@ -9,13 +9,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QOpenGLContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QOpenGLContext = WAIT['QOpenGLContext']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGLXContext(CuteMixin, metaclass=MetaCute):
@@ -26,24 +38,15 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QNativeInterface::QGLXContext yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Every function of Qt's QNativeInterface::QGLXContext that has a ritual and
+  that Python can call so far, 2 names in all: 'fromNative', 'nativeContext'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNativeInterface::QGLXContext::~QGLXContext()': the destructor:
     Python never removes a C++ QNativeInterface::QGLXContext.
-  - Qt's 'QOpenGLContext
-    *QNativeInterface::QGLXContext::fromNative(GLXContext configBasedContext,
-    QOpenGLContext *shareContext)': names 'struct __GLXcontextRec', which has
-    no cute class yet.
-  - Qt's 'QOpenGLContext
-    *QNativeInterface::QGLXContext::fromNative(GLXContext visualBasedContext,
-    void *visualInfo, QOpenGLContext *shareContext)': names 'struct
-    __GLXcontextRec', which has no cute class yet.
-  - Qt's 'GLXContext QNativeInterface::QGLXContext::nativeContext() const':
-    gives 'struct __GLXcontextRec', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -61,14 +64,280 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::QGLXContext.
-  - Each name of Qt's QNativeInterface::QGLXContext that has no cute function
-    yet, 'fromNative', 'nativeContext', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QNativeInterface::QGLXContext, each a class
+  #  in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QNativeInterface::QGLXContext::TypeInfo: a plain
+    Python object standing in front of one C++
+    QNativeInterface::QGLXContext::TypeInfo.
+
+    C++ hands a QNativeInterface::QGLXContext::TypeInfo around as a copy, so
+    every C++ QNativeInterface::QGLXContext::TypeInfo behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::QGLXContext::TypeInfo yet. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QNativeInterface::QGLXContext::TypeInfo::~TypeInfo()': the
+      destructor: Python removes its C++
+      QNativeInterface::QGLXContext::TypeInfo by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::QGLXContext::TypeInfo is created at the first
+      use, not by 'QNativeInterface::QGLXContext::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::QGLXContext::TypeInfo back gives
+      a copy the ritual made for Python, in a new cute
+      QNativeInterface::QGLXContext::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::QGLXContext::TypeInfo'
+
+    #  Qt's '~QNativeInterface::QGLXContext::TypeInfo()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QNativeInterface::QGLXContext::TypeInfo behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::QGLXContext::TypeInfo made by Qt's copy
+      constructor: a C++ QNativeInterface::QGLXContext::TypeInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QGLXContext.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::QGLXContext::TypeInfo whole."""
+      return QGLXContext.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QGLXContext::TypeInfo::TypeInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qglxcontext-typeinfo.html
+      """
+      #  QNativeInterface::QGLXContext::TypeInfo::TypeInfo()
+      self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QGLXContext.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QGLXContext::TypeInfo::TypeInfo(const
+      QNativeInterface::QGLXContext::TypeInfo &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qglxcontext-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QGLXContext.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::QGLXContext::TypeInfo, which stays Python's own.
+      """
+      #  QNativeInterface::QGLXContext::TypeInfo::TypeInfo(const
+      #      QNativeInterface::QGLXContext::TypeInfo &other)
+      self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, QOpenGLContext)
+  @overload(int, NoneType)
+  @overload(NoneType, QOpenGLContext)
+  @overload(NoneType, NoneType)
+  def fromNative(
+      configBasedContext: Optional[int],
+      shareContext: Optional[QOpenGLContext] = None,
+  ) -> Optional[QOpenGLContext]:
+    """
+    Calls Qt's 'QOpenGLContext
+    *QNativeInterface::QGLXContext::fromNative(GLXContext configBasedContext,
+    QOpenGLContext *shareContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qglxcontext.html#fromNative
+
+    Parameters
+    ----------
+
+    configBasedContext : Optional[int]
+      The address of a 'struct __GLXcontextRec', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    shareContext : Optional[QOpenGLContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QOpenGLContext]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpenGLContext *QNativeInterface::QGLXContext::fromNative(GLXContext
+    #      configBasedContext, QOpenGLContext *shareContext)
+    address = Rituals.call(
+        'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
+        'xtRecP14QOpenGLContext',
+        configBasedContext, CuteMixin._addressOf(shareContext),
+    )
+    from . import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @staticmethod
+  @overload(int, object)
+  @overload(NoneType, object)
+  @overload(int, object, QOpenGLContext)
+  @overload(int, object, NoneType)
+  @overload(NoneType, object, QOpenGLContext)
+  @overload(NoneType, object, NoneType)
+  def fromNative(
+      visualBasedContext: Optional[int],
+      visualInfo: object,
+      shareContext: Optional[QOpenGLContext] = None,
+  ) -> Optional[QOpenGLContext]:
+    """
+    Calls Qt's 'QOpenGLContext
+    *QNativeInterface::QGLXContext::fromNative(GLXContext visualBasedContext,
+    void *visualInfo, QOpenGLContext *shareContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qglxcontext.html#fromNative
+
+    Parameters
+    ----------
+
+    visualBasedContext : Optional[int]
+      The address of a 'struct __GLXcontextRec', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    visualInfo : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    shareContext : Optional[QOpenGLContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QOpenGLContext]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpenGLContext *QNativeInterface::QGLXContext::fromNative(GLXContext
+    #      visualBasedContext, void *visualInfo, QOpenGLContext
+    #      *shareContext)
+    visualInfo = CuteMixin._memoryOf(visualInfo, None, True)
+    address = Rituals.call(
+        'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
+        'xtRecPvP14QOpenGLContext',
+        visualBasedContext, visualInfo[0],
+        CuteMixin._addressOf(shareContext),
+    )
+    from . import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +374,26 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def nativeContext(self) -> Optional[int]:
+    """
+    Calls Qt's 'GLXContext QNativeInterface::QGLXContext::nativeContext()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qglxcontext.html#nativeContext
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'GLXContext', as a number; None when Qt
+      gave back no address.
+    """
+    #  GLXContext QNativeInterface::QGLXContext::nativeContext() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QGLXContext13nativeContextEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,39 +445,3 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def fromNative(*__, **_) -> Never:
-    """
-    - Qt's 'QOpenGLContext
-      *QNativeInterface::QGLXContext::fromNative(GLXContext
-      configBasedContext, QOpenGLContext *shareContext)': names 'struct
-      __GLXcontextRec', which has no cute class yet.
-    - Qt's 'QOpenGLContext
-      *QNativeInterface::QGLXContext::fromNative(GLXContext
-      visualBasedContext, void *visualInfo, QOpenGLContext *shareContext)':
-      names 'struct __GLXcontextRec', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QGLXContext.fromNative' has no cute function "
-        "yet. Qt's 'QOpenGLContext "
-        "*QNativeInterface::QGLXContext::fromNative(GLXContext "
-        "configBasedContext, QOpenGLContext *shareContext)': names 'struct "
-        "__GLXcontextRec', which has no cute class yet. Qt's "
-        "'QOpenGLContext "
-        "*QNativeInterface::QGLXContext::fromNative(GLXContext "
-        "visualBasedContext, void *visualInfo, QOpenGLContext "
-        "*shareContext)': names 'struct __GLXcontextRec', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def nativeContext(*__, **_) -> Never:
-    """
-    Qt's 'GLXContext QNativeInterface::QGLXContext::nativeContext() const':
-    gives 'struct __GLXcontextRec', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QGLXContext.nativeContext' has no cute function "
-        "yet. Qt's 'GLXContext "
-        "QNativeInterface::QGLXContext::nativeContext() const': gives "
-        "'struct __GLXcontextRec', which has no cute class yet.")

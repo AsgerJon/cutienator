@@ -30,7 +30,7 @@ from . import QQuickImplicitSizeItemPrivate, QQuickText
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QPointF, QSizeF
+  from ..QtCore import QPointF, QRectF, QSizeF
   from ..QtGui import QHoverEvent, QTextLine
   from . import QQuickItem
 else:
@@ -61,31 +61,32 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
   -----------
 
   Every function of Qt's QQuickTextPrivate that has a ritual and that Python
-  can call so far, 41 names in all: 'q_func', 'init', 'updateBaseline',
+  can call so far, 43 names in all: 'q_func', 'init', 'updateBaseline',
   'updateSize', 'signalSizeChange', 'updateLayout',
   'determineHorizontalAlignment', 'setHAlign', 'mirrorChange',
   'isLineLaidOutConnected', 'setLineGeometry', 'positionInlineImages',
-  'lineHeightOffset', 'elidedText', 'clearFormats', 'processHoverEvent',
-  'transformChanged', 'getImplicitWidth', 'getImplicitHeight',
-  'availableWidth', 'availableHeight', 'padding', 'setTopPadding',
-  'setLeftPadding', 'setRightPadding', 'setBottomPadding', 'ensureDoc',
-  'updateDocumentText', 'setupCustomLineGeometry',
-  'isLinkActivatedConnected', 'isLinkHoveredConnected', 'getLinks',
-  'anchorAt', 'lineHeight', 'maximumLineCount', 'renderTypeQuality',
-  'lineHeightMode', 'fontSizeMode', 'minimumPixelSize', 'minimumPointSize',
-  'get'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QQuickTextPrivate that Python can read are attributes, 42
-  in all: 'layedOutTextRect', 'advance', 'text', 'font', 'sourceFont',
-  'fontInfo', 'lineWidth', 'color', 'linkColor', 'styleColor', 'lineCount',
-  'multilengthEos', 'elideMode', 'hAlign', 'vAlign', 'format', 'wrapMode',
-  'style', 'renderType', 'updateType', 'assignedFont',
-  'maximumLineCountValid', 'updateOnComponentComplete', 'richText',
-  'styledText', 'markdownText', 'widthExceeded', 'heightExceeded',
-  'internalWidthUpdate', 'requireImplicitSize', 'implicitWidthValid',
-  'implicitHeightValid', 'truncated', 'hAlignImplicit', 'rightToLeftText',
-  'layoutTextElided', 'textHasChanged', 'needToUpdateLayout',
-  'formatModifiesFontSize', 'polishSize', 'updateSizeRecursionGuard',
-  'containsUnscalableGlyphs'; see the section 'NAMESPACE'.
+  'lineHeightOffset', 'elidedText', 'elideFormats', 'clearFormats',
+  'processHoverEvent', 'transformChanged', 'getImplicitWidth',
+  'getImplicitHeight', 'availableWidth', 'availableHeight', 'padding',
+  'setTopPadding', 'setLeftPadding', 'setRightPadding', 'setBottomPadding',
+  'ensureDoc', 'updateDocumentText', 'setupTextLayout',
+  'setupCustomLineGeometry', 'isLinkActivatedConnected',
+  'isLinkHoveredConnected', 'getLinks', 'anchorAt', 'lineHeight',
+  'maximumLineCount', 'renderTypeQuality', 'lineHeightMode', 'fontSizeMode',
+  'minimumPixelSize', 'minimumPointSize', 'get'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQuickTextPrivate that
+  Python can read are attributes, 42 in all: 'layedOutTextRect', 'advance',
+  'text', 'font', 'sourceFont', 'fontInfo', 'lineWidth', 'color',
+  'linkColor', 'styleColor', 'lineCount', 'multilengthEos', 'elideMode',
+  'hAlign', 'vAlign', 'format', 'wrapMode', 'style', 'renderType',
+  'updateType', 'assignedFont', 'maximumLineCountValid',
+  'updateOnComponentComplete', 'richText', 'styledText', 'markdownText',
+  'widthExceeded', 'heightExceeded', 'internalWidthUpdate',
+  'requireImplicitSize', 'implicitWidthValid', 'implicitHeightValid',
+  'truncated', 'hAlignImplicit', 'rightToLeftText', 'layoutTextElided',
+  'textHasChanged', 'needToUpdateLayout', 'formatModifiesFontSize',
+  'polishSize', 'updateSizeRecursionGuard', 'containsUnscalableGlyphs'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,11 +95,6 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     Python what 'QQuickText *QQuickTextPrivate::q_func()' takes.
   - Qt's 'QQuickTextPrivate::~QQuickTextPrivate()': the destructor: Python
     never removes a C++ QQuickTextPrivate.
-  - Qt's 'void QQuickTextPrivate::elideFormats(int start, int length, int
-    offset, QList<QTextLayout::FormatRange> *elidedFormats)': names
-    'QList<QTextLayout::FormatRange>', which has no cute class yet.
-  - Qt's 'QRectF QQuickTextPrivate::setupTextLayout(qreal *const baseline)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -118,8 +114,8 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickTextPrivate.
   - Each name of Qt's QQuickTextPrivate that has no cute function yet,
-    'elideFormats', 'links', 'setupTextLayout', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'links', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQuickTextPrivate, each a class in here as in
@@ -3092,6 +3088,47 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
         self._valueOf(line), self._valueOf(formats),
     )
 
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  def elideFormats(
+      self,
+      start: int,
+      length: int,
+      offset: int,
+      elidedFormats: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTextPrivate::elideFormats(int start, int length,
+    int offset, QList<QTextLayout::FormatRange> *elidedFormats)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextprivate.html#elideFormats
+
+    Parameters
+    ----------
+
+    start : int
+      Passed on as it is.
+
+    length : int
+      Passed on as it is.
+
+    offset : int
+      Passed on as it is.
+
+    elidedFormats : Optional[int]
+      The address of a 'QList<QTextLayout::FormatRange>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickTextPrivate::elideFormats(int start, int length, int
+    #      offset, QList<QTextLayout::FormatRange> *elidedFormats)
+    self.uglySide.call(
+        'ritual_ZN17QQuickTextPrivate12elideFormatsEiiiP5QListIN11QTextLayo'
+        'ut11FormatRangeEE',
+        start, length, offset, elidedFormats,
+    )
+
   def clearFormats(self) -> None:
     """
     Calls Qt's 'void QQuickTextPrivate::clearFormats()'.
@@ -3168,6 +3205,39 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     #  void QQuickTextPrivate::updateDocumentText()
     self.uglySide.call('ritual_ZN17QQuickTextPrivate18updateDocumentTextEv')
 
+  @overload(object)
+  def setupTextLayout(self, baseline: object) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickTextPrivate::setupTextLayout(qreal *const
+    baseline)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextprivate.html#setupTextLayout
+
+    Parameters
+    ----------
+
+    baseline : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickTextPrivate::setupTextLayout(qreal *const baseline)
+    baseline = self._memoryOf(baseline, ctypes.c_double, True)
+    address = self.uglySide.call(
+        'ritual_ZN17QQuickTextPrivate15setupTextLayoutEPd', baseline[0],
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
   @overload(QTextLine, float, int)
   @overload(QTextLine, float, int, int)
   def setupCustomLineGeometry(
@@ -3243,19 +3313,6 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     )
 
   @staticmethod
-  def elideFormats(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTextPrivate::elideFormats(int start, int length, int
-    offset, QList<QTextLayout::FormatRange> *elidedFormats)': names
-    'QList<QTextLayout::FormatRange>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTextPrivate.elideFormats' has no cute function yet. Qt's "
-        "'void QQuickTextPrivate::elideFormats(int start, int length, int "
-        "offset, QList<QTextLayout::FormatRange> *elidedFormats)': names "
-        "'QList<QTextLayout::FormatRange>', which has no cute class yet.")
-
-  @staticmethod
   def links(*__, **_) -> Never:
     """
     Qt's 'QStringList QQuickTextPrivate::links() const': cannot be called and
@@ -3274,14 +3331,3 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def setupTextLayout(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QQuickTextPrivate::setupTextLayout(qreal *const baseline)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTextPrivate.setupTextLayout' has no cute function yet. Qt's "
-        "'QRectF QQuickTextPrivate::setupTextLayout(qreal *const "
-        "baseline)': takes a type Python has no way to hand over yet.")

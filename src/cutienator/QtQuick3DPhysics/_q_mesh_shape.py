@@ -53,12 +53,14 @@ class QMeshShape(QAbstractCollisionShape):
   -----------
 
   Every function of Qt's QMeshShape that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'shapeType', 'source',
-  'setSource', 'geometry', 'setGeometry', 'sourceChanged', 'geometryChanged',
-  'geometryDestroyed', 'geometryContentChanged', 'updatePhysXGeometry'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QMeshShape that Python can read are attributes, 4 in all: 'm_dirtyPhysx',
-  'm_meshSource', 'm_mesh', 'm_geometry'; see the section 'NAMESPACE'.
+  call so far, 13 names in all: 'metaObject', 'tr', 'shapeType',
+  'getPhysXGeometry', 'source', 'setSource', 'geometry', 'setGeometry',
+  'sourceChanged', 'geometryChanged', 'geometryDestroyed',
+  'geometryContentChanged', 'updatePhysXGeometry'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QMeshShape that
+  Python can read are attributes, 6 in all: 'm_dirtyPhysx',
+  'm_convexGeometry', 'm_triangleGeometry', 'm_meshSource', 'm_mesh',
+  'm_geometry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,14 +73,12 @@ class QMeshShape(QAbstractCollisionShape):
     workings.
   - Qt's 'QMeshShape::~QMeshShape()': the destructor: Python never removes a
     C++ QMeshShape.
-  - Qt's 'physx::PxGeometry *QMeshShape::getPhysXGeometry()': gives
-    'physx::PxGeometry', which has no cute class yet.
-  - Qt's 'reads the data member physx::PxConvexMeshGeometry *
-    QMeshShape::m_convexGeometry': gives 'physx::PxConvexMeshGeometry', which
-    has no cute class yet.
-  - Qt's 'reads the data member physx::PxTriangleMeshGeometry *
-    QMeshShape::m_triangleGeometry': gives 'physx::PxTriangleMeshGeometry',
-    which has no cute class yet.
+  - Qt's 'writes the data member physx::PxConvexMeshGeometry *
+    QMeshShape::m_convexGeometry': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member physx::PxTriangleMeshGeometry *
+    QMeshShape::m_triangleGeometry': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -112,6 +112,15 @@ class QMeshShape(QAbstractCollisionShape):
 
     TRIANGLE = Kee[int](0)
     CONVEX = Kee[int](1)
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QMeshShape::QmlIsUncreatable' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +175,9 @@ class QMeshShape(QAbstractCollisionShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMeshShape'
+  #  The signals Qt declares in QMeshShape, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('sourceChanged', 'geometryChanged')
 
   #  A C++ QMeshShape Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -195,6 +207,8 @@ class QMeshShape(QAbstractCollisionShape):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_dirtyPhysx = Field()
+  m_convexGeometry = Field()
+  m_triangleGeometry = Field()
   m_meshSource = Field()
   m_mesh = Field()
   m_geometry = Field()
@@ -212,6 +226,26 @@ class QMeshShape(QAbstractCollisionShape):
     """
     #  reads the data member bool QMeshShape::m_dirtyPhysx
     return self.uglySide.call('ritual_get_10QMeshShape12m_dirtyPhysx')
+
+  @m_convexGeometry.GET
+  def _getM_convexGeometry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxConvexMeshGeometry *
+    QMeshShape::m_convexGeometry'.
+    """
+    #  reads the data member physx::PxConvexMeshGeometry *
+    #      QMeshShape::m_convexGeometry
+    return self.uglySide.call('ritual_get_10QMeshShape16m_convexGeometry')
+
+  @m_triangleGeometry.GET
+  def _getM_triangleGeometry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxTriangleMeshGeometry *
+    QMeshShape::m_triangleGeometry'.
+    """
+    #  reads the data member physx::PxTriangleMeshGeometry *
+    #      QMeshShape::m_triangleGeometry
+    return self.uglySide.call('ritual_get_10QMeshShape18m_triangleGeometry')
 
   @m_meshSource.GET
   def _getM_meshSource(self) -> QUrl:
@@ -456,6 +490,25 @@ class QMeshShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getPhysXGeometry(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxGeometry *QMeshShape::getPhysXGeometry()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmeshshape.html#getPhysXGeometry
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxGeometry *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxGeometry *QMeshShape::getPhysXGeometry()
+    ritual = 'ritual_ZN10QMeshShape16getPhysXGeometryEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QMeshShape16getPhysXGeometryEv'
+    return self.uglySide.call(ritual)
 
   def sourceChanged(self) -> None:
     """

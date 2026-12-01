@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QObject, QUrl, QVariant
   from . import QHttp1Configuration, QHttp2Configuration, QHttpHeaders
@@ -54,7 +54,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkRequest that has a ritual and that Python
-  can call so far, 35 names in all: 'swap', '__eq__', '__ne__', 'url',
+  can call so far, 42 names in all: 'swap', '__eq__', '__ne__', 'url',
   'setUrl', 'headers', 'setHeaders', 'header', 'setHeader', 'hasRawHeader',
   'rawHeaderList', 'rawHeader', 'setRawHeader', 'attribute', 'setAttribute',
   'sslConfiguration', 'setSslConfiguration', 'setOriginatingObject',
@@ -62,9 +62,13 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   'setMaximumRedirectsAllowed', 'peerVerifyName', 'setPeerVerifyName',
   'http1Configuration', 'setHttp1Configuration', 'http2Configuration',
   'setHttp2Configuration', 'decompressedSafetyCheckThreshold',
-  'setDecompressedSafetyCheckThreshold', 'tcpKeepAliveProbeCount',
-  'setTcpKeepAliveProbeCount', 'transferTimeout', 'setTransferTimeout'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'setDecompressedSafetyCheckThreshold', 'tcpKeepAliveIdleTimeBeforeProbes',
+  'setTcpKeepAliveIdleTimeBeforeProbes', 'tcpKeepAliveIntervalBetweenProbes',
+  'setTcpKeepAliveIntervalBetweenProbes', 'tcpKeepAliveProbeCount',
+  'setTcpKeepAliveProbeCount', 'transferTimeout', 'setTransferTimeout',
+  'transferTimeoutAsDuration', 'doSetIdleTimeBeforeProbes',
+  'doSetIntervalBetweenProbes'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,29 +81,9 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'void QNetworkRequest::setHeaders(QHttpHeaders &&newHeaders)': takes
     a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::seconds
-    QNetworkRequest::tcpKeepAliveIdleTimeBeforeProbes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void
-    QNetworkRequest::setTcpKeepAliveIdleTimeBeforeProbes(std::chrono::seconds
-    idle)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::seconds
-    QNetworkRequest::tcpKeepAliveIntervalBetweenProbes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void
-    QNetworkRequest::setTcpKeepAliveIntervalBetweenProbes(std::chrono::
-    seconds interval)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds
-    QNetworkRequest::transferTimeoutAsDuration() const': gives a type Python
-    has no way to take yet.
   - Qt's 'void QNetworkRequest::setTransferTimeout(std::chrono::milliseconds
-    duration)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::duration<int>
-    idle)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::duration<int>
-    interval)': takes a type Python has no way to hand over yet.
+    duration)': takes in Python what 'void
+    QNetworkRequest::setTransferTimeout(int timeout)' takes.
 
   What has no ritual
   ------------------
@@ -118,13 +102,6 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkRequest back gives a copy the ritual made for
     Python, in a new cute QNetworkRequest.
-  - Each name of Qt's QNetworkRequest that has no cute function yet,
-    'doSetIdleTimeBeforeProbes', 'doSetIntervalBetweenProbes',
-    'setTcpKeepAliveIdleTimeBeforeProbes',
-    'setTcpKeepAliveIntervalBetweenProbes',
-    'tcpKeepAliveIdleTimeBeforeProbes', 'tcpKeepAliveIntervalBetweenProbes',
-    'transferTimeoutAsDuration', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkRequest, each a class in here as in
@@ -583,6 +560,48 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QNetworkRequest32decompressedSafetyCheckThresholdEv',
     )
 
+  def tcpKeepAliveIdleTimeBeforeProbes(self) -> int:
+    """
+    Calls Qt's 'std::chrono::seconds
+    QNetworkRequest::tcpKeepAliveIdleTimeBeforeProbes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::seconds' says.
+    """
+    #  std::chrono::seconds
+    #      QNetworkRequest::tcpKeepAliveIdleTimeBeforeProbes() const
+    return self.uglySide.call(
+        'ritual_ZNK15QNetworkRequest32tcpKeepAliveIdleTimeBeforeProbesEv',
+    )
+
+  def tcpKeepAliveIntervalBetweenProbes(self) -> int:
+    """
+    Calls Qt's 'std::chrono::seconds
+    QNetworkRequest::tcpKeepAliveIntervalBetweenProbes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::seconds' says.
+    """
+    #  std::chrono::seconds
+    #      QNetworkRequest::tcpKeepAliveIntervalBetweenProbes() const
+    return self.uglySide.call(
+        'ritual_ZNK15QNetworkRequest33tcpKeepAliveIntervalBetweenProbesEv',
+    )
+
   def tcpKeepAliveProbeCount(self) -> int:
     """
     Calls Qt's 'int QNetworkRequest::tcpKeepAliveProbeCount() const'.
@@ -605,6 +624,27 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     #  int QNetworkRequest::transferTimeout() const
     return self.uglySide.call(
         'ritual_ZNK15QNetworkRequest15transferTimeoutEv',
+    )
+
+  def transferTimeoutAsDuration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QNetworkRequest::transferTimeoutAsDuration() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html#transferTimeoutAsDuration
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QNetworkRequest::transferTimeoutAsDuration()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK15QNetworkRequest25transferTimeoutAsDurationEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -910,6 +950,56 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  def setTcpKeepAliveIdleTimeBeforeProbes(self, idle: int) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkRequest::setTcpKeepAliveIdleTimeBeforeProbes(std::chrono::seconds
+    idle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html
+
+    Parameters
+    ----------
+
+    idle : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::seconds' says. Passed on as it is.
+    """
+    #  void QNetworkRequest::setTcpKeepAliveIdleTimeBeforeProbes(std::
+    #      chrono::seconds idle)
+    self.uglySide.call(
+        'ritual_ZN15QNetworkRequest35setTcpKeepAliveIdleTimeBeforeProbesENS'
+        't6chrono8durationIlSt5ratioILl1ELl1EEEE',
+        idle,
+    )
+
+  @overload(int)
+  def setTcpKeepAliveIntervalBetweenProbes(self, interval: int) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkRequest::setTcpKeepAliveIntervalBetweenProbes(std::chrono::
+    seconds interval)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html
+
+    Parameters
+    ----------
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::seconds' says. Passed on as it is.
+    """
+    #  void QNetworkRequest::setTcpKeepAliveIntervalBetweenProbes(std::
+    #      chrono::seconds interval)
+    self.uglySide.call(
+        'ritual_ZN15QNetworkRequest36setTcpKeepAliveIntervalBetweenProbesEN'
+        'St6chrono8durationIlSt5ratioILl1ELl1EEEE',
+        interval,
+    )
+
+  @overload(int)
   def setTcpKeepAliveProbeCount(self, probes: int) -> None:
     """
     Calls Qt's 'void QNetworkRequest::setTcpKeepAliveProbeCount(int probes)'.
@@ -1123,94 +1213,52 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QNetworkRequest4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def doSetIdleTimeBeforeProbes(*__, **_) -> Never:
+  @overload(int)
+  def doSetIdleTimeBeforeProbes(self, idle: int) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::duration<int>
-    idle)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.doSetIdleTimeBeforeProbes' has no cute function "
-        "yet. Qt's 'void "
-        "QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::duration<in"
-        "t> idle)': takes a type Python has no way to hand over yet.")
+    idle)'.
 
-  @staticmethod
-  def doSetIntervalBetweenProbes(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html#doSetIdleTimeBeforeProbes
+
+    Parameters
+    ----------
+
+    idle : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::duration<int>' says. Passed on as it is.
     """
-    Qt's 'void
+    #  void QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::
+    #      duration<int> idle)
+    self.uglySide.call(
+        'ritual_ZN15QNetworkRequest25doSetIdleTimeBeforeProbesENSt6chrono8d'
+        'urationIiSt5ratioILl1ELl1EEEE',
+        idle,
+    )
+
+  @overload(int)
+  def doSetIntervalBetweenProbes(self, interval: int) -> None:
+    """
+    Calls Qt's 'void
     QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::duration<int>
-    interval)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.doSetIntervalBetweenProbes' has no cute function "
-        "yet. Qt's 'void "
-        "QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::duration<i"
-        "nt> interval)': takes a type Python has no way to hand over yet.")
+    interval)'.
 
-  @staticmethod
-  def setTcpKeepAliveIdleTimeBeforeProbes(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QNetworkRequest::setTcpKeepAliveIdleTimeBeforeProbes(std::chrono::seconds
-    idle)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.setTcpKeepAliveIdleTimeBeforeProbes' has no cute "
-        "function yet. Qt's 'void "
-        "QNetworkRequest::setTcpKeepAliveIdleTimeBeforeProbes(std::chrono::s"
-        "econds idle)': takes a type Python has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequest.html#doSetIntervalBetweenProbes
 
-  @staticmethod
-  def setTcpKeepAliveIntervalBetweenProbes(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QNetworkRequest::setTcpKeepAliveIntervalBetweenProbes(std::chrono::
-    seconds interval)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.setTcpKeepAliveIntervalBetweenProbes' has no cute "
-        "function yet. Qt's 'void "
-        "QNetworkRequest::setTcpKeepAliveIntervalBetweenProbes(std::chrono::"
-        "seconds interval)': takes a type Python has no way to hand over "
-        "yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def tcpKeepAliveIdleTimeBeforeProbes(*__, **_) -> Never:
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::duration<int>' says. Passed on as it is.
     """
-    Qt's 'std::chrono::seconds
-    QNetworkRequest::tcpKeepAliveIdleTimeBeforeProbes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.tcpKeepAliveIdleTimeBeforeProbes' has no cute "
-        "function yet. Qt's 'std::chrono::seconds "
-        "QNetworkRequest::tcpKeepAliveIdleTimeBeforeProbes() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def tcpKeepAliveIntervalBetweenProbes(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::seconds
-    QNetworkRequest::tcpKeepAliveIntervalBetweenProbes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.tcpKeepAliveIntervalBetweenProbes' has no cute "
-        "function yet. Qt's 'std::chrono::seconds "
-        "QNetworkRequest::tcpKeepAliveIntervalBetweenProbes() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def transferTimeoutAsDuration(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds
-    QNetworkRequest::transferTimeoutAsDuration() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.transferTimeoutAsDuration' has no cute function "
-        "yet. Qt's 'std::chrono::milliseconds "
-        "QNetworkRequest::transferTimeoutAsDuration() const': gives a type "
-        "Python has no way to take yet.")
+    #  void QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::
+    #      duration<int> interval)
+    self.uglySide.call(
+        'ritual_ZN15QNetworkRequest26doSetIntervalBetweenProbesENSt6chrono8'
+        'durationIiSt5ratioILl1ELl1EEEE',
+        interval,
+    )

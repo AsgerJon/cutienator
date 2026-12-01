@@ -10,6 +10,11 @@
 //  The class header stands under '#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER',
 //  so it stays with this file and the define before it, out of the part's
 //  shared header.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtBluetooth/qtbluetoothglobal.h>
 #include <QtCore/qbytearray.h>
 #include <algorithm>
@@ -127,4 +132,43 @@ void ritual_ZN20QPrivateLinearBuffer10ungetBlockEPKcx(
     const char *block,
     qsizetype size) {
   self->ungetBlock(block, size);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  QPrivateLinearBuffer::QPrivateLinearBuffer()
+extern "C" Q_DECL_EXPORT
+QPrivateLinearBuffer *ritual_ZN20QPrivateLinearBufferC1Ev() {
+  return new QPrivateLinearBuffer();
+}
+
+//  reads the data member qsizetype QPrivateLinearBuffer::len
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QPrivateLinearBuffer3len(QPrivateLinearBuffer *self) {
+  return self->len;
+}
+
+//  writes the data member qsizetype QPrivateLinearBuffer::len
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPrivateLinearBuffer3len(
+    QPrivateLinearBuffer *self,
+    qsizetype value) {
+  self->len = value;
+}
+
+//  reads the data member size_t QPrivateLinearBuffer::capacity
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_20QPrivateLinearBuffer8capacity(
+    QPrivateLinearBuffer *self) {
+  return self->capacity;
+}
+
+//  writes the data member size_t QPrivateLinearBuffer::capacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPrivateLinearBuffer8capacity(
+    QPrivateLinearBuffer *self,
+    size_t value) {
+  self->capacity = value;
 }

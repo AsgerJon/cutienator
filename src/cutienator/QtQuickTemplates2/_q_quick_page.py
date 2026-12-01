@@ -145,6 +145,13 @@ class QQuickPage(QQuickPane):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPage'
+  #  The signals Qt declares in QQuickPage, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'headerChanged', 'footerChanged',
+      'implicitHeaderWidthChanged', 'implicitHeaderHeightChanged',
+      'implicitFooterWidthChanged', 'implicitFooterHeightChanged',
+  )
 
   #  A C++ QQuickPage Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

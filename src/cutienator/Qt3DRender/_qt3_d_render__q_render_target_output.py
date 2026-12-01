@@ -184,6 +184,12 @@ class QRenderTargetOutput(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QRenderTargetOutput'
+  #  The signals Qt declares in Qt3DRender::QRenderTargetOutput, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'attachmentPointChanged', 'textureChanged', 'mipLevelChanged',
+      'layerChanged', 'faceChanged',
+  )
 
   #  A C++ Qt3DRender::QRenderTargetOutput Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

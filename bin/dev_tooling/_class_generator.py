@@ -6,20 +6,22 @@ from __future__ import annotations
 import collections
 import keyword
 import os
+import re
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import DependencyTree, RitualGenerator, EnumGenerator
+from . import DependencyTree, RitualGenerator, EnumGenerator, HeaderReader
 from ._cute_name import CuteName
 from ._default_value import DefaultValue
 from ._class_text import ClassText
 from ._function_plan import FunctionPlan
 from .class_tables import (
-    APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, NUMBER_LISTS)
+    APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, LIST_ROLES,
+    MAP_ROLES, NUMBER_LISTS)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Set, Tuple
+  from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
 
   Record = Dict[str, Any]
   Records = Tuple[Record, ...]
@@ -208,6 +210,14 @@ class ClassGenerator:
   __made_fields__ = None  # type: Optional[Records]
   __left_out__ = None  # type: Optional[Reasons]
   __unsupported_names__ = None  # type: Optional[Tuple[Any, ...]]
+  __iteration__ = None  # type: Optional[Record]
+  __shadowed_names__ = frozenset()  # type: FrozenSet[str]
+  #  The folder of 'setKeptFolder', or None.
+  __kept_folder__ = None  # type: Optional[str]
+  #  The classes of Python a signature may name; see 'getShadowedNames'.
+  __python_names__ = (
+      'object', 'int', 'float', 'bool', 'str', 'bytes', 'list', 'dict',
+      'tuple', 'set')
   __needed_names__ = None  # type: Optional[Record]
 
   #  Public Variables
@@ -628,6 +638,36 @@ class ClassGenerator:
       return self.getFunctions(_recursion=True)
     return self.__made_functions__
 
+  def getSignalNames(self) -> Tuple[str, ...]:
+    """
+    Gives the names, as Python has them, of the signals Qt declares in
+    the class itself, in the order Qt declares them, each once however
+    many forms it has, whether the cute class has a working function
+    at the name or one raising 'NotImplementedError', as for a signal
+    only Qt may emit: 'MetaCute' puts a 'Signal' at each. Which
+    functions are signals is read from the header; see
+    'HeaderReader.getSignalLines'.
+    """
+    record = self.getRitualGenerator()._readRecord(self.getClassName())
+    names = []  # type: List[str]
+    for member in record.get('inner', ()):
+      if not isinstance(member, dict):
+        continue
+      if member.get('kind') != 'CXXMethodDecl':
+        continue
+      place = member.get('loc', dict())
+      place = place.get('expansionLoc', place)
+      headerPath, line = place.get('file'), place.get('line')
+      if not headerPath or not line:
+        continue
+      if line not in HeaderReader.getSignalLines(headerPath):
+        continue
+      name = member.get('name', '')
+      name = '%s_' % name if keyword.iskeyword(name) else name
+      if name not in names:
+        names.append(name)
+    return (*names,)
+
   def hasCopying(self) -> bool:
     """Says whether the cute class can be made of another of its own
     class, by Qt's copy constructor: whether one of its '__init__'
@@ -832,6 +872,7 @@ class ClassGenerator:
     self.__made_fields__ = None
     self.__left_out__ = None
     self.__unsupported_names__ = None
+    self.__iteration__ = None
     self.__needed_names__ = None
 
   def setDependencyTree(self, dependencyTree: DependencyTree) -> None:
@@ -1258,6 +1299,10 @@ class ClassGenerator:
       return "a list of '%s': %s" % (holds, found)
     if found is None:
       return "a list of '%s', which has no cute class yet" % holds
+    if not self._hasListRituals(holds, listed):
+      infoSpec = """a list of '%s', whose class has no rituals of that
+      list, so its cute class makes no kind of list of it"""
+      return ' '.join((infoSpec % holds).split())
     self._note('lists', 'QList')
     entry = found['entry']
     if entry == 'THIS':
@@ -1270,6 +1315,19 @@ class ClassGenerator:
         holder='QList[%s]' % found['holder'], lateName=found['entry'],
         className=holds,
     )
+
+  def _hasListRituals(self, className: str, listed: Record) -> bool:
+    """Says whether the class a list holds writes the rituals of that
+    kind of list: only then does its cute class make the kind, as
+    'QList[QUrl]', which a signature names."""
+    if className == self.getClassName():
+      generator = self.getRitualGenerator()
+    else:
+      generator = self.getRitualGenerator(className)
+    roles = {
+        plan['listRole'] for plan in generator.getWritten()
+        if plan['kind'] == 'list' and plan['listed']['tag'] == listed['tag']}
+    return all(role in roles for role in LIST_ROLES)
 
   def _findMap(self, mapped: Record) -> Any:
     """
@@ -1288,6 +1346,15 @@ class ClassGenerator:
       return "a map to '%s': %s" % (holds, found)
     if found is None:
       return "a map to '%s', which has no cute class yet" % holds
+    generator = self.getRitualGenerator(
+        None if holds == self.getClassName() else holds)
+    roles = {
+        plan['mapRole'] for plan in generator.getWritten()
+        if plan['kind'] == 'map' and plan['mapped']['tag'] == mapped['tag']}
+    if any(role not in roles for role in MAP_ROLES):
+      infoSpec = """a map to '%s', whose class has no rituals of that
+      map, so its cute class makes no kind of map of it"""
+      return ' '.join((infoSpec % holds).split())
     self._note('lists', pattern)
     entry = found['entry']
     if entry == 'THIS':
@@ -1375,14 +1442,17 @@ class ClassGenerator:
     """
     Says whether one signature takes only calls another takes as well,
     and not every one of them: whether a class in it is built on the
-    class at the same place of the other.
+    class at the same place of the other. Memory, taken as 'object',
+    takes every call, so anything else at its place is more special.
     """
     if len(first) != len(other) or first == other:
       return False
     tree, className = self.getDependencyTree(), self.getClassName()
     for one, another in zip(first, other):
-      if one == another:
+      if one == another or another == 'object':
         continue
+      if one == 'object':
+        return False
       one = className if one == 'THIS' else one
       another = className if another == 'THIS' else another
       try:
@@ -1392,6 +1462,19 @@ class ClassGenerator:
       if another not in [n for _, n in ancestors]:
         return False
     return True
+
+  @staticmethod
+  def _isTakingRaw(function: Record) -> bool:
+    """Says whether a function takes or gives an address as a number,
+    or takes memory, which gives way where another function takes the
+    same in Python: 'const char *QByteArray::data() const', giving
+    text, keeps the call, 'char *data()' is left out for it."""
+    gives = function.get('gives') or dict()
+    if gives.get('kind') == 'handle':
+      return True
+    return any(
+        parameter['kind'] in ('handle', 'memory', 'path')
+        for parameter in function['parameters'])
 
   def _createFunctions(self) -> None:
     """Decides the functions of the cute class and what is left out."""
@@ -1467,7 +1550,11 @@ class ClassGenerator:
       #  apart.
       taken = dict()  # type: Dict[Tuple[Any, ...], str]
       kept = []
-      for function in group:
+      #  Where two functions take the same in Python, the one taking an
+      #  address as a number or memory gives way: 'QFile::open(int fd,
+      #  ...)' keeps the call, 'open(FILE *f, ...)' is left out for it.
+      #  Each keeps its place among the others.
+      for function in sorted(group, key=self._isTakingRaw):
         shown, kind = function['plan']['function'], function['kind']
         if kind != 'static method':
           #  An operator Qt writes with 'friend' is called on an object
@@ -1531,6 +1618,87 @@ class ClassGenerator:
     self.__unsupported_names__ = unsupported
     self.__made_functions__ = (*functions,)
     self.__left_out__ = (*leftOut,)
+    self.__iteration__ = self._findIteration(functions)
+    if self.__iteration__ is not None:
+      self._note('typing', 'Iterator')
+    #  A class body that binds a name of Python, as a function 'object'
+    #  or a data member 'str', or has one from a class it is built on,
+    #  reads that name where a signature means Python's class; and one
+    #  that binds 'Field', as the enum 'QPixelFormat::Field', reads it
+    #  where a data member means worktoy's.
+    bound = {function['pythonName'] for function in functions}
+    bound.update(name for name, _ in unsupported)
+    bound.update(enumNames)
+    bound.update(field['name'] for field in fields)
+    bound.update(n.rpartition('::')[2] for n in self.getInnerNames())
+    bound.update(self._getDeclaredAbove())
+    self.__shadowed_names__ = frozenset(
+        bound & {*self.__python_names__, 'Field'})
+    if any(entry in self.__shadowed_names__ and entry != 'Field'
+           for function in functions
+           for signature in function['signatures'] for entry in signature):
+      self._note('top', 'builtins')
+    if fields and 'Field' in self.__shadowed_names__:
+      self._note('top', 'desc')
+
+  def getShadowedNames(self) -> FrozenSet[str]:
+    """
+    Gives the names of Python, and 'Field', that the class body binds
+    itself or has from a class it is built on, so that the body reaches
+    Python's own as 'builtins.object' and worktoy's as 'desc.Field'.
+
+    Decided for you, with the functions.
+    """
+    self.getFunctions()
+    return self.__shadowed_names__
+
+  def _findIteration(self, functions: List[Record]) -> Optional[Record]:
+    """
+    Says how the cute class goes through its elements, for a class Qt
+    goes through by 'begin()' and 'end()', as 'QJsonArray': by 'at',
+    from 0 up to what 'size' gives, where the cute class has both, 'at'
+    taking just a number and 'size' nothing. Qt's iterators have no
+    cute class, and this stands in for them. None for a class Qt does
+    not go through so, or where Python has no such 'at' and 'size', or
+    has '__iter__' already.
+
+    Returns
+    -------
+
+    Optional[Record]
+      'annotation': what each element is in Python, as 'at' gives it.
+    """
+    names = {function['pythonName'] for function in functions}
+    if '__iter__' in names:
+      return None
+    record = self.getRitualGenerator()._readRecord(self.getClassName())
+    declared = {
+        member.get('name') for member in record.get('inner', ())
+        if isinstance(member, dict)
+        and member.get('kind') == 'CXXMethodDecl'}
+    if not {'begin', 'end'} <= declared:
+      return None
+    sized = [
+        function for function in functions
+        if function['pythonName'] == 'size' and function['kind'] == 'method'
+        and () in function['signatures']]
+    found = [
+        function for function in functions
+        if function['pythonName'] == 'at' and function['kind'] == 'method'
+        and ('int',) in function['signatures']]
+    if not sized or not found:
+      return None
+    return dict(annotation=found[0]['gives']['annotation'])
+
+  def getIteration(self) -> Optional[Record]:
+    """
+    Gives how the cute class goes through its elements, as
+    '_findIteration' says it, or None.
+
+    Decided for you, with the functions.
+    """
+    self.getFunctions()
+    return self.__iteration__
 
   def _findDeclaredName(self, shown: str) -> Optional[str]:
     """
@@ -1561,6 +1729,17 @@ class ClassGenerator:
         break
     owner, _, tail = head.rstrip().rpartition('::')
     name = (tail.split() or [''])[-1].lstrip('*&')
+    if not owner or not name.lstrip('~').isidentifier():
+      #  What the function gives may itself hold brackets, as the type
+      #  of a lambda, '(lambda at ...)', or a function type,
+      #  'void (QSpan<float>) noexcept': the name is then read where the
+      #  class names it, as 'QRtAudioEngine::audioCallback('.
+      found = re.findall(r'%s::(~?[A-Za-z_]\w*|operator\W+)\s*\(' % (
+          re.escape(self.getClassName()),), shown)
+      if found:
+        owner, name = self.getClassName(), found[-1].strip()
+        if name.startswith('operator'):
+          return None
     if name.startswith('~') and name[1:] == self.getPythonName():
       return None
     if not owner or not name.isidentifier():
@@ -1670,7 +1849,8 @@ class ClassGenerator:
       default = parameter['default']
       if default is not None and 'made' in default:
         self._note('typing', 'Optional')
-      if static and parameter['kind'] in ('address', 'value', 'chars'):
+      if static and parameter['kind'] in (
+          'address', 'value', 'chars', 'memory', 'optional'):
         self._note('top', 'CuteMixin')
       if parameter.get('late'):
         #  A list waits for the class it holds.
@@ -1780,10 +1960,115 @@ class ClassGenerator:
       The tree has no class of that name.
     """
     classFile = self.getClassFile()
-    text = self.getClassText()
+    text = self._keepByHand(self.getClassText())
     with open(classFile, 'w') as file:
       file.write(text)
     return classFile
+
+  @classmethod
+  def setKeptFolder(cls, folder: Optional[str]) -> None:
+    """
+    Sets the folder of the package 'cutienator' whose class files may
+    hold functions written by hand and kept by hand, as
+    'src/cutienator', or None. 'write' keeps each such function, and
+    the heading saying so; see '_keepByHand'.
+    """
+    if folder is not None and not os.path.isdir(folder):
+      raise FileNotFoundError(folder)
+    cls.__kept_folder__ = folder
+
+  @staticmethod
+  def _findBlocks(text: str, name: str) -> List[Tuple[int, int]]:
+    """Gives where each function of a name stands in the body of the
+    class of a file, its decorators with it: (start, end) each."""
+    found = []  # type: List[Tuple[int, int]]
+    pattern = re.compile(r'^(?:  @.*\n)*  def %s\(' % re.escape(name), re.M)
+    for match in pattern.finditer(text):
+      end = text.find('\n', match.end())
+      while end != -1:
+        after = text.find('\n', end + 1)
+        line = text[end + 1:after if after != -1 else len(text)]
+        if line.strip() and not line.startswith(('   ', '  )')):
+          break
+        end = after
+      end = len(text) if end == -1 else end + 1
+      #  The empty lines before the next member stay where they are.
+      while text[match.start():end].endswith('\n\n'):
+        end -= 1
+      found.append((match.start(), end))
+    return found
+
+  def _keepByHand(self, text: str) -> str:
+    """
+    Gives the text of the class file with each function a hand wrote and
+    keeps, as 'QByteArray.__bytes__', taken from the class file of the
+    folder of 'setKeptFolder', in the place of what the generator wrote
+    at its name, with the heading of that file, which names them:
+    "save '__bytes__', written by hand on ... and kept by hand".
+
+    Raises
+    ------
+
+    ValueError
+      The heading names a function the file does not hold.
+    """
+    folder = self.__kept_folder__
+    if folder is None:
+      return text
+    path = os.path.join(
+        folder, self.getPartName(), os.path.basename(self.getClassFile()))
+    if not os.path.isfile(path):
+      return text
+    with open(path) as file:
+      kept = file.read()
+    marker = 'from __future__ import annotations'
+    head = kept.partition(marker)[0]
+    said = ' '.join(
+        line.lstrip('#').strip() for line in head.split('\n')
+        if line.startswith('#'))
+    found = re.search(r"save (.+?), written by hand on \S+ and kept by hand",
+                      said)
+    if found is None:
+      return text
+    for name in re.findall(r"'([^']+)'", found.group(1)):
+      blocks = self._findBlocks(kept, name)
+      if not blocks:
+        infoSpec = """The heading of '%s' keeps '%s' by hand, and the
+        file has no function of that name."""
+        raise ValueError(' '.join((infoSpec % (path, name)).split()))
+      hand = ''.join(kept[start:end] for start, end in blocks)
+      ours = self._findBlocks(text, name)
+      if ours:
+        start = ours[0][0]
+        for begin, end in reversed(ours):
+          text = text[:begin] + text[end:]
+        text = text[:start] + hand + text[start:]
+      else:
+        banner = text.find('  #  Python API')
+        if banner < 0:
+          raise ValueError('%s has no section Python API' % path)
+        at = text.find('\n', text.find('\n', banner) + 1) + 1
+        text = '%s\n%s%s' % (text[:at], hand, text[at:])
+    #  What the functions kept use of Python's own modules, brought in
+    #  at the top as the file of the generator brings in its own.
+    marker = 'from __future__ import annotations\n'
+    handWritten = ''.join(
+        kept[start:end] for name in re.findall(r"'([^']+)'", found.group(1))
+        for start, end in self._findBlocks(kept, name))
+    for module in ('ctypes', 'os'):
+      line = 'import %s\n' % module
+      if '%s.' % module in handWritten and line not in text:
+        text = text.replace(
+            '%s\n' % marker, '%s\n%s' % (marker, line), 1)
+    marker = marker.strip()
+    #  The heading of the kept file, which says what a hand keeps.
+    ownHead = text.partition(marker)[0]
+    keptStart = head.find('#  Written by dev_tooling.ClassGenerator')
+    ownStart = ownHead.find('#  Written by dev_tooling.ClassGenerator')
+    if keptStart < 0 or ownStart < 0:
+      raise ValueError('%s has no heading of the generator' % path)
+    return '%s%s%s' % (
+        ownHead[:ownStart], head[keptStart:], text[len(ownHead):])
 
   def writeStandIn(self, reason: str) -> str:
     """

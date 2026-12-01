@@ -21,7 +21,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QSSGMesh
 
 
@@ -39,9 +38,9 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGMesh::AssetMeshSubset yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGMesh::AssetMeshSubset that Python can read are attributes, 7 in all:
+  QSSGMesh::AssetMeshSubset that Python can read are attributes, 6 in all:
   'name', 'count', 'offset', 'boundsPositionEntryIndex', 'lightmapWidth',
-  'lightmapHeight', 'lods'; see the section 'NAMESPACE'.
+  'lightmapHeight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,6 +48,10 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMesh::AssetMeshSubset::~AssetMeshSubset()': the destructor:
     Python removes its C++ QSSGMesh::AssetMeshSubset by it, and has no other
     use for it.
+  - Qt's 'reads the data member QVector<Mesh::Lod>
+    QSSGMesh::AssetMeshSubset::lods': a list of 'QSSGMesh::Mesh::Lod', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
 
   What to expect
   --------------
@@ -97,7 +100,6 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
   boundsPositionEntryIndex = Field()
   lightmapWidth = Field()
   lightmapHeight = Field()
-  lods = Field()
 
   #  Virtual Variables
 
@@ -163,21 +165,6 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_8QSSGMesh15AssetMeshSubset14lightmapHeight',
     )
-
-  @lods.GET
-  def _getLods(self) -> QList[QSSGMesh.Mesh.Lod]:
-    """
-    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Lod>
-    QSSGMesh::AssetMeshSubset::lods' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QSSGMesh::AssetMeshSubset. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<Mesh::Lod>
-    #      QSSGMesh::AssetMeshSubset::lods
-    address = self.uglySide.call(
-        'ritual_get_8QSSGMesh15AssetMeshSubset4lods',
-    )
-    return QList[QSSGMesh.Mesh.Lod]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,23 +247,6 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
     #      QSSGMesh::AssetMeshSubset::lightmapHeight
     self.uglySide.call(
         'ritual_set_8QSSGMesh15AssetMeshSubset14lightmapHeight', value,
-    )
-
-  @lods.SET
-  def _setLods(self, value: QList[QSSGMesh.Mesh.Lod]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Lod>
-    QSSGMesh::AssetMeshSubset::lods'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGMesh.Mesh.Lod](value)
-    if not isinstance(value, QList[QSSGMesh.Mesh.Lod]):
-      raise TypeException('lods', value, QList[QSSGMesh.Mesh.Lod])
-    #  writes the data member QVector<Mesh::Lod>
-    #      QSSGMesh::AssetMeshSubset::lods
-    self.uglySide.call(
-        'ritual_set_8QSSGMesh15AssetMeshSubset4lods', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

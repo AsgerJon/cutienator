@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickMultiPointHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,9 +68,9 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
   'updated', 'scaleChanged', 'rotationChanged', 'translationChanged',
   'wantsPointerEvent', 'onActiveChanged', 'handlePointerEventImpl'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickPinchHandler that Python can read are attributes, 3 in all:
+  QQuickPinchHandler that Python can read are attributes, 4 in all:
   'm_startDistance', 'm_accumulatedStartCentroidDistance',
-  'm_startTargetPos'; see the section 'NAMESPACE'.
+  'm_startTargetPos', 'm_startAngles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,6 +155,13 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPinchHandler'
+  #  The signals Qt declares in QQuickPinchHandler, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'minimumScaleChanged', 'maximumScaleChanged', 'minimumRotationChanged',
+      'maximumRotationChanged', 'updated', 'scaleChanged', 'rotationChanged',
+      'translationChanged',
+  )
 
   #  Fallback Variables
 
@@ -168,6 +176,7 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
   m_startDistance = Field()
   m_accumulatedStartCentroidDistance = Field()
   m_startTargetPos = Field()
+  m_startAngles = Field()
 
   #  Virtual Variables
 
@@ -212,6 +221,21 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @m_startAngles.GET
+  def _getM_startAngles(self) -> QList[QQuickMultiPointHandler.PointData]:
+    """
+    Reads Qt's data member 'QList<QQuickMultiPointHandler::PointData>
+    QQuickPinchHandler::m_startAngles' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickPinchHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<PointData>
+    #      QQuickPinchHandler::m_startAngles
+    address = self.uglySide.call(
+        'ritual_get_18QQuickPinchHandler13m_startAngles',
+    )
+    return QList[QQuickMultiPointHandler.PointData]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -455,6 +479,28 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
     self.uglySide.call(
         'ritual_set_18QQuickPinchHandler16m_startTargetPos',
         self._valueOf(value, 'QPointF'),
+    )
+
+  @m_startAngles.SET
+  def _setM_startAngles(
+      self,
+      value: QList[QQuickMultiPointHandler.PointData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickMultiPointHandler::PointData>
+    QQuickPinchHandler::m_startAngles'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickMultiPointHandler.PointData](value)
+    if not isinstance(value, QList[QQuickMultiPointHandler.PointData]):
+      raise TypeException(
+          'm_startAngles', value, QList[QQuickMultiPointHandler.PointData])
+    #  writes the data member QList<PointData>
+    #      QQuickPinchHandler::m_startAngles
+    self.uglySide.call(
+        'ritual_set_18QQuickPinchHandler13m_startAngles',
+        self._valueOf(value),
     )
 
   @overload(QPointF)

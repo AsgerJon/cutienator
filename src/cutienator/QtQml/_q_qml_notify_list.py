@@ -12,6 +12,7 @@ QQmlNotifyList binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -52,7 +53,7 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlNotifyList that has a ritual and that Python can
   call so far, 1 name in all: 'layout'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QQmlNotifyList that Python
-  can read are attributes, 3 in all: 'todo', 'maximumTodoIndex',
+  can read are attributes, 4 in all: 'todo', 'notifies', 'maximumTodoIndex',
   'notifiesSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -60,8 +61,9 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlNotifyList::~QQmlNotifyList()': the destructor: Python removes
     its C++ QQmlNotifyList by it, and has no other use for it.
-  - Qt's 'reads the data member QQmlNotifierEndpoint **
-    QQmlNotifyList::notifies': gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QQmlNotifierEndpoint **
+    QQmlNotifyList::notifies': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -105,6 +107,7 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   todo = Field()
+  notifies = Field()
   maximumTodoIndex = Field()
   notifiesSize = Field()
 
@@ -123,6 +126,15 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_14QQmlNotifyList4todo')
     from . import QQmlNotifierEndpoint
     return QQmlNotifierEndpoint._cuteAt(address)
+
+  @notifies.GET
+  def _getNotifies(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlNotifierEndpoint **
+    QQmlNotifyList::notifies'.
+    """
+    #  reads the data member QQmlNotifierEndpoint ** QQmlNotifyList::notifies
+    return self.uglySide.call('ritual_get_14QQmlNotifyList8notifies')
 
   @maximumTodoIndex.GET
   def _getMaximumTodoIndex(self) -> int:

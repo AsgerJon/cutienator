@@ -71,9 +71,11 @@ bool ritual_ZNK6QQmlJS8AotStats10saveToDiskERK7QString(
 //  std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const QString
 //      &aotstatsPath)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJS::AotStats> *ritual_ZN6QQmlJS8AotStats17parseAotstatsFileERK7QString(
+QQmlJS::AotStats *ritual_ZN6QQmlJS8AotStats17parseAotstatsFileERK7QString(
     const QString *aotstatsPath) {
-  return new std::optional<QQmlJS::AotStats>(
+  return [](std::optional<QQmlJS::AotStats> given) -> QQmlJS::AotStats * {
+    return given ? new QQmlJS::AotStats(std::move(*given)) : nullptr;
+  }(
       QQmlJS::AotStats::parseAotstatsFile(
           *aotstatsPath));
 }
@@ -81,9 +83,11 @@ std::optional<QQmlJS::AotStats> *ritual_ZN6QQmlJS8AotStats17parseAotstatsFileERK
 //  std::optional<AotStats> QQmlJS::AotStats::aggregateAotstatsList(const
 //      QString &aotstatsListPath)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJS::AotStats> *ritual_ZN6QQmlJS8AotStats21aggregateAotstatsListERK7QString(
+QQmlJS::AotStats *ritual_ZN6QQmlJS8AotStats21aggregateAotstatsListERK7QString(
     const QString *aotstatsListPath) {
-  return new std::optional<QQmlJS::AotStats>(
+  return [](std::optional<QQmlJS::AotStats> given) -> QQmlJS::AotStats * {
+    return given ? new QQmlJS::AotStats(std::move(*given)) : nullptr;
+  }(
       QQmlJS::AotStats::aggregateAotstatsList(
           *aotstatsListPath));
 }
@@ -91,9 +95,11 @@ std::optional<QQmlJS::AotStats> *ritual_ZN6QQmlJS8AotStats21aggregateAotstatsLis
 //  std::optional<AotStats> QQmlJS::AotStats::fromJsonDocument(const
 //      QJsonDocument &a0)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJS::AotStats> *ritual_ZN6QQmlJS8AotStats16fromJsonDocumentERK13QJsonDocument(
+QQmlJS::AotStats *ritual_ZN6QQmlJS8AotStats16fromJsonDocumentERK13QJsonDocument(
     const QJsonDocument *a0) {
-  return new std::optional<QQmlJS::AotStats>(
+  return [](std::optional<QQmlJS::AotStats> given) -> QQmlJS::AotStats * {
+    return given ? new QQmlJS::AotStats(std::move(*given)) : nullptr;
+  }(
       QQmlJS::AotStats::fromJsonDocument(
           *a0));
 }

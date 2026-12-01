@@ -104,16 +104,15 @@ class QTestFontEngine(QFontEngineBox):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QTestFontEngine::QTestFontEngine(int size)': leans on
-    'QFontEngineBox::boundingBox(QGlyphLayout const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QFontEngineBox::boundingBox(unsigned int)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QTestFontEngine.__init__' has no cute function yet. Qt's "
         "'QTestFontEngine::QTestFontEngine(int size)': leans on "
-        "'QFontEngineBox::boundingBox(QGlyphLayout const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QFontEngineBox::boundingBox(unsigned int)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

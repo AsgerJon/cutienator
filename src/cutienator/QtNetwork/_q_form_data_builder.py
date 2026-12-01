@@ -11,12 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QFormDataPartBuilder
 
@@ -30,8 +31,10 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormDataBuilder that has a ritual and that Python
-  can call so far, 2 names in all: 'swap', 'part'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'swap', 'part', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFormDataBuilder that Python can read are attributes, 1 in all: 'd_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,13 +48,12 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::unique_ptr<QHttpMultiPart>
     QFormDataBuilder::buildMultiPart(Options options)': gives a type Python
     has no way to take yet.
-  - Qt's 'QFormDataBuilderPrivate *QFormDataBuilder::d_func()': gives
-    'QFormDataBuilderPrivate', which has no cute class yet.
   - Qt's 'const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const':
-    gives 'QFormDataBuilderPrivate', which has no cute class yet.
-  - Qt's 'reads the data member QFormDataBuilderPrivate *
-    QFormDataBuilder::d_ptr': gives 'QFormDataBuilderPrivate', which has no
-    cute class yet.
+    takes in Python what 'QFormDataBuilderPrivate
+    *QFormDataBuilder::d_func()' takes.
+  - Qt's 'writes the data member QFormDataBuilderPrivate *
+    QFormDataBuilder::d_ptr': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -70,8 +72,8 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFormDataBuilder.
   - Each name of Qt's QFormDataBuilder that has no cute function yet,
-    'buildMultiPart', 'd_func', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'buildMultiPart', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QFormDataBuilder, each a class in here as in
@@ -110,12 +112,28 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFormDataBuilder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFormDataBuilderPrivate *
+    QFormDataBuilder::d_ptr'.
+    """
+    #  reads the data member QFormDataBuilderPrivate *
+    #      QFormDataBuilder::d_ptr
+    return self.uglySide.call('ritual_get_16QFormDataBuilder5d_ptr')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +232,22 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     from . import QFormDataPartBuilder
     return QFormDataPartBuilder._cuteOwning(address)
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QFormDataBuilderPrivate *QFormDataBuilder::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qformdatabuilder.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QFormDataBuilderPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QFormDataBuilderPrivate *QFormDataBuilder::d_func()
+    return self.uglySide.call('ritual_ZN16QFormDataBuilder6d_funcEv')
+
   @staticmethod
   def buildMultiPart(*__, **_) -> Never:
     """
@@ -226,18 +260,3 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
         "'std::unique_ptr<QHttpMultiPart> "
         "QFormDataBuilder::buildMultiPart(Options options)': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QFormDataBuilderPrivate *QFormDataBuilder::d_func()': gives
-      'QFormDataBuilderPrivate', which has no cute class yet.
-    - Qt's 'const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const':
-      gives 'QFormDataBuilderPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFormDataBuilder.d_func' has no cute function yet. Qt's "
-        "'QFormDataBuilderPrivate *QFormDataBuilder::d_func()': gives "
-        "'QFormDataBuilderPrivate', which has no cute class yet. Qt's "
-        "'const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const': "
-        "gives 'QFormDataBuilderPrivate', which has no cute class yet.")

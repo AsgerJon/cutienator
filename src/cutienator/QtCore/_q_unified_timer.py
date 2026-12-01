@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractAnimationTimer, QAnimationDriver, QMetaObject
   from . import QTimerEvent
@@ -52,22 +52,23 @@ class QUnifiedTimer(QObject):
   -----------
 
   Every function of Qt's QUnifiedTimer that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'instance',
+  call so far, 27 names in all: 'metaObject', 'tr', 'instance',
   'startAnimationTimer', 'stopAnimationTimer', 'pauseAnimationTimer',
   'resumeAnimationTimer', 'setTimingInterval', 'setConsistentTiming',
   'getSpeedModifier', 'setSpeedModifier', 'installAnimationDriver',
   'uninstallAnimationDriver', 'canUninstallAnimationDriver', 'restart',
   'maybeUpdateAnimationsToCurrentTime', 'updateAnimationTimers',
-  'runningAnimationCount', 'startAnimationDriver', 'stopAnimationDriver',
-  'elapsed', 'timerEvent', 'startTimers', 'stopTimer', 'localRestart',
+  'runningAnimationCount', 'registerProfilerCallback',
+  'startAnimationDriver', 'stopAnimationDriver', 'elapsed', 'timerEvent',
+  'startTimers', 'stopTimer', 'localRestart',
   'closestPausedAnimationTimerTimeToFinish'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QUnifiedTimer that Python can
-  read are attributes, 17 in all: 'driver', 'time', 'lastTick',
+  read are attributes, 18 in all: 'driver', 'time', 'lastTick',
   'timingInterval', 'currentAnimationIdx', 'insideTick', 'insideRestart',
   'consistentTiming', 'startTimersPending', 'stopTimerPending',
   'allowNegativeDelta', 'speedModifier', 'animationTimers',
-  'animationTimersToStart', 'pausedAnimationTimers', 'driverStartTime',
-  'temporalDrift'; see the section 'NAMESPACE'.
+  'animationTimersToStart', 'pausedAnimationTimers', 'profilerCallback',
+  'driverStartTime', 'temporalDrift'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,11 +79,9 @@ class QUnifiedTimer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QUnifiedTimer::~QUnifiedTimer()': the destructor: Python never
     removes a C++ QUnifiedTimer.
-  - Qt's 'void QUnifiedTimer::registerProfilerCallback(void (*)(qint64) cb)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member void (*)(qint64)
-    QUnifiedTimer::profilerCallback': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member void (*)(qint64)
+    QUnifiedTimer::profilerCallback': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -103,9 +102,6 @@ class QUnifiedTimer(QObject):
   - Qt tells when it has removed the C++ QUnifiedTimer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QUnifiedTimer that has no cute function yet,
-    'registerProfilerCallback', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,6 +343,7 @@ class QUnifiedTimer(QObject):
   animationTimers = Field()
   animationTimersToStart = Field()
   pausedAnimationTimers = Field()
+  profilerCallback = Field()
   driverStartTime = Field()
   temporalDrift = Field()
 
@@ -511,6 +508,15 @@ class QUnifiedTimer(QObject):
     )
     from . import QAbstractAnimationTimer
     return QList[QAbstractAnimationTimer]._cuteInside(address, self)
+
+  @profilerCallback.GET
+  def _getProfilerCallback(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(qint64)
+    QUnifiedTimer::profilerCallback'.
+    """
+    #  reads the data member void (*)(qint64) QUnifiedTimer::profilerCallback
+    return self.uglySide.call('ritual_get_13QUnifiedTimer16profilerCallback')
 
   @driverStartTime.GET
   def _getDriverStartTime(self) -> int:
@@ -1030,6 +1036,28 @@ class QUnifiedTimer(QObject):
     #  void QUnifiedTimer::updateAnimationTimers()
     self.uglySide.call('ritual_ZN13QUnifiedTimer21updateAnimationTimersEv')
 
+  @overload(int)
+  @overload(NoneType)
+  def registerProfilerCallback(self, cb: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QUnifiedTimer::registerProfilerCallback(void (*)(qint64)
+    cb)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qunifiedtimer.html#registerProfilerCallback
+
+    Parameters
+    ----------
+
+    cb : Optional[int]
+      The address of a 'void (*)(qint64)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QUnifiedTimer::registerProfilerCallback(void (*)(qint64) cb)
+    self.uglySide.call(
+        'ritual_ZN13QUnifiedTimer24registerProfilerCallbackEPFvxE', cb,
+    )
+
   def startAnimationDriver(self) -> None:
     """
     Calls Qt's 'void QUnifiedTimer::startAnimationDriver()'.
@@ -1111,14 +1139,3 @@ class QUnifiedTimer(QObject):
         'ritual_ZN13QUnifiedTimer39closestPausedAnimationTimerTimeToFinishE'
         'v',
     )
-
-  @staticmethod
-  def registerProfilerCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QUnifiedTimer::registerProfilerCallback(void (*)(qint64) cb)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUnifiedTimer.registerProfilerCallback' has no cute function yet. "
-        "Qt's 'void QUnifiedTimer::registerProfilerCallback(void "
-        "(*)(qint64) cb)': takes a type Python has no way to hand over yet.")

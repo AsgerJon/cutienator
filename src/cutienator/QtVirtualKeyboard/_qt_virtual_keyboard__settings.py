@@ -195,6 +195,21 @@ class Settings(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::Settings'
+  #  The signals Qt declares in QtVirtualKeyboard::Settings, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'styleChanged', 'styleNameChanged', 'requestResetStyle',
+      'localeChanged', 'availableLocalesChanged', 'activeLocalesChanged',
+      'layoutPathChanged', 'wclAutoHideDelayChanged',
+      'wclAlwaysVisibleChanged', 'wclAutoCommitWordChanged',
+      'fullScreenModeChanged', 'userDataPathChanged', 'userDataReset',
+      'hwrTimeoutForAlphabeticChanged', 'hwrTimeoutForCjkChanged',
+      'inputMethodHintsChanged', 'handwritingModeDisabledChanged',
+      'defaultInputMethodDisabledChanged',
+      'defaultDictionaryDisabledChanged', 'visibleFunctionKeysChanged',
+      'closeOnReturnChanged', 'keySoundVolumeChanged',
+      'arrowKeyNavigationEnabledChanged',
+  )
 
   #  What C++ makes a QtVirtualKeyboard::Settings of, unasked, where a
   #  QtVirtualKeyboard::Settings is taken: the one argument of each

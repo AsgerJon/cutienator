@@ -17,14 +17,15 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QLottieBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QLottieTrimPath
   from ..QtCore import QJsonObject
@@ -82,6 +83,187 @@ class QLottieShape(QLottieBase):
   - A function giving a QLottieShape back gives a copy the ritual made for
     Python, in a new cute QLottieShape.
   """
+
+  #  The enums Qt writes inside QLottieShape, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class OwnsAppliedTrim(CuteNum, scoped=True):
+    """
+    The enum 'QLottieShape::OwnsAppliedTrim' of Qt, with the 2 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    No = Kee[int](0)
+    Yes = Kee[int](1)
+
+  #  The classes Qt writes inside QLottieShape, each a class in here as in
+  #  C++.
+
+  class AppliedTrimPtr(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLottieShape::AppliedTrimPtr: a plain Python object
+    standing in front of one C++ QLottieShape::AppliedTrimPtr.
+
+    What exists
+    -----------
+
+    Every function of Qt's QLottieShape::AppliedTrimPtr that has a ritual and
+    that Python can call so far, 2 names in all: 'data', 'owns'. It can be
+    made from Python, in 1 way; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLottieShape::AppliedTrimPtr::~AppliedTrimPtr()': the destructor:
+      Python never removes a C++ QLottieShape::AppliedTrimPtr.
+    - Qt's 'void QLottieShape::AppliedTrimPtr::reset(QLottieTrimPath
+      *appliedTrim, OwnsAppliedTrim owns)': names the enum
+      'QLottieShape::OwnsAppliedTrim', whose class cannot be named here.
+
+    What has no ritual
+    ------------------
+
+    4 of the 9 functions Qt declares: 4 forbidden.
+
+    What to expect
+    --------------
+
+    - The C++ QLottieShape::AppliedTrimPtr is created at the first use, not
+      by 'QLottieShape::AppliedTrimPtr(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QLottieShape::AppliedTrimPtr.
+    - Each name of Qt's QLottieShape::AppliedTrimPtr that has no cute
+      function yet, 'reset', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLottieShape::AppliedTrimPtr'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def data(self) -> Optional[QLottieTrimPath]:
+      """
+      Calls Qt's 'QLottieTrimPath *QLottieShape::AppliedTrimPtr::data()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottieshape-appliedtrimptr.html#data
+
+      Returns
+      -------
+
+      Optional[QLottieTrimPath]
+        The cute object standing for what Qt gave back. None when Qt gave
+        back no object.
+      """
+      #  QLottieTrimPath *QLottieShape::AppliedTrimPtr::data() const
+      address = self.uglySide.call(
+          'ritual_ZNK12QLottieShape14AppliedTrimPtr4dataEv',
+      )
+      from . import QLottieTrimPath
+      return QLottieTrimPath._cuteAt(address)
+
+    def owns(self) -> bool:
+      """
+      Calls Qt's 'bool QLottieShape::AppliedTrimPtr::owns() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottieshape-appliedtrimptr.html#owns
+      """
+      #  bool QLottieShape::AppliedTrimPtr::owns() const
+      return self.uglySide.call(
+          'ritual_ZNK12QLottieShape14AppliedTrimPtr4ownsEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieShape::AppliedTrimPtr::AppliedTrimPtr()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottieshape-appliedtrimptr.html#AppliedTrimPtr
+      """
+      #  QLottieShape::AppliedTrimPtr::AppliedTrimPtr()
+      self._noteCreation(QLottieShape.AppliedTrimPtr, lambda: Rituals.call(
+          'ritual_ZN12QLottieShape14AppliedTrimPtrC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def reset(*__, **_) -> Never:
+      """
+      Qt's 'void QLottieShape::AppliedTrimPtr::reset(QLottieTrimPath
+      *appliedTrim, OwnsAppliedTrim owns)': names the enum
+      'QLottieShape::OwnsAppliedTrim', whose class cannot be named here.
+      """
+      raise NotImplementedError(
+          "'QLottieShape.AppliedTrimPtr.reset' has no cute function yet. "
+          "Qt's 'void QLottieShape::AppliedTrimPtr::reset(QLottieTrimPath "
+          "*appliedTrim, OwnsAppliedTrim owns)': names the enum "
+          "'QLottieShape::OwnsAppliedTrim', whose class cannot be named "
+          "here.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

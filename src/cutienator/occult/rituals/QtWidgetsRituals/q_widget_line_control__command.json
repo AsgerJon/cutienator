@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWidgets/6.12.0/QtWidgets/private/qwidgetlinecontrol_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN18QWidgetLineControl7CommandC1ENS_11CommandTypeEi5QCharii": [
+      "address", "int", "int", "address", "int", "int"
+    ],
+    "ritual_get_18QWidgetLineControl7Command4type": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl7Command4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl7Command2uc": ["address", "address"],
+    "ritual_set_18QWidgetLineControl7Command2uc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl7Command3pos": ["int", "address"],
+    "ritual_set_18QWidgetLineControl7Command3pos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl7Command8selStart": ["int", "address"],
+    "ritual_set_18QWidgetLineControl7Command8selStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl7Command6selEnd": ["int", "address"],
+    "ritual_set_18QWidgetLineControl7Command6selEnd": [
+      "nothing", "address", "int"
+    ]
+  }
+}

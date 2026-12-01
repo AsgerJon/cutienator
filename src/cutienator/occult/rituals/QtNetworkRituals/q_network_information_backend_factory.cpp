@@ -14,76 +14,86 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef QString * (*CuteQNetworkInformationBackendFactoryCall0)(const void *, int *);
+typedef void * (*CuteQNetworkInformationBackendFactoryCall1)(const void *, int, int *);
+typedef int (*CuteQNetworkInformationBackendFactoryCall2)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNetworkInformationBackendFactoryCall1)(const void *, QEvent *, int *);
+typedef bool (*CuteQNetworkInformationBackendFactoryCall3)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNetworkInformationBackendFactoryCall2)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQNetworkInformationBackendFactoryCall4)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkInformationBackendFactoryCall3)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQNetworkInformationBackendFactoryCall5)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkInformationBackendFactoryCall4)(const void *, QChildEvent *, int *);
+typedef void (*CuteQNetworkInformationBackendFactoryCall6)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkInformationBackendFactoryCall5)(const void *, QEvent *, int *);
+typedef void (*CuteQNetworkInformationBackendFactoryCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkInformationBackendFactoryCall6)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQNetworkInformationBackendFactoryCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNetworkInformationBackendFactoryCall7)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQNetworkInformationBackendFactoryCall9)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQNetworkInformationBackendFactory : public QNetworkInformationBackendFactory {
 public:
   using QNetworkInformationBackendFactory::QNetworkInformationBackendFactory;
-  void *taken[8] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK33QNetworkInformationBackendFactory4nameEv")) {
       taken[0] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK33QNetworkInformationBackendFactory6createE6QFlagsIN19QNetworkInformation7FeatureEE")) {
       taken[1] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK33QNetworkInformationBackendFactory17featuresSupportedEv")) {
       taken[2] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -102,15 +112,40 @@ public:
         return back;
       }
     }
-    return {};
+    return QString();
+  }
+
+  //  QNetworkInformationBackend
+  //      *QNetworkInformationBackendFactory::create(Features
+  //      requiredFeatures) const
+  QNetworkInformationBackend *create(
+      QNetworkInformationBackendFactory::Features requiredFeatures) const override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQNetworkInformationBackendFactoryCall1 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall1>(taken[1]);
+      void * given = call(this, static_cast<int>(requiredFeatures.toInt()), &handled);
+      if (handled) return static_cast<QNetworkInformationBackend *>(given);
+    }
+    return nullptr;
+  }
+
+  //  Features QNetworkInformationBackendFactory::featuresSupported() const
+  QNetworkInformationBackendFactory::Features featuresSupported() const override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQNetworkInformationBackendFactoryCall2 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall2>(taken[2]);
+      int given = call(this, &handled);
+      if (handled) return QFlags<QNetworkInformation::Feature>::fromInt(given);
+    }
+    return QNetworkInformationBackendFactory::Features();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[1]) {
+    if (taken[3]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall1 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall1>(taken[1]);
+      CuteQNetworkInformationBackendFactoryCall3 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall3>(taken[3]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -121,9 +156,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[2]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall2 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall2>(taken[2]);
+      CuteQNetworkInformationBackendFactoryCall4 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall4>(taken[4]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -134,9 +169,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[3]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall3 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall3>(taken[3]);
+      CuteQNetworkInformationBackendFactoryCall5 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall5>(taken[5]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -147,9 +182,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[4]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall4 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall4>(taken[4]);
+      CuteQNetworkInformationBackendFactoryCall6 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall6>(taken[6]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -160,9 +195,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[5]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall5 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall5>(taken[5]);
+      CuteQNetworkInformationBackendFactoryCall7 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall7>(taken[7]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -173,9 +208,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
+    if (taken[8]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall6 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall6>(taken[6]);
+      CuteQNetworkInformationBackendFactoryCall8 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall8>(taken[8]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -186,9 +221,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQNetworkInformationBackendFactoryCall7 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall7>(taken[7]);
+      CuteQNetworkInformationBackendFactoryCall9 call = reinterpret_cast<CuteQNetworkInformationBackendFactoryCall9>(taken[9]);
       call(this, &signal, &handled);
       if (handled) return;
     }

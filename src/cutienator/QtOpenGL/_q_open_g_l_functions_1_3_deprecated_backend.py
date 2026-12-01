@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_1_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
@@ -93,7 +94,22 @@ class QOpenGLFunctions_1_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_1_3_DeprecatedBackend::Functions
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QOpenGLFunctions_1_3_DeprecatedBackend::Functions that
+    Python can read are attributes, 37 in all: 'MultTransposeMatrixd',
+    'MultTransposeMatrixf', 'LoadTransposeMatrixd', 'LoadTransposeMatrixf',
+    'MultiTexCoord4sv', 'MultiTexCoord4s', 'MultiTexCoord4iv',
+    'MultiTexCoord4i', 'MultiTexCoord4fv', 'MultiTexCoord4f',
+    'MultiTexCoord4dv', 'MultiTexCoord4d', 'MultiTexCoord3sv',
+    'MultiTexCoord3s', 'MultiTexCoord3iv', 'MultiTexCoord3i',
+    'MultiTexCoord3fv', 'MultiTexCoord3f', 'MultiTexCoord3dv',
+    'MultiTexCoord3d', 'MultiTexCoord2sv', 'MultiTexCoord2s',
+    'MultiTexCoord2iv', 'MultiTexCoord2i', 'MultiTexCoord2fv',
+    'MultiTexCoord2f', 'MultiTexCoord2dv', 'MultiTexCoord2d',
+    'MultiTexCoord1sv', 'MultiTexCoord1s', 'MultiTexCoord1iv',
+    'MultiTexCoord1i', 'MultiTexCoord1fv', 'MultiTexCoord1f',
+    'MultiTexCoord1dv', 'MultiTexCoord1d', 'ClientActiveTexture'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -102,122 +118,129 @@ class QOpenGLFunctions_1_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
       the destructor: Python removes its C++
       QOpenGLFunctions_1_3_DeprecatedBackend::Functions by it, and has no
       other use for it.
-    - Qt's 'reads the data member void (*)(const GLdouble *)
+    - Qt's 'writes the data member void (*)(const GLdouble *)
       QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
-      MultTransposeMatrixd': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(const GLfloat *)
+      MultTransposeMatrixd': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(const GLfloat *)
       QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
-      MultTransposeMatrixf': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(const GLdouble *)
+      MultTransposeMatrixf': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(const GLdouble *)
       QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
-      LoadTransposeMatrixd': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(const GLfloat *)
+      LoadTransposeMatrixd': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(const GLfloat *)
       QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
-      LoadTransposeMatrixf': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLshort *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLshort, GLshort, GLshort,
-      GLshort)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLint *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4iv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      LoadTransposeMatrixf': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLshort, GLshort,
+      GLshort, GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4iv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint,
       GLint)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4i':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLfloat *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLfloat, GLfloat, GLfloat,
-      GLfloat)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLdouble *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLdouble, GLdouble,
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4i': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLfloat, GLfloat,
+      GLfloat, GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLdouble, GLdouble,
       GLdouble, GLdouble)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLshort *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLshort, GLshort, GLshort)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLint *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3iv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3i':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLfloat *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLfloat, GLfloat, GLfloat)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLdouble *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLdouble, GLdouble,
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLshort, GLshort,
+      GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3iv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3i': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLfloat, GLfloat,
+      GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLdouble, GLdouble,
       GLdouble)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLshort *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLshort, GLshort)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLint *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2iv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2i':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLfloat *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLfloat, GLfloat)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLdouble *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLdouble, GLdouble)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLshort *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1sv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLshort)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1s':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLint *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1iv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1i':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLfloat *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1fv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLfloat)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1f':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLdouble *)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1dv':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLdouble)
-      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1d':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLshort, GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2iv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2i': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLfloat, GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLdouble, GLdouble)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1sv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1s': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1iv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1i': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1f': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1dv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLdouble)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1d': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum)
       QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
-      ClientActiveTexture': gives a type Python has no way to take yet.
+      ClientActiveTexture': a data member of a type Python has no way to hand
+      over yet.
 
     What to expect
     --------------
@@ -259,12 +282,577 @@ class QOpenGLFunctions_1_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QOpenGLFunctions_1_3_DeprecatedBackend::Functions, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    MultTransposeMatrixd = Field()
+    MultTransposeMatrixf = Field()
+    LoadTransposeMatrixd = Field()
+    LoadTransposeMatrixf = Field()
+    MultiTexCoord4sv = Field()
+    MultiTexCoord4s = Field()
+    MultiTexCoord4iv = Field()
+    MultiTexCoord4i = Field()
+    MultiTexCoord4fv = Field()
+    MultiTexCoord4f = Field()
+    MultiTexCoord4dv = Field()
+    MultiTexCoord4d = Field()
+    MultiTexCoord3sv = Field()
+    MultiTexCoord3s = Field()
+    MultiTexCoord3iv = Field()
+    MultiTexCoord3i = Field()
+    MultiTexCoord3fv = Field()
+    MultiTexCoord3f = Field()
+    MultiTexCoord3dv = Field()
+    MultiTexCoord3d = Field()
+    MultiTexCoord2sv = Field()
+    MultiTexCoord2s = Field()
+    MultiTexCoord2iv = Field()
+    MultiTexCoord2i = Field()
+    MultiTexCoord2fv = Field()
+    MultiTexCoord2f = Field()
+    MultiTexCoord2dv = Field()
+    MultiTexCoord2d = Field()
+    MultiTexCoord1sv = Field()
+    MultiTexCoord1s = Field()
+    MultiTexCoord1iv = Field()
+    MultiTexCoord1i = Field()
+    MultiTexCoord1fv = Field()
+    MultiTexCoord1f = Field()
+    MultiTexCoord1dv = Field()
+    MultiTexCoord1d = Field()
+    ClientActiveTexture = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @MultTransposeMatrixd.GET
+    def _getMultTransposeMatrixd(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultTransposeMatrixd'.
+      """
+      #  reads the data member void (*)(const GLdouble *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultTransposeMatrixd
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions20M'
+          'ultTransposeMatrixd',
+      )
+
+    @MultTransposeMatrixf.GET
+    def _getMultTransposeMatrixf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultTransposeMatrixf'.
+      """
+      #  reads the data member void (*)(const GLfloat *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultTransposeMatrixf
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions20M'
+          'ultTransposeMatrixf',
+      )
+
+    @LoadTransposeMatrixd.GET
+    def _getLoadTransposeMatrixd(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::LoadTransposeMatrixd'.
+      """
+      #  reads the data member void (*)(const GLdouble *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      LoadTransposeMatrixd
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions20L'
+          'oadTransposeMatrixd',
+      )
+
+    @LoadTransposeMatrixf.GET
+    def _getLoadTransposeMatrixf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::LoadTransposeMatrixf'.
+      """
+      #  reads the data member void (*)(const GLfloat *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      LoadTransposeMatrixf
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions20L'
+          'oadTransposeMatrixf',
+      )
+
+    @MultiTexCoord4sv.GET
+    def _getMultiTexCoord4sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4sv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLshort *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord4sv',
+      )
+
+    @MultiTexCoord4s.GET
+    def _getMultiTexCoord4s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLshort, GLshort, GLshort,
+      GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4s'.
+      """
+      #  reads the data member void (*)(GLenum, GLshort, GLshort, GLshort,
+      #      GLshort) QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord4s',
+      )
+
+    @MultiTexCoord4iv.GET
+    def _getMultiTexCoord4iv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4iv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLint *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4iv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord4iv',
+      )
+
+    @MultiTexCoord4i.GET
+    def _getMultiTexCoord4i(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4i'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4i
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord4i',
+      )
+
+    @MultiTexCoord4fv.GET
+    def _getMultiTexCoord4fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4fv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord4fv',
+      )
+
+    @MultiTexCoord4f.GET
+    def _getMultiTexCoord4f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLfloat, GLfloat, GLfloat,
+      GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4f'.
+      """
+      #  reads the data member void (*)(GLenum, GLfloat, GLfloat, GLfloat,
+      #      GLfloat) QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord4f',
+      )
+
+    @MultiTexCoord4dv.GET
+    def _getMultiTexCoord4dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4dv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLdouble *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord4dv',
+      )
+
+    @MultiTexCoord4d.GET
+    def _getMultiTexCoord4d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLdouble, GLdouble, GLdouble,
+      GLdouble)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord4d'.
+      """
+      #  reads the data member void (*)(GLenum, GLdouble, GLdouble, GLdouble,
+      #      GLdouble) QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord4d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord4d',
+      )
+
+    @MultiTexCoord3sv.GET
+    def _getMultiTexCoord3sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3sv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLshort *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord3sv',
+      )
+
+    @MultiTexCoord3s.GET
+    def _getMultiTexCoord3s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLshort, GLshort, GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3s'.
+      """
+      #  reads the data member void (*)(GLenum, GLshort, GLshort, GLshort)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord3s',
+      )
+
+    @MultiTexCoord3iv.GET
+    def _getMultiTexCoord3iv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3iv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLint *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3iv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord3iv',
+      )
+
+    @MultiTexCoord3i.GET
+    def _getMultiTexCoord3i(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3i'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3i
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord3i',
+      )
+
+    @MultiTexCoord3fv.GET
+    def _getMultiTexCoord3fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3fv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord3fv',
+      )
+
+    @MultiTexCoord3f.GET
+    def _getMultiTexCoord3f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLfloat, GLfloat, GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3f'.
+      """
+      #  reads the data member void (*)(GLenum, GLfloat, GLfloat, GLfloat)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord3f',
+      )
+
+    @MultiTexCoord3dv.GET
+    def _getMultiTexCoord3dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3dv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLdouble *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord3dv',
+      )
+
+    @MultiTexCoord3d.GET
+    def _getMultiTexCoord3d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLdouble, GLdouble, GLdouble)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord3d'.
+      """
+      #  reads the data member void (*)(GLenum, GLdouble, GLdouble, GLdouble)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord3d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord3d',
+      )
+
+    @MultiTexCoord2sv.GET
+    def _getMultiTexCoord2sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2sv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLshort *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord2sv',
+      )
+
+    @MultiTexCoord2s.GET
+    def _getMultiTexCoord2s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLshort, GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2s'.
+      """
+      #  reads the data member void (*)(GLenum, GLshort, GLshort)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord2s',
+      )
+
+    @MultiTexCoord2iv.GET
+    def _getMultiTexCoord2iv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2iv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLint *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2iv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord2iv',
+      )
+
+    @MultiTexCoord2i.GET
+    def _getMultiTexCoord2i(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2i'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2i
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord2i',
+      )
+
+    @MultiTexCoord2fv.GET
+    def _getMultiTexCoord2fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2fv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord2fv',
+      )
+
+    @MultiTexCoord2f.GET
+    def _getMultiTexCoord2f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLfloat, GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2f'.
+      """
+      #  reads the data member void (*)(GLenum, GLfloat, GLfloat)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord2f',
+      )
+
+    @MultiTexCoord2dv.GET
+    def _getMultiTexCoord2dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2dv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLdouble *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord2dv',
+      )
+
+    @MultiTexCoord2d.GET
+    def _getMultiTexCoord2d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLdouble, GLdouble)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord2d'.
+      """
+      #  reads the data member void (*)(GLenum, GLdouble, GLdouble)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord2d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord2d',
+      )
+
+    @MultiTexCoord1sv.GET
+    def _getMultiTexCoord1sv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLshort *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1sv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLshort *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1sv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord1sv',
+      )
+
+    @MultiTexCoord1s.GET
+    def _getMultiTexCoord1s(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLshort)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1s'.
+      """
+      #  reads the data member void (*)(GLenum, GLshort)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1s
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord1s',
+      )
+
+    @MultiTexCoord1iv.GET
+    def _getMultiTexCoord1iv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1iv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLint *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1iv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord1iv',
+      )
+
+    @MultiTexCoord1i.GET
+    def _getMultiTexCoord1i(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1i'.
+      """
+      #  reads the data member void (*)(GLenum, GLint)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1i
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord1i',
+      )
+
+    @MultiTexCoord1fv.GET
+    def _getMultiTexCoord1fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1fv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1fv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord1fv',
+      )
+
+    @MultiTexCoord1f.GET
+    def _getMultiTexCoord1f(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLfloat)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1f'.
+      """
+      #  reads the data member void (*)(GLenum, GLfloat)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1f
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord1f',
+      )
+
+    @MultiTexCoord1dv.GET
+    def _getMultiTexCoord1dv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLdouble *)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1dv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLdouble *)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1dv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions16M'
+          'ultiTexCoord1dv',
+      )
+
+    @MultiTexCoord1d.GET
+    def _getMultiTexCoord1d(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLdouble)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::MultiTexCoord1d'.
+      """
+      #  reads the data member void (*)(GLenum, GLdouble)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      MultiTexCoord1d
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions15M'
+          'ultiTexCoord1d',
+      )
+
+    @ClientActiveTexture.GET
+    def _getClientActiveTexture(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum)
+      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::ClientActiveTexture'.
+      """
+      #  reads the data member void (*)(GLenum)
+      #      QOpenGLFunctions_1_3_DeprecatedBackend::Functions::
+      #      ClientActiveTexture
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_3_DeprecatedBackend9Functions19C'
+          'lientActiveTexture',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

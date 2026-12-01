@@ -12,6 +12,7 @@ QQmlDelayedError binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -58,16 +59,17 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
   'error', 'clearError', 'setErrorLocation', 'setErrorDescription',
   'setErrorObject', 'catchJavaScriptException'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QQmlDelayedError that
-  Python can read are attributes, 2 in all: 'm_error', 'nextError'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 3 in all: 'm_error', 'nextError',
+  'prevError'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlDelayedError::~QQmlDelayedError()': the destructor: Python
     removes its C++ QQmlDelayedError by it, and has no other use for it.
-  - Qt's 'reads the data member QQmlDelayedError **
-    QQmlDelayedError::prevError': gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QQmlDelayedError **
+    QQmlDelayedError::prevError': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -112,6 +114,7 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_error = Field()
   nextError = Field()
+  prevError = Field()
 
   #  Virtual Variables
 
@@ -140,6 +143,14 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
     #  reads the data member QQmlDelayedError * QQmlDelayedError::nextError
     address = self.uglySide.call('ritual_get_16QQmlDelayedError9nextError')
     return QQmlDelayedError._cuteAt(address)
+
+  @prevError.GET
+  def _getPrevError(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlDelayedError ** QQmlDelayedError::prevError'.
+    """
+    #  reads the data member QQmlDelayedError ** QQmlDelayedError::prevError
+    return self.uglySide.call('ritual_get_16QQmlDelayedError9prevError')
 
   def isValid(self) -> bool:
     """

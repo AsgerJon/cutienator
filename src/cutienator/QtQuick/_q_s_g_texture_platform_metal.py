@@ -49,16 +49,11 @@ class QSGTexturePlatformMetal(QNativeInterface.QSGMetalTexture):
   What exists
   -----------
 
-  No function of Qt's QSGTexturePlatformMetal yet. It can be made from
+  Every function of Qt's QSGTexturePlatformMetal that has a ritual and that
+  Python can call so far, 1 name in all: 'nativeTexture'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   QSGTexturePlatformMetal that Python can read are attributes, 1 in all:
   'm_texture'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'id QSGTexturePlatformMetal::nativeTexture() const': gives 'struct
-    objc_object', which has no cute class yet.
 
   What to expect
   --------------
@@ -125,6 +120,26 @@ class QSGTexturePlatformMetal(QNativeInterface.QSGMetalTexture):
     )
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
+
+  def nativeTexture(self) -> Optional[int]:
+    """
+    Calls Qt's 'id QSGTexturePlatformMetal::nativeTexture() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgtextureplatformmetal.html#nativeTexture
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'id', as a number; None when Qt gave back
+      no address.
+    """
+    #  id QSGTexturePlatformMetal::nativeTexture() const
+    ritual = 'ritual_ZNK23QSGTexturePlatformMetal13nativeTextureEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QSGTexturePlatformMetal13nativeTextureEv'
+    return self.uglySide.call(ritual)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

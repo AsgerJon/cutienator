@@ -35,6 +35,101 @@
     ],
     "ritual_ZN15QQuickStyleItem5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN15QQuickStyleItem12contentWidthEv": ["double", "address"],
+    "ritual_ZN15QQuickStyleItem15setContentWidthEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZN15QQuickStyleItem13contentHeightEv": ["double", "address"],
+    "ritual_ZN15QQuickStyleItem16setContentHeightEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZNK15QQuickStyleItem14contentPaddingEv": ["address", "address"],
+    "ritual_ZNK15QQuickStyleItem13layoutMarginsEv": ["address", "address"],
+    "ritual_ZNK15QQuickStyleItem11minimumSizeEv": ["address", "address"],
+    "ritual_ZNK15QQuickStyleItem9imageSizeEv": ["address", "address"],
+    "ritual_ZNK15QQuickStyleItem16focusFrameRadiusEv": ["double", "address"],
+    "ritual_ZN15QQuickStyleItem17markGeometryDirtyEv": ["nothing", "address"],
+    "ritual_ZN15QQuickStyleItem14markImageDirtyEv": ["nothing", "address"],
+    "ritual_ZN15QQuickStyleItem14controlChangedEv": ["nothing", "address"],
+    "ritual_ZN15QQuickStyleItem21contentPaddingChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN15QQuickStyleItem20layoutMarginsChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN15QQuickStyleItem11fontChangedEv": ["nothing", "address"],
+    "ritual_ZN15QQuickStyleItem18minimumSizeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN15QQuickStyleItem11controlSizeEP10QQuickItem": [
+      "int", "address"
+    ],
+    "ritual_ZNK15QQuickStyleItem19initStyleOptionBaseERN4QQC212QStyleOptionE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN15QQuickStyleItem19paintControlToImageEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK15QQuickStyleItem14dprAlignedSizeEi": [
+      "int", "address", "int"
+    ],
+    "ritual_ZN15QQuickStyleItem12addDebugInfoEv": ["nothing", "address"],
+    "ritual_get_15QQuickStyleItem12m_debugFlags": ["int", "address"],
+    "ritual_set_15QQuickStyleItem12m_debugFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickStyleItem15m_overrideState": ["int", "address"],
+    "ritual_set_15QQuickStyleItem15m_overrideState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickStyleItem14m_paintedImage": ["address", "address"],
+    "ritual_set_15QQuickStyleItem14m_paintedImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickStyleItem19m_styleItemGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuickStyleItem19m_styleItemGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickStyleItem13m_contentSize": ["address", "address"],
+    "ritual_set_15QQuickStyleItem13m_contentSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickStyleItem7m_dirty": ["int", "address"],
+    "ritual_set_15QQuickStyleItem7m_dirty": ["nothing", "address", "int"],
+    "ritual_get_15QQuickStyleItem19m_useNinePatchImage": ["bool", "address"],
+    "ritual_set_15QQuickStyleItem19m_useNinePatchImage": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickStyleItem11m_polishing": ["bool", "address"],
+    "ritual_set_15QQuickStyleItem11m_polishing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickStyleItem17m_connectedWindow": ["address", "address"],
+    "ritual_set_15QQuickStyleItem17m_connectedWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickStyleItem20m_transitionDuration": ["int", "address"],
+    "ritual_set_15QQuickStyleItem20m_transitionDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_take_QQuickStyleItem": ["bool", "address", "chars", "address"],
+    "ritual_own_ZNK15QQuickStyleItem9styleFontEP10QQuickItem": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN15QQuickStyleItem15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QQuickStyleItem14geometryChangeERK6QRectFS2_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QQuickStyleItem10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZNK15QQuickStyleItem16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

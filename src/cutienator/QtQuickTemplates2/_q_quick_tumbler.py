@@ -209,6 +209,13 @@ class QQuickTumbler(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTumbler'
+  #  The signals Qt declares in QQuickTumbler, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'countChanged', 'currentIndexChanged',
+      'currentItemChanged', 'delegateChanged', 'visibleItemCountChanged',
+      'wrapChanged', 'movingChanged', 'flickDecelerationChanged',
+  )
 
   #  A C++ QQuickTumbler Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

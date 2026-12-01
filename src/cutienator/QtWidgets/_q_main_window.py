@@ -53,7 +53,7 @@ class QMainWindow(QWidget):
   -----------
 
   Every function of Qt's QMainWindow that has a ritual and that Python can
-  call so far, 56 names in all: 'metaObject', 'tr', 'iconSize',
+  call so far, 57 names in all: 'metaObject', 'tr', 'iconSize',
   'setIconSize', 'toolButtonStyle', 'setToolButtonStyle', 'isAnimated',
   'isDockNestingEnabled', 'documentMode', 'setDocumentMode', 'tabShape',
   'setTabShape', 'tabPosition', 'setTabPosition', 'setDockOptions',
@@ -68,8 +68,8 @@ class QMainWindow(QWidget):
   'restoreState', 'createPopupMenu', 'setAnimated', 'setDockNestingEnabled',
   'setUnifiedTitleAndToolBarOnMac', 'iconSizeChanged',
   'toolButtonStyleChanged', 'tabifiedDockWidgetActivated',
-  'contextMenuEvent', 'event'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'contextMenuEvent', 'event', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +80,8 @@ class QMainWindow(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMainWindow::~QMainWindow()': the destructor: Python never removes
     a C++ QMainWindow.
-  - Qt's 'QMainWindowPrivate *QMainWindow::d_func()': gives
-    'QMainWindowPrivate', which has no cute class yet.
-  - Qt's 'const QMainWindowPrivate *QMainWindow::d_func() const': gives
-    'QMainWindowPrivate', which has no cute class yet.
+  - Qt's 'const QMainWindowPrivate *QMainWindow::d_func() const': takes in
+    Python what 'QMainWindowPrivate *QMainWindow::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -178,6 +176,12 @@ class QMainWindow(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMainWindow'
+  #  The signals Qt declares in QMainWindow, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'iconSizeChanged', 'toolButtonStyleChanged',
+      'tabifiedDockWidgetActivated',
+  )
 
   #  A C++ QMainWindow Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1585,3 +1589,19 @@ class QMainWindow(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QMainWindow5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMainWindowPrivate *QMainWindow::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMainWindowPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QMainWindowPrivate *QMainWindow::d_func()
+    return self.uglySide.call('ritual_ZN11QMainWindow6d_funcEv')

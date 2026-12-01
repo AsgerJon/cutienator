@@ -453,6 +453,8 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(iface),
     ))
 
+  @overload(WAIT['QQmlSA.FixSuggestion'], str, WAIT['QQmlSA.SourceLocation'])
+  @overload(NoneType, str, WAIT['QQmlSA.SourceLocation'])
   @overload(
       WAIT['QQmlSA.FixSuggestion'], str, WAIT['QQmlSA.SourceLocation'],
       QList[WAIT['QQmlSA.DocumentEdit']],
@@ -466,7 +468,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
       iface: Optional[QQmlSA.FixSuggestion],
       description: str,
       location: QQmlSA.SourceLocation,
-      documentEdits: QList[QQmlSA.DocumentEdit],
+      documentEdits: Optional[QList[QQmlSA.DocumentEdit]] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -491,14 +493,17 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlSA::SourceLocation, which
       stays Python's own.
 
-    documentEdits : QList[QQmlSA.DocumentEdit]
+    documentEdits : Optional[QList[QQmlSA.DocumentEdit]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QQmlSA.DocumentEdit]()' is then passed on.
     """
     #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0,
     #      const QString &description, const SourceLocation &location, const
     #      QList<DocumentEdit> &documentEdits)
+    if documentEdits is None:
+      documentEdits = QList[QQmlSA.DocumentEdit]()
     self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionERK7QS'
         'tringRKNS_14SourceLocationERK5QListINS_12DocumentEditEE',

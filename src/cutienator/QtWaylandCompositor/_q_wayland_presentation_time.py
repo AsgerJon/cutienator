@@ -20,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QWaylandCompositor
@@ -46,9 +46,9 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandPresentationTime that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'compositor',
-  'initialize', 'sendFeedback', 'interfaceName', 'presented'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  'compositor', 'initialize', 'sendFeedback', 'interface', 'interfaceName',
+  'presented'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +57,10 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'int QWaylandPresentationTime::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandPresentationTimePrivate
-    *QWaylandPresentationTime::d_func()': gives
-    'QWaylandPresentationTimePrivate', which has no cute class yet.
   - Qt's 'const QWaylandPresentationTimePrivate
-    *QWaylandPresentationTime::d_func() const': gives
-    'QWaylandPresentationTimePrivate', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandPresentationTime::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
+    *QWaylandPresentationTime::d_func() const': takes in Python what
+    'QWaylandPresentationTimePrivate *QWaylandPresentationTime::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -82,9 +78,6 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandPresentationTime.
-  - Each name of Qt's QWaylandPresentationTime that has no cute function yet,
-    'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +129,25 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandPresentationTime::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandpresentationtime.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandPresentationTime::interface()
+    return Rituals.call('ritual_ZN24QWaylandPresentationTime9interfaceEv')
+
+  @staticmethod
   def interfaceName() -> QByteArray:
     """
     Calls Qt's 'QByteArray QWaylandPresentationTime::interfaceName()'.
@@ -163,6 +175,9 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandPresentationTime'
+  #  The signals Qt declares in QWaylandPresentationTime, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('presented',)
 
   #  What C++ makes a QWaylandPresentationTime of, unasked, where a
   #  QWaylandPresentationTime is taken: the one argument of each constructor
@@ -319,6 +334,24 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandPresentationTimePrivate
+    *QWaylandPresentationTime::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandpresentationtime.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandPresentationTimePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandPresentationTimePrivate *QWaylandPresentationTime::d_func()
+    return self.uglySide.call('ritual_ZN24QWaylandPresentationTime6d_funcEv')
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandPresentationTime::initialize()'.
@@ -408,34 +441,3 @@ class QWaylandPresentationTime(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QWaylandPresentationTime9presentedEyyjj',
         sequence, tv_sec, tv_nsec, refresh_nsec,
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandPresentationTimePrivate
-      *QWaylandPresentationTime::d_func()': gives
-      'QWaylandPresentationTimePrivate', which has no cute class yet.
-    - Qt's 'const QWaylandPresentationTimePrivate
-      *QWaylandPresentationTime::d_func() const': gives
-      'QWaylandPresentationTimePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandPresentationTime.d_func' has no cute function yet. Qt's "
-        "'QWaylandPresentationTimePrivate "
-        "*QWaylandPresentationTime::d_func()': gives "
-        "'QWaylandPresentationTimePrivate', which has no cute class yet. "
-        "Qt's 'const QWaylandPresentationTimePrivate "
-        "*QWaylandPresentationTime::d_func() const': gives "
-        "'QWaylandPresentationTimePrivate', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandPresentationTime::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandPresentationTime.interface' has no cute function yet. "
-        "Qt's 'const struct wl_interface "
-        "*QWaylandPresentationTime::interface()': gives 'struct "
-        "wl_interface', which has no cute class yet.")

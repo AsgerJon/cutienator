@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4variantassociationobject_p.h, Qt 6.12.0.
-//  Changes made here are lost.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused. Kept as it is when the generator runs again.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -126,4 +130,97 @@ int ritual_ZN3QV424VariantAssociationObject15virtualMetacallEPNS_6ObjectEN11QMet
       call,
       index,
       a);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qv4variantassociationobject_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4variantassociationobject.cpp, line 42, as local:qv4variantassociationobject.cpp:visitVariantAssociation
+inline template<typename Return, typename MapCallable, typename HashCallable>
+Return visitVariantAssociation(
+        const QV4::Heap::VariantAssociationObject *association,
+        MapCallable &&mapCallable, HashCallable &&hashCallable)
+{
+    switch (association->m_type) {
+        case QV4::Heap::VariantAssociationObject::AssociationType::VariantMap:
+            return std::invoke(
+                std::forward<MapCallable>(mapCallable),
+                reinterpret_cast<const QVariantMap *>(&association->m_variantAssociation));
+        case QV4::Heap::VariantAssociationObject::AssociationType::VariantHash:
+            return std::invoke(
+                std::forward<HashCallable>(hashCallable),
+                reinterpret_cast<const QVariantHash *>(&association->m_variantAssociation));
+        default: Q_UNREACHABLE();
+    };
+}
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4variantassociationobject.cpp, line 60, as local:qv4variantassociationobject.cpp:visitVariantAssociation@60
+inline template<typename Return, typename MapCallable, typename HashCallable>
+Return visitVariantAssociation(
+        QV4::Heap::VariantAssociationObject *association,
+        MapCallable &&mapCallable, HashCallable &&hashCallable)
+{
+    switch (association->m_type) {
+        case QV4::Heap::VariantAssociationObject::AssociationType::VariantMap:
+            return std::invoke(
+                std::forward<MapCallable>(mapCallable),
+                reinterpret_cast<QVariantMap *>(&association->m_variantAssociation));
+        case QV4::Heap::VariantAssociationObject::AssociationType::VariantHash:
+            return std::invoke(
+                std::forward<HashCallable>(hashCallable),
+                reinterpret_cast<QVariantHash *>(&association->m_variantAssociation));
+        default: Q_UNREACHABLE();
+    };
+}
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4variantassociationobject.cpp, line 78, as local:qv4variantassociationobject.cpp:visitVariantAssociation@78
+inline template<typename Return, typename Callable>
+Return visitVariantAssociation(
+        const QV4::Heap::VariantAssociationObject *association, Callable &&callable)
+{
+    return visitVariantAssociation<Return>(association, callable, callable);
+}
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4variantassociationobject.cpp, line 85, as local:qv4variantassociationobject.cpp:visitVariantAssociation@85
+inline template<typename Return, typename Callable>
+Return visitVariantAssociation(
+        QV4::Heap::VariantAssociationObject *association, Callable &&callable)
+{
+    return visitVariantAssociation<Return>(association, callable, callable);
+}
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4variantassociationobject.cpp, line 140, as _ZN3QV44Heap24VariantAssociationObject7destroyEv
+namespace QV4::Heap {
+inline void VariantAssociationObject::destroy()
+{
+    if (object()) {
+        visitVariantAssociation<void>(
+                this, std::destroy_at<QVariantMap>, std::destroy_at<QVariantHash>);
+    }
+    ReferenceObject::destroy();
+}
+}  // namespace QV4::Heap
+
+//  -----------------------------------------------------------------------
+
+//  void QV4::VariantAssociationObject::virtualDestroy(QV4::Heap::Base *b)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV424VariantAssociationObject14virtualDestroyEPNS_4Heap4BaseE(
+    QV4::Heap::Base *b) {
+  QV4::VariantAssociationObject::virtualDestroy(b);
 }

@@ -53,10 +53,8 @@ class QTickClockService(Qt3DCore.QAbstractFrameAdvanceService):
   What has no ritual
   ------------------
 
-  8 of the 13 functions Qt declares: 2 not a gap; 2 the compiler refuses its
-  ritual as it would be written here; 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'Qt3DCore.
+  8 of the 13 functions Qt declares: 4 leans on 'Qt3DCore; 2 not a gap; 2 the
+  compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------

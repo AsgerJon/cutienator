@@ -12,6 +12,7 @@ QByteDataBuffer binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QByteArrayView
 else:
@@ -47,13 +48,13 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteDataBuffer that has a ritual and that Python
-  can call so far, 16 names in all: 'popFront', 'squeezeFirst', 'append',
-  'prepend', 'read', 'readAll', 'readPointer', 'advanceReadPointer', 'clear',
-  'byteAmount', 'bufferCount', 'isEmpty', 'sizeNextBlock', '__getitem__',
-  'canReadLine', 'last'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QByteDataBuffer that Python can read
-  are attributes, 3 in all: 'buffers', 'bufferCompleteSize', 'firstPos'; see
-  the section 'NAMESPACE'.
+  can call so far, 17 names in all: 'popFront', 'squeezeFirst', 'append',
+  'prepend', 'read', 'readAll', 'readPointer', 'advanceReadPointer',
+  'getChar', 'clear', 'byteAmount', 'bufferCount', 'isEmpty',
+  'sizeNextBlock', '__getitem__', 'canReadLine', 'last'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QByteDataBuffer
+  that Python can read are attributes, 3 in all: 'buffers',
+  'bufferCompleteSize', 'firstPos'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +65,6 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'void QByteDataBuffer::prepend(QByteArray &&bd)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'qint64 QByteDataBuffer::read(char *dst, qint64 amount)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'char QByteDataBuffer::getChar()': gives a single letter as C has
-    it.
   - Qt's 'QByteDataBuffer::~QByteDataBuffer()': the destructor: Python
     removes its C++ QByteDataBuffer by it, and has no other use for it.
 
@@ -84,9 +80,6 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QByteDataBuffer back gives a copy the ritual made for
     Python, in a new cute QByteDataBuffer.
-  - Each name of Qt's QByteDataBuffer that has no cute function yet,
-    'getChar', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,6 +513,32 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload(object, int)
+  def read(self, dst: object, amount: int) -> int:
+    """
+    Calls Qt's 'qint64 QByteDataBuffer::read(char *dst, qint64 amount)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytedatabuffer.html#read
+
+    Parameters
+    ----------
+
+    dst : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    amount : int
+      Passed on as it is.
+    """
+    #  qint64 QByteDataBuffer::read(char *dst, qint64 amount)
+    dst = self._memoryOf(dst, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN15QByteDataBuffer4readEPcx', dst[0], amount,
+    )
+
   def readAll(self) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteDataBuffer::readAll()'.
@@ -556,6 +575,22 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QByteDataBuffer18advanceReadPointerEx', distance,
     )
 
+  def getChar(self) -> str:
+    """
+    Calls Qt's 'char QByteDataBuffer::getChar()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytedatabuffer.html#getChar
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteDataBuffer::getChar()
+    letter = self.uglySide.call('ritual_ZN15QByteDataBuffer7getCharEv')
+    return letter.decode('latin-1')
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QByteDataBuffer::clear()'.
@@ -564,13 +599,3 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  void QByteDataBuffer::clear()
     self.uglySide.call('ritual_ZN15QByteDataBuffer5clearEv')
-
-  @staticmethod
-  def getChar(*__, **_) -> Never:
-    """
-    Qt's 'char QByteDataBuffer::getChar()': gives a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QByteDataBuffer.getChar' has no cute function yet. Qt's 'char "
-        "QByteDataBuffer::getChar()': gives a single letter as C has it.")

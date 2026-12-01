@@ -12,6 +12,7 @@ QSSGShaderMaterialAdapter binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,18 +22,21 @@ from ..occult import Rituals
 from . import QSSGRenderDefaultMaterial, QSSGShaderCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from ..QtGui import QVector3D, QVector4D
-  from . import QSSGRenderGraphObject, QSSGRenderImage
+  from . import QSSGRenderContextInterface, QSSGRenderGraphObject
+  from . import QSSGRenderImage, QSSGRhiShaderPipeline
   from . import QSSGShaderLibraryManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
+  QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
   QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
 
 
@@ -45,7 +49,7 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderMaterialAdapter that has a ritual and that
-  Python can call so far, 60 names in all: 'create', 'isPrincipled',
+  Python can call so far, 61 names in all: 'create', 'isPrincipled',
   'isSpecularGlossy', 'isMetalnessEnabled', 'isSpecularEnabled',
   'isVertexColorsEnabled', 'isVertexColorsMaskEnabled',
   'isInvertOpacityMapValue', 'isBaseColorSingleChannelEnabled',
@@ -64,18 +68,14 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   'clearcoatNormalStrength', 'transmissionFactor', 'thicknessFactor',
   'attenuationDistance', 'attenuationColor', 'isUnshaded',
   'hasCustomShaderSnippet', 'customShaderSnippet', 'hasCustomShaderFunction',
-  'usesSharedVariables'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setCustomPropertyUniforms', 'usesSharedVariables'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGShaderMaterialAdapter::~QSSGShaderMaterialAdapter()': the
     destructor: Python never removes a C++ QSSGShaderMaterialAdapter.
-  - Qt's 'void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
-    *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
-    QSSGRenderContextInterface &context)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
 
   What to expect
   --------------
@@ -88,9 +88,6 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGShaderMaterialAdapter.
-  - Each name of Qt's QSSGShaderMaterialAdapter that has no cute function
-    yet, 'setCustomPropertyUniforms', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,6 +486,51 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object, QSSGRhiShaderPipeline, QSSGRenderContextInterface)
+  def setCustomPropertyUniforms(
+      self,
+      ubufData: object,
+      shaderPipeline: QSSGRhiShaderPipeline,
+      context: QSSGRenderContextInterface,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char *ubufData,
+    QSSGRhiShaderPipeline &shaderPipeline, const QSSGRenderContextInterface
+    &context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    context : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
+    #      *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
+    #      QSSGRenderContextInterface &context)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUniformsEPc'
+        'R21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface',
+        ubufData[0], self._addressOf(shaderPipeline),
+        self._addressOf(context),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1434,20 +1476,3 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv')
     return self.uglySide.call(ritual)
-
-  @staticmethod
-  def setCustomPropertyUniforms(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
-    *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
-    QSSGRenderContextInterface &context)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderMaterialAdapter.setCustomPropertyUniforms' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char "
-        "*ubufData, QSSGRhiShaderPipeline &shaderPipeline, const "
-        "QSSGRenderContextInterface &context)': takes the address of "
-        "numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")

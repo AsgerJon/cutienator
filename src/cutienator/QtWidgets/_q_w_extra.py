@@ -37,17 +37,18 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QWExtra yet. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QWExtra that Python can read are attributes, 17 in all: 'proxyWidget',
-  'mask', 'styleSheet', 'minw', 'minh', 'maxw', 'maxh', 'customDpiX',
-  'customDpiY', 'staticContentsSize', 'explicitMinSize', 'explicitMaxSize',
-  'autoFillBackground', 'nativeChildrenForced', 'inRenderWithPainter',
-  'hasMask', 'hasWindowContainer'; see the section 'NAMESPACE'.
+  Qt's QWExtra that Python can read are attributes, 18 in all: 'glContext',
+  'proxyWidget', 'mask', 'styleSheet', 'minw', 'minh', 'maxw', 'maxh',
+  'customDpiX', 'customDpiY', 'staticContentsSize', 'explicitMinSize',
+  'explicitMaxSize', 'autoFillBackground', 'nativeChildrenForced',
+  'inRenderWithPainter', 'hasMask', 'hasWindowContainer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member void * QWExtra::glContext': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void * QWExtra::glContext': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -93,6 +94,7 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  glContext = Field()
   proxyWidget = Field()
   mask = Field()
   styleSheet = Field()
@@ -116,6 +118,14 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @glContext.GET
+  def _getGlContext(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QWExtra::glContext'.
+    """
+    #  reads the data member void * QWExtra::glContext
+    return self.uglySide.call('ritual_get_7QWExtra9glContext')
 
   @proxyWidget.GET
   def _getProxyWidget(self) -> Optional[QGraphicsProxyWidget]:

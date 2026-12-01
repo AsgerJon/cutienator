@@ -10,8 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QScatter3DSeries
@@ -92,6 +93,18 @@ class QSpline3DSeries(QScatter3DSeries):
     'RuntimeError', and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside QSpline3DSeries, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QSpline3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +159,13 @@ class QSpline3DSeries(QScatter3DSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSpline3DSeries'
+  #  The signals Qt declares in QSpline3DSeries, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'splineVisibilityChanged', 'splineTensionChanged',
+      'splineKnottingChanged', 'splineLoopingChanged', 'splineColorChanged',
+      'splineResolutionChanged',
+  )
 
   #  A C++ QSpline3DSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

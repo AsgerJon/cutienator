@@ -25,7 +25,7 @@ from ..QtCore import QList
 from . import QTextBlockFormat, QTextDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,33 +45,27 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextMarkdownImporter that has a ritual and that
-  Python can call so far, 3 names in all: 'import_', 'cbText', 'insertBlock'.
-  It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QTextMarkdownImporter that Python can read are attributes, 23 in all:
+  Python can call so far, 7 names in all: 'import_', 'cbEnterBlock',
+  'cbLeaveBlock', 'cbEnterSpan', 'cbLeaveSpan', 'cbText', 'insertBlock'. It
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QTextMarkdownImporter that Python can read are attributes, 24 in all:
   'm_cursor', 'm_currentTable', 'm_htmlAccumulator', 'm_blockCodeLanguage',
   'm_nonEmptyTableCells', 'm_monoFont', 'm_palette', 'm_htmlTagDepth',
   'm_blockQuoteDepth', 'm_tableColumnCount', 'm_tableRowCount', 'm_tableCol',
-  'm_paragraphMargin', 'm_blockType', 'm_features', 'm_imageFormat',
-  'm_listFormat', 'm_markerType', 'm_needsInsertBlock', 'm_needsInsertList',
-  'm_listItem', 'm_codeBlock', 'm_imageSpan'; see the section 'NAMESPACE'.
+  'm_paragraphMargin', 'm_blockType', 'm_blockCodeFence', 'm_features',
+  'm_imageFormat', 'm_listFormat', 'm_markerType', 'm_needsInsertBlock',
+  'm_needsInsertList', 'm_listItem', 'm_codeBlock', 'm_imageSpan'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QTextMarkdownImporter::cbEnterBlock(int blockType, void
-    *detail)': names 'void', which has no cute class yet.
-  - Qt's 'int QTextMarkdownImporter::cbLeaveBlock(int blockType, void
-    *detail)': names 'void', which has no cute class yet.
-  - Qt's 'int QTextMarkdownImporter::cbEnterSpan(int spanType, void
-    *detail)': names 'void', which has no cute class yet.
-  - Qt's 'int QTextMarkdownImporter::cbLeaveSpan(int spanType, void
-    *detail)': names 'void', which has no cute class yet.
   - Qt's 'QTextMarkdownImporter::~QTextMarkdownImporter()': the destructor:
     Python removes its C++ QTextMarkdownImporter by it, and has no other use
     for it.
-  - Qt's 'reads the data member char
-    QTextMarkdownImporter::m_blockCodeFence': gives a single letter as C has
-    it.
+  - Qt's 'writes the data member char
+    QTextMarkdownImporter::m_blockCodeFence': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -85,9 +79,6 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextMarkdownImporter back gives a copy the ritual
     made for Python, in a new cute QTextMarkdownImporter.
-  - Each name of Qt's QTextMarkdownImporter that has no cute function yet,
-    'cbEnterBlock', 'cbEnterSpan', 'cbLeaveBlock', 'cbLeaveSpan', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextMarkdownImporter, each a class in here
@@ -161,6 +152,7 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
   m_tableCol = Field()
   m_paragraphMargin = Field()
   m_blockType = Field()
+  m_blockCodeFence = Field()
   m_features = Field()
   m_imageFormat = Field()
   m_listFormat = Field()
@@ -343,6 +335,17 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_21QTextMarkdownImporter11m_blockType',
     )
+
+  @m_blockCodeFence.GET
+  def _getM_blockCodeFence(self) -> str:
+    """
+    Reads Qt's data member 'char QTextMarkdownImporter::m_blockCodeFence'.
+    """
+    #  reads the data member char QTextMarkdownImporter::m_blockCodeFence
+    letter = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter16m_blockCodeFence',
+    )
+    return letter.decode('latin-1')
 
   @m_features.GET
   def _getM_features(self) -> Features:
@@ -933,6 +936,122 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QTextMarkdownImporter6importERK7QString', markdown,
     )
 
+  @overload(int, object)
+  def cbEnterBlock(self, blockType: int, detail: object) -> int:
+    """
+    Calls Qt's 'int QTextMarkdownImporter::cbEnterBlock(int blockType, void
+    *detail)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownimporter.html#cbEnterBlock
+
+    Parameters
+    ----------
+
+    blockType : int
+      Passed on as it is.
+
+    detail : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QTextMarkdownImporter::cbEnterBlock(int blockType, void *detail)
+    detail = self._memoryOf(detail, None, True)
+    return self.uglySide.call(
+        'ritual_ZN21QTextMarkdownImporter12cbEnterBlockEiPv',
+        blockType, detail[0],
+    )
+
+  @overload(int, object)
+  def cbLeaveBlock(self, blockType: int, detail: object) -> int:
+    """
+    Calls Qt's 'int QTextMarkdownImporter::cbLeaveBlock(int blockType, void
+    *detail)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownimporter.html#cbLeaveBlock
+
+    Parameters
+    ----------
+
+    blockType : int
+      Passed on as it is.
+
+    detail : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QTextMarkdownImporter::cbLeaveBlock(int blockType, void *detail)
+    detail = self._memoryOf(detail, None, True)
+    return self.uglySide.call(
+        'ritual_ZN21QTextMarkdownImporter12cbLeaveBlockEiPv',
+        blockType, detail[0],
+    )
+
+  @overload(int, object)
+  def cbEnterSpan(self, spanType: int, detail: object) -> int:
+    """
+    Calls Qt's 'int QTextMarkdownImporter::cbEnterSpan(int spanType, void
+    *detail)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownimporter.html#cbEnterSpan
+
+    Parameters
+    ----------
+
+    spanType : int
+      Passed on as it is.
+
+    detail : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QTextMarkdownImporter::cbEnterSpan(int spanType, void *detail)
+    detail = self._memoryOf(detail, None, True)
+    return self.uglySide.call(
+        'ritual_ZN21QTextMarkdownImporter11cbEnterSpanEiPv',
+        spanType, detail[0],
+    )
+
+  @overload(int, object)
+  def cbLeaveSpan(self, spanType: int, detail: object) -> int:
+    """
+    Calls Qt's 'int QTextMarkdownImporter::cbLeaveSpan(int spanType, void
+    *detail)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownimporter.html#cbLeaveSpan
+
+    Parameters
+    ----------
+
+    spanType : int
+      Passed on as it is.
+
+    detail : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QTextMarkdownImporter::cbLeaveSpan(int spanType, void *detail)
+    detail = self._memoryOf(detail, None, True)
+    return self.uglySide.call(
+        'ritual_ZN21QTextMarkdownImporter11cbLeaveSpanEiPv',
+        spanType, detail[0],
+    )
+
   @overload(int, bytes)
   def cbText(self, textType: int, text: bytes) -> int:
     """
@@ -967,47 +1086,3 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextMarkdownImporter::insertBlock()
     self.uglySide.call('ritual_ZN21QTextMarkdownImporter11insertBlockEv')
-
-  @staticmethod
-  def cbEnterBlock(*__, **_) -> Never:
-    """
-    Qt's 'int QTextMarkdownImporter::cbEnterBlock(int blockType, void
-    *detail)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextMarkdownImporter.cbEnterBlock' has no cute function yet. "
-        "Qt's 'int QTextMarkdownImporter::cbEnterBlock(int blockType, void "
-        "*detail)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def cbEnterSpan(*__, **_) -> Never:
-    """
-    Qt's 'int QTextMarkdownImporter::cbEnterSpan(int spanType, void
-    *detail)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextMarkdownImporter.cbEnterSpan' has no cute function yet. Qt's "
-        "'int QTextMarkdownImporter::cbEnterSpan(int spanType, void "
-        "*detail)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def cbLeaveBlock(*__, **_) -> Never:
-    """
-    Qt's 'int QTextMarkdownImporter::cbLeaveBlock(int blockType, void
-    *detail)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextMarkdownImporter.cbLeaveBlock' has no cute function yet. "
-        "Qt's 'int QTextMarkdownImporter::cbLeaveBlock(int blockType, void "
-        "*detail)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def cbLeaveSpan(*__, **_) -> Never:
-    """
-    Qt's 'int QTextMarkdownImporter::cbLeaveSpan(int spanType, void
-    *detail)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextMarkdownImporter.cbLeaveSpan' has no cute function yet. Qt's "
-        "'int QTextMarkdownImporter::cbLeaveSpan(int spanType, void "
-        "*detail)': names 'void', which has no cute class yet.")

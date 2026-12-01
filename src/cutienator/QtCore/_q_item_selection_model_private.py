@@ -21,19 +21,19 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QItemSelectionModel, QList, QObjectPrivate
+from . import QAbstractItemModel, QItemSelectionModel, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractItemModel, QItemSelection, QModelIndex
+  from . import QItemSelection, QModelIndex, QPersistentModelIndex
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModel = WAIT['QAbstractItemModel']
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
+  QPersistentModelIndex = WAIT['QPersistentModelIndex']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,9 +53,11 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QItemSelectionModelPrivate that has a ritual and
-  that Python can call so far, 12 names in all: 'q_func', 'expandSelection',
-  'rowsAboutToBeRemoved', 'columnsAboutToBeRemoved', 'rowsAboutToBeInserted',
-  'columnsAboutToBeInserted', 'modelDestroyed', 'finalize', 'setModel',
+  that Python can call so far, 17 names in all: 'q_func', 'expandSelection',
+  'initModel', 'rowsAboutToBeRemoved', 'columnsAboutToBeRemoved',
+  'rowsAboutToBeInserted', 'columnsAboutToBeInserted',
+  'layoutAboutToBeChanged', 'triggerLayoutToBeChanged', 'layoutChanged',
+  'triggerLayoutChanged', 'modelDestroyed', 'finalize', 'setModel',
   'disconnectModel', 'modelChanged', '_qt_property_model_offset'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
   QItemSelectionModelPrivate that Python can read are attributes, 10 in all:
@@ -75,13 +77,6 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   - Qt's 'void QItemSelectionModelPrivate::remove(QList<QItemSelectionRange>
     &r)': names 'QList<QItemSelectionRange>', which has no cute class yet.
 
-  What has no ritual
-  ------------------
-
-  5 of the 21 functions Qt declares: 3 leans on 'QItemSelectionModelPrivate;
-  2 Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
-
   What to expect
   --------------
 
@@ -94,9 +89,8 @@ class QItemSelectionModelPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QItemSelectionModelPrivate.
   - Each name of Qt's QItemSelectionModelPrivate that has no cute function
-    yet, 'initModel', 'layoutAboutToBeChanged', 'layoutChanged', 'remove',
-    'triggerLayoutChanged', 'triggerLayoutToBeChanged', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'remove', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,6 +599,30 @@ class QItemSelectionModelPrivate(QObjectPrivate):
     )
     return QItemSelectionModel._cuteAt(address)
 
+  @overload(QAbstractItemModel)
+  @overload(NoneType)
+  def initModel(self, model: Optional[QAbstractItemModel]) -> None:
+    """
+    Calls Qt's 'void QItemSelectionModelPrivate::initModel(QAbstractItemModel
+    *model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelprivate.html#initModel
+
+    Parameters
+    ----------
+
+    model : Optional[QAbstractItemModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QItemSelectionModelPrivate::initModel(QAbstractItemModel *model)
+    self.uglySide.call(
+        'ritual_ZN26QItemSelectionModelPrivate9initModelEP18QAbstractItemMo'
+        'del',
+        self._addressOf(model),
+    )
+
   @overload(QModelIndex, int, int)
   def rowsAboutToBeRemoved(
       self,
@@ -747,6 +765,103 @@ class QItemSelectionModelPrivate(QObjectPrivate):
         self._valueOf(parent), start, end,
     )
 
+  @overload(
+      QList[QPersistentModelIndex], QAbstractItemModel.LayoutChangeHint,
+  )
+  def layoutAboutToBeChanged(
+      self,
+      parents: QList[QPersistentModelIndex],
+      hint: QAbstractItemModel.LayoutChangeHint,
+  ) -> None:
+    """
+    Calls Qt's 'void QItemSelectionModelPrivate::layoutAboutToBeChanged(const
+    QList<QPersistentModelIndex> &parents,
+    QAbstractItemModel::LayoutChangeHint hint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelprivate.html
+
+    Parameters
+    ----------
+
+    parents : QList[QPersistentModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    hint : QAbstractItemModel.LayoutChangeHint
+      Passed on as its number.
+    """
+    #  void QItemSelectionModelPrivate::layoutAboutToBeChanged(const
+    #      QList<QPersistentModelIndex> &parents,
+    #      QAbstractItemModel::LayoutChangeHint hint)
+    self.uglySide.call(
+        'ritual_ZN26QItemSelectionModelPrivate22layoutAboutToBeChangedERK5Q'
+        'ListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHi'
+        'ntE',
+        self._valueOf(parents), hint.value,
+    )
+
+  def triggerLayoutToBeChanged(self) -> None:
+    """
+    Calls Qt's 'void QItemSelectionModelPrivate::triggerLayoutToBeChanged()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelprivate.html
+    """
+    #  void QItemSelectionModelPrivate::triggerLayoutToBeChanged()
+    self.uglySide.call(
+        'ritual_ZN26QItemSelectionModelPrivate24triggerLayoutToBeChangedEv',
+    )
+
+  @overload(
+      QList[QPersistentModelIndex], QAbstractItemModel.LayoutChangeHint,
+  )
+  def layoutChanged(
+      self,
+      parents: QList[QPersistentModelIndex],
+      hint: QAbstractItemModel.LayoutChangeHint,
+  ) -> None:
+    """
+    Calls Qt's 'void QItemSelectionModelPrivate::layoutChanged(const
+    QList<QPersistentModelIndex> &parents,
+    QAbstractItemModel::LayoutChangeHint hint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelprivate.html#layoutChanged
+
+    Parameters
+    ----------
+
+    parents : QList[QPersistentModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    hint : QAbstractItemModel.LayoutChangeHint
+      Passed on as its number.
+    """
+    #  void QItemSelectionModelPrivate::layoutChanged(const
+    #      QList<QPersistentModelIndex> &parents,
+    #      QAbstractItemModel::LayoutChangeHint hint)
+    self.uglySide.call(
+        'ritual_ZN26QItemSelectionModelPrivate13layoutChangedERK5QListI21QP'
+        'ersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE',
+        self._valueOf(parents), hint.value,
+    )
+
+  def triggerLayoutChanged(self) -> None:
+    """
+    Calls Qt's 'void QItemSelectionModelPrivate::triggerLayoutChanged()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelprivate.html
+    """
+    #  void QItemSelectionModelPrivate::triggerLayoutChanged()
+    self.uglySide.call(
+        'ritual_ZN26QItemSelectionModelPrivate20triggerLayoutChangedEv',
+    )
+
   def modelDestroyed(self) -> None:
     """
     Calls Qt's 'void QItemSelectionModelPrivate::modelDestroyed()'.
@@ -806,62 +921,6 @@ class QItemSelectionModelPrivate(QObjectPrivate):
     )
 
   @staticmethod
-  def initModel(*__, **_) -> Never:
-    """
-    Qt's 'void QItemSelectionModelPrivate::initModel(QAbstractItemModel
-    *model)': leans on
-    'QItemSelectionModelPrivate::layoutChanged(QList<QPersistentModelIndex>
-    const&, QAbstractItemModel::LayoutChangeHint)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QItemSelectionModelPrivate.initModel' has no cute function yet. "
-        "Qt's 'void "
-        "QItemSelectionModelPrivate::initModel(QAbstractItemModel *model)': "
-        "leans on "
-        "'QItemSelectionModelPrivate::layoutChanged(QList<QPersistentModelIn"
-        "dex> const&, QAbstractItemModel::LayoutChangeHint)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def layoutAboutToBeChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QItemSelectionModelPrivate::layoutAboutToBeChanged(const
-    QList<QPersistentModelIndex> &parents,
-    QAbstractItemModel::LayoutChangeHint hint)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'qSelectionPersistentRowLengths'.
-    """
-    raise NotImplementedError(
-        "'QItemSelectionModelPrivate.layoutAboutToBeChanged' has no cute "
-        "function yet. Qt's 'void "
-        "QItemSelectionModelPrivate::layoutAboutToBeChanged(const "
-        "QList<QPersistentModelIndex> &parents, "
-        "QAbstractItemModel::LayoutChangeHint hint)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'qSelectionPersistentRowLengths'.")
-
-  @staticmethod
-  def layoutChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QItemSelectionModelPrivate::layoutChanged(const
-    QList<QPersistentModelIndex> &parents,
-    QAbstractItemModel::LayoutChangeHint hint)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'qt_PersistentModelIndexLessThan'.
-    """
-    raise NotImplementedError(
-        "'QItemSelectionModelPrivate.layoutChanged' has no cute function "
-        "yet. Qt's 'void QItemSelectionModelPrivate::layoutChanged(const "
-        "QList<QPersistentModelIndex> &parents, "
-        "QAbstractItemModel::LayoutChangeHint hint)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'qt_PersistentModelIndexLessThan'.")
-
-  @staticmethod
   def remove(*__, **_) -> Never:
     """
     Qt's 'void QItemSelectionModelPrivate::remove(QList<QItemSelectionRange>
@@ -873,38 +932,3 @@ class QItemSelectionModelPrivate(QObjectPrivate):
         "QItemSelectionModelPrivate::remove(QList<QItemSelectionRange> "
         "&r)': names 'QList<QItemSelectionRange>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def triggerLayoutChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QItemSelectionModelPrivate::triggerLayoutChanged()': leans on
-    'QItemSelectionModelPrivate::layoutChanged(QList<QPersistentModelIndex>
-    const&, QAbstractItemModel::LayoutChangeHint)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QItemSelectionModelPrivate.triggerLayoutChanged' has no cute "
-        "function yet. Qt's 'void "
-        "QItemSelectionModelPrivate::triggerLayoutChanged()': leans on "
-        "'QItemSelectionModelPrivate::layoutChanged(QList<QPersistentModelIn"
-        "dex> const&, QAbstractItemModel::LayoutChangeHint)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def triggerLayoutToBeChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QItemSelectionModelPrivate::triggerLayoutToBeChanged()': leans
-    on 'QItemSelectionModelPrivate::layoutAboutToBeChanged(
-    QList<QPersistentModelIndex> const&,
-    QAbstractItemModel::LayoutChangeHint)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QItemSelectionModelPrivate.triggerLayoutToBeChanged' has no cute "
-        "function yet. Qt's 'void "
-        "QItemSelectionModelPrivate::triggerLayoutToBeChanged()': leans on "
-        "'QItemSelectionModelPrivate::layoutAboutToBeChanged(QList<QPersiste"
-        "ntModelIndex> const&, QAbstractItemModel::LayoutChangeHint)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")

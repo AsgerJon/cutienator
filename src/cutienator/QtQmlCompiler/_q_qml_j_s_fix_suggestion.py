@@ -25,6 +25,8 @@ from ..QtCore import QList
 from ..QtQml import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QQmlJSDocumentEdit
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -543,12 +545,13 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
         description, self._valueOf(location), self._valueOf(a2),
     ))
 
+  @overload(str, WAIT['QQmlJS.SourceLocation'])
   @overload(str, WAIT['QQmlJS.SourceLocation'], QList[QQmlJSDocumentEdit])
   def __init__(
       self,
       description: str,
       location: QQmlJS.SourceLocation,
-      a2: QList[QQmlJSDocumentEdit],
+      a2: Optional[QList[QQmlJSDocumentEdit]] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -569,14 +572,18 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
       stays Python's own.
 
-    a2 : QList[QQmlJSDocumentEdit]
+    a2 : Optional[QList[QQmlJSDocumentEdit]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QQmlJSDocumentEdit]()' is then passed on.
     """
     #  QQmlJSFixSuggestion::QQmlJSFixSuggestion(const QString &description,
     #      const QQmlJS::SourceLocation &location, const
     #      QList<QQmlJSDocumentEdit> &a2)
+    if a2 is None:
+      from . import QQmlJSDocumentEdit
+      a2 = QList[QQmlJSDocumentEdit]()
     self._noteCreation(QQmlJSFixSuggestion, lambda: Rituals.call(
         'ritual_ZN19QQmlJSFixSuggestionC1ERK7QStringRKN6QQmlJS14SourceLocat'
         'ionERK5QListI18QQmlJSDocumentEditE',

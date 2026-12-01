@@ -63,7 +63,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   -----------
 
   Every function of Qt's QQuickTextInputPrivate that has a ritual and that
-  Python can call so far, 107 names in all: 'q_func', 'init', 'cancelInput',
+  Python can call so far, 108 names in all: 'q_func', 'init', 'cancelInput',
   'ensureVisible', 'updateHorizontalScroll', 'updateVerticalScroll',
   'determineHorizontalAlignment', 'setHAlign', 'mirrorChange',
   'handleContextMenuEvent', 'sendMouseEventToInputContext',
@@ -91,10 +91,10 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   'internalDeselect', 'internalUndo', 'internalRedo', 'emitUndoRedoChanged',
   'emitCursorPositionChanged', 'finishChange', 'addCommand', 'separate',
   'separateSelection', 'deleteStartOfWord', 'deleteEndOfWord',
-  'deleteEndOfLine', 'parseInputMask', 'isValidInput', 'checkIsValid',
-  'maskString', 'clearString', 'stripString', 'findInMask'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickTextInputPrivate that Python can read are attributes, 72 in all:
+  'deleteEndOfLine', 'parseInputMask', 'isValidInput', 'hasAcceptableInput',
+  'checkIsValid', 'maskString', 'clearString', 'stripString', 'findInMask'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickTextInputPrivate that Python can read are attributes, 72 in all:
   'tripleClickTimer', 'contentSize', 'pressPos', 'tripleClickStartPoint',
   'hscroll', 'vscroll', 'm_text', 'm_inputMask', 'm_cancelText', 'font',
   'sourceFont', 'cursorItem', 'textNode', 'm_inputControl', 'm_transactions',
@@ -122,10 +122,6 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     takes.
   - Qt's 'QQuickTextInputPrivate::~QQuickTextInputPrivate()': the destructor:
     Python never removes a C++ QQuickTextInputPrivate.
-  - Qt's 'ValidatorState QQuickTextInputPrivate::hasAcceptableInput(const
-    QString &text) const': gives the enum
-    'QQuickTextInputPrivate::ValidatorState', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -145,7 +141,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickTextInputPrivate.
   - Each name of Qt's QQuickTextInputPrivate that has no cute function yet,
-    'hasAcceptableInput', 'startCreatingCursor', holds a function that raises
+    'startCreatingCursor', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -186,6 +182,16 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     UpdateNone = Kee[int](0)
     UpdateOnlyPreprocess = Kee[int](1)
     UpdatePaintNode = Kee[int](2)
+
+  class ValidatorState(CuteNum):
+    """
+    The enum 'QQuickTextInputPrivate::ValidatorState' of Qt, with the 3 names
+    Qt gives in it.
+    """
+
+    InvalidInput = Kee[int](0)
+    IntermediateInput = Kee[int](1)
+    AcceptableInput = Kee[int](2)
 
   #  The classes Qt writes inside QQuickTextInputPrivate, each a class in
   #  here as in C++.
@@ -2714,6 +2720,36 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
         self._valueOf(key), self._valueOf(mask),
     )
 
+  @overload(str)
+  def hasAcceptableInput(self, text: str) -> ValidatorState:
+    """
+    Calls Qt's 'ValidatorState
+    QQuickTextInputPrivate::hasAcceptableInput(const QString &text) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextinputprivate.html#hasAcceptableInput
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    ValidatorState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ValidatorState(number)'
+      gives.
+    """
+    #  ValidatorState QQuickTextInputPrivate::hasAcceptableInput(const
+    #      QString &text) const
+    return QQuickTextInputPrivate.ValidatorState(self.uglySide.call(
+        'ritual_ZNK22QQuickTextInputPrivate18hasAcceptableInputERK7QString',
+        text,
+    ))
+
   @overload(int, str)
   @overload(int, str, bool)
   def maskString(self, pos: int, str: str, clear: bool = False) -> str:
@@ -5233,21 +5269,6 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     """
     #  void QQuickTextInputPrivate::checkIsValid()
     self.uglySide.call('ritual_ZN22QQuickTextInputPrivate12checkIsValidEv')
-
-  @staticmethod
-  def hasAcceptableInput(*__, **_) -> Never:
-    """
-    Qt's 'ValidatorState QQuickTextInputPrivate::hasAcceptableInput(const
-    QString &text) const': gives the enum
-    'QQuickTextInputPrivate::ValidatorState', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QQuickTextInputPrivate.hasAcceptableInput' has no cute function "
-        "yet. Qt's 'ValidatorState "
-        "QQuickTextInputPrivate::hasAcceptableInput(const QString &text) "
-        "const': gives the enum 'QQuickTextInputPrivate::ValidatorState', "
-        "whose class cannot be named here.")
 
   @staticmethod
   def startCreatingCursor(*__, **_) -> Never:

@@ -141,6 +141,9 @@ class QQuickEllipseExtruder(QQuickParticleExtruder):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickEllipseExtruder'
+  #  The signals Qt declares in QQuickEllipseExtruder, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('fillChanged',)
 
   #  Fallback Variables
 

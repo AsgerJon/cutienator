@@ -34,12 +34,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QSize
   from . import QColor, QGles2CommandBuffer, QGles2GraphicsPipeline
-  from . import QGles2RenderTargetData, QMatrix4x4, QRhiComputePipeline
-  from . import QRhiDepthStencilClearValue, QRhiDriverInfo
-  from . import QRhiGraphicsPipeline, QRhiNativeHandles, QRhiRenderTarget
-  from . import QRhiResourceUpdateBatch, QRhiScissor
-  from . import QRhiShaderResourceBindings, QRhiShadingRateMap, QRhiStats
-  from . import QRhiSwapChain, QRhiTextureRenderTargetDescription
+  from . import QGles2RenderTargetData, QGles2Sampler, QMatrix4x4
+  from . import QRhiComputePipeline, QRhiDepthStencilClearValue
+  from . import QRhiDriverInfo, QRhiGraphicsPipeline, QRhiNativeHandles
+  from . import QRhiRenderTarget, QRhiResourceUpdateBatch, QRhiScissor
+  from . import QRhiShaderResourceBindings, QRhiShaderStage
+  from . import QRhiShadingRateMap, QRhiStats, QRhiSwapChain
+  from . import QRhiTextureRenderTargetDescription
   from . import QRhiTextureSubresourceUploadDescription, QRhiViewport
   from . import QShaderVersion, QSurface
 else:
@@ -50,6 +51,7 @@ else:
   QColor = WAIT['QColor']
   QGles2CommandBuffer = WAIT['QGles2CommandBuffer']
   QGles2GraphicsPipeline = WAIT['QGles2GraphicsPipeline']
+  QGles2Sampler = WAIT['QGles2Sampler']
   QRhiComputePipeline = WAIT['QRhiComputePipeline']
   QRhiDepthStencilClearValue = WAIT['QRhiDepthStencilClearValue']
   QRhiGraphicsPipeline = WAIT['QRhiGraphicsPipeline']
@@ -58,10 +60,12 @@ else:
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiScissor = WAIT['QRhiScissor']
   QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
+  QRhiShaderStage = WAIT['QRhiShaderStage']
   QRhiSwapChain = WAIT['QRhiSwapChain']
   QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
   QRhiTextureSubresourceUploadDescription = WAIT['QRhiTextureSubresourceUploadDescription']
   QRhiViewport = WAIT['QRhiViewport']
+  QShaderVersion = WAIT['QShaderVersion']
   QSize = WAIT['QSize']
   QSurface = WAIT['QSurface']
 
@@ -82,36 +86,46 @@ class QRhiGles2(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiGles2 that has a ritual and that Python can call
-  so far, 76 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 86 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
   'endFrame', 'endOffscreenFrame', 'finish', 'resourceUpdate', 'beginPass',
-  'endPass', 'setGraphicsPipeline', 'setViewport', 'setScissor',
-  'setBlendConstants', 'setStencilRef', 'setShadingRate', 'draw',
-  'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
-  'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
-  'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
-  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
-  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
-  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
-  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
-  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData', 'ensureContext',
-  'evaluateFallbackSurface', 'executeDeferredReleases',
-  'trackedBufferBarrier', 'trackedImageBarrier', 'enqueueSubresUpload',
-  'enqueueResourceUpdates', 'trackedRegisterBuffer',
+  'endPass', 'setGraphicsPipeline', 'setShaderResources', 'setVertexInput',
+  'setViewport', 'setScissor', 'setBlendConstants', 'setStencilRef',
+  'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg',
+  'beginComputePass', 'endComputePass', 'setComputePipeline', 'dispatch',
+  'nativeHandles', 'beginExternal', 'endExternal', 'lastCompletedGpuTime',
+  'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
+  'isYUpInFramebuffer', 'isYUpInNDC', 'isClipDepthZeroToOne',
+  'clipSpaceCorrMatrix', 'isTextureFormatSupported', 'isFeatureSupported',
+  'resourceLimit', 'driverInfo', 'statistics',
+  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
+  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
+  'setPipelineCacheData', 'ensureContext', 'evaluateFallbackSurface',
+  'executeDeferredReleases', 'trackedBufferBarrier', 'trackedImageBarrier',
+  'enqueueSubresUpload', 'enqueueResourceUpdates', 'trackedRegisterBuffer',
   'trackedRegisterTexture', 'executeCommandBuffer',
-  'executeBindGraphicsPipeline', 'bindShaderResources',
-  'enqueueBindFramebuffer', 'enqueueBarriersForPass', 'glslVersionsToTry',
-  'linkProgram', 'sanityCheckVertexFragmentInterface',
-  'isProgramBinaryDiskCacheEnabled', 'trySaveToPipelineCache'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QRhiGles2 that Python can read are
-  attributes, 16 in all: 'rhiFlags', 'ctx', 'importedContext',
-  'requestedFormat', 'fallbackSurface', 'maybeShareContext',
-  'needsMakeCurrentDueToSwap', 'f', 'vao', 'currentSwapChain',
+  'executeBindGraphicsPipeline', 'bindCombinedSampler',
+  'bindShaderResources', 'enqueueBindFramebuffer', 'enqueueBarriersForPass',
+  'glslVersionsToTry', 'commonGlslEsVersion', 'shaderSource',
+  'compileShader', 'linkProgram', 'registerUniformIfActive',
+  'gatherUniforms', 'gatherSamplers', 'gatherGeneratedSamplers',
+  'sanityCheckVertexFragmentInterface', 'isProgramBinaryDiskCacheEnabled',
+  'trySaveToPipelineCache'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QRhiGles2 that Python can read are attributes, 33 in all: 'rhiFlags',
+  'ctx', 'importedContext', 'requestedFormat', 'fallbackSurface',
+  'maybeShareContext', 'needsMakeCurrentDueToSwap', 'f', 'glPolygonMode',
+  'glTexImage1D', 'glTexStorage1D', 'glTexSubImage1D', 'glCopyTexSubImage1D',
+  'glCompressedTexImage1D', 'glCompressedTexSubImage1D',
+  'glFramebufferTexture1D', 'glFramebufferTextureMultiviewOVR',
+  'glQueryCounter', 'glGetQueryObjectui64v', 'glObjectLabel',
+  'glFramebufferTexture2DMultisampleEXT',
+  'glFramebufferTextureMultisampleMultiviewOVR',
+  'glRenderbufferStorageMultisampleEXT', 'glMultiDrawArraysIndirect',
+  'glMultiDrawElementsIndirect', 'vao', 'currentSwapChain',
   'supportedSampleCountList', 'nativeHandlesStruct', 'driverInfoStruct',
   'contextLost', 'frameNo', 'releaseQueue'; see the section 'NAMESPACE'.
 
@@ -123,98 +137,60 @@ class QRhiGles2(QRhiImplementation):
     whose class cannot be named here.
   - Qt's 'QRhi::FrameOpResult
     QRhiGles2::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    QRhi::BeginFrameFlags flags)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QRhiGles2::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-  - Qt's 'void QRhiGles2::setVertexInput(QRhiCommandBuffer *cb, int
-    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
-    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
-    QRhiCommandBuffer::IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD,
-    QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint
-    psGeneration, int glslLocation, int *texUnit, bool
-    *activeTexUnitAltered)': names 'void', which has no cute class yet.
-  - Qt's 'std::optional<QShaderVersion> QRhiGles2::commonGlslEsVersion(const
-    QRhiShaderStage *stages, int stageCount) const': gives a type Python has
-    no way to take yet.
-  - Qt's 'QByteArray QRhiGles2::shaderSource(const QRhiShaderStage
-    &shaderStage, QShaderVersion *shaderVersion,
-    std::optional<QShaderVersion> commonVersion)': takes a type Python has no
+    QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
+    whose class cannot be named here.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum)
+    QRhiGles2::glPolygonMode': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLint, GLenum, GLenum, const void *) QRhiGles2::glTexImage1D': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLsizei)
+    QRhiGles2::glTexStorage1D': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLenum, GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+    GLsizei) QRhiGles2::glCopyTexSubImage1D': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+    GLint, GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLenum, GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLuint,
+    GLint) QRhiGles2::glFramebufferTexture1D': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum, GLuint, GLint,
+    GLint, GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum)
+    QRhiGles2::glQueryCounter': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum, quint64 *)
+    QRhiGles2::glGetQueryObjectui64v': a data member of a type Python has no
     way to hand over yet.
-  - Qt's 'bool QRhiGles2::compileShader(GLuint program, const QRhiShaderStage
-    &shaderStage, QShaderVersion *shaderVersion,
-    std::optional<QShaderVersion> commonVersion)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QRhiGles2::registerUniformIfActive(const
-    QShaderDescription::BlockVariable &var, const QByteArray &namePrefix, int
-    binding, int baseOffset, GLuint program, ActiveUniformLocationTracker
-    *activeUniformLocations, QGles2UniformDescriptionVector *dst)': names
-    'QRhiGles2::ActiveUniformLocationTracker', which has no cute class yet.
-  - Qt's 'void QRhiGles2::gatherUniforms(GLuint program, const
-    QShaderDescription::UniformBlock &ub, ActiveUniformLocationTracker
-    *activeUniformLocations, QGles2UniformDescriptionVector *dst)': names
-    'QRhiGles2::ActiveUniformLocationTracker', which has no cute class yet.
-  - Qt's 'void QRhiGles2::gatherSamplers(GLuint program, const
-    QShaderDescription::InOutVariable &v, QGles2SamplerDescriptionVector
-    *dst)': names 'QGles2SamplerDescriptionVector', which has no cute class
-    yet.
-  - Qt's 'void QRhiGles2::gatherGeneratedSamplers(GLuint program, const
-    QShader::SeparateToCombinedImageSamplerMapping &mapping,
-    QGles2SamplerDescriptionVector *dst)': names
-    'QGles2SamplerDescriptionVector', which has no cute class yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum)
-    QRhiGles2::glPolygonMode': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
-    GLint, GLenum, GLenum, const void *) QRhiGles2::glTexImage1D': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei)
-    QRhiGles2::glTexStorage1D': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
-    GLenum, GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
-    GLsizei) QRhiGles2::glCopyTexSubImage1D': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
-    GLint, GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
-    GLenum, GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLuint,
-    GLint) QRhiGles2::glFramebufferTexture1D': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLuint, GLint,
-    GLint, GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum)
-    QRhiGles2::glQueryCounter': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum, quint64 *)
-    QRhiGles2::glGetQueryObjectui64v': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLuint, GLsizei, const
-    GLchar *) QRhiGles2::glObjectLabel': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLuint,
-    GLint, GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLuint, GLint,
+  - Qt's 'writes the data member void (*)(GLenum, GLuint, GLsizei, const
+    GLchar *) QRhiGles2::glObjectLabel': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLuint,
+    GLint, GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum, GLuint, GLint,
     GLsizei, GLint, GLsizei)
-    QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
-    GLsizei) QRhiGles2::glRenderbufferStorageMultisampleEXT': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, const void *, GLsizei,
-    GLsizei) QRhiGles2::glMultiDrawArraysIndirect': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum, const void *,
-    GLsizei, GLsizei) QRhiGles2::glMultiDrawElementsIndirect': gives a type
-    Python has no way to take yet.
+    QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei) QRhiGles2::glRenderbufferStorageMultisampleEXT': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, const void *, GLsizei,
+    GLsizei) QRhiGles2::glMultiDrawArraysIndirect': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum, const void *,
+    GLsizei, GLsizei) QRhiGles2::glMultiDrawElementsIndirect': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -236,9 +212,6 @@ class QRhiGles2(QRhiImplementation):
     is as in C++.
   - Python never removes the C++ QRhiGles2.
   - Each name of Qt's QRhiGles2 that has no cute function yet, '__init__',
-    'bindCombinedSampler', 'commonGlslEsVersion', 'compileShader',
-    'gatherGeneratedSamplers', 'gatherSamplers', 'gatherUniforms',
-    'registerUniformIfActive', 'shaderSource',
     'tryLoadFromDiskOrPipelineCache', 'trySaveToDiskCache', holds a function
     that raises 'NotImplementedError', and its docstring says why.
   """
@@ -3357,6 +3330,23 @@ class QRhiGles2(QRhiImplementation):
   maybeShareContext = Field()
   needsMakeCurrentDueToSwap = Field()
   f = Field()
+  glPolygonMode = Field()
+  glTexImage1D = Field()
+  glTexStorage1D = Field()
+  glTexSubImage1D = Field()
+  glCopyTexSubImage1D = Field()
+  glCompressedTexImage1D = Field()
+  glCompressedTexSubImage1D = Field()
+  glFramebufferTexture1D = Field()
+  glFramebufferTextureMultiviewOVR = Field()
+  glQueryCounter = Field()
+  glGetQueryObjectui64v = Field()
+  glObjectLabel = Field()
+  glFramebufferTexture2DMultisampleEXT = Field()
+  glFramebufferTextureMultisampleMultiviewOVR = Field()
+  glRenderbufferStorageMultisampleEXT = Field()
+  glMultiDrawArraysIndirect = Field()
+  glMultiDrawElementsIndirect = Field()
   vao = Field()
   currentSwapChain = Field()
   supportedSampleCountList = Field()
@@ -3450,6 +3440,195 @@ class QRhiGles2(QRhiImplementation):
     address = self.uglySide.call('ritual_get_9QRhiGles21f')
     from . import QOpenGLExtensions
     return QOpenGLExtensions._cuteAt(address)
+
+  @glPolygonMode.GET
+  def _getGlPolygonMode(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum)
+    QRhiGles2::glPolygonMode'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum)
+    #      QRhiGles2::glPolygonMode
+    return self.uglySide.call('ritual_get_9QRhiGles213glPolygonMode')
+
+  @glTexImage1D.GET
+  def _getGlTexImage1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLsizei, GLint,
+    GLenum, GLenum, const void *) QRhiGles2::glTexImage1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLint,
+    #      GLenum, GLenum, const void *) QRhiGles2::glTexImage1D
+    return self.uglySide.call('ritual_get_9QRhiGles212glTexImage1D')
+
+  @glTexStorage1D.GET
+  def _getGlTexStorage1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLsizei)
+    QRhiGles2::glTexStorage1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei)
+    #      QRhiGles2::glTexStorage1D
+    return self.uglySide.call('ritual_get_9QRhiGles214glTexStorage1D')
+
+  @glTexSubImage1D.GET
+  def _getGlTexSubImage1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+    GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+    #      GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D
+    return self.uglySide.call('ritual_get_9QRhiGles215glTexSubImage1D')
+
+  @glCopyTexSubImage1D.GET
+  def _getGlCopyTexSubImage1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLint,
+    GLsizei) QRhiGles2::glCopyTexSubImage1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+    #      GLsizei) QRhiGles2::glCopyTexSubImage1D
+    return self.uglySide.call('ritual_get_9QRhiGles219glCopyTexSubImage1D')
+
+  @glCompressedTexImage1D.GET
+  def _getGlCompressedTexImage1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+    GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+    #      GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles222glCompressedTexImage1D',
+    )
+
+  @glCompressedTexSubImage1D.GET
+  def _getGlCompressedTexSubImage1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+    GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+    #      GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles225glCompressedTexSubImage1D',
+    )
+
+  @glFramebufferTexture1D.GET
+  def _getGlFramebufferTexture1D(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLuint, GLint)
+    QRhiGles2::glFramebufferTexture1D'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum, GLenum, GLuint, GLint)
+    #      QRhiGles2::glFramebufferTexture1D
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles222glFramebufferTexture1D',
+    )
+
+  @glFramebufferTextureMultiviewOVR.GET
+  def _getGlFramebufferTextureMultiviewOVR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum, GLuint, GLint, GLint,
+    GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum, GLuint, GLint, GLint,
+    #      GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles232glFramebufferTextureMultiviewOVR',
+    )
+
+  @glQueryCounter.GET
+  def _getGlQueryCounter(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum)
+    QRhiGles2::glQueryCounter'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum)
+    #      QRhiGles2::glQueryCounter
+    return self.uglySide.call('ritual_get_9QRhiGles214glQueryCounter')
+
+  @glGetQueryObjectui64v.GET
+  def _getGlGetQueryObjectui64v(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum, quint64 *)
+    QRhiGles2::glGetQueryObjectui64v'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum, quint64 *)
+    #      QRhiGles2::glGetQueryObjectui64v
+    return self.uglySide.call('ritual_get_9QRhiGles221glGetQueryObjectui64v')
+
+  @glObjectLabel.GET
+  def _getGlObjectLabel(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLuint, GLsizei, const GLchar *)
+    QRhiGles2::glObjectLabel'.
+    """
+    #  reads the data member void (*)(GLenum, GLuint, GLsizei, const GLchar
+    #      *) QRhiGles2::glObjectLabel
+    return self.uglySide.call('ritual_get_9QRhiGles213glObjectLabel')
+
+  @glFramebufferTexture2DMultisampleEXT.GET
+  def _getGlFramebufferTexture2DMultisampleEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLuint, GLint,
+    GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum, GLenum, GLuint, GLint,
+    #      GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles236glFramebufferTexture2DMultisampleEXT',
+    )
+
+  @glFramebufferTextureMultisampleMultiviewOVR.GET
+  def _getGlFramebufferTextureMultisampleMultiviewOVR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum, GLuint, GLint, GLsizei,
+    GLint, GLsizei) QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum, GLuint, GLint, GLsizei,
+    #      GLint, GLsizei)
+    #      QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles243glFramebufferTextureMultisampleMultiviewOVR',
+    )
+
+  @glRenderbufferStorageMultisampleEXT.GET
+  def _getGlRenderbufferStorageMultisampleEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei) QRhiGles2::glRenderbufferStorageMultisampleEXT'.
+    """
+    #  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    #      GLsizei) QRhiGles2::glRenderbufferStorageMultisampleEXT
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles235glRenderbufferStorageMultisampleEXT',
+    )
+
+  @glMultiDrawArraysIndirect.GET
+  def _getGlMultiDrawArraysIndirect(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, const void *, GLsizei, GLsizei)
+    QRhiGles2::glMultiDrawArraysIndirect'.
+    """
+    #  reads the data member void (*)(GLenum, const void *, GLsizei, GLsizei)
+    #      QRhiGles2::glMultiDrawArraysIndirect
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles225glMultiDrawArraysIndirect',
+    )
+
+  @glMultiDrawElementsIndirect.GET
+  def _getGlMultiDrawElementsIndirect(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum, const void *, GLsizei,
+    GLsizei) QRhiGles2::glMultiDrawElementsIndirect'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum, const void *, GLsizei,
+    #      GLsizei) QRhiGles2::glMultiDrawElementsIndirect
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles227glMultiDrawElementsIndirect',
+    )
 
   @vao.GET
   def _getVao(self) -> int:
@@ -3823,6 +4002,48 @@ class QRhiGles2(QRhiImplementation):
     from . import QShaderVersion
     return QList[QShaderVersion]._cuteOwning(address)
 
+  @overload(QRhiShaderStage, int)
+  @overload(NoneType, int)
+  def commonGlslEsVersion(
+      self,
+      stages: Optional[QRhiShaderStage],
+      stageCount: int,
+  ) -> Optional[QShaderVersion]:
+    """
+    Calls Qt's 'std::optional<QShaderVersion>
+    QRhiGles2::commonGlslEsVersion(const QRhiShaderStage *stages, int
+    stageCount) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#commonGlslEsVersion
+
+    Parameters
+    ----------
+
+    stages : Optional[QRhiShaderStage]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    stageCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QShaderVersion]
+      A new cute QShaderVersion around the copy Qt gave back. Python owns it.
+      None where Qt gave back none.
+    """
+    #  std::optional<QShaderVersion> QRhiGles2::commonGlslEsVersion(const
+    #      QRhiShaderStage *stages, int stageCount) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QRhiGles219commonGlslEsVersionEPK15QRhiShaderStagei',
+        self._addressOf(stages), stageCount,
+    )
+    if address is None:
+      return None
+    from . import QShaderVersion
+    return QShaderVersion._cuteOwning(address)
+
   def isProgramBinaryDiskCacheEnabled(self) -> bool:
     """
     Calls Qt's 'bool QRhiGles2::isProgramBinaryDiskCacheEnabled() const'.
@@ -4091,6 +4312,157 @@ class QRhiGles2(QRhiImplementation):
           'ritual_own_ZN9QRhiGles219setGraphicsPipelineEP17QRhiCommandBuffe'
           'rP20QRhiGraphicsPipeline')
     self.uglySide.call(ritual, self._addressOf(cb), self._addressOf(ps))
+
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, int)
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, NoneType)
+  @overload(QRhiCommandBuffer, NoneType, int, int)
+  @overload(QRhiCommandBuffer, NoneType, int, NoneType)
+  @overload(NoneType, QRhiShaderResourceBindings, int, int)
+  @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  def setShaderResources(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      srb: Optional[QRhiShaderResourceBindings],
+      dynamicOffsetCount: int,
+      dynamicOffsets: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::setShaderResources(QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#setShaderResources
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dynamicOffsetCount : int
+      Passed on as it is.
+
+    dynamicOffsets : Optional[int]
+      The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QRhiGles2::setShaderResources(QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+    ritual = (
+        'ritual_ZN9QRhiGles218setShaderResourcesEP17QRhiCommandBufferP26QRh'
+        'iShaderResourceBindingsiPKSt4pairIijE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QRhiGles218setShaderResourcesEP17QRhiCommandBuffer'
+          'P26QRhiShaderResourceBindingsiPKSt4pairIijE')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
+        dynamicOffsets,
+    )
+
+  @overload(
+      QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, int, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, NoneType, int, QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  def setVertexInput(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      startBinding: int,
+      bindingCount: int,
+      bindings: Optional[int],
+      indexBuf: Optional[QRhiBuffer],
+      indexOffset: int,
+      indexFormat: QRhiCommandBuffer.IndexFormat,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::setVertexInput(QRhiCommandBuffer *cb, int
+    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
+    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#setVertexInput
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    startBinding : int
+      Passed on as it is.
+
+    bindingCount : int
+      Passed on as it is.
+
+    bindings : Optional[int]
+      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    indexOffset : int
+      Passed on as it is.
+
+    indexFormat : QRhiCommandBuffer.IndexFormat
+      Passed on as its number.
+    """
+    #  void QRhiGles2::setVertexInput(QRhiCommandBuffer *cb, int
+    #      startBinding, int bindingCount, const
+    #      QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf,
+    #      quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)
+    ritual = (
+        'ritual_ZN9QRhiGles214setVertexInputEP17QRhiCommandBufferiiPKSt4pai'
+        'rIP10QRhiBufferjES4_jNS0_11IndexFormatE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QRhiGles214setVertexInputEP17QRhiCommandBufferiiPK'
+          'St4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(cb), startBinding, bindingCount, bindings,
+        self._addressOf(indexBuf), indexOffset, indexFormat.value,
+    )
 
   @overload(QRhiCommandBuffer, QRhiViewport)
   @overload(NoneType, QRhiViewport)
@@ -6070,63 +6442,140 @@ class QRhiGles2(QRhiImplementation):
     )
 
   @overload(
+      QGles2CommandBuffer, QGles2Texture, QGles2Sampler, object, int, int,
+  )
+  @overload(QGles2CommandBuffer, QGles2Texture, NoneType, object, int, int)
+  @overload(QGles2CommandBuffer, NoneType, QGles2Sampler, object, int, int)
+  @overload(QGles2CommandBuffer, NoneType, NoneType, object, int, int)
+  @overload(NoneType, QGles2Texture, QGles2Sampler, object, int, int)
+  @overload(NoneType, QGles2Texture, NoneType, object, int, int)
+  @overload(NoneType, NoneType, QGles2Sampler, object, int, int)
+  @overload(NoneType, NoneType, NoneType, object, int, int)
+  def bindCombinedSampler(
+      self,
+      cbD: Optional[QGles2CommandBuffer],
+      texD: Optional[QGles2Texture],
+      samplerD: Optional[QGles2Sampler],
+      ps: object,
+      psGeneration: int,
+      glslLocation: int,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD,
+    QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint
+    psGeneration, int glslLocation, int *texUnit, bool
+    *activeTexUnitAltered)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#bindCombinedSampler
+
+    Parameters
+    ----------
+
+    cbD : Optional[QGles2CommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    texD : Optional[QGles2Texture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    samplerD : Optional[QGles2Sampler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ps : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    psGeneration : int
+      Passed on as it is.
+
+    glslLocation : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt left in 'texUnit' and 'activeTexUnitAltered', in that order.
+    """
+    #  void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD,
+    #      QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint
+    #      psGeneration, int glslLocation, int *texUnit, bool
+    #      *activeTexUnitAltered)
+    ps = self._memoryOf(ps, None, True)
+    texUnit = ctypes.c_int()
+    activeTexUnitAltered = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles219bindCombinedSamplerEP19QGles2CommandBufferP13'
+        'QGles2TextureP13QGles2SamplerPvjiPiPb',
+        self._addressOf(cbD), self._addressOf(texD),
+        self._addressOf(samplerD), ps[0], psGeneration, glslLocation,
+        ctypes.addressof(texUnit), ctypes.addressof(activeTexUnitAltered),
+    )
+    return texUnit.value, activeTexUnitAltered.value
+
+  @overload(
       QGles2CommandBuffer, QRhiGraphicsPipeline, QRhiComputePipeline,
-      QRhiShaderResourceBindings, list, int,
+      QRhiShaderResourceBindings, object, int,
   )
   @overload(
       QGles2CommandBuffer, QRhiGraphicsPipeline, QRhiComputePipeline,
-      NoneType, list, int,
+      NoneType, object, int,
   )
   @overload(
       QGles2CommandBuffer, QRhiGraphicsPipeline, NoneType,
-      QRhiShaderResourceBindings, list, int,
+      QRhiShaderResourceBindings, object, int,
   )
   @overload(
-      QGles2CommandBuffer, QRhiGraphicsPipeline, NoneType, NoneType, list,
+      QGles2CommandBuffer, QRhiGraphicsPipeline, NoneType, NoneType, object,
       int,
   )
   @overload(
       QGles2CommandBuffer, NoneType, QRhiComputePipeline,
-      QRhiShaderResourceBindings, list, int,
+      QRhiShaderResourceBindings, object, int,
   )
   @overload(
-      QGles2CommandBuffer, NoneType, QRhiComputePipeline, NoneType, list,
+      QGles2CommandBuffer, NoneType, QRhiComputePipeline, NoneType, object,
       int,
   )
   @overload(
       QGles2CommandBuffer, NoneType, NoneType, QRhiShaderResourceBindings,
-      list, int,
+      object, int,
   )
-  @overload(QGles2CommandBuffer, NoneType, NoneType, NoneType, list, int)
+  @overload(QGles2CommandBuffer, NoneType, NoneType, NoneType, object, int)
   @overload(
       NoneType, QRhiGraphicsPipeline, QRhiComputePipeline,
-      QRhiShaderResourceBindings, list, int,
+      QRhiShaderResourceBindings, object, int,
   )
   @overload(
-      NoneType, QRhiGraphicsPipeline, QRhiComputePipeline, NoneType, list,
+      NoneType, QRhiGraphicsPipeline, QRhiComputePipeline, NoneType, object,
       int,
   )
   @overload(
       NoneType, QRhiGraphicsPipeline, NoneType, QRhiShaderResourceBindings,
-      list, int,
+      object, int,
   )
-  @overload(NoneType, QRhiGraphicsPipeline, NoneType, NoneType, list, int)
+  @overload(NoneType, QRhiGraphicsPipeline, NoneType, NoneType, object, int)
   @overload(
       NoneType, NoneType, QRhiComputePipeline, QRhiShaderResourceBindings,
-      list, int,
+      object, int,
   )
-  @overload(NoneType, NoneType, QRhiComputePipeline, NoneType, list, int)
+  @overload(NoneType, NoneType, QRhiComputePipeline, NoneType, object, int)
   @overload(
-      NoneType, NoneType, NoneType, QRhiShaderResourceBindings, list, int,
+      NoneType, NoneType, NoneType, QRhiShaderResourceBindings, object, int,
   )
-  @overload(NoneType, NoneType, NoneType, NoneType, list, int)
+  @overload(NoneType, NoneType, NoneType, NoneType, object, int)
   def bindShaderResources(
       self,
       cbD: Optional[QGles2CommandBuffer],
       maybeGraphicsPs: Optional[QRhiGraphicsPipeline],
       maybeComputePs: Optional[QRhiComputePipeline],
       srb: Optional[QRhiShaderResourceBindings],
-      dynOfsPairs: list,
+      dynOfsPairs: object,
       dynOfsCount: int,
   ) -> None:
     """
@@ -6156,9 +6605,12 @@ class QRhiGles2(QRhiImplementation):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    dynOfsPairs : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    dynOfsPairs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     dynOfsCount : int
       Passed on as it is.
@@ -6167,14 +6619,14 @@ class QRhiGles2(QRhiImplementation):
     #      QRhiGraphicsPipeline *maybeGraphicsPs, QRhiComputePipeline
     #      *maybeComputePs, QRhiShaderResourceBindings *srb, const uint
     #      *dynOfsPairs, int dynOfsCount)
-    dynOfsPairs = (ctypes.c_uint * len(dynOfsPairs))(*dynOfsPairs)
+    dynOfsPairs = self._memoryOf(dynOfsPairs, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZN9QRhiGles219bindShaderResourcesEP19QGles2CommandBufferP20'
         'QRhiGraphicsPipelineP19QRhiComputePipelineP26QRhiShaderResourceBin'
         'dingsPKji',
         self._addressOf(cbD), self._addressOf(maybeGraphicsPs),
         self._addressOf(maybeComputePs), self._addressOf(srb),
-        ctypes.addressof(dynOfsPairs), dynOfsCount,
+        dynOfsPairs[0], dynOfsCount,
     )
 
   @overload(QRhiRenderTarget, QGles2CommandBuffer)
@@ -6254,6 +6706,102 @@ class QRhiGles2(QRhiImplementation):
         self._addressOf(cbD),
     )
 
+  @overload(QRhiShaderStage, QShaderVersion, QShaderVersion)
+  @overload(QRhiShaderStage, QShaderVersion, NoneType)
+  @overload(QRhiShaderStage, NoneType, QShaderVersion)
+  @overload(QRhiShaderStage, NoneType, NoneType)
+  def shaderSource(
+      self,
+      shaderStage: QRhiShaderStage,
+      shaderVersion: Optional[QShaderVersion],
+      commonVersion: Optional[QShaderVersion],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QRhiGles2::shaderSource(const QRhiShaderStage
+    &shaderStage, QShaderVersion *shaderVersion,
+    std::optional<QShaderVersion> commonVersion)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#shaderSource
+
+    Parameters
+    ----------
+
+    shaderStage : QRhiShaderStage
+      Passed on as a value: Qt reads the C++ QRhiShaderStage, which stays
+      Python's own.
+
+    shaderVersion : Optional[QShaderVersion]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    commonVersion : Optional[QShaderVersion]
+      Passed on as a value: Qt reads the C++ QShaderVersion, which stays
+      Python's own. None is passed on as no value.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QRhiGles2::shaderSource(const QRhiShaderStage &shaderStage,
+    #      QShaderVersion *shaderVersion, std::optional<QShaderVersion>
+    #      commonVersion)
+    address = self.uglySide.call(
+        'ritual_ZN9QRhiGles212shaderSourceERK15QRhiShaderStageP14QShaderVer'
+        'sionSt8optionalIS3_E',
+        self._valueOf(shaderStage), self._addressOf(shaderVersion), None if
+        commonVersion is None else self._valueOf(commonVersion),
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(int, QRhiShaderStage, QShaderVersion, QShaderVersion)
+  @overload(int, QRhiShaderStage, QShaderVersion, NoneType)
+  @overload(int, QRhiShaderStage, NoneType, QShaderVersion)
+  @overload(int, QRhiShaderStage, NoneType, NoneType)
+  def compileShader(
+      self,
+      program: int,
+      shaderStage: QRhiShaderStage,
+      shaderVersion: Optional[QShaderVersion],
+      commonVersion: Optional[QShaderVersion],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QRhiGles2::compileShader(GLuint program, const
+    QRhiShaderStage &shaderStage, QShaderVersion *shaderVersion,
+    std::optional<QShaderVersion> commonVersion)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#compileShader
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    shaderStage : QRhiShaderStage
+      Passed on as a value: Qt reads the C++ QRhiShaderStage, which stays
+      Python's own.
+
+    shaderVersion : Optional[QShaderVersion]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    commonVersion : Optional[QShaderVersion]
+      Passed on as a value: Qt reads the C++ QShaderVersion, which stays
+      Python's own. None is passed on as no value.
+    """
+    #  bool QRhiGles2::compileShader(GLuint program, const QRhiShaderStage
+    #      &shaderStage, QShaderVersion *shaderVersion,
+    #      std::optional<QShaderVersion> commonVersion)
+    return self.uglySide.call(
+        'ritual_ZN9QRhiGles213compileShaderEjRK15QRhiShaderStageP14QShaderV'
+        'ersionSt8optionalIS3_E',
+        program, self._valueOf(shaderStage), self._addressOf(shaderVersion),
+        None if commonVersion is None else self._valueOf(commonVersion),
+    )
+
   @overload(int)
   def linkProgram(self, program: int) -> bool:
     """
@@ -6269,6 +6817,212 @@ class QRhiGles2(QRhiImplementation):
     """
     #  bool QRhiGles2::linkProgram(GLuint program)
     return self.uglySide.call('ritual_ZN9QRhiGles211linkProgramEj', program)
+
+  @overload(
+      QShaderDescription.BlockVariable, QByteArray, int, int, int, int, int,
+  )
+  @overload(
+      QShaderDescription.BlockVariable, QByteArray, int, int, int, int,
+      NoneType,
+  )
+  @overload(
+      QShaderDescription.BlockVariable, QByteArray, int, int, int, NoneType,
+      int,
+  )
+  @overload(
+      QShaderDescription.BlockVariable, QByteArray, int, int, int, NoneType,
+      NoneType,
+  )
+  def registerUniformIfActive(
+      self,
+      var: QShaderDescription.BlockVariable,
+      namePrefix: QByteArray,
+      binding: int,
+      baseOffset: int,
+      program: int,
+      activeUniformLocations: Optional[int],
+      dst: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::registerUniformIfActive(const
+    QShaderDescription::BlockVariable &var, const QByteArray &namePrefix, int
+    binding, int baseOffset, GLuint program, ActiveUniformLocationTracker
+    *activeUniformLocations, QGles2UniformDescriptionVector *dst)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#registerUniformIfActive
+
+    Parameters
+    ----------
+
+    var : QShaderDescription.BlockVariable
+      Passed on as a value: Qt reads the C++
+      QShaderDescription::BlockVariable, which stays Python's own.
+
+    namePrefix : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    binding : int
+      Passed on as it is.
+
+    baseOffset : int
+      Passed on as it is.
+
+    program : int
+      Passed on as it is.
+
+    activeUniformLocations : Optional[int]
+      The address of a 'QRhiGles2::ActiveUniformLocationTracker', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    dst : Optional[int]
+      The address of a 'QGles2UniformDescriptionVector', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QRhiGles2::registerUniformIfActive(const
+    #      QShaderDescription::BlockVariable &var, const QByteArray
+    #      &namePrefix, int binding, int baseOffset, GLuint program,
+    #      ActiveUniformLocationTracker *activeUniformLocations,
+    #      QGles2UniformDescriptionVector *dst)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles223registerUniformIfActiveERKN18QShaderDescripti'
+        'on13BlockVariableERK10QByteArrayiijP17QDuplicateTrackerIiLm32EEP15'
+        'QVarLengthArrayI24QGles2UniformDescriptionLx8EE',
+        self._valueOf(var), self._valueOf(namePrefix), binding, baseOffset,
+        program, activeUniformLocations, dst,
+    )
+
+  @overload(int, QShaderDescription.UniformBlock, int, int)
+  @overload(int, QShaderDescription.UniformBlock, int, NoneType)
+  @overload(int, QShaderDescription.UniformBlock, NoneType, int)
+  @overload(int, QShaderDescription.UniformBlock, NoneType, NoneType)
+  def gatherUniforms(
+      self,
+      program: int,
+      ub: QShaderDescription.UniformBlock,
+      activeUniformLocations: Optional[int],
+      dst: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::gatherUniforms(GLuint program, const
+    QShaderDescription::UniformBlock &ub, ActiveUniformLocationTracker
+    *activeUniformLocations, QGles2UniformDescriptionVector *dst)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#gatherUniforms
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    ub : QShaderDescription.UniformBlock
+      Passed on as a value: Qt reads the C++
+      QShaderDescription::UniformBlock, which stays Python's own.
+
+    activeUniformLocations : Optional[int]
+      The address of a 'QRhiGles2::ActiveUniformLocationTracker', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    dst : Optional[int]
+      The address of a 'QGles2UniformDescriptionVector', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QRhiGles2::gatherUniforms(GLuint program, const
+    #      QShaderDescription::UniformBlock &ub, ActiveUniformLocationTracker
+    #      *activeUniformLocations, QGles2UniformDescriptionVector *dst)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles214gatherUniformsEjRKN18QShaderDescription12Unif'
+        'ormBlockEP17QDuplicateTrackerIiLm32EEP15QVarLengthArrayI24QGles2Un'
+        'iformDescriptionLx8EE',
+        program, self._valueOf(ub), activeUniformLocations, dst,
+    )
+
+  @overload(int, QShaderDescription.InOutVariable, int)
+  @overload(int, QShaderDescription.InOutVariable, NoneType)
+  def gatherSamplers(
+      self,
+      program: int,
+      v: QShaderDescription.InOutVariable,
+      dst: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::gatherSamplers(GLuint program, const
+    QShaderDescription::InOutVariable &v, QGles2SamplerDescriptionVector
+    *dst)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#gatherSamplers
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    v : QShaderDescription.InOutVariable
+      Passed on as a value: Qt reads the C++
+      QShaderDescription::InOutVariable, which stays Python's own.
+
+    dst : Optional[int]
+      The address of a 'QGles2SamplerDescriptionVector', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QRhiGles2::gatherSamplers(GLuint program, const
+    #      QShaderDescription::InOutVariable &v,
+    #      QGles2SamplerDescriptionVector *dst)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles214gatherSamplersEjRKN18QShaderDescription13InOu'
+        'tVariableEP15QVarLengthArrayI24QGles2SamplerDescriptionLx4EE',
+        program, self._valueOf(v), dst,
+    )
+
+  @overload(int, QShader.SeparateToCombinedImageSamplerMapping, int)
+  @overload(int, QShader.SeparateToCombinedImageSamplerMapping, NoneType)
+  def gatherGeneratedSamplers(
+      self,
+      program: int,
+      mapping: QShader.SeparateToCombinedImageSamplerMapping,
+      dst: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::gatherGeneratedSamplers(GLuint program, const
+    QShader::SeparateToCombinedImageSamplerMapping &mapping,
+    QGles2SamplerDescriptionVector *dst)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#gatherGeneratedSamplers
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    mapping : QShader.SeparateToCombinedImageSamplerMapping
+      Passed on as a value: Qt reads the C++
+      QShader::SeparateToCombinedImageSamplerMapping, which stays Python's
+      own.
+
+    dst : Optional[int]
+      The address of a 'QGles2SamplerDescriptionVector', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QRhiGles2::gatherGeneratedSamplers(GLuint program, const
+    #      QShader::SeparateToCombinedImageSamplerMapping &mapping,
+    #      QGles2SamplerDescriptionVector *dst)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles223gatherGeneratedSamplersEjRKN7QShader37Separat'
+        'eToCombinedImageSamplerMappingEP15QVarLengthArrayI24QGles2SamplerD'
+        'escriptionLx4EE',
+        program, self._valueOf(mapping), dst,
+    )
 
   @overload(QShaderDescription, QShaderDescription)
   def sanityCheckVertexFragmentInterface(
@@ -6336,147 +7090,6 @@ class QRhiGles2(QRhiImplementation):
         'ritual_ZN9QRhiGles222trySaveToPipelineCacheEjRK10QByteArrayb',
         program, self._valueOf(cacheKey), force,
     )
-
-  @staticmethod
-  def bindCombinedSampler(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD,
-    QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint
-    psGeneration, int glslLocation, int *texUnit, bool
-    *activeTexUnitAltered)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.bindCombinedSampler' has no cute function yet. Qt's "
-        "'void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD, "
-        "QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint "
-        "psGeneration, int glslLocation, int *texUnit, bool "
-        "*activeTexUnitAltered)': names 'void', which has no cute class yet."
-    )
-
-  @staticmethod
-  def commonGlslEsVersion(*__, **_) -> Never:
-    """
-    - Qt's 'std::optional<QShaderVersion>
-      QRhiGles2::commonGlslEsVersion(const QRhiShaderStage *stages, int
-      stageCount) const': gives a type Python has no way to take yet.
-    - Qt's 'std::optional<QShaderVersion>
-      QRhiGles2::commonGlslEsVersion(const QList<QRhiShaderStage> &stages)
-      const': cannot be called and cannot be called through the meta-object
-      and cannot be copied: no header file has its code, Qt's source does not
-      mark it or its class for use from outside Qt or writes it 'inline' or
-      nowhere, and it is no signal, slot or invokable function giving back
-      nothing, of a class built on QObject, and Qt's source has no code for
-      it that could be told from the rest.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.commonGlslEsVersion' has no cute function yet. Qt's "
-        "'std::optional<QShaderVersion> "
-        "QRhiGles2::commonGlslEsVersion(const QRhiShaderStage *stages, int "
-        "stageCount) const': gives a type Python has no way to take yet. "
-        "Qt's 'std::optional<QShaderVersion> "
-        "QRhiGles2::commonGlslEsVersion(const QList<QRhiShaderStage> "
-        "&stages) const': cannot be called and cannot be called through the "
-        "meta-object and cannot be copied: no header file has its code, "
-        "Qt's source does not mark it or its class for use from outside Qt "
-        "or writes it 'inline' or nowhere, and it is no signal, slot or "
-        "invokable function giving back nothing, of a class built on "
-        "QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
-
-  @staticmethod
-  def compileShader(*__, **_) -> Never:
-    """
-    Qt's 'bool QRhiGles2::compileShader(GLuint program, const QRhiShaderStage
-    &shaderStage, QShaderVersion *shaderVersion,
-    std::optional<QShaderVersion> commonVersion)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.compileShader' has no cute function yet. Qt's 'bool "
-        "QRhiGles2::compileShader(GLuint program, const QRhiShaderStage "
-        "&shaderStage, QShaderVersion *shaderVersion, "
-        "std::optional<QShaderVersion> commonVersion)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def gatherGeneratedSamplers(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::gatherGeneratedSamplers(GLuint program, const
-    QShader::SeparateToCombinedImageSamplerMapping &mapping,
-    QGles2SamplerDescriptionVector *dst)': names
-    'QGles2SamplerDescriptionVector', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.gatherGeneratedSamplers' has no cute function yet. Qt's "
-        "'void QRhiGles2::gatherGeneratedSamplers(GLuint program, const "
-        "QShader::SeparateToCombinedImageSamplerMapping &mapping, "
-        "QGles2SamplerDescriptionVector *dst)': names "
-        "'QGles2SamplerDescriptionVector', which has no cute class yet.")
-
-  @staticmethod
-  def gatherSamplers(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::gatherSamplers(GLuint program, const
-    QShaderDescription::InOutVariable &v, QGles2SamplerDescriptionVector
-    *dst)': names 'QGles2SamplerDescriptionVector', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.gatherSamplers' has no cute function yet. Qt's 'void "
-        "QRhiGles2::gatherSamplers(GLuint program, const "
-        "QShaderDescription::InOutVariable &v, "
-        "QGles2SamplerDescriptionVector *dst)': names "
-        "'QGles2SamplerDescriptionVector', which has no cute class yet.")
-
-  @staticmethod
-  def gatherUniforms(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::gatherUniforms(GLuint program, const
-    QShaderDescription::UniformBlock &ub, ActiveUniformLocationTracker
-    *activeUniformLocations, QGles2UniformDescriptionVector *dst)': names
-    'QRhiGles2::ActiveUniformLocationTracker', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.gatherUniforms' has no cute function yet. Qt's 'void "
-        "QRhiGles2::gatherUniforms(GLuint program, const "
-        "QShaderDescription::UniformBlock &ub, ActiveUniformLocationTracker "
-        "*activeUniformLocations, QGles2UniformDescriptionVector *dst)': "
-        "names 'QRhiGles2::ActiveUniformLocationTracker', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def registerUniformIfActive(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::registerUniformIfActive(const
-    QShaderDescription::BlockVariable &var, const QByteArray &namePrefix, int
-    binding, int baseOffset, GLuint program, ActiveUniformLocationTracker
-    *activeUniformLocations, QGles2UniformDescriptionVector *dst)': names
-    'QRhiGles2::ActiveUniformLocationTracker', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.registerUniformIfActive' has no cute function yet. Qt's "
-        "'void QRhiGles2::registerUniformIfActive(const "
-        "QShaderDescription::BlockVariable &var, const QByteArray "
-        "&namePrefix, int binding, int baseOffset, GLuint program, "
-        "ActiveUniformLocationTracker *activeUniformLocations, "
-        "QGles2UniformDescriptionVector *dst)': names "
-        "'QRhiGles2::ActiveUniformLocationTracker', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def shaderSource(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QRhiGles2::shaderSource(const QRhiShaderStage
-    &shaderStage, QShaderVersion *shaderVersion,
-    std::optional<QShaderVersion> commonVersion)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.shaderSource' has no cute function yet. Qt's "
-        "'QByteArray QRhiGles2::shaderSource(const QRhiShaderStage "
-        "&shaderStage, QShaderVersion *shaderVersion, "
-        "std::optional<QShaderVersion> commonVersion)': takes a type Python "
-        "has no way to hand over yet.")
 
   @staticmethod
   def tryLoadFromDiskOrPipelineCache(*__, **_) -> Never:

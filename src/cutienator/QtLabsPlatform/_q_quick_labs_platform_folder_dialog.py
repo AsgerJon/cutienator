@@ -139,6 +139,12 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformFolderDialog'
+  #  The signals Qt declares in QQuickLabsPlatformFolderDialog, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'folderChanged', 'currentFolderChanged', 'optionsChanged',
+      'acceptLabelChanged', 'rejectLabelChanged',
+  )
 
   #  Fallback Variables
 

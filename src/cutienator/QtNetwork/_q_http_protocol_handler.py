@@ -56,7 +56,7 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 leans on 'Http2.
+  2 of the 6 functions Qt declares: 2 leans on 'QHttp2ProtocolHandler.
 
   What to expect
   --------------
@@ -160,27 +160,27 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
     """
     - Qt's 'QHttpProtocolHandler::QHttpProtocolHandler(
       QHttpNetworkConnectionChannel *channel)': leans on
-      'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
+      'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+      QHttpNetworkConnectionChannel*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
     - Qt's 'QHttpProtocolHandler::QHttpProtocolHandler(const
       QHttpProtocolHandler &other)': leans on
-      'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
+      'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+      QHttpNetworkConnectionChannel*)', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpProtocolHandler.__init__' has no cute function yet. Qt's "
         "'QHttpProtocolHandler::QHttpProtocolHandler(QHttpNetworkConnectionC"
         "hannel *channel)': leans on "
-        "'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's "
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken. Qt's "
         "'QHttpProtocolHandler::QHttpProtocolHandler(const "
         "QHttpProtocolHandler &other)': leans on "
-        "'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

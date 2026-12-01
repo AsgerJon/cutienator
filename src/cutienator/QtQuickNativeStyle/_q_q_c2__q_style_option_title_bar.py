@@ -21,15 +21,20 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteNum
 from ..occult import Rituals
 from ..QtCore import Qt
+from . import QQC2
 
 
-class QStyleOptionTitleBar(CuteMixin, metaclass=MetaCute):
+class QStyleOptionTitleBar(QQC2.QStyleOptionComplex):
   """
   The cute side of Qt's QQC2::QStyleOptionTitleBar: a plain Python object
   standing in front of one C++ QQC2::QStyleOptionTitleBar.
+
+  It is built on the cute 'QQC2::QStyleOptionComplex', as Qt's
+  QQC2::QStyleOptionTitleBar is built on Qt's QQC2::QStyleOptionComplex, and
+  has everything that class has.
 
   C++ hands a QQC2::QStyleOptionTitleBar around as a copy, so every C++
   QQC2::QStyleOptionTitleBar behind a cute one is Python's own: it is

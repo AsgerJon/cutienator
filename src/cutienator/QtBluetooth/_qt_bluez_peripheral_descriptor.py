@@ -106,6 +106,9 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtBluezPeripheralDescriptor'
+  #  The signals Qt declares in QtBluezPeripheralDescriptor, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('valueUpdatedByRemote',)
 
   #  Fallback Variables
 
@@ -333,7 +336,8 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
     &characteristicPath, quint16 ordinal, QLowEnergyHandle handle,
     QLowEnergyHandle characteristicHandle, QObject *parent)': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'QT_BT_BLUEZ'.
+    from its file: unknown type name 'OrgBluezGattDescriptor1Adaptor'; did
+    you mean 'QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor'?.
     """
     raise NotImplementedError(
         "'QtBluezPeripheralDescriptor.__init__' has no cute function yet. "
@@ -343,8 +347,9 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
         "&characteristicPath, quint16 ordinal, QLowEnergyHandle handle, "
         "QLowEnergyHandle characteristicHandle, QObject *parent)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'QT_BT_BLUEZ'.")
+        "compile apart from its file: unknown type name "
+        "'OrgBluezGattDescriptor1Adaptor'; did you mean "
+        "'QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor'?.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,7 +461,7 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
     Qt's 'bool QtBluezPeripheralDescriptor::localValueUpdate(const QByteArray
     &value)': Qt's library has no name for it, and its code in Qt's source
     does not compile apart from its file: use of undeclared identifier
-    'maximumAttributeLength'.
+    'QT_BT_BLUEZ'.
     """
     raise NotImplementedError(
         "'QtBluezPeripheralDescriptor.localValueUpdate' has no cute "
@@ -464,4 +469,4 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
         "QtBluezPeripheralDescriptor::localValueUpdate(const QByteArray "
         "&value)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'maximumAttributeLength'.")
+        "identifier 'QT_BT_BLUEZ'.")

@@ -48,8 +48,7 @@ class BindingFunctionVTable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 a template; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 4 functions Qt declares: 1 a template; 1 forbidden.
 
   What to expect
   --------------

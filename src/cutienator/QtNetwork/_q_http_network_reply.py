@@ -12,6 +12,7 @@ QHttpNetworkReply binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList, QObject
 from . import QHttpNetworkHeader, QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QByteArrayView, QMetaObject, QUrl
   from . import QAuthenticator, QHttpHeaders, QHttpNetworkConnection
@@ -61,7 +62,7 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
   -----------
 
   Every function of Qt's QHttpNetworkReply that has a ritual and that Python
-  can call so far, 66 names in all: 'metaObject', 'tr', 'url', 'setUrl',
+  can call so far, 68 names in all: 'metaObject', 'tr', 'url', 'setUrl',
   'majorVersion', 'minorVersion', 'setMajorVersion', 'setMinorVersion',
   'contentLength', 'setContentLength', 'header', 'headerField',
   'setHeaderField', 'appendHeaderField', 'parseHeader', 'request',
@@ -69,7 +70,8 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
   'setErrorString', 'errorCode', 'reasonPhrase', 'setReasonPhrase',
   'bytesAvailable', 'bytesAvailableNextBlock', 'readAnyAvailable', 'readAny',
   'readAll', 'read', 'sizeNextBlock', 'setDownstreamLimited',
-  'setReadBufferSize', 'supportsUserProvidedDownloadBuffer', 'abort',
+  'setReadBufferSize', 'supportsUserProvidedDownloadBuffer',
+  'setUserProvidedDownloadBuffer', 'userProvidedDownloadBuffer', 'abort',
   'isAborted', 'isFinished', 'isPipeliningUsed', 'isHttp2Used',
   'setHttp2WasUsed', 'removedContentLength', 'isRedirecting', 'connection',
   'redirectUrl', 'setRedirectUrl', 'isHttpRedirect', 'isCompressed',
@@ -90,11 +92,6 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHttpNetworkReply::~QHttpNetworkReply()': the destructor: Python
     never removes a C++ QHttpNetworkReply.
-  - Qt's 'void QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-  - Qt's 'char *QHttpNetworkReply::userProvidedDownloadBuffer()': gives
-    'char', which has no cute class yet.
   - Qt's 'const QHttpNetworkReplyPrivate *QHttpNetworkReply::d_func() const':
     takes in Python what 'QHttpNetworkReplyPrivate
     *QHttpNetworkReply::d_func()' takes.
@@ -118,9 +115,6 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
   - Qt tells when it has removed the C++ QHttpNetworkReply. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QHttpNetworkReply that has no cute function yet,
-    'setUserProvidedDownloadBuffer', 'userProvidedDownloadBuffer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +191,15 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpNetworkReply'
+  #  The signals Qt declares in QHttpNetworkReply, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'encrypted', 'sslErrors', 'preSharedKeyAuthenticationRequired',
+      'socketStartedConnecting', 'requestSent', 'readyRead', 'finished',
+      'finishedWithError', 'headerChanged', 'dataReadProgress',
+      'dataSendProgress', 'cacheCredentials', 'proxyAuthenticationRequired',
+      'authenticationRequired', 'redirected',
+  )
 
   #  Qt's QHttpNetworkReply is built on more than one class. The part of a
   #  C++ QHttpNetworkReply that belongs to a class after the first begins
@@ -829,6 +832,32 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
         'ritual_ZN17QHttpNetworkReply17setReadBufferSizeEx', size,
     )
 
+  @overload(object)
+  def setUserProvidedDownloadBuffer(self, b: object) -> None:
+    """
+    Calls Qt's 'void QHttpNetworkReply::setUserProvidedDownloadBuffer(char
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkreply.html
+
+    Parameters
+    ----------
+
+    b : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)
+    b = self._memoryOf(b, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN17QHttpNetworkReply29setUserProvidedDownloadBufferEPc',
+        b[0],
+    )
+
   @overload(bool)
   def setHttp2WasUsed(self, h2Used: bool) -> None:
     """
@@ -1091,6 +1120,25 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
     #  bool QHttpNetworkReply::supportsUserProvidedDownloadBuffer()
     return self.uglySide.call(
         'ritual_ZN17QHttpNetworkReply34supportsUserProvidedDownloadBufferEv',
+    )
+
+  def userProvidedDownloadBuffer(self) -> Optional[int]:
+    """
+    Calls Qt's 'char *QHttpNetworkReply::userProvidedDownloadBuffer()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkreply.html#userProvidedDownloadBuffer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QHttpNetworkReply::userProvidedDownloadBuffer()
+    return self.uglySide.call(
+        'ritual_ZN17QHttpNetworkReply26userProvidedDownloadBufferEv',
     )
 
   def abort(self) -> None:
@@ -1492,29 +1540,3 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
     address = self.uglySide.call('ritual_ZN17QHttpNetworkReply6d_funcEv')
     from . import QHttpNetworkReplyPrivate
     return QHttpNetworkReplyPrivate._cuteAt(address)
-
-  @staticmethod
-  def setUserProvidedDownloadBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkReply.setUserProvidedDownloadBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)': takes "
-        "the address of numbers Qt writes, 'char', and Python cannot know "
-        "how many Qt writes there.")
-
-  @staticmethod
-  def userProvidedDownloadBuffer(*__, **_) -> Never:
-    """
-    Qt's 'char *QHttpNetworkReply::userProvidedDownloadBuffer()': gives
-    'char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkReply.userProvidedDownloadBuffer' has no cute "
-        "function yet. Qt's 'char "
-        "*QHttpNetworkReply::userProvidedDownloadBuffer()': gives 'char', "
-        "which has no cute class yet.")

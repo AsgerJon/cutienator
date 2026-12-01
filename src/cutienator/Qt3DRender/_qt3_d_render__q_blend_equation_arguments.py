@@ -174,6 +174,13 @@ class QBlendEquationArguments(Qt3DRender.QRenderState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QBlendEquationArguments'
+  #  The signals Qt declares in Qt3DRender::QBlendEquationArguments, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceRgbChanged', 'sourceAlphaChanged', 'destinationRgbChanged',
+      'destinationAlphaChanged', 'sourceRgbaChanged',
+      'destinationRgbaChanged', 'bufferIndexChanged',
+  )
 
   #  A C++ Qt3DRender::QBlendEquationArguments Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one

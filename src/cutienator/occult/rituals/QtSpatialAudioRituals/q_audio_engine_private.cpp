@@ -345,9 +345,12 @@ float ritual_ZNK19QAudioEnginePrivate12masterVolumeEv(
 
 //  std::optional<QVector3D> QAudioEnginePrivate::listenerPosition() const
 extern "C" Q_DECL_EXPORT
-std::optional<QVector3D> *ritual_ZNK19QAudioEnginePrivate16listenerPositionEv(
+QVector3D *ritual_ZNK19QAudioEnginePrivate16listenerPositionEv(
     const QAudioEnginePrivate *self) {
-  return new std::optional<QVector3D>(self->listenerPosition());
+  return [](std::optional<QVector3D> given) -> QVector3D * {
+    return given ? new QVector3D(std::move(*given)) : nullptr;
+  }(
+      self->listenerPosition());
 }
 
 //  void QAudioEnginePrivate::setOutputMode(QAudioEngine::OutputMode a0)

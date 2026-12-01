@@ -12,9 +12,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from . import QRhiNativeHandles
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QRhiMetalNativeHandles(QRhiNativeHandles):
@@ -33,7 +37,9 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
   -----------
 
   No function of Qt's QRhiMetalNativeHandles yet. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QRhiMetalNativeHandles
+  that Python can read are attributes, 2 in all: 'dev', 'cmdQueue'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,11 +47,11 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
   - Qt's 'QRhiMetalNativeHandles::~QRhiMetalNativeHandles()': the destructor:
     Python removes its C++ QRhiMetalNativeHandles by it, and has no other use
     for it.
-  - Qt's 'reads the data member MTLDevice * QRhiMetalNativeHandles::dev':
-    gives 'MTLDevice', which has no cute class yet.
-  - Qt's 'reads the data member MTLCommandQueue *
-    QRhiMetalNativeHandles::cmdQueue': gives 'MTLCommandQueue', which has no
-    cute class yet.
+  - Qt's 'writes the data member MTLDevice * QRhiMetalNativeHandles::dev': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member MTLCommandQueue *
+    QRhiMetalNativeHandles::cmdQueue': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -83,12 +89,37 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiMetalNativeHandles, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dev = Field()
+  cmdQueue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dev.GET
+  def _getDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'MTLDevice * QRhiMetalNativeHandles::dev'.
+    """
+    #  reads the data member MTLDevice * QRhiMetalNativeHandles::dev
+    return self.uglySide.call('ritual_get_22QRhiMetalNativeHandles3dev')
+
+  @cmdQueue.GET
+  def _getCmdQueue(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'MTLCommandQueue *
+    QRhiMetalNativeHandles::cmdQueue'.
+    """
+    #  reads the data member MTLCommandQueue *
+    #      QRhiMetalNativeHandles::cmdQueue
+    return self.uglySide.call('ritual_get_22QRhiMetalNativeHandles8cmdQueue')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

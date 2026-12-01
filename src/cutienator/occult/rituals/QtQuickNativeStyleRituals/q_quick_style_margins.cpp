@@ -10,6 +10,11 @@
 //  library does not offer, and the static meta object of Q_GADGET. No
 //  file of QtWidgets is included, as 'QStyle' would then be ambiguous
 //  in the headers of this part.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -94,6 +99,30 @@ extern "C" Q_DECL_EXPORT
 int ritual_ZNK18QQuickStyleMargins6bottomEv(
     const QQuickStyleMargins *self) {
   return self->bottom();
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+#include <QtCore/qmargins.h>
+
+//  reads the data member QMargins QQuickStyleMargins::m_margins
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_get_18QQuickStyleMargins9m_margins(
+    QQuickStyleMargins *self) {
+  return &self->m_margins;
+}
+
+//  writes the data member QMargins QQuickStyleMargins::m_margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStyleMargins9m_margins(
+    QQuickStyleMargins *self,
+    const QMargins *value) {
+  self->m_margins = *value;
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

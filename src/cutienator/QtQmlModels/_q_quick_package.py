@@ -43,9 +43,9 @@ class QQuickPackage(QObject):
   -----------
 
   Every function of Qt's QQuickPackage that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'part', 'hasPart',
-  'qmlAttachedProperties'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'd_func', 'part',
+  'hasPart', 'qmlAttachedProperties'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,10 +54,8 @@ class QQuickPackage(QObject):
     inner workings.
   - Qt's 'int QQuickPackage::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickPackagePrivate *QQuickPackage::d_func()': gives
-    'QQuickPackagePrivate', which has no cute class yet.
-  - Qt's 'const QQuickPackagePrivate *QQuickPackage::d_func() const': gives
-    'QQuickPackagePrivate', which has no cute class yet.
+  - Qt's 'const QQuickPackagePrivate *QQuickPackage::d_func() const': takes
+    in Python what 'QQuickPackagePrivate *QQuickPackage::d_func()' takes.
   - Qt's 'void QQuickPackage::qt_qmlMarker_attached()': one of Qt's own inner
     workings.
   - Qt's 'QQmlListProperty<QObject> QQuickPackage::data()': gives a type
@@ -277,6 +275,22 @@ class QQuickPackage(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickPackagePrivate *QQuickPackage::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpackage.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickPackagePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickPackagePrivate *QQuickPackage::d_func()
+    return self.uglySide.call('ritual_ZN13QQuickPackage6d_funcEv')
 
   @overload()
   @overload(str)

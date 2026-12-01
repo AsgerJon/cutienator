@@ -7,6 +7,7 @@ QTextStream binding of the Qt C++
 #  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -58,7 +59,7 @@ class QTextStream(QIODeviceBase):
   'setPadChar', 'padChar', 'setFieldWidth', 'fieldWidth', 'setNumberFlags',
   'numberFlags', 'setIntegerBase', 'integerBase', 'setRealNumberNotation',
   'realNumberNotation', 'setRealNumberPrecision', 'realNumberPrecision',
-  '__rshift__', '__lshift__', '__bool__'. It can be made from Python, in 4
+  '__rshift__', '__lshift__', '__bool__'. It can be made from Python, in 5
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -66,8 +67,6 @@ class QTextStream(QIODeviceBase):
 
   - Qt's 'const QTextStreamPrivate *QTextStream::d_func() const': takes in
     Python what 'QTextStreamPrivate *QTextStream::d_func()' takes.
-  - Qt's 'QTextStream::QTextStream(FILE *fileHandle, OpenMode openMode)':
-    names 'FILE', which has no cute class yet.
   - Qt's 'QTextStream::QTextStream(const QByteArray &array, OpenMode
     openMode)': takes in Python what 'QTextStream::QTextStream(QByteArray
     *array, OpenMode openMode)' takes.
@@ -99,11 +98,6 @@ class QTextStream(QIODeviceBase):
     taking a number or text to change.
   - Qt's 'QTextStream &QTextStream::operator>>(QString &s)': an operator
     taking a number or text to change.
-  - Qt's 'QTextStream &QTextStream::operator>>(char *c)': takes the address
-    of numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
-  - Qt's 'QTextStream &QTextStream::operator<<(char ch)': takes a single
-    letter as C has it.
   - Qt's 'QTextStream &QTextStream::operator<<(short i)': takes in Python
     what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(unsigned short i)': takes in
@@ -122,11 +116,10 @@ class QTextStream(QIODeviceBase):
     Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(double f)': takes in Python
     what 'QTextStream &QTextStream::operator<<(float f)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(const QString &s)': takes in
+    Python what 'QTextStream &QTextStream::operator<<(char ch)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(QStringView s)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(const QString &s)'
-    takes.
-  - Qt's 'QTextStream &QTextStream::operator<<(const void *ptr)': names
-    'void', which has no cute class yet.
+    Python what 'QTextStream &QTextStream::operator<<(char ch)' takes.
 
   What has no ritual
   ------------------
@@ -795,6 +788,35 @@ class QTextStream(QIODeviceBase):
     )
     return QTextStream._cuteAt(address)
 
+  @overload(object)
+  def __rshift__(self, c: object) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator>>(char *c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator>>
+
+    Parameters
+    ----------
+
+    c : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator>>(char *c)
+    c = self._memoryOf(c, ctypes.c_char, True)
+    address = self.uglySide.call('ritual_ZN11QTextStreamrsEPc', c[0])
+    return QTextStream._cuteAt(address)
+
   @overload.fallback
   def __rshift__(self, *args: object) -> object:
     """
@@ -827,6 +849,33 @@ class QTextStream(QIODeviceBase):
     #  QTextStream &QTextStream::operator<<(QChar ch)
     address = self.uglySide.call(
         'ritual_ZN11QTextStreamlsE5QChar', self._valueOf(ch),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload(str)
+  def __lshift__(self, ch: str) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(char ch)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    ch : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(char ch)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamlsEc', ch.encode('latin-1'),
     )
     return QTextStream._cuteAt(address)
 
@@ -876,30 +925,6 @@ class QTextStream(QIODeviceBase):
     """
     #  QTextStream &QTextStream::operator<<(float f)
     address = self.uglySide.call('ritual_ZN11QTextStreamlsEf', f)
-    return QTextStream._cuteAt(address)
-
-  @overload(str)
-  def __lshift__(self, s: str) -> Optional[QTextStream]:
-    """
-    Calls Qt's 'QTextStream &QTextStream::operator<<(const QString &s)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
-
-    Parameters
-    ----------
-
-    s : str
-      Passed on as it is: a QString is made of it for the call.
-
-    Returns
-    -------
-
-    Optional[QTextStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QTextStream &QTextStream::operator<<(const QString &s)
-    address = self.uglySide.call('ritual_ZN11QTextStreamlsERK7QString', s)
     return QTextStream._cuteAt(address)
 
   @overload(QLatin1String)
@@ -981,6 +1006,34 @@ class QTextStream(QIODeviceBase):
     address = self.uglySide.call(
         'ritual_ZN11QTextStreamlsEPKc', self._bytesOf(c),
     )
+    return QTextStream._cuteAt(address)
+
+  @overload(object)
+  def __lshift__(self, ptr: object) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(const void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(const void *ptr)
+    ptr = self._memoryOf(ptr, None, False)
+    address = self.uglySide.call('ritual_ZN11QTextStreamlsEPKv', ptr[0])
     return QTextStream._cuteAt(address)
 
   @overload.fallback
@@ -1100,6 +1153,37 @@ class QTextStream(QIODeviceBase):
         'ritual_ZN11QTextStreamC1EP10QByteArray6QFlagsIN13QIODeviceBase12Op'
         'enModeFlagEE',
         self._addressOf(array), openMode.value,
+    ))
+
+  @overload(int)
+  @overload(int, QIODeviceBase.OpenMode)
+  def __init__(
+      self,
+      fileHandle: Optional[int],
+      openMode: QIODeviceBase.OpenMode = QIODeviceBase.OpenMode.ReadWrite,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QTextStream::QTextStream(FILE
+    *fileHandle, OpenMode openMode)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#QTextStream
+
+    Parameters
+    ----------
+
+    fileHandle : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+
+    openMode : QIODeviceBase.OpenMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      QIODeviceBase.OpenMode.ReadWrite.
+    """
+    #  QTextStream::QTextStream(FILE *fileHandle, OpenMode openMode)
+    self._noteCreation(QTextStream, lambda: Rituals.call(
+        'ritual_ZN11QTextStreamC1EP8_IO_FILE6QFlagsIN13QIODeviceBase12OpenM'
+        'odeFlagEE',
+        fileHandle, openMode.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

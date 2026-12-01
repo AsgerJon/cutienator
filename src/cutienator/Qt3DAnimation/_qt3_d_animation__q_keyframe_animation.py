@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractAnimation, QList, QObject
+from ..QtCore import QList, QObject
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -33,14 +33,14 @@ else:
 NoneType = type(None)
 
 
-class QKeyframeAnimation(QAbstractAnimation):
+class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
   """
   The cute side of Qt's Qt3DAnimation::QKeyframeAnimation: a plain Python
   object standing in front of one C++ Qt3DAnimation::QKeyframeAnimation.
 
-  It is built on the cute 'QAbstractAnimation', as Qt's
-  Qt3DAnimation::QKeyframeAnimation is built on Qt's QAbstractAnimation, and
-  has everything that class has.
+  It is built on the cute 'Qt3DAnimation::QAbstractAnimation', as Qt's
+  Qt3DAnimation::QKeyframeAnimation is built on Qt's
+  Qt3DAnimation::QAbstractAnimation, and has everything that class has.
 
   What exists
   -----------
@@ -159,6 +159,12 @@ class QKeyframeAnimation(QAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QKeyframeAnimation'
+  #  The signals Qt declares in Qt3DAnimation::QKeyframeAnimation, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'framePositionsChanged', 'targetChanged', 'easingChanged',
+      'targetNameChanged', 'startModeChanged', 'endModeChanged',
+  )
 
   #  Fallback Variables
 

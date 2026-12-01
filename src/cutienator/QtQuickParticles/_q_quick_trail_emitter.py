@@ -163,6 +163,13 @@ class QQuickTrailEmitter(QQuickParticleEmitter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTrailEmitter'
+  #  The signals Qt declares in QQuickTrailEmitter, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'emitFollowParticles', 'particlesPerParticlePerSecondChanged',
+      'emitterXVariationChanged', 'emitterYVariationChanged',
+      'followChanged', 'emissionShapeChanged',
+  )
 
   #  Fallback Variables
 

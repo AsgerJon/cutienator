@@ -44,13 +44,13 @@ class QSpinBox(QAbstractSpinBox):
   -----------
 
   Every function of Qt's QSpinBox that has a ritual and that Python can call
-  so far, 27 names in all: 'metaObject', 'tr', 'value', 'prefix',
+  so far, 28 names in all: 'metaObject', 'tr', 'value', 'prefix',
   'setPrefix', 'suffix', 'setSuffix', 'cleanText', 'singleStep',
   'setSingleStep', 'minimum', 'setMinimum', 'maximum', 'setMaximum',
   'setRange', 'stepType', 'setStepType', 'displayIntegerBase',
   'setDisplayIntegerBase', 'event', 'validate', 'valueFromText',
-  'textFromValue', 'fixup', 'setValue', 'valueChanged', 'textChanged'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'textFromValue', 'fixup', 'setValue', 'valueChanged', 'textChanged',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +61,8 @@ class QSpinBox(QAbstractSpinBox):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSpinBox::~QSpinBox()': the destructor: Python never removes a C++
     QSpinBox.
-  - Qt's 'QSpinBoxPrivate *QSpinBox::d_func()': gives 'QSpinBoxPrivate',
-    which has no cute class yet.
-  - Qt's 'const QSpinBoxPrivate *QSpinBox::d_func() const': gives
-    'QSpinBoxPrivate', which has no cute class yet.
+  - Qt's 'const QSpinBoxPrivate *QSpinBox::d_func() const': takes in Python
+    what 'QSpinBoxPrivate *QSpinBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -139,6 +137,9 @@ class QSpinBox(QAbstractSpinBox):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSpinBox'
+  #  The signals Qt declares in QSpinBox, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('valueChanged', 'textChanged')
 
   #  A C++ QSpinBox Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -675,3 +676,19 @@ class QSpinBox(QAbstractSpinBox):
     """
     #  void QSpinBox::textChanged(const QString &a0)
     self.uglySide.call('ritual_ZN8QSpinBox11textChangedERK7QString', text)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSpinBoxPrivate *QSpinBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspinbox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSpinBoxPrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QSpinBoxPrivate *QSpinBox::d_func()
+    return self.uglySide.call('ritual_ZN8QSpinBox6d_funcEv')

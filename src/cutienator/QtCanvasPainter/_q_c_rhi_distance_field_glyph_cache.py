@@ -53,28 +53,25 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCRhiDistanceFieldGlyphCache that has a ritual and
-  that Python can call so far, 18 names in all: 'setRawFont',
+  that Python can call so far, 19 names in all: 'setRawFont',
   'createTexture', 'resizeTexture', 'optimizeAfterRendering',
   'commitResourceUpdate', 'getTextures', 'solidTileTexCoord',
-  'ensureSolidTileTexture', 'uploadSolidTileIfNeeded', 'maxTextureSize',
-  'markGlyphsToRender', 'useTextureResizeWorkaround', 'updateRhiTexture',
-  'glyphMetrics', 'fontScale', 'distanceFieldRadius', 'textureInfo',
-  'ensureUpdateBatch'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QCRhiDistanceFieldGlyphCache that Python can read
-  are attributes, 12 in all: 'm_rhi', 'm_areaAllocator', 'm_batch',
-  'm_position', 'm_glyphs', 'm_referenceFont', 'm_maxTextureSize',
-  'm_maxTextureCount', 'm_textures', 'm_solidTileTexCoord',
-  'm_solidTileTexture', 'm_solidTileUploadPending'; see the section
-  'NAMESPACE'.
+  'ensureSolidTileTexture', 'ensureSolidTile', 'uploadSolidTileIfNeeded',
+  'maxTextureSize', 'markGlyphsToRender', 'useTextureResizeWorkaround',
+  'updateRhiTexture', 'glyphMetrics', 'fontScale', 'distanceFieldRadius',
+  'textureInfo', 'ensureUpdateBatch'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QCRhiDistanceFieldGlyphCache that
+  Python can read are attributes, 13 in all: 'm_rhi', 'm_areaAllocator',
+  'm_batch', 'm_position', 'm_glyphs', 'm_referenceFont', 'm_maxTextureSize',
+  'm_maxTextureCount', 'm_textures', 'm_currentReferenceFont',
+  'm_solidTileTexCoord', 'm_solidTileTexture', 'm_solidTileUploadPending';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCRhiDistanceFieldGlyphCache::~QCRhiDistanceFieldGlyphCache()': the
     destructor: Python never removes a C++ QCRhiDistanceFieldGlyphCache.
-  - Qt's 'void QCRhiDistanceFieldGlyphCache::createTexture(TextureInfo
-    *texInfo, int width, int height, const void *pixels)': names 'void',
-    which has no cute class yet.
   - Qt's 'void QCRhiDistanceFieldGlyphCache::referenceGlyphs(const
     QVarLengthArray<glyph_t, 16> &glyphs)': names 'QVarLengthArray<glyph_t,
     16>', which has no cute class yet.
@@ -88,9 +85,8 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  12 of the 36 functions Qt declares: 11 leans on
-  'QCRhiDistanceFieldGlyphCache; 1 Qt's library has no name for it, and its
-  code in Qt's source does not compile apart from its file.
+  11 of the 36 functions Qt declares: 11 leans on
+  'QCRhiDistanceFieldGlyphCache.
 
   What to expect
   --------------
@@ -104,11 +100,11 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCRhiDistanceFieldGlyphCache.
   - Each name of Qt's QCRhiDistanceFieldGlyphCache that has no cute function
-    yet, 'addGlyphs', 'emptyData', 'ensureSolidTile', 'generateVertices',
-    'glyphData', 'populate', 'referenceGlyphs', 'releaseGlyphs',
-    'requestGlyphs', 'setGlyphTexture', 'setGlyphs', 'setGlyphsPosition',
-    'storeGlyphs', 'update', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'addGlyphs', 'emptyData', 'generateVertices', 'glyphData',
+    'populate', 'referenceGlyphs', 'releaseGlyphs', 'requestGlyphs',
+    'setGlyphTexture', 'setGlyphs', 'setGlyphsPosition', 'storeGlyphs',
+    'update', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QCRhiDistanceFieldGlyphCache, each a class
@@ -924,6 +920,313 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QCRhiDistanceFieldGlyphCache.Metrics, lambda: Rituals.call(
               'ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class ReferenceFont(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QCRhiDistanceFieldGlyphCache::ReferenceFont: a
+    plain Python object standing in front of one C++
+    QCRhiDistanceFieldGlyphCache::ReferenceFont.
+
+    C++ hands a QCRhiDistanceFieldGlyphCache::ReferenceFont around as a copy,
+    so every C++ QCRhiDistanceFieldGlyphCache::ReferenceFont behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QCRhiDistanceFieldGlyphCache::ReferenceFont yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QCRhiDistanceFieldGlyphCache::ReferenceFont that Python can read are
+    attributes, 4 in all: 'mutatedFont', 'pixelSize',
+    'doubleGlyphResolution', 'glyphCount'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QCRhiDistanceFieldGlyphCache::ReferenceFont::~ReferenceFont()':
+      the destructor: Python removes its C++
+      QCRhiDistanceFieldGlyphCache::ReferenceFont by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QCRhiDistanceFieldGlyphCache::ReferenceFont is created at the
+      first use, not by 'QCRhiDistanceFieldGlyphCache::ReferenceFont(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QCRhiDistanceFieldGlyphCache::ReferenceFont back
+      gives a copy the ritual made for Python, in a new cute
+      QCRhiDistanceFieldGlyphCache::ReferenceFont.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QCRhiDistanceFieldGlyphCache::ReferenceFont'
+
+    #  Qt's '~QCRhiDistanceFieldGlyphCache::ReferenceFont()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QCRhiDistanceFieldGlyphCache::ReferenceFont behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QCRhiDistanceFieldGlyphCache::ReferenceFont,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    mutatedFont = Field()
+    pixelSize = Field()
+    doubleGlyphResolution = Field()
+    glyphCount = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @mutatedFont.GET
+    def _getMutatedFont(self) -> QRawFont:
+      """
+      Reads Qt's data member 'QRawFont
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::mutatedFont' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QCRhiDistanceFieldGlyphCache::ReferenceFont. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QRawFont
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::mutatedFont
+      address = self.uglySide.call(
+          'ritual_get_28QCRhiDistanceFieldGlyphCache13ReferenceFont11mutate'
+          'dFont',
+      )
+      from ..QtGui import QRawFont
+      return QRawFont._cuteInside(address, self)
+
+    @pixelSize.GET
+    def _getPixelSize(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::pixelSize'.
+      """
+      #  reads the data member qreal
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::pixelSize
+      return self.uglySide.call(
+          'ritual_get_28QCRhiDistanceFieldGlyphCache13ReferenceFont9pixelSi'
+          'ze',
+      )
+
+    @doubleGlyphResolution.GET
+    def _getDoubleGlyphResolution(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::doubleGlyphResolution'.
+      """
+      #  reads the data member bool
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::
+      #      doubleGlyphResolution
+      return self.uglySide.call(
+          'ritual_get_28QCRhiDistanceFieldGlyphCache13ReferenceFont21double'
+          'GlyphResolution',
+      )
+
+    @glyphCount.GET
+    def _getGlyphCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::glyphCount'.
+      """
+      #  reads the data member int
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::glyphCount
+      return self.uglySide.call(
+          'ritual_get_28QCRhiDistanceFieldGlyphCache13ReferenceFont10glyphC'
+          'ount',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @mutatedFont.SET
+    def _setMutatedFont(self, value: QRawFont) -> None:
+      """
+      Writes Qt's data member 'QRawFont
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::mutatedFont'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRawFont
+      if not isinstance(value, QRawFont):
+        raise TypeException('mutatedFont', value, QRawFont)
+      #  writes the data member QRawFont
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::mutatedFont
+      self.uglySide.call(
+          'ritual_set_28QCRhiDistanceFieldGlyphCache13ReferenceFont11mutate'
+          'dFont',
+          self._valueOf(value),
+      )
+
+    @pixelSize.SET
+    def _setPixelSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::pixelSize'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('pixelSize', value, int, float)
+      #  writes the data member qreal
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::pixelSize
+      self.uglySide.call(
+          'ritual_set_28QCRhiDistanceFieldGlyphCache13ReferenceFont9pixelSi'
+          'ze',
+          value,
+      )
+
+    @doubleGlyphResolution.SET
+    def _setDoubleGlyphResolution(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::doubleGlyphResolution'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('doubleGlyphResolution', value, bool)
+      #  writes the data member bool
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::
+      #      doubleGlyphResolution
+      self.uglySide.call(
+          'ritual_set_28QCRhiDistanceFieldGlyphCache13ReferenceFont21double'
+          'GlyphResolution',
+          value,
+      )
+
+    @glyphCount.SET
+    def _setGlyphCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCRhiDistanceFieldGlyphCache::ReferenceFont::glyphCount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('glyphCount', value, int)
+      #  writes the data member int
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont::glyphCount
+      self.uglySide.call(
+          'ritual_set_28QCRhiDistanceFieldGlyphCache13ReferenceFont10glyphC'
+          'ount',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ReferenceFont:
+      """
+      Gives a new QCRhiDistanceFieldGlyphCache::ReferenceFont made by Qt's
+      copy constructor: a C++ QCRhiDistanceFieldGlyphCache::ReferenceFont of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QCRhiDistanceFieldGlyphCache.ReferenceFont(self)
+
+    def __deepcopy__(self, memo: dict) -> ReferenceFont:
+      """As '__copy__': C++ copies a QCRhiDistanceFieldGlyphCache::ReferenceFont whole."""
+      return QCRhiDistanceFieldGlyphCache.ReferenceFont(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCRhiDistanceFieldGlyphCache::ReferenceFont::ReferenceFont()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhidistancefieldglyphcache-referencefont.html
+      """
+      #  QCRhiDistanceFieldGlyphCache::ReferenceFont::ReferenceFont()
+      self._noteCreation(
+          QCRhiDistanceFieldGlyphCache.ReferenceFont, lambda: Rituals.call(
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QCRhiDistanceFieldGlyphCache.ReferenceFont,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCRhiDistanceFieldGlyphCache::ReferenceFont::ReferenceFont(const
+      QCRhiDistanceFieldGlyphCache::ReferenceFont &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhidistancefieldglyphcache-referencefont.html
+
+      Parameters
+      ----------
+
+      other : QCRhiDistanceFieldGlyphCache.ReferenceFont
+        Passed on as a value: Qt reads the C++
+        QCRhiDistanceFieldGlyphCache::ReferenceFont, which stays Python's
+        own.
+      """
+      #  QCRhiDistanceFieldGlyphCache::ReferenceFont::ReferenceFont(const
+      #      QCRhiDistanceFieldGlyphCache::ReferenceFont &other)
+      self._noteCreation(
+          QCRhiDistanceFieldGlyphCache.ReferenceFont, lambda: Rituals.call(
+              'ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontC1ERKS'
+              '0_',
               self._valueOf(other),
           ))
 
@@ -2097,6 +2400,7 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   m_maxTextureSize = Field()
   m_maxTextureCount = Field()
   m_textures = Field()
+  m_currentReferenceFont = Field()
   m_solidTileTexCoord = Field()
   m_solidTileTexture = Field()
   m_solidTileUploadPending = Field()
@@ -2233,6 +2537,22 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         'ritual_get_28QCRhiDistanceFieldGlyphCache10m_textures',
     )
     return QList[QCRhiDistanceFieldGlyphCache.TextureInfo]._cuteInside(address, self)
+
+  @m_currentReferenceFont.GET
+  def _getM_currentReferenceFont(self) -> ReferenceFont:
+    """
+    Reads Qt's data member 'QCRhiDistanceFieldGlyphCache::ReferenceFont
+    QCRhiDistanceFieldGlyphCache::m_currentReferenceFont' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member ReferenceFont
+    #      QCRhiDistanceFieldGlyphCache::m_currentReferenceFont
+    address = self.uglySide.call(
+        'ritual_get_28QCRhiDistanceFieldGlyphCache22m_currentReferenceFont',
+    )
+    return QCRhiDistanceFieldGlyphCache.ReferenceFont._cuteInside(address, self)
 
   @m_solidTileTexCoord.GET
   def _getM_solidTileTexCoord(self) -> TexCoord:
@@ -2568,6 +2888,23 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
+  @m_currentReferenceFont.SET
+  def _setM_currentReferenceFont(self, value: ReferenceFont) -> None:
+    """
+    Writes Qt's data member 'QCRhiDistanceFieldGlyphCache::ReferenceFont
+    QCRhiDistanceFieldGlyphCache::m_currentReferenceFont'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCRhiDistanceFieldGlyphCache.ReferenceFont):
+      raise TypeException(
+          'm_currentReferenceFont', value, QCRhiDistanceFieldGlyphCache.ReferenceFont)
+    #  writes the data member ReferenceFont
+    #      QCRhiDistanceFieldGlyphCache::m_currentReferenceFont
+    self.uglySide.call(
+        'ritual_set_28QCRhiDistanceFieldGlyphCache22m_currentReferenceFont',
+        self._valueOf(value),
+    )
+
   @m_solidTileTexCoord.SET
   def _setM_solidTileTexCoord(self, value: TexCoord) -> None:
     """
@@ -2733,6 +3070,50 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         self._addressOf(texInfo), width, height,
     )
 
+  @overload(TextureInfo, int, int, object)
+  @overload(NoneType, int, int, object)
+  def createTexture(
+      self,
+      texInfo: Optional[TextureInfo],
+      width: int,
+      height: int,
+      pixels: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QCRhiDistanceFieldGlyphCache::createTexture(TextureInfo
+    *texInfo, int width, int height, const void *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhidistancefieldglyphcache.html#createTexture
+
+    Parameters
+    ----------
+
+    texInfo : Optional[TextureInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QCRhiDistanceFieldGlyphCache::createTexture(TextureInfo *texInfo,
+    #      int width, int height, const void *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self.uglySide.call(
+        'ritual_ZN28QCRhiDistanceFieldGlyphCache13createTextureEPNS_11Textu'
+        'reInfoEiiPKv',
+        self._addressOf(texInfo), width, height, pixels[0],
+    )
+
   @overload(TextureInfo, int, int)
   @overload(NoneType, int, int)
   def resizeTexture(
@@ -2819,6 +3200,18 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  void QCRhiDistanceFieldGlyphCache::ensureSolidTileTexture()
     self.uglySide.call(
         'ritual_ZN28QCRhiDistanceFieldGlyphCache22ensureSolidTileTextureEv',
+    )
+
+  def ensureSolidTile(self) -> None:
+    """
+    Calls Qt's 'void QCRhiDistanceFieldGlyphCache::ensureSolidTile()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhidistancefieldglyphcache.html#ensureSolidTile
+    """
+    #  void QCRhiDistanceFieldGlyphCache::ensureSolidTile()
+    self.uglySide.call(
+        'ritual_ZN28QCRhiDistanceFieldGlyphCache15ensureSolidTileEv',
     )
 
   def uploadSolidTileIfNeeded(self) -> None:
@@ -2970,22 +3363,6 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         "glyph)': leans on 'QCRhiDistanceFieldGlyphCache::s_emptyTexture', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def ensureSolidTile(*__, **_) -> Never:
-    """
-    Qt's 'void QCRhiDistanceFieldGlyphCache::ensureSolidTile()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier
-    'RHI_DISTANCEFIELD_GLYPH_CACHE_PADDING'.
-    """
-    raise NotImplementedError(
-        "'QCRhiDistanceFieldGlyphCache.ensureSolidTile' has no cute "
-        "function yet. Qt's 'void "
-        "QCRhiDistanceFieldGlyphCache::ensureSolidTile()': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'RHI_DISTANCEFIELD_GLYPH_CACHE_PADDING'.")
 
   @staticmethod
   def generateVertices(*__, **_) -> Never:

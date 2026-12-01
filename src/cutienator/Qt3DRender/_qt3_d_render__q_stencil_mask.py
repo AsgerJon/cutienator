@@ -133,6 +133,9 @@ class QStencilMask(Qt3DRender.QRenderState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QStencilMask'
+  #  The signals Qt declares in Qt3DRender::QStencilMask, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('frontOutputMaskChanged', 'backOutputMaskChanged')
 
   #  A C++ Qt3DRender::QStencilMask Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

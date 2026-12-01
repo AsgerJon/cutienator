@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,22 +40,22 @@ class MathObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::MathObject that has a ritual and that Python
-  can call so far, 32 names in all: '__dataTest', 'd_unchecked', 'd',
+  can call so far, 38 names in all: '__dataTest', 'd_unchecked', 'd',
   'method_abs', 'method_acos', 'method_acosh', 'method_asin', 'method_asinh',
-  'method_atan', 'method_atanh', 'method_cbrt', 'method_clz32', 'method_cos',
-  'method_cosh', 'method_floor', 'method_fround', 'method_hypot',
+  'method_atan', 'method_atanh', 'method_atan2', 'method_cbrt',
+  'method_ceil', 'method_clz32', 'method_cos', 'method_cosh', 'method_exp',
+  'method_expm1', 'method_floor', 'method_fround', 'method_hypot',
   'method_imul', 'method_log', 'method_log10', 'method_log1p', 'method_log2',
-  'method_pow', 'method_random', 'method_round', 'method_sign', 'method_sin',
-  'method_sinh', 'method_sqrt', 'method_tan', 'method_tanh', 'method_trunc'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'method_max', 'method_min', 'method_pow', 'method_random', 'method_round',
+  'method_sign', 'method_sin', 'method_sinh', 'method_sqrt', 'method_tan',
+  'method_tanh', 'method_trunc'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  11 of the 43 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 forbidden;
-  1 not a gap; 1 leans on 'QV4.
+  5 of the 43 functions Qt declares: 3 forbidden; 1 not a gap; 1 leans on
+  'QV4.
 
   What to expect
   --------------
@@ -68,10 +68,6 @@ class MathObject(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::MathObject.
-  - Each name of Qt's QV4::MathObject that has no cute function yet,
-    'method_atan2', 'method_ceil', 'method_exp', 'method_expm1',
-    'method_max', 'method_min', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,6 +426,55 @@ class MathObject(QV4.Object):
   @overload(NoneType, QV4.Value, NoneType, int)
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
+  def method_atan2(
+      a0: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::MathObject::method_atan2(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-mathobject.html#method_atan2
+
+    Parameters
+    ----------
+
+    a0 : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::MathObject::method_atan2(const FunctionObject *a0,
+    #      const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV410MathObject12method_atan2EPKNS_14FunctionObjectEPKNS'
+        '_5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
   def method_cbrt(
       a0: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
@@ -465,6 +510,55 @@ class MathObject(QV4.Object):
     #      const Value *thisObject, const Value *argv, int argc)
     return Rituals.call(
         'ritual_ZN3QV410MathObject11method_cbrtEPKNS_14FunctionObjectEPKNS_'
+        '5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_ceil(
+      a0: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::MathObject::method_ceil(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-mathobject.html#method_ceil
+
+    Parameters
+    ----------
+
+    a0 : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::MathObject::method_ceil(const FunctionObject *a0,
+    #      const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV410MathObject11method_ceilEPKNS_14FunctionObjectEPKNS_'
         '5ValueES6_i',
         CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
@@ -613,6 +707,104 @@ class MathObject(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV410MathObject11method_coshEPKNS_14FunctionObjectEPKNS_'
         '5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_exp(
+      a0: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::MathObject::method_exp(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-mathobject.html#method_exp
+
+    Parameters
+    ----------
+
+    a0 : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::MathObject::method_exp(const FunctionObject *a0,
+    #      const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV410MathObject10method_expEPKNS_14FunctionObjectEPKNS_5'
+        'ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_expm1(
+      a0: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::MathObject::method_expm1(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-mathobject.html#method_expm1
+
+    Parameters
+    ----------
+
+    a0 : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::MathObject::method_expm1(const FunctionObject *a0,
+    #      const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV410MathObject12method_expm1EPKNS_14FunctionObjectEPKNS'
+        '_5ValueES6_i',
         CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
@@ -1005,6 +1197,104 @@ class MathObject(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV410MathObject11method_log2EPKNS_14FunctionObjectEPKNS_'
         '5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_max(
+      a0: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::MathObject::method_max(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-mathobject.html#method_max
+
+    Parameters
+    ----------
+
+    a0 : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::MathObject::method_max(const FunctionObject *a0,
+    #      const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV410MathObject10method_maxEPKNS_14FunctionObjectEPKNS_5'
+        'ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_min(
+      a0: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::MathObject::method_min(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-mathobject.html#method_min
+
+    Parameters
+    ----------
+
+    a0 : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::MathObject::method_min(const FunctionObject *a0,
+    #      const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV410MathObject10method_minEPKNS_14FunctionObjectEPKNS_5'
+        'ValueES6_i',
         CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
@@ -1597,105 +1887,3 @@ class MathObject(QV4.Object):
     """
     #  void QV4::MathObject::__dataTest()
     self.uglySide.call('ritual_ZN3QV410MathObject10__dataTestEv')
-
-  @staticmethod
-  def method_atan2(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::MathObject::method_atan2(const FunctionObject
-    *a0, const Value *thisObject, const Value *argv, int argc)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'copySign'; did you mean
-    'copysign'?.
-    """
-    raise NotImplementedError(
-        "'QV4.MathObject.method_atan2' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::MathObject::method_atan2(const FunctionObject "
-        "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'copySign'; did you mean 'copysign'?.")
-
-  @staticmethod
-  def method_ceil(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::MathObject::method_ceil(const FunctionObject
-    *a0, const Value *thisObject, const Value *argv, int argc)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'copySign'; did you mean
-    'copysign'?.
-    """
-    raise NotImplementedError(
-        "'QV4.MathObject.method_ceil' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::MathObject::method_ceil(const FunctionObject "
-        "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'copySign'; did you mean 'copysign'?.")
-
-  @staticmethod
-  def method_exp(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::MathObject::method_exp(const FunctionObject *a0,
-    const Value *thisObject, const Value *argv, int argc)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'copySign'; did you mean
-    'copysign'?.
-    """
-    raise NotImplementedError(
-        "'QV4.MathObject.method_exp' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::MathObject::method_exp(const FunctionObject "
-        "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'copySign'; did you mean 'copysign'?.")
-
-  @staticmethod
-  def method_expm1(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::MathObject::method_expm1(const FunctionObject
-    *a0, const Value *thisObject, const Value *argv, int argc)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'copySign'; did you mean
-    'copysign'?.
-    """
-    raise NotImplementedError(
-        "'QV4.MathObject.method_expm1' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::MathObject::method_expm1(const FunctionObject "
-        "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'copySign'; did you mean 'copysign'?.")
-
-  @staticmethod
-  def method_max(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::MathObject::method_max(const FunctionObject *a0,
-    const Value *thisObject, const Value *argv, int argc)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'copySign'; did you mean
-    'copysign'?.
-    """
-    raise NotImplementedError(
-        "'QV4.MathObject.method_max' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::MathObject::method_max(const FunctionObject "
-        "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'copySign'; did you mean 'copysign'?.")
-
-  @staticmethod
-  def method_min(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::MathObject::method_min(const FunctionObject *a0,
-    const Value *thisObject, const Value *argv, int argc)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'copySign'; did you mean
-    'copysign'?.
-    """
-    raise NotImplementedError(
-        "'QV4.MathObject.method_min' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::MathObject::method_min(const FunctionObject "
-        "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'copySign'; did you mean 'copysign'?.")

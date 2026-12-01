@@ -12,8 +12,10 @@ QNetworkAccessFileBackend binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -38,12 +40,12 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
   -----------
 
   Every function of Qt's QNetworkAccessFileBackend that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'open', 'close',
-  'bytesAvailable', 'uploadReadyReadSlot', 'loadFileInfo'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QNetworkAccessFileBackend that Python can
-  read are attributes, 2 in all: 'totalBytes', 'hasUploadFinished'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'metaObject', 'open', 'close',
+  'bytesAvailable', 'read', 'uploadReadyReadSlot', 'loadFileInfo'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QNetworkAccessFileBackend that
+  Python can read are attributes, 2 in all: 'totalBytes',
+  'hasUploadFinished'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +56,6 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkAccessFileBackend::~QNetworkAccessFileBackend()': the
     destructor: Python never removes a C++ QNetworkAccessFileBackend.
-  - Qt's 'qint64 QNetworkAccessFileBackend::read(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -281,6 +280,35 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN25QNetworkAccessFileBackend5closeEv'
     self.uglySide.call(ritual)
+
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QNetworkAccessFileBackend::read(char *data, qint64
+    maxlen)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkaccessfilebackend.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QNetworkAccessFileBackend::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN25QNetworkAccessFileBackend4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN25QNetworkAccessFileBackend4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   def uploadReadyReadSlot(self) -> None:
     """

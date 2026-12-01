@@ -16,14 +16,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QPlatformMenuItem
@@ -57,11 +58,11 @@ class QQuickNativeMenuItem(QObject):
   Python can call so far, 15 names in all: 'metaObject', 'tr',
   'createFromNonNativeItem', 'action', 'subMenu', 'separator', 'handle',
   'sync', 'effectiveIcon', 'iconLoader', 'reloadIcon', 'debugText',
-  'updateIcon', 'addShortcut', 'removeShortcut'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QQuickNativeMenuItem that Python can read are
-  attributes, 5 in all: 'm_parentMenu', 'm_nonNativeItem', 'm_iconLoader',
-  'm_shortcutId', 'm_syncing'; see the section 'NAMESPACE'.
+  'updateIcon', 'addShortcut', 'removeShortcut'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQuickNativeMenuItem
+  that Python can read are attributes, 6 in all: 'm_parentMenu',
+  'm_nonNativeItem', 'm_type', 'm_iconLoader', 'm_shortcutId', 'm_syncing';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +73,6 @@ class QQuickNativeMenuItem(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickNativeMenuItem::~QQuickNativeMenuItem()': the destructor:
     Python never removes a C++ QQuickNativeMenuItem.
-  - Qt's 'QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu *parentMenu,
-    QQuickItem *nonNativeItem, Type type)': names the enum
-    'QQuickNativeMenuItem::Type', whose class cannot be named here.
-  - Qt's 'reads the data member Type QQuickNativeMenuItem::m_type': gives the
-    enum 'QQuickNativeMenuItem::Type', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -97,10 +93,23 @@ class QQuickNativeMenuItem(QObject):
   - Qt tells when it has removed the C++ QQuickNativeMenuItem. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickNativeMenuItem that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickNativeMenuItem, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class Type(CuteNum, scoped=True):
+    """
+    The enum 'QQuickNativeMenuItem::Type' of Qt, with the 5 names Qt gives in
+    it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    Unknown = Kee[int](0)
+    Action = Kee[int](1)
+    MenuItem = Kee[int](2)
+    Separator = Kee[int](3)
+    SubMenu = Kee[int](4)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +229,7 @@ class QQuickNativeMenuItem(QObject):
   #  changed has no function writing it, and writing it is refused.
   m_parentMenu = Field()
   m_nonNativeItem = Field()
+  m_type = Field()
   m_iconLoader = Field()
   m_shortcutId = Field()
   m_syncing = Field()
@@ -255,6 +265,17 @@ class QQuickNativeMenuItem(QObject):
     )
     from ..QtQuick import QQuickItem
     return QQuickItem._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QQuickNativeMenuItem::Type
+    QQuickNativeMenuItem::m_type'.
+    """
+    #  reads the data member Type QQuickNativeMenuItem::m_type
+    return QQuickNativeMenuItem.Type(self.uglySide.call(
+        'ritual_get_20QQuickNativeMenuItem6m_type',
+    ))
 
   @m_iconLoader.GET
   def _getM_iconLoader(self) -> Optional[QQuickNativeIconLoader]:
@@ -482,6 +503,20 @@ class QQuickNativeMenuItem(QObject):
         self._addressOf(value),
     )
 
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QQuickNativeMenuItem::Type
+    QQuickNativeMenuItem::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickNativeMenuItem.Type):
+      raise TypeException('m_type', value, QQuickNativeMenuItem.Type)
+    #  writes the data member Type QQuickNativeMenuItem::m_type
+    self.uglySide.call(
+        'ritual_set_20QQuickNativeMenuItem6m_type', value.value,
+    )
+
   @m_iconLoader.SET
   def _setM_iconLoader(self, value: QQuickNativeIconLoader) -> None:
     """
@@ -536,19 +571,46 @@ class QQuickNativeMenuItem(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickMenu, QQuickItem, Type)
+  @overload(QQuickMenu, NoneType, Type)
+  @overload(NoneType, QQuickItem, Type)
+  @overload(NoneType, NoneType, Type)
+  def __init__(
+      self,
+      parentMenu: Optional[QQuickMenu],
+      nonNativeItem: Optional[QQuickItem],
+      type: Type,
+  ) -> None:
     """
-    Qt's 'QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu *parentMenu,
-    QQuickItem *nonNativeItem, Type type)': names the enum
-    'QQuickNativeMenuItem::Type', whose class cannot be named here.
+    Notes what was given, for Qt's
+    'QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu *parentMenu,
+    QQuickItem *nonNativeItem, Type type)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicknativemenuitem.html#QQuickNativeMenuItem
+
+    Parameters
+    ----------
+
+    parentMenu : Optional[QQuickMenu]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nonNativeItem : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Type
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuickNativeMenuItem.__init__' has no cute function yet. Qt's "
-        "'QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu "
-        "*parentMenu, QQuickItem *nonNativeItem, Type type)': names the "
-        "enum 'QQuickNativeMenuItem::Type', whose class cannot be named "
-        "here.")
+    #  QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu *parentMenu,
+    #      QQuickItem *nonNativeItem, Type type)
+    self._noteCreation(QQuickNativeMenuItem, lambda: Rituals.call(
+        'ritual_ZN20QQuickNativeMenuItemC1EP10QQuickMenuP10QQuickItemNS_4Ty'
+        'peE',
+        self._addressOf(parentMenu), self._addressOf(nonNativeItem),
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,14 +18,19 @@ from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QString, QVariant
   from ..QtQml import QQmlEngine
+  from . import QGeoCodingManagerEngine, QGeoMappingManagerEngine
+  from . import QGeoRoutingManagerEngine, QPlaceManagerEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlEngine = WAIT['QQmlEngine']
+  QString = WAIT['QString']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,8 +51,10 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoServiceProviderFactory that has a ritual and
-  that Python can call so far, 1 name in all: 'setQmlEngine'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 5 names in all:
+  'createGeocodingManagerEngine', 'createMappingManagerEngine',
+  'createRoutingManagerEngine', 'createPlaceManagerEngine', 'setQmlEngine'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,23 +62,6 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoServiceProviderFactory::~QGeoServiceProviderFactory()': the
     destructor: Python removes its C++ QGeoServiceProviderFactory by it, and
     has no other use for it.
-  - Qt's 'QGeoCodingManagerEngine
-    *QGeoServiceProviderFactory::createGeocodingManagerEngine(const
-    QVariantMap &parameters, QGeoServiceProvider::Error *error, QString
-    *errorString) const': names 'QGeoServiceProvider::Error', which has no
-    cute class yet.
-  - Qt's 'QGeoMappingManagerEngine
-    *QGeoServiceProviderFactory::createMappingManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const': names 'QGeoServiceProvider::Error', which has no cute class yet.
-  - Qt's 'QGeoRoutingManagerEngine
-    *QGeoServiceProviderFactory::createRoutingManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const': names 'QGeoServiceProvider::Error', which has no cute class yet.
-  - Qt's 'QPlaceManagerEngine
-    *QGeoServiceProviderFactory::createPlaceManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const': names 'QGeoServiceProvider::Error', which has no cute class yet.
 
   What to expect
   --------------
@@ -85,10 +75,6 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoServiceProviderFactory back gives a copy the
     ritual made for Python, in a new cute QGeoServiceProviderFactory.
-  - Each name of Qt's QGeoServiceProviderFactory that has no cute function
-    yet, 'createGeocodingManagerEngine', 'createMappingManagerEngine',
-    'createPlaceManagerEngine', 'createRoutingManagerEngine', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +152,226 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QMap[str, QVariant], int, QString)
+  @overload(QMap[str, QVariant], int, NoneType)
+  @overload(QMap[str, QVariant], NoneType, QString)
+  @overload(QMap[str, QVariant], NoneType, NoneType)
+  def createGeocodingManagerEngine(
+      self,
+      parameters: QMap[str, QVariant],
+      error: Optional[int],
+      errorString: Optional[QString],
+  ) -> Optional[QGeoCodingManagerEngine]:
+    """
+    Calls Qt's 'QGeoCodingManagerEngine
+    *QGeoServiceProviderFactory::createGeocodingManagerEngine(const
+    QVariantMap &parameters, QGeoServiceProvider::Error *error, QString
+    *errorString) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoserviceproviderfactory.html
+
+    Parameters
+    ----------
+
+    parameters : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    error : Optional[int]
+      The address of a 'QGeoServiceProvider::Error', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    errorString : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QGeoCodingManagerEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QGeoCodingManagerEngine
+    #      *QGeoServiceProviderFactory::createGeocodingManagerEngine(const
+    #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
+    #      QString *errorString) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QGeoServiceProviderFactory28createGeocodingManagerEngi'
+        'neERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        self._valueOf(parameters), error, self._addressOf(errorString),
+    )
+    from . import QGeoCodingManagerEngine
+    return QGeoCodingManagerEngine._cuteAt(address)
+
+  @overload(QMap[str, QVariant], int, QString)
+  @overload(QMap[str, QVariant], int, NoneType)
+  @overload(QMap[str, QVariant], NoneType, QString)
+  @overload(QMap[str, QVariant], NoneType, NoneType)
+  def createMappingManagerEngine(
+      self,
+      parameters: QMap[str, QVariant],
+      error: Optional[int],
+      errorString: Optional[QString],
+  ) -> Optional[QGeoMappingManagerEngine]:
+    """
+    Calls Qt's 'QGeoMappingManagerEngine
+    *QGeoServiceProviderFactory::createMappingManagerEngine(const QVariantMap
+    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoserviceproviderfactory.html
+
+    Parameters
+    ----------
+
+    parameters : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    error : Optional[int]
+      The address of a 'QGeoServiceProvider::Error', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    errorString : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QGeoMappingManagerEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QGeoMappingManagerEngine
+    #      *QGeoServiceProviderFactory::createMappingManagerEngine(const
+    #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
+    #      QString *errorString) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QGeoServiceProviderFactory26createMappingManagerEngine'
+        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        self._valueOf(parameters), error, self._addressOf(errorString),
+    )
+    from . import QGeoMappingManagerEngine
+    return QGeoMappingManagerEngine._cuteAt(address)
+
+  @overload(QMap[str, QVariant], int, QString)
+  @overload(QMap[str, QVariant], int, NoneType)
+  @overload(QMap[str, QVariant], NoneType, QString)
+  @overload(QMap[str, QVariant], NoneType, NoneType)
+  def createRoutingManagerEngine(
+      self,
+      parameters: QMap[str, QVariant],
+      error: Optional[int],
+      errorString: Optional[QString],
+  ) -> Optional[QGeoRoutingManagerEngine]:
+    """
+    Calls Qt's 'QGeoRoutingManagerEngine
+    *QGeoServiceProviderFactory::createRoutingManagerEngine(const QVariantMap
+    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoserviceproviderfactory.html
+
+    Parameters
+    ----------
+
+    parameters : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    error : Optional[int]
+      The address of a 'QGeoServiceProvider::Error', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    errorString : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QGeoRoutingManagerEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QGeoRoutingManagerEngine
+    #      *QGeoServiceProviderFactory::createRoutingManagerEngine(const
+    #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
+    #      QString *errorString) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QGeoServiceProviderFactory26createRoutingManagerEngine'
+        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        self._valueOf(parameters), error, self._addressOf(errorString),
+    )
+    from . import QGeoRoutingManagerEngine
+    return QGeoRoutingManagerEngine._cuteAt(address)
+
+  @overload(QMap[str, QVariant], int, QString)
+  @overload(QMap[str, QVariant], int, NoneType)
+  @overload(QMap[str, QVariant], NoneType, QString)
+  @overload(QMap[str, QVariant], NoneType, NoneType)
+  def createPlaceManagerEngine(
+      self,
+      parameters: QMap[str, QVariant],
+      error: Optional[int],
+      errorString: Optional[QString],
+  ) -> Optional[QPlaceManagerEngine]:
+    """
+    Calls Qt's 'QPlaceManagerEngine
+    *QGeoServiceProviderFactory::createPlaceManagerEngine(const QVariantMap
+    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoserviceproviderfactory.html
+
+    Parameters
+    ----------
+
+    parameters : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    error : Optional[int]
+      The address of a 'QGeoServiceProvider::Error', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    errorString : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QPlaceManagerEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QPlaceManagerEngine
+    #      *QGeoServiceProviderFactory::createPlaceManagerEngine(const
+    #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
+    #      QString *errorString) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QGeoServiceProviderFactory24createPlaceManagerEngineER'
+        'K4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        self._valueOf(parameters), error, self._addressOf(errorString),
+    )
+    from . import QPlaceManagerEngine
+    return QPlaceManagerEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,68 +484,3 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def createGeocodingManagerEngine(*__, **_) -> Never:
-    """
-    Qt's 'QGeoCodingManagerEngine
-    *QGeoServiceProviderFactory::createGeocodingManagerEngine(const
-    QVariantMap &parameters, QGeoServiceProvider::Error *error, QString
-    *errorString) const': names 'QGeoServiceProvider::Error', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoServiceProviderFactory.createGeocodingManagerEngine' has no "
-        "cute function yet. Qt's 'QGeoCodingManagerEngine "
-        "*QGeoServiceProviderFactory::createGeocodingManagerEngine(const "
-        "QVariantMap &parameters, QGeoServiceProvider::Error *error, "
-        "QString *errorString) const': names 'QGeoServiceProvider::Error', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def createMappingManagerEngine(*__, **_) -> Never:
-    """
-    Qt's 'QGeoMappingManagerEngine
-    *QGeoServiceProviderFactory::createMappingManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const': names 'QGeoServiceProvider::Error', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoServiceProviderFactory.createMappingManagerEngine' has no "
-        "cute function yet. Qt's 'QGeoMappingManagerEngine "
-        "*QGeoServiceProviderFactory::createMappingManagerEngine(const "
-        "QVariantMap &parameters, QGeoServiceProvider::Error *error, "
-        "QString *errorString) const': names 'QGeoServiceProvider::Error', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def createPlaceManagerEngine(*__, **_) -> Never:
-    """
-    Qt's 'QPlaceManagerEngine
-    *QGeoServiceProviderFactory::createPlaceManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const': names 'QGeoServiceProvider::Error', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoServiceProviderFactory.createPlaceManagerEngine' has no cute "
-        "function yet. Qt's 'QPlaceManagerEngine "
-        "*QGeoServiceProviderFactory::createPlaceManagerEngine(const "
-        "QVariantMap &parameters, QGeoServiceProvider::Error *error, "
-        "QString *errorString) const': names 'QGeoServiceProvider::Error', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def createRoutingManagerEngine(*__, **_) -> Never:
-    """
-    Qt's 'QGeoRoutingManagerEngine
-    *QGeoServiceProviderFactory::createRoutingManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const': names 'QGeoServiceProvider::Error', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoServiceProviderFactory.createRoutingManagerEngine' has no "
-        "cute function yet. Qt's 'QGeoRoutingManagerEngine "
-        "*QGeoServiceProviderFactory::createRoutingManagerEngine(const "
-        "QVariantMap &parameters, QGeoServiceProvider::Error *error, "
-        "QString *errorString) const': names 'QGeoServiceProvider::Error', "
-        "which has no cute class yet.")

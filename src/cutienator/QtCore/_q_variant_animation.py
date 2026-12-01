@@ -19,6 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QEasingCurve, QEvent, QMetaObject, QVariant
+  from . import QVariantAnimationPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -26,6 +27,7 @@ else:
   QEasingCurve = WAIT['QEasingCurve']
   QEvent = WAIT['QEvent']
   QVariant = WAIT['QVariant']
+  QVariantAnimationPrivate = WAIT['QVariantAnimationPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,12 +46,12 @@ class QVariantAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's QVariantAnimation that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'startValue',
+  can call so far, 21 names in all: 'metaObject', 'tr', 'startValue',
   'setStartValue', 'endValue', 'setEndValue', 'keyValueAt', 'setKeyValueAt',
   'currentValue', 'duration', 'setDuration', 'easingCurve', 'setEasingCurve',
   'valueChanged', 'event', 'updateCurrentTime', 'updateState',
-  'updateCurrentValue', 'interpolated'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'updateCurrentValue', 'interpolated', 'registerInterpolator', 'd_func'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,19 +66,16 @@ class QVariantAnimation(QAbstractAnimation):
     Python has no way to take yet.
   - Qt's 'void QVariantAnimation::setKeyValues(const KeyValues &values)':
     names 'QVariantAnimation::KeyValues', which has no cute class yet.
-  - Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QEasingCurve> QVariantAnimation::bindableEasingCurve()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
-    QObject *parent)': names 'QVariantAnimationPrivate', which has no cute
-    class yet.
-  - Qt's 'void QVariantAnimation::registerInterpolator(Interpolator func, int
-    interpolationType)': takes a type Python has no way to hand over yet.
-  - Qt's 'QVariantAnimationPrivate *QVariantAnimation::d_func()': gives
-    'QVariantAnimationPrivate', which has no cute class yet.
+    gives a binding of Qt's properties, 'QBindable<QEasingCurve>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'const QVariantAnimationPrivate *QVariantAnimation::d_func() const':
-    gives 'QVariantAnimationPrivate', which has no cute class yet.
+    takes in Python what 'QVariantAnimationPrivate
+    *QVariantAnimation::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -98,9 +97,9 @@ class QVariantAnimation(QAbstractAnimation):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QVariantAnimation that has no cute function yet,
-    'bindableDuration', 'bindableEasingCurve', 'keyValues',
-    'registerInterpolator', 'setKeyValues', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'bindableDuration', 'bindableEasingCurve', 'keyValues', 'setKeyValues',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +149,39 @@ class QVariantAnimation(QAbstractAnimation):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def registerInterpolator(
+      func: Optional[int],
+      interpolationType: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QVariantAnimation::registerInterpolator(Interpolator
+    func, int interpolationType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvariantanimation.html#registerInterpolator
+
+    Parameters
+    ----------
+
+    func : Optional[int]
+      The address of a 'QVariant (*)(const void *, const void *, qreal)',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    interpolationType : int
+      Passed on as it is.
+    """
+    #  void QVariantAnimation::registerInterpolator(Interpolator func, int
+    #      interpolationType)
+    Rituals.call(
+        'ritual_ZN17QVariantAnimation20registerInterpolatorEPF8QVariantPKvS'
+        '2_dEi',
+        func, interpolationType,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,12 +189,15 @@ class QVariantAnimation(QAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVariantAnimation'
+  #  The signals Qt declares in QVariantAnimation, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('valueChanged',)
 
   #  What C++ makes a QVariantAnimation of, unasked, where a
   #  QVariantAnimation is taken: the one argument of each constructor Qt does
   #  not declare 'explicit'. A call given one of these where a
   #  QVariantAnimation is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObject',)
+  __implicit_from__ = ('QObject', 'QVariantAnimationPrivate',)
 
   #  A C++ QVariantAnimation Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -530,6 +565,41 @@ class QVariantAnimation(QAbstractAnimation):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QVariantAnimationPrivate)
+  @overload(QVariantAnimationPrivate, QObject)
+  @overload(QVariantAnimationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QVariantAnimationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvariantanimation.html#QVariantAnimation
+
+    Parameters
+    ----------
+
+    dd : QVariantAnimationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QVariantAnimation, lambda: Rituals.call(
+        'ritual_ZN17QVariantAnimationC1ER24QVariantAnimationPrivateP7QObjec'
+        't',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,28 +737,52 @@ class QVariantAnimation(QAbstractAnimation):
           'ritual_own_ZN17QVariantAnimation18updateCurrentValueERK8QVariant')
     self.uglySide.call(ritual, self._valueOf(value))
 
+  def d_func(self) -> Optional[QVariantAnimationPrivate]:
+    """
+    Calls Qt's 'QVariantAnimationPrivate *QVariantAnimation::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariantanimation.html#d_func
+
+    Returns
+    -------
+
+    Optional[QVariantAnimationPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QVariantAnimationPrivate *QVariantAnimation::d_func()
+    address = self.uglySide.call('ritual_ZN17QVariantAnimation6d_funcEv')
+    from . import QVariantAnimationPrivate
+    return QVariantAnimationPrivate._cuteAt(address)
+
   @staticmethod
   def bindableDuration(*__, **_) -> Never:
     """
-    Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QVariantAnimation.bindableDuration' has no cute function yet. "
         "Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives "
-        "a type Python has no way to take yet.")
+        "a binding of Qt's properties, 'QBindable<int>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableEasingCurve(*__, **_) -> Never:
     """
     Qt's 'QBindable<QEasingCurve> QVariantAnimation::bindableEasingCurve()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QEasingCurve>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QVariantAnimation.bindableEasingCurve' has no cute function yet. "
         "Qt's 'QBindable<QEasingCurve> "
-        "QVariantAnimation::bindableEasingCurve()': gives a type Python has "
-        "no way to take yet.")
+        "QVariantAnimation::bindableEasingCurve()': gives a binding of Qt's "
+        "properties, 'QBindable<QEasingCurve>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def keyValues(*__, **_) -> Never:
@@ -700,18 +794,6 @@ class QVariantAnimation(QAbstractAnimation):
         "'QVariantAnimation.keyValues' has no cute function yet. Qt's "
         "'KeyValues QVariantAnimation::keyValues() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def registerInterpolator(*__, **_) -> Never:
-    """
-    Qt's 'void QVariantAnimation::registerInterpolator(Interpolator func, int
-    interpolationType)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVariantAnimation.registerInterpolator' has no cute function yet. "
-        "Qt's 'void QVariantAnimation::registerInterpolator(Interpolator "
-        "func, int interpolationType)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def setKeyValues(*__, **_) -> Never:

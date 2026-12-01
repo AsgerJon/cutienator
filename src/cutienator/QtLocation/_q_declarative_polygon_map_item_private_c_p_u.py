@@ -20,18 +20,21 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtQuick import QQuickItem
 from . import QDeclarativePolygonMapItemPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from ..QtQuick import QSGNode
+  from . import QDeclarativePolygonMapItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeclarativePolygonMapItem = WAIT['QDeclarativePolygonMapItem']
   QPointF = WAIT['QPointF']
   QSGNode = WAIT['QSGNode']
 
@@ -53,15 +56,15 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   -----------
 
   Every function of Qt's QDeclarativePolygonMapItemPrivateCPU that has a
-  ritual and that Python can call so far, 10 names in all:
-  'onLinePropertiesChanged', 'markSourceDirtyAndUpdate',
-  'afterViewportChanged', 'onMapSet', 'onGeoGeometryChanged',
+  ritual and that Python can call so far, 12 names in all:
+  'onLinePropertiesChanged', 'markSourceDirtyAndUpdate', 'regenerateCache',
+  'updateCache', 'afterViewportChanged', 'onMapSet', 'onGeoGeometryChanged',
   'onGeoGeometryUpdated', 'onItemGeometryChanged', 'updatePolish',
-  'updateMapItemPaintNode', 'contains'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QDeclarativePolygonMapItemPrivateCPU that Python can read
-  are attributes, 3 in all: 'm_shape', 'm_shapePath', 'm_painterPath'; see
-  the section 'NAMESPACE'.
+  'updateMapItemPaintNode', 'contains'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's
+  QDeclarativePolygonMapItemPrivateCPU that Python can read are attributes, 3
+  in all: 'm_shape', 'm_shapePath', 'm_painterPath'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,11 +72,6 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   - Qt's 'QDeclarativePolygonMapItemPrivateCPU::
     ~QDeclarativePolygonMapItemPrivateCPU()': the destructor: Python never
     removes a C++ QDeclarativePolygonMapItemPrivateCPU.
-
-  What has no ritual
-  ------------------
-
-  3 of the 14 functions Qt declares: 3 leans on 'QDeclarativeGeoMapItemUtils.
 
   What to expect
   --------------
@@ -86,9 +84,6 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDeclarativePolygonMapItemPrivateCPU.
-  - Each name of Qt's QDeclarativePolygonMapItemPrivateCPU that has no cute
-    function yet, '__init__', 'regenerateCache', 'updateCache', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +97,13 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePolygonMapItemPrivateCPU'
+
+  #  What C++ makes a QDeclarativePolygonMapItemPrivateCPU of, unasked, where
+  #  a QDeclarativePolygonMapItemPrivateCPU is taken: the one argument of
+  #  each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a QDeclarativePolygonMapItemPrivateCPU is taken makes one of
+  #  it; see 'CuteSpace'.
+  __implicit_from__ = ('QDeclarativePolygonMapItem',)
 
   #  A C++ QDeclarativePolygonMapItemPrivateCPU Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -265,26 +267,32 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QDeclarativePolygonMapItem)
+  def __init__(self, polygon: QDeclarativePolygonMapItem) -> None:
     """
-    Qt's 'QDeclarativePolygonMapItemPrivateCPU::
+    Notes what was given, for Qt's 'QDeclarativePolygonMapItemPrivateCPU::
     QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItem
-    &polygon)': leans on
-    'QDeclarativeGeoMapItemUtils::greaterCirclePath(QList<QGeoCoordinate>
-    const&, QDeclarativeGeoMapItemUtils::greaterCirclePathForm, int)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    &polygon)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivatecpu.html
+
+    Parameters
+    ----------
+
+    polygon : QDeclarativePolygonMapItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDeclarativePolygonMapItemPrivateCPU.__init__' has no cute "
-        "function yet. Qt's "
-        "'QDeclarativePolygonMapItemPrivateCPU::QDeclarativePolygonMapItemPr"
-        "ivateCPU(QDeclarativePolygonMapItem &polygon)': leans on "
-        "'QDeclarativeGeoMapItemUtils::greaterCirclePath(QList<QGeoCoordinat"
-        "e> const&, QDeclarativeGeoMapItemUtils::greaterCirclePathForm, "
-        "int)', which Qt's source does not mark for use from outside Qt and "
-        "has no code for that could be taken.")
+    #  QDeclarativePolygonMapItemPrivateCPU::
+    #      QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItem
+    #      &polygon)
+    self._noteCreation(
+        QDeclarativePolygonMapItemPrivateCPU, lambda: Rituals.call(
+            'ritual_ZN36QDeclarativePolygonMapItemPrivateCPUC1ER26QDeclarat'
+            'ivePolygonMapItem',
+            self._addressOf(polygon),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +350,31 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
           'irtyAndUpdateEv')
     self.uglySide.call(ritual)
 
+  def regenerateCache(self) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativePolygonMapItemPrivateCPU::regenerateCache()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivatecpu.html
+    """
+    #  void QDeclarativePolygonMapItemPrivateCPU::regenerateCache()
+    self.uglySide.call(
+        'ritual_ZN36QDeclarativePolygonMapItemPrivateCPU15regenerateCacheEv',
+    )
+
+  def updateCache(self) -> None:
+    """
+    Calls Qt's 'void QDeclarativePolygonMapItemPrivateCPU::updateCache()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivatecpu.html
+    """
+    #  void QDeclarativePolygonMapItemPrivateCPU::updateCache()
+    self.uglySide.call(
+        'ritual_ZN36QDeclarativePolygonMapItemPrivateCPU11updateCacheEv',
+    )
+
   def afterViewportChanged(self) -> None:
     """
     Calls Qt's 'void
@@ -368,9 +401,11 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivatecpu.html#onMapSet
     """
     #  void QDeclarativePolygonMapItemPrivateCPU::onMapSet()
-    self.uglySide.call(
-        'ritual_ZN36QDeclarativePolygonMapItemPrivateCPU8onMapSetEv',
-    )
+    ritual = 'ritual_ZN36QDeclarativePolygonMapItemPrivateCPU8onMapSetEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN36QDeclarativePolygonMapItemPrivateCPU8onMapSetEv')
+    self.uglySide.call(ritual)
 
   def onGeoGeometryChanged(self) -> None:
     """
@@ -381,10 +416,14 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivatecpu.html
     """
     #  void QDeclarativePolygonMapItemPrivateCPU::onGeoGeometryChanged()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN36QDeclarativePolygonMapItemPrivateCPU20onGeoGeometryChan'
-        'gedEv',
-    )
+        'gedEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN36QDeclarativePolygonMapItemPrivateCPU20onGeoGeomet'
+          'ryChangedEv')
+    self.uglySide.call(ritual)
 
   def onGeoGeometryUpdated(self) -> None:
     """
@@ -395,10 +434,14 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
     https://doc.qt.io/qt-6/qdeclarativepolygonmapitemprivatecpu.html
     """
     #  void QDeclarativePolygonMapItemPrivateCPU::onGeoGeometryUpdated()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN36QDeclarativePolygonMapItemPrivateCPU20onGeoGeometryUpda'
-        'tedEv',
-    )
+        'tedEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN36QDeclarativePolygonMapItemPrivateCPU20onGeoGeomet'
+          'ryUpdatedEv')
+    self.uglySide.call(ritual)
 
   def onItemGeometryChanged(self) -> None:
     """
@@ -483,40 +526,3 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
-
-  @staticmethod
-  def regenerateCache(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativePolygonMapItemPrivateCPU::regenerateCache()':
-    leans on
-    'QDeclarativeGeoMapItemUtils::greaterCirclePath(QList<QGeoCoordinate>
-    const&, QDeclarativeGeoMapItemUtils::greaterCirclePathForm, int)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePolygonMapItemPrivateCPU.regenerateCache' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativePolygonMapItemPrivateCPU::regenerateCache()': leans on "
-        "'QDeclarativeGeoMapItemUtils::greaterCirclePath(QList<QGeoCoordinat"
-        "e> const&, QDeclarativeGeoMapItemUtils::greaterCirclePathForm, "
-        "int)', which Qt's source does not mark for use from outside Qt and "
-        "has no code for that could be taken.")
-
-  @staticmethod
-  def updateCache(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativePolygonMapItemPrivateCPU::updateCache()': leans on
-    'QDeclarativeGeoMapItemUtils::greaterCirclePath(QList<QGeoCoordinate>
-    const&, QDeclarativeGeoMapItemUtils::greaterCirclePathForm, int)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePolygonMapItemPrivateCPU.updateCache' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativePolygonMapItemPrivateCPU::updateCache()': leans on "
-        "'QDeclarativeGeoMapItemUtils::greaterCirclePath(QList<QGeoCoordinat"
-        "e> const&, QDeclarativeGeoMapItemUtils::greaterCirclePathForm, "
-        "int)', which Qt's source does not mark for use from outside Qt and "
-        "has no code for that could be taken.")

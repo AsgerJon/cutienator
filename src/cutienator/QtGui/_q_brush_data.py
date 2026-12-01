@@ -24,6 +24,10 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QBrushData: a plain Python object standing in front
   of one C++ QBrushData.
 
+  C++ hands a QBrushData around as a copy, so every C++ QBrushData behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -35,8 +39,8 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QBrushData::~QBrushData()': the destructor: Python never removes a
-    C++ QBrushData.
+  - Qt's 'QBrushData::~QBrushData()': the destructor: Python removes its C++
+    QBrushData by it, and has no other use for it.
   - Qt's 'QBrushData::QBrushData(QBrushData &&a0)': takes a type Python has
     no way to hand over yet.
   - Qt's 'QBrushData &QBrushData::operator=(const QBrushData &a0)':
@@ -53,7 +57,8 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QBrushData.
+  - A function giving a QBrushData back gives a copy the ritual made for
+    Python, in a new cute QBrushData.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -67,6 +72,10 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBrushData'
+
+  #  Qt's '~QBrushData()'. Naming it makes this a value class: Python owns
+  #  every C++ QBrushData behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN10QBrushDataD1Ev'
 
   #  Fallback Variables
 
@@ -194,6 +203,17 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBrushData:
+    """
+    Gives a new QBrushData made by Qt's copy constructor: a C++ QBrushData of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QBrushData(self)
+
+  def __deepcopy__(self, memo: dict) -> QBrushData:
+    """As '__copy__': C++ copies a QBrushData whole."""
+    return QBrushData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,12 +243,12 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
     ----------
 
     a0 : QBrushData
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QBrushData, which stays Python's
+      own.
     """
     #  QBrushData::QBrushData(const QBrushData &a0)
     self._noteCreation(QBrushData, lambda: Rituals.call(
-        'ritual_ZN10QBrushDataC1ERKS_', self._addressOf(a0),
+        'ritual_ZN10QBrushDataC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

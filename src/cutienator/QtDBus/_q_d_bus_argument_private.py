@@ -51,16 +51,17 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 5 names in all: 'checkRead', 'marshaller',
   'demarshaller', 'create', 'd'. None can be made from Python: one comes out
   of a function of another class that gives one back. The data members of
-  Qt's QDBusArgumentPrivate that Python can read are attributes, 3 in all:
-  'ref', 'capabilities', 'direction'; see the section 'NAMESPACE'.
+  Qt's QDBusArgumentPrivate that Python can read are attributes, 4 in all:
+  'message', 'ref', 'capabilities', 'direction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDBusArgumentPrivate::~QDBusArgumentPrivate()': the destructor:
     Python never removes a C++ QDBusArgumentPrivate.
-  - Qt's 'reads the data member DBusMessage * QDBusArgumentPrivate::message':
-    gives 'DBusMessage', which has no cute class yet.
+  - Qt's 'writes the data member DBusMessage *
+    QDBusArgumentPrivate::message': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -208,6 +209,7 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  message = Field()
   ref = Field()
   capabilities = Field()
   direction = Field()
@@ -217,6 +219,14 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @message.GET
+  def _getMessage(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DBusMessage * QDBusArgumentPrivate::message'.
+    """
+    #  reads the data member DBusMessage * QDBusArgumentPrivate::message
+    return self.uglySide.call('ritual_get_20QDBusArgumentPrivate7message')
 
   @ref.GET
   def _getRef(self) -> QAtomicInt:

@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,16 +53,15 @@ class QQmlInfo(QDebug):
   -----------
 
   Every function of Qt's QQmlInfo that has a ritual and that Python can call
-  so far, 1 name in all: '__lshift__'. It can be made from Python, in 1 way;
-  see '__init__'.
+  so far, 1 name in all: '__lshift__'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QQmlInfo that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlInfo::~QQmlInfo()': the destructor: Python removes its C++
     QQmlInfo by it, and has no other use for it.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(char t)': takes a single letter as C
-    has it.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned short t)': takes in Python
     what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(int t)': takes in Python what
@@ -79,17 +79,13 @@ class QQmlInfo(QDebug):
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(double t)': takes in Python what
     'QQmlInfo &QQmlInfo::operator<<(float t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QString &t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
+    what 'QQmlInfo &QQmlInfo::operator<<(char t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(QStringView t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const void *t)': names 'void', which
-    has no cute class yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)': names 'QQmlInfoPrivate',
-    which has no cute class yet.
-  - Qt's 'reads the data member QQmlInfoPrivate * QQmlInfo::d': gives
-    'QQmlInfoPrivate', which has no cute class yet.
+    what 'QQmlInfo &QQmlInfo::operator<<(char t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)': takes in
+    Python what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
+  - Qt's 'writes the data member QQmlInfoPrivate * QQmlInfo::d': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -125,12 +121,26 @@ class QQmlInfo(QDebug):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlInfo, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlInfoPrivate * QQmlInfo::d'.
+    """
+    #  reads the data member QQmlInfoPrivate * QQmlInfo::d
+    return self.uglySide.call('ritual_get_8QQmlInfo1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +215,33 @@ class QQmlInfo(QDebug):
     address = self.uglySide.call('ritual_ZN8QQmlInfolsEb', t)
     return QQmlInfo._cuteAt(address)
 
+  @overload(str)
+  def __lshift__(self, t: str) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(char t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(char t)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsEc', t.encode('latin-1'),
+    )
+    return QQmlInfo._cuteAt(address)
+
   @overload(int)
   def __lshift__(self, t: int) -> Optional[QQmlInfo]:
     """
@@ -253,7 +290,6 @@ class QQmlInfo(QDebug):
     address = self.uglySide.call('ritual_ZN8QQmlInfolsEf', t)
     return QQmlInfo._cuteAt(address)
 
-  @overload(str)
   @overload(NoneType)
   def __lshift__(self, t: Optional[str]) -> Optional[QQmlInfo]:
     """
@@ -387,6 +423,34 @@ class QQmlInfo(QDebug):
     )
     return QQmlInfo._cuteAt(address)
 
+  @overload(object)
+  def __lshift__(self, t: object) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const void *t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(const void *t)
+    t = self._memoryOf(t, None, False)
+    address = self.uglySide.call('ritual_ZN8QQmlInfolsEPKv', t[0])
+    return QQmlInfo._cuteAt(address)
+
   @overload.fallback
   def __lshift__(self, *args: object) -> object:
     """
@@ -418,6 +482,27 @@ class QQmlInfo(QDebug):
     #  QQmlInfo::QQmlInfo(const QQmlInfo &a0)
     self._noteCreation(QQmlInfo, lambda: Rituals.call(
         'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0),
+    ))
+
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, a0: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#QQmlInfo
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'QQmlInfoPrivate', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)
+    self._noteCreation(QQmlInfo, lambda: Rituals.call(
+        'ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate', a0,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,0 +1,61 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtNetwork/6.12.0/QtNetwork/private/qhsts_p.h, Qt 6.12.0. Changes made
+//  here are lost.
+#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/QtNetwork>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtNetwork/6.12.0/QtNetwork/private/qhsts_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qstring.h>
+#include <QtCore/qstringview.h>
+
+//  QHstsCache::HostName::HostName(const QString &n)
+extern "C" Q_DECL_EXPORT
+QHstsCache::HostName *ritual_ZN10QHstsCache8HostNameC1ERK7QString(
+    const QString *n) {
+  return new QHstsCache::HostName(*n);
+}
+
+//  QHstsCache::HostName::HostName(QStringView r)
+extern "C" Q_DECL_EXPORT
+QHstsCache::HostName *ritual_ZN10QHstsCache8HostNameC1E11QStringView(
+    const QString *r) {
+  return new QHstsCache::HostName(QStringView(*r));
+}
+
+//  bool QHstsCache::HostName::operator<(const HostName &rhs) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10QHstsCache8HostNameltERKS0_(
+    const QHstsCache::HostName *self,
+    const QHstsCache::HostName *rhs) {
+  return self->operator<(*rhs);
+}
+
+//  reads the data member QString QHstsCache::HostName::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10QHstsCache8HostName4name(QHstsCache::HostName *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QHstsCache::HostName::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QHstsCache8HostName4name(
+    QHstsCache::HostName *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QStringView QHstsCache::HostName::fragment
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10QHstsCache8HostName8fragment(
+    QHstsCache::HostName *self) {
+  return new QString(self->fragment.toString());
+}
+
+//  writes the data member QStringView QHstsCache::HostName::fragment
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QHstsCache8HostName8fragment(
+    QHstsCache::HostName *self,
+    const QString *value) {
+  self->fragment = QStringView(*value);
+}

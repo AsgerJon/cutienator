@@ -259,6 +259,21 @@ class QQuickPathView(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathView'
+  #  The signals Qt declares in QQuickPathView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'currentIndexChanged', 'currentItemChanged', 'offsetChanged',
+      'modelChanged', 'countChanged', 'pathChanged',
+      'preferredHighlightBeginChanged', 'preferredHighlightEndChanged',
+      'highlightRangeModeChanged', 'dragMarginChanged',
+      'snapPositionChanged', 'delegateChanged', 'pathItemCountChanged',
+      'maximumFlickVelocityChanged', 'flickDecelerationChanged',
+      'interactiveChanged', 'movingChanged', 'flickingChanged',
+      'draggingChanged', 'highlightChanged', 'highlightItemChanged',
+      'highlightMoveDurationChanged', 'movementStarted', 'movementEnded',
+      'movementDirectionChanged', 'flickStarted', 'flickEnded',
+      'dragStarted', 'dragEnded', 'snapModeChanged', 'cacheItemCountChanged',
+  )
 
   #  What C++ makes a QQuickPathView of, unasked, where a QQuickPathView is
   #  taken: the one argument of each constructor Qt does not declare

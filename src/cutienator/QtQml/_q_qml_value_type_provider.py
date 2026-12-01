@@ -12,6 +12,7 @@ QQmlValueTypeProvider binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,9 +20,26 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QMetaObject, QMetaType, QVariant
+  from . import QJSValue, QQmlType
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QJSValue = WAIT['QJSValue']
+  QMetaObject = WAIT['QMetaObject']
+  QMetaType = WAIT['QMetaType']
+  QQmlType = WAIT['QQmlType']
+  QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
@@ -36,27 +54,17 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlValueTypeProvider yet. It can be made from Python,
-  in 2 ways; see '__init__'.
+  Every function of Qt's QQmlValueTypeProvider that has a ritual and that
+  Python can call so far, 4 names in all: 'populateValueType',
+  'heapCreateValueType', 'constructValueType', 'createValueType'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void *QQmlValueTypeProvider::heapCreateValueType(const QQmlType
-    &targetType, const QV4::Value &source, QV4::ExecutionEngine *engine)':
-    gives 'void', which has no cute class yet.
-  - Qt's 'QVariant QQmlValueTypeProvider::constructValueType(QMetaType
-    targetMetaType, const QMetaObject *targetMetaObject, int ctorIndex, void
-    **args)': takes a type Python has no way to hand over yet.
   - Qt's 'QQmlValueTypeProvider::~QQmlValueTypeProvider()': the destructor:
     Python removes its C++ QQmlValueTypeProvider by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  6 of the 11 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -70,15 +78,398 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlValueTypeProvider back gives a copy the ritual
     made for Python, in a new cute QQmlValueTypeProvider.
-  - Each name of Qt's QQmlValueTypeProvider that has no cute function yet,
-    'constructValueType', 'createValueType', 'heapCreateValueType',
-    'populateValueType', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QMetaType, object, WAIT['QV4.Value'], WAIT['QV4.ExecutionEngine'],
+  )
+  @overload(QMetaType, object, WAIT['QV4.Value'], NoneType)
+  def populateValueType(
+      targetMetaType: QMetaType,
+      target: object,
+      source: QV4.Value,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlValueTypeProvider::populateValueType(QMetaType
+    targetMetaType, void *target, const QV4::Value &source,
+    QV4::ExecutionEngine *engine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#populateValueType
+
+    Parameters
+    ----------
+
+    targetMetaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    source : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQmlValueTypeProvider::populateValueType(QMetaType
+    #      targetMetaType, void *target, const QV4::Value &source,
+    #      QV4::ExecutionEngine *engine)
+    target = CuteMixin._memoryOf(target, None, True)
+    return Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvRK'
+        'N3QV45ValueEPNS2_15ExecutionEngineE',
+        CuteMixin._valueOf(targetMetaType), target[0],
+        CuteMixin._valueOf(source), CuteMixin._addressOf(engine),
+    )
+
+  @staticmethod
+  @overload(
+      QMetaType, object, QMetaType, object, WAIT['QV4.ExecutionEngine'],
+  )
+  @overload(QMetaType, object, QMetaType, object, NoneType)
+  def populateValueType(
+      targetMetaType: QMetaType,
+      target: object,
+      sourceMetaType: QMetaType,
+      source: object,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlValueTypeProvider::populateValueType(QMetaType
+    targetMetaType, void *target, QMetaType sourceMetaType, void *source,
+    QV4::ExecutionEngine *engine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#populateValueType
+
+    Parameters
+    ----------
+
+    targetMetaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    sourceMetaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    source : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQmlValueTypeProvider::populateValueType(QMetaType
+    #      targetMetaType, void *target, QMetaType sourceMetaType, void
+    #      *source, QV4::ExecutionEngine *engine)
+    target = CuteMixin._memoryOf(target, None, True)
+    source = CuteMixin._memoryOf(source, None, True)
+    return Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvS0'
+        '_S1_PN3QV415ExecutionEngineE',
+        CuteMixin._valueOf(targetMetaType), target[0],
+        CuteMixin._valueOf(sourceMetaType), source[0],
+        CuteMixin._addressOf(engine),
+    )
+
+  @staticmethod
+  @overload(QQmlType, WAIT['QV4.Value'], WAIT['QV4.ExecutionEngine'])
+  @overload(QQmlType, WAIT['QV4.Value'], NoneType)
+  def heapCreateValueType(
+      targetType: QQmlType,
+      source: QV4.Value,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QQmlValueTypeProvider::heapCreateValueType(const
+    QQmlType &targetType, const QV4::Value &source, QV4::ExecutionEngine
+    *engine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#heapCreateValueType
+
+    Parameters
+    ----------
+
+    targetType : QQmlType
+      Passed on as a value: Qt reads the C++ QQmlType, which stays Python's
+      own.
+
+    source : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QQmlValueTypeProvider::heapCreateValueType(const QQmlType
+    #      &targetType, const QV4::Value &source, QV4::ExecutionEngine
+    #      *engine)
+    return Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider19heapCreateValueTypeERK8QQmlTypeR'
+        'KN3QV45ValueEPNS3_15ExecutionEngineE',
+        CuteMixin._valueOf(targetType), CuteMixin._valueOf(source),
+        CuteMixin._addressOf(engine),
+    )
+
+  @staticmethod
+  @overload(QMetaType, QMetaObject, int, object)
+  @overload(QMetaType, NoneType, int, object)
+  def constructValueType(
+      targetMetaType: QMetaType,
+      targetMetaObject: Optional[QMetaObject],
+      ctorIndex: int,
+      args: object,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQmlValueTypeProvider::constructValueType(QMetaType
+    targetMetaType, const QMetaObject *targetMetaObject, int ctorIndex, void
+    **args)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#constructValueType
+
+    Parameters
+    ----------
+
+    targetMetaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    targetMetaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ctorIndex : int
+      Passed on as it is.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQmlValueTypeProvider::constructValueType(QMetaType
+    #      targetMetaType, const QMetaObject *targetMetaObject, int
+    #      ctorIndex, void **args)
+    args = CuteMixin._memoryOf(args, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider18constructValueTypeE9QMetaTypePK1'
+        '1QMetaObjectiPPv',
+        CuteMixin._valueOf(targetMetaType),
+        CuteMixin._addressOf(targetMetaObject, 'QMetaObject'), ctorIndex,
+        args[0],
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(QJSValue, QMetaType)
+  def createValueType(s: QJSValue, metaType: QMetaType) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQmlValueTypeProvider::createValueType(const
+    QJSValue &a0, QMetaType a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#createValueType
+
+    Parameters
+    ----------
+
+    s : QJSValue
+      Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
+      own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQmlValueTypeProvider::createValueType(const QJSValue &a0,
+    #      QMetaType a1)
+    address = Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QJSValue9QMet'
+        'aType',
+        CuteMixin._valueOf(s), CuteMixin._valueOf(metaType),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(str, QMetaType)
+  def createValueType(s: str, metaType: QMetaType) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQmlValueTypeProvider::createValueType(const QString
+    &a0, QMetaType a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#createValueType
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQmlValueTypeProvider::createValueType(const QString &a0,
+    #      QMetaType a1)
+    address = Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider15createValueTypeERK7QString9QMeta'
+        'Type',
+        s, CuteMixin._valueOf(metaType),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(WAIT['QV4.Value'], QMetaType, WAIT['QV4.ExecutionEngine'])
+  @overload(WAIT['QV4.Value'], QMetaType, NoneType)
+  def createValueType(
+      s: QV4.Value,
+      metaType: QMetaType,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQmlValueTypeProvider::createValueType(const
+    QV4::Value &a0, QMetaType a1, QV4::ExecutionEngine *a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#createValueType
+
+    Parameters
+    ----------
+
+    s : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQmlValueTypeProvider::createValueType(const QV4::Value &a0,
+    #      QMetaType a1, QV4::ExecutionEngine *a2)
+    address = Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider15createValueTypeERKN3QV45ValueE9Q'
+        'MetaTypePNS0_15ExecutionEngineE',
+        CuteMixin._valueOf(s), CuteMixin._valueOf(metaType),
+        CuteMixin._addressOf(engine),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(QVariant, QMetaType, WAIT['QV4.ExecutionEngine'])
+  @overload(QVariant, QMetaType, NoneType)
+  def createValueType(
+      s: QVariant,
+      metaType: QMetaType,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQmlValueTypeProvider::createValueType(const
+    QVariant &a0, QMetaType a1, QV4::ExecutionEngine *a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#createValueType
+
+    Parameters
+    ----------
+
+    s : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQmlValueTypeProvider::createValueType(const QVariant &a0,
+    #      QMetaType a1, QV4::ExecutionEngine *a2)
+    address = Rituals.call(
+        'ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QVariant9QMet'
+        'aTypePN3QV415ExecutionEngineE',
+        CuteMixin._valueOf(s), CuteMixin._valueOf(metaType),
+        CuteMixin._addressOf(engine),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,99 +581,3 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def constructValueType(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQmlValueTypeProvider::constructValueType(QMetaType
-    targetMetaType, const QMetaObject *targetMetaObject, int ctorIndex, void
-    **args)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlValueTypeProvider.constructValueType' has no cute function "
-        "yet. Qt's 'QVariant "
-        "QQmlValueTypeProvider::constructValueType(QMetaType "
-        "targetMetaType, const QMetaObject *targetMetaObject, int "
-        "ctorIndex, void **args)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def createValueType(*__, **_) -> Never:
-    """
-    - Qt's 'QVariant QQmlValueTypeProvider::createValueType(const QJSValue
-      &a0, QMetaType a1)': Qt's library has no name for it, and its code in
-      Qt's source does not compile apart from its file: use of undeclared
-      identifier 'isConstructibleMetaType'.
-    - Qt's 'QVariant QQmlValueTypeProvider::createValueType(const QString
-      &a0, QMetaType a1)': Qt's library has no name for it, and its code in
-      Qt's source does not compile apart from its file: use of undeclared
-      identifier 'isConstructibleMetaType'.
-    - Qt's 'QVariant QQmlValueTypeProvider::createValueType(const QV4::Value
-      &a0, QMetaType a1, QV4::ExecutionEngine *a2)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'isConstructibleMetaType'.
-    - Qt's 'QVariant QQmlValueTypeProvider::createValueType(const QVariant
-      &a0, QMetaType a1, QV4::ExecutionEngine *a2)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'isConstructibleMetaType'.
-    """
-    raise NotImplementedError(
-        "'QQmlValueTypeProvider.createValueType' has no cute function yet. "
-        "Qt's 'QVariant QQmlValueTypeProvider::createValueType(const "
-        "QJSValue &a0, QMetaType a1)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'isConstructibleMetaType'. Qt's 'QVariant "
-        "QQmlValueTypeProvider::createValueType(const QString &a0, "
-        "QMetaType a1)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'isConstructibleMetaType'. Qt's 'QVariant "
-        "QQmlValueTypeProvider::createValueType(const QV4::Value &a0, "
-        "QMetaType a1, QV4::ExecutionEngine *a2)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'isConstructibleMetaType'. "
-        "Qt's 'QVariant QQmlValueTypeProvider::createValueType(const "
-        "QVariant &a0, QMetaType a1, QV4::ExecutionEngine *a2)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'isConstructibleMetaType'.")
-
-  @staticmethod
-  def heapCreateValueType(*__, **_) -> Never:
-    """
-    Qt's 'void *QQmlValueTypeProvider::heapCreateValueType(const QQmlType
-    &targetType, const QV4::Value &source, QV4::ExecutionEngine *engine)':
-    gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlValueTypeProvider.heapCreateValueType' has no cute function "
-        "yet. Qt's 'void *QQmlValueTypeProvider::heapCreateValueType(const "
-        "QQmlType &targetType, const QV4::Value &source, "
-        "QV4::ExecutionEngine *engine)': gives 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def populateValueType(*__, **_) -> Never:
-    """
-    - Qt's 'bool QQmlValueTypeProvider::populateValueType(QMetaType
-      targetMetaType, void *target, QMetaType sourceMetaType, void *source,
-      QV4::ExecutionEngine *engine)': Qt's library has no name for it, and
-      its code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'isConstructibleMetaType'.
-    - Qt's 'bool QQmlValueTypeProvider::populateValueType(QMetaType
-      targetMetaType, void *target, const QV4::Value &source,
-      QV4::ExecutionEngine *engine)': Qt's library has no name for it, and
-      its code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'createOrConstructValueType'.
-    """
-    raise NotImplementedError(
-        "'QQmlValueTypeProvider.populateValueType' has no cute function "
-        "yet. Qt's 'bool QQmlValueTypeProvider::populateValueType(QMetaType "
-        "targetMetaType, void *target, QMetaType sourceMetaType, void "
-        "*source, QV4::ExecutionEngine *engine)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'isConstructibleMetaType'. "
-        "Qt's 'bool QQmlValueTypeProvider::populateValueType(QMetaType "
-        "targetMetaType, void *target, const QV4::Value &source, "
-        "QV4::ExecutionEngine *engine)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'createOrConstructValueType'.")

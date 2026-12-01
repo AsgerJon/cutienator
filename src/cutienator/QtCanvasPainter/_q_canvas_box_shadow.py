@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDataStream, QDebug, QRectF
   from ..QtGui import QColor
@@ -49,12 +49,13 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasBoxShadow that has a ritual and that Python
-  can call so far, 23 names in all: 'rect', 'setRect', 'boundingRect',
+  can call so far, 24 names in all: 'rect', 'setRect', 'boundingRect',
   'radius', 'setRadius', 'blur', 'setBlur', 'spread', 'setSpread', 'color',
   'setColor', 'topLeftRadius', 'setTopLeftRadius', 'topRightRadius',
   'setTopRightRadius', 'bottomLeftRadius', 'setBottomLeftRadius',
   'bottomRightRadius', 'setBottomRightRadius', 'swap', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
+  'detach', '__rlshift__'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,11 +76,6 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasBoxShadow &a1)': an
     operator between other classes, written inside this one.
 
-  What has no ritual
-  ------------------
-
-  1 of the 38 functions Qt declares: 1 leans on 'QCanvasBoxShadowPrivate.
-
   What to expect
   --------------
 
@@ -92,9 +88,6 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasBoxShadow back gives a copy the ritual made
     for Python, in a new cute QCanvasBoxShadow.
-  - Each name of Qt's QCanvasBoxShadow that has no cute function yet,
-    'detach', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,17 +751,11 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QCanvasBoxShadow4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def detach(*__, **_) -> Never:
+  def detach(self) -> None:
     """
-    Qt's 'void QCanvasBoxShadow::detach()': leans on
-    'QCanvasBoxShadowPrivate::createPaint(QCanvasPainter*) const', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    Calls Qt's 'void QCanvasBoxShadow::detach()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasboxshadow.html#detach
     """
-    raise NotImplementedError(
-        "'QCanvasBoxShadow.detach' has no cute function yet. Qt's 'void "
-        "QCanvasBoxShadow::detach()': leans on "
-        "'QCanvasBoxShadowPrivate::createPaint(QCanvasPainter*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  void QCanvasBoxShadow::detach()
+    self.uglySide.call('ritual_ZN16QCanvasBoxShadow6detachEv')

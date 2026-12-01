@@ -45,7 +45,7 @@ class QQmlConnections(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlConnections that has a ritual and that Python
-  can call so far, 15 names in all: 'metaObject', 'tr', 'target',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'd_func', 'target',
   'setTarget', 'isEnabled', 'setEnabled', 'ignoreUnknownSignals',
   'setIgnoreUnknownSignals', 'classBegin', 'componentComplete',
   'targetChanged', 'enabledChanged', 'connectSignals',
@@ -59,10 +59,9 @@ class QQmlConnections(QObject, QQmlParserStatus):
     own inner workings.
   - Qt's 'int QQmlConnections::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlConnectionsPrivate *QQmlConnections::d_func()': gives
-    'QQmlConnectionsPrivate', which has no cute class yet.
   - Qt's 'const QQmlConnectionsPrivate *QQmlConnections::d_func() const':
-    gives 'QQmlConnectionsPrivate', which has no cute class yet.
+    takes in Python what 'QQmlConnectionsPrivate *QQmlConnections::d_func()'
+    takes.
   - Qt's 'QQmlConnections::~QQmlConnections()': the destructor: Python never
     removes a C++ QQmlConnections.
 
@@ -141,6 +140,9 @@ class QQmlConnections(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlConnections'
+  #  The signals Qt declares in QQmlConnections, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('targetChanged', 'enabledChanged')
 
   #  Qt's QQmlConnections is built on more than one class. The part of a C++
   #  QQmlConnections that belongs to a class after the first begins somewhere
@@ -344,6 +346,22 @@ class QQmlConnections(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlConnectionsPrivate *QQmlConnections::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlconnections.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlConnectionsPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlConnectionsPrivate *QQmlConnections::d_func()
+    return self.uglySide.call('ritual_ZN15QQmlConnections6d_funcEv')
 
   def classBegin(self) -> None:
     """

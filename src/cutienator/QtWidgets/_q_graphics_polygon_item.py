@@ -51,26 +51,20 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsPolygonItem that has a ritual and that
-  Python can call so far, 12 names in all: 'polygon', 'setPolygon',
+  Python can call so far, 15 names in all: 'polygon', 'setPolygon',
   'fillRule', 'setFillRule', 'boundingRect', 'shape', 'contains', 'paint',
-  'isObscuredBy', 'opaqueArea', 'type', 'extension'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'isObscuredBy', 'opaqueArea', 'type', 'supportsExtension', 'setExtension',
+  'extension', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsPolygonItem::~QGraphicsPolygonItem()': the destructor:
     Python never removes a C++ QGraphicsPolygonItem.
-  - Qt's 'bool QGraphicsPolygonItem::supportsExtension(Extension extension)
-    const': names the enum 'QGraphicsItem::Extension', whose class cannot be
-    named here.
-  - Qt's 'void QGraphicsPolygonItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
-  - Qt's 'QGraphicsPolygonItemPrivate *QGraphicsPolygonItem::d_func()': gives
-    'QGraphicsPolygonItemPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsPolygonItemPrivate *QGraphicsPolygonItem::d_func()
-    const': gives 'QGraphicsPolygonItemPrivate', which has no cute class yet.
+    const': takes in Python what 'QGraphicsPolygonItemPrivate
+    *QGraphicsPolygonItem::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -279,6 +273,32 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
       ritual = 'ritual_own_ZNK20QGraphicsPolygonItem4typeEv'
     return self.uglySide.call(ritual)
 
+  @overload(QGraphicsItem.Extension)
+  def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsPolygonItem::supportsExtension(Extension
+    extension) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicspolygonitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsPolygonItem::supportsExtension(Extension extension)
+    #      const
+    ritual = (
+        'ritual_ZNK20QGraphicsPolygonItem17supportsExtensionEN13QGraphicsIt'
+        'em9ExtensionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QGraphicsPolygonItem17supportsExtensionEN13QGrap'
+          'hicsItem9ExtensionE')
+    return self.uglySide.call(ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -355,6 +375,40 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
         'ritual_ZN20QGraphicsPolygonItem11setFillRuleEN2Qt8FillRuleE',
         rule.value,
     )
+
+  @overload(QGraphicsItem.Extension, QVariant)
+  def setExtension(
+      self,
+      extension: QGraphicsItem.Extension,
+      variant: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsPolygonItem::setExtension(Extension extension,
+    const QVariant &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicspolygonitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsPolygonItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    ritual = (
+        'ritual_ZN20QGraphicsPolygonItem12setExtensionEN13QGraphicsItem9Ext'
+        'ensionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QGraphicsPolygonItem12setExtensionEN13QGraphicsIt'
+          'em9ExtensionERK8QVariant')
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,3 +554,19 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsPolygonItemPrivate *QGraphicsPolygonItem::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicspolygonitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsPolygonItemPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsPolygonItemPrivate *QGraphicsPolygonItem::d_func()
+    return self.uglySide.call('ritual_ZN20QGraphicsPolygonItem6d_funcEv')

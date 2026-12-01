@@ -155,12 +155,18 @@ typedef const QVariant * (*CuteLegendMarkerItemCall41)(const void *, int, int *)
 typedef const QVariant * (*CuteLegendMarkerItemCall42)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteLegendMarkerItemCall43)(const void *, const QVariant *, int *);
+typedef bool (*CuteLegendMarkerItemCall43)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteLegendMarkerItemCall44)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteLegendMarkerItemCall45)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteLegendMarkerItem : public LegendMarkerItem {
 public:
   using LegendMarkerItem::LegendMarkerItem;
-  void *taken[44] = {};
+  void *taken[46] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -424,8 +430,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[43] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[44] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -1019,11 +1037,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[43]) {
       int handled = 0;
       CuteLegendMarkerItemCall43 call = reinterpret_cast<CuteLegendMarkerItemCall43>(taken[43]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[44]) {
+      int handled = 0;
+      CuteLegendMarkerItemCall44 call = reinterpret_cast<CuteLegendMarkerItemCall44>(taken[44]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[45]) {
+      int handled = 0;
+      CuteLegendMarkerItemCall45 call = reinterpret_cast<CuteLegendMarkerItemCall45>(taken[45]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

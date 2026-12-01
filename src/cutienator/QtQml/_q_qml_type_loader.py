@@ -23,13 +23,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
-from . import QQmlAbstractUrlInterceptor, QQmlDirParser, QQmlImports
-from . import QQmlMetaType, QV4
+from . import QQmlAbstractUrlInterceptor, QQmlDataBlob, QQmlDirParser
+from . import QQmlImports, QQmlMetaType, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QObject, QString, QUrl
+  from ..QtCore import QObject, QString, QTypeRevision, QUrl
   from . import QQmlEngineExtensionInterface, QQmlExtensionInterface
   from . import QQmlNetworkAccessManagerFactory, QQmlProfiler
   from . import QQmlTypeLoaderQmldirContent, QQmlTypeLoaderThread
@@ -61,14 +61,16 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTypeLoader that has a ritual and that Python can
-  call so far, 43 names in all: 'tr', 'sanitizeUNCPath', 'cleanFilePath',
+  call so far, 47 names in all: 'tr', 'sanitizeUNCPath', 'cleanFilePath',
   'fileExists', 'directoryExists', 'qmldirContent', 'setQmldirContent',
   'clearCache', 'trimCache', 'removeFromCache', 'isTypeLoaded',
   'isScriptLoaded', 'initializeEngine', 'invalidate', 'addUrlInterceptor',
   'removeUrlInterceptor', 'urlInterceptors', 'interceptUrl',
   'hasUrlInterceptors', 'profiler', 'setProfiler', 'importPathList',
   'setImportPathList', 'addImportPath', 'pluginPathList',
-  'setPluginPathList', 'addPluginPath', 'setNetworkAccessManagerFactory',
+  'setPluginPathList', 'addPluginPath', 'setPluginInitialized',
+  'isPluginInitialized', 'setModulePluginProcessingDone',
+  'isModulePluginProcessingDone', 'setNetworkAccessManagerFactory',
   'createNetworkAccessManager', 'writeCacheFile', 'readCacheFile',
   'isDebugging', 'urlsForModule', 'isResource', 'thread', 'engine',
   'startThread', 'shutdownThread', 'ensureThread', 'networkReplyFinished',
@@ -80,10 +82,24 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlTypeLoader::~QQmlTypeLoader()': the destructor: Python never
     removes a C++ QQmlTypeLoader.
+  - Qt's 'QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const QUrl
+    &unNormalizedUrl, Mode mode)': gives a type Python has no way to take
+    yet.
+  - Qt's 'QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const
+    QByteArray &data, const QUrl &url, Mode mode)': gives a type Python has
+    no way to take yet.
+  - Qt's 'QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const QUrl
+    &unNormalizedUrl, Mode mode)': gives a type Python has no way to take
+    yet.
   - Qt's 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>
     QQmlTypeLoader::injectModule(const QUrl &relativeUrl, const
     QV4::CompiledData::Unit *unit)': gives a type Python has no way to take
     yet.
+  - Qt's 'QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const QUrl
+    &unNormalizedUrl, const QUrl &relativeUrl)': gives a type Python has no
+    way to take yet.
+  - Qt's 'QQmlRefPointer<QQmlQmldirData> QQmlTypeLoader::getQmldir(const QUrl
+    &a0)': gives a type Python has no way to take yet.
   - Qt's 'void QQmlTypeLoader::loadWithStaticData(const QQmlDataBlob::Ptr
     &blob, const QByteArray &data, Mode mode)': names 'QQmlDataBlob::Ptr',
     which has no cute class yet.
@@ -115,9 +131,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlTypeLoader::setCachedUnit(const QQmlDataBlob::Ptr &blob,
     const QQmlPrivate::CachedQmlUnit *unit)': names 'QQmlDataBlob::Ptr',
     which has no cute class yet.
-  - Qt's 'QStringList QQmlTypeLoader::importPathList(PathType type) const':
-    names the enum 'QQmlTypeLoader::PathType', whose class cannot be named
-    here.
   - Qt's 'LocalQmldirResult
     QQmlTypeLoader::locateLocalQmldir(QQmlTypeLoader::Blob *blob, const
     QQmlTypeLoader::Blob::PendingImportPtr &import, QList<QQmlError>
@@ -135,8 +148,7 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 79 functions Qt declares: 6 a template; 5 the compiler refuses
-  its ritual as it would be written here; 4 leans on 'QQmlThread.
+  6 of the 79 functions Qt declares: 6 a template.
 
   What to expect
   --------------
@@ -152,11 +164,10 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QQmlTypeLoader that has no cute function yet,
     'addTypeReferenceChecksumsToHash', 'doLoad', 'drop', 'finalizeBlob',
     'get', 'getQmldir', 'getScript', 'getType', 'hashDependencies',
-    'injectModule', 'isModulePluginProcessingDone', 'isPluginInitialized',
-    'load', 'loadThread', 'loadWithCachedUnit', 'loadWithCachedUnitThread',
-    'loadWithStaticData', 'loadWithStaticDataThread', 'locateLocalQmldir',
+    'injectModule', 'load', 'loadThread', 'loadWithCachedUnit',
+    'loadWithCachedUnitThread', 'loadWithStaticData',
+    'loadWithStaticDataThread', 'locateLocalQmldir',
     'networkAccessManagerFactory', 'setCachedUnit', 'setData',
-    'setModulePluginProcessingDone', 'setPluginInitialized',
     'updateTypeCacheTrimThreshold', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -173,6 +184,27 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     PrependPath = Kee[int](0)
     AppendPath = Kee[int](1)
 
+  class DataOrigin(CuteNum, scoped=True):
+    """
+    The enum 'QQmlTypeLoader::DataOrigin' of Qt, with the 2 names Qt gives in
+    it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    Device = Kee[int](0)
+    Static = Kee[int](1)
+
+  class LocalQmldirResult(CuteNum):
+    """
+    The enum 'QQmlTypeLoader::LocalQmldirResult' of Qt, with the 4 names Qt
+    gives in it.
+    """
+
+    QmldirFound = Kee[int](0)
+    QmldirNotFound = Kee[int](1)
+    QmldirInterceptedToRemote = Kee[int](2)
+    QmldirRejected = Kee[int](3)
+
   class Mode(CuteNum):
     """
     The enum 'QQmlTypeLoader::Mode' of Qt, with the 3 names Qt gives in it.
@@ -181,6 +213,16 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     PreferSynchronous = Kee[int](0)
     Asynchronous = Kee[int](1)
     Synchronous = Kee[int](2)
+
+  class PathType(CuteNum):
+    """
+    The enum 'QQmlTypeLoader::PathType' of Qt, with the 3 names Qt gives in
+    it.
+    """
+
+    Local = Kee[int](0)
+    Remote = Kee[int](1)
+    LocalOrRemote = Kee[int](2)
 
   #  The classes Qt writes inside QQmlTypeLoader, each a class in here as in
   #  C++.
@@ -194,9 +236,9 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQmlTypeLoader::Blob that has a ritual and that
-    Python can call so far, 3 names in all: 'imports', 'setCachedUnitStatus',
-    'stringAt'. None can be made from Python: one comes out of a function of
-    another class that gives one back. The data members of Qt's
+    Python can call so far, 5 names in all: 'imports', 'setCachedUnitStatus',
+    'addImport', 'loadDependentImports', 'stringAt'. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
     QQmlTypeLoader::Blob that Python can read are attributes, 1 in all:
     'm_cachedUnitStatus'; see the section 'NAMESPACE'.
 
@@ -213,10 +255,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       PendingImportPtr &import, const QString &qmldirFilePath, const QString
       &qmldirUrl, QList<QQmlError> *errors)': names
       'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
-    - Qt's 'bool QQmlTypeLoader::Blob::addImport(const
-      QV4::CompiledData::Import *import, QQmlImports::ImportFlags a1,
-      QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no cute
-      class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::addImport(const PendingImportPtr
       &import, QList<QQmlError> *errors)': names
       'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
@@ -254,16 +292,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     - Qt's 'bool QQmlTypeLoader::Blob::registerPendingTypes(const
       PendingImportPtr &import)': names
       'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
-    - Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
-      QList<QQmlDirParser::Import> &imports, const QString &qualifier,
-      QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
-      flags, QList<QQmlError> *errors)': names 'QList<QQmlError>', which has
-      no cute class yet.
-
-    What has no ritual
-    ------------------
-
-    1 of the 20 functions Qt declares: 1 leans on 'QQmlThread.
 
     What to expect
     --------------
@@ -277,13 +305,20 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - Python never removes the C++ QQmlTypeLoader::Blob.
     - Each name of Qt's QQmlTypeLoader::Blob that has no cute function yet,
-      '__init__', 'addFileImport', 'addImport', 'addLibraryImport',
-      'addScriptImport', 'fetchQmldir', 'handleLocalQmldirForImport',
-      'importQmldirScripts', 'loadDependentImports',
+      'addFileImport', 'addLibraryImport', 'addScriptImport', 'fetchQmldir',
+      'handleLocalQmldirForImport', 'importQmldirScripts',
       'loadImportDependencies', 'qmldirDataAvailable',
       'registerPendingTypes', 'scriptImported', 'updateQmldir', holds a
       function that raises 'NotImplementedError', and its docstring says why.
     """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QQmlTypeLoader = WAIT['QQmlTypeLoader']
+      QTypeRevision = WAIT['QTypeRevision']
+      QUrl = WAIT['QUrl']
 
     #  The classes Qt writes inside QQmlTypeLoader::Blob, each a class in
     #  here as in C++.
@@ -890,21 +925,41 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(QUrl, QQmlDataBlob.Type, QQmlTypeLoader)
+    @overload(QUrl, QQmlDataBlob.Type, NoneType)
+    def __init__(
+        self,
+        url: QUrl,
+        type: QQmlDataBlob.Type,
+        loader: Optional[QQmlTypeLoader],
+    ) -> None:
       """
-      Qt's 'QQmlTypeLoader::Blob::Blob(const QUrl &url, QQmlDataBlob::Type
-      type, QQmlTypeLoader *loader)': leans on 'QQmlThread::isThisThread()
-      const', which Qt's source does not mark for use from outside Qt and has
-      no code for that could be taken.
+      Notes what was given, for Qt's 'QQmlTypeLoader::Blob::Blob(const QUrl
+      &url, QQmlDataBlob::Type type, QQmlTypeLoader *loader)', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmltypeloader-blob.html#Blob
+
+      Parameters
+      ----------
+
+      url : QUrl
+        Passed on as a value: Qt reads the C++ QUrl, which stays Python's
+        own.
+
+      type : QQmlDataBlob.Type
+        Passed on as its number.
+
+      loader : Optional[QQmlTypeLoader]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
       """
-      raise NotImplementedError(
-          "'QQmlTypeLoader.Blob.__init__' has no cute function yet. Qt's "
-          "'QQmlTypeLoader::Blob::Blob(const QUrl &url, QQmlDataBlob::Type "
-          "type, QQmlTypeLoader *loader)': leans on "
-          "'QQmlThread::isThisThread() const', which Qt's source does not "
-          "mark for use from outside Qt and has no code for that could be "
-          "taken.")
+      #  QQmlTypeLoader::Blob::Blob(const QUrl &url, QQmlDataBlob::Type type,
+      #      QQmlTypeLoader *loader)
+      self._noteCreation(QQmlTypeLoader.Blob, lambda: Rituals.call(
+          'ritual_ZN14QQmlTypeLoader4BlobC1ERK4QUrlN12QQmlDataBlob4TypeEPS_',
+          self._valueOf(url), type.value, self._addressOf(loader),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -926,6 +981,113 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload(WAIT['QV4.CompiledData.Import'], QQmlImports.ImportFlags, int)
+    @overload(
+        WAIT['QV4.CompiledData.Import'], QQmlImports.ImportFlags, NoneType,
+    )
+    @overload(NoneType, QQmlImports.ImportFlags, int)
+    @overload(NoneType, QQmlImports.ImportFlags, NoneType)
+    def addImport(
+        self,
+        import_: Optional[QV4.CompiledData.Import],
+        flags: QQmlImports.ImportFlags,
+        errors: Optional[int],
+    ) -> bool:
+      """
+      Calls Qt's 'bool QQmlTypeLoader::Blob::addImport(const
+      QV4::CompiledData::Import *import, QQmlImports::ImportFlags a1,
+      QList<QQmlError> *errors)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeloader-blob.html#addImport
+
+      Parameters
+      ----------
+
+      import_ : Optional[QV4.CompiledData.Import]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      flags : QQmlImports.ImportFlags
+        Passed on as its number.
+
+      errors : Optional[int]
+        The address of a 'QList<QQmlError>', which no cute class stands for,
+        as a number: an int, passed on as it is. None is passed on as no
+        address.
+      """
+      #  bool QQmlTypeLoader::Blob::addImport(const QV4::CompiledData::Import
+      #      *import, QQmlImports::ImportFlags a1, QList<QQmlError> *errors)
+      return self.uglySide.call(
+          'ritual_ZN14QQmlTypeLoader4Blob9addImportEPKN3QV412CompiledData6I'
+          'mportE6QFlagsIN11QQmlImports10ImportFlagEEP5QListI9QQmlErrorE',
+          self._addressOf(import_), flags.value, errors,
+      )
+
+    @overload(
+        QList[QQmlDirParser.Import], str, QTypeRevision, int,
+        QQmlImports.ImportFlags, int,
+    )
+    @overload(
+        QList[QQmlDirParser.Import], str, QTypeRevision, int,
+        QQmlImports.ImportFlags, NoneType,
+    )
+    def loadDependentImports(
+        self,
+        imports: QList[QQmlDirParser.Import],
+        qualifier: str,
+        version: QTypeRevision,
+        precedence: int,
+        flags: QQmlImports.ImportFlags,
+        errors: Optional[int],
+    ) -> bool:
+      """
+      Calls Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
+      QList<QQmlDirParser::Import> &imports, const QString &qualifier,
+      QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
+      flags, QList<QQmlError> *errors)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeloader-blob.html#loadDependentImports
+
+      Parameters
+      ----------
+
+      imports : QList[QQmlDirParser.Import]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+
+      qualifier : str
+        Passed on as it is: a QString is made of it for the call.
+
+      version : QTypeRevision
+        Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+        Python's own.
+
+      precedence : int
+        Passed on as it is.
+
+      flags : QQmlImports.ImportFlags
+        Passed on as its number.
+
+      errors : Optional[int]
+        The address of a 'QList<QQmlError>', which no cute class stands for,
+        as a number: an int, passed on as it is. None is passed on as no
+        address.
+      """
+      #  bool QQmlTypeLoader::Blob::loadDependentImports(const
+      #      QList<QQmlDirParser::Import> &imports, const QString &qualifier,
+      #      QTypeRevision version, quint8 precedence,
+      #      QQmlImports::ImportFlags flags, QList<QQmlError> *errors)
+      return self.uglySide.call(
+          'ritual_ZN14QQmlTypeLoader4Blob20loadDependentImportsERK5QListIN1'
+          '3QQmlDirParser6ImportEERK7QString13QTypeRevisionh6QFlagsIN11QQml'
+          'Imports10ImportFlagEEPS1_I9QQmlErrorE',
+          self._valueOf(imports), qualifier, self._valueOf(version),
+          precedence, flags.value, errors,
+      )
+
     @staticmethod
     def addFileImport(*__, **_) -> Never:
       """
@@ -937,29 +1099,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
           "'QQmlTypeLoader.Blob.addFileImport' has no cute function yet. "
           "Qt's 'bool QQmlTypeLoader::Blob::addFileImport(const "
           "PendingImportPtr &import, QList<QQmlError> *errors)': names "
-          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
-          "class yet.")
-
-    @staticmethod
-    def addImport(*__, **_) -> Never:
-      """
-      - Qt's 'bool QQmlTypeLoader::Blob::addImport(const
-        QV4::CompiledData::Import *import, QQmlImports::ImportFlags a1,
-        QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no
-        cute class yet.
-      - Qt's 'bool QQmlTypeLoader::Blob::addImport(const PendingImportPtr
-        &import, QList<QQmlError> *errors)': names
-        'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class
-        yet.
-      """
-      raise NotImplementedError(
-          "'QQmlTypeLoader.Blob.addImport' has no cute function yet. Qt's "
-          "'bool QQmlTypeLoader::Blob::addImport(const "
-          "QV4::CompiledData::Import *import, QQmlImports::ImportFlags a1, "
-          "QList<QQmlError> *errors)': names 'QList<QQmlError>', which has "
-          "no cute class yet. Qt's 'bool "
-          "QQmlTypeLoader::Blob::addImport(const PendingImportPtr &import, "
-          "QList<QQmlError> *errors)': names "
           "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
           "class yet.")
 
@@ -1038,23 +1177,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
           "&qmldir, const QUrl &qmldirUrl)': names "
           "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
           "class yet.")
-
-    @staticmethod
-    def loadDependentImports(*__, **_) -> Never:
-      """
-      Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
-      QList<QQmlDirParser::Import> &imports, const QString &qualifier,
-      QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
-      flags, QList<QQmlError> *errors)': names 'QList<QQmlError>', which has
-      no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QQmlTypeLoader.Blob.loadDependentImports' has no cute function "
-          "yet. Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const "
-          "QList<QQmlDirParser::Import> &imports, const QString &qualifier, "
-          "QTypeRevision version, quint8 precedence, "
-          "QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': "
-          "names 'QList<QQmlError>', which has no cute class yet.")
 
     @staticmethod
     def loadImportDependencies(*__, **_) -> Never:
@@ -1447,6 +1569,7 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     from . import QQmlProfiler
     return QQmlProfiler._cuteAt(address)
 
+  @overload()
   def importPathList(self) -> QStringList:
     """
     Calls Qt's 'QStringList QQmlTypeLoader::importPathList() const'.
@@ -1462,6 +1585,33 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     #  QStringList QQmlTypeLoader::importPathList() const
     address = self.uglySide.call(
         'ritual_ZNK14QQmlTypeLoader14importPathListEv',
+    )
+    return QStringList._cuteOwning(address)
+
+  @overload(PathType)
+  def importPathList(self, type: PathType) -> QStringList:
+    """
+    Calls Qt's 'QStringList QQmlTypeLoader::importPathList(PathType type)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltypeloader.html#importPathList
+
+    Parameters
+    ----------
+
+    type : PathType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QQmlTypeLoader::importPathList(PathType type) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QQmlTypeLoader14importPathListENS_8PathTypeE',
+        type.value,
     )
     return QStringList._cuteOwning(address)
 
@@ -1482,6 +1632,26 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QQmlTypeLoader14pluginPathListEv',
     )
     return QStringList._cuteOwning(address)
+
+  @overload(str)
+  def isPluginInitialized(self, plugin: str) -> bool:
+    """
+    Calls Qt's 'bool QQmlTypeLoader::isPluginInitialized(const QString
+    &plugin) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloader.html#isPluginInitialized
+
+    Parameters
+    ----------
+
+    plugin : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QQmlTypeLoader::isPluginInitialized(const QString &plugin) const
+    return self.uglySide.call(
+        'ritual_ZNK14QQmlTypeLoader19isPluginInitializedERK7QString', plugin,
+    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -1674,6 +1844,49 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QQmlTypeLoader17setPluginPathListERK5QListI7QStringE',
         self._valueOf(paths),
+    )
+
+  @overload(str)
+  def setPluginInitialized(self, plugin: str) -> None:
+    """
+    Calls Qt's 'void QQmlTypeLoader::setPluginInitialized(const QString
+    &plugin)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloader.html#setPluginInitialized
+
+    Parameters
+    ----------
+
+    plugin : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QQmlTypeLoader::setPluginInitialized(const QString &plugin)
+    self.uglySide.call(
+        'ritual_ZN14QQmlTypeLoader20setPluginInitializedERK7QString', plugin,
+    )
+
+  @overload(str)
+  def setModulePluginProcessingDone(self, module: str) -> None:
+    """
+    Calls Qt's 'void QQmlTypeLoader::setModulePluginProcessingDone(const
+    QString &module)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloader.html#setModulePluginProcessingDone
+
+    Parameters
+    ----------
+
+    module : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QQmlTypeLoader::setModulePluginProcessingDone(const QString
+    #      &module)
+    self.uglySide.call(
+        'ritual_ZN14QQmlTypeLoader29setModulePluginProcessingDoneERK7QStrin'
+        'g',
+        module,
     )
 
   @overload(QQmlNetworkAccessManagerFactory)
@@ -2030,6 +2243,28 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         path, mode.value,
     )
 
+  @overload(str)
+  def isModulePluginProcessingDone(self, module: str) -> bool:
+    """
+    Calls Qt's 'bool QQmlTypeLoader::isModulePluginProcessingDone(const
+    QString &module)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloader.html#isModulePluginProcessingDone
+
+    Parameters
+    ----------
+
+    module : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QQmlTypeLoader::isModulePluginProcessingDone(const QString
+    #      &module)
+    return self.uglySide.call(
+        'ritual_ZN14QQmlTypeLoader28isModulePluginProcessingDoneERK7QString',
+        module,
+    )
+
   def writeCacheFile(self) -> bool:
     """
     Calls Qt's 'bool QQmlTypeLoader::writeCacheFile()'.
@@ -2239,58 +2474,48 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   def getQmldir(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QQmlQmldirData> QQmlTypeLoader::getQmldir(const QUrl
-    &a0)': the compiler refuses its ritual as it would be written here:
-    member access into incomplete type 'QQmlQmldirData'.
+    &a0)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.getQmldir' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlQmldirData> QQmlTypeLoader::getQmldir(const "
-        "QUrl &a0)': the compiler refuses its ritual as it would be written "
-        "here: member access into incomplete type 'QQmlQmldirData'.")
+        "QUrl &a0)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def getScript(*__, **_) -> Never:
     """
     - Qt's 'QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const
-      QUrl &unNormalizedUrl, Mode mode)': the compiler refuses its ritual as
-      it would be written here: member access into incomplete type
-      'QQmlScriptBlob'.
+      QUrl &unNormalizedUrl, Mode mode)': gives a type Python has no way to
+      take yet.
     - Qt's 'QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const
-      QUrl &unNormalizedUrl, const QUrl &relativeUrl)': the compiler refuses
-      its ritual as it would be written here: member access into incomplete
-      type 'QQmlScriptBlob'.
+      QUrl &unNormalizedUrl, const QUrl &relativeUrl)': gives a type Python
+      has no way to take yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.getScript' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const "
-        "QUrl &unNormalizedUrl, Mode mode)': the compiler refuses its "
-        "ritual as it would be written here: member access into incomplete "
-        "type 'QQmlScriptBlob'. Qt's 'QQmlRefPointer<QQmlScriptBlob> "
+        "QUrl &unNormalizedUrl, Mode mode)': gives a type Python has no way "
+        "to take yet. Qt's 'QQmlRefPointer<QQmlScriptBlob> "
         "QQmlTypeLoader::getScript(const QUrl &unNormalizedUrl, const QUrl "
-        "&relativeUrl)': the compiler refuses its ritual as it would be "
-        "written here: member access into incomplete type 'QQmlScriptBlob'.")
+        "&relativeUrl)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def getType(*__, **_) -> Never:
     """
     - Qt's 'QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const QUrl
-      &unNormalizedUrl, Mode mode)': the compiler refuses its ritual as it
-      would be written here: member access into incomplete type
-      'QQmlTypeData'.
+      &unNormalizedUrl, Mode mode)': gives a type Python has no way to take
+      yet.
     - Qt's 'QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const
-      QByteArray &data, const QUrl &url, Mode mode)': the compiler refuses
-      its ritual as it would be written here: member access into incomplete
-      type 'QQmlTypeData'.
+      QByteArray &data, const QUrl &url, Mode mode)': gives a type Python has
+      no way to take yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.getType' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const QUrl "
-        "&unNormalizedUrl, Mode mode)': the compiler refuses its ritual as "
-        "it would be written here: member access into incomplete type "
-        "'QQmlTypeData'. Qt's 'QQmlRefPointer<QQmlTypeData> "
+        "&unNormalizedUrl, Mode mode)': gives a type Python has no way to "
+        "take yet. Qt's 'QQmlRefPointer<QQmlTypeData> "
         "QQmlTypeLoader::getType(const QByteArray &data, const QUrl &url, "
-        "Mode mode)': the compiler refuses its ritual as it would be "
-        "written here: member access into incomplete type 'QQmlTypeData'.")
+        "Mode mode)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def hashDependencies(*__, **_) -> Never:
@@ -2317,36 +2542,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         "QQmlTypeLoader::injectModule(const QUrl &relativeUrl, const "
         "QV4::CompiledData::Unit *unit)': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def isModulePluginProcessingDone(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeLoader::isModulePluginProcessingDone(const QString
-    &module)': leans on 'QQmlThread::isThisThread() const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoader.isModulePluginProcessingDone' has no cute function "
-        "yet. Qt's 'bool QQmlTypeLoader::isModulePluginProcessingDone(const "
-        "QString &module)': leans on 'QQmlThread::isThisThread() const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def isPluginInitialized(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeLoader::isPluginInitialized(const QString &plugin)
-    const': leans on 'QQmlThread::isThisThread() const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoader.isPluginInitialized' has no cute function yet. "
-        "Qt's 'bool QQmlTypeLoader::isPluginInitialized(const QString "
-        "&plugin) const': leans on 'QQmlThread::isThisThread() const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
 
   @staticmethod
   def load(*__, **_) -> Never:
@@ -2489,36 +2684,6 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         "QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const "
         "QQmlDataBlob::SourceCodeData &a1)': names 'QQmlDataBlob::Ptr', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def setModulePluginProcessingDone(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTypeLoader::setModulePluginProcessingDone(const QString
-    &module)': leans on 'QQmlThread::isThisThread() const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoader.setModulePluginProcessingDone' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlTypeLoader::setModulePluginProcessingDone(const QString "
-        "&module)': leans on 'QQmlThread::isThisThread() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def setPluginInitialized(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTypeLoader::setPluginInitialized(const QString &plugin)':
-    leans on 'QQmlThread::isThisThread() const', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoader.setPluginInitialized' has no cute function yet. "
-        "Qt's 'void QQmlTypeLoader::setPluginInitialized(const QString "
-        "&plugin)': leans on 'QQmlThread::isThisThread() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
 
   @staticmethod
   def updateTypeCacheTrimThreshold(*__, **_) -> Never:

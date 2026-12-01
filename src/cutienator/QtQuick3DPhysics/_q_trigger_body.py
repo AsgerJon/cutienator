@@ -42,10 +42,10 @@ class QTriggerBody(QAbstractPhysicsNode):
   -----------
 
   Every function of Qt's QTriggerBody that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'registerCollision',
-  'deregisterCollision', 'collisionCount', 'bodyEntered', 'bodyExited',
-  'collisionCountChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 9 names in all: 'metaObject', 'tr', 'registerCollision',
+  'deregisterCollision', 'collisionCount', 'createPhysXBackend',
+  'bodyEntered', 'bodyExited', 'collisionCountChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +54,6 @@ class QTriggerBody(QAbstractPhysicsNode):
     inner workings.
   - Qt's 'int QTriggerBody::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QAbstractPhysXNode *QTriggerBody::createPhysXBackend()': gives
-    'QAbstractPhysXNode', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -132,6 +130,9 @@ class QTriggerBody(QAbstractPhysicsNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTriggerBody'
+  #  The signals Qt declares in QTriggerBody, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('bodyEntered', 'bodyExited', 'collisionCountChanged')
 
   #  Fallback Variables
 
@@ -273,6 +274,25 @@ class QTriggerBody(QAbstractPhysicsNode):
         'ritual_ZN12QTriggerBody19deregisterCollisionEP20QAbstractPhysicsNo'
         'de',
         self._addressOf(collision),
+    )
+
+  def createPhysXBackend(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractPhysXNode *QTriggerBody::createPhysXBackend()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtriggerbody.html#createPhysXBackend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractPhysXNode *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QAbstractPhysXNode *QTriggerBody::createPhysXBackend()
+    return self.uglySide.call(
+        'ritual_ZN12QTriggerBody18createPhysXBackendEv',
     )
 
   @overload(QAbstractPhysicsNode)

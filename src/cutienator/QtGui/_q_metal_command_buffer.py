@@ -44,7 +44,7 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   Python can call so far, 1 name in all: 'destroy'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QMetalCommandBuffer that Python can read are
-  attributes, 24 in all: 'nativeHandlesStruct', 'recordingPass',
+  attributes, 25 in all: 'd', 'nativeHandlesStruct', 'recordingPass',
   'currentTarget', 'currentGraphicsPipeline', 'currentComputePipeline',
   'currentPipelineGeneration', 'currentGraphicsSrb', 'currentComputeSrb',
   'currentSrbGeneration', 'currentResSlot', 'currentIndexBuffer',
@@ -57,9 +57,9 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalCommandBufferData *
-    QMetalCommandBuffer::d': gives 'QMetalCommandBufferData', which has no
-    cute class yet.
+  - Qt's 'writes the data member QMetalCommandBufferData *
+    QMetalCommandBuffer::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -124,6 +124,7 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d = Field()
   nativeHandlesStruct = Field()
   recordingPass = Field()
   currentTarget = Field()
@@ -154,6 +155,15 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalCommandBufferData *
+    QMetalCommandBuffer::d'.
+    """
+    #  reads the data member QMetalCommandBufferData * QMetalCommandBuffer::d
+    return self.uglySide.call('ritual_get_19QMetalCommandBuffer1d')
 
   @nativeHandlesStruct.GET
   def _getNativeHandlesStruct(self) -> QRhiMetalCommandBufferNativeHandles:

@@ -76,7 +76,7 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
   22 of the 35 functions Qt declares: 8 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 4 not a gap;
   4 forbidden; 4 leans on 'QHttp2ProtocolHandler; 1 leans on 'HPack; 1 leans
-  on 'QHttpNetworkConnectionChannel.
+  on 'Http2.
 
   What to expect
   --------------
@@ -474,18 +474,16 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
   def connectionError(*__, **_) -> Never:
     """
     Qt's 'void QHttp2ProtocolHandler::connectionError(Http2::Http2Error
-    errorCode, const QString &message)': leans on
-    'QHttpNetworkConnectionChannel::emitFinishedWithError(QNetworkReply::
-    NetworkError, QString const&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    errorCode, const QString &message)': leans on 'Http2::qt_error(unsigned
+    int)', which Qt's source does not mark for use from outside Qt and has no
+    code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttp2ProtocolHandler.connectionError' has no cute function yet. "
         "Qt's 'void "
         "QHttp2ProtocolHandler::connectionError(Http2::Http2Error "
         "errorCode, const QString &message)': leans on "
-        "'QHttpNetworkConnectionChannel::emitFinishedWithError(QNetworkReply"
-        "::NetworkError, QString const&)', which Qt's source does not mark "
+        "'Http2::qt_error(unsigned int)', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
@@ -493,16 +491,18 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
     """
     Qt's 'QHttp2Stream *QHttp2ProtocolHandler::createNewStream(const
     HttpMessagePair &message, bool uploadDone)': leans on
-    'QHttp2ProtocolHandler::staticMetaObject', which Qt's source does not
+    'QHttp2ProtocolHandler::connectStream(std::pair<QHttpNetworkRequest,
+    QHttpNetworkReply*> const&, QHttp2Stream*)', which Qt's source does not
     mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttp2ProtocolHandler.createNewStream' has no cute function yet. "
         "Qt's 'QHttp2Stream *QHttp2ProtocolHandler::createNewStream(const "
         "HttpMessagePair &message, bool uploadDone)': leans on "
-        "'QHttp2ProtocolHandler::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QHttp2ProtocolHandler::connectStream(std::pair<QHttpNetworkRequest"
+        ", QHttpNetworkReply*> const&, QHttp2Stream*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def finishStream(*__, **_) -> Never:
@@ -637,14 +637,15 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
     """
     Qt's 'bool QHttp2ProtocolHandler::sendHEADERS(QHttp2Stream *stream,
     QHttpNetworkRequest &request)': leans on
-    'HPack::entry_size(QByteArrayView, QByteArrayView)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'HPack::header_size(std::vector<HPack::HeaderField,
+    std::allocator<HPack::HeaderField> > const&)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttp2ProtocolHandler.sendHEADERS' has no cute function yet. Qt's "
         "'bool QHttp2ProtocolHandler::sendHEADERS(QHttp2Stream *stream, "
         "QHttpNetworkRequest &request)': leans on "
-        "'HPack::entry_size(QByteArrayView, QByteArrayView)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'HPack::header_size(std::vector<HPack::HeaderField, "
+        "std::allocator<HPack::HeaderField> > const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

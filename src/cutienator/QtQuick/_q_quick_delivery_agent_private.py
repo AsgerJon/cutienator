@@ -13,6 +13,7 @@ QQuickDeliveryAgentPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -31,9 +32,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject, QPoint, QPointF
-  from ..QtGui import QContextMenuEvent, QEventPoint, QInputDevice, QKeyEvent
-  from ..QtGui import QMouseEvent, QMutableSinglePointEvent, QPointerEvent
-  from ..QtGui import QTouchEvent, QVector2D
+  from ..QtGui import QContextMenuEvent, QDragMoveEvent, QEventPoint
+  from ..QtGui import QInputDevice, QKeyEvent, QMouseEvent
+  from ..QtGui import QMutableSinglePointEvent, QPointerEvent, QTouchEvent
+  from ..QtGui import QVector2D
   from . import QQuickDragGrabber, QQuickItem, QQuickPointingDeviceExtra
   from . import QQuickWindow
 else:
@@ -41,6 +43,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QContextMenuEvent = WAIT['QContextMenuEvent']
+  QDragMoveEvent = WAIT['QDragMoveEvent']
   QEventPoint = WAIT['QEventPoint']
   QInputDevice = WAIT['QInputDevice']
   QKeyEvent = WAIT['QKeyEvent']
@@ -74,23 +77,23 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickDeliveryAgentPrivate that has a ritual and
-  that Python can call so far, 64 names in all: 'q_func', 'deliverKeyEvent',
-  'setFocusInScope', 'clearFocusInScope', 'clearFocusObject',
-  'updateFocusItemTransform', 'focusTargetItem',
+  that Python can call so far, 66 names in all: 'q_func', 'deliverKeyEvent',
+  'setFocusInScope', 'clearFocusInScope', 'notifyFocusChangesRecur',
+  'clearFocusObject', 'updateFocusItemTransform', 'focusTargetItem',
   'currentOrItemDeliveryAgent', 'isDeliveringTouchAsMouse',
   'cancelTouchMouseSynthesis', 'checkIfDoubleTapped',
   'resetIfDoubleTapPrevented', 'mousePointData', 'eventInDelivery',
   'deliverTouchAsMouse', 'translateTouchEvent', 'removeGrabber',
-  'clearGrabbers', 'onGrabChanged', 'sendFilteredMouseEvent',
-  'sendFilteredPointerEvent', 'sendFilteredPointerEventImpl',
-  'deliverSinglePointEventUntilAccepted', 'handleTouchEvent',
-  'handleMouseEvent', 'compressTouchEvent', 'flushFrameSynchronousEvents',
-  'deliverDelayedTouchEvent', 'handleWindowDeactivate', 'handleWindowHidden',
-  'allUpdatedPointsAccepted', 'localizePointerEvent', 'exclusiveGrabbers',
-  'anyPointGrabbed', 'allPointsGrabbed', 'isMouseEvent',
-  'isMouseOrWheelEvent', 'isHoverEvent', 'isTouchEvent', 'isTabletEvent',
-  'isEventFromMouseOrTouchpad', 'isSynthMouse',
-  'isWithinDoubleClickInterval', 'isWithinDoubleTapDistance',
+  'clearGrabbers', 'onGrabChanged', 'clonePointerEvent',
+  'sendFilteredMouseEvent', 'sendFilteredPointerEvent',
+  'sendFilteredPointerEventImpl', 'deliverSinglePointEventUntilAccepted',
+  'handleTouchEvent', 'handleMouseEvent', 'compressTouchEvent',
+  'flushFrameSynchronousEvents', 'deliverDelayedTouchEvent',
+  'handleWindowDeactivate', 'handleWindowHidden', 'allUpdatedPointsAccepted',
+  'localizePointerEvent', 'exclusiveGrabbers', 'anyPointGrabbed',
+  'allPointsGrabbed', 'isMouseEvent', 'isMouseOrWheelEvent', 'isHoverEvent',
+  'isTouchEvent', 'isTabletEvent', 'isEventFromMouseOrTouchpad',
+  'isSynthMouse', 'isWithinDoubleClickInterval', 'isWithinDoubleTapDistance',
   'isSinglePointDevice', 'deviceExtra', 'touchToMouseEvent',
   'ensureDeviceConnected', 'deliverPointerEvent', 'deliverTouchCancelEvent',
   'deliverPressOrReleaseEvent', 'deliverUpdatedPoints',
@@ -100,15 +103,14 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   'deliverDragEvent', 'dragOverThreshold', 'contextMenuTargets',
   'deliverContextMenuEvent'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickDeliveryAgentPrivate that Python
-  can read are attributes, 23 in all: 'rootItem', 'activeFocusItem',
-  'dragGrabber', 'lastUngrabbed', 'hoverItems', 'hasFiltered',
-  'skipDelivery', 'currentHoverId', 'lastWheelEventAccepted',
-  'compressedTouchCount', 'allowChildEventFiltering', 'hoveredLeafItemFound',
-  'isSubsceneAgent', 'frameSynchronousHoverInterval',
-  'frameSynchronousHoverTimer', 'lastFocusReason',
-  'pointerEventRecursionGuard', 'touchMouseId', 'touchMouseDevice',
-  'touchMousePressTimestamp', 'touchMousePressPos', 'sceneTransform',
-  'lastMousePosition'; see the section 'NAMESPACE'.
+  can read are attributes, 22 in all: 'rootItem', 'activeFocusItem',
+  'dragGrabber', 'lastUngrabbed', 'hasFiltered', 'skipDelivery',
+  'currentHoverId', 'lastWheelEventAccepted', 'compressedTouchCount',
+  'allowChildEventFiltering', 'hoveredLeafItemFound', 'isSubsceneAgent',
+  'frameSynchronousHoverInterval', 'frameSynchronousHoverTimer',
+  'lastFocusReason', 'pointerEventRecursionGuard', 'touchMouseId',
+  'touchMouseDevice', 'touchMousePressTimestamp', 'touchMousePressPos',
+  'sceneTransform', 'lastMousePosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,13 +120,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     *QQuickDeliveryAgentPrivate::q_func()' takes.
   - Qt's 'QQuickDeliveryAgentPrivate::~QQuickDeliveryAgentPrivate()': the
     destructor: Python never removes a C++ QQuickDeliveryAgentPrivate.
-  - Qt's 'void QQuickDeliveryAgentPrivate::notifyFocusChangesRecur(QQuickItem
-    **item, int remaining, Qt::FocusReason reason)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QPointerEvent
-    *QQuickDeliveryAgentPrivate::clonePointerEvent(QPointerEvent *event,
-    std::optional<QPointF> transformedLocalPos)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'void QQuickDeliveryAgentPrivate::deliverToPassiveGrabbers(const
     QList<QPointer<QObject>> &passiveGrabbers, QPointerEvent *pointerEvent)':
     names 'QList<QPointer<QObject>>', which has no cute class yet.
@@ -138,10 +133,10 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     qxp::function_ref<std::optional<bool> (QQuickItem *, const QEvent *)>
     predicate, QList<QQuickItem *> &targets) const': takes a type Python has
     no way to hand over yet.
-  - Qt's 'bool QQuickDeliveryAgentPrivate::deliverDragEvent(QQuickDragGrabber
-    *a0, QQuickItem *a1, QDragMoveEvent *a2, QVarLengthArray<QQuickItem *,
-    64> *currentGrabItems, QObject *formerTarget)': names
-    'QVarLengthArray<QQuickItem *, 64>', which has no cute class yet.
+  - Qt's 'reads the data member HoverItems
+    QQuickDeliveryAgentPrivate::hoverItems': a list of
+    'QQuickDeliveryAgentPrivate::HoverItemState', whose class has no rituals
+    of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -161,10 +156,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQuickDeliveryAgentPrivate.
   - Each name of Qt's QQuickDeliveryAgentPrivate that has no cute function
-    yet, 'clonePointerEvent', 'deliverToPassiveGrabbers', 'eventTargets',
-    'eventTargetsAppend', 'isHoveringMoveEvent', 'notifyFocusChangesRecur',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    yet, 'deliverToPassiveGrabbers', 'eventTargets', 'eventTargetsAppend',
+    'isHoveringMoveEvent', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickDeliveryAgentPrivate, each a class in
@@ -403,6 +397,46 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(object, int, Qt.FocusReason)
+  def notifyFocusChangesRecur(
+      item: object,
+      remaining: int,
+      reason: Qt.FocusReason,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickDeliveryAgentPrivate::notifyFocusChangesRecur(QQuickItem **item,
+    int remaining, Qt::FocusReason reason)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdeliveryagentprivate.html
+
+    Parameters
+    ----------
+
+    item : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    remaining : int
+      Passed on as it is.
+
+    reason : Qt.FocusReason
+      Passed on as its number.
+    """
+    #  void QQuickDeliveryAgentPrivate::notifyFocusChangesRecur(QQuickItem
+    #      **item, int remaining, Qt::FocusReason reason)
+    item = CuteMixin._memoryOf(item, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN26QQuickDeliveryAgentPrivate23notifyFocusChangesRecurEPP1'
+        '0QQuickItemiN2Qt11FocusReasonE',
+        item[0], remaining, reason.value,
+    )
+
+  @staticmethod
   @overload(QQuickItem)
   @overload(NoneType)
   def currentOrItemDeliveryAgent(
@@ -466,6 +500,53 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         'chEvent',
         CuteMixin._addressOf(touchEvent),
     )
+
+  @staticmethod
+  @overload(QPointerEvent, QPointF)
+  @overload(QPointerEvent, NoneType)
+  @overload(NoneType, QPointF)
+  @overload(NoneType, NoneType)
+  def clonePointerEvent(
+      event: Optional[QPointerEvent],
+      transformedLocalPos: Optional[QPointF],
+  ) -> Optional[QPointerEvent]:
+    """
+    Calls Qt's 'QPointerEvent
+    *QQuickDeliveryAgentPrivate::clonePointerEvent(QPointerEvent *event,
+    std::optional<QPointF> transformedLocalPos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdeliveryagentprivate.html#clonePointerEvent
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transformedLocalPos : Optional[QPointF]
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own. None is passed on as no value.
+
+    Returns
+    -------
+
+    Optional[QPointerEvent]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QPointerEvent
+    #      *QQuickDeliveryAgentPrivate::clonePointerEvent(QPointerEvent
+    #      *event, std::optional<QPointF> transformedLocalPos)
+    address = Rituals.call(
+        'ritual_ZN26QQuickDeliveryAgentPrivate17clonePointerEventEP13QPoint'
+        'erEventSt8optionalI7QPointFE',
+        CuteMixin._addressOf(event), None if transformedLocalPos is None else
+        CuteMixin._valueOf(transformedLocalPos, 'QPointF'),
+    )
+    from ..QtGui import QPointerEvent
+    return QPointerEvent._cuteAt(address)
 
   @staticmethod
   @overload(QPointerEvent, QQuickItem)
@@ -984,7 +1065,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   activeFocusItem = Field()
   dragGrabber = Field()
   lastUngrabbed = Field()
-  hoverItems = Field()
   hasFiltered = Field()
   skipDelivery = Field()
   currentHoverId = Field()
@@ -1065,21 +1145,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     )
     from . import QQuickItem
     return QQuickItem._cuteAt(address)
-
-  @hoverItems.GET
-  def _getHoverItems(self) -> QList[HoverItemState]:
-    """
-    Reads Qt's data member 'QQuickDeliveryAgentPrivate::HoverItems
-    QQuickDeliveryAgentPrivate::hoverItems' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QQuickDeliveryAgentPrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member HoverItems
-    #      QQuickDeliveryAgentPrivate::hoverItems
-    address = self.uglySide.call(
-        'ritual_get_26QQuickDeliveryAgentPrivate10hoverItems',
-    )
-    return QList[QQuickDeliveryAgentPrivate.HoverItemState]._cuteInside(address, self)
 
   @hasFiltered.GET
   def _getHasFiltered(self) -> QList[QQuickItem]:
@@ -1596,25 +1661,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_set_26QQuickDeliveryAgentPrivate13lastUngrabbed',
         self._addressOf(value),
-    )
-
-  @hoverItems.SET
-  def _setHoverItems(self, value: QList[HoverItemState]) -> None:
-    """
-    Writes Qt's data member 'QQuickDeliveryAgentPrivate::HoverItems
-    QQuickDeliveryAgentPrivate::hoverItems'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuickDeliveryAgentPrivate.HoverItemState](value)
-    if not isinstance(value, QList[QQuickDeliveryAgentPrivate.HoverItemState]):
-      raise TypeException(
-          'hoverItems', value, QList[QQuickDeliveryAgentPrivate.HoverItemState])
-    #  writes the data member HoverItems
-    #      QQuickDeliveryAgentPrivate::hoverItems
-    self.uglySide.call(
-        'ritual_set_26QQuickDeliveryAgentPrivate10hoverItems',
-        self._valueOf(value),
     )
 
   @hasFiltered.SET
@@ -3331,6 +3377,96 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         self._addressOf(grabber), self._addressOf(event),
     )
 
+  @overload(QQuickDragGrabber, QQuickItem, QDragMoveEvent)
+  @overload(QQuickDragGrabber, QQuickItem, NoneType)
+  @overload(QQuickDragGrabber, NoneType, QDragMoveEvent)
+  @overload(QQuickDragGrabber, NoneType, NoneType)
+  @overload(NoneType, QQuickItem, QDragMoveEvent)
+  @overload(NoneType, QQuickItem, NoneType)
+  @overload(NoneType, NoneType, QDragMoveEvent)
+  @overload(NoneType, NoneType, NoneType)
+  @overload(QQuickDragGrabber, QQuickItem, QDragMoveEvent, object)
+  @overload(QQuickDragGrabber, QQuickItem, NoneType, object)
+  @overload(QQuickDragGrabber, NoneType, QDragMoveEvent, object)
+  @overload(QQuickDragGrabber, NoneType, NoneType, object)
+  @overload(NoneType, QQuickItem, QDragMoveEvent, object)
+  @overload(NoneType, QQuickItem, NoneType, object)
+  @overload(NoneType, NoneType, QDragMoveEvent, object)
+  @overload(NoneType, NoneType, NoneType, object)
+  @overload(QQuickDragGrabber, QQuickItem, QDragMoveEvent, object, QObject)
+  @overload(QQuickDragGrabber, QQuickItem, QDragMoveEvent, object, NoneType)
+  @overload(QQuickDragGrabber, QQuickItem, NoneType, object, QObject)
+  @overload(QQuickDragGrabber, QQuickItem, NoneType, object, NoneType)
+  @overload(QQuickDragGrabber, NoneType, QDragMoveEvent, object, QObject)
+  @overload(QQuickDragGrabber, NoneType, QDragMoveEvent, object, NoneType)
+  @overload(QQuickDragGrabber, NoneType, NoneType, object, QObject)
+  @overload(QQuickDragGrabber, NoneType, NoneType, object, NoneType)
+  @overload(NoneType, QQuickItem, QDragMoveEvent, object, QObject)
+  @overload(NoneType, QQuickItem, QDragMoveEvent, object, NoneType)
+  @overload(NoneType, QQuickItem, NoneType, object, QObject)
+  @overload(NoneType, QQuickItem, NoneType, object, NoneType)
+  @overload(NoneType, NoneType, QDragMoveEvent, object, QObject)
+  @overload(NoneType, NoneType, QDragMoveEvent, object, NoneType)
+  @overload(NoneType, NoneType, NoneType, object, QObject)
+  @overload(NoneType, NoneType, NoneType, object, NoneType)
+  def deliverDragEvent(
+      self,
+      grabber: Optional[QQuickDragGrabber],
+      item: Optional[QQuickItem],
+      event: Optional[QDragMoveEvent],
+      currentGrabItems: object = None,
+      formerTarget: Optional[QObject] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickDeliveryAgentPrivate::deliverDragEvent(QQuickDragGrabber *a0,
+    QQuickItem *a1, QDragMoveEvent *a2, QVarLengthArray<QQuickItem *, 64>
+    *currentGrabItems, QObject *formerTarget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdeliveryagentprivate.html#deliverDragEvent
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickDragGrabber]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    event : Optional[QDragMoveEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    currentGrabItems : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    formerTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  bool QQuickDeliveryAgentPrivate::deliverDragEvent(QQuickDragGrabber
+    #      *a0, QQuickItem *a1, QDragMoveEvent *a2,
+    #      QVarLengthArray<QQuickItem *, 64> *currentGrabItems, QObject
+    #      *formerTarget)
+    currentGrabItems = self._memoryOf(
+        currentGrabItems, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN26QQuickDeliveryAgentPrivate16deliverDragEventEP17QQuickD'
+        'ragGrabberP10QQuickItemP14QDragMoveEventP15QVarLengthArrayIS3_Lx64'
+        'EEP7QObject',
+        self._addressOf(grabber), self._addressOf(item),
+        self._addressOf(event), currentGrabItems[0],
+        self._addressOf(formerTarget, 'QObject'),
+    )
+
   @overload(QContextMenuEvent)
   @overload(NoneType)
   def deliverContextMenuEvent(
@@ -3359,21 +3495,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         'QContextMenuEvent',
         self._addressOf(event),
     )
-
-  @staticmethod
-  def clonePointerEvent(*__, **_) -> Never:
-    """
-    Qt's 'QPointerEvent
-    *QQuickDeliveryAgentPrivate::clonePointerEvent(QPointerEvent *event,
-    std::optional<QPointF> transformedLocalPos)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickDeliveryAgentPrivate.clonePointerEvent' has no cute "
-        "function yet. Qt's 'QPointerEvent "
-        "*QQuickDeliveryAgentPrivate::clonePointerEvent(QPointerEvent "
-        "*event, std::optional<QPointF> transformedLocalPos)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def deliverToPassiveGrabbers(*__, **_) -> Never:
@@ -3448,17 +3569,3 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def notifyFocusChangesRecur(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickDeliveryAgentPrivate::notifyFocusChangesRecur(QQuickItem
-    **item, int remaining, Qt::FocusReason reason)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickDeliveryAgentPrivate.notifyFocusChangesRecur' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickDeliveryAgentPrivate::notifyFocusChangesRecur(QQuickItem "
-        "**item, int remaining, Qt::FocusReason reason)': takes a type "
-        "Python has no way to hand over yet.")

@@ -107,6 +107,9 @@ class AbstractItemModelHandler(QObject):
   __qt_class__ = 'AbstractItemModelHandler'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in AbstractItemModelHandler, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('itemModelChanged',)
 
   #  A C++ AbstractItemModelHandler Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -549,12 +552,13 @@ class AbstractItemModelHandler(QObject):
           '11QModelIndexii')
     self.uglySide.call(ritual, self._valueOf(parent), start, end)
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def handleDataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void AbstractItemModelHandler::handleDataChanged(const
@@ -575,13 +579,16 @@ class AbstractItemModelHandler(QObject):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void AbstractItemModelHandler::handleDataChanged(const QModelIndex
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN24AbstractItemModelHandler17handleDataChangedERK11QModelI'
         'ndexS2_RK5QListIiE',
@@ -589,13 +596,14 @@ class AbstractItemModelHandler(QObject):
         self._valueOf(roles),
     )
 
+  @overload()
   @overload(QList[QPersistentModelIndex])
   @overload(
       QList[QPersistentModelIndex], QAbstractItemModel.LayoutChangeHint,
   )
   def handleLayoutChanged(
       self,
-      parents: QList[QPersistentModelIndex],
+      parents: Optional[QList[QPersistentModelIndex]] = None,
       hint: QAbstractItemModel.LayoutChangeHint = (
           QAbstractItemModel.LayoutChangeHint.NoLayoutChangeHint),
   ) -> None:
@@ -610,10 +618,11 @@ class AbstractItemModelHandler(QObject):
     Parameters
     ----------
 
-    parents : QList[QPersistentModelIndex]
+    parents : Optional[QList[QPersistentModelIndex]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QPersistentModelIndex]()' is then passed on.
 
     hint : QAbstractItemModel.LayoutChangeHint
       Passed on as its number. May be left out, as in Qt: it is then
@@ -622,6 +631,9 @@ class AbstractItemModelHandler(QObject):
     #  void AbstractItemModelHandler::handleLayoutChanged(const
     #      QList<QPersistentModelIndex> &parents,
     #      QAbstractItemModel::LayoutChangeHint hint)
+    if parents is None:
+      from ..QtCore import QPersistentModelIndex
+      parents = QList[QPersistentModelIndex]()
     self.uglySide.call(
         'ritual_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI'
         '21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE',

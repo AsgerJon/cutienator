@@ -20,7 +20,7 @@ from ..QtCore import QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject
+  from ..QtCore import QByteArray, QMetaObject, QPoint, QSize
   from . import QImage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QImage = WAIT['QImage']
+  QPoint = WAIT['QPoint']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,10 +47,12 @@ class QPlatformSharedGraphicsCache(QObject):
   -----------
 
   Every function of Qt's QPlatformSharedGraphicsCache that has a ritual and
-  that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  that Python can call so far, 18 names in all: 'metaObject', 'tr',
   'beginRequestBatch', 'ensureCacheInitialized', 'requestItems',
   'insertItems', 'releaseItems', 'endRequestBatch', 'requestBatchStarted',
-  'itemsMissing', 'itemsInvalidated'. None can be made from Python: one comes
+  'textureIdForBuffer', 'referenceBuffer', 'dereferenceBuffer',
+  'sizeOfBuffer', 'eglImageForBuffer', 'itemsMissing', 'itemsAvailable',
+  'itemsInvalidated', 'itemsUpdated'. None can be made from Python: one comes
   out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -59,24 +62,6 @@ class QPlatformSharedGraphicsCache(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QPlatformSharedGraphicsCache::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-  - Qt's 'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-  - Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *bufferId)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const QByteArray
-    &cacheId, void *bufferId, const QList<quint32> &itemIds, const
-    QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
-    yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::itemsUpdated(const QByteArray
-    &cacheId, void *bufferId, const QList<quint32> &itemIds, const
-    QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -100,10 +85,8 @@ class QPlatformSharedGraphicsCache(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformSharedGraphicsCache that has no cute function
-    yet, '__init__', 'dereferenceBuffer', 'eglImageForBuffer',
-    'itemsAvailable', 'itemsUpdated', 'referenceBuffer', 'sizeOfBuffer',
-    'textureIdForBuffer', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformSharedGraphicsCache, each a class in
@@ -182,6 +165,11 @@ class QPlatformSharedGraphicsCache(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformSharedGraphicsCache'
+  #  The signals Qt declares in QPlatformSharedGraphicsCache, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'itemsMissing', 'itemsAvailable', 'itemsInvalidated', 'itemsUpdated',
+  )
 
   #  A C++ QPlatformSharedGraphicsCache Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -522,6 +510,151 @@ class QPlatformSharedGraphicsCache(QObject):
         'ritual_ZN28QPlatformSharedGraphicsCache15endRequestBatchEv',
     )
 
+  @overload(object)
+  def textureIdForBuffer(self, bufferId: object) -> int:
+    """
+    Calls Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
+    *bufferId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
+
+    Parameters
+    ----------
+
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  uint QPlatformSharedGraphicsCache::textureIdForBuffer(void *bufferId)
+    bufferId = self._memoryOf(bufferId, None, True)
+    return self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache18textureIdForBufferEPv',
+        bufferId[0],
+    )
+
+  @overload(object)
+  def referenceBuffer(self, bufferId: object) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
+    *bufferId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#referenceBuffer
+
+    Parameters
+    ----------
+
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QPlatformSharedGraphicsCache::referenceBuffer(void *bufferId)
+    bufferId = self._memoryOf(bufferId, None, True)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache15referenceBufferEPv',
+        bufferId[0],
+    )
+
+  @overload(object)
+  def dereferenceBuffer(self, bufferId: object) -> bool:
+    """
+    Calls Qt's 'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void
+    *bufferId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
+
+    Parameters
+    ----------
+
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QPlatformSharedGraphicsCache::dereferenceBuffer(void *bufferId)
+    bufferId = self._memoryOf(bufferId, None, True)
+    return self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache17dereferenceBufferEPv',
+        bufferId[0],
+    )
+
+  @overload(object)
+  def sizeOfBuffer(self, bufferId: object) -> QSize:
+    """
+    Calls Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void
+    *bufferId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#sizeOfBuffer
+
+    Parameters
+    ----------
+
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+    """
+    #  QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *bufferId)
+    bufferId = self._memoryOf(bufferId, None, True)
+    address = self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache12sizeOfBufferEPv',
+        bufferId[0],
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @overload(object)
+  def eglImageForBuffer(self, bufferId: object) -> Optional[int]:
+    """
+    Calls Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
+    *bufferId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
+
+    Parameters
+    ----------
+
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformSharedGraphicsCache::eglImageForBuffer(void *bufferId)
+    bufferId = self._memoryOf(bufferId, None, True)
+    return self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache17eglImageForBufferEPv',
+        bufferId[0],
+    )
+
   @overload(QByteArray, QList['quint32'])
   def itemsMissing(
       self,
@@ -553,6 +686,57 @@ class QPlatformSharedGraphicsCache(QObject):
         'ritual_ZN28QPlatformSharedGraphicsCache12itemsMissingERK10QByteArr'
         'ayRK5QListIjE',
         self._valueOf(cacheId), self._valueOf(itemIds),
+    )
+
+  @overload(QByteArray, object, QList['quint32'], QList[QPoint])
+  def itemsAvailable(
+      self,
+      cacheId: QByteArray,
+      bufferId: object,
+      itemIds: QList['quint32'],
+      positionsInBuffer: QList[QPoint],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const
+    QByteArray &cacheId, void *bufferId, const QList<quint32> &itemIds, const
+    QList<QPoint> &positionsInBuffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#itemsAvailable
+
+    Parameters
+    ----------
+
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    positionsInBuffer : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlatformSharedGraphicsCache::itemsAvailable(const QByteArray
+    #      &cacheId, void *bufferId, const QList<quint32> &itemIds, const
+    #      QList<QPoint> &positionsInBuffer)
+    bufferId = self._memoryOf(bufferId, None, True)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache14itemsAvailableERK10QByteA'
+        'rrayPvRK5QListIjERKS4_I6QPointE',
+        self._valueOf(cacheId), bufferId[0], self._valueOf(itemIds),
+        self._valueOf(positionsInBuffer),
     )
 
   @overload(QByteArray, QList['quint32'])
@@ -588,91 +772,53 @@ class QPlatformSharedGraphicsCache(QObject):
         self._valueOf(cacheId), self._valueOf(itemIds),
     )
 
-  @staticmethod
-  def dereferenceBuffer(*__, **_) -> Never:
+  @overload(QByteArray, object, QList['quint32'], QList[QPoint])
+  def itemsUpdated(
+      self,
+      cacheId: QByteArray,
+      bufferId: object,
+      itemIds: QList['quint32'],
+      positionsInBuffer: QList[QPoint],
+  ) -> None:
     """
-    Qt's 'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.dereferenceBuffer' has no cute "
-        "function yet. Qt's 'bool "
-        "QPlatformSharedGraphicsCache::dereferenceBuffer(void *bufferId)': "
-        "names 'void', which has no cute class yet.")
+    Calls Qt's 'void QPlatformSharedGraphicsCache::itemsUpdated(const
+    QByteArray &cacheId, void *bufferId, const QList<quint32> &itemIds, const
+    QList<QPoint> &positionsInBuffer)'.
 
-  @staticmethod
-  def eglImageForBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.eglImageForBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "*QPlatformSharedGraphicsCache::eglImageForBuffer(void *bufferId)': "
-        "names 'void', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#itemsUpdated
 
-  @staticmethod
-  def itemsAvailable(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const QByteArray
-    &cacheId, void *bufferId, const QList<quint32> &itemIds, const
-    QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.itemsAvailable' has no cute function "
-        "yet. Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const "
-        "QByteArray &cacheId, void *bufferId, const QList<quint32> "
-        "&itemIds, const QList<QPoint> &positionsInBuffer)': names 'void', "
-        "which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def itemsUpdated(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::itemsUpdated(const QByteArray
-    &cacheId, void *bufferId, const QList<quint32> &itemIds, const
-    QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.itemsUpdated' has no cute function "
-        "yet. Qt's 'void QPlatformSharedGraphicsCache::itemsUpdated(const "
-        "QByteArray &cacheId, void *bufferId, const QList<quint32> "
-        "&itemIds, const QList<QPoint> &positionsInBuffer)': names 'void', "
-        "which has no cute class yet.")
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
 
-  @staticmethod
-  def referenceBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.referenceBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QPlatformSharedGraphicsCache::referenceBuffer(void *bufferId)': "
-        "names 'void', which has no cute class yet.")
+    bufferId : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
 
-  @staticmethod
-  def sizeOfBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *bufferId)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.sizeOfBuffer' has no cute function "
-        "yet. Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void "
-        "*bufferId)': names 'void', which has no cute class yet.")
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
 
-  @staticmethod
-  def textureIdForBuffer(*__, **_) -> Never:
+    positionsInBuffer : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
-    *bufferId)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.textureIdForBuffer' has no cute "
-        "function yet. Qt's 'uint "
-        "QPlatformSharedGraphicsCache::textureIdForBuffer(void *bufferId)': "
-        "names 'void', which has no cute class yet.")
+    #  void QPlatformSharedGraphicsCache::itemsUpdated(const QByteArray
+    #      &cacheId, void *bufferId, const QList<quint32> &itemIds, const
+    #      QList<QPoint> &positionsInBuffer)
+    bufferId = self._memoryOf(bufferId, None, True)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache12itemsUpdatedERK10QByteArr'
+        'ayPvRK5QListIjERKS4_I6QPointE',
+        self._valueOf(cacheId), bufferId[0], self._valueOf(itemIds),
+        self._valueOf(positionsInBuffer),
+    )

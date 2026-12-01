@@ -1,0 +1,86 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphsscatter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN19QQuickGraphsScatter12ScatterModelC1Ev": ["address"],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel9dataItems": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel9dataItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel13seriesTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel13seriesTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel16highlightTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel16highlightTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel6series": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel7baseRef": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel7baseRef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel12selectionRef": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel12selectionRef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel10instancing": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel10instancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel18instancingRootItem": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel18instancingRootItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel18selectionIndicator": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel18selectionIndicator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12ScatterModel11splineModel": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter12ScatterModel11splineModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickGraphsScatter__ScatterModel_ptr": ["address"],
+    "ritual_list_add_QQuickGraphsScatter__ScatterModel_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickGraphsScatter__ScatterModel_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickGraphsScatter__ScatterModel_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickGraphsScatter__ScatterModel_ptr": [
+      "nothing", "address"
+    ]
+  }
+}

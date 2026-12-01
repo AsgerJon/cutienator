@@ -465,8 +465,8 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         self._valueOf(payload),
     )
 
-  @overload(list, list)
-  def append(self, begin: list, end: list) -> None:
+  @overload(object, object)
+  def append(self, begin: object, end: object) -> None:
     """
     Calls Qt's 'void Http2::FrameWriter::append(const uchar *begin, const
     uchar *end)'.
@@ -476,20 +476,25 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    begin : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    begin : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    end : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    end : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void Http2::FrameWriter::append(const uchar *begin, const uchar *end)
-    begin = (ctypes.c_ubyte * len(begin))(*begin)
-    end = (ctypes.c_ubyte * len(end))(*end)
+    begin = self._memoryOf(begin, ctypes.c_ubyte, False)
+    end = self._memoryOf(end, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN5Http211FrameWriter6appendEPKhS2_',
-        ctypes.addressof(begin), ctypes.addressof(end),
+        'ritual_ZN5Http211FrameWriter6appendEPKhS2_', begin[0], end[0],
     )
 
   @overload(QIODevice, int)
@@ -518,12 +523,12 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         self._addressOf(socket), sizeLimit,
     )
 
-  @overload(QIODevice, int, list, int)
+  @overload(QIODevice, int, object, int)
   def writeDATA(
       self,
       socket: QIODevice,
       sizeLimit: int,
-      src: list,
+      src: object,
       size: int,
   ) -> bool:
     """
@@ -542,19 +547,22 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     sizeLimit : int
       Passed on as it is.
 
-    src : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    src : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     size : int
       Passed on as it is.
     """
     #  bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
     #      sizeLimit, const uchar *src, quint32 size)
-    src = (ctypes.c_ubyte * len(src))(*src)
+    src = self._memoryOf(src, ctypes.c_ubyte, False)
     return self.uglySide.call(
         'ritual_ZN5Http211FrameWriter9writeDATAER9QIODevicejPKhj',
-        self._addressOf(socket), sizeLimit, ctypes.addressof(src), size,
+        self._addressOf(socket), sizeLimit, src[0], size,
     )
 
   def updatePayloadSize(self) -> None:

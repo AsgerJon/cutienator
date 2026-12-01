@@ -18,7 +18,7 @@ from ..QtCore import Qt
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QTimerEvent
   from ..QtGui import QKeyEvent, QWheelEvent
@@ -50,7 +50,7 @@ class QAbstractSlider(QWidget):
   -----------
 
   Every function of Qt's QAbstractSlider that has a ritual and that Python
-  can call so far, 40 names in all: 'metaObject', 'tr', 'orientation',
+  can call so far, 41 names in all: 'metaObject', 'tr', 'orientation',
   'setMinimum', 'minimum', 'setMaximum', 'maximum', 'setSingleStep',
   'singleStep', 'setPageStep', 'pageStep', 'setTracking', 'hasTracking',
   'setSliderDown', 'isSliderDown', 'setSliderPosition', 'sliderPosition',
@@ -58,9 +58,9 @@ class QAbstractSlider(QWidget):
   'invertedControls', 'value', 'triggerAction', 'setValue', 'setOrientation',
   'setRange', 'valueChanged', 'sliderPressed', 'sliderMoved',
   'sliderReleased', 'rangeChanged', 'actionTriggered', 'event',
-  'setRepeatAction', 'repeatAction', 'keyPressEvent', 'timerEvent',
-  'wheelEvent', 'changeEvent', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setRepeatAction', 'repeatAction', 'sliderChange', 'keyPressEvent',
+  'timerEvent', 'wheelEvent', 'changeEvent', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +71,6 @@ class QAbstractSlider(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSlider::~QAbstractSlider()': the destructor: Python never
     removes a C++ QAbstractSlider.
-  - Qt's 'void QAbstractSlider::sliderChange(SliderChange change)': names the
-    enum 'QAbstractSlider::SliderChange', whose class cannot be named here.
   - Qt's 'const QAbstractSliderPrivate *QAbstractSlider::d_func() const':
     takes in Python what 'QAbstractSliderPrivate *QAbstractSlider::d_func()'
     takes.
@@ -96,9 +94,6 @@ class QAbstractSlider(QWidget):
   - Qt tells when it has removed the C++ QAbstractSlider. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractSlider that has no cute function yet,
-    'sliderChange', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractSlider, each a class in here as in
@@ -118,6 +113,17 @@ class QAbstractSlider(QWidget):
     SliderToMinimum = Kee[int](5)
     SliderToMaximum = Kee[int](6)
     SliderMove = Kee[int](7)
+
+  class SliderChange(CuteNum):
+    """
+    The enum 'QAbstractSlider::SliderChange' of Qt, with the 4 names Qt gives
+    in it.
+    """
+
+    SliderRangeChange = Kee[int](0)
+    SliderOrientationChange = Kee[int](1)
+    SliderStepsChange = Kee[int](2)
+    SliderValueChange = Kee[int](3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +179,12 @@ class QAbstractSlider(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSlider'
+  #  The signals Qt declares in QAbstractSlider, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'valueChanged', 'sliderPressed', 'sliderMoved', 'sliderReleased',
+      'rangeChanged', 'actionTriggered',
+  )
 
   #  What C++ makes a QAbstractSlider of, unasked, where a QAbstractSlider is
   #  taken: the one argument of each constructor Qt does not declare
@@ -186,12 +198,16 @@ class QAbstractSlider(QWidget):
   __take_ritual__ = 'ritual_take_QAbstractSlider'
 
   #  The functions Qt calls itself that QAbstractSlider is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'sliderChange': (
-          'void QAbstractSlider::sliderChange(SliderChange)',
+          ('_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtWidgets:QAbstractSlider.SliderChange'),
+           )),
       ),
   }
 
@@ -829,6 +845,26 @@ class QAbstractSlider(QWidget):
       ritual = 'ritual_own_ZN15QAbstractSlider5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  @overload(SliderChange)
+  def sliderChange(self, change: SliderChange) -> None:
+    """
+    Calls Qt's 'void QAbstractSlider::sliderChange(SliderChange change)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractslider.html#sliderChange
+
+    Parameters
+    ----------
+
+    change : SliderChange
+      Passed on as its number.
+    """
+    #  void QAbstractSlider::sliderChange(SliderChange change)
+    ritual = 'ritual_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE')
+    self.uglySide.call(ritual, change.value)
+
   @overload(QKeyEvent)
   @overload(NoneType)
   def keyPressEvent(self, ev: Optional[QKeyEvent]) -> None:
@@ -930,15 +966,3 @@ class QAbstractSlider(QWidget):
     address = self.uglySide.call('ritual_ZN15QAbstractSlider6d_funcEv')
     from . import QAbstractSliderPrivate
     return QAbstractSliderPrivate._cuteAt(address)
-
-  @staticmethod
-  def sliderChange(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractSlider::sliderChange(SliderChange change)': names the
-    enum 'QAbstractSlider::SliderChange', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractSlider.sliderChange' has no cute function yet. Qt's "
-        "'void QAbstractSlider::sliderChange(SliderChange change)': names "
-        "the enum 'QAbstractSlider::SliderChange', whose class cannot be "
-        "named here.")

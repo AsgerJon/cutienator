@@ -52,8 +52,8 @@ class QQuick3DQuaternionAnimation(QQuickPropertyAnimation):
   -----------
 
   Every function of Qt's QQuick3DQuaternionAnimation that has a ritual and
-  that Python can call so far, 27 names in all: 'metaObject', 'tr', 'from_',
-  'setFrom', 'to', 'setTo', 'type', 'setType', 'fromXRotation',
+  that Python can call so far, 28 names in all: 'metaObject', 'tr', 'd_func',
+  'from_', 'setFrom', 'to', 'setTo', 'type', 'setType', 'fromXRotation',
   'setFromXRotation', 'fromYRotation', 'setFromYRotation', 'fromZRotation',
   'setFromZRotation', 'toXRotation', 'setToXRotation', 'toYRotation',
   'setToYRotation', 'toZRotation', 'setToZRotation', 'typeChanged',
@@ -68,12 +68,10 @@ class QQuick3DQuaternionAnimation(QQuickPropertyAnimation):
     one of Qt's own inner workings.
   - Qt's 'int QQuick3DQuaternionAnimation::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuick3DQuaternionAnimationPrivate
-    *QQuick3DQuaternionAnimation::d_func()': gives
-    'QQuick3DQuaternionAnimationPrivate', which has no cute class yet.
   - Qt's 'const QQuick3DQuaternionAnimationPrivate
-    *QQuick3DQuaternionAnimation::d_func() const': gives
-    'QQuick3DQuaternionAnimationPrivate', which has no cute class yet.
+    *QQuick3DQuaternionAnimation::d_func() const': takes in Python what
+    'QQuick3DQuaternionAnimationPrivate
+    *QQuick3DQuaternionAnimation::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -165,6 +163,13 @@ class QQuick3DQuaternionAnimation(QQuickPropertyAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DQuaternionAnimation'
+  #  The signals Qt declares in QQuick3DQuaternionAnimation, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'typeChanged', 'fromXRotationChanged', 'fromYRotationChanged',
+      'fromZRotationChanged', 'toXRotationChanged', 'toYRotationChanged',
+      'toZRotationChanged',
+  )
 
   #  What C++ makes a QQuick3DQuaternionAnimation of, unasked, where a
   #  QQuick3DQuaternionAnimation is taken: the one argument of each
@@ -582,6 +587,27 @@ class QQuick3DQuaternionAnimation(QQuickPropertyAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuick3DQuaternionAnimationPrivate
+    *QQuick3DQuaternionAnimation::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dquaternionanimation.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuick3DQuaternionAnimationPrivate *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QQuick3DQuaternionAnimationPrivate
+    #      *QQuick3DQuaternionAnimation::d_func()
+    return self.uglySide.call(
+        'ritual_ZN27QQuick3DQuaternionAnimation6d_funcEv',
+    )
 
   @overload(Type)
   def typeChanged(self, type: Type) -> None:

@@ -23,14 +23,14 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QDateTime
+  from . import QHttpHeaders
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QHttpHeaders = WAIT['QHttpHeaders']
 
 
 class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
@@ -46,10 +46,11 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHstsHeaderParser that has a ritual and that Python
-  can call so far, 3 names in all: 'expirationDate', 'includeSubDomains',
-  'processDirective'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QHstsHeaderParser that Python can read are
-  attributes, 7 in all: 'header', 'token', 'expiry', 'tokenPos',
+  can call so far, 7 names in all: 'parse', 'expirationDate',
+  'includeSubDomains', 'parseSTSHeader', 'parseDirective',
+  'processDirective', 'nextToken'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QHstsHeaderParser that Python can read
+  are attributes, 7 in all: 'header', 'token', 'expiry', 'tokenPos',
   'maxAgeFound', 'maxAge', 'subDomainsFound'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -57,13 +58,6 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QHstsHeaderParser::~QHstsHeaderParser()': the destructor: Python
     removes its C++ QHstsHeaderParser by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  4 of the 10 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QHstsHeaderParser.
 
   What to expect
   --------------
@@ -77,9 +71,6 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHstsHeaderParser back gives a copy the ritual made
     for Python, in a new cute QHstsHeaderParser.
-  - Each name of Qt's QHstsHeaderParser that has no cute function yet,
-    'nextToken', 'parse', 'parseDirective', 'parseSTSHeader', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,6 +391,50 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QHttpHeaders)
+  def parse(self, headers: QHttpHeaders) -> bool:
+    """
+    Calls Qt's 'bool QHstsHeaderParser::parse(const QHttpHeaders &headers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhstsheaderparser.html#parse
+
+    Parameters
+    ----------
+
+    headers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+    """
+    #  bool QHstsHeaderParser::parse(const QHttpHeaders &headers)
+    return self.uglySide.call(
+        'ritual_ZN17QHstsHeaderParser5parseERK12QHttpHeaders',
+        self._valueOf(headers),
+    )
+
+  def parseSTSHeader(self) -> bool:
+    """
+    Calls Qt's 'bool QHstsHeaderParser::parseSTSHeader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhstsheaderparser.html#parseSTSHeader
+    """
+    #  bool QHstsHeaderParser::parseSTSHeader()
+    return self.uglySide.call(
+        'ritual_ZN17QHstsHeaderParser14parseSTSHeaderEv',
+    )
+
+  def parseDirective(self) -> bool:
+    """
+    Calls Qt's 'bool QHstsHeaderParser::parseDirective()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhstsheaderparser.html#parseDirective
+    """
+    #  bool QHstsHeaderParser::parseDirective()
+    return self.uglySide.call(
+        'ritual_ZN17QHstsHeaderParser14parseDirectiveEv',
+    )
+
   @overload(QByteArray, QByteArray)
   def processDirective(self, name: QByteArray, value: QByteArray) -> bool:
     """
@@ -427,56 +462,11 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
         self._valueOf(name), self._valueOf(value),
     )
 
-  @staticmethod
-  def nextToken(*__, **_) -> Never:
+  def nextToken(self) -> bool:
     """
-    Qt's 'bool QHstsHeaderParser::nextToken()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'isTOKEN'.
-    """
-    raise NotImplementedError(
-        "'QHstsHeaderParser.nextToken' has no cute function yet. Qt's 'bool "
-        "QHstsHeaderParser::nextToken()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'isTOKEN'.")
+    Calls Qt's 'bool QHstsHeaderParser::nextToken()'.
 
-  @staticmethod
-  def parse(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qhstsheaderparser.html#nextToken
     """
-    Qt's 'bool QHstsHeaderParser::parse(const QHttpHeaders &headers)': leans
-    on 'QHstsHeaderParser::parseDirective()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHstsHeaderParser.parse' has no cute function yet. Qt's 'bool "
-        "QHstsHeaderParser::parse(const QHttpHeaders &headers)': leans on "
-        "'QHstsHeaderParser::parseDirective()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def parseDirective(*__, **_) -> Never:
-    """
-    Qt's 'bool QHstsHeaderParser::parseDirective()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'isTOKEN'.
-    """
-    raise NotImplementedError(
-        "'QHstsHeaderParser.parseDirective' has no cute function yet. Qt's "
-        "'bool QHstsHeaderParser::parseDirective()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'isTOKEN'.")
-
-  @staticmethod
-  def parseSTSHeader(*__, **_) -> Never:
-    """
-    Qt's 'bool QHstsHeaderParser::parseSTSHeader()': leans on
-    'QHstsHeaderParser::parseDirective()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHstsHeaderParser.parseSTSHeader' has no cute function yet. Qt's "
-        "'bool QHstsHeaderParser::parseSTSHeader()': leans on "
-        "'QHstsHeaderParser::parseDirective()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  bool QHstsHeaderParser::nextToken()
+    return self.uglySide.call('ritual_ZN17QHstsHeaderParser9nextTokenEv')

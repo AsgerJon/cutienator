@@ -160,6 +160,12 @@ class QScatterSeries(QXYSeries):
   __qt_class__ = 'QScatterSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QScatterSeries, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'colorChanged', 'borderColorChanged', 'markerShapeChanged',
+      'markerSizeChanged',
+  )
 
   #  A C++ QScatterSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -56,9 +56,10 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   Every function of Qt's QNetworkRequestFactoryPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'newRequest'. It can be made
   from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QNetworkRequestFactoryPrivate that Python can read are attributes, 8 in
+  QNetworkRequestFactoryPrivate that Python can read are attributes, 9 in
   all: 'sslConfig', 'baseUrl', 'headers', 'bearerToken', 'userName',
-  'password', 'queryParameters', 'priority'; see the section 'NAMESPACE'.
+  'password', 'queryParameters', 'priority', 'transferTimeout'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,9 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   - Qt's 'QNetworkRequestFactoryPrivate::~QNetworkRequestFactoryPrivate()':
     the destructor: Python removes its C++ QNetworkRequestFactoryPrivate by
     it, and has no other use for it.
-  - Qt's 'reads the data member std::chrono::milliseconds
-    QNetworkRequestFactoryPrivate::transferTimeout': gives a type Python has
-    no way to take yet.
+  - Qt's 'writes the data member std::chrono::milliseconds
+    QNetworkRequestFactoryPrivate::transferTimeout': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -128,6 +129,7 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   password = Field()
   queryParameters = Field()
   priority = Field()
+  transferTimeout = Field()
 
   #  Virtual Variables
 
@@ -249,6 +251,18 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     return QNetworkRequest.Priority(self.uglySide.call(
         'ritual_get_29QNetworkRequestFactoryPrivate8priority',
     ))
+
+  @transferTimeout.GET
+  def _getTransferTimeout(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::milliseconds
+    QNetworkRequestFactoryPrivate::transferTimeout'.
+    """
+    #  reads the data member std::chrono::milliseconds
+    #      QNetworkRequestFactoryPrivate::transferTimeout
+    return self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate15transferTimeout',
+    )
 
   @overload(QUrl)
   def newRequest(self, url: QUrl) -> QNetworkRequest:

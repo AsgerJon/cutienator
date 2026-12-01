@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QSurfaceFormat
-  from . import QQuickPaintedItem, QSGGlyphNode, QSGImageNode
+  from . import QQuickPaintedItem, QQuickWindow, QSGGlyphNode, QSGImageNode
   from . import QSGInternalImageNode, QSGInternalRectangleNode, QSGLayer
   from . import QSGNinePatchNode, QSGPainterNode, QSGRectangleNode
   from . import QSGRenderContext, QSGSpriteNode
@@ -33,6 +33,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQuickPaintedItem = WAIT['QQuickPaintedItem']
+  QQuickWindow = WAIT['QQuickWindow']
   QSGRenderContext = WAIT['QSGRenderContext']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,14 +55,15 @@ class QSGSoftwareContext(QSGContext, QSGRendererInterface):
   -----------
 
   Every function of Qt's QSGSoftwareContext that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'createRenderContext',
+  can call so far, 19 names in all: 'metaObject', 'createRenderContext',
   'createInternalRectangleNode', 'createInternalImageNode',
   'createPainterNode', 'createGlyphNode', 'createLayer',
   'defaultSurfaceFormat', 'rendererInterface', 'createRectangleNode',
   'createImageNode', 'createNinePatchNode', 'createSpriteNode',
   'processTextRenderType', 'graphicsApi', 'shaderType',
-  'shaderCompilationType', 'shaderSourceType'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'shaderCompilationType', 'shaderSourceType', 'getResource'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +72,6 @@ class QSGSoftwareContext(QSGContext, QSGRendererInterface):
     own inner workings.
   - Qt's 'int QSGSoftwareContext::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void *QSGSoftwareContext::getResource(QQuickWindow *window,
-    Resource resource) const': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -264,6 +264,50 @@ class QSGSoftwareContext(QSGContext, QSGRendererInterface):
       ritual = 'ritual_own_ZNK18QSGSoftwareContext16shaderSourceTypeEv'
     return QSGRendererInterface.ShaderSourceTypes(self.uglySide.call(ritual))
 
+  @overload(QQuickWindow, QSGRendererInterface.Resource)
+  @overload(NoneType, QSGRendererInterface.Resource)
+  def getResource(
+      self,
+      window: Optional[QQuickWindow],
+      resource: QSGRendererInterface.Resource,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGSoftwareContext::getResource(QQuickWindow *window,
+    Resource resource) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgsoftwarecontext.html#getResource
+
+    Parameters
+    ----------
+
+    window : Optional[QQuickWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resource : QSGRendererInterface.Resource
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGSoftwareContext::getResource(QQuickWindow *window, Resource
+    #      resource) const
+    ritual = (
+        'ritual_ZNK18QSGSoftwareContext11getResourceEP12QQuickWindowN20QSGR'
+        'endererInterface8ResourceE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QSGSoftwareContext11getResourceEP12QQuickWindowN'
+          '20QSGRendererInterface8ResourceE')
+    return self.uglySide.call(
+        ritual, self._addressOf(window), resource.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,9 +399,11 @@ class QSGSoftwareContext(QSGContext, QSGRendererInterface):
     """
     #  QSGInternalRectangleNode
     #      *QSGSoftwareContext::createInternalRectangleNode()
-    address = self.uglySide.call(
-        'ritual_ZN18QSGSoftwareContext27createInternalRectangleNodeEv',
-    )
+    ritual = 'ritual_ZN18QSGSoftwareContext27createInternalRectangleNodeEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QSGSoftwareContext27createInternalRectangleNodeEv')
+    address = self.uglySide.call(ritual)
     from . import QSGInternalRectangleNode
     return QSGInternalRectangleNode._cuteAt(address)
 

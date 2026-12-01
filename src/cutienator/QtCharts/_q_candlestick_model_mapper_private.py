@@ -158,6 +158,12 @@ class QCandlestickModelMapperPrivate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCandlestickModelMapperPrivate'
+  #  The signals Qt declares in QCandlestickModelMapperPrivate, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'timestampChanged', 'openChanged', 'highChanged', 'lowChanged',
+      'closeChanged', 'firstSetSectionChanged', 'lastSetSectionChanged',
+  )
 
   #  Fallback Variables
 

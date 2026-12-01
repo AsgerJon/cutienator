@@ -787,6 +787,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlProfiler'
+  #  The signals Qt declares in QQmlProfiler, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('dataReady',)
 
   #  Qt's QQmlProfiler is built on more than one class. The part of a C++
   #  QQmlProfiler that belongs to a class after the first begins somewhere

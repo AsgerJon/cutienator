@@ -148,6 +148,12 @@ class QAxisAccumulator(Qt3DCore.QComponent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAxisAccumulator'
+  #  The signals Qt declares in Qt3DInput::QAxisAccumulator, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceAxisChanged', 'sourceAxisTypeChanged', 'valueChanged',
+      'velocityChanged', 'scaleChanged',
+  )
 
   #  What C++ makes a Qt3DInput::QAxisAccumulator of, unasked, where a
   #  Qt3DInput::QAxisAccumulator is taken: the one argument of each

@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QObject
 else:
@@ -51,17 +51,13 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickDesignerSupportMetaInfo that has a ritual and
-  that Python can call so far, 2 names in all: 'isSubclassOf',
-  'registerMockupObject'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  that Python can call so far, 3 names in all: 'isSubclassOf',
+  'registerNotifyPropertyChangeCallBack', 'registerMockupObject'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QQuickDesignerSupportMetaInfo::registerNotifyPropertyChangeCallBack(void
-    (*)(QObject *, const QQuickDesignerSupport::PropertyName &) callback)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QQuickDesignerSupportMetaInfo::~QQuickDesignerSupportMetaInfo()':
     the destructor: Python removes its C++ QQuickDesignerSupportMetaInfo by
     it, and has no other use for it.
@@ -78,9 +74,6 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickDesignerSupportMetaInfo back gives a copy the
     ritual made for Python, in a new cute QQuickDesignerSupportMetaInfo.
-  - Each name of Qt's QQuickDesignerSupportMetaInfo that has no cute function
-    yet, 'registerNotifyPropertyChangeCallBack', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +112,36 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
         '10QByteArray',
         CuteMixin._addressOf(object, 'QObject'),
         CuteMixin._valueOf(superTypeName),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def registerNotifyPropertyChangeCallBack(callback: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickDesignerSupportMetaInfo::registerNotifyPropertyChangeCallBack(void
+    (*)(QObject *, const QQuickDesignerSupport::PropertyName &) callback)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportmetainfo.html
+
+    Parameters
+    ----------
+
+    callback : Optional[int]
+      The address of a 'void (*)(QObject *, const
+      QQuickDesignerSupport::PropertyName &)', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QQuickDesignerSupportMetaInfo::
+    #      registerNotifyPropertyChangeCallBack(void (*)(QObject *, const
+    #      QQuickDesignerSupport::PropertyName &) callback)
+    Rituals.call(
+        'ritual_ZN29QQuickDesignerSupportMetaInfo36registerNotifyPropertyCh'
+        'angeCallBackEPFvP7QObjectRK10QByteArrayE',
+        callback,
     )
 
   @staticmethod
@@ -275,18 +298,3 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def registerNotifyPropertyChangeCallBack(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickDesignerSupportMetaInfo::registerNotifyPropertyChangeCallBack(void
-    (*)(QObject *, const QQuickDesignerSupport::PropertyName &) callback)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickDesignerSupportMetaInfo.registerNotifyPropertyChangeCallBack"
-        "' has no cute function yet. Qt's 'void "
-        "QQuickDesignerSupportMetaInfo::registerNotifyPropertyChangeCallBack"
-        "(void (*)(QObject *, const QQuickDesignerSupport::PropertyName &) "
-        "callback)': takes a type Python has no way to hand over yet.")

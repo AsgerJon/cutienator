@@ -202,6 +202,12 @@ class QPdfDocument(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfDocument'
+  #  The signals Qt declares in QPdfDocument, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'passwordChanged', 'passwordRequired', 'statusChanged',
+      'pageCountChanged', 'pageModelChanged',
+  )
 
   #  A C++ QPdfDocument Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

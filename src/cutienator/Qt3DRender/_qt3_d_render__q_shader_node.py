@@ -26,6 +26,8 @@ from ..QtCore import QHash, QList, QStringList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QUuid, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -274,11 +276,13 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    @overload(QByteArray)
     @overload(QByteArray, QList[QByteArray])
     def __init__(
         self,
-        substitution: QByteArray,
-        headerSnippets: QList[QByteArray],
+        substitution: Optional[QByteArray] = None,
+        headerSnippets: Optional[QList[QByteArray]] = None,
     ) -> None:
       """
       Notes what was given, for Qt's
@@ -292,17 +296,25 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      substitution : QByteArray
+      substitution : Optional[QByteArray]
         Passed on as a value: Qt reads the C++ QByteArray, which stays
-        Python's own.
+        Python's own. May be left out, as in Qt: a new 'QByteArray()' is then
+        passed on.
 
-      headerSnippets : QList[QByteArray]
+      headerSnippets : Optional[QList[QByteArray]]
         Passed on as a list of Qt: Qt reads the C++ list, which stays
         Python's own. A list or tuple of Python is made into one first, and
-        refused when an element does not fit.
+        refused when an element does not fit. May be left out, as in Qt: a
+        new 'QList[QByteArray]()' is then passed on.
       """
       #  Qt3DRender::QShaderNode::Rule::Rule(const QByteArray &substitution,
       #      const QByteArrayList &headerSnippets)
+      if substitution is None:
+        from ..QtCore import QByteArray
+        substitution = QByteArray()
+      if headerSnippets is None:
+        from ..QtCore import QByteArray
+        headerSnippets = QList[QByteArray]()
       self._noteCreation(QShaderNode.Rule, lambda: Rituals.call(
           'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERK10QByteArrayRK5QList'
           'IS2_E',

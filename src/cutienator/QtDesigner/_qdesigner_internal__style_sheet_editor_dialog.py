@@ -65,9 +65,10 @@ class StyleSheetEditorDialog(QDialog):
   'buttonBox', 'setOkButtonEnabled', 'insertCssProperty'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::StyleSheetEditorDialog that Python can read are
-  attributes, 9 in all: 'm_buttonBox', 'm_editor', 'm_validityLabel',
-  'm_core', 'm_addResourceAction', 'm_addGradientAction', 'm_addColorAction',
-  'm_addFontAction', 'm_findAction'; see the section 'NAMESPACE'.
+  attributes, 10 in all: 'm_buttonBox', 'm_editor', 'm_findWidget',
+  'm_validityLabel', 'm_core', 'm_addResourceAction', 'm_addGradientAction',
+  'm_addColorAction', 'm_addFontAction', 'm_findAction'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +82,9 @@ class StyleSheetEditorDialog(QDialog):
     'qdesigner_internal::StyleSheetEditorDialog::~StyleSheetEditorDialog()':
     the destructor: Python never removes a C++
     qdesigner_internal::StyleSheetEditorDialog.
-  - Qt's 'reads the data member TextEditFindWidget *
-    qdesigner_internal::StyleSheetEditorDialog::m_findWidget': gives
-    'TextEditFindWidget', which has no cute class yet.
+  - Qt's 'writes the data member TextEditFindWidget *
+    qdesigner_internal::StyleSheetEditorDialog::m_findWidget': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -220,6 +221,7 @@ class StyleSheetEditorDialog(QDialog):
   #  refused.
   m_buttonBox = Field()
   m_editor = Field()
+  m_findWidget = Field()
   m_validityLabel = Field()
   m_core = Field()
   m_addResourceAction = Field()
@@ -261,6 +263,19 @@ class StyleSheetEditorDialog(QDialog):
         'ritual_get_18qdesigner_internal22StyleSheetEditorDialog8m_editor',
     )
     return qdesigner_internal.StyleSheetEditor._cuteAt(address)
+
+  @m_findWidget.GET
+  def _getM_findWidget(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'TextEditFindWidget *
+    qdesigner_internal::StyleSheetEditorDialog::m_findWidget'.
+    """
+    #  reads the data member TextEditFindWidget *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_findWidget
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog12m_findWid'
+        'get',
+    )
 
   @m_validityLabel.GET
   def _getM_validityLabel(self) -> Optional[QLabel]:

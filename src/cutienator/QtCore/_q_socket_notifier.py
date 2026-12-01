@@ -44,9 +44,10 @@ class QSocketNotifier(QObject):
   -----------
 
   Every function of Qt's QSocketNotifier that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'setSocket',
-  'socket', 'type', 'isValid', 'isEnabled', 'setEnabled', 'activated',
-  'event'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
+  'setSocket', 'socket', 'type', 'isValid', 'isEnabled', 'setEnabled',
+  'activated', 'event'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +56,9 @@ class QSocketNotifier(QObject):
     own inner workings.
   - Qt's 'int QSocketNotifier::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QSocketNotifierPrivate *QSocketNotifier::d_func()': gives
-    'QSocketNotifierPrivate', which has no cute class yet.
   - Qt's 'const QSocketNotifierPrivate *QSocketNotifier::d_func() const':
-    gives 'QSocketNotifierPrivate', which has no cute class yet.
+    takes in Python what 'QSocketNotifierPrivate *QSocketNotifier::d_func()'
+    takes.
   - Qt's 'QSocketNotifier::~QSocketNotifier()': the destructor: Python never
     removes a C++ QSocketNotifier.
 
@@ -149,6 +149,9 @@ class QSocketNotifier(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSocketNotifier'
+  #  The signals Qt declares in QSocketNotifier, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('activated',)
 
   #  A C++ QSocketNotifier Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -360,6 +363,22 @@ class QSocketNotifier(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSocketNotifierPrivate *QSocketNotifier::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsocketnotifier.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSocketNotifierPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QSocketNotifierPrivate *QSocketNotifier::d_func()
+    return self.uglySide.call('ritual_ZN15QSocketNotifier6d_funcEv')
 
   @overload(QSocketDescriptor, Type)
   def activated(

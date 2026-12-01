@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,48 +54,54 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   'glGetQueryObjectiv', 'glGetQueryiv', 'glEndQuery', 'glBeginQuery',
   'glIsQuery', 'glDeleteQueries', 'glGenQueries', 'glGetInteger64v',
   'glGetQueryObjectui64v', 'glGetQueryObjecti64v', 'glQueryCounter'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOpenGLQueryHelper that Python can read are attributes, 12 in all:
+  'GetQueryObjectuiv', 'GetQueryObjectiv', 'GetQueryiv', 'EndQuery',
+  'BeginQuery', 'IsQuery', 'DeleteQueries', 'GenQueries', 'GetInteger64v',
+  'GetQueryObjectui64v', 'GetQueryObjecti64v', 'QueryCounter'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLQueryHelper::~QOpenGLQueryHelper()': the destructor: Python
     removes its C++ QOpenGLQueryHelper by it, and has no other use for it.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLuint *)
-    QOpenGLQueryHelper::GetQueryObjectuiv': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint *)
-    QOpenGLQueryHelper::GetQueryObjectiv': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
-    QOpenGLQueryHelper::GetQueryiv': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member void (*)(GLenum)
-    QOpenGLQueryHelper::EndQuery': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLuint)
-    QOpenGLQueryHelper::BeginQuery': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member GLboolean (*)(GLuint)
-    QOpenGLQueryHelper::IsQuery': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member void (*)(GLsizei, const GLuint *)
-    QOpenGLQueryHelper::DeleteQueries': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void (*)(GLsizei, GLuint *)
-    QOpenGLQueryHelper::GenQueries': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLint64 *)
-    QOpenGLQueryHelper::GetInteger64v': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLuint64 *)
-    QOpenGLQueryHelper::GetQueryObjectui64v': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint64 *)
-    QOpenGLQueryHelper::GetQueryObjecti64v': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member void (*)(GLuint, GLenum)
-    QOpenGLQueryHelper::QueryCounter': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum, GLuint *)
+    QOpenGLQueryHelper::GetQueryObjectuiv': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum, GLint *)
+    QOpenGLQueryHelper::GetQueryObjectiv': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint *)
+    QOpenGLQueryHelper::GetQueryiv': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum)
+    QOpenGLQueryHelper::EndQuery': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLuint)
+    QOpenGLQueryHelper::BeginQuery': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member GLboolean (*)(GLuint)
+    QOpenGLQueryHelper::IsQuery': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member void (*)(GLsizei, const GLuint *)
+    QOpenGLQueryHelper::DeleteQueries': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLsizei, GLuint *)
+    QOpenGLQueryHelper::GenQueries': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLint64 *)
+    QOpenGLQueryHelper::GetInteger64v': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum, GLuint64 *)
+    QOpenGLQueryHelper::GetQueryObjectui64v': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum, GLint64 *)
+    QOpenGLQueryHelper::GetQueryObjecti64v': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLuint, GLenum)
+    QOpenGLQueryHelper::QueryCounter': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -138,12 +145,161 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLQueryHelper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  GetQueryObjectuiv = Field()
+  GetQueryObjectiv = Field()
+  GetQueryiv = Field()
+  EndQuery = Field()
+  BeginQuery = Field()
+  IsQuery = Field()
+  DeleteQueries = Field()
+  GenQueries = Field()
+  GetInteger64v = Field()
+  GetQueryObjectui64v = Field()
+  GetQueryObjecti64v = Field()
+  QueryCounter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @GetQueryObjectuiv.GET
+  def _getGetQueryObjectuiv(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum, GLuint *)
+    QOpenGLQueryHelper::GetQueryObjectuiv'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum, GLuint *)
+    #      QOpenGLQueryHelper::GetQueryObjectuiv
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper17GetQueryObjectuiv',
+    )
+
+  @GetQueryObjectiv.GET
+  def _getGetQueryObjectiv(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum, GLint *)
+    QOpenGLQueryHelper::GetQueryObjectiv'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum, GLint *)
+    #      QOpenGLQueryHelper::GetQueryObjectiv
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper16GetQueryObjectiv',
+    )
+
+  @GetQueryiv.GET
+  def _getGetQueryiv(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLenum, GLint *)
+    QOpenGLQueryHelper::GetQueryiv'.
+    """
+    #  reads the data member void (*)(GLenum, GLenum, GLint *)
+    #      QOpenGLQueryHelper::GetQueryiv
+    return self.uglySide.call('ritual_get_18QOpenGLQueryHelper10GetQueryiv')
+
+  @EndQuery.GET
+  def _getEndQuery(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum) QOpenGLQueryHelper::EndQuery'.
+    """
+    #  reads the data member void (*)(GLenum) QOpenGLQueryHelper::EndQuery
+    return self.uglySide.call('ritual_get_18QOpenGLQueryHelper8EndQuery')
+
+  @BeginQuery.GET
+  def _getBeginQuery(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLuint)
+    QOpenGLQueryHelper::BeginQuery'.
+    """
+    #  reads the data member void (*)(GLenum, GLuint)
+    #      QOpenGLQueryHelper::BeginQuery
+    return self.uglySide.call('ritual_get_18QOpenGLQueryHelper10BeginQuery')
+
+  @IsQuery.GET
+  def _getIsQuery(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'GLboolean (*)(GLuint)
+    QOpenGLQueryHelper::IsQuery'.
+    """
+    #  reads the data member GLboolean (*)(GLuint)
+    #      QOpenGLQueryHelper::IsQuery
+    return self.uglySide.call('ritual_get_18QOpenGLQueryHelper7IsQuery')
+
+  @DeleteQueries.GET
+  def _getDeleteQueries(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLsizei, const GLuint *)
+    QOpenGLQueryHelper::DeleteQueries'.
+    """
+    #  reads the data member void (*)(GLsizei, const GLuint *)
+    #      QOpenGLQueryHelper::DeleteQueries
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper13DeleteQueries',
+    )
+
+  @GenQueries.GET
+  def _getGenQueries(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLsizei, GLuint *)
+    QOpenGLQueryHelper::GenQueries'.
+    """
+    #  reads the data member void (*)(GLsizei, GLuint *)
+    #      QOpenGLQueryHelper::GenQueries
+    return self.uglySide.call('ritual_get_18QOpenGLQueryHelper10GenQueries')
+
+  @GetInteger64v.GET
+  def _getGetInteger64v(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLint64 *)
+    QOpenGLQueryHelper::GetInteger64v'.
+    """
+    #  reads the data member void (*)(GLenum, GLint64 *)
+    #      QOpenGLQueryHelper::GetInteger64v
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper13GetInteger64v',
+    )
+
+  @GetQueryObjectui64v.GET
+  def _getGetQueryObjectui64v(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum, GLuint64 *)
+    QOpenGLQueryHelper::GetQueryObjectui64v'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum, GLuint64 *)
+    #      QOpenGLQueryHelper::GetQueryObjectui64v
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper19GetQueryObjectui64v',
+    )
+
+  @GetQueryObjecti64v.GET
+  def _getGetQueryObjecti64v(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum, GLint64 *)
+    QOpenGLQueryHelper::GetQueryObjecti64v'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum, GLint64 *)
+    #      QOpenGLQueryHelper::GetQueryObjecti64v
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper18GetQueryObjecti64v',
+    )
+
+  @QueryCounter.GET
+  def _getQueryCounter(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLuint, GLenum)
+    QOpenGLQueryHelper::QueryCounter'.
+    """
+    #  reads the data member void (*)(GLuint, GLenum)
+    #      QOpenGLQueryHelper::QueryCounter
+    return self.uglySide.call(
+        'ritual_get_18QOpenGLQueryHelper12QueryCounter',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,8 +552,8 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QOpenGLQueryHelper9glIsQueryEj', id,
     )
 
-  @overload(int, list)
-  def glDeleteQueries(self, n: int, ids: list) -> None:
+  @overload(int, object)
+  def glDeleteQueries(self, n: int, ids: object) -> None:
     """
     Calls Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const
     GLuint *ids)'.
@@ -411,15 +567,17 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
     n : int
       Passed on as it is.
 
-    ids : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    ids : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const GLuint *ids)
-    ids = (ctypes.c_uint * len(ids))(*ids)
+    ids = self._memoryOf(ids, ctypes.c_uint, False)
     self.uglySide.call(
-        'ritual_ZN18QOpenGLQueryHelper15glDeleteQueriesEiPKj',
-        n, ctypes.addressof(ids),
+        'ritual_ZN18QOpenGLQueryHelper15glDeleteQueriesEiPKj', n, ids[0],
     )
 
   @overload(int)

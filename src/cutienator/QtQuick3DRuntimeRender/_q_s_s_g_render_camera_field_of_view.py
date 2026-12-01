@@ -44,7 +44,7 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGRenderCameraFieldOfView that has a ritual and
   that Python can call so far, 6 names in all: 'orientation', 'degrees',
   'radians', 'setDegrees', 'asVerticalFov', 'setRadians'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Python, in 3 ways; see '__init__'. The data members of Qt's
   QSSGRenderCameraFieldOfView that Python can read are attributes, 3 in all:
   'fovDegrees', 'fovRadians', 'fovOrientation'; see the section 'NAMESPACE'.
 
@@ -57,10 +57,6 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRenderCameraFieldOfView
     &QSSGRenderCameraFieldOfView::operator=(const QSSGRenderCameraFieldOfView
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QSSGRenderCameraFieldOfView::QSSGRenderCameraFieldOfView(float fov,
-    FovValue value, Orientation angleOfView)': names the enum
-    'QSSGRenderCameraFieldOfView::FovValue', whose class cannot be named
-    here.
   - Qt's 'QSSGRenderCameraFieldOfView::~QSSGRenderCameraFieldOfView()': the
     destructor: Python removes its C++ QSSGRenderCameraFieldOfView by it, and
     has no other use for it.
@@ -90,6 +86,16 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   #  The enums Qt writes inside QSSGRenderCameraFieldOfView, each a class in
   #  here as in C++, and the names Qt has for the combinations of its flags
   #  enums.
+
+  class FovValue(CuteNum, scoped=True):
+    """
+    The enum 'QSSGRenderCameraFieldOfView::FovValue' of Qt, with the 2 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Degrees = Kee[int](0)
+    Radians = Kee[int](1)
 
   class Orientation(CuteNum, scoped=True):
     """
@@ -404,6 +410,42 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderCameraFieldOfView &a0)
     self._noteCreation(QSSGRenderCameraFieldOfView, lambda: Rituals.call(
         'ritual_ZN27QSSGRenderCameraFieldOfViewC1ERKS_', self._valueOf(a0),
+    ))
+
+  @overload(float, FovValue, Orientation)
+  def __init__(
+      self,
+      fov: float,
+      value: FovValue,
+      angleOfView: Orientation,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderCameraFieldOfView::QSSGRenderCameraFieldOfView(float fov,
+    FovValue value, Orientation angleOfView)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamerafieldofview.html
+
+    Parameters
+    ----------
+
+    fov : float
+      Passed on as it is.
+
+    value : FovValue
+      Passed on as its number.
+
+    angleOfView : Orientation
+      Passed on as its number.
+    """
+    #  QSSGRenderCameraFieldOfView::QSSGRenderCameraFieldOfView(float fov,
+    #      FovValue value, Orientation angleOfView)
+    self._noteCreation(QSSGRenderCameraFieldOfView, lambda: Rituals.call(
+        'ritual_ZN27QSSGRenderCameraFieldOfViewC1EfNS_8FovValueENS_11Orient'
+        'ationE',
+        fov, value.value, angleOfView.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

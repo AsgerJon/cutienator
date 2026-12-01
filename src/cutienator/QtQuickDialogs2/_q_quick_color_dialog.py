@@ -169,6 +169,9 @@ class QQuickColorDialog(QQuickAbstractDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickColorDialog'
+  #  The signals Qt declares in QQuickColorDialog, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('selectedColorChanged', 'optionsChanged')
 
   #  Fallback Variables
 

@@ -71,8 +71,10 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
   - Qt's 'QQuickGeoCoordinateAnimation::~QQuickGeoCoordinateAnimation()': the
     destructor: Python never removes a C++ QQuickGeoCoordinateAnimation.
   - Qt's 'QBindable<Direction>
-    QQuickGeoCoordinateAnimation::bindableDirection()': gives a type Python
-    has no way to take yet.
+    QQuickGeoCoordinateAnimation::bindableDirection()': gives a binding of
+    Qt's properties, 'QBindable<QQuickGeoCoordinateAnimation::Direction>',
+    which has no cute class: the property is read and written by its own
+    getter and setter.
 
   What has no ritual
   ------------------
@@ -168,6 +170,9 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGeoCoordinateAnimation'
+  #  The signals Qt declares in QQuickGeoCoordinateAnimation, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('directionChanged',)
 
   #  What C++ makes a QQuickGeoCoordinateAnimation of, unasked, where a
   #  QQuickGeoCoordinateAnimation is taken: the one argument of each
@@ -441,11 +446,16 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
   def bindableDirection(*__, **_) -> Never:
     """
     Qt's 'QBindable<Direction>
-    QQuickGeoCoordinateAnimation::bindableDirection()': gives a type Python
-    has no way to take yet.
+    QQuickGeoCoordinateAnimation::bindableDirection()': gives a binding of
+    Qt's properties, 'QBindable<QQuickGeoCoordinateAnimation::Direction>',
+    which has no cute class: the property is read and written by its own
+    getter and setter.
     """
     raise NotImplementedError(
         "'QQuickGeoCoordinateAnimation.bindableDirection' has no cute "
         "function yet. Qt's 'QBindable<Direction> "
-        "QQuickGeoCoordinateAnimation::bindableDirection()': gives a type "
-        "Python has no way to take yet.")
+        "QQuickGeoCoordinateAnimation::bindableDirection()': gives a "
+        "binding of Qt's properties, "
+        "'QBindable<QQuickGeoCoordinateAnimation::Direction>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

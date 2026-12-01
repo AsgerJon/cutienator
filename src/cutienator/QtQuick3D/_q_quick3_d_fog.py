@@ -151,6 +151,15 @@ class QQuick3DFog(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DFog'
+  #  The signals Qt declares in QQuick3DFog, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'changed', 'enabledChanged', 'colorChanged', 'densityChanged',
+      'depthEnabledChanged', 'depthNearChanged', 'depthFarChanged',
+      'depthCurveChanged', 'heightEnabledChanged', 'leastIntenseYChanged',
+      'mostIntenseYChanged', 'heightCurveChanged', 'transmitEnabledChanged',
+      'transmitCurveChanged',
+  )
 
   #  Fallback Variables
 

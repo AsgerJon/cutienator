@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_1_2_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
@@ -93,7 +94,21 @@ class QOpenGLFunctions_1_2_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_1_2_DeprecatedBackend::Functions
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QOpenGLFunctions_1_2_DeprecatedBackend::Functions that
+    Python can read are attributes, 32 in all: 'ColorTableParameterfv',
+    'ColorTableParameteriv', 'CopyColorTable', 'GetColorTable',
+    'GetColorTableParameterfv', 'GetColorTableParameteriv', 'ColorSubTable',
+    'CopyColorSubTable', 'ConvolutionFilter1D', 'ConvolutionFilter2D',
+    'ConvolutionParameterf', 'ConvolutionParameterfv',
+    'ConvolutionParameteri', 'ConvolutionParameteriv',
+    'CopyConvolutionFilter1D', 'CopyConvolutionFilter2D',
+    'GetConvolutionFilter', 'GetConvolutionParameterfv',
+    'GetConvolutionParameteriv', 'GetSeparableFilter', 'SeparableFilter2D',
+    'GetHistogram', 'GetHistogramParameterfv', 'GetHistogramParameteriv',
+    'GetMinmax', 'GetMinmaxParameterfv', 'GetMinmaxParameteriv', 'Histogram',
+    'Minmax', 'ResetHistogram', 'ResetMinmax', 'ColorTable'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -102,113 +117,132 @@ class QOpenGLFunctions_1_2_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
       the destructor: Python removes its C++
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions by it, and has no
       other use for it.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, const GLfloat *)
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, const GLfloat *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ColorTableParameterfv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, const GLint *)
+      ColorTableParameterfv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, const GLint *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ColorTableParameteriv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint, GLint,
+      ColorTableParameteriv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint, GLint,
       GLsizei)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyColorTable':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLvoid *)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetColorTable':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyColorTable': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetColorTable': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLfloat *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetColorTableParameterfv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
+      GetColorTableParameterfv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetColorTableParameteriv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLsizei, GLenum,
+      GetColorTableParameteriv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLsizei, GLenum,
       GLenum, const GLvoid *)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorSubTable':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLint, GLint,
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorSubTable': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLint, GLint,
       GLsizei)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyColorSubTable':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLenum,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLsizei, GLenum,
       GLenum, const GLvoid *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ConvolutionFilter1D': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLsizei,
+      ConvolutionFilter1D': a data member of a type Python has no way to hand
+      over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLsizei, GLsizei,
       GLenum, GLenum, const GLvoid *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ConvolutionFilter2D': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat)
+      ConvolutionFilter2D': a data member of a type Python has no way to hand
+      over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLfloat)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ConvolutionParameterf': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, const GLfloat *)
+      ConvolutionParameterf': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, const GLfloat *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ConvolutionParameterfv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint)
+      ConvolutionParameterfv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ConvolutionParameteri': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, const GLint *)
+      ConvolutionParameteri': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, const GLint *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      ConvolutionParameteriv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint, GLint,
+      ConvolutionParameteriv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint, GLint,
       GLsizei) QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      CopyConvolutionFilter1D': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint, GLint,
+      CopyConvolutionFilter1D': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint, GLint,
       GLsizei, GLsizei) QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      CopyConvolutionFilter2D': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLvoid *)
+      CopyConvolutionFilter2D': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLvoid *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetConvolutionFilter': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      GetConvolutionFilter': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLfloat *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetConvolutionParameterfv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
+      GetConvolutionParameterfv': a data member of a type Python has no way
+      to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetConvolutionParameteriv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLvoid *,
+      GetConvolutionParameteriv': a data member of a type Python has no way
+      to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLvoid *,
       GLvoid *, GLvoid *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetSeparableFilter':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLsizei,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLsizei, GLsizei,
       GLenum, GLenum, const GLvoid *, const GLvoid *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::SeparableFilter2D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLboolean, GLenum, GLenum,
-      GLvoid *)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetHistogram': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLboolean, GLenum,
+      GLenum, GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetHistogram': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLfloat *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetHistogramParameterfv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
+      GetHistogramParameterfv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetHistogramParameteriv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLboolean, GLenum, GLenum,
-      GLvoid *)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetMinmax': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      GetHistogramParameteriv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLboolean, GLenum,
+      GLenum, GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetMinmax': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLfloat *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetMinmaxParameterfv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
+      GetMinmaxParameterfv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLint *)
       QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
-      GetMinmaxParameteriv': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum,
+      GetMinmaxParameteriv': a data member of a type Python has no way to
+      hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum,
       GLboolean)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Histogram': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLboolean)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Minmax': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetHistogram':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetMinmax': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLenum,
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Histogram': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLboolean)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Minmax': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetHistogram': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetMinmax': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLsizei, GLenum,
       GLenum, const GLvoid *)
-      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorTable': gives a
-      type Python has no way to take yet.
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorTable': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -250,12 +284,510 @@ class QOpenGLFunctions_1_2_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QOpenGLFunctions_1_2_DeprecatedBackend::Functions, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    ColorTableParameterfv = Field()
+    ColorTableParameteriv = Field()
+    CopyColorTable = Field()
+    GetColorTable = Field()
+    GetColorTableParameterfv = Field()
+    GetColorTableParameteriv = Field()
+    ColorSubTable = Field()
+    CopyColorSubTable = Field()
+    ConvolutionFilter1D = Field()
+    ConvolutionFilter2D = Field()
+    ConvolutionParameterf = Field()
+    ConvolutionParameterfv = Field()
+    ConvolutionParameteri = Field()
+    ConvolutionParameteriv = Field()
+    CopyConvolutionFilter1D = Field()
+    CopyConvolutionFilter2D = Field()
+    GetConvolutionFilter = Field()
+    GetConvolutionParameterfv = Field()
+    GetConvolutionParameteriv = Field()
+    GetSeparableFilter = Field()
+    SeparableFilter2D = Field()
+    GetHistogram = Field()
+    GetHistogramParameterfv = Field()
+    GetHistogramParameteriv = Field()
+    GetMinmax = Field()
+    GetMinmaxParameterfv = Field()
+    GetMinmaxParameteriv = Field()
+    Histogram = Field()
+    Minmax = Field()
+    ResetHistogram = Field()
+    ResetMinmax = Field()
+    ColorTable = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ColorTableParameterfv.GET
+    def _getColorTableParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, const GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorTableParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ColorTableParameterfv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions21C'
+          'olorTableParameterfv',
+      )
+
+    @ColorTableParameteriv.GET
+    def _getColorTableParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, const GLint *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorTableParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, const GLint *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ColorTableParameteriv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions21C'
+          'olorTableParameteriv',
+      )
+
+    @CopyColorTable.GET
+    def _getCopyColorTable(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint, GLint, GLsizei)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyColorTable'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint, GLint,
+      #      GLsizei) QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      CopyColorTable
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions14C'
+          'opyColorTable',
+      )
+
+    @GetColorTable.GET
+    def _getGetColorTable(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetColorTable'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLenum, GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetColorTable
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions13G'
+          'etColorTable',
+      )
+
+    @GetColorTableParameterfv.GET
+    def _getGetColorTableParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetColorTableParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetColorTableParameterfv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions24G'
+          'etColorTableParameterfv',
+      )
+
+    @GetColorTableParameteriv.GET
+    def _getGetColorTableParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetColorTableParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetColorTableParameteriv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions24G'
+          'etColorTableParameteriv',
+      )
+
+    @ColorSubTable.GET
+    def _getColorSubTable(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLsizei, GLenum,
+      GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorSubTable'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLsizei, GLenum,
+      #      GLenum, const GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorSubTable
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions13C'
+          'olorSubTable',
+      )
+
+    @CopyColorSubTable.GET
+    def _getCopyColorSubTable(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLint, GLint,
+      GLsizei)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyColorSubTable'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLint, GLint,
+      #      GLsizei) QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      CopyColorSubTable
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions17C'
+          'opyColorSubTable',
+      )
+
+    @ConvolutionFilter1D.GET
+    def _getConvolutionFilter1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLsizei, GLenum,
+      GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ConvolutionFilter1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLsizei, GLenum,
+      #      GLenum, const GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ConvolutionFilter1D
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions19C'
+          'onvolutionFilter1D',
+      )
+
+    @ConvolutionFilter2D.GET
+    def _getConvolutionFilter2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLsizei, GLsizei,
+      GLenum, GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ConvolutionFilter2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLsizei, GLsizei,
+      #      GLenum, GLenum, const GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ConvolutionFilter2D
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions19C'
+          'onvolutionFilter2D',
+      )
+
+    @ConvolutionParameterf.GET
+    def _getConvolutionParameterf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLfloat)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ConvolutionParameterf'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLfloat)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ConvolutionParameterf
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions21C'
+          'onvolutionParameterf',
+      )
+
+    @ConvolutionParameterfv.GET
+    def _getConvolutionParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, const GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ConvolutionParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ConvolutionParameterfv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions22C'
+          'onvolutionParameterfv',
+      )
+
+    @ConvolutionParameteri.GET
+    def _getConvolutionParameteri(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ConvolutionParameteri'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ConvolutionParameteri
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions21C'
+          'onvolutionParameteri',
+      )
+
+    @ConvolutionParameteriv.GET
+    def _getConvolutionParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, const GLint *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ConvolutionParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, const GLint *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ConvolutionParameteriv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions22C'
+          'onvolutionParameteriv',
+      )
+
+    @CopyConvolutionFilter1D.GET
+    def _getCopyConvolutionFilter1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint, GLint, GLsizei)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyConvolutionFilter1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint, GLint,
+      #      GLsizei) QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      CopyConvolutionFilter1D
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions23C'
+          'opyConvolutionFilter1D',
+      )
+
+    @CopyConvolutionFilter2D.GET
+    def _getCopyConvolutionFilter2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint, GLint, GLsizei,
+      GLsizei)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::CopyConvolutionFilter2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint, GLint,
+      #      GLsizei, GLsizei)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      CopyConvolutionFilter2D
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions23C'
+          'opyConvolutionFilter2D',
+      )
+
+    @GetConvolutionFilter.GET
+    def _getGetConvolutionFilter(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetConvolutionFilter'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLenum, GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetConvolutionFilter
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions20G'
+          'etConvolutionFilter',
+      )
+
+    @GetConvolutionParameterfv.GET
+    def _getGetConvolutionParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetConvolutionParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetConvolutionParameterfv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions25G'
+          'etConvolutionParameterfv',
+      )
+
+    @GetConvolutionParameteriv.GET
+    def _getGetConvolutionParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetConvolutionParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetConvolutionParameteriv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions25G'
+          'etConvolutionParameteriv',
+      )
+
+    @GetSeparableFilter.GET
+    def _getGetSeparableFilter(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLvoid *,
+      GLvoid *, GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetSeparableFilter'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLenum, GLvoid *,
+      #      GLvoid *, GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetSeparableFilter
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions18G'
+          'etSeparableFilter',
+      )
+
+    @SeparableFilter2D.GET
+    def _getSeparableFilter2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLsizei, GLsizei,
+      GLenum, GLenum, const GLvoid *, const GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::SeparableFilter2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLsizei, GLsizei,
+      #      GLenum, GLenum, const GLvoid *, const GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      SeparableFilter2D
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions17S'
+          'eparableFilter2D',
+      )
+
+    @GetHistogram.GET
+    def _getGetHistogram(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLboolean, GLenum, GLenum,
+      GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetHistogram'.
+      """
+      #  reads the data member void (*)(GLenum, GLboolean, GLenum, GLenum,
+      #      GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetHistogram
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions12G'
+          'etHistogram',
+      )
+
+    @GetHistogramParameterfv.GET
+    def _getGetHistogramParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetHistogramParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetHistogramParameterfv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions23G'
+          'etHistogramParameterfv',
+      )
+
+    @GetHistogramParameteriv.GET
+    def _getGetHistogramParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetHistogramParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetHistogramParameteriv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions23G'
+          'etHistogramParameteriv',
+      )
+
+    @GetMinmax.GET
+    def _getGetMinmax(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLboolean, GLenum, GLenum,
+      GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetMinmax'.
+      """
+      #  reads the data member void (*)(GLenum, GLboolean, GLenum, GLenum,
+      #      GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetMinmax
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions9Ge'
+          'tMinmax',
+      )
+
+    @GetMinmaxParameterfv.GET
+    def _getGetMinmaxParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLfloat *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetMinmaxParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetMinmaxParameterfv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions20G'
+          'etMinmaxParameterfv',
+      )
+
+    @GetMinmaxParameteriv.GET
+    def _getGetMinmaxParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLint *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::GetMinmaxParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLint *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      GetMinmaxParameteriv
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions20G'
+          'etMinmaxParameteriv',
+      )
+
+    @Histogram.GET
+    def _getHistogram(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, GLboolean)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Histogram'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, GLboolean)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Histogram
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions9Hi'
+          'stogram',
+      )
+
+    @Minmax.GET
+    def _getMinmax(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLboolean)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Minmax'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLboolean)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::Minmax
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions6Mi'
+          'nmax',
+      )
+
+    @ResetHistogram.GET
+    def _getResetHistogram(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetHistogram'.
+      """
+      #  reads the data member void (*)(GLenum)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::
+      #      ResetHistogram
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions14R'
+          'esetHistogram',
+      )
+
+    @ResetMinmax.GET
+    def _getResetMinmax(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetMinmax'.
+      """
+      #  reads the data member void (*)(GLenum)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ResetMinmax
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions11R'
+          'esetMinmax',
+      )
+
+    @ColorTable.GET
+    def _getColorTable(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLsizei, GLenum,
+      GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorTable'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLsizei, GLenum,
+      #      GLenum, const GLvoid *)
+      #      QOpenGLFunctions_1_2_DeprecatedBackend::Functions::ColorTable
+      return self.uglySide.call(
+          'ritual_get_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions10C'
+          'olorTable',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

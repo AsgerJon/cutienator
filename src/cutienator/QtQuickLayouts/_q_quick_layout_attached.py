@@ -177,6 +177,18 @@ class QQuickLayoutAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLayoutAttached'
+  #  The signals Qt declares in QQuickLayoutAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'minimumWidthChanged', 'minimumHeightChanged', 'preferredWidthChanged',
+      'preferredHeightChanged', 'maximumWidthChanged',
+      'maximumHeightChanged', 'fillWidthChanged', 'fillHeightChanged',
+      'useDefaultSizePolicyChanged', 'leftMarginChanged', 'topMarginChanged',
+      'rightMarginChanged', 'bottomMarginChanged', 'marginsChanged',
+      'rowChanged', 'columnChanged', 'rowSpanChanged', 'columnSpanChanged',
+      'alignmentChanged', 'horizontalStretchFactorChanged',
+      'verticalStretchFactorChanged',
+  )
 
   #  What C++ makes a QQuickLayoutAttached of, unasked, where a
   #  QQuickLayoutAttached is taken: the one argument of each constructor Qt

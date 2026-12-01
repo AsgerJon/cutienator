@@ -25,7 +25,7 @@ from . import QtGraphs3D, QQuickGraphsNode
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QVector3D
@@ -56,10 +56,11 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   -----------
 
   Every function of Qt's QQuickGraphsSurfaceNode that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr', 'axisX',
+  Python can call so far, 29 names in all: 'metaObject', 'tr', 'axisX',
   'setAxisX', 'axisY', 'setAxisY', 'axisZ', 'setAxisZ', 'selectedSeries',
   'setSelectionMode', 'flipHorizontalGrid', 'setFlipHorizontalGrid',
-  'surfaceSeriesList', 'addSeries', 'removeSeries', 'clearSelection',
+  'surfaceSeriesList', 'appendSeriesFunc', 'countSeriesFunc', 'atSeriesFunc',
+  'clearSeriesFunc', 'addSeries', 'removeSeries', 'clearSelection',
   'doPicking', 'doRayPicking', 'componentComplete', 'axisXChanged',
   'axisYChanged', 'axisZChanged', 'selectedSeriesChanged',
   'flipHorizontalGridChanged', 'graphSurface'. It can be made from Python, in
@@ -79,19 +80,6 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   - Qt's 'QQmlListProperty<QSurface3DSeries>
     QQuickGraphsSurfaceNode::seriesList()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuickGraphsSurfaceNode::appendSeriesFunc(
-    QQmlListProperty<QSurface3DSeries> *list, QSurface3DSeries *series)':
-    names 'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.
-  - Qt's 'qsizetype QQuickGraphsSurfaceNode::countSeriesFunc(
-    QQmlListProperty<QSurface3DSeries> *list)': names
-    'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.
-  - Qt's 'QSurface3DSeries
-    *QQuickGraphsSurfaceNode::atSeriesFunc(QQmlListProperty<QSurface3DSeries>
-    *list, qsizetype index)': names 'QQmlListProperty<QSurface3DSeries>',
-    which has no cute class yet.
-  - Qt's 'void QQuickGraphsSurfaceNode::clearSeriesFunc(
-    QQmlListProperty<QSurface3DSeries> *list)': names
-    'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.
   - Qt's 'const QQuickGraphsSurface *QQuickGraphsSurfaceNode::graphSurface()
     const': takes in Python what 'QQuickGraphsSurface
     *QQuickGraphsSurfaceNode::graphSurface()' takes.
@@ -115,10 +103,6 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   - Qt tells when it has removed the C++ QQuickGraphsSurfaceNode. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickGraphsSurfaceNode that has no cute function yet,
-    'appendSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'countSeriesFunc',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +153,140 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QSurface3DSeries)
+  @overload(int, NoneType)
+  @overload(NoneType, QSurface3DSeries)
+  @overload(NoneType, NoneType)
+  def appendSeriesFunc(
+      list: Optional[int],
+      series: Optional[QSurface3DSeries],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsSurfaceNode::appendSeriesFunc(
+    QQmlListProperty<QSurface3DSeries> *list, QSurface3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphssurfacenode.html#appendSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QSurface3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    series : Optional[QSurface3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsSurfaceNode::appendSeriesFunc(
+    #      QQmlListProperty<QSurface3DSeries> *list, QSurface3DSeries
+    #      *series)
+    Rituals.call(
+        'ritual_ZN23QQuickGraphsSurfaceNode16appendSeriesFuncEP16QQmlListPr'
+        'opertyI16QSurface3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countSeriesFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuickGraphsSurfaceNode::countSeriesFunc(
+    QQmlListProperty<QSurface3DSeries> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphssurfacenode.html#countSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QSurface3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickGraphsSurfaceNode::countSeriesFunc(
+    #      QQmlListProperty<QSurface3DSeries> *list)
+    return Rituals.call(
+        'ritual_ZN23QQuickGraphsSurfaceNode15countSeriesFuncEP16QQmlListPro'
+        'pertyI16QSurface3DSeriesE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atSeriesFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QSurface3DSeries]:
+    """
+    Calls Qt's 'QSurface3DSeries
+    *QQuickGraphsSurfaceNode::atSeriesFunc(QQmlListProperty<QSurface3DSeries>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphssurfacenode.html#atSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QSurface3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSurface3DSeries]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSurface3DSeries *QQuickGraphsSurfaceNode::atSeriesFunc(
+    #      QQmlListProperty<QSurface3DSeries> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN23QQuickGraphsSurfaceNode12atSeriesFuncEP16QQmlListProper'
+        'tyI16QSurface3DSeriesEx',
+        list, index,
+    )
+    from . import QSurface3DSeries
+    return QSurface3DSeries._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearSeriesFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsSurfaceNode::clearSeriesFunc(
+    QQmlListProperty<QSurface3DSeries> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphssurfacenode.html#clearSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QSurface3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickGraphsSurfaceNode::clearSeriesFunc(
+    #      QQmlListProperty<QSurface3DSeries> *list)
+    Rituals.call(
+        'ritual_ZN23QQuickGraphsSurfaceNode15clearSeriesFuncEP16QQmlListPro'
+        'pertyI16QSurface3DSeriesE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +294,12 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphsSurfaceNode'
+  #  The signals Qt declares in QQuickGraphsSurfaceNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisZChanged',
+      'selectedSeriesChanged', 'flipHorizontalGridChanged',
+  )
 
   #  A C++ QQuickGraphsSurfaceNode Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -804,60 +928,3 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
     )
     from . import QQuickGraphsSurface
     return QQuickGraphsSurface._cuteAt(address)
-
-  @staticmethod
-  def appendSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsSurfaceNode::appendSeriesFunc(
-    QQmlListProperty<QSurface3DSeries> *list, QSurface3DSeries *series)':
-    names 'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsSurfaceNode.appendSeriesFunc' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsSurfaceNode::appendSeriesFunc(QQmlListProperty<QSurface"
-        "3DSeries> *list, QSurface3DSeries *series)': names "
-        "'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def atSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QSurface3DSeries
-    *QQuickGraphsSurfaceNode::atSeriesFunc(QQmlListProperty<QSurface3DSeries>
-    *list, qsizetype index)': names 'QQmlListProperty<QSurface3DSeries>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsSurfaceNode.atSeriesFunc' has no cute function yet. "
-        "Qt's 'QSurface3DSeries "
-        "*QQuickGraphsSurfaceNode::atSeriesFunc(QQmlListProperty<QSurface3DS"
-        "eries> *list, qsizetype index)': names "
-        "'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def clearSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsSurfaceNode::clearSeriesFunc(
-    QQmlListProperty<QSurface3DSeries> *list)': names
-    'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsSurfaceNode.clearSeriesFunc' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsSurfaceNode::clearSeriesFunc(QQmlListProperty<QSurface3"
-        "DSeries> *list)': names 'QQmlListProperty<QSurface3DSeries>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def countSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickGraphsSurfaceNode::countSeriesFunc(
-    QQmlListProperty<QSurface3DSeries> *list)': names
-    'QQmlListProperty<QSurface3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsSurfaceNode.countSeriesFunc' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuickGraphsSurfaceNode::countSeriesFunc(QQmlListProperty<QSurface3"
-        "DSeries> *list)': names 'QQmlListProperty<QSurface3DSeries>', "
-        "which has no cute class yet.")

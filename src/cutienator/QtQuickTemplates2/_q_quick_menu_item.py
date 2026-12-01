@@ -139,6 +139,12 @@ class QQuickMenuItem(QQuickAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMenuItem'
+  #  The signals Qt declares in QQuickMenuItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'triggered', 'highlightedChanged', 'arrowChanged', 'menuChanged',
+      'subMenuChanged', 'implicitTextPaddingChanged', 'textPaddingChanged',
+  )
 
   #  Fallback Variables
 

@@ -12,6 +12,7 @@ QTimerInfo binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,12 +20,19 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from . import QObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,23 +51,20 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTimerInfo yet. It can be made from Python, in 1 way;
+  No function of Qt's QTimerInfo yet. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QTimerInfo that Python can read
-  are attributes, 3 in all: 'id', 'timerType', 'obj'; see the section
-  'NAMESPACE'.
+  are attributes, 5 in all: 'interval', 'id', 'timerType', 'obj',
+  'activateRef'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTimerInfo::QTimerInfo(Qt::TimerId timerId, Duration interval,
-    Qt::TimerType type, QObject *obj)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QTimerInfo::~QTimerInfo()': the destructor: Python removes its C++
     QTimerInfo by it, and has no other use for it.
-  - Qt's 'reads the data member Duration QTimerInfo::interval': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member QTimerInfo ** QTimerInfo::activateRef': gives
-    a type Python has no way to take yet.
+  - Qt's 'writes the data member Duration QTimerInfo::interval': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QTimerInfo ** QTimerInfo::activateRef': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -100,15 +105,25 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  interval = Field()
   id = Field()
   timerType = Field()
   obj = Field()
+  activateRef = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @interval.GET
+  def _getInterval(self) -> int:
+    """
+    Reads Qt's data member 'QTimerInfo::Duration QTimerInfo::interval'.
+    """
+    #  reads the data member Duration QTimerInfo::interval
+    return self.uglySide.call('ritual_get_10QTimerInfo8interval')
 
   @id.GET
   def _getId(self) -> Qt.TimerId:
@@ -137,6 +152,14 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_10QTimerInfo3obj')
     from . import QObject
     return QObject._cuteAt(address)
+
+  @activateRef.GET
+  def _getActivateRef(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QTimerInfo ** QTimerInfo::activateRef'.
+    """
+    #  reads the data member QTimerInfo ** QTimerInfo::activateRef
+    return self.uglySide.call('ritual_get_10QTimerInfo11activateRef')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +223,47 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(Qt.TimerId, int, Qt.TimerType, QObject)
+  @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
+  def __init__(
+      self,
+      timerId: Qt.TimerId,
+      interval: int,
+      type: Qt.TimerType,
+      obj: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QTimerInfo::QTimerInfo(Qt::TimerId
+    timerId, Duration interval, Qt::TimerType type, QObject *obj)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimerinfo.html#QTimerInfo
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'QTimerInfo::Duration' says. Passed on as it is.
+
+    type : Qt.TimerType
+      Passed on as its number.
+
+    obj : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTimerInfo::QTimerInfo(Qt::TimerId timerId, Duration interval,
+    #      Qt::TimerType type, QObject *obj)
+    self._noteCreation(QTimerInfo, lambda: Rituals.call(
+        'ritual_ZN10QTimerInfoC1EN2Qt7TimerIdENSt6chrono8durationIlSt5ratio'
+        'ILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject',
+        timerId.value, interval, type.value, self._addressOf(obj, 'QObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTimerInfo) -> None:

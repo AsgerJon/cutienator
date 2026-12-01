@@ -86,13 +86,13 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
   What has no ritual
   ------------------
 
-  16 of the 57 functions Qt declares: 5 leans on
+  16 of the 57 functions Qt declares: 6 leans on
   'qRegisterNormalizedMetaType_QtPrivate__IndexList(QByteArray const&)',
   which Qt's source does not mark for use from outside Qt and has no code for
   that could be taken; 4 leans on
   'qRegisterNormalizedMetaType_QIntHash(QByteArray const&)', which Qt's
   source does not mark for use from outside Qt and has no code for that could
-  be taken; 3 leans on 'QAbstractItemModelReplicaImplementation; 2 not a gap;
+  be taken; 2 not a gap; 2 leans on 'QAbstractItemModelReplicaImplementation;
   2 leans on 'qRegisterNormalizedMetaType_Qt__Orientation(QByteArray
   const&)', which Qt's source does not mark for use from outside Qt and has
   no code for that could be taken.
@@ -131,6 +131,13 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemModelReplicaImplementation'
+  #  The signals Qt declares in QAbstractItemModelReplicaImplementation, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'availableRolesChanged', 'dataChanged', 'rowsInserted', 'rowsRemoved',
+      'rowsMoved', 'currentChanged', 'modelReset', 'headerDataChanged',
+      'columnsInserted', 'layoutChanged',
+  )
 
   #  A C++ QAbstractItemModelReplicaImplementation Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -1953,15 +1960,15 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     """
     Qt's 'void QAbstractItemModelReplicaImplementation::setModel(
     QAbstractItemModelReplica *model)': leans on
-    'QAbstractItemModelReplicaImplementation::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    'qRegisterNormalizedMetaType_QtPrivate__IndexList(QByteArray const&)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.setModel' has no cute "
         "function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::setModel(QAbstractItemMode"
         "lReplica *model)': leans on "
-        "'QAbstractItemModelReplicaImplementation::staticMetaObject', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "'qRegisterNormalizedMetaType_QtPrivate__IndexList(QByteArray "
+        "const&)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")

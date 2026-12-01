@@ -225,6 +225,18 @@ class QMqttClient(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMqttClient'
+  #  The signals Qt declares in QMqttClient, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'connected', 'disconnected', 'messageReceived', 'messageStatusChanged',
+      'messageSent', 'pingResponseReceived', 'brokerSessionRestored',
+      'hostnameChanged', 'portChanged', 'clientIdChanged',
+      'keepAliveChanged', 'protocolVersionChanged', 'stateChanged',
+      'errorChanged', 'usernameChanged', 'passwordChanged',
+      'cleanSessionChanged', 'willTopicChanged', 'willQoSChanged',
+      'willMessageChanged', 'willRetainChanged', 'autoKeepAliveChanged',
+      'authenticationRequested', 'authenticationFinished',
+  )
 
   #  A C++ QMqttClient Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

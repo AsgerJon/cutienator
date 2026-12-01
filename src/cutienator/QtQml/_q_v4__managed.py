@@ -23,41 +23,34 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class Managed(QV4.Value):
+class Managed(QV4.Value, QV4.VTableBase):
   """
   The cute side of Qt's QV4::Managed: a plain Python object standing in front
   of one C++ QV4::Managed.
 
   It is built on the cute 'QV4::Value', as Qt's QV4::Managed is built on Qt's
-  QV4::Value, and has everything that class has. Qt's QV4::Managed is built
-  on Qt's QV4::VTableBase as well, which is not reflected.
+  QV4::Value, and has everything that class has. It is built on the cute
+  'QV4::VTableBase' as well, as Qt's QV4::Managed is built on Qt's
+  QV4::VTableBase too, and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QV4::Managed that has a ritual and that Python can
-  call so far, 20 names in all: '__dataTest', 'd_unchecked', 'd',
-  'typeToString', 'internalClass', 'engine', 'isV4SequenceType',
-  'isV4QObjectWrapper', 'isQmlListPropertyType', 'isArrayLike',
-  'isArrayObject', 'isStringObject', 'isSymbolObject', 'className',
-  'isEqualTo', 'inUse', 'markBit', 'mark', 'heapObject', 'virtualIsEqualTo'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::Managed::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'const VTable *QV4::Managed::vtable() const': gives 'QV4::VTable',
-    which has no cute class yet.
+  call so far, 22 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
+  'd', 'typeToString', 'internalClass', 'vtable', 'engine',
+  'isV4SequenceType', 'isV4QObjectWrapper', 'isQmlListPropertyType',
+  'isArrayLike', 'isArrayObject', 'isStringObject', 'isSymbolObject',
+  'className', 'isEqualTo', 'inUse', 'markBit', 'mark', 'heapObject',
+  'virtualIsEqualTo'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -75,9 +68,6 @@ class Managed(QV4.Value):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Managed.
-  - Each name of Qt's QV4::Managed that has no cute function yet,
-    'staticVTable', 'vtable', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Managed, each a class in here as in C++,
@@ -129,6 +119,24 @@ class Managed(QV4.Value):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::Managed::staticVTable()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-managed.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::Managed::staticVTable()
+    address = Rituals.call('ritual_ZN3QV47Managed12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(Type)
@@ -195,6 +203,14 @@ class Managed(QV4.Value):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::Managed'
 
+  #  Qt's QV4::Managed is built on more than one class. The part of a C++
+  #  QV4::Managed that belongs to a class after the first begins somewhere
+  #  inside the object, and the ritual named for that class gives where; see
+  #  'CuteMixin._addressAs'.
+  __cast_rituals__ = {
+      'QV4::VTableBase': 'ritual_cast_QV4_Managed_QV4_VTableBase',
+  }
+
   #  Fallback Variables
 
   #  Private Variables
@@ -257,6 +273,23 @@ class Managed(QV4.Value):
     #  Heap::InternalClass *QV4::Managed::internalClass() const
     address = self.uglySide.call('ritual_ZNK3QV47Managed13internalClassEv')
     return QV4.Heap.InternalClass._cuteAt(address)
+
+  def vtable(self) -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const VTable *QV4::Managed::vtable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-managed.html#vtable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const VTable *QV4::Managed::vtable() const
+    address = self.uglySide.call('ritual_ZNK3QV47Managed6vtableEv')
+    return QV4.VTable._cuteAt(address)
 
   def engine(self) -> Optional[QV4.ExecutionEngine]:
     """
@@ -477,25 +510,3 @@ class Managed(QV4.Value):
         'ritual_ZN3QV47Managed4markEPNS_9MarkStackE',
         self._addressOf(markStack),
     )
-
-  @staticmethod
-  def staticVTable(*__, **_) -> Never:
-    """
-    Qt's 'const QV4::VTable *QV4::Managed::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Managed.staticVTable' has no cute function yet. Qt's 'const "
-        "QV4::VTable *QV4::Managed::staticVTable()': gives 'QV4::VTable', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def vtable(*__, **_) -> Never:
-    """
-    Qt's 'const VTable *QV4::Managed::vtable() const': gives 'QV4::VTable',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Managed.vtable' has no cute function yet. Qt's 'const VTable "
-        "*QV4::Managed::vtable() const': gives 'QV4::VTable', which has no "
-        "cute class yet.")

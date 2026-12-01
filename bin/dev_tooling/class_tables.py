@@ -81,3 +81,8 @@ LISTED_FIRST = dict(
         ('QMap', '_q_map'), ('QHash', '_q_hash'),
     ),
 )
+
+#  The rituals each kind of list and of map has, by their role; a kind
+#  lacking one is not made.
+LIST_ROLES = ('make', 'add', 'size', 'at', 'drop')
+MAP_ROLES = ('make', 'put', 'size', 'key', 'value', 'has', 'get', 'drop')

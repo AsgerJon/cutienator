@@ -33,14 +33,15 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerConfiguration that has a ritual and that
-  Python can call so far, 19 names in all: 'swap', 'setRateLimitPerSecond',
+  Python can call so far, 21 names in all: 'swap', 'setRateLimitPerSecond',
   'rateLimitPerSecond', 'setMaximumConnectionsPerHost',
   'maximumConnectionsPerHost', 'setMaximumConnections', 'maximumConnections',
-  'setMaximumUrlSize', 'maximumUrlSize', 'setMaximumTotalHeaderSize',
-  'maximumTotalHeaderSize', 'setMaximumHeaderFieldSize',
-  'maximumHeaderFieldSize', 'setMaximumHeaderFieldCount',
-  'maximumHeaderFieldCount', 'setMaximumBodySize', 'maximumBodySize',
-  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  'setKeepAliveTimeout', 'keepAliveTimeout', 'setMaximumUrlSize',
+  'maximumUrlSize', 'setMaximumTotalHeaderSize', 'maximumTotalHeaderSize',
+  'setMaximumHeaderFieldSize', 'maximumHeaderFieldSize',
+  'setMaximumHeaderFieldCount', 'maximumHeaderFieldCount',
+  'setMaximumBodySize', 'maximumBodySize', '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +58,6 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpServerConfiguration::~QHttpServerConfiguration()': the
     destructor: Python removes its C++ QHttpServerConfiguration by it, and
     has no other use for it.
-  - Qt's 'void
-    QHttpServerConfiguration::setKeepAliveTimeout(std::chrono::seconds
-    timeout)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::seconds QHttpServerConfiguration::keepAliveTimeout()
-    const': gives a type Python has no way to take yet.
   - Qt's 'void QHttpServerConfiguration::setWhitelist(QSpan<const
     std::pair<QHostAddress, int>> subnetList)': takes a type Python has no
     way to hand over yet.
@@ -88,9 +84,8 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpServerConfiguration back gives a copy the ritual
     made for Python, in a new cute QHttpServerConfiguration.
   - Each name of Qt's QHttpServerConfiguration that has no cute function yet,
-    'blacklist', 'keepAliveTimeout', 'setBlacklist', 'setKeepAliveTimeout',
-    'setWhitelist', 'whitelist', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'blacklist', 'setBlacklist', 'setWhitelist', 'whitelist', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,6 +154,27 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     #  quint32 QHttpServerConfiguration::maximumConnections() const
     return self.uglySide.call(
         'ritual_ZNK24QHttpServerConfiguration18maximumConnectionsEv',
+    )
+
+  def keepAliveTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::seconds
+    QHttpServerConfiguration::keepAliveTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverconfiguration.html#keepAliveTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::seconds' says.
+    """
+    #  std::chrono::seconds QHttpServerConfiguration::keepAliveTimeout()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK24QHttpServerConfiguration16keepAliveTimeoutEv',
     )
 
   def maximumUrlSize(self) -> int:
@@ -294,6 +310,32 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN24QHttpServerConfiguration21setMaximumConnectionsEj',
         maxConnections,
+    )
+
+  @overload(int)
+  def setKeepAliveTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QHttpServerConfiguration::setKeepAliveTimeout(std::chrono::seconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverconfiguration.html#setKeepAliveTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::seconds' says. Passed on as it is.
+    """
+    #  void
+    #      QHttpServerConfiguration::setKeepAliveTimeout(std::chrono::seconds
+    #      timeout)
+    self.uglySide.call(
+        'ritual_ZN24QHttpServerConfiguration19setKeepAliveTimeoutENSt6chron'
+        'o8durationIlSt5ratioILl1ELl1EEEE',
+        timeout,
     )
 
   @overload(int)
@@ -588,18 +630,6 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         "has no way to take yet.")
 
   @staticmethod
-  def keepAliveTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::seconds QHttpServerConfiguration::keepAliveTimeout()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.keepAliveTimeout' has no cute function "
-        "yet. Qt's 'std::chrono::seconds "
-        "QHttpServerConfiguration::keepAliveTimeout() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def setBlacklist(*__, **_) -> Never:
     """
     Qt's 'void QHttpServerConfiguration::setBlacklist(QSpan<const
@@ -611,19 +641,6 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QHttpServerConfiguration::setBlacklist(QSpan<const "
         "std::pair<QHostAddress, int>> subnetList)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def setKeepAliveTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QHttpServerConfiguration::setKeepAliveTimeout(std::chrono::seconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.setKeepAliveTimeout' has no cute "
-        "function yet. Qt's 'void "
-        "QHttpServerConfiguration::setKeepAliveTimeout(std::chrono::seconds "
-        "timeout)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def setWhitelist(*__, **_) -> Never:

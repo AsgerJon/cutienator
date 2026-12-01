@@ -30,10 +30,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtPositioning import QGeoSatelliteInfo
+  from . import QDeclarativePluginParameter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeclarativePluginParameter = WAIT['QDeclarativePluginParameter']
   QGeoSatelliteInfo = WAIT['QGeoSatelliteInfo']
   QVariant = WAIT['QVariant']
 
@@ -56,7 +58,7 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QDeclarativeSatelliteSource that has a ritual and
-  that Python can call so far, 34 names in all: 'metaObject', 'tr',
+  that Python can call so far, 38 names in all: 'metaObject', 'tr',
   'isActive', 'isValid', 'updateInterval', 'sourceError', 'name',
   'satellitesInUse', 'satellitesInView', 'setUpdateInterval', 'setActive',
   'setName', 'classBegin', 'componentComplete', 'setBackendProperty',
@@ -65,10 +67,11 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   'nameChanged', 'satellitesInUseChanged', 'satellitesInViewChanged',
   'onParameterInitialized', 'satellitesInViewUpdateReceived',
   'satellitesInUseUpdateReceived', 'parameterMap', 'createSource',
-  'handleSingleUpdateReceived', 'executeStart', 'executeSingleUpdate'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDeclarativeSatelliteSource that Python can read are attributes, 15 in all:
-  'm_parameters', 'm_updateInterval', 'm_error', 'm_name',
+  'handleSingleUpdateReceived', 'executeStart', 'executeSingleUpdate',
+  'parameter_append', 'parameter_count', 'parameter_at', 'parameter_clear'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QDeclarativeSatelliteSource that Python can read are attributes, 15 in
+  all: 'm_parameters', 'm_updateInterval', 'm_error', 'm_name',
   'm_satellitesInView', 'm_satellitesInUse', 'm_singleUpdateDesiredTimeout',
   'm_active', 'm_componentComplete', 'm_parametersInitialized',
   'm_startRequested', 'm_defaultSourceUsed', 'm_regularUpdates',
@@ -89,24 +92,6 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   - Qt's 'void QDeclarativeSatelliteSource::sourceErrorReceived(const
     QGeoSatelliteInfoSource::Error error)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'void
-    QDeclarativeSatelliteSource::parameter_append(PluginParameterProperty
-    *prop, QDeclarativePluginParameter *parameter)': names
-    'QDeclarativeSatelliteSource::PluginParameterProperty', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QDeclarativeSatelliteSource::parameter_count(PluginParameterProperty
-    *prop)': names 'QDeclarativeSatelliteSource::PluginParameterProperty',
-    which has no cute class yet.
-  - Qt's 'QDeclarativePluginParameter
-    *QDeclarativeSatelliteSource::parameter_at(PluginParameterProperty *prop,
-    qsizetype index)': names
-    'QDeclarativeSatelliteSource::PluginParameterProperty', which has no cute
-    class yet.
-  - Qt's 'void
-    QDeclarativeSatelliteSource::parameter_clear(PluginParameterProperty
-    *prop)': names 'QDeclarativeSatelliteSource::PluginParameterProperty',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -128,9 +113,8 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDeclarativeSatelliteSource that has no cute function
-    yet, 'parameter_append', 'parameter_at', 'parameter_clear',
-    'parameter_count', 'parameters', 'sourceErrorReceived', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'parameters', 'sourceErrorReceived', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDeclarativeSatelliteSource, each a class in
@@ -198,6 +182,148 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QDeclarativePluginParameter)
+  @overload(int, NoneType)
+  @overload(NoneType, QDeclarativePluginParameter)
+  @overload(NoneType, NoneType)
+  def parameter_append(
+      prop: Optional[int],
+      parameter: Optional[QDeclarativePluginParameter],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativeSatelliteSource::parameter_append(PluginParameterProperty
+    *prop, QDeclarativePluginParameter *parameter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesatellitesource.html#parameter_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a
+      'QDeclarativeSatelliteSource::PluginParameterProperty', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    parameter : Optional[QDeclarativePluginParameter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDeclarativeSatelliteSource::parameter_append(
+    #      PluginParameterProperty *prop, QDeclarativePluginParameter
+    #      *parameter)
+    Rituals.call(
+        'ritual_ZN27QDeclarativeSatelliteSource16parameter_appendEP16QQmlLi'
+        'stPropertyI27QDeclarativePluginParameterEPS1_',
+        prop, CuteMixin._addressOf(parameter),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def parameter_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QDeclarativeSatelliteSource::parameter_count(PluginParameterProperty
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesatellitesource.html#parameter_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a
+      'QDeclarativeSatelliteSource::PluginParameterProperty', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QDeclarativeSatelliteSource::parameter_count(
+    #      PluginParameterProperty *prop)
+    return Rituals.call(
+        'ritual_ZN27QDeclarativeSatelliteSource15parameter_countEP16QQmlLis'
+        'tPropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def parameter_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QDeclarativePluginParameter]:
+    """
+    Calls Qt's 'QDeclarativePluginParameter
+    *QDeclarativeSatelliteSource::parameter_at(PluginParameterProperty *prop,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesatellitesource.html#parameter_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a
+      'QDeclarativeSatelliteSource::PluginParameterProperty', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDeclarativePluginParameter]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDeclarativePluginParameter
+    #      *QDeclarativeSatelliteSource::parameter_at(PluginParameterProperty
+    #      *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN27QDeclarativeSatelliteSource12parameter_atEP16QQmlListPr'
+        'opertyI27QDeclarativePluginParameterEx',
+        prop, index,
+    )
+    from . import QDeclarativePluginParameter
+    return QDeclarativePluginParameter._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def parameter_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativeSatelliteSource::parameter_clear(PluginParameterProperty
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesatellitesource.html#parameter_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a
+      'QDeclarativeSatelliteSource::PluginParameterProperty', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QDeclarativeSatelliteSource::parameter_clear(
+    #      PluginParameterProperty *prop)
+    Rituals.call(
+        'ritual_ZN27QDeclarativeSatelliteSource15parameter_clearEP16QQmlLis'
+        'tPropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +331,13 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeSatelliteSource'
+  #  The signals Qt declares in QDeclarativeSatelliteSource, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'activeChanged', 'validityChanged', 'updateIntervalChanged',
+      'sourceErrorChanged', 'nameChanged', 'satellitesInUseChanged',
+      'satellitesInViewChanged',
+  )
 
   #  Qt's QDeclarativeSatelliteSource is built on more than one class. The
   #  part of a C++ QDeclarativeSatelliteSource that belongs to a class after
@@ -1306,72 +1439,6 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
         'ritual_ZN27QDeclarativeSatelliteSource19executeSingleUpdateEi',
         timeout,
     )
-
-  @staticmethod
-  def parameter_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativeSatelliteSource::parameter_append(PluginParameterProperty
-    *prop, QDeclarativePluginParameter *parameter)': names
-    'QDeclarativeSatelliteSource::PluginParameterProperty', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSatelliteSource.parameter_append' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativeSatelliteSource::parameter_append(PluginParameterProper"
-        "ty *prop, QDeclarativePluginParameter *parameter)': names "
-        "'QDeclarativeSatelliteSource::PluginParameterProperty', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def parameter_at(*__, **_) -> Never:
-    """
-    Qt's 'QDeclarativePluginParameter
-    *QDeclarativeSatelliteSource::parameter_at(PluginParameterProperty *prop,
-    qsizetype index)': names
-    'QDeclarativeSatelliteSource::PluginParameterProperty', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSatelliteSource.parameter_at' has no cute function "
-        "yet. Qt's 'QDeclarativePluginParameter "
-        "*QDeclarativeSatelliteSource::parameter_at(PluginParameterProperty "
-        "*prop, qsizetype index)': names "
-        "'QDeclarativeSatelliteSource::PluginParameterProperty', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def parameter_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativeSatelliteSource::parameter_clear(PluginParameterProperty
-    *prop)': names 'QDeclarativeSatelliteSource::PluginParameterProperty',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSatelliteSource.parameter_clear' has no cute function "
-        "yet. Qt's 'void "
-        "QDeclarativeSatelliteSource::parameter_clear(PluginParameterPropert"
-        "y *prop)': names "
-        "'QDeclarativeSatelliteSource::PluginParameterProperty', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def parameter_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QDeclarativeSatelliteSource::parameter_count(PluginParameterProperty
-    *prop)': names 'QDeclarativeSatelliteSource::PluginParameterProperty',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSatelliteSource.parameter_count' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QDeclarativeSatelliteSource::parameter_count(PluginParameterPropert"
-        "y *prop)': names "
-        "'QDeclarativeSatelliteSource::PluginParameterProperty', which has "
-        "no cute class yet.")
 
   @staticmethod
   def parameters(*__, **_) -> Never:

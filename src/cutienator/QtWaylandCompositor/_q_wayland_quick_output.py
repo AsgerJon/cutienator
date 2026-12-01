@@ -16,7 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from . import QWaylandOutput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +53,8 @@ class QWaylandQuickOutput(QWaylandOutput):
   -----------
 
   Every function of Qt's QWaylandQuickOutput that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'update',
+  Python can call so far, 16 names in all: 'metaObject', 'tr',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction', 'update',
   'automaticFrameCallback', 'setAutomaticFrameCallback', 'pickClickableItem',
   'updateStarted', 'automaticFrameCallbackChanged', 'initialize',
   'classBegin', 'componentComplete', 'doFrameCallbacks'. It can be made from
@@ -71,17 +72,6 @@ class QWaylandQuickOutput(QWaylandOutput):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListProperty<QObject> QWaylandQuickOutput::data()': gives a
     type Python has no way to take yet.
-  - Qt's 'void QWaylandQuickOutput::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QWaylandQuickOutput::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QWaylandQuickOutput::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -103,9 +93,8 @@ class QWaylandQuickOutput(QWaylandOutput):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandQuickOutput that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction', 'data',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +144,133 @@ class QWaylandQuickOutput(QWaylandOutput):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQuickOutput::appendFunction(QQmlListProperty<QObject> *list,
+    QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickoutput.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandQuickOutput::appendFunction(QQmlListProperty<QObject>
+    #      *list, QObject *object)
+    Rituals.call(
+        'ritual_ZN19QWaylandQuickOutput14appendFunctionEP16QQmlListProperty'
+        'I7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandQuickOutput::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickoutput.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QWaylandQuickOutput::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN19QWaylandQuickOutput13countFunctionEP16QQmlListPropertyI'
+        '7QObjectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QWaylandQuickOutput::atFunction(QQmlListProperty<QObject> *list,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickoutput.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandQuickOutput::atFunction(QQmlListProperty<QObject>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN19QWaylandQuickOutput10atFunctionEP16QQmlListPropertyI7QO'
+        'bjectEx',
+        list, index,
+    )
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickoutput.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN19QWaylandQuickOutput13clearFunctionEP16QQmlListPropertyI'
+        '7QObjectE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +278,9 @@ class QWaylandQuickOutput(QWaylandOutput):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickOutput'
+  #  The signals Qt declares in QWaylandQuickOutput, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('automaticFrameCallbackChanged',)
 
   #  Fallback Variables
 
@@ -518,60 +637,6 @@ class QWaylandQuickOutput(QWaylandOutput):
     """
     #  void QWaylandQuickOutput::doFrameCallbacks()
     self.uglySide.call('ritual_ZN19QWaylandQuickOutput16doFrameCallbacksEv')
-
-  @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandQuickOutput::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickOutput.appendFunction' has no cute function yet. "
-        "Qt's 'void "
-        "QWaylandQuickOutput::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QWaylandQuickOutput::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickOutput.atFunction' has no cute function yet. Qt's "
-        "'QObject "
-        "*QWaylandQuickOutput::atFunction(QQmlListProperty<QObject> *list, "
-        "qsizetype index)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickOutput.clearFunction' has no cute function yet. Qt's "
-        "'void QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandQuickOutput::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickOutput.countFunction' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QWaylandQuickOutput::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def data(*__, **_) -> Never:

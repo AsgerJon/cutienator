@@ -45,11 +45,12 @@ class QQuickApplicationWindowAttached(QObject):
   -----------
 
   Every function of Qt's QQuickApplicationWindowAttached that has a ritual
-  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'window', 'contentItem', 'activeFocusControl', 'header', 'footer',
   'menuBar', 'windowChanged', 'contentItemChanged',
   'activeFocusControlChanged', 'headerChanged', 'footerChanged',
-  'menuBarChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'menuBarChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +59,10 @@ class QQuickApplicationWindowAttached(QObject):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QQuickApplicationWindowAttached::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickApplicationWindowAttachedPrivate
-    *QQuickApplicationWindowAttached::d_func()': gives
-    'QQuickApplicationWindowAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickApplicationWindowAttachedPrivate
-    *QQuickApplicationWindowAttached::d_func() const': gives
-    'QQuickApplicationWindowAttachedPrivate', which has no cute class yet.
+    *QQuickApplicationWindowAttached::d_func() const': takes in Python what
+    'QQuickApplicationWindowAttachedPrivate
+    *QQuickApplicationWindowAttached::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -142,6 +141,12 @@ class QQuickApplicationWindowAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickApplicationWindowAttached'
+  #  The signals Qt declares in QQuickApplicationWindowAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'windowChanged', 'contentItemChanged', 'activeFocusControlChanged',
+      'headerChanged', 'footerChanged', 'menuBarChanged',
+  )
 
   #  Fallback Variables
 
@@ -443,4 +448,25 @@ class QQuickApplicationWindowAttached(QObject):
     #  void QQuickApplicationWindowAttached::menuBarChanged()
     self.uglySide.call(
         'ritual_ZN31QQuickApplicationWindowAttached14menuBarChangedEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickApplicationWindowAttachedPrivate
+    *QQuickApplicationWindowAttached::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickapplicationwindowattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickApplicationWindowAttachedPrivate *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QQuickApplicationWindowAttachedPrivate
+    #      *QQuickApplicationWindowAttached::d_func()
+    return self.uglySide.call(
+        'ritual_ZN31QQuickApplicationWindowAttached6d_funcEv',
     )

@@ -64,14 +64,6 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QRhiResourceUpdateBatch::~QRhiResourceUpdateBatch()': the
     destructor: Python never removes a C++ QRhiResourceUpdateBatch.
-  - Qt's 'void QRhiResourceUpdateBatch::updateDynamicBuffer(QRhiBuffer *buf,
-    quint32 offset, quint32 size, const void *data)': names 'void', which has
-    no cute class yet.
-  - Qt's 'void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
-    quint32 offset, quint32 size, const void *data)': names 'void', which has
-    no cute class yet.
-  - Qt's 'void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
-    const void *data)': names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -298,6 +290,50 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
         self._addressOf(buf), offset, self._valueOf(data),
     )
 
+  @overload(QRhiBuffer, int, int, object)
+  @overload(NoneType, int, int, object)
+  def updateDynamicBuffer(
+      self,
+      buf: Optional[QRhiBuffer],
+      offset: int,
+      size: int,
+      data: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::updateDynamicBuffer(QRhiBuffer
+    *buf, quint32 offset, quint32 size, const void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiresourceupdatebatch.html#updateDynamicBuffer
+
+    Parameters
+    ----------
+
+    buf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    offset : int
+      Passed on as it is.
+
+    size : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QRhiResourceUpdateBatch::updateDynamicBuffer(QRhiBuffer *buf,
+    #      quint32 offset, quint32 size, const void *data)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN23QRhiResourceUpdateBatch19updateDynamicBufferEP10QRhiBuf'
+        'ferjjPKv',
+        self._addressOf(buf), offset, size, data[0],
+    )
+
   @overload(QRhiBuffer, int, QByteArray)
   @overload(NoneType, int, QByteArray)
   def uploadStaticBuffer(
@@ -366,6 +402,86 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
         'ritual_ZN23QRhiResourceUpdateBatch18uploadStaticBufferEP10QRhiBuff'
         'er10QByteArray',
         self._addressOf(buf), self._valueOf(data),
+    )
+
+  @overload(QRhiBuffer, int, int, object)
+  @overload(NoneType, int, int, object)
+  def uploadStaticBuffer(
+      self,
+      buf: Optional[QRhiBuffer],
+      offset: int,
+      size: int,
+      data: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer
+    *buf, quint32 offset, quint32 size, const void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiresourceupdatebatch.html#uploadStaticBuffer
+
+    Parameters
+    ----------
+
+    buf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    offset : int
+      Passed on as it is.
+
+    size : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
+    #      quint32 offset, quint32 size, const void *data)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN23QRhiResourceUpdateBatch18uploadStaticBufferEP10QRhiBuff'
+        'erjjPKv',
+        self._addressOf(buf), offset, size, data[0],
+    )
+
+  @overload(QRhiBuffer, object)
+  @overload(NoneType, object)
+  def uploadStaticBuffer(
+      self,
+      buf: Optional[QRhiBuffer],
+      data: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer
+    *buf, const void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiresourceupdatebatch.html#uploadStaticBuffer
+
+    Parameters
+    ----------
+
+    buf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
+    #      const void *data)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN23QRhiResourceUpdateBatch18uploadStaticBufferEP10QRhiBuff'
+        'erPKv',
+        self._addressOf(buf), data[0],
     )
 
   @overload(QRhiBuffer, int, int, QRhiReadbackResult)

@@ -21,19 +21,25 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtGui import QFontEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QRect, QSize
-  from ..QtGui import QRhi, QRhiResourceUpdateBatch, QRhiTexture
+  from ..QtCore import QPointF, QRect, QSize
+  from ..QtGui import QColor, QGlyphRun, QRhi, QRhiResourceUpdateBatch
+  from ..QtGui import QRhiTexture, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QColor = WAIT['QColor']
+  QGlyphRun = WAIT['QGlyphRun']
+  QPointF = WAIT['QPointF']
   QRhi = WAIT['QRhi']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QSize = WAIT['QSize']
+  QTransform = WAIT['QTransform']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,13 +59,14 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCRhiColorGlyphCache that has a ritual and that
-  Python can call so far, 8 names in all: 'commitResourceUpdate',
-  'optimizeAfterRendering', 'texture', 'isEmpty', 'ensureAtlas', 'growAtlas',
-  'useTextureResizeWorkaround', 'evictUntilAllocated'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QCRhiColorGlyphCache that Python can read are attributes, 7 in all:
-  'm_rhi', 'm_atlas', 'm_batch', 'm_allocator', 'm_atlasSize',
-  'm_maxAtlasSize', 'm_atlasImage'; see the section 'NAMESPACE'.
+  Python can call so far, 11 names in all: 'addGlyphRun',
+  'commitResourceUpdate', 'optimizeAfterRendering', 'texture', 'isEmpty',
+  'ensureAtlas', 'growAtlas', 'ensureGlyph', 'useTextureResizeWorkaround',
+  'referenceGlyph', 'evictUntilAllocated'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCRhiColorGlyphCache that
+  Python can read are attributes, 8 in all: 'm_rhi', 'm_atlas', 'm_batch',
+  'm_allocator', 'm_invalidGlyph', 'm_atlasSize', 'm_maxAtlasSize',
+  'm_atlasImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,23 +74,9 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCRhiColorGlyphCache::~QCRhiColorGlyphCache()': the destructor:
     Python removes its C++ QCRhiColorGlyphCache by it, and has no other use
     for it.
-  - Qt's 'void QCRhiColorGlyphCache::addGlyphRun(QPointF glyphPos, const
-    QGlyphRun &run, QColor color, const QTransform &transform, float
-    devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
-    QCRhiDistanceFieldGlyphCache::IndexList *indices)': names
-    'QCRhiDistanceFieldGlyphCache::VertexList', which has no cute class yet.
-  - Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey &key,
-    GlyphData &gd)': names 'QCRhiColorGlyphCache::GlyphKey', which has no
-    cute class yet.
   - Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey>
     &glyphs)': names 'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no
     cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 15 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -98,9 +91,623 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   - A function giving a QCRhiColorGlyphCache back gives a copy the ritual
     made for Python, in a new cute QCRhiColorGlyphCache.
   - Each name of Qt's QCRhiColorGlyphCache that has no cute function yet,
-    'addGlyphRun', 'ensureGlyph', 'referenceGlyph', 'releaseGlyphs', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'releaseGlyphs', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
+
+  #  The classes Qt writes inside QCRhiColorGlyphCache, each a class in here
+  #  as in C++.
+
+  class GlyphData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QCRhiColorGlyphCache::GlyphData: a plain Python
+    object standing in front of one C++ QCRhiColorGlyphCache::GlyphData.
+
+    C++ hands a QCRhiColorGlyphCache::GlyphData around as a copy, so every
+    C++ QCRhiColorGlyphCache::GlyphData behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QCRhiColorGlyphCache::GlyphData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCRhiColorGlyphCache::GlyphData that Python can read are attributes, 4 in
+    all: 'atlasRect', 'bearing', 'valid', 'ref'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QCRhiColorGlyphCache::GlyphData::~GlyphData()': the destructor:
+      Python removes its C++ QCRhiColorGlyphCache::GlyphData by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QCRhiColorGlyphCache::GlyphData is created at the first use,
+      not by 'QCRhiColorGlyphCache::GlyphData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QCRhiColorGlyphCache::GlyphData back gives a copy
+      the ritual made for Python, in a new cute
+      QCRhiColorGlyphCache::GlyphData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QCRhiColorGlyphCache::GlyphData'
+
+    #  Qt's '~QCRhiColorGlyphCache::GlyphData()'. Naming it makes this a
+    #  value class: Python owns every C++ QCRhiColorGlyphCache::GlyphData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QCRhiColorGlyphCache9GlyphDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QCRhiColorGlyphCache::GlyphData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    atlasRect = Field()
+    bearing = Field()
+    valid = Field()
+    ref = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @atlasRect.GET
+    def _getAtlasRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QCRhiColorGlyphCache::GlyphData::atlasRect' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QCRhiColorGlyphCache::GlyphData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QRect
+      #      QCRhiColorGlyphCache::GlyphData::atlasRect
+      address = self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache9GlyphData9atlasRect',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @bearing.GET
+    def _getBearing(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QCRhiColorGlyphCache::GlyphData::bearing' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QCRhiColorGlyphCache::GlyphData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QPointF
+      #      QCRhiColorGlyphCache::GlyphData::bearing
+      address = self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache9GlyphData7bearing',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @valid.GET
+    def _getValid(self) -> bool:
+      """
+      Reads Qt's data member 'bool QCRhiColorGlyphCache::GlyphData::valid'.
+      """
+      #  reads the data member bool QCRhiColorGlyphCache::GlyphData::valid
+      return self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache9GlyphData5valid',
+      )
+
+    @ref.GET
+    def _getRef(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QCRhiColorGlyphCache::GlyphData::ref'.
+      """
+      #  reads the data member quint32 QCRhiColorGlyphCache::GlyphData::ref
+      return self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache9GlyphData3ref',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @atlasRect.SET
+    def _setAtlasRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QCRhiColorGlyphCache::GlyphData::atlasRect'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('atlasRect', value, QRect)
+      #  writes the data member QRect
+      #      QCRhiColorGlyphCache::GlyphData::atlasRect
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache9GlyphData9atlasRect',
+          self._valueOf(value),
+      )
+
+    @bearing.SET
+    def _setBearing(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QCRhiColorGlyphCache::GlyphData::bearing'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('bearing', value, QPointF)
+      #  writes the data member QPointF
+      #      QCRhiColorGlyphCache::GlyphData::bearing
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache9GlyphData7bearing',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @valid.SET
+    def _setValid(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QCRhiColorGlyphCache::GlyphData::valid'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('valid', value, bool)
+      #  writes the data member bool QCRhiColorGlyphCache::GlyphData::valid
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache9GlyphData5valid', value,
+      )
+
+    @ref.SET
+    def _setRef(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QCRhiColorGlyphCache::GlyphData::ref'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ref', value, int)
+      #  writes the data member quint32 QCRhiColorGlyphCache::GlyphData::ref
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache9GlyphData3ref', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphData:
+      """
+      Gives a new QCRhiColorGlyphCache::GlyphData made by Qt's copy
+      constructor: a C++ QCRhiColorGlyphCache::GlyphData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QCRhiColorGlyphCache.GlyphData(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphData:
+      """As '__copy__': C++ copies a QCRhiColorGlyphCache::GlyphData whole."""
+      return QCRhiColorGlyphCache.GlyphData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCRhiColorGlyphCache::GlyphData::GlyphData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhicolorglyphcache-glyphdata.html#GlyphData
+      """
+      #  QCRhiColorGlyphCache::GlyphData::GlyphData()
+      self._noteCreation(
+          QCRhiColorGlyphCache.GlyphData, lambda: Rituals.call(
+              'ritual_ZN20QCRhiColorGlyphCache9GlyphDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QCRhiColorGlyphCache.GlyphData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCRhiColorGlyphCache::GlyphData::GlyphData(const
+      QCRhiColorGlyphCache::GlyphData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhicolorglyphcache-glyphdata.html#GlyphData
+
+      Parameters
+      ----------
+
+      other : QCRhiColorGlyphCache.GlyphData
+        Passed on as a value: Qt reads the C++
+        QCRhiColorGlyphCache::GlyphData, which stays Python's own.
+      """
+      #  QCRhiColorGlyphCache::GlyphData::GlyphData(const
+      #      QCRhiColorGlyphCache::GlyphData &other)
+      self._noteCreation(
+          QCRhiColorGlyphCache.GlyphData, lambda: Rituals.call(
+              'ritual_ZN20QCRhiColorGlyphCache9GlyphDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class GlyphKey(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QCRhiColorGlyphCache::GlyphKey: a plain Python
+    object standing in front of one C++ QCRhiColorGlyphCache::GlyphKey.
+
+    C++ hands a QCRhiColorGlyphCache::GlyphKey around as a copy, so every C++
+    QCRhiColorGlyphCache::GlyphKey behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QCRhiColorGlyphCache::GlyphKey that has a ritual
+    and that Python can call so far, 1 name in all: '__eq__'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCRhiColorGlyphCache::GlyphKey that Python can read are attributes, 5 in
+    all: 'faceId', 'glyph', 'pixelSize', 'scale', 'color'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QCRhiColorGlyphCache::GlyphKey::~GlyphKey()': the destructor:
+      Python removes its C++ QCRhiColorGlyphCache::GlyphKey by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QCRhiColorGlyphCache::GlyphKey is created at the first use, not
+      by 'QCRhiColorGlyphCache::GlyphKey(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QCRhiColorGlyphCache::GlyphKey back gives a copy
+      the ritual made for Python, in a new cute
+      QCRhiColorGlyphCache::GlyphKey.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QCRhiColorGlyphCache::GlyphKey'
+
+    #  Qt's '~QCRhiColorGlyphCache::GlyphKey()'. Naming it makes this a value
+    #  class: Python owns every C++ QCRhiColorGlyphCache::GlyphKey behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QCRhiColorGlyphCache8GlyphKeyD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QCRhiColorGlyphCache::GlyphKey, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    faceId = Field()
+    glyph = Field()
+    pixelSize = Field()
+    scale = Field()
+    color = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @faceId.GET
+    def _getFaceId(self) -> QFontEngine.FaceId:
+      """
+      Reads Qt's data member 'QFontEngine::FaceId
+      QCRhiColorGlyphCache::GlyphKey::faceId' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QCRhiColorGlyphCache::GlyphKey. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QFontEngine::FaceId
+      #      QCRhiColorGlyphCache::GlyphKey::faceId
+      address = self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache8GlyphKey6faceId',
+      )
+      return QFontEngine.FaceId._cuteInside(address, self)
+
+    @glyph.GET
+    def _getGlyph(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QCRhiColorGlyphCache::GlyphKey::glyph'.
+      """
+      #  reads the data member quint32 QCRhiColorGlyphCache::GlyphKey::glyph
+      return self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache8GlyphKey5glyph',
+      )
+
+    @pixelSize.GET
+    def _getPixelSize(self) -> int:
+      """
+      Reads Qt's data member 'int QCRhiColorGlyphCache::GlyphKey::pixelSize'.
+      """
+      #  reads the data member int QCRhiColorGlyphCache::GlyphKey::pixelSize
+      return self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache8GlyphKey9pixelSize',
+      )
+
+    @scale.GET
+    def _getScale(self) -> float:
+      """
+      Reads Qt's data member 'float QCRhiColorGlyphCache::GlyphKey::scale'.
+      """
+      #  reads the data member float QCRhiColorGlyphCache::GlyphKey::scale
+      return self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache8GlyphKey5scale',
+      )
+
+    @color.GET
+    def _getColor(self) -> int:
+      """
+      Reads Qt's data member 'QRgb QCRhiColorGlyphCache::GlyphKey::color'.
+      """
+      #  reads the data member QRgb QCRhiColorGlyphCache::GlyphKey::color
+      return self.uglySide.call(
+          'ritual_get_20QCRhiColorGlyphCache8GlyphKey5color',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @faceId.SET
+    def _setFaceId(self, value: QFontEngine.FaceId) -> None:
+      """
+      Writes Qt's data member 'QFontEngine::FaceId
+      QCRhiColorGlyphCache::GlyphKey::faceId'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFontEngine.FaceId):
+        raise TypeException('faceId', value, QFontEngine.FaceId)
+      #  writes the data member QFontEngine::FaceId
+      #      QCRhiColorGlyphCache::GlyphKey::faceId
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache8GlyphKey6faceId',
+          self._valueOf(value),
+      )
+
+    @glyph.SET
+    def _setGlyph(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QCRhiColorGlyphCache::GlyphKey::glyph'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('glyph', value, int)
+      #  writes the data member quint32 QCRhiColorGlyphCache::GlyphKey::glyph
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache8GlyphKey5glyph', value,
+      )
+
+    @pixelSize.SET
+    def _setPixelSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCRhiColorGlyphCache::GlyphKey::pixelSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pixelSize', value, int)
+      #  writes the data member int QCRhiColorGlyphCache::GlyphKey::pixelSize
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache8GlyphKey9pixelSize', value,
+      )
+
+    @scale.SET
+    def _setScale(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QCRhiColorGlyphCache::GlyphKey::scale'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('scale', value, int, float)
+      #  writes the data member float QCRhiColorGlyphCache::GlyphKey::scale
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache8GlyphKey5scale', value,
+      )
+
+    @color.SET
+    def _setColor(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QRgb QCRhiColorGlyphCache::GlyphKey::color'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('color', value, int)
+      #  writes the data member QRgb QCRhiColorGlyphCache::GlyphKey::color
+      self.uglySide.call(
+          'ritual_set_20QCRhiColorGlyphCache8GlyphKey5color', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphKey:
+      """
+      Gives a new QCRhiColorGlyphCache::GlyphKey made by Qt's copy
+      constructor: a C++ QCRhiColorGlyphCache::GlyphKey of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QCRhiColorGlyphCache.GlyphKey(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphKey:
+      """As '__copy__': C++ copies a QCRhiColorGlyphCache::GlyphKey whole."""
+      return QCRhiColorGlyphCache.GlyphKey(self)
+
+    @overload(THIS)
+    def __eq__(self, o: QCRhiColorGlyphCache.GlyphKey) -> bool:
+      """
+      Calls Qt's 'bool QCRhiColorGlyphCache::GlyphKey::operator==(const
+      GlyphKey &o) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhicolorglyphcache-glyphkey.html#operator==
+
+      Parameters
+      ----------
+
+      o : QCRhiColorGlyphCache.GlyphKey
+        Passed on as a value: Qt reads the C++
+        QCRhiColorGlyphCache::GlyphKey, which stays Python's own.
+      """
+      #  bool QCRhiColorGlyphCache::GlyphKey::operator==(const GlyphKey &o)
+      #      const
+      return self.uglySide.call(
+          'ritual_ZNK20QCRhiColorGlyphCache8GlyphKeyeqERKS0_',
+          self._valueOf(o),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCRhiColorGlyphCache::GlyphKey::GlyphKey()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhicolorglyphcache-glyphkey.html#GlyphKey
+      """
+      #  QCRhiColorGlyphCache::GlyphKey::GlyphKey()
+      self._noteCreation(QCRhiColorGlyphCache.GlyphKey, lambda: Rituals.call(
+          'ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QCRhiColorGlyphCache.GlyphKey) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCRhiColorGlyphCache::GlyphKey::GlyphKey(const
+      QCRhiColorGlyphCache::GlyphKey &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcrhicolorglyphcache-glyphkey.html#GlyphKey
+
+      Parameters
+      ----------
+
+      other : QCRhiColorGlyphCache.GlyphKey
+        Passed on as a value: Qt reads the C++
+        QCRhiColorGlyphCache::GlyphKey, which stays Python's own.
+      """
+      #  QCRhiColorGlyphCache::GlyphKey::GlyphKey(const
+      #      QCRhiColorGlyphCache::GlyphKey &other)
+      self._noteCreation(QCRhiColorGlyphCache.GlyphKey, lambda: Rituals.call(
+          'ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +746,7 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   m_atlas = Field()
   m_batch = Field()
   m_allocator = Field()
+  m_invalidGlyph = Field()
   m_atlasSize = Field()
   m_maxAtlasSize = Field()
   m_atlasImage = Field()
@@ -194,6 +802,19 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     )
     from . import QCAreaAllocator
     return QCAreaAllocator._cuteAt(address)
+
+  @m_invalidGlyph.GET
+  def _getM_invalidGlyph(self) -> GlyphData:
+    """
+    Reads Qt's data member 'QCRhiColorGlyphCache::GlyphData
+    QCRhiColorGlyphCache::m_invalidGlyph'.
+    """
+    #  reads the data member const GlyphData
+    #      QCRhiColorGlyphCache::m_invalidGlyph
+    address = self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache14m_invalidGlyph',
+    )
+    return QCRhiColorGlyphCache.GlyphData._cuteOwning(address)
 
   @m_atlasSize.GET
   def _getM_atlasSize(self) -> int:
@@ -469,6 +1090,76 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPointF, QGlyphRun, QColor, QTransform, float, int, int)
+  @overload(QPointF, QGlyphRun, QColor, QTransform, float, int, NoneType)
+  @overload(QPointF, QGlyphRun, QColor, QTransform, float, NoneType, int)
+  @overload(
+      QPointF, QGlyphRun, QColor, QTransform, float, NoneType, NoneType,
+  )
+  def addGlyphRun(
+      self,
+      glyphPos: QPointF,
+      run: QGlyphRun,
+      color: QColor,
+      transform: QTransform,
+      devicePixelRatio: float,
+      verts: Optional[int],
+      indices: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QCRhiColorGlyphCache::addGlyphRun(QPointF glyphPos,
+    const QGlyphRun &run, QColor color, const QTransform &transform, float
+    devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
+    QCRhiDistanceFieldGlyphCache::IndexList *indices)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhicolorglyphcache.html#addGlyphRun
+
+    Parameters
+    ----------
+
+    glyphPos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    run : QGlyphRun
+      Passed on as a value: Qt reads the C++ QGlyphRun, which stays Python's
+      own.
+
+    color : QColor
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own.
+
+    transform : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    devicePixelRatio : float
+      Passed on as it is.
+
+    verts : Optional[int]
+      The address of a 'QCRhiDistanceFieldGlyphCache::VertexList', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    indices : Optional[int]
+      The address of a 'QCRhiDistanceFieldGlyphCache::IndexList', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QCRhiColorGlyphCache::addGlyphRun(QPointF glyphPos, const
+    #      QGlyphRun &run, QColor color, const QTransform &transform, float
+    #      devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
+    #      QCRhiDistanceFieldGlyphCache::IndexList *indices)
+    self.uglySide.call(
+        'ritual_ZN20QCRhiColorGlyphCache11addGlyphRunE7QPointFRK9QGlyphRun6'
+        'QColorRK10QTransformfP15QVarLengthArrayIN28QCRhiDistanceFieldGlyph'
+        'Cache15TexturedPoint2DELx256EEPS8_IjLx384EE',
+        self._valueOf(glyphPos, 'QPointF'), self._valueOf(run),
+        self._valueOf(color), self._valueOf(transform), devicePixelRatio,
+        verts, indices,
+    )
+
   @overload(QRhiResourceUpdateBatch)
   @overload(NoneType)
   def commitResourceUpdate(
@@ -540,6 +1231,88 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QCRhiColorGlyphCache9growAtlasEi', requiredSize,
     )
 
+  @overload(GlyphKey, QFontEngine, QColor, QTransform)
+  @overload(GlyphKey, NoneType, QColor, QTransform)
+  def ensureGlyph(
+      self,
+      key: GlyphKey,
+      fe: Optional[QFontEngine],
+      color: QColor,
+      rasterTransform: QTransform,
+  ) -> GlyphData:
+    """
+    Calls Qt's 'const GlyphData &QCRhiColorGlyphCache::ensureGlyph(const
+    GlyphKey &key, QFontEngine *fe, QColor color, const QTransform
+    &rasterTransform)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhicolorglyphcache.html#ensureGlyph
+
+    Parameters
+    ----------
+
+    key : GlyphKey
+      Passed on as a value: Qt reads the C++ QCRhiColorGlyphCache::GlyphKey,
+      which stays Python's own.
+
+    fe : Optional[QFontEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    color : QColor
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own.
+
+    rasterTransform : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    GlyphData
+      A new cute QCRhiColorGlyphCache::GlyphData around the copy Qt gave
+      back. Python owns it.
+    """
+    #  const GlyphData &QCRhiColorGlyphCache::ensureGlyph(const GlyphKey
+    #      &key, QFontEngine *fe, QColor color, const QTransform
+    #      &rasterTransform)
+    address = self.uglySide.call(
+        'ritual_ZN20QCRhiColorGlyphCache11ensureGlyphERKNS_8GlyphKeyEP11QFo'
+        'ntEngine6QColorRK10QTransform',
+        self._valueOf(key), self._addressOf(fe), self._valueOf(color),
+        self._valueOf(rasterTransform),
+    )
+    return QCRhiColorGlyphCache.GlyphData._cuteOwning(address)
+
+  @overload(GlyphKey, GlyphData)
+  def referenceGlyph(self, key: GlyphKey, gd: GlyphData) -> None:
+    """
+    Calls Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey
+    &key, GlyphData &gd)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhicolorglyphcache.html#referenceGlyph
+
+    Parameters
+    ----------
+
+    key : GlyphKey
+      Passed on as a value: Qt reads the C++ QCRhiColorGlyphCache::GlyphKey,
+      which stays Python's own.
+
+    gd : GlyphData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey &key,
+    #      GlyphData &gd)
+    self.uglySide.call(
+        'ritual_ZN20QCRhiColorGlyphCache14referenceGlyphERKNS_8GlyphKeyERNS'
+        '_9GlyphDataE',
+        self._valueOf(key), self._addressOf(gd),
+    )
+
   @overload(QSize)
   def evictUntilAllocated(self, allocSize: QSize) -> QRect:
     """
@@ -569,54 +1342,6 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
-
-  @staticmethod
-  def addGlyphRun(*__, **_) -> Never:
-    """
-    Qt's 'void QCRhiColorGlyphCache::addGlyphRun(QPointF glyphPos, const
-    QGlyphRun &run, QColor color, const QTransform &transform, float
-    devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
-    QCRhiDistanceFieldGlyphCache::IndexList *indices)': names
-    'QCRhiDistanceFieldGlyphCache::VertexList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCRhiColorGlyphCache.addGlyphRun' has no cute function yet. Qt's "
-        "'void QCRhiColorGlyphCache::addGlyphRun(QPointF glyphPos, const "
-        "QGlyphRun &run, QColor color, const QTransform &transform, float "
-        "devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts, "
-        "QCRhiDistanceFieldGlyphCache::IndexList *indices)': names "
-        "'QCRhiDistanceFieldGlyphCache::VertexList', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def ensureGlyph(*__, **_) -> Never:
-    """
-    Qt's 'const GlyphData &QCRhiColorGlyphCache::ensureGlyph(const GlyphKey
-    &key, QFontEngine *fe, QColor color, const QTransform &rasterTransform)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'QC_COLOR_GLYPH_PADDING'.
-    """
-    raise NotImplementedError(
-        "'QCRhiColorGlyphCache.ensureGlyph' has no cute function yet. Qt's "
-        "'const GlyphData &QCRhiColorGlyphCache::ensureGlyph(const GlyphKey "
-        "&key, QFontEngine *fe, QColor color, const QTransform "
-        "&rasterTransform)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'QC_COLOR_GLYPH_PADDING'.")
-
-  @staticmethod
-  def referenceGlyph(*__, **_) -> Never:
-    """
-    Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey &key,
-    GlyphData &gd)': names 'QCRhiColorGlyphCache::GlyphKey', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCRhiColorGlyphCache.referenceGlyph' has no cute function yet. "
-        "Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey "
-        "&key, GlyphData &gd)': names 'QCRhiColorGlyphCache::GlyphKey', "
-        "which has no cute class yet.")
 
   @staticmethod
   def releaseGlyphs(*__, **_) -> Never:

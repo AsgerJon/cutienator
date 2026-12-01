@@ -21,7 +21,7 @@ from ..QtCore import Qt, QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QRect
+  from ..QtCore import QByteArray, QMetaObject, QObject, QRect
   from . import QWaylandQuickShellIntegration, QWaylandQuickShellSurfaceItem
   from . import QWaylandResource, QWaylandSurface, QWaylandXdgPopup
   from . import QWaylandXdgShell, QWaylandXdgToplevel
@@ -29,6 +29,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObject = WAIT['QObject']
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
   QWaylandResource = WAIT['QWaylandResource']
   QWaylandSurface = WAIT['QWaylandSurface']
@@ -48,14 +49,15 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgSurface that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'initialize',
-  'windowType', 'shell', 'surface', 'toplevel', 'popup', 'windowGeometry',
-  'interfaceName', 'createIntegration', 'shellChanged', 'surfaceChanged',
-  'toplevelCreated', 'popupCreated', 'windowGeometryChanged',
-  'handleSurfaceSizeChanged', 'handleBufferScaleChanged'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWaylandXdgSurface that Python can read are attributes, 1 in all:
-  'm_children'; see the section 'NAMESPACE'.
+  can call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
+  'initialize', 'windowType', 'shell', 'surface', 'toplevel', 'popup',
+  'windowGeometry', 'interface', 'interfaceName', 'fromResource',
+  'createIntegration', 'shellChanged', 'surfaceChanged', 'toplevelCreated',
+  'popupCreated', 'windowGeometryChanged', 'handleSurfaceSizeChanged',
+  'handleBufferScaleChanged'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QWaylandXdgSurface that Python can
+  read are attributes, 1 in all: 'm_children'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,27 +66,11 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandXdgSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()': gives
-    'QWaylandXdgSurfacePrivate', which has no cute class yet.
   - Qt's 'const QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
-    const': gives 'QWaylandXdgSurfacePrivate', which has no cute class yet.
+    const': takes in Python what 'QWaylandXdgSurfacePrivate
+    *QWaylandXdgSurface::d_func()' takes.
   - Qt's 'QQmlListProperty<QObject> QWaylandXdgSurface::data()': gives a type
     Python has no way to take yet.
-  - Qt's 'void QWaylandXdgSurface::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QWaylandXdgSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QWaylandXdgSurface::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandXdgSurface::interface()': gives
-    'struct wl_interface', which has no cute class yet.
-  - Qt's 'QWaylandXdgSurface *QWaylandXdgSurface::fromResource(::wl_resource
-    *resource)': names '::wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -103,9 +89,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWaylandXdgSurface.
   - Each name of Qt's QWaylandXdgSurface that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction',
-    'd_func', 'data', 'fromResource', 'interface', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +141,150 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandXdgSurface::appendFunction(QQmlListProperty<QObject> *list,
+    QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgsurface.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandXdgSurface::appendFunction(QQmlListProperty<QObject>
+    #      *list, QObject *object)
+    Rituals.call(
+        'ritual_ZN18QWaylandXdgSurface14appendFunctionEP16QQmlListPropertyI'
+        '7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandXdgSurface::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgsurface.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QWaylandXdgSurface::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN18QWaylandXdgSurface13countFunctionEP16QQmlListPropertyI7'
+        'QObjectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QWaylandXdgSurface::atFunction(QQmlListProperty<QObject> *list,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandXdgSurface::atFunction(QQmlListProperty<QObject>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN18QWaylandXdgSurface10atFunctionEP16QQmlListPropertyI7QOb'
+        'jectEx',
+        list, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgsurface.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN18QWaylandXdgSurface13clearFunctionEP16QQmlListPropertyI7'
+        'QObjectE',
+        list,
+    )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface *QWaylandXdgSurface::interface()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandXdgSurface::interface()
+    return Rituals.call('ritual_ZN18QWaylandXdgSurface9interfaceEv')
+
+  @staticmethod
   def interfaceName() -> QByteArray:
     """
     Calls Qt's 'QByteArray QWaylandXdgSurface::interfaceName()'.
@@ -174,6 +303,39 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromResource(resource: Optional[int]) -> Optional[QWaylandXdgSurface]:
+    """
+    Calls Qt's 'QWaylandXdgSurface
+    *QWaylandXdgSurface::fromResource(::wl_resource *resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgsurface.html#fromResource
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a '::wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandXdgSurface]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandXdgSurface *QWaylandXdgSurface::fromResource(::wl_resource
+    #      *resource)
+    address = Rituals.call(
+        'ritual_ZN18QWaylandXdgSurface12fromResourceEP11wl_resource',
+        resource,
+    )
+    return QWaylandXdgSurface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +343,12 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandXdgSurface'
+  #  The signals Qt declares in QWaylandXdgSurface, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'shellChanged', 'surfaceChanged', 'toplevelCreated', 'popupCreated',
+      'windowGeometryChanged',
+  )
 
   #  The functions Qt calls itself that QWaylandXdgSurface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -485,6 +653,22 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgSurfacePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
+    return self.uglySide.call('ritual_ZN18QWaylandXdgSurface6d_funcEv')
+
   @overload(QWaylandXdgShell, QWaylandSurface, QWaylandResource)
   @overload(QWaylandXdgShell, NoneType, QWaylandResource)
   @overload(NoneType, QWaylandSurface, QWaylandResource)
@@ -656,74 +840,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandXdgSurface::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.appendFunction' has no cute function yet. Qt's "
-        "'void QWaylandXdgSurface::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QWaylandXdgSurface::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.atFunction' has no cute function yet. Qt's "
-        "'QObject *QWaylandXdgSurface::atFunction(QQmlListProperty<QObject> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.clearFunction' has no cute function yet. Qt's "
-        "'void QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandXdgSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.countFunction' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QWaylandXdgSurface::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()': gives
-      'QWaylandXdgSurfacePrivate', which has no cute class yet.
-    - Qt's 'const QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
-      const': gives 'QWaylandXdgSurfacePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.d_func' has no cute function yet. Qt's "
-        "'QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()': gives "
-        "'QWaylandXdgSurfacePrivate', which has no cute class yet. Qt's "
-        "'const QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func() "
-        "const': gives 'QWaylandXdgSurfacePrivate', which has no cute class "
-        "yet.")
-
-  @staticmethod
   def data(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QObject> QWaylandXdgSurface::data()': gives a type
@@ -733,26 +849,3 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         "'QWaylandXdgSurface.data' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QWaylandXdgSurface::data()': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def fromResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandXdgSurface *QWaylandXdgSurface::fromResource(::wl_resource
-    *resource)': names '::wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.fromResource' has no cute function yet. Qt's "
-        "'QWaylandXdgSurface "
-        "*QWaylandXdgSurface::fromResource(::wl_resource *resource)': names "
-        "'::wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandXdgSurface::interface()': gives
-    'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.interface' has no cute function yet. Qt's "
-        "'const struct wl_interface *QWaylandXdgSurface::interface()': "
-        "gives 'struct wl_interface', which has no cute class yet.")

@@ -162,6 +162,9 @@ class QDeclarativePolygonMapItem(QDeclarativeGeoMapItemBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePolygonMapItem'
+  #  The signals Qt declares in QDeclarativePolygonMapItem, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('pathChanged', 'colorChanged')
 
   #  A C++ QDeclarativePolygonMapItem Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

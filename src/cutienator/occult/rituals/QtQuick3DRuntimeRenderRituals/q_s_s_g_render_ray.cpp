@@ -364,10 +364,12 @@ QSSGRenderRay *ritual_ZN13QSSGRenderRayC1ERK9QVector3DS2_(
 //  std::optional<QVector3D> QSSGRenderRay::intersect(const QSSGPlane
 //      &inPlane, const QSSGRenderRay &ray)
 extern "C" Q_DECL_EXPORT
-std::optional<QVector3D> *ritual_ZN13QSSGRenderRay9intersectERK9QSSGPlaneRKS_(
+QVector3D *ritual_ZN13QSSGRenderRay9intersectERK9QSSGPlaneRKS_(
     const QSSGPlane *inPlane,
     const QSSGRenderRay *ray) {
-  return new std::optional<QVector3D>(
+  return [](std::optional<QVector3D> given) -> QVector3D * {
+    return given ? new QVector3D(std::move(*given)) : nullptr;
+  }(
       QSSGRenderRay::intersect(
           *inPlane,
           *ray));
@@ -478,12 +480,14 @@ QVector<QSSGRenderRay::IntersectionResult> *ritual_ZN13QSSGRenderRay25intersectW
 //      &inGlobalTransform, const QSSGBounds3 &inBounds,
 //      QSSGRenderBasisPlanes inPlane) const
 extern "C" Q_DECL_EXPORT
-std::optional<QVector2D> *ritual_ZNK13QSSGRenderRay8relativeERK10QMatrix4x4RK11QSSGBounds321QSSGRenderBasisPlanes(
+QVector2D *ritual_ZNK13QSSGRenderRay8relativeERK10QMatrix4x4RK11QSSGBounds321QSSGRenderBasisPlanes(
     const QSSGRenderRay *self,
     const QMatrix4x4 *inGlobalTransform,
     const QSSGBounds3 *inBounds,
     QSSGRenderBasisPlanes inPlane) {
-  return new std::optional<QVector2D>(
+  return [](std::optional<QVector2D> given) -> QVector2D * {
+    return given ? new QVector2D(std::move(*given)) : nullptr;
+  }(
       self->relative(
           *inGlobalTransform,
           *inBounds,
@@ -493,11 +497,13 @@ std::optional<QVector2D> *ritual_ZNK13QSSGRenderRay8relativeERK10QMatrix4x4RK11Q
 //  std::optional<QVector2D> QSSGRenderRay::relativeXY(const QMatrix4x4
 //      &inGlobalTransform, const QSSGBounds3 &inBounds) const
 extern "C" Q_DECL_EXPORT
-std::optional<QVector2D> *ritual_ZNK13QSSGRenderRay10relativeXYERK10QMatrix4x4RK11QSSGBounds3(
+QVector2D *ritual_ZNK13QSSGRenderRay10relativeXYERK10QMatrix4x4RK11QSSGBounds3(
     const QSSGRenderRay *self,
     const QMatrix4x4 *inGlobalTransform,
     const QSSGBounds3 *inBounds) {
-  return new std::optional<QVector2D>(
+  return [](std::optional<QVector2D> given) -> QVector2D * {
+    return given ? new QVector2D(std::move(*given)) : nullptr;
+  }(
       self->relativeXY(
           *inGlobalTransform,
           *inBounds));

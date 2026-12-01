@@ -55,13 +55,13 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlBind that has a ritual and that Python can call
-  so far, 26 names in all: 'metaObject', 'tr', 'when', 'setWhen', 'object',
-  'setObject', 'property', 'setProperty', 'value', 'setValue', 'delayed',
-  'setDelayed', 'restoreMode', 'setRestoreMode', 'restoreModeChanged',
-  'objectChanged', 'propertyChanged', 'valueChanged', 'whenChanged',
-  'delayedChanged', 'setTarget', 'classBegin', 'componentComplete',
-  'prepareEval', 'eval', 'targetValueChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  so far, 27 names in all: 'metaObject', 'tr', 'd_func', 'when', 'setWhen',
+  'object', 'setObject', 'property', 'setProperty', 'value', 'setValue',
+  'delayed', 'setDelayed', 'restoreMode', 'setRestoreMode',
+  'restoreModeChanged', 'objectChanged', 'propertyChanged', 'valueChanged',
+  'whenChanged', 'delayedChanged', 'setTarget', 'classBegin',
+  'componentComplete', 'prepareEval', 'eval', 'targetValueChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +70,8 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     workings.
   - Qt's 'int QQmlBind::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlBindPrivate *QQmlBind::d_func()': gives 'QQmlBindPrivate',
-    which has no cute class yet.
-  - Qt's 'const QQmlBindPrivate *QQmlBind::d_func() const': gives
-    'QQmlBindPrivate', which has no cute class yet.
+  - Qt's 'const QQmlBindPrivate *QQmlBind::d_func() const': takes in Python
+    what 'QQmlBindPrivate *QQmlBind::d_func()' takes.
   - Qt's 'QQmlBind::~QQmlBind()': the destructor: Python never removes a C++
     QQmlBind.
 
@@ -164,6 +162,12 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlBind'
+  #  The signals Qt declares in QQmlBind, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'restoreModeChanged', 'objectChanged', 'propertyChanged',
+      'valueChanged', 'whenChanged', 'delayedChanged',
+  )
 
   #  Qt's QQmlBind is built on more than one class. The part of a C++
   #  QQmlBind that belongs to a class after the first begins somewhere inside
@@ -486,6 +490,22 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlBindPrivate *QQmlBind::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbind.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlBindPrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QQmlBindPrivate *QQmlBind::d_func()
+    return self.uglySide.call('ritual_ZN8QQmlBind6d_funcEv')
 
   def restoreModeChanged(self) -> None:
     """

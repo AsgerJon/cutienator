@@ -15,8 +15,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,10 +45,12 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLoggingRegistry that has a ritual and that Python
-  can call so far, 5 names in all: 'unregisterCategory',
-  'registerEnvironmentOverrideForCategory', 'instance', 'updateRules',
-  'defaultCategoryFilter'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  can call so far, 8 names in all: 'initializeRules', 'unregisterCategory',
+  'registerEnvironmentOverrideForCategory', 'setApiRules', 'installFilter',
+  'instance', 'updateRules', 'defaultCategoryFilter'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QLoggingRegistry that Python can read are
+  attributes, 1 in all: 'categoryFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,17 +58,14 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QLoggingRegistry::registerCategory(QLoggingCategory *category,
     QtMsgType enableForLevel)': names the enum 'QtMsgType', whose class
     cannot be named here.
-  - Qt's 'QLoggingCategory::CategoryFilter
-    QLoggingRegistry::installFilter(QLoggingCategory::CategoryFilter
-    filter)': takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member QLoggingCategory::CategoryFilter
-    QLoggingRegistry::categoryFilter': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member QLoggingCategory::CategoryFilter
+    QLoggingRegistry::categoryFilter': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  8 of the 15 functions Qt declares: 4 forbidden; 4 Qt's library has no name
+  6 of the 15 functions Qt declares: 4 forbidden; 2 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -79,10 +80,24 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QLoggingRegistry.
   - Each name of Qt's QLoggingRegistry that has no cute function yet,
-    '__init__', 'defaultCategory', 'initializeRules', 'installFilter',
-    'registerCategory', 'setApiRules', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'defaultCategory', 'registerCategory', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QLoggingRegistry, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class RuleSet(CuteNum):
+    """
+    The enum 'QLoggingRegistry::RuleSet' of Qt, with the 5 names Qt gives in
+    it.
+    """
+
+    QtConfigRules = Kee[int](0)
+    ConfigRules = Kee[int](1)
+    ApiRules = Kee[int](2)
+    EnvironmentRules = Kee[int](3)
+    NumRuleSets = Kee[int](4)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +160,12 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLoggingRegistry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  categoryFilter = Field()
 
   #  Virtual Variables
 
@@ -152,9 +173,39 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @categoryFilter.GET
+  def _getCategoryFilter(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QLoggingCategory::CategoryFilter
+    QLoggingRegistry::categoryFilter'.
+    """
+    #  reads the data member QLoggingCategory::CategoryFilter
+    #      QLoggingRegistry::categoryFilter
+    return self.uglySide.call(
+        'ritual_get_16QLoggingRegistry14categoryFilter',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def setApiRules(self, content: str) -> None:
+    """
+    Calls Qt's 'void QLoggingRegistry::setApiRules(const QString &content)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qloggingregistry.html#setApiRules
+
+    Parameters
+    ----------
+
+    content : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QLoggingRegistry::setApiRules(const QString &content)
+    self.uglySide.call(
+        'ritual_ZN16QLoggingRegistry11setApiRulesERK7QString', content,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +253,16 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def initializeRules(self) -> None:
+    """
+    Calls Qt's 'void QLoggingRegistry::initializeRules()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingregistry.html#initializeRules
+    """
+    #  void QLoggingRegistry::initializeRules()
+    self.uglySide.call('ritual_ZN16QLoggingRegistry15initializeRulesEv')
 
   @overload(QLoggingCategory)
   @overload(NoneType)
@@ -261,6 +322,40 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
         self._bytesOf(categoryName), self._bytesOf(environment),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def installFilter(self, filter: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'QLoggingCategory::CategoryFilter
+    QLoggingRegistry::installFilter(QLoggingCategory::CategoryFilter
+    filter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingregistry.html#installFilter
+
+    Parameters
+    ----------
+
+    filter : Optional[int]
+      The address of a 'void (*)(QLoggingCategory *)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(QLoggingCategory *)', as a
+      number; None when Qt gave back no address.
+    """
+    #  QLoggingCategory::CategoryFilter
+    #      QLoggingRegistry::installFilter(QLoggingCategory::CategoryFilter
+    #      filter)
+    return self.uglySide.call(
+        'ritual_ZN16QLoggingRegistry13installFilterEPFvP16QLoggingCategoryE',
+        filter,
+    )
+
   def updateRules(self) -> None:
     """
     Calls Qt's 'void QLoggingRegistry::updateRules()'.
@@ -286,32 +381,6 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
         "'defaultLoggingCategory'; did you mean 'defaultCategory'?.")
 
   @staticmethod
-  def initializeRules(*__, **_) -> Never:
-    """
-    Qt's 'void QLoggingRegistry::initializeRules()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'debugMsg'.
-    """
-    raise NotImplementedError(
-        "'QLoggingRegistry.initializeRules' has no cute function yet. Qt's "
-        "'void QLoggingRegistry::initializeRules()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'debugMsg'.")
-
-  @staticmethod
-  def installFilter(*__, **_) -> Never:
-    """
-    Qt's 'QLoggingCategory::CategoryFilter
-    QLoggingRegistry::installFilter(QLoggingCategory::CategoryFilter
-    filter)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLoggingRegistry.installFilter' has no cute function yet. Qt's "
-        "'QLoggingCategory::CategoryFilter "
-        "QLoggingRegistry::installFilter(QLoggingCategory::CategoryFilter "
-        "filter)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def registerCategory(*__, **_) -> Never:
     """
     Qt's 'void QLoggingRegistry::registerCategory(QLoggingCategory *category,
@@ -323,17 +392,3 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
         "'void QLoggingRegistry::registerCategory(QLoggingCategory "
         "*category, QtMsgType enableForLevel)': names the enum 'QtMsgType', "
         "whose class cannot be named here.")
-
-  @staticmethod
-  def setApiRules(*__, **_) -> Never:
-    """
-    Qt's 'void QLoggingRegistry::setApiRules(const QString &content)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'qtLoggingDebug'.
-    """
-    raise NotImplementedError(
-        "'QLoggingRegistry.setApiRules' has no cute function yet. Qt's "
-        "'void QLoggingRegistry::setApiRules(const QString &content)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'qtLoggingDebug'.")

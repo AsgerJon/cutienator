@@ -7,6 +7,11 @@
 //  class declares, so that header is included first. Not written: the
 //  data members. The class declares no virtual function of its own: the
 //  Cute class takes those of Qt3DCore::QBackendNodePrivate.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
 #include <Qt3DInput/6.12.0/Qt3DInput/private/qabstractphysicaldevicebackendnode_p.h>
@@ -165,4 +170,79 @@ bool ritual_take_Qt3DInput_QAbstractPhysicalDeviceBackendNodePrivate(
     const char *key,
     void *call) {
   return static_cast<CuteQt3DInput_QAbstractPhysicalDeviceBackendNodePrivate *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt3DCore::QNodeIdVector Qt3DInput::QAbstractPhysica
+//      lDeviceBackendNodePrivate::m_currentAxisSettingIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate23m_currentAxisSettingIds(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self) {
+  return &self->m_currentAxisSettingIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector Qt3DInput::QAbstractPhysic
+//      alDeviceBackendNodePrivate::m_currentAxisSettingIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate23m_currentAxisSettingIds(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_currentAxisSettingIds = *value;
+}
+
+//  reads the data member QList<Input::AxisIdSetting>
+//      Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate::m_axisSettings
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::Input::AxisIdSetting> *ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate14m_axisSettings(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self) {
+  return &self->m_axisSettings;
+}
+
+//  writes the data member QList<Input::AxisIdSetting>
+//      Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate::m_axisSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate14m_axisSettings(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self,
+    const QList<Qt3DInput::Input::AxisIdSetting> *value) {
+  self->m_axisSettings = *value;
+}
+
+//  reads the data member QList<Input::AxisIdFilter>
+//      Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate::m_axisFilters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::Input::AxisIdFilter> *ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_axisFilters(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self) {
+  return &self->m_axisFilters;
+}
+
+//  writes the data member QList<Input::AxisIdFilter>
+//      Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate::m_axisFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_axisFilters(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self,
+    const QList<Qt3DInput::Input::AxisIdFilter> *value) {
+  self->m_axisFilters = *value;
+}
+
+//  reads the data member QInputAspect *
+//      Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate::m_inputAspect
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputAspect *ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_inputAspect(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self) {
+  return self->m_inputAspect;
+}
+
+//  writes the data member QInputAspect *
+//      Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate::m_inputAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_inputAspect(
+    Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate *self,
+    Qt3DInput::QInputAspect *value) {
+  self->m_inputAspect = value;
 }

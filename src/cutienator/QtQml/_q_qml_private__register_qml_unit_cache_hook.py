@@ -17,6 +17,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   """
@@ -34,7 +37,8 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   No function of Qt's QQmlPrivate::RegisterQmlUnitCacheHook yet. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QQmlPrivate::RegisterQmlUnitCacheHook that Python can read are attributes,
-  1 in all: 'structVersion'; see the section 'NAMESPACE'.
+  2 in all: 'structVersion', 'lookupCachedQmlUnit'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,9 +47,9 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
     'QQmlPrivate::RegisterQmlUnitCacheHook::~RegisterQmlUnitCacheHook()': the
     destructor: Python removes its C++ QQmlPrivate::RegisterQmlUnitCacheHook
     by it, and has no other use for it.
-  - Qt's 'reads the data member QmlUnitCacheLookupFunction
-    QQmlPrivate::RegisterQmlUnitCacheHook::lookupCachedQmlUnit': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member QmlUnitCacheLookupFunction
+    QQmlPrivate::RegisterQmlUnitCacheHook::lookupCachedQmlUnit': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -91,6 +95,7 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   structVersion = Field()
+  lookupCachedQmlUnit = Field()
 
   #  Virtual Variables
 
@@ -108,6 +113,19 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::RegisterQmlUnitCacheHook::structVersion
     return self.uglySide.call(
         'ritual_get_11QQmlPrivate24RegisterQmlUnitCacheHook13structVersion',
+    )
+
+  @lookupCachedQmlUnit.GET
+  def _getLookupCachedQmlUnit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlPrivate::QmlUnitCacheLookupFunction
+    QQmlPrivate::RegisterQmlUnitCacheHook::lookupCachedQmlUnit'.
+    """
+    #  reads the data member QmlUnitCacheLookupFunction
+    #      QQmlPrivate::RegisterQmlUnitCacheHook::lookupCachedQmlUnit
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterQmlUnitCacheHook19lookupCachedQm'
+        'lUnit',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK21QStyleKitStylePrivate13SubElementKey7isValidEv": [
+      "bool", "address"
+    ],
+    "ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKeyES2_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN21QStyleKitStylePrivate13SubElementKeyC1Ev": ["address"],
+    "ritual_get_21QStyleKitStylePrivate13SubElementKey6widget": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate13SubElementKey6widget": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDataStream, QDebug, QPointF
 else:
@@ -28,6 +29,10 @@ else:
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QPointF = WAIT['QPointF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QEasingCurve(CuteMixin, metaclass=MetaCute):
@@ -43,11 +48,14 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QEasingCurve that has a ritual and that Python can
-  call so far, 17 names in all: 'swap', 'amplitude', 'setAmplitude',
+  call so far, 19 names in all: 'swap', 'amplitude', 'setAmplitude',
   'period', 'setPeriod', 'overshoot', 'setOvershoot',
   'addCubicBezierSegment', 'addTCBSegment', 'toCubicSpline', 'type',
-  'setType', 'valueForProgress', 'fromCubicBezier', '__rlshift__', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  'setType', 'setCustomType', 'customType', 'valueForProgress',
+  'fromCubicBezier', '__rlshift__', '__eq__', '__ne__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QEasingCurve
+  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +68,10 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QEasingCurve &QEasingCurve::operator=(QEasingCurve &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QEasingCurve::setCustomType(EasingFunction func)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'EasingFunction QEasingCurve::customType() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QEasingCurve &a1)': an
     operator between other classes, written inside this one.
-  - Qt's 'reads the data member QEasingCurvePrivate * QEasingCurve::d_ptr':
-    gives 'QEasingCurvePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QEasingCurvePrivate * QEasingCurve::d_ptr':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +90,6 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QEasingCurve back gives a copy the ritual made for
     Python, in a new cute QEasingCurve.
-  - Each name of Qt's QEasingCurve that has no cute function yet,
-    'customType', 'setCustomType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QEasingCurve, each a class in here as in C++,
@@ -209,12 +210,26 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QEasingCurve, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QEasingCurvePrivate * QEasingCurve::d_ptr'.
+    """
+    #  reads the data member QEasingCurvePrivate * QEasingCurve::d_ptr
+    return self.uglySide.call('ritual_get_12QEasingCurve5d_ptr')
 
   def amplitude(self) -> float:
     """
@@ -277,6 +292,22 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     return QEasingCurve.Type(self.uglySide.call(
         'ritual_ZNK12QEasingCurve4typeEv',
     ))
+
+  def customType(self) -> Optional[int]:
+    """
+    Calls Qt's 'EasingFunction QEasingCurve::customType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeasingcurve.html#customType
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'qreal (*)(qreal)', as a number; None when
+      Qt gave back no address.
+    """
+    #  EasingFunction QEasingCurve::customType() const
+    return self.uglySide.call('ritual_ZNK12QEasingCurve10customTypeEv')
 
   @overload(float)
   def valueForProgress(self, progress: float) -> float:
@@ -365,6 +396,24 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QEasingCurve7setTypeENS_4TypeE', type.value,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def setCustomType(self, func: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QEasingCurve::setCustomType(EasingFunction func)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeasingcurve.html#setCustomType
+
+    Parameters
+    ----------
+
+    func : Optional[int]
+      The address of a 'qreal (*)(qreal)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QEasingCurve::setCustomType(EasingFunction func)
+    self.uglySide.call('ritual_ZN12QEasingCurve13setCustomTypeEPFddE', func)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -669,25 +718,3 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QEasingCurve13addTCBSegmentERK7QPointFddd',
         self._valueOf(nextPoint, 'QPointF'), t, c, b,
     )
-
-  @staticmethod
-  def customType(*__, **_) -> Never:
-    """
-    Qt's 'EasingFunction QEasingCurve::customType() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QEasingCurve.customType' has no cute function yet. Qt's "
-        "'EasingFunction QEasingCurve::customType() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setCustomType(*__, **_) -> Never:
-    """
-    Qt's 'void QEasingCurve::setCustomType(EasingFunction func)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QEasingCurve.setCustomType' has no cute function yet. Qt's 'void "
-        "QEasingCurve::setCustomType(EasingFunction func)': takes a type "
-        "Python has no way to hand over yet.")

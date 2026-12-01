@@ -201,6 +201,13 @@ class QQuick3DLoader(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DLoader'
+  #  The signals Qt declares in QQuick3DLoader, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'itemChanged', 'activeChanged', 'sourceChanged',
+      'sourceComponentChanged', 'statusChanged', 'progressChanged', 'loaded',
+      'asynchronousChanged',
+  )
 
   #  A C++ QQuick3DLoader Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

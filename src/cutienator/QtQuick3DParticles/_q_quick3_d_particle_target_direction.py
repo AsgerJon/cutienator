@@ -151,6 +151,12 @@ class QQuick3DParticleTargetDirection(QQuick3DParticleDirection):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleTargetDirection'
+  #  The signals Qt declares in QQuick3DParticleTargetDirection, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'positionChanged', 'positionVariationChanged', 'normalizedChanged',
+      'magnitudeChanged', 'magnitudeChangedVariation',
+  )
 
   #  What C++ makes a QQuick3DParticleTargetDirection of, unasked, where a
   #  QQuick3DParticleTargetDirection is taken: the one argument of each

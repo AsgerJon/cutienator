@@ -43,30 +43,24 @@ class Context(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Compiler::Context that has a ritual and that
-  Python can call so far, 9 names in all: 'hasArgument', 'findArgument',
-  'findMember', 'requiresImplicitReturnValue', 'addUsedVariable',
-  'addLocalVar', 'resolveName', 'canHaveTailCalls', 'isCaseBlock'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QV4::Compiler::Context that Python can read are attributes, 42 in all:
-  'parent', 'name', 'line', 'column', 'registerCountInFunction',
-  'functionIndex', 'blockIndex', 'formals', 'arguments', 'returnType',
-  'locals', 'moduleRequests', 'importEntries', 'exportEntries',
-  'localNameForDefaultExport', 'nestedContexts', 'controlFlow', 'code',
-  'lineAndStatementNumberMapping', 'nRegisters', 'registerOffset',
-  'sizeOfLocalTemporalDeadZone', 'firstTemporalDeadZoneRegister',
-  'sizeOfRegisterTemporalDeadZone', 'hasDirectEval', 'allVarsEscape',
-  'hasNestedFunctions', 'isStrict', 'isArrowFunction', 'isGenerator',
-  'usesThis', 'innerFunctionAccessesThis', 'innerFunctionAccessesNewTarget',
-  'returnsClosure', 'argumentsCanEscape', 'requiresExecutionContext',
-  'isWithBlock', 'isCatchBlock', 'caughtVariable',
-  'lastBlockInitializerLocation', 'usesArgumentsObject', 'contextType'; see
-  the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QV4::Compiler::Context::memberInfo(const QString &name, const
-    Member **m) const': takes a type Python has no way to hand over yet.
+  Python can call so far, 10 names in all: 'hasArgument', 'findArgument',
+  'findMember', 'memberInfo', 'requiresImplicitReturnValue',
+  'addUsedVariable', 'addLocalVar', 'resolveName', 'canHaveTailCalls',
+  'isCaseBlock'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QV4::Compiler::Context that Python can read are
+  attributes, 42 in all: 'parent', 'name', 'line', 'column',
+  'registerCountInFunction', 'functionIndex', 'blockIndex', 'formals',
+  'arguments', 'returnType', 'locals', 'moduleRequests', 'importEntries',
+  'exportEntries', 'localNameForDefaultExport', 'nestedContexts',
+  'controlFlow', 'code', 'lineAndStatementNumberMapping', 'nRegisters',
+  'registerOffset', 'sizeOfLocalTemporalDeadZone',
+  'firstTemporalDeadZoneRegister', 'sizeOfRegisterTemporalDeadZone',
+  'hasDirectEval', 'allVarsEscape', 'hasNestedFunctions', 'isStrict',
+  'isArrowFunction', 'isGenerator', 'usesThis', 'innerFunctionAccessesThis',
+  'innerFunctionAccessesNewTarget', 'returnsClosure', 'argumentsCanEscape',
+  'requiresExecutionContext', 'isWithBlock', 'isCatchBlock',
+  'caughtVariable', 'lastBlockInitializerLocation', 'usesArgumentsObject',
+  'contextType'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -85,9 +79,8 @@ class Context(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QV4::Compiler::Context.
   - Each name of Qt's QV4::Compiler::Context that has no cute function yet,
-    'emitBlockFooter', 'emitBlockHeader', 'memberInfo',
-    'setupFunctionIndices', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'emitBlockFooter', 'emitBlockHeader', 'setupFunctionIndices', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Compiler::Context, each a class in here
@@ -2500,6 +2493,37 @@ class Context(CuteMixin, metaclass=MetaCute):
     )
     return QV4.Compiler.Context.Member._cuteOwning(address)
 
+  @overload(str, object)
+  def memberInfo(self, name: str, m: object) -> bool:
+    """
+    Calls Qt's 'bool QV4::Compiler::Context::memberInfo(const QString &name,
+    const Member **m) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-context.html#memberInfo
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    m : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QV4::Compiler::Context::memberInfo(const QString &name, const
+    #      Member **m) const
+    m = self._memoryOf(m, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZNK3QV48Compiler7Context10memberInfoERK7QStringPPKNS1_6Memb'
+        'erE',
+        name, m[0],
+    )
+
   def requiresImplicitReturnValue(self) -> bool:
     """
     Calls Qt's 'bool QV4::Compiler::Context::requiresImplicitReturnValue()
@@ -3386,18 +3410,6 @@ class Context(CuteMixin, metaclass=MetaCute):
         "'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def memberInfo(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Compiler::Context::memberInfo(const QString &name, const
-    Member **m) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.Context.memberInfo' has no cute function yet. Qt's "
-        "'bool QV4::Compiler::Context::memberInfo(const QString &name, "
-        "const Member **m) const': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def setupFunctionIndices(*__, **_) -> Never:

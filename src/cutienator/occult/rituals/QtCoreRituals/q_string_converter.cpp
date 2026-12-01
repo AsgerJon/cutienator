@@ -93,9 +93,14 @@ const char *ritual_ZNK16QStringConverter4nameEv(
 //  std::optional<Encoding> QStringConverter::encodingForName(QAnyStringView
 //      name)
 extern "C" Q_DECL_EXPORT
-std::optional<QStringConverter::Encoding> *ritual_ZN16QStringConverter15encodingForNameE14QAnyStringView(
+long long *ritual_ZN16QStringConverter15encodingForNameE14QAnyStringView(
     const QString *name) {
-  return new std::optional<QStringConverter::Encoding>(
+  static thread_local long long held;
+  return [](const std::optional<QStringConverter::Encoding> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       QStringConverter::encodingForName(
           QAnyStringView(*name)));
 }
@@ -110,10 +115,15 @@ const char *ritual_ZN16QStringConverter15nameForEncodingENS_8EncodingE(
 //  std::optional<Encoding> QStringConverter::encodingForData(QByteArrayView
 //      data, char16_t expectedFirstCharacter)
 extern "C" Q_DECL_EXPORT
-std::optional<QStringConverter::Encoding> *ritual_ZN16QStringConverter15encodingForDataE14QByteArrayViewDs(
+long long *ritual_ZN16QStringConverter15encodingForDataE14QByteArrayViewDs(
     const QByteArrayView *data,
     char16_t expectedFirstCharacter) {
-  return new std::optional<QStringConverter::Encoding>(
+  static thread_local long long held;
+  return [](const std::optional<QStringConverter::Encoding> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       QStringConverter::encodingForData(
           *data,
           expectedFirstCharacter));
@@ -122,9 +132,14 @@ std::optional<QStringConverter::Encoding> *ritual_ZN16QStringConverter15encoding
 //  std::optional<Encoding> QStringConverter::encodingForHtml(QByteArrayView
 //      data)
 extern "C" Q_DECL_EXPORT
-std::optional<QStringConverter::Encoding> *ritual_ZN16QStringConverter15encodingForHtmlE14QByteArrayView(
+long long *ritual_ZN16QStringConverter15encodingForHtmlE14QByteArrayView(
     const QByteArrayView *data) {
-  return new std::optional<QStringConverter::Encoding>(
+  static thread_local long long held;
+  return [](const std::optional<QStringConverter::Encoding> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       QStringConverter::encodingForHtml(
           *data));
 }

@@ -51,13 +51,13 @@ class QQuickAction(QObject):
   -----------
 
   Every function of Qt's QQuickAction that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'text', 'setText',
+  call so far, 28 names in all: 'metaObject', 'tr', 'text', 'setText',
   'icon', 'setIcon', 'isEnabled', 'setEnabled', 'resetEnabled', 'isChecked',
   'setChecked', 'isCheckable', 'setCheckable', 'shortcut', 'setShortcut',
   'toggle', 'trigger', 'textChanged', 'iconChanged', 'enabledChanged',
   'checkedChanged', 'checkableChanged', 'shortcutChanged', 'toggled',
-  'triggered', 'event', 'eventFilter'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'triggered', 'event', 'eventFilter', 'd_func'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,8 @@ class QQuickAction(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickAction::~QQuickAction()': the destructor: Python never
     removes a C++ QQuickAction.
-  - Qt's 'QQuickActionPrivate *QQuickAction::d_func()': gives
-    'QQuickActionPrivate', which has no cute class yet.
-  - Qt's 'const QQuickActionPrivate *QQuickAction::d_func() const': gives
-    'QQuickActionPrivate', which has no cute class yet.
+  - Qt's 'const QQuickActionPrivate *QQuickAction::d_func() const': takes in
+    Python what 'QQuickActionPrivate *QQuickAction::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -148,6 +146,12 @@ class QQuickAction(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAction'
+  #  The signals Qt declares in QQuickAction, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'iconChanged', 'enabledChanged', 'checkedChanged',
+      'checkableChanged', 'shortcutChanged', 'toggled', 'triggered',
+  )
 
   #  A C++ QQuickAction Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -684,3 +688,19 @@ class QQuickAction(QObject):
     return self.uglySide.call(
         ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickActionPrivate *QQuickAction::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickaction.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickActionPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickActionPrivate *QQuickAction::d_func()
+    return self.uglySide.call('ritual_ZN12QQuickAction6d_funcEv')

@@ -1,0 +1,47 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qglobal.h>
+#if QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+#include <QtCore/qpermissions.h>
+#include <QtCore/QLocationPermission>
+
+//  QLocationPermission::U::U()
+extern "C" Q_DECL_EXPORT
+QLocationPermission::U *ritual_ZN19QLocationPermission1UC1Ev() {
+  return new QLocationPermission::U();
+}
+
+//  QLocationPermission::U::U(ShortData _data)
+extern "C" Q_DECL_EXPORT
+QLocationPermission::U *ritual_ZN19QLocationPermission1UC1ENS_9ShortDataE(
+    const QLocationPermission::ShortData *_data) {
+  return new QLocationPermission::U(*_data);
+}
+
+//  QLocationPermission::U::U(QLocationPermissionPrivate *_d)
+extern "C" Q_DECL_EXPORT
+QLocationPermission::U *ritual_ZN19QLocationPermission1UC1EP26QLocationPermissionPrivate(
+    QLocationPermissionPrivate *_d) {
+  return new QLocationPermission::U(_d);
+}
+
+//  reads the data member QLocationPermissionPrivate *
+//      QLocationPermission::U::d
+extern "C" Q_DECL_EXPORT
+QLocationPermissionPrivate *ritual_get_19QLocationPermission1U1d(
+    QLocationPermission::U *self) {
+  return self->d;
+}
+
+//  writes the data member QLocationPermissionPrivate *
+//      QLocationPermission::U::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocationPermission1U1d(
+    QLocationPermission::U *self,
+    QLocationPermissionPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)

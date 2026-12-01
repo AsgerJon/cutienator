@@ -69,7 +69,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   -----------
 
   Every function of Qt's QAccessibleQuickItem that has a ritual and that
-  Python can call so far, 43 names in all: 'isValid', 'window', 'rect',
+  Python can call so far, 44 names in all: 'isValid', 'window', 'rect',
   'viewRect', 'clipsChildren', 'childAt', 'parent', 'child', 'childCount',
   'indexOfChild', 'childItems', 'state', 'role', 'text', 'setText',
   'isAccessible', 'actionNames', 'doAction', 'keyBindingsForAction',
@@ -78,10 +78,10 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   'removeSelection', 'setSelection', 'cursorPosition', 'setCursorPosition',
   'textBeforeOffset', 'textAfterOffset', 'textAtOffset', 'characterCount',
   'characterRect', 'offsetAtPoint', 'scrollToSubstring', 'attributes',
-  'textDocument', 'attributeKeys', 'attributeValue', 'item'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QAccessibleQuickItem that Python can read are attributes, 1 in all:
-  'm_doc'; see the section 'NAMESPACE'.
+  'textDocument', 'attributeKeys', 'attributeValue', 'item',
+  'interface_cast'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QAccessibleQuickItem that Python can read are
+  attributes, 1 in all: 'm_doc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,9 +89,6 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
     QAccessibleQuickItem::relations(QAccessible::Relation match) const':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    *QAccessibleQuickItem::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -1280,3 +1277,36 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QAccessibleQuickItem17scrollToSubstringEii'
     self.uglySide.call(ritual, a0, a1)
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleQuickItem::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleQuickItem::interface_cast(QAccessible::InterfaceType
+    #      t)
+    ritual = (
+        'ritual_ZN20QAccessibleQuickItem14interface_castEN11QAccessible13In'
+        'terfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAccessibleQuickItem14interface_castEN11QAccessib'
+          'le13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)

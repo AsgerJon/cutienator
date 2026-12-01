@@ -15,36 +15,40 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
-class UiSourceElement(CuteMixin, metaclass=MetaCute):
+class UiSourceElement(QQmlJS.AST.UiObjectMember):
   """
   The cute side of Qt's QQmlJS::AST::UiSourceElement: a plain Python object
   standing in front of one C++ QQmlJS::AST::UiSourceElement.
+
+  It is built on the cute 'QQmlJS::AST::UiObjectMember', as Qt's
+  QQmlJS::AST::UiSourceElement is built on Qt's QQmlJS::AST::UiObjectMember,
+  and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::UiSourceElement that has a ritual and
-  that Python can call so far, 2 names in all: 'firstSourceLocation',
-  'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::UiSourceElement::UiSourceElement(Node
-    *sourceElement)': names 'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::UiSourceElement::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member Node *
-    QQmlJS::AST::UiSourceElement::sourceElement': gives 'QQmlJS::AST::Node',
-    which has no cute class yet.
+  that Python can call so far, 3 names in all: 'firstSourceLocation',
+  'lastSourceLocation', 'accept0'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlJS::AST::UiSourceElement that
+  Python can read are attributes, 1 in all: 'sourceElement'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -57,9 +61,6 @@ class UiSourceElement(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::UiSourceElement.
-  - Each name of Qt's QQmlJS::AST::UiSourceElement that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,12 +85,31 @@ class UiSourceElement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiSourceElement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sourceElement = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceElement.GET
+  def _getSourceElement(self) -> Optional[QQmlJS.AST.Node]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Node *
+    QQmlJS::AST::UiSourceElement::sourceElement'.
+    """
+    #  reads the data member Node *
+    #      QQmlJS::AST::UiSourceElement::sourceElement
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiSourceElement13sourceElement',
+    )
+    return QQmlJS.AST.Node._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -144,6 +164,22 @@ class UiSourceElement(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sourceElement.SET
+  def _setSourceElement(self, value: QQmlJS.AST.Node) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Node *
+    QQmlJS::AST::UiSourceElement::sourceElement'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Node, NoneType)):
+      raise TypeException('sourceElement', value, QQmlJS.AST.Node, NoneType)
+    #  writes the data member Node *
+    #      QQmlJS::AST::UiSourceElement::sourceElement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiSourceElement13sourceElement',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,17 +192,39 @@ class UiSourceElement(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Node)
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
+  @overload(NoneType, QQmlJS.AST.Node)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      sourceElement: Optional[QQmlJS.AST.Node],
+  ) -> None:
     """
-    Qt's 'QQmlJS::AST::UiSourceElement::UiSourceElement(Node
-    *sourceElement)': names 'QQmlJS::AST::Node', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::UiSourceElement::UiSourceElement(Node *sourceElement)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uisourceelement.html#UiSourceElement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sourceElement : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiSourceElement.__init__' has no cute function yet. "
-        "Qt's 'QQmlJS::AST::UiSourceElement::UiSourceElement(Node "
-        "*sourceElement)': names 'QQmlJS::AST::Node', which has no cute "
-        "class yet.")
+    #  QQmlJS::AST::UiSourceElement::UiSourceElement(Node *sourceElement)
+    self._noteCreation(UiSourceElement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST15UiSourceElementC1EPNS0_4NodeE',
+        self._addressOf(pool), self._addressOf(sourceElement),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,14 +246,28 @@ class UiSourceElement(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::UiSourceElement::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+    Calls Qt's 'void QQmlJS::AST::UiSourceElement::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uisourceelement.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiSourceElement.accept0' has no cute function yet. "
-        "Qt's 'void QQmlJS::AST::UiSourceElement::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")
+    #  void QQmlJS::AST::UiSourceElement::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST15UiSourceElement7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST15UiSourceElement7accept0EPNS0_11BaseVis'
+          'itorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

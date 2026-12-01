@@ -16,14 +16,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QImageIOHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QVariant
   from . import QImage
@@ -53,26 +54,17 @@ class QPpmHandler(QImageIOHandler):
   -----------
 
   Every function of Qt's QPpmHandler that has a ritual and that Python can
-  call so far, 6 names in all: 'canRead', 'read', 'write', 'option',
-  'setOption', 'supportsOption'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QPpmHandler that Python can read are attributes, 4 in all: 'width',
-  'height', 'mcc', 'subType'; see the section 'NAMESPACE'.
+  call so far, 7 names in all: 'canRead', 'read', 'write', 'option',
+  'setOption', 'supportsOption', 'readHeader'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QPpmHandler that Python can
+  read are attributes, 6 in all: 'state', 'type', 'width', 'height', 'mcc',
+  'subType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member State QPpmHandler::state': gives the enum
-    'QPpmHandler::State', whose class cannot be named here.
-  - Qt's 'reads the data member char QPpmHandler::type': gives a single
-    letter as C has it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QPpmHandler.
+  - Qt's 'writes the data member char QPpmHandler::type': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -85,10 +77,19 @@ class QPpmHandler(QImageIOHandler):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPpmHandler.
-  - Each name of Qt's QPpmHandler that has no cute function yet, '__init__',
-    'readHeader', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
+
+  #  The enums Qt writes inside QPpmHandler, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class State(CuteNum):
+    """
+    The enum 'QPpmHandler::State' of Qt, with the 3 names Qt gives in it.
+    """
+
+    Ready = Kee[int](0)
+    ReadHeader = Kee[int](1)
+    Error = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +113,8 @@ class QPpmHandler(QImageIOHandler):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  state = Field()
+  type = Field()
   width = Field()
   height = Field()
   mcc = Field()
@@ -122,6 +125,25 @@ class QPpmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.GET
+  def _getState(self) -> State:
+    """
+    Reads Qt's data member 'QPpmHandler::State QPpmHandler::state'.
+    """
+    #  reads the data member State QPpmHandler::state
+    return QPpmHandler.State(self.uglySide.call(
+        'ritual_get_11QPpmHandler5state',
+    ))
+
+  @type.GET
+  def _getType(self) -> str:
+    """
+    Reads Qt's data member 'char QPpmHandler::type'.
+    """
+    #  reads the data member char QPpmHandler::type
+    letter = self.uglySide.call('ritual_get_11QPpmHandler4type')
+    return letter.decode('latin-1')
 
   @width.GET
   def _getWidth(self) -> int:
@@ -226,10 +248,13 @@ class QPpmHandler(QImageIOHandler):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QPpmHandler::option(ImageOption option) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QPpmHandler6optionEN15QImageIOHandler11ImageOptionE',
-        option.value,
-    )
+    ritual = (
+        'ritual_ZNK11QPpmHandler6optionEN15QImageIOHandler11ImageOptionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QPpmHandler6optionEN15QImageIOHandler11ImageOpti'
+          'onE')
+    address = self.uglySide.call(ritual, option.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -259,6 +284,17 @@ class QPpmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QPpmHandler::State QPpmHandler::state'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPpmHandler.State):
+      raise TypeException('state', value, QPpmHandler.State)
+    #  writes the data member State QPpmHandler::state
+    self.uglySide.call('ritual_set_11QPpmHandler5state', value.value)
 
   @width.SET
   def _setWidth(self, value: int) -> None:
@@ -351,18 +387,18 @@ class QPpmHandler(QImageIOHandler):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QPpmHandler::QPpmHandler()': leans on 'QPpmHandler::read(QImage*)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    Notes what was given, for Qt's 'QPpmHandler::QPpmHandler()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qppmhandler.html#QPpmHandler
     """
-    raise NotImplementedError(
-        "'QPpmHandler.__init__' has no cute function yet. Qt's "
-        "'QPpmHandler::QPpmHandler()': leans on "
-        "'QPpmHandler::read(QImage*)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+    #  QPpmHandler::QPpmHandler()
+    self._noteCreation(QPpmHandler, lambda: Rituals.call(
+        'ritual_ZN11QPpmHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,9 +436,10 @@ class QPpmHandler(QImageIOHandler):
       object.
     """
     #  bool QPpmHandler::read(QImage *image)
-    return self.uglySide.call(
-        'ritual_ZN11QPpmHandler4readEP6QImage', self._addressOf(image),
-    )
+    ritual = 'ritual_ZN11QPpmHandler4readEP6QImage'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QPpmHandler4readEP6QImage'
+    return self.uglySide.call(ritual, self._addressOf(image))
 
   @overload(QImage)
   def write(self, image: QImage) -> bool:
@@ -424,15 +461,11 @@ class QPpmHandler(QImageIOHandler):
       ritual = 'ritual_own_ZN11QPpmHandler5writeERK6QImage'
     return self.uglySide.call(ritual, self._valueOf(image))
 
-  @staticmethod
-  def readHeader(*__, **_) -> Never:
+  def readHeader(self) -> bool:
     """
-    Qt's 'bool QPpmHandler::readHeader()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'read_pbm_header'.
+    Calls Qt's 'bool QPpmHandler::readHeader()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qppmhandler.html#readHeader
     """
-    raise NotImplementedError(
-        "'QPpmHandler.readHeader' has no cute function yet. Qt's 'bool "
-        "QPpmHandler::readHeader()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'read_pbm_header'.")
+    #  bool QPpmHandler::readHeader()
+    return self.uglySide.call('ritual_ZN11QPpmHandler10readHeaderEv')

@@ -20,10 +20,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
 else:
@@ -50,24 +51,12 @@ class PatternProperty(QQmlJS.AST.PatternElement):
   -----------
 
   Every function of Qt's QQmlJS::AST::PatternProperty that has a ritual and
-  that Python can call so far, 4 names in all: 'firstSourceLocation',
-  'lastSourceLocation', 'boundNames', 'convertLiteralToAssignmentPattern'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QQmlJS::AST::PatternProperty
-  that Python can read are attributes, 2 in all: 'name', 'colonToken'; see
-  the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
-    QStringView n, ExpressionNode *i)': names 'QQmlJS::AST::ExpressionNode',
-    which has no cute class yet.
-  - Qt's 'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
-    Pattern *pattern, ExpressionNode *i)': names 'QQmlJS::AST::Pattern',
-    which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::PatternProperty::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  that Python can call so far, 5 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation', 'boundNames',
+  'convertLiteralToAssignmentPattern'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QQmlJS::AST::PatternProperty that
+  Python can read are attributes, 2 in all: 'name', 'colonToken'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -86,9 +75,6 @@ class PatternProperty(QQmlJS.AST.PatternElement):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::PatternProperty.
-  - Each name of Qt's QQmlJS::AST::PatternProperty that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,32 +239,177 @@ class PatternProperty(QQmlJS.AST.PatternElement):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'], str)
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str)
+  @overload(NoneType, WAIT['QQmlJS.AST.PropertyName'], str)
+  @overload(NoneType, NoneType, str)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'], str,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'], str,
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, str,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str, NoneType)
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.PropertyName'], str,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(NoneType, WAIT['QQmlJS.AST.PropertyName'], str, NoneType)
+  @overload(NoneType, NoneType, str, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, NoneType, str, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      name: Optional[QQmlJS.AST.PropertyName],
+      n: str,
+      i: Optional[QQmlJS.AST.ExpressionNode] = None,
+  ) -> None:
     """
-    - Qt's 'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
-      QStringView n, ExpressionNode *i)': names
-      'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-    - Qt's 'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
-      Pattern *pattern, ExpressionNode *i)': names 'QQmlJS::AST::Pattern',
-      which has no cute class yet.
-    - Qt's 'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
-      ExpressionNode *i, Type t)': the compiler refuses its ritual as it
-      would be written here: no matching constructor for initialization of
-      'CuteQQmlJS_AST_PatternProperty'.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
+    QStringView n, ExpressionNode *i)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternproperty.html#PatternProperty
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : Optional[QQmlJS.AST.PropertyName]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    n : str
+      Passed on as it is: a QString is made of it for the call.
+
+    i : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.PatternProperty.__init__' has no cute function yet. "
-        "Qt's 'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName "
-        "*name, QStringView n, ExpressionNode *i)': names "
-        "'QQmlJS::AST::ExpressionNode', which has no cute class yet. Qt's "
-        "'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name, "
-        "Pattern *pattern, ExpressionNode *i)': names "
-        "'QQmlJS::AST::Pattern', which has no cute class yet. Qt's "
-        "'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name, "
-        "ExpressionNode *i, Type t)': the compiler refuses its ritual as it "
-        "would be written here: no matching constructor for initialization "
-        "of 'CuteQQmlJS_AST_PatternProperty'.")
+    #  QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
+    #      QStringView n, ExpressionNode *i)
+    self._noteCreation(PatternProperty, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST15PatternPropertyC1EPNS0_12PropertyNameE11QStr'
+        'ingViewPNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(name), n, self._addressOf(i),
+    ))
+
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'],
+      WAIT['QQmlJS.AST.Pattern'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'], NoneType,
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Pattern'])
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType)
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.PropertyName'], WAIT['QQmlJS.AST.Pattern'],
+  )
+  @overload(NoneType, WAIT['QQmlJS.AST.PropertyName'], NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Pattern'])
+  @overload(NoneType, NoneType, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'],
+      WAIT['QQmlJS.AST.Pattern'], WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'],
+      WAIT['QQmlJS.AST.Pattern'], NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'], NoneType,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'], NoneType,
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Pattern'],
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, NoneType,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType, NoneType)
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.PropertyName'], WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.PropertyName'], WAIT['QQmlJS.AST.Pattern'],
+      NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.PropertyName'], NoneType,
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(NoneType, WAIT['QQmlJS.AST.PropertyName'], NoneType, NoneType)
+  @overload(
+      NoneType, NoneType, WAIT['QQmlJS.AST.Pattern'],
+      WAIT['QQmlJS.AST.ExpressionNode'],
+  )
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Pattern'], NoneType)
+  @overload(NoneType, NoneType, NoneType, WAIT['QQmlJS.AST.ExpressionNode'])
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      name: Optional[QQmlJS.AST.PropertyName],
+      pattern: Optional[QQmlJS.AST.Pattern],
+      i: Optional[QQmlJS.AST.ExpressionNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
+    Pattern *pattern, ExpressionNode *i)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternproperty.html#PatternProperty
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : Optional[QQmlJS.AST.PropertyName]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    pattern : Optional[QQmlJS.AST.Pattern]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    i : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQmlJS::AST::PatternProperty::PatternProperty(PropertyName *name,
+    #      Pattern *pattern, ExpressionNode *i)
+    self._noteCreation(PatternProperty, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST15PatternPropertyC1EPNS0_12PropertyNameEPNS0_7'
+        'PatternEPNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(name),
+        self._addressOf(pattern), self._addressOf(i),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,6 +430,32 @@ class PatternProperty(QQmlJS.AST.PatternElement):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::PatternProperty::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-patternproperty.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::PatternProperty::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST15PatternProperty7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST15PatternProperty7accept0EPNS0_11BaseVis'
+          'itorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
 
   @overload(WAIT['QQmlJS.AST.BoundNames'])
   @overload(NoneType)

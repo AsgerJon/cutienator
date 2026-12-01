@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QAbstractAnimationJob
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug
 else:
@@ -47,8 +47,8 @@ class QAnimationGroupJob(QAbstractAnimationJob):
   -----------
 
   Every function of Qt's QAnimationGroupJob that has a ritual and that Python
-  can call so far, 15 names in all: 'appendAnimation', 'prependAnimation',
-  'removeAnimation', 'clear', 'uncontrolledAnimationFinished',
+  can call so far, 16 names in all: 'appendAnimation', 'prependAnimation',
+  'removeAnimation', 'children', 'clear', 'uncontrolledAnimationFinished',
   'topLevelAnimationLoopChanged', 'animationInserted', 'animationRemoved',
   'resetUncontrolledAnimationsFinishTime',
   'resetUncontrolledAnimationFinishTime', 'uncontrolledAnimationFinishTime',
@@ -61,10 +61,8 @@ class QAnimationGroupJob(QAbstractAnimationJob):
 
   - Qt's 'QAnimationGroupJob::~QAnimationGroupJob()': the destructor: Python
     never removes a C++ QAnimationGroupJob.
-  - Qt's 'Children *QAnimationGroupJob::children()': gives
-    'QDoubleEndedList<QAbstractAnimationJob>', which has no cute class yet.
-  - Qt's 'const Children *QAnimationGroupJob::children() const': gives
-    'QDoubleEndedList<QAbstractAnimationJob>', which has no cute class yet.
+  - Qt's 'const Children *QAnimationGroupJob::children() const': takes in
+    Python what 'Children *QAnimationGroupJob::children()' takes.
 
   What has no ritual
   ------------------
@@ -82,9 +80,6 @@ class QAnimationGroupJob(QAbstractAnimationJob):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAnimationGroupJob.
-  - Each name of Qt's QAnimationGroupJob that has no cute function yet,
-    'children', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,6 +344,22 @@ class QAnimationGroupJob(QAbstractAnimationJob):
         self._addressOf(animation, 'QAbstractAnimationJob'),
     )
 
+  def children(self) -> Optional[int]:
+    """
+    Calls Qt's 'Children *QAnimationGroupJob::children()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanimationgroupjob.html#children
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAnimationGroupJob::Children *', as a
+      number; None when Qt gave back no address.
+    """
+    #  Children *QAnimationGroupJob::children()
+    return self.uglySide.call('ritual_ZN18QAnimationGroupJob8childrenEv')
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QAnimationGroupJob::clear()'.
@@ -611,19 +622,3 @@ class QAnimationGroupJob(QAbstractAnimationJob):
         'AnimationJob',
         self._addressOf(animation, 'QAbstractAnimationJob'),
     )
-
-  @staticmethod
-  def children(*__, **_) -> Never:
-    """
-    - Qt's 'Children *QAnimationGroupJob::children()': gives
-      'QDoubleEndedList<QAbstractAnimationJob>', which has no cute class yet.
-    - Qt's 'const Children *QAnimationGroupJob::children() const': gives
-      'QDoubleEndedList<QAbstractAnimationJob>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAnimationGroupJob.children' has no cute function yet. Qt's "
-        "'Children *QAnimationGroupJob::children()': gives "
-        "'QDoubleEndedList<QAbstractAnimationJob>', which has no cute class "
-        "yet. Qt's 'const Children *QAnimationGroupJob::children() const': "
-        "gives 'QDoubleEndedList<QAbstractAnimationJob>', which has no cute "
-        "class yet.")

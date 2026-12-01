@@ -22,7 +22,7 @@ from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,7 +41,7 @@ class SparseArrayData(QV4.ArrayData):
   -----------
 
   Every function of Qt's QV4::SparseArrayData that has a ritual and that
-  Python can call so far, 19 names in all: '__dataTest', 'd',
+  Python can call so far, 20 names in all: 'staticVTable', '__dataTest', 'd',
   'defaultInternalClass', 'virtualDestroy', 'sparse', 'setSparse',
   'allocate', 'free', 'mappedIndex', 'reallocate', 'get', 'put', 'putArray',
   'del_', 'setAttribute', 'push_front', 'pop_front', 'truncate', 'length'.
@@ -51,16 +51,13 @@ class SparseArrayData(QV4.ArrayData):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::SparseArrayData::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'Data *QV4::SparseArrayData::d()': takes in Python what 'const Data
     *QV4::SparseArrayData::d() const' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 1 not a gap; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 23 functions Qt declares: 1 not a gap; 1 forbidden.
 
   What to expect
   --------------
@@ -73,14 +70,30 @@ class SparseArrayData(QV4.ArrayData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::SparseArrayData.
-  - Each name of Qt's QV4::SparseArrayData that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::SparseArrayData::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sparsearraydata.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::SparseArrayData::staticVTable()
+    address = Rituals.call('ritual_ZN3QV415SparseArrayData12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'])
@@ -605,19 +618,6 @@ class SparseArrayData(QV4.ArrayData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::SparseArrayData::SparseArrayData()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::SparseArrayData'.
-    """
-    raise NotImplementedError(
-        "'QV4.SparseArrayData.__init__' has no cute function yet. Qt's "
-        "'QV4::SparseArrayData::SparseArrayData()': the compiler refuses "
-        "its ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::SparseArrayData'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

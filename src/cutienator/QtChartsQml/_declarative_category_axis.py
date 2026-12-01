@@ -19,7 +19,9 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum
+from ..cute import CuteMixin, CuteNum
+from ..occult import Rituals
+from ..QtCore import QObject
 from ..QtQml import QQmlParserStatus
 from ..QtCharts import QCategoryAxis
 
@@ -27,6 +29,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
@@ -43,12 +49,12 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   -----------
 
   Every function of Qt's DeclarativeCategoryAxis that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'classBegin',
+  Python can call so far, 9 names in all: 'metaObject', 'classBegin',
   'componentComplete', 'labelsPosition', 'labelsPositionChanged', 'append',
-  'remove', 'replace'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  DeclarativeCategoryAxis that Python can read are attributes, 1 in all:
-  'm_labelsPosition'; see the section 'NAMESPACE'.
+  'remove', 'replace', 'appendAxisChildren'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's DeclarativeCategoryAxis that Python can read are
+  attributes, 1 in all: 'm_labelsPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +68,6 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   - Qt's 'bool DeclarativeCategoryAxis::endValueLessThan(const QPair<QString,
     qreal> &value1, const QPair<QString, qreal> &value2)': names
     'QPair<QString, qreal>', which has no cute class yet.
-  - Qt's 'void
-    DeclarativeCategoryAxis::appendAxisChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,9 +92,8 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeCategoryAxis that has no cute function yet,
-    '__init__', 'appendAxisChildren', 'axisChildren', 'endValueLessThan',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'axisChildren', 'endValueLessThan', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside DeclarativeCategoryAxis, each a class in here
@@ -111,6 +112,43 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendAxisChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    DeclarativeCategoryAxis::appendAxisChildren(QQmlListProperty<QObject>
+    *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativecategoryaxis.html#appendAxisChildren
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeCategoryAxis::appendAxisChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN23DeclarativeCategoryAxis18appendAxisChildrenEP16QQmlList'
+        'PropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +156,9 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeCategoryAxis'
+  #  The signals Qt declares in DeclarativeCategoryAxis, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('labelsPositionChanged',)
 
   #  Qt's DeclarativeCategoryAxis is built on more than one class. The part
   #  of a C++ DeclarativeCategoryAxis that belongs to a class after the first
@@ -386,21 +427,6 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
         'ritual_ZN23DeclarativeCategoryAxis7replaceERK7QStringS2_',
         oldLabel, newLabel,
     )
-
-  @staticmethod
-  def appendAxisChildren(*__, **_) -> Never:
-    """
-    Qt's 'void
-    DeclarativeCategoryAxis::appendAxisChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeCategoryAxis.appendAxisChildren' has no cute function "
-        "yet. Qt's 'void "
-        "DeclarativeCategoryAxis::appendAxisChildren(QQmlListProperty<QObjec"
-        "t> *list, QObject *element)': names 'QQmlListProperty<QObject>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def axisChildren(*__, **_) -> Never:

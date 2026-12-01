@@ -16,14 +16,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtQuick3D import QQuick3DCamera
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4
@@ -54,12 +55,12 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
   -----------
 
   Every function of Qt's QQuick3DXrEyeCamera that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'tr', 'leftTangent',
+  Python can call so far, 24 names in all: 'metaObject', 'tr', 'leftTangent',
   'rightTangent', 'upTangent', 'downTangent', 'clipNear', 'clipFar',
   'setLeftTangent', 'setRightTangent', 'setUpTangent', 'setDownTangent',
   'setClipNear', 'setClipFar', 'setProjection', 'leftTangentChanged',
   'rightTangentChanged', 'upTangentChanged', 'downTangentChanged',
-  'clipNearChanged', 'clipFarChanged', 'updateSpatialNode',
+  'clipNearChanged', 'clipFarChanged', 'updateSpatialNode', 'markDirty',
   'maybeUpdateProjection'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuick3DXrEyeCamera that Python can
   read are attributes, 8 in all: 'm_projection', 'm_leftTangent',
@@ -73,8 +74,6 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
     Qt's own inner workings.
   - Qt's 'int QQuick3DXrEyeCamera::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuick3DXrEyeCamera::markDirty(DirtyFlag flag)': names the
-    enum 'QQuick3DXrEyeCamera::DirtyFlag', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -95,10 +94,20 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
   - Qt tells when it has removed the C++ QQuick3DXrEyeCamera. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DXrEyeCamera that has no cute function yet,
-    'markDirty', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DXrEyeCamera, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class DirtyFlag(CuteNum):
+    """
+    The enum 'QQuick3DXrEyeCamera::DirtyFlag' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    ProjectionDirty = Kee[int](1)
+    ProjectionChanged = Kee[int](2)
+    ClipChanged = Kee[int](4)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +163,12 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrEyeCamera'
+  #  The signals Qt declares in QQuick3DXrEyeCamera, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'leftTangentChanged', 'rightTangentChanged', 'upTangentChanged',
+      'downTangentChanged', 'clipNearChanged', 'clipFarChanged',
+  )
 
   #  Fallback Variables
 
@@ -806,6 +821,25 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
     from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
     return QSSGRenderGraphObject._cuteAt(address)
 
+  @overload(DirtyFlag)
+  def markDirty(self, flag: DirtyFlag) -> None:
+    """
+    Calls Qt's 'void QQuick3DXrEyeCamera::markDirty(DirtyFlag flag)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxreyecamera.html#markDirty
+
+    Parameters
+    ----------
+
+    flag : DirtyFlag
+      Passed on as its number.
+    """
+    #  void QQuick3DXrEyeCamera::markDirty(DirtyFlag flag)
+    self.uglySide.call(
+        'ritual_ZN19QQuick3DXrEyeCamera9markDirtyENS_9DirtyFlagE',
+        flag.value,
+    )
+
   def maybeUpdateProjection(self) -> None:
     """
     Calls Qt's 'void QQuick3DXrEyeCamera::maybeUpdateProjection()'.
@@ -817,15 +851,3 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
     self.uglySide.call(
         'ritual_ZN19QQuick3DXrEyeCamera21maybeUpdateProjectionEv',
     )
-
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DXrEyeCamera::markDirty(DirtyFlag flag)': names the
-    enum 'QQuick3DXrEyeCamera::DirtyFlag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrEyeCamera.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DXrEyeCamera::markDirty(DirtyFlag flag)': names the "
-        "enum 'QQuick3DXrEyeCamera::DirtyFlag', whose class cannot be named "
-        "here.")

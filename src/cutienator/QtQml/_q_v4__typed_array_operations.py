@@ -40,8 +40,9 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QV4::TypedArrayOperations yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QV4::TypedArrayOperations that Python can read are attributes, 2 in all:
-  'bytesPerElement', 'name'; see the section 'NAMESPACE'.
+  QV4::TypedArrayOperations that Python can read are attributes, 7 in all:
+  'bytesPerElement', 'name', 'read', 'write', 'atomicCompareExchange',
+  'atomicLoad', 'atomicStore'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,19 +50,19 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   - Qt's 'QV4::TypedArrayOperations::~TypedArrayOperations()': the
     destructor: Python removes its C++ QV4::TypedArrayOperations by it, and
     has no other use for it.
-  - Qt's 'reads the data member Read QV4::TypedArrayOperations::read': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member Write QV4::TypedArrayOperations::write':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member AtomicCompareExchange
-    QV4::TypedArrayOperations::atomicCompareExchange': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member AtomicLoad
-    QV4::TypedArrayOperations::atomicLoad': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member AtomicStore
-    QV4::TypedArrayOperations::atomicStore': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member Read QV4::TypedArrayOperations::read': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Write QV4::TypedArrayOperations::write': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AtomicCompareExchange
+    QV4::TypedArrayOperations::atomicCompareExchange': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member AtomicLoad
+    QV4::TypedArrayOperations::atomicLoad': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member AtomicStore
+    QV4::TypedArrayOperations::atomicStore': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -114,6 +115,11 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   bytesPerElement = Field()
   name = Field()
+  read = Field()
+  write = Field()
+  atomicCompareExchange = Field()
+  atomicLoad = Field()
+  atomicStore = Field()
 
   #  Virtual Variables
 
@@ -139,6 +145,59 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
     #  reads the data member const char * QV4::TypedArrayOperations::name
     chars = self.uglySide.call('ritual_get_3QV420TypedArrayOperations4name')
     return None if not chars else ctypes.string_at(chars).decode()
+
+  @read.GET
+  def _getRead(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::TypedArrayOperations::Read
+    QV4::TypedArrayOperations::read'.
+    """
+    #  reads the data member Read QV4::TypedArrayOperations::read
+    return self.uglySide.call('ritual_get_3QV420TypedArrayOperations4read')
+
+  @write.GET
+  def _getWrite(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::TypedArrayOperations::Write
+    QV4::TypedArrayOperations::write'.
+    """
+    #  reads the data member Write QV4::TypedArrayOperations::write
+    return self.uglySide.call('ritual_get_3QV420TypedArrayOperations5write')
+
+  @atomicCompareExchange.GET
+  def _getAtomicCompareExchange(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::TypedArrayOperations::AtomicCompareExchange
+    QV4::TypedArrayOperations::atomicCompareExchange'.
+    """
+    #  reads the data member AtomicCompareExchange
+    #      QV4::TypedArrayOperations::atomicCompareExchange
+    return self.uglySide.call(
+        'ritual_get_3QV420TypedArrayOperations21atomicCompareExchange',
+    )
+
+  @atomicLoad.GET
+  def _getAtomicLoad(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::TypedArrayOperations::AtomicLoad
+    QV4::TypedArrayOperations::atomicLoad'.
+    """
+    #  reads the data member AtomicLoad QV4::TypedArrayOperations::atomicLoad
+    return self.uglySide.call(
+        'ritual_get_3QV420TypedArrayOperations10atomicLoad',
+    )
+
+  @atomicStore.GET
+  def _getAtomicStore(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::TypedArrayOperations::AtomicStore
+    QV4::TypedArrayOperations::atomicStore'.
+    """
+    #  reads the data member AtomicStore
+    #      QV4::TypedArrayOperations::atomicStore
+    return self.uglySide.call(
+        'ritual_get_3QV420TypedArrayOperations11atomicStore',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

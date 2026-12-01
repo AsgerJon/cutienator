@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMetaType
+from ..QtCore import QMetaType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,9 +48,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGSceneDesc::Animation yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGSceneDesc::Animation that Python can read are attributes, 4 in all:
-  'channels', 'length', 'framesPerSecond', 'name'; see the section
-  'NAMESPACE'.
+  QSSGSceneDesc::Animation that Python can read are attributes, 3 in all:
+  'length', 'framesPerSecond', 'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +57,9 @@ class Animation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGSceneDesc::Animation::~Animation()': the destructor: Python
     removes its C++ QSSGSceneDesc::Animation by it, and has no other use for
     it.
+  - Qt's 'reads the data member Channels QSSGSceneDesc::Animation::channels':
+    a list of 'QSSGSceneDesc::Animation::Channel', whose class has no rituals
+    of that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -764,7 +766,6 @@ class Animation(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  channels = Field()
   length = Field()
   framesPerSecond = Field()
   name = Field()
@@ -774,20 +775,6 @@ class Animation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @channels.GET
-  def _getChannels(self) -> QList[Channel]:
-    """
-    Reads Qt's data member 'QSSGSceneDesc::Animation::Channels
-    QSSGSceneDesc::Animation::channels' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QSSGSceneDesc::Animation. It keeps this object alive while it is held.
-    """
-    #  reads the data member Channels QSSGSceneDesc::Animation::channels
-    address = self.uglySide.call(
-        'ritual_get_13QSSGSceneDesc9Animation8channels',
-    )
-    return QList[QSSGSceneDesc.Animation.Channel]._cuteInside(address, self)
 
   @length.GET
   def _getLength(self) -> float:
@@ -823,24 +810,6 @@ class Animation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @channels.SET
-  def _setChannels(self, value: QList[Channel]) -> None:
-    """
-    Writes Qt's data member 'QSSGSceneDesc::Animation::Channels
-    QSSGSceneDesc::Animation::channels'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGSceneDesc.Animation.Channel](value)
-    if not isinstance(value, QList[QSSGSceneDesc.Animation.Channel]):
-      raise TypeException(
-          'channels', value, QList[QSSGSceneDesc.Animation.Channel])
-    #  writes the data member Channels QSSGSceneDesc::Animation::channels
-    self.uglySide.call(
-        'ritual_set_13QSSGSceneDesc9Animation8channels',
-        self._valueOf(value),
-    )
 
   @length.SET
   def _setLength(self, value: float) -> None:

@@ -50,14 +50,17 @@ class QDnsLookupPrivate(QObjectPrivate):
   '_qt_property_port_offset', 'nameserverProtocolChanged',
   '_qt_property_protocol_offset', 'q_func'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QDnsLookupPrivate that Python
-  can read are attributes, 3 in all: 'reply', 'runnable', 'isFinished'; see
-  the section 'NAMESPACE'.
+  can read are attributes, 4 in all: 'reply', 'runnable', 'isFinished',
+  'sslConfiguration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QDnsLookup *QDnsLookupPrivate::q_func() const': takes in
     Python what 'QDnsLookup *QDnsLookupPrivate::q_func()' takes.
+  - Qt's 'writes the data member std::optional<QSslConfiguration>
+    QDnsLookupPrivate::sslConfiguration': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -162,6 +165,7 @@ class QDnsLookupPrivate(QObjectPrivate):
   reply = Field()
   runnable = Field()
   isFinished = Field()
+  sslConfiguration = Field()
 
   #  Virtual Variables
 
@@ -200,6 +204,22 @@ class QDnsLookupPrivate(QObjectPrivate):
     """
     #  reads the data member bool QDnsLookupPrivate::isFinished
     return self.uglySide.call('ritual_get_17QDnsLookupPrivate10isFinished')
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> Optional[QSslConfiguration]:
+    """
+    Reads Qt's data member 'std::optional<QSslConfiguration>
+    QDnsLookupPrivate::sslConfiguration'.
+    """
+    #  reads the data member std::optional<QSslConfiguration>
+    #      QDnsLookupPrivate::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_17QDnsLookupPrivate16sslConfiguration',
+    )
+    if address is None:
+      return None
+    from . import QSslConfiguration
+    return QSslConfiguration._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

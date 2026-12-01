@@ -11,9 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QtPrivate
 
@@ -21,12 +22,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QBindingStorage, QPropertyBindingPrivate
-  from . import QPropertyProxyBindingData, QUntypedPropertyData
+  from . import QPropertyProxyBindingData, QUntypedPropertyBinding
+  from . import QUntypedPropertyData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBindingStorage = WAIT['QBindingStorage']
+  QUntypedPropertyBinding = WAIT['QUntypedPropertyBinding']
   QUntypedPropertyData = WAIT['QUntypedPropertyData']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -43,14 +46,14 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QPropertyBindingData that has a ritual
-  and that Python can call so far, 11 names in all: 'hasBinding',
-  'isNotificationDelayed', 'binding', 'evaluateIfDirty', 'removeBinding',
-  'registerWithCurrentlyEvaluatingBinding', 'notifyObservers', 'd',
-  'proxyData', 'registerWithCurrentlyEvaluatingBinding_helper',
-  'removeBinding_helper'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QtPrivate::QPropertyBindingData that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  and that Python can call so far, 12 names in all: 'hasBinding',
+  'isNotificationDelayed', 'setBinding', 'binding', 'evaluateIfDirty',
+  'removeBinding', 'registerWithCurrentlyEvaluatingBinding',
+  'notifyObservers', 'd', 'proxyData',
+  'registerWithCurrentlyEvaluatingBinding_helper', 'removeBinding_helper'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtPrivate::QPropertyBindingData that Python can read are attributes, 1 in
+  all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +63,6 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     over yet.
   - Qt's 'QtPrivate::QPropertyBindingData::~QPropertyBindingData()': the
     destructor: Python never removes a C++ QtPrivate::QPropertyBindingData.
-  - Qt's 'QUntypedPropertyBinding
-    QtPrivate::QPropertyBindingData::setBinding(const QUntypedPropertyBinding
-    &newBinding, QUntypedPropertyData *propertyDataPtr,
-    QPropertyObserverCallback staticObserverCallback, QPropertyBindingWrapper
-    bindingWrapper)': takes a type Python has no way to hand over yet.
   - Qt's 'NotificationResult
     QtPrivate::QPropertyBindingData::notifyObserver_helper(
     QUntypedPropertyData *propertyDataPtr, QBindingStorage *storage,
@@ -90,9 +88,22 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtPrivate::QPropertyBindingData.
   - Each name of Qt's QtPrivate::QPropertyBindingData that has no cute
-    function yet, 'd_ref', 'notifyObserver_helper', 'setBinding', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'd_ref', 'notifyObserver_helper', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QtPrivate::QPropertyBindingData, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class NotificationResult(CuteNum):
+    """
+    The enum 'QtPrivate::QPropertyBindingData::NotificationResult' of Qt,
+    with the 2 names Qt gives in it.
+    """
+
+    Delayed = Kee[int](0)
+    Evaluated = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,6 +246,83 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_9QtPrivate20QPropertyBindingData5d_ptr', value,
     )
+
+  @overload(QUntypedPropertyBinding, QUntypedPropertyData)
+  @overload(QUntypedPropertyBinding, NoneType)
+  @overload(QUntypedPropertyBinding, QUntypedPropertyData, int)
+  @overload(QUntypedPropertyBinding, QUntypedPropertyData, NoneType)
+  @overload(QUntypedPropertyBinding, NoneType, int)
+  @overload(QUntypedPropertyBinding, NoneType, NoneType)
+  @overload(QUntypedPropertyBinding, QUntypedPropertyData, int, int)
+  @overload(QUntypedPropertyBinding, QUntypedPropertyData, int, NoneType)
+  @overload(QUntypedPropertyBinding, QUntypedPropertyData, NoneType, int)
+  @overload(
+      QUntypedPropertyBinding, QUntypedPropertyData, NoneType, NoneType,
+  )
+  @overload(QUntypedPropertyBinding, NoneType, int, int)
+  @overload(QUntypedPropertyBinding, NoneType, int, NoneType)
+  @overload(QUntypedPropertyBinding, NoneType, NoneType, int)
+  @overload(QUntypedPropertyBinding, NoneType, NoneType, NoneType)
+  def setBinding(
+      self,
+      newBinding: QUntypedPropertyBinding,
+      propertyDataPtr: Optional[QUntypedPropertyData],
+      staticObserverCallback: Optional[int] = None,
+      bindingWrapper: Optional[int] = None,
+  ) -> QUntypedPropertyBinding:
+    """
+    Calls Qt's 'QUntypedPropertyBinding
+    QtPrivate::QPropertyBindingData::setBinding(const QUntypedPropertyBinding
+    &newBinding, QUntypedPropertyData *propertyDataPtr,
+    QPropertyObserverCallback staticObserverCallback, QPropertyBindingWrapper
+    bindingWrapper)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qpropertybindingdata.html#setBinding
+
+    Parameters
+    ----------
+
+    newBinding : QUntypedPropertyBinding
+      Passed on as a value: Qt reads the C++ QUntypedPropertyBinding, which
+      stays Python's own.
+
+    propertyDataPtr : Optional[QUntypedPropertyData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    staticObserverCallback : Optional[int]
+      The address of a 'void (*)(QUntypedPropertyData *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address. May be left out, as in Qt: it is then None.
+
+    bindingWrapper : Optional[int]
+      The address of a 'bool (*)(QMetaType, QUntypedPropertyData *,
+      QtPrivate::QPropertyBindingFunction)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QUntypedPropertyBinding
+      A new cute QUntypedPropertyBinding around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QUntypedPropertyBinding
+    #      QtPrivate::QPropertyBindingData::setBinding(const
+    #      QUntypedPropertyBinding &newBinding, QUntypedPropertyData
+    #      *propertyDataPtr, QPropertyObserverCallback
+    #      staticObserverCallback, QPropertyBindingWrapper bindingWrapper)
+    address = self.uglySide.call(
+        'ritual_ZN9QtPrivate20QPropertyBindingData10setBindingERK23QUntyped'
+        'PropertyBindingP20QUntypedPropertyDataPFvS5_EPFb9QMetaTypeS5_NS_24'
+        'QPropertyBindingFunctionEE',
+        self._valueOf(newBinding), self._addressOf(propertyDataPtr),
+        staticObserverCallback, bindingWrapper,
+    )
+    from . import QUntypedPropertyBinding
+    return QUntypedPropertyBinding._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,21 +593,3 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
         "QPropertyObserverPointer observer, PendingBindingObserverList "
         "&bindingObservers) const': names 'PendingBindingObserverList', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def setBinding(*__, **_) -> Never:
-    """
-    Qt's 'QUntypedPropertyBinding
-    QtPrivate::QPropertyBindingData::setBinding(const QUntypedPropertyBinding
-    &newBinding, QUntypedPropertyData *propertyDataPtr,
-    QPropertyObserverCallback staticObserverCallback, QPropertyBindingWrapper
-    bindingWrapper)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QPropertyBindingData.setBinding' has no cute function "
-        "yet. Qt's 'QUntypedPropertyBinding "
-        "QtPrivate::QPropertyBindingData::setBinding(const "
-        "QUntypedPropertyBinding &newBinding, QUntypedPropertyData "
-        "*propertyDataPtr, QPropertyObserverCallback "
-        "staticObserverCallback, QPropertyBindingWrapper bindingWrapper)': "
-        "takes a type Python has no way to hand over yet.")

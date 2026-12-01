@@ -25,7 +25,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
@@ -41,22 +41,17 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderTextureFormat that has a ritual and that
-  Python can call so far, 8 names in all: 'isCompressedTextureFormat',
+  Python can call so far, 10 names in all: 'isCompressedTextureFormat',
   'isUncompressedTextureFormat', 'isDepthTextureFormat', 'toString',
-  'getSizeofFormat', 'getNumberOfComponent', '__eq__', '__ne__'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGRenderTextureFormat that Python can read are attributes, 1 in all:
-  'format'; see the section 'NAMESPACE'.
+  'getSizeofFormat', 'getNumberOfComponent', 'decodeToFloat',
+  'encodeToPixel', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QSSGRenderTextureFormat that
+  Python can read are attributes, 1 in all: 'format'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGRenderTextureFormat::decodeToFloat(void *inPtr, qint32
-    byteOfs, float *outPtr) const': names 'void', which has no cute class
-    yet.
-  - Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, void
-    *outPtr, qint32 byteOfs) const': names 'void', which has no cute class
-    yet.
   - Qt's 'QSSGRenderTextureFormat::~QSSGRenderTextureFormat()': the
     destructor: Python removes its C++ QSSGRenderTextureFormat by it, and has
     no other use for it.
@@ -73,9 +68,6 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGRenderTextureFormat back gives a copy the ritual
     made for Python, in a new cute QSSGRenderTextureFormat.
-  - Each name of Qt's QSSGRenderTextureFormat that has no cute function yet,
-    'decodeToFloat', 'encodeToPixel', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderTextureFormat, each a class in here
@@ -483,28 +475,78 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def decodeToFloat(*__, **_) -> Never:
+  @overload(object, int)
+  def decodeToFloat(self, inPtr: object, byteOfs: int) -> float:
     """
-    Qt's 'void QSSGRenderTextureFormat::decodeToFloat(void *inPtr, qint32
-    byteOfs, float *outPtr) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderTextureFormat.decodeToFloat' has no cute function yet. "
-        "Qt's 'void QSSGRenderTextureFormat::decodeToFloat(void *inPtr, "
-        "qint32 byteOfs, float *outPtr) const': names 'void', which has no "
-        "cute class yet.")
+    Calls Qt's 'void QSSGRenderTextureFormat::decodeToFloat(void *inPtr,
+    qint32 byteOfs, float *outPtr) const'.
 
-  @staticmethod
-  def encodeToPixel(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendertextureformat.html#decodeToFloat
+
+    Parameters
+    ----------
+
+    inPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    byteOfs : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'outPtr', in that order.
     """
-    Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, void
-    *outPtr, qint32 byteOfs) const': names 'void', which has no cute class
-    yet.
+    #  void QSSGRenderTextureFormat::decodeToFloat(void *inPtr, qint32
+    #      byteOfs, float *outPtr) const
+    inPtr = self._memoryOf(inPtr, None, True)
+    outPtr = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK23QSSGRenderTextureFormat13decodeToFloatEPviPf',
+        inPtr[0], byteOfs, ctypes.addressof(outPtr),
+    )
+    return outPtr.value
+
+  @overload(object, int)
+  def encodeToPixel(self, outPtr: object, byteOfs: int) -> float:
     """
-    raise NotImplementedError(
-        "'QSSGRenderTextureFormat.encodeToPixel' has no cute function yet. "
-        "Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, "
-        "void *outPtr, qint32 byteOfs) const': names 'void', which has no "
-        "cute class yet.")
+    Calls Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr,
+    void *outPtr, qint32 byteOfs) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendertextureformat.html#encodeToPixel
+
+    Parameters
+    ----------
+
+    outPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    byteOfs : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'inPtr', in that order.
+    """
+    #  void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, void
+    #      *outPtr, qint32 byteOfs) const
+    outPtr = self._memoryOf(outPtr, None, True)
+    inPtr = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK23QSSGRenderTextureFormat13encodeToPixelEPfPvi',
+        ctypes.addressof(inPtr), outPtr[0], byteOfs,
+    )
+    return inPtr.value

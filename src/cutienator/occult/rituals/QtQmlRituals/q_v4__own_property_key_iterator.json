@@ -11,6 +11,7 @@
     ],
     "ritual_take_QV4_OwnPropertyKeyIterator": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN3QV422OwnPropertyKeyIteratorC1Ev": ["address"]
   }
 }

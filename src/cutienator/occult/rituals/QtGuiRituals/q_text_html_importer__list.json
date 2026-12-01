@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qtextdocumentfragment_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QTextHtmlImporter4ListC1Ev": ["address"],
+    "ritual_get_17QTextHtmlImporter4List6format": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter4List6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextHtmlImporter4List8listNode": ["int", "address"],
+    "ritual_set_17QTextHtmlImporter4List8listNode": [
+      "nothing", "address", "int"
+    ]
+  }
+}

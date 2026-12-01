@@ -134,6 +134,9 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QKeyboardDevice'
+  #  The signals Qt declares in Qt3DInput::QKeyboardDevice, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('activeInputChanged',)
 
   #  A C++ Qt3DInput::QKeyboardDevice Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

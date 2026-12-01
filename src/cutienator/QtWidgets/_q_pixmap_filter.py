@@ -52,8 +52,9 @@ class QPixmapFilter(QObject):
   -----------
 
   Every function of Qt's QPixmapFilter that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'type', 'boundingRectFor',
-  'draw'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'd_func', 'type',
+  'boundingRectFor', 'draw'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +63,8 @@ class QPixmapFilter(QObject):
     inner workings.
   - Qt's 'int QPixmapFilter::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QPixmapFilterPrivate *QPixmapFilter::d_func()': gives
-    'QPixmapFilterPrivate', which has no cute class yet.
-  - Qt's 'const QPixmapFilterPrivate *QPixmapFilter::d_func() const': gives
-    'QPixmapFilterPrivate', which has no cute class yet.
+  - Qt's 'const QPixmapFilterPrivate *QPixmapFilter::d_func() const': takes
+    in Python what 'QPixmapFilterPrivate *QPixmapFilter::d_func()' takes.
   - Qt's 'QPixmapFilter::~QPixmapFilter()': the destructor: Python never
     removes a C++ QPixmapFilter.
   - Qt's 'QPixmapFilter::QPixmapFilter(QPixmapFilterPrivate &d, FilterType
@@ -331,6 +330,22 @@ class QPixmapFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPixmapFilterPrivate *QPixmapFilter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmapfilter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPixmapFilterPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QPixmapFilterPrivate *QPixmapFilter::d_func()
+    return self.uglySide.call('ritual_ZN13QPixmapFilter6d_funcEv')
 
   @overload(QPainter, QPointF, QPixmap)
   @overload(NoneType, QPointF, QPixmap)

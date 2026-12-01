@@ -18,7 +18,11 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QThreadStorageData(CuteMixin, metaclass=MetaCute):
@@ -33,22 +37,17 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QThreadStorageData yet. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QThreadStorageData that
+  Every function of Qt's QThreadStorageData that has a ritual and that Python
+  can call so far, 2 names in all: 'get', 'set'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QThreadStorageData that
   Python can read are attributes, 1 in all: 'id'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QThreadStorageData::QThreadStorageData(void (*)(void *) func)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QThreadStorageData::~QThreadStorageData()': the destructor: Python
     removes its C++ QThreadStorageData by it, and has no other use for it.
-  - Qt's 'void **QThreadStorageData::get() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'void **QThreadStorageData::set(void *p)': names 'void', which has
-    no cute class yet.
 
   What to expect
   --------------
@@ -62,9 +61,6 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QThreadStorageData back gives a copy the ritual made
     for Python, in a new cute QThreadStorageData.
-  - Each name of Qt's QThreadStorageData that has no cute function yet,
-    'get', 'set', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +105,22 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QThreadStorageData::id
     return self.uglySide.call('ritual_get_18QThreadStorageData2id')
+
+  def get(self) -> Optional[int]:
+    """
+    Calls Qt's 'void **QThreadStorageData::get() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthreadstoragedata.html#get
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void **', as a number; None when Qt gave
+      back no address.
+    """
+    #  void **QThreadStorageData::get() const
+    return self.uglySide.call('ritual_ZNK18QThreadStorageData3getEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +184,29 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QThreadStorageDataC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, func: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QThreadStorageData::QThreadStorageData(void (*)(void *) func)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qthreadstoragedata.html#QThreadStorageData
+
+    Parameters
+    ----------
+
+    func : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  QThreadStorageData::QThreadStorageData(void (*)(void *) func)
+    self._noteCreation(QThreadStorageData, lambda: Rituals.call(
+        'ritual_ZN18QThreadStorageDataC1EPFvPvE', func,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,24 +227,30 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def get(*__, **_) -> Never:
+  @overload(object)
+  def set(self, p: object) -> Optional[int]:
     """
-    Qt's 'void **QThreadStorageData::get() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QThreadStorageData.get' has no cute function yet. Qt's 'void "
-        "**QThreadStorageData::get() const': gives a type Python has no way "
-        "to take yet.")
+    Calls Qt's 'void **QThreadStorageData::set(void *p)'.
 
-  @staticmethod
-  def set(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qthreadstoragedata.html#set
+
+    Parameters
+    ----------
+
+    p : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void **', as a number; None when Qt gave
+      back no address.
     """
-    Qt's 'void **QThreadStorageData::set(void *p)': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QThreadStorageData.set' has no cute function yet. Qt's 'void "
-        "**QThreadStorageData::set(void *p)': names 'void', which has no "
-        "cute class yet.")
+    #  void **QThreadStorageData::set(void *p)
+    p = self._memoryOf(p, None, True)
+    return self.uglySide.call('ritual_ZN18QThreadStorageData3setEPv', p[0])

@@ -28,11 +28,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QRect
+  from . import QDockAreaLayoutInfo, QDockAreaLayoutItem, QDockWidget
   from . import QLayoutItem, QMainWindow, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDockWidget = WAIT['QDockWidget']
   QMainWindow = WAIT['QMainWindow']
   QRect = WAIT['QRect']
   QWidget = WAIT['QWidget']
@@ -55,9 +57,10 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDockAreaLayout that has a ritual and that Python
-  can call so far, 7 names in all: 'isValid', 'constrainedRect',
-  'indexOfPlaceHolder', 'indexOf', 'separatorRect', 'clear', 'itemAt'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  can call so far, 13 names in all: 'isValid', 'constrainedRect',
+  'indexOfPlaceHolder', 'indexOf', 'item', 'info', 'separatorRect', 'unplug',
+  'remove', 'clear', 'itemAt', 'deleteAllLayoutItems', 'keepSize'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QDockAreaLayout that Python can read are attributes, 7 in all: 'rect',
   'centralWidgetItem', 'mainWindow', 'centralWidgetRect', 'sep',
   'fallbackToSizeHints', 'separatorWidgets'; see the section 'NAMESPACE'.
@@ -65,6 +68,9 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'const QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int>
+    &path) const': takes in Python what 'QDockAreaLayoutInfo
+    *QDockAreaLayout::info(const QList<int> &path)' takes.
   - Qt's 'QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets() const':
     gives a type Python has no way to take yet.
   - Qt's 'QDockAreaLayout::~QDockAreaLayout()': the destructor: Python
@@ -73,14 +79,13 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  39 of the 50 functions Qt declares: 16 leans on 'QDockAreaLayoutInfo; 6
-  leans on 'QDockAreaLayoutItem; 4 Qt's library has no name for it, and its
-  code in Qt's source does not compile apart from its file; 3 leans on
-  'lcQpaDockWidgets()', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken; 3 leans on 'QSize
-  QDockAreaLayout; 2 leans on 'QDockWidgetGroupWindow; 2 leans on
-  'QDockAreaLayout; 1 a template; 1 leans on 'operator<<(QDataStream&,
-  QMainWindowLayoutState; 1 leans on 'QMainWindowLayout.
+  31 of the 50 functions Qt declares: 11 leans on 'QDockWidgetGroupWindow; 5
+  leans on 'QDockAreaLayoutInfo; 4 leans on 'lcQpaDockWidgets()', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken; 3 Qt's library has no name for it, and its code in Qt's source
+  does not compile apart from its file; 3 leans on 'QSize QDockAreaLayout; 3
+  leans on 'QDockAreaLayout; 1 a template; 1 leans on
+  'operator<<(QDataStream&, QMainWindowLayoutState.
 
   What to expect
   --------------
@@ -95,16 +100,14 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   - A function giving a QDockAreaLayout back gives a copy the ritual made for
     Python, in a new cute QDockAreaLayout.
   - Each name of Qt's QDockAreaLayout that has no cute function yet,
-    'addDockWidget', 'apply', 'deleteAllLayoutItems', 'findSeparator',
-    'fitLayout', 'gapIndex', 'gapRect', 'getGrid', 'info', 'insertGap',
-    'item', 'itemRect', 'keepSize', 'minimumSize', 'minimumStableSize',
-    'paintSeparators', 'plug', 'remove', 'removePlaceHolder', 'resizeDocks',
-    'restoreDockWidget', 'restoreState', 'saveState', 'separatorMove',
-    'separatorRegion', 'setGrid', 'sizeHint', 'size_helper',
+    'addDockWidget', 'apply', 'findSeparator', 'fitLayout', 'gapIndex',
+    'gapRect', 'getGrid', 'insertGap', 'itemRect', 'minimumSize',
+    'minimumStableSize', 'paintSeparators', 'plug', 'removePlaceHolder',
+    'resizeDocks', 'restoreDockWidget', 'restoreState', 'saveState',
+    'separatorMove', 'separatorRegion', 'setGrid', 'sizeHint', 'size_helper',
     'splitDockWidget', 'styleChangedEvent', 'tabifyDockWidget', 'takeAt',
-    'unplug', 'updateSeparatorWidgets', 'usedSeparatorWidgets',
-    'usedTabBars', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'updateSeparatorWidgets', 'usedSeparatorWidgets', 'usedTabBars', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,6 +594,145 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[int])
+  def item(self, path: QList[int]) -> Optional[QDockAreaLayoutItem]:
+    """
+    Calls Qt's 'QDockAreaLayoutItem &QDockAreaLayout::item(const QList<int>
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#item
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QDockAreaLayoutItem]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDockAreaLayoutItem &QDockAreaLayout::item(const QList<int> &path)
+    address = self.uglySide.call(
+        'ritual_ZN15QDockAreaLayout4itemERK5QListIiE', self._valueOf(path),
+    )
+    from . import QDockAreaLayoutItem
+    return QDockAreaLayoutItem._cuteAt(address)
+
+  @overload(QList[int])
+  def info(self, path: QList[int]) -> Optional[QDockAreaLayoutInfo]:
+    """
+    Calls Qt's 'QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int>
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#info
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QDockAreaLayoutInfo]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int> &path)
+    address = self.uglySide.call(
+        'ritual_ZN15QDockAreaLayout4infoERK5QListIiE', self._valueOf(path),
+    )
+    from . import QDockAreaLayoutInfo
+    return QDockAreaLayoutInfo._cuteAt(address)
+
+  @overload(QWidget)
+  @overload(NoneType)
+  def info(self, widget: Optional[QWidget]) -> Optional[QDockAreaLayoutInfo]:
+    """
+    Calls Qt's 'QDockAreaLayoutInfo *QDockAreaLayout::info(QWidget *widget)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#info
+
+    Parameters
+    ----------
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QDockAreaLayoutInfo]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDockAreaLayoutInfo *QDockAreaLayout::info(QWidget *widget)
+    address = self.uglySide.call(
+        'ritual_ZN15QDockAreaLayout4infoEP7QWidget', self._addressOf(widget),
+    )
+    from . import QDockAreaLayoutInfo
+    return QDockAreaLayoutInfo._cuteAt(address)
+
+  @overload(QList[int])
+  def unplug(self, path: QList[int]) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's 'QLayoutItem *QDockAreaLayout::unplug(const QList<int>
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#unplug
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QLayoutItem *QDockAreaLayout::unplug(const QList<int> &path)
+    address = self.uglySide.call(
+        'ritual_ZN15QDockAreaLayout6unplugERK5QListIiE', self._valueOf(path),
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @overload(QList[int])
+  def remove(self, path: QList[int]) -> None:
+    """
+    Calls Qt's 'void QDockAreaLayout::remove(const QList<int> &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#remove
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QDockAreaLayout::remove(const QList<int> &path)
+    self.uglySide.call(
+        'ritual_ZN15QDockAreaLayout6removeERK5QListIiE', self._valueOf(path),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QDockAreaLayout::clear()'.
@@ -600,21 +742,52 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     #  void QDockAreaLayout::clear()
     self.uglySide.call('ritual_ZN15QDockAreaLayout5clearEv')
 
+  def deleteAllLayoutItems(self) -> None:
+    """
+    Calls Qt's 'void QDockAreaLayout::deleteAllLayoutItems()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockarealayout.html#deleteAllLayoutItems
+    """
+    #  void QDockAreaLayout::deleteAllLayoutItems()
+    self.uglySide.call('ritual_ZN15QDockAreaLayout20deleteAllLayoutItemsEv')
+
+  @overload(QDockWidget)
+  @overload(NoneType)
+  def keepSize(self, w: Optional[QDockWidget]) -> None:
+    """
+    Calls Qt's 'void QDockAreaLayout::keepSize(QDockWidget *w)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#keepSize
+
+    Parameters
+    ----------
+
+    w : Optional[QDockWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDockAreaLayout::keepSize(QDockWidget *w)
+    self.uglySide.call(
+        'ritual_ZN15QDockAreaLayout8keepSizeEP11QDockWidget',
+        self._addressOf(w),
+    )
+
   @staticmethod
   def addDockWidget(*__, **_) -> Never:
     """
     Qt's 'void QDockAreaLayout::addDockWidget(QInternal::DockPosition pos,
     QDockWidget *dockWidget, Qt::Orientation orientation)': leans on
-    'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.addDockWidget' has no cute function yet. Qt's "
         "'void QDockAreaLayout::addDockWidget(QInternal::DockPosition pos, "
         "QDockWidget *dockWidget, Qt::Orientation orientation)': leans on "
-        "'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def apply(*__, **_) -> Never:
@@ -630,21 +803,6 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'qt_mainwindow_layout'.")
-
-  @staticmethod
-  def deleteAllLayoutItems(*__, **_) -> Never:
-    """
-    Qt's 'void QDockAreaLayout::deleteAllLayoutItems()': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.deleteAllLayoutItems' has no cute function yet. "
-        "Qt's 'void QDockAreaLayout::deleteAllLayoutItems()': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
 
   @staticmethod
   def findSeparator(*__, **_) -> Never:
@@ -694,23 +852,23 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def gapRect(*__, **_) -> Never:
     """
-    - Qt's 'QRect QDockAreaLayout::gapRect(const QList<int> &path) const':
-      leans on 'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
     - Qt's 'QRect QDockAreaLayout::gapRect(QInternal::DockPosition dockPos)
       const': leans on 'lcQpaDockWidgets()', which Qt's source does not mark
       for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QRect QDockAreaLayout::gapRect(const QList<int> &path) const':
+      leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.gapRect' has no cute function yet. Qt's 'QRect "
-        "QDockAreaLayout::gapRect(const QList<int> &path) const': leans on "
-        "'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken. Qt's 'QRect "
         "QDockAreaLayout::gapRect(QInternal::DockPosition dockPos) const': "
         "leans on 'lcQpaDockWidgets()', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "use from outside Qt and has no code for that could be taken. Qt's "
+        "'QRect QDockAreaLayout::gapRect(const QList<int> &path) const': "
+        "leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def getGrid(*__, **_) -> Never:
@@ -728,97 +886,33 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
         "its file: no matching function for call to 'qMax'.")
 
   @staticmethod
-  def info(*__, **_) -> Never:
-    """
-    - Qt's 'QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int>
-      &path)': leans on 'QDockAreaLayoutInfo::info(QList<int> const&)', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
-    - Qt's 'const QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int>
-      &path) const': leans on 'QDockAreaLayoutInfo::info(QList<int> const&)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
-    - Qt's 'QDockAreaLayoutInfo *QDockAreaLayout::info(QWidget *widget)':
-      leans on 'QDockAreaLayoutInfo::info(QWidget*)', which Qt's source does
-      not mark for use from outside Qt and has no code for that could be
-      taken.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.info' has no cute function yet. Qt's "
-        "'QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int> "
-        "&path)': leans on 'QDockAreaLayoutInfo::info(QList<int> const&)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's 'const QDockAreaLayoutInfo "
-        "*QDockAreaLayout::info(const QList<int> &path) const': leans on "
-        "'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken. Qt's 'QDockAreaLayoutInfo "
-        "*QDockAreaLayout::info(QWidget *widget)': leans on "
-        "'QDockAreaLayoutInfo::info(QWidget*)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
   def insertGap(*__, **_) -> Never:
     """
     Qt's 'bool QDockAreaLayout::insertGap(const QList<int> &path, QLayoutItem
-    *dockWidgetItem)': leans on 'QDockAreaLayoutInfo::insertGap(QList<int>
-    const&, QLayoutItem*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    *dockWidgetItem)': leans on 'lcQpaDockWidgets()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.insertGap' has no cute function yet. Qt's 'bool "
         "QDockAreaLayout::insertGap(const QList<int> &path, QLayoutItem "
-        "*dockWidgetItem)': leans on "
-        "'QDockAreaLayoutInfo::insertGap(QList<int> const&, QLayoutItem*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def item(*__, **_) -> Never:
-    """
-    Qt's 'QDockAreaLayoutItem &QDockAreaLayout::item(const QList<int>
-    &path)': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.item' has no cute function yet. Qt's "
-        "'QDockAreaLayoutItem &QDockAreaLayout::item(const QList<int> "
-        "&path)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "*dockWidgetItem)': leans on 'lcQpaDockWidgets()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def itemRect(*__, **_) -> Never:
     """
     Qt's 'QRect QDockAreaLayout::itemRect(const QList<int> &path) const':
-    leans on 'QMainWindowLayout::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.itemRect' has no cute function yet. Qt's 'QRect "
         "QDockAreaLayout::itemRect(const QList<int> &path) const': leans on "
-        "'QMainWindowLayout::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def keepSize(*__, **_) -> Never:
-    """
-    Qt's 'void QDockAreaLayout::keepSize(QDockWidget *w)': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.keepSize' has no cute function yet. Qt's 'void "
-        "QDockAreaLayout::keepSize(QDockWidget *w)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
 
   @staticmethod
   def minimumSize(*__, **_) -> Never:
@@ -876,61 +970,46 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   def plug(*__, **_) -> Never:
     """
     Qt's 'QLayoutItem *QDockAreaLayout::plug(const QList<int> &path)': leans
-    on 'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.plug' has no cute function yet. Qt's 'QLayoutItem "
         "*QDockAreaLayout::plug(const QList<int> &path)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
-  def remove(*__, **_) -> Never:
-    """
-    Qt's 'void QDockAreaLayout::remove(const QList<int> &path)': leans on
-    'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.remove' has no cute function yet. Qt's 'void "
-        "QDockAreaLayout::remove(const QList<int> &path)': leans on "
-        "'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def removePlaceHolder(*__, **_) -> Never:
     """
     Qt's 'void QDockAreaLayout::removePlaceHolder(const QString &name)':
-    leans on 'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.removePlaceHolder' has no cute function yet. Qt's "
         "'void QDockAreaLayout::removePlaceHolder(const QString &name)': "
-        "leans on 'QDockAreaLayoutInfo::remove(QList<int> const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def resizeDocks(*__, **_) -> Never:
     """
     Qt's 'void QDockAreaLayout::resizeDocks(const QList<QDockWidget *>
     &docks, const QList<int> &sizes, Qt::Orientation o)': leans on
-    'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.resizeDocks' has no cute function yet. Qt's 'void "
         "QDockAreaLayout::resizeDocks(const QList<QDockWidget *> &docks, "
         "const QList<int> &sizes, Qt::Orientation o)': leans on "
-        "'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def restoreDockWidget(*__, **_) -> Never:
@@ -986,16 +1065,18 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   def separatorMove(*__, **_) -> Never:
     """
     Qt's 'int QDockAreaLayout::separatorMove(const QList<int> &separator,
-    const QPoint &origin, const QPoint &dest)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'separatorMoveHelper'.
+    const QPoint &origin, const QPoint &dest)': leans on
+    'QDockAreaLayout::apply(QWidgetAnimator::AnimationRule)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.separatorMove' has no cute function yet. Qt's "
         "'int QDockAreaLayout::separatorMove(const QList<int> &separator, "
-        "const QPoint &origin, const QPoint &dest)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'separatorMoveHelper'.")
+        "const QPoint &origin, const QPoint &dest)': leans on "
+        "'QDockAreaLayout::apply(QWidgetAnimator::AnimationRule)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def separatorRegion(*__, **_) -> Never:
@@ -1016,17 +1097,16 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QDockAreaLayout::setGrid(QList<QLayoutStruct>
     *ver_struct_list, QList<QLayoutStruct> *hor_struct_list)': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.setGrid' has no cute function yet. Qt's 'void "
         "QDockAreaLayout::setGrid(QList<QLayoutStruct> *ver_struct_list, "
         "QList<QLayoutStruct> *hor_struct_list)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def sizeHint(*__, **_) -> Never:
@@ -1062,16 +1142,16 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QDockAreaLayout::splitDockWidget(QDockWidget *after,
     QDockWidget *dockWidget, Qt::Orientation orientation)': leans on
-    'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.splitDockWidget' has no cute function yet. Qt's "
         "'void QDockAreaLayout::splitDockWidget(QDockWidget *after, "
         "QDockWidget *dockWidget, Qt::Orientation orientation)': leans on "
-        "'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def styleChangedEvent(*__, **_) -> Never:
@@ -1092,17 +1172,17 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   def tabifyDockWidget(*__, **_) -> Never:
     """
     Qt's 'void QDockAreaLayout::tabifyDockWidget(QDockWidget *first,
-    QDockWidget *second)': leans on 'QDockAreaLayoutInfo::info(QList<int>
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    QDockWidget *second)': leans on
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockAreaLayout.tabifyDockWidget' has no cute function yet. Qt's "
         "'void QDockAreaLayout::tabifyDockWidget(QDockWidget *first, "
         "QDockWidget *second)': leans on "
-        "'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def takeAt(*__, **_) -> Never:
@@ -1116,22 +1196,6 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
         "'QLayoutItem *QDockAreaLayout::takeAt(int *x, int index)': leans "
         "on 'lcQpaDockWidgets()', which Qt's source does not mark for use "
         "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def unplug(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QDockAreaLayout::unplug(const QList<int> &path)':
-    leans on 'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.unplug' has no cute function yet. Qt's "
-        "'QLayoutItem *QDockAreaLayout::unplug(const QList<int> &path)': "
-        "leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
 
   @staticmethod
   def updateSeparatorWidgets(*__, **_) -> Never:

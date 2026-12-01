@@ -56,13 +56,13 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   -----------
 
   Every function of Qt's QBar3DSeriesPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'setDataProxy',
+  Python can call so far, 9 names in all: 'metaObject', 'setDataProxy',
   'connectControllerAndProxy', 'createItemLabel',
-  'handleMeshRotationChanged', 'setSelectedBar', 'setRowColors', 'qptr'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QBar3DSeriesPrivate that Python
-  can read are attributes, 2 in all: 'm_selectedBar', 'm_rowColors'; see the
-  section 'NAMESPACE'.
+  'handleMeshRotationChanged', 'setSelectedBar', 'connectSignals',
+  'setRowColors', 'qptr'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QBar3DSeriesPrivate that Python can read are attributes, 2 in all:
+  'm_selectedBar', 'm_rowColors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +77,8 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   What has no ritual
   ------------------
 
-  5 of the 16 functions Qt declares: 3 leans on 'QBar3DSeriesPrivate; 2 not a
-  gap.
+  4 of the 16 functions Qt declares: 2 not a gap; 2 leans on
+  'QBar3DSeriesPrivate.
 
   What to expect
   --------------
@@ -95,8 +95,8 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QBar3DSeriesPrivate that has no cute function yet,
-    '__init__', 'connectSignals', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,6 +411,16 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
         self._valueOf(rotation),
     )
 
+  def connectSignals(self) -> None:
+    """
+    Calls Qt's 'void QBar3DSeriesPrivate::connectSignals()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbar3dseriesprivate.html#connectSignals
+    """
+    #  void QBar3DSeriesPrivate::connectSignals()
+    self.uglySide.call('ritual_ZN19QBar3DSeriesPrivate14connectSignalsEv')
+
   def qptr(self) -> Optional[QBar3DSeries]:
     """
     Calls Qt's 'QBar3DSeries *QBar3DSeriesPrivate::qptr()'.
@@ -428,17 +438,3 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     address = self.uglySide.call('ritual_ZN19QBar3DSeriesPrivate4qptrEv')
     from . import QBar3DSeries
     return QBar3DSeries._cuteAt(address)
-
-  @staticmethod
-  def connectSignals(*__, **_) -> Never:
-    """
-    Qt's 'void QBar3DSeriesPrivate::connectSignals()': leans on
-    'QBar3DSeriesPrivate::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QBar3DSeriesPrivate.connectSignals' has no cute function yet. "
-        "Qt's 'void QBar3DSeriesPrivate::connectSignals()': leans on "
-        "'QBar3DSeriesPrivate::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")

@@ -28,12 +28,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QPointF
+  from . import QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,29 +55,30 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCosmeticStroker that has a ritual and that Python
-  can call so far, 4 names in all: 'drawPoints', 'renderCubic',
-  'renderCubicSubdivision', 'clipLine'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QCosmeticStroker that Python can
-  read are attributes, 18 in all: 'state', 'deviceRect', 'clip', 'xmin',
-  'xmax', 'ymin', 'ymax', 'drawCaps', 'patternSize', 'patternLength',
-  'patternOffset', 'current_span', 'opacity', 'color', 'ppl', 'lastDir',
-  'lastPixel', 'lastAxisAligned'; see the section 'NAMESPACE'.
+  can call so far, 7 names in all: 'drawLine', 'drawPath', 'drawPoints',
+  'renderCubic', 'renderCubicSubdivision', 'calculateLastPoint', 'clipLine'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QCosmeticStroker that Python can read are attributes, 20 in all:
+  'state', 'deviceRect', 'clip', 'xmin', 'xmax', 'ymin', 'ymax', 'stroke',
+  'drawCaps', 'patternSize', 'patternLength', 'patternOffset',
+  'current_span', 'blend', 'opacity', 'color', 'ppl', 'lastDir', 'lastPixel',
+  'lastAxisAligned'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCosmeticStroker::~QCosmeticStroker()': the destructor: Python
     removes its C++ QCosmeticStroker by it, and has no other use for it.
-  - Qt's 'reads the data member StrokeLine QCosmeticStroker::stroke': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member ProcessSpans QCosmeticStroker::blend': gives
-    a type Python has no way to take yet.
+  - Qt's 'writes the data member StrokeLine QCosmeticStroker::stroke': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ProcessSpans QCosmeticStroker::blend': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 leans on
+  2 of the 12 functions Qt declares: 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 leans on
   'QCosmeticStroker.
 
   What to expect
@@ -91,8 +94,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
   - A function giving a QCosmeticStroker back gives a copy the ritual made
     for Python, in a new cute QCosmeticStroker.
   - Each name of Qt's QCosmeticStroker that has no cute function yet,
-    'calculateLastPoint', 'drawLine', 'drawPath', 'setup', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'setup', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QCosmeticStroker, each a class in here as in
@@ -552,11 +555,13 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
   xmax = Field()
   ymin = Field()
   ymax = Field()
+  stroke = Field()
   drawCaps = Field()
   patternSize = Field()
   patternLength = Field()
   patternOffset = Field()
   current_span = Field()
+  blend = Field()
   opacity = Field()
   color = Field()
   ppl = Field()
@@ -639,6 +644,14 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
     #  reads the data member qreal QCosmeticStroker::ymax
     return self.uglySide.call('ritual_get_16QCosmeticStroker4ymax')
 
+  @stroke.GET
+  def _getStroke(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'StrokeLine QCosmeticStroker::stroke'.
+    """
+    #  reads the data member StrokeLine QCosmeticStroker::stroke
+    return self.uglySide.call('ritual_get_16QCosmeticStroker6stroke')
+
   @drawCaps.GET
   def _getDrawCaps(self) -> bool:
     """
@@ -678,6 +691,14 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QCosmeticStroker::current_span
     return self.uglySide.call('ritual_get_16QCosmeticStroker12current_span')
+
+  @blend.GET
+  def _getBlend(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ProcessSpans QCosmeticStroker::blend'.
+    """
+    #  reads the data member ProcessSpans QCosmeticStroker::blend
+    return self.uglySide.call('ritual_get_16QCosmeticStroker5blend')
 
   @opacity.GET
   def _getOpacity(self) -> int:
@@ -1020,6 +1041,51 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPointF, QPointF)
+  def drawLine(self, p1: QPointF, p2: QPointF) -> None:
+    """
+    Calls Qt's 'void QCosmeticStroker::drawLine(const QPointF &p1, const
+    QPointF &p2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcosmeticstroker.html#drawLine
+
+    Parameters
+    ----------
+
+    p1 : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    p2 : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+    """
+    #  void QCosmeticStroker::drawLine(const QPointF &p1, const QPointF &p2)
+    self.uglySide.call(
+        'ritual_ZN16QCosmeticStroker8drawLineERK7QPointFS2_',
+        self._valueOf(p1, 'QPointF'), self._valueOf(p2, 'QPointF'),
+    )
+
+  @overload(QVectorPath)
+  def drawPath(self, path: QVectorPath) -> None:
+    """
+    Calls Qt's 'void QCosmeticStroker::drawPath(const QVectorPath &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcosmeticstroker.html#drawPath
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCosmeticStroker::drawPath(const QVectorPath &path)
+    self.uglySide.call(
+        'ritual_ZN16QCosmeticStroker8drawPathERK11QVectorPath',
+        self._addressOf(path),
+    )
+
   @overload(QPoint, int)
   @overload(NoneType, int)
   def drawPoints(self, points: Optional[QPoint], num: int) -> None:
@@ -1043,6 +1109,30 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QCosmeticStroker10drawPointsEPK6QPointi',
         self._addressOf(points), num,
+    )
+
+  @overload(QPointF, int)
+  def drawPoints(self, points: Optional[QPointF], num: int) -> None:
+    """
+    Calls Qt's 'void QCosmeticStroker::drawPoints(const QPointF *points, int
+    num)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcosmeticstroker.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    num : int
+      Passed on as it is.
+    """
+    #  void QCosmeticStroker::drawPoints(const QPointF *points, int num)
+    self.uglySide.call(
+        'ritual_ZN16QCosmeticStroker10drawPointsEPK7QPointFi',
+        self._addressOf(points, 'QPointF'), num,
     )
 
   @overload(QPointF, QPointF, QPointF, QPointF, int)
@@ -1126,6 +1216,43 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(float, float, float, float)
+  def calculateLastPoint(
+      self,
+      rx1: float,
+      ry1: float,
+      rx2: float,
+      ry2: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QCosmeticStroker::calculateLastPoint(qreal rx1, qreal
+    ry1, qreal rx2, qreal ry2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcosmeticstroker.html#calculateLastPoint
+
+    Parameters
+    ----------
+
+    rx1 : float
+      Passed on as it is.
+
+    ry1 : float
+      Passed on as it is.
+
+    rx2 : float
+      Passed on as it is.
+
+    ry2 : float
+      Passed on as it is.
+    """
+    #  void QCosmeticStroker::calculateLastPoint(qreal rx1, qreal ry1, qreal
+    #      rx2, qreal ry2)
+    self.uglySide.call(
+        'ritual_ZN16QCosmeticStroker18calculateLastPointEdddd',
+        rx1, ry1, rx2, ry2,
+    )
+
+  @overload(float, float, float, float)
   def clipLine(
       self,
       x1: float,
@@ -1178,59 +1305,14 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
     return given, x1.value, y1.value, x2.value, y2.value
 
   @staticmethod
-  def calculateLastPoint(*__, **_) -> Never:
-    """
-    Qt's 'void QCosmeticStroker::calculateLastPoint(qreal rx1, qreal ry1,
-    qreal rx2, qreal ry2)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'toF26Dot6'.
-    """
-    raise NotImplementedError(
-        "'QCosmeticStroker.calculateLastPoint' has no cute function yet. "
-        "Qt's 'void QCosmeticStroker::calculateLastPoint(qreal rx1, qreal "
-        "ry1, qreal rx2, qreal ry2)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'toF26Dot6'.")
-
-  @staticmethod
-  def drawLine(*__, **_) -> Never:
-    """
-    Qt's 'void QCosmeticStroker::drawLine(const QPointF &p1, const QPointF
-    &p2)': leans on 'QCosmeticStroker::drawPoints(QPointF const*, int)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QCosmeticStroker.drawLine' has no cute function yet. Qt's 'void "
-        "QCosmeticStroker::drawLine(const QPointF &p1, const QPointF &p2)': "
-        "leans on 'QCosmeticStroker::drawPoints(QPointF const*, int)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def drawPath(*__, **_) -> Never:
-    """
-    Qt's 'void QCosmeticStroker::drawPath(const QVectorPath &path)': leans on
-    'QCosmeticStroker::calculateLastPoint(double, double, double, double)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QCosmeticStroker.drawPath' has no cute function yet. Qt's 'void "
-        "QCosmeticStroker::drawPath(const QVectorPath &path)': leans on "
-        "'QCosmeticStroker::calculateLastPoint(double, double, double, "
-        "double)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
   def setup(*__, **_) -> Never:
     """
     Qt's 'void QCosmeticStroker::setup()': Qt's library has no name for it,
     and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'FastDraw'.
+    undeclared identifier 'strokeLine'; did you mean 'StrokeLine'?.
     """
     raise NotImplementedError(
         "'QCosmeticStroker.setup' has no cute function yet. Qt's 'void "
         "QCosmeticStroker::setup()': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'FastDraw'.")
+        "of undeclared identifier 'strokeLine'; did you mean 'StrokeLine'?.")

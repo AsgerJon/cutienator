@@ -48,8 +48,7 @@ class StringIteratorPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 2 leans on 'QV4; 1 the compiler refuses
-  its ritual as it would be written here.
+  3 of the 4 functions Qt declares: 2 leans on 'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -63,7 +62,7 @@ class StringIteratorPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::StringIteratorPrototype.
   - Each name of Qt's QV4::StringIteratorPrototype that has no cute function
-    yet, '__init__', 'init', 'method_next', holds a function that raises
+    yet, 'init', 'method_next', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -143,20 +142,6 @@ class StringIteratorPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::StringIteratorPrototype::StringIteratorPrototype()': the
-    compiler refuses its ritual as it would be written here: call to
-    implicitly-deleted default constructor of 'QV4::StringIteratorPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.StringIteratorPrototype.__init__' has no cute function yet. "
-        "Qt's 'QV4::StringIteratorPrototype::StringIteratorPrototype()': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to implicitly-deleted default constructor of "
-        "'QV4::StringIteratorPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

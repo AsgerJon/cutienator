@@ -44,9 +44,10 @@ class QAbstractAspectJobManager(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractAspectJobManager that has a
-  ritual and that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'initialize', 'waitForAllJobs'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'initialize', 'waitForAllJobs', 'waitForPerThreadFunction'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +60,6 @@ class QAbstractAspectJobManager(QObject):
   - Qt's 'void Qt3DCore::QAbstractAspectJobManager::enqueueJobs(const
     std::vector<QAspectJobPtr> &jobQueue)': names
     'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class yet.
-  - Qt's 'void
-    Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(JobFunction
-    func, void *arg)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,9 +83,8 @@ class QAbstractAspectJobManager(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QAbstractAspectJobManager that has no cute
-    function yet, '__init__', 'enqueueJobs', 'waitForPerThreadFunction',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, '__init__', 'enqueueJobs', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,6 +295,44 @@ class QAbstractAspectJobManager(QObject):
         'ritual_ZN8Qt3DCore25QAbstractAspectJobManager14waitForAllJobsEv',
     )
 
+  @overload(int, object)
+  @overload(NoneType, object)
+  def waitForPerThreadFunction(
+      self,
+      func: Optional[int],
+      arg: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(JobFunction
+    func, void *arg)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspectjobmanager.html
+
+    Parameters
+    ----------
+
+    func : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    arg : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(
+    #      JobFunction func, void *arg)
+    arg = self._memoryOf(arg, None, True)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore25QAbstractAspectJobManager24waitForPerThreadFun'
+        'ctionEPFvPvES1_',
+        func, arg[0],
+    )
+
   @staticmethod
   def enqueueJobs(*__, **_) -> Never:
     """
@@ -312,17 +347,3 @@ class QAbstractAspectJobManager(QObject):
         "std::vector<QAspectJobPtr> &jobQueue)': names "
         "'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def waitForPerThreadFunction(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(JobFunction
-    func, void *arg)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspectJobManager.waitForPerThreadFunction' has "
-        "no cute function yet. Qt's 'void "
-        "Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(JobFu"
-        "nction func, void *arg)': takes a type Python has no way to hand "
-        "over yet.")

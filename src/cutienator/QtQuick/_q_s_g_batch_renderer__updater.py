@@ -19,7 +19,6 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..occult import Rituals
 from . import QSGBatchRenderer, QSGNodeUpdater
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,18 +50,20 @@ class Updater(QSGNodeUpdater):
   -----------
 
   Every function of Qt's QSGBatchRenderer::Updater that has a ritual and that
-  Python can call so far, 2 names in all: 'updateRootTransforms',
-  'updateStates'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QSGBatchRenderer::Updater that Python can read are
+  Python can call so far, 7 names in all: 'visitOpacityNode',
+  'visitTransformNode', 'visitGeometryNode', 'visitClipNode',
+  'updateRootTransforms', 'updateStates', 'visitNode'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSGBatchRenderer::Updater that Python can read are
   attributes, 5 in all: 'renderer', 'm_added', 'm_transformChange',
   'm_opacityChange', 'm_identityMatrix'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  7 of the 10 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 cannot be
-  called and cannot be called through the meta-object and cannot be copied.
+  3 of the 10 functions Qt declares: 2 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 1 leans on 'vtable for
+  QSGBatchRenderer.
 
   What to expect
   --------------
@@ -76,8 +77,7 @@ class Updater(QSGNodeUpdater):
     is as in C++.
   - Python never removes the C++ QSGBatchRenderer::Updater.
   - Each name of Qt's QSGBatchRenderer::Updater that has no cute function
-    yet, 'registerWithParentRoot', 'visitClipNode', 'visitGeometryNode',
-    'visitOpacityNode', 'visitTransformNode', holds a function that raises
+    yet, '__init__', 'registerWithParentRoot', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -92,12 +92,6 @@ class Updater(QSGNodeUpdater):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGBatchRenderer::Updater'
-
-  #  What C++ makes a QSGBatchRenderer::Updater of, unasked, where a
-  #  QSGBatchRenderer::Updater is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  QSGBatchRenderer::Updater is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QSGBatchRenderer.Renderer',)
 
   #  Fallback Variables
 
@@ -270,29 +264,19 @@ class Updater(QSGNodeUpdater):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['QSGBatchRenderer.Renderer'])
-  @overload(NoneType)
-  def __init__(self, r: Optional[QSGBatchRenderer.Renderer]) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QSGBatchRenderer::Updater::Updater(Renderer *r)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsgbatchrenderer-updater.html#Updater
-
-    Parameters
-    ----------
-
-    r : Optional[QSGBatchRenderer.Renderer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    Qt's 'QSGBatchRenderer::Updater::Updater(Renderer *r)': leans on 'vtable
+    for QSGBatchRenderer::Updater', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
-    #  QSGBatchRenderer::Updater::Updater(Renderer *r)
-    self._noteCreation(Updater, lambda: Rituals.call(
-        'ritual_ZN16QSGBatchRenderer7UpdaterC1EPNS_8RendererE',
-        self._addressOf(r),
-    ))
+    raise NotImplementedError(
+        "'QSGBatchRenderer.Updater.__init__' has no cute function yet. Qt's "
+        "'QSGBatchRenderer::Updater::Updater(Renderer *r)': leans on "
+        "'vtable for QSGBatchRenderer::Updater', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,6 +297,94 @@ class Updater(QSGNodeUpdater):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QSGBatchRenderer.Node'])
+  @overload(NoneType)
+  def visitOpacityNode(self, n: Optional[QSGBatchRenderer.Node]) -> None:
+    """
+    Calls Qt's 'void QSGBatchRenderer::Updater::visitOpacityNode(Node *n)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-updater.html#visitOpacityNode
+
+    Parameters
+    ----------
+
+    n : Optional[QSGBatchRenderer.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Updater::visitOpacityNode(Node *n)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer7Updater16visitOpacityNodeEPNS_4NodeE',
+        self._addressOf(n),
+    )
+
+  @overload(WAIT['QSGBatchRenderer.Node'])
+  @overload(NoneType)
+  def visitTransformNode(self, n: Optional[QSGBatchRenderer.Node]) -> None:
+    """
+    Calls Qt's 'void QSGBatchRenderer::Updater::visitTransformNode(Node *n)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-updater.html#visitTransformNode
+
+    Parameters
+    ----------
+
+    n : Optional[QSGBatchRenderer.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Updater::visitTransformNode(Node *n)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer7Updater18visitTransformNodeEPNS_4NodeE',
+        self._addressOf(n),
+    )
+
+  @overload(WAIT['QSGBatchRenderer.Node'])
+  @overload(NoneType)
+  def visitGeometryNode(self, n: Optional[QSGBatchRenderer.Node]) -> None:
+    """
+    Calls Qt's 'void QSGBatchRenderer::Updater::visitGeometryNode(Node *n)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-updater.html#visitGeometryNode
+
+    Parameters
+    ----------
+
+    n : Optional[QSGBatchRenderer.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Updater::visitGeometryNode(Node *n)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer7Updater17visitGeometryNodeEPNS_4NodeE',
+        self._addressOf(n),
+    )
+
+  @overload(WAIT['QSGBatchRenderer.Node'])
+  @overload(NoneType)
+  def visitClipNode(self, n: Optional[QSGBatchRenderer.Node]) -> None:
+    """
+    Calls Qt's 'void QSGBatchRenderer::Updater::visitClipNode(Node *n)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-updater.html#visitClipNode
+
+    Parameters
+    ----------
+
+    n : Optional[QSGBatchRenderer.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Updater::visitClipNode(Node *n)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer7Updater13visitClipNodeEPNS_4NodeE',
+        self._addressOf(n),
+    )
 
   @overload(
       WAIT['QSGBatchRenderer.Node'], WAIT['QSGBatchRenderer.Node'],
@@ -379,6 +451,28 @@ class Updater(QSGNodeUpdater):
         self._addressOf(n, 'QSGNode'),
     )
 
+  @overload(WAIT['QSGBatchRenderer.Node'])
+  @overload(NoneType)
+  def visitNode(self, n: Optional[QSGBatchRenderer.Node]) -> None:
+    """
+    Calls Qt's 'void QSGBatchRenderer::Updater::visitNode(Node *n)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-updater.html#visitNode
+
+    Parameters
+    ----------
+
+    n : Optional[QSGBatchRenderer.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Updater::visitNode(Node *n)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer7Updater9visitNodeEPNS_4NodeE',
+        self._addressOf(n),
+    )
+
   @staticmethod
   def registerWithParentRoot(*__, **_) -> Never:
     """
@@ -401,59 +495,3 @@ class Updater(QSGNodeUpdater):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
-
-  @staticmethod
-  def visitClipNode(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Updater::visitClipNode(Node *n)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'SHADOWNODE_TRAVERSE'.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Updater.visitClipNode' has no cute function yet. "
-        "Qt's 'void QSGBatchRenderer::Updater::visitClipNode(Node *n)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'SHADOWNODE_TRAVERSE'.")
-
-  @staticmethod
-  def visitGeometryNode(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Updater::visitGeometryNode(Node *n)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'isTranslate'.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Updater.visitGeometryNode' has no cute function "
-        "yet. Qt's 'void QSGBatchRenderer::Updater::visitGeometryNode(Node "
-        "*n)': Qt's library has no name for it, and its code in Qt's source "
-        "does not compile apart from its file: use of undeclared identifier "
-        "'isTranslate'.")
-
-  @staticmethod
-  def visitOpacityNode(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Updater::visitOpacityNode(Node *n)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'OPAQUE_LIMIT'.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Updater.visitOpacityNode' has no cute function "
-        "yet. Qt's 'void QSGBatchRenderer::Updater::visitOpacityNode(Node "
-        "*n)': Qt's library has no name for it, and its code in Qt's source "
-        "does not compile apart from its file: use of undeclared identifier "
-        "'OPAQUE_LIMIT'.")
-
-  @staticmethod
-  def visitTransformNode(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Updater::visitTransformNode(Node *n)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'SHADOWNODE_TRAVERSE'.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Updater.visitTransformNode' has no cute function "
-        "yet. Qt's 'void QSGBatchRenderer::Updater::visitTransformNode(Node "
-        "*n)': Qt's library has no name for it, and its code in Qt's source "
-        "does not compile apart from its file: use of undeclared identifier "
-        "'SHADOWNODE_TRAVERSE'.")

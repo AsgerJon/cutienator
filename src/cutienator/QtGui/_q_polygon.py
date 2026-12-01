@@ -364,8 +364,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPolygon8setPointEiRK6QPoint', index, self._valueOf(p),
     )
 
-  @overload(int, list)
-  def setPoints(self, nPoints: int, points: list) -> None:
+  @overload(int, object)
+  def setPoints(self, nPoints: int, points: object) -> None:
     """
     Calls Qt's 'void QPolygon::setPoints(int nPoints, const int *points)'.
 
@@ -377,15 +377,17 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     nPoints : int
       Passed on as it is.
 
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QPolygon::setPoints(int nPoints, const int *points)
-    points = (ctypes.c_int * len(points))(*points)
+    points = self._memoryOf(points, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN8QPolygon9setPointsEiPKi',
-        nPoints, ctypes.addressof(points),
+        'ritual_ZN8QPolygon9setPointsEiPKi', nPoints, points[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,30 +470,6 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPolygonC1ERK5QRectb', self._valueOf(r), closed,
     ))
 
-  @overload(int, list)
-  def __init__(self, nPoints: int, points: list) -> None:
-    """
-    Notes what was given, for Qt's 'QPolygon::QPolygon(int nPoints, const int
-    *points)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#QPolygon
-
-    Parameters
-    ----------
-
-    nPoints : int
-      Passed on as it is.
-
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-    """
-    #  QPolygon::QPolygon(int nPoints, const int *points)
-    points = (ctypes.c_int * len(points))(*points)
-    self._noteCreation(QPolygon, lambda: Rituals.call(
-        'ritual_ZN8QPolygonC1EiPKi', nPoints, ctypes.addressof(points),
-    ))
-
   @overload(THIS)
   def __init__(self, other: QPolygon) -> None:
     """
@@ -510,6 +488,33 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     #  QPolygon::QPolygon(const QPolygon &other)
     self._noteCreation(QPolygon, lambda: Rituals.call(
         'ritual_ZN8QPolygonC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(int, object)
+  def __init__(self, nPoints: int, points: object) -> None:
+    """
+    Notes what was given, for Qt's 'QPolygon::QPolygon(int nPoints, const int
+    *points)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#QPolygon
+
+    Parameters
+    ----------
+
+    nPoints : int
+      Passed on as it is.
+
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  QPolygon::QPolygon(int nPoints, const int *points)
+    points = self._memoryOf(points, ctypes.c_int, False)
+    self._noteCreation(QPolygon, lambda: Rituals.call(
+        'ritual_ZN8QPolygonC1EiPKi', nPoints, points[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -615,34 +620,6 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     )
     return x.value, y.value
 
-  @overload(int, int, list)
-  def putPoints(self, index: int, nPoints: int, points: list) -> None:
-    """
-    Calls Qt's 'void QPolygon::putPoints(int index, int nPoints, const int
-    *points)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#putPoints
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-
-    nPoints : int
-      Passed on as it is.
-
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-    """
-    #  void QPolygon::putPoints(int index, int nPoints, const int *points)
-    points = (ctypes.c_int * len(points))(*points)
-    self.uglySide.call(
-        'ritual_ZN8QPolygon9putPointsEiiPKi',
-        index, nPoints, ctypes.addressof(points),
-    )
-
   @overload(int, int, THIS)
   @overload(int, int, THIS, int)
   def putPoints(
@@ -679,4 +656,34 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN8QPolygon9putPointsEiiRKS_i',
         index, nPoints, self._valueOf(from_), fromIndex,
+    )
+
+  @overload(int, int, object)
+  def putPoints(self, index: int, nPoints: int, points: object) -> None:
+    """
+    Calls Qt's 'void QPolygon::putPoints(int index, int nPoints, const int
+    *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#putPoints
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    nPoints : int
+      Passed on as it is.
+
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  void QPolygon::putPoints(int index, int nPoints, const int *points)
+    points = self._memoryOf(points, ctypes.c_int, False)
+    self.uglySide.call(
+        'ritual_ZN8QPolygon9putPointsEiiPKi', index, nPoints, points[0],
     )

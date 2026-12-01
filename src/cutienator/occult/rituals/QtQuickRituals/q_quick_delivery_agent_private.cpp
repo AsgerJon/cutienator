@@ -236,10 +236,10 @@ void ritual_ZN26QQuickDeliveryAgentPrivate13onGrabChangedEP7QObjectN15QPointingD
 extern "C" Q_DECL_EXPORT
 QPointerEvent *ritual_ZN26QQuickDeliveryAgentPrivate17clonePointerEventEP13QPointerEventSt8optionalI7QPointFE(
     QPointerEvent *event,
-    const std::optional<QPointF> *transformedLocalPos) {
+    const QPointF *transformedLocalPos) {
   return QQuickDeliveryAgentPrivate::clonePointerEvent(
       event,
-      *transformedLocalPos);
+      transformedLocalPos ? std::optional<QPointF>(*transformedLocalPos) : std::optional<QPointF>());
 }
 
 //  void QQuickDeliveryAgentPrivate::deliverToPassiveGrabbers(const

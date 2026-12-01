@@ -23,7 +23,7 @@ from ..QtCore import QHash, QMap
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
 else:
@@ -57,8 +57,7 @@ class VariantAssociationPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 4 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -71,9 +70,6 @@ class VariantAssociationPrototype(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::VariantAssociationPrototype.
-  - Each name of Qt's QV4::VariantAssociationPrototype that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,22 +282,6 @@ class VariantAssociationPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::VariantAssociationPrototype::VariantAssociationPrototype()':
-    the compiler refuses its ritual as it would be written here: call to
-    implicitly-deleted default constructor of
-    'QV4::VariantAssociationPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.VariantAssociationPrototype.__init__' has no cute function "
-        "yet. Qt's "
-        "'QV4::VariantAssociationPrototype::VariantAssociationPrototype()': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to implicitly-deleted default constructor of "
-        "'QV4::VariantAssociationPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

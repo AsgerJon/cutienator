@@ -17,11 +17,22 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QByteArray, QByteArrayView
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLocal8Bit(CuteMixin, metaclass=MetaCute):
@@ -36,18 +47,13 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLocal8Bit yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Every function of Qt's QLocal8Bit that has a ritual and that Python can
+  call so far, 2 names in all: 'convertToUnicode', 'convertFromUnicode'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QString QLocal8Bit::convertToUnicode(QByteArrayView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
-  - Qt's 'QByteArray QLocal8Bit::convertFromUnicode(QStringView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
   - Qt's 'QLocal8Bit::~QLocal8Bit()': the destructor: Python removes its C++
     QLocal8Bit by it, and has no other use for it.
 
@@ -62,14 +68,84 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLocal8Bit back gives a copy the ritual made for
     Python, in a new cute QLocal8Bit.
-  - Each name of Qt's QLocal8Bit that has no cute function yet,
-    'convertFromUnicode', 'convertToUnicode', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QByteArrayView, int)
+  @overload(QByteArrayView, NoneType)
+  def convertToUnicode(in_: QByteArrayView, state: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QLocal8Bit::convertToUnicode(QByteArrayView in,
+    QStringConverter::State *state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocal8bit.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    in_ : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    state : Optional[int]
+      The address of a 'QStringConverter::State', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QLocal8Bit::convertToUnicode(QByteArrayView in,
+    #      QStringConverter::State *state)
+    return Rituals.call(
+        'ritual_ZN10QLocal8Bit16convertToUnicodeE14QByteArrayViewPN20QStrin'
+        'gConverterBase5StateE',
+        CuteMixin._valueOf(in_), state,
+    )
+
+  @staticmethod
+  @overload(str, int)
+  @overload(str, NoneType)
+  def convertFromUnicode(in_: str, state: Optional[int]) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QLocal8Bit::convertFromUnicode(QStringView in,
+    QStringConverter::State *state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocal8bit.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    state : Optional[int]
+      The address of a 'QStringConverter::State', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QLocal8Bit::convertFromUnicode(QStringView in,
+    #      QStringConverter::State *state)
+    address = Rituals.call(
+        'ritual_ZN10QLocal8Bit18convertFromUnicodeE11QStringViewPN20QString'
+        'ConverterBase5StateE',
+        in_, state,
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,29 +250,3 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def convertFromUnicode(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QLocal8Bit::convertFromUnicode(QStringView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLocal8Bit.convertFromUnicode' has no cute function yet. Qt's "
-        "'QByteArray QLocal8Bit::convertFromUnicode(QStringView in, "
-        "QStringConverter::State *state)': names 'QStringConverter::State', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def convertToUnicode(*__, **_) -> Never:
-    """
-    Qt's 'QString QLocal8Bit::convertToUnicode(QByteArrayView in,
-    QStringConverter::State *state)': names 'QStringConverter::State', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLocal8Bit.convertToUnicode' has no cute function yet. Qt's "
-        "'QString QLocal8Bit::convertToUnicode(QByteArrayView in, "
-        "QStringConverter::State *state)': names 'QStringConverter::State', "
-        "which has no cute class yet.")

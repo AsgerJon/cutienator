@@ -1,0 +1,65 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/pointrenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN13PointRenderer10PointGroupC1Ev": ["address"],
+    "ritual_get_13PointRenderer10PointGroup6series": ["address", "address"],
+    "ritual_set_13PointRenderer10PointGroup6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup11painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer10PointGroup11painterPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup7markers": ["address", "address"],
+    "ritual_set_13PointRenderer10PointGroup7markers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup12dragHandlers": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer10PointGroup12dragHandlers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup13currentMarker": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer10PointGroup13currentMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup14previousMarker": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer10PointGroup14previousMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup5rects": ["address", "address"],
+    "ritual_set_13PointRenderer10PointGroup5rects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer10PointGroup10colorIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13PointRenderer10PointGroup10colorIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13PointRenderer10PointGroup5hover": ["bool", "address"],
+    "ritual_set_13PointRenderer10PointGroup5hover": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13PointRenderer10PointGroup9shapePath": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer10PointGroup9shapePath": [
+      "nothing", "address", "address"
+    ]
+  }
+}

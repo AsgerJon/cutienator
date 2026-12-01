@@ -54,13 +54,14 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStandardItemPrivate that has a ritual and that
-  Python can call so far, 13 names in all: 'q_func', 'childIndex',
+  Python can call so far, 14 names in all: 'q_func', 'childIndex',
   'setChild', 'rowCount', 'columnCount', 'childDeleted', 'setModel',
   'setParentAndModel', 'changeFlags', 'setItemData', 'itemData',
-  'insertRows', 'insertColumns'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QStandardItemPrivate that Python can
-  read are attributes, 8 in all: 'model', 'parent', 'values', 'children',
-  'rows', 'columns', 'q_ptr', 'lastKnownIndex'; see the section 'NAMESPACE'.
+  'insertRows', 'insertColumns', 'sortChildren'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QStandardItemPrivate
+  that Python can read are attributes, 8 in all: 'model', 'parent', 'values',
+  'children', 'rows', 'columns', 'q_ptr', 'lastKnownIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,12 +73,6 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QStandardItemPrivate::~QStandardItemPrivate()': the destructor:
     Python removes its C++ QStandardItemPrivate by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 21 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -92,8 +87,8 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QStandardItemPrivate back gives a copy the ritual
     made for Python, in a new cute QStandardItemPrivate.
   - Each name of Qt's QStandardItemPrivate that has no cute function yet,
-    'position', 'sortChildren', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'position', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -799,6 +794,31 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
         column, count, self._valueOf(items),
     )
 
+  @overload(int, Qt.SortOrder)
+  def sortChildren(self, column: int, order: Qt.SortOrder) -> None:
+    """
+    Calls Qt's 'void QStandardItemPrivate::sortChildren(int column,
+    Qt::SortOrder order)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstandarditemprivate.html#sortChildren
+
+    Parameters
+    ----------
+
+    column : int
+      Passed on as it is.
+
+    order : Qt.SortOrder
+      Passed on as its number.
+    """
+    #  void QStandardItemPrivate::sortChildren(int column, Qt::SortOrder
+    #      order)
+    self.uglySide.call(
+        'ritual_ZN20QStandardItemPrivate12sortChildrenEiN2Qt9SortOrderE',
+        column, order.value,
+    )
+
   @staticmethod
   def position(*__, **_) -> Never:
     """
@@ -809,19 +829,3 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
         "'QStandardItemPrivate.position' has no cute function yet. Qt's "
         "'std::pair<int, int> QStandardItemPrivate::position() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def sortChildren(*__, **_) -> Never:
-    """
-    Qt's 'void QStandardItemPrivate::sortChildren(int column, Qt::SortOrder
-    order)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: call to implicitly-deleted copy
-    constructor of 'QStandardItemModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QStandardItemPrivate.sortChildren' has no cute function yet. Qt's "
-        "'void QStandardItemPrivate::sortChildren(int column, Qt::SortOrder "
-        "order)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: call to "
-        "implicitly-deleted copy constructor of 'QStandardItemModelPrivate'."
-    )

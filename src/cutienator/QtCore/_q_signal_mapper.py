@@ -37,7 +37,7 @@ class QSignalMapper(QObject):
   -----------
 
   Every function of Qt's QSignalMapper that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'tr', 'setMapping',
+  call so far, 10 names in all: 'metaObject', 'tr', 'd_func', 'setMapping',
   'removeMappings', 'mapping', 'mappedInt', 'mappedString', 'mappedObject',
   'map'. It can be made from Python, in 1 way; see '__init__'.
 
@@ -48,10 +48,8 @@ class QSignalMapper(QObject):
     inner workings.
   - Qt's 'int QSignalMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QSignalMapperPrivate *QSignalMapper::d_func()': gives
-    'QSignalMapperPrivate', which has no cute class yet.
-  - Qt's 'const QSignalMapperPrivate *QSignalMapper::d_func() const': gives
-    'QSignalMapperPrivate', which has no cute class yet.
+  - Qt's 'const QSignalMapperPrivate *QSignalMapper::d_func() const': takes
+    in Python what 'QSignalMapperPrivate *QSignalMapper::d_func()' takes.
   - Qt's 'QSignalMapper::~QSignalMapper()': the destructor: Python never
     removes a C++ QSignalMapper.
 
@@ -130,6 +128,9 @@ class QSignalMapper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSignalMapper'
+  #  The signals Qt declares in QSignalMapper, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('mappedInt', 'mappedString', 'mappedObject')
 
   #  A C++ QSignalMapper Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -385,6 +386,22 @@ class QSignalMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSignalMapperPrivate *QSignalMapper::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsignalmapper.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSignalMapperPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSignalMapperPrivate *QSignalMapper::d_func()
+    return self.uglySide.call('ritual_ZN13QSignalMapper6d_funcEv')
 
   @overload(QObject)
   @overload(NoneType)

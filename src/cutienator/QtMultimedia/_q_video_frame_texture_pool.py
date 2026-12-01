@@ -12,6 +12,7 @@ QVideoFrameTexturePool binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -47,8 +48,16 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
   Python can call so far, 6 names in all: 'texturesDirty', 'currentFrame',
   'setCurrentFrame', 'updateTextures', 'onFrameEndInvoked', 'clearTextures'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QVideoFrameTexturePool that Python can read are attributes, 2 in all:
-  'm_currentFrame', 'm_texturesDirty'; see the section 'NAMESPACE'.
+  Qt's QVideoFrameTexturePool that Python can read are attributes, 3 in all:
+  'm_currentFrame', 'm_texturesDirty', 'm_currentSlot'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member std::optional<int>
+    QVideoFrameTexturePool::m_currentSlot': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -87,6 +96,7 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_currentFrame = Field()
   m_texturesDirty = Field()
+  m_currentSlot = Field()
 
   #  Virtual Variables
 
@@ -119,6 +129,22 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_22QVideoFrameTexturePool15m_texturesDirty',
     )
+
+  @m_currentSlot.GET
+  def _getM_currentSlot(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<int>
+    QVideoFrameTexturePool::m_currentSlot'.
+    """
+    #  reads the data member std::optional<int>
+    #      QVideoFrameTexturePool::m_currentSlot
+    address = self.uglySide.call(
+        'ritual_get_22QVideoFrameTexturePool13m_currentSlot',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   def texturesDirty(self) -> bool:
     """

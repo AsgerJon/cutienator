@@ -432,6 +432,14 @@ class PackageGenerator:
       enumStem = self._createNamespaceGenerator(spaceName).getFileStem()
     ownName = spaceName.split('::')[-1]
     outermost = spaceName.split('::')[0]
+    #  The same namespace in the other parts that write in it, as
+    #  'Qt3DRender' in Qt3DRender and in Qt3DQuickRender: a name this
+    #  part's package does not hold is asked of theirs.
+    others = sorted({
+        otherPart for otherPart, name in self.getCuteNames()
+        if otherPart != partName and name.startswith(spaceName + '::')})
+    alsoIn = ['%s%s.%s' % ('.' * (depth + 2), other, dotted)
+              for other in others]
     example = '%s.%s' % (dotted, files[0][0]) if files else ''
     lines = [
         '"""',
@@ -487,6 +495,9 @@ class PackageGenerator:
         '  #  The namespaces right inside this one, each a package.',
         '  __space_packages__ = (%s)' % ''.join(
             "'%s', " % name for name in inner).rstrip(),
+        '  #  The same namespace in the other parts that write in it.',
+        *(['  __also_in__ = ('] + ["      '%s'," % name for name in alsoIn]
+          + ['  )'] if alsoIn else ['  __also_in__ = ()']),
         '', '',
         '  def __getattr__(name: str) -> Any:',
         '    """',
@@ -506,16 +517,20 @@ class PackageGenerator:
         '    """',
         '    if name in __space_packages__:',
         "      value = importlib.import_module('.%s' % name, __name__)",
-        '    else:',
-        '      try:',
-        '        fileName = __class_files__[name]',
-        '      except KeyError:',
-        "        infoSpec = \"\"\"module '%s' has no attribute '%s'\"\"\"",
-        '        raise AttributeError(infoSpec % (__name__, name))'
-        ' from None',
+        '    elif name in __class_files__:',
         "      module = importlib.import_module("
-        "'%s%%s' %% fileName, __name__)" % up,
+        "'%s%%s' %% __class_files__[name], __name__)" % up,
         '      value = getattr(module, name)',
+        '    else:',
+        '      #  The same namespace in another part may hold it.',
+        '      for other in __also_in__:',
+        '        space = importlib.import_module(other, __name__)',
+        '        if name in space.__dir__():',
+        '          value = getattr(space, name)',
+        '          break',
+        '      else:',
+        "        infoSpec = \"\"\"module '%s' has no attribute '%s'\"\"\"",
+        '        raise AttributeError(infoSpec % (__name__, name))',
         '    globals()[name] = value',
         '    return value',
         '', '',

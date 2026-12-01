@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize, QTimerEvent
   from . import QDockAreaLayout, QDockWidget, QStatusBar, QStyleOptionToolBar
-  from . import QToolBar, QToolBarAreaLayout, QWidget
+  from . import QTabBar, QToolBar, QToolBarAreaLayout, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,6 +39,7 @@ else:
   QRect = WAIT['QRect']
   QStatusBar = WAIT['QStatusBar']
   QStyleOptionToolBar = WAIT['QStyleOptionToolBar']
+  QTabBar = WAIT['QTabBar']
   QTimerEvent = WAIT['QTimerEvent']
   QToolBar = WAIT['QToolBar']
   QWidget = WAIT['QWidget']
@@ -62,14 +63,15 @@ class QMainWindowLayout(QLayout):
   -----------
 
   Every function of Qt's QMainWindowLayout that has a ritual and that Python
-  can call so far, 38 names in all: 'metaObject', 'statusBar',
-  'setStatusBar', 'centralWidget', 'setCentralWidget', 'insertToolBarBreak',
-  'removeToolBarBreak', 'toolBarArea', 'toolBarBreak', 'getStyleOptionInfo',
-  'removeToolBar', 'toggleToolBarsVisible', 'toolBarAreaLayout', 'setCorner',
-  'corner', 'dockWidgetArea', 'documentMode', 'setDocumentMode',
-  'getSeparatorWidget', 'tabShape', 'dockAreaLayoutInfo', 'addItem',
-  'setGeometry', 'itemAt', 'takeAt', 'count', 'sizeHint', 'minimumSize',
-  'invalidate', 'applyRestoredState', 'needsPlatformDrag',
+  can call so far, 42 names in all: 'metaObject', 'statusBar',
+  'setStatusBar', 'centralWidget', 'setCentralWidget', 'addToolBarBreak',
+  'insertToolBarBreak', 'removeToolBarBreak', 'addToolBar', 'toolBarArea',
+  'toolBarBreak', 'getStyleOptionInfo', 'removeToolBar',
+  'toggleToolBarsVisible', 'toolBarAreaLayout', 'setCorner', 'corner',
+  'dockWidgetArea', 'documentMode', 'setDocumentMode', 'unuseTabBar',
+  'getSeparatorWidget', 'tabShape', 'dockAreaLayoutInfo', 'keepSize',
+  'addItem', 'setGeometry', 'itemAt', 'takeAt', 'count', 'sizeHint',
+  'minimumSize', 'invalidate', 'applyRestoredState', 'needsPlatformDrag',
   'performPlatformWidgetDrag', 'timerEvent', 'updateGapIndicator',
   'tabChanged', 'tabMoved', 'tabifyWhileFloating', 'showTabBars'. None can be
   made from Python: one comes out of a function of another class that gives
@@ -93,13 +95,16 @@ class QMainWindowLayout(QLayout):
   What has no ritual
   ------------------
 
-  38 of the 79 functions Qt declares: 15 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 8 leans on
-  'QMainWindowLayout; 4 leans on 'QDockWidgetGroupWindow; 3 leans on
-  'QDockAreaLayout; 2 not a gap; 2 leans on 'QToolBarLayout; 1 leans on
-  'QToolBarAreaLayout; 1 leans on 'lcQpaDockWidgets()', which Qt's source
-  does not mark for use from outside Qt and has no code for that could be
-  taken; 1 leans on 'QDockAreaLayoutInfo; 1 leans on 'QDockAreaLayoutItem.
+  34 of the 79 functions Qt declares: 12 leans on 'QDockWidgetGroupWindow; 6
+  leans on 'QMainWindowLayout; 6 leans on 'lcQpaDockWidgets()', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken; 2 not a gap; 2 Qt's library has no name for it, and its code in
+  Qt's source does not compile apart from its file; 2 leans on
+  'QToolBarLayout; 2 leans on 'QMainWindowTabBar; 1 leans on 'vtable for
+  QMainWindowTabBar', which Qt's source does not mark for use from outside Qt
+  and has no code for that could be taken; 1 leans on 'vtable for
+  QDockWidgetGroupWindow', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -116,16 +121,16 @@ class QMainWindowLayout(QLayout):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QMainWindowLayout that has no cute function yet,
-    '__init__', 'addDockWidget', 'addToolBar', 'addToolBarBreak',
-    'animationFinished', 'applyState', 'createTabbedDockWindow', 'dockInfo',
-    'dockWidgetAreaRect', 'findTabBar', 'getTabBar', 'hover',
-    'insertToolBar', 'isDockWidgetTabbed', 'keepSize', 'moveToolBar', 'plug',
-    'raise_', 'restore', 'restoreDockWidget', 'restoreState', 'revert',
-    'saveState', 'setCurrentHoveredFloat', 'setDockOptions',
-    'setTabPosition', 'setTabShape', 'setVerticalTabsEnabled',
-    'splitDockWidget', 'tabPosition', 'tabifiedDockWidgets',
-    'tabifyDockWidget', 'unplug', 'unuseTabBar', 'updateTabBarShapes', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addDockWidget', 'animationFinished', 'applyState',
+    'createTabbedDockWindow', 'dockInfo', 'dockWidgetAreaRect', 'findTabBar',
+    'getTabBar', 'hover', 'insertToolBar', 'isDockWidgetTabbed',
+    'moveToolBar', 'plug', 'raise_', 'restore', 'restoreDockWidget',
+    'restoreState', 'revert', 'saveState', 'setCurrentHoveredFloat',
+    'setDockOptions', 'setTabPosition', 'setTabShape',
+    'setVerticalTabsEnabled', 'splitDockWidget', 'tabPosition',
+    'tabifiedDockWidgets', 'tabifyDockWidget', 'unplug',
+    'updateTabBarShapes', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QMainWindowLayout, each a class in here as in
@@ -1066,6 +1071,27 @@ class QMainWindowLayout(QLayout):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(Qt.ToolBarArea)
+  def addToolBarBreak(self, area: Qt.ToolBarArea) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayout::addToolBarBreak(Qt::ToolBarArea
+    area)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmainwindowlayout.html#addToolBarBreak
+
+    Parameters
+    ----------
+
+    area : Qt.ToolBarArea
+      Passed on as its number.
+    """
+    #  void QMainWindowLayout::addToolBarBreak(Qt::ToolBarArea area)
+    self.uglySide.call(
+        'ritual_ZN17QMainWindowLayout15addToolBarBreakEN2Qt11ToolBarAreaE',
+        area.value,
+    )
+
   @overload(QToolBar)
   @overload(NoneType)
   def insertToolBarBreak(self, before: Optional[QToolBar]) -> None:
@@ -1110,6 +1136,43 @@ class QMainWindowLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN17QMainWindowLayout18removeToolBarBreakEP8QToolBar',
         self._addressOf(before),
+    )
+
+  @overload(Qt.ToolBarArea, QToolBar)
+  @overload(Qt.ToolBarArea, NoneType)
+  @overload(Qt.ToolBarArea, QToolBar, bool)
+  @overload(Qt.ToolBarArea, NoneType, bool)
+  def addToolBar(
+      self,
+      area: Qt.ToolBarArea,
+      toolbar: Optional[QToolBar],
+      needAddChildWidget: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayout::addToolBar(Qt::ToolBarArea area,
+    QToolBar *toolbar, bool needAddChildWidget)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayout.html#addToolBar
+
+    Parameters
+    ----------
+
+    area : Qt.ToolBarArea
+      Passed on as its number.
+
+    toolbar : Optional[QToolBar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    needAddChildWidget : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QMainWindowLayout::addToolBar(Qt::ToolBarArea area, QToolBar
+    #      *toolbar, bool needAddChildWidget)
+    self.uglySide.call(
+        'ritual_ZN17QMainWindowLayout10addToolBarEN2Qt11ToolBarAreaEP8QTool'
+        'Barb',
+        area.value, self._addressOf(toolbar), needAddChildWidget,
     )
 
   @overload(QStyleOptionToolBar, QToolBar)
@@ -1203,6 +1266,27 @@ class QMainWindowLayout(QLayout):
     from . import QToolBarAreaLayout
     return QToolBarAreaLayout._cuteAt(address)
 
+  @overload(QTabBar)
+  @overload(NoneType)
+  def unuseTabBar(self, bar: Optional[QTabBar]) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayout::unuseTabBar(QTabBar *bar)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayout.html#unuseTabBar
+
+    Parameters
+    ----------
+
+    bar : Optional[QTabBar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMainWindowLayout::unuseTabBar(QTabBar *bar)
+    self.uglySide.call(
+        'ritual_ZN17QMainWindowLayout11unuseTabBarEP7QTabBar',
+        self._addressOf(bar),
+    )
+
   def getSeparatorWidget(self) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QMainWindowLayout::getSeparatorWidget()'.
@@ -1244,6 +1328,27 @@ class QMainWindowLayout(QLayout):
     )
     from . import QDockAreaLayout
     return QDockAreaLayout._cuteAt(address)
+
+  @overload(QDockWidget)
+  @overload(NoneType)
+  def keepSize(self, w: Optional[QDockWidget]) -> None:
+    """
+    Calls Qt's 'void QMainWindowLayout::keepSize(QDockWidget *w)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayout.html#keepSize
+
+    Parameters
+    ----------
+
+    w : Optional[QDockWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMainWindowLayout::keepSize(QDockWidget *w)
+    self.uglySide.call(
+        'ritual_ZN17QMainWindowLayout8keepSizeEP11QDockWidget',
+        self._addressOf(w),
+    )
 
   @overload(QLayoutItem)
   @overload(NoneType)
@@ -1465,46 +1570,16 @@ class QMainWindowLayout(QLayout):
   def addDockWidget(*__, **_) -> Never:
     """
     Qt's 'void QMainWindowLayout::addDockWidget(Qt::DockWidgetArea area,
-    QDockWidget *dockwidget, Qt::Orientation orientation)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'toDockPos'.
+    QDockWidget *dockwidget, Qt::Orientation orientation)': leans on
+    'lcQpaDockWidgets()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.addDockWidget' has no cute function yet. Qt's "
         "'void QMainWindowLayout::addDockWidget(Qt::DockWidgetArea area, "
-        "QDockWidget *dockwidget, Qt::Orientation orientation)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'toDockPos'.")
-
-  @staticmethod
-  def addToolBar(*__, **_) -> Never:
-    """
-    Qt's 'void QMainWindowLayout::addToolBar(Qt::ToolBarArea area, QToolBar
-    *toolbar, bool needAddChildWidget)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'validateToolBarArea'.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayout.addToolBar' has no cute function yet. Qt's "
-        "'void QMainWindowLayout::addToolBar(Qt::ToolBarArea area, QToolBar "
-        "*toolbar, bool needAddChildWidget)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'validateToolBarArea'.")
-
-  @staticmethod
-  def addToolBarBreak(*__, **_) -> Never:
-    """
-    Qt's 'void QMainWindowLayout::addToolBarBreak(Qt::ToolBarArea area)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'toDockPos'.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayout.addToolBarBreak' has no cute function yet. Qt's "
-        "'void QMainWindowLayout::addToolBarBreak(Qt::ToolBarArea area)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'toDockPos'.")
+        "QDockWidget *dockwidget, Qt::Orientation orientation)': leans on "
+        "'lcQpaDockWidgets()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def animationFinished(*__, **_) -> Never:
@@ -1524,62 +1599,63 @@ class QMainWindowLayout(QLayout):
   def applyState(*__, **_) -> Never:
     """
     Qt's 'void QMainWindowLayout::applyState(QMainWindowLayoutState
-    &newState, bool animate)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'toAnimationRule'.
+    &newState, bool animate)': leans on
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.applyState' has no cute function yet. Qt's "
         "'void QMainWindowLayout::applyState(QMainWindowLayoutState "
-        "&newState, bool animate)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'toAnimationRule'.")
+        "&newState, bool animate)': leans on "
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def createTabbedDockWindow(*__, **_) -> Never:
     """
     Qt's 'QDockWidgetGroupWindow
-    *QMainWindowLayout::createTabbedDockWindow()': leans on
-    'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    *QMainWindowLayout::createTabbedDockWindow()': leans on 'vtable for
+    QDockWidgetGroupWindow', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.createTabbedDockWindow' has no cute function "
         "yet. Qt's 'QDockWidgetGroupWindow "
-        "*QMainWindowLayout::createTabbedDockWindow()': leans on "
-        "'QDockAreaLayoutInfo::remove(QList<int> const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "*QMainWindowLayout::createTabbedDockWindow()': leans on 'vtable "
+        "for QDockWidgetGroupWindow', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def dockInfo(*__, **_) -> Never:
     """
     Qt's 'QDockAreaLayoutInfo *QMainWindowLayout::dockInfo(QWidget *w)':
-    leans on 'QDockAreaLayout::info(QWidget*)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.dockInfo' has no cute function yet. Qt's "
         "'QDockAreaLayoutInfo *QMainWindowLayout::dockInfo(QWidget *w)': "
-        "leans on 'QDockAreaLayout::info(QWidget*)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def dockWidgetAreaRect(*__, **_) -> Never:
     """
     Qt's 'QRect QMainWindowLayout::dockWidgetAreaRect(Qt::DockWidgetArea
-    area, DockWidgetAreaSize size) const': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'toDockPos'.
+    area, DockWidgetAreaSize size) const': leans on 'lcQpaDockWidgets()',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.dockWidgetAreaRect' has no cute function yet. "
         "Qt's 'QRect "
         "QMainWindowLayout::dockWidgetAreaRect(Qt::DockWidgetArea area, "
-        "DockWidgetAreaSize size) const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'toDockPos'.")
+        "DockWidgetAreaSize size) const': leans on 'lcQpaDockWidgets()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def findTabBar(*__, **_) -> Never:
@@ -1601,75 +1677,58 @@ class QMainWindowLayout(QLayout):
   @staticmethod
   def getTabBar(*__, **_) -> Never:
     """
-    Qt's 'QTabBar *QMainWindowLayout::getTabBar()': leans on
-    'QMainWindowLayout::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Qt's 'QTabBar *QMainWindowLayout::getTabBar()': leans on 'vtable for
+    QMainWindowTabBar', which Qt's source does not mark for use from outside
+    Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.getTabBar' has no cute function yet. Qt's "
-        "'QTabBar *QMainWindowLayout::getTabBar()': leans on "
-        "'QMainWindowLayout::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QTabBar *QMainWindowLayout::getTabBar()': leans on 'vtable for "
+        "QMainWindowTabBar', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def hover(*__, **_) -> Never:
     """
     Qt's 'void QMainWindowLayout::hover(QLayoutItem *hoverTarget, const
-    QPoint &mousePos)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'toDockPos'.
+    QPoint &mousePos)': leans on 'lcQpaDockWidgets()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.hover' has no cute function yet. Qt's 'void "
         "QMainWindowLayout::hover(QLayoutItem *hoverTarget, const QPoint "
-        "&mousePos)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'toDockPos'.")
+        "&mousePos)': leans on 'lcQpaDockWidgets()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def insertToolBar(*__, **_) -> Never:
     """
     Qt's 'void QMainWindowLayout::insertToolBar(QToolBar *before, QToolBar
-    *toolbar)': leans on 'QToolBarAreaLayout::insertItem(QToolBar*,
-    QLayoutItem*)', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    *toolbar)': leans on 'QDockWidgetGroupWindow::staticMetaObject', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.insertToolBar' has no cute function yet. Qt's "
         "'void QMainWindowLayout::insertToolBar(QToolBar *before, QToolBar "
-        "*toolbar)': leans on 'QToolBarAreaLayout::insertItem(QToolBar*, "
-        "QLayoutItem*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "*toolbar)': leans on 'QDockWidgetGroupWindow::staticMetaObject', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def isDockWidgetTabbed(*__, **_) -> Never:
     """
     Qt's 'bool QMainWindowLayout::isDockWidgetTabbed(const QDockWidget
-    *dockWidget) const': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'const QMainWindowTabBar'.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayout.isDockWidgetTabbed' has no cute function yet. "
-        "Qt's 'bool QMainWindowLayout::isDockWidgetTabbed(const QDockWidget "
-        "*dockWidget) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'const QMainWindowTabBar'.")
-
-  @staticmethod
-  def keepSize(*__, **_) -> Never:
-    """
-    Qt's 'void QMainWindowLayout::keepSize(QDockWidget *w)': leans on
-    'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem const&)',
+    *dockWidget) const': leans on 'QMainWindowTabBar::dockAt(int) const',
     which Qt's source does not mark for use from outside Qt and has no code
     for that could be taken.
     """
     raise NotImplementedError(
-        "'QMainWindowLayout.keepSize' has no cute function yet. Qt's 'void "
-        "QMainWindowLayout::keepSize(QDockWidget *w)': leans on "
-        "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
-        "const&)', which Qt's source does not mark for use from outside Qt "
+        "'QMainWindowLayout.isDockWidgetTabbed' has no cute function yet. "
+        "Qt's 'bool QMainWindowLayout::isDockWidgetTabbed(const QDockWidget "
+        "*dockWidget) const': leans on 'QMainWindowTabBar::dockAt(int) "
+        "const', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
 
   @staticmethod
@@ -1689,29 +1748,30 @@ class QMainWindowLayout(QLayout):
   @staticmethod
   def plug(*__, **_) -> Never:
     """
-    Qt's 'bool QMainWindowLayout::plug(QLayoutItem *widgetItem)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'toAnimationRule'.
+    Qt's 'bool QMainWindowLayout::plug(QLayoutItem *widgetItem)': leans on
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.plug' has no cute function yet. Qt's 'bool "
-        "QMainWindowLayout::plug(QLayoutItem *widgetItem)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'toAnimationRule'.")
+        "QMainWindowLayout::plug(QLayoutItem *widgetItem)': leans on "
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def raise_(*__, **_) -> Never:
     """
     Qt's 'void QMainWindowLayout::raise(QDockWidget *widget)': leans on
-    'QDockAreaLayout::info(QWidget*)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.raise_' has no cute function yet. Qt's 'void "
         "QMainWindowLayout::raise(QDockWidget *widget)': leans on "
-        "'QDockAreaLayout::info(QWidget*)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def restore(*__, **_) -> Never:
@@ -1761,17 +1821,16 @@ class QMainWindowLayout(QLayout):
   @staticmethod
   def revert(*__, **_) -> Never:
     """
-    Qt's 'void QMainWindowLayout::revert(QLayoutItem *widgetItem)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'fixToolBarOrientation'.
+    Qt's 'void QMainWindowLayout::revert(QLayoutItem *widgetItem)': leans on
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.revert' has no cute function yet. Qt's 'void "
-        "QMainWindowLayout::revert(QLayoutItem *widgetItem)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'fixToolBarOrientation'.")
+        "QMainWindowLayout::revert(QLayoutItem *widgetItem)': leans on "
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def saveState(*__, **_) -> Never:
@@ -1793,16 +1852,17 @@ class QMainWindowLayout(QLayout):
     """
     Qt's 'void
     QMainWindowLayout::setCurrentHoveredFloat(QDockWidgetGroupWindow *w)':
-    leans on 'QMainWindowLayout::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.setCurrentHoveredFloat' has no cute function "
         "yet. Qt's 'void "
         "QMainWindowLayout::setCurrentHoveredFloat(QDockWidgetGroupWindow "
-        "*w)': leans on 'QMainWindowLayout::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "*w)': leans on 'QDockWidgetGroupWindow::staticMetaObject', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def setDockOptions(*__, **_) -> Never:
@@ -1870,14 +1930,14 @@ class QMainWindowLayout(QLayout):
     """
     Qt's 'void QMainWindowLayout::splitDockWidget(QDockWidget *after,
     QDockWidget *dockwidget, Qt::Orientation orientation)': leans on
-    'QDockAreaLayout::info(QList<int> const&)', which Qt's source does not
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
     mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.splitDockWidget' has no cute function yet. Qt's "
         "'void QMainWindowLayout::splitDockWidget(QDockWidget *after, "
         "QDockWidget *dockwidget, Qt::Orientation orientation)': leans on "
-        "'QDockAreaLayout::info(QList<int> const&)', which Qt's source does "
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
 
@@ -1885,33 +1945,32 @@ class QMainWindowLayout(QLayout):
   def tabPosition(*__, **_) -> Never:
     """
     Qt's 'QTabWidget::TabPosition
-    QMainWindowLayout::tabPosition(Qt::DockWidgetArea area) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'toDockPos'.
+    QMainWindowLayout::tabPosition(Qt::DockWidgetArea area) const': leans on
+    'lcQpaDockWidgets()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.tabPosition' has no cute function yet. Qt's "
         "'QTabWidget::TabPosition "
         "QMainWindowLayout::tabPosition(Qt::DockWidgetArea area) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'toDockPos'.")
+        "leans on 'lcQpaDockWidgets()', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def tabifiedDockWidgets(*__, **_) -> Never:
     """
     Qt's 'QList<QDockWidget *> QMainWindowLayout::tabifiedDockWidgets(const
-    QDockWidget *dockWidget) const': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: member access
-    into incomplete type 'const QMainWindowTabBar'.
+    QDockWidget *dockWidget) const': leans on 'QMainWindowTabBar::dockAt(int)
+    const', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.tabifiedDockWidgets' has no cute function yet. "
         "Qt's 'QList<QDockWidget *> "
         "QMainWindowLayout::tabifiedDockWidgets(const QDockWidget "
-        "*dockWidget) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'const QMainWindowTabBar'.")
+        "*dockWidget) const': leans on 'QMainWindowTabBar::dockAt(int) "
+        "const', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def tabifyDockWidget(*__, **_) -> Never:
@@ -1932,31 +1991,16 @@ class QMainWindowLayout(QLayout):
   def unplug(*__, **_) -> Never:
     """
     Qt's 'QLayoutItem *QMainWindowLayout::unplug(QWidget *widget,
-    QDockWidgetPrivate::DragScope scope)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'unplugGroup'.
+    QDockWidgetPrivate::DragScope scope)': leans on 'lcQpaDockWidgets()',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QMainWindowLayout.unplug' has no cute function yet. Qt's "
         "'QLayoutItem *QMainWindowLayout::unplug(QWidget *widget, "
-        "QDockWidgetPrivate::DragScope scope)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'unplugGroup'.")
-
-  @staticmethod
-  def unuseTabBar(*__, **_) -> Never:
-    """
-    Qt's 'void QMainWindowLayout::unuseTabBar(QTabBar *bar)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: incomplete type 'QMainWindowTabBar' named in nested name
-    specifier.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayout.unuseTabBar' has no cute function yet. Qt's "
-        "'void QMainWindowLayout::unuseTabBar(QTabBar *bar)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: incomplete type 'QMainWindowTabBar' named in "
-        "nested name specifier.")
+        "QDockWidgetPrivate::DragScope scope)': leans on "
+        "'lcQpaDockWidgets()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def updateTabBarShapes(*__, **_) -> Never:

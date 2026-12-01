@@ -12,6 +12,7 @@ QSSGCustomMaterialSystem binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,20 +21,25 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderShaderValue
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QByteArray, QVariant
   from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
-  from . import QSSGRenderModel, QSSGRenderSubset
+  from . import QSSGRenderModel, QSSGRenderSubset, QSSGRhiShaderPipeline
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
   QSSGRenderModel = WAIT['QSSGRenderModel']
   QSSGRenderSubset = WAIT['QSSGRenderSubset']
+  QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,21 +55,15 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGCustomMaterialSystem that has a ritual and that
-  Python can call so far, 3 names in all: 'setRenderContextInterface',
-  'releaseCachedResources', 'prepareForRender'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QSSGCustomMaterialSystem
-  that Python can read are attributes, 1 in all: 'context'; see the section
-  'NAMESPACE'.
+  Python can call so far, 5 names in all: 'setShaderResources',
+  'setRenderContextInterface', 'releaseCachedResources', 'prepareForRender',
+  'applyRhiShaderPropertyValues'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGCustomMaterialSystem that Python
+  can read are attributes, 1 in all: 'context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGCustomMaterialSystem::setShaderResources(char *ubufData,
-    const QSSGRenderCustomMaterial &inMaterial, const QByteArray
-    &inPropertyName, const QVariant &propertyValue,
-    QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline
-    &shaderPipeline)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
   - Qt's 'QSSGCustomMaterialSystem::~QSSGCustomMaterialSystem()': the
     destructor: Python never removes a C++ QSSGCustomMaterialSystem.
   - Qt's 'QSSGRhiShaderPipelinePtr
@@ -79,9 +79,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
     *ps, const QSSGRenderCustomMaterial &material, QSSGSubsetRenderable
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
-    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
+    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
+    'QSSGRenderCameraList', which has no cute class yet.
   - Qt's 'void QSSGCustomMaterialSystem::rhiPrepareRenderable(
     QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
     QSSGSubsetRenderable &renderable, const QSSGShaderFeatures &featureSet,
@@ -89,12 +88,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     &layerData, QRhiRenderPassDescriptor *renderPassDescriptor, int samples,
     int viewCount, bool screenMapPass, QSSGRenderCamera *camera,
     QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 *modelViewProjection,
-    QSSGReflectionMapEntry *entry, bool oit)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char
-    *ubufData, const QSSGRenderCustomMaterial &inMaterial,
-    QSSGRhiShaderPipeline &shaderPipeline)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
+    QSSGReflectionMapEntry *entry, bool oit)': names the enum
+    'QSSGRenderTextureCubeFace', whose class cannot be named here.
   - Qt's 'void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
@@ -118,10 +113,9 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGCustomMaterialSystem.
   - Each name of Qt's QSSGCustomMaterialSystem that has no cute function yet,
-    'applyRhiShaderPropertyValues', 'rhiPrepareRenderable',
-    'rhiRenderRenderable', 'setShaderResources', 'shadersForCustomMaterial',
-    'updateUniformsForCustomMaterial', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'rhiPrepareRenderable', 'rhiRenderRenderable',
+    'shadersForCustomMaterial', 'updateUniformsForCustomMaterial', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +182,73 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_24QSSGCustomMaterialSystem7context',
         self._addressOf(value),
+    )
+
+  @overload(
+      object, QSSGRenderCustomMaterial, QByteArray, QVariant,
+      QSSGRenderShaderValue.Type, QSSGRhiShaderPipeline,
+  )
+  def setShaderResources(
+      self,
+      ubufData: object,
+      inMaterial: QSSGRenderCustomMaterial,
+      inPropertyName: QByteArray,
+      propertyValue: QVariant,
+      inPropertyType: QSSGRenderShaderValue.Type,
+      shaderPipeline: QSSGRhiShaderPipeline,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGCustomMaterialSystem::setShaderResources(char
+    *ubufData, const QSSGRenderCustomMaterial &inMaterial, const QByteArray
+    &inPropertyName, const QVariant &propertyValue,
+    QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline
+    &shaderPipeline)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialsystem.html#setShaderResources
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    inMaterial : QSSGRenderCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inPropertyName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    propertyValue : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    inPropertyType : QSSGRenderShaderValue.Type
+      Passed on as its number.
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGCustomMaterialSystem::setShaderResources(char *ubufData,
+    #      const QSSGRenderCustomMaterial &inMaterial, const QByteArray
+    #      &inPropertyName, const QVariant &propertyValue,
+    #      QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline
+    #      &shaderPipeline)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN24QSSGCustomMaterialSystem18setShaderResourcesEPcRK24QSSG'
+        'RenderCustomMaterialRK10QByteArrayRK8QVariantN21QSSGRenderShaderVa'
+        'lue4TypeER21QSSGRhiShaderPipeline',
+        ubufData[0], self._addressOf(inMaterial),
+        self._valueOf(inPropertyName), self._valueOf(propertyValue),
+        inPropertyType.value, self._addressOf(shaderPipeline),
     )
 
   @overload(QSSGRenderContextInterface)
@@ -317,22 +378,50 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(inMaterial),
     )
 
-  @staticmethod
-  def applyRhiShaderPropertyValues(*__, **_) -> Never:
+  @overload(object, QSSGRenderCustomMaterial, QSSGRhiShaderPipeline)
+  def applyRhiShaderPropertyValues(
+      self,
+      ubufData: object,
+      inMaterial: QSSGRenderCustomMaterial,
+      shaderPipeline: QSSGRhiShaderPipeline,
+  ) -> None:
     """
-    Qt's 'void QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char
-    *ubufData, const QSSGRenderCustomMaterial &inMaterial,
-    QSSGRhiShaderPipeline &shaderPipeline)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
+    Calls Qt's 'void
+    QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char *ubufData,
+    const QSSGRenderCustomMaterial &inMaterial, QSSGRhiShaderPipeline
+    &shaderPipeline)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialsystem.html
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    inMaterial : QSSGRenderCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGCustomMaterialSystem.applyRhiShaderPropertyValues' has no "
-        "cute function yet. Qt's 'void "
-        "QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char "
-        "*ubufData, const QSSGRenderCustomMaterial &inMaterial, "
-        "QSSGRhiShaderPipeline &shaderPipeline)': takes the address of "
-        "numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")
+    #  void QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char
+    #      *ubufData, const QSSGRenderCustomMaterial &inMaterial,
+    #      QSSGRhiShaderPipeline &shaderPipeline)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN24QSSGCustomMaterialSystem28applyRhiShaderPropertyValuesE'
+        'PcRK24QSSGRenderCustomMaterialR21QSSGRhiShaderPipeline',
+        ubufData[0], self._addressOf(inMaterial),
+        self._addressOf(shaderPipeline),
+    )
 
   @staticmethod
   def rhiPrepareRenderable(*__, **_) -> Never:
@@ -344,8 +433,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     &layerData, QRhiRenderPassDescriptor *renderPassDescriptor, int samples,
     int viewCount, bool screenMapPass, QSSGRenderCamera *camera,
     QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 *modelViewProjection,
-    QSSGReflectionMapEntry *entry, bool oit)': names 'void', which has no
-    cute class yet.
+    QSSGReflectionMapEntry *entry, bool oit)': names the enum
+    'QSSGRenderTextureCubeFace', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.rhiPrepareRenderable' has no cute "
@@ -358,7 +447,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "samples, int viewCount, bool screenMapPass, QSSGRenderCamera "
         "*camera, QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 "
         "*modelViewProjection, QSSGReflectionMapEntry *entry, bool oit)': "
-        "names 'void', which has no cute class yet.")
+        "names the enum 'QSSGRenderTextureCubeFace', whose class cannot be "
+        "named here.")
 
   @staticmethod
   def rhiRenderRenderable(*__, **_) -> Never:
@@ -378,25 +468,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "QSSGRhiGraphicsPipelineState &state, qsizetype userPassIndex)': "
         "names the enum 'QSSGRenderTextureCubeFace', whose class cannot be "
         "named here.")
-
-  @staticmethod
-  def setShaderResources(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGCustomMaterialSystem::setShaderResources(char *ubufData,
-    const QSSGRenderCustomMaterial &inMaterial, const QByteArray
-    &inPropertyName, const QVariant &propertyValue,
-    QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline
-    &shaderPipeline)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSSGCustomMaterialSystem.setShaderResources' has no cute function "
-        "yet. Qt's 'void QSSGCustomMaterialSystem::setShaderResources(char "
-        "*ubufData, const QSSGRenderCustomMaterial &inMaterial, const "
-        "QByteArray &inPropertyName, const QVariant &propertyValue, "
-        "QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline "
-        "&shaderPipeline)': takes the address of numbers Qt writes, 'char', "
-        "and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def shadersForCustomMaterial(*__, **_) -> Never:
@@ -429,9 +500,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
     *ps, const QSSGRenderCustomMaterial &material, QSSGSubsetRenderable
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
-    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
+    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
+    'QSSGRenderCameraList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.updateUniformsForCustomMaterial' has no "
@@ -442,6 +512,5 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial "
         "&material, QSSGSubsetRenderable &renderable, const "
         "QSSGRenderCameraList &cameras, const QVector2D *depthAdjust, const "
-        "QMatrix4x4 *alteredModelViewProjection)': takes the address of "
-        "numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")
+        "QMatrix4x4 *alteredModelViewProjection)': names "
+        "'QSSGRenderCameraList', which has no cute class yet.")

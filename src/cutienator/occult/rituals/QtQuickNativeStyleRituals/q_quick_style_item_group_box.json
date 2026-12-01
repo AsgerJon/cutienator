@@ -17,6 +17,31 @@
     ],
     "ritual_ZN23QQuickStyleItemGroupBox17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK23QQuickStyleItemGroupBox15groupBoxPaddingEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK23QQuickStyleItemGroupBox8labelPosEv": ["address", "address"],
+    "ritual_ZN23QQuickStyleItemGroupBox22groupBoxPaddingChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN23QQuickStyleItemGroupBox15labelPosChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK23QQuickStyleItemGroupBox15initStyleOptionERN4QQC220QStyleOptionGroupBoxE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickStyleItemGroupBox17m_groupBoxPadding": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickStyleItemGroupBox17m_groupBoxPadding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickStyleItemGroupBox10m_labelPos": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickStyleItemGroupBox10m_labelPos": [
+      "nothing", "address", "address"
     ]
   }
 }

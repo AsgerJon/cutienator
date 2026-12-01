@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStandardPaths, QStringList
 
@@ -79,6 +80,18 @@ class QQmlStandardPaths(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QQmlStandardPaths, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QQmlStandardPaths::QmlIsSingleton' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,8 +238,13 @@ class QQmlStandardPaths(QObject):
         type.value,
     )
 
+  @overload(str)
   @overload(str, QStringList)
-  def findExecutable(self, executableName: str, paths: QStringList) -> QUrl:
+  def findExecutable(
+      self,
+      executableName: str,
+      paths: Optional[QStringList] = None,
+  ) -> QUrl:
     """
     Calls Qt's 'QUrl QQmlStandardPaths::findExecutable(const QString
     &executableName, const QStringList &paths) const'.
@@ -240,10 +258,11 @@ class QQmlStandardPaths(QObject):
     executableName : str
       Passed on as it is: a QString is made of it for the call.
 
-    paths : QStringList
+    paths : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -253,6 +272,8 @@ class QQmlStandardPaths(QObject):
     """
     #  QUrl QQmlStandardPaths::findExecutable(const QString &executableName,
     #      const QStringList &paths) const
+    if paths is None:
+      paths = QStringList()
     address = self.uglySide.call(
         'ritual_ZNK17QQmlStandardPaths14findExecutableERK7QStringRK5QListIS'
         '0_E',

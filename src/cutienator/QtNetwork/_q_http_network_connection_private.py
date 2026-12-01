@@ -102,10 +102,9 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  13 of the 41 functions Qt declares: 5 leans on
-  'QHttpNetworkConnectionChannel; 4 forbidden; 3 leans on
-  'QHttpNetworkConnectionPrivate; 1 leans on 'vtable for
-  QHttpNetworkConnectionChannel', which Qt's source does not mark for use
+  13 of the 41 functions Qt declares: 5 leans on 'QHttp2ProtocolHandler; 4
+  forbidden; 3 leans on 'QHttpNetworkConnectionPrivate; 1 leans on 'vtable
+  for QHttpNetworkConnectionChannel', which Qt's source does not mark for use
   from outside Qt and has no code for that could be taken.
 
   What to expect
@@ -1573,34 +1572,36 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   def _q_connectDelayedChannel(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionPrivate::_q_connectDelayedChannel()':
-    leans on 'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    leans on 'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate._q_connectDelayedChannel' has no "
         "cute function yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::_q_connectDelayedChannel()': leans "
-        "on 'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "on "
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def _q_hostLookupFinished(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionPrivate::_q_hostLookupFinished(const
     QHostInfo &info)': leans on
-    'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate._q_hostLookupFinished' has no cute "
         "function yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::_q_hostLookupFinished(const "
         "QHostInfo &info)': leans on "
-        "'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def _q_startNextRequest(*__, **_) -> Never:
@@ -1692,50 +1693,52 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     """
     Qt's 'bool
     QHttpNetworkConnectionPrivate::shouldEmitChannelError(QIODevice
-    *socket)': leans on 'QHttpNetworkConnectionChannel::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    *socket)': leans on 'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate.shouldEmitChannelError' has no cute "
         "function yet. Qt's 'bool "
         "QHttpNetworkConnectionPrivate::shouldEmitChannelError(QIODevice "
         "*socket)': leans on "
-        "'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def startHostInfoLookup(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionPrivate::startHostInfoLookup()': leans
-    on 'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    on 'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate.startHostInfoLookup' has no cute "
         "function yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::startHostInfoLookup()': leans on "
-        "'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def startNetworkLayerStateLookup(*__, **_) -> Never:
     """
     Qt's 'void
     QHttpNetworkConnectionPrivate::startNetworkLayerStateLookup()': leans on
-    'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate.startNetworkLayerStateLookup' has "
         "no cute function yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::startNetworkLayerStateLookup()': "
-        "leans on 'QHttpNetworkConnectionChannel::staticMetaObject', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "leans on "
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def updateChannel(*__, **_) -> Never:

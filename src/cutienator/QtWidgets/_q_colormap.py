@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -18,6 +19,8 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtGui import QColor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,7 +44,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QColormap that has a ritual and that Python can call
   so far, 9 names in all: 'initialize', 'cleanup', 'instance', 'mode',
   'depth', 'size', 'pixel', 'colorAt', 'colormap'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QColormap that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +54,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     QColormap by it, and has no other use for it.
   - Qt's 'QColormap &QColormap::operator=(const QColormap &colormap)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'reads the data member QColormapPrivate * QColormap::d': gives
-    'QColormapPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QColormapPrivate * QColormap::d': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -142,12 +146,26 @@ class QColormap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColormap, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QColormapPrivate * QColormap::d'.
+    """
+    #  reads the data member QColormapPrivate * QColormap::d
+    return self.uglySide.call('ritual_get_9QColormap1d')
 
   def mode(self) -> Mode:
     """

@@ -76,9 +76,9 @@ class QIconModeViewBase(QCommonListViewBase):
   'doDynamicLayout', 'itemsRect', 'draggedItemsRect', 'snapToGrid',
   'updateContentsSize', 'draggedItemsDelta', 'moveItem'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QIconModeViewBase that Python can read are attributes, 5 in all: 'tree',
-  'items', 'moved', 'draggedItems', 'draggedItemsPos'; see the section
-  'NAMESPACE'.
+  QIconModeViewBase that Python can read are attributes, 6 in all: 'tree',
+  'items', 'moved', 'draggedItems', 'draggedItemsPos', 'interSectingVector';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +88,9 @@ class QIconModeViewBase(QCommonListViewBase):
     no cute class yet.
   - Qt's 'QIconModeViewBase::~QIconModeViewBase()': the destructor: Python
     removes its C++ QIconModeViewBase by it, and has no other use for it.
-  - Qt's 'reads the data member QList<QModelIndex> *
-    QIconModeViewBase::interSectingVector': gives 'QList<QModelIndex>', which
-    has no cute class yet.
+  - Qt's 'writes the data member QList<QModelIndex> *
+    QIconModeViewBase::interSectingVector': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -146,6 +146,7 @@ class QIconModeViewBase(QCommonListViewBase):
   moved = Field()
   draggedItems = Field()
   draggedItemsPos = Field()
+  interSectingVector = Field()
 
   #  Virtual Variables
 
@@ -222,6 +223,18 @@ class QIconModeViewBase(QCommonListViewBase):
     )
     from ..QtCore import QPoint
     return QPoint._cuteInside(address, self)
+
+  @interSectingVector.GET
+  def _getInterSectingVector(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QModelIndex> *
+    QIconModeViewBase::interSectingVector'.
+    """
+    #  reads the data member QList<QModelIndex> *
+    #      QIconModeViewBase::interSectingVector
+    return self.uglySide.call(
+        'ritual_get_17QIconModeViewBase18interSectingVector',
+    )
 
   @overload(QListViewItem)
   def itemIndex(self, item: QListViewItem) -> int:

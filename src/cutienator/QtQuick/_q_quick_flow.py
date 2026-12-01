@@ -49,11 +49,11 @@ class QQuickFlow(QQuickBasePositioner):
   -----------
 
   Every function of Qt's QQuickFlow that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'flow', 'setFlow',
+  call so far, 13 names in all: 'metaObject', 'tr', 'flow', 'setFlow',
   'layoutDirection', 'setLayoutDirection', 'effectiveLayoutDirection',
   'flowChanged', 'layoutDirectionChanged', 'effectiveLayoutDirectionChanged',
-  'doPositioning', 'reportConflictingAnchors'. It can be made from Python, in
-  1 way; see '__init__'.
+  'doPositioning', 'reportConflictingAnchors', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +64,8 @@ class QQuickFlow(QQuickBasePositioner):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickFlow::QQuickFlow(QQuickFlowPrivate &dd, QQuickItem *parent)':
     names 'QQuickFlowPrivate', which has no cute class yet.
-  - Qt's 'QQuickFlowPrivate *QQuickFlow::d_func()': gives
-    'QQuickFlowPrivate', which has no cute class yet.
-  - Qt's 'const QQuickFlowPrivate *QQuickFlow::d_func() const': gives
-    'QQuickFlowPrivate', which has no cute class yet.
+  - Qt's 'const QQuickFlowPrivate *QQuickFlow::d_func() const': takes in
+    Python what 'QQuickFlowPrivate *QQuickFlow::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -151,6 +149,12 @@ class QQuickFlow(QQuickBasePositioner):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlow'
+  #  The signals Qt declares in QQuickFlow, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'flowChanged', 'layoutDirectionChanged',
+      'effectiveLayoutDirectionChanged',
+  )
 
   #  What C++ makes a QQuickFlow of, unasked, where a QQuickFlow is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -403,3 +407,19 @@ class QQuickFlow(QQuickBasePositioner):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickFlow24reportConflictingAnchorsEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFlowPrivate *QQuickFlow::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickflow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFlowPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickFlowPrivate *QQuickFlow::d_func()
+    return self.uglySide.call('ritual_ZN10QQuickFlow6d_funcEv')

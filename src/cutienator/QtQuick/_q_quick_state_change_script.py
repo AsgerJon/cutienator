@@ -53,9 +53,9 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
   -----------
 
   Every function of Qt's QQuickStateChangeScript that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'actions',
-  'type', 'script', 'setScript', 'name', 'setName', 'execute'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'd_func',
+  'actions', 'type', 'script', 'setScript', 'name', 'setName', 'execute'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +64,10 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
     Qt's own inner workings.
   - Qt's 'int QQuickStateChangeScript::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickStateChangeScriptPrivate *QQuickStateChangeScript::d_func()':
-    gives 'QQuickStateChangeScriptPrivate', which has no cute class yet.
   - Qt's 'const QQuickStateChangeScriptPrivate
-    *QQuickStateChangeScript::d_func() const': gives
-    'QQuickStateChangeScriptPrivate', which has no cute class yet.
+    *QQuickStateChangeScript::d_func() const': takes in Python what
+    'QQuickStateChangeScriptPrivate *QQuickStateChangeScript::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -358,6 +357,24 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickStateChangeScriptPrivate
+    *QQuickStateChangeScript::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstatechangescript.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickStateChangeScriptPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickStateChangeScriptPrivate *QQuickStateChangeScript::d_func()
+    return self.uglySide.call('ritual_ZN23QQuickStateChangeScript6d_funcEv')
 
   def actions(self) -> QList[QQuickStateAction]:
     """

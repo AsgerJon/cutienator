@@ -52,12 +52,12 @@ class QQmlGrpcChannelOptions(QObject):
   -----------
 
   Every function of Qt's QQmlGrpcChannelOptions that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'options',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'options',
   'deadlineTimeout', 'setDeadlineTimeout', 'metadata', 'setMetadata',
   'serializationFormat', 'setSerializationFormat', 'sslConfiguration',
   'setSslConfiguration', 'deadlineTimeoutChanged', 'metadataChanged',
-  'serializationFormatChanged', 'sslConfigurationChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'serializationFormatChanged', 'sslConfigurationChanged', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,11 +68,9 @@ class QQmlGrpcChannelOptions(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGrpcChannelOptions::~QQmlGrpcChannelOptions()': the destructor:
     Python never removes a C++ QQmlGrpcChannelOptions.
-  - Qt's 'QQmlGrpcChannelOptionsPrivate *QQmlGrpcChannelOptions::d_func()':
-    gives 'QQmlGrpcChannelOptionsPrivate', which has no cute class yet.
   - Qt's 'const QQmlGrpcChannelOptionsPrivate
-    *QQmlGrpcChannelOptions::d_func() const': gives
-    'QQmlGrpcChannelOptionsPrivate', which has no cute class yet.
+    *QQmlGrpcChannelOptions::d_func() const': takes in Python what
+    'QQmlGrpcChannelOptionsPrivate *QQmlGrpcChannelOptions::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -150,6 +148,12 @@ class QQmlGrpcChannelOptions(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlGrpcChannelOptions'
+  #  The signals Qt declares in QQmlGrpcChannelOptions, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'deadlineTimeoutChanged', 'metadataChanged',
+      'serializationFormatChanged', 'sslConfigurationChanged',
+  )
 
   #  A C++ QQmlGrpcChannelOptions Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -490,3 +494,20 @@ class QQmlGrpcChannelOptions(QObject):
     self.uglySide.call(
         'ritual_ZN22QQmlGrpcChannelOptions23sslConfigurationChangedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlGrpcChannelOptionsPrivate
+    *QQmlGrpcChannelOptions::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlgrpcchanneloptions.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlGrpcChannelOptionsPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQmlGrpcChannelOptionsPrivate *QQmlGrpcChannelOptions::d_func()
+    return self.uglySide.call('ritual_ZN22QQmlGrpcChannelOptions6d_funcEv')

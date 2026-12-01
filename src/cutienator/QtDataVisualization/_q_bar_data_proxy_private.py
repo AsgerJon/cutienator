@@ -25,7 +25,7 @@ from . import QAbstractDataProxyPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QString
   from . import QAbstract3DSeries, QBarDataItem, QBarDataProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -33,6 +33,7 @@ else:
   #  see 'WAIT'.
   QAbstract3DSeries = WAIT['QtDataVisualization:QAbstract3DSeries']
   QBarDataItem = WAIT['QtDataVisualization:QBarDataItem']
+  QString = WAIT['QString']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,12 +53,13 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   -----------
 
   Every function of Qt's QBarDataProxyPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'setItem',
-  'removeRows', 'setSeries', 'qptr', 'clearRow', 'clearArray',
-  'fixRowLabels'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QBarDataProxyPrivate that Python can read are attributes, 2 in all:
-  'm_rowLabels', 'm_columnLabels'; see the section 'NAMESPACE'.
+  Python can call so far, 12 names in all: 'metaObject', 'resetArray',
+  'setRow', 'setItem', 'addRow', 'insertRow', 'removeRows', 'setSeries',
+  'qptr', 'clearRow', 'clearArray', 'fixRowLabels'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QBarDataProxyPrivate that Python can read are
+  attributes, 3 in all: 'm_dataArray', 'm_rowLabels', 'm_columnLabels'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,31 +70,21 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QBarDataProxyPrivate::~QBarDataProxyPrivate()': the destructor:
     Python never removes a C++ QBarDataProxyPrivate.
-  - Qt's 'void QBarDataProxyPrivate::resetArray(QBarDataArray *newArray,
-    const QStringList *rowLabels, const QStringList *columnLabels)': names
-    'QBarDataArray', which has no cute class yet.
-  - Qt's 'void QBarDataProxyPrivate::setRow(int rowIndex, QBarDataRow *row,
-    const QString *label)': names 'QBarDataRow', which has no cute class yet.
   - Qt's 'void QBarDataProxyPrivate::setRows(int rowIndex, const
     QBarDataArray &rows, const QStringList *labels)': names 'QBarDataArray',
     which has no cute class yet.
-  - Qt's 'int QBarDataProxyPrivate::addRow(QBarDataRow *row, const QString
-    *label)': names 'QBarDataRow', which has no cute class yet.
   - Qt's 'int QBarDataProxyPrivate::addRows(const QBarDataArray &rows, const
     QStringList *labels)': names 'QBarDataArray', which has no cute class
     yet.
-  - Qt's 'void QBarDataProxyPrivate::insertRow(int rowIndex, QBarDataRow
-    *row, const QString *label)': names 'QBarDataRow', which has no cute
-    class yet.
   - Qt's 'void QBarDataProxyPrivate::insertRows(int rowIndex, const
     QBarDataArray &rows, const QStringList *labels)': names 'QBarDataArray',
     which has no cute class yet.
   - Qt's 'QPair<GLfloat, GLfloat> QBarDataProxyPrivate::limitValues(int
     startRow, int startColumn, int rowCount, int columnCount) const': gives a
     type Python has no way to take yet.
-  - Qt's 'reads the data member QBarDataArray *
-    QBarDataProxyPrivate::m_dataArray': gives 'QList<QList<QBarDataItem> *>',
-    which has no cute class yet.
+  - Qt's 'writes the data member QBarDataArray *
+    QBarDataProxyPrivate::m_dataArray': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -115,9 +107,8 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QBarDataProxyPrivate that has no cute function yet,
-    '__init__', 'addRow', 'addRows', 'insertRow', 'insertRows',
-    'limitValues', 'resetArray', 'setRow', 'setRows', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addRows', 'insertRows', 'limitValues', 'setRows', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +140,7 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_dataArray = Field()
   m_rowLabels = Field()
   m_columnLabels = Field()
 
@@ -157,6 +149,18 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QBarDataArray *
+    QBarDataProxyPrivate::m_dataArray'.
+    """
+    #  reads the data member QBarDataArray *
+    #      QBarDataProxyPrivate::m_dataArray
+    return self.uglySide.call(
+        'ritual_get_20QBarDataProxyPrivate11m_dataArray',
+    )
 
   @m_rowLabels.GET
   def _getM_rowLabels(self) -> QStringList:
@@ -243,6 +247,44 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
     self.uglySide.call(
         'ritual_set_20QBarDataProxyPrivate14m_columnLabels',
         self._valueOf(value),
+    )
+
+  @overload(int, int, QString)
+  @overload(int, int, NoneType)
+  @overload(int, NoneType, QString)
+  @overload(int, NoneType, NoneType)
+  def setRow(
+      self,
+      rowIndex: int,
+      row: Optional[int],
+      label: Optional[QString],
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxyPrivate::setRow(int rowIndex, QBarDataRow
+    *row, const QString *label)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxyprivate.html#setRow
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    row : Optional[int]
+      The address of a 'QBarDataRow', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    label : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QBarDataProxyPrivate::setRow(int rowIndex, QBarDataRow *row,
+    #      const QString *label)
+    self.uglySide.call(
+        'ritual_ZN20QBarDataProxyPrivate6setRowEiP5QListI12QBarDataItemEPK7'
+        'QString',
+        rowIndex, row, self._addressOf(label),
     )
 
   @overload(int, int, QBarDataItem)
@@ -349,6 +391,120 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  @overload(int, NoneType, int)
+  @overload(int, NoneType, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def resetArray(
+      self,
+      newArray: Optional[int],
+      rowLabels: Optional[int],
+      columnLabels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxyPrivate::resetArray(QBarDataArray
+    *newArray, const QStringList *rowLabels, const QStringList
+    *columnLabels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbardataproxyprivate.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : Optional[int]
+      The address of a 'QBarDataArray', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    rowLabels : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    columnLabels : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QBarDataProxyPrivate::resetArray(QBarDataArray *newArray, const
+    #      QStringList *rowLabels, const QStringList *columnLabels)
+    self.uglySide.call(
+        'ritual_ZN20QBarDataProxyPrivate10resetArrayEP5QListIPS0_I12QBarDat'
+        'aItemEEPKS0_I7QStringES9_',
+        newArray, rowLabels, columnLabels,
+    )
+
+  @overload(int, QString)
+  @overload(int, NoneType)
+  @overload(NoneType, QString)
+  @overload(NoneType, NoneType)
+  def addRow(self, row: Optional[int], label: Optional[QString]) -> int:
+    """
+    Calls Qt's 'int QBarDataProxyPrivate::addRow(QBarDataRow *row, const
+    QString *label)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxyprivate.html#addRow
+
+    Parameters
+    ----------
+
+    row : Optional[int]
+      The address of a 'QBarDataRow', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    label : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  int QBarDataProxyPrivate::addRow(QBarDataRow *row, const QString
+    #      *label)
+    return self.uglySide.call(
+        'ritual_ZN20QBarDataProxyPrivate6addRowEP5QListI12QBarDataItemEPK7Q'
+        'String',
+        row, self._addressOf(label),
+    )
+
+  @overload(int, int, QString)
+  @overload(int, int, NoneType)
+  @overload(int, NoneType, QString)
+  @overload(int, NoneType, NoneType)
+  def insertRow(
+      self,
+      rowIndex: int,
+      row: Optional[int],
+      label: Optional[QString],
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxyPrivate::insertRow(int rowIndex,
+    QBarDataRow *row, const QString *label)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbardataproxyprivate.html#insertRow
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    row : Optional[int]
+      The address of a 'QBarDataRow', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    label : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QBarDataProxyPrivate::insertRow(int rowIndex, QBarDataRow *row,
+    #      const QString *label)
+    self.uglySide.call(
+        'ritual_ZN20QBarDataProxyPrivate9insertRowEiP5QListI12QBarDataItemE'
+        'PK7QString',
+        rowIndex, row, self._addressOf(label),
+    )
 
   @overload(int, int, bool)
   def removeRows(
@@ -470,17 +626,6 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
     )
 
   @staticmethod
-  def addRow(*__, **_) -> Never:
-    """
-    Qt's 'int QBarDataProxyPrivate::addRow(QBarDataRow *row, const QString
-    *label)': names 'QBarDataRow', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxyPrivate.addRow' has no cute function yet. Qt's 'int "
-        "QBarDataProxyPrivate::addRow(QBarDataRow *row, const QString "
-        "*label)': names 'QBarDataRow', which has no cute class yet.")
-
-  @staticmethod
   def addRows(*__, **_) -> Never:
     """
     Qt's 'int QBarDataProxyPrivate::addRows(const QBarDataArray &rows, const
@@ -492,19 +637,6 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
         "QBarDataProxyPrivate::addRows(const QBarDataArray &rows, const "
         "QStringList *labels)': names 'QBarDataArray', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def insertRow(*__, **_) -> Never:
-    """
-    Qt's 'void QBarDataProxyPrivate::insertRow(int rowIndex, QBarDataRow
-    *row, const QString *label)': names 'QBarDataRow', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxyPrivate.insertRow' has no cute function yet. Qt's "
-        "'void QBarDataProxyPrivate::insertRow(int rowIndex, QBarDataRow "
-        "*row, const QString *label)': names 'QBarDataRow', which has no "
-        "cute class yet.")
 
   @staticmethod
   def insertRows(*__, **_) -> Never:
@@ -531,31 +663,6 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
         "'QPair<GLfloat, GLfloat> QBarDataProxyPrivate::limitValues(int "
         "startRow, int startColumn, int rowCount, int columnCount) const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def resetArray(*__, **_) -> Never:
-    """
-    Qt's 'void QBarDataProxyPrivate::resetArray(QBarDataArray *newArray,
-    const QStringList *rowLabels, const QStringList *columnLabels)': names
-    'QBarDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxyPrivate.resetArray' has no cute function yet. Qt's "
-        "'void QBarDataProxyPrivate::resetArray(QBarDataArray *newArray, "
-        "const QStringList *rowLabels, const QStringList *columnLabels)': "
-        "names 'QBarDataArray', which has no cute class yet.")
-
-  @staticmethod
-  def setRow(*__, **_) -> Never:
-    """
-    Qt's 'void QBarDataProxyPrivate::setRow(int rowIndex, QBarDataRow *row,
-    const QString *label)': names 'QBarDataRow', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxyPrivate.setRow' has no cute function yet. Qt's 'void "
-        "QBarDataProxyPrivate::setRow(int rowIndex, QBarDataRow *row, const "
-        "QString *label)': names 'QBarDataRow', which has no cute class yet."
-    )
 
   @staticmethod
   def setRows(*__, **_) -> Never:

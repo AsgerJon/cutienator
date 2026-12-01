@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgcurveglyphnode_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QSGCurveGlyphNode9GlyphInfoC1Ev": ["address"],
+    "ritual_get_17QSGCurveGlyphNode9GlyphInfo7indexes": [
+      "address", "address"
+    ],
+    "ritual_set_17QSGCurveGlyphNode9GlyphInfo7indexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode9GlyphInfo9positions": [
+      "address", "address"
+    ],
+    "ritual_set_17QSGCurveGlyphNode9GlyphInfo9positions": [
+      "nothing", "address", "address"
+    ]
+  }
+}

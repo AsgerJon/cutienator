@@ -26,11 +26,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QModelIndex
+  from . import QScatterDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+  QScatterDataItem = WAIT['QtDataVisualization:QScatterDataItem']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,16 +52,16 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   -----------
 
   Every function of Qt's ScatterItemModelHandler that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'handleDataChanged',
-  'handleRowsInserted', 'handleRowsRemoved', 'resolveModel'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's ScatterItemModelHandler that Python can read
-  are attributes, 17 in all: 'm_proxy', 'm_xPosRole', 'm_yPosRole',
-  'm_zPosRole', 'm_rotationRole', 'm_xPosPattern', 'm_yPosPattern',
-  'm_zPosPattern', 'm_rotationPattern', 'm_xPosReplace', 'm_yPosReplace',
-  'm_zPosReplace', 'm_rotationReplace', 'm_haveXPosPattern',
-  'm_haveYPosPattern', 'm_haveZPosPattern', 'm_haveRotationPattern'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'metaObject', 'handleDataChanged',
+  'handleRowsInserted', 'handleRowsRemoved', 'resolveModel',
+  'modelPosToScatterItem'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  ScatterItemModelHandler that Python can read are attributes, 18 in all:
+  'm_proxy', 'm_proxyArray', 'm_xPosRole', 'm_yPosRole', 'm_zPosRole',
+  'm_rotationRole', 'm_xPosPattern', 'm_yPosPattern', 'm_zPosPattern',
+  'm_rotationPattern', 'm_xPosReplace', 'm_yPosReplace', 'm_zPosReplace',
+  'm_rotationReplace', 'm_haveXPosPattern', 'm_haveYPosPattern',
+  'm_haveZPosPattern', 'm_haveRotationPattern'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,16 +72,15 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'ScatterItemModelHandler::~ScatterItemModelHandler()': the
     destructor: Python never removes a C++ ScatterItemModelHandler.
-  - Qt's 'reads the data member QScatterDataArray *
-    ScatterItemModelHandler::m_proxyArray': gives 'QList<QScatterDataItem>',
-    which has no cute class yet.
+  - Qt's 'writes the data member QScatterDataArray *
+    ScatterItemModelHandler::m_proxyArray': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 2 not a gap; 2 leans on
-  'ScatterItemModelHandler; 1 Qt's library has no name for it, and its code
-  in Qt's source does not compile apart from its file.
+  4 of the 13 functions Qt declares: 2 not a gap; 2 leans on
+  'ScatterItemModelHandler.
 
   What to expect
   --------------
@@ -96,8 +97,8 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ScatterItemModelHandler that has no cute function yet,
-    '__init__', 'modelPosToScatterItem', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +131,7 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_proxy = Field()
+  m_proxyArray = Field()
   m_xPosRole = Field()
   m_yPosRole = Field()
   m_zPosRole = Field()
@@ -166,6 +168,18 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     )
     from . import QItemModelScatterDataProxy
     return QItemModelScatterDataProxy._cuteAt(address)
+
+  @m_proxyArray.GET
+  def _getM_proxyArray(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QScatterDataArray *
+    ScatterItemModelHandler::m_proxyArray'.
+    """
+    #  reads the data member QScatterDataArray *
+    #      ScatterItemModelHandler::m_proxyArray
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler12m_proxyArray',
+    )
 
   @m_xPosRole.GET
   def _getM_xPosRole(self) -> int:
@@ -679,12 +693,13 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def handleDataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void ScatterItemModelHandler::handleDataChanged(const
@@ -705,13 +720,16 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void ScatterItemModelHandler::handleDataChanged(const QModelIndex
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN23ScatterItemModelHandler17handleDataChangedERK11QModelIn'
         'dexS2_RK5QListIiE',
@@ -808,19 +826,37 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
       ritual = 'ritual_own_ZN23ScatterItemModelHandler12resolveModelEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def modelPosToScatterItem(*__, **_) -> Never:
+  @overload(int, int, QScatterDataItem)
+  def modelPosToScatterItem(
+      self,
+      modelRow: int,
+      modelColumn: int,
+      item: QScatterDataItem,
+  ) -> None:
     """
-    Qt's 'void ScatterItemModelHandler::modelPosToScatterItem(int modelRow,
-    int modelColumn, QScatterDataItem &item)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'toQuaternion'; did you mean 'QQuaternion'?.
+    Calls Qt's 'void ScatterItemModelHandler::modelPosToScatterItem(int
+    modelRow, int modelColumn, QScatterDataItem &item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatteritemmodelhandler.html#modelPosToScatterItem
+
+    Parameters
+    ----------
+
+    modelRow : int
+      Passed on as it is.
+
+    modelColumn : int
+      Passed on as it is.
+
+    item : QScatterDataItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'ScatterItemModelHandler.modelPosToScatterItem' has no cute "
-        "function yet. Qt's 'void "
-        "ScatterItemModelHandler::modelPosToScatterItem(int modelRow, int "
-        "modelColumn, QScatterDataItem &item)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'toQuaternion'; did you "
-        "mean 'QQuaternion'?.")
+    #  void ScatterItemModelHandler::modelPosToScatterItem(int modelRow, int
+    #      modelColumn, QScatterDataItem &item)
+    self.uglySide.call(
+        'ritual_ZN23ScatterItemModelHandler21modelPosToScatterItemEiiR16QSc'
+        'atterDataItem',
+        modelRow, modelColumn, self._addressOf(item),
+    )

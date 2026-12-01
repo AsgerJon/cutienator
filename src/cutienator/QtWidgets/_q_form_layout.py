@@ -7,6 +7,7 @@ QFormLayout binding of the Qt C++
 #  QtWidgets/qformlayout.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +22,7 @@ from ..QtCore import Qt
 from . import QLayout, QLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRect, QSize
   from . import QWidget
@@ -49,13 +50,14 @@ class QFormLayout(QLayout):
   -----------
 
   Every function of Qt's QFormLayout that has a ritual and that Python can
-  call so far, 42 names in all: 'metaObject', 'tr', 'setFieldGrowthPolicy',
-  'fieldGrowthPolicy', 'setRowWrapPolicy', 'rowWrapPolicy',
-  'setLabelAlignment', 'labelAlignment', 'setFormAlignment', 'formAlignment',
-  'setHorizontalSpacing', 'horizontalSpacing', 'setVerticalSpacing',
-  'verticalSpacing', 'spacing', 'setSpacing', 'addRow', 'insertRow',
-  'removeRow', 'takeRow', 'setItem', 'setWidget', 'setLayout',
-  'setRowVisible', 'isRowVisible', 'itemAt', 'labelForField', 'addItem',
+  call so far, 46 names in all: 'metaObject', 'tr', 'd_func',
+  'setFieldGrowthPolicy', 'fieldGrowthPolicy', 'setRowWrapPolicy',
+  'rowWrapPolicy', 'setLabelAlignment', 'labelAlignment', 'setFormAlignment',
+  'formAlignment', 'setHorizontalSpacing', 'horizontalSpacing',
+  'setVerticalSpacing', 'verticalSpacing', 'spacing', 'setSpacing', 'addRow',
+  'insertRow', 'removeRow', 'takeRow', 'setItem', 'setWidget', 'setLayout',
+  'setRowVisible', 'isRowVisible', 'itemAt', 'getItemPosition',
+  'getWidgetPosition', 'getLayoutPosition', 'labelForField', 'addItem',
   'takeAt', 'setGeometry', 'minimumSize', 'sizeHint', 'invalidate',
   'hasHeightForWidth', 'heightForWidth', 'expandingDirections', 'count',
   'rowCount', 'resetFieldGrowthPolicy', 'resetRowWrapPolicy',
@@ -69,21 +71,10 @@ class QFormLayout(QLayout):
     inner workings.
   - Qt's 'int QFormLayout::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QFormLayoutPrivate *QFormLayout::d_func()': gives
-    'QFormLayoutPrivate', which has no cute class yet.
-  - Qt's 'const QFormLayoutPrivate *QFormLayout::d_func() const': gives
-    'QFormLayoutPrivate', which has no cute class yet.
+  - Qt's 'const QFormLayoutPrivate *QFormLayout::d_func() const': takes in
+    Python what 'QFormLayoutPrivate *QFormLayout::d_func()' takes.
   - Qt's 'QFormLayout::~QFormLayout()': the destructor: Python never removes
     a C++ QFormLayout.
-  - Qt's 'void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
-    *rolePtr) const': names 'QFormLayout::ItemRole', which has no cute class
-    yet.
-  - Qt's 'void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
-    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
-    cute class yet.
-  - Qt's 'void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
-    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -104,9 +95,6 @@ class QFormLayout(QLayout):
   - Qt tells when it has removed the C++ QFormLayout. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFormLayout that has no cute function yet,
-    'getItemPosition', 'getLayoutPosition', 'getWidgetPosition', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFormLayout, each a class in here as in C++,
@@ -1226,6 +1214,22 @@ class QFormLayout(QLayout):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QFormLayoutPrivate *QFormLayout::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QFormLayoutPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QFormLayoutPrivate *QFormLayout::d_func()
+    return self.uglySide.call('ritual_ZN11QFormLayout6d_funcEv')
+
   @overload(QWidget, QWidget)
   @overload(QWidget, NoneType)
   @overload(NoneType, QWidget)
@@ -1694,6 +1698,127 @@ class QFormLayout(QLayout):
     )
     return QFormLayout.TakeRowResult._cuteOwning(address)
 
+  @overload(int, int)
+  @overload(int, NoneType)
+  def getItemPosition(self, index: int, rolePtr: Optional[int]) -> int:
+    """
+    Calls Qt's 'void QFormLayout::getItemPosition(int index, int *rowPtr,
+    ItemRole *rolePtr) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#getItemPosition
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    rolePtr : Optional[int]
+      The address of a 'QFormLayout::ItemRole', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'rowPtr', in that order.
+    """
+    #  void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
+    #      *rolePtr) const
+    rowPtr = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK11QFormLayout15getItemPositionEiPiPNS_8ItemRoleE',
+        index, ctypes.addressof(rowPtr), rolePtr,
+    )
+    return rowPtr.value
+
+  @overload(QWidget, int)
+  @overload(QWidget, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def getWidgetPosition(
+      self,
+      widget: Optional[QWidget],
+      rolePtr: Optional[int],
+  ) -> int:
+    """
+    Calls Qt's 'void QFormLayout::getWidgetPosition(QWidget *widget, int
+    *rowPtr, ItemRole *rolePtr) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#getWidgetPosition
+
+    Parameters
+    ----------
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rolePtr : Optional[int]
+      The address of a 'QFormLayout::ItemRole', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'rowPtr', in that order.
+    """
+    #  void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
+    #      ItemRole *rolePtr) const
+    rowPtr = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK11QFormLayout17getWidgetPositionEP7QWidgetPiPNS_8ItemRol'
+        'eE',
+        self._addressOf(widget), ctypes.addressof(rowPtr), rolePtr,
+    )
+    return rowPtr.value
+
+  @overload(QLayout, int)
+  @overload(QLayout, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def getLayoutPosition(
+      self,
+      layout: Optional[QLayout],
+      rolePtr: Optional[int],
+  ) -> int:
+    """
+    Calls Qt's 'void QFormLayout::getLayoutPosition(QLayout *layout, int
+    *rowPtr, ItemRole *rolePtr) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#getLayoutPosition
+
+    Parameters
+    ----------
+
+    layout : Optional[QLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rolePtr : Optional[int]
+      The address of a 'QFormLayout::ItemRole', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'rowPtr', in that order.
+    """
+    #  void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
+    #      ItemRole *rolePtr) const
+    rowPtr = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK11QFormLayout17getLayoutPositionEP7QLayoutPiPNS_8ItemRol'
+        'eE',
+        self._addressOf(layout), ctypes.addressof(rowPtr), rolePtr,
+    )
+    return rowPtr.value
+
   @overload(QLayoutItem)
   @overload(NoneType)
   def addItem(self, item: Optional[QLayoutItem]) -> None:
@@ -1793,42 +1918,3 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::resetFormAlignment()
     self.uglySide.call('ritual_ZN11QFormLayout18resetFormAlignmentEv')
-
-  @staticmethod
-  def getItemPosition(*__, **_) -> Never:
-    """
-    Qt's 'void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
-    *rolePtr) const': names 'QFormLayout::ItemRole', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QFormLayout.getItemPosition' has no cute function yet. Qt's 'void "
-        "QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole "
-        "*rolePtr) const': names 'QFormLayout::ItemRole', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def getLayoutPosition(*__, **_) -> Never:
-    """
-    Qt's 'void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
-    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFormLayout.getLayoutPosition' has no cute function yet. Qt's "
-        "'void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr, "
-        "ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def getWidgetPosition(*__, **_) -> Never:
-    """
-    Qt's 'void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
-    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFormLayout.getWidgetPosition' has no cute function yet. Qt's "
-        "'void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr, "
-        "ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which "
-        "has no cute class yet.")

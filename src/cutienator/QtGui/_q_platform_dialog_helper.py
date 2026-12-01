@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QWindow
@@ -45,9 +45,9 @@ class QPlatformDialogHelper(QObject):
   -----------
 
   Every function of Qt's QPlatformDialogHelper that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'styleHint',
-  'exec', 'show', 'hide', 'defaultStyleHint', 'buttonRole', 'accept',
-  'reject'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'styleHint',
+  'exec', 'show', 'hide', 'defaultStyleHint', 'buttonLayout', 'buttonRole',
+  'accept', 'reject'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +58,6 @@ class QPlatformDialogHelper(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlatformDialogHelper::~QPlatformDialogHelper()': the destructor:
     Python never removes a C++ QPlatformDialogHelper.
-  - Qt's 'const int *QPlatformDialogHelper::buttonLayout(Qt::Orientation
-    orientation, ButtonLayout policy)': gives 'int', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -81,9 +78,6 @@ class QPlatformDialogHelper(QObject):
   - Qt tells when it has removed the C++ QPlatformDialogHelper. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformDialogHelper that has no cute function yet,
-    'buttonLayout', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformDialogHelper, each a class in here
@@ -256,6 +250,48 @@ class QPlatformDialogHelper(QObject):
     return QVariant._cuteOwning(address)
 
   @staticmethod
+  @overload()
+  @overload(Qt.Orientation)
+  @overload(Qt.Orientation, ButtonLayout)
+  def buttonLayout(
+      orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+      policy: ButtonLayout = ButtonLayout.UnknownLayout,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'const int
+    *QPlatformDialogHelper::buttonLayout(Qt::Orientation orientation,
+    ButtonLayout policy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformdialoghelper.html#buttonLayout
+
+    Parameters
+    ----------
+
+    orientation : Qt.Orientation
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.Orientation.Horizontal.
+
+    policy : ButtonLayout
+      Passed on as its number. May be left out, as in Qt: it is then
+      ButtonLayout.UnknownLayout.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const int *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const int *QPlatformDialogHelper::buttonLayout(Qt::Orientation
+    #      orientation, ButtonLayout policy)
+    return Rituals.call(
+        'ritual_ZN21QPlatformDialogHelper12buttonLayoutEN2Qt11OrientationEN'
+        'S_12ButtonLayoutE',
+        orientation.value, policy.value,
+    )
+
+  @staticmethod
   @overload(StandardButton)
   def buttonRole(button: StandardButton) -> ButtonRole:
     """
@@ -292,6 +328,9 @@ class QPlatformDialogHelper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformDialogHelper'
+  #  The signals Qt declares in QPlatformDialogHelper, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('accept', 'reject')
 
   #  A C++ QPlatformDialogHelper Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -517,16 +556,3 @@ class QPlatformDialogHelper(QObject):
     """
     #  void QPlatformDialogHelper::reject()
     self.uglySide.call('ritual_ZN21QPlatformDialogHelper6rejectEv')
-
-  @staticmethod
-  def buttonLayout(*__, **_) -> Never:
-    """
-    Qt's 'const int *QPlatformDialogHelper::buttonLayout(Qt::Orientation
-    orientation, ButtonLayout policy)': gives 'int', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformDialogHelper.buttonLayout' has no cute function yet. "
-        "Qt's 'const int "
-        "*QPlatformDialogHelper::buttonLayout(Qt::Orientation orientation, "
-        "ButtonLayout policy)': gives 'int', which has no cute class yet.")

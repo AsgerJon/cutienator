@@ -38,6 +38,10 @@ class QScrollEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QScrollEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QScrollEvent around as a copy, so every C++ QScrollEvent behind
+  a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -52,8 +56,8 @@ class QScrollEvent(QEvent):
 
   - Qt's 'QScrollEvent &QScrollEvent::operator=(const QScrollEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QScrollEvent::~QScrollEvent()': the destructor: Python never
-    removes a C++ QScrollEvent.
+  - Qt's 'QScrollEvent::~QScrollEvent()': the destructor: Python removes its
+    C++ QScrollEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -70,7 +74,8 @@ class QScrollEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QScrollEvent.
+  - A function giving a QScrollEvent back gives a copy the ritual made for
+    Python, in a new cute QScrollEvent.
   """
 
   #  The enums Qt writes inside QScrollEvent, each a class in here as in C++,
@@ -102,6 +107,10 @@ class QScrollEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScrollEvent'
+
+  #  Qt's '~QScrollEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QScrollEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN12QScrollEventD1Ev'
 
   #  Fallback Variables
 
@@ -287,6 +296,17 @@ class QScrollEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScrollEvent:
+    """
+    Gives a new QScrollEvent made by Qt's copy constructor: a C++
+    QScrollEvent of its own, which Python owns, holding what this one holds.
+    """
+    return QScrollEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QScrollEvent:
+    """As '__copy__': C++ copies a QScrollEvent whole."""
+    return QScrollEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,12 +323,12 @@ class QScrollEvent(QEvent):
     ----------
 
     a0 : QScrollEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QScrollEvent, which stays
+      Python's own.
     """
     #  QScrollEvent::QScrollEvent(const QScrollEvent &a0)
     self._noteCreation(QScrollEvent, lambda: Rituals.call(
-        'ritual_ZN12QScrollEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN12QScrollEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QPointF, QPointF, ScrollState)

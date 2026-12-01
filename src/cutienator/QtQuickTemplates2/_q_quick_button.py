@@ -140,6 +140,9 @@ class QQuickButton(QQuickAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickButton'
+  #  The signals Qt declares in QQuickButton, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('highlightedChanged', 'flatChanged')
 
   #  Fallback Variables
 

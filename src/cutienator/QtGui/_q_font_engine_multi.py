@@ -832,13 +832,15 @@ class QFontEngineMulti(QFontEngine):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QFontEngine, int)
+  @overload(NoneType, int)
   @overload(QFontEngine, int, QStringList)
   @overload(NoneType, int, QStringList)
   def __init__(
       self,
       engine: Optional[QFontEngine],
       script: int,
-      fallbackFamilies: QStringList,
+      fallbackFamilies: Optional[QStringList] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -858,13 +860,16 @@ class QFontEngineMulti(QFontEngine):
     script : int
       Passed on as it is.
 
-    fallbackFamilies : QStringList
+    fallbackFamilies : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
     """
     #  QFontEngineMulti::QFontEngineMulti(QFontEngine *engine, int script,
     #      const QStringList &fallbackFamilies)
+    if fallbackFamilies is None:
+      fallbackFamilies = QStringList()
     self._noteCreation(QFontEngineMulti, lambda: Rituals.call(
         'ritual_ZN16QFontEngineMultiC1EP11QFontEngineiRK5QListI7QStringE',
         self._addressOf(engine), script, self._valueOf(fallbackFamilies),

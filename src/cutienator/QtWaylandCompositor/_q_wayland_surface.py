@@ -20,7 +20,7 @@ from ..QtCore import Qt, QList
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QPointF, QRectF, QSize
   from ..QtGui import QRegion
@@ -36,6 +36,7 @@ else:
   QWaylandClient = WAIT['QWaylandClient']
   QWaylandCompositor = WAIT['QWaylandCompositor']
   QWaylandDrag = WAIT['QWaylandDrag']
+  QWaylandSurfaceRole = WAIT['QWaylandSurfaceRole']
   QWaylandView = WAIT['QWaylandView']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,20 +56,22 @@ class QWaylandSurface(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandSurface that has a ritual and that Python
-  can call so far, 49 names in all: 'metaObject', 'tr', 'initialize',
-  'isInitialized', 'client', 'role', 'hasContent', 'sourceGeometry',
-  'destinationSize', 'bufferSize', 'bufferScale', 'contentOrientation',
-  'origin', 'compositor', 'inputRegionContains', 'destroy', 'isDestroyed',
-  'frameStarted', 'sendFrameCallbacks', 'primaryView', 'setPrimaryView',
-  'views', 'markAsCursorSurface', 'isCursorSurface', 'inhibitsIdle',
-  'isOpaque', 'inputMethodControl', 'updateSelection', 'hasContentChanged',
-  'damaged', 'parentChanged', 'childAdded', 'sourceGeometryChanged',
-  'destinationSizeChanged', 'bufferSizeChanged', 'bufferScaleChanged',
-  'offsetForNextFrame', 'contentOrientationChanged', 'surfaceDestroyed',
-  'originChanged', 'subsurfacePositionChanged', 'subsurfacePlaceAbove',
-  'subsurfacePlaceBelow', 'dragStarted', 'cursorSurfaceChanged',
-  'inhibitsIdleChanged', 'isOpaqueChanged', 'configure', 'redraw'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  can call so far, 54 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'isInitialized', 'client', 'waylandClient', 'setRole',
+  'role', 'hasContent', 'sourceGeometry', 'destinationSize', 'bufferSize',
+  'bufferScale', 'contentOrientation', 'origin', 'compositor',
+  'inputRegionContains', 'destroy', 'isDestroyed', 'frameStarted',
+  'sendFrameCallbacks', 'primaryView', 'setPrimaryView', 'views',
+  'fromResource', 'resource', 'markAsCursorSurface', 'isCursorSurface',
+  'inhibitsIdle', 'isOpaque', 'inputMethodControl', 'updateSelection',
+  'hasContentChanged', 'damaged', 'parentChanged', 'childAdded',
+  'sourceGeometryChanged', 'destinationSizeChanged', 'bufferSizeChanged',
+  'bufferScaleChanged', 'offsetForNextFrame', 'contentOrientationChanged',
+  'surfaceDestroyed', 'originChanged', 'subsurfacePositionChanged',
+  'subsurfacePlaceAbove', 'subsurfacePlaceBelow', 'dragStarted',
+  'cursorSurfaceChanged', 'inhibitsIdleChanged', 'isOpaqueChanged',
+  'configure', 'redraw'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,23 +80,13 @@ class QWaylandSurface(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandSurface::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandSurfacePrivate *QWaylandSurface::d_func()': gives
-    'QWaylandSurfacePrivate', which has no cute class yet.
   - Qt's 'const QWaylandSurfacePrivate *QWaylandSurface::d_func() const':
-    gives 'QWaylandSurfacePrivate', which has no cute class yet.
+    takes in Python what 'QWaylandSurfacePrivate *QWaylandSurface::d_func()'
+    takes.
   - Qt's 'void QWaylandSurface::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
   - Qt's 'QWaylandSurface::~QWaylandSurface()': the destructor: Python never
     removes a C++ QWaylandSurface.
-  - Qt's '::wl_client *QWaylandSurface::waylandClient() const': gives
-    '::wl_client', which has no cute class yet.
-  - Qt's 'bool QWaylandSurface::setRole(QWaylandSurfaceRole *role,
-    wl_resource *errorResource, uint32_t errorCode)': names 'wl_resource',
-    which has no cute class yet.
-  - Qt's 'QWaylandSurface *QWaylandSurface::fromResource(::wl_resource
-    *resource)': names '::wl_resource', which has no cute class yet.
-  - Qt's 'struct wl_resource *QWaylandSurface::resource() const': gives
-    'struct wl_resource', which has no cute class yet.
   - Qt's 'QWaylandSurface::QWaylandSurface(QWaylandSurfacePrivate &dptr)':
     names 'QWaylandSurfacePrivate', which has no cute class yet.
 
@@ -116,9 +109,6 @@ class QWaylandSurface(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandSurface. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandSurface that has no cute function yet,
-    'fromResource', 'resource', 'setRole', 'waylandClient', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandSurface, each a class in here as in
@@ -132,6 +122,15 @@ class QWaylandSurface(QWaylandObject):
 
     OriginTopLeft = Kee[int](0)
     OriginBottomLeft = Kee[int](1)
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QWaylandSurface::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +179,37 @@ class QWaylandSurface(QWaylandObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromResource(resource: Optional[int]) -> Optional[QWaylandSurface]:
+    """
+    Calls Qt's 'QWaylandSurface *QWaylandSurface::fromResource(::wl_resource
+    *resource)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#fromResource
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a '::wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandSurface]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandSurface *QWaylandSurface::fromResource(::wl_resource
+    #      *resource)
+    address = Rituals.call(
+        'ritual_ZN15QWaylandSurface12fromResourceEP11wl_resource', resource,
+    )
+    return QWaylandSurface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +217,17 @@ class QWaylandSurface(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandSurface'
+  #  The signals Qt declares in QWaylandSurface, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'hasContentChanged', 'damaged', 'parentChanged', 'childAdded',
+      'sourceGeometryChanged', 'destinationSizeChanged', 'bufferSizeChanged',
+      'bufferScaleChanged', 'offsetForNextFrame',
+      'contentOrientationChanged', 'surfaceDestroyed', 'originChanged',
+      'subsurfacePositionChanged', 'subsurfacePlaceAbove',
+      'subsurfacePlaceBelow', 'dragStarted', 'cursorSurfaceChanged',
+      'inhibitsIdleChanged', 'isOpaqueChanged', 'configure', 'redraw',
+  )
 
   #  A C++ QWaylandSurface Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -249,6 +290,22 @@ class QWaylandSurface(QWaylandObject):
     address = self.uglySide.call('ritual_ZNK15QWaylandSurface6clientEv')
     from . import QWaylandClient
     return QWaylandClient._cuteAt(address)
+
+  def waylandClient(self) -> Optional[int]:
+    """
+    Calls Qt's '::wl_client *QWaylandSurface::waylandClient() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#waylandClient
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a '::wl_client *', as a number; None when Qt
+      gave back no address.
+    """
+    #  ::wl_client *QWaylandSurface::waylandClient() const
+    return self.uglySide.call('ritual_ZNK15QWaylandSurface13waylandClientEv')
 
   def role(self) -> Optional[QWaylandSurfaceRole]:
     """
@@ -491,6 +548,22 @@ class QWaylandSurface(QWaylandObject):
     from . import QWaylandView
     return QList[QWaylandView]._cuteOwning(address)
 
+  def resource(self) -> Optional[int]:
+    """
+    Calls Qt's 'struct wl_resource *QWaylandSurface::resource() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#resource
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'struct wl_resource *', as a number; None
+      when Qt gave back no address.
+    """
+    #  struct wl_resource *QWaylandSurface::resource() const
+    return self.uglySide.call('ritual_ZNK15QWaylandSurface8resourceEv')
+
   def isCursorSurface(self) -> bool:
     """
     Calls Qt's 'bool QWaylandSurface::isCursorSurface() const'.
@@ -547,6 +620,44 @@ class QWaylandSurface(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QWaylandSurfaceRole, int, int)
+  @overload(QWaylandSurfaceRole, NoneType, int)
+  @overload(NoneType, int, int)
+  @overload(NoneType, NoneType, int)
+  def setRole(
+      self,
+      role: Optional[QWaylandSurfaceRole],
+      errorResource: Optional[int],
+      errorCode: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QWaylandSurface::setRole(QWaylandSurfaceRole *role,
+    wl_resource *errorResource, uint32_t errorCode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#setRole
+
+    Parameters
+    ----------
+
+    role : Optional[QWaylandSurfaceRole]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errorResource : Optional[int]
+      The address of a 'wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    errorCode : int
+      Passed on as it is.
+    """
+    #  bool QWaylandSurface::setRole(QWaylandSurfaceRole *role, wl_resource
+    #      *errorResource, uint32_t errorCode)
+    return self.uglySide.call(
+        'ritual_ZN15QWaylandSurface7setRoleEP19QWaylandSurfaceRoleP11wl_res'
+        'ourcej',
+        self._addressOf(role), errorResource, errorCode,
+    )
 
   @overload(QWaylandView)
   @overload(NoneType)
@@ -660,6 +771,22 @@ class QWaylandSurface(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandSurfacePrivate *QWaylandSurface::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandSurfacePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandSurfacePrivate *QWaylandSurface::d_func()
+    return self.uglySide.call('ritual_ZN15QWaylandSurface6d_funcEv')
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
   @overload(QWaylandCompositor, NoneType, int, int)
@@ -1082,52 +1209,6 @@ class QWaylandSurface(QWaylandObject):
     """
     #  void QWaylandSurface::redraw()
     self.uglySide.call('ritual_ZN15QWaylandSurface6redrawEv')
-
-  @staticmethod
-  def fromResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandSurface *QWaylandSurface::fromResource(::wl_resource
-    *resource)': names '::wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandSurface.fromResource' has no cute function yet. Qt's "
-        "'QWaylandSurface *QWaylandSurface::fromResource(::wl_resource "
-        "*resource)': names '::wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def resource(*__, **_) -> Never:
-    """
-    Qt's 'struct wl_resource *QWaylandSurface::resource() const': gives
-    'struct wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandSurface.resource' has no cute function yet. Qt's 'struct "
-        "wl_resource *QWaylandSurface::resource() const': gives 'struct "
-        "wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def setRole(*__, **_) -> Never:
-    """
-    Qt's 'bool QWaylandSurface::setRole(QWaylandSurfaceRole *role,
-    wl_resource *errorResource, uint32_t errorCode)': names 'wl_resource',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandSurface.setRole' has no cute function yet. Qt's 'bool "
-        "QWaylandSurface::setRole(QWaylandSurfaceRole *role, wl_resource "
-        "*errorResource, uint32_t errorCode)': names 'wl_resource', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def waylandClient(*__, **_) -> Never:
-    """
-    Qt's '::wl_client *QWaylandSurface::waylandClient() const': gives
-    '::wl_client', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandSurface.waylandClient' has no cute function yet. Qt's "
-        "'::wl_client *QWaylandSurface::waylandClient() const': gives "
-        "'::wl_client', which has no cute class yet.")
 
 
 #  Qt's 'QList<QWaylandSurface *>': the list of QWaylandSurface, which

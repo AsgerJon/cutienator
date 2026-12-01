@@ -189,6 +189,11 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMessageDialogImpl'
+  #  The signals Qt declares in QQuickMessageDialogImpl, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'buttonClicked', 'showDetailedTextChanged', 'optionsChanged',
+  )
 
   #  Fallback Variables
 

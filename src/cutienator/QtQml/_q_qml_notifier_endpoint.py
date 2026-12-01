@@ -59,8 +59,9 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   'signalIndex', 'callbackType', 'nextEndpoint', 'sender', 'setSender',
   'senderAsObject', 'senderAsNotifier'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QQmlNotifierEndpoint that
-  Python can read are attributes, 5 in all: 'next', 'senderPtr', 'callback',
-  'needsConnectNotify', 'sourceSignal'; see the section 'NAMESPACE'.
+  Python can read are attributes, 6 in all: 'next', 'prev', 'senderPtr',
+  'callback', 'needsConnectNotify', 'sourceSignal'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,9 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlNotifierEndpoint::~QQmlNotifierEndpoint()': the destructor:
     Python removes its C++ QQmlNotifierEndpoint by it, and has no other use
     for it.
-  - Qt's 'reads the data member QQmlNotifierEndpoint **
-    QQmlNotifierEndpoint::prev': gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QQmlNotifierEndpoint **
+    QQmlNotifierEndpoint::prev': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -136,6 +138,7 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   next = Field()
+  prev = Field()
   senderPtr = Field()
   callback = Field()
   needsConnectNotify = Field()
@@ -159,6 +162,18 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
         'QQmlNotifierEndpoint', 'ritual_get_20QQmlNotifierEndpoint4next',
     )
     return QQmlNotifierEndpoint._cuteAt(address)
+
+  @prev.GET
+  def _getPrev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlNotifierEndpoint **
+    QQmlNotifierEndpoint::prev'.
+    """
+    #  reads the data member QQmlNotifierEndpoint **
+    #      QQmlNotifierEndpoint::prev
+    return self._callAs(
+        'QQmlNotifierEndpoint', 'ritual_get_20QQmlNotifierEndpoint4prev',
+    )
 
   @senderPtr.GET
   def _getSenderPtr(self) -> int:

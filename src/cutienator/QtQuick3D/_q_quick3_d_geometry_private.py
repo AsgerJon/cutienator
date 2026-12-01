@@ -21,7 +21,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QQuick3DGeometry, QQuick3DObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,11 +49,11 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   Every function of Qt's QQuick3DGeometryPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'semanticFromName'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DGeometryPrivate that Python can read are attributes, 14 in all:
-  'm_vertexBuffer', 'm_targetBuffer', 'm_indexBuffer', 'm_subsets',
-  'm_attributeCount', 'm_targetAttributeCount', 'm_primitiveType', 'm_min',
-  'm_max', 'm_stride', 'm_geometryChanged', 'm_geometryBoundsChanged',
-  'm_targetChanged', 'm_usesOldTargetSemantics'; see the section 'NAMESPACE'.
+  QQuick3DGeometryPrivate that Python can read are attributes, 13 in all:
+  'm_vertexBuffer', 'm_targetBuffer', 'm_indexBuffer', 'm_attributeCount',
+  'm_targetAttributeCount', 'm_primitiveType', 'm_min', 'm_max', 'm_stride',
+  'm_geometryChanged', 'm_geometryBoundsChanged', 'm_targetChanged',
+  'm_usesOldTargetSemantics'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +62,10 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::ComponentType
     componentType)': names the enum 'QSSGRenderComponentType', whose class
     cannot be named here.
+  - Qt's 'reads the data member QVector<Subset>
+    QQuick3DGeometryPrivate::m_subsets': a list of
+    'QQuick3DGeometryPrivate::Subset', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -464,7 +467,6 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   m_vertexBuffer = Field()
   m_targetBuffer = Field()
   m_indexBuffer = Field()
-  m_subsets = Field()
   m_attributeCount = Field()
   m_targetAttributeCount = Field()
   m_primitiveType = Field()
@@ -529,21 +531,6 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
-
-  @m_subsets.GET
-  def _getM_subsets(self) -> QList[Subset]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DGeometryPrivate::Subset>
-    QQuick3DGeometryPrivate::m_subsets' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QQuick3DGeometryPrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<Subset>
-    #      QQuick3DGeometryPrivate::m_subsets
-    address = self.uglySide.call(
-        'ritual_get_23QQuick3DGeometryPrivate9m_subsets',
-    )
-    return QList[QQuick3DGeometryPrivate.Subset]._cuteInside(address, self)
 
   @m_attributeCount.GET
   def _getM_attributeCount(self) -> int:
@@ -715,25 +702,6 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     #      QQuick3DGeometryPrivate::m_indexBuffer
     self.uglySide.call(
         'ritual_set_23QQuick3DGeometryPrivate13m_indexBuffer',
-        self._valueOf(value),
-    )
-
-  @m_subsets.SET
-  def _setM_subsets(self, value: QList[Subset]) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DGeometryPrivate::Subset>
-    QQuick3DGeometryPrivate::m_subsets'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DGeometryPrivate.Subset](value)
-    if not isinstance(value, QList[QQuick3DGeometryPrivate.Subset]):
-      raise TypeException(
-          'm_subsets', value, QList[QQuick3DGeometryPrivate.Subset])
-    #  writes the data member QVector<Subset>
-    #      QQuick3DGeometryPrivate::m_subsets
-    self.uglySide.call(
-        'ritual_set_23QQuick3DGeometryPrivate9m_subsets',
         self._valueOf(value),
     )
 

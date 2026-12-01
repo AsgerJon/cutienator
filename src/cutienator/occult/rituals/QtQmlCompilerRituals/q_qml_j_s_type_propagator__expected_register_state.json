@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQmlCo",
+    "mpiler/6.12.0/QtQmlCompiler/private/qqmljstypepropagator_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1Ev": [
+      "address"
+    ],
+    "ritual_get_20QQmlJSTypePropagator21ExpectedRegisterState17originatingOffset": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlJSTypePropagator21ExpectedRegisterState17originatingOffset": [
+      "nothing", "address", "int"
+    ]
+  }
+}

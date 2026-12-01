@@ -12,15 +12,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags
+from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRect
   from . import QRhiTexture
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRect = WAIT['QRect']
+  QRhiTexture = WAIT['QRhiTexture']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,10 +45,10 @@ class QPlatformTextureList(QObject):
   -----------
 
   Every function of Qt's QPlatformTextureList that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'count',
-  'isEmpty', 'texture', 'textureExtra', 'geometry', 'clipRect', 'flags',
-  'lock', 'isLocked', 'clear', 'locked'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'd_func',
+  'count', 'isEmpty', 'texture', 'textureExtra', 'geometry', 'clipRect',
+  'source', 'flags', 'lock', 'isLocked', 'appendTexture', 'clear', 'locked'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,21 +57,11 @@ class QPlatformTextureList(QObject):
     Qt's own inner workings.
   - Qt's 'int QPlatformTextureList::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPlatformTextureListPrivate *QPlatformTextureList::d_func()': gives
-    'QPlatformTextureListPrivate', which has no cute class yet.
   - Qt's 'const QPlatformTextureListPrivate *QPlatformTextureList::d_func()
-    const': gives 'QPlatformTextureListPrivate', which has no cute class yet.
+    const': takes in Python what 'QPlatformTextureListPrivate
+    *QPlatformTextureList::d_func()' takes.
   - Qt's 'QPlatformTextureList::~QPlatformTextureList()': the destructor:
     Python never removes a C++ QPlatformTextureList.
-  - Qt's 'void *QPlatformTextureList::source(int index)': gives 'void', which
-    has no cute class yet.
-  - Qt's 'void QPlatformTextureList::appendTexture(void *source, QRhiTexture
-    *texture, const QRect &geometry, const QRect &clipRect, Flags flags)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QPlatformTextureList::appendTexture(void *source, QRhiTexture
-    *textureLeft, QRhiTexture *textureRight, const QRect &geometry, const
-    QRect &clipRect, Flags flags)': names 'void', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -86,9 +82,6 @@ class QPlatformTextureList(QObject):
   - Qt tells when it has removed the C++ QPlatformTextureList. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformTextureList that has no cute function yet,
-    'appendTexture', 'source', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformTextureList, each a class in here as
@@ -162,6 +155,9 @@ class QPlatformTextureList(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformTextureList'
+  #  The signals Qt declares in QPlatformTextureList, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('locked',)
 
   #  A C++ QPlatformTextureList Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -421,6 +417,47 @@ class QPlatformTextureList(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformTextureListPrivate *QPlatformTextureList::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformtexturelist.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformTextureListPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPlatformTextureListPrivate *QPlatformTextureList::d_func()
+    return self.uglySide.call('ritual_ZN20QPlatformTextureList6d_funcEv')
+
+  @overload(int)
+  def source(self, index: int) -> Optional[int]:
+    """
+    Calls Qt's 'void *QPlatformTextureList::source(int index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformtexturelist.html#source
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformTextureList::source(int index)
+    return self.uglySide.call(
+        'ritual_ZN20QPlatformTextureList6sourceEi', index,
+    )
+
   @overload(bool)
   def lock(self, on: bool) -> None:
     """
@@ -436,6 +473,138 @@ class QPlatformTextureList(QObject):
     """
     #  void QPlatformTextureList::lock(bool on)
     self.uglySide.call('ritual_ZN20QPlatformTextureList4lockEb', on)
+
+  @overload(object, QRhiTexture, QRect)
+  @overload(object, NoneType, QRect)
+  @overload(object, QRhiTexture, QRect, QRect)
+  @overload(object, NoneType, QRect, QRect)
+  @overload(object, QRhiTexture, QRect, QRect, Flags)
+  @overload(object, NoneType, QRect, QRect, Flags)
+  def appendTexture(
+      self,
+      source: object,
+      texture: Optional[QRhiTexture],
+      geometry: QRect,
+      clipRect: Optional[QRect] = None,
+      flags: Flags = Flags(),
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformTextureList::appendTexture(void *source,
+    QRhiTexture *texture, const QRect &geometry, const QRect &clipRect, Flags
+    flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformtexturelist.html#appendTexture
+
+    Parameters
+    ----------
+
+    source : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    texture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    geometry : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    clipRect : Optional[QRect]
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+      May be left out, as in Qt: a new 'QRect()' is then passed on.
+
+    flags : Flags
+      Passed on as its number. May be left out, as in Qt: it is then Flags().
+    """
+    #  void QPlatformTextureList::appendTexture(void *source, QRhiTexture
+    #      *texture, const QRect &geometry, const QRect &clipRect, Flags
+    #      flags)
+    if clipRect is None:
+      from ..QtCore import QRect
+      clipRect = QRect()
+    source = self._memoryOf(source, None, True)
+    self.uglySide.call(
+        'ritual_ZN20QPlatformTextureList13appendTextureEPvP11QRhiTextureRK5'
+        'QRectS5_6QFlagsINS_4FlagEE',
+        source[0], self._addressOf(texture), self._valueOf(geometry),
+        self._valueOf(clipRect), flags.value,
+    )
+
+  @overload(object, QRhiTexture, QRhiTexture, QRect)
+  @overload(object, QRhiTexture, NoneType, QRect)
+  @overload(object, NoneType, QRhiTexture, QRect)
+  @overload(object, NoneType, NoneType, QRect)
+  @overload(object, QRhiTexture, QRhiTexture, QRect, QRect)
+  @overload(object, QRhiTexture, NoneType, QRect, QRect)
+  @overload(object, NoneType, QRhiTexture, QRect, QRect)
+  @overload(object, NoneType, NoneType, QRect, QRect)
+  @overload(object, QRhiTexture, QRhiTexture, QRect, QRect, Flags)
+  @overload(object, QRhiTexture, NoneType, QRect, QRect, Flags)
+  @overload(object, NoneType, QRhiTexture, QRect, QRect, Flags)
+  @overload(object, NoneType, NoneType, QRect, QRect, Flags)
+  def appendTexture(
+      self,
+      source: object,
+      textureLeft: Optional[QRhiTexture],
+      textureRight: Optional[QRhiTexture],
+      geometry: QRect,
+      clipRect: Optional[QRect] = None,
+      flags: Flags = Flags(),
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformTextureList::appendTexture(void *source,
+    QRhiTexture *textureLeft, QRhiTexture *textureRight, const QRect
+    &geometry, const QRect &clipRect, Flags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformtexturelist.html#appendTexture
+
+    Parameters
+    ----------
+
+    source : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    textureLeft : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    textureRight : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    geometry : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    clipRect : Optional[QRect]
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+      May be left out, as in Qt: a new 'QRect()' is then passed on.
+
+    flags : Flags
+      Passed on as its number. May be left out, as in Qt: it is then Flags().
+    """
+    #  void QPlatformTextureList::appendTexture(void *source, QRhiTexture
+    #      *textureLeft, QRhiTexture *textureRight, const QRect &geometry,
+    #      const QRect &clipRect, Flags flags)
+    if clipRect is None:
+      from ..QtCore import QRect
+      clipRect = QRect()
+    source = self._memoryOf(source, None, True)
+    self.uglySide.call(
+        'ritual_ZN20QPlatformTextureList13appendTextureEPvP11QRhiTextureS2_'
+        'RK5QRectS5_6QFlagsINS_4FlagEE',
+        source[0], self._addressOf(textureLeft),
+        self._addressOf(textureRight), self._valueOf(geometry),
+        self._valueOf(clipRect), flags.value,
+    )
 
   def clear(self) -> None:
     """
@@ -461,35 +630,3 @@ class QPlatformTextureList(QObject):
     """
     #  void QPlatformTextureList::locked(bool a0)
     self.uglySide.call('ritual_ZN20QPlatformTextureList6lockedEb', a0)
-
-  @staticmethod
-  def appendTexture(*__, **_) -> Never:
-    """
-    - Qt's 'void QPlatformTextureList::appendTexture(void *source,
-      QRhiTexture *texture, const QRect &geometry, const QRect &clipRect,
-      Flags flags)': names 'void', which has no cute class yet.
-    - Qt's 'void QPlatformTextureList::appendTexture(void *source,
-      QRhiTexture *textureLeft, QRhiTexture *textureRight, const QRect
-      &geometry, const QRect &clipRect, Flags flags)': names 'void', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformTextureList.appendTexture' has no cute function yet. "
-        "Qt's 'void QPlatformTextureList::appendTexture(void *source, "
-        "QRhiTexture *texture, const QRect &geometry, const QRect "
-        "&clipRect, Flags flags)': names 'void', which has no cute class "
-        "yet. Qt's 'void QPlatformTextureList::appendTexture(void *source, "
-        "QRhiTexture *textureLeft, QRhiTexture *textureRight, const QRect "
-        "&geometry, const QRect &clipRect, Flags flags)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def source(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformTextureList::source(int index)': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformTextureList.source' has no cute function yet. Qt's 'void "
-        "*QPlatformTextureList::source(int index)': gives 'void', which has "
-        "no cute class yet.")

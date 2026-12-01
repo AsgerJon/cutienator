@@ -1662,12 +1662,14 @@ class QTableModel(QAbstractTableModel):
     #  void QTableModel::clearContents()
     self.uglySide.call('ritual_ZN11QTableModel13clearContentsEv')
 
+  @overload(QTableWidgetItem)
+  @overload(NoneType)
   @overload(QTableWidgetItem, QList[int])
   @overload(NoneType, QList[int])
   def itemChanged(
       self,
       item: Optional[QTableWidgetItem],
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void QTableModel::itemChanged(QTableWidgetItem *item, const
@@ -1682,13 +1684,16 @@ class QTableModel(QAbstractTableModel):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void QTableModel::itemChanged(QTableWidgetItem *item, const QList<int>
     #      &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN11QTableModel11itemChangedEP16QTableWidgetItemRK5QListIiE',
         self._addressOf(item), self._valueOf(roles),

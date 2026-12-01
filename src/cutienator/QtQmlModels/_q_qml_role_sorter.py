@@ -16,13 +16,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QObject
+from . import QQmlSorterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QModelIndex, QObject, QPartialOrdering
+  from ..QtCore import QMetaObject, QModelIndex, QPartialOrdering
   from . import QQmlRoleSorterPrivate, QQmlSortFilterProxyModel
   from . import QQmlSorterBasePrivate
 else:
@@ -30,7 +32,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
-  QObject = WAIT['QObject']
   QQmlSortFilterProxyModel = WAIT['QQmlSortFilterProxyModel']
   QQmlSorterBasePrivate = WAIT['QQmlSorterBasePrivate']
 
@@ -39,10 +40,13 @@ else:
 NoneType = type(None)
 
 
-class QQmlRoleSorter(CuteMixin, metaclass=MetaCute):
+class QQmlRoleSorter(QQmlSorterBase):
   """
   The cute side of Qt's QQmlRoleSorter: a plain Python object standing in
   front of one C++ QQmlRoleSorter.
+
+  It is built on the cute 'QQmlSorterBase', as Qt's QQmlRoleSorter is built
+  on Qt's QQmlSorterBase, and has everything that class has.
 
   What exists
   -----------
@@ -139,6 +143,9 @@ class QQmlRoleSorter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlRoleSorter'
+  #  The signals Qt declares in QQmlRoleSorter, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('roleNameChanged',)
 
   #  What C++ makes a QQmlRoleSorter of, unasked, where a QQmlRoleSorter is
   #  taken: the one argument of each constructor Qt does not declare

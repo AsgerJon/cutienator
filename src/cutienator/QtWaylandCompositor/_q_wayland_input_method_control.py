@@ -87,6 +87,9 @@ class QWaylandInputMethodControl(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandInputMethodControl'
+  #  The signals Qt declares in QWaylandInputMethodControl, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('enabledChanged', 'updateInputMethod')
 
   #  Fallback Variables
 

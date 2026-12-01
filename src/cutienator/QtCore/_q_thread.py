@@ -47,15 +47,15 @@ class QThread(QObject):
   -----------
 
   Every function of Qt's QThread that has a ritual and that Python can call
-  so far, 35 names in all: 'metaObject', 'tr', 'currentThread',
-  'isMainThread', 'idealThreadCount', 'yieldCurrentThread', 'setPriority',
-  'priority', 'isFinished', 'isRunning', 'requestInterruption',
-  'isInterruptionRequested', 'setStackSize', 'stackSize', 'eventDispatcher',
-  'setEventDispatcher', 'event', 'loopLevel', 'isCurrentThread',
-  'setServiceLevel', 'serviceLevel', 'start', 'terminate', 'exit', 'quit',
-  'wait', 'sleep', 'msleep', 'usleep', 'started', 'finished', 'run', 'exec',
-  'setTerminationEnabled', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  so far, 37 names in all: 'metaObject', 'tr', 'currentThreadId',
+  'currentThread', 'isMainThread', 'idealThreadCount', 'yieldCurrentThread',
+  'setPriority', 'priority', 'isFinished', 'isRunning',
+  'requestInterruption', 'isInterruptionRequested', 'setStackSize',
+  'stackSize', 'eventDispatcher', 'setEventDispatcher', 'event', 'loopLevel',
+  'isCurrentThread', 'setServiceLevel', 'serviceLevel', 'start', 'terminate',
+  'exit', 'quit', 'wait', 'sleep', 'msleep', 'usleep', 'started', 'finished',
+  'run', 'exec', 'setTerminationEnabled', 'd_func', 'currentThreadIdImpl'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,18 +64,14 @@ class QThread(QObject):
     workings.
   - Qt's 'int QThread::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'Qt::HANDLE QThread::currentThreadId()': gives 'void', which has no
-    cute class yet.
   - Qt's 'QThread::~QThread()': the destructor: Python never removes a C++
     QThread.
-  - Qt's 'void QThread::sleep(std::chrono::nanoseconds nsec)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'void QThread::sleep(std::chrono::nanoseconds nsec)': takes in
+    Python what 'void QThread::sleep(unsigned long a0)' takes.
   - Qt's 'const QThreadPrivate *QThread::d_func() const': takes in Python
     what 'QThreadPrivate *QThread::d_func()' takes.
   - Qt's 'QThread *QThread::createThreadImpl(std::future<void> &&future)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'Qt::HANDLE QThread::currentThreadIdImpl()': gives 'void', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -96,8 +92,8 @@ class QThread(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QThread that has no cute function yet, 'create',
-    'createThreadImpl', 'currentThreadId', 'currentThreadIdImpl', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'createThreadImpl', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QThread, each a class in here as in C++, and
@@ -173,6 +169,23 @@ class QThread(QObject):
         'ritual_ZN7QThread2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  def currentThreadId() -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QThread::currentThreadId()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthread.html#currentThreadId
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QThread::currentThreadId()
+    return Rituals.call('ritual_ZN7QThread15currentThreadIdEv')
 
   @staticmethod
   def currentThread() -> Optional[QThread]:
@@ -291,6 +304,23 @@ class QThread(QObject):
     #  void QThread::setTerminationEnabled(bool enabled)
     Rituals.call('ritual_ZN7QThread21setTerminationEnabledEb', enabled)
 
+  @staticmethod
+  def currentThreadIdImpl() -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QThread::currentThreadIdImpl()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthread.html#currentThreadIdImpl
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QThread::currentThreadIdImpl()
+    return Rituals.call('ritual_ZN7QThread19currentThreadIdImplEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,6 +328,9 @@ class QThread(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QThread'
+  #  The signals Qt declares in QThread, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('started', 'finished')
 
   #  What C++ makes a QThread of, unasked, where a QThread is taken: the one
   #  argument of each constructor Qt does not declare 'explicit'. A call
@@ -829,25 +862,3 @@ class QThread(QObject):
         "'QThread.createThreadImpl' has no cute function yet. Qt's 'QThread "
         "*QThread::createThreadImpl(std::future<void> &&future)': takes a "
         "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def currentThreadId(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QThread::currentThreadId()': gives 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QThread.currentThreadId' has no cute function yet. Qt's "
-        "'Qt::HANDLE QThread::currentThreadId()': gives 'void', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def currentThreadIdImpl(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QThread::currentThreadIdImpl()': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QThread.currentThreadIdImpl' has no cute function yet. Qt's "
-        "'Qt::HANDLE QThread::currentThreadIdImpl()': gives 'void', which "
-        "has no cute class yet.")

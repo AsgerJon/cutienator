@@ -1,0 +1,38 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DPhysics/6.12.0/QtQuick3DPhysics/private/qphysicsworld_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QPhysicsWorld11BodyContactC1Ev": ["address"],
+    "ritual_get_13QPhysicsWorld11BodyContact6sender": ["address", "address"],
+    "ritual_set_13QPhysicsWorld11BodyContact6sender": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld11BodyContact8receiver": [
+      "address", "address"
+    ],
+    "ritual_set_13QPhysicsWorld11BodyContact8receiver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld11BodyContact9positions": [
+      "address", "address"
+    ],
+    "ritual_set_13QPhysicsWorld11BodyContact9positions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld11BodyContact8impulses": [
+      "address", "address"
+    ],
+    "ritual_set_13QPhysicsWorld11BodyContact8impulses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld11BodyContact7normals": [
+      "address", "address"
+    ],
+    "ritual_set_13QPhysicsWorld11BodyContact7normals": [
+      "nothing", "address", "address"
+    ]
+  }
+}

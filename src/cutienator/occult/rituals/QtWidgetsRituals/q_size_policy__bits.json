@@ -1,0 +1,45 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWidgets/qsizepolicy.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK11QSizePolicy4Bits10transposedEv": ["address", "address"],
+    "ritual_ZN11QSizePolicy4BitsC1Ev": ["address"],
+    "ritual_get_11QSizePolicy4Bits10horStretch": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits10horStretch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits10verStretch": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits10verStretch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits9horPolicy": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits9horPolicy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits9verPolicy": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits9verPolicy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits5ctype": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits5ctype": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits3hfw": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits3hfw": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits3wfh": ["unsigned int", "address"],
+    "ritual_set_11QSizePolicy4Bits3wfh": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSizePolicy4Bits20retainSizeWhenHidden": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSizePolicy4Bits20retainSizeWhenHidden": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_drop_QSizePolicy_Bits__QSizePolicy_Bits": ["nothing", "address"]
+  }
+}

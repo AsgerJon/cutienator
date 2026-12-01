@@ -71,13 +71,11 @@ class QPixmap(QPaintDevice):
   'load', 'loadFromData', 'save', 'convertFromImage', 'copy', 'scroll',
   'cacheKey', 'isDetached', 'detach', 'isQBitmap', 'paintEngine', 'metric',
   'fromImageInPlace', 'doImageIO', 'doInit', 'handle'. It can be made from
-  Python, in 7 ways; see '__init__'.
+  Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPixmap::QPixmap(const char *const *xpm)': names 'char *const',
-    which has no cute class yet.
   - Qt's 'QPixmap::QPixmap(QPixmap &&other)': takes a type Python has no way
     to hand over yet.
   - Qt's 'QPixmap::~QPixmap()': the destructor: Python removes its C++
@@ -1234,6 +1232,31 @@ class QPixmap(QPaintDevice):
         'ritual_ZN7QPixmapC1ERK5QSizei', self._valueOf(s), type,
     ))
 
+  @overload(object)
+  def __init__(self, xpm: object) -> None:
+    """
+    Notes what was given, for Qt's 'QPixmap::QPixmap(const char *const
+    *xpm)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#QPixmap
+
+    Parameters
+    ----------
+
+    xpm : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of texts,
+      each a str or bytes, is passed on as the addresses of the texts, each
+      ending in a zero byte. An int is taken as an address and passed on as
+      it is, and None as no address.
+    """
+    #  QPixmap::QPixmap(const char *const *xpm)
+    xpm = self._memoryOf(xpm, ctypes.c_char_p, False)
+    self._noteCreation(QPixmap, lambda: Rituals.call(
+        'ritual_ZN7QPixmapC1EPKPKc', xpm[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1334,51 +1357,6 @@ class QPixmap(QPaintDevice):
         fileName, self._bytesOf(format), flags.value,
     )
 
-  @overload(list, int)
-  @overload(list, int, str)
-  @overload(list, int, NoneType)
-  @overload(list, int, str, Qt.ImageConversionFlags)
-  @overload(list, int, NoneType, Qt.ImageConversionFlags)
-  def loadFromData(
-      self,
-      buf: list,
-      len: int,
-      format: Optional[str] = None,
-      flags: Qt.ImageConversionFlags = Qt.ImageConversionFlags.AutoColor,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QPixmap::loadFromData(const uchar *buf, uint len, const
-    char *format, Qt::ImageConversionFlags flags)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#loadFromData
-
-    Parameters
-    ----------
-
-    buf : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    len : int
-      Passed on as it is.
-
-    format : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text. May
-      be left out, as in Qt: it is then None.
-
-    flags : Qt.ImageConversionFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.ImageConversionFlags.AutoColor.
-    """
-    #  bool QPixmap::loadFromData(const uchar *buf, uint len, const char
-    #      *format, Qt::ImageConversionFlags flags)
-    buf = (ctypes.c_ubyte * len(buf))(*buf)
-    return self.uglySide.call(
-        'ritual_ZN7QPixmap12loadFromDataEPKhjPKc6QFlagsIN2Qt19ImageConversi'
-        'onFlagEE',
-        ctypes.addressof(buf), len, self._bytesOf(format), flags.value,
-    )
-
   @overload(QByteArray)
   @overload(QByteArray, str)
   @overload(QByteArray, NoneType)
@@ -1417,6 +1395,54 @@ class QPixmap(QPaintDevice):
         'ritual_ZN7QPixmap12loadFromDataERK10QByteArrayPKc6QFlagsIN2Qt19Ima'
         'geConversionFlagEE',
         self._valueOf(data), self._bytesOf(format), flags.value,
+    )
+
+  @overload(object, int)
+  @overload(object, int, str)
+  @overload(object, int, NoneType)
+  @overload(object, int, str, Qt.ImageConversionFlags)
+  @overload(object, int, NoneType, Qt.ImageConversionFlags)
+  def loadFromData(
+      self,
+      buf: object,
+      len: int,
+      format: Optional[str] = None,
+      flags: Qt.ImageConversionFlags = Qt.ImageConversionFlags.AutoColor,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QPixmap::loadFromData(const uchar *buf, uint len, const
+    char *format, Qt::ImageConversionFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#loadFromData
+
+    Parameters
+    ----------
+
+    buf : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    len : int
+      Passed on as it is.
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.ImageConversionFlags.AutoColor.
+    """
+    #  bool QPixmap::loadFromData(const uchar *buf, uint len, const char
+    #      *format, Qt::ImageConversionFlags flags)
+    buf = self._memoryOf(buf, ctypes.c_ubyte, False)
+    return self.uglySide.call(
+        'ritual_ZN7QPixmap12loadFromDataEPKhjPKc6QFlagsIN2Qt19ImageConversi'
+        'onFlagEE',
+        buf[0], len, self._bytesOf(format), flags.value,
     )
 
   @overload(QImage)

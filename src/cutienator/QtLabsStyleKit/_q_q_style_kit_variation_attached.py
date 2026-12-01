@@ -91,6 +91,9 @@ class QQStyleKitVariationAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitVariationAttached'
+  #  The signals Qt declares in QQStyleKitVariationAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('variationsChanged', 'controlTypeChanged')
 
   #  Fallback Variables
 

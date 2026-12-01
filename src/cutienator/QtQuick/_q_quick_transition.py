@@ -42,11 +42,11 @@ class QQuickTransition(QObject):
   -----------
 
   Every function of Qt's QQuickTransition that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'fromState',
-  'setFromState', 'toState', 'setToState', 'reversible', 'setReversible',
-  'enabled', 'setEnabled', 'running', 'setReversed', 'fromChanged',
-  'toChanged', 'reversibleChanged', 'enabledChanged', 'runningChanged'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  'fromState', 'setFromState', 'toState', 'setToState', 'reversible',
+  'setReversible', 'enabled', 'setEnabled', 'running', 'setReversed',
+  'fromChanged', 'toChanged', 'reversibleChanged', 'enabledChanged',
+  'runningChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +55,9 @@ class QQuickTransition(QObject):
     own inner workings.
   - Qt's 'int QQuickTransition::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickTransitionPrivate *QQuickTransition::d_func()': gives
-    'QQuickTransitionPrivate', which has no cute class yet.
   - Qt's 'const QQuickTransitionPrivate *QQuickTransition::d_func() const':
-    gives 'QQuickTransitionPrivate', which has no cute class yet.
+    takes in Python what 'QQuickTransitionPrivate
+    *QQuickTransition::d_func()' takes.
   - Qt's 'QQuickTransition::~QQuickTransition()': the destructor: Python
     never removes a C++ QQuickTransition.
   - Qt's 'QQmlListProperty<QQuickAbstractAnimation>
@@ -148,6 +147,12 @@ class QQuickTransition(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTransition'
+  #  The signals Qt declares in QQuickTransition, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fromChanged', 'toChanged', 'reversibleChanged', 'enabledChanged',
+      'runningChanged',
+  )
 
   #  What C++ makes a QQuickTransition of, unasked, where a QQuickTransition
   #  is taken: the one argument of each constructor Qt does not declare
@@ -394,6 +399,22 @@ class QQuickTransition(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickTransitionPrivate *QQuickTransition::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktransition.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickTransitionPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickTransitionPrivate *QQuickTransition::d_func()
+    return self.uglySide.call('ritual_ZN16QQuickTransition6d_funcEv')
 
   def fromChanged(self) -> None:
     """

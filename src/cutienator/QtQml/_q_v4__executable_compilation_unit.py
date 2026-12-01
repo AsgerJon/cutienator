@@ -13,6 +13,7 @@ QV4::ExecutableCompilationUnit binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -51,20 +52,22 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
   -----------
 
   Every function of Qt's QV4::ExecutableCompilationUnit that has a ritual and
-  that Python can call so far, 45 names in all: 'finalUrlString', 'fileName',
+  that Python can call so far, 51 names in all: 'finalUrlString', 'fileName',
   'url', 'finalUrl', 'propertyCachesPtr', 'rootPropertyCache',
-  'resolvedType', 'qmlTypeForComponent', 'metaType', 'inlineComponentId',
-  'nativeMethodsAcceptThisObjects', 'ignoresFunctionSignature',
-  'valueTypesAreCopied', 'valueTypesAreAddressable',
-  'valueTypesAreAssertable', 'componentsAreBound', 'isESModule',
-  'objectCount', 'resolvedIndex', 'implicitComponentForObject',
-  'templateObjectAt', 'instantiate', 'resolveExport', 'exportedNames',
-  'evaluate', 'evaluateModuleRequests', 'mark', 'markObjects',
-  'bindingValueAsString', 'bindingValueAsNumber',
-  'bindingValueAsScriptString', 'translateFrom', 'module', 'setModule',
-  'value', 'setValue', 'unitData', 'stringAt', 'rootFunction', 'populate',
-  'clear', 'totalStringCount', 'urlAt', 'createNamedObjectsPerComponent',
-  'lookupNameInExportTable'. It can be made from Python, in 1 way; see
+  'namedObjectsPerComponent', 'resolvedType', 'qmlTypeForComponent',
+  'metaType', 'inlineComponentId', 'nativeMethodsAcceptThisObjects',
+  'ignoresFunctionSignature', 'valueTypesAreCopied',
+  'valueTypesAreAddressable', 'valueTypesAreAssertable',
+  'componentsAreBound', 'isESModule', 'objectCount', 'resolvedIndex',
+  'implicitComponentForObject', 'objectAt', 'templateObjectAt',
+  'instantiate', 'resolveExport', 'exportedNames', 'evaluate',
+  'evaluateModuleRequests', 'mark', 'markObjects', 'bindingValueAsString',
+  'bindingValueAsNumber', 'bindingValueAsScriptString', 'translateFrom',
+  'module', 'setModule', 'value', 'setValue', 'unitData', 'stringAt',
+  'dependentScriptsPtr', 'bindingPropertyDataPerObjectAt', 'rootFunction',
+  'populate', 'clear', 'totalStringCount', 'resolveExportRecursively',
+  'urlAt', 'createNamedObjectsPerComponent', 'lookupNameInExportTable',
+  'getExportedNamesRecursively'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QV4::ExecutableCompilationUnit that
   Python can read are attributes, 2 in all: 'engine', 'm_valueOrModule'; see
   the section 'NAMESPACE'.
@@ -75,16 +78,6 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
   - Qt's 'QQmlRefPointer<QQmlTypeNameCache>
     QV4::ExecutableCompilationUnit::typeNameCache() const': gives a type
     Python has no way to take yet.
-  - Qt's 'const CompiledObject *QV4::ExecutableCompilationUnit::objectAt(int
-    index) const': gives 'const CompiledData::Object', which has no cute
-    class yet.
-  - Qt's 'const QList<QQmlRefPointer<QQmlScriptData>>
-    *QV4::ExecutableCompilationUnit::dependentScriptsPtr() const': gives
-    'QList<QQmlRefPointer<QQmlScriptData>>', which has no cute class yet.
-  - Qt's 'const CompiledData::BindingPropertyData
-    *QV4::ExecutableCompilationUnit::bindingPropertyDataPerObjectAt(qsizetype
-    objectIndex) const': gives 'QList<const QQmlPropertyData *>', which has
-    no cute class yet.
   - Qt's 'const QQmlRefPointer<QV4::CompiledData::CompilationUnit>
     &QV4::ExecutableCompilationUnit::baseCompilationUnit() const': gives
     'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
@@ -98,22 +91,11 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     QV4::ExecutableCompilationUnit::create(QQmlRefPointer<CompiledData::
     CompilationUnit> &&compilationUnit, ExecutionEngine *engine)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'const Value
-    *QV4::ExecutableCompilationUnit::resolveExportRecursively(QV4::String
-    *exportName, QList<ResolveSetEntry> *resolveSet) const': names
-    'QList<QV4::ExecutableCompilationUnit::ResolveSetEntry>', which has no
-    cute class yet.
-  - Qt's 'void
-    QV4::ExecutableCompilationUnit::getExportedNamesRecursively(QStringList
-    *names, QList<const ExecutableCompilationUnit *> *exportNameSet, bool
-    includeDefaultExport) const': names 'QStringList', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
 
-  6 of the 62 functions Qt declares: 4 forbidden; 1 a template; 1 leans on
-  'QV4.
+  5 of the 62 functions Qt declares: 4 forbidden; 1 a template.
 
   What to expect
   --------------
@@ -127,15 +109,303 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     is as in C++.
   - Python never removes the C++ QV4::ExecutableCompilationUnit.
   - Each name of Qt's QV4::ExecutableCompilationUnit that has no cute
-    function yet, 'baseCompilationUnit', 'bindingPropertyDataPerObjectAt',
-    'create', 'dependentModule', 'dependentScriptsPtr',
-    'getExportedNamesRecursively', 'namedObjectsPerComponent', 'objectAt',
-    'resolveExportRecursively', 'typeNameCache', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'baseCompilationUnit', 'create', 'dependentModule',
+    'typeNameCache', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside QV4::ExecutableCompilationUnit, each a
   #  class in here as in C++.
+
+  class ResolveSetEntry(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QV4::ExecutableCompilationUnit::ResolveSetEntry: a
+    plain Python object standing in front of one C++
+    QV4::ExecutableCompilationUnit::ResolveSetEntry.
+
+    C++ hands a QV4::ExecutableCompilationUnit::ResolveSetEntry around as a
+    copy, so every C++ QV4::ExecutableCompilationUnit::ResolveSetEntry behind
+    a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QV4::ExecutableCompilationUnit::ResolveSetEntry yet.
+    It can be made from Python, in 3 ways; see '__init__'. The data members
+    of Qt's QV4::ExecutableCompilationUnit::ResolveSetEntry that Python can
+    read are attributes, 2 in all: 'module', 'exportName'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QV4::ExecutableCompilationUnit::ResolveSetEntry::~ResolveSetEntry()':
+      the destructor: Python removes its C++
+      QV4::ExecutableCompilationUnit::ResolveSetEntry by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QV4::ExecutableCompilationUnit::ResolveSetEntry is created at
+      the first use, not by
+      'QV4::ExecutableCompilationUnit::ResolveSetEntry(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QV4::ExecutableCompilationUnit::ResolveSetEntry
+      back gives a copy the ritual made for Python, in a new cute
+      QV4::ExecutableCompilationUnit::ResolveSetEntry.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      ExecutableCompilationUnit = WAIT['QV4.ExecutableCompilationUnit']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QV4::ExecutableCompilationUnit::ResolveSetEntry'
+
+    #  Qt's '~QV4::ExecutableCompilationUnit::ResolveSetEntry()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QV4::ExecutableCompilationUnit::ResolveSetEntry behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QV4::ExecutableCompilationUnit::ResolveSetEntry, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    module = Field()
+    exportName = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @module.GET
+    def _getModule(self) -> Optional[ExecutableCompilationUnit]:
+      """
+      Reads Qt's data member 'const QV4::ExecutableCompilationUnit *
+      QV4::ExecutableCompilationUnit::ResolveSetEntry::module'.
+      """
+      #  reads the data member const ExecutableCompilationUnit *
+      #      QV4::ExecutableCompilationUnit::ResolveSetEntry::module
+      address = self.uglySide.call(
+          'ritual_get_3QV425ExecutableCompilationUnit15ResolveSetEntry6modu'
+          'le',
+      )
+      return ExecutableCompilationUnit._cuteAt(address)
+
+    @exportName.GET
+    def _getExportName(self) -> Optional[QV4.String]:
+      """
+      Reads Qt's data member 'QV4::String *
+      QV4::ExecutableCompilationUnit::ResolveSetEntry::exportName'.
+      """
+      #  reads the data member QV4::String *
+      #      QV4::ExecutableCompilationUnit::ResolveSetEntry::exportName
+      address = self.uglySide.call(
+          'ritual_get_3QV425ExecutableCompilationUnit15ResolveSetEntry10exp'
+          'ortName',
+      )
+      return QV4.String._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @module.SET
+    def _setModule(self, value: ExecutableCompilationUnit) -> None:
+      """
+      Writes Qt's data member 'const QV4::ExecutableCompilationUnit *
+      QV4::ExecutableCompilationUnit::ResolveSetEntry::module'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (ExecutableCompilationUnit, NoneType)):
+        raise TypeException(
+            'module', value, ExecutableCompilationUnit, NoneType)
+      #  writes the data member const ExecutableCompilationUnit *
+      #      QV4::ExecutableCompilationUnit::ResolveSetEntry::module
+      self.uglySide.call(
+          'ritual_set_3QV425ExecutableCompilationUnit15ResolveSetEntry6modu'
+          'le',
+          self._addressOf(value),
+      )
+
+    @exportName.SET
+    def _setExportName(self, value: QV4.String) -> None:
+      """
+      Writes Qt's data member 'QV4::String *
+      QV4::ExecutableCompilationUnit::ResolveSetEntry::exportName'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QV4.String, NoneType)):
+        raise TypeException('exportName', value, QV4.String, NoneType)
+      #  writes the data member QV4::String *
+      #      QV4::ExecutableCompilationUnit::ResolveSetEntry::exportName
+      self.uglySide.call(
+          'ritual_set_3QV425ExecutableCompilationUnit15ResolveSetEntry10exp'
+          'ortName',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ResolveSetEntry:
+      """
+      Gives a new QV4::ExecutableCompilationUnit::ResolveSetEntry made by
+      Qt's copy constructor: a C++
+      QV4::ExecutableCompilationUnit::ResolveSetEntry of its own, which
+      Python owns, holding what this one holds.
+      """
+      return ExecutableCompilationUnit.ResolveSetEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> ResolveSetEntry:
+      """As '__copy__': C++ copies a QV4::ExecutableCompilationUnit::ResolveSetEntry whole."""
+      return ExecutableCompilationUnit.ResolveSetEntry(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ExecutableCompilationUnit::ResolveSetEntry::ResolveSetEntry()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-executablecompilationunit-resolvesetentry.html
+      """
+      #  QV4::ExecutableCompilationUnit::ResolveSetEntry::ResolveSetEntry()
+      self._noteCreation(
+          ExecutableCompilationUnit.ResolveSetEntry, lambda: Rituals.call(
+              'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1E'
+              'v',
+          ))
+
+    @overload(ExecutableCompilationUnit, WAIT['QV4.String'])
+    @overload(ExecutableCompilationUnit, NoneType)
+    @overload(NoneType, WAIT['QV4.String'])
+    @overload(NoneType, NoneType)
+    def __init__(
+        self,
+        module: Optional[ExecutableCompilationUnit],
+        exportName: Optional[QV4.String],
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ExecutableCompilationUnit::ResolveSetEntry::ResolveSetEntry(const
+      ExecutableCompilationUnit *module, QV4::String *exportName)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-executablecompilationunit-resolvesetentry.html
+
+      Parameters
+      ----------
+
+      module : Optional[ExecutableCompilationUnit]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      exportName : Optional[QV4.String]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QV4::ExecutableCompilationUnit::ResolveSetEntry::
+      #      ResolveSetEntry(const ExecutableCompilationUnit *module,
+      #      QV4::String *exportName)
+      self._noteCreation(
+          ExecutableCompilationUnit.ResolveSetEntry, lambda: Rituals.call(
+              'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1E'
+              'PKS0_PNS_6StringE',
+              self._addressOf(module), self._addressOf(exportName),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: ExecutableCompilationUnit.ResolveSetEntry,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ExecutableCompilationUnit::ResolveSetEntry::ResolveSetEntry(const
+      QV4::ExecutableCompilationUnit::ResolveSetEntry &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-executablecompilationunit-resolvesetentry.html
+
+      Parameters
+      ----------
+
+      other : ExecutableCompilationUnit.ResolveSetEntry
+        Passed on as a value: Qt reads the C++
+        QV4::ExecutableCompilationUnit::ResolveSetEntry, which stays Python's
+        own.
+      """
+      #  QV4::ExecutableCompilationUnit::ResolveSetEntry::
+      #      ResolveSetEntry(const
+      #      QV4::ExecutableCompilationUnit::ResolveSetEntry &other)
+      self._noteCreation(
+          ExecutableCompilationUnit.ResolveSetEntry, lambda: Rituals.call(
+              'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1E'
+              'RKS1_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class TranslationDataIndex(CuteMixin, metaclass=MetaCute):
     """
@@ -801,6 +1071,35 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     )
 
   @overload(int)
+  def objectAt(self, index: int) -> Optional[int]:
+    """
+    Calls Qt's 'const CompiledObject
+    *QV4::ExecutableCompilationUnit::objectAt(int index) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executablecompilationunit.html#objectAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const
+      QV4::ExecutableCompilationUnit::CompiledObject *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const CompiledObject *QV4::ExecutableCompilationUnit::objectAt(int
+    #      index) const
+    return self.uglySide.call(
+        'ritual_ZNK3QV425ExecutableCompilationUnit8objectAtEi', index,
+    )
+
+  @overload(int)
   def templateObjectAt(self, index: int) -> Optional[QV4.Heap.Object]:
     """
     Calls Qt's 'Heap::Object
@@ -1101,6 +1400,64 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
         'ritual_ZNK3QV425ExecutableCompilationUnit8stringAtEj', index,
     )
 
+  def dependentScriptsPtr(self) -> Optional[int]:
+    """
+    Calls Qt's 'const QList<QQmlRefPointer<QQmlScriptData>>
+    *QV4::ExecutableCompilationUnit::dependentScriptsPtr() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executablecompilationunit.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const
+      QList<QQmlRefPointer<QQmlScriptData>> *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const QList<QQmlRefPointer<QQmlScriptData>>
+    #      *QV4::ExecutableCompilationUnit::dependentScriptsPtr() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV425ExecutableCompilationUnit19dependentScriptsPtrEv',
+    )
+
+  @overload(int)
+  def bindingPropertyDataPerObjectAt(
+      self,
+      objectIndex: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'const CompiledData::BindingPropertyData
+    *QV4::ExecutableCompilationUnit::bindingPropertyDataPerObjectAt(qsizetype
+    objectIndex) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executablecompilationunit.html
+
+    Parameters
+    ----------
+
+    objectIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const
+      QV4::CompiledData::BindingPropertyData *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const CompiledData::BindingPropertyData
+    #      *QV4::ExecutableCompilationUnit::bindingPropertyDataPerObjectAt(
+    #      qsizetype objectIndex) const
+    return self.uglySide.call(
+        'ritual_ZNK3QV425ExecutableCompilationUnit30bindingPropertyDataPerO'
+        'bjectAtEx',
+        objectIndex,
+    )
+
   def totalStringCount(self) -> int:
     """
     Calls Qt's 'quint32 QV4::ExecutableCompilationUnit::totalStringCount()
@@ -1113,6 +1470,53 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     return self.uglySide.call(
         'ritual_ZNK3QV425ExecutableCompilationUnit16totalStringCountEv',
     )
+
+  @overload(WAIT['QV4.String'], int)
+  @overload(WAIT['QV4.String'], NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def resolveExportRecursively(
+      self,
+      exportName: Optional[QV4.String],
+      resolveSet: Optional[int],
+  ) -> Optional[QV4.Value]:
+    """
+    Calls Qt's 'const Value
+    *QV4::ExecutableCompilationUnit::resolveExportRecursively(QV4::String
+    *exportName, QList<ResolveSetEntry> *resolveSet) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executablecompilationunit.html
+
+    Parameters
+    ----------
+
+    exportName : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resolveSet : Optional[int]
+      The address of a
+      'QList<QV4::ExecutableCompilationUnit::ResolveSetEntry>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QV4.Value]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const Value
+    #      *QV4::ExecutableCompilationUnit::resolveExportRecursively(QV4::
+    #      String *exportName, QList<ResolveSetEntry> *resolveSet) const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV425ExecutableCompilationUnit24resolveExportRecursivel'
+        'yEPNS_6StringEP5QListINS0_15ResolveSetEntryEE',
+        self._addressOf(exportName), resolveSet,
+    )
+    return QV4.Value._cuteAt(address)
 
   @overload(int)
   def urlAt(self, index: int) -> QUrl:
@@ -1344,6 +1748,42 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     from . import QQmlPropertyCacheVector
     return QQmlPropertyCacheVector._cuteAt(address)
 
+  @overload(int)
+  def namedObjectsPerComponent(
+      self,
+      componentObjectIndex: int,
+  ) -> QV4.IdentifierHash:
+    """
+    Calls Qt's 'IdentifierHash
+    QV4::ExecutableCompilationUnit::namedObjectsPerComponent(int
+    componentObjectIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executablecompilationunit.html
+
+    Parameters
+    ----------
+
+    componentObjectIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QV4.IdentifierHash
+      A new cute QV4::IdentifierHash around the copy Qt gave back. Python
+      owns it.
+    """
+    #  IdentifierHash
+    #      QV4::ExecutableCompilationUnit::namedObjectsPerComponent(int
+    #      componentObjectIndex)
+    address = self.uglySide.call(
+        'ritual_ZN3QV425ExecutableCompilationUnit24namedObjectsPerComponent'
+        'Ei',
+        componentObjectIndex,
+    )
+    return QV4.IdentifierHash._cuteOwning(address)
+
   def instantiate(self) -> Optional[QV4.Heap.Module]:
     """
     Calls Qt's 'Heap::Module *QV4::ExecutableCompilationUnit::instantiate()'.
@@ -1512,6 +1952,52 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     )
     return QV4.IdentifierHash._cuteOwning(address)
 
+  @overload(int, object)
+  @overload(NoneType, object)
+  @overload(int, object, bool)
+  @overload(NoneType, object, bool)
+  def getExportedNamesRecursively(
+      self,
+      names: Optional[int],
+      exportNameSet: object,
+      includeDefaultExport: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QV4::ExecutableCompilationUnit::getExportedNamesRecursively(QStringList
+    *names, QList<const ExecutableCompilationUnit *> *exportNameSet, bool
+    includeDefaultExport) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executablecompilationunit.html
+
+    Parameters
+    ----------
+
+    names : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    exportNameSet : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    includeDefaultExport : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QV4::ExecutableCompilationUnit::getExportedNamesRecursively(
+    #      QStringList *names, QList<const ExecutableCompilationUnit *>
+    #      *exportNameSet, bool includeDefaultExport) const
+    exportNameSet = self._memoryOf(exportNameSet, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZNK3QV425ExecutableCompilationUnit27getExportedNamesRecursi'
+        'velyEP5QListI7QStringEPS1_IPKS0_Eb',
+        names, exportNameSet[0], includeDefaultExport,
+    )
+
   @staticmethod
   def baseCompilationUnit(*__, **_) -> Never:
     """
@@ -1527,22 +2013,6 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
         "&QV4::ExecutableCompilationUnit::baseCompilationUnit() const': "
         "gives 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def bindingPropertyDataPerObjectAt(*__, **_) -> Never:
-    """
-    Qt's 'const CompiledData::BindingPropertyData
-    *QV4::ExecutableCompilationUnit::bindingPropertyDataPerObjectAt(qsizetype
-    objectIndex) const': gives 'QList<const QQmlPropertyData *>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutableCompilationUnit.bindingPropertyDataPerObjectAt' has "
-        "no cute function yet. Qt's 'const "
-        "CompiledData::BindingPropertyData "
-        "*QV4::ExecutableCompilationUnit::bindingPropertyDataPerObjectAt(qsi"
-        "zetype objectIndex) const': gives 'QList<const QQmlPropertyData "
-        "*>', which has no cute class yet.")
 
   @staticmethod
   def create(*__, **_) -> Never:
@@ -1570,86 +2040,6 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
         "function yet. Qt's "
         "'QV4::ExecutableCompilationUnit::dependentModule': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def dependentScriptsPtr(*__, **_) -> Never:
-    """
-    Qt's 'const QList<QQmlRefPointer<QQmlScriptData>>
-    *QV4::ExecutableCompilationUnit::dependentScriptsPtr() const': gives
-    'QList<QQmlRefPointer<QQmlScriptData>>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutableCompilationUnit.dependentScriptsPtr' has no cute "
-        "function yet. Qt's 'const QList<QQmlRefPointer<QQmlScriptData>> "
-        "*QV4::ExecutableCompilationUnit::dependentScriptsPtr() const': "
-        "gives 'QList<QQmlRefPointer<QQmlScriptData>>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def getExportedNamesRecursively(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QV4::ExecutableCompilationUnit::getExportedNamesRecursively(QStringList
-    *names, QList<const ExecutableCompilationUnit *> *exportNameSet, bool
-    includeDefaultExport) const': names 'QStringList', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutableCompilationUnit.getExportedNamesRecursively' has no "
-        "cute function yet. Qt's 'void "
-        "QV4::ExecutableCompilationUnit::getExportedNamesRecursively(QString"
-        "List *names, QList<const ExecutableCompilationUnit *> "
-        "*exportNameSet, bool includeDefaultExport) const': names "
-        "'QStringList', which has no cute class yet.")
-
-  @staticmethod
-  def namedObjectsPerComponent(*__, **_) -> Never:
-    """
-    Qt's 'IdentifierHash
-    QV4::ExecutableCompilationUnit::namedObjectsPerComponent(int
-    componentObjectIndex)': leans on
-    'QV4::IdentifierHash::IdentifierHash(QV4::IdentifierHash const&)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutableCompilationUnit.namedObjectsPerComponent' has no "
-        "cute function yet. Qt's 'IdentifierHash "
-        "QV4::ExecutableCompilationUnit::namedObjectsPerComponent(int "
-        "componentObjectIndex)': leans on "
-        "'QV4::IdentifierHash::IdentifierHash(QV4::IdentifierHash const&)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def objectAt(*__, **_) -> Never:
-    """
-    Qt's 'const CompiledObject *QV4::ExecutableCompilationUnit::objectAt(int
-    index) const': gives 'const CompiledData::Object', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutableCompilationUnit.objectAt' has no cute function yet. "
-        "Qt's 'const CompiledObject "
-        "*QV4::ExecutableCompilationUnit::objectAt(int index) const': gives "
-        "'const CompiledData::Object', which has no cute class yet.")
-
-  @staticmethod
-  def resolveExportRecursively(*__, **_) -> Never:
-    """
-    Qt's 'const Value
-    *QV4::ExecutableCompilationUnit::resolveExportRecursively(QV4::String
-    *exportName, QList<ResolveSetEntry> *resolveSet) const': names
-    'QList<QV4::ExecutableCompilationUnit::ResolveSetEntry>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutableCompilationUnit.resolveExportRecursively' has no "
-        "cute function yet. Qt's 'const Value "
-        "*QV4::ExecutableCompilationUnit::resolveExportRecursively(QV4::Stri"
-        "ng *exportName, QList<ResolveSetEntry> *resolveSet) const': names "
-        "'QList<QV4::ExecutableCompilationUnit::ResolveSetEntry>', which "
-        "has no cute class yet.")
 
   @staticmethod
   def typeNameCache(*__, **_) -> Never:

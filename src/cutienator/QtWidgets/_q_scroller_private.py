@@ -60,14 +60,14 @@ class QScrollerPrivate(QObject):
   'scrollingSegmentsValid', 'nextSnapPos', 'frameRateSkip', 'stateName',
   'inputName', 'targetDestroyed'. None can be made from Python: one comes out
   of a function of another class that gives one back. The data members of
-  Qt's QScrollerPrivate that Python can read are attributes, 27 in all:
+  Qt's QScrollerPrivate that Python can read are attributes, 28 in all:
   'target', 'properties', 'recognizer', 'recognizerType', 'viewportSize',
   'contentPosRange', 'contentPosition', 'overshootPosition', 'enabled',
   'state', 'firstScroll', 'oldVelocity', 'pressPosition', 'lastPosition',
   'pressTimestamp', 'lastTimestamp', 'dragDistance', 'snapPositionsX',
   'snapFirstX', 'snapIntervalX', 'snapPositionsY', 'snapFirstY',
   'snapIntervalY', 'pixelPerMeter', 'monotonicTimer', 'releaseVelocity',
-  'q_ptr'; see the section 'NAMESPACE'.
+  'scrollTimer', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,15 +81,15 @@ class QScrollerPrivate(QObject):
   - Qt's 'qreal QScrollerPrivate::nextSegmentPosition(QQueue<ScrollSegment>
     &segments, qint64 now, qreal oldPos)': names
     'QQueue<QScrollerPrivate::ScrollSegment>', which has no cute class yet.
-  - Qt's 'reads the data member QScrollTimer *
-    QScrollerPrivate::scrollTimer': gives 'QScrollTimer', which has no cute
-    class yet.
+  - Qt's 'writes the data member QScrollTimer *
+    QScrollerPrivate::scrollTimer': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
 
-  25 of the 42 functions Qt declares: 17 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 6 leans on
+  25 of the 42 functions Qt declares: 16 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 7 leans on
   'QScrollerPrivate; 2 not a gap.
 
   What to expect
@@ -615,6 +615,7 @@ class QScrollerPrivate(QObject):
   pixelPerMeter = Field()
   monotonicTimer = Field()
   releaseVelocity = Field()
+  scrollTimer = Field()
   q_ptr = Field()
 
   #  Virtual Variables
@@ -936,6 +937,14 @@ class QScrollerPrivate(QObject):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @scrollTimer.GET
+  def _getScrollTimer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QScrollTimer * QScrollerPrivate::scrollTimer'.
+    """
+    #  reads the data member QScrollTimer * QScrollerPrivate::scrollTimer
+    return self.uglySide.call('ritual_get_16QScrollerPrivate11scrollTimer')
 
   @q_ptr.GET
   def _getQ_ptr(self) -> Optional[QScroller]:
@@ -1884,15 +1893,16 @@ class QScrollerPrivate(QObject):
   @staticmethod
   def timerTick(*__, **_) -> Never:
     """
-    Qt's 'void QScrollerPrivate::timerTick()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QScrollTimer'.
+    Qt's 'void QScrollerPrivate::timerTick()': leans on
+    'QScrollerPrivate::timerEventWhileDragging()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QScrollerPrivate.timerTick' has no cute function yet. Qt's 'void "
-        "QScrollerPrivate::timerTick()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QScrollTimer'.")
+        "QScrollerPrivate::timerTick()': leans on "
+        "'QScrollerPrivate::timerEventWhileDragging()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def updateVelocity(*__, **_) -> Never:

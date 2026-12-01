@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKey12ItemViewCellES3_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN21QStyleKitStylePrivate13SubElementKey12ItemViewCellC1Ev": [
+      "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate13SubElementKey12ItemViewCell5model": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate13SubElementKey12ItemViewCell5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate13SubElementKey12ItemViewCell10internalId": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate13SubElementKey12ItemViewCell10internalId": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_21QStyleKitStylePrivate13SubElementKey12ItemViewCell3row": [
+      "int", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate13SubElementKey12ItemViewCell3row": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QStyleKitStylePrivate13SubElementKey12ItemViewCell6column": [
+      "int", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate13SubElementKey12ItemViewCell6column": [
+      "nothing", "address", "int"
+    ]
+  }
+}

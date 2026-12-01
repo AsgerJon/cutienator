@@ -15,50 +15,41 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
+class UiArrayMemberList(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::UiArrayMemberList: a plain Python object
   standing in front of one C++ QQmlJS::AST::UiArrayMemberList.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::UiArrayMemberList is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::UiArrayMemberList that has a ritual and
-  that Python can call so far, 3 names in all: 'firstSourceLocation',
-  'lastSourceLocation', 'finish'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QQmlJS::AST::UiArrayMemberList that Python can read are attributes, 2
-  in all: 'next', 'commaToken'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiObjectMember
-    *member)': names 'QQmlJS::AST::UiObjectMember', which has no cute class
-    yet.
-  - Qt's 'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiArrayMemberList
-    *previous, UiObjectMember *member)': names 'QQmlJS::AST::UiObjectMember',
-    which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::UiArrayMemberList::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
-  - Qt's 'reads the data member UiObjectMember *
-    QQmlJS::AST::UiArrayMemberList::member': gives
-    'QQmlJS::AST::UiObjectMember', which has no cute class yet.
+  that Python can call so far, 4 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation', 'finish'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiArrayMemberList that Python can read are attributes, 3 in
+  all: 'next', 'member', 'commaToken'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,9 +62,6 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::UiArrayMemberList.
-  - Each name of Qt's QQmlJS::AST::UiArrayMemberList that has no cute
-    function yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +92,7 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   next = Field()
+  member = Field()
   commaToken = Field()
 
   #  Virtual Variables
@@ -124,6 +113,19 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
         'ritual_get_6QQmlJS3AST17UiArrayMemberList4next',
     )
     return UiArrayMemberList._cuteAt(address)
+
+  @member.GET
+  def _getMember(self) -> Optional[QQmlJS.AST.UiObjectMember]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiObjectMember *
+    QQmlJS::AST::UiArrayMemberList::member'.
+    """
+    #  reads the data member UiObjectMember *
+    #      QQmlJS::AST::UiArrayMemberList::member
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiArrayMemberList6member',
+    )
+    return QQmlJS.AST.UiObjectMember._cuteAt(address)
 
   @commaToken.GET
   def _getCommaToken(self) -> QQmlJS.SourceLocation:
@@ -212,6 +214,23 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @member.SET
+  def _setMember(self, value: QQmlJS.AST.UiObjectMember) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiObjectMember *
+    QQmlJS::AST::UiArrayMemberList::member'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiObjectMember, NoneType)):
+      raise TypeException(
+          'member', value, QQmlJS.AST.UiObjectMember, NoneType)
+    #  writes the data member UiObjectMember *
+    #      QQmlJS::AST::UiArrayMemberList::member
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiArrayMemberList6member',
+        self._addressOf(value),
+    )
+
   @commaToken.SET
   def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
     """
@@ -240,26 +259,90 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiObjectMember'])
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.UiObjectMember'])
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      member: Optional[QQmlJS.AST.UiObjectMember],
+  ) -> None:
     """
-    - Qt's 'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiObjectMember
-      *member)': names 'QQmlJS::AST::UiObjectMember', which has no cute class
-      yet.
-    - Qt's
-      'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiArrayMemberList
-      *previous, UiObjectMember *member)': names
-      'QQmlJS::AST::UiObjectMember', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiObjectMember
+    *member)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uiarraymemberlist.html
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    member : Optional[QQmlJS.AST.UiObjectMember]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiArrayMemberList.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiObjectMember "
-        "*member)': names 'QQmlJS::AST::UiObjectMember', which has no cute "
-        "class yet. Qt's "
-        "'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiArrayMemberLis"
-        "t *previous, UiObjectMember *member)': names "
-        "'QQmlJS::AST::UiObjectMember', which has no cute class yet.")
+    #  QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiObjectMember
+    #      *member)
+    self._noteCreation(UiArrayMemberList, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST17UiArrayMemberListC1EPNS0_14UiObjectMemberE',
+        self._addressOf(pool), self._addressOf(member),
+    ))
+
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.UiObjectMember'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], THIS, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.UiObjectMember'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType)
+  @overload(NoneType, THIS, WAIT['QQmlJS.AST.UiObjectMember'])
+  @overload(NoneType, THIS, NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.UiObjectMember'])
+  @overload(NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      previous: Optional[UiArrayMemberList],
+      member: Optional[QQmlJS.AST.UiObjectMember],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiArrayMemberList
+    *previous, UiObjectMember *member)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uiarraymemberlist.html
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    previous : Optional[UiArrayMemberList]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    member : Optional[QQmlJS.AST.UiObjectMember]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlJS::AST::UiArrayMemberList::UiArrayMemberList(UiArrayMemberList
+    #      *previous, UiObjectMember *member)
+    self._noteCreation(UiArrayMemberList, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST17UiArrayMemberListC1EPS1_PNS0_14UiObjectMembe'
+        'rE',
+        self._addressOf(pool), self._addressOf(previous),
+        self._addressOf(member),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +364,33 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::UiArrayMemberList::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uiarraymemberlist.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::UiArrayMemberList::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST17UiArrayMemberList7accept0EPNS0_11BaseVisitor'
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST17UiArrayMemberList7accept0EPNS0_11BaseV'
+          'isitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
+
   def finish(self) -> Optional[UiArrayMemberList]:
     """
     Calls Qt's 'UiArrayMemberList *QQmlJS::AST::UiArrayMemberList::finish()'.
@@ -300,16 +410,3 @@ class UiArrayMemberList(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS3AST17UiArrayMemberList6finishEv',
     )
     return UiArrayMemberList._cuteAt(address)
-
-  @staticmethod
-  def accept0(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::UiArrayMemberList::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiArrayMemberList.accept0' has no cute function yet. "
-        "Qt's 'void QQmlJS::AST::UiArrayMemberList::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")

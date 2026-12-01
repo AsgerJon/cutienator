@@ -61,10 +61,10 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   'allDependenciesDone', 'downloadProgressChanged', 'completed', 'tryDone',
   'cancelAllWaitingFor', 'notifyAllWaitingOnMe', 'setStatus', 'setIsAsync',
   'setProgress'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlDataBlob that Python can read are attributes, 11
-  in all: 'm_typeLoader', 'm_errors', 'm_type', 'm_url', 'm_finalUrl',
-  'm_urlString', 'm_finalUrlString', 'm_waitingOnMe', 'm_redirectCount',
-  'm_inCallback', 'm_isDone'; see the section 'NAMESPACE'.
+  data members of Qt's QQmlDataBlob that Python can read are attributes, 12
+  in all: 'm_typeLoader', 'm_data', 'm_errors', 'm_type', 'm_url',
+  'm_finalUrl', 'm_urlString', 'm_finalUrlString', 'm_waitingOnMe',
+  'm_redirectCount', 'm_inCallback', 'm_isDone'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -553,6 +553,297 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class ThreadData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlDataBlob::ThreadData: a plain Python object
+    standing in front of one C++ QQmlDataBlob::ThreadData.
+
+    C++ hands a QQmlDataBlob::ThreadData around as a copy, so every C++
+    QQmlDataBlob::ThreadData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQmlDataBlob::ThreadData that has a ritual and
+    that Python can call so far, 4 names in all: 'isAsync', 'progress',
+    'setIsAsync', 'setProgress'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QQmlDataBlob::ThreadData that Python
+    can read are attributes, 1 in all: '_p'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlDataBlob::Status QQmlDataBlob::ThreadData::status() const':
+      gives the enum 'QQmlDataBlob::Status', whose class cannot be named
+      here.
+    - Qt's 'bool QQmlDataBlob::ThreadData::setStatus(QQmlDataBlob::Status
+      status)': names the enum 'QQmlDataBlob::Status', whose class cannot be
+      named here.
+    - Qt's 'QQmlDataBlob::ThreadData::~ThreadData()': the destructor: Python
+      removes its C++ QQmlDataBlob::ThreadData by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlDataBlob::ThreadData is created at the first use, not by
+      'QQmlDataBlob::ThreadData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlDataBlob::ThreadData back gives a copy the
+      ritual made for Python, in a new cute QQmlDataBlob::ThreadData.
+    - Each name of Qt's QQmlDataBlob::ThreadData that has no cute function
+      yet, 'setStatus', 'status', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlDataBlob::ThreadData'
+
+    #  Qt's '~QQmlDataBlob::ThreadData()'. Naming it makes this a value
+    #  class: Python owns every C++ QQmlDataBlob::ThreadData behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12QQmlDataBlob10ThreadDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlDataBlob::ThreadData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    _p = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @_p.GET
+    def _getP(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt QQmlDataBlob::ThreadData::_p' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlDataBlob::ThreadData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QAtomicInt QQmlDataBlob::ThreadData::_p
+      address = self.uglySide.call(
+          'ritual_get_12QQmlDataBlob10ThreadData2_p',
+      )
+      from ..QtCore import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
+
+    def isAsync(self) -> bool:
+      """
+      Calls Qt's 'bool QQmlDataBlob::ThreadData::isAsync() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#isAsync
+      """
+      #  bool QQmlDataBlob::ThreadData::isAsync() const
+      return self.uglySide.call(
+          'ritual_ZNK12QQmlDataBlob10ThreadData7isAsyncEv',
+      )
+
+    def progress(self) -> float:
+      """
+      Calls Qt's 'qreal QQmlDataBlob::ThreadData::progress() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#progress
+      """
+      #  qreal QQmlDataBlob::ThreadData::progress() const
+      return self.uglySide.call(
+          'ritual_ZNK12QQmlDataBlob10ThreadData8progressEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @_p.SET
+    def _setP(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt QQmlDataBlob::ThreadData::_p'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('_p', value, QAtomicInt)
+      #  writes the data member QAtomicInt QQmlDataBlob::ThreadData::_p
+      self.uglySide.call(
+          'ritual_set_12QQmlDataBlob10ThreadData2_p', self._valueOf(value),
+      )
+
+    @overload(bool)
+    def setIsAsync(self, v: bool) -> bool:
+      """
+      Calls Qt's 'bool QQmlDataBlob::ThreadData::setIsAsync(bool v)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#setIsAsync
+
+      Parameters
+      ----------
+
+      v : bool
+        Passed on as it is.
+      """
+      #  bool QQmlDataBlob::ThreadData::setIsAsync(bool v)
+      return self.uglySide.call(
+          'ritual_ZN12QQmlDataBlob10ThreadData10setIsAsyncEb', v,
+      )
+
+    @overload(float)
+    def setProgress(self, progress: float) -> bool:
+      """
+      Calls Qt's 'bool QQmlDataBlob::ThreadData::setProgress(qreal
+      progress)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#setProgress
+
+      Parameters
+      ----------
+
+      progress : float
+        Passed on as it is.
+      """
+      #  bool QQmlDataBlob::ThreadData::setProgress(qreal progress)
+      return self.uglySide.call(
+          'ritual_ZN12QQmlDataBlob10ThreadData11setProgressEd', progress,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ThreadData:
+      """
+      Gives a new QQmlDataBlob::ThreadData made by Qt's copy constructor: a
+      C++ QQmlDataBlob::ThreadData of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlDataBlob.ThreadData(self)
+
+    def __deepcopy__(self, memo: dict) -> ThreadData:
+      """As '__copy__': C++ copies a QQmlDataBlob::ThreadData whole."""
+      return QQmlDataBlob.ThreadData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDataBlob::ThreadData::ThreadData()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#ThreadData
+      """
+      #  QQmlDataBlob::ThreadData::ThreadData()
+      self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.call(
+          'ritual_ZN12QQmlDataBlob10ThreadDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlDataBlob.ThreadData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDataBlob::ThreadData::ThreadData(const QQmlDataBlob::ThreadData
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-threaddata.html#ThreadData
+
+      Parameters
+      ----------
+
+      other : QQmlDataBlob.ThreadData
+        Passed on as a value: Qt reads the C++ QQmlDataBlob::ThreadData,
+        which stays Python's own.
+      """
+      #  QQmlDataBlob::ThreadData::ThreadData(const QQmlDataBlob::ThreadData
+      #      &other)
+      self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.call(
+          'ritual_ZN12QQmlDataBlob10ThreadDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def setStatus(*__, **_) -> Never:
+      """
+      Qt's 'bool QQmlDataBlob::ThreadData::setStatus(QQmlDataBlob::Status
+      status)': names the enum 'QQmlDataBlob::Status', whose class cannot be
+      named here.
+      """
+      raise NotImplementedError(
+          "'QQmlDataBlob.ThreadData.setStatus' has no cute function yet. "
+          "Qt's 'bool "
+          "QQmlDataBlob::ThreadData::setStatus(QQmlDataBlob::Status "
+          "status)': names the enum 'QQmlDataBlob::Status', whose class "
+          "cannot be named here.")
+
+    @staticmethod
+    def status(*__, **_) -> Never:
+      """
+      Qt's 'QQmlDataBlob::Status QQmlDataBlob::ThreadData::status() const':
+      gives the enum 'QQmlDataBlob::Status', whose class cannot be named
+      here.
+      """
+      raise NotImplementedError(
+          "'QQmlDataBlob.ThreadData.status' has no cute function yet. Qt's "
+          "'QQmlDataBlob::Status QQmlDataBlob::ThreadData::status() const': "
+          "gives the enum 'QQmlDataBlob::Status', whose class cannot be "
+          "named here.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -645,6 +936,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_typeLoader = Field()
+  m_data = Field()
   m_errors = Field()
   m_type = Field()
   m_url = Field()
@@ -671,6 +963,18 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_12QQmlDataBlob12m_typeLoader')
     from . import QQmlTypeLoader
     return QQmlTypeLoader._cuteAt(address)
+
+  @m_data.GET
+  def _getM_data(self) -> ThreadData:
+    """
+    Reads Qt's data member 'QQmlDataBlob::ThreadData QQmlDataBlob::m_data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlDataBlob. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member ThreadData QQmlDataBlob::m_data
+    address = self.uglySide.call('ritual_get_12QQmlDataBlob6m_data')
+    return QQmlDataBlob.ThreadData._cuteInside(address, self)
 
   @m_errors.GET
   def _getM_errors(self) -> QList[QQmlError]:
@@ -998,6 +1302,19 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     #  writes the data member QQmlTypeLoader * QQmlDataBlob::m_typeLoader
     self.uglySide.call(
         'ritual_set_12QQmlDataBlob12m_typeLoader', self._addressOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: ThreadData) -> None:
+    """
+    Writes Qt's data member 'QQmlDataBlob::ThreadData QQmlDataBlob::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDataBlob.ThreadData):
+      raise TypeException('m_data', value, QQmlDataBlob.ThreadData)
+    #  writes the data member ThreadData QQmlDataBlob::m_data
+    self.uglySide.call(
+        'ritual_set_12QQmlDataBlob6m_data', self._valueOf(value),
     )
 
   @m_errors.SET

@@ -122,10 +122,14 @@ void ritual_ZN17QQuickPopupWindow13windowChangedEP7QWindow(
 //  std::optional<QPoint> QQuickPopupWindow::global2Local(const QPoint &pos)
 //      const
 extern "C" Q_DECL_EXPORT
-std::optional<QPoint> *ritual_ZNK17QQuickPopupWindow12global2LocalERK6QPoint(
+QPoint *ritual_ZNK17QQuickPopupWindow12global2LocalERK6QPoint(
     const QQuickPopupWindow *self,
     const QPoint *pos) {
-  return new std::optional<QPoint>(self->global2Local(*pos));
+  return [](std::optional<QPoint> given) -> QPoint * {
+    return given ? new QPoint(std::move(*given)) : nullptr;
+  }(
+      self->global2Local(
+          *pos));
 }
 
 //  void QQuickPopupWindow::parentWindowXChanged(int newX)

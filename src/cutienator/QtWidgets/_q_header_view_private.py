@@ -58,7 +58,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QHeaderViewPrivate that has a ritual and that Python
-  can call so far, 66 names in all: 'q_func', 'lastVisibleVisualIndex',
+  can call so far, 67 names in all: 'q_func', 'lastVisibleVisualIndex',
   'restoreSizeOnPrevLastSection', 'setNewLastSection',
   'maybeRestorePrevLastSectionAndStretchLast', 'sectionHandleAt',
   'setupSectionIndicator', 'updateSectionIndicator', 'updateHiddenSections',
@@ -73,7 +73,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'invalidateCachedSizeHint', 'initializeIndexMapping',
   'clearCascadingSections', 'saveCascadingSectionSize',
   'sectionIsCascadable', 'modelSectionCount', 'doDelayedResizeSections',
-  'executePostedResize', 'disconnectModel', 'clear',
+  'executePostedResize', 'disconnectModel', 'clear', 'flipSortIndicator',
   'defaultSortOrderForSection', 'cascadingResize', 'noSectionMemoryUsage',
   'switchToFlexibleModeWithSectionMemoryUsage',
   'updateCountInNoSectionItemsMode', 'createSectionItems',
@@ -84,17 +84,17 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'headerSectionPosition', 'headerVisualIndexAt',
   'setHeaderSectionResizeMode', 'headerSectionResizeMode',
   'setGlobalHeaderResizeMode', 'viewSectionSizeHint', 'adjustedVisualIndex',
-  'setScrollOffset', 'updateSectionsBeforeAfter'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QHeaderViewPrivate that Python can read are
-  attributes, 47 in all: 'headerOffset', 'orientation', 'sortIndicatorOrder',
-  'sortIndicatorSection', 'sortIndicatorShown', 'sortIndicatorClearable',
-  'visualIndices', 'logicalIndices', 'sectionSelected', 'cachedSizeHint',
-  'firstCascadingSection', 'lastCascadingSection', 'lastPos', 'firstPos',
-  'originalSize', 'section', 'target', 'firstPressed', 'pressed', 'hover',
-  'length', 'preventCursorChangeInSetOffset', 'movableSections',
-  'clickableSections', 'highlightSelected', 'stretchLastSection',
-  'cascadingResizing', 'resizeRecursionBlock', 'allowUserMoveOfSection0',
+  'setScrollOffset', 'updateSectionsBeforeAfter'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QHeaderViewPrivate that
+  Python can read are attributes, 47 in all: 'headerOffset', 'orientation',
+  'sortIndicatorOrder', 'sortIndicatorSection', 'sortIndicatorShown',
+  'sortIndicatorClearable', 'visualIndices', 'logicalIndices',
+  'sectionSelected', 'cachedSizeHint', 'firstCascadingSection',
+  'lastCascadingSection', 'lastPos', 'firstPos', 'originalSize', 'section',
+  'target', 'firstPressed', 'pressed', 'hover', 'length',
+  'preventCursorChangeInSetOffset', 'movableSections', 'clickableSections',
+  'highlightSelected', 'stretchLastSection', 'cascadingResizing',
+  'resizeRecursionBlock', 'allowUserMoveOfSection0',
   'customDefaultSectionSize', 'stretchSections', 'contentsSections',
   'defaultSectionSize', 'oldDefaultSectionSize', 'minimumSectionSize',
   'maximumSectionSize', 'lastSectionSize', 'lastSectionLogicalIdx',
@@ -116,10 +116,9 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   What has no ritual
   ------------------
 
-  5 of the 73 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 73 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 cannot be
-  called and cannot be called through the meta-object and cannot be copied; 1
-  leans on 'QAbstractItemViewPrivate.
+  called and cannot be called through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -133,9 +132,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QHeaderViewPrivate.
   - Each name of Qt's QHeaderViewPrivate that has no cute function yet,
-    '__init__', 'flipSortIndicator', 'getStyleOption', 'read',
-    'setHeaderMode', 'write', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getStyleOption', 'read', 'setHeaderMode', 'write', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHeaderViewPrivate, each a class in here as
@@ -2709,20 +2707,20 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QHeaderViewPrivate::QHeaderViewPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QHeaderViewPrivate::QHeaderViewPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qheaderviewprivate.html#QHeaderViewPrivate
     """
-    raise NotImplementedError(
-        "'QHeaderViewPrivate.__init__' has no cute function yet. Qt's "
-        "'QHeaderViewPrivate::QHeaderViewPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QHeaderViewPrivate::QHeaderViewPrivate()
+    self._noteCreation(QHeaderViewPrivate, lambda: Rituals.call(
+        'ritual_ZN18QHeaderViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3044,13 +3042,14 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
         self._valueOf(destinationParent), logicalDestination,
     )
 
+  @overload()
   @overload(QList[QPersistentModelIndex])
   @overload(
       QList[QPersistentModelIndex], QAbstractItemModel.LayoutChangeHint,
   )
   def sectionsAboutToBeChanged(
       self,
-      parents: QList[QPersistentModelIndex],
+      parents: Optional[QList[QPersistentModelIndex]] = None,
       hint: QAbstractItemModel.LayoutChangeHint = (
           QAbstractItemModel.LayoutChangeHint.NoLayoutChangeHint),
   ) -> None:
@@ -3065,10 +3064,11 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     Parameters
     ----------
 
-    parents : QList[QPersistentModelIndex]
+    parents : Optional[QList[QPersistentModelIndex]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QPersistentModelIndex]()' is then passed on.
 
     hint : QAbstractItemModel.LayoutChangeHint
       Passed on as its number. May be left out, as in Qt: it is then
@@ -3077,19 +3077,23 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  void QHeaderViewPrivate::sectionsAboutToBeChanged(const
     #      QList<QPersistentModelIndex> &parents,
     #      QAbstractItemModel::LayoutChangeHint hint)
+    if parents is None:
+      from ..QtCore import QPersistentModelIndex
+      parents = QList[QPersistentModelIndex]()
     self.uglySide.call(
         'ritual_ZN18QHeaderViewPrivate24sectionsAboutToBeChangedERK5QListI2'
         '1QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE',
         self._valueOf(parents), hint.value,
     )
 
+  @overload()
   @overload(QList[QPersistentModelIndex])
   @overload(
       QList[QPersistentModelIndex], QAbstractItemModel.LayoutChangeHint,
   )
   def sectionsChanged(
       self,
-      parents: QList[QPersistentModelIndex],
+      parents: Optional[QList[QPersistentModelIndex]] = None,
       hint: QAbstractItemModel.LayoutChangeHint = (
           QAbstractItemModel.LayoutChangeHint.NoLayoutChangeHint),
   ) -> None:
@@ -3104,10 +3108,11 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     Parameters
     ----------
 
-    parents : QList[QPersistentModelIndex]
+    parents : Optional[QList[QPersistentModelIndex]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QPersistentModelIndex]()' is then passed on.
 
     hint : QAbstractItemModel.LayoutChangeHint
       Passed on as its number. May be left out, as in Qt: it is then
@@ -3116,6 +3121,9 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  void QHeaderViewPrivate::sectionsChanged(const
     #      QList<QPersistentModelIndex> &parents,
     #      QAbstractItemModel::LayoutChangeHint hint)
+    if parents is None:
+      from ..QtCore import QPersistentModelIndex
+      parents = QList[QPersistentModelIndex]()
     self.uglySide.call(
         'ritual_ZN18QHeaderViewPrivate15sectionsChangedERK5QListI21QPersist'
         'entModelIndexEN18QAbstractItemModel16LayoutChangeHintE',
@@ -3237,6 +3245,25 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     """
     #  void QHeaderViewPrivate::clear()
     self.uglySide.call('ritual_ZN18QHeaderViewPrivate5clearEv')
+
+  @overload(int)
+  def flipSortIndicator(self, section: int) -> None:
+    """
+    Calls Qt's 'void QHeaderViewPrivate::flipSortIndicator(int section)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qheaderviewprivate.html#flipSortIndicator
+
+    Parameters
+    ----------
+
+    section : int
+      Passed on as it is.
+    """
+    #  void QHeaderViewPrivate::flipSortIndicator(int section)
+    self.uglySide.call(
+        'ritual_ZN18QHeaderViewPrivate17flipSortIndicatorEi', section,
+    )
 
   @overload(int, int)
   def cascadingResize(self, visual: int, newSize: int) -> None:
@@ -3437,20 +3464,6 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
         'ritual_ZN18QHeaderViewPrivate25updateSectionsBeforeAfterEi',
         logical,
     )
-
-  @staticmethod
-  def flipSortIndicator(*__, **_) -> Never:
-    """
-    Qt's 'void QHeaderViewPrivate::flipSortIndicator(int section)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'flipOrder'.
-    """
-    raise NotImplementedError(
-        "'QHeaderViewPrivate.flipSortIndicator' has no cute function yet. "
-        "Qt's 'void QHeaderViewPrivate::flipSortIndicator(int section)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'flipOrder'.")
 
   @staticmethod
   def getStyleOption(*__, **_) -> Never:

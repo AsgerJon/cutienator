@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from ..QtGui import QPalette
+  from ..QtGui import QFont, QPalette
   from . import QQStyleKitStyle
 
 
@@ -41,11 +41,12 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
   -----------
 
   Every function of Qt's QQStyleKitTheme that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'style',
-  'paletteForControlType', 'componentComplete', 'updateThemeFonts'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QQStyleKitTheme that Python can
-  read are attributes, 1 in all: 'm_completed'; see the section 'NAMESPACE'.
+  can call so far, 6 names in all: 'metaObject', 'style',
+  'paletteForControlType', 'fontForControlType', 'componentComplete',
+  'updateThemeFonts'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QQStyleKitTheme that Python can read are attributes, 1 in all:
+  'm_completed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +59,10 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
   What has no ritual
   ------------------
 
-  8 of the 15 functions Qt declares: 2 not a gap; 2 forbidden; 1 Qt's library
-  has no name for it, and its code in Qt's source does not compile apart from
-  its file; 1 leans on 'QQStyleKitTheme; 1 leans on 'vtable for
-  QQStyleKitFont', which Qt's source does not mark for use from outside Qt
-  and has no code for that could be taken; 1 leans on 'QQStyleKitPalette.
+  7 of the 15 functions Qt declares: 2 not a gap; 2 forbidden; 1 leans on
+  'QQStyleKitTheme; 1 leans on 'vtable for QQStyleKitFont', which Qt's source
+  does not mark for use from outside Qt and has no code for that could be
+  taken; 1 leans on 'QQStyleKitPalette.
 
   What to expect
   --------------
@@ -79,8 +79,8 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQStyleKitTheme that has no cute function yet,
-    '__init__', 'fontForControlType', 'updateThemePalettes', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'updateThemePalettes', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +187,36 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
+  @overload(int)
+  def fontForControlType(self, type: int) -> QFont:
+    """
+    Calls Qt's 'QFont
+    QQStyleKitTheme::fontForControlType(QQStyleKitExtendableControlType type)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekittheme.html#fontForControlType
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QFont
+      A new cute QFont around the copy Qt gave back. Python owns it.
+    """
+    #  QFont QQStyleKitTheme::fontForControlType(
+    #      QQStyleKitExtendableControlType type) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QQStyleKitTheme18fontForControlTypeEj', type,
+    )
+    from ..QtGui import QFont
+    return QFont._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,23 +296,6 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
     """
     #  void QQStyleKitTheme::updateThemeFonts()
     self.uglySide.call('ritual_ZN15QQStyleKitTheme16updateThemeFontsEv')
-
-  @staticmethod
-  def fontForControlType(*__, **_) -> Never:
-    """
-    Qt's 'QFont
-    QQStyleKitTheme::fontForControlType(QQStyleKitExtendableControlType type)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'scopeForType'.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitTheme.fontForControlType' has no cute function yet. "
-        "Qt's 'QFont "
-        "QQStyleKitTheme::fontForControlType(QQStyleKitExtendableControlType"
-        " type) const': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'scopeForType'.")
 
   @staticmethod
   def updateThemePalettes(*__, **_) -> Never:

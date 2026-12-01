@@ -20,6 +20,12 @@
     ],
     "ritual_ZN23QQuickStyleItemComboBox17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK23QQuickStyleItemComboBox15initStyleOptionERN4QQC220QStyleOptionComboBoxE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK23QQuickStyleItemComboBox16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

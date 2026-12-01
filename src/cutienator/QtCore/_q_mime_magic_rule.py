@@ -52,13 +52,13 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeMagicRule that has a ritual and that Python can
-  call so far, 11 names in all: 'swap', '__eq__', 'type', 'value',
-  'startPos', 'endPos', 'mask', 'isValid', 'matches', 'matchSubstring',
-  'matchString'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QMimeMagicRule that Python can read are attributes, 9
-  in all: 'm_subMatches', 'm_type', 'm_value', 'm_startPos', 'm_endPos',
-  'm_mask', 'm_pattern', 'm_number', 'm_numberMask'; see the section
-  'NAMESPACE'.
+  call so far, 12 names in all: 'swap', '__eq__', 'type', 'value',
+  'startPos', 'endPos', 'mask', 'isValid', 'matches', 'typeName',
+  'matchSubstring', 'matchString'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QMimeMagicRule that Python can read
+  are attributes, 9 in all: 'm_subMatches', 'm_type', 'm_value',
+  'm_startPos', 'm_endPos', 'm_mask', 'm_pattern', 'm_number',
+  'm_numberMask'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +69,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 a template.
+  2 of the 17 functions Qt declares: 1 a template; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -85,8 +85,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   - A function giving a QMimeMagicRule back gives a copy the ritual made for
     Python, in a new cute QMimeMagicRule.
   - Each name of Qt's QMimeMagicRule that has no cute function yet,
-    'matchNumber', 'typeName', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'matchNumber', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QMimeMagicRule, each a class in here as in
@@ -110,6 +110,33 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(Type)
+  def typeName(type: Type) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QMimeMagicRule::typeName(Type type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimemagicrule.html#typeName
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QMimeMagicRule::typeName(Type type)
+    address = Rituals.call(
+        'ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE', type.value,
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @staticmethod
   @overload(bytes, int, int, int, str, str)
@@ -681,19 +708,6 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
         "'QMimeMagicRule.matchNumber' has no cute function yet. Qt's "
         "'QMimeMagicRule::matchNumber': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def typeName(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QMimeMagicRule::typeName(Type type)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'magicRuleTypes'.
-    """
-    raise NotImplementedError(
-        "'QMimeMagicRule.typeName' has no cute function yet. Qt's "
-        "'QByteArray QMimeMagicRule::typeName(Type type)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'magicRuleTypes'.")
 
 
 #  Qt's 'QList<QMimeMagicRule>': the list of QMimeMagicRule, which

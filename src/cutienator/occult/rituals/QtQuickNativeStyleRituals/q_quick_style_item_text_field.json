@@ -19,6 +19,9 @@
     ],
     "ritual_ZN24QQuickStyleItemTextField17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_own_ZNK24QQuickStyleItemTextField16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

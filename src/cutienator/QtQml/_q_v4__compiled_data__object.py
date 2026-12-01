@@ -40,11 +40,12 @@ class Object(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::Object that has a ritual and that
-  Python can call so far, 32 names in all: 'flags', 'hasFlag', 'setFlag',
+  Python can call so far, 34 names in all: 'flags', 'hasFlag', 'setFlag',
   'setFlags', 'hasAliasAsDefaultProperty', 'setHasAliasAsDefaultProperty',
   'objectId', 'setObjectId', 'calculateSizeExcludingSignalsAndEnums',
-  'propertyTable', 'aliasTable', 'bindingTable', 'enumAt', 'signalAt',
-  'inlineComponentAt', 'inlineComponentTable', 'requiredPropertyExtraDataAt',
+  'functionOffsetTable', 'propertyTable', 'aliasTable', 'bindingTable',
+  'enumAt', 'signalAt', 'inlineComponentAt', 'namedObjectsInComponentTable',
+  'inlineComponentTable', 'requiredPropertyExtraDataAt',
   'requiredPropertyExtraDataTable', 'propertyCount', 'aliasCount',
   'enumCount', 'signalCount', 'functionCount', 'inlineComponentCount',
   'bindingsBegin', 'bindingsEnd', 'bindingCount', 'propertiesBegin',
@@ -57,33 +58,44 @@ class Object(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const quint32_le *QV4::CompiledData::Object::functionOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-  - Qt's 'const quint32_le
-    *QV4::CompiledData::Object::namedObjectsInComponentTable() const': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
   - Qt's 'EnumIterator QV4::CompiledData::Object::enumsBegin() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'EnumIterator QV4::CompiledData::Object::enumsEnd() const': gives a
-    type Python has no way to take yet.
+    an iterator of C++, 'QV4::CompiledData::Object::EnumIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
+  - Qt's 'EnumIterator QV4::CompiledData::Object::enumsEnd() const': gives an
+    iterator of C++, 'QV4::CompiledData::Object::EnumIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'SignalIterator QV4::CompiledData::Object::signalsBegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QV4::CompiledData::Object::SignalIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'SignalIterator QV4::CompiledData::Object::signalsEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QV4::CompiledData::Object::SignalIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'InlineComponentIterator
-    QV4::CompiledData::Object::inlineComponentsBegin() const': gives a type
-    Python has no way to take yet.
+    QV4::CompiledData::Object::inlineComponentsBegin() const': gives an
+    iterator of C++, 'QV4::CompiledData::Object::InlineComponentIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'InlineComponentIterator
-    QV4::CompiledData::Object::inlineComponentsEnd() const': gives a type
-    Python has no way to take yet.
+    QV4::CompiledData::Object::inlineComponentsEnd() const': gives an
+    iterator of C++, 'QV4::CompiledData::Object::InlineComponentIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'RequiredPropertyExtraDataIterator
     QV4::CompiledData::Object::requiredPropertyExtraDataBegin() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++,
+    'QV4::CompiledData::Object::RequiredPropertyExtraDataIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
   - Qt's 'RequiredPropertyExtraDataIterator
-    QV4::CompiledData::Object::requiredPropertyExtraDataEnd() const': gives a
-    type Python has no way to take yet.
+    QV4::CompiledData::Object::requiredPropertyExtraDataEnd() const': gives
+    an iterator of C++,
+    'QV4::CompiledData::Object::RequiredPropertyExtraDataIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
   - Qt's 'QV4::CompiledData::Object::~Object()': the destructor: Python
     removes its C++ QV4::CompiledData::Object by it, and has no other use for
     it.
@@ -101,9 +113,8 @@ class Object(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::CompiledData::Object back gives a copy the
     ritual made for Python, in a new cute QV4::CompiledData::Object.
   - Each name of Qt's QV4::CompiledData::Object that has no cute function
-    yet, 'enumsBegin', 'enumsEnd', 'functionOffsetTable',
-    'inlineComponentsBegin', 'inlineComponentsEnd',
-    'namedObjectsInComponentTable', 'requiredPropertyExtraDataBegin',
+    yet, 'enumsBegin', 'enumsEnd', 'inlineComponentsBegin',
+    'inlineComponentsEnd', 'requiredPropertyExtraDataBegin',
     'requiredPropertyExtraDataEnd', 'signalsBegin', 'signalsEnd', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -319,6 +330,27 @@ class Object(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV412CompiledData6Object8objectIdEv',
     )
 
+  def functionOffsetTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Object::functionOffsetTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-object.html#functionOffsetTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Object::functionOffsetTable()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData6Object19functionOffsetTableEv',
+    )
+
   def propertyTable(self) -> Optional[QV4.CompiledData.Property]:
     """
     Calls Qt's 'const Property *QV4::CompiledData::Object::propertyTable()
@@ -468,6 +500,28 @@ class Object(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV412CompiledData6Object17inlineComponentAtEi', idx,
     )
     return QV4.CompiledData.InlineComponent._cuteAt(address)
+
+  def namedObjectsInComponentTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Object::namedObjectsInComponentTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-object.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le
+    #      *QV4::CompiledData::Object::namedObjectsInComponentTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData6Object28namedObjectsInComponentTableE'
+        'v',
+    )
 
   def inlineComponentTable(
       self,
@@ -979,123 +1033,135 @@ class Object(CuteMixin, metaclass=MetaCute):
   def enumsBegin(*__, **_) -> Never:
     """
     Qt's 'EnumIterator QV4::CompiledData::Object::enumsBegin() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QV4::CompiledData::Object::EnumIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.enumsBegin' has no cute function yet. "
         "Qt's 'EnumIterator QV4::CompiledData::Object::enumsBegin() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, "
+        "'QV4::CompiledData::Object::EnumIterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def enumsEnd(*__, **_) -> Never:
     """
-    Qt's 'EnumIterator QV4::CompiledData::Object::enumsEnd() const': gives a
-    type Python has no way to take yet.
+    Qt's 'EnumIterator QV4::CompiledData::Object::enumsEnd() const': gives an
+    iterator of C++, 'QV4::CompiledData::Object::EnumIterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.enumsEnd' has no cute function yet. Qt's "
         "'EnumIterator QV4::CompiledData::Object::enumsEnd() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def functionOffsetTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Object::functionOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Object.functionOffsetTable' has no cute function "
-        "yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Object::functionOffsetTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")
+        "an iterator of C++, 'QV4::CompiledData::Object::EnumIterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def inlineComponentsBegin(*__, **_) -> Never:
     """
     Qt's 'InlineComponentIterator
-    QV4::CompiledData::Object::inlineComponentsBegin() const': gives a type
-    Python has no way to take yet.
+    QV4::CompiledData::Object::inlineComponentsBegin() const': gives an
+    iterator of C++, 'QV4::CompiledData::Object::InlineComponentIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.inlineComponentsBegin' has no cute "
         "function yet. Qt's 'InlineComponentIterator "
-        "QV4::CompiledData::Object::inlineComponentsBegin() const': gives a "
-        "type Python has no way to take yet.")
+        "QV4::CompiledData::Object::inlineComponentsBegin() const': gives "
+        "an iterator of C++, "
+        "'QV4::CompiledData::Object::InlineComponentIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def inlineComponentsEnd(*__, **_) -> Never:
     """
     Qt's 'InlineComponentIterator
-    QV4::CompiledData::Object::inlineComponentsEnd() const': gives a type
-    Python has no way to take yet.
+    QV4::CompiledData::Object::inlineComponentsEnd() const': gives an
+    iterator of C++, 'QV4::CompiledData::Object::InlineComponentIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.inlineComponentsEnd' has no cute function "
         "yet. Qt's 'InlineComponentIterator "
-        "QV4::CompiledData::Object::inlineComponentsEnd() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def namedObjectsInComponentTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le
-    *QV4::CompiledData::Object::namedObjectsInComponentTable() const': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Object.namedObjectsInComponentTable' has no cute "
-        "function yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Object::namedObjectsInComponentTable() const': "
-        "gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', "
-        "which has no cute class yet.")
+        "QV4::CompiledData::Object::inlineComponentsEnd() const': gives an "
+        "iterator of C++, "
+        "'QV4::CompiledData::Object::InlineComponentIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def requiredPropertyExtraDataBegin(*__, **_) -> Never:
     """
     Qt's 'RequiredPropertyExtraDataIterator
     QV4::CompiledData::Object::requiredPropertyExtraDataBegin() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++,
+    'QV4::CompiledData::Object::RequiredPropertyExtraDataIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.requiredPropertyExtraDataBegin' has no "
         "cute function yet. Qt's 'RequiredPropertyExtraDataIterator "
         "QV4::CompiledData::Object::requiredPropertyExtraDataBegin() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QV4::CompiledData::Object::RequiredPropertyExtraDataIterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def requiredPropertyExtraDataEnd(*__, **_) -> Never:
     """
     Qt's 'RequiredPropertyExtraDataIterator
-    QV4::CompiledData::Object::requiredPropertyExtraDataEnd() const': gives a
-    type Python has no way to take yet.
+    QV4::CompiledData::Object::requiredPropertyExtraDataEnd() const': gives
+    an iterator of C++,
+    'QV4::CompiledData::Object::RequiredPropertyExtraDataIterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.requiredPropertyExtraDataEnd' has no cute "
         "function yet. Qt's 'RequiredPropertyExtraDataIterator "
         "QV4::CompiledData::Object::requiredPropertyExtraDataEnd() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, "
+        "'QV4::CompiledData::Object::RequiredPropertyExtraDataIterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def signalsBegin(*__, **_) -> Never:
     """
     Qt's 'SignalIterator QV4::CompiledData::Object::signalsBegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QV4::CompiledData::Object::SignalIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.signalsBegin' has no cute function yet. "
         "Qt's 'SignalIterator QV4::CompiledData::Object::signalsBegin() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QV4::CompiledData::Object::SignalIterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def signalsEnd(*__, **_) -> Never:
     """
     Qt's 'SignalIterator QV4::CompiledData::Object::signalsEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QV4::CompiledData::Object::SignalIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.Object.signalsEnd' has no cute function yet. "
         "Qt's 'SignalIterator QV4::CompiledData::Object::signalsEnd() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QV4::CompiledData::Object::SignalIterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")

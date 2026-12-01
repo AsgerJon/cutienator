@@ -210,6 +210,20 @@ class QDeclarativeGeoMap(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoMap'
+  #  The signals Qt declares in QDeclarativeGeoMap, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'pluginChanged', 'zoomLevelChanged', 'centerChanged',
+      'activeMapTypeChanged', 'supportedMapTypesChanged',
+      'minimumZoomLevelChanged', 'maximumZoomLevelChanged',
+      'mapItemsChanged', 'errorChanged', 'copyrightLinkActivated',
+      'copyrightsVisibleChanged', 'colorChanged', 'bearingChanged',
+      'tiltChanged', 'fieldOfViewChanged', 'minimumTiltChanged',
+      'maximumTiltChanged', 'minimumFieldOfViewChanged',
+      'maximumFieldOfViewChanged', 'copyrightsImageChanged',
+      'copyrightsChanged', 'mapReadyChanged', 'visibleAreaChanged',
+      'visibleRegionChanged',
+  )
 
   #  A C++ QDeclarativeGeoMap Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -2388,8 +2402,12 @@ class QDeclarativeGeoMap(QQuickItem):
     address = self.uglySide.call('ritual_ZN18QDeclarativeGeoMap8mapItemsEv')
     return QList[QObject]._cuteOwning(address)
 
+  @overload()
   @overload(QList[QVariant])
-  def fitViewportToMapItems(self, items: QList[QVariant]) -> None:
+  def fitViewportToMapItems(
+      self,
+      items: Optional[QList[QVariant]] = None,
+  ) -> None:
     """
     Calls Qt's 'void QDeclarativeGeoMap::fitViewportToMapItems(const
     QVariantList &items)'.
@@ -2400,13 +2418,17 @@ class QDeclarativeGeoMap(QQuickItem):
     Parameters
     ----------
 
-    items : QList[QVariant]
+    items : Optional[QList[QVariant]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QVariant]()' is then passed on.
     """
     #  void QDeclarativeGeoMap::fitViewportToMapItems(const QVariantList
     #      &items)
+    if items is None:
+      from ..QtCore import QVariant
+      items = QList[QVariant]()
     self.uglySide.call(
         'ritual_ZN18QDeclarativeGeoMap21fitViewportToMapItemsERK5QListI8QVa'
         'riantE',

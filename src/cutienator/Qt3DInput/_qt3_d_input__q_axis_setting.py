@@ -134,6 +134,9 @@ class QAxisSetting(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAxisSetting'
+  #  The signals Qt declares in Qt3DInput::QAxisSetting, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('deadZoneRadiusChanged', 'axesChanged', 'smoothChanged')
 
   #  A C++ Qt3DInput::QAxisSetting Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

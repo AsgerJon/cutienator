@@ -170,6 +170,14 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractBarSeriesPrivate'
+  #  The signals Qt declares in QAbstractBarSeriesPrivate, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'clicked', 'pressed', 'released', 'doubleClicked', 'updatedBars',
+      'updatedLayout', 'restructuredBars', 'labelsVisibleChanged',
+      'visibleChanged', 'setValueChanged', 'setValueAdded',
+      'setValueRemoved',
+  )
 
   #  Fallback Variables
 

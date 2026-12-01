@@ -162,6 +162,15 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DBarsWidgetItem'
+  #  The signals Qt declares in Q3DBarsWidgetItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'multiSeriesUniformChanged', 'barThicknessChanged',
+      'barSpacingChanged', 'barSpacingRelativeChanged',
+      'barSeriesMarginChanged', 'rowAxisChanged', 'columnAxisChanged',
+      'valueAxisChanged', 'primarySeriesChanged', 'selectedSeriesChanged',
+      'floorLevelChanged', 'sliceImageChanged',
+  )
 
   #  A C++ Q3DBarsWidgetItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

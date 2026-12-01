@@ -48,11 +48,12 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   -----------
 
   Every function of Qt's QWindowsFileSystemWatcherEngine that has a ritual
-  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'driveLockForRemoval', 'driveLockForRemovalFailed', 'driveRemoved'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWindowsFileSystemWatcherEngine that Python can read are attributes, 1 in
-  all: 'threads'; see the section 'NAMESPACE'.
+  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'addPaths', 'removePaths', 'driveLockForRemoval',
+  'driveLockForRemovalFailed', 'driveRemoved'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's
+  QWindowsFileSystemWatcherEngine that Python can read are attributes, 2 in
+  all: 'threads', 'm_driveListener'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,15 +66,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     'QWindowsFileSystemWatcherEngine::~QWindowsFileSystemWatcherEngine()':
     the destructor: Python never removes a C++
     QWindowsFileSystemWatcherEngine.
-  - Qt's 'QStringList QWindowsFileSystemWatcherEngine::addPaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'QStringList QWindowsFileSystemWatcherEngine::removePaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'reads the data member QWindowsRemovableDriveListener *
-    QWindowsFileSystemWatcherEngine::m_driveListener': gives
-    'QWindowsRemovableDriveListener', which has no cute class yet.
+  - Qt's 'writes the data member QWindowsRemovableDriveListener *
+    QWindowsFileSystemWatcherEngine::m_driveListener': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -116,7 +111,7 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     No function of Qt's QWindowsFileSystemWatcherEngine::Handle yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QWindowsFileSystemWatcherEngine::Handle that Python can read are
-    attributes, 1 in all: 'flags'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'handle', 'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -125,9 +120,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       destructor: Python removes its C++
       QWindowsFileSystemWatcherEngine::Handle by it, and has no other use for
       it.
-    - Qt's 'reads the data member Qt::HANDLE
-      QWindowsFileSystemWatcherEngine::Handle::handle': gives 'void', which
-      has no cute class yet.
+    - Qt's 'writes the data member Qt::HANDLE
+      QWindowsFileSystemWatcherEngine::Handle::handle': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -174,6 +169,7 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     #  itself, so a change made through it changes this object, as in C++.
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
+    handle = Field()
     flags = Field()
 
     #  Virtual Variables
@@ -181,6 +177,18 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @handle.GET
+    def _getHandle(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'Qt::HANDLE
+      QWindowsFileSystemWatcherEngine::Handle::handle'.
+      """
+      #  reads the data member Qt::HANDLE
+      #      QWindowsFileSystemWatcherEngine::Handle::handle
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine6Handle6handle',
+      )
 
     @flags.GET
     def _getFlags(self) -> int:
@@ -791,6 +799,11 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindowsFileSystemWatcherEngine'
+  #  The signals Qt declares in QWindowsFileSystemWatcherEngine, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'driveLockForRemoval', 'driveLockForRemovalFailed', 'driveRemoved',
+  )
 
   #  A C++ QWindowsFileSystemWatcherEngine Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -808,6 +821,7 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   threads = Field()
+  m_driveListener = Field()
 
   #  Virtual Variables
 
@@ -831,6 +845,18 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     )
     from . import QWindowsFileSystemWatcherEngineThread
     return QList[QWindowsFileSystemWatcherEngineThread]._cuteInside(address, self)
+
+  @m_driveListener.GET
+  def _getM_driveListener(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QWindowsRemovableDriveListener *
+    QWindowsFileSystemWatcherEngine::m_driveListener'.
+    """
+    #  reads the data member QWindowsRemovableDriveListener *
+    #      QWindowsFileSystemWatcherEngine::m_driveListener
+    return self.uglySide.call(
+        'ritual_get_31QWindowsFileSystemWatcherEngine15m_driveListener',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -937,6 +963,103 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def addPaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QWindowsFileSystemWatcherEngine::addPaths(const
+    QStringList &paths, QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsfilesystemwatcherengine.html#addPaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QWindowsFileSystemWatcherEngine::addPaths(const
+    #      QStringList &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QListI7QStr'
+        'ingEPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
+
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def removePaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList
+    QWindowsFileSystemWatcherEngine::removePaths(const QStringList &paths,
+    QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsfilesystemwatcherengine.html#removePaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QWindowsFileSystemWatcherEngine::removePaths(const
+    #      QStringList &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7'
+        'QStringEPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
 
   @overload(str)
   def driveLockForRemoval(self, a0: str) -> None:

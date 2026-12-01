@@ -86,11 +86,11 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   What has no ritual
   ------------------
 
-  3 of the 24 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
+  3 of the 24 functions Qt declares: 2 leans on
   'qRegisterNormalizedMetaType_QRemoteObjectPackets__QRO_(QByteArray
   const&)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken; 1 leans on 'QRemoteObjectPackets.
+  no code for that could be taken; 1 Qt's library has no name for it, and its
+  code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -152,17 +152,18 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QRemoteObjectPackets::QDataStreamCodec::QDataStreamCodec()': leans
-    on 'QRemoteObjectPackets::encodeVariant(QVariant const&)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    on 'qRegisterNormalizedMetaType_QRemoteObjectPackets__QRO_(QByteArray
+    const&)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QRemoteObjectPackets.QDataStreamCodec.__init__' has no cute "
         "function yet. Qt's "
         "'QRemoteObjectPackets::QDataStreamCodec::QDataStreamCodec()': "
-        "leans on 'QRemoteObjectPackets::encodeVariant(QVariant const&)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "leans on "
+        "'qRegisterNormalizedMetaType_QRemoteObjectPackets__QRO_(QByteArray "
+        "const&)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -780,7 +781,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     QRemoteObjectPackets::QDataStreamCodec::serializeDefinition(QDataStream
     &a0, const QRemoteObjectSourceBase *a1)': Qt's library has no name for
     it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'isSequentialGadgetType'.
+    of undeclared identifier 'recurseForGadgets'.
     """
     raise NotImplementedError(
         "'QRemoteObjectPackets.QDataStreamCodec.serializeDefinition' has no "
@@ -788,5 +789,4 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
         "QRemoteObjectPackets::QDataStreamCodec::serializeDefinition(QDataSt"
         "ream &a0, const QRemoteObjectSourceBase *a1)': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'isSequentialGadgetType'.")
+        "from its file: use of undeclared identifier 'recurseForGadgets'.")

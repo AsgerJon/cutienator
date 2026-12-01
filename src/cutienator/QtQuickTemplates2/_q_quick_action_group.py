@@ -48,12 +48,12 @@ class QQuickActionGroup(QObject):
   -----------
 
   Every function of Qt's QQuickActionGroup that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr',
+  can call so far, 17 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'checkedAction', 'setCheckedAction',
   'isExclusive', 'setExclusive', 'isEnabled', 'setEnabled', 'addAction',
   'removeAction', 'checkedActionChanged', 'actionsChanged',
-  'exclusiveChanged', 'enabledChanged', 'triggered'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'exclusiveChanged', 'enabledChanged', 'triggered', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,9 @@ class QQuickActionGroup(QObject):
     never removes a C++ QQuickActionGroup.
   - Qt's 'QQmlListProperty<QQuickAction> QQuickActionGroup::actions()': gives
     a type Python has no way to take yet.
-  - Qt's 'QQuickActionGroupPrivate *QQuickActionGroup::d_func()': gives
-    'QQuickActionGroupPrivate', which has no cute class yet.
   - Qt's 'const QQuickActionGroupPrivate *QQuickActionGroup::d_func() const':
-    gives 'QQuickActionGroupPrivate', which has no cute class yet.
+    takes in Python what 'QQuickActionGroupPrivate
+    *QQuickActionGroup::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -187,6 +186,12 @@ class QQuickActionGroup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickActionGroup'
+  #  The signals Qt declares in QQuickActionGroup, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'checkedActionChanged', 'actionsChanged', 'exclusiveChanged',
+      'enabledChanged', 'triggered',
+  )
 
   #  A C++ QQuickActionGroup Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -488,6 +493,22 @@ class QQuickActionGroup(QObject):
         'ritual_ZN17QQuickActionGroup9triggeredEP12QQuickAction',
         self._addressOf(action),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickActionGroupPrivate *QQuickActionGroup::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickactiongroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickActionGroupPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickActionGroupPrivate *QQuickActionGroup::d_func()
+    return self.uglySide.call('ritual_ZN17QQuickActionGroup6d_funcEv')
 
   @staticmethod
   def actions(*__, **_) -> Never:

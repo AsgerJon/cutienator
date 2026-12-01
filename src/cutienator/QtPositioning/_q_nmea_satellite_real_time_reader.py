@@ -15,10 +15,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QNmeaSatelliteReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QNmeaSatelliteInfoSourcePrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QNmeaSatelliteInfoSourcePrivate = WAIT['QNmeaSatelliteInfoSourcePrivate']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
@@ -39,9 +55,8 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
   -----------
 
   Every function of Qt's QNmeaSatelliteRealTimeReader that has a ritual and
-  that Python can call so far, 1 name in all: 'readAvailableData'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 1 name in all: 'readAvailableData'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,12 +64,6 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
   - Qt's 'QNmeaSatelliteRealTimeReader::~QNmeaSatelliteRealTimeReader()': the
     destructor: Python removes its C++ QNmeaSatelliteRealTimeReader by it,
     and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 4 functions Qt declares: 2 leans on
-  'QNmeaSatelliteInfoSourcePrivate.
 
   What to expect
   --------------
@@ -68,9 +77,6 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
     is as in C++.
   - A function giving a QNmeaSatelliteRealTimeReader back gives a copy the
     ritual made for Python, in a new cute QNmeaSatelliteRealTimeReader.
-  - Each name of Qt's QNmeaSatelliteRealTimeReader that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,6 +90,13 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNmeaSatelliteRealTimeReader'
+
+  #  What C++ makes a QNmeaSatelliteRealTimeReader of, unasked, where a
+  #  QNmeaSatelliteRealTimeReader is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QNmeaSatelliteRealTimeReader is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QNmeaSatelliteInfoSourcePrivate',)
 
   #  A C++ QNmeaSatelliteRealTimeReader Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -119,37 +132,75 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNmeaSatelliteRealTimeReader:
+    """
+    Gives a new QNmeaSatelliteRealTimeReader made by Qt's copy constructor: a
+    C++ QNmeaSatelliteRealTimeReader of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QNmeaSatelliteRealTimeReader(self)
+
+  def __deepcopy__(self, memo: dict) -> QNmeaSatelliteRealTimeReader:
+    """As '__copy__': C++ copies a QNmeaSatelliteRealTimeReader whole."""
+    return QNmeaSatelliteRealTimeReader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QNmeaSatelliteInfoSourcePrivate)
+  @overload(NoneType)
+  def __init__(
+      self,
+      sourcePrivate: Optional[QNmeaSatelliteInfoSourcePrivate],
+  ) -> None:
     """
-    - Qt's 'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(
-      QNmeaSatelliteInfoSourcePrivate *sourcePrivate)': leans on
-      'QNmeaSatelliteInfoSourcePrivate::processNmeaData(
-      QNmeaSatelliteInfoUpdate&)', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
-    - Qt's 'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const
-      QNmeaSatelliteRealTimeReader &other)': leans on
-      'QNmeaSatelliteInfoSourcePrivate::processNmeaData(
-      QNmeaSatelliteInfoUpdate&)', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(
+    QNmeaSatelliteInfoSourcePrivate *sourcePrivate)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeasatelliterealtimereader.html
+
+    Parameters
+    ----------
+
+    sourcePrivate : Optional[QNmeaSatelliteInfoSourcePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QNmeaSatelliteRealTimeReader.__init__' has no cute function yet. "
-        "Qt's "
-        "'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(QNmeaSa"
-        "telliteInfoSourcePrivate *sourcePrivate)': leans on "
-        "'QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInf"
-        "oUpdate&)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken. Qt's "
-        "'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const "
-        "QNmeaSatelliteRealTimeReader &other)': leans on "
-        "'QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInf"
-        "oUpdate&)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
+    #  QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(
+    #      QNmeaSatelliteInfoSourcePrivate *sourcePrivate)
+    self._noteCreation(QNmeaSatelliteRealTimeReader, lambda: Rituals.call(
+        'ritual_ZN28QNmeaSatelliteRealTimeReaderC1EP31QNmeaSatelliteInfoSou'
+        'rcePrivate',
+        self._addressOf(sourcePrivate),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNmeaSatelliteRealTimeReader) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const
+    QNmeaSatelliteRealTimeReader &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeasatelliterealtimereader.html
+
+    Parameters
+    ----------
+
+    other : QNmeaSatelliteRealTimeReader
+      Passed on as a value: Qt reads the C++ QNmeaSatelliteRealTimeReader,
+      which stays Python's own.
+    """
+    #  QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const
+    #      QNmeaSatelliteRealTimeReader &other)
+    self._noteCreation(QNmeaSatelliteRealTimeReader, lambda: Rituals.call(
+        'ritual_ZN28QNmeaSatelliteRealTimeReaderC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +230,8 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
     https://doc.qt.io/qt-6/qnmeasatelliterealtimereader.html
     """
     #  void QNmeaSatelliteRealTimeReader::readAvailableData()
-    self.uglySide.call(
-        'ritual_ZN28QNmeaSatelliteRealTimeReader17readAvailableDataEv',
-    )
+    ritual = 'ritual_ZN28QNmeaSatelliteRealTimeReader17readAvailableDataEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QNmeaSatelliteRealTimeReader17readAvailableDataEv')
+    self.uglySide.call(ritual)

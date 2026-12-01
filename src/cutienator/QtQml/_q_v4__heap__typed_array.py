@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,9 +49,8 @@ class TypedArray(QV4.Heap.Object, QV4.Heap.TypedArrayData):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  2 of the 3 functions Qt declares: 1 forbidden; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -64,9 +63,6 @@ class TypedArray(QV4.Heap.Object, QV4.Heap.TypedArrayData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::TypedArray.
-  - Each name of Qt's QV4::Heap::TypedArray that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,19 +148,6 @@ class TypedArray(QV4.Heap.Object, QV4.Heap.TypedArrayData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::TypedArray::TypedArray()': the compiler refuses its
-    ritual as it would be written here: call to deleted function 'operator
-    new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.TypedArray.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::TypedArray::TypedArray()': the compiler refuses its "
-        "ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

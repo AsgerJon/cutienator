@@ -143,6 +143,9 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformVideoFrameInput'
+  #  The signals Qt declares in QPlatformVideoFrameInput, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('encoderUpdated',)
 
   #  What C++ makes a QPlatformVideoFrameInput of, unasked, where a
   #  QPlatformVideoFrameInput is taken: the one argument of each constructor

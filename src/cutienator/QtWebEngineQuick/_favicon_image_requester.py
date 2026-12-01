@@ -60,12 +60,15 @@ class FaviconImageRequester(QObject):
     Qt's own inner workings.
   - Qt's 'int FaviconImageRequester::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'QPointer<QQuickWebEngineView>
+    FaviconImageRequester::getNextViewForProcessing()': gives a type Python
+    has no way to take yet.
 
   What has no ritual
   ------------------
 
-  8 of the 13 functions Qt declares: 3 leans on 'FaviconImageRequester; 2 not
-  a gap; 2 Qt's library has no name for it, and its code in Qt's source does
+  7 of the 13 functions Qt declares: 3 leans on 'FaviconImageRequester; 2 not
+  a gap; 1 Qt's library has no name for it, and its code in Qt's source does
   not compile apart from its file; 1 leans on 'vtable for
   FaviconImageRequester', which Qt's source does not mark for use from
   outside Qt and has no code for that could be taken.
@@ -101,6 +104,9 @@ class FaviconImageRequester(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'FaviconImageRequester'
+  #  The signals Qt declares in FaviconImageRequester, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('done',)
 
   #  Fallback Variables
 
@@ -324,17 +330,14 @@ class FaviconImageRequester(QObject):
   def getNextViewForProcessing(*__, **_) -> Never:
     """
     Qt's 'QPointer<QQuickWebEngineView>
-    FaviconImageRequester::getNextViewForProcessing()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuickWebEngineView'.
+    FaviconImageRequester::getNextViewForProcessing()': gives a type Python
+    has no way to take yet.
     """
     raise NotImplementedError(
         "'FaviconImageRequester.getNextViewForProcessing' has no cute "
         "function yet. Qt's 'QPointer<QQuickWebEngineView> "
-        "FaviconImageRequester::getNextViewForProcessing()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QQuickWebEngineView'.")
+        "FaviconImageRequester::getNextViewForProcessing()': gives a type "
+        "Python has no way to take yet.")
 
   @staticmethod
   def requestFaviconFromDatabase(*__, **_) -> Never:
@@ -342,7 +345,7 @@ class FaviconImageRequester(QObject):
     Qt's 'void FaviconImageRequester::requestFaviconFromDatabase(
     QPointer<QQuickWebEngineView> view)': Qt's library has no name for it,
     and its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QQuickWebEngineView'.
+    access into incomplete type 'QQuickWebEngineViewPrivate'.
     """
     raise NotImplementedError(
         "'FaviconImageRequester.requestFaviconFromDatabase' has no cute "
@@ -350,7 +353,7 @@ class FaviconImageRequester(QObject):
         "FaviconImageRequester::requestFaviconFromDatabase(QPointer<QQuickWe"
         "bEngineView> view)': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QQuickWebEngineView'.")
+        "into incomplete type 'QQuickWebEngineViewPrivate'.")
 
   @staticmethod
   def start(*__, **_) -> Never:

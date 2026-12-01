@@ -138,6 +138,15 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     Mauve = Kee[int](18)
     Taupe = Kee[int](19)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickUniversalStyle::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class SystemColor(CuteNum):
     """
     The enum 'QQuickUniversalStyle::SystemColor' of Qt, with the 24 names Qt
@@ -279,6 +288,12 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickUniversalStyle'
+  #  The signals Qt declares in QQuickUniversalStyle, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'themeChanged', 'accentChanged', 'foregroundChanged',
+      'backgroundChanged', 'paletteChanged',
+  )
 
   #  Fallback Variables
 

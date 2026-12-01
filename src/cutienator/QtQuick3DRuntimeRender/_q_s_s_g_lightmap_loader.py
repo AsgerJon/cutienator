@@ -15,12 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
@@ -32,7 +33,8 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGLightmapLoader yet. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QSSGLightmapLoader that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +65,9 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     *QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice> stream,
     const QSSGRenderTextureFormat &format, const QString &key)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'reads the data member struct QSSGLightmapIOPrivate *
-    QSSGLightmapLoader::d': gives 'struct QSSGLightmapIOPrivate', which has
-    no cute class yet.
+  - Qt's 'writes the data member struct QSSGLightmapIOPrivate *
+    QSSGLightmapLoader::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -106,12 +108,28 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGLightmapLoader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct QSSGLightmapIOPrivate *
+    QSSGLightmapLoader::d'.
+    """
+    #  reads the data member struct QSSGLightmapIOPrivate *
+    #      QSSGLightmapLoader::d
+    return self.uglySide.call('ritual_get_18QSSGLightmapLoader1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

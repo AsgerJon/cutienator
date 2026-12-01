@@ -16,16 +16,17 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList, QObject
 from ..QtQml import QQmlIncubator
 from . import QQmlDelegateModel, QQmlInstanceModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QByteArray, QMetaObject
   from ..QtCore import QModelIndex, QTypeRevision, QVariant
@@ -61,7 +62,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   -----------
 
   Every function of Qt's QQmlTableInstanceModel that has a ritual and that
-  Python can call so far, 44 names in all: 'metaObject', 'tr',
+  Python can call so far, 45 names in all: 'metaObject', 'tr',
   'useImportVersion', 'count', 'rows', 'columns', 'isValid', 'canFetchMore',
   'fetchMore', 'model', 'setModel', 'delegate', 'setDelegate',
   'delegateModelAccess', 'setDelegateModelAccess', 'abstractItemModel',
@@ -71,7 +72,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   'setRequiredProperty', 'variantValue', 'setWatchedRoles', 'indexOf',
   'getModelItem', 'modelChanged', 'resolveDelegate', 'incubateModelItem',
   'incubatorStatusChanged', 'deleteIncubationTaskLater',
-  'deleteAllFinishedIncubationTasks', 'resolveModelItem',
+  'deleteAllFinishedIncubationTasks', 'resolveModelItem', 'destroyModelItem',
   'dataChangedCallback', 'modelAboutToBeResetCallback', 'forceSetModel',
   'isDoneIncubating', 'deleteModelItemLater'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QQmlTableInstanceModel that
@@ -88,10 +89,6 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlTableInstanceModel::~QQmlTableInstanceModel()': the destructor:
     Python never removes a C++ QQmlTableInstanceModel.
-  - Qt's 'void QQmlTableInstanceModel::destroyModelItem(QQmlDelegateModelItem
-    *modelItem, DestructionMode mode)': names the enum
-    'QQmlTableInstanceModel::DestructionMode', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -112,10 +109,19 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   - Qt tells when it has removed the C++ QQmlTableInstanceModel. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlTableInstanceModel that has no cute function yet,
-    'destroyModelItem', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlTableInstanceModel, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class DestructionMode(CuteNum):
+    """
+    The enum 'QQmlTableInstanceModel::DestructionMode' of Qt, with the 2
+    names Qt gives in it.
+    """
+
+    Deferred = Kee[int](0)
+    Immediate = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +235,9 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTableInstanceModel'
+  #  The signals Qt declares in QQmlTableInstanceModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('modelChanged',)
 
   #  What C++ makes a QQmlTableInstanceModel of, unasked, where a
   #  QQmlTableInstanceModel is taken: the one argument of each constructor Qt
@@ -1479,6 +1488,39 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     from . import QQmlDelegateModelItem
     return QQmlDelegateModelItem._cuteAt(address)
 
+  @overload(QQmlDelegateModelItem, DestructionMode)
+  @overload(NoneType, DestructionMode)
+  def destroyModelItem(
+      self,
+      modelItem: Optional[QQmlDelegateModelItem],
+      mode: DestructionMode,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlTableInstanceModel::destroyModelItem(QQmlDelegateModelItem
+    *modelItem, DestructionMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltableinstancemodel.html#destroyModelItem
+
+    Parameters
+    ----------
+
+    modelItem : Optional[QQmlDelegateModelItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mode : DestructionMode
+      Passed on as its number.
+    """
+    #  void QQmlTableInstanceModel::destroyModelItem(QQmlDelegateModelItem
+    #      *modelItem, DestructionMode mode)
+    self.uglySide.call(
+        'ritual_ZN22QQmlTableInstanceModel16destroyModelItemEP21QQmlDelegat'
+        'eModelItemNS_15DestructionModeE',
+        self._addressOf(modelItem), mode.value,
+    )
+
   @overload(QModelIndex, QModelIndex, QList[int])
   def dataChangedCallback(
       self,
@@ -1550,19 +1592,3 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
         'ritual_ZN22QQmlTableInstanceModel13forceSetModelERK8QVariant',
         self._valueOf(model),
     )
-
-  @staticmethod
-  def destroyModelItem(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTableInstanceModel::destroyModelItem(QQmlDelegateModelItem
-    *modelItem, DestructionMode mode)': names the enum
-    'QQmlTableInstanceModel::DestructionMode', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QQmlTableInstanceModel.destroyModelItem' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlTableInstanceModel::destroyModelItem(QQmlDelegateModelItem "
-        "*modelItem, DestructionMode mode)': names the enum "
-        "'QQmlTableInstanceModel::DestructionMode', whose class cannot be "
-        "named here.")

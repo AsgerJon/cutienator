@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtLottie/6.12.0/QtLottie/private/qlottietextlayer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QLottieTextLayer8CharInfoC1Ev": ["address"],
+    "ritual_get_16QLottieTextLayer8CharInfo12advanceWidth": [
+      "double", "address"
+    ],
+    "ritual_set_16QLottieTextLayer8CharInfo12advanceWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QLottieTextLayer8CharInfo9glyphPath": [
+      "address", "address"
+    ],
+    "ritual_set_16QLottieTextLayer8CharInfo9glyphPath": [
+      "nothing", "address", "address"
+    ]
+  }
+}

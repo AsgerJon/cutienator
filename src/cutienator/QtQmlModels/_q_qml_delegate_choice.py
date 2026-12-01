@@ -142,6 +142,12 @@ class QQmlDelegateChoice(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDelegateChoice'
+  #  The signals Qt declares in QQmlDelegateChoice, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'roleValueChanged', 'rowChanged', 'indexChanged', 'columnChanged',
+      'delegateChanged', 'changed',
+  )
 
   #  The functions Qt calls itself that QQmlDelegateChoice is the first to
   #  declare. A class of a program built on it can write one anew, and Qt

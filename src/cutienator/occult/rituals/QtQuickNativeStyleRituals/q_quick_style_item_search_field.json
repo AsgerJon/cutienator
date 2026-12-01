@@ -19,6 +19,15 @@
     ],
     "ritual_ZN26QQuickStyleItemSearchField17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_get_26QQuickStyleItemSearchField12m_subControl": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickStyleItemSearchField12m_subControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK26QQuickStyleItemSearchField16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

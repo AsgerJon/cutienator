@@ -121,6 +121,15 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     RemoteRequestFrame = Kee[int](3)
     InvalidFrame = Kee[int](4)
 
+  class Version(CuteNum):
+    """
+    The enum 'QCanBusFrame::Version' of Qt, with the 3 names Qt gives in it.
+    """
+
+    Qt_5_8 = Kee[int](0)
+    Qt_5_9 = Kee[int](1)
+    Qt_5_10 = Kee[int](2)
+
   #  The classes Qt writes inside QCanBusFrame, each a class in here as in
   #  C++.
 

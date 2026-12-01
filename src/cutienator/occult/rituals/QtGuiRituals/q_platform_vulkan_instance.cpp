@@ -32,7 +32,7 @@ typedef void (*CuteQPlatformVulkanInstanceCall1)(const void *, int *);
 typedef bool (*CuteQPlatformVulkanInstanceCall2)(const void *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-typedef void (*CuteQPlatformVulkanInstanceCall3)(const void *, QWindow *, int *);
+typedef bool (*CuteQPlatformVulkanInstanceCall3)(const void *, VkPhysicalDevice, uint32_t, QWindow *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
 typedef void (*CuteQPlatformVulkanInstanceCall4)(const void *, QWindow *, int *);
@@ -43,10 +43,13 @@ typedef void (*CuteQPlatformVulkanInstanceCall5)(const void *, QWindow *, int *)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
 typedef void (*CuteQPlatformVulkanInstanceCall6)(const void *, QWindow *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
+#if QT_CONFIG(vulkan) || defined(Q_QDOC)
+typedef void (*CuteQPlatformVulkanInstanceCall7)(const void *, QWindow *, int *);
+#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 class CuteQPlatformVulkanInstance : public QPlatformVulkanInstance {
 public:
   using QPlatformVulkanInstance::QPlatformVulkanInstance;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -68,26 +71,32 @@ public:
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance22presentAboutToBeQueuedEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance13presentQueuedEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance22presentAboutToBeQueuedEP7QWindow")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance10beginFrameEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance13presentQueuedEP7QWindow")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance8endFrameEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance10beginFrameEP7QWindow")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
+#if QT_CONFIG(vulkan) || defined(Q_QDOC)
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance8endFrameEP7QWindow")) {
+      taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -103,7 +112,7 @@ public:
       const QVersionNumber * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVersionNumber();
   }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 
@@ -128,16 +137,33 @@ public:
       bool given = call(this, &handled);
       if (handled) return given;
     }
-    return {};
+    return bool();
+  }
+#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
+
+#if QT_CONFIG(vulkan) || defined(Q_QDOC)
+  //  bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+  //      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+  bool supportsPresent(
+      VkPhysicalDevice physicalDevice,
+      uint32_t queueFamilyIndex,
+      QWindow *window) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQPlatformVulkanInstanceCall3 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall3>(taken[3]);
+      bool given = call(this, physicalDevice, queueFamilyIndex, window, &handled);
+      if (handled) return given;
+    }
+    return bool();
   }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::presentAboutToBeQueued(QWindow *window)
   void presentAboutToBeQueued(QWindow *window) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQPlatformVulkanInstanceCall3 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall3>(taken[3]);
+      CuteQPlatformVulkanInstanceCall4 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall4>(taken[4]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -148,9 +174,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::presentQueued(QWindow *window)
   void presentQueued(QWindow *window) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQPlatformVulkanInstanceCall4 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall4>(taken[4]);
+      CuteQPlatformVulkanInstanceCall5 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall5>(taken[5]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -161,9 +187,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::beginFrame(QWindow *window)
   void beginFrame(QWindow *window) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQPlatformVulkanInstanceCall5 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall5>(taken[5]);
+      CuteQPlatformVulkanInstanceCall6 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall6>(taken[6]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -174,9 +200,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::endFrame(QWindow *window)
   void endFrame(QWindow *window) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQPlatformVulkanInstanceCall6 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall6>(taken[6]);
+      CuteQPlatformVulkanInstanceCall7 call = reinterpret_cast<CuteQPlatformVulkanInstanceCall7>(taken[7]);
       call(this, window, &handled);
       if (handled) return;
     }

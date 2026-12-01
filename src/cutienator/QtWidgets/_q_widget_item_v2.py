@@ -49,8 +49,8 @@ class QWidgetItemV2(QWidgetItem):
   'heightForWidth', 'useSizeCache', 'updateCacheIfNecessary',
   'invalidateSizeCache'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QWidgetItemV2 that Python can read are
-  attributes, 5 in all: 'q_cachedMinimumSize', 'q_cachedSizeHint',
-  'q_cachedMaximumSize', 'q_firstCachedHfw', 'q_hfwCacheSize'; see the
+  attributes, 6 in all: 'q_cachedMinimumSize', 'q_cachedSizeHint',
+  'q_cachedMaximumSize', 'q_firstCachedHfw', 'q_hfwCacheSize', 'd'; see the
   section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -58,8 +58,8 @@ class QWidgetItemV2(QWidgetItem):
 
   - Qt's 'QWidgetItemV2::~QWidgetItemV2()': the destructor: Python never
     removes a C++ QWidgetItemV2.
-  - Qt's 'reads the data member void * QWidgetItemV2::d': gives 'void', which
-    has no cute class yet.
+  - Qt's 'writes the data member void * QWidgetItemV2::d': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -111,6 +111,7 @@ class QWidgetItemV2(QWidgetItem):
   q_cachedMaximumSize = Field()
   q_firstCachedHfw = Field()
   q_hfwCacheSize = Field()
+  d = Field()
 
   #  Virtual Variables
 
@@ -181,6 +182,14 @@ class QWidgetItemV2(QWidgetItem):
     return self._callAs(
         'QWidgetItemV2', 'ritual_get_13QWidgetItemV214q_hfwCacheSize',
     )
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QWidgetItemV2::d'.
+    """
+    #  reads the data member void * QWidgetItemV2::d
+    return self._callAs('QWidgetItemV2', 'ritual_get_13QWidgetItemV21d')
 
   def sizeHint(self) -> QSize:
     """

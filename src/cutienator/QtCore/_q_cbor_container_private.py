@@ -53,13 +53,14 @@ class QCborContainerPrivate(QSharedData):
   -----------
 
   Every function of Qt's QCborContainerPrivate that has a ritual and that
-  Python can call so far, 16 names in all: 'addByteDataImpl', 'addByteData',
+  Python can call so far, 17 names in all: 'addByteDataImpl', 'addByteData',
   'byteData', 'containerAt', 'append', 'appendByteData', 'appendAsciiString',
   'appendUtf8String', 'appendNonAsciiString', 'byteArrayAt', 'stringAt',
   'anyStringViewAt', 'resetValue', 'makeValue', 'valueAt',
-  'elementFromValue'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QCborContainerPrivate that Python can read are
-  attributes, 2 in all: 'data', 'elements'; see the section 'NAMESPACE'.
+  'elementFromValue', 'compareUtf8'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QCborContainerPrivate that Python
+  can read are attributes, 2 in all: 'data', 'elements'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +73,9 @@ class QCborContainerPrivate(QSharedData):
   What has no ritual
   ------------------
 
-  36 of the 59 functions Qt declares: 12 leans on 'QCborContainerPrivate; 11
+  35 of the 59 functions Qt declares: 12 leans on 'QCborContainerPrivate; 11
   Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 9 a template; 2 forbidden; 2 leans on 'QUtf8.
+  compile apart from its file; 9 a template; 2 forbidden; 1 leans on 'QUtf8.
 
   What to expect
   --------------
@@ -89,12 +90,12 @@ class QCborContainerPrivate(QSharedData):
   - Python never removes the C++ QCborContainerPrivate.
   - Each name of Qt's QCborContainerPrivate that has no cute function yet,
     'clone', 'compact', 'compareElement', 'compareElement_helper',
-    'compareUtf8', 'decodeStringFromCbor', 'decodeValueFromCbor', 'deref',
-    'detach', 'extractAt', 'extractAt_complex', 'findCborMapKey',
-    'findOrAddMapKey', 'grow', 'insertAt', 'removeAt', 'replaceAt',
-    'replaceAt_complex', 'replaceAt_internal', 'setErrorInReader',
-    'stringCompareElement', 'stringEqualsElement', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'decodeStringFromCbor', 'decodeValueFromCbor', 'deref', 'detach',
+    'extractAt', 'extractAt_complex', 'findCborMapKey', 'findOrAddMapKey',
+    'grow', 'insertAt', 'removeAt', 'replaceAt', 'replaceAt_complex',
+    'replaceAt_internal', 'setErrorInReader', 'stringCompareElement',
+    'stringEqualsElement', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCborContainerPrivate, each a class in here
@@ -265,6 +266,35 @@ class QCborContainerPrivate(QSharedData):
         CuteMixin._valueOf(value),
     )
     return QtCbor.Element._cuteOwning(address)
+
+  @staticmethod
+  @overload(WAIT['QtCbor.ByteData'], str)
+  @overload(NoneType, str)
+  def compareUtf8(b: Optional[QtCbor.ByteData], s: str) -> int:
+    """
+    Calls Qt's 'int QCborContainerPrivate::compareUtf8(const QtCbor::ByteData
+    *b, QStringView s)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborcontainerprivate.html#compareUtf8
+
+    Parameters
+    ----------
+
+    b : Optional[QtCbor.ByteData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  int QCborContainerPrivate::compareUtf8(const QtCbor::ByteData *b,
+    #      QStringView s)
+    return Rituals.call(
+        'ritual_ZN21QCborContainerPrivate11compareUtf8EPKN6QtCbor8ByteDataE'
+        '11QStringView',
+        CuteMixin._addressOf(b), s,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,13 +633,13 @@ class QCborContainerPrivate(QSharedData):
     ----------
 
     a0 : QCborContainerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QCborContainerPrivate, which
+      stays Python's own.
     """
     #  QCborContainerPrivate::QCborContainerPrivate(const
     #      QCborContainerPrivate &a0)
     self._noteCreation(QCborContainerPrivate, lambda: Rituals.call(
-        'ritual_ZN21QCborContainerPrivateC1ERKS_', self._addressOf(a0),
+        'ritual_ZN21QCborContainerPrivateC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -885,31 +915,6 @@ class QCborContainerPrivate(QSharedData):
         "mode)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: unknown type name "
         "'Element'.")
-
-  @staticmethod
-  def compareUtf8(*__, **_) -> Never:
-    """
-    - Qt's 'int QCborContainerPrivate::compareUtf8(const QtCbor::ByteData *b,
-      QLatin1StringView s)': leans on 'QUtf8::compareUtf8(QByteArrayView,
-      QLatin1String, Qt::CaseSensitivity)', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
-    - Qt's 'int QCborContainerPrivate::compareUtf8(const QtCbor::ByteData *b,
-      QStringView s)': leans on 'QUtf8::compareUtf8(QByteArrayView,
-      QStringView, Qt::CaseSensitivity)', which Qt's source does not mark for
-      use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QCborContainerPrivate.compareUtf8' has no cute function yet. Qt's "
-        "'int QCborContainerPrivate::compareUtf8(const QtCbor::ByteData *b, "
-        "QLatin1StringView s)': leans on "
-        "'QUtf8::compareUtf8(QByteArrayView, QLatin1String, "
-        "Qt::CaseSensitivity)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken. Qt's 'int "
-        "QCborContainerPrivate::compareUtf8(const QtCbor::ByteData *b, "
-        "QStringView s)': leans on 'QUtf8::compareUtf8(QByteArrayView, "
-        "QStringView, Qt::CaseSensitivity)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def decodeStringFromCbor(*__, **_) -> Never:

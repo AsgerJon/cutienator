@@ -44,9 +44,9 @@ class QSensorReading(QObject):
   -----------
 
   Every function of Qt's QSensorReading that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'timestamp',
-  'setTimestamp', 'valueCount', 'value', 'copyValuesFrom'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'timestamp',
+  'setTimestamp', 'valueCount', 'value', 'd_ptr', 'copyValuesFrom'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +57,6 @@ class QSensorReading(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSensorReading::~QSensorReading()': the destructor: Python never
     removes a C++ QSensorReading.
-  - Qt's 'QScopedPointer<QSensorReadingPrivate> *QSensorReading::d_ptr()':
-    gives 'QScopedPointer<QSensorReadingPrivate>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -314,6 +311,23 @@ class QSensorReading(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_ptr(self) -> Optional[int]:
+    """
+    Calls Qt's 'QScopedPointer<QSensorReadingPrivate>
+    *QSensorReading::d_ptr()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensorreading.html#d_ptr
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QScopedPointer<QSensorReadingPrivate> *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QScopedPointer<QSensorReadingPrivate> *QSensorReading::d_ptr()
+    return self.uglySide.call('ritual_ZN14QSensorReading5d_ptrEv')
 
   @overload(THIS)
   @overload(NoneType)

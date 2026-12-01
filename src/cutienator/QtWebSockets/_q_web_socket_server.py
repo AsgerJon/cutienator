@@ -57,20 +57,21 @@ class QWebSocketServer(QObject):
   -----------
 
   Every function of Qt's QWebSocketServer that has a ritual and that Python
-  can call so far, 45 names in all: 'metaObject', 'tr', 'd_func', 'listen',
+  can call so far, 46 names in all: 'metaObject', 'tr', 'd_func', 'listen',
   'close', 'isListening', 'setMaxPendingConnections',
-  'maxPendingConnections', 'setHandshakeTimeout', 'handshakeTimeoutMS',
-  'serverPort', 'serverAddress', 'serverUrl', 'secureMode',
-  'setSocketDescriptor', 'socketDescriptor', 'setNativeDescriptor',
-  'nativeDescriptor', 'hasPendingConnections', 'nextPendingConnection',
-  'error', 'errorString', 'pauseAccepting', 'resumeAccepting',
-  'setServerName', 'serverName', 'setSupportedSubprotocols',
-  'supportedSubprotocols', 'setProxy', 'proxy', 'setSslConfiguration',
-  'sslConfiguration', 'handleConnection', 'acceptError', 'serverError',
-  'originAuthenticationRequired', 'newConnection', 'peerVerifyError',
-  'sslErrors', 'sslErrorsOccurred', 'preSharedKeyAuthenticationRequired',
-  'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'closed'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'maxPendingConnections', 'setHandshakeTimeout', 'handshakeTimeout',
+  'handshakeTimeoutMS', 'serverPort', 'serverAddress', 'serverUrl',
+  'secureMode', 'setSocketDescriptor', 'socketDescriptor',
+  'setNativeDescriptor', 'nativeDescriptor', 'hasPendingConnections',
+  'nextPendingConnection', 'error', 'errorString', 'pauseAccepting',
+  'resumeAccepting', 'setServerName', 'serverName',
+  'setSupportedSubprotocols', 'supportedSubprotocols', 'setProxy', 'proxy',
+  'setSslConfiguration', 'sslConfiguration', 'handleConnection',
+  'acceptError', 'serverError', 'originAuthenticationRequired',
+  'newConnection', 'peerVerifyError', 'sslErrors', 'sslErrorsOccurred',
+  'preSharedKeyAuthenticationRequired', 'alertSent', 'alertReceived',
+  'handshakeInterruptedOnError', 'closed'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,11 +85,10 @@ class QWebSocketServer(QObject):
     *QWebSocketServer::d_func()' takes.
   - Qt's 'QWebSocketServer::~QWebSocketServer()': the destructor: Python
     never removes a C++ QWebSocketServer.
-  - Qt's 'void
-    QWebSocketServer::setHandshakeTimeout(std::chrono::milliseconds msec)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds QWebSocketServer::handshakeTimeout()
-    const': gives a type Python has no way to take yet.
+  - Qt's 'void QWebSocketServer::setHandshakeTimeout(int msec)': takes in
+    Python what 'void
+    QWebSocketServer::setHandshakeTimeout(std::chrono::milliseconds msec)'
+    takes.
   - Qt's 'QList<QWebSocketProtocol::Version>
     QWebSocketServer::supportedVersions() const': gives a list of the enum
     'QWebSocketProtocol::Version', which no class declares, so no class has
@@ -114,8 +114,8 @@ class QWebSocketServer(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebSocketServer that has no cute function yet,
-    'handshakeTimeout', 'supportedVersions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'supportedVersions', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QWebSocketServer, each a class in here as in
@@ -184,6 +184,14 @@ class QWebSocketServer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebSocketServer'
+  #  The signals Qt declares in QWebSocketServer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'acceptError', 'serverError', 'originAuthenticationRequired',
+      'newConnection', 'peerVerifyError', 'sslErrors', 'sslErrorsOccurred',
+      'preSharedKeyAuthenticationRequired', 'alertSent', 'alertReceived',
+      'handshakeInterruptedOnError', 'closed',
+  )
 
   #  A C++ QWebSocketServer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -253,6 +261,26 @@ class QWebSocketServer(QObject):
     #  int QWebSocketServer::maxPendingConnections() const
     return self.uglySide.call(
         'ritual_ZNK16QWebSocketServer21maxPendingConnectionsEv',
+    )
+
+  def handshakeTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QWebSocketServer::handshakeTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketserver.html#handshakeTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QWebSocketServer::handshakeTimeout() const
+    return self.uglySide.call(
+        'ritual_ZNK16QWebSocketServer16handshakeTimeoutEv',
     )
 
   def handshakeTimeoutMS(self) -> int:
@@ -503,7 +531,8 @@ class QWebSocketServer(QObject):
   @overload(int)
   def setHandshakeTimeout(self, msec: int) -> None:
     """
-    Calls Qt's 'void QWebSocketServer::setHandshakeTimeout(int msec)'.
+    Calls Qt's 'void
+    QWebSocketServer::setHandshakeTimeout(std::chrono::milliseconds msec)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebsocketserver.html#setHandshakeTimeout
@@ -512,11 +541,15 @@ class QWebSocketServer(QObject):
     ----------
 
     msec : int
-      Passed on as it is.
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
     """
-    #  void QWebSocketServer::setHandshakeTimeout(int msec)
+    #  void QWebSocketServer::setHandshakeTimeout(std::chrono::milliseconds
+    #      msec)
     self.uglySide.call(
-        'ritual_ZN16QWebSocketServer19setHandshakeTimeoutEi', msec,
+        'ritual_ZN16QWebSocketServer19setHandshakeTimeoutENSt6chrono8durati'
+        'onIlSt5ratioILl1ELl1000EEEE',
+        msec,
     )
 
   @overload(int)
@@ -1124,17 +1157,6 @@ class QWebSocketServer(QObject):
     """
     #  void QWebSocketServer::closed()
     self.uglySide.call('ritual_ZN16QWebSocketServer6closedEv')
-
-  @staticmethod
-  def handshakeTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QWebSocketServer::handshakeTimeout()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebSocketServer.handshakeTimeout' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QWebSocketServer::handshakeTimeout() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def supportedVersions(*__, **_) -> Never:

@@ -7,6 +7,7 @@ QSslSocket binding of the Qt C++
 #  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -53,7 +54,7 @@ class QSslSocket(QTcpSocket):
   -----------
 
   Every function of Qt's QSslSocket that has a ritual and that Python can
-  call so far, 74 names in all: 'metaObject', 'tr', 'resume',
+  call so far, 75 names in all: 'metaObject', 'tr', 'resume',
   'connectToHostEncrypted', 'setSocketDescriptor', 'connectToHost',
   'disconnectFromHost', 'setSocketOption', 'socketOption', 'mode',
   'isEncrypted', 'protocol', 'setProtocol', 'peerVerifyMode',
@@ -75,9 +76,9 @@ class QSslSocket(QTcpSocket):
   'startServerEncryption', 'encrypted', 'peerVerifyError', 'sslErrors',
   'modeChanged', 'encryptedBytesWritten',
   'preSharedKeyAuthenticationRequired', 'newSessionTicketReceived',
-  'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'skipData',
-  'writeData', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'readData',
+  'skipData', 'writeData', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,9 +100,6 @@ class QSslSocket(QTcpSocket):
     QString &backendName)': gives a list of the enum
     'QSsl::SupportedFeature', which no class declares, so no class has the
     rituals of its list.
-  - Qt's 'qint64 QSslSocket::readData(char *data, qint64 maxlen)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
   - Qt's 'const QSslSocketPrivate *QSslSocket::d_func() const': takes in
     Python what 'QSslSocketPrivate *QSslSocket::d_func()' takes.
 
@@ -421,6 +419,14 @@ class QSslSocket(QTcpSocket):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSslSocket'
+  #  The signals Qt declares in QSslSocket, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'encrypted', 'peerVerifyError', 'sslErrors', 'modeChanged',
+      'encryptedBytesWritten', 'preSharedKeyAuthenticationRequired',
+      'newSessionTicketReceived', 'alertSent', 'alertReceived',
+      'handshakeInterruptedOnError',
+  )
 
   #  A C++ QSslSocket Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1805,6 +1811,33 @@ class QSslSocket(QTcpSocket):
         'ritual_ZN10QSslSocket27handshakeInterruptedOnErrorERK9QSslError',
         self._valueOf(error),
     )
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QSslSocket::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslsocket.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QSslSocket::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN10QSslSocket8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QSslSocket8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   @overload(int)
   def skipData(self, maxSize: int) -> int:

@@ -48,9 +48,9 @@ class QWaylandMouseTracker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandMouseTracker that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr', 'mouseX',
-  'mouseY', 'setWindowSystemCursorEnabled', 'windowSystemCursorEnabled',
-  'hovered', 'mouseXChanged', 'mouseYChanged',
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'd_func',
+  'mouseX', 'mouseY', 'setWindowSystemCursorEnabled',
+  'windowSystemCursorEnabled', 'hovered', 'mouseXChanged', 'mouseYChanged',
   'windowSystemCursorEnabledChanged', 'hoveredChanged',
   'childMouseEventFilter', 'mouseMoveEvent', 'hoverMoveEvent',
   'hoverEnterEvent', 'hoverLeaveEvent'. It can be made from Python, in 1 way;
@@ -63,10 +63,9 @@ class QWaylandMouseTracker(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QWaylandMouseTracker::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandMouseTrackerPrivate *QWaylandMouseTracker::d_func()': gives
-    'QWaylandMouseTrackerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandMouseTrackerPrivate *QWaylandMouseTracker::d_func()
-    const': gives 'QWaylandMouseTrackerPrivate', which has no cute class yet.
+    const': takes in Python what 'QWaylandMouseTrackerPrivate
+    *QWaylandMouseTracker::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -143,6 +142,12 @@ class QWaylandMouseTracker(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandMouseTracker'
+  #  The signals Qt declares in QWaylandMouseTracker, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'mouseXChanged', 'mouseYChanged', 'windowSystemCursorEnabledChanged',
+      'hoveredChanged',
+  )
 
   #  What C++ makes a QWaylandMouseTracker of, unasked, where a
   #  QWaylandMouseTracker is taken: the one argument of each constructor Qt
@@ -309,6 +314,22 @@ class QWaylandMouseTracker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandMouseTrackerPrivate *QWaylandMouseTracker::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandmousetracker.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandMouseTrackerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandMouseTrackerPrivate *QWaylandMouseTracker::d_func()
+    return self.uglySide.call('ritual_ZN20QWaylandMouseTracker6d_funcEv')
 
   def mouseXChanged(self) -> None:
     """

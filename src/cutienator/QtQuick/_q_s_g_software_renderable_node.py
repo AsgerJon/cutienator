@@ -64,10 +64,10 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   'markMaterialDirty', 'addDirtyRegion', 'subtractDirtyRegion',
   'previousDirtyRegion', 'dirtyRegion'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QSGSoftwareRenderableNode
-  that Python can read are attributes, 11 in all: 'm_nodeType', 'm_isOpaque',
-  'm_isDirty', 'm_dirtyRegion', 'm_previousDirtyRegion', 'm_transform',
-  'm_clipRegion', 'm_hasClipRegion', 'm_opacity', 'm_boundingRectMin',
-  'm_boundingRectMax'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 12 in all: 'm_nodeType', 'm_handle',
+  'm_isOpaque', 'm_isDirty', 'm_dirtyRegion', 'm_previousDirtyRegion',
+  'm_transform', 'm_clipRegion', 'm_hasClipRegion', 'm_opacity',
+  'm_boundingRectMin', 'm_boundingRectMax'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +113,617 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     SpriteNode = Kee[int](9)
     RenderNode = Kee[int](10)
 
+  #  The classes Qt writes inside QSGSoftwareRenderableNode, each a class in
+  #  here as in C++.
+
+  class RenderableNodeHandle(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGSoftwareRenderableNode::RenderableNodeHandle: a
+    plain Python object standing in front of one C++
+    QSGSoftwareRenderableNode::RenderableNodeHandle.
+
+    C++ hands a QSGSoftwareRenderableNode::RenderableNodeHandle around as a
+    copy, so every C++ QSGSoftwareRenderableNode::RenderableNodeHandle behind
+    a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGSoftwareRenderableNode::RenderableNodeHandle yet.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QSGSoftwareRenderableNode::RenderableNodeHandle that Python can
+    read are attributes, 12 in all: 'node', 'simpleRectNode',
+    'simpleTextureNode', 'imageNode', 'painterNode', 'rectangleNode',
+    'glpyhNode', 'ninePatchNode', 'simpleRectangleNode', 'simpleImageNode',
+    'spriteNode', 'renderNode'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGSoftwareRenderableNode::RenderableNodeHandle::
+      ~RenderableNodeHandle()': the destructor: Python removes its C++
+      QSGSoftwareRenderableNode::RenderableNodeHandle by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGSoftwareRenderableNode::RenderableNodeHandle is created at
+      the first use, not by
+      'QSGSoftwareRenderableNode::RenderableNodeHandle(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGSoftwareRenderableNode::RenderableNodeHandle
+      back gives a copy the ritual made for Python, in a new cute
+      QSGSoftwareRenderableNode::RenderableNodeHandle.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGSoftwareRenderableNode::RenderableNodeHandle'
+
+    #  Qt's '~QSGSoftwareRenderableNode::RenderableNodeHandle()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QSGSoftwareRenderableNode::RenderableNodeHandle behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QSGSoftwareRenderableNode::RenderableNodeHandle, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    node = Field()
+    simpleRectNode = Field()
+    simpleTextureNode = Field()
+    imageNode = Field()
+    painterNode = Field()
+    rectangleNode = Field()
+    glpyhNode = Field()
+    ninePatchNode = Field()
+    simpleRectangleNode = Field()
+    simpleImageNode = Field()
+    spriteNode = Field()
+    renderNode = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @node.GET
+    def _getNode(self) -> Optional[QSGNode]:
+      """
+      Reads Qt's data member 'QSGNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::node'.
+      """
+      #  reads the data member QSGNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::node
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle4nod'
+          'e',
+      )
+      from . import QSGNode
+      return QSGNode._cuteAt(address)
+
+    @simpleRectNode.GET
+    def _getSimpleRectNode(self) -> Optional[QSGSimpleRectNode]:
+      """
+      Reads Qt's data member 'QSGSimpleRectNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleRectNode'.
+      """
+      #  reads the data member QSGSimpleRectNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleRectNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle14si'
+          'mpleRectNode',
+      )
+      from . import QSGSimpleRectNode
+      return QSGSimpleRectNode._cuteAt(address)
+
+    @simpleTextureNode.GET
+    def _getSimpleTextureNode(self) -> Optional[QSGSimpleTextureNode]:
+      """
+      Reads Qt's data member 'QSGSimpleTextureNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleTextureNode'.
+      """
+      #  reads the data member QSGSimpleTextureNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::
+      #      simpleTextureNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle17si'
+          'mpleTextureNode',
+      )
+      from . import QSGSimpleTextureNode
+      return QSGSimpleTextureNode._cuteAt(address)
+
+    @imageNode.GET
+    def _getImageNode(self) -> Optional[QSGSoftwareInternalImageNode]:
+      """
+      Reads Qt's data member 'QSGSoftwareInternalImageNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::imageNode'.
+      """
+      #  reads the data member QSGSoftwareInternalImageNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::imageNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle9ima'
+          'geNode',
+      )
+      from . import QSGSoftwareInternalImageNode
+      return QSGSoftwareInternalImageNode._cuteAt(address)
+
+    @painterNode.GET
+    def _getPainterNode(self) -> Optional[QSGSoftwarePainterNode]:
+      """
+      Reads Qt's data member 'QSGSoftwarePainterNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::painterNode'.
+      """
+      #  reads the data member QSGSoftwarePainterNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::painterNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle11pa'
+          'interNode',
+      )
+      from . import QSGSoftwarePainterNode
+      return QSGSoftwarePainterNode._cuteAt(address)
+
+    @rectangleNode.GET
+    def _getRectangleNode(
+        self,
+    ) -> Optional[QSGSoftwareInternalRectangleNode]:
+      """
+      Reads Qt's data member 'QSGSoftwareInternalRectangleNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::rectangleNode'.
+      """
+      #  reads the data member QSGSoftwareInternalRectangleNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::rectangleNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle13re'
+          'ctangleNode',
+      )
+      from . import QSGSoftwareInternalRectangleNode
+      return QSGSoftwareInternalRectangleNode._cuteAt(address)
+
+    @glpyhNode.GET
+    def _getGlpyhNode(self) -> Optional[QSGSoftwareGlyphNode]:
+      """
+      Reads Qt's data member 'QSGSoftwareGlyphNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::glpyhNode'.
+      """
+      #  reads the data member QSGSoftwareGlyphNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::glpyhNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle9glp'
+          'yhNode',
+      )
+      from . import QSGSoftwareGlyphNode
+      return QSGSoftwareGlyphNode._cuteAt(address)
+
+    @ninePatchNode.GET
+    def _getNinePatchNode(self) -> Optional[QSGSoftwareNinePatchNode]:
+      """
+      Reads Qt's data member 'QSGSoftwareNinePatchNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::ninePatchNode'.
+      """
+      #  reads the data member QSGSoftwareNinePatchNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::ninePatchNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle13ni'
+          'nePatchNode',
+      )
+      from . import QSGSoftwareNinePatchNode
+      return QSGSoftwareNinePatchNode._cuteAt(address)
+
+    @simpleRectangleNode.GET
+    def _getSimpleRectangleNode(self) -> Optional[QSGRectangleNode]:
+      """
+      Reads Qt's data member 'QSGRectangleNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleRectangleNode'.
+      """
+      #  reads the data member QSGRectangleNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::
+      #      simpleRectangleNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle19si'
+          'mpleRectangleNode',
+      )
+      from . import QSGRectangleNode
+      return QSGRectangleNode._cuteAt(address)
+
+    @simpleImageNode.GET
+    def _getSimpleImageNode(self) -> Optional[QSGImageNode]:
+      """
+      Reads Qt's data member 'QSGImageNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleImageNode'.
+      """
+      #  reads the data member QSGImageNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleImageNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle15si'
+          'mpleImageNode',
+      )
+      from . import QSGImageNode
+      return QSGImageNode._cuteAt(address)
+
+    @spriteNode.GET
+    def _getSpriteNode(self) -> Optional[QSGSoftwareSpriteNode]:
+      """
+      Reads Qt's data member 'QSGSoftwareSpriteNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::spriteNode'.
+      """
+      #  reads the data member QSGSoftwareSpriteNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::spriteNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle10sp'
+          'riteNode',
+      )
+      from . import QSGSoftwareSpriteNode
+      return QSGSoftwareSpriteNode._cuteAt(address)
+
+    @renderNode.GET
+    def _getRenderNode(self) -> Optional[QSGRenderNode]:
+      """
+      Reads Qt's data member 'QSGRenderNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::renderNode'.
+      """
+      #  reads the data member QSGRenderNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::renderNode
+      address = self.uglySide.call(
+          'ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle10re'
+          'nderNode',
+      )
+      from . import QSGRenderNode
+      return QSGRenderNode._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @node.SET
+    def _setNode(self, value: QSGNode) -> None:
+      """
+      Writes Qt's data member 'QSGNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::node'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGNode
+      if not isinstance(value, (QSGNode, NoneType)):
+        raise TypeException('node', value, QSGNode, NoneType)
+      #  writes the data member QSGNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::node
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle4nod'
+          'e',
+          self._addressOf(value, 'QSGNode'),
+      )
+
+    @simpleRectNode.SET
+    def _setSimpleRectNode(self, value: QSGSimpleRectNode) -> None:
+      """
+      Writes Qt's data member 'QSGSimpleRectNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleRectNode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSimpleRectNode
+      if not isinstance(value, (QSGSimpleRectNode, NoneType)):
+        raise TypeException(
+            'simpleRectNode', value, QSGSimpleRectNode, NoneType)
+      #  writes the data member QSGSimpleRectNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleRectNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle14si'
+          'mpleRectNode',
+          self._addressOf(value),
+      )
+
+    @simpleTextureNode.SET
+    def _setSimpleTextureNode(self, value: QSGSimpleTextureNode) -> None:
+      """
+      Writes Qt's data member 'QSGSimpleTextureNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleTextureNode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSimpleTextureNode
+      if not isinstance(value, (QSGSimpleTextureNode, NoneType)):
+        raise TypeException(
+            'simpleTextureNode', value, QSGSimpleTextureNode, NoneType)
+      #  writes the data member QSGSimpleTextureNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::
+      #      simpleTextureNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle17si'
+          'mpleTextureNode',
+          self._addressOf(value, 'QSGSimpleTextureNode'),
+      )
+
+    @imageNode.SET
+    def _setImageNode(self, value: QSGSoftwareInternalImageNode) -> None:
+      """
+      Writes Qt's data member 'QSGSoftwareInternalImageNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::imageNode'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSoftwareInternalImageNode
+      if not isinstance(value, (QSGSoftwareInternalImageNode, NoneType)):
+        raise TypeException(
+            'imageNode', value, QSGSoftwareInternalImageNode, NoneType)
+      #  writes the data member QSGSoftwareInternalImageNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::imageNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle9ima'
+          'geNode',
+          self._addressOf(value),
+      )
+
+    @painterNode.SET
+    def _setPainterNode(self, value: QSGSoftwarePainterNode) -> None:
+      """
+      Writes Qt's data member 'QSGSoftwarePainterNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::painterNode'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSoftwarePainterNode
+      if not isinstance(value, (QSGSoftwarePainterNode, NoneType)):
+        raise TypeException(
+            'painterNode', value, QSGSoftwarePainterNode, NoneType)
+      #  writes the data member QSGSoftwarePainterNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::painterNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle11pa'
+          'interNode',
+          self._addressOf(value),
+      )
+
+    @rectangleNode.SET
+    def _setRectangleNode(
+        self,
+        value: QSGSoftwareInternalRectangleNode,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSGSoftwareInternalRectangleNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::rectangleNode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSoftwareInternalRectangleNode
+      if not isinstance(value, (QSGSoftwareInternalRectangleNode, NoneType)):
+        raise TypeException(
+            'rectangleNode', value, QSGSoftwareInternalRectangleNode, NoneType)
+      #  writes the data member QSGSoftwareInternalRectangleNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::rectangleNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle13re'
+          'ctangleNode',
+          self._addressOf(value),
+      )
+
+    @glpyhNode.SET
+    def _setGlpyhNode(self, value: QSGSoftwareGlyphNode) -> None:
+      """
+      Writes Qt's data member 'QSGSoftwareGlyphNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::glpyhNode'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSoftwareGlyphNode
+      if not isinstance(value, (QSGSoftwareGlyphNode, NoneType)):
+        raise TypeException(
+            'glpyhNode', value, QSGSoftwareGlyphNode, NoneType)
+      #  writes the data member QSGSoftwareGlyphNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::glpyhNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle9glp'
+          'yhNode',
+          self._addressOf(value),
+      )
+
+    @ninePatchNode.SET
+    def _setNinePatchNode(self, value: QSGSoftwareNinePatchNode) -> None:
+      """
+      Writes Qt's data member 'QSGSoftwareNinePatchNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::ninePatchNode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSoftwareNinePatchNode
+      if not isinstance(value, (QSGSoftwareNinePatchNode, NoneType)):
+        raise TypeException(
+            'ninePatchNode', value, QSGSoftwareNinePatchNode, NoneType)
+      #  writes the data member QSGSoftwareNinePatchNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::ninePatchNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle13ni'
+          'nePatchNode',
+          self._addressOf(value),
+      )
+
+    @simpleRectangleNode.SET
+    def _setSimpleRectangleNode(self, value: QSGRectangleNode) -> None:
+      """
+      Writes Qt's data member 'QSGRectangleNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleRectangleNode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGRectangleNode
+      if not isinstance(value, (QSGRectangleNode, NoneType)):
+        raise TypeException(
+            'simpleRectangleNode', value, QSGRectangleNode, NoneType)
+      #  writes the data member QSGRectangleNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::
+      #      simpleRectangleNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle19si'
+          'mpleRectangleNode',
+          self._addressOf(value),
+      )
+
+    @simpleImageNode.SET
+    def _setSimpleImageNode(self, value: QSGImageNode) -> None:
+      """
+      Writes Qt's data member 'QSGImageNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleImageNode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGImageNode
+      if not isinstance(value, (QSGImageNode, NoneType)):
+        raise TypeException('simpleImageNode', value, QSGImageNode, NoneType)
+      #  writes the data member QSGImageNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::simpleImageNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle15si'
+          'mpleImageNode',
+          self._addressOf(value),
+      )
+
+    @spriteNode.SET
+    def _setSpriteNode(self, value: QSGSoftwareSpriteNode) -> None:
+      """
+      Writes Qt's data member 'QSGSoftwareSpriteNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::spriteNode'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGSoftwareSpriteNode
+      if not isinstance(value, (QSGSoftwareSpriteNode, NoneType)):
+        raise TypeException(
+            'spriteNode', value, QSGSoftwareSpriteNode, NoneType)
+      #  writes the data member QSGSoftwareSpriteNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::spriteNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle10sp'
+          'riteNode',
+          self._addressOf(value),
+      )
+
+    @renderNode.SET
+    def _setRenderNode(self, value: QSGRenderNode) -> None:
+      """
+      Writes Qt's data member 'QSGRenderNode *
+      QSGSoftwareRenderableNode::RenderableNodeHandle::renderNode'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSGRenderNode
+      if not isinstance(value, (QSGRenderNode, NoneType)):
+        raise TypeException('renderNode', value, QSGRenderNode, NoneType)
+      #  writes the data member QSGRenderNode *
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle::renderNode
+      self.uglySide.call(
+          'ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle10re'
+          'nderNode',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RenderableNodeHandle:
+      """
+      Gives a new QSGSoftwareRenderableNode::RenderableNodeHandle made by
+      Qt's copy constructor: a C++
+      QSGSoftwareRenderableNode::RenderableNodeHandle of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGSoftwareRenderableNode.RenderableNodeHandle(self)
+
+    def __deepcopy__(self, memo: dict) -> RenderableNodeHandle:
+      """As '__copy__': C++ copies a QSGSoftwareRenderableNode::RenderableNodeHandle whole."""
+      return QSGSoftwareRenderableNode.RenderableNodeHandle(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGSoftwareRenderableNode::RenderableNodeHandle::RenderableNodeHandle(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgsoftwarerenderablenode-renderablenodehandle.html
+      """
+      #  QSGSoftwareRenderableNode::RenderableNodeHandle::
+      #      RenderableNodeHandle()
+      self._noteCreation(
+          QSGSoftwareRenderableNode.RenderableNodeHandle, lambda: Rituals.call(
+              'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1'
+              'Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSGSoftwareRenderableNode.RenderableNodeHandle,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGSoftwareRenderableNode::RenderableNodeHandle::RenderableNodeHandle(
+      const QSGSoftwareRenderableNode::RenderableNodeHandle &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgsoftwarerenderablenode-renderablenodehandle.html
+
+      Parameters
+      ----------
+
+      other : QSGSoftwareRenderableNode.RenderableNodeHandle
+        Passed on as a value: Qt reads the C++
+        QSGSoftwareRenderableNode::RenderableNodeHandle, which stays Python's
+        own.
+      """
+      #  QSGSoftwareRenderableNode::RenderableNodeHandle::
+      #      RenderableNodeHandle(const
+      #      QSGSoftwareRenderableNode::RenderableNodeHandle &other)
+      self._noteCreation(
+          QSGSoftwareRenderableNode.RenderableNodeHandle, lambda: Rituals.call(
+              'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1'
+              'ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +752,7 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_nodeType = Field()
+  m_handle = Field()
   m_isOpaque = Field()
   m_isDirty = Field()
   m_dirtyRegion = Field()
@@ -169,6 +781,21 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     return QSGSoftwareRenderableNode.NodeType(self.uglySide.call(
         'ritual_get_25QSGSoftwareRenderableNode10m_nodeType',
     ))
+
+  @m_handle.GET
+  def _getM_handle(self) -> RenderableNodeHandle:
+    """
+    Reads Qt's data member 'QSGSoftwareRenderableNode::RenderableNodeHandle
+    QSGSoftwareRenderableNode::m_handle' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGSoftwareRenderableNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member RenderableNodeHandle
+    #      QSGSoftwareRenderableNode::m_handle
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode8m_handle',
+    )
+    return QSGSoftwareRenderableNode.RenderableNodeHandle._cuteInside(address, self)
 
   @m_isOpaque.GET
   def _getM_isOpaque(self) -> bool:
@@ -526,6 +1153,23 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handle.SET
+  def _setM_handle(self, value: RenderableNodeHandle) -> None:
+    """
+    Writes Qt's data member 'QSGSoftwareRenderableNode::RenderableNodeHandle
+    QSGSoftwareRenderableNode::m_handle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGSoftwareRenderableNode.RenderableNodeHandle):
+      raise TypeException(
+          'm_handle', value, QSGSoftwareRenderableNode.RenderableNodeHandle)
+    #  writes the data member RenderableNodeHandle
+    #      QSGSoftwareRenderableNode::m_handle
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode8m_handle',
+        self._valueOf(value),
+    )
 
   @m_isOpaque.SET
   def _setM_isOpaque(self, value: bool) -> None:

@@ -17,9 +17,17 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
@@ -38,24 +46,23 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QColorTransferGenericFunction that has a ritual and
   that Python can call so far, 10 names in all: 'hlg', 'pq', 'apply',
   'applyInverse', '__eq__', '__ne__', 'hlgFromLinear', 'hlgToLinear',
-  'pqToLinear', 'pqFromLinear'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'pqToLinear', 'pqFromLinear'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QColorTransferGenericFunction that
+  Python can read are attributes, 2 in all: 'm_toLinear', 'm_fromLinear'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QColorTransferGenericFunction::QColorTransferGenericFunction(
-    ConverterPtr toLinear, ConverterPtr fromLinear)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QColorTransferGenericFunction::~QColorTransferGenericFunction()':
     the destructor: Python removes its C++ QColorTransferGenericFunction by
     it, and has no other use for it.
-  - Qt's 'reads the data member ConverterPtr
-    QColorTransferGenericFunction::m_toLinear': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member ConverterPtr
-    QColorTransferGenericFunction::m_fromLinear': gives a type Python has no
-    way to take yet.
+  - Qt's 'writes the data member ConverterPtr
+    QColorTransferGenericFunction::m_toLinear': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member ConverterPtr
+    QColorTransferGenericFunction::m_fromLinear': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -213,12 +220,43 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorTransferGenericFunction, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_toLinear = Field()
+  m_fromLinear = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toLinear.GET
+  def _getM_toLinear(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QColorTransferGenericFunction::ConverterPtr
+    QColorTransferGenericFunction::m_toLinear'.
+    """
+    #  reads the data member ConverterPtr
+    #      QColorTransferGenericFunction::m_toLinear
+    return self.uglySide.call(
+        'ritual_get_29QColorTransferGenericFunction10m_toLinear',
+    )
+
+  @m_fromLinear.GET
+  def _getM_fromLinear(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QColorTransferGenericFunction::ConverterPtr
+    QColorTransferGenericFunction::m_fromLinear'.
+    """
+    #  reads the data member ConverterPtr
+    #      QColorTransferGenericFunction::m_fromLinear
+    return self.uglySide.call(
+        'ritual_get_29QColorTransferGenericFunction12m_fromLinear',
+    )
 
   @overload(float)
   def apply(self, x: float) -> float:
@@ -371,6 +409,47 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColorTransferGenericFunction, lambda: Rituals.call(
         'ritual_ZN29QColorTransferGenericFunctionC1ERKS_',
         self._valueOf(other),
+    ))
+
+  @overload()
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      toLinear: Optional[int] = None,
+      fromLinear: Optional[int] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorTransferGenericFunction::QColorTransferGenericFunction(
+    ConverterPtr toLinear, ConverterPtr fromLinear)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransfergenericfunction.html
+
+    Parameters
+    ----------
+
+    toLinear : Optional[int]
+      The address of a 'float (*)(float)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    fromLinear : Optional[int]
+      The address of a 'float (*)(float)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  QColorTransferGenericFunction::QColorTransferGenericFunction(
+    #      ConverterPtr toLinear, ConverterPtr fromLinear)
+    self._noteCreation(QColorTransferGenericFunction, lambda: Rituals.call(
+        'ritual_ZN29QColorTransferGenericFunctionC1EPFffES1_',
+        toLinear, fromLinear,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

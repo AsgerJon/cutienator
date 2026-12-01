@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QLocale
 else:
@@ -44,16 +44,17 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCollatorPrivate that has a ritual and that Python
   can call so far, 1 name in all: 'isC'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QCollatorPrivate that Python
-  can read are attributes, 6 in all: 'ref', 'locale', 'caseSensitivity',
-  'numericMode', 'ignorePunctuation', 'dirty'; see the section 'NAMESPACE'.
+  can read are attributes, 7 in all: 'ref', 'locale', 'caseSensitivity',
+  'numericMode', 'ignorePunctuation', 'dirty', 'collator'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCollatorSortKey QCollatorPrivate::sortKeyFromData(CollatorKeyType
     &&data)': takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member CollatorType QCollatorPrivate::collator':
-    gives 'UCollator', which has no cute class yet.
+  - Qt's 'writes the data member CollatorType QCollatorPrivate::collator': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -112,6 +113,7 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
   numericMode = Field()
   ignorePunctuation = Field()
   dirty = Field()
+  collator = Field()
 
   #  Virtual Variables
 
@@ -182,6 +184,14 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member bool QCollatorPrivate::dirty
     return self.uglySide.call('ritual_get_16QCollatorPrivate5dirty')
+
+  @collator.GET
+  def _getCollator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CollatorType QCollatorPrivate::collator'.
+    """
+    #  reads the data member CollatorType QCollatorPrivate::collator
+    return self.uglySide.call('ritual_get_16QCollatorPrivate8collator')
 
   def isC(self) -> bool:
     """

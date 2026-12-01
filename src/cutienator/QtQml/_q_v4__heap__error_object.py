@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,21 +49,20 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   Python can call so far, 3 names in all: 'markObjects', 'init', 'destroy'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's QV4::Heap::ErrorObject that
-  Python can read are attributes, 1 in all: 'errorType'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'stackTrace', 'errorType'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member StackTrace *
-    QV4::Heap::ErrorObject::stackTrace': gives 'QList<QV4::StackFrame>',
-    which has no cute class yet.
+  - Qt's 'writes the data member StackTrace *
+    QV4::Heap::ErrorObject::stackTrace': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 6 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -76,9 +75,6 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ErrorObject.
-  - Each name of Qt's QV4::Heap::ErrorObject that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::ErrorObject, each a class in here
@@ -164,6 +160,7 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  stackTrace = Field()
   errorType = Field()
 
   #  Virtual Variables
@@ -171,6 +168,17 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stackTrace.GET
+  def _getStackTrace(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::StackTrace *
+    QV4::Heap::ErrorObject::stackTrace'.
+    """
+    #  reads the data member StackTrace * QV4::Heap::ErrorObject::stackTrace
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap11ErrorObject10stackTrace',
+    )
 
   @errorType.GET
   def _getErrorType(self) -> ErrorType:
@@ -212,19 +220,6 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::ErrorObject::ErrorObject()': the compiler refuses its
-    ritual as it would be written here: call to deleted function 'operator
-    new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.ErrorObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::ErrorObject::ErrorObject()': the compiler refuses its "
-        "ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

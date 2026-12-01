@@ -7,6 +7,7 @@ QAccessibleInterface binding of the Qt C++
 #  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -43,14 +44,14 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessibleInterface that has a ritual and that
-  Python can call so far, 27 names in all: 'isValid', 'object', 'window',
+  Python can call so far, 29 names in all: 'isValid', 'object', 'window',
   'focusChild', 'childAt', 'parent', 'child', 'childCount', 'indexOfChild',
   'text', 'setText', 'rect', 'role', 'state', 'foregroundColor',
   'backgroundColor', 'textInterface', 'editableTextInterface',
   'valueInterface', 'actionInterface', 'imageInterface', 'tableInterface',
   'tableCellInterface', 'hyperlinkInterface', 'selectionInterface',
-  'attributesInterface', 'viewportInterface'. It can be made from Python, in
-  1 way; see '__init__'.
+  'attributesInterface', 'viewportInterface', 'virtual_hook',
+  'interface_cast'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +61,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
     QAccessibleInterface::relations(QAccessible::Relation match) const':
     gives a type Python has no way to take yet.
-  - Qt's 'void QAccessibleInterface::virtual_hook(int id, void *data)': names
-    'void', which has no cute class yet.
-  - Qt's 'void
-    *QAccessibleInterface::interface_cast(QAccessible::InterfaceType a0)':
-    gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -83,8 +79,8 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAccessibleInterface.
   - Each name of Qt's QAccessibleInterface that has no cute function yet,
-    'interface_cast', 'relations', 'virtual_hook', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'relations', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -891,18 +887,66 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     from . import QAccessibleViewportInterface
     return QAccessibleViewportInterface._cuteAt(address)
 
-  @staticmethod
-  def interface_cast(*__, **_) -> Never:
+  @overload(int, builtins.object)
+  def virtual_hook(self, id: int, data: object) -> None:
     """
-    Qt's 'void
-    *QAccessibleInterface::interface_cast(QAccessible::InterfaceType a0)':
-    gives 'void', which has no cute class yet.
+    Calls Qt's 'void QAccessibleInterface::virtual_hook(int id, void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleinterface.html#virtual_hook
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QAccessibleInterface.interface_cast' has no cute function yet. "
-        "Qt's 'void "
-        "*QAccessibleInterface::interface_cast(QAccessible::InterfaceType "
-        "a0)': gives 'void', which has no cute class yet.")
+    #  void QAccessibleInterface::virtual_hook(int id, void *data)
+    data = self._memoryOf(data, None, True)
+    ritual = 'ritual_ZN20QAccessibleInterface12virtual_hookEiPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN20QAccessibleInterface12virtual_hookEiPv'
+    self._callAs('QAccessibleInterface', ritual, id, data[0])
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, a0: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleInterface::interface_cast(QAccessible::InterfaceType a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleinterface.html#interface_cast
+
+    Parameters
+    ----------
+
+    a0 : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleInterface::interface_cast(QAccessible::InterfaceType
+    #      a0)
+    ritual = (
+        'ritual_ZN20QAccessibleInterface14interface_castEN11QAccessible13In'
+        'terfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAccessibleInterface14interface_castEN11QAccessib'
+          'le13InterfaceTypeE')
+    return self._callAs('QAccessibleInterface', ritual, a0.value)
 
   @staticmethod
   def relations(*__, **_) -> Never:
@@ -916,17 +960,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
         "'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> "
         "QAccessibleInterface::relations(QAccessible::Relation match) "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def virtual_hook(*__, **_) -> Never:
-    """
-    Qt's 'void QAccessibleInterface::virtual_hook(int id, void *data)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAccessibleInterface.virtual_hook' has no cute function yet. Qt's "
-        "'void QAccessibleInterface::virtual_hook(int id, void *data)': "
-        "names 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QAccessibleInterface *>': the list of QAccessibleInterface,

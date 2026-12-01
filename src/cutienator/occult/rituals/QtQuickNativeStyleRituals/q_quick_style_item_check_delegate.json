@@ -13,6 +13,9 @@
     ],
     "ritual_ZNK28QQuickStyleItemCheckDelegate15initStyleOptionERN4QQC218QStyleOptionButtonE": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK28QQuickStyleItemCheckDelegate16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

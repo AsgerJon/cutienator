@@ -113,22 +113,6 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'BufferOp
-      QRhiResourceUpdateBatchPrivate::BufferOp::dynamicUpdate(QRhiBuffer
-      *buf, quint32 offset, quint32 size, const void *data)': names 'void',
-      which has no cute class yet.
-    - Qt's 'void
-      QRhiResourceUpdateBatchPrivate::BufferOp::changeToDynamicUpdate(
-      BufferOp *op, QRhiBuffer *buf, quint32 offset, quint32 size, const void
-      *data)': names 'void', which has no cute class yet.
-    - Qt's 'BufferOp
-      QRhiResourceUpdateBatchPrivate::BufferOp::staticUpload(QRhiBuffer *buf,
-      quint32 offset, quint32 size, const void *data)': names 'void', which
-      has no cute class yet.
-    - Qt's 'void
-      QRhiResourceUpdateBatchPrivate::BufferOp::changeToStaticUpload(BufferOp
-      *op, QRhiBuffer *buf, quint32 offset, quint32 size, const void *data)':
-      names 'void', which has no cute class yet.
     - Qt's 'QRhiResourceUpdateBatchPrivate::BufferOp::~BufferOp()': the
       destructor: Python removes its C++
       QRhiResourceUpdateBatchPrivate::BufferOp by it, and has no other use
@@ -222,6 +206,59 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     @staticmethod
+    @overload(QRhiBuffer, int, int, object)
+    @overload(NoneType, int, int, object)
+    def dynamicUpdate(
+        buf: Optional[QRhiBuffer],
+        offset: int,
+        size: int,
+        data: object,
+    ) -> QRhiResourceUpdateBatchPrivate.BufferOp:
+      """
+      Calls Qt's 'BufferOp
+      QRhiResourceUpdateBatchPrivate::BufferOp::dynamicUpdate(QRhiBuffer
+      *buf, quint32 offset, quint32 size, const void *data)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-bufferop.html
+
+      Parameters
+      ----------
+
+      buf : Optional[QRhiBuffer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      offset : int
+        Passed on as it is.
+
+      size : int
+        Passed on as it is.
+
+      data : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. An int is taken as
+        an address and passed on as it is, and None as no address.
+
+      Returns
+      -------
+
+      QRhiResourceUpdateBatchPrivate.BufferOp
+        A new cute QRhiResourceUpdateBatchPrivate::BufferOp around the copy
+        Qt gave back. Python owns it.
+      """
+      #  BufferOp QRhiResourceUpdateBatchPrivate::BufferOp::dynamicUpdate(
+      #      QRhiBuffer *buf, quint32 offset, quint32 size, const void *data)
+      data = CuteMixin._memoryOf(data, None, False)
+      address = Rituals.call(
+          'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp13dynamicUpdat'
+          'eEP10QRhiBufferjjPKv',
+          CuteMixin._addressOf(buf), offset, size, data[0],
+      )
+      return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
+
+    @staticmethod
     @overload(THIS, QRhiBuffer, int, QByteArray)
     @overload(THIS, NoneType, int, QByteArray)
     @overload(NoneType, QRhiBuffer, int, QByteArray)
@@ -266,6 +303,62 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'micUpdateEPS0_P10QRhiBufferj10QByteArray',
           CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset,
           CuteMixin._valueOf(data),
+      )
+
+    @staticmethod
+    @overload(THIS, QRhiBuffer, int, int, object)
+    @overload(THIS, NoneType, int, int, object)
+    @overload(NoneType, QRhiBuffer, int, int, object)
+    @overload(NoneType, NoneType, int, int, object)
+    def changeToDynamicUpdate(
+        op: Optional[QRhiResourceUpdateBatchPrivate.BufferOp],
+        buf: Optional[QRhiBuffer],
+        offset: int,
+        size: int,
+        data: object,
+    ) -> None:
+      """
+      Calls Qt's 'void
+      QRhiResourceUpdateBatchPrivate::BufferOp::changeToDynamicUpdate(
+      BufferOp *op, QRhiBuffer *buf, quint32 offset, quint32 size, const void
+      *data)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-bufferop.html
+
+      Parameters
+      ----------
+
+      op : Optional[QRhiResourceUpdateBatchPrivate.BufferOp]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      buf : Optional[QRhiBuffer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      offset : int
+        Passed on as it is.
+
+      size : int
+        Passed on as it is.
+
+      data : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. An int is taken as
+        an address and passed on as it is, and None as no address.
+      """
+      #  void
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::changeToDynamicUpdate(
+      #      BufferOp *op, QRhiBuffer *buf, quint32 offset, quint32 size,
+      #      const void *data)
+      data = CuteMixin._memoryOf(data, None, False)
+      Rituals.call(
+          'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp21changeToDyna'
+          'micUpdateEPS0_P10QRhiBufferjjPKv',
+          CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset, size,
+          data[0],
       )
 
     @staticmethod
@@ -315,6 +408,59 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     @staticmethod
+    @overload(QRhiBuffer, int, int, object)
+    @overload(NoneType, int, int, object)
+    def staticUpload(
+        buf: Optional[QRhiBuffer],
+        offset: int,
+        size: int,
+        data: object,
+    ) -> QRhiResourceUpdateBatchPrivate.BufferOp:
+      """
+      Calls Qt's 'BufferOp
+      QRhiResourceUpdateBatchPrivate::BufferOp::staticUpload(QRhiBuffer *buf,
+      quint32 offset, quint32 size, const void *data)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-bufferop.html
+
+      Parameters
+      ----------
+
+      buf : Optional[QRhiBuffer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      offset : int
+        Passed on as it is.
+
+      size : int
+        Passed on as it is.
+
+      data : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. An int is taken as
+        an address and passed on as it is, and None as no address.
+
+      Returns
+      -------
+
+      QRhiResourceUpdateBatchPrivate.BufferOp
+        A new cute QRhiResourceUpdateBatchPrivate::BufferOp around the copy
+        Qt gave back. Python owns it.
+      """
+      #  BufferOp QRhiResourceUpdateBatchPrivate::BufferOp::staticUpload(
+      #      QRhiBuffer *buf, quint32 offset, quint32 size, const void *data)
+      data = CuteMixin._memoryOf(data, None, False)
+      address = Rituals.call(
+          'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp12staticUpload'
+          'EP10QRhiBufferjjPKv',
+          CuteMixin._addressOf(buf), offset, size, data[0],
+      )
+      return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
+
+    @staticmethod
     @overload(THIS, QRhiBuffer, int, QByteArray)
     @overload(THIS, NoneType, int, QByteArray)
     @overload(NoneType, QRhiBuffer, int, QByteArray)
@@ -358,6 +504,60 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'icUploadEPS0_P10QRhiBufferj10QByteArray',
           CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset,
           CuteMixin._valueOf(data),
+      )
+
+    @staticmethod
+    @overload(THIS, QRhiBuffer, int, int, object)
+    @overload(THIS, NoneType, int, int, object)
+    @overload(NoneType, QRhiBuffer, int, int, object)
+    @overload(NoneType, NoneType, int, int, object)
+    def changeToStaticUpload(
+        op: Optional[QRhiResourceUpdateBatchPrivate.BufferOp],
+        buf: Optional[QRhiBuffer],
+        offset: int,
+        size: int,
+        data: object,
+    ) -> None:
+      """
+      Calls Qt's 'void
+      QRhiResourceUpdateBatchPrivate::BufferOp::changeToStaticUpload(BufferOp
+      *op, QRhiBuffer *buf, quint32 offset, quint32 size, const void *data)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-bufferop.html
+
+      Parameters
+      ----------
+
+      op : Optional[QRhiResourceUpdateBatchPrivate.BufferOp]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      buf : Optional[QRhiBuffer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      offset : int
+        Passed on as it is.
+
+      size : int
+        Passed on as it is.
+
+      data : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. An int is taken as
+        an address and passed on as it is, and None as no address.
+      """
+      #  void QRhiResourceUpdateBatchPrivate::BufferOp::changeToStaticUpload(
+      #      BufferOp *op, QRhiBuffer *buf, quint32 offset, quint32 size,
+      #      const void *data)
+      data = CuteMixin._memoryOf(data, None, False)
+      Rituals.call(
+          'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp20changeToStat'
+          'icUploadEPS0_P10QRhiBufferjjPKv',
+          CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset, size,
+          data[0],
       )
 
     @staticmethod

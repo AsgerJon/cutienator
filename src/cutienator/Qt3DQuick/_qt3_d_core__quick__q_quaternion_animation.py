@@ -162,6 +162,13 @@ class QQuaternionAnimation(QQuickPropertyAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::Quick::QQuaternionAnimation'
+  #  The signals Qt declares in Qt3DCore::Quick::QQuaternionAnimation, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'typeChanged', 'fromXRotationChanged', 'fromYRotationChanged',
+      'fromZRotationChanged', 'toXRotationChanged', 'toYRotationChanged',
+      'toZRotationChanged',
+  )
 
   #  What C++ makes a Qt3DCore::Quick::QQuaternionAnimation of, unasked,
   #  where a Qt3DCore::Quick::QQuaternionAnimation is taken: the one argument

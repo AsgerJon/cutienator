@@ -46,9 +46,17 @@ class Invoke(DocumentModel.Instruction):
   Every function of Qt's DocumentModel::Invoke that has a ritual and that
   Python can call so far, 2 names in all: 'asInvoke', 'accept'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  DocumentModel::Invoke that Python can read are attributes, 10 in all:
+  DocumentModel::Invoke that Python can read are attributes, 9 in all:
   'type', 'typeexpr', 'src', 'srcexpr', 'id', 'idLocation', 'namelist',
-  'autoforward', 'params', 'finalize'; see the section 'NAMESPACE'.
+  'autoforward', 'params'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member InstructionSequence
+    DocumentModel::Invoke::finalize': a list of 'DocumentModel::Instruction',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
 
   What to expect
   --------------
@@ -105,7 +113,6 @@ class Invoke(DocumentModel.Instruction):
   namelist = Field()
   autoforward = Field()
   params = Field()
-  finalize = Field()
 
   #  Virtual Variables
 
@@ -198,21 +205,6 @@ class Invoke(DocumentModel.Instruction):
     #  reads the data member QList<Param *> DocumentModel::Invoke::params
     address = self.uglySide.call('ritual_get_13DocumentModel6Invoke6params')
     return QList[DocumentModel.Param]._cuteInside(address, self)
-
-  @finalize.GET
-  def _getFinalize(self) -> QList[DocumentModel.Instruction]:
-    """
-    Reads Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Invoke::finalize' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    DocumentModel::Invoke. It keeps this object alive while it is held.
-    """
-    #  reads the data member InstructionSequence
-    #      DocumentModel::Invoke::finalize
-    address = self.uglySide.call(
-        'ritual_get_13DocumentModel6Invoke8finalize',
-    )
-    return QList[DocumentModel.Instruction]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,24 +320,6 @@ class Invoke(DocumentModel.Instruction):
     #  writes the data member QList<Param *> DocumentModel::Invoke::params
     self.uglySide.call(
         'ritual_set_13DocumentModel6Invoke6params', self._valueOf(value),
-    )
-
-  @finalize.SET
-  def _setFinalize(self, value: QList[DocumentModel.Instruction]) -> None:
-    """
-    Writes Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Invoke::finalize'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[DocumentModel.Instruction](value)
-    if not isinstance(value, QList[DocumentModel.Instruction]):
-      raise TypeException(
-          'finalize', value, QList[DocumentModel.Instruction])
-    #  writes the data member InstructionSequence
-    #      DocumentModel::Invoke::finalize
-    self.uglySide.call(
-        'ritual_set_13DocumentModel6Invoke8finalize', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

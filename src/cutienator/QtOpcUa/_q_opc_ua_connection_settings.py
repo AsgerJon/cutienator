@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QStringList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   """
@@ -33,9 +30,11 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaConnectionSettings that has a ritual and that
-  Python can call so far, 5 names in all: 'swap', 'sessionLocaleIds',
-  'setSessionLocaleIds', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  Python can call so far, 13 names in all: 'swap', 'sessionLocaleIds',
+  'setSessionLocaleIds', 'secureChannelLifeTime', 'setSecureChannelLifeTime',
+  'sessionTimeout', 'setSessionTimeout', 'requestTimeout',
+  'setRequestTimeout', 'connectTimeout', 'setConnectTimeout', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,30 +51,6 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaConnectionSettings::~QOpcUaConnectionSettings()': the
     destructor: Python removes its C++ QOpcUaConnectionSettings by it, and
     has no other use for it.
-  - Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::secureChannelLifeTime() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void
-    QOpcUaConnectionSettings::setSecureChannelLifeTime(std::chrono::
-    milliseconds lifeTime)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::sessionTimeout() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void
-    QOpcUaConnectionSettings::setSessionTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::requestTimeout() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void
-    QOpcUaConnectionSettings::setRequestTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::connectTimeout() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void
-    QOpcUaConnectionSettings::setConnectTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -89,11 +64,6 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaConnectionSettings back gives a copy the ritual
     made for Python, in a new cute QOpcUaConnectionSettings.
-  - Each name of Qt's QOpcUaConnectionSettings that has no cute function yet,
-    'connectTimeout', 'requestTimeout', 'secureChannelLifeTime',
-    'sessionTimeout', 'setConnectTimeout', 'setRequestTimeout',
-    'setSecureChannelLifeTime', 'setSessionTimeout', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +115,90 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     )
     return QStringList._cuteOwning(address)
 
+  def secureChannelLifeTime(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QOpcUaConnectionSettings::secureChannelLifeTime() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds
+    #      QOpcUaConnectionSettings::secureChannelLifeTime() const
+    return self.uglySide.call(
+        'ritual_ZNK24QOpcUaConnectionSettings21secureChannelLifeTimeEv',
+    )
+
+  def sessionTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QOpcUaConnectionSettings::sessionTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#sessionTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QOpcUaConnectionSettings::sessionTimeout()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK24QOpcUaConnectionSettings14sessionTimeoutEv',
+    )
+
+  def requestTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QOpcUaConnectionSettings::requestTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#requestTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QOpcUaConnectionSettings::requestTimeout()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK24QOpcUaConnectionSettings14requestTimeoutEv',
+    )
+
+  def connectTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QOpcUaConnectionSettings::connectTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#connectTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QOpcUaConnectionSettings::connectTimeout()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK24QOpcUaConnectionSettings14connectTimeoutEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +226,106 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QOpcUaConnectionSettings19setSessionLocaleIdsERK5QListI'
         '7QStringE',
         self._valueOf(localeIds),
+    )
+
+  @overload(int)
+  def setSecureChannelLifeTime(self, lifeTime: int) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaConnectionSettings::setSecureChannelLifeTime(std::chrono::
+    milliseconds lifeTime)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html
+
+    Parameters
+    ----------
+
+    lifeTime : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QOpcUaConnectionSettings::setSecureChannelLifeTime(std::chrono::
+    #      milliseconds lifeTime)
+    self.uglySide.call(
+        'ritual_ZN24QOpcUaConnectionSettings24setSecureChannelLifeTimeENSt6'
+        'chrono8durationIlSt5ratioILl1ELl1000EEEE',
+        lifeTime,
+    )
+
+  @overload(int)
+  def setSessionTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaConnectionSettings::setSessionTimeout(std::chrono::milliseconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#setSessionTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QOpcUaConnectionSettings::setSessionTimeout(std::chrono::
+    #      milliseconds timeout)
+    self.uglySide.call(
+        'ritual_ZN24QOpcUaConnectionSettings17setSessionTimeoutENSt6chrono8'
+        'durationIlSt5ratioILl1ELl1000EEEE',
+        timeout,
+    )
+
+  @overload(int)
+  def setRequestTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaConnectionSettings::setRequestTimeout(std::chrono::milliseconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#setRequestTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QOpcUaConnectionSettings::setRequestTimeout(std::chrono::
+    #      milliseconds timeout)
+    self.uglySide.call(
+        'ritual_ZN24QOpcUaConnectionSettings17setRequestTimeoutENSt6chrono8'
+        'durationIlSt5ratioILl1ELl1000EEEE',
+        timeout,
+    )
+
+  @overload(int)
+  def setConnectTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaConnectionSettings::setConnectTimeout(std::chrono::milliseconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#setConnectTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QOpcUaConnectionSettings::setConnectTimeout(std::chrono::
+    #      milliseconds timeout)
+    self.uglySide.call(
+        'ritual_ZN24QOpcUaConnectionSettings17setConnectTimeoutENSt6chrono8'
+        'durationIlSt5ratioILl1ELl1000EEEE',
+        timeout,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,108 +494,3 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QOpcUaConnectionSettings4swapERS_',
         self._addressOf(other),
     )
-
-  @staticmethod
-  def connectTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::connectTimeout() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.connectTimeout' has no cute function "
-        "yet. Qt's 'std::chrono::milliseconds "
-        "QOpcUaConnectionSettings::connectTimeout() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def requestTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::requestTimeout() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.requestTimeout' has no cute function "
-        "yet. Qt's 'std::chrono::milliseconds "
-        "QOpcUaConnectionSettings::requestTimeout() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def secureChannelLifeTime(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::secureChannelLifeTime() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.secureChannelLifeTime' has no cute "
-        "function yet. Qt's 'std::chrono::milliseconds "
-        "QOpcUaConnectionSettings::secureChannelLifeTime() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def sessionTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds
-    QOpcUaConnectionSettings::sessionTimeout() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.sessionTimeout' has no cute function "
-        "yet. Qt's 'std::chrono::milliseconds "
-        "QOpcUaConnectionSettings::sessionTimeout() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setConnectTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpcUaConnectionSettings::setConnectTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.setConnectTimeout' has no cute function "
-        "yet. Qt's 'void "
-        "QOpcUaConnectionSettings::setConnectTimeout(std::chrono::millisecon"
-        "ds timeout)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setRequestTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpcUaConnectionSettings::setRequestTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.setRequestTimeout' has no cute function "
-        "yet. Qt's 'void "
-        "QOpcUaConnectionSettings::setRequestTimeout(std::chrono::millisecon"
-        "ds timeout)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setSecureChannelLifeTime(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpcUaConnectionSettings::setSecureChannelLifeTime(std::chrono::
-    milliseconds lifeTime)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.setSecureChannelLifeTime' has no cute "
-        "function yet. Qt's 'void "
-        "QOpcUaConnectionSettings::setSecureChannelLifeTime(std::chrono::mil"
-        "liseconds lifeTime)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def setSessionTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpcUaConnectionSettings::setSessionTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.setSessionTimeout' has no cute function "
-        "yet. Qt's 'void "
-        "QOpcUaConnectionSettings::setSessionTimeout(std::chrono::millisecon"
-        "ds timeout)': takes a type Python has no way to hand over yet.")

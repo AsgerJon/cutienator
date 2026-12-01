@@ -17,11 +17,23 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQml import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QByteArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Serialize(CuteMixin, metaclass=MetaCute):
@@ -36,7 +48,8 @@ class Serialize(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Serialize yet. It can be made from Python, in 2
+  Every function of Qt's QV4::Serialize that has a ritual and that Python can
+  call so far, 1 name in all: 'deserialize'. It can be made from Python, in 2
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -48,9 +61,9 @@ class Serialize(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 7 functions Qt declares: 2 leans on 'QV4; 1 takes or gives a type
-  that cannot be passed yet; 1 Qt's library has no name for it, and its code
-  in Qt's source does not compile apart from its file.
+  3 of the 7 functions Qt declares: 1 takes or gives a type that cannot be
+  passed yet; 1 Qt's library has no name for it, and its code in Qt's source
+  does not compile apart from its file; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -65,13 +78,45 @@ class Serialize(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::Serialize back gives a copy the ritual made for
     Python, in a new cute QV4::Serialize.
   - Each name of Qt's QV4::Serialize that has no cute function yet,
-    'deserialize', 'serialize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'serialize', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QByteArray, WAIT['QV4.ExecutionEngine'])
+  @overload(QByteArray, NoneType)
+  def deserialize(
+      data: QByteArray,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::Serialize::deserialize(const QByteArray
+    &a0, ExecutionEngine *a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-serialize.html#deserialize
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  ReturnedValue QV4::Serialize::deserialize(const QByteArray &a0,
+    #      ExecutionEngine *a1)
+    return Rituals.call(
+        'ritual_ZN3QV49Serialize11deserializeERK10QByteArrayPNS_15Execution'
+        'EngineE',
+        CuteMixin._valueOf(data), CuteMixin._addressOf(engine),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,33 +225,12 @@ class Serialize(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def deserialize(*__, **_) -> Never:
-    """
-    - Qt's 'ReturnedValue QV4::Serialize::deserialize(const char *&a0,
-      ExecutionEngine *a1)': takes or gives a type that cannot be passed yet:
-      const char *&.
-    - Qt's 'ReturnedValue QV4::Serialize::deserialize(const QByteArray &a0,
-      ExecutionEngine *a1)': leans on 'QV4::Serialize::deserialize(char
-      const*&, QV4::ExecutionEngine*)', which Qt's source does not mark for
-      use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.Serialize.deserialize' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::Serialize::deserialize(const char *&a0, "
-        "ExecutionEngine *a1)': takes or gives a type that cannot be passed "
-        "yet: const char *&. Qt's 'ReturnedValue "
-        "QV4::Serialize::deserialize(const QByteArray &a0, ExecutionEngine "
-        "*a1)': leans on 'QV4::Serialize::deserialize(char const*&, "
-        "QV4::ExecutionEngine*)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
   def serialize(*__, **_) -> Never:
     """
     - Qt's 'void QV4::Serialize::serialize(QByteArray &a0, const Value &a1,
       ExecutionEngine *a2)': Qt's library has no name for it, and its code in
-      Qt's source does not compile apart from its file: use of undeclared
-      identifier 'WorkerUndefined'.
+      Qt's source does not compile apart from its file: member access into
+      incomplete type 'QV4::Heap::RegExp'.
     - Qt's 'QByteArray QV4::Serialize::serialize(const Value &a0,
       ExecutionEngine *a1)': leans on 'QV4::Serialize::serialize(QByteArray&,
       QV4::Value const&, QV4::ExecutionEngine*)', which Qt's source does not
@@ -216,8 +240,8 @@ class Serialize(CuteMixin, metaclass=MetaCute):
         "'QV4.Serialize.serialize' has no cute function yet. Qt's 'void "
         "QV4::Serialize::serialize(QByteArray &a0, const Value &a1, "
         "ExecutionEngine *a2)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'WorkerUndefined'. Qt's 'QByteArray "
+        "code in Qt's source does not compile apart from its file: member "
+        "access into incomplete type 'QV4::Heap::RegExp'. Qt's 'QByteArray "
         "QV4::Serialize::serialize(const Value &a0, ExecutionEngine *a1)': "
         "leans on 'QV4::Serialize::serialize(QByteArray&, QV4::Value "
         "const&, QV4::ExecutionEngine*)', which Qt's source does not mark "

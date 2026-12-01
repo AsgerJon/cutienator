@@ -50,13 +50,13 @@ class QQuickPropertyChanges(QQuickStateOperation):
   -----------
 
   Every function of Qt's QQuickPropertyChanges that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'tr', 'object',
-  'setObject', 'restoreEntryValues', 'setRestoreEntryValues', 'isExplicit',
-  'setIsExplicit', 'actions', 'containsProperty', 'containsValue',
-  'containsExpression', 'changeValue', 'changeExpression', 'removeProperty',
-  'value', 'expression', 'detachFromState', 'attachToState', 'property',
-  'objectChanged', 'restoreEntryValuesChanged', 'isExplicitChanged'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 24 names in all: 'metaObject', 'tr', 'd_func',
+  'object', 'setObject', 'restoreEntryValues', 'setRestoreEntryValues',
+  'isExplicit', 'setIsExplicit', 'actions', 'containsProperty',
+  'containsValue', 'containsExpression', 'changeValue', 'changeExpression',
+  'removeProperty', 'value', 'expression', 'detachFromState',
+  'attachToState', 'property', 'objectChanged', 'restoreEntryValuesChanged',
+  'isExplicitChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,11 +65,9 @@ class QQuickPropertyChanges(QQuickStateOperation):
     Qt's own inner workings.
   - Qt's 'int QQuickPropertyChanges::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickPropertyChangesPrivate *QQuickPropertyChanges::d_func()':
-    gives 'QQuickPropertyChangesPrivate', which has no cute class yet.
   - Qt's 'const QQuickPropertyChangesPrivate *QQuickPropertyChanges::d_func()
-    const': gives 'QQuickPropertyChangesPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickPropertyChangesPrivate
+    *QQuickPropertyChanges::d_func()' takes.
   - Qt's 'QQuickPropertyChanges::~QQuickPropertyChanges()': the destructor:
     Python never removes a C++ QQuickPropertyChanges.
 
@@ -148,6 +146,11 @@ class QQuickPropertyChanges(QQuickStateOperation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPropertyChanges'
+  #  The signals Qt declares in QQuickPropertyChanges, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'objectChanged', 'restoreEntryValuesChanged', 'isExplicitChanged',
+  )
 
   #  A C++ QQuickPropertyChanges Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -486,6 +489,23 @@ class QQuickPropertyChanges(QQuickStateOperation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickPropertyChangesPrivate
+    *QQuickPropertyChanges::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpropertychanges.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickPropertyChangesPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickPropertyChangesPrivate *QQuickPropertyChanges::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickPropertyChanges6d_funcEv')
 
   def actions(self) -> QList[QQuickStateAction]:
     """

@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList
+from ..QtCore import QList
 from ..QtGui import QPalette
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -86,7 +86,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFormBuilder that has a ritual and that
-  Python can call so far, 62 names in all: 'workingDirectory',
+  Python can call so far, 60 names in all: 'workingDirectory',
   'setWorkingDirectory', 'load', 'save', 'errorString', 'loadExtraInfo',
   'create', 'addMenuAction', 'applyProperties', 'applyPropertyInternally',
   'applyTabStops', 'createWidget', 'createLayout', 'createAction',
@@ -101,22 +101,29 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   'saveTableWidgetExtraInfo', 'saveComboBoxExtraInfo', 'saveButtonExtraInfo',
   'saveItemViewExtraInfo', 'setResourceBuilder', 'resourceBuilder',
   'saveResource', 'setTextBuilder', 'textBuilder', 'saveText', 'toVariant',
-  'toString', 'propertyMap', 'setupColorGroup', 'saveColorGroup',
-  'setupBrush', 'saveBrush', 'reset', 'initialize', 'toolBarAreaMetaEnum',
-  'domPixmap', 'toolbarAreaFromDOMAttributes'. It can be made from Python, in
-  1 way; see '__init__'.
+  'toString', 'setupColorGroup', 'saveColorGroup', 'setupBrush', 'saveBrush',
+  'reset', 'initialize', 'toolBarAreaMetaEnum', 'domPixmap'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFormBuilder::~QAbstractFormBuilder()': the destructor:
     Python never removes a C++ QAbstractFormBuilder.
+  - Qt's 'DomPropertyHash QAbstractFormBuilder::propertyMap(const
+    QList<DomProperty *> &properties)': gives a map to 'DomProperty', whose
+    class has no rituals of that map, so its cute class makes no kind of map
+    of it.
   - Qt's 'void QAbstractFormBuilder::setIconProperty(DomProperty &a0, const
     IconPaths &a1) const': names 'QAbstractFormBuilder::IconPaths', which has
     no cute class yet.
   - Qt's 'void QAbstractFormBuilder::setPixmapProperty(DomProperty &a0, const
     IconPaths &a1) const': names 'QAbstractFormBuilder::IconPaths', which has
     no cute class yet.
+  - Qt's 'Qt::ToolBarArea
+    QAbstractFormBuilder::toolbarAreaFromDOMAttributes(const DomPropertyHash
+    &attributeMap)': names a map to 'DomProperty', whose class has no rituals
+    of that map, so its cute class makes no kind of map of it.
 
   What has no ritual
   ------------------
@@ -135,7 +142,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractFormBuilder.
   - Each name of Qt's QAbstractFormBuilder that has no cute function yet,
-    'setIconProperty', 'setPixmapProperty', holds a function that raises
+    'propertyMap', 'setIconProperty', 'setPixmapProperty',
+    'toolbarAreaFromDOMAttributes', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -171,40 +179,6 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QAbstractFormBuilder8toStringEPK9DomString',
         CuteMixin._addressOf(str),
     )
-
-  @staticmethod
-  @overload(QList[DomProperty])
-  def propertyMap(properties: QList[DomProperty]) -> QHash[str, DomProperty]:
-    """
-    Calls Qt's 'DomPropertyHash QAbstractFormBuilder::propertyMap(const
-    QList<DomProperty *> &properties)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractformbuilder.html#propertyMap
-
-    Parameters
-    ----------
-
-    properties : QList[DomProperty]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    Returns
-    -------
-
-    QHash[str, DomProperty]
-      A new cute map around the copy Qt gave back. Python owns it.
-    """
-    #  DomPropertyHash QAbstractFormBuilder::propertyMap(const
-    #      QList<DomProperty *> &properties)
-    address = Rituals.call(
-        'ritual_ZN20QAbstractFormBuilder11propertyMapERK5QListIP11DomProper'
-        'tyE',
-        CuteMixin._valueOf(properties),
-    )
-    from . import DomProperty
-    return QHash[str, DomProperty]._cuteOwning(address)
 
   @staticmethod
   def toolBarAreaMetaEnum() -> QMetaEnum:
@@ -260,44 +234,6 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     )
     from . import DomResourcePixmap
     return DomResourcePixmap._cuteAt(address)
-
-  @staticmethod
-  @overload(QHash[str, DomProperty])
-  def toolbarAreaFromDOMAttributes(
-      attributeMap: QHash[str, DomProperty],
-  ) -> Qt.ToolBarArea:
-    """
-    Calls Qt's 'Qt::ToolBarArea
-    QAbstractFormBuilder::toolbarAreaFromDOMAttributes(const DomPropertyHash
-    &attributeMap)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractformbuilder.html
-
-    Parameters
-    ----------
-
-    attributeMap : QHash[str, DomProperty]
-      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
-      own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
-
-    Returns
-    -------
-
-    Qt.ToolBarArea
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'Qt.ToolBarArea(number)'
-      gives.
-    """
-    #  Qt::ToolBarArea
-    #      QAbstractFormBuilder::toolbarAreaFromDOMAttributes(const
-    #      DomPropertyHash &attributeMap)
-    return Qt.ToolBarArea(Rituals.call(
-        'ritual_ZN20QAbstractFormBuilder28toolbarAreaFromDOMAttributesERK5Q'
-        'HashI7QStringP11DomPropertyE',
-        CuteMixin._valueOf(attributeMap),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3308,6 +3244,21 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  def propertyMap(*__, **_) -> Never:
+    """
+    Qt's 'DomPropertyHash QAbstractFormBuilder::propertyMap(const
+    QList<DomProperty *> &properties)': gives a map to 'DomProperty', whose
+    class has no rituals of that map, so its cute class makes no kind of map
+    of it.
+    """
+    raise NotImplementedError(
+        "'QAbstractFormBuilder.propertyMap' has no cute function yet. Qt's "
+        "'DomPropertyHash QAbstractFormBuilder::propertyMap(const "
+        "QList<DomProperty *> &properties)': gives a map to 'DomProperty', "
+        "whose class has no rituals of that map, so its cute class makes no "
+        "kind of map of it.")
+
+  @staticmethod
   def setIconProperty(*__, **_) -> Never:
     """
     Qt's 'void QAbstractFormBuilder::setIconProperty(DomProperty &a0, const
@@ -3332,3 +3283,19 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QAbstractFormBuilder::setPixmapProperty(DomProperty "
         "&a0, const IconPaths &a1) const': names "
         "'QAbstractFormBuilder::IconPaths', which has no cute class yet.")
+
+  @staticmethod
+  def toolbarAreaFromDOMAttributes(*__, **_) -> Never:
+    """
+    Qt's 'Qt::ToolBarArea
+    QAbstractFormBuilder::toolbarAreaFromDOMAttributes(const DomPropertyHash
+    &attributeMap)': names a map to 'DomProperty', whose class has no rituals
+    of that map, so its cute class makes no kind of map of it.
+    """
+    raise NotImplementedError(
+        "'QAbstractFormBuilder.toolbarAreaFromDOMAttributes' has no cute "
+        "function yet. Qt's 'Qt::ToolBarArea "
+        "QAbstractFormBuilder::toolbarAreaFromDOMAttributes(const "
+        "DomPropertyHash &attributeMap)': names a map to 'DomProperty', "
+        "whose class has no rituals of that map, so its cute class makes no "
+        "kind of map of it.")

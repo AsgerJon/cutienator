@@ -16,37 +16,33 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class JSVisitor(CuteMixin, metaclass=MetaCute):
+class JSVisitor(QQmlJS.AST.BaseVisitor):
   """
   The cute side of Qt's QQmlJS::AST::JSVisitor: a plain Python object
   standing in front of one C++ QQmlJS::AST::JSVisitor.
+
+  It is built on the cute 'QQmlJS::AST::BaseVisitor', as Qt's
+  QQmlJS::AST::JSVisitor is built on Qt's QQmlJS::AST::BaseVisitor, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::JSVisitor that has a ritual and that
-  Python can call so far, 2 names in all: 'visit', 'endVisit'. It can be made
-  from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QQmlJS::AST::JSVisitor::preVisit(Node *a0)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::JSVisitor::postVisit(Node *a0)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
+  Python can call so far, 4 names in all: 'preVisit', 'postVisit', 'visit',
+  'endVisit'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -59,9 +55,6 @@ class JSVisitor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::JSVisitor.
-  - Each name of Qt's QQmlJS::AST::JSVisitor that has no cute function yet,
-    'postVisit', 'preVisit', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +135,49 @@ class JSVisitor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType)
+  def preVisit(self, a0: Optional[QQmlJS.AST.Node]) -> bool:
+    """
+    Calls Qt's 'bool QQmlJS::AST::JSVisitor::preVisit(Node *a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-ast-jsvisitor.html#preVisit
+
+    Parameters
+    ----------
+
+    a0 : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQmlJS::AST::JSVisitor::preVisit(Node *a0)
+    ritual = 'ritual_ZN6QQmlJS3AST9JSVisitor8preVisitEPNS0_4NodeE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN6QQmlJS3AST9JSVisitor8preVisitEPNS0_4NodeE'
+    return self.uglySide.call(ritual, self._addressOf(a0))
+
+  @overload(WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType)
+  def postVisit(self, a0: Optional[QQmlJS.AST.Node]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::JSVisitor::postVisit(Node *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-jsvisitor.html#postVisit
+
+    Parameters
+    ----------
+
+    a0 : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::JSVisitor::postVisit(Node *a0)
+    ritual = 'ritual_ZN6QQmlJS3AST9JSVisitor9postVisitEPNS0_4NodeE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN6QQmlJS3AST9JSVisitor9postVisitEPNS0_4NodeE'
+    self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(WAIT['QQmlJS.AST.TypeExpression'])
   @overload(NoneType)
@@ -5283,25 +5319,3 @@ class JSVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST9JSVisitor8endVisitEPNS0_10UiRequiredE')
     self.uglySide.call(ritual, self._addressOf(ast))
-
-  @staticmethod
-  def postVisit(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::JSVisitor::postVisit(Node *a0)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.JSVisitor.postVisit' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::JSVisitor::postVisit(Node *a0)': names "
-        "'QQmlJS::AST::Node', which has no cute class yet.")
-
-  @staticmethod
-  def preVisit(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlJS::AST::JSVisitor::preVisit(Node *a0)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.JSVisitor.preVisit' has no cute function yet. Qt's "
-        "'bool QQmlJS::AST::JSVisitor::preVisit(Node *a0)': names "
-        "'QQmlJS::AST::Node', which has no cute class yet.")

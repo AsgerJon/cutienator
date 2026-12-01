@@ -31,8 +31,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaMethod, QMetaObject, QMetaObjectBuilder
   from ..QtCore import QMetaProperty, QMetaType, QObject, QTypeRevision, QUrl
   from ..QtCore import QVariant
-  from . import QHashedStringRef, QQmlMetaObject, QQmlType, QQmlTypeModule
-  from . import QQmlTypePrivate, QQmlValueType
+  from . import QHashedStringRef, QQmlMetaObject, QQmlType, QQmlTypeLoader
+  from . import QQmlTypeModule, QQmlTypePrivate, QQmlValueType
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,6 +43,7 @@ else:
   QMetaType = WAIT['QMetaType']
   QObject = WAIT['QObject']
   QQmlType = WAIT['QQmlType']
+  QQmlTypeLoader = WAIT['QQmlTypeLoader']
   QQmlTypePrivate = WAIT['QQmlTypePrivate']
   QTypeRevision = WAIT['QTypeRevision']
   QUrl = WAIT['QUrl']
@@ -66,25 +67,29 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlMetaType that has a ritual and that Python can
-  call so far, 57 names in all: 'inlineComponentUrl', 'equalBaseUrls',
+  call so far, 64 names in all: 'inlineComponentUrl', 'equalBaseUrls',
   'normalizedUrl', 'registerType', 'registerInterface',
-  'registerCompositeType', 'findOrCreateSpeculativeInlineComponentType',
-  'unregisterType', 'registerMetaObjectForType', 'registerModule',
-  'protectModule', 'registerModuleImport', 'unregisterModuleImport',
-  'moduleImports', 'typeId', 'registerUndeletableType', 'qmlTypeNames',
-  'qmlTypes', 'qmlSingletonTypes', 'qmlAllTypes', 'qmlType', 'qmlTypeById',
+  'registerCompositeType', 'registerPluginTypes', 'typeForUrl',
+  'findOrCreateSpeculativeInlineComponentType', 'unregisterType',
+  'registerMetaObjectForType', 'registerModule', 'protectModule',
+  'registerModuleImport', 'unregisterModuleImport', 'moduleImports',
+  'typeId', 'registerUndeletableType', 'qmlTypeNames', 'qmlTypes',
+  'qmlSingletonTypes', 'qmlAllTypes', 'qmlType', 'qmlTypeById',
   'firstQmlTypeForAttachmentMetaObject', 'qmlListType', 'propertyCache',
   'rawMetaObjectForType', 'metaObjectForType', 'propertyCacheForType',
   'rawPropertyCacheForType', 'canConvert', 'freeUnusedTypesAndCaches',
   'defaultProperty', 'defaultMethod', 'toQObject', 'listValueType',
-  'isInterface', 'interfaceIId', 'isList', 'latestModuleVersion',
-  'isStronglyLockedModule', 'matchingModuleVersion', 'typeModule',
+  'attachedPropertiesFunc', 'isInterface', 'interfaceIId', 'isList',
+  'latestModuleVersion', 'isStronglyLockedModule', 'matchingModuleVersion',
+  'typeModule', 'findCachedCompilationUnit',
+  'prependCachedUnitLookupFunction', 'removeCachedUnitLookupFunction',
   'prettyTypeName', 'registerTypeAlias', 'registerAutoParentFunction',
   'registerSequentialContainer', 'unregisterSequentialContainer',
   'registerUnitCacheHook', 'clearTypeRegistrations', 'proxyData', 'clone',
-  'qmlRemoveModuleRegistration', 'qmlRegisterModuleTypes', 'isValueType',
-  'valueType', 'metaObjectForValueType', 'findPropertyCacheInCompositeTypes'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'qmlInsertModuleRegistration', 'qmlRemoveModuleRegistration',
+  'qmlRegisterModuleTypes', 'isValueType', 'valueType',
+  'metaObjectForValueType', 'findPropertyCacheInCompositeTypes'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,39 +117,15 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     QQmlPrivate::RegisterCompositeSingletonType &type, const
     QQmlType::SingletonInstanceInfo::ConstPtr &siinfo)': names
     'QQmlType::SingletonInstanceInfo::ConstPtr', which has no cute class yet.
-  - Qt's 'RegistrationResult QQmlMetaType::registerPluginTypes(QObject
-    *instance, const QString &basePath, const QString &uri, const QString
-    &typeNamespace, QTypeRevision version, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
-  - Qt's 'QQmlType QQmlMetaType::typeForUrl(const QUrl &url, const
-    QHashedStringRef &typeName, CompositeTypeLookupMode mode,
-    QList<QQmlError> *errors, QTypeRevision version)': names
-    'QList<QQmlError>', which has no cute class yet.
-  - Qt's 'QQmlAttachedPropertiesFunc
-    QQmlMetaType::attachedPropertiesFunc(QQmlTypeLoader *typeLoader, const
-    QMetaObject *a1)': gives a type Python has no way to take yet.
   - Qt's 'QList<QQmlPrivate::AutoParentFunction>
     QQmlMetaType::parentFunctions()': gives a type Python has no way to take
     yet.
-  - Qt's 'const QQmlPrivate::CachedQmlUnit
-    *QQmlMetaType::findCachedCompilationUnit(const QUrl &uri, CacheMode mode,
-    CachedUnitLookupError *status)': names
-    'QQmlMetaType::CachedUnitLookupError', which has no cute class yet.
-  - Qt's 'void QQmlMetaType::prependCachedUnitLookupFunction(QQmlPrivate::
-    QmlUnitCacheLookupFunction handler)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QQmlMetaType::removeCachedUnitLookupFunction(QQmlPrivate::
-    QmlUnitCacheLookupFunction handler)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'void QQmlMetaType::removeFromInlineComponents(QSet<QUrl>
     &container, const QQmlTypePrivate *reference)': names 'QSet<QUrl>', which
     has no cute class yet.
   - Qt's 'void QQmlMetaType::unregisterAutoParentFunction(const
     QQmlPrivate::AutoParentFunction &function)': names
     'QQmlPrivate::AutoParentFunction', which has no cute class yet.
-  - Qt's 'void QQmlMetaType::qmlInsertModuleRegistration(const QString &uri,
-    void (*)() registerFunction)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void QQmlMetaType::registerInternalCompositeType(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit)':
     names 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no
@@ -183,15 +164,12 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlMetaType back gives a copy the ritual made for
     Python, in a new cute QQmlMetaType.
   - Each name of Qt's QQmlMetaType that has no cute function yet,
-    'attachedPropertiesFunc', 'countInternalCompositeTypeSelfReferences',
-    'deepClearCompositeType', 'findCachedCompilationUnit',
+    'countInternalCompositeTypeSelfReferences', 'deepClearCompositeType',
     'findCompositeType', 'findOrCreateFactualInlineComponentType',
     'obtainCompilationUnit', 'parentFunctions',
-    'prependCachedUnitLookupFunction', 'qmlInsertModuleRegistration',
     'registerCompositeSingletonType', 'registerInternalCompositeType',
-    'registerPluginTypes', 'registerSingletonType',
-    'removeCachedUnitLookupFunction', 'removeFromInlineComponents',
-    'removeQQmlTypePrivate', 'typeForUrl', 'unregisterAutoParentFunction',
+    'registerSingletonType', 'removeFromInlineComponents',
+    'removeQQmlTypePrivate', 'unregisterAutoParentFunction',
     'unregisterInternalCompositeType', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -438,6 +416,137 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlMetaType21registerCompositeTypeERKN11QQmlPrivate21R'
         'egisterCompositeTypeE',
         CuteMixin._valueOf(type),
+    )
+    from . import QQmlType
+    return QQmlType._cuteOwning(address)
+
+  @staticmethod
+  @overload(QObject, str, str, str, QTypeRevision, int)
+  @overload(QObject, str, str, str, QTypeRevision, NoneType)
+  @overload(NoneType, str, str, str, QTypeRevision, int)
+  @overload(NoneType, str, str, str, QTypeRevision, NoneType)
+  def registerPluginTypes(
+      instance: Optional[QObject],
+      basePath: str,
+      uri: str,
+      typeNamespace: str,
+      version: QTypeRevision,
+      errors: Optional[int],
+  ) -> RegistrationResult:
+    """
+    Calls Qt's 'RegistrationResult QQmlMetaType::registerPluginTypes(QObject
+    *instance, const QString &basePath, const QString &uri, const QString
+    &typeNamespace, QTypeRevision version, QList<QQmlError> *errors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#registerPluginTypes
+
+    Parameters
+    ----------
+
+    instance : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    basePath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    typeNamespace : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    RegistrationResult
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'RegistrationResult(number)' gives.
+    """
+    #  RegistrationResult QQmlMetaType::registerPluginTypes(QObject
+    #      *instance, const QString &basePath, const QString &uri, const
+    #      QString &typeNamespace, QTypeRevision version, QList<QQmlError>
+    #      *errors)
+    return QQmlMetaType.RegistrationResult(Rituals.call(
+        'ritual_ZN12QQmlMetaType19registerPluginTypesEP7QObjectRK7QStringS4'
+        '_S4_13QTypeRevisionP5QListI9QQmlErrorE',
+        CuteMixin._addressOf(instance, 'QObject'), basePath, uri,
+        typeNamespace, CuteMixin._valueOf(version), errors,
+    ))
+
+  @staticmethod
+  @overload(QUrl, QHashedStringRef, CompositeTypeLookupMode, int)
+  @overload(QUrl, QHashedStringRef, CompositeTypeLookupMode, NoneType)
+  @overload(
+      QUrl, QHashedStringRef, CompositeTypeLookupMode, int, QTypeRevision,
+  )
+  @overload(
+      QUrl, QHashedStringRef, CompositeTypeLookupMode, NoneType,
+      QTypeRevision,
+  )
+  def typeForUrl(
+      url: QUrl,
+      typeName: QHashedStringRef,
+      mode: CompositeTypeLookupMode,
+      errors: Optional[int],
+      version: Optional[QTypeRevision] = None,
+  ) -> QQmlType:
+    """
+    Calls Qt's 'QQmlType QQmlMetaType::typeForUrl(const QUrl &url, const
+    QHashedStringRef &typeName, CompositeTypeLookupMode mode,
+    QList<QQmlError> *errors, QTypeRevision version)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlmetatype.html#typeForUrl
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    typeName : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    mode : CompositeTypeLookupMode
+      Passed on as its number.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    version : Optional[QTypeRevision]
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own. May be left out, as in Qt: a new 'QTypeRevision()' is
+      then passed on.
+
+    Returns
+    -------
+
+    QQmlType
+      A new cute QQmlType around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlType QQmlMetaType::typeForUrl(const QUrl &url, const
+    #      QHashedStringRef &typeName, CompositeTypeLookupMode mode,
+    #      QList<QQmlError> *errors, QTypeRevision version)
+    if version is None:
+      from ..QtCore import QTypeRevision
+      version = QTypeRevision()
+    address = Rituals.call(
+        'ritual_ZN12QQmlMetaType10typeForUrlERK4QUrlRK16QHashedStringRefNS_'
+        '23CompositeTypeLookupModeEP5QListI9QQmlErrorE13QTypeRevision',
+        CuteMixin._valueOf(url), CuteMixin._valueOf(typeName), mode.value,
+        errors, CuteMixin._valueOf(version),
     )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
@@ -1728,6 +1837,51 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return QMetaType._cuteOwning(address)
 
   @staticmethod
+  @overload(QQmlTypeLoader, QMetaObject)
+  @overload(QQmlTypeLoader, NoneType)
+  @overload(NoneType, QMetaObject)
+  @overload(NoneType, NoneType)
+  def attachedPropertiesFunc(
+      typeLoader: Optional[QQmlTypeLoader],
+      mo: Optional[QMetaObject],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlAttachedPropertiesFunc
+    QQmlMetaType::attachedPropertiesFunc(QQmlTypeLoader *typeLoader, const
+    QMetaObject *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#attachedPropertiesFunc
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mo : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QObject *(*)(QObject *)', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlAttachedPropertiesFunc
+    #      QQmlMetaType::attachedPropertiesFunc(QQmlTypeLoader *typeLoader,
+    #      const QMetaObject *a1)
+    return Rituals.call(
+        'ritual_ZN12QQmlMetaType22attachedPropertiesFuncEP14QQmlTypeLoaderP'
+        'K11QMetaObject',
+        CuteMixin._addressOf(typeLoader), CuteMixin._addressOf(mo,
+        'QMetaObject'),
+    )
+
+  @staticmethod
   @overload(QMetaType)
   def isInterface(type: QMetaType) -> bool:
     """
@@ -1930,6 +2084,109 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlTypeModule
     return QQmlTypeModule._cuteAt(address)
+
+  @staticmethod
+  @overload(QUrl, CacheMode, int)
+  @overload(QUrl, CacheMode, NoneType)
+  def findCachedCompilationUnit(
+      uri: QUrl,
+      mode: CacheMode,
+      status: Optional[int],
+  ) -> Optional[QQmlPrivate.CachedQmlUnit]:
+    """
+    Calls Qt's 'const QQmlPrivate::CachedQmlUnit
+    *QQmlMetaType::findCachedCompilationUnit(const QUrl &uri, CacheMode mode,
+    CachedUnitLookupError *status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#findCachedCompilationUnit
+
+    Parameters
+    ----------
+
+    uri : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    mode : CacheMode
+      Passed on as its number.
+
+    status : Optional[int]
+      The address of a 'QQmlMetaType::CachedUnitLookupError', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QQmlPrivate.CachedQmlUnit]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QQmlPrivate::CachedQmlUnit
+    #      *QQmlMetaType::findCachedCompilationUnit(const QUrl &uri,
+    #      CacheMode mode, CachedUnitLookupError *status)
+    address = Rituals.call(
+        'ritual_ZN12QQmlMetaType25findCachedCompilationUnitERK4QUrlNS_9Cach'
+        'eModeEPNS_21CachedUnitLookupErrorE',
+        CuteMixin._valueOf(uri), mode.value, status,
+    )
+    return QQmlPrivate.CachedQmlUnit._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def prependCachedUnitLookupFunction(handler: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlMetaType::prependCachedUnitLookupFunction(QQmlPrivate::
+    QmlUnitCacheLookupFunction handler)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#prependCachedUnitLookupFunction
+
+    Parameters
+    ----------
+
+    handler : Optional[int]
+      The address of a 'const CachedQmlUnit *(*)(const QUrl &)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlMetaType::prependCachedUnitLookupFunction(QQmlPrivate::
+    #      QmlUnitCacheLookupFunction handler)
+    Rituals.call(
+        'ritual_ZN12QQmlMetaType31prependCachedUnitLookupFunctionEPFPKN11QQ'
+        'mlPrivate13CachedQmlUnitERK4QUrlE',
+        handler,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def removeCachedUnitLookupFunction(handler: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlMetaType::removeCachedUnitLookupFunction(QQmlPrivate::
+    QmlUnitCacheLookupFunction handler)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#removeCachedUnitLookupFunction
+
+    Parameters
+    ----------
+
+    handler : Optional[int]
+      The address of a 'const CachedQmlUnit *(*)(const QUrl &)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlMetaType::removeCachedUnitLookupFunction(QQmlPrivate::
+    #      QmlUnitCacheLookupFunction handler)
+    Rituals.call(
+        'ritual_ZN12QQmlMetaType30removeCachedUnitLookupFunctionEPFPKN11QQm'
+        'lPrivate13CachedQmlUnitERK4QUrlE',
+        handler,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -2222,6 +2479,38 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str, int)
+  @overload(str, NoneType)
+  def qmlInsertModuleRegistration(
+      uri: str,
+      registerFunction: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlMetaType::qmlInsertModuleRegistration(const QString
+    &uri, void (*)() registerFunction)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#qmlInsertModuleRegistration
+
+    Parameters
+    ----------
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    registerFunction : Optional[int]
+      The address of a 'void (*)()', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QQmlMetaType::qmlInsertModuleRegistration(const QString &uri,
+    #      void (*)() registerFunction)
+    Rituals.call(
+        'ritual_ZN12QQmlMetaType27qmlInsertModuleRegistrationERK7QStringPFv'
+        'vE',
+        uri, registerFunction,
+    )
+
+  @staticmethod
   @overload(str)
   def qmlRemoveModuleRegistration(uri: str) -> None:
     """
@@ -2488,20 +2777,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def attachedPropertiesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QQmlAttachedPropertiesFunc
-    QQmlMetaType::attachedPropertiesFunc(QQmlTypeLoader *typeLoader, const
-    QMetaObject *a1)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.attachedPropertiesFunc' has no cute function yet. "
-        "Qt's 'QQmlAttachedPropertiesFunc "
-        "QQmlMetaType::attachedPropertiesFunc(QQmlTypeLoader *typeLoader, "
-        "const QMetaObject *a1)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
   def countInternalCompositeTypeSelfReferences(*__, **_) -> Never:
     """
     Qt's 'int QQmlMetaType::countInternalCompositeTypeSelfReferences(const
@@ -2532,22 +2807,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &oldUnit)': "
         "names 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def findCachedCompilationUnit(*__, **_) -> Never:
-    """
-    Qt's 'const QQmlPrivate::CachedQmlUnit
-    *QQmlMetaType::findCachedCompilationUnit(const QUrl &uri, CacheMode mode,
-    CachedUnitLookupError *status)': names
-    'QQmlMetaType::CachedUnitLookupError', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.findCachedCompilationUnit' has no cute function yet. "
-        "Qt's 'const QQmlPrivate::CachedQmlUnit "
-        "*QQmlMetaType::findCachedCompilationUnit(const QUrl &uri, "
-        "CacheMode mode, CachedUnitLookupError *status)': names "
-        "'QQmlMetaType::CachedUnitLookupError', which has no cute class yet."
-    )
 
   @staticmethod
   def findCompositeType(*__, **_) -> Never:
@@ -2634,33 +2893,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "to take yet.")
 
   @staticmethod
-  def prependCachedUnitLookupFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlMetaType::prependCachedUnitLookupFunction(QQmlPrivate::
-    QmlUnitCacheLookupFunction handler)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.prependCachedUnitLookupFunction' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlMetaType::prependCachedUnitLookupFunction(QQmlPrivate::QmlUnitC"
-        "acheLookupFunction handler)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def qmlInsertModuleRegistration(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlMetaType::qmlInsertModuleRegistration(const QString &uri,
-    void (*)() registerFunction)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.qmlInsertModuleRegistration' has no cute function "
-        "yet. Qt's 'void QQmlMetaType::qmlInsertModuleRegistration(const "
-        "QString &uri, void (*)() registerFunction)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
   def registerCompositeSingletonType(*__, **_) -> Never:
     """
     Qt's 'QQmlType QQmlMetaType::registerCompositeSingletonType(const
@@ -2694,21 +2926,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "cute class yet.")
 
   @staticmethod
-  def registerPluginTypes(*__, **_) -> Never:
-    """
-    Qt's 'RegistrationResult QQmlMetaType::registerPluginTypes(QObject
-    *instance, const QString &basePath, const QString &uri, const QString
-    &typeNamespace, QTypeRevision version, QList<QQmlError> *errors)': names
-    'QList<QQmlError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.registerPluginTypes' has no cute function yet. Qt's "
-        "'RegistrationResult QQmlMetaType::registerPluginTypes(QObject "
-        "*instance, const QString &basePath, const QString &uri, const "
-        "QString &typeNamespace, QTypeRevision version, QList<QQmlError> "
-        "*errors)': names 'QList<QQmlError>', which has no cute class yet.")
-
-  @staticmethod
   def registerSingletonType(*__, **_) -> Never:
     """
     Qt's 'QQmlType QQmlMetaType::registerSingletonType(const
@@ -2723,20 +2940,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "QQmlType::SingletonInstanceInfo::ConstPtr &siinfo)': names "
         "'QQmlType::SingletonInstanceInfo::ConstPtr', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def removeCachedUnitLookupFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlMetaType::removeCachedUnitLookupFunction(QQmlPrivate::
-    QmlUnitCacheLookupFunction handler)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.removeCachedUnitLookupFunction' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlMetaType::removeCachedUnitLookupFunction(QQmlPrivate::QmlUnitCa"
-        "cheLookupFunction handler)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def removeFromInlineComponents(*__, **_) -> Never:
@@ -2766,21 +2969,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "'QQmlMetaType.removeQQmlTypePrivate' has no cute function yet. "
         "Qt's 'QQmlMetaType::removeQQmlTypePrivate': a template: a pattern "
         "and no single function.")
-
-  @staticmethod
-  def typeForUrl(*__, **_) -> Never:
-    """
-    Qt's 'QQmlType QQmlMetaType::typeForUrl(const QUrl &url, const
-    QHashedStringRef &typeName, CompositeTypeLookupMode mode,
-    QList<QQmlError> *errors, QTypeRevision version)': names
-    'QList<QQmlError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.typeForUrl' has no cute function yet. Qt's 'QQmlType "
-        "QQmlMetaType::typeForUrl(const QUrl &url, const QHashedStringRef "
-        "&typeName, CompositeTypeLookupMode mode, QList<QQmlError> *errors, "
-        "QTypeRevision version)': names 'QList<QQmlError>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def unregisterAutoParentFunction(*__, **_) -> Never:

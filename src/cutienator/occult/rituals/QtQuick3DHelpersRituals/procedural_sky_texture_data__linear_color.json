@@ -1,0 +1,55 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DHelpers/6.12.0/QtQuick3DHelpers/private/proceduralskytexturedata",
+    "_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERK6QColor": [
+      "address", "address"
+    ],
+    "ritual_ZN24ProceduralSkyTextureData11LinearColorC1Ev": ["address"],
+    "ritual_ZNK24ProceduralSkyTextureData11LinearColor11interpolateERKS0_f": [
+      "address", "address", "address", "float"
+    ],
+    "ritual_ZNK24ProceduralSkyTextureData11LinearColor5blendERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK24ProceduralSkyTextureData11LinearColor10toRGBE9995Ev": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK24ProceduralSkyTextureData11LinearColor7toRGBA8Ev": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK24ProceduralSkyTextureData11LinearColor7toRGBE8Ev": [
+      "unsigned int", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData11LinearColor1r": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData11LinearColor1r": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData11LinearColor1g": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData11LinearColor1g": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData11LinearColor1b": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData11LinearColor1b": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData11LinearColor1a": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData11LinearColor1a": [
+      "nothing", "address", "float"
+    ],
+    "ritual_drop_ProceduralSkyTextureData_LinearColor__ProceduralSkyTextureData_LinearColor": [
+      "nothing", "address"
+    ]
+  }
+}

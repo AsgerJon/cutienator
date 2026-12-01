@@ -21,7 +21,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QSSGMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,8 +59,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   'loadMesh', 'fromRuntimeData', 'isValid', 'save', 'hasLightmapUVChannel',
   'createLightmapUVChannel'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QSSGMesh::Mesh that Python can read
-  are attributes, 4 in all: 'm_vertexBuffer', 'm_indexBuffer',
-  'm_targetBuffer', 'm_subsets'; see the section 'NAMESPACE'.
+  are attributes, 3 in all: 'm_vertexBuffer', 'm_indexBuffer',
+  'm_targetBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +84,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     the enum 'QSSGRenderDrawMode', whose class cannot be named here.
   - Qt's 'reads the data member Winding QSSGMesh::Mesh::m_winding': gives the
     enum 'QSSGRenderWinding', whose class cannot be named here.
+  - Qt's 'reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets': a
+    list of 'QSSGMesh::Mesh::Subset', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -1831,7 +1833,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   m_vertexBuffer = Field()
   m_indexBuffer = Field()
   m_targetBuffer = Field()
-  m_subsets = Field()
 
   #  Virtual Variables
 
@@ -1874,18 +1875,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  reads the data member TargetBuffer QSSGMesh::Mesh::m_targetBuffer
     address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh14m_targetBuffer')
     return QSSGMesh.Mesh.TargetBuffer._cuteInside(address, self)
-
-  @m_subsets.GET
-  def _getM_subsets(self) -> QList[Subset]:
-    """
-    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
-    QSSGMesh::Mesh::m_subsets' in place: what it gives stands for the member
-    itself, and a change made through it changes this QSSGMesh::Mesh. It
-    keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
-    address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh9m_subsets')
-    return QList[QSSGMesh.Mesh.Subset]._cuteInside(address, self)
 
   def vertexBuffer(self) -> VertexBuffer:
     """
@@ -2032,22 +2021,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  writes the data member TargetBuffer QSSGMesh::Mesh::m_targetBuffer
     self.uglySide.call(
         'ritual_set_8QSSGMesh4Mesh14m_targetBuffer', self._valueOf(value),
-    )
-
-  @m_subsets.SET
-  def _setM_subsets(self, value: QList[Subset]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
-    QSSGMesh::Mesh::m_subsets'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGMesh.Mesh.Subset](value)
-    if not isinstance(value, QList[QSSGMesh.Mesh.Subset]):
-      raise TypeException('m_subsets', value, QList[QSSGMesh.Mesh.Subset])
-    #  writes the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
-    self.uglySide.call(
-        'ritual_set_8QSSGMesh4Mesh9m_subsets', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

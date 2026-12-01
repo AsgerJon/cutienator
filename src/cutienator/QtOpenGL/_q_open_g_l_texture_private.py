@@ -19,13 +19,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QOpenGLTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from . import QOpenGLPixelTransferOptions
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QOpenGLPixelTransferOptions = WAIT['QOpenGLPixelTransferOptions']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,21 +52,22 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTexturePrivate that has a ritual and that
-  Python can call so far, 15 names in all: 'q_func', 'destroy', 'bind',
-  'release', 'isBound', 'allocateStorage', 'allocateMutableStorage',
-  'allocateImmutableStorage', 'setWrapMode', 'wrapMode', 'createTextureView',
-  'evaluateMipLevels', 'maximumMipLevelCount', 'mipLevelSize',
-  'isUsingImmutableStorage'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QOpenGLTexturePrivate that Python can
-  read are attributes, 31 in all: 'q_ptr', 'context', 'target',
-  'bindingTarget', 'textureId', 'format', 'formatClass',
-  'requestedMipLevels', 'mipLevels', 'layers', 'faces', 'samples',
-  'fixedSamplePositions', 'baseLevel', 'maxLevel', 'depthStencilMode',
-  'comparisonFunction', 'comparisonMode', 'minFilter', 'magFilter',
-  'maxAnisotropy', 'borderColor', 'minLevelOfDetail', 'maxLevelOfDetail',
-  'levelOfDetailBias', 'textureView', 'autoGenerateMipMaps',
-  'storageAllocated', 'texFuncs', 'functions', 'features'; see the section
-  'NAMESPACE'.
+  Python can call so far, 19 names in all: 'q_func',
+  'initializeOpenGLFunctions', 'create', 'destroy', 'bind', 'release',
+  'isBound', 'allocateStorage', 'allocateMutableStorage',
+  'allocateImmutableStorage', 'setData', 'setCompressedData', 'setWrapMode',
+  'wrapMode', 'createTextureView', 'evaluateMipLevels',
+  'maximumMipLevelCount', 'mipLevelSize', 'isUsingImmutableStorage'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOpenGLTexturePrivate that Python can read are attributes, 31 in all:
+  'q_ptr', 'context', 'target', 'bindingTarget', 'textureId', 'format',
+  'formatClass', 'requestedMipLevels', 'mipLevels', 'layers', 'faces',
+  'samples', 'fixedSamplePositions', 'baseLevel', 'maxLevel',
+  'depthStencilMode', 'comparisonFunction', 'comparisonMode', 'minFilter',
+  'magFilter', 'maxAnisotropy', 'borderColor', 'minLevelOfDetail',
+  'maxLevelOfDetail', 'levelOfDetailBias', 'textureView',
+  'autoGenerateMipMaps', 'storageAllocated', 'texFuncs', 'functions',
+  'features'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,25 +77,12 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'const QOpenGLTexture *QOpenGLTexturePrivate::q_func() const': takes
     in Python what 'QOpenGLTexture *QOpenGLTexturePrivate::q_func()' takes.
-  - Qt's 'void QOpenGLTexturePrivate::setData(int mipLevel, int layer, int
-    layerCount, QOpenGLTexture::CubeMapFace cubeFace,
-    QOpenGLTexture::PixelFormat sourceFormat, QOpenGLTexture::PixelType
-    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexturePrivate::setData(int xOffset, int yOffset, int
-    zOffset, int width, int height, int depth, int mipLevel, int layer, int
-    layerCount, QOpenGLTexture::CubeMapFace cubeFace,
-    QOpenGLTexture::PixelFormat sourceFormat, QOpenGLTexture::PixelType
-    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 leans on 'QOpenGLTextureHelper; 1
-  cannot be called and cannot be called through the meta-object and cannot be
-  copied; 1 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file.
+  1 of the 29 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -102,8 +97,7 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpenGLTexturePrivate back gives a copy the ritual
     made for Python, in a new cute QOpenGLTexturePrivate.
   - Each name of Qt's QOpenGLTexturePrivate that has no cute function yet,
-    'create', 'initializeOpenGLFunctions', 'resetFuncs', 'setCompressedData',
-    'setData', holds a function that raises 'NotImplementedError', and its
+    'resetFuncs', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
 
@@ -1138,6 +1132,245 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_21QOpenGLTexturePrivate8features', value.value,
     )
 
+  @overload(
+      int, int, int, QOpenGLTexture.CubeMapFace, QOpenGLTexture.PixelFormat,
+      QOpenGLTexture.PixelType, object, QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, QOpenGLTexture.CubeMapFace, QOpenGLTexture.PixelFormat,
+      QOpenGLTexture.PixelType, object, NoneType,
+  )
+  def setData(
+      self,
+      mipLevel: int,
+      layer: int,
+      layerCount: int,
+      cubeFace: QOpenGLTexture.CubeMapFace,
+      sourceFormat: QOpenGLTexture.PixelFormat,
+      sourceType: QOpenGLTexture.PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexturePrivate::setData(int mipLevel, int layer,
+    int layerCount, QOpenGLTexture::CubeMapFace cubeFace,
+    QOpenGLTexture::PixelFormat sourceFormat, QOpenGLTexture::PixelType
+    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
+    options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltextureprivate.html#setData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    layerCount : int
+      Passed on as it is.
+
+    cubeFace : QOpenGLTexture.CubeMapFace
+      Passed on as its number.
+
+    sourceFormat : QOpenGLTexture.PixelFormat
+      Passed on as its number.
+
+    sourceType : QOpenGLTexture.PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QOpenGLTexturePrivate::setData(int mipLevel, int layer, int
+    #      layerCount, QOpenGLTexture::CubeMapFace cubeFace,
+    #      QOpenGLTexture::PixelFormat sourceFormat,
+    #      QOpenGLTexture::PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN21QOpenGLTexturePrivate7setDataEiiiN14QOpenGLTexture11Cub'
+        'eMapFaceENS0_11PixelFormatENS0_9PixelTypeEPKvPK27QOpenGLPixelTrans'
+        'ferOptions',
+        mipLevel, layer, layerCount, cubeFace.value, sourceFormat.value,
+        sourceType.value, data[0], self._addressOf(options),
+    )
+
+  @overload(
+      int, int, int, int, int, int, int, int, int,
+      QOpenGLTexture.CubeMapFace, QOpenGLTexture.PixelFormat,
+      QOpenGLTexture.PixelType, object, QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, int,
+      QOpenGLTexture.CubeMapFace, QOpenGLTexture.PixelFormat,
+      QOpenGLTexture.PixelType, object, NoneType,
+  )
+  def setData(
+      self,
+      xOffset: int,
+      yOffset: int,
+      zOffset: int,
+      width: int,
+      height: int,
+      depth: int,
+      mipLevel: int,
+      layer: int,
+      layerCount: int,
+      cubeFace: QOpenGLTexture.CubeMapFace,
+      sourceFormat: QOpenGLTexture.PixelFormat,
+      sourceType: QOpenGLTexture.PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexturePrivate::setData(int xOffset, int yOffset,
+    int zOffset, int width, int height, int depth, int mipLevel, int layer,
+    int layerCount, QOpenGLTexture::CubeMapFace cubeFace,
+    QOpenGLTexture::PixelFormat sourceFormat, QOpenGLTexture::PixelType
+    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
+    options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltextureprivate.html#setData
+
+    Parameters
+    ----------
+
+    xOffset : int
+      Passed on as it is.
+
+    yOffset : int
+      Passed on as it is.
+
+    zOffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    layerCount : int
+      Passed on as it is.
+
+    cubeFace : QOpenGLTexture.CubeMapFace
+      Passed on as its number.
+
+    sourceFormat : QOpenGLTexture.PixelFormat
+      Passed on as its number.
+
+    sourceType : QOpenGLTexture.PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QOpenGLTexturePrivate::setData(int xOffset, int yOffset, int
+    #      zOffset, int width, int height, int depth, int mipLevel, int
+    #      layer, int layerCount, QOpenGLTexture::CubeMapFace cubeFace,
+    #      QOpenGLTexture::PixelFormat sourceFormat,
+    #      QOpenGLTexture::PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN21QOpenGLTexturePrivate7setDataEiiiiiiiiiN14QOpenGLTextur'
+        'e11CubeMapFaceENS0_11PixelFormatENS0_9PixelTypeEPKvPK27QOpenGLPixe'
+        'lTransferOptions',
+        xOffset, yOffset, zOffset, width, height, depth, mipLevel, layer,
+        layerCount, cubeFace.value, sourceFormat.value, sourceType.value,
+        data[0], self._addressOf(options),
+    )
+
+  @overload(
+      int, int, int, QOpenGLTexture.CubeMapFace, int, object,
+      QOpenGLPixelTransferOptions,
+  )
+  @overload(int, int, int, QOpenGLTexture.CubeMapFace, int, object, NoneType)
+  def setCompressedData(
+      self,
+      mipLevel: int,
+      layer: int,
+      layerCount: int,
+      cubeFace: QOpenGLTexture.CubeMapFace,
+      dataSize: int,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexturePrivate::setCompressedData(int mipLevel,
+    int layer, int layerCount, QOpenGLTexture::CubeMapFace cubeFace, int
+    dataSize, const void *data, const QOpenGLPixelTransferOptions *const
+    options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltextureprivate.html#setCompressedData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    layerCount : int
+      Passed on as it is.
+
+    cubeFace : QOpenGLTexture.CubeMapFace
+      Passed on as its number.
+
+    dataSize : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QOpenGLTexturePrivate::setCompressedData(int mipLevel, int layer,
+    #      int layerCount, QOpenGLTexture::CubeMapFace cubeFace, int
+    #      dataSize, const void *data, const QOpenGLPixelTransferOptions
+    #      *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN21QOpenGLTexturePrivate17setCompressedDataEiiiN14QOpenGLT'
+        'exture11CubeMapFaceEiPKvPK27QOpenGLPixelTransferOptions',
+        mipLevel, layer, layerCount, cubeFace.value, dataSize, data[0],
+        self._addressOf(options),
+    )
+
   @overload(QOpenGLTexture.WrapMode)
   def setWrapMode(self, mode: QOpenGLTexture.WrapMode) -> None:
     """
@@ -1306,6 +1539,27 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     #  QOpenGLTexture *QOpenGLTexturePrivate::q_func()
     address = self.uglySide.call('ritual_ZN21QOpenGLTexturePrivate6q_funcEv')
     return QOpenGLTexture._cuteAt(address)
+
+  def initializeOpenGLFunctions(self) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexturePrivate::initializeOpenGLFunctions()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltextureprivate.html
+    """
+    #  void QOpenGLTexturePrivate::initializeOpenGLFunctions()
+    self.uglySide.call(
+        'ritual_ZN21QOpenGLTexturePrivate25initializeOpenGLFunctionsEv',
+    )
+
+  def create(self) -> bool:
+    """
+    Calls Qt's 'bool QOpenGLTexturePrivate::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltextureprivate.html#create
+    """
+    #  bool QOpenGLTexturePrivate::create()
+    return self.uglySide.call('ritual_ZN21QOpenGLTexturePrivate6createEv')
 
   def destroy(self) -> None:
     """
@@ -1476,41 +1730,6 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'bool QOpenGLTexturePrivate::create()': leans on
-    'QOpenGLTextureHelper::qt_TextureImage2D(unsigned int, unsigned int,
-    unsigned int, int, unsigned int, int, int, int, unsigned int, unsigned
-    int, void const*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexturePrivate.create' has no cute function yet. Qt's "
-        "'bool QOpenGLTexturePrivate::create()': leans on "
-        "'QOpenGLTextureHelper::qt_TextureImage2D(unsigned int, unsigned "
-        "int, unsigned int, int, unsigned int, int, int, int, unsigned int, "
-        "unsigned int, void const*)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def initializeOpenGLFunctions(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLTexturePrivate::initializeOpenGLFunctions()': leans on
-    'QOpenGLTextureHelper::qt_TextureImage2D(unsigned int, unsigned int,
-    unsigned int, int, unsigned int, int, int, int, unsigned int, unsigned
-    int, void const*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexturePrivate.initializeOpenGLFunctions' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLTexturePrivate::initializeOpenGLFunctions()': leans on "
-        "'QOpenGLTextureHelper::qt_TextureImage2D(unsigned int, unsigned "
-        "int, unsigned int, int, unsigned int, int, int, int, unsigned int, "
-        "unsigned int, void const*)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
   def resetFuncs(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLTexturePrivate::resetFuncs(QOpenGLTextureHelper
@@ -1531,53 +1750,3 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def setCompressedData(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLTexturePrivate::setCompressedData(int mipLevel, int
-    layer, int layerCount, QOpenGLTexture::CubeMapFace cubeFace, int
-    dataSize, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'isCompressedFormat'.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexturePrivate.setCompressedData' has no cute function "
-        "yet. Qt's 'void QOpenGLTexturePrivate::setCompressedData(int "
-        "mipLevel, int layer, int layerCount, QOpenGLTexture::CubeMapFace "
-        "cubeFace, int dataSize, const void *data, const "
-        "QOpenGLPixelTransferOptions *const options)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'isCompressedFormat'.")
-
-  @staticmethod
-  def setData(*__, **_) -> Never:
-    """
-    - Qt's 'void QOpenGLTexturePrivate::setData(int mipLevel, int layer, int
-      layerCount, QOpenGLTexture::CubeMapFace cubeFace,
-      QOpenGLTexture::PixelFormat sourceFormat, QOpenGLTexture::PixelType
-      sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-      options)': names 'void', which has no cute class yet.
-    - Qt's 'void QOpenGLTexturePrivate::setData(int xOffset, int yOffset, int
-      zOffset, int width, int height, int depth, int mipLevel, int layer, int
-      layerCount, QOpenGLTexture::CubeMapFace cubeFace,
-      QOpenGLTexture::PixelFormat sourceFormat, QOpenGLTexture::PixelType
-      sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-      options)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexturePrivate.setData' has no cute function yet. Qt's "
-        "'void QOpenGLTexturePrivate::setData(int mipLevel, int layer, int "
-        "layerCount, QOpenGLTexture::CubeMapFace cubeFace, "
-        "QOpenGLTexture::PixelFormat sourceFormat, "
-        "QOpenGLTexture::PixelType sourceType, const void *data, const "
-        "QOpenGLPixelTransferOptions *const options)': names 'void', which "
-        "has no cute class yet. Qt's 'void "
-        "QOpenGLTexturePrivate::setData(int xOffset, int yOffset, int "
-        "zOffset, int width, int height, int depth, int mipLevel, int "
-        "layer, int layerCount, QOpenGLTexture::CubeMapFace cubeFace, "
-        "QOpenGLTexture::PixelFormat sourceFormat, "
-        "QOpenGLTexture::PixelType sourceType, const void *data, const "
-        "QOpenGLPixelTransferOptions *const options)': names 'void', which "
-        "has no cute class yet.")

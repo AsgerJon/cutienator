@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QDir, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
 else:
@@ -26,6 +27,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
@@ -48,24 +53,23 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
   'initiallySelectedMimeTypeFilter', 'setInitiallySelectedMimeTypeFilter',
   'initiallySelectedNameFilter', 'setInitiallySelectedNameFilter',
   'initiallySelectedFiles', 'setInitiallySelectedFiles',
-  'setSupportedSchemes', 'supportedSchemes', 'defaultNameFilterString'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setSupportedSchemes', 'supportedSchemes', 'defaultNameFilterString'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFileDialogOptions that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFileDialogOptions::QFileDialogOptions(QFileDialogOptionsPrivate
-    *dd)': names 'QFileDialogOptionsPrivate', which has no cute class yet.
   - Qt's 'QFileDialogOptions::~QFileDialogOptions()': the destructor: Python
     never removes a C++ QFileDialogOptions.
   - Qt's 'QSharedPointer<QFileDialogOptions> QFileDialogOptions::create()':
     gives a type Python has no way to take yet.
   - Qt's 'QSharedPointer<QFileDialogOptions> QFileDialogOptions::clone()
     const': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QFileDialogOptionsPrivate *
-    QFileDialogOptions::d': gives 'QFileDialogOptionsPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QFileDialogOptionsPrivate *
+    QFileDialogOptions::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -84,8 +88,8 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFileDialogOptions.
   - Each name of Qt's QFileDialogOptions that has no cute function yet,
-    '__init__', 'clone', 'create', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'clone', 'create', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFileDialogOptions, each a class in here as
@@ -187,12 +191,28 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileDialogOptions, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFileDialogOptionsPrivate *
+    QFileDialogOptions::d'.
+    """
+    #  reads the data member QFileDialogOptionsPrivate *
+    #      QFileDialogOptions::d
+    return self.uglySide.call('ritual_get_18QFileDialogOptions1d')
 
   def windowTitle(self) -> str:
     """
@@ -984,17 +1004,29 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, dd: Optional[int]) -> None:
     """
-    Qt's 'QFileDialogOptions::QFileDialogOptions(QFileDialogOptionsPrivate
-    *dd)': names 'QFileDialogOptionsPrivate', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QFileDialogOptions::QFileDialogOptions(QFileDialogOptionsPrivate *dd)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfiledialogoptions.html#QFileDialogOptions
+
+    Parameters
+    ----------
+
+    dd : Optional[int]
+      The address of a 'QFileDialogOptionsPrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QFileDialogOptions.__init__' has no cute function yet. Qt's "
-        "'QFileDialogOptions::QFileDialogOptions(QFileDialogOptionsPrivate "
-        "*dd)': names 'QFileDialogOptionsPrivate', which has no cute class "
-        "yet.")
+    #  QFileDialogOptions::QFileDialogOptions(QFileDialogOptionsPrivate *dd)
+    self._noteCreation(QFileDialogOptions, lambda: Rituals.call(
+        'ritual_ZN18QFileDialogOptionsC1EP25QFileDialogOptionsPrivate', dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

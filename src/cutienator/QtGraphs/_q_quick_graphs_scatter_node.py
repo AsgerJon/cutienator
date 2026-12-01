@@ -25,7 +25,7 @@ from . import QtGraphs3D, QQuickGraphsNode
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QVector3D
@@ -56,17 +56,18 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   -----------
 
   Every function of Qt's QQuickGraphsScatterNode that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr', 'axisX',
+  Python can call so far, 26 names in all: 'metaObject', 'tr', 'axisX',
   'setAxisX', 'axisY', 'setAxisY', 'axisZ', 'setAxisZ', 'selectedSeries',
-  'setSelectionMode', 'scatterSeriesList', 'addSeries', 'removeSeries',
-  'clearSelection', 'doPicking', 'doRayPicking', 'componentComplete',
-  'axisXChanged', 'axisYChanged', 'axisZChanged', 'selectedSeriesChanged',
-  'graphScatter'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQuickGraphsScatterNode that Python can read are
-  attributes, 8 in all: 'm_multiSeriesUniform', 'm_barSpacing',
-  'm_barThickness', 'm_barSpacingRelative', 'm_barSeriesMargin',
-  'm_primarySeries', 'm_selectedSeries', 'm_floorLevel'; see the section
-  'NAMESPACE'.
+  'setSelectionMode', 'scatterSeriesList', 'appendSeriesFunc',
+  'countSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'addSeries',
+  'removeSeries', 'clearSelection', 'doPicking', 'doRayPicking',
+  'componentComplete', 'axisXChanged', 'axisYChanged', 'axisZChanged',
+  'selectedSeriesChanged', 'graphScatter'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickGraphsScatterNode that
+  Python can read are attributes, 8 in all: 'm_multiSeriesUniform',
+  'm_barSpacing', 'm_barThickness', 'm_barSpacingRelative',
+  'm_barSeriesMargin', 'm_primarySeries', 'm_selectedSeries', 'm_floorLevel';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,19 +81,6 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   - Qt's 'QQmlListProperty<QScatter3DSeries>
     QQuickGraphsScatterNode::seriesList()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuickGraphsScatterNode::appendSeriesFunc(
-    QQmlListProperty<QScatter3DSeries> *list, QScatter3DSeries *series)':
-    names 'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-  - Qt's 'qsizetype QQuickGraphsScatterNode::countSeriesFunc(
-    QQmlListProperty<QScatter3DSeries> *list)': names
-    'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-  - Qt's 'QScatter3DSeries
-    *QQuickGraphsScatterNode::atSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list, qsizetype index)': names 'QQmlListProperty<QScatter3DSeries>',
-    which has no cute class yet.
-  - Qt's 'void QQuickGraphsScatterNode::clearSeriesFunc(
-    QQmlListProperty<QScatter3DSeries> *list)': names
-    'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
   - Qt's 'const QQuickGraphsScatter *QQuickGraphsScatterNode::graphScatter()
     const': takes in Python what 'QQuickGraphsScatter
     *QQuickGraphsScatterNode::graphScatter()' takes.
@@ -116,10 +104,6 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   - Qt tells when it has removed the C++ QQuickGraphsScatterNode. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickGraphsScatterNode that has no cute function yet,
-    'appendSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'countSeriesFunc',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +154,140 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QScatter3DSeries)
+  @overload(int, NoneType)
+  @overload(NoneType, QScatter3DSeries)
+  @overload(NoneType, NoneType)
+  def appendSeriesFunc(
+      list: Optional[int],
+      series: Optional[QScatter3DSeries],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsScatterNode::appendSeriesFunc(
+    QQmlListProperty<QScatter3DSeries> *list, QScatter3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatternode.html#appendSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    series : Optional[QScatter3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatterNode::appendSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list, QScatter3DSeries
+    #      *series)
+    Rituals.call(
+        'ritual_ZN23QQuickGraphsScatterNode16appendSeriesFuncEP16QQmlListPr'
+        'opertyI16QScatter3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countSeriesFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuickGraphsScatterNode::countSeriesFunc(
+    QQmlListProperty<QScatter3DSeries> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatternode.html#countSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickGraphsScatterNode::countSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list)
+    return Rituals.call(
+        'ritual_ZN23QQuickGraphsScatterNode15countSeriesFuncEP16QQmlListPro'
+        'pertyI16QScatter3DSeriesE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atSeriesFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QScatter3DSeries]:
+    """
+    Calls Qt's 'QScatter3DSeries
+    *QQuickGraphsScatterNode::atSeriesFunc(QQmlListProperty<QScatter3DSeries>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatternode.html#atSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QScatter3DSeries]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QScatter3DSeries *QQuickGraphsScatterNode::atSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN23QQuickGraphsScatterNode12atSeriesFuncEP16QQmlListProper'
+        'tyI16QScatter3DSeriesEx',
+        list, index,
+    )
+    from . import QScatter3DSeries
+    return QScatter3DSeries._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearSeriesFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsScatterNode::clearSeriesFunc(
+    QQmlListProperty<QScatter3DSeries> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatternode.html#clearSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickGraphsScatterNode::clearSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list)
+    Rituals.call(
+        'ritual_ZN23QQuickGraphsScatterNode15clearSeriesFuncEP16QQmlListPro'
+        'pertyI16QScatter3DSeriesE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +295,12 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphsScatterNode'
+  #  The signals Qt declares in QQuickGraphsScatterNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisZChanged',
+      'selectedSeriesChanged',
+  )
 
   #  A C++ QQuickGraphsScatterNode Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -957,60 +1081,3 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
     )
     from . import QQuickGraphsScatter
     return QQuickGraphsScatter._cuteAt(address)
-
-  @staticmethod
-  def appendSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatterNode::appendSeriesFunc(
-    QQmlListProperty<QScatter3DSeries> *list, QScatter3DSeries *series)':
-    names 'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatterNode.appendSeriesFunc' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsScatterNode::appendSeriesFunc(QQmlListProperty<QScatter"
-        "3DSeries> *list, QScatter3DSeries *series)': names "
-        "'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def atSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QScatter3DSeries
-    *QQuickGraphsScatterNode::atSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list, qsizetype index)': names 'QQmlListProperty<QScatter3DSeries>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatterNode.atSeriesFunc' has no cute function yet. "
-        "Qt's 'QScatter3DSeries "
-        "*QQuickGraphsScatterNode::atSeriesFunc(QQmlListProperty<QScatter3DS"
-        "eries> *list, qsizetype index)': names "
-        "'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def clearSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatterNode::clearSeriesFunc(
-    QQmlListProperty<QScatter3DSeries> *list)': names
-    'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatterNode.clearSeriesFunc' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsScatterNode::clearSeriesFunc(QQmlListProperty<QScatter3"
-        "DSeries> *list)': names 'QQmlListProperty<QScatter3DSeries>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def countSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickGraphsScatterNode::countSeriesFunc(
-    QQmlListProperty<QScatter3DSeries> *list)': names
-    'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatterNode.countSeriesFunc' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuickGraphsScatterNode::countSeriesFunc(QQmlListProperty<QScatter3"
-        "DSeries> *list)': names 'QQmlListProperty<QScatter3DSeries>', "
-        "which has no cute class yet.")

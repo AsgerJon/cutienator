@@ -62,9 +62,10 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   'buildShaderSourcePass1', 'buildShaderSourcePass2', 'addFunction',
   'addDefinition', 'addTypeDeclaration', 'addPrefix'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGStageGeneratorBase that Python can read are attributes, 5 in all:
-  'm_prefixes', 'm_codeBuilder', 'm_finalBuilder', 'm_addedFunctions',
-  'm_mergeContext'; see the section 'NAMESPACE'.
+  QSSGStageGeneratorBase that Python can read are attributes, 7 in all:
+  'm_outgoing', 'm_flatOutgoing', 'm_prefixes', 'm_codeBuilder',
+  'm_finalBuilder', 'm_addedFunctions', 'm_mergeContext'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +91,12 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     QByteArray &itemType, const TStrTableStrMap &cbMap,
     TConstantBufferParamArray cbParamsArray)': names
     'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class yet.
-  - Qt's 'reads the data member TStrTableStrMap *
-    QSSGStageGeneratorBase::m_outgoing': gives 'QMap<QByteArray,
-    QByteArray>', which has no cute class yet.
-  - Qt's 'reads the data member TStrTableStrMap *
-    QSSGStageGeneratorBase::m_flatOutgoing': gives 'QMap<QByteArray,
-    QByteArray>', which has no cute class yet.
+  - Qt's 'writes the data member TStrTableStrMap *
+    QSSGStageGeneratorBase::m_outgoing': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member TStrTableStrMap *
+    QSSGStageGeneratorBase::m_flatOutgoing': a data member of a type Python
+    has no way to hand over yet.
   - Qt's 'reads the data member QSSGShaderGeneratorStage
     QSSGStageGeneratorBase::m_stage': gives the enum
     'QSSGShaderGeneratorStage', whose class cannot be named here.
@@ -295,6 +296,8 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_outgoing = Field()
+  m_flatOutgoing = Field()
   m_prefixes = Field()
   m_codeBuilder = Field()
   m_finalBuilder = Field()
@@ -306,6 +309,30 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_outgoing.GET
+  def _getM_outgoing(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap *
+    QSSGStageGeneratorBase::m_outgoing'.
+    """
+    #  reads the data member TStrTableStrMap *
+    #      QSSGStageGeneratorBase::m_outgoing
+    return self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase10m_outgoing',
+    )
+
+  @m_flatOutgoing.GET
+  def _getM_flatOutgoing(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap *
+    QSSGStageGeneratorBase::m_flatOutgoing'.
+    """
+    #  reads the data member TStrTableStrMap *
+    #      QSSGStageGeneratorBase::m_flatOutgoing
+    return self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase14m_flatOutgoing',
+    )
 
   @m_prefixes.GET
   def _getM_prefixes(self) -> QList[QByteArray]:

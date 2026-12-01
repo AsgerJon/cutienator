@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,12 +52,12 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHighDpiScaling that has a ritual and that Python
-  can call so far, 12 names in all: 'initHighDpiScaling',
+  can call so far, 13 names in all: 'initHighDpiScaling',
   'updateHighDpiScaling', 'setGlobalFactor', 'setScreenFactor', 'isActive',
   'scaleAndOrigin', 'mapPositionFromNative', 'mapPositionToNative',
   'roundScaleFactor', 'rawScaleFactor', 'screenSubfactor',
-  'screenForPosition'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'screenForPosition', 'parseScreenScaleFactorsSpec'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,6 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDpi QHighDpiScaling::effectiveLogicalDpi(const QPlatformScreen
     *screen, qreal rawFactor, qreal roundedFactor)': gives a type Python has
     no way to take yet.
-  - Qt's 'QList<QHighDpiScaling::ScreenFactor>
-    QHighDpiScaling::parseScreenScaleFactorsSpec(QStringView
-    screenScaleFactors)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug a0, const ScreenFactor &a1)': an operator
     between other classes, written inside this one.
 
@@ -89,9 +87,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHighDpiScaling.
   - Each name of Qt's QHighDpiScaling that has no cute function yet,
-    'effectiveLogicalDpi', 'factor', 'logicalDpi',
-    'parseScreenScaleFactorsSpec', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'effectiveLogicalDpi', 'factor', 'logicalDpi', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHighDpiScaling, each a class in here as in
@@ -557,6 +554,240 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class ScreenFactor(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QHighDpiScaling::ScreenFactor: a plain Python
+    object standing in front of one C++ QHighDpiScaling::ScreenFactor.
+
+    C++ hands a QHighDpiScaling::ScreenFactor around as a copy, so every C++
+    QHighDpiScaling::ScreenFactor behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QHighDpiScaling::ScreenFactor yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHighDpiScaling::ScreenFactor that Python can read are attributes, 2 in
+    all: 'name', 'factor'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QHighDpiScaling::ScreenFactor::~ScreenFactor()': the destructor:
+      Python removes its C++ QHighDpiScaling::ScreenFactor by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QHighDpiScaling::ScreenFactor is created at the first use, not
+      by 'QHighDpiScaling::ScreenFactor(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QHighDpiScaling::ScreenFactor back gives a copy the
+      ritual made for Python, in a new cute QHighDpiScaling::ScreenFactor.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QHighDpiScaling::ScreenFactor'
+
+    #  Qt's '~QHighDpiScaling::ScreenFactor()'. Naming it makes this a value
+    #  class: Python owns every C++ QHighDpiScaling::ScreenFactor behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QHighDpiScaling12ScreenFactorD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QHighDpiScaling::ScreenFactor, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    factor = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QHighDpiScaling::ScreenFactor::name'.
+      """
+      #  reads the data member QString QHighDpiScaling::ScreenFactor::name
+      return self.uglySide.call(
+          'ritual_get_15QHighDpiScaling12ScreenFactor4name',
+      )
+
+    @factor.GET
+    def _getFactor(self) -> float:
+      """
+      Reads Qt's data member 'qreal QHighDpiScaling::ScreenFactor::factor'.
+      """
+      #  reads the data member qreal QHighDpiScaling::ScreenFactor::factor
+      return self.uglySide.call(
+          'ritual_get_15QHighDpiScaling12ScreenFactor6factor',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QHighDpiScaling::ScreenFactor::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QHighDpiScaling::ScreenFactor::name
+      self.uglySide.call(
+          'ritual_set_15QHighDpiScaling12ScreenFactor4name', value,
+      )
+
+    @factor.SET
+    def _setFactor(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QHighDpiScaling::ScreenFactor::factor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('factor', value, int, float)
+      #  writes the data member qreal QHighDpiScaling::ScreenFactor::factor
+      self.uglySide.call(
+          'ritual_set_15QHighDpiScaling12ScreenFactor6factor', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ScreenFactor:
+      """
+      Gives a new QHighDpiScaling::ScreenFactor made by Qt's copy
+      constructor: a C++ QHighDpiScaling::ScreenFactor of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QHighDpiScaling.ScreenFactor(self)
+
+    def __deepcopy__(self, memo: dict) -> ScreenFactor:
+      """As '__copy__': C++ copies a QHighDpiScaling::ScreenFactor whole."""
+      return QHighDpiScaling.ScreenFactor(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(str, float)
+    def __init__(self, name: str, factor: float) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHighDpiScaling::ScreenFactor::ScreenFactor(QString name, qreal
+      factor)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhighdpiscaling-screenfactor.html#ScreenFactor
+
+      Parameters
+      ----------
+
+      name : str
+        Passed on as it is: a QString is made of it for the call.
+
+      factor : float
+        Passed on as it is.
+      """
+      #  QHighDpiScaling::ScreenFactor::ScreenFactor(QString name, qreal
+      #      factor)
+      self._noteCreation(QHighDpiScaling.ScreenFactor, lambda: Rituals.call(
+          'ritual_ZN15QHighDpiScaling12ScreenFactorC1E7QStringd',
+          name, factor,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHighDpiScaling.ScreenFactor) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHighDpiScaling::ScreenFactor::ScreenFactor(const
+      QHighDpiScaling::ScreenFactor &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhighdpiscaling-screenfactor.html#ScreenFactor
+
+      Parameters
+      ----------
+
+      other : QHighDpiScaling.ScreenFactor
+        Passed on as a value: Qt reads the C++ QHighDpiScaling::ScreenFactor,
+        which stays Python's own.
+      """
+      #  QHighDpiScaling::ScreenFactor::ScreenFactor(const
+      #      QHighDpiScaling::ScreenFactor &other)
+      self._noteCreation(QHighDpiScaling.ScreenFactor, lambda: Rituals.call(
+          'ritual_ZN15QHighDpiScaling12ScreenFactorC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QHighDpiScaling::ScreenFactor>': the list of
+  #  QHighDpiScaling::ScreenFactor, which 'QList[ScreenFactor]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QHighDpiScaling::ScreenFactor.
+  QList.createKind(
+      ScreenFactor, 'value',
+      make='ritual_list_make_QHighDpiScaling__ScreenFactor',
+      add='ritual_list_add_QHighDpiScaling__ScreenFactor',
+      size='ritual_list_size_QHighDpiScaling__ScreenFactor',
+      at='ritual_list_at_QHighDpiScaling__ScreenFactor',
+      drop='ritual_list_drop_QHighDpiScaling__ScreenFactor',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -948,6 +1179,41 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     from . import QScreen
     return QScreen._cuteAt(address)
 
+  @staticmethod
+  @overload(str)
+  def parseScreenScaleFactorsSpec(
+      screenScaleFactors: str,
+  ) -> QList[ScreenFactor]:
+    """
+    Calls Qt's 'QList<QHighDpiScaling::ScreenFactor>
+    QHighDpiScaling::parseScreenScaleFactorsSpec(QStringView
+    screenScaleFactors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhighdpiscaling.html#parseScreenScaleFactorsSpec
+
+    Parameters
+    ----------
+
+    screenScaleFactors : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[ScreenFactor]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QHighDpiScaling::ScreenFactor>
+    #      QHighDpiScaling::parseScreenScaleFactorsSpec(QStringView
+    #      screenScaleFactors)
+    address = Rituals.call(
+        'ritual_ZN15QHighDpiScaling27parseScreenScaleFactorsSpecE11QStringV'
+        'iew',
+        screenScaleFactors,
+    )
+    return QList[QHighDpiScaling.ScreenFactor]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1038,16 +1304,3 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
         "'QHighDpiScaling.logicalDpi' has no cute function yet. Qt's 'QDpi "
         "QHighDpiScaling::logicalDpi(const QScreen *screen)': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def parseScreenScaleFactorsSpec(*__, **_) -> Never:
-    """
-    Qt's 'QList<QHighDpiScaling::ScreenFactor>
-    QHighDpiScaling::parseScreenScaleFactorsSpec(QStringView
-    screenScaleFactors)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHighDpiScaling.parseScreenScaleFactorsSpec' has no cute function "
-        "yet. Qt's 'QList<QHighDpiScaling::ScreenFactor> "
-        "QHighDpiScaling::parseScreenScaleFactorsSpec(QStringView "
-        "screenScaleFactors)': gives a type Python has no way to take yet.")

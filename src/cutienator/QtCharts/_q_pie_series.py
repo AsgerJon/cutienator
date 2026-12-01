@@ -136,6 +136,12 @@ class QPieSeries(QAbstractSeries):
   __qt_class__ = 'QPieSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QPieSeries, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'added', 'removed', 'clicked', 'hovered', 'pressed', 'released',
+      'doubleClicked', 'countChanged', 'sumChanged',
+  )
 
   #  A C++ QPieSeries Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

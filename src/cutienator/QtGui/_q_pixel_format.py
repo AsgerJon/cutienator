@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy import desc
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -19,8 +20,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,9 +41,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPixelFormat that has a ritual and that Python can
-  call so far, 26 names in all: 'colorModel', 'channelCount', 'redSize',
-  'greenSize', 'blueSize', 'cyanSize', 'magentaSize', 'yellowSize',
-  'blackSize', 'hueSize', 'saturationSize', 'lightnessSize',
+  call so far, 28 names in all: 'get', 'set', 'colorModel', 'channelCount',
+  'redSize', 'greenSize', 'blueSize', 'cyanSize', 'magentaSize',
+  'yellowSize', 'blackSize', 'hueSize', 'saturationSize', 'lightnessSize',
   'brightnessSize', 'alphaSize', 'bitsPerPixel', 'alphaUsage',
   'alphaPosition', 'premultiplied', 'typeInterpretation', 'byteOrder',
   'yuvLayout', 'subEnum', 'resolveByteOrder', '__eq__', '__ne__',
@@ -55,11 +54,6 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'uchar QPixelFormat::get(Field offset, FieldWidth width) const':
-    names the enum 'QPixelFormat::Field', whose class cannot be named here.
-  - Qt's 'quint64 QPixelFormat::set(Field offset, FieldWidth width, uchar
-    value)': names the enum 'QPixelFormat::Field', whose class cannot be
-    named here.
   - Qt's 'QPixelFormat::~QPixelFormat()': the destructor: Python removes its
     C++ QPixelFormat by it, and has no other use for it.
 
@@ -80,9 +74,6 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPixelFormat back gives a copy the ritual made for
     Python, in a new cute QPixelFormat.
-  - Each name of Qt's QPixelFormat that has no cute function yet, 'get',
-    'set', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPixelFormat, each a class in here as in C++,
@@ -141,6 +132,49 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     YUV = Kee[int](7)
     Alpha = Kee[int](8)
 
+  class Field(CuteNum):
+    """
+    The enum 'QPixelFormat::Field' of Qt, with the 15 names Qt gives in it.
+    """
+
+    ModelField = Kee[int](0)
+    FirstField = Kee[int](4)
+    SecondField = Kee[int](10)
+    ThirdField = Kee[int](16)
+    FourthField = Kee[int](22)
+    FifthField = Kee[int](28)
+    AlphaField = Kee[int](34)
+    AlphaUsageField = Kee[int](40)
+    AlphaPositionField = Kee[int](41)
+    PremulField = Kee[int](42)
+    TypeInterpretationField = Kee[int](43)
+    ByteOrderField = Kee[int](47)
+    SubEnumField = Kee[int](49)
+    UnusedField = Kee[int](55)
+    TotalFieldWidthByOffsets = Kee[int](64)
+
+  class FieldWidth(CuteNum):
+    """
+    The enum 'QPixelFormat::FieldWidth' of Qt, with the 15 names Qt gives in
+    it.
+    """
+
+    ModelFieldWidth = Kee[int](4)
+    FirstFieldWidth = Kee[int](6)
+    SecondFieldWidth = Kee[int](6)
+    ThirdFieldWidth = Kee[int](6)
+    FourthFieldWidth = Kee[int](6)
+    FifthFieldWidth = Kee[int](6)
+    AlphaFieldWidth = Kee[int](6)
+    AlphaUsageFieldWidth = Kee[int](1)
+    AlphaPositionFieldWidth = Kee[int](1)
+    PremulFieldWidth = Kee[int](1)
+    TypeInterpretationFieldWidth = Kee[int](4)
+    ByteOrderFieldWidth = Kee[int](2)
+    SubEnumFieldWidth = Kee[int](6)
+    UnusedFieldWidth = Kee[int](9)
+    TotalFieldWidthByWidths = Kee[int](64)
+
   class TypeInterpretation(CuteNum):
     """
     The enum 'QPixelFormat::TypeInterpretation' of Qt, with the 4 names Qt
@@ -178,6 +212,33 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(Field, FieldWidth, int)
+  def set(offset: Field, width: FieldWidth, value: int) -> int:
+    """
+    Calls Qt's 'quint64 QPixelFormat::set(Field offset, FieldWidth width,
+    uchar value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixelformat.html#set
+
+    Parameters
+    ----------
+
+    offset : Field
+      Passed on as its number.
+
+    width : FieldWidth
+      Passed on as its number.
+
+    value : int
+      Passed on as it is.
+    """
+    #  quint64 QPixelFormat::set(Field offset, FieldWidth width, uchar value)
+    return Rituals.call(
+        'ritual_ZN12QPixelFormat3setENS_5FieldENS_10FieldWidthEh',
+        offset.value, width.value, value,
+    )
 
   @staticmethod
   @overload(ByteOrder)
@@ -260,7 +321,7 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
-  data = Field()
+  data = desc.Field()
 
   #  Virtual Variables
 
@@ -275,6 +336,29 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quint64 QPixelFormat::data
     return self.uglySide.call('ritual_get_12QPixelFormat4data')
+
+  @overload(Field, FieldWidth)
+  def get(self, offset: Field, width: FieldWidth) -> int:
+    """
+    Calls Qt's 'uchar QPixelFormat::get(Field offset, FieldWidth width)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixelformat.html#get
+
+    Parameters
+    ----------
+
+    offset : Field
+      Passed on as its number.
+
+    width : FieldWidth
+      Passed on as its number.
+    """
+    #  uchar QPixelFormat::get(Field offset, FieldWidth width) const
+    return self.uglySide.call(
+        'ritual_ZNK12QPixelFormat3getENS_5FieldENS_10FieldWidthE',
+        offset.value, width.value,
+    )
 
   def colorModel(self) -> ColorModel:
     """
@@ -825,27 +909,3 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'uchar QPixelFormat::get(Field offset, FieldWidth width) const':
-    names the enum 'QPixelFormat::Field', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QPixelFormat.get' has no cute function yet. Qt's 'uchar "
-        "QPixelFormat::get(Field offset, FieldWidth width) const': names "
-        "the enum 'QPixelFormat::Field', whose class cannot be named here.")
-
-  @staticmethod
-  def set(*__, **_) -> Never:
-    """
-    Qt's 'quint64 QPixelFormat::set(Field offset, FieldWidth width, uchar
-    value)': names the enum 'QPixelFormat::Field', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QPixelFormat.set' has no cute function yet. Qt's 'quint64 "
-        "QPixelFormat::set(Field offset, FieldWidth width, uchar value)': "
-        "names the enum 'QPixelFormat::Field', whose class cannot be named "
-        "here.")

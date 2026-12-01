@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +50,10 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QProtobufSelfcheckIterator that has a ritual and
   that Python can call so far, 9 names in all: 'fromView', 'isValid',
   '__iadd__', '__isub__', 'data', 'bytesLeft', '__eq__', '__ne__', '__sub__'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QProtobufSelfcheckIterator that Python can read are attributes, 3 in
+  all: 'm_containerBegin', 'm_containerEnd', 'm_it'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,15 +88,15 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufSelfcheckIterator::~QProtobufSelfcheckIterator()': the
     destructor: Python removes its C++ QProtobufSelfcheckIterator by it, and
     has no other use for it.
-  - Qt's 'reads the data member QByteArrayView::const_iterator
-    QProtobufSelfcheckIterator::m_containerBegin': gives 'value_type', which
-    has no cute class yet.
-  - Qt's 'reads the data member QByteArrayView::const_iterator
-    QProtobufSelfcheckIterator::m_containerEnd': gives 'value_type', which
-    has no cute class yet.
-  - Qt's 'reads the data member QByteArrayView::const_iterator
-    QProtobufSelfcheckIterator::m_it': gives 'value_type', which has no cute
-    class yet.
+  - Qt's 'writes the data member QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_containerBegin': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_containerEnd': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_it': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -162,12 +166,54 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProtobufSelfcheckIterator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_containerBegin = Field()
+  m_containerEnd = Field()
+  m_it = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_containerBegin.GET
+  def _getM_containerBegin(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_containerBegin'.
+    """
+    #  reads the data member QByteArrayView::const_iterator
+    #      QProtobufSelfcheckIterator::m_containerBegin
+    return self.uglySide.call(
+        'ritual_get_26QProtobufSelfcheckIterator16m_containerBegin',
+    )
+
+  @m_containerEnd.GET
+  def _getM_containerEnd(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_containerEnd'.
+    """
+    #  reads the data member QByteArrayView::const_iterator
+    #      QProtobufSelfcheckIterator::m_containerEnd
+    return self.uglySide.call(
+        'ritual_get_26QProtobufSelfcheckIterator14m_containerEnd',
+    )
+
+  @m_it.GET
+  def _getM_it(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_it'.
+    """
+    #  reads the data member QByteArrayView::const_iterator
+    #      QProtobufSelfcheckIterator::m_it
+    return self.uglySide.call('ritual_get_26QProtobufSelfcheckIterator4m_it')
 
   def isValid(self) -> bool:
     """

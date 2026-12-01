@@ -52,7 +52,7 @@ class QAccessibleDisplay(QAccessibleWidgetV2, QAccessibleImageInterface):
   -----------
 
   Every function of Qt's QAccessibleDisplay that has a ritual and that Python
-  can call so far, 6 names in all: 'text', 'role', 'state',
+  can call so far, 7 names in all: 'text', 'role', 'state', 'interface_cast',
   'imageDescription', 'imageSize', 'imagePosition'. It can be made from
   Python, in 1 way; see '__init__'.
 
@@ -62,8 +62,6 @@ class QAccessibleDisplay(QAccessibleWidgetV2, QAccessibleImageInterface):
   - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
     QAccessibleDisplay::relations(QAccessible::Relation match) const': gives
     a type Python has no way to take yet.
-  - Qt's 'void *QAccessibleDisplay::interface_cast(QAccessible::InterfaceType
-    t)': gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -311,3 +309,35 @@ class QAccessibleDisplay(QAccessibleWidgetV2, QAccessibleImageInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleDisplay::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibledisplay.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleDisplay::interface_cast(QAccessible::InterfaceType t)
+    ritual = (
+        'ritual_ZN18QAccessibleDisplay14interface_castEN11QAccessible13Inte'
+        'rfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QAccessibleDisplay14interface_castEN11QAccessible'
+          '13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)

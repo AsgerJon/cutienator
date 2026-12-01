@@ -12,6 +12,7 @@ QGlyphRunPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -50,19 +51,20 @@ class QGlyphRunPrivate(QSharedData):
   Every function of Qt's QGlyphRunPrivate that has a ritual and that Python
   can call so far, 1 name in all: 'get'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QGlyphRunPrivate that Python
-  can read are attributes, 12 in all: 'glyphIndexes', 'glyphPositions',
+  can read are attributes, 13 in all: 'glyphIndexes', 'glyphPositions',
   'stringIndexes', 'rawFont', 'boundingRect', 'sourceString', 'flags',
-  'glyphIndexDataSize', 'glyphPositionData', 'glyphPositionDataSize',
-  'textRangeStart', 'textRangeEnd'; see the section 'NAMESPACE'.
+  'glyphIndexData', 'glyphIndexDataSize', 'glyphPositionData',
+  'glyphPositionDataSize', 'textRangeStart', 'textRangeEnd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGlyphRunPrivate::~QGlyphRunPrivate()': the destructor: Python
     removes its C++ QGlyphRunPrivate by it, and has no other use for it.
-  - Qt's 'reads the data member const quint32 *
-    QGlyphRunPrivate::glyphIndexData': gives 'unsigned int', which has no
-    cute class yet.
+  - Qt's 'writes the data member const quint32 *
+    QGlyphRunPrivate::glyphIndexData': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -142,6 +144,7 @@ class QGlyphRunPrivate(QSharedData):
   boundingRect = Field()
   sourceString = Field()
   flags = Field()
+  glyphIndexData = Field()
   glyphIndexDataSize = Field()
   glyphPositionData = Field()
   glyphPositionDataSize = Field()
@@ -243,6 +246,17 @@ class QGlyphRunPrivate(QSharedData):
     return QGlyphRun.GlyphRunFlags(self.uglySide.call(
         'ritual_get_16QGlyphRunPrivate5flags',
     ))
+
+  @glyphIndexData.GET
+  def _getGlyphIndexData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const quint32 *
+    QGlyphRunPrivate::glyphIndexData'.
+    """
+    #  reads the data member const quint32 * QGlyphRunPrivate::glyphIndexData
+    return self.uglySide.call(
+        'ritual_get_16QGlyphRunPrivate14glyphIndexData',
+    )
 
   @glyphIndexDataSize.GET
   def _getGlyphIndexDataSize(self) -> int:

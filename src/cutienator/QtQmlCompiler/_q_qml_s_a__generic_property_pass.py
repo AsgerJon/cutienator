@@ -16,13 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,29 +46,31 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
   that Python can call so far, 8 names in all: 'onBindingDefault',
   'onReadDefault', 'onCallDefault', 'onWriteDefault', 'onBinding', 'onRead',
   'onCall', 'onWrite'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlSA::GenericPropertyPass that Python can read are attributes, 4 in all:
+  'm_onBinding', 'm_onRead', 'm_onCall', 'm_onWrite'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member OnBinding
-    QQmlSA::GenericPropertyPass::m_onBinding': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member OnRead
-    QQmlSA::GenericPropertyPass::m_onRead': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member OnCall
-    QQmlSA::GenericPropertyPass::m_onCall': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member OnWrite
-    QQmlSA::GenericPropertyPass::m_onWrite': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member OnBinding
+    QQmlSA::GenericPropertyPass::m_onBinding': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member OnRead
+    QQmlSA::GenericPropertyPass::m_onRead': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member OnCall
+    QQmlSA::GenericPropertyPass::m_onCall': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member OnWrite
+    QQmlSA::GenericPropertyPass::m_onWrite': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 9 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -80,9 +83,6 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlSA::GenericPropertyPass.
-  - Each name of Qt's QQmlSA::GenericPropertyPass that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,12 +345,66 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::GenericPropertyPass, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_onBinding = Field()
+  m_onRead = Field()
+  m_onCall = Field()
+  m_onWrite = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_onBinding.GET
+  def _getM_onBinding(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlSA::GenericPropertyPass::OnBinding
+    QQmlSA::GenericPropertyPass::m_onBinding'.
+    """
+    #  reads the data member OnBinding
+    #      QQmlSA::GenericPropertyPass::m_onBinding
+    return self.uglySide.call(
+        'ritual_get_6QQmlSA19GenericPropertyPass11m_onBinding',
+    )
+
+  @m_onRead.GET
+  def _getM_onRead(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlSA::GenericPropertyPass::OnRead
+    QQmlSA::GenericPropertyPass::m_onRead'.
+    """
+    #  reads the data member OnRead QQmlSA::GenericPropertyPass::m_onRead
+    return self.uglySide.call(
+        'ritual_get_6QQmlSA19GenericPropertyPass8m_onRead',
+    )
+
+  @m_onCall.GET
+  def _getM_onCall(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlSA::GenericPropertyPass::OnCall
+    QQmlSA::GenericPropertyPass::m_onCall'.
+    """
+    #  reads the data member OnCall QQmlSA::GenericPropertyPass::m_onCall
+    return self.uglySide.call(
+        'ritual_get_6QQmlSA19GenericPropertyPass8m_onCall',
+    )
+
+  @m_onWrite.GET
+  def _getM_onWrite(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlSA::GenericPropertyPass::OnWrite
+    QQmlSA::GenericPropertyPass::m_onWrite'.
+    """
+    #  reads the data member OnWrite QQmlSA::GenericPropertyPass::m_onWrite
+    return self.uglySide.call(
+        'ritual_get_6QQmlSA19GenericPropertyPass9m_onWrite',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,21 +421,6 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QQmlSA::GenericPropertyPass::GenericPropertyPass()': the compiler
-    refuses its ritual as it would be written here: call to
-    implicitly-deleted default constructor of
-    'CuteQQmlSA_GenericPropertyPass'.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.GenericPropertyPass.__init__' has no cute function yet. "
-        "Qt's 'QQmlSA::GenericPropertyPass::GenericPropertyPass()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "implicitly-deleted default constructor of "
-        "'CuteQQmlSA_GenericPropertyPass'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

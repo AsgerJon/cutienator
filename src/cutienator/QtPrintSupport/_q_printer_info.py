@@ -18,7 +18,7 @@ from ..QtCore import QList, QStringList
 from . import QPrinter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QDebug
   from ..QtGui import QPageSize
@@ -42,14 +42,15 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPrinterInfo that has a ritual and that Python can
-  call so far, 24 names in all: 'printerName', 'description', 'location',
+  call so far, 25 names in all: 'printerName', 'description', 'location',
   'makeAndModel', 'isNull', 'isDefault', 'isRemote', 'state',
   'supportedPageSizes', 'defaultPageSize', 'supportsCustomPageSizes',
   'minimumPhysicalPageSize', 'maximumPhysicalPageSize',
   'supportedResolutions', 'defaultDuplexMode', 'supportedDuplexModes',
   'defaultColorMode', 'supportedColorModes', 'availablePrinterNames',
   'availablePrinters', 'defaultPrinterName', 'defaultPrinter', 'printerInfo',
-  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__rlshift__', 'd_func'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +59,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     C++ QPrinterInfo by it, and has no other use for it.
   - Qt's 'QPrinterInfo &QPrinterInfo::operator=(const QPrinterInfo &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QPrinterInfoPrivate *QPrinterInfo::d_func()': gives
-    'QPrinterInfoPrivate', which has no cute class yet.
-  - Qt's 'const QPrinterInfoPrivate *QPrinterInfo::d_func() const': gives
-    'QPrinterInfoPrivate', which has no cute class yet.
+  - Qt's 'const QPrinterInfoPrivate *QPrinterInfo::d_func() const': takes in
+    Python what 'QPrinterInfoPrivate *QPrinterInfo::d_func()' takes.
 
   What to expect
   --------------
@@ -75,9 +74,6 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPrinterInfo back gives a copy the ritual made for
     Python, in a new cute QPrinterInfo.
-  - Each name of Qt's QPrinterInfo that has no cute function yet, 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,20 +655,21 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QPrinterInfoPrivate *QPrinterInfo::d_func()': gives
-      'QPrinterInfoPrivate', which has no cute class yet.
-    - Qt's 'const QPrinterInfoPrivate *QPrinterInfo::d_func() const': gives
-      'QPrinterInfoPrivate', which has no cute class yet.
+    Calls Qt's 'QPrinterInfoPrivate *QPrinterInfo::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPrinterInfoPrivate *', as a number; None
+      when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QPrinterInfo.d_func' has no cute function yet. Qt's "
-        "'QPrinterInfoPrivate *QPrinterInfo::d_func()': gives "
-        "'QPrinterInfoPrivate', which has no cute class yet. Qt's 'const "
-        "QPrinterInfoPrivate *QPrinterInfo::d_func() const': gives "
-        "'QPrinterInfoPrivate', which has no cute class yet.")
+    #  QPrinterInfoPrivate *QPrinterInfo::d_func()
+    return self.uglySide.call('ritual_ZN12QPrinterInfo6d_funcEv')
 
 
 #  Qt's 'QList<QPrinterInfo>': the list of QPrinterInfo, which

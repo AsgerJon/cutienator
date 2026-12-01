@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -70,6 +71,14 @@ class DomRow(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomRow.
   """
+
+  #  The enums Qt writes inside DomRow, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """The enum 'DomRow::Child' of Qt, with the 1 names Qt gives in it."""
+
+    Property = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

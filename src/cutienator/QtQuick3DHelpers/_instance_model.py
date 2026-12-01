@@ -155,6 +155,9 @@ class InstanceModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'InstanceModel'
+  #  The signals Qt declares in InstanceModel, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('instancingChanged',)
 
   #  Fallback Variables
 

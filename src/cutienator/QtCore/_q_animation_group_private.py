@@ -19,10 +19,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QAbstractAnimationPrivate, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractAnimation, QAnimationGroup
 else:
@@ -51,10 +52,9 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   Every function of Qt's QAnimationGroupPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', 'animationInsertedAt',
   'animationRemoved', 'clear', 'disconnectUncontrolledAnimation',
-  'connectUncontrolledAnimation'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QAnimationGroupPrivate that Python can read are attributes, 1 in all:
-  'animations'; see the section 'NAMESPACE'.
+  'connectUncontrolledAnimation'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QAnimationGroupPrivate that Python can
+  read are attributes, 1 in all: 'animations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +62,6 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   - Qt's 'const QAnimationGroup *QAnimationGroupPrivate::q_func() const':
     takes in Python what 'QAnimationGroup *QAnimationGroupPrivate::q_func()'
     takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
 
   What to expect
   --------------
@@ -80,9 +74,6 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAnimationGroupPrivate.
-  - Each name of Qt's QAnimationGroupPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +87,11 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAnimationGroupPrivate'
+
+  #  A C++ QAnimationGroupPrivate Python makes is of a C++ class of ours, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QAnimationGroupPrivate'
 
   #  The functions Qt calls itself that QAnimationGroupPrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -189,20 +185,20 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAnimationGroupPrivate::QAnimationGroupPrivate()': the compiler
-    refuses its ritual as it would be written here: cannot initialize return
-    object of type 'QAnimationGroupPrivate *' with an rvalue of type
-    'CuteQAnimationGroupPrivate *'.
+    Notes what was given, for Qt's
+    'QAnimationGroupPrivate::QAnimationGroupPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qanimationgroupprivate.html#QAnimationGroupPrivate
     """
-    raise NotImplementedError(
-        "'QAnimationGroupPrivate.__init__' has no cute function yet. Qt's "
-        "'QAnimationGroupPrivate::QAnimationGroupPrivate()': the compiler "
-        "refuses its ritual as it would be written here: cannot initialize "
-        "return object of type 'QAnimationGroupPrivate *' with an rvalue of "
-        "type 'CuteQAnimationGroupPrivate *'.")
+    #  QAnimationGroupPrivate::QAnimationGroupPrivate()
+    self._noteCreation(QAnimationGroupPrivate, lambda: Rituals.call(
+        'ritual_ZN22QAnimationGroupPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

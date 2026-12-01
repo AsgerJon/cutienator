@@ -25,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPointF, QRectF, QUrl
   from ..QtGui import QColor
+  from . import QQuickIconImagePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,10 +52,11 @@ class QQuickIconImage(QQuickImage):
   -----------
 
   Every function of Qt's QQuickIconImage that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'name', 'setName',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'name', 'setName',
   'color', 'setColor', 'setSource', 'snapPositionTo', 'nameChanged',
   'colorChanged', 'componentComplete', 'load', 'geometryChange',
-  'pixmapChange'. It can be made from Python, in 1 way; see '__init__'.
+  'pixmapChange', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +65,9 @@ class QQuickIconImage(QQuickImage):
     own inner workings.
   - Qt's 'int QQuickIconImage::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickIconImagePrivate *QQuickIconImage::d_func()': gives
-    'QQuickIconImagePrivate', which has no cute class yet.
   - Qt's 'const QQuickIconImagePrivate *QQuickIconImage::d_func() const':
-    gives 'QQuickIconImagePrivate', which has no cute class yet.
+    takes in Python what 'QQuickIconImagePrivate *QQuickIconImage::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -143,6 +144,9 @@ class QQuickIconImage(QQuickImage):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickIconImage'
+  #  The signals Qt declares in QQuickIconImage, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('nameChanged', 'colorChanged')
 
   #  Fallback Variables
 
@@ -426,3 +430,21 @@ class QQuickIconImage(QQuickImage):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QQuickIconImage12pixmapChangeEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[QQuickIconImagePrivate]:
+    """
+    Calls Qt's 'QQuickIconImagePrivate *QQuickIconImage::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickiconimage.html#d_func
+
+    Returns
+    -------
+
+    Optional[QQuickIconImagePrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickIconImagePrivate *QQuickIconImage::d_func()
+    address = self.uglySide.call('ritual_ZN15QQuickIconImage6d_funcEv')
+    from . import QQuickIconImagePrivate
+    return QQuickIconImagePrivate._cuteAt(address)

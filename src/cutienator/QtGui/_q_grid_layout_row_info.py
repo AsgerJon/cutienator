@@ -23,9 +23,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QGridLayoutRowInfo(CuteMixin, metaclass=MetaCute):
   """
@@ -39,22 +36,17 @@ class QGridLayoutRowInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGridLayoutRowInfo yet. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QGridLayoutRowInfo that
-  Python can read are attributes, 3 in all: 'count', 'stretches', 'boxes';
-  see the section 'NAMESPACE'.
+  Every function of Qt's QGridLayoutRowInfo that has a ritual and that Python
+  can call so far, 1 name in all: 'insertOrRemoveRows'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGridLayoutRowInfo that Python can read are attributes, 3 in all: 'count',
+  'stretches', 'boxes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGridLayoutRowInfo::~QGridLayoutRowInfo()': the destructor: Python
     removes its C++ QGridLayoutRowInfo by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -68,9 +60,6 @@ class QGridLayoutRowInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGridLayoutRowInfo back gives a copy the ritual made
     for Python, in a new cute QGridLayoutRowInfo.
-  - Each name of Qt's QGridLayoutRowInfo that has no cute function yet,
-    'insertOrRemoveRows', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,17 +266,25 @@ class QGridLayoutRowInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def insertOrRemoveRows(*__, **_) -> Never:
+  @overload(int, int)
+  def insertOrRemoveRows(self, row: int, delta: int) -> None:
     """
-    Qt's 'void QGridLayoutRowInfo::insertOrRemoveRows(int row, int delta)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'insertOrRemoveItems'.
+    Calls Qt's 'void QGridLayoutRowInfo::insertOrRemoveRows(int row, int
+    delta)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutrowinfo.html#insertOrRemoveRows
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    delta : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QGridLayoutRowInfo.insertOrRemoveRows' has no cute function yet. "
-        "Qt's 'void QGridLayoutRowInfo::insertOrRemoveRows(int row, int "
-        "delta)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'insertOrRemoveItems'.")
+    #  void QGridLayoutRowInfo::insertOrRemoveRows(int row, int delta)
+    self.uglySide.call(
+        'ritual_ZN18QGridLayoutRowInfo18insertOrRemoveRowsEii', row, delta,
+    )

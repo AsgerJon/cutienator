@@ -19,12 +19,18 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QList, QSharedData
 from . import QNetworkCookie
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QByteArrayView
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
 
 
 class QNetworkCookiePrivate(QSharedData):
@@ -42,11 +48,12 @@ class QNetworkCookiePrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QNetworkCookiePrivate yet. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QNetworkCookiePrivate
-  that Python can read are attributes, 9 in all: 'expirationDate', 'domain',
-  'path', 'comment', 'name', 'value', 'sameSite', 'secure', 'httpOnly'; see
-  the section 'NAMESPACE'.
+  Every function of Qt's QNetworkCookiePrivate that has a ritual and that
+  Python can call so far, 1 name in all: 'parseSetCookieHeaderLine'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QNetworkCookiePrivate that Python can read are attributes, 9 in all:
+  'expirationDate', 'domain', 'path', 'comment', 'name', 'value', 'sameSite',
+  'secure', 'httpOnly'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +61,6 @@ class QNetworkCookiePrivate(QSharedData):
   - Qt's 'QNetworkCookiePrivate::~QNetworkCookiePrivate()': the destructor:
     Python removes its C++ QNetworkCookiePrivate by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -73,14 +74,47 @@ class QNetworkCookiePrivate(QSharedData):
     is as in C++.
   - A function giving a QNetworkCookiePrivate back gives a copy the ritual
     made for Python, in a new cute QNetworkCookiePrivate.
-  - Each name of Qt's QNetworkCookiePrivate that has no cute function yet,
-    'parseSetCookieHeaderLine', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QByteArrayView)
+  def parseSetCookieHeaderLine(
+      cookieString: QByteArrayView,
+  ) -> QList[QNetworkCookie]:
+    """
+    Calls Qt's 'QList<QNetworkCookie>
+    QNetworkCookiePrivate::parseSetCookieHeaderLine(QByteArrayView
+    cookieString)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkcookieprivate.html
+
+    Parameters
+    ----------
+
+    cookieString : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[QNetworkCookie]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QNetworkCookie>
+    #      QNetworkCookiePrivate::parseSetCookieHeaderLine(QByteArrayView
+    #      cookieString)
+    address = Rituals.call(
+        'ritual_ZN21QNetworkCookiePrivate24parseSetCookieHeaderLineE14QByte'
+        'ArrayView',
+        CuteMixin._valueOf(cookieString),
+    )
+    return QList[QNetworkCookie]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,20 +447,3 @@ class QNetworkCookiePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def parseSetCookieHeaderLine(*__, **_) -> Never:
-    """
-    Qt's 'QList<QNetworkCookie>
-    QNetworkCookiePrivate::parseSetCookieHeaderLine(QByteArrayView
-    cookieString)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'nextField'.
-    """
-    raise NotImplementedError(
-        "'QNetworkCookiePrivate.parseSetCookieHeaderLine' has no cute "
-        "function yet. Qt's 'QList<QNetworkCookie> "
-        "QNetworkCookiePrivate::parseSetCookieHeaderLine(QByteArrayView "
-        "cookieString)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'nextField'.")

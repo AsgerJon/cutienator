@@ -153,6 +153,12 @@ class Quick3DNodeInstantiator(Qt3DCore.QNode, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::Quick::Quick3DNodeInstantiator'
+  #  The signals Qt declares in Qt3DCore::Quick::Quick3DNodeInstantiator, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'delegateChanged', 'countChanged', 'objectChanged',
+      'activeChanged', 'asynchronousChanged', 'objectAdded', 'objectRemoved',
+  )
 
   #  Qt's Qt3DCore::Quick::Quick3DNodeInstantiator is built on more than one
   #  class. The part of a C++ Qt3DCore::Quick::Quick3DNodeInstantiator that

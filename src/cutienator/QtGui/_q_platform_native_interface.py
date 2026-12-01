@@ -17,16 +17,23 @@ from ..occult import Rituals
 from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QVariant
-  from . import QPlatformWindow
+  from ..QtCore import QByteArray, QMetaObject, QVariant
+  from . import QBackingStore, QCursor, QOpenGLContext, QPlatformWindow
+  from . import QScreen, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBackingStore = WAIT['QBackingStore']
+  QByteArray = WAIT['QByteArray']
+  QCursor = WAIT['QCursor']
+  QOpenGLContext = WAIT['QOpenGLContext']
   QPlatformWindow = WAIT['QPlatformWindow']
+  QScreen = WAIT['QScreen']
   QVariant = WAIT['QVariant']
+  QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,7 +52,13 @@ class QPlatformNativeInterface(QObject):
   -----------
 
   Every function of Qt's QPlatformNativeInterface that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  Python can call so far, 18 names in all: 'metaObject', 'tr',
+  'nativeResourceForIntegration', 'nativeResourceForContext',
+  'nativeResourceForScreen', 'nativeResourceForWindow',
+  'nativeResourceForBackingStore', 'nativeResourceForCursor',
+  'nativeResourceFunctionForIntegration', 'nativeResourceFunctionForContext',
+  'nativeResourceFunctionForScreen', 'nativeResourceFunctionForWindow',
+  'nativeResourceFunctionForBackingStore', 'platformFunction',
   'windowProperties', 'windowProperty', 'setWindowProperty',
   'windowPropertyChanged'. It can be made from Python, in 1 way; see
   '__init__'.
@@ -57,40 +70,6 @@ class QPlatformNativeInterface(QObject):
     of Qt's own inner workings.
   - Qt's 'int QPlatformNativeInterface::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void *QPlatformNativeInterface::nativeResourceForIntegration(const
-    QByteArray &resource)': gives 'void', which has no cute class yet.
-  - Qt's 'void *QPlatformNativeInterface::nativeResourceForContext(const
-    QByteArray &resource, QOpenGLContext *context)': gives 'void', which has
-    no cute class yet.
-  - Qt's 'void *QPlatformNativeInterface::nativeResourceForScreen(const
-    QByteArray &resource, QScreen *screen)': gives 'void', which has no cute
-    class yet.
-  - Qt's 'void *QPlatformNativeInterface::nativeResourceForWindow(const
-    QByteArray &resource, QWindow *window)': gives 'void', which has no cute
-    class yet.
-  - Qt's 'void *QPlatformNativeInterface::nativeResourceForBackingStore(const
-    QByteArray &resource, QBackingStore *backingStore)': gives 'void', which
-    has no cute class yet.
-  - Qt's 'void *QPlatformNativeInterface::nativeResourceForCursor(const
-    QByteArray &resource, const QCursor &cursor)': gives 'void', which has no
-    cute class yet.
-  - Qt's 'NativeResourceForIntegrationFunction
-    QPlatformNativeInterface::nativeResourceFunctionForIntegration(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-  - Qt's 'NativeResourceForContextFunction
-    QPlatformNativeInterface::nativeResourceFunctionForContext(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-  - Qt's 'NativeResourceForScreenFunction
-    QPlatformNativeInterface::nativeResourceFunctionForScreen(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-  - Qt's 'NativeResourceForWindowFunction
-    QPlatformNativeInterface::nativeResourceFunctionForWindow(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-  - Qt's 'NativeResourceForBackingStoreFunction
-    QPlatformNativeInterface::nativeResourceFunctionForBackingStore(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-  - Qt's 'QFunctionPointer QPlatformNativeInterface::platformFunction(const
-    QByteArray &function) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -111,16 +90,6 @@ class QPlatformNativeInterface(QObject):
   - Qt tells when it has removed the C++ QPlatformNativeInterface. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformNativeInterface that has no cute function yet,
-    'nativeResourceForBackingStore', 'nativeResourceForContext',
-    'nativeResourceForCursor', 'nativeResourceForIntegration',
-    'nativeResourceForScreen', 'nativeResourceForWindow',
-    'nativeResourceFunctionForBackingStore',
-    'nativeResourceFunctionForContext',
-    'nativeResourceFunctionForIntegration',
-    'nativeResourceFunctionForScreen', 'nativeResourceFunctionForWindow',
-    'platformFunction', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +147,9 @@ class QPlatformNativeInterface(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformNativeInterface'
+  #  The signals Qt declares in QPlatformNativeInterface, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('windowPropertyChanged',)
 
   #  A C++ QPlatformNativeInterface Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -319,6 +291,38 @@ class QPlatformNativeInterface(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QByteArray)
+  def platformFunction(self, function: QByteArray) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer
+    QPlatformNativeInterface::platformFunction(const QByteArray &function)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html#platformFunction
+
+    Parameters
+    ----------
+
+    function : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QPlatformNativeInterface::platformFunction(const
+    #      QByteArray &function) const
+    return self.uglySide.call(
+        'ritual_ZNK24QPlatformNativeInterface16platformFunctionERK10QByteAr'
+        'ray',
+        self._valueOf(function),
+    )
 
   @overload(QPlatformWindow)
   @overload(NoneType)
@@ -546,6 +550,450 @@ class QPlatformNativeInterface(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QByteArray)
+  def nativeResourceForIntegration(
+      self,
+      resource: QByteArray,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QPlatformNativeInterface::nativeResourceForIntegration(const QByteArray
+    &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformNativeInterface::nativeResourceForIntegration(const
+    #      QByteArray &resource)
+    ritual = (
+        'ritual_ZN24QPlatformNativeInterface28nativeResourceForIntegrationE'
+        'RK10QByteArray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface28nativeResourceForIntegr'
+          'ationERK10QByteArray')
+    return self.uglySide.call(ritual, self._valueOf(resource))
+
+  @overload(QByteArray, QOpenGLContext)
+  @overload(QByteArray, NoneType)
+  def nativeResourceForContext(
+      self,
+      resource: QByteArray,
+      context: Optional[QOpenGLContext],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QPlatformNativeInterface::nativeResourceForContext(const QByteArray
+    &resource, QOpenGLContext *context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    context : Optional[QOpenGLContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformNativeInterface::nativeResourceForContext(const
+    #      QByteArray &resource, QOpenGLContext *context)
+    ritual = (
+        'ritual_ZN24QPlatformNativeInterface24nativeResourceForContextERK10'
+        'QByteArrayP14QOpenGLContext')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface24nativeResourceForContex'
+          'tERK10QByteArrayP14QOpenGLContext')
+    return self.uglySide.call(
+        ritual, self._valueOf(resource), self._addressOf(context),
+    )
+
+  @overload(QByteArray, QScreen)
+  @overload(QByteArray, NoneType)
+  def nativeResourceForScreen(
+      self,
+      resource: QByteArray,
+      screen: Optional[QScreen],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QPlatformNativeInterface::nativeResourceForScreen(const
+    QByteArray &resource, QScreen *screen)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    screen : Optional[QScreen]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformNativeInterface::nativeResourceForScreen(const
+    #      QByteArray &resource, QScreen *screen)
+    ritual = (
+        'ritual_ZN24QPlatformNativeInterface23nativeResourceForScreenERK10Q'
+        'ByteArrayP7QScreen')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface23nativeResourceForScreen'
+          'ERK10QByteArrayP7QScreen')
+    return self.uglySide.call(
+        ritual, self._valueOf(resource), self._addressOf(screen),
+    )
+
+  @overload(QByteArray, QWindow)
+  @overload(QByteArray, NoneType)
+  def nativeResourceForWindow(
+      self,
+      resource: QByteArray,
+      window: Optional[QWindow],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QPlatformNativeInterface::nativeResourceForWindow(const
+    QByteArray &resource, QWindow *window)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformNativeInterface::nativeResourceForWindow(const
+    #      QByteArray &resource, QWindow *window)
+    ritual = (
+        'ritual_ZN24QPlatformNativeInterface23nativeResourceForWindowERK10Q'
+        'ByteArrayP7QWindow')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface23nativeResourceForWindow'
+          'ERK10QByteArrayP7QWindow')
+    return self.uglySide.call(
+        ritual, self._valueOf(resource), self._addressOf(window),
+    )
+
+  @overload(QByteArray, QBackingStore)
+  @overload(QByteArray, NoneType)
+  def nativeResourceForBackingStore(
+      self,
+      resource: QByteArray,
+      backingStore: Optional[QBackingStore],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QPlatformNativeInterface::nativeResourceForBackingStore(const QByteArray
+    &resource, QBackingStore *backingStore)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    backingStore : Optional[QBackingStore]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformNativeInterface::nativeResourceForBackingStore(const
+    #      QByteArray &resource, QBackingStore *backingStore)
+    ritual = (
+        'ritual_ZN24QPlatformNativeInterface29nativeResourceForBackingStore'
+        'ERK10QByteArrayP13QBackingStore')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface29nativeResourceForBackin'
+          'gStoreERK10QByteArrayP13QBackingStore')
+    return self.uglySide.call(
+        ritual, self._valueOf(resource), self._addressOf(backingStore),
+    )
+
+  @overload(QByteArray, QCursor)
+  def nativeResourceForCursor(
+      self,
+      resource: QByteArray,
+      cursor: QCursor,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QPlatformNativeInterface::nativeResourceForCursor(const
+    QByteArray &resource, const QCursor &cursor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    cursor : QCursor
+      Passed on as a value: Qt reads the C++ QCursor, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPlatformNativeInterface::nativeResourceForCursor(const
+    #      QByteArray &resource, const QCursor &cursor)
+    ritual = (
+        'ritual_ZN24QPlatformNativeInterface23nativeResourceForCursorERK10Q'
+        'ByteArrayRK7QCursor')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface23nativeResourceForCursor'
+          'ERK10QByteArrayRK7QCursor')
+    return self.uglySide.call(
+        ritual, self._valueOf(resource), self._valueOf(cursor),
+    )
+
+  @overload(QByteArray)
+  def nativeResourceFunctionForIntegration(
+      self,
+      resource: QByteArray,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'NativeResourceForIntegrationFunction
+    QPlatformNativeInterface::nativeResourceFunctionForIntegration(const
+    QByteArray &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *(*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  NativeResourceForIntegrationFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForIntegration(
+    #      const QByteArray &resource)
+    return self.uglySide.call(
+        'ritual_ZN24QPlatformNativeInterface36nativeResourceFunctionForInte'
+        'grationERK10QByteArray',
+        self._valueOf(resource),
+    )
+
+  @overload(QByteArray)
+  def nativeResourceFunctionForContext(
+      self,
+      resource: QByteArray,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'NativeResourceForContextFunction
+    QPlatformNativeInterface::nativeResourceFunctionForContext(const
+    QByteArray &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *(*)(QOpenGLContext *)', as a number;
+      None when Qt gave back no address.
+    """
+    #  NativeResourceForContextFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForContext(const
+    #      QByteArray &resource)
+    return self.uglySide.call(
+        'ritual_ZN24QPlatformNativeInterface32nativeResourceFunctionForCont'
+        'extERK10QByteArray',
+        self._valueOf(resource),
+    )
+
+  @overload(QByteArray)
+  def nativeResourceFunctionForScreen(
+      self,
+      resource: QByteArray,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'NativeResourceForScreenFunction
+    QPlatformNativeInterface::nativeResourceFunctionForScreen(const
+    QByteArray &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *(*)(QScreen *)', as a number; None
+      when Qt gave back no address.
+    """
+    #  NativeResourceForScreenFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForScreen(const
+    #      QByteArray &resource)
+    return self.uglySide.call(
+        'ritual_ZN24QPlatformNativeInterface31nativeResourceFunctionForScre'
+        'enERK10QByteArray',
+        self._valueOf(resource),
+    )
+
+  @overload(QByteArray)
+  def nativeResourceFunctionForWindow(
+      self,
+      resource: QByteArray,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'NativeResourceForWindowFunction
+    QPlatformNativeInterface::nativeResourceFunctionForWindow(const
+    QByteArray &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *(*)(QWindow *)', as a number; None
+      when Qt gave back no address.
+    """
+    #  NativeResourceForWindowFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForWindow(const
+    #      QByteArray &resource)
+    return self.uglySide.call(
+        'ritual_ZN24QPlatformNativeInterface31nativeResourceFunctionForWind'
+        'owERK10QByteArray',
+        self._valueOf(resource),
+    )
+
+  @overload(QByteArray)
+  def nativeResourceFunctionForBackingStore(
+      self,
+      resource: QByteArray,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'NativeResourceForBackingStoreFunction
+    QPlatformNativeInterface::nativeResourceFunctionForBackingStore(const
+    QByteArray &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+
+    Parameters
+    ----------
+
+    resource : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *(*)(QBackingStore *)', as a number;
+      None when Qt gave back no address.
+    """
+    #  NativeResourceForBackingStoreFunction
+    #      QPlatformNativeInterface::nativeResourceFunctionForBackingStore(
+    #      const QByteArray &resource)
+    return self.uglySide.call(
+        'ritual_ZN24QPlatformNativeInterface37nativeResourceFunctionForBack'
+        'ingStoreERK10QByteArray',
+        self._valueOf(resource),
+    )
+
   @overload(QPlatformWindow, str)
   @overload(NoneType, str)
   def windowPropertyChanged(
@@ -578,169 +1026,3 @@ class QPlatformNativeInterface(QObject):
         'tformWindowRK7QString',
         self._addressOf(window), propertyName,
     )
-
-  @staticmethod
-  def nativeResourceForBackingStore(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformNativeInterface::nativeResourceForBackingStore(const
-    QByteArray &resource, QBackingStore *backingStore)': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceForBackingStore' has no "
-        "cute function yet. Qt's 'void "
-        "*QPlatformNativeInterface::nativeResourceForBackingStore(const "
-        "QByteArray &resource, QBackingStore *backingStore)': gives 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def nativeResourceForContext(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformNativeInterface::nativeResourceForContext(const
-    QByteArray &resource, QOpenGLContext *context)': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceForContext' has no cute "
-        "function yet. Qt's 'void "
-        "*QPlatformNativeInterface::nativeResourceForContext(const "
-        "QByteArray &resource, QOpenGLContext *context)': gives 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def nativeResourceForCursor(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformNativeInterface::nativeResourceForCursor(const
-    QByteArray &resource, const QCursor &cursor)': gives 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceForCursor' has no cute "
-        "function yet. Qt's 'void "
-        "*QPlatformNativeInterface::nativeResourceForCursor(const "
-        "QByteArray &resource, const QCursor &cursor)': gives 'void', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def nativeResourceForIntegration(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformNativeInterface::nativeResourceForIntegration(const
-    QByteArray &resource)': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceForIntegration' has no "
-        "cute function yet. Qt's 'void "
-        "*QPlatformNativeInterface::nativeResourceForIntegration(const "
-        "QByteArray &resource)': gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def nativeResourceForScreen(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformNativeInterface::nativeResourceForScreen(const
-    QByteArray &resource, QScreen *screen)': gives 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceForScreen' has no cute "
-        "function yet. Qt's 'void "
-        "*QPlatformNativeInterface::nativeResourceForScreen(const "
-        "QByteArray &resource, QScreen *screen)': gives 'void', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def nativeResourceForWindow(*__, **_) -> Never:
-    """
-    Qt's 'void *QPlatformNativeInterface::nativeResourceForWindow(const
-    QByteArray &resource, QWindow *window)': gives 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceForWindow' has no cute "
-        "function yet. Qt's 'void "
-        "*QPlatformNativeInterface::nativeResourceForWindow(const "
-        "QByteArray &resource, QWindow *window)': gives 'void', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def nativeResourceFunctionForBackingStore(*__, **_) -> Never:
-    """
-    Qt's 'NativeResourceForBackingStoreFunction
-    QPlatformNativeInterface::nativeResourceFunctionForBackingStore(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceFunctionForBackingStore' "
-        "has no cute function yet. Qt's "
-        "'NativeResourceForBackingStoreFunction "
-        "QPlatformNativeInterface::nativeResourceFunctionForBackingStore(con"
-        "st QByteArray &resource)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def nativeResourceFunctionForContext(*__, **_) -> Never:
-    """
-    Qt's 'NativeResourceForContextFunction
-    QPlatformNativeInterface::nativeResourceFunctionForContext(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceFunctionForContext' has no "
-        "cute function yet. Qt's 'NativeResourceForContextFunction "
-        "QPlatformNativeInterface::nativeResourceFunctionForContext(const "
-        "QByteArray &resource)': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def nativeResourceFunctionForIntegration(*__, **_) -> Never:
-    """
-    Qt's 'NativeResourceForIntegrationFunction
-    QPlatformNativeInterface::nativeResourceFunctionForIntegration(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceFunctionForIntegration' "
-        "has no cute function yet. Qt's "
-        "'NativeResourceForIntegrationFunction "
-        "QPlatformNativeInterface::nativeResourceFunctionForIntegration(cons"
-        "t QByteArray &resource)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def nativeResourceFunctionForScreen(*__, **_) -> Never:
-    """
-    Qt's 'NativeResourceForScreenFunction
-    QPlatformNativeInterface::nativeResourceFunctionForScreen(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceFunctionForScreen' has no "
-        "cute function yet. Qt's 'NativeResourceForScreenFunction "
-        "QPlatformNativeInterface::nativeResourceFunctionForScreen(const "
-        "QByteArray &resource)': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def nativeResourceFunctionForWindow(*__, **_) -> Never:
-    """
-    Qt's 'NativeResourceForWindowFunction
-    QPlatformNativeInterface::nativeResourceFunctionForWindow(const
-    QByteArray &resource)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.nativeResourceFunctionForWindow' has no "
-        "cute function yet. Qt's 'NativeResourceForWindowFunction "
-        "QPlatformNativeInterface::nativeResourceFunctionForWindow(const "
-        "QByteArray &resource)': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def platformFunction(*__, **_) -> Never:
-    """
-    Qt's 'QFunctionPointer QPlatformNativeInterface::platformFunction(const
-    QByteArray &function) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformNativeInterface.platformFunction' has no cute function "
-        "yet. Qt's 'QFunctionPointer "
-        "QPlatformNativeInterface::platformFunction(const QByteArray "
-        "&function) const': gives a type Python has no way to take yet.")

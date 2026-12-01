@@ -58,11 +58,11 @@ class QWaylandCompositor(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandCompositor that has a ritual and that Python
-  can call so far, 46 names in all: 'metaObject', 'tr', 'create',
+  can call so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'create',
   'isCreated', 'setSocketName', 'socketName', 'addSocketDescriptor',
-  'nextSerial', 'clients', 'destroyClientForSurface', 'destroyClient',
-  'surfaces', 'surfacesForClient', 'outputFor', 'defaultOutput',
-  'setDefaultOutput', 'outputs', 'currentTimeMsecs',
+  'display', 'nextSerial', 'clients', 'destroyClientForSurface',
+  'destroyClient', 'surfaces', 'surfacesForClient', 'outputFor',
+  'defaultOutput', 'setDefaultOutput', 'outputs', 'currentTimeMsecs',
   'setRetainedSelectionEnabled', 'retainedSelectionEnabled',
   'overrideSelection', 'defaultSeat', 'seatFor',
   'useHardwareIntegrationExtension', 'setUseHardwareIntegrationExtension',
@@ -82,16 +82,13 @@ class QWaylandCompositor(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandCompositor::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandCompositorPrivate *QWaylandCompositor::d_func()': gives
-    'QWaylandCompositorPrivate', which has no cute class yet.
   - Qt's 'const QWaylandCompositorPrivate *QWaylandCompositor::d_func()
-    const': gives 'QWaylandCompositorPrivate', which has no cute class yet.
+    const': takes in Python what 'QWaylandCompositorPrivate
+    *QWaylandCompositor::d_func()' takes.
   - Qt's 'void QWaylandCompositor::qt_qmlMarker_uncreatable()': one of Qt's
     own inner workings.
   - Qt's 'QWaylandCompositor::~QWaylandCompositor()': the destructor: Python
     never removes a C++ QWaylandCompositor.
-  - Qt's '::wl_display *QWaylandCompositor::display() const': gives
-    '::wl_display', which has no cute class yet.
   - Qt's 'QVector<ShmFormat> QWaylandCompositor::additionalShmFormats()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const
@@ -121,12 +118,21 @@ class QWaylandCompositor(QWaylandObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandCompositor that has no cute function yet,
-    'additionalShmFormats', 'display', 'setAdditionalShmFormats', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'additionalShmFormats', 'setAdditionalShmFormats', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandCompositor, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QWaylandCompositor::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   class ShmFormat(CuteNum):
     """
@@ -204,6 +210,15 @@ class QWaylandCompositor(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandCompositor'
+  #  The signals Qt declares in QWaylandCompositor, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'createdChanged', 'socketNameChanged', 'retainedSelectionChanged',
+      'surfaceRequested', 'surfaceCreated', 'surfaceAboutToBeDestroyed',
+      'subsurfaceChanged', 'defaultOutputChanged', 'defaultSeatChanged',
+      'useHardwareIntegrationExtensionChanged', 'outputAdded',
+      'outputRemoved', 'additionalShmFormatsChanged',
+  )
 
   #  What C++ makes a QWaylandCompositor of, unasked, where a
   #  QWaylandCompositor is taken: the one argument of each constructor Qt
@@ -330,6 +345,22 @@ class QWaylandCompositor(QWaylandObject):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def display(self) -> Optional[int]:
+    """
+    Calls Qt's '::wl_display *QWaylandCompositor::display() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandcompositor.html#display
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a '::wl_display *', as a number; None when Qt
+      gave back no address.
+    """
+    #  ::wl_display *QWaylandCompositor::display() const
+    return self.uglySide.call('ritual_ZNK18QWaylandCompositor7displayEv')
 
   def clients(self) -> QList[QWaylandClient]:
     """
@@ -678,6 +709,22 @@ class QWaylandCompositor(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandCompositorPrivate *QWaylandCompositor::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandcompositor.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandCompositorPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandCompositorPrivate *QWaylandCompositor::d_func()
+    return self.uglySide.call('ritual_ZN18QWaylandCompositor6d_funcEv')
 
   def create(self) -> None:
     """
@@ -1374,17 +1421,6 @@ class QWaylandCompositor(QWaylandObject):
         "yet. Qt's 'QVector<ShmFormat> "
         "QWaylandCompositor::additionalShmFormats() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def display(*__, **_) -> Never:
-    """
-    Qt's '::wl_display *QWaylandCompositor::display() const': gives
-    '::wl_display', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandCompositor.display' has no cute function yet. Qt's "
-        "'::wl_display *QWaylandCompositor::display() const': gives "
-        "'::wl_display', which has no cute class yet.")
 
   @staticmethod
   def setAdditionalShmFormats(*__, **_) -> Never:

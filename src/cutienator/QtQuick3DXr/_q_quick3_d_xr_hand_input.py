@@ -97,6 +97,14 @@ class QQuick3DXrHandInput(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrHandInput'
+  #  The signals Qt declares in QQuick3DXrHandInput, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'isActiveChanged', 'poseSpaceChanged', 'posePositionChanged',
+      'poseRotationChanged', 'jointPositionsChanged',
+      'jointRotationsChanged', 'jointDataUpdated', 'pokePositionChanged',
+      'isHandTrackingChanged',
+  )
 
   #  Fallback Variables
 

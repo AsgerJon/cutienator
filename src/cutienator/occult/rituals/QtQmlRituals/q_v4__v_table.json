@@ -5,5 +5,59 @@
     "Kept as it is when the generator runs again."
   ],
   "sigils": {
+    "ritual_ZN3QV46VTableC1ERKS0_": ["address", "address"],
+    "ritual_ZN3QV46VTableD1Ev": ["nothing", "address"],
+    "ritual_get_3QV46VTable6parent": ["address", "address"],
+    "ritual_get_3QV46VTable20inlinePropertyOffset": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_3QV46VTable20inlinePropertyOffset": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV46VTable17nInlineProperties": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_3QV46VTable17nInlineProperties": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV46VTable18isExecutionContext": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV46VTable18isExecutionContext": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable8isString": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable8isString": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable8isObject": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable8isObject": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable14isTailCallable": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable14isTailCallable": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable13isErrorObject": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable13isErrorObject": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable11isArrayData": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable11isArrayData": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable16isStringOrSymbol": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable16isStringOrSymbol": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV46VTable4type": ["unsigned char", "address"],
+    "ritual_set_3QV46VTable4type": ["nothing", "address", "unsigned char"],
+    "ritual_get_3QV46VTable9className": ["chars", "address"],
+    "ritual_set_3QV46VTable9className": ["nothing", "address", "chars"],
+    "ritual_list_make_QV4__VTable": ["address"],
+    "ritual_list_add_QV4__VTable": ["nothing", "address", "address"],
+    "ritual_list_size_QV4__VTable": ["long long", "address"],
+    "ritual_list_at_QV4__VTable": ["address", "address", "long long"],
+    "ritual_list_drop_QV4__VTable": ["nothing", "address"]
   }
 }

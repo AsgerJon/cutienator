@@ -12,6 +12,7 @@ QTextureData binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +26,7 @@ from ..occult import Rituals
 from . import QImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QTextureData(CuteMixin, metaclass=MetaCute):
@@ -40,24 +41,23 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTextureData yet. It can be made from Python, in 2
+  Every function of Qt's QTextureData that has a ritual and that Python can
+  call so far, 1 name in all: 'scanLine'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QTextureData that Python can
-  read are attributes, 11 in all: 'width', 'height', 'x1', 'y1', 'x2', 'y2',
-  'bytesPerLine', 'format', 'hasAlpha', 'type', 'const_alpha'; see the
-  section 'NAMESPACE'.
+  read are attributes, 13 in all: 'imageData', 'width', 'height', 'x1', 'y1',
+  'x2', 'y2', 'bytesPerLine', 'format', 'colorTable', 'hasAlpha', 'type',
+  'const_alpha'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const uchar *QTextureData::scanLine(int y) const': gives 'unsigned
-    char', which has no cute class yet.
   - Qt's 'QTextureData::~QTextureData()': the destructor: Python removes its
     C++ QTextureData by it, and has no other use for it.
-  - Qt's 'reads the data member const uchar * QTextureData::imageData': gives
-    'unsigned char', which has no cute class yet.
-  - Qt's 'reads the data member const QList<QRgb> *
-    QTextureData::colorTable': gives 'QList<QRgb>', which has no cute class
-    yet.
+  - Qt's 'writes the data member const uchar * QTextureData::imageData': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member const QList<QRgb> *
+    QTextureData::colorTable': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -71,9 +71,6 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextureData back gives a copy the ritual made for
     Python, in a new cute QTextureData.
-  - Each name of Qt's QTextureData that has no cute function yet, 'scanLine',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QTextureData, each a class in here as in C++,
@@ -114,6 +111,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  imageData = Field()
   width = Field()
   height = Field()
   x1 = Field()
@@ -122,6 +120,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   y2 = Field()
   bytesPerLine = Field()
   format = Field()
+  colorTable = Field()
   hasAlpha = Field()
   type = Field()
   const_alpha = Field()
@@ -131,6 +130,14 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @imageData.GET
+  def _getImageData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const uchar * QTextureData::imageData'.
+    """
+    #  reads the data member const uchar * QTextureData::imageData
+    return self.uglySide.call('ritual_get_12QTextureData9imageData')
 
   @width.GET
   def _getWidth(self) -> int:
@@ -198,6 +205,14 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
         'ritual_get_12QTextureData6format',
     ))
 
+  @colorTable.GET
+  def _getColorTable(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QList<QRgb> * QTextureData::colorTable'.
+    """
+    #  reads the data member const QList<QRgb> * QTextureData::colorTable
+    return self.uglySide.call('ritual_get_12QTextureData10colorTable')
+
   @hasAlpha.GET
   def _getHasAlpha(self) -> bool:
     """
@@ -223,6 +238,29 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QTextureData::const_alpha
     return self.uglySide.call('ritual_get_12QTextureData11const_alpha')
+
+  @overload(int)
+  def scanLine(self, y: int) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QTextureData::scanLine(int y) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexturedata.html#scanLine
+
+    Parameters
+    ----------
+
+    y : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QTextureData::scanLine(int y) const
+    return self.uglySide.call('ritual_ZNK12QTextureData8scanLineEi', y)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,14 +462,3 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def scanLine(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QTextureData::scanLine(int y) const': gives 'unsigned
-    char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextureData.scanLine' has no cute function yet. Qt's 'const "
-        "uchar *QTextureData::scanLine(int y) const': gives 'unsigned "
-        "char', which has no cute class yet.")

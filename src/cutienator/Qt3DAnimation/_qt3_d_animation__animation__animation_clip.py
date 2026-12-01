@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
@@ -54,18 +55,18 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::AnimationClip that has a
-  ritual and that Python can call so far, 18 names in all: 'cleanup',
+  ritual and that Python can call so far, 20 names in all: 'cleanup',
   'setSource', 'source', 'setStatus', 'status', 'syncFromFrontEnd',
   'addDependingClipAnimator', 'addDependingBlendedClipAnimator', 'name',
-  'setDuration', 'duration', 'channelIndex', 'channelCount',
-  'channelComponentBaseIndex', 'loadAnimationFromData', 'clearData',
-  'findDuration', 'findChannelComponentCount'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's
+  'loadAnimation', 'setDuration', 'duration', 'channelIndex', 'channelCount',
+  'channelComponentBaseIndex', 'loadAnimationFromUrl',
+  'loadAnimationFromData', 'clearData', 'findDuration',
+  'findChannelComponentCount'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::AnimationClip that Python can read are
-  attributes, 9 in all: 'm_source', 'm_status', 'm_clipData', 'm_name',
-  'm_channels', 'm_duration', 'm_channelComponentCount',
-  'm_dependingAnimators', 'm_dependingBlendedAnimators'; see the section
-  'NAMESPACE'.
+  attributes, 9 in all: 'm_source', 'm_status', 'm_clipData', 'm_dataType',
+  'm_name', 'm_duration', 'm_channelComponentCount', 'm_dependingAnimators',
+  'm_dependingBlendedAnimators'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,17 +75,10 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     &Qt3DAnimation::Animation::AnimationClip::channels() const': gives
     'QVector<Qt3DAnimation::Animation::Channel>', which has no cute class
     yet.
-  - Qt's 'reads the data member ClipDataType
-    Qt3DAnimation::Animation::AnimationClip::m_dataType': gives the enum
-    'Qt3DAnimation::Animation::AnimationClip::ClipDataType', whose class
-    cannot be named here.
-
-  What has no ritual
-  ------------------
-
-  2 of the 22 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'Qt3DAnimation.
+  - Qt's 'reads the data member QVector<Channel>
+    Qt3DAnimation::Animation::AnimationClip::m_channels': a list of
+    'Qt3DAnimation::Animation::Channel', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -98,10 +92,23 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::Animation::AnimationClip.
   - Each name of Qt's Qt3DAnimation::Animation::AnimationClip that has no
-    cute function yet, 'channels', 'loadAnimation', 'loadAnimationFromUrl',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    cute function yet, 'channels', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside Qt3DAnimation::Animation::AnimationClip, each
+  #  a class in here as in C++, and the names Qt has for the combinations of
+  #  its flags enums.
+
+  class ClipDataType(CuteNum):
+    """
+    The enum 'Qt3DAnimation::Animation::AnimationClip::ClipDataType' of Qt,
+    with the 3 names Qt gives in it.
+    """
+
+    Unknown = Kee[int](0)
+    File = Kee[int](1)
+    Data = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,8 +136,8 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   m_source = Field()
   m_status = Field()
   m_clipData = Field()
+  m_dataType = Field()
   m_name = Field()
-  m_channels = Field()
   m_duration = Field()
   m_channelComponentCount = Field()
   m_dependingAnimators = Field()
@@ -187,6 +194,19 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     )
     return Qt3DAnimation.QAnimationClipData._cuteInside(address, self)
 
+  @m_dataType.GET
+  def _getM_dataType(self) -> ClipDataType:
+    """
+    Reads Qt's data member
+    'Qt3DAnimation::Animation::AnimationClip::ClipDataType
+    Qt3DAnimation::Animation::AnimationClip::m_dataType'.
+    """
+    #  reads the data member ClipDataType
+    #      Qt3DAnimation::Animation::AnimationClip::m_dataType
+    return AnimationClip.ClipDataType(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_dataType',
+    ))
+
   @m_name.GET
   def _getM_name(self) -> str:
     """
@@ -198,22 +218,6 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     return self.uglySide.call(
         'ritual_get_13Qt3DAnimation9Animation13AnimationClip6m_name',
     )
-
-  @m_channels.GET
-  def _getM_channels(self) -> QList[Qt3DAnimation.Animation.Channel]:
-    """
-    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
-    Qt3DAnimation::Animation::AnimationClip::m_channels' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this Qt3DAnimation::Animation::AnimationClip. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QVector<Channel>
-    #      Qt3DAnimation::Animation::AnimationClip::m_channels
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_channels',
-    )
-    return QList[Qt3DAnimation.Animation.Channel]._cuteInside(address, self)
 
   @m_duration.GET
   def _getM_duration(self) -> float:
@@ -473,6 +477,23 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
         self._valueOf(value),
     )
 
+  @m_dataType.SET
+  def _setM_dataType(self, value: ClipDataType) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DAnimation::Animation::AnimationClip::ClipDataType
+    Qt3DAnimation::Animation::AnimationClip::m_dataType'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, AnimationClip.ClipDataType):
+      raise TypeException('m_dataType', value, AnimationClip.ClipDataType)
+    #  writes the data member ClipDataType
+    #      Qt3DAnimation::Animation::AnimationClip::m_dataType
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_dataType',
+        value.value,
+    )
+
   @m_name.SET
   def _setM_name(self, value: str) -> None:
     """
@@ -486,28 +507,6 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     #      Qt3DAnimation::Animation::AnimationClip::m_name
     self.uglySide.call(
         'ritual_set_13Qt3DAnimation9Animation13AnimationClip6m_name', value,
-    )
-
-  @m_channels.SET
-  def _setM_channels(
-      self,
-      value: QList[Qt3DAnimation.Animation.Channel],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
-    Qt3DAnimation::Animation::AnimationClip::m_channels'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Qt3DAnimation.Animation.Channel](value)
-    if not isinstance(value, QList[Qt3DAnimation.Animation.Channel]):
-      raise TypeException(
-          'm_channels', value, QList[Qt3DAnimation.Animation.Channel])
-    #  writes the data member QVector<Channel>
-    #      Qt3DAnimation::Animation::AnimationClip::m_channels
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_channels',
-        self._valueOf(value),
     )
 
   @m_duration.SET
@@ -804,6 +803,33 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
         self._valueOf(id),
     )
 
+  def loadAnimation(self) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::Animation::AnimationClip::loadAnimation()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-animationclip.html
+    """
+    #  void Qt3DAnimation::Animation::AnimationClip::loadAnimation()
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation9Animation13AnimationClip13loadAnimationEv',
+    )
+
+  def loadAnimationFromUrl(self) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-animationclip.html
+    """
+    #  void Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation9Animation13AnimationClip20loadAnimationFr'
+        'omUrlEv',
+    )
+
   def loadAnimationFromData(self) -> None:
     """
     Calls Qt's 'void
@@ -872,37 +898,3 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
         "&Qt3DAnimation::Animation::AnimationClip::channels() const': gives "
         "'QVector<Qt3DAnimation::Animation::Channel>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def loadAnimation(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::Animation::AnimationClip::loadAnimation()':
-    leans on
-    'Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.AnimationClip.loadAnimation' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::Animation::AnimationClip::loadAnimation()': leans "
-        "on "
-        "'Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def loadAnimationFromUrl(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'ANIMATION_INDEX_KEY'.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.AnimationClip.loadAnimationFromUrl' has "
-        "no cute function yet. Qt's 'void "
-        "Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'ANIMATION_INDEX_KEY'.")

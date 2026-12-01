@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractAnimation, QList, QObject
+from ..QtCore import QList, QObject
 from ..Qt3DRender import Qt3DRender
 from . import Qt3DAnimation
 
@@ -28,14 +28,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class QVertexBlendAnimation(QAbstractAnimation):
+class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
   """
   The cute side of Qt's Qt3DAnimation::QVertexBlendAnimation: a plain Python
   object standing in front of one C++ Qt3DAnimation::QVertexBlendAnimation.
 
-  It is built on the cute 'QAbstractAnimation', as Qt's
-  Qt3DAnimation::QVertexBlendAnimation is built on Qt's QAbstractAnimation,
-  and has everything that class has.
+  It is built on the cute 'Qt3DAnimation::QAbstractAnimation', as Qt's
+  Qt3DAnimation::QVertexBlendAnimation is built on Qt's
+  Qt3DAnimation::QAbstractAnimation, and has everything that class has.
 
   What exists
   -----------
@@ -140,6 +140,12 @@ class QVertexBlendAnimation(QAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QVertexBlendAnimation'
+  #  The signals Qt declares in Qt3DAnimation::QVertexBlendAnimation, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'targetPositionsChanged', 'interpolatorChanged', 'targetChanged',
+      'targetNameChanged',
+  )
 
   #  Fallback Variables
 

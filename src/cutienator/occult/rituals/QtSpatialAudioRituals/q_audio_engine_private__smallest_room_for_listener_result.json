@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResultC1Ev": [
+      "address"
+    ],
+    "ritual_get_19QAudioEnginePrivate29SmallestRoomForListenerResult4room": [
+      "address", "address"
+    ],
+    "ritual_set_19QAudioEnginePrivate29SmallestRoomForListenerResult4room": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QAudioEnginePrivate29SmallestRoomForListenerResult6volume": [
+      "float", "address"
+    ],
+    "ritual_set_19QAudioEnginePrivate29SmallestRoomForListenerResult6volume": [
+      "nothing", "address", "float"
+    ]
+  }
+}

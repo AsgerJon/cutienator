@@ -1,0 +1,152 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphssurface_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN19QQuickGraphsSurface12SurfaceModelC1Ev": ["address"],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel5model": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel9gridModel": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel9gridModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel10sliceModel": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel10sliceModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel14sliceGridModel": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel14sliceGridModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel9fillModel": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel9fillModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel7heights": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel7heights": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel7indices": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel7indices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel11gridIndices": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel11gridIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel6series": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel15gradientTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel15gradientTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel7texture": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel13heightTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel13heightTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel14customMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel14customMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel11columnCount": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel11columnCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel8rowCount": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel8rowCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel6picked": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel6picked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel9boundsMin": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel9boundsMin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel9boundsMax": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel9boundsMax": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel11sampleSpace": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel11sampleSpace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel10ascendingX": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel10ascendingX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface12SurfaceModel10ascendingZ": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface12SurfaceModel10ascendingZ": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQuickGraphsSurface__SurfaceModel_ptr": ["address"],
+    "ritual_list_add_QQuickGraphsSurface__SurfaceModel_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickGraphsSurface__SurfaceModel_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickGraphsSurface__SurfaceModel_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickGraphsSurface__SurfaceModel_ptr": [
+      "nothing", "address"
+    ]
+  }
+}

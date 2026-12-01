@@ -49,9 +49,9 @@ class Item2DPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  4 of the 7 functions Qt declares: 3 leans on 'QSSGRenderItem2DData; 1 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file.
+  4 of the 7 functions Qt declares: 2 leans on 'Item2DPass; 1 Qt's library
+  has no name for it, and its code in Qt's source does not compile apart from
+  its file; 1 leans on 'QSSGRenderItem2DData.
 
   What to expect
   --------------
@@ -136,24 +136,21 @@ class Item2DPass(QSSGRenderPass):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'Item2DPass::Item2DPass()': leans on
-      'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D const&)
-      const', which Qt's source does not mark for use from outside Qt and has
-      no code for that could be taken.
+      'Item2DPass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'Item2DPass::Item2DPass(const Item2DPass &other)': leans on
-      'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D const&)
-      const', which Qt's source does not mark for use from outside Qt and has
-      no code for that could be taken.
+      'Item2DPass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Item2DPass.__init__' has no cute function yet. Qt's "
         "'Item2DPass::Item2DPass()': leans on "
-        "'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D "
-        "const&) const', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'Item2DPass::Item2DPass(const Item2DPass &other)': leans on "
-        "'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D "
-        "const&) const', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'Item2DPass::renderPass(QSSGRenderer&)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'Item2DPass::Item2DPass(const Item2DPass &other)': "
+        "leans on 'Item2DPass::renderPass(QSSGRenderer&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

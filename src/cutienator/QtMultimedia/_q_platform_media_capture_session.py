@@ -61,10 +61,11 @@ class QPlatformMediaCaptureSession(QObject):
   -----------
 
   Every function of Qt's QPlatformMediaCaptureSession that has a ritual and
-  that Python can call so far, 22 names in all: 'metaObject', 'tr',
-  'setCaptureSession', 'captureSession', 'screenCapture', 'setScreenCapture',
-  'windowCapture', 'setWindowCapture', 'videoFrameInput',
-  'setVideoFrameInput', 'mediaRecorder', 'setMediaRecorder', 'setAudioInput',
+  that Python can call so far, 26 names in all: 'metaObject', 'tr',
+  'setCaptureSession', 'captureSession', 'camera', 'setCamera',
+  'screenCapture', 'setScreenCapture', 'windowCapture', 'setWindowCapture',
+  'videoFrameInput', 'setVideoFrameInput', 'imageCapture', 'setImageCapture',
+  'mediaRecorder', 'setMediaRecorder', 'setAudioInput',
   'setAudioBufferInput', 'setVideoPreview', 'setAudioOutput',
   'cameraChanged', 'screenCaptureChanged', 'windowCaptureChanged',
   'videoFrameInputChanged', 'imageCaptureChanged', 'encoderChanged'. It can
@@ -81,16 +82,6 @@ class QPlatformMediaCaptureSession(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlatformMediaCaptureSession::~QPlatformMediaCaptureSession()': the
     destructor: Python never removes a C++ QPlatformMediaCaptureSession.
-  - Qt's 'QPlatformCamera *QPlatformMediaCaptureSession::camera()': gives
-    'QPlatformCamera', which has no cute class yet.
-  - Qt's 'void QPlatformMediaCaptureSession::setCamera(QPlatformCamera *a0)':
-    names 'QPlatformCamera', which has no cute class yet.
-  - Qt's 'QPlatformImageCapture
-    *QPlatformMediaCaptureSession::imageCapture()': gives
-    'QPlatformImageCapture', which has no cute class yet.
-  - Qt's 'void
-    QPlatformMediaCaptureSession::setImageCapture(QPlatformImageCapture
-    *a0)': names 'QPlatformImageCapture', which has no cute class yet.
   - Qt's 'std::vector<QPlatformVideoSource *>
     QPlatformMediaCaptureSession::activeVideoSources()': gives a type Python
     has no way to take yet.
@@ -115,9 +106,8 @@ class QPlatformMediaCaptureSession(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformMediaCaptureSession that has no cute function
-    yet, 'activeVideoSources', 'camera', 'imageCapture', 'setCamera',
-    'setImageCapture', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'activeVideoSources', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +166,12 @@ class QPlatformMediaCaptureSession(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformMediaCaptureSession'
+  #  The signals Qt declares in QPlatformMediaCaptureSession, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'cameraChanged', 'screenCaptureChanged', 'windowCaptureChanged',
+      'videoFrameInputChanged', 'imageCaptureChanged', 'encoderChanged',
+  )
 
   #  A C++ QPlatformMediaCaptureSession Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -427,6 +423,33 @@ class QPlatformMediaCaptureSession(QObject):
         self._addressOf(session),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def setCamera(self, camera: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QPlatformMediaCaptureSession::setCamera(QPlatformCamera
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediacapturesession.html#setCamera
+
+    Parameters
+    ----------
+
+    camera : Optional[int]
+      The address of a 'QPlatformCamera', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QPlatformMediaCaptureSession::setCamera(QPlatformCamera *a0)
+    ritual = (
+        'ritual_ZN28QPlatformMediaCaptureSession9setCameraEP15QPlatformCame'
+        'ra')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QPlatformMediaCaptureSession9setCameraEP15QPlatfo'
+          'rmCamera')
+    self.uglySide.call(ritual, camera)
+
   @overload(QPlatformSurfaceCapture)
   @overload(NoneType)
   def setScreenCapture(
@@ -522,6 +545,36 @@ class QPlatformMediaCaptureSession(QObject):
           'ritual_own_ZN28QPlatformMediaCaptureSession18setVideoFrameInputE'
           'P24QPlatformVideoFrameInput')
     self.uglySide.call(ritual, self._addressOf(input))
+
+  @overload(int)
+  @overload(NoneType)
+  def setImageCapture(self, imageCapture: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QPlatformMediaCaptureSession::setImageCapture(QPlatformImageCapture
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediacapturesession.html#setImageCapture
+
+    Parameters
+    ----------
+
+    imageCapture : Optional[int]
+      The address of a 'QPlatformImageCapture', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QPlatformMediaCaptureSession::setImageCapture(
+    #      QPlatformImageCapture *a0)
+    ritual = (
+        'ritual_ZN28QPlatformMediaCaptureSession15setImageCaptureEP21QPlatf'
+        'ormImageCapture')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QPlatformMediaCaptureSession15setImageCaptureEP21'
+          'QPlatformImageCapture')
+    self.uglySide.call(ritual, imageCapture)
 
   @overload(QPlatformMediaRecorder)
   @overload(NoneType)
@@ -710,6 +763,25 @@ class QPlatformMediaCaptureSession(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def camera(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformCamera *QPlatformMediaCaptureSession::camera()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediacapturesession.html#camera
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformCamera *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QPlatformCamera *QPlatformMediaCaptureSession::camera()
+    return self.uglySide.call(
+        'ritual_ZN28QPlatformMediaCaptureSession6cameraEv',
+    )
+
   def screenCapture(self) -> Optional[QPlatformSurfaceCapture]:
     """
     Calls Qt's 'QPlatformSurfaceCapture
@@ -780,6 +852,26 @@ class QPlatformMediaCaptureSession(QObject):
     address = self.uglySide.call(ritual)
     from . import QPlatformVideoFrameInput
     return QPlatformVideoFrameInput._cuteAt(address)
+
+  def imageCapture(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformImageCapture
+    *QPlatformMediaCaptureSession::imageCapture()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediacapturesession.html#imageCapture
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformImageCapture *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QPlatformImageCapture *QPlatformMediaCaptureSession::imageCapture()
+    return self.uglySide.call(
+        'ritual_ZN28QPlatformMediaCaptureSession12imageCaptureEv',
+    )
 
   def mediaRecorder(self) -> Optional[QPlatformMediaRecorder]:
     """
@@ -887,52 +979,3 @@ class QPlatformMediaCaptureSession(QObject):
         "function yet. Qt's 'std::vector<QPlatformVideoSource *> "
         "QPlatformMediaCaptureSession::activeVideoSources()': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def camera(*__, **_) -> Never:
-    """
-    Qt's 'QPlatformCamera *QPlatformMediaCaptureSession::camera()': gives
-    'QPlatformCamera', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaCaptureSession.camera' has no cute function yet. "
-        "Qt's 'QPlatformCamera *QPlatformMediaCaptureSession::camera()': "
-        "gives 'QPlatformCamera', which has no cute class yet.")
-
-  @staticmethod
-  def imageCapture(*__, **_) -> Never:
-    """
-    Qt's 'QPlatformImageCapture
-    *QPlatformMediaCaptureSession::imageCapture()': gives
-    'QPlatformImageCapture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaCaptureSession.imageCapture' has no cute function "
-        "yet. Qt's 'QPlatformImageCapture "
-        "*QPlatformMediaCaptureSession::imageCapture()': gives "
-        "'QPlatformImageCapture', which has no cute class yet.")
-
-  @staticmethod
-  def setCamera(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformMediaCaptureSession::setCamera(QPlatformCamera *a0)':
-    names 'QPlatformCamera', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaCaptureSession.setCamera' has no cute function yet. "
-        "Qt's 'void QPlatformMediaCaptureSession::setCamera(QPlatformCamera "
-        "*a0)': names 'QPlatformCamera', which has no cute class yet.")
-
-  @staticmethod
-  def setImageCapture(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QPlatformMediaCaptureSession::setImageCapture(QPlatformImageCapture
-    *a0)': names 'QPlatformImageCapture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaCaptureSession.setImageCapture' has no cute "
-        "function yet. Qt's 'void "
-        "QPlatformMediaCaptureSession::setImageCapture(QPlatformImageCapture"
-        " *a0)': names 'QPlatformImageCapture', which has no cute class yet."
-    )

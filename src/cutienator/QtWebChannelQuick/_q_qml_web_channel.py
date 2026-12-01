@@ -41,9 +41,12 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlWebChannel that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'tr', 'registerObjects',
-  'qmlAttachedProperties', 'connectTo', 'disconnectFrom'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 15 names in all: 'metaObject', 'tr', 'registerObjects',
+  'qmlAttachedProperties', 'connectTo', 'disconnectFrom', 'd_func',
+  'registeredObjects_append', 'registeredObjects_count',
+  'registeredObjects_at', 'registeredObjects_clear', 'transports_append',
+  'transports_count', 'transports_at', 'transports_clear'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,35 +63,8 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QObject> QQmlWebChannel::transports()': gives a
     type Python has no way to take yet.
-  - Qt's 'QQmlWebChannelPrivate *QQmlWebChannel::d_func()': gives
-    'QQmlWebChannelPrivate', which has no cute class yet.
-  - Qt's 'const QQmlWebChannelPrivate *QQmlWebChannel::d_func() const': gives
-    'QQmlWebChannelPrivate', which has no cute class yet.
-  - Qt's 'void
-    QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject> *prop,
-    QObject *item)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject
-    *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject> *prop,
-    qsizetype index)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void QQmlWebChannel::transports_append(QQmlListProperty<QObject>
-    *prop, QObject *item)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QQmlWebChannel::transports_count(QQmlListProperty<QObject> *prop)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQmlWebChannel::transports_at(QQmlListProperty<QObject>
-    *prop, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QQmlWebChannel::transports_clear(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
+  - Qt's 'const QQmlWebChannelPrivate *QQmlWebChannel::d_func() const': takes
+    in Python what 'QQmlWebChannelPrivate *QQmlWebChannel::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -110,11 +86,8 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlWebChannel that has no cute function yet,
-    'registeredObjects_append', 'registeredObjects_at',
-    'registeredObjects_clear', 'registeredObjects_count', 'transports',
-    'transports_append', 'transports_at', 'transports_clear',
-    'transports_count', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'transports', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +172,274 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlWebChannelAttached
     return QQmlWebChannelAttached._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def registeredObjects_append(
+      prop: Optional[int],
+      item: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject> *prop,
+    QObject *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    item : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void
+    #      QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject>
+    #      *prop, QObject *item)
+    Rituals.call(
+        'ritual_ZN14QQmlWebChannel24registeredObjects_appendEP16QQmlListPro'
+        'pertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(item, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def registeredObjects_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
+    #      *prop)
+    return Rituals.call(
+        'ritual_ZN14QQmlWebChannel23registeredObjects_countEP16QQmlListProp'
+        'ertyI7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def registeredObjects_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject> *prop,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject
+    #      *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject>
+    #      *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN14QQmlWebChannel20registeredObjects_atEP16QQmlListPropert'
+        'yI7QObjectEx',
+        prop, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def registeredObjects_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
+    #      *prop)
+    Rituals.call(
+        'ritual_ZN14QQmlWebChannel23registeredObjects_clearEP16QQmlListProp'
+        'ertyI7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def transports_append(
+      prop: Optional[int],
+      item: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlWebChannel::transports_append(QQmlListProperty<QObject> *prop,
+    QObject *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    item : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlWebChannel::transports_append(QQmlListProperty<QObject>
+    #      *prop, QObject *item)
+    Rituals.call(
+        'ritual_ZN14QQmlWebChannel17transports_appendEP16QQmlListPropertyI7'
+        'QObjectEPS1_',
+        prop, CuteMixin._addressOf(item, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def transports_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQmlWebChannel::transports_count(QQmlListProperty<QObject> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQmlWebChannel::transports_count(QQmlListProperty<QObject>
+    #      *prop)
+    return Rituals.call(
+        'ritual_ZN14QQmlWebChannel16transports_countEP16QQmlListPropertyI7Q'
+        'ObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def transports_at(prop: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQmlWebChannel::transports_at(QQmlListProperty<QObject> *prop, qsizetype
+    index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQmlWebChannel::transports_at(QQmlListProperty<QObject>
+    #      *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN14QQmlWebChannel13transports_atEP16QQmlListPropertyI7QObj'
+        'ectEx',
+        prop, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def transports_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlWebChannel::transports_clear(QQmlListProperty<QObject> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlWebChannel::transports_clear(QQmlListProperty<QObject> *prop)
+    Rituals.call(
+        'ritual_ZN14QQmlWebChannel16transports_clearEP16QQmlListPropertyI7Q'
+        'ObjectE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,63 +609,21 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
         self._addressOf(transport, 'QObject'),
     )
 
-  @staticmethod
-  def registeredObjects_append(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'void
-    QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject> *prop,
-    QObject *item)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.registeredObjects_append' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject> "
-        "*prop, QObject *item)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
+    Calls Qt's 'QQmlWebChannelPrivate *QQmlWebChannel::d_func()'.
 
-  @staticmethod
-  def registeredObjects_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject
-    *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject> *prop,
-    qsizetype index)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.registeredObjects_at' has no cute function yet. "
-        "Qt's 'QObject "
-        "*QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject> "
-        "*prop, qsizetype index)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qqmlwebchannel.html#d_func
 
-  @staticmethod
-  def registeredObjects_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.registeredObjects_clear' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject> "
-        "*prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def registeredObjects_count(*__, **_) -> Never:
+    Optional[int]
+      The address Qt gave back, a 'QQmlWebChannelPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    Qt's 'qsizetype
-    QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.registeredObjects_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject> "
-        "*prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
+    #  QQmlWebChannelPrivate *QQmlWebChannel::d_func()
+    return self.uglySide.call('ritual_ZN14QQmlWebChannel6d_funcEv')
 
   @staticmethod
   def transports(*__, **_) -> Never:
@@ -436,55 +635,3 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
         "'QQmlWebChannel.transports' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QQmlWebChannel::transports()': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def transports_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlWebChannel::transports_append(QQmlListProperty<QObject>
-    *prop, QObject *item)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.transports_append' has no cute function yet. Qt's "
-        "'void QQmlWebChannel::transports_append(QQmlListProperty<QObject> "
-        "*prop, QObject *item)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def transports_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQmlWebChannel::transports_at(QQmlListProperty<QObject>
-    *prop, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.transports_at' has no cute function yet. Qt's "
-        "'QObject *QQmlWebChannel::transports_at(QQmlListProperty<QObject> "
-        "*prop, qsizetype index)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def transports_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlWebChannel::transports_clear(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.transports_clear' has no cute function yet. Qt's "
-        "'void QQmlWebChannel::transports_clear(QQmlListProperty<QObject> "
-        "*prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def transports_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQmlWebChannel::transports_count(QQmlListProperty<QObject> *prop)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlWebChannel.transports_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQmlWebChannel::transports_count(QQmlListProperty<QObject> "
-        "*prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")

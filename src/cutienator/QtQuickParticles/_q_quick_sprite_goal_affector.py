@@ -147,6 +147,9 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSpriteGoalAffector'
+  #  The signals Qt declares in QQuickSpriteGoalAffector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('goalStateChanged', 'jumpChanged', 'systemStatesChanged')
 
   #  Fallback Variables
 

@@ -22,7 +22,7 @@ from ..QtCore import QObject
 from . import QNearFieldTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QNdefMessage
@@ -49,9 +49,9 @@ class QNfcNdefNotifier(QObject):
   -----------
 
   Every function of Qt's QNfcNdefNotifier that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'tr', 'invalidateWithError',
-  'tagError', 'ndefMessageWritten', 'ndefMessageRead'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'tagDetected',
+  'invalidateWithError', 'tagLost', 'tagError', 'ndefMessageWritten',
+  'ndefMessageRead'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,6 @@ class QNfcNdefNotifier(QObject):
     own inner workings.
   - Qt's 'int QNfcNdefNotifier::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QNfcNdefNotifier::tagDetected(void *tag)': names 'void', which
-    has no cute class yet.
-  - Qt's 'void QNfcNdefNotifier::tagLost(void *tag)': names 'void', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -84,9 +80,6 @@ class QNfcNdefNotifier(QObject):
   - Qt tells when it has removed the C++ QNfcNdefNotifier. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QNfcNdefNotifier that has no cute function yet,
-    'tagDetected', 'tagLost', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +136,12 @@ class QNfcNdefNotifier(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNfcNdefNotifier'
+  #  The signals Qt declares in QNfcNdefNotifier, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'tagDetected', 'invalidateWithError', 'tagLost', 'tagError',
+      'ndefMessageWritten', 'ndefMessageRead',
+  )
 
   #  Fallback Variables
 
@@ -226,6 +225,27 @@ class QNfcNdefNotifier(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object)
+  def tagDetected(self, tag: object) -> None:
+    """
+    Calls Qt's 'void QNfcNdefNotifier::tagDetected(void *tag)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnfcndefnotifier.html#tagDetected
+
+    Parameters
+    ----------
+
+    tag : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QNfcNdefNotifier::tagDetected(void *tag)
+    tag = self._memoryOf(tag, None, True)
+    self.uglySide.call('ritual_ZN16QNfcNdefNotifier11tagDetectedEPv', tag[0])
+
   @overload(bool)
   def invalidateWithError(self, restart: bool) -> None:
     """
@@ -244,6 +264,27 @@ class QNfcNdefNotifier(QObject):
     self.uglySide.call(
         'ritual_ZN16QNfcNdefNotifier19invalidateWithErrorEb', restart,
     )
+
+  @overload(object)
+  def tagLost(self, tag: object) -> None:
+    """
+    Calls Qt's 'void QNfcNdefNotifier::tagLost(void *tag)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnfcndefnotifier.html#tagLost
+
+    Parameters
+    ----------
+
+    tag : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QNfcNdefNotifier::tagLost(void *tag)
+    tag = self._memoryOf(tag, None, True)
+    self.uglySide.call('ritual_ZN16QNfcNdefNotifier7tagLostEPv', tag[0])
 
   @overload(QNearFieldTarget.Error, QNearFieldTarget.RequestId)
   def tagError(
@@ -331,25 +372,3 @@ class QNfcNdefNotifier(QObject):
         'earFieldTarget9RequestIdE',
         self._valueOf(message), self._valueOf(request),
     )
-
-  @staticmethod
-  def tagDetected(*__, **_) -> Never:
-    """
-    Qt's 'void QNfcNdefNotifier::tagDetected(void *tag)': names 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNfcNdefNotifier.tagDetected' has no cute function yet. Qt's "
-        "'void QNfcNdefNotifier::tagDetected(void *tag)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def tagLost(*__, **_) -> Never:
-    """
-    Qt's 'void QNfcNdefNotifier::tagLost(void *tag)': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNfcNdefNotifier.tagLost' has no cute function yet. Qt's 'void "
-        "QNfcNdefNotifier::tagLost(void *tag)': names 'void', which has no "
-        "cute class yet.")

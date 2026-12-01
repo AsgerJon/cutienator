@@ -633,9 +633,10 @@ bool ritual_ZNK9QSaveFile19directWriteFallbackEv(const QSaveFile *self) {
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QSaveFile::filesystemFileName() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QSaveFile18filesystemFileNameB5cxx11Ev(
+QString *ritual_ZNK9QSaveFile18filesystemFileNameB5cxx11Ev(
     const QSaveFile *self) {
-  return new std::filesystem::path(self->filesystemFileName());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemFileName()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 

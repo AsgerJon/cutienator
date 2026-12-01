@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QQmlFilterBase
@@ -69,20 +70,6 @@ class QQmlFilterCompositor(QQmlFilterBase):
   - Qt's 'QQmlListProperty<QQmlFilterBase>
     QQmlFilterCompositor::filtersListProperty()': gives a type Python has no
     way to take yet.
-  - Qt's 'void QQmlFilterCompositor::append(QQmlListProperty<QQmlFilterBase>
-    *filterComp, QQmlFilterBase *filter)': names
-    'QQmlListProperty<QQmlFilterBase>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QQmlFilterCompositor::count(QQmlListProperty<QQmlFilterBase>
-    *filterComp)': names 'QQmlListProperty<QQmlFilterBase>', which has no
-    cute class yet.
-  - Qt's 'QQmlFilterBase
-    *QQmlFilterCompositor::at(QQmlListProperty<QQmlFilterBase> *filterComp,
-    qsizetype index)': names 'QQmlListProperty<QQmlFilterBase>', which has no
-    cute class yet.
-  - Qt's 'void QQmlFilterCompositor::clear(QQmlListProperty<QQmlFilterBase>
-    *filterComp)': names 'QQmlListProperty<QQmlFilterBase>', which has no
-    cute class yet.
   - Qt's 'const QQmlFilterCompositorPrivate *QQmlFilterCompositor::d_func()
     const': takes in Python what 'QQmlFilterCompositorPrivate
     *QQmlFilterCompositor::d_func()' takes.
@@ -110,6 +97,18 @@ class QQmlFilterCompositor(QQmlFilterBase):
     'filtersListProperty', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlFilterCompositor, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlFilterCompositor::QmlIsAnonymous' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,6 +439,43 @@ class QQmlFilterCompositor(QQmlFilterBase):
         self._addressOf(filter),
     )
 
+  @staticmethod
+  @overload(int, QQmlFilterBase)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlFilterBase)
+  @overload(NoneType, NoneType)
+  def append(
+      filterComp: Optional[int],
+      filter: Optional[QQmlFilterBase],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlFilterCompositor::append(QQmlListProperty<QQmlFilterBase>
+    *filterComp, QQmlFilterBase *filter)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlfiltercompositor.html#append
+
+    Parameters
+    ----------
+
+    filterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlFilterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    filter : Optional[QQmlFilterBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlFilterCompositor::append(QQmlListProperty<QQmlFilterBase>
+    #      *filterComp, QQmlFilterBase *filter)
+    Rituals.call(
+        'ritual_ZN20QQmlFilterCompositor6appendEP16QQmlListPropertyI14QQmlF'
+        'ilterBaseEPS1_',
+        filterComp, CuteMixin._addressOf(filter),
+    )
+
+  @overload()
   def count(self) -> int:
     """
     Calls Qt's 'qsizetype QQmlFilterCompositor::count()'.
@@ -448,6 +484,33 @@ class QQmlFilterCompositor(QQmlFilterBase):
     """
     #  qsizetype QQmlFilterCompositor::count()
     return self.uglySide.call('ritual_ZN20QQmlFilterCompositor5countEv')
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def count(filterComp: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQmlFilterCompositor::count(QQmlListProperty<QQmlFilterBase>
+    *filterComp)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlfiltercompositor.html#count
+
+    Parameters
+    ----------
+
+    filterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlFilterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQmlFilterCompositor::count(QQmlListProperty<QQmlFilterBase>
+    #      *filterComp)
+    return Rituals.call(
+        'ritual_ZN20QQmlFilterCompositor5countEP16QQmlListPropertyI14QQmlFi'
+        'lterBaseE',
+        filterComp,
+    )
 
   @overload(int)
   def at(self, index: int) -> Optional[QQmlFilterBase]:
@@ -475,6 +538,46 @@ class QQmlFilterCompositor(QQmlFilterBase):
     )
     return QQmlFilterBase._cuteAt(address)
 
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def at(filterComp: Optional[int], index: int) -> Optional[QQmlFilterBase]:
+    """
+    Calls Qt's 'QQmlFilterBase
+    *QQmlFilterCompositor::at(QQmlListProperty<QQmlFilterBase> *filterComp,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlfiltercompositor.html#at
+
+    Parameters
+    ----------
+
+    filterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlFilterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlFilterBase]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlFilterBase
+    #      *QQmlFilterCompositor::at(QQmlListProperty<QQmlFilterBase>
+    #      *filterComp, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN20QQmlFilterCompositor2atEP16QQmlListPropertyI14QQmlFilte'
+        'rBaseEx',
+        filterComp, index,
+    )
+    return QQmlFilterBase._cuteAt(address)
+
+  @overload()
   def clear(self) -> None:
     """
     Calls Qt's 'void QQmlFilterCompositor::clear()'.
@@ -483,6 +586,33 @@ class QQmlFilterCompositor(QQmlFilterBase):
     """
     #  void QQmlFilterCompositor::clear()
     self.uglySide.call('ritual_ZN20QQmlFilterCompositor5clearEv')
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clear(filterComp: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlFilterCompositor::clear(QQmlListProperty<QQmlFilterBase>
+    *filterComp)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlfiltercompositor.html#clear
+
+    Parameters
+    ----------
+
+    filterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlFilterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlFilterCompositor::clear(QQmlListProperty<QQmlFilterBase>
+    #      *filterComp)
+    Rituals.call(
+        'ritual_ZN20QQmlFilterCompositor5clearEP16QQmlListPropertyI14QQmlFi'
+        'lterBaseE',
+        filterComp,
+    )
 
   def refreshCache(self) -> None:
     """

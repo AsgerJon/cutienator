@@ -45,11 +45,11 @@ class QFileDevice(QIODevice):
   -----------
 
   Every function of Qt's QFileDevice that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'd_func', 'error',
+  call so far, 23 names in all: 'metaObject', 'tr', 'd_func', 'error',
   'unsetError', 'close', 'isSequential', 'handle', 'fileName', 'pos', 'seek',
   'atEnd', 'flush', 'size', 'resize', 'permissions', 'setPermissions',
-  'unmap', 'fileTime', 'setFileTime', 'writeData'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'unmap', 'fileTime', 'setFileTime', 'readData', 'writeData',
+  'readLineData'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +62,6 @@ class QFileDevice(QIODevice):
     Python what 'QFileDevicePrivate *QFileDevice::d_func()' takes.
   - Qt's 'QFileDevice::~QFileDevice()': the destructor: Python never removes
     a C++ QFileDevice.
-  - Qt's 'qint64 QFileDevice::readData(char *data, qint64 maxlen)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'qint64 QFileDevice::readLineData(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
 
   What has no ritual
   ------------------
@@ -695,6 +689,33 @@ class QFileDevice(QIODevice):
     )
     return given, address.value
 
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QFileDevice::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QFileDevice::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN11QFileDevice8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QFileDevice8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
   @overload(bytes)
   def writeData(self, data: bytes) -> int:
     """
@@ -713,6 +734,33 @@ class QFileDevice(QIODevice):
     return self.uglySide.call(
         'ritual_ZN11QFileDevice9writeDataEPKcx', data, len(data),
     )
+
+  @overload(object, int)
+  def readLineData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QFileDevice::readLineData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#readLineData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QFileDevice::readLineData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN11QFileDevice12readLineDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QFileDevice12readLineDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   @staticmethod
   def map(*__, **_) -> Never:

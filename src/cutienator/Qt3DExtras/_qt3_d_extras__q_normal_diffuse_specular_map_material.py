@@ -154,6 +154,13 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QNormalDiffuseSpecularMapMaterial'
+  #  The signals Qt declares in
+  #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'ambientChanged', 'diffuseChanged', 'normalChanged', 'specularChanged',
+      'shininessChanged', 'textureScaleChanged',
+  )
 
   #  What C++ makes a Qt3DExtras::QNormalDiffuseSpecularMapMaterial of,
   #  unasked, where a Qt3DExtras::QNormalDiffuseSpecularMapMaterial is taken:

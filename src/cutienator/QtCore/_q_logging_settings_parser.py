@@ -24,9 +24,13 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QLoggingRule
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
@@ -42,26 +46,18 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLoggingSettingsParser that has a ritual and that
-  Python can call so far, 3 names in all: 'setImplicitRulesSection',
-  'setContent', 'rules'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QLoggingSettingsParser that Python can
-  read are attributes, 2 in all: 'm_inRulesSection', '_rules'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'setImplicitRulesSection',
+  'setContent', 'rules', 'parseNextLine'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QLoggingSettingsParser that
+  Python can read are attributes, 2 in all: 'm_inRulesSection', '_rules'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLoggingSettingsParser::setContent(FILE *stream)': names
-    'FILE', which has no cute class yet.
   - Qt's 'QLoggingSettingsParser::~QLoggingSettingsParser()': the destructor:
     Python removes its C++ QLoggingSettingsParser by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -75,9 +71,6 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLoggingSettingsParser back gives a copy the ritual
     made for Python, in a new cute QLoggingSettingsParser.
-  - Each name of Qt's QLoggingSettingsParser that has no cute function yet,
-    'parseNextLine', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,6 +236,27 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
         content, separator,
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def setContent(self, stream: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QLoggingSettingsParser::setContent(FILE *stream)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingsettingsparser.html#setContent
+
+    Parameters
+    ----------
+
+    stream : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QLoggingSettingsParser::setContent(FILE *stream)
+    self.uglySide.call(
+        'ritual_ZN22QLoggingSettingsParser10setContentEP8_IO_FILE', stream,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,16 +339,23 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def parseNextLine(*__, **_) -> Never:
+  @overload(str)
+  def parseNextLine(self, line: str) -> None:
     """
-    Qt's 'void QLoggingSettingsParser::parseNextLine(QStringView line)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'warnMsg'.
+    Calls Qt's 'void QLoggingSettingsParser::parseNextLine(QStringView
+    line)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingsettingsparser.html#parseNextLine
+
+    Parameters
+    ----------
+
+    line : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'QLoggingSettingsParser.parseNextLine' has no cute function yet. "
-        "Qt's 'void QLoggingSettingsParser::parseNextLine(QStringView "
-        "line)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'warnMsg'.")
+    #  void QLoggingSettingsParser::parseNextLine(QStringView line)
+    self.uglySide.call(
+        'ritual_ZN22QLoggingSettingsParser13parseNextLineE11QStringView',
+        line,
+    )

@@ -59,7 +59,7 @@ class QQuickSpinBox(QQuickControl):
   -----------
 
   Every function of Qt's QQuickSpinBox that has a ritual and that Python can
-  call so far, 44 names in all: 'metaObject', 'tr', 'setFrom', 'setTo',
+  call so far, 45 names in all: 'metaObject', 'tr', 'setFrom', 'setTo',
   'setValue', 'setStepSize', 'isLive', 'setLive', 'textFromValue',
   'valueFromText', 'setWrap', 'increase', 'decrease', 'fromChanged',
   'toChanged', 'valueChanged', 'stepSizeChanged', 'editableChanged',
@@ -70,8 +70,8 @@ class QQuickSpinBox(QQuickControl):
   'keyPressEvent', 'keyReleaseEvent', 'timerEvent', 'wheelEvent',
   'classBegin', 'componentComplete', 'itemChange', 'contentItemChange',
   'localeChange', 'defaultFont', 'accessibleRole',
-  'accessibilityActiveChanged', 'd_base_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  'accessibilityActiveChanged', 'd_func', 'd_base_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,10 +82,8 @@ class QQuickSpinBox(QQuickControl):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickSpinBox::~QQuickSpinBox()': the destructor: Python never
     removes a C++ QQuickSpinBox.
-  - Qt's 'QQuickSpinBoxPrivate *QQuickSpinBox::d_func()': gives
-    'QQuickSpinBoxPrivate', which has no cute class yet.
-  - Qt's 'const QQuickSpinBoxPrivate *QQuickSpinBox::d_func() const': gives
-    'QQuickSpinBoxPrivate', which has no cute class yet.
+  - Qt's 'const QQuickSpinBoxPrivate *QQuickSpinBox::d_func() const': takes
+    in Python what 'QQuickSpinBoxPrivate *QQuickSpinBox::d_func()' takes.
   - Qt's 'const QQuickControlPrivate *QQuickSpinBox::d_base_func() const':
     takes in Python what 'QQuickControlPrivate *QQuickSpinBox::d_base_func()'
     takes.
@@ -165,6 +163,15 @@ class QQuickSpinBox(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSpinBox'
+  #  The signals Qt declares in QQuickSpinBox, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'fromChanged', 'toChanged', 'valueChanged', 'stepSizeChanged',
+      'editableChanged', 'liveChanged', 'validatorChanged',
+      'textFromValueChanged', 'valueFromTextChanged', 'valueModified',
+      'inputMethodHintsChanged', 'inputMethodComposingChanged',
+      'wrapChanged', 'displayTextChanged',
+  )
 
   #  A C++ QQuickSpinBox Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -927,6 +934,22 @@ class QQuickSpinBox(QQuickControl):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQuickSpinBox26accessibilityActiveChangedEb'
     self.uglySide.call(ritual, active)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSpinBoxPrivate *QQuickSpinBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickspinbox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSpinBoxPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickSpinBoxPrivate *QQuickSpinBox::d_func()
+    return self.uglySide.call('ritual_ZN13QQuickSpinBox6d_funcEv')
 
   def d_base_func(self) -> Optional[QQuickControlPrivate]:
     """

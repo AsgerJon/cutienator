@@ -36,11 +36,9 @@ class QNetworkAccessAuthenticationManager(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 6 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'vtable for QNetworkAccessCache', which Qt's source does not mark for use
-  from outside Qt and has no code for that could be taken; 1 leans on
-  'QNetworkAccessCache.
+  6 of the 6 functions Qt declares: 5 leans on 'QNetworkAccessCache; 1 leans
+  on 'vtable for QNetworkAccessCache', which Qt's source does not mark for
+  use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -140,39 +138,40 @@ class QNetworkAccessAuthenticationManager(CuteMixin, metaclass=MetaCute):
   def cacheCredentials(*__, **_) -> Never:
     """
     Qt's 'void QNetworkAccessAuthenticationManager::cacheCredentials(const
-    QUrl &url, const QAuthenticator *auth)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: unknown
-    type name 'QNetworkAuthenticationCache'; did you mean
-    'QNetworkAuthenticationCredential'?.
+    QUrl &url, const QAuthenticator *auth)': leans on
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkAccessAuthenticationManager.cacheCredentials' has no cute "
         "function yet. Qt's 'void "
         "QNetworkAccessAuthenticationManager::cacheCredentials(const QUrl "
-        "&url, const QAuthenticator *auth)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: unknown type name 'QNetworkAuthenticationCache'; did you "
-        "mean 'QNetworkAuthenticationCredential'?.")
+        "&url, const QAuthenticator *auth)': leans on "
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def cacheProxyCredentials(*__, **_) -> Never:
     """
     Qt's 'void
     QNetworkAccessAuthenticationManager::cacheProxyCredentials(const
-    QNetworkProxy &proxy, const QAuthenticator *auth)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: unknown type name 'QNetworkAuthenticationCache'; did you mean
-    'QNetworkAuthenticationCredential'?.
+    QNetworkProxy &proxy, const QAuthenticator *auth)': leans on
+    'QNetworkAccessCache::addEntry(QByteArray const&,
+    QNetworkAccessCache::CacheableObject*, std::optional<long long>)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QNetworkAccessAuthenticationManager.cacheProxyCredentials' has no "
         "cute function yet. Qt's 'void "
         "QNetworkAccessAuthenticationManager::cacheProxyCredentials(const "
-        "QNetworkProxy &proxy, const QAuthenticator *auth)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: unknown type name "
-        "'QNetworkAuthenticationCache'; did you mean "
-        "'QNetworkAuthenticationCredential'?.")
+        "QNetworkProxy &proxy, const QAuthenticator *auth)': leans on "
+        "'QNetworkAccessCache::addEntry(QByteArray const&, "
+        "QNetworkAccessCache::CacheableObject*, std::optional<long long>)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def clearCache(*__, **_) -> Never:
@@ -193,32 +192,35 @@ class QNetworkAccessAuthenticationManager(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QNetworkAuthenticationCredential
     QNetworkAccessAuthenticationManager::fetchCachedCredentials(const QUrl
-    &url, const QAuthenticator *auth)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'authenticationKey'.
+    &url, const QAuthenticator *auth)': leans on
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkAccessAuthenticationManager.fetchCachedCredentials' has "
         "no cute function yet. Qt's 'QNetworkAuthenticationCredential "
         "QNetworkAccessAuthenticationManager::fetchCachedCredentials(const "
-        "QUrl &url, const QAuthenticator *auth)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'authenticationKey'.")
+        "QUrl &url, const QAuthenticator *auth)': leans on "
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def fetchCachedProxyCredentials(*__, **_) -> Never:
     """
     Qt's 'QNetworkAuthenticationCredential
     QNetworkAccessAuthenticationManager::fetchCachedProxyCredentials(const
-    QNetworkProxy &proxy, const QAuthenticator *auth)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'proxyAuthenticationKey'.
+    QNetworkProxy &proxy, const QAuthenticator *auth)': leans on
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkAccessAuthenticationManager.fetchCachedProxyCredentials' "
         "has no cute function yet. Qt's 'QNetworkAuthenticationCredential "
         "QNetworkAccessAuthenticationManager::fetchCachedProxyCredentials(co"
-        "nst QNetworkProxy &proxy, const QAuthenticator *auth)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'proxyAuthenticationKey'.")
+        "nst QNetworkProxy &proxy, const QAuthenticator *auth)': leans on "
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

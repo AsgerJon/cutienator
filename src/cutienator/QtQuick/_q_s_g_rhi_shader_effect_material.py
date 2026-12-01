@@ -48,17 +48,18 @@ class QSGRhiShaderEffectMaterial(QSGMaterial):
   'createShader', 'updateTextureProviders', 'usesSubRectUniform'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QSGRhiShaderEffectMaterial that Python
-  can read are attributes, 11 in all: 'm_node', 'm_materialType', 'm_linker',
-  'm_textureProviders', 'm_geometryUsesTextureSubRect', 'm_cullMode',
-  'm_hasCustomVertexShader', 'm_hasCustomFragmentShader', 'm_vertexShader',
-  'm_fragmentShader', 'm_dummyTexture'; see the section 'NAMESPACE'.
+  can read are attributes, 12 in all: 'm_node', 'm_materialType',
+  'm_materialTypeCacheKey', 'm_linker', 'm_textureProviders',
+  'm_geometryUsesTextureSubRect', 'm_cullMode', 'm_hasCustomVertexShader',
+  'm_hasCustomFragmentShader', 'm_vertexShader', 'm_fragmentShader',
+  'm_dummyTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member void *
-    QSGRhiShaderEffectMaterial::m_materialTypeCacheKey': gives 'void', which
-    has no cute class yet.
+  - Qt's 'writes the data member void *
+    QSGRhiShaderEffectMaterial::m_materialTypeCacheKey': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -112,6 +113,7 @@ class QSGRhiShaderEffectMaterial(QSGMaterial):
   #  be changed has no function writing it, and writing it is refused.
   m_node = Field()
   m_materialType = Field()
+  m_materialTypeCacheKey = Field()
   m_linker = Field()
   m_textureProviders = Field()
   m_geometryUsesTextureSubRect = Field()
@@ -155,6 +157,18 @@ class QSGRhiShaderEffectMaterial(QSGMaterial):
     )
     from . import QSGMaterialType
     return QSGMaterialType._cuteAt(address)
+
+  @m_materialTypeCacheKey.GET
+  def _getM_materialTypeCacheKey(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QSGRhiShaderEffectMaterial::m_materialTypeCacheKey'.
+    """
+    #  reads the data member void *
+    #      QSGRhiShaderEffectMaterial::m_materialTypeCacheKey
+    return self.uglySide.call(
+        'ritual_get_26QSGRhiShaderEffectMaterial22m_materialTypeCacheKey',
+    )
 
   @m_linker.GET
   def _getM_linker(self) -> QSGRhiShaderLinker:
@@ -302,10 +316,12 @@ class QSGRhiShaderEffectMaterial(QSGMaterial):
     """
     #  int QSGRhiShaderEffectMaterial::compare(const QSGMaterial *other)
     #      const
-    return self.uglySide.call(
-        'ritual_ZNK26QSGRhiShaderEffectMaterial7compareEPK11QSGMaterial',
-        self._addressOf(other),
-    )
+    ritual = 'ritual_ZNK26QSGRhiShaderEffectMaterial7compareEPK11QSGMaterial'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QSGRhiShaderEffectMaterial7compareEPK11QSGMateri'
+          'al')
+    return self.uglySide.call(ritual, self._addressOf(other))
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -358,11 +374,14 @@ class QSGRhiShaderEffectMaterial(QSGMaterial):
     #  QSGMaterialShader
     #      *QSGRhiShaderEffectMaterial::createShader(QSGRendererInterface::
     #      RenderMode renderMode) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QSGRhiShaderEffectMaterial12createShaderEN20QSGRendere'
-        'rInterface10RenderModeE',
-        renderMode.value,
-    )
+        'rInterface10RenderModeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QSGRhiShaderEffectMaterial12createShaderEN20QSGR'
+          'endererInterface10RenderModeE')
+    address = self.uglySide.call(ritual, renderMode.value)
     from . import QSGMaterialShader
     return QSGMaterialShader._cuteAt(address)
 

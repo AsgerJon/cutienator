@@ -194,6 +194,14 @@ class QInputMethod(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInputMethod'
+  #  The signals Qt declares in QInputMethod, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'cursorRectangleChanged', 'anchorRectangleChanged',
+      'keyboardRectangleChanged', 'inputItemClipRectangleChanged',
+      'visibleChanged', 'animatingChanged', 'localeChanged',
+      'inputDirectionChanged',
+  )
 
   #  Fallback Variables
 

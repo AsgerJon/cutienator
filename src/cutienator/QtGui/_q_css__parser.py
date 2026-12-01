@@ -25,7 +25,7 @@ from ..QtCore import Qt, QList
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLatin1String, QString
   from . import QColor
@@ -55,39 +55,28 @@ class Parser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Parser that has a ritual and that Python can
-  call so far, 60 names in all: 'init', 'parse', 'errorSymbol',
-  'parseImport', 'parseMedia', 'parsePage', 'parsePseudoPage',
-  'parseNextOperator', 'parseAnimation', 'parseProperty', 'parseRuleset',
-  'parseSelector', 'parseSimpleSelector', 'parseClass', 'parseElementName',
-  'parseAttrib', 'parsePseudo', 'parseNextDeclaration', 'parsePrio',
-  'parseTerm', 'parseFunction', 'parseHexColor', 'testAndParseUri',
-  'testRuleset', 'testSelector', 'parseNextSelector', 'testSimpleSelector',
-  'parseNextSimpleSelector', 'testElementName', 'testClass', 'testAttrib',
-  'testPseudo', 'testMedium', 'testPseudoPage', 'testImport', 'testMedia',
-  'testPage', 'testAnimation', 'testCombinator', 'testProperty', 'testTerm',
-  'testExpr', 'testPrio', 'testHexColor', 'testFunction',
-  'parseNextFunction', 'lookupElementName', 'skipSpace', 'hasNext', 'next',
-  'test', 'prev', 'symbol', 'lexem', 'unquotedLexem', 'lexemUntil', 'until',
-  'lookup', 'testTokenAndEndsWith', 'recordError'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QCss::Parser
-  that Python can read are attributes, 5 in all: 'symbols', 'index',
-  'errorIndex', 'hasEscapeSequences', 'sourcePath'; see the section
-  'NAMESPACE'.
+  call so far, 65 names in all: 'init', 'parse', 'errorSymbol',
+  'parseImport', 'parseMedia', 'parseMedium', 'parsePage', 'parsePseudoPage',
+  'parseNextOperator', 'parseAnimation', 'parseCombinator', 'parseProperty',
+  'parseRuleset', 'parseSelector', 'parseSimpleSelector', 'parseClass',
+  'parseElementName', 'parseAttrib', 'parsePseudo', 'parseNextDeclaration',
+  'parsePrio', 'parseExpr', 'parseTerm', 'parseFunction', 'parseHexColor',
+  'testAndParseUri', 'testRuleset', 'testSelector', 'parseNextSelector',
+  'testSimpleSelector', 'parseNextSimpleSelector', 'testElementName',
+  'testClass', 'testAttrib', 'testPseudo', 'testMedium', 'parseNextMedium',
+  'testPseudoPage', 'testImport', 'testMedia', 'testPage', 'testAnimation',
+  'testCombinator', 'testProperty', 'testTerm', 'testExpr', 'parseNextExpr',
+  'testPrio', 'testHexColor', 'testFunction', 'parseNextFunction',
+  'lookupElementName', 'skipSpace', 'hasNext', 'next', 'test', 'prev',
+  'symbol', 'lexem', 'unquotedLexem', 'lexemUntil', 'until', 'lookup',
+  'testTokenAndEndsWith', 'recordError'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QCss::Parser that Python can
+  read are attributes, 5 in all: 'symbols', 'index', 'errorIndex',
+  'hasEscapeSequences', 'sourcePath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCss::Parser::parseMedium(QStringList *media)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'bool QCss::Parser::parseCombinator(BasicSelector::Relation
-    *relation)': names 'QCss::BasicSelector::Relation', which has no cute
-    class yet.
-  - Qt's 'bool QCss::Parser::parseExpr(QList<Value> *values)': names
-    'QList<QCss::Value>', which has no cute class yet.
-  - Qt's 'bool QCss::Parser::parseNextMedium(QStringList *media)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'bool QCss::Parser::parseNextExpr(QList<Value> *values)': names
-    'QList<QCss::Value>', which has no cute class yet.
   - Qt's 'QCss::Parser::~Parser()': the destructor: Python removes its C++
     QCss::Parser by it, and has no other use for it.
 
@@ -103,10 +92,6 @@ class Parser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCss::Parser back gives a copy the ritual made for
     Python, in a new cute QCss::Parser.
-  - Each name of Qt's QCss::Parser that has no cute function yet,
-    'parseCombinator', 'parseExpr', 'parseMedium', 'parseNextExpr',
-    'parseNextMedium', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,6 +534,26 @@ class Parser(CuteMixin, metaclass=MetaCute):
         self._addressOf(mediaRule),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def parseMedium(self, media: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QCss::Parser::parseMedium(QStringList *media)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#parseMedium
+
+    Parameters
+    ----------
+
+    media : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QCss::Parser::parseMedium(QStringList *media)
+    return self.uglySide.call(
+        'ritual_ZN4QCss6Parser11parseMediumEP5QListI7QStringE', media,
+    )
+
   @overload(WAIT['QCss.PageRule'])
   @overload(NoneType)
   def parsePage(self, pageRule: Optional[QCss.PageRule]) -> bool:
@@ -635,6 +640,30 @@ class Parser(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN4QCss6Parser14parseAnimationEPNS_13AnimationRuleE',
         self._addressOf(animationRule),
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def parseCombinator(self, relation: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QCss::Parser::parseCombinator(BasicSelector::Relation
+    *relation)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#parseCombinator
+
+    Parameters
+    ----------
+
+    relation : Optional[int]
+      The address of a 'QCss::BasicSelector::Relation', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  bool QCss::Parser::parseCombinator(BasicSelector::Relation *relation)
+    return self.uglySide.call(
+        'ritual_ZN4QCss6Parser15parseCombinatorEPNS_13BasicSelector8Relatio'
+        'nE',
+        relation,
     )
 
   @overload(WAIT['QCss.Declaration'])
@@ -856,6 +885,27 @@ class Parser(CuteMixin, metaclass=MetaCute):
         self._addressOf(declaration),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def parseExpr(self, values: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QCss::Parser::parseExpr(QList<Value> *values)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#parseExpr
+
+    Parameters
+    ----------
+
+    values : Optional[int]
+      The address of a 'QList<QCss::Value>', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  bool QCss::Parser::parseExpr(QList<Value> *values)
+    return self.uglySide.call(
+        'ritual_ZN4QCss6Parser9parseExprEP5QListINS_5ValueEE', values,
+    )
+
   @overload(WAIT['QCss.Value'])
   @overload(NoneType)
   def parseTerm(self, value: Optional[QCss.Value]) -> bool:
@@ -1072,6 +1122,26 @@ class Parser(CuteMixin, metaclass=MetaCute):
     #  bool QCss::Parser::testMedium()
     return self.uglySide.call('ritual_ZN4QCss6Parser10testMediumEv')
 
+  @overload(int)
+  @overload(NoneType)
+  def parseNextMedium(self, media: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QCss::Parser::parseNextMedium(QStringList *media)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#parseNextMedium
+
+    Parameters
+    ----------
+
+    media : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QCss::Parser::parseNextMedium(QStringList *media)
+    return self.uglySide.call(
+        'ritual_ZN4QCss6Parser15parseNextMediumEP5QListI7QStringE', media,
+    )
+
   def testPseudoPage(self) -> bool:
     """
     Calls Qt's 'bool QCss::Parser::testPseudoPage()'.
@@ -1152,6 +1222,27 @@ class Parser(CuteMixin, metaclass=MetaCute):
     """
     #  bool QCss::Parser::testExpr()
     return self.uglySide.call('ritual_ZN4QCss6Parser8testExprEv')
+
+  @overload(int)
+  @overload(NoneType)
+  def parseNextExpr(self, values: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QCss::Parser::parseNextExpr(QList<Value> *values)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#parseNextExpr
+
+    Parameters
+    ----------
+
+    values : Optional[int]
+      The address of a 'QList<QCss::Value>', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  bool QCss::Parser::parseNextExpr(QList<Value> *values)
+    return self.uglySide.call(
+        'ritual_ZN4QCss6Parser13parseNextExprEP5QListINS_5ValueEE', values,
+    )
 
   def testPrio(self) -> bool:
     """
@@ -1376,60 +1467,3 @@ class Parser(CuteMixin, metaclass=MetaCute):
     """
     #  bool QCss::Parser::recordError()
     return self.uglySide.call('ritual_ZN4QCss6Parser11recordErrorEv')
-
-  @staticmethod
-  def parseCombinator(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Parser::parseCombinator(BasicSelector::Relation
-    *relation)': names 'QCss::BasicSelector::Relation', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Parser.parseCombinator' has no cute function yet. Qt's 'bool "
-        "QCss::Parser::parseCombinator(BasicSelector::Relation *relation)': "
-        "names 'QCss::BasicSelector::Relation', which has no cute class yet."
-    )
-
-  @staticmethod
-  def parseExpr(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Parser::parseExpr(QList<Value> *values)': names
-    'QList<QCss::Value>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Parser.parseExpr' has no cute function yet. Qt's 'bool "
-        "QCss::Parser::parseExpr(QList<Value> *values)': names "
-        "'QList<QCss::Value>', which has no cute class yet.")
-
-  @staticmethod
-  def parseMedium(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Parser::parseMedium(QStringList *media)': names
-    'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Parser.parseMedium' has no cute function yet. Qt's 'bool "
-        "QCss::Parser::parseMedium(QStringList *media)': names "
-        "'QStringList', which has no cute class yet.")
-
-  @staticmethod
-  def parseNextExpr(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Parser::parseNextExpr(QList<Value> *values)': names
-    'QList<QCss::Value>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Parser.parseNextExpr' has no cute function yet. Qt's 'bool "
-        "QCss::Parser::parseNextExpr(QList<Value> *values)': names "
-        "'QList<QCss::Value>', which has no cute class yet.")
-
-  @staticmethod
-  def parseNextMedium(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Parser::parseNextMedium(QStringList *media)': names
-    'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Parser.parseNextMedium' has no cute function yet. Qt's 'bool "
-        "QCss::Parser::parseNextMedium(QStringList *media)': names "
-        "'QStringList', which has no cute class yet.")

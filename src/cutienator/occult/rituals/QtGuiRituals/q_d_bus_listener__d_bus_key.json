@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qdbuslistener_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QDBusListener7DBusKeyC1ERK7QStringS3_": [
+      "address", "text", "text"
+    ],
+    "ritual_ZNK13QDBusListener7DBusKeyltERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_13QDBusListener7DBusKey8location": ["text", "address"],
+    "ritual_set_13QDBusListener7DBusKey8location": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QDBusListener7DBusKey3key": ["text", "address"],
+    "ritual_set_13QDBusListener7DBusKey3key": ["nothing", "address", "text"]
+  }
+}

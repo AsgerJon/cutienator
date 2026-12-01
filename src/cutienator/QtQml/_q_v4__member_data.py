@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,16 +40,16 @@ class MemberData(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::MemberData that has a ritual and that Python
-  can call so far, 8 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultInternalClass', '__getitem__', 'data', 'set', 'size'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  can call so far, 9 names in all: '__dataTest', 'd_unchecked', 'd',
+  'defaultInternalClass', '__getitem__', 'data', 'set', 'size', 'allocate'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has no ritual
   ------------------
 
-  6 of the 15 functions Qt declares: 3 forbidden; 2 leans on 'QV4; 1 not a
-  gap.
+  5 of the 15 functions Qt declares: 3 forbidden; 1 not a gap; 1 leans on
+  'QV4.
 
   What to expect
   --------------
@@ -62,9 +62,6 @@ class MemberData(QV4.Managed):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::MemberData.
-  - Each name of Qt's QV4::MemberData that has no cute function yet,
-    'allocate', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +102,55 @@ class MemberData(QV4.Managed):
         CuteMixin._addressOf(e),
     )
     return QV4.Heap.InternalClass._cuteAt(address)
+
+  @staticmethod
+  @overload(WAIT['QV4.ExecutionEngine'], int)
+  @overload(NoneType, int)
+  @overload(WAIT['QV4.ExecutionEngine'], int, WAIT['QV4.Heap.MemberData'])
+  @overload(WAIT['QV4.ExecutionEngine'], int, NoneType)
+  @overload(NoneType, int, WAIT['QV4.Heap.MemberData'])
+  @overload(NoneType, int, NoneType)
+  def allocate(
+      e: Optional[QV4.ExecutionEngine],
+      n: int,
+      old: Optional[QV4.Heap.MemberData] = None,
+  ) -> Optional[QV4.Heap.MemberData]:
+    """
+    Calls Qt's 'Heap::MemberData
+    *QV4::MemberData::allocate(QV4::ExecutionEngine *e, uint n,
+    Heap::MemberData *old)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-memberdata.html#allocate
+
+    Parameters
+    ----------
+
+    e : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    n : int
+      Passed on as it is.
+
+    old : Optional[QV4.Heap.MemberData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QV4.Heap.MemberData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Heap::MemberData *QV4::MemberData::allocate(QV4::ExecutionEngine *e,
+    #      uint n, Heap::MemberData *old)
+    address = Rituals.call(
+        'ritual_ZN3QV410MemberData8allocateEPNS_15ExecutionEngineEjPNS_4Hea'
+        'p10MemberDataE',
+        CuteMixin._addressOf(e), n, CuteMixin._addressOf(old),
+    )
+    return QV4.Heap.MemberData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,18 +369,3 @@ class MemberData(QV4.Managed):
         'ritual_ZN3QV410MemberData3setEPNS_10EngineBaseEjPNS_4Heap4BaseE',
         self._addressOf(e), index, self._addressOf(b),
     )
-
-  @staticmethod
-  def allocate(*__, **_) -> Never:
-    """
-    Qt's 'Heap::MemberData *QV4::MemberData::allocate(QV4::ExecutionEngine
-    *e, uint n, Heap::MemberData *old)': leans on
-    'QV4::MemberData::static_vtbl', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.MemberData.allocate' has no cute function yet. Qt's "
-        "'Heap::MemberData *QV4::MemberData::allocate(QV4::ExecutionEngine "
-        "*e, uint n, Heap::MemberData *old)': leans on "
-        "'QV4::MemberData::static_vtbl', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")

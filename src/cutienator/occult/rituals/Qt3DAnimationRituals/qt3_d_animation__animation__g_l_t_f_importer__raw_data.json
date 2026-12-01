@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "Qt3DAnimation/6.12.0/Qt3DAnimation/private/gltfimporter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataC1Ev": [
+      "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter7RawData4data": [
+      "chars", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter7RawData4data": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter7RawData10byteLength": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter7RawData10byteLength": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

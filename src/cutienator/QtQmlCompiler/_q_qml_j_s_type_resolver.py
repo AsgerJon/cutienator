@@ -28,12 +28,13 @@ from . import QQmlJSImporter
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlJSLogger, QQmlJSRegisterContent
+  from . import QQmlJSImportVisitor, QQmlJSLogger, QQmlJSRegisterContent
   from . import QQmlJSRegisterContentPool, QQmlJSScopesById
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQmlJSImportVisitor = WAIT['QQmlJSImportVisitor']
   QQmlJSRegisterContent = WAIT['QQmlJSRegisterContent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,7 +51,7 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSTypeResolver that has a ritual and that Python
-  can call so far, 35 names in all: 'registerContentPool', 'logger',
+  can call so far, 36 names in all: 'init', 'registerContentPool', 'logger',
   'setParentMode', 'parentMode', 'setCloneMode', 'cloneMode',
   'jsGlobalObjectContent', 'isPrefix', 'seenModuleQualifiers', 'objectsById',
   'canCallJSFunctions', 'canAddressValueTypes', 'isPrimitive', 'isNumeric',
@@ -69,9 +70,6 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlJSTypeResolver::init(QQmlJSImportVisitor *visitor,
-    QQmlJS::AST::Node *program)': names 'QQmlJS::AST::Node', which has no
-    cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::voidType() const': gives
     a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::emptyType() const': gives
@@ -306,13 +304,13 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     'canPrimitivelyConvertFromTo', 'consoleObject', 'containedTypeForName',
     'dateTimeType', 'dateType', 'emptyType', 'extensionType', 'floatType',
     'forInIteratorPtr', 'forOfIteratorPtr', 'functionType', 'genericType',
-    'importedNames', 'importedTypes', 'inherits', 'init', 'int16Type',
-    'int32Type', 'int64Type', 'int8Type', 'isNativeArrayIndex',
-    'isSignedInteger', 'isTriviallyCopyable', 'isUnsignedInteger',
-    'jsGlobalObject', 'jsPrimitiveType', 'jsValueType', 'listPropertyType',
-    'literalType', 'mathObject', 'metaObjectType', 'nameForType',
-    'namedType', 'nullType', 'operationType', 'originalContainedType',
-    'parentScope', 'qObjectListType', 'qObjectType', 'qQmlScriptStringType',
+    'importedNames', 'importedTypes', 'inherits', 'int16Type', 'int32Type',
+    'int64Type', 'int8Type', 'isNativeArrayIndex', 'isSignedInteger',
+    'isTriviallyCopyable', 'isUnsignedInteger', 'jsGlobalObject',
+    'jsPrimitiveType', 'jsValueType', 'listPropertyType', 'literalType',
+    'mathObject', 'metaObjectType', 'nameForType', 'namedType', 'nullType',
+    'operationType', 'originalContainedType', 'parentScope',
+    'qObjectListType', 'qObjectType', 'qQmlScriptStringType',
     'qmlPropertyMapType', 'realType', 'regexpType', 'resolveParentProperty',
     'returnType', 'scopeForLocation', 'scopedType', 'selectConstructor',
     'signalHandlers', 'sizeType', 'storedType', 'stringListType',
@@ -1726,6 +1724,40 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlJSImportVisitor, WAIT['QQmlJS.AST.Node'])
+  @overload(QQmlJSImportVisitor, NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, NoneType)
+  def init(
+      self,
+      visitor: Optional[QQmlJSImportVisitor],
+      program: Optional[QQmlJS.AST.Node],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSTypeResolver::init(QQmlJSImportVisitor *visitor,
+    QQmlJS::AST::Node *program)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljstyperesolver.html#init
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJSImportVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    program : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJSTypeResolver::init(QQmlJSImportVisitor *visitor,
+    #      QQmlJS::AST::Node *program)
+    self.uglySide.call(
+        'ritual_ZN18QQmlJSTypeResolver4initEP19QQmlJSImportVisitorPN6QQmlJS'
+        '3AST4NodeE',
+        self._addressOf(visitor), self._addressOf(program),
+    )
+
   def clearMergeCache(self) -> None:
     """
     Calls Qt's 'void QQmlJSTypeResolver::clearMergeCache() const'.
@@ -2045,19 +2077,6 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
         "QQmlJSTypeResolver::inherits(const QQmlJSScope::ConstPtr &derived, "
         "const QQmlJSScope::ConstPtr &base) const': names "
         "'QQmlJSScope::ConstPtr', which has no cute class yet.")
-
-  @staticmethod
-  def init(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSTypeResolver::init(QQmlJSImportVisitor *visitor,
-    QQmlJS::AST::Node *program)': names 'QQmlJS::AST::Node', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypeResolver.init' has no cute function yet. Qt's 'void "
-        "QQmlJSTypeResolver::init(QQmlJSImportVisitor *visitor, "
-        "QQmlJS::AST::Node *program)': names 'QQmlJS::AST::Node', which has "
-        "no cute class yet.")
 
   @staticmethod
   def int16Type(*__, **_) -> Never:

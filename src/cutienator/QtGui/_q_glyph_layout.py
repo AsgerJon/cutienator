@@ -12,6 +12,7 @@ QGlyphLayout binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QFixed
 
@@ -45,23 +46,15 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGlyphLayout that has a ritual and that Python can
-  call so far, 4 names in all: 'mid', 'effectiveAdvance', 'clear', 'copy'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QGlyphLayout that Python can read are attributes, 5 in all: 'offsets',
-  'advances', 'justifications', 'attributes', 'numGlyphs'; see the section
-  'NAMESPACE'.
+  call so far, 6 names in all: 'mid', 'effectiveAdvance', 'clear', 'data',
+  'copy', 'grow'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QGlyphLayout that Python can read are attributes, 5 in
+  all: 'offsets', 'advances', 'justifications', 'attributes', 'numGlyphs';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGlyphLayout::QGlyphLayout(char *address, int totalGlyphs)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'char *QGlyphLayout::data()': gives 'char', which has no cute class
-    yet.
-  - Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
   - Qt's 'QGlyphLayout::~QGlyphLayout()': the destructor: Python removes its
     C++ QGlyphLayout by it, and has no other use for it.
 
@@ -77,9 +70,6 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGlyphLayout back gives a copy the ritual made for
     Python, in a new cute QGlyphLayout.
-  - Each name of Qt's QGlyphLayout that has no cute function yet, 'data',
-    'grow', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,6 +362,33 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
         self._valueOf(other, 'QGlyphLayout'),
     ))
 
+  @overload(object, int)
+  def __init__(self, address: object, totalGlyphs: int) -> None:
+    """
+    Notes what was given, for Qt's 'QGlyphLayout::QGlyphLayout(char *address,
+    int totalGlyphs)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphlayout.html#QGlyphLayout
+
+    Parameters
+    ----------
+
+    address : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    totalGlyphs : int
+      Passed on as it is.
+    """
+    #  QGlyphLayout::QGlyphLayout(char *address, int totalGlyphs)
+    address = self._memoryOf(address, ctypes.c_char, True)
+    self._noteCreation(QGlyphLayout, lambda: Rituals.call(
+        'ritual_ZN12QGlyphLayoutC1EPci', address[0], totalGlyphs,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,6 +432,22 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
         'QGlyphLayout', 'ritual_ZN12QGlyphLayout5clearEii', first, last,
     )
 
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'char *QGlyphLayout::data()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphlayout.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QGlyphLayout::data()
+    return self._callAs('QGlyphLayout', 'ritual_ZN12QGlyphLayout4dataEv')
+
   @overload(THIS)
   @overload(NoneType)
   def copy(self, other: Optional[QGlyphLayout]) -> None:
@@ -436,25 +469,29 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
         self._addressOf(other, 'QGlyphLayout'),
     )
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  @overload(object, int)
+  def grow(self, address: object, totalGlyphs: int) -> None:
     """
-    Qt's 'char *QGlyphLayout::data()': gives 'char', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphLayout.data' has no cute function yet. Qt's 'char "
-        "*QGlyphLayout::data()': gives 'char', which has no cute class yet.")
+    Calls Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)'.
 
-  @staticmethod
-  def grow(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qglyphlayout.html#grow
+
+    Parameters
+    ----------
+
+    address : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    totalGlyphs : int
+      Passed on as it is.
     """
-    Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-    """
-    raise NotImplementedError(
-        "'QGlyphLayout.grow' has no cute function yet. Qt's 'void "
-        "QGlyphLayout::grow(char *address, int totalGlyphs)': takes the "
-        "address of numbers Qt writes, 'char', and Python cannot know how "
-        "many Qt writes there.")
+    #  void QGlyphLayout::grow(char *address, int totalGlyphs)
+    address = self._memoryOf(address, ctypes.c_char, True)
+    self._callAs(
+        'QGlyphLayout', 'ritual_ZN12QGlyphLayout4growEPci',
+        address[0], totalGlyphs,
+    )

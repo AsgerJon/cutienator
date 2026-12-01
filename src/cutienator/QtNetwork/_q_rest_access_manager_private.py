@@ -65,6 +65,11 @@ class QRestAccessManagerPrivate(QObjectPrivate):
   - Qt's 'QNetworkReply *QRestAccessManagerPrivate::executeRequest(ReqOpRef
     requestOperation, const QObject *context, QtPrivate::QSlotObjectBase
     *rawSlot)': takes a type Python has no way to hand over yet.
+  - Qt's 'QNetworkReply
+    *QRestAccessManagerPrivate::executeRequest(ReqOpRefJson requestOperation,
+    const QJsonDocument &jsonDoc, const QNetworkRequest &request, const
+    QObject *context, QtPrivate::QSlotObjectBase *rawSlot)': takes a type
+    Python has no way to hand over yet.
   - Qt's 'const QRestAccessManager *QRestAccessManagerPrivate::q_func()
     const': takes in Python what 'QRestAccessManager
     *QRestAccessManagerPrivate::q_func()' takes.
@@ -72,9 +77,8 @@ class QRestAccessManagerPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  1 of the 9 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -438,9 +442,7 @@ class QRestAccessManagerPrivate(QObjectPrivate):
       *QRestAccessManagerPrivate::executeRequest(ReqOpRefJson
       requestOperation, const QJsonDocument &jsonDoc, const QNetworkRequest
       &request, const QObject *context, QtPrivate::QSlotObjectBase
-      *rawSlot)': Qt's library has no name for it, and its code in Qt's
-      source does not compile apart from its file: use of undeclared
-      identifier 'warnNoAccessManager'; did you mean 'QRestAccessManager'?.
+      *rawSlot)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QRestAccessManagerPrivate.executeRequest' has no cute function "
@@ -452,7 +454,5 @@ class QRestAccessManagerPrivate(QObjectPrivate):
         "*QRestAccessManagerPrivate::executeRequest(ReqOpRefJson "
         "requestOperation, const QJsonDocument &jsonDoc, const "
         "QNetworkRequest &request, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *rawSlot)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'warnNoAccessManager'; did "
-        "you mean 'QRestAccessManager'?.")
+        "QtPrivate::QSlotObjectBase *rawSlot)': takes a type Python has no "
+        "way to hand over yet.")

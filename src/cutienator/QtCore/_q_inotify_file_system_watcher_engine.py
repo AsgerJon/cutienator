@@ -26,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QMetaObject
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QInotifyFileSystemWatcherEngine(QFileSystemWatcherEngine):
   """
@@ -40,11 +44,11 @@ class QInotifyFileSystemWatcherEngine(QFileSystemWatcherEngine):
   -----------
 
   Every function of Qt's QInotifyFileSystemWatcherEngine that has a ritual
-  and that Python can call so far, 3 names in all: 'metaObject',
-  'readFromInotify', 'getPathFromID'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QInotifyFileSystemWatcherEngine that Python can read are attributes, 1
-  in all: 'inotifyFd'; see the section 'NAMESPACE'.
+  and that Python can call so far, 5 names in all: 'metaObject', 'addPaths',
+  'removePaths', 'readFromInotify', 'getPathFromID'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QInotifyFileSystemWatcherEngine that Python can
+  read are attributes, 1 in all: 'inotifyFd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,18 +61,14 @@ class QInotifyFileSystemWatcherEngine(QFileSystemWatcherEngine):
     'QInotifyFileSystemWatcherEngine::~QInotifyFileSystemWatcherEngine()':
     the destructor: Python never removes a C++
     QInotifyFileSystemWatcherEngine.
-  - Qt's 'QStringList QInotifyFileSystemWatcherEngine::addPaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'QStringList QInotifyFileSystemWatcherEngine::removePaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 3 leans on
-  'QInotifyFileSystemWatcherEngine; 2 not a gap.
+  5 of the 13 functions Qt declares: 2 not a gap; 2 leans on
+  'QInotifyFileSystemWatcherEngine; 1 leans on 'vtable for
+  QFileSystemWatcherEngine', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -250,6 +250,103 @@ class QInotifyFileSystemWatcherEngine(QFileSystemWatcherEngine):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def addPaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QInotifyFileSystemWatcherEngine::addPaths(const
+    QStringList &paths, QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinotifyfilesystemwatcherengine.html#addPaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QInotifyFileSystemWatcherEngine::addPaths(const
+    #      QStringList &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN31QInotifyFileSystemWatcherEngine8addPathsERK5QListI7QStr'
+        'ingEPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
+
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def removePaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList
+    QInotifyFileSystemWatcherEngine::removePaths(const QStringList &paths,
+    QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinotifyfilesystemwatcherengine.html#removePaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QInotifyFileSystemWatcherEngine::removePaths(const
+    #      QStringList &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN31QInotifyFileSystemWatcherEngine11removePathsERK5QListI7'
+        'QStringEPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
+
   def readFromInotify(self) -> None:
     """
     Calls Qt's 'void QInotifyFileSystemWatcherEngine::readFromInotify()'.
@@ -267,14 +364,13 @@ class QInotifyFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     Qt's 'QInotifyFileSystemWatcherEngine
     *QInotifyFileSystemWatcherEngine::create(QObject *parent)': leans on
-    'QInotifyFileSystemWatcherEngine::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'vtable for QFileSystemWatcherEngine', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QInotifyFileSystemWatcherEngine.create' has no cute function yet. "
         "Qt's 'QInotifyFileSystemWatcherEngine "
         "*QInotifyFileSystemWatcherEngine::create(QObject *parent)': leans "
-        "on 'QInotifyFileSystemWatcherEngine::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "on 'vtable for QFileSystemWatcherEngine', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")

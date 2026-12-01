@@ -41,9 +41,9 @@ class QQmlJSStorageGeneralizer(QQmlJSCompilePass):
   -----------
 
   Every function of Qt's QQmlJSStorageGeneralizer that has a ritual and that
-  Python can call so far, 2 names in all: 'run', 'endInstruction'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'run', 'startInstruction',
+  'endInstruction'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +53,6 @@ class QQmlJSStorageGeneralizer(QQmlJSCompilePass):
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
     const InstructionAnnotations &annotations)': names
     'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
-  - Qt's 'Verdict
-    QQmlJSStorageGeneralizer::startInstruction(QV4::Moth::Instr::Type a0)':
-    gives the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot
-    be named here.
 
   What to expect
   --------------
@@ -191,6 +187,46 @@ class QQmlJSStorageGeneralizer(QQmlJSCompilePass):
         self._addressOf(function),
     )
     return QQmlJSCompilePass.BlocksAndAnnotations._cuteOwning(address)
+
+  @overload(QV4.Moth.Instr.Type)
+  def startInstruction(
+      self,
+      a0: QV4.Moth.Instr.Type,
+  ) -> QV4.Moth.ByteCodeHandler.Verdict:
+    """
+    Calls Qt's 'Verdict
+    QQmlJSStorageGeneralizer::startInstruction(QV4::Moth::Instr::Type a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsstoragegeneralizer.html#startInstruction
+
+    Parameters
+    ----------
+
+    a0 : QV4.Moth.Instr.Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QV4.Moth.ByteCodeHandler.Verdict
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QV4.Moth.ByteCodeHandler.Verdict(number)' gives.
+    """
+    #  Verdict
+    #      QQmlJSStorageGeneralizer::startInstruction(QV4::Moth::Instr::Type
+    #      a0)
+    ritual = (
+        'ritual_ZN24QQmlJSStorageGeneralizer16startInstructionEN3QV44Moth5I'
+        'nstr4TypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QQmlJSStorageGeneralizer16startInstructionEN3QV44'
+          'Moth5Instr4TypeE')
+    return QV4.Moth.ByteCodeHandler.Verdict(self.uglySide.call(
+        ritual, a0.value,
+    ))
 
   @overload(QV4.Moth.Instr.Type)
   def endInstruction(self, a0: QV4.Moth.Instr.Type) -> None:

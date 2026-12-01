@@ -134,6 +134,12 @@ class GridGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'GridGeometry'
+  #  The signals Qt declares in GridGeometry, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'horizontalLinesChanged', 'verticalLinesChanged',
+      'horizontalStepChanged', 'verticalStepChanged',
+  )
 
   #  A C++ GridGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

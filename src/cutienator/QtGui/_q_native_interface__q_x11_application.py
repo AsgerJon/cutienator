@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QX11Application(CuteMixin, metaclass=MetaCute):
@@ -26,18 +27,15 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QNativeInterface::QX11Application yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  Every function of Qt's QNativeInterface::QX11Application that has a ritual
+  and that Python can call so far, 2 names in all: 'display', 'connection'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNativeInterface::QX11Application::~QX11Application()': the
     destructor: Python never removes a C++ QNativeInterface::QX11Application.
-  - Qt's 'Display *QNativeInterface::QX11Application::display() const': gives
-    'struct _XDisplay', which has no cute class yet.
-  - Qt's 'xcb_connection_t *QNativeInterface::QX11Application::connection()
-    const': gives 'xcb_connection_t', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -55,10 +53,170 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::QX11Application.
-  - Each name of Qt's QNativeInterface::QX11Application that has no cute
-    function yet, 'connection', 'display', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QNativeInterface::QX11Application, each a
+  #  class in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QNativeInterface::QX11Application::TypeInfo: a
+    plain Python object standing in front of one C++
+    QNativeInterface::QX11Application::TypeInfo.
+
+    C++ hands a QNativeInterface::QX11Application::TypeInfo around as a copy,
+    so every C++ QNativeInterface::QX11Application::TypeInfo behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::QX11Application::TypeInfo yet. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QNativeInterface::QX11Application::TypeInfo::~TypeInfo()': the
+      destructor: Python removes its C++
+      QNativeInterface::QX11Application::TypeInfo by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::QX11Application::TypeInfo is created at the
+      first use, not by 'QNativeInterface::QX11Application::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::QX11Application::TypeInfo back
+      gives a copy the ritual made for Python, in a new cute
+      QNativeInterface::QX11Application::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::QX11Application::TypeInfo'
+
+    #  Qt's '~QNativeInterface::QX11Application::TypeInfo()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QNativeInterface::QX11Application::TypeInfo behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface15QX11Application8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::QX11Application::TypeInfo made by Qt's
+      copy constructor: a C++ QNativeInterface::QX11Application::TypeInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QX11Application.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::QX11Application::TypeInfo whole."""
+      return QX11Application.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QX11Application::TypeInfo::TypeInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qx11application-typeinfo.html
+      """
+      #  QNativeInterface::QX11Application::TypeInfo::TypeInfo()
+      self._noteCreation(QX11Application.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface15QX11Application8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QX11Application.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QX11Application::TypeInfo::TypeInfo(const
+      QNativeInterface::QX11Application::TypeInfo &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qx11application-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QX11Application.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::QX11Application::TypeInfo, which stays Python's
+        own.
+      """
+      #  QNativeInterface::QX11Application::TypeInfo::TypeInfo(const
+      #      QNativeInterface::QX11Application::TypeInfo &other)
+      self._noteCreation(QX11Application.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface15QX11Application8TypeInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +261,46 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def display(self) -> Optional[int]:
+    """
+    Calls Qt's 'Display *QNativeInterface::QX11Application::display() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qx11application.html#display
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Display *', as a number; None when Qt gave
+      back no address.
+    """
+    #  Display *QNativeInterface::QX11Application::display() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface15QX11Application7displayEv',
+    )
+
+  def connection(self) -> Optional[int]:
+    """
+    Calls Qt's 'xcb_connection_t
+    *QNativeInterface::QX11Application::connection() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qx11application.html#connection
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'xcb_connection_t *', as a number; None
+      when Qt gave back no address.
+    """
+    #  xcb_connection_t *QNativeInterface::QX11Application::connection()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface15QX11Application10connectionEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,26 +352,3 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def connection(*__, **_) -> Never:
-    """
-    Qt's 'xcb_connection_t *QNativeInterface::QX11Application::connection()
-    const': gives 'xcb_connection_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QX11Application.connection' has no cute function "
-        "yet. Qt's 'xcb_connection_t "
-        "*QNativeInterface::QX11Application::connection() const': gives "
-        "'xcb_connection_t', which has no cute class yet.")
-
-  @staticmethod
-  def display(*__, **_) -> Never:
-    """
-    Qt's 'Display *QNativeInterface::QX11Application::display() const': gives
-    'struct _XDisplay', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QX11Application.display' has no cute function "
-        "yet. Qt's 'Display *QNativeInterface::QX11Application::display() "
-        "const': gives 'struct _XDisplay', which has no cute class yet.")

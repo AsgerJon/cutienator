@@ -73,9 +73,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inRenderProperties, const QSSGShaderLightListView
     &inLights, const QSSGShaderReflectionProbe &reflectionProbe, bool
     receivesShadows, bool receivesReflections, const QVector2D
-    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
+    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -461,9 +460,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inRenderProperties, const QSSGShaderLightListView
     &inLights, const QSSGShaderReflectionProbe &reflectionProbe, bool
     receivesShadows, bool receivesReflections, const QVector2D
-    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
+    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialShaderGenerator.setRhiMaterialProperties' has no cute "
@@ -484,6 +482,5 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         "&inRenderProperties, const QSSGShaderLightListView &inLights, "
         "const QSSGShaderReflectionProbe &reflectionProbe, bool "
         "receivesShadows, bool receivesReflections, const QVector2D "
-        "*shadowDepthAdjust, QRhiTexture *lightmapTexture)': takes the "
-        "address of numbers Qt writes, 'char', and Python cannot know how "
-        "many Qt writes there.")
+        "*shadowDepthAdjust, QRhiTexture *lightmapTexture)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")

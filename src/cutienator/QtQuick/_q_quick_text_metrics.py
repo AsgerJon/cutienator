@@ -144,6 +144,12 @@ class QQuickTextMetrics(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextMetrics'
+  #  The signals Qt declares in QQuickTextMetrics, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fontChanged', 'textChanged', 'elideChanged', 'elideWidthChanged',
+      'metricsChanged', 'renderTypeChanged',
+  )
 
   #  Fallback Variables
 

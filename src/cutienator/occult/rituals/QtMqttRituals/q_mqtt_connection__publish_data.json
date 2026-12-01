@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtMqtt/6.12.0/QtMqtt/private/qmqttconnection_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QMqttConnection11PublishDataC1Ev": ["address"],
+    "ritual_get_15QMqttConnection11PublishData3qos": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QMqttConnection11PublishData3qos": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QMqttConnection11PublishData3dup": ["bool", "address"],
+    "ritual_set_15QMqttConnection11PublishData3dup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMqttConnection11PublishData6retain": ["bool", "address"],
+    "ritual_set_15QMqttConnection11PublishData6retain": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Particles/6.12.0/QtQuickParticles/private/qquickparticlesystem_p.h",
+    ", Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN23QQuickParticleGroupData8FreeListC1Ev": ["address"],
+    "ritual_ZN23QQuickParticleGroupData8FreeList6resizeEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN23QQuickParticleGroupData8FreeList4freeEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK23QQuickParticleGroupData8FreeList5countEv": [
+      "int", "address"
+    ],
+    "ritual_ZNK23QQuickParticleGroupData8FreeList16hasUnusedEntriesEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QQuickParticleGroupData8FreeList5allocEv": [
+      "int", "address"
+    ],
+    "ritual_get_23QQuickParticleGroupData8FreeList8isUnused": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickParticleGroupData8FreeList8isUnused": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickParticleGroupData8FreeList11firstUnused": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QQuickParticleGroupData8FreeList11firstUnused": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QQuickParticleGroupData8FreeList9allocated": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuickParticleGroupData8FreeList9allocated": [
+      "nothing", "address", "int"
+    ]
+  }
+}

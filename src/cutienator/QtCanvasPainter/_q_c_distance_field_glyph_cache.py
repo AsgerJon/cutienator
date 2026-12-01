@@ -28,12 +28,18 @@ from . import QCanvasPainter
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtGui import QRawFont, QRhiResourceUpdateBatch, QRhiTexture
+  from ..QtCore import QRectF
+  from ..QtGui import QFontMetricsF, QGlyphRun, QRawFont
+  from ..QtGui import QRhiResourceUpdateBatch, QRhiTexture
+  from . import QCState
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCState = WAIT['QCState']
+  QFontMetricsF = WAIT['QFontMetricsF']
   QRawFont = WAIT['QRawFont']
+  QRectF = WAIT['QRectF']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiTexture = WAIT['QRhiTexture']
 
@@ -51,15 +57,15 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCDistanceFieldGlyphCache that has a ritual and that
-  Python can call so far, 9 names in all: 'commitResourceUpdates',
+  Python can call so far, 10 names in all: 'commitResourceUpdates',
   'getCurrentTextures', 'getOldTextures', 'setOldTexture',
   'optimizeCacheAfterRendering', 'colorGlyphTexture',
-  'prevColorGlyphTexture', 'setPrevColorGlyphTexture', 'fontKeyDataFor'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QCDistanceFieldGlyphCache that
-  Python can read are attributes, 5 in all: 'm_lastFontEngine',
-  'm_lastFontKeyData', 'm_rhi', 'm_colorCache', 'm_prevColorGlyphTexture';
-  see the section 'NAMESPACE'.
+  'prevColorGlyphTexture', 'setPrevColorGlyphTexture', 'generateGlyphRuns',
+  'fontKeyDataFor'. None can be made from Python: one comes out of a function
+  of another class that gives one back. The data members of Qt's
+  QCDistanceFieldGlyphCache that Python can read are attributes, 5 in all:
+  'm_lastFontEngine', 'm_lastFontKeyData', 'm_rhi', 'm_colorCache',
+  'm_prevColorGlyphTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,10 +85,9 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 19 functions Qt declares: 2 cannot be called and cannot be called
+  4 of the 19 functions Qt declares: 2 cannot be called and cannot be called
   through the meta-object and cannot be copied; 2 leans on
-  'QCRhiColorGlyphCache; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  'QCRhiDistanceFieldGlyphCache.
 
   What to expect
   --------------
@@ -97,8 +102,8 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QCDistanceFieldGlyphCache.
   - Each name of Qt's QCDistanceFieldGlyphCache that has no cute function
     yet, '__init__', 'colorIndices', 'colorVertices', 'generate',
-    'generateFromShapedText', 'generateGlyphRuns', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'generateFromShapedText', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCDistanceFieldGlyphCache, each a class in
@@ -455,8 +460,7 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
-    would be written here.
+    1 of the 1 functions Qt declares: 1 forbidden.
 
     What to expect
     --------------
@@ -469,9 +473,6 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QCDistanceFieldGlyphCache::FontKeyData.
-    - Each name of Qt's QCDistanceFieldGlyphCache::FontKeyData that has no
-      cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,22 +555,6 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
-      """
-      Qt's 'QCDistanceFieldGlyphCache::FontKeyData::FontKeyData()': the
-      compiler refuses its ritual as it would be written here: call to
-      implicitly-deleted default constructor of
-      'QCDistanceFieldGlyphCache::FontKeyData'.
-      """
-      raise NotImplementedError(
-          "'QCDistanceFieldGlyphCache.FontKeyData.__init__' has no cute "
-          "function yet. Qt's "
-          "'QCDistanceFieldGlyphCache::FontKeyData::FontKeyData()': the "
-          "compiler refuses its ritual as it would be written here: call to "
-          "implicitly-deleted default constructor of "
-          "'QCDistanceFieldGlyphCache::FontKeyData'.")
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,8 +611,7 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-    would be written here.
+    1 of the 3 functions Qt declares: 1 forbidden.
 
     What to expect
     --------------
@@ -1807,6 +1791,74 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         'v',
     )
 
+  @overload(
+      str, QRectF, QFont, QFontMetricsF, QCState, QCanvasPainter.TextAlign,
+  )
+  @overload(
+      str, QRectF, QFont, QFontMetricsF, NoneType, QCanvasPainter.TextAlign,
+  )
+  def generateGlyphRuns(
+      self,
+      text: str,
+      rect: QRectF,
+      font: QFont,
+      metrics: QFontMetricsF,
+      state: Optional[QCState],
+      alignment: QCanvasPainter.TextAlign,
+  ) -> QList[QGlyphRun]:
+    """
+    Calls Qt's 'QList<QGlyphRun>
+    QCDistanceFieldGlyphCache::generateGlyphRuns(const QString &text, const
+    QRectF &rect, const QFont &font, const QFontMetricsF &metrics, QCState
+    *state, QCanvasPainter::TextAlign alignment)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcdistancefieldglyphcache.html#generateGlyphRuns
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    rect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    font : QFont
+      Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
+
+    metrics : QFontMetricsF
+      Passed on as a value: Qt reads the C++ QFontMetricsF, which stays
+      Python's own.
+
+    state : Optional[QCState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    alignment : QCanvasPainter.TextAlign
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QGlyphRun]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QGlyphRun> QCDistanceFieldGlyphCache::generateGlyphRuns(const
+    #      QString &text, const QRectF &rect, const QFont &font, const
+    #      QFontMetricsF &metrics, QCState *state, QCanvasPainter::TextAlign
+    #      alignment)
+    address = self.uglySide.call(
+        'ritual_ZN25QCDistanceFieldGlyphCache17generateGlyphRunsERK7QString'
+        'RK6QRectFRK5QFontRK13QFontMetricsFP7QCStateN14QCanvasPainter9TextA'
+        'lignE',
+        text, self._valueOf(rect), self._valueOf(font),
+        self._valueOf(metrics), self._addressOf(state), alignment.value,
+    )
+    from ..QtGui import QGlyphRun
+    return QList[QGlyphRun]._cuteOwning(address)
+
   @overload(QRawFont)
   def fontKeyDataFor(self, rFont: QRawFont) -> Optional[FontKeyData]:
     """
@@ -1874,9 +1926,8 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     QCanvasPainter::TextAlign alignment, float devicePixelRatio,
     QCRhiDistanceFieldGlyphCache::VertexList *verts,
     QCRhiDistanceFieldGlyphCache::IndexList *indices)': leans on
-    'QCRhiColorGlyphCache::ensureGlyph(QCRhiColorGlyphCache::GlyphKey const&,
-    QFontEngine*, QColor, QTransform const&)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    'QCRhiDistanceFieldGlyphCache::s_emptyTexture', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QCDistanceFieldGlyphCache.generate' has no cute function yet. "
@@ -1885,10 +1936,9 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         "*state, QCanvasPainter::TextAlign alignment, float "
         "devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts, "
         "QCRhiDistanceFieldGlyphCache::IndexList *indices)': leans on "
-        "'QCRhiColorGlyphCache::ensureGlyph(QCRhiColorGlyphCache::GlyphKey "
-        "const&, QFontEngine*, QColor, QTransform const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QCRhiDistanceFieldGlyphCache::s_emptyTexture', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def generateFromShapedText(*__, **_) -> Never:
@@ -1911,9 +1961,8 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       *glyphPositions, int glyphCount, const QCState &state, float
       devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
       QCRhiDistanceFieldGlyphCache::IndexList *indices)': leans on
-      'QCRhiColorGlyphCache::ensureGlyph(QCRhiColorGlyphCache::GlyphKey
-      const&, QFontEngine*, QColor, QTransform const&)', which Qt's source
-      does not mark for use from outside Qt and has no code for that could be
+      'QCRhiDistanceFieldGlyphCache::s_emptyTexture', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
       taken.
     """
     raise NotImplementedError(
@@ -1935,27 +1984,6 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         "*glyphPositions, int glyphCount, const QCState &state, float "
         "devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts, "
         "QCRhiDistanceFieldGlyphCache::IndexList *indices)': leans on "
-        "'QCRhiColorGlyphCache::ensureGlyph(QCRhiColorGlyphCache::GlyphKey "
-        "const&, QFontEngine*, QColor, QTransform const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def generateGlyphRuns(*__, **_) -> Never:
-    """
-    Qt's 'QList<QGlyphRun> QCDistanceFieldGlyphCache::generateGlyphRuns(const
-    QString &text, const QRectF &rect, const QFont &font, const QFontMetricsF
-    &metrics, QCState *state, QCanvasPainter::TextAlign alignment)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'QCTextLayout'; did you
-    mean 'QTextLayout'?.
-    """
-    raise NotImplementedError(
-        "'QCDistanceFieldGlyphCache.generateGlyphRuns' has no cute function "
-        "yet. Qt's 'QList<QGlyphRun> "
-        "QCDistanceFieldGlyphCache::generateGlyphRuns(const QString &text, "
-        "const QRectF &rect, const QFont &font, const QFontMetricsF "
-        "&metrics, QCState *state, QCanvasPainter::TextAlign alignment)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'QCTextLayout'; did you mean 'QTextLayout'?.")
+        "'QCRhiDistanceFieldGlyphCache::s_emptyTexture', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

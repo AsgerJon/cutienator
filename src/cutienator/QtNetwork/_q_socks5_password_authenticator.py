@@ -16,15 +16,17 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSocks5Authenticator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QTcpSocket
 else:
@@ -56,25 +58,18 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   -----------
 
   Every function of Qt's QSocks5PasswordAuthenticator that has a ritual and
-  that Python can call so far, 3 names in all: 'beginAuthenticate',
-  'continueAuthenticate', 'errorString'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QSocks5PasswordAuthenticator that Python can read are
-  attributes, 2 in all: 'userName', 'password'; see the section 'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'methodId',
+  'beginAuthenticate', 'continueAuthenticate', 'errorString'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSocks5PasswordAuthenticator that Python can read are attributes, 2 in all:
+  'userName', 'password'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char QSocks5PasswordAuthenticator::methodId()': gives a single
-    letter as C has it.
   - Qt's 'QSocks5PasswordAuthenticator::~QSocks5PasswordAuthenticator()': the
     destructor: Python removes its C++ QSocks5PasswordAuthenticator by it,
     and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 7 functions Qt declares: 2 leans on 'QSocks5PasswordAuthenticator.
 
   What to expect
   --------------
@@ -88,9 +83,6 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
     is as in C++.
   - A function giving a QSocks5PasswordAuthenticator back gives a copy the
     ritual made for Python, in a new cute QSocks5PasswordAuthenticator.
-  - Each name of Qt's QSocks5PasswordAuthenticator that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,37 +179,71 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSocks5PasswordAuthenticator:
+    """
+    Gives a new QSocks5PasswordAuthenticator made by Qt's copy constructor: a
+    C++ QSocks5PasswordAuthenticator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSocks5PasswordAuthenticator(self)
+
+  def __deepcopy__(self, memo: dict) -> QSocks5PasswordAuthenticator:
+    """As '__copy__': C++ copies a QSocks5PasswordAuthenticator whole."""
+    return QSocks5PasswordAuthenticator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(str, str)
+  def __init__(self, userName: str, password: str) -> None:
     """
-    - Qt's 'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
-      QString &userName, const QString &password)': leans on
-      'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*,
-      bool*)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
-    - Qt's 'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
-      QSocks5PasswordAuthenticator &other)': leans on
-      'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*,
-      bool*)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const QString
+    &userName, const QString &password)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5passwordauthenticator.html
+
+    Parameters
+    ----------
+
+    userName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    password : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'QSocks5PasswordAuthenticator.__init__' has no cute function yet. "
-        "Qt's "
-        "'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const "
-        "QString &userName, const QString &password)': leans on "
-        "'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*, "
-        "bool*)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken. Qt's "
-        "'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const "
-        "QSocks5PasswordAuthenticator &other)': leans on "
-        "'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*, "
-        "bool*)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
+    #      QString &userName, const QString &password)
+    self._noteCreation(QSocks5PasswordAuthenticator, lambda: Rituals.call(
+        'ritual_ZN28QSocks5PasswordAuthenticatorC1ERK7QStringS2_',
+        userName, password,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSocks5PasswordAuthenticator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
+    QSocks5PasswordAuthenticator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5passwordauthenticator.html
+
+    Parameters
+    ----------
+
+    other : QSocks5PasswordAuthenticator
+      Passed on as a value: Qt reads the C++ QSocks5PasswordAuthenticator,
+      which stays Python's own.
+    """
+    #  QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
+    #      QSocks5PasswordAuthenticator &other)
+    self._noteCreation(QSocks5PasswordAuthenticator, lambda: Rituals.call(
+        'ritual_ZN28QSocks5PasswordAuthenticatorC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +264,26 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def methodId(self) -> str:
+    """
+    Calls Qt's 'char QSocks5PasswordAuthenticator::methodId()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5passwordauthenticator.html#methodId
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QSocks5PasswordAuthenticator::methodId()
+    ritual = 'ritual_ZN28QSocks5PasswordAuthenticator8methodIdEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN28QSocks5PasswordAuthenticator8methodIdEv'
+    letter = self.uglySide.call(ritual)
+    return letter.decode('latin-1')
 
   @overload(QTcpSocket)
   @overload(NoneType)

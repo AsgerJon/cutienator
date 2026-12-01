@@ -23,14 +23,15 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import QSSGShaderKeyVertexAttribute
+from . import QSSGRenderLayer, QSSGShaderKeyVertexAttribute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from . import QSSGProgramGenerator, QSSGShaderDefaultMaterialKeyProperties
-  from . import QSSGShaderMaterialAdapter, QSSGStageGeneratorBase
+  from . import QSSGShaderLibraryManager, QSSGShaderMaterialAdapter
+  from . import QSSGStageGeneratorBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,6 +39,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QSSGProgramGenerator = WAIT['QSSGProgramGenerator']
   QSSGShaderDefaultMaterialKeyProperties = WAIT['QSSGShaderDefaultMaterialKeyProperties']
+  QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
   QSSGShaderMaterialAdapter = WAIT['QSSGShaderMaterialAdapter']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -59,20 +61,20 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMaterialVertexPipeline that has a ritual and
-  that Python can call so far, 23 names in all: 'setCode', 'hasCode',
+  that Python can call so far, 25 names in all: 'setCode', 'hasCode',
   'programGenerator', 'vertex', 'fragment', 'generateObjectNormal',
   'generateDepth', 'addIncoming', 'addOutgoing', 'addUniform',
   'addUniformArray', 'addInclude', 'addFunction', 'addConstantBuffer',
   'addConstantBufferParam', 'addDefinition', '__lshift__', 'append',
-  'assignOutput', 'endFragmentGeneration', 'activeStage',
-  'addInterpolationParameter', 'addFlatParameter'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGMaterialVertexPipeline that Python can read are attributes, 14 in all:
-  'm_programGenerator', 'm_tempString', 'm_generationFlags', 'm_hasSkinning',
-  'm_needsSkinning', 'm_hasMorphing', 'm_addedFunctions', 'm_viewCount',
-  'defaultMaterialShaderKeyProperties', 'materialAdapter',
-  'useFloatJointIndices', 'hasCustomShadedMain', 'usesInstancing',
-  'skipCustomFragmentSnippet'; see the section 'NAMESPACE'.
+  'beginFragmentGeneration', 'assignOutput', 'endVertexGeneration',
+  'endFragmentGeneration', 'activeStage', 'addInterpolationParameter',
+  'addFlatParameter'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QSSGMaterialVertexPipeline that Python can read
+  are attributes, 14 in all: 'm_programGenerator', 'm_tempString',
+  'm_generationFlags', 'm_hasSkinning', 'm_needsSkinning', 'm_hasMorphing',
+  'm_addedFunctions', 'm_viewCount', 'defaultMaterialShaderKeyProperties',
+  'materialAdapter', 'useFloatJointIndices', 'hasCustomShadedMain',
+  'usesInstancing', 'skipCustomFragmentSnippet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +114,10 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage()
     const': gives the enum 'QSSGShaderGeneratorStage', whose class cannot be
     named here.
+  - Qt's 'void QSSGMaterialVertexPipeline::beginVertexGeneration(const
+    QSSGShaderDefaultMaterialKey &inKey, const QSSGShaderFeatures
+    &inFeatureSet, QSSGShaderLibraryManager &shaderLibraryManager)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::doGenerateWorldNormal(const
     QSSGShaderDefaultMaterialKey &inKey)': names
     'QSSGShaderDefaultMaterialKey', which has no cute class yet.
@@ -126,12 +132,6 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     QSSGShaderDefaultMaterialKey &inKey)': names
     'QSSGShaderDefaultMaterialKey', which has no cute class yet.
 
-  What has no ritual
-  ------------------
-
-  3 of the 43 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
-
   What to expect
   --------------
 
@@ -145,14 +145,14 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMaterialVertexPipeline back gives a copy the
     ritual made for Python, in a new cute QSSGMaterialVertexPipeline.
   - Each name of Qt's QSSGMaterialVertexPipeline that has no cute function
-    yet, 'beginFragmentGeneration', 'beginVertexGeneration',
-    'doGenerateVarBinormal', 'doGenerateVarTangent', 'doGenerateWorldNormal',
-    'endVertexGeneration', 'generateEnvMapReflection',
-    'generateLightmapUVCoords', 'generateShadowWorldPosition',
-    'generateUVCoords', 'generateVarTangentAndBinormal',
-    'generateVertexColor', 'generateViewVector', 'generateWorldNormal',
-    'generateWorldPosition', 'hasAttributeInKey', 'stage', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'beginVertexGeneration', 'doGenerateVarBinormal',
+    'doGenerateVarTangent', 'doGenerateWorldNormal',
+    'generateEnvMapReflection', 'generateLightmapUVCoords',
+    'generateShadowWorldPosition', 'generateUVCoords',
+    'generateVarTangentAndBinormal', 'generateVertexColor',
+    'generateViewVector', 'generateWorldNormal', 'generateWorldPosition',
+    'hasAttributeInKey', 'stage', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGMaterialVertexPipeline, each a class in
@@ -1189,6 +1189,39 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         self._valueOf(data),
     )
 
+  @overload(QSSGShaderLibraryManager, QSSGRenderLayer.OITMethod)
+  def beginFragmentGeneration(
+      self,
+      shaderLibraryManager: QSSGShaderLibraryManager,
+      oitMethod: QSSGRenderLayer.OITMethod,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGMaterialVertexPipeline::beginFragmentGeneration(
+    QSSGShaderLibraryManager &shaderLibraryManager,
+    QSSGRenderLayer::OITMethod oitMethod)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html
+
+    Parameters
+    ----------
+
+    shaderLibraryManager : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    oitMethod : QSSGRenderLayer.OITMethod
+      Passed on as its number.
+    """
+    #  void QSSGMaterialVertexPipeline::beginFragmentGeneration(
+    #      QSSGShaderLibraryManager &shaderLibraryManager,
+    #      QSSGRenderLayer::OITMethod oitMethod)
+    self.uglySide.call(
+        'ritual_ZN26QSSGMaterialVertexPipeline23beginFragmentGenerationER24'
+        'QSSGShaderLibraryManagerN15QSSGRenderLayer9OITMethodE',
+        self._addressOf(shaderLibraryManager), oitMethod.value,
+    )
+
   @overload(QByteArray, QByteArray)
   def assignOutput(
       self,
@@ -1219,6 +1252,18 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSSGMaterialVertexPipeline12assignOutputERK10QByteArray'
         'S2_',
         self._valueOf(inVarName), self._valueOf(inVarValueExpr),
+    )
+
+  def endVertexGeneration(self) -> None:
+    """
+    Calls Qt's 'void QSSGMaterialVertexPipeline::endVertexGeneration()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html
+    """
+    #  void QSSGMaterialVertexPipeline::endVertexGeneration()
+    self.uglySide.call(
+        'ritual_ZN26QSSGMaterialVertexPipeline19endVertexGenerationEv',
     )
 
   def endFragmentGeneration(self) -> None:
@@ -1321,34 +1366,12 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def beginFragmentGeneration(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGMaterialVertexPipeline::beginFragmentGeneration(
-    QSSGShaderLibraryManager &shaderLibraryManager,
-    QSSGRenderLayer::OITMethod oitMethod)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'insertAmbientLightProcessorArgs'; did you mean
-    'insertDirectionalLightProcessorArgs'?.
-    """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.beginFragmentGeneration' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGMaterialVertexPipeline::beginFragmentGeneration(QSSGShaderLibra"
-        "ryManager &shaderLibraryManager, QSSGRenderLayer::OITMethod "
-        "oitMethod)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'insertAmbientLightProcessorArgs'; did you mean "
-        "'insertDirectionalLightProcessorArgs'?.")
-
-  @staticmethod
   def beginVertexGeneration(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::beginVertexGeneration(const
     QSSGShaderDefaultMaterialKey &inKey, const QSSGShaderFeatures
-    &inFeatureSet, QSSGShaderLibraryManager &shaderLibraryManager)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'insertVertexInstancedMainArgs'.
+    &inFeatureSet, QSSGShaderLibraryManager &shaderLibraryManager)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.beginVertexGeneration' has no cute "
@@ -1356,9 +1379,7 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         "QSSGMaterialVertexPipeline::beginVertexGeneration(const "
         "QSSGShaderDefaultMaterialKey &inKey, const QSSGShaderFeatures "
         "&inFeatureSet, QSSGShaderLibraryManager &shaderLibraryManager)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'insertVertexInstancedMainArgs'.")
+        "names 'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def doGenerateVarBinormal(*__, **_) -> Never:
@@ -1401,22 +1422,6 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         "QSSGMaterialVertexPipeline::doGenerateWorldNormal(const "
         "QSSGShaderDefaultMaterialKey &inKey)': names "
         "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
-
-  @staticmethod
-  def endVertexGeneration(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGMaterialVertexPipeline::endVertexGeneration()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'customMainCallWithArguments'.
-    """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.endVertexGeneration' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGMaterialVertexPipeline::endVertexGeneration()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'customMainCallWithArguments'.")
 
   @staticmethod
   def generateEnvMapReflection(*__, **_) -> Never:

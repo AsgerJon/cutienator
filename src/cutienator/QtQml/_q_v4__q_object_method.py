@@ -12,6 +12,8 @@ QV4::QObjectMethod binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,12 +26,14 @@ from . import QV4
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QObject
+  from ..QtCore import QMetaMethod, QMetaType, QObject
   from . import QQmlObjectOrGadget, QQmlPropertyData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMetaMethod = WAIT['QMetaMethod']
+  QMetaType = WAIT['QMetaType']
   QObject = WAIT['QObject']
   QQmlObjectOrGadget = WAIT['QQmlObjectOrGadget']
   QQmlPropertyData = WAIT['QQmlPropertyData']
@@ -51,32 +55,19 @@ class QObjectMethod(QV4.FunctionObject):
   -----------
 
   Every function of Qt's QV4::QObjectMethod that has a ritual and that Python
-  can call so far, 13 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'create', 'methodIndex', 'object', 'method_toString',
-  'method_destroy', 'virtualCall', 'callInternal', 'resolveOverloaded',
-  'callPrecise'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  can call so far, 17 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'create', 'methodIndex', 'object',
+  'method_toString', 'method_destroy', 'virtualCall',
+  'virtualCallWithMetaTypes', 'callInternal', 'callInternalWithMetaTypes',
+  'isExactMatch', 'resolveOverloaded', 'callPrecise'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::QObjectMethod::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'void QV4::QObjectMethod::virtualCallWithMetaTypes(const
-    FunctionObject *m, QObject *thisObject, void **argv, const QMetaType
-    *types, int argc)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QV4::QObjectMethod::callInternalWithMetaTypes(QObject
-    *thisObject, void **argv, const QMetaType *types, int argc) const': takes
-    a type Python has no way to hand over yet.
   - Qt's 'std::pair<QObject *, int> QV4::QObjectMethod::extractQtMethod(const
     QV4::FunctionObject *function)': gives a type Python has no way to take
     yet.
-  - Qt's 'bool QV4::QObjectMethod::isExactMatch(const QMetaMethod &method,
-    void **argv, int argc, const QMetaType *types)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'const QQmlPropertyData *QV4::QObjectMethod::resolveOverloaded(const
-    QList<QQmlPropertyData> &methods, void **argv, int argc, const QMetaType
-    *types)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -95,14 +86,32 @@ class QObjectMethod(QV4.FunctionObject):
     is as in C++.
   - Python never removes the C++ QV4::QObjectMethod.
   - Each name of Qt's QV4::QObjectMethod that has no cute function yet,
-    'callInternalWithMetaTypes', 'extractQtMethod', 'isExactMatch',
-    'virtualCallWithMetaTypes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'extractQtMethod', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::QObjectMethod::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectmethod.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::QObjectMethod::staticVTable()
+    address = Rituals.call('ritual_ZN3QV413QObjectMethod12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])
@@ -345,6 +354,113 @@ class QObjectMethod(QV4.FunctionObject):
     )
 
   @staticmethod
+  @overload(QV4.FunctionObject, QObject, builtins.object, QMetaType, int)
+  @overload(QV4.FunctionObject, QObject, builtins.object, NoneType, int)
+  @overload(QV4.FunctionObject, NoneType, builtins.object, QMetaType, int)
+  @overload(QV4.FunctionObject, NoneType, builtins.object, NoneType, int)
+  @overload(NoneType, QObject, builtins.object, QMetaType, int)
+  @overload(NoneType, QObject, builtins.object, NoneType, int)
+  @overload(NoneType, NoneType, builtins.object, QMetaType, int)
+  @overload(NoneType, NoneType, builtins.object, NoneType, int)
+  def virtualCallWithMetaTypes(
+      m: Optional[QV4.FunctionObject],
+      thisObject: Optional[QObject],
+      argv: object,
+      types: Optional[QMetaType],
+      argc: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::QObjectMethod::virtualCallWithMetaTypes(const
+    FunctionObject *m, QObject *thisObject, void **argv, const QMetaType
+    *types, int argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectmethod.html#virtualCallWithMetaTypes
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  void QV4::QObjectMethod::virtualCallWithMetaTypes(const FunctionObject
+    #      *m, QObject *thisObject, void **argv, const QMetaType *types, int
+    #      argc)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN3QV413QObjectMethod24virtualCallWithMetaTypesEPKNS_14Func'
+        'tionObjectEP7QObjectPPvPK9QMetaTypei',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(thisObject, 'QObject'),
+        argv[0], CuteMixin._addressOf(types), argc,
+    )
+
+  @staticmethod
+  @overload(QMetaMethod, builtins.object, int, QMetaType)
+  @overload(QMetaMethod, builtins.object, int, NoneType)
+  def isExactMatch(
+      method: QMetaMethod,
+      argv: object,
+      argc: int,
+      types: Optional[QMetaType],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::QObjectMethod::isExactMatch(const QMetaMethod
+    &method, void **argv, int argc, const QMetaType *types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectmethod.html#isExactMatch
+
+    Parameters
+    ----------
+
+    method : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    argc : int
+      Passed on as it is.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QV4::QObjectMethod::isExactMatch(const QMetaMethod &method, void
+    #      **argv, int argc, const QMetaType *types)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN3QV413QObjectMethod12isExactMatchERK11QMetaMethodPPviPK9Q'
+        'MetaType',
+        CuteMixin._valueOf(method), argv[0], argc,
+        CuteMixin._addressOf(types),
+    )
+
+  @staticmethod
   @overload(
       QQmlObjectOrGadget, QList[QQmlPropertyData],
       WAIT['QV4.ExecutionEngine'], WAIT['QV4.CallData'],
@@ -409,6 +525,65 @@ class QObjectMethod(QV4.FunctionObject):
         'aE',
         CuteMixin._valueOf(object), CuteMixin._valueOf(methods),
         CuteMixin._addressOf(engine), CuteMixin._addressOf(callArgs),
+    )
+    from . import QQmlPropertyData
+    return QQmlPropertyData._cuteAt(address)
+
+  @staticmethod
+  @overload(QList[QQmlPropertyData], builtins.object, int, QMetaType)
+  @overload(QList[QQmlPropertyData], builtins.object, int, NoneType)
+  def resolveOverloaded(
+      methods: QList[QQmlPropertyData],
+      argv: object,
+      argc: int,
+      types: Optional[QMetaType],
+  ) -> Optional[QQmlPropertyData]:
+    """
+    Calls Qt's 'const QQmlPropertyData
+    *QV4::QObjectMethod::resolveOverloaded(const QList<QQmlPropertyData>
+    &methods, void **argv, int argc, const QMetaType *types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectmethod.html#resolveOverloaded
+
+    Parameters
+    ----------
+
+    methods : QList[QQmlPropertyData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    argc : int
+      Passed on as it is.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QQmlPropertyData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QQmlPropertyData *QV4::QObjectMethod::resolveOverloaded(const
+    #      QList<QQmlPropertyData> &methods, void **argv, int argc, const
+    #      QMetaType *types)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_listed_ZN3QV413QObjectMethod17resolveOverloadedEPK16QQmlPro'
+        'pertyDataiPPviPK9QMetaType',
+        CuteMixin._valueOf(methods), argv[0], argc,
+        CuteMixin._addressOf(types),
     )
     from . import QQmlPropertyData
     return QQmlPropertyData._cuteAt(address)
@@ -785,19 +960,54 @@ class QObjectMethod(QV4.FunctionObject):
     #  void QV4::QObjectMethod::__dataTest()
     self.uglySide.call('ritual_ZN3QV413QObjectMethod10__dataTestEv')
 
-  @staticmethod
-  def callInternalWithMetaTypes(*__, **_) -> Never:
+  @overload(QObject, builtins.object, QMetaType, int)
+  @overload(QObject, builtins.object, NoneType, int)
+  @overload(NoneType, builtins.object, QMetaType, int)
+  @overload(NoneType, builtins.object, NoneType, int)
+  def callInternalWithMetaTypes(
+      self,
+      thisObject: Optional[QObject],
+      argv: object,
+      types: Optional[QMetaType],
+      argc: int,
+  ) -> None:
     """
-    Qt's 'void QV4::QObjectMethod::callInternalWithMetaTypes(QObject
-    *thisObject, void **argv, const QMetaType *types, int argc) const': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QV4::QObjectMethod::callInternalWithMetaTypes(QObject
+    *thisObject, void **argv, const QMetaType *types, int argc) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qobjectmethod.html#callInternalWithMetaTypes
+
+    Parameters
+    ----------
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QV4.QObjectMethod.callInternalWithMetaTypes' has no cute function "
-        "yet. Qt's 'void "
-        "QV4::QObjectMethod::callInternalWithMetaTypes(QObject *thisObject, "
-        "void **argv, const QMetaType *types, int argc) const': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QV4::QObjectMethod::callInternalWithMetaTypes(QObject
+    #      *thisObject, void **argv, const QMetaType *types, int argc) const
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZNK3QV413QObjectMethod25callInternalWithMetaTypesEP7QObject'
+        'PPvPK9QMetaTypei',
+        self._addressOf(thisObject, 'QObject'), argv[0],
+        self._addressOf(types), argc,
+    )
 
   @staticmethod
   def extractQtMethod(*__, **_) -> Never:
@@ -811,30 +1021,3 @@ class QObjectMethod(QV4.FunctionObject):
         "'std::pair<QObject *, int> "
         "QV4::QObjectMethod::extractQtMethod(const QV4::FunctionObject "
         "*function)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def isExactMatch(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::QObjectMethod::isExactMatch(const QMetaMethod &method,
-    void **argv, int argc, const QMetaType *types)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.QObjectMethod.isExactMatch' has no cute function yet. Qt's "
-        "'bool QV4::QObjectMethod::isExactMatch(const QMetaMethod &method, "
-        "void **argv, int argc, const QMetaType *types)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def virtualCallWithMetaTypes(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::QObjectMethod::virtualCallWithMetaTypes(const
-    FunctionObject *m, QObject *thisObject, void **argv, const QMetaType
-    *types, int argc)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.QObjectMethod.virtualCallWithMetaTypes' has no cute function "
-        "yet. Qt's 'void QV4::QObjectMethod::virtualCallWithMetaTypes(const "
-        "FunctionObject *m, QObject *thisObject, void **argv, const "
-        "QMetaType *types, int argc)': takes a type Python has no way to "
-        "hand over yet.")

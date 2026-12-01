@@ -17,9 +17,6 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class BoundConstructor(QV4.Heap.BoundFunction):
   """
@@ -39,8 +36,7 @@ class BoundConstructor(QV4.Heap.BoundFunction):
   What has no ritual
   ------------------
 
-  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 1 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -53,9 +49,6 @@ class BoundConstructor(QV4.Heap.BoundFunction):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::BoundConstructor.
-  - Each name of Qt's QV4::Heap::BoundConstructor that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,19 +90,6 @@ class BoundConstructor(QV4.Heap.BoundFunction):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::BoundConstructor::BoundConstructor()': the compiler
-    refuses its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.BoundConstructor.__init__' has no cute function yet. "
-        "Qt's 'QV4::Heap::BoundConstructor::BoundConstructor()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

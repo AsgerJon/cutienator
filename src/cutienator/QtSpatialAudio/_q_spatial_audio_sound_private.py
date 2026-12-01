@@ -50,15 +50,18 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   'updateRoomEffects', 'play', 'pause', 'stop', 'state', 'applyVolume'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QSpatialAudioSoundPrivate that
-  Python can read are attributes, 8 in all: 'nchannels', 'engine',
-  'sourceId', 'm_state', 'm_autoPlay', 'm_volume', 'm_loops', 'm_url'; see
-  the section 'NAMESPACE'.
+  Python can read are attributes, 9 in all: 'nchannels', 'engine',
+  'sourceId', 'm_state', 'm_autoPlay', 'm_volume', 'm_loops', 'm_buffer',
+  'm_url'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QSpatialAudioSoundPrivate::setState(SharedPlaybackState a0)':
     takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<QAudioBuffer>
+    QSpatialAudioSoundPrivate::m_buffer': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -149,6 +152,7 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   m_autoPlay = Field()
   m_volume = Field()
   m_loops = Field()
+  m_buffer = Field()
   m_url = Field()
 
   #  Virtual Variables
@@ -231,6 +235,22 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_25QSpatialAudioSoundPrivate7m_loops',
     )
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> Optional[QAudioBuffer]:
+    """
+    Reads Qt's data member 'std::optional<QAudioBuffer>
+    QSpatialAudioSoundPrivate::m_buffer'.
+    """
+    #  reads the data member std::optional<QAudioBuffer>
+    #      QSpatialAudioSoundPrivate::m_buffer
+    address = self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate8m_buffer',
+    )
+    if address is None:
+      return None
+    from ..QtMultimedia import QAudioBuffer
+    return QAudioBuffer._cuteOwning(address)
 
   @m_url.GET
   def _getM_url(self) -> QUrl:

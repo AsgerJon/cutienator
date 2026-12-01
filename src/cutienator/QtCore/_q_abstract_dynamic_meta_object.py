@@ -13,6 +13,7 @@ QAbstractDynamicMetaObject binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -57,8 +58,9 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
   -----------
 
   Every function of Qt's QAbstractDynamicMetaObject that has a ritual and
-  that Python can call so far, 2 names in all: 'toDynamicMetaObject',
-  'createProperty'. It can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 3 names in all: 'toDynamicMetaObject',
+  'createProperty', 'metaCall'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +68,6 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
   - Qt's 'QAbstractDynamicMetaObject::~QAbstractDynamicMetaObject()': the
     destructor: Python removes its C++ QAbstractDynamicMetaObject by it, and
     has no other use for it.
-  - Qt's 'int QAbstractDynamicMetaObject::metaCall(QObject *a0,
-    QMetaObject::Call c, int _id, void **a)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call a0, int
-    _id, void **a2)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -299,4 +296,85 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
         'QAbstractDynamicMetaObject',
         'ritual_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_',
         self._bytesOf(a0), self._bytesOf(a1),
+    )
+
+  @overload(QObject, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def metaCall(
+      self,
+      a0: Optional[QObject],
+      c: QMetaObject.Call,
+      _id: int,
+      a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QAbstractDynamicMetaObject::metaCall(QObject *a0,
+    QMetaObject::Call c, int _id, void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractdynamicmetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    a0 : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    c : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QAbstractDynamicMetaObject::metaCall(QObject *a0,
+    #      QMetaObject::Call c, int _id, void **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self._callAs(
+        'QAbstractDynamicMetaObject',
+        'ritual_ZN26QAbstractDynamicMetaObject8metaCallEP7QObjectN11QMetaOb'
+        'ject4CallEiPPv',
+        self._addressOf(a0, 'QObject'), c.value, _id, a[0],
+    )
+
+  @overload(QMetaObject.Call, int, object)
+  def metaCall(self, a0: QMetaObject.Call, _id: int, a2: object) -> int:
+    """
+    Calls Qt's 'int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call
+    a0, int _id, void **a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractdynamicmetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    a0 : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    a2 : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call a0, int
+    #      _id, void **a2)
+    a2 = self._memoryOf(a2, ctypes.c_void_p, True)
+    return self._callAs(
+        'QAbstractDynamicMetaObject',
+        'ritual_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4Call'
+        'EiPPv',
+        a0.value, _id, a2[0],
     )

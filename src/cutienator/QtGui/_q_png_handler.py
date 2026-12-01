@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,20 +53,22 @@ class QPngHandler(QImageIOHandler):
   Every function of Qt's QPngHandler that has a ritual and that Python can
   call so far, 6 names in all: 'canRead', 'read', 'write', 'option',
   'setOption', 'supportsOption'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QPngHandler that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QPngHandlerPrivate * QPngHandler::d': gives
-    'QPngHandlerPrivate', which has no cute class yet.
+  - Qt's 'QPngHandler::~QPngHandler()': the destructor: Python never removes
+    a C++ QPngHandler.
+  - Qt's 'writes the data member QPngHandlerPrivate * QPngHandler::d': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QPngHandler.
+  1 of the 9 functions Qt declares: 1 leans on 'QPNGImageWriter.
 
   What to expect
   --------------
@@ -105,12 +108,26 @@ class QPngHandler(QImageIOHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPngHandler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPngHandlerPrivate * QPngHandler::d'.
+    """
+    #  reads the data member QPngHandlerPrivate * QPngHandler::d
+    return self.uglySide.call('ritual_get_11QPngHandler1d')
 
   @overload()
   def canRead(self) -> bool:
@@ -248,15 +265,17 @@ class QPngHandler(QImageIOHandler):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QPngHandler::QPngHandler()': leans on 'QPngHandler::write(QImage
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    Qt's 'QPngHandler::QPngHandler()': leans on
+    'QPNGImageWriter::writeImage(QImage const&, int, QString const&, int,
+    int)', which Qt's source does not mark for use from outside Qt and has no
+    code for that could be taken.
     """
     raise NotImplementedError(
         "'QPngHandler.__init__' has no cute function yet. Qt's "
-        "'QPngHandler::QPngHandler()': leans on 'QPngHandler::write(QImage "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'QPngHandler::QPngHandler()': leans on "
+        "'QPNGImageWriter::writeImage(QImage const&, int, QString const&, "
+        "int, int)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiSampler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QMetalSampler(QRhiSampler):
@@ -38,13 +38,14 @@ class QMetalSampler(QRhiSampler):
   call so far, 2 names in all: 'destroy', 'create'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QMetalSampler that Python can read are attributes,
-  2 in all: 'generation', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
+  3 in all: 'd', 'generation', 'lastActiveFrameSlot'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalSamplerData * QMetalSampler::d': gives
-    'QMetalSamplerData', which has no cute class yet.
+  - Qt's 'writes the data member QMetalSamplerData * QMetalSampler::d': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -95,6 +96,7 @@ class QMetalSampler(QRhiSampler):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  d = Field()
   generation = Field()
   lastActiveFrameSlot = Field()
 
@@ -103,6 +105,14 @@ class QMetalSampler(QRhiSampler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalSamplerData * QMetalSampler::d'.
+    """
+    #  reads the data member QMetalSamplerData * QMetalSampler::d
+    return self.uglySide.call('ritual_get_13QMetalSampler1d')
 
   @generation.GET
   def _getGeneration(self) -> int:

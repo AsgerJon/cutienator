@@ -140,6 +140,9 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsColorizeEffect'
+  #  The signals Qt declares in QGraphicsColorizeEffect, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('colorChanged', 'strengthChanged')
 
   #  What C++ makes a QGraphicsColorizeEffect of, unasked, where a
   #  QGraphicsColorizeEffect is taken: the one argument of each constructor

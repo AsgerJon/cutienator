@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtScxml/6.12.0/QtScxml/private/qscxmlstatemachine_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1Ev": ["address"],
+    "ritual_get_25QScxmlStateMachinePrivate14InvokedService13invokingState": [
+      "int", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate14InvokedService13invokingState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate14InvokedService7service": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate14InvokedService7service": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate14InvokedService11serviceName": [
+      "text", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate14InvokedService11serviceName": [
+      "nothing", "address", "text"
+    ]
+  }
+}

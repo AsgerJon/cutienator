@@ -65,8 +65,9 @@ class QScxmlDataModel(QObject):
     takes in Python what 'QScxmlDataModelPrivate *QScxmlDataModel::d_func()'
     takes.
   - Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlDataModel::bindableStateMachine()': gives a type Python has no way
-    to take yet.
+    QScxmlDataModel::bindableStateMachine()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -330,6 +331,9 @@ class QScxmlDataModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlDataModel'
+  #  The signals Qt declares in QScxmlDataModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('stateMachineChanged',)
 
   #  A C++ QScxmlDataModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -956,11 +960,14 @@ class QScxmlDataModel(QObject):
   def bindableStateMachine(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlDataModel::bindableStateMachine()': gives a type Python has no way
-    to take yet.
+    QScxmlDataModel::bindableStateMachine()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlDataModel.bindableStateMachine' has no cute function yet. "
         "Qt's 'QBindable<QScxmlStateMachine *> "
-        "QScxmlDataModel::bindableStateMachine()': gives a type Python has "
-        "no way to take yet.")
+        "QScxmlDataModel::bindableStateMachine()': gives a binding of Qt's "
+        "properties, 'QBindable<QScxmlStateMachine *>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

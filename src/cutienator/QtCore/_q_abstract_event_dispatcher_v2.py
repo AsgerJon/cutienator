@@ -44,8 +44,8 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
 
   Every function of Qt's QAbstractEventDispatcherV2 that has a ritual and
   that Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
-  'unregisterTimer', 'timersForObject', 'processEventsWithDeadline',
-  'registerTimer', 'registeredTimers', 'remainingTime'. None can be made from
+  'registerTimer', 'unregisterTimer', 'timersForObject', 'remainingTime',
+  'processEventsWithDeadline', 'registeredTimers'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -61,11 +61,6 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     takes.
   - Qt's 'QAbstractEventDispatcherV2::~QAbstractEventDispatcherV2()': the
     destructor: Python never removes a C++ QAbstractEventDispatcherV2.
-  - Qt's 'void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId timerId,
-    Duration interval, Qt::TimerType timerType, QObject *object)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'Duration QAbstractEventDispatcherV2::remainingTime(Qt::TimerId
-    timerId) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -238,6 +233,55 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     )
     return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
 
+  @overload(Qt.TimerId)
+  def remainingTime(self, timerId: Qt.TimerId) -> int:
+    """
+    Calls Qt's 'Duration
+    QAbstractEventDispatcherV2::remainingTime(Qt::TimerId timerId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#remainingTime
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QAbstractEventDispatcher::Duration' says.
+    """
+    #  Duration QAbstractEventDispatcherV2::remainingTime(Qt::TimerId
+    #      timerId) const
+    return self.uglySide.call(
+        'ritual_ZNK26QAbstractEventDispatcherV213remainingTimeEN2Qt7TimerId'
+        'E',
+        timerId.value,
+    )
+
+  @overload(int)
+  def remainingTime(self, timerId: int) -> int:
+    """
+    Calls Qt's 'int QAbstractEventDispatcherV2::remainingTime(int timerId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#remainingTime
+
+    Parameters
+    ----------
+
+    timerId : int
+      Passed on as it is.
+    """
+    #  int QAbstractEventDispatcherV2::remainingTime(int timerId)
+    return self.uglySide.call(
+        'ritual_ZN26QAbstractEventDispatcherV213remainingTimeEi', timerId,
+    )
+
   @overload(QObject)
   @overload(NoneType)
   def registeredTimers(
@@ -353,6 +397,90 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     from . import QAbstractEventDispatcherPrivate
     return QAbstractEventDispatcherPrivate._cuteAt(address)
 
+  @overload(Qt.TimerId, int, Qt.TimerType, QObject)
+  @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
+  def registerTimer(
+      self,
+      timerId: Qt.TimerId,
+      interval: int,
+      timerType: Qt.TimerType,
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId
+    timerId, Duration interval, Qt::TimerType timerType, QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#registerTimer
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'QAbstractEventDispatcher::Duration' says. Passed on as it is.
+
+    timerType : Qt.TimerType
+      Passed on as its number.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId timerId,
+    #      Duration interval, Qt::TimerType timerType, QObject *object)
+    self.uglySide.call(
+        'ritual_ZN26QAbstractEventDispatcherV213registerTimerEN2Qt7TimerIdE'
+        'NSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP'
+        '7QObject',
+        timerId.value, interval, timerType.value, self._addressOf(object,
+        'QObject'),
+    )
+
+  @overload(int, int, Qt.TimerType, QObject)
+  @overload(int, int, Qt.TimerType, NoneType)
+  def registerTimer(
+      self,
+      timerId: int,
+      interval: int,
+      timerType: Qt.TimerType,
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractEventDispatcherV2::registerTimer(int timerId,
+    qint64 interval, Qt::TimerType timerType, QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#registerTimer
+
+    Parameters
+    ----------
+
+    timerId : int
+      Passed on as it is.
+
+    interval : int
+      Passed on as it is.
+
+    timerType : Qt.TimerType
+      Passed on as its number.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractEventDispatcherV2::registerTimer(int timerId, qint64
+    #      interval, Qt::TimerType timerType, QObject *object)
+    self.uglySide.call(
+        'ritual_ZN26QAbstractEventDispatcherV213registerTimerEixN2Qt9TimerT'
+        'ypeEP7QObject',
+        timerId, interval, timerType.value, self._addressOf(object,
+        'QObject'),
+    )
+
   @overload(Qt.TimerId)
   def unregisterTimer(self, timerId: Qt.TimerId) -> bool:
     """
@@ -429,63 +557,3 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
           'ritual_own_ZN26QAbstractEventDispatcherV225processEventsWithDead'
           'lineE6QFlagsIN10QEventLoop17ProcessEventsFlagEE14QDeadlineTimer')
     return self.uglySide.call(ritual, flags.value, self._valueOf(deadline))
-
-  @overload(int, int, Qt.TimerType, QObject)
-  @overload(int, int, Qt.TimerType, NoneType)
-  def registerTimer(
-      self,
-      timerId: int,
-      interval: int,
-      timerType: Qt.TimerType,
-      object: Optional[QObject],
-  ) -> None:
-    """
-    Calls Qt's 'void QAbstractEventDispatcherV2::registerTimer(int timerId,
-    qint64 interval, Qt::TimerType timerType, QObject *object)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#registerTimer
-
-    Parameters
-    ----------
-
-    timerId : int
-      Passed on as it is.
-
-    interval : int
-      Passed on as it is.
-
-    timerType : Qt.TimerType
-      Passed on as its number.
-
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAbstractEventDispatcherV2::registerTimer(int timerId, qint64
-    #      interval, Qt::TimerType timerType, QObject *object)
-    self.uglySide.call(
-        'ritual_ZN26QAbstractEventDispatcherV213registerTimerEixN2Qt9TimerT'
-        'ypeEP7QObject',
-        timerId, interval, timerType.value, self._addressOf(object,
-        'QObject'),
-    )
-
-  @overload(int)
-  def remainingTime(self, timerId: int) -> int:
-    """
-    Calls Qt's 'int QAbstractEventDispatcherV2::remainingTime(int timerId)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#remainingTime
-
-    Parameters
-    ----------
-
-    timerId : int
-      Passed on as it is.
-    """
-    #  int QAbstractEventDispatcherV2::remainingTime(int timerId)
-    return self.uglySide.call(
-        'ritual_ZN26QAbstractEventDispatcherV213remainingTimeEi', timerId,
-    )

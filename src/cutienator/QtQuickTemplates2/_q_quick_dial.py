@@ -54,7 +54,7 @@ class QQuickDial(QQuickControl):
   -----------
 
   Every function of Qt's QQuickDial that has a ritual and that Python can
-  call so far, 55 names in all: 'metaObject', 'tr', 'from_', 'setFrom', 'to',
+  call so far, 56 names in all: 'metaObject', 'tr', 'from_', 'setFrom', 'to',
   'setTo', 'value', 'setValue', 'position', 'angle', 'stepSize',
   'setStepSize', 'startAngle', 'setStartAngle', 'endAngle', 'setEndAngle',
   'snapMode', 'setSnapMode', 'wrap', 'setWrap', 'isPressed', 'setPressed',
@@ -65,8 +65,8 @@ class QQuickDial(QQuickControl):
   'inputModeChanged', 'startAngleChanged', 'endAngleChanged', 'wrapped',
   'keyPressEvent', 'keyReleaseEvent', 'mousePressEvent', 'touchEvent',
   'wheelEvent', 'mirrorChange', 'componentComplete',
-  'accessibilityActiveChanged', 'accessibleRole'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'accessibilityActiveChanged', 'accessibleRole', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +75,8 @@ class QQuickDial(QQuickControl):
     inner workings.
   - Qt's 'int QQuickDial::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickDialPrivate *QQuickDial::d_func()': gives
-    'QQuickDialPrivate', which has no cute class yet.
-  - Qt's 'const QQuickDialPrivate *QQuickDial::d_func() const': gives
-    'QQuickDialPrivate', which has no cute class yet.
+  - Qt's 'const QQuickDialPrivate *QQuickDial::d_func() const': takes in
+    Python what 'QQuickDialPrivate *QQuickDial::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -183,6 +181,14 @@ class QQuickDial(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDial'
+  #  The signals Qt declares in QQuickDial, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'fromChanged', 'toChanged', 'valueChanged', 'positionChanged',
+      'angleChanged', 'stepSizeChanged', 'snapModeChanged', 'wrapChanged',
+      'pressedChanged', 'handleChanged', 'moved', 'liveChanged',
+      'inputModeChanged', 'startAngleChanged', 'endAngleChanged', 'wrapped',
+  )
 
   #  Fallback Variables
 
@@ -964,3 +970,19 @@ class QQuickDial(QQuickControl):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickDial26accessibilityActiveChangedEb'
     self.uglySide.call(ritual, active)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickDialPrivate *QQuickDial::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdial.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickDialPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickDialPrivate *QQuickDial::d_func()
+    return self.uglySide.call('ritual_ZN10QQuickDial6d_funcEv')

@@ -59,11 +59,12 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
   that Python can call so far, 3 names in all: 'q_func',
   'animationCurrentLoopChanged', 'convertVariant'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickPropertyAnimationPrivate that Python can read are attributes, 14 in
+  QQuickPropertyAnimationPrivate that Python can read are attributes, 17 in
   all: 'from_', 'to', 'target', 'propertyName', 'properties', 'exclude',
   'defaultProperties', 'fromIsDefined', 'toIsDefined', 'ourPropertiesDirty',
-  'defaultToInterpolatorType', 'interpolatorType', 'duration', 'easing'; see
-  the section 'NAMESPACE'.
+  'defaultToInterpolatorType', 'interpolatorType', 'interpolator',
+  'extendedInterpolator', 'duration', 'easing', 'actions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,15 +73,15 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     *QQuickPropertyAnimationPrivate::q_func() const': takes in Python what
     'QQuickPropertyAnimation *QQuickPropertyAnimationPrivate::q_func()'
     takes.
-  - Qt's 'reads the data member QVariantAnimation::Interpolator
-    QQuickPropertyAnimationPrivate::interpolator': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member ExtendedInterpolator
-    QQuickPropertyAnimationPrivate::extendedInterpolator': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member QQuickStateActions *
-    QQuickPropertyAnimationPrivate::actions': gives
-    'QList<QQuickStateAction>', which has no cute class yet.
+  - Qt's 'writes the data member QVariantAnimation::Interpolator
+    QQuickPropertyAnimationPrivate::interpolator': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member ExtendedInterpolator
+    QQuickPropertyAnimationPrivate::extendedInterpolator': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QQuickStateActions *
+    QQuickPropertyAnimationPrivate::actions': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -163,8 +164,11 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
   ourPropertiesDirty = Field()
   defaultToInterpolatorType = Field()
   interpolatorType = Field()
+  interpolator = Field()
+  extendedInterpolator = Field()
   duration = Field()
   easing = Field()
+  actions = Field()
 
   #  Virtual Variables
 
@@ -328,6 +332,31 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
         'ritual_get_30QQuickPropertyAnimationPrivate16interpolatorType',
     )
 
+  @interpolator.GET
+  def _getInterpolator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVariantAnimation::Interpolator
+    QQuickPropertyAnimationPrivate::interpolator'.
+    """
+    #  reads the data member QVariantAnimation::Interpolator
+    #      QQuickPropertyAnimationPrivate::interpolator
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate12interpolator',
+    )
+
+  @extendedInterpolator.GET
+  def _getExtendedInterpolator(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QQuickPropertyAnimationPrivate::ExtendedInterpolator
+    QQuickPropertyAnimationPrivate::extendedInterpolator'.
+    """
+    #  reads the data member ExtendedInterpolator
+    #      QQuickPropertyAnimationPrivate::extendedInterpolator
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate20extendedInterpolator',
+    )
+
   @duration.GET
   def _getDuration(self) -> int:
     """
@@ -354,6 +383,18 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     )
     from ..QtCore import QEasingCurve
     return QEasingCurve._cuteInside(address, self)
+
+  @actions.GET
+  def _getActions(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickStateActions *
+    QQuickPropertyAnimationPrivate::actions'.
+    """
+    #  reads the data member QQuickStateActions *
+    #      QQuickPropertyAnimationPrivate::actions
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate7actions',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

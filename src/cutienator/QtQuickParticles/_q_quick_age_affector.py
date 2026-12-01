@@ -141,6 +141,9 @@ class QQuickAgeAffector(QQuickParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAgeAffector'
+  #  The signals Qt declares in QQuickAgeAffector, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('lifeLeftChanged', 'advancePositionChanged')
 
   #  Fallback Variables
 

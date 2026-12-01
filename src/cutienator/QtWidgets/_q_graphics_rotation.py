@@ -45,10 +45,10 @@ class QGraphicsRotation(QGraphicsTransform):
   -----------
 
   Every function of Qt's QGraphicsRotation that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'origin',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'origin',
   'setOrigin', 'angle', 'setAngle', 'axis', 'setAxis', 'applyTo',
-  'originChanged', 'angleChanged', 'axisChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'originChanged', 'angleChanged', 'axisChanged', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +59,9 @@ class QGraphicsRotation(QGraphicsTransform):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsRotation::~QGraphicsRotation()': the destructor: Python
     never removes a C++ QGraphicsRotation.
-  - Qt's 'QGraphicsRotationPrivate *QGraphicsRotation::d_func()': gives
-    'QGraphicsRotationPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsRotationPrivate *QGraphicsRotation::d_func() const':
-    gives 'QGraphicsRotationPrivate', which has no cute class yet.
+    takes in Python what 'QGraphicsRotationPrivate
+    *QGraphicsRotation::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -139,6 +138,9 @@ class QGraphicsRotation(QGraphicsTransform):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsRotation'
+  #  The signals Qt declares in QGraphicsRotation, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('originChanged', 'angleChanged', 'axisChanged')
 
   #  What C++ makes a QGraphicsRotation of, unasked, where a
   #  QGraphicsRotation is taken: the one argument of each constructor Qt does
@@ -410,3 +412,19 @@ class QGraphicsRotation(QGraphicsTransform):
     """
     #  void QGraphicsRotation::axisChanged()
     self.uglySide.call('ritual_ZN17QGraphicsRotation11axisChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsRotationPrivate *QGraphicsRotation::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsrotation.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsRotationPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QGraphicsRotationPrivate *QGraphicsRotation::d_func()
+    return self.uglySide.call('ritual_ZN17QGraphicsRotation6d_funcEv')

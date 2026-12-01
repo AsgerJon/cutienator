@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -62,7 +63,9 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
   'move', 'moveBy', 'sync', 'setSyncPoint', 'syncPoint', 'reset', 'complete',
   'clear', 'isActive', 'time', 'duration', 'updated', 'completed',
   'updateCurrentTime', 'debugAnimation', 'remove'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuickTimeLine
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +76,8 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickTimeLine::~QQuickTimeLine()': the destructor: Python never
     removes a C++ QQuickTimeLine.
-  - Qt's 'reads the data member QQuickTimeLinePrivate * QQuickTimeLine::d':
-    gives 'QQuickTimeLinePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QQuickTimeLinePrivate * QQuickTimeLine::d':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -163,6 +166,9 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTimeLine'
+  #  The signals Qt declares in QQuickTimeLine, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('updated', 'completed')
 
   #  Qt's QQuickTimeLine is built on more than one class. The part of a C++
   #  QQuickTimeLine that belongs to a class after the first begins somewhere
@@ -189,12 +195,26 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTimeLine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickTimeLinePrivate * QQuickTimeLine::d'.
+    """
+    #  reads the data member QQuickTimeLinePrivate * QQuickTimeLine::d
+    return self.uglySide.call('ritual_get_14QQuickTimeLine1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -268,11 +268,13 @@ void ritual_ZN6QQmlJS15ContextualTypes22setCurrentFileSelectorERK7QString(
 //      QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name,
 //      const QString &selector) const
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlJS::ContextualType> *ritual_ZNK6QQmlJS15ContextualTypes19fileSelectedTypeForERK7QStringS3_(
+QQmlJS::ContextualType *ritual_ZNK6QQmlJS15ContextualTypes19fileSelectedTypeForERK7QStringS3_(
     const QQmlJS::ContextualTypes *self,
     const QString *name,
     const QString *selector) {
-  return new std::optional<QQmlJS::ContextualType>(
+  return [](std::optional<QQmlJS::ContextualType> given) -> QQmlJS::ContextualType * {
+    return given ? new QQmlJS::ContextualType(std::move(*given)) : nullptr;
+  }(
       self->fileSelectedTypeFor(
           *name,
           *selector));

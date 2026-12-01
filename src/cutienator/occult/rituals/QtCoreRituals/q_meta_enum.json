@@ -23,9 +23,7 @@
     "ritual_ZNK9QMetaEnum11keysToValueEPKcPb": [
       "int", "address", "chars", "address"
     ],
-    "ritual_ZNK9QMetaEnum12keyToValue64EPKc": [
-      "address", "address", "chars"
-    ],
+    "ritual_ZNK9QMetaEnum12keyToValue64EPKc": ["address", "address", "chars"],
     "ritual_ZNK9QMetaEnum13keysToValue64EPKc": [
       "address", "address", "chars"
     ],

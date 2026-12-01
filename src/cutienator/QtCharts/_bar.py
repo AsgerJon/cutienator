@@ -156,6 +156,11 @@ class Bar(QObject, QGraphicsRectItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Bar'
+  #  The signals Qt declares in Bar, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+  )
 
   #  Qt's Bar is built on more than one class. The part of a C++ Bar that
   #  belongs to a class after the first begins somewhere inside the object,

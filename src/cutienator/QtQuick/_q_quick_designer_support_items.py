@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject, QTypeRevision, QUrl
   from ..QtQml import QQmlContext
@@ -56,19 +56,16 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickDesignerSupportItems that has a ritual and
-  that Python can call so far, 9 names in all: 'createPrimitive',
+  that Python can call so far, 10 names in all: 'createPrimitive',
   'createComponent', 'tweakObjects', 'objectWasDeleted',
   'disableNativeTextRendering', 'disableTextCursor', 'disableTransition',
-  'disableBehaivour', 'stopUnifiedTimer'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'disableBehaivour', 'stopUnifiedTimer',
+  'registerFixResourcePathsForObjectCallBack'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QQuickDesignerSupportItems::registerFixResourcePathsForObjectCallBack(
-    void (*)(QObject *) callback)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QQuickDesignerSupportItems::~QQuickDesignerSupportItems()': the
     destructor: Python removes its C++ QQuickDesignerSupportItems by it, and
     has no other use for it.
@@ -85,9 +82,6 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickDesignerSupportItems back gives a copy the
     ritual made for Python, in a new cute QQuickDesignerSupportItems.
-  - Each name of Qt's QQuickDesignerSupportItems that has no cute function
-    yet, 'registerFixResourcePathsForObjectCallBack', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,6 +334,37 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportItems::stopUnifiedTimer()
     Rituals.call('ritual_ZN26QQuickDesignerSupportItems16stopUnifiedTimerEv')
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def registerFixResourcePathsForObjectCallBack(
+      callback: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickDesignerSupportItems::registerFixResourcePathsForObjectCallBack(
+    void (*)(QObject *) callback)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportitems.html
+
+    Parameters
+    ----------
+
+    callback : Optional[int]
+      The address of a 'void (*)(QObject *)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QQuickDesignerSupportItems::
+    #      registerFixResourcePathsForObjectCallBack(void (*)(QObject *)
+    #      callback)
+    Rituals.call(
+        'ritual_ZN26QQuickDesignerSupportItems41registerFixResourcePathsFor'
+        'ObjectCallBackEPFvP7QObjectE',
+        callback,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,18 +475,3 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def registerFixResourcePathsForObjectCallBack(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickDesignerSupportItems::registerFixResourcePathsForObjectCallBack(
-    void (*)(QObject *) callback)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickDesignerSupportItems.registerFixResourcePathsForObjectCallBa"
-        "ck' has no cute function yet. Qt's 'void "
-        "QQuickDesignerSupportItems::registerFixResourcePathsForObjectCallBa"
-        "ck(void (*)(QObject *) callback)': takes a type Python has no way "
-        "to hand over yet.")

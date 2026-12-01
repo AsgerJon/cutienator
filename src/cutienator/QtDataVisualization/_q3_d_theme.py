@@ -182,6 +182,20 @@ class Q3DTheme(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DTheme'
+  #  The signals Qt declares in Q3DTheme, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'typeChanged', 'baseColorsChanged', 'backgroundColorChanged',
+      'windowColorChanged', 'labelTextColorChanged',
+      'labelBackgroundColorChanged', 'gridLineColorChanged',
+      'singleHighlightColorChanged', 'multiHighlightColorChanged',
+      'lightColorChanged', 'baseGradientsChanged',
+      'singleHighlightGradientChanged', 'multiHighlightGradientChanged',
+      'lightStrengthChanged', 'ambientLightStrengthChanged',
+      'highlightLightStrengthChanged', 'labelBorderEnabledChanged',
+      'fontChanged', 'backgroundEnabledChanged', 'gridEnabledChanged',
+      'labelBackgroundEnabledChanged', 'colorStyleChanged',
+  )
 
   #  A C++ Q3DTheme Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

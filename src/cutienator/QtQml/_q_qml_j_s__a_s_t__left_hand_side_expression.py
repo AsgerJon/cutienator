@@ -15,16 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
 
-class LeftHandSideExpression(CuteMixin, metaclass=MetaCute):
+class LeftHandSideExpression(QQmlJS.AST.ExpressionNode):
   """
   The cute side of Qt's QQmlJS::AST::LeftHandSideExpression: a plain Python
   object standing in front of one C++ QQmlJS::AST::LeftHandSideExpression.
+
+  It is built on the cute 'QQmlJS::AST::ExpressionNode', as Qt's
+  QQmlJS::AST::LeftHandSideExpression is built on Qt's
+  QQmlJS::AST::ExpressionNode, and has everything that class has.
 
   What exists
   -----------

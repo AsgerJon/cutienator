@@ -1,7 +1,5 @@
 """
-QInputDeviceIntegrationPrivate stands in for the class
-'Qt3DInput::QInputDeviceIntegrationPrivate' of Qt, which has no cute class
-yet.
+Qt3DInput::QInputDeviceIntegrationPrivate binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -15,18 +13,196 @@ yet.
 #  is a class we have.
 from __future__ import annotations
 
-from ..cute import UnsupportedMeta
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..occult import Rituals
+from ..QtCore import QObjectPrivate
+from . import Qt3DInput
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
-class QInputDeviceIntegrationPrivate(metaclass=UnsupportedMeta):
+class QInputDeviceIntegrationPrivate(QObjectPrivate):
   """
-  Qt's class 'Qt3DInput::QInputDeviceIntegrationPrivate' of Qt3DInput:
-  writing its cute class raised RuntimeError: The compiler refuses the ritual
-  file of 'Qt3DInput::QInputDeviceIntegrationPrivate' as it would be written,
-  for what no code taken from Qt's source is to blame: line 7: static_cast
-  from 'QObject *' to 'QInputDeviceIntegration *', which are not related by
-  inheritance, is not allowed
+  The cute side of Qt's Qt3DInput::QInputDeviceIntegrationPrivate: a plain
+  Python object standing in front of one C++
+  Qt3DInput::QInputDeviceIntegrationPrivate.
+
+  It is built on the cute 'QObjectPrivate', as Qt's
+  Qt3DInput::QInputDeviceIntegrationPrivate is built on Qt's QObjectPrivate,
+  and has everything that class has.
+
+  What exists
+  -----------
+
+  Every function of Qt's Qt3DInput::QInputDeviceIntegrationPrivate that has a
+  ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QInputDeviceIntegrationPrivate that Python can read are
+  attributes, 1 in all: 'm_aspect'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'const QInputDeviceIntegration
+    *Qt3DInput::QInputDeviceIntegrationPrivate::q_func() const': takes in
+    Python what 'QInputDeviceIntegration
+    *Qt3DInput::QInputDeviceIntegrationPrivate::q_func()' takes.
+
+  What to expect
+  --------------
+
+  - The C++ Qt3DInput::QInputDeviceIntegrationPrivate is created at the first
+    use, not by 'Qt3DInput::QInputDeviceIntegrationPrivate(...)'.
+  - A wrong argument is refused in Python, with 'DispatchException', and
+    never reaches C++.
+  - None is taken wherever Qt takes an object by its address, or text as C
+    has it, and is passed on as nothing. Whether Qt can do with nothing there
+    is as in C++.
+  - Python never removes the C++ Qt3DInput::QInputDeviceIntegrationPrivate.
   """
 
-  #  The class of Qt this class stands in for.
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QInputDeviceIntegrationPrivate'
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+  #  The data members of Qt's Qt3DInput::QInputDeviceIntegrationPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_aspect = Field()
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.GET
+  def _getM_aspect(self) -> Optional[Qt3DInput.QInputAspect]:
+    """
+    Reads Qt's data member 'Qt3DInput::QInputAspect *
+    Qt3DInput::QInputDeviceIntegrationPrivate::m_aspect'.
+    """
+    #  reads the data member QInputAspect *
+    #      Qt3DInput::QInputDeviceIntegrationPrivate::m_aspect
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput30QInputDeviceIntegrationPrivate8m_aspect',
+    )
+    return Qt3DInput.QInputAspect._cuteAt(address)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.SET
+  def _setM_aspect(self, value: Qt3DInput.QInputAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QInputAspect *
+    Qt3DInput::QInputDeviceIntegrationPrivate::m_aspect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QInputAspect, NoneType)):
+      raise TypeException(
+          'm_aspect', value, Qt3DInput.QInputAspect, NoneType)
+    #  writes the data member QInputAspect *
+    #      Qt3DInput::QInputDeviceIntegrationPrivate::m_aspect
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput30QInputDeviceIntegrationPrivate8m_aspect',
+        self._addressOf(value),
+    )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputDeviceIntegrationPrivate::
+    QInputDeviceIntegrationPrivate()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegrationprivate.html
+    """
+    #  Qt3DInput::QInputDeviceIntegrationPrivate::
+    #      QInputDeviceIntegrationPrivate()
+    self._noteCreation(QInputDeviceIntegrationPrivate, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput30QInputDeviceIntegrationPrivateC1Ev',
+    ))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def q_func(self) -> Optional[Qt3DInput.QInputDeviceIntegration]:
+    """
+    Calls Qt's 'QInputDeviceIntegration
+    *Qt3DInput::QInputDeviceIntegrationPrivate::q_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegrationprivate.html
+
+    Returns
+    -------
+
+    Optional[Qt3DInput.QInputDeviceIntegration]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QInputDeviceIntegration
+    #      *Qt3DInput::QInputDeviceIntegrationPrivate::q_func()
+    address = self.uglySide.call(
+        'ritual_ZN9Qt3DInput30QInputDeviceIntegrationPrivate6q_funcEv',
+    )
+    return Qt3DInput.QInputDeviceIntegration._cuteAt(address)

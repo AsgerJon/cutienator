@@ -51,10 +51,10 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
   -----------
 
   Every function of Qt's QQmlGrpcHttp2Channel that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'options',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'options',
   'setOptions', 'hostUri', 'setHostUri', 'optionsChanged', 'channelUpdated',
-  'hostUriChanged', 'updateChannel'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'hostUriChanged', 'updateChannel', 'd_func'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,9 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
   - Qt's 'std::shared_ptr<QAbstractGrpcChannel>
     QQmlGrpcHttp2Channel::channel() const': gives a type Python has no way to
     take yet.
-  - Qt's 'QQmlGrpcHttp2ChannelPrivate *QQmlGrpcHttp2Channel::d_func()': gives
-    'QQmlGrpcHttp2ChannelPrivate', which has no cute class yet.
   - Qt's 'const QQmlGrpcHttp2ChannelPrivate *QQmlGrpcHttp2Channel::d_func()
-    const': gives 'QQmlGrpcHttp2ChannelPrivate', which has no cute class yet.
+    const': takes in Python what 'QQmlGrpcHttp2ChannelPrivate
+    *QQmlGrpcHttp2Channel::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -148,6 +147,9 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlGrpcHttp2Channel'
+  #  The signals Qt declares in QQmlGrpcHttp2Channel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('optionsChanged', 'channelUpdated', 'hostUriChanged')
 
   #  A C++ QQmlGrpcHttp2Channel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -371,3 +373,19 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
     """
     #  void QQmlGrpcHttp2Channel::updateChannel()
     self.uglySide.call('ritual_ZN20QQmlGrpcHttp2Channel13updateChannelEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlGrpcHttp2ChannelPrivate *QQmlGrpcHttp2Channel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlgrpchttp2channel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlGrpcHttp2ChannelPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQmlGrpcHttp2ChannelPrivate *QQmlGrpcHttp2Channel::d_func()
+    return self.uglySide.call('ritual_ZN20QQmlGrpcHttp2Channel6d_funcEv')

@@ -41,6 +41,11 @@ class QScreenOrientationChangeEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QScreenOrientationChangeEvent is
   built on Qt's QEvent, and has everything that class has.
 
+  C++ hands a QScreenOrientationChangeEvent around as a copy, so every C++
+  QScreenOrientationChangeEvent behind a cute one is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes.
+
   What exists
   -----------
 
@@ -59,7 +64,8 @@ class QScreenOrientationChangeEvent(QEvent):
     QScreenOrientationChangeEvent &other)': assignment: Python binds a name
     and has no operator for it.
   - Qt's 'QScreenOrientationChangeEvent::~QScreenOrientationChangeEvent()':
-    the destructor: Python never removes a C++ QScreenOrientationChangeEvent.
+    the destructor: Python removes its C++ QScreenOrientationChangeEvent by
+    it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -76,7 +82,8 @@ class QScreenOrientationChangeEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QScreenOrientationChangeEvent.
+  - A function giving a QScreenOrientationChangeEvent back gives a copy the
+    ritual made for Python, in a new cute QScreenOrientationChangeEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +102,11 @@ class QScreenOrientationChangeEvent(QEvent):
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScreenOrientationChangeEvent'
+
+  #  Qt's '~QScreenOrientationChangeEvent()'. Naming it makes this a value
+  #  class: Python owns every C++ QScreenOrientationChangeEvent behind a cute
+  #  one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN29QScreenOrientationChangeEventD1Ev'
 
   #  Fallback Variables
 
@@ -252,6 +264,18 @@ class QScreenOrientationChangeEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScreenOrientationChangeEvent:
+    """
+    Gives a new QScreenOrientationChangeEvent made by Qt's copy constructor:
+    a C++ QScreenOrientationChangeEvent of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QScreenOrientationChangeEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QScreenOrientationChangeEvent:
+    """As '__copy__': C++ copies a QScreenOrientationChangeEvent whole."""
+    return QScreenOrientationChangeEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,14 +294,13 @@ class QScreenOrientationChangeEvent(QEvent):
     ----------
 
     a0 : QScreenOrientationChangeEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QScreenOrientationChangeEvent,
+      which stays Python's own.
     """
     #  QScreenOrientationChangeEvent::QScreenOrientationChangeEvent(const
     #      QScreenOrientationChangeEvent &a0)
     self._noteCreation(QScreenOrientationChangeEvent, lambda: Rituals.call(
-        'ritual_ZN29QScreenOrientationChangeEventC1ERKS_',
-        self._addressOf(a0),
+        'ritual_ZN29QScreenOrientationChangeEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QScreen, Qt.ScreenOrientation)

@@ -137,6 +137,9 @@ class DeclarativeCandlestickSet(QCandlestickSet):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeCandlestickSet'
+  #  The signals Qt declares in DeclarativeCandlestickSet, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('brushFilenameChanged',)
 
   #  Fallback Variables
 

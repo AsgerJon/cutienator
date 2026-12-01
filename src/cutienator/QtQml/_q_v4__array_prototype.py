@@ -40,22 +40,22 @@ class ArrayPrototype(QV4.ArrayObject):
   -----------
 
   Every function of Qt's QV4::ArrayPrototype that has a ritual and that
-  Python can call so far, 25 names in all: 'method_isArray',
+  Python can call so far, 26 names in all: 'method_isArray',
   'method_toString', 'method_toLocaleString', 'method_concat',
   'method_copyWithin', 'method_find', 'method_findIndex', 'method_pop',
   'method_push', 'method_reverse', 'method_shift', 'method_slice',
-  'method_splice', 'method_unshift', 'method_includes', 'method_lastIndexOf',
-  'method_every', 'method_fill', 'method_some', 'method_forEach',
-  'method_map', 'method_filter', 'method_reduce', 'method_reduceRight',
-  'method_get_species'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'method_sort', 'method_splice', 'method_unshift', 'method_includes',
+  'method_lastIndexOf', 'method_every', 'method_fill', 'method_some',
+  'method_forEach', 'method_map', 'method_filter', 'method_reduce',
+  'method_reduceRight', 'method_get_species'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  10 of the 35 functions Qt declares: 7 leans on 'QV4; 2 Qt's library has no
+  9 of the 35 functions Qt declares: 6 leans on 'QV4; 2 Qt's library has no
   name for it, and its code in Qt's source does not compile apart from its
-  file; 1 the compiler refuses its ritual as it would be written here.
+  file; 1 forbidden.
 
   What to expect
   --------------
@@ -69,10 +69,9 @@ class ArrayPrototype(QV4.ArrayObject):
     is as in C++.
   - Python never removes the C++ QV4::ArrayPrototype.
   - Each name of Qt's QV4::ArrayPrototype that has no cute function yet,
-    '__init__', 'method_entries', 'method_from', 'method_indexOf',
-    'method_join', 'method_keys', 'method_of', 'method_sort',
-    'method_values', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'method_entries', 'method_from', 'method_indexOf', 'method_join',
+    'method_keys', 'method_of', 'method_values', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -678,6 +677,56 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype12method_sliceEPKNS_14FunctionObjectE'
         'PKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, QV4.Value, QV4.Value, int)
+  @overload(NoneType, QV4.Value, NoneType, int)
+  @overload(NoneType, NoneType, QV4.Value, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_sort(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::ArrayPrototype::method_sort(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-arrayprototype.html#method_sort
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::ArrayPrototype::method_sort(const FunctionObject
+    #      *a0, const Value *thisObject, const Value *argv, int argc)
+    return Rituals.call(
+        'ritual_ZN3QV414ArrayPrototype11method_sortEPKNS_14FunctionObjectEP'
+        'KNS_5ValueES6_i',
         CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
@@ -1371,19 +1420,6 @@ class ArrayPrototype(QV4.ArrayObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::ArrayPrototype::ArrayPrototype()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::ArrayPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.ArrayPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::ArrayPrototype::ArrayPrototype()': the compiler refuses its "
-        "ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::ArrayPrototype'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1427,7 +1463,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Qt's 'ReturnedValue QV4::ArrayPrototype::method_from(const FunctionObject
     *a0, const Value *thisObject, const Value *argv, int argc)': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier
+    from its file: no matching function for call to
     'createObjectFromCtorOrArray'.
     """
     raise NotImplementedError(
@@ -1435,8 +1471,8 @@ class ArrayPrototype(QV4.ArrayObject):
         "'ReturnedValue QV4::ArrayPrototype::method_from(const "
         "FunctionObject *a0, const Value *thisObject, const Value *argv, "
         "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'createObjectFromCtorOrArray'.")
+        "source does not compile apart from its file: no matching function "
+        "for call to 'createObjectFromCtorOrArray'.")
 
   @staticmethod
   def method_indexOf(*__, **_) -> Never:
@@ -1493,7 +1529,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Qt's 'ReturnedValue QV4::ArrayPrototype::method_of(const FunctionObject
     *a0, const Value *thisObject, const Value *argv, int argc)': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier
+    from its file: no matching function for call to
     'createObjectFromCtorOrArray'.
     """
     raise NotImplementedError(
@@ -1501,26 +1537,8 @@ class ArrayPrototype(QV4.ArrayObject):
         "'ReturnedValue QV4::ArrayPrototype::method_of(const FunctionObject "
         "*a0, const Value *thisObject, const Value *argv, int argc)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
+        "compile apart from its file: no matching function for call to "
         "'createObjectFromCtorOrArray'.")
-
-  @staticmethod
-  def method_sort(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::ArrayPrototype::method_sort(const FunctionObject
-    *a0, const Value *thisObject, const Value *argv, int argc)': leans on
-    'QV4::ArrayElementLessThan::operator()(QV4::Value, QV4::Value) const',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.ArrayPrototype.method_sort' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::ArrayPrototype::method_sort(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': leans on "
-        "'QV4::ArrayElementLessThan::operator()(QV4::Value, QV4::Value) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
 
   @staticmethod
   def method_values(*__, **_) -> Never:

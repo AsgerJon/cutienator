@@ -12,6 +12,7 @@ QQmlData binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -55,48 +56,42 @@ class QQmlData(QAbstractDeclarativeData):
   -----------
 
   Every function of Qt's QQmlData that has a ritual and that Python can call
-  so far, 37 names in all: 'init', 'destroyed', 'receivers',
+  so far, 39 names in all: 'init', 'destroyed', 'signalEmitted', 'receivers',
   'isSignalConnected', 'setImplicitDestructible', 'notify', 'addNotify',
   'endpointCount', 'signalHasEndpoint', 'connectEndpoint',
   'disconnectNotifiers', 'hasBindingBit', 'setBindingBit', 'clearBindingBit',
   'hasPendingBindingBit', 'setPendingBindingBit', 'clearPendingBindingBit',
   'releaseDeferredData', 'get', 'keepAliveDuringGarbageCollection',
-  'hasExtendedData', 'wasDeleted', 'markAsDeleted', 'setQueuedForDeletion',
-  'flushPendingBinding', 'ensurePropertyCache', 'offsetForBit',
-  'bitFlagForBit', 'clear', 'createQQmlData', 'createPropertyCache',
-  'removeFromContext', 'clearBindings', 'clearSignalHandlers', 'hasBitSet',
-  'clearBit', 'setBit'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQmlData that Python can read are attributes, 24
-  in all: 'ownMemory', 'indestructible', 'explicitIndestructibleSet',
-  'hasTaintedV4Object', 'isQueuedForDeletion', 'rootObjectInCreation',
-  'hasInterceptorMetaObject', 'hasVMEMetaObject', 'hasConstWrapper', 'dummy',
-  'bindingBitsArraySize', 'context', 'outerContext', 'bindings',
-  'signalHandlers', 'nextContextObject', 'lineNumber', 'columnNumber',
+  'hasExtendedData', 'attachedProperties', 'wasDeleted', 'markAsDeleted',
+  'setQueuedForDeletion', 'flushPendingBinding', 'ensurePropertyCache',
+  'offsetForBit', 'bitFlagForBit', 'clear', 'createQQmlData',
+  'createPropertyCache', 'removeFromContext', 'clearBindings',
+  'clearSignalHandlers', 'hasBitSet', 'clearBit', 'setBit'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's QQmlData
+  that Python can read are attributes, 26 in all: 'ownMemory',
+  'indestructible', 'explicitIndestructibleSet', 'hasTaintedV4Object',
+  'isQueuedForDeletion', 'rootObjectInCreation', 'hasInterceptorMetaObject',
+  'hasVMEMetaObject', 'hasConstWrapper', 'dummy', 'bindingBitsArraySize',
+  'context', 'outerContext', 'bindings', 'signalHandlers',
+  'nextContextObject', 'prevContextObject', 'lineNumber', 'columnNumber',
   'jsEngineId', 'deferredData', 'cuObjectIndex', 'jsWrapper',
-  'propertyCache', 'guards'; see the section 'NAMESPACE'.
+  'propertyCache', 'guards', 'extendedData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlData::~QQmlData()': the destructor: Python never removes a C++
     QQmlData.
-  - Qt's 'void QQmlData::signalEmitted(QAbstractDeclarativeData *a0, QObject
-    *a1, int a2, void **a3)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QQmlData::deferData(int objectIndex, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const
     QQmlRefPointer<QQmlContextData> &a2, const QString
     &inlineComponentName)': names
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
     yet.
-  - Qt's 'QHash<QQmlAttachedPropertiesFunc, QObject *>
-    *QQmlData::attachedProperties() const': gives
-    'QHash<QQmlAttachedPropertiesFunc, QObject *>', which has no cute class
-    yet.
-  - Qt's 'reads the data member QQmlData ** QQmlData::prevContextObject':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QQmlDataExtended * QQmlData::extendedData':
-    gives 'QQmlDataExtended', which has no cute class yet.
+  - Qt's 'writes the data member QQmlData ** QQmlData::prevContextObject': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QQmlDataExtended * QQmlData::extendedData':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -114,9 +109,9 @@ class QQmlData(QAbstractDeclarativeData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlData.
-  - Each name of Qt's QQmlData that has no cute function yet,
-    'attachedProperties', 'deferData', 'growBits', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QQmlData that has no cute function yet, 'deferData',
+    'growBits', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlData, each a class in here as in C++, and
@@ -393,6 +388,54 @@ class QQmlData(QAbstractDeclarativeData):
     self.uglySide.call(
         'ritual_ZN8QQmlData9destroyedEP7QObject',
         self._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(QAbstractDeclarativeData, QObject, int, object)
+  @overload(QAbstractDeclarativeData, NoneType, int, object)
+  @overload(NoneType, QObject, int, object)
+  @overload(NoneType, NoneType, int, object)
+  def signalEmitted(
+      a0: Optional[QAbstractDeclarativeData],
+      object: Optional[QObject],
+      index: int,
+      a: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlData::signalEmitted(QAbstractDeclarativeData *a0,
+    QObject *a1, int a2, void **a3)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldata.html#signalEmitted
+
+    Parameters
+    ----------
+
+    a0 : Optional[QAbstractDeclarativeData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlData::signalEmitted(QAbstractDeclarativeData *a0, QObject
+    #      *a1, int a2, void **a3)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN8QQmlData13signalEmittedEP24QAbstractDeclarativeDataP7QOb'
+        'jectiPPv',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(object, 'QObject'),
+        index, a[0],
     )
 
   @staticmethod
@@ -987,6 +1030,7 @@ class QQmlData(QAbstractDeclarativeData):
   bindings = Field()
   signalHandlers = Field()
   nextContextObject = Field()
+  prevContextObject = Field()
   lineNumber = Field()
   columnNumber = Field()
   jsEngineId = Field()
@@ -995,6 +1039,7 @@ class QQmlData(QAbstractDeclarativeData):
   jsWrapper = Field()
   propertyCache = Field()
   guards = Field()
+  extendedData = Field()
 
   #  Virtual Variables
 
@@ -1143,6 +1188,14 @@ class QQmlData(QAbstractDeclarativeData):
     address = self.uglySide.call('ritual_get_8QQmlData17nextContextObject')
     return QQmlData._cuteAt(address)
 
+  @prevContextObject.GET
+  def _getPrevContextObject(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlData ** QQmlData::prevContextObject'.
+    """
+    #  reads the data member QQmlData ** QQmlData::prevContextObject
+    return self.uglySide.call('ritual_get_8QQmlData17prevContextObject')
+
   @lineNumber.GET
   def _getLineNumber(self) -> int:
     """
@@ -1220,6 +1273,14 @@ class QQmlData(QAbstractDeclarativeData):
     address = self.uglySide.call('ritual_get_8QQmlData6guards')
     from . import QQmlGuardImpl
     return QQmlGuardImpl._cuteAt(address)
+
+  @extendedData.GET
+  def _getExtendedData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlDataExtended * QQmlData::extendedData'.
+    """
+    #  reads the data member QQmlDataExtended * QQmlData::extendedData
+    return self.uglySide.call('ritual_get_8QQmlData12extendedData')
 
   @overload(int)
   def notify(self, index: int) -> Optional[QQmlNotifierEndpoint]:
@@ -1306,6 +1367,24 @@ class QQmlData(QAbstractDeclarativeData):
     """
     #  bool QQmlData::hasExtendedData() const
     return self.uglySide.call('ritual_ZNK8QQmlData15hasExtendedDataEv')
+
+  def attachedProperties(self) -> Optional[int]:
+    """
+    Calls Qt's 'QHash<QQmlAttachedPropertiesFunc, QObject *>
+    *QQmlData::attachedProperties() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldata.html#attachedProperties
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QHash<QQmlAttachedPropertiesFunc, QObject
+      *> *', as a number; None when Qt gave back no address.
+    """
+    #  QHash<QQmlAttachedPropertiesFunc, QObject *>
+    #      *QQmlData::attachedProperties() const
+    return self.uglySide.call('ritual_ZNK8QQmlData18attachedPropertiesEv')
 
   @overload(int)
   def hasBitSet(self, bit: int) -> bool:
@@ -1914,21 +1993,6 @@ class QQmlData(QAbstractDeclarativeData):
     """
     #  void QQmlData::clearBit(int bit)
     self.uglySide.call('ritual_ZN8QQmlData8clearBitEi', bit)
-
-  @staticmethod
-  def attachedProperties(*__, **_) -> Never:
-    """
-    Qt's 'QHash<QQmlAttachedPropertiesFunc, QObject *>
-    *QQmlData::attachedProperties() const': gives
-    'QHash<QQmlAttachedPropertiesFunc, QObject *>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlData.attachedProperties' has no cute function yet. Qt's "
-        "'QHash<QQmlAttachedPropertiesFunc, QObject *> "
-        "*QQmlData::attachedProperties() const': gives "
-        "'QHash<QQmlAttachedPropertiesFunc, QObject *>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def deferData(*__, **_) -> Never:

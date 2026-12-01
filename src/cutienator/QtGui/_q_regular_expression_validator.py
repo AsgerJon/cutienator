@@ -44,10 +44,10 @@ class QRegularExpressionValidator(QValidator):
   -----------
 
   Every function of Qt's QRegularExpressionValidator that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'validate', 'regularExpression', 'setRegularExpression',
-  'regularExpressionChanged'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'regularExpressionChanged', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +58,10 @@ class QRegularExpressionValidator(QValidator):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRegularExpressionValidator::~QRegularExpressionValidator()': the
     destructor: Python never removes a C++ QRegularExpressionValidator.
-  - Qt's 'QRegularExpressionValidatorPrivate
-    *QRegularExpressionValidator::d_func()': gives
-    'QRegularExpressionValidatorPrivate', which has no cute class yet.
   - Qt's 'const QRegularExpressionValidatorPrivate
-    *QRegularExpressionValidator::d_func() const': gives
-    'QRegularExpressionValidatorPrivate', which has no cute class yet.
+    *QRegularExpressionValidator::d_func() const': takes in Python what
+    'QRegularExpressionValidatorPrivate
+    *QRegularExpressionValidator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -142,6 +140,9 @@ class QRegularExpressionValidator(QValidator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRegularExpressionValidator'
+  #  The signals Qt declares in QRegularExpressionValidator, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('regularExpressionChanged',)
 
   #  A C++ QRegularExpressionValidator Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -392,4 +393,25 @@ class QRegularExpressionValidator(QValidator):
         'ritual_ZN27QRegularExpressionValidator24regularExpressionChangedER'
         'K18QRegularExpression',
         self._valueOf(re),
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QRegularExpressionValidatorPrivate
+    *QRegularExpressionValidator::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qregularexpressionvalidator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QRegularExpressionValidatorPrivate *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QRegularExpressionValidatorPrivate
+    #      *QRegularExpressionValidator::d_func()
+    return self.uglySide.call(
+        'ritual_ZN27QRegularExpressionValidator6d_funcEv',
     )

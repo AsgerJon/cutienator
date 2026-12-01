@@ -45,7 +45,7 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCalendarBackend that has a ritual and that Python
-  can call so far, 35 names in all: 'name', 'names', 'calendarSystem',
+  can call so far, 36 names in all: 'name', 'names', 'calendarSystem',
   'calendarId', 'daysInMonth', 'daysInYear', 'monthsInYear', 'isDateValid',
   'isLeapYear', 'isLunar', 'isLuniSolar', 'isSolar', 'isProleptic',
   'hasYearZero', 'maximumDaysInMonth', 'minimumDaysInMonth',
@@ -53,18 +53,17 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   'matchCenturyToWeekday', 'monthName', 'standaloneMonthName', 'weekDayName',
   'standaloneWeekDayName', 'dateTimeToString', 'isGregorian',
   'registerCustomBackend', 'availableCalendars', 'localeMonthIndexData',
-  'setIndex', 'fromName', 'fromId', 'fromEnum', 'gregorian'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QCalendarBackend that Python can read are
-  attributes, 1 in all: 'm_id'; see the section 'NAMESPACE'.
+  'localeMonthData', 'setIndex', 'fromName', 'fromId', 'fromEnum',
+  'gregorian'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QCalendarBackend that Python can read are attributes, 1 in all: 'm_id'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCalendarBackend::~QCalendarBackend()': the destructor: Python
     never removes a C++ QCalendarBackend.
-  - Qt's 'const char16_t *QCalendarBackend::localeMonthData() const': gives
-    'unsigned short', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -85,8 +84,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCalendarBackend.
   - Each name of Qt's QCalendarBackend that has no cute function yet,
-    '__init__', 'localeMonthData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1102,6 +1101,25 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     from . import QCalendarLocale
     return QCalendarLocale._cuteAt(address)
 
+  def localeMonthData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const char16_t *QCalendarBackend::localeMonthData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcalendarbackend.html#localeMonthData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const char16_t *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const char16_t *QCalendarBackend::localeMonthData() const
+    return self.uglySide.call(
+        'ritual_ZNK16QCalendarBackend15localeMonthDataEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1212,14 +1230,3 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
         self._valueOf(names),
     )
     return QCalendar.SystemId._cuteOwning(address)
-
-  @staticmethod
-  def localeMonthData(*__, **_) -> Never:
-    """
-    Qt's 'const char16_t *QCalendarBackend::localeMonthData() const': gives
-    'unsigned short', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCalendarBackend.localeMonthData' has no cute function yet. Qt's "
-        "'const char16_t *QCalendarBackend::localeMonthData() const': gives "
-        "'unsigned short', which has no cute class yet.")

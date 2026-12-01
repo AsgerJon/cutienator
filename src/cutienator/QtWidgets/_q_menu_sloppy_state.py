@@ -23,7 +23,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRect
   from ..QtGui import QAction
@@ -51,14 +51,14 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMenuSloppyState that has a ritual and that Python
-  can call so far, 18 names in all: 'initialize', 'reset', 'enabled',
+  can call so far, 19 names in all: 'initialize', 'reset', 'enabled',
   'startTimer', 'startTimerIfNotRunning', 'stopTimer', 'enter', 'childEnter',
   'leave', 'childLeave', 'slope', 'checkSlope', 'processMouseEvent',
-  'setSubMenuPopup', 'hasParentActiveDelayTimer', 'timeForTimeout',
-  'isTimerId', 'subMenu'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QMenuSloppyState that Python can read
-  are attributes, 17 in all: 'm_menu', 'm_reset_action', 'm_origin_action',
-  'm_action_rect', 'm_previous_point', 'm_parent',
+  'setSubMenuPopup', 'hasParentActiveDelayTimer', 'timeout',
+  'timeForTimeout', 'isTimerId', 'subMenu'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QMenuSloppyState that Python
+  can read are attributes, 17 in all: 'm_menu', 'm_reset_action',
+  'm_origin_action', 'm_action_rect', 'm_previous_point', 'm_parent',
   'm_uni_dir_discarded_count', 'm_uni_dir_fail_at_count', 'm_timeout',
   'm_init_guard', 'm_first_mouse', 'm_enabled', 'm_uni_directional',
   'm_select_other_actions', 'm_discard_state_when_entering_parent',
@@ -74,8 +74,7 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 25 functions Qt declares: 4 forbidden; 1 leans on
-  'QMenuBarPrivate.
+  4 of the 25 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -88,9 +87,6 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMenuSloppyState.
-  - Each name of Qt's QMenuSloppyState that has no cute function yet,
-    'timeout', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QMenuSloppyState, each a class in here as in
@@ -922,16 +918,11 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
         self._addressOf(currentAction),
     ))
 
-  @staticmethod
-  def timeout(*__, **_) -> Never:
+  def timeout(self) -> None:
     """
-    Qt's 'void QMenuSloppyState::timeout()': leans on
-    'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Calls Qt's 'void QMenuSloppyState::timeout()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenusloppystate.html#timeout
     """
-    raise NotImplementedError(
-        "'QMenuSloppyState.timeout' has no cute function yet. Qt's 'void "
-        "QMenuSloppyState::timeout()': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  void QMenuSloppyState::timeout()
+    self.uglySide.call('ritual_ZN16QMenuSloppyState7timeoutEv')

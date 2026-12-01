@@ -1,0 +1,40 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistry_p.h,
+//  Qt 6.12.0. Changes made here are lost.
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtQmlDesignSupport/QtQmlDesignSupport>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistry_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QObjectRegistry::TargetGuard::TargetGuard(QObjectRegistry *owner)
+extern "C" Q_DECL_EXPORT
+QObjectRegistry::TargetGuard *ritual_ZN15QObjectRegistry11TargetGuardC1EPS_(
+    QObjectRegistry *owner) {
+  return new QObjectRegistry::TargetGuard(owner);
+}
+
+//  void QObjectRegistry::TargetGuard::objectDestroyedImpl(QQmlGuardImpl
+//      *guard)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QObjectRegistry11TargetGuard19objectDestroyedImplEP13QQmlGuardImpl(
+    QQmlGuardImpl *guard) {
+  QObjectRegistry::TargetGuard::objectDestroyedImpl(guard);
+}
+
+//  reads the data member QObjectRegistry *
+//      QObjectRegistry::TargetGuard::m_owner
+extern "C" Q_DECL_EXPORT
+QObjectRegistry *ritual_get_15QObjectRegistry11TargetGuard7m_owner(
+    QObjectRegistry::TargetGuard *self) {
+  return self->m_owner;
+}
+
+//  writes the data member QObjectRegistry *
+//      QObjectRegistry::TargetGuard::m_owner
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QObjectRegistry11TargetGuard7m_owner(
+    QObjectRegistry::TargetGuard *self,
+    QObjectRegistry *value) {
+  self->m_owner = value;
+}

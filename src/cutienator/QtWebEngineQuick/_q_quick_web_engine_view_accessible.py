@@ -120,9 +120,10 @@ class QQuickWebEngineViewAccessible(QAccessibleObject):
       no object.
     """
     #  QAccessibleInterface *QQuickWebEngineViewAccessible::parent() const
-    address = self.uglySide.call(
-        'ritual_ZNK29QQuickWebEngineViewAccessible6parentEv',
-    )
+    ritual = 'ritual_ZNK29QQuickWebEngineViewAccessible6parentEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK29QQuickWebEngineViewAccessible6parentEv'
+    address = self.uglySide.call(ritual)
     return QAccessibleInterface._cuteAt(address)
 
   def focusChild(self) -> Optional[QAccessibleInterface]:

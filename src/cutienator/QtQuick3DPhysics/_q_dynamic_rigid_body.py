@@ -53,7 +53,7 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   -----------
 
   Every function of Qt's QDynamicRigidBody that has a ritual and that Python
-  can call so far, 59 names in all: 'metaObject', 'tr', 'mass', 'setMass',
+  can call so far, 60 names in all: 'metaObject', 'tr', 'mass', 'setMass',
   'density', 'setDensity', 'isKinematic', 'setIsKinematic', 'linearAxisLock',
   'setLinearAxisLock', 'angularAxisLock', 'setAngularAxisLock',
   'gravityEnabled', 'setGravityEnabled', 'applyCentralForce', 'applyForce',
@@ -65,20 +65,20 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   'setKinematicPosition', 'kinematicPosition', 'setKinematicRotation',
   'kinematicRotation', 'setKinematicEulerRotation', 'kinematicEulerRotation',
   'setKinematicPivot', 'kinematicPivot', 'setIsSleeping', 'isSleeping',
-  'massChanged', 'densityChanged', 'isKinematicChanged',
-  'linearAxisLockChanged', 'angularAxisLockChanged', 'gravityEnabledChanged',
-  'massModeChanged', 'inertiaTensorChanged', 'centerOfMassPositionChanged',
-  'centerOfMassRotationChanged', 'inertiaMatrixChanged',
-  'kinematicPositionChanged', 'kinematicRotationChanged',
-  'kinematicEulerRotationChanged', 'kinematicPivotChanged',
-  'isSleepingChanged'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QDynamicRigidBody that Python can read are
-  attributes, 15 in all: 'm_mass', 'm_density', 'm_centerOfMassPosition',
-  'm_centerOfMassRotation', 'm_inertiaMatrixList', 'm_inertiaTensor',
-  'm_isKinematic', 'm_linearAxisLock', 'm_angularAxisLock',
-  'm_gravityEnabled', 'm_massMode', 'm_kinematicPosition',
-  'm_kinematicRotation', 'm_kinematicPivot', 'm_isSleeping'; see the section
-  'NAMESPACE'.
+  'createPhysXBackend', 'massChanged', 'densityChanged',
+  'isKinematicChanged', 'linearAxisLockChanged', 'angularAxisLockChanged',
+  'gravityEnabledChanged', 'massModeChanged', 'inertiaTensorChanged',
+  'centerOfMassPositionChanged', 'centerOfMassRotationChanged',
+  'inertiaMatrixChanged', 'kinematicPositionChanged',
+  'kinematicRotationChanged', 'kinematicEulerRotationChanged',
+  'kinematicPivotChanged', 'isSleepingChanged'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QDynamicRigidBody that
+  Python can read are attributes, 15 in all: 'm_mass', 'm_density',
+  'm_centerOfMassPosition', 'm_centerOfMassRotation', 'm_inertiaMatrixList',
+  'm_inertiaTensor', 'm_isKinematic', 'm_linearAxisLock',
+  'm_angularAxisLock', 'm_gravityEnabled', 'm_massMode',
+  'm_kinematicPosition', 'm_kinematicRotation', 'm_kinematicPivot',
+  'm_isSleeping'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,8 +95,6 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
     takes a type Python has no way to hand over yet.
   - Qt's 'const QMatrix3x3 &QDynamicRigidBody::inertiaMatrix() const': gives
     'QGenericMatrix<3, 3, float>', which has no cute class yet.
-  - Qt's 'QAbstractPhysXNode *QDynamicRigidBody::createPhysXBackend()': gives
-    'QAbstractPhysXNode', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -203,6 +201,17 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDynamicRigidBody'
+  #  The signals Qt declares in QDynamicRigidBody, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'massChanged', 'densityChanged', 'isKinematicChanged',
+      'linearAxisLockChanged', 'angularAxisLockChanged',
+      'gravityEnabledChanged', 'massModeChanged', 'inertiaTensorChanged',
+      'centerOfMassPositionChanged', 'centerOfMassRotationChanged',
+      'inertiaMatrixChanged', 'kinematicPositionChanged',
+      'kinematicRotationChanged', 'kinematicEulerRotationChanged',
+      'kinematicPivotChanged', 'isSleepingChanged',
+  )
 
   #  A C++ QDynamicRigidBody Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1537,6 +1546,25 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
     self.uglySide.call(
         'ritual_ZN17QDynamicRigidBody20updateDefaultDensityEf',
         defaultDensity,
+    )
+
+  def createPhysXBackend(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractPhysXNode *QDynamicRigidBody::createPhysXBackend()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdynamicrigidbody.html#createPhysXBackend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractPhysXNode *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QAbstractPhysXNode *QDynamicRigidBody::createPhysXBackend()
+    return self.uglySide.call(
+        'ritual_ZN17QDynamicRigidBody18createPhysXBackendEv',
     )
 
   @overload(float)

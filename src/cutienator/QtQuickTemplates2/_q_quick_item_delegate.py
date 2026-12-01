@@ -141,6 +141,9 @@ class QQuickItemDelegate(QQuickAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemDelegate'
+  #  The signals Qt declares in QQuickItemDelegate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('highlightedChanged',)
 
   #  Fallback Variables
 

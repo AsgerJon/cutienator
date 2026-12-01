@@ -140,6 +140,12 @@ class QHelpIndexWidget(QListView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpIndexWidget'
+  #  The signals Qt declares in QHelpIndexWidget, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'linkActivated', 'linksActivated', 'documentActivated',
+      'documentsActivated',
+  )
 
   #  Fallback Variables
 

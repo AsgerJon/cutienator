@@ -58,18 +58,19 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   -----------
 
   Every function of Qt's QAbstractOAuth2Private that has a ritual and that
-  Python can call so far, 13 names in all: 'q_func', 'setExpiresAt',
-  'generateRandomState', 'generateNonce', 'authorizationShouldIncludeNonce',
-  'setIdToken', '_q_tokenRequestFailed', 'handleRfcErrorResponseIfPresent',
-  'createRefreshRequestAndBody', 'logAuthorizationStageWarning',
-  'logTokenStageWarning', 'callNetworkRequestModifier',
-  'verifyThreadAffinity'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QAbstractOAuth2Private that Python can read are attributes, 16 in all:
-  'clientIdentifierSharedKey', 'state', 'userAgent', 'responseType',
-  'bearerFormat', 'expiresAtUtc', 'refreshToken', 'legacyScope',
-  'legacyScopeWasSetByUser', 'autoRefresh', 'nonceMode', 'nonce', 'idToken',
-  'tokenType', 'tokenUrl', 'tokenLifetime'; see the section 'NAMESPACE'.
+  Python can call so far, 14 names in all: 'q_func', 'setExpiresAt',
+  'generateRandomState', 'generateNonce', 'createRequest',
+  'authorizationShouldIncludeNonce', 'setIdToken', '_q_tokenRequestFailed',
+  'handleRfcErrorResponseIfPresent', 'createRefreshRequestAndBody',
+  'logAuthorizationStageWarning', 'logTokenStageWarning',
+  'callNetworkRequestModifier', 'verifyThreadAffinity'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QAbstractOAuth2Private that Python can read are
+  attributes, 18 in all: 'clientIdentifierSharedKey', 'state', 'userAgent',
+  'responseType', 'bearerFormat', 'expiresAtUtc', 'refreshToken',
+  'refreshLeadTime', 'legacyScope', 'legacyScopeWasSetByUser', 'autoRefresh',
+  'nonceMode', 'nonce', 'idToken', 'tokenType', 'tokenUrl', 'tokenLifetime',
+  'sslConfiguration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +89,12 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     class yet.
   - Qt's 'QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
     &scopeTokens)': names 'QSet<QByteArray>', which has no cute class yet.
-  - Qt's 'QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl url,
-    const QVariantMap *parameters)': names 'QVariantMap', which has no cute
-    class yet.
-  - Qt's 'reads the data member std::chrono::seconds
-    QAbstractOAuth2Private::refreshLeadTime': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member std::chrono::seconds
+    QAbstractOAuth2Private::refreshLeadTime': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<QSslConfiguration>
+    QAbstractOAuth2Private::sslConfiguration': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -115,10 +116,10 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   - Python never removes the C++ QAbstractOAuth2Private.
   - Each name of Qt's QAbstractOAuth2Private that has no cute function yet,
     '__init__', '_q_tokenRequestFinished', 'checkRequestedScopeTokenValid',
-    'checkRequestedScopeTokensValid', 'createRequest',
-    'initializeRefreshHandling', 'joinedScope', 'setGrantedScopeTokens',
-    'splitScope', 'updateRefreshTimer', 'warnOnInvalidScopeToken', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'checkRequestedScopeTokensValid', 'initializeRefreshHandling',
+    'joinedScope', 'setGrantedScopeTokens', 'splitScope',
+    'updateRefreshTimer', 'warnOnInvalidScopeToken', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractOAuth2Private, each a class in
@@ -528,6 +529,7 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   bearerFormat = Field()
   expiresAtUtc = Field()
   refreshToken = Field()
+  refreshLeadTime = Field()
   legacyScope = Field()
   legacyScopeWasSetByUser = Field()
   autoRefresh = Field()
@@ -537,6 +539,7 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   tokenType = Field()
   tokenUrl = Field()
   tokenLifetime = Field()
+  sslConfiguration = Field()
 
   #  Virtual Variables
 
@@ -618,6 +621,18 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     #  reads the data member QString QAbstractOAuth2Private::refreshToken
     return self.uglySide.call(
         'ritual_get_22QAbstractOAuth2Private12refreshToken',
+    )
+
+  @refreshLeadTime.GET
+  def _getRefreshLeadTime(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::seconds
+    QAbstractOAuth2Private::refreshLeadTime'.
+    """
+    #  reads the data member std::chrono::seconds
+    #      QAbstractOAuth2Private::refreshLeadTime
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private15refreshLeadTime',
     )
 
   @legacyScope.GET
@@ -714,6 +729,22 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     return self.uglySide.call(
         'ritual_get_22QAbstractOAuth2Private13tokenLifetime',
     )
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> Optional[QSslConfiguration]:
+    """
+    Reads Qt's data member 'std::optional<QSslConfiguration>
+    QAbstractOAuth2Private::sslConfiguration'.
+    """
+    #  reads the data member std::optional<QSslConfiguration>
+    #      QAbstractOAuth2Private::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private16sslConfiguration',
+    )
+    if address is None:
+      return None
+    from ..QtNetwork import QSslConfiguration
+    return QSslConfiguration._cuteOwning(address)
 
   def authorizationShouldIncludeNonce(self) -> bool:
     """
@@ -1042,6 +1073,49 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     )
     return QAbstractOAuth2._cuteAt(address)
 
+  @overload(QUrl)
+  @overload(QUrl, int)
+  @overload(QUrl, NoneType)
+  def createRequest(
+      self,
+      url: QUrl,
+      parameters: Optional[int] = None,
+  ) -> QNetworkRequest:
+    """
+    Calls Qt's 'QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl
+    url, const QVariantMap *parameters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2private.html#createRequest
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[int]
+      The address of a 'QVariantMap', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QNetworkRequest
+      A new cute QNetworkRequest around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl url, const
+    #      QVariantMap *parameters)
+    address = self.uglySide.call(
+        'ritual_ZN22QAbstractOAuth2Private13createRequestE4QUrlPK4QMapI7QSt'
+        'ring8QVariantE',
+        self._valueOf(url), parameters,
+    )
+    from ..QtNetwork import QNetworkRequest
+    return QNetworkRequest._cuteOwning(address)
+
   @overload(QAbstractOAuth.Error, str)
   def _q_tokenRequestFailed(
       self,
@@ -1324,19 +1398,6 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
         "'QAbstractOAuth2Private::checkRequestedScopeTokenValid(QByteArrayVi"
         "ew)', which Qt's source does not mark for use from outside Qt and "
         "has no code for that could be taken.")
-
-  @staticmethod
-  def createRequest(*__, **_) -> Never:
-    """
-    Qt's 'QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl url,
-    const QVariantMap *parameters)': names 'QVariantMap', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2Private.createRequest' has no cute function yet. "
-        "Qt's 'QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl "
-        "url, const QVariantMap *parameters)': names 'QVariantMap', which "
-        "has no cute class yet.")
 
   @staticmethod
   def initializeRefreshHandling(*__, **_) -> Never:

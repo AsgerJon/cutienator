@@ -36,16 +36,10 @@ class QRomanCalendar(QCalendarBackend):
   -----------
 
   Every function of Qt's QRomanCalendar that has a ritual and that Python can
-  call so far, 8 names in all: 'daysInMonth', 'minimumDaysInMonth',
+  call so far, 9 names in all: 'daysInMonth', 'minimumDaysInMonth',
   'isLunar', 'isLuniSolar', 'isSolar', 'monthName', 'standaloneMonthName',
-  'localeMonthIndexData'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const char16_t *QRomanCalendar::localeMonthData() const': gives
-    'unsigned short', which has no cute class yet.
+  'localeMonthIndexData', 'localeMonthData'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -290,6 +284,26 @@ class QRomanCalendar(QCalendarBackend):
     address = self.uglySide.call(ritual)
     from . import QCalendarLocale
     return QCalendarLocale._cuteAt(address)
+
+  def localeMonthData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const char16_t *QRomanCalendar::localeMonthData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qromancalendar.html#localeMonthData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const char16_t *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const char16_t *QRomanCalendar::localeMonthData() const
+    ritual = 'ritual_ZNK14QRomanCalendar15localeMonthDataEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK14QRomanCalendar15localeMonthDataEv'
+    return self.uglySide.call(ritual)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

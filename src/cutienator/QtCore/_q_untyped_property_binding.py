@@ -14,11 +14,24 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QMetaType, QPropertyBindingError
+  from . import QPropertyBindingSourceLocation
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+  QPropertyBindingSourceLocation = WAIT['QPropertyBindingSourceLocation']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
@@ -35,18 +48,13 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QUntypedPropertyBinding that has a ritual and that
   Python can call so far, 3 names in all: 'isNull', 'error', 'valueMetaType'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  It can be made from Python, in 4 ways; see '__init__'. The data members of
   Qt's QUntypedPropertyBinding that Python can read are attributes, 1 in all:
   'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QUntypedPropertyBinding::QUntypedPropertyBinding(QMetaType
-    metaType, const BindingFunctionVTable *vtable, void *function, const
-    QPropertyBindingSourceLocation &location)': names
-    'QUntypedPropertyBinding::BindingFunctionVTable', which has no cute class
-    yet.
   - Qt's
     'QUntypedPropertyBinding::QUntypedPropertyBinding(QUntypedPropertyBinding
     &&other)': takes a type Python has no way to hand over yet.
@@ -59,8 +67,6 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
   - Qt's 'QUntypedPropertyBinding::~QUntypedPropertyBinding()': the
     destructor: Python removes its C++ QUntypedPropertyBinding by it, and has
     no other use for it.
-  - Qt's 'QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)':
-    names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -261,6 +267,85 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
     #      QUntypedPropertyBinding &other)
     self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
         'ritual_ZN23QUntypedPropertyBindingC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(QMetaType, int, object, QPropertyBindingSourceLocation)
+  @overload(QMetaType, NoneType, object, QPropertyBindingSourceLocation)
+  def __init__(
+      self,
+      metaType: QMetaType,
+      vtable: Optional[int],
+      function: object,
+      location: QPropertyBindingSourceLocation,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QUntypedPropertyBinding::QUntypedPropertyBinding(QMetaType metaType,
+    const BindingFunctionVTable *vtable, void *function, const
+    QPropertyBindingSourceLocation &location)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/quntypedpropertybinding.html
+
+    Parameters
+    ----------
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    vtable : Optional[int]
+      The address of a 'QUntypedPropertyBinding::BindingFunctionVTable',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    function : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    location : QPropertyBindingSourceLocation
+      Passed on as a value: Qt reads the C++ QPropertyBindingSourceLocation,
+      which stays Python's own.
+    """
+    #  QUntypedPropertyBinding::QUntypedPropertyBinding(QMetaType metaType,
+    #      const BindingFunctionVTable *vtable, void *function, const
+    #      QPropertyBindingSourceLocation &location)
+    function = self._memoryOf(function, None, True)
+    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
+        'ritual_ZN23QUntypedPropertyBindingC1E9QMetaTypePKN9QtPrivate21Bind'
+        'ingFunctionVTableEPvRK30QPropertyBindingSourceLocation',
+        self._valueOf(metaType), vtable, function[0],
+        self._valueOf(location),
+    ))
+
+  @overload(object)
+  def __init__(self, priv: object) -> None:
+    """
+    Notes what was given, for Qt's
+    'QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/quntypedpropertybinding.html
+
+    Parameters
+    ----------
+
+    priv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)
+    priv = self._memoryOf(priv, None, True)
+    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.call(
+        'ritual_ZN23QUntypedPropertyBindingC1EPv', priv[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

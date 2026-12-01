@@ -5,5 +5,35 @@
     "Qt 6.12.0, from Qt's source."
   ],
   "sigils": {
+    "ritual_ZN9Qt3DInput5Input13AxisIdSettingC1Ev": ["address"],
+    "ritual_ZN9Qt3DInput5Input13AxisIdSettingC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input13AxisIdSettingD1Ev": ["nothing", "address"],
+    "ritual_get_9Qt3DInput5Input13AxisIdSetting16m_axisIdentifier": [
+      "int", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13AxisIdSetting16m_axisIdentifier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput5Input13AxisIdSetting16m_axisSettingsId": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13AxisIdSetting16m_axisSettingsId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DInput__Input__AxisIdSetting": ["address"],
+    "ritual_list_add_Qt3DInput__Input__AxisIdSetting": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DInput__Input__AxisIdSetting": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DInput__Input__AxisIdSetting": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DInput__Input__AxisIdSetting": [
+      "nothing", "address"
+    ]
   }
 }

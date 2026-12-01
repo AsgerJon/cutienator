@@ -12,11 +12,22 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QQuickWindow
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickWindow = WAIT['QQuickWindow']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
@@ -28,19 +39,15 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGRendererInterface that has a ritual and that
-  Python can call so far, 5 names in all: 'graphicsApi', 'shaderType',
-  'shaderCompilationType', 'shaderSourceType', 'isApiRhiBased'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'graphicsApi', 'getResource',
+  'shaderType', 'shaderCompilationType', 'shaderSourceType', 'isApiRhiBased'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGRendererInterface::~QSGRendererInterface()': the destructor:
     Python never removes a C++ QSGRendererInterface.
-  - Qt's 'void *QSGRendererInterface::getResource(QQuickWindow *window,
-    Resource resource) const': gives 'void', which has no cute class yet.
-  - Qt's 'void *QSGRendererInterface::getResource(QQuickWindow *window, const
-    char *resource) const': gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -53,9 +60,6 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGRendererInterface.
-  - Each name of Qt's QSGRendererInterface that has no cute function yet,
-    'getResource', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QSGRendererInterface, each a class in here as
@@ -264,6 +268,92 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK20QSGRendererInterface11graphicsApiEv',
     ))
 
+  @overload(QQuickWindow, Resource)
+  @overload(NoneType, Resource)
+  def getResource(
+      self,
+      window: Optional[QQuickWindow],
+      resource: Resource,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGRendererInterface::getResource(QQuickWindow *window,
+    Resource resource) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrendererinterface.html#getResource
+
+    Parameters
+    ----------
+
+    window : Optional[QQuickWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resource : Resource
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGRendererInterface::getResource(QQuickWindow *window, Resource
+    #      resource) const
+    ritual = (
+        'ritual_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowNS_8R'
+        'esourceE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QSGRendererInterface11getResourceEP12QQuickWindo'
+          'wNS_8ResourceE')
+    return self._callAs(
+        'QSGRendererInterface', ritual,
+        self._addressOf(window), resource.value,
+    )
+
+  @overload(QQuickWindow, str)
+  @overload(QQuickWindow, NoneType)
+  @overload(NoneType, str)
+  @overload(NoneType, NoneType)
+  def getResource(
+      self,
+      window: Optional[QQuickWindow],
+      resource: Optional[str],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGRendererInterface::getResource(QQuickWindow *window,
+    const char *resource) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrendererinterface.html#getResource
+
+    Parameters
+    ----------
+
+    window : Optional[QQuickWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resource : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGRendererInterface::getResource(QQuickWindow *window, const
+    #      char *resource) const
+    return self._callAs(
+        'QSGRendererInterface',
+        'ritual_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowPKc',
+        self._addressOf(window), self._bytesOf(resource),
+    )
+
   def shaderType(self) -> ShaderType:
     """
     Calls Qt's 'ShaderType QSGRendererInterface::shaderType() const'.
@@ -376,20 +466,3 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getResource(*__, **_) -> Never:
-    """
-    - Qt's 'void *QSGRendererInterface::getResource(QQuickWindow *window,
-      Resource resource) const': gives 'void', which has no cute class yet.
-    - Qt's 'void *QSGRendererInterface::getResource(QQuickWindow *window,
-      const char *resource) const': gives 'void', which has no cute class
-      yet.
-    """
-    raise NotImplementedError(
-        "'QSGRendererInterface.getResource' has no cute function yet. Qt's "
-        "'void *QSGRendererInterface::getResource(QQuickWindow *window, "
-        "Resource resource) const': gives 'void', which has no cute class "
-        "yet. Qt's 'void *QSGRendererInterface::getResource(QQuickWindow "
-        "*window, const char *resource) const': gives 'void', which has no "
-        "cute class yet.")

@@ -52,7 +52,7 @@ class QPixmapBlurFilter(QPixmapFilter):
   -----------
 
   Every function of Qt's QPixmapBlurFilter that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'setRadius',
+  can call so far, 9 names in all: 'metaObject', 'tr', 'd_func', 'setRadius',
   'setBlurHints', 'radius', 'blurHints', 'boundingRectFor', 'draw'. It can be
   made from Python, in 1 way; see '__init__'.
 
@@ -63,10 +63,9 @@ class QPixmapBlurFilter(QPixmapFilter):
     own inner workings.
   - Qt's 'int QPixmapBlurFilter::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPixmapBlurFilterPrivate *QPixmapBlurFilter::d_func()': gives
-    'QPixmapBlurFilterPrivate', which has no cute class yet.
   - Qt's 'const QPixmapBlurFilterPrivate *QPixmapBlurFilter::d_func() const':
-    gives 'QPixmapBlurFilterPrivate', which has no cute class yet.
+    takes in Python what 'QPixmapBlurFilterPrivate
+    *QPixmapBlurFilter::d_func()' takes.
   - Qt's 'QPixmapBlurFilter::~QPixmapBlurFilter()': the destructor: Python
     never removes a C++ QPixmapBlurFilter.
 
@@ -345,6 +344,22 @@ class QPixmapBlurFilter(QPixmapFilter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPixmapBlurFilterPrivate *QPixmapBlurFilter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmapblurfilter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPixmapBlurFilterPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QPixmapBlurFilterPrivate *QPixmapBlurFilter::d_func()
+    return self.uglySide.call('ritual_ZN17QPixmapBlurFilter6d_funcEv')
 
   @overload(QPainter, QPointF, QPixmap)
   @overload(NoneType, QPointF, QPixmap)

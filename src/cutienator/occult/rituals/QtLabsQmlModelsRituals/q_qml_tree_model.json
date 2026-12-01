@@ -107,6 +107,9 @@
     "ritual_get_13QQmlTreeModel12mInitialRows": ["address", "address"],
     "ritual_set_13QQmlTreeModel12mInitialRows": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK13QQmlTreeModel14validateNewRowE13QLatin1StringRK8QVariantN23QQmlAbstractColumnModel19NewRowOperationFlagE": [
+      "bool", "address", "address", "address", "int"
     ]
   }
 }

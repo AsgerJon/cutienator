@@ -51,10 +51,11 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickStateGroup that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'state', 'setState',
-  'states', 'findState', 'removeState', 'classBegin', 'componentComplete',
-  'stateChanged', 'updateAutoState', 'stateAboutToComplete'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'state',
+  'setState', 'states', 'findState', 'removeState', 'classBegin',
+  'componentComplete', 'stateChanged', 'updateAutoState',
+  'stateAboutToComplete'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +64,9 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
     own inner workings.
   - Qt's 'int QQuickStateGroup::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickStateGroupPrivate *QQuickStateGroup::d_func()': gives
-    'QQuickStateGroupPrivate', which has no cute class yet.
   - Qt's 'const QQuickStateGroupPrivate *QQuickStateGroup::d_func() const':
-    gives 'QQuickStateGroupPrivate', which has no cute class yet.
+    takes in Python what 'QQuickStateGroupPrivate
+    *QQuickStateGroup::d_func()' takes.
   - Qt's 'QQuickStateGroup::~QQuickStateGroup()': the destructor: Python
     never removes a C++ QQuickStateGroup.
   - Qt's 'QQmlListProperty<QQuickState> QQuickStateGroup::statesProperty()':
@@ -153,6 +153,9 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStateGroup'
+  #  The signals Qt declares in QQuickStateGroup, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('stateChanged',)
 
   #  Qt's QQuickStateGroup is built on more than one class. The part of a C++
   #  QQuickStateGroup that belongs to a class after the first begins
@@ -343,6 +346,22 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickStateGroupPrivate *QQuickStateGroup::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstategroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickStateGroupPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickStateGroupPrivate *QQuickStateGroup::d_func()
+    return self.uglySide.call('ritual_ZN16QQuickStateGroup6d_funcEv')
 
   @overload(QQuickState)
   @overload(NoneType)

@@ -107,6 +107,9 @@ class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtBluezPeripheralCharacteristic'
+  #  The signals Qt declares in QtBluezPeripheralCharacteristic, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('valueUpdatedByRemote',)
 
   #  Fallback Variables
 
@@ -395,8 +398,9 @@ class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
     QLowEnergyCharacteristicData &characteristicData, const QString
     &servicePath, quint16 ordinal, QLowEnergyHandle handle, QObject
     *parent)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'maximumAttributeLength'.
+    does not compile apart from its file: unknown type name
+    'OrgBluezGattCharacteristic1Adaptor'; did you mean
+    'QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor'?.
     """
     raise NotImplementedError(
         "'QtBluezPeripheralCharacteristic.__init__' has no cute function "
@@ -405,8 +409,9 @@ class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
         "onst QLowEnergyCharacteristicData &characteristicData, const "
         "QString &servicePath, quint16 ordinal, QLowEnergyHandle handle, "
         "QObject *parent)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'maximumAttributeLength'.")
+        "in Qt's source does not compile apart from its file: unknown type "
+        "name 'OrgBluezGattCharacteristic1Adaptor'; did you mean "
+        "'QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor'?.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

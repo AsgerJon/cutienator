@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_2_1_CoreBackend(QOpenGLVersionFunctionsBackend):
@@ -92,7 +93,11 @@ class QOpenGLFunctions_2_1_CoreBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_2_1_CoreBackend::Functions yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QOpenGLFunctions_2_1_CoreBackend::Functions that Python can read are
+    attributes, 6 in all: 'UniformMatrix4x3fv', 'UniformMatrix3x4fv',
+    'UniformMatrix4x2fv', 'UniformMatrix2x4fv', 'UniformMatrix3x2fv',
+    'UniformMatrix2x3fv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,30 +106,30 @@ class QOpenGLFunctions_2_1_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_2_1_CoreBackend::Functions by it, and has no other use
       for it.
-    - Qt's 'reads the data member void (*)(GLint, GLsizei, GLboolean, const
+    - Qt's 'writes the data member void (*)(GLint, GLsizei, GLboolean, const
       GLfloat *)
-      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x3fv': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x3fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLsizei, GLboolean, const
       GLfloat *)
-      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x4fv': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x4fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLsizei, GLboolean, const
       GLfloat *)
-      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x2fv': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x2fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLsizei, GLboolean, const
       GLfloat *)
-      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x4fv': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x4fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLsizei, GLboolean, const
       GLfloat *)
-      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x2fv': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x2fv': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLint, GLsizei, GLboolean, const
       GLfloat *)
-      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x3fv': gives
-      a type Python has no way to take yet.
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x3fv': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -165,12 +170,114 @@ class QOpenGLFunctions_2_1_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLFunctions_2_1_CoreBackend::Functions,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    UniformMatrix4x3fv = Field()
+    UniformMatrix3x4fv = Field()
+    UniformMatrix4x2fv = Field()
+    UniformMatrix2x4fv = Field()
+    UniformMatrix3x2fv = Field()
+    UniformMatrix2x3fv = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @UniformMatrix4x3fv.GET
+    def _getUniformMatrix4x3fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLsizei, GLboolean, const
+      GLfloat *)
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x3fv'.
+      """
+      #  reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      #      GLfloat *)
+      #      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x3fv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18Uniform'
+          'Matrix4x3fv',
+      )
+
+    @UniformMatrix3x4fv.GET
+    def _getUniformMatrix3x4fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLsizei, GLboolean, const
+      GLfloat *)
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x4fv'.
+      """
+      #  reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      #      GLfloat *)
+      #      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x4fv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18Uniform'
+          'Matrix3x4fv',
+      )
+
+    @UniformMatrix4x2fv.GET
+    def _getUniformMatrix4x2fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLsizei, GLboolean, const
+      GLfloat *)
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x2fv'.
+      """
+      #  reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      #      GLfloat *)
+      #      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix4x2fv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18Uniform'
+          'Matrix4x2fv',
+      )
+
+    @UniformMatrix2x4fv.GET
+    def _getUniformMatrix2x4fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLsizei, GLboolean, const
+      GLfloat *)
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x4fv'.
+      """
+      #  reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      #      GLfloat *)
+      #      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x4fv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18Uniform'
+          'Matrix2x4fv',
+      )
+
+    @UniformMatrix3x2fv.GET
+    def _getUniformMatrix3x2fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLsizei, GLboolean, const
+      GLfloat *)
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x2fv'.
+      """
+      #  reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      #      GLfloat *)
+      #      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix3x2fv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18Uniform'
+          'Matrix3x2fv',
+      )
+
+    @UniformMatrix2x3fv.GET
+    def _getUniformMatrix2x3fv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLint, GLsizei, GLboolean, const
+      GLfloat *)
+      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x3fv'.
+      """
+      #  reads the data member void (*)(GLint, GLsizei, GLboolean, const
+      #      GLfloat *)
+      #      QOpenGLFunctions_2_1_CoreBackend::Functions::UniformMatrix2x3fv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18Uniform'
+          'Matrix2x3fv',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

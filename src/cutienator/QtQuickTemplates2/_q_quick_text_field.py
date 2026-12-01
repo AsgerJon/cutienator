@@ -169,6 +169,17 @@ class QQuickTextField(QQuickTextInput):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextField'
+  #  The signals Qt declares in QQuickTextField, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fontChanged', 'implicitWidthChanged3', 'implicitHeightChanged3',
+      'backgroundChanged', 'placeholderTextChanged', 'focusReasonChanged',
+      'pressAndHold', 'pressed', 'released', 'hoveredChanged',
+      'hoverEnabledChanged', 'placeholderTextColorChanged',
+      'implicitBackgroundWidthChanged', 'implicitBackgroundHeightChanged',
+      'topInsetChanged', 'leftInsetChanged', 'rightInsetChanged',
+      'bottomInsetChanged',
+  )
 
   #  A C++ QQuickTextField Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

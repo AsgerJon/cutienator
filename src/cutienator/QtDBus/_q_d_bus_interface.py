@@ -168,6 +168,8 @@ class QDBusInterface(QDBusAbstractInterface):
         self._addressOf(p),
     ))
 
+  @overload(str, str)
+  @overload(str, str, str)
   @overload(str, str, str, QDBusConnection)
   @overload(str, str, str, QDBusConnection, QObject)
   @overload(str, str, str, QDBusConnection, NoneType)
@@ -175,8 +177,8 @@ class QDBusInterface(QDBusAbstractInterface):
       self,
       service: str,
       path: str,
-      interface: str,
-      connection: QDBusConnection,
+      interface: str = '',
+      connection: Optional[QDBusConnection] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -197,11 +199,13 @@ class QDBusInterface(QDBusAbstractInterface):
       Passed on as it is: a QString is made of it for the call.
 
     interface : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
     connection : QDBusConnection
       Passed on as a value: Qt reads the C++ QDBusConnection, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: what
+      'QDBusConnection.sessionBus()' gives is then passed on.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -210,6 +214,9 @@ class QDBusInterface(QDBusAbstractInterface):
     #  QDBusInterface::QDBusInterface(const QString &service, const QString
     #      &path, const QString &interface, const QDBusConnection
     #      &connection, QObject *parent)
+    if connection is None:
+      from . import QDBusConnection
+      connection = QDBusConnection.sessionBus()
     self._noteCreation(QDBusInterface, lambda: Rituals.call(
         'ritual_ZN14QDBusInterfaceC1ERK7QStringS2_S2_RK15QDBusConnectionP7Q'
         'Object',

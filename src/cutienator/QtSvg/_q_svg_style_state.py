@@ -23,6 +23,9 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QtSvg
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QSvgStyleState(CuteMixin, metaclass=MetaCute):
   """
@@ -38,15 +41,18 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSvgStyleState yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QSvgStyleState that Python
-  can read are attributes, 9 in all: 'fill', 'stroke', 'fillOpacity',
-  'strokeOpacity', 'opacity', 'transform', 'offsetDistance', 'offsetRotate',
-  'offsetRotateType'; see the section 'NAMESPACE'.
+  can read are attributes, 10 in all: 'fill', 'stroke', 'fillOpacity',
+  'strokeOpacity', 'opacity', 'transform', 'offsetPath', 'offsetDistance',
+  'offsetRotate', 'offsetRotateType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgStyleState::~QSvgStyleState()': the destructor: Python removes
     its C++ QSvgStyleState by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<QPainterPath>
+    QSvgStyleState::offsetPath': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -95,6 +101,7 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
   strokeOpacity = Field()
   opacity = Field()
   transform = Field()
+  offsetPath = Field()
   offsetDistance = Field()
   offsetRotate = Field()
   offsetRotateType = Field()
@@ -164,6 +171,20 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_14QSvgStyleState9transform')
     from ..QtGui import QTransform
     return QTransform._cuteInside(address, self)
+
+  @offsetPath.GET
+  def _getOffsetPath(self) -> Optional[QPainterPath]:
+    """
+    Reads Qt's data member 'std::optional<QPainterPath>
+    QSvgStyleState::offsetPath'.
+    """
+    #  reads the data member std::optional<QPainterPath>
+    #      QSvgStyleState::offsetPath
+    address = self.uglySide.call('ritual_get_14QSvgStyleState10offsetPath')
+    if address is None:
+      return None
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteOwning(address)
 
   @offsetDistance.GET
   def _getOffsetDistance(self) -> float:

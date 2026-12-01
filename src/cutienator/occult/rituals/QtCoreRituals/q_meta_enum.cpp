@@ -70,10 +70,17 @@ int ritual_ZNK9QMetaEnum5valueEi(const QMetaEnum *self, int index) {
 
 //  std::optional<quint64> QMetaEnum::value64(int index) const
 extern "C" Q_DECL_EXPORT
-std::optional<quint64> *ritual_ZNK9QMetaEnum7value64Ei(
+unsigned long long *ritual_ZNK9QMetaEnum7value64Ei(
     const QMetaEnum *self,
     int index) {
-  return new std::optional<quint64>(self->value64(index));
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->value64(
+          index));
 }
 
 //  const char *QMetaEnum::scope() const
@@ -102,18 +109,32 @@ int ritual_ZNK9QMetaEnum11keysToValueEPKcPb(
 
 //  std::optional<quint64> QMetaEnum::keyToValue64(const char *key) const
 extern "C" Q_DECL_EXPORT
-std::optional<quint64> *ritual_ZNK9QMetaEnum12keyToValue64EPKc(
+unsigned long long *ritual_ZNK9QMetaEnum12keyToValue64EPKc(
     const QMetaEnum *self,
     const char *key) {
-  return new std::optional<quint64>(self->keyToValue64(key));
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->keyToValue64(
+          key));
 }
 
 //  std::optional<quint64> QMetaEnum::keysToValue64(const char *keys) const
 extern "C" Q_DECL_EXPORT
-std::optional<quint64> *ritual_ZNK9QMetaEnum13keysToValue64EPKc(
+unsigned long long *ritual_ZNK9QMetaEnum13keysToValue64EPKc(
     const QMetaEnum *self,
     const char *keys) {
-  return new std::optional<quint64>(self->keysToValue64(keys));
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->keysToValue64(
+          keys));
 }
 
 //  const char *QMetaEnum::valueToKey(quint64 value) const

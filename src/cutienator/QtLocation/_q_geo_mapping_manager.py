@@ -143,6 +143,9 @@ class QGeoMappingManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoMappingManager'
+  #  The signals Qt declares in QGeoMappingManager, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('initialized', 'supportedMapTypesChanged')
 
   #  What C++ makes a QGeoMappingManager of, unasked, where a
   #  QGeoMappingManager is taken: the one argument of each constructor Qt

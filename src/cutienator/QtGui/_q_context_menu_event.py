@@ -39,6 +39,10 @@ class QContextMenuEvent(QInputEvent):
   It is built on the cute 'QInputEvent', as Qt's QContextMenuEvent is built
   on Qt's QInputEvent, and has everything that class has.
 
+  C++ hands a QContextMenuEvent around as a copy, so every C++
+  QContextMenuEvent behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -56,7 +60,7 @@ class QContextMenuEvent(QInputEvent):
     QContextMenuEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QContextMenuEvent::~QContextMenuEvent()': the destructor: Python
-    never removes a C++ QContextMenuEvent.
+    removes its C++ QContextMenuEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -73,7 +77,8 @@ class QContextMenuEvent(QInputEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QContextMenuEvent.
+  - A function giving a QContextMenuEvent back gives a copy the ritual made
+    for Python, in a new cute QContextMenuEvent.
   """
 
   #  The enums Qt writes inside QContextMenuEvent, each a class in here as in
@@ -105,6 +110,11 @@ class QContextMenuEvent(QInputEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QContextMenuEvent'
+
+  #  Qt's '~QContextMenuEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QContextMenuEvent behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN17QContextMenuEventD1Ev'
 
   #  Fallback Variables
 
@@ -321,6 +331,18 @@ class QContextMenuEvent(QInputEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QContextMenuEvent:
+    """
+    Gives a new QContextMenuEvent made by Qt's copy constructor: a C++
+    QContextMenuEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QContextMenuEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QContextMenuEvent:
+    """As '__copy__': C++ copies a QContextMenuEvent whole."""
+    return QContextMenuEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,12 +361,12 @@ class QContextMenuEvent(QInputEvent):
     ----------
 
     a0 : QContextMenuEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QContextMenuEvent, which stays
+      Python's own.
     """
     #  QContextMenuEvent::QContextMenuEvent(const QContextMenuEvent &a0)
     self._noteCreation(QContextMenuEvent, lambda: Rituals.call(
-        'ritual_ZN17QContextMenuEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN17QContextMenuEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(Reason, QPoint, QPoint)

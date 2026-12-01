@@ -27,7 +27,11 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
@@ -48,9 +52,9 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's
   Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker that has a
-  ritual and that Python can call so far, 2 names in all:
-  'setLayerFilterIds', 'setLayerIds'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's
+  ritual and that Python can call so far, 3 names in all:
+  'setLayerFilterIds', 'setLayerIds', 'collectHits'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
   Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker that Python can
   read are attributes, 5 in all: 'm_ray', 'm_objectPickersRequired',
   'm_layerFilterIds', 'm_layerIds', 'm_layerFilterMode'; see the section
@@ -75,11 +79,6 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker by it, and has
     no other use for it.
 
-  What has no ritual
-  ------------------
-
-  1 of the 9 functions Qt declares: 1 leans on 'Qt3DCore.
-
   What to expect
   --------------
 
@@ -97,9 +96,8 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker.
   - Each name of Qt's
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker that has no
-    cute function yet, 'collectHits', 'entities', 'entityToPriorityTable',
-    'hits', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    cute function yet, 'entities', 'entityToPriorityTable', 'hits', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,26 +506,44 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def collectHits(*__, **_) -> Never:
+  @overload(
+      WAIT['Qt3DRender.Render.NodeManagers'],
+      WAIT['Qt3DRender.Render.Entity'],
+  )
+  @overload(WAIT['Qt3DRender.Render.NodeManagers'], NoneType)
+  @overload(NoneType, WAIT['Qt3DRender.Render.Entity'])
+  @overload(NoneType, NoneType)
+  def collectHits(
+      self,
+      manager: Optional[Qt3DRender.Render.NodeManagers],
+      root: Optional[Qt3DRender.Render.Entity],
+  ) -> bool:
     """
-    Qt's 'bool
+    Calls Qt's 'bool
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::collectHits(
-    NodeManagers *manager, Entity *root)': leans on
-    'Qt3DCore::QHandle<Qt3DRender::Render::ObjectPicker>
-    Qt3DRender::Render::Entity::componentHandle<Qt3DRender::Render::
-    ObjectPicker>() const', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    NodeManagers *manager, Entity *root)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-hierarchicalentitypicker.html
+
+    Parameters
+    ----------
+
+    manager : Optional[Qt3DRender.Render.NodeManagers]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    root : Optional[Qt3DRender.Render.Entity]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.PickingUtils.HierarchicalEntityPicker.collectHit"
-        "s' has no cute function yet. Qt's 'bool "
-        "Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::collect"
-        "Hits(NodeManagers *manager, Entity *root)': leans on "
-        "'Qt3DCore::QHandle<Qt3DRender::Render::ObjectPicker> "
-        "Qt3DRender::Render::Entity::componentHandle<Qt3DRender::Render::Obj"
-        "ectPicker>() const', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  bool Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::
+    #      collectHits(NodeManagers *manager, Entity *root)
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPick'
+        'er11collectHitsEPNS0_12NodeManagersEPNS0_6EntityE',
+        self._addressOf(manager), self._addressOf(root),
+    )
 
   @staticmethod
   def entities(*__, **_) -> Never:

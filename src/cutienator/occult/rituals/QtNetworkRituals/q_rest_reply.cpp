@@ -50,10 +50,14 @@ QNetworkReply *ritual_ZNK10QRestReply12networkReplyEv(
 
 //  std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError *error)
 extern "C" Q_DECL_EXPORT
-std::optional<QJsonDocument> *ritual_ZN10QRestReply8readJsonEP15QJsonParseError(
+QJsonDocument *ritual_ZN10QRestReply8readJsonEP15QJsonParseError(
     QRestReply *self,
     QJsonParseError *error) {
-  return new std::optional<QJsonDocument>(self->readJson(error));
+  return [](std::optional<QJsonDocument> given) -> QJsonDocument * {
+    return given ? new QJsonDocument(std::move(*given)) : nullptr;
+  }(
+      self->readJson(
+          error));
 }
 
 //  QByteArray QRestReply::readBody()

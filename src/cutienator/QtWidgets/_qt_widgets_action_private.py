@@ -48,8 +48,9 @@ class QtWidgetsActionPrivate(QActionPrivate):
   -----------
 
   Every function of Qt's QtWidgetsActionPrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'q_func', 'destroy', 'menu',
-  'setMenu'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'q_func', 'destroy',
+  'contextMatcher', 'menu', 'setMenu'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +59,6 @@ class QtWidgetsActionPrivate(QActionPrivate):
     Python what 'QAction *QtWidgetsActionPrivate::q_func()' takes.
   - Qt's 'QtWidgetsActionPrivate::~QtWidgetsActionPrivate()': the destructor:
     Python never removes a C++ QtWidgetsActionPrivate.
-  - Qt's 'QShortcutMap::ContextMatcher
-    QtWidgetsActionPrivate::contextMatcher() const': gives a type Python has
-    no way to take yet.
 
   What to expect
   --------------
@@ -103,6 +101,27 @@ class QtWidgetsActionPrivate(QActionPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def contextMatcher(self) -> Optional[int]:
+    """
+    Calls Qt's 'QShortcutMap::ContextMatcher
+    QtWidgetsActionPrivate::contextMatcher() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwidgetsactionprivate.html#contextMatcher
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'bool (*)(QObject *, Qt::ShortcutContext)',
+      as a number; None when Qt gave back no address.
+    """
+    #  QShortcutMap::ContextMatcher QtWidgetsActionPrivate::contextMatcher()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK22QtWidgetsActionPrivate14contextMatcherEv',
+    )
 
   def menu(self) -> Optional[QObject]:
     """

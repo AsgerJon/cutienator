@@ -151,6 +151,13 @@ class QQmlInstantiator(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlInstantiator'
+  #  The signals Qt declares in QQmlInstantiator, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'delegateChanged', 'countChanged', 'objectChanged',
+      'activeChanged', 'asynchronousChanged', 'objectAdded', 'objectRemoved',
+      'delegateModelAccessChanged',
+  )
 
   #  Qt's QQmlInstantiator is built on more than one class. The part of a C++
   #  QQmlInstantiator that belongs to a class after the first begins

@@ -103,48 +103,80 @@ class QDeclarativePosition(QObject):
   - Qt's 'QDeclarativePosition::~QDeclarativePosition()': the destructor:
     Python never removes a C++ QDeclarativePosition.
   - Qt's 'QBindable<bool> QDeclarativePosition::bindableLatitudeValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool> QDeclarativePosition::bindableLongitudeValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool> QDeclarativePosition::bindableAltitudeValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativePosition::bindableCoordinate() const': gives a type Python
-    has no way to take yet.
+    QDeclarativePosition::bindableCoordinate() const': gives a binding of
+    Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QDateTime> QDeclarativePosition::bindableTimestamp()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<QDateTime>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<double> QDeclarativePosition::bindableSpeed() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<double>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool> QDeclarativePosition::bindableSpeedValid() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<qreal> QDeclarativePosition::bindableHorizontalAccuracy()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<qreal> QDeclarativePosition::binableVerticalAccuracy()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool>
     QDeclarativePosition::bindableHorizontalAccuracyValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool>
     QDeclarativePosition::bindableVerticalAccuracyValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool> QDeclarativePosition::bindableDirectionValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<double> QDeclarativePosition::bindableDirection() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<double>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool> QDeclarativePosition::bindableVerticalSpeedValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<double> QDeclarativePosition::bindableVerticalSpeed()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<double>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<double> QDeclarativePosition::bindableMagneticVariation()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<double>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool>
     QDeclarativePosition::bindableMagneticVariationValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<double> QDeclarativePosition::bindableDirectionAccuracy()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<double>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<bool>
     QDeclarativePosition::bindableDirectionAccuracyValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -1244,229 +1276,298 @@ class QDeclarativePosition(QObject):
   def binableVerticalAccuracy(*__, **_) -> Never:
     """
     Qt's 'QBindable<qreal> QDeclarativePosition::binableVerticalAccuracy()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.binableVerticalAccuracy' has no cute "
         "function yet. Qt's 'QBindable<qreal> "
         "QDeclarativePosition::binableVerticalAccuracy() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableAltitudeValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePosition::bindableAltitudeValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableAltitudeValid' has no cute function "
         "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableAltitudeValid() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePosition::bindableAltitudeValid() const': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableCoordinate(*__, **_) -> Never:
     """
     Qt's 'QBindable<QGeoCoordinate>
-    QDeclarativePosition::bindableCoordinate() const': gives a type Python
-    has no way to take yet.
+    QDeclarativePosition::bindableCoordinate() const': gives a binding of
+    Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableCoordinate' has no cute function "
         "yet. Qt's 'QBindable<QGeoCoordinate> "
-        "QDeclarativePosition::bindableCoordinate() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePosition::bindableCoordinate() const': gives a binding "
+        "of Qt's properties, 'QBindable<QGeoCoordinate>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableDirection(*__, **_) -> Never:
     """
     Qt's 'QBindable<double> QDeclarativePosition::bindableDirection() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<double>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableDirection' has no cute function yet. "
         "Qt's 'QBindable<double> QDeclarativePosition::bindableDirection() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<double>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableDirectionAccuracy(*__, **_) -> Never:
     """
     Qt's 'QBindable<double> QDeclarativePosition::bindableDirectionAccuracy()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<double>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableDirectionAccuracy' has no cute "
         "function yet. Qt's 'QBindable<double> "
         "QDeclarativePosition::bindableDirectionAccuracy() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<double>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableDirectionAccuracyValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
     QDeclarativePosition::bindableDirectionAccuracyValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableDirectionAccuracyValid' has no cute "
         "function yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableDirectionAccuracyValid() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableDirectionValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePosition::bindableDirectionValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableDirectionValid' has no cute function "
         "yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableDirectionValid() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableHorizontalAccuracy(*__, **_) -> Never:
     """
     Qt's 'QBindable<qreal> QDeclarativePosition::bindableHorizontalAccuracy()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableHorizontalAccuracy' has no cute "
         "function yet. Qt's 'QBindable<qreal> "
         "QDeclarativePosition::bindableHorizontalAccuracy() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<qreal>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableHorizontalAccuracyValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
     QDeclarativePosition::bindableHorizontalAccuracyValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableHorizontalAccuracyValid' has no cute "
         "function yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableHorizontalAccuracyValid() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableLatitudeValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePosition::bindableLatitudeValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableLatitudeValid' has no cute function "
         "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableLatitudeValid() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePosition::bindableLatitudeValid() const': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableLongitudeValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePosition::bindableLongitudeValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableLongitudeValid' has no cute function "
         "yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableLongitudeValid() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableMagneticVariation(*__, **_) -> Never:
     """
     Qt's 'QBindable<double> QDeclarativePosition::bindableMagneticVariation()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<double>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableMagneticVariation' has no cute "
         "function yet. Qt's 'QBindable<double> "
         "QDeclarativePosition::bindableMagneticVariation() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<double>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableMagneticVariationValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
     QDeclarativePosition::bindableMagneticVariationValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableMagneticVariationValid' has no cute "
         "function yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableMagneticVariationValid() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableSpeed(*__, **_) -> Never:
     """
     Qt's 'QBindable<double> QDeclarativePosition::bindableSpeed() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<double>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableSpeed' has no cute function yet. "
         "Qt's 'QBindable<double> QDeclarativePosition::bindableSpeed() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<double>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableSpeedValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePosition::bindableSpeedValid() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableSpeedValid' has no cute function "
         "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePosition::bindableSpeedValid() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePosition::bindableSpeedValid() const': gives a binding "
+        "of Qt's properties, 'QBindable<bool>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableTimestamp(*__, **_) -> Never:
     """
     Qt's 'QBindable<QDateTime> QDeclarativePosition::bindableTimestamp()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<QDateTime>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableTimestamp' has no cute function yet. "
         "Qt's 'QBindable<QDateTime> "
-        "QDeclarativePosition::bindableTimestamp() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePosition::bindableTimestamp() const': gives a binding "
+        "of Qt's properties, 'QBindable<QDateTime>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableVerticalAccuracyValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
     QDeclarativePosition::bindableVerticalAccuracyValid() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableVerticalAccuracyValid' has no cute "
         "function yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableVerticalAccuracyValid() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableVerticalSpeed(*__, **_) -> Never:
     """
     Qt's 'QBindable<double> QDeclarativePosition::bindableVerticalSpeed()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<double>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableVerticalSpeed' has no cute function "
         "yet. Qt's 'QBindable<double> "
-        "QDeclarativePosition::bindableVerticalSpeed() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePosition::bindableVerticalSpeed() const': gives a "
+        "binding of Qt's properties, 'QBindable<double>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableVerticalSpeedValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePosition::bindableVerticalSpeedValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePosition.bindableVerticalSpeedValid' has no cute "
         "function yet. Qt's 'QBindable<bool> "
         "QDeclarativePosition::bindableVerticalSpeedValid() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

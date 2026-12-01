@@ -5,6 +5,7 @@ take functions of a class of Qt over."""
 from __future__ import annotations
 
 import collections
+import re
 import textwrap
 from typing import TYPE_CHECKING
 
@@ -44,6 +45,10 @@ class CuteClassExpert(RitualExpert):
   #  The functions C++ looks up in the object that are Qt's own
   #  workings, and are never taken over.
   __qt_own_virtuals__ = ('metaObject', 'qt_metacast', 'qt_metacall')
+  #  What a class with no constructor taking nothing is made of where a
+  #  function of the C++ class of ours has nothing else to give; see
+  #  '_findMadeOfNothing'.
+  __made_of_nothing__ = {'QPartialOrdering': 'QPartialOrdering::Unordered'}
 
   #  Private Variables
   __has_cute_class__ = None  # type: Optional[bool]
@@ -111,12 +116,9 @@ class CuteClassExpert(RitualExpert):
       shape = self._planCallback(plan)
       if shape is None:
         continue
-      named = [a['written'] for a in plan['arguments']]
-      named.append(plan['giving']['written'])
-      if any(self._isHiddenType(typeName) for typeName in named):
-        #  A type Qt keeps for classes built on its class cannot be
-        #  named by a ritual, which stands outside every class.
-        continue
+      #  A type Qt keeps for classes built on its class, as the enum
+      #  'QAbstractSlider::SliderChange', is named like any other: the
+      #  rituals are compiled with '-fno-access-control'.
       #  Where Qt declares the function under an '#if', what is written
       #  for it here stands under the same: every '#if' around it in
       #  the class that declares it first and in the nearest one.
@@ -124,6 +126,17 @@ class CuteClassExpert(RitualExpert):
       for condition in ConditionExpert.findConditions(nearest['member']):
         if condition not in conditions:
           conditions = (*conditions, condition)
+      #  One function a class declares anew spelling a type another
+      #  way, as 'QPainter::PixmapFragmentHints' for
+      #  'QFlags<QPainter::PixmapFragmentHint>', or 'QIODevice::OpenMode'
+      #  for 'QIODeviceBase::OpenMode', is the one already found: C++
+      #  refuses a class overriding it twice. The types are compared
+      #  as the compiler reads them.
+      shape = dict(shape, same=(name, *(
+          generator._followAliases(CppText.stripReadOnly(a['plain']))
+          for a in plan['arguments']), 'const' in plan['words']))
+      if any(one['same'] == shape['same'] for one in found):
+        continue
       found.append(dict(
           plan, key=root['member']['mangledName'], owner=nearest['owner'],
           rootOwner=root['owner'], access=nearest['access'],
@@ -369,46 +382,6 @@ class CuteClassExpert(RitualExpert):
         cGives=cGives, gives=gives, given=given,
     )
 
-  def _isHiddenType(self, typeName: str) -> bool:
-    """Says whether a type is one Qt writes inside a class and keeps
-    for that class and the classes built on it, as the enum
-    'QAbstractSlider::SliderChange'."""
-    generator = self.getGenerator()
-    plain = typeName.replace('const ', '').replace('&', '')
-    plain = plain.replace('*', '').strip()
-    owner, _, own = plain.rpartition('::')
-    if not owner:
-      return False
-    try:
-      ownerKey = generator._keyOf(owner)
-    except LookupError:
-      #  Written in a namespace, as 'Qt::FocusPolicy', or in no class
-      #  the tree knows: nothing keeps it from being named.
-      return False
-    kept = generator.getDependencyTree().getKept('hidden types')
-    try:
-      return kept[(ownerKey, own)]
-    except KeyError:
-      hidden = self._findHiddenType(owner, own)
-      kept[(ownerKey, own)] = hidden
-      return hidden
-
-  def _findHiddenType(self, owner: str, own: str) -> bool:
-    """Does the looking for '_isHiddenType', which keeps the answer."""
-    try:
-      record = self.getGenerator()._readRecord(owner)
-    except (ValueError, LookupError):
-      #  Written in a namespace, as 'Qt::FocusPolicy', or in no class
-      #  the tree knows: nothing keeps it from being named.
-      return False
-    access = 'private' if record.get('tagUsed') == 'class' else 'public'
-    for member in record.get('inner', ()):
-      if member.get('kind') == 'AccessSpecDecl':
-        access = member['access']
-      elif member.get('name') == own and 'Decl' in member.get('kind', ''):
-        return access != 'public'
-    return False
-
   def writeCuteClass(self) -> str:
     """
     Gives the C++ text of the class of ours built on the class of Qt.
@@ -541,9 +514,31 @@ class CuteClassExpert(RitualExpert):
     elif not nothing:
       #  Qt has no function of its own here. Without an answer from
       #  Python, what the type is made of from nothing goes back.
-      lines.append('    return {};')
+      lines.append('    return %s;' % self._findMadeOfNothing(
+          giving['written']))
     lines.append('  }')
     return lines
+
+  def _findMadeOfNothing(self, written: str) -> str:
+    """
+    Gives what a function of the C++ class of ours giving a type gives
+    where Python answers nothing and Qt has no function of its own:
+    'nullptr' for an address; 'T()' for a type of one word, which also
+    makes a class whose constructor taking nothing is 'explicit', as
+    'QQmlJS::SourceLocation', where '{}' does not; what
+    '__made_of_nothing__' names for a class with no such constructor,
+    as 'QPartialOrdering'; '{}' for anything else.
+    """
+    given = written.strip()
+    if given.startswith('const ') and not given.endswith(('*', '&')):
+      given = given[6:].strip()
+    if given in self.__made_of_nothing__:
+      return self.__made_of_nothing__[given]
+    if given.endswith('*'):
+      return 'nullptr'
+    if re.fullmatch(r'[A-Za-z_][\w:]*(?:<[^&*]*>)?', given):
+      return '%s()' % given
+    return '{}'
 
   def planTake(self) -> Record:
     """Works out the ritual that hands a Python function over to an

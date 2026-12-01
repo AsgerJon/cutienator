@@ -15,9 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtMultimedia import QGStreamerVideoSource
@@ -47,7 +50,9 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
   Every function of Qt's QQuickGStreamerVideoSource that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'qmlIsActive', 'qmlSetActive', 'setQmlGstBinDescription'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickGStreamerVideoSource that Python can read are attributes, 1 in all:
+  'm_pendingProperties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +61,9 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
     of Qt's own inner workings.
   - Qt's 'int QQuickGStreamerVideoSource::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member std::optional<PendingProperties>
+    QQuickGStreamerVideoSource::m_pendingProperties': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -77,6 +85,216 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QQuickGStreamerVideoSource, each a class in
+  #  here as in C++.
+
+  class PendingProperties(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGStreamerVideoSource::PendingProperties: a
+    plain Python object standing in front of one C++
+    QQuickGStreamerVideoSource::PendingProperties.
+
+    C++ hands a QQuickGStreamerVideoSource::PendingProperties around as a
+    copy, so every C++ QQuickGStreamerVideoSource::PendingProperties behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGStreamerVideoSource::PendingProperties yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuickGStreamerVideoSource::PendingProperties that Python can read
+    are attributes, 1 in all: 'active'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQuickGStreamerVideoSource::PendingProperties::~PendingProperties()':
+      the destructor: Python removes its C++
+      QQuickGStreamerVideoSource::PendingProperties by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGStreamerVideoSource::PendingProperties is created at the
+      first use, not by 'QQuickGStreamerVideoSource::PendingProperties(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGStreamerVideoSource::PendingProperties back
+      gives a copy the ritual made for Python, in a new cute
+      QQuickGStreamerVideoSource::PendingProperties.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGStreamerVideoSource::PendingProperties'
+
+    #  Qt's '~QQuickGStreamerVideoSource::PendingProperties()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQuickGStreamerVideoSource::PendingProperties behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQuickGStreamerVideoSource::PendingProperties, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    active = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @active.GET
+    def _getActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickGStreamerVideoSource::PendingProperties::active'.
+      """
+      #  reads the data member bool
+      #      QQuickGStreamerVideoSource::PendingProperties::active
+      return self.uglySide.call(
+          'ritual_get_26QQuickGStreamerVideoSource17PendingProperties6activ'
+          'e',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @active.SET
+    def _setActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickGStreamerVideoSource::PendingProperties::active'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('active', value, bool)
+      #  writes the data member bool
+      #      QQuickGStreamerVideoSource::PendingProperties::active
+      self.uglySide.call(
+          'ritual_set_26QQuickGStreamerVideoSource17PendingProperties6activ'
+          'e',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PendingProperties:
+      """
+      Gives a new QQuickGStreamerVideoSource::PendingProperties made by Qt's
+      copy constructor: a C++ QQuickGStreamerVideoSource::PendingProperties
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QQuickGStreamerVideoSource.PendingProperties(self)
+
+    def __deepcopy__(self, memo: dict) -> PendingProperties:
+      """As '__copy__': C++ copies a QQuickGStreamerVideoSource::PendingProperties whole."""
+      return QQuickGStreamerVideoSource.PendingProperties(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGStreamerVideoSource::PendingProperties::PendingProperties()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgstreamervideosource-pendingproperties.html
+      """
+      #  QQuickGStreamerVideoSource::PendingProperties::PendingProperties()
+      self._noteCreation(
+          QQuickGStreamerVideoSource.PendingProperties, lambda: Rituals.call(
+              'ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickGStreamerVideoSource.PendingProperties,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGStreamerVideoSource::PendingProperties::PendingProperties(const
+      QQuickGStreamerVideoSource::PendingProperties &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgstreamervideosource-pendingproperties.html
+
+      Parameters
+      ----------
+
+      other : QQuickGStreamerVideoSource.PendingProperties
+        Passed on as a value: Qt reads the C++
+        QQuickGStreamerVideoSource::PendingProperties, which stays Python's
+        own.
+      """
+      #  QQuickGStreamerVideoSource::PendingProperties::
+      #      PendingProperties(const
+      #      QQuickGStreamerVideoSource::PendingProperties &other)
+      self._noteCreation(
+          QQuickGStreamerVideoSource.PendingProperties, lambda: Rituals.call(
+              'ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesC1ER'
+              'KS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,12 +357,34 @@ class QQuickGStreamerVideoSource(QGStreamerVideoSource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGStreamerVideoSource, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_pendingProperties = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pendingProperties.GET
+  def _getM_pendingProperties(self) -> Optional[PendingProperties]:
+    """
+    Reads Qt's data member
+    'std::optional<QQuickGStreamerVideoSource::PendingProperties>
+    QQuickGStreamerVideoSource::m_pendingProperties'.
+    """
+    #  reads the data member std::optional<PendingProperties>
+    #      QQuickGStreamerVideoSource::m_pendingProperties
+    address = self.uglySide.call(
+        'ritual_get_26QQuickGStreamerVideoSource19m_pendingProperties',
+    )
+    if address is None:
+      return None
+    return QQuickGStreamerVideoSource.PendingProperties._cuteOwning(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

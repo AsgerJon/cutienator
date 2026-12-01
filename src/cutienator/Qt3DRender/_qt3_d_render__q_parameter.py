@@ -137,6 +137,9 @@ class QParameter(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QParameter'
+  #  The signals Qt declares in Qt3DRender::QParameter, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('valueChanged', 'nameChanged')
 
   #  What C++ makes a Qt3DRender::QParameter of, unasked, where a
   #  Qt3DRender::QParameter is taken: the one argument of each constructor Qt

@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..QtGui import QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -103,6 +104,29 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
     'getDepthTexture', 'getRenderPassDescriptor', 'getRenderTarget', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSSGRhiRenderableTextureV2, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Dirty(CuteNum):
+    """
+    The enum 'QSSGRhiRenderableTextureV2::Dirty' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    ColorTextureDirty = Kee[int](1)
+    DepthStencilDirty = Kee[int](2)
+    DepthTextureDirty = Kee[int](4)
+
+  class Private(CuteNum, scoped=True):
+    """
+    The enum 'QSSGRhiRenderableTextureV2::Private' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Initialize = Kee[int](0)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

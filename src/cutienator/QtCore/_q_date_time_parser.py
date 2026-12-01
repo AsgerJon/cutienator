@@ -26,7 +26,7 @@ from ..occult import Rituals
 from . import QList, QMetaType, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QCalendar, QDate, QDateTime, QLocale, QString, QTime
   from . import QTimeZone
@@ -60,45 +60,30 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDateTimeParser that has a ritual and that Python
-  can call so far, 28 names in all: 'parse', 'fromString', 'parseFormat',
+  can call so far, 34 names in all: 'parse', 'fromString', 'parseFormat',
   'fieldInfo', 'setDefaultLocale', 'displayText', 'setCalendar',
-  'sectionMaxSize', 'sectionText', 'scanString', 'findMonth', 'findDay',
-  'potentialValue', 'baseDate', 'sectionSize', 'sectionPos', 'sectionNode',
-  'sectionType', 'getDigit', 'setDigit', 'absoluteMax', 'absoluteMin',
-  'skipToNextSection', 'stateName', 'getMinimum', 'getMaximum',
-  'cursorPosition', 'locale'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QDateTimeParser that Python can read
-  are attributes, 13 in all: 'currentSectionIndex', 'defaultCenturyStart',
-  'display', 'cachedDay', 'm_text', 'sectionNodes', 'separators',
-  'displayFormat', 'defaultLocale', 'parserType', 'fixday', 'context',
-  'calendar'; see the section 'NAMESPACE'.
+  'sectionMaxSize', 'sectionText', 'scanString', 'parseSection', 'findMonth',
+  'findDay', 'findUtcOffset', 'findTimeZoneName', 'findTimeZone', 'findAmPm',
+  'potentialValue', 'getAmPmText', 'baseDate', 'sectionSize', 'sectionPos',
+  'sectionNode', 'sectionType', 'getDigit', 'setDigit', 'absoluteMax',
+  'absoluteMin', 'skipToNextSection', 'stateName', 'getMinimum',
+  'getMaximum', 'cursorPosition', 'locale'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QDateTimeParser that Python
+  can read are attributes, 13 in all: 'currentSectionIndex',
+  'defaultCenturyStart', 'display', 'cachedDay', 'm_text', 'sectionNodes',
+  'separators', 'displayFormat', 'defaultLocale', 'parserType', 'fixday',
+  'context', 'calendar'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDateTimeParser::~QDateTimeParser()': the destructor: Python
     removes its C++ QDateTimeParser by it, and has no other use for it.
-  - Qt's 'ParsedSection QDateTimeParser::parseSection(const QDateTime
-    &currentValue, int sectionIndex, int offset) const': gives a type Python
-    has no way to take yet.
-  - Qt's 'ParsedSection QDateTimeParser::findUtcOffset(QStringView str, int
-    mode) const': gives a type Python has no way to take yet.
-  - Qt's 'ParsedSection QDateTimeParser::findTimeZoneName(QStringView str,
-    const QDateTime &when) const': gives a type Python has no way to take
-    yet.
-  - Qt's 'ParsedSection QDateTimeParser::findTimeZone(QStringView str, const
-    QDateTime &when, int maxVal, int minVal, int mode) const': gives a type
-    Python has no way to take yet.
-  - Qt's 'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int
-    *used) const': gives the enum 'QDateTimeParser::AmPmFinder', whose class
-    cannot be named here.
   - Qt's 'bool QDateTimeParser::potentialValue(const QString &str, int min,
     int max, int index, const QDateTime &currentValue, int insert) const':
     takes in Python what 'bool QDateTimeParser::potentialValue(QStringView
     str, int min, int max, int index, const QDateTime &currentValue, int
     insert) const' takes.
-  - Qt's 'QString QDateTimeParser::getAmPmText(AmPm ap, Case cs) const':
-    names the enum 'QDateTimeParser::Case', whose class cannot be named here.
   - Qt's 'bool QDateTimeParser::skipToNextSection(int section, const
     QDateTime &current, const QString &sectionText) const': takes in Python
     what 'bool QDateTimeParser::skipToNextSection(int section, const
@@ -116,10 +101,6 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDateTimeParser back gives a copy the ritual made for
     Python, in a new cute QDateTimeParser.
-  - Each name of Qt's QDateTimeParser that has no cute function yet,
-    'findAmPm', 'findTimeZone', 'findTimeZoneName', 'findUtcOffset',
-    'getAmPmText', 'parseSection', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDateTimeParser, each a class in here as in
@@ -132,6 +113,28 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
 
     AmText = Kee[int](0)
     PmText = Kee[int](1)
+
+  class AmPmFinder(CuteNum):
+    """
+    The enum 'QDateTimeParser::AmPmFinder' of Qt, with the 6 names Qt gives
+    in it.
+    """
+
+    Neither = Kee[int](-1)
+    AM = Kee[int](0)
+    PM = Kee[int](1)
+    PossibleAM = Kee[int](2)
+    PossiblePM = Kee[int](3)
+    PossibleBoth = Kee[int](4)
+
+  class Case(CuteNum):
+    """
+    The enum 'QDateTimeParser::Case' of Qt, with the 3 names Qt gives in it.
+    """
+
+    NativeCase = Kee[int](0)
+    LowerCase = Kee[int](1)
+    UpperCase = Kee[int](2)
 
   class Context(CuteNum):
     """
@@ -201,6 +204,232 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
 
   #  The classes Qt writes inside QDateTimeParser, each a class in here as in
   #  C++.
+
+  class ParsedSection(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QDateTimeParser::ParsedSection: a plain Python
+    object standing in front of one C++ QDateTimeParser::ParsedSection.
+
+    C++ hands a QDateTimeParser::ParsedSection around as a copy, so every C++
+    QDateTimeParser::ParsedSection behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QDateTimeParser::ParsedSection yet. It can be made
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QDateTimeParser::ParsedSection that Python can read are attributes, 3 in
+    all: 'value', 'used', 'zeroes'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QDateTimeParser::ParsedSection::ParsedSection(State ok, int val,
+      int read, int zs)': names the enum 'QDateTimeParser::State', whose
+      class cannot be named here.
+    - Qt's 'QDateTimeParser::ParsedSection::~ParsedSection()': the
+      destructor: Python removes its C++ QDateTimeParser::ParsedSection by
+      it, and has no other use for it.
+    - Qt's 'reads the data member State
+      QDateTimeParser::ParsedSection::state': gives the enum
+      'QDateTimeParser::State', whose class cannot be named here.
+
+    What to expect
+    --------------
+
+    - The C++ QDateTimeParser::ParsedSection is created at the first use, not
+      by 'QDateTimeParser::ParsedSection(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QDateTimeParser::ParsedSection back gives a copy
+      the ritual made for Python, in a new cute
+      QDateTimeParser::ParsedSection.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QDateTimeParser::ParsedSection'
+
+    #  Qt's '~QDateTimeParser::ParsedSection()'. Naming it makes this a value
+    #  class: Python owns every C++ QDateTimeParser::ParsedSection behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QDateTimeParser13ParsedSectionD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QDateTimeParser::ParsedSection, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    value = Field()
+    used = Field()
+    zeroes = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.GET
+    def _getValue(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::ParsedSection::value'.
+      """
+      #  reads the data member int QDateTimeParser::ParsedSection::value
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser13ParsedSection5value',
+      )
+
+    @used.GET
+    def _getUsed(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::ParsedSection::used'.
+      """
+      #  reads the data member int QDateTimeParser::ParsedSection::used
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser13ParsedSection4used',
+      )
+
+    @zeroes.GET
+    def _getZeroes(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::ParsedSection::zeroes'.
+      """
+      #  reads the data member int QDateTimeParser::ParsedSection::zeroes
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser13ParsedSection6zeroes',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDateTimeParser::ParsedSection::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('value', value, int)
+      #  writes the data member int QDateTimeParser::ParsedSection::value
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser13ParsedSection5value', value,
+      )
+
+    @used.SET
+    def _setUsed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDateTimeParser::ParsedSection::used'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('used', value, int)
+      #  writes the data member int QDateTimeParser::ParsedSection::used
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser13ParsedSection4used', value,
+      )
+
+    @zeroes.SET
+    def _setZeroes(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDateTimeParser::ParsedSection::zeroes'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('zeroes', value, int)
+      #  writes the data member int QDateTimeParser::ParsedSection::zeroes
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser13ParsedSection6zeroes', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ParsedSection:
+      """
+      Gives a new QDateTimeParser::ParsedSection made by Qt's copy
+      constructor: a C++ QDateTimeParser::ParsedSection of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDateTimeParser.ParsedSection(self)
+
+    def __deepcopy__(self, memo: dict) -> ParsedSection:
+      """As '__copy__': C++ copies a QDateTimeParser::ParsedSection whole."""
+      return QDateTimeParser.ParsedSection(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(self, other: QDateTimeParser.ParsedSection) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDateTimeParser::ParsedSection::ParsedSection(const
+      QDateTimeParser::ParsedSection &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdatetimeparser-parsedsection.html#ParsedSection
+
+      Parameters
+      ----------
+
+      other : QDateTimeParser.ParsedSection
+        Passed on as a value: Qt reads the C++
+        QDateTimeParser::ParsedSection, which stays Python's own.
+      """
+      #  QDateTimeParser::ParsedSection::ParsedSection(const
+      #      QDateTimeParser::ParsedSection &other)
+      self._noteCreation(QDateTimeParser.ParsedSection, lambda: Rituals.call(
+          'ritual_ZN15QDateTimeParser13ParsedSectionC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class SectionNode(CuteMixin, metaclass=MetaCute):
     """
@@ -1287,6 +1516,48 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     )
     return QDateTimeParser.StateNode._cuteOwning(address)
 
+  @overload(QDateTime, int, int)
+  def parseSection(
+      self,
+      currentValue: QDateTime,
+      sectionIndex: int,
+      offset: int,
+  ) -> ParsedSection:
+    """
+    Calls Qt's 'ParsedSection QDateTimeParser::parseSection(const QDateTime
+    &currentValue, int sectionIndex, int offset) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#parseSection
+
+    Parameters
+    ----------
+
+    currentValue : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    sectionIndex : int
+      Passed on as it is.
+
+    offset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    ParsedSection
+      A new cute QDateTimeParser::ParsedSection around the copy Qt gave back.
+      Python owns it.
+    """
+    #  ParsedSection QDateTimeParser::parseSection(const QDateTime
+    #      &currentValue, int sectionIndex, int offset) const
+    address = self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser12parseSectionERK9QDateTimeii',
+        self._valueOf(currentValue), sectionIndex, offset,
+    )
+    return QDateTimeParser.ParsedSection._cuteOwning(address)
+
   @overload(str, int, int, int)
   @overload(str, int, int, int, QString)
   @overload(str, int, int, int, NoneType)
@@ -1390,6 +1661,163 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     )
     return given, used.value
 
+  @overload(str, int)
+  def findUtcOffset(self, str: str, mode: int) -> ParsedSection:
+    """
+    Calls Qt's 'ParsedSection QDateTimeParser::findUtcOffset(QStringView str,
+    int mode) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#findUtcOffset
+
+    Parameters
+    ----------
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+
+    mode : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    ParsedSection
+      A new cute QDateTimeParser::ParsedSection around the copy Qt gave back.
+      Python owns it.
+    """
+    #  ParsedSection QDateTimeParser::findUtcOffset(QStringView str, int
+    #      mode) const
+    address = self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser13findUtcOffsetE11QStringViewi',
+        str, mode,
+    )
+    return QDateTimeParser.ParsedSection._cuteOwning(address)
+
+  @overload(str, QDateTime)
+  def findTimeZoneName(self, str: str, when: QDateTime) -> ParsedSection:
+    """
+    Calls Qt's 'ParsedSection QDateTimeParser::findTimeZoneName(QStringView
+    str, const QDateTime &when) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetimeparser.html#findTimeZoneName
+
+    Parameters
+    ----------
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+
+    when : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    ParsedSection
+      A new cute QDateTimeParser::ParsedSection around the copy Qt gave back.
+      Python owns it.
+    """
+    #  ParsedSection QDateTimeParser::findTimeZoneName(QStringView str, const
+    #      QDateTime &when) const
+    address = self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser16findTimeZoneNameE11QStringViewRK9QDat'
+        'eTime',
+        str, self._valueOf(when),
+    )
+    return QDateTimeParser.ParsedSection._cuteOwning(address)
+
+  @overload(str, QDateTime, int, int, int)
+  def findTimeZone(
+      self,
+      str: str,
+      when: QDateTime,
+      maxVal: int,
+      minVal: int,
+      mode: int,
+  ) -> ParsedSection:
+    """
+    Calls Qt's 'ParsedSection QDateTimeParser::findTimeZone(QStringView str,
+    const QDateTime &when, int maxVal, int minVal, int mode) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#findTimeZone
+
+    Parameters
+    ----------
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+
+    when : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    maxVal : int
+      Passed on as it is.
+
+    minVal : int
+      Passed on as it is.
+
+    mode : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    ParsedSection
+      A new cute QDateTimeParser::ParsedSection around the copy Qt gave back.
+      Python owns it.
+    """
+    #  ParsedSection QDateTimeParser::findTimeZone(QStringView str, const
+    #      QDateTime &when, int maxVal, int minVal, int mode) const
+    address = self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser12findTimeZoneE11QStringViewRK9QDateTim'
+        'eiii',
+        str, self._valueOf(when), maxVal, minVal, mode,
+    )
+    return QDateTimeParser.ParsedSection._cuteOwning(address)
+
+  @overload(str, int)
+  def findAmPm(self, str: str, index: int) -> Tuple[AmPmFinder, str, int]:
+    """
+    Calls Qt's 'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index,
+    int *used) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#findAmPm
+
+    Parameters
+    ----------
+
+    str : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[AmPmFinder, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'AmPmFinder(number)'
+      gives. Then what Qt left in 'str' and 'used'.
+    """
+    #  AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int
+    #      *used) const
+    str = Rituals.holdText(str)
+    used = ctypes.c_int()
+    given = QDateTimeParser.AmPmFinder(self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser8findAmPmER7QStringiPi',
+        str, index, ctypes.addressof(used),
+    ))
+    return given, Rituals.releaseText(str), used.value
+
   @overload(str, int, int, int, QDateTime, int)
   def potentialValue(
       self,
@@ -1437,6 +1865,36 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QDateTimeParser14potentialValueE11QStringViewiiiRK9QDa'
         'teTimei',
         str, min, max, index, self._valueOf(currentValue), insert,
+    )
+
+  @overload(AmPm, Case)
+  def getAmPmText(self, ap: AmPm, cs: Case) -> str:
+    """
+    Calls Qt's 'QString QDateTimeParser::getAmPmText(AmPm ap, Case cs)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#getAmPmText
+
+    Parameters
+    ----------
+
+    ap : AmPm
+      Passed on as its number.
+
+    cs : Case
+      Passed on as its number.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QDateTimeParser::getAmPmText(AmPm ap, Case cs) const
+    return self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser11getAmPmTextENS_4AmPmENS_4CaseE',
+        ap.value, cs.value,
     )
 
   @overload(QTimeZone)
@@ -2206,78 +2664,3 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QDateTimeParser11parseFormatE11QStringView',
         format,
     )
-
-  @staticmethod
-  def findAmPm(*__, **_) -> Never:
-    """
-    Qt's 'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int
-    *used) const': gives the enum 'QDateTimeParser::AmPmFinder', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.findAmPm' has no cute function yet. Qt's "
-        "'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int "
-        "*used) const': gives the enum 'QDateTimeParser::AmPmFinder', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def findTimeZone(*__, **_) -> Never:
-    """
-    Qt's 'ParsedSection QDateTimeParser::findTimeZone(QStringView str, const
-    QDateTime &when, int maxVal, int minVal, int mode) const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.findTimeZone' has no cute function yet. Qt's "
-        "'ParsedSection QDateTimeParser::findTimeZone(QStringView str, "
-        "const QDateTime &when, int maxVal, int minVal, int mode) const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def findTimeZoneName(*__, **_) -> Never:
-    """
-    Qt's 'ParsedSection QDateTimeParser::findTimeZoneName(QStringView str,
-    const QDateTime &when) const': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.findTimeZoneName' has no cute function yet. Qt's "
-        "'ParsedSection QDateTimeParser::findTimeZoneName(QStringView str, "
-        "const QDateTime &when) const': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def findUtcOffset(*__, **_) -> Never:
-    """
-    Qt's 'ParsedSection QDateTimeParser::findUtcOffset(QStringView str, int
-    mode) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.findUtcOffset' has no cute function yet. Qt's "
-        "'ParsedSection QDateTimeParser::findUtcOffset(QStringView str, int "
-        "mode) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getAmPmText(*__, **_) -> Never:
-    """
-    Qt's 'QString QDateTimeParser::getAmPmText(AmPm ap, Case cs) const':
-    names the enum 'QDateTimeParser::Case', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.getAmPmText' has no cute function yet. Qt's "
-        "'QString QDateTimeParser::getAmPmText(AmPm ap, Case cs) const': "
-        "names the enum 'QDateTimeParser::Case', whose class cannot be "
-        "named here.")
-
-  @staticmethod
-  def parseSection(*__, **_) -> Never:
-    """
-    Qt's 'ParsedSection QDateTimeParser::parseSection(const QDateTime
-    &currentValue, int sectionIndex, int offset) const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.parseSection' has no cute function yet. Qt's "
-        "'ParsedSection QDateTimeParser::parseSection(const QDateTime "
-        "&currentValue, int sectionIndex, int offset) const': gives a type "
-        "Python has no way to take yet.")

@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtGui import QMatrix4x4
 else:
@@ -44,15 +44,13 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGTransform that has a ritual and that Python can
-  call so far, 6 names in all: 'setMatrix', 'matrix', 'isIdentity', '__eq__',
-  '__ne__', 'compareTo'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  call so far, 7 names in all: 'setMatrix', 'matrix', 'isIdentity', '__eq__',
+  '__ne__', 'compareTo', 'invertedData'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const float *QSGTransform::invertedData() const': gives 'float',
-    which has no cute class yet.
   - Qt's 'QSGTransform::~QSGTransform()': the destructor: Python removes its
     C++ QSGTransform by it, and has no other use for it.
 
@@ -68,9 +66,6 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSGTransform back gives a copy the ritual made for
     Python, in a new cute QSGTransform.
-  - Each name of Qt's QSGTransform that has no cute function yet,
-    'invertedData', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +141,22 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK12QSGTransform9compareToERKS_', self._valueOf(other),
     )
+
+  def invertedData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const float *QSGTransform::invertedData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtransform.html#invertedData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const float *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const float *QSGTransform::invertedData() const
+    return self.uglySide.call('ritual_ZNK12QSGTransform12invertedDataEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,14 +355,3 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def invertedData(*__, **_) -> Never:
-    """
-    Qt's 'const float *QSGTransform::invertedData() const': gives 'float',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGTransform.invertedData' has no cute function yet. Qt's 'const "
-        "float *QSGTransform::invertedData() const': gives 'float', which "
-        "has no cute class yet.")

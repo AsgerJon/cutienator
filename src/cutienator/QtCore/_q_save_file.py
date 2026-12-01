@@ -16,7 +16,7 @@ from ..occult import Rituals
 from . import QFileDevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaObject, QSaveFilePrivate
 
@@ -37,10 +37,10 @@ class QSaveFile(QFileDevice):
   -----------
 
   Every function of Qt's QSaveFile that has a ritual and that Python can call
-  so far, 12 names in all: 'metaObject', 'tr', 'd_func', 'fileName',
+  so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'fileName',
   'setFileName', 'open', 'commit', 'cancelWriting', 'setDirectWriteFallback',
-  'directWriteFallback', 'writeData', 'close'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'directWriteFallback', 'filesystemFileName', 'writeData', 'close'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +53,6 @@ class QSaveFile(QFileDevice):
     what 'QSaveFilePrivate *QSaveFile::d_func()' takes.
   - Qt's 'QSaveFile::~QSaveFile()': the destructor: Python never removes a
     C++ QSaveFile.
-  - Qt's 'std::filesystem::path QSaveFile::filesystemFileName() const': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -74,9 +72,6 @@ class QSaveFile(QFileDevice):
   - Qt tells when it has removed the C++ QSaveFile. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSaveFile that has no cute function yet,
-    'filesystemFileName', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +189,23 @@ class QSaveFile(QFileDevice):
     """
     #  bool QSaveFile::directWriteFallback() const
     return self.uglySide.call('ritual_ZNK9QSaveFile19directWriteFallbackEv')
+
+  def filesystemFileName(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QSaveFile::filesystemFileName() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsavefile.html#filesystemFileName
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QSaveFile::filesystemFileName() const
+    return self.uglySide.call(
+        'ritual_ZNK9QSaveFile18filesystemFileNameB5cxx11Ev',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,14 +415,3 @@ class QSaveFile(QFileDevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSaveFile5closeEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def filesystemFileName(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QSaveFile::filesystemFileName() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSaveFile.filesystemFileName' has no cute function yet. Qt's "
-        "'std::filesystem::path QSaveFile::filesystemFileName() const': "
-        "gives a type Python has no way to take yet.")

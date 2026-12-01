@@ -16,11 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtGui import QIcon, QPalette
 from . import QQC2
-from ..QtWidgets import QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -42,21 +41,25 @@ else:
 NoneType = type(None)
 
 
-class QMacStyle(CuteMixin, metaclass=MetaCute):
+class QMacStyle(QQC2.QCommonStyle):
   """
   The cute side of Qt's QQC2::QMacStyle: a plain Python object standing in
   front of one C++ QQC2::QMacStyle.
+
+  It is built on the cute 'QQC2::QCommonStyle', as Qt's QQC2::QMacStyle is
+  built on Qt's QQC2::QCommonStyle, and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQC2::QMacStyle that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'drawPrimitive',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'drawPrimitive',
   'drawControl', 'drawComplexControl', 'subElementRect', 'subControlRect',
   'hitTestComplexControl', 'sizeFromContents', 'font', 'ninePatchMargins',
   'pixelMetric', 'styleHint', 'standardPixmap', 'generatedIconPixmap',
-  'drawItemText', 'standardIcon', 'handleThemeChange'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'drawItemText', 'standardIcon', 'handleThemeChange', 'd_func'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +68,8 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QQC2::QMacStyle::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QMacStylePrivate *QQC2::QMacStyle::d_func()': gives
-    'QMacStylePrivate', which has no cute class yet.
-  - Qt's 'const QMacStylePrivate *QQC2::QMacStyle::d_func() const': gives
-    'QMacStylePrivate', which has no cute class yet.
+  - Qt's 'const QMacStylePrivate *QQC2::QMacStyle::d_func() const': takes in
+    Python what 'QMacStylePrivate *QQC2::QMacStyle::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -155,156 +156,6 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQC2_QMacStyle'
 
-  #  The functions Qt calls itself that QQC2::QMacStyle is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'drawPrimitive': (
-          ('_ZNK4QQC29QMacStyle13drawPrimitiveENS_6QStyle16PrimitiveElement'
-           'EPKNS_12QStyleOptionEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.PrimitiveElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'drawControl': (
-          ('_ZNK4QQC29QMacStyle11drawControlENS_6QStyle14ControlElementEPKN'
-           'S_12QStyleOptionEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ControlElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'drawComplexControl': (
-          ('_ZNK4QQC29QMacStyle18drawComplexControlENS_6QStyle14ComplexCont'
-           'rolEPKNS_19QStyleOptionComplexEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'subElementRect': (
-          ('_ZNK4QQC29QMacStyle14subElementRectENS_6QStyle10SubElementEPKNS'
-           '_12QStyleOptionE',
-           ('address', 'value', 'QtCore:QRect'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.SubElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'subControlRect': (
-          ('_ZNK4QQC29QMacStyle14subControlRectENS_6QStyle14ComplexControlE'
-           'PKNS_19QStyleOptionComplexENS1_10SubControlE',
-           ('address', 'value', 'QtCore:QRect'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('int', 'enum', 'QtWidgets:QStyle.SubControl'),
-           )),
-      ),
-      'hitTestComplexControl': (
-          ('_ZNK4QQC29QMacStyle21hitTestComplexControlENS_6QStyle14ComplexC'
-           'ontrolEPKNS_19QStyleOptionComplexERK6QPoint',
-           ('int', 'enum', 'QtWidgets:QStyle.SubControl'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('address', 'value', 'QtCore:QPoint'),
-           )),
-      ),
-      'sizeFromContents': (
-          ('_ZNK4QQC29QMacStyle16sizeFromContentsENS_6QStyle12ContentsTypeE'
-           'PKNS_12QStyleOptionERK5QSize',
-           ('address', 'value', 'QtCore:QSize'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ContentsType'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'value', 'QtCore:QSize'),
-           )),
-      ),
-      'font': (
-          ('_ZNK4QQC29QMacStyle4fontENS_6QStyle14ControlElementE6QFlagsINS1'
-           '_9StateFlagEE',
-           ('address', 'value', 'QtGui:QFont'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ControlElement'),
-               ('int', 'flags', 'QtQuickNativeStyle:QQC2.QStyle.StateFlag'),
-           )),
-      ),
-      'ninePatchMargins': (
-          ('_ZNK4QQC29QMacStyle16ninePatchMarginsENS_6QStyle14ComplexContro'
-           'lEPKNS_19QStyleOptionComplexERK5QSize',
-           ('address', 'value', 'QtCore:QMargins'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('address', 'value', 'QtCore:QSize'),
-           )),
-      ),
-      'pixelMetric': (
-          ('_ZNK4QQC29QMacStyle11pixelMetricENS_6QStyle11PixelMetricEPKNS_1'
-           '2QStyleOptionE',
-           ('int', 'number', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.PixelMetric'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'styleHint': (
-          ('_ZNK4QQC29QMacStyle9styleHintENS_6QStyle9StyleHintEPKNS_12QStyl'
-           'eOptionEPNS_16QStyleHintReturnE',
-           ('int', 'number', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StyleHint'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleHintReturn'),
-           )),
-      ),
-      'standardPixmap': (
-          ('_ZNK4QQC29QMacStyle14standardPixmapENS_6QStyle14StandardPixmapE'
-           'PKNS_12QStyleOptionE',
-           ('address', 'value', 'QtGui:QPixmap'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StandardPixmap'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'standardIcon': (
-          ('_ZNK4QQC29QMacStyle12standardIconENS_6QStyle14StandardPixmapEPK'
-           'NS_12QStyleOptionE',
-           ('address', 'value', 'QtGui:QIcon'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StandardPixmap'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'handleThemeChange': (
-          ('_ZN4QQC29QMacStyle17handleThemeChangeEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-  }
-
   #  Fallback Variables
 
   #  Private Variables
@@ -335,11 +186,11 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @overload(QStyle.SubElement, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.SubElement, NoneType)
+  @overload(QQC2.QStyle.SubElement, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.SubElement, NoneType)
   def subElementRect(
       self,
-      r: QStyle.SubElement,
+      r: QQC2.QStyle.SubElement,
       opt: Optional[QQC2.QStyleOption],
   ) -> QRect:
     """
@@ -351,7 +202,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    r : QStyle.SubElement
+    r : QQC2.QStyle.SubElement
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -378,15 +229,15 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     return QRect._cuteOwning(address)
 
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'],
-      QStyle.SubControl,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'],
+      QQC2.QStyle.SubControl,
   )
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QQC2.QStyle.SubControl)
   def subControlRect(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       opt: Optional[QQC2.QStyleOptionComplex],
-      sc: QStyle.SubControl,
+      sc: QQC2.QStyle.SubControl,
   ) -> QRect:
     """
     Calls Qt's 'QRect QQC2::QMacStyle::subControlRect(ComplexControl cc,
@@ -397,14 +248,14 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOptionComplex]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    sc : QStyle.SubControl
+    sc : QQC2.QStyle.SubControl
       Passed on as its number.
 
     Returns
@@ -428,14 +279,16 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
-  @overload(QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPoint)
-  @overload(QStyle.ComplexControl, NoneType, QPoint)
+  @overload(
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPoint,
+  )
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QPoint)
   def hitTestComplexControl(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       opt: Optional[QQC2.QStyleOptionComplex],
       pt: QPoint,
-  ) -> QStyle.SubControl:
+  ) -> QQC2.QStyle.SubControl:
     """
     Calls Qt's 'SubControl
     QQC2::QMacStyle::hitTestComplexControl(ComplexControl cc, const
@@ -447,7 +300,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOptionComplex]
@@ -461,10 +314,10 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    QStyle.SubControl
+    QQC2.QStyle.SubControl
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
-      'QStyle.SubControl(number)' gives.
+      'QQC2.QStyle.SubControl(number)' gives.
     """
     #  SubControl QQC2::QMacStyle::hitTestComplexControl(ComplexControl cc,
     #      const QStyleOptionComplex *opt, const QPoint &pt) const
@@ -475,15 +328,15 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK4QQC29QMacStyle21hitTestComplexControlENS_6QStyle1'
           '4ComplexControlEPKNS_19QStyleOptionComplexERK6QPoint')
-    return QStyle.SubControl(self.uglySide.call(
+    return QQC2.QStyle.SubControl(self.uglySide.call(
         ritual, cc.value, self._addressOf(opt), self._valueOf(pt),
     ))
 
-  @overload(QStyle.ContentsType, WAIT['QQC2.QStyleOption'], QSize)
-  @overload(QStyle.ContentsType, NoneType, QSize)
+  @overload(QQC2.QStyle.ContentsType, WAIT['QQC2.QStyleOption'], QSize)
+  @overload(QQC2.QStyle.ContentsType, NoneType, QSize)
   def sizeFromContents(
       self,
-      ct: QStyle.ContentsType,
+      ct: QQC2.QStyle.ContentsType,
       opt: Optional[QQC2.QStyleOption],
       contentsSize: QSize,
   ) -> QSize:
@@ -497,7 +350,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ct : QStyle.ContentsType
+    ct : QQC2.QStyle.ContentsType
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -528,10 +381,10 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
-  @overload(QStyle.ControlElement, QQC2.QStyle.State)
+  @overload(QQC2.QStyle.ControlElement, QQC2.QStyle.State)
   def font(
       self,
-      element: QStyle.ControlElement,
+      element: QQC2.QStyle.ControlElement,
       state: QQC2.QStyle.State,
   ) -> QFont:
     """
@@ -543,7 +396,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    element : QStyle.ControlElement
+    element : QQC2.QStyle.ControlElement
       Passed on as its number.
 
     state : QQC2.QStyle.State
@@ -568,11 +421,13 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
-  @overload(QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QSize)
-  @overload(QStyle.ComplexControl, NoneType, QSize)
+  @overload(
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QSize,
+  )
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QSize)
   def ninePatchMargins(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       opt: Optional[QQC2.QStyleOptionComplex],
       imageSize: QSize,
   ) -> QMargins:
@@ -586,7 +441,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOptionComplex]
@@ -617,12 +472,12 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMargins
     return QMargins._cuteOwning(address)
 
-  @overload(QStyle.PixelMetric)
-  @overload(QStyle.PixelMetric, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.PixelMetric, NoneType)
+  @overload(QQC2.QStyle.PixelMetric)
+  @overload(QQC2.QStyle.PixelMetric, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.PixelMetric, NoneType)
   def pixelMetric(
       self,
-      pm: QStyle.PixelMetric,
+      pm: QQC2.QStyle.PixelMetric,
       opt: Optional[QQC2.QStyleOption] = None,
   ) -> int:
     """
@@ -634,7 +489,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pm : QStyle.PixelMetric
+    pm : QQC2.QStyle.PixelMetric
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -652,19 +507,19 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
           'icEPKNS_12QStyleOptionE')
     return self.uglySide.call(ritual, pm.value, self._addressOf(opt))
 
-  @overload(QStyle.StyleHint)
-  @overload(QStyle.StyleHint, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StyleHint, NoneType)
+  @overload(QQC2.QStyle.StyleHint)
+  @overload(QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StyleHint, NoneType)
   @overload(
-      QStyle.StyleHint, WAIT['QQC2.QStyleOption'],
+      QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'],
       WAIT['QQC2.QStyleHintReturn'],
   )
-  @overload(QStyle.StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
-  @overload(QStyle.StyleHint, NoneType, NoneType)
+  @overload(QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
+  @overload(QQC2.QStyle.StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
+  @overload(QQC2.QStyle.StyleHint, NoneType, NoneType)
   def styleHint(
       self,
-      sh: QStyle.StyleHint,
+      sh: QQC2.QStyle.StyleHint,
       opt: Optional[QQC2.QStyleOption] = None,
       shret: Optional[QQC2.QStyleHintReturn] = None,
   ) -> int:
@@ -677,7 +532,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    sh : QStyle.StyleHint
+    sh : QQC2.QStyle.StyleHint
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -701,11 +556,11 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
         ritual, sh.value, self._addressOf(opt), self._addressOf(shret),
     )
 
-  @overload(QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StandardPixmap, NoneType)
+  @overload(QQC2.QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StandardPixmap, NoneType)
   def standardPixmap(
       self,
-      sp: QStyle.StandardPixmap,
+      sp: QQC2.QStyle.StandardPixmap,
       opt: Optional[QQC2.QStyleOption],
   ) -> QPixmap:
     """
@@ -717,7 +572,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    sp : QStyle.StandardPixmap
+    sp : QQC2.QStyle.StandardPixmap
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -793,12 +648,12 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
-  @overload(QStyle.StandardPixmap)
-  @overload(QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StandardPixmap, NoneType)
+  @overload(QQC2.QStyle.StandardPixmap)
+  @overload(QQC2.QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StandardPixmap, NoneType)
   def standardIcon(
       self,
-      standardIcon: QStyle.StandardPixmap,
+      standardIcon: QQC2.QStyle.StandardPixmap,
       opt: Optional[QQC2.QStyleOption] = None,
   ) -> QIcon:
     """
@@ -810,7 +665,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    standardIcon : QStyle.StandardPixmap
+    standardIcon : QQC2.QStyle.StandardPixmap
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -893,13 +748,17 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], QPainter)
-  @overload(QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType)
+  @overload(
+      QQC2.QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], QPainter,
+  )
+  @overload(
+      QQC2.QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType,
+  )
+  @overload(QQC2.QStyle.PrimitiveElement, NoneType, QPainter)
+  @overload(QQC2.QStyle.PrimitiveElement, NoneType, NoneType)
   def drawPrimitive(
       self,
-      pe: QStyle.PrimitiveElement,
+      pe: QQC2.QStyle.PrimitiveElement,
       opt: Optional[QQC2.QStyleOption],
       p: Optional[QPainter],
   ) -> None:
@@ -912,7 +771,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pe : QStyle.PrimitiveElement
+    pe : QQC2.QStyle.PrimitiveElement
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -936,13 +795,13 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
         ritual, pe.value, self._addressOf(opt), self._addressOf(p),
     )
 
-  @overload(QStyle.ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
-  @overload(QStyle.ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.ControlElement, NoneType, QPainter)
-  @overload(QStyle.ControlElement, NoneType, NoneType)
+  @overload(QQC2.QStyle.ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
+  @overload(QQC2.QStyle.ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
+  @overload(QQC2.QStyle.ControlElement, NoneType, QPainter)
+  @overload(QQC2.QStyle.ControlElement, NoneType, NoneType)
   def drawControl(
       self,
-      element: QStyle.ControlElement,
+      element: QQC2.QStyle.ControlElement,
       opt: Optional[QQC2.QStyleOption],
       p: Optional[QPainter],
   ) -> None:
@@ -955,7 +814,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    element : QStyle.ControlElement
+    element : QQC2.QStyle.ControlElement
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOption]
@@ -980,16 +839,16 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter,
   )
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType,
   )
-  @overload(QStyle.ComplexControl, NoneType, QPainter)
-  @overload(QStyle.ComplexControl, NoneType, NoneType)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QPainter)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, NoneType)
   def drawComplexControl(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       opt: Optional[QQC2.QStyleOptionComplex],
       p: Optional[QPainter],
   ) -> None:
@@ -1003,7 +862,7 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     opt : Optional[QQC2.QStyleOptionComplex]
@@ -1103,6 +962,22 @@ class QMacStyle(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN4QQC29QMacStyle17handleThemeChangeEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMacStylePrivate *QQC2::QMacStyle::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqc2-qmacstyle.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMacStylePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QMacStylePrivate *QQC2::QMacStyle::d_func()
+    return self.uglySide.call('ritual_ZN4QQC29QMacStyle6d_funcEv')
 
   @staticmethod
   def create(*__, **_) -> Never:

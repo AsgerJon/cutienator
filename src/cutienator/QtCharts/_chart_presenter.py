@@ -103,8 +103,6 @@ class ChartPresenter(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'ChartPresenter::~ChartPresenter()': the destructor: Python never
     removes a C++ ChartPresenter.
-  - Qt's 'QString ChartPresenter::numberToString(double value, char f, int
-    prec)': takes a single letter as C has it.
 
   What has no ritual
   ------------------
@@ -322,6 +320,9 @@ class ChartPresenter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartPresenter'
+  #  The signals Qt declares in ChartPresenter, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('plotAreaChanged',)
 
   #  A C++ ChartPresenter Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1897,6 +1898,40 @@ class ChartPresenter(QObject):
     #  QChart *ChartPresenter::chart()
     address = self.uglySide.call('ritual_ZN14ChartPresenter5chartEv')
     return QChart._cuteAt(address)
+
+  @overload(float, str)
+  @overload(float, str, int)
+  def numberToString(self, value: float, f: str, prec: int = 6) -> str:
+    """
+    Calls Qt's 'QString ChartPresenter::numberToString(double value, char f,
+    int prec)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartpresenter.html#numberToString
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    f : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    prec : int
+      Passed on as it is. May be left out, as in Qt: it is then 6.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString ChartPresenter::numberToString(double value, char f, int prec)
+    return self.uglySide.call(
+        'ritual_ZN14ChartPresenter14numberToStringEdci',
+        value, f.encode('latin-1'), prec,
+    )
 
   @overload(int)
   def numberToString(self, value: int) -> str:

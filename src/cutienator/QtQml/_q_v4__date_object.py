@@ -48,17 +48,18 @@ class DateObject(QV4.ReferenceObject):
   -----------
 
   Every function of Qt's QV4::DateObject that has a ritual and that Python
-  can call so far, 8 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultPrototype', 'date', 'toQDateTime', 'dateTimeToDate',
-  'timestampToDateTime'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  can call so far, 11 names in all: '__dataTest', 'd_unchecked', 'd',
+  'defaultPrototype', 'setDate', 'date', 'toQDateTime', 'toString',
+  'dateTimeToDate', 'timestampToDateTime', 'componentsToTimestamp'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has no ritual
   ------------------
 
-  11 of the 19 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 forbidden;
-  2 leans on 'QV4; 1 not a gap.
+  8 of the 19 functions Qt declares: 3 forbidden; 3 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file; 1
+  not a gap; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -72,9 +73,8 @@ class DateObject(QV4.ReferenceObject):
     is as in C++.
   - Python never removes the C++ QV4::DateObject.
   - Each name of Qt's QV4::DateObject that has no cute function yet,
-    'componentsToTimestamp', 'dateTimeToNumber', 'dateTimeToString',
-    'setDate', 'stringToDateTime', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'dateTimeToNumber', 'dateTimeToString', 'stringToDateTime', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +181,67 @@ class DateObject(QV4.ReferenceObject):
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
+  @staticmethod
+  @overload(
+      float, float, float, float, float, float, float,
+      WAIT['QV4.ExecutionEngine'],
+  )
+  @overload(float, float, float, float, float, float, float, NoneType)
+  def componentsToTimestamp(
+      year: float,
+      month: float,
+      day: float,
+      hours: float,
+      mins: float,
+      secs: float,
+      ms: float,
+      v4: Optional[QV4.ExecutionEngine],
+  ) -> float:
+    """
+    Calls Qt's 'double QV4::DateObject::componentsToTimestamp(double year,
+    double month, double day, double hours, double mins, double secs, double
+    ms, ExecutionEngine *v4)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-dateobject.html#componentsToTimestamp
+
+    Parameters
+    ----------
+
+    year : float
+      Passed on as it is.
+
+    month : float
+      Passed on as it is.
+
+    day : float
+      Passed on as it is.
+
+    hours : float
+      Passed on as it is.
+
+    mins : float
+      Passed on as it is.
+
+    secs : float
+      Passed on as it is.
+
+    ms : float
+      Passed on as it is.
+
+    v4 : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  double QV4::DateObject::componentsToTimestamp(double year, double
+    #      month, double day, double hours, double mins, double secs, double
+    #      ms, ExecutionEngine *v4)
+    return Rituals.call(
+        'ritual_ZN3QV410DateObject21componentsToTimestampEdddddddPNS_15Exec'
+        'utionEngineE',
+        year, month, day, hours, mins, secs, ms, CuteMixin._addressOf(v4),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,9 +322,40 @@ class DateObject(QV4.ReferenceObject):
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
+  def toString(self) -> str:
+    """
+    Calls Qt's 'QString QV4::DateObject::toString() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-dateobject.html#toString
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QV4::DateObject::toString() const
+    return self.uglySide.call('ritual_ZNK3QV410DateObject8toStringEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(float)
+  def setDate(self, date: float) -> None:
+    """
+    Calls Qt's 'void QV4::DateObject::setDate(double date)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-dateobject.html#setDate
+
+    Parameters
+    ----------
+
+    date : float
+      Passed on as it is.
+    """
+    #  void QV4::DateObject::setDate(double date)
+    self.uglySide.call('ritual_ZN3QV410DateObject7setDateEd', date)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,23 +399,6 @@ class DateObject(QV4.ReferenceObject):
     self.uglySide.call('ritual_ZN3QV410DateObject10__dataTestEv')
 
   @staticmethod
-  def componentsToTimestamp(*__, **_) -> Never:
-    """
-    Qt's 'double QV4::DateObject::componentsToTimestamp(double year, double
-    month, double day, double hours, double mins, double secs, double ms,
-    ExecutionEngine *v4)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'MakeTime'.
-    """
-    raise NotImplementedError(
-        "'QV4.DateObject.componentsToTimestamp' has no cute function yet. "
-        "Qt's 'double QV4::DateObject::componentsToTimestamp(double year, "
-        "double month, double day, double hours, double mins, double secs, "
-        "double ms, ExecutionEngine *v4)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'MakeTime'.")
-
-  @staticmethod
   def dateTimeToNumber(*__, **_) -> Never:
     """
     Qt's 'double QV4::DateObject::dateTimeToNumber(const QDateTime
@@ -352,19 +427,6 @@ class DateObject(QV4.ReferenceObject):
         "&dateTime, ExecutionEngine *engine)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
         "file: use of undeclared identifier 'TimeClip'.")
-
-  @staticmethod
-  def setDate(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::DateObject::setDate(double date)': leans on
-    'QV4::Date::encode(double)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.DateObject.setDate' has no cute function yet. Qt's 'void "
-        "QV4::DateObject::setDate(double date)': leans on "
-        "'QV4::Date::encode(double)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def stringToDateTime(*__, **_) -> Never:

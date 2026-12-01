@@ -25,7 +25,7 @@ from ..QtCore import QList, QSharedData
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaType
+  from ..QtCore import QMetaType, QObject
   from . import QDBusConnectionPrivate, QDBusMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -34,6 +34,7 @@ else:
   QDBusConnectionPrivate = WAIT['QDBusConnectionPrivate']
   QDBusMessage = WAIT['QDBusMessage']
   QMetaType = WAIT['QMetaType']
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,29 +53,28 @@ class QDBusPendingCallPrivate(QSharedData):
   -----------
 
   Every function of Qt's QDBusPendingCallPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'waitForFinished', 'setMetaTypes',
-  'checkReceivedSignature'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QDBusPendingCallPrivate that Python
-  can read are attributes, 7 in all: 'sentMessage', 'connection',
-  'metaTypes', 'methodIdx', 'watcherHelper', 'replyMessage',
-  'expectedReplySignature'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'setReplyCallback',
+  'waitForFinished', 'setMetaTypes', 'checkReceivedSignature'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDBusPendingCallPrivate that Python can read are attributes, 8 in all:
+  'sentMessage', 'connection', 'metaTypes', 'methodIdx', 'watcherHelper',
+  'replyMessage', 'pending', 'expectedReplySignature'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member DBusPendingCall *
-    QDBusPendingCallPrivate::pending': gives 'DBusPendingCall', which has no
-    cute class yet.
+  - Qt's 'writes the data member DBusPendingCall *
+    QDBusPendingCallPrivate::pending': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 1 leans on 'qdbus_resolve_me(char
-  const*)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken; 1 leans on 'QDBusPendingCallWatcherHelper;
-  1 leans on 'qDBusParametersForMethod(QMetaMethod const&, QList<QMetaType>&,
-  QString&)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken.
+  2 of the 7 functions Qt declares: 1 leans on
+  'QDBusPendingCallWatcherHelper; 1 leans on 'qdbus_resolve_me(char const*)',
+  which Qt's source does not mark for use from outside Qt and has no code for
+  that could be taken.
 
   What to expect
   --------------
@@ -88,8 +88,8 @@ class QDBusPendingCallPrivate(QSharedData):
     is as in C++.
   - Python never removes the C++ QDBusPendingCallPrivate.
   - Each name of Qt's QDBusPendingCallPrivate that has no cute function yet,
-    'setReplyCallback', 'waitForFinishedWithGui', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'waitForFinishedWithGui', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +120,7 @@ class QDBusPendingCallPrivate(QSharedData):
   methodIdx = Field()
   watcherHelper = Field()
   replyMessage = Field()
+  pending = Field()
   expectedReplySignature = Field()
 
   #  Virtual Variables
@@ -211,6 +212,16 @@ class QDBusPendingCallPrivate(QSharedData):
     )
     from . import QDBusMessage
     return QDBusMessage._cuteInside(address, self)
+
+  @pending.GET
+  def _getPending(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DBusPendingCall *
+    QDBusPendingCallPrivate::pending'.
+    """
+    #  reads the data member DBusPendingCall *
+    #      QDBusPendingCallPrivate::pending
+    return self.uglySide.call('ritual_get_23QDBusPendingCallPrivate7pending')
 
   @expectedReplySignature.GET
   def _getExpectedReplySignature(self) -> str:
@@ -309,6 +320,39 @@ class QDBusPendingCallPrivate(QSharedData):
     self.uglySide.call(
         'ritual_set_23QDBusPendingCallPrivate22expectedReplySignature',
         value,
+    )
+
+  @overload(QObject, str)
+  @overload(QObject, NoneType)
+  @overload(NoneType, str)
+  @overload(NoneType, NoneType)
+  def setReplyCallback(
+      self,
+      target: Optional[QObject],
+      member: Optional[str],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QDBusPendingCallPrivate::setReplyCallback(QObject
+    *target, const char *member)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbuspendingcallprivate.html#setReplyCallback
+
+    Parameters
+    ----------
+
+    target : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    member : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+    """
+    #  bool QDBusPendingCallPrivate::setReplyCallback(QObject *target, const
+    #      char *member)
+    return self.uglySide.call(
+        'ritual_ZN23QDBusPendingCallPrivate16setReplyCallbackEP7QObjectPKc',
+        self._addressOf(target, 'QObject'), self._bytesOf(member),
     )
 
   @overload(int, QMetaType)
@@ -428,22 +472,6 @@ class QDBusPendingCallPrivate(QSharedData):
     self.uglySide.call(
         'ritual_ZN23QDBusPendingCallPrivate22checkReceivedSignatureEv',
     )
-
-  @staticmethod
-  def setReplyCallback(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusPendingCallPrivate::setReplyCallback(QObject *target,
-    const char *member)': leans on 'qDBusParametersForMethod(QMetaMethod
-    const&, QList<QMetaType>&, QString&)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDBusPendingCallPrivate.setReplyCallback' has no cute function "
-        "yet. Qt's 'bool QDBusPendingCallPrivate::setReplyCallback(QObject "
-        "*target, const char *member)': leans on "
-        "'qDBusParametersForMethod(QMetaMethod const&, QList<QMetaType>&, "
-        "QString&)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def waitForFinishedWithGui(*__, **_) -> Never:

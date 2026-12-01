@@ -52,18 +52,18 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
   'capturePrefix', 'setCapturePrefix', 'capturedFileName',
   'capturedFilesNames', 'initialized', 'isCapturing', 'openCapture'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphicsFrameCapturePrivate that Python can read are attributes, 5 in all:
-  'm_rhi', 'm_rhiHandles', 'm_capturePath', 'm_capturePrefix',
-  'm_capturedFilesNames'; see the section 'NAMESPACE'.
+  QGraphicsFrameCapturePrivate that Python can read are attributes, 6 in all:
+  'm_rhi', 'm_rhiHandles', 'm_nativeHandle', 'm_capturePath',
+  'm_capturePrefix', 'm_capturedFilesNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsFrameCapturePrivate::~QGraphicsFrameCapturePrivate()': the
     destructor: Python never removes a C++ QGraphicsFrameCapturePrivate.
-  - Qt's 'reads the data member void *
-    QGraphicsFrameCapturePrivate::m_nativeHandle': gives 'void', which has no
-    cute class yet.
+  - Qt's 'writes the data member void *
+    QGraphicsFrameCapturePrivate::m_nativeHandle': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -177,6 +177,7 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   m_rhi = Field()
   m_rhiHandles = Field()
+  m_nativeHandle = Field()
   m_capturePath = Field()
   m_capturePrefix = Field()
   m_capturedFilesNames = Field()
@@ -212,6 +213,18 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QRhiNativeHandles
     return QRhiNativeHandles._cuteAt(address)
+
+  @m_nativeHandle.GET
+  def _getM_nativeHandle(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QGraphicsFrameCapturePrivate::m_nativeHandle'.
+    """
+    #  reads the data member void *
+    #      QGraphicsFrameCapturePrivate::m_nativeHandle
+    return self.uglySide.call(
+        'ritual_get_28QGraphicsFrameCapturePrivate14m_nativeHandle',
+    )
 
   @m_capturePath.GET
   def _getM_capturePath(self) -> str:

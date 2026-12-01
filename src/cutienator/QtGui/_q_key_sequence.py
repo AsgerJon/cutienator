@@ -377,7 +377,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QKeySequence is taken
   #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('str', 'int', 'QKeySequence.StandardKey',)
+  __implicit_from__ = (
+      'str', 'int', 'QKeyCombination', 'QKeySequence.StandardKey',
+  )
 
   #  Qt's '~QKeySequence()'. Naming it makes this a value class: Python owns
   #  every C++ QKeySequence behind a cute one, and removes it by this ritual.
@@ -868,15 +870,18 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QKeySequenceC1Eiiii', k1, k2, k3, k4,
     ))
 
+  @overload(QKeyCombination)
+  @overload(QKeyCombination, QKeyCombination)
+  @overload(QKeyCombination, QKeyCombination, QKeyCombination)
   @overload(
       QKeyCombination, QKeyCombination, QKeyCombination, QKeyCombination,
   )
   def __init__(
       self,
       k1: QKeyCombination,
-      k2: QKeyCombination,
-      k3: QKeyCombination,
-      k4: QKeyCombination,
+      k2: Optional[QKeyCombination] = None,
+      k3: Optional[QKeyCombination] = None,
+      k4: Optional[QKeyCombination] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -895,18 +900,30 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
 
     k2 : QKeyCombination
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: what
+      'QKeyCombination.fromCombined(0)' gives is then passed on.
 
     k3 : QKeyCombination
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: what
+      'QKeyCombination.fromCombined(0)' gives is then passed on.
 
     k4 : QKeyCombination
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: what
+      'QKeyCombination.fromCombined(0)' gives is then passed on.
     """
     #  QKeySequence::QKeySequence(QKeyCombination k1, QKeyCombination k2,
     #      QKeyCombination k3, QKeyCombination k4)
+    if k2 is None:
+      from ..QtCore import QKeyCombination
+      k2 = QKeyCombination.fromCombined(0)
+    if k3 is None:
+      from ..QtCore import QKeyCombination
+      k3 = QKeyCombination.fromCombined(0)
+    if k4 is None:
+      from ..QtCore import QKeyCombination
+      k4 = QKeyCombination.fromCombined(0)
     self._noteCreation(QKeySequence, lambda: Rituals.call(
         'ritual_ZN12QKeySequenceC1E15QKeyCombinationS0_S0_S0_',
         self._valueOf(k1), self._valueOf(k2), self._valueOf(k3),

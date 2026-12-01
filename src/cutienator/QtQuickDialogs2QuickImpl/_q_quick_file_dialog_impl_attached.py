@@ -164,6 +164,14 @@ class QQuickFileDialogImplAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFileDialogImplAttached'
+  #  The signals Qt declares in QQuickFileDialogImplAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'buttonBoxChanged', 'nameFiltersComboBoxChanged', 'filterLabelChanged',
+      'fileDialogListViewChanged', 'breadcrumbBarChanged',
+      'fileNameLabelChanged', 'fileNameTextFieldChanged',
+      'overwriteConfirmationDialogChanged', 'sideBarChanged',
+  )
 
   #  Fallback Variables
 

@@ -13,6 +13,7 @@ QBinaryJsonPrivate::String binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,7 +46,7 @@ class String(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::String that has a ritual and
-  that Python can call so far, 5 names in all: 'byteSize', 'isValid',
+  that Python can call so far, 6 names in all: 'byteSize', 'isValid', 'copy',
   'fillTrailingZeros', '__eq__', 'toString'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QBinaryJsonPrivate::String
   that Python can read are attributes, 1 in all: 'd'; see the section
@@ -54,9 +55,6 @@ class String(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QBinaryJsonPrivate::String::copy(char *dest, QStringView
-    str)': takes the address of numbers Qt writes, 'char', and Python cannot
-    know how many Qt writes there.
   - Qt's 'QBinaryJsonPrivate::String::~String()': the destructor: Python
     removes its C++ QBinaryJsonPrivate::String by it, and has no other use
     for it.
@@ -73,9 +71,6 @@ class String(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBinaryJsonPrivate::String back gives a copy the
     ritual made for Python, in a new cute QBinaryJsonPrivate::String.
-  - Each name of Qt's QBinaryJsonPrivate::String that has no cute function
-    yet, 'copy', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QBinaryJsonPrivate::String, each a class in
@@ -239,6 +234,36 @@ class String(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object, str)
+  def copy(dest: object, str: str) -> None:
+    """
+    Calls Qt's 'void QBinaryJsonPrivate::String::copy(char *dest, QStringView
+    str)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-string.html#copy
+
+    Parameters
+    ----------
+
+    dest : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QBinaryJsonPrivate::String::copy(char *dest, QStringView str)
+    dest = CuteMixin._memoryOf(dest, ctypes.c_char, True)
+    Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate6String4copyEPc11QStringView',
+        dest[0], str,
+    )
 
   @staticmethod
   @overload(Data)
@@ -511,16 +536,3 @@ class String(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def copy(*__, **_) -> Never:
-    """
-    Qt's 'void QBinaryJsonPrivate::String::copy(char *dest, QStringView
-    str)': takes the address of numbers Qt writes, 'char', and Python cannot
-    know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.String.copy' has no cute function yet. Qt's "
-        "'void QBinaryJsonPrivate::String::copy(char *dest, QStringView "
-        "str)': takes the address of numbers Qt writes, 'char', and Python "
-        "cannot know how many Qt writes there.")

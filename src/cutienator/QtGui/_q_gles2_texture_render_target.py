@@ -14,16 +14,30 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize
-  from . import QRhiRenderPassDescriptor
+  from . import QRhiImplementation, QRhiRenderPassDescriptor
+  from . import QRhiTextureRenderTargetDescription
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiImplementation = WAIT['QRhiImplementation']
+  QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
@@ -41,22 +55,16 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
   Every function of Qt's QGles2TextureRenderTarget that has a ritual and that
   Python can call so far, 6 names in all: 'destroy', 'pixelSize',
   'devicePixelRatio', 'sampleCount', 'newCompatibleRenderPassDescriptor',
-  'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QGles2TextureRenderTarget that Python can read are attributes, 3 in all:
-  'd', 'framebuffer', 'nonMsaaThrowawayDepthTexture'; see the section
-  'NAMESPACE'.
+  'create'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QGles2TextureRenderTarget that Python can read are
+  attributes, 3 in all: 'd', 'framebuffer', 'nonMsaaThrowawayDepthTexture';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGles2TextureRenderTarget::~QGles2TextureRenderTarget()': the
     destructor: Python never removes a C++ QGles2TextureRenderTarget.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 leans on 'QRhiGles2.
 
   What to expect
   --------------
@@ -69,9 +77,6 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGles2TextureRenderTarget.
-  - Each name of Qt's QGles2TextureRenderTarget that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,24 +263,52 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      QRhiImplementation, QRhiTextureRenderTargetDescription,
+      QRhiTextureRenderTarget.Flags,
+  )
+  @overload(
+      NoneType, QRhiTextureRenderTargetDescription,
+      QRhiTextureRenderTarget.Flags,
+  )
+  def __init__(
+      self,
+      rhi: Optional[QRhiImplementation],
+      desc: QRhiTextureRenderTargetDescription,
+      flags: QRhiTextureRenderTarget.Flags,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QGles2TextureRenderTarget::QGles2TextureRenderTarget(QRhiImplementation
-    *rhi, const QRhiTextureRenderTargetDescription &desc, Flags flags)':
-    leans on 'QRhiGles2::ensureContext(QSurface*) const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    *rhi, const QRhiTextureRenderTargetDescription &desc, Flags flags)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2texturerendertarget.html
+
+    Parameters
+    ----------
+
+    rhi : Optional[QRhiImplementation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    desc : QRhiTextureRenderTargetDescription
+      Passed on as a value: Qt reads the C++
+      QRhiTextureRenderTargetDescription, which stays Python's own.
+
+    flags : QRhiTextureRenderTarget.Flags
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QGles2TextureRenderTarget.__init__' has no cute function yet. "
-        "Qt's "
-        "'QGles2TextureRenderTarget::QGles2TextureRenderTarget(QRhiImplement"
-        "ation *rhi, const QRhiTextureRenderTargetDescription &desc, Flags "
-        "flags)': leans on 'QRhiGles2::ensureContext(QSurface*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QGles2TextureRenderTarget::QGles2TextureRenderTarget(
+    #      QRhiImplementation *rhi, const QRhiTextureRenderTargetDescription
+    #      &desc, Flags flags)
+    self._noteCreation(QGles2TextureRenderTarget, lambda: Rituals.call(
+        'ritual_ZN25QGles2TextureRenderTargetC1EP18QRhiImplementationRK34QR'
+        'hiTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget'
+        '4FlagEE',
+        self._addressOf(rhi), self._valueOf(desc), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,6 +381,7 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
     https://doc.qt.io/qt-6/qgles2texturerendertarget.html#create
     """
     #  bool QGles2TextureRenderTarget::create()
-    return self.uglySide.call(
-        'ritual_ZN25QGles2TextureRenderTarget6createEv',
-    )
+    ritual = 'ritual_ZN25QGles2TextureRenderTarget6createEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN25QGles2TextureRenderTarget6createEv'
+    return self.uglySide.call(ritual)

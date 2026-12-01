@@ -46,6 +46,10 @@ class QSinglePointEvent(QPointerEvent):
   It is built on the cute 'QPointerEvent', as Qt's QSinglePointEvent is built
   on Qt's QPointerEvent, and has everything that class has.
 
+  C++ hands a QSinglePointEvent around as a copy, so every C++
+  QSinglePointEvent behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -66,7 +70,7 @@ class QSinglePointEvent(QPointerEvent):
     QSinglePointEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QSinglePointEvent::~QSinglePointEvent()': the destructor: Python
-    never removes a C++ QSinglePointEvent.
+    removes its C++ QSinglePointEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -83,7 +87,8 @@ class QSinglePointEvent(QPointerEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QSinglePointEvent.
+  - A function giving a QSinglePointEvent back gives a copy the ritual made
+    for Python, in a new cute QSinglePointEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +107,11 @@ class QSinglePointEvent(QPointerEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSinglePointEvent'
+
+  #  Qt's '~QSinglePointEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QSinglePointEvent behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN17QSinglePointEventD1Ev'
 
   #  Fallback Variables
 
@@ -517,6 +527,18 @@ class QSinglePointEvent(QPointerEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSinglePointEvent:
+    """
+    Gives a new QSinglePointEvent made by Qt's copy constructor: a C++
+    QSinglePointEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSinglePointEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QSinglePointEvent:
+    """As '__copy__': C++ copies a QSinglePointEvent whole."""
+    return QSinglePointEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,12 +557,12 @@ class QSinglePointEvent(QPointerEvent):
     ----------
 
     a0 : QSinglePointEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QSinglePointEvent, which stays
+      Python's own.
     """
     #  QSinglePointEvent::QSinglePointEvent(const QSinglePointEvent &a0)
     self._noteCreation(QSinglePointEvent, lambda: Rituals.call(
-        'ritual_ZN17QSinglePointEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN17QSinglePointEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(

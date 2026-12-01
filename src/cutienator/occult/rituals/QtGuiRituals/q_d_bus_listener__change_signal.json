@@ -1,0 +1,20 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qdbuslistener_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QDBusListener12ChangeSignalC1ENS_8ProviderENS_7SettingE": [
+      "address", "int", "int"
+    ],
+    "ritual_get_13QDBusListener12ChangeSignal8provider": ["int", "address"],
+    "ritual_set_13QDBusListener12ChangeSignal8provider": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QDBusListener12ChangeSignal7setting": ["int", "address"],
+    "ritual_set_13QDBusListener12ChangeSignal7setting": [
+      "nothing", "address", "int"
+    ]
+  }
+}

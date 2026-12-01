@@ -55,14 +55,16 @@ class QHeightFieldShape(QAbstractCollisionShape):
   -----------
 
   Every function of Qt's QHeightFieldShape that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'source',
-  'setSource', 'hfOffset', 'extents', 'setExtents', 'isStaticShape', 'image',
-  'setImage', 'sourceChanged', 'extentsChanged', 'imageChanged',
-  'imageDestroyed', 'imageGeometryChanged', 'updatePhysXGeometry',
-  'updateExtents'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QHeightFieldShape that Python can read are attributes,
-  6 in all: 'm_hfOffset', 'm_heightMapSource', 'm_dirtyPhysx', 'm_extents',
-  'm_extentsSetExplicitly', 'm_image'; see the section 'NAMESPACE'.
+  can call so far, 18 names in all: 'metaObject', 'tr', 'getPhysXGeometry',
+  'source', 'setSource', 'hfOffset', 'extents', 'setExtents',
+  'isStaticShape', 'image', 'setImage', 'sourceChanged', 'extentsChanged',
+  'imageChanged', 'imageDestroyed', 'imageGeometryChanged',
+  'updatePhysXGeometry', 'updateExtents'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QHeightFieldShape that Python
+  can read are attributes, 8 in all: 'm_heightField',
+  'm_heightFieldGeometry', 'm_hfOffset', 'm_heightMapSource', 'm_dirtyPhysx',
+  'm_extents', 'm_extentsSetExplicitly', 'm_image'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,14 +75,12 @@ class QHeightFieldShape(QAbstractCollisionShape):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHeightFieldShape::~QHeightFieldShape()': the destructor: Python
     never removes a C++ QHeightFieldShape.
-  - Qt's 'physx::PxGeometry *QHeightFieldShape::getPhysXGeometry()': gives
-    'physx::PxGeometry', which has no cute class yet.
-  - Qt's 'reads the data member QQuick3DPhysicsHeightField *
-    QHeightFieldShape::m_heightField': gives 'QQuick3DPhysicsHeightField',
-    which has no cute class yet.
-  - Qt's 'reads the data member physx::PxHeightFieldGeometry *
-    QHeightFieldShape::m_heightFieldGeometry': gives
-    'physx::PxHeightFieldGeometry', which has no cute class yet.
+  - Qt's 'writes the data member QQuick3DPhysicsHeightField *
+    QHeightFieldShape::m_heightField': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member physx::PxHeightFieldGeometry *
+    QHeightFieldShape::m_heightFieldGeometry': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -157,6 +157,9 @@ class QHeightFieldShape(QAbstractCollisionShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHeightFieldShape'
+  #  The signals Qt declares in QHeightFieldShape, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('sourceChanged', 'extentsChanged', 'imageChanged')
 
   #  A C++ QHeightFieldShape Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -173,6 +176,8 @@ class QHeightFieldShape(QAbstractCollisionShape):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_heightField = Field()
+  m_heightFieldGeometry = Field()
   m_hfOffset = Field()
   m_heightMapSource = Field()
   m_dirtyPhysx = Field()
@@ -185,6 +190,30 @@ class QHeightFieldShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_heightField.GET
+  def _getM_heightField(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuick3DPhysicsHeightField *
+    QHeightFieldShape::m_heightField'.
+    """
+    #  reads the data member QQuick3DPhysicsHeightField *
+    #      QHeightFieldShape::m_heightField
+    return self.uglySide.call(
+        'ritual_get_17QHeightFieldShape13m_heightField',
+    )
+
+  @m_heightFieldGeometry.GET
+  def _getM_heightFieldGeometry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxHeightFieldGeometry *
+    QHeightFieldShape::m_heightFieldGeometry'.
+    """
+    #  reads the data member physx::PxHeightFieldGeometry *
+    #      QHeightFieldShape::m_heightFieldGeometry
+    return self.uglySide.call(
+        'ritual_get_17QHeightFieldShape21m_heightFieldGeometry',
+    )
 
   @m_hfOffset.GET
   def _getM_hfOffset(self) -> QVector3D:
@@ -550,6 +579,26 @@ class QHeightFieldShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getPhysXGeometry(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxGeometry *QHeightFieldShape::getPhysXGeometry()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qheightfieldshape.html#getPhysXGeometry
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxGeometry *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxGeometry *QHeightFieldShape::getPhysXGeometry()
+    ritual = 'ritual_ZN17QHeightFieldShape16getPhysXGeometryEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QHeightFieldShape16getPhysXGeometryEv'
+    return self.uglySide.call(ritual)
 
   def sourceChanged(self) -> None:
     """

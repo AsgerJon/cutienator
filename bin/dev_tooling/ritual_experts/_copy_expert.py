@@ -90,6 +90,20 @@ class CopyExpert(ReachExpert):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  The macros of WebKit's 'wtf/Platform.h' of Qt's source, as it has
+  #  them, which the code of QtQml's engine asks, as 'OS(QNX)'; no Qt
+  #  installs that header.
+  __webkit_asked__ = re.compile(r'\b(?:OS|USE|HAVE)\(\s*[A-Z_0-9]+\s*\)')
+  __webkit_macros__ = (
+      '#ifndef OS',
+      '#define HAVE(WTF_FEATURE) (defined HAVE_##WTF_FEATURE && '
+      'HAVE_##WTF_FEATURE)',
+      '#define OS(WTF_FEATURE) (defined WTF_OS_##WTF_FEATURE && '
+      'WTF_OS_##WTF_FEATURE)',
+      '#define USE(WTF_FEATURE) (defined WTF_USE_##WTF_FEATURE && '
+      'WTF_USE_##WTF_FEATURE)',
+      '#endif',
+  )
   #  An '#if' line of code taken from Qt's source that asks for a
   #  system, or for a processor; see '_findCopiedConditions'.
   __system_asked__ = re.compile(
@@ -494,12 +508,9 @@ class CopyExpert(ReachExpert):
             owner = RitualFileExpert.findRitualAt(lines, lineNumber)
             if not owner:
               continue
-            infoSpec = """the compiler refuses its ritual as it would be
-            written here: %s"""
-            reason = ' '.join((infoSpec % said).split())
             for plan in [*written]:
               if plan.get('ritualName') == owner:
-                drop(plan, reason)
+                drop(plan, ProbeExpert.findRefusalReason(plan, said))
                 changed = True
           if changed:
             continue
@@ -513,6 +524,12 @@ class CopyExpert(ReachExpert):
           shown = '; '.join(
               'line %d: %s' % pair for pair in sorted(refused.items()))
           info = infoSpec % (className, shown[:600])
+          if probeExpert.probeAsSummoned():
+            #  The class's ritual file is shipped: compiled as the
+            #  summon compiles it, from its own head, it may compile.
+            written[:], unwritten[:] = saved[0], saved[1]
+            self.__unwritten_extras__ = saved[2]
+            return self.settle(written, unwritten)
           if not mustCompile:
             #  Compiled only for what the compiler writes of a class Qt
             #  marks, in a header Qt does not call private: the file as
@@ -791,6 +808,12 @@ class CopyExpert(ReachExpert):
         *dict.fromkeys(path for path, _ in written))
     lines.append(marker)
     self.__source_text__ = '\n'.join(lines)
+    if any(self.__webkit_asked__.search(one) for one in [*kept, *lines]):
+      #  The lines of a file of the engine of QtQml ask OS(), USE() and
+      #  HAVE(), macros of WebKit's 'wtf/Platform.h' of Qt's source,
+      #  which no Qt installs: they stand before those lines, as that
+      #  header has them.
+      kept[:0] = self.__webkit_macros__
     self.__source_includes__ = (*kept,)
 
   #  The license each file of Qt's source gives, read once for each.

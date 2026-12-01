@@ -113,6 +113,9 @@ class QWellArray(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWellArray'
+  #  The signals Qt declares in QWellArray, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('selected', 'currentChanged', 'colorChanged')
 
   #  A C++ QWellArray Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

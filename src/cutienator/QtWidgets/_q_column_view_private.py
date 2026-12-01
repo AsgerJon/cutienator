@@ -74,8 +74,7 @@ class QColumnViewPrivate(QAbstractItemViewPrivate):
   What has no ritual
   ------------------
 
-  6 of the 17 functions Qt declares: 5 leans on 'QColumnViewGrip; 1 leans on
-  'QAbstractItemViewPrivate.
+  6 of the 17 functions Qt declares: 6 leans on 'QColumnViewGrip.
 
   What to expect
   --------------
@@ -395,16 +394,15 @@ class QColumnViewPrivate(QAbstractItemViewPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QColumnViewPrivate::QColumnViewPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    'QColumnViewGrip::staticMetaObject', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QColumnViewPrivate.__init__' has no cute function yet. Qt's "
         "'QColumnViewPrivate::QColumnViewPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QColumnViewGrip::staticMetaObject', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

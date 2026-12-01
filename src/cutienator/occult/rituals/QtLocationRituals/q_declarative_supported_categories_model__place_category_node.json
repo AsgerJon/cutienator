@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtLocat",
+    "ion/6.12.0/QtLocation/private/qdeclarativesupportedcategoriesmodel",
+    "_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCategoryNodeC1Ev": [
+      "address"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode8parentId": [
+      "text", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode8parentId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode8childIds": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode8childIds": [
+      "nothing", "address", "address"
+    ]
+  }
+}

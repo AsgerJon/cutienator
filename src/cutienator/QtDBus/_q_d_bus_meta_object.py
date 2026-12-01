@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QDBusMetaObject(QMetaObject):
@@ -42,9 +42,10 @@ class QDBusMetaObject(QMetaObject):
   -----------
 
   Every function of Qt's QDBusMetaObject that has a ritual and that Python
-  can call so far, 1 name in all: 'propertyMetaType'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QDBusMetaObject
-  that Python can read are attributes, 1 in all: 'cached'; see the section
+  can call so far, 3 names in all: 'inputTypesForMethod',
+  'outputTypesForMethod', 'propertyMetaType'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QDBusMetaObject that
+  Python can read are attributes, 1 in all: 'cached'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -56,10 +57,6 @@ class QDBusMetaObject(QMetaObject):
     no cute class yet.
   - Qt's 'QDBusMetaObject::~QDBusMetaObject()': the destructor: Python
     removes its C++ QDBusMetaObject by it, and has no other use for it.
-  - Qt's 'const int *QDBusMetaObject::inputTypesForMethod(int id) const':
-    gives 'int', which has no cute class yet.
-  - Qt's 'const int *QDBusMetaObject::outputTypesForMethod(int id) const':
-    gives 'int', which has no cute class yet.
 
   What to expect
   --------------
@@ -74,8 +71,8 @@ class QDBusMetaObject(QMetaObject):
   - A function giving a QDBusMetaObject back gives a copy the ritual made for
     Python, in a new cute QDBusMetaObject.
   - Each name of Qt's QDBusMetaObject that has no cute function yet,
-    'createMetaObject', 'inputTypesForMethod', 'outputTypesForMethod', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'createMetaObject', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +117,60 @@ class QDBusMetaObject(QMetaObject):
     """
     #  reads the data member bool QDBusMetaObject::cached
     return self.uglySide.call('ritual_get_15QDBusMetaObject6cached')
+
+  @overload(int)
+  def inputTypesForMethod(self, id: int) -> Optional[int]:
+    """
+    Calls Qt's 'const int *QDBusMetaObject::inputTypesForMethod(int id)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmetaobject.html#inputTypesForMethod
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const int *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const int *QDBusMetaObject::inputTypesForMethod(int id) const
+    return self.uglySide.call(
+        'ritual_ZNK15QDBusMetaObject19inputTypesForMethodEi', id,
+    )
+
+  @overload(int)
+  def outputTypesForMethod(self, id: int) -> Optional[int]:
+    """
+    Calls Qt's 'const int *QDBusMetaObject::outputTypesForMethod(int id)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmetaobject.html#outputTypesForMethod
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const int *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const int *QDBusMetaObject::outputTypesForMethod(int id) const
+    return self.uglySide.call(
+        'ritual_ZNK15QDBusMetaObject20outputTypesForMethodEi', id,
+    )
 
   @overload(int)
   def propertyMetaType(self, id: int) -> int:
@@ -248,25 +299,3 @@ class QDBusMetaObject(QMetaObject):
         "&interface, const QString &xml, QHash<QString, QDBusMetaObject *> "
         "&map, QDBusError &error)': names 'QHash<QString, QDBusMetaObject "
         "*>', which has no cute class yet.")
-
-  @staticmethod
-  def inputTypesForMethod(*__, **_) -> Never:
-    """
-    Qt's 'const int *QDBusMetaObject::inputTypesForMethod(int id) const':
-    gives 'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDBusMetaObject.inputTypesForMethod' has no cute function yet. "
-        "Qt's 'const int *QDBusMetaObject::inputTypesForMethod(int id) "
-        "const': gives 'int', which has no cute class yet.")
-
-  @staticmethod
-  def outputTypesForMethod(*__, **_) -> Never:
-    """
-    Qt's 'const int *QDBusMetaObject::outputTypesForMethod(int id) const':
-    gives 'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDBusMetaObject.outputTypesForMethod' has no cute function yet. "
-        "Qt's 'const int *QDBusMetaObject::outputTypesForMethod(int id) "
-        "const': gives 'int', which has no cute class yet.")

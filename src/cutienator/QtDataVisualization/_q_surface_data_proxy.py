@@ -48,9 +48,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QSurfaceDataProxy that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'series', 'rowCount',
-  'columnCount', 'itemAt', 'setItem', 'removeRows', 'arrayReset',
-  'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
+  can call so far, 24 names in all: 'metaObject', 'tr', 'series', 'rowCount',
+  'columnCount', 'array', 'itemAt', 'resetArray', 'setRow', 'setItem',
+  'addRow', 'insertRow', 'removeRows', 'arrayReset', 'rowsAdded',
+  'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
   'rowCountChanged', 'columnCountChanged', 'seriesChanged', 'dptr', 'dptrc'.
   It can be made from Python, in 2 ways; see '__init__'.
 
@@ -63,21 +64,11 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSurfaceDataProxy::~QSurfaceDataProxy()': the destructor: Python
     never removes a C++ QSurfaceDataProxy.
-  - Qt's 'const QSurfaceDataArray *QSurfaceDataProxy::array() const': gives
-    'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
-  - Qt's 'void QSurfaceDataProxy::resetArray(QSurfaceDataArray *newArray)':
-    names 'QSurfaceDataArray', which has no cute class yet.
-  - Qt's 'void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow
-    *row)': names 'QSurfaceDataRow', which has no cute class yet.
   - Qt's 'void QSurfaceDataProxy::setRows(int rowIndex, const
     QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
     class yet.
-  - Qt's 'int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)': names
-    'QSurfaceDataRow', which has no cute class yet.
   - Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)':
     names 'QSurfaceDataArray', which has no cute class yet.
-  - Qt's 'void QSurfaceDataProxy::insertRow(int rowIndex, QSurfaceDataRow
-    *row)': names 'QSurfaceDataRow', which has no cute class yet.
   - Qt's 'void QSurfaceDataProxy::insertRows(int rowIndex, const
     QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
     class yet.
@@ -102,9 +93,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QSurfaceDataProxy that has no cute function yet,
-    'addRow', 'addRows', 'array', 'insertRow', 'insertRows', 'resetArray',
-    'setRow', 'setRows', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'addRows', 'insertRows', 'setRows', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +153,13 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   __qt_class__ = 'QSurfaceDataProxy'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in QSurfaceDataProxy, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved',
+      'rowsInserted', 'itemChanged', 'rowCountChanged', 'columnCountChanged',
+      'seriesChanged',
+  )
 
   #  A C++ QSurfaceDataProxy Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -236,6 +233,22 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     """
     #  int QSurfaceDataProxy::columnCount() const
     return self.uglySide.call('ritual_ZNK17QSurfaceDataProxy11columnCountEv')
+
+  def array(self) -> Optional[int]:
+    """
+    Calls Qt's 'const QSurfaceDataArray *QSurfaceDataProxy::array() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#array
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QSurfaceDataArray *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const QSurfaceDataArray *QSurfaceDataProxy::array() const
+    return self.uglySide.call('ritual_ZNK17QSurfaceDataProxy5arrayEv')
 
   @overload(int, int)
   def itemAt(
@@ -326,6 +339,31 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  def setRow(self, rowIndex: int, row: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow
+    *row)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#setRow
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    row : Optional[int]
+      The address of a 'QSurfaceDataRow', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow *row)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy6setRowEiP5QListI16QSurfaceDataItemE',
+        rowIndex, row,
+    )
 
   @overload(int, int, QSurfaceDataItem)
   def setItem(
@@ -479,6 +517,77 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  @overload(NoneType)
+  def resetArray(self, newArray: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::resetArray(QSurfaceDataArray
+    *newArray)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : Optional[int]
+      The address of a 'QSurfaceDataArray', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QSurfaceDataProxy::resetArray(QSurfaceDataArray *newArray)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy10resetArrayEP5QListIPS0_I16QSurfaceDa'
+        'taItemEE',
+        newArray,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def addRow(self, row: Optional[int]) -> int:
+    """
+    Calls Qt's 'int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#addRow
+
+    Parameters
+    ----------
+
+    row : Optional[int]
+      The address of a 'QSurfaceDataRow', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)
+    return self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy6addRowEP5QListI16QSurfaceDataItemE',
+        row,
+    )
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  def insertRow(self, rowIndex: int, row: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::insertRow(int rowIndex,
+    QSurfaceDataRow *row)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#insertRow
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    row : Optional[int]
+      The address of a 'QSurfaceDataRow', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QSurfaceDataProxy::insertRow(int rowIndex, QSurfaceDataRow *row)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy9insertRowEiP5QListI16QSurfaceDataItem'
+        'E',
+        rowIndex, row,
+    )
 
   @overload(int, int)
   def removeRows(self, rowIndex: int, removeCount: int) -> None:
@@ -703,17 +812,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     return QSurfaceDataProxyPrivate._cuteAt(address)
 
   @staticmethod
-  def addRow(*__, **_) -> Never:
-    """
-    Qt's 'int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)': names
-    'QSurfaceDataRow', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.addRow' has no cute function yet. Qt's 'int "
-        "QSurfaceDataProxy::addRow(QSurfaceDataRow *row)': names "
-        "'QSurfaceDataRow', which has no cute class yet.")
-
-  @staticmethod
   def addRows(*__, **_) -> Never:
     """
     Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)':
@@ -723,28 +821,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
         "'QSurfaceDataProxy.addRows' has no cute function yet. Qt's 'int "
         "QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)': names "
         "'QSurfaceDataArray', which has no cute class yet.")
-
-  @staticmethod
-  def array(*__, **_) -> Never:
-    """
-    Qt's 'const QSurfaceDataArray *QSurfaceDataProxy::array() const': gives
-    'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.array' has no cute function yet. Qt's 'const "
-        "QSurfaceDataArray *QSurfaceDataProxy::array() const': gives "
-        "'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.")
-
-  @staticmethod
-  def insertRow(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceDataProxy::insertRow(int rowIndex, QSurfaceDataRow
-    *row)': names 'QSurfaceDataRow', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.insertRow' has no cute function yet. Qt's 'void "
-        "QSurfaceDataProxy::insertRow(int rowIndex, QSurfaceDataRow *row)': "
-        "names 'QSurfaceDataRow', which has no cute class yet.")
 
   @staticmethod
   def insertRows(*__, **_) -> Never:
@@ -758,28 +834,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
         "'void QSurfaceDataProxy::insertRows(int rowIndex, const "
         "QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def resetArray(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceDataProxy::resetArray(QSurfaceDataArray *newArray)':
-    names 'QSurfaceDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.resetArray' has no cute function yet. Qt's "
-        "'void QSurfaceDataProxy::resetArray(QSurfaceDataArray *newArray)': "
-        "names 'QSurfaceDataArray', which has no cute class yet.")
-
-  @staticmethod
-  def setRow(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow
-    *row)': names 'QSurfaceDataRow', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.setRow' has no cute function yet. Qt's 'void "
-        "QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow *row)': "
-        "names 'QSurfaceDataRow', which has no cute class yet.")
 
   @staticmethod
   def setRows(*__, **_) -> Never:

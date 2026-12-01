@@ -59,19 +59,19 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlXmlListModel that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'index', 'rowCount',
+  can call so far, 34 names in all: 'metaObject', 'tr', 'index', 'rowCount',
   'data', 'roleNames', 'count', 'source', 'setSource', 'query', 'setQuery',
   'appendRole', 'clearRole', 'status', 'progress', 'errorString',
   'classBegin', 'componentComplete', 'statusChanged', 'progressChanged',
   'countChanged', 'sourceChanged', 'queryChanged', 'reload',
   'requestFinished', 'requestProgress', 'dataCleared', 'queryCompleted',
-  'notifyQueryStarted', 'tryExecuteQuery', 'createJob', 'nextQueryId',
-  'deleteReply'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlXmlListModel that Python can read are attributes,
-  14 in all: 'm_reply', 'm_size', 'm_source', 'm_query', 'm_roleNames',
-  'm_roles', 'm_roleObjects', 'm_isComponentComplete', 'm_status',
-  'm_errorString', 'm_progress', 'm_queryId', 'm_nextQueryIdGenerator',
-  'm_highestRole'; see the section 'NAMESPACE'.
+  'queryError', 'notifyQueryStarted', 'tryExecuteQuery', 'createJob',
+  'nextQueryId', 'deleteReply'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlXmlListModel that Python can read
+  are attributes, 14 in all: 'm_reply', 'm_size', 'm_source', 'm_query',
+  'm_roleNames', 'm_roles', 'm_roleObjects', 'm_isComponentComplete',
+  'm_status', 'm_errorString', 'm_progress', 'm_queryId',
+  'm_nextQueryIdGenerator', 'm_highestRole'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,16 +84,6 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     never removes a C++ QQmlXmlListModel.
   - Qt's 'QQmlListProperty<QQmlXmlListModelRole>
     QQmlXmlListModel::roleObjects()': gives a type Python has no way to take
-    yet.
-  - Qt's 'void QQmlXmlListModel::queryError(void *object, const QString
-    &error)': names 'void', which has no cute class yet.
-  - Qt's 'void
-    QQmlXmlListModel::appendRole(QQmlListProperty<QQmlXmlListModelRole> *a0,
-    QQmlXmlListModelRole *a1)': names
-    'QQmlListProperty<QQmlXmlListModelRole>', which has no cute class yet.
-  - Qt's 'void
-    QQmlXmlListModel::clearRole(QQmlListProperty<QQmlXmlListModelRole> *a0)':
-    names 'QQmlListProperty<QQmlXmlListModelRole>', which has no cute class
     yet.
 
   What has no ritual
@@ -116,8 +106,8 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlXmlListModel that has no cute function yet,
-    'queryError', 'roleObjects', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'roleObjects', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlXmlListModel, each a class in here as in
@@ -188,6 +178,12 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlXmlListModel'
+  #  The signals Qt declares in QQmlXmlListModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'statusChanged', 'progressChanged', 'countChanged', 'sourceChanged',
+      'queryChanged',
+  )
 
   #  Qt's QQmlXmlListModel is built on more than one class. The part of a C++
   #  QQmlXmlListModel that belongs to a class after the first begins
@@ -892,6 +888,44 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
         self._addressOf(role),
     )
 
+  @staticmethod
+  @overload(int, QQmlXmlListModelRole)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlXmlListModelRole)
+  @overload(NoneType, NoneType)
+  def appendRole(
+      list: Optional[int],
+      role: Optional[QQmlXmlListModelRole],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlXmlListModel::appendRole(QQmlListProperty<QQmlXmlListModelRole> *a0,
+    QQmlXmlListModelRole *a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlxmllistmodel.html#appendRole
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQmlXmlListModelRole>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    role : Optional[QQmlXmlListModelRole]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlXmlListModel::appendRole(
+    #      QQmlListProperty<QQmlXmlListModelRole> *a0, QQmlXmlListModelRole
+    #      *a1)
+    Rituals.call(
+        'ritual_ZN16QQmlXmlListModel10appendRoleEP16QQmlListPropertyI20QQml'
+        'XmlListModelRoleEPS1_',
+        list, CuteMixin._addressOf(role),
+    )
+
+  @overload()
   def clearRole(self) -> None:
     """
     Calls Qt's 'void QQmlXmlListModel::clearRole()'.
@@ -900,6 +934,33 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     """
     #  void QQmlXmlListModel::clearRole()
     self.uglySide.call('ritual_ZN16QQmlXmlListModel9clearRoleEv')
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearRole(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlXmlListModel::clearRole(QQmlListProperty<QQmlXmlListModelRole> *a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlxmllistmodel.html#clearRole
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQmlXmlListModelRole>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void
+    #      QQmlXmlListModel::clearRole(QQmlListProperty<QQmlXmlListModelRole>
+    #      *a0)
+    Rituals.call(
+        'ritual_ZN16QQmlXmlListModel9clearRoleEP16QQmlListPropertyI20QQmlXm'
+        'lListModelRoleE',
+        list,
+    )
 
   def classBegin(self) -> None:
     """
@@ -1068,6 +1129,34 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
         self._valueOf(result),
     )
 
+  @overload(object, str)
+  def queryError(self, object: object, error: str) -> None:
+    """
+    Calls Qt's 'void QQmlXmlListModel::queryError(void *object, const QString
+    &error)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlxmllistmodel.html#queryError
+
+    Parameters
+    ----------
+
+    object : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    error : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QQmlXmlListModel::queryError(void *object, const QString &error)
+    object = self._memoryOf(object, None, True)
+    self.uglySide.call(
+        'ritual_ZN16QQmlXmlListModel10queryErrorEPvRK7QString',
+        object[0], error,
+    )
+
   @overload(bool)
   def notifyQueryStarted(self, remoteSource: bool) -> None:
     """
@@ -1158,17 +1247,6 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     """
     #  void QQmlXmlListModel::deleteReply()
     self.uglySide.call('ritual_ZN16QQmlXmlListModel11deleteReplyEv')
-
-  @staticmethod
-  def queryError(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlXmlListModel::queryError(void *object, const QString
-    &error)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlXmlListModel.queryError' has no cute function yet. Qt's 'void "
-        "QQmlXmlListModel::queryError(void *object, const QString &error)': "
-        "names 'void', which has no cute class yet.")
 
   @staticmethod
   def roleObjects(*__, **_) -> Never:

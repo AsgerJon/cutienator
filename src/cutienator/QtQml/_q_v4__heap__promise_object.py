@@ -56,8 +56,7 @@ class PromiseObject(QV4.Heap.Object, QV4.Heap.PromiseObjectData):
   What has no ritual
   ------------------
 
-  3 of the 10 functions Qt declares: 2 leans on 'QV4; 1 the compiler refuses
-  its ritual as it would be written here.
+  3 of the 10 functions Qt declares: 2 leans on 'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -71,8 +70,8 @@ class PromiseObject(QV4.Heap.Object, QV4.Heap.PromiseObjectData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::PromiseObject.
   - Each name of Qt's QV4::Heap::PromiseObject that has no cute function yet,
-    '__init__', 'triggerFullfillReactions', 'triggerRejectReactions', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'triggerFullfillReactions', 'triggerRejectReactions', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::PromiseObject, each a class in
@@ -271,19 +270,6 @@ class PromiseObject(QV4.Heap.Object, QV4.Heap.PromiseObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::PromiseObject::PromiseObject()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.PromiseObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::PromiseObject::PromiseObject()': the compiler refuses "
-        "its ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

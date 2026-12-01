@@ -13,6 +13,7 @@ QBinaryJsonPrivate::MutableData binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -25,7 +26,7 @@ from ..QtCore import QJsonValue
 from . import QBinaryJsonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,21 +42,17 @@ class MutableData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::MutableData that has a ritual
-  and that Python can call so far, 2 names in all: 'clone', 'compact'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QBinaryJsonPrivate::MutableData that Python can read are attributes, 3 in
-  all: 'ref', 'alloc', 'compactionCounter'; see the section 'NAMESPACE'.
+  and that Python can call so far, 3 names in all: 'clone', 'takeRawData',
+  'compact'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QBinaryJsonPrivate::MutableData that Python can read are
+  attributes, 3 in all: 'ref', 'alloc', 'compactionCounter'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QBinaryJsonPrivate::MutableData::MutableData(char *raw, uint a)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'QBinaryJsonPrivate::MutableData::~MutableData()': the destructor:
     Python never removes a C++ QBinaryJsonPrivate::MutableData.
-  - Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint *size)':
-    gives 'char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -73,9 +70,6 @@ class MutableData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBinaryJsonPrivate::MutableData.
-  - Each name of Qt's QBinaryJsonPrivate::MutableData that has no cute
-    function yet, 'takeRawData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +228,35 @@ class MutableData(CuteMixin, metaclass=MetaCute):
         reserved, valueType.value,
     ))
 
+  @overload(object, int)
+  def __init__(self, raw: object, a: int) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBinaryJsonPrivate::MutableData::MutableData(char *raw, uint a)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-mutabledata.html#MutableData
+
+    Parameters
+    ----------
+
+    raw : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    a : int
+      Passed on as it is.
+    """
+    #  QBinaryJsonPrivate::MutableData::MutableData(char *raw, uint a)
+    raw = self._memoryOf(raw, ctypes.c_char, True)
+    self._noteCreation(MutableData, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate11MutableDataC1EPcj', raw[0], a,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +318,29 @@ class MutableData(CuteMixin, metaclass=MetaCute):
     )
     return MutableData._cuteAt(address)
 
+  def takeRawData(self) -> Tuple[Optional[int], int]:
+    """
+    Calls Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint
+    *size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-mutabledata.html#takeRawData
+
+    Returns
+    -------
+
+    Tuple[Optional[int], int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address. Then what Qt left in 'size'.
+    """
+    #  char *QBinaryJsonPrivate::MutableData::takeRawData(uint *size)
+    size = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZN18QBinaryJsonPrivate11MutableData11takeRawDataEPj',
+        ctypes.addressof(size),
+    )
+    return given, size.value
+
   def compact(self) -> None:
     """
     Calls Qt's 'void QBinaryJsonPrivate::MutableData::compact()'.
@@ -306,14 +352,3 @@ class MutableData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QBinaryJsonPrivate11MutableData7compactEv',
     )
-
-  @staticmethod
-  def takeRawData(*__, **_) -> Never:
-    """
-    Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint *size)':
-    gives 'char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.MutableData.takeRawData' has no cute function "
-        "yet. Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint "
-        "*size)': gives 'char', which has no cute class yet.")

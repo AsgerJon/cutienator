@@ -19,13 +19,18 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtGui import QColor, QImage
-  from . import QOpenGLTexturePrivate
+  from . import QOpenGLPixelTransferOptions, QOpenGLTexturePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QImage = WAIT['QImage']
+  QOpenGLPixelTransferOptions = WAIT['QOpenGLPixelTransferOptions']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
@@ -37,15 +42,15 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTexture that has a ritual and that Python can
-  call so far, 66 names in all: 'target', 'create', 'destroy', 'isCreated',
+  call so far, 67 names in all: 'target', 'create', 'destroy', 'isCreated',
   'textureId', 'bind', 'release', 'isBound', 'boundTextureId', 'setFormat',
   'format', 'setSize', 'width', 'height', 'depth', 'setMipLevels',
   'mipLevels', 'maximumMipLevels', 'setLayers', 'layers', 'faces',
   'setSamples', 'samples', 'setFixedSamplePositions',
   'isFixedSamplePositions', 'allocateStorage', 'isStorageAllocated',
-  'createTextureView', 'isTextureView', 'setData', 'hasFeature',
-  'setMipBaseLevel', 'mipBaseLevel', 'setMipMaxLevel', 'mipMaxLevel',
-  'setMipLevelRange', 'setAutoMipMapGenerationEnabled',
+  'createTextureView', 'isTextureView', 'setData', 'setCompressedData',
+  'hasFeature', 'setMipBaseLevel', 'mipBaseLevel', 'setMipMaxLevel',
+  'mipMaxLevel', 'setMipLevelRange', 'setAutoMipMapGenerationEnabled',
   'isAutoMipMapGenerationEnabled', 'generateMipMaps', 'setSwizzleMask',
   'swizzleMask', 'setDepthStencilMode', 'depthStencilMode',
   'setComparisonFunction', 'comparisonFunction', 'setComparisonMode',
@@ -62,65 +67,6 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QOpenGLTexture::~QOpenGLTexture()': the destructor: Python never
     removes a C++ QOpenGLTexture.
-  - Qt's 'void QOpenGLTexture::setData(int mipLevel, int layer, CubeMapFace
-    cubeFace, PixelFormat sourceFormat, PixelType sourceType, const void
-    *data, const QOpenGLPixelTransferOptions *const options)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int mipLevel, int layer, int
-    layerCount, CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType
-    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int mipLevel, int layer, PixelFormat
-    sourceFormat, PixelType sourceType, const void *data, const
-    QOpenGLPixelTransferOptions *const options)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int mipLevel, PixelFormat
-    sourceFormat, PixelType sourceType, const void *data, const
-    QOpenGLPixelTransferOptions *const options)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(PixelFormat sourceFormat, PixelType
-    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
-    int width, int height, int depth, PixelFormat sourceFormat, PixelType
-    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
-    int width, int height, int depth, int mipLevel, PixelFormat sourceFormat,
-    PixelType sourceType, const void *data, const QOpenGLPixelTransferOptions
-    *const options)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
-    int width, int height, int depth, int mipLevel, int layer, PixelFormat
-    sourceFormat, PixelType sourceType, const void *data, const
-    QOpenGLPixelTransferOptions *const options)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
-    int width, int height, int depth, int mipLevel, int layer, CubeMapFace
-    cubeFace, PixelFormat sourceFormat, PixelType sourceType, const void
-    *data, const QOpenGLPixelTransferOptions *const options)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
-    int width, int height, int depth, int mipLevel, int layer, CubeMapFace
-    cubeFace, int layerCount, PixelFormat sourceFormat, PixelType sourceType,
-    const void *data, const QOpenGLPixelTransferOptions *const options)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int layer,
-    CubeMapFace cubeFace, int dataSize, const void *data, const
-    QOpenGLPixelTransferOptions *const options)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int layer, int
-    layerCount, CubeMapFace cubeFace, int dataSize, const void *data, const
-    QOpenGLPixelTransferOptions *const options)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int layer, int
-    dataSize, const void *data, const QOpenGLPixelTransferOptions *const
-    options)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int dataSize,
-    const void *data, const QOpenGLPixelTransferOptions *const options)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLTexture::setCompressedData(int dataSize, const void
-    *data, const QOpenGLPixelTransferOptions *const options)': names 'void',
-    which has no cute class yet.
   - Qt's 'std::pair<int, int> QOpenGLTexture::mipLevelRange() const': gives a
     type Python has no way to take yet.
   - Qt's 'std::pair<Filter, Filter> QOpenGLTexture::minMagFilters() const':
@@ -158,9 +104,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QOpenGLTexture.
   - Each name of Qt's QOpenGLTexture that has no cute function yet,
-    'levelOfDetailRange', 'minMagFilters', 'mipLevelRange',
-    'setCompressedData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLTexture, each a class in here as in
@@ -1298,6 +1243,1001 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
         self._valueOf(image), genMipMaps.value,
     )
 
+  @overload(int, int, CubeMapFace, PixelFormat, PixelType, object)
+  @overload(
+      int, int, CubeMapFace, PixelFormat, PixelType, object,
+      QOpenGLPixelTransferOptions,
+  )
+  @overload(int, int, CubeMapFace, PixelFormat, PixelType, object, NoneType)
+  def setData(
+      self,
+      mipLevel: int,
+      layer: int,
+      cubeFace: CubeMapFace,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int mipLevel, int layer,
+    CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType sourceType,
+    const void *data, const QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    cubeFace : CubeMapFace
+      Passed on as its number.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int mipLevel, int layer, CubeMapFace
+    #      cubeFace, PixelFormat sourceFormat, PixelType sourceType, const
+    #      void *data, const QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiNS_11CubeMapFaceENS_11PixelFor'
+        'matENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
+        mipLevel, layer, cubeFace.value, sourceFormat.value,
+        sourceType.value, data[0], self._addressOf(options),
+    )
+
+  @overload(int, int, int, CubeMapFace, PixelFormat, PixelType, object)
+  @overload(
+      int, int, int, CubeMapFace, PixelFormat, PixelType, object,
+      QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, CubeMapFace, PixelFormat, PixelType, object, NoneType,
+  )
+  def setData(
+      self,
+      mipLevel: int,
+      layer: int,
+      layerCount: int,
+      cubeFace: CubeMapFace,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int mipLevel, int layer, int
+    layerCount, CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType
+    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
+    options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    layerCount : int
+      Passed on as it is.
+
+    cubeFace : CubeMapFace
+      Passed on as its number.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int mipLevel, int layer, int layerCount,
+    #      CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType
+    #      sourceType, const void *data, const QOpenGLPixelTransferOptions
+    #      *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiiNS_11CubeMapFaceENS_11PixelFo'
+        'rmatENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
+        mipLevel, layer, layerCount, cubeFace.value, sourceFormat.value,
+        sourceType.value, data[0], self._addressOf(options),
+    )
+
+  @overload(int, int, PixelFormat, PixelType, object)
+  @overload(
+      int, int, PixelFormat, PixelType, object, QOpenGLPixelTransferOptions,
+  )
+  @overload(int, int, PixelFormat, PixelType, object, NoneType)
+  def setData(
+      self,
+      mipLevel: int,
+      layer: int,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int mipLevel, int layer,
+    PixelFormat sourceFormat, PixelType sourceType, const void *data, const
+    QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int mipLevel, int layer, PixelFormat
+    #      sourceFormat, PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiNS_11PixelFormatENS_9PixelType'
+        'EPKvPK27QOpenGLPixelTransferOptions',
+        mipLevel, layer, sourceFormat.value, sourceType.value, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(int, PixelFormat, PixelType, object)
+  @overload(int, PixelFormat, PixelType, object, QOpenGLPixelTransferOptions)
+  @overload(int, PixelFormat, PixelType, object, NoneType)
+  def setData(
+      self,
+      mipLevel: int,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int mipLevel, PixelFormat
+    sourceFormat, PixelType sourceType, const void *data, const
+    QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int mipLevel, PixelFormat sourceFormat,
+    #      PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiNS_11PixelFormatENS_9PixelTypeE'
+        'PKvPK27QOpenGLPixelTransferOptions',
+        mipLevel, sourceFormat.value, sourceType.value, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(PixelFormat, PixelType, object)
+  @overload(PixelFormat, PixelType, object, QOpenGLPixelTransferOptions)
+  @overload(PixelFormat, PixelType, object, NoneType)
+  def setData(
+      self,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(PixelFormat sourceFormat,
+    PixelType sourceType, const void *data, const QOpenGLPixelTransferOptions
+    *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(PixelFormat sourceFormat, PixelType
+    #      sourceType, const void *data, const QOpenGLPixelTransferOptions
+    #      *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataENS_11PixelFormatENS_9PixelTypeEP'
+        'KvPK27QOpenGLPixelTransferOptions',
+        sourceFormat.value, sourceType.value, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(int, int, int, int, int, int, PixelFormat, PixelType, object)
+  @overload(
+      int, int, int, int, int, int, PixelFormat, PixelType, object,
+      QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, int, int, int, PixelFormat, PixelType, object, NoneType,
+  )
+  def setData(
+      self,
+      xOffset: int,
+      yOffset: int,
+      zOffset: int,
+      width: int,
+      height: int,
+      depth: int,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int
+    zOffset, int width, int height, int depth, PixelFormat sourceFormat,
+    PixelType sourceType, const void *data, const QOpenGLPixelTransferOptions
+    *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    xOffset : int
+      Passed on as it is.
+
+    yOffset : int
+      Passed on as it is.
+
+    zOffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
+    #      int width, int height, int depth, PixelFormat sourceFormat,
+    #      PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiiiiiNS_11PixelFormatENS_9Pixel'
+        'TypeEPKvPK27QOpenGLPixelTransferOptions',
+        xOffset, yOffset, zOffset, width, height, depth, sourceFormat.value,
+        sourceType.value, data[0], self._addressOf(options),
+    )
+
+  @overload(
+      int, int, int, int, int, int, int, PixelFormat, PixelType, object,
+  )
+  @overload(
+      int, int, int, int, int, int, int, PixelFormat, PixelType, object,
+      QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, int, int, int, int, PixelFormat, PixelType, object,
+      NoneType,
+  )
+  def setData(
+      self,
+      xOffset: int,
+      yOffset: int,
+      zOffset: int,
+      width: int,
+      height: int,
+      depth: int,
+      mipLevel: int,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int
+    zOffset, int width, int height, int depth, int mipLevel, PixelFormat
+    sourceFormat, PixelType sourceType, const void *data, const
+    QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    xOffset : int
+      Passed on as it is.
+
+    yOffset : int
+      Passed on as it is.
+
+    zOffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    mipLevel : int
+      Passed on as it is.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
+    #      int width, int height, int depth, int mipLevel, PixelFormat
+    #      sourceFormat, PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiNS_11PixelFormatENS_9Pixe'
+        'lTypeEPKvPK27QOpenGLPixelTransferOptions',
+        xOffset, yOffset, zOffset, width, height, depth, mipLevel,
+        sourceFormat.value, sourceType.value, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(
+      int, int, int, int, int, int, int, int, PixelFormat, PixelType, object,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, PixelFormat, PixelType, object,
+      QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, PixelFormat, PixelType, object,
+      NoneType,
+  )
+  def setData(
+      self,
+      xOffset: int,
+      yOffset: int,
+      zOffset: int,
+      width: int,
+      height: int,
+      depth: int,
+      mipLevel: int,
+      layer: int,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int
+    zOffset, int width, int height, int depth, int mipLevel, int layer,
+    PixelFormat sourceFormat, PixelType sourceType, const void *data, const
+    QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    xOffset : int
+      Passed on as it is.
+
+    yOffset : int
+      Passed on as it is.
+
+    zOffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
+    #      int width, int height, int depth, int mipLevel, int layer,
+    #      PixelFormat sourceFormat, PixelType sourceType, const void *data,
+    #      const QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiiNS_11PixelFormatENS_9Pix'
+        'elTypeEPKvPK27QOpenGLPixelTransferOptions',
+        xOffset, yOffset, zOffset, width, height, depth, mipLevel, layer,
+        sourceFormat.value, sourceType.value, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(
+      int, int, int, int, int, int, int, int, CubeMapFace, PixelFormat,
+      PixelType, object,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, CubeMapFace, PixelFormat,
+      PixelType, object, QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, CubeMapFace, PixelFormat,
+      PixelType, object, NoneType,
+  )
+  def setData(
+      self,
+      xOffset: int,
+      yOffset: int,
+      zOffset: int,
+      width: int,
+      height: int,
+      depth: int,
+      mipLevel: int,
+      layer: int,
+      cubeFace: CubeMapFace,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int
+    zOffset, int width, int height, int depth, int mipLevel, int layer,
+    CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType sourceType,
+    const void *data, const QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    xOffset : int
+      Passed on as it is.
+
+    yOffset : int
+      Passed on as it is.
+
+    zOffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    cubeFace : CubeMapFace
+      Passed on as its number.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
+    #      int width, int height, int depth, int mipLevel, int layer,
+    #      CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType
+    #      sourceType, const void *data, const QOpenGLPixelTransferOptions
+    #      *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiiNS_11CubeMapFaceENS_11Pi'
+        'xelFormatENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
+        xOffset, yOffset, zOffset, width, height, depth, mipLevel, layer,
+        cubeFace.value, sourceFormat.value, sourceType.value, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(
+      int, int, int, int, int, int, int, int, CubeMapFace, int, PixelFormat,
+      PixelType, object,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, CubeMapFace, int, PixelFormat,
+      PixelType, object, QOpenGLPixelTransferOptions,
+  )
+  @overload(
+      int, int, int, int, int, int, int, int, CubeMapFace, int, PixelFormat,
+      PixelType, object, NoneType,
+  )
+  def setData(
+      self,
+      xOffset: int,
+      yOffset: int,
+      zOffset: int,
+      width: int,
+      height: int,
+      depth: int,
+      mipLevel: int,
+      layer: int,
+      cubeFace: CubeMapFace,
+      layerCount: int,
+      sourceFormat: PixelFormat,
+      sourceType: PixelType,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setData(int xOffset, int yOffset, int
+    zOffset, int width, int height, int depth, int mipLevel, int layer,
+    CubeMapFace cubeFace, int layerCount, PixelFormat sourceFormat, PixelType
+    sourceType, const void *data, const QOpenGLPixelTransferOptions *const
+    options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#setData
+
+    Parameters
+    ----------
+
+    xOffset : int
+      Passed on as it is.
+
+    yOffset : int
+      Passed on as it is.
+
+    zOffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    depth : int
+      Passed on as it is.
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    cubeFace : CubeMapFace
+      Passed on as its number.
+
+    layerCount : int
+      Passed on as it is.
+
+    sourceFormat : PixelFormat
+      Passed on as its number.
+
+    sourceType : PixelType
+      Passed on as its number.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
+    #      int width, int height, int depth, int mipLevel, int layer,
+    #      CubeMapFace cubeFace, int layerCount, PixelFormat sourceFormat,
+    #      PixelType sourceType, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiiNS_11CubeMapFaceEiNS_11P'
+        'ixelFormatENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
+        xOffset, yOffset, zOffset, width, height, depth, mipLevel, layer,
+        cubeFace.value, layerCount, sourceFormat.value, sourceType.value,
+        data[0], self._addressOf(options),
+    )
+
+  @overload(int, int, CubeMapFace, int, object)
+  @overload(int, int, CubeMapFace, int, object, QOpenGLPixelTransferOptions)
+  @overload(int, int, CubeMapFace, int, object, NoneType)
+  def setCompressedData(
+      self,
+      mipLevel: int,
+      layer: int,
+      cubeFace: CubeMapFace,
+      dataSize: int,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int
+    layer, CubeMapFace cubeFace, int dataSize, const void *data, const
+    QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#setCompressedData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    cubeFace : CubeMapFace
+      Passed on as its number.
+
+    dataSize : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setCompressedData(int mipLevel, int layer,
+    #      CubeMapFace cubeFace, int dataSize, const void *data, const
+    #      QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture17setCompressedDataEiiNS_11CubeMapFaceEiP'
+        'KvPK27QOpenGLPixelTransferOptions',
+        mipLevel, layer, cubeFace.value, dataSize, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(int, int, int, CubeMapFace, int, object)
+  @overload(
+      int, int, int, CubeMapFace, int, object, QOpenGLPixelTransferOptions,
+  )
+  @overload(int, int, int, CubeMapFace, int, object, NoneType)
+  def setCompressedData(
+      self,
+      mipLevel: int,
+      layer: int,
+      layerCount: int,
+      cubeFace: CubeMapFace,
+      dataSize: int,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int
+    layer, int layerCount, CubeMapFace cubeFace, int dataSize, const void
+    *data, const QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#setCompressedData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    layerCount : int
+      Passed on as it is.
+
+    cubeFace : CubeMapFace
+      Passed on as its number.
+
+    dataSize : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setCompressedData(int mipLevel, int layer, int
+    #      layerCount, CubeMapFace cubeFace, int dataSize, const void *data,
+    #      const QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture17setCompressedDataEiiiNS_11CubeMapFaceEi'
+        'PKvPK27QOpenGLPixelTransferOptions',
+        mipLevel, layer, layerCount, cubeFace.value, dataSize, data[0],
+        self._addressOf(options),
+    )
+
+  @overload(int, int, int, object)
+  @overload(int, int, int, object, QOpenGLPixelTransferOptions)
+  @overload(int, int, int, object, NoneType)
+  def setCompressedData(
+      self,
+      mipLevel: int,
+      layer: int,
+      dataSize: int,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int
+    layer, int dataSize, const void *data, const QOpenGLPixelTransferOptions
+    *const options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#setCompressedData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    layer : int
+      Passed on as it is.
+
+    dataSize : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setCompressedData(int mipLevel, int layer, int
+    #      dataSize, const void *data, const QOpenGLPixelTransferOptions
+    #      *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture17setCompressedDataEiiiPKvPK27QOpenGLPixe'
+        'lTransferOptions',
+        mipLevel, layer, dataSize, data[0], self._addressOf(options),
+    )
+
+  @overload(int, int, object)
+  @overload(int, int, object, QOpenGLPixelTransferOptions)
+  @overload(int, int, object, NoneType)
+  def setCompressedData(
+      self,
+      mipLevel: int,
+      dataSize: int,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int
+    dataSize, const void *data, const QOpenGLPixelTransferOptions *const
+    options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#setCompressedData
+
+    Parameters
+    ----------
+
+    mipLevel : int
+      Passed on as it is.
+
+    dataSize : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setCompressedData(int mipLevel, int dataSize,
+    #      const void *data, const QOpenGLPixelTransferOptions *const
+    #      options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture17setCompressedDataEiiPKvPK27QOpenGLPixel'
+        'TransferOptions',
+        mipLevel, dataSize, data[0], self._addressOf(options),
+    )
+
+  @overload(int, object)
+  @overload(int, object, QOpenGLPixelTransferOptions)
+  @overload(int, object, NoneType)
+  def setCompressedData(
+      self,
+      dataSize: int,
+      data: object,
+      options: Optional[QOpenGLPixelTransferOptions] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTexture::setCompressedData(int dataSize, const
+    void *data, const QOpenGLPixelTransferOptions *const options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#setCompressedData
+
+    Parameters
+    ----------
+
+    dataSize : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    options : Optional[QOpenGLPixelTransferOptions]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QOpenGLTexture::setCompressedData(int dataSize, const void *data,
+    #      const QOpenGLPixelTransferOptions *const options)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN14QOpenGLTexture17setCompressedDataEiPKvPK27QOpenGLPixelT'
+        'ransferOptions',
+        dataSize, data[0], self._addressOf(options),
+    )
+
   @overload(int)
   def setMipBaseLevel(self, baseLevel: int) -> None:
     """
@@ -2114,44 +3054,3 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
         "'QOpenGLTexture.mipLevelRange' has no cute function yet. Qt's "
         "'std::pair<int, int> QOpenGLTexture::mipLevelRange() const': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def setCompressedData(*__, **_) -> Never:
-    """
-    - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int layer,
-      CubeMapFace cubeFace, int dataSize, const void *data, const
-      QOpenGLPixelTransferOptions *const options)': names 'void', which has
-      no cute class yet.
-    - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int layer,
-      int layerCount, CubeMapFace cubeFace, int dataSize, const void *data,
-      const QOpenGLPixelTransferOptions *const options)': names 'void', which
-      has no cute class yet.
-    - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int layer,
-      int dataSize, const void *data, const QOpenGLPixelTransferOptions
-      *const options)': names 'void', which has no cute class yet.
-    - Qt's 'void QOpenGLTexture::setCompressedData(int mipLevel, int
-      dataSize, const void *data, const QOpenGLPixelTransferOptions *const
-      options)': names 'void', which has no cute class yet.
-    - Qt's 'void QOpenGLTexture::setCompressedData(int dataSize, const void
-      *data, const QOpenGLPixelTransferOptions *const options)': names
-      'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexture.setCompressedData' has no cute function yet. Qt's "
-        "'void QOpenGLTexture::setCompressedData(int mipLevel, int layer, "
-        "CubeMapFace cubeFace, int dataSize, const void *data, const "
-        "QOpenGLPixelTransferOptions *const options)': names 'void', which "
-        "has no cute class yet. Qt's 'void "
-        "QOpenGLTexture::setCompressedData(int mipLevel, int layer, int "
-        "layerCount, CubeMapFace cubeFace, int dataSize, const void *data, "
-        "const QOpenGLPixelTransferOptions *const options)': names 'void', "
-        "which has no cute class yet. Qt's 'void "
-        "QOpenGLTexture::setCompressedData(int mipLevel, int layer, int "
-        "dataSize, const void *data, const QOpenGLPixelTransferOptions "
-        "*const options)': names 'void', which has no cute class yet. Qt's "
-        "'void QOpenGLTexture::setCompressedData(int mipLevel, int "
-        "dataSize, const void *data, const QOpenGLPixelTransferOptions "
-        "*const options)': names 'void', which has no cute class yet. Qt's "
-        "'void QOpenGLTexture::setCompressedData(int dataSize, const void "
-        "*data, const QOpenGLPixelTransferOptions *const options)': names "
-        "'void', which has no cute class yet.")

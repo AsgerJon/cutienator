@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from ..QtGui import QGradient
@@ -68,9 +69,10 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   'handleTextureChanged', 'handleTextureProviderDestroyed', 'updateMaterial',
   'attributes'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QSGCurveFillNode that Python can read are attributes,
-  9 in all: 'm_uncookedIndexes', 'm_fillGradient', 'm_textureProvider',
-  'm_boundsSize', 'm_fillTransform', 'm_color', 'm_gradientType', 'm_debug',
-  'm_useStandardDerivatives'; see the section 'NAMESPACE'.
+  10 in all: 'm_uncookedVertexes', 'm_uncookedIndexes', 'm_fillGradient',
+  'm_textureProvider', 'm_boundsSize', 'm_fillTransform', 'm_color',
+  'm_gradientType', 'm_debug', 'm_useStandardDerivatives'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +109,456 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QSGCurveFillNode, each a class in here as
+  #  in C++.
+
+  class CurveNodeVertex(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGCurveFillNode::CurveNodeVertex: a plain Python
+    object standing in front of one C++ QSGCurveFillNode::CurveNodeVertex.
+
+    C++ hands a QSGCurveFillNode::CurveNodeVertex around as a copy, so every
+    C++ QSGCurveFillNode::CurveNodeVertex behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGCurveFillNode::CurveNodeVertex yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGCurveFillNode::CurveNodeVertex that Python can read are attributes, 11
+    in all: 'x', 'y', 'u', 'v', 'w', 'dudx', 'dvdx', 'dudy', 'dvdy', 'nx',
+    'ny'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGCurveFillNode::CurveNodeVertex::~CurveNodeVertex()': the
+      destructor: Python removes its C++ QSGCurveFillNode::CurveNodeVertex by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGCurveFillNode::CurveNodeVertex is created at the first use,
+      not by 'QSGCurveFillNode::CurveNodeVertex(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGCurveFillNode::CurveNodeVertex back gives a copy
+      the ritual made for Python, in a new cute
+      QSGCurveFillNode::CurveNodeVertex.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGCurveFillNode::CurveNodeVertex'
+
+    #  Qt's '~QSGCurveFillNode::CurveNodeVertex()'. Naming it makes this a
+    #  value class: Python owns every C++ QSGCurveFillNode::CurveNodeVertex
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QSGCurveFillNode15CurveNodeVertexD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGCurveFillNode::CurveNodeVertex, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    x = Field()
+    y = Field()
+    u = Field()
+    v = Field()
+    w = Field()
+    dudx = Field()
+    dvdx = Field()
+    dudy = Field()
+    dvdy = Field()
+    nx = Field()
+    ny = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.GET
+    def _getX(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::x'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::x
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex1x',
+      )
+
+    @y.GET
+    def _getY(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::y'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::y
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex1y',
+      )
+
+    @u.GET
+    def _getU(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::u'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::u
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex1u',
+      )
+
+    @v.GET
+    def _getV(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::v'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::v
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex1v',
+      )
+
+    @w.GET
+    def _getW(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::w'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::w
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex1w',
+      )
+
+    @dudx.GET
+    def _getDudx(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::dudx'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::dudx
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex4dudx',
+      )
+
+    @dvdx.GET
+    def _getDvdx(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::dvdx'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::dvdx
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex4dvdx',
+      )
+
+    @dudy.GET
+    def _getDudy(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::dudy'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::dudy
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex4dudy',
+      )
+
+    @dvdy.GET
+    def _getDvdy(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::dvdy'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::dvdy
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex4dvdy',
+      )
+
+    @nx.GET
+    def _getNx(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::nx'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::nx
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex2nx',
+      )
+
+    @ny.GET
+    def _getNy(self) -> float:
+      """
+      Reads Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::ny'.
+      """
+      #  reads the data member float QSGCurveFillNode::CurveNodeVertex::ny
+      return self.uglySide.call(
+          'ritual_get_16QSGCurveFillNode15CurveNodeVertex2ny',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.SET
+    def _setX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::x'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('x', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::x
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex1x', value,
+      )
+
+    @y.SET
+    def _setY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::y'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('y', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::y
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex1y', value,
+      )
+
+    @u.SET
+    def _setU(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::u'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('u', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::u
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex1u', value,
+      )
+
+    @v.SET
+    def _setV(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::v'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('v', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::v
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex1v', value,
+      )
+
+    @w.SET
+    def _setW(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::w'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('w', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::w
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex1w', value,
+      )
+
+    @dudx.SET
+    def _setDudx(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QSGCurveFillNode::CurveNodeVertex::dudx'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dudx', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::dudx
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex4dudx', value,
+      )
+
+    @dvdx.SET
+    def _setDvdx(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QSGCurveFillNode::CurveNodeVertex::dvdx'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dvdx', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::dvdx
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex4dvdx', value,
+      )
+
+    @dudy.SET
+    def _setDudy(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QSGCurveFillNode::CurveNodeVertex::dudy'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dudy', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::dudy
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex4dudy', value,
+      )
+
+    @dvdy.SET
+    def _setDvdy(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QSGCurveFillNode::CurveNodeVertex::dvdy'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dvdy', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::dvdy
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex4dvdy', value,
+      )
+
+    @nx.SET
+    def _setNx(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::nx'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('nx', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::nx
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex2nx', value,
+      )
+
+    @ny.SET
+    def _setNy(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSGCurveFillNode::CurveNodeVertex::ny'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('ny', value, int, float)
+      #  writes the data member float QSGCurveFillNode::CurveNodeVertex::ny
+      self.uglySide.call(
+          'ritual_set_16QSGCurveFillNode15CurveNodeVertex2ny', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CurveNodeVertex:
+      """
+      Gives a new QSGCurveFillNode::CurveNodeVertex made by Qt's copy
+      constructor: a C++ QSGCurveFillNode::CurveNodeVertex of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGCurveFillNode.CurveNodeVertex(self)
+
+    def __deepcopy__(self, memo: dict) -> CurveNodeVertex:
+      """As '__copy__': C++ copies a QSGCurveFillNode::CurveNodeVertex whole."""
+      return QSGCurveFillNode.CurveNodeVertex(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGCurveFillNode::CurveNodeVertex::CurveNodeVertex()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgcurvefillnode-curvenodevertex.html
+      """
+      #  QSGCurveFillNode::CurveNodeVertex::CurveNodeVertex()
+      self._noteCreation(
+          QSGCurveFillNode.CurveNodeVertex, lambda: Rituals.call(
+              'ritual_ZN16QSGCurveFillNode15CurveNodeVertexC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGCurveFillNode.CurveNodeVertex) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGCurveFillNode::CurveNodeVertex::CurveNodeVertex(const
+      QSGCurveFillNode::CurveNodeVertex &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgcurvefillnode-curvenodevertex.html
+
+      Parameters
+      ----------
+
+      other : QSGCurveFillNode.CurveNodeVertex
+        Passed on as a value: Qt reads the C++
+        QSGCurveFillNode::CurveNodeVertex, which stays Python's own.
+      """
+      #  QSGCurveFillNode::CurveNodeVertex::CurveNodeVertex(const
+      #      QSGCurveFillNode::CurveNodeVertex &other)
+      self._noteCreation(
+          QSGCurveFillNode.CurveNodeVertex, lambda: Rituals.call(
+              'ritual_ZN16QSGCurveFillNode15CurveNodeVertexC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSGCurveFillNode::CurveNodeVertex>': the list of
+  #  QSGCurveFillNode::CurveNodeVertex, which 'QList[CurveNodeVertex]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QSGCurveFillNode::CurveNodeVertex.
+  QList.createKind(
+      CurveNodeVertex, 'value',
+      make='ritual_list_make_QSGCurveFillNode__CurveNodeVertex',
+      add='ritual_list_add_QSGCurveFillNode__CurveNodeVertex',
+      size='ritual_list_size_QSGCurveFillNode__CurveNodeVertex',
+      at='ritual_list_at_QSGCurveFillNode__CurveNodeVertex',
+      drop='ritual_list_drop_QSGCurveFillNode__CurveNodeVertex',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +653,7 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_uncookedVertexes = Field()
   m_uncookedIndexes = Field()
   m_fillGradient = Field()
   m_textureProvider = Field()
@@ -216,6 +669,21 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uncookedVertexes.GET
+  def _getM_uncookedVertexes(self) -> QList[CurveNodeVertex]:
+    """
+    Reads Qt's data member 'QList<QSGCurveFillNode::CurveNodeVertex>
+    QSGCurveFillNode::m_uncookedVertexes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGCurveFillNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<CurveNodeVertex>
+    #      QSGCurveFillNode::m_uncookedVertexes
+    address = self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode18m_uncookedVertexes',
+    )
+    return QList[QSGCurveFillNode.CurveNodeVertex]._cuteInside(address, self)
 
   @m_uncookedIndexes.GET
   def _getM_uncookedIndexes(self) -> QList['quint32']:
@@ -515,6 +983,25 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uncookedVertexes.SET
+  def _setM_uncookedVertexes(self, value: QList[CurveNodeVertex]) -> None:
+    """
+    Writes Qt's data member 'QList<QSGCurveFillNode::CurveNodeVertex>
+    QSGCurveFillNode::m_uncookedVertexes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGCurveFillNode.CurveNodeVertex](value)
+    if not isinstance(value, QList[QSGCurveFillNode.CurveNodeVertex]):
+      raise TypeException(
+          'm_uncookedVertexes', value, QList[QSGCurveFillNode.CurveNodeVertex])
+    #  writes the data member QList<CurveNodeVertex>
+    #      QSGCurveFillNode::m_uncookedVertexes
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode18m_uncookedVertexes',
+        self._valueOf(value),
+    )
 
   @m_uncookedIndexes.SET
   def _setM_uncookedIndexes(self, value: QList['quint32']) -> None:

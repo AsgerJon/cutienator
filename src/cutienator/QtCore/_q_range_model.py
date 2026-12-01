@@ -53,7 +53,7 @@ class QRangeModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QRangeModel that has a ritual and that Python can
-  call so far, 59 names in all: 'metaObject', 'tr', 'index', 'parent',
+  call so far, 60 names in all: 'metaObject', 'tr', 'index', 'parent',
   'sibling', 'rowCount', 'columnCount', 'flags', 'headerData',
   'setHeaderData', 'data', 'setData', 'itemData', 'setItemData',
   'clearItemData', 'insertColumns', 'removeColumns', 'moveColumns',
@@ -68,8 +68,8 @@ class QRangeModel(QAbstractItemModel):
   'autoConnectPolicy', 'setAutoConnectPolicy', 'roleNamesChanged',
   'autoConnectPolicyChanged', 'sortRoleChanged', 'sortCollatorChanged',
   'supportedDragActionsChanged', 'supportedDropActionsChanged',
-  'resetInternalData', 'event', 'eventFilter'. It can be made from Python, in
-  1 way; see '__init__'.
+  'resetInternalData', 'event', 'eventFilter', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +80,8 @@ class QRangeModel(QAbstractItemModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QRangeModel::~QRangeModel()': the destructor: Python never removes
     a C++ QRangeModel.
-  - Qt's 'QRangeModelPrivate *QRangeModel::d_func()': gives
-    'QRangeModelPrivate', which has no cute class yet.
-  - Qt's 'const QRangeModelPrivate *QRangeModel::d_func() const': gives
-    'QRangeModelPrivate', which has no cute class yet.
+  - Qt's 'const QRangeModelPrivate *QRangeModel::d_func() const': takes in
+    Python what 'QRangeModelPrivate *QRangeModel::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -198,6 +196,13 @@ class QRangeModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRangeModel'
+  #  The signals Qt declares in QRangeModel, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'roleNamesChanged', 'autoConnectPolicyChanged', 'sortRoleChanged',
+      'sortCollatorChanged', 'supportedDragActionsChanged',
+      'supportedDropActionsChanged',
+  )
 
   #  A C++ QRangeModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1815,3 +1820,19 @@ class QRangeModel(QAbstractItemModel):
     return self.uglySide.call(
         ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QRangeModelPrivate *QRangeModel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QRangeModelPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QRangeModelPrivate *QRangeModel::d_func()
+    return self.uglySide.call('ritual_ZN11QRangeModel6d_funcEv')

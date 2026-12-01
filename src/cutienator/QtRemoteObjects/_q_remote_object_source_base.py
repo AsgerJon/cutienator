@@ -12,6 +12,7 @@ QRemoteObjectSourceBase binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -51,9 +52,9 @@ class QRemoteObjectSourceBase(QObject):
   -----------
 
   Every function of Qt's QRemoteObjectSourceBase that has a ritual and that
-  Python can call so far, 4 names in all: 'hasAdapter', 'name', 'isRoot',
-  'invoke'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
+  Python can call so far, 5 names in all: 'hasAdapter', 'name', 'isRoot',
+  'marshalArgs', 'invoke'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
   QRemoteObjectSourceBase that Python can read are attributes, 6 in all:
   'm_object', 'm_adapter', 'm_api', 'm_marshalledArgs', 'm_objectChecksum',
   'd'; see the section 'NAMESPACE'.
@@ -63,8 +64,6 @@ class QRemoteObjectSourceBase(QObject):
 
   - Qt's 'QRemoteObjectSourceBase::~QRemoteObjectSourceBase()': the
     destructor: Python never removes a C++ QRemoteObjectSourceBase.
-  - Qt's 'QVariantList *QRemoteObjectSourceBase::marshalArgs(int index, void
-    **a)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -91,9 +90,8 @@ class QRemoteObjectSourceBase(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectSourceBase that has no cute function yet,
-    '__init__', 'handleMetaCall', 'marshalArgs', 'resetObject',
-    'setConnections', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'handleMetaCall', 'resetObject', 'setConnections', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QRemoteObjectSourceBase, each a class in
@@ -774,6 +772,42 @@ class QRemoteObjectSourceBase(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, object)
+  def marshalArgs(self, index: int, a: object) -> Optional[int]:
+    """
+    Calls Qt's 'QVariantList *QRemoteObjectSourceBase::marshalArgs(int index,
+    void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectsourcebase.html#marshalArgs
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVariantList *', as a number; None when Qt
+      gave back no address.
+    """
+    #  QVariantList *QRemoteObjectSourceBase::marshalArgs(int index, void
+    #      **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN23QRemoteObjectSourceBase11marshalArgsEiPPv', index, a[0],
+    )
+
   @overload(QMetaObject.Call, int, QList[QVariant])
   @overload(QMetaObject.Call, int, QList[QVariant], QVariant)
   @overload(QMetaObject.Call, int, QList[QVariant], NoneType)
@@ -833,18 +867,6 @@ class QRemoteObjectSourceBase(QObject):
         "'QRemoteObjectPackets::CodecBase::send(QList<QtROIoDeviceBase*> "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def marshalArgs(*__, **_) -> Never:
-    """
-    Qt's 'QVariantList *QRemoteObjectSourceBase::marshalArgs(int index, void
-    **a)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectSourceBase.marshalArgs' has no cute function yet. "
-        "Qt's 'QVariantList *QRemoteObjectSourceBase::marshalArgs(int "
-        "index, void **a)': takes a type Python has no way to hand over yet."
-    )
 
   @staticmethod
   def resetObject(*__, **_) -> Never:

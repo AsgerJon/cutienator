@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QNativeIpcKey, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaObject, QSharedMemoryPrivate
 
@@ -38,11 +38,11 @@ class QSharedMemory(QObject):
   -----------
 
   Every function of Qt's QSharedMemory that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'd_func', 'setKey',
+  call so far, 22 names in all: 'metaObject', 'tr', 'd_func', 'setKey',
   'key', 'setNativeKey', 'nativeKey', 'nativeIpcKey', 'create', 'size',
-  'attach', 'isAttached', 'detach', 'lock', 'unlock', 'error', 'errorString',
-  'isKeyTypeSupported', 'platformSafeKey', 'legacyNativeKey'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'attach', 'isAttached', 'detach', 'data', 'constData', 'lock', 'unlock',
+  'error', 'errorString', 'isKeyTypeSupported', 'platformSafeKey',
+  'legacyNativeKey'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +55,8 @@ class QSharedMemory(QObject):
     in Python what 'QSharedMemoryPrivate *QSharedMemory::d_func()' takes.
   - Qt's 'QSharedMemory::~QSharedMemory()': the destructor: Python never
     removes a C++ QSharedMemory.
-  - Qt's 'void *QSharedMemory::data()': gives 'void', which has no cute class
-    yet.
-  - Qt's 'const void *QSharedMemory::constData() const': gives 'void', which
-    has no cute class yet.
-  - Qt's 'const void *QSharedMemory::data() const': gives 'void', which has
-    no cute class yet.
+  - Qt's 'const void *QSharedMemory::data() const': takes in Python what
+    'void *QSharedMemory::data()' takes.
 
   What has no ritual
   ------------------
@@ -81,9 +77,6 @@ class QSharedMemory(QObject):
   - Qt tells when it has removed the C++ QSharedMemory. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSharedMemory that has no cute function yet,
-    'constData', 'data', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSharedMemory, each a class in here as in
@@ -185,8 +178,12 @@ class QSharedMemory(QObject):
     )
 
   @staticmethod
+  @overload(str)
   @overload(str, QNativeIpcKey.Type)
-  def platformSafeKey(key: str, type: QNativeIpcKey.Type) -> QNativeIpcKey:
+  def platformSafeKey(
+      key: str,
+      type: QNativeIpcKey.Type = QNativeIpcKey.Type(256),
+  ) -> QNativeIpcKey:
     """
     Calls Qt's 'QNativeIpcKey QSharedMemory::platformSafeKey(const QString
     &key, QNativeIpcKey::Type type)'.
@@ -200,7 +197,8 @@ class QSharedMemory(QObject):
       Passed on as it is: a QString is made of it for the call.
 
     type : QNativeIpcKey.Type
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      QNativeIpcKey.Type(256).
 
     Returns
     -------
@@ -362,6 +360,22 @@ class QSharedMemory(QObject):
     """
     #  bool QSharedMemory::isAttached() const
     return self.uglySide.call('ritual_ZNK13QSharedMemory10isAttachedEv')
+
+  def constData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QSharedMemory::constData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsharedmemory.html#constData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QSharedMemory::constData() const
+    return self.uglySide.call('ritual_ZNK13QSharedMemory9constDataEv')
 
   def error(self) -> SharedMemoryError:
     """
@@ -650,6 +664,22 @@ class QSharedMemory(QObject):
     #  bool QSharedMemory::detach()
     return self.uglySide.call('ritual_ZN13QSharedMemory6detachEv')
 
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSharedMemory::data()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsharedmemory.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSharedMemory::data()
+    return self.uglySide.call('ritual_ZN13QSharedMemory4dataEv')
+
   def lock(self) -> bool:
     """
     Calls Qt's 'bool QSharedMemory::lock()'.
@@ -667,28 +697,3 @@ class QSharedMemory(QObject):
     """
     #  bool QSharedMemory::unlock()
     return self.uglySide.call('ritual_ZN13QSharedMemory6unlockEv')
-
-  @staticmethod
-  def constData(*__, **_) -> Never:
-    """
-    Qt's 'const void *QSharedMemory::constData() const': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSharedMemory.constData' has no cute function yet. Qt's 'const "
-        "void *QSharedMemory::constData() const': gives 'void', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    - Qt's 'void *QSharedMemory::data()': gives 'void', which has no cute
-      class yet.
-    - Qt's 'const void *QSharedMemory::data() const': gives 'void', which has
-      no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSharedMemory.data' has no cute function yet. Qt's 'void "
-        "*QSharedMemory::data()': gives 'void', which has no cute class "
-        "yet. Qt's 'const void *QSharedMemory::data() const': gives 'void', "
-        "which has no cute class yet.")

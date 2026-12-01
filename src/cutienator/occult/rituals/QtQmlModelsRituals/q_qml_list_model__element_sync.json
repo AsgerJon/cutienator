@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQmlModels/6.12.0/QtQmlModels/private/qqmllistmodel_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QQmlListModel11ElementSyncC1Ev": ["address"],
+    "ritual_get_13QQmlListModel11ElementSync3src": ["address", "address"],
+    "ritual_set_13QQmlListModel11ElementSync3src": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlListModel11ElementSync6target": ["address", "address"],
+    "ritual_set_13QQmlListModel11ElementSync6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlListModel11ElementSync8srcIndex": ["int", "address"],
+    "ritual_set_13QQmlListModel11ElementSync8srcIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QQmlListModel11ElementSync11targetIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13QQmlListModel11ElementSync11targetIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QQmlListModel11ElementSync12changedRoles": [
+      "address", "address"
+    ],
+    "ritual_set_13QQmlListModel11ElementSync12changedRoles": [
+      "nothing", "address", "address"
+    ]
+  }
+}

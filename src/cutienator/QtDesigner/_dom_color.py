@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -73,6 +74,16 @@ class DomColor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomColor.
   """
+
+  #  The enums Qt writes inside DomColor, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """The enum 'DomColor::Child' of Qt, with the 3 names Qt gives in it."""
+
+    Red = Kee[int](1)
+    Green = Kee[int](2)
+    Blue = Kee[int](4)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

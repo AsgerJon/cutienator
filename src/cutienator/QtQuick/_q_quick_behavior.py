@@ -57,8 +57,8 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
   -----------
 
   Every function of Qt's QQuickBehavior that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'setTarget', 'write',
-  'bindable', 'animation', 'setAnimation', 'enabled', 'setEnabled',
+  call so far, 16 names in all: 'metaObject', 'tr', 'd_func', 'setTarget',
+  'write', 'bindable', 'animation', 'setAnimation', 'enabled', 'setEnabled',
   'targetValue', 'targetProperty', 'componentFinalized', 'enabledChanged',
   'targetValueChanged', 'targetPropertyChanged'. It can be made from Python,
   in 1 way; see '__init__'.
@@ -70,10 +70,8 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
     inner workings.
   - Qt's 'int QQuickBehavior::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickBehaviorPrivate *QQuickBehavior::d_func()': gives
-    'QQuickBehaviorPrivate', which has no cute class yet.
-  - Qt's 'const QQuickBehaviorPrivate *QQuickBehavior::d_func() const': gives
-    'QQuickBehaviorPrivate', which has no cute class yet.
+  - Qt's 'const QQuickBehaviorPrivate *QQuickBehavior::d_func() const': takes
+    in Python what 'QQuickBehaviorPrivate *QQuickBehavior::d_func()' takes.
   - Qt's 'QQuickBehavior::~QQuickBehavior()': the destructor: Python never
     removes a C++ QQuickBehavior.
 
@@ -152,6 +150,11 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickBehavior'
+  #  The signals Qt declares in QQuickBehavior, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'enabledChanged', 'targetValueChanged', 'targetPropertyChanged',
+  )
 
   #  Qt's QQuickBehavior is built on more than one class. The part of a C++
   #  QQuickBehavior that belongs to a class after the first begins somewhere
@@ -368,6 +371,22 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickBehaviorPrivate *QQuickBehavior::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickbehavior.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickBehaviorPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickBehaviorPrivate *QQuickBehavior::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickBehavior6d_funcEv')
 
   @overload(QVariant)
   def write(self, value: QVariant) -> None:

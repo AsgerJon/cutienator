@@ -20,14 +20,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Tuple
 
-  from . import QGridLayoutBox
+  from . import QGridLayoutBox, QGridLayoutRowInfo
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGridLayoutBox = WAIT['QGridLayoutBox']
+  QGridLayoutRowInfo = WAIT['QGridLayoutRowInfo']
 
 
 class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
@@ -43,24 +49,17 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGridLayoutRowData that has a ritual and that Python
-  can call so far, 3 names in all: 'reset', 'totalBox', 'stealBox'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGridLayoutRowData that Python can read are attributes, 5 in all: 'ignore',
-  'boxes', 'stretches', 'spacings', 'hasIgnoreFlag'; see the section
-  'NAMESPACE'.
+  can call so far, 5 names in all: 'reset', 'distributeMultiCells',
+  'calculateGeometries', 'totalBox', 'stealBox'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QGridLayoutRowData that
+  Python can read are attributes, 5 in all: 'ignore', 'boxes', 'stretches',
+  'spacings', 'hasIgnoreFlag'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGridLayoutRowData::~QGridLayoutRowData()': the destructor: Python
     removes its C++ QGridLayoutRowData by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QGridLayoutRowData.
 
   What to expect
   --------------
@@ -74,9 +73,6 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGridLayoutRowData back gives a copy the ritual made
     for Python, in a new cute QGridLayoutRowData.
-  - Each name of Qt's QGridLayoutRowData that has no cute function yet,
-    'calculateGeometries', 'distributeMultiCells', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,6 +380,101 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
     #  void QGridLayoutRowData::reset(int count)
     self.uglySide.call('ritual_ZN18QGridLayoutRowData5resetEi', count)
 
+  @overload(QGridLayoutRowInfo, bool)
+  def distributeMultiCells(
+      self,
+      rowInfo: QGridLayoutRowInfo,
+      snapToPixelGrid: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QGridLayoutRowData::distributeMultiCells(const
+    QGridLayoutRowInfo &rowInfo, bool snapToPixelGrid)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutrowdata.html#distributeMultiCells
+
+    Parameters
+    ----------
+
+    rowInfo : QGridLayoutRowInfo
+      Passed on as a value: Qt reads the C++ QGridLayoutRowInfo, which stays
+      Python's own.
+
+    snapToPixelGrid : bool
+      Passed on as it is.
+    """
+    #  void QGridLayoutRowData::distributeMultiCells(const QGridLayoutRowInfo
+    #      &rowInfo, bool snapToPixelGrid)
+    self.uglySide.call(
+        'ritual_ZN18QGridLayoutRowData20distributeMultiCellsERK18QGridLayou'
+        'tRowInfob',
+        self._valueOf(rowInfo), snapToPixelGrid,
+    )
+
+  @overload(int, int, float, QGridLayoutBox, QGridLayoutRowInfo, bool)
+  def calculateGeometries(
+      self,
+      start: int,
+      end: int,
+      targetSize: float,
+      totalBox: QGridLayoutBox,
+      rowInfo: QGridLayoutRowInfo,
+      snapToPixelGrid: bool,
+  ) -> Tuple[float, float, float]:
+    """
+    Calls Qt's 'void QGridLayoutRowData::calculateGeometries(int start, int
+    end, qreal targetSize, qreal *positions, qreal *sizes, qreal *descents,
+    const QGridLayoutBox &totalBox, const QGridLayoutRowInfo &rowInfo, bool
+    snapToPixelGrid)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutrowdata.html#calculateGeometries
+
+    Parameters
+    ----------
+
+    start : int
+      Passed on as it is.
+
+    end : int
+      Passed on as it is.
+
+    targetSize : float
+      Passed on as it is.
+
+    totalBox : QGridLayoutBox
+      Passed on as a value: Qt reads the C++ QGridLayoutBox, which stays
+      Python's own.
+
+    rowInfo : QGridLayoutRowInfo
+      Passed on as a value: Qt reads the C++ QGridLayoutRowInfo, which stays
+      Python's own.
+
+    snapToPixelGrid : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float, float]
+      What Qt left in 'positions', 'sizes' and 'descents', in that order.
+    """
+    #  void QGridLayoutRowData::calculateGeometries(int start, int end, qreal
+    #      targetSize, qreal *positions, qreal *sizes, qreal *descents, const
+    #      QGridLayoutBox &totalBox, const QGridLayoutRowInfo &rowInfo, bool
+    #      snapToPixelGrid)
+    positions = ctypes.c_double()
+    sizes = ctypes.c_double()
+    descents = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN18QGridLayoutRowData19calculateGeometriesEiidPdS0_S0_RK14'
+        'QGridLayoutBoxRK18QGridLayoutRowInfob',
+        start, end, targetSize, ctypes.addressof(positions),
+        ctypes.addressof(sizes), ctypes.addressof(descents),
+        self._valueOf(totalBox), self._valueOf(rowInfo), snapToPixelGrid,
+    )
+    return positions.value, sizes.value, descents.value
+
   @overload(int, int, int)
   def stealBox(
       self,
@@ -425,42 +516,3 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
         ctypes.addressof(sizes),
     )
     return positions.value, sizes.value
-
-  @staticmethod
-  def calculateGeometries(*__, **_) -> Never:
-    """
-    Qt's 'void QGridLayoutRowData::calculateGeometries(int start, int end,
-    qreal targetSize, qreal *positions, qreal *sizes, qreal *descents, const
-    QGridLayoutBox &totalBox, const QGridLayoutRowInfo &rowInfo, bool
-    snapToPixelGrid)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'LAYOUTITEMSIZE_MAX'; did you mean 'QLAYOUTSIZE_MAX'?.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutRowData.calculateGeometries' has no cute function yet. "
-        "Qt's 'void QGridLayoutRowData::calculateGeometries(int start, int "
-        "end, qreal targetSize, qreal *positions, qreal *sizes, qreal "
-        "*descents, const QGridLayoutBox &totalBox, const "
-        "QGridLayoutRowInfo &rowInfo, bool snapToPixelGrid)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'LAYOUTITEMSIZE_MAX'; did you mean 'QLAYOUTSIZE_MAX'?.")
-
-  @staticmethod
-  def distributeMultiCells(*__, **_) -> Never:
-    """
-    Qt's 'void QGridLayoutRowData::distributeMultiCells(const
-    QGridLayoutRowInfo &rowInfo, bool snapToPixelGrid)': leans on
-    'QGridLayoutRowData::calculateGeometries(int, int, double, double*,
-    double*, double*, QGridLayoutBox const&, QGridLayoutRowInfo const&,
-    bool)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutRowData.distributeMultiCells' has no cute function "
-        "yet. Qt's 'void QGridLayoutRowData::distributeMultiCells(const "
-        "QGridLayoutRowInfo &rowInfo, bool snapToPixelGrid)': leans on "
-        "'QGridLayoutRowData::calculateGeometries(int, int, double, "
-        "double*, double*, double*, QGridLayoutBox const&, "
-        "QGridLayoutRowInfo const&, bool)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")

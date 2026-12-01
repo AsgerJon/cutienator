@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "Qt3DExtras/6.12.0/Qt3DExtras/private/qtextureatlas_p_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1Ev": ["address"],
+    "ritual_get_10Qt3DExtras17QTextureAtlasData6Update11textureInfo": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17QTextureAtlasData6Update11textureInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17QTextureAtlasData6Update5image": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17QTextureAtlasData6Update5image": [
+      "nothing", "address", "address"
+    ]
+  }
+}

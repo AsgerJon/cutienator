@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QModbusPdu
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
 else:
@@ -25,6 +25,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QModbusRequest(QModbusPdu):
@@ -43,16 +47,15 @@ class QModbusRequest(QModbusPdu):
   -----------
 
   Every function of Qt's QModbusRequest that has a ritual and that Python can
-  call so far, 2 names in all: 'minimumDataSize', 'calculateDataSize'. It can
-  be made from Python, in 4 ways; see '__init__'.
+  call so far, 3 names in all: 'minimumDataSize', 'calculateDataSize',
+  'registerDataSizeCalculator'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QModbusRequest::~QModbusRequest()': the destructor: Python removes
     its C++ QModbusRequest by it, and has no other use for it.
-  - Qt's 'void QModbusRequest::registerDataSizeCalculator(FunctionCode fc,
-    CalcFuncPtr func)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -71,9 +74,6 @@ class QModbusRequest(QModbusPdu):
     is as in C++.
   - A function giving a QModbusRequest back gives a copy the ritual made for
     Python, in a new cute QModbusRequest.
-  - Each name of Qt's QModbusRequest that has no cute function yet,
-    'registerDataSizeCalculator', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +124,39 @@ class QModbusRequest(QModbusPdu):
     return Rituals.call(
         'ritual_ZN14QModbusRequest17calculateDataSizeERKS_',
         CuteMixin._valueOf(pdu),
+    )
+
+  @staticmethod
+  @overload(QModbusPdu.FunctionCode, int)
+  @overload(QModbusPdu.FunctionCode, NoneType)
+  def registerDataSizeCalculator(
+      fc: QModbusPdu.FunctionCode,
+      func: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QModbusRequest::registerDataSizeCalculator(FunctionCode
+    fc, CalcFuncPtr func)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusrequest.html#registerDataSizeCalculator
+
+    Parameters
+    ----------
+
+    fc : QModbusPdu.FunctionCode
+      Passed on as its number.
+
+    func : Optional[int]
+      The address of a 'int (*)(const QModbusRequest &)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QModbusRequest::registerDataSizeCalculator(FunctionCode fc,
+    #      CalcFuncPtr func)
+    Rituals.call(
+        'ritual_ZN14QModbusRequest26registerDataSizeCalculatorEN10QModbusPd'
+        'u12FunctionCodeEPFiRKS_E',
+        fc.value, func,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,12 +268,12 @@ class QModbusRequest(QModbusPdu):
     ----------
 
     pdu : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
     """
     #  QModbusRequest::QModbusRequest(const QModbusPdu &pdu)
     self._noteCreation(QModbusRequest, lambda: Rituals.call(
-        'ritual_ZN14QModbusRequestC1ERK10QModbusPdu', self._addressOf(pdu),
+        'ritual_ZN14QModbusRequestC1ERK10QModbusPdu', self._valueOf(pdu),
     ))
 
   @overload(QModbusPdu.FunctionCode)
@@ -297,16 +330,3 @@ class QModbusRequest(QModbusPdu):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def registerDataSizeCalculator(*__, **_) -> Never:
-    """
-    Qt's 'void QModbusRequest::registerDataSizeCalculator(FunctionCode fc,
-    CalcFuncPtr func)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QModbusRequest.registerDataSizeCalculator' has no cute function "
-        "yet. Qt's 'void "
-        "QModbusRequest::registerDataSizeCalculator(FunctionCode fc, "
-        "CalcFuncPtr func)': takes a type Python has no way to hand over "
-        "yet.")

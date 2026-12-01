@@ -212,6 +212,20 @@ class QXYSeries(QAbstractSeries):
   __qt_class__ = 'QXYSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QXYSeries, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+      'pointReplaced', 'pointRemoved', 'pointAdded', 'colorChanged',
+      'selectedColorChanged', 'pointsReplaced', 'pointLabelsFormatChanged',
+      'pointLabelsVisibilityChanged', 'pointLabelsFontChanged',
+      'pointLabelsColorChanged', 'pointLabelsClippingChanged',
+      'pointsRemoved', 'penChanged', 'selectedPointsChanged',
+      'lightMarkerChanged', 'selectedLightMarkerChanged',
+      'bestFitLineVisibilityChanged', 'bestFitLinePenChanged',
+      'bestFitLineColorChanged', 'pointsConfigurationChanged',
+      'markerSizeChanged',
+  )
 
   #  A C++ QXYSeries Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

@@ -55,18 +55,19 @@ class QThreadPoolPrivate(QObjectPrivate):
   'tooManyThreadsActive', 'maxThreadCount', 'startThread', 'reset',
   'waitForDone', 'clear', 'stealAndRunRunnable'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QThreadPoolPrivate that
-  Python can read are attributes, 8 in all: 'queue', 'objectName',
-  'requestedMaxThreadCount', 'reservedThreads', 'activeThreads', 'stackSize',
-  'threadPriority', 'serviceLevel'; see the section 'NAMESPACE'.
+  Python can read are attributes, 9 in all: 'queue', 'objectName',
+  'expiryTimeout', 'requestedMaxThreadCount', 'reservedThreads',
+  'activeThreads', 'stackSize', 'threadPriority', 'serviceLevel'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QThreadPool *QThreadPoolPrivate::q_func() const': takes in
     Python what 'QThreadPool *QThreadPoolPrivate::q_func()' takes.
-  - Qt's 'reads the data member std::chrono::duration<int, std::milli>
-    QThreadPoolPrivate::expiryTimeout': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member std::chrono::duration<int, std::milli>
+    QThreadPoolPrivate::expiryTimeout': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -114,6 +115,7 @@ class QThreadPoolPrivate(QObjectPrivate):
   #  changed has no function writing it, and writing it is refused.
   queue = Field()
   objectName = Field()
+  expiryTimeout = Field()
   requestedMaxThreadCount = Field()
   reservedThreads = Field()
   activeThreads = Field()
@@ -147,6 +149,18 @@ class QThreadPoolPrivate(QObjectPrivate):
     """
     #  reads the data member QString QThreadPoolPrivate::objectName
     return self.uglySide.call('ritual_get_18QThreadPoolPrivate10objectName')
+
+  @expiryTimeout.GET
+  def _getExpiryTimeout(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::duration<int, std::milli>
+    QThreadPoolPrivate::expiryTimeout'.
+    """
+    #  reads the data member std::chrono::duration<int, std::milli>
+    #      QThreadPoolPrivate::expiryTimeout
+    return self.uglySide.call(
+        'ritual_get_18QThreadPoolPrivate13expiryTimeout',
+    )
 
   @requestedMaxThreadCount.GET
   def _getRequestedMaxThreadCount(self) -> int:

@@ -998,6 +998,9 @@
     "ritual_get_20QQmlJSTypePropagator12m_returnType": ["address", "address"],
     "ritual_set_20QQmlJSTypePropagator12m_returnType": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN20QQmlJSTypePropagator16startInstructionEN3QV44Moth5Instr4TypeE": [
+      "int", "address", "int"
     ]
   }
 }

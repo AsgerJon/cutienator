@@ -25,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QQmlEngineExtensionInterface, QQmlExtensionInterface
+  from . import QQmlTypeLoaderNetworkReplyProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,12 +54,12 @@ class QQmlTypeLoaderThread(QQmlThread):
   -----------
 
   Every function of Qt's QQmlTypeLoaderThread that has a ritual and that
-  Python can call so far, 2 names in all: 'initializeExtensionMain',
-  'initializeEngineExtensionMain'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QQmlTypeLoaderThread that Python can read are attributes, 3 in all:
-  'm_loader', 'm_networkAccessManager', 'm_networkReplyProxy'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 3 names in all: 'networkReplyProxy',
+  'initializeExtensionMain', 'initializeEngineExtensionMain'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QQmlTypeLoaderThread that Python can
+  read are attributes, 3 in all: 'm_loader', 'm_networkAccessManager',
+  'm_networkReplyProxy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,7 +87,7 @@ class QQmlTypeLoaderThread(QQmlThread):
   What has no ritual
   ------------------
 
-  15 of the 24 functions Qt declares: 15 leans on 'QQmlThread.
+  14 of the 24 functions Qt declares: 14 leans on 'QQmlThread.
 
   What to expect
   --------------
@@ -107,7 +108,7 @@ class QQmlTypeLoaderThread(QQmlThread):
     'loadWithCachedUnit', 'loadWithCachedUnitAsync',
     'loadWithCachedUnitThread', 'loadWithStaticData',
     'loadWithStaticDataAsync', 'loadWithStaticDataThread',
-    'networkAccessManager', 'networkReplyProxy', holds a function that raises
+    'networkAccessManager', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -186,6 +187,29 @@ class QQmlTypeLoaderThread(QQmlThread):
     #      QQmlTypeLoaderThread::m_networkReplyProxy
     address = self.uglySide.call(
         'ritual_get_20QQmlTypeLoaderThread19m_networkReplyProxy',
+    )
+    from . import QQmlTypeLoaderNetworkReplyProxy
+    return QQmlTypeLoaderNetworkReplyProxy._cuteAt(address)
+
+  def networkReplyProxy(self) -> Optional[QQmlTypeLoaderNetworkReplyProxy]:
+    """
+    Calls Qt's 'QQmlTypeLoaderNetworkReplyProxy
+    *QQmlTypeLoaderThread::networkReplyProxy() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloaderthread.html#networkReplyProxy
+
+    Returns
+    -------
+
+    Optional[QQmlTypeLoaderNetworkReplyProxy]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlTypeLoaderNetworkReplyProxy
+    #      *QQmlTypeLoaderThread::networkReplyProxy() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQmlTypeLoaderThread17networkReplyProxyEv',
     )
     from . import QQmlTypeLoaderNetworkReplyProxy
     return QQmlTypeLoaderNetworkReplyProxy._cuteAt(address)
@@ -637,7 +661,7 @@ class QQmlTypeLoaderThread(QQmlThread):
   def networkAccessManager(*__, **_) -> Never:
     """
     Qt's 'QNetworkAccessManager *QQmlTypeLoaderThread::networkAccessManager()
-    const': leans on 'QQmlThread::isThisThread() const', which Qt's source
+    const': leans on 'QQmlThread::threadObject() const', which Qt's source
     does not mark for use from outside Qt and has no code for that could be
     taken.
     """
@@ -645,22 +669,6 @@ class QQmlTypeLoaderThread(QQmlThread):
         "'QQmlTypeLoaderThread.networkAccessManager' has no cute function "
         "yet. Qt's 'QNetworkAccessManager "
         "*QQmlTypeLoaderThread::networkAccessManager() const': leans on "
-        "'QQmlThread::isThisThread() const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def networkReplyProxy(*__, **_) -> Never:
-    """
-    Qt's 'QQmlTypeLoaderNetworkReplyProxy
-    *QQmlTypeLoaderThread::networkReplyProxy() const': leans on
-    'QQmlThread::isThisThread() const', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoaderThread.networkReplyProxy' has no cute function yet. "
-        "Qt's 'QQmlTypeLoaderNetworkReplyProxy "
-        "*QQmlTypeLoaderThread::networkReplyProxy() const': leans on "
-        "'QQmlThread::isThisThread() const', which Qt's source does not "
+        "'QQmlThread::threadObject() const', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

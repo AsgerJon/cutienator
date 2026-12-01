@@ -55,16 +55,9 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
   -----------
 
   Every function of Qt's QAccessibleQuickApplicationWindow that has a ritual
-  and that Python can call so far, 3 names in all: 'attributeKeys',
-  'attributeValue', 'applicationWindow'. It can be made from Python, in 1
-  way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleQuickApplicationWindow::interface_cast(QAccessible::
-    InterfaceType t)': gives 'void', which has no cute class yet.
+  and that Python can call so far, 4 names in all: 'interface_cast',
+  'attributeKeys', 'attributeValue', 'applicationWindow'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -261,3 +254,37 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleQuickApplicationWindow::interface_cast(QAccessible::
+    InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickapplicationwindow.html
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleQuickApplicationWindow::interface_cast(QAccessible::
+    #      InterfaceType t)
+    ritual = (
+        'ritual_ZN33QAccessibleQuickApplicationWindow14interface_castEN11QA'
+        'ccessible13InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN33QAccessibleQuickApplicationWindow14interface_cast'
+          'EN11QAccessible13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)

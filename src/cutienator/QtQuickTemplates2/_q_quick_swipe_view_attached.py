@@ -43,11 +43,11 @@ class QQuickSwipeViewAttached(QObject):
   -----------
 
   Every function of Qt's QQuickSwipeViewAttached that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'index',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'index',
   'isCurrentItem', 'view', 'isNextItem', 'isPreviousItem', 'indexChanged',
   'isCurrentItemChanged', 'viewChanged', 'isNextItemChanged',
-  'isPreviousItemChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isPreviousItemChanged', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,11 +56,10 @@ class QQuickSwipeViewAttached(QObject):
     Qt's own inner workings.
   - Qt's 'int QQuickSwipeViewAttached::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickSwipeViewAttachedPrivate *QQuickSwipeViewAttached::d_func()':
-    gives 'QQuickSwipeViewAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickSwipeViewAttachedPrivate
-    *QQuickSwipeViewAttached::d_func() const': gives
-    'QQuickSwipeViewAttachedPrivate', which has no cute class yet.
+    *QQuickSwipeViewAttached::d_func() const': takes in Python what
+    'QQuickSwipeViewAttachedPrivate *QQuickSwipeViewAttached::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -138,6 +137,12 @@ class QQuickSwipeViewAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSwipeViewAttached'
+  #  The signals Qt declares in QQuickSwipeViewAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexChanged', 'isCurrentItemChanged', 'viewChanged',
+      'isNextItemChanged', 'isPreviousItemChanged',
+  )
 
   #  Fallback Variables
 
@@ -354,3 +359,21 @@ class QQuickSwipeViewAttached(QObject):
     self.uglySide.call(
         'ritual_ZN23QQuickSwipeViewAttached21isPreviousItemChangedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSwipeViewAttachedPrivate
+    *QQuickSwipeViewAttached::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswipeviewattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSwipeViewAttachedPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickSwipeViewAttachedPrivate *QQuickSwipeViewAttached::d_func()
+    return self.uglySide.call('ritual_ZN23QQuickSwipeViewAttached6d_funcEv')

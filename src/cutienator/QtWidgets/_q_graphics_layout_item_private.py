@@ -782,7 +782,7 @@ class QGraphicsLayoutItemPrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'QSizeF *QGraphicsLayoutItemPrivate::effectiveSizeHints(const QSizeF
     &constraint) const': Qt's library has no name for it, and its code in
     Qt's source does not compile apart from its file: use of undeclared
-    identifier 'normalizeHints'.
+    identifier 'combineSize'.
     """
     raise NotImplementedError(
         "'QGraphicsLayoutItemPrivate.effectiveSizeHints' has no cute "
@@ -790,4 +790,4 @@ class QGraphicsLayoutItemPrivate(CuteMixin, metaclass=MetaCute):
         "*QGraphicsLayoutItemPrivate::effectiveSizeHints(const QSizeF "
         "&constraint) const': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'normalizeHints'.")
+        "undeclared identifier 'combineSize'.")

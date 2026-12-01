@@ -123,6 +123,15 @@ class QQuick3DGeometry(QQuick3DObject):
     TriangleFan = Kee[int](4)
     Triangles = Kee[int](5)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DGeometry::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   #  The classes Qt writes inside QQuick3DGeometry, each a class in here as
   #  in C++.
 
@@ -682,6 +691,9 @@ class QQuick3DGeometry(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DGeometry'
+  #  The signals Qt declares in QQuick3DGeometry, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('geometryNodeDirty', 'geometryChanged')
 
   #  A C++ QQuick3DGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

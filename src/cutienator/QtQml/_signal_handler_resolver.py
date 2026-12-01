@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList
-from . import QQmlCompilePass
+from . import QQmlCompilePass, QQmlPropertyCache, QQmlPropertyResolver, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -67,12 +67,6 @@ class SignalHandlerResolver(QQmlCompilePass):
   - Qt's 'SignalHandlerResolver::~SignalHandlerResolver()': the destructor:
     Python removes its C++ SignalHandlerResolver by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -380,6 +374,7 @@ class SignalHandlerResolver(QQmlCompilePass):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   def resolveSignalHandlerExpressions(self) -> bool:
     """
     Calls Qt's 'bool
@@ -392,4 +387,62 @@ class SignalHandlerResolver(QQmlCompilePass):
     return self.uglySide.call(
         'ritual_ZN21SignalHandlerResolver31resolveSignalHandlerExpressionsE'
         'v',
+    )
+
+  @overload(WAIT['QmlIR.Object'], str, QQmlPropertyCache.ConstPtr)
+  @overload(NoneType, str, QQmlPropertyCache.ConstPtr)
+  @overload(
+      WAIT['QmlIR.Object'], str, QQmlPropertyCache.ConstPtr,
+      QQmlPropertyResolver.RevisionCheck,
+  )
+  @overload(
+      NoneType, str, QQmlPropertyCache.ConstPtr,
+      QQmlPropertyResolver.RevisionCheck,
+  )
+  def resolveSignalHandlerExpressions(
+      self,
+      obj: Optional[QmlIR.Object],
+      typeName: str,
+      propertyCache: QQmlPropertyCache.ConstPtr,
+      revisionCheck: QQmlPropertyResolver.RevisionCheck = (
+          QQmlPropertyResolver.RevisionCheck.CheckRevision),
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    SignalHandlerResolver::resolveSignalHandlerExpressions(const
+    QmlIR::Object *obj, const QString &typeName, const
+    QQmlPropertyCache::ConstPtr &propertyCache,
+    QQmlPropertyResolver::RevisionCheck revisionCheck)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/signalhandlerresolver.html
+
+    Parameters
+    ----------
+
+    obj : Optional[QmlIR.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    typeName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    propertyCache : QQmlPropertyCache.ConstPtr
+      Passed on as a value: Qt reads the C++ QQmlPropertyCache::ConstPtr,
+      which stays Python's own.
+
+    revisionCheck : QQmlPropertyResolver.RevisionCheck
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlPropertyResolver.RevisionCheck.CheckRevision.
+    """
+    #  bool SignalHandlerResolver::resolveSignalHandlerExpressions(const
+    #      QmlIR::Object *obj, const QString &typeName, const
+    #      QQmlPropertyCache::ConstPtr &propertyCache,
+    #      QQmlPropertyResolver::RevisionCheck revisionCheck)
+    return self.uglySide.call(
+        'ritual_ZN21SignalHandlerResolver31resolveSignalHandlerExpressionsE'
+        'PKN5QmlIR6ObjectERK7QStringRKN17QQmlPropertyCache8ConstPtrEN20QQml'
+        'PropertyResolver13RevisionCheckE',
+        self._addressOf(obj), typeName, self._valueOf(propertyCache),
+        revisionCheck.value,
     )

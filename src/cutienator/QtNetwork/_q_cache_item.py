@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QFileDevice
 else:
@@ -45,22 +45,17 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCacheItem that has a ritual and that Python can
-  call so far, 5 names in all: 'size', 'reset', 'writeHeader',
-  'writeCompressedData', 'canCompress'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QCacheItem that Python can read
-  are attributes, 2 in all: 'metaData', 'file'; see the section 'NAMESPACE'.
+  call so far, 6 names in all: 'size', 'reset', 'writeHeader',
+  'writeCompressedData', 'read', 'canCompress'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QCacheItem that Python
+  can read are attributes, 2 in all: 'metaData', 'file'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCacheItem::~QCacheItem()': the destructor: Python never removes a
     C++ QCacheItem.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -72,8 +67,6 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCacheItem.
-  - Each name of Qt's QCacheItem that has no cute function yet, 'read', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,16 +271,26 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(device),
     )
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+  @overload(QFileDevice, bool)
+  @overload(NoneType, bool)
+  def read(self, device: Optional[QFileDevice], readData: bool) -> bool:
     """
-    Qt's 'bool QCacheItem::read(QFileDevice *device, bool readData)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'CacheMagic'.
+    Calls Qt's 'bool QCacheItem::read(QFileDevice *device, bool readData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcacheitem.html#read
+
+    Parameters
+    ----------
+
+    device : Optional[QFileDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    readData : bool
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QCacheItem.read' has no cute function yet. Qt's 'bool "
-        "QCacheItem::read(QFileDevice *device, bool readData)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'CacheMagic'.")
+    #  bool QCacheItem::read(QFileDevice *device, bool readData)
+    return self.uglySide.call(
+        'ritual_ZN10QCacheItem4readEP11QFileDeviceb',
+        self._addressOf(device), readData,
+    )

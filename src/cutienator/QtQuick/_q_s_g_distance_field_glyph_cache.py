@@ -53,19 +53,20 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGDistanceFieldGlyphCache that has a ritual and
-  that Python can call so far, 25 names in all: 'referenceFont', 'fontScale',
+  that Python can call so far, 28 names in all: 'referenceFont', 'fontScale',
   'distanceFieldRadius', 'glyphCount', 'doubleGlyphResolution',
   'renderTypeQuality', 'glyphMetrics', 'glyphTexCoord', 'glyphTexture',
   'populate', 'release', 'update', 'registerGlyphNode',
   'unregisterGlyphNode', 'processPendingGlyphs',
   'eightBitFormatIsAlphaSwizzled', 'screenSpaceDerivativesSupported',
-  'isActive', 'storeGlyphs', 'setGlyphsTexture', 'markGlyphsToRender',
-  'removeGlyph', 'updateRhiTexture', 'containsGlyph', 'baseFontSize'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QSGDistanceFieldGlyphCache that
-  Python can read are attributes, 5 in all: 'm_doubleGlyphResolution',
-  'm_renderTypeQuality', 'm_referenceFont', 'm_glyphCount', 'm_textures'; see
-  the section 'NAMESPACE'.
+  'isActive', 'storeGlyphs', 'setGlyphsPosition', 'setGlyphsTexture',
+  'markGlyphsToRender', 'removeGlyph', 'updateRhiTexture', 'containsGlyph',
+  'glyphData', 'emptyData', 'baseFontSize'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSGDistanceFieldGlyphCache that Python can read are
+  attributes, 5 in all: 'm_doubleGlyphResolution', 'm_renderTypeQuality',
+  'm_referenceFont', 'm_glyphCount', 'm_textures'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,16 +80,6 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
     &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
-  - Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsPosition(const
-    QList<GlyphPosition> &glyphs)': names
-    'QList<QSGDistanceFieldGlyphCache::GlyphPosition>', which has no cute
-    class yet.
-  - Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t glyph)':
-    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
-    yet.
-  - Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t glyph)':
-    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -109,13 +100,537 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSGDistanceFieldGlyphCache.
   - Each name of Qt's QSGDistanceFieldGlyphCache that has no cute function
-    yet, '__init__', 'emptyData', 'glyphData', 'referenceGlyphs',
-    'releaseGlyphs', 'requestGlyphs', 'setGlyphsPosition', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'referenceGlyphs', 'releaseGlyphs', 'requestGlyphs',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QSGDistanceFieldGlyphCache, each a class in
   #  here as in C++.
+
+  class GlyphData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGDistanceFieldGlyphCache::GlyphData: a plain
+    Python object standing in front of one C++
+    QSGDistanceFieldGlyphCache::GlyphData.
+
+    C++ hands a QSGDistanceFieldGlyphCache::GlyphData around as a copy, so
+    every C++ QSGDistanceFieldGlyphCache::GlyphData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGDistanceFieldGlyphCache::GlyphData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGDistanceFieldGlyphCache::GlyphData that Python can read are
+    attributes, 3 in all: 'boundingRect', 'path', 'ref'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGDistanceFieldGlyphCache::GlyphData::~GlyphData()': the
+      destructor: Python removes its C++
+      QSGDistanceFieldGlyphCache::GlyphData by it, and has no other use for
+      it.
+    - Qt's 'reads the data member Texture *
+      QSGDistanceFieldGlyphCache::GlyphData::texture': gives
+      'QSGDistanceFieldGlyphCache::Texture', which stands beside this class
+      inside 'QSGDistanceFieldGlyphCache' and cannot be named from here.
+    - Qt's 'reads the data member TexCoord
+      QSGDistanceFieldGlyphCache::GlyphData::texCoord': names
+      'QSGDistanceFieldGlyphCache::TexCoord', which stands beside this class
+      inside 'QSGDistanceFieldGlyphCache' and cannot be named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QSGDistanceFieldGlyphCache::GlyphData is created at the first
+      use, not by 'QSGDistanceFieldGlyphCache::GlyphData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGDistanceFieldGlyphCache::GlyphData back gives a
+      copy the ritual made for Python, in a new cute
+      QSGDistanceFieldGlyphCache::GlyphData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGDistanceFieldGlyphCache::GlyphData'
+
+    #  Qt's '~QSGDistanceFieldGlyphCache::GlyphData()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QSGDistanceFieldGlyphCache::GlyphData behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = 'ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGDistanceFieldGlyphCache::GlyphData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    boundingRect = Field()
+    path = Field()
+    ref = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @boundingRect.GET
+    def _getBoundingRect(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QSGDistanceFieldGlyphCache::GlyphData::boundingRect' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGDistanceFieldGlyphCache::GlyphData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      QSGDistanceFieldGlyphCache::GlyphData::boundingRect
+      address = self.uglySide.call(
+          'ritual_get_26QSGDistanceFieldGlyphCache9GlyphData12boundingRect',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @path.GET
+    def _getPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      QSGDistanceFieldGlyphCache::GlyphData::path' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSGDistanceFieldGlyphCache::GlyphData. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QPainterPath
+      #      QSGDistanceFieldGlyphCache::GlyphData::path
+      address = self.uglySide.call(
+          'ritual_get_26QSGDistanceFieldGlyphCache9GlyphData4path',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @ref.GET
+    def _getRef(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QSGDistanceFieldGlyphCache::GlyphData::ref'.
+      """
+      #  reads the data member quint32
+      #      QSGDistanceFieldGlyphCache::GlyphData::ref
+      return self.uglySide.call(
+          'ritual_get_26QSGDistanceFieldGlyphCache9GlyphData3ref',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @boundingRect.SET
+    def _setBoundingRect(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QSGDistanceFieldGlyphCache::GlyphData::boundingRect'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('boundingRect', value, QRectF)
+      #  writes the data member QRectF
+      #      QSGDistanceFieldGlyphCache::GlyphData::boundingRect
+      self.uglySide.call(
+          'ritual_set_26QSGDistanceFieldGlyphCache9GlyphData12boundingRect',
+          self._valueOf(value),
+      )
+
+    @path.SET
+    def _setPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      QSGDistanceFieldGlyphCache::GlyphData::path'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('path', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      QSGDistanceFieldGlyphCache::GlyphData::path
+      self.uglySide.call(
+          'ritual_set_26QSGDistanceFieldGlyphCache9GlyphData4path',
+          self._valueOf(value),
+      )
+
+    @ref.SET
+    def _setRef(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QSGDistanceFieldGlyphCache::GlyphData::ref'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ref', value, int)
+      #  writes the data member quint32
+      #      QSGDistanceFieldGlyphCache::GlyphData::ref
+      self.uglySide.call(
+          'ritual_set_26QSGDistanceFieldGlyphCache9GlyphData3ref', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphData:
+      """
+      Gives a new QSGDistanceFieldGlyphCache::GlyphData made by Qt's copy
+      constructor: a C++ QSGDistanceFieldGlyphCache::GlyphData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSGDistanceFieldGlyphCache.GlyphData(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphData:
+      """As '__copy__': C++ copies a QSGDistanceFieldGlyphCache::GlyphData whole."""
+      return QSGDistanceFieldGlyphCache.GlyphData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDistanceFieldGlyphCache::GlyphData::GlyphData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdistancefieldglyphcache-glyphdata.html
+      """
+      #  QSGDistanceFieldGlyphCache::GlyphData::GlyphData()
+      self._noteCreation(
+          QSGDistanceFieldGlyphCache.GlyphData, lambda: Rituals.call(
+              'ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGDistanceFieldGlyphCache.GlyphData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDistanceFieldGlyphCache::GlyphData::GlyphData(const
+      QSGDistanceFieldGlyphCache::GlyphData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdistancefieldglyphcache-glyphdata.html
+
+      Parameters
+      ----------
+
+      other : QSGDistanceFieldGlyphCache.GlyphData
+        Passed on as a value: Qt reads the C++
+        QSGDistanceFieldGlyphCache::GlyphData, which stays Python's own.
+      """
+      #  QSGDistanceFieldGlyphCache::GlyphData::GlyphData(const
+      #      QSGDistanceFieldGlyphCache::GlyphData &other)
+      self._noteCreation(
+          QSGDistanceFieldGlyphCache.GlyphData, lambda: Rituals.call(
+              'ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class GlyphPosition(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGDistanceFieldGlyphCache::GlyphPosition: a plain
+    Python object standing in front of one C++
+    QSGDistanceFieldGlyphCache::GlyphPosition.
+
+    C++ hands a QSGDistanceFieldGlyphCache::GlyphPosition around as a copy,
+    so every C++ QSGDistanceFieldGlyphCache::GlyphPosition behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGDistanceFieldGlyphCache::GlyphPosition yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGDistanceFieldGlyphCache::GlyphPosition that Python can read are
+    attributes, 2 in all: 'glyph', 'position'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGDistanceFieldGlyphCache::GlyphPosition::~GlyphPosition()': the
+      destructor: Python removes its C++
+      QSGDistanceFieldGlyphCache::GlyphPosition by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGDistanceFieldGlyphCache::GlyphPosition is created at the
+      first use, not by 'QSGDistanceFieldGlyphCache::GlyphPosition(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGDistanceFieldGlyphCache::GlyphPosition back
+      gives a copy the ritual made for Python, in a new cute
+      QSGDistanceFieldGlyphCache::GlyphPosition.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGDistanceFieldGlyphCache::GlyphPosition'
+
+    #  Qt's '~QSGDistanceFieldGlyphCache::GlyphPosition()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QSGDistanceFieldGlyphCache::GlyphPosition behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGDistanceFieldGlyphCache::GlyphPosition,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    glyph = Field()
+    position = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @glyph.GET
+    def _getGlyph(self) -> int:
+      """
+      Reads Qt's data member 'glyph_t
+      QSGDistanceFieldGlyphCache::GlyphPosition::glyph'.
+      """
+      #  reads the data member glyph_t
+      #      QSGDistanceFieldGlyphCache::GlyphPosition::glyph
+      return self.uglySide.call(
+          'ritual_get_26QSGDistanceFieldGlyphCache13GlyphPosition5glyph',
+      )
+
+    @position.GET
+    def _getPosition(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QSGDistanceFieldGlyphCache::GlyphPosition::position' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGDistanceFieldGlyphCache::GlyphPosition. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QSGDistanceFieldGlyphCache::GlyphPosition::position
+      address = self.uglySide.call(
+          'ritual_get_26QSGDistanceFieldGlyphCache13GlyphPosition8position',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @glyph.SET
+    def _setGlyph(self, value: int) -> None:
+      """
+      Writes Qt's data member 'glyph_t
+      QSGDistanceFieldGlyphCache::GlyphPosition::glyph'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('glyph', value, int)
+      #  writes the data member glyph_t
+      #      QSGDistanceFieldGlyphCache::GlyphPosition::glyph
+      self.uglySide.call(
+          'ritual_set_26QSGDistanceFieldGlyphCache13GlyphPosition5glyph',
+          value,
+      )
+
+    @position.SET
+    def _setPosition(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QSGDistanceFieldGlyphCache::GlyphPosition::position'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('position', value, QPointF)
+      #  writes the data member QPointF
+      #      QSGDistanceFieldGlyphCache::GlyphPosition::position
+      self.uglySide.call(
+          'ritual_set_26QSGDistanceFieldGlyphCache13GlyphPosition8position',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphPosition:
+      """
+      Gives a new QSGDistanceFieldGlyphCache::GlyphPosition made by Qt's copy
+      constructor: a C++ QSGDistanceFieldGlyphCache::GlyphPosition of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QSGDistanceFieldGlyphCache.GlyphPosition(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphPosition:
+      """As '__copy__': C++ copies a QSGDistanceFieldGlyphCache::GlyphPosition whole."""
+      return QSGDistanceFieldGlyphCache.GlyphPosition(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDistanceFieldGlyphCache::GlyphPosition::GlyphPosition()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdistancefieldglyphcache-glyphposition.html
+      """
+      #  QSGDistanceFieldGlyphCache::GlyphPosition::GlyphPosition()
+      self._noteCreation(
+          QSGDistanceFieldGlyphCache.GlyphPosition, lambda: Rituals.call(
+              'ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSGDistanceFieldGlyphCache.GlyphPosition,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDistanceFieldGlyphCache::GlyphPosition::GlyphPosition(const
+      QSGDistanceFieldGlyphCache::GlyphPosition &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdistancefieldglyphcache-glyphposition.html
+
+      Parameters
+      ----------
+
+      other : QSGDistanceFieldGlyphCache.GlyphPosition
+        Passed on as a value: Qt reads the C++
+        QSGDistanceFieldGlyphCache::GlyphPosition, which stays Python's own.
+      """
+      #  QSGDistanceFieldGlyphCache::GlyphPosition::GlyphPosition(const
+      #      QSGDistanceFieldGlyphCache::GlyphPosition &other)
+      self._noteCreation(
+          QSGDistanceFieldGlyphCache.GlyphPosition, lambda: Rituals.call(
+              'ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSGDistanceFieldGlyphCache::GlyphPosition>': the list of
+  #  QSGDistanceFieldGlyphCache::GlyphPosition, which 'QList[GlyphPosition]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QSGDistanceFieldGlyphCache::GlyphPosition.
+  QList.createKind(
+      GlyphPosition, 'value',
+      make='ritual_list_make_QSGDistanceFieldGlyphCache__GlyphPosition',
+      add='ritual_list_add_QSGDistanceFieldGlyphCache__GlyphPosition',
+      size='ritual_list_size_QSGDistanceFieldGlyphCache__GlyphPosition',
+      at='ritual_list_at_QSGDistanceFieldGlyphCache__GlyphPosition',
+      drop='ritual_list_drop_QSGDistanceFieldGlyphCache__GlyphPosition',
+  )
 
   class Metrics(CuteMixin, metaclass=MetaCute):
     """
@@ -1429,6 +1944,31 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
+  @overload(QList[GlyphPosition])
+  def setGlyphsPosition(self, glyphs: QList[GlyphPosition]) -> None:
+    """
+    Calls Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsPosition(const
+    QList<GlyphPosition> &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#setGlyphsPosition
+
+    Parameters
+    ----------
+
+    glyphs : QList[GlyphPosition]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSGDistanceFieldGlyphCache::setGlyphsPosition(const
+    #      QList<GlyphPosition> &glyphs)
+    self.uglySide.call(
+        'ritual_ZN26QSGDistanceFieldGlyphCache17setGlyphsPositionERK5QListI'
+        'NS_13GlyphPositionEE',
+        self._valueOf(glyphs),
+    )
+
   @overload(QList['quint32'], Texture)
   def setGlyphsTexture(self, glyphs: QList['quint32'], tex: Texture) -> None:
     """
@@ -1851,31 +2391,61 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSGDistanceFieldGlyphCache13containsGlyphEj', glyph,
     )
 
-  @staticmethod
-  def emptyData(*__, **_) -> Never:
+  @overload(int)
+  def glyphData(self, glyph: int) -> Optional[GlyphData]:
     """
-    Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t glyph)':
-    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.emptyData' has no cute function yet. "
-        "Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t "
-        "glyph)': gives 'QSGDistanceFieldGlyphCache::GlyphData', which has "
-        "no cute class yet.")
+    Calls Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t
+    glyph)'.
 
-  @staticmethod
-  def glyphData(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#glyphData
+
+    Parameters
+    ----------
+
+    glyph : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[GlyphData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t glyph)':
-    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
-    yet.
+    #  GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t glyph)
+    address = self.uglySide.call(
+        'ritual_ZN26QSGDistanceFieldGlyphCache9glyphDataEj', glyph,
+    )
+    return QSGDistanceFieldGlyphCache.GlyphData._cuteAt(address)
+
+  @overload(int)
+  def emptyData(self, glyph: int) -> Optional[GlyphData]:
     """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.glyphData' has no cute function yet. "
-        "Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t "
-        "glyph)': gives 'QSGDistanceFieldGlyphCache::GlyphData', which has "
-        "no cute class yet.")
+    Calls Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t
+    glyph)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#emptyData
+
+    Parameters
+    ----------
+
+    glyph : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[GlyphData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t glyph)
+    address = self.uglySide.call(
+        'ritual_ZN26QSGDistanceFieldGlyphCache9emptyDataEj', glyph,
+    )
+    return QSGDistanceFieldGlyphCache.GlyphData._cuteAt(address)
 
   @staticmethod
   def referenceGlyphs(*__, **_) -> Never:
@@ -1913,22 +2483,6 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const "
         "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def setGlyphsPosition(*__, **_) -> Never:
-    """
-    Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsPosition(const
-    QList<GlyphPosition> &glyphs)': names
-    'QList<QSGDistanceFieldGlyphCache::GlyphPosition>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.setGlyphsPosition' has no cute "
-        "function yet. Qt's 'void "
-        "QSGDistanceFieldGlyphCache::setGlyphsPosition(const "
-        "QList<GlyphPosition> &glyphs)': names "
-        "'QList<QSGDistanceFieldGlyphCache::GlyphPosition>', which has no "
-        "cute class yet.")
 
 
 #  Qt's 'QList<QSGDistanceFieldGlyphCache *>': the list of

@@ -22,17 +22,19 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QObject, QStringList
 from ..QtWidgets import QDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QModelIndex
+  from . import QDesignerFormEditorInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
   QModelIndex = WAIT['QModelIndex']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,12 +56,12 @@ class SelectSignalDialog(QDialog):
   -----------
 
   Every function of Qt's qdesigner_internal::SelectSignalDialog that has a
-  ritual and that Python can call so far, 4 names in all: 'metaObject',
-  'currentChanged', 'activated', 'methodFromIndex'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's qdesigner_internal::SelectSignalDialog that Python
-  can read are attributes, 2 in all: 'm_okButton', 'm_model'; see the section
-  'NAMESPACE'.
+  ritual and that Python can call so far, 5 names in all: 'metaObject',
+  'currentChanged', 'activated', 'methodFromIndex', 'populateModel'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's
+  qdesigner_internal::SelectSignalDialog that Python can read are attributes,
+  3 in all: 'm_ui', 'm_okButton', 'm_model'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,14 +74,14 @@ class SelectSignalDialog(QDialog):
   - Qt's 'qdesigner_internal::SelectSignalDialog::~SelectSignalDialog()': the
     destructor: Python never removes a C++
     qdesigner_internal::SelectSignalDialog.
-  - Qt's 'reads the data member ::Ui::SelectSignalDialog *
-    qdesigner_internal::SelectSignalDialog::m_ui': gives
-    '::Ui::SelectSignalDialog', which has no cute class yet.
+  - Qt's 'writes the data member ::Ui::SelectSignalDialog *
+    qdesigner_internal::SelectSignalDialog::m_ui': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  7 of the 14 functions Qt declares: 4 Qt's library has no name for it, and
+  6 of the 14 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 not a gap;
   1 leans on 'qdesigner_internal.
 
@@ -99,9 +101,8 @@ class SelectSignalDialog(QDialog):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   - Each name of Qt's qdesigner_internal::SelectSignalDialog that has no cute
-    function yet, '__init__', 'populate', 'populateModel', 'selectedMethod',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, '__init__', 'populate', 'selectedMethod', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside qdesigner_internal::SelectSignalDialog,
@@ -345,8 +346,14 @@ class SelectSignalDialog(QDialog):
           'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1Ev',
       ))
 
+    @overload(str, str)
     @overload(str, str, QStringList)
-    def __init__(self, c: str, s: str, p: QStringList) -> None:
+    def __init__(
+        self,
+        c: str,
+        s: str,
+        p: Optional[QStringList] = None,
+    ) -> None:
       """
       Notes what was given, for Qt's
       'qdesigner_internal::SelectSignalDialog::Method::Method(const QString
@@ -365,13 +372,16 @@ class SelectSignalDialog(QDialog):
       s : str
         Passed on as it is: a QString is made of it for the call.
 
-      p : QStringList
+      p : Optional[QStringList]
         Passed on as a list of Qt: Qt reads the C++ list, which stays
         Python's own. A list or tuple of Python is made into one first, and
-        refused when an element does not fit.
+        refused when an element does not fit. May be left out, as in Qt: a
+        new 'QStringList()' is then passed on.
       """
       #  qdesigner_internal::SelectSignalDialog::Method::Method(const QString
       #      &c, const QString &s, const QStringList &p)
+      if p is None:
+        p = QStringList()
       self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.call(
           'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1ERK7QS'
           'tringS4_RK5QListIS2_E',
@@ -452,6 +462,7 @@ class SelectSignalDialog(QDialog):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_ui = Field()
   m_okButton = Field()
   m_model = Field()
 
@@ -460,6 +471,18 @@ class SelectSignalDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ui.GET
+  def _getM_ui(self) -> Optional[int]:
+    """
+    Reads Qt's data member '::Ui::SelectSignalDialog *
+    qdesigner_internal::SelectSignalDialog::m_ui'.
+    """
+    #  reads the data member ::Ui::SelectSignalDialog *
+    #      qdesigner_internal::SelectSignalDialog::m_ui
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18SelectSignalDialog4m_ui',
+    )
 
   @m_okButton.GET
   def _getM_okButton(self) -> Optional[QPushButton]:
@@ -684,6 +707,41 @@ class SelectSignalDialog(QDialog):
         self._valueOf(index),
     )
 
+  @overload(QDesignerFormEditorInterface, QObject)
+  @overload(QDesignerFormEditorInterface, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def populateModel(
+      self,
+      core: Optional[QDesignerFormEditorInterface],
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void qdesigner_internal::SelectSignalDialog::populateModel(
+    QDesignerFormEditorInterface *core, QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-selectsignaldialog.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void qdesigner_internal::SelectSignalDialog::populateModel(
+    #      QDesignerFormEditorInterface *core, QObject *object)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal18SelectSignalDialog13populateModelEP'
+        '28QDesignerFormEditorInterfaceP7QObject',
+        self._addressOf(core), self._addressOf(object, 'QObject'),
+    )
+
   @staticmethod
   def populate(*__, **_) -> Never:
     """
@@ -701,24 +759,6 @@ class SelectSignalDialog(QDialog):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: member access into incomplete "
         "type '::Ui::SelectSignalDialog'.")
-
-  @staticmethod
-  def populateModel(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::SelectSignalDialog::populateModel(
-    QDesignerFormEditorInterface *core, QObject *object)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: no member named 'append' in
-    'qdesigner_internal::SelectSignalDialog::Method'.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SelectSignalDialog.populateModel' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::SelectSignalDialog::populateModel(QDesignerForm"
-        "EditorInterface *core, QObject *object)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: no member named 'append' in "
-        "'qdesigner_internal::SelectSignalDialog::Method'.")
 
   @staticmethod
   def selectedMethod(*__, **_) -> Never:

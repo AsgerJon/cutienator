@@ -44,8 +44,8 @@ class QFinalState(QAbstractState):
   -----------
 
   Every function of Qt's QFinalState that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'onEntry', 'onExit',
-  'event'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'onEntry', 'onExit',
+  'event', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +58,8 @@ class QFinalState(QAbstractState):
     a C++ QFinalState.
   - Qt's 'QFinalState::QFinalState(QFinalStatePrivate &dd, QState *parent)':
     names 'QFinalStatePrivate', which has no cute class yet.
-  - Qt's 'QFinalStatePrivate *QFinalState::d_func()': gives
-    'QFinalStatePrivate', which has no cute class yet.
-  - Qt's 'const QFinalStatePrivate *QFinalState::d_func() const': gives
-    'QFinalStatePrivate', which has no cute class yet.
+  - Qt's 'const QFinalStatePrivate *QFinalState::d_func() const': takes in
+    Python what 'QFinalStatePrivate *QFinalState::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -300,3 +298,19 @@ class QFinalState(QAbstractState):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFinalState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QFinalStatePrivate *QFinalState::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfinalstate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QFinalStatePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QFinalStatePrivate *QFinalState::d_func()
+    return self.uglySide.call('ritual_ZN11QFinalState6d_funcEv')

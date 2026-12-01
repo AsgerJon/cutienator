@@ -95,6 +95,15 @@ class QWaylandShell(QWaylandCompositorExtension):
     AutomaticFocus = Kee[int](0)
     ManualFocus = Kee[int](1)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QWaylandShell::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +158,9 @@ class QWaylandShell(QWaylandCompositorExtension):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandShell'
+  #  The signals Qt declares in QWaylandShell, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('focusPolicyChanged',)
 
   #  What C++ makes a QWaylandShell of, unasked, where a QWaylandShell is
   #  taken: the one argument of each constructor Qt does not declare

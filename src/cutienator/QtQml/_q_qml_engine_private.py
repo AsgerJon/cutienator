@@ -12,6 +12,7 @@ QQmlEnginePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -27,13 +28,14 @@ from . import QJSEnginePrivate, QQmlJS, QV4
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaType, QUrl
+  from ..QtCore import QMetaType, QObject, QUrl
   from . import QQmlContext, QQmlEngine, QQmlError, QQmlGadgetPtrWrapper
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMetaType = WAIT['QMetaType']
+  QObject = WAIT['QObject']
   QQmlContext = WAIT['QQmlContext']
   QQmlEngine = WAIT['QQmlEngine']
   QQmlError = WAIT['QQmlError']
@@ -56,19 +58,20 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   -----------
 
   Every function of Qt's QQmlEnginePrivate that has a ritual and that Python
-  can call so far, 16 names in all: 'q_func', 'init',
+  can call so far, 17 names in all: 'q_func', 'init',
   '_qt_property_translationLanguage_offset', 'referenceScarceResources',
   'dereferenceScarceResources', 'offlineStorageDatabaseDirectory',
   'sendQuit', 'sendExit', 'warning', 'get', 'qmlErrorFromDiagnostics',
   'designerMode', 'activateDesignerMode', 'valueTypeInstance',
-  'compilationUnitFromUrl', 'cleanupScarceResources'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlEnginePrivate that Python can read are attributes, 14 in all:
-  'propertyCapture', 'rootContext', 'profiler', 'outputWarningsToMsgLog',
-  'erroredBindings', 'inProgressCreations', 'workerScriptEngine', 'baseUrl',
-  'activeObjectCreator', 'scarceResourcesRefCount', 'offlineStoragePath',
-  'incubatorCount', 'incubationController', 'cachedValueTypeInstances'; see
-  the section 'NAMESPACE'.
+  'executeRuntimeFunction', 'compilationUnitFromUrl',
+  'cleanupScarceResources'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlEnginePrivate that Python can read
+  are attributes, 15 in all: 'propertyCapture', 'rootContext', 'profiler',
+  'outputWarningsToMsgLog', 'erroredBindings', 'inProgressCreations',
+  'workerScriptEngine', 'baseUrl', 'activeObjectCreator',
+  'scarceResourcesRefCount', 'offlineStoragePath', 'incubatorCount',
+  'incubationController', 'singletonInstances', 'cachedValueTypeInstances';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,13 +92,6 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   - Qt's 'QQmlEnginePrivate *QQmlEnginePrivate::get(const
     QQmlRefPointer<QQmlContextData> &c)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const QUrl &url,
-    qsizetype functionIndex, QObject *thisObject, int argc, void **args,
-    QMetaType *types)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const
-    QV4::ExecutableCompilationUnit *unit, qsizetype functionIndex, QObject
-    *thisObject, int argc, void **args, QMetaType *types)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlEnginePrivate::createBareContext(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
@@ -131,10 +127,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     is as in C++.
   - Python never removes the C++ QQmlEnginePrivate.
   - Each name of Qt's QQmlEnginePrivate that has no cute function yet,
-    'createBareContext', 'createComponentRootContext',
-    'executeRuntimeFunction', 'imageProvider', 'incubate',
-    'setInternalContext', 'singletonInstance', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createBareContext', 'createComponentRootContext', 'imageProvider',
+    'incubate', 'setInternalContext', 'singletonInstance', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlEnginePrivate, each a class in here as
@@ -336,6 +331,208 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class SingletonInstances(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlEnginePrivate::SingletonInstances: a plain
+    Python object standing in front of one C++
+    QQmlEnginePrivate::SingletonInstances.
+
+    C++ hands a QQmlEnginePrivate::SingletonInstances around as a copy, so
+    every C++ QQmlEnginePrivate::SingletonInstances behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQmlEnginePrivate::SingletonInstances that has a
+    ritual and that Python can call so far, 1 name in all: 'clear'. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'void
+      QQmlEnginePrivate::SingletonInstances::convertAndInsert(QV4::
+      ExecutionEngine *engine, const
+      QQmlType::SingletonInstanceInfo::ConstPtr &type, QJSValue *value)':
+      names 'QQmlType::SingletonInstanceInfo::ConstPtr', which has no cute
+      class yet.
+    - Qt's 'QQmlEnginePrivate::SingletonInstances::~SingletonInstances()':
+      the destructor: Python removes its C++
+      QQmlEnginePrivate::SingletonInstances by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlEnginePrivate::SingletonInstances is created at the first
+      use, not by 'QQmlEnginePrivate::SingletonInstances(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlEnginePrivate::SingletonInstances back gives a
+      copy the ritual made for Python, in a new cute
+      QQmlEnginePrivate::SingletonInstances.
+    - Each name of Qt's QQmlEnginePrivate::SingletonInstances that has no
+      cute function yet, 'convertAndInsert', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlEnginePrivate::SingletonInstances'
+
+    #  Qt's '~QQmlEnginePrivate::SingletonInstances()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QQmlEnginePrivate::SingletonInstances behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN17QQmlEnginePrivate18SingletonInstancesD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SingletonInstances:
+      """
+      Gives a new QQmlEnginePrivate::SingletonInstances made by Qt's copy
+      constructor: a C++ QQmlEnginePrivate::SingletonInstances of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlEnginePrivate.SingletonInstances(self)
+
+    def __deepcopy__(self, memo: dict) -> SingletonInstances:
+      """As '__copy__': C++ copies a QQmlEnginePrivate::SingletonInstances whole."""
+      return QQmlEnginePrivate.SingletonInstances(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlEnginePrivate::SingletonInstances::SingletonInstances()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlengineprivate-singletoninstances.html
+      """
+      #  QQmlEnginePrivate::SingletonInstances::SingletonInstances()
+      self._noteCreation(
+          QQmlEnginePrivate.SingletonInstances, lambda: Rituals.call(
+              'ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlEnginePrivate.SingletonInstances) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlEnginePrivate::SingletonInstances::SingletonInstances(const
+      QQmlEnginePrivate::SingletonInstances &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlengineprivate-singletoninstances.html
+
+      Parameters
+      ----------
+
+      other : QQmlEnginePrivate.SingletonInstances
+        Passed on as a value: Qt reads the C++
+        QQmlEnginePrivate::SingletonInstances, which stays Python's own.
+      """
+      #  QQmlEnginePrivate::SingletonInstances::SingletonInstances(const
+      #      QQmlEnginePrivate::SingletonInstances &other)
+      self._noteCreation(
+          QQmlEnginePrivate.SingletonInstances, lambda: Rituals.call(
+              'ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def clear(self) -> None:
+      """
+      Calls Qt's 'void QQmlEnginePrivate::SingletonInstances::clear()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlengineprivate-singletoninstances.html#clear
+      """
+      #  void QQmlEnginePrivate::SingletonInstances::clear()
+      self.uglySide.call(
+          'ritual_ZN17QQmlEnginePrivate18SingletonInstances5clearEv',
+      )
+
+    @staticmethod
+    def convertAndInsert(*__, **_) -> Never:
+      """
+      Qt's 'void
+      QQmlEnginePrivate::SingletonInstances::convertAndInsert(QV4::
+      ExecutionEngine *engine, const
+      QQmlType::SingletonInstanceInfo::ConstPtr &type, QJSValue *value)':
+      names 'QQmlType::SingletonInstanceInfo::ConstPtr', which has no cute
+      class yet.
+      """
+      raise NotImplementedError(
+          "'QQmlEnginePrivate.SingletonInstances.convertAndInsert' has no "
+          "cute function yet. Qt's 'void "
+          "QQmlEnginePrivate::SingletonInstances::convertAndInsert(QV4::Exec"
+          "utionEngine *engine, const "
+          "QQmlType::SingletonInstanceInfo::ConstPtr &type, QJSValue "
+          "*value)': names 'QQmlType::SingletonInstanceInfo::ConstPtr', "
+          "which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,6 +766,7 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   offlineStoragePath = Field()
   incubatorCount = Field()
   incubationController = Field()
+  singletonInstances = Field()
   cachedValueTypeInstances = Field()
 
   #  Virtual Variables
@@ -729,6 +927,21 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     )
     from . import QQmlIncubationController
     return QQmlIncubationController._cuteAt(address)
+
+  @singletonInstances.GET
+  def _getSingletonInstances(self) -> SingletonInstances:
+    """
+    Reads Qt's data member 'QQmlEnginePrivate::SingletonInstances
+    QQmlEnginePrivate::singletonInstances' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member SingletonInstances
+    #      QQmlEnginePrivate::singletonInstances
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate18singletonInstances',
+    )
+    return QQmlEnginePrivate.SingletonInstances._cuteInside(address, self)
 
   @cachedValueTypeInstances.GET
   def _getCachedValueTypeInstances(self) -> QHash[int, QQmlGadgetPtrWrapper]:
@@ -966,6 +1179,23 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     self.uglySide.call(
         'ritual_set_17QQmlEnginePrivate20incubationController',
         self._addressOf(value),
+    )
+
+  @singletonInstances.SET
+  def _setSingletonInstances(self, value: SingletonInstances) -> None:
+    """
+    Writes Qt's data member 'QQmlEnginePrivate::SingletonInstances
+    QQmlEnginePrivate::singletonInstances'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlEnginePrivate.SingletonInstances):
+      raise TypeException(
+          'singletonInstances', value, QQmlEnginePrivate.SingletonInstances)
+    #  writes the data member SingletonInstances
+    #      QQmlEnginePrivate::singletonInstances
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate18singletonInstances',
+        self._valueOf(value),
     )
 
   @cachedValueTypeInstances.SET
@@ -1305,6 +1535,161 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     from . import QQmlGadgetPtrWrapper
     return QQmlGadgetPtrWrapper._cuteAt(address)
 
+  @overload(QUrl, int, QObject)
+  @overload(QUrl, int, NoneType)
+  @overload(QUrl, int, QObject, int)
+  @overload(QUrl, int, NoneType, int)
+  @overload(QUrl, int, QObject, int, object)
+  @overload(QUrl, int, NoneType, int, object)
+  @overload(QUrl, int, QObject, int, object, QMetaType)
+  @overload(QUrl, int, QObject, int, object, NoneType)
+  @overload(QUrl, int, NoneType, int, object, QMetaType)
+  @overload(QUrl, int, NoneType, int, object, NoneType)
+  def executeRuntimeFunction(
+      self,
+      url: QUrl,
+      functionIndex: int,
+      thisObject: Optional[QObject],
+      argc: int = 0,
+      args: object = None,
+      types: Optional[QMetaType] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const QUrl
+    &url, qsizetype functionIndex, QObject *thisObject, int argc, void
+    **args, QMetaType *types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengineprivate.html#executeRuntimeFunction
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    functionIndex : int
+      Passed on as it is.
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QQmlEnginePrivate::executeRuntimeFunction(const QUrl &url,
+    #      qsizetype functionIndex, QObject *thisObject, int argc, void
+    #      **args, QMetaType *types)
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN17QQmlEnginePrivate22executeRuntimeFunctionERK4QUrlxP7QOb'
+        'jectiPPvP9QMetaType',
+        self._valueOf(url), functionIndex, self._addressOf(thisObject,
+        'QObject'), argc, args[0], self._addressOf(types),
+    )
+
+  @overload(WAIT['QV4.ExecutableCompilationUnit'], int, QObject)
+  @overload(WAIT['QV4.ExecutableCompilationUnit'], int, NoneType)
+  @overload(NoneType, int, QObject)
+  @overload(NoneType, int, NoneType)
+  @overload(WAIT['QV4.ExecutableCompilationUnit'], int, QObject, int)
+  @overload(WAIT['QV4.ExecutableCompilationUnit'], int, NoneType, int)
+  @overload(NoneType, int, QObject, int)
+  @overload(NoneType, int, NoneType, int)
+  @overload(WAIT['QV4.ExecutableCompilationUnit'], int, QObject, int, object)
+  @overload(
+      WAIT['QV4.ExecutableCompilationUnit'], int, NoneType, int, object,
+  )
+  @overload(NoneType, int, QObject, int, object)
+  @overload(NoneType, int, NoneType, int, object)
+  @overload(
+      WAIT['QV4.ExecutableCompilationUnit'], int, QObject, int, object,
+      QMetaType,
+  )
+  @overload(
+      WAIT['QV4.ExecutableCompilationUnit'], int, QObject, int, object,
+      NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutableCompilationUnit'], int, NoneType, int, object,
+      QMetaType,
+  )
+  @overload(
+      WAIT['QV4.ExecutableCompilationUnit'], int, NoneType, int, object,
+      NoneType,
+  )
+  @overload(NoneType, int, QObject, int, object, QMetaType)
+  @overload(NoneType, int, QObject, int, object, NoneType)
+  @overload(NoneType, int, NoneType, int, object, QMetaType)
+  @overload(NoneType, int, NoneType, int, object, NoneType)
+  def executeRuntimeFunction(
+      self,
+      unit: Optional[QV4.ExecutableCompilationUnit],
+      functionIndex: int,
+      thisObject: Optional[QObject],
+      argc: int = 0,
+      args: object = None,
+      types: Optional[QMetaType] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const
+    QV4::ExecutableCompilationUnit *unit, qsizetype functionIndex, QObject
+    *thisObject, int argc, void **args, QMetaType *types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengineprivate.html#executeRuntimeFunction
+
+    Parameters
+    ----------
+
+    unit : Optional[QV4.ExecutableCompilationUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    functionIndex : int
+      Passed on as it is.
+
+    thisObject : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QQmlEnginePrivate::executeRuntimeFunction(const
+    #      QV4::ExecutableCompilationUnit *unit, qsizetype functionIndex,
+    #      QObject *thisObject, int argc, void **args, QMetaType *types)
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN17QQmlEnginePrivate22executeRuntimeFunctionEPKN3QV425Exec'
+        'utableCompilationUnitExP7QObjectiPPvP9QMetaType',
+        self._addressOf(unit), functionIndex, self._addressOf(thisObject,
+        'QObject'), argc, args[0], self._addressOf(types),
+    )
+
   @overload(QUrl)
   def compilationUnitFromUrl(
       self,
@@ -1389,28 +1774,6 @@ class QQmlEnginePrivate(QJSEnginePrivate):
         "subComponentIndex)': names "
         "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def executeRuntimeFunction(*__, **_) -> Never:
-    """
-    - Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const QUrl &url,
-      qsizetype functionIndex, QObject *thisObject, int argc, void **args,
-      QMetaType *types)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const
-      QV4::ExecutableCompilationUnit *unit, qsizetype functionIndex, QObject
-      *thisObject, int argc, void **args, QMetaType *types)': takes a type
-      Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEnginePrivate.executeRuntimeFunction' has no cute function "
-        "yet. Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const "
-        "QUrl &url, qsizetype functionIndex, QObject *thisObject, int argc, "
-        "void **args, QMetaType *types)': takes a type Python has no way to "
-        "hand over yet. Qt's 'void "
-        "QQmlEnginePrivate::executeRuntimeFunction(const "
-        "QV4::ExecutableCompilationUnit *unit, qsizetype functionIndex, "
-        "QObject *thisObject, int argc, void **args, QMetaType *types)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def imageProvider(*__, **_) -> Never:

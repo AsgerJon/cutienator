@@ -195,6 +195,13 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoRouteModel'
+  #  The signals Qt declares in QDeclarativeGeoRouteModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'pluginChanged', 'queryChanged', 'autoUpdateChanged',
+      'statusChanged', 'errorChanged', 'routesChanged',
+      'measurementSystemChanged', 'abortRequested',
+  )
 
   #  Qt's QDeclarativeGeoRouteModel is built on more than one class. The part
   #  of a C++ QDeclarativeGeoRouteModel that belongs to a class after the

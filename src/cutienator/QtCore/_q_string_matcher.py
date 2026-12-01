@@ -50,7 +50,7 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   'setCaseSensitivity', 'indexIn', 'pattern', 'patternView',
   'caseSensitivity'. It can be made from Python, in 4 ways; see '__init__'.
   The data members of Qt's QStringMatcher that Python can read are
-  attributes, 3 in all: 'q_cs', 'q_pattern', 'q_sv'; see the section
+  attributes, 4 in all: 'd_ptr', 'q_cs', 'q_pattern', 'q_sv'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -67,9 +67,9 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   - Qt's 'qsizetype QStringMatcher::indexIn(QStringView str, qsizetype from)
     const': takes in Python what 'qsizetype QStringMatcher::indexIn(const
     QString &str, qsizetype from) const' takes.
-  - Qt's 'reads the data member QStringMatcherPrivate *
-    QStringMatcher::d_ptr': gives 'QStringMatcherPrivate', which has no cute
-    class yet.
+  - Qt's 'writes the data member QStringMatcherPrivate *
+    QStringMatcher::d_ptr': a data member of a type Python has no way to hand
+    over yet.
 
   What to expect
   --------------
@@ -112,6 +112,7 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
   q_cs = Field()
   q_pattern = Field()
   q_sv = Field()
@@ -121,6 +122,14 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QStringMatcherPrivate * QStringMatcher::d_ptr'.
+    """
+    #  reads the data member QStringMatcherPrivate * QStringMatcher::d_ptr
+    return self.uglySide.call('ritual_get_14QStringMatcher5d_ptr')
 
   @q_cs.GET
   def _getQ_cs(self) -> Qt.CaseSensitivity:

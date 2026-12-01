@@ -37,6 +37,10 @@ else:
   QNetworkInterface = WAIT['QNetworkInterface']
   QNetworkProxy = WAIT['QNetworkProxy']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QHttpSocketEngine(QAbstractSocketEngine):
   """
@@ -50,24 +54,24 @@ class QHttpSocketEngine(QAbstractSocketEngine):
   -----------
 
   Every function of Qt's QHttpSocketEngine that has a ritual and that Python
-  can call so far, 47 names in all: 'metaObject', 'initialize', 'setProxy',
+  can call so far, 49 names in all: 'metaObject', 'initialize', 'setProxy',
   'socketDescriptor', 'isValid', 'connectToHost', 'connectToHostByName',
-  'bind', 'listen', 'accept', 'close', 'bytesAvailable', 'write',
+  'bind', 'listen', 'accept', 'close', 'bytesAvailable', 'read', 'write',
   'joinMulticastGroup', 'leaveMulticastGroup', 'multicastInterface',
   'setMulticastInterface', 'hasPendingDatagrams', 'pendingDatagramSize',
-  'writeDatagram', 'bytesToWrite', 'option', 'setOption', 'waitForRead',
-  'waitForWrite', 'waitForReadOrWrite', 'waitForProtocolHandshake',
-  'isReadNotificationEnabled', 'setReadNotificationEnabled',
-  'isWriteNotificationEnabled', 'setWriteNotificationEnabled',
-  'isExceptionNotificationEnabled', 'setExceptionNotificationEnabled',
-  'slotSocketConnected', 'slotSocketDisconnected',
-  'slotSocketReadNotification', 'slotSocketBytesWritten', 'slotSocketError',
-  'slotSocketStateChanged', 'emitPendingReadNotification',
-  'emitPendingWriteNotification', 'emitPendingConnectionNotification',
-  'emitReadNotification', 'emitWriteNotification',
-  'emitConnectionNotification', 'readHttpHeader', 'd_func'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'readDatagram', 'writeDatagram', 'bytesToWrite', 'option', 'setOption',
+  'waitForRead', 'waitForWrite', 'waitForReadOrWrite',
+  'waitForProtocolHandshake', 'isReadNotificationEnabled',
+  'setReadNotificationEnabled', 'isWriteNotificationEnabled',
+  'setWriteNotificationEnabled', 'isExceptionNotificationEnabled',
+  'setExceptionNotificationEnabled', 'slotSocketConnected',
+  'slotSocketDisconnected', 'slotSocketReadNotification',
+  'slotSocketBytesWritten', 'slotSocketError', 'slotSocketStateChanged',
+  'emitPendingReadNotification', 'emitPendingWriteNotification',
+  'emitPendingConnectionNotification', 'emitReadNotification',
+  'emitWriteNotification', 'emitConnectionNotification', 'readHttpHeader',
+  'd_func'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,13 +82,6 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHttpSocketEngine::~QHttpSocketEngine()': the destructor: Python
     never removes a C++ QHttpSocketEngine.
-  - Qt's 'qint64 QHttpSocketEngine::read(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'qint64 QHttpSocketEngine::readDatagram(char *data, qint64 maxlen,
-    QIpPacketHeader *a2, PacketHeaderOptions a3)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
   - Qt's 'const QHttpSocketEnginePrivate *QHttpSocketEngine::d_func() const':
     takes in Python what 'QHttpSocketEnginePrivate
     *QHttpSocketEngine::d_func()' takes.
@@ -512,17 +509,16 @@ class QHttpSocketEngine(QAbstractSocketEngine):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QHttpSocketEngine::QHttpSocketEngine(QObject *parent)': leans on
-    'QHttpSocketEngine::initialize(QAbstractSocket::SocketType,
-    QAbstractSocket::NetworkLayerProtocol)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    'QHttpSocketEngine::qt_metacall(QMetaObject::Call, int, void**)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QHttpSocketEngine.__init__' has no cute function yet. Qt's "
         "'QHttpSocketEngine::QHttpSocketEngine(QObject *parent)': leans on "
-        "'QHttpSocketEngine::initialize(QAbstractSocket::SocketType, "
-        "QAbstractSocket::NetworkLayerProtocol)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QHttpSocketEngine::qt_metacall(QMetaObject::Call, int, void**)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,11 +567,14 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     """
     #  bool QHttpSocketEngine::initialize(QAbstractSocket::SocketType type,
     #      QAbstractSocket::NetworkLayerProtocol protocol)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN17QHttpSocketEngine10initializeEN15QAbstractSocket10Socke'
-        'tTypeENS0_20NetworkLayerProtocolE',
-        type.value, protocol.value,
-    )
+        'tTypeENS0_20NetworkLayerProtocolE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine10initializeEN15QAbstractSocket1'
+          '0SocketTypeENS0_20NetworkLayerProtocolE')
+    return self.uglySide.call(ritual, type.value, protocol.value)
 
   @overload(int)
   @overload(int, QAbstractSocket.SocketState)
@@ -603,11 +602,14 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     """
     #  bool QHttpSocketEngine::initialize(qintptr socketDescriptor,
     #      QAbstractSocket::SocketState socketState)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN17QHttpSocketEngine10initializeExN15QAbstractSocket11Sock'
-        'etStateE',
-        socketDescriptor, socketState.value,
-    )
+        'etStateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine10initializeExN15QAbstractSocket'
+          '11SocketStateE')
+    return self.uglySide.call(ritual, socketDescriptor, socketState.value)
 
   @overload(QHostAddress, int)
   def connectToHost(self, address: QHostAddress, port: int) -> bool:
@@ -728,6 +730,33 @@ class QHttpSocketEngine(QAbstractSocketEngine):
       ritual = 'ritual_own_ZN17QHttpSocketEngine5closeEv'
     self.uglySide.call(ritual)
 
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QHttpSocketEngine::read(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpsocketengine.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QHttpSocketEngine::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN17QHttpSocketEngine4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QHttpSocketEngine4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
   @overload(bytes)
   def write(self, data: bytes) -> int:
     """
@@ -820,6 +849,59 @@ class QHttpSocketEngine(QAbstractSocketEngine):
           'ddressRK17QNetworkInterface')
     return self.uglySide.call(
         ritual, self._valueOf(groupAddress), self._valueOf(iface),
+    )
+
+  @overload(
+      object, int, QIpPacketHeader,
+      QAbstractSocketEngine.PacketHeaderOptions,
+  )
+  @overload(object, int, NoneType, QAbstractSocketEngine.PacketHeaderOptions)
+  def readDatagram(
+      self,
+      data: object,
+      maxlen: int,
+      a2: Optional[QIpPacketHeader],
+      a3: QAbstractSocketEngine.PacketHeaderOptions,
+  ) -> int:
+    """
+    Calls Qt's 'qint64 QHttpSocketEngine::readDatagram(char *data, qint64
+    maxlen, QIpPacketHeader *a2, PacketHeaderOptions a3)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpsocketengine.html#readDatagram
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+
+    a2 : Optional[QIpPacketHeader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a3 : QAbstractSocketEngine.PacketHeaderOptions
+      Passed on as its number.
+    """
+    #  qint64 QHttpSocketEngine::readDatagram(char *data, qint64 maxlen,
+    #      QIpPacketHeader *a2, PacketHeaderOptions a3)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = (
+        'ritual_ZN17QHttpSocketEngine12readDatagramEPcxP15QIpPacketHeader6Q'
+        'FlagsIN21QAbstractSocketEngine18PacketHeaderOptionEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine12readDatagramEPcxP15QIpPacketHe'
+          'ader6QFlagsIN21QAbstractSocketEngine18PacketHeaderOptionEE')
+    return self.uglySide.call(
+        ritual, data[0], maxlen, self._addressOf(a2), a3.value,
     )
 
   @overload(bytes, QIpPacketHeader)

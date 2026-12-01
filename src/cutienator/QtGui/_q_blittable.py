@@ -16,13 +16,14 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from . import QFontEngine, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF, QSize
   from . import QColor, QFixedPoint, QImage, QPaintEngineState, QPixmap
@@ -51,22 +52,22 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBlittable that has a ritual and that Python can
-  call so far, 12 names in all: 'capabilities', 'size', 'fillRect',
+  call so far, 13 names in all: 'd_func', 'capabilities', 'size', 'fillRect',
   'drawPixmap', 'alphaFillRect', 'drawPixmapOpacity', 'drawCachedGlyphs',
   'lock', 'unlock', 'isLocked', 'doLock', 'doUnlock'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QBlittable that
+  Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QBlittablePrivate *QBlittable::d_func()': gives
-    'QBlittablePrivate', which has no cute class yet.
-  - Qt's 'const QBlittablePrivate *QBlittable::d_func() const': gives
-    'QBlittablePrivate', which has no cute class yet.
+  - Qt's 'const QBlittablePrivate *QBlittable::d_func() const': takes in
+    Python what 'QBlittablePrivate *QBlittable::d_func()' takes.
   - Qt's 'QBlittable::~QBlittable()': the destructor: Python never removes a
     C++ QBlittable.
-  - Qt's 'reads the data member QBlittablePrivate * QBlittable::d_ptr': gives
-    'QBlittablePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QBlittablePrivate * QBlittable::d_ptr': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -78,9 +79,6 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBlittable.
-  - Each name of Qt's QBlittable that has no cute function yet, 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QBlittable, each a class in here as in C++,
@@ -195,12 +193,26 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBlittable, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QBlittablePrivate * QBlittable::d_ptr'.
+    """
+    #  reads the data member QBlittablePrivate * QBlittable::d_ptr
+    return self.uglySide.call('ritual_get_10QBlittable5d_ptr')
 
   def capabilities(self) -> Capabilities:
     """
@@ -303,6 +315,22 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QBlittablePrivate *QBlittable::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblittable.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QBlittablePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QBlittablePrivate *QBlittable::d_func()
+    return self.uglySide.call('ritual_ZN10QBlittable6d_funcEv')
 
   @overload(QRectF, QColor)
   def fillRect(self, rect: QRectF, color: QColor) -> None:
@@ -458,37 +486,40 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(
-      QPaintEngineState, QFontEngine.GlyphFormat, int, list, QFixedPoint,
+      QPaintEngineState, QFontEngine.GlyphFormat, int, object, QFixedPoint,
       QFontEngine,
   )
   @overload(
-      QPaintEngineState, QFontEngine.GlyphFormat, int, list, QFixedPoint,
+      QPaintEngineState, QFontEngine.GlyphFormat, int, object, QFixedPoint,
       NoneType,
   )
   @overload(
-      QPaintEngineState, QFontEngine.GlyphFormat, int, list, NoneType,
+      QPaintEngineState, QFontEngine.GlyphFormat, int, object, NoneType,
       QFontEngine,
   )
   @overload(
-      QPaintEngineState, QFontEngine.GlyphFormat, int, list, NoneType,
+      QPaintEngineState, QFontEngine.GlyphFormat, int, object, NoneType,
       NoneType,
   )
   @overload(
-      NoneType, QFontEngine.GlyphFormat, int, list, QFixedPoint, QFontEngine,
+      NoneType, QFontEngine.GlyphFormat, int, object, QFixedPoint,
+      QFontEngine,
   )
   @overload(
-      NoneType, QFontEngine.GlyphFormat, int, list, QFixedPoint, NoneType,
+      NoneType, QFontEngine.GlyphFormat, int, object, QFixedPoint, NoneType,
   )
   @overload(
-      NoneType, QFontEngine.GlyphFormat, int, list, NoneType, QFontEngine,
+      NoneType, QFontEngine.GlyphFormat, int, object, NoneType, QFontEngine,
   )
-  @overload(NoneType, QFontEngine.GlyphFormat, int, list, NoneType, NoneType)
+  @overload(
+      NoneType, QFontEngine.GlyphFormat, int, object, NoneType, NoneType,
+  )
   def drawCachedGlyphs(
       self,
       state: Optional[QPaintEngineState],
       glyphFormat: QFontEngine.GlyphFormat,
       numGlyphs: int,
-      glyphs: list,
+      glyphs: object,
       positions: Optional[QFixedPoint],
       fontEngine: Optional[QFontEngine],
   ) -> bool:
@@ -512,9 +543,12 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     numGlyphs : int
       Passed on as it is.
 
-    glyphs : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     positions : Optional[QFixedPoint]
       Passed on as the address of its C++ object. None is passed on as no
@@ -527,7 +561,7 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     #  bool QBlittable::drawCachedGlyphs(const QPaintEngineState *state,
     #      QFontEngine::GlyphFormat glyphFormat, int numGlyphs, const glyph_t
     #      *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)
-    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    glyphs = self._memoryOf(glyphs, ctypes.c_uint, False)
     ritual = (
         'ritual_ZN10QBlittable16drawCachedGlyphsEPK17QPaintEngineStateN11QF'
         'ontEngine11GlyphFormatEiPKjPK11QFixedPointPS3_')
@@ -537,9 +571,8 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
           'eN11QFontEngine11GlyphFormatEiPKjPK11QFixedPointPS3_')
     return self.uglySide.call(
         ritual,
-        self._addressOf(state), glyphFormat.value, numGlyphs,
-        ctypes.addressof(glyphs), self._addressOf(positions),
-        self._addressOf(fontEngine),
+        self._addressOf(state), glyphFormat.value, numGlyphs, glyphs[0],
+        self._addressOf(positions), self._addressOf(fontEngine),
     )
 
   def lock(self) -> Optional[QImage]:
@@ -595,18 +628,3 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     """
     #  void QBlittable::doUnlock()
     self.uglySide.call('ritual_ZN10QBlittable8doUnlockEv')
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QBlittablePrivate *QBlittable::d_func()': gives
-      'QBlittablePrivate', which has no cute class yet.
-    - Qt's 'const QBlittablePrivate *QBlittable::d_func() const': gives
-      'QBlittablePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBlittable.d_func' has no cute function yet. Qt's "
-        "'QBlittablePrivate *QBlittable::d_func()': gives "
-        "'QBlittablePrivate', which has no cute class yet. Qt's 'const "
-        "QBlittablePrivate *QBlittable::d_func() const': gives "
-        "'QBlittablePrivate', which has no cute class yet.")

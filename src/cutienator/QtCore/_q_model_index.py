@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractItemModel, QModelRoleDataSpan, QVariant
 else:
@@ -47,23 +47,17 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModelIndex that has a ritual and that Python can
-  call so far, 18 names in all: 'row', 'column', 'internalId', 'parent',
-  'sibling', 'siblingAtColumn', 'siblingAtRow', 'data', 'multiData', 'flags',
-  'model', 'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__'. It can be made from Python, in 3 ways; see '__init__'. The data
-  members of Qt's QModelIndex that Python can read are attributes, 3 in all:
-  'r', 'c', 'i'; see the section 'NAMESPACE'.
+  call so far, 20 names in all: 'row', 'column', 'internalId',
+  'internalPointer', 'constInternalPointer', 'parent', 'sibling',
+  'siblingAtColumn', 'siblingAtRow', 'data', 'multiData', 'flags', 'model',
+  'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QModelIndex that Python can read are attributes, 3 in all: 'r', 'c',
+  'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void *QModelIndex::internalPointer() const': gives 'void', which
-    has no cute class yet.
-  - Qt's 'const void *QModelIndex::constInternalPointer() const': gives
-    'void', which has no cute class yet.
-  - Qt's 'QModelIndex::QModelIndex(int arow, int acolumn, const void *ptr,
-    const QAbstractItemModel *amodel)': names 'void', which has no cute class
-    yet.
   - Qt's 'QModelIndex::~QModelIndex()': the destructor: Python removes its
     C++ QModelIndex by it, and has no other use for it.
 
@@ -79,9 +73,6 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QModelIndex back gives a copy the ritual made for
     Python, in a new cute QModelIndex.
-  - Each name of Qt's QModelIndex that has no cute function yet,
-    'constInternalPointer', 'internalPointer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +161,41 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  quintptr QModelIndex::internalId() const
     return self.uglySide.call('ritual_ZNK11QModelIndex10internalIdEv')
+
+  def internalPointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QModelIndex::internalPointer() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelindex.html#internalPointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QModelIndex::internalPointer() const
+    return self.uglySide.call('ritual_ZNK11QModelIndex15internalPointerEv')
+
+  def constInternalPointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QModelIndex::constInternalPointer() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodelindex.html#constInternalPointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QModelIndex::constInternalPointer() const
+    return self.uglySide.call(
+        'ritual_ZNK11QModelIndex20constInternalPointerEv',
+    )
 
   def parent(self) -> QModelIndex:
     """
@@ -646,6 +672,49 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QModelIndexC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(int, int, object, QAbstractItemModel)
+  @overload(int, int, object, NoneType)
+  def __init__(
+      self,
+      arow: int,
+      acolumn: int,
+      ptr: object,
+      amodel: Optional[QAbstractItemModel],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QModelIndex::QModelIndex(int arow, int
+    acolumn, const void *ptr, const QAbstractItemModel *amodel)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelindex.html#QModelIndex
+
+    Parameters
+    ----------
+
+    arow : int
+      Passed on as it is.
+
+    acolumn : int
+      Passed on as it is.
+
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    amodel : Optional[QAbstractItemModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QModelIndex::QModelIndex(int arow, int acolumn, const void *ptr, const
+    #      QAbstractItemModel *amodel)
+    ptr = self._memoryOf(ptr, None, False)
+    self._noteCreation(QModelIndex, lambda: Rituals.call(
+        'ritual_ZN11QModelIndexC1EiiPKvPK18QAbstractItemModel',
+        arow, acolumn, ptr[0], self._addressOf(amodel),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,28 +755,6 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK11QModelIndex9multiDataE18QModelRoleDataSpan',
         self._valueOf(roleDataSpan),
     )
-
-  @staticmethod
-  def constInternalPointer(*__, **_) -> Never:
-    """
-    Qt's 'const void *QModelIndex::constInternalPointer() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QModelIndex.constInternalPointer' has no cute function yet. Qt's "
-        "'const void *QModelIndex::constInternalPointer() const': gives "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def internalPointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QModelIndex::internalPointer() const': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QModelIndex.internalPointer' has no cute function yet. Qt's 'void "
-        "*QModelIndex::internalPointer() const': gives 'void', which has no "
-        "cute class yet.")
 
 
 #  Qt's 'QList<QModelIndex>': the list of QModelIndex, which

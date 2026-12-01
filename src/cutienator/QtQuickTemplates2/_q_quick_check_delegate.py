@@ -21,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtGui import QAccessible
 from ..QtQuick import QQuickItem
-from . import QQuickItemDelegate
+from . import QQuickAbstractButton, QQuickItemDelegate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,11 +46,11 @@ class QQuickCheckDelegate(QQuickItemDelegate):
   -----------
 
   Every function of Qt's QQuickCheckDelegate that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'isTristate',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'isTristate',
   'setTristate', 'checkState', 'setCheckState', 'tristateChanged',
   'checkStateChanged', 'nextCheckStateChanged', 'defaultFont',
-  'nextCheckState', 'accessibleRole'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'buttonChange', 'nextCheckState', 'accessibleRole', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,13 +59,9 @@ class QQuickCheckDelegate(QQuickItemDelegate):
     Qt's own inner workings.
   - Qt's 'int QQuickCheckDelegate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickCheckDelegate::buttonChange(ButtonChange change)': names
-    the enum 'QQuickAbstractButton::ButtonChange', whose class cannot be
-    named here.
-  - Qt's 'QQuickCheckDelegatePrivate *QQuickCheckDelegate::d_func()': gives
-    'QQuickCheckDelegatePrivate', which has no cute class yet.
   - Qt's 'const QQuickCheckDelegatePrivate *QQuickCheckDelegate::d_func()
-    const': gives 'QQuickCheckDelegatePrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickCheckDelegatePrivate
+    *QQuickCheckDelegate::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -142,6 +138,11 @@ class QQuickCheckDelegate(QQuickItemDelegate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCheckDelegate'
+  #  The signals Qt declares in QQuickCheckDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'tristateChanged', 'checkStateChanged', 'nextCheckStateChanged',
+  )
 
   #  Fallback Variables
 
@@ -384,6 +385,30 @@ class QQuickCheckDelegate(QQuickItemDelegate):
         'ritual_ZN19QQuickCheckDelegate21nextCheckStateChangedEv',
     )
 
+  @overload(QQuickAbstractButton.ButtonChange)
+  def buttonChange(self, change: QQuickAbstractButton.ButtonChange) -> None:
+    """
+    Calls Qt's 'void QQuickCheckDelegate::buttonChange(ButtonChange change)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcheckdelegate.html#buttonChange
+
+    Parameters
+    ----------
+
+    change : QQuickAbstractButton.ButtonChange
+      Passed on as its number.
+    """
+    #  void QQuickCheckDelegate::buttonChange(ButtonChange change)
+    ritual = (
+        'ritual_ZN19QQuickCheckDelegate12buttonChangeEN20QQuickAbstractButt'
+        'on12ButtonChangeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QQuickCheckDelegate12buttonChangeEN20QQuickAbstra'
+          'ctButton12ButtonChangeE')
+    self.uglySide.call(ritual, change.value)
+
   def nextCheckState(self) -> None:
     """
     Calls Qt's 'void QQuickCheckDelegate::nextCheckState()'.
@@ -396,3 +421,19 @@ class QQuickCheckDelegate(QQuickItemDelegate):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QQuickCheckDelegate14nextCheckStateEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickCheckDelegatePrivate *QQuickCheckDelegate::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcheckdelegate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickCheckDelegatePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickCheckDelegatePrivate *QQuickCheckDelegate::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickCheckDelegate6d_funcEv')

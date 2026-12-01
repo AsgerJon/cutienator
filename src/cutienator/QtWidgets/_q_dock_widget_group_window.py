@@ -53,14 +53,14 @@ class QDockWidgetGroupWindow(QWidget):
   -----------
 
   Every function of Qt's QDockWidgetGroupWindow that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'layoutInfo',
+  Python can call so far, 13 names in all: 'metaObject', 'layoutInfo',
   'tabLayoutInfo', 'activeTabbedDockWidget', 'hasVisibleDockWidgets',
-  'hasNativeDecos', 'childEvent', 'dockWidgets', 'resized', 'event',
-  'eventFilter', 'paintEvent'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QDockWidgetGroupWindow that Python can read are attributes, 3 in all:
-  'currentGapRect', 'currentGapPos', 'm_removedFrameSize'; see the section
-  'NAMESPACE'.
+  'adjustFlags', 'hasNativeDecos', 'childEvent', 'dockWidgets', 'resized',
+  'event', 'eventFilter', 'paintEvent'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QDockWidgetGroupWindow that Python can read are attributes,
+  3 in all: 'currentGapRect', 'currentGapPos', 'm_removedFrameSize'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,12 +73,11 @@ class QDockWidgetGroupWindow(QWidget):
   What has no ritual
   ------------------
 
-  12 of the 26 functions Qt declares: 7 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  1 leans on 'QDockWidgetGroupWindow; 1 leans on 'vtable for
-  QDockWidgetGroupWindow', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken; 1 leans on
-  'QDockAreaLayoutInfo.
+  11 of the 26 functions Qt declares: 3 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 3 leans on
+  'QDockWidgetGroupWindow; 2 not a gap; 2 leans on 'QToolBarLayout; 1 leans
+  on 'vtable for QDockWidgetGroupWindow', which Qt's source does not mark for
+  use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -95,10 +94,9 @@ class QDockWidgetGroupWindow(QWidget):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDockWidgetGroupWindow that has no cute function yet,
-    '__init__', 'adjustFlags', 'apply', 'destroyIfSingleItemLeft',
-    'destroyOrHideIfEmpty', 'hover', 'reparentToMainWindow', 'restore',
-    'updateCurrentGapRect', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'apply', 'destroyIfSingleItemLeft', 'destroyOrHideIfEmpty',
+    'hover', 'reparentToMainWindow', 'restore', 'updateCurrentGapRect', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +110,9 @@ class QDockWidgetGroupWindow(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDockWidgetGroupWindow'
+  #  The signals Qt declares in QDockWidgetGroupWindow, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('resized',)
 
   #  Fallback Variables
 
@@ -412,6 +413,16 @@ class QDockWidgetGroupWindow(QWidget):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def adjustFlags(self) -> None:
+    """
+    Calls Qt's 'void QDockWidgetGroupWindow::adjustFlags()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockwidgetgroupwindow.html#adjustFlags
+    """
+    #  void QDockWidgetGroupWindow::adjustFlags()
+    self.uglySide.call('ritual_ZN22QDockWidgetGroupWindow11adjustFlagsEv')
+
   @overload(QChildEvent)
   @overload(NoneType)
   def childEvent(self, event: Optional[QChildEvent]) -> None:
@@ -522,34 +533,18 @@ class QDockWidgetGroupWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @staticmethod
-  def adjustFlags(*__, **_) -> Never:
-    """
-    Qt's 'void QDockWidgetGroupWindow::adjustFlags()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: unknown type name 'QDockWidgetGroupLayout'; did you mean
-    'QDockWidgetLayout'?.
-    """
-    raise NotImplementedError(
-        "'QDockWidgetGroupWindow.adjustFlags' has no cute function yet. "
-        "Qt's 'void QDockWidgetGroupWindow::adjustFlags()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: unknown type name 'QDockWidgetGroupLayout'; "
-        "did you mean 'QDockWidgetLayout'?.")
-
-  @staticmethod
   def apply(*__, **_) -> Never:
     """
-    Qt's 'void QDockWidgetGroupWindow::apply()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    unknown type name 'QDockWidgetGroupLayout'; did you mean
-    'QDockWidgetLayout'?.
+    Qt's 'void QDockWidgetGroupWindow::apply()': leans on
+    'QToolBarLayout::staticMetaObject', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockWidgetGroupWindow.apply' has no cute function yet. Qt's "
-        "'void QDockWidgetGroupWindow::apply()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: unknown type name 'QDockWidgetGroupLayout'; did you mean "
-        "'QDockWidgetLayout'?.")
+        "'void QDockWidgetGroupWindow::apply()': leans on "
+        "'QToolBarLayout::staticMetaObject', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def destroyIfSingleItemLeft(*__, **_) -> Never:
@@ -584,16 +579,17 @@ class QDockWidgetGroupWindow(QWidget):
   def hover(*__, **_) -> Never:
     """
     Qt's 'bool QDockWidgetGroupWindow::hover(QLayoutItem *widgetItem, const
-    QPoint &mousePos)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: unknown type name
-    'QDockWidgetGroupLayout'; did you mean 'QDockWidgetLayout'?.
+    QPoint &mousePos)': leans on 'QDockWidgetGroupWindow::staticMetaObject',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QDockWidgetGroupWindow.hover' has no cute function yet. Qt's "
         "'bool QDockWidgetGroupWindow::hover(QLayoutItem *widgetItem, const "
-        "QPoint &mousePos)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: unknown type "
-        "name 'QDockWidgetGroupLayout'; did you mean 'QDockWidgetLayout'?.")
+        "QPoint &mousePos)': leans on "
+        "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def reparentToMainWindow(*__, **_) -> Never:
@@ -614,28 +610,27 @@ class QDockWidgetGroupWindow(QWidget):
   @staticmethod
   def restore(*__, **_) -> Never:
     """
-    Qt's 'void QDockWidgetGroupWindow::restore()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    unknown type name 'QDockWidgetGroupLayout'; did you mean
-    'QDockWidgetLayout'?.
+    Qt's 'void QDockWidgetGroupWindow::restore()': leans on
+    'QToolBarLayout::staticMetaObject', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockWidgetGroupWindow.restore' has no cute function yet. Qt's "
-        "'void QDockWidgetGroupWindow::restore()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: unknown type name 'QDockWidgetGroupLayout'; did you mean "
-        "'QDockWidgetLayout'?.")
+        "'void QDockWidgetGroupWindow::restore()': leans on "
+        "'QToolBarLayout::staticMetaObject', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def updateCurrentGapRect(*__, **_) -> Never:
     """
     Qt's 'void QDockWidgetGroupWindow::updateCurrentGapRect()': leans on
-    'QDockAreaLayoutInfo::info(QList<int> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDockWidgetGroupWindow.updateCurrentGapRect' has no cute function "
         "yet. Qt's 'void QDockWidgetGroupWindow::updateCurrentGapRect()': "
-        "leans on 'QDockAreaLayoutInfo::info(QList<int> const&)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "leans on 'QDockWidgetGroupWindow::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

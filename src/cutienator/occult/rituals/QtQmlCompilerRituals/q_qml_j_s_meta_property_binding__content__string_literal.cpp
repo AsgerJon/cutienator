@@ -1,0 +1,48 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsmetatypes_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtQmlCompiler/QtQmlCompiler>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsmetatypes_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qstring.h>
+
+//  bool operator==(StringLiteral a, StringLiteral b)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqN25QQmlJSMetaPropertyBinding7Content13StringLiteralES1_(
+    const QQmlJSMetaPropertyBinding::Content::StringLiteral *a,
+    const QQmlJSMetaPropertyBinding::Content::StringLiteral *b) {
+  return operator==(*a, *b);
+}
+
+//  bool operator!=(StringLiteral a, StringLiteral b)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneN25QQmlJSMetaPropertyBinding7Content13StringLiteralES1_(
+    const QQmlJSMetaPropertyBinding::Content::StringLiteral *a,
+    const QQmlJSMetaPropertyBinding::Content::StringLiteral *b) {
+  return operator!=(*a, *b);
+}
+
+//  QQmlJSMetaPropertyBinding::Content::StringLiteral::StringLiteral()
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaPropertyBinding::Content::StringLiteral *ritual_ZN25QQmlJSMetaPropertyBinding7Content13StringLiteralC1Ev() {
+  return new QQmlJSMetaPropertyBinding::Content::StringLiteral();
+}
+
+//  reads the data member QString
+//      QQmlJSMetaPropertyBinding::Content::StringLiteral::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QQmlJSMetaPropertyBinding7Content13StringLiteral5value(
+    QQmlJSMetaPropertyBinding::Content::StringLiteral *self) {
+  return new QString(self->value);
+}
+
+//  writes the data member QString
+//      QQmlJSMetaPropertyBinding::Content::StringLiteral::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlJSMetaPropertyBinding7Content13StringLiteral5value(
+    QQmlJSMetaPropertyBinding::Content::StringLiteral *self,
+    const QString *value) {
+  self->value = *value;
+}

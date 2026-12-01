@@ -75,15 +75,16 @@ class QMenuPrivate(QWidgetPrivate):
   '_q_platformMenuAboutToShow', 'hasMouseMoved', 'updateLayoutDirection',
   'drawTearOff', 'rect', 'considerAction'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
-  members of Qt's QMenuPrivate that Python can read are attributes, 29 in
-  all: 'actionRects', 'mousePopupPos', 'currentAction', 'eventLoop',
-  'searchBuffer', 'causedPopup', 'menuAction', 'defaultMenuAction',
-  'scrollUpTearOffItem', 'scrollDownItem', 'maxIconWidth', 'tabWidth',
-  'motions', 'mousePopupDelay', 'activationRecursionGuard', 'ncols',
-  'itemsDirty', 'hasCheckableItems', 'lastContextMenu',
-  'collapsibleSeparators', 'toolTipsVisible', 'delayedPopupGuard',
-  'hasReceievedEnter', 'hasHadMouse', 'aboutToHide', 'tearoff', 'tornoff',
-  'tearoffHighlighted', 'doChildEffects'; see the section 'NAMESPACE'.
+  members of Qt's QMenuPrivate that Python can read are attributes, 30 in
+  all: 'actionRects', 'mousePopupPos', 'currentAction', 'scroll',
+  'eventLoop', 'searchBuffer', 'causedPopup', 'menuAction',
+  'defaultMenuAction', 'scrollUpTearOffItem', 'scrollDownItem',
+  'maxIconWidth', 'tabWidth', 'motions', 'mousePopupDelay',
+  'activationRecursionGuard', 'ncols', 'itemsDirty', 'hasCheckableItems',
+  'lastContextMenu', 'collapsibleSeparators', 'toolTipsVisible',
+  'delayedPopupGuard', 'hasReceievedEnter', 'hasHadMouse', 'aboutToHide',
+  'tearoff', 'tornoff', 'tearoffHighlighted', 'doChildEffects'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,8 +120,9 @@ class QMenuPrivate(QWidgetPrivate):
     ScrollerTearOffItem::Type type, const QRect &rect)': names the enum
     'QMenuPrivate::ScrollerTearOffItem::Type', whose class cannot be named
     here.
-  - Qt's 'reads the data member struct QMenuScroller * QMenuPrivate::scroll':
-    gives 'struct QMenuPrivate::QMenuScroller', which has no cute class yet.
+  - Qt's 'writes the data member struct QMenuScroller *
+    QMenuPrivate::scroll': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -1131,6 +1133,7 @@ class QMenuPrivate(QWidgetPrivate):
   actionRects = Field()
   mousePopupPos = Field()
   currentAction = Field()
+  scroll = Field()
   eventLoop = Field()
   searchBuffer = Field()
   causedPopup = Field()
@@ -1196,6 +1199,15 @@ class QMenuPrivate(QWidgetPrivate):
     #  reads the data member QAction * QMenuPrivate::currentAction
     address = self.uglySide.call('ritual_get_12QMenuPrivate13currentAction')
     return QAction._cuteAt(address)
+
+  @scroll.GET
+  def _getScroll(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct QMenuPrivate::QMenuScroller *
+    QMenuPrivate::scroll'.
+    """
+    #  reads the data member struct QMenuScroller * QMenuPrivate::scroll
+    return self.uglySide.call('ritual_get_12QMenuPrivate6scroll')
 
   @eventLoop.GET
   def _getEventLoop(self) -> Optional[QEventLoop]:

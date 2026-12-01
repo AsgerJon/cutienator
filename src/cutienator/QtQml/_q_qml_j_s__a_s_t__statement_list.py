@@ -20,42 +20,36 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class StatementList(CuteMixin, metaclass=MetaCute):
+class StatementList(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::StatementList: a plain Python object
   standing in front of one C++ QQmlJS::AST::StatementList.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::StatementList is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::StatementList that has a ritual and
-  that Python can call so far, 4 names in all: 'append',
-  'firstSourceLocation', 'lastSourceLocation', 'finish'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QQmlJS::AST::StatementList that Python can
-  read are attributes, 1 in all: 'next'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::StatementList::StatementList(Node *stmt)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::StatementList::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member Node *
-    QQmlJS::AST::StatementList::statement': gives 'QQmlJS::AST::Node', which
-    has no cute class yet.
+  that Python can call so far, 5 names in all: 'append', 'accept0',
+  'firstSourceLocation', 'lastSourceLocation', 'finish'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::StatementList that Python can read are attributes, 2 in all:
+  'statement', 'next'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -68,9 +62,6 @@ class StatementList(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::StatementList.
-  - Each name of Qt's QQmlJS::AST::StatementList that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +91,7 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  statement = Field()
   next = Field()
 
   #  Virtual Variables
@@ -107,6 +99,18 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statement.GET
+  def _getStatement(self) -> Optional[QQmlJS.AST.Node]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Node *
+    QQmlJS::AST::StatementList::statement'.
+    """
+    #  reads the data member Node * QQmlJS::AST::StatementList::statement
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13StatementList9statement',
+    )
+    return QQmlJS.AST.Node._cuteAt(address)
 
   @next.GET
   def _getNext(self) -> Optional[StatementList]:
@@ -170,6 +174,21 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @statement.SET
+  def _setStatement(self, value: QQmlJS.AST.Node) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Node *
+    QQmlJS::AST::StatementList::statement'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Node, NoneType)):
+      raise TypeException('statement', value, QQmlJS.AST.Node, NoneType)
+    #  writes the data member Node * QQmlJS::AST::StatementList::statement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13StatementList9statement',
+        self._addressOf(value),
+    )
+
   @next.SET
   def _setNext(self, value: StatementList) -> None:
     """
@@ -197,16 +216,39 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Node)
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
+  @overload(NoneType, QQmlJS.AST.Node)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      stmt: Optional[QQmlJS.AST.Node],
+  ) -> None:
     """
-    Qt's 'QQmlJS::AST::StatementList::StatementList(Node *stmt)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::StatementList::StatementList(Node *stmt)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-statementlist.html#StatementList
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    stmt : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.StatementList.__init__' has no cute function yet. Qt's "
-        "'QQmlJS::AST::StatementList::StatementList(Node *stmt)': names "
-        "'QQmlJS::AST::Node', which has no cute class yet.")
+    #  QQmlJS::AST::StatementList::StatementList(Node *stmt)
+    self._noteCreation(StatementList, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST13StatementListC1EPNS0_4NodeE',
+        self._addressOf(pool), self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +301,32 @@ class StatementList(CuteMixin, metaclass=MetaCute):
     )
     return StatementList._cuteAt(address)
 
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::StatementList::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-statementlist.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::StatementList::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST13StatementList7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST13StatementList7accept0EPNS0_11BaseVisit'
+          'orE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
+
   def finish(self) -> Optional[StatementList]:
     """
     Calls Qt's 'StatementList *QQmlJS::AST::StatementList::finish()'.
@@ -278,14 +346,3 @@ class StatementList(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS3AST13StatementList6finishEv',
     )
     return StatementList._cuteAt(address)
-
-  @staticmethod
-  def accept0(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::StatementList::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.StatementList.accept0' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::StatementList::accept0(BaseVisitor *visitor)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")

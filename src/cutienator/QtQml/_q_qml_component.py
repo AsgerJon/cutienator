@@ -206,6 +206,9 @@ class QQmlComponent(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlComponent'
+  #  The signals Qt declares in QQmlComponent, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('statusChanged', 'progressChanged')
 
   #  What C++ makes a QQmlComponent of, unasked, where a QQmlComponent is
   #  taken: the one argument of each constructor Qt does not declare
@@ -1244,12 +1247,14 @@ class QQmlComponent(QObject):
         self._addressOf(args),
     )
 
+  @overload()
+  @overload(QObject)
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
   def createObject(
       self,
-      parent: Optional[QObject],
-      properties: QMap[str, QVariant],
+      parent: Optional[QObject] = None,
+      properties: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QQmlComponent::createObject(QObject *parent, const
@@ -1262,12 +1267,13 @@ class QQmlComponent(QObject):
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -1278,6 +1284,9 @@ class QQmlComponent(QObject):
     """
     #  QObject *QQmlComponent::createObject(QObject *parent, const
     #      QVariantMap &properties)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN13QQmlComponent12createObjectEP7QObjectRK4QMapI7QString8Q'
         'VariantE',

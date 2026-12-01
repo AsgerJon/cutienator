@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 from . import QAudioEngine
@@ -26,6 +27,7 @@ from . import QAudioEngine
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtGui import QVector3D
   from ..QtMultimedia import QAudioDevice
   from . import QAudioRoom, QSpatialAudioSoundPrivate
 else:
@@ -53,15 +55,16 @@ class QAudioEnginePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAudioEnginePrivate that has a ritual and that
-  Python can call so far, 20 names in all: 'q_func', 'get', 'sampleRate',
-  'setDistanceScale', 'distanceScale', 'masterVolume', 'setOutputMode',
-  'outputMode', 'addRoom', 'removeRoom', 'currentRoom', 'updateRoomEffects',
-  'start', 'stop', 'setPaused', 'isPaused', 'setOutputDevice',
-  'outputDevice', 'addSound', 'removeSound'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QAudioEnginePrivate that Python can read are attributes, 5
-  in all: 'm_masterVolume', 'm_sampleRate', 'm_distanceScale',
-  'm_outputMode', 'm_currentRoom'; see the section 'NAMESPACE'.
+  Python can call so far, 21 names in all: 'q_func', 'get', 'sampleRate',
+  'setDistanceScale', 'distanceScale', 'masterVolume', 'listenerPosition',
+  'setOutputMode', 'outputMode', 'addRoom', 'removeRoom', 'currentRoom',
+  'updateRoomEffects', 'start', 'stop', 'setPaused', 'isPaused',
+  'setOutputDevice', 'outputDevice', 'addSound', 'removeSound'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QAudioEnginePrivate that Python can read
+  are attributes, 6 in all: 'm_masterVolume', 'm_sampleRate',
+  'm_distanceScale', 'm_position', 'm_outputMode', 'm_currentRoom'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +73,6 @@ class QAudioEnginePrivate(QObjectPrivate):
     Python what 'QAudioEngine *QAudioEnginePrivate::q_func()' takes.
   - Qt's 'QAudioEnginePrivate::~QAudioEnginePrivate()': the destructor:
     Python never removes a C++ QAudioEnginePrivate.
-  - Qt's 'std::optional<QVector3D> QAudioEnginePrivate::listenerPosition()
-    const': gives a type Python has no way to take yet.
   - Qt's 'void
     QAudioEnginePrivate::setSoundPlaybackData(QSpatialAudioSoundPrivate *a0,
     SharedPlaybackState a1)': takes a type Python has no way to hand over
@@ -79,6 +80,9 @@ class QAudioEnginePrivate(QObjectPrivate):
   - Qt's 'SmallestRoomForListenerResult
     QAudioEnginePrivate::findSmallestRoomForListener(QSpan<QAudioRoom *>
     rooms) const': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<QVector3D>
+    QAudioEnginePrivate::m_position': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,12 +104,261 @@ class QAudioEnginePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QAudioEnginePrivate.
   - Each name of Qt's QAudioEnginePrivate that has no cute function yet,
-    '__init__', 'findSmallestRoomForListener', 'listenerPosition',
-    'roomEffectsEnabled', 'setListenerPosition', 'setListenerRotation',
-    'setMasterVolume', 'setRoomEffectsEnabled', 'setSoundPlaybackData',
-    'updateRooms', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'findSmallestRoomForListener', 'roomEffectsEnabled',
+    'setListenerPosition', 'setListenerRotation', 'setMasterVolume',
+    'setRoomEffectsEnabled', 'setSoundPlaybackData', 'updateRooms', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QAudioEnginePrivate, each a class in here
+  #  as in C++.
+
+  class SmallestRoomForListenerResult(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QAudioEnginePrivate::SmallestRoomForListenerResult:
+    a plain Python object standing in front of one C++
+    QAudioEnginePrivate::SmallestRoomForListenerResult.
+
+    C++ hands a QAudioEnginePrivate::SmallestRoomForListenerResult around as
+    a copy, so every C++ QAudioEnginePrivate::SmallestRoomForListenerResult
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QAudioEnginePrivate::SmallestRoomForListenerResult
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QAudioEnginePrivate::SmallestRoomForListenerResult that
+    Python can read are attributes, 2 in all: 'room', 'volume'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QAudioEnginePrivate::SmallestRoomForListenerResult::
+      ~SmallestRoomForListenerResult()': the destructor: Python removes its
+      C++ QAudioEnginePrivate::SmallestRoomForListenerResult by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QAudioEnginePrivate::SmallestRoomForListenerResult is created
+      at the first use, not by
+      'QAudioEnginePrivate::SmallestRoomForListenerResult(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QAudioEnginePrivate::SmallestRoomForListenerResult
+      back gives a copy the ritual made for Python, in a new cute
+      QAudioEnginePrivate::SmallestRoomForListenerResult.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QAudioEnginePrivate::SmallestRoomForListenerResult'
+
+    #  Qt's '~QAudioEnginePrivate::SmallestRoomForListenerResult()'. Naming
+    #  it makes this a value class: Python owns every C++
+    #  QAudioEnginePrivate::SmallestRoomForListenerResult behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResultD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QAudioEnginePrivate::SmallestRoomForListenerResult, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    room = Field()
+    volume = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @room.GET
+    def _getRoom(self) -> Optional[QAudioRoom]:
+      """
+      Reads Qt's data member 'QAudioRoom *
+      QAudioEnginePrivate::SmallestRoomForListenerResult::room'.
+      """
+      #  reads the data member QAudioRoom *
+      #      QAudioEnginePrivate::SmallestRoomForListenerResult::room
+      address = self.uglySide.call(
+          'ritual_get_19QAudioEnginePrivate29SmallestRoomForListenerResult4'
+          'room',
+      )
+      from . import QAudioRoom
+      return QAudioRoom._cuteAt(address)
+
+    @volume.GET
+    def _getVolume(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QAudioEnginePrivate::SmallestRoomForListenerResult::volume'.
+      """
+      #  reads the data member float
+      #      QAudioEnginePrivate::SmallestRoomForListenerResult::volume
+      return self.uglySide.call(
+          'ritual_get_19QAudioEnginePrivate29SmallestRoomForListenerResult6'
+          'volume',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @room.SET
+    def _setRoom(self, value: QAudioRoom) -> None:
+      """
+      Writes Qt's data member 'QAudioRoom *
+      QAudioEnginePrivate::SmallestRoomForListenerResult::room'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QAudioRoom
+      if not isinstance(value, (QAudioRoom, NoneType)):
+        raise TypeException('room', value, QAudioRoom, NoneType)
+      #  writes the data member QAudioRoom *
+      #      QAudioEnginePrivate::SmallestRoomForListenerResult::room
+      self.uglySide.call(
+          'ritual_set_19QAudioEnginePrivate29SmallestRoomForListenerResult4'
+          'room',
+          self._addressOf(value),
+      )
+
+    @volume.SET
+    def _setVolume(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QAudioEnginePrivate::SmallestRoomForListenerResult::volume'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('volume', value, int, float)
+      #  writes the data member float
+      #      QAudioEnginePrivate::SmallestRoomForListenerResult::volume
+      self.uglySide.call(
+          'ritual_set_19QAudioEnginePrivate29SmallestRoomForListenerResult6'
+          'volume',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SmallestRoomForListenerResult:
+      """
+      Gives a new QAudioEnginePrivate::SmallestRoomForListenerResult made by
+      Qt's copy constructor: a C++
+      QAudioEnginePrivate::SmallestRoomForListenerResult of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QAudioEnginePrivate.SmallestRoomForListenerResult(self)
+
+    def __deepcopy__(self, memo: dict) -> SmallestRoomForListenerResult:
+      """As '__copy__': C++ copies a QAudioEnginePrivate::SmallestRoomForListenerResult whole."""
+      return QAudioEnginePrivate.SmallestRoomForListenerResult(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAudioEnginePrivate::SmallestRoomForListenerResult::
+      SmallestRoomForListenerResult()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qaudioengineprivate-smallestroomforlistenerresult.html
+      """
+      #  QAudioEnginePrivate::SmallestRoomForListenerResult::
+      #      SmallestRoomForListenerResult()
+      self._noteCreation(
+          QAudioEnginePrivate.SmallestRoomForListenerResult, lambda: Rituals.call(
+              'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResul'
+              'tC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QAudioEnginePrivate.SmallestRoomForListenerResult,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAudioEnginePrivate::SmallestRoomForListenerResult::
+      SmallestRoomForListenerResult(const
+      QAudioEnginePrivate::SmallestRoomForListenerResult &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qaudioengineprivate-smallestroomforlistenerresult.html
+
+      Parameters
+      ----------
+
+      other : QAudioEnginePrivate.SmallestRoomForListenerResult
+        Passed on as a value: Qt reads the C++
+        QAudioEnginePrivate::SmallestRoomForListenerResult, which stays
+        Python's own.
+      """
+      #  QAudioEnginePrivate::SmallestRoomForListenerResult::
+      #      SmallestRoomForListenerResult(const
+      #      QAudioEnginePrivate::SmallestRoomForListenerResult &other)
+      self._noteCreation(
+          QAudioEnginePrivate.SmallestRoomForListenerResult, lambda: Rituals.call(
+              'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResul'
+              'tC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,6 +504,7 @@ class QAudioEnginePrivate(QObjectPrivate):
   m_masterVolume = Field()
   m_sampleRate = Field()
   m_distanceScale = Field()
+  m_position = Field()
   m_outputMode = Field()
   m_currentRoom = Field()
 
@@ -289,6 +543,22 @@ class QAudioEnginePrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_19QAudioEnginePrivate15m_distanceScale',
     )
+
+  @m_position.GET
+  def _getM_position(self) -> Optional[QVector3D]:
+    """
+    Reads Qt's data member 'std::optional<QVector3D>
+    QAudioEnginePrivate::m_position'.
+    """
+    #  reads the data member std::optional<QVector3D>
+    #      QAudioEnginePrivate::m_position
+    address = self.uglySide.call(
+        'ritual_get_19QAudioEnginePrivate10m_position',
+    )
+    if address is None:
+      return None
+    from ..QtGui import QVector3D
+    return QVector3D._cuteOwning(address)
 
   @m_outputMode.GET
   def _getM_outputMode(self) -> QAudioEngine.OutputMode:
@@ -349,6 +619,30 @@ class QAudioEnginePrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZNK19QAudioEnginePrivate12masterVolumeEv',
     )
+
+  def listenerPosition(self) -> Optional[QVector3D]:
+    """
+    Calls Qt's 'std::optional<QVector3D>
+    QAudioEnginePrivate::listenerPosition() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudioengineprivate.html#listenerPosition
+
+    Returns
+    -------
+
+    Optional[QVector3D]
+      A new cute QVector3D around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QVector3D> QAudioEnginePrivate::listenerPosition() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QAudioEnginePrivate16listenerPositionEv',
+    )
+    if address is None:
+      return None
+    from ..QtGui import QVector3D
+    return QVector3D._cuteOwning(address)
 
   def outputMode(self) -> QAudioEngine.OutputMode:
     """
@@ -753,18 +1047,6 @@ class QAudioEnginePrivate(QObjectPrivate):
         "function yet. Qt's 'SmallestRoomForListenerResult "
         "QAudioEnginePrivate::findSmallestRoomForListener(QSpan<QAudioRoom "
         "*> rooms) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def listenerPosition(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QVector3D> QAudioEnginePrivate::listenerPosition()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAudioEnginePrivate.listenerPosition' has no cute function yet. "
-        "Qt's 'std::optional<QVector3D> "
-        "QAudioEnginePrivate::listenerPosition() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def roomEffectsEnabled(*__, **_) -> Never:

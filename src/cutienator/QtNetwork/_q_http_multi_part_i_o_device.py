@@ -12,6 +12,7 @@ QHttpMultiPartIODevice binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -49,10 +50,10 @@ class QHttpMultiPartIODevice(QIODevice):
   -----------
 
   Every function of Qt's QHttpMultiPartIODevice that has a ritual and that
-  Python can call so far, 8 names in all: 'atEnd', 'bytesAvailable', 'close',
-  'bytesToWrite', 'size', 'isSequential', 'reset', 'writeData'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QHttpMultiPartIODevice that Python can read are attributes, 4 in all:
+  Python can call so far, 9 names in all: 'atEnd', 'bytesAvailable', 'close',
+  'bytesToWrite', 'size', 'isSequential', 'reset', 'readData', 'writeData'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QHttpMultiPartIODevice that Python can read are attributes, 4 in all:
   'multiPart', 'readPointer', 'partOffsets', 'deviceSize'; see the section
   'NAMESPACE'.
 
@@ -61,9 +62,6 @@ class QHttpMultiPartIODevice(QIODevice):
 
   - Qt's 'QHttpMultiPartIODevice::~QHttpMultiPartIODevice()': the destructor:
     Python never removes a C++ QHttpMultiPartIODevice.
-  - Qt's 'qint64 QHttpMultiPartIODevice::readData(char *data, qint64
-    maxSize)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
 
   What to expect
   --------------
@@ -386,6 +384,35 @@ class QHttpMultiPartIODevice(QIODevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QHttpMultiPartIODevice5resetEv'
     return self.uglySide.call(ritual)
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QHttpMultiPartIODevice::readData(char *data, qint64
+    maxSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpmultipartiodevice.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QHttpMultiPartIODevice::readData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN22QHttpMultiPartIODevice8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN22QHttpMultiPartIODevice8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

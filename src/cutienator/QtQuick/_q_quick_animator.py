@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickAbstractAnimation
@@ -95,6 +96,18 @@ class QQuickAnimator(QQuickAbstractAnimation):
     'RuntimeError', and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside QQuickAnimator, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAnimator::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +162,12 @@ class QQuickAnimator(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimator'
+  #  The signals Qt declares in QQuickAnimator, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'targetItemChanged', 'durationChanged', 'easingChanged', 'toChanged',
+      'fromChanged',
+  )
 
   #  What C++ makes a QQuickAnimator of, unasked, where a QQuickAnimator is
   #  taken: the one argument of each constructor Qt does not declare

@@ -56,16 +56,17 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
   -----------
 
   Every function of Qt's QQuickLoaderPrivate that has a ritual and that
-  Python can call so far, 16 names in all: 'q_func', 'itemGeometryChanged',
-  'itemImplicitWidthChanged', 'itemImplicitHeightChanged', 'clear', 'load',
-  'incubatorStateChanged', 'setInitialState', 'disposeInitialPropertyValues',
-  'computeStatus', 'updateStatus', 'createComponent', 'getImplicitWidth',
-  'getImplicitHeight', '_q_sourceLoaded', '_q_updateSize'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QQuickLoaderPrivate that Python can read are
-  attributes, 11 in all: 'source', 'item', 'object', 'itemContext',
-  'incubator', 'initialPropertyValues', 'qmlCallingContext', 'updatingSize',
-  'active', 'loadingFromSource', 'asynchronous'; see the section 'NAMESPACE'.
+  Python can call so far, 17 names in all: 'q_func', 'itemGeometryChanged',
+  'itemImplicitWidthChanged', 'itemImplicitHeightChanged', 'clear',
+  'initResize', 'load', 'incubatorStateChanged', 'setInitialState',
+  'disposeInitialPropertyValues', 'computeStatus', 'updateStatus',
+  'createComponent', 'getImplicitWidth', 'getImplicitHeight',
+  '_q_sourceLoaded', '_q_updateSize'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuickLoaderPrivate that Python can read are attributes, 12 in all:
+  'source', 'item', 'object', 'itemContext', 'incubator',
+  'initialPropertyValues', 'qmlCallingContext', 'updatingSize', 'active',
+  'loadingFromSource', 'asynchronous', 'status'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,15 +75,14 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
     Python what 'QQuickLoader *QQuickLoaderPrivate::q_func()' takes.
   - Qt's 'QQuickLoaderPrivate::~QQuickLoaderPrivate()': the destructor:
     Python never removes a C++ QQuickLoaderPrivate.
-  - Qt's 'reads the data member char QQuickLoaderPrivate::status': gives a
-    single letter as C has it.
+  - Qt's 'writes the data member char QQuickLoaderPrivate::status': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'non-virtual thunk to QQuickLoaderPrivate.
+  1 of the 20 functions Qt declares: 1 leans on 'non-virtual thunk to
+  QQuickLoaderPrivate.
 
   What to expect
   --------------
@@ -96,8 +96,8 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickLoaderPrivate.
   - Each name of Qt's QQuickLoaderPrivate that has no cute function yet,
-    '__init__', 'initResize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +171,7 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
   active = Field()
   loadingFromSource = Field()
   asynchronous = Field()
+  status = Field()
 
   #  Virtual Variables
 
@@ -304,6 +305,15 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
     return self.uglySide.call(
         'ritual_get_19QQuickLoaderPrivate12asynchronous',
     )
+
+  @status.GET
+  def _getStatus(self) -> str:
+    """
+    Reads Qt's data member 'char QQuickLoaderPrivate::status'.
+    """
+    #  reads the data member char QQuickLoaderPrivate::status
+    letter = self.uglySide.call('ritual_get_19QQuickLoaderPrivate6status')
+    return letter.decode('latin-1')
 
   def computeStatus(self) -> QQuickLoader.Status:
     """
@@ -710,6 +720,16 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
     #  void QQuickLoaderPrivate::clear()
     self.uglySide.call('ritual_ZN19QQuickLoaderPrivate5clearEv')
 
+  def initResize(self) -> None:
+    """
+    Calls Qt's 'void QQuickLoaderPrivate::initResize()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickloaderprivate.html#initResize
+    """
+    #  void QQuickLoaderPrivate::initResize()
+    self.uglySide.call('ritual_ZN19QQuickLoaderPrivate10initResizeEv')
+
   def load(self) -> None:
     """
     Calls Qt's 'void QQuickLoaderPrivate::load()'.
@@ -806,16 +826,3 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
         'ritual_ZN19QQuickLoaderPrivate13_q_updateSizeEb',
         loaderGeometryChanged,
     )
-
-  @staticmethod
-  def initResize(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickLoaderPrivate::initResize()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'watchedChanges'.
-    """
-    raise NotImplementedError(
-        "'QQuickLoaderPrivate.initResize' has no cute function yet. Qt's "
-        "'void QQuickLoaderPrivate::initResize()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'watchedChanges'.")

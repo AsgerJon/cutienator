@@ -85,8 +85,6 @@ class QAbstractItemModel(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemModel::~QAbstractItemModel()': the destructor: Python
     never removes a C++ QAbstractItemModel.
-  - Qt's 'QModelIndex QAbstractItemModel::createIndex(int row, int column,
-    const void *data) const': names 'void', which has no cute class yet.
   - Qt's 'const QAbstractItemModelPrivate *QAbstractItemModel::d_func()
     const': takes in Python what 'QAbstractItemModelPrivate
     *QAbstractItemModel::d_func()' takes.
@@ -323,6 +321,16 @@ class QAbstractItemModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemModel'
+  #  The signals Qt declares in QAbstractItemModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'dataChanged', 'headerDataChanged', 'layoutChanged',
+      'layoutAboutToBeChanged', 'rowsAboutToBeInserted', 'rowsInserted',
+      'rowsAboutToBeRemoved', 'rowsRemoved', 'columnsAboutToBeInserted',
+      'columnsInserted', 'columnsAboutToBeRemoved', 'columnsRemoved',
+      'modelAboutToBeReset', 'modelReset', 'rowsAboutToBeMoved', 'rowsMoved',
+      'columnsAboutToBeMoved', 'columnsMoved',
+  )
 
   #  What C++ makes a QAbstractItemModel of, unasked, where a
   #  QAbstractItemModel is taken: the one argument of each constructor Qt
@@ -1387,6 +1395,53 @@ class QAbstractItemModel(QObject):
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
 
+  @overload(int, int)
+  @overload(int, int, object)
+  def createIndex(
+      self,
+      row: int,
+      column: int,
+      data: object = None,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QAbstractItemModel::createIndex(int row, int
+    column, const void *data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#createIndex
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QAbstractItemModel::createIndex(int row, int column, const
+    #      void *data) const
+    data = self._memoryOf(data, None, False)
+    address = self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel11createIndexEiiPKv',
+        row, column, data[0],
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
+
   def persistentIndexList(self) -> QList[QModelIndex]:
     """
     Calls Qt's 'QModelIndexList QAbstractItemModel::persistentIndexList()
@@ -2263,12 +2318,13 @@ class QAbstractItemModel(QObject):
         ritual, self._valueOf(index), self._valueOf(roleDataSpan),
     )
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def dataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void QAbstractItemModel::dataChanged(const QModelIndex
@@ -2288,13 +2344,16 @@ class QAbstractItemModel(QObject):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void QAbstractItemModel::dataChanged(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel11dataChangedERK11QModelIndexS2_RK5QL'
         'istIiE',
@@ -2336,11 +2395,12 @@ class QAbstractItemModel(QObject):
         orientation.value, first, last,
     )
 
+  @overload()
   @overload(QList[QPersistentModelIndex])
   @overload(QList[QPersistentModelIndex], LayoutChangeHint)
   def layoutChanged(
       self,
-      parents: QList[QPersistentModelIndex],
+      parents: Optional[QList[QPersistentModelIndex]] = None,
       hint: LayoutChangeHint = LayoutChangeHint.NoLayoutChangeHint,
   ) -> None:
     """
@@ -2354,10 +2414,11 @@ class QAbstractItemModel(QObject):
     Parameters
     ----------
 
-    parents : QList[QPersistentModelIndex]
+    parents : Optional[QList[QPersistentModelIndex]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QPersistentModelIndex]()' is then passed on.
 
     hint : LayoutChangeHint
       Passed on as its number. May be left out, as in Qt: it is then
@@ -2366,17 +2427,21 @@ class QAbstractItemModel(QObject):
     #  void QAbstractItemModel::layoutChanged(const
     #      QList<QPersistentModelIndex> &parents,
     #      QAbstractItemModel::LayoutChangeHint hint)
+    if parents is None:
+      from . import QPersistentModelIndex
+      parents = QList[QPersistentModelIndex]()
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel13layoutChangedERK5QListI21QPersisten'
         'tModelIndexENS_16LayoutChangeHintE',
         self._valueOf(parents), hint.value,
     )
 
+  @overload()
   @overload(QList[QPersistentModelIndex])
   @overload(QList[QPersistentModelIndex], LayoutChangeHint)
   def layoutAboutToBeChanged(
       self,
-      parents: QList[QPersistentModelIndex],
+      parents: Optional[QList[QPersistentModelIndex]] = None,
       hint: LayoutChangeHint = LayoutChangeHint.NoLayoutChangeHint,
   ) -> None:
     """
@@ -2390,10 +2455,11 @@ class QAbstractItemModel(QObject):
     Parameters
     ----------
 
-    parents : QList[QPersistentModelIndex]
+    parents : Optional[QList[QPersistentModelIndex]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QPersistentModelIndex]()' is then passed on.
 
     hint : LayoutChangeHint
       Passed on as its number. May be left out, as in Qt: it is then
@@ -2402,6 +2468,9 @@ class QAbstractItemModel(QObject):
     #  void QAbstractItemModel::layoutAboutToBeChanged(const
     #      QList<QPersistentModelIndex> &parents,
     #      QAbstractItemModel::LayoutChangeHint hint)
+    if parents is None:
+      from . import QPersistentModelIndex
+      parents = QList[QPersistentModelIndex]()
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel22layoutAboutToBeChangedERK5QListI21Q'
         'PersistentModelIndexENS_16LayoutChangeHintE',

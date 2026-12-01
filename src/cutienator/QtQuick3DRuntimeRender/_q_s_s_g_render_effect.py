@@ -22,7 +22,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from ..QtQuick3DUtils import QSSGRenderShaderValue, QSSGRenderTextureFormat
 from . import QSSGRenderGraphObject
 
@@ -58,16 +57,26 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
   can call so far, 7 names in all: 'finalizeShaders', 'markDirty',
   'clearDirty', 'isDirty', 'setFlag', 'testFlag', 'resetCommands'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRenderEffect that Python can read are attributes, 9 in all:
-  'textureProperties', 'properties', 'm_nextEffect', 'commands', 'className',
-  'flags', 'incompleteBuildTimeObject', 'outputFormat', 'debugObjectName';
-  see the section 'NAMESPACE'.
+  QSSGRenderEffect that Python can read are attributes, 6 in all:
+  'm_nextEffect', 'className', 'flags', 'incompleteBuildTimeObject',
+  'outputFormat', 'debugObjectName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderEffect::~QSSGRenderEffect()': the destructor: Python
     never removes a C++ QSSGRenderEffect.
+  - Qt's 'reads the data member QVector<TextureProperty>
+    QSSGRenderEffect::textureProperties': a list of
+    'QSSGRenderEffect::TextureProperty', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
+  - Qt's 'reads the data member QVector<Property>
+    QSSGRenderEffect::properties': a list of 'QSSGRenderEffect::Property',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+  - Qt's 'reads the data member QVector<QSSGCommand *>
+    QSSGRenderEffect::commands': a list of 'QSSGCommand', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -1014,10 +1023,7 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  textureProperties = Field()
-  properties = Field()
   m_nextEffect = Field()
-  commands = Field()
   className = Field()
   flags = Field()
   incompleteBuildTimeObject = Field()
@@ -1029,33 +1035,6 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @textureProperties.GET
-  def _getTextureProperties(self) -> QList[TextureProperty]:
-    """
-    Reads Qt's data member 'QVector<QSSGRenderEffect::TextureProperty>
-    QSSGRenderEffect::textureProperties' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QSSGRenderEffect. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<TextureProperty>
-    #      QSSGRenderEffect::textureProperties
-    address = self.uglySide.call(
-        'ritual_get_16QSSGRenderEffect17textureProperties',
-    )
-    return QList[QSSGRenderEffect.TextureProperty]._cuteInside(address, self)
-
-  @properties.GET
-  def _getProperties(self) -> QList[Property]:
-    """
-    Reads Qt's data member 'QVector<QSSGRenderEffect::Property>
-    QSSGRenderEffect::properties' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QSSGRenderEffect. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<Property> QSSGRenderEffect::properties
-    address = self.uglySide.call('ritual_get_16QSSGRenderEffect10properties')
-    return QList[QSSGRenderEffect.Property]._cuteInside(address, self)
 
   @m_nextEffect.GET
   def _getM_nextEffect(self) -> Optional[QSSGRenderEffect]:
@@ -1069,20 +1048,6 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
         'ritual_get_16QSSGRenderEffect12m_nextEffect',
     )
     return QSSGRenderEffect._cuteAt(address)
-
-  @commands.GET
-  def _getCommands(self) -> QList[QSSGCommand]:
-    """
-    Reads Qt's data member 'QVector<QSSGCommand *>
-    QSSGRenderEffect::commands' in place: what it gives stands for the member
-    itself, and a change made through it changes this QSSGRenderEffect. It
-    keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QSSGCommand *>
-    #      QSSGRenderEffect::commands
-    address = self.uglySide.call('ritual_get_16QSSGRenderEffect8commands')
-    from . import QSSGCommand
-    return QList[QSSGCommand]._cuteInside(address, self)
 
   @className.GET
   def _getClassName(self) -> Optional[str]:
@@ -1166,42 +1131,6 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @textureProperties.SET
-  def _setTextureProperties(self, value: QList[TextureProperty]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSSGRenderEffect::TextureProperty>
-    QSSGRenderEffect::textureProperties'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGRenderEffect.TextureProperty](value)
-    if not isinstance(value, QList[QSSGRenderEffect.TextureProperty]):
-      raise TypeException(
-          'textureProperties', value, QList[QSSGRenderEffect.TextureProperty])
-    #  writes the data member QVector<TextureProperty>
-    #      QSSGRenderEffect::textureProperties
-    self.uglySide.call(
-        'ritual_set_16QSSGRenderEffect17textureProperties',
-        self._valueOf(value),
-    )
-
-  @properties.SET
-  def _setProperties(self, value: QList[Property]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSSGRenderEffect::Property>
-    QSSGRenderEffect::properties'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGRenderEffect.Property](value)
-    if not isinstance(value, QList[QSSGRenderEffect.Property]):
-      raise TypeException(
-          'properties', value, QList[QSSGRenderEffect.Property])
-    #  writes the data member QVector<Property> QSSGRenderEffect::properties
-    self.uglySide.call(
-        'ritual_set_16QSSGRenderEffect10properties', self._valueOf(value),
-    )
-
   @m_nextEffect.SET
   def _setM_nextEffect(self, value: QSSGRenderEffect) -> None:
     """
@@ -1216,24 +1145,6 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
     self.uglySide.call(
         'ritual_set_16QSSGRenderEffect12m_nextEffect',
         self._addressOf(value),
-    )
-
-  @commands.SET
-  def _setCommands(self, value: QList[QSSGCommand]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSSGCommand *>
-    QSSGRenderEffect::commands'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QSSGCommand
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGCommand](value)
-    if not isinstance(value, QList[QSSGCommand]):
-      raise TypeException('commands', value, QList[QSSGCommand])
-    #  writes the data member QVector<QSSGCommand *>
-    #      QSSGRenderEffect::commands
-    self.uglySide.call(
-        'ritual_set_16QSSGRenderEffect8commands', self._valueOf(value),
     )
 
   @className.SET

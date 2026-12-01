@@ -83,7 +83,9 @@ class QCoapProtocolPrivate(QObjectPrivate):
 
   13 of the 32 functions Qt declares: 6 leans on 'QCoapProtocol; 4 Qt's
   library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 3 leans on 'QCoapInternalMessage.
+  apart from its file; 2 leans on 'QCoapInternalRequest; 1 leans on 'vtable
+  for QCoapInternalReply', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -714,17 +716,15 @@ class QCoapProtocolPrivate(QObjectPrivate):
   def decode(*__, **_) -> Never:
     """
     Qt's 'QCoapInternalReply *QCoapProtocolPrivate::decode(const QByteArray
-    &data, const QHostAddress &sender)': leans on
-    'QCoapInternalMessage::addOption(QCoapOption::OptionName, QByteArray
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    &data, const QHostAddress &sender)': leans on 'vtable for
+    QCoapInternalReply', which Qt's source does not mark for use from outside
+    Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QCoapProtocolPrivate.decode' has no cute function yet. Qt's "
         "'QCoapInternalReply *QCoapProtocolPrivate::decode(const QByteArray "
-        "&data, const QHostAddress &sender)': leans on "
-        "'QCoapInternalMessage::addOption(QCoapOption::OptionName, "
-        "QByteArray const&)', which Qt's source does not mark for use from "
+        "&data, const QHostAddress &sender)': leans on 'vtable for "
+        "QCoapInternalReply', which Qt's source does not mark for use from "
         "outside Qt and has no code for that could be taken.")
 
   @staticmethod
@@ -890,18 +890,18 @@ class QCoapProtocolPrivate(QObjectPrivate):
     """
     Qt's 'void QCoapProtocolPrivate::sendAcknowledgment(QCoapInternalRequest
     *request) const': leans on
-    'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePrivate&,
-    QObject*)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QCoapProtocolPrivate.sendAcknowledgment' has no cute function "
         "yet. Qt's 'void "
         "QCoapProtocolPrivate::sendAcknowledgment(QCoapInternalRequest "
         "*request) const': leans on "
-        "'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePri"
-        "vate&, QObject*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest"
+        "*)', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken.")
 
   @staticmethod
   def sendRequest(*__, **_) -> Never:
@@ -924,17 +924,17 @@ class QCoapProtocolPrivate(QObjectPrivate):
     """
     Qt's 'void QCoapProtocolPrivate::sendReset(QCoapInternalRequest *request)
     const': leans on
-    'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePrivate&,
-    QObject*)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QCoapProtocolPrivate.sendReset' has no cute function yet. Qt's "
         "'void QCoapProtocolPrivate::sendReset(QCoapInternalRequest "
         "*request) const': leans on "
-        "'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePri"
-        "vate&, QObject*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest"
+        "*)', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken.")
 
   @staticmethod
   def userReplyForToken(*__, **_) -> Never:

@@ -200,8 +200,7 @@ class Writer(CuteMixin, metaclass=MetaCute):
     Qt's 'void QJsonPrivate::Writer::objectToJson(const QCborContainerPrivate
     *o, QByteArray &json, int indent, bool compact)': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'objectContentToJson'; did you mean
-    'arrayContentToJson'?.
+    file: use of undeclared identifier 'objectContentToJson'.
     """
     raise NotImplementedError(
         "'QJsonPrivate.Writer.objectToJson' has no cute function yet. Qt's "
@@ -209,8 +208,7 @@ class Writer(CuteMixin, metaclass=MetaCute):
         "QCborContainerPrivate *o, QByteArray &json, int indent, bool "
         "compact)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'objectContentToJson'; did you mean "
-        "'arrayContentToJson'?.")
+        "identifier 'objectContentToJson'.")
 
   @staticmethod
   def valueToJson(*__, **_) -> Never:

@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QObject, QtPrivate
 from . import QAbstractHttpServer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,9 +46,10 @@ class QHttpServer(QAbstractHttpServer):
   -----------
 
   Every function of Qt's QHttpServer that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'd_func', 'router',
-  'clearMissingHandler', 'handleRequest', 'missingHandler'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 9 names in all: 'metaObject', 'tr', 'd_func', 'router',
+  'clearMissingHandler', 'setMissingHandlerImpl',
+  'addAfterRequestHandlerImpl', 'handleRequest', 'missingHandler'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +64,6 @@ class QHttpServer(QAbstractHttpServer):
     a C++ QHttpServer.
   - Qt's 'const QHttpServerRouter *QHttpServer::router() const': takes in
     Python what 'QHttpServerRouter *QHttpServer::router()' takes.
-  - Qt's 'void QHttpServer::setMissingHandlerImpl(const QObject *context,
-    QtPrivate::QSlotObjectBase *handler)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'void QHttpServer::addAfterRequestHandlerImpl(const QObject
-    *context, QtPrivate::QSlotObjectBase *handler)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
   - Qt's 'void QHttpServer::sendResponse(QHttpServerResponse &&response,
     const QHttpServerRequest &request, QHttpServerResponder &&responder)':
     takes a type Python has no way to hand over yet.
@@ -96,10 +91,9 @@ class QHttpServer(QAbstractHttpServer):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QHttpServer that has no cute function yet,
-    'addAfterRequestHandler', 'addAfterRequestHandlerImpl',
-    'createRouteHandler', 'responseImpl', 'route', 'routeImpl',
-    'sendResponse', 'setMissingHandler', 'setMissingHandlerImpl', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'addAfterRequestHandler', 'createRouteHandler', 'responseImpl', 'route',
+    'routeImpl', 'sendResponse', 'setMissingHandler', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +184,42 @@ class QHttpServer(QAbstractHttpServer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QObject, NoneType)
+  @overload(NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(NoneType, NoneType)
+  def setMissingHandlerImpl(
+      self,
+      context: Optional[QObject],
+      handler: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServer::setMissingHandlerImpl(const QObject
+    *context, QtPrivate::QSlotObjectBase *handler)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserver.html#setMissingHandlerImpl
+
+    Parameters
+    ----------
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    handler : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QHttpServer::setMissingHandlerImpl(const QObject *context,
+    #      QtPrivate::QSlotObjectBase *handler)
+    self.uglySide.call(
+        'ritual_ZN11QHttpServer21setMissingHandlerImplEPK7QObjectPN9QtPriva'
+        'te15QSlotObjectBaseE',
+        self._addressOf(context, 'QObject'), self._addressOf(handler,
+        'QtPrivate::QSlotObjectBase'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,6 +322,42 @@ class QHttpServer(QAbstractHttpServer):
     #  void QHttpServer::clearMissingHandler()
     self.uglySide.call('ritual_ZN11QHttpServer19clearMissingHandlerEv')
 
+  @overload(QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QObject, NoneType)
+  @overload(NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(NoneType, NoneType)
+  def addAfterRequestHandlerImpl(
+      self,
+      context: Optional[QObject],
+      handler: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServer::addAfterRequestHandlerImpl(const QObject
+    *context, QtPrivate::QSlotObjectBase *handler)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserver.html#addAfterRequestHandlerImpl
+
+    Parameters
+    ----------
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    handler : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QHttpServer::addAfterRequestHandlerImpl(const QObject *context,
+    #      QtPrivate::QSlotObjectBase *handler)
+    self.uglySide.call(
+        'ritual_ZN11QHttpServer26addAfterRequestHandlerImplEPK7QObjectPN9Qt'
+        'Private15QSlotObjectBaseE',
+        self._addressOf(context, 'QObject'), self._addressOf(handler,
+        'QtPrivate::QSlotObjectBase'),
+    )
+
   @overload(QHttpServerRequest, QHttpServerResponder)
   def handleRequest(
       self,
@@ -366,19 +432,6 @@ class QHttpServer(QAbstractHttpServer):
         "and no single function.")
 
   @staticmethod
-  def addAfterRequestHandlerImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServer::addAfterRequestHandlerImpl(const QObject
-    *context, QtPrivate::QSlotObjectBase *handler)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServer.addAfterRequestHandlerImpl' has no cute function yet. "
-        "Qt's 'void QHttpServer::addAfterRequestHandlerImpl(const QObject "
-        "*context, QtPrivate::QSlotObjectBase *handler)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
   def createRouteHandler(*__, **_) -> Never:
     """
     Qt's 'QHttpServer::createRouteHandler': a template: a pattern and no
@@ -450,16 +503,3 @@ class QHttpServer(QAbstractHttpServer):
         "'QHttpServer.setMissingHandler' has no cute function yet. Qt's "
         "'QHttpServer::setMissingHandler': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def setMissingHandlerImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServer::setMissingHandlerImpl(const QObject *context,
-    QtPrivate::QSlotObjectBase *handler)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServer.setMissingHandlerImpl' has no cute function yet. Qt's "
-        "'void QHttpServer::setMissingHandlerImpl(const QObject *context, "
-        "QtPrivate::QSlotObjectBase *handler)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")

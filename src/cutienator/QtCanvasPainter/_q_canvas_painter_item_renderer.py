@@ -14,10 +14,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QObject
   from ..QtGui import QColor, QRhiCommandBuffer
   from . import QCanvasOffscreenCanvas, QCanvasPainter, QCanvasPainterItem
   from ..QtQuick import QQuickRhiItem
@@ -28,6 +30,7 @@ else:
   QCanvasOffscreenCanvas = WAIT['QCanvasOffscreenCanvas']
   QCanvasPainter = WAIT['QCanvasPainter']
   QCanvasPainterItem = WAIT['QCanvasPainterItem']
+  QObject = WAIT['QObject']
   QQuickRhiItem = WAIT['QQuickRhiItem']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
 
@@ -45,27 +48,22 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterItemRenderer that has a ritual and
-  that Python can call so far, 15 names in all: 'fillColor', 'painter',
+  that Python can call so far, 17 names in all: 'fillColor', 'painter',
   'width', 'height', 'hasSharedPainter', 'setSharedPainter',
   'initializeResources', 'prePaint', 'paint', 'synchronizeData',
   'initialize', 'render', 'synchronize', 'beginCanvasPainting',
-  'endCanvasPainting'. It can be made from Python, in 1 way; see '__init__'.
+  'endCanvasPainting', 'd_func', 'grabCanvasImpl'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasPainterItemRenderer::~QCanvasPainterItemRenderer()': the
     destructor: Python never removes a C++ QCanvasPainterItemRenderer.
-  - Qt's 'QCanvasPainterItemRendererPrivate
-    *QCanvasPainterItemRenderer::d_func()': gives
-    'QCanvasPainterItemRendererPrivate', which has no cute class yet.
   - Qt's 'const QCanvasPainterItemRendererPrivate
-    *QCanvasPainterItemRenderer::d_func() const': gives
-    'QCanvasPainterItemRendererPrivate', which has no cute class yet.
-  - Qt's 'void QCanvasPainterItemRenderer::grabCanvasImpl(const
-    QCanvasOffscreenCanvas &canvas, const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
+    *QCanvasPainterItemRenderer::d_func() const': takes in Python what
+    'QCanvasPainterItemRendererPrivate *QCanvasPainterItemRenderer::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -84,8 +82,8 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCanvasPainterItemRenderer.
   - Each name of Qt's QCanvasPainterItemRenderer that has no cute function
-    yet, 'd_func', 'grabCanvas', 'grabCanvasImpl', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'grabCanvas', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,24 +525,73 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QCanvasPainterItemRenderer17endCanvasPaintingEv',
     )
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QCanvasPainterItemRendererPrivate
-      *QCanvasPainterItemRenderer::d_func()': gives
-      'QCanvasPainterItemRendererPrivate', which has no cute class yet.
-    - Qt's 'const QCanvasPainterItemRendererPrivate
-      *QCanvasPainterItemRenderer::d_func() const': gives
-      'QCanvasPainterItemRendererPrivate', which has no cute class yet.
+    Calls Qt's 'QCanvasPainterItemRendererPrivate
+    *QCanvasPainterItemRenderer::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QCanvasPainterItemRendererPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QCanvasPainterItemRenderer.d_func' has no cute function yet. Qt's "
-        "'QCanvasPainterItemRendererPrivate "
-        "*QCanvasPainterItemRenderer::d_func()': gives "
-        "'QCanvasPainterItemRendererPrivate', which has no cute class yet. "
-        "Qt's 'const QCanvasPainterItemRendererPrivate "
-        "*QCanvasPainterItemRenderer::d_func() const': gives "
-        "'QCanvasPainterItemRendererPrivate', which has no cute class yet.")
+    #  QCanvasPainterItemRendererPrivate
+    #      *QCanvasPainterItemRenderer::d_func()
+    return self.uglySide.call(
+        'ritual_ZN26QCanvasPainterItemRenderer6d_funcEv',
+    )
+
+  @overload(
+      QCanvasOffscreenCanvas, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QCanvasOffscreenCanvas, QObject, NoneType)
+  @overload(
+      QCanvasOffscreenCanvas, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QCanvasOffscreenCanvas, NoneType, NoneType)
+  def grabCanvasImpl(
+      self,
+      canvas: QCanvasOffscreenCanvas,
+      context: Optional[QObject],
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QCanvasPainterItemRenderer::grabCanvasImpl(const
+    QCanvasOffscreenCanvas &canvas, const QObject *context,
+    QtPrivate::QSlotObjectBase *slotObj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html#grabCanvasImpl
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as a value: Qt reads the C++ QCanvasOffscreenCanvas, which
+      stays Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QCanvasPainterItemRenderer::grabCanvasImpl(const
+    #      QCanvasOffscreenCanvas &canvas, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slotObj)
+    self.uglySide.call(
+        'ritual_ZN26QCanvasPainterItemRenderer14grabCanvasImplERK22QCanvasO'
+        'ffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(canvas), self._addressOf(context, 'QObject'),
+        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+    )
 
   @staticmethod
   def grabCanvas(*__, **_) -> Never:
@@ -556,18 +603,3 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
         "'QCanvasPainterItemRenderer.grabCanvas' has no cute function yet. "
         "Qt's 'QCanvasPainterItemRenderer::grabCanvas': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def grabCanvasImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasPainterItemRenderer::grabCanvasImpl(const
-    QCanvasOffscreenCanvas &canvas, const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasPainterItemRenderer.grabCanvasImpl' has no cute function "
-        "yet. Qt's 'void QCanvasPainterItemRenderer::grabCanvasImpl(const "
-        "QCanvasOffscreenCanvas &canvas, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slotObj)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")

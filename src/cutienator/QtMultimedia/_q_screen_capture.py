@@ -7,6 +7,7 @@ QScreenCapture binding of the Qt C++
 #  QtMultimedia/qscreencapture.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QScreen
@@ -46,12 +47,12 @@ class QScreenCapture(QObject):
   -----------
 
   Every function of Qt's QScreenCapture that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'captureSession',
-  'setScreen', 'screen', 'isActive', 'error', 'errorString', 'setActive',
-  'start', 'stop', 'activeChanged', 'errorChanged', 'screenChanged',
-  'errorOccurred', 'maximumFrameRateChanged', 'setCaptureSession',
-  'platformScreenCapture'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 21 names in all: 'metaObject', 'tr', 'captureSession',
+  'setScreen', 'screen', 'isActive', 'error', 'errorString',
+  'setMaximumFrameRate', 'maximumFrameRate', 'setActive', 'start', 'stop',
+  'activeChanged', 'errorChanged', 'screenChanged', 'errorOccurred',
+  'maximumFrameRateChanged', 'setCaptureSession', 'platformScreenCapture',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,14 +63,8 @@ class QScreenCapture(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QScreenCapture::~QScreenCapture()': the destructor: Python never
     removes a C++ QScreenCapture.
-  - Qt's 'void QScreenCapture::setMaximumFrameRate(std::optional<qreal>
-    frameRate)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::optional<qreal> QScreenCapture::maximumFrameRate() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QScreenCapturePrivate *QScreenCapture::d_func()': gives
-    'QScreenCapturePrivate', which has no cute class yet.
-  - Qt's 'const QScreenCapturePrivate *QScreenCapture::d_func() const': gives
-    'QScreenCapturePrivate', which has no cute class yet.
+  - Qt's 'const QScreenCapturePrivate *QScreenCapture::d_func() const': takes
+    in Python what 'QScreenCapturePrivate *QScreenCapture::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -90,9 +85,6 @@ class QScreenCapture(QObject):
   - Qt tells when it has removed the C++ QScreenCapture. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScreenCapture that has no cute function yet,
-    'maximumFrameRate', 'setMaximumFrameRate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QScreenCapture, each a class in here as in
@@ -163,6 +155,12 @@ class QScreenCapture(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScreenCapture'
+  #  The signals Qt declares in QScreenCapture, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activeChanged', 'errorChanged', 'screenChanged', 'errorOccurred',
+      'maximumFrameRateChanged',
+  )
 
   #  A C++ QScreenCapture Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -280,6 +278,29 @@ class QScreenCapture(QObject):
     #  QString QScreenCapture::errorString() const
     return self.uglySide.call('ritual_ZNK14QScreenCapture11errorStringEv')
 
+  def maximumFrameRate(self) -> Optional[float]:
+    """
+    Calls Qt's 'std::optional<qreal> QScreenCapture::maximumFrameRate()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscreencapture.html#maximumFrameRate
+
+    Returns
+    -------
+
+    Optional[float]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qreal> QScreenCapture::maximumFrameRate() const
+    address = self.uglySide.call(
+        'ritual_ZNK14QScreenCapture16maximumFrameRateEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_double.from_address(address).value
+    return found
+
   def platformScreenCapture(self) -> Optional[QPlatformSurfaceCapture]:
     """
     Calls Qt's 'QPlatformSurfaceCapture
@@ -325,6 +346,31 @@ class QScreenCapture(QObject):
     self.uglySide.call(
         'ritual_ZN14QScreenCapture9setScreenEP7QScreen',
         self._addressOf(screen),
+    )
+
+  @overload(float)
+  @overload(NoneType)
+  def setMaximumFrameRate(self, frameRate: Optional[float]) -> None:
+    """
+    Calls Qt's 'void QScreenCapture::setMaximumFrameRate(std::optional<qreal>
+    frameRate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscreencapture.html#setMaximumFrameRate
+
+    Parameters
+    ----------
+
+    frameRate : Optional[float]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QScreenCapture::setMaximumFrameRate(std::optional<qreal>
+    #      frameRate)
+    frameRate = self._memoryOf(
+        None if frameRate is None else [frameRate], ctypes.c_double)
+    self.uglySide.call(
+        'ritual_ZN14QScreenCapture19setMaximumFrameRateESt8optionalIdE',
+        frameRate[0],
     )
 
   @overload(bool)
@@ -526,25 +572,18 @@ class QScreenCapture(QObject):
         'ritual_ZN14QScreenCapture23maximumFrameRateChangedEv',
     )
 
-  @staticmethod
-  def maximumFrameRate(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'std::optional<qreal> QScreenCapture::maximumFrameRate() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QScreenCapture.maximumFrameRate' has no cute function yet. Qt's "
-        "'std::optional<qreal> QScreenCapture::maximumFrameRate() const': "
-        "gives a type Python has no way to take yet.")
+    Calls Qt's 'QScreenCapturePrivate *QScreenCapture::d_func()'.
 
-  @staticmethod
-  def setMaximumFrameRate(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qscreencapture.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QScreenCapturePrivate *', as a number;
+      None when Qt gave back no address.
     """
-    Qt's 'void QScreenCapture::setMaximumFrameRate(std::optional<qreal>
-    frameRate)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QScreenCapture.setMaximumFrameRate' has no cute function yet. "
-        "Qt's 'void "
-        "QScreenCapture::setMaximumFrameRate(std::optional<qreal> "
-        "frameRate)': takes a type Python has no way to hand over yet.")
+    #  QScreenCapturePrivate *QScreenCapture::d_func()
+    return self.uglySide.call('ritual_ZN14QScreenCapture6d_funcEv')

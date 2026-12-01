@@ -54,8 +54,8 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   Python can call so far, 7 names in all: 'isSet', 'isTranslation',
   'setString', 'setTranslation', 'toString', 'asString', 'clear'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  StringOrTranslation that Python can read are attributes, 1 in all:
-  'stringSize'; see the section 'NAMESPACE'.
+  StringOrTranslation that Python can read are attributes, 2 in all:
+  'arrayData', 'stringSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,9 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   - Qt's 'StringOrTranslation::~StringOrTranslation()': the destructor:
     Python removes its C++ StringOrTranslation by it, and has no other use
     for it.
-  - Qt's 'reads the data member QTypedArrayData<char16_t> *
-    StringOrTranslation::arrayData': gives 'QTypedArrayData<char16_t>', which
-    has no cute class yet.
+  - Qt's 'writes the data member QTypedArrayData<char16_t> *
+    StringOrTranslation::arrayData': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -108,6 +108,7 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  arrayData = Field()
   stringSize = Field()
 
   #  Virtual Variables
@@ -115,6 +116,16 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @arrayData.GET
+  def _getArrayData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QTypedArrayData<char16_t> *
+    StringOrTranslation::arrayData'.
+    """
+    #  reads the data member QTypedArrayData<char16_t> *
+    #      StringOrTranslation::arrayData
+    return self.uglySide.call('ritual_get_19StringOrTranslation9arrayData')
 
   @stringSize.GET
   def _getStringSize(self) -> int:

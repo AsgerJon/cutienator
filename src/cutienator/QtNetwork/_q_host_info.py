@@ -17,10 +17,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QHostAddress, QHostInfoPrivate
@@ -49,13 +49,13 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostInfo that has a ritual and that Python can call
-  so far, 18 names in all: 'swap', 'hostName', 'setHostName', 'addresses',
+  so far, 19 names in all: 'swap', 'hostName', 'setHostName', 'addresses',
   'setAddresses', 'error', 'setError', 'errorString', 'setErrorString',
   'setLookupId', 'lookupId', 'lookupHost', 'abortHostLookup', 'fromName',
-  'localHostName', 'localDomainName', 'clearCache', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's QHostInfo
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'localHostName', 'localDomainName', 'clearCache', 'd_func',
+  'lookupHostImpl'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QHostInfo that Python can read are attributes, 1
+  in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,6 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     QHostInfo by it, and has no other use for it.
   - Qt's 'const QHostInfoPrivate *QHostInfo::d_func() const': takes in Python
     what 'QHostInfoPrivate *QHostInfo::d_func()' takes.
-  - Qt's 'int QHostInfo::lookupHostImpl(const QString &name, const QObject
-    *receiver, QtPrivate::QSlotObjectBase *slotObj, const char *member)':
-    names 'QtPrivate::QSlotObjectBase', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,9 +87,6 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHostInfo back gives a copy the ritual made for
     Python, in a new cute QHostInfo.
-  - Each name of Qt's QHostInfo that has no cute function yet,
-    'lookupHostImpl', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QHostInfo, each a class in here as in C++,
@@ -231,6 +225,56 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QHostInfo::clearCache()
     Rituals.call('ritual_ZN9QHostInfo10clearCacheEv')
+
+  @staticmethod
+  @overload(str, QObject, WAIT['QtPrivate.QSlotObjectBase'], str)
+  @overload(str, QObject, WAIT['QtPrivate.QSlotObjectBase'], NoneType)
+  @overload(str, QObject, NoneType, str)
+  @overload(str, QObject, NoneType, NoneType)
+  @overload(str, NoneType, WAIT['QtPrivate.QSlotObjectBase'], str)
+  @overload(str, NoneType, WAIT['QtPrivate.QSlotObjectBase'], NoneType)
+  @overload(str, NoneType, NoneType, str)
+  @overload(str, NoneType, NoneType, NoneType)
+  def lookupHostImpl(
+      name: str,
+      receiver: Optional[QObject],
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      member: Optional[str],
+  ) -> int:
+    """
+    Calls Qt's 'int QHostInfo::lookupHostImpl(const QString &name, const
+    QObject *receiver, QtPrivate::QSlotObjectBase *slotObj, const char
+    *member)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#lookupHostImpl
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    member : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+    """
+    #  int QHostInfo::lookupHostImpl(const QString &name, const QObject
+    #      *receiver, QtPrivate::QSlotObjectBase *slotObj, const char
+    #      *member)
+    return Rituals.call(
+        'ritual_ZN9QHostInfo14lookupHostImplERK7QStringPK7QObjectPN9QtPriva'
+        'te15QSlotObjectBaseEPKc',
+        name, CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+        CuteMixin._bytesOf(member),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,17 +616,3 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN9QHostInfo6d_funcEv')
     from . import QHostInfoPrivate
     return QHostInfoPrivate._cuteAt(address)
-
-  @staticmethod
-  def lookupHostImpl(*__, **_) -> Never:
-    """
-    Qt's 'int QHostInfo::lookupHostImpl(const QString &name, const QObject
-    *receiver, QtPrivate::QSlotObjectBase *slotObj, const char *member)':
-    names 'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHostInfo.lookupHostImpl' has no cute function yet. Qt's 'int "
-        "QHostInfo::lookupHostImpl(const QString &name, const QObject "
-        "*receiver, QtPrivate::QSlotObjectBase *slotObj, const char "
-        "*member)': names 'QtPrivate::QSlotObjectBase', which has no cute "
-        "class yet.")

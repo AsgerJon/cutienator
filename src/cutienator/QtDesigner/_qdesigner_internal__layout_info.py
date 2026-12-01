@@ -13,6 +13,7 @@ qdesigner_internal::LayoutInfo binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtWidgets import QLayout, QLayoutItem, QWidget
   from . import QDesignerFormEditorInterface
@@ -55,20 +56,14 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qdesigner_internal::LayoutInfo that has a ritual and
-  that Python can call so far, 8 names in all: 'deleteLayout', 'layoutType',
-  'layoutName', 'layoutParent', 'isWidgetLaidout', 'managedLayout',
-  'internalLayout', 'isEmptyItem'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  that Python can call so far, 10 names in all: 'deleteLayout', 'layoutType',
+  'managedLayoutType', 'layoutName', 'layoutParent', 'laidoutWidgetType',
+  'isWidgetLaidout', 'managedLayout', 'internalLayout', 'isEmptyItem'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Type qdesigner_internal::LayoutInfo::managedLayoutType(const
-    QDesignerFormEditorInterface *core, const QWidget *w, QLayout **layout)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'Type qdesigner_internal::LayoutInfo::laidoutWidgetType(const
-    QDesignerFormEditorInterface *core, QWidget *widget, bool *isManaged,
-    QLayout **layout)': takes a type Python has no way to hand over yet.
   - Qt's 'qdesigner_internal::LayoutInfo::~LayoutInfo()': the destructor:
     Python removes its C++ qdesigner_internal::LayoutInfo by it, and has no
     other use for it.
@@ -85,9 +80,6 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a qdesigner_internal::LayoutInfo back gives a copy the
     ritual made for Python, in a new cute qdesigner_internal::LayoutInfo.
-  - Each name of Qt's qdesigner_internal::LayoutInfo that has no cute
-    function yet, 'laidoutWidgetType', 'managedLayoutType', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::LayoutInfo, each a class
@@ -261,6 +253,62 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     ))
 
   @staticmethod
+  @overload(QDesignerFormEditorInterface, QWidget)
+  @overload(QDesignerFormEditorInterface, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  @overload(QDesignerFormEditorInterface, QWidget, object)
+  @overload(QDesignerFormEditorInterface, NoneType, object)
+  @overload(NoneType, QWidget, object)
+  @overload(NoneType, NoneType, object)
+  def managedLayoutType(
+      core: Optional[QDesignerFormEditorInterface],
+      w: Optional[QWidget],
+      layout: object = None,
+  ) -> Type:
+    """
+    Calls Qt's 'Type qdesigner_internal::LayoutInfo::managedLayoutType(const
+    QDesignerFormEditorInterface *core, const QWidget *w, QLayout **layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layoutinfo.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    layout : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Type(number)' gives.
+    """
+    #  Type qdesigner_internal::LayoutInfo::managedLayoutType(const
+    #      QDesignerFormEditorInterface *core, const QWidget *w, QLayout
+    #      **layout)
+    layout = CuteMixin._memoryOf(layout, ctypes.c_void_p, True)
+    return LayoutInfo.Type(Rituals.call(
+        'ritual_ZN18qdesigner_internal10LayoutInfo17managedLayoutTypeEPK28Q'
+        'DesignerFormEditorInterfacePK7QWidgetPP7QLayout',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w), layout[0],
+    ))
+
+  @staticmethod
   @overload(Type)
   def layoutName(t: Type) -> str:
     """
@@ -330,6 +378,67 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
+
+  @staticmethod
+  @overload(QDesignerFormEditorInterface, QWidget)
+  @overload(QDesignerFormEditorInterface, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  @overload(QDesignerFormEditorInterface, QWidget, object)
+  @overload(QDesignerFormEditorInterface, NoneType, object)
+  @overload(NoneType, QWidget, object)
+  @overload(NoneType, NoneType, object)
+  def laidoutWidgetType(
+      core: Optional[QDesignerFormEditorInterface],
+      widget: Optional[QWidget],
+      layout: object = None,
+  ) -> Tuple[Type, bool]:
+    """
+    Calls Qt's 'Type qdesigner_internal::LayoutInfo::laidoutWidgetType(const
+    QDesignerFormEditorInterface *core, QWidget *widget, bool *isManaged,
+    QLayout **layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layoutinfo.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    layout : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[Type, bool]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Type(number)' gives. Then
+      what Qt left in 'isManaged'.
+    """
+    #  Type qdesigner_internal::LayoutInfo::laidoutWidgetType(const
+    #      QDesignerFormEditorInterface *core, QWidget *widget, bool
+    #      *isManaged, QLayout **layout)
+    layout = CuteMixin._memoryOf(layout, ctypes.c_void_p, True)
+    isManaged = ctypes.c_bool()
+    given = LayoutInfo.Type(Rituals.call(
+        'ritual_ZN18qdesigner_internal10LayoutInfo17laidoutWidgetTypeEPK28Q'
+        'DesignerFormEditorInterfaceP7QWidgetPbPP7QLayout',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(widget),
+        ctypes.addressof(isManaged), layout[0],
+    ))
+    return given, isManaged.value
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -624,32 +733,3 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def laidoutWidgetType(*__, **_) -> Never:
-    """
-    Qt's 'Type qdesigner_internal::LayoutInfo::laidoutWidgetType(const
-    QDesignerFormEditorInterface *core, QWidget *widget, bool *isManaged,
-    QLayout **layout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.LayoutInfo.laidoutWidgetType' has no cute "
-        "function yet. Qt's 'Type "
-        "qdesigner_internal::LayoutInfo::laidoutWidgetType(const "
-        "QDesignerFormEditorInterface *core, QWidget *widget, bool "
-        "*isManaged, QLayout **layout)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def managedLayoutType(*__, **_) -> Never:
-    """
-    Qt's 'Type qdesigner_internal::LayoutInfo::managedLayoutType(const
-    QDesignerFormEditorInterface *core, const QWidget *w, QLayout **layout)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.LayoutInfo.managedLayoutType' has no cute "
-        "function yet. Qt's 'Type "
-        "qdesigner_internal::LayoutInfo::managedLayoutType(const "
-        "QDesignerFormEditorInterface *core, const QWidget *w, QLayout "
-        "**layout)': takes a type Python has no way to hand over yet.")

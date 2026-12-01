@@ -18,6 +18,9 @@ from worktoy.waitaminute import TypeException
 from ..occult import Rituals
 from . import QRhiNativeHandles
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   """
@@ -38,8 +41,9 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
 
   No function of Qt's QRhiVulkanQueueSubmitParams yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QRhiVulkanQueueSubmitParams that Python can read are attributes, 3 in all:
-  'waitSemaphoreCount', 'signalSemaphoreCount', 'presentWaitSemaphoreCount';
+  QRhiVulkanQueueSubmitParams that Python can read are attributes, 6 in all:
+  'waitSemaphoreCount', 'waitSemaphores', 'signalSemaphoreCount',
+  'signalSemaphores', 'presentWaitSemaphoreCount', 'presentWaitSemaphores';
   see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -48,15 +52,15 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   - Qt's 'QRhiVulkanQueueSubmitParams::~QRhiVulkanQueueSubmitParams()': the
     destructor: Python removes its C++ QRhiVulkanQueueSubmitParams by it, and
     has no other use for it.
-  - Qt's 'reads the data member VkSemaphore *
-    QRhiVulkanQueueSubmitParams::waitSemaphores': gives 'VkSemaphore', which
-    has no cute class yet.
-  - Qt's 'reads the data member VkSemaphore *
-    QRhiVulkanQueueSubmitParams::signalSemaphores': gives 'VkSemaphore',
-    which has no cute class yet.
-  - Qt's 'reads the data member VkSemaphore *
-    QRhiVulkanQueueSubmitParams::presentWaitSemaphores': gives 'VkSemaphore',
-    which has no cute class yet.
+  - Qt's 'writes the data member VkSemaphore *
+    QRhiVulkanQueueSubmitParams::waitSemaphores': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member VkSemaphore *
+    QRhiVulkanQueueSubmitParams::signalSemaphores': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member VkSemaphore *
+    QRhiVulkanQueueSubmitParams::presentWaitSemaphores': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -100,8 +104,11 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   waitSemaphoreCount = Field()
+  waitSemaphores = Field()
   signalSemaphoreCount = Field()
+  signalSemaphores = Field()
   presentWaitSemaphoreCount = Field()
+  presentWaitSemaphores = Field()
 
   #  Virtual Variables
 
@@ -121,6 +128,18 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
         'ritual_get_27QRhiVulkanQueueSubmitParams18waitSemaphoreCount',
     )
 
+  @waitSemaphores.GET
+  def _getWaitSemaphores(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSemaphore *
+    QRhiVulkanQueueSubmitParams::waitSemaphores'.
+    """
+    #  reads the data member VkSemaphore *
+    #      QRhiVulkanQueueSubmitParams::waitSemaphores
+    return self.uglySide.call(
+        'ritual_get_27QRhiVulkanQueueSubmitParams14waitSemaphores',
+    )
+
   @signalSemaphoreCount.GET
   def _getSignalSemaphoreCount(self) -> int:
     """
@@ -131,6 +150,18 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
     #      QRhiVulkanQueueSubmitParams::signalSemaphoreCount
     return self.uglySide.call(
         'ritual_get_27QRhiVulkanQueueSubmitParams20signalSemaphoreCount',
+    )
+
+  @signalSemaphores.GET
+  def _getSignalSemaphores(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSemaphore *
+    QRhiVulkanQueueSubmitParams::signalSemaphores'.
+    """
+    #  reads the data member VkSemaphore *
+    #      QRhiVulkanQueueSubmitParams::signalSemaphores
+    return self.uglySide.call(
+        'ritual_get_27QRhiVulkanQueueSubmitParams16signalSemaphores',
     )
 
   @presentWaitSemaphoreCount.GET
@@ -144,6 +175,18 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
     return self.uglySide.call(
         'ritual_get_27QRhiVulkanQueueSubmitParams25presentWaitSemaphoreCoun'
         't',
+    )
+
+  @presentWaitSemaphores.GET
+  def _getPresentWaitSemaphores(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSemaphore *
+    QRhiVulkanQueueSubmitParams::presentWaitSemaphores'.
+    """
+    #  reads the data member VkSemaphore *
+    #      QRhiVulkanQueueSubmitParams::presentWaitSemaphores
+    return self.uglySide.call(
+        'ritual_get_27QRhiVulkanQueueSubmitParams21presentWaitSemaphores',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

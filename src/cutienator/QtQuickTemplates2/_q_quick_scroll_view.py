@@ -53,13 +53,13 @@ class QQuickScrollView(QQuickPane):
   -----------
 
   Every function of Qt's QQuickScrollView that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr',
+  can call so far, 14 names in all: 'metaObject', 'tr',
   'effectiveScrollBarWidth', 'effectiveScrollBarHeight',
   'childMouseEventFilter', 'eventFilter', 'keyPressEvent',
   'componentComplete', 'contentItemChange', 'contentSizeChange',
   'accessibleRole', 'effectiveScrollBarWidthChanged',
-  'effectiveScrollBarHeightChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'effectiveScrollBarHeightChanged', 'd_func'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +70,9 @@ class QQuickScrollView(QQuickPane):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickScrollView::~QQuickScrollView()': the destructor: Python
     never removes a C++ QQuickScrollView.
-  - Qt's 'QQuickScrollViewPrivate *QQuickScrollView::d_func()': gives
-    'QQuickScrollViewPrivate', which has no cute class yet.
   - Qt's 'const QQuickScrollViewPrivate *QQuickScrollView::d_func() const':
-    gives 'QQuickScrollViewPrivate', which has no cute class yet.
+    takes in Python what 'QQuickScrollViewPrivate
+    *QQuickScrollView::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -150,6 +149,11 @@ class QQuickScrollView(QQuickPane):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScrollView'
+  #  The signals Qt declares in QQuickScrollView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'effectiveScrollBarWidthChanged', 'effectiveScrollBarHeightChanged',
+  )
 
   #  A C++ QQuickScrollView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -496,3 +500,19 @@ class QQuickScrollView(QQuickPane):
     self.uglySide.call(
         'ritual_ZN16QQuickScrollView31effectiveScrollBarHeightChangedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickScrollViewPrivate *QQuickScrollView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickscrollview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickScrollViewPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickScrollViewPrivate *QQuickScrollView::d_func()
+    return self.uglySide.call('ritual_ZN16QQuickScrollView6d_funcEv')

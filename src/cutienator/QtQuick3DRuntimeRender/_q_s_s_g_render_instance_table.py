@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from ..QtGui import QMatrix4x4, QVector3D
@@ -48,22 +48,16 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
   -----------
 
   Every function of Qt's QSSGRenderInstanceTable that has a ritual and that
-  Python can call so far, 15 names in all: 'count', 'dataSize', 'setData',
-  'setInstanceCountOverride', 'serial', 'stride', 'hasTransparency',
-  'setHasTransparency', 'setDepthSorting', 'isDepthSortingEnabled',
-  'getTransform', 'setShadowBoundsMinimum', 'setShadowBoundsMaximum',
-  'getShadowBoundsMinimum', 'getShadowBoundsMaximum'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRenderInstanceTable that Python can read are attributes, 8 in all:
-  'instanceCount', 'instanceSerial', 'instanceStride', 'transparency',
-  'depthSorting', 'shadowBoundsMinimum', 'shadowBoundsMaximum', 'table'; see
-  the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const void *QSSGRenderInstanceTable::constData() const': gives
-    'void', which has no cute class yet.
+  Python can call so far, 16 names in all: 'count', 'dataSize', 'constData',
+  'setData', 'setInstanceCountOverride', 'serial', 'stride',
+  'hasTransparency', 'setHasTransparency', 'setDepthSorting',
+  'isDepthSortingEnabled', 'getTransform', 'setShadowBoundsMinimum',
+  'setShadowBoundsMaximum', 'getShadowBoundsMinimum',
+  'getShadowBoundsMaximum'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGRenderInstanceTable that Python
+  can read are attributes, 8 in all: 'instanceCount', 'instanceSerial',
+  'instanceStride', 'transparency', 'depthSorting', 'shadowBoundsMinimum',
+  'shadowBoundsMaximum', 'table'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -76,9 +70,6 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderInstanceTable.
-  - Each name of Qt's QSSGRenderInstanceTable that has no cute function yet,
-    'constData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +225,25 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
     #  qsizetype QSSGRenderInstanceTable::dataSize() const
     return self.uglySide.call(
         'ritual_ZNK23QSSGRenderInstanceTable8dataSizeEv',
+    )
+
+  def constData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QSSGRenderInstanceTable::constData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderinstancetable.html#constData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QSSGRenderInstanceTable::constData() const
+    return self.uglySide.call(
+        'ritual_ZNK23QSSGRenderInstanceTable9constDataEv',
     )
 
   def serial(self) -> int:
@@ -649,14 +659,3 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
     return self.uglySide.call(
         'ritual_ZN23QSSGRenderInstanceTable21isDepthSortingEnabledEv',
     )
-
-  @staticmethod
-  def constData(*__, **_) -> Never:
-    """
-    Qt's 'const void *QSSGRenderInstanceTable::constData() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderInstanceTable.constData' has no cute function yet. Qt's "
-        "'const void *QSSGRenderInstanceTable::constData() const': gives "
-        "'void', which has no cute class yet.")

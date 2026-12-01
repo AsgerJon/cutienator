@@ -185,8 +185,9 @@ class MacOS(System):
       the framework that the built file has to carry.
 
     Then Apple's frameworks a ritual file of Objective-C++ calls, the
-    runtime of Objective-C ('-lobjc') and the system's zlib ('-lz'), which
-    Qt for macOS uses as its own. Nothing more: Apple's linker
+    runtime of Objective-C ('-lobjc'), the system's zlib ('-lz'), which
+    Qt for macOS uses as its own, and CUPS ('-lcups'), which Qt's
+    printing on macOS calls. Nothing more: Apple's linker
     refuses a function no Qt shared object
     offers by itself, what '-Wl,--no-undefined' asks on Linux, and
     warns that its own word for it, '-undefined error', is deprecated.
@@ -197,12 +198,18 @@ class MacOS(System):
     #  Security, as 'getProxyAuth' of qnetworkaccessmanager.cpp does,
     #  and CoreServices, whose FSEvents qfilesystemwatcher_fsevents.mm
     #  uses. Qt for macOS is built on the system's zlib, which the copy
-    #  of qdecompresshelper.cpp calls ('inflate').
+    #  of qdecompresshelper.cpp calls ('inflate'). The copies of printing
+    #  call CoreGraphics, ApplicationServices' PrintCore (PMSession...)
+    #  and CUPS (ppdOpenFile, '-lcups'), as QtPrintSupport does; those of
+    #  Core Audio call AudioToolbox and CoreAudio, as QtMultimedia does;
+    #  and CoreFoundation is named for the CF functions of all of them.
     apple = (
         '-framework', 'Foundation', '-framework', 'AppKit',
         '-framework', 'Metal', '-framework', 'QuartzCore',
-        '-framework', 'Security', '-framework', 'CoreServices', '-lobjc',
-        '-lz')
+        '-framework', 'Security', '-framework', 'CoreServices',
+        '-framework', 'CoreFoundation', '-framework', 'CoreGraphics',
+        '-framework', 'ApplicationServices', '-framework', 'AudioToolbox',
+        '-framework', 'CoreAudio', '-lobjc', '-lz', '-lcups')
     return ('-Wl,-rpath,%s' % qtFolder, *apple)
 
   def readOutsideLibraries(self, qtFile: str) -> Paths:

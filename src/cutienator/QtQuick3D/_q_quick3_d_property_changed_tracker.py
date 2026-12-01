@@ -15,18 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaProperty
+  from ..QtQuick3DUtils import QSSGBaseTypeProperty
   from . import QQuick3DObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,12 +52,12 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DPropertyChangedTracker that has a ritual and
-  that Python can call so far, 2 names in all: 'addPropertyWatcher',
-  'markTrackedPropertyDirty'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QQuick3DPropertyChangedTracker that Python can read are attributes, 4 in
-  all: 'm_owner', 'm_superClassName', 'm_propertyList', 'm_extracted'; see
-  the section 'NAMESPACE'.
+  that Python can call so far, 3 names in all: 'addPropertyWatcher',
+  'markTrackedPropertyDirty', 'createOrUpdateTrackedProperty'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QQuick3DPropertyChangedTracker that
+  Python can read are attributes, 4 in all: 'm_owner', 'm_superClassName',
+  'm_propertyList', 'm_extracted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +68,6 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<UniformProperty>
     QQuick3DPropertyChangedTracker::extractProperties()': gives a type Python
     has no way to take yet.
-  - Qt's 'std::optional<UniformProperty>
-    QQuick3DPropertyChangedTracker::createOrUpdateTrackedProperty(const
-    QMetaProperty property, bool addWatchers)': gives a type Python has no
-    way to take yet.
 
   What has no ritual
   ------------------
@@ -87,9 +86,8 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuick3DPropertyChangedTracker.
   - Each name of Qt's QQuick3DPropertyChangedTracker that has no cute
-    function yet, '__init__', 'createOrUpdateTrackedProperty',
-    'extractProperties', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    function yet, '__init__', 'extractProperties', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DPropertyChangedTracker, each a class
@@ -105,6 +103,242 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
 
     Value = Kee[int](0)
     Reference = Kee[int](1)
+
+  #  The classes Qt writes inside QQuick3DPropertyChangedTracker, each a
+  #  class in here as in C++.
+
+  class Tracked(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DPropertyChangedTracker::Tracked: a plain
+    Python object standing in front of one C++
+    QQuick3DPropertyChangedTracker::Tracked.
+
+    C++ hands a QQuick3DPropertyChangedTracker::Tracked around as a copy, so
+    every C++ QQuick3DPropertyChangedTracker::Tracked behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DPropertyChangedTracker::Tracked yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DPropertyChangedTracker::Tracked that Python can read are
+    attributes, 2 in all: 'watcher', 'pid'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DPropertyChangedTracker::Tracked::~Tracked()': the
+      destructor: Python removes its C++
+      QQuick3DPropertyChangedTracker::Tracked by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DPropertyChangedTracker::Tracked is created at the first
+      use, not by 'QQuick3DPropertyChangedTracker::Tracked(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DPropertyChangedTracker::Tracked back gives
+      a copy the ritual made for Python, in a new cute
+      QQuick3DPropertyChangedTracker::Tracked.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DPropertyChangedTracker::Tracked'
+
+    #  Qt's '~QQuick3DPropertyChangedTracker::Tracked()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQuick3DPropertyChangedTracker::Tracked behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DPropertyChangedTracker::Tracked, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    watcher = Field()
+    pid = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @watcher.GET
+    def _getWatcher(self) -> Optional[QQuick3DPropertyWatcher]:
+      """
+      Reads Qt's data member 'QQuick3DPropertyWatcher *
+      QQuick3DPropertyChangedTracker::Tracked::watcher'.
+      """
+      #  reads the data member QQuick3DPropertyWatcher *
+      #      QQuick3DPropertyChangedTracker::Tracked::watcher
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DPropertyChangedTracker7Tracked7watcher',
+      )
+      from . import QQuick3DPropertyWatcher
+      return QQuick3DPropertyWatcher._cuteAt(address)
+
+    @pid.GET
+    def _getPid(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DPropertyChangedTracker::Tracked::pid'.
+      """
+      #  reads the data member int
+      #      QQuick3DPropertyChangedTracker::Tracked::pid
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DPropertyChangedTracker7Tracked3pid',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @watcher.SET
+    def _setWatcher(self, value: QQuick3DPropertyWatcher) -> None:
+      """
+      Writes Qt's data member 'QQuick3DPropertyWatcher *
+      QQuick3DPropertyChangedTracker::Tracked::watcher'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DPropertyWatcher
+      if not isinstance(value, (QQuick3DPropertyWatcher, NoneType)):
+        raise TypeException(
+            'watcher', value, QQuick3DPropertyWatcher, NoneType)
+      #  writes the data member QQuick3DPropertyWatcher *
+      #      QQuick3DPropertyChangedTracker::Tracked::watcher
+      self.uglySide.call(
+          'ritual_set_30QQuick3DPropertyChangedTracker7Tracked7watcher',
+          self._addressOf(value),
+      )
+
+    @pid.SET
+    def _setPid(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DPropertyChangedTracker::Tracked::pid'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pid', value, int)
+      #  writes the data member int
+      #      QQuick3DPropertyChangedTracker::Tracked::pid
+      self.uglySide.call(
+          'ritual_set_30QQuick3DPropertyChangedTracker7Tracked3pid', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Tracked:
+      """
+      Gives a new QQuick3DPropertyChangedTracker::Tracked made by Qt's copy
+      constructor: a C++ QQuick3DPropertyChangedTracker::Tracked of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DPropertyChangedTracker.Tracked(self)
+
+    def __deepcopy__(self, memo: dict) -> Tracked:
+      """As '__copy__': C++ copies a QQuick3DPropertyChangedTracker::Tracked whole."""
+      return QQuick3DPropertyChangedTracker.Tracked(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DPropertyChangedTracker::Tracked::Tracked()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dpropertychangedtracker-tracked.html
+      """
+      #  QQuick3DPropertyChangedTracker::Tracked::Tracked()
+      self._noteCreation(
+          QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.call(
+              'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DPropertyChangedTracker.Tracked,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DPropertyChangedTracker::Tracked::Tracked(const
+      QQuick3DPropertyChangedTracker::Tracked &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dpropertychangedtracker-tracked.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DPropertyChangedTracker.Tracked
+        Passed on as a value: Qt reads the C++
+        QQuick3DPropertyChangedTracker::Tracked, which stays Python's own.
+      """
+      #  QQuick3DPropertyChangedTracker::Tracked::Tracked(const
+      #      QQuick3DPropertyChangedTracker::Tracked &other)
+      self._noteCreation(
+          QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.call(
+              'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,20 +650,50 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
         self._valueOf(property), hint.value,
     )
 
-  @staticmethod
-  def createOrUpdateTrackedProperty(*__, **_) -> Never:
+  @overload(QMetaProperty, bool)
+  def createOrUpdateTrackedProperty(
+      self,
+      property: QMetaProperty,
+      addWatchers: bool,
+  ) -> Optional[QSSGBaseTypeProperty]:
     """
-    Qt's 'std::optional<UniformProperty>
+    Calls Qt's 'std::optional<UniformProperty>
     QQuick3DPropertyChangedTracker::createOrUpdateTrackedProperty(const
-    QMetaProperty property, bool addWatchers)': gives a type Python has no
-    way to take yet.
+    QMetaProperty property, bool addWatchers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dpropertychangedtracker.html
+
+    Parameters
+    ----------
+
+    property : QMetaProperty
+      Passed on as a value: Qt reads the C++ QMetaProperty, which stays
+      Python's own.
+
+    addWatchers : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGBaseTypeProperty]
+      A new cute QSSGBaseTypeProperty around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
     """
-    raise NotImplementedError(
-        "'QQuick3DPropertyChangedTracker.createOrUpdateTrackedProperty' has "
-        "no cute function yet. Qt's 'std::optional<UniformProperty> "
-        "QQuick3DPropertyChangedTracker::createOrUpdateTrackedProperty(const"
-        " QMetaProperty property, bool addWatchers)': gives a type Python "
-        "has no way to take yet.")
+    #  std::optional<UniformProperty>
+    #      QQuick3DPropertyChangedTracker::createOrUpdateTrackedProperty(
+    #      const QMetaProperty property, bool addWatchers)
+    address = self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_ZN30QQuick3DPropertyChangedTracker29createOrUpdateTrackedPr'
+        'opertyE13QMetaPropertyb',
+        self._valueOf(property), addWatchers,
+    )
+    if address is None:
+      return None
+    from ..QtQuick3DUtils import QSSGBaseTypeProperty
+    return QSSGBaseTypeProperty._cuteOwning(address)
 
   @staticmethod
   def extractProperties(*__, **_) -> Never:

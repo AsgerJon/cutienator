@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QObject, QStringList, QtPrivate
 from . import QWebEngineDownloadRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -90,7 +90,7 @@ class QWebEnginePage(QObject):
   -----------
 
   Every function of Qt's QWebEnginePage that has a ritual and that Python can
-  call so far, 101 names in all: 'metaObject', 'tr', 'history',
+  call so far, 104 names in all: 'metaObject', 'tr', 'history',
   'hasSelection', 'selectedText', 'profile', 'action', 'triggerAction',
   'replaceMisspelledWord', 'event', 'setFeaturePermission', 'isLoading',
   'load', 'download', 'setHtml', 'setContent', 'title', 'setUrl', 'url',
@@ -102,8 +102,8 @@ class QWebEnginePage(QObject):
   'setDevToolsPage', 'devToolsPage', 'devToolsId',
   'setUrlRequestInterceptor', 'lifecycleState', 'setLifecycleState',
   'recommendedState', 'isVisible', 'setVisible', 'mainFrame',
-  'acceptAsNewWindow', 'loadStarted', 'loadProgress', 'loadFinished',
-  'loadingChanged', 'linkHovered', 'selectionChanged',
+  'findFrameByName', 'acceptAsNewWindow', 'loadStarted', 'loadProgress',
+  'loadFinished', 'loadingChanged', 'linkHovered', 'selectionChanged',
   'geometryChangeRequested', 'windowCloseRequested',
   'featurePermissionRequested', 'featurePermissionRequestCanceled',
   'fullScreenRequested', 'permissionRequested', 'quotaRequested',
@@ -119,8 +119,8 @@ class QWebEnginePage(QObject):
   'recommendedStateChanged', 'findTextFinished', '_q_aboutToDelete',
   'webAuthUxRequested', 'createWindow', 'chooseFiles', 'javaScriptAlert',
   'javaScriptConfirm', 'javaScriptPrompt', 'javaScriptConsoleMessage',
-  'acceptNavigationRequest'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'acceptNavigationRequest', 'd_func', 'runJavaScriptImpl'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,16 +145,8 @@ class QWebEnginePage(QObject):
     QByteArray &)> &resultCallback, const QPageLayout &layout, const
     QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
     which has no cute class yet.
-  - Qt's 'std::optional<QWebEngineFrame>
-    QWebEnginePage::findFrameByName(QAnyStringView name)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QWebEnginePagePrivate *QWebEnginePage::d_func()': gives
-    'QWebEnginePagePrivate', which has no cute class yet.
-  - Qt's 'const QWebEnginePagePrivate *QWebEnginePage::d_func() const': gives
-    'QWebEnginePagePrivate', which has no cute class yet.
-  - Qt's 'void QWebEnginePage::runJavaScriptImpl(const QString &scriptSource,
-    quint32 worldId, QtPrivate::QSlotObjectBase *callback)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
+  - Qt's 'const QWebEnginePagePrivate *QWebEnginePage::d_func() const': takes
+    in Python what 'QWebEnginePagePrivate *QWebEnginePage::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -176,9 +168,8 @@ class QWebEnginePage(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebEnginePage that has no cute function yet,
-    'findFrameByName', 'findText', 'runJavaScriptImpl', 'toHtml',
-    'toPlainText', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'findText', 'toHtml', 'toPlainText', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEnginePage, each a class in here as in
@@ -401,6 +392,26 @@ class QWebEnginePage(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEnginePage'
+  #  The signals Qt declares in QWebEnginePage, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'loadStarted', 'loadProgress', 'loadFinished', 'loadingChanged',
+      'linkHovered', 'selectionChanged', 'geometryChangeRequested',
+      'windowCloseRequested', 'featurePermissionRequested',
+      'featurePermissionRequestCanceled', 'fullScreenRequested',
+      'permissionRequested', 'quotaRequested',
+      'registerProtocolHandlerRequested', 'fileSystemAccessRequested',
+      'selectClientCertificate', 'authenticationRequired',
+      'proxyAuthenticationRequired', 'renderProcessTerminated',
+      'desktopMediaRequested', 'certificateError', 'navigationRequested',
+      'newWindowRequested', 'titleChanged', 'urlChanged', 'iconUrlChanged',
+      'iconChanged', 'zoomFactorChanged', 'scrollPositionChanged',
+      'contentsSizeChanged', 'audioMutedChanged', 'recentlyAudibleChanged',
+      'renderProcessPidChanged', 'pdfPrintingFinished', 'printRequested',
+      'printRequestedByFrame', 'visibleChanged', 'lifecycleStateChanged',
+      'recommendedStateChanged', 'findTextFinished', '_q_aboutToDelete',
+      'webAuthUxRequested',
+  )
 
   #  What C++ makes a QWebEnginePage of, unasked, where a QWebEnginePage is
   #  taken: the one argument of each constructor Qt does not declare
@@ -1618,6 +1629,38 @@ class QWebEnginePage(QObject):
     from . import QWebEngineFrame
     return QWebEngineFrame._cuteOwning(address)
 
+  @overload(str)
+  def findFrameByName(self, name: str) -> Optional[QWebEngineFrame]:
+    """
+    Calls Qt's 'std::optional<QWebEngineFrame>
+    QWebEnginePage::findFrameByName(QAnyStringView name)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepage.html#findFrameByName
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QWebEngineFrame]
+      A new cute QWebEngineFrame around the copy Qt gave back. Python owns
+      it. None where Qt gave back none.
+    """
+    #  std::optional<QWebEngineFrame>
+    #      QWebEnginePage::findFrameByName(QAnyStringView name)
+    address = self.uglySide.call(
+        'ritual_ZN14QWebEnginePage15findFrameByNameE14QAnyStringView', name,
+    )
+    if address is None:
+      return None
+    from . import QWebEngineFrame
+    return QWebEngineFrame._cuteOwning(address)
+
   @overload(QWebEngineNewWindowRequest)
   def acceptAsNewWindow(self, request: QWebEngineNewWindowRequest) -> None:
     """
@@ -2823,18 +2866,58 @@ class QWebEnginePage(QObject):
         ritual, self._valueOf(url), type.value, isMainFrame,
     )
 
-  @staticmethod
-  def findFrameByName(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'std::optional<QWebEngineFrame>
-    QWebEnginePage::findFrameByName(QAnyStringView name)': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QWebEnginePagePrivate *QWebEnginePage::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWebEnginePagePrivate *', as a number;
+      None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QWebEnginePage.findFrameByName' has no cute function yet. Qt's "
-        "'std::optional<QWebEngineFrame> "
-        "QWebEnginePage::findFrameByName(QAnyStringView name)': gives a "
-        "type Python has no way to take yet.")
+    #  QWebEnginePagePrivate *QWebEnginePage::d_func()
+    return self.uglySide.call('ritual_ZN14QWebEnginePage6d_funcEv')
+
+  @overload(str, int, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, int, NoneType)
+  def runJavaScriptImpl(
+      self,
+      scriptSource: str,
+      worldId: int,
+      callback: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QWebEnginePage::runJavaScriptImpl(const QString
+    &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepage.html#runJavaScriptImpl
+
+    Parameters
+    ----------
+
+    scriptSource : str
+      Passed on as it is: a QString is made of it for the call.
+
+    worldId : int
+      Passed on as it is.
+
+    callback : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWebEnginePage::runJavaScriptImpl(const QString &scriptSource,
+    #      quint32 worldId, QtPrivate::QSlotObjectBase *callback)
+    self.uglySide.call(
+        'ritual_ZN14QWebEnginePage17runJavaScriptImplERK7QStringjPN9QtPriva'
+        'te15QSlotObjectBaseE',
+        scriptSource, worldId, self._addressOf(callback,
+        'QtPrivate::QSlotObjectBase'),
+    )
 
   @staticmethod
   def findText(*__, **_) -> Never:
@@ -2850,20 +2933,6 @@ class QWebEnginePage(QObject):
         "options, const std::function<void (const QWebEngineFindTextResult "
         "&)> &resultCallback)': names 'std::function<void (const "
         "QWebEngineFindTextResult &)>', which has no cute class yet.")
-
-  @staticmethod
-  def runJavaScriptImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEnginePage::runJavaScriptImpl(const QString &scriptSource,
-    quint32 worldId, QtPrivate::QSlotObjectBase *callback)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.runJavaScriptImpl' has no cute function yet. Qt's "
-        "'void QWebEnginePage::runJavaScriptImpl(const QString "
-        "&scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase "
-        "*callback)': names 'QtPrivate::QSlotObjectBase', which has no cute "
-        "class yet.")
 
   @staticmethod
   def toHtml(*__, **_) -> Never:

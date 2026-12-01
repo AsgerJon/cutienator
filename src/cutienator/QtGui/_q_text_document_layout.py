@@ -61,9 +61,9 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
   -----------
 
   Every function of Qt's QTextDocumentLayout that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr', 'draw',
-  'hitTest', 'pageCount', 'documentSize', 'setCursorWidth', 'cursorWidth',
-  'setFixedColumnWidth', 'setViewport', 'frameBoundingRect',
+  Python can call so far, 28 names in all: 'd_func', 'metaObject', 'tr',
+  'draw', 'hitTest', 'pageCount', 'documentSize', 'setCursorWidth',
+  'cursorWidth', 'setFixedColumnWidth', 'setViewport', 'frameBoundingRect',
   'blockBoundingRect', 'tableBoundingRect', 'tableCellBoundingRect',
   'layoutStatus', 'dynamicPageCount', 'dynamicDocumentSize',
   'ensureLayouted', 'idealWidth', 'contentHasAlignment', 'documentChanged',
@@ -74,10 +74,9 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTextDocumentLayoutPrivate *QTextDocumentLayout::d_func()': gives
-    'QTextDocumentLayoutPrivate', which has no cute class yet.
   - Qt's 'const QTextDocumentLayoutPrivate *QTextDocumentLayout::d_func()
-    const': gives 'QTextDocumentLayoutPrivate', which has no cute class yet.
+    const': takes in Python what 'QTextDocumentLayoutPrivate
+    *QTextDocumentLayout::d_func()' takes.
   - Qt's 'void *QTextDocumentLayout::qt_metacast(const char *a0)': one of
     Qt's own inner workings.
   - Qt's 'int QTextDocumentLayout::qt_metacall(QMetaObject::Call a0, int a1,
@@ -595,6 +594,22 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTextDocumentLayoutPrivate *QTextDocumentLayout::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextdocumentlayout.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QTextDocumentLayoutPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QTextDocumentLayoutPrivate *QTextDocumentLayout::d_func()
+    return self.uglySide.call('ritual_ZN19QTextDocumentLayout6d_funcEv')
 
   @overload(QPainter, QAbstractTextDocumentLayout.PaintContext)
   @overload(NoneType, QAbstractTextDocumentLayout.PaintContext)

@@ -51,11 +51,11 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QDBusAbstractInterfacePrivate that has a ritual and
-  that Python can call so far, 5 names in all: 'q_func', 'canMakeCalls',
-  'setProperty', 'connectionPrivate', '_q_serviceOwnerChanged'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDBusAbstractInterfacePrivate that Python can read are attributes, 9 in
-  all: 'connection', 'service', 'currentOwner', 'path', 'interface',
+  that Python can call so far, 6 names in all: 'q_func', 'canMakeCalls',
+  'property', 'setProperty', 'connectionPrivate', '_q_serviceOwnerChanged'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QDBusAbstractInterfacePrivate that Python can read are attributes, 9
+  in all: 'connection', 'service', 'currentOwner', 'path', 'interface',
   'lastError', 'timeout', 'interactiveAuthorizationAllowed', 'isValid'; see
   the section 'NAMESPACE'.
 
@@ -67,9 +67,6 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
     'QDBusAbstractInterface *QDBusAbstractInterfacePrivate::q_func()' takes.
   - Qt's 'QDBusAbstractInterfacePrivate::~QDBusAbstractInterfacePrivate()':
     the destructor: Python never removes a C++ QDBusAbstractInterfacePrivate.
-  - Qt's 'bool QDBusAbstractInterfacePrivate::property(const QMetaProperty
-    &mp, void *returnValuePtr) const': names 'void', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -90,8 +87,8 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QDBusAbstractInterfacePrivate.
   - Each name of Qt's QDBusAbstractInterfacePrivate that has no cute function
-    yet, 'finishDisconnectNotify', 'initOwnerTracking', 'property', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'finishDisconnectNotify', 'initOwnerTracking', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +249,38 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
     #  bool QDBusAbstractInterfacePrivate::canMakeCalls() const
     return self.uglySide.call(
         'ritual_ZNK29QDBusAbstractInterfacePrivate12canMakeCallsEv',
+    )
+
+  @overload(QMetaProperty, object)
+  def property(self, mp: QMetaProperty, returnValuePtr: object) -> bool:
+    """
+    Calls Qt's 'bool QDBusAbstractInterfacePrivate::property(const
+    QMetaProperty &mp, void *returnValuePtr) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusabstractinterfaceprivate.html#property
+
+    Parameters
+    ----------
+
+    mp : QMetaProperty
+      Passed on as a value: Qt reads the C++ QMetaProperty, which stays
+      Python's own.
+
+    returnValuePtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QDBusAbstractInterfacePrivate::property(const QMetaProperty &mp,
+    #      void *returnValuePtr) const
+    returnValuePtr = self._memoryOf(returnValuePtr, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK29QDBusAbstractInterfacePrivate8propertyERK13QMetaProper'
+        'tyPv',
+        self._valueOf(mp), returnValuePtr[0],
     )
 
   def connectionPrivate(self) -> Optional[QDBusConnectionPrivate]:
@@ -610,16 +639,3 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
         "QDBusAbstractInterfacePrivate::initOwnerTracking()': leans on "
         "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def property(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusAbstractInterfacePrivate::property(const QMetaProperty
-    &mp, void *returnValuePtr) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDBusAbstractInterfacePrivate.property' has no cute function yet. "
-        "Qt's 'bool QDBusAbstractInterfacePrivate::property(const "
-        "QMetaProperty &mp, void *returnValuePtr) const': names 'void', "
-        "which has no cute class yet.")

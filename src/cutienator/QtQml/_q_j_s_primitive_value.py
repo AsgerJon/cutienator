@@ -7,17 +7,20 @@ QJSPrimitiveValue binding of the Qt C++
 #  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaType, QVariant
   from . import QJSPrimitiveNull, QJSPrimitiveUndefined
@@ -44,24 +47,21 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSPrimitiveValue that has a ritual and that Python
-  can call so far, 27 names in all: 'type', 'toBoolean', 'toInteger',
-  'toDouble', 'toString', '__add__', '__sub__', '__mul__', '__truediv__',
-  '__mod__', '__pos__', '__neg__', 'strictlyEquals', 'equals', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'asBoolean', 'asInteger',
-  'asDouble', 'asString', 'parsedEquals', 'numberFromString',
-  'isNanOrUndefined'. It can be made from Python, in 10 ways; see '__init__'.
+  can call so far, 31 names in all: 'type', 'metaType', 'data', 'constData',
+  'toBoolean', 'toInteger', 'toDouble', 'toString', 'toVariant', '__add__',
+  '__sub__', '__mul__', '__truediv__', '__mod__', '__pos__', '__neg__',
+  'strictlyEquals', 'equals', '__eq__', '__ne__', '__lt__', '__gt__',
+  '__le__', '__ge__', 'asBoolean', 'asInteger', 'asDouble', 'asString',
+  'parsedEquals', 'numberFromString', 'isNanOrUndefined'. It can be made from
+  Python, in 11 ways; see '__init__'. The data members of Qt's
+  QJSPrimitiveValue that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type, const
-    void *value)': names 'void', which has no cute class yet.
-  - Qt's 'void *QJSPrimitiveValue::data()': gives 'void', which has no cute
-    class yet.
-  - Qt's 'const void *QJSPrimitiveValue::data() const': gives 'void', which
-    has no cute class yet.
-  - Qt's 'const void *QJSPrimitiveValue::constData() const': gives 'void',
-    which has no cute class yet.
+  - Qt's 'const void *QJSPrimitiveValue::data() const': takes in Python what
+    'void *QJSPrimitiveValue::data()' takes.
   - Qt's 'QJSPrimitiveValue &QJSPrimitiveValue::operator++()': an operator
     Python has no name for.
   - Qt's 'QJSPrimitiveValue QJSPrimitiveValue::operator++(int a0)': an
@@ -76,8 +76,7 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 53 functions Qt declares: 3 a template; 2 leans on 'QtPrivate; 1
-  forbidden.
+  4 of the 53 functions Qt declares: 3 a template; 1 forbidden.
 
   What to expect
   --------------
@@ -92,9 +91,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   - A function giving a QJSPrimitiveValue back gives a copy the ritual made
     for Python, in a new cute QJSPrimitiveValue.
   - Each name of Qt's QJSPrimitiveValue that has no cute function yet,
-    'constData', 'data', 'metaType', 'operate', 'operateOnIntegers', 'to',
-    'toVariant', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'operate', 'operateOnIntegers', 'to', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QJSPrimitiveValue, each a class in here as in
@@ -112,6 +110,1435 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     Integer = Kee[int](3)
     Double = Kee[int](4)
     String = Kee[int](5)
+
+  #  The classes Qt writes inside QJSPrimitiveValue, each a class in here as
+  #  in C++.
+
+  class AddOperators(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QJSPrimitiveValue::AddOperators: a plain Python
+    object standing in front of one C++ QJSPrimitiveValue::AddOperators.
+
+    C++ hands a QJSPrimitiveValue::AddOperators around as a copy, so every
+    C++ QJSPrimitiveValue::AddOperators behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QJSPrimitiveValue::AddOperators that has a ritual
+    and that Python can call so far, 2 names in all: 'op', 'opOverflow'. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QJSPrimitiveValue::AddOperators::~AddOperators()': the
+      destructor: Python removes its C++ QJSPrimitiveValue::AddOperators by
+      it, and has no other use for it.
+
+    What has no ritual
+    ------------------
+
+    2 of the 8 functions Qt declares: 2 a template.
+
+    What to expect
+    --------------
+
+    - The C++ QJSPrimitiveValue::AddOperators is created at the first use,
+      not by 'QJSPrimitiveValue::AddOperators(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QJSPrimitiveValue::AddOperators back gives a copy
+      the ritual made for Python, in a new cute
+      QJSPrimitiveValue::AddOperators.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(float, float)
+    def op(lhs: float, rhs: float) -> float:
+      """
+      Calls Qt's 'double QJSPrimitiveValue::AddOperators::op(double lhs,
+      double rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-addoperators.html#op
+
+      Parameters
+      ----------
+
+      lhs : float
+        Passed on as it is.
+
+      rhs : float
+        Passed on as it is.
+      """
+      #  double QJSPrimitiveValue::AddOperators::op(double lhs, double rhs)
+      return Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12AddOperators2opEdd', lhs, rhs,
+      )
+
+    @staticmethod
+    @overload(str, str)
+    def op(lhs: str, rhs: str) -> str:
+      """
+      Calls Qt's 'QString QJSPrimitiveValue::AddOperators::op(const QString
+      &lhs, const QString &rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-addoperators.html#op
+
+      Parameters
+      ----------
+
+      lhs : str
+        Passed on as it is: a QString is made of it for the call.
+
+      rhs : str
+        Passed on as it is: a QString is made of it for the call.
+
+      Returns
+      -------
+
+      str
+        The text Qt gave back.
+      """
+      #  QString QJSPrimitiveValue::AddOperators::op(const QString &lhs,
+      #      const QString &rhs)
+      return Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12AddOperators2opERK7QStringS3_',
+          lhs, rhs,
+      )
+
+    @staticmethod
+    @overload(int, int)
+    def opOverflow(lhs: int, rhs: int) -> Tuple[bool, int]:
+      """
+      Calls Qt's 'bool QJSPrimitiveValue::AddOperators::opOverflow(int lhs,
+      int rhs, int *result)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-addoperators.html#opOverflow
+
+      Parameters
+      ----------
+
+      lhs : int
+        Passed on as it is.
+
+      rhs : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Tuple[bool, int]
+        What Qt gave back. Then what Qt left in 'result'.
+      """
+      #  bool QJSPrimitiveValue::AddOperators::opOverflow(int lhs, int rhs,
+      #      int *result)
+      result = ctypes.c_int()
+      given = Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12AddOperators10opOverflowEiiPi',
+          lhs, rhs, ctypes.addressof(result),
+      )
+      return given, result.value
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QJSPrimitiveValue::AddOperators'
+
+    #  Qt's '~QJSPrimitiveValue::AddOperators()'. Naming it makes this a
+    #  value class: Python owns every C++ QJSPrimitiveValue::AddOperators
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QJSPrimitiveValue12AddOperatorsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AddOperators:
+      """
+      Gives a new QJSPrimitiveValue::AddOperators made by Qt's copy
+      constructor: a C++ QJSPrimitiveValue::AddOperators of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QJSPrimitiveValue.AddOperators(self)
+
+    def __deepcopy__(self, memo: dict) -> AddOperators:
+      """As '__copy__': C++ copies a QJSPrimitiveValue::AddOperators whole."""
+      return QJSPrimitiveValue.AddOperators(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::AddOperators::AddOperators()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-addoperators.html#AddOperators
+      """
+      #  QJSPrimitiveValue::AddOperators::AddOperators()
+      self._noteCreation(
+          QJSPrimitiveValue.AddOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QJSPrimitiveValue.AddOperators) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::AddOperators::AddOperators(const
+      QJSPrimitiveValue::AddOperators &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-addoperators.html#AddOperators
+
+      Parameters
+      ----------
+
+      other : QJSPrimitiveValue.AddOperators
+        Passed on as a value: Qt reads the C++
+        QJSPrimitiveValue::AddOperators, which stays Python's own.
+      """
+      #  QJSPrimitiveValue::AddOperators::AddOperators(const
+      #      QJSPrimitiveValue::AddOperators &other)
+      self._noteCreation(
+          QJSPrimitiveValue.AddOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12AddOperatorsC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class DivOperators(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QJSPrimitiveValue::DivOperators: a plain Python
+    object standing in front of one C++ QJSPrimitiveValue::DivOperators.
+
+    C++ hands a QJSPrimitiveValue::DivOperators around as a copy, so every
+    C++ QJSPrimitiveValue::DivOperators behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QJSPrimitiveValue::DivOperators that has a ritual
+    and that Python can call so far, 2 names in all: 'op', 'opOverflow'. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QJSPrimitiveValue::DivOperators::~DivOperators()': the
+      destructor: Python removes its C++ QJSPrimitiveValue::DivOperators by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QJSPrimitiveValue::DivOperators is created at the first use,
+      not by 'QJSPrimitiveValue::DivOperators(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QJSPrimitiveValue::DivOperators back gives a copy
+      the ritual made for Python, in a new cute
+      QJSPrimitiveValue::DivOperators.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(float, float)
+    def op(lhs: float, rhs: float) -> float:
+      """
+      Calls Qt's 'double QJSPrimitiveValue::DivOperators::op(double lhs,
+      double rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-divoperators.html#op
+
+      Parameters
+      ----------
+
+      lhs : float
+        Passed on as it is.
+
+      rhs : float
+        Passed on as it is.
+      """
+      #  double QJSPrimitiveValue::DivOperators::op(double lhs, double rhs)
+      return Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12DivOperators2opEdd', lhs, rhs,
+      )
+
+    @staticmethod
+    @overload(int, int)
+    def opOverflow(a0: int, a1: int) -> Tuple[bool, int]:
+      """
+      Calls Qt's 'bool QJSPrimitiveValue::DivOperators::opOverflow(int a0,
+      int a1, int *a2)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-divoperators.html#opOverflow
+
+      Parameters
+      ----------
+
+      a0 : int
+        Passed on as it is.
+
+      a1 : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Tuple[bool, int]
+        What Qt gave back. Then what Qt left in 'a2'.
+      """
+      #  bool QJSPrimitiveValue::DivOperators::opOverflow(int a0, int a1, int
+      #      *a2)
+      a2 = ctypes.c_int()
+      given = Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12DivOperators10opOverflowEiiPi',
+          a0, a1, ctypes.addressof(a2),
+      )
+      return given, a2.value
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QJSPrimitiveValue::DivOperators'
+
+    #  Qt's '~QJSPrimitiveValue::DivOperators()'. Naming it makes this a
+    #  value class: Python owns every C++ QJSPrimitiveValue::DivOperators
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QJSPrimitiveValue12DivOperatorsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DivOperators:
+      """
+      Gives a new QJSPrimitiveValue::DivOperators made by Qt's copy
+      constructor: a C++ QJSPrimitiveValue::DivOperators of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QJSPrimitiveValue.DivOperators(self)
+
+    def __deepcopy__(self, memo: dict) -> DivOperators:
+      """As '__copy__': C++ copies a QJSPrimitiveValue::DivOperators whole."""
+      return QJSPrimitiveValue.DivOperators(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::DivOperators::DivOperators()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-divoperators.html#DivOperators
+      """
+      #  QJSPrimitiveValue::DivOperators::DivOperators()
+      self._noteCreation(
+          QJSPrimitiveValue.DivOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12DivOperatorsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QJSPrimitiveValue.DivOperators) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::DivOperators::DivOperators(const
+      QJSPrimitiveValue::DivOperators &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-divoperators.html#DivOperators
+
+      Parameters
+      ----------
+
+      other : QJSPrimitiveValue.DivOperators
+        Passed on as a value: Qt reads the C++
+        QJSPrimitiveValue::DivOperators, which stays Python's own.
+      """
+      #  QJSPrimitiveValue::DivOperators::DivOperators(const
+      #      QJSPrimitiveValue::DivOperators &other)
+      self._noteCreation(
+          QJSPrimitiveValue.DivOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12DivOperatorsC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class MulOperators(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QJSPrimitiveValue::MulOperators: a plain Python
+    object standing in front of one C++ QJSPrimitiveValue::MulOperators.
+
+    C++ hands a QJSPrimitiveValue::MulOperators around as a copy, so every
+    C++ QJSPrimitiveValue::MulOperators behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QJSPrimitiveValue::MulOperators that has a ritual
+    and that Python can call so far, 2 names in all: 'op', 'opOverflow'. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QJSPrimitiveValue::MulOperators::~MulOperators()': the
+      destructor: Python removes its C++ QJSPrimitiveValue::MulOperators by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QJSPrimitiveValue::MulOperators is created at the first use,
+      not by 'QJSPrimitiveValue::MulOperators(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QJSPrimitiveValue::MulOperators back gives a copy
+      the ritual made for Python, in a new cute
+      QJSPrimitiveValue::MulOperators.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(float, float)
+    def op(lhs: float, rhs: float) -> float:
+      """
+      Calls Qt's 'double QJSPrimitiveValue::MulOperators::op(double lhs,
+      double rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-muloperators.html#op
+
+      Parameters
+      ----------
+
+      lhs : float
+        Passed on as it is.
+
+      rhs : float
+        Passed on as it is.
+      """
+      #  double QJSPrimitiveValue::MulOperators::op(double lhs, double rhs)
+      return Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12MulOperators2opEdd', lhs, rhs,
+      )
+
+    @staticmethod
+    @overload(int, int)
+    def opOverflow(lhs: int, rhs: int) -> Tuple[bool, int]:
+      """
+      Calls Qt's 'bool QJSPrimitiveValue::MulOperators::opOverflow(int lhs,
+      int rhs, int *result)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-muloperators.html#opOverflow
+
+      Parameters
+      ----------
+
+      lhs : int
+        Passed on as it is.
+
+      rhs : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Tuple[bool, int]
+        What Qt gave back. Then what Qt left in 'result'.
+      """
+      #  bool QJSPrimitiveValue::MulOperators::opOverflow(int lhs, int rhs,
+      #      int *result)
+      result = ctypes.c_int()
+      given = Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12MulOperators10opOverflowEiiPi',
+          lhs, rhs, ctypes.addressof(result),
+      )
+      return given, result.value
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QJSPrimitiveValue::MulOperators'
+
+    #  Qt's '~QJSPrimitiveValue::MulOperators()'. Naming it makes this a
+    #  value class: Python owns every C++ QJSPrimitiveValue::MulOperators
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QJSPrimitiveValue12MulOperatorsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MulOperators:
+      """
+      Gives a new QJSPrimitiveValue::MulOperators made by Qt's copy
+      constructor: a C++ QJSPrimitiveValue::MulOperators of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QJSPrimitiveValue.MulOperators(self)
+
+    def __deepcopy__(self, memo: dict) -> MulOperators:
+      """As '__copy__': C++ copies a QJSPrimitiveValue::MulOperators whole."""
+      return QJSPrimitiveValue.MulOperators(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::MulOperators::MulOperators()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-muloperators.html#MulOperators
+      """
+      #  QJSPrimitiveValue::MulOperators::MulOperators()
+      self._noteCreation(
+          QJSPrimitiveValue.MulOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12MulOperatorsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QJSPrimitiveValue.MulOperators) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::MulOperators::MulOperators(const
+      QJSPrimitiveValue::MulOperators &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-muloperators.html#MulOperators
+
+      Parameters
+      ----------
+
+      other : QJSPrimitiveValue.MulOperators
+        Passed on as a value: Qt reads the C++
+        QJSPrimitiveValue::MulOperators, which stays Python's own.
+      """
+      #  QJSPrimitiveValue::MulOperators::MulOperators(const
+      #      QJSPrimitiveValue::MulOperators &other)
+      self._noteCreation(
+          QJSPrimitiveValue.MulOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12MulOperatorsC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class QJSPrimitiveValuePrivate(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QJSPrimitiveValue::QJSPrimitiveValuePrivate: a
+    plain Python object standing in front of one C++
+    QJSPrimitiveValue::QJSPrimitiveValuePrivate.
+
+    C++ hands a QJSPrimitiveValue::QJSPrimitiveValuePrivate around as a copy,
+    so every C++ QJSPrimitiveValue::QJSPrimitiveValuePrivate behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QJSPrimitiveValue::QJSPrimitiveValuePrivate that
+    has a ritual and that Python can call so far, 7 names in all: 'getBool',
+    'getInt', 'getDouble', 'getString', 'metaType', 'data', 'assignSimple'.
+    It can be made from Python, in 8 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      QJSPrimitiveValuePrivate &&other)': takes a type Python has no way to
+      hand over yet.
+    - Qt's 'QJSPrimitiveValuePrivate
+      &QJSPrimitiveValue::QJSPrimitiveValuePrivate::operator=(const
+      QJSPrimitiveValuePrivate &other)': assignment: Python binds a name and
+      has no operator for it.
+    - Qt's 'QJSPrimitiveValuePrivate
+      &QJSPrimitiveValue::QJSPrimitiveValuePrivate::operator=(
+      QJSPrimitiveValuePrivate &&other)': assignment: Python binds a name and
+      has no operator for it.
+    - Qt's 'QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      ~QJSPrimitiveValuePrivate()': the destructor: Python removes its C++
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate by it, and has no other use
+      for it.
+    - Qt's 'Type QJSPrimitiveValue::QJSPrimitiveValuePrivate::type() const':
+      gives the enum 'QJSPrimitiveValue::Type', whose class cannot be named
+      here.
+    - Qt's 'const void *QJSPrimitiveValue::QJSPrimitiveValuePrivate::data()
+      const': takes in Python what 'void
+      *QJSPrimitiveValue::QJSPrimitiveValuePrivate::data()' takes.
+    - Qt's 'reads the data member Type
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate::m_type': gives the enum
+      'QJSPrimitiveValue::Type', whose class cannot be named here.
+
+    What has no ritual
+    ------------------
+
+    1 of the 22 functions Qt declares: 1 a template.
+
+    What to expect
+    --------------
+
+    - The C++ QJSPrimitiveValue::QJSPrimitiveValuePrivate is created at the
+      first use, not by 'QJSPrimitiveValue::QJSPrimitiveValuePrivate(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QJSPrimitiveValue::QJSPrimitiveValuePrivate back
+      gives a copy the ritual made for Python, in a new cute
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate.
+    - Each name of Qt's QJSPrimitiveValue::QJSPrimitiveValuePrivate that has
+      no cute function yet, 'get', 'type', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QJSPrimitiveNull = WAIT['QJSPrimitiveNull']
+      QJSPrimitiveUndefined = WAIT['QJSPrimitiveUndefined']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QJSPrimitiveValue::QJSPrimitiveValuePrivate'
+
+    #  What C++ makes a QJSPrimitiveValue::QJSPrimitiveValuePrivate of,
+    #  unasked, where a QJSPrimitiveValue::QJSPrimitiveValuePrivate is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QJSPrimitiveValue::QJSPrimitiveValuePrivate is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = (
+        'QJSPrimitiveUndefined', 'QJSPrimitiveNull', 'bool', 'int', 'float',
+        'str',
+    )
+
+    #  Qt's '~QJSPrimitiveValue::QJSPrimitiveValuePrivate()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QJSPrimitiveValue::QJSPrimitiveValuePrivate behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def getBool(self) -> bool:
+      """
+      Calls Qt's 'bool QJSPrimitiveValue::QJSPrimitiveValuePrivate::getBool()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+      """
+      #  bool QJSPrimitiveValue::QJSPrimitiveValuePrivate::getBool() const
+      return self.uglySide.call(
+          'ritual_ZNK17QJSPrimitiveValue24QJSPrimitiveValuePrivate7getBoolE'
+          'v',
+      )
+
+    def getInt(self) -> int:
+      """
+      Calls Qt's 'int QJSPrimitiveValue::QJSPrimitiveValuePrivate::getInt()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+      """
+      #  int QJSPrimitiveValue::QJSPrimitiveValuePrivate::getInt() const
+      return self.uglySide.call(
+          'ritual_ZNK17QJSPrimitiveValue24QJSPrimitiveValuePrivate6getIntEv',
+      )
+
+    def getDouble(self) -> float:
+      """
+      Calls Qt's 'double
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate::getDouble() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+      """
+      #  double QJSPrimitiveValue::QJSPrimitiveValuePrivate::getDouble()
+      #      const
+      return self.uglySide.call(
+          'ritual_ZNK17QJSPrimitiveValue24QJSPrimitiveValuePrivate9getDoubl'
+          'eEv',
+      )
+
+    def getString(self) -> str:
+      """
+      Calls Qt's 'QString
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate::getString() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Returns
+      -------
+
+      str
+        The text Qt gave back.
+      """
+      #  QString QJSPrimitiveValue::QJSPrimitiveValuePrivate::getString()
+      #      const
+      return self.uglySide.call(
+          'ritual_ZNK17QJSPrimitiveValue24QJSPrimitiveValuePrivate9getStrin'
+          'gEv',
+      )
+
+    def metaType(self) -> QMetaType:
+      """
+      Calls Qt's 'QMetaType
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate::metaType() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Returns
+      -------
+
+      QMetaType
+        A new cute QMetaType around the copy Qt gave back. Python owns it.
+      """
+      #  QMetaType QJSPrimitiveValue::QJSPrimitiveValuePrivate::metaType()
+      #      const
+      address = self.uglySide.call(
+          'ritual_ZNK17QJSPrimitiveValue24QJSPrimitiveValuePrivate8metaType'
+          'Ev',
+      )
+      from ..QtCore import QMetaType
+      return QMetaType._cuteOwning(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QJSPrimitiveValuePrivate:
+      """
+      Gives a new QJSPrimitiveValue::QJSPrimitiveValuePrivate made by Qt's
+      copy constructor: a C++ QJSPrimitiveValue::QJSPrimitiveValuePrivate of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QJSPrimitiveValue.QJSPrimitiveValuePrivate(self)
+
+    def __deepcopy__(self, memo: dict) -> QJSPrimitiveValuePrivate:
+      """As '__copy__': C++ copies a QJSPrimitiveValue::QJSPrimitiveValuePrivate whole."""
+      return QJSPrimitiveValue.QJSPrimitiveValuePrivate(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate()
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ev',
+          ))
+
+    @overload(QJSPrimitiveUndefined)
+    def __init__(self, a0: QJSPrimitiveUndefined) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      QJSPrimitiveUndefined a0)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      a0 : QJSPrimitiveUndefined
+        Passed on as a value: Qt reads the C++ QJSPrimitiveUndefined, which
+        stays Python's own.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(QJSPrimitiveUndefined a0)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1E21Q'
+              'JSPrimitiveUndefined',
+              self._valueOf(a0),
+          ))
+
+    @overload(QJSPrimitiveNull)
+    def __init__(self, a0: QJSPrimitiveNull) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      QJSPrimitiveNull a0)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      a0 : QJSPrimitiveNull
+        Passed on as a value: Qt reads the C++ QJSPrimitiveNull, which stays
+        Python's own.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(QJSPrimitiveNull a0)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1E16Q'
+              'JSPrimitiveNull',
+              self._valueOf(a0),
+          ))
+
+    @overload(bool)
+    def __init__(self, b: bool) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      bool b)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      b : bool
+        Passed on as it is.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(bool b)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Eb',
+              b,
+          ))
+
+    @overload(int)
+    def __init__(self, i: int) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      int i)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      i : int
+        Passed on as it is.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(int i)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ei',
+              i,
+          ))
+
+    @overload(float)
+    def __init__(self, d: float) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      double d)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      d : float
+        Passed on as it is.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(double d)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ed',
+              d,
+          ))
+
+    @overload(str)
+    def __init__(self, s: str) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      QString s)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      s : str
+        Passed on as it is: a QString is made of it for the call.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(QString s)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1E7QS'
+              'tring',
+              s,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QJSPrimitiveValue.QJSPrimitiveValuePrivate,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::QJSPrimitiveValuePrivate::QJSPrimitiveValuePrivate(
+      const QJSPrimitiveValuePrivate &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      other : QJSPrimitiveValue.QJSPrimitiveValuePrivate
+        Passed on as a value: Qt reads the C++
+        QJSPrimitiveValue::QJSPrimitiveValuePrivate, which stays Python's
+        own.
+      """
+      #  QJSPrimitiveValue::QJSPrimitiveValuePrivate::
+      #      QJSPrimitiveValuePrivate(const QJSPrimitiveValuePrivate &other)
+      self._noteCreation(
+          QJSPrimitiveValue.QJSPrimitiveValuePrivate, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def data(self) -> Optional[int]:
+      """
+      Calls Qt's 'void *QJSPrimitiveValue::QJSPrimitiveValuePrivate::data()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'void *', as a number; None when Qt gave
+        back no address.
+      """
+      #  void *QJSPrimitiveValue::QJSPrimitiveValuePrivate::data()
+      return self.uglySide.call(
+          'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivate4dataEv',
+      )
+
+    @overload(THIS)
+    def assignSimple(
+        self,
+        other: QJSPrimitiveValue.QJSPrimitiveValuePrivate,
+    ) -> bool:
+      """
+      Calls Qt's 'bool
+      QJSPrimitiveValue::QJSPrimitiveValuePrivate::assignSimple(const
+      QJSPrimitiveValuePrivate &other)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-qjsprimitivevalueprivate.html
+
+      Parameters
+      ----------
+
+      other : QJSPrimitiveValue.QJSPrimitiveValuePrivate
+        Passed on as a value: Qt reads the C++
+        QJSPrimitiveValue::QJSPrimitiveValuePrivate, which stays Python's
+        own.
+      """
+      #  bool QJSPrimitiveValue::QJSPrimitiveValuePrivate::assignSimple(const
+      #      QJSPrimitiveValuePrivate &other)
+      return self.uglySide.call(
+          'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivate12assignSi'
+          'mpleERKS0_',
+          self._valueOf(other),
+      )
+
+    @staticmethod
+    def get(*__, **_) -> Never:
+      """
+      Qt's 'QJSPrimitiveValue::QJSPrimitiveValuePrivate::get': a template: a
+      pattern and no single function.
+      """
+      raise NotImplementedError(
+          "'QJSPrimitiveValue.QJSPrimitiveValuePrivate.get' has no cute "
+          "function yet. Qt's "
+          "'QJSPrimitiveValue::QJSPrimitiveValuePrivate::get': a template: "
+          "a pattern and no single function.")
+
+    @staticmethod
+    def type(*__, **_) -> Never:
+      """
+      Qt's 'Type QJSPrimitiveValue::QJSPrimitiveValuePrivate::type() const':
+      gives the enum 'QJSPrimitiveValue::Type', whose class cannot be named
+      here.
+      """
+      raise NotImplementedError(
+          "'QJSPrimitiveValue.QJSPrimitiveValuePrivate.type' has no cute "
+          "function yet. Qt's 'Type "
+          "QJSPrimitiveValue::QJSPrimitiveValuePrivate::type() const': "
+          "gives the enum 'QJSPrimitiveValue::Type', whose class cannot be "
+          "named here.")
+
+  class SubOperators(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QJSPrimitiveValue::SubOperators: a plain Python
+    object standing in front of one C++ QJSPrimitiveValue::SubOperators.
+
+    C++ hands a QJSPrimitiveValue::SubOperators around as a copy, so every
+    C++ QJSPrimitiveValue::SubOperators behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QJSPrimitiveValue::SubOperators that has a ritual
+    and that Python can call so far, 2 names in all: 'op', 'opOverflow'. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QJSPrimitiveValue::SubOperators::~SubOperators()': the
+      destructor: Python removes its C++ QJSPrimitiveValue::SubOperators by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QJSPrimitiveValue::SubOperators is created at the first use,
+      not by 'QJSPrimitiveValue::SubOperators(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QJSPrimitiveValue::SubOperators back gives a copy
+      the ritual made for Python, in a new cute
+      QJSPrimitiveValue::SubOperators.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(float, float)
+    def op(lhs: float, rhs: float) -> float:
+      """
+      Calls Qt's 'double QJSPrimitiveValue::SubOperators::op(double lhs,
+      double rhs)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-suboperators.html#op
+
+      Parameters
+      ----------
+
+      lhs : float
+        Passed on as it is.
+
+      rhs : float
+        Passed on as it is.
+      """
+      #  double QJSPrimitiveValue::SubOperators::op(double lhs, double rhs)
+      return Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12SubOperators2opEdd', lhs, rhs,
+      )
+
+    @staticmethod
+    @overload(int, int)
+    def opOverflow(lhs: int, rhs: int) -> Tuple[bool, int]:
+      """
+      Calls Qt's 'bool QJSPrimitiveValue::SubOperators::opOverflow(int lhs,
+      int rhs, int *result)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-suboperators.html#opOverflow
+
+      Parameters
+      ----------
+
+      lhs : int
+        Passed on as it is.
+
+      rhs : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Tuple[bool, int]
+        What Qt gave back. Then what Qt left in 'result'.
+      """
+      #  bool QJSPrimitiveValue::SubOperators::opOverflow(int lhs, int rhs,
+      #      int *result)
+      result = ctypes.c_int()
+      given = Rituals.call(
+          'ritual_ZN17QJSPrimitiveValue12SubOperators10opOverflowEiiPi',
+          lhs, rhs, ctypes.addressof(result),
+      )
+      return given, result.value
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QJSPrimitiveValue::SubOperators'
+
+    #  Qt's '~QJSPrimitiveValue::SubOperators()'. Naming it makes this a
+    #  value class: Python owns every C++ QJSPrimitiveValue::SubOperators
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QJSPrimitiveValue12SubOperatorsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SubOperators:
+      """
+      Gives a new QJSPrimitiveValue::SubOperators made by Qt's copy
+      constructor: a C++ QJSPrimitiveValue::SubOperators of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QJSPrimitiveValue.SubOperators(self)
+
+    def __deepcopy__(self, memo: dict) -> SubOperators:
+      """As '__copy__': C++ copies a QJSPrimitiveValue::SubOperators whole."""
+      return QJSPrimitiveValue.SubOperators(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::SubOperators::SubOperators()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-suboperators.html#SubOperators
+      """
+      #  QJSPrimitiveValue::SubOperators::SubOperators()
+      self._noteCreation(
+          QJSPrimitiveValue.SubOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12SubOperatorsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QJSPrimitiveValue.SubOperators) -> None:
+      """
+      Notes what was given, for Qt's
+      'QJSPrimitiveValue::SubOperators::SubOperators(const
+      QJSPrimitiveValue::SubOperators &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qjsprimitivevalue-suboperators.html#SubOperators
+
+      Parameters
+      ----------
+
+      other : QJSPrimitiveValue.SubOperators
+        Passed on as a value: Qt reads the C++
+        QJSPrimitiveValue::SubOperators, which stays Python's own.
+      """
+      #  QJSPrimitiveValue::SubOperators::SubOperators(const
+      #      QJSPrimitiveValue::SubOperators &other)
+      self._noteCreation(
+          QJSPrimitiveValue.SubOperators, lambda: Rituals.call(
+              'ritual_ZN17QJSPrimitiveValue12SubOperatorsC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,12 +1601,30 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJSPrimitiveValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> QJSPrimitiveValuePrivate:
+    """
+    Reads Qt's data member 'QJSPrimitiveValue::QJSPrimitiveValuePrivate
+    QJSPrimitiveValue::d' in place: what it gives stands for the member
+    itself, and a change made through it changes this QJSPrimitiveValue. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QJSPrimitiveValuePrivate QJSPrimitiveValue::d
+    address = self.uglySide.call('ritual_get_17QJSPrimitiveValue1d')
+    return QJSPrimitiveValue.QJSPrimitiveValuePrivate._cuteInside(address, self)
 
   def type(self) -> Type:
     """
@@ -198,6 +1643,39 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     return QJSPrimitiveValue.Type(self.uglySide.call(
         'ritual_ZNK17QJSPrimitiveValue4typeEv',
     ))
+
+  def metaType(self) -> QMetaType:
+    """
+    Calls Qt's 'QMetaType QJSPrimitiveValue::metaType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsprimitivevalue.html#metaType
+
+    Returns
+    -------
+
+    QMetaType
+      A new cute QMetaType around the copy Qt gave back. Python owns it.
+    """
+    #  QMetaType QJSPrimitiveValue::metaType() const
+    address = self.uglySide.call('ritual_ZNK17QJSPrimitiveValue8metaTypeEv')
+    from ..QtCore import QMetaType
+    return QMetaType._cuteOwning(address)
+
+  def constData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QJSPrimitiveValue::constData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsprimitivevalue.html#constData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QJSPrimitiveValue::constData() const
+    return self.uglySide.call('ritual_ZNK17QJSPrimitiveValue9constDataEv')
 
   def toBoolean(self) -> bool:
     """
@@ -264,6 +1742,23 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QString QJSPrimitiveValue::toString(double d)
     return Rituals.call('ritual_ZN17QJSPrimitiveValue8toStringEd', d)
+
+  def toVariant(self) -> QVariant:
+    """
+    Calls Qt's 'QVariant QJSPrimitiveValue::toVariant() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsprimitivevalue.html#toVariant
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QJSPrimitiveValue::toVariant() const
+    address = self.uglySide.call('ritual_ZNK17QJSPrimitiveValue9toVariantEv')
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(THIS)
   def strictlyEquals(self, other: QJSPrimitiveValue) -> bool:
@@ -388,6 +1883,21 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QJSPrimitiveValuePrivate) -> None:
+    """
+    Writes Qt's data member 'QJSPrimitiveValue::QJSPrimitiveValuePrivate
+    QJSPrimitiveValue::d'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, QJSPrimitiveValue.QJSPrimitiveValuePrivate):
+      raise TypeException(
+          'd', value, QJSPrimitiveValue.QJSPrimitiveValuePrivate)
+    #  writes the data member QJSPrimitiveValuePrivate QJSPrimitiveValue::d
+    self.uglySide.call(
+        'ritual_set_17QJSPrimitiveValue1d', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1036,6 +2546,37 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QJSPrimitiveValueC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QMetaType, object)
+  def __init__(self, type: QMetaType, value: object) -> None:
+    """
+    Notes what was given, for Qt's
+    'QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type, const void
+    *value)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type, const void
+    #      *value)
+    value = self._memoryOf(value, None, False)
+    self._noteCreation(QJSPrimitiveValue, lambda: Rituals.call(
+        'ritual_ZN17QJSPrimitiveValueC1E9QMetaTypePKv',
+        self._valueOf(type), value[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1056,45 +2597,21 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def constData(*__, **_) -> Never:
+  def data(self) -> Optional[int]:
     """
-    Qt's 'const void *QJSPrimitiveValue::constData() const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.constData' has no cute function yet. Qt's "
-        "'const void *QJSPrimitiveValue::constData() const': gives 'void', "
-        "which has no cute class yet.")
+    Calls Qt's 'void *QJSPrimitiveValue::data()'.
 
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    - Qt's 'void *QJSPrimitiveValue::data()': gives 'void', which has no cute
-      class yet.
-    - Qt's 'const void *QJSPrimitiveValue::data() const': gives 'void', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.data' has no cute function yet. Qt's 'void "
-        "*QJSPrimitiveValue::data()': gives 'void', which has no cute class "
-        "yet. Qt's 'const void *QJSPrimitiveValue::data() const': gives "
-        "'void', which has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qjsprimitivevalue.html#data
 
-  @staticmethod
-  def metaType(*__, **_) -> Never:
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
     """
-    Qt's 'QMetaType QJSPrimitiveValue::metaType() const': leans on
-    'QtPrivate::QMetaTypeInterfaceWrapper<decltype(nullptr)>::metaType',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.metaType' has no cute function yet. Qt's "
-        "'QMetaType QJSPrimitiveValue::metaType() const': leans on "
-        "'QtPrivate::QMetaTypeInterfaceWrapper<decltype(nullptr)>::metaType'"
-        ", which Qt's source does not mark for use from outside Qt and has "
-        "no code for that could be taken.")
+    #  void *QJSPrimitiveValue::data()
+    return self.uglySide.call('ritual_ZN17QJSPrimitiveValue4dataEv')
 
   @staticmethod
   def operate(*__, **_) -> Never:
@@ -1128,18 +2645,3 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         "'QJSPrimitiveValue.to' has no cute function yet. Qt's "
         "'QJSPrimitiveValue::to': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def toVariant(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QJSPrimitiveValue::toVariant() const': leans on
-    'QtPrivate::QMetaTypeInterfaceWrapper<decltype(nullptr)>::metaType',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.toVariant' has no cute function yet. Qt's "
-        "'QVariant QJSPrimitiveValue::toVariant() const': leans on "
-        "'QtPrivate::QMetaTypeInterfaceWrapper<decltype(nullptr)>::metaType'"
-        ", which Qt's source does not mark for use from outside Qt and has "
-        "no code for that could be taken.")

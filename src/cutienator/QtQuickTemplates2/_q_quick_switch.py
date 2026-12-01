@@ -50,11 +50,11 @@ class QQuickSwitch(QQuickAbstractButton):
   -----------
 
   Every function of Qt's QQuickSwitch that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'position',
+  call so far, 14 names in all: 'metaObject', 'tr', 'position',
   'setPosition', 'visualPosition', 'positionChanged',
   'visualPositionChanged', 'mouseMoveEvent', 'touchEvent', 'mirrorChange',
-  'nextCheckState', 'defaultFont'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'nextCheckState', 'buttonChange', 'defaultFont', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +63,8 @@ class QQuickSwitch(QQuickAbstractButton):
     inner workings.
   - Qt's 'int QQuickSwitch::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickSwitch::buttonChange(ButtonChange change)': names the
-    enum 'QQuickAbstractButton::ButtonChange', whose class cannot be named
-    here.
-  - Qt's 'QQuickSwitchPrivate *QQuickSwitch::d_func()': gives
-    'QQuickSwitchPrivate', which has no cute class yet.
-  - Qt's 'const QQuickSwitchPrivate *QQuickSwitch::d_func() const': gives
-    'QQuickSwitchPrivate', which has no cute class yet.
+  - Qt's 'const QQuickSwitchPrivate *QQuickSwitch::d_func() const': takes in
+    Python what 'QQuickSwitchPrivate *QQuickSwitch::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -146,6 +141,9 @@ class QQuickSwitch(QQuickAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSwitch'
+  #  The signals Qt declares in QQuickSwitch, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('positionChanged', 'visualPositionChanged')
 
   #  Fallback Variables
 
@@ -373,3 +371,42 @@ class QQuickSwitch(QQuickAbstractButton):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickSwitch14nextCheckStateEv'
     self.uglySide.call(ritual)
+
+  @overload(QQuickAbstractButton.ButtonChange)
+  def buttonChange(self, change: QQuickAbstractButton.ButtonChange) -> None:
+    """
+    Calls Qt's 'void QQuickSwitch::buttonChange(ButtonChange change)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickswitch.html#buttonChange
+
+    Parameters
+    ----------
+
+    change : QQuickAbstractButton.ButtonChange
+      Passed on as its number.
+    """
+    #  void QQuickSwitch::buttonChange(ButtonChange change)
+    ritual = (
+        'ritual_ZN12QQuickSwitch12buttonChangeEN20QQuickAbstractButton12But'
+        'tonChangeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QQuickSwitch12buttonChangeEN20QQuickAbstractButto'
+          'n12ButtonChangeE')
+    self.uglySide.call(ritual, change.value)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSwitchPrivate *QQuickSwitch::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickswitch.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSwitchPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickSwitchPrivate *QQuickSwitch::d_func()
+    return self.uglySide.call('ritual_ZN12QQuickSwitch6d_funcEv')

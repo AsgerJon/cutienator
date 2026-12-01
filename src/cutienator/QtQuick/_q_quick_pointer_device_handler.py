@@ -151,6 +151,12 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPointerDeviceHandler'
+  #  The signals Qt declares in QQuickPointerDeviceHandler, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'acceptedDevicesChanged', 'acceptedPointerTypesChanged',
+      'acceptedButtonsChanged', 'acceptedModifiersChanged',
+  )
 
   #  What C++ makes a QQuickPointerDeviceHandler of, unasked, where a
   #  QQuickPointerDeviceHandler is taken: the one argument of each

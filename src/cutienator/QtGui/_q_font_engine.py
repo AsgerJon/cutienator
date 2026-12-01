@@ -30,8 +30,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QLatin1String
-  from . import QColor, QFixed, QFixedPoint, QFontVariableAxis, QGlyphLayout
-  from . import QImage, QPainterPath, QTransform, glyph_metrics_t
+  from . import QColor, QFixed, QFixedPoint, QFontEngineGlyphCache
+  from . import QFontVariableAxis, QGlyphLayout, QImage, QPainterPath
+  from . import QTransform, glyph_metrics_t
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,6 +41,7 @@ else:
   QColor = WAIT['QColor']
   QFixed = WAIT['QFixed']
   QFixedPoint = WAIT['QFixedPoint']
+  QFontEngineGlyphCache = WAIT['QFontEngineGlyphCache']
   QGlyphLayout = WAIT['QGlyphLayout']
   QLatin1String = WAIT['QLatin1String']
   QPainterPath = WAIT['QPainterPath']
@@ -60,7 +62,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontEngine that has a ritual and that Python can
-  call so far, 74 names in all: 'type', 'properties', 'getUnscaledGlyph',
+  call so far, 81 names in all: 'type', 'properties', 'getUnscaledGlyph',
   'getSfntTable', 'getSfntTableData', 'faceId', 'synthesized',
   'supportsSubPixelPositions', 'supportsHorizontalSubPixelPositions',
   'supportsVerticalSubPixelPositions', 'subPixelPositionFor',
@@ -76,9 +78,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   'averageCharWidth', 'lineThickness', 'underlinePosition', 'maxCharWidth',
   'minLeftBearing', 'minRightBearing', 'getGlyphBearings', 'canRender',
   'supportsTransformation', 'glyphCount', 'glyphMargin', 'hasHinting',
-  'cloneWithSize', 'variableAxes', 'glyphName', 'findGlyph',
-  'supportsScript', 'scriptRequiresOpenType', 'getPointInOutline',
-  'getTrueTypeGlyphIndex', 'convertToPostscriptFontFamilyName',
+  'cloneWithSize', 'handle', 'variableAxes', 'glyphName', 'findGlyph',
+  'harfbuzzFont', 'harfbuzzFace', 'supportsScript', 'scriptRequiresOpenType',
+  'getPointInOutline', 'clearGlyphCache', 'setGlyphCache', 'glyphCache',
+  'getCMap', 'getTrueTypeGlyphIndex', 'convertToPostscriptFontFamilyName',
   'hasUnreliableGlyphOutline', 'expectsGammaCorrectedBlending',
   'disableEmojiSegmenter', 'setDefaultHintStyle', 'loadKerningPairs',
   'firstLeftBearing', 'lastRightBearing', 'calculatedCapHeight',
@@ -101,22 +104,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     QVarLengthArray<glyph_t> &glyphs_out, QVarLengthArray<QFixedPoint>
     &positions)': names 'QVarLengthArray<glyph_t>', which has no cute class
     yet.
-  - Qt's 'Qt::HANDLE QFontEngine::handle() const': gives 'void', which has no
-    cute class yet.
-  - Qt's 'void *QFontEngine::harfbuzzFont() const': gives 'void', which has
-    no cute class yet.
-  - Qt's 'void *QFontEngine::harfbuzzFace() const': gives 'void', which has
-    no cute class yet.
-  - Qt's 'void QFontEngine::clearGlyphCache(const void *key)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QFontEngine::setGlyphCache(const void *key,
-    QFontEngineGlyphCache *data)': names 'void', which has no cute class yet.
-  - Qt's 'QFontEngineGlyphCache *QFontEngine::glyphCache(const void *key,
-    GlyphFormat format, const QTransform &transform, const QColor &color)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'const uchar *QFontEngine::getCMap(const uchar *table, uint
-    tableSize, bool *isSymbolFont, int *cmapSize)': gives 'unsigned char',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -137,9 +124,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFontEngine.
   - Each name of Qt's QFontEngine that has no cute function yet, '__init__',
-    'clearGlyphCache', 'getCMap', 'getGlyphPositions', 'glyphCache',
-    'handle', 'harfbuzzFace', 'harfbuzzFont', 'setGlyphCache', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'getGlyphPositions', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontEngine, each a class in here as in C++,
@@ -236,7 +222,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QFontEngine::FaceData yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFontEngine::FaceData that Python can read are attributes, 2 in all:
+    'user_data', 'get_font_table'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -244,11 +232,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     - Qt's 'QFontEngine::FaceData::~FaceData()': the destructor: Python
       removes its C++ QFontEngine::FaceData by it, and has no other use for
       it.
-    - Qt's 'reads the data member void * QFontEngine::FaceData::user_data':
-      gives 'void', which has no cute class yet.
-    - Qt's 'reads the data member qt_get_font_table_func_t
-      QFontEngine::FaceData::get_font_table': gives a type Python has no way
-      to take yet.
+    - Qt's 'writes the data member void * QFontEngine::FaceData::user_data':
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member qt_get_font_table_func_t
+      QFontEngine::FaceData::get_font_table': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -286,12 +274,41 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontEngine::FaceData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    user_data = Field()
+    get_font_table = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @user_data.GET
+    def _getUser_data(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QFontEngine::FaceData::user_data'.
+      """
+      #  reads the data member void * QFontEngine::FaceData::user_data
+      return self.uglySide.call(
+          'ritual_get_11QFontEngine8FaceData9user_data',
+      )
+
+    @get_font_table.GET
+    def _getGet_font_table(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'qt_get_font_table_func_t
+      QFontEngine::FaceData::get_font_table'.
+      """
+      #  reads the data member qt_get_font_table_func_t
+      #      QFontEngine::FaceData::get_font_table
+      return self.uglySide.call(
+          'ritual_get_11QFontEngine8FaceData14get_font_table',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -909,6 +926,195 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class GlyphCacheEntry(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QFontEngine::GlyphCacheEntry: a plain Python object
+    standing in front of one C++ QFontEngine::GlyphCacheEntry.
+
+    C++ hands a QFontEngine::GlyphCacheEntry around as a copy, so every C++
+    QFontEngine::GlyphCacheEntry behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QFontEngine::GlyphCacheEntry that has a ritual and
+    that Python can call so far, 1 name in all: '__eq__'. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QFontEngine::GlyphCacheEntry::~GlyphCacheEntry()': the
+      destructor: Python removes its C++ QFontEngine::GlyphCacheEntry by it,
+      and has no other use for it.
+    - Qt's 'GlyphCacheEntry &QFontEngine::GlyphCacheEntry::operator=(const
+      GlyphCacheEntry &a0)': assignment: Python binds a name and has no
+      operator for it.
+
+    What to expect
+    --------------
+
+    - The C++ QFontEngine::GlyphCacheEntry is created at the first use, not
+      by 'QFontEngine::GlyphCacheEntry(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QFontEngine::GlyphCacheEntry back gives a copy the
+      ritual made for Python, in a new cute QFontEngine::GlyphCacheEntry.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QFontEngine::GlyphCacheEntry'
+
+    #  Qt's '~QFontEngine::GlyphCacheEntry()'. Naming it makes this a value
+    #  class: Python owns every C++ QFontEngine::GlyphCacheEntry behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN11QFontEngine15GlyphCacheEntryD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphCacheEntry:
+      """
+      Gives a new QFontEngine::GlyphCacheEntry made by Qt's copy constructor:
+      a C++ QFontEngine::GlyphCacheEntry of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QFontEngine.GlyphCacheEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphCacheEntry:
+      """As '__copy__': C++ copies a QFontEngine::GlyphCacheEntry whole."""
+      return QFontEngine.GlyphCacheEntry(self)
+
+    @overload(THIS)
+    def __eq__(self, other: QFontEngine.GlyphCacheEntry) -> bool:
+      """
+      Calls Qt's 'bool QFontEngine::GlyphCacheEntry::operator==(const
+      GlyphCacheEntry &other) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-glyphcacheentry.html#operator==
+
+      Parameters
+      ----------
+
+      other : QFontEngine.GlyphCacheEntry
+        Passed on as a value: Qt reads the C++ QFontEngine::GlyphCacheEntry,
+        which stays Python's own.
+      """
+      #  bool QFontEngine::GlyphCacheEntry::operator==(const GlyphCacheEntry
+      #      &other) const
+      return self.uglySide.call(
+          'ritual_ZNK11QFontEngine15GlyphCacheEntryeqERKS0_',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFontEngine::GlyphCacheEntry::GlyphCacheEntry()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-glyphcacheentry.html#GlyphCacheEntry
+      """
+      #  QFontEngine::GlyphCacheEntry::GlyphCacheEntry()
+      self._noteCreation(QFontEngine.GlyphCacheEntry, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine15GlyphCacheEntryC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, o: QFontEngine.GlyphCacheEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFontEngine::GlyphCacheEntry::GlyphCacheEntry(const GlyphCacheEntry
+      &a0)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-glyphcacheentry.html#GlyphCacheEntry
+
+      Parameters
+      ----------
+
+      o : QFontEngine.GlyphCacheEntry
+        Passed on as a value: Qt reads the C++ QFontEngine::GlyphCacheEntry,
+        which stays Python's own.
+      """
+      #  QFontEngine::GlyphCacheEntry::GlyphCacheEntry(const GlyphCacheEntry
+      #      &a0)
+      self._noteCreation(QFontEngine.GlyphCacheEntry, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine15GlyphCacheEntryC1ERKS0_',
+          self._valueOf(o),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   class Holder(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QFontEngine::Holder: a plain Python object standing
@@ -918,33 +1124,28 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QFontEngine::Holder that has a ritual and that
-    Python can call so far, 2 names in all: 'swap', 'reset'. It can be made
-    from Python, in 1 way; see '__init__'.
+    Python can call so far, 5 names in all: 'swap', 'get', 'release',
+    'reset', 'get_deleter'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QFontEngine::Holder that Python can
+    read are attributes, 2 in all: 'ptr', 'destroy_func'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QFontEngine::Holder::Holder(void *p, qt_destroy_func_t d)': names
-      'void', which has no cute class yet.
     - Qt's 'QFontEngine::Holder::~Holder()': the destructor: Python never
       removes a C++ QFontEngine::Holder.
     - Qt's 'QFontEngine::Holder::Holder(Holder &&other)': takes a type Python
       has no way to hand over yet.
     - Qt's 'Holder &QFontEngine::Holder::operator=(Holder &&other)':
       assignment: Python binds a name and has no operator for it.
-    - Qt's 'void *QFontEngine::Holder::get() const': gives 'void', which has
-      no cute class yet.
-    - Qt's 'void *QFontEngine::Holder::release()': gives 'void', which has no
-      cute class yet.
-    - Qt's 'qt_destroy_func_t QFontEngine::Holder::get_deleter() const':
-      gives a type Python has no way to take yet.
     - Qt's 'bool QFontEngine::Holder::operator!() const': an operator Python
       has no name for.
-    - Qt's 'reads the data member void * QFontEngine::Holder::ptr': gives
-      'void', which has no cute class yet.
-    - Qt's 'reads the data member qt_destroy_func_t
-      QFontEngine::Holder::destroy_func': gives a type Python has no way to
-      take yet.
+    - Qt's 'writes the data member void * QFontEngine::Holder::ptr': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member qt_destroy_func_t
+      QFontEngine::Holder::destroy_func': a data member of a type Python has
+      no way to hand over yet.
 
     What to expect
     --------------
@@ -957,9 +1158,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QFontEngine::Holder.
-    - Each name of Qt's QFontEngine::Holder that has no cute function yet,
-      'get', 'get_deleter', 'release', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -979,12 +1177,75 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontEngine::Holder, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    ptr = Field()
+    destroy_func = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ptr.GET
+    def _getPtr(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QFontEngine::Holder::ptr'.
+      """
+      #  reads the data member void * QFontEngine::Holder::ptr
+      return self.uglySide.call('ritual_get_11QFontEngine6Holder3ptr')
+
+    @destroy_func.GET
+    def _getDestroy_func(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'qt_destroy_func_t
+      QFontEngine::Holder::destroy_func'.
+      """
+      #  reads the data member qt_destroy_func_t
+      #      QFontEngine::Holder::destroy_func
+      return self.uglySide.call(
+          'ritual_get_11QFontEngine6Holder12destroy_func',
+      )
+
+    def get(self) -> Optional[int]:
+      """
+      Calls Qt's 'void *QFontEngine::Holder::get() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontengine-holder.html#get
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'void *', as a number; None when Qt gave
+        back no address.
+      """
+      #  void *QFontEngine::Holder::get() const
+      return self.uglySide.call('ritual_ZNK11QFontEngine6Holder3getEv')
+
+    def get_deleter(self) -> Optional[int]:
+      """
+      Calls Qt's 'qt_destroy_func_t QFontEngine::Holder::get_deleter()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-holder.html#get_deleter
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'void (*)(void *)', as a number; None
+        when Qt gave back no address.
+      """
+      #  qt_destroy_func_t QFontEngine::Holder::get_deleter() const
+      return self.uglySide.call(
+          'ritual_ZNK11QFontEngine6Holder11get_deleterEv',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1013,6 +1274,36 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       #  QFontEngine::Holder::Holder()
       self._noteCreation(QFontEngine.Holder, lambda: Rituals.call(
           'ritual_ZN11QFontEngine6HolderC1Ev',
+      ))
+
+    @overload(object, int)
+    @overload(object, NoneType)
+    def __init__(self, p: object, d: Optional[int]) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::Holder::Holder(void *p,
+      qt_destroy_func_t d)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontengine-holder.html#Holder
+
+      Parameters
+      ----------
+
+      p : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+
+      d : Optional[int]
+        The address of a 'void (*)(void *)', which no cute class stands for,
+        as a number: an int, passed on as it is. None is passed on as no
+        address.
+      """
+      #  QFontEngine::Holder::Holder(void *p, qt_destroy_func_t d)
+      p = self._memoryOf(p, None, True)
+      self._noteCreation(QFontEngine.Holder, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine6HolderC1EPvPFvS1_E', p[0], d,
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1054,6 +1345,22 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
           'ritual_ZN11QFontEngine6Holder4swapERS0_', self._addressOf(other),
       )
 
+    def release(self) -> Optional[int]:
+      """
+      Calls Qt's 'void *QFontEngine::Holder::release()'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontengine-holder.html#release
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'void *', as a number; None when Qt gave
+        back no address.
+      """
+      #  void *QFontEngine::Holder::release()
+      return self.uglySide.call('ritual_ZN11QFontEngine6Holder7releaseEv')
+
     def reset(self) -> None:
       """
       Calls Qt's 'void QFontEngine::Holder::reset()'.
@@ -1062,39 +1369,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       """
       #  void QFontEngine::Holder::reset()
       self.uglySide.call('ritual_ZN11QFontEngine6Holder5resetEv')
-
-    @staticmethod
-    def get(*__, **_) -> Never:
-      """
-      Qt's 'void *QFontEngine::Holder::get() const': gives 'void', which has
-      no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QFontEngine.Holder.get' has no cute function yet. Qt's 'void "
-          "*QFontEngine::Holder::get() const': gives 'void', which has no "
-          "cute class yet.")
-
-    @staticmethod
-    def get_deleter(*__, **_) -> Never:
-      """
-      Qt's 'qt_destroy_func_t QFontEngine::Holder::get_deleter() const':
-      gives a type Python has no way to take yet.
-      """
-      raise NotImplementedError(
-          "'QFontEngine.Holder.get_deleter' has no cute function yet. Qt's "
-          "'qt_destroy_func_t QFontEngine::Holder::get_deleter() const': "
-          "gives a type Python has no way to take yet.")
-
-    @staticmethod
-    def release(*__, **_) -> Never:
-      """
-      Qt's 'void *QFontEngine::Holder::release()': gives 'void', which has no
-      cute class yet.
-      """
-      raise NotImplementedError(
-          "'QFontEngine.Holder.release' has no cute function yet. Qt's "
-          "'void *QFontEngine::Holder::release()': gives 'void', which has "
-          "no cute class yet.")
 
   class KernPair(CuteMixin, metaclass=MetaCute):
     """
@@ -1910,8 +2184,57 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list, int, int)
-  def getTrueTypeGlyphIndex(cmap: list, cmapSize: int, unicode: int) -> int:
+  @overload(object, int)
+  def getCMap(
+      table: object,
+      tableSize: int,
+  ) -> Tuple[Optional[int], bool, int]:
+    """
+    Calls Qt's 'const uchar *QFontEngine::getCMap(const uchar *table, uint
+    tableSize, bool *isSymbolFont, int *cmapSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#getCMap
+
+    Parameters
+    ----------
+
+    table : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    tableSize : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[int], bool, int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address. Then what Qt left in 'isSymbolFont' and
+      'cmapSize'.
+    """
+    #  const uchar *QFontEngine::getCMap(const uchar *table, uint tableSize,
+    #      bool *isSymbolFont, int *cmapSize)
+    table = CuteMixin._memoryOf(table, ctypes.c_ubyte, False)
+    isSymbolFont = ctypes.c_bool()
+    cmapSize = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN11QFontEngine7getCMapEPKhjPbPi',
+        table[0], tableSize, ctypes.addressof(isSymbolFont),
+        ctypes.addressof(cmapSize),
+    )
+    return given, isSymbolFont.value, cmapSize.value
+
+  @staticmethod
+  @overload(object, int, int)
+  def getTrueTypeGlyphIndex(
+      cmap: object,
+      cmapSize: int,
+      unicode: int,
+  ) -> int:
     """
     Calls Qt's 'quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap,
     int cmapSize, uint unicode)'.
@@ -1922,9 +2245,12 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cmap : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    cmap : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     cmapSize : int
       Passed on as it is.
@@ -1934,10 +2260,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     """
     #  quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap, int
     #      cmapSize, uint unicode)
-    cmap = (ctypes.c_ubyte * len(cmap))(*cmap)
+    cmap = CuteMixin._memoryOf(cmap, ctypes.c_ubyte, False)
     return Rituals.call(
         'ritual_ZN11QFontEngine21getTrueTypeGlyphIndexEPKhij',
-        ctypes.addressof(cmap), cmapSize, unicode,
+        cmap[0], cmapSize, unicode,
     )
 
   @staticmethod
@@ -3230,6 +3556,25 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual, pixelSize)
     return QFontEngine._cuteAt(address)
 
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QFontEngine::handle() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QFontEngine::handle() const
+    ritual = 'ritual_ZNK11QFontEngine6handleEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QFontEngine6handleEv'
+    return self.uglySide.call(ritual)
+
   def variableAxes(self) -> QList[QFontVariableAxis]:
     """
     Calls Qt's 'QList<QFontVariableAxis> QFontEngine::variableAxes() const'.
@@ -3293,6 +3638,38 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK11QFontEngine9findGlyphE13QLatin1String'
     return self.uglySide.call(ritual, self._valueOf(name))
 
+  def harfbuzzFont(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QFontEngine::harfbuzzFont() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#harfbuzzFont
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QFontEngine::harfbuzzFont() const
+    return self.uglySide.call('ritual_ZNK11QFontEngine12harfbuzzFontEv')
+
+  def harfbuzzFace(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QFontEngine::harfbuzzFace() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#harfbuzzFace
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QFontEngine::harfbuzzFace() const
+    return self.uglySide.call('ritual_ZNK11QFontEngine12harfbuzzFaceEv')
+
   @overload(QChar.Script)
   def supportsScript(self, script: QChar.Script) -> bool:
     """
@@ -3312,6 +3689,64 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK11QFontEngine14supportsScriptEN5QChar6ScriptE',
         script.value,
     )
+
+  @overload(object, GlyphFormat, QTransform)
+  @overload(object, GlyphFormat, QTransform, QColor)
+  def glyphCache(
+      self,
+      key: object,
+      format: GlyphFormat,
+      transform: QTransform,
+      color: Optional[QColor] = None,
+  ) -> Optional[QFontEngineGlyphCache]:
+    """
+    Calls Qt's 'QFontEngineGlyphCache *QFontEngine::glyphCache(const void
+    *key, GlyphFormat format, const QTransform &transform, const QColor
+    &color) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#glyphCache
+
+    Parameters
+    ----------
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    format : GlyphFormat
+      Passed on as its number.
+
+    transform : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    color : Optional[QColor]
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own. May be left out, as in Qt: a new 'QColor()' is then passed on.
+
+    Returns
+    -------
+
+    Optional[QFontEngineGlyphCache]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QFontEngineGlyphCache *QFontEngine::glyphCache(const void *key,
+    #      GlyphFormat format, const QTransform &transform, const QColor
+    #      &color) const
+    if color is None:
+      from . import QColor
+      color = QColor()
+    key = self._memoryOf(key, None, False)
+    address = self.uglySide.call(
+        'ritual_ZNK11QFontEngine10glyphCacheEPKvNS_11GlyphFormatERK10QTrans'
+        'formRK6QColor',
+        key[0], format.value, self._valueOf(transform), self._valueOf(color),
+    )
+    from . import QFontEngineGlyphCache
+    return QFontEngineGlyphCache._cuteAt(address)
 
   def hasUnreliableGlyphOutline(self) -> bool:
     """
@@ -3594,6 +4029,40 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       raise TypeException('m_hasHinting', value, int)
     #  writes the data member int QFontEngine::m_hasHinting
     self.uglySide.call('ritual_set_11QFontEngine12m_hasHinting', value)
+
+  @overload(object, QFontEngineGlyphCache)
+  @overload(object, NoneType)
+  def setGlyphCache(
+      self,
+      key: object,
+      data: Optional[QFontEngineGlyphCache],
+  ) -> None:
+    """
+    Calls Qt's 'void QFontEngine::setGlyphCache(const void *key,
+    QFontEngineGlyphCache *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#setGlyphCache
+
+    Parameters
+    ----------
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    data : Optional[QFontEngineGlyphCache]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QFontEngine::setGlyphCache(const void *key, QFontEngineGlyphCache
+    #      *data)
+    key = self._memoryOf(key, None, False)
+    self.uglySide.call(
+        'ritual_ZN11QFontEngine13setGlyphCacheEPKvP21QFontEngineGlyphCache',
+        key[0], self._addressOf(data),
+    )
 
   @overload(HintStyle)
   def setDefaultHintStyle(self, style: HintStyle) -> None:
@@ -4611,6 +5080,26 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     )
     return given, nPoints.value
 
+  @overload(object)
+  def clearGlyphCache(self, key: object) -> None:
+    """
+    Calls Qt's 'void QFontEngine::clearGlyphCache(const void *key)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#clearGlyphCache
+
+    Parameters
+    ----------
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QFontEngine::clearGlyphCache(const void *key)
+    key = self._memoryOf(key, None, False)
+    self.uglySide.call('ritual_ZN11QFontEngine15clearGlyphCacheEPKv', key[0])
+
   @overload(QFixed)
   def loadKerningPairs(self, scalingFactor: QFixed) -> None:
     """
@@ -4703,30 +5192,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual)
 
   @staticmethod
-  def clearGlyphCache(*__, **_) -> Never:
-    """
-    Qt's 'void QFontEngine::clearGlyphCache(const void *key)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.clearGlyphCache' has no cute function yet. Qt's 'void "
-        "QFontEngine::clearGlyphCache(const void *key)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def getCMap(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QFontEngine::getCMap(const uchar *table, uint
-    tableSize, bool *isSymbolFont, int *cmapSize)': gives 'unsigned char',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.getCMap' has no cute function yet. Qt's 'const uchar "
-        "*QFontEngine::getCMap(const uchar *table, uint tableSize, bool "
-        "*isSymbolFont, int *cmapSize)': gives 'unsigned char', which has "
-        "no cute class yet.")
-
-  @staticmethod
   def getGlyphPositions(*__, **_) -> Never:
     """
     Qt's 'void QFontEngine::getGlyphPositions(const QGlyphLayout &glyphs,
@@ -4742,63 +5207,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         "QVarLengthArray<glyph_t> &glyphs_out, QVarLengthArray<QFixedPoint> "
         "&positions)': names 'QVarLengthArray<glyph_t>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def glyphCache(*__, **_) -> Never:
-    """
-    Qt's 'QFontEngineGlyphCache *QFontEngine::glyphCache(const void *key,
-    GlyphFormat format, const QTransform &transform, const QColor &color)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.glyphCache' has no cute function yet. Qt's "
-        "'QFontEngineGlyphCache *QFontEngine::glyphCache(const void *key, "
-        "GlyphFormat format, const QTransform &transform, const QColor "
-        "&color) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QFontEngine::handle() const': gives 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.handle' has no cute function yet. Qt's 'Qt::HANDLE "
-        "QFontEngine::handle() const': gives 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def harfbuzzFace(*__, **_) -> Never:
-    """
-    Qt's 'void *QFontEngine::harfbuzzFace() const': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.harfbuzzFace' has no cute function yet. Qt's 'void "
-        "*QFontEngine::harfbuzzFace() const': gives 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def harfbuzzFont(*__, **_) -> Never:
-    """
-    Qt's 'void *QFontEngine::harfbuzzFont() const': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.harfbuzzFont' has no cute function yet. Qt's 'void "
-        "*QFontEngine::harfbuzzFont() const': gives 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def setGlyphCache(*__, **_) -> Never:
-    """
-    Qt's 'void QFontEngine::setGlyphCache(const void *key,
-    QFontEngineGlyphCache *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.setGlyphCache' has no cute function yet. Qt's 'void "
-        "QFontEngine::setGlyphCache(const void *key, QFontEngineGlyphCache "
-        "*data)': names 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QFontEngine *>': the list of QFontEngine, which

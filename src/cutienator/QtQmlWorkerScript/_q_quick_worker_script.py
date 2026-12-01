@@ -150,6 +150,9 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWorkerScript'
+  #  The signals Qt declares in QQuickWorkerScript, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('sourceChanged', 'readyChanged', 'message')
 
   #  Qt's QQuickWorkerScript is built on more than one class. The part of a
   #  C++ QQuickWorkerScript that belongs to a class after the first begins

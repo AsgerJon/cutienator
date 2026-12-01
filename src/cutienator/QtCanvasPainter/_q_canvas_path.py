@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF
   from ..QtGui import QPainterPath, QTransform
@@ -44,14 +45,15 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPath that has a ritual and that Python can
-  call so far, 29 names in all: 'swap', 'closePath', 'moveTo', 'lineTo',
+  call so far, 30 names in all: 'swap', 'closePath', 'moveTo', 'lineTo',
   'bezierCurveTo', 'quadraticCurveTo', 'arcTo', 'arc', 'rect', 'roundRect',
   'ellipse', 'circle', 'setPathWinding', 'beginSolidSubPath',
   'beginHoleSubPath', 'addPath', 'isEmpty', 'clear', 'squeeze',
   'commandsSize', 'commandsDataSize', 'commandsCapacity',
   'commandsDataCapacity', 'reserve', 'currentPosition', 'positionAt',
-  'sliced', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'sliced', '__eq__', '__ne__', 'd_func'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QCanvasPath that Python can
+  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,12 +68,10 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QCanvasPath::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'QCanvasPathPrivate *QCanvasPath::d_func()': gives
-    'QCanvasPathPrivate', which has no cute class yet.
-  - Qt's 'const QCanvasPathPrivate *QCanvasPath::d_func() const': gives
-    'QCanvasPathPrivate', which has no cute class yet.
-  - Qt's 'reads the data member QCanvasPathPrivate * QCanvasPath::d_ptr':
-    gives 'QCanvasPathPrivate', which has no cute class yet.
+  - Qt's 'const QCanvasPathPrivate *QCanvasPath::d_func() const': takes in
+    Python what 'QCanvasPathPrivate *QCanvasPath::d_func()' takes.
+  - Qt's 'writes the data member QCanvasPathPrivate * QCanvasPath::d_ptr': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -85,9 +85,6 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasPath back gives a copy the ritual made for
     Python, in a new cute QCanvasPath.
-  - Each name of Qt's QCanvasPath that has no cute function yet, 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,12 +108,26 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasPath, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QCanvasPathPrivate * QCanvasPath::d_ptr'.
+    """
+    #  reads the data member QCanvasPathPrivate * QCanvasPath::d_ptr
+    return self.uglySide.call('ritual_get_11QCanvasPath5d_ptr')
 
   def isEmpty(self) -> bool:
     """
@@ -1383,17 +1394,18 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QCanvasPath7reserveExx', commandsSize, commandsDataSize,
     )
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QCanvasPathPrivate *QCanvasPath::d_func()': gives
-      'QCanvasPathPrivate', which has no cute class yet.
-    - Qt's 'const QCanvasPathPrivate *QCanvasPath::d_func() const': gives
-      'QCanvasPathPrivate', which has no cute class yet.
+    Calls Qt's 'QCanvasPathPrivate *QCanvasPath::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvaspath.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QCanvasPathPrivate *', as a number; None
+      when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QCanvasPath.d_func' has no cute function yet. Qt's "
-        "'QCanvasPathPrivate *QCanvasPath::d_func()': gives "
-        "'QCanvasPathPrivate', which has no cute class yet. Qt's 'const "
-        "QCanvasPathPrivate *QCanvasPath::d_func() const': gives "
-        "'QCanvasPathPrivate', which has no cute class yet.")
+    #  QCanvasPathPrivate *QCanvasPath::d_func()
+    return self.uglySide.call('ritual_ZN11QCanvasPath6d_funcEv')

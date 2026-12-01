@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlModels/6.12.0/QtQmlModels/private/qqmllistmodel_p_p.h, Qt 6.12.0.
-//  Changes made here are lost.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused. Kept as it is when the generator runs again.
 #include <QtQmlModels/qtqmlmodelsglobal.h>
 #include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_list_model)
@@ -273,6 +277,94 @@ QV4::OwnPropertyKeyIterator *ritual_ZN3QV411ModelObject22virtualOwnPropertyKeysE
     const QV4::Object *m,
     QV4::Value *target) {
   return QV4::ModelObject::virtualOwnPropertyKeys(m, target);
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 45, as local:qqmllistmodel.cpp:isMemoryUsed
+template <typename T>
+static bool isMemoryUsed(const char *mem)
+{
+    for (size_t i=0 ; i < sizeof(T) ; ++i) {
+        if (mem[i] != 0)
+            return true;
+    }
+
+    return false;
+}
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 255, as _ZNK10ListLayout15getExistingRoleEPN3QV46StringE
+inline const ListLayout::Role *ListLayout::getExistingRole(QV4::String *key) const
+{
+    Role *r = nullptr;
+    QStringHash<Role *>::Node *node = roleHash.findNode(key);
+    if (node)
+        r = node->value;
+    return r;
+}
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 1687, as _ZN3QV411ModelObject10virtualGetEPKNS_7ManagedENS_11PropertyKeyEPKNS_5ValueEPb
+namespace QV4 {
+inline ReturnedValue ModelObject::virtualGet(const Managed *m, PropertyKey id, const Value *receiver, bool *hasProperty)
+{
+    if (!id.isString())
+        return QObjectWrapper::virtualGet(m, id, receiver, hasProperty);
+
+    const ModelObject *that = static_cast<const ModelObject*>(m);
+    Scope scope(that);
+    ScopedString name(scope, id.asStringOrSymbol());
+    QQmlListModel *model = that->d()->m_model;
+    if (!model)
+        return QObjectWrapper::virtualGet(m, id, receiver, hasProperty);
+
+    const ListLayout::Role *role = model->listModel()->getExistingRole(name);
+    if (!role)
+        return QObjectWrapper::virtualGet(m, id, receiver, hasProperty);
+    if (hasProperty)
+        *hasProperty = true;
+
+    if (QQmlEngine *qmlEngine = that->engine()->qmlEngine()) {
+        QQmlEnginePrivate *ep = QQmlEnginePrivate::get(qmlEngine);
+        if (ep && ep->propertyCapture)
+            ep->propertyCapture->captureProperty(that->object(), -1, role->index, /*doNotify=*/ false);
+    }
+
+    const int elementIndex = that->d()->elementIndex();
+    QVariant value = model->data(elementIndex, role->index);
+    return that->engine()->fromVariant(value);
+}
+}  // namespace QV4
+
+//  -----------------------------------------------------------------------
+
+//  ReturnedValue QV4::ModelObject::virtualGet(const Managed *m, PropertyKey
+//      id, const Value *receiver, bool *hasProperty)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV411ModelObject10virtualGetEPKNS_7ManagedENS_11PropertyKeyEPKNS_5ValueEPb(
+    const QV4::Managed *m,
+    const QV4::PropertyKey *id,
+    const QV4::Value *receiver,
+    bool *hasProperty) {
+  return QV4::ModelObject::virtualGet(m, *id, receiver, hasProperty);
 }
 
 #endif  // QT_CONFIG(qml_list_model)

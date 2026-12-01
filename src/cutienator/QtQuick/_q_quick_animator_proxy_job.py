@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtQml import QAbstractAnimationJob
@@ -60,8 +61,8 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   'windowChanged', 'sceneGraphInitialized', 'syncBackCurrentValues',
   'readyToAnimate', 'setWindow', 'findAnimationContext'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickAnimatorProxyJob that Python can read are attributes, 1 in all:
-  'm_duration'; see the section 'NAMESPACE'.
+  QQuickAnimatorProxyJob that Python can read are attributes, 2 in all:
+  'm_duration', 'm_internalState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +76,6 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   - Qt's 'const QSharedPointer<QAbstractAnimationJob>
     &QQuickAnimatorProxyJob::job() const': gives
     'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-  - Qt's 'reads the data member InternalState
-    QQuickAnimatorProxyJob::m_internalState': gives the enum
-    'QQuickAnimatorProxyJob::InternalState', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -103,6 +100,20 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     'job', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickAnimatorProxyJob, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class InternalState(CuteNum):
+    """
+    The enum 'QQuickAnimatorProxyJob::InternalState' of Qt, with the 4 names
+    Qt gives in it.
+    """
+
+    State_Starting = Kee[int](0)
+    State_Running = Kee[int](1)
+    State_Paused = Kee[int](2)
+    State_Stopped = Kee[int](3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +233,7 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_duration = Field()
+  m_internalState = Field()
 
   #  Virtual Variables
 
@@ -238,6 +250,18 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     return self.uglySide.call(
         'ritual_get_22QQuickAnimatorProxyJob10m_duration',
     )
+
+  @m_internalState.GET
+  def _getM_internalState(self) -> InternalState:
+    """
+    Reads Qt's data member 'QQuickAnimatorProxyJob::InternalState
+    QQuickAnimatorProxyJob::m_internalState'.
+    """
+    #  reads the data member InternalState
+    #      QQuickAnimatorProxyJob::m_internalState
+    return QQuickAnimatorProxyJob.InternalState(self.uglySide.call(
+        'ritual_get_22QQuickAnimatorProxyJob15m_internalState',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -289,6 +313,22 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     #  writes the data member int QQuickAnimatorProxyJob::m_duration
     self.uglySide.call(
         'ritual_set_22QQuickAnimatorProxyJob10m_duration', value,
+    )
+
+  @m_internalState.SET
+  def _setM_internalState(self, value: InternalState) -> None:
+    """
+    Writes Qt's data member 'QQuickAnimatorProxyJob::InternalState
+    QQuickAnimatorProxyJob::m_internalState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickAnimatorProxyJob.InternalState):
+      raise TypeException(
+          'm_internalState', value, QQuickAnimatorProxyJob.InternalState)
+    #  writes the data member InternalState
+    #      QQuickAnimatorProxyJob::m_internalState
+    self.uglySide.call(
+        'ritual_set_22QQuickAnimatorProxyJob15m_internalState', value.value,
     )
 
   @overload(QQuickWindow)

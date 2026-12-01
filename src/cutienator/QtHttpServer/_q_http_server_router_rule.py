@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QtPrivate
 from . import QHttpServerRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -27,6 +28,7 @@ else:
   #  see 'WAIT'.
   QHttpServerResponder = WAIT['QHttpServerResponder']
   QHttpServerRouterRulePrivate = WAIT['QHttpServerRouterRulePrivate']
+  QObject = WAIT['QObject']
   QRegularExpressionMatch = WAIT['QRegularExpressionMatch']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,7 +46,7 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHttpServerRouterRule that has a ritual and that
   Python can call so far, 5 names in all: 'd_func', 'contextObject', 'exec',
-  'hasValidMethods', 'matches'. It can be made from Python, in 1 way; see
+  'hasValidMethods', 'matches'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -53,10 +55,6 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QHttpServerRouterRulePrivate *QHttpServerRouterRule::d_func()
     const': takes in Python what 'QHttpServerRouterRulePrivate
     *QHttpServerRouterRule::d_func()' takes.
-  - Qt's 'QHttpServerRouterRule::QHttpServerRouterRule(const QString
-    &pathPattern, const QHttpServerRequest::Methods methods, const QObject
-    *context, QtPrivate::QSlotObjectBase *slotObjRaw)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
   - Qt's 'QHttpServerRouterRule::~QHttpServerRouterRule()': the destructor:
     Python never removes a C++ QHttpServerRouterRule.
   - Qt's 'bool
@@ -253,6 +251,60 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      str, QHttpServerRequest.Methods, QObject,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(str, QHttpServerRequest.Methods, QObject, NoneType)
+  @overload(
+      str, QHttpServerRequest.Methods, NoneType,
+      WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(str, QHttpServerRequest.Methods, NoneType, NoneType)
+  def __init__(
+      self,
+      pathPattern: str,
+      methods: QHttpServerRequest.Methods,
+      context: Optional[QObject],
+      slotObjRaw: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerRouterRule::QHttpServerRouterRule(const QString &pathPattern,
+    const QHttpServerRequest::Methods methods, const QObject *context,
+    QtPrivate::QSlotObjectBase *slotObjRaw)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrouterrule.html#QHttpServerRouterRule
+
+    Parameters
+    ----------
+
+    pathPattern : str
+      Passed on as it is: a QString is made of it for the call.
+
+    methods : QHttpServerRequest.Methods
+      Passed on as its number.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotObjRaw : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QHttpServerRouterRule::QHttpServerRouterRule(const QString
+    #      &pathPattern, const QHttpServerRequest::Methods methods, const
+    #      QObject *context, QtPrivate::QSlotObjectBase *slotObjRaw)
+    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.call(
+        'ritual_ZN21QHttpServerRouterRuleC1ERK7QString6QFlagsIN18QHttpServe'
+        'rRequest6MethodEEPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        pathPattern, methods.value, self._addressOf(context, 'QObject'),
+        self._addressOf(slotObjRaw, 'QtPrivate::QSlotObjectBase'),
+    ))
 
   @overload(QHttpServerRouterRulePrivate)
   @overload(NoneType)

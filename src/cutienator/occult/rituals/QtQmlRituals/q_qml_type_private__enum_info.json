@@ -1,0 +1,38 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qqmltype_p_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QQmlTypePrivate8EnumInfoC1Ev": ["address"],
+    "ritual_get_15QQmlTypePrivate8EnumInfo4path": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate8EnumInfo4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate8EnumInfo14metaObjectName": [
+      "text", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate8EnumInfo14metaObjectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlTypePrivate8EnumInfo8enumName": ["text", "address"],
+    "ritual_set_15QQmlTypePrivate8EnumInfo8enumName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlTypePrivate8EnumInfo7enumKey": ["text", "address"],
+    "ritual_set_15QQmlTypePrivate8EnumInfo7enumKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlTypePrivate8EnumInfo13metaEnumScope": [
+      "text", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate8EnumInfo13metaEnumScope": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlTypePrivate8EnumInfo6scoped": ["bool", "address"],
+    "ritual_set_15QQmlTypePrivate8EnumInfo6scoped": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

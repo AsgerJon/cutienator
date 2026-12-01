@@ -22,7 +22,7 @@ from ..cute import WAIT
 from . import Qt, QList, QSettingsPrivate, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QConfFile, QVariant
 else:
@@ -45,25 +45,23 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
   -----------
 
   Every function of Qt's QConfFileSettingsPrivate that has a ritual and that
-  Python can call so far, 10 names in all: 'remove', 'set', 'children',
-  'clear', 'sync', 'flush', 'isWritable', 'fileName', 'getConfFiles',
-  'initAccess'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QConfFileSettingsPrivate that Python can read are attributes, 4 in all:
-  'confFiles', 'extension', 'caseSensitivity', 'nextPosition'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 11 names in all: 'remove', 'set', 'get',
+  'children', 'clear', 'sync', 'flush', 'isWritable', 'fileName',
+  'getConfFiles', 'initAccess'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QConfFileSettingsPrivate that Python can read are attributes, 6 in
+  all: 'confFiles', 'readFunc', 'writeFunc', 'extension', 'caseSensitivity',
+  'nextPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::optional<QVariant> QConfFileSettingsPrivate::get(const QString
-    &key) const': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QSettings::ReadFunc
-    QConfFileSettingsPrivate::readFunc': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member QSettings::WriteFunc
-    QConfFileSettingsPrivate::writeFunc': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member QSettings::ReadFunc
+    QConfFileSettingsPrivate::readFunc': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QSettings::WriteFunc
+    QConfFileSettingsPrivate::writeFunc': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -130,6 +128,8 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   confFiles = Field()
+  readFunc = Field()
+  writeFunc = Field()
   extension = Field()
   caseSensitivity = Field()
   nextPosition = Field()
@@ -155,6 +155,30 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
     )
     from . import QConfFile
     return QList[QConfFile]._cuteInside(address, self)
+
+  @readFunc.GET
+  def _getReadFunc(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSettings::ReadFunc
+    QConfFileSettingsPrivate::readFunc'.
+    """
+    #  reads the data member QSettings::ReadFunc
+    #      QConfFileSettingsPrivate::readFunc
+    return self.uglySide.call(
+        'ritual_get_24QConfFileSettingsPrivate8readFunc',
+    )
+
+  @writeFunc.GET
+  def _getWriteFunc(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSettings::WriteFunc
+    QConfFileSettingsPrivate::writeFunc'.
+    """
+    #  reads the data member QSettings::WriteFunc
+    #      QConfFileSettingsPrivate::writeFunc
+    return self.uglySide.call(
+        'ritual_get_24QConfFileSettingsPrivate9writeFunc',
+    )
 
   @extension.GET
   def _getExtension(self) -> str:
@@ -188,6 +212,37 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
     return self.uglySide.call(
         'ritual_get_24QConfFileSettingsPrivate12nextPosition',
     )
+
+  @overload(str)
+  def get(self, key: str) -> Optional[QVariant]:
+    """
+    Calls Qt's 'std::optional<QVariant> QConfFileSettingsPrivate::get(const
+    QString &key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qconffilesettingsprivate.html#get
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QVariant]
+      A new cute QVariant around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QVariant> QConfFileSettingsPrivate::get(const QString
+    #      &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QConfFileSettingsPrivate3getERK7QString', key,
+    )
+    if address is None:
+      return None
+    from . import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(str, QSettingsPrivate.ChildSpec)
   def children(
@@ -366,8 +421,8 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
       'QConfFileSettingsPrivate::QConfFileSettingsPrivate(QSettings::Format
       format, QSettings::Scope scope, const QString &organization, const
       QString &application)': Qt's library has no name for it, and its code
-      in Qt's source does not compile apart from its file: unknown type name
-      'Path'.
+      in Qt's source does not compile apart from its file: use of undeclared
+      identifier 'getPath'.
     - Qt's 'QConfFileSettingsPrivate::QConfFileSettingsPrivate(const QString
       &fileName, QSettings::Format format)': leans on
       'QSettingsPrivate::iniUnescapedStringList(QByteArrayView, QString&,
@@ -379,8 +434,8 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
         "'QConfFileSettingsPrivate::QConfFileSettingsPrivate(QSettings::Form"
         "at format, QSettings::Scope scope, const QString &organization, "
         "const QString &application)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'Path'. Qt's "
+        "its code in Qt's source does not compile apart from its file: use "
+        "of undeclared identifier 'getPath'. Qt's "
         "'QConfFileSettingsPrivate::QConfFileSettingsPrivate(const QString "
         "&fileName, QSettings::Format format)': leans on "
         "'QSettingsPrivate::iniUnescapedStringList(QByteArrayView, "

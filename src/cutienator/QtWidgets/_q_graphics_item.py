@@ -19,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent, QPointF, QRectF, QSize, QVariant
   from ..QtGui import QCursor, QFocusEvent, QInputMethodEvent, QKeyEvent
@@ -73,31 +73,31 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsItem that has a ritual and that Python can
-  call so far, 164 names in all: 'scene', 'parentItem', 'topLevelItem',
+  call so far, 167 names in all: 'scene', 'parentItem', 'topLevelItem',
   'parentObject', 'parentWidget', 'topLevelWidget', 'window', 'panel',
   'setParentItem', 'childItems', 'isWidget', 'isWindow', 'isPanel',
   'toGraphicsObject', 'group', 'setGroup', 'flags', 'setFlag', 'setFlags',
   'cacheMode', 'setCacheMode', 'panelModality', 'setPanelModality',
-  'toolTip', 'setToolTip', 'cursor', 'setCursor', 'hasCursor', 'unsetCursor',
-  'isVisible', 'isVisibleTo', 'setVisible', 'hide', 'show', 'isEnabled',
-  'setEnabled', 'isSelected', 'setSelected', 'acceptDrops', 'setAcceptDrops',
-  'opacity', 'effectiveOpacity', 'setOpacity', 'graphicsEffect',
-  'setGraphicsEffect', 'acceptedMouseButtons', 'setAcceptedMouseButtons',
-  'acceptHoverEvents', 'setAcceptHoverEvents', 'acceptTouchEvents',
-  'setAcceptTouchEvents', 'filtersChildEvents', 'setFiltersChildEvents',
-  'handlesChildEvents', 'setHandlesChildEvents', 'isActive', 'setActive',
-  'hasFocus', 'setFocus', 'clearFocus', 'focusProxy', 'setFocusProxy',
-  'focusItem', 'focusScopeItem', 'grabMouse', 'ungrabMouse', 'grabKeyboard',
-  'ungrabKeyboard', 'pos', 'x', 'setX', 'y', 'setY', 'scenePos', 'setPos',
-  'moveBy', 'ensureVisible', 'transform', 'sceneTransform',
-  'deviceTransform', 'itemTransform', 'setTransform', 'resetTransform',
-  'setRotation', 'rotation', 'setScale', 'scale', 'transformations',
-  'setTransformations', 'transformOriginPoint', 'setTransformOriginPoint',
-  'advance', 'zValue', 'setZValue', 'stackBefore', 'boundingRect',
-  'childrenBoundingRect', 'sceneBoundingRect', 'shape', 'isClipped',
-  'clipPath', 'contains', 'collidesWithItem', 'collidesWithPath',
-  'collidingItems', 'isObscured', 'isObscuredBy', 'opaqueArea',
-  'boundingRegion', 'boundingRegionGranularity',
+  'isBlockedByModalPanel', 'toolTip', 'setToolTip', 'cursor', 'setCursor',
+  'hasCursor', 'unsetCursor', 'isVisible', 'isVisibleTo', 'setVisible',
+  'hide', 'show', 'isEnabled', 'setEnabled', 'isSelected', 'setSelected',
+  'acceptDrops', 'setAcceptDrops', 'opacity', 'effectiveOpacity',
+  'setOpacity', 'graphicsEffect', 'setGraphicsEffect',
+  'acceptedMouseButtons', 'setAcceptedMouseButtons', 'acceptHoverEvents',
+  'setAcceptHoverEvents', 'acceptTouchEvents', 'setAcceptTouchEvents',
+  'filtersChildEvents', 'setFiltersChildEvents', 'handlesChildEvents',
+  'setHandlesChildEvents', 'isActive', 'setActive', 'hasFocus', 'setFocus',
+  'clearFocus', 'focusProxy', 'setFocusProxy', 'focusItem', 'focusScopeItem',
+  'grabMouse', 'ungrabMouse', 'grabKeyboard', 'ungrabKeyboard', 'pos', 'x',
+  'setX', 'y', 'setY', 'scenePos', 'setPos', 'moveBy', 'ensureVisible',
+  'transform', 'sceneTransform', 'deviceTransform', 'itemTransform',
+  'setTransform', 'resetTransform', 'setRotation', 'rotation', 'setScale',
+  'scale', 'transformations', 'setTransformations', 'transformOriginPoint',
+  'setTransformOriginPoint', 'advance', 'zValue', 'setZValue', 'stackBefore',
+  'boundingRect', 'childrenBoundingRect', 'sceneBoundingRect', 'shape',
+  'isClipped', 'clipPath', 'contains', 'collidesWithItem',
+  'collidesWithPath', 'collidingItems', 'isObscured', 'isObscuredBy',
+  'opaqueArea', 'boundingRegion', 'boundingRegionGranularity',
   'setBoundingRegionGranularity', 'paint', 'update', 'scroll', 'mapToItem',
   'mapToParent', 'mapToScene', 'mapRectToItem', 'mapRectToParent',
   'mapRectToScene', 'mapFromItem', 'mapFromParent', 'mapFromScene',
@@ -110,9 +110,10 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   'focusOutEvent', 'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent',
   'keyPressEvent', 'keyReleaseEvent', 'mousePressEvent', 'mouseMoveEvent',
   'mouseReleaseEvent', 'mouseDoubleClickEvent', 'wheelEvent',
-  'inputMethodEvent', 'inputMethodQuery', 'itemChange', 'extension',
-  'addToIndex', 'removeFromIndex', 'prepareGeometryChange', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'inputMethodEvent', 'inputMethodQuery', 'itemChange', 'supportsExtension',
+  'setExtension', 'extension', 'addToIndex', 'removeFromIndex',
+  'prepareGeometryChange', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,14 +123,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QGraphicsObject *QGraphicsItem::toGraphicsObject() const':
     takes in Python what 'QGraphicsObject *QGraphicsItem::toGraphicsObject()'
     takes.
-  - Qt's 'bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem
-    **blockingPanel) const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QGraphicsItem::supportsExtension(Extension extension) const':
-    names the enum 'QGraphicsItem::Extension', whose class cannot be named
-    here.
-  - Qt's 'void QGraphicsItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
   - Qt's 'const QGraphicsItemPrivate *QGraphicsItem::d_func() const': takes
     in Python what 'QGraphicsItemPrivate *QGraphicsItem::d_func()' takes.
 
@@ -149,9 +142,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsItem.
-  - Each name of Qt's QGraphicsItem that has no cute function yet,
-    'isBlockedByModalPanel', 'setExtension', 'supportsExtension', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsItem, each a class in here as in
@@ -166,6 +156,14 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     NoCache = Kee[int](0)
     ItemCoordinateCache = Kee[int](1)
     DeviceCoordinateCache = Kee[int](2)
+
+  class Extension(CuteNum):
+    """
+    The enum 'QGraphicsItem::Extension' of Qt, with the 1 names Qt gives in
+    it.
+    """
+
+    UserExtension = Kee[int](2147483648)
 
   class GraphicsItemChange(CuteNum):
     """
@@ -263,19 +261,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsItem'
-
-  #  The functions Qt calls itself that QGraphicsItem is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'supportsExtension': (
-          'bool QGraphicsItem::supportsExtension(Extension) const',
-      ),
-      'setExtension': (
-          'void QGraphicsItem::setExtension(Extension, const QVariant &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QGraphicsItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -516,6 +501,21 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
            ('address', 'value', 'QtCore:QVariant'),
            (
                ('int', 'enum', 'QtWidgets:QGraphicsItem.GraphicsItemChange'),
+               ('address', 'value', 'QtCore:QVariant'),
+           )),
+      ),
+      'supportsExtension': (
+          ('_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE',
+           ('bool', 'number', ''),
+           (
+               ('int', 'enum', 'QtWidgets:QGraphicsItem.Extension'),
+           )),
+      ),
+      'setExtension': (
+          ('_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtWidgets:QGraphicsItem.Extension'),
                ('address', 'value', 'QtCore:QVariant'),
            )),
       ),
@@ -821,6 +821,35 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     return QGraphicsItem.PanelModality(self._callAs(
         'QGraphicsItem', 'ritual_ZNK13QGraphicsItem13panelModalityEv',
     ))
+
+  @overload()
+  @overload(object)
+  def isBlockedByModalPanel(self, blockingPanel: object = None) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem
+    **blockingPanel) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitem.html#isBlockedByModalPanel
+
+    Parameters
+    ----------
+
+    blockingPanel : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem
+    #      **blockingPanel) const
+    blockingPanel = self._memoryOf(blockingPanel, ctypes.c_void_p, True)
+    return self._callAs(
+        'QGraphicsItem',
+        'ritual_ZNK13QGraphicsItem21isBlockedByModalPanelEPPS_',
+        blockingPanel[0],
+    )
 
   def toolTip(self) -> str:
     """
@@ -3642,6 +3671,28 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(Extension)
+  def supportsExtension(self, extension: Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsItem::supportsExtension(Extension extension)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsItem::supportsExtension(Extension extension) const
+    ritual = 'ritual_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE')
+    return self._callAs('QGraphicsItem', ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -4432,6 +4483,36 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QGraphicsItem19setInputMethodHintsE6QFlagsIN2Qt15InputM'
         'ethodHintEE',
         hints.value,
+    )
+
+  @overload(Extension, QVariant)
+  def setExtension(self, extension: Extension, variant: QVariant) -> None:
+    """
+    Calls Qt's 'void QGraphicsItem::setExtension(Extension extension, const
+    QVariant &variant)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsItem::setExtension(Extension extension, const QVariant
+    #      &variant)
+    ritual = (
+        'ritual_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVar'
+          'iant')
+    self._callAs(
+        'QGraphicsItem', ritual, extension.value, self._valueOf(variant),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5617,44 +5698,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
     from . import QGraphicsItemPrivate
     return QGraphicsItemPrivate._cuteAt(address)
-
-  @staticmethod
-  def isBlockedByModalPanel(*__, **_) -> Never:
-    """
-    Qt's 'bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem
-    **blockingPanel) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItem.isBlockedByModalPanel' has no cute function yet. "
-        "Qt's 'bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem "
-        "**blockingPanel) const': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def setExtension(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItem.setExtension' has no cute function yet. Qt's 'void "
-        "QGraphicsItem::setExtension(Extension extension, const QVariant "
-        "&variant)': names the enum 'QGraphicsItem::Extension', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def supportsExtension(*__, **_) -> Never:
-    """
-    Qt's 'bool QGraphicsItem::supportsExtension(Extension extension) const':
-    names the enum 'QGraphicsItem::Extension', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItem.supportsExtension' has no cute function yet. Qt's "
-        "'bool QGraphicsItem::supportsExtension(Extension extension) "
-        "const': names the enum 'QGraphicsItem::Extension', whose class "
-        "cannot be named here.")
 
 
 #  Qt's 'QList<QGraphicsItem *>': the list of QGraphicsItem, which

@@ -49,10 +49,10 @@ class QQuickOverlayAttached(QObject):
   -----------
 
   Every function of Qt's QQuickOverlayAttached that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'overlay',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'overlay',
   'modal', 'setModal', 'modeless', 'setModeless', 'overlayChanged',
-  'modalChanged', 'modelessChanged', 'pressed', 'released'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'modalChanged', 'modelessChanged', 'pressed', 'released', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,11 +61,9 @@ class QQuickOverlayAttached(QObject):
     Qt's own inner workings.
   - Qt's 'int QQuickOverlayAttached::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickOverlayAttachedPrivate *QQuickOverlayAttached::d_func()':
-    gives 'QQuickOverlayAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickOverlayAttachedPrivate *QQuickOverlayAttached::d_func()
-    const': gives 'QQuickOverlayAttachedPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickOverlayAttachedPrivate
+    *QQuickOverlayAttached::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -142,6 +140,12 @@ class QQuickOverlayAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickOverlayAttached'
+  #  The signals Qt declares in QQuickOverlayAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'overlayChanged', 'modalChanged', 'modelessChanged', 'pressed',
+      'released',
+  )
 
   #  Fallback Variables
 
@@ -390,3 +394,20 @@ class QQuickOverlayAttached(QObject):
     """
     #  void QQuickOverlayAttached::released()
     self.uglySide.call('ritual_ZN21QQuickOverlayAttached8releasedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickOverlayAttachedPrivate
+    *QQuickOverlayAttached::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickoverlayattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickOverlayAttachedPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickOverlayAttachedPrivate *QQuickOverlayAttached::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickOverlayAttached6d_funcEv')

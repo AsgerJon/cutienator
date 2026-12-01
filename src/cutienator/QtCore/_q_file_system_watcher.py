@@ -130,6 +130,9 @@ class QFileSystemWatcher(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileSystemWatcher'
+  #  The signals Qt declares in QFileSystemWatcher, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('fileChanged', 'directoryChanged')
 
   #  What C++ makes a QFileSystemWatcher of, unasked, where a
   #  QFileSystemWatcher is taken: the one argument of each constructor Qt

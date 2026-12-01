@@ -1,0 +1,70 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermo",
+    "tionvectormap_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1Ev": ["address"],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData23prevModelViewProjection": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData23prevModelViewProjection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData17prevInstanceLocal": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData17prevInstanceLocal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData18prevInstanceGlobal": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData18prevInstanceGlobal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData27lastPrevBoneTextureDataSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData27lastPrevBoneTextureDataSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData31lastPrevInstanceTextureDataSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData31lastPrevInstanceTextureDataSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData34lastPrevMorphWeightTextureDataSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData34lastPrevMorphWeightTextureDataSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData37lastCurrentMorphWeightTextureDataSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData37lastCurrentMorphWeightTextureDataSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData8frameAge": [
+      "int", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData8frameAge": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData16visitedThisFrame": [
+      "bool", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData16visitedThisFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData12cachedResult": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData12cachedResult": [
+      "nothing", "address", "address"
+    ]
+  }
+}

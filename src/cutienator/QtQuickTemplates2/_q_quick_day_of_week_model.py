@@ -22,7 +22,8 @@ from ..QtCore import QAbstractListModel, QHash
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QByteArray, QLocale, QMetaObject, QModelIndex
+  from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,9 +43,10 @@ class QQuickDayOfWeekModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QQuickDayOfWeekModel that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'roleNames', 'data',
-  'rowCount', 'localeChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  Python can call so far, 8 names in all: 'metaObject', 'locale', 'dayAt',
+  'roleNames', 'data', 'rowCount', 'localeChanged', 'd_func'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,19 +55,17 @@ class QQuickDayOfWeekModel(QAbstractListModel):
     Qt's own inner workings.
   - Qt's 'int QQuickDayOfWeekModel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickDayOfWeekModelPrivate *QQuickDayOfWeekModel::d_func()': gives
-    'QQuickDayOfWeekModelPrivate', which has no cute class yet.
   - Qt's 'const QQuickDayOfWeekModelPrivate *QQuickDayOfWeekModel::d_func()
-    const': gives 'QQuickDayOfWeekModelPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickDayOfWeekModelPrivate
+    *QQuickDayOfWeekModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  9 of the 18 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickDayOfWeekModel; 1 leans on 'vtable for
-  QQuickDayOfWeekModel', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken.
+  7 of the 18 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
+  'QQuickDayOfWeekModel; 1 leans on 'vtable for QQuickDayOfWeekModel', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -82,7 +82,7 @@ class QQuickDayOfWeekModel(QAbstractListModel):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickDayOfWeekModel that has no cute function yet,
-    '__init__', 'dayAt', 'locale', 'setLocale', holds a function that raises
+    '__init__', 'setLocale', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -97,6 +97,9 @@ class QQuickDayOfWeekModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDayOfWeekModel'
+  #  The signals Qt declares in QQuickDayOfWeekModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('localeChanged',)
 
   #  Fallback Variables
 
@@ -130,6 +133,41 @@ class QQuickDayOfWeekModel(QAbstractListModel):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def locale(self) -> QLocale:
+    """
+    Calls Qt's 'QLocale QQuickDayOfWeekModel::locale() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdayofweekmodel.html#locale
+
+    Returns
+    -------
+
+    QLocale
+      A new cute QLocale around the copy Qt gave back. Python owns it.
+    """
+    #  QLocale QQuickDayOfWeekModel::locale() const
+    address = self.uglySide.call('ritual_ZNK20QQuickDayOfWeekModel6localeEv')
+    from ..QtCore import QLocale
+    return QLocale._cuteOwning(address)
+
+  @overload(int)
+  def dayAt(self, index: int) -> int:
+    """
+    Calls Qt's 'int QQuickDayOfWeekModel::dayAt(int index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdayofweekmodel.html#dayAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  int QQuickDayOfWeekModel::dayAt(int index) const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickDayOfWeekModel5dayAtEi', index,
+    )
 
   def roleNames(self) -> QHash[int, QByteArray]:
     """
@@ -272,47 +310,32 @@ class QQuickDayOfWeekModel(QAbstractListModel):
     #  void QQuickDayOfWeekModel::localeChanged()
     self.uglySide.call('ritual_ZN20QQuickDayOfWeekModel13localeChangedEv')
 
-  @staticmethod
-  def dayAt(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'int QQuickDayOfWeekModel::dayAt(int index) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickDayOfWeekModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickDayOfWeekModel.dayAt' has no cute function yet. Qt's 'int "
-        "QQuickDayOfWeekModel::dayAt(int index) const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickDayOfWeekModelPrivate'.")
+    Calls Qt's 'QQuickDayOfWeekModelPrivate *QQuickDayOfWeekModel::d_func()'.
 
-  @staticmethod
-  def locale(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qquickdayofweekmodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickDayOfWeekModelPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    Qt's 'QLocale QQuickDayOfWeekModel::locale() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const
-    QQuickDayOfWeekModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickDayOfWeekModel.locale' has no cute function yet. Qt's "
-        "'QLocale QQuickDayOfWeekModel::locale() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickDayOfWeekModelPrivate'.")
+    #  QQuickDayOfWeekModelPrivate *QQuickDayOfWeekModel::d_func()
+    return self.uglySide.call('ritual_ZN20QQuickDayOfWeekModel6d_funcEv')
 
   @staticmethod
   def setLocale(*__, **_) -> Never:
     """
-    Qt's 'void QQuickDayOfWeekModel::setLocale(const QLocale &locale)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickDayOfWeekModelPrivate'.
+    Qt's 'void QQuickDayOfWeekModel::setLocale(const QLocale &locale)': leans
+    on 'QQuickDayOfWeekModel::localeChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickDayOfWeekModel.setLocale' has no cute function yet. Qt's "
         "'void QQuickDayOfWeekModel::setLocale(const QLocale &locale)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuickDayOfWeekModelPrivate'.")
+        "leans on 'QQuickDayOfWeekModel::localeChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

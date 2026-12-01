@@ -139,6 +139,11 @@ class QQuickTableViewAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTableViewAttached'
+  #  The signals Qt declares in QQuickTableViewAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'viewChanged', 'pooled', 'reused', 'editDelegateChanged', 'commit',
+  )
 
   #  What C++ makes a QQuickTableViewAttached of, unasked, where a
   #  QQuickTableViewAttached is taken: the one argument of each constructor

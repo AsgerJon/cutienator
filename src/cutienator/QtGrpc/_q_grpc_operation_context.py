@@ -9,9 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QtGrpc
@@ -133,6 +134,174 @@ class QGrpcOperationContext(QObject):
     raises 'NotImplementedError', and its docstring says why.
   """
 
+  #  The classes Qt writes inside QGrpcOperationContext, each a class in here
+  #  as in C++.
+
+  class PrivateConstructor(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QGrpcOperationContext::PrivateConstructor: a plain
+    Python object standing in front of one C++
+    QGrpcOperationContext::PrivateConstructor.
+
+    C++ hands a QGrpcOperationContext::PrivateConstructor around as a copy,
+    so every C++ QGrpcOperationContext::PrivateConstructor behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QGrpcOperationContext::PrivateConstructor yet. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QGrpcOperationContext::PrivateConstructor::~PrivateConstructor()': the
+      destructor: Python removes its C++
+      QGrpcOperationContext::PrivateConstructor by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QGrpcOperationContext::PrivateConstructor is created at the
+      first use, not by 'QGrpcOperationContext::PrivateConstructor(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QGrpcOperationContext::PrivateConstructor back
+      gives a copy the ritual made for Python, in a new cute
+      QGrpcOperationContext::PrivateConstructor.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QGrpcOperationContext::PrivateConstructor'
+
+    #  Qt's '~QGrpcOperationContext::PrivateConstructor()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QGrpcOperationContext::PrivateConstructor behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN21QGrpcOperationContext18PrivateConstructorD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PrivateConstructor:
+      """
+      Gives a new QGrpcOperationContext::PrivateConstructor made by Qt's copy
+      constructor: a C++ QGrpcOperationContext::PrivateConstructor of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QGrpcOperationContext.PrivateConstructor(self)
+
+    def __deepcopy__(self, memo: dict) -> PrivateConstructor:
+      """As '__copy__': C++ copies a QGrpcOperationContext::PrivateConstructor whole."""
+      return QGrpcOperationContext.PrivateConstructor(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGrpcOperationContext::PrivateConstructor::PrivateConstructor()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgrpcoperationcontext-privateconstructor.html
+      """
+      #  QGrpcOperationContext::PrivateConstructor::PrivateConstructor()
+      self._noteCreation(
+          QGrpcOperationContext.PrivateConstructor, lambda: Rituals.call(
+              'ritual_ZN21QGrpcOperationContext18PrivateConstructorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGrpcOperationContext.PrivateConstructor,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGrpcOperationContext::PrivateConstructor::PrivateConstructor(const
+      QGrpcOperationContext::PrivateConstructor &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgrpcoperationcontext-privateconstructor.html
+
+      Parameters
+      ----------
+
+      other : QGrpcOperationContext.PrivateConstructor
+        Passed on as a value: Qt reads the C++
+        QGrpcOperationContext::PrivateConstructor, which stays Python's own.
+      """
+      #  QGrpcOperationContext::PrivateConstructor::PrivateConstructor(const
+      #      QGrpcOperationContext::PrivateConstructor &other)
+      self._noteCreation(
+          QGrpcOperationContext.PrivateConstructor, lambda: Rituals.call(
+              'ritual_ZN21QGrpcOperationContext18PrivateConstructorC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +356,13 @@ class QGrpcOperationContext(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcOperationContext'
+  #  The signals Qt declares in QGrpcOperationContext, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'finished', 'messageReceived', 'cancelRequested',
+      'writeMessageRequested', 'writesDoneRequested',
+      'serverInitialMetadataReceived',
+  )
 
   #  Fallback Variables
 

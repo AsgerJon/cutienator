@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQmlMo",
+    "dels/6.12.0/QtQmlModels/private/qqmltreemodeltotablemodel_p_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN25QQmlTreeModelToTableModel8TreeItemC1ERK11QModelIndexii": [
+      "address", "address", "int", "int"
+    ],
+    "ritual_ZNK25QQmlTreeModelToTableModel8TreeItemeqERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel8TreeItem5index": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel8TreeItem5index": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel8TreeItem5depth": [
+      "int", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel8TreeItem5depth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel8TreeItem8expanded": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel8TreeItem8expanded": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

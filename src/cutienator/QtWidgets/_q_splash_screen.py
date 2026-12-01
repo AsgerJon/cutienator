@@ -49,10 +49,10 @@ class QSplashScreen(QWidget):
   -----------
 
   Every function of Qt's QSplashScreen that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'setPixmap', 'pixmap',
+  call so far, 14 names in all: 'metaObject', 'tr', 'setPixmap', 'pixmap',
   'finish', 'repaint', 'message', 'showMessage', 'clearMessage',
-  'messageChanged', 'event', 'drawContents', 'mousePressEvent'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'messageChanged', 'event', 'drawContents', 'mousePressEvent', 'd_func'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,8 @@ class QSplashScreen(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplashScreen::~QSplashScreen()': the destructor: Python never
     removes a C++ QSplashScreen.
-  - Qt's 'QSplashScreenPrivate *QSplashScreen::d_func()': gives
-    'QSplashScreenPrivate', which has no cute class yet.
-  - Qt's 'const QSplashScreenPrivate *QSplashScreen::d_func() const': gives
-    'QSplashScreenPrivate', which has no cute class yet.
+  - Qt's 'const QSplashScreenPrivate *QSplashScreen::d_func() const': takes
+    in Python what 'QSplashScreenPrivate *QSplashScreen::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -143,6 +141,9 @@ class QSplashScreen(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSplashScreen'
+  #  The signals Qt declares in QSplashScreen, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('messageChanged',)
 
   #  What C++ makes a QSplashScreen of, unasked, where a QSplashScreen is
   #  taken: the one argument of each constructor Qt does not declare
@@ -523,3 +524,19 @@ class QSplashScreen(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QSplashScreen15mousePressEventEP11QMouseEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSplashScreenPrivate *QSplashScreen::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplashscreen.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSplashScreenPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSplashScreenPrivate *QSplashScreen::d_func()
+    return self.uglySide.call('ritual_ZN13QSplashScreen6d_funcEv')

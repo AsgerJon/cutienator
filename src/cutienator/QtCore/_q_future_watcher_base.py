@@ -151,6 +151,13 @@ class QFutureWatcherBase(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFutureWatcherBase'
+  #  The signals Qt declares in QFutureWatcherBase, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'started', 'finished', 'canceled', 'paused', 'suspending', 'suspended',
+      'resumed', 'resultReadyAt', 'resultsReadyAt', 'progressRangeChanged',
+      'progressValueChanged', 'progressTextChanged',
+  )
 
   #  The functions Qt calls itself that QFutureWatcherBase is the first to
   #  declare. A class of a program built on it can write one anew, and Qt

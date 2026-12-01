@@ -112,6 +112,9 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlPartsModel'
+  #  The signals Qt declares in QQmlPartsModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('filterGroupChanged',)
 
   #  Qt's QQmlPartsModel is built on more than one class. The part of a C++
   #  QQmlPartsModel that belongs to a class after the first begins somewhere

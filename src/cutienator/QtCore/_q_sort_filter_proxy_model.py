@@ -49,7 +49,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   -----------
 
   Every function of Qt's QSortFilterProxyModel that has a ritual and that
-  Python can call so far, 74 names in all: 'metaObject', 'tr',
+  Python can call so far, 75 names in all: 'metaObject', 'tr',
   'setSourceModel', 'mapToSource', 'mapFromSource', 'mapSelectionToSource',
   'mapSelectionFromSource', 'filterRegularExpression', 'filterKeyColumn',
   'setFilterKeyColumn', 'filterCaseSensitivity', 'setFilterCaseSensitivity',
@@ -71,8 +71,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   'dynamicSortFilterChanged', 'filterCaseSensitivityChanged',
   'sortCaseSensitivityChanged', 'sortLocaleAwareChanged', 'sortRoleChanged',
   'filterRoleChanged', 'recursiveFilteringEnabledChanged',
-  'autoAcceptChildRowsChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'autoAcceptChildRowsChanged', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,37 +84,46 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   - Qt's 'QSortFilterProxyModel::~QSortFilterProxyModel()': the destructor:
     Python never removes a C++ QSortFilterProxyModel.
   - Qt's 'QBindable<QRegularExpression>
-    QSortFilterProxyModel::bindableFilterRegularExpression()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableFilterRegularExpression()': gives a
+    binding of Qt's properties, 'QBindable<QRegularExpression>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<int> QSortFilterProxyModel::bindableFilterKeyColumn()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<Qt::CaseSensitivity>
-    QSortFilterProxyModel::bindableFilterCaseSensitivity()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableFilterCaseSensitivity()': gives a binding
+    of Qt's properties, 'QBindable<Qt::CaseSensitivity>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<Qt::CaseSensitivity>
-    QSortFilterProxyModel::bindableSortCaseSensitivity()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableSortCaseSensitivity()': gives a binding of
+    Qt's properties, 'QBindable<Qt::CaseSensitivity>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableIsSortLocaleAware()': gives a type Python
-    has no way to take yet.
+    QSortFilterProxyModel::bindableIsSortLocaleAware()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
   - Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableDynamicSortFilter()': gives a type Python
-    has no way to take yet.
+    QSortFilterProxyModel::bindableDynamicSortFilter()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
   - Qt's 'QBindable<int> QSortFilterProxyModel::bindableSortRole()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<int> QSortFilterProxyModel::bindableFilterRole()': gives
-    a type Python has no way to take yet.
+    a binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableRecursiveFilteringEnabled()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableRecursiveFilteringEnabled()': gives a
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableAutoAcceptChildRows()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()':
-    gives 'QSortFilterProxyModelPrivate', which has no cute class yet.
+    QSortFilterProxyModel::bindableAutoAcceptChildRows()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
   - Qt's 'const QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
-    const': gives 'QSortFilterProxyModelPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QSortFilterProxyModelPrivate
+    *QSortFilterProxyModel::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -230,6 +239,14 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSortFilterProxyModel'
+  #  The signals Qt declares in QSortFilterProxyModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'dynamicSortFilterChanged', 'filterCaseSensitivityChanged',
+      'sortCaseSensitivityChanged', 'sortLocaleAwareChanged',
+      'sortRoleChanged', 'filterRoleChanged',
+      'recursiveFilteringEnabledChanged', 'autoAcceptChildRowsChanged',
+  )
 
   #  A C++ QSortFilterProxyModel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -2306,128 +2323,174 @@ class QSortFilterProxyModel(QAbstractProxyModel):
         autoAcceptChildRows,
     )
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSortFilterProxyModelPrivate
+    *QSortFilterProxyModel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsortfilterproxymodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSortFilterProxyModelPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
+    return self.uglySide.call('ritual_ZN21QSortFilterProxyModel6d_funcEv')
+
   @staticmethod
   def bindableAutoAcceptChildRows(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableAutoAcceptChildRows()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableAutoAcceptChildRows()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableAutoAcceptChildRows' has no cute "
         "function yet. Qt's 'QBindable<bool> "
         "QSortFilterProxyModel::bindableAutoAcceptChildRows()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableDynamicSortFilter(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableDynamicSortFilter()': gives a type Python
-    has no way to take yet.
+    QSortFilterProxyModel::bindableDynamicSortFilter()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableDynamicSortFilter' has no cute "
         "function yet. Qt's 'QBindable<bool> "
-        "QSortFilterProxyModel::bindableDynamicSortFilter()': gives a type "
-        "Python has no way to take yet.")
+        "QSortFilterProxyModel::bindableDynamicSortFilter()': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableFilterCaseSensitivity(*__, **_) -> Never:
     """
     Qt's 'QBindable<Qt::CaseSensitivity>
-    QSortFilterProxyModel::bindableFilterCaseSensitivity()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableFilterCaseSensitivity()': gives a binding
+    of Qt's properties, 'QBindable<Qt::CaseSensitivity>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableFilterCaseSensitivity' has no cute "
         "function yet. Qt's 'QBindable<Qt::CaseSensitivity> "
         "QSortFilterProxyModel::bindableFilterCaseSensitivity()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<Qt::CaseSensitivity>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableFilterKeyColumn(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QSortFilterProxyModel::bindableFilterKeyColumn()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableFilterKeyColumn' has no cute "
         "function yet. Qt's 'QBindable<int> "
-        "QSortFilterProxyModel::bindableFilterKeyColumn()': gives a type "
-        "Python has no way to take yet.")
+        "QSortFilterProxyModel::bindableFilterKeyColumn()': gives a binding "
+        "of Qt's properties, 'QBindable<int>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableFilterRegularExpression(*__, **_) -> Never:
     """
     Qt's 'QBindable<QRegularExpression>
-    QSortFilterProxyModel::bindableFilterRegularExpression()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableFilterRegularExpression()': gives a
+    binding of Qt's properties, 'QBindable<QRegularExpression>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableFilterRegularExpression' has no "
         "cute function yet. Qt's 'QBindable<QRegularExpression> "
         "QSortFilterProxyModel::bindableFilterRegularExpression()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<QRegularExpression>', which "
+        "has no cute class: the property is read and written by its own "
+        "getter and setter.")
 
   @staticmethod
   def bindableFilterRole(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QSortFilterProxyModel::bindableFilterRole()': gives
-    a type Python has no way to take yet.
+    a binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableFilterRole' has no cute function "
         "yet. Qt's 'QBindable<int> "
-        "QSortFilterProxyModel::bindableFilterRole()': gives a type Python "
-        "has no way to take yet.")
+        "QSortFilterProxyModel::bindableFilterRole()': gives a binding of "
+        "Qt's properties, 'QBindable<int>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableIsSortLocaleAware(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableIsSortLocaleAware()': gives a type Python
-    has no way to take yet.
+    QSortFilterProxyModel::bindableIsSortLocaleAware()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableIsSortLocaleAware' has no cute "
         "function yet. Qt's 'QBindable<bool> "
-        "QSortFilterProxyModel::bindableIsSortLocaleAware()': gives a type "
-        "Python has no way to take yet.")
+        "QSortFilterProxyModel::bindableIsSortLocaleAware()': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableRecursiveFilteringEnabled(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool>
-    QSortFilterProxyModel::bindableRecursiveFilteringEnabled()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableRecursiveFilteringEnabled()': gives a
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableRecursiveFilteringEnabled' has no "
         "cute function yet. Qt's 'QBindable<bool> "
         "QSortFilterProxyModel::bindableRecursiveFilteringEnabled()': gives "
-        "a type Python has no way to take yet.")
+        "a binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableSortCaseSensitivity(*__, **_) -> Never:
     """
     Qt's 'QBindable<Qt::CaseSensitivity>
-    QSortFilterProxyModel::bindableSortCaseSensitivity()': gives a type
-    Python has no way to take yet.
+    QSortFilterProxyModel::bindableSortCaseSensitivity()': gives a binding of
+    Qt's properties, 'QBindable<Qt::CaseSensitivity>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableSortCaseSensitivity' has no cute "
         "function yet. Qt's 'QBindable<Qt::CaseSensitivity> "
         "QSortFilterProxyModel::bindableSortCaseSensitivity()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<Qt::CaseSensitivity>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableSortRole(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QSortFilterProxyModel::bindableSortRole()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.bindableSortRole' has no cute function yet. "
         "Qt's 'QBindable<int> QSortFilterProxyModel::bindableSortRole()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

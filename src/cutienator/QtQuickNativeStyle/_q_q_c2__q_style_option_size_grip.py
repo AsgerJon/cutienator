@@ -21,15 +21,20 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteNum
 from ..occult import Rituals
 from ..QtCore import Qt
+from . import QQC2
 
 
-class QStyleOptionSizeGrip(CuteMixin, metaclass=MetaCute):
+class QStyleOptionSizeGrip(QQC2.QStyleOptionComplex):
   """
   The cute side of Qt's QQC2::QStyleOptionSizeGrip: a plain Python object
   standing in front of one C++ QQC2::QStyleOptionSizeGrip.
+
+  It is built on the cute 'QQC2::QStyleOptionComplex', as Qt's
+  QQC2::QStyleOptionSizeGrip is built on Qt's QQC2::QStyleOptionComplex, and
+  has everything that class has.
 
   C++ hands a QQC2::QStyleOptionSizeGrip around as a copy, so every C++
   QQC2::QStyleOptionSizeGrip behind a cute one is Python's own: it is

@@ -10,6 +10,11 @@
       "address", "int", "int"
     ],
     "ritual_ZN4QQC210QTileRulesC1EN2Qt8TileRuleE": ["address", "int"],
-    "ritual_ZN4QQC210QTileRulesD1Ev": ["nothing", "address"]
+    "ritual_ZN4QQC210QTileRulesD1Ev": ["nothing", "address"],
+    "ritual_ZN4QQC210QTileRulesC1ERKS0_": ["address", "address"],
+    "ritual_get_4QQC210QTileRules10horizontal": ["int", "address"],
+    "ritual_set_4QQC210QTileRules10horizontal": ["nothing", "address", "int"],
+    "ritual_get_4QQC210QTileRules8vertical": ["int", "address"],
+    "ritual_set_4QQC210QTileRules8vertical": ["nothing", "address", "int"]
   }
 }

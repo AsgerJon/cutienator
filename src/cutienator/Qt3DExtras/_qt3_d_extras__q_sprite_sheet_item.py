@@ -133,6 +133,9 @@ class QSpriteSheetItem(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QSpriteSheetItem'
+  #  The signals Qt declares in Qt3DExtras::QSpriteSheetItem, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('xChanged', 'yChanged', 'widthChanged', 'heightChanged')
 
   #  Fallback Variables
 

@@ -134,6 +134,11 @@ class ProceduralMeshSubset(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ProceduralMeshSubset'
+  #  The signals Qt declares in ProceduralMeshSubset, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'offsetChanged', 'countChanged', 'nameChanged', 'isDirty',
+  )
 
   #  Fallback Variables
 

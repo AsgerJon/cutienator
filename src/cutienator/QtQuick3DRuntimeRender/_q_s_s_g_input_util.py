@@ -48,8 +48,8 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
     has no way to take yet.
   - Qt's 'QSharedPointer<QIODevice>
     QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool
-    inQuiet, QString *outPath, FileType *outFileType)': names
-    'QSSGInputUtil::FileType', which has no cute class yet.
+    inQuiet, QString *outPath, FileType *outFileType)': gives a type Python
+    has no way to take yet.
   - Qt's 'QSSGInputUtil::~QSSGInputUtil()': the destructor: Python removes
     its C++ QSSGInputUtil by it, and has no other use for it.
 
@@ -211,12 +211,12 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSharedPointer<QIODevice>
     QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool
-    inQuiet, QString *outPath, FileType *outFileType)': names
-    'QSSGInputUtil::FileType', which has no cute class yet.
+    inQuiet, QString *outPath, FileType *outFileType)': gives a type Python
+    has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGInputUtil.getStreamForTextureFile' has no cute function yet. "
         "Qt's 'QSharedPointer<QIODevice> "
         "QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool "
-        "inQuiet, QString *outPath, FileType *outFileType)': names "
-        "'QSSGInputUtil::FileType', which has no cute class yet.")
+        "inQuiet, QString *outPath, FileType *outFileType)': gives a type "
+        "Python has no way to take yet.")

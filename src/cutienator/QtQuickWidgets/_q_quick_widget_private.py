@@ -88,12 +88,9 @@ class QQuickWidgetPrivate(QWidgetPrivate):
   What has no ritual
   ------------------
 
-  9 of the 31 functions Qt declares: 5 leans on 'QQuickWidgetRenderControl; 2
-  leans on 'qAccessibleQuickWidgetFactory(QString const&, QObject*)', which
-  Qt's source does not mark for use from outside Qt and has no code for that
-  could be taken; 1 cannot be called and cannot be called through the
-  meta-object and cannot be copied; 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  9 of the 31 functions Qt declares: 8 leans on 'QQuickWidgetRenderControl; 1
+  cannot be called and cannot be called through the meta-object and cannot be
+  copied.
 
   What to expect
   --------------
@@ -1270,32 +1267,33 @@ class QQuickWidgetPrivate(QWidgetPrivate):
   @staticmethod
   def handleWindowChange(*__, **_) -> Never:
     """
-    Qt's 'void QQuickWidgetPrivate::handleWindowChange()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: unknown type name 'QQuickWidgetRenderControl'; did you mean
-    'QQuickRenderControl'?.
+    Qt's 'void QQuickWidgetPrivate::handleWindowChange()': leans on
+    'QQuickWidgetRenderControl::QQuickWidgetRenderControl(QQuickWidget*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWidgetPrivate.handleWindowChange' has no cute function yet. "
-        "Qt's 'void QQuickWidgetPrivate::handleWindowChange()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: unknown type name "
-        "'QQuickWidgetRenderControl'; did you mean 'QQuickRenderControl'?.")
+        "Qt's 'void QQuickWidgetPrivate::handleWindowChange()': leans on "
+        "'QQuickWidgetRenderControl::QQuickWidgetRenderControl(QQuickWidget*"
+        ")', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken.")
 
   @staticmethod
   def initOffscreenWindow(*__, **_) -> Never:
     """
     Qt's 'void QQuickWidgetPrivate::initOffscreenWindow()': leans on
-    'qAccessibleQuickWidgetFactory(QString const&, QObject*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    'QQuickWidgetRenderControl::QQuickWidgetRenderControl(QQuickWidget*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWidgetPrivate.initOffscreenWindow' has no cute function "
         "yet. Qt's 'void QQuickWidgetPrivate::initOffscreenWindow()': leans "
-        "on 'qAccessibleQuickWidgetFactory(QString const&, QObject*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "on "
+        "'QQuickWidgetRenderControl::QQuickWidgetRenderControl(QQuickWidget*"
+        ")', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken.")
 
   @staticmethod
   def initializeWithRhi(*__, **_) -> Never:

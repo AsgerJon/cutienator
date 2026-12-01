@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QByteArrayMatcher4DataC1Ev": ["address"],
+    "ritual_get_17QByteArrayMatcher4Data1p": ["address", "address"],
+    "ritual_set_17QByteArrayMatcher4Data1p": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QByteArrayMatcher4Data1l": ["long long", "address"],
+    "ritual_set_17QByteArrayMatcher4Data1l": [
+      "nothing", "address", "long long"
+    ]
+  }
+}

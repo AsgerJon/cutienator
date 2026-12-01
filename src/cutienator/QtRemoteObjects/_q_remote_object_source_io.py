@@ -75,7 +75,7 @@ class QRemoteObjectSourceIo(QObject):
   What has no ritual
   ------------------
 
-  12 of the 24 functions Qt declares: 6 leans on 'QRemoteObjectSourceIo; 3
+  12 of the 24 functions Qt declares: 5 leans on 'QRemoteObjectSourceIo; 4
   leans on 'QRemoteObjectPackets; 2 not a gap; 1 leans on 'LocalServerImpl.
 
   What to expect
@@ -110,6 +110,11 @@ class QRemoteObjectSourceIo(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectSourceIo'
+  #  The signals Qt declares in QRemoteObjectSourceIo, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'remoteObjectAdded', 'remoteObjectRemoved', 'serverRemoved',
+  )
 
   #  A C++ QRemoteObjectSourceIo Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -609,15 +614,16 @@ class QRemoteObjectSourceIo(QObject):
   def startListening(*__, **_) -> Never:
     """
     Qt's 'bool QRemoteObjectSourceIo::startListening()': leans on
-    'QRemoteObjectSourceIo::staticMetaObject', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    'QRemoteObjectPackets::CodecBase::send(QtROIoDeviceBase*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QRemoteObjectSourceIo.startListening' has no cute function yet. "
         "Qt's 'bool QRemoteObjectSourceIo::startListening()': leans on "
-        "'QRemoteObjectSourceIo::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QRemoteObjectPackets::CodecBase::send(QtROIoDeviceBase*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def unregisterSource(*__, **_) -> Never:

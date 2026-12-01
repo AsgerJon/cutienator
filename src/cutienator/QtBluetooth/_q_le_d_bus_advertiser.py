@@ -93,6 +93,9 @@ class QLeDBusAdvertiser(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLeDBusAdvertiser'
+  #  The signals Qt declares in QLeDBusAdvertiser, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('errorOccurred',)
 
   #  A C++ QLeDBusAdvertiser Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -333,16 +336,14 @@ class QLeDBusAdvertiser(QObject):
     """
     Qt's 'void QLeDBusAdvertiser::setAdvertisementDataForDBus()': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface'.
+    apart from its file: use of undeclared identifier 'QT_BT_BLUEZ'.
     """
     raise NotImplementedError(
         "'QLeDBusAdvertiser.setAdvertisementDataForDBus' has no cute "
         "function yet. Qt's 'void "
         "QLeDBusAdvertiser::setAdvertisementDataForDBus()': Qt's library "
         "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface'.")
+        "apart from its file: use of undeclared identifier 'QT_BT_BLUEZ'.")
 
   @staticmethod
   def setAdvertisingParamsForDBus(*__, **_) -> Never:

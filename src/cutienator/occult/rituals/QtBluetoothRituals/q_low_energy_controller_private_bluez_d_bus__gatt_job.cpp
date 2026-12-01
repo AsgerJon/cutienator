@@ -1,0 +1,88 @@
+//  Written by dev_tooling.RitualGenerator from the records of QtBluetooth/6.
+//  12.0/QtBluetooth/private/qlowenergycontroller_bluezdbus_p.h, Qt 6.12.0.
+//  Changes made here are lost.
+#include <QtBluetooth/qtbluetoothglobal.h>
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/QtBluetooth>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergycontroller_bluezdbus_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qbytearray.h>
+
+//  QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob()
+extern "C" Q_DECL_EXPORT
+QLowEnergyControllerPrivateBluezDBus::GattJob *ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev() {
+  return new QLowEnergyControllerPrivateBluezDBus::GattJob();
+}
+
+//  reads the data member JobFlags
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob5flags(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member JobFlags
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob5flags(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self,
+    int value) {
+  self->flags = QFlags<QLowEnergyControllerPrivateBluezDBus::GattJob::JobFlag>::fromInt(value);
+}
+
+//  reads the data member QLowEnergyHandle
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::handle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob6handle(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self) {
+  return self->handle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob6handle(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self,
+    QLowEnergyHandle value) {
+  self->handle = value;
+}
+
+//  reads the data member QByteArray
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::value
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob5value(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self) {
+  return &self->value;
+}
+
+//  writes the data member QByteArray
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob5value(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self,
+    const QByteArray *value) {
+  self->value = *value;
+}
+
+//  reads the data member QLowEnergyService::WriteMode
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::writeMode
+extern "C" Q_DECL_EXPORT
+QLowEnergyService::WriteMode ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeMode(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self) {
+  return self->writeMode;
+}
+
+//  writes the data member QLowEnergyService::WriteMode
+//      QLowEnergyControllerPrivateBluezDBus::GattJob::writeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeMode(
+    QLowEnergyControllerPrivateBluezDBus::GattJob *self,
+    QLowEnergyService::WriteMode value) {
+  self->writeMode = value;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

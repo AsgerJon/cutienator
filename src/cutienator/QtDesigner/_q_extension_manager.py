@@ -10,12 +10,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from . import QAbstractExtensionManager
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,9 +48,7 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   Every function of Qt's QExtensionManager that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'tr', 'registerExtensions',
   'unregisterExtensions', 'extension'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QExtensionManager that Python can
-  read are attributes, 1 in all: 'm_globalExtension'; see the section
-  'NAMESPACE'.
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +59,10 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QExtensionManager::~QExtensionManager()': the destructor: Python
     never removes a C++ QExtensionManager.
+  - Qt's 'reads the data member FactoryList
+    QExtensionManager::m_globalExtension': a list of
+    'QAbstractExtensionFactory', whose class has no rituals of that list, so
+    its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -159,33 +159,12 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QExtensionManager, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_globalExtension = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_globalExtension.GET
-  def _getM_globalExtension(self) -> QList[QAbstractExtensionFactory]:
-    """
-    Reads Qt's data member 'QExtensionManager::FactoryList
-    QExtensionManager::m_globalExtension' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QExtensionManager. It keeps this object alive while it is held.
-    """
-    #  reads the data member FactoryList QExtensionManager::m_globalExtension
-    address = self.uglySide.call(
-        'ritual_get_17QExtensionManager17m_globalExtension',
-    )
-    from . import QAbstractExtensionFactory
-    return QList[QAbstractExtensionFactory]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -251,29 +230,6 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_globalExtension.SET
-  def _setM_globalExtension(
-      self,
-      value: QList[QAbstractExtensionFactory],
-  ) -> None:
-    """
-    Writes Qt's data member 'QExtensionManager::FactoryList
-    QExtensionManager::m_globalExtension'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    from . import QAbstractExtensionFactory
-    if isinstance(value, (list, tuple)):
-      value = QList[QAbstractExtensionFactory](value)
-    if not isinstance(value, QList[QAbstractExtensionFactory]):
-      raise TypeException(
-          'm_globalExtension', value, QList[QAbstractExtensionFactory])
-    #  writes the data member FactoryList
-    #      QExtensionManager::m_globalExtension
-    self.uglySide.call(
-        'ritual_set_17QExtensionManager17m_globalExtension',
-        self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,6 +140,13 @@ class QQuickStackViewAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStackViewAttached'
+  #  The signals Qt declares in QQuickStackViewAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexChanged', 'viewChanged', 'statusChanged', 'activated',
+      'activating', 'deactivated', 'deactivating', 'removed',
+      'visibleChanged',
+  )
 
   #  A C++ QQuickStackViewAttached Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

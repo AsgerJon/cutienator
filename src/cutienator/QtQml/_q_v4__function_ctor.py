@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import WAIT
+from worktoy.keenum import Kee
+
+from ..cute import CuteNum, WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,6 +61,18 @@ class FunctionCtor(QV4.FunctionObject):
     'parse', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
+
+  #  The enums Qt writes inside QV4::FunctionCtor, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Type(CuteNum):
+    """
+    The enum 'QV4::FunctionCtor::Type' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    Type_Function = Kee[int](0)
+    Type_Generator = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -35,7 +35,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QLowEnergyCharacteristic = WAIT['QLowEnergyCharacteristic']
   QLowEnergyDescriptor = WAIT['QLowEnergyDescriptor']
 
 
@@ -657,6 +656,13 @@ class QLowEnergyServicePrivate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLowEnergyServicePrivate'
+  #  The signals Qt declares in QLowEnergyServicePrivate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'stateChanged', 'errorOccurred', 'characteristicChanged',
+      'characteristicRead', 'characteristicWritten', 'descriptorRead',
+      'descriptorWritten',
+  )
 
   #  A C++ QLowEnergyServicePrivate Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

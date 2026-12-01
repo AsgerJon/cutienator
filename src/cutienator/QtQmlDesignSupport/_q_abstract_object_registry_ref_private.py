@@ -19,7 +19,8 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,12 +52,13 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAbstractObjectRegistryRefPrivate that has a ritual
-  and that Python can call so far, 6 names in all: 'q_func',
+  and that Python can call so far, 12 names in all: 'q_func',
   'handleObjectAdded', 'handleObjectRemoved', 'key', 'handleInitialObjects',
-  'registry'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QAbstractObjectRegistryRefPrivate that Python can read are attributes, 2 in
-  all: 'm_key', 'm_data'; see the section 'NAMESPACE'.
+  'registry', 'dataAppend', 'dataCount', 'dataAt', 'dataClear',
+  'dataReplace', 'dataRemoveLast'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QAbstractObjectRegistryRefPrivate that Python can read are attributes,
+  2 in all: 'm_key', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,27 +67,6 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     *QAbstractObjectRegistryRefPrivate::q_func() const': takes in Python what
     'QAbstractObjectRegistryRef *QAbstractObjectRegistryRefPrivate::q_func()'
     takes.
-  - Qt's 'void
-    QAbstractObjectRegistryRefPrivate::dataAppend(QQmlListProperty<QObject>
-    *l, QObject *o)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QAbstractObjectRegistryRefPrivate::dataCount(QQmlListProperty<QObject>
-    *l)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject
-    *QAbstractObjectRegistryRefPrivate::dataAt(QQmlListProperty<QObject> *l,
-    qsizetype i)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-  - Qt's 'void
-    QAbstractObjectRegistryRefPrivate::dataClear(QQmlListProperty<QObject>
-    *l)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void
-    QAbstractObjectRegistryRefPrivate::dataReplace(QQmlListProperty<QObject>
-    *l, qsizetype i, QObject *o)': names 'QQmlListProperty<QObject>', which
-    has no cute class yet.
-  - Qt's 'void QAbstractObjectRegistryRefPrivate::dataRemoveLast(
-    QQmlListProperty<QObject> *l)': names 'QQmlListProperty<QObject>', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -106,14 +87,207 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QAbstractObjectRegistryRefPrivate.
   - Each name of Qt's QAbstractObjectRegistryRefPrivate that has no cute
-    function yet, '__init__', 'dataAppend', 'dataAt', 'dataClear',
-    'dataCount', 'dataRemoveLast', 'dataReplace', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def dataAppend(l: Optional[int], o: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractObjectRegistryRefPrivate::dataAppend(QQmlListProperty<QObject>
+    *l, QObject *o)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryrefprivate.html#dataAppend
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractObjectRegistryRefPrivate::dataAppend(
+    #      QQmlListProperty<QObject> *l, QObject *o)
+    Rituals.call(
+        'ritual_ZN33QAbstractObjectRegistryRefPrivate10dataAppendEP16QQmlLi'
+        'stPropertyI7QObjectEPS1_',
+        l, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def dataCount(l: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QAbstractObjectRegistryRefPrivate::dataCount(QQmlListProperty<QObject>
+    *l)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryrefprivate.html#dataCount
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QAbstractObjectRegistryRefPrivate::dataCount(
+    #      QQmlListProperty<QObject> *l)
+    return Rituals.call(
+        'ritual_ZN33QAbstractObjectRegistryRefPrivate9dataCountEP16QQmlList'
+        'PropertyI7QObjectE',
+        l,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def dataAt(l: Optional[int], i: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QAbstractObjectRegistryRefPrivate::dataAt(QQmlListProperty<QObject> *l,
+    qsizetype i)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryrefprivate.html#dataAt
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QAbstractObjectRegistryRefPrivate::dataAt(
+    #      QQmlListProperty<QObject> *l, qsizetype i)
+    address = Rituals.call(
+        'ritual_ZN33QAbstractObjectRegistryRefPrivate6dataAtEP16QQmlListPro'
+        'pertyI7QObjectEx',
+        l, i,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def dataClear(l: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractObjectRegistryRefPrivate::dataClear(QQmlListProperty<QObject>
+    *l)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryrefprivate.html#dataClear
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QAbstractObjectRegistryRefPrivate::dataClear(
+    #      QQmlListProperty<QObject> *l)
+    Rituals.call(
+        'ritual_ZN33QAbstractObjectRegistryRefPrivate9dataClearEP16QQmlList'
+        'PropertyI7QObjectE',
+        l,
+    )
+
+  @staticmethod
+  @overload(int, int, QObject)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QObject)
+  @overload(NoneType, int, NoneType)
+  def dataReplace(l: Optional[int], i: int, o: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractObjectRegistryRefPrivate::dataReplace(QQmlListProperty<QObject>
+    *l, qsizetype i, QObject *o)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryrefprivate.html#dataReplace
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    i : int
+      Passed on as it is.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractObjectRegistryRefPrivate::dataReplace(
+    #      QQmlListProperty<QObject> *l, qsizetype i, QObject *o)
+    Rituals.call(
+        'ritual_ZN33QAbstractObjectRegistryRefPrivate11dataReplaceEP16QQmlL'
+        'istPropertyI7QObjectExPS1_',
+        l, i, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def dataRemoveLast(l: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QAbstractObjectRegistryRefPrivate::dataRemoveLast(
+    QQmlListProperty<QObject> *l)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryrefprivate.html
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QAbstractObjectRegistryRefPrivate::dataRemoveLast(
+    #      QQmlListProperty<QObject> *l)
+    Rituals.call(
+        'ritual_ZN33QAbstractObjectRegistryRefPrivate14dataRemoveLastEP16QQ'
+        'mlListPropertyI7QObjectE',
+        l,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,90 +585,3 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
         'ritual_ZN33QAbstractObjectRegistryRefPrivate20handleInitialObjects'
         'Ev',
     )
-
-  @staticmethod
-  def dataAppend(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractObjectRegistryRefPrivate::dataAppend(QQmlListProperty<QObject>
-    *l, QObject *o)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRefPrivate.dataAppend' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractObjectRegistryRefPrivate::dataAppend(QQmlListProperty<QObj"
-        "ect> *l, QObject *o)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def dataAt(*__, **_) -> Never:
-    """
-    Qt's 'QObject
-    *QAbstractObjectRegistryRefPrivate::dataAt(QQmlListProperty<QObject> *l,
-    qsizetype i)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRefPrivate.dataAt' has no cute function "
-        "yet. Qt's 'QObject "
-        "*QAbstractObjectRegistryRefPrivate::dataAt(QQmlListProperty<QObject"
-        "> *l, qsizetype i)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def dataClear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractObjectRegistryRefPrivate::dataClear(QQmlListProperty<QObject>
-    *l)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRefPrivate.dataClear' has no cute function "
-        "yet. Qt's 'void "
-        "QAbstractObjectRegistryRefPrivate::dataClear(QQmlListProperty<QObje"
-        "ct> *l)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def dataCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QAbstractObjectRegistryRefPrivate::dataCount(QQmlListProperty<QObject>
-    *l)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRefPrivate.dataCount' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QAbstractObjectRegistryRefPrivate::dataCount(QQmlListProperty<QObje"
-        "ct> *l)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def dataRemoveLast(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractObjectRegistryRefPrivate::dataRemoveLast(
-    QQmlListProperty<QObject> *l)': names 'QQmlListProperty<QObject>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRefPrivate.dataRemoveLast' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractObjectRegistryRefPrivate::dataRemoveLast(QQmlListProperty<"
-        "QObject> *l)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def dataReplace(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractObjectRegistryRefPrivate::dataReplace(QQmlListProperty<QObject>
-    *l, qsizetype i, QObject *o)': names 'QQmlListProperty<QObject>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRefPrivate.dataReplace' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractObjectRegistryRefPrivate::dataReplace(QQmlListProperty<QOb"
-        "ject> *l, qsizetype i, QObject *o)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")

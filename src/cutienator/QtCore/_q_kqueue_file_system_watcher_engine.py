@@ -46,10 +46,11 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   -----------
 
   Every function of Qt's QKqueueFileSystemWatcherEngine that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr', 'create',
-  'readFromKqueue'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QKqueueFileSystemWatcherEngine that Python can read
-  are attributes, 1 in all: 'kqfd'; see the section 'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr', 'create',
+  'addPaths', 'removePaths', 'readFromKqueue'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's
+  QKqueueFileSystemWatcherEngine that Python can read are attributes, 1 in
+  all: 'kqfd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,12 +62,6 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   - Qt's 'QKqueueFileSystemWatcherEngine::~QKqueueFileSystemWatcherEngine()':
     the destructor: Python never removes a C++
     QKqueueFileSystemWatcherEngine.
-  - Qt's 'QStringList QKqueueFileSystemWatcherEngine::addPaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'QStringList QKqueueFileSystemWatcherEngine::removePaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -312,6 +307,102 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def addPaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QKqueueFileSystemWatcherEngine::addPaths(const
+    QStringList &paths, QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qkqueuefilesystemwatcherengine.html#addPaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QKqueueFileSystemWatcherEngine::addPaths(const QStringList
+    #      &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN30QKqueueFileSystemWatcherEngine8addPathsERK5QListI7QStri'
+        'ngEPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
+
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def removePaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QKqueueFileSystemWatcherEngine::removePaths(const
+    QStringList &paths, QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qkqueuefilesystemwatcherengine.html#removePaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QKqueueFileSystemWatcherEngine::removePaths(const
+    #      QStringList &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN30QKqueueFileSystemWatcherEngine11removePathsERK5QListI7Q'
+        'StringEPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
 
   def readFromKqueue(self) -> None:
     """

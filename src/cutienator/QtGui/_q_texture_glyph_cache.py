@@ -1113,23 +1113,25 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QFontEngine, int, list, QFixedPoint)
-  @overload(QFontEngine, int, list, NoneType)
-  @overload(NoneType, int, list, QFixedPoint)
-  @overload(NoneType, int, list, NoneType)
-  @overload(QFontEngine, int, list, QFixedPoint, QPainter.RenderHints)
-  @overload(QFontEngine, int, list, NoneType, QPainter.RenderHints)
-  @overload(NoneType, int, list, QFixedPoint, QPainter.RenderHints)
-  @overload(NoneType, int, list, NoneType, QPainter.RenderHints)
-  @overload(QFontEngine, int, list, QFixedPoint, QPainter.RenderHints, bool)
-  @overload(QFontEngine, int, list, NoneType, QPainter.RenderHints, bool)
-  @overload(NoneType, int, list, QFixedPoint, QPainter.RenderHints, bool)
-  @overload(NoneType, int, list, NoneType, QPainter.RenderHints, bool)
+  @overload(QFontEngine, int, object, QFixedPoint)
+  @overload(QFontEngine, int, object, NoneType)
+  @overload(NoneType, int, object, QFixedPoint)
+  @overload(NoneType, int, object, NoneType)
+  @overload(QFontEngine, int, object, QFixedPoint, QPainter.RenderHints)
+  @overload(QFontEngine, int, object, NoneType, QPainter.RenderHints)
+  @overload(NoneType, int, object, QFixedPoint, QPainter.RenderHints)
+  @overload(NoneType, int, object, NoneType, QPainter.RenderHints)
+  @overload(
+      QFontEngine, int, object, QFixedPoint, QPainter.RenderHints, bool,
+  )
+  @overload(QFontEngine, int, object, NoneType, QPainter.RenderHints, bool)
+  @overload(NoneType, int, object, QFixedPoint, QPainter.RenderHints, bool)
+  @overload(NoneType, int, object, NoneType, QPainter.RenderHints, bool)
   def populate(
       self,
       fontEngine: Optional[QFontEngine],
       numGlyphs: int,
-      glyphs: list,
+      glyphs: object,
       positions: Optional[QFixedPoint],
       renderHints: QPainter.RenderHints = QPainter.RenderHints(),
       includeGlyphCacheScale: bool = False,
@@ -1151,9 +1153,12 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     numGlyphs : int
       Passed on as it is.
 
-    glyphs : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     positions : Optional[QFixedPoint]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1169,11 +1174,11 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     #  bool QTextureGlyphCache::populate(QFontEngine *fontEngine, qsizetype
     #      numGlyphs, const glyph_t *glyphs, const QFixedPoint *positions,
     #      QPainter::RenderHints renderHints, bool includeGlyphCacheScale)
-    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    glyphs = self._memoryOf(glyphs, ctypes.c_uint, False)
     return self.uglySide.call(
         'ritual_ZN18QTextureGlyphCache8populateEP11QFontEnginexPKjPK11QFixe'
         'dPoint6QFlagsIN8QPainter10RenderHintEEb',
-        self._addressOf(fontEngine), numGlyphs, ctypes.addressof(glyphs),
+        self._addressOf(fontEngine), numGlyphs, glyphs[0],
         self._addressOf(positions), renderHints.value,
         includeGlyphCacheScale,
     )

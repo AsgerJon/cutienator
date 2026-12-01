@@ -56,12 +56,12 @@ class PromotionModel(QStandardItemModel):
   -----------
 
   Every function of Qt's qdesigner_internal::PromotionModel that has a ritual
-  and that Python can call so far, 5 names in all: 'metaObject', 'modelData',
-  'includeFileChanged', 'classNameChanged', 'slotItemChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's qdesigner_internal::PromotionModel that
-  Python can read are attributes, 1 in all: 'm_core'; see the section
-  'NAMESPACE'.
+  and that Python can call so far, 6 names in all: 'metaObject', 'modelData',
+  'indexOfClass', 'includeFileChanged', 'classNameChanged',
+  'slotItemChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  qdesigner_internal::PromotionModel that Python can read are attributes, 1
+  in all: 'm_core'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +75,8 @@ class PromotionModel(QStandardItemModel):
   What has no ritual
   ------------------
 
-  7 of the 15 functions Qt declares: 3 leans on 'qdesigner_internal; 2 not a
-  gap; 2 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file.
+  6 of the 15 functions Qt declares: 3 leans on 'qdesigner_internal; 2 not a
+  gap; 1 leans on 'vtable for qdesigner_internal.
 
   What to expect
   --------------
@@ -94,7 +93,7 @@ class PromotionModel(QStandardItemModel):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::PromotionModel that has no cute
-    function yet, '__init__', 'indexOfClass', 'initializeHeaders',
+    function yet, '__init__', 'initializeHeaders',
     'updateFromWidgetDatabase', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -406,6 +405,9 @@ class PromotionModel(QStandardItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::PromotionModel'
+  #  The signals Qt declares in qdesigner_internal::PromotionModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('includeFileChanged', 'classNameChanged')
 
   #  Fallback Variables
 
@@ -527,6 +529,38 @@ class PromotionModel(QStandardItemModel):
     )
     return qdesigner_internal.PromotionModel.ModelData._cuteOwning(address)
 
+  @overload(str)
+  def indexOfClass(self, className: str) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex
+    qdesigner_internal::PromotionModel::indexOfClass(const QString
+    &className) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-promotionmodel.html
+
+    Parameters
+    ----------
+
+    className : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex qdesigner_internal::PromotionModel::indexOfClass(const
+    #      QString &className) const
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal14PromotionModel12indexOfClassERK7QS'
+        'tring',
+        className,
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,19 +599,18 @@ class PromotionModel(QStandardItemModel):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'qdesigner_internal::PromotionModel::PromotionModel(
-    QDesignerFormEditorInterface *core)': leans on
-    'qdesigner_internal::PromotionModel::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    QDesignerFormEditorInterface *core)': leans on 'vtable for
+    qdesigner_internal::PromotionModel', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'qdesigner_internal.PromotionModel.__init__' has no cute function "
         "yet. Qt's "
         "'qdesigner_internal::PromotionModel::PromotionModel(QDesignerFormEd"
-        "itorInterface *core)': leans on "
-        "'qdesigner_internal::PromotionModel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "itorInterface *core)': leans on 'vtable for "
+        "qdesigner_internal::PromotionModel', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -691,22 +724,6 @@ class PromotionModel(QStandardItemModel):
     )
 
   @staticmethod
-  def indexOfClass(*__, **_) -> Never:
-    """
-    Qt's 'QModelIndex qdesigner_internal::PromotionModel::indexOfClass(const
-    QString &className) const': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: unknown type name
-    'StandardItemList'; did you mean 'QStandardItem'?.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.PromotionModel.indexOfClass' has no cute "
-        "function yet. Qt's 'QModelIndex "
-        "qdesigner_internal::PromotionModel::indexOfClass(const QString "
-        "&className) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: unknown type "
-        "name 'StandardItemList'; did you mean 'QStandardItem'?.")
-
-  @staticmethod
   def initializeHeaders(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::PromotionModel::initializeHeaders()':
@@ -726,14 +743,15 @@ class PromotionModel(QStandardItemModel):
   def updateFromWidgetDatabase(*__, **_) -> Never:
     """
     Qt's 'void
-    qdesigner_internal::PromotionModel::updateFromWidgetDatabase()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: no member named 'constFirst' in 'QStandardItem'.
+    qdesigner_internal::PromotionModel::updateFromWidgetDatabase()': leans on
+    'qdesigner_internal::PromotionModel::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'qdesigner_internal.PromotionModel.updateFromWidgetDatabase' has "
         "no cute function yet. Qt's 'void "
         "qdesigner_internal::PromotionModel::updateFromWidgetDatabase()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: no member named 'constFirst' in "
-        "'QStandardItem'.")
+        "leans on 'qdesigner_internal::PromotionModel::staticMetaObject', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")

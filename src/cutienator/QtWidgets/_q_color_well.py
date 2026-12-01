@@ -12,6 +12,7 @@ QColorWell binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -56,13 +57,13 @@ class QColorWell(QWellArray):
   -----------
 
   Every function of Qt's QColorWell that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'paintCellContents',
-  'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent', 'dragEnterEvent',
-  'dragLeaveEvent', 'dragMoveEvent', 'dropEvent'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QColorWell that Python can read are attributes, 3
-  in all: 'mousePressed', 'pressPos', 'oldCurrent'; see the section
-  'NAMESPACE'.
+  call so far, 10 names in all: 'metaObject', 'rgbValues',
+  'paintCellContents', 'mousePressEvent', 'mouseMoveEvent',
+  'mouseReleaseEvent', 'dragEnterEvent', 'dragLeaveEvent', 'dragMoveEvent',
+  'dropEvent'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's QColorWell that
+  Python can read are attributes, 4 in all: 'values', 'mousePressed',
+  'pressPos', 'oldCurrent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,8 @@ class QColorWell(QWellArray):
     inner workings.
   - Qt's 'int QColorWell::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QRgb *QColorWell::rgbValues()': gives 'unsigned int', which
-    has no cute class yet.
-  - Qt's 'reads the data member const QRgb * QColorWell::values': gives
-    'unsigned int', which has no cute class yet.
+  - Qt's 'writes the data member const QRgb * QColorWell::values': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -97,8 +96,8 @@ class QColorWell(QWellArray):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QColorWell that has no cute function yet, '__init__',
-    'rgbValues', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +122,7 @@ class QColorWell(QWellArray):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  values = Field()
   mousePressed = Field()
   pressPos = Field()
   oldCurrent = Field()
@@ -132,6 +132,14 @@ class QColorWell(QWellArray):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @values.GET
+  def _getValues(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QRgb * QColorWell::values'.
+    """
+    #  reads the data member const QRgb * QColorWell::values
+    return self.uglySide.call('ritual_get_10QColorWell6values')
 
   @mousePressed.GET
   def _getMousePressed(self) -> bool:
@@ -271,6 +279,22 @@ class QColorWell(QWellArray):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def rgbValues(self) -> Optional[int]:
+    """
+    Calls Qt's 'const QRgb *QColorWell::rgbValues()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorwell.html#rgbValues
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QRgb *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const QRgb *QColorWell::rgbValues()
+    return self.uglySide.call('ritual_ZN10QColorWell9rgbValuesEv')
 
   @overload(QPainter, int, int, QRect)
   @overload(NoneType, int, int, QRect)
@@ -459,14 +483,3 @@ class QColorWell(QWellArray):
     self.uglySide.call(
         'ritual_ZN10QColorWell9dropEventEP10QDropEvent', self._addressOf(e),
     )
-
-  @staticmethod
-  def rgbValues(*__, **_) -> Never:
-    """
-    Qt's 'const QRgb *QColorWell::rgbValues()': gives 'unsigned int', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QColorWell.rgbValues' has no cute function yet. Qt's 'const QRgb "
-        "*QColorWell::rgbValues()': gives 'unsigned int', which has no cute "
-        "class yet.")

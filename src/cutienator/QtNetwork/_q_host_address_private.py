@@ -201,28 +201,6 @@ class QHostAddressPrivate(QSharedData):
     #  void QHostAddressPrivate::setAddress(quint32 a_)
     self.uglySide.call('ritual_ZN19QHostAddressPrivate10setAddressEj', a_)
 
-  @overload(list)
-  def setAddress(self, a_: list) -> None:
-    """
-    Calls Qt's 'void QHostAddressPrivate::setAddress(const quint8 *a_)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhostaddressprivate.html#setAddress
-
-    Parameters
-    ----------
-
-    a_ : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-    """
-    #  void QHostAddressPrivate::setAddress(const quint8 *a_)
-    a_ = (ctypes.c_ubyte * len(a_))(*a_)
-    self.uglySide.call(
-        'ritual_ZN19QHostAddressPrivate10setAddressEPKh',
-        ctypes.addressof(a_),
-    )
-
   @overload(QIPv6Address)
   def setAddress(self, a_: QIPv6Address) -> None:
     """
@@ -242,6 +220,30 @@ class QHostAddressPrivate(QSharedData):
     self.uglySide.call(
         'ritual_ZN19QHostAddressPrivate10setAddressERK12QIPv6Address',
         self._valueOf(a_),
+    )
+
+  @overload(object)
+  def setAddress(self, a_: object) -> None:
+    """
+    Calls Qt's 'void QHostAddressPrivate::setAddress(const quint8 *a_)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhostaddressprivate.html#setAddress
+
+    Parameters
+    ----------
+
+    a_ : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  void QHostAddressPrivate::setAddress(const quint8 *a_)
+    a_ = self._memoryOf(a_, ctypes.c_ubyte, False)
+    self.uglySide.call(
+        'ritual_ZN19QHostAddressPrivate10setAddressEPKh', a_[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

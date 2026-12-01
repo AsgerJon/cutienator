@@ -233,7 +233,7 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
     QV4::FunctionObject *a0, const QV4::Value *thisObject, const QV4::Value
     *argv, int argc)': Qt's library has no name for it, and its code in Qt's
     source does not compile apart from its file: use of undeclared identifier
-    'THROW_ERROR'.
+    'isLocaleObject'.
     """
     raise NotImplementedError(
         "'QQmlNumberExtension.method_toLocaleString' has no cute function "
@@ -242,7 +242,7 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
         "QV4::FunctionObject *a0, const QV4::Value *thisObject, const "
         "QV4::Value *argv, int argc)': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'THROW_ERROR'.")
+        "of undeclared identifier 'isLocaleObject'.")
 
   @staticmethod
   def registerExtension(*__, **_) -> Never:

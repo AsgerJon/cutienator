@@ -17,6 +17,8 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QDateTime
   from ..QtPositioning import QGeoCoordinate, QGeoRectangle
 else:
@@ -724,8 +726,12 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QList[QGeoCoordinate])
-  def __init__(self, waypoints: QList[QGeoCoordinate]) -> None:
+  def __init__(
+      self,
+      waypoints: Optional[QList[QGeoCoordinate]] = None,
+  ) -> None:
     """
     Notes what was given, for Qt's 'QGeoRouteRequest::QGeoRouteRequest(const
     QList<QGeoCoordinate> &waypoints)', which is called at the first use.
@@ -736,13 +742,17 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    waypoints : QList[QGeoCoordinate]
+    waypoints : Optional[QList[QGeoCoordinate]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QGeoCoordinate]()' is then passed on.
     """
     #  QGeoRouteRequest::QGeoRouteRequest(const QList<QGeoCoordinate>
     #      &waypoints)
+    if waypoints is None:
+      from ..QtPositioning import QGeoCoordinate
+      waypoints = QList[QGeoCoordinate]()
     self._noteCreation(QGeoRouteRequest, lambda: Rituals.call(
         'ritual_ZN16QGeoRouteRequestC1ERK5QListI14QGeoCoordinateE',
         self._valueOf(waypoints),

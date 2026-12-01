@@ -255,6 +255,28 @@ class QQuickFlickable(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlickable'
+  #  The signals Qt declares in QQuickFlickable, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'contentWidthChanged', 'contentHeightChanged', 'contentXChanged',
+      'contentYChanged', 'topMarginChanged', 'bottomMarginChanged',
+      'leftMarginChanged', 'rightMarginChanged', 'originYChanged',
+      'originXChanged', 'movingChanged', 'movingHorizontallyChanged',
+      'movingVerticallyChanged', 'flickingChanged',
+      'flickingHorizontallyChanged', 'flickingVerticallyChanged',
+      'draggingChanged', 'draggingHorizontallyChanged',
+      'draggingVerticallyChanged', 'horizontalVelocityChanged',
+      'verticalVelocityChanged', 'isAtBoundaryChanged',
+      'flickableDirectionChanged', 'interactiveChanged',
+      'boundsBehaviorChanged', 'boundsMovementChanged', 'reboundChanged',
+      'maximumFlickVelocityChanged', 'flickDecelerationChanged',
+      'pressDelayChanged', 'movementStarted', 'movementEnded',
+      'flickStarted', 'flickEnded', 'dragStarted', 'dragEnded',
+      'pixelAlignedChanged', 'synchronousDragChanged',
+      'horizontalOvershootChanged', 'verticalOvershootChanged',
+      'atXEndChanged', 'atYEndChanged', 'atXBeginningChanged',
+      'atYBeginningChanged', 'acceptedButtonsChanged',
+  )
 
   #  What C++ makes a QQuickFlickable of, unasked, where a QQuickFlickable is
   #  taken: the one argument of each constructor Qt does not declare

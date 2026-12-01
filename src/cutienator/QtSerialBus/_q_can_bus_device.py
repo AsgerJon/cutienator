@@ -29,7 +29,6 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanBusFrame = WAIT['QCanBusFrame']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -686,6 +685,11 @@ class QCanBusDevice(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanBusDevice'
+  #  The signals Qt declares in QCanBusDevice, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'errorOccurred', 'framesReceived', 'framesWritten', 'stateChanged',
+  )
 
   #  A C++ QCanBusDevice Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -667,62 +667,64 @@ typedef int (*CuteQSidebarCall25)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-typedef void (*CuteQSidebarCall26)(const void *, const QRect *, int, int *);
+typedef const QModelIndex * (*CuteQSidebarCall26)(const void *, int, int, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-typedef const QRegion * (*CuteQSidebarCall27)(const void *, const QItemSelection *, int *);
+typedef void (*CuteQSidebarCall27)(const void *, const QRect *, int, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-typedef void (*CuteQSidebarCall28)(const void *, int *);
+typedef const QRegion * (*CuteQSidebarCall28)(const void *, const QItemSelection *, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-typedef bool (*CuteQSidebarCall29)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQSidebarCall29)(const void *, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-typedef void (*CuteQSidebarCall30)(const void *, const QItemSelection *, const QItemSelection *, int *);
+typedef bool (*CuteQSidebarCall30)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-typedef void (*CuteQSidebarCall31)(const void *, const QModelIndex *, const QModelIndex *, int *);
+typedef void (*CuteQSidebarCall31)(const void *, const QItemSelection *, const QItemSelection *, int *);
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(listview)
+typedef void (*CuteQSidebarCall32)(const void *, const QModelIndex *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(listview)
-typedef const QSize * (*CuteQSidebarCall32)(const void *, int *);
+typedef const QSize * (*CuteQSidebarCall33)(const void *, int *);
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall33)(const void *, QAbstractItemModel *, int *);
+typedef void (*CuteQSidebarCall34)(const void *, QAbstractItemModel *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall34)(const void *, QItemSelectionModel *, int *);
+typedef void (*CuteQSidebarCall35)(const void *, QItemSelectionModel *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall35)(const void *, const QString *, int *);
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-typedef int (*CuteQSidebarCall36)(const void *, int, int *);
+typedef void (*CuteQSidebarCall36)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef int (*CuteQSidebarCall37)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void * (*CuteQSidebarCall38)(const void *, const QModelIndex *, int *);
+typedef int (*CuteQSidebarCall38)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef const QVariant * (*CuteQSidebarCall39)(const void *, int, int *);
+typedef void * (*CuteQSidebarCall39)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall40)(const void *, int *);
+typedef const QVariant * (*CuteQSidebarCall40)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef void (*CuteQSidebarCall41)(const void *, int *);
@@ -731,7 +733,7 @@ typedef void (*CuteQSidebarCall41)(const void *, int *);
 typedef void (*CuteQSidebarCall42)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall43)(const void *, int, int *);
+typedef void (*CuteQSidebarCall43)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef void (*CuteQSidebarCall44)(const void *, int, int *);
@@ -743,99 +745,102 @@ typedef void (*CuteQSidebarCall45)(const void *, int, int *);
 typedef void (*CuteQSidebarCall46)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall47)(const void *, QWidget *, int, int *);
+typedef void (*CuteQSidebarCall47)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall48)(const void *, QWidget *, int *);
+typedef void (*CuteQSidebarCall48)(const void *, QWidget *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall49)(const void *, QObject *, int *);
+typedef void (*CuteQSidebarCall49)(const void *, QWidget *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQSidebarCall50)(const void *, const QModelIndex *, int, QEvent *, int *);
+typedef void (*CuteQSidebarCall50)(const void *, QObject *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef int (*CuteQSidebarCall51)(const void *, const QModelIndex *, const QEvent *, int *);
+typedef bool (*CuteQSidebarCall51)(const void *, const QModelIndex *, int, QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQSidebarCall52)(const void *, bool, int *);
+typedef int (*CuteQSidebarCall52)(const void *, const QModelIndex *, const QEvent *, int *);
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef bool (*CuteQSidebarCall53)(const void *, bool, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQSidebarCall53)(const void *, QEvent *, int *);
+typedef bool (*CuteQSidebarCall54)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(scrollarea)
-#if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall54)(const void *, QMouseEvent *, int *);
-#endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef void (*CuteQSidebarCall55)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall56)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQSidebarCall56)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall57)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQSidebarCall57)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQSidebarCall58)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteQSidebarCall58)(const void *, QKeyEvent *, int *);
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef void (*CuteQSidebarCall59)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQSidebarCall59)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSidebarCall60)(const void *, QObject *, QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
-typedef const QSize * (*CuteQSidebarCall60)(const void *, int *);
+typedef const QSize * (*CuteQSidebarCall61)(const void *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
-typedef void (*CuteQSidebarCall61)(const void *, QWidget *, int *);
+typedef void (*CuteQSidebarCall62)(const void *, QWidget *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(scrollarea)
-typedef void (*CuteQSidebarCall62)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQSidebarCall63)(const void *, QContextMenuEvent *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #endif  // !defined(QT_NO_CONTEXTMENU)
-typedef void (*CuteQSidebarCall63)(const void *, QEvent *, int *);
-typedef void (*CuteQSidebarCall64)(const void *, QStyleOptionFrame *, int *);
-typedef int (*CuteQSidebarCall65)(const void *, int *);
-typedef void (*CuteQSidebarCall66)(const void *, bool, int *);
-typedef int (*CuteQSidebarCall67)(const void *, int, int *);
-typedef bool (*CuteQSidebarCall68)(const void *, int *);
-typedef void * (*CuteQSidebarCall69)(const void *, int *);
-typedef void (*CuteQSidebarCall70)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQSidebarCall71)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQSidebarCall72)(const void *, QEvent *, int *);
-typedef void (*CuteQSidebarCall73)(const void *, QMoveEvent *, int *);
-typedef void (*CuteQSidebarCall74)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQSidebarCall64)(const void *, QEvent *, int *);
+typedef void (*CuteQSidebarCall65)(const void *, QStyleOptionFrame *, int *);
+typedef int (*CuteQSidebarCall66)(const void *, int *);
+typedef void (*CuteQSidebarCall67)(const void *, bool, int *);
+typedef int (*CuteQSidebarCall68)(const void *, int, int *);
+typedef bool (*CuteQSidebarCall69)(const void *, int *);
+typedef void * (*CuteQSidebarCall70)(const void *, int *);
+typedef void (*CuteQSidebarCall71)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQSidebarCall72)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQSidebarCall73)(const void *, QEvent *, int *);
+typedef void (*CuteQSidebarCall74)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQSidebarCall75)(const void *, QCloseEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQSidebarCall75)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQSidebarCall76)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQSidebarCall76)(const void *, QActionEvent *, int *);
+typedef void (*CuteQSidebarCall77)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
-typedef void (*CuteQSidebarCall77)(const void *, QShowEvent *, int *);
-typedef void (*CuteQSidebarCall78)(const void *, QHideEvent *, int *);
-typedef int (*CuteQSidebarCall79)(const void *, int, int *);
-typedef void (*CuteQSidebarCall80)(const void *, QPainter *, int *);
-typedef void * (*CuteQSidebarCall81)(const void *, QPoint *, int *);
-typedef void * (*CuteQSidebarCall82)(const void *, int *);
+typedef void (*CuteQSidebarCall78)(const void *, QShowEvent *, int *);
+typedef void (*CuteQSidebarCall79)(const void *, QHideEvent *, int *);
+typedef int (*CuteQSidebarCall80)(const void *, int, int *);
+typedef void (*CuteQSidebarCall81)(const void *, QPainter *, int *);
+typedef void * (*CuteQSidebarCall82)(const void *, QPoint *, int *);
+typedef void * (*CuteQSidebarCall83)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSidebarCall83)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSidebarCall84)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSidebarCall84)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSidebarCall85)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSidebarCall85)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSidebarCall86)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSidebarCall87)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSidebar : public QSidebar {
 public:
   using QSidebar::QSidebar;
-  void *taken[87] = {};
+  void *taken[88] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(filedialog)
@@ -1038,7 +1043,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView12setSelectionERK5QRect6QFlagsIN19QItemSelectionModel13SelectionFlagEE")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView10moveCursorENS_12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE")) {
       taken[26] = call;
       return true;
     }
@@ -1046,7 +1051,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView24visualRegionForSelectionERK14QItemSelection")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView12setSelectionERK5QRect6QFlagsIN19QItemSelectionModel13SelectionFlagEE")) {
       taken[27] = call;
       return true;
     }
@@ -1054,7 +1059,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateGeometriesEv")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView24visualRegionForSelectionERK14QItemSelection")) {
       taken[28] = call;
       return true;
     }
@@ -1062,7 +1067,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView13isIndexHiddenERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateGeometriesEv")) {
       taken[29] = call;
       return true;
     }
@@ -1070,7 +1075,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView16selectionChangedERK14QItemSelectionS2_")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView13isIndexHiddenERK11QModelIndex")) {
       taken[30] = call;
       return true;
     }
@@ -1078,8 +1083,16 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView14currentChangedERK11QModelIndexS2_")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView16selectionChangedERK14QItemSelectionS2_")) {
       taken[31] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(listview)
+    if (!std::strcmp(key, "_ZN17QAbstractItemView14currentChangedERK11QModelIndexS2_")) {
+      taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
@@ -1087,302 +1100,302 @@ public:
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(listview)
     if (!std::strcmp(key, "_ZNK19QAbstractScrollArea16viewportSizeHintEv")) {
-      taken[32] = call;
+      taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN17QAbstractItemView8setModelEP18QAbstractItemModel")) {
-      taken[33] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView17setSelectionModelEP19QItemSelectionModel")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView14keyboardSearchERK7QString")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView17setSelectionModelEP19QItemSelectionModel")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView14sizeHintForRowEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView14keyboardSearchERK7QString")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView17sizeHintForColumnEi")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView14sizeHintForRowEi")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView20itemDelegateForIndexERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView17sizeHintForColumnEi")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView20itemDelegateForIndexERK11QModelIndex")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView9selectAllEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateEditorDataEv")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView9selectAllEv")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView22updateEditorGeometriesEv")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateEditorDataEv")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView23verticalScrollbarActionEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView22updateEditorGeometriesEv")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView25horizontalScrollbarActionEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView23verticalScrollbarActionEi")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView29verticalScrollbarValueChangedEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView25horizontalScrollbarActionEi")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView31horizontalScrollbarValueChangedEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView29verticalScrollbarValueChangedEi")) {
       taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView11closeEditorEP7QWidgetN21QAbstractItemDelegate11EndEditHintE")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView31horizontalScrollbarValueChangedEi")) {
       taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView10commitDataEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView11closeEditorEP7QWidgetN21QAbstractItemDelegate11EndEditHintE")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView15editorDestroyedEP7QObject")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView10commitDataEP7QWidget")) {
       taken[49] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView4editERK11QModelIndexNS_11EditTriggerEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView15editorDestroyedEP7QObject")) {
       taken[50] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView16selectionCommandERK11QModelIndexPK6QEvent")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView4editERK11QModelIndexNS_11EditTriggerEP6QEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView16selectionCommandERK11QModelIndexPK6QEvent")) {
       taken[52] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN19QAbstractScrollArea13viewportEventEP6QEvent")) {
-      taken[53] = call;
+      taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
-      taken[54] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
       taken[57] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
       taken[58] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+      taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[59] = call;
+      taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
-      taken[60] = call;
+      taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN19QAbstractScrollArea13setupViewportEP7QWidget")) {
-      taken[61] = call;
+      taken[62] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[62] = call;
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #endif  // !defined(QT_NO_CONTEXTMENU)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[63] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame")) {
       taken[64] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
+    if (!std::strcmp(key, "_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame")) {
       taken[65] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[66] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[67] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[68] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[69] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[70] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
       taken[71] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[72] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
       taken[73] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
       taken[74] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+      taken[75] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[75] = call;
+      taken[76] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[76] = call;
+      taken[77] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
-      taken[77] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[78] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[79] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[80] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[81] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[82] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[83] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[83] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[84] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[85] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[86] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[87] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -1779,14 +1792,32 @@ public:
 
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(listview)
+  //  QModelIndex QListView::moveCursor(CursorAction cursorAction,
+  //      Qt::KeyboardModifiers modifiers)
+  QModelIndex moveCursor(
+      QAbstractItemView::CursorAction cursorAction,
+      Qt::KeyboardModifiers modifiers) override {
+    if (taken[26]) {
+      int handled = 0;
+      CuteQSidebarCall26 call = reinterpret_cast<CuteQSidebarCall26>(taken[26]);
+      const QModelIndex * given = call(this, static_cast<int>(cursorAction), static_cast<int>(modifiers.toInt()), &handled);
+      if (handled && given) return *given;
+    }
+    return QListView::moveCursor(cursorAction, modifiers);
+  }
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(listview)
   //  void QListView::setSelection(const QRect &rect,
   //      QItemSelectionModel::SelectionFlags command)
   void setSelection(
       const QRect &rect,
       QItemSelectionModel::SelectionFlags command) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQSidebarCall26 call = reinterpret_cast<CuteQSidebarCall26>(taken[26]);
+      CuteQSidebarCall27 call = reinterpret_cast<CuteQSidebarCall27>(taken[27]);
       call(this, &rect, static_cast<int>(command.toInt()), &handled);
       if (handled) return;
     }
@@ -1801,9 +1832,9 @@ public:
   //      &selection) const
   QRegion visualRegionForSelection(
       const QItemSelection &selection) const override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQSidebarCall27 call = reinterpret_cast<CuteQSidebarCall27>(taken[27]);
+      CuteQSidebarCall28 call = reinterpret_cast<CuteQSidebarCall28>(taken[28]);
       const QRegion * given = call(this, &selection, &handled);
       if (handled && given) return *given;
     }
@@ -1816,9 +1847,9 @@ public:
 #if QT_CONFIG(listview)
   //  void QListView::updateGeometries()
   void updateGeometries() override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQSidebarCall28 call = reinterpret_cast<CuteQSidebarCall28>(taken[28]);
+      CuteQSidebarCall29 call = reinterpret_cast<CuteQSidebarCall29>(taken[29]);
       call(this, &handled);
       if (handled) return;
     }
@@ -1831,9 +1862,9 @@ public:
 #if QT_CONFIG(listview)
   //  bool QListView::isIndexHidden(const QModelIndex &index) const
   bool isIndexHidden(const QModelIndex &index) const override {
-    if (taken[29]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQSidebarCall29 call = reinterpret_cast<CuteQSidebarCall29>(taken[29]);
+      CuteQSidebarCall30 call = reinterpret_cast<CuteQSidebarCall30>(taken[30]);
       bool given = call(this, &index, &handled);
       if (handled) return given;
     }
@@ -1849,9 +1880,9 @@ public:
   void selectionChanged(
       const QItemSelection &selected,
       const QItemSelection &deselected) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQSidebarCall30 call = reinterpret_cast<CuteQSidebarCall30>(taken[30]);
+      CuteQSidebarCall31 call = reinterpret_cast<CuteQSidebarCall31>(taken[31]);
       call(this, &selected, &deselected, &handled);
       if (handled) return;
     }
@@ -1867,9 +1898,9 @@ public:
   void currentChanged(
       const QModelIndex &current,
       const QModelIndex &previous) override {
-    if (taken[31]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQSidebarCall31 call = reinterpret_cast<CuteQSidebarCall31>(taken[31]);
+      CuteQSidebarCall32 call = reinterpret_cast<CuteQSidebarCall32>(taken[32]);
       call(this, &current, &previous, &handled);
       if (handled) return;
     }
@@ -1882,9 +1913,9 @@ public:
 #if QT_CONFIG(listview)
   //  QSize QListView::viewportSizeHint() const
   QSize viewportSizeHint() const override {
-    if (taken[32]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQSidebarCall32 call = reinterpret_cast<CuteQSidebarCall32>(taken[32]);
+      CuteQSidebarCall33 call = reinterpret_cast<CuteQSidebarCall33>(taken[33]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -1896,9 +1927,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::setModel(QAbstractItemModel *model)
   void setModel(QAbstractItemModel *model) override {
-    if (taken[33]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQSidebarCall33 call = reinterpret_cast<CuteQSidebarCall33>(taken[33]);
+      CuteQSidebarCall34 call = reinterpret_cast<CuteQSidebarCall34>(taken[34]);
       call(this, model, &handled);
       if (handled) return;
     }
@@ -1910,9 +1941,9 @@ public:
   //  void QAbstractItemView::setSelectionModel(QItemSelectionModel
   //      *selectionModel)
   void setSelectionModel(QItemSelectionModel *selectionModel) override {
-    if (taken[34]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQSidebarCall34 call = reinterpret_cast<CuteQSidebarCall34>(taken[34]);
+      CuteQSidebarCall35 call = reinterpret_cast<CuteQSidebarCall35>(taken[35]);
       call(this, selectionModel, &handled);
       if (handled) return;
     }
@@ -1923,9 +1954,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::keyboardSearch(const QString &search)
   void keyboardSearch(const QString &search) override {
-    if (taken[35]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQSidebarCall35 call = reinterpret_cast<CuteQSidebarCall35>(taken[35]);
+      CuteQSidebarCall36 call = reinterpret_cast<CuteQSidebarCall36>(taken[36]);
       call(this, &search, &handled);
       if (handled) return;
     }
@@ -1936,9 +1967,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  int QAbstractItemView::sizeHintForRow(int row) const
   int sizeHintForRow(int row) const override {
-    if (taken[36]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQSidebarCall36 call = reinterpret_cast<CuteQSidebarCall36>(taken[36]);
+      CuteQSidebarCall37 call = reinterpret_cast<CuteQSidebarCall37>(taken[37]);
       int given = call(this, row, &handled);
       if (handled) return given;
     }
@@ -1949,9 +1980,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  int QAbstractItemView::sizeHintForColumn(int column) const
   int sizeHintForColumn(int column) const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQSidebarCall37 call = reinterpret_cast<CuteQSidebarCall37>(taken[37]);
+      CuteQSidebarCall38 call = reinterpret_cast<CuteQSidebarCall38>(taken[38]);
       int given = call(this, column, &handled);
       if (handled) return given;
     }
@@ -1964,9 +1995,9 @@ public:
   //      QModelIndex &index) const
   QAbstractItemDelegate *itemDelegateForIndex(
       const QModelIndex &index) const override {
-    if (taken[38]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQSidebarCall38 call = reinterpret_cast<CuteQSidebarCall38>(taken[38]);
+      CuteQSidebarCall39 call = reinterpret_cast<CuteQSidebarCall39>(taken[39]);
       void * given = call(this, &index, &handled);
       if (handled) return static_cast<QAbstractItemDelegate *>(given);
     }
@@ -1978,9 +2009,9 @@ public:
   //  QVariant QAbstractItemView::inputMethodQuery(Qt::InputMethodQuery
   //      query) const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[39]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQSidebarCall39 call = reinterpret_cast<CuteQSidebarCall39>(taken[39]);
+      CuteQSidebarCall40 call = reinterpret_cast<CuteQSidebarCall40>(taken[40]);
       const QVariant * given = call(this, static_cast<int>(query), &handled);
       if (handled && given) return *given;
     }
@@ -1991,9 +2022,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::selectAll()
   void selectAll() override {
-    if (taken[40]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQSidebarCall40 call = reinterpret_cast<CuteQSidebarCall40>(taken[40]);
+      CuteQSidebarCall41 call = reinterpret_cast<CuteQSidebarCall41>(taken[41]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2004,9 +2035,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::updateEditorData()
   void updateEditorData() override {
-    if (taken[41]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQSidebarCall41 call = reinterpret_cast<CuteQSidebarCall41>(taken[41]);
+      CuteQSidebarCall42 call = reinterpret_cast<CuteQSidebarCall42>(taken[42]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2017,9 +2048,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::updateEditorGeometries()
   void updateEditorGeometries() override {
-    if (taken[42]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQSidebarCall42 call = reinterpret_cast<CuteQSidebarCall42>(taken[42]);
+      CuteQSidebarCall43 call = reinterpret_cast<CuteQSidebarCall43>(taken[43]);
       call(this, &handled);
       if (handled) return;
     }
@@ -2030,9 +2061,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::verticalScrollbarAction(int action)
   void verticalScrollbarAction(int action) override {
-    if (taken[43]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQSidebarCall43 call = reinterpret_cast<CuteQSidebarCall43>(taken[43]);
+      CuteQSidebarCall44 call = reinterpret_cast<CuteQSidebarCall44>(taken[44]);
       call(this, action, &handled);
       if (handled) return;
     }
@@ -2043,9 +2074,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::horizontalScrollbarAction(int action)
   void horizontalScrollbarAction(int action) override {
-    if (taken[44]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQSidebarCall44 call = reinterpret_cast<CuteQSidebarCall44>(taken[44]);
+      CuteQSidebarCall45 call = reinterpret_cast<CuteQSidebarCall45>(taken[45]);
       call(this, action, &handled);
       if (handled) return;
     }
@@ -2056,9 +2087,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::verticalScrollbarValueChanged(int value)
   void verticalScrollbarValueChanged(int value) override {
-    if (taken[45]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQSidebarCall45 call = reinterpret_cast<CuteQSidebarCall45>(taken[45]);
+      CuteQSidebarCall46 call = reinterpret_cast<CuteQSidebarCall46>(taken[46]);
       call(this, value, &handled);
       if (handled) return;
     }
@@ -2069,9 +2100,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::horizontalScrollbarValueChanged(int value)
   void horizontalScrollbarValueChanged(int value) override {
-    if (taken[46]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQSidebarCall46 call = reinterpret_cast<CuteQSidebarCall46>(taken[46]);
+      CuteQSidebarCall47 call = reinterpret_cast<CuteQSidebarCall47>(taken[47]);
       call(this, value, &handled);
       if (handled) return;
     }
@@ -2085,9 +2116,9 @@ public:
   void closeEditor(
       QWidget *editor,
       QAbstractItemDelegate::EndEditHint hint) override {
-    if (taken[47]) {
+    if (taken[48]) {
       int handled = 0;
-      CuteQSidebarCall47 call = reinterpret_cast<CuteQSidebarCall47>(taken[47]);
+      CuteQSidebarCall48 call = reinterpret_cast<CuteQSidebarCall48>(taken[48]);
       call(this, editor, static_cast<int>(hint), &handled);
       if (handled) return;
     }
@@ -2098,9 +2129,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::commitData(QWidget *editor)
   void commitData(QWidget *editor) override {
-    if (taken[48]) {
+    if (taken[49]) {
       int handled = 0;
-      CuteQSidebarCall48 call = reinterpret_cast<CuteQSidebarCall48>(taken[48]);
+      CuteQSidebarCall49 call = reinterpret_cast<CuteQSidebarCall49>(taken[49]);
       call(this, editor, &handled);
       if (handled) return;
     }
@@ -2111,9 +2142,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::editorDestroyed(QObject *editor)
   void editorDestroyed(QObject *editor) override {
-    if (taken[49]) {
+    if (taken[50]) {
       int handled = 0;
-      CuteQSidebarCall49 call = reinterpret_cast<CuteQSidebarCall49>(taken[49]);
+      CuteQSidebarCall50 call = reinterpret_cast<CuteQSidebarCall50>(taken[50]);
       call(this, editor, &handled);
       if (handled) return;
     }
@@ -2128,9 +2159,9 @@ public:
       const QModelIndex &index,
       QAbstractItemView::EditTrigger trigger,
       QEvent *event) override {
-    if (taken[50]) {
+    if (taken[51]) {
       int handled = 0;
-      CuteQSidebarCall50 call = reinterpret_cast<CuteQSidebarCall50>(taken[50]);
+      CuteQSidebarCall51 call = reinterpret_cast<CuteQSidebarCall51>(taken[51]);
       bool given = call(this, &index, static_cast<int>(trigger), event, &handled);
       if (handled) return given;
     }
@@ -2145,9 +2176,9 @@ public:
   QItemSelectionModel::SelectionFlags selectionCommand(
       const QModelIndex &index,
       const QEvent *event) const override {
-    if (taken[51]) {
+    if (taken[52]) {
       int handled = 0;
-      CuteQSidebarCall51 call = reinterpret_cast<CuteQSidebarCall51>(taken[51]);
+      CuteQSidebarCall52 call = reinterpret_cast<CuteQSidebarCall52>(taken[52]);
       int given = call(this, &index, event, &handled);
       if (handled) return QFlags<QItemSelectionModel::SelectionFlag>::fromInt(given);
     }
@@ -2158,9 +2189,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[52]) {
+    if (taken[53]) {
       int handled = 0;
-      CuteQSidebarCall52 call = reinterpret_cast<CuteQSidebarCall52>(taken[52]);
+      CuteQSidebarCall53 call = reinterpret_cast<CuteQSidebarCall53>(taken[53]);
       bool given = call(this, next, &handled);
       if (handled) return given;
     }
@@ -2172,9 +2203,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::viewportEvent(QEvent *event)
   bool viewportEvent(QEvent *event) override {
-    if (taken[53]) {
+    if (taken[54]) {
       int handled = 0;
-      CuteQSidebarCall53 call = reinterpret_cast<CuteQSidebarCall53>(taken[53]);
+      CuteQSidebarCall54 call = reinterpret_cast<CuteQSidebarCall54>(taken[54]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -2186,9 +2217,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[54]) {
+    if (taken[55]) {
       int handled = 0;
-      CuteQSidebarCall54 call = reinterpret_cast<CuteQSidebarCall54>(taken[54]);
+      CuteQSidebarCall55 call = reinterpret_cast<CuteQSidebarCall55>(taken[55]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2199,9 +2230,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[55]) {
+    if (taken[56]) {
       int handled = 0;
-      CuteQSidebarCall55 call = reinterpret_cast<CuteQSidebarCall55>(taken[55]);
+      CuteQSidebarCall56 call = reinterpret_cast<CuteQSidebarCall56>(taken[56]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2212,9 +2243,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[56]) {
+    if (taken[57]) {
       int handled = 0;
-      CuteQSidebarCall56 call = reinterpret_cast<CuteQSidebarCall56>(taken[56]);
+      CuteQSidebarCall57 call = reinterpret_cast<CuteQSidebarCall57>(taken[57]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2225,9 +2256,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[57]) {
+    if (taken[58]) {
       int handled = 0;
-      CuteQSidebarCall57 call = reinterpret_cast<CuteQSidebarCall57>(taken[57]);
+      CuteQSidebarCall58 call = reinterpret_cast<CuteQSidebarCall58>(taken[58]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2238,9 +2269,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[58]) {
+    if (taken[59]) {
       int handled = 0;
-      CuteQSidebarCall58 call = reinterpret_cast<CuteQSidebarCall58>(taken[58]);
+      CuteQSidebarCall59 call = reinterpret_cast<CuteQSidebarCall59>(taken[59]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2252,9 +2283,9 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::eventFilter(QObject *object, QEvent *event)
   bool eventFilter(QObject *object, QEvent *event) override {
-    if (taken[59]) {
+    if (taken[60]) {
       int handled = 0;
-      CuteQSidebarCall59 call = reinterpret_cast<CuteQSidebarCall59>(taken[59]);
+      CuteQSidebarCall60 call = reinterpret_cast<CuteQSidebarCall60>(taken[60]);
       bool given = call(this, object, event, &handled);
       if (handled) return given;
     }
@@ -2266,9 +2297,9 @@ public:
 #if QT_CONFIG(scrollarea)
   //  QSize QAbstractScrollArea::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[60]) {
+    if (taken[61]) {
       int handled = 0;
-      CuteQSidebarCall60 call = reinterpret_cast<CuteQSidebarCall60>(taken[60]);
+      CuteQSidebarCall61 call = reinterpret_cast<CuteQSidebarCall61>(taken[61]);
       const QSize * given = call(this, &handled);
       if (handled && given) return *given;
     }
@@ -2279,9 +2310,9 @@ public:
 #if QT_CONFIG(scrollarea)
   //  void QAbstractScrollArea::setupViewport(QWidget *viewport)
   void setupViewport(QWidget *viewport) override {
-    if (taken[61]) {
+    if (taken[62]) {
       int handled = 0;
-      CuteQSidebarCall61 call = reinterpret_cast<CuteQSidebarCall61>(taken[61]);
+      CuteQSidebarCall62 call = reinterpret_cast<CuteQSidebarCall62>(taken[62]);
       call(this, viewport, &handled);
       if (handled) return;
     }
@@ -2293,9 +2324,9 @@ public:
 #if QT_CONFIG(scrollarea)
   //  void QAbstractScrollArea::contextMenuEvent(QContextMenuEvent *a0)
   void contextMenuEvent(QContextMenuEvent *a0) override {
-    if (taken[62]) {
+    if (taken[63]) {
       int handled = 0;
-      CuteQSidebarCall62 call = reinterpret_cast<CuteQSidebarCall62>(taken[62]);
+      CuteQSidebarCall63 call = reinterpret_cast<CuteQSidebarCall63>(taken[63]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -2306,9 +2337,9 @@ public:
 
   //  void QFrame::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[63]) {
+    if (taken[64]) {
       int handled = 0;
-      CuteQSidebarCall63 call = reinterpret_cast<CuteQSidebarCall63>(taken[63]);
+      CuteQSidebarCall64 call = reinterpret_cast<CuteQSidebarCall64>(taken[64]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -2317,9 +2348,9 @@ public:
 
   //  void QFrame::initStyleOption(QStyleOptionFrame *option) const
   void initStyleOption(QStyleOptionFrame *option) const override {
-    if (taken[64]) {
+    if (taken[65]) {
       int handled = 0;
-      CuteQSidebarCall64 call = reinterpret_cast<CuteQSidebarCall64>(taken[64]);
+      CuteQSidebarCall65 call = reinterpret_cast<CuteQSidebarCall65>(taken[65]);
       call(this, option, &handled);
       if (handled) return;
     }
@@ -2328,9 +2359,9 @@ public:
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[65]) {
+    if (taken[66]) {
       int handled = 0;
-      CuteQSidebarCall65 call = reinterpret_cast<CuteQSidebarCall65>(taken[65]);
+      CuteQSidebarCall66 call = reinterpret_cast<CuteQSidebarCall66>(taken[66]);
       int given = call(this, &handled);
       if (handled) return given;
     }
@@ -2339,9 +2370,9 @@ public:
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[66]) {
+    if (taken[67]) {
       int handled = 0;
-      CuteQSidebarCall66 call = reinterpret_cast<CuteQSidebarCall66>(taken[66]);
+      CuteQSidebarCall67 call = reinterpret_cast<CuteQSidebarCall67>(taken[67]);
       call(this, visible, &handled);
       if (handled) return;
     }
@@ -2350,9 +2381,9 @@ public:
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[67]) {
+    if (taken[68]) {
       int handled = 0;
-      CuteQSidebarCall67 call = reinterpret_cast<CuteQSidebarCall67>(taken[67]);
+      CuteQSidebarCall68 call = reinterpret_cast<CuteQSidebarCall68>(taken[68]);
       int given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -2361,9 +2392,9 @@ public:
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[68]) {
+    if (taken[69]) {
       int handled = 0;
-      CuteQSidebarCall68 call = reinterpret_cast<CuteQSidebarCall68>(taken[68]);
+      CuteQSidebarCall69 call = reinterpret_cast<CuteQSidebarCall69>(taken[69]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -2372,9 +2403,9 @@ public:
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[69]) {
+    if (taken[70]) {
       int handled = 0;
-      CuteQSidebarCall69 call = reinterpret_cast<CuteQSidebarCall69>(taken[69]);
+      CuteQSidebarCall70 call = reinterpret_cast<CuteQSidebarCall70>(taken[70]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPaintEngine *>(given);
     }
@@ -2383,9 +2414,9 @@ public:
 
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[70]) {
+    if (taken[71]) {
       int handled = 0;
-      CuteQSidebarCall70 call = reinterpret_cast<CuteQSidebarCall70>(taken[70]);
+      CuteQSidebarCall71 call = reinterpret_cast<CuteQSidebarCall71>(taken[71]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2394,9 +2425,9 @@ public:
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[71]) {
+    if (taken[72]) {
       int handled = 0;
-      CuteQSidebarCall71 call = reinterpret_cast<CuteQSidebarCall71>(taken[71]);
+      CuteQSidebarCall72 call = reinterpret_cast<CuteQSidebarCall72>(taken[72]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2405,9 +2436,9 @@ public:
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[72]) {
+    if (taken[73]) {
       int handled = 0;
-      CuteQSidebarCall72 call = reinterpret_cast<CuteQSidebarCall72>(taken[72]);
+      CuteQSidebarCall73 call = reinterpret_cast<CuteQSidebarCall73>(taken[73]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2416,9 +2447,9 @@ public:
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[73]) {
+    if (taken[74]) {
       int handled = 0;
-      CuteQSidebarCall73 call = reinterpret_cast<CuteQSidebarCall73>(taken[73]);
+      CuteQSidebarCall74 call = reinterpret_cast<CuteQSidebarCall74>(taken[74]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2427,9 +2458,9 @@ public:
 
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[74]) {
+    if (taken[75]) {
       int handled = 0;
-      CuteQSidebarCall74 call = reinterpret_cast<CuteQSidebarCall74>(taken[74]);
+      CuteQSidebarCall75 call = reinterpret_cast<CuteQSidebarCall75>(taken[75]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2439,9 +2470,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[75]) {
+    if (taken[76]) {
       int handled = 0;
-      CuteQSidebarCall75 call = reinterpret_cast<CuteQSidebarCall75>(taken[75]);
+      CuteQSidebarCall76 call = reinterpret_cast<CuteQSidebarCall76>(taken[76]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2452,9 +2483,9 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[76]) {
+    if (taken[77]) {
       int handled = 0;
-      CuteQSidebarCall76 call = reinterpret_cast<CuteQSidebarCall76>(taken[76]);
+      CuteQSidebarCall77 call = reinterpret_cast<CuteQSidebarCall77>(taken[77]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2464,9 +2495,9 @@ public:
 
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[77]) {
+    if (taken[78]) {
       int handled = 0;
-      CuteQSidebarCall77 call = reinterpret_cast<CuteQSidebarCall77>(taken[77]);
+      CuteQSidebarCall78 call = reinterpret_cast<CuteQSidebarCall78>(taken[78]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2475,9 +2506,9 @@ public:
 
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[78]) {
+    if (taken[79]) {
       int handled = 0;
-      CuteQSidebarCall78 call = reinterpret_cast<CuteQSidebarCall78>(taken[78]);
+      CuteQSidebarCall79 call = reinterpret_cast<CuteQSidebarCall79>(taken[79]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2486,9 +2517,9 @@ public:
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[79]) {
+    if (taken[80]) {
       int handled = 0;
-      CuteQSidebarCall79 call = reinterpret_cast<CuteQSidebarCall79>(taken[79]);
+      CuteQSidebarCall80 call = reinterpret_cast<CuteQSidebarCall80>(taken[80]);
       int given = call(this, static_cast<int>(a0), &handled);
       if (handled) return given;
     }
@@ -2497,9 +2528,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[80]) {
+    if (taken[81]) {
       int handled = 0;
-      CuteQSidebarCall80 call = reinterpret_cast<CuteQSidebarCall80>(taken[80]);
+      CuteQSidebarCall81 call = reinterpret_cast<CuteQSidebarCall81>(taken[81]);
       call(this, painter, &handled);
       if (handled) return;
     }
@@ -2508,9 +2539,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[81]) {
+    if (taken[82]) {
       int handled = 0;
-      CuteQSidebarCall81 call = reinterpret_cast<CuteQSidebarCall81>(taken[81]);
+      CuteQSidebarCall82 call = reinterpret_cast<CuteQSidebarCall82>(taken[82]);
       void * given = call(this, offset, &handled);
       if (handled) return static_cast<QPaintDevice *>(given);
     }
@@ -2519,9 +2550,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[82]) {
+    if (taken[83]) {
       int handled = 0;
-      CuteQSidebarCall82 call = reinterpret_cast<CuteQSidebarCall82>(taken[82]);
+      CuteQSidebarCall83 call = reinterpret_cast<CuteQSidebarCall83>(taken[83]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPainter *>(given);
     }
@@ -2531,9 +2562,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[83]) {
+    if (taken[84]) {
       int handled = 0;
-      CuteQSidebarCall83 call = reinterpret_cast<CuteQSidebarCall83>(taken[83]);
+      CuteQSidebarCall84 call = reinterpret_cast<CuteQSidebarCall84>(taken[84]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2544,9 +2575,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[84]) {
+    if (taken[85]) {
       int handled = 0;
-      CuteQSidebarCall84 call = reinterpret_cast<CuteQSidebarCall84>(taken[84]);
+      CuteQSidebarCall85 call = reinterpret_cast<CuteQSidebarCall85>(taken[85]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -2557,9 +2588,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[85]) {
+    if (taken[86]) {
       int handled = 0;
-      CuteQSidebarCall85 call = reinterpret_cast<CuteQSidebarCall85>(taken[85]);
+      CuteQSidebarCall86 call = reinterpret_cast<CuteQSidebarCall86>(taken[86]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -2570,9 +2601,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[86]) {
+    if (taken[87]) {
       int handled = 0;
-      CuteQSidebarCall86 call = reinterpret_cast<CuteQSidebarCall86>(taken[86]);
+      CuteQSidebarCall87 call = reinterpret_cast<CuteQSidebarCall87>(taken[87]);
       call(this, &signal, &handled);
       if (handled) return;
     }

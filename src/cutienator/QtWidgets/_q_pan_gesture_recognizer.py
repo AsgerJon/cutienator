@@ -14,14 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QGestureRecognizer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QObject
   from . import QGesture
@@ -54,11 +56,10 @@ class QPanGestureRecognizer(QGestureRecognizer):
   -----------
 
   Every function of Qt's QPanGestureRecognizer that has a ritual and that
-  Python can call so far, 3 names in all: 'create', 'recognize', 'reset'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QPanGestureRecognizer that
-  Python can read are attributes, 1 in all: 'm_pointCount'; see the section
-  'NAMESPACE'.
+  Python can call so far, 3 names in all: 'create', 'recognize', 'reset'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QPanGestureRecognizer that Python can read are attributes, 1 in all:
+  'm_pointCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +67,6 @@ class QPanGestureRecognizer(QGestureRecognizer):
   - Qt's 'QPanGestureRecognizer::~QPanGestureRecognizer()': the destructor:
     Python removes its C++ QPanGestureRecognizer by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 6 functions Qt declares: 2 leans on 'QPanGestureRecognizer.
 
   What to expect
   --------------
@@ -84,9 +80,6 @@ class QPanGestureRecognizer(QGestureRecognizer):
     is as in C++.
   - A function giving a QPanGestureRecognizer back gives a copy the ritual
     made for Python, in a new cute QPanGestureRecognizer.
-  - Each name of Qt's QPanGestureRecognizer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,34 +139,66 @@ class QPanGestureRecognizer(QGestureRecognizer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPanGestureRecognizer:
+    """
+    Gives a new QPanGestureRecognizer made by Qt's copy constructor: a C++
+    QPanGestureRecognizer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPanGestureRecognizer(self)
+
+  def __deepcopy__(self, memo: dict) -> QPanGestureRecognizer:
+    """As '__copy__': C++ copies a QPanGestureRecognizer whole."""
+    return QPanGestureRecognizer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(int)
+  def __init__(self, pointCount: int = 2) -> None:
     """
-    - Qt's 'QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)':
-      leans on 'QPanGestureRecognizer::recognize(QGesture*, QObject*,
-      QEvent*)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
-    - Qt's 'QPanGestureRecognizer::QPanGestureRecognizer(const
-      QPanGestureRecognizer &other)': leans on
-      'QPanGestureRecognizer::recognize(QGesture*, QObject*, QEvent*)', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
+    Notes what was given, for Qt's
+    'QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpangesturerecognizer.html#QPanGestureRecognizer
+
+    Parameters
+    ----------
+
+    pointCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 2.
     """
-    raise NotImplementedError(
-        "'QPanGestureRecognizer.__init__' has no cute function yet. Qt's "
-        "'QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)': "
-        "leans on 'QPanGestureRecognizer::recognize(QGesture*, QObject*, "
-        "QEvent*)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken. Qt's "
-        "'QPanGestureRecognizer::QPanGestureRecognizer(const "
-        "QPanGestureRecognizer &other)': leans on "
-        "'QPanGestureRecognizer::recognize(QGesture*, QObject*, QEvent*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)
+    self._noteCreation(QPanGestureRecognizer, lambda: Rituals.call(
+        'ritual_ZN21QPanGestureRecognizerC1Ei', pointCount,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPanGestureRecognizer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPanGestureRecognizer::QPanGestureRecognizer(const QPanGestureRecognizer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpangesturerecognizer.html#QPanGestureRecognizer
+
+    Parameters
+    ----------
+
+    other : QPanGestureRecognizer
+      Passed on as a value: Qt reads the C++ QPanGestureRecognizer, which
+      stays Python's own.
+    """
+    #  QPanGestureRecognizer::QPanGestureRecognizer(const
+    #      QPanGestureRecognizer &other)
+    self._noteCreation(QPanGestureRecognizer, lambda: Rituals.call(
+        'ritual_ZN21QPanGestureRecognizerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,9 +295,15 @@ class QPanGestureRecognizer(QGestureRecognizer):
     """
     #  QGestureRecognizer::Result QPanGestureRecognizer::recognize(QGesture
     #      *state, QObject *watched, QEvent *event)
-    return QGestureRecognizer.Result(self.uglySide.call(
+    ritual = (
         'ritual_ZN21QPanGestureRecognizer9recognizeEP8QGestureP7QObjectP6QE'
-        'vent',
+        'vent')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QPanGestureRecognizer9recognizeEP8QGestureP7QObje'
+          'ctP6QEvent')
+    return QGestureRecognizer.Result(self.uglySide.call(
+        ritual,
         self._addressOf(state), self._addressOf(watched, 'QObject'),
         self._addressOf(event),
     ))

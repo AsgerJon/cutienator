@@ -22,7 +22,7 @@ from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,23 +44,16 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
   -----------
 
   Every function of Qt's QV4::Heap::Object that has a ritual and that Python
-  can call so far, 10 names in all: 'markObjects', 'init',
+  can call so far, 11 names in all: 'markObjects', 'init', 'vtable',
   'inlinePropertyDataWithOffset', 'inlinePropertyData',
   'setInlinePropertyWithOffset', 'writablePropertyData', 'propertyData',
   'setProperty', 'setUsedAsProto', 'prototype'. None can be made from Python:
   one comes out of a function of another class that gives one back.
 
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const VTable *QV4::Heap::Object::vtable() const': gives
-    'QV4::VTable', which has no cute class yet.
-
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 14 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -73,9 +66,6 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::Object.
-  - Each name of Qt's QV4::Heap::Object that has no cute function yet,
-    '__init__', 'vtable', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +133,23 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def vtable(self) -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const VTable *QV4::Heap::Object::vtable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-object.html#vtable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const VTable *QV4::Heap::Object::vtable() const
+    address = self.uglySide.call('ritual_ZNK3QV44Heap6Object6vtableEv')
+    return QV4.VTable._cuteAt(address)
 
   @overload(int)
   def inlinePropertyDataWithOffset(
@@ -428,17 +435,6 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::Object::Object()': the compiler refuses its ritual as it
-    would be written here: call to deleted function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.Object.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::Object::Object()': the compiler refuses its ritual as "
-        "it would be written here: call to deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,17 +491,6 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
         'ritual_ZN3QV44Heap6Object20writablePropertyDataEj', index,
     )
     return QV4.PropertyIndex._cuteOwning(address)
-
-  @staticmethod
-  def vtable(*__, **_) -> Never:
-    """
-    Qt's 'const VTable *QV4::Heap::Object::vtable() const': gives
-    'QV4::VTable', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.Object.vtable' has no cute function yet. Qt's 'const "
-        "VTable *QV4::Heap::Object::vtable() const': gives 'QV4::VTable', "
-        "which has no cute class yet.")
 
 
 #  Qt's 'QList<QV4::Heap::Object *>': the list of QV4::Heap::Object, which

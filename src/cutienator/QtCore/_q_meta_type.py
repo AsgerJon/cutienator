@@ -21,14 +21,16 @@ from ..occult import Rituals
 from . import QList, Qt, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QByteArrayView, QDebug, QMetaObject
+  from . import QByteArrayView, QDataStream, QDebug, QMetaObject
+  from . import QPartialOrdering
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArrayView = WAIT['QByteArrayView']
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,19 +51,21 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaType that has a ritual and that Python can call
-  so far, 36 names in all: 'type', 'typeName', 'sizeOf', 'typeFlags',
-  'metaObjectForType', 'isRegistered', 'isValid', 'registerType', 'id',
-  'rawId', 'alignOf', 'flags', 'metaObject', 'name',
+  so far, 47 names in all: 'type', 'typeName', 'sizeOf', 'typeFlags',
+  'metaObjectForType', 'create', 'destroy', 'construct', 'destruct',
+  'isRegistered', 'isValid', 'registerType', 'id', 'rawId', 'alignOf',
+  'flags', 'metaObject', 'name', 'compare', 'equals',
   'isDefaultConstructible', 'isCopyConstructible', 'isMoveConstructible',
-  'isDestructible', 'isEqualityComparable', 'isOrdered',
+  'isDestructible', 'isEqualityComparable', 'isOrdered', 'save', 'load',
   'hasRegisteredDataStreamOperators', 'underlyingType', 'fromName', '__eq__',
-  '__ne__', '__rlshift__', 'hasRegisteredDebugStreamOperator', 'canConvert',
-  'canView', 'hasRegisteredConverterFunction',
-  'hasRegisteredMutableViewFunction', 'unregisterConverterFunction',
-  'unregisterMutableViewFunction', 'unregisterMetaType', 'iface',
-  'registerHelper'. It can be made from Python, in 4 ways; see '__init__'.
-  The data members of Qt's QMetaType that Python can read are attributes, 1
-  in all: 'd_ptr'; see the section 'NAMESPACE'.
+  '__ne__', '__rlshift__', 'debugStream', 'hasRegisteredDebugStreamOperator',
+  'convert', 'canConvert', 'view', 'canView',
+  'hasRegisteredConverterFunction', 'hasRegisteredMutableViewFunction',
+  'unregisterConverterFunction', 'unregisterMutableViewFunction',
+  'unregisterMetaType', 'iface', 'registerHelper'. It can be made from
+  Python, in 4 ways; see '__init__'. The data members of Qt's QMetaType that
+  Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,48 +75,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     cute class yet.
   - Qt's 'int QMetaType::type(const ::QByteArray &typeName)': names
     '::QByteArray', which has no cute class yet.
-  - Qt's 'void *QMetaType::create(int type, const void *copy)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QMetaType::destroy(int type, void *data)': names 'void', which
-    has no cute class yet.
-  - Qt's 'void *QMetaType::construct(int type, void *where, const void
-    *copy)': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaType::destruct(int type, void *where)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void *QMetaType::create(const void *copy) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QMetaType::destroy(void *data) const': names 'void', which has
-    no cute class yet.
-  - Qt's 'void *QMetaType::construct(void *where, const void *copy) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QMetaType::destruct(void *data) const': names 'void', which
-    has no cute class yet.
-  - Qt's 'QPartialOrdering QMetaType::compare(const void *lhs, const void
-    *rhs) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::save(QDataStream &stream, const void *data) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::load(QDataStream &stream, void *data) const': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::save(QDataStream &stream, int type, const void
-    *data)': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::load(QDataStream &stream, int type, void *data)':
-    names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int
-    typeId)': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::convert(QMetaType fromType, const void *from,
-    QMetaType toType, void *to)': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::view(QMetaType fromType, void *from, QMetaType
-    toType, void *to)': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::convert(const void *from, int fromTypeId, void *to,
-    int toTypeId)': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::compare(const void *lhs, const void *rhs, int
-    typeId, int *result)': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs, int
-    typeId, int *result)': names 'void', which has no cute class yet.
   - Qt's 'bool QMetaType::registerConverterFunction(const ConverterFunction
     &f, QMetaType from, QMetaType to)': names 'QMetaType::ConverterFunction',
     which has no cute class yet.
@@ -141,14 +103,12 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaType back gives a copy the ritual made for
     Python, in a new cute QMetaType.
-  - Each name of Qt's QMetaType that has no cute function yet, 'compare',
-    'construct', 'convert', 'create', 'debugStream', 'destroy', 'destruct',
-    'equals', 'fromType', 'load', 'registerConverter',
-    'registerConverterFunction', 'registerConverterImpl',
-    'registerMutableView', 'registerMutableViewFunction',
-    'registerMutableViewImpl', 'registerNormalizedTypedef', 'save', 'view',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Each name of Qt's QMetaType that has no cute function yet, 'fromType',
+    'registerConverter', 'registerConverterFunction',
+    'registerConverterImpl', 'registerMutableView',
+    'registerMutableViewFunction', 'registerMutableViewImpl',
+    'registerNormalizedTypedef', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMetaType, each a class in here as in C++,
@@ -404,6 +364,242 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(int)
+  @overload(int, object)
+  def create(type: int, copy: object = None) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaType::create(int type, const void *copy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#create
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaType::create(int type, const void *copy)
+    copy = CuteMixin._memoryOf(copy, None, False)
+    return Rituals.call('ritual_ZN9QMetaType6createEiPKv', type, copy[0])
+
+  @overload()
+  @overload(object)
+  def create(self, copy: object = None) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaType::create(const void *copy) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#create
+
+    Parameters
+    ----------
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaType::create(const void *copy) const
+    copy = self._memoryOf(copy, None, False)
+    return self.uglySide.call('ritual_ZNK9QMetaType6createEPKv', copy[0])
+
+  @staticmethod
+  @overload(int, object)
+  def destroy(type: int, data: object) -> None:
+    """
+    Calls Qt's 'void QMetaType::destroy(int type, void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#destroy
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaType::destroy(int type, void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    Rituals.call('ritual_ZN9QMetaType7destroyEiPv', type, data[0])
+
+  @overload(object)
+  def destroy(self, data: object) -> None:
+    """
+    Calls Qt's 'void QMetaType::destroy(void *data) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#destroy
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaType::destroy(void *data) const
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call('ritual_ZNK9QMetaType7destroyEPv', data[0])
+
+  @staticmethod
+  @overload(int, object, object)
+  def construct(type: int, where: object, copy: object) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaType::construct(int type, void *where, const void
+    *copy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#construct
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    where : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaType::construct(int type, void *where, const void *copy)
+    where = CuteMixin._memoryOf(where, None, True)
+    copy = CuteMixin._memoryOf(copy, None, False)
+    return Rituals.call(
+        'ritual_ZN9QMetaType9constructEiPvPKv', type, where[0], copy[0],
+    )
+
+  @overload(object)
+  @overload(object, object)
+  def construct(self, where: object, copy: object = None) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaType::construct(void *where, const void *copy)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#construct
+
+    Parameters
+    ----------
+
+    where : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaType::construct(void *where, const void *copy) const
+    where = self._memoryOf(where, None, True)
+    copy = self._memoryOf(copy, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK9QMetaType9constructEPvPKv', where[0], copy[0],
+    )
+
+  @staticmethod
+  @overload(int, object)
+  def destruct(type: int, where: object) -> None:
+    """
+    Calls Qt's 'void QMetaType::destruct(int type, void *where)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#destruct
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    where : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaType::destruct(int type, void *where)
+    where = CuteMixin._memoryOf(where, None, True)
+    Rituals.call('ritual_ZN9QMetaType8destructEiPv', type, where[0])
+
+  @overload(object)
+  def destruct(self, data: object) -> None:
+    """
+    Calls Qt's 'void QMetaType::destruct(void *data) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#destruct
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaType::destruct(void *data) const
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call('ritual_ZNK9QMetaType8destructEPv', data[0])
+
+  @staticmethod
+  @overload(int)
   def isRegistered(type: int) -> bool:
     """
     Calls Qt's 'bool QMetaType::isRegistered(int type)'.
@@ -468,6 +664,99 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return QMetaType._cuteOwning(address)
 
   @staticmethod
+  @overload(THIS, object, THIS, object)
+  def convert(
+      fromType: QMetaType,
+      from_: object,
+      toType: QMetaType,
+      to: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::convert(QMetaType fromType, const void *from,
+    QMetaType toType, void *to)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#convert
+
+    Parameters
+    ----------
+
+    fromType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    from_ : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    toType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    to : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QMetaType::convert(QMetaType fromType, const void *from,
+    #      QMetaType toType, void *to)
+    from_ = CuteMixin._memoryOf(from_, None, False)
+    to = CuteMixin._memoryOf(to, None, True)
+    return Rituals.call(
+        'ritual_ZN9QMetaType7convertES_PKvS_Pv',
+        CuteMixin._valueOf(fromType), from_[0], CuteMixin._valueOf(toType),
+        to[0],
+    )
+
+  @staticmethod
+  @overload(object, int, object, int)
+  def convert(
+      from_: object,
+      fromTypeId: int,
+      to: object,
+      toTypeId: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::convert(const void *from, int fromTypeId,
+    void *to, int toTypeId)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#convert
+
+    Parameters
+    ----------
+
+    from_ : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    fromTypeId : int
+      Passed on as it is.
+
+    to : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    toTypeId : int
+      Passed on as it is.
+    """
+    #  bool QMetaType::convert(const void *from, int fromTypeId, void *to,
+    #      int toTypeId)
+    from_ = CuteMixin._memoryOf(from_, None, False)
+    to = CuteMixin._memoryOf(to, None, True)
+    return Rituals.call(
+        'ritual_ZN9QMetaType7convertEPKviPvi',
+        from_[0], fromTypeId, to[0], toTypeId,
+    )
+
+  @staticmethod
   @overload(THIS, THIS)
   def canConvert(fromType: QMetaType, toType: QMetaType) -> bool:
     """
@@ -491,6 +780,55 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN9QMetaType10canConvertES_S_',
         CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
+    )
+
+  @staticmethod
+  @overload(THIS, object, THIS, object)
+  def view(
+      fromType: QMetaType,
+      from_: object,
+      toType: QMetaType,
+      to: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::view(QMetaType fromType, void *from,
+    QMetaType toType, void *to)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#view
+
+    Parameters
+    ----------
+
+    fromType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    from_ : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    toType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    to : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QMetaType::view(QMetaType fromType, void *from, QMetaType toType,
+    #      void *to)
+    from_ = CuteMixin._memoryOf(from_, None, True)
+    to = CuteMixin._memoryOf(to, None, True)
+    return Rituals.call(
+        'ritual_ZN9QMetaType4viewES_PvS_S0_',
+        CuteMixin._valueOf(fromType), from_[0], CuteMixin._valueOf(toType),
+        to[0],
     )
 
   @staticmethod
@@ -840,6 +1178,164 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     chars = self.uglySide.call('ritual_ZNK9QMetaType4nameEv')
     return None if not chars else ctypes.string_at(chars).decode()
 
+  @overload(object, object)
+  def compare(self, lhs: object, rhs: object) -> QPartialOrdering:
+    """
+    Calls Qt's 'QPartialOrdering QMetaType::compare(const void *lhs, const
+    void *rhs) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#compare
+
+    Parameters
+    ----------
+
+    lhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    rhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    QPartialOrdering
+      A new cute QPartialOrdering around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QPartialOrdering QMetaType::compare(const void *lhs, const void *rhs)
+    #      const
+    lhs = self._memoryOf(lhs, None, False)
+    rhs = self._memoryOf(rhs, None, False)
+    address = self.uglySide.call(
+        'ritual_ZNK9QMetaType7compareEPKvS1_', lhs[0], rhs[0],
+    )
+    from . import QPartialOrdering
+    return QPartialOrdering._cuteOwning(address)
+
+  @staticmethod
+  @overload(object, object, int)
+  def compare(lhs: object, rhs: object, typeId: int) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QMetaType::compare(const void *lhs, const void *rhs, int
+    typeId, int *result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#compare
+
+    Parameters
+    ----------
+
+    lhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    rhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    typeId : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QMetaType::compare(const void *lhs, const void *rhs, int typeId,
+    #      int *result)
+    lhs = CuteMixin._memoryOf(lhs, None, False)
+    rhs = CuteMixin._memoryOf(rhs, None, False)
+    result = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN9QMetaType7compareEPKvS1_iPi',
+        lhs[0], rhs[0], typeId, ctypes.addressof(result),
+    )
+    return given, result.value
+
+  @overload(object, object)
+  def equals(self, lhs: object, rhs: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#equals
+
+    Parameters
+    ----------
+
+    lhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    rhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaType::equals(const void *lhs, const void *rhs) const
+    lhs = self._memoryOf(lhs, None, False)
+    rhs = self._memoryOf(rhs, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK9QMetaType6equalsEPKvS1_', lhs[0], rhs[0],
+    )
+
+  @staticmethod
+  @overload(object, object, int)
+  def equals(lhs: object, rhs: object, typeId: int) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs, int
+    typeId, int *result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#equals
+
+    Parameters
+    ----------
+
+    lhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    rhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    typeId : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QMetaType::equals(const void *lhs, const void *rhs, int typeId,
+    #      int *result)
+    lhs = CuteMixin._memoryOf(lhs, None, False)
+    rhs = CuteMixin._memoryOf(rhs, None, False)
+    result = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN9QMetaType6equalsEPKvS1_iPi',
+        lhs[0], rhs[0], typeId, ctypes.addressof(result),
+    )
+    return given, result.value
+
   @overload()
   def isDefaultConstructible(self) -> bool:
     """
@@ -1008,6 +1504,127 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::isOrdered() const
     return self.uglySide.call('ritual_ZNK9QMetaType9isOrderedEv')
+
+  @overload(QDataStream, object)
+  def save(self, stream: QDataStream, data: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::save(QDataStream &stream, const void *data)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#save
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaType::save(QDataStream &stream, const void *data) const
+    data = self._memoryOf(data, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK9QMetaType4saveER11QDataStreamPKv',
+        self._addressOf(stream), data[0],
+    )
+
+  @staticmethod
+  @overload(QDataStream, int, object)
+  def save(stream: QDataStream, type: int, data: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::save(QDataStream &stream, int type, const
+    void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#save
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaType::save(QDataStream &stream, int type, const void *data)
+    data = CuteMixin._memoryOf(data, None, False)
+    return Rituals.call(
+        'ritual_ZN9QMetaType4saveER11QDataStreamiPKv',
+        CuteMixin._addressOf(stream), type, data[0],
+    )
+
+  @overload(QDataStream, object)
+  def load(self, stream: QDataStream, data: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::load(QDataStream &stream, void *data) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#load
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QMetaType::load(QDataStream &stream, void *data) const
+    data = self._memoryOf(data, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK9QMetaType4loadER11QDataStreamPv',
+        self._addressOf(stream), data[0],
+    )
+
+  @staticmethod
+  @overload(QDataStream, int, object)
+  def load(stream: QDataStream, type: int, data: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::load(QDataStream &stream, int type, void
+    *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#load
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QMetaType::load(QDataStream &stream, int type, void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    return Rituals.call(
+        'ritual_ZN9QMetaType4loadER11QDataStreamiPv',
+        CuteMixin._addressOf(stream), type, data[0],
+    )
 
   def hasRegisteredDataStreamOperators(self) -> bool:
     """
@@ -1310,6 +1927,65 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  void QMetaType::registerType() const
     self.uglySide.call('ritual_ZNK9QMetaType12registerTypeEv')
 
+  @overload(QDebug, object)
+  def debugStream(self, dbg: QDebug, rhs: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#debugStream
+
+    Parameters
+    ----------
+
+    dbg : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    rhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaType::debugStream(QDebug &dbg, const void *rhs)
+    rhs = self._memoryOf(rhs, None, False)
+    return self.uglySide.call(
+        'ritual_ZN9QMetaType11debugStreamER6QDebugPKv',
+        self._addressOf(dbg), rhs[0],
+    )
+
+  @staticmethod
+  @overload(QDebug, object, int)
+  def debugStream(dbg: QDebug, rhs: object, typeId: int) -> bool:
+    """
+    Calls Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int
+    typeId)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#debugStream
+
+    Parameters
+    ----------
+
+    dbg : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    rhs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    typeId : int
+      Passed on as it is.
+    """
+    #  bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int typeId)
+    rhs = CuteMixin._memoryOf(rhs, None, False)
+    return Rituals.call(
+        'ritual_ZN9QMetaType11debugStreamER6QDebugPKvi',
+        CuteMixin._addressOf(dbg), rhs[0], typeId,
+    )
+
   def iface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
     """
     Calls Qt's 'const QtPrivate::QMetaTypeInterface *QMetaType::iface()'.
@@ -1328,125 +2004,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   @staticmethod
-  def compare(*__, **_) -> Never:
-    """
-    - Qt's 'QPartialOrdering QMetaType::compare(const void *lhs, const void
-      *rhs) const': names 'void', which has no cute class yet.
-    - Qt's 'bool QMetaType::compare(const void *lhs, const void *rhs, int
-      typeId, int *result)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.compare' has no cute function yet. Qt's "
-        "'QPartialOrdering QMetaType::compare(const void *lhs, const void "
-        "*rhs) const': names 'void', which has no cute class yet. Qt's "
-        "'bool QMetaType::compare(const void *lhs, const void *rhs, int "
-        "typeId, int *result)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def construct(*__, **_) -> Never:
-    """
-    - Qt's 'void *QMetaType::construct(int type, void *where, const void
-      *copy)': names 'void', which has no cute class yet.
-    - Qt's 'void *QMetaType::construct(void *where, const void *copy) const':
-      names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.construct' has no cute function yet. Qt's 'void "
-        "*QMetaType::construct(int type, void *where, const void *copy)': "
-        "names 'void', which has no cute class yet. Qt's 'void "
-        "*QMetaType::construct(void *where, const void *copy) const': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def convert(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaType::convert(QMetaType fromType, const void *from,
-      QMetaType toType, void *to)': names 'void', which has no cute class
-      yet.
-    - Qt's 'bool QMetaType::convert(const void *from, int fromTypeId, void
-      *to, int toTypeId)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.convert' has no cute function yet. Qt's 'bool "
-        "QMetaType::convert(QMetaType fromType, const void *from, QMetaType "
-        "toType, void *to)': names 'void', which has no cute class yet. "
-        "Qt's 'bool QMetaType::convert(const void *from, int fromTypeId, "
-        "void *to, int toTypeId)': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    - Qt's 'void *QMetaType::create(int type, const void *copy)': names
-      'void', which has no cute class yet.
-    - Qt's 'void *QMetaType::create(const void *copy) const': names 'void',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.create' has no cute function yet. Qt's 'void "
-        "*QMetaType::create(int type, const void *copy)': names 'void', "
-        "which has no cute class yet. Qt's 'void *QMetaType::create(const "
-        "void *copy) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def debugStream(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)': names
-      'void', which has no cute class yet.
-    - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int
-      typeId)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.debugStream' has no cute function yet. Qt's 'bool "
-        "QMetaType::debugStream(QDebug &dbg, const void *rhs)': names "
-        "'void', which has no cute class yet. Qt's 'bool "
-        "QMetaType::debugStream(QDebug &dbg, const void *rhs, int typeId)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def destroy(*__, **_) -> Never:
-    """
-    - Qt's 'void QMetaType::destroy(int type, void *data)': names 'void',
-      which has no cute class yet.
-    - Qt's 'void QMetaType::destroy(void *data) const': names 'void', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.destroy' has no cute function yet. Qt's 'void "
-        "QMetaType::destroy(int type, void *data)': names 'void', which has "
-        "no cute class yet. Qt's 'void QMetaType::destroy(void *data) "
-        "const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def destruct(*__, **_) -> Never:
-    """
-    - Qt's 'void QMetaType::destruct(int type, void *where)': names 'void',
-      which has no cute class yet.
-    - Qt's 'void QMetaType::destruct(void *data) const': names 'void', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.destruct' has no cute function yet. Qt's 'void "
-        "QMetaType::destruct(int type, void *where)': names 'void', which "
-        "has no cute class yet. Qt's 'void QMetaType::destruct(void *data) "
-        "const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs) const':
-      names 'void', which has no cute class yet.
-    - Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs, int
-      typeId, int *result)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.equals' has no cute function yet. Qt's 'bool "
-        "QMetaType::equals(const void *lhs, const void *rhs) const': names "
-        "'void', which has no cute class yet. Qt's 'bool "
-        "QMetaType::equals(const void *lhs, const void *rhs, int typeId, "
-        "int *result)': names 'void', which has no cute class yet.")
-
-  @staticmethod
   def fromType(*__, **_) -> Never:
     """
     Qt's 'QMetaType::fromType': a template: a pattern and no single function.
@@ -1455,21 +2012,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         "'QMetaType.fromType' has no cute function yet. Qt's "
         "'QMetaType::fromType': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def load(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaType::load(QDataStream &stream, void *data) const':
-      names 'void', which has no cute class yet.
-    - Qt's 'bool QMetaType::load(QDataStream &stream, int type, void *data)':
-      names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.load' has no cute function yet. Qt's 'bool "
-        "QMetaType::load(QDataStream &stream, void *data) const': names "
-        "'void', which has no cute class yet. Qt's 'bool "
-        "QMetaType::load(QDataStream &stream, int type, void *data)': names "
-        "'void', which has no cute class yet.")
 
   @staticmethod
   def registerConverter(*__, **_) -> Never:
@@ -1553,32 +2095,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray "
         "&normalizedTypeName, QMetaType type)': names '::QByteArray', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def save(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaType::save(QDataStream &stream, const void *data)
-      const': names 'void', which has no cute class yet.
-    - Qt's 'bool QMetaType::save(QDataStream &stream, int type, const void
-      *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.save' has no cute function yet. Qt's 'bool "
-        "QMetaType::save(QDataStream &stream, const void *data) const': "
-        "names 'void', which has no cute class yet. Qt's 'bool "
-        "QMetaType::save(QDataStream &stream, int type, const void *data)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def view(*__, **_) -> Never:
-    """
-    Qt's 'bool QMetaType::view(QMetaType fromType, void *from, QMetaType
-    toType, void *to)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaType.view' has no cute function yet. Qt's 'bool "
-        "QMetaType::view(QMetaType fromType, void *from, QMetaType toType, "
-        "void *to)': names 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QMetaType>': the list of QMetaType, which 'QList[QMetaType]'

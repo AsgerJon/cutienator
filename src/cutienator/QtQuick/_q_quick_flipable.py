@@ -43,10 +43,10 @@ class QQuickFlipable(QQuickItem):
   -----------
 
   Every function of Qt's QQuickFlipable that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'front', 'setFront',
+  call so far, 13 names in all: 'metaObject', 'tr', 'front', 'setFront',
   'back', 'setBack', 'side', 'frontChanged', 'backChanged', 'sideChanged',
-  'updatePolish', 'retransformBack'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'updatePolish', 'retransformBack', 'd_func'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +57,8 @@ class QQuickFlipable(QQuickItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickFlipable::~QQuickFlipable()': the destructor: Python never
     removes a C++ QQuickFlipable.
-  - Qt's 'QQuickFlipablePrivate *QQuickFlipable::d_func()': gives
-    'QQuickFlipablePrivate', which has no cute class yet.
-  - Qt's 'const QQuickFlipablePrivate *QQuickFlipable::d_func() const': gives
-    'QQuickFlipablePrivate', which has no cute class yet.
+  - Qt's 'const QQuickFlipablePrivate *QQuickFlipable::d_func() const': takes
+    in Python what 'QQuickFlipablePrivate *QQuickFlipable::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -148,6 +146,9 @@ class QQuickFlipable(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlipable'
+  #  The signals Qt declares in QQuickFlipable, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('frontChanged', 'backChanged', 'sideChanged')
 
   #  What C++ makes a QQuickFlipable of, unasked, where a QQuickFlipable is
   #  taken: the one argument of each constructor Qt does not declare
@@ -390,3 +391,19 @@ class QQuickFlipable(QQuickItem):
     """
     #  void QQuickFlipable::retransformBack()
     self.uglySide.call('ritual_ZN14QQuickFlipable15retransformBackEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFlipablePrivate *QQuickFlipable::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickflipable.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFlipablePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickFlipablePrivate *QQuickFlipable::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickFlipable6d_funcEv')

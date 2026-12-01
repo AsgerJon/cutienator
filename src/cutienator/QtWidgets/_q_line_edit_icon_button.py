@@ -51,13 +51,14 @@ class QLineEditIconButton(QToolButton):
   -----------
 
   Every function of Qt's QLineEditIconButton that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'opacity',
-  'setOpacity', 'shouldHideWithText', 'setHideWithText', 'needsSpace',
-  'actionEvent', 'paintEvent', 'updateCursor', 'onAnimationFinished',
-  'lineEditPrivate'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QLineEditIconButton that Python can read are attributes, 3 in all:
-  'm_opacity', 'm_hideWithText', 'm_fadingOut'; see the section 'NAMESPACE'.
+  Python can call so far, 13 names in all: 'metaObject', 'opacity',
+  'setOpacity', 'animateShow', 'shouldHideWithText', 'setHideWithText',
+  'needsSpace', 'actionEvent', 'paintEvent', 'updateCursor',
+  'onAnimationFinished', 'startOpacityAnimation', 'lineEditPrivate'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QLineEditIconButton that Python
+  can read are attributes, 3 in all: 'm_opacity', 'm_hideWithText',
+  'm_fadingOut'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,10 @@ class QLineEditIconButton(QToolButton):
   What has no ritual
   ------------------
 
-  6 of the 19 functions Qt declares: 3 leans on 'QLineEditIconButton; 2 not a
-  gap; 1 leans on 'vtable for QLineEditIconButton', which Qt's source does
-  not mark for use from outside Qt and has no code for that could be taken.
+  4 of the 19 functions Qt declares: 2 not a gap; 1 leans on
+  'QLineEditIconButton; 1 leans on 'vtable for QLineEditIconButton', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -89,8 +91,8 @@ class QLineEditIconButton(QToolButton):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QLineEditIconButton that has no cute function yet,
-    '__init__', 'animateShow', 'startOpacityAnimation', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,6 +354,25 @@ class QLineEditIconButton(QToolButton):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(bool)
+  def animateShow(self, visible: bool) -> None:
+    """
+    Calls Qt's 'void QLineEditIconButton::animateShow(bool visible)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlineediticonbutton.html#animateShow
+
+    Parameters
+    ----------
+
+    visible : bool
+      Passed on as it is.
+    """
+    #  void QLineEditIconButton::animateShow(bool visible)
+    self.uglySide.call(
+        'ritual_ZN19QLineEditIconButton11animateShowEb', visible,
+    )
+
   @overload(QActionEvent)
   @overload(NoneType)
   def actionEvent(self, e: Optional[QActionEvent]) -> None:
@@ -420,30 +441,22 @@ class QLineEditIconButton(QToolButton):
         'ritual_ZN19QLineEditIconButton19onAnimationFinishedEv',
     )
 
-  @staticmethod
-  def animateShow(*__, **_) -> Never:
+  @overload(float)
+  def startOpacityAnimation(self, endValue: float) -> None:
     """
-    Qt's 'void QLineEditIconButton::animateShow(bool visible)': leans on
-    'QLineEditIconButton::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QLineEditIconButton.animateShow' has no cute function yet. Qt's "
-        "'void QLineEditIconButton::animateShow(bool visible)': leans on "
-        "'QLineEditIconButton::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    Calls Qt's 'void QLineEditIconButton::startOpacityAnimation(qreal
+    endValue)'.
 
-  @staticmethod
-  def startOpacityAnimation(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlineediticonbutton.html#startOpacityAnimation
+
+    Parameters
+    ----------
+
+    endValue : float
+      Passed on as it is.
     """
-    Qt's 'void QLineEditIconButton::startOpacityAnimation(qreal endValue)':
-    leans on 'QLineEditIconButton::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QLineEditIconButton.startOpacityAnimation' has no cute function "
-        "yet. Qt's 'void QLineEditIconButton::startOpacityAnimation(qreal "
-        "endValue)': leans on 'QLineEditIconButton::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  void QLineEditIconButton::startOpacityAnimation(qreal endValue)
+    self.uglySide.call(
+        'ritual_ZN19QLineEditIconButton21startOpacityAnimationEd', endValue,
+    )

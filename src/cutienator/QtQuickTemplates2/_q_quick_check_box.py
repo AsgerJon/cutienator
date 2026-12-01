@@ -51,11 +51,11 @@ class QQuickCheckBox(QQuickAbstractButton):
   -----------
 
   Every function of Qt's QQuickCheckBox that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'isTristate',
+  call so far, 15 names in all: 'metaObject', 'tr', 'isTristate',
   'setTristate', 'checkState', 'setCheckState', 'getNextCheckState',
   'setNextCheckState', 'tristateChanged', 'checkStateChanged',
-  'nextCheckStateChanged', 'defaultFont', 'nextCheckState'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'nextCheckStateChanged', 'defaultFont', 'buttonChange', 'nextCheckState',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +64,8 @@ class QQuickCheckBox(QQuickAbstractButton):
     inner workings.
   - Qt's 'int QQuickCheckBox::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickCheckBox::buttonChange(ButtonChange change)': names the
-    enum 'QQuickAbstractButton::ButtonChange', whose class cannot be named
-    here.
-  - Qt's 'QQuickCheckBoxPrivate *QQuickCheckBox::d_func()': gives
-    'QQuickCheckBoxPrivate', which has no cute class yet.
-  - Qt's 'const QQuickCheckBoxPrivate *QQuickCheckBox::d_func() const': gives
-    'QQuickCheckBoxPrivate', which has no cute class yet.
+  - Qt's 'const QQuickCheckBoxPrivate *QQuickCheckBox::d_func() const': takes
+    in Python what 'QQuickCheckBoxPrivate *QQuickCheckBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -147,6 +142,11 @@ class QQuickCheckBox(QQuickAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCheckBox'
+  #  The signals Qt declares in QQuickCheckBox, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'tristateChanged', 'checkStateChanged', 'nextCheckStateChanged',
+  )
 
   #  Fallback Variables
 
@@ -391,6 +391,29 @@ class QQuickCheckBox(QQuickAbstractButton):
     #  void QQuickCheckBox::nextCheckStateChanged()
     self.uglySide.call('ritual_ZN14QQuickCheckBox21nextCheckStateChangedEv')
 
+  @overload(QQuickAbstractButton.ButtonChange)
+  def buttonChange(self, change: QQuickAbstractButton.ButtonChange) -> None:
+    """
+    Calls Qt's 'void QQuickCheckBox::buttonChange(ButtonChange change)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcheckbox.html#buttonChange
+
+    Parameters
+    ----------
+
+    change : QQuickAbstractButton.ButtonChange
+      Passed on as its number.
+    """
+    #  void QQuickCheckBox::buttonChange(ButtonChange change)
+    ritual = (
+        'ritual_ZN14QQuickCheckBox12buttonChangeEN20QQuickAbstractButton12B'
+        'uttonChangeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQuickCheckBox12buttonChangeEN20QQuickAbstractBut'
+          'ton12ButtonChangeE')
+    self.uglySide.call(ritual, change.value)
+
   def nextCheckState(self) -> None:
     """
     Calls Qt's 'void QQuickCheckBox::nextCheckState()'.
@@ -402,3 +425,19 @@ class QQuickCheckBox(QQuickAbstractButton):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickCheckBox14nextCheckStateEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickCheckBoxPrivate *QQuickCheckBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcheckbox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickCheckBoxPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickCheckBoxPrivate *QQuickCheckBox::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickCheckBox6d_funcEv')

@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QWaylandClient, QWaylandCompositor, QWaylandSeat
@@ -48,10 +48,11 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgShell that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'initialize',
-  'interfaceName', 'ping', 'xdgSurfaceCreated', 'toplevelCreated',
-  'popupCreated', 'pong', 'handleSeatChanged', 'handleFocusChanged'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'interface', 'interfaceName', 'ping', 'xdgSurfaceCreated',
+  'toplevelCreated', 'popupCreated', 'pong', 'handleSeatChanged',
+  'handleFocusChanged'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,12 +61,9 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandXdgShell::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()': gives
-    'QWaylandXdgShellPrivate', which has no cute class yet.
   - Qt's 'const QWaylandXdgShellPrivate *QWaylandXdgShell::d_func() const':
-    gives 'QWaylandXdgShellPrivate', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandXdgShell::interface()': gives
-    'struct wl_interface', which has no cute class yet.
+    takes in Python what 'QWaylandXdgShellPrivate
+    *QWaylandXdgShell::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -83,9 +81,6 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandXdgShell.
-  - Each name of Qt's QWaylandXdgShell that has no cute function yet,
-    'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +131,23 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface *QWaylandXdgShell::interface()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgshell.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandXdgShell::interface()
+    return Rituals.call('ritual_ZN16QWaylandXdgShell9interfaceEv')
+
+  @staticmethod
   def interfaceName() -> QByteArray:
     """
     Calls Qt's 'QByteArray QWaylandXdgShell::interfaceName()'.
@@ -161,6 +173,11 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandXdgShell'
+  #  The signals Qt declares in QWaylandXdgShell, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'xdgSurfaceCreated', 'toplevelCreated', 'popupCreated', 'pong',
+  )
 
   #  The functions Qt calls itself that QWaylandXdgShell is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -279,6 +296,22 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgshell.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgShellPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()
+    return self.uglySide.call('ritual_ZN16QWaylandXdgShell6d_funcEv')
 
   def initialize(self) -> None:
     """
@@ -494,29 +527,3 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
         'S1_',
         self._addressOf(newSurface), self._addressOf(oldSurface),
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()': gives
-      'QWaylandXdgShellPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandXdgShellPrivate *QWaylandXdgShell::d_func() const':
-      gives 'QWaylandXdgShellPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgShell.d_func' has no cute function yet. Qt's "
-        "'QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()': gives "
-        "'QWaylandXdgShellPrivate', which has no cute class yet. Qt's "
-        "'const QWaylandXdgShellPrivate *QWaylandXdgShell::d_func() const': "
-        "gives 'QWaylandXdgShellPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandXdgShell::interface()': gives
-    'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgShell.interface' has no cute function yet. Qt's 'const "
-        "struct wl_interface *QWaylandXdgShell::interface()': gives 'struct "
-        "wl_interface', which has no cute class yet.")

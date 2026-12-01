@@ -23,6 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QQStyleKitControl
 
 
 class QQStyleKitControlState(QQStyleKitControlProperties):
@@ -38,13 +39,13 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   -----------
 
   Every function of Qt's QQStyleKitControlState that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'nestedState',
-  'pressedChanged', 'hoveredChanged', 'focusedChanged', 'checkedChanged',
-  'disabledChanged', 'highlightedChanged', 'verticalChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QQStyleKitControlState that Python can
-  read are attributes, 1 in all: 'm_nestedState'; see the section
-  'NAMESPACE'.
+  Python can call so far, 10 names in all: 'metaObject', 'control',
+  'nestedState', 'pressedChanged', 'hoveredChanged', 'focusedChanged',
+  'checkedChanged', 'disabledChanged', 'highlightedChanged',
+  'verticalChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QQStyleKitControlState that Python can read are attributes, 1 in all:
+  'm_nestedState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +58,10 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   What has no ritual
   ------------------
 
-  15 of the 26 functions Qt declares: 9 leans on 'QQStyleKitControl; 2 not a
-  gap; 2 forbidden; 1 leans on 'QQStyleKitControlState; 1 leans on 'vtable
-  for QQStyleKitControlState', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  14 of the 26 functions Qt declares: 9 leans on 'vtable for
+  QQStyleKitControlState', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken; 2 not a gap; 2
+  forbidden; 1 leans on 'QQStyleKitControlState.
 
   What to expect
   --------------
@@ -77,9 +78,9 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQStyleKitControlState that has no cute function yet,
-    '__init__', 'checked', 'control', 'disabled', 'focused', 'highlighted',
-    'hovered', 'lazyCreateState', 'pressed', 'vertical', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'checked', 'disabled', 'focused', 'highlighted', 'hovered',
+    'lazyCreateState', 'pressed', 'vertical', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +94,12 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitControlState'
+  #  The signals Qt declares in QQStyleKitControlState, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'pressedChanged', 'hoveredChanged', 'focusedChanged', 'checkedChanged',
+      'disabledChanged', 'highlightedChanged', 'verticalChanged',
+  )
 
   #  Fallback Variables
 
@@ -145,6 +152,27 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def control(self) -> Optional[QQStyleKitControl]:
+    """
+    Calls Qt's 'QQStyleKitControl *QQStyleKitControlState::control() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitcontrolstate.html#control
+
+    Returns
+    -------
+
+    Optional[QQStyleKitControl]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQStyleKitControl *QQStyleKitControlState::control() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QQStyleKitControlState7controlEv',
+    )
+    from . import QQStyleKitControl
+    return QQStyleKitControl._cuteAt(address)
 
   def nestedState(self) -> QQSK.State:
     """
@@ -309,27 +337,13 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   def checked(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::checked() const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.checked' has no cute function yet. Qt's "
         "'QQStyleKitControlState *QQStyleKitControlState::checked() const': "
-        "leans on 'QQStyleKitControl::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
-
-  @staticmethod
-  def control(*__, **_) -> Never:
-    """
-    Qt's 'QQStyleKitControl *QQStyleKitControlState::control() const': leans
-    on 'QQStyleKitControl::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitControlState.control' has no cute function yet. Qt's "
-        "'QQStyleKitControl *QQStyleKitControlState::control() const': "
-        "leans on 'QQStyleKitControl::staticMetaObject', which Qt's source "
+        "leans on 'vtable for QQStyleKitControlState', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -337,13 +351,13 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   def disabled(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::disabled() const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.disabled' has no cute function yet. Qt's "
         "'QQStyleKitControlState *QQStyleKitControlState::disabled() "
-        "const': leans on 'QQStyleKitControl::staticMetaObject', which Qt's "
+        "const': leans on 'vtable for QQStyleKitControlState', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
 
@@ -351,13 +365,13 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   def focused(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::focused() const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.focused' has no cute function yet. Qt's "
         "'QQStyleKitControlState *QQStyleKitControlState::focused() const': "
-        "leans on 'QQStyleKitControl::staticMetaObject', which Qt's source "
+        "leans on 'vtable for QQStyleKitControlState', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -365,29 +379,28 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   def highlighted(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::highlighted()
-    const': leans on 'QQStyleKitControl::staticMetaObject', which Qt's source
+    const': leans on 'vtable for QQStyleKitControlState', which Qt's source
     does not mark for use from outside Qt and has no code for that could be
     taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.highlighted' has no cute function yet. "
         "Qt's 'QQStyleKitControlState "
-        "*QQStyleKitControlState::highlighted() const': leans on "
-        "'QQStyleKitControl::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "*QQStyleKitControlState::highlighted() const': leans on 'vtable "
+        "for QQStyleKitControlState', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def hovered(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::hovered() const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.hovered' has no cute function yet. Qt's "
         "'QQStyleKitControlState *QQStyleKitControlState::hovered() const': "
-        "leans on 'QQStyleKitControl::staticMetaObject', which Qt's source "
+        "leans on 'vtable for QQStyleKitControlState', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -396,14 +409,14 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
     """
     Qt's 'QQStyleKitControlState
     *QQStyleKitControlState::lazyCreateState(QQSK::StateFlag state) const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.lazyCreateState' has no cute function yet. "
         "Qt's 'QQStyleKitControlState "
         "*QQStyleKitControlState::lazyCreateState(QQSK::StateFlag state) "
-        "const': leans on 'QQStyleKitControl::staticMetaObject', which Qt's "
+        "const': leans on 'vtable for QQStyleKitControlState', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
 
@@ -411,13 +424,13 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   def pressed(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::pressed() const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.pressed' has no cute function yet. Qt's "
         "'QQStyleKitControlState *QQStyleKitControlState::pressed() const': "
-        "leans on 'QQStyleKitControl::staticMetaObject', which Qt's source "
+        "leans on 'vtable for QQStyleKitControlState', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -425,12 +438,12 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   def vertical(*__, **_) -> Never:
     """
     Qt's 'QQStyleKitControlState *QQStyleKitControlState::vertical() const':
-    leans on 'QQStyleKitControl::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    leans on 'vtable for QQStyleKitControlState', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQStyleKitControlState.vertical' has no cute function yet. Qt's "
         "'QQStyleKitControlState *QQStyleKitControlState::vertical() "
-        "const': leans on 'QQStyleKitControl::staticMetaObject', which Qt's "
+        "const': leans on 'vtable for QQStyleKitControlState', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")

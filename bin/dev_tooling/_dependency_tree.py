@@ -378,7 +378,7 @@ class DependencyTree:
     """
     Gives a dict in which the generators keep what they worked out of
     this tree and would have to work out again: one dict for each
-    word, as 'hidden types'.
+    word, as 'class records'.
 
     The dict is the tree's own. It is new and empty when the parts are
     set, and again when 'setCuteNames' is called. It goes when the
@@ -499,9 +499,15 @@ class DependencyTree:
           self._missClass(name, infoSpec % entry['headerPath'])
           leftOut.append(key)
           continue
-        words = name.split('::')
-        outer = ('::'.join(words[:end]) for end in range(1, len(words) + 1))
-        if any(declared.get(o, 'public') != 'public' for o in outer):
+        #  A class Qt declares private or protected inside another is
+        #  a class of the tree as any other: nothing of C++ is private
+        #  to us, and the rituals are compiled with
+        #  '-fno-access-control'. Save one: the 'QPrivateSignal' that
+        #  'Q_OBJECT' declares in each class, Qt's mark that only the
+        #  class emits a signal, which the ritual makes itself.
+        if entry['insideId'] is not None and (
+            entry['ownName'] == 'QPrivateSignal'
+            and entry['access'] != 'public'):
           leftOut.append(key)
           continue
         #  Each class under its part, as 'tree["QtWidgets"]["QWidget"]'.
@@ -547,8 +553,11 @@ class DependencyTree:
       partName, name = key
       found = []  # type: List[str]
       for base in parents[key]:
+        #  The nearest scope first, even where the short name is also a
+        #  class of its own: QQC2's 'QCommonStyle' is built on QQC2's
+        #  'QStyle', not on QtWidgets'.
         words = name.split('::')[:-1]
-        while words and self._findPart('classes', base, partName) is None:
+        while words and not base.startswith('::'):
           spelled = '%s::%s' % ('::'.join(words), base)
           if self._findPart('classes', spelled, partName) is not None:
             base = spelled
@@ -1351,6 +1360,9 @@ class DependencyTree:
       command = (
           'clang++', '-std=gnu++17', *Machine.getCompilerFlags(),
           '-S', '-emit-llvm', '-ferror-limit=0',
+          #  As the rituals are compiled: a class Qt declares private
+          #  inside another is copied as any other.
+          '-fno-access-control',
           '-I%s' % HeaderReader.getQtHeaderFolder(),
           *private, sourceFile, '-o', compiledFile,
       )

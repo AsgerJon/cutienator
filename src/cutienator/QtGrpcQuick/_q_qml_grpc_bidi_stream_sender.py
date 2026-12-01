@@ -46,8 +46,9 @@ class QQmlGrpcBidiStreamSender(QObject):
   -----------
 
   Every function of Qt's QQmlGrpcBidiStreamSender that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'writeMessageImpl'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'writeMessageImpl', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +59,10 @@ class QQmlGrpcBidiStreamSender(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGrpcBidiStreamSender::~QQmlGrpcBidiStreamSender()': the
     destructor: Python never removes a C++ QQmlGrpcBidiStreamSender.
-  - Qt's 'QQmlGrpcBidiStreamSenderPrivate
-    *QQmlGrpcBidiStreamSender::d_func()': gives
-    'QQmlGrpcBidiStreamSenderPrivate', which has no cute class yet.
   - Qt's 'const QQmlGrpcBidiStreamSenderPrivate
-    *QQmlGrpcBidiStreamSender::d_func() const': gives
-    'QQmlGrpcBidiStreamSenderPrivate', which has no cute class yet.
+    *QQmlGrpcBidiStreamSender::d_func() const': takes in Python what
+    'QQmlGrpcBidiStreamSenderPrivate *QQmlGrpcBidiStreamSender::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -267,13 +266,31 @@ class QQmlGrpcBidiStreamSender(QObject):
     ----------
 
     message : QProtobufMessage
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QProtobufMessage, which stays
+      Python's own.
     """
     #  void QQmlGrpcBidiStreamSender::writeMessageImpl(const QProtobufMessage
     #      &message) const
     self.uglySide.call(
         'ritual_ZNK24QQmlGrpcBidiStreamSender16writeMessageImplERK16QProtob'
         'ufMessage',
-        self._addressOf(message),
+        self._valueOf(message),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlGrpcBidiStreamSenderPrivate
+    *QQmlGrpcBidiStreamSender::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlgrpcbidistreamsender.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlGrpcBidiStreamSenderPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQmlGrpcBidiStreamSenderPrivate *QQmlGrpcBidiStreamSender::d_func()
+    return self.uglySide.call('ritual_ZN24QQmlGrpcBidiStreamSender6d_funcEv')

@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,16 +40,16 @@ class Symbol(QV4.StringOrSymbol):
   -----------
 
   Every function of Qt's QV4::Symbol that has a ritual and that Python can
-  call so far, 6 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultInternalClass', 'virtualDestroy', 'descriptiveString'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 7 names in all: '__dataTest', 'd_unchecked', 'd',
+  'defaultInternalClass', 'virtualDestroy', 'create', 'descriptiveString'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 3 forbidden; 2 leans on 'QV4; 1 not a
-  gap.
+  5 of the 12 functions Qt declares: 3 forbidden; 1 not a gap; 1 leans on
+  'QV4.
 
   What to expect
   --------------
@@ -62,9 +62,6 @@ class Symbol(QV4.StringOrSymbol):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Symbol.
-  - Each name of Qt's QV4::Symbol that has no cute function yet, 'create',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +124,44 @@ class Symbol(QV4.StringOrSymbol):
         'ritual_ZN3QV46Symbol14virtualDestroyEPNS_4Heap4BaseE',
         CuteMixin._addressOf(b),
     )
+
+  @staticmethod
+  @overload(WAIT['QV4.ExecutionEngine'], str)
+  @overload(NoneType, str)
+  def create(
+      e: Optional[QV4.ExecutionEngine],
+      s: str,
+  ) -> Optional[QV4.Heap.Symbol]:
+    """
+    Calls Qt's 'Heap::Symbol *QV4::Symbol::create(ExecutionEngine *e, const
+    QString &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-symbol.html#create
+
+    Parameters
+    ----------
+
+    e : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QV4.Heap.Symbol]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Heap::Symbol *QV4::Symbol::create(ExecutionEngine *e, const QString
+    #      &s)
+    address = Rituals.call(
+        'ritual_ZN3QV46Symbol6createEPNS_15ExecutionEngineERK7QString',
+        CuteMixin._addressOf(e), s,
+    )
+    return QV4.Heap.Symbol._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,16 +276,3 @@ class Symbol(QV4.StringOrSymbol):
     """
     #  void QV4::Symbol::__dataTest()
     self.uglySide.call('ritual_ZN3QV46Symbol10__dataTestEv')
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'Heap::Symbol *QV4::Symbol::create(ExecutionEngine *e, const QString
-    &s)': leans on 'QV4::Symbol::static_vtbl', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.Symbol.create' has no cute function yet. Qt's 'Heap::Symbol "
-        "*QV4::Symbol::create(ExecutionEngine *e, const QString &s)': leans "
-        "on 'QV4::Symbol::static_vtbl', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")

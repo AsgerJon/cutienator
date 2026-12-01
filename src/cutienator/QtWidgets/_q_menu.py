@@ -193,6 +193,9 @@ class QMenu(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMenu'
+  #  The signals Qt declares in QMenu, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('aboutToShow', 'aboutToHide', 'triggered', 'hovered')
 
   #  What C++ makes a QMenu of, unasked, where a QMenu is taken: the one
   #  argument of each constructor Qt does not declare 'explicit'. A call

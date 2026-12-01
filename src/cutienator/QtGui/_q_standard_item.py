@@ -47,6 +47,10 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QStandardItem: a plain Python object standing in
   front of one C++ QStandardItem.
 
+  C++ hands a QStandardItem around as a copy, so every C++ QStandardItem
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -73,8 +77,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QStandardItem::~QStandardItem()': the destructor: Python never
-    removes a C++ QStandardItem.
+  - Qt's 'QStandardItem::~QStandardItem()': the destructor: Python removes
+    its C++ QStandardItem by it, and has no other use for it.
   - Qt's 'QStandardItem &QStandardItem::operator=(const QStandardItem
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'const QStandardItemPrivate *QStandardItem::d_func() const': takes
@@ -90,7 +94,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QStandardItem.
+  - A function giving a QStandardItem back gives a copy the ritual made for
+    Python, in a new cute QStandardItem.
   """
 
   #  The enums Qt writes inside QStandardItem, each a class in here as in
@@ -179,6 +184,11 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
            ()),
       ),
   }
+
+  #  Qt's '~QStandardItem()'. Naming it makes this a value class: Python owns
+  #  every C++ QStandardItem behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN13QStandardItemD1Ev'
 
   #  Fallback Variables
 
@@ -1215,6 +1225,17 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStandardItem:
+    """
+    Gives a new QStandardItem made by Qt's copy constructor: a C++
+    QStandardItem of its own, which Python owns, holding what this one holds.
+    """
+    return QStandardItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QStandardItem:
+    """As '__copy__': C++ copies a QStandardItem whole."""
+    return QStandardItem(self)
+
   @overload(THIS)
   def __lt__(self, other: QStandardItem) -> bool:
     """
@@ -1227,12 +1248,12 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     other : QStandardItem
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QStandardItem, which stays
+      Python's own.
     """
     #  bool QStandardItem::operator<(const QStandardItem &other) const
     return self.uglySide.call(
-        'ritual_ZNK13QStandardItemltERKS_', self._addressOf(other),
+        'ritual_ZNK13QStandardItemltERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -1338,12 +1359,12 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     other : QStandardItem
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QStandardItem, which stays
+      Python's own.
     """
     #  QStandardItem::QStandardItem(const QStandardItem &other)
     self._noteCreation(QStandardItem, lambda: Rituals.call(
-        'ritual_ZN13QStandardItemC1ERKS_', self._addressOf(other),
+        'ritual_ZN13QStandardItemC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QStandardItemPrivate)

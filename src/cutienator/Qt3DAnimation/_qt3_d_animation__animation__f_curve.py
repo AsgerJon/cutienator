@@ -26,7 +26,7 @@ from ..QtCore import QList
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QJsonObject
 else:
@@ -50,13 +50,13 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::FCurve that has a ritual
-  and that Python can call so far, 10 names in all: 'keyframeCount',
+  and that Python can call so far, 12 names in all: 'keyframeCount',
   'appendKeyframe', 'clearKeyframes', 'localTime', 'keyframe', 'startTime',
-  'endTime', 'lowerKeyframeBound', 'read', 'setFromQChannelComponent'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DAnimation::Animation::FCurve that Python can read are attributes, 3 in
-  all: 'm_localTimes', 'm_keyframes', 'm_rangeFinder'; see the section
-  'NAMESPACE'.
+  'endTime', 'evaluateAtTime', 'evaluateAtTimeAsSlerp', 'lowerKeyframeBound',
+  'read', 'setFromQChannelComponent'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's Qt3DAnimation::Animation::FCurve
+  that Python can read are attributes, 3 in all: 'm_localTimes',
+  'm_keyframes', 'm_rangeFinder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +71,8 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 3 leans on 'Qt3DAnimation; 1 takes or
-  gives a type that cannot be passed yet.
+  1 of the 18 functions Qt declares: 1 takes or gives a type that cannot be
+  passed yet.
 
   What to expect
   --------------
@@ -87,9 +87,6 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DAnimation::Animation::FCurve back gives a copy
     the ritual made for Python, in a new cute
     Qt3DAnimation::Animation::FCurve.
-  - Each name of Qt's Qt3DAnimation::Animation::FCurve that has no cute
-    function yet, 'evaluateAtTime', 'evaluateAtTimeAsSlerp', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +258,98 @@ class FCurve(CuteMixin, metaclass=MetaCute):
     #  float Qt3DAnimation::Animation::FCurve::endTime() const
     return self.uglySide.call(
         'ritual_ZNK13Qt3DAnimation9Animation6FCurve7endTimeEv',
+    )
+
+  @overload(float)
+  def evaluateAtTime(self, localTime: float) -> float:
+    """
+    Calls Qt's 'float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float
+    localTime) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-fcurve.html#evaluateAtTime
+
+    Parameters
+    ----------
+
+    localTime : float
+      Passed on as it is.
+    """
+    #  float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float
+    #      localTime) const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEf',
+        localTime,
+    )
+
+  @overload(float, int)
+  def evaluateAtTime(self, localTime: float, lowerBound: int) -> float:
+    """
+    Calls Qt's 'float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float
+    localTime, int lowerBound) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-fcurve.html#evaluateAtTime
+
+    Parameters
+    ----------
+
+    localTime : float
+      Passed on as it is.
+
+    lowerBound : int
+      Passed on as it is.
+    """
+    #  float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float
+    #      localTime, int lowerBound) const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEfi',
+        localTime, lowerBound,
+    )
+
+  @overload(float, int, float, float, float)
+  def evaluateAtTimeAsSlerp(
+      self,
+      localTime: float,
+      lowerBound: int,
+      halfTheta: float,
+      sinHalfTheta: float,
+      reverseQ1: float,
+  ) -> float:
+    """
+    Calls Qt's 'float
+    Qt3DAnimation::Animation::FCurve::evaluateAtTimeAsSlerp(float localTime,
+    int lowerBound, float halfTheta, float sinHalfTheta, float reverseQ1)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-fcurve.html
+
+    Parameters
+    ----------
+
+    localTime : float
+      Passed on as it is.
+
+    lowerBound : int
+      Passed on as it is.
+
+    halfTheta : float
+      Passed on as it is.
+
+    sinHalfTheta : float
+      Passed on as it is.
+
+    reverseQ1 : float
+      Passed on as it is.
+    """
+    #  float Qt3DAnimation::Animation::FCurve::evaluateAtTimeAsSlerp(float
+    #      localTime, int lowerBound, float halfTheta, float sinHalfTheta,
+    #      float reverseQ1) const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation6FCurve21evaluateAtTimeAsSlerpE'
+        'fifff',
+        localTime, lowerBound, halfTheta, sinHalfTheta, reverseQ1,
     )
 
   @overload(float)
@@ -526,51 +615,3 @@ class FCurve(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation9Animation6FCurve4readERK11QJsonObject',
         self._valueOf(json),
     )
-
-  @staticmethod
-  def evaluateAtTime(*__, **_) -> Never:
-    """
-    - Qt's 'float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float
-      localTime) const': leans on
-      'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float
-      const*, float*)', which Qt's source does not mark for use from outside
-      Qt and has no code for that could be taken.
-    - Qt's 'float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float
-      localTime, int lowerBound) const': leans on
-      'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float
-      const*, float*)', which Qt's source does not mark for use from outside
-      Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.FCurve.evaluateAtTime' has no cute "
-        "function yet. Qt's 'float "
-        "Qt3DAnimation::Animation::FCurve::evaluateAtTime(float localTime) "
-        "const': leans on "
-        "'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float "
-        "const*, float*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's 'float "
-        "Qt3DAnimation::Animation::FCurve::evaluateAtTime(float localTime, "
-        "int lowerBound) const': leans on "
-        "'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float "
-        "const*, float*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def evaluateAtTimeAsSlerp(*__, **_) -> Never:
-    """
-    Qt's 'float Qt3DAnimation::Animation::FCurve::evaluateAtTimeAsSlerp(float
-    localTime, int lowerBound, float halfTheta, float sinHalfTheta, float
-    reverseQ1) const': leans on
-    'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float const*,
-    float*)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.FCurve.evaluateAtTimeAsSlerp' has no cute "
-        "function yet. Qt's 'float "
-        "Qt3DAnimation::Animation::FCurve::evaluateAtTimeAsSlerp(float "
-        "localTime, int lowerBound, float halfTheta, float sinHalfTheta, "
-        "float reverseQ1) const': leans on "
-        "'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float "
-        "const*, float*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")

@@ -657,6 +657,9 @@ class Surface3DController(Abstract3DController):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Surface3DController'
+  #  The signals Qt declares in Surface3DController, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('selectedSeriesChanged', 'flipHorizontalGridChanged')
 
   #  A C++ Surface3DController Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

@@ -146,6 +146,9 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DFileInstancing'
+  #  The signals Qt declares in QQuick3DFileInstancing, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('instanceCountChanged', 'sourceChanged')
 
   #  A C++ QQuick3DFileInstancing Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

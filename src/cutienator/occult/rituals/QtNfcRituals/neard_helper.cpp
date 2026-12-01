@@ -10,6 +10,11 @@
 //  Not written: the constructor, 'tr', 'instance', 'dbusObjectManager'
 //  (not inline), the signals and the private slots. The class declares
 //  no destructor, so none is written.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtNfc/qtnfcglobal.h>
 #include <QtNfc/qtnfc-config.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
@@ -22,6 +27,155 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_ZNK11NeardHelper10metaObjectEv(
     const NeardHelper *self) {
   return self->metaObject();
+}
+
+#endif  // QT_CONFIG(neard)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if QT_CONFIG(neard)
+#include <QtDBus/qdbusextratypes.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  void NeardHelper::tagFound(const QDBusObjectPath &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11NeardHelper8tagFoundERK15QDBusObjectPath(
+    NeardHelper *self,
+    const QDBusObjectPath *a0) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "NeardHelper")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "tagFound(const QDBusObjectPath &)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "tagFound(const QDBusObjectPath &)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(a0)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void NeardHelper::tagRemoved(const QDBusObjectPath &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11NeardHelper10tagRemovedERK15QDBusObjectPath(
+    NeardHelper *self,
+    const QDBusObjectPath *a0) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "NeardHelper")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "tagRemoved(const QDBusObjectPath &)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "tagRemoved(const QDBusObjectPath &)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(a0)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void NeardHelper::recordFound(const QDBusObjectPath &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11NeardHelper11recordFoundERK15QDBusObjectPath(
+    NeardHelper *self,
+    const QDBusObjectPath *a0) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "NeardHelper")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "recordFound(const QDBusObjectPath &)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "recordFound(const QDBusObjectPath &)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(a0)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void NeardHelper::recordRemoved(const QDBusObjectPath &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11NeardHelper13recordRemovedERK15QDBusObjectPath(
+    NeardHelper *self,
+    const QDBusObjectPath *a0) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "NeardHelper")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "recordRemoved(const QDBusObjectPath &)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "recordRemoved(const QDBusObjectPath &)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(a0)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void NeardHelper::interfacesRemoved(const QDBusObjectPath &a0, const
+//      QStringList &a1)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11NeardHelper17interfacesRemovedERK15QDBusObjectPathRK5QListI7QStringE(
+    NeardHelper *self,
+    const QDBusObjectPath *a0,
+    const QList<QString> *a1) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "NeardHelper")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "interfacesRemoved(const QDBusObjectPath &,const QStringList &)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "interfacesRemoved(const QDBusObjectPath &,const QStringList &)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(a0)),
+      const_cast<void *>(static_cast<const void *>(a1)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
 }
 
 #endif  // QT_CONFIG(neard)

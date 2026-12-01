@@ -45,7 +45,7 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::StaticValue that has a ritual and that Python
-  can call so far, 52 names in all: 'rawValue', 'setRawValue', 'valueOffset',
+  can call so far, 53 names in all: 'rawValue', 'setRawValue', 'valueOffset',
   'tagOffset', 'tagValue', 'setTagValue', 'value', 'tag', 'setTag', 'int_32',
   'setInt_32', 'uint_32', 'setEmpty', 'tagBitMask', 'type', 'quickType',
   'isEmpty', 'isNull', 'isBoolean', 'isInteger', 'isNullOrUndefined',
@@ -55,17 +55,15 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   'integerValue', 'tryIntegerConversion', 'toBoolean', 'toInt32',
   'asReturnedValue', 'fromReturnedValue', 'emptyValue', 'fromBoolean',
   'fromInt32', 'undefinedValue', 'nullValue', 'fromDouble', 'fromUInt32',
-  'toInteger', 'toUInt32', 'setM'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QV4::StaticValue that Python can read
-  are attributes, 1 in all: '_val'; see the section 'NAMESPACE'.
+  'toInteger', 'toUInt32', 'm', 'setM'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QV4::StaticValue that Python
+  can read are attributes, 1 in all: '_val'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'StaticValue &QV4::StaticValue::operator=(ReturnedValue v)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'HeapBasePtr QV4::StaticValue::m() const': gives 'Heap::Base', which
-    has no cute class yet.
   - Qt's 'QV4::StaticValue::~StaticValue()': the destructor: Python removes
     its C++ QV4::StaticValue by it, and has no other use for it.
 
@@ -88,7 +86,7 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::StaticValue back gives a copy the ritual made
     for Python, in a new cute QV4::StaticValue.
   - Each name of Qt's QV4::StaticValue that has no cute function yet,
-    'asValue', 'data_ptr', 'm', 'movePointerBits', 'rawValueRef',
+    'asValue', 'data_ptr', 'movePointerBits', 'rawValueRef',
     'retrievePointerBits', 'storePointerBits', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -823,6 +821,22 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV411StaticValue15asReturnedValueEv',
     )
 
+  def m(self) -> Optional[int]:
+    """
+    Calls Qt's 'HeapBasePtr QV4::StaticValue::m() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-staticvalue.html#m
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QV4::StaticValue::HeapBasePtr', as a
+      number; None when Qt gave back no address.
+    """
+    #  HeapBasePtr QV4::StaticValue::m() const
+    return self.uglySide.call('ritual_ZNK3QV411StaticValue1mEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1110,17 +1124,6 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
         "'QV4.StaticValue.data_ptr' has no cute function yet. Qt's "
         "'ReturnedValue *QV4::StaticValue::data_ptr()': takes or gives a "
         "type that cannot be passed yet: QV4::ReturnedValue *.")
-
-  @staticmethod
-  def m(*__, **_) -> Never:
-    """
-    Qt's 'HeapBasePtr QV4::StaticValue::m() const': gives 'Heap::Base', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.StaticValue.m' has no cute function yet. Qt's 'HeapBasePtr "
-        "QV4::StaticValue::m() const': gives 'Heap::Base', which has no "
-        "cute class yet.")
 
   @staticmethod
   def movePointerBits(*__, **_) -> Never:

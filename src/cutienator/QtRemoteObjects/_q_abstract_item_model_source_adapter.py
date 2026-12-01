@@ -13,6 +13,7 @@ QAbstractItemModelSourceAdapter binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtCore import QAbstractItemModel, QHash, QList, QObject
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QItemSelectionModel, QMetaObject
   from ..QtCore import QModelIndex, QPersistentModelIndex, QSize
@@ -52,15 +53,15 @@ class QAbstractItemModelSourceAdapter(QObject):
   -----------
 
   Every function of Qt's QAbstractItemModelSourceAdapter that has a ritual
-  and that Python can call so far, 15 names in all: 'metaObject',
+  and that Python can call so far, 16 names in all: 'metaObject',
   'selectionModel', 'availableRoles', 'roleNames', 'replicaSizeRequest',
   'replicaRowRequest', 'replicaCacheRequest', 'sourceRowsInserted',
   'sourceColumnsInserted', 'sourceRowsRemoved', 'sourceCurrentChanged',
   'sourceLayoutChanged', 'availableRolesChanged', 'currentChanged',
-  'layoutChanged'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QAbstractItemModelSourceAdapter that Python can read are attributes, 3 in
-  all: 'm_model', 'm_selectionModel', 'm_availableRoles'; see the section
+  'layoutChanged', 'fetchTree'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QAbstractItemModelSourceAdapter that Python can read are attributes, 3
+  in all: 'm_model', 'm_selectionModel', 'm_availableRoles'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -79,14 +80,13 @@ class QAbstractItemModelSourceAdapter(QObject):
   What has no ritual
   ------------------
 
-  17 of the 35 functions Qt declares: 9 the compiler refuses its ritual as it
+  16 of the 35 functions Qt declares: 9 the compiler refuses its ritual as it
   would be written here; 2 not a gap; 2 leans on
   'QAbstractItemModelSourceAdapter; 2 leans on
   'qRegisterNormalizedMetaType_QIntHash(QByteArray const&)', which Qt's
   source does not mark for use from outside Qt and has no code for that could
   be taken; 1 cannot be called and cannot be called through the meta-object
-  and cannot be copied; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  and cannot be copied.
 
   What to expect
   --------------
@@ -103,7 +103,7 @@ class QAbstractItemModelSourceAdapter(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractItemModelSourceAdapter that has no cute
-    function yet, '__init__', 'columnsInserted', 'dataChanged', 'fetchTree',
+    function yet, '__init__', 'columnsInserted', 'dataChanged',
     'registerTypes', 'replicaHeaderRequest', 'replicaSetCurrentIndex',
     'replicaSetData', 'rowsInserted', 'rowsMoved', 'rowsRemoved',
     'setAvailableRoles', 'sourceDataChanged', 'sourceRowsMoved', holds a
@@ -121,6 +121,12 @@ class QAbstractItemModelSourceAdapter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemModelSourceAdapter'
+  #  The signals Qt declares in QAbstractItemModelSourceAdapter, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'availableRolesChanged', 'dataChanged', 'rowsInserted', 'rowsRemoved',
+      'rowsMoved', 'currentChanged', 'columnsInserted', 'layoutChanged',
+  )
 
   #  Fallback Variables
 
@@ -791,6 +797,56 @@ class QAbstractItemModelSourceAdapter(QObject):
         self._valueOf(parents), hint.value,
     )
 
+  @overload(QModelIndex, int, QList[int])
+  def fetchTree(
+      self,
+      parent: QModelIndex,
+      size: int,
+      roles: QList[int],
+  ) -> Tuple[QList[QtPrivate.IndexValuePair], int]:
+    """
+    Calls Qt's 'QList<QtPrivate::IndexValuePair>
+    QAbstractItemModelSourceAdapter::fetchTree(const QModelIndex &parent,
+    size_t &size, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html#fetchTree
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    size : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[QList[QtPrivate.IndexValuePair], int]
+      A new cute list around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'size'.
+    """
+    #  QList<QtPrivate::IndexValuePair>
+    #      QAbstractItemModelSourceAdapter::fetchTree(const QModelIndex
+    #      &parent, size_t &size, const QList<int> &roles)
+    size = ctypes.c_size_t(size)
+    address = self.uglySide.call(
+        'ritual_ZN31QAbstractItemModelSourceAdapter9fetchTreeERK11QModelInd'
+        'exRmRK5QListIiE',
+        self._valueOf(parent), ctypes.addressof(size), self._valueOf(roles),
+    )
+    given = QList[QtPrivate.IndexValuePair]._cuteOwning(address)
+    return given, size.value
+
   @staticmethod
   def columnsInserted(*__, **_) -> Never:
     """
@@ -829,25 +885,6 @@ class QAbstractItemModelSourceAdapter(QObject):
         "here: static_cast from 'const QAbstractItemModelSourceAdapter *' "
         "to 'QObject *', which are not related by inheritance, is not "
         "allowed.")
-
-  @staticmethod
-  def fetchTree(*__, **_) -> Never:
-    """
-    Qt's 'QList<QtPrivate::IndexValuePair>
-    QAbstractItemModelSourceAdapter::fetchTree(const QModelIndex &parent,
-    size_t &size, const QList<int> &roles)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'createModelRoleData'; did you mean
-    'QModelRoleData'?.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.fetchTree' has no cute function "
-        "yet. Qt's 'QList<QtPrivate::IndexValuePair> "
-        "QAbstractItemModelSourceAdapter::fetchTree(const QModelIndex "
-        "&parent, size_t &size, const QList<int> &roles)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'createModelRoleData'; "
-        "did you mean 'QModelRoleData'?.")
 
   @staticmethod
   def registerTypes(*__, **_) -> Never:

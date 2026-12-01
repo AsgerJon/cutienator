@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qopenglprogrambinarycache_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryC1EPKvxj": [
+      "address", "address", "long long", "unsigned int"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache13MemCacheEntry4blob": [
+      "address", "address"
+    ],
+    "ritual_set_25QOpenGLProgramBinaryCache13MemCacheEntry4blob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache13MemCacheEntry6format": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QOpenGLProgramBinaryCache13MemCacheEntry6format": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

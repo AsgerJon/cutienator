@@ -22,16 +22,16 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate, QStringList
+from . import QQuickPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QQuickPath, QQuickPathElement
+  from . import QQuickPathElement
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QQuickPath = WAIT['QQuickPath']
   QQuickPathElement = WAIT['QQuickPathElement']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,11 +55,11 @@ class QQuickPathPrivate(QObjectPrivate):
   'removeLastPathElement', 'replacePathElement', 'clearPathElements',
   'enablePathElement', 'disablePathElement'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickPathPrivate that Python
-  can read are attributes, 16 in all: '_path', '_pathElements',
-  '_pointCache', '_attributes', '_pathCurves', '_pathTexts', 'prevBez',
-  'pathLength', 'scale', 'closed', 'componentComplete', 'isShapePath',
-  'simplify', 'processPending', 'asynchronous', 'useCustomPath'; see the
-  section 'NAMESPACE'.
+  can read are attributes, 17 in all: '_path', '_pathElements',
+  '_pointCache', '_attributePoints', '_attributes', '_pathCurves',
+  '_pathTexts', 'prevBez', 'pathLength', 'scale', 'closed',
+  'componentComplete', 'isShapePath', 'simplify', 'processPending',
+  'asynchronous', 'useCustomPath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,6 +161,7 @@ class QQuickPathPrivate(QObjectPrivate):
   _path = Field()
   _pathElements = Field()
   _pointCache = Field()
+  _attributePoints = Field()
   _attributes = Field()
   _pathCurves = Field()
   _pathTexts = Field()
@@ -224,6 +225,21 @@ class QQuickPathPrivate(QObjectPrivate):
     )
     from ..QtCore import QPointF
     return QList[QPointF]._cuteInside(address, self)
+
+  @_attributePoints.GET
+  def _getAttributePoints(self) -> QList[QQuickPath.AttributePoint]:
+    """
+    Reads Qt's data member 'QList<QQuickPath::AttributePoint>
+    QQuickPathPrivate::_attributePoints' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickPathPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickPath::AttributePoint>
+    #      QQuickPathPrivate::_attributePoints
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate16_attributePoints',
+    )
+    return QList[QQuickPath.AttributePoint]._cuteInside(address, self)
 
   @_attributes.GET
   def _getAttributes(self) -> QStringList:
@@ -418,6 +434,28 @@ class QQuickPathPrivate(QObjectPrivate):
     #  writes the data member QList<QPointF> QQuickPathPrivate::_pointCache
     self.uglySide.call(
         'ritual_set_17QQuickPathPrivate11_pointCache', self._valueOf(value),
+    )
+
+  @_attributePoints.SET
+  def _setAttributePoints(
+      self,
+      value: QList[QQuickPath.AttributePoint],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickPath::AttributePoint>
+    QQuickPathPrivate::_attributePoints'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickPath.AttributePoint](value)
+    if not isinstance(value, QList[QQuickPath.AttributePoint]):
+      raise TypeException(
+          '_attributePoints', value, QList[QQuickPath.AttributePoint])
+    #  writes the data member QList<QQuickPath::AttributePoint>
+    #      QQuickPathPrivate::_attributePoints
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate16_attributePoints',
+        self._valueOf(value),
     )
 
   @_attributes.SET
@@ -654,7 +692,6 @@ class QQuickPathPrivate(QObjectPrivate):
     """
     #  QQuickPath *QQuickPathPrivate::q_func()
     address = self.uglySide.call('ritual_ZN17QQuickPathPrivate6q_funcEv')
-    from . import QQuickPath
     return QQuickPath._cuteAt(address)
 
   @overload(QQuickPathElement)

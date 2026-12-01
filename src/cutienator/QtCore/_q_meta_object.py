@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList
+from . import Qt, QHash, QList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -53,7 +53,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObject that has a ritual and that Python can
-  call so far, 37 names in all: 'className', 'superClass', 'inherits',
+  call so far, 43 names in all: 'className', 'superClass', 'inherits',
   'cast', 'tr', 'metaType', 'methodOffset', 'enumeratorOffset',
   'propertyOffset', 'classInfoOffset', 'constructorCount', 'methodCount',
   'enumeratorCount', 'propertyCount', 'classInfoCount', 'indexOfConstructor',
@@ -61,44 +61,16 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   'indexOfProperty', 'indexOfClassInfo', 'constructor', 'method',
   'enumerator', 'property', 'classInfo', 'userProperty', 'checkConnectArgs',
   'normalizedSignature', 'normalizedType', 'connect', 'disconnect',
-  'disconnectOne', 'connectSlotsByName', 'invokeMethod', 'newInstance'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'disconnectOne', 'connectSlotsByName', 'activate', 'invokeMethod',
+  'newInstance', 'static_metacall', 'metacall', 'invokeMethodImpl',
+  'newInstanceImpl', 'connectImpl'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QObject *QMetaObject::cast(const QObject *obj) const': takes
     in Python what 'QObject *QMetaObject::cast(QObject *obj) const' takes.
-  - Qt's 'void QMetaObject::activate(QObject *sender, int signal_index, void
-    **argv)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QMetaObject::activate(QObject *sender, const QMetaObject *a1,
-    int local_signal_index, void **argv)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QMetaObject::activate(QObject *sender, int signal_offset, int
-    local_signal_index, void **argv)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'int QMetaObject::static_metacall(Call a0, int a1, void **a2)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'int QMetaObject::metacall(QObject *a0, Call a1, int a2, void
-    **a3)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QMetaObject::invokeMethodImpl(QObject *object, const char
-    *member, Qt::ConnectionType type, qsizetype parameterCount, const void
-    *const *parameters, const char *const *names, const
-    QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void *const',
-    which has no cute class yet.
-  - Qt's 'bool QMetaObject::invokeMethodImpl(QObject *object,
-    QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type, qsizetype
-    parameterCount, const void *const *params, const char *const *names,
-    const QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void
-    *const', which has no cute class yet.
-  - Qt's 'QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject>
-    &mobj, const void **parameters, const char **typeNames, const
-    QtPrivate::QMetaTypeInterface **metaTypes)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QMetaObject::Connection QMetaObject::connectImpl(const QObject
-    *sender, const QMetaMethod &signal, const QObject *receiver, void
-    **slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QMetaObject::~QMetaObject()': the destructor: Python removes its
     C++ QMetaObject by it, and has no other use for it.
 
@@ -119,11 +91,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaObject back gives a copy the ritual made for
     Python, in a new cute QMetaObject.
-  - Each name of Qt's QMetaObject that has no cute function yet, 'activate',
-    'connectImpl', 'invokeMethodCallableHelper', 'invokeMethodImpl',
-    'metacall', 'newInstanceImpl', 'staticMetaObject', 'static_metacall',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Each name of Qt's QMetaObject that has no cute function yet,
+    'invokeMethodCallableHelper', 'staticMetaObject', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMetaObject, each a class in here as in C++,
@@ -163,13 +133,13 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QMetaObject::Connection that has a ritual and that
     Python can call so far, 2 names in all: 'isConnected_helper', 'swap'. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QMetaObject::Connection that Python can read are attributes, 1 in
+    all: 'd_ptr'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QMetaObject::Connection::Connection(void *data)': names 'void',
-      which has no cute class yet.
     - Qt's 'QMetaObject::Connection::~Connection()': the destructor: Python
       removes its C++ QMetaObject::Connection by it, and has no other use for
       it.
@@ -182,8 +152,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       type Python has no way to hand over yet.
     - Qt's 'Connection &QMetaObject::Connection::operator=(Connection
       &&other)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'reads the data member void * QMetaObject::Connection::d_ptr':
-      gives 'void', which has no cute class yet.
+    - Qt's 'writes the data member void * QMetaObject::Connection::d_ptr': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -221,12 +191,27 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMetaObject::Connection, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    d_ptr = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @d_ptr.GET
+    def _getD_ptr(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QMetaObject::Connection::d_ptr'.
+      """
+      #  reads the data member void * QMetaObject::Connection::d_ptr
+      return self.uglySide.call('ritual_get_11QMetaObject10Connection5d_ptr')
 
     def isConnected_helper(self) -> bool:
       """
@@ -304,6 +289,32 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           'ritual_ZN11QMetaObject10ConnectionC1ERKS0_', self._valueOf(other),
       ))
 
+    @overload(object)
+    def __init__(self, data: object) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObject::Connection::Connection(void *data)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobject-connection.html#Connection
+
+      Parameters
+      ----------
+
+      data : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+      """
+      #  QMetaObject::Connection::Connection(void *data)
+      data = self._memoryOf(data, None, True)
+      self._noteCreation(QMetaObject.Connection, lambda: Rituals.call(
+          'ritual_ZN11QMetaObject10ConnectionC1EPv', data[0],
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +381,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QMetaObject::Data yet. It can be made from Python, in
-    2 ways; see '__init__'.
+    2 ways; see '__init__'. The data members of Qt's QMetaObject::Data that
+    Python can read are attributes, 5 in all: 'stringdata', 'data',
+    'static_metacall', 'metaTypes', 'extradata'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -380,23 +393,23 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     - Qt's 'reads the data member SuperData QMetaObject::Data::superdata':
       names 'QMetaObject::SuperData', which stands beside this class inside
       'QMetaObject' and cannot be named from here.
-    - Qt's 'reads the data member const uint *
-      QMetaObject::Data::stringdata': gives 'unsigned int', which has no cute
-      class yet.
-    - Qt's 'reads the data member const uint * QMetaObject::Data::data':
-      gives 'unsigned int', which has no cute class yet.
-    - Qt's 'reads the data member StaticMetacallFunction
-      QMetaObject::Data::static_metacall': gives a type Python has no way to
-      take yet.
+    - Qt's 'writes the data member const uint *
+      QMetaObject::Data::stringdata': a data member of a type Python has no
+      way to hand over yet.
+    - Qt's 'writes the data member const uint * QMetaObject::Data::data': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member StaticMetacallFunction
+      QMetaObject::Data::static_metacall': a data member of a type Python has
+      no way to hand over yet.
     - Qt's 'reads the data member const SuperData *
       QMetaObject::Data::relatedMetaObjects': gives 'QMetaObject::SuperData',
       which stands beside this class inside 'QMetaObject' and cannot be named
       from here.
-    - Qt's 'reads the data member const QtPrivate::QMetaTypeInterface *const
-      * QMetaObject::Data::metaTypes': gives 'QtPrivate::QMetaTypeInterface
-      *const', which has no cute class yet.
-    - Qt's 'reads the data member void * QMetaObject::Data::extradata': gives
-      'void', which has no cute class yet.
+    - Qt's 'writes the data member const QtPrivate::QMetaTypeInterface *const
+      * QMetaObject::Data::metaTypes': a data member of a type Python has no
+      way to hand over yet.
+    - Qt's 'writes the data member void * QMetaObject::Data::extradata': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -434,12 +447,68 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMetaObject::Data, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    stringdata = Field()
+    data = Field()
+    static_metacall = Field()
+    metaTypes = Field()
+    extradata = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stringdata.GET
+    def _getStringdata(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const uint * QMetaObject::Data::stringdata'.
+      """
+      #  reads the data member const uint * QMetaObject::Data::stringdata
+      return self.uglySide.call('ritual_get_11QMetaObject4Data10stringdata')
+
+    @data.GET
+    def _getData(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const uint * QMetaObject::Data::data'.
+      """
+      #  reads the data member const uint * QMetaObject::Data::data
+      return self.uglySide.call('ritual_get_11QMetaObject4Data4data')
+
+    @static_metacall.GET
+    def _getStatic_metacall(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QMetaObject::Data::StaticMetacallFunction
+      QMetaObject::Data::static_metacall'.
+      """
+      #  reads the data member StaticMetacallFunction
+      #      QMetaObject::Data::static_metacall
+      return self.uglySide.call(
+          'ritual_get_11QMetaObject4Data15static_metacall',
+      )
+
+    @metaTypes.GET
+    def _getMetaTypes(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *const *
+      QMetaObject::Data::metaTypes'.
+      """
+      #  reads the data member const QtPrivate::QMetaTypeInterface *const *
+      #      QMetaObject::Data::metaTypes
+      return self.uglySide.call('ritual_get_11QMetaObject4Data9metaTypes')
+
+    @extradata.GET
+    def _getExtradata(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QMetaObject::Data::extradata'.
+      """
+      #  reads the data member void * QMetaObject::Data::extradata
+      return self.uglySide.call('ritual_get_11QMetaObject4Data9extradata')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,7 +604,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QMetaObject::SuperData yet. It can be made from
-    Python, in 3 ways; see '__init__'. The data members of Qt's
+    Python, in 4 ways; see '__init__'. The data members of Qt's
     QMetaObject::SuperData that Python can read are attributes, 1 in all:
     'direct'; see the section 'NAMESPACE'.
 
@@ -546,8 +615,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       Python what 'QMetaObject::SuperData::SuperData()' takes.
     - Qt's 'const QMetaObject *QMetaObject::SuperData::operator->() const':
       an operator Python has no name for.
-    - Qt's 'QMetaObject::SuperData::SuperData(Getter g)': takes a type Python
-      has no way to hand over yet.
     - Qt's 'const QMetaObject *QMetaObject::SuperData::operator const
       QMetaObject *() const': an operator Python has no name for.
     - Qt's 'QMetaObject::SuperData::~SuperData()': the destructor: Python
@@ -737,6 +804,29 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
           'ritual_ZN11QMetaObject9SuperDataC1ERKS0_', self._valueOf(other),
+      ))
+
+    @overload(int)
+    def __init__(self, g: Optional[int]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObject::SuperData::SuperData(Getter g)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobject-superdata.html#SuperData
+
+      Parameters
+      ----------
+
+      g : Optional[int]
+        The address of a 'const QMetaObject *(*)()', which no cute class
+        stands for, as a number: an int, passed on as it is. None is passed
+        on as no address.
+      """
+      #  QMetaObject::SuperData::SuperData(Getter g)
+      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
+          'ritual_ZN11QMetaObject9SuperDataC1EPFPKS_vE', g,
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1057,6 +1147,136 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN11QMetaObject18connectSlotsByNameEP7QObject',
         CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(QObject, int, object)
+  @overload(NoneType, int, object)
+  def activate(
+      sender: Optional[QObject],
+      signal_index: int,
+      argv: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaObject::activate(QObject *sender, int signal_index,
+    void **argv)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#activate
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal_index : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaObject::activate(QObject *sender, int signal_index, void
+    #      **argv)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN11QMetaObject8activateEP7QObjectiPPv',
+        CuteMixin._addressOf(sender, 'QObject'), signal_index, argv[0],
+    )
+
+  @staticmethod
+  @overload(QObject, THIS, int, object)
+  @overload(QObject, NoneType, int, object)
+  @overload(NoneType, THIS, int, object)
+  @overload(NoneType, NoneType, int, object)
+  def activate(
+      sender: Optional[QObject],
+      a1: Optional[QMetaObject],
+      local_signal_index: int,
+      argv: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaObject::activate(QObject *sender, const QMetaObject
+    *a1, int local_signal_index, void **argv)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#activate
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    local_signal_index : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaObject::activate(QObject *sender, const QMetaObject *a1, int
+    #      local_signal_index, void **argv)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN11QMetaObject8activateEP7QObjectPKS_iPPv',
+        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._addressOf(a1,
+        'QMetaObject'), local_signal_index, argv[0],
+    )
+
+  @staticmethod
+  @overload(QObject, int, int, object)
+  @overload(NoneType, int, int, object)
+  def activate(
+      sender: Optional[QObject],
+      signal_offset: int,
+      local_signal_index: int,
+      argv: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaObject::activate(QObject *sender, int
+    signal_offset, int local_signal_index, void **argv)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#activate
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal_offset : int
+      Passed on as it is.
+
+    local_signal_index : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaObject::activate(QObject *sender, int signal_offset, int
+    #      local_signal_index, void **argv)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN11QMetaObject8activateEP7QObjectiiPPv',
+        CuteMixin._addressOf(sender, 'QObject'), signal_offset,
+        local_signal_index, argv[0],
     )
 
   @staticmethod
@@ -1533,6 +1753,367 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(val6), CuteMixin._valueOf(val7),
         CuteMixin._valueOf(val8), CuteMixin._valueOf(val9),
     )
+
+  @staticmethod
+  @overload(QObject, Call, int, object)
+  @overload(NoneType, Call, int, object)
+  def metacall(
+      object: Optional[QObject],
+      cl: Call,
+      idx: int,
+      argv: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QMetaObject::metacall(QObject *a0, Call a1, int a2, void
+    **a3)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#metacall
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    cl : Call
+      Passed on as its number.
+
+    idx : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QMetaObject::metacall(QObject *a0, Call a1, int a2, void **a3)
+    argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN11QMetaObject8metacallEP7QObjectNS_4CallEiPPv',
+        CuteMixin._addressOf(object, 'QObject'), cl.value, idx, argv[0],
+    )
+
+  @staticmethod
+  @overload(QObject, str, Qt.ConnectionType, int, object, object, object)
+  @overload(
+      QObject, NoneType, Qt.ConnectionType, int, object, object, object,
+  )
+  @overload(NoneType, str, Qt.ConnectionType, int, object, object, object)
+  @overload(
+      NoneType, NoneType, Qt.ConnectionType, int, object, object, object,
+  )
+  def invokeMethodImpl(
+      object: Optional[QObject],
+      member: Optional[str],
+      type: Qt.ConnectionType,
+      parameterCount: int,
+      parameters: object,
+      names: object,
+      metaTypes: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaObject::invokeMethodImpl(QObject *object, const
+    char *member, Qt::ConnectionType type, qsizetype parameterCount, const
+    void *const *parameters, const char *const *names, const
+    QtPrivate::QMetaTypeInterface *const *metaTypes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#invokeMethodImpl
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    member : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    type : Qt.ConnectionType
+      Passed on as its number.
+
+    parameterCount : int
+      Passed on as it is.
+
+    parameters : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    names : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of texts,
+      each a str or bytes, is passed on as the addresses of the texts, each
+      ending in a zero byte. An int is taken as an address and passed on as
+      it is, and None as no address.
+
+    metaTypes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  bool QMetaObject::invokeMethodImpl(QObject *object, const char
+    #      *member, Qt::ConnectionType type, qsizetype parameterCount, const
+    #      void *const *parameters, const char *const *names, const
+    #      QtPrivate::QMetaTypeInterface *const *metaTypes)
+    parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, False)
+    names = CuteMixin._memoryOf(names, ctypes.c_char_p, False)
+    metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, False)
+    return Rituals.call(
+        'ritual_ZN11QMetaObject16invokeMethodImplEP7QObjectPKcN2Qt14Connect'
+        'ionTypeExPKPKvPKS3_PKPKN9QtPrivate18QMetaTypeInterfaceE',
+        CuteMixin._addressOf(object, 'QObject'), CuteMixin._bytesOf(member),
+        type.value, parameterCount, parameters[0], names[0], metaTypes[0],
+    )
+
+  @staticmethod
+  @overload(
+      QObject, WAIT['QtPrivate.QSlotObjectBase'], Qt.ConnectionType, int,
+      object, object, object,
+  )
+  @overload(
+      NoneType, WAIT['QtPrivate.QSlotObjectBase'], Qt.ConnectionType, int,
+      object, object, object,
+  )
+  def invokeMethodImpl(
+      object: Optional[QObject],
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      type: Qt.ConnectionType,
+      parameterCount: int,
+      params: object,
+      names: object,
+      metaTypes: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaObject::invokeMethodImpl(QObject *object,
+    QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type, qsizetype
+    parameterCount, const void *const *params, const char *const *names,
+    const QtPrivate::QMetaTypeInterface *const *metaTypes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#invokeMethodImpl
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Qt.ConnectionType
+      Passed on as its number.
+
+    parameterCount : int
+      Passed on as it is.
+
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    names : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of texts,
+      each a str or bytes, is passed on as the addresses of the texts, each
+      ending in a zero byte. An int is taken as an address and passed on as
+      it is, and None as no address.
+
+    metaTypes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  bool QMetaObject::invokeMethodImpl(QObject *object,
+    #      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type,
+    #      qsizetype parameterCount, const void *const *params, const char
+    #      *const *names, const QtPrivate::QMetaTypeInterface *const
+    #      *metaTypes)
+    params = CuteMixin._memoryOf(params, ctypes.c_void_p, False)
+    names = CuteMixin._memoryOf(names, ctypes.c_char_p, False)
+    metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, False)
+    return Rituals.call(
+        'ritual_ZN11QMetaObject16invokeMethodImplEP7QObjectPN9QtPrivate15QS'
+        'lotObjectBaseEN2Qt14ConnectionTypeExPKPKvPKPKcPKPKNS2_18QMetaTypeI'
+        'nterfaceE',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+        type.value, parameterCount, params[0], names[0], metaTypes[0],
+    )
+
+  @staticmethod
+  @overload(QList[WAIT['QMetaObject']], object, object, object)
+  def newInstanceImpl(
+      mobj: QList[QMetaObject],
+      parameters: object,
+      typeNames: object,
+      metaTypes: object,
+  ) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject *QMetaObject::newInstanceImpl(const
+    QList<QMetaObject> &mobj, const void **parameters, const char
+    **typeNames, const QtPrivate::QMetaTypeInterface **metaTypes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#newInstanceImpl
+
+    Parameters
+    ----------
+
+    mobj : QList[QMetaObject]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parameters : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    typeNames : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    metaTypes : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject> &mobj,
+    #      const void **parameters, const char **typeNames, const
+    #      QtPrivate::QMetaTypeInterface **metaTypes)
+    parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, True)
+    typeNames = CuteMixin._memoryOf(typeNames, ctypes.c_void_p, True)
+    metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_listed_ZN11QMetaObject15newInstanceImplEPKS_xPPKvPPKcPPKN9Q'
+        'tPrivate18QMetaTypeInterfaceE',
+        CuteMixin._valueOf(mobj), parameters[0], typeNames[0], metaTypes[0],
+    )
+    from . import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(
+      QObject, QMetaMethod, QObject, object,
+      WAIT['QtPrivate.QSlotObjectBase'], Qt.ConnectionType,
+  )
+  @overload(
+      QObject, QMetaMethod, QObject, object, NoneType, Qt.ConnectionType,
+  )
+  @overload(
+      QObject, QMetaMethod, NoneType, object,
+      WAIT['QtPrivate.QSlotObjectBase'], Qt.ConnectionType,
+  )
+  @overload(
+      QObject, QMetaMethod, NoneType, object, NoneType, Qt.ConnectionType,
+  )
+  @overload(
+      NoneType, QMetaMethod, QObject, object,
+      WAIT['QtPrivate.QSlotObjectBase'], Qt.ConnectionType,
+  )
+  @overload(
+      NoneType, QMetaMethod, QObject, object, NoneType, Qt.ConnectionType,
+  )
+  @overload(
+      NoneType, QMetaMethod, NoneType, object,
+      WAIT['QtPrivate.QSlotObjectBase'], Qt.ConnectionType,
+  )
+  @overload(
+      NoneType, QMetaMethod, NoneType, object, NoneType, Qt.ConnectionType,
+  )
+  def connectImpl(
+      sender: Optional[QObject],
+      signal: QMetaMethod,
+      receiver: Optional[QObject],
+      slotPtr: object,
+      slot: Optional[QtPrivate.QSlotObjectBase],
+      type: Qt.ConnectionType,
+  ) -> Connection:
+    """
+    Calls Qt's 'QMetaObject::Connection QMetaObject::connectImpl(const
+    QObject *sender, const QMetaMethod &signal, const QObject *receiver, void
+    **slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#connectImpl
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Qt.ConnectionType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Connection
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QMetaObject::Connection QMetaObject::connectImpl(const QObject
+    #      *sender, const QMetaMethod &signal, const QObject *receiver, void
+    #      **slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType
+    #      type)
+    slotPtr = CuteMixin._memoryOf(slotPtr, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN11QMetaObject11connectImplEPK7QObjectRK11QMetaMethodS2_PP'
+        'vPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE',
+        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._valueOf(signal),
+        CuteMixin._addressOf(receiver, 'QObject'), slotPtr[0],
+        CuteMixin._addressOf(slot, 'QtPrivate::QSlotObjectBase'), type.value,
+    )
+    return QMetaObject.Connection._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2189,6 +2770,38 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     from . import QObject
     return QObject._cuteAt(address)
 
+  @overload(Call, int, object)
+  def static_metacall(self, cl: Call, idx: int, argv: object) -> int:
+    """
+    Calls Qt's 'int QMetaObject::static_metacall(Call a0, int a1, void **a2)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#static_metacall
+
+    Parameters
+    ----------
+
+    cl : Call
+      Passed on as its number.
+
+    idx : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QMetaObject::static_metacall(Call a0, int a1, void **a2) const
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    return self._callAs(
+        'QMetaObject',
+        'ritual_ZNK11QMetaObject15static_metacallENS_4CallEiPPv',
+        cl.value, idx, argv[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2270,47 +2883,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def activate(*__, **_) -> Never:
-    """
-    - Qt's 'void QMetaObject::activate(QObject *sender, int signal_index,
-      void **argv)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QMetaObject::activate(QObject *sender, const QMetaObject
-      *a1, int local_signal_index, void **argv)': takes a type Python has no
-      way to hand over yet.
-    - Qt's 'void QMetaObject::activate(QObject *sender, int signal_offset,
-      int local_signal_index, void **argv)': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QMetaObject::activate': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.activate' has no cute function yet. Qt's 'void "
-        "QMetaObject::activate(QObject *sender, int signal_index, void "
-        "**argv)': takes a type Python has no way to hand over yet. Qt's "
-        "'void QMetaObject::activate(QObject *sender, const QMetaObject "
-        "*a1, int local_signal_index, void **argv)': takes a type Python "
-        "has no way to hand over yet. Qt's 'void "
-        "QMetaObject::activate(QObject *sender, int signal_offset, int "
-        "local_signal_index, void **argv)': takes a type Python has no way "
-        "to hand over yet. Qt's 'QMetaObject::activate': a template: a "
-        "pattern and no single function.")
-
-  @staticmethod
-  def connectImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObject::Connection QMetaObject::connectImpl(const QObject
-    *sender, const QMetaMethod &signal, const QObject *receiver, void
-    **slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.connectImpl' has no cute function yet. Qt's "
-        "'QMetaObject::Connection QMetaObject::connectImpl(const QObject "
-        "*sender, const QMetaMethod &signal, const QObject *receiver, void "
-        "**slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType "
-        "type)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def invokeMethodCallableHelper(*__, **_) -> Never:
     """
     Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a pattern and
@@ -2322,59 +2894,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         "pattern and no single function.")
 
   @staticmethod
-  def invokeMethodImpl(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaObject::invokeMethodImpl(QObject *object, const char
-      *member, Qt::ConnectionType type, qsizetype parameterCount, const void
-      *const *parameters, const char *const *names, const
-      QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void *const',
-      which has no cute class yet.
-    - Qt's 'bool QMetaObject::invokeMethodImpl(QObject *object,
-      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type, qsizetype
-      parameterCount, const void *const *params, const char *const *names,
-      const QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void
-      *const', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.invokeMethodImpl' has no cute function yet. Qt's "
-        "'bool QMetaObject::invokeMethodImpl(QObject *object, const char "
-        "*member, Qt::ConnectionType type, qsizetype parameterCount, const "
-        "void *const *parameters, const char *const *names, const "
-        "QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void "
-        "*const', which has no cute class yet. Qt's 'bool "
-        "QMetaObject::invokeMethodImpl(QObject *object, "
-        "QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type, "
-        "qsizetype parameterCount, const void *const *params, const char "
-        "*const *names, const QtPrivate::QMetaTypeInterface *const "
-        "*metaTypes)': names 'void *const', which has no cute class yet.")
-
-  @staticmethod
-  def metacall(*__, **_) -> Never:
-    """
-    Qt's 'int QMetaObject::metacall(QObject *a0, Call a1, int a2, void
-    **a3)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.metacall' has no cute function yet. Qt's 'int "
-        "QMetaObject::metacall(QObject *a0, Call a1, int a2, void **a3)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def newInstanceImpl(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject>
-    &mobj, const void **parameters, const char **typeNames, const
-    QtPrivate::QMetaTypeInterface **metaTypes)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.newInstanceImpl' has no cute function yet. Qt's "
-        "'QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject> "
-        "&mobj, const void **parameters, const char **typeNames, const "
-        "QtPrivate::QMetaTypeInterface **metaTypes)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
   def staticMetaObject(*__, **_) -> Never:
     """
     Qt's 'QMetaObject::staticMetaObject': a template: a pattern and no single
@@ -2384,17 +2903,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         "'QMetaObject.staticMetaObject' has no cute function yet. Qt's "
         "'QMetaObject::staticMetaObject': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def static_metacall(*__, **_) -> Never:
-    """
-    Qt's 'int QMetaObject::static_metacall(Call a0, int a1, void **a2)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.static_metacall' has no cute function yet. Qt's 'int "
-        "QMetaObject::static_metacall(Call a0, int a1, void **a2) const': "
-        "takes a type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QMetaObject>': the list of QMetaObject, which

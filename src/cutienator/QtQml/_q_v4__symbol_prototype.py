@@ -47,8 +47,7 @@ class SymbolPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  5 of the 6 functions Qt declares: 4 leans on 'QV4; 1 the compiler refuses
-  its ritual as it would be written here.
+  5 of the 6 functions Qt declares: 4 leans on 'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -62,9 +61,9 @@ class SymbolPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::SymbolPrototype.
   - Each name of Qt's QV4::SymbolPrototype that has no cute function yet,
-    '__init__', 'init', 'method_symbolToPrimitive', 'method_toString',
-    'method_valueOf', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'init', 'method_symbolToPrimitive', 'method_toString', 'method_valueOf',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,19 +141,6 @@ class SymbolPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::SymbolPrototype::SymbolPrototype()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::SymbolPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.SymbolPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::SymbolPrototype::SymbolPrototype()': the compiler refuses "
-        "its ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::SymbolPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

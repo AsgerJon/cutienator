@@ -12,7 +12,8 @@ its work to, one kind of work each.
   first that claims a type saying how it crosses: 'NothingExpert',
   'NumberExpert', 'CharsExpert', 'TextsAddressExpert',
   'NumberAddressExpert', 'NullExpert', 'EnumExpert', 'FlagsExpert',
-  'DurationExpert', 'AddressExpert', 'FunctionAddressExpert',
+  'DurationExpert', 'OptionalExpert', 'PathExpert', 'AddressExpert',
+  'FunctionAddressExpert',
   'RawAddressExpert', 'ListExpert', 'MapExpert', 'ValueExpert',
   'MovedExpert', 'ReferenceExpert' and, last, 'HeldValueExpert' for a
   value of any type no cute class stands for. All are built on
@@ -51,6 +52,8 @@ from ._null_expert import NullExpert
 from ._enum_expert import EnumExpert
 from ._flags_expert import FlagsExpert
 from ._duration_expert import DurationExpert
+from ._optional_expert import OptionalExpert
+from ._path_expert import PathExpert
 from ._address_expert import AddressExpert
 from ._function_address_expert import FunctionAddressExpert
 from ._raw_address_expert import RawAddressExpert
@@ -69,7 +72,8 @@ __all__ = (
     'ReachExpert', 'CallExpert', 'MetaExpert', 'CopyExpert',
     'TypeExpert', 'NothingExpert', 'NumberExpert', 'CharsExpert',
     'TextsAddressExpert', 'NumberAddressExpert', 'NullExpert',
-    'EnumExpert', 'FlagsExpert', 'DurationExpert', 'AddressExpert',
+    'EnumExpert', 'FlagsExpert', 'DurationExpert', 'OptionalExpert',
+    'PathExpert', 'AddressExpert',
     'FunctionAddressExpert', 'RawAddressExpert', 'ListExpert',
     'MapExpert', 'ValueExpert', 'MovedExpert', 'ReferenceExpert',
     'HeldValueExpert',

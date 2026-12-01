@@ -61,18 +61,18 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyPrivate that has a ritual and that
-  Python can call so far, 30 names in all: 'resolveUrlsOnAssignment',
+  Python can call so far, 31 names in all: 'resolveUrlsOnAssignment',
   'encodedIndex', 'initProperty', 'initDefault', 'isValueType',
   'propertyType', 'type', 'propertyTypeCategory', 'readValueProperty',
   'writeValueProperty', 'rawMetaObjectForType', 'writeEnumProperty',
-  'convertToWriteTargetType', 'reset', 'findAliasTarget', 'setBinding',
-  'removeBinding', 'binding', 'signalIndex', 'get', 'signalExpression',
-  'setSignalExpression', 'takeSignalExpression', 'write', 'propertyIndex',
-  'findSignalByName', 'findPropertyByName', 'connect', 'flushSignal',
-  'urlSequence'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlPropertyPrivate that Python can read are
-  attributes, 3 in all: 'core', 'valueTypeData', 'nameCache'; see the section
-  'NAMESPACE'.
+  'convertToQQmlListProperty', 'convertToWriteTargetType', 'reset',
+  'findAliasTarget', 'setBinding', 'removeBinding', 'binding', 'signalIndex',
+  'get', 'signalExpression', 'setSignalExpression', 'takeSignalExpression',
+  'write', 'propertyIndex', 'findSignalByName', 'findPropertyByName',
+  'connect', 'flushSignal', 'urlSequence'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQmlPropertyPrivate that
+  Python can read are attributes, 3 in all: 'core', 'valueTypeData',
+  'nameCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,17 +89,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QQmlContextData> &a3, QQmlPropertyData::WriteFlags
     flags)': names 'QQmlRefPointer<QQmlContextData>', which has no cute class
     yet.
-  - Qt's 'ListCopyResult
-    QQmlPropertyPrivate::convertToQQmlListProperty(QQmlListProperty<QObject>
-    *listProperty, QMetaType actualListType, const QVariant &value)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'bool QQmlPropertyPrivate::write(QObject *a0, const QQmlPropertyData
     &a1, const QVariant &a2, const QQmlRefPointer<QQmlContextData> &a3,
     QQmlPropertyData::WriteFlags flags)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'void QQmlPropertyPrivate::findAliasTarget(QObject *a0,
-    QQmlPropertyIndex a1, QObject **a2, QQmlPropertyIndex *a3)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QQmlProperty QQmlPropertyPrivate::restore(QObject *a0, const
     QQmlPropertyData &a1, const QQmlPropertyData *a2, const
     QQmlRefPointer<QQmlContextData> &a3)': names
@@ -130,9 +123,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlPropertyPrivate.
   - Each name of Qt's QQmlPropertyPrivate that has no cute function yet,
-    'convertToQQmlListProperty', 'create', 'effectiveContext',
-    'resetValueProperty', 'restore', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'create', 'effectiveContext', 'resetValueProperty', 'restore', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlPropertyPrivate, each a class in here as
@@ -509,6 +501,56 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(int, QMetaType, QVariant)
+  @overload(NoneType, QMetaType, QVariant)
+  def convertToQQmlListProperty(
+      listProperty: Optional[int],
+      actualListType: QMetaType,
+      value: QVariant,
+  ) -> ListCopyResult:
+    """
+    Calls Qt's 'ListCopyResult
+    QQmlPropertyPrivate::convertToQQmlListProperty(QQmlListProperty<QObject>
+    *listProperty, QMetaType actualListType, const QVariant &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyprivate.html#convertToQQmlListProperty
+
+    Parameters
+    ----------
+
+    listProperty : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    actualListType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    ListCopyResult
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ListCopyResult(number)'
+      gives.
+    """
+    #  ListCopyResult QQmlPropertyPrivate::convertToQQmlListProperty(
+    #      QQmlListProperty<QObject> *listProperty, QMetaType actualListType,
+    #      const QVariant &value)
+    return QQmlPropertyPrivate.ListCopyResult(Rituals.call(
+        'ritual_ZN19QQmlPropertyPrivate25convertToQQmlListPropertyEP16QQmlL'
+        'istPropertyI7QObjectE9QMetaTypeRK8QVariant',
+        listProperty, CuteMixin._valueOf(actualListType),
+        CuteMixin._valueOf(value),
+    ))
+
+  @staticmethod
   @overload(QVariant, QMetaType)
   def convertToWriteTargetType(
       value: QVariant,
@@ -629,6 +671,57 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(baseIndex),
     )
     return QQmlPropertyPrivate.ResolvedAlias._cuteOwning(address)
+
+  @staticmethod
+  @overload(QObject, QQmlPropertyIndex, object, QQmlPropertyIndex)
+  @overload(QObject, QQmlPropertyIndex, object, NoneType)
+  @overload(NoneType, QQmlPropertyIndex, object, QQmlPropertyIndex)
+  @overload(NoneType, QQmlPropertyIndex, object, NoneType)
+  def findAliasTarget(
+      object: Optional[QObject],
+      bindingIndex: QQmlPropertyIndex,
+      targetObject: object,
+      targetBindingIndex: Optional[QQmlPropertyIndex],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlPropertyPrivate::findAliasTarget(QObject *a0,
+    QQmlPropertyIndex a1, QObject **a2, QQmlPropertyIndex *a3)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyprivate.html#findAliasTarget
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    bindingIndex : QQmlPropertyIndex
+      Passed on as a value: Qt reads the C++ QQmlPropertyIndex, which stays
+      Python's own.
+
+    targetObject : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    targetBindingIndex : Optional[QQmlPropertyIndex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlPropertyPrivate::findAliasTarget(QObject *a0,
+    #      QQmlPropertyIndex a1, QObject **a2, QQmlPropertyIndex *a3)
+    targetObject = CuteMixin._memoryOf(targetObject, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN19QQmlPropertyPrivate15findAliasTargetEP7QObject17QQmlPro'
+        'pertyIndexPS1_PS2_',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(bindingIndex), targetObject[0],
+        CuteMixin._addressOf(targetBindingIndex),
+    )
 
   @staticmethod
   @overload(QQmlAbstractBinding)
@@ -1704,22 +1797,6 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
         'agsIN16QQmlPropertyData9WriteFlagEE',
         self._valueOf(value), flags.value,
     )
-
-  @staticmethod
-  def convertToQQmlListProperty(*__, **_) -> Never:
-    """
-    Qt's 'ListCopyResult
-    QQmlPropertyPrivate::convertToQQmlListProperty(QQmlListProperty<QObject>
-    *listProperty, QMetaType actualListType, const QVariant &value)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyPrivate.convertToQQmlListProperty' has no cute "
-        "function yet. Qt's 'ListCopyResult "
-        "QQmlPropertyPrivate::convertToQQmlListProperty(QQmlListProperty<QOb"
-        "ject> *listProperty, QMetaType actualListType, const QVariant "
-        "&value)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def create(*__, **_) -> Never:

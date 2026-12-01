@@ -124,6 +124,11 @@ class QQuickBorderImageMesh(QQuickShaderEffectMesh):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickBorderImageMesh'
+  #  The signals Qt declares in QQuickBorderImageMesh, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'sizeChanged', 'horizontalTileModeChanged', 'verticalTileModeChanged',
+  )
 
   #  Fallback Variables
 

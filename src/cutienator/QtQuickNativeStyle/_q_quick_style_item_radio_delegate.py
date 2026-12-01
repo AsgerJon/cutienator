@@ -1,6 +1,5 @@
 """
-QQuickStyleItemRadioDelegate stands in for the class
-'QQuickStyleItemRadioDelegate' of Qt, which has no cute class yet.
+QQuickStyleItemRadioDelegate binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -14,17 +13,209 @@ QQuickStyleItemRadioDelegate stands in for the class
 #  have.
 from __future__ import annotations
 
-from ..cute import UnsupportedMeta
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
+from . import QQuickStyleItemRadioButton
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
+
+  from ..QtCore import QMetaObject
+  from ..QtWidgets import QStyleOptionButton
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QStyleOptionButton = WAIT['QStyleOptionButton']
 
 
-class QQuickStyleItemRadioDelegate(metaclass=UnsupportedMeta):
+class QQuickStyleItemRadioDelegate(QQuickStyleItemRadioButton):
   """
-  Qt's class 'QQuickStyleItemRadioDelegate' of QtQuickNativeStyle: writing
-  its cute class raised RuntimeError: The compiler refuses the ritual file of
-  'QQuickStyleItemRadioDelegate' as it would be written, for what no code
-  taken from Qt's source is to blame: line 7: reference to 'QStyle' is
-  ambiguous
+  The cute side of Qt's QQuickStyleItemRadioDelegate: a plain Python object
+  standing in front of one C++ QQuickStyleItemRadioDelegate.
+
+  It is built on the cute 'QQuickStyleItemRadioButton', as Qt's
+  QQuickStyleItemRadioDelegate is built on Qt's QQuickStyleItemRadioButton,
+  and has everything that class has.
+
+  What exists
+  -----------
+
+  Every function of Qt's QQuickStyleItemRadioDelegate that has a ritual and
+  that Python can call so far, 3 names in all: 'metaObject',
+  'connectToControl', 'initStyleOption'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'void *QQuickStyleItemRadioDelegate::qt_metacast(const char *a0)':
+    one of Qt's own inner workings.
+  - Qt's 'int QQuickStyleItemRadioDelegate::qt_metacall(QMetaObject::Call a0,
+    int a1, void **a2)': one of Qt's own inner workings.
+
+  What has no ritual
+  ------------------
+
+  4 of the 9 functions Qt declares: 2 not a gap; 1 leans on
+  'QQuickStyleItemRadioDelegate; 1 leans on 'vtable for
+  QQuickStyleItemRadioButton', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
+
+  What to expect
+  --------------
+
+  - The C++ QQuickStyleItemRadioDelegate is created at the first use, not by
+    'QQuickStyleItemRadioDelegate(...)'.
+  - A wrong argument is refused in Python, with 'DispatchException', and
+    never reaches C++.
+  - None is taken wherever Qt takes an object by its address, or text as C
+    has it, and is passed on as nothing. Whether Qt can do with nothing there
+    is as in C++.
+  - Python never removes the C++ QQuickStyleItemRadioDelegate.
+  - Qt tells when it has removed the C++ QQuickStyleItemRadioDelegate. Every
+    call on the cute object, and every use of it as an argument, then raises
+    'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QQuickStyleItemRadioDelegate that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
-  #  The class of Qt this class stands in for.
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStyleItemRadioDelegate'
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def metaObject(self) -> Optional[QMetaObject]:
+    """
+    Calls Qt's 'const QMetaObject *QQuickStyleItemRadioDelegate::metaObject()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleitemradiodelegate.html#metaObject
+
+    Returns
+    -------
+
+    Optional[QMetaObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QMetaObject *QQuickStyleItemRadioDelegate::metaObject() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QQuickStyleItemRadioDelegate10metaObjectEv',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickStyleItemRadioDelegate::QQuickStyleItemRadioDelegate()':
+    leans on 'vtable for QQuickStyleItemRadioButton', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickStyleItemRadioDelegate.__init__' has no cute function yet. "
+        "Qt's "
+        "'QQuickStyleItemRadioDelegate::QQuickStyleItemRadioDelegate()': "
+        "leans on 'vtable for QQuickStyleItemRadioButton', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def connectToControl(self) -> None:
+    """
+    Calls Qt's 'void QQuickStyleItemRadioDelegate::connectToControl() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleitemradiodelegate.html#connectToControl
+    """
+    #  void QQuickStyleItemRadioDelegate::connectToControl() const
+    ritual = 'ritual_ZNK28QQuickStyleItemRadioDelegate16connectToControlEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28QQuickStyleItemRadioDelegate16connectToControlEv')
+    self.uglySide.call(ritual)
+
+  @overload(QStyleOptionButton)
+  def initStyleOption(self, styleOption: QStyleOptionButton) -> None:
+    """
+    Calls Qt's 'void
+    QQuickStyleItemRadioDelegate::initStyleOption(QStyleOptionButton
+    &styleOption) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleitemradiodelegate.html#initStyleOption
+
+    Parameters
+    ----------
+
+    styleOption : QStyleOptionButton
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickStyleItemRadioDelegate::initStyleOption(QStyleOptionButton
+    #      &styleOption) const
+    self.uglySide.call(
+        'ritual_ZNK28QQuickStyleItemRadioDelegate15initStyleOptionERN4QQC21'
+        '8QStyleOptionButtonE',
+        self._addressOf(styleOption),
+    )

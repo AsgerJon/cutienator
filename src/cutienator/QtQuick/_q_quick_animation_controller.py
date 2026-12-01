@@ -51,11 +51,11 @@ class QQuickAnimationController(QObject, QQmlFinalizerHook):
   -----------
 
   Every function of Qt's QQuickAnimationController that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'progress',
-  'setProgress', 'animation', 'setAnimation', 'componentFinalized',
-  'progressChanged', 'animationChanged', 'reload', 'completeToBeginning',
-  'completeToEnd', 'updateProgress'. It can be made from Python, in 1 way;
-  see '__init__'.
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'd_func',
+  'progress', 'setProgress', 'animation', 'setAnimation',
+  'componentFinalized', 'progressChanged', 'animationChanged', 'reload',
+  'completeToBeginning', 'completeToEnd', 'updateProgress'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +64,10 @@ class QQuickAnimationController(QObject, QQmlFinalizerHook):
     of Qt's own inner workings.
   - Qt's 'int QQuickAnimationController::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickAnimationControllerPrivate
-    *QQuickAnimationController::d_func()': gives
-    'QQuickAnimationControllerPrivate', which has no cute class yet.
   - Qt's 'const QQuickAnimationControllerPrivate
-    *QQuickAnimationController::d_func() const': gives
-    'QQuickAnimationControllerPrivate', which has no cute class yet.
+    *QQuickAnimationController::d_func() const': takes in Python what
+    'QQuickAnimationControllerPrivate *QQuickAnimationController::d_func()'
+    takes.
   - Qt's 'QQuickAnimationController::~QQuickAnimationController()': the
     destructor: Python never removes a C++ QQuickAnimationController.
 
@@ -149,6 +147,9 @@ class QQuickAnimationController(QObject, QQmlFinalizerHook):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimationController'
+  #  The signals Qt declares in QQuickAnimationController, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('progressChanged', 'animationChanged')
 
   #  Qt's QQuickAnimationController is built on more than one class. The part
   #  of a C++ QQuickAnimationController that belongs to a class after the
@@ -346,6 +347,26 @@ class QQuickAnimationController(QObject, QQmlFinalizerHook):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickAnimationControllerPrivate
+    *QQuickAnimationController::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationcontroller.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickAnimationControllerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickAnimationControllerPrivate *QQuickAnimationController::d_func()
+    return self.uglySide.call(
+        'ritual_ZN25QQuickAnimationController6d_funcEv',
+    )
 
   def componentFinalized(self) -> None:
     """

@@ -19,9 +19,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QAudioFormat(CuteMixin, metaclass=MetaCute):
   """
@@ -36,12 +33,12 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAudioFormat that has a ritual and that Python can
-  call so far, 21 names in all: 'isValid', 'setSampleRate', 'sampleRate',
+  call so far, 22 names in all: 'isValid', 'setSampleRate', 'sampleRate',
   'setChannelConfig', 'channelConfig', 'setChannelCount', 'channelCount',
   'channelOffset', 'setSampleFormat', 'sampleFormat', 'bytesForDuration',
   'durationForBytes', 'bytesForFrames', 'framesForBytes',
   'framesForDuration', 'durationForFrames', 'bytesPerFrame',
-  'bytesPerSample', '__eq__', '__ne__',
+  'bytesPerSample', 'normalizedSampleValue', '__eq__', '__ne__',
   'defaultChannelConfigForChannelCount'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QAudioFormat that Python can
   read are attributes, 5 in all: 'm_sampleFormat', 'm_channelCount',
@@ -50,8 +47,6 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'float QAudioFormat::normalizedSampleValue(const void *sample)
-    const': names 'void', which has no cute class yet.
   - Qt's 'QAudioFormat::~QAudioFormat()': the destructor: Python removes its
     C++ QAudioFormat by it, and has no other use for it.
 
@@ -72,9 +67,6 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QAudioFormat back gives a copy the ritual made for
     Python, in a new cute QAudioFormat.
-  - Each name of Qt's QAudioFormat that has no cute function yet,
-    'normalizedSampleValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAudioFormat, each a class in here as in C++,
@@ -490,6 +482,30 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
     #  int QAudioFormat::bytesPerSample() const
     return self.uglySide.call('ritual_ZNK12QAudioFormat14bytesPerSampleEv')
 
+  @overload(object)
+  def normalizedSampleValue(self, sample: object) -> float:
+    """
+    Calls Qt's 'float QAudioFormat::normalizedSampleValue(const void *sample)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudioformat.html#normalizedSampleValue
+
+    Parameters
+    ----------
+
+    sample : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  float QAudioFormat::normalizedSampleValue(const void *sample) const
+    sample = self._memoryOf(sample, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK12QAudioFormat21normalizedSampleValueEPKv', sample[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -765,14 +781,3 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def normalizedSampleValue(*__, **_) -> Never:
-    """
-    Qt's 'float QAudioFormat::normalizedSampleValue(const void *sample)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAudioFormat.normalizedSampleValue' has no cute function yet. "
-        "Qt's 'float QAudioFormat::normalizedSampleValue(const void "
-        "*sample) const': names 'void', which has no cute class yet.")

@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,11 +40,11 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPropertyBindingPrivatePtr that has a ritual and
-  that Python can call so far, 9 names in all: 'data', 'get', 'constData',
-  'take', 'destroyAndFreeMemory', '__bool__', 'swap', '__eq__', '__ne__'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QPropertyBindingPrivatePtr that Python can read are attributes, 1 in
-  all: 'd'; see the section 'NAMESPACE'.
+  that Python can call so far, 10 names in all: 'data', 'get', 'constData',
+  'take', 'destroyAndFreeMemory', 'reset', '__bool__', 'swap', '__eq__',
+  '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QPropertyBindingPrivatePtr that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +62,6 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPropertyBindingPrivatePtr::~QPropertyBindingPrivatePtr()': the
     destructor: Python removes its C++ QPropertyBindingPrivatePtr by it, and
     has no other use for it.
-  - Qt's 'QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr(T *data)':
-    names 'QPropertyBindingPrivatePtr::T', which has no cute class yet.
-  - Qt's 'void QPropertyBindingPrivatePtr::reset(T *ptr)': names
-    'QPropertyBindingPrivatePtr::T', which has no cute class yet.
   - Qt's 'QPropertyBindingPrivatePtr
     &QPropertyBindingPrivatePtr::operator=(const QPropertyBindingPrivatePtr
     &o)': assignment: Python binds a name and has no operator for it.
@@ -112,9 +108,6 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPropertyBindingPrivatePtr back gives a copy the
     ritual made for Python, in a new cute QPropertyBindingPrivatePtr.
-  - Each name of Qt's QPropertyBindingPrivatePtr that has no cute function
-    yet, 'reset', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,6 +371,31 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QPropertyBindingPrivatePtrC1ERKS_', self._valueOf(o),
     ))
 
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, data: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr(T *data)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingprivateptr.html
+
+    Parameters
+    ----------
+
+    data : Optional[int]
+      The address of a 'QPropertyBindingPrivatePtr::T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr(T *data)
+    self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.call(
+        'ritual_ZN26QPropertyBindingPrivatePtrC1EPN9QtPrivate10RefCountedE',
+        data,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,6 +448,31 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QPropertyBindingPrivatePtr20destroyAndFreeMemoryEv',
     )
 
+  @overload()
+  @overload(int)
+  @overload(NoneType)
+  def reset(self, ptr: Optional[int] = None) -> None:
+    """
+    Calls Qt's 'void QPropertyBindingPrivatePtr::reset(T *ptr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingprivateptr.html#reset
+
+    Parameters
+    ----------
+
+    ptr : Optional[int]
+      The address of a 'QPropertyBindingPrivatePtr::T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address. May be left out, as in Qt: it is then None.
+    """
+    #  void QPropertyBindingPrivatePtr::reset(T *ptr)
+    self.uglySide.call(
+        'ritual_ZN26QPropertyBindingPrivatePtr5resetEPN9QtPrivate10RefCount'
+        'edE',
+        ptr,
+    )
+
   @overload(THIS)
   def swap(self, other: QPropertyBindingPrivatePtr) -> None:
     """
@@ -452,14 +495,3 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QPropertyBindingPrivatePtr4swapERS_',
         self._addressOf(other),
     )
-
-  @staticmethod
-  def reset(*__, **_) -> Never:
-    """
-    Qt's 'void QPropertyBindingPrivatePtr::reset(T *ptr)': names
-    'QPropertyBindingPrivatePtr::T', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPropertyBindingPrivatePtr.reset' has no cute function yet. Qt's "
-        "'void QPropertyBindingPrivatePtr::reset(T *ptr)': names "
-        "'QPropertyBindingPrivatePtr::T', which has no cute class yet.")

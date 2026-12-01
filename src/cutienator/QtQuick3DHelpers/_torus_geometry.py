@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -47,15 +48,16 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's TorusGeometry that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'rings', 'setRings',
+  call so far, 24 names in all: 'metaObject', 'tr', 'rings', 'setRings',
   'segments', 'setSegments', 'radius', 'setRadius', 'tubeRadius',
   'setTubeRadius', 'asynchronous', 'setAsynchronous', 'status',
   'doUpdateGeometry', 'requestFinished', 'ringsChanged', 'segmentsChanged',
   'radiusChanged', 'tubeRadiusChanged', 'asynchronousChanged',
-  'statusChanged', 'scheduleGeometryUpdate'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's TorusGeometry that Python can
-  read are attributes, 8 in all: 'm_rings', 'm_segments', 'm_radius',
-  'm_tubeRadius', 'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
+  'statusChanged', 'scheduleGeometryUpdate', 'updateGeometry',
+  'generateTorusGeometry'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's TorusGeometry that Python can read are
+  attributes, 8 in all: 'm_rings', 'm_segments', 'm_radius', 'm_tubeRadius',
+  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
   'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -67,12 +69,6 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'TorusGeometry::~TorusGeometry()': the destructor: Python never
     removes a C++ TorusGeometry.
-  - Qt's 'void TorusGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'TorusGeometry::GeometryData', which has no cute
-    class yet.
-  - Qt's 'TorusGeometry::GeometryData
-    TorusGeometry::generateTorusGeometry(int rings, int segments, float
-    radius, float tubeRadius)': gives a type Python has no way to take yet.
   - Qt's 'void
     TorusGeometry::generateTorusGeometryAsync(QPromise<TorusGeometry::
     GeometryData> &promise, int rings, int segments, float radius, float
@@ -99,9 +95,8 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's TorusGeometry that has no cute function yet,
-    'generateTorusGeometry', 'generateTorusGeometryAsync', 'updateGeometry',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'generateTorusGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside TorusGeometry, each a class in here as in
@@ -116,6 +111,311 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside TorusGeometry, each a class in here as in
+  #  C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's TorusGeometry::GeometryData: a plain Python object
+    standing in front of one C++ TorusGeometry::GeometryData.
+
+    C++ hands a TorusGeometry::GeometryData around as a copy, so every C++
+    TorusGeometry::GeometryData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's TorusGeometry::GeometryData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    TorusGeometry::GeometryData that Python can read are attributes, 4 in
+    all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'TorusGeometry::GeometryData::~GeometryData()': the destructor:
+      Python removes its C++ TorusGeometry::GeometryData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ TorusGeometry::GeometryData is created at the first use, not by
+      'TorusGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a TorusGeometry::GeometryData back gives a copy the
+      ritual made for Python, in a new cute TorusGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'TorusGeometry::GeometryData'
+
+    #  Qt's '~TorusGeometry::GeometryData()'. Naming it makes this a value
+    #  class: Python owns every C++ TorusGeometry::GeometryData behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13TorusGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's TorusGeometry::GeometryData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      TorusGeometry::GeometryData::vertexData' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      TorusGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      TorusGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_13TorusGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      TorusGeometry::GeometryData::indexData' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      TorusGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      TorusGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_13TorusGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      TorusGeometry::GeometryData::boundsMin' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      TorusGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      TorusGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_13TorusGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      TorusGeometry::GeometryData::boundsMax' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      TorusGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      TorusGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_13TorusGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      TorusGeometry::GeometryData::vertexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      TorusGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_13TorusGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      TorusGeometry::GeometryData::indexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      TorusGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_13TorusGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      TorusGeometry::GeometryData::boundsMin'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      TorusGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_13TorusGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      TorusGeometry::GeometryData::boundsMax'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      TorusGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_13TorusGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new TorusGeometry::GeometryData made by Qt's copy constructor:
+      a C++ TorusGeometry::GeometryData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return TorusGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a TorusGeometry::GeometryData whole."""
+      return TorusGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'TorusGeometry::GeometryData::GeometryData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/torusgeometry-geometrydata.html#GeometryData
+      """
+      #  TorusGeometry::GeometryData::GeometryData()
+      self._noteCreation(TorusGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN13TorusGeometry12GeometryDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: TorusGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'TorusGeometry::GeometryData::GeometryData(const
+      TorusGeometry::GeometryData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/torusgeometry-geometrydata.html#GeometryData
+
+      Parameters
+      ----------
+
+      other : TorusGeometry.GeometryData
+        Passed on as a value: Qt reads the C++ TorusGeometry::GeometryData,
+        which stays Python's own.
+      """
+      #  TorusGeometry::GeometryData::GeometryData(const
+      #      TorusGeometry::GeometryData &other)
+      self._noteCreation(TorusGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN13TorusGeometry12GeometryDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +464,52 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, int, float, float)
+  def generateTorusGeometry(
+      rings: int,
+      segments: int,
+      radius: float,
+      tubeRadius: float,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'TorusGeometry::GeometryData
+    TorusGeometry::generateTorusGeometry(int rings, int segments, float
+    radius, float tubeRadius)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/torusgeometry.html#generateTorusGeometry
+
+    Parameters
+    ----------
+
+    rings : int
+      Passed on as it is.
+
+    segments : int
+      Passed on as it is.
+
+    radius : float
+      Passed on as it is.
+
+    tubeRadius : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute TorusGeometry::GeometryData around the copy Qt gave back.
+      Python owns it.
+    """
+    #  TorusGeometry::GeometryData TorusGeometry::generateTorusGeometry(int
+    #      rings, int segments, float radius, float tubeRadius)
+    address = Rituals.call(
+        'ritual_ZN13TorusGeometry21generateTorusGeometryEiiff',
+        rings, segments, radius, tubeRadius,
+    )
+    return TorusGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +517,12 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'TorusGeometry'
+  #  The signals Qt declares in TorusGeometry, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'ringsChanged', 'segmentsChanged', 'radiusChanged',
+      'tubeRadiusChanged', 'asynchronousChanged', 'statusChanged',
+  )
 
   #  A C++ TorusGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -676,19 +1028,26 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     #  void TorusGeometry::scheduleGeometryUpdate()
     self.uglySide.call('ritual_ZN13TorusGeometry22scheduleGeometryUpdateEv')
 
-  @staticmethod
-  def generateTorusGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'TorusGeometry::GeometryData
-    TorusGeometry::generateTorusGeometry(int rings, int segments, float
-    radius, float tubeRadius)': gives a type Python has no way to take yet.
+    Calls Qt's 'void TorusGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/torusgeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++ TorusGeometry::GeometryData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'TorusGeometry.generateTorusGeometry' has no cute function yet. "
-        "Qt's 'TorusGeometry::GeometryData "
-        "TorusGeometry::generateTorusGeometry(int rings, int segments, "
-        "float radius, float tubeRadius)': gives a type Python has no way "
-        "to take yet.")
+    #  void TorusGeometry::updateGeometry(const GeometryData &geometryData)
+    self.uglySide.call(
+        'ritual_ZN13TorusGeometry14updateGeometryERKNS_12GeometryDataE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generateTorusGeometryAsync(*__, **_) -> Never:
@@ -706,16 +1065,3 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
         "eometryData> &promise, int rings, int segments, float radius, "
         "float tubeRadius)': names 'QPromise<TorusGeometry::GeometryData>', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void TorusGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'TorusGeometry::GeometryData', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'TorusGeometry.updateGeometry' has no cute function yet. Qt's "
-        "'void TorusGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'TorusGeometry::GeometryData', which has no "
-        "cute class yet.")

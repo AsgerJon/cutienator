@@ -52,17 +52,17 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlVMEGuard that has a ritual and that Python can
   call so far, 3 names in all: 'guard', 'clear', 'isOK'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's QQmlVMEGuard
-  that Python can read are attributes, 3 in all: 'm_objectCount',
-  'm_contextCount', 'm_contexts'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 4 in all: 'm_objectCount',
+  'm_objects', 'm_contextCount', 'm_contexts'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlVMEGuard::~QQmlVMEGuard()': the destructor: Python removes its
     C++ QQmlVMEGuard by it, and has no other use for it.
-  - Qt's 'reads the data member QQmlGuard<QObject> *
-    QQmlVMEGuard::m_objects': gives 'QQmlGuard<QObject>', which has no cute
-    class yet.
+  - Qt's 'writes the data member QQmlGuard<QObject> *
+    QQmlVMEGuard::m_objects': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -105,6 +105,7 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_objectCount = Field()
+  m_objects = Field()
   m_contextCount = Field()
   m_contexts = Field()
 
@@ -121,6 +122,14 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member size_t QQmlVMEGuard::m_objectCount
     return self.uglySide.call('ritual_get_12QQmlVMEGuard13m_objectCount')
+
+  @m_objects.GET
+  def _getM_objects(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlGuard<QObject> * QQmlVMEGuard::m_objects'.
+    """
+    #  reads the data member QQmlGuard<QObject> * QQmlVMEGuard::m_objects
+    return self.uglySide.call('ritual_get_12QQmlVMEGuard9m_objects')
 
   @m_contextCount.GET
   def _getM_contextCount(self) -> int:

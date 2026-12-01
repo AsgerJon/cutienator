@@ -52,7 +52,7 @@ class QQmlSettings(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlSettings that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'category',
+  call so far, 15 names in all: 'metaObject', 'tr', 'd_func', 'category',
   'setCategory', 'location', 'setLocation', 'value', 'setValue', 'sync',
   'categoryChanged', 'locationChanged', 'timerEvent', 'classBegin',
   'componentComplete'. It can be made from Python, in 1 way; see '__init__'.
@@ -64,10 +64,8 @@ class QQmlSettings(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'int QQmlSettings::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlSettingsPrivate *QQmlSettings::d_func()': gives
-    'QQmlSettingsPrivate', which has no cute class yet.
-  - Qt's 'const QQmlSettingsPrivate *QQmlSettings::d_func() const': gives
-    'QQmlSettingsPrivate', which has no cute class yet.
+  - Qt's 'const QQmlSettingsPrivate *QQmlSettings::d_func() const': takes in
+    Python what 'QQmlSettingsPrivate *QQmlSettings::d_func()' takes.
   - Qt's 'QQmlSettings::~QQmlSettings()': the destructor: Python never
     removes a C++ QQmlSettings.
 
@@ -146,6 +144,9 @@ class QQmlSettings(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSettings'
+  #  The signals Qt declares in QQmlSettings, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('categoryChanged', 'locationChanged')
 
   #  Qt's QQmlSettings is built on more than one class. The part of a C++
   #  QQmlSettings that belongs to a class after the first begins somewhere
@@ -382,6 +383,22 @@ class QQmlSettings(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlSettingsPrivate *QQmlSettings::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsettings.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlSettingsPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQmlSettingsPrivate *QQmlSettings::d_func()
+    return self.uglySide.call('ritual_ZN12QQmlSettings6d_funcEv')
 
   def sync(self) -> None:
     """

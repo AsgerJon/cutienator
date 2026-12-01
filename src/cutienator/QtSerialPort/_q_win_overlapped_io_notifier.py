@@ -16,14 +16,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QDeadlineTimer, QMetaObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDeadlineTimer = WAIT['QDeadlineTimer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,8 +47,10 @@ class QWinOverlappedIoNotifier(QObject):
   -----------
 
   Every function of Qt's QWinOverlappedIoNotifier that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr', 'setEnabled',
-  '_q_notify'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'd_func',
+  'setHandle', 'handle', 'setEnabled', 'waitForAnyNotified',
+  'waitForNotified', 'notified', '_q_notify'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,27 +59,12 @@ class QWinOverlappedIoNotifier(QObject):
     of Qt's own inner workings.
   - Qt's 'int QWinOverlappedIoNotifier::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWinOverlappedIoNotifierPrivate
-    *QWinOverlappedIoNotifier::d_func()': gives
-    'QWinOverlappedIoNotifierPrivate', which has no cute class yet.
   - Qt's 'const QWinOverlappedIoNotifierPrivate
-    *QWinOverlappedIoNotifier::d_func() const': gives
-    'QWinOverlappedIoNotifierPrivate', which has no cute class yet.
+    *QWinOverlappedIoNotifier::d_func() const': takes in Python what
+    'QWinOverlappedIoNotifierPrivate *QWinOverlappedIoNotifier::d_func()'
+    takes.
   - Qt's 'QWinOverlappedIoNotifier::~QWinOverlappedIoNotifier()': the
     destructor: Python never removes a C++ QWinOverlappedIoNotifier.
-  - Qt's 'void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)': names
-    'void', which has no cute class yet.
-  - Qt's 'Qt::HANDLE QWinOverlappedIoNotifier::handle() const': gives 'void',
-    which has no cute class yet.
-  - Qt's 'OVERLAPPED
-    *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer deadline)':
-    gives 'struct _OVERLAPPED', which has no cute class yet.
-  - Qt's 'bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer
-    deadline, OVERLAPPED *overlapped)': names 'OVERLAPPED', which has no cute
-    class yet.
-  - Qt's 'void QWinOverlappedIoNotifier::notified(quint32 numberOfBytes,
-    quint32 errorCode, OVERLAPPED *overlapped)': names 'OVERLAPPED', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -93,10 +85,6 @@ class QWinOverlappedIoNotifier(QObject):
   - Qt tells when it has removed the C++ QWinOverlappedIoNotifier. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWinOverlappedIoNotifier that has no cute function yet,
-    'handle', 'notified', 'setHandle', 'waitForAnyNotified',
-    'waitForNotified', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +142,9 @@ class QWinOverlappedIoNotifier(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWinOverlappedIoNotifier'
+  #  The signals Qt declares in QWinOverlappedIoNotifier, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('notified', '_q_notify')
 
   #  What C++ makes a QWinOverlappedIoNotifier of, unasked, where a
   #  QWinOverlappedIoNotifier is taken: the one argument of each constructor
@@ -200,9 +191,52 @@ class QWinOverlappedIoNotifier(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QWinOverlappedIoNotifier::handle() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwinoverlappedionotifier.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QWinOverlappedIoNotifier::handle() const
+    return self.uglySide.call(
+        'ritual_ZNK24QWinOverlappedIoNotifier6handleEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object)
+  def setHandle(self, h: object) -> None:
+    """
+    Calls Qt's 'void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwinoverlappedionotifier.html#setHandle
+
+    Parameters
+    ----------
+
+    h : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)
+    h = self._memoryOf(h, None, True)
+    self.uglySide.call(
+        'ritual_ZN24QWinOverlappedIoNotifier9setHandleEPv', h[0],
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
@@ -280,6 +314,124 @@ class QWinOverlappedIoNotifier(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWinOverlappedIoNotifierPrivate
+    *QWinOverlappedIoNotifier::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwinoverlappedionotifier.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWinOverlappedIoNotifierPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWinOverlappedIoNotifierPrivate *QWinOverlappedIoNotifier::d_func()
+    return self.uglySide.call('ritual_ZN24QWinOverlappedIoNotifier6d_funcEv')
+
+  @overload(QDeadlineTimer)
+  def waitForAnyNotified(self, deadline: QDeadlineTimer) -> Optional[int]:
+    """
+    Calls Qt's 'OVERLAPPED
+    *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer deadline)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwinoverlappedionotifier.html#waitForAnyNotified
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'OVERLAPPED *', as a number; None when Qt
+      gave back no address.
+    """
+    #  OVERLAPPED
+    #      *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer
+    #      deadline)
+    return self.uglySide.call(
+        'ritual_ZN24QWinOverlappedIoNotifier18waitForAnyNotifiedE14QDeadlin'
+        'eTimer',
+        self._valueOf(deadline),
+    )
+
+  @overload(QDeadlineTimer, int)
+  @overload(QDeadlineTimer, NoneType)
+  def waitForNotified(
+      self,
+      deadline: QDeadlineTimer,
+      overlapped: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer
+    deadline, OVERLAPPED *overlapped)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwinoverlappedionotifier.html#waitForNotified
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    overlapped : Optional[int]
+      The address of a 'OVERLAPPED', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer
+    #      deadline, OVERLAPPED *overlapped)
+    return self.uglySide.call(
+        'ritual_ZN24QWinOverlappedIoNotifier15waitForNotifiedE14QDeadlineTi'
+        'merP11_OVERLAPPED',
+        self._valueOf(deadline), overlapped,
+    )
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  def notified(
+      self,
+      numberOfBytes: int,
+      errorCode: int,
+      overlapped: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QWinOverlappedIoNotifier::notified(quint32
+    numberOfBytes, quint32 errorCode, OVERLAPPED *overlapped)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwinoverlappedionotifier.html#notified
+
+    Parameters
+    ----------
+
+    numberOfBytes : int
+      Passed on as it is.
+
+    errorCode : int
+      Passed on as it is.
+
+    overlapped : Optional[int]
+      The address of a 'OVERLAPPED', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QWinOverlappedIoNotifier::notified(quint32 numberOfBytes, quint32
+    #      errorCode, OVERLAPPED *overlapped)
+    self.uglySide.call(
+        'ritual_ZN24QWinOverlappedIoNotifier8notifiedEjjP11_OVERLAPPED',
+        numberOfBytes, errorCode, overlapped,
+    )
+
   def _q_notify(self) -> None:
     """
     Calls Qt's 'void QWinOverlappedIoNotifier::_q_notify()'.
@@ -289,66 +441,3 @@ class QWinOverlappedIoNotifier(QObject):
     """
     #  void QWinOverlappedIoNotifier::_q_notify()
     self.uglySide.call('ritual_ZN24QWinOverlappedIoNotifier9_q_notifyEv')
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QWinOverlappedIoNotifier::handle() const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWinOverlappedIoNotifier.handle' has no cute function yet. Qt's "
-        "'Qt::HANDLE QWinOverlappedIoNotifier::handle() const': gives "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def notified(*__, **_) -> Never:
-    """
-    Qt's 'void QWinOverlappedIoNotifier::notified(quint32 numberOfBytes,
-    quint32 errorCode, OVERLAPPED *overlapped)': names 'OVERLAPPED', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWinOverlappedIoNotifier.notified' has no cute function yet. Qt's "
-        "'void QWinOverlappedIoNotifier::notified(quint32 numberOfBytes, "
-        "quint32 errorCode, OVERLAPPED *overlapped)': names 'OVERLAPPED', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def setHandle(*__, **_) -> Never:
-    """
-    Qt's 'void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWinOverlappedIoNotifier.setHandle' has no cute function yet. "
-        "Qt's 'void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def waitForAnyNotified(*__, **_) -> Never:
-    """
-    Qt's 'OVERLAPPED
-    *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer deadline)':
-    gives 'struct _OVERLAPPED', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWinOverlappedIoNotifier.waitForAnyNotified' has no cute function "
-        "yet. Qt's 'OVERLAPPED "
-        "*QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer "
-        "deadline)': gives 'struct _OVERLAPPED', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def waitForNotified(*__, **_) -> Never:
-    """
-    Qt's 'bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer
-    deadline, OVERLAPPED *overlapped)': names 'OVERLAPPED', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QWinOverlappedIoNotifier.waitForNotified' has no cute function "
-        "yet. Qt's 'bool "
-        "QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer deadline, "
-        "OVERLAPPED *overlapped)': names 'OVERLAPPED', which has no cute "
-        "class yet.")

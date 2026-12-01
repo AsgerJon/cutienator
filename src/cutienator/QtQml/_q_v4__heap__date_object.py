@@ -25,7 +25,15 @@ from . import QV4
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDateTime, QVariant
+  from ..QtCore import QDate, QDateTime, QTime, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDate = WAIT['QDate']
+  QDateTime = WAIT['QDateTime']
+  QTime = WAIT['QTime']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,17 +55,17 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
   -----------
 
   Every function of Qt's QV4::Heap::DateObject that has a ritual and that
-  Python can call so far, 7 names in all: 'markObjects', 'doSetLocation',
-  'init', 'date', 'toVariant', 'toQDateTime', 'writeBack'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QV4::Heap::DateObject that Python can read
-  are attributes, 1 in all: 'm_date'; see the section 'NAMESPACE'.
+  Python can call so far, 10 names in all: 'markObjects', 'doSetLocation',
+  'init', 'setVariant', 'setDate', 'date', 'toVariant', 'toQDateTime',
+  'readReference', 'writeBack'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QV4::Heap::DateObject that Python can read are attributes, 1 in all:
+  'm_date'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  10 of the 18 functions Qt declares: 9 leans on 'QV4; 1 the compiler refuses
-  its ritual as it would be written here.
+  2 of the 18 functions Qt declares: 1 forbidden; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -71,8 +79,8 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::DateObject.
   - Each name of Qt's QV4::Heap::DateObject that has no cute function yet,
-    '__init__', 'detached', 'readReference', 'setDate', 'setVariant', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'detached', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +234,44 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
         'ritual_set_3QV44Heap10DateObject6m_date', self._valueOf(value),
     )
 
+  @overload(QVariant)
+  def setVariant(self, variant: QVariant) -> bool:
+    """
+    Calls Qt's 'bool QV4::Heap::DateObject::setVariant(const QVariant
+    &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dateobject.html#setVariant
+
+    Parameters
+    ----------
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  bool QV4::Heap::DateObject::setVariant(const QVariant &variant)
+    return self.uglySide.call(
+        'ritual_ZN3QV44Heap10DateObject10setVariantERK8QVariant',
+        self._valueOf(variant),
+    )
+
+  @overload(float)
+  def setDate(self, newDate: float) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DateObject::setDate(double newDate)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-dateobject.html#setDate
+
+    Parameters
+    ----------
+
+    newDate : float
+      Passed on as it is.
+    """
+    #  void QV4::Heap::DateObject::setDate(double newDate)
+    self.uglySide.call('ritual_ZN3QV44Heap10DateObject7setDateEd', newDate)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,19 +283,6 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::DateObject::DateObject()': the compiler refuses its
-    ritual as it would be written here: call to deleted function 'operator
-    new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.DateObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::DateObject::DateObject()': the compiler refuses its "
-        "ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +343,173 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
         'ritual_ZN3QV44Heap10DateObject4initENS_4DateE', self._valueOf(date),
     )
 
+  @overload(float)
+  def init(self, dateTime: float) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DateObject::init(double dateTime)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-dateobject.html#init
+
+    Parameters
+    ----------
+
+    dateTime : float
+      Passed on as it is.
+    """
+    #  void QV4::Heap::DateObject::init(double dateTime)
+    self.uglySide.call('ritual_ZN3QV44Heap10DateObject4initEd', dateTime)
+
+  @overload(QDateTime)
+  def init(self, dateTime: QDateTime) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DateObject::init(const QDateTime &dateTime)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-dateobject.html#init
+
+    Parameters
+    ----------
+
+    dateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+    """
+    #  void QV4::Heap::DateObject::init(const QDateTime &dateTime)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap10DateObject4initERK9QDateTime',
+        self._valueOf(dateTime),
+    )
+
+  @overload(QDateTime, QV4.Heap.Object, int, QV4.Heap.ReferenceObject.Flags)
+  @overload(QDateTime, NoneType, int, QV4.Heap.ReferenceObject.Flags)
+  def init(
+      self,
+      dateTime: QDateTime,
+      parent: Optional[QV4.Heap.Object],
+      property: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DateObject::init(const QDateTime &dateTime,
+    Heap::Object *parent, int property, Flags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-dateobject.html#init
+
+    Parameters
+    ----------
+
+    dateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    parent : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  void QV4::Heap::DateObject::init(const QDateTime &dateTime,
+    #      Heap::Object *parent, int property, Flags flags)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap10DateObject4initERK9QDateTimePNS0_6ObjectEi6QFl'
+        'agsINS0_15ReferenceObject4FlagEE',
+        self._valueOf(dateTime), self._addressOf(parent), property,
+        flags.value,
+    )
+
+  @overload(QDate, QV4.Heap.Object, int, QV4.Heap.ReferenceObject.Flags)
+  @overload(QDate, NoneType, int, QV4.Heap.ReferenceObject.Flags)
+  def init(
+      self,
+      date: QDate,
+      parent: Optional[QV4.Heap.Object],
+      property: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DateObject::init(QDate date, Heap::Object
+    *parent, int property, Flags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-dateobject.html#init
+
+    Parameters
+    ----------
+
+    date : QDate
+      Passed on as a value: Qt reads the C++ QDate, which stays Python's own.
+
+    parent : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  void QV4::Heap::DateObject::init(QDate date, Heap::Object *parent, int
+    #      property, Flags flags)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap10DateObject4initE5QDatePNS0_6ObjectEi6QFlagsINS'
+        '0_15ReferenceObject4FlagEE',
+        self._valueOf(date), self._addressOf(parent), property, flags.value,
+    )
+
+  @overload(QTime, QV4.Heap.Object, int, QV4.Heap.ReferenceObject.Flags)
+  @overload(QTime, NoneType, int, QV4.Heap.ReferenceObject.Flags)
+  def init(
+      self,
+      time: QTime,
+      parent: Optional[QV4.Heap.Object],
+      property: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DateObject::init(QTime time, Heap::Object
+    *parent, int property, Flags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-dateobject.html#init
+
+    Parameters
+    ----------
+
+    time : QTime
+      Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
+
+    parent : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  void QV4::Heap::DateObject::init(QTime time, Heap::Object *parent, int
+    #      property, Flags flags)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap10DateObject4initE5QTimePNS0_6ObjectEi6QFlagsINS'
+        '0_15ReferenceObject4FlagEE',
+        self._valueOf(time), self._addressOf(parent), property, flags.value,
+    )
+
+  def readReference(self) -> bool:
+    """
+    Calls Qt's 'bool QV4::Heap::DateObject::readReference()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dateobject.html#readReference
+    """
+    #  bool QV4::Heap::DateObject::readReference()
+    return self.uglySide.call(
+        'ritual_ZN3QV44Heap10DateObject13readReferenceEv',
+    )
+
   @overload()
   @overload(int)
   def writeBack(self, internalIndex: int = -1) -> bool:
@@ -340,43 +540,4 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
         "'QV4.Heap.DateObject.detached' has no cute function yet. Qt's "
         "'DateObject *QV4::Heap::DateObject::detached() const': leans on "
         "'QV4::DateObject::static_vtbl', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def readReference(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Heap::DateObject::readReference()': leans on
-    'QV4::Date::init(QDate)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.DateObject.readReference' has no cute function yet. Qt's "
-        "'bool QV4::Heap::DateObject::readReference()': leans on "
-        "'QV4::Date::init(QDate)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def setDate(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Heap::DateObject::setDate(double newDate)': leans on
-    'QV4::Date::encode(double)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.DateObject.setDate' has no cute function yet. Qt's 'void "
-        "QV4::Heap::DateObject::setDate(double newDate)': leans on "
-        "'QV4::Date::encode(double)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def setVariant(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Heap::DateObject::setVariant(const QVariant &variant)':
-    leans on 'QV4::Date::init(QDate)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.DateObject.setVariant' has no cute function yet. Qt's "
-        "'bool QV4::Heap::DateObject::setVariant(const QVariant &variant)': "
-        "leans on 'QV4::Date::init(QDate)', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")

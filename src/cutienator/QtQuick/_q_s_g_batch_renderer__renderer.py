@@ -16,20 +16,25 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QSGBatchRenderer, QSGNode, QSGRenderer, QSGRendererInterface
+from ..QtGui import QRhiGraphicsPipeline
+from . import QSGBatchRenderer, QSGMaterialShader, QSGNode, QSGRenderer
+from . import QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
-  from ..QtGui import QRhiCommandBuffer, QRhiGraphicsPipeline, QRhiTexture
+  from ..QtGui import QRhiCommandBuffer, QRhiTexture
   from . import QSGClipNode, QSGDefaultRenderContext, QSGGeometry
+  from . import QSGMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,6 +44,7 @@ else:
   QSGClipNode = WAIT['QSGClipNode']
   QSGDefaultRenderContext = WAIT['QSGDefaultRenderContext']
   QSGGeometry = WAIT['QSGGeometry']
+  QSGMaterial = WAIT['QSGMaterial']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,16 +63,22 @@ class Renderer(QSGRenderer):
   -----------
 
   Every function of Qt's QSGBatchRenderer::Renderer that has a ritual and
-  that Python can call so far, 44 names in all: 'nodeChanged', 'render',
+  that Python can call so far, 58 names in all: 'nodeChanged', 'render',
   'prepareInline', 'renderInline', 'releaseCachedResources',
-  'destroyGraphicsResources', 'map', 'unmap', 'buildRenderListsFromScratch',
-  'buildRenderListsForTaggedRoots', 'tagSubRoots', 'buildRenderLists',
-  'deleteRemovedElements', 'prepareOpaqueBatches', 'checkOverlap',
+  'prepareRenderPass', 'beginRenderPass', 'recordRenderPass',
+  'endRenderPass', 'destroyGraphicsResources', 'map', 'unmap',
+  'buildRenderListsFromScratch', 'buildRenderListsForTaggedRoots',
+  'tagSubRoots', 'buildRenderLists', 'deleteRemovedElements',
+  'cleanupBatches', 'prepareOpaqueBatches', 'checkOverlap',
   'prepareAlphaBatches', 'invalidateBatchAndOverlappingRenderOrders',
-  'uploadBatch', 'dummyTexture', 'checkLineWidth', 'setViewportAndScissors',
-  'setGraphicsPipeline', 'applyClipStateToGraphicsState',
-  'buildStencilPipeline', 'updateClipState', 'enqueueStencilDraw',
-  'renderRhiRenderNode', 'changeBatchRoot', 'registerBatchRoot',
+  'uploadBatch', 'ensurePipelineState', 'dummyTexture',
+  'updateMaterialDynamicData', 'updateMaterialStaticData', 'checkLineWidth',
+  'prepareRenderMergedBatch', 'renderMergedBatch',
+  'prepareRenderUnmergedBatch', 'renderUnmergedBatch',
+  'setViewportAndScissors', 'setGraphicsPipeline',
+  'applyClipStateToGraphicsState', 'buildStencilPipeline', 'updateClipState',
+  'enqueueStencilDraw', 'prepareRhiRenderNode', 'renderRhiRenderNode',
+  'setActiveRhiShader', 'changeBatchRoot', 'registerBatchRoot',
   'removeBatchRootFromParent', 'nodeChangedBatchRoot',
   'turnNodeIntoBatchRoot', 'nodeWasTransformed', 'nodeWasRemoved',
   'nodeWasAdded', 'batchRootInfo', 'newBatch', 'invalidateAndRecycleBatch',
@@ -74,84 +86,29 @@ class Renderer(QSGRenderer):
   'hasVisualizationModeWithContinuousUpdate', 'mergedIndexElemSize',
   'useDepthBuffer', 'setStateForDepthPostPass'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
-  QSGBatchRenderer::Renderer that Python can read are attributes, 26 in all:
+  QSGBatchRenderer::Renderer that Python can read are attributes, 28 in all:
   'm_context', 'm_renderMode', 'm_nextRenderOrder', 'm_partialRebuild',
   'm_partialRebuildRoot', 'm_forceNoDepthBuffer', 'm_vboPoolCost',
   'm_iboPoolCost', 'm_rebuild', 'm_zRange', 'm_batchNodeThreshold',
   'm_batchVertexThreshold', 'm_srbPoolThreshold', 'm_bufferPoolSizeLimit',
   'm_minimumOrderPadding', 'm_visualizer', 'm_shaderManager',
-  'm_currentMaterial', 'm_currentProgram', 'm_currentClipState',
-  'm_resourceUpdates', 'm_ubufAlignment', 'm_uint32IndexForRhi', 'm_gstate',
-  'm_pstate', 'm_dummyTexture'; see the section 'NAMESPACE'.
+  'm_currentMaterial', 'm_currentProgram', 'm_currentShader',
+  'm_currentClipState', 'm_mainRenderPassContext', 'm_resourceUpdates',
+  'm_ubufAlignment', 'm_uint32IndexForRhi', 'm_gstate', 'm_pstate',
+  'm_dummyTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGBatchRenderer::Renderer::~Renderer()': the destructor: Python
     never removes a C++ QSGBatchRenderer::Renderer.
-  - Qt's 'void
-    QSGBatchRenderer::Renderer::prepareRenderPass(RenderPassContext *ctx)':
-    names 'QSGBatchRenderer::Renderer::RenderPassContext', which has no cute
-    class yet.
-  - Qt's 'void QSGBatchRenderer::Renderer::beginRenderPass(RenderPassContext
-    *ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', which has
-    no cute class yet.
-  - Qt's 'void QSGBatchRenderer::Renderer::recordRenderPass(RenderPassContext
-    *ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', which has
-    no cute class yet.
-  - Qt's 'void QSGBatchRenderer::Renderer::endRenderPass(RenderPassContext
-    *ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', which has
-    no cute class yet.
-  - Qt's 'void QSGBatchRenderer::Renderer::cleanupBatches(QDataBuffer<Batch
-    *> *batches)': names 'QDataBuffer<QSGBatchRenderer::Batch *>', which has
-    no cute class yet.
   - Qt's 'void QSGBatchRenderer::Renderer::uploadMergedElement(Element *e,
     int vaOffset, char **vertexData, char **zData, char **indexData, void
     *iBasePtr, int *indexCount)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'bool QSGBatchRenderer::Renderer::ensurePipelineState(Element *e,
-    const ShaderManager::Shader *sms, bool depthPostPass)': names
-    'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-  - Qt's 'void
-    QSGBatchRenderer::Renderer::updateMaterialDynamicData(ShaderManager::
-    Shader *sms, QSGMaterialShader::RenderState &renderState, QSGMaterial
-    *material, const Batch *batch, Element *e, int ubufOffset, char
-    *directUpdatePtr)': names 'QSGBatchRenderer::ShaderManager::Shader',
-    which has no cute class yet.
-  - Qt's 'void
-    QSGBatchRenderer::Renderer::updateMaterialStaticData(ShaderManager::
-    Shader *sms, QSGMaterialShader::RenderState &renderState, QSGMaterial
-    *material, Batch *batch, bool *gstateChanged)': names
-    'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-  - Qt's 'bool QSGBatchRenderer::Renderer::prepareRenderMergedBatch(Batch
-    *batch, PreparedRenderBatch *renderBatch)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-  - Qt's 'void
-    QSGBatchRenderer::Renderer::renderMergedBatch(PreparedRenderBatch
-    *renderBatch, bool depthPostPass)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-  - Qt's 'bool QSGBatchRenderer::Renderer::prepareRenderUnmergedBatch(Batch
-    *batch, PreparedRenderBatch *renderBatch)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-  - Qt's 'void
-    QSGBatchRenderer::Renderer::renderUnmergedBatch(PreparedRenderBatch
-    *renderBatch, bool depthPostPass)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-  - Qt's 'bool QSGBatchRenderer::Renderer::prepareRhiRenderNode(Batch *batch,
-    PreparedRenderBatch *renderBatch)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-  - Qt's 'void
-    QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader
-    *program, ShaderManager::Shader *shader)': names
-    'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-  - Qt's 'reads the data member ShaderManager::Shader *
-    QSGBatchRenderer::Renderer::m_currentShader': gives
-    'ShaderManagerShader', which has no cute class yet.
+  - Qt's 'writes the data member ShaderManager::Shader *
+    QSGBatchRenderer::Renderer::m_currentShader': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -173,14 +130,1070 @@ class Renderer(QSGRenderer):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QSGBatchRenderer::Renderer that has no cute function
-    yet, 'beginRenderPass', 'cleanupBatches', 'endRenderPass',
-    'ensurePipelineState', 'prepareRenderMergedBatch', 'prepareRenderPass',
-    'prepareRenderUnmergedBatch', 'prepareRhiRenderNode', 'recordRenderPass',
-    'renderMergedBatch', 'renderUnmergedBatch', 'setActiveRhiShader',
-    'updateMaterialDynamicData', 'updateMaterialStaticData',
-    'uploadMergedElement', holds a function that raises
+    yet, 'uploadMergedElement', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSGBatchRenderer::Renderer, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class RebuildFlag(CuteNum):
+    """
+    The enum 'QSGBatchRenderer::Renderer::RebuildFlag' of Qt, with the 4
+    names Qt gives in it.
+    """
+
+    BuildRenderListsForTaggedRoots = Kee[int](1)
+    BuildRenderLists = Kee[int](2)
+    BuildBatches = Kee[int](4)
+    FullRebuild = Kee[int](65535)
+
+  #  The classes Qt writes inside QSGBatchRenderer::Renderer, each a class in
+  #  here as in C++.
+
+  class PreparedRenderBatch(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGBatchRenderer::Renderer::PreparedRenderBatch: a
+    plain Python object standing in front of one C++
+    QSGBatchRenderer::Renderer::PreparedRenderBatch.
+
+    C++ hands a QSGBatchRenderer::Renderer::PreparedRenderBatch around as a
+    copy, so every C++ QSGBatchRenderer::Renderer::PreparedRenderBatch behind
+    a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGBatchRenderer::Renderer::PreparedRenderBatch yet.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QSGBatchRenderer::Renderer::PreparedRenderBatch that Python can
+    read are attributes, 2 in all: 'batch', 'sms'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QSGBatchRenderer::Renderer::PreparedRenderBatch::~PreparedRenderBatch(
+      )': the destructor: Python removes its C++
+      QSGBatchRenderer::Renderer::PreparedRenderBatch by it, and has no other
+      use for it.
+    - Qt's 'writes the data member ShaderManager::Shader *
+      QSGBatchRenderer::Renderer::PreparedRenderBatch::sms': a data member of
+      a type Python has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QSGBatchRenderer::Renderer::PreparedRenderBatch is created at
+      the first use, not by
+      'QSGBatchRenderer::Renderer::PreparedRenderBatch(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGBatchRenderer::Renderer::PreparedRenderBatch
+      back gives a copy the ritual made for Python, in a new cute
+      QSGBatchRenderer::Renderer::PreparedRenderBatch.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGBatchRenderer::Renderer::PreparedRenderBatch'
+
+    #  Qt's '~QSGBatchRenderer::Renderer::PreparedRenderBatch()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QSGBatchRenderer::Renderer::PreparedRenderBatch behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QSGBatchRenderer::Renderer::PreparedRenderBatch, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    batch = Field()
+    sms = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @batch.GET
+    def _getBatch(self) -> Optional[QSGBatchRenderer.Batch]:
+      """
+      Reads Qt's data member 'const QSGBatchRenderer::Batch *
+      QSGBatchRenderer::Renderer::PreparedRenderBatch::batch'.
+      """
+      #  reads the data member const Batch *
+      #      QSGBatchRenderer::Renderer::PreparedRenderBatch::batch
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer19PreparedRenderBatch5batc'
+          'h',
+      )
+      return QSGBatchRenderer.Batch._cuteAt(address)
+
+    @sms.GET
+    def _getSms(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QSGBatchRenderer::ShaderManager::Shader *
+      QSGBatchRenderer::Renderer::PreparedRenderBatch::sms'.
+      """
+      #  reads the data member ShaderManager::Shader *
+      #      QSGBatchRenderer::Renderer::PreparedRenderBatch::sms
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer19PreparedRenderBatch3sms',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @batch.SET
+    def _setBatch(self, value: QSGBatchRenderer.Batch) -> None:
+      """
+      Writes Qt's data member 'const QSGBatchRenderer::Batch *
+      QSGBatchRenderer::Renderer::PreparedRenderBatch::batch'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QSGBatchRenderer.Batch, NoneType)):
+        raise TypeException('batch', value, QSGBatchRenderer.Batch, NoneType)
+      #  writes the data member const Batch *
+      #      QSGBatchRenderer::Renderer::PreparedRenderBatch::batch
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer19PreparedRenderBatch5batc'
+          'h',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PreparedRenderBatch:
+      """
+      Gives a new QSGBatchRenderer::Renderer::PreparedRenderBatch made by
+      Qt's copy constructor: a C++
+      QSGBatchRenderer::Renderer::PreparedRenderBatch of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Renderer.PreparedRenderBatch(self)
+
+    def __deepcopy__(self, memo: dict) -> PreparedRenderBatch:
+      """As '__copy__': C++ copies a QSGBatchRenderer::Renderer::PreparedRenderBatch whole."""
+      return Renderer.PreparedRenderBatch(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::Renderer::PreparedRenderBatch::PreparedRenderBatch(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-preparedrenderbatch.html
+      """
+      #  QSGBatchRenderer::Renderer::PreparedRenderBatch::
+      #      PreparedRenderBatch()
+      self._noteCreation(Renderer.PreparedRenderBatch, lambda: Rituals.call(
+          'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Renderer.PreparedRenderBatch) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::Renderer::PreparedRenderBatch::PreparedRenderBatch(
+      const QSGBatchRenderer::Renderer::PreparedRenderBatch &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-preparedrenderbatch.html
+
+      Parameters
+      ----------
+
+      other : Renderer.PreparedRenderBatch
+        Passed on as a value: Qt reads the C++
+        QSGBatchRenderer::Renderer::PreparedRenderBatch, which stays Python's
+        own.
+      """
+      #  QSGBatchRenderer::Renderer::PreparedRenderBatch::
+      #      PreparedRenderBatch(const
+      #      QSGBatchRenderer::Renderer::PreparedRenderBatch &other)
+      self._noteCreation(Renderer.PreparedRenderBatch, lambda: Rituals.call(
+          'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1ERKS1'
+          '_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class RenderPassContext(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGBatchRenderer::Renderer::RenderPassContext: a
+    plain Python object standing in front of one C++
+    QSGBatchRenderer::Renderer::RenderPassContext.
+
+    C++ hands a QSGBatchRenderer::Renderer::RenderPassContext around as a
+    copy, so every C++ QSGBatchRenderer::Renderer::RenderPassContext behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGBatchRenderer::Renderer::RenderPassContext yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSGBatchRenderer::Renderer::RenderPassContext that Python can read
+    are attributes, 8 in all: 'valid', 'timer', 'timeRenderLists',
+    'timePrepareOpaque', 'timePrepareAlpha', 'timeSorting',
+    'timeUploadOpaque', 'timeUploadAlpha'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QSGBatchRenderer::Renderer::RenderPassContext::~RenderPassContext()':
+      the destructor: Python removes its C++
+      QSGBatchRenderer::Renderer::RenderPassContext by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGBatchRenderer::Renderer::RenderPassContext is created at the
+      first use, not by 'QSGBatchRenderer::Renderer::RenderPassContext(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGBatchRenderer::Renderer::RenderPassContext back
+      gives a copy the ritual made for Python, in a new cute
+      QSGBatchRenderer::Renderer::RenderPassContext.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGBatchRenderer::Renderer::RenderPassContext'
+
+    #  Qt's '~QSGBatchRenderer::Renderer::RenderPassContext()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QSGBatchRenderer::Renderer::RenderPassContext behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QSGBatchRenderer::Renderer::RenderPassContext, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    valid = Field()
+    timer = Field()
+    timeRenderLists = Field()
+    timePrepareOpaque = Field()
+    timePrepareAlpha = Field()
+    timeSorting = Field()
+    timeUploadOpaque = Field()
+    timeUploadAlpha = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @valid.GET
+    def _getValid(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGBatchRenderer::Renderer::RenderPassContext::valid'.
+      """
+      #  reads the data member bool
+      #      QSGBatchRenderer::Renderer::RenderPassContext::valid
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext5valid',
+      )
+
+    @timer.GET
+    def _getTimer(self) -> QElapsedTimer:
+      """
+      Reads Qt's data member 'QElapsedTimer
+      QSGBatchRenderer::Renderer::RenderPassContext::timer' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGBatchRenderer::Renderer::RenderPassContext. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QElapsedTimer
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timer
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext5timer',
+      )
+      from ..QtCore import QElapsedTimer
+      return QElapsedTimer._cuteInside(address, self)
+
+    @timeRenderLists.GET
+    def _getTimeRenderLists(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeRenderLists'.
+      """
+      #  reads the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeRenderLists
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext15timeR'
+          'enderLists',
+      )
+
+    @timePrepareOpaque.GET
+    def _getTimePrepareOpaque(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareOpaque'.
+      """
+      #  reads the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareOpaque
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext17timeP'
+          'repareOpaque',
+      )
+
+    @timePrepareAlpha.GET
+    def _getTimePrepareAlpha(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareAlpha'.
+      """
+      #  reads the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareAlpha
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext16timeP'
+          'repareAlpha',
+      )
+
+    @timeSorting.GET
+    def _getTimeSorting(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeSorting'.
+      """
+      #  reads the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeSorting
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext11timeS'
+          'orting',
+      )
+
+    @timeUploadOpaque.GET
+    def _getTimeUploadOpaque(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadOpaque'.
+      """
+      #  reads the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadOpaque
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext16timeU'
+          'ploadOpaque',
+      )
+
+    @timeUploadAlpha.GET
+    def _getTimeUploadAlpha(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadAlpha'.
+      """
+      #  reads the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadAlpha
+      return self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext15timeU'
+          'ploadAlpha',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @valid.SET
+    def _setValid(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGBatchRenderer::Renderer::RenderPassContext::valid'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('valid', value, bool)
+      #  writes the data member bool
+      #      QSGBatchRenderer::Renderer::RenderPassContext::valid
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext5valid',
+          value,
+      )
+
+    @timer.SET
+    def _setTimer(self, value: QElapsedTimer) -> None:
+      """
+      Writes Qt's data member 'QElapsedTimer
+      QSGBatchRenderer::Renderer::RenderPassContext::timer'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QElapsedTimer
+      if not isinstance(value, QElapsedTimer):
+        raise TypeException('timer', value, QElapsedTimer)
+      #  writes the data member QElapsedTimer
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timer
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext5timer',
+          self._valueOf(value),
+      )
+
+    @timeRenderLists.SET
+    def _setTimeRenderLists(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeRenderLists'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timeRenderLists', value, int)
+      #  writes the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeRenderLists
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext15timeR'
+          'enderLists',
+          value,
+      )
+
+    @timePrepareOpaque.SET
+    def _setTimePrepareOpaque(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareOpaque'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timePrepareOpaque', value, int)
+      #  writes the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareOpaque
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext17timeP'
+          'repareOpaque',
+          value,
+      )
+
+    @timePrepareAlpha.SET
+    def _setTimePrepareAlpha(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareAlpha'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timePrepareAlpha', value, int)
+      #  writes the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timePrepareAlpha
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext16timeP'
+          'repareAlpha',
+          value,
+      )
+
+    @timeSorting.SET
+    def _setTimeSorting(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeSorting'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timeSorting', value, int)
+      #  writes the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeSorting
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext11timeS'
+          'orting',
+          value,
+      )
+
+    @timeUploadOpaque.SET
+    def _setTimeUploadOpaque(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadOpaque'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timeUploadOpaque', value, int)
+      #  writes the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadOpaque
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext16timeU'
+          'ploadOpaque',
+          value,
+      )
+
+    @timeUploadAlpha.SET
+    def _setTimeUploadAlpha(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadAlpha'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timeUploadAlpha', value, int)
+      #  writes the data member quint64
+      #      QSGBatchRenderer::Renderer::RenderPassContext::timeUploadAlpha
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext15timeU'
+          'ploadAlpha',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RenderPassContext:
+      """
+      Gives a new QSGBatchRenderer::Renderer::RenderPassContext made by Qt's
+      copy constructor: a C++ QSGBatchRenderer::Renderer::RenderPassContext
+      of its own, which Python owns, holding what this one holds.
+      """
+      return Renderer.RenderPassContext(self)
+
+    def __deepcopy__(self, memo: dict) -> RenderPassContext:
+      """As '__copy__': C++ copies a QSGBatchRenderer::Renderer::RenderPassContext whole."""
+      return Renderer.RenderPassContext(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::Renderer::RenderPassContext::RenderPassContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-renderpasscontext.html
+      """
+      #  QSGBatchRenderer::Renderer::RenderPassContext::RenderPassContext()
+      self._noteCreation(Renderer.RenderPassContext, lambda: Rituals.call(
+          'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Renderer.RenderPassContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::Renderer::RenderPassContext::RenderPassContext(const
+      QSGBatchRenderer::Renderer::RenderPassContext &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-renderpasscontext.html
+
+      Parameters
+      ----------
+
+      other : Renderer.RenderPassContext
+        Passed on as a value: Qt reads the C++
+        QSGBatchRenderer::Renderer::RenderPassContext, which stays Python's
+        own.
+      """
+      #  QSGBatchRenderer::Renderer::RenderPassContext::
+      #      RenderPassContext(const
+      #      QSGBatchRenderer::Renderer::RenderPassContext &other)
+      self._noteCreation(Renderer.RenderPassContext, lambda: Rituals.call(
+          'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class StencilClipCommonData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGBatchRenderer::Renderer::StencilClipCommonData:
+    a plain Python object standing in front of one C++
+    QSGBatchRenderer::Renderer::StencilClipCommonData.
+
+    C++ hands a QSGBatchRenderer::Renderer::StencilClipCommonData around as a
+    copy, so every C++ QSGBatchRenderer::Renderer::StencilClipCommonData
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QSGBatchRenderer::Renderer::StencilClipCommonData
+    that has a ritual and that Python can call so far, 1 name in all:
+    'reset'. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QSGBatchRenderer::Renderer::StencilClipCommonData that
+    Python can read are attributes, 6 in all: 'replacePs', 'incrPs', 'vs',
+    'fs', 'inputLayout', 'topology'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGBatchRenderer::Renderer::StencilClipCommonData::
+      ~StencilClipCommonData()': the destructor: Python removes its C++
+      QSGBatchRenderer::Renderer::StencilClipCommonData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGBatchRenderer::Renderer::StencilClipCommonData is created at
+      the first use, not by
+      'QSGBatchRenderer::Renderer::StencilClipCommonData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGBatchRenderer::Renderer::StencilClipCommonData
+      back gives a copy the ritual made for Python, in a new cute
+      QSGBatchRenderer::Renderer::StencilClipCommonData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGBatchRenderer::Renderer::StencilClipCommonData'
+
+    #  Qt's '~QSGBatchRenderer::Renderer::StencilClipCommonData()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QSGBatchRenderer::Renderer::StencilClipCommonData behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QSGBatchRenderer::Renderer::StencilClipCommonData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    replacePs = Field()
+    incrPs = Field()
+    vs = Field()
+    fs = Field()
+    inputLayout = Field()
+    topology = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @replacePs.GET
+    def _getReplacePs(self) -> Optional[QRhiGraphicsPipeline]:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline *
+      QSGBatchRenderer::Renderer::StencilClipCommonData::replacePs'.
+      """
+      #  reads the data member QRhiGraphicsPipeline *
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::replacePs
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData9re'
+          'placePs',
+      )
+      return QRhiGraphicsPipeline._cuteAt(address)
+
+    @incrPs.GET
+    def _getIncrPs(self) -> Optional[QRhiGraphicsPipeline]:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline *
+      QSGBatchRenderer::Renderer::StencilClipCommonData::incrPs'.
+      """
+      #  reads the data member QRhiGraphicsPipeline *
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::incrPs
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData6in'
+          'crPs',
+      )
+      return QRhiGraphicsPipeline._cuteAt(address)
+
+    @vs.GET
+    def _getVs(self) -> QShader:
+      """
+      Reads Qt's data member 'QShader
+      QSGBatchRenderer::Renderer::StencilClipCommonData::vs' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QSGBatchRenderer::Renderer::StencilClipCommonData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QShader
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::vs
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData2vs',
+      )
+      from ..QtGui import QShader
+      return QShader._cuteInside(address, self)
+
+    @fs.GET
+    def _getFs(self) -> QShader:
+      """
+      Reads Qt's data member 'QShader
+      QSGBatchRenderer::Renderer::StencilClipCommonData::fs' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QSGBatchRenderer::Renderer::StencilClipCommonData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QShader
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::fs
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData2fs',
+      )
+      from ..QtGui import QShader
+      return QShader._cuteInside(address, self)
+
+    @inputLayout.GET
+    def _getInputLayout(self) -> QRhiVertexInputLayout:
+      """
+      Reads Qt's data member 'QRhiVertexInputLayout
+      QSGBatchRenderer::Renderer::StencilClipCommonData::inputLayout' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSGBatchRenderer::Renderer::StencilClipCommonData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRhiVertexInputLayout
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::inputLayout
+      address = self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData11i'
+          'nputLayout',
+      )
+      from ..QtGui import QRhiVertexInputLayout
+      return QRhiVertexInputLayout._cuteInside(address, self)
+
+    @topology.GET
+    def _getTopology(self) -> QRhiGraphicsPipeline.Topology:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline::Topology
+      QSGBatchRenderer::Renderer::StencilClipCommonData::topology'.
+      """
+      #  reads the data member QRhiGraphicsPipeline::Topology
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::topology
+      return QRhiGraphicsPipeline.Topology(self.uglySide.call(
+          'ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData8to'
+          'pology',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @replacePs.SET
+    def _setReplacePs(self, value: QRhiGraphicsPipeline) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline *
+      QSGBatchRenderer::Renderer::StencilClipCommonData::replacePs'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QRhiGraphicsPipeline, NoneType)):
+        raise TypeException(
+            'replacePs', value, QRhiGraphicsPipeline, NoneType)
+      #  writes the data member QRhiGraphicsPipeline *
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::replacePs
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData9re'
+          'placePs',
+          self._addressOf(value),
+      )
+
+    @incrPs.SET
+    def _setIncrPs(self, value: QRhiGraphicsPipeline) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline *
+      QSGBatchRenderer::Renderer::StencilClipCommonData::incrPs'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QRhiGraphicsPipeline, NoneType)):
+        raise TypeException('incrPs', value, QRhiGraphicsPipeline, NoneType)
+      #  writes the data member QRhiGraphicsPipeline *
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::incrPs
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData6in'
+          'crPs',
+          self._addressOf(value),
+      )
+
+    @vs.SET
+    def _setVs(self, value: QShader) -> None:
+      """
+      Writes Qt's data member 'QShader
+      QSGBatchRenderer::Renderer::StencilClipCommonData::vs'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QShader
+      if not isinstance(value, QShader):
+        raise TypeException('vs', value, QShader)
+      #  writes the data member QShader
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::vs
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData2vs',
+          self._valueOf(value),
+      )
+
+    @fs.SET
+    def _setFs(self, value: QShader) -> None:
+      """
+      Writes Qt's data member 'QShader
+      QSGBatchRenderer::Renderer::StencilClipCommonData::fs'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QShader
+      if not isinstance(value, QShader):
+        raise TypeException('fs', value, QShader)
+      #  writes the data member QShader
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::fs
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData2fs',
+          self._valueOf(value),
+      )
+
+    @inputLayout.SET
+    def _setInputLayout(self, value: QRhiVertexInputLayout) -> None:
+      """
+      Writes Qt's data member 'QRhiVertexInputLayout
+      QSGBatchRenderer::Renderer::StencilClipCommonData::inputLayout'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiVertexInputLayout
+      if not isinstance(value, QRhiVertexInputLayout):
+        raise TypeException('inputLayout', value, QRhiVertexInputLayout)
+      #  writes the data member QRhiVertexInputLayout
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::inputLayout
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData11i'
+          'nputLayout',
+          self._valueOf(value),
+      )
+
+    @topology.SET
+    def _setTopology(self, value: QRhiGraphicsPipeline.Topology) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline::Topology
+      QSGBatchRenderer::Renderer::StencilClipCommonData::topology'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiGraphicsPipeline.Topology):
+        raise TypeException('topology', value, QRhiGraphicsPipeline.Topology)
+      #  writes the data member QRhiGraphicsPipeline::Topology
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData::topology
+      self.uglySide.call(
+          'ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData8to'
+          'pology',
+          value.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> StencilClipCommonData:
+      """
+      Gives a new QSGBatchRenderer::Renderer::StencilClipCommonData made by
+      Qt's copy constructor: a C++
+      QSGBatchRenderer::Renderer::StencilClipCommonData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Renderer.StencilClipCommonData(self)
+
+    def __deepcopy__(self, memo: dict) -> StencilClipCommonData:
+      """As '__copy__': C++ copies a QSGBatchRenderer::Renderer::StencilClipCommonData whole."""
+      return Renderer.StencilClipCommonData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::Renderer::StencilClipCommonData::
+      StencilClipCommonData()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-stencilclipcommondata.html
+      """
+      #  QSGBatchRenderer::Renderer::StencilClipCommonData::
+      #      StencilClipCommonData()
+      self._noteCreation(
+          Renderer.StencilClipCommonData, lambda: Rituals.call(
+              'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC'
+              '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Renderer.StencilClipCommonData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::Renderer::StencilClipCommonData::
+      StencilClipCommonData(const
+      QSGBatchRenderer::Renderer::StencilClipCommonData &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-stencilclipcommondata.html
+
+      Parameters
+      ----------
+
+      other : Renderer.StencilClipCommonData
+        Passed on as a value: Qt reads the C++
+        QSGBatchRenderer::Renderer::StencilClipCommonData, which stays
+        Python's own.
+      """
+      #  QSGBatchRenderer::Renderer::StencilClipCommonData::
+      #      StencilClipCommonData(const
+      #      QSGBatchRenderer::Renderer::StencilClipCommonData &other)
+      self._noteCreation(
+          Renderer.StencilClipCommonData, lambda: Rituals.call(
+              'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC'
+              '1ERKS1_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def reset(self) -> None:
+      """
+      Calls Qt's 'void
+      QSGBatchRenderer::Renderer::StencilClipCommonData::reset()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-renderer-stencilclipcommondata.html
+      """
+      #  void QSGBatchRenderer::Renderer::StencilClipCommonData::reset()
+      self.uglySide.call(
+          'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonData5rese'
+          'tEv',
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,7 +1248,9 @@ class Renderer(QSGRenderer):
   m_shaderManager = Field()
   m_currentMaterial = Field()
   m_currentProgram = Field()
+  m_currentShader = Field()
   m_currentClipState = Field()
+  m_mainRenderPassContext = Field()
   m_resourceUpdates = Field()
   m_ubufAlignment = Field()
   m_uint32IndexForRhi = Field()
@@ -479,8 +1494,19 @@ class Renderer(QSGRenderer):
     address = self.uglySide.call(
         'ritual_get_16QSGBatchRenderer8Renderer16m_currentProgram',
     )
-    from . import QSGMaterialShader
     return QSGMaterialShader._cuteAt(address)
+
+  @m_currentShader.GET
+  def _getM_currentShader(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::ShaderManager::Shader *
+    QSGBatchRenderer::Renderer::m_currentShader'.
+    """
+    #  reads the data member ShaderManager::Shader *
+    #      QSGBatchRenderer::Renderer::m_currentShader
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer15m_currentShader',
+    )
 
   @m_currentClipState.GET
   def _getM_currentClipState(self) -> QSGBatchRenderer.ClipState:
@@ -496,6 +1522,22 @@ class Renderer(QSGRenderer):
         'ritual_get_16QSGBatchRenderer8Renderer18m_currentClipState',
     )
     return QSGBatchRenderer.ClipState._cuteInside(address, self)
+
+  @m_mainRenderPassContext.GET
+  def _getM_mainRenderPassContext(self) -> RenderPassContext:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Renderer::RenderPassContext
+    QSGBatchRenderer::Renderer::m_mainRenderPassContext' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGBatchRenderer::Renderer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member RenderPassContext
+    #      QSGBatchRenderer::Renderer::m_mainRenderPassContext
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer23m_mainRenderPassContext',
+    )
+    return QSGBatchRenderer.Renderer.RenderPassContext._cuteInside(address, self)
 
   @m_resourceUpdates.GET
   def _getM_resourceUpdates(self) -> Optional[QRhiResourceUpdateBatch]:
@@ -918,7 +1960,6 @@ class Renderer(QSGRenderer):
     QSGBatchRenderer::Renderer::m_currentProgram'. Anything but what the
     member holds is refused with 'TypeException'.
     """
-    from . import QSGMaterialShader
     if not isinstance(value, (QSGMaterialShader, NoneType)):
       raise TypeException(
           'm_currentProgram', value, QSGMaterialShader, NoneType)
@@ -946,6 +1987,23 @@ class Renderer(QSGRenderer):
     #      QSGBatchRenderer::Renderer::m_currentClipState
     self.uglySide.call(
         'ritual_set_16QSGBatchRenderer8Renderer18m_currentClipState',
+        self._valueOf(value),
+    )
+
+  @m_mainRenderPassContext.SET
+  def _setM_mainRenderPassContext(self, value: RenderPassContext) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Renderer::RenderPassContext
+    QSGBatchRenderer::Renderer::m_mainRenderPassContext'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGBatchRenderer.Renderer.RenderPassContext):
+      raise TypeException(
+          'm_mainRenderPassContext', value, QSGBatchRenderer.Renderer.RenderPassContext)
+    #  writes the data member RenderPassContext
+    #      QSGBatchRenderer::Renderer::m_mainRenderPassContext
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer23m_mainRenderPassContext',
         self._valueOf(value),
     )
 
@@ -1157,6 +2215,43 @@ class Renderer(QSGRenderer):
         depthPostPass,
     )
 
+  @overload(QSGMaterialShader, int)
+  @overload(QSGMaterialShader, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def setActiveRhiShader(
+      self,
+      program: Optional[QSGMaterialShader],
+      shader: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader
+    *program, ShaderManager::Shader *shader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#setActiveRhiShader
+
+    Parameters
+    ----------
+
+    program : Optional[QSGMaterialShader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    shader : Optional[int]
+      The address of a 'QSGBatchRenderer::ShaderManager::Shader', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader
+    #      *program, ShaderManager::Shader *shader)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer18setActiveRhiShaderEP17QSGMat'
+        'erialShaderPNS_19ShaderManagerShaderE',
+        self._addressOf(program), shader,
+    )
+
   @overload(QByteArray)
   def setVisualizationMode(self, mode: QByteArray) -> None:
     """
@@ -1355,6 +2450,105 @@ class Renderer(QSGRenderer):
           'Ev')
     self.uglySide.call(ritual)
 
+  @overload(RenderPassContext)
+  @overload(NoneType)
+  def prepareRenderPass(self, ctx: Optional[RenderPassContext]) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::prepareRenderPass(RenderPassContext *ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#prepareRenderPass
+
+    Parameters
+    ----------
+
+    ctx : Optional[RenderPassContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Renderer::prepareRenderPass(RenderPassContext
+    #      *ctx)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer17prepareRenderPassEPNS0_17Ren'
+        'derPassContextE',
+        self._addressOf(ctx),
+    )
+
+  @overload(RenderPassContext)
+  @overload(NoneType)
+  def beginRenderPass(self, ctx: Optional[RenderPassContext]) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::beginRenderPass(RenderPassContext *ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#beginRenderPass
+
+    Parameters
+    ----------
+
+    ctx : Optional[RenderPassContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Renderer::beginRenderPass(RenderPassContext
+    #      *ctx)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer15beginRenderPassEPNS0_17Rende'
+        'rPassContextE',
+        self._addressOf(ctx),
+    )
+
+  @overload(RenderPassContext)
+  @overload(NoneType)
+  def recordRenderPass(self, ctx: Optional[RenderPassContext]) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::recordRenderPass(RenderPassContext *ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#recordRenderPass
+
+    Parameters
+    ----------
+
+    ctx : Optional[RenderPassContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Renderer::recordRenderPass(RenderPassContext
+    #      *ctx)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer16recordRenderPassEPNS0_17Rend'
+        'erPassContextE',
+        self._addressOf(ctx),
+    )
+
+  @overload(RenderPassContext)
+  @overload(NoneType)
+  def endRenderPass(self, ctx: Optional[RenderPassContext]) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::endRenderPass(RenderPassContext *ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#endRenderPass
+
+    Parameters
+    ----------
+
+    ctx : Optional[RenderPassContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGBatchRenderer::Renderer::endRenderPass(RenderPassContext *ctx)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer13endRenderPassEPNS0_17RenderP'
+        'assContextE',
+        self._addressOf(ctx),
+    )
+
   def destroyGraphicsResources(self) -> None:
     """
     Calls Qt's 'void QSGBatchRenderer::Renderer::destroyGraphicsResources()'.
@@ -1521,6 +2715,35 @@ class Renderer(QSGRenderer):
         'ritual_ZN16QSGBatchRenderer8Renderer21deleteRemovedElementsEv',
     )
 
+  @overload(object)
+  def cleanupBatches(self, batches: object) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::cleanupBatches(QDataBuffer<Batch *>
+    *batches)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#cleanupBatches
+
+    Parameters
+    ----------
+
+    batches : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSGBatchRenderer::Renderer::cleanupBatches(QDataBuffer<Batch *>
+    #      *batches)
+    batches = self._memoryOf(batches, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer14cleanupBatchesEP11QDataBuffe'
+        'rIPNS_5BatchEE',
+        batches[0],
+    )
+
   def prepareOpaqueBatches(self) -> None:
     """
     Calls Qt's 'void QSGBatchRenderer::Renderer::prepareOpaqueBatches()'.
@@ -1630,6 +2853,50 @@ class Renderer(QSGRenderer):
         self._addressOf(b),
     )
 
+  @overload(WAIT['QSGBatchRenderer.Element'], int)
+  @overload(WAIT['QSGBatchRenderer.Element'], NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  @overload(WAIT['QSGBatchRenderer.Element'], int, bool)
+  @overload(WAIT['QSGBatchRenderer.Element'], NoneType, bool)
+  @overload(NoneType, int, bool)
+  @overload(NoneType, NoneType, bool)
+  def ensurePipelineState(
+      self,
+      e: Optional[QSGBatchRenderer.Element],
+      sms: Optional[int],
+      depthPostPass: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSGBatchRenderer::Renderer::ensurePipelineState(Element
+    *e, const ShaderManager::Shader *sms, bool depthPostPass)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#ensurePipelineState
+
+    Parameters
+    ----------
+
+    e : Optional[QSGBatchRenderer.Element]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sms : Optional[int]
+      The address of a 'QSGBatchRenderer::ShaderManager::Shader', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    depthPostPass : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  bool QSGBatchRenderer::Renderer::ensurePipelineState(Element *e, const
+    #      ShaderManager::Shader *sms, bool depthPostPass)
+    return self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer19ensurePipelineStateEPNS_7Ele'
+        'mentEPKNS_19ShaderManagerShaderEb',
+        self._addressOf(e), sms, depthPostPass,
+    )
+
   def dummyTexture(self) -> Optional[QRhiTexture]:
     """
     Calls Qt's 'QRhiTexture *QSGBatchRenderer::Renderer::dummyTexture()'.
@@ -1650,6 +2917,218 @@ class Renderer(QSGRenderer):
     )
     from ..QtGui import QRhiTexture
     return QRhiTexture._cuteAt(address)
+
+  @overload(
+      int, QSGMaterialShader.RenderState, QSGMaterial,
+      WAIT['QSGBatchRenderer.Batch'], WAIT['QSGBatchRenderer.Element'], int,
+      object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, QSGMaterial,
+      WAIT['QSGBatchRenderer.Batch'], NoneType, int, object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, QSGMaterial, NoneType,
+      WAIT['QSGBatchRenderer.Element'], int, object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, QSGMaterial, NoneType, NoneType,
+      int, object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, NoneType,
+      WAIT['QSGBatchRenderer.Batch'], WAIT['QSGBatchRenderer.Element'], int,
+      object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, NoneType,
+      WAIT['QSGBatchRenderer.Batch'], NoneType, int, object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, NoneType, NoneType,
+      WAIT['QSGBatchRenderer.Element'], int, object,
+  )
+  @overload(
+      int, QSGMaterialShader.RenderState, NoneType, NoneType, NoneType, int,
+      object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, QSGMaterial,
+      WAIT['QSGBatchRenderer.Batch'], WAIT['QSGBatchRenderer.Element'], int,
+      object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, QSGMaterial,
+      WAIT['QSGBatchRenderer.Batch'], NoneType, int, object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, QSGMaterial, NoneType,
+      WAIT['QSGBatchRenderer.Element'], int, object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, QSGMaterial, NoneType,
+      NoneType, int, object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, NoneType,
+      WAIT['QSGBatchRenderer.Batch'], WAIT['QSGBatchRenderer.Element'], int,
+      object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, NoneType,
+      WAIT['QSGBatchRenderer.Batch'], NoneType, int, object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, NoneType, NoneType,
+      WAIT['QSGBatchRenderer.Element'], int, object,
+  )
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, NoneType, NoneType, NoneType,
+      int, object,
+  )
+  def updateMaterialDynamicData(
+      self,
+      sms: Optional[int],
+      renderState: QSGMaterialShader.RenderState,
+      material: Optional[QSGMaterial],
+      batch: Optional[QSGBatchRenderer.Batch],
+      e: Optional[QSGBatchRenderer.Element],
+      ubufOffset: int,
+      directUpdatePtr: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::updateMaterialDynamicData(ShaderManager::
+    Shader *sms, QSGMaterialShader::RenderState &renderState, QSGMaterial
+    *material, const Batch *batch, Element *e, int ubufOffset, char
+    *directUpdatePtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html
+
+    Parameters
+    ----------
+
+    sms : Optional[int]
+      The address of a 'QSGBatchRenderer::ShaderManager::Shader', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    renderState : QSGMaterialShader.RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    material : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    batch : Optional[QSGBatchRenderer.Batch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    e : Optional[QSGBatchRenderer.Element]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ubufOffset : int
+      Passed on as it is.
+
+    directUpdatePtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSGBatchRenderer::Renderer::updateMaterialDynamicData(
+    #      ShaderManager::Shader *sms, QSGMaterialShader::RenderState
+    #      &renderState, QSGMaterial *material, const Batch *batch, Element
+    #      *e, int ubufOffset, char *directUpdatePtr)
+    directUpdatePtr = self._memoryOf(directUpdatePtr, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer25updateMaterialDynamicDataEPN'
+        'S_19ShaderManagerShaderERN17QSGMaterialShader11RenderStateEP11QSGM'
+        'aterialPKNS_5BatchEPNS_7ElementEiPc',
+        sms, self._addressOf(renderState), self._addressOf(material),
+        self._addressOf(batch), self._addressOf(e), ubufOffset,
+        directUpdatePtr[0],
+    )
+
+  @overload(
+      int, QSGMaterialShader.RenderState, QSGMaterial,
+      WAIT['QSGBatchRenderer.Batch'],
+  )
+  @overload(int, QSGMaterialShader.RenderState, QSGMaterial, NoneType)
+  @overload(
+      int, QSGMaterialShader.RenderState, NoneType,
+      WAIT['QSGBatchRenderer.Batch'],
+  )
+  @overload(int, QSGMaterialShader.RenderState, NoneType, NoneType)
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, QSGMaterial,
+      WAIT['QSGBatchRenderer.Batch'],
+  )
+  @overload(NoneType, QSGMaterialShader.RenderState, QSGMaterial, NoneType)
+  @overload(
+      NoneType, QSGMaterialShader.RenderState, NoneType,
+      WAIT['QSGBatchRenderer.Batch'],
+  )
+  @overload(NoneType, QSGMaterialShader.RenderState, NoneType, NoneType)
+  def updateMaterialStaticData(
+      self,
+      sms: Optional[int],
+      renderState: QSGMaterialShader.RenderState,
+      material: Optional[QSGMaterial],
+      batch: Optional[QSGBatchRenderer.Batch],
+  ) -> bool:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::updateMaterialStaticData(ShaderManager::
+    Shader *sms, QSGMaterialShader::RenderState &renderState, QSGMaterial
+    *material, Batch *batch, bool *gstateChanged)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html
+
+    Parameters
+    ----------
+
+    sms : Optional[int]
+      The address of a 'QSGBatchRenderer::ShaderManager::Shader', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    renderState : QSGMaterialShader.RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    material : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    batch : Optional[QSGBatchRenderer.Batch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'gstateChanged', in that order.
+    """
+    #  void QSGBatchRenderer::Renderer::updateMaterialStaticData(
+    #      ShaderManager::Shader *sms, QSGMaterialShader::RenderState
+    #      &renderState, QSGMaterial *material, Batch *batch, bool
+    #      *gstateChanged)
+    gstateChanged = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer24updateMaterialStaticDataEPNS'
+        '_19ShaderManagerShaderERN17QSGMaterialShader11RenderStateEP11QSGMa'
+        'terialPNS_5BatchEPb',
+        sms, self._addressOf(renderState), self._addressOf(material),
+        self._addressOf(batch), ctypes.addressof(gstateChanged),
+    )
+    return gstateChanged.value
 
   @overload(QSGGeometry)
   @overload(NoneType)
@@ -1673,6 +3152,148 @@ class Renderer(QSGRenderer):
         'ritual_ZN16QSGBatchRenderer8Renderer14checkLineWidthEP11QSGGeometr'
         'y',
         self._addressOf(g),
+    )
+
+  @overload(WAIT['QSGBatchRenderer.Batch'], PreparedRenderBatch)
+  @overload(WAIT['QSGBatchRenderer.Batch'], NoneType)
+  @overload(NoneType, PreparedRenderBatch)
+  @overload(NoneType, NoneType)
+  def prepareRenderMergedBatch(
+      self,
+      batch: Optional[QSGBatchRenderer.Batch],
+      renderBatch: Optional[PreparedRenderBatch],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSGBatchRenderer::Renderer::prepareRenderMergedBatch(Batch *batch,
+    PreparedRenderBatch *renderBatch)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html
+
+    Parameters
+    ----------
+
+    batch : Optional[QSGBatchRenderer.Batch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderBatch : Optional[PreparedRenderBatch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QSGBatchRenderer::Renderer::prepareRenderMergedBatch(Batch
+    #      *batch, PreparedRenderBatch *renderBatch)
+    return self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer24prepareRenderMergedBatchEPNS'
+        '_5BatchEPNS0_19PreparedRenderBatchE',
+        self._addressOf(batch), self._addressOf(renderBatch),
+    )
+
+  @overload(PreparedRenderBatch)
+  @overload(NoneType)
+  @overload(PreparedRenderBatch, bool)
+  @overload(NoneType, bool)
+  def renderMergedBatch(
+      self,
+      renderBatch: Optional[PreparedRenderBatch],
+      depthPostPass: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::renderMergedBatch(PreparedRenderBatch
+    *renderBatch, bool depthPostPass)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#renderMergedBatch
+
+    Parameters
+    ----------
+
+    renderBatch : Optional[PreparedRenderBatch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    depthPostPass : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSGBatchRenderer::Renderer::renderMergedBatch(PreparedRenderBatch
+    #      *renderBatch, bool depthPostPass)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer17renderMergedBatchEPNS0_19Pre'
+        'paredRenderBatchEb',
+        self._addressOf(renderBatch), depthPostPass,
+    )
+
+  @overload(WAIT['QSGBatchRenderer.Batch'], PreparedRenderBatch)
+  @overload(WAIT['QSGBatchRenderer.Batch'], NoneType)
+  @overload(NoneType, PreparedRenderBatch)
+  @overload(NoneType, NoneType)
+  def prepareRenderUnmergedBatch(
+      self,
+      batch: Optional[QSGBatchRenderer.Batch],
+      renderBatch: Optional[PreparedRenderBatch],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSGBatchRenderer::Renderer::prepareRenderUnmergedBatch(Batch *batch,
+    PreparedRenderBatch *renderBatch)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html
+
+    Parameters
+    ----------
+
+    batch : Optional[QSGBatchRenderer.Batch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderBatch : Optional[PreparedRenderBatch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QSGBatchRenderer::Renderer::prepareRenderUnmergedBatch(Batch
+    #      *batch, PreparedRenderBatch *renderBatch)
+    return self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer26prepareRenderUnmergedBatchEP'
+        'NS_5BatchEPNS0_19PreparedRenderBatchE',
+        self._addressOf(batch), self._addressOf(renderBatch),
+    )
+
+  @overload(PreparedRenderBatch)
+  @overload(NoneType)
+  @overload(PreparedRenderBatch, bool)
+  @overload(NoneType, bool)
+  def renderUnmergedBatch(
+      self,
+      renderBatch: Optional[PreparedRenderBatch],
+      depthPostPass: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSGBatchRenderer::Renderer::renderUnmergedBatch(PreparedRenderBatch
+    *renderBatch, bool depthPostPass)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#renderUnmergedBatch
+
+    Parameters
+    ----------
+
+    renderBatch : Optional[PreparedRenderBatch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    depthPostPass : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSGBatchRenderer::Renderer::renderUnmergedBatch(
+    #      PreparedRenderBatch *renderBatch, bool depthPostPass)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer19renderUnmergedBatchEPNS0_19P'
+        'reparedRenderBatchEb',
+        self._addressOf(renderBatch), depthPostPass,
     )
 
   def applyClipStateToGraphicsState(self) -> None:
@@ -1793,6 +3414,41 @@ class Renderer(QSGRenderer):
         'ritual_ZN16QSGBatchRenderer8Renderer18enqueueStencilDrawEPKNS_5Bat'
         'chE',
         self._addressOf(batch),
+    )
+
+  @overload(WAIT['QSGBatchRenderer.Batch'], PreparedRenderBatch)
+  @overload(WAIT['QSGBatchRenderer.Batch'], NoneType)
+  @overload(NoneType, PreparedRenderBatch)
+  @overload(NoneType, NoneType)
+  def prepareRhiRenderNode(
+      self,
+      batch: Optional[QSGBatchRenderer.Batch],
+      renderBatch: Optional[PreparedRenderBatch],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSGBatchRenderer::Renderer::prepareRhiRenderNode(Batch
+    *batch, PreparedRenderBatch *renderBatch)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html
+
+    Parameters
+    ----------
+
+    batch : Optional[QSGBatchRenderer.Batch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderBatch : Optional[PreparedRenderBatch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QSGBatchRenderer::Renderer::prepareRhiRenderNode(Batch *batch,
+    #      PreparedRenderBatch *renderBatch)
+    return self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer20prepareRhiRenderNodeEPNS_5Ba'
+        'tchEPNS0_19PreparedRenderBatchE',
+        self._addressOf(batch), self._addressOf(renderBatch),
     )
 
   @overload(WAIT['QSGBatchRenderer.Batch'])
@@ -2187,228 +3843,6 @@ class Renderer(QSGRenderer):
         'b',
         self._addressOf(e), inDestructor,
     )
-
-  @staticmethod
-  def beginRenderPass(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Renderer::beginRenderPass(RenderPassContext
-    *ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.beginRenderPass' has no cute function "
-        "yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::beginRenderPass(RenderPassContext "
-        "*ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def cleanupBatches(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Renderer::cleanupBatches(QDataBuffer<Batch
-    *> *batches)': names 'QDataBuffer<QSGBatchRenderer::Batch *>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.cleanupBatches' has no cute function "
-        "yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::cleanupBatches(QDataBuffer<Batch *> "
-        "*batches)': names 'QDataBuffer<QSGBatchRenderer::Batch *>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def endRenderPass(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Renderer::endRenderPass(RenderPassContext
-    *ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.endRenderPass' has no cute function "
-        "yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::endRenderPass(RenderPassContext "
-        "*ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def ensurePipelineState(*__, **_) -> Never:
-    """
-    Qt's 'bool QSGBatchRenderer::Renderer::ensurePipelineState(Element *e,
-    const ShaderManager::Shader *sms, bool depthPostPass)': names
-    'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.ensurePipelineState' has no cute "
-        "function yet. Qt's 'bool "
-        "QSGBatchRenderer::Renderer::ensurePipelineState(Element *e, const "
-        "ShaderManager::Shader *sms, bool depthPostPass)': names "
-        "'QSGBatchRenderer::ShaderManager::Shader', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def prepareRenderMergedBatch(*__, **_) -> Never:
-    """
-    Qt's 'bool QSGBatchRenderer::Renderer::prepareRenderMergedBatch(Batch
-    *batch, PreparedRenderBatch *renderBatch)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.prepareRenderMergedBatch' has no cute "
-        "function yet. Qt's 'bool "
-        "QSGBatchRenderer::Renderer::prepareRenderMergedBatch(Batch *batch, "
-        "PreparedRenderBatch *renderBatch)': names "
-        "'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def prepareRenderPass(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBatchRenderer::Renderer::prepareRenderPass(RenderPassContext *ctx)':
-    names 'QSGBatchRenderer::Renderer::RenderPassContext', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.prepareRenderPass' has no cute function "
-        "yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::prepareRenderPass(RenderPassContext "
-        "*ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def prepareRenderUnmergedBatch(*__, **_) -> Never:
-    """
-    Qt's 'bool QSGBatchRenderer::Renderer::prepareRenderUnmergedBatch(Batch
-    *batch, PreparedRenderBatch *renderBatch)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.prepareRenderUnmergedBatch' has no cute "
-        "function yet. Qt's 'bool "
-        "QSGBatchRenderer::Renderer::prepareRenderUnmergedBatch(Batch "
-        "*batch, PreparedRenderBatch *renderBatch)': names "
-        "'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def prepareRhiRenderNode(*__, **_) -> Never:
-    """
-    Qt's 'bool QSGBatchRenderer::Renderer::prepareRhiRenderNode(Batch *batch,
-    PreparedRenderBatch *renderBatch)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.prepareRhiRenderNode' has no cute "
-        "function yet. Qt's 'bool "
-        "QSGBatchRenderer::Renderer::prepareRhiRenderNode(Batch *batch, "
-        "PreparedRenderBatch *renderBatch)': names "
-        "'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def recordRenderPass(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Renderer::recordRenderPass(RenderPassContext
-    *ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.recordRenderPass' has no cute function "
-        "yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::recordRenderPass(RenderPassContext "
-        "*ctx)': names 'QSGBatchRenderer::Renderer::RenderPassContext', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def renderMergedBatch(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBatchRenderer::Renderer::renderMergedBatch(PreparedRenderBatch
-    *renderBatch, bool depthPostPass)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.renderMergedBatch' has no cute function "
-        "yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::renderMergedBatch(PreparedRenderBatch "
-        "*renderBatch, bool depthPostPass)': names "
-        "'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def renderUnmergedBatch(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBatchRenderer::Renderer::renderUnmergedBatch(PreparedRenderBatch
-    *renderBatch, bool depthPostPass)': names
-    'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.renderUnmergedBatch' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::renderUnmergedBatch(PreparedRenderBatch"
-        " *renderBatch, bool depthPostPass)': names "
-        "'QSGBatchRenderer::Renderer::PreparedRenderBatch', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def setActiveRhiShader(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader
-    *program, ShaderManager::Shader *shader)': names
-    'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.setActiveRhiShader' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader "
-        "*program, ShaderManager::Shader *shader)': names "
-        "'QSGBatchRenderer::ShaderManager::Shader', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def updateMaterialDynamicData(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBatchRenderer::Renderer::updateMaterialDynamicData(ShaderManager::
-    Shader *sms, QSGMaterialShader::RenderState &renderState, QSGMaterial
-    *material, const Batch *batch, Element *e, int ubufOffset, char
-    *directUpdatePtr)': names 'QSGBatchRenderer::ShaderManager::Shader',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.updateMaterialDynamicData' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::updateMaterialDynamicData(ShaderManager"
-        "::Shader *sms, QSGMaterialShader::RenderState &renderState, "
-        "QSGMaterial *material, const Batch *batch, Element *e, int "
-        "ubufOffset, char *directUpdatePtr)': names "
-        "'QSGBatchRenderer::ShaderManager::Shader', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def updateMaterialStaticData(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBatchRenderer::Renderer::updateMaterialStaticData(ShaderManager::
-    Shader *sms, QSGMaterialShader::RenderState &renderState, QSGMaterial
-    *material, Batch *batch, bool *gstateChanged)': names
-    'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.updateMaterialStaticData' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::updateMaterialStaticData(ShaderManager:"
-        ":Shader *sms, QSGMaterialShader::RenderState &renderState, "
-        "QSGMaterial *material, Batch *batch, bool *gstateChanged)': names "
-        "'QSGBatchRenderer::ShaderManager::Shader', which has no cute class "
-        "yet.")
 
   @staticmethod
   def uploadMergedElement(*__, **_) -> Never:

@@ -17,8 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 
@@ -70,6 +71,28 @@ class QQmlProtobufSFixed64ListForeign(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlProtobufSFixed64ListForeign back gives a copy the
     ritual made for Python, in a new cute QQmlProtobufSFixed64ListForeign.
   """
+
+  #  The enums Qt writes inside QQmlProtobufSFixed64ListForeign, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlProtobufSFixed64ListForeign::QmlIsAnonymous' of Qt, with
+    the 1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  class QmlIsSequence(CuteNum, scoped=True):
+    """
+    The enum 'QQmlProtobufSFixed64ListForeign::QmlIsSequence' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

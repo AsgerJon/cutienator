@@ -48,12 +48,12 @@ class QState(QAbstractState):
   -----------
 
   Every function of Qt's QState that has a ritual and that Python can call so
-  far, 20 names in all: 'metaObject', 'tr', 'errorState', 'setErrorState',
+  far, 21 names in all: 'metaObject', 'tr', 'errorState', 'setErrorState',
   'addTransition', 'removeTransition', 'transitions', 'initialState',
   'setInitialState', 'childMode', 'setChildMode', 'assignProperty',
   'finished', 'propertiesAssigned', 'childModeChanged',
-  'initialStateChanged', 'errorStateChanged', 'onEntry', 'onExit', 'event'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'initialStateChanged', 'errorStateChanged', 'onEntry', 'onExit', 'event',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,17 +65,21 @@ class QState(QAbstractState):
   - Qt's 'QState::~QState()': the destructor: Python never removes a C++
     QState.
   - Qt's 'QBindable<QAbstractState *> QState::bindableErrorState()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QAbstractState *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QAbstractState *> QState::bindableInitialState()': gives
-    a type Python has no way to take yet.
+    a binding of Qt's properties, 'QBindable<QAbstractState *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QState::ChildMode> QState::bindableChildMode()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QState::ChildMode>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QState::QState(QStatePrivate &dd, QState *parent)': names
     'QStatePrivate', which has no cute class yet.
-  - Qt's 'QStatePrivate *QState::d_func()': gives 'QStatePrivate', which has
-    no cute class yet.
-  - Qt's 'const QStatePrivate *QState::d_func() const': gives
-    'QStatePrivate', which has no cute class yet.
+  - Qt's 'const QStatePrivate *QState::d_func() const': takes in Python what
+    'QStatePrivate *QState::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -172,6 +176,12 @@ class QState(QAbstractState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QState'
+  #  The signals Qt declares in QState, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'finished', 'propertiesAssigned', 'childModeChanged',
+      'initialStateChanged', 'errorStateChanged',
+  )
 
   #  What C++ makes a QState of, unasked, where a QState is taken: the one
   #  argument of each constructor Qt does not declare 'explicit'. A call
@@ -715,35 +725,63 @@ class QState(QAbstractState):
       ritual = 'ritual_own_ZN6QState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QStatePrivate *QState::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStatePrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QStatePrivate *QState::d_func()
+    return self.uglySide.call('ritual_ZN6QState6d_funcEv')
+
   @staticmethod
   def bindableChildMode(*__, **_) -> Never:
     """
     Qt's 'QBindable<QState::ChildMode> QState::bindableChildMode()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QState::ChildMode>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QState.bindableChildMode' has no cute function yet. Qt's "
         "'QBindable<QState::ChildMode> QState::bindableChildMode()': gives "
-        "a type Python has no way to take yet.")
+        "a binding of Qt's properties, 'QBindable<QState::ChildMode>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableErrorState(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractState *> QState::bindableErrorState()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QAbstractState *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QState.bindableErrorState' has no cute function yet. Qt's "
         "'QBindable<QAbstractState *> QState::bindableErrorState()': gives "
-        "a type Python has no way to take yet.")
+        "a binding of Qt's properties, 'QBindable<QAbstractState *>', which "
+        "has no cute class: the property is read and written by its own "
+        "getter and setter.")
 
   @staticmethod
   def bindableInitialState(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractState *> QState::bindableInitialState()': gives
-    a type Python has no way to take yet.
+    a binding of Qt's properties, 'QBindable<QAbstractState *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QState.bindableInitialState' has no cute function yet. Qt's "
         "'QBindable<QAbstractState *> QState::bindableInitialState()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<QAbstractState *>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")

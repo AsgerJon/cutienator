@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -45,11 +46,15 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's RCCResourceLibrary: a plain Python object standing in
   front of one C++ RCCResourceLibrary.
 
+  C++ hands a RCCResourceLibrary around as a copy, so every C++
+  RCCResourceLibrary behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's RCCResourceLibrary that has a ritual and that Python
-  can call so far, 47 names in all: 'output', 'readFiles', 'setFormat',
+  can call so far, 48 names in all: 'output', 'readFiles', 'setFormat',
   'format', 'setInputFiles', 'inputFiles', 'dataFiles', 'setVerbose',
   'verbose', 'setInitName', 'initName', 'setOutputName', 'outputName',
   'parseCompressionAlgorithm', 'setCompressionAlgorithm',
@@ -60,29 +65,28 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   'interpretResourceFile', 'writeHeader', 'writeDataBlobs', 'writeDataNames',
   'writeDataStructure', 'writeInitializer', 'writeMangleNamespaceFunction',
   'writeAddNamespaceFunction', 'writeDecimal', 'writeHex', 'write2HexDigits',
-  'writeNumber2', 'writeNumber4', 'writeNumber8', 'writeByteArray', 'write',
-  'writeString'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's RCCResourceLibrary that Python can read are
-  attributes, 20 in all: 'm_fileNames', 'm_resourceRoot', 'm_initName',
-  'm_outputName', 'm_format', 'm_verbose', 'm_compressionAlgo',
-  'm_compressLevel', 'm_compressThreshold', 'm_treeOffset', 'm_namesOffset',
-  'm_dataOffset', 'm_overallFlags', 'm_useNameSpace', 'm_failedResources',
-  'm_errorDevice', 'm_outDevice', 'm_out', 'm_formatVersion', 'm_noZstd'; see
-  the section 'NAMESPACE'.
+  'writeNumber2', 'writeNumber4', 'writeNumber8', 'writeChar',
+  'writeByteArray', 'write', 'writeString'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's RCCResourceLibrary that
+  Python can read are attributes, 23 in all: 'm_zstdCCtx', 'm_strings',
+  'm_root', 'm_fileNames', 'm_resourceRoot', 'm_initName', 'm_outputName',
+  'm_format', 'm_verbose', 'm_compressionAlgo', 'm_compressLevel',
+  'm_compressThreshold', 'm_treeOffset', 'm_namesOffset', 'm_dataOffset',
+  'm_overallFlags', 'm_useNameSpace', 'm_failedResources', 'm_errorDevice',
+  'm_outDevice', 'm_out', 'm_formatVersion', 'm_noZstd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'RCCResourceLibrary::~RCCResourceLibrary()': the destructor: Python
-    never removes a C++ RCCResourceLibrary.
+    removes its C++ RCCResourceLibrary by it, and has no other use for it.
   - Qt's 'ResourceDataFileMap RCCResourceLibrary::resourceDataFileMap()
     const': gives a type Python has no way to take yet.
-  - Qt's 'void RCCResourceLibrary::writeChar(char c)': takes a single letter
-    as C has it.
-  - Qt's 'reads the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx':
-    gives 'struct ZSTD_CCtx_s', which has no cute class yet.
-  - Qt's 'reads the data member RCCFileInfo * RCCResourceLibrary::m_root':
-    gives 'RCCFileInfo', which has no cute class yet.
+  - Qt's 'writes the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member RCCFileInfo * RCCResourceLibrary::m_root': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,10 +104,11 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ RCCResourceLibrary.
+  - A function giving a RCCResourceLibrary back gives a copy the ritual made
+    for Python, in a new cute RCCResourceLibrary.
   - Each name of Qt's RCCResourceLibrary that has no cute function yet,
-    'addFile', 'resourceDataFileMap', 'writeChar', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'addFile', 'resourceDataFileMap', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside RCCResourceLibrary, each a class in here as
@@ -132,6 +137,301 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     Pass1 = Kee[int](2)
     Pass2 = Kee[int](3)
     Python_Code = Kee[int](4)
+
+  #  The classes Qt writes inside RCCResourceLibrary, each a class in here as
+  #  in C++.
+
+  class Strings(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's RCCResourceLibrary::Strings: a plain Python object
+    standing in front of one C++ RCCResourceLibrary::Strings.
+
+    C++ hands a RCCResourceLibrary::Strings around as a copy, so every C++
+    RCCResourceLibrary::Strings behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's RCCResourceLibrary::Strings yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    RCCResourceLibrary::Strings that Python can read are attributes, 10 in
+    all: 'TAG_RCC', 'TAG_RESOURCE', 'TAG_FILE', 'ATTRIBUTE_LANG',
+    'ATTRIBUTE_PREFIX', 'ATTRIBUTE_ALIAS', 'ATTRIBUTE_EMPTY',
+    'ATTRIBUTE_THRESHOLD', 'ATTRIBUTE_COMPRESS', 'ATTRIBUTE_COMPRESSALGO';
+    see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'RCCResourceLibrary::Strings::~Strings()': the destructor: Python
+      removes its C++ RCCResourceLibrary::Strings by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ RCCResourceLibrary::Strings is created at the first use, not by
+      'RCCResourceLibrary::Strings(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a RCCResourceLibrary::Strings back gives a copy the
+      ritual made for Python, in a new cute RCCResourceLibrary::Strings.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'RCCResourceLibrary::Strings'
+
+    #  Qt's '~RCCResourceLibrary::Strings()'. Naming it makes this a value
+    #  class: Python owns every C++ RCCResourceLibrary::Strings behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN18RCCResourceLibrary7StringsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's RCCResourceLibrary::Strings, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    TAG_RCC = Field()
+    TAG_RESOURCE = Field()
+    TAG_FILE = Field()
+    ATTRIBUTE_LANG = Field()
+    ATTRIBUTE_PREFIX = Field()
+    ATTRIBUTE_ALIAS = Field()
+    ATTRIBUTE_EMPTY = Field()
+    ATTRIBUTE_THRESHOLD = Field()
+    ATTRIBUTE_COMPRESS = Field()
+    ATTRIBUTE_COMPRESSALGO = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @TAG_RCC.GET
+    def _getTAG_RCC(self) -> str:
+      """
+      Reads Qt's data member 'QString RCCResourceLibrary::Strings::TAG_RCC'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::TAG_RCC
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings7TAG_RCC',
+      )
+
+    @TAG_RESOURCE.GET
+    def _getTAG_RESOURCE(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::TAG_RESOURCE'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::TAG_RESOURCE
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings12TAG_RESOURCE',
+      )
+
+    @TAG_FILE.GET
+    def _getTAG_FILE(self) -> str:
+      """
+      Reads Qt's data member 'QString RCCResourceLibrary::Strings::TAG_FILE'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::TAG_FILE
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings8TAG_FILE',
+      )
+
+    @ATTRIBUTE_LANG.GET
+    def _getATTRIBUTE_LANG(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_LANG'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_LANG
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings14ATTRIBUTE_LANG',
+      )
+
+    @ATTRIBUTE_PREFIX.GET
+    def _getATTRIBUTE_PREFIX(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_PREFIX'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_PREFIX
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings16ATTRIBUTE_PREFIX',
+      )
+
+    @ATTRIBUTE_ALIAS.GET
+    def _getATTRIBUTE_ALIAS(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_ALIAS'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_ALIAS
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings15ATTRIBUTE_ALIAS',
+      )
+
+    @ATTRIBUTE_EMPTY.GET
+    def _getATTRIBUTE_EMPTY(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_EMPTY'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_EMPTY
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings15ATTRIBUTE_EMPTY',
+      )
+
+    @ATTRIBUTE_THRESHOLD.GET
+    def _getATTRIBUTE_THRESHOLD(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_THRESHOLD'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_THRESHOLD
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings19ATTRIBUTE_THRESHOLD',
+      )
+
+    @ATTRIBUTE_COMPRESS.GET
+    def _getATTRIBUTE_COMPRESS(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_COMPRESS'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_COMPRESS
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings18ATTRIBUTE_COMPRESS',
+      )
+
+    @ATTRIBUTE_COMPRESSALGO.GET
+    def _getATTRIBUTE_COMPRESSALGO(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      RCCResourceLibrary::Strings::ATTRIBUTE_COMPRESSALGO'.
+      """
+      #  reads the data member const QString
+      #      RCCResourceLibrary::Strings::ATTRIBUTE_COMPRESSALGO
+      return self.uglySide.call(
+          'ritual_get_18RCCResourceLibrary7Strings22ATTRIBUTE_COMPRESSALGO',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Strings:
+      """
+      Gives a new RCCResourceLibrary::Strings made by Qt's copy constructor:
+      a C++ RCCResourceLibrary::Strings of its own, which Python owns,
+      holding what this one holds.
+      """
+      return RCCResourceLibrary.Strings(self)
+
+    def __deepcopy__(self, memo: dict) -> Strings:
+      """As '__copy__': C++ copies a RCCResourceLibrary::Strings whole."""
+      return RCCResourceLibrary.Strings(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'RCCResourceLibrary::Strings::Strings()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/rccresourcelibrary-strings.html#Strings
+      """
+      #  RCCResourceLibrary::Strings::Strings()
+      self._noteCreation(RCCResourceLibrary.Strings, lambda: Rituals.call(
+          'ritual_ZN18RCCResourceLibrary7StringsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: RCCResourceLibrary.Strings) -> None:
+      """
+      Notes what was given, for Qt's
+      'RCCResourceLibrary::Strings::Strings(const RCCResourceLibrary::Strings
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/rccresourcelibrary-strings.html#Strings
+
+      Parameters
+      ----------
+
+      other : RCCResourceLibrary.Strings
+        Passed on as a value: Qt reads the C++ RCCResourceLibrary::Strings,
+        which stays Python's own.
+      """
+      #  RCCResourceLibrary::Strings::Strings(const
+      #      RCCResourceLibrary::Strings &other)
+      self._noteCreation(RCCResourceLibrary.Strings, lambda: Rituals.call(
+          'ritual_ZN18RCCResourceLibrary7StringsC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +530,11 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   #  RCCResourceLibrary is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('int',)
 
+  #  Qt's '~RCCResourceLibrary()'. Naming it makes this a value class: Python
+  #  owns every C++ RCCResourceLibrary behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN18RCCResourceLibraryD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -240,6 +545,9 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_zstdCCtx = Field()
+  m_strings = Field()
+  m_root = Field()
   m_fileNames = Field()
   m_resourceRoot = Field()
   m_initName = Field()
@@ -266,6 +574,32 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_zstdCCtx.GET
+  def _getM_zstdCCtx(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx'.
+    """
+    #  reads the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx
+    return self.uglySide.call('ritual_get_18RCCResourceLibrary10m_zstdCCtx')
+
+  @m_strings.GET
+  def _getM_strings(self) -> Strings:
+    """
+    Reads Qt's data member 'RCCResourceLibrary::Strings
+    RCCResourceLibrary::m_strings'.
+    """
+    #  reads the data member const Strings RCCResourceLibrary::m_strings
+    address = self.uglySide.call('ritual_get_18RCCResourceLibrary9m_strings')
+    return RCCResourceLibrary.Strings._cuteOwning(address)
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'RCCFileInfo * RCCResourceLibrary::m_root'.
+    """
+    #  reads the data member RCCFileInfo * RCCResourceLibrary::m_root
+    return self.uglySide.call('ritual_get_18RCCResourceLibrary6m_root')
 
   @m_fileNames.GET
   def _getM_fileNames(self) -> QStringList:
@@ -1556,6 +1890,25 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18RCCResourceLibrary12writeNumber8Ey', number,
     )
 
+  @overload(str)
+  def writeChar(self, c: str) -> None:
+    """
+    Calls Qt's 'void RCCResourceLibrary::writeChar(char c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/rccresourcelibrary.html#writeChar
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void RCCResourceLibrary::writeChar(char c)
+    self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary9writeCharEc', c.encode('latin-1'),
+    )
+
   @overload(QByteArray)
   def writeByteArray(self, other: QByteArray) -> None:
     """
@@ -1641,14 +1994,3 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
         "Qt's 'ResourceDataFileMap "
         "RCCResourceLibrary::resourceDataFileMap() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def writeChar(*__, **_) -> Never:
-    """
-    Qt's 'void RCCResourceLibrary::writeChar(char c)': takes a single letter
-    as C has it.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.writeChar' has no cute function yet. Qt's "
-        "'void RCCResourceLibrary::writeChar(char c)': takes a single "
-        "letter as C has it.")

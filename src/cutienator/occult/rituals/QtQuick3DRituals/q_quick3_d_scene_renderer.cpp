@@ -694,10 +694,14 @@ void ritual_ZN21QQuick3DSceneRenderer22releaseCachedResourcesEv(
 //  std::optional<QSSGRenderRay>
 //      QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)
 extern "C" Q_DECL_EXPORT
-std::optional<QSSGRenderRay> *ritual_ZN21QQuick3DSceneRenderer21getRayFromViewportPosERK7QPointF(
+QSSGRenderRay *ritual_ZN21QQuick3DSceneRenderer21getRayFromViewportPosERK7QPointF(
     QQuick3DSceneRenderer *self,
     const QPointF *pos) {
-  return new std::optional<QSSGRenderRay>(self->getRayFromViewportPos(*pos));
+  return [](std::optional<QSSGRenderRay> given) -> QSSGRenderRay * {
+    return given ? new QSSGRenderRay(std::move(*given)) : nullptr;
+  }(
+      self->getRayFromViewportPos(
+          *pos));
 }
 
 //  PickResultList QQuick3DSceneRenderer::syncPick(const QSSGRenderRay &ray)
@@ -747,12 +751,14 @@ QQuick3DSceneRenderer::PickResultList *ritual_ZN21QQuick3DSceneRenderer11syncPic
 //      QQuick3DSceneRenderer::syncPickClosestPoint(const QVector3D &center,
 //      float radiusSquared, QSSGRenderNode *node)
 extern "C" Q_DECL_EXPORT
-std::optional<QSSGRenderPickResult> *ritual_ZN21QQuick3DSceneRenderer20syncPickClosestPointERK9QVector3DfP14QSSGRenderNode(
+QSSGRenderPickResult *ritual_ZN21QQuick3DSceneRenderer20syncPickClosestPointERK9QVector3DfP14QSSGRenderNode(
     QQuick3DSceneRenderer *self,
     const QVector3D *center,
     float radiusSquared,
     QSSGRenderNode *node) {
-  return new std::optional<QSSGRenderPickResult>(
+  return [](std::optional<QSSGRenderPickResult> given) -> QSSGRenderPickResult * {
+    return given ? new QSSGRenderPickResult(std::move(*given)) : nullptr;
+  }(
       self->syncPickClosestPoint(
           *center,
           radiusSquared,

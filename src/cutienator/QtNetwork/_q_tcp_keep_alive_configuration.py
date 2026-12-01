@@ -40,8 +40,9 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTcpKeepAliveConfiguration that has a ritual and
   that Python can call so far, 3 names in all: 'isEqual', '__eq__', '__ne__'.
   It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QTcpKeepAliveConfiguration that Python can read are attributes, 1 in
-  all: 'probeCount'; see the section 'NAMESPACE'.
+  Qt's QTcpKeepAliveConfiguration that Python can read are attributes, 3 in
+  all: 'idleTimeBeforeProbes', 'intervalBetweenProbes', 'probeCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,12 +50,12 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTcpKeepAliveConfiguration::~QTcpKeepAliveConfiguration()': the
     destructor: Python removes its C++ QTcpKeepAliveConfiguration by it, and
     has no other use for it.
-  - Qt's 'reads the data member std::chrono::duration<int>
-    QTcpKeepAliveConfiguration::idleTimeBeforeProbes': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member std::chrono::duration<int>
-    QTcpKeepAliveConfiguration::intervalBetweenProbes': gives a type Python
-    has no way to take yet.
+  - Qt's 'writes the data member std::chrono::duration<int>
+    QTcpKeepAliveConfiguration::idleTimeBeforeProbes': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::chrono::duration<int>
+    QTcpKeepAliveConfiguration::intervalBetweenProbes': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -97,6 +98,8 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  idleTimeBeforeProbes = Field()
+  intervalBetweenProbes = Field()
   probeCount = Field()
 
   #  Virtual Variables
@@ -104,6 +107,30 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @idleTimeBeforeProbes.GET
+  def _getIdleTimeBeforeProbes(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::duration<int>
+    QTcpKeepAliveConfiguration::idleTimeBeforeProbes'.
+    """
+    #  reads the data member std::chrono::duration<int>
+    #      QTcpKeepAliveConfiguration::idleTimeBeforeProbes
+    return self.uglySide.call(
+        'ritual_get_26QTcpKeepAliveConfiguration20idleTimeBeforeProbes',
+    )
+
+  @intervalBetweenProbes.GET
+  def _getIntervalBetweenProbes(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::duration<int>
+    QTcpKeepAliveConfiguration::intervalBetweenProbes'.
+    """
+    #  reads the data member std::chrono::duration<int>
+    #      QTcpKeepAliveConfiguration::intervalBetweenProbes
+    return self.uglySide.call(
+        'ritual_get_26QTcpKeepAliveConfiguration21intervalBetweenProbes',
+    )
 
   @probeCount.GET
   def _getProbeCount(self) -> int:

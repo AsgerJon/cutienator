@@ -136,6 +136,9 @@ class QBlendAnimationNode(QBlendTreeNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBlendAnimationNode'
+  #  The signals Qt declares in QBlendAnimationNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('source1Changed', 'source2Changed', 'weightChanged')
 
   #  Fallback Variables
 

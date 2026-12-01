@@ -62,9 +62,8 @@ class ShaderManager(QObject):
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 2 not a gap; 2 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  leans on 'QSGBatchRenderer.
+  6 of the 12 functions Qt declares: 4 leans on 'QSGBatchRenderer; 2 not a
+  gap.
 
   What to expect
   --------------
@@ -303,9 +302,10 @@ class ShaderManager(QObject):
     Qt's 'Shader
     *QSGBatchRenderer::ShaderManager::prepareMaterial(QSGMaterial *material,
     const QSGGeometry *geometry, QSGRendererInterface::RenderMode renderMode,
-    int multiViewCount)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'calculateVertexInputLayout'.
+    int multiViewCount)': leans on
+    'QSGBatchRenderer::operator==(QSGBatchRenderer::ShaderKey const&,
+    QSGBatchRenderer::ShaderKey const&)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSGBatchRenderer.ShaderManager.prepareMaterial' has no cute "
@@ -313,9 +313,10 @@ class ShaderManager(QObject):
         "*QSGBatchRenderer::ShaderManager::prepareMaterial(QSGMaterial "
         "*material, const QSGGeometry *geometry, "
         "QSGRendererInterface::RenderMode renderMode, int multiViewCount)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'calculateVertexInputLayout'.")
+        "leans on 'QSGBatchRenderer::operator==(QSGBatchRenderer::ShaderKey "
+        "const&, QSGBatchRenderer::ShaderKey const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def prepareMaterialNoRewrite(*__, **_) -> Never:
@@ -323,9 +324,10 @@ class ShaderManager(QObject):
     Qt's 'Shader
     *QSGBatchRenderer::ShaderManager::prepareMaterialNoRewrite(QSGMaterial
     *material, const QSGGeometry *geometry, QSGRendererInterface::RenderMode
-    renderMode, int multiViewCount)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qsg_setMultiViewFlagsOnMaterial'.
+    renderMode, int multiViewCount)': leans on
+    'QSGBatchRenderer::operator==(QSGBatchRenderer::ShaderKey const&,
+    QSGBatchRenderer::ShaderKey const&)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSGBatchRenderer.ShaderManager.prepareMaterialNoRewrite' has no "
@@ -333,6 +335,7 @@ class ShaderManager(QObject):
         "*QSGBatchRenderer::ShaderManager::prepareMaterialNoRewrite(QSGMater"
         "ial *material, const QSGGeometry *geometry, "
         "QSGRendererInterface::RenderMode renderMode, int multiViewCount)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'qsg_setMultiViewFlagsOnMaterial'.")
+        "leans on 'QSGBatchRenderer::operator==(QSGBatchRenderer::ShaderKey "
+        "const&, QSGBatchRenderer::ShaderKey const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

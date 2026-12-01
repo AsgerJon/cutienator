@@ -43,7 +43,7 @@ class QUndoGroup(QObject):
   -----------
 
   Every function of Qt's QUndoGroup that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'addStack',
+  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'addStack',
   'removeStack', 'stacks', 'activeStack', 'createUndoAction',
   'createRedoAction', 'canUndo', 'canRedo', 'undoText', 'redoText',
   'isClean', 'undo', 'redo', 'setActiveStack', 'activeStackChanged',
@@ -58,10 +58,8 @@ class QUndoGroup(QObject):
     inner workings.
   - Qt's 'int QUndoGroup::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QUndoGroupPrivate *QUndoGroup::d_func()': gives
-    'QUndoGroupPrivate', which has no cute class yet.
-  - Qt's 'const QUndoGroupPrivate *QUndoGroup::d_func() const': gives
-    'QUndoGroupPrivate', which has no cute class yet.
+  - Qt's 'const QUndoGroupPrivate *QUndoGroup::d_func() const': takes in
+    Python what 'QUndoGroupPrivate *QUndoGroup::d_func()' takes.
   - Qt's 'QUndoGroup::~QUndoGroup()': the destructor: Python never removes a
     C++ QUndoGroup.
 
@@ -138,6 +136,12 @@ class QUndoGroup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUndoGroup'
+  #  The signals Qt declares in QUndoGroup, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'activeStackChanged', 'indexChanged', 'cleanChanged', 'canUndoChanged',
+      'canRedoChanged', 'undoTextChanged', 'redoTextChanged',
+  )
 
   #  A C++ QUndoGroup Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -429,6 +433,22 @@ class QUndoGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QUndoGroupPrivate *QUndoGroup::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qundogroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QUndoGroupPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QUndoGroupPrivate *QUndoGroup::d_func()
+    return self.uglySide.call('ritual_ZN10QUndoGroup6d_funcEv')
 
   @overload(QUndoStack)
   @overload(NoneType)

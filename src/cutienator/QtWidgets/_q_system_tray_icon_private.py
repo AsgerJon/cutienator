@@ -53,8 +53,8 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   'remove_sys_qpa', 'addPlatformMenu'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's QSystemTrayIconPrivate that Python can read are attributes,
-  4 in all: 'icon', 'toolTip', 'qpa_sys', 'visible'; see the section
-  'NAMESPACE'.
+  6 in all: 'icon', 'toolTip', 'sys', 'qpa_sys', 'visible', 'trayWatcher';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +62,12 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   - Qt's 'const QSystemTrayIcon *QSystemTrayIconPrivate::q_func() const':
     takes in Python what 'QSystemTrayIcon *QSystemTrayIconPrivate::q_func()'
     takes.
-  - Qt's 'reads the data member QSystemTrayIconSys *
-    QSystemTrayIconPrivate::sys': gives 'QSystemTrayIconSys', which has no
-    cute class yet.
-  - Qt's 'reads the data member QSystemTrayWatcher *
-    QSystemTrayIconPrivate::trayWatcher': gives 'QSystemTrayWatcher', which
-    has no cute class yet.
+  - Qt's 'writes the data member QSystemTrayIconSys *
+    QSystemTrayIconPrivate::sys': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QSystemTrayWatcher *
+    QSystemTrayIconPrivate::trayWatcher': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -119,8 +119,10 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   #  changed has no function writing it, and writing it is refused.
   icon = Field()
   toolTip = Field()
+  sys = Field()
   qpa_sys = Field()
   visible = Field()
+  trayWatcher = Field()
 
   #  Virtual Variables
 
@@ -149,6 +151,15 @@ class QSystemTrayIconPrivate(QObjectPrivate):
     #  reads the data member QString QSystemTrayIconPrivate::toolTip
     return self.uglySide.call('ritual_get_22QSystemTrayIconPrivate7toolTip')
 
+  @sys.GET
+  def _getSys(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSystemTrayIconSys *
+    QSystemTrayIconPrivate::sys'.
+    """
+    #  reads the data member QSystemTrayIconSys * QSystemTrayIconPrivate::sys
+    return self.uglySide.call('ritual_get_22QSystemTrayIconPrivate3sys')
+
   @qpa_sys.GET
   def _getQpa_sys(self) -> Optional[QPlatformSystemTrayIcon]:
     """
@@ -169,6 +180,18 @@ class QSystemTrayIconPrivate(QObjectPrivate):
     """
     #  reads the data member bool QSystemTrayIconPrivate::visible
     return self.uglySide.call('ritual_get_22QSystemTrayIconPrivate7visible')
+
+  @trayWatcher.GET
+  def _getTrayWatcher(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSystemTrayWatcher *
+    QSystemTrayIconPrivate::trayWatcher'.
+    """
+    #  reads the data member QSystemTrayWatcher *
+    #      QSystemTrayIconPrivate::trayWatcher
+    return self.uglySide.call(
+        'ritual_get_22QSystemTrayIconPrivate11trayWatcher',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

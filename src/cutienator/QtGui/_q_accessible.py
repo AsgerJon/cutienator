@@ -50,25 +50,17 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessible that has a ritual and that Python can
-  call so far, 12 names in all: 'installActivationObserver',
-  'removeActivationObserver', 'queryAccessibleInterface', 'uniqueId',
-  'accessibleInterface', 'registerAccessibleInterface',
-  'deleteAccessibleInterface', 'updateAccessibility', 'isActive',
-  'setActive', 'setRootObject', 'cleanup'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 16 names in all: 'installFactory', 'removeFactory',
+  'installUpdateHandler', 'installRootObjectHandler',
+  'installActivationObserver', 'removeActivationObserver',
+  'queryAccessibleInterface', 'uniqueId', 'accessibleInterface',
+  'registerAccessibleInterface', 'deleteAccessibleInterface',
+  'updateAccessibility', 'isActive', 'setActive', 'setRootObject', 'cleanup'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QAccessible::installFactory(InterfaceFactory a0)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QAccessible::removeFactory(InterfaceFactory a0)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'UpdateHandler QAccessible::installUpdateHandler(UpdateHandler a0)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'RootObjectHandler
-    QAccessible::installRootObjectHandler(RootObjectHandler a0)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'std::pair<int, int>
     QAccessible::qAccessibleTextBoundaryHelper(const QTextCursor &cursor,
     TextBoundaryType boundaryType)': gives a type Python has no way to take
@@ -94,9 +86,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   - A function giving a QAccessible back gives a copy the ritual made for
     Python, in a new cute QAccessible.
   - Each name of Qt's QAccessible that has no cute function yet,
-    'installFactory', 'installRootObjectHandler', 'installUpdateHandler',
-    'qAccessibleTextBoundaryHelper', 'removeFactory', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'qAccessibleTextBoundaryHelper', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAccessible, each a class in here as in C++,
@@ -1518,6 +1509,120 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def installFactory(factory: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QAccessible::installFactory(InterfaceFactory a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaccessible.html#installFactory
+
+    Parameters
+    ----------
+
+    factory : Optional[int]
+      The address of a 'QAccessibleInterface *(*)(const QString &, QObject
+      *)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+    """
+    #  void QAccessible::installFactory(InterfaceFactory a0)
+    Rituals.call(
+        'ritual_ZN11QAccessible14installFactoryEPFP20QAccessibleInterfaceRK'
+        '7QStringP7QObjectE',
+        factory,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def removeFactory(factory: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QAccessible::removeFactory(InterfaceFactory a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaccessible.html#removeFactory
+
+    Parameters
+    ----------
+
+    factory : Optional[int]
+      The address of a 'QAccessibleInterface *(*)(const QString &, QObject
+      *)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+    """
+    #  void QAccessible::removeFactory(InterfaceFactory a0)
+    Rituals.call(
+        'ritual_ZN11QAccessible13removeFactoryEPFP20QAccessibleInterfaceRK7'
+        'QStringP7QObjectE',
+        factory,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def installUpdateHandler(handler: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'UpdateHandler QAccessible::installUpdateHandler(UpdateHandler
+    a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessible.html#installUpdateHandler
+
+    Parameters
+    ----------
+
+    handler : Optional[int]
+      The address of a 'void (*)(QAccessibleEvent *)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(QAccessibleEvent *)', as a
+      number; None when Qt gave back no address.
+    """
+    #  UpdateHandler QAccessible::installUpdateHandler(UpdateHandler a0)
+    return Rituals.call(
+        'ritual_ZN11QAccessible20installUpdateHandlerEPFvP16QAccessibleEven'
+        'tE',
+        handler,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def installRootObjectHandler(handler: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'RootObjectHandler
+    QAccessible::installRootObjectHandler(RootObjectHandler a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessible.html#installRootObjectHandler
+
+    Parameters
+    ----------
+
+    handler : Optional[int]
+      The address of a 'void (*)(QObject *)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(QObject *)', as a number; None
+      when Qt gave back no address.
+    """
+    #  RootObjectHandler
+    #      QAccessible::installRootObjectHandler(RootObjectHandler a0)
+    return Rituals.call(
+        'ritual_ZN11QAccessible24installRootObjectHandlerEPFvP7QObjectE',
+        handler,
+    )
+
+  @staticmethod
   @overload(ActivationObserver)
   @overload(NoneType)
   def installActivationObserver(
@@ -1895,41 +2000,6 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def installFactory(*__, **_) -> Never:
-    """
-    Qt's 'void QAccessible::installFactory(InterfaceFactory a0)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAccessible.installFactory' has no cute function yet. Qt's 'void "
-        "QAccessible::installFactory(InterfaceFactory a0)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def installRootObjectHandler(*__, **_) -> Never:
-    """
-    Qt's 'RootObjectHandler
-    QAccessible::installRootObjectHandler(RootObjectHandler a0)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAccessible.installRootObjectHandler' has no cute function yet. "
-        "Qt's 'RootObjectHandler "
-        "QAccessible::installRootObjectHandler(RootObjectHandler a0)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def installUpdateHandler(*__, **_) -> Never:
-    """
-    Qt's 'UpdateHandler QAccessible::installUpdateHandler(UpdateHandler a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAccessible.installUpdateHandler' has no cute function yet. Qt's "
-        "'UpdateHandler QAccessible::installUpdateHandler(UpdateHandler "
-        "a0)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def qAccessibleTextBoundaryHelper(*__, **_) -> Never:
     """
     Qt's 'std::pair<int, int>
@@ -1943,14 +2013,3 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         "QAccessible::qAccessibleTextBoundaryHelper(const QTextCursor "
         "&cursor, TextBoundaryType boundaryType)': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def removeFactory(*__, **_) -> Never:
-    """
-    Qt's 'void QAccessible::removeFactory(InterfaceFactory a0)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAccessible.removeFactory' has no cute function yet. Qt's 'void "
-        "QAccessible::removeFactory(InterfaceFactory a0)': takes a type "
-        "Python has no way to hand over yet.")

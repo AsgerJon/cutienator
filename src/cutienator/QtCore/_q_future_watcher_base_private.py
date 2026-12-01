@@ -19,10 +19,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QFutureCallOutInterface, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QFutureCallOutEvent, QFutureWatcherBase
 else:
@@ -52,11 +53,11 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
 
   Every function of Qt's QFutureWatcherBasePrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'postCallOutEvent',
-  'callOutInterfaceDisconnected', 'sendCallOutEvent'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QFutureWatcherBasePrivate that Python can read are
-  attributes, 3 in all: 'pendingResultsReady', 'maximumPendingResultsReady',
-  'resultAtConnected'; see the section 'NAMESPACE'.
+  'callOutInterfaceDisconnected', 'sendCallOutEvent'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QFutureWatcherBasePrivate that Python can read are attributes, 3 in all:
+  'pendingResultsReady', 'maximumPendingResultsReady', 'resultAtConnected';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +65,6 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   - Qt's 'const QFutureWatcherBase *QFutureWatcherBasePrivate::q_func()
     const': takes in Python what 'QFutureWatcherBase
     *QFutureWatcherBasePrivate::q_func()' takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QFutureWatcherBasePrivate.
 
   What to expect
   --------------
@@ -82,9 +77,6 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFutureWatcherBasePrivate.
-  - Each name of Qt's QFutureWatcherBasePrivate that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,22 +235,20 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QFutureWatcherBasePrivate::QFutureWatcherBasePrivate()': leans on
-    'non-virtual thunk to
-    QFutureWatcherBasePrivate::postCallOutEvent(QFutureCallOutEvent const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    Notes what was given, for Qt's
+    'QFutureWatcherBasePrivate::QFutureWatcherBasePrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfuturewatcherbaseprivate.html
     """
-    raise NotImplementedError(
-        "'QFutureWatcherBasePrivate.__init__' has no cute function yet. "
-        "Qt's 'QFutureWatcherBasePrivate::QFutureWatcherBasePrivate()': "
-        "leans on 'non-virtual thunk to "
-        "QFutureWatcherBasePrivate::postCallOutEvent(QFutureCallOutEvent "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  QFutureWatcherBasePrivate::QFutureWatcherBasePrivate()
+    self._noteCreation(QFutureWatcherBasePrivate, lambda: Rituals.call(
+        'ritual_ZN25QFutureWatcherBasePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,16 +304,19 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
     ----------
 
     callOutEvent : QFutureCallOutEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFutureCallOutEvent, which stays
+      Python's own.
     """
     #  void QFutureWatcherBasePrivate::postCallOutEvent(const
     #      QFutureCallOutEvent &callOutEvent)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN25QFutureWatcherBasePrivate16postCallOutEventERK19QFuture'
-        'CallOutEvent',
-        self._addressOf(callOutEvent),
-    )
+        'CallOutEvent')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QFutureWatcherBasePrivate16postCallOutEventERK19Q'
+          'FutureCallOutEvent')
+    self.uglySide.call(ritual, self._valueOf(callOutEvent))
 
   def callOutInterfaceDisconnected(self) -> None:
     """

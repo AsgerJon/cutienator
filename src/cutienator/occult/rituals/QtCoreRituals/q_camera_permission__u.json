@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QCameraPermission1UC1Ev": ["address"],
+    "ritual_ZN17QCameraPermission1UC1ENS_9ShortDataE": [
+      "address", "address"
+    ],
+    "ritual_ZN17QCameraPermission1UC1EP24QCameraPermissionPrivate": [
+      "address", "address"
+    ],
+    "ritual_get_17QCameraPermission1U1d": ["address", "address"],
+    "ritual_set_17QCameraPermission1U1d": ["nothing", "address", "address"]
+  }
+}

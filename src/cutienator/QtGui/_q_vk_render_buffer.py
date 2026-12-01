@@ -42,20 +42,21 @@ class QVkRenderBuffer(QRhiRenderBuffer):
   can call so far, 3 names in all: 'destroy', 'create', 'backingFormat'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QVkRenderBuffer that Python can
-  read are attributes, 3 in all: 'backingTexture', 'lastActiveFrameSlot',
-  'generation'; see the section 'NAMESPACE'.
+  read are attributes, 6 in all: 'memory', 'image', 'imageView',
+  'backingTexture', 'lastActiveFrameSlot', 'generation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkRenderBuffer::~QVkRenderBuffer()': the destructor: Python never
     removes a C++ QVkRenderBuffer.
-  - Qt's 'reads the data member VkDeviceMemory QVkRenderBuffer::memory':
-    gives 'VkDeviceMemory', which has no cute class yet.
-  - Qt's 'reads the data member VkImage QVkRenderBuffer::image': gives
-    'VkImage', which has no cute class yet.
-  - Qt's 'reads the data member VkImageView QVkRenderBuffer::imageView':
-    gives 'VkImageView', which has no cute class yet.
+  - Qt's 'writes the data member VkDeviceMemory QVkRenderBuffer::memory': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImage QVkRenderBuffer::image': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImageView QVkRenderBuffer::imageView': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -105,6 +106,9 @@ class QVkRenderBuffer(QRhiRenderBuffer):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  memory = Field()
+  image = Field()
+  imageView = Field()
   backingTexture = Field()
   lastActiveFrameSlot = Field()
   generation = Field()
@@ -114,6 +118,30 @@ class QVkRenderBuffer(QRhiRenderBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @memory.GET
+  def _getMemory(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDeviceMemory QVkRenderBuffer::memory'.
+    """
+    #  reads the data member VkDeviceMemory QVkRenderBuffer::memory
+    return self.uglySide.call('ritual_get_15QVkRenderBuffer6memory')
+
+  @image.GET
+  def _getImage(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImage QVkRenderBuffer::image'.
+    """
+    #  reads the data member VkImage QVkRenderBuffer::image
+    return self.uglySide.call('ritual_get_15QVkRenderBuffer5image')
+
+  @imageView.GET
+  def _getImageView(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView QVkRenderBuffer::imageView'.
+    """
+    #  reads the data member VkImageView QVkRenderBuffer::imageView
+    return self.uglySide.call('ritual_get_15QVkRenderBuffer9imageView')
 
   @backingTexture.GET
   def _getBackingTexture(self) -> Optional[QVkTexture]:

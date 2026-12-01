@@ -46,18 +46,21 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileInfo that has a ritual and that Python can call
-  so far, 55 names in all: 'swap', 'setFile', 'exists', 'refresh',
-  'filePath', 'absoluteFilePath', 'canonicalFilePath', 'fileName',
+  so far, 64 names in all: 'swap', 'setFile', 'exists', 'refresh',
+  'filePath', 'absoluteFilePath', 'canonicalFilePath', 'filesystemFilePath',
+  'filesystemAbsoluteFilePath', 'filesystemCanonicalFilePath', 'fileName',
   'baseName', 'completeBaseName', 'suffix', 'bundleName', 'completeSuffix',
-  'path', 'absolutePath', 'canonicalPath', 'dir', 'absoluteDir',
+  'path', 'absolutePath', 'canonicalPath', 'filesystemPath',
+  'filesystemAbsolutePath', 'filesystemCanonicalPath', 'dir', 'absoluteDir',
   'isReadable', 'isWritable', 'isExecutable', 'isHidden', 'isNativePath',
   'isRelative', 'isAbsolute', 'makeAbsolute', 'isFile', 'isDir', 'isSymLink',
   'isSymbolicLink', 'isOther', 'isShortcut', 'isAlias', 'isJunction',
   'isRoot', 'isBundle', 'symLinkTarget', 'readSymLink', 'junctionTarget',
-  'owner', 'ownerId', 'group', 'groupId', 'permission', 'size', 'birthTime',
-  'metadataChangeTime', 'lastModified', 'lastRead', 'caching', 'setCaching',
-  'stat', '__eq__', '__ne__', 'd_func'. It can be made from Python, in 6
-  ways; see '__init__'.
+  'filesystemSymLinkTarget', 'filesystemReadSymLink',
+  'filesystemJunctionTarget', 'owner', 'ownerId', 'group', 'groupId',
+  'permission', 'size', 'birthTime', 'metadataChangeTime', 'lastModified',
+  'lastRead', 'caching', 'setCaching', 'stat', '__eq__', '__ne__', 'd_func'.
+  It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,24 +73,6 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QFileInfo &QFileInfo::operator=(QFileInfo &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemFilePath() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemAbsoluteFilePath()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemCanonicalFilePath()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemPath() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemAbsolutePath() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemCanonicalPath() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemSymLinkTarget() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemReadSymLink() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QFileInfo::filesystemJunctionTarget() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QFile::Permissions QFileInfo::permissions() const': gives a type
     Python has no way to take yet.
   - Qt's 'QDateTime QFileInfo::fileTime(QFile::FileTime time) const': takes a
@@ -114,11 +99,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   - A function giving a QFileInfo back gives a copy the ritual made for
     Python, in a new cute QFileInfo.
   - Each name of Qt's QFileInfo that has no cute function yet, 'fileTime',
-    'filesystemAbsoluteFilePath', 'filesystemAbsolutePath',
-    'filesystemCanonicalFilePath', 'filesystemCanonicalPath',
-    'filesystemFilePath', 'filesystemJunctionTarget', 'filesystemPath',
-    'filesystemReadSymLink', 'filesystemSymLinkTarget', 'permissions', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'permissions', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +202,61 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFileInfo::canonicalFilePath() const
     return self.uglySide.call('ritual_ZNK9QFileInfo17canonicalFilePathEv')
+
+  def filesystemFilePath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemFilePath() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#filesystemFilePath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemFilePath() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo18filesystemFilePathB5cxx11Ev',
+    )
+
+  def filesystemAbsoluteFilePath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemAbsoluteFilePath()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemAbsoluteFilePath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemAbsoluteFilePath() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo26filesystemAbsoluteFilePathB5cxx11Ev',
+    )
+
+  def filesystemCanonicalFilePath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path
+    QFileInfo::filesystemCanonicalFilePath() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemCanonicalFilePath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemCanonicalFilePath() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo27filesystemCanonicalFilePathB5cxx11Ev',
+    )
 
   def fileName(self) -> str:
     """
@@ -355,6 +392,61 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFileInfo::canonicalPath() const
     return self.uglySide.call('ritual_ZNK9QFileInfo13canonicalPathEv')
+
+  def filesystemPath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemPath() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#filesystemPath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemPath() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo14filesystemPathB5cxx11Ev',
+    )
+
+  def filesystemAbsolutePath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemAbsolutePath()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemAbsolutePath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemAbsolutePath() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo22filesystemAbsolutePathB5cxx11Ev',
+    )
+
+  def filesystemCanonicalPath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemCanonicalPath()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemCanonicalPath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemCanonicalPath() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo23filesystemCanonicalPathB5cxx11Ev',
+    )
 
   def dir(self) -> QDir:
     """
@@ -587,6 +679,63 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFileInfo::junctionTarget() const
     return self.uglySide.call('ritual_ZNK9QFileInfo14junctionTargetEv')
+
+  def filesystemSymLinkTarget(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemSymLinkTarget()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemSymLinkTarget
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemSymLinkTarget() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo23filesystemSymLinkTargetB5cxx11Ev',
+    )
+
+  def filesystemReadSymLink(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemReadSymLink()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemReadSymLink
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemReadSymLink() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo21filesystemReadSymLinkB5cxx11Ev',
+    )
+
+  def filesystemJunctionTarget(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QFileInfo::filesystemJunctionTarget()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfo.html#filesystemJunctionTarget
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QFileInfo::filesystemJunctionTarget() const
+    return self.uglySide.call(
+        'ritual_ZNK9QFileInfo24filesystemJunctionTargetB5cxx11Ev',
+    )
 
   def owner(self) -> str:
     """
@@ -1232,107 +1381,6 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
         "Python has no way to hand over yet. Qt's 'QDateTime "
         "QFileInfo::fileTime(QFile::FileTime time, const QTimeZone &tz) "
         "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def filesystemAbsoluteFilePath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemAbsoluteFilePath()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemAbsoluteFilePath' has no cute function yet. "
-        "Qt's 'std::filesystem::path "
-        "QFileInfo::filesystemAbsoluteFilePath() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemAbsolutePath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemAbsolutePath() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemAbsolutePath' has no cute function yet. Qt's "
-        "'std::filesystem::path QFileInfo::filesystemAbsolutePath() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemCanonicalFilePath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemCanonicalFilePath()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemCanonicalFilePath' has no cute function yet. "
-        "Qt's 'std::filesystem::path "
-        "QFileInfo::filesystemCanonicalFilePath() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemCanonicalPath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemCanonicalPath() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemCanonicalPath' has no cute function yet. Qt's "
-        "'std::filesystem::path QFileInfo::filesystemCanonicalPath() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemFilePath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemFilePath() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemFilePath' has no cute function yet. Qt's "
-        "'std::filesystem::path QFileInfo::filesystemFilePath() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemJunctionTarget(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemJunctionTarget() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemJunctionTarget' has no cute function yet. "
-        "Qt's 'std::filesystem::path QFileInfo::filesystemJunctionTarget() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemPath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemPath() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemPath' has no cute function yet. Qt's "
-        "'std::filesystem::path QFileInfo::filesystemPath() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemReadSymLink(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemReadSymLink() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemReadSymLink' has no cute function yet. Qt's "
-        "'std::filesystem::path QFileInfo::filesystemReadSymLink() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemSymLinkTarget(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QFileInfo::filesystemSymLinkTarget() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.filesystemSymLinkTarget' has no cute function yet. Qt's "
-        "'std::filesystem::path QFileInfo::filesystemSymLinkTarget() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def permissions(*__, **_) -> Never:

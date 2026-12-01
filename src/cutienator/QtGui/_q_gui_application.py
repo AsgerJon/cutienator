@@ -16,9 +16,10 @@ from ..occult import Rituals
 from ..QtCore import Qt, QCoreApplication, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QEvent, QMetaObject, QPoint, QPostEventList
+  from ..QtCore import QByteArray, QEvent, QMetaObject, QPoint
+  from ..QtCore import QPostEventList
   from . import QClipboard, QCursor, QFont, QGuiApplicationPrivate, QIcon
   from . import QInputMethod, QPalette, QPlatformNativeInterface, QScreen
   from . import QSessionManager, QStyleHints, QWindow
@@ -26,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QCursor = WAIT['QCursor']
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
@@ -55,7 +57,7 @@ class QGuiApplication(QCoreApplication):
   -----------
 
   Every function of Qt's QGuiApplication that has a ritual and that Python
-  can call so far, 70 names in all: 'metaObject', 'tr',
+  can call so far, 72 names in all: 'metaObject', 'tr',
   'setApplicationDisplayName', 'applicationDisplayName', 'setBadgeNumber',
   'setDesktopFileName', 'desktopFileName', 'allWindows', 'topLevelWindows',
   'topLevelAt', 'setWindowIcon', 'windowIcon', 'platformName', 'modalWindow',
@@ -66,12 +68,12 @@ class QGuiApplication(QCoreApplication):
   'queryKeyboardModifiers', 'mouseButtons', 'setLayoutDirection',
   'layoutDirection', 'isRightToLeft', 'isLeftToRight', 'styleHints',
   'setDesktopSettingsAware', 'desktopSettingsAware', 'inputMethod',
-  'platformNativeInterface', 'setQuitOnLastWindowClosed',
+  'platformNativeInterface', 'platformFunction', 'setQuitOnLastWindowClosed',
   'quitOnLastWindowClosed', 'applicationState',
   'setHighDpiScaleFactorRoundingPolicy', 'highDpiScaleFactorRoundingPolicy',
   'exec', 'notify', 'isSessionRestored', 'sessionId', 'sessionKey',
-  'isSavingSession', 'sync', 'fontDatabaseChanged', 'screenAdded',
-  'screenRemoved', 'primaryScreenChanged', 'lastWindowClosed',
+  'isSavingSession', 'resolveInterface', 'sync', 'fontDatabaseChanged',
+  'screenAdded', 'screenRemoved', 'primaryScreenChanged', 'lastWindowClosed',
   'focusObjectChanged', 'focusWindowChanged', 'applicationStateChanged',
   'layoutDirectionChanged', 'commitDataRequest', 'saveStateRequest',
   'applicationDisplayNameChanged', 'paletteChanged', 'fontChanged', 'event',
@@ -87,10 +89,6 @@ class QGuiApplication(QCoreApplication):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGuiApplication::~QGuiApplication()': the destructor: Python never
     removes a C++ QGuiApplication.
-  - Qt's 'QFunctionPointer QGuiApplication::platformFunction(const QByteArray
-    &function)': gives a type Python has no way to take yet.
-  - Qt's 'void *QGuiApplication::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
   - Qt's 'const QGuiApplicationPrivate *QGuiApplication::d_func() const':
     takes in Python what 'QGuiApplicationPrivate *QGuiApplication::d_func()'
     takes.
@@ -114,9 +112,6 @@ class QGuiApplication(QCoreApplication):
   - Qt tells when it has removed the C++ QGuiApplication. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGuiApplication that has no cute function yet,
-    'platformFunction', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -874,6 +869,37 @@ class QGuiApplication(QCoreApplication):
     return QPlatformNativeInterface._cuteAt(address)
 
   @staticmethod
+  @overload(QByteArray)
+  def platformFunction(function: QByteArray) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QGuiApplication::platformFunction(const
+    QByteArray &function)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplication.html#platformFunction
+
+    Parameters
+    ----------
+
+    function : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QGuiApplication::platformFunction(const QByteArray
+    #      &function)
+    return Rituals.call(
+        'ritual_ZN15QGuiApplication16platformFunctionERK10QByteArray',
+        CuteMixin._valueOf(function),
+    )
+
+  @staticmethod
   @overload(bool)
   def setQuitOnLastWindowClosed(quit: bool) -> None:
     """
@@ -1005,6 +1031,15 @@ class QGuiApplication(QCoreApplication):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGuiApplication'
+  #  The signals Qt declares in QGuiApplication, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fontDatabaseChanged', 'screenAdded', 'screenRemoved',
+      'primaryScreenChanged', 'lastWindowClosed', 'focusObjectChanged',
+      'focusWindowChanged', 'applicationStateChanged',
+      'layoutDirectionChanged', 'commitDataRequest', 'saveStateRequest',
+      'applicationDisplayNameChanged', 'paletteChanged', 'fontChanged',
+  )
 
   #  What C++ makes a QGuiApplication of, unasked, where a QGuiApplication is
   #  taken: the one argument of each constructor Qt does not declare
@@ -1111,6 +1146,43 @@ class QGuiApplication(QCoreApplication):
     #  bool QGuiApplication::isSavingSession() const
     return self.uglySide.call(
         'ritual_ZNK15QGuiApplication15isSavingSessionEv',
+    )
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QGuiApplication::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplication.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QGuiApplication::resolveInterface(const char *name, int
+    #      revision) const
+    return self.uglySide.call(
+        'ritual_ZNK15QGuiApplication16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1614,15 +1686,3 @@ class QGuiApplication(QCoreApplication):
     address = self.uglySide.call('ritual_ZN15QGuiApplication6d_funcEv')
     from . import QGuiApplicationPrivate
     return QGuiApplicationPrivate._cuteAt(address)
-
-  @staticmethod
-  def platformFunction(*__, **_) -> Never:
-    """
-    Qt's 'QFunctionPointer QGuiApplication::platformFunction(const QByteArray
-    &function)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGuiApplication.platformFunction' has no cute function yet. Qt's "
-        "'QFunctionPointer QGuiApplication::platformFunction(const "
-        "QByteArray &function)': gives a type Python has no way to take yet."
-    )

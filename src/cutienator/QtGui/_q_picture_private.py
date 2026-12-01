@@ -40,9 +40,10 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPicturePrivate yet. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QPicturePrivate that Python
-  can read are attributes, 13 in all: 'ref', 'pictbData', 'trecs',
+  Every function of Qt's QPicturePrivate that has a ritual and that Python
+  can call so far, 1 name in all: 'resetFormat'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QPicturePrivate that
+  Python can read are attributes, 13 in all: 'ref', 'pictbData', 'trecs',
   'formatOk', 'formatMajor', 'formatMinor', 'brect', 'override_rect',
   'in_memory_only', 'image_list', 'pixmap_list', 'brush_list', 'pen_list';
   see the section 'NAMESPACE'.
@@ -56,11 +57,10 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 7 functions Qt declares: 2 written with the class 'QPicture',
-  which declares it as well and stands first in it; 1 Qt's library has no
-  name for it, and its code in Qt's source does not compile apart from its
-  file; 1 leans on 'qt_mfhdr_tag', which Qt's source does not mark for use
-  from outside Qt and has no code for that could be taken.
+  3 of the 7 functions Qt declares: 2 written with the class 'QPicture',
+  which declares it as well and stands first in it; 1 leans on
+  'qt_mfhdr_tag', which Qt's source does not mark for use from outside Qt and
+  has no code for that could be taken.
 
   What to expect
   --------------
@@ -75,8 +75,8 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QPicturePrivate back gives a copy the ritual made for
     Python, in a new cute QPicturePrivate.
   - Each name of Qt's QPicturePrivate that has no cute function yet,
-    'checkFormat', 'resetFormat', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'checkFormat', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QPicturePrivate, each a class in here as in
@@ -598,6 +598,15 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def resetFormat(self) -> None:
+    """
+    Calls Qt's 'void QPicturePrivate::resetFormat()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpictureprivate.html#resetFormat
+    """
+    #  void QPicturePrivate::resetFormat()
+    self.uglySide.call('ritual_ZN15QPicturePrivate11resetFormatEv')
+
   @staticmethod
   def checkFormat(*__, **_) -> Never:
     """
@@ -610,16 +619,3 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
         "QPicturePrivate::checkFormat()': leans on 'qt_mfhdr_tag', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def resetFormat(*__, **_) -> Never:
-    """
-    Qt's 'void QPicturePrivate::resetFormat()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'mfhdr_maj'.
-    """
-    raise NotImplementedError(
-        "'QPicturePrivate.resetFormat' has no cute function yet. Qt's 'void "
-        "QPicturePrivate::resetFormat()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'mfhdr_maj'.")

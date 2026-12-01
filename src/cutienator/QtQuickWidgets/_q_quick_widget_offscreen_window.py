@@ -36,9 +36,9 @@ class QQuickWidgetOffscreenWindow(QQuickWindow):
   -----------
 
   Every function of Qt's QQuickWidgetOffscreenWindow that has a ritual and
-  that Python can call so far, 2 names in all: 'metaObject',
-  'accessibleRoot'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  that Python can call so far, 3 names in all: 'metaObject',
+  'accessibleRoot', 'd_func'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,12 +47,10 @@ class QQuickWidgetOffscreenWindow(QQuickWindow):
     one of Qt's own inner workings.
   - Qt's 'int QQuickWidgetOffscreenWindow::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickWidgetOffscreenWindowPrivate
-    *QQuickWidgetOffscreenWindow::d_func()': gives
-    'QQuickWidgetOffscreenWindowPrivate', which has no cute class yet.
   - Qt's 'const QQuickWidgetOffscreenWindowPrivate
-    *QQuickWidgetOffscreenWindow::d_func() const': gives
-    'QQuickWidgetOffscreenWindowPrivate', which has no cute class yet.
+    *QQuickWidgetOffscreenWindow::d_func() const': takes in Python what
+    'QQuickWidgetOffscreenWindowPrivate
+    *QQuickWidgetOffscreenWindow::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -201,3 +199,24 @@ class QQuickWidgetOffscreenWindow(QQuickWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickWidgetOffscreenWindowPrivate
+    *QQuickWidgetOffscreenWindow::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwidgetoffscreenwindow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickWidgetOffscreenWindowPrivate *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QQuickWidgetOffscreenWindowPrivate
+    #      *QQuickWidgetOffscreenWindow::d_func()
+    return self.uglySide.call(
+        'ritual_ZN27QQuickWidgetOffscreenWindow6d_funcEv',
+    )

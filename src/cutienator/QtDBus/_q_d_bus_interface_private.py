@@ -12,11 +12,14 @@ QDBusInterfacePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..QtCore import QMetaObject
 from . import QDBusAbstractInterfacePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,10 +45,10 @@ class QDBusInterfacePrivate(QDBusAbstractInterfacePrivate):
   -----------
 
   Every function of Qt's QDBusInterfacePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QDBusInterfacePrivate that Python can read are
-  attributes, 1 in all: 'metaObject'; see the section 'NAMESPACE'.
+  Python can call so far, 2 names in all: 'q_func', 'metacall'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QDBusInterfacePrivate that Python can
+  read are attributes, 1 in all: 'metaObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +61,7 @@ class QDBusInterfacePrivate(QDBusAbstractInterfacePrivate):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QDBusConnectionPrivate.
+  1 of the 5 functions Qt declares: 1 leans on 'QDBusConnectionPrivate.
 
   What to expect
   --------------
@@ -74,8 +75,8 @@ class QDBusInterfacePrivate(QDBusAbstractInterfacePrivate):
     is as in C++.
   - Python never removes the C++ QDBusInterfacePrivate.
   - Each name of Qt's QDBusInterfacePrivate that has no cute function yet,
-    '__init__', 'metacall', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,17 +212,35 @@ class QDBusInterfacePrivate(QDBusAbstractInterfacePrivate):
     from . import QDBusInterface
     return QDBusInterface._cuteAt(address)
 
-  @staticmethod
-  def metacall(*__, **_) -> Never:
+  @overload(QMetaObject.Call, int, object)
+  def metacall(self, c: QMetaObject.Call, id: int, argv: object) -> int:
     """
-    Qt's 'int QDBusInterfacePrivate::metacall(QMetaObject::Call c, int id,
-    void **argv)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'copyArgument'.
+    Calls Qt's 'int QDBusInterfacePrivate::metacall(QMetaObject::Call c, int
+    id, void **argv)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusinterfaceprivate.html#metacall
+
+    Parameters
+    ----------
+
+    c : QMetaObject.Call
+      Passed on as its number.
+
+    id : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QDBusInterfacePrivate.metacall' has no cute function yet. Qt's "
-        "'int QDBusInterfacePrivate::metacall(QMetaObject::Call c, int id, "
-        "void **argv)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'copyArgument'.")
+    #  int QDBusInterfacePrivate::metacall(QMetaObject::Call c, int id, void
+    #      **argv)
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN21QDBusInterfacePrivate8metacallEN11QMetaObject4CallEiPPv',
+        c.value, id, argv[0],
+    )

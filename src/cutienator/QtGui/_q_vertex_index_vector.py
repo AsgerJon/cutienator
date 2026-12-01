@@ -25,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
@@ -41,16 +41,15 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVertexIndexVector that has a ritual and that Python
-  can call so far, 4 names in all: 'type', 'setDataUint', 'setDataUshort',
-  'size'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QVertexIndexVector that Python can read are attributes, 3
-  in all: 't', 'indices32', 'indices16'; see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'type', 'setDataUint', 'setDataUshort',
+  'data', 'size'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QVertexIndexVector that Python can read are
+  attributes, 3 in all: 't', 'indices32', 'indices16'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const void *QVertexIndexVector::data() const': gives 'void', which
-    has no cute class yet.
   - Qt's 'QVertexIndexVector::~QVertexIndexVector()': the destructor: Python
     removes its C++ QVertexIndexVector by it, and has no other use for it.
 
@@ -66,9 +65,6 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVertexIndexVector back gives a copy the ritual made
     for Python, in a new cute QVertexIndexVector.
-  - Each name of Qt's QVertexIndexVector that has no cute function yet,
-    'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QVertexIndexVector, each a class in here as
@@ -171,6 +167,22 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
     return QVertexIndexVector.Type(self.uglySide.call(
         'ritual_ZNK18QVertexIndexVector4typeEv',
     ))
+
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QVertexIndexVector::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvertexindexvector.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QVertexIndexVector::data() const
+    return self.uglySide.call('ritual_ZNK18QVertexIndexVector4dataEv')
 
   def size(self) -> int:
     """
@@ -353,14 +365,3 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'const void *QVertexIndexVector::data() const': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVertexIndexVector.data' has no cute function yet. Qt's 'const "
-        "void *QVertexIndexVector::data() const': gives 'void', which has "
-        "no cute class yet.")

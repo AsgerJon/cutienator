@@ -14,17 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QQmlTableModelColumn
   from ..QtCore import QByteArray, QLatin1String, QMetaObject, QModelIndex
   from ..QtCore import QObject, QVariant
   from ..QtQml import QJSValue
@@ -36,6 +39,7 @@ else:
   QLatin1String = WAIT['QLatin1String']
   QModelIndex = WAIT['QModelIndex']
   QObject = WAIT['QObject']
+  QQmlTableModelColumn = WAIT['QQmlTableModelColumn']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,13 +56,16 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlAbstractColumnModel that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'data',
-  'setData', 'roleNames', 'flags', 'columnCountChanged', 'rowsChanged',
-  'classBegin', 'componentComplete', 'firstRow', 'setInitialRows',
-  'dataPrivate', 'setDataPrivate', 'fetchColumnMetadata', 'validateRowType',
-  'jsTypeName'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlAbstractColumnModel that Python can read are
-  attributes, 4 in all: 'mColumns', 'mComponentCompleted', 'mColumnCount',
+  Python can call so far, 25 names in all: 'metaObject', 'tr',
+  'columns_append', 'columns_count', 'columns_at', 'columns_clear',
+  'columns_replace', 'columns_removeLast', 'data', 'setData', 'roleNames',
+  'flags', 'columnCountChanged', 'rowsChanged', 'classBegin',
+  'componentComplete', 'firstRow', 'setInitialRows', 'dataPrivate',
+  'setDataPrivate', 'fetchColumnRoleData', 'fetchColumnMetadata',
+  'validateRowType', 'validateNewRow', 'jsTypeName'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlAbstractColumnModel that Python can read are attributes, 5 in all:
+  'mColumns', 'mComponentCompleted', 'mColumnCount', 'mColumnMetadata',
   'mRoleNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -75,35 +82,6 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlListProperty<QQmlTableModelColumn>
     QQmlAbstractColumnModel::columns()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQmlAbstractColumnModel::columns_append(
-    QQmlListProperty<QQmlTableModelColumn> *property, QQmlTableModelColumn
-    *value)': names 'QQmlListProperty<QQmlTableModelColumn>', which has no
-    cute class yet.
-  - Qt's 'qsizetype QQmlAbstractColumnModel::columns_count(
-    QQmlListProperty<QQmlTableModelColumn> *property)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-  - Qt's 'QQmlTableModelColumn *QQmlAbstractColumnModel::columns_at(
-    QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index)':
-    names 'QQmlListProperty<QQmlTableModelColumn>', which has no cute class
-    yet.
-  - Qt's 'void QQmlAbstractColumnModel::columns_clear(
-    QQmlListProperty<QQmlTableModelColumn> *property)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-  - Qt's 'void QQmlAbstractColumnModel::columns_replace(
-    QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index,
-    QQmlTableModelColumn *value)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-  - Qt's 'void QQmlAbstractColumnModel::columns_removeLast(
-    QQmlListProperty<QQmlTableModelColumn> *property)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-  - Qt's 'ColumnRoleMetadata
-    QQmlAbstractColumnModel::fetchColumnRoleData(const QString &roleNameKey,
-    QQmlTableModelColumn *tableModelColumn, int columnIndex) const': gives a
-    type Python has no way to take yet.
-  - Qt's 'bool QQmlAbstractColumnModel::validateNewRow(QLatin1StringView
-    functionName, const QVariant &row, NewRowOperationFlag operation) const':
-    names the enum 'QQmlAbstractColumnModel::NewRowOperationFlag', whose
-    class cannot be named here.
   - Qt's 'std::optional<QVariantList>
     QQmlAbstractColumnModel::validateRowsArgument(const QVariant &rows)
     const': gives a type Python has no way to take yet.
@@ -128,11 +106,509 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlAbstractColumnModel that has no cute function yet,
-    'columns', 'columns_append', 'columns_at', 'columns_clear',
-    'columns_count', 'columns_removeLast', 'columns_replace',
-    'fetchColumnRoleData', 'validateNewRow', 'validateRowsArgument', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'columns', 'validateRowsArgument', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlAbstractColumnModel, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class ColumnRole(CuteNum, scoped=True):
+    """
+    The enum 'QQmlAbstractColumnModel::ColumnRole' of Qt, with the 2 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    StringRole = Kee[int](0)
+    FunctionRole = Kee[int](1)
+
+  class NewRowOperationFlag(CuteNum):
+    """
+    The enum 'QQmlAbstractColumnModel::NewRowOperationFlag' of Qt, with the 3
+    names Qt gives in it.
+    """
+
+    OtherOperation = Kee[int](0)
+    SetRowsOperation = Kee[int](1)
+    AppendOperation = Kee[int](2)
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlAbstractColumnModel::QmlIsAnonymous' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  #  The classes Qt writes inside QQmlAbstractColumnModel, each a class in
+  #  here as in C++.
+
+  class ColumnMetadata(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlAbstractColumnModel::ColumnMetadata: a plain
+    Python object standing in front of one C++
+    QQmlAbstractColumnModel::ColumnMetadata.
+
+    C++ hands a QQmlAbstractColumnModel::ColumnMetadata around as a copy, so
+    every C++ QQmlAbstractColumnModel::ColumnMetadata behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlAbstractColumnModel::ColumnMetadata yet. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlAbstractColumnModel::ColumnMetadata::~ColumnMetadata()': the
+      destructor: Python removes its C++
+      QQmlAbstractColumnModel::ColumnMetadata by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlAbstractColumnModel::ColumnMetadata is created at the first
+      use, not by 'QQmlAbstractColumnModel::ColumnMetadata(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlAbstractColumnModel::ColumnMetadata back gives
+      a copy the ritual made for Python, in a new cute
+      QQmlAbstractColumnModel::ColumnMetadata.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlAbstractColumnModel::ColumnMetadata'
+
+    #  Qt's '~QQmlAbstractColumnModel::ColumnMetadata()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlAbstractColumnModel::ColumnMetadata behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ColumnMetadata:
+      """
+      Gives a new QQmlAbstractColumnModel::ColumnMetadata made by Qt's copy
+      constructor: a C++ QQmlAbstractColumnModel::ColumnMetadata of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlAbstractColumnModel.ColumnMetadata(self)
+
+    def __deepcopy__(self, memo: dict) -> ColumnMetadata:
+      """As '__copy__': C++ copies a QQmlAbstractColumnModel::ColumnMetadata whole."""
+      return QQmlAbstractColumnModel.ColumnMetadata(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlAbstractColumnModel::ColumnMetadata::ColumnMetadata()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlabstractcolumnmodel-columnmetadata.html
+      """
+      #  QQmlAbstractColumnModel::ColumnMetadata::ColumnMetadata()
+      self._noteCreation(
+          QQmlAbstractColumnModel.ColumnMetadata, lambda: Rituals.call(
+              'ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlAbstractColumnModel.ColumnMetadata,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlAbstractColumnModel::ColumnMetadata::ColumnMetadata(const
+      QQmlAbstractColumnModel::ColumnMetadata &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlabstractcolumnmodel-columnmetadata.html
+
+      Parameters
+      ----------
+
+      other : QQmlAbstractColumnModel.ColumnMetadata
+        Passed on as a value: Qt reads the C++
+        QQmlAbstractColumnModel::ColumnMetadata, which stays Python's own.
+      """
+      #  QQmlAbstractColumnModel::ColumnMetadata::ColumnMetadata(const
+      #      QQmlAbstractColumnModel::ColumnMetadata &other)
+      self._noteCreation(
+          QQmlAbstractColumnModel.ColumnMetadata, lambda: Rituals.call(
+              'ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlAbstractColumnModel::ColumnMetadata>': the list of
+  #  QQmlAbstractColumnModel::ColumnMetadata, which 'QList[ColumnMetadata]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQmlAbstractColumnModel::ColumnMetadata.
+  QList.createKind(
+      ColumnMetadata, 'value',
+      make='ritual_list_make_QQmlAbstractColumnModel__ColumnMetadata',
+      add='ritual_list_add_QQmlAbstractColumnModel__ColumnMetadata',
+      size='ritual_list_size_QQmlAbstractColumnModel__ColumnMetadata',
+      at='ritual_list_at_QQmlAbstractColumnModel__ColumnMetadata',
+      drop='ritual_list_drop_QQmlAbstractColumnModel__ColumnMetadata',
+  )
+
+  class ColumnRoleMetadata(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlAbstractColumnModel::ColumnRoleMetadata: a
+    plain Python object standing in front of one C++
+    QQmlAbstractColumnModel::ColumnRoleMetadata.
+
+    C++ hands a QQmlAbstractColumnModel::ColumnRoleMetadata around as a copy,
+    so every C++ QQmlAbstractColumnModel::ColumnRoleMetadata behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQmlAbstractColumnModel::ColumnRoleMetadata that
+    has a ritual and that Python can call so far, 1 name in all: 'isValid'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QQmlAbstractColumnModel::ColumnRoleMetadata that Python can read
+    are attributes, 3 in all: 'name', 'type', 'typeName'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlAbstractColumnModel::ColumnRoleMetadata::ColumnRoleMetadata(
+      ColumnRole role, QString name, int type, QString typeName)': names the
+      enum 'QQmlAbstractColumnModel::ColumnRole', whose class cannot be named
+      here.
+    - Qt's
+      'QQmlAbstractColumnModel::ColumnRoleMetadata::~ColumnRoleMetadata()':
+      the destructor: Python removes its C++
+      QQmlAbstractColumnModel::ColumnRoleMetadata by it, and has no other use
+      for it.
+    - Qt's 'reads the data member ColumnRole
+      QQmlAbstractColumnModel::ColumnRoleMetadata::columnRole': gives the
+      enum 'QQmlAbstractColumnModel::ColumnRole', whose class cannot be named
+      here.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlAbstractColumnModel::ColumnRoleMetadata is created at the
+      first use, not by 'QQmlAbstractColumnModel::ColumnRoleMetadata(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlAbstractColumnModel::ColumnRoleMetadata back
+      gives a copy the ritual made for Python, in a new cute
+      QQmlAbstractColumnModel::ColumnRoleMetadata.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlAbstractColumnModel::ColumnRoleMetadata'
+
+    #  Qt's '~QQmlAbstractColumnModel::ColumnRoleMetadata()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlAbstractColumnModel::ColumnRoleMetadata behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlAbstractColumnModel::ColumnRoleMetadata,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    type = Field()
+    typeName = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlAbstractColumnModel::ColumnRoleMetadata::name'.
+      """
+      #  reads the data member QString
+      #      QQmlAbstractColumnModel::ColumnRoleMetadata::name
+      return self.uglySide.call(
+          'ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata4name',
+      )
+
+    @type.GET
+    def _getType(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlAbstractColumnModel::ColumnRoleMetadata::type'.
+      """
+      #  reads the data member int
+      #      QQmlAbstractColumnModel::ColumnRoleMetadata::type
+      return self.uglySide.call(
+          'ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata4type',
+      )
+
+    @typeName.GET
+    def _getTypeName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlAbstractColumnModel::ColumnRoleMetadata::typeName'.
+      """
+      #  reads the data member QString
+      #      QQmlAbstractColumnModel::ColumnRoleMetadata::typeName
+      return self.uglySide.call(
+          'ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata8typeNam'
+          'e',
+      )
+
+    def isValid(self) -> bool:
+      """
+      Calls Qt's 'bool QQmlAbstractColumnModel::ColumnRoleMetadata::isValid()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlabstractcolumnmodel-columnrolemetadata.html
+      """
+      #  bool QQmlAbstractColumnModel::ColumnRoleMetadata::isValid() const
+      return self.uglySide.call(
+          'ritual_ZNK23QQmlAbstractColumnModel18ColumnRoleMetadata7isValidE'
+          'v',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlAbstractColumnModel::ColumnRoleMetadata::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QQmlAbstractColumnModel::ColumnRoleMetadata::name
+      self.uglySide.call(
+          'ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata4name',
+          value,
+      )
+
+    @type.SET
+    def _setType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlAbstractColumnModel::ColumnRoleMetadata::type'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('type', value, int)
+      #  writes the data member int
+      #      QQmlAbstractColumnModel::ColumnRoleMetadata::type
+      self.uglySide.call(
+          'ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata4type',
+          value,
+      )
+
+    @typeName.SET
+    def _setTypeName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlAbstractColumnModel::ColumnRoleMetadata::typeName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('typeName', value, str)
+      #  writes the data member QString
+      #      QQmlAbstractColumnModel::ColumnRoleMetadata::typeName
+      self.uglySide.call(
+          'ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata8typeNam'
+          'e',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ColumnRoleMetadata:
+      """
+      Gives a new QQmlAbstractColumnModel::ColumnRoleMetadata made by Qt's
+      copy constructor: a C++ QQmlAbstractColumnModel::ColumnRoleMetadata of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQmlAbstractColumnModel.ColumnRoleMetadata(self)
+
+    def __deepcopy__(self, memo: dict) -> ColumnRoleMetadata:
+      """As '__copy__': C++ copies a QQmlAbstractColumnModel::ColumnRoleMetadata whole."""
+      return QQmlAbstractColumnModel.ColumnRoleMetadata(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlAbstractColumnModel::ColumnRoleMetadata::ColumnRoleMetadata()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlabstractcolumnmodel-columnrolemetadata.html
+      """
+      #  QQmlAbstractColumnModel::ColumnRoleMetadata::ColumnRoleMetadata()
+      self._noteCreation(
+          QQmlAbstractColumnModel.ColumnRoleMetadata, lambda: Rituals.call(
+              'ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlAbstractColumnModel.ColumnRoleMetadata,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlAbstractColumnModel::ColumnRoleMetadata::ColumnRoleMetadata(const
+      QQmlAbstractColumnModel::ColumnRoleMetadata &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlabstractcolumnmodel-columnrolemetadata.html
+
+      Parameters
+      ----------
+
+      other : QQmlAbstractColumnModel.ColumnRoleMetadata
+        Passed on as a value: Qt reads the C++
+        QQmlAbstractColumnModel::ColumnRoleMetadata, which stays Python's
+        own.
+      """
+      #  QQmlAbstractColumnModel::ColumnRoleMetadata::ColumnRoleMetadata(
+      #      const QQmlAbstractColumnModel::ColumnRoleMetadata &other)
+      self._noteCreation(
+          QQmlAbstractColumnModel.ColumnRoleMetadata, lambda: Rituals.call(
+              'ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +659,209 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(int, QQmlTableModelColumn)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlTableModelColumn)
+  @overload(NoneType, NoneType)
+  def columns_append(
+      property: Optional[int],
+      value: Optional[QQmlTableModelColumn],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlAbstractColumnModel::columns_append(
+    QQmlListProperty<QQmlTableModelColumn> *property, QQmlTableModelColumn
+    *value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#columns_append
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlTableModelColumn>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    value : Optional[QQmlTableModelColumn]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlAbstractColumnModel::columns_append(
+    #      QQmlListProperty<QQmlTableModelColumn> *property,
+    #      QQmlTableModelColumn *value)
+    Rituals.call(
+        'ritual_ZN23QQmlAbstractColumnModel14columns_appendEP16QQmlListProp'
+        'ertyI20QQmlTableModelColumnEPS1_',
+        property, CuteMixin._addressOf(value),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def columns_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQmlAbstractColumnModel::columns_count(
+    QQmlListProperty<QQmlTableModelColumn> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#columns_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlTableModelColumn>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQmlAbstractColumnModel::columns_count(
+    #      QQmlListProperty<QQmlTableModelColumn> *property)
+    return Rituals.call(
+        'ritual_ZN23QQmlAbstractColumnModel13columns_countEP16QQmlListPrope'
+        'rtyI20QQmlTableModelColumnE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def columns_at(
+      property: Optional[int],
+      index: int,
+  ) -> Optional[QQmlTableModelColumn]:
+    """
+    Calls Qt's 'QQmlTableModelColumn *QQmlAbstractColumnModel::columns_at(
+    QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#columns_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlTableModelColumn>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlTableModelColumn]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlTableModelColumn *QQmlAbstractColumnModel::columns_at(
+    #      QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN23QQmlAbstractColumnModel10columns_atEP16QQmlListProperty'
+        'I20QQmlTableModelColumnEx',
+        property, index,
+    )
+    from . import QQmlTableModelColumn
+    return QQmlTableModelColumn._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def columns_clear(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQmlAbstractColumnModel::columns_clear(
+    QQmlListProperty<QQmlTableModelColumn> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#columns_clear
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlTableModelColumn>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlAbstractColumnModel::columns_clear(
+    #      QQmlListProperty<QQmlTableModelColumn> *property)
+    Rituals.call(
+        'ritual_ZN23QQmlAbstractColumnModel13columns_clearEP16QQmlListPrope'
+        'rtyI20QQmlTableModelColumnE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int, QQmlTableModelColumn)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQmlTableModelColumn)
+  @overload(NoneType, int, NoneType)
+  def columns_replace(
+      property: Optional[int],
+      index: int,
+      value: Optional[QQmlTableModelColumn],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlAbstractColumnModel::columns_replace(
+    QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index,
+    QQmlTableModelColumn *value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#columns_replace
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlTableModelColumn>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    value : Optional[QQmlTableModelColumn]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlAbstractColumnModel::columns_replace(
+    #      QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index,
+    #      QQmlTableModelColumn *value)
+    Rituals.call(
+        'ritual_ZN23QQmlAbstractColumnModel15columns_replaceEP16QQmlListPro'
+        'pertyI20QQmlTableModelColumnExPS1_',
+        property, index, CuteMixin._addressOf(value),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def columns_removeLast(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQmlAbstractColumnModel::columns_removeLast(
+    QQmlListProperty<QQmlTableModelColumn> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#columns_removeLast
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlTableModelColumn>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlAbstractColumnModel::columns_removeLast(
+    #      QQmlListProperty<QQmlTableModelColumn> *property)
+    Rituals.call(
+        'ritual_ZN23QQmlAbstractColumnModel18columns_removeLastEP16QQmlList'
+        'PropertyI20QQmlTableModelColumnE',
+        property,
+    )
+
+  @staticmethod
   @overload(QJSValue)
   def jsTypeName(v: QJSValue) -> QLatin1String:
     """
@@ -221,22 +900,14 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlAbstractColumnModel'
+  #  The signals Qt declares in QQmlAbstractColumnModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('columnCountChanged', 'rowsChanged')
 
   #  A C++ QQmlAbstractColumnModel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlAbstractColumnModel'
-
-  #  The functions Qt calls itself that QQmlAbstractColumnModel is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'validateNewRow': (
-          'bool QQmlAbstractColumnModel::validateNewRow(QLatin1StringView, '
-          'const QVariant &, NewRowOperationFlag) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QQmlAbstractColumnModel is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -272,6 +943,17 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtCore:QVariant'),
            )),
       ),
+      'validateNewRow': (
+          ('_ZNK23QQmlAbstractColumnModel14validateNewRowE13QLatin1StringRK'
+           '8QVariantNS_19NewRowOperationFlagE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QLatin1String'),
+               ('address', 'value', 'QtCore:QVariant'),
+               ('int', 'enum',
+                'QtLabsQmlModels:QQmlAbstractColumnModel.NewRowOperationFlag'),
+           )),
+      ),
   }
 
   #  Fallback Variables
@@ -287,6 +969,7 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   mColumns = Field()
   mComponentCompleted = Field()
   mColumnCount = Field()
+  mColumnMetadata = Field()
   mRoleNames = Field()
 
   #  Virtual Variables
@@ -332,6 +1015,21 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_23QQmlAbstractColumnModel12mColumnCount',
     )
+
+  @mColumnMetadata.GET
+  def _getMColumnMetadata(self) -> QList[ColumnMetadata]:
+    """
+    Reads Qt's data member 'QList<QQmlAbstractColumnModel::ColumnMetadata>
+    QQmlAbstractColumnModel::mColumnMetadata' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlAbstractColumnModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ColumnMetadata>
+    #      QQmlAbstractColumnModel::mColumnMetadata
+    address = self.uglySide.call(
+        'ritual_get_23QQmlAbstractColumnModel15mColumnMetadata',
+    )
+    return QList[QQmlAbstractColumnModel.ColumnMetadata]._cuteInside(address, self)
 
   @mRoleNames.GET
   def _getMRoleNames(self) -> QHash[int, QByteArray]:
@@ -544,6 +1242,52 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(str, QQmlTableModelColumn, int)
+  @overload(str, NoneType, int)
+  def fetchColumnRoleData(
+      self,
+      roleNameKey: str,
+      tableModelColumn: Optional[QQmlTableModelColumn],
+      columnIndex: int,
+  ) -> ColumnRoleMetadata:
+    """
+    Calls Qt's 'ColumnRoleMetadata
+    QQmlAbstractColumnModel::fetchColumnRoleData(const QString &roleNameKey,
+    QQmlTableModelColumn *tableModelColumn, int columnIndex) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#fetchColumnRoleData
+
+    Parameters
+    ----------
+
+    roleNameKey : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tableModelColumn : Optional[QQmlTableModelColumn]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    columnIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    ColumnRoleMetadata
+      A new cute QQmlAbstractColumnModel::ColumnRoleMetadata around the copy
+      Qt gave back. Python owns it.
+    """
+    #  ColumnRoleMetadata QQmlAbstractColumnModel::fetchColumnRoleData(const
+    #      QString &roleNameKey, QQmlTableModelColumn *tableModelColumn, int
+    #      columnIndex) const
+    address = self.uglySide.call(
+        'ritual_ZNK23QQmlAbstractColumnModel19fetchColumnRoleDataERK7QStrin'
+        'gP20QQmlTableModelColumni',
+        roleNameKey, self._addressOf(tableModelColumn), columnIndex,
+    )
+    return QQmlAbstractColumnModel.ColumnRoleMetadata._cuteOwning(address)
+
   @overload(QLatin1String, QVariant)
   def validateRowType(
       self,
@@ -575,6 +1319,52 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK23QQmlAbstractColumnModel15validateRowTypeE13QLatin1Stri'
         'ngRK8QVariant',
         self._valueOf(functionName), self._valueOf(row),
+    )
+
+  @overload(QLatin1String, QVariant)
+  @overload(QLatin1String, QVariant, NewRowOperationFlag)
+  def validateNewRow(
+      self,
+      functionName: QLatin1String,
+      row: QVariant,
+      operation: NewRowOperationFlag = NewRowOperationFlag.OtherOperation,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlAbstractColumnModel::validateNewRow(QLatin1StringView functionName,
+    const QVariant &row, NewRowOperationFlag operation) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractcolumnmodel.html#validateNewRow
+
+    Parameters
+    ----------
+
+    functionName : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    row : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    operation : NewRowOperationFlag
+      Passed on as its number. May be left out, as in Qt: it is then
+      NewRowOperationFlag.OtherOperation.
+    """
+    #  bool QQmlAbstractColumnModel::validateNewRow(QLatin1StringView
+    #      functionName, const QVariant &row, NewRowOperationFlag operation)
+    #      const
+    ritual = (
+        'ritual_ZNK23QQmlAbstractColumnModel14validateNewRowE13QLatin1Strin'
+        'gRK8QVariantNS_19NewRowOperationFlagE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK23QQmlAbstractColumnModel14validateNewRowE13QLatin'
+          '1StringRK8QVariantNS_19NewRowOperationFlagE')
+    return self.uglySide.call(
+        ritual,
+        self._valueOf(functionName), self._valueOf(row), operation.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,6 +1416,25 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QQmlAbstractColumnModel::mColumnCount
     self.uglySide.call(
         'ritual_set_23QQmlAbstractColumnModel12mColumnCount', value,
+    )
+
+  @mColumnMetadata.SET
+  def _setMColumnMetadata(self, value: QList[ColumnMetadata]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlAbstractColumnModel::ColumnMetadata>
+    QQmlAbstractColumnModel::mColumnMetadata'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlAbstractColumnModel.ColumnMetadata](value)
+    if not isinstance(value, QList[QQmlAbstractColumnModel.ColumnMetadata]):
+      raise TypeException(
+          'mColumnMetadata', value, QList[QQmlAbstractColumnModel.ColumnMetadata])
+    #  writes the data member QList<ColumnMetadata>
+    #      QQmlAbstractColumnModel::mColumnMetadata
+    self.uglySide.call(
+        'ritual_set_23QQmlAbstractColumnModel15mColumnMetadata',
+        self._valueOf(value),
     )
 
   @mRoleNames.SET
@@ -897,131 +1706,6 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
         "'QQmlListProperty<QQmlTableModelColumn> "
         "QQmlAbstractColumnModel::columns()': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def columns_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlAbstractColumnModel::columns_append(
-    QQmlListProperty<QQmlTableModelColumn> *property, QQmlTableModelColumn
-    *value)': names 'QQmlListProperty<QQmlTableModelColumn>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.columns_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlAbstractColumnModel::columns_append(QQmlListProperty<QQmlTableM"
-        "odelColumn> *property, QQmlTableModelColumn *value)': names "
-        "'QQmlListProperty<QQmlTableModelColumn>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def columns_at(*__, **_) -> Never:
-    """
-    Qt's 'QQmlTableModelColumn *QQmlAbstractColumnModel::columns_at(
-    QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index)':
-    names 'QQmlListProperty<QQmlTableModelColumn>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.columns_at' has no cute function yet. "
-        "Qt's 'QQmlTableModelColumn "
-        "*QQmlAbstractColumnModel::columns_at(QQmlListProperty<QQmlTableMode"
-        "lColumn> *property, qsizetype index)': names "
-        "'QQmlListProperty<QQmlTableModelColumn>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def columns_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlAbstractColumnModel::columns_clear(
-    QQmlListProperty<QQmlTableModelColumn> *property)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.columns_clear' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlAbstractColumnModel::columns_clear(QQmlListProperty<QQmlTableMo"
-        "delColumn> *property)': names "
-        "'QQmlListProperty<QQmlTableModelColumn>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def columns_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQmlAbstractColumnModel::columns_count(
-    QQmlListProperty<QQmlTableModelColumn> *property)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.columns_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQmlAbstractColumnModel::columns_count(QQmlListProperty<QQmlTableMo"
-        "delColumn> *property)': names "
-        "'QQmlListProperty<QQmlTableModelColumn>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def columns_removeLast(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlAbstractColumnModel::columns_removeLast(
-    QQmlListProperty<QQmlTableModelColumn> *property)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.columns_removeLast' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlAbstractColumnModel::columns_removeLast(QQmlListProperty<QQmlTa"
-        "bleModelColumn> *property)': names "
-        "'QQmlListProperty<QQmlTableModelColumn>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def columns_replace(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlAbstractColumnModel::columns_replace(
-    QQmlListProperty<QQmlTableModelColumn> *property, qsizetype index,
-    QQmlTableModelColumn *value)': names
-    'QQmlListProperty<QQmlTableModelColumn>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.columns_replace' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlAbstractColumnModel::columns_replace(QQmlListProperty<QQmlTable"
-        "ModelColumn> *property, qsizetype index, QQmlTableModelColumn "
-        "*value)': names 'QQmlListProperty<QQmlTableModelColumn>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def fetchColumnRoleData(*__, **_) -> Never:
-    """
-    Qt's 'ColumnRoleMetadata
-    QQmlAbstractColumnModel::fetchColumnRoleData(const QString &roleNameKey,
-    QQmlTableModelColumn *tableModelColumn, int columnIndex) const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.fetchColumnRoleData' has no cute function "
-        "yet. Qt's 'ColumnRoleMetadata "
-        "QQmlAbstractColumnModel::fetchColumnRoleData(const QString "
-        "&roleNameKey, QQmlTableModelColumn *tableModelColumn, int "
-        "columnIndex) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def validateNewRow(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlAbstractColumnModel::validateNewRow(QLatin1StringView
-    functionName, const QVariant &row, NewRowOperationFlag operation) const':
-    names the enum 'QQmlAbstractColumnModel::NewRowOperationFlag', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractColumnModel.validateNewRow' has no cute function yet. "
-        "Qt's 'bool "
-        "QQmlAbstractColumnModel::validateNewRow(QLatin1StringView "
-        "functionName, const QVariant &row, NewRowOperationFlag operation) "
-        "const': names the enum "
-        "'QQmlAbstractColumnModel::NewRowOperationFlag', whose class cannot "
-        "be named here.")
 
   @staticmethod
   def validateRowsArgument(*__, **_) -> Never:

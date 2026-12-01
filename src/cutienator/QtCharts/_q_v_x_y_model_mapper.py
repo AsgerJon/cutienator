@@ -134,6 +134,12 @@ class QVXYModelMapper(QXYModelMapper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVXYModelMapper'
+  #  The signals Qt declares in QVXYModelMapper, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'seriesReplaced', 'modelReplaced', 'xColumnChanged', 'yColumnChanged',
+      'firstRowChanged', 'rowCountChanged',
+  )
 
   #  A C++ QVXYModelMapper Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

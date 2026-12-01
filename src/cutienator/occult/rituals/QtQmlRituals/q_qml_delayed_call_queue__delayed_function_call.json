@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qqmldelayedcallqueue_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1Ev": ["address"],
+    "ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1EN3QV415PersistentValueE": [
+      "address", "address"
+    ],
+    "ritual_ZNK20QQmlDelayedCallQueue19DelayedFunctionCall7executeEPN3QV415ExecutionEngineE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue19DelayedFunctionCall10m_function": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall10m_function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue19DelayedFunctionCall6m_args": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall6m_args": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue19DelayedFunctionCall9m_guarded": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall9m_guarded": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

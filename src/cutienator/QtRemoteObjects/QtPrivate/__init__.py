@@ -41,6 +41,13 @@ else:
   }
   #  The namespaces right inside this one, each a package.
   __space_packages__ = ()
+  #  The same namespace in the other parts that write in it.
+  __also_in__ = (
+      '...QtConcurrent.QtPrivate',
+      '...QtCore.QtPrivate',
+      '...QtMultimedia.QtPrivate',
+      '...QtQuick.QtPrivate',
+  )
 
 
   def __getattr__(name: str) -> Any:
@@ -58,14 +65,19 @@ else:
     """
     if name in __space_packages__:
       value = importlib.import_module('.%s' % name, __name__)
-    else:
-      try:
-        fileName = __class_files__[name]
-      except KeyError:
-        infoSpec = """module '%s' has no attribute '%s'"""
-        raise AttributeError(infoSpec % (__name__, name)) from None
-      module = importlib.import_module('..%s' % fileName, __name__)
+    elif name in __class_files__:
+      module = importlib.import_module('..%s' % __class_files__[name], __name__)
       value = getattr(module, name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name))
     globals()[name] = value
     return value
 

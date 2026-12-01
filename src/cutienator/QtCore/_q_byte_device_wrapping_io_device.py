@@ -13,6 +13,7 @@ QByteDeviceWrappingIoDevice binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -43,11 +44,11 @@ class QByteDeviceWrappingIoDevice(QIODevice):
   -----------
 
   Every function of Qt's QByteDeviceWrappingIoDevice that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'isSequential',
-  'atEnd', 'reset', 'size', 'writeData'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QByteDeviceWrappingIoDevice that Python can read are
-  attributes, 1 in all: 'byteDevice'; see the section 'NAMESPACE'.
+  that Python can call so far, 7 names in all: 'metaObject', 'isSequential',
+  'atEnd', 'reset', 'size', 'readData', 'writeData'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QByteDeviceWrappingIoDevice that Python can read
+  are attributes, 1 in all: 'byteDevice'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +59,6 @@ class QByteDeviceWrappingIoDevice(QIODevice):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QByteDeviceWrappingIoDevice::~QByteDeviceWrappingIoDevice()': the
     destructor: Python never removes a C++ QByteDeviceWrappingIoDevice.
-  - Qt's 'qint64 QByteDeviceWrappingIoDevice::readData(char *data, qint64
-    maxSize)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -281,6 +279,36 @@ class QByteDeviceWrappingIoDevice(QIODevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN27QByteDeviceWrappingIoDevice5resetEv'
     return self.uglySide.call(ritual)
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QByteDeviceWrappingIoDevice::readData(char *data,
+    qint64 maxSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytedevicewrappingiodevice.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QByteDeviceWrappingIoDevice::readData(char *data, qint64
+    #      maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN27QByteDeviceWrappingIoDevice8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN27QByteDeviceWrappingIoDevice8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

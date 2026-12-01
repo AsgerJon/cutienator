@@ -51,7 +51,7 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
   What has no ritual
   ------------------
 
-  133 of the 138 functions Qt declares: 74 leans on 'QV4; 59 Qt's library has
+  133 of the 138 functions Qt declares: 75 leans on 'QV4; 58 Qt's library has
   no name for it, and its code in Qt's source does not compile apart from its
   file.
 

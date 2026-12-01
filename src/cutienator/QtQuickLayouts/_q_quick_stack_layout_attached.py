@@ -141,6 +141,9 @@ class QQuickStackLayoutAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStackLayoutAttached'
+  #  The signals Qt declares in QQuickStackLayoutAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('indexChanged', 'isCurrentItemChanged', 'layoutChanged')
 
   #  What C++ makes a QQuickStackLayoutAttached of, unasked, where a
   #  QQuickStackLayoutAttached is taken: the one argument of each constructor

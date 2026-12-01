@@ -165,11 +165,28 @@ class ProbeExpert(RitualExpert):
   #  Class Variables
   #  The most rounds 'settle' compiles the ritual file in.
   __settle_rounds__ = 20
+  #  The folder of the ritual files the package ships, one folder
+  #  '<Part>Rituals' for each part, or None; see 'setShippedFolder'.
+  __shipped_folder__ = None  # type: Optional[str]
+  #  The most times a compile as the summon makes it is made again with
+  #  more switches of Qt on; see '_probeAsSummoned'.
+  __feature_rounds__ = 8
+  #  What the compiler says where a switch of Qt is asked that the list
+  #  of switches does not name, and the switch asked.
+  __no_switch__ = 'division by zero in preprocessor expression'
+  __switch_asked__ = re.compile(r'QT_CONFIG\(\s*(\w+)\s*\)')
 
   #  Private Variables
   #  The rituals of ours 'settle' took out, with the reason: they stand
   #  for no function of the header by themselves.
   __unwritten_extras__ = None  # type: Optional[List[Tuple[str, str]]]
+  #  Whether the class is probed as the summon compiles it; see
+  #  'probeAsSummoned'.
+  __as_summoned__ = False
+  #  The switches of Qt turned on for those compiles.
+  __switches_on__ = ()  # type: Tuple[str, ...]
+  #  Whether probing as the summon compiles was tried already.
+  __summoned_tried__ = False
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,6 +339,27 @@ class ProbeExpert(RitualExpert):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def findRefusalReason(plan: Record, said: str) -> str:
+    """
+    Gives the reason a ritual the compiler refuses is left out, with
+    what the compiler said. A constructor the compiler would write
+    itself, which it calls deleted, as the plain constructor of a class
+    whose base has none, is no function at all: it is 'forbidden', as
+    what Qt declares '= delete', and nothing stands in for it in
+    Python.
+    """
+    flat = ' '.join(said.split())
+    if plan.get('madeByCompiler') and plan.get('kind') == 'constructor':
+      deleted = ('call to deleted', 'call to implicitly-deleted')
+      if flat.startswith(deleted):
+        infoSpec = """forbidden: C++ deletes the constructor the compiler
+        would write itself: %s"""
+        return ' '.join((infoSpec % flat).split())
+    infoSpec = """the compiler refuses its ritual as it would be written
+    here: %s"""
+    return ' '.join((infoSpec % flat).split())
+
   def settle(
       self,
       written: List[Record],
@@ -343,6 +381,15 @@ class ProbeExpert(RitualExpert):
     for _ in range(self.__settle_rounds__):
       text = generator.getRitualTextOf(written, unwritten)
       refused = self.probeText(text)[0]
+      if refused and not self.__as_summoned__ and self.probeAsSummoned():
+        #  The class's ritual file is shipped: what the summon makes of
+        #  it decides, where it refuses less than the compile from the
+        #  header of every part.
+        summoned = self.probeText(text)[0]
+        if len(summoned) < len(refused):
+          refused = summoned
+        else:
+          self.__as_summoned__ = False
       if not refused:
         return
       lines = text.split('\n')
@@ -351,12 +398,10 @@ class ProbeExpert(RitualExpert):
         owner = RitualFileExpert.findRitualAt(lines, lineNumber)
         if not owner or owner in dropped:
           continue
-        infoSpec = """the compiler refuses its ritual as it would be
-        written here: %s"""
-        reason = ' '.join((infoSpec % said).split())
         for plan in [*written]:
           if plan.get('ritualName') != owner:
             continue
+          reason = self.findRefusalReason(plan, said)
           written.remove(plan)
           if CopyExpert.isOursOnly(plan['kind']):
             self.__unwritten_extras__.append((plan['function'], reason))
@@ -513,6 +558,130 @@ class ProbeExpert(RitualExpert):
     said = ' '.join(done.stderr.split())
     return said, self.findBlamedLines(done.stderr, '%s.h' % stem)
 
+  @classmethod
+  def setShippedFolder(cls, folder: Optional[str]) -> None:
+    """
+    Sets the folder of the ritual files the package ships, as
+    'src/cutienator/occult/rituals', or None. A class whose ritual file
+    is shipped there, and which the compile from the header of every
+    part refuses, is probed as the summon compiles it; see
+    'probeAsSummoned'.
+    """
+    if folder is not None and not os.path.isdir(folder):
+      raise FileNotFoundError(folder)
+    cls.__shipped_folder__ = folder
+
+  @classmethod
+  def getShippedFolder(cls) -> Optional[str]:
+    """Gives the folder of 'setShippedFolder', or None."""
+    return cls.__shipped_folder__
+
+  def findShippedHead(self) -> Optional[str]:
+    """
+    Gives the lines at the head of the class's shipped ritual file that
+    pull files in, up to its first line of code, with each '#if' left
+    open there closed: what the summon reads before the rituals, hand
+    edits included. None where no ritual file of the class is shipped.
+    """
+    folder = self.getShippedFolder()
+    if folder is None:
+      return None
+    generator = self.getGenerator()
+    path = os.path.join(folder, '%sRituals' % generator.getPartName(),
+                        '%s.cpp' % generator.getFileStem())
+    if not os.path.isfile(path):
+      return None
+    kept, depth, going = [], 0, False  # type: List[str], int, bool
+    with open(path) as file:
+      for line in file.read().split('\n'):
+        stripped = line.strip()
+        if going:
+          #  A line of the preprocessor going on from the line before.
+          kept.append(line)
+          going = stripped.endswith('\\')
+          continue
+        if not stripped or stripped.startswith('//'):
+          continue
+        if not stripped.startswith('#'):
+          break
+        going = stripped.endswith('\\')
+        word = stripped[1:].strip()
+        if word.startswith('if'):
+          depth += 1
+        elif word.startswith('endif'):
+          depth -= 1
+        pulled = re.match(r'include\s*(<[^>]+>)', word)
+        if pulled and not going:
+          #  A header the header folder made from Qt's source may not
+          #  hold, as 'QtTools/qttools-config.h', which a Qt installs:
+          #  pulled in where it is there.
+          kept.extend((
+              '#if __has_include(%s)' % pulled.group(1), line, '#endif'))
+          continue
+        kept.append(line)
+    kept.extend(['#endif'] * depth)
+    return '\n'.join(kept) + '\n'
+
+  def isAsSummoned(self) -> bool:
+    """Says whether the class is probed as the summon compiles it."""
+    return self.__as_summoned__
+
+  def probeAsSummoned(self) -> bool:
+    """
+    Turns to probing the class as the summon compiles its shipped
+    ritual file, where one is shipped: without the precompiled header
+    of every part, the part's own folders first, then the part's own
+    header, then the head of the shipped file; see '_probeAsSummoned'.
+    The header of every part may refuse what one part alone does not:
+    the 'QStyle' of QtWidgets against the 'using namespace QQC2' of
+    QtQuickNativeStyle, or a 'private/qabstractanimation_p.h' of
+    Qt3DAnimation found before that of QtCore. Gives whether it turned:
+    False where no ritual file is shipped, or it was tried already.
+    """
+    if self.__summoned_tried__ or self.findShippedHead() is None:
+      return False
+    self.__summoned_tried__ = True
+    self.__as_summoned__ = True
+    return True
+
+  def _getSummonedCommand(self, preludeFile: str) -> Tuple[str, ...]:
+    """Gives the start of the 'clang++' command of a compile as the
+    summon makes it; see 'probeAsSummoned'."""
+    partName = self.getGenerator().getPartName()
+    headers = HeaderReader.getQtHeaderFolder()
+    own = os.path.join(headers, partName)
+    inner = os.path.join(own, HeaderReader.getQtVersion(), partName)
+    first = ['-include', 'QtCore/QtCore']
+    if os.path.isfile(os.path.join(own, partName)):
+      first.extend(['-include', '%s/%s' % (partName, partName)])
+    command = [*self._getProbeCommand(partName)]
+    command[1:1] = [
+        '-I%s' % folder for folder in (
+            own, os.path.dirname(inner), inner,
+            os.path.join(inner, 'private'))]
+    command.extend('-DQT_FEATURE_%s=1' % one for one in self.__switches_on__)
+    return (*command, *first, '-include', preludeFile)
+
+  def _findSwitchesAsked(self, said: str) -> List[str]:
+    """
+    Gives the switches of Qt a refused compile asked that the list of
+    switches of the header folder does not name: the compiler says
+    'division by zero' for each, and shows the line asking it. The
+    header folder made from Qt's source has no list of the switches of
+    a part Qt was not built with here, as QtNfc's 'neard': the class
+    is probed with them on, as the summon compiles it where Qt has it.
+    """
+    found = []  # type: List[str]
+    lines = said.split('\n')
+    for index, line in enumerate(lines):
+      if self.__no_switch__ not in line:
+        continue
+      for shown in lines[index + 1:index + 3]:
+        for name in self.__switch_asked__.findall(shown):
+          if name not in found and name not in self.__switches_on__:
+            found.append(name)
+    return found
+
   def probeText(
       self,
       text: str,
@@ -537,15 +706,32 @@ class ProbeExpert(RitualExpert):
       compiledFile = os.path.join(folder, 'probe.ll')
       with open(probeFile, 'w') as file:
         file.write(text)
-      command = (
-          *self._getProbeCommand(self._getProbePart()), '-S', '-emit-llvm',
-          '-include-pch', self.getProbeHeader(), probeFile,
-          '-o', compiledFile,
-      )
-      with Machine.handOver(command) as words:
-        done = subprocess.run(
-            words, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            universal_newlines=True)
+      if self.__as_summoned__:
+        preludeFile = os.path.join(folder, 'prelude.h')
+        with open(preludeFile, 'w') as file:
+          file.write(self.findShippedHead())
+        for _ in range(self.__feature_rounds__):
+          command = (
+              *self._getSummonedCommand(preludeFile), '-S', '-emit-llvm',
+              probeFile, '-o', compiledFile)
+          with Machine.handOver(command) as words:
+            done = subprocess.run(
+                words, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                universal_newlines=True)
+          asked = self._findSwitchesAsked(done.stderr)
+          if not done.returncode or not asked:
+            break
+          self.__switches_on__ = (*self.__switches_on__, *asked)
+      else:
+        command = (
+            *self._getProbeCommand(self._getProbePart()), '-S',
+            '-emit-llvm', '-include-pch', self.getProbeHeader(), probeFile,
+            '-o', compiledFile,
+        )
+        with Machine.handOver(command) as words:
+          done = subprocess.run(
+              words, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+              universal_newlines=True)
       if done.returncode:
         #  Each thing the compiler refuses, with the first line of the
         #  file it names for it: the line of the error itself, or,

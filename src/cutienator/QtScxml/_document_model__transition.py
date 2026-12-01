@@ -47,9 +47,16 @@ class Transition(DocumentModel.StateOrTransition):
   Every function of Qt's DocumentModel::Transition that has a ritual and that
   Python can call so far, 2 names in all: 'asTransition', 'accept'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  DocumentModel::Transition that Python can read are attributes, 5 in all:
-  'events', 'targets', 'instructionsOnTransition', 'type', 'targetStates';
-  see the section 'NAMESPACE'.
+  DocumentModel::Transition that Python can read are attributes, 4 in all:
+  'events', 'targets', 'type', 'targetStates'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member InstructionSequence
+    DocumentModel::Transition::instructionsOnTransition': a list of
+    'DocumentModel::Instruction', whose class has no rituals of that list, so
+    its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -113,7 +120,6 @@ class Transition(DocumentModel.StateOrTransition):
   #  be changed has no function writing it, and writing it is refused.
   events = Field()
   targets = Field()
-  instructionsOnTransition = Field()
   type = Field()
   targetStates = Field()
 
@@ -150,22 +156,6 @@ class Transition(DocumentModel.StateOrTransition):
         'ritual_get_13DocumentModel10Transition7targets',
     )
     return QStringList._cuteInside(address, self)
-
-  @instructionsOnTransition.GET
-  def _getInstructionsOnTransition(self) -> QList[DocumentModel.Instruction]:
-    """
-    Reads Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Transition::instructionsOnTransition' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this DocumentModel::Transition. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member InstructionSequence
-    #      DocumentModel::Transition::instructionsOnTransition
-    address = self.uglySide.call(
-        'ritual_get_13DocumentModel10Transition24instructionsOnTransition',
-    )
-    return QList[DocumentModel.Instruction]._cuteInside(address, self)
 
   @type.GET
   def _getType(self) -> Type:
@@ -226,28 +216,6 @@ class Transition(DocumentModel.StateOrTransition):
     #  writes the data member QStringList DocumentModel::Transition::targets
     self.uglySide.call(
         'ritual_set_13DocumentModel10Transition7targets',
-        self._valueOf(value),
-    )
-
-  @instructionsOnTransition.SET
-  def _setInstructionsOnTransition(
-      self,
-      value: QList[DocumentModel.Instruction],
-  ) -> None:
-    """
-    Writes Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Transition::instructionsOnTransition'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[DocumentModel.Instruction](value)
-    if not isinstance(value, QList[DocumentModel.Instruction]):
-      raise TypeException(
-          'instructionsOnTransition', value, QList[DocumentModel.Instruction])
-    #  writes the data member InstructionSequence
-    #      DocumentModel::Transition::instructionsOnTransition
-    self.uglySide.call(
-        'ritual_set_13DocumentModel10Transition24instructionsOnTransition',
         self._valueOf(value),
     )
 

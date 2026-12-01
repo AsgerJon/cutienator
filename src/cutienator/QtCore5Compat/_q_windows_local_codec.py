@@ -16,11 +16,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from typing import Optional
+
+  from ..QtCore import QByteArray, QChar
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWindowsLocalCodec(QTextCodec):
@@ -35,20 +47,14 @@ class QWindowsLocalCodec(QTextCodec):
   -----------
 
   Every function of Qt's QWindowsLocalCodec that has a ritual and that Python
-  can call so far, 2 names in all: 'name', 'mibEnum'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 4 names in all: 'convertToUnicode', 'convertFromUnicode',
+  'name', 'mibEnum'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QWindowsLocalCodec::~QWindowsLocalCodec()': the destructor: Python
     never removes a C++ QWindowsLocalCodec.
-  - Qt's 'QString QWindowsLocalCodec::convertToUnicode(const char *a0, int
-    a1, ConverterState *a2) const': names 'QTextCodec::ConverterState', which
-    has no cute class yet.
-  - Qt's 'QByteArray QWindowsLocalCodec::convertFromUnicode(const QChar *a0,
-    int a1, ConverterState *a2) const': names 'QTextCodec::ConverterState',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -91,6 +97,93 @@ class QWindowsLocalCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(bytes, int)
+  @overload(bytes, NoneType)
+  def convertToUnicode(self, chars: bytes, state: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QWindowsLocalCodec::convertToUnicode(const char *a0,
+    int a1, ConverterState *a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowslocalcodec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QWindowsLocalCodec::convertToUnicode(const char *a0, int a1,
+    #      ConverterState *a2) const
+    return self.uglySide.call(
+        'ritual_ZNK18QWindowsLocalCodec16convertToUnicodeEPKciPN20QStringCo'
+        'nverterBase5StateE',
+        chars, len(chars), state,
+    )
+
+  @overload(QChar, int, int)
+  @overload(QChar, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def convertFromUnicode(
+      self,
+      ch: Optional[QChar],
+      uclen: int,
+      state: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QWindowsLocalCodec::convertFromUnicode(const QChar
+    *a0, int a1, ConverterState *a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowslocalcodec.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    ch : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uclen : int
+      Passed on as it is.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QWindowsLocalCodec::convertFromUnicode(const QChar *a0, int
+    #      a1, ConverterState *a2) const
+    ritual = (
+        'ritual_ZNK18QWindowsLocalCodec18convertFromUnicodeEPK5QChariPN20QS'
+        'tringConverterBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QWindowsLocalCodec18convertFromUnicodeEPK5QChari'
+          'PN20QStringConverterBase5StateE')
+    address = self.uglySide.call(ritual, self._addressOf(ch), uclen, state)
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def name(self) -> QByteArray:
     """

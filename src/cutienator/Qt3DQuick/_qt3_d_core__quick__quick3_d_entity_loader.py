@@ -169,6 +169,12 @@ class Quick3DEntityLoader(Qt3DCore.QEntity):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::Quick::Quick3DEntityLoader'
+  #  The signals Qt declares in Qt3DCore::Quick::Quick3DEntityLoader, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'entityChanged', 'sourceChanged', 'sourceComponentChanged',
+      'statusChanged',
+  )
 
   #  A C++ Qt3DCore::Quick::Quick3DEntityLoader Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

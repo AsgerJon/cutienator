@@ -54,8 +54,8 @@ class QInputDevicePrivate(QObjectPrivate):
   'unregisterDevice', 'isRegistered', 'fromId',
   'setAvailableVirtualGeometry', 'setCapabilities', 'get'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QInputDevicePrivate that Python can read are attributes, 8 in all: 'name',
-  'seatName', 'busId', 'availableVirtualGeometry', 'systemId',
+  QInputDevicePrivate that Python can read are attributes, 9 in all: 'name',
+  'seatName', 'busId', 'availableVirtualGeometry', 'qqExtra', 'systemId',
   'capabilities', 'deviceType', 'pointingDeviceType'; see the section
   'NAMESPACE'.
 
@@ -69,8 +69,8 @@ class QInputDevicePrivate(QObjectPrivate):
   - Qt's 'const QInputDevicePrivate *QInputDevicePrivate::get(const
     QInputDevice *q)': takes in Python what 'QInputDevicePrivate
     *QInputDevicePrivate::get(QInputDevice *q)' takes.
-  - Qt's 'reads the data member void * QInputDevicePrivate::qqExtra': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QInputDevicePrivate::qqExtra': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -242,6 +242,7 @@ class QInputDevicePrivate(QObjectPrivate):
   seatName = Field()
   busId = Field()
   availableVirtualGeometry = Field()
+  qqExtra = Field()
   systemId = Field()
   capabilities = Field()
   deviceType = Field()
@@ -292,6 +293,14 @@ class QInputDevicePrivate(QObjectPrivate):
     )
     from ..QtCore import QRect
     return QRect._cuteInside(address, self)
+
+  @qqExtra.GET
+  def _getQqExtra(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QInputDevicePrivate::qqExtra'.
+    """
+    #  reads the data member void * QInputDevicePrivate::qqExtra
+    return self.uglySide.call('ritual_get_19QInputDevicePrivate7qqExtra')
 
   @systemId.GET
   def _getSystemId(self) -> int:

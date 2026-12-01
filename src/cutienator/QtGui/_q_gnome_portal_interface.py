@@ -12,6 +12,7 @@ QGnomePortalInterface binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -56,8 +57,8 @@ class QGnomePortalInterface(QObject):
   'colorSchemeChanged', 'contrastChanged', 'motionChanged',
   'themeNameChanged', 'dbusSettingChanged'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QGnomePortalInterface that
-  Python can read are attributes, 1 in all: 'm_version'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 4 in all: 'm_version', 'm_colorScheme',
+  'm_contrast', 'm_motion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +69,15 @@ class QGnomePortalInterface(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGnomePortalInterface::~QGnomePortalInterface()': the destructor:
     Python never removes a C++ QGnomePortalInterface.
+  - Qt's 'writes the data member std::optional<Qt::ColorScheme>
+    QGnomePortalInterface::m_colorScheme': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member std::optional<Qt::ContrastPreference>
+    QGnomePortalInterface::m_contrast': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member std::optional<Qt::MotionPreference>
+    QGnomePortalInterface::m_motion': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -144,6 +154,12 @@ class QGnomePortalInterface(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGnomePortalInterface'
+  #  The signals Qt declares in QGnomePortalInterface, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'colorSchemeChanged', 'contrastChanged', 'motionChanged',
+      'themeNameChanged',
+  )
 
   #  What C++ makes a QGnomePortalInterface of, unasked, where a
   #  QGnomePortalInterface is taken: the one argument of each constructor Qt
@@ -167,6 +183,9 @@ class QGnomePortalInterface(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_version = Field()
+  m_colorScheme = Field()
+  m_contrast = Field()
+  m_motion = Field()
 
   #  Virtual Variables
 
@@ -181,6 +200,54 @@ class QGnomePortalInterface(QObject):
     """
     #  reads the data member uint QGnomePortalInterface::m_version
     return self.uglySide.call('ritual_get_21QGnomePortalInterface9m_version')
+
+  @m_colorScheme.GET
+  def _getM_colorScheme(self) -> Optional[Qt.ColorScheme]:
+    """
+    Reads Qt's data member 'std::optional<Qt::ColorScheme>
+    QGnomePortalInterface::m_colorScheme'.
+    """
+    #  reads the data member std::optional<Qt::ColorScheme>
+    #      QGnomePortalInterface::m_colorScheme
+    address = self.uglySide.call(
+        'ritual_get_21QGnomePortalInterface13m_colorScheme',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return Qt.ColorScheme(found)
+
+  @m_contrast.GET
+  def _getM_contrast(self) -> Optional[Qt.ContrastPreference]:
+    """
+    Reads Qt's data member 'std::optional<Qt::ContrastPreference>
+    QGnomePortalInterface::m_contrast'.
+    """
+    #  reads the data member std::optional<Qt::ContrastPreference>
+    #      QGnomePortalInterface::m_contrast
+    address = self.uglySide.call(
+        'ritual_get_21QGnomePortalInterface10m_contrast',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return Qt.ContrastPreference(found)
+
+  @m_motion.GET
+  def _getM_motion(self) -> Optional[Qt.MotionPreference]:
+    """
+    Reads Qt's data member 'std::optional<Qt::MotionPreference>
+    QGnomePortalInterface::m_motion'.
+    """
+    #  reads the data member std::optional<Qt::MotionPreference>
+    #      QGnomePortalInterface::m_motion
+    address = self.uglySide.call(
+        'ritual_get_21QGnomePortalInterface8m_motion',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return Qt.MotionPreference(found)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

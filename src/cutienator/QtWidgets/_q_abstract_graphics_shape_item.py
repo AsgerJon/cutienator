@@ -43,9 +43,9 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   -----------
 
   Every function of Qt's QAbstractGraphicsShapeItem that has a ritual and
-  that Python can call so far, 6 names in all: 'pen', 'setPen', 'brush',
-  'setBrush', 'isObscuredBy', 'opaqueArea'. It can be made from Python, in 1
-  way; see '__init__'.
+  that Python can call so far, 7 names in all: 'pen', 'setPen', 'brush',
+  'setBrush', 'isObscuredBy', 'opaqueArea', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +55,10 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   - Qt's 'QAbstractGraphicsShapeItem::QAbstractGraphicsShapeItem(
     QAbstractGraphicsShapeItemPrivate &dd, QGraphicsItem *parent)': names
     'QAbstractGraphicsShapeItemPrivate', which has no cute class yet.
-  - Qt's 'QAbstractGraphicsShapeItemPrivate
-    *QAbstractGraphicsShapeItem::d_func()': gives
-    'QAbstractGraphicsShapeItemPrivate', which has no cute class yet.
   - Qt's 'const QAbstractGraphicsShapeItemPrivate
-    *QAbstractGraphicsShapeItem::d_func() const': gives
-    'QAbstractGraphicsShapeItemPrivate', which has no cute class yet.
+    *QAbstractGraphicsShapeItem::d_func() const': takes in Python what
+    'QAbstractGraphicsShapeItemPrivate *QAbstractGraphicsShapeItem::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -308,3 +306,25 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractGraphicsShapeItemPrivate
+    *QAbstractGraphicsShapeItem::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgraphicsshapeitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractGraphicsShapeItemPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QAbstractGraphicsShapeItemPrivate
+    #      *QAbstractGraphicsShapeItem::d_func()
+    return self._callAs(
+        'QAbstractGraphicsShapeItem',
+        'ritual_ZN26QAbstractGraphicsShapeItem6d_funcEv',
+    )

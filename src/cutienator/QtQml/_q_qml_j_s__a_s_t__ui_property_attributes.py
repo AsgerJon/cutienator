@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS
 
@@ -31,30 +31,29 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class UiPropertyAttributes(CuteMixin, metaclass=MetaCute):
+class UiPropertyAttributes(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::UiPropertyAttributes: a plain Python
   object standing in front of one C++ QQmlJS::AST::UiPropertyAttributes.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::UiPropertyAttributes is built on Qt's QQmlJS::AST::Node, and
+  has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::UiPropertyAttributes that has a ritual
-  and that Python can call so far, 15 names in all: 'defaultToken',
+  and that Python can call so far, 16 names in all: 'defaultToken',
   'isDefaultMember', 'requiredToken', 'isRequired', 'readonlyToken',
   'isReadonly', 'finalToken', 'isFinal', 'virtualToken', 'isVirtual',
-  'overrideToken', 'isOverride', 'propertyToken', 'firstSourceLocation',
-  'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQmlJS::AST::UiPropertyAttributes that Python can
-  read are attributes, 7 in all: 'm_defaultToken', 'm_readonlyToken',
-  'm_requiredToken', 'm_finalToken', 'm_virtualToken', 'm_overrideToken',
-  'm_propertyToken'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QQmlJS::AST::UiPropertyAttributes::accept0(BaseVisitor *a0)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  'overrideToken', 'isOverride', 'propertyToken', 'accept0',
+  'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiPropertyAttributes that Python can read are attributes, 7 in
+  all: 'm_defaultToken', 'm_readonlyToken', 'm_requiredToken',
+  'm_finalToken', 'm_virtualToken', 'm_overrideToken', 'm_propertyToken'; see
+  the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -73,8 +72,8 @@ class UiPropertyAttributes(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::UiPropertyAttributes.
   - Each name of Qt's QQmlJS::AST::UiPropertyAttributes that has no cute
-    function yet, 'accept0', 'compareLocationsByBegin', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'compareLocationsByBegin', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -680,17 +679,32 @@ class UiPropertyAttributes(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::UiPropertyAttributes::accept0(BaseVisitor *a0)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+    Calls Qt's 'void QQmlJS::AST::UiPropertyAttributes::accept0(BaseVisitor
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uipropertyattributes.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiPropertyAttributes.accept0' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlJS::AST::UiPropertyAttributes::accept0(BaseVisitor *a0)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")
+    #  void QQmlJS::AST::UiPropertyAttributes::accept0(BaseVisitor *a0)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST20UiPropertyAttributes7accept0EPNS0_11BaseVisi'
+        'torE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST20UiPropertyAttributes7accept0EPNS0_11Ba'
+          'seVisitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
 
   @staticmethod
   def compareLocationsByBegin(*__, **_) -> Never:

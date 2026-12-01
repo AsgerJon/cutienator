@@ -55,15 +55,25 @@ class MultiplyWrappedQObjectMap(QObject):
   - Qt's 'int QV4::MultiplyWrappedQObjectMap::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'ConstIterator QV4::MultiplyWrappedQObjectMap::begin() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::begin()': gives a type
-    Python has no way to take yet.
-  - Qt's 'ConstIterator QV4::MultiplyWrappedQObjectMap::end() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::end()': gives a type
-    Python has no way to take yet.
+    an iterator of C++, 'QV4::MultiplyWrappedQObjectMap::ConstIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
+  - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::begin()': gives an
+    iterator of C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'ConstIterator QV4::MultiplyWrappedQObjectMap::end() const': gives
+    an iterator of C++, 'QV4::MultiplyWrappedQObjectMap::ConstIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
+  - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::end()': gives an iterator
+    of C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::erase(Iterator it)': takes
-    a type Python has no way to hand over yet.
+    an iterator of C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
 
   What has no ritual
   ------------------
@@ -217,42 +227,66 @@ class MultiplyWrappedQObjectMap(QObject):
   def begin(*__, **_) -> Never:
     """
     - Qt's 'ConstIterator QV4::MultiplyWrappedQObjectMap::begin() const':
-      gives a type Python has no way to take yet.
-    - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::begin()': gives a type
-      Python has no way to take yet.
+      gives an iterator of C++,
+      'QV4::MultiplyWrappedQObjectMap::ConstIterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
+    - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::begin()': gives an
+      iterator of C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has
+      no cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.MultiplyWrappedQObjectMap.begin' has no cute function yet. "
         "Qt's 'ConstIterator QV4::MultiplyWrappedQObjectMap::begin() "
-        "const': gives a type Python has no way to take yet. Qt's 'Iterator "
-        "QV4::MultiplyWrappedQObjectMap::begin()': gives a type Python has "
-        "no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QV4::MultiplyWrappedQObjectMap::ConstIterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'. Qt's 'Iterator "
+        "QV4::MultiplyWrappedQObjectMap::begin()': gives an iterator of "
+        "C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def end(*__, **_) -> Never:
     """
     - Qt's 'ConstIterator QV4::MultiplyWrappedQObjectMap::end() const': gives
-      a type Python has no way to take yet.
-    - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::end()': gives a type
-      Python has no way to take yet.
+      an iterator of C++, 'QV4::MultiplyWrappedQObjectMap::ConstIterator',
+      which has no cute class: '__iter__' goes through the elements where the
+      class has 'at' and 'size'.
+    - Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::end()': gives an
+      iterator of C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has
+      no cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.MultiplyWrappedQObjectMap.end' has no cute function yet. Qt's "
         "'ConstIterator QV4::MultiplyWrappedQObjectMap::end() const': gives "
-        "a type Python has no way to take yet. Qt's 'Iterator "
-        "QV4::MultiplyWrappedQObjectMap::end()': gives a type Python has no "
-        "way to take yet.")
+        "an iterator of C++, "
+        "'QV4::MultiplyWrappedQObjectMap::ConstIterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'. Qt's 'Iterator "
+        "QV4::MultiplyWrappedQObjectMap::end()': gives an iterator of C++, "
+        "'QV4::MultiplyWrappedQObjectMap::Iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def erase(*__, **_) -> Never:
     """
     Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::erase(Iterator it)': takes
-    a type Python has no way to hand over yet.
+    an iterator of C++, 'QV4::MultiplyWrappedQObjectMap::Iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QV4.MultiplyWrappedQObjectMap.erase' has no cute function yet. "
         "Qt's 'Iterator QV4::MultiplyWrappedQObjectMap::erase(Iterator "
-        "it)': takes a type Python has no way to hand over yet.")
+        "it)': takes an iterator of C++, "
+        "'QV4::MultiplyWrappedQObjectMap::Iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def insert(*__, **_) -> Never:

@@ -1,0 +1,76 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQuick3DHelpers/6.12.0/QtQuick3DHelpers/private/planegeometry_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtQuick3DHelpers/6.12.0/QtQuick3DHelpers/private/qtquick3dhelpersglobal_p.h>
+#include <QtQuick3DHelpers/QtQuick3DHelpers>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick3DHelpers/6.12.0/QtQuick3DHelpers/private/planegeometry_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qbytearray.h>
+#include <QtGui/qvectornd.h>
+
+//  PlaneGeometry::GeometryData::GeometryData()
+extern "C" Q_DECL_EXPORT
+PlaneGeometry::GeometryData *ritual_ZN13PlaneGeometry12GeometryDataC1Ev() {
+  return new PlaneGeometry::GeometryData();
+}
+
+//  reads the data member QByteArray PlaneGeometry::GeometryData::vertexData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13PlaneGeometry12GeometryData10vertexData(
+    PlaneGeometry::GeometryData *self) {
+  return &self->vertexData;
+}
+
+//  writes the data member QByteArray PlaneGeometry::GeometryData::vertexData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry12GeometryData10vertexData(
+    PlaneGeometry::GeometryData *self,
+    const QByteArray *value) {
+  self->vertexData = *value;
+}
+
+//  reads the data member QByteArray PlaneGeometry::GeometryData::indexData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13PlaneGeometry12GeometryData9indexData(
+    PlaneGeometry::GeometryData *self) {
+  return &self->indexData;
+}
+
+//  writes the data member QByteArray PlaneGeometry::GeometryData::indexData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry12GeometryData9indexData(
+    PlaneGeometry::GeometryData *self,
+    const QByteArray *value) {
+  self->indexData = *value;
+}
+
+//  reads the data member QVector3D PlaneGeometry::GeometryData::boundsMin
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13PlaneGeometry12GeometryData9boundsMin(
+    PlaneGeometry::GeometryData *self) {
+  return &self->boundsMin;
+}
+
+//  writes the data member QVector3D PlaneGeometry::GeometryData::boundsMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry12GeometryData9boundsMin(
+    PlaneGeometry::GeometryData *self,
+    const QVector3D *value) {
+  self->boundsMin = *value;
+}
+
+//  reads the data member QVector3D PlaneGeometry::GeometryData::boundsMax
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13PlaneGeometry12GeometryData9boundsMax(
+    PlaneGeometry::GeometryData *self) {
+  return &self->boundsMax;
+}
+
+//  writes the data member QVector3D PlaneGeometry::GeometryData::boundsMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry12GeometryData9boundsMax(
+    PlaneGeometry::GeometryData *self,
+    const QVector3D *value) {
+  self->boundsMax = *value;
+}

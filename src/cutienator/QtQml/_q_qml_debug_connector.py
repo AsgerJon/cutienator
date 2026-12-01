@@ -544,8 +544,12 @@ class QQmlDebugConnector(QObject):
         'ritual_ZN18QQmlDebugConnector13removeServiceERK7QString', name,
     )
 
+  @overload()
   @overload(QHash[str, QVariant])
-  def open(self, configuration: QHash[str, QVariant]) -> bool:
+  def open(
+      self,
+      configuration: Optional[QHash[str, QVariant]] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QQmlDebugConnector::open(const QVariantHash
     &configuration)'.
@@ -555,12 +559,16 @@ class QQmlDebugConnector(QObject):
     Parameters
     ----------
 
-    configuration : QHash[str, QVariant]
+    configuration : Optional[QHash[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QHash[str,
+      QVariant]()' is then passed on.
     """
     #  bool QQmlDebugConnector::open(const QVariantHash &configuration)
+    if configuration is None:
+      from ..QtCore import QVariant
+      configuration = QHash[str, QVariant]()
     return self.uglySide.call(
         'ritual_ZN18QQmlDebugConnector4openERK5QHashI7QString8QVariantE',
         self._valueOf(configuration),

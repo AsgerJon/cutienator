@@ -7,7 +7,35 @@
 //  The compiler refused the generated file because Qt's header does not
 //  stand alone ('ReturnedValue' is declared by qv4staticvalue_p.h, which
 //  qv4object_p.h brings in before it); the header is included so.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
 #include <QtQml/6.12.0/QtQml/private/qv4vtable_p.h>
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  QV4::VTableBase::VTableBase()
+extern "C" Q_DECL_EXPORT
+QV4::VTableBase *ritual_ZN3QV410VTableBaseC1Ev() {
+  return new QV4::VTableBase();
+}
+
+//  QV4::VTableBase::VTableBase(const QV4::VTableBase &other)
+extern "C" Q_DECL_EXPORT
+QV4::VTableBase *ritual_ZN3QV410VTableBaseC1ERKS0_(
+    const QV4::VTableBase *other) {
+  return new QV4::VTableBase(*other);
+}
+
+//  QV4::VTableBase::~VTableBase()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV410VTableBaseD1Ev(QV4::VTableBase *self) {
+  delete self;
+}

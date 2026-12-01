@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -49,16 +50,17 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ExtrudedTextGeometry that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr', 'text',
+  Python can call so far, 24 names in all: 'metaObject', 'tr', 'text',
   'setText', 'font', 'setFont', 'depth', 'setDepth', 'scale', 'setScale',
   'asynchronous', 'setAsynchronous', 'status', 'doUpdateGeometry',
   'requestFinished', 'textChanged', 'fontChanged', 'depthChanged',
   'scaleChanged', 'asynchronousChanged', 'statusChanged',
-  'scheduleGeometryUpdate'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's ExtrudedTextGeometry that Python can
-  read are attributes, 8 in all: 'm_text', 'm_font', 'm_depth', 'm_scale',
-  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
-  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
+  'scheduleGeometryUpdate', 'updateGeometry', 'generateExtrudedTextGeometry'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's ExtrudedTextGeometry that Python can read are attributes, 8 in all:
+  'm_text', 'm_font', 'm_depth', 'm_scale', 'm_asynchronous', 'm_status',
+  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +71,6 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'ExtrudedTextGeometry::~ExtrudedTextGeometry()': the destructor:
     Python never removes a C++ ExtrudedTextGeometry.
-  - Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'ExtrudedTextGeometry::GeometryData', which has no
-    cute class yet.
-  - Qt's 'ExtrudedTextGeometry::GeometryData
-    ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString &text,
-    const QFont &font, float depth, float scale)': gives a type Python has no
-    way to take yet.
   - Qt's 'void ExtrudedTextGeometry::generateExtrudedTextGeometryAsync(
     QPromise<ExtrudedTextGeometry::GeometryData> &promise, const QString
     &text, const QFont &font, float depth, float scale)': names
@@ -102,9 +97,8 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ExtrudedTextGeometry that has no cute function yet,
-    'generateExtrudedTextGeometry', 'generateExtrudedTextGeometryAsync',
-    'updateGeometry', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'generateExtrudedTextGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside ExtrudedTextGeometry, each a class in here as
@@ -120,6 +114,315 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside ExtrudedTextGeometry, each a class in here
+  #  as in C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's ExtrudedTextGeometry::GeometryData: a plain Python
+    object standing in front of one C++ ExtrudedTextGeometry::GeometryData.
+
+    C++ hands a ExtrudedTextGeometry::GeometryData around as a copy, so every
+    C++ ExtrudedTextGeometry::GeometryData behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's ExtrudedTextGeometry::GeometryData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    ExtrudedTextGeometry::GeometryData that Python can read are attributes, 4
+    in all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'ExtrudedTextGeometry::GeometryData::~GeometryData()': the
+      destructor: Python removes its C++ ExtrudedTextGeometry::GeometryData
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ ExtrudedTextGeometry::GeometryData is created at the first use,
+      not by 'ExtrudedTextGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a ExtrudedTextGeometry::GeometryData back gives a
+      copy the ritual made for Python, in a new cute
+      ExtrudedTextGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'ExtrudedTextGeometry::GeometryData'
+
+    #  Qt's '~ExtrudedTextGeometry::GeometryData()'. Naming it makes this a
+    #  value class: Python owns every C++ ExtrudedTextGeometry::GeometryData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN20ExtrudedTextGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's ExtrudedTextGeometry::GeometryData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      ExtrudedTextGeometry::GeometryData::vertexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      ExtrudedTextGeometry::GeometryData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      ExtrudedTextGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_20ExtrudedTextGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      ExtrudedTextGeometry::GeometryData::indexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      ExtrudedTextGeometry::GeometryData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      ExtrudedTextGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_20ExtrudedTextGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      ExtrudedTextGeometry::GeometryData::boundsMin' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      ExtrudedTextGeometry::GeometryData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector3D
+      #      ExtrudedTextGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_20ExtrudedTextGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      ExtrudedTextGeometry::GeometryData::boundsMax' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      ExtrudedTextGeometry::GeometryData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector3D
+      #      ExtrudedTextGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_20ExtrudedTextGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      ExtrudedTextGeometry::GeometryData::vertexData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      ExtrudedTextGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_20ExtrudedTextGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      ExtrudedTextGeometry::GeometryData::indexData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      ExtrudedTextGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_20ExtrudedTextGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      ExtrudedTextGeometry::GeometryData::boundsMin'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      ExtrudedTextGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_20ExtrudedTextGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      ExtrudedTextGeometry::GeometryData::boundsMax'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      ExtrudedTextGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_20ExtrudedTextGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new ExtrudedTextGeometry::GeometryData made by Qt's copy
+      constructor: a C++ ExtrudedTextGeometry::GeometryData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return ExtrudedTextGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a ExtrudedTextGeometry::GeometryData whole."""
+      return ExtrudedTextGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'ExtrudedTextGeometry::GeometryData::GeometryData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/extrudedtextgeometry-geometrydata.html
+      """
+      #  ExtrudedTextGeometry::GeometryData::GeometryData()
+      self._noteCreation(
+          ExtrudedTextGeometry.GeometryData, lambda: Rituals.call(
+              'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: ExtrudedTextGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'ExtrudedTextGeometry::GeometryData::GeometryData(const
+      ExtrudedTextGeometry::GeometryData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/extrudedtextgeometry-geometrydata.html
+
+      Parameters
+      ----------
+
+      other : ExtrudedTextGeometry.GeometryData
+        Passed on as a value: Qt reads the C++
+        ExtrudedTextGeometry::GeometryData, which stays Python's own.
+      """
+      #  ExtrudedTextGeometry::GeometryData::GeometryData(const
+      #      ExtrudedTextGeometry::GeometryData &other)
+      self._noteCreation(
+          ExtrudedTextGeometry.GeometryData, lambda: Rituals.call(
+              'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +471,54 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(str, QFont, float, float)
+  def generateExtrudedTextGeometry(
+      text: str,
+      font: QFont,
+      depth: float,
+      scale: float,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'ExtrudedTextGeometry::GeometryData
+    ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString &text,
+    const QFont &font, float depth, float scale)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/extrudedtextgeometry.html
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    font : QFont
+      Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
+
+    depth : float
+      Passed on as it is.
+
+    scale : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute ExtrudedTextGeometry::GeometryData around the copy Qt gave
+      back. Python owns it.
+    """
+    #  ExtrudedTextGeometry::GeometryData
+    #      ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString
+    #      &text, const QFont &font, float depth, float scale)
+    address = Rituals.call(
+        'ritual_ZN20ExtrudedTextGeometry28generateExtrudedTextGeometryERK7Q'
+        'StringRK5QFontff',
+        text, CuteMixin._valueOf(font), depth, scale,
+    )
+    return ExtrudedTextGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +526,12 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ExtrudedTextGeometry'
+  #  The signals Qt declares in ExtrudedTextGeometry, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'fontChanged', 'depthChanged', 'scaleChanged',
+      'asynchronousChanged', 'statusChanged',
+  )
 
   #  A C++ ExtrudedTextGeometry Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -740,20 +1097,29 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20ExtrudedTextGeometry22scheduleGeometryUpdateEv',
     )
 
-  @staticmethod
-  def generateExtrudedTextGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'ExtrudedTextGeometry::GeometryData
-    ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString &text,
-    const QFont &font, float depth, float scale)': gives a type Python has no
-    way to take yet.
+    Calls Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/extrudedtextgeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++
+      ExtrudedTextGeometry::GeometryData, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'ExtrudedTextGeometry.generateExtrudedTextGeometry' has no cute "
-        "function yet. Qt's 'ExtrudedTextGeometry::GeometryData "
-        "ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString "
-        "&text, const QFont &font, float depth, float scale)': gives a type "
-        "Python has no way to take yet.")
+    #  void ExtrudedTextGeometry::updateGeometry(const GeometryData
+    #      &geometryData)
+    self.uglySide.call(
+        'ritual_ZN20ExtrudedTextGeometry14updateGeometryERKNS_12GeometryDat'
+        'aE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generateExtrudedTextGeometryAsync(*__, **_) -> Never:
@@ -772,16 +1138,3 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
         "const QFont &font, float depth, float scale)': names "
         "'QPromise<ExtrudedTextGeometry::GeometryData>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'ExtrudedTextGeometry::GeometryData', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'ExtrudedTextGeometry.updateGeometry' has no cute function yet. "
-        "Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'ExtrudedTextGeometry::GeometryData', which "
-        "has no cute class yet.")

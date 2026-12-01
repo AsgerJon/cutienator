@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QQuick3DObject, QQuick3DPropertyChangedTracker
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QMetaProperty, QUrl
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
@@ -56,7 +56,7 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
   -----------
 
   Every function of Qt's QQuick3DSkyMaterial that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr',
+  Python can call so far, 26 names in all: 'metaObject', 'tr',
   'radianceMapSize', 'fragmentShader', 'enableIBL', 'fragmentShaderCode',
   'iblSampleCount', 'iblRenderFrames', 'skyboxMode', 'setRadianceMapSize',
   'setFragmentShader', 'setFragmentShaderCode', 'setEnableIBL',
@@ -64,11 +64,12 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
   'radianceMapSizeChanged', 'fragmentShaderChanged',
   'fragmentShaderCodeChanged', 'enableIBLChanged', 'iblSampleCountChanged',
   'iblRenderFramesChanged', 'skyboxModeChanged', 'updateSpatialNode',
-  'markTrackedPropertyDirty'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQuick3DSkyMaterial that Python can
-  read are attributes, 8 in all: 'm_radianceMapSize', 'm_fragmentShader',
-  'm_dirtyFlag', 'm_enableIBL', 'm_iblSampleCount', 'm_iblRenderFrames',
-  'm_skyboxMode', 'm_fragmentShaderCode'; see the section 'NAMESPACE'.
+  'markTrackedPropertyDirty', 'markDirty'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuick3DSkyMaterial that
+  Python can read are attributes, 8 in all: 'm_radianceMapSize',
+  'm_fragmentShader', 'm_dirtyFlag', 'm_enableIBL', 'm_iblSampleCount',
+  'm_iblRenderFrames', 'm_skyboxMode', 'm_fragmentShaderCode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +78,6 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
     Qt's own inner workings.
   - Qt's 'int QQuick3DSkyMaterial::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuick3DSkyMaterial::markDirty(Dirty v)': names the enum
-    'QQuick3DSkyMaterial::Dirty', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -99,13 +98,19 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
   - Qt tells when it has removed the C++ QQuick3DSkyMaterial. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DSkyMaterial that has no cute function yet,
-    'markDirty', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DSkyMaterial, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class Dirty(CuteNum):
+    """
+    The enum 'QQuick3DSkyMaterial::Dirty' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    FragmentShader = Kee[int](1)
+    TrackedProperty = Kee[int](2)
 
   class SkyboxMode(CuteNum, scoped=True):
     """
@@ -173,6 +178,13 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSkyMaterial'
+  #  The signals Qt declares in QQuick3DSkyMaterial, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'radianceMapSizeChanged', 'fragmentShaderChanged',
+      'fragmentShaderCodeChanged', 'enableIBLChanged',
+      'iblSampleCountChanged', 'iblRenderFramesChanged', 'skyboxModeChanged',
+  )
 
   #  Qt's QQuick3DSkyMaterial is built on more than one class. The part of a
   #  C++ QQuick3DSkyMaterial that belongs to a class after the first begins
@@ -897,13 +909,20 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
           'E')
     self.uglySide.call(ritual, self._valueOf(property), hint.value)
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(Dirty)
+  def markDirty(self, v: Dirty) -> None:
     """
-    Qt's 'void QQuick3DSkyMaterial::markDirty(Dirty v)': names the enum
-    'QQuick3DSkyMaterial::Dirty', whose class cannot be named here.
+    Calls Qt's 'void QQuick3DSkyMaterial::markDirty(Dirty v)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dskymaterial.html#markDirty
+
+    Parameters
+    ----------
+
+    v : Dirty
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DSkyMaterial.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DSkyMaterial::markDirty(Dirty v)': names the enum "
-        "'QQuick3DSkyMaterial::Dirty', whose class cannot be named here.")
+    #  void QQuick3DSkyMaterial::markDirty(Dirty v)
+    self.uglySide.call(
+        'ritual_ZN19QQuick3DSkyMaterial9markDirtyENS_5DirtyE', v.value,
+    )

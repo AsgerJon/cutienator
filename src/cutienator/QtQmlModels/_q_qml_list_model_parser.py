@@ -204,26 +204,26 @@ class QQmlListModelParser(QQmlCustomParser):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QQmlListModelParser::QQmlListModelParser()': leans on
-      'ListLayout::getRoleOrCreate(QString const&,
-      ListLayout::Role::DataType)', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+      'ListLayout::getRoleOrCreate(QString const&, QVariant const&)', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     - Qt's 'QQmlListModelParser::QQmlListModelParser(const
       QQmlListModelParser &other)': leans on
-      'ListLayout::getRoleOrCreate(QString const&,
-      ListLayout::Role::DataType)', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+      'ListLayout::getRoleOrCreate(QString const&, QVariant const&)', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     """
     raise NotImplementedError(
         "'QQmlListModelParser.__init__' has no cute function yet. Qt's "
         "'QQmlListModelParser::QQmlListModelParser()': leans on "
-        "'ListLayout::getRoleOrCreate(QString const&, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken. Qt's "
+        "'ListLayout::getRoleOrCreate(QString const&, QVariant const&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken. Qt's "
         "'QQmlListModelParser::QQmlListModelParser(const "
         "QQmlListModelParser &other)': leans on "
-        "'ListLayout::getRoleOrCreate(QString const&, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "'ListLayout::getRoleOrCreate(QString const&, QVariant const&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,9 +252,9 @@ class QQmlListModelParser(QQmlCustomParser):
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
     QV4::CompiledData::Binding *binding, ListModel *model, QQmlListModel
     *owner, int outterElementIndex)': leans on
-    'ListLayout::getRoleOrCreate(QString const&,
-    ListLayout::Role::DataType)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'ListLayout::getRoleOrCreate(QString const&, QVariant const&)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QQmlListModelParser.applyProperty' has no cute function yet. Qt's "
@@ -262,9 +262,9 @@ class QQmlListModelParser(QQmlCustomParser):
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
         "const QV4::CompiledData::Binding *binding, ListModel *model, "
         "QQmlListModel *owner, int outterElementIndex)': leans on "
-        "'ListLayout::getRoleOrCreate(QString const&, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "'ListLayout::getRoleOrCreate(QString const&, QVariant const&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def verifyProperty(*__, **_) -> Never:

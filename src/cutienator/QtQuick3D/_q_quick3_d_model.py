@@ -14,11 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMetaObject, QObject
 from . import QQuick3DNode, QQuick3DObject
@@ -30,8 +32,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QMatrix4x4, QVector3D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from . import QQuick3DBakedLightmap, QQuick3DBounds3, QQuick3DGeometry
-  from . import QQuick3DInstancing, QQuick3DSceneManager, QQuick3DSkeleton
-  from . import QQuick3DSkin
+  from . import QQuick3DInstancing, QQuick3DMaterial, QQuick3DMorphTarget
+  from . import QQuick3DSceneManager, QQuick3DSkeleton, QQuick3DSkin
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,6 +42,8 @@ else:
   QQuick3DBakedLightmap = WAIT['QQuick3DBakedLightmap']
   QQuick3DGeometry = WAIT['QQuick3DGeometry']
   QQuick3DInstancing = WAIT['QQuick3DInstancing']
+  QQuick3DMaterial = WAIT['QQuick3DMaterial']
+  QQuick3DMorphTarget = WAIT['QQuick3DMorphTarget']
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
   QQuick3DSkeleton = WAIT['QQuick3DSkeleton']
   QQuick3DSkin = WAIT['QQuick3DSkin']
@@ -64,7 +68,7 @@ class QQuick3DModel(QQuick3DNode):
   -----------
 
   Every function of Qt's QQuick3DModel that has a ritual and that Python can
-  call so far, 82 names in all: 'metaObject', 'tr', 'source', 'castsShadows',
+  call so far, 91 names in all: 'metaObject', 'tr', 'source', 'castsShadows',
   'receivesShadows', 'pickable', 'geometry', 'skeleton', 'inverseBindPoses',
   'bounds', 'depthBias', 'instancing', 'instanceRoot', 'receivesReflections',
   'castsReflections', 'skin', 'translateMeshSource', 'isUsedInBakedLighting',
@@ -89,19 +93,21 @@ class QQuick3DModel(QQuick3DNode):
   'levelOfDetailBiasChanged', 'texelsPerUnitChanged',
   'motionVectorEnabledChanged', 'motionVectorScaleChanged',
   'updateSpatialNode', 'markAllDirty', 'itemChange', 'onMaterialDestroyed',
-  'onMorphTargetDestroyed', 'updateSceneManager'. It can be made from Python,
+  'onMorphTargetDestroyed', 'markDirty', 'updateSceneManager',
+  'qmlAppendMaterial', 'qmlMaterialAt', 'qmlMaterialsCount',
+  'qmlClearMaterials', 'qmlAppendMorphTarget', 'qmlMorphTargetAt',
+  'qmlMorphTargetsCount', 'qmlClearMorphTargets'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QQuick3DModel that
-  Python can read are attributes, 29 in all: 'm_source', 'm_dirtyAttributes',
-  'm_morphTargets', 'm_geometry', 'm_bounds', 'm_skeleton',
-  'm_inverseBindPoses', 'm_instancing', 'm_instanceRoot',
-  'm_geometryConnection', 'm_instancingConnection', 'm_depthBias',
-  'm_castsShadows', 'm_receivesShadows', 'm_pickable',
-  'm_receivesReflections', 'm_castsReflections', 'm_usedInBakedLighting',
-  'm_lightmapBaseResolution', 'm_bakedLightmap',
-  'm_bakedLightmapSignalConnection', 'm_skin', 'm_instancingLodMin',
-  'm_instancingLodMax', 'm_instancingLodFactor', 'm_levelOfDetailBias',
-  'm_texelsPerUnit', 'm_motionVectorEnabled', 'm_motionVectorScale'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 28 in all: 'm_source', 'm_dirtyAttributes',
+  'm_geometry', 'm_bounds', 'm_skeleton', 'm_inverseBindPoses',
+  'm_instancing', 'm_instanceRoot', 'm_geometryConnection',
+  'm_instancingConnection', 'm_depthBias', 'm_castsShadows',
+  'm_receivesShadows', 'm_pickable', 'm_receivesReflections',
+  'm_castsReflections', 'm_usedInBakedLighting', 'm_lightmapBaseResolution',
+  'm_bakedLightmap', 'm_bakedLightmapSignalConnection', 'm_skin',
+  'm_instancingLodMin', 'm_instancingLodMax', 'm_instancingLodFactor',
+  'm_levelOfDetailBias', 'm_texelsPerUnit', 'm_motionVectorEnabled',
+  'm_motionVectorScale'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,41 +123,14 @@ class QQuick3DModel(QQuick3DNode):
   - Qt's 'QQmlListProperty<QQuick3DMorphTarget>
     QQuick3DModel::morphTargets()': gives a type Python has no way to take
     yet.
-  - Qt's 'void QQuick3DModel::markDirty(QSSGModelDirtyType type)': names the
-    enum 'QQuick3DModel::QSSGModelDirtyType', whose class cannot be named
-    here.
-  - Qt's 'void
-    QQuick3DModel::qmlAppendMaterial(QQmlListProperty<QQuick3DMaterial>
-    *list, QQuick3DMaterial *material)': names
-    'QQmlListProperty<QQuick3DMaterial>', which has no cute class yet.
-  - Qt's 'QQuick3DMaterial
-    *QQuick3DModel::qmlMaterialAt(QQmlListProperty<QQuick3DMaterial> *list,
-    qsizetype index)': names 'QQmlListProperty<QQuick3DMaterial>', which has
-    no cute class yet.
-  - Qt's 'qsizetype
-    QQuick3DModel::qmlMaterialsCount(QQmlListProperty<QQuick3DMaterial>
-    *list)': names 'QQmlListProperty<QQuick3DMaterial>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuick3DModel::qmlClearMaterials(QQmlListProperty<QQuick3DMaterial>
-    *list)': names 'QQmlListProperty<QQuick3DMaterial>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuick3DModel::qmlAppendMorphTarget(QQmlListProperty<QQuick3DMorphTarget>
-    *list, QQuick3DMorphTarget *morphTarget)': names
-    'QQmlListProperty<QQuick3DMorphTarget>', which has no cute class yet.
-  - Qt's 'QQuick3DMorphTarget
-    *QQuick3DModel::qmlMorphTargetAt(QQmlListProperty<QQuick3DMorphTarget>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DMorphTarget>',
-    which has no cute class yet.
-  - Qt's 'qsizetype
-    QQuick3DModel::qmlMorphTargetsCount(QQmlListProperty<QQuick3DMorphTarget>
-    *list)': names 'QQmlListProperty<QQuick3DMorphTarget>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuick3DModel::qmlClearMorphTargets(QQmlListProperty<QQuick3DMorphTarget>
-    *list)': names 'QQmlListProperty<QQuick3DMorphTarget>', which has no cute
-    class yet.
+  - Qt's 'reads the data member QVector<Material>
+    QQuick3DModel::m_materials': a list of 'QQuick3DModel::Material', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
+  - Qt's 'reads the data member QVector<QQuick3DMorphTarget *>
+    QQuick3DModel::m_morphTargets': a list of 'QQuick3DMorphTarget', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
 
   What has no ritual
   ------------------
@@ -173,12 +152,245 @@ class QQuick3DModel(QQuick3DNode):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DModel that has no cute function yet,
-    'markDirty', 'materials', 'morphTargets', 'qmlAppendMaterial',
-    'qmlAppendMorphTarget', 'qmlClearMaterials', 'qmlClearMorphTargets',
-    'qmlMaterialAt', 'qmlMaterialsCount', 'qmlMorphTargetAt',
-    'qmlMorphTargetsCount', holds a function that raises
+    'materials', 'morphTargets', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DModel, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QSSGModelDirtyType(CuteNum):
+    """
+    The enum 'QQuick3DModel::QSSGModelDirtyType' of Qt, with the 14 names Qt
+    gives in it.
+    """
+
+    SourceDirty = Kee[int](1)
+    MaterialsDirty = Kee[int](2)
+    ShadowsDirty = Kee[int](4)
+    PickingDirty = Kee[int](8)
+    GeometryDirty = Kee[int](16)
+    SkeletonDirty = Kee[int](32)
+    PoseDirty = Kee[int](64)
+    InstancesDirty = Kee[int](128)
+    MorphTargetsDirty = Kee[int](256)
+    PropertyDirty = Kee[int](512)
+    ReflectionDirty = Kee[int](1024)
+    SkinDirty = Kee[int](2048)
+    LodDirty = Kee[int](4096)
+    InstanceRootDirty = Kee[int](8192)
+
+  #  The classes Qt writes inside QQuick3DModel, each a class in here as in
+  #  C++.
+
+  class Material(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DModel::Material: a plain Python object
+    standing in front of one C++ QQuick3DModel::Material.
+
+    C++ hands a QQuick3DModel::Material around as a copy, so every C++
+    QQuick3DModel::Material behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DModel::Material yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DModel::Material that Python can read are attributes, 2 in all:
+    'material', 'refed'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DModel::Material::~Material()': the destructor: Python
+      removes its C++ QQuick3DModel::Material by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DModel::Material is created at the first use, not by
+      'QQuick3DModel::Material(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DModel::Material back gives a copy the
+      ritual made for Python, in a new cute QQuick3DModel::Material.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DModel::Material'
+
+    #  Qt's '~QQuick3DModel::Material()'. Naming it makes this a value class:
+    #  Python owns every C++ QQuick3DModel::Material behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13QQuick3DModel8MaterialD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DModel::Material, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    material = Field()
+    refed = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @material.GET
+    def _getMaterial(self) -> Optional[QQuick3DMaterial]:
+      """
+      Reads Qt's data member 'QQuick3DMaterial *
+      QQuick3DModel::Material::material'.
+      """
+      #  reads the data member QQuick3DMaterial *
+      #      QQuick3DModel::Material::material
+      address = self.uglySide.call(
+          'ritual_get_13QQuick3DModel8Material8material',
+      )
+      from . import QQuick3DMaterial
+      return QQuick3DMaterial._cuteAt(address)
+
+    @refed.GET
+    def _getRefed(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuick3DModel::Material::refed'.
+      """
+      #  reads the data member bool QQuick3DModel::Material::refed
+      return self.uglySide.call('ritual_get_13QQuick3DModel8Material5refed')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @material.SET
+    def _setMaterial(self, value: QQuick3DMaterial) -> None:
+      """
+      Writes Qt's data member 'QQuick3DMaterial *
+      QQuick3DModel::Material::material'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QQuick3DMaterial
+      if not isinstance(value, (QQuick3DMaterial, NoneType)):
+        raise TypeException('material', value, QQuick3DMaterial, NoneType)
+      #  writes the data member QQuick3DMaterial *
+      #      QQuick3DModel::Material::material
+      self.uglySide.call(
+          'ritual_set_13QQuick3DModel8Material8material',
+          self._addressOf(value),
+      )
+
+    @refed.SET
+    def _setRefed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuick3DModel::Material::refed'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('refed', value, bool)
+      #  writes the data member bool QQuick3DModel::Material::refed
+      self.uglySide.call('ritual_set_13QQuick3DModel8Material5refed', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Material:
+      """
+      Gives a new QQuick3DModel::Material made by Qt's copy constructor: a
+      C++ QQuick3DModel::Material of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QQuick3DModel.Material(self)
+
+    def __deepcopy__(self, memo: dict) -> Material:
+      """As '__copy__': C++ copies a QQuick3DModel::Material whole."""
+      return QQuick3DModel.Material(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQuick3DModel::Material::Material()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dmodel-material.html#Material
+      """
+      #  QQuick3DModel::Material::Material()
+      self._noteCreation(QQuick3DModel.Material, lambda: Rituals.call(
+          'ritual_ZN13QQuick3DModel8MaterialC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DModel.Material) -> None:
+      """
+      Notes what was given, for Qt's 'QQuick3DModel::Material::Material(const
+      QQuick3DModel::Material &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dmodel-material.html#Material
+
+      Parameters
+      ----------
+
+      other : QQuick3DModel.Material
+        Passed on as a value: Qt reads the C++ QQuick3DModel::Material, which
+        stays Python's own.
+      """
+      #  QQuick3DModel::Material::Material(const QQuick3DModel::Material
+      #      &other)
+      self._noteCreation(QQuick3DModel.Material, lambda: Rituals.call(
+          'ritual_ZN13QQuick3DModel8MaterialC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,6 +477,280 @@ class QQuick3DModel(QQuick3DNode):
         'QObject'),
     )
 
+  @staticmethod
+  @overload(int, QQuick3DMaterial)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DMaterial)
+  @overload(NoneType, NoneType)
+  def qmlAppendMaterial(
+      list: Optional[int],
+      material: Optional[QQuick3DMaterial],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DModel::qmlAppendMaterial(QQmlListProperty<QQuick3DMaterial>
+    *list, QQuick3DMaterial *material)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlAppendMaterial
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMaterial>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    material : Optional[QQuick3DMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DModel::qmlAppendMaterial(
+    #      QQmlListProperty<QQuick3DMaterial> *list, QQuick3DMaterial
+    #      *material)
+    Rituals.call(
+        'ritual_ZN13QQuick3DModel17qmlAppendMaterialEP16QQmlListPropertyI16'
+        'QQuick3DMaterialEPS1_',
+        list, CuteMixin._addressOf(material),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlMaterialAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DMaterial]:
+    """
+    Calls Qt's 'QQuick3DMaterial
+    *QQuick3DModel::qmlMaterialAt(QQmlListProperty<QQuick3DMaterial> *list,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dmodel.html#qmlMaterialAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMaterial>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DMaterial]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DMaterial
+    #      *QQuick3DModel::qmlMaterialAt(QQmlListProperty<QQuick3DMaterial>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN13QQuick3DModel13qmlMaterialAtEP16QQmlListPropertyI16QQui'
+        'ck3DMaterialEx',
+        list, index,
+    )
+    from . import QQuick3DMaterial
+    return QQuick3DMaterial._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlMaterialsCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuick3DModel::qmlMaterialsCount(QQmlListProperty<QQuick3DMaterial>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlMaterialsCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMaterial>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DModel::qmlMaterialsCount(
+    #      QQmlListProperty<QQuick3DMaterial> *list)
+    return Rituals.call(
+        'ritual_ZN13QQuick3DModel17qmlMaterialsCountEP16QQmlListPropertyI16'
+        'QQuick3DMaterialE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearMaterials(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DModel::qmlClearMaterials(QQmlListProperty<QQuick3DMaterial>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlClearMaterials
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMaterial>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DModel::qmlClearMaterials(
+    #      QQmlListProperty<QQuick3DMaterial> *list)
+    Rituals.call(
+        'ritual_ZN13QQuick3DModel17qmlClearMaterialsEP16QQmlListPropertyI16'
+        'QQuick3DMaterialE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, QQuick3DMorphTarget)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DMorphTarget)
+  @overload(NoneType, NoneType)
+  def qmlAppendMorphTarget(
+      list: Optional[int],
+      morphTarget: Optional[QQuick3DMorphTarget],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DModel::qmlAppendMorphTarget(QQmlListProperty<QQuick3DMorphTarget>
+    *list, QQuick3DMorphTarget *morphTarget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlAppendMorphTarget
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMorphTarget>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    morphTarget : Optional[QQuick3DMorphTarget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DModel::qmlAppendMorphTarget(
+    #      QQmlListProperty<QQuick3DMorphTarget> *list, QQuick3DMorphTarget
+    #      *morphTarget)
+    Rituals.call(
+        'ritual_ZN13QQuick3DModel20qmlAppendMorphTargetEP16QQmlListProperty'
+        'I19QQuick3DMorphTargetEPS1_',
+        list, CuteMixin._addressOf(morphTarget),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlMorphTargetAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DMorphTarget]:
+    """
+    Calls Qt's 'QQuick3DMorphTarget
+    *QQuick3DModel::qmlMorphTargetAt(QQmlListProperty<QQuick3DMorphTarget>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlMorphTargetAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMorphTarget>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DMorphTarget]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DMorphTarget *QQuick3DModel::qmlMorphTargetAt(
+    #      QQmlListProperty<QQuick3DMorphTarget> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN13QQuick3DModel16qmlMorphTargetAtEP16QQmlListPropertyI19Q'
+        'Quick3DMorphTargetEx',
+        list, index,
+    )
+    from . import QQuick3DMorphTarget
+    return QQuick3DMorphTarget._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlMorphTargetsCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuick3DModel::qmlMorphTargetsCount(QQmlListProperty<QQuick3DMorphTarget>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlMorphTargetsCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMorphTarget>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DModel::qmlMorphTargetsCount(
+    #      QQmlListProperty<QQuick3DMorphTarget> *list)
+    return Rituals.call(
+        'ritual_ZN13QQuick3DModel20qmlMorphTargetsCountEP16QQmlListProperty'
+        'I19QQuick3DMorphTargetE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearMorphTargets(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DModel::qmlClearMorphTargets(QQmlListProperty<QQuick3DMorphTarget>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmodel.html#qmlClearMorphTargets
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DMorphTarget>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DModel::qmlClearMorphTargets(
+    #      QQmlListProperty<QQuick3DMorphTarget> *list)
+    Rituals.call(
+        'ritual_ZN13QQuick3DModel20qmlClearMorphTargetsEP16QQmlListProperty'
+        'I19QQuick3DMorphTargetE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,6 +758,20 @@ class QQuick3DModel(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DModel'
+  #  The signals Qt declares in QQuick3DModel, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'castsShadowsChanged', 'receivesShadowsChanged',
+      'pickableChanged', 'geometryChanged', 'skeletonChanged',
+      'inverseBindPosesChanged', 'boundsChanged', 'instancingChanged',
+      'instanceRootChanged', 'morphTargetsChanged', 'depthBiasChanged',
+      'receivesReflectionsChanged', 'castsReflectionsChanged', 'skinChanged',
+      'usedInBakedLightingChanged', 'lightmapBaseResolutionChanged',
+      'bakedLightmapChanged', 'instancingLodMinChanged',
+      'instancingLodMaxChanged', 'instancingLodFactorChanged',
+      'levelOfDetailBiasChanged', 'texelsPerUnitChanged',
+      'motionVectorEnabledChanged', 'motionVectorScaleChanged',
+  )
 
   #  A C++ QQuick3DModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -290,7 +790,6 @@ class QQuick3DModel(QQuick3DNode):
   #  function writing it, and writing it is refused.
   m_source = Field()
   m_dirtyAttributes = Field()
-  m_morphTargets = Field()
   m_geometry = Field()
   m_bounds = Field()
   m_skeleton = Field()
@@ -345,22 +844,6 @@ class QQuick3DModel(QQuick3DNode):
     return self.uglySide.call(
         'ritual_get_13QQuick3DModel17m_dirtyAttributes',
     )
-
-  @m_morphTargets.GET
-  def _getM_morphTargets(self) -> QList[QQuick3DMorphTarget]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DMorphTarget *>
-    QQuick3DModel::m_morphTargets' in place: what it gives stands for the
-    member itself, and a change made through it changes this QQuick3DModel.
-    It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QQuick3DMorphTarget *>
-    #      QQuick3DModel::m_morphTargets
-    address = self.uglySide.call(
-        'ritual_get_13QQuick3DModel14m_morphTargets',
-    )
-    from . import QQuick3DMorphTarget
-    return QList[QQuick3DMorphTarget]._cuteInside(address, self)
 
   @m_geometry.GET
   def _getM_geometry(self) -> Optional[QQuick3DGeometry]:
@@ -1019,25 +1502,6 @@ class QQuick3DModel(QQuick3DNode):
     #  writes the data member quint32 QQuick3DModel::m_dirtyAttributes
     self.uglySide.call(
         'ritual_set_13QQuick3DModel17m_dirtyAttributes', value,
-    )
-
-  @m_morphTargets.SET
-  def _setM_morphTargets(self, value: QList[QQuick3DMorphTarget]) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DMorphTarget *>
-    QQuick3DModel::m_morphTargets'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QQuick3DMorphTarget
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DMorphTarget](value)
-    if not isinstance(value, QList[QQuick3DMorphTarget]):
-      raise TypeException(
-          'm_morphTargets', value, QList[QQuick3DMorphTarget])
-    #  writes the data member QVector<QQuick3DMorphTarget *>
-    #      QQuick3DModel::m_morphTargets
-    self.uglySide.call(
-        'ritual_set_13QQuick3DModel14m_morphTargets', self._valueOf(value),
     )
 
   @m_geometry.SET
@@ -2347,6 +2811,25 @@ class QQuick3DModel(QQuick3DNode):
         self._addressOf(object, 'QObject'),
     )
 
+  @overload(QSSGModelDirtyType)
+  def markDirty(self, type: QSSGModelDirtyType) -> None:
+    """
+    Calls Qt's 'void QQuick3DModel::markDirty(QSSGModelDirtyType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dmodel.html#markDirty
+
+    Parameters
+    ----------
+
+    type : QSSGModelDirtyType
+      Passed on as its number.
+    """
+    #  void QQuick3DModel::markDirty(QSSGModelDirtyType type)
+    self.uglySide.call(
+        'ritual_ZN13QQuick3DModel9markDirtyENS_18QSSGModelDirtyTypeE',
+        type.value,
+    )
+
   @overload(QQuick3DSceneManager)
   @overload(NoneType)
   def updateSceneManager(
@@ -2376,19 +2859,6 @@ class QQuick3DModel(QQuick3DNode):
     )
 
   @staticmethod
-  def markDirty(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DModel::markDirty(QSSGModelDirtyType type)': names the
-    enum 'QQuick3DModel::QSSGModelDirtyType', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.markDirty' has no cute function yet. Qt's 'void "
-        "QQuick3DModel::markDirty(QSSGModelDirtyType type)': names the enum "
-        "'QQuick3DModel::QSSGModelDirtyType', whose class cannot be named "
-        "here.")
-
-  @staticmethod
   def materials(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QQuick3DMaterial> QQuick3DModel::materials()':
@@ -2412,124 +2882,15 @@ class QQuick3DModel(QQuick3DNode):
         "QQuick3DModel::morphTargets()': gives a type Python has no way to "
         "take yet.")
 
-  @staticmethod
-  def qmlAppendMaterial(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DModel::qmlAppendMaterial(QQmlListProperty<QQuick3DMaterial>
-    *list, QQuick3DMaterial *material)': names
-    'QQmlListProperty<QQuick3DMaterial>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlAppendMaterial' has no cute function yet. Qt's "
-        "'void "
-        "QQuick3DModel::qmlAppendMaterial(QQmlListProperty<QQuick3DMaterial>"
-        " *list, QQuick3DMaterial *material)': names "
-        "'QQmlListProperty<QQuick3DMaterial>', which has no cute class yet.")
 
-  @staticmethod
-  def qmlAppendMorphTarget(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DModel::qmlAppendMorphTarget(QQmlListProperty<QQuick3DMorphTarget>
-    *list, QQuick3DMorphTarget *morphTarget)': names
-    'QQmlListProperty<QQuick3DMorphTarget>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlAppendMorphTarget' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DModel::qmlAppendMorphTarget(QQmlListProperty<QQuick3DMorphT"
-        "arget> *list, QQuick3DMorphTarget *morphTarget)': names "
-        "'QQmlListProperty<QQuick3DMorphTarget>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlClearMaterials(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DModel::qmlClearMaterials(QQmlListProperty<QQuick3DMaterial>
-    *list)': names 'QQmlListProperty<QQuick3DMaterial>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlClearMaterials' has no cute function yet. Qt's "
-        "'void "
-        "QQuick3DModel::qmlClearMaterials(QQmlListProperty<QQuick3DMaterial>"
-        " *list)': names 'QQmlListProperty<QQuick3DMaterial>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlClearMorphTargets(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DModel::qmlClearMorphTargets(QQmlListProperty<QQuick3DMorphTarget>
-    *list)': names 'QQmlListProperty<QQuick3DMorphTarget>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlClearMorphTargets' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DModel::qmlClearMorphTargets(QQmlListProperty<QQuick3DMorphT"
-        "arget> *list)': names 'QQmlListProperty<QQuick3DMorphTarget>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def qmlMaterialAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DMaterial
-    *QQuick3DModel::qmlMaterialAt(QQmlListProperty<QQuick3DMaterial> *list,
-    qsizetype index)': names 'QQmlListProperty<QQuick3DMaterial>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlMaterialAt' has no cute function yet. Qt's "
-        "'QQuick3DMaterial "
-        "*QQuick3DModel::qmlMaterialAt(QQmlListProperty<QQuick3DMaterial> "
-        "*list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DMaterial>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlMaterialsCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuick3DModel::qmlMaterialsCount(QQmlListProperty<QQuick3DMaterial>
-    *list)': names 'QQmlListProperty<QQuick3DMaterial>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlMaterialsCount' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuick3DModel::qmlMaterialsCount(QQmlListProperty<QQuick3DMaterial>"
-        " *list)': names 'QQmlListProperty<QQuick3DMaterial>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlMorphTargetAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DMorphTarget
-    *QQuick3DModel::qmlMorphTargetAt(QQmlListProperty<QQuick3DMorphTarget>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DMorphTarget>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlMorphTargetAt' has no cute function yet. Qt's "
-        "'QQuick3DMorphTarget "
-        "*QQuick3DModel::qmlMorphTargetAt(QQmlListProperty<QQuick3DMorphTarg"
-        "et> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DMorphTarget>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlMorphTargetsCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuick3DModel::qmlMorphTargetsCount(QQmlListProperty<QQuick3DMorphTarget>
-    *list)': names 'QQmlListProperty<QQuick3DMorphTarget>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DModel.qmlMorphTargetsCount' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuick3DModel::qmlMorphTargetsCount(QQmlListProperty<QQuick3DMorphT"
-        "arget> *list)': names 'QQmlListProperty<QQuick3DMorphTarget>', "
-        "which has no cute class yet.")
+#  Qt's 'QList<QQuick3DModel *>': the list of QQuick3DModel, which
+#  'QList[QQuick3DModel]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DModel.
+QList.createKind(
+    QQuick3DModel, 'address',
+    make='ritual_list_make_QQuick3DModel_ptr',
+    add='ritual_list_add_QQuick3DModel_ptr',
+    size='ritual_list_size_QQuick3DModel_ptr',
+    at='ritual_list_at_QQuick3DModel_ptr',
+    drop='ritual_list_drop_QQuick3DModel_ptr',
+)

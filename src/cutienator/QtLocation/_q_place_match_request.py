@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QVariant
   from . import QPlace, QPlaceSearchResult
@@ -43,9 +43,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceMatchRequest that has a ritual and that Python
-  can call so far, 10 names in all: 'swap', '__eq__', '__ne__', 'places',
+  can call so far, 11 names in all: 'swap', '__eq__', '__ne__', 'places',
   'setPlaces', 'setResults', 'parameters', 'setParameters', 'clear',
-  'isEqual'. It can be made from Python, in 2 ways; see '__init__'.
+  'isEqual', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceMatchRequest
     &QPlaceMatchRequest::operator=(QPlaceMatchRequest &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()': gives
-    'QPlaceMatchRequestPrivate', which has no cute class yet.
   - Qt's 'const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
-    const': gives 'QPlaceMatchRequestPrivate', which has no cute class yet.
+    const': takes in Python what 'QPlaceMatchRequestPrivate
+    *QPlaceMatchRequest::d_func()' takes.
 
   What to expect
   --------------
@@ -77,9 +76,6 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceMatchRequest back gives a copy the ritual made
     for Python, in a new cute QPlaceMatchRequest.
-  - Each name of Qt's QPlaceMatchRequest that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,18 +410,18 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     #  void QPlaceMatchRequest::clear()
     self.uglySide.call('ritual_ZN18QPlaceMatchRequest5clearEv')
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()': gives
-      'QPlaceMatchRequestPrivate', which has no cute class yet.
-    - Qt's 'const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
-      const': gives 'QPlaceMatchRequestPrivate', which has no cute class yet.
+    Calls Qt's 'QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacematchrequest.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlaceMatchRequestPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QPlaceMatchRequest.d_func' has no cute function yet. Qt's "
-        "'QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()': gives "
-        "'QPlaceMatchRequestPrivate', which has no cute class yet. Qt's "
-        "'const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func() "
-        "const': gives 'QPlaceMatchRequestPrivate', which has no cute class "
-        "yet.")
+    #  QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
+    return self.uglySide.call('ritual_ZN18QPlaceMatchRequest6d_funcEv')

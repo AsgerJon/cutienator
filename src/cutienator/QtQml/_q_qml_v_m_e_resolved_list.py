@@ -19,10 +19,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QQmlVMEMetaObject
@@ -48,16 +49,14 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlVMEResolvedList that has a ritual and that
   Python can call so far, 11 names in all: 'metaObject', 'list', 'id',
   'isValid', 'append', 'replace', 'at', 'size', 'clear', 'removeLast',
-  'activateSignal'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QQmlVMEResolvedList that Python can read are attributes, 3 in all:
-  'm_metaObject', 'm_list', 'm_id'; see the section 'NAMESPACE'.
+  'activateSignal'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlVMEResolvedList that Python can read are
+  attributes, 3 in all: 'm_metaObject', 'm_list', 'm_id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlVMEResolvedList::QQmlVMEResolvedList(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'QQmlVMEResolvedList::~QQmlVMEResolvedList()': the destructor:
     Python never removes a C++ QQmlVMEResolvedList.
 
@@ -77,9 +76,6 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlVMEResolvedList.
-  - Each name of Qt's QQmlVMEResolvedList that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,17 +289,31 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, prop: Optional[int]) -> None:
     """
-    Qt's 'QQmlVMEResolvedList::QQmlVMEResolvedList(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlVMEResolvedList::QQmlVMEResolvedList(QQmlListProperty<QObject>
+    *prop)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvmeresolvedlist.html#QQmlVMEResolvedList
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QQmlVMEResolvedList.__init__' has no cute function yet. Qt's "
-        "'QQmlVMEResolvedList::QQmlVMEResolvedList(QQmlListProperty<QObject>"
-        " *prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
+    #  QQmlVMEResolvedList::QQmlVMEResolvedList(QQmlListProperty<QObject>
+    #      *prop)
+    self._noteCreation(QQmlVMEResolvedList, lambda: Rituals.call(
+        'ritual_ZN19QQmlVMEResolvedListC1EP16QQmlListPropertyI7QObjectE',
+        prop,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

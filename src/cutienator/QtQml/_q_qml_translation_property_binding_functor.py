@@ -27,6 +27,13 @@ from . import QQmlTranslationPropertyBindingFunctorBase
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QMetaType
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
@@ -50,8 +57,9 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   What exists
   -----------
 
-  No function of Qt's QQmlTranslationPropertyBindingFunctor yet. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Every function of Qt's QQmlTranslationPropertyBindingFunctor that has a
+  ritual and that Python can call so far, 1 name in all: '__call__'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQmlTranslationPropertyBindingFunctor that Python can read are attributes,
   1 in all: 'binding'; see the section 'NAMESPACE'.
 
@@ -64,8 +72,6 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
     QV4::CompiledData::Binding *binding)': names
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
     yet.
-  - Qt's 'bool QQmlTranslationPropertyBindingFunctor::operator()(QMetaType
-    metaType, void *dataPtr)': names 'void', which has no cute class yet.
   - Qt's 'QQmlTranslationPropertyBindingFunctor::
     ~QQmlTranslationPropertyBindingFunctor()': the destructor: Python removes
     its C++ QQmlTranslationPropertyBindingFunctor by it, and has no other use
@@ -175,6 +181,38 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   def __deepcopy__(self, memo: dict) -> QQmlTranslationPropertyBindingFunctor:
     """As '__copy__': C++ copies a QQmlTranslationPropertyBindingFunctor whole."""
     return QQmlTranslationPropertyBindingFunctor(self)
+
+  @overload(QMetaType, object)
+  def __call__(self, metaType: QMetaType, dataPtr: object) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlTranslationPropertyBindingFunctor::operator()(QMetaType metaType,
+    void *dataPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltranslationpropertybindingfunctor.html
+
+    Parameters
+    ----------
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    dataPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlTranslationPropertyBindingFunctor::operator()(QMetaType
+    #      metaType, void *dataPtr)
+    dataPtr = self._memoryOf(dataPtr, None, True)
+    return self.uglySide.call(
+        'ritual_ZN37QQmlTranslationPropertyBindingFunctorclE9QMetaTypePv',
+        self._valueOf(metaType), dataPtr[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

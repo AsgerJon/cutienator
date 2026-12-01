@@ -14,9 +14,9 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QEvent
+from ..QtCore import Qt, QEvent, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -37,6 +37,10 @@ class QInputMethodQueryEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QInputMethodQueryEvent is built
   on Qt's QEvent, and has everything that class has.
 
+  C++ hands a QInputMethodQueryEvent around as a copy, so every C++
+  QInputMethodQueryEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -44,7 +48,7 @@ class QInputMethodQueryEvent(QEvent):
   Python can call so far, 4 names in all: 'clone', 'queries', 'setValue',
   'value'. It can be made from Python, in 2 ways; see '__init__'. The data
   members of Qt's QInputMethodQueryEvent that Python can read are attributes,
-  1 in all: 'm_queries'; see the section 'NAMESPACE'.
+  2 in all: 'm_queries', 'm_values'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +57,8 @@ class QInputMethodQueryEvent(QEvent):
     QInputMethodQueryEvent &other)': assignment: Python binds a name and has
     no operator for it.
   - Qt's 'QInputMethodQueryEvent::~QInputMethodQueryEvent()': the destructor:
-    Python never removes a C++ QInputMethodQueryEvent.
+    Python removes its C++ QInputMethodQueryEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -70,8 +75,253 @@ class QInputMethodQueryEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QInputMethodQueryEvent.
+  - A function giving a QInputMethodQueryEvent back gives a copy the ritual
+    made for Python, in a new cute QInputMethodQueryEvent.
   """
+
+  #  The classes Qt writes inside QInputMethodQueryEvent, each a class in
+  #  here as in C++.
+
+  class QueryPair(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QInputMethodQueryEvent::QueryPair: a plain Python
+    object standing in front of one C++ QInputMethodQueryEvent::QueryPair.
+
+    C++ hands a QInputMethodQueryEvent::QueryPair around as a copy, so every
+    C++ QInputMethodQueryEvent::QueryPair behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QInputMethodQueryEvent::QueryPair yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QInputMethodQueryEvent::QueryPair that Python can read are attributes, 2
+    in all: 'query', 'value'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QInputMethodQueryEvent::QueryPair::~QueryPair()': the destructor:
+      Python removes its C++ QInputMethodQueryEvent::QueryPair by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QInputMethodQueryEvent::QueryPair is created at the first use,
+      not by 'QInputMethodQueryEvent::QueryPair(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QInputMethodQueryEvent::QueryPair back gives a copy
+      the ritual made for Python, in a new cute
+      QInputMethodQueryEvent::QueryPair.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QInputMethodQueryEvent::QueryPair'
+
+    #  Qt's '~QInputMethodQueryEvent::QueryPair()'. Naming it makes this a
+    #  value class: Python owns every C++ QInputMethodQueryEvent::QueryPair
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN22QInputMethodQueryEvent9QueryPairD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QInputMethodQueryEvent::QueryPair, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    query = Field()
+    value = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @query.GET
+    def _getQuery(self) -> Qt.InputMethodQuery:
+      """
+      Reads Qt's data member 'Qt::InputMethodQuery
+      QInputMethodQueryEvent::QueryPair::query'.
+      """
+      #  reads the data member Qt::InputMethodQuery
+      #      QInputMethodQueryEvent::QueryPair::query
+      return Qt.InputMethodQuery(self.uglySide.call(
+          'ritual_get_22QInputMethodQueryEvent9QueryPair5query',
+      ))
+
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QInputMethodQueryEvent::QueryPair::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QInputMethodQueryEvent::QueryPair. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVariant
+      #      QInputMethodQueryEvent::QueryPair::value
+      address = self.uglySide.call(
+          'ritual_get_22QInputMethodQueryEvent9QueryPair5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @query.SET
+    def _setQuery(self, value: Qt.InputMethodQuery) -> None:
+      """
+      Writes Qt's data member 'Qt::InputMethodQuery
+      QInputMethodQueryEvent::QueryPair::query'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.InputMethodQuery):
+        raise TypeException('query', value, Qt.InputMethodQuery)
+      #  writes the data member Qt::InputMethodQuery
+      #      QInputMethodQueryEvent::QueryPair::query
+      self.uglySide.call(
+          'ritual_set_22QInputMethodQueryEvent9QueryPair5query', value.value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QInputMethodQueryEvent::QueryPair::value'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      QInputMethodQueryEvent::QueryPair::value
+      self.uglySide.call(
+          'ritual_set_22QInputMethodQueryEvent9QueryPair5value',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QueryPair:
+      """
+      Gives a new QInputMethodQueryEvent::QueryPair made by Qt's copy
+      constructor: a C++ QInputMethodQueryEvent::QueryPair of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QInputMethodQueryEvent.QueryPair(self)
+
+    def __deepcopy__(self, memo: dict) -> QueryPair:
+      """As '__copy__': C++ copies a QInputMethodQueryEvent::QueryPair whole."""
+      return QInputMethodQueryEvent.QueryPair(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QInputMethodQueryEvent::QueryPair::QueryPair()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qinputmethodqueryevent-querypair.html#QueryPair
+      """
+      #  QInputMethodQueryEvent::QueryPair::QueryPair()
+      self._noteCreation(
+          QInputMethodQueryEvent.QueryPair, lambda: Rituals.call(
+              'ritual_ZN22QInputMethodQueryEvent9QueryPairC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QInputMethodQueryEvent.QueryPair) -> None:
+      """
+      Notes what was given, for Qt's
+      'QInputMethodQueryEvent::QueryPair::QueryPair(const
+      QInputMethodQueryEvent::QueryPair &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qinputmethodqueryevent-querypair.html#QueryPair
+
+      Parameters
+      ----------
+
+      other : QInputMethodQueryEvent.QueryPair
+        Passed on as a value: Qt reads the C++
+        QInputMethodQueryEvent::QueryPair, which stays Python's own.
+      """
+      #  QInputMethodQueryEvent::QueryPair::QueryPair(const
+      #      QInputMethodQueryEvent::QueryPair &other)
+      self._noteCreation(
+          QInputMethodQueryEvent.QueryPair, lambda: Rituals.call(
+              'ritual_ZN22QInputMethodQueryEvent9QueryPairC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QInputMethodQueryEvent::QueryPair>': the list of
+  #  QInputMethodQueryEvent::QueryPair, which 'QList[QueryPair]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QInputMethodQueryEvent::QueryPair.
+  QList.createKind(
+      QueryPair, 'value',
+      make='ritual_list_make_QInputMethodQueryEvent__QueryPair',
+      add='ritual_list_add_QInputMethodQueryEvent__QueryPair',
+      size='ritual_list_size_QInputMethodQueryEvent__QueryPair',
+      at='ritual_list_at_QInputMethodQueryEvent__QueryPair',
+      drop='ritual_list_drop_QInputMethodQueryEvent__QueryPair',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,6 +340,11 @@ class QInputMethodQueryEvent(QEvent):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QInputMethodQueryEvent'
 
+  #  Qt's '~QInputMethodQueryEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QInputMethodQueryEvent behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN22QInputMethodQueryEventD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -101,6 +356,7 @@ class QInputMethodQueryEvent(QEvent):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_queries = Field()
+  m_values = Field()
 
   #  Virtual Variables
 
@@ -119,6 +375,21 @@ class QInputMethodQueryEvent(QEvent):
     return Qt.InputMethodQueries(self.uglySide.call(
         'ritual_get_22QInputMethodQueryEvent9m_queries',
     ))
+
+  @m_values.GET
+  def _getM_values(self) -> QList[QueryPair]:
+    """
+    Reads Qt's data member 'QList<QInputMethodQueryEvent::QueryPair>
+    QInputMethodQueryEvent::m_values' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QInputMethodQueryEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QueryPair>
+    #      QInputMethodQueryEvent::m_values
+    address = self.uglySide.call(
+        'ritual_get_22QInputMethodQueryEvent8m_values',
+    )
+    return QList[QInputMethodQueryEvent.QueryPair]._cuteInside(address, self)
 
   def clone(self) -> Optional[QInputMethodQueryEvent]:
     """
@@ -208,6 +479,24 @@ class QInputMethodQueryEvent(QEvent):
         'ritual_set_22QInputMethodQueryEvent9m_queries', value.value,
     )
 
+  @m_values.SET
+  def _setM_values(self, value: QList[QueryPair]) -> None:
+    """
+    Writes Qt's data member 'QList<QInputMethodQueryEvent::QueryPair>
+    QInputMethodQueryEvent::m_values'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QInputMethodQueryEvent.QueryPair](value)
+    if not isinstance(value, QList[QInputMethodQueryEvent.QueryPair]):
+      raise TypeException(
+          'm_values', value, QList[QInputMethodQueryEvent.QueryPair])
+    #  writes the data member QList<QueryPair>
+    #      QInputMethodQueryEvent::m_values
+    self.uglySide.call(
+        'ritual_set_22QInputMethodQueryEvent8m_values', self._valueOf(value),
+    )
+
   @overload(Qt.InputMethodQuery, QVariant)
   def setValue(self, query: Qt.InputMethodQuery, value: QVariant) -> None:
     """
@@ -243,6 +532,18 @@ class QInputMethodQueryEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputMethodQueryEvent:
+    """
+    Gives a new QInputMethodQueryEvent made by Qt's copy constructor: a C++
+    QInputMethodQueryEvent of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QInputMethodQueryEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputMethodQueryEvent:
+    """As '__copy__': C++ copies a QInputMethodQueryEvent whole."""
+    return QInputMethodQueryEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,13 +562,13 @@ class QInputMethodQueryEvent(QEvent):
     ----------
 
     queries : QInputMethodQueryEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QInputMethodQueryEvent, which
+      stays Python's own.
     """
     #  QInputMethodQueryEvent::QInputMethodQueryEvent(const
     #      QInputMethodQueryEvent &a0)
     self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.call(
-        'ritual_ZN22QInputMethodQueryEventC1ERKS_', self._addressOf(queries),
+        'ritual_ZN22QInputMethodQueryEventC1ERKS_', self._valueOf(queries),
     ))
 
   @overload(Qt.InputMethodQueries)

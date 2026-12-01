@@ -44,16 +44,11 @@ class JavaScriptFunctionObject(QV4.FunctionObject):
   -----------
 
   Every function of Qt's QV4::JavaScriptFunctionObject that has a ritual and
-  that Python can call so far, 10 names in all: '__dataTest', 'd_unchecked',
-  'd', 'virtualDestroy', 'scope', 'function', 'formalParameterCount',
-  'varCount', 'strictMode', 'sourceLocation'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::JavaScriptFunctionObject::staticVTable()':
-    gives 'QV4::VTable', which has no cute class yet.
+  that Python can call so far, 11 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'scope', 'function',
+  'formalParameterCount', 'varCount', 'strictMode', 'sourceLocation'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has no ritual
   ------------------
@@ -76,6 +71,28 @@ class JavaScriptFunctionObject(QV4.FunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable
+    *QV4::JavaScriptFunctionObject::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-javascriptfunctionobject.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::JavaScriptFunctionObject::staticVTable()
+    address = Rituals.call(
+        'ritual_ZN3QV424JavaScriptFunctionObject12staticVTableEv',
+    )
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])

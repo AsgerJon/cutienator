@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtWidgets import QDialog, QWidget
@@ -61,7 +62,7 @@ class RichTextEditorDialog(QDialog):
   'richTextChanged', 'sourceChanged'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's
   qdesigner_internal::RichTextEditorDialog that Python can read are
-  attributes, 4 in all: 'm_text_edit', 'm_tab_widget', 'm_core',
+  attributes, 5 in all: 'm_text_edit', 'm_tab_widget', 'm_state', 'm_core',
   'm_initialTab'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -75,10 +76,6 @@ class RichTextEditorDialog(QDialog):
   - Qt's 'qdesigner_internal::RichTextEditorDialog::~RichTextEditorDialog()':
     the destructor: Python never removes a C++
     qdesigner_internal::RichTextEditorDialog.
-  - Qt's 'reads the data member State
-    qdesigner_internal::RichTextEditorDialog::m_state': gives the enum
-    'qdesigner_internal::RichTextEditorDialog::State', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -101,6 +98,29 @@ class RichTextEditorDialog(QDialog):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   """
+
+  #  The enums Qt writes inside qdesigner_internal::RichTextEditorDialog,
+  #  each a class in here as in C++, and the names Qt has for the
+  #  combinations of its flags enums.
+
+  class State(CuteNum):
+    """
+    The enum 'qdesigner_internal::RichTextEditorDialog::State' of Qt, with
+    the 3 names Qt gives in it.
+    """
+
+    Clean = Kee[int](0)
+    RichTextChanged = Kee[int](1)
+    SourceChanged = Kee[int](2)
+
+  class TabIndex(CuteNum):
+    """
+    The enum 'qdesigner_internal::RichTextEditorDialog::TabIndex' of Qt, with
+    the 2 names Qt gives in it.
+    """
+
+    RichTextIndex = Kee[int](0)
+    SourceIndex = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +197,7 @@ class RichTextEditorDialog(QDialog):
   #  refused.
   m_text_edit = Field()
   m_tab_widget = Field()
+  m_state = Field()
   m_core = Field()
   m_initialTab = Field()
 
@@ -214,6 +235,18 @@ class RichTextEditorDialog(QDialog):
     )
     from ..QtWidgets import QTabWidget
     return QTabWidget._cuteAt(address)
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'qdesigner_internal::RichTextEditorDialog::State
+    qdesigner_internal::RichTextEditorDialog::m_state'.
+    """
+    #  reads the data member State
+    #      qdesigner_internal::RichTextEditorDialog::m_state
+    return RichTextEditorDialog.State(self.uglySide.call(
+        'ritual_get_18qdesigner_internal20RichTextEditorDialog7m_state',
+    ))
 
   @m_core.GET
   def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
@@ -334,6 +367,22 @@ class RichTextEditorDialog(QDialog):
         'ritual_set_18qdesigner_internal20RichTextEditorDialog12m_tab_widge'
         't',
         self._addressOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::RichTextEditorDialog::State
+    qdesigner_internal::RichTextEditorDialog::m_state'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, RichTextEditorDialog.State):
+      raise TypeException('m_state', value, RichTextEditorDialog.State)
+    #  writes the data member State
+    #      qdesigner_internal::RichTextEditorDialog::m_state
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20RichTextEditorDialog7m_state',
+        value.value,
     )
 
   @m_core.SET

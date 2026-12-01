@@ -23,22 +23,22 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
+from ..QtGui import QFont, QFontEngine
 from . import QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtGui import QFontEngine, QImage, QRawFont, QRhi, QRhiCommandBuffer
+  from ..QtGui import QImage, QRawFont, QRhi, QRhiCommandBuffer
   from . import QQuickGraphicsConfiguration, QQuickTextureFactory
   from . import QQuickWindow, QSGCompressedTextureFactory, QSGContext
-  from . import QSGCurveGlyphAtlas, QSGDistanceFieldGlyphCache, QSGRenderer
-  from . import QSGTexture
+  from . import QSGCurveGlyphAtlas, QSGDistanceFieldGlyphCache
+  from . import QSGRenderTarget, QSGRenderer, QSGTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QFontEngine = WAIT['QFontEngine']
   QImage = WAIT['QImage']
   QQuickGraphicsConfiguration = WAIT['QQuickGraphicsConfiguration']
   QQuickTextureFactory = WAIT['QQuickTextureFactory']
@@ -47,6 +47,7 @@ else:
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
   QSGCompressedTextureFactory = WAIT['QSGCompressedTextureFactory']
   QSGContext = WAIT['QSGContext']
+  QSGRenderTarget = WAIT['QSGRenderTarget']
   QSGRenderer = WAIT['QSGRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -66,11 +67,11 @@ class QSGRenderContext(QObject):
   -----------
 
   Every function of Qt's QSGRenderContext that has a ritual and that Python
-  can call so far, 27 names in all: 'metaObject', 'tr', 'sceneGraphContext',
-  'isValid', 'initialize', 'invalidate', 'prepareSync', 'renderNextFrame',
-  'endNextFrame', 'endSync', 'preprocess', 'invalidateGlyphCaches',
-  'flushGlyphCaches', 'distanceFieldGlyphCache', 'curveGlyphAtlas',
-  'textureForFactory', 'createTexture', 'createRenderer',
+  can call so far, 28 names in all: 'metaObject', 'tr', 'sceneGraphContext',
+  'isValid', 'initialize', 'invalidate', 'prepareSync', 'beginNextFrame',
+  'renderNextFrame', 'endNextFrame', 'endSync', 'preprocess',
+  'invalidateGlyphCaches', 'flushGlyphCaches', 'distanceFieldGlyphCache',
+  'curveGlyphAtlas', 'textureForFactory', 'createTexture', 'createRenderer',
   'compressedTextureForFactory', 'maxTextureSize',
   'unregisterFontengineForCleanup', 'registerFontengineForCleanup', 'rhi',
   'initialized', 'invalidated', 'releaseCachedResourcesRequested',
@@ -88,10 +89,6 @@ class QSGRenderContext(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSGRenderContext::~QSGRenderContext()': the destructor: Python
     never removes a C++ QSGRenderContext.
-  - Qt's 'void QSGRenderContext::beginNextFrame(QSGRenderer *renderer, const
-    QSGRenderTarget &renderTarget, RenderPassCallback mainPassRecordingStart,
-    RenderPassCallback mainPassRecordingEnd, void *callbackUserData)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'bool operator==(const QSGRenderContext::FontKey &f1, const
     QSGRenderContext::FontKey &f2)': an operator between other classes,
     written inside this one.
@@ -115,9 +112,6 @@ class QSGRenderContext(QObject):
   - Qt tells when it has removed the C++ QSGRenderContext. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSGRenderContext that has no cute function yet,
-    'beginNextFrame', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QSGRenderContext, each a class in here as in
@@ -135,6 +129,344 @@ class QSGRenderContext(QObject):
 
   #  The classes Qt writes inside QSGRenderContext, each a class in here as
   #  in C++.
+
+  class FontKey(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGRenderContext::FontKey: a plain Python object
+    standing in front of one C++ QSGRenderContext::FontKey.
+
+    C++ hands a QSGRenderContext::FontKey around as a copy, so every C++
+    QSGRenderContext::FontKey behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGRenderContext::FontKey yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGRenderContext::FontKey that Python can read are attributes, 6 in all:
+    'faceId', 'style', 'weight', 'renderTypeQuality', 'familyName',
+    'styleName'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGRenderContext::FontKey::~FontKey()': the destructor: Python
+      removes its C++ QSGRenderContext::FontKey by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGRenderContext::FontKey is created at the first use, not by
+      'QSGRenderContext::FontKey(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGRenderContext::FontKey back gives a copy the
+      ritual made for Python, in a new cute QSGRenderContext::FontKey.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QRawFont = WAIT['QRawFont']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGRenderContext::FontKey'
+
+    #  Qt's '~QSGRenderContext::FontKey()'. Naming it makes this a value
+    #  class: Python owns every C++ QSGRenderContext::FontKey behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QSGRenderContext7FontKeyD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGRenderContext::FontKey, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    faceId = Field()
+    style = Field()
+    weight = Field()
+    renderTypeQuality = Field()
+    familyName = Field()
+    styleName = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @faceId.GET
+    def _getFaceId(self) -> QFontEngine.FaceId:
+      """
+      Reads Qt's data member 'QFontEngine::FaceId
+      QSGRenderContext::FontKey::faceId' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QSGRenderContext::FontKey. It keeps this object alive while it is held.
+      """
+      #  reads the data member QFontEngine::FaceId
+      #      QSGRenderContext::FontKey::faceId
+      address = self.uglySide.call(
+          'ritual_get_16QSGRenderContext7FontKey6faceId',
+      )
+      return QFontEngine.FaceId._cuteInside(address, self)
+
+    @style.GET
+    def _getStyle(self) -> QFont.Style:
+      """
+      Reads Qt's data member 'QFont::Style QSGRenderContext::FontKey::style'.
+      """
+      #  reads the data member QFont::Style QSGRenderContext::FontKey::style
+      return QFont.Style(self.uglySide.call(
+          'ritual_get_16QSGRenderContext7FontKey5style',
+      ))
+
+    @weight.GET
+    def _getWeight(self) -> int:
+      """
+      Reads Qt's data member 'int QSGRenderContext::FontKey::weight'.
+      """
+      #  reads the data member int QSGRenderContext::FontKey::weight
+      return self.uglySide.call(
+          'ritual_get_16QSGRenderContext7FontKey6weight',
+      )
+
+    @renderTypeQuality.GET
+    def _getRenderTypeQuality(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSGRenderContext::FontKey::renderTypeQuality'.
+      """
+      #  reads the data member int
+      #      QSGRenderContext::FontKey::renderTypeQuality
+      return self.uglySide.call(
+          'ritual_get_16QSGRenderContext7FontKey17renderTypeQuality',
+      )
+
+    @familyName.GET
+    def _getFamilyName(self) -> str:
+      """
+      Reads Qt's data member 'QString QSGRenderContext::FontKey::familyName'.
+      """
+      #  reads the data member QString QSGRenderContext::FontKey::familyName
+      return self.uglySide.call(
+          'ritual_get_16QSGRenderContext7FontKey10familyName',
+      )
+
+    @styleName.GET
+    def _getStyleName(self) -> str:
+      """
+      Reads Qt's data member 'QString QSGRenderContext::FontKey::styleName'.
+      """
+      #  reads the data member QString QSGRenderContext::FontKey::styleName
+      return self.uglySide.call(
+          'ritual_get_16QSGRenderContext7FontKey9styleName',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @faceId.SET
+    def _setFaceId(self, value: QFontEngine.FaceId) -> None:
+      """
+      Writes Qt's data member 'QFontEngine::FaceId
+      QSGRenderContext::FontKey::faceId'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFontEngine.FaceId):
+        raise TypeException('faceId', value, QFontEngine.FaceId)
+      #  writes the data member QFontEngine::FaceId
+      #      QSGRenderContext::FontKey::faceId
+      self.uglySide.call(
+          'ritual_set_16QSGRenderContext7FontKey6faceId',
+          self._valueOf(value),
+      )
+
+    @style.SET
+    def _setStyle(self, value: QFont.Style) -> None:
+      """
+      Writes Qt's data member 'QFont::Style
+      QSGRenderContext::FontKey::style'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFont.Style):
+        raise TypeException('style', value, QFont.Style)
+      #  writes the data member QFont::Style QSGRenderContext::FontKey::style
+      self.uglySide.call(
+          'ritual_set_16QSGRenderContext7FontKey5style', value.value,
+      )
+
+    @weight.SET
+    def _setWeight(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSGRenderContext::FontKey::weight'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('weight', value, int)
+      #  writes the data member int QSGRenderContext::FontKey::weight
+      self.uglySide.call(
+          'ritual_set_16QSGRenderContext7FontKey6weight', value,
+      )
+
+    @renderTypeQuality.SET
+    def _setRenderTypeQuality(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSGRenderContext::FontKey::renderTypeQuality'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('renderTypeQuality', value, int)
+      #  writes the data member int
+      #      QSGRenderContext::FontKey::renderTypeQuality
+      self.uglySide.call(
+          'ritual_set_16QSGRenderContext7FontKey17renderTypeQuality', value,
+      )
+
+    @familyName.SET
+    def _setFamilyName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QSGRenderContext::FontKey::familyName'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('familyName', value, str)
+      #  writes the data member QString QSGRenderContext::FontKey::familyName
+      self.uglySide.call(
+          'ritual_set_16QSGRenderContext7FontKey10familyName', value,
+      )
+
+    @styleName.SET
+    def _setStyleName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QSGRenderContext::FontKey::styleName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('styleName', value, str)
+      #  writes the data member QString QSGRenderContext::FontKey::styleName
+      self.uglySide.call(
+          'ritual_set_16QSGRenderContext7FontKey9styleName', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FontKey:
+      """
+      Gives a new QSGRenderContext::FontKey made by Qt's copy constructor: a
+      C++ QSGRenderContext::FontKey of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QSGRenderContext.FontKey(self)
+
+    def __deepcopy__(self, memo: dict) -> FontKey:
+      """As '__copy__': C++ copies a QSGRenderContext::FontKey whole."""
+      return QSGRenderContext.FontKey(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QRawFont, int)
+    def __init__(self, font: QRawFont, renderTypeQuality: int) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRenderContext::FontKey::FontKey(const QRawFont &font, int
+      renderTypeQuality)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrendercontext-fontkey.html#FontKey
+
+      Parameters
+      ----------
+
+      font : QRawFont
+        Passed on as a value: Qt reads the C++ QRawFont, which stays Python's
+        own.
+
+      renderTypeQuality : int
+        Passed on as it is.
+      """
+      #  QSGRenderContext::FontKey::FontKey(const QRawFont &font, int
+      #      renderTypeQuality)
+      self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.call(
+          'ritual_ZN16QSGRenderContext7FontKeyC1ERK8QRawFonti',
+          self._valueOf(font), renderTypeQuality,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGRenderContext.FontKey) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRenderContext::FontKey::FontKey(const QSGRenderContext::FontKey
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrendercontext-fontkey.html#FontKey
+
+      Parameters
+      ----------
+
+      other : QSGRenderContext.FontKey
+        Passed on as a value: Qt reads the C++ QSGRenderContext::FontKey,
+        which stays Python's own.
+      """
+      #  QSGRenderContext::FontKey::FontKey(const QSGRenderContext::FontKey
+      #      &other)
+      self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.call(
+          'ritual_ZN16QSGRenderContext7FontKeyC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class InitParams(CuteMixin, metaclass=MetaCute):
     """
@@ -344,6 +676,11 @@ class QSGRenderContext(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGRenderContext'
+  #  The signals Qt declares in QSGRenderContext, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'initialized', 'invalidated', 'releaseCachedResourcesRequested',
+  )
 
   #  What C++ makes a QSGRenderContext of, unasked, where a QSGRenderContext
   #  is taken: the one argument of each constructor Qt does not declare
@@ -844,6 +1181,69 @@ class QSGRenderContext(QObject):
         ritual, devicePixelRatio, self._addressOf(cb), self._valueOf(config),
     )
 
+  @overload(QSGRenderer, QSGRenderTarget, int, int, object)
+  @overload(QSGRenderer, QSGRenderTarget, int, NoneType, object)
+  @overload(QSGRenderer, QSGRenderTarget, NoneType, int, object)
+  @overload(QSGRenderer, QSGRenderTarget, NoneType, NoneType, object)
+  @overload(NoneType, QSGRenderTarget, int, int, object)
+  @overload(NoneType, QSGRenderTarget, int, NoneType, object)
+  @overload(NoneType, QSGRenderTarget, NoneType, int, object)
+  @overload(NoneType, QSGRenderTarget, NoneType, NoneType, object)
+  def beginNextFrame(
+      self,
+      renderer: Optional[QSGRenderer],
+      renderTarget: QSGRenderTarget,
+      mainPassRecordingStart: Optional[int],
+      mainPassRecordingEnd: Optional[int],
+      callbackUserData: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGRenderContext::beginNextFrame(QSGRenderer *renderer,
+    const QSGRenderTarget &renderTarget, RenderPassCallback
+    mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd, void
+    *callbackUserData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrendercontext.html#beginNextFrame
+
+    Parameters
+    ----------
+
+    renderer : Optional[QSGRenderer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderTarget : QSGRenderTarget
+      Passed on as a value: Qt reads the C++ QSGRenderTarget, which stays
+      Python's own.
+
+    mainPassRecordingStart : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    mainPassRecordingEnd : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    callbackUserData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSGRenderContext::beginNextFrame(QSGRenderer *renderer, const
+    #      QSGRenderTarget &renderTarget, RenderPassCallback
+    #      mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd,
+    #      void *callbackUserData)
+    callbackUserData = self._memoryOf(callbackUserData, None, True)
+    self.uglySide.call(
+        'ritual_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK15QSGR'
+        'enderTargetPFvPvES7_S5_',
+        self._addressOf(renderer), self._valueOf(renderTarget),
+        mainPassRecordingStart, mainPassRecordingEnd, callbackUserData[0],
+    )
+
   @overload(QSGRenderer)
   @overload(NoneType)
   def renderNextFrame(self, renderer: Optional[QSGRenderer]) -> None:
@@ -1208,19 +1608,3 @@ class QSGRenderContext(QObject):
         'ritual_ZN16QSGRenderContext23textureFactoryDestroyedEP7QObject',
         self._addressOf(o, 'QObject'),
     )
-
-  @staticmethod
-  def beginNextFrame(*__, **_) -> Never:
-    """
-    Qt's 'void QSGRenderContext::beginNextFrame(QSGRenderer *renderer, const
-    QSGRenderTarget &renderTarget, RenderPassCallback mainPassRecordingStart,
-    RenderPassCallback mainPassRecordingEnd, void *callbackUserData)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSGRenderContext.beginNextFrame' has no cute function yet. Qt's "
-        "'void QSGRenderContext::beginNextFrame(QSGRenderer *renderer, "
-        "const QSGRenderTarget &renderTarget, RenderPassCallback "
-        "mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd, "
-        "void *callbackUserData)': takes a type Python has no way to hand "
-        "over yet.")

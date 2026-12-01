@@ -46,7 +46,7 @@ class QWaylandQuickHardwareLayer(QObject):
   -----------
 
   Every function of Qt's QWaylandQuickHardwareLayer that has a ritual and
-  that Python can call so far, 10 names in all: 'metaObject', 'tr',
+  that Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
   'stackingLevel', 'setStackingLevel', 'waylandItem', 'classBegin',
   'componentComplete', 'setSceneGraphPainting', 'initialize',
   'stackingLevelChanged'. It can be made from Python, in 1 way; see
@@ -59,12 +59,10 @@ class QWaylandQuickHardwareLayer(QObject):
     of Qt's own inner workings.
   - Qt's 'int QWaylandQuickHardwareLayer::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandQuickHardwareLayerPrivate
-    *QWaylandQuickHardwareLayer::d_func()': gives
-    'QWaylandQuickHardwareLayerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandQuickHardwareLayerPrivate
-    *QWaylandQuickHardwareLayer::d_func() const': gives
-    'QWaylandQuickHardwareLayerPrivate', which has no cute class yet.
+    *QWaylandQuickHardwareLayer::d_func() const': takes in Python what
+    'QWaylandQuickHardwareLayerPrivate *QWaylandQuickHardwareLayer::d_func()'
+    takes.
   - Qt's 'QWaylandQuickHardwareLayer::~QWaylandQuickHardwareLayer()': the
     destructor: Python never removes a C++ QWaylandQuickHardwareLayer.
 
@@ -144,6 +142,9 @@ class QWaylandQuickHardwareLayer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickHardwareLayer'
+  #  The signals Qt declares in QWaylandQuickHardwareLayer, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('stackingLevelChanged',)
 
   #  A C++ QWaylandQuickHardwareLayer Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -320,6 +321,27 @@ class QWaylandQuickHardwareLayer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandQuickHardwareLayerPrivate
+    *QWaylandQuickHardwareLayer::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickhardwarelayer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandQuickHardwareLayerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandQuickHardwareLayerPrivate
+    #      *QWaylandQuickHardwareLayer::d_func()
+    return self.uglySide.call(
+        'ritual_ZN26QWaylandQuickHardwareLayer6d_funcEv',
+    )
 
   def classBegin(self) -> None:
     """

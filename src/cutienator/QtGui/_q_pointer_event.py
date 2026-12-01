@@ -23,12 +23,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject
-  from . import QEventPoint
+  from . import QEventPoint, QInputDevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEventPoint = WAIT['QEventPoint']
+  QInputDevice = WAIT['QInputDevice']
   QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,6 +45,10 @@ class QPointerEvent(QInputEvent):
   It is built on the cute 'QInputEvent', as Qt's QPointerEvent is built on
   Qt's QInputEvent, and has everything that class has.
 
+  C++ hands a QPointerEvent around as a copy, so every C++ QPointerEvent
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -53,7 +58,7 @@ class QPointerEvent(QInputEvent):
   'allPointsGrabbed', 'isBeginEvent', 'isUpdateEvent', 'isEndEvent',
   'allPointsAccepted', 'setAccepted', 'exclusiveGrabber',
   'setExclusiveGrabber', 'clearPassiveGrabbers', 'addPassiveGrabber',
-  'removePassiveGrabber'. It can be made from Python, in 2 ways; see
+  'removePassiveGrabber'. It can be made from Python, in 3 ways; see
   '__init__'. The data members of Qt's QPointerEvent that Python can read are
   attributes, 1 in all: 'm_points'; see the section 'NAMESPACE'.
 
@@ -62,13 +67,10 @@ class QPointerEvent(QInputEvent):
 
   - Qt's 'QPointerEvent &QPointerEvent::operator=(const QPointerEvent
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QPointerEvent::~QPointerEvent()': the destructor: Python never
-    removes a C++ QPointerEvent.
+  - Qt's 'QPointerEvent::~QPointerEvent()': the destructor: Python removes
+    its C++ QPointerEvent by it, and has no other use for it.
   - Qt's 'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
     QEventPoint &point) const': gives a type Python has no way to take yet.
-  - Qt's 'QPointerEvent::QPointerEvent(Type type, SinglePointEventTag a1,
-    const QInputDevice *dev, Qt::KeyboardModifiers modifiers)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,7 +87,8 @@ class QPointerEvent(QInputEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QPointerEvent.
+  - A function giving a QPointerEvent back gives a copy the ritual made for
+    Python, in a new cute QPointerEvent.
   - Each name of Qt's QPointerEvent that has no cute function yet,
     'passiveGrabbers', holds a function that raises 'NotImplementedError',
     and its docstring says why.
@@ -129,6 +132,11 @@ class QPointerEvent(QInputEvent):
            ()),
       ),
   }
+
+  #  Qt's '~QPointerEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QPointerEvent behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN13QPointerEventD1Ev'
 
   #  Fallback Variables
 
@@ -438,6 +446,17 @@ class QPointerEvent(QInputEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPointerEvent:
+    """
+    Gives a new QPointerEvent made by Qt's copy constructor: a C++
+    QPointerEvent of its own, which Python owns, holding what this one holds.
+    """
+    return QPointerEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QPointerEvent:
+    """As '__copy__': C++ copies a QPointerEvent whole."""
+    return QPointerEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,14 +473,18 @@ class QPointerEvent(QInputEvent):
     ----------
 
     a0 : QPointerEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QPointerEvent, which stays
+      Python's own.
     """
     #  QPointerEvent::QPointerEvent(const QPointerEvent &a0)
     self._noteCreation(QPointerEvent, lambda: Rituals.call(
-        'ritual_ZN13QPointerEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN13QPointerEventC1ERKS_', self._valueOf(a0),
     ))
 
+  @overload(QEvent.Type, QPointingDevice)
+  @overload(QEvent.Type, NoneType)
+  @overload(QEvent.Type, QPointingDevice, Qt.KeyboardModifiers)
+  @overload(QEvent.Type, NoneType, Qt.KeyboardModifiers)
   @overload(
       QEvent.Type, QPointingDevice, Qt.KeyboardModifiers, QList[QEventPoint],
   )
@@ -470,8 +493,8 @@ class QPointerEvent(QInputEvent):
       self,
       type: QEvent.Type,
       dev: Optional[QPointingDevice],
-      modifiers: Qt.KeyboardModifiers,
-      points: QList[QEventPoint],
+      modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+      points: Optional[QList[QEventPoint]] = None,
   ) -> None:
     """
     Notes what was given, for Qt's 'QPointerEvent::QPointerEvent(Type type,
@@ -491,20 +514,75 @@ class QPointerEvent(QInputEvent):
       object.
 
     modifiers : Qt.KeyboardModifiers
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
 
-    points : QList[QEventPoint]
+    points : Optional[QList[QEventPoint]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QEventPoint]()' is then passed on.
     """
     #  QPointerEvent::QPointerEvent(Type type, const QPointingDevice *dev,
     #      Qt::KeyboardModifiers modifiers, const QList<QEventPoint> &points)
+    if points is None:
+      from . import QEventPoint
+      points = QList[QEventPoint]()
     self._noteCreation(QPointerEvent, lambda: Rituals.call(
         'ritual_ZN13QPointerEventC1EN6QEvent4TypeEPK15QPointingDevice6QFlag'
         'sIN2Qt16KeyboardModifierEERK5QListI11QEventPointE',
         type.value, self._addressOf(dev), modifiers.value,
         self._valueOf(points),
+    ))
+
+  @overload(QEvent.Type, QEvent.SinglePointEventTag, QInputDevice)
+  @overload(QEvent.Type, QEvent.SinglePointEventTag, NoneType)
+  @overload(
+      QEvent.Type, QEvent.SinglePointEventTag, QInputDevice,
+      Qt.KeyboardModifiers,
+  )
+  @overload(
+      QEvent.Type, QEvent.SinglePointEventTag, NoneType,
+      Qt.KeyboardModifiers,
+  )
+  def __init__(
+      self,
+      type: QEvent.Type,
+      a1: QEvent.SinglePointEventTag,
+      dev: Optional[QInputDevice],
+      modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QPointerEvent::QPointerEvent(Type type,
+    SinglePointEventTag a1, const QInputDevice *dev, Qt::KeyboardModifiers
+    modifiers)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpointerevent.html#QPointerEvent
+
+    Parameters
+    ----------
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    a1 : QEvent.SinglePointEventTag
+      Passed on as a value: Qt reads the C++ QEvent::SinglePointEventTag,
+      which stays Python's own.
+
+    dev : Optional[QInputDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+    """
+    #  QPointerEvent::QPointerEvent(Type type, SinglePointEventTag a1, const
+    #      QInputDevice *dev, Qt::KeyboardModifiers modifiers)
+    self._noteCreation(QPointerEvent, lambda: Rituals.call(
+        'ritual_ZN13QPointerEventC1EN6QEvent4TypeENS0_19SinglePointEventTag'
+        'EPK12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE',
+        type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

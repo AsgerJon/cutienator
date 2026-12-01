@@ -7,6 +7,7 @@ QStringEncoder binding of the Qt C++
 #  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -15,9 +16,13 @@ from ..occult import Rituals
 from . import QStringConverter, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QByteArray
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStringEncoder(QStringConverter):
@@ -32,21 +37,15 @@ class QStringEncoder(QStringConverter):
   -----------
 
   Every function of Qt's QStringEncoder that has a ritual and that Python can
-  call so far, 4 names in all: 'requiredSpace', 'invalidateAndReturnNull',
-  'encodeAsByteArrayImpl', 'encodeAsByteArray'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  call so far, 5 names in all: 'requiredSpace', 'appendToBuffer',
+  'invalidateAndReturnNull', 'encodeAsByteArrayImpl', 'encodeAsByteArray'. It
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QStringEncoder::QStringEncoder(const Interface *i)': names
-    'QStringConverter::Interface', which has no cute class yet.
-  - Qt's 'char *QStringEncoder::appendToBuffer(char *out, QStringView in)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'FinalizeResult QStringEncoder::finalize(char *out, qsizetype
-    maxlen)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
+    maxlen)': gives a type Python has no way to take yet.
   - Qt's 'FinalizeResult QStringEncoder::finalize()': gives a type Python has
     no way to take yet.
 
@@ -67,9 +66,9 @@ class QStringEncoder(QStringConverter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStringEncoder.
-  - Each name of Qt's QStringEncoder that has no cute function yet,
-    'appendToBuffer', 'encode', 'finalize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QStringEncoder that has no cute function yet, 'encode',
+    'finalize', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +129,28 @@ class QStringEncoder(QStringConverter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QStringConverter.Interface)
+  @overload(NoneType)
+  def __init__(self, i: Optional[QStringConverter.Interface]) -> None:
+    """
+    Notes what was given, for Qt's 'QStringEncoder::QStringEncoder(const
+    Interface *i)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringencoder.html#QStringEncoder
+
+    Parameters
+    ----------
+
+    i : Optional[QStringConverter.Interface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QStringEncoder::QStringEncoder(const Interface *i)
+    self._noteCreation(QStringEncoder, lambda: Rituals.call(
+        'ritual_ZN14QStringEncoderC1EPKN16QStringConverter9InterfaceE',
+        self._addressOf(i),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -225,6 +246,41 @@ class QStringEncoder(QStringConverter):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object, str)
+  def appendToBuffer(self, out: object, in_: str) -> Optional[int]:
+    """
+    Calls Qt's 'char *QStringEncoder::appendToBuffer(char *out, QStringView
+    in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringencoder.html#appendToBuffer
+
+    Parameters
+    ----------
+
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QStringEncoder::appendToBuffer(char *out, QStringView in)
+    out = self._memoryOf(out, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN14QStringEncoder14appendToBufferEPc11QStringView',
+        out[0], in_,
+    )
+
   def invalidateAndReturnNull(self) -> QByteArray:
     """
     Calls Qt's 'QByteArray QStringEncoder::invalidateAndReturnNull()'.
@@ -303,19 +359,6 @@ class QStringEncoder(QStringConverter):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
-  def appendToBuffer(*__, **_) -> Never:
-    """
-    Qt's 'char *QStringEncoder::appendToBuffer(char *out, QStringView in)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QStringEncoder.appendToBuffer' has no cute function yet. Qt's "
-        "'char *QStringEncoder::appendToBuffer(char *out, QStringView in)': "
-        "takes the address of numbers Qt writes, 'char', and Python cannot "
-        "know how many Qt writes there.")
-
-  @staticmethod
   def encode(*__, **_) -> Never:
     """
     - Qt's 'QStringEncoder::encode': a template: a pattern and no single
@@ -337,15 +380,13 @@ class QStringEncoder(QStringConverter):
   def finalize(*__, **_) -> Never:
     """
     - Qt's 'FinalizeResult QStringEncoder::finalize(char *out, qsizetype
-      maxlen)': takes the address of numbers Qt writes, 'char', and Python
-      cannot know how many Qt writes there.
+      maxlen)': gives a type Python has no way to take yet.
     - Qt's 'FinalizeResult QStringEncoder::finalize()': gives a type Python
       has no way to take yet.
     """
     raise NotImplementedError(
         "'QStringEncoder.finalize' has no cute function yet. Qt's "
         "'FinalizeResult QStringEncoder::finalize(char *out, qsizetype "
-        "maxlen)': takes the address of numbers Qt writes, 'char', and "
-        "Python cannot know how many Qt writes there. Qt's 'FinalizeResult "
-        "QStringEncoder::finalize()': gives a type Python has no way to "
-        "take yet.")
+        "maxlen)': gives a type Python has no way to take yet. Qt's "
+        "'FinalizeResult QStringEncoder::finalize()': gives a type Python "
+        "has no way to take yet.")

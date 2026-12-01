@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QPlatformBackingStoreRhiConfig, QRhi, QSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QRhiSwapChain, QSurfaceFormat, QWindow
 else:
@@ -52,12 +52,13 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBackingStoreRhiSupport that has a ritual and that
-  Python can call so far, 9 names in all: 'reset', 'setFormat', 'setWindow',
+  Python can call so far, 10 names in all: 'reset', 'setFormat', 'setWindow',
   'setConfig', 'create', 'swapChainForWindow', 'surfaceTypeForConfig',
-  'apiToRhiBackend', 'rhi'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QBackingStoreRhiSupport that Python
-  can read are attributes, 5 in all: 'm_format', 'm_window', 'm_config',
-  'm_rhi', 'm_openGLFallbackSurface'; see the section 'NAMESPACE'.
+  'checkForceRhi', 'apiToRhiBackend', 'rhi'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QBackingStoreRhiSupport that
+  Python can read are attributes, 5 in all: 'm_format', 'm_window',
+  'm_config', 'm_rhi', 'm_openGLFallbackSurface'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +66,6 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBackingStoreRhiSupport::~QBackingStoreRhiSupport()': the
     destructor: Python removes its C++ QBackingStoreRhiSupport by it, and has
     no other use for it.
-  - Qt's 'bool
-    QBackingStoreRhiSupport::checkForceRhi(QPlatformBackingStoreRhiConfig
-    *outConfig, QSurface::SurfaceType *outType)': names
-    'QSurface::SurfaceType', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,10 +79,297 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBackingStoreRhiSupport back gives a copy the ritual
     made for Python, in a new cute QBackingStoreRhiSupport.
-  - Each name of Qt's QBackingStoreRhiSupport that has no cute function yet,
-    'checkForceRhi', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
+
+  #  The classes Qt writes inside QBackingStoreRhiSupport, each a class in
+  #  here as in C++.
+
+  class SwapchainData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QBackingStoreRhiSupport::SwapchainData: a plain
+    Python object standing in front of one C++
+    QBackingStoreRhiSupport::SwapchainData.
+
+    C++ hands a QBackingStoreRhiSupport::SwapchainData around as a copy, so
+    every C++ QBackingStoreRhiSupport::SwapchainData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QBackingStoreRhiSupport::SwapchainData that has a
+    ritual and that Python can call so far, 1 name in all: 'reset'. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QBackingStoreRhiSupport::SwapchainData that Python can read are
+    attributes, 3 in all: 'swapchain', 'renderPassDescriptor',
+    'windowWatcher'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QBackingStoreRhiSupport::SwapchainData::~SwapchainData()': the
+      destructor: Python removes its C++
+      QBackingStoreRhiSupport::SwapchainData by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QBackingStoreRhiSupport::SwapchainData is created at the first
+      use, not by 'QBackingStoreRhiSupport::SwapchainData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QBackingStoreRhiSupport::SwapchainData back gives a
+      copy the ritual made for Python, in a new cute
+      QBackingStoreRhiSupport::SwapchainData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QBackingStoreRhiSupport::SwapchainData'
+
+    #  Qt's '~QBackingStoreRhiSupport::SwapchainData()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QBackingStoreRhiSupport::SwapchainData behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN23QBackingStoreRhiSupport13SwapchainDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QBackingStoreRhiSupport::SwapchainData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    swapchain = Field()
+    renderPassDescriptor = Field()
+    windowWatcher = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @swapchain.GET
+    def _getSwapchain(self) -> Optional[QRhiSwapChain]:
+      """
+      Reads Qt's data member 'QRhiSwapChain *
+      QBackingStoreRhiSupport::SwapchainData::swapchain'.
+      """
+      #  reads the data member QRhiSwapChain *
+      #      QBackingStoreRhiSupport::SwapchainData::swapchain
+      address = self.uglySide.call(
+          'ritual_get_23QBackingStoreRhiSupport13SwapchainData9swapchain',
+      )
+      from . import QRhiSwapChain
+      return QRhiSwapChain._cuteAt(address)
+
+    @renderPassDescriptor.GET
+    def _getRenderPassDescriptor(self) -> Optional[QRhiRenderPassDescriptor]:
+      """
+      Reads Qt's data member 'QRhiRenderPassDescriptor *
+      QBackingStoreRhiSupport::SwapchainData::renderPassDescriptor'.
+      """
+      #  reads the data member QRhiRenderPassDescriptor *
+      #      QBackingStoreRhiSupport::SwapchainData::renderPassDescriptor
+      address = self.uglySide.call(
+          'ritual_get_23QBackingStoreRhiSupport13SwapchainData20renderPassD'
+          'escriptor',
+      )
+      from . import QRhiRenderPassDescriptor
+      return QRhiRenderPassDescriptor._cuteAt(address)
+
+    @windowWatcher.GET
+    def _getWindowWatcher(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QBackingStoreRhiSupport::SwapchainData::windowWatcher'.
+      """
+      #  reads the data member QObject *
+      #      QBackingStoreRhiSupport::SwapchainData::windowWatcher
+      address = self.uglySide.call(
+          'ritual_get_23QBackingStoreRhiSupport13SwapchainData13windowWatch'
+          'er',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @swapchain.SET
+    def _setSwapchain(self, value: QRhiSwapChain) -> None:
+      """
+      Writes Qt's data member 'QRhiSwapChain *
+      QBackingStoreRhiSupport::SwapchainData::swapchain'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QRhiSwapChain
+      if not isinstance(value, (QRhiSwapChain, NoneType)):
+        raise TypeException('swapchain', value, QRhiSwapChain, NoneType)
+      #  writes the data member QRhiSwapChain *
+      #      QBackingStoreRhiSupport::SwapchainData::swapchain
+      self.uglySide.call(
+          'ritual_set_23QBackingStoreRhiSupport13SwapchainData9swapchain',
+          self._addressOf(value),
+      )
+
+    @renderPassDescriptor.SET
+    def _setRenderPassDescriptor(
+        self,
+        value: QRhiRenderPassDescriptor,
+    ) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderPassDescriptor *
+      QBackingStoreRhiSupport::SwapchainData::renderPassDescriptor'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QRhiRenderPassDescriptor
+      if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+        raise TypeException(
+            'renderPassDescriptor', value, QRhiRenderPassDescriptor, NoneType)
+      #  writes the data member QRhiRenderPassDescriptor *
+      #      QBackingStoreRhiSupport::SwapchainData::renderPassDescriptor
+      self.uglySide.call(
+          'ritual_set_23QBackingStoreRhiSupport13SwapchainData20renderPassD'
+          'escriptor',
+          self._addressOf(value),
+      )
+
+    @windowWatcher.SET
+    def _setWindowWatcher(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QBackingStoreRhiSupport::SwapchainData::windowWatcher'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('windowWatcher', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QBackingStoreRhiSupport::SwapchainData::windowWatcher
+      self.uglySide.call(
+          'ritual_set_23QBackingStoreRhiSupport13SwapchainData13windowWatch'
+          'er',
+          self._addressOf(value, 'QObject'),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SwapchainData:
+      """
+      Gives a new QBackingStoreRhiSupport::SwapchainData made by Qt's copy
+      constructor: a C++ QBackingStoreRhiSupport::SwapchainData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QBackingStoreRhiSupport.SwapchainData(self)
+
+    def __deepcopy__(self, memo: dict) -> SwapchainData:
+      """As '__copy__': C++ copies a QBackingStoreRhiSupport::SwapchainData whole."""
+      return QBackingStoreRhiSupport.SwapchainData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QBackingStoreRhiSupport::SwapchainData::SwapchainData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbackingstorerhisupport-swapchaindata.html
+      """
+      #  QBackingStoreRhiSupport::SwapchainData::SwapchainData()
+      self._noteCreation(
+          QBackingStoreRhiSupport.SwapchainData, lambda: Rituals.call(
+              'ritual_ZN23QBackingStoreRhiSupport13SwapchainDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QBackingStoreRhiSupport.SwapchainData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QBackingStoreRhiSupport::SwapchainData::SwapchainData(const
+      QBackingStoreRhiSupport::SwapchainData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbackingstorerhisupport-swapchaindata.html
+
+      Parameters
+      ----------
+
+      other : QBackingStoreRhiSupport.SwapchainData
+        Passed on as a value: Qt reads the C++
+        QBackingStoreRhiSupport::SwapchainData, which stays Python's own.
+      """
+      #  QBackingStoreRhiSupport::SwapchainData::SwapchainData(const
+      #      QBackingStoreRhiSupport::SwapchainData &other)
+      self._noteCreation(
+          QBackingStoreRhiSupport.SwapchainData, lambda: Rituals.call(
+              'ritual_ZN23QBackingStoreRhiSupport13SwapchainDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def reset(self) -> None:
+      """
+      Calls Qt's 'void QBackingStoreRhiSupport::SwapchainData::reset()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbackingstorerhisupport-swapchaindata.html#reset
+      """
+      #  void QBackingStoreRhiSupport::SwapchainData::reset()
+      self.uglySide.call(
+          'ritual_ZN23QBackingStoreRhiSupport13SwapchainData5resetEv',
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +411,44 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
         'formBackingStoreRhiConfig',
         CuteMixin._valueOf(config),
     ))
+
+  @staticmethod
+  @overload(QPlatformBackingStoreRhiConfig, int)
+  @overload(QPlatformBackingStoreRhiConfig, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def checkForceRhi(
+      outConfig: Optional[QPlatformBackingStoreRhiConfig],
+      outType: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QBackingStoreRhiSupport::checkForceRhi(QPlatformBackingStoreRhiConfig
+    *outConfig, QSurface::SurfaceType *outType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbackingstorerhisupport.html#checkForceRhi
+
+    Parameters
+    ----------
+
+    outConfig : Optional[QPlatformBackingStoreRhiConfig]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    outType : Optional[int]
+      The address of a 'QSurface::SurfaceType', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  bool QBackingStoreRhiSupport::checkForceRhi(
+    #      QPlatformBackingStoreRhiConfig *outConfig, QSurface::SurfaceType
+    #      *outType)
+    return Rituals.call(
+        'ritual_ZN23QBackingStoreRhiSupport13checkForceRhiEP30QPlatformBack'
+        'ingStoreRhiConfigPN8QSurface11SurfaceTypeE',
+        CuteMixin._addressOf(outConfig), outType,
+    )
 
   @staticmethod
   @overload(QPlatformBackingStoreRhiConfig.Api)
@@ -569,18 +891,3 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
     )
     from . import QRhiSwapChain
     return QRhiSwapChain._cuteAt(address)
-
-  @staticmethod
-  def checkForceRhi(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QBackingStoreRhiSupport::checkForceRhi(QPlatformBackingStoreRhiConfig
-    *outConfig, QSurface::SurfaceType *outType)': names
-    'QSurface::SurfaceType', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBackingStoreRhiSupport.checkForceRhi' has no cute function yet. "
-        "Qt's 'bool "
-        "QBackingStoreRhiSupport::checkForceRhi(QPlatformBackingStoreRhiConf"
-        "ig *outConfig, QSurface::SurfaceType *outType)': names "
-        "'QSurface::SurfaceType', which has no cute class yet.")

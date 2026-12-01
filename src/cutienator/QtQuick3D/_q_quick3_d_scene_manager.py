@@ -12,6 +12,7 @@ QQuick3DSceneManager binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,7 +27,7 @@ from ..QtCore import QList, QObject
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQuick import QQuickWindow
@@ -58,20 +59,21 @@ class QQuick3DSceneManager(QObject):
   -----------
 
   Every function of Qt's QQuick3DSceneManager that has a ritual and that
-  Python can call so far, 26 names in all: 'metaObject', 'tr', 'setWindow',
+  Python can call so far, 29 names in all: 'metaObject', 'tr', 'setWindow',
   'window', 'dirtyItem', 'requestUpdate', 'cleanup', 'polishItems',
   'forcePolish', 'sync', 'preSync', 'cleanupNodes',
   'updateDirtyResourceNodes', 'updateDirtySpatialNodes',
   'updateDiryExtensions', 'updateDirtyResourceSecondPass',
   'updateDirtyResource', 'updateDirtySpatialNode', 'updateBoundingBoxes',
   'lookUpNode', 'resourceListIndex', 'nodeListIndex', 'extensionListIndex',
-  'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSceneManager that Python can read are attributes, 9 in all:
-  'dirtyBoundingBoxList', 'resourceCleanupQueue', 'qsgDynamicTextures',
-  'autoRegisteredExtensions', 'userRenderPasses', 'm_window',
-  'inputHandlingEnabled', 'sharedResourceRemoved',
-  'autoRegisteredExtensionsDirty'; see the section 'NAMESPACE'.
+  'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged',
+  'updateResources', 'updateNodes', 'updateExtensions'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DSceneManager that Python can read are attributes, 8 in all:
+  'dirtyBoundingBoxList', 'resourceCleanupQueue', 'autoRegisteredExtensions',
+  'userRenderPasses', 'm_window', 'inputHandlingEnabled',
+  'sharedResourceRemoved', 'autoRegisteredExtensionsDirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +84,10 @@ class QQuick3DSceneManager(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DSceneManager::~QQuick3DSceneManager()': the destructor:
     Python never removes a C++ QQuick3DSceneManager.
-  - Qt's 'SyncResult QQuick3DSceneManager::updateResources(QQuick3DObject
-    **listHead)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuick3DSceneManager::updateNodes(QQuick3DObject **listHead)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'SyncResult QQuick3DSceneManager::updateExtensions(QQuick3DObject
-    **listHead)': takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member QVector<QSGDynamicTexture *>
+    QQuick3DSceneManager::qsgDynamicTextures': a list of 'QSGDynamicTexture',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
 
   What has no ritual
   ------------------
@@ -108,9 +108,6 @@ class QQuick3DSceneManager(QObject):
   - Qt tells when it has removed the C++ QQuick3DSceneManager. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DSceneManager that has no cute function yet,
-    'updateExtensions', 'updateNodes', 'updateResources', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DSceneManager, each a class in here as
@@ -557,6 +554,9 @@ class QQuick3DSceneManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSceneManager'
+  #  The signals Qt declares in QQuick3DSceneManager, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('needsUpdate', 'windowChanged')
 
   #  A C++ QQuick3DSceneManager Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -575,7 +575,6 @@ class QQuick3DSceneManager(QObject):
   #  changed has no function writing it, and writing it is refused.
   dirtyBoundingBoxList = Field()
   resourceCleanupQueue = Field()
-  qsgDynamicTextures = Field()
   autoRegisteredExtensions = Field()
   userRenderPasses = Field()
   m_window = Field()
@@ -619,22 +618,6 @@ class QQuick3DSceneManager(QObject):
         'ritual_get_20QQuick3DSceneManager20resourceCleanupQueue',
     )
     return QList[QSSGRenderGraphObject]._cuteInside(address, self)
-
-  @qsgDynamicTextures.GET
-  def _getQsgDynamicTextures(self) -> QList[QSGDynamicTexture]:
-    """
-    Reads Qt's data member 'QVector<QSGDynamicTexture *>
-    QQuick3DSceneManager::qsgDynamicTextures' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QQuick3DSceneManager. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QSGDynamicTexture *>
-    #      QQuick3DSceneManager::qsgDynamicTextures
-    address = self.uglySide.call(
-        'ritual_get_20QQuick3DSceneManager18qsgDynamicTextures',
-    )
-    from ..QtQuick import QSGDynamicTexture
-    return QList[QSGDynamicTexture]._cuteInside(address, self)
 
   @autoRegisteredExtensions.GET
   def _getAutoRegisteredExtensions(self) -> QList[QSSGRenderExtension]:
@@ -814,26 +797,6 @@ class QQuick3DSceneManager(QObject):
     #      QQuick3DSceneManager::resourceCleanupQueue
     self.uglySide.call(
         'ritual_set_20QQuick3DSceneManager20resourceCleanupQueue',
-        self._valueOf(value),
-    )
-
-  @qsgDynamicTextures.SET
-  def _setQsgDynamicTextures(self, value: QList[QSGDynamicTexture]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSGDynamicTexture *>
-    QQuick3DSceneManager::qsgDynamicTextures'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from ..QtQuick import QSGDynamicTexture
-    if isinstance(value, (list, tuple)):
-      value = QList[QSGDynamicTexture](value)
-    if not isinstance(value, QList[QSGDynamicTexture]):
-      raise TypeException(
-          'qsgDynamicTextures', value, QList[QSGDynamicTexture])
-    #  writes the data member QVector<QSGDynamicTexture *>
-    #      QQuick3DSceneManager::qsgDynamicTextures
-    self.uglySide.call(
-        'ritual_set_20QQuick3DSceneManager18qsgDynamicTextures',
         self._valueOf(value),
     )
 
@@ -1287,40 +1250,87 @@ class QQuick3DSceneManager(QObject):
     #  void QQuick3DSceneManager::windowChanged()
     self.uglySide.call('ritual_ZN20QQuick3DSceneManager13windowChangedEv')
 
-  @staticmethod
-  def updateExtensions(*__, **_) -> Never:
+  @overload(object)
+  def updateResources(self, listHead: object) -> int:
     """
-    Qt's 'SyncResult QQuick3DSceneManager::updateExtensions(QQuick3DObject
-    **listHead)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneManager.updateExtensions' has no cute function yet. "
-        "Qt's 'SyncResult "
-        "QQuick3DSceneManager::updateExtensions(QQuick3DObject "
-        "**listHead)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'SyncResult
+    QQuick3DSceneManager::updateResources(QQuick3DObject **listHead)'.
 
-  @staticmethod
-  def updateNodes(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSceneManager::updateNodes(QQuick3DObject **listHead)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneManager.updateNodes' has no cute function yet. Qt's "
-        "'void QQuick3DSceneManager::updateNodes(QQuick3DObject "
-        "**listHead)': takes a type Python has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenemanager.html#updateResources
 
-  @staticmethod
-  def updateResources(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    listHead : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'SyncResult QQuick3DSceneManager::updateResources(QQuick3DObject
-    **listHead)': takes a type Python has no way to hand over yet.
+    #  SyncResult QQuick3DSceneManager::updateResources(QQuick3DObject
+    #      **listHead)
+    listHead = self._memoryOf(listHead, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN20QQuick3DSceneManager15updateResourcesEPP14QQuick3DObjec'
+        't',
+        listHead[0],
+    )
+
+  @overload(object)
+  def updateNodes(self, listHead: object) -> None:
     """
-    raise NotImplementedError(
-        "'QQuick3DSceneManager.updateResources' has no cute function yet. "
-        "Qt's 'SyncResult "
-        "QQuick3DSceneManager::updateResources(QQuick3DObject **listHead)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QQuick3DSceneManager::updateNodes(QQuick3DObject
+    **listHead)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenemanager.html#updateNodes
+
+    Parameters
+    ----------
+
+    listHead : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuick3DSceneManager::updateNodes(QQuick3DObject **listHead)
+    listHead = self._memoryOf(listHead, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN20QQuick3DSceneManager11updateNodesEPP14QQuick3DObject',
+        listHead[0],
+    )
+
+  @overload(object)
+  def updateExtensions(self, listHead: object) -> int:
+    """
+    Calls Qt's 'SyncResult
+    QQuick3DSceneManager::updateExtensions(QQuick3DObject **listHead)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenemanager.html#updateExtensions
+
+    Parameters
+    ----------
+
+    listHead : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  SyncResult QQuick3DSceneManager::updateExtensions(QQuick3DObject
+    #      **listHead)
+    listHead = self._memoryOf(listHead, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN20QQuick3DSceneManager16updateExtensionsEPP14QQuick3DObje'
+        'ct',
+        listHead[0],
+    )
 
 
 #  Qt's 'QList<QQuick3DSceneManager *>': the list of QQuick3DSceneManager,

@@ -148,6 +148,12 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTableViewDelegate'
+  #  The signals Qt declares in QQuickTableViewDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'tableViewChanged', 'currentChanged', 'selectedChanged',
+      'editingChanged',
+  )
 
   #  Fallback Variables
 

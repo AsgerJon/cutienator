@@ -43,24 +43,20 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformOpenGLContext that has a ritual and that
-  Python can call so far, 13 names in all: 'initialize', 'format',
+  Python can call so far, 15 names in all: 'd_func', 'initialize', 'format',
   'swapBuffers', 'defaultFramebufferObject', 'makeCurrent', 'doneCurrent',
-  'beginFrame', 'endFrame', 'isSharing', 'isValid', 'context',
-  'parseOpenGLVersion', 'setContext'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'beginFrame', 'endFrame', 'isSharing', 'isValid', 'getProcAddress',
+  'context', 'parseOpenGLVersion', 'setContext'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPlatformOpenGLContextPrivate *QPlatformOpenGLContext::d_func()':
-    gives 'QPlatformOpenGLContextPrivate', which has no cute class yet.
   - Qt's 'const QPlatformOpenGLContextPrivate
-    *QPlatformOpenGLContext::d_func() const': gives
-    'QPlatformOpenGLContextPrivate', which has no cute class yet.
+    *QPlatformOpenGLContext::d_func() const': takes in Python what
+    'QPlatformOpenGLContextPrivate *QPlatformOpenGLContext::d_func()' takes.
   - Qt's 'QPlatformOpenGLContext::~QPlatformOpenGLContext()': the destructor:
     Python never removes a C++ QPlatformOpenGLContext.
-  - Qt's 'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
-    *procName)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -81,8 +77,8 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformOpenGLContext.
   - Each name of Qt's QPlatformOpenGLContext that has no cute function yet,
-    '__init__', 'd_func', 'getProcAddress', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,6 +403,23 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformOpenGLContextPrivate
+    *QPlatformOpenGLContext::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformopenglcontext.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformOpenGLContextPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPlatformOpenGLContextPrivate *QPlatformOpenGLContext::d_func()
+    return self.uglySide.call('ritual_ZN22QPlatformOpenGLContext6d_funcEv')
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QPlatformOpenGLContext::initialize()'.
@@ -502,31 +515,32 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN22QPlatformOpenGLContext8endFrameEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  @overload(str)
+  @overload(NoneType)
+  def getProcAddress(self, procName: Optional[str]) -> Optional[int]:
     """
-    - Qt's 'QPlatformOpenGLContextPrivate *QPlatformOpenGLContext::d_func()':
-      gives 'QPlatformOpenGLContextPrivate', which has no cute class yet.
-    - Qt's 'const QPlatformOpenGLContextPrivate
-      *QPlatformOpenGLContext::d_func() const': gives
-      'QPlatformOpenGLContextPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformOpenGLContext.d_func' has no cute function yet. Qt's "
-        "'QPlatformOpenGLContextPrivate *QPlatformOpenGLContext::d_func()': "
-        "gives 'QPlatformOpenGLContextPrivate', which has no cute class "
-        "yet. Qt's 'const QPlatformOpenGLContextPrivate "
-        "*QPlatformOpenGLContext::d_func() const': gives "
-        "'QPlatformOpenGLContextPrivate', which has no cute class yet.")
+    Calls Qt's 'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const
+    char *procName)'.
 
-  @staticmethod
-  def getProcAddress(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformopenglcontext.html#getProcAddress
+
+    Parameters
+    ----------
+
+    procName : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
     """
-    Qt's 'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
-    *procName)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformOpenGLContext.getProcAddress' has no cute function yet. "
-        "Qt's 'QFunctionPointer "
-        "QPlatformOpenGLContext::getProcAddress(const char *procName)': "
-        "gives a type Python has no way to take yet.")
+    #  QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
+    #      *procName)
+    return self.uglySide.call(
+        'ritual_ZN22QPlatformOpenGLContext14getProcAddressEPKc',
+        self._bytesOf(procName),
+    )

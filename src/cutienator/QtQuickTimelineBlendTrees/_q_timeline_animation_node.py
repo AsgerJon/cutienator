@@ -145,6 +145,11 @@ class QTimelineAnimationNode(QBlendTreeNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTimelineAnimationNode'
+  #  The signals Qt declares in QTimelineAnimationNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'animationChanged', 'timelineChanged', 'currentFrameChanged',
+  )
 
   #  Fallback Variables
 

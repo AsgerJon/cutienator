@@ -143,6 +143,9 @@ class QQuickFontMetrics(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFontMetrics'
+  #  The signals Qt declares in QQuickFontMetrics, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('fontChanged',)
 
   #  Fallback Variables
 

@@ -7,6 +7,7 @@ QSerialPort binding of the Qt C++
 #  QtSerialPort/qserialport.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -44,7 +45,7 @@ class QSerialPort(QIODevice):
   -----------
 
   Every function of Qt's QSerialPort that has a ritual and that Python can
-  call so far, 53 names in all: 'metaObject', 'tr', 'd_func', 'setPortName',
+  call so far, 55 names in all: 'metaObject', 'tr', 'd_func', 'setPortName',
   'portName', 'setPort', 'open', 'close', 'setBaudRate', 'baudRate',
   'setDataBits', 'dataBits', 'setParity', 'parity', 'setStopBits',
   'stopBits', 'setFlowControl', 'flowControl', 'setDataTerminalReady',
@@ -57,8 +58,8 @@ class QSerialPort(QIODevice):
   'handle', 'baudRateChanged', 'dataBitsChanged', 'parityChanged',
   'stopBitsChanged', 'flowControlChanged', 'dataTerminalReadyChanged',
   'requestToSendChanged', 'errorOccurred', 'breakEnabledChanged',
-  'settingsRestoredOnCloseChanged', 'writeData'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  'settingsRestoredOnCloseChanged', 'readData', 'readLineData', 'writeData'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,25 +72,28 @@ class QSerialPort(QIODevice):
     Python what 'QSerialPortPrivate *QSerialPort::d_func()' takes.
   - Qt's 'QSerialPort::~QSerialPort()': the destructor: Python never removes
     a C++ QSerialPort.
-  - Qt's 'QBindable<DataBits> QSerialPort::bindableDataBits()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QBindable<Parity> QSerialPort::bindableParity()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<DataBits> QSerialPort::bindableDataBits()': gives a
+    binding of Qt's properties, 'QBindable<QSerialPort::DataBits>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
+  - Qt's 'QBindable<Parity> QSerialPort::bindableParity()': gives a binding
+    of Qt's properties, 'QBindable<QSerialPort::Parity>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<StopBits>
-    QSerialPort::bindableStopBits(Qt::Disambiguated_t a0)': gives a type
-    Python has no way to take yet.
+    QSerialPort::bindableStopBits(Qt::Disambiguated_t a0)': gives a binding
+    of Qt's properties, 'QBindable<QSerialPort::StopBits>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<FlowControl> QSerialPort::bindableFlowControl()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QSerialPort::FlowControl>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<SerialPortError> QSerialPort::bindableError() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QSerialPort::SerialPortError>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool> QSerialPort::bindableIsBreakEnabled()': gives a
-    type Python has no way to take yet.
-  - Qt's 'qint64 QSerialPort::readData(char *data, qint64 maxSize)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'qint64 QSerialPort::readLineData(char *data, qint64 maxSize)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -276,6 +280,14 @@ class QSerialPort(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSerialPort'
+  #  The signals Qt declares in QSerialPort, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'baudRateChanged', 'dataBitsChanged', 'parityChanged',
+      'stopBitsChanged', 'flowControlChanged', 'dataTerminalReadyChanged',
+      'requestToSendChanged', 'errorOccurred', 'breakEnabledChanged',
+      'settingsRestoredOnCloseChanged',
+  )
 
   #  A C++ QSerialPort Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1272,6 +1284,61 @@ class QSerialPort(QIODevice):
         'ritual_ZN11QSerialPort30settingsRestoredOnCloseChangedEb', restore,
     )
 
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QSerialPort::readData(char *data, qint64 maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qserialport.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QSerialPort::readData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN11QSerialPort8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QSerialPort8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
+
+  @overload(object, int)
+  def readLineData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QSerialPort::readLineData(char *data, qint64
+    maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qserialport.html#readLineData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QSerialPort::readLineData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN11QSerialPort12readLineDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QSerialPort12readLineDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
+
   @overload(bytes)
   def writeData(self, data: bytes) -> int:
     """
@@ -1295,67 +1362,89 @@ class QSerialPort(QIODevice):
   @staticmethod
   def bindableDataBits(*__, **_) -> Never:
     """
-    Qt's 'QBindable<DataBits> QSerialPort::bindableDataBits()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<DataBits> QSerialPort::bindableDataBits()': gives a
+    binding of Qt's properties, 'QBindable<QSerialPort::DataBits>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QSerialPort.bindableDataBits' has no cute function yet. Qt's "
         "'QBindable<DataBits> QSerialPort::bindableDataBits()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<QSerialPort::DataBits>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableError(*__, **_) -> Never:
     """
     Qt's 'QBindable<SerialPortError> QSerialPort::bindableError() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QSerialPort::SerialPortError>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSerialPort.bindableError' has no cute function yet. Qt's "
         "'QBindable<SerialPortError> QSerialPort::bindableError() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, "
+        "'QBindable<QSerialPort::SerialPortError>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableFlowControl(*__, **_) -> Never:
     """
     Qt's 'QBindable<FlowControl> QSerialPort::bindableFlowControl()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QSerialPort::FlowControl>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QSerialPort.bindableFlowControl' has no cute function yet. Qt's "
         "'QBindable<FlowControl> QSerialPort::bindableFlowControl()': gives "
-        "a type Python has no way to take yet.")
+        "a binding of Qt's properties, "
+        "'QBindable<QSerialPort::FlowControl>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableIsBreakEnabled(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QSerialPort::bindableIsBreakEnabled()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSerialPort.bindableIsBreakEnabled' has no cute function yet. "
         "Qt's 'QBindable<bool> QSerialPort::bindableIsBreakEnabled()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<bool>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableParity(*__, **_) -> Never:
     """
-    Qt's 'QBindable<Parity> QSerialPort::bindableParity()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<Parity> QSerialPort::bindableParity()': gives a binding
+    of Qt's properties, 'QBindable<QSerialPort::Parity>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSerialPort.bindableParity' has no cute function yet. Qt's "
-        "'QBindable<Parity> QSerialPort::bindableParity()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<Parity> QSerialPort::bindableParity()': gives a binding "
+        "of Qt's properties, 'QBindable<QSerialPort::Parity>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableStopBits(*__, **_) -> Never:
     """
     Qt's 'QBindable<StopBits>
-    QSerialPort::bindableStopBits(Qt::Disambiguated_t a0)': gives a type
-    Python has no way to take yet.
+    QSerialPort::bindableStopBits(Qt::Disambiguated_t a0)': gives a binding
+    of Qt's properties, 'QBindable<QSerialPort::StopBits>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSerialPort.bindableStopBits' has no cute function yet. Qt's "
         "'QBindable<StopBits> "
         "QSerialPort::bindableStopBits(Qt::Disambiguated_t a0)': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<QSerialPort::StopBits>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")

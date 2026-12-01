@@ -51,7 +51,7 @@ class QQuickGrid(QQuickBasePositioner):
   -----------
 
   Every function of Qt's QQuickGrid that has a ritual and that Python can
-  call so far, 34 names in all: 'metaObject', 'tr', 'rows', 'setRows',
+  call so far, 35 names in all: 'metaObject', 'tr', 'rows', 'setRows',
   'columns', 'setColumns', 'rowSpacing', 'setRowSpacing', 'resetRowSpacing',
   'columnSpacing', 'setColumnSpacing', 'resetColumnSpacing', 'flow',
   'setFlow', 'layoutDirection', 'setLayoutDirection',
@@ -61,11 +61,11 @@ class QQuickGrid(QQuickBasePositioner):
   'effectiveLayoutDirectionChanged', 'rowSpacingChanged',
   'columnSpacingChanged', 'horizontalAlignmentChanged',
   'effectiveHorizontalAlignmentChanged', 'verticalAlignmentChanged',
-  'doPositioning', 'reportConflictingAnchors'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QQuickGrid that Python can
-  read are attributes, 9 in all: 'm_rows', 'm_columns', 'm_rowSpacing',
-  'm_columnSpacing', 'm_useRowSpacing', 'm_useColumnSpacing', 'm_flow',
-  'm_hItemAlign', 'm_vItemAlign'; see the section 'NAMESPACE'.
+  'doPositioning', 'reportConflictingAnchors', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuickGrid that
+  Python can read are attributes, 9 in all: 'm_rows', 'm_columns',
+  'm_rowSpacing', 'm_columnSpacing', 'm_useRowSpacing', 'm_useColumnSpacing',
+  'm_flow', 'm_hItemAlign', 'm_vItemAlign'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +74,8 @@ class QQuickGrid(QQuickBasePositioner):
     inner workings.
   - Qt's 'int QQuickGrid::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickGridPrivate *QQuickGrid::d_func()': gives
-    'QQuickGridPrivate', which has no cute class yet.
-  - Qt's 'const QQuickGridPrivate *QQuickGrid::d_func() const': gives
-    'QQuickGridPrivate', which has no cute class yet.
+  - Qt's 'const QQuickGridPrivate *QQuickGrid::d_func() const': takes in
+    Python what 'QQuickGridPrivate *QQuickGrid::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -179,6 +177,15 @@ class QQuickGrid(QQuickBasePositioner):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGrid'
+  #  The signals Qt declares in QQuickGrid, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'rowsChanged', 'columnsChanged', 'flowChanged',
+      'layoutDirectionChanged', 'effectiveLayoutDirectionChanged',
+      'rowSpacingChanged', 'columnSpacingChanged',
+      'horizontalAlignmentChanged', 'effectiveHorizontalAlignmentChanged',
+      'verticalAlignmentChanged',
+  )
 
   #  What C++ makes a QQuickGrid of, unasked, where a QQuickGrid is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -946,3 +953,19 @@ class QQuickGrid(QQuickBasePositioner):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickGrid24reportConflictingAnchorsEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickGridPrivate *QQuickGrid::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgrid.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickGridPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickGridPrivate *QQuickGrid::d_func()
+    return self.uglySide.call('ritual_ZN10QQuickGrid6d_funcEv')

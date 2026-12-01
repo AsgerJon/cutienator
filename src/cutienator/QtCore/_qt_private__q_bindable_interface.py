@@ -11,9 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QBindableInterface(CuteMixin, metaclass=MetaCute):
@@ -30,7 +34,10 @@ class QBindableInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtPrivate::QBindableInterface yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::QBindableInterface that Python can read are attributes, 7 in
+  all: 'getter', 'setter', 'getBinding', 'setBinding', 'makeBinding',
+  'setObserver', 'metaType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,27 +45,27 @@ class QBindableInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::QBindableInterface::~QBindableInterface()': the
     destructor: Python removes its C++ QtPrivate::QBindableInterface by it,
     and has no other use for it.
-  - Qt's 'reads the data member Getter
-    QtPrivate::QBindableInterface::getter': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member Setter
-    QtPrivate::QBindableInterface::setter': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member BindingGetter
-    QtPrivate::QBindableInterface::getBinding': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member BindingSetter
-    QtPrivate::QBindableInterface::setBinding': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member MakeBinding
-    QtPrivate::QBindableInterface::makeBinding': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member SetObserver
-    QtPrivate::QBindableInterface::setObserver': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member GetMetaType
-    QtPrivate::QBindableInterface::metaType': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member Getter
+    QtPrivate::QBindableInterface::getter': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member Setter
+    QtPrivate::QBindableInterface::setter': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member BindingGetter
+    QtPrivate::QBindableInterface::getBinding': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member BindingSetter
+    QtPrivate::QBindableInterface::setBinding': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member MakeBinding
+    QtPrivate::QBindableInterface::makeBinding': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member SetObserver
+    QtPrivate::QBindableInterface::setObserver': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member GetMetaType
+    QtPrivate::QBindableInterface::metaType': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -96,12 +103,106 @@ class QBindableInterface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QBindableInterface, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  getter = Field()
+  setter = Field()
+  getBinding = Field()
+  setBinding = Field()
+  makeBinding = Field()
+  setObserver = Field()
+  metaType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @getter.GET
+  def _getGetter(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::Getter
+    QtPrivate::QBindableInterface::getter'.
+    """
+    #  reads the data member Getter QtPrivate::QBindableInterface::getter
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface6getter',
+    )
+
+  @setter.GET
+  def _getSetter(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::Setter
+    QtPrivate::QBindableInterface::setter'.
+    """
+    #  reads the data member Setter QtPrivate::QBindableInterface::setter
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface6setter',
+    )
+
+  @getBinding.GET
+  def _getGetBinding(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::BindingGetter
+    QtPrivate::QBindableInterface::getBinding'.
+    """
+    #  reads the data member BindingGetter
+    #      QtPrivate::QBindableInterface::getBinding
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface10getBinding',
+    )
+
+  @setBinding.GET
+  def _getSetBinding(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::BindingSetter
+    QtPrivate::QBindableInterface::setBinding'.
+    """
+    #  reads the data member BindingSetter
+    #      QtPrivate::QBindableInterface::setBinding
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface10setBinding',
+    )
+
+  @makeBinding.GET
+  def _getMakeBinding(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::MakeBinding
+    QtPrivate::QBindableInterface::makeBinding'.
+    """
+    #  reads the data member MakeBinding
+    #      QtPrivate::QBindableInterface::makeBinding
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface11makeBinding',
+    )
+
+  @setObserver.GET
+  def _getSetObserver(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::SetObserver
+    QtPrivate::QBindableInterface::setObserver'.
+    """
+    #  reads the data member SetObserver
+    #      QtPrivate::QBindableInterface::setObserver
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface11setObserver',
+    )
+
+  @metaType.GET
+  def _getMetaType(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QBindableInterface::GetMetaType
+    QtPrivate::QBindableInterface::metaType'.
+    """
+    #  reads the data member GetMetaType
+    #      QtPrivate::QBindableInterface::metaType
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QBindableInterface8metaType',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

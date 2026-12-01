@@ -29,6 +29,10 @@ class QWindowStateChangeEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QWindowStateChangeEvent is built
   on Qt's QEvent, and has everything that class has.
 
+  C++ hands a QWindowStateChangeEvent around as a copy, so every C++
+  QWindowStateChangeEvent behind a cute one is Python's own: it is removed,
+  by the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -45,7 +49,8 @@ class QWindowStateChangeEvent(QEvent):
     QWindowStateChangeEvent &other)': assignment: Python binds a name and has
     no operator for it.
   - Qt's 'QWindowStateChangeEvent::~QWindowStateChangeEvent()': the
-    destructor: Python never removes a C++ QWindowStateChangeEvent.
+    destructor: Python removes its C++ QWindowStateChangeEvent by it, and has
+    no other use for it.
 
   What has no ritual
   ------------------
@@ -62,7 +67,8 @@ class QWindowStateChangeEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QWindowStateChangeEvent.
+  - A function giving a QWindowStateChangeEvent back gives a copy the ritual
+    made for Python, in a new cute QWindowStateChangeEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +87,11 @@ class QWindowStateChangeEvent(QEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindowStateChangeEvent'
+
+  #  Qt's '~QWindowStateChangeEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QWindowStateChangeEvent behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN23QWindowStateChangeEventD1Ev'
 
   #  Fallback Variables
 
@@ -214,6 +225,18 @@ class QWindowStateChangeEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWindowStateChangeEvent:
+    """
+    Gives a new QWindowStateChangeEvent made by Qt's copy constructor: a C++
+    QWindowStateChangeEvent of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWindowStateChangeEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QWindowStateChangeEvent:
+    """As '__copy__': C++ copies a QWindowStateChangeEvent whole."""
+    return QWindowStateChangeEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,13 +255,13 @@ class QWindowStateChangeEvent(QEvent):
     ----------
 
     a0 : QWindowStateChangeEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QWindowStateChangeEvent, which
+      stays Python's own.
     """
     #  QWindowStateChangeEvent::QWindowStateChangeEvent(const
     #      QWindowStateChangeEvent &a0)
     self._noteCreation(QWindowStateChangeEvent, lambda: Rituals.call(
-        'ritual_ZN23QWindowStateChangeEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN23QWindowStateChangeEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(Qt.WindowStates)

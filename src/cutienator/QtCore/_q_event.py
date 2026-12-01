@@ -27,6 +27,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QEvent: a plain Python object standing in front of
   one C++ QEvent.
 
+  C++ hands a QEvent around as a copy, so every C++ QEvent behind a cute one
+  is Python's own: it is removed, by the ritual named in '__delete_ritual__',
+  when the cute object goes.
+
   What exists
   -----------
 
@@ -34,7 +38,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   far, 12 names in all: 'type', 'spontaneous', 'setAccepted', 'isAccepted',
   'accept', 'ignore', 'isInputEvent', 'isPointerEvent', 'isSinglePointEvent',
   'registerEventType', 'clone', 'setSpontaneous'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QEvent that Python can
+  in 5 ways; see '__init__'. The data members of Qt's QEvent that Python can
   read are attributes, 9 in all: 't', 'm_posted', 'm_spont', 'm_accept',
   'm_unused', 'm_reserved', 'm_inputEvent', 'm_pointerEvent',
   'm_singlePointEvent'; see the section 'NAMESPACE'.
@@ -44,14 +48,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QEvent &QEvent::operator=(const QEvent &other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'QEvent::~QEvent()': the destructor: Python never removes a C++
-    QEvent.
-  - Qt's 'QEvent::QEvent(Type type, InputEventTag a1)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QEvent::QEvent(Type type, PointerEventTag a1)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QEvent::QEvent(Type type, SinglePointEventTag a1)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QEvent::~QEvent()': the destructor: Python removes its C++ QEvent
+    by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -67,7 +65,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QEvent.
+  - A function giving a QEvent back gives a copy the ritual made for Python,
+    in a new cute QEvent.
   """
 
   #  The enums Qt writes inside QEvent, each a class in here as in C++, and
@@ -256,6 +255,463 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     User = Kee[int](1000)
     MaxUser = Kee[int](65535)
 
+  #  The classes Qt writes inside QEvent, each a class in here as in C++.
+
+  class InputEventTag(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QEvent::InputEventTag: a plain Python object
+    standing in front of one C++ QEvent::InputEventTag.
+
+    C++ hands a QEvent::InputEventTag around as a copy, so every C++
+    QEvent::InputEventTag behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QEvent::InputEventTag yet. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QEvent::InputEventTag::~InputEventTag()': the destructor: Python
+      removes its C++ QEvent::InputEventTag by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QEvent::InputEventTag is created at the first use, not by
+      'QEvent::InputEventTag(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QEvent::InputEventTag back gives a copy the ritual
+      made for Python, in a new cute QEvent::InputEventTag.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QEvent::InputEventTag'
+
+    #  Qt's '~QEvent::InputEventTag()'. Naming it makes this a value class:
+    #  Python owns every C++ QEvent::InputEventTag behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN6QEvent13InputEventTagD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> InputEventTag:
+      """
+      Gives a new QEvent::InputEventTag made by Qt's copy constructor: a C++
+      QEvent::InputEventTag of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QEvent.InputEventTag(self)
+
+    def __deepcopy__(self, memo: dict) -> InputEventTag:
+      """As '__copy__': C++ copies a QEvent::InputEventTag whole."""
+      return QEvent.InputEventTag(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QEvent::InputEventTag::InputEventTag()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qevent-inputeventtag.html#InputEventTag
+      """
+      #  QEvent::InputEventTag::InputEventTag()
+      self._noteCreation(QEvent.InputEventTag, lambda: Rituals.call(
+          'ritual_ZN6QEvent13InputEventTagC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QEvent.InputEventTag) -> None:
+      """
+      Notes what was given, for Qt's
+      'QEvent::InputEventTag::InputEventTag(const QEvent::InputEventTag
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qevent-inputeventtag.html#InputEventTag
+
+      Parameters
+      ----------
+
+      other : QEvent.InputEventTag
+        Passed on as a value: Qt reads the C++ QEvent::InputEventTag, which
+        stays Python's own.
+      """
+      #  QEvent::InputEventTag::InputEventTag(const QEvent::InputEventTag
+      #      &other)
+      self._noteCreation(QEvent.InputEventTag, lambda: Rituals.call(
+          'ritual_ZN6QEvent13InputEventTagC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class PointerEventTag(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QEvent::PointerEventTag: a plain Python object
+    standing in front of one C++ QEvent::PointerEventTag.
+
+    C++ hands a QEvent::PointerEventTag around as a copy, so every C++
+    QEvent::PointerEventTag behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QEvent::PointerEventTag yet. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QEvent::PointerEventTag::~PointerEventTag()': the destructor:
+      Python removes its C++ QEvent::PointerEventTag by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QEvent::PointerEventTag is created at the first use, not by
+      'QEvent::PointerEventTag(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QEvent::PointerEventTag back gives a copy the
+      ritual made for Python, in a new cute QEvent::PointerEventTag.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QEvent::PointerEventTag'
+
+    #  Qt's '~QEvent::PointerEventTag()'. Naming it makes this a value class:
+    #  Python owns every C++ QEvent::PointerEventTag behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN6QEvent15PointerEventTagD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PointerEventTag:
+      """
+      Gives a new QEvent::PointerEventTag made by Qt's copy constructor: a
+      C++ QEvent::PointerEventTag of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QEvent.PointerEventTag(self)
+
+    def __deepcopy__(self, memo: dict) -> PointerEventTag:
+      """As '__copy__': C++ copies a QEvent::PointerEventTag whole."""
+      return QEvent.PointerEventTag(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QEvent::PointerEventTag::PointerEventTag()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qevent-pointereventtag.html#PointerEventTag
+      """
+      #  QEvent::PointerEventTag::PointerEventTag()
+      self._noteCreation(QEvent.PointerEventTag, lambda: Rituals.call(
+          'ritual_ZN6QEvent15PointerEventTagC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QEvent.PointerEventTag) -> None:
+      """
+      Notes what was given, for Qt's
+      'QEvent::PointerEventTag::PointerEventTag(const QEvent::PointerEventTag
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qevent-pointereventtag.html#PointerEventTag
+
+      Parameters
+      ----------
+
+      other : QEvent.PointerEventTag
+        Passed on as a value: Qt reads the C++ QEvent::PointerEventTag, which
+        stays Python's own.
+      """
+      #  QEvent::PointerEventTag::PointerEventTag(const
+      #      QEvent::PointerEventTag &other)
+      self._noteCreation(QEvent.PointerEventTag, lambda: Rituals.call(
+          'ritual_ZN6QEvent15PointerEventTagC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class SinglePointEventTag(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QEvent::SinglePointEventTag: a plain Python object
+    standing in front of one C++ QEvent::SinglePointEventTag.
+
+    C++ hands a QEvent::SinglePointEventTag around as a copy, so every C++
+    QEvent::SinglePointEventTag behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QEvent::SinglePointEventTag yet. It can be made from
+    Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QEvent::SinglePointEventTag::~SinglePointEventTag()': the
+      destructor: Python removes its C++ QEvent::SinglePointEventTag by it,
+      and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QEvent::SinglePointEventTag is created at the first use, not by
+      'QEvent::SinglePointEventTag(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QEvent::SinglePointEventTag back gives a copy the
+      ritual made for Python, in a new cute QEvent::SinglePointEventTag.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QEvent::SinglePointEventTag'
+
+    #  Qt's '~QEvent::SinglePointEventTag()'. Naming it makes this a value
+    #  class: Python owns every C++ QEvent::SinglePointEventTag behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN6QEvent19SinglePointEventTagD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SinglePointEventTag:
+      """
+      Gives a new QEvent::SinglePointEventTag made by Qt's copy constructor:
+      a C++ QEvent::SinglePointEventTag of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QEvent.SinglePointEventTag(self)
+
+    def __deepcopy__(self, memo: dict) -> SinglePointEventTag:
+      """As '__copy__': C++ copies a QEvent::SinglePointEventTag whole."""
+      return QEvent.SinglePointEventTag(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QEvent::SinglePointEventTag::SinglePointEventTag()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qevent-singlepointeventtag.html
+      """
+      #  QEvent::SinglePointEventTag::SinglePointEventTag()
+      self._noteCreation(QEvent.SinglePointEventTag, lambda: Rituals.call(
+          'ritual_ZN6QEvent19SinglePointEventTagC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QEvent.SinglePointEventTag) -> None:
+      """
+      Notes what was given, for Qt's
+      'QEvent::SinglePointEventTag::SinglePointEventTag(const
+      QEvent::SinglePointEventTag &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qevent-singlepointeventtag.html
+
+      Parameters
+      ----------
+
+      other : QEvent.SinglePointEventTag
+        Passed on as a value: Qt reads the C++ QEvent::SinglePointEventTag,
+        which stays Python's own.
+      """
+      #  QEvent::SinglePointEventTag::SinglePointEventTag(const
+      #      QEvent::SinglePointEventTag &other)
+      self._noteCreation(QEvent.SinglePointEventTag, lambda: Rituals.call(
+          'ritual_ZN6QEvent19SinglePointEventTagC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,6 +765,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
            ()),
       ),
   }
+
+  #  Qt's '~QEvent()'. Naming it makes this a value class: Python owns every
+  #  C++ QEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN6QEventD1Ev'
 
   #  Fallback Variables
 
@@ -628,6 +1088,17 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEvent:
+    """
+    Gives a new QEvent made by Qt's copy constructor: a C++ QEvent of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QEvent:
+    """As '__copy__': C++ copies a QEvent whole."""
+    return QEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,12 +1115,12 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     ----------
 
     type : QEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QEvent, which stays Python's
+      own.
     """
     #  QEvent::QEvent(const QEvent &a0)
     self._noteCreation(QEvent, lambda: Rituals.call(
-        'ritual_ZN6QEventC1ERKS_', self._addressOf(type),
+        'ritual_ZN6QEventC1ERKS_', self._valueOf(type),
     ))
 
   @overload(Type)
@@ -669,6 +1140,78 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     #  QEvent::QEvent(Type type)
     self._noteCreation(QEvent, lambda: Rituals.call(
         'ritual_ZN6QEventC1ENS_4TypeE', type.value,
+    ))
+
+  @overload(Type, InputEventTag)
+  def __init__(self, type: Type, a1: InputEventTag) -> None:
+    """
+    Notes what was given, for Qt's 'QEvent::QEvent(Type type, InputEventTag
+    a1)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
+
+    a1 : InputEventTag
+      Passed on as a value: Qt reads the C++ QEvent::InputEventTag, which
+      stays Python's own.
+    """
+    #  QEvent::QEvent(Type type, InputEventTag a1)
+    self._noteCreation(QEvent, lambda: Rituals.call(
+        'ritual_ZN6QEventC1ENS_4TypeENS_13InputEventTagE',
+        type.value, self._valueOf(a1),
+    ))
+
+  @overload(Type, PointerEventTag)
+  def __init__(self, type: Type, a1: PointerEventTag) -> None:
+    """
+    Notes what was given, for Qt's 'QEvent::QEvent(Type type, PointerEventTag
+    a1)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
+
+    a1 : PointerEventTag
+      Passed on as a value: Qt reads the C++ QEvent::PointerEventTag, which
+      stays Python's own.
+    """
+    #  QEvent::QEvent(Type type, PointerEventTag a1)
+    self._noteCreation(QEvent, lambda: Rituals.call(
+        'ritual_ZN6QEventC1ENS_4TypeENS_15PointerEventTagE',
+        type.value, self._valueOf(a1),
+    ))
+
+  @overload(Type, SinglePointEventTag)
+  def __init__(self, type: Type, a1: SinglePointEventTag) -> None:
+    """
+    Notes what was given, for Qt's 'QEvent::QEvent(Type type,
+    SinglePointEventTag a1)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
+
+    a1 : SinglePointEventTag
+      Passed on as a value: Qt reads the C++ QEvent::SinglePointEventTag,
+      which stays Python's own.
+    """
+    #  QEvent::QEvent(Type type, SinglePointEventTag a1)
+    self._noteCreation(QEvent, lambda: Rituals.call(
+        'ritual_ZN6QEventC1ENS_4TypeENS_19SinglePointEventTagE',
+        type.value, self._valueOf(a1),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

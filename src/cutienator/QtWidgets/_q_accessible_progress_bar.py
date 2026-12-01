@@ -54,16 +54,9 @@ class QAccessibleProgressBar(QAccessibleDisplay, QAccessibleValueInterface):
   -----------
 
   Every function of Qt's QAccessibleProgressBar that has a ritual and that
-  Python can call so far, 6 names in all: 'currentValue', 'maximumValue',
-  'minimumValue', 'minimumStepSize', 'setCurrentValue', 'progressBar'. It can
-  be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleProgressBar::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
+  Python can call so far, 7 names in all: 'interface_cast', 'currentValue',
+  'maximumValue', 'minimumValue', 'minimumStepSize', 'setCurrentValue',
+  'progressBar'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -303,3 +296,37 @@ class QAccessibleProgressBar(QAccessibleDisplay, QAccessibleValueInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleProgressBar::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleprogressbar.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void
+    #      *QAccessibleProgressBar::interface_cast(QAccessible::InterfaceType
+    #      t)
+    ritual = (
+        'ritual_ZN22QAccessibleProgressBar14interface_castEN11QAccessible13'
+        'InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QAccessibleProgressBar14interface_castEN11QAccess'
+          'ible13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)

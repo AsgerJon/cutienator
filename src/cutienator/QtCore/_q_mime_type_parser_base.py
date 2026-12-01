@@ -16,8 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,9 +49,9 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeTypeParserBase that has a ritual and that
-  Python can call so far, 5 names in all: 'parseNumber', 'process',
-  'processParent', 'processAlias', 'processMagicMatcher'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'parseNumber', 'process',
+  'processParent', 'processAlias', 'processMagicMatcher', 'nextState'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,7 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 14 functions Qt declares: 4 forbidden; 2 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  5 of the 14 functions Qt declares: 4 forbidden; 1 leans on 'QMimeMagicRule.
 
   What to expect
   --------------
@@ -76,9 +76,33 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMimeTypeParserBase.
   - Each name of Qt's QMimeTypeParserBase that has no cute function yet,
-    'nextState', 'parse', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'parse', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
+
+  #  The enums Qt writes inside QMimeTypeParserBase, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class ParseState(CuteNum):
+    """
+    The enum 'QMimeTypeParserBase::ParseState' of Qt, with the 14 names Qt
+    gives in it.
+    """
+
+    ParseBeginning = Kee[int](0)
+    ParseMimeInfo = Kee[int](1)
+    ParseMimeType = Kee[int](2)
+    ParseComment = Kee[int](3)
+    ParseGenericIcon = Kee[int](4)
+    ParseIcon = Kee[int](5)
+    ParseGlobPattern = Kee[int](6)
+    ParseGlobDeleteAll = Kee[int](7)
+    ParseSubClass = Kee[int](8)
+    ParseAlias = Kee[int](9)
+    ParseMagic = Kee[int](10)
+    ParseMagicMatchRule = Kee[int](11)
+    ParseOtherMimeTypeSubTag = Kee[int](12)
+    ParseError = Kee[int](13)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +147,40 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
         n, ctypes.addressof(target), CuteMixin._addressOf(errorMessage),
     )
     return given, target.value
+
+  @staticmethod
+  @overload(ParseState, str)
+  def nextState(currentState: ParseState, startElement: str) -> ParseState:
+    """
+    Calls Qt's 'ParseState QMimeTypeParserBase::nextState(ParseState
+    currentState, QStringView startElement)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimetypeparserbase.html#nextState
+
+    Parameters
+    ----------
+
+    currentState : ParseState
+      Passed on as its number.
+
+    startElement : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    ParseState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ParseState(number)'
+      gives.
+    """
+    #  ParseState QMimeTypeParserBase::nextState(ParseState currentState,
+    #      QStringView startElement)
+    return QMimeTypeParserBase.ParseState(Rituals.call(
+        'ritual_ZN19QMimeTypeParserBase9nextStateENS_10ParseStateE11QString'
+        'View',
+        currentState.value, startElement,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,31 +442,19 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def nextState(*__, **_) -> Never:
-    """
-    Qt's 'ParseState QMimeTypeParserBase::nextState(ParseState currentState,
-    QStringView startElement)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'mimeTypeTagC'.
-    """
-    raise NotImplementedError(
-        "'QMimeTypeParserBase.nextState' has no cute function yet. Qt's "
-        "'ParseState QMimeTypeParserBase::nextState(ParseState "
-        "currentState, QStringView startElement)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'mimeTypeTagC'.")
-
-  @staticmethod
   def parse(*__, **_) -> Never:
     """
     Qt's 'bool QMimeTypeParserBase::parse(QIODevice *dev, const QString
-    &fileName, QString *errorMessage)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'nameAttributeC'.
+    &fileName, QString *errorMessage)': leans on
+    'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&,
+    QString const&, QByteArray const&, QString*)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMimeTypeParserBase.parse' has no cute function yet. Qt's 'bool "
         "QMimeTypeParserBase::parse(QIODevice *dev, const QString "
-        "&fileName, QString *errorMessage)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'nameAttributeC'.")
+        "&fileName, QString *errorMessage)': leans on "
+        "'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&, "
+        "QString const&, QByteArray const&, QString*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

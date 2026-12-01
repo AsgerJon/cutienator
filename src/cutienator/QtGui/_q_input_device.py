@@ -241,6 +241,9 @@ class QInputDevice(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInputDevice'
+  #  The signals Qt declares in QInputDevice, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('availableVirtualGeometryChanged', 'capabilitiesChanged')
 
   #  What C++ makes a QInputDevice of, unasked, where a QInputDevice is
   #  taken: the one argument of each constructor Qt does not declare

@@ -67,9 +67,8 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 2 not a gap; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 1
-  leans on 'QHeightMapSurfaceDataProxyPrivate.
+  4 of the 18 functions Qt declares: 2 not a gap; 2 leans on
+  'QHeightMapSurfaceDataProxyPrivate.
 
   What to expect
   --------------
@@ -609,19 +608,19 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
     """
     Qt's
     'QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate(
-    QHeightMapSurfaceDataProxy *q)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'defaultMinValue'; did you mean
-    'QFontVariableAxis::defaultValue'?.
+    QHeightMapSurfaceDataProxy *q)': leans on
+    'QHeightMapSurfaceDataProxyPrivate::qt_metacall(QMetaObject::Call, int,
+    void**)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHeightMapSurfaceDataProxyPrivate.__init__' has no cute function "
         "yet. Qt's "
         "'QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPriva"
-        "te(QHeightMapSurfaceDataProxy *q)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'defaultMinValue'; did you mean "
-        "'QFontVariableAxis::defaultValue'?.")
+        "te(QHeightMapSurfaceDataProxy *q)': leans on "
+        "'QHeightMapSurfaceDataProxyPrivate::qt_metacall(QMetaObject::Call, "
+        "int, void**)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

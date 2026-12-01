@@ -65,9 +65,10 @@ class Scatter3DController(Abstract3DController):
   'handleItemsRemoved', 'handleItemsInserted', 'selectedSeriesChanged',
   'startRecordingRemovesAndInserts'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's Scatter3DController that Python
-  can read are attributes, 6 in all: 'm_changeTracker', 'm_changedItems',
+  can read are attributes, 7 in all: 'm_changeTracker', 'm_changedItems',
   'm_renderer', 'm_selectedItem', 'm_selectedItemSeries',
-  'm_recordInsertsAndRemoves'; see the section 'NAMESPACE'.
+  'm_insertRemoveRecords', 'm_recordInsertsAndRemoves'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -337,6 +338,362 @@ class Scatter3DController(Abstract3DController):
       drop='ritual_list_drop_Scatter3DController__ChangeItem',
   )
 
+  class InsertRemoveRecord(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's Scatter3DController::InsertRemoveRecord: a plain
+    Python object standing in front of one C++
+    Scatter3DController::InsertRemoveRecord.
+
+    C++ hands a Scatter3DController::InsertRemoveRecord around as a copy, so
+    every C++ Scatter3DController::InsertRemoveRecord behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's Scatter3DController::InsertRemoveRecord yet. It can
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    Scatter3DController::InsertRemoveRecord that Python can read are
+    attributes, 4 in all: 'm_isInsert', 'm_startIndex', 'm_count',
+    'm_series'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'Scatter3DController::InsertRemoveRecord::~InsertRemoveRecord()':
+      the destructor: Python removes its C++
+      Scatter3DController::InsertRemoveRecord by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ Scatter3DController::InsertRemoveRecord is created at the first
+      use, not by 'Scatter3DController::InsertRemoveRecord(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a Scatter3DController::InsertRemoveRecord back gives
+      a copy the ritual made for Python, in a new cute
+      Scatter3DController::InsertRemoveRecord.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QAbstract3DSeries = WAIT['QtDataVisualization:QAbstract3DSeries']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'Scatter3DController::InsertRemoveRecord'
+
+    #  Qt's '~Scatter3DController::InsertRemoveRecord()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  Scatter3DController::InsertRemoveRecord behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19Scatter3DController18InsertRemoveRecordD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's Scatter3DController::InsertRemoveRecord, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    m_isInsert = Field()
+    m_startIndex = Field()
+    m_count = Field()
+    m_series = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_isInsert.GET
+    def _getM_isInsert(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Scatter3DController::InsertRemoveRecord::m_isInsert'.
+      """
+      #  reads the data member bool
+      #      Scatter3DController::InsertRemoveRecord::m_isInsert
+      return self.uglySide.call(
+          'ritual_get_19Scatter3DController18InsertRemoveRecord10m_isInsert',
+      )
+
+    @m_startIndex.GET
+    def _getM_startIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Scatter3DController::InsertRemoveRecord::m_startIndex'.
+      """
+      #  reads the data member int
+      #      Scatter3DController::InsertRemoveRecord::m_startIndex
+      return self.uglySide.call(
+          'ritual_get_19Scatter3DController18InsertRemoveRecord12m_startInd'
+          'ex',
+      )
+
+    @m_count.GET
+    def _getM_count(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Scatter3DController::InsertRemoveRecord::m_count'.
+      """
+      #  reads the data member int
+      #      Scatter3DController::InsertRemoveRecord::m_count
+      return self.uglySide.call(
+          'ritual_get_19Scatter3DController18InsertRemoveRecord7m_count',
+      )
+
+    @m_series.GET
+    def _getM_series(self) -> Optional[QAbstract3DSeries]:
+      """
+      Reads Qt's data member 'QAbstract3DSeries *
+      Scatter3DController::InsertRemoveRecord::m_series'.
+      """
+      #  reads the data member QAbstract3DSeries *
+      #      Scatter3DController::InsertRemoveRecord::m_series
+      address = self.uglySide.call(
+          'ritual_get_19Scatter3DController18InsertRemoveRecord8m_series',
+      )
+      from . import QAbstract3DSeries
+      return QAbstract3DSeries._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_isInsert.SET
+    def _setM_isInsert(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Scatter3DController::InsertRemoveRecord::m_isInsert'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_isInsert', value, bool)
+      #  writes the data member bool
+      #      Scatter3DController::InsertRemoveRecord::m_isInsert
+      self.uglySide.call(
+          'ritual_set_19Scatter3DController18InsertRemoveRecord10m_isInsert',
+          value,
+      )
+
+    @m_startIndex.SET
+    def _setM_startIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Scatter3DController::InsertRemoveRecord::m_startIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_startIndex', value, int)
+      #  writes the data member int
+      #      Scatter3DController::InsertRemoveRecord::m_startIndex
+      self.uglySide.call(
+          'ritual_set_19Scatter3DController18InsertRemoveRecord12m_startInd'
+          'ex',
+          value,
+      )
+
+    @m_count.SET
+    def _setM_count(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Scatter3DController::InsertRemoveRecord::m_count'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_count', value, int)
+      #  writes the data member int
+      #      Scatter3DController::InsertRemoveRecord::m_count
+      self.uglySide.call(
+          'ritual_set_19Scatter3DController18InsertRemoveRecord7m_count',
+          value,
+      )
+
+    @m_series.SET
+    def _setM_series(self, value: QAbstract3DSeries) -> None:
+      """
+      Writes Qt's data member 'QAbstract3DSeries *
+      Scatter3DController::InsertRemoveRecord::m_series'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QAbstract3DSeries
+      if not isinstance(value, (QAbstract3DSeries, NoneType)):
+        raise TypeException('m_series', value, QAbstract3DSeries, NoneType)
+      #  writes the data member QAbstract3DSeries *
+      #      Scatter3DController::InsertRemoveRecord::m_series
+      self.uglySide.call(
+          'ritual_set_19Scatter3DController18InsertRemoveRecord8m_series',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> InsertRemoveRecord:
+      """
+      Gives a new Scatter3DController::InsertRemoveRecord made by Qt's copy
+      constructor: a C++ Scatter3DController::InsertRemoveRecord of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Scatter3DController.InsertRemoveRecord(self)
+
+    def __deepcopy__(self, memo: dict) -> InsertRemoveRecord:
+      """As '__copy__': C++ copies a Scatter3DController::InsertRemoveRecord whole."""
+      return Scatter3DController.InsertRemoveRecord(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Scatter3DController::InsertRemoveRecord::InsertRemoveRecord()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/scatter3dcontroller-insertremoverecord.html
+      """
+      #  Scatter3DController::InsertRemoveRecord::InsertRemoveRecord()
+      self._noteCreation(
+          Scatter3DController.InsertRemoveRecord, lambda: Rituals.call(
+              'ritual_ZN19Scatter3DController18InsertRemoveRecordC1Ev',
+          ))
+
+    @overload(bool, int, int, QAbstract3DSeries)
+    @overload(bool, int, int, NoneType)
+    def __init__(
+        self,
+        isInsert: bool,
+        startIndex: int,
+        count: int,
+        series: Optional[QAbstract3DSeries],
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'Scatter3DController::InsertRemoveRecord::InsertRemoveRecord(bool
+      isInsert, int startIndex, int count, QAbstract3DSeries *series)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/scatter3dcontroller-insertremoverecord.html
+
+      Parameters
+      ----------
+
+      isInsert : bool
+        Passed on as it is.
+
+      startIndex : int
+        Passed on as it is.
+
+      count : int
+        Passed on as it is.
+
+      series : Optional[QAbstract3DSeries]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  Scatter3DController::InsertRemoveRecord::InsertRemoveRecord(bool
+      #      isInsert, int startIndex, int count, QAbstract3DSeries *series)
+      self._noteCreation(
+          Scatter3DController.InsertRemoveRecord, lambda: Rituals.call(
+              'ritual_ZN19Scatter3DController18InsertRemoveRecordC1EbiiP17Q'
+              'Abstract3DSeries',
+              isInsert, startIndex, count, self._addressOf(series),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: Scatter3DController.InsertRemoveRecord,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'Scatter3DController::InsertRemoveRecord::InsertRemoveRecord(const
+      Scatter3DController::InsertRemoveRecord &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/scatter3dcontroller-insertremoverecord.html
+
+      Parameters
+      ----------
+
+      other : Scatter3DController.InsertRemoveRecord
+        Passed on as a value: Qt reads the C++
+        Scatter3DController::InsertRemoveRecord, which stays Python's own.
+      """
+      #  Scatter3DController::InsertRemoveRecord::InsertRemoveRecord(const
+      #      Scatter3DController::InsertRemoveRecord &other)
+      self._noteCreation(
+          Scatter3DController.InsertRemoveRecord, lambda: Rituals.call(
+              'ritual_ZN19Scatter3DController18InsertRemoveRecordC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<Scatter3DController::InsertRemoveRecord>': the list of
+  #  Scatter3DController::InsertRemoveRecord, which
+  #  'QList[InsertRemoveRecord]' gives. It is made here, so that there is one
+  #  as soon as there can be a Scatter3DController::InsertRemoveRecord.
+  QList.createKind(
+      InsertRemoveRecord, 'value',
+      make='ritual_list_make_Scatter3DController__InsertRemoveRecord',
+      add='ritual_list_add_Scatter3DController__InsertRemoveRecord',
+      size='ritual_list_size_Scatter3DController__InsertRemoveRecord',
+      at='ritual_list_at_Scatter3DController__InsertRemoveRecord',
+      drop='ritual_list_drop_Scatter3DController__InsertRemoveRecord',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,6 +761,9 @@ class Scatter3DController(Abstract3DController):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Scatter3DController'
+  #  The signals Qt declares in Scatter3DController, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('selectedSeriesChanged',)
 
   #  A C++ Scatter3DController Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -436,6 +796,7 @@ class Scatter3DController(Abstract3DController):
   m_renderer = Field()
   m_selectedItem = Field()
   m_selectedItemSeries = Field()
+  m_insertRemoveRecords = Field()
   m_recordInsertsAndRemoves = Field()
 
   #  Virtual Variables
@@ -512,6 +873,21 @@ class Scatter3DController(Abstract3DController):
     )
     from . import QScatter3DSeries
     return QScatter3DSeries._cuteAt(address)
+
+  @m_insertRemoveRecords.GET
+  def _getM_insertRemoveRecords(self) -> QList[InsertRemoveRecord]:
+    """
+    Reads Qt's data member 'QList<Scatter3DController::InsertRemoveRecord>
+    Scatter3DController::m_insertRemoveRecords' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Scatter3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<InsertRemoveRecord>
+    #      Scatter3DController::m_insertRemoveRecords
+    address = self.uglySide.call(
+        'ritual_get_19Scatter3DController21m_insertRemoveRecords',
+    )
+    return QList[Scatter3DController.InsertRemoveRecord]._cuteInside(address, self)
 
   @m_recordInsertsAndRemoves.GET
   def _getM_recordInsertsAndRemoves(self) -> bool:
@@ -654,6 +1030,28 @@ class Scatter3DController(Abstract3DController):
     self.uglySide.call(
         'ritual_set_19Scatter3DController20m_selectedItemSeries',
         self._addressOf(value),
+    )
+
+  @m_insertRemoveRecords.SET
+  def _setM_insertRemoveRecords(
+      self,
+      value: QList[InsertRemoveRecord],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Scatter3DController::InsertRemoveRecord>
+    Scatter3DController::m_insertRemoveRecords'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Scatter3DController.InsertRemoveRecord](value)
+    if not isinstance(value, QList[Scatter3DController.InsertRemoveRecord]):
+      raise TypeException(
+          'm_insertRemoveRecords', value, QList[Scatter3DController.InsertRemoveRecord])
+    #  writes the data member QList<InsertRemoveRecord>
+    #      Scatter3DController::m_insertRemoveRecords
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController21m_insertRemoveRecords',
+        self._valueOf(value),
     )
 
   @m_recordInsertsAndRemoves.SET

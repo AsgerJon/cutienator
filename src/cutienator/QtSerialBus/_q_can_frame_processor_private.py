@@ -12,6 +12,7 @@ QCanFrameProcessorPrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,13 +20,23 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
 from . import QCanFrameProcessor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QVariant
+  from . import QCanBusFrame, QCanSignalDescription
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QCanBusFrame = WAIT['QCanBusFrame']
+  QCanSignalDescription = WAIT['QCanSignalDescription']
+  QVariant = WAIT['QVariant']
 
 
 class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
@@ -41,25 +52,26 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanFrameProcessorPrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'resetErrors', 'setError',
-  'addWarning', 'get'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QCanFrameProcessorPrivate that Python can read are
-  attributes, 4 in all: 'error', 'errorString', 'warnings', 'uidDescription';
-  see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'resetErrors', 'setError',
+  'addWarning', 'decodeSignal', 'parseData', 'encodeSignal', 'get'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanFrameProcessorPrivate that Python can read are attributes, 4 in all:
+  'error', 'errorString', 'warnings', 'uidDescription'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'std::optional<QtCanBus::UniqueId>
+    QCanFrameProcessorPrivate::extractUniqueId(const QCanBusFrame &frame)
+    const': gives the enum 'QtCanBus::UniqueId', whose class cannot be named
+    here.
+  - Qt's 'bool QCanFrameProcessorPrivate::fillUniqueId(unsigned char *data,
+    quint16 sizeInBits, QtCanBus::UniqueId uniqueId)': names the enum
+    'QtCanBus::UniqueId', whose class cannot be named here.
   - Qt's 'QCanFrameProcessorPrivate::~QCanFrameProcessorPrivate()': the
     destructor: Python removes its C++ QCanFrameProcessorPrivate by it, and
     has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  5 of the 12 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QCanFrameProcessorPrivate.
 
   What to expect
   --------------
@@ -74,9 +86,8 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanFrameProcessorPrivate back gives a copy the
     ritual made for Python, in a new cute QCanFrameProcessorPrivate.
   - Each name of Qt's QCanFrameProcessorPrivate that has no cute function
-    yet, 'decodeSignal', 'encodeSignal', 'extractUniqueId', 'fillUniqueId',
-    'parseData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    yet, 'extractUniqueId', 'fillUniqueId', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,85 +419,155 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
         warning,
     )
 
-  @staticmethod
-  def decodeSignal(*__, **_) -> Never:
+  @overload(QCanBusFrame, QCanSignalDescription)
+  def decodeSignal(
+      self,
+      frame: QCanBusFrame,
+      signalDesc: QCanSignalDescription,
+  ) -> QVariant:
     """
-    Qt's 'QVariant QCanFrameProcessorPrivate::decodeSignal(const QCanBusFrame
-    &frame, const QCanSignalDescription &signalDesc)': leans on
-    'QCanFrameProcessorPrivate::parseData(unsigned char const*,
-    QCanSignalDescription const&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QCanFrameProcessorPrivate.decodeSignal' has no cute function yet. "
-        "Qt's 'QVariant QCanFrameProcessorPrivate::decodeSignal(const "
-        "QCanBusFrame &frame, const QCanSignalDescription &signalDesc)': "
-        "leans on 'QCanFrameProcessorPrivate::parseData(unsigned char "
-        "const*, QCanSignalDescription const&)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    Calls Qt's 'QVariant QCanFrameProcessorPrivate::decodeSignal(const
+    QCanBusFrame &frame, const QCanSignalDescription &signalDesc)'.
 
-  @staticmethod
-  def encodeSignal(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanframeprocessorprivate.html#decodeSignal
+
+    Parameters
+    ----------
+
+    frame : QCanBusFrame
+      Passed on as a value: Qt reads the C++ QCanBusFrame, which stays
+      Python's own.
+
+    signalDesc : QCanSignalDescription
+      Passed on as a value: Qt reads the C++ QCanSignalDescription, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    Qt's 'void QCanFrameProcessorPrivate::encodeSignal(unsigned char *data,
-    const QVariant &value, const QCanSignalDescription &signalDesc)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'encodeValue'.
+    #  QVariant QCanFrameProcessorPrivate::decodeSignal(const QCanBusFrame
+    #      &frame, const QCanSignalDescription &signalDesc)
+    address = self.uglySide.call(
+        'ritual_ZN25QCanFrameProcessorPrivate12decodeSignalERK12QCanBusFram'
+        'eRK21QCanSignalDescription',
+        self._valueOf(frame), self._valueOf(signalDesc),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(object, QCanSignalDescription)
+  def parseData(
+      self,
+      data: object,
+      signalDesc: QCanSignalDescription,
+  ) -> QVariant:
     """
-    raise NotImplementedError(
-        "'QCanFrameProcessorPrivate.encodeSignal' has no cute function yet. "
-        "Qt's 'void QCanFrameProcessorPrivate::encodeSignal(unsigned char "
-        "*data, const QVariant &value, const QCanSignalDescription "
-        "&signalDesc)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'encodeValue'.")
+    Calls Qt's 'QVariant QCanFrameProcessorPrivate::parseData(const unsigned
+    char *data, const QCanSignalDescription &signalDesc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanframeprocessorprivate.html#parseData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    signalDesc : QCanSignalDescription
+      Passed on as a value: Qt reads the C++ QCanSignalDescription, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QCanFrameProcessorPrivate::parseData(const unsigned char
+    #      *data, const QCanSignalDescription &signalDesc)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    address = self.uglySide.call(
+        'ritual_ZN25QCanFrameProcessorPrivate9parseDataEPKhRK21QCanSignalDe'
+        'scription',
+        data[0], self._valueOf(signalDesc),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QVariant, QCanSignalDescription)
+  def encodeSignal(
+      self,
+      value: QVariant,
+      signalDesc: QCanSignalDescription,
+  ) -> int:
+    """
+    Calls Qt's 'void QCanFrameProcessorPrivate::encodeSignal(unsigned char
+    *data, const QVariant &value, const QCanSignalDescription &signalDesc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanframeprocessorprivate.html#encodeSignal
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    signalDesc : QCanSignalDescription
+      Passed on as a value: Qt reads the C++ QCanSignalDescription, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QCanFrameProcessorPrivate::encodeSignal(unsigned char *data,
+    #      const QVariant &value, const QCanSignalDescription &signalDesc)
+    data = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN25QCanFrameProcessorPrivate12encodeSignalEPhRK8QVariantRK'
+        '21QCanSignalDescription',
+        ctypes.addressof(data), self._valueOf(value),
+        self._valueOf(signalDesc),
+    )
+    return data.value
 
   @staticmethod
   def extractUniqueId(*__, **_) -> Never:
     """
     Qt's 'std::optional<QtCanBus::UniqueId>
     QCanFrameProcessorPrivate::extractUniqueId(const QCanBusFrame &frame)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'extractMaxBitNum'.
+    const': gives the enum 'QtCanBus::UniqueId', whose class cannot be named
+    here.
     """
     raise NotImplementedError(
         "'QCanFrameProcessorPrivate.extractUniqueId' has no cute function "
         "yet. Qt's 'std::optional<QtCanBus::UniqueId> "
         "QCanFrameProcessorPrivate::extractUniqueId(const QCanBusFrame "
-        "&frame) const': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'extractMaxBitNum'.")
+        "&frame) const': gives the enum 'QtCanBus::UniqueId', whose class "
+        "cannot be named here.")
 
   @staticmethod
   def fillUniqueId(*__, **_) -> Never:
     """
     Qt's 'bool QCanFrameProcessorPrivate::fillUniqueId(unsigned char *data,
-    quint16 sizeInBits, QtCanBus::UniqueId uniqueId)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'extractMaxBitNum'.
+    quint16 sizeInBits, QtCanBus::UniqueId uniqueId)': names the enum
+    'QtCanBus::UniqueId', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QCanFrameProcessorPrivate.fillUniqueId' has no cute function yet. "
         "Qt's 'bool QCanFrameProcessorPrivate::fillUniqueId(unsigned char "
-        "*data, quint16 sizeInBits, QtCanBus::UniqueId uniqueId)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'extractMaxBitNum'.")
-
-  @staticmethod
-  def parseData(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QCanFrameProcessorPrivate::parseData(const unsigned char
-    *data, const QCanSignalDescription &signalDesc)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'extractValue'.
-    """
-    raise NotImplementedError(
-        "'QCanFrameProcessorPrivate.parseData' has no cute function yet. "
-        "Qt's 'QVariant QCanFrameProcessorPrivate::parseData(const unsigned "
-        "char *data, const QCanSignalDescription &signalDesc)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'extractValue'.")
+        "*data, quint16 sizeInBits, QtCanBus::UniqueId uniqueId)': names "
+        "the enum 'QtCanBus::UniqueId', whose class cannot be named here.")

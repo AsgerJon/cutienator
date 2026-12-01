@@ -19,9 +19,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import Qt
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   """
@@ -36,21 +33,19 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDeadlineTimer that has a ritual and that Python can
-  call so far, 27 names in all: 'swap', 'isForever', 'hasExpired',
+  call so far, 28 names in all: 'swap', 'isForever', 'hasExpired',
   'timerType', 'setTimerType', 'remainingTime', 'remainingTimeNSecs',
   'setRemainingTime', 'setPreciseRemainingTime', 'deadline', 'deadlineNSecs',
   'setDeadline', 'setPreciseDeadline', 'addNSecs', 'current', '__add__',
-  '__radd__', '__sub__', '__iadd__', '__isub__', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__', 'rawRemainingTimeNSecs'. It can be
-  made from Python, in 5 ways; see '__init__'. The data members of Qt's
-  QDeadlineTimer that Python can read are attributes, 3 in all: 't1', 't2',
-  'type'; see the section 'NAMESPACE'.
+  '__radd__', '__sub__', '__iadd__', '__isub__', 'remainingTimeAsDuration',
+  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  'rawRemainingTimeNSecs'. It can be made from Python, in 5 ways; see
+  '__init__'. The data members of Qt's QDeadlineTimer that Python can read
+  are attributes, 3 in all: 't1', 't2', 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::chrono::nanoseconds QDeadlineTimer::remainingTimeAsDuration()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QDeadlineTimer::~QDeadlineTimer()': the destructor: Python removes
     its C++ QDeadlineTimer by it, and has no other use for it.
 
@@ -71,9 +66,6 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDeadlineTimer back gives a copy the ritual made for
     Python, in a new cute QDeadlineTimer.
-  - Each name of Qt's QDeadlineTimer that has no cute function yet,
-    'remainingTimeAsDuration', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDeadlineTimer, each a class in here as in
@@ -294,6 +286,27 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     """
     #  qint64 QDeadlineTimer::deadlineNSecs() const
     return self.uglySide.call('ritual_ZNK14QDeadlineTimer13deadlineNSecsEv')
+
+  def remainingTimeAsDuration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::nanoseconds
+    QDeadlineTimer::remainingTimeAsDuration() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeadlinetimer.html#remainingTimeAsDuration
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::nanoseconds' says.
+    """
+    #  std::chrono::nanoseconds QDeadlineTimer::remainingTimeAsDuration()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK14QDeadlineTimer23remainingTimeAsDurationEv',
+    )
 
   def rawRemainingTimeNSecs(self) -> int:
     """
@@ -1025,15 +1038,3 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QDeadlineTimer4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def remainingTimeAsDuration(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::nanoseconds QDeadlineTimer::remainingTimeAsDuration()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDeadlineTimer.remainingTimeAsDuration' has no cute function yet. "
-        "Qt's 'std::chrono::nanoseconds "
-        "QDeadlineTimer::remainingTimeAsDuration() const': gives a type "
-        "Python has no way to take yet.")

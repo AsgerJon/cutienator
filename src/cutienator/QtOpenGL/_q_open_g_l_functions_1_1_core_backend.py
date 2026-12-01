@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_1_1_CoreBackend(QOpenGLVersionFunctionsBackend):
@@ -92,7 +93,13 @@ class QOpenGLFunctions_1_1_CoreBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_1_1_CoreBackend::Functions yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QOpenGLFunctions_1_1_CoreBackend::Functions that Python can read are
+    attributes, 16 in all: 'Indexubv', 'Indexub', 'IsTexture', 'GenTextures',
+    'DeleteTextures', 'BindTexture', 'TexSubImage2D', 'TexSubImage1D',
+    'CopyTexSubImage2D', 'CopyTexSubImage1D', 'CopyTexImage2D',
+    'CopyTexImage1D', 'PolygonOffset', 'GetPointerv', 'DrawElements',
+    'DrawArrays'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,60 +108,60 @@ class QOpenGLFunctions_1_1_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_1_1_CoreBackend::Functions by it, and has no other use
       for it.
-    - Qt's 'reads the data member void (*)(const GLubyte *)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexubv': gives a type
-      Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLubyte)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexub': gives a type
-      Python has no way to take yet.
-    - Qt's 'reads the data member GLboolean (*)(GLuint)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::IsTexture': gives a type
-      Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLsizei, GLuint *)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::GenTextures': gives a type
-      Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLsizei, const GLuint *)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::DeleteTextures': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLuint)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::BindTexture': gives a type
-      Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+    - Qt's 'writes the data member void (*)(const GLubyte *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexubv': a data member
+      of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLubyte)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexub': a data member of
+      a type Python has no way to hand over yet.
+    - Qt's 'writes the data member GLboolean (*)(GLuint)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::IsTexture': a data member
+      of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLsizei, GLuint *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::GenTextures': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLsizei, const GLuint *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::DeleteTextures': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLuint)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::BindTexture': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint,
       GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage2D': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage2D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLsizei,
       GLenum, GLenum, const GLvoid *)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage1D': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage1D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint,
       GLint, GLint, GLsizei, GLsizei)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage2D': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage2D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint,
       GLint, GLsizei)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage1D': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLint,
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage1D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLint,
       GLint, GLsizei, GLsizei, GLint)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage2D': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLint,
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage2D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLint,
       GLint, GLsizei, GLint)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage1D': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLfloat, GLfloat)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::PolygonOffset': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLvoid **)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::GetPointerv': gives a type
-      Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, const
-      GLvoid *) QOpenGLFunctions_1_1_CoreBackend::Functions::DrawElements':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLsizei)
-      QOpenGLFunctions_1_1_CoreBackend::Functions::DrawArrays': gives a type
-      Python has no way to take yet.
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage1D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLfloat, GLfloat)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::PolygonOffset': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLvoid **)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::GetPointerv': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, const
+      GLvoid *) QOpenGLFunctions_1_1_CoreBackend::Functions::DrawElements': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLsizei)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::DrawArrays': a data member
+      of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -195,12 +202,252 @@ class QOpenGLFunctions_1_1_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLFunctions_1_1_CoreBackend::Functions,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    Indexubv = Field()
+    Indexub = Field()
+    IsTexture = Field()
+    GenTextures = Field()
+    DeleteTextures = Field()
+    BindTexture = Field()
+    TexSubImage2D = Field()
+    TexSubImage1D = Field()
+    CopyTexSubImage2D = Field()
+    CopyTexSubImage1D = Field()
+    CopyTexImage2D = Field()
+    CopyTexImage1D = Field()
+    PolygonOffset = Field()
+    GetPointerv = Field()
+    DrawElements = Field()
+    DrawArrays = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @Indexubv.GET
+    def _getIndexubv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(const GLubyte *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexubv'.
+      """
+      #  reads the data member void (*)(const GLubyte *)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexubv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions8Indexubv',
+      )
+
+    @Indexub.GET
+    def _getIndexub(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLubyte)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexub'.
+      """
+      #  reads the data member void (*)(GLubyte)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::Indexub
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions7Indexub',
+      )
+
+    @IsTexture.GET
+    def _getIsTexture(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'GLboolean (*)(GLuint)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::IsTexture'.
+      """
+      #  reads the data member GLboolean (*)(GLuint)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::IsTexture
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions9IsTextur'
+          'e',
+      )
+
+    @GenTextures.GET
+    def _getGenTextures(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLsizei, GLuint *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::GenTextures'.
+      """
+      #  reads the data member void (*)(GLsizei, GLuint *)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::GenTextures
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions11GenText'
+          'ures',
+      )
+
+    @DeleteTextures.GET
+    def _getDeleteTextures(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLsizei, const GLuint *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::DeleteTextures'.
+      """
+      #  reads the data member void (*)(GLsizei, const GLuint *)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::DeleteTextures
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions14DeleteT'
+          'extures',
+      )
+
+    @BindTexture.GET
+    def _getBindTexture(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLuint)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::BindTexture'.
+      """
+      #  reads the data member void (*)(GLenum, GLuint)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::BindTexture
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions11BindTex'
+          'ture',
+      )
+
+    @TexSubImage2D.GET
+    def _getTexSubImage2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLsizei,
+      GLsizei, GLenum, GLenum, const GLvoid *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLsizei,
+      #      GLsizei, GLenum, GLenum, const GLvoid *)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage2D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions13TexSubI'
+          'mage2D',
+      )
+
+    @TexSubImage1D.GET
+    def _getTexSubImage1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+      GLenum, const GLvoid *)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+      #      GLenum, GLenum, const GLvoid *)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::TexSubImage1D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions13TexSubI'
+          'mage1D',
+      )
+
+    @CopyTexSubImage2D.GET
+    def _getCopyTexSubImage2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLint,
+      GLint, GLsizei, GLsizei)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+      #      GLint, GLsizei, GLsizei)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage2D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions17CopyTex'
+          'SubImage2D',
+      )
+
+    @CopyTexSubImage1D.GET
+    def _getCopyTexSubImage1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLint,
+      GLsizei)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+      #      GLsizei)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexSubImage1D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions17CopyTex'
+          'SubImage1D',
+      )
+
+    @CopyTexImage2D.GET
+    def _getCopyTexImage2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLint, GLint,
+      GLsizei, GLsizei, GLint)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLenum, GLint, GLint,
+      #      GLsizei, GLsizei, GLint)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage2D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions14CopyTex'
+          'Image2D',
+      )
+
+    @CopyTexImage1D.GET
+    def _getCopyTexImage1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLint, GLint,
+      GLsizei, GLint)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLenum, GLint, GLint,
+      #      GLsizei, GLint)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::CopyTexImage1D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions14CopyTex'
+          'Image1D',
+      )
+
+    @PolygonOffset.GET
+    def _getPolygonOffset(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLfloat, GLfloat)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::PolygonOffset'.
+      """
+      #  reads the data member void (*)(GLfloat, GLfloat)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::PolygonOffset
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions13Polygon'
+          'Offset',
+      )
+
+    @GetPointerv.GET
+    def _getGetPointerv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLvoid **)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::GetPointerv'.
+      """
+      #  reads the data member void (*)(GLenum, GLvoid **)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::GetPointerv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions11GetPoin'
+          'terv',
+      )
+
+    @DrawElements.GET
+    def _getDrawElements(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, const GLvoid
+      *) QOpenGLFunctions_1_1_CoreBackend::Functions::DrawElements'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, const GLvoid
+      #      *) QOpenGLFunctions_1_1_CoreBackend::Functions::DrawElements
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions12DrawEle'
+          'ments',
+      )
+
+    @DrawArrays.GET
+    def _getDrawArrays(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLsizei)
+      QOpenGLFunctions_1_1_CoreBackend::Functions::DrawArrays'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLsizei)
+      #      QOpenGLFunctions_1_1_CoreBackend::Functions::DrawArrays
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions10DrawArr'
+          'ays',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

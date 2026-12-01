@@ -1,0 +1,20 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtNetwork/6.12.0/QtNetwork/private/qhsts_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10QHstsCache8HostNameC1ERK7QString": ["address", "text"],
+    "ritual_ZN10QHstsCache8HostNameC1E11QStringView": ["address", "text"],
+    "ritual_ZNK10QHstsCache8HostNameltERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_10QHstsCache8HostName4name": ["text", "address"],
+    "ritual_set_10QHstsCache8HostName4name": ["nothing", "address", "text"],
+    "ritual_get_10QHstsCache8HostName8fragment": ["text", "address"],
+    "ritual_set_10QHstsCache8HostName8fragment": [
+      "nothing", "address", "text"
+    ]
+  }
+}

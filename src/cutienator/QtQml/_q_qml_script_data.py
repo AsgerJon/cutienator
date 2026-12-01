@@ -47,12 +47,15 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>
     QQmlScriptData::compilationUnit() const': gives a type Python has no way
     to take yet.
+  - Qt's 'QQmlRefPointer<QQmlContextData>
+    QQmlScriptData::qmlContextDataForContext(const
+    QQmlRefPointer<QQmlContextData> &parentQmlContextData)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 a template; 1 the compiler refuses its
-  ritual as it would be written here.
+  1 of the 5 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -226,17 +229,15 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlScriptData::qmlContextDataForContext(const
-    QQmlRefPointer<QQmlContextData> &parentQmlContextData)': the compiler
-    refuses its ritual as it would be written here: member access into
-    incomplete type 'QQmlContextData'.
+    QQmlRefPointer<QQmlContextData> &parentQmlContextData)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlScriptData.qmlContextDataForContext' has no cute function "
         "yet. Qt's 'QQmlRefPointer<QQmlContextData> "
         "QQmlScriptData::qmlContextDataForContext(const "
-        "QQmlRefPointer<QQmlContextData> &parentQmlContextData)': the "
-        "compiler refuses its ritual as it would be written here: member "
-        "access into incomplete type 'QQmlContextData'.")
+        "QQmlRefPointer<QQmlContextData> &parentQmlContextData)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def scriptValueForContext(*__, **_) -> Never:

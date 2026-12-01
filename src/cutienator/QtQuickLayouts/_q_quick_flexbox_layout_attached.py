@@ -143,6 +143,9 @@ class QQuickFlexboxLayoutAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlexboxLayoutAttached'
+  #  The signals Qt declares in QQuickFlexboxLayoutAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('alignSelfChanged',)
 
   #  What C++ makes a QQuickFlexboxLayoutAttached of, unasked, where a
   #  QQuickFlexboxLayoutAttached is taken: the one argument of each

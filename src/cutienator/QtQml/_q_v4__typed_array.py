@@ -41,26 +41,19 @@ class TypedArray(QV4.Object):
   -----------
 
   Every function of Qt's QV4::TypedArray that has a ritual and that Python
-  can call so far, 16 names in all: '__dataTest', 'd_unchecked', 'd',
-  'create', 'byteOffset', 'byteLength', 'bytesPerElement', 'length',
-  'constArrayData', 'hasDetachedArrayData', 'arrayDataLength', 'virtualGet',
+  can call so far, 19 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'create', 'byteOffset', 'byteLength',
+  'bytesPerElement', 'length', 'arrayData', 'constArrayData',
+  'hasDetachedArrayData', 'arrayDataLength', 'virtualGet',
   'virtualHasProperty', 'virtualGetOwnProperty', 'virtualPut',
-  'virtualDefineOwnProperty'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'virtualDefineOwnProperty', 'virtualOwnPropertyKeys'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::TypedArray::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'char *QV4::TypedArray::arrayData()': gives 'char', which has no
-    cute class yet.
   - Qt's 'Heap::TypedArray::Type QV4::TypedArray::arrayType() const': gives a
     type Python has no way to take yet.
-  - Qt's 'OwnPropertyKeyIterator
-    *QV4::TypedArray::virtualOwnPropertyKeys(const Object *m, Value
-    *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -83,6 +76,24 @@ class TypedArray(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::TypedArray::staticVTable()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-typedarray.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::TypedArray::staticVTable()
+    address = Rituals.call('ritual_ZN3QV410TypedArray12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QV4.TypedArrayType)
@@ -358,6 +369,50 @@ class TypedArray(QV4.Object):
         CuteMixin._addressOf(p), CuteMixin._valueOf(attrs),
     )
 
+  @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::TypedArray::virtualOwnPropertyKeys(const Object *m, Value
+    *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-typedarray.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator *QV4::TypedArray::virtualOwnPropertyKeys(const
+    #      Object *m, Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV410TypedArray22virtualOwnPropertyKeysEPKNS_6ObjectEPNS'
+        '_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -537,3 +592,19 @@ class TypedArray(QV4.Object):
     """
     #  void QV4::TypedArray::__dataTest()
     self.uglySide.call('ritual_ZN3QV410TypedArray10__dataTestEv')
+
+  def arrayData(self) -> Optional[int]:
+    """
+    Calls Qt's 'char *QV4::TypedArray::arrayData()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-typedarray.html#arrayData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QV4::TypedArray::arrayData()
+    return self.uglySide.call('ritual_ZN3QV410TypedArray9arrayDataEv')

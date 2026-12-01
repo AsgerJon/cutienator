@@ -42,49 +42,22 @@ class QMetaSequence(QMetaContainer):
   -----------
 
   Every function of Qt's QMetaSequence that has a ritual and that Python can
-  call so far, 20 names in all: 'valueMetaType', 'isSortable',
-  'canAddValueAtBegin', 'canAddValueAtEnd', 'canRemoveValueAtBegin',
-  'canRemoveValueAtEnd', 'canGetValueAtIndex', 'canSetValueAtIndex',
-  'canAddValue', 'canRemoveValue', 'canGetValueAtIterator',
-  'canSetValueAtIterator', 'canInsertValueAtIterator',
-  'canEraseValueAtIterator', 'canEraseRangeAtIterator',
-  'canGetValueAtConstIterator', 'iface', '__eq__', '__ne__', 'd'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  call so far, 34 names in all: 'valueMetaType', 'isSortable',
+  'canAddValueAtBegin', 'addValueAtBegin', 'canAddValueAtEnd',
+  'addValueAtEnd', 'canRemoveValueAtBegin', 'removeValueAtBegin',
+  'canRemoveValueAtEnd', 'removeValueAtEnd', 'canGetValueAtIndex',
+  'valueAtIndex', 'canSetValueAtIndex', 'setValueAtIndex', 'canAddValue',
+  'addValue', 'canRemoveValue', 'removeValue', 'canGetValueAtIterator',
+  'valueAtIterator', 'canSetValueAtIterator', 'setValueAtIterator',
+  'canInsertValueAtIterator', 'insertValueAtIterator',
+  'canEraseValueAtIterator', 'eraseValueAtIterator',
+  'canEraseRangeAtIterator', 'eraseRangeAtIterator',
+  'canGetValueAtConstIterator', 'valueAtConstIterator', 'iface', '__eq__',
+  '__ne__', 'd'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMetaSequence::addValueAtBegin(void *container, const void
-    *value) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::addValueAtEnd(void *container, const void
-    *value) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::removeValueAtBegin(void *container) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::removeValueAtEnd(void *container) const': names
-    'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::valueAtIndex(const void *container, qsizetype
-    index, void *result) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::setValueAtIndex(void *container, qsizetype
-    index, const void *value) const': names 'void', which has no cute class
-    yet.
-  - Qt's 'void QMetaSequence::addValue(void *container, const void *value)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::removeValue(void *container) const': names
-    'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::valueAtIterator(const void *iterator, void
-    *result) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::setValueAtIterator(const void *iterator, const
-    void *value) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::insertValueAtIterator(void *container, const
-    void *iterator, const void *value) const': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QMetaSequence::eraseValueAtIterator(void *container, const
-    void *iterator) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaSequence::eraseRangeAtIterator(void *container, const
-    void *iterator1, const void *iterator2) const': names 'void', which has
-    no cute class yet.
-  - Qt's 'void QMetaSequence::valueAtConstIterator(const void *iterator, void
-    *result) const': names 'void', which has no cute class yet.
   - Qt's 'QMetaSequence::~QMetaSequence()': the destructor: Python removes
     its C++ QMetaSequence by it, and has no other use for it.
 
@@ -106,12 +79,8 @@ class QMetaSequence(QMetaContainer):
   - A function giving a QMetaSequence back gives a copy the ritual made for
     Python, in a new cute QMetaSequence.
   - Each name of Qt's QMetaSequence that has no cute function yet,
-    'addValue', 'addValueAtBegin', 'addValueAtEnd', 'eraseRangeAtIterator',
-    'eraseValueAtIterator', 'fromContainer', 'insertValueAtIterator',
-    'removeValue', 'removeValueAtBegin', 'removeValueAtEnd',
-    'setValueAtIndex', 'setValueAtIterator', 'valueAtConstIterator',
-    'valueAtIndex', 'valueAtIterator', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromContainer', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,6 +344,80 @@ class QMetaSequence(QMetaContainer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object, int, object)
+  def setValueAtIndex(
+      self,
+      container: object,
+      index: int,
+      value: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::setValueAtIndex(void *container,
+    qsizetype index, const void *value) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#setValueAtIndex
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    index : int
+      Passed on as it is.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::setValueAtIndex(void *container, qsizetype index,
+    #      const void *value) const
+    container = self._memoryOf(container, None, True)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence15setValueAtIndexEPvxPKv',
+        container[0], index, value[0],
+    )
+
+  @overload(object, object)
+  def setValueAtIterator(self, iterator: object, value: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::setValueAtIterator(const void *iterator,
+    const void *value) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#setValueAtIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::setValueAtIterator(const void *iterator, const
+    #      void *value) const
+    iterator = self._memoryOf(iterator, None, False)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence18setValueAtIteratorEPKvS1_',
+        iterator[0], value[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,63 +582,412 @@ class QMetaSequence(QMetaContainer):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def addValue(*__, **_) -> Never:
+  @overload(object, object)
+  def addValueAtBegin(self, container: object, value: object) -> None:
     """
-    Qt's 'void QMetaSequence::addValue(void *container, const void *value)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.addValue' has no cute function yet. Qt's 'void "
-        "QMetaSequence::addValue(void *container, const void *value) "
-        "const': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QMetaSequence::addValueAtBegin(void *container, const
+    void *value) const'.
 
-  @staticmethod
-  def addValueAtBegin(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::addValueAtBegin(void *container, const void
-    *value) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.addValueAtBegin' has no cute function yet. Qt's "
-        "'void QMetaSequence::addValueAtBegin(void *container, const void "
-        "*value) const': names 'void', which has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#addValueAtBegin
 
-  @staticmethod
-  def addValueAtEnd(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::addValueAtEnd(void *container, const void
-    *value) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.addValueAtEnd' has no cute function yet. Qt's 'void "
-        "QMetaSequence::addValueAtEnd(void *container, const void *value) "
-        "const': names 'void', which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def eraseRangeAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::eraseRangeAtIterator(void *container, const
-    void *iterator1, const void *iterator2) const': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.eraseRangeAtIterator' has no cute function yet. "
-        "Qt's 'void QMetaSequence::eraseRangeAtIterator(void *container, "
-        "const void *iterator1, const void *iterator2) const': names "
-        "'void', which has no cute class yet.")
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
 
-  @staticmethod
-  def eraseValueAtIterator(*__, **_) -> Never:
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
     """
-    Qt's 'void QMetaSequence::eraseValueAtIterator(void *container, const
-    void *iterator) const': names 'void', which has no cute class yet.
+    #  void QMetaSequence::addValueAtBegin(void *container, const void
+    #      *value) const
+    container = self._memoryOf(container, None, True)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence15addValueAtBeginEPvPKv',
+        container[0], value[0],
+    )
+
+  @overload(object, object)
+  def addValueAtEnd(self, container: object, value: object) -> None:
     """
-    raise NotImplementedError(
-        "'QMetaSequence.eraseValueAtIterator' has no cute function yet. "
-        "Qt's 'void QMetaSequence::eraseValueAtIterator(void *container, "
-        "const void *iterator) const': names 'void', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QMetaSequence::addValueAtEnd(void *container, const void
+    *value) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#addValueAtEnd
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::addValueAtEnd(void *container, const void *value)
+    #      const
+    container = self._memoryOf(container, None, True)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence13addValueAtEndEPvPKv',
+        container[0], value[0],
+    )
+
+  @overload(object)
+  def removeValueAtBegin(self, container: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::removeValueAtBegin(void *container)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#removeValueAtBegin
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaSequence::removeValueAtBegin(void *container) const
+    container = self._memoryOf(container, None, True)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence18removeValueAtBeginEPv', container[0],
+    )
+
+  @overload(object)
+  def removeValueAtEnd(self, container: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::removeValueAtEnd(void *container) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#removeValueAtEnd
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaSequence::removeValueAtEnd(void *container) const
+    container = self._memoryOf(container, None, True)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence16removeValueAtEndEPv', container[0],
+    )
+
+  @overload(object, int, object)
+  def valueAtIndex(
+      self,
+      container: object,
+      index: int,
+      result: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::valueAtIndex(const void *container,
+    qsizetype index, void *result) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#valueAtIndex
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    index : int
+      Passed on as it is.
+
+    result : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaSequence::valueAtIndex(const void *container, qsizetype
+    #      index, void *result) const
+    container = self._memoryOf(container, None, False)
+    result = self._memoryOf(result, None, True)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence12valueAtIndexEPKvxPv',
+        container[0], index, result[0],
+    )
+
+  @overload(object, object)
+  def addValue(self, container: object, value: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::addValue(void *container, const void
+    *value) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#addValue
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::addValue(void *container, const void *value) const
+    container = self._memoryOf(container, None, True)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence8addValueEPvPKv', container[0], value[0],
+    )
+
+  @overload(object)
+  def removeValue(self, container: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::removeValue(void *container) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#removeValue
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaSequence::removeValue(void *container) const
+    container = self._memoryOf(container, None, True)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence11removeValueEPv', container[0],
+    )
+
+  @overload(object, object)
+  def valueAtIterator(self, iterator: object, result: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::valueAtIterator(const void *iterator,
+    void *result) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#valueAtIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    result : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaSequence::valueAtIterator(const void *iterator, void
+    #      *result) const
+    iterator = self._memoryOf(iterator, None, False)
+    result = self._memoryOf(result, None, True)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence15valueAtIteratorEPKvPv',
+        iterator[0], result[0],
+    )
+
+  @overload(object, object, object)
+  def insertValueAtIterator(
+      self,
+      container: object,
+      iterator: object,
+      value: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::insertValueAtIterator(void *container,
+    const void *iterator, const void *value) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#insertValueAtIterator
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::insertValueAtIterator(void *container, const void
+    #      *iterator, const void *value) const
+    container = self._memoryOf(container, None, True)
+    iterator = self._memoryOf(iterator, None, False)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence21insertValueAtIteratorEPvPKvS2_',
+        container[0], iterator[0], value[0],
+    )
+
+  @overload(object, object)
+  def eraseValueAtIterator(
+      self,
+      container: object,
+      iterator: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::eraseValueAtIterator(void *container,
+    const void *iterator) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#eraseValueAtIterator
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::eraseValueAtIterator(void *container, const void
+    #      *iterator) const
+    container = self._memoryOf(container, None, True)
+    iterator = self._memoryOf(iterator, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence20eraseValueAtIteratorEPvPKv',
+        container[0], iterator[0],
+    )
+
+  @overload(object, object, object)
+  def eraseRangeAtIterator(
+      self,
+      container: object,
+      iterator1: object,
+      iterator2: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::eraseRangeAtIterator(void *container,
+    const void *iterator1, const void *iterator2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#eraseRangeAtIterator
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    iterator1 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    iterator2 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaSequence::eraseRangeAtIterator(void *container, const void
+    #      *iterator1, const void *iterator2) const
+    container = self._memoryOf(container, None, True)
+    iterator1 = self._memoryOf(iterator1, None, False)
+    iterator2 = self._memoryOf(iterator2, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence20eraseRangeAtIteratorEPvPKvS2_',
+        container[0], iterator1[0], iterator2[0],
+    )
+
+  @overload(object, object)
+  def valueAtConstIterator(self, iterator: object, result: object) -> None:
+    """
+    Calls Qt's 'void QMetaSequence::valueAtConstIterator(const void
+    *iterator, void *result) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetasequence.html#valueAtConstIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    result : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaSequence::valueAtConstIterator(const void *iterator, void
+    #      *result) const
+    iterator = self._memoryOf(iterator, None, False)
+    result = self._memoryOf(result, None, True)
+    self.uglySide.call(
+        'ritual_ZNK13QMetaSequence20valueAtConstIteratorEPKvPv',
+        iterator[0], result[0],
+    )
 
   @staticmethod
   def fromContainer(*__, **_) -> Never:
@@ -607,109 +999,3 @@ class QMetaSequence(QMetaContainer):
         "'QMetaSequence.fromContainer' has no cute function yet. Qt's "
         "'QMetaSequence::fromContainer': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def insertValueAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::insertValueAtIterator(void *container, const
-    void *iterator, const void *value) const': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.insertValueAtIterator' has no cute function yet. "
-        "Qt's 'void QMetaSequence::insertValueAtIterator(void *container, "
-        "const void *iterator, const void *value) const': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def removeValue(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::removeValue(void *container) const': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.removeValue' has no cute function yet. Qt's 'void "
-        "QMetaSequence::removeValue(void *container) const': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def removeValueAtBegin(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::removeValueAtBegin(void *container) const':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.removeValueAtBegin' has no cute function yet. Qt's "
-        "'void QMetaSequence::removeValueAtBegin(void *container) const': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def removeValueAtEnd(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::removeValueAtEnd(void *container) const': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.removeValueAtEnd' has no cute function yet. Qt's "
-        "'void QMetaSequence::removeValueAtEnd(void *container) const': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def setValueAtIndex(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::setValueAtIndex(void *container, qsizetype
-    index, const void *value) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.setValueAtIndex' has no cute function yet. Qt's "
-        "'void QMetaSequence::setValueAtIndex(void *container, qsizetype "
-        "index, const void *value) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setValueAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::setValueAtIterator(const void *iterator, const
-    void *value) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.setValueAtIterator' has no cute function yet. Qt's "
-        "'void QMetaSequence::setValueAtIterator(const void *iterator, "
-        "const void *value) const': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def valueAtConstIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::valueAtConstIterator(const void *iterator, void
-    *result) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.valueAtConstIterator' has no cute function yet. "
-        "Qt's 'void QMetaSequence::valueAtConstIterator(const void "
-        "*iterator, void *result) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def valueAtIndex(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::valueAtIndex(const void *container, qsizetype
-    index, void *result) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.valueAtIndex' has no cute function yet. Qt's 'void "
-        "QMetaSequence::valueAtIndex(const void *container, qsizetype "
-        "index, void *result) const': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def valueAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaSequence::valueAtIterator(const void *iterator, void
-    *result) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaSequence.valueAtIterator' has no cute function yet. Qt's "
-        "'void QMetaSequence::valueAtIterator(const void *iterator, void "
-        "*result) const': names 'void', which has no cute class yet.")

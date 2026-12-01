@@ -53,14 +53,14 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   -----------
 
   Every function of Qt's QGeoFileTileCache that has a ritual and that Python
-  can call so far, 34 names in all: 'metaObject', 'tr', 'setMaxDiskUsage',
+  can call so far, 35 names in all: 'metaObject', 'tr', 'setMaxDiskUsage',
   'maxDiskUsage', 'diskUsage', 'setMaxMemoryUsage', 'maxMemoryUsage',
   'memoryUsage', 'setMinTextureUsage', 'setExtraTextureUsage',
   'maxTextureUsage', 'minTextureUsage', 'textureUsage', 'clearAll',
   'clearMapId', 'setCostStrategyDisk', 'costStrategyDisk',
   'setCostStrategyMemory', 'costStrategyMemory', 'setCostStrategyTexture',
-  'costStrategyTexture', 'evictFromDiskCache', 'insert',
-  'tileSpecToFilenameDefault', 'filenameToTileSpecDefault', 'init',
+  'costStrategyTexture', 'evictFromDiskCache', 'evictFromMemoryCache',
+  'insert', 'tileSpecToFilenameDefault', 'filenameToTileSpecDefault', 'init',
   'printStats', 'loadTiles', 'directory', 'addToDiskCache',
   'addToMemoryCache', 'isTileBogus', 'tileSpecToFilename',
   'filenameToTileSpec'. It can be made from Python, in 1 way; see '__init__'.
@@ -81,8 +81,6 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     never removes a C++ QGeoFileTileCache.
   - Qt's 'QSharedPointer<QGeoTileTexture> QGeoFileTileCache::get(const
     QGeoTileSpec &spec)': gives a type Python has no way to take yet.
-  - Qt's 'void QGeoFileTileCache::evictFromMemoryCache(QGeoCachedTileMemory
-    *tm)': names 'QGeoCachedTileMemory', which has no cute class yet.
   - Qt's 'QSharedPointer<QGeoCachedTileDisk>
     QGeoFileTileCache::addToDiskCache(const QGeoTileSpec &spec, const QString
     &filename)': gives a type Python has no way to take yet.
@@ -116,9 +114,8 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGeoFileTileCache that has no cute function yet,
-    'addToTextureCache', 'evictFromMemoryCache', 'getFromDisk',
-    'getFromMemory', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'addToTextureCache', 'getFromDisk', 'getFromMemory', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +188,32 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
         'ritual_ZN17QGeoFileTileCache18evictFromDiskCacheEP18QGeoCachedTile'
         'Disk',
         CuteMixin._addressOf(td),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def evictFromMemoryCache(tm: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGeoFileTileCache::evictFromMemoryCache(QGeoCachedTileMemory *tm)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeofiletilecache.html#evictFromMemoryCache
+
+    Parameters
+    ----------
+
+    tm : Optional[int]
+      The address of a 'QGeoCachedTileMemory', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QGeoFileTileCache::evictFromMemoryCache(QGeoCachedTileMemory *tm)
+    Rituals.call(
+        'ritual_ZN17QGeoFileTileCache20evictFromMemoryCacheEP20QGeoCachedTi'
+        'leMemory',
+        tm,
     )
 
   @staticmethod
@@ -1288,18 +1311,6 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
         "Qt's 'QSharedPointer<QGeoTileTexture> "
         "QGeoFileTileCache::addToTextureCache(const QGeoTileSpec &spec, "
         "const QImage &image)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def evictFromMemoryCache(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoFileTileCache::evictFromMemoryCache(QGeoCachedTileMemory
-    *tm)': names 'QGeoCachedTileMemory', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoFileTileCache.evictFromMemoryCache' has no cute function yet. "
-        "Qt's 'void "
-        "QGeoFileTileCache::evictFromMemoryCache(QGeoCachedTileMemory "
-        "*tm)': names 'QGeoCachedTileMemory', which has no cute class yet.")
 
   @staticmethod
   def getFromDisk(*__, **_) -> Never:

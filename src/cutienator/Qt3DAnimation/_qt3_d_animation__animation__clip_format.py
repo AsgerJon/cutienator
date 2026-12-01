@@ -40,9 +40,8 @@ class ClipFormat(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's Qt3DAnimation::Animation::ClipFormat yet. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DAnimation::Animation::ClipFormat that Python can read are attributes, 4
-  in all: 'sourceClipIndices', 'sourceClipMask', 'namesAndTypes',
-  'defaultComponentValues'; see the section 'NAMESPACE'.
+  Qt3DAnimation::Animation::ClipFormat that Python can read are attributes, 1
+  in all: 'sourceClipIndices'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,6 +49,18 @@ class ClipFormat(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DAnimation::Animation::ClipFormat::~ClipFormat()': the
     destructor: Python removes its C++ Qt3DAnimation::Animation::ClipFormat
     by it, and has no other use for it.
+  - Qt's 'reads the data member QVector<QBitArray>
+    Qt3DAnimation::Animation::ClipFormat::sourceClipMask': a list of
+    'QBitArray', whose class has no rituals of that list, so its cute class
+    makes no kind of list of it.
+  - Qt's 'reads the data member QVector<ChannelNameAndType>
+    Qt3DAnimation::Animation::ClipFormat::namesAndTypes': a list of
+    'Qt3DAnimation::Animation::ChannelNameAndType', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
+  - Qt's 'reads the data member QVector<ComponentValue>
+    Qt3DAnimation::Animation::ClipFormat::defaultComponentValues': a list of
+    'Qt3DAnimation::Animation::ComponentValue', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -94,9 +105,6 @@ class ClipFormat(CuteMixin, metaclass=MetaCute):
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   sourceClipIndices = Field()
-  sourceClipMask = Field()
-  namesAndTypes = Field()
-  defaultComponentValues = Field()
 
   #  Virtual Variables
 
@@ -121,61 +129,6 @@ class ClipFormat(CuteMixin, metaclass=MetaCute):
     )
     return QList['qint64']._cuteInside(address, self)
 
-  @sourceClipMask.GET
-  def _getSourceClipMask(self) -> QList[QBitArray]:
-    """
-    Reads Qt's data member 'QVector<QBitArray>
-    Qt3DAnimation::Animation::ClipFormat::sourceClipMask' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this Qt3DAnimation::Animation::ClipFormat. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QVector<QBitArray>
-    #      Qt3DAnimation::Animation::ClipFormat::sourceClipMask
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9Animation10ClipFormat14sourceClipMask',
-    )
-    from ..QtCore import QBitArray
-    return QList[QBitArray]._cuteInside(address, self)
-
-  @namesAndTypes.GET
-  def _getNamesAndTypes(
-      self,
-  ) -> QList[Qt3DAnimation.Animation.ChannelNameAndType]:
-    """
-    Reads Qt's data member
-    'QVector<Qt3DAnimation::Animation::ChannelNameAndType>
-    Qt3DAnimation::Animation::ClipFormat::namesAndTypes' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this Qt3DAnimation::Animation::ClipFormat. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QVector<ChannelNameAndType>
-    #      Qt3DAnimation::Animation::ClipFormat::namesAndTypes
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9Animation10ClipFormat13namesAndTypes',
-    )
-    return QList[Qt3DAnimation.Animation.ChannelNameAndType]._cuteInside(address, self)
-
-  @defaultComponentValues.GET
-  def _getDefaultComponentValues(
-      self,
-  ) -> QList[Qt3DAnimation.Animation.ComponentValue]:
-    """
-    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::ComponentValue>
-    Qt3DAnimation::Animation::ClipFormat::defaultComponentValues' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this Qt3DAnimation::Animation::ClipFormat. It keeps this object
-    alive while it is held.
-    """
-    #  reads the data member QVector<ComponentValue>
-    #      Qt3DAnimation::Animation::ClipFormat::defaultComponentValues
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9Animation10ClipFormat22defaultComponent'
-        'Values',
-    )
-    return QList[Qt3DAnimation.Animation.ComponentValue]._cuteInside(address, self)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,72 +149,6 @@ class ClipFormat(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_13Qt3DAnimation9Animation10ClipFormat17sourceClipIndice'
         's',
-        self._valueOf(value),
-    )
-
-  @sourceClipMask.SET
-  def _setSourceClipMask(self, value: QList[QBitArray]) -> None:
-    """
-    Writes Qt's data member 'QVector<QBitArray>
-    Qt3DAnimation::Animation::ClipFormat::sourceClipMask'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QBitArray
-    if isinstance(value, (list, tuple)):
-      value = QList[QBitArray](value)
-    if not isinstance(value, QList[QBitArray]):
-      raise TypeException('sourceClipMask', value, QList[QBitArray])
-    #  writes the data member QVector<QBitArray>
-    #      Qt3DAnimation::Animation::ClipFormat::sourceClipMask
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9Animation10ClipFormat14sourceClipMask',
-        self._valueOf(value),
-    )
-
-  @namesAndTypes.SET
-  def _setNamesAndTypes(
-      self,
-      value: QList[Qt3DAnimation.Animation.ChannelNameAndType],
-  ) -> None:
-    """
-    Writes Qt's data member
-    'QVector<Qt3DAnimation::Animation::ChannelNameAndType>
-    Qt3DAnimation::Animation::ClipFormat::namesAndTypes'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Qt3DAnimation.Animation.ChannelNameAndType](value)
-    if not isinstance(value, QList[Qt3DAnimation.Animation.ChannelNameAndType]):
-      raise TypeException(
-          'namesAndTypes', value, QList[Qt3DAnimation.Animation.ChannelNameAndType])
-    #  writes the data member QVector<ChannelNameAndType>
-    #      Qt3DAnimation::Animation::ClipFormat::namesAndTypes
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9Animation10ClipFormat13namesAndTypes',
-        self._valueOf(value),
-    )
-
-  @defaultComponentValues.SET
-  def _setDefaultComponentValues(
-      self,
-      value: QList[Qt3DAnimation.Animation.ComponentValue],
-  ) -> None:
-    """
-    Writes Qt's data member
-    'QVector<Qt3DAnimation::Animation::ComponentValue>
-    Qt3DAnimation::Animation::ClipFormat::defaultComponentValues'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Qt3DAnimation.Animation.ComponentValue](value)
-    if not isinstance(value, QList[Qt3DAnimation.Animation.ComponentValue]):
-      raise TypeException(
-          'defaultComponentValues', value, QList[Qt3DAnimation.Animation.ComponentValue])
-    #  writes the data member QVector<ComponentValue>
-    #      Qt3DAnimation::Animation::ClipFormat::defaultComponentValues
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9Animation10ClipFormat22defaultComponent'
-        'Values',
         self._valueOf(value),
     )
 

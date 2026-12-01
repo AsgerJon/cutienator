@@ -14,11 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
@@ -58,12 +59,12 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QPhysicsWorld that has a ritual and that Python can
-  call so far, 68 names in all: 'metaObject', 'tr', 'classBegin',
+  call so far, 71 names in all: 'metaObject', 'tr', 'classBegin',
   'componentComplete', 'gravity', 'running', 'forceDebugDraw', 'enableCCD',
   'typicalLength', 'typicalSpeed', 'defaultDensity', 'minimumTimestep',
   'maximumTimestep', 'isNodeRemoved', 'getWorld', 'registerNode',
   'deregisterNode', 'registerJoint', 'deregisterJoint', 'viewport',
-  'setHasIndividualDebugDraw', 'scene', 'numThreads',
+  'setHasIndividualDebugDraw', 'controllerManager', 'scene', 'numThreads',
   'reportKinematicKinematicCollisions',
   'setReportKinematicKinematicCollisions', 'reportStaticKinematicCollisions',
   'setReportStaticKinematicCollisions', 'cleanupRemovedJoints', 'setGravity',
@@ -79,13 +80,14 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   'frameFinishedDesignStudio', 'initPhysics', 'cleanupRemovedNodes',
   'updateDebugDraw', 'updateDebugDrawDesignStudio', 'setupDebugMaterials',
   'disableDebugDraw', 'matchOrphanNodes', 'matchOrphanJoints',
-  'findPhysicsNodes', 'emitContactCallbacks'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QPhysicsWorld that Python
-  can read are attributes, 25 in all: 'm_joints', 'm_newPhysicsNodes',
-  'm_gravity', 'm_typicalLength', 'm_typicalSpeed', 'm_defaultDensity',
-  'm_minTimestep', 'm_maxTimestep', 'm_running', 'm_forceDebugDraw',
+  'findPhysicsNodes', 'emitContactCallbacks', 'getPhysics', 'getCooking'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPhysicsWorld that Python can read are attributes, 26 in all: 'm_joints',
+  'm_newPhysicsNodes', 'm_registeredContacts', 'm_gravity',
+  'm_typicalLength', 'm_typicalSpeed', 'm_defaultDensity', 'm_minTimestep',
+  'm_maxTimestep', 'm_running', 'm_forceDebugDraw',
   'm_hasIndividualDebugDraw', 'm_physicsInitialized', 'm_enableCCD',
-  'm_physx', 'm_viewport', 'm_debugMaterials', 'm_scene', 'm_inDesignStudio',
+  'm_physx', 'm_viewport', 'm_frameAnimator', 'm_scene', 'm_inDesignStudio',
   'm_numThreads', 'm_reportKinematicKinematicCollisions',
   'm_reportStaticKinematicCollisions', 'm_timer', 'm_currTimeStep',
   'm_frameTimings', 'm_frameFetched'; see the section 'NAMESPACE'.
@@ -103,15 +105,13 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     QAbstractPhysicsNode *receiver, const QVector<QVector3D> &positions,
     const QVector<QVector3D> &impulses, const QVector<QVector3D> &normals)':
     names 'QVector<QVector3D>', which has no cute class yet.
-  - Qt's 'physx::PxControllerManager *QPhysicsWorld::controllerManager()':
-    gives 'physx::PxControllerManager', which has no cute class yet.
-  - Qt's 'physx::PxPhysics *QPhysicsWorld::getPhysics()': gives
-    'physx::PxPhysics', which has no cute class yet.
-  - Qt's 'physx::PxCooking *QPhysicsWorld::getCooking()': gives
-    'physx::PxCooking', which has no cute class yet.
-  - Qt's 'reads the data member FrameAnimator *
-    QPhysicsWorld::m_frameAnimator': gives 'FrameAnimator', which has no cute
-    class yet.
+  - Qt's 'reads the data member QVector<QQuick3DPrincipledMaterial *>
+    QPhysicsWorld::m_debugMaterials': a list of 'QQuick3DPrincipledMaterial',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+  - Qt's 'writes the data member FrameAnimator *
+    QPhysicsWorld::m_frameAnimator': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -133,9 +133,1036 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPhysicsWorld that has no cute function yet,
-    'controllerManager', 'getCooking', 'getPhysics', 'registerContact', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'registerContact', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
+
+  #  The classes Qt writes inside QPhysicsWorld, each a class in here as in
+  #  C++.
+
+  class BodyContact(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QPhysicsWorld::BodyContact: a plain Python object
+    standing in front of one C++ QPhysicsWorld::BodyContact.
+
+    C++ hands a QPhysicsWorld::BodyContact around as a copy, so every C++
+    QPhysicsWorld::BodyContact behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QPhysicsWorld::BodyContact yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPhysicsWorld::BodyContact that Python can read are attributes, 5 in all:
+    'sender', 'receiver', 'positions', 'impulses', 'normals'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QPhysicsWorld::BodyContact::~BodyContact()': the destructor:
+      Python removes its C++ QPhysicsWorld::BodyContact by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QPhysicsWorld::BodyContact is created at the first use, not by
+      'QPhysicsWorld::BodyContact(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QPhysicsWorld::BodyContact back gives a copy the
+      ritual made for Python, in a new cute QPhysicsWorld::BodyContact.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QPhysicsWorld::BodyContact'
+
+    #  Qt's '~QPhysicsWorld::BodyContact()'. Naming it makes this a value
+    #  class: Python owns every C++ QPhysicsWorld::BodyContact behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13QPhysicsWorld11BodyContactD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QPhysicsWorld::BodyContact, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    sender = Field()
+    receiver = Field()
+    positions = Field()
+    impulses = Field()
+    normals = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @sender.GET
+    def _getSender(self) -> Optional[QAbstractPhysicsNode]:
+      """
+      Reads Qt's data member 'QAbstractPhysicsNode *
+      QPhysicsWorld::BodyContact::sender'.
+      """
+      #  reads the data member QAbstractPhysicsNode *
+      #      QPhysicsWorld::BodyContact::sender
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld11BodyContact6sender',
+      )
+      from . import QAbstractPhysicsNode
+      return QAbstractPhysicsNode._cuteAt(address)
+
+    @receiver.GET
+    def _getReceiver(self) -> Optional[QAbstractPhysicsNode]:
+      """
+      Reads Qt's data member 'QAbstractPhysicsNode *
+      QPhysicsWorld::BodyContact::receiver'.
+      """
+      #  reads the data member QAbstractPhysicsNode *
+      #      QPhysicsWorld::BodyContact::receiver
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld11BodyContact8receiver',
+      )
+      from . import QAbstractPhysicsNode
+      return QAbstractPhysicsNode._cuteAt(address)
+
+    @positions.GET
+    def _getPositions(self) -> QList[QVector3D]:
+      """
+      Reads Qt's data member 'QVector<QVector3D>
+      QPhysicsWorld::BodyContact::positions' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QPhysicsWorld::BodyContact. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector<QVector3D>
+      #      QPhysicsWorld::BodyContact::positions
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld11BodyContact9positions',
+      )
+      from ..QtGui import QVector3D
+      return QList[QVector3D]._cuteInside(address, self)
+
+    @impulses.GET
+    def _getImpulses(self) -> QList[QVector3D]:
+      """
+      Reads Qt's data member 'QVector<QVector3D>
+      QPhysicsWorld::BodyContact::impulses' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QPhysicsWorld::BodyContact. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector<QVector3D>
+      #      QPhysicsWorld::BodyContact::impulses
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld11BodyContact8impulses',
+      )
+      from ..QtGui import QVector3D
+      return QList[QVector3D]._cuteInside(address, self)
+
+    @normals.GET
+    def _getNormals(self) -> QList[QVector3D]:
+      """
+      Reads Qt's data member 'QVector<QVector3D>
+      QPhysicsWorld::BodyContact::normals' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QPhysicsWorld::BodyContact. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector<QVector3D>
+      #      QPhysicsWorld::BodyContact::normals
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld11BodyContact7normals',
+      )
+      from ..QtGui import QVector3D
+      return QList[QVector3D]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @sender.SET
+    def _setSender(self, value: QAbstractPhysicsNode) -> None:
+      """
+      Writes Qt's data member 'QAbstractPhysicsNode *
+      QPhysicsWorld::BodyContact::sender'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QAbstractPhysicsNode
+      if not isinstance(value, (QAbstractPhysicsNode, NoneType)):
+        raise TypeException('sender', value, QAbstractPhysicsNode, NoneType)
+      #  writes the data member QAbstractPhysicsNode *
+      #      QPhysicsWorld::BodyContact::sender
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld11BodyContact6sender',
+          self._addressOf(value),
+      )
+
+    @receiver.SET
+    def _setReceiver(self, value: QAbstractPhysicsNode) -> None:
+      """
+      Writes Qt's data member 'QAbstractPhysicsNode *
+      QPhysicsWorld::BodyContact::receiver'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QAbstractPhysicsNode
+      if not isinstance(value, (QAbstractPhysicsNode, NoneType)):
+        raise TypeException(
+            'receiver', value, QAbstractPhysicsNode, NoneType)
+      #  writes the data member QAbstractPhysicsNode *
+      #      QPhysicsWorld::BodyContact::receiver
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld11BodyContact8receiver',
+          self._addressOf(value),
+      )
+
+    @positions.SET
+    def _setPositions(self, value: QList[QVector3D]) -> None:
+      """
+      Writes Qt's data member 'QVector<QVector3D>
+      QPhysicsWorld::BodyContact::positions'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QVector3D](value)
+      if not isinstance(value, QList[QVector3D]):
+        raise TypeException('positions', value, QList[QVector3D])
+      #  writes the data member QVector<QVector3D>
+      #      QPhysicsWorld::BodyContact::positions
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld11BodyContact9positions',
+          self._valueOf(value),
+      )
+
+    @impulses.SET
+    def _setImpulses(self, value: QList[QVector3D]) -> None:
+      """
+      Writes Qt's data member 'QVector<QVector3D>
+      QPhysicsWorld::BodyContact::impulses'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QVector3D](value)
+      if not isinstance(value, QList[QVector3D]):
+        raise TypeException('impulses', value, QList[QVector3D])
+      #  writes the data member QVector<QVector3D>
+      #      QPhysicsWorld::BodyContact::impulses
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld11BodyContact8impulses',
+          self._valueOf(value),
+      )
+
+    @normals.SET
+    def _setNormals(self, value: QList[QVector3D]) -> None:
+      """
+      Writes Qt's data member 'QVector<QVector3D>
+      QPhysicsWorld::BodyContact::normals'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QVector3D](value)
+      if not isinstance(value, QList[QVector3D]):
+        raise TypeException('normals', value, QList[QVector3D])
+      #  writes the data member QVector<QVector3D>
+      #      QPhysicsWorld::BodyContact::normals
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld11BodyContact7normals',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BodyContact:
+      """
+      Gives a new QPhysicsWorld::BodyContact made by Qt's copy constructor: a
+      C++ QPhysicsWorld::BodyContact of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QPhysicsWorld.BodyContact(self)
+
+    def __deepcopy__(self, memo: dict) -> BodyContact:
+      """As '__copy__': C++ copies a QPhysicsWorld::BodyContact whole."""
+      return QPhysicsWorld.BodyContact(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPhysicsWorld::BodyContact::BodyContact()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-bodycontact.html#BodyContact
+      """
+      #  QPhysicsWorld::BodyContact::BodyContact()
+      self._noteCreation(QPhysicsWorld.BodyContact, lambda: Rituals.call(
+          'ritual_ZN13QPhysicsWorld11BodyContactC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPhysicsWorld.BodyContact) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPhysicsWorld::BodyContact::BodyContact(const
+      QPhysicsWorld::BodyContact &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-bodycontact.html#BodyContact
+
+      Parameters
+      ----------
+
+      other : QPhysicsWorld.BodyContact
+        Passed on as a value: Qt reads the C++ QPhysicsWorld::BodyContact,
+        which stays Python's own.
+      """
+      #  QPhysicsWorld::BodyContact::BodyContact(const
+      #      QPhysicsWorld::BodyContact &other)
+      self._noteCreation(QPhysicsWorld.BodyContact, lambda: Rituals.call(
+          'ritual_ZN13QPhysicsWorld11BodyContactC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPhysicsWorld::BodyContact>': the list of
+  #  QPhysicsWorld::BodyContact, which 'QList[BodyContact]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QPhysicsWorld::BodyContact.
+  QList.createKind(
+      BodyContact, 'value',
+      make='ritual_list_make_QPhysicsWorld__BodyContact',
+      add='ritual_list_add_QPhysicsWorld__BodyContact',
+      size='ritual_list_size_QPhysicsWorld__BodyContact',
+      at='ritual_list_at_QPhysicsWorld__BodyContact',
+      drop='ritual_list_drop_QPhysicsWorld__BodyContact',
+  )
+
+  class DebugModelHolder(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QPhysicsWorld::DebugModelHolder: a plain Python
+    object standing in front of one C++ QPhysicsWorld::DebugModelHolder.
+
+    C++ hands a QPhysicsWorld::DebugModelHolder around as a copy, so every
+    C++ QPhysicsWorld::DebugModelHolder behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QPhysicsWorld::DebugModelHolder that has a ritual
+    and that Python can call so far, 18 names in all: 'halfExtents',
+    'setHalfExtents', 'radius', 'setRadius', 'heightScale', 'setHeightScale',
+    'halfHeight', 'setHalfHeight', 'rowScale', 'setRowScale', 'columnScale',
+    'setColumnScale', 'getConvexMesh', 'setConvexMesh', 'getTriangleMesh',
+    'setTriangleMesh', 'getHeightField', 'setHeightField'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPhysicsWorld::DebugModelHolder that Python can read are attributes, 4 in
+    all: 'model', 'geometry', 'data', 'ptr'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QPhysicsWorld::DebugModelHolder::~DebugModelHolder()': the
+      destructor: Python removes its C++ QPhysicsWorld::DebugModelHolder by
+      it, and has no other use for it.
+    - Qt's 'writes the data member void *
+      QPhysicsWorld::DebugModelHolder::ptr': a data member of a type Python
+      has no way to hand over yet.
+
+    What has no ritual
+    ------------------
+
+    1 of the 22 functions Qt declares: 1 Qt's library has no name for it, and
+    its code in Qt's source does not compile apart from its file.
+
+    What to expect
+    --------------
+
+    - The C++ QPhysicsWorld::DebugModelHolder is created at the first use,
+      not by 'QPhysicsWorld::DebugModelHolder(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QPhysicsWorld::DebugModelHolder back gives a copy
+      the ritual made for Python, in a new cute
+      QPhysicsWorld::DebugModelHolder.
+    - Each name of Qt's QPhysicsWorld::DebugModelHolder that has no cute
+      function yet, 'releaseMeshPointer', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QVector3D = WAIT['QVector3D']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QPhysicsWorld::DebugModelHolder'
+
+    #  Qt's '~QPhysicsWorld::DebugModelHolder()'. Naming it makes this a
+    #  value class: Python owns every C++ QPhysicsWorld::DebugModelHolder
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13QPhysicsWorld16DebugModelHolderD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QPhysicsWorld::DebugModelHolder, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    model = Field()
+    geometry = Field()
+    data = Field()
+    ptr = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.GET
+    def _getModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QPhysicsWorld::DebugModelHolder::model'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QPhysicsWorld::DebugModelHolder::model
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld16DebugModelHolder5model',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @geometry.GET
+    def _getGeometry(self) -> Optional[QQuick3DGeometry]:
+      """
+      Reads Qt's data member 'QQuick3DGeometry *
+      QPhysicsWorld::DebugModelHolder::geometry'.
+      """
+      #  reads the data member QQuick3DGeometry *
+      #      QPhysicsWorld::DebugModelHolder::geometry
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld16DebugModelHolder8geometry',
+      )
+      from ..QtQuick3D import QQuick3DGeometry
+      return QQuick3DGeometry._cuteAt(address)
+
+    @data.GET
+    def _getData(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QPhysicsWorld::DebugModelHolder::data' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QPhysicsWorld::DebugModelHolder. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      QPhysicsWorld::DebugModelHolder::data
+      address = self.uglySide.call(
+          'ritual_get_13QPhysicsWorld16DebugModelHolder4data',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @ptr.GET
+    def _getPtr(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QPhysicsWorld::DebugModelHolder::ptr'.
+      """
+      #  reads the data member void * QPhysicsWorld::DebugModelHolder::ptr
+      return self.uglySide.call(
+          'ritual_get_13QPhysicsWorld16DebugModelHolder3ptr',
+      )
+
+    def halfExtents(self) -> QVector3D:
+      """
+      Calls Qt's 'const QVector3D
+      &QPhysicsWorld::DebugModelHolder::halfExtents() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#halfExtents
+
+      Returns
+      -------
+
+      QVector3D
+        A new cute QVector3D around the copy Qt gave back. Python owns it.
+      """
+      #  const QVector3D &QPhysicsWorld::DebugModelHolder::halfExtents()
+      #      const
+      address = self.uglySide.call(
+          'ritual_ZNK13QPhysicsWorld16DebugModelHolder11halfExtentsEv',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteOwning(address)
+
+    def radius(self) -> float:
+      """
+      Calls Qt's 'float QPhysicsWorld::DebugModelHolder::radius() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#radius
+      """
+      #  float QPhysicsWorld::DebugModelHolder::radius() const
+      return self.uglySide.call(
+          'ritual_ZNK13QPhysicsWorld16DebugModelHolder6radiusEv',
+      )
+
+    def heightScale(self) -> float:
+      """
+      Calls Qt's 'float QPhysicsWorld::DebugModelHolder::heightScale()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#heightScale
+      """
+      #  float QPhysicsWorld::DebugModelHolder::heightScale() const
+      return self.uglySide.call(
+          'ritual_ZNK13QPhysicsWorld16DebugModelHolder11heightScaleEv',
+      )
+
+    def halfHeight(self) -> float:
+      """
+      Calls Qt's 'float QPhysicsWorld::DebugModelHolder::halfHeight() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#halfHeight
+      """
+      #  float QPhysicsWorld::DebugModelHolder::halfHeight() const
+      return self.uglySide.call(
+          'ritual_ZNK13QPhysicsWorld16DebugModelHolder10halfHeightEv',
+      )
+
+    def rowScale(self) -> float:
+      """
+      Calls Qt's 'float QPhysicsWorld::DebugModelHolder::rowScale() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#rowScale
+      """
+      #  float QPhysicsWorld::DebugModelHolder::rowScale() const
+      return self.uglySide.call(
+          'ritual_ZNK13QPhysicsWorld16DebugModelHolder8rowScaleEv',
+      )
+
+    def columnScale(self) -> float:
+      """
+      Calls Qt's 'float QPhysicsWorld::DebugModelHolder::columnScale()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#columnScale
+      """
+      #  float QPhysicsWorld::DebugModelHolder::columnScale() const
+      return self.uglySide.call(
+          'ritual_ZNK13QPhysicsWorld16DebugModelHolder11columnScaleEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.SET
+    def _setModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QPhysicsWorld::DebugModelHolder::model'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('model', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QPhysicsWorld::DebugModelHolder::model
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld16DebugModelHolder5model',
+          self._addressOf(value),
+      )
+
+    @geometry.SET
+    def _setGeometry(self, value: QQuick3DGeometry) -> None:
+      """
+      Writes Qt's data member 'QQuick3DGeometry *
+      QPhysicsWorld::DebugModelHolder::geometry'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DGeometry
+      if not isinstance(value, (QQuick3DGeometry, NoneType)):
+        raise TypeException('geometry', value, QQuick3DGeometry, NoneType)
+      #  writes the data member QQuick3DGeometry *
+      #      QPhysicsWorld::DebugModelHolder::geometry
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld16DebugModelHolder8geometry',
+          self._addressOf(value),
+      )
+
+    @data.SET
+    def _setData(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QPhysicsWorld::DebugModelHolder::data'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('data', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QPhysicsWorld::DebugModelHolder::data
+      self.uglySide.call(
+          'ritual_set_13QPhysicsWorld16DebugModelHolder4data',
+          self._valueOf(value),
+      )
+
+    @overload(QVector3D)
+    def setHalfExtents(self, halfExtents: QVector3D) -> None:
+      """
+      Calls Qt's 'void QPhysicsWorld::DebugModelHolder::setHalfExtents(const
+      QVector3D &halfExtents)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      halfExtents : QVector3D
+        Passed on as a value: Qt reads the C++ QVector3D, which stays
+        Python's own.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setHalfExtents(const QVector3D
+      #      &halfExtents)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder14setHalfExtentsERK9QV'
+          'ector3D',
+          self._valueOf(halfExtents),
+      )
+
+    @overload(float)
+    def setRadius(self, radius: float) -> None:
+      """
+      Calls Qt's 'void QPhysicsWorld::DebugModelHolder::setRadius(float
+      radius)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#setRadius
+
+      Parameters
+      ----------
+
+      radius : float
+        Passed on as it is.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setRadius(float radius)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder9setRadiusEf', radius,
+      )
+
+    @overload(float)
+    def setHeightScale(self, heightScale: float) -> None:
+      """
+      Calls Qt's 'void QPhysicsWorld::DebugModelHolder::setHeightScale(float
+      heightScale)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      heightScale : float
+        Passed on as it is.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setHeightScale(float
+      #      heightScale)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder14setHeightScaleEf',
+          heightScale,
+      )
+
+    @overload(float)
+    def setHalfHeight(self, halfHeight: float) -> None:
+      """
+      Calls Qt's 'void QPhysicsWorld::DebugModelHolder::setHalfHeight(float
+      halfHeight)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      halfHeight : float
+        Passed on as it is.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setHalfHeight(float
+      #      halfHeight)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder13setHalfHeightEf',
+          halfHeight,
+      )
+
+    @overload(float)
+    def setRowScale(self, rowScale: float) -> None:
+      """
+      Calls Qt's 'void QPhysicsWorld::DebugModelHolder::setRowScale(float
+      rowScale)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html#setRowScale
+
+      Parameters
+      ----------
+
+      rowScale : float
+        Passed on as it is.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setRowScale(float rowScale)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder11setRowScaleEf',
+          rowScale,
+      )
+
+    @overload(float)
+    def setColumnScale(self, columnScale: float) -> None:
+      """
+      Calls Qt's 'void QPhysicsWorld::DebugModelHolder::setColumnScale(float
+      columnScale)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      columnScale : float
+        Passed on as it is.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setColumnScale(float
+      #      columnScale)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder14setColumnScaleEf',
+          columnScale,
+      )
+
+    @overload(int)
+    @overload(NoneType)
+    def setConvexMesh(self, mesh: Optional[int]) -> None:
+      """
+      Calls Qt's 'void
+      QPhysicsWorld::DebugModelHolder::setConvexMesh(physx::PxConvexMesh
+      *mesh)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      mesh : Optional[int]
+        The address of a 'physx::PxConvexMesh', which no cute class stands
+        for, as a number: an int, passed on as it is. None is passed on as no
+        address.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setConvexMesh(physx::
+      #      PxConvexMesh *mesh)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder13setConvexMeshEPN5phy'
+          'sx12PxConvexMeshE',
+          mesh,
+      )
+
+    @overload(int)
+    @overload(NoneType)
+    def setTriangleMesh(self, mesh: Optional[int]) -> None:
+      """
+      Calls Qt's 'void
+      QPhysicsWorld::DebugModelHolder::setTriangleMesh(physx::PxTriangleMesh
+      *mesh)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      mesh : Optional[int]
+        The address of a 'physx::PxTriangleMesh', which no cute class stands
+        for, as a number: an int, passed on as it is. None is passed on as no
+        address.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setTriangleMesh(physx::
+      #      PxTriangleMesh *mesh)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder15setTriangleMeshEPN5p'
+          'hysx14PxTriangleMeshE',
+          mesh,
+      )
+
+    @overload(int)
+    @overload(NoneType)
+    def setHeightField(self, hf: Optional[int]) -> None:
+      """
+      Calls Qt's 'void
+      QPhysicsWorld::DebugModelHolder::setHeightField(physx::PxHeightField
+      *hf)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      hf : Optional[int]
+        The address of a 'physx::PxHeightField', which no cute class stands
+        for, as a number: an int, passed on as it is. None is passed on as no
+        address.
+      """
+      #  void QPhysicsWorld::DebugModelHolder::setHeightField(physx::
+      #      PxHeightField *hf)
+      self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder14setHeightFieldEPN5ph'
+          'ysx13PxHeightFieldE',
+          hf,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DebugModelHolder:
+      """
+      Gives a new QPhysicsWorld::DebugModelHolder made by Qt's copy
+      constructor: a C++ QPhysicsWorld::DebugModelHolder of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QPhysicsWorld.DebugModelHolder(self)
+
+    def __deepcopy__(self, memo: dict) -> DebugModelHolder:
+      """As '__copy__': C++ copies a QPhysicsWorld::DebugModelHolder whole."""
+      return QPhysicsWorld.DebugModelHolder(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPhysicsWorld::DebugModelHolder::DebugModelHolder()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+      """
+      #  QPhysicsWorld::DebugModelHolder::DebugModelHolder()
+      self._noteCreation(
+          QPhysicsWorld.DebugModelHolder, lambda: Rituals.call(
+              'ritual_ZN13QPhysicsWorld16DebugModelHolderC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QPhysicsWorld.DebugModelHolder) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPhysicsWorld::DebugModelHolder::DebugModelHolder(const
+      QPhysicsWorld::DebugModelHolder &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Parameters
+      ----------
+
+      other : QPhysicsWorld.DebugModelHolder
+        Passed on as a value: Qt reads the C++
+        QPhysicsWorld::DebugModelHolder, which stays Python's own.
+      """
+      #  QPhysicsWorld::DebugModelHolder::DebugModelHolder(const
+      #      QPhysicsWorld::DebugModelHolder &other)
+      self._noteCreation(
+          QPhysicsWorld.DebugModelHolder, lambda: Rituals.call(
+              'ritual_ZN13QPhysicsWorld16DebugModelHolderC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def getConvexMesh(self) -> Optional[int]:
+      """
+      Calls Qt's 'physx::PxConvexMesh
+      *QPhysicsWorld::DebugModelHolder::getConvexMesh()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'physx::PxConvexMesh *', as a number;
+        None when Qt gave back no address.
+      """
+      #  physx::PxConvexMesh
+      #      *QPhysicsWorld::DebugModelHolder::getConvexMesh()
+      return self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder13getConvexMeshEv',
+      )
+
+    def getTriangleMesh(self) -> Optional[int]:
+      """
+      Calls Qt's 'physx::PxTriangleMesh
+      *QPhysicsWorld::DebugModelHolder::getTriangleMesh()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'physx::PxTriangleMesh *', as a number;
+        None when Qt gave back no address.
+      """
+      #  physx::PxTriangleMesh
+      #      *QPhysicsWorld::DebugModelHolder::getTriangleMesh()
+      return self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder15getTriangleMeshEv',
+      )
+
+    def getHeightField(self) -> Optional[int]:
+      """
+      Calls Qt's 'physx::PxHeightField
+      *QPhysicsWorld::DebugModelHolder::getHeightField()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qphysicsworld-debugmodelholder.html
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'physx::PxHeightField *', as a number;
+        None when Qt gave back no address.
+      """
+      #  physx::PxHeightField
+      #      *QPhysicsWorld::DebugModelHolder::getHeightField()
+      return self.uglySide.call(
+          'ritual_ZN13QPhysicsWorld16DebugModelHolder14getHeightFieldEv',
+      )
+
+    @staticmethod
+    def releaseMeshPointer(*__, **_) -> Never:
+      """
+      Qt's 'void QPhysicsWorld::DebugModelHolder::releaseMeshPointer()': Qt's
+      library has no name for it, and its code in Qt's source does not
+      compile apart from its file: no type named 'PxBase' in namespace
+      'physx'.
+      """
+      raise NotImplementedError(
+          "'QPhysicsWorld.DebugModelHolder.releaseMeshPointer' has no cute "
+          "function yet. Qt's 'void "
+          "QPhysicsWorld::DebugModelHolder::releaseMeshPointer()': Qt's "
+          "library has no name for it, and its code in Qt's source does not "
+          "compile apart from its file: no type named 'PxBase' in namespace "
+          "'physx'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,6 +1361,40 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
         CuteMixin._addressOf(joint),
     )
 
+  @staticmethod
+  def getPhysics() -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxPhysics *QPhysicsWorld::getPhysics()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qphysicsworld.html#getPhysics
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxPhysics *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxPhysics *QPhysicsWorld::getPhysics()
+    return Rituals.call('ritual_ZN13QPhysicsWorld10getPhysicsEv')
+
+  @staticmethod
+  def getCooking() -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxCooking *QPhysicsWorld::getCooking()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qphysicsworld.html#getCooking
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxCooking *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxCooking *QPhysicsWorld::getCooking()
+    return Rituals.call('ritual_ZN13QPhysicsWorld10getCookingEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,6 +1402,16 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPhysicsWorld'
+  #  The signals Qt declares in QPhysicsWorld, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'gravityChanged', 'runningChanged', 'enableCCDChanged',
+      'forceDebugDrawChanged', 'typicalLengthChanged', 'typicalSpeedChanged',
+      'defaultDensityChanged', 'viewportChanged', 'minimumTimestepChanged',
+      'maximumTimestepChanged', 'frameDone', 'sceneChanged',
+      'numThreadsChanged', 'reportKinematicKinematicCollisionsChanged',
+      'reportStaticKinematicCollisionsChanged',
+  )
 
   #  Qt's QPhysicsWorld is built on more than one class. The part of a C++
   #  QPhysicsWorld that belongs to a class after the first begins somewhere
@@ -367,6 +1438,7 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   #  function writing it, and writing it is refused.
   m_joints = Field()
   m_newPhysicsNodes = Field()
+  m_registeredContacts = Field()
   m_gravity = Field()
   m_typicalLength = Field()
   m_typicalSpeed = Field()
@@ -380,7 +1452,7 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   m_enableCCD = Field()
   m_physx = Field()
   m_viewport = Field()
-  m_debugMaterials = Field()
+  m_frameAnimator = Field()
   m_scene = Field()
   m_inDesignStudio = Field()
   m_numThreads = Field()
@@ -425,6 +1497,21 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     )
     from . import QAbstractPhysicsNode
     return QList[QAbstractPhysicsNode]._cuteInside(address, self)
+
+  @m_registeredContacts.GET
+  def _getM_registeredContacts(self) -> QList[BodyContact]:
+    """
+    Reads Qt's data member 'QList<QPhysicsWorld::BodyContact>
+    QPhysicsWorld::m_registeredContacts' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QPhysicsWorld. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<BodyContact>
+    #      QPhysicsWorld::m_registeredContacts
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsWorld20m_registeredContacts',
+    )
+    return QList[QPhysicsWorld.BodyContact]._cuteInside(address, self)
 
   @m_gravity.GET
   def _getM_gravity(self) -> QVector3D:
@@ -542,21 +1629,13 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     from ..QtQuick3D import QQuick3DNode
     return QQuick3DNode._cuteAt(address)
 
-  @m_debugMaterials.GET
-  def _getM_debugMaterials(self) -> QList[QQuick3DPrincipledMaterial]:
+  @m_frameAnimator.GET
+  def _getM_frameAnimator(self) -> Optional[int]:
     """
-    Reads Qt's data member 'QVector<QQuick3DPrincipledMaterial *>
-    QPhysicsWorld::m_debugMaterials' in place: what it gives stands for the
-    member itself, and a change made through it changes this QPhysicsWorld.
-    It keeps this object alive while it is held.
+    Reads Qt's data member 'FrameAnimator * QPhysicsWorld::m_frameAnimator'.
     """
-    #  reads the data member QVector<QQuick3DPrincipledMaterial *>
-    #      QPhysicsWorld::m_debugMaterials
-    address = self.uglySide.call(
-        'ritual_get_13QPhysicsWorld16m_debugMaterials',
-    )
-    from ..QtQuick3D import QQuick3DPrincipledMaterial
-    return QList[QQuick3DPrincipledMaterial]._cuteInside(address, self)
+    #  reads the data member FrameAnimator * QPhysicsWorld::m_frameAnimator
+    return self.uglySide.call('ritual_get_13QPhysicsWorld15m_frameAnimator')
 
   @m_scene.GET
   def _getM_scene(self) -> Optional[QQuick3DNode]:
@@ -870,6 +1949,25 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
         self._valueOf(value),
     )
 
+  @m_registeredContacts.SET
+  def _setM_registeredContacts(self, value: QList[BodyContact]) -> None:
+    """
+    Writes Qt's data member 'QList<QPhysicsWorld::BodyContact>
+    QPhysicsWorld::m_registeredContacts'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPhysicsWorld.BodyContact](value)
+    if not isinstance(value, QList[QPhysicsWorld.BodyContact]):
+      raise TypeException(
+          'm_registeredContacts', value, QList[QPhysicsWorld.BodyContact])
+    #  writes the data member QList<BodyContact>
+    #      QPhysicsWorld::m_registeredContacts
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld20m_registeredContacts',
+        self._valueOf(value),
+    )
+
   @m_gravity.SET
   def _setM_gravity(self, value: QVector3D) -> None:
     """
@@ -1024,28 +2122,6 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     #  writes the data member QQuick3DNode * QPhysicsWorld::m_viewport
     self.uglySide.call(
         'ritual_set_13QPhysicsWorld10m_viewport', self._addressOf(value),
-    )
-
-  @m_debugMaterials.SET
-  def _setM_debugMaterials(
-      self,
-      value: QList[QQuick3DPrincipledMaterial],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DPrincipledMaterial *>
-    QPhysicsWorld::m_debugMaterials'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from ..QtQuick3D import QQuick3DPrincipledMaterial
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DPrincipledMaterial](value)
-    if not isinstance(value, QList[QQuick3DPrincipledMaterial]):
-      raise TypeException(
-          'm_debugMaterials', value, QList[QQuick3DPrincipledMaterial])
-    #  writes the data member QVector<QQuick3DPrincipledMaterial *>
-    #      QPhysicsWorld::m_debugMaterials
-    self.uglySide.call(
-        'ritual_set_13QPhysicsWorld16m_debugMaterials', self._valueOf(value),
     )
 
   @m_scene.SET
@@ -1558,6 +2634,26 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
         self._addressOf(object),
     )
 
+  def controllerManager(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxControllerManager
+    *QPhysicsWorld::controllerManager()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qphysicsworld.html#controllerManager
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxControllerManager *', as a
+      number; None when Qt gave back no address.
+    """
+    #  physx::PxControllerManager *QPhysicsWorld::controllerManager()
+    return self.uglySide.call(
+        'ritual_ZN13QPhysicsWorld17controllerManagerEv',
+    )
+
   def cleanupRemovedJoints(self) -> None:
     """
     Calls Qt's 'void QPhysicsWorld::cleanupRemovedJoints()'.
@@ -1977,39 +3073,6 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     """
     #  void QPhysicsWorld::emitContactCallbacks()
     self.uglySide.call('ritual_ZN13QPhysicsWorld20emitContactCallbacksEv')
-
-  @staticmethod
-  def controllerManager(*__, **_) -> Never:
-    """
-    Qt's 'physx::PxControllerManager *QPhysicsWorld::controllerManager()':
-    gives 'physx::PxControllerManager', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPhysicsWorld.controllerManager' has no cute function yet. Qt's "
-        "'physx::PxControllerManager *QPhysicsWorld::controllerManager()': "
-        "gives 'physx::PxControllerManager', which has no cute class yet.")
-
-  @staticmethod
-  def getCooking(*__, **_) -> Never:
-    """
-    Qt's 'physx::PxCooking *QPhysicsWorld::getCooking()': gives
-    'physx::PxCooking', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPhysicsWorld.getCooking' has no cute function yet. Qt's "
-        "'physx::PxCooking *QPhysicsWorld::getCooking()': gives "
-        "'physx::PxCooking', which has no cute class yet.")
-
-  @staticmethod
-  def getPhysics(*__, **_) -> Never:
-    """
-    Qt's 'physx::PxPhysics *QPhysicsWorld::getPhysics()': gives
-    'physx::PxPhysics', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPhysicsWorld.getPhysics' has no cute function yet. Qt's "
-        "'physx::PxPhysics *QPhysicsWorld::getPhysics()': gives "
-        "'physx::PxPhysics', which has no cute class yet.")
 
   @staticmethod
   def registerContact(*__, **_) -> Never:

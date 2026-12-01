@@ -12,6 +12,7 @@ QNetworkReplyImplPrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -54,21 +55,21 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
   -----------
 
   Every function of Qt's QNetworkReplyImplPrivate that has a ritual and that
-  Python can call so far, 20 names in all: '_q_bufferOutgoingData',
+  Python can call so far, 21 names in all: '_q_bufferOutgoingData',
   '_q_bufferOutgoingDataFinished', 'pauseNotificationHandling',
   'resumeNotificationHandling', 'backendNotify', 'createCache',
   'completeCacheSave', 'setCachingEnabled', 'isCachingEnabled',
-  'nextDownstreamBlockSize', 'initCacheSaveDevice', 'finished', 'error',
-  'metaDataChanged', 'redirectionRequested', 'encrypted', 'sslErrors',
-  'readFromBackend', 'networkCache', 'q_func'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QNetworkReplyImplPrivate
-  that Python can read are attributes, 17 in all: 'backend', 'outgoingData',
-  'copyDevice', 'cacheEnabled', 'cacheSaveDevice',
+  'nextDownstreamBlockSize', 'initCacheSaveDevice', 'getDownloadBuffer',
+  'finished', 'error', 'metaDataChanged', 'redirectionRequested',
+  'encrypted', 'sslErrors', 'readFromBackend', 'networkCache', 'q_func'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QNetworkReplyImplPrivate that Python can read are attributes, 18 in all:
+  'backend', 'outgoingData', 'copyDevice', 'cacheEnabled', 'cacheSaveDevice',
   'notificationHandlingPaused', 'urlForLastAuthentication',
   'lastProxyAuthentication', 'proxyList', 'bytesDownloaded', 'bytesUploaded',
   'httpReasonPhrase', 'httpStatusCode', 'state',
   'downloadBufferReadPosition', 'downloadBufferCurrentSize',
-  'downloadBufferMaximumSize'; see the section 'NAMESPACE'.
+  'downloadBufferMaximumSize', 'downloadBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,14 +77,12 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
   - Qt's 'void
     QNetworkReplyImplPrivate::setDownloadBuffer(QSharedPointer<char> sp,
     qint64 size)': takes a type Python has no way to hand over yet.
-  - Qt's 'char *QNetworkReplyImplPrivate::getDownloadBuffer(qint64 size)':
-    gives 'char', which has no cute class yet.
   - Qt's 'const QNetworkReplyImpl *QNetworkReplyImplPrivate::q_func() const':
     takes in Python what 'QNetworkReplyImpl
     *QNetworkReplyImplPrivate::q_func()' takes.
-  - Qt's 'reads the data member char *
-    QNetworkReplyImplPrivate::downloadBuffer': gives 'char', which has no
-    cute class yet.
+  - Qt's 'writes the data member char *
+    QNetworkReplyImplPrivate::downloadBuffer': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -107,9 +106,8 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
     '_q_copyReadChannelFinished', '_q_copyReadyRead', '_q_startOperation',
     'appendDownstreamData', 'appendDownstreamDataDownloadBuffer',
     'appendDownstreamDataSignalEmissions', 'consume', 'emitUploadProgress',
-    'getDownloadBuffer', 'handleNotifications', 'setDownloadBuffer', 'setup',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'handleNotifications', 'setDownloadBuffer', 'setup', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkReplyImplPrivate, each a class in
@@ -168,6 +166,7 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
   downloadBufferReadPosition = Field()
   downloadBufferCurrentSize = Field()
   downloadBufferMaximumSize = Field()
+  downloadBuffer = Field()
 
   #  Virtual Variables
 
@@ -390,6 +389,16 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
     #      QNetworkReplyImplPrivate::downloadBufferMaximumSize
     return self.uglySide.call(
         'ritual_get_24QNetworkReplyImplPrivate25downloadBufferMaximumSize',
+    )
+
+  @downloadBuffer.GET
+  def _getDownloadBuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QNetworkReplyImplPrivate::downloadBuffer'.
+    """
+    #  reads the data member char * QNetworkReplyImplPrivate::downloadBuffer
+    return self.uglySide.call(
+        'ritual_get_24QNetworkReplyImplPrivate14downloadBuffer',
     )
 
   def isCachingEnabled(self) -> bool:
@@ -886,6 +895,33 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
         'ritual_ZN24QNetworkReplyImplPrivate19initCacheSaveDeviceEv',
     )
 
+  @overload(int)
+  def getDownloadBuffer(self, size: int) -> Optional[int]:
+    """
+    Calls Qt's 'char *QNetworkReplyImplPrivate::getDownloadBuffer(qint64
+    size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreplyimplprivate.html#getDownloadBuffer
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QNetworkReplyImplPrivate::getDownloadBuffer(qint64 size)
+    return self.uglySide.call(
+        'ritual_ZN24QNetworkReplyImplPrivate17getDownloadBufferEx', size,
+    )
+
   def finished(self) -> None:
     """
     Calls Qt's 'void QNetworkReplyImplPrivate::finished()'.
@@ -1167,18 +1203,6 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
         "'QNetworkReplyPrivate::progressSignalInterval', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def getDownloadBuffer(*__, **_) -> Never:
-    """
-    Qt's 'char *QNetworkReplyImplPrivate::getDownloadBuffer(qint64 size)':
-    gives 'char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkReplyImplPrivate.getDownloadBuffer' has no cute function "
-        "yet. Qt's 'char "
-        "*QNetworkReplyImplPrivate::getDownloadBuffer(qint64 size)': gives "
-        "'char', which has no cute class yet.")
 
   @staticmethod
   def handleNotifications(*__, **_) -> Never:

@@ -15,14 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
+  from ..QtGui import QImage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,8 +45,8 @@ class QSharedImageLoader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSharedImageLoader that has a ritual and that Python
-  can call so far, 2 names in all: 'metaObject', 'tr'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'd_func', 'load',
+  'loadFile', 'key'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,23 +55,13 @@ class QSharedImageLoader(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QSharedImageLoader::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QSharedImageLoaderPrivate *QSharedImageLoader::d_func()': gives
-    'QSharedImageLoaderPrivate', which has no cute class yet.
   - Qt's 'const QSharedImageLoaderPrivate *QSharedImageLoader::d_func()
-    const': gives 'QSharedImageLoaderPrivate', which has no cute class yet.
+    const': takes in Python what 'QSharedImageLoaderPrivate
+    *QSharedImageLoader::d_func()' takes.
   - Qt's 'void QSharedImageLoader::qt_qmlMarker_anonymous()': one of Qt's own
     inner workings.
   - Qt's 'QSharedImageLoader::~QSharedImageLoader()': the destructor: Python
     never removes a C++ QSharedImageLoader.
-  - Qt's 'QImage QSharedImageLoader::load(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
-  - Qt's 'QImage QSharedImageLoader::loadFile(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
-  - Qt's 'QString QSharedImageLoader::key(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,10 +82,19 @@ class QSharedImageLoader(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QSharedImageLoader. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSharedImageLoader that has no cute function yet,
-    'key', 'load', 'loadFile', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSharedImageLoader, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QSharedImageLoader::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,42 +270,128 @@ class QSharedImageLoader(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def key(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'QString QSharedImageLoader::key(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSharedImageLoader.key' has no cute function yet. Qt's 'QString "
-        "QSharedImageLoader::key(const QString &path, ImageParameters "
-        "*params)': names 'QSharedImageLoader::ImageParameters', which has "
-        "no cute class yet.")
+    Calls Qt's 'QSharedImageLoaderPrivate *QSharedImageLoader::d_func()'.
 
-  @staticmethod
-  def load(*__, **_) -> Never:
-    """
-    Qt's 'QImage QSharedImageLoader::load(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSharedImageLoader.load' has no cute function yet. Qt's 'QImage "
-        "QSharedImageLoader::load(const QString &path, ImageParameters "
-        "*params)': names 'QSharedImageLoader::ImageParameters', which has "
-        "no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qsharedimageloader.html#d_func
 
-  @staticmethod
-  def loadFile(*__, **_) -> Never:
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSharedImageLoaderPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    Qt's 'QImage QSharedImageLoader::loadFile(const QString &path,
-    ImageParameters *params)': names 'QSharedImageLoader::ImageParameters',
-    which has no cute class yet.
+    #  QSharedImageLoaderPrivate *QSharedImageLoader::d_func()
+    return self.uglySide.call('ritual_ZN18QSharedImageLoader6d_funcEv')
+
+  @overload(str)
+  @overload(str, int)
+  @overload(str, NoneType)
+  def load(self, path: str, params: Optional[int] = None) -> QImage:
     """
-    raise NotImplementedError(
-        "'QSharedImageLoader.loadFile' has no cute function yet. Qt's "
-        "'QImage QSharedImageLoader::loadFile(const QString &path, "
-        "ImageParameters *params)': names "
-        "'QSharedImageLoader::ImageParameters', which has no cute class yet."
+    Calls Qt's 'QImage QSharedImageLoader::load(const QString &path,
+    ImageParameters *params)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsharedimageloader.html#load
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    params : Optional[int]
+      The address of a 'QSharedImageLoader::ImageParameters', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QSharedImageLoader::load(const QString &path, ImageParameters
+    #      *params)
+    address = self.uglySide.call(
+        'ritual_ZN18QSharedImageLoader4loadERK7QStringP5QListI8QVariantE',
+        path, params,
     )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
+  @overload(str, int)
+  @overload(str, NoneType)
+  def loadFile(self, path: str, params: Optional[int]) -> QImage:
+    """
+    Calls Qt's 'QImage QSharedImageLoader::loadFile(const QString &path,
+    ImageParameters *params)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsharedimageloader.html#loadFile
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    params : Optional[int]
+      The address of a 'QSharedImageLoader::ImageParameters', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QSharedImageLoader::loadFile(const QString &path,
+    #      ImageParameters *params)
+    ritual = (
+        'ritual_ZN18QSharedImageLoader8loadFileERK7QStringP5QListI8QVariant'
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QSharedImageLoader8loadFileERK7QStringP5QListI8QV'
+          'ariantE')
+    address = self.uglySide.call(ritual, path, params)
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
+  @overload(str, int)
+  @overload(str, NoneType)
+  def key(self, path: str, params: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QSharedImageLoader::key(const QString &path,
+    ImageParameters *params)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsharedimageloader.html#key
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    params : Optional[int]
+      The address of a 'QSharedImageLoader::ImageParameters', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QSharedImageLoader::key(const QString &path, ImageParameters
+    #      *params)
+    ritual = 'ritual_ZN18QSharedImageLoader3keyERK7QStringP5QListI8QVariantE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QSharedImageLoader3keyERK7QStringP5QListI8QVarian'
+          'tE')
+    return self.uglySide.call(ritual, path, params)

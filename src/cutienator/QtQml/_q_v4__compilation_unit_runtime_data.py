@@ -13,6 +13,7 @@ QV4::CompilationUnitRuntimeData binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -47,10 +48,10 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QV4::CompilationUnitRuntimeData yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QV4::CompilationUnitRuntimeData that Python can read are attributes, 6 in
-  all: 'constants', 'runtimeRegularExpressions', 'runtimeLookups',
-  'runtimeFunctions', 'runtimeBlocks', 'templateObjects'; see the section
-  'NAMESPACE'.
+  QV4::CompilationUnitRuntimeData that Python can read are attributes, 9 in
+  all: 'runtimeStrings', 'constants', 'runtimeRegularExpressions',
+  'runtimeClasses', 'imports', 'runtimeLookups', 'runtimeFunctions',
+  'runtimeBlocks', 'templateObjects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +59,15 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QV4::CompilationUnitRuntimeData::~CompilationUnitRuntimeData()':
     the destructor: Python removes its C++ QV4::CompilationUnitRuntimeData by
     it, and has no other use for it.
-  - Qt's 'reads the data member Heap::String **
-    QV4::CompilationUnitRuntimeData::runtimeStrings': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member Heap::InternalClass **
-    QV4::CompilationUnitRuntimeData::runtimeClasses': gives a type Python has
-    no way to take yet.
-  - Qt's 'reads the data member const StaticValue **
-    QV4::CompilationUnitRuntimeData::imports': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member Heap::String **
+    QV4::CompilationUnitRuntimeData::runtimeStrings': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member Heap::InternalClass **
+    QV4::CompilationUnitRuntimeData::runtimeClasses': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member const StaticValue **
+    QV4::CompilationUnitRuntimeData::imports': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,8 +110,11 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  runtimeStrings = Field()
   constants = Field()
   runtimeRegularExpressions = Field()
+  runtimeClasses = Field()
+  imports = Field()
   runtimeLookups = Field()
   runtimeFunctions = Field()
   runtimeBlocks = Field()
@@ -121,6 +125,18 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @runtimeStrings.GET
+  def _getRuntimeStrings(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::String **
+    QV4::CompilationUnitRuntimeData::runtimeStrings'.
+    """
+    #  reads the data member Heap::String **
+    #      QV4::CompilationUnitRuntimeData::runtimeStrings
+    return self.uglySide.call(
+        'ritual_get_3QV426CompilationUnitRuntimeData14runtimeStrings',
+    )
 
   @constants.GET
   def _getConstants(self) -> Optional[QV4.StaticValue]:
@@ -148,6 +164,30 @@ class CompilationUnitRuntimeData(CuteMixin, metaclass=MetaCute):
         'ions',
     )
     return QV4.StaticValue._cuteAt(address)
+
+  @runtimeClasses.GET
+  def _getRuntimeClasses(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::InternalClass **
+    QV4::CompilationUnitRuntimeData::runtimeClasses'.
+    """
+    #  reads the data member Heap::InternalClass **
+    #      QV4::CompilationUnitRuntimeData::runtimeClasses
+    return self.uglySide.call(
+        'ritual_get_3QV426CompilationUnitRuntimeData14runtimeClasses',
+    )
+
+  @imports.GET
+  def _getImports(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QV4::StaticValue **
+    QV4::CompilationUnitRuntimeData::imports'.
+    """
+    #  reads the data member const StaticValue **
+    #      QV4::CompilationUnitRuntimeData::imports
+    return self.uglySide.call(
+        'ritual_get_3QV426CompilationUnitRuntimeData7imports',
+    )
 
   @runtimeLookups.GET
   def _getRuntimeLookups(self) -> Optional[QV4.Lookup]:

@@ -1,0 +1,37 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgperframe",
+    "allocator_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QSSGPerFrameAllocator13FastAllocatorC1Ev": ["address"],
+    "ritual_ZN21QSSGPerFrameAllocator13FastAllocatorD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QSSGPerFrameAllocator13FastAllocator8allocateEm": [
+      "address", "address", "size_t"
+    ],
+    "ritual_ZN21QSSGPerFrameAllocator13FastAllocator5resetEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_21QSSGPerFrameAllocator13FastAllocator5first": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGPerFrameAllocator13FastAllocator5first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGPerFrameAllocator13FastAllocator7current": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGPerFrameAllocator13FastAllocator7current": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGPerFrameAllocator13FastAllocator6offset": [
+      "size_t", "address"
+    ],
+    "ritual_set_21QSSGPerFrameAllocator13FastAllocator6offset": [
+      "nothing", "address", "size_t"
+    ]
+  }
+}

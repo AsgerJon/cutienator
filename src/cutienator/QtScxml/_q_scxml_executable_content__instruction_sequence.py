@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class InstructionSequence(QScxmlExecutableContent.Instruction):
@@ -46,18 +46,15 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::InstructionSequence that
-  has a ritual and that Python can call so far, 2 names in all: 'kind',
-  'size'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QScxmlExecutableContent::InstructionSequence that Python
-  can read are attributes, 1 in all: 'entryCount'; see the section
-  'NAMESPACE'.
+  has a ritual and that Python can call so far, 3 names in all: 'kind',
+  'instructions', 'size'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's
+  QScxmlExecutableContent::InstructionSequence that Python can read are
+  attributes, 1 in all: 'entryCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const InstructionId
-    *QScxmlExecutableContent::InstructionSequence::instructions() const':
-    gives 'int', which has no cute class yet.
   - Qt's
     'QScxmlExecutableContent::InstructionSequence::~InstructionSequence()':
     the destructor: Python removes its C++
@@ -77,9 +74,6 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
   - A function giving a QScxmlExecutableContent::InstructionSequence back
     gives a copy the ritual made for Python, in a new cute
     QScxmlExecutableContent::InstructionSequence.
-  - Each name of Qt's QScxmlExecutableContent::InstructionSequence that has
-    no cute function yet, 'instructions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +147,30 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
     return self.uglySide.call(
         'ritual_get_23QScxmlExecutableContent19InstructionSequence10entryCo'
         'unt',
+    )
+
+  def instructions(self) -> Optional[int]:
+    """
+    Calls Qt's 'const InstructionId
+    *QScxmlExecutableContent::InstructionSequence::instructions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-instructionsequence.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const
+      QScxmlExecutableContent::InstructionId *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const InstructionId
+    #      *QScxmlExecutableContent::InstructionSequence::instructions()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK23QScxmlExecutableContent19InstructionSequence12instruct'
+        'ionsEv',
     )
 
   def size(self) -> int:
@@ -272,16 +290,3 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def instructions(*__, **_) -> Never:
-    """
-    Qt's 'const InstructionId
-    *QScxmlExecutableContent::InstructionSequence::instructions() const':
-    gives 'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlExecutableContent.InstructionSequence.instructions' has no "
-        "cute function yet. Qt's 'const InstructionId "
-        "*QScxmlExecutableContent::InstructionSequence::instructions() "
-        "const': gives 'int', which has no cute class yet.")

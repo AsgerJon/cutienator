@@ -58,8 +58,8 @@ class AutofillPopupWidget(QFrame):
   'eventFilter', 'keyPressEvent', 'keyReleaseEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QtWebEngineWidgetUI::AutofillPopupWidget that
-  Python can read are attributes, 2 in all: 'm_webEngineView', 'm_listView';
-  see the section 'NAMESPACE'.
+  Python can read are attributes, 3 in all: 'm_controller',
+  'm_webEngineView', 'm_listView'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +72,9 @@ class AutofillPopupWidget(QFrame):
   - Qt's 'QtWebEngineWidgetUI::AutofillPopupWidget::~AutofillPopupWidget()':
     the destructor: Python never removes a C++
     QtWebEngineWidgetUI::AutofillPopupWidget.
-  - Qt's 'reads the data member QtWebEngineCore::AutofillPopupController *
-    QtWebEngineWidgetUI::AutofillPopupWidget::m_controller': gives
-    'QtWebEngineCore::AutofillPopupController', which has no cute class yet.
+  - Qt's 'writes the data member QtWebEngineCore::AutofillPopupController *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_controller': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -131,6 +131,7 @@ class AutofillPopupWidget(QFrame):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_controller = Field()
   m_webEngineView = Field()
   m_listView = Field()
 
@@ -139,6 +140,19 @@ class AutofillPopupWidget(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_controller.GET
+  def _getM_controller(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::AutofillPopupController *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_controller'.
+    """
+    #  reads the data member QtWebEngineCore::AutofillPopupController *
+    #      QtWebEngineWidgetUI::AutofillPopupWidget::m_controller
+    return self.uglySide.call(
+        'ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget12m_controlle'
+        'r',
+    )
 
   @m_webEngineView.GET
   def _getM_webEngineView(self) -> Optional[QWebEngineView]:

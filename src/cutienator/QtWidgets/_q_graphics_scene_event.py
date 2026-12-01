@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QWidget
 else:
@@ -42,8 +42,9 @@ class QGraphicsSceneEvent(QEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneEvent that has a ritual and that
-  Python can call so far, 4 names in all: 'widget', 'setWidget', 'timestamp',
-  'setTimestamp'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'widget', 'setWidget', 'timestamp',
+  'setTimestamp', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +54,9 @@ class QGraphicsSceneEvent(QEvent):
   - Qt's 'QGraphicsSceneEvent::QGraphicsSceneEvent(QGraphicsSceneEventPrivate
     &dd, Type type)': names 'QGraphicsSceneEventPrivate', which has no cute
     class yet.
-  - Qt's 'QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()': gives
-    'QGraphicsSceneEventPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()
-    const': gives 'QGraphicsSceneEventPrivate', which has no cute class yet.
+    const': takes in Python what 'QGraphicsSceneEventPrivate
+    *QGraphicsSceneEvent::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -74,9 +74,6 @@ class QGraphicsSceneEvent(QEvent):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsSceneEvent.
-  - Each name of Qt's QGraphicsSceneEvent that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,19 +227,18 @@ class QGraphicsSceneEvent(QEvent):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()': gives
-      'QGraphicsSceneEventPrivate', which has no cute class yet.
-    - Qt's 'const QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()
-      const': gives 'QGraphicsSceneEventPrivate', which has no cute class
-      yet.
+    Calls Qt's 'QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicssceneevent.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsSceneEventPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QGraphicsSceneEvent.d_func' has no cute function yet. Qt's "
-        "'QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()': gives "
-        "'QGraphicsSceneEventPrivate', which has no cute class yet. Qt's "
-        "'const QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func() "
-        "const': gives 'QGraphicsSceneEventPrivate', which has no cute "
-        "class yet.")
+    #  QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()
+    return self.uglySide.call('ritual_ZN19QGraphicsSceneEvent6d_funcEv')

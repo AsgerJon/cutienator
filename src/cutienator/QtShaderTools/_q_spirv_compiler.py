@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,15 +49,17 @@ class QSpirvCompiler(CuteMixin, metaclass=MetaCute):
   call so far, 8 names in all: 'setSourceFileName', 'setSourceDevice',
   'setSourceString', 'setFlags', 'setPreamble',
   'setSGBatchingVertexInputLocation', 'compileToSpirv', 'errorMessage'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSpirvCompiler that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSpirvCompiler::~QSpirvCompiler()': the destructor: Python never
     removes a C++ QSpirvCompiler.
-  - Qt's 'reads the data member QSpirvCompilerPrivate * QSpirvCompiler::d':
-    gives 'QSpirvCompilerPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QSpirvCompilerPrivate * QSpirvCompiler::d':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -107,12 +110,26 @@ class QSpirvCompiler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpirvCompiler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSpirvCompilerPrivate * QSpirvCompiler::d'.
+    """
+    #  reads the data member QSpirvCompilerPrivate * QSpirvCompiler::d
+    return self.uglySide.call('ritual_get_14QSpirvCompiler1d')
 
   def errorMessage(self) -> str:
     """

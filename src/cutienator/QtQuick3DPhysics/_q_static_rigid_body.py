@@ -42,8 +42,8 @@ class QStaticRigidBody(QAbstractPhysicsBody):
   -----------
 
   Every function of Qt's QStaticRigidBody that has a ritual and that Python
-  can call so far, 2 names in all: 'metaObject', 'tr'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'metaObject', 'tr', 'createPhysXBackend'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +52,6 @@ class QStaticRigidBody(QAbstractPhysicsBody):
     own inner workings.
   - Qt's 'int QStaticRigidBody::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QAbstractPhysXNode *QStaticRigidBody::createPhysXBackend()': gives
-    'QAbstractPhysXNode', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -217,3 +215,22 @@ class QStaticRigidBody(QAbstractPhysicsBody):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def createPhysXBackend(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractPhysXNode *QStaticRigidBody::createPhysXBackend()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstaticrigidbody.html#createPhysXBackend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractPhysXNode *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QAbstractPhysXNode *QStaticRigidBody::createPhysXBackend()
+    return self.uglySide.call(
+        'ritual_ZN16QStaticRigidBody18createPhysXBackendEv',
+    )

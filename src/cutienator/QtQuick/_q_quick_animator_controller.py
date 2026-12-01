@@ -47,13 +47,13 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   -----------
 
   Every function of Qt's QQuickAnimatorController that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'advance',
+  Python can call so far, 12 names in all: 'metaObject', 'advance',
   'beforeNodeSync', 'afterNodeSync', 'animationFinished',
-  'animationStateChanged', 'requestSync', 'lock', 'unlock', 'window',
-  'start_helper'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QQuickAnimatorController that Python can read are attributes, 1 in all:
-  'm_window'; see the section 'NAMESPACE'.
+  'animationStateChanged', 'requestSync', 'lock', 'unlock',
+  'windowNodesDestroyed', 'window', 'start_helper'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickAnimatorController that Python can read are
+  attributes, 1 in all: 'm_window'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,9 +80,8 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   What has no ritual
   ------------------
 
-  6 of the 24 functions Qt declares: 3 not a gap; 2 leans on
-  'QQuickAnimatorController; 1 Qt's library has no name for it, and its code
-  in Qt's source does not compile apart from its file.
+  5 of the 24 functions Qt declares: 3 not a gap; 2 leans on
+  'QQuickAnimatorController.
 
   What to expect
   --------------
@@ -99,9 +98,8 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickAnimatorController that has no cute function yet,
-    '__init__', 'cancel', 'isPendingStart', 'pause', 'start',
-    'windowNodesDestroyed', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'cancel', 'isPendingStart', 'pause', 'start', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,6 +415,18 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
     #  void QQuickAnimatorController::unlock()
     self.uglySide.call('ritual_ZN24QQuickAnimatorController6unlockEv')
 
+  def windowNodesDestroyed(self) -> None:
+    """
+    Calls Qt's 'void QQuickAnimatorController::windowNodesDestroyed()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimatorcontroller.html#windowNodesDestroyed
+    """
+    #  void QQuickAnimatorController::windowNodesDestroyed()
+    self.uglySide.call(
+        'ritual_ZN24QQuickAnimatorController20windowNodesDestroyedEv',
+    )
+
   @overload(QAbstractAnimationJob)
   @overload(NoneType)
   def start_helper(self, job: Optional[QAbstractAnimationJob]) -> None:
@@ -497,19 +507,3 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
         "QSharedPointer<QAbstractAnimationJob> &job)': names "
         "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def windowNodesDestroyed(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimatorController::windowNodesDestroyed()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'qquickanimator_invalidate_jobs'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimatorController.windowNodesDestroyed' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickAnimatorController::windowNodesDestroyed()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'qquickanimator_invalidate_jobs'.")

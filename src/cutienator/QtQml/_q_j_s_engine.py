@@ -22,15 +22,19 @@ from . import QJSValue, QV4
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDate, QDateTime, QMetaObject
-  from . import QJSEnginePrivate
+  from ..QtCore import QDate, QDateTime, QMetaObject, QMetaType, QVariant
+  from . import QJSEnginePrivate, QJSManagedValue, QJSPrimitiveValue
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
   QJSEnginePrivate = WAIT['QJSEnginePrivate']
+  QJSManagedValue = WAIT['QJSManagedValue']
+  QJSPrimitiveValue = WAIT['QJSPrimitiveValue']
   QMetaObject = WAIT['QMetaObject']
+  QMetaType = WAIT['QMetaType']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,12 +53,14 @@ class QJSEngine(QObject):
   -----------
 
   Every function of Qt's QJSEngine that has a ritual and that Python can call
-  so far, 29 names in all: 'metaObject', 'tr', 'globalObject',
+  so far, 38 names in all: 'metaObject', 'tr', 'globalObject', 'evaluate',
   'importModule', 'registerModule', 'newObject', 'newSymbol', 'newArray',
   'newQObject', 'newQMetaObject', 'newErrorObject', 'collectGarbage',
   'setObjectOwnership', 'objectOwnership', 'installExtensions',
   'setInterrupted', 'isInterrupted', 'handle', 'throwError', 'hasError',
   'catchError', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
+  'createPrimitive', 'create', 'convertPrimitive', 'convertManaged',
+  'convertV2', 'convertString', 'convertVariant', 'convertMetaType',
   'convertQObjectToString', 'convertDateTimeToString',
   'convertDateTimeToNumber', 'convertDateTimeToDate', 'd_func'. It can be
   made from Python, in 3 ways; see '__init__'. The data members of Qt's
@@ -70,30 +76,8 @@ class QJSEngine(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QJSEngine::~QJSEngine()': the destructor: Python never removes a
     C++ QJSEngine.
-  - Qt's 'QJSValue QJSEngine::evaluate(const QString &program, const QString
-    &fileName, int lineNumber, QStringList *exceptionStackTrace)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'QJSPrimitiveValue QJSEngine::createPrimitive(QMetaType type, const
-    void *ptr)': names 'void', which has no cute class yet.
   - Qt's 'QJSManagedValue QJSEngine::createManaged(QMetaType type, const void
-    *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'QJSValue QJSEngine::create(QMetaType type, const void *ptr)': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertPrimitive(const QJSPrimitiveValue &value,
-    QMetaType type, void *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value, int
-    type, void *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value,
-    QMetaType type, void *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertV2(const QJSValue &value, QMetaType
-    metaType, void *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertString(const QString &string, QMetaType
-    metaType, void *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertVariant(const QVariant &value, QMetaType
-    metaType, void *ptr)': names 'void', which has no cute class yet.
-  - Qt's 'bool QJSEngine::convertMetaType(QMetaType fromType, const void
-    *from, QMetaType toType, void *to)': names 'void', which has no cute
-    class yet.
+    *ptr)': gives a type Python has no way to take yet.
   - Qt's 'const QJSEnginePrivate *QJSEngine::d_func() const': takes in Python
     what 'QJSEnginePrivate *QJSEngine::d_func()' takes.
 
@@ -116,9 +100,7 @@ class QJSEngine(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QJSEngine that has no cute function yet, 'coerceValue',
-    'convertManaged', 'convertMetaType', 'convertPrimitive', 'convertString',
-    'convertV2', 'convertVariant', 'create', 'createManaged',
-    'createPrimitive', 'evaluate', 'fromManagedValue', 'fromPrimitiveValue',
+    'createManaged', 'fromManagedValue', 'fromPrimitiveValue',
     'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
     'toScriptValue', holds a function that raises 'NotImplementedError', and
     its docstring says why.
@@ -256,6 +238,189 @@ class QJSEngine(QObject):
     ))
 
   @staticmethod
+  @overload(QJSPrimitiveValue, QMetaType, object)
+  def convertPrimitive(
+      value: QJSPrimitiveValue,
+      type: QMetaType,
+      ptr: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertPrimitive(const QJSPrimitiveValue
+    &value, QMetaType type, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertPrimitive
+
+    Parameters
+    ----------
+
+    value : QJSPrimitiveValue
+      Passed on as a value: Qt reads the C++ QJSPrimitiveValue, which stays
+      Python's own.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertPrimitive(const QJSPrimitiveValue &value,
+    #      QMetaType type, void *ptr)
+    ptr = CuteMixin._memoryOf(ptr, None, True)
+    return Rituals.call(
+        'ritual_ZN9QJSEngine16convertPrimitiveERK17QJSPrimitiveValue9QMetaT'
+        'ypePv',
+        CuteMixin._valueOf(value), CuteMixin._valueOf(type), ptr[0],
+    )
+
+  @staticmethod
+  @overload(QJSManagedValue, int, object)
+  def convertManaged(value: QJSManagedValue, type: int, ptr: object) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value,
+    int type, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertManaged
+
+    Parameters
+    ----------
+
+    value : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : int
+      Passed on as it is.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertManaged(const QJSManagedValue &value, int type,
+    #      void *ptr)
+    ptr = CuteMixin._memoryOf(ptr, None, True)
+    return Rituals.call(
+        'ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValueiPv',
+        CuteMixin._addressOf(value), type, ptr[0],
+    )
+
+  @staticmethod
+  @overload(QJSManagedValue, QMetaType, object)
+  def convertManaged(
+      value: QJSManagedValue,
+      type: QMetaType,
+      ptr: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value,
+    QMetaType type, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertManaged
+
+    Parameters
+    ----------
+
+    value : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertManaged(const QJSManagedValue &value, QMetaType
+    #      type, void *ptr)
+    ptr = CuteMixin._memoryOf(ptr, None, True)
+    return Rituals.call(
+        'ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValue9QMetaTypeP'
+        'v',
+        CuteMixin._addressOf(value), CuteMixin._valueOf(type), ptr[0],
+    )
+
+  @staticmethod
+  @overload(QJSValue, QMetaType, object)
+  def convertV2(value: QJSValue, metaType: QMetaType, ptr: object) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertV2(const QJSValue &value, QMetaType
+    metaType, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertV2
+
+    Parameters
+    ----------
+
+    value : QJSValue
+      Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
+      own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertV2(const QJSValue &value, QMetaType metaType,
+    #      void *ptr)
+    ptr = CuteMixin._memoryOf(ptr, None, True)
+    return Rituals.call(
+        'ritual_ZN9QJSEngine9convertV2ERK8QJSValue9QMetaTypePv',
+        CuteMixin._valueOf(value), CuteMixin._valueOf(metaType), ptr[0],
+    )
+
+  @staticmethod
+  @overload(str, QMetaType, object)
+  def convertString(string: str, metaType: QMetaType, ptr: object) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertString(const QString &string,
+    QMetaType metaType, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertString
+
+    Parameters
+    ----------
+
+    string : str
+      Passed on as it is: a QString is made of it for the call.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertString(const QString &string, QMetaType
+    #      metaType, void *ptr)
+    ptr = CuteMixin._memoryOf(ptr, None, True)
+    return Rituals.call(
+        'ritual_ZN9QJSEngine13convertStringERK7QString9QMetaTypePv',
+        string, CuteMixin._valueOf(metaType), ptr[0],
+    )
+
+  @staticmethod
   @overload(QDateTime)
   def convertDateTimeToDate(dateTime: QDateTime) -> QDate:
     """
@@ -293,6 +458,9 @@ class QJSEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSEngine'
+  #  The signals Qt declares in QJSEngine, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('uiLanguageChanged',)
 
   #  What C++ makes a QJSEngine of, unasked, where a QJSEngine is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
@@ -564,6 +732,56 @@ class QJSEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  @overload(str, str)
+  @overload(str, str, int)
+  @overload(str, str, int, int)
+  @overload(str, str, int, NoneType)
+  def evaluate(
+      self,
+      program: str,
+      fileName: str = '',
+      lineNumber: int = 1,
+      exceptionStackTrace: Optional[int] = None,
+  ) -> QJSValue:
+    """
+    Calls Qt's 'QJSValue QJSEngine::evaluate(const QString &program, const
+    QString &fileName, int lineNumber, QStringList *exceptionStackTrace)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#evaluate
+
+    Parameters
+    ----------
+
+    program : str
+      Passed on as it is: a QString is made of it for the call.
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    lineNumber : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    exceptionStackTrace : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QJSValue
+      A new cute QJSValue around the copy Qt gave back. Python owns it.
+    """
+    #  QJSValue QJSEngine::evaluate(const QString &program, const QString
+    #      &fileName, int lineNumber, QStringList *exceptionStackTrace)
+    address = self.uglySide.call(
+        'ritual_ZN9QJSEngine8evaluateERK7QStringS2_iP5QListIS0_E',
+        program, fileName, lineNumber, exceptionStackTrace,
+    )
+    return QJSValue._cuteOwning(address)
 
   @overload(str)
   def importModule(self, fileName: str) -> QJSValue:
@@ -904,6 +1122,168 @@ class QJSEngine(QObject):
     #  void QJSEngine::uiLanguageChanged()
     self.uglySide.call('ritual_ZN9QJSEngine17uiLanguageChangedEv')
 
+  @overload(QMetaType, object)
+  def createPrimitive(
+      self,
+      type: QMetaType,
+      ptr: object,
+  ) -> QJSPrimitiveValue:
+    """
+    Calls Qt's 'QJSPrimitiveValue QJSEngine::createPrimitive(QMetaType type,
+    const void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#createPrimitive
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    QJSPrimitiveValue
+      A new cute QJSPrimitiveValue around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QJSPrimitiveValue QJSEngine::createPrimitive(QMetaType type, const
+    #      void *ptr)
+    ptr = self._memoryOf(ptr, None, False)
+    address = self.uglySide.call(
+        'ritual_ZN9QJSEngine15createPrimitiveE9QMetaTypePKv',
+        self._valueOf(type), ptr[0],
+    )
+    from . import QJSPrimitiveValue
+    return QJSPrimitiveValue._cuteOwning(address)
+
+  @overload(QMetaType, object)
+  def create(self, type: QMetaType, ptr: object) -> QJSValue:
+    """
+    Calls Qt's 'QJSValue QJSEngine::create(QMetaType type, const void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#create
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    QJSValue
+      A new cute QJSValue around the copy Qt gave back. Python owns it.
+    """
+    #  QJSValue QJSEngine::create(QMetaType type, const void *ptr)
+    ptr = self._memoryOf(ptr, None, False)
+    address = self.uglySide.call(
+        'ritual_ZN9QJSEngine6createE9QMetaTypePKv',
+        self._valueOf(type), ptr[0],
+    )
+    return QJSValue._cuteOwning(address)
+
+  @overload(QVariant, QMetaType, object)
+  def convertVariant(
+      self,
+      value: QVariant,
+      metaType: QMetaType,
+      ptr: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertVariant(const QVariant &value,
+    QMetaType metaType, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertVariant
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertVariant(const QVariant &value, QMetaType
+    #      metaType, void *ptr)
+    ptr = self._memoryOf(ptr, None, True)
+    return self.uglySide.call(
+        'ritual_ZN9QJSEngine14convertVariantERK8QVariant9QMetaTypePv',
+        self._valueOf(value), self._valueOf(metaType), ptr[0],
+    )
+
+  @overload(QMetaType, object, QMetaType, object)
+  def convertMetaType(
+      self,
+      fromType: QMetaType,
+      from_: object,
+      toType: QMetaType,
+      to: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QJSEngine::convertMetaType(QMetaType fromType, const
+    void *from, QMetaType toType, void *to)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#convertMetaType
+
+    Parameters
+    ----------
+
+    fromType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    from_ : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    toType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    to : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QJSEngine::convertMetaType(QMetaType fromType, const void *from,
+    #      QMetaType toType, void *to)
+    from_ = self._memoryOf(from_, None, False)
+    to = self._memoryOf(to, None, True)
+    return self.uglySide.call(
+        'ritual_ZN9QJSEngine15convertMetaTypeE9QMetaTypePKvS0_Pv',
+        self._valueOf(fromType), from_[0], self._valueOf(toType), to[0],
+    )
+
   @overload(QObject)
   @overload(NoneType)
   def convertQObjectToString(self, object: Optional[QObject]) -> str:
@@ -1012,123 +1392,15 @@ class QJSEngine(QObject):
         "function.")
 
   @staticmethod
-  def convertManaged(*__, **_) -> Never:
-    """
-    - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value, int
-      type, void *ptr)': names 'void', which has no cute class yet.
-    - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value,
-      QMetaType type, void *ptr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.convertManaged' has no cute function yet. Qt's 'bool "
-        "QJSEngine::convertManaged(const QJSManagedValue &value, int type, "
-        "void *ptr)': names 'void', which has no cute class yet. Qt's 'bool "
-        "QJSEngine::convertManaged(const QJSManagedValue &value, QMetaType "
-        "type, void *ptr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def convertMetaType(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSEngine::convertMetaType(QMetaType fromType, const void
-    *from, QMetaType toType, void *to)': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.convertMetaType' has no cute function yet. Qt's 'bool "
-        "QJSEngine::convertMetaType(QMetaType fromType, const void *from, "
-        "QMetaType toType, void *to)': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def convertPrimitive(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSEngine::convertPrimitive(const QJSPrimitiveValue &value,
-    QMetaType type, void *ptr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.convertPrimitive' has no cute function yet. Qt's 'bool "
-        "QJSEngine::convertPrimitive(const QJSPrimitiveValue &value, "
-        "QMetaType type, void *ptr)': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def convertString(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSEngine::convertString(const QString &string, QMetaType
-    metaType, void *ptr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.convertString' has no cute function yet. Qt's 'bool "
-        "QJSEngine::convertString(const QString &string, QMetaType "
-        "metaType, void *ptr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def convertV2(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSEngine::convertV2(const QJSValue &value, QMetaType
-    metaType, void *ptr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.convertV2' has no cute function yet. Qt's 'bool "
-        "QJSEngine::convertV2(const QJSValue &value, QMetaType metaType, "
-        "void *ptr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def convertVariant(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSEngine::convertVariant(const QVariant &value, QMetaType
-    metaType, void *ptr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.convertVariant' has no cute function yet. Qt's 'bool "
-        "QJSEngine::convertVariant(const QVariant &value, QMetaType "
-        "metaType, void *ptr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QJSValue QJSEngine::create(QMetaType type, const void *ptr)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.create' has no cute function yet. Qt's 'QJSValue "
-        "QJSEngine::create(QMetaType type, const void *ptr)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def createManaged(*__, **_) -> Never:
     """
     Qt's 'QJSManagedValue QJSEngine::createManaged(QMetaType type, const void
-    *ptr)': names 'void', which has no cute class yet.
+    *ptr)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QJSEngine.createManaged' has no cute function yet. Qt's "
         "'QJSManagedValue QJSEngine::createManaged(QMetaType type, const "
-        "void *ptr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def createPrimitive(*__, **_) -> Never:
-    """
-    Qt's 'QJSPrimitiveValue QJSEngine::createPrimitive(QMetaType type, const
-    void *ptr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.createPrimitive' has no cute function yet. Qt's "
-        "'QJSPrimitiveValue QJSEngine::createPrimitive(QMetaType type, "
-        "const void *ptr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def evaluate(*__, **_) -> Never:
-    """
-    Qt's 'QJSValue QJSEngine::evaluate(const QString &program, const QString
-    &fileName, int lineNumber, QStringList *exceptionStackTrace)': names
-    'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.evaluate' has no cute function yet. Qt's 'QJSValue "
-        "QJSEngine::evaluate(const QString &program, const QString "
-        "&fileName, int lineNumber, QStringList *exceptionStackTrace)': "
-        "names 'QStringList', which has no cute class yet.")
+        "void *ptr)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def fromManagedValue(*__, **_) -> Never:

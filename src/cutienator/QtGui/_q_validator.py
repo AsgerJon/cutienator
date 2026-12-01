@@ -44,9 +44,9 @@ class QValidator(QObject):
   -----------
 
   Every function of Qt's QValidator that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'setLocale', 'locale',
-  'validate', 'fixup', 'changed'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  call so far, 8 names in all: 'metaObject', 'tr', 'setLocale', 'locale',
+  'validate', 'fixup', 'changed', 'd_func'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +57,8 @@ class QValidator(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QValidator::~QValidator()': the destructor: Python never removes a
     C++ QValidator.
-  - Qt's 'QValidatorPrivate *QValidator::d_func()': gives
-    'QValidatorPrivate', which has no cute class yet.
-  - Qt's 'const QValidatorPrivate *QValidator::d_func() const': gives
-    'QValidatorPrivate', which has no cute class yet.
+  - Qt's 'const QValidatorPrivate *QValidator::d_func() const': takes in
+    Python what 'QValidatorPrivate *QValidator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -152,6 +150,9 @@ class QValidator(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QValidator'
+  #  The signals Qt declares in QValidator, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('changed',)
 
   #  A C++ QValidator Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -366,3 +367,19 @@ class QValidator(QObject):
     """
     #  void QValidator::changed()
     self.uglySide.call('ritual_ZN10QValidator7changedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QValidatorPrivate *QValidator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvalidator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QValidatorPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QValidatorPrivate *QValidator::d_func()
+    return self.uglySide.call('ritual_ZN10QValidator6d_funcEv')

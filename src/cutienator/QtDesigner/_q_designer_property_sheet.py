@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -73,7 +74,8 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
   'isFakeLayoutProperty', 'isDynamic', 'formWindowBase', 'core',
   'objectTypeFromObject', 'objectFlagsFromObject', 'propertyTypeFromName',
   'propertyType', 'objectType'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDesignerPropertySheet that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,9 +86,9 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerPropertySheet::~QDesignerPropertySheet()': the destructor:
     Python never removes a C++ QDesignerPropertySheet.
-  - Qt's 'reads the data member QDesignerPropertySheetPrivate *
-    QDesignerPropertySheet::d': gives 'QDesignerPropertySheetPrivate', which
-    has no cute class yet.
+  - Qt's 'writes the data member QDesignerPropertySheetPrivate *
+    QDesignerPropertySheet::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -423,12 +425,28 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerPropertySheet, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QDesignerPropertySheetPrivate *
+    QDesignerPropertySheet::d'.
+    """
+    #  reads the data member QDesignerPropertySheetPrivate *
+    #      QDesignerPropertySheet::d
+    return self.uglySide.call('ritual_get_22QDesignerPropertySheet1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

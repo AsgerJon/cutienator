@@ -1,0 +1,51 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/6.12.0/QtCore/private/qfilesystemwatcher_polling_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN31QPollingFileSystemWatcherEngine8FileInfo12dirEntryListERK9QFileInfo": [
+      "address", "address"
+    ],
+    "ritual_ZN31QPollingFileSystemWatcherEngine8FileInfoC1ERK9QFileInfo": [
+      "address", "address"
+    ],
+    "ritual_ZN31QPollingFileSystemWatcherEngine8FileInfoaSERK9QFileInfo": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK31QPollingFileSystemWatcherEngine8FileInfoneERK9QFileInfo": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_31QPollingFileSystemWatcherEngine8FileInfo7ownerId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QPollingFileSystemWatcherEngine8FileInfo7ownerId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QPollingFileSystemWatcherEngine8FileInfo7groupId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QPollingFileSystemWatcherEngine8FileInfo7groupId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QPollingFileSystemWatcherEngine8FileInfo11permissions": [
+      "int", "address"
+    ],
+    "ritual_set_31QPollingFileSystemWatcherEngine8FileInfo11permissions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QPollingFileSystemWatcherEngine8FileInfo12lastModified": [
+      "address", "address"
+    ],
+    "ritual_set_31QPollingFileSystemWatcherEngine8FileInfo12lastModified": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QPollingFileSystemWatcherEngine8FileInfo7entries": [
+      "address", "address"
+    ],
+    "ritual_set_31QPollingFileSystemWatcherEngine8FileInfo7entries": [
+      "nothing", "address", "address"
+    ]
+  }
+}

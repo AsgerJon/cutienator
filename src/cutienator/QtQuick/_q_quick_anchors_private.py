@@ -12,6 +12,7 @@ QQuickAnchorsPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,15 +25,16 @@ from ..QtCore import QObjectPrivate
 from . import QQuickAnchors
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPointF, QRectF, QSizeF
-  from . import QQuickGeometryChange, QQuickItem
+  from . import QQuickAnchorLine, QQuickGeometryChange, QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPointF = WAIT['QPointF']
+  QQuickAnchorLine = WAIT['QQuickAnchorLine']
   QQuickGeometryChange = WAIT['QQuickGeometryChange']
   QQuickItem = WAIT['QQuickItem']
   QRectF = WAIT['QRectF']
@@ -58,16 +60,19 @@ class QQuickAnchorsPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickAnchorsPrivate that has a ritual and that
-  Python can call so far, 16 names in all: 'q_func', 'clearItem',
-  'addDepend', 'remDepend', 'isItemComplete', 'setItemHeight',
-  'setItemWidth', 'setItemX', 'setItemY', 'setItemPos', 'setItemSize',
+  Python can call so far, 27 names in all: 'q_func', 'clearItem',
+  'calculateDependency', 'addDepend', 'remDepend', 'isItemComplete',
+  'setItemHeight', 'setItemWidth', 'setItemX', 'setItemY', 'setItemPos',
+  'setItemSize', 'update', 'updateOnComplete', 'updateMe',
   'itemGeometryChanged', 'anchorPrivate', 'checkHValid', 'checkVValid',
-  'get'. None can be made from Python: one comes out of a function of another
-  class that gives one back. The data members of Qt's QQuickAnchorsPrivate
-  that Python can read are attributes, 38 in all: 'leftMargin',
-  'rightMargin', 'topMargin', 'bottomMargin', 'margins', 'vCenterOffset',
-  'hCenterOffset', 'baselineOffset', 'item', 'fill', 'centerIn',
-  'leftAnchorItem', 'rightAnchorItem', 'topAnchorItem', 'bottomAnchorItem',
+  'checkHAnchorValid', 'checkVAnchorValid', 'calcStretch',
+  'updateHorizontalAnchors', 'updateVerticalAnchors', 'fillChanged',
+  'centerInChanged', 'get'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickAnchorsPrivate that Python can
+  read are attributes, 38 in all: 'leftMargin', 'rightMargin', 'topMargin',
+  'bottomMargin', 'margins', 'vCenterOffset', 'hCenterOffset',
+  'baselineOffset', 'item', 'fill', 'centerIn', 'leftAnchorItem',
+  'rightAnchorItem', 'topAnchorItem', 'bottomAnchorItem',
   'vCenterAnchorItem', 'hCenterAnchorItem', 'baselineAnchorItem',
   'leftAnchorLine', 'leftMarginExplicit', 'rightAnchorLine',
   'rightMarginExplicit', 'topAnchorLine', 'topMarginExplicit',
@@ -86,10 +91,8 @@ class QQuickAnchorsPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  13 of the 30 functions Qt declares: 8 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 leans on
-  'QQuickAnchorsPrivate; 1 cannot be called and cannot be called through the
-  meta-object and cannot be copied.
+  1 of the 30 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -103,11 +106,8 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQuickAnchorsPrivate.
   - Each name of Qt's QQuickAnchorsPrivate that has no cute function yet,
-    '__init__', 'calcStretch', 'calculateDependency', 'centerInChanged',
-    'checkHAnchorValid', 'checkVAnchorValid', 'fillChanged', 'isMirrored',
-    'update', 'updateHorizontalAnchors', 'updateMe', 'updateOnComplete',
-    'updateVerticalAnchors', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'isMirrored', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +152,12 @@ class QQuickAnchorsPrivate(QObjectPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnchorsPrivate'
+
+  #  What C++ makes a QQuickAnchorsPrivate of, unasked, where a
+  #  QQuickAnchorsPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickAnchorsPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickAnchorsPrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -658,6 +664,43 @@ class QQuickAnchorsPrivate(QObjectPrivate):
         'ritual_get_20QQuickAnchorsPrivate22updatingVerticalAnchor',
     )
 
+  @overload(QQuickItem)
+  @overload(NoneType)
+  def calculateDependency(
+      self,
+      controlItem: Optional[QQuickItem],
+  ) -> QQuickGeometryChange:
+    """
+    Calls Qt's 'QQuickGeometryChange
+    QQuickAnchorsPrivate::calculateDependency(QQuickItem *a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#calculateDependency
+
+    Parameters
+    ----------
+
+    controlItem : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQuickGeometryChange
+      A new cute QQuickGeometryChange around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickGeometryChange
+    #      QQuickAnchorsPrivate::calculateDependency(QQuickItem *a0) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickAnchorsPrivate19calculateDependencyEP10QQuickIte'
+        'm',
+        self._addressOf(controlItem),
+    )
+    from . import QQuickGeometryChange
+    return QQuickGeometryChange._cuteOwning(address)
+
   def isItemComplete(self) -> bool:
     """
     Calls Qt's 'bool QQuickAnchorsPrivate::isItemComplete() const'.
@@ -693,6 +736,140 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZNK20QQuickAnchorsPrivate11checkVValidEv',
     )
+
+  @overload(QQuickAnchorLine)
+  def checkHAnchorValid(self, anchor: QQuickAnchorLine) -> bool:
+    """
+    Calls Qt's 'bool QQuickAnchorsPrivate::checkHAnchorValid(QQuickAnchorLine
+    anchor) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#checkHAnchorValid
+
+    Parameters
+    ----------
+
+    anchor : QQuickAnchorLine
+      Passed on as a value: Qt reads the C++ QQuickAnchorLine, which stays
+      Python's own.
+    """
+    #  bool QQuickAnchorsPrivate::checkHAnchorValid(QQuickAnchorLine anchor)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickAnchorsPrivate17checkHAnchorValidE16QQuickAnchor'
+        'Line',
+        self._valueOf(anchor),
+    )
+
+  @overload(QQuickAnchorLine)
+  def checkVAnchorValid(self, anchor: QQuickAnchorLine) -> bool:
+    """
+    Calls Qt's 'bool QQuickAnchorsPrivate::checkVAnchorValid(QQuickAnchorLine
+    anchor) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#checkVAnchorValid
+
+    Parameters
+    ----------
+
+    anchor : QQuickAnchorLine
+      Passed on as a value: Qt reads the C++ QQuickAnchorLine, which stays
+      Python's own.
+    """
+    #  bool QQuickAnchorsPrivate::checkVAnchorValid(QQuickAnchorLine anchor)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickAnchorsPrivate17checkVAnchorValidE16QQuickAnchor'
+        'Line',
+        self._valueOf(anchor),
+    )
+
+  @overload(
+      QQuickItem, QQuickAnchors.Anchor, QQuickItem, QQuickAnchors.Anchor,
+      float, float, QQuickAnchors.Anchor, float,
+  )
+  @overload(
+      QQuickItem, QQuickAnchors.Anchor, NoneType, QQuickAnchors.Anchor,
+      float, float, QQuickAnchors.Anchor, float,
+  )
+  @overload(
+      NoneType, QQuickAnchors.Anchor, QQuickItem, QQuickAnchors.Anchor,
+      float, float, QQuickAnchors.Anchor, float,
+  )
+  @overload(
+      NoneType, QQuickAnchors.Anchor, NoneType, QQuickAnchors.Anchor, float,
+      float, QQuickAnchors.Anchor, float,
+  )
+  def calcStretch(
+      self,
+      edge1Item: Optional[QQuickItem],
+      edge1Line: QQuickAnchors.Anchor,
+      edge2Item: Optional[QQuickItem],
+      edge2Line: QQuickAnchors.Anchor,
+      offset1: float,
+      offset2: float,
+      line: QQuickAnchors.Anchor,
+      stretch: float,
+  ) -> Tuple[bool, float]:
+    """
+    Calls Qt's 'bool QQuickAnchorsPrivate::calcStretch(QQuickItem *edge1Item,
+    QQuickAnchors::Anchor edge1Line, QQuickItem *edge2Item,
+    QQuickAnchors::Anchor edge2Line, qreal offset1, qreal offset2,
+    QQuickAnchors::Anchor line, qreal &stretch) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#calcStretch
+
+    Parameters
+    ----------
+
+    edge1Item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    edge1Line : QQuickAnchors.Anchor
+      Passed on as its number.
+
+    edge2Item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    edge2Line : QQuickAnchors.Anchor
+      Passed on as its number.
+
+    offset1 : float
+      Passed on as it is.
+
+    offset2 : float
+      Passed on as it is.
+
+    line : QQuickAnchors.Anchor
+      Passed on as its number.
+
+    stretch : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, float]
+      What Qt gave back. Then what Qt left in 'stretch'.
+    """
+    #  bool QQuickAnchorsPrivate::calcStretch(QQuickItem *edge1Item,
+    #      QQuickAnchors::Anchor edge1Line, QQuickItem *edge2Item,
+    #      QQuickAnchors::Anchor edge2Line, qreal offset1, qreal offset2,
+    #      QQuickAnchors::Anchor line, qreal &stretch) const
+    stretch = ctypes.c_double(stretch)
+    given = self.uglySide.call(
+        'ritual_ZNK20QQuickAnchorsPrivate11calcStretchEP10QQuickItemN13QQui'
+        'ckAnchors6AnchorES1_S3_ddS3_Rd',
+        self._addressOf(edge1Item), edge1Line.value,
+        self._addressOf(edge2Item), edge2Line.value, offset1, offset2,
+        line.value, ctypes.addressof(stretch),
+    )
+    return given, stretch.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1358,19 +1535,29 @@ class QQuickAnchorsPrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickItem)
+  @overload(NoneType)
+  def __init__(self, i: Optional[QQuickItem]) -> None:
     """
-    Qt's 'QQuickAnchorsPrivate::QQuickAnchorsPrivate(QQuickItem *i)': leans
-    on 'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QQuickAnchorsPrivate::QQuickAnchorsPrivate(QQuickItem *i)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#QQuickAnchorsPrivate
+
+    Parameters
+    ----------
+
+    i : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.__init__' has no cute function yet. Qt's "
-        "'QQuickAnchorsPrivate::QQuickAnchorsPrivate(QQuickItem *i)': leans "
-        "on 'QQuickAnchorsPrivate::fillChanged()', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  QQuickAnchorsPrivate::QQuickAnchorsPrivate(QQuickItem *i)
+    self._noteCreation(QQuickAnchorsPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQuickAnchorsPrivateC1EP10QQuickItem',
+        self._addressOf(i),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1475,6 +1662,34 @@ class QQuickAnchorsPrivate(QObjectPrivate):
         self._addressOf(item),
     )
 
+  def update(self) -> None:
+    """
+    Calls Qt's 'void QQuickAnchorsPrivate::update()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanchorsprivate.html#update
+    """
+    #  void QQuickAnchorsPrivate::update()
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate6updateEv')
+
+  def updateOnComplete(self) -> None:
+    """
+    Calls Qt's 'void QQuickAnchorsPrivate::updateOnComplete()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#updateOnComplete
+    """
+    #  void QQuickAnchorsPrivate::updateOnComplete()
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate16updateOnCompleteEv')
+
+  def updateMe(self) -> None:
+    """
+    Calls Qt's 'void QQuickAnchorsPrivate::updateMe()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanchorsprivate.html#updateMe
+    """
+    #  void QQuickAnchorsPrivate::updateMe()
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate8updateMeEv')
+
   @overload(QQuickItem, QQuickGeometryChange, QRectF)
   @overload(NoneType, QQuickGeometryChange, QRectF)
   def itemGeometryChanged(
@@ -1507,9 +1722,15 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     """
     #  void QQuickAnchorsPrivate::itemGeometryChanged(QQuickItem *a0,
     #      QQuickGeometryChange a1, const QRectF &a2)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem'
-        '20QQuickGeometryChangeRK6QRectF',
+        '20QQuickGeometryChangeRK6QRectF')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQui'
+          'ckItem20QQuickGeometryChangeRK6QRectF')
+    self.uglySide.call(
+        ritual,
         self._addressOf(a0), self._valueOf(change), self._valueOf(a2),
     )
 
@@ -1534,100 +1755,49 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     address = self.uglySide.call(ritual)
     return QQuickAnchorsPrivate._cuteAt(address)
 
-  @staticmethod
-  def calcStretch(*__, **_) -> Never:
+  def updateHorizontalAnchors(self) -> None:
     """
-    Qt's 'bool QQuickAnchorsPrivate::calcStretch(QQuickItem *edge1Item,
-    QQuickAnchors::Anchor edge1Line, QQuickItem *edge2Item,
-    QQuickAnchors::Anchor edge2Line, qreal offset1, qreal offset2,
-    QQuickAnchors::Anchor line, qreal &stretch) const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'readParentItem'.
+    Calls Qt's 'void QQuickAnchorsPrivate::updateHorizontalAnchors()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#updateHorizontalAnchors
     """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.calcStretch' has no cute function yet. Qt's "
-        "'bool QQuickAnchorsPrivate::calcStretch(QQuickItem *edge1Item, "
-        "QQuickAnchors::Anchor edge1Line, QQuickItem *edge2Item, "
-        "QQuickAnchors::Anchor edge2Line, qreal offset1, qreal offset2, "
-        "QQuickAnchors::Anchor line, qreal &stretch) const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'readParentItem'."
+    #  void QQuickAnchorsPrivate::updateHorizontalAnchors()
+    self.uglySide.call(
+        'ritual_ZN20QQuickAnchorsPrivate23updateHorizontalAnchorsEv',
     )
 
-  @staticmethod
-  def calculateDependency(*__, **_) -> Never:
+  def updateVerticalAnchors(self) -> None:
     """
-    Qt's 'QQuickGeometryChange
-    QQuickAnchorsPrivate::calculateDependency(QQuickItem *a0) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'readParentItem'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.calculateDependency' has no cute function "
-        "yet. Qt's 'QQuickGeometryChange "
-        "QQuickAnchorsPrivate::calculateDependency(QQuickItem *a0) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'readParentItem'.")
+    Calls Qt's 'void QQuickAnchorsPrivate::updateVerticalAnchors()'.
 
-  @staticmethod
-  def centerInChanged(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#updateVerticalAnchors
     """
-    Qt's 'void QQuickAnchorsPrivate::centerInChanged()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'readParentItem'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.centerInChanged' has no cute function yet. "
-        "Qt's 'void QQuickAnchorsPrivate::centerInChanged()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'readParentItem'."
+    #  void QQuickAnchorsPrivate::updateVerticalAnchors()
+    self.uglySide.call(
+        'ritual_ZN20QQuickAnchorsPrivate21updateVerticalAnchorsEv',
     )
 
-  @staticmethod
-  def checkHAnchorValid(*__, **_) -> Never:
+  def fillChanged(self) -> None:
     """
-    Qt's 'bool QQuickAnchorsPrivate::checkHAnchorValid(QQuickAnchorLine
-    anchor) const': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'readParentItem'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.checkHAnchorValid' has no cute function yet. "
-        "Qt's 'bool "
-        "QQuickAnchorsPrivate::checkHAnchorValid(QQuickAnchorLine anchor) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'readParentItem'.")
+    Calls Qt's 'void QQuickAnchorsPrivate::fillChanged()'.
 
-  @staticmethod
-  def checkVAnchorValid(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#fillChanged
     """
-    Qt's 'bool QQuickAnchorsPrivate::checkVAnchorValid(QQuickAnchorLine
-    anchor) const': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'readParentItem'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.checkVAnchorValid' has no cute function yet. "
-        "Qt's 'bool "
-        "QQuickAnchorsPrivate::checkVAnchorValid(QQuickAnchorLine anchor) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'readParentItem'.")
+    #  void QQuickAnchorsPrivate::fillChanged()
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate11fillChangedEv')
 
-  @staticmethod
-  def fillChanged(*__, **_) -> Never:
+  def centerInChanged(self) -> None:
     """
-    Qt's 'void QQuickAnchorsPrivate::fillChanged()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'readParentItem'.
+    Calls Qt's 'void QQuickAnchorsPrivate::centerInChanged()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorsprivate.html#centerInChanged
     """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.fillChanged' has no cute function yet. Qt's "
-        "'void QQuickAnchorsPrivate::fillChanged()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'readParentItem'.")
+    #  void QQuickAnchorsPrivate::centerInChanged()
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate15centerInChangedEv')
 
   @staticmethod
   def isMirrored(*__, **_) -> Never:
@@ -1649,73 +1819,3 @@ class QQuickAnchorsPrivate(QObjectPrivate):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def update(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnchorsPrivate::update()': leans on
-    'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.update' has no cute function yet. Qt's 'void "
-        "QQuickAnchorsPrivate::update()': leans on "
-        "'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def updateHorizontalAnchors(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnchorsPrivate::updateHorizontalAnchors()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'reverseAnchorLine'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.updateHorizontalAnchors' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickAnchorsPrivate::updateHorizontalAnchors()': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'reverseAnchorLine'.")
-
-  @staticmethod
-  def updateMe(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnchorsPrivate::updateMe()': leans on
-    'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.updateMe' has no cute function yet. Qt's "
-        "'void QQuickAnchorsPrivate::updateMe()': leans on "
-        "'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def updateOnComplete(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnchorsPrivate::updateOnComplete()': leans on
-    'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.updateOnComplete' has no cute function yet. "
-        "Qt's 'void QQuickAnchorsPrivate::updateOnComplete()': leans on "
-        "'QQuickAnchorsPrivate::fillChanged()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def updateVerticalAnchors(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnchorsPrivate::updateVerticalAnchors()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'readParentItem'.
-    """
-    raise NotImplementedError(
-        "'QQuickAnchorsPrivate.updateVerticalAnchors' has no cute function "
-        "yet. Qt's 'void QQuickAnchorsPrivate::updateVerticalAnchors()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'readParentItem'.")

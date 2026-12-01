@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QLocationPermission9ShortDataC1Ev": ["address"],
+    "ritual_get_19QLocationPermission9ShortData8accuracy": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QLocationPermission9ShortData8accuracy": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QLocationPermission9ShortData12availability": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QLocationPermission9ShortData12availability": [
+      "nothing", "address", "unsigned char"
+    ]
+  }
+}

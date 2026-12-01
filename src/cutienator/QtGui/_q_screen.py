@@ -46,7 +46,7 @@ class QScreen(QObject):
   -----------
 
   Every function of Qt's QScreen that has a ritual and that Python can call
-  so far, 46 names in all: 'metaObject', 'tr', 'd_func', 'handle', 'name',
+  so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'handle', 'name',
   'manufacturer', 'model', 'serialNumber', 'depth', 'size', 'geometry',
   'physicalSize', 'physicalDotsPerInchX', 'physicalDotsPerInchY',
   'physicalDotsPerInch', 'logicalDotsPerInchX', 'logicalDotsPerInchY',
@@ -55,11 +55,12 @@ class QScreen(QObject):
   'virtualGeometry', 'availableVirtualSize', 'availableVirtualGeometry',
   'primaryOrientation', 'orientation', 'nativeOrientation', 'angleBetween',
   'transformBetween', 'mapBetween', 'isPortrait', 'isLandscape',
-  'grabWindow', 'refreshRate', 'geometryChanged', 'availableGeometryChanged',
-  'physicalSizeChanged', 'physicalDotsPerInchChanged',
-  'logicalDotsPerInchChanged', 'virtualGeometryChanged',
-  'primaryOrientationChanged', 'orientationChanged', 'refreshRateChanged'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'grabWindow', 'refreshRate', 'resolveInterface', 'geometryChanged',
+  'availableGeometryChanged', 'physicalSizeChanged',
+  'physicalDotsPerInchChanged', 'logicalDotsPerInchChanged',
+  'virtualGeometryChanged', 'primaryOrientationChanged',
+  'orientationChanged', 'refreshRateChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +73,6 @@ class QScreen(QObject):
     what 'QScreenPrivate *QScreen::d_func()' takes.
   - Qt's 'QScreen::~QScreen()': the destructor: Python never removes a C++
     QScreen.
-  - Qt's 'void *QScreen::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -94,8 +93,8 @@ class QScreen(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QScreen that has no cute function yet,
-    'nativeInterface', 'resolveInterface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nativeInterface', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +150,14 @@ class QScreen(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScreen'
+  #  The signals Qt declares in QScreen, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'geometryChanged', 'availableGeometryChanged', 'physicalSizeChanged',
+      'physicalDotsPerInchChanged', 'logicalDotsPerInchChanged',
+      'virtualGeometryChanged', 'primaryOrientationChanged',
+      'orientationChanged', 'refreshRateChanged',
+  )
 
   #  A C++ QScreen Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -726,6 +733,41 @@ class QScreen(QObject):
     #  qreal QScreen::refreshRate() const
     return self.uglySide.call('ritual_ZNK7QScreen11refreshRateEv')
 
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QScreen::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscreen.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QScreen::resolveInterface(const char *name, int revision) const
+    return self.uglySide.call(
+        'ritual_ZNK7QScreen16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1069,17 +1111,6 @@ class QScreen(QObject):
         "'QScreen.nativeInterface' has no cute function yet. Qt's "
         "'QScreen::nativeInterface': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QScreen::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScreen.resolveInterface' has no cute function yet. Qt's 'void "
-        "*QScreen::resolveInterface(const char *name, int revision) const': "
-        "gives 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QScreen *>': the list of QScreen, which 'QList[QScreen]'

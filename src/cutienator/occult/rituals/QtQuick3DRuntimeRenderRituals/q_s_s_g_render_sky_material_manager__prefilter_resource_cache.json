@@ -1,0 +1,144 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendersk",
+    "ymaterialmanager_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCacheC1Ev": [
+      "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18environmentMapSize": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18environmentMapSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache9enableIBL": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache9enableIBL": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache22prefilterTotalMipCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache22prefilterTotalMipCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache10envCubeMap": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache10envCubeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18prefilteredCubeMap": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18prefilteredCubeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache21prefilterAccumulators": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache21prefilterAccumulators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache17envShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache17envShaderPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache12vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache12vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache4uBuf": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache4uBuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache9uBufSlice": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache9uBufSlice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache13uBufNormalize": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache13uBufNormalize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache14uBufIrradiance": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache14uBufIrradiance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache14envFaceTargets": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache14envFaceTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache16prefilterTargets": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache16prefilterTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache24accumPreserveFaceTargets": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache24accumPreserveFaceTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache21accumClearFaceTargets": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache21accumClearFaceTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache8sliceSrb": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache8sliceSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache13irradianceSrb": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache13irradianceSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache14envMapPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache14envMapPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache13slicePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache13slicePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache21normalizeCubePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache21normalizeCubePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18irradiancePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18irradiancePipeline": [
+      "nothing", "address", "address"
+    ]
+  }
+}

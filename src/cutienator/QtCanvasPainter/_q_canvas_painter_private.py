@@ -67,9 +67,9 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   'setBrushTransform', 'setFont', 'fillText', 'fillShapedText',
   'textBoundingBox', 'drawBoxShadow', 'setAntialiasingEnabled'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QCanvasPainterPrivate that Python can read are attributes, 3 in all:
-  'm_imageTracker', 'm_maxTextures', 'm_trackingDisabled'; see the section
-  'NAMESPACE'.
+  QCanvasPainterPrivate that Python can read are attributes, 4 in all:
+  'm_imageTracker', 'm_renderer', 'm_maxTextures', 'm_trackingDisabled'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,9 +79,6 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QCanvasPainterPrivate *QCanvasPainterPrivate::get(const
     QCanvasPainter *painter)': takes in Python what 'QCanvasPainterPrivate
     *QCanvasPainterPrivate::get(QCanvasPainter *painter)' takes.
-  - Qt's 'reads the data member QCPainterRhiRenderer *
-    QCanvasPainterPrivate::m_renderer': gives 'QCPainterRhiRenderer', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -153,6 +150,7 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_imageTracker = Field()
+  m_renderer = Field()
   m_maxTextures = Field()
   m_trackingDisabled = Field()
 
@@ -177,6 +175,20 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QCanvasImageTracker
     return QCanvasImageTracker._cuteInside(address, self)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[QCPainterRhiRenderer]:
+    """
+    Reads Qt's data member 'QCPainterRhiRenderer *
+    QCanvasPainterPrivate::m_renderer'.
+    """
+    #  reads the data member QCPainterRhiRenderer *
+    #      QCanvasPainterPrivate::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_21QCanvasPainterPrivate10m_renderer',
+    )
+    from . import QCPainterRhiRenderer
+    return QCPainterRhiRenderer._cuteAt(address)
 
   @m_maxTextures.GET
   def _getM_maxTextures(self) -> int:
@@ -349,6 +361,24 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_21QCanvasPainterPrivate14m_imageTracker',
         self._valueOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: QCPainterRhiRenderer) -> None:
+    """
+    Writes Qt's data member 'QCPainterRhiRenderer *
+    QCanvasPainterPrivate::m_renderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCPainterRhiRenderer
+    if not isinstance(value, (QCPainterRhiRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, QCPainterRhiRenderer, NoneType)
+    #  writes the data member QCPainterRhiRenderer *
+    #      QCanvasPainterPrivate::m_renderer
+    self.uglySide.call(
+        'ritual_set_21QCanvasPainterPrivate10m_renderer',
+        self._addressOf(value),
     )
 
   @m_maxTextures.SET
@@ -764,12 +794,12 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
         text, self._valueOf(rect),
     )
 
-  @overload(QFontEngine, list, QList[QFixedPoint])
-  @overload(NoneType, list, QList[QFixedPoint])
+  @overload(QFontEngine, object, QList[QFixedPoint])
+  @overload(NoneType, object, QList[QFixedPoint])
   def fillShapedText(
       self,
       fontEngine: Optional[QFontEngine],
-      glyphIndexes: list,
+      glyphIndexes: object,
       glyphPositions: QList[QFixedPoint],
   ) -> None:
     """
@@ -787,9 +817,12 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    glyphIndexes : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphIndexes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     glyphPositions : QList[QFixedPoint]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
@@ -799,11 +832,11 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     #  void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine,
     #      const quint32 *glyphIndexes, const QList<QFixedPoint>
     #      &glyphPositions)
-    glyphIndexes = (ctypes.c_uint * len(glyphIndexes))(*glyphIndexes)
+    glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_listed_ZN21QCanvasPainterPrivate14fillShapedTextEP11QFontEn'
         'ginePKjPK11QFixedPointi',
-        self._addressOf(fontEngine), ctypes.addressof(glyphIndexes),
+        self._addressOf(fontEngine), glyphIndexes[0],
         self._valueOf(glyphPositions),
     )
 

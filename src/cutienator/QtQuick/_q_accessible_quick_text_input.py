@@ -52,16 +52,9 @@ class QAccessibleQuickTextInput(QAccessibleQuickItem, QAccessibleEditableTextInt
   -----------
 
   Every function of Qt's QAccessibleQuickTextInput that has a ritual and that
-  Python can call so far, 6 names in all: 'removeSelection', 'setSelection',
-  'deleteText', 'insertText', 'replaceText', 'textInput'. It can be made from
-  Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleQuickTextInput::interface_cast(QAccessible::InterfaceType
-    a0)': gives 'void', which has no cute class yet.
+  Python can call so far, 7 names in all: 'removeSelection', 'setSelection',
+  'interface_cast', 'deleteText', 'insertText', 'replaceText', 'textInput'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -251,6 +244,40 @@ class QAccessibleQuickTextInput(QAccessibleQuickItem, QAccessibleEditableTextInt
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN25QAccessibleQuickTextInput15removeSelectionEi'
     self.uglySide.call(ritual, selectionIndex)
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, type: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleQuickTextInput::interface_cast(QAccessible::InterfaceType
+    a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequicktextinput.html#interface_cast
+
+    Parameters
+    ----------
+
+    type : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleQuickTextInput::interface_cast(QAccessible::
+    #      InterfaceType a0)
+    ritual = (
+        'ritual_ZN25QAccessibleQuickTextInput14interface_castEN11QAccessibl'
+        'e13InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QAccessibleQuickTextInput14interface_castEN11QAcc'
+          'essible13InterfaceTypeE')
+    return self.uglySide.call(ritual, type.value)
 
   @overload(int, int)
   def deleteText(self, startOffset: int, endOffset: int) -> None:

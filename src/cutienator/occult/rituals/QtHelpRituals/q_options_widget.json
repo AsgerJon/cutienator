@@ -6,6 +6,56 @@
   ],
   "sigils": {
     "ritual_ZNK14QOptionsWidget10metaObjectEv": ["address", "address"],
-    "ritual_ZN14QOptionsWidgetD1Ev": ["nothing", "address"]
+    "ritual_ZN14QOptionsWidgetD1Ev": ["nothing", "address"],
+    "ritual_ZN14QOptionsWidget5clearEv": ["nothing", "address"],
+    "ritual_ZN14QOptionsWidget10setOptionsERK5QListI7QStringES4_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZNK14QOptionsWidget12validOptionsEv": ["address", "address"],
+    "ritual_ZNK14QOptionsWidget15selectedOptionsEv": ["address", "address"],
+    "ritual_ZN14QOptionsWidget15setNoOptionTextERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN14QOptionsWidget20setInvalidOptionTextERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN14QOptionsWidget22optionSelectionChangedERK5QListI7QStringE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK14QOptionsWidget10optionTextERK7QStringb": [
+      "text", "address", "text", "bool"
+    ],
+    "ritual_ZN14QOptionsWidget10appendItemERK7QStringbb": [
+      "address", "address", "text", "bool", "bool"
+    ],
+    "ritual_ZN14QOptionsWidget15appendSeparatorEv": ["nothing", "address"],
+    "ritual_get_14QOptionsWidget12m_listWidget": ["address", "address"],
+    "ritual_set_14QOptionsWidget12m_listWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOptionsWidget14m_noOptionText": ["text", "address"],
+    "ritual_set_14QOptionsWidget14m_noOptionText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QOptionsWidget19m_invalidOptionText": ["text", "address"],
+    "ritual_set_14QOptionsWidget19m_invalidOptionText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QOptionsWidget14m_validOptions": ["address", "address"],
+    "ritual_set_14QOptionsWidget14m_validOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOptionsWidget16m_invalidOptions": ["address", "address"],
+    "ritual_set_14QOptionsWidget16m_invalidOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOptionsWidget17m_selectedOptions": ["address", "address"],
+    "ritual_set_14QOptionsWidget17m_selectedOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOptionsWidget14m_optionToItem": ["address", "address"],
+    "ritual_set_14QOptionsWidget14m_optionToItem": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -125,10 +125,17 @@ int ritual_ZNK16QMetaEnumBuilder5valueEi(
 
 //  std::optional<quint64> QMetaEnumBuilder::value64(int index) const
 extern "C" Q_DECL_EXPORT
-std::optional<quint64> *ritual_ZNK16QMetaEnumBuilder7value64Ei(
+unsigned long long *ritual_ZNK16QMetaEnumBuilder7value64Ei(
     const QMetaEnumBuilder *self,
     int index) {
-  return new std::optional<quint64>(self->value64(index));
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->value64(
+          index));
 }
 
 //  int QMetaEnumBuilder::addKey(const QByteArray &name, int value)

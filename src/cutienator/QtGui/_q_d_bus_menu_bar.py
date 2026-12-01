@@ -71,10 +71,9 @@ class QDBusMenuBar(QPlatformMenuBar):
   ------------------
 
   8 of the 18 functions Qt declares: 2 not a gap; 2 leans on 'QDBusMenuBar; 2
-  leans on 'QDBusPlatformMenu; 1 Qt's library has no name for it, and its
-  code in Qt's source does not compile apart from its file; 1 leans on
-  'vtable for QDBusMenuRegistrarInterface', which Qt's source does not mark
-  for use from outside Qt and has no code for that could be taken.
+  leans on 'QDBusPlatformMenu; 2 leans on 'vtable for
+  QDBusMenuRegistrarInterface', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -463,15 +462,15 @@ class QDBusMenuBar(QPlatformMenuBar):
   @staticmethod
   def unregisterMenuBar(*__, **_) -> Never:
     """
-    Qt's 'void QDBusMenuBar::unregisterMenuBar()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'REGISTRAR_SERVICE'.
+    Qt's 'void QDBusMenuBar::unregisterMenuBar()': leans on 'vtable for
+    QDBusMenuRegistrarInterface', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusMenuBar.unregisterMenuBar' has no cute function yet. Qt's "
-        "'void QDBusMenuBar::unregisterMenuBar()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'REGISTRAR_SERVICE'.")
+        "'void QDBusMenuBar::unregisterMenuBar()': leans on 'vtable for "
+        "QDBusMenuRegistrarInterface', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def updateMenuItem(*__, **_) -> Never:

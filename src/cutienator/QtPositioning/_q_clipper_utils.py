@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QDoubleVector2D
 else:
@@ -48,7 +49,9 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QClipperUtils that has a ritual and that Python can
   call so far, 6 names in all: 'clipperScaleFactor', 'pointInPolygon',
   'clearClipper', 'addSubjectPath', 'addClipPolygon', 'setPolygon'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QClipperUtils that Python can read are attributes, 1 in all: 'd_ptr'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +61,9 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QList<QDoubleVector2D>> QClipperUtils::execute(Operation op,
     PolyFillType subjFillType, PolyFillType clipFillType)': gives a type
     Python has no way to take yet.
-  - Qt's 'reads the data member QClipperUtilsPrivate * QClipperUtils::d_ptr':
-    gives 'QClipperUtilsPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QClipperUtilsPrivate *
+    QClipperUtils::d_ptr': a data member of a type Python has no way to hand
+    over yet.
 
   What to expect
   --------------
@@ -189,12 +193,26 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QClipperUtils, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QClipperUtilsPrivate * QClipperUtils::d_ptr'.
+    """
+    #  reads the data member QClipperUtilsPrivate * QClipperUtils::d_ptr
+    return self.uglySide.call('ritual_get_13QClipperUtils5d_ptr')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

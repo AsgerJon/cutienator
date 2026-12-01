@@ -53,11 +53,11 @@ class QScrollBar(QAbstractSlider):
   -----------
 
   Every function of Qt's QScrollBar that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'sizeHint', 'event',
+  call so far, 15 names in all: 'metaObject', 'tr', 'sizeHint', 'event',
   'createStandardContextMenu', 'wheelEvent', 'paintEvent', 'mousePressEvent',
-  'mouseReleaseEvent', 'mouseMoveEvent', 'hideEvent', 'contextMenuEvent',
-  'initStyleOption', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'mouseReleaseEvent', 'mouseMoveEvent', 'hideEvent', 'sliderChange',
+  'contextMenuEvent', 'initStyleOption', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QScrollBar(QAbstractSlider):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QScrollBar::~QScrollBar()': the destructor: Python never removes a
     C++ QScrollBar.
-  - Qt's 'void QScrollBar::sliderChange(SliderChange change)': names the enum
-    'QAbstractSlider::SliderChange', whose class cannot be named here.
   - Qt's 'const QScrollBarPrivate *QScrollBar::d_func() const': takes in
     Python what 'QScrollBarPrivate *QScrollBar::d_func()' takes.
 
@@ -481,6 +479,29 @@ class QScrollBar(QAbstractSlider):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QScrollBar9hideEventEP10QHideEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
+
+  @overload(QAbstractSlider.SliderChange)
+  def sliderChange(self, change: QAbstractSlider.SliderChange) -> None:
+    """
+    Calls Qt's 'void QScrollBar::sliderChange(SliderChange change)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscrollbar.html#sliderChange
+
+    Parameters
+    ----------
+
+    change : QAbstractSlider.SliderChange
+      Passed on as its number.
+    """
+    #  void QScrollBar::sliderChange(SliderChange change)
+    ritual = (
+        'ritual_ZN10QScrollBar12sliderChangeEN15QAbstractSlider12SliderChan'
+        'geE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QScrollBar12sliderChangeEN15QAbstractSlider12Slid'
+          'erChangeE')
+    self.uglySide.call(ritual, change.value)
 
   @overload(QContextMenuEvent)
   @overload(NoneType)

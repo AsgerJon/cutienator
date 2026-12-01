@@ -20,7 +20,8 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QQuickItemPrivate, QQuickPathView
 
@@ -61,35 +62,33 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickPathViewPrivate that has a ritual and that
-  Python can call so far, 21 names in all: 'q_func', 'init',
+  Python can call so far, 22 names in all: 'q_func', 'init',
   'itemGeometryChanged', 'itemDestroyed', 'scheduleLayout', 'getItem',
   'attached', 'updateMappedRange', 'positionOfIndex', 'isInBound',
   'createHighlight', 'isValid', 'handleMousePressEvent', 'calcCurrentIndex',
-  'fixOffset', 'setOffset', 'setAdjustedOffset', 'snapToIndex', 'pointNear',
-  'computeCurrentTime', 'setDragging'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QQuickPathViewPrivate that Python can read are attributes,
-  51 in all: 'path', 'currentIndex', 'currentItemOffset', 'startPc',
-  'startPoint', 'startPos', 'offset', 'offsetAdj', 'mappedRange',
-  'mappedCache', 'stealMouse', 'ownModel', 'interactive',
-  'haveHighlightRange', 'autoHighlight', 'highlightUp', 'layoutScheduled',
-  'moving', 'flicking', 'dragging', 'inRequest', 'delegateValidated',
-  'inRefill', 'timer', 'lastPosTime', 'lastPos', 'dragMargin',
-  'deceleration', 'maximumFlickVelocity', 'flickDuration', 'pathItems',
-  'requestedIndex', 'cacheSize', 'requestedCacheSize', 'requestedZ', 'items',
-  'itemCache', 'modelVariant', 'moveReason', 'movementDirection',
-  'moveDirection', 'attType', 'highlightComponent', 'highlightItem',
-  'highlightPosition', 'highlightRangeStart', 'highlightRangeEnd',
-  'highlightRangeMode', 'highlightMoveDuration', 'modelCount', 'snapMode';
-  see the section 'NAMESPACE'.
+  'fixOffsetCallback', 'fixOffset', 'setOffset', 'setAdjustedOffset',
+  'snapToIndex', 'pointNear', 'computeCurrentTime', 'setDragging'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QQuickPathViewPrivate that Python
+  can read are attributes, 51 in all: 'path', 'currentIndex',
+  'currentItemOffset', 'startPc', 'startPoint', 'startPos', 'offset',
+  'offsetAdj', 'mappedRange', 'mappedCache', 'stealMouse', 'ownModel',
+  'interactive', 'haveHighlightRange', 'autoHighlight', 'highlightUp',
+  'layoutScheduled', 'moving', 'flicking', 'dragging', 'inRequest',
+  'delegateValidated', 'inRefill', 'timer', 'lastPosTime', 'lastPos',
+  'dragMargin', 'deceleration', 'maximumFlickVelocity', 'flickDuration',
+  'pathItems', 'requestedIndex', 'cacheSize', 'requestedCacheSize',
+  'requestedZ', 'items', 'itemCache', 'modelVariant', 'moveReason',
+  'movementDirection', 'moveDirection', 'attType', 'highlightComponent',
+  'highlightItem', 'highlightPosition', 'highlightRangeStart',
+  'highlightRangeEnd', 'highlightRangeMode', 'highlightMoveDuration',
+  'modelCount', 'snapMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickPathView *QQuickPathViewPrivate::q_func() const': takes
     in Python what 'QQuickPathView *QQuickPathViewPrivate::q_func()' takes.
-  - Qt's 'void QQuickPathViewPrivate::fixOffsetCallback(void *a0)': names
-    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -111,11 +110,11 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   - Python never removes the C++ QQuickPathViewPrivate.
   - Each name of Qt's QQuickPathViewPrivate that has no cute function yet,
     '__init__', 'addVelocitySample', 'attachedType', 'calcVelocity', 'clear',
-    'createCurrentItem', 'fixOffsetCallback', 'handleMouseMoveEvent',
-    'handleMouseReleaseEvent', 'regenerate', 'releaseCurrentItem',
-    'releaseItem', 'setHighlightPosition', 'updateCurrent',
-    'updateHighlight', 'updateItem', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createCurrentItem', 'handleMouseMoveEvent', 'handleMouseReleaseEvent',
+    'regenerate', 'releaseCurrentItem', 'releaseItem',
+    'setHighlightPosition', 'updateCurrent', 'updateHighlight', 'updateItem',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQuickPathViewPrivate, each a class in here
@@ -134,6 +133,31 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object)
+  def fixOffsetCallback(d: object) -> None:
+    """
+    Calls Qt's 'void QQuickPathViewPrivate::fixOffsetCallback(void *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpathviewprivate.html#fixOffsetCallback
+
+    Parameters
+    ----------
+
+    d : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickPathViewPrivate::fixOffsetCallback(void *a0)
+    d = CuteMixin._memoryOf(d, None, True)
+    Rituals.call(
+        'ritual_ZN21QQuickPathViewPrivate17fixOffsetCallbackEPv', d[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2067,17 +2091,6 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
         "on 'QQuickPathViewAttached::pathChanged()', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def fixOffsetCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickPathViewPrivate::fixOffsetCallback(void *a0)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPathViewPrivate.fixOffsetCallback' has no cute function "
-        "yet. Qt's 'void QQuickPathViewPrivate::fixOffsetCallback(void "
-        "*a0)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def handleMouseMoveEvent(*__, **_) -> Never:

@@ -20,12 +20,23 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QRhiBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QRhiImplementation
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiImplementation = WAIT['QRhiImplementation']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGles2Buffer(QRhiBuffer):
@@ -40,27 +51,19 @@ class QGles2Buffer(QRhiBuffer):
   -----------
 
   Every function of Qt's QGles2Buffer that has a ritual and that Python can
-  call so far, 4 names in all: 'destroy', 'create', 'nativeBuffer',
-  'endFullDynamicBufferUpdateForCurrentFrame'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QGles2Buffer that Python can read are attributes, 5 in all:
-  'nonZeroSize', 'buffer', 'targetForDataOps', 'data', 'usageState'; see the
-  section 'NAMESPACE'.
+  call so far, 6 names in all: 'destroy', 'create', 'nativeBuffer',
+  'beginFullDynamicBufferUpdateForCurrentFrame',
+  'endFullDynamicBufferUpdateForCurrentFrame',
+  'fullDynamicBufferUpdateForCurrentFrame'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QGles2Buffer that Python can
+  read are attributes, 5 in all: 'nonZeroSize', 'buffer', 'targetForDataOps',
+  'data', 'usageState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGles2Buffer::~QGles2Buffer()': the destructor: Python never
     removes a C++ QGles2Buffer.
-  - Qt's 'char *QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame()':
-    gives 'char', which has no cute class yet.
-  - Qt's 'void QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(const
-    void *data, quint32 size)': names 'void', which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 leans on 'QRhiGles2.
 
   What to expect
   --------------
@@ -73,9 +76,6 @@ class QGles2Buffer(QRhiBuffer):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGles2Buffer.
-  - Each name of Qt's QGles2Buffer that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QGles2Buffer, each a class in here as in C++,
@@ -419,21 +419,45 @@ class QGles2Buffer(QRhiBuffer):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QRhiImplementation, QRhiBuffer.Type, QRhiBuffer.UsageFlags, int)
+  @overload(NoneType, QRhiBuffer.Type, QRhiBuffer.UsageFlags, int)
+  def __init__(
+      self,
+      rhi: Optional[QRhiImplementation],
+      type: QRhiBuffer.Type,
+      usage: QRhiBuffer.UsageFlags,
+      size: int,
+  ) -> None:
     """
-    Qt's 'QGles2Buffer::QGles2Buffer(QRhiImplementation *rhi, Type type,
-    UsageFlags usage, quint32 size)': leans on
-    'QRhiGles2::ensureContext(QSurface*) const', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QGles2Buffer::QGles2Buffer(QRhiImplementation *rhi, Type type,
+    UsageFlags usage, quint32 size)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgles2buffer.html#QGles2Buffer
+
+    Parameters
+    ----------
+
+    rhi : Optional[QRhiImplementation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QRhiBuffer.Type
+      Passed on as its number.
+
+    usage : QRhiBuffer.UsageFlags
+      Passed on as its number.
+
+    size : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QGles2Buffer.__init__' has no cute function yet. Qt's "
-        "'QGles2Buffer::QGles2Buffer(QRhiImplementation *rhi, Type type, "
-        "UsageFlags usage, quint32 size)': leans on "
-        "'QRhiGles2::ensureContext(QSurface*) const', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+    #  QGles2Buffer::QGles2Buffer(QRhiImplementation *rhi, Type type,
+    #      UsageFlags usage, quint32 size)
+    self._noteCreation(QGles2Buffer, lambda: Rituals.call(
+        'ritual_ZN12QGles2BufferC1EP18QRhiImplementationN10QRhiBuffer4TypeE'
+        '6QFlagsINS2_9UsageFlagEEj',
+        self._addressOf(rhi), type.value, usage.value, size,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,7 +498,10 @@ class QGles2Buffer(QRhiBuffer):
     Qt's own words: https://doc.qt.io/qt-6/qgles2buffer.html#create
     """
     #  bool QGles2Buffer::create()
-    return self.uglySide.call('ritual_ZN12QGles2Buffer6createEv')
+    ritual = 'ritual_ZN12QGles2Buffer6createEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QGles2Buffer6createEv'
+    return self.uglySide.call(ritual)
 
   def nativeBuffer(self) -> QRhiBuffer.NativeBuffer:
     """
@@ -496,6 +523,31 @@ class QGles2Buffer(QRhiBuffer):
     address = self.uglySide.call(ritual)
     return QRhiBuffer.NativeBuffer._cuteOwning(address)
 
+  def beginFullDynamicBufferUpdateForCurrentFrame(self) -> Optional[int]:
+    """
+    Calls Qt's 'char
+    *QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2buffer.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame()
+    ritual = (
+        'ritual_ZN12QGles2Buffer43beginFullDynamicBufferUpdateForCurrentFra'
+        'meEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QGles2Buffer43beginFullDynamicBufferUpdateForCurr'
+          'entFrameEv')
+    return self.uglySide.call(ritual)
+
   def endFullDynamicBufferUpdateForCurrentFrame(self) -> None:
     """
     Calls Qt's 'void
@@ -513,3 +565,41 @@ class QGles2Buffer(QRhiBuffer):
           'ritual_own_ZN12QGles2Buffer41endFullDynamicBufferUpdateForCurren'
           'tFrameEv')
     self.uglySide.call(ritual)
+
+  @overload(object, int)
+  def fullDynamicBufferUpdateForCurrentFrame(
+      self,
+      data: object,
+      size: int,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(const void *data,
+    quint32 size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2buffer.html
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    size : int
+      Passed on as it is.
+    """
+    #  void QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(const void
+    #      *data, quint32 size)
+    data = self._memoryOf(data, None, False)
+    ritual = (
+        'ritual_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPK'
+        'vj')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFr'
+          'ameEPKvj')
+    self.uglySide.call(ritual, data[0], size)

@@ -149,6 +149,13 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DDirectionalLight'
+  #  The signals Qt declares in QQuick3DDirectionalLight, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'csmSplit1Changed', 'csmSplit2Changed', 'csmSplit3Changed',
+      'csmNumSplitsChanged', 'csmBlendRatioChanged',
+      'lockShadowmapTexelsChanged',
+  )
 
   #  A C++ QQuick3DDirectionalLight Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

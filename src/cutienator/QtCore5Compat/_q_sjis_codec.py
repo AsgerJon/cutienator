@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextCodec
@@ -25,7 +26,12 @@ from . import QTextCodec
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QChar
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,20 +50,15 @@ class QSjisCodec(QTextCodec):
   -----------
 
   Every function of Qt's QSjisCodec that has a ritual and that Python can
-  call so far, 6 names in all: '_name', '_aliases', '_mibEnum', 'name',
-  'aliases', 'mibEnum'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QSjisCodec that Python can read are attributes, 1
-  in all: 'conv'; see the section 'NAMESPACE'.
+  call so far, 8 names in all: '_name', '_aliases', '_mibEnum', 'name',
+  'aliases', 'mibEnum', 'convertToUnicode', 'convertFromUnicode'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSjisCodec that Python can read are attributes, 1 in all: 'conv'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QString QSjisCodec::convertToUnicode(const char *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
-  - Qt's 'QByteArray QSjisCodec::convertFromUnicode(const QChar *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
   - Qt's 'QSjisCodec::~QSjisCodec()': the destructor: Python never removes a
     C++ QSjisCodec.
 
@@ -212,6 +213,91 @@ class QSjisCodec(QTextCodec):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QSjisCodec7mibEnumEv'
     return self.uglySide.call(ritual)
+
+  @overload(bytes, int)
+  @overload(bytes, NoneType)
+  def convertToUnicode(self, chars: bytes, state: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QSjisCodec::convertToUnicode(const char *a0, int a1,
+    ConverterState *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsjiscodec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QSjisCodec::convertToUnicode(const char *a0, int a1,
+    #      ConverterState *a2) const
+    return self.uglySide.call(
+        'ritual_ZNK10QSjisCodec16convertToUnicodeEPKciPN20QStringConverterB'
+        'ase5StateE',
+        chars, len(chars), state,
+    )
+
+  @overload(QChar, int, int)
+  @overload(QChar, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def convertFromUnicode(
+      self,
+      uc: Optional[QChar],
+      len: int,
+      state: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSjisCodec::convertFromUnicode(const QChar *a0,
+    int a1, ConverterState *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsjiscodec.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSjisCodec::convertFromUnicode(const QChar *a0, int a1,
+    #      ConverterState *a2) const
+    ritual = (
+        'ritual_ZNK10QSjisCodec18convertFromUnicodeEPK5QChariPN20QStringCon'
+        'verterBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK10QSjisCodec18convertFromUnicodeEPK5QChariPN20QStr'
+          'ingConverterBase5StateE')
+    address = self.uglySide.call(ritual, self._addressOf(uc), len, state)
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

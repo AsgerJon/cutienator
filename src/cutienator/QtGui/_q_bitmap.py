@@ -124,11 +124,11 @@ class QBitmap(QPixmap):
     return QBitmap._cuteOwning(address)
 
   @staticmethod
-  @overload(QSize, list)
-  @overload(QSize, list, QImage.Format)
+  @overload(QSize, object)
+  @overload(QSize, object, QImage.Format)
   def fromData(
       size: QSize,
-      bits: list,
+      bits: object,
       monoFormat: QImage.Format = QImage.Format.Format_MonoLSB,
   ) -> QBitmap:
     """
@@ -143,9 +143,12 @@ class QBitmap(QPixmap):
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
 
-    bits : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    bits : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     monoFormat : QImage.Format
       Passed on as its number. May be left out, as in Qt: it is then
@@ -159,10 +162,10 @@ class QBitmap(QPixmap):
     """
     #  QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
     #      QImage::Format monoFormat)
-    bits = (ctypes.c_ubyte * len(bits))(*bits)
+    bits = CuteMixin._memoryOf(bits, ctypes.c_ubyte, False)
     address = Rituals.call(
         'ritual_ZN7QBitmap8fromDataERK5QSizePKhN6QImage6FormatE',
-        CuteMixin._valueOf(size), ctypes.addressof(bits), monoFormat.value,
+        CuteMixin._valueOf(size), bits[0], monoFormat.value,
     )
     return QBitmap._cuteOwning(address)
 

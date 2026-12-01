@@ -53,8 +53,9 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
   Every function of Qt's QGStreamerVideoSourcePrivate that has a ritual and
   that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGStreamerVideoSourcePrivate that Python can read are attributes, 2 in all:
-  'gstBinDescription', 'captureSession'; see the section 'NAMESPACE'.
+  QGStreamerVideoSourcePrivate that Python can read are attributes, 3 in all:
+  'gstBinDescription', 'platformCamera', 'captureSession'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,9 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
     QGStreamerVideoSourcePrivate::createPlatformCamera(QGStreamerVideoSource
     *source, GstElementOrDescription elementOrDesc, bool active)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'reads the data member QPlatformCamera *
-    QGStreamerVideoSourcePrivate::platformCamera': gives 'QPlatformCamera',
-    which has no cute class yet.
+  - Qt's 'writes the data member QPlatformCamera *
+    QGStreamerVideoSourcePrivate::platformCamera': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -145,6 +146,7 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   gstBinDescription = Field()
+  platformCamera = Field()
   captureSession = Field()
 
   #  Virtual Variables
@@ -163,6 +165,18 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
     #      QGStreamerVideoSourcePrivate::gstBinDescription
     return self.uglySide.call(
         'ritual_get_28QGStreamerVideoSourcePrivate17gstBinDescription',
+    )
+
+  @platformCamera.GET
+  def _getPlatformCamera(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPlatformCamera *
+    QGStreamerVideoSourcePrivate::platformCamera'.
+    """
+    #  reads the data member QPlatformCamera *
+    #      QGStreamerVideoSourcePrivate::platformCamera
+    return self.uglySide.call(
+        'ritual_get_28QGStreamerVideoSourcePrivate14platformCamera',
     )
 
   @captureSession.GET

@@ -52,9 +52,9 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
   'writeFrameJobLogStats', 'updateTracing', 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   Qt3DCore::QSystemInformationServicePrivate that Python can read are
-  attributes, 6 in all: 'm_aspectEngine', 'm_traceEnabled',
-  'm_graphicsTraceEnabled', 'm_jobsStatTimer', 'm_frameId',
-  'm_commandDebugger'; see the section 'NAMESPACE'.
+  attributes, 7 in all: 'm_aspectEngine', 'm_traceEnabled',
+  'm_graphicsTraceEnabled', 'm_jobsStatTimer', 'm_submissionStorage',
+  'm_frameId', 'm_commandDebugger'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +66,9 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     *Qt3DCore::QSystemInformationServicePrivate::q_func() const': takes in
     Python what 'QSystemInformationService
     *Qt3DCore::QSystemInformationServicePrivate::q_func()' takes.
-  - Qt's 'reads the data member QList<JobRunStats> *
-    Qt3DCore::QSystemInformationServicePrivate::m_submissionStorage': gives
-    'QList<Qt3DCore::QSystemInformationServicePrivate::JobRunStats>', which
-    has no cute class yet.
+  - Qt's 'writes the data member QList<JobRunStats> *
+    Qt3DCore::QSystemInformationServicePrivate::m_submissionStorage': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -471,6 +470,7 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
   m_traceEnabled = Field()
   m_graphicsTraceEnabled = Field()
   m_jobsStatTimer = Field()
+  m_submissionStorage = Field()
   m_frameId = Field()
   m_commandDebugger = Field()
 
@@ -537,6 +537,20 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     )
     from ..QtCore import QElapsedTimer
     return QElapsedTimer._cuteInside(address, self)
+
+  @m_submissionStorage.GET
+  def _getM_submissionStorage(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DCore::QSystemInformationServicePrivate::JobRunStats> *
+    Qt3DCore::QSystemInformationServicePrivate::m_submissionStorage'.
+    """
+    #  reads the data member QList<JobRunStats> *
+    #      Qt3DCore::QSystemInformationServicePrivate::m_submissionStorage
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate19m_submissi'
+        'onStorage',
+    )
 
   @m_frameId.GET
   def _getM_frameId(self) -> int:

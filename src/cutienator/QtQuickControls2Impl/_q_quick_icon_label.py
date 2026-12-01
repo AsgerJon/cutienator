@@ -169,6 +169,9 @@ class QQuickIconLabel(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickIconLabel'
+  #  The signals Qt declares in QQuickIconLabel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('defaultIconColorChanged',)
 
   #  A C++ QQuickIconLabel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

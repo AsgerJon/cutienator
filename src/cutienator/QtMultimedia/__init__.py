@@ -116,12 +116,14 @@ __all__ = (
     'QWindowCapturePrivate',
     'QGStreamerVideoSourcePrivate',
     'QMediaPlayerPrivate',
+    'QPlatformImageCapture',
     'QPlatformMediaIntegration',
     'QPlatformMediaRecorder',
-    'QPlatformMediaCaptureSession',
     'QPlatformVideoSource',
+    'QPlatformCamera',
     'QPlatformSurfaceCapture',
     'QPlatformVideoFrameInput',
+    'QPlatformMediaCaptureSession',
     'QPlatformVideoDevices',
     'QSurfaceCaptureGrabber',
     'QAudio',
@@ -237,12 +239,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_window_capture_private import QWindowCapturePrivate
   from ._q_g_streamer_video_source_private import QGStreamerVideoSourcePrivate
   from ._q_media_player_private import QMediaPlayerPrivate
+  from ._q_platform_image_capture import QPlatformImageCapture
   from ._q_platform_media_integration import QPlatformMediaIntegration
   from ._q_platform_media_recorder import QPlatformMediaRecorder
-  from ._q_platform_media_capture_session import QPlatformMediaCaptureSession
   from ._q_platform_video_source import QPlatformVideoSource
+  from ._q_platform_camera import QPlatformCamera
   from ._q_platform_surface_capture import QPlatformSurfaceCapture
   from ._q_platform_video_frame_input import QPlatformVideoFrameInput
+  from ._q_platform_media_capture_session import QPlatformMediaCaptureSession
   from ._q_platform_video_devices import QPlatformVideoDevices
   from ._q_surface_capture_grabber import QSurfaceCaptureGrabber
   from . import QAudio
@@ -357,12 +361,14 @@ else:
       'QWindowCapturePrivate': '_q_window_capture_private',
       'QGStreamerVideoSourcePrivate': '_q_g_streamer_video_source_private',
       'QMediaPlayerPrivate': '_q_media_player_private',
+      'QPlatformImageCapture': '_q_platform_image_capture',
       'QPlatformMediaIntegration': '_q_platform_media_integration',
       'QPlatformMediaRecorder': '_q_platform_media_recorder',
-      'QPlatformMediaCaptureSession': '_q_platform_media_capture_session',
       'QPlatformVideoSource': '_q_platform_video_source',
+      'QPlatformCamera': '_q_platform_camera',
       'QPlatformSurfaceCapture': '_q_platform_surface_capture',
       'QPlatformVideoFrameInput': '_q_platform_video_frame_input',
+      'QPlatformMediaCaptureSession': '_q_platform_media_capture_session',
       'QPlatformVideoDevices': '_q_platform_video_devices',
       'QSurfaceCaptureGrabber': '_q_surface_capture_grabber',
   }

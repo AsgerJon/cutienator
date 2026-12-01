@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtQuick import QQuickItem
-from . import QQuickItemDelegate
+from . import QQuickAbstractButton, QQuickItemDelegate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,11 +50,11 @@ class QQuickSwitchDelegate(QQuickItemDelegate):
   -----------
 
   Every function of Qt's QQuickSwitchDelegate that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'position',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'position',
   'setPosition', 'visualPosition', 'positionChanged',
   'visualPositionChanged', 'mouseMoveEvent', 'touchEvent', 'defaultFont',
-  'mirrorChange', 'nextCheckState'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'mirrorChange', 'nextCheckState', 'buttonChange', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +63,9 @@ class QQuickSwitchDelegate(QQuickItemDelegate):
     Qt's own inner workings.
   - Qt's 'int QQuickSwitchDelegate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickSwitchDelegate::buttonChange(ButtonChange change)':
-    names the enum 'QQuickAbstractButton::ButtonChange', whose class cannot
-    be named here.
-  - Qt's 'QQuickSwitchDelegatePrivate *QQuickSwitchDelegate::d_func()': gives
-    'QQuickSwitchDelegatePrivate', which has no cute class yet.
   - Qt's 'const QQuickSwitchDelegatePrivate *QQuickSwitchDelegate::d_func()
-    const': gives 'QQuickSwitchDelegatePrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickSwitchDelegatePrivate
+    *QQuickSwitchDelegate::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -146,6 +142,9 @@ class QQuickSwitchDelegate(QQuickItemDelegate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSwitchDelegate'
+  #  The signals Qt declares in QQuickSwitchDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('positionChanged', 'visualPositionChanged')
 
   #  Fallback Variables
 
@@ -397,3 +396,44 @@ class QQuickSwitchDelegate(QQuickItemDelegate):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QQuickSwitchDelegate14nextCheckStateEv'
     self.uglySide.call(ritual)
+
+  @overload(QQuickAbstractButton.ButtonChange)
+  def buttonChange(self, change: QQuickAbstractButton.ButtonChange) -> None:
+    """
+    Calls Qt's 'void QQuickSwitchDelegate::buttonChange(ButtonChange
+    change)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickswitchdelegate.html#buttonChange
+
+    Parameters
+    ----------
+
+    change : QQuickAbstractButton.ButtonChange
+      Passed on as its number.
+    """
+    #  void QQuickSwitchDelegate::buttonChange(ButtonChange change)
+    ritual = (
+        'ritual_ZN20QQuickSwitchDelegate12buttonChangeEN20QQuickAbstractBut'
+        'ton12ButtonChangeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQuickSwitchDelegate12buttonChangeEN20QQuickAbstr'
+          'actButton12ButtonChangeE')
+    self.uglySide.call(ritual, change.value)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSwitchDelegatePrivate *QQuickSwitchDelegate::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickswitchdelegate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSwitchDelegatePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickSwitchDelegatePrivate *QQuickSwitchDelegate::d_func()
+    return self.uglySide.call('ritual_ZN20QQuickSwitchDelegate6d_funcEv')

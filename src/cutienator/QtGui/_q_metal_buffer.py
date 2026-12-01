@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QMetalBuffer(QRhiBuffer):
@@ -35,19 +35,18 @@ class QMetalBuffer(QRhiBuffer):
   -----------
 
   Every function of Qt's QMetalBuffer that has a ritual and that Python can
-  call so far, 4 names in all: 'destroy', 'create', 'nativeBuffer',
+  call so far, 5 names in all: 'destroy', 'create', 'nativeBuffer',
+  'beginFullDynamicBufferUpdateForCurrentFrame',
   'endFullDynamicBufferUpdateForCurrentFrame'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QMetalBuffer that Python can read are attributes, 2 in all:
-  'generation', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
+  members of Qt's QMetalBuffer that Python can read are attributes, 3 in all:
+  'd', 'generation', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char *QMetalBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
-    gives 'char', which has no cute class yet.
-  - Qt's 'reads the data member QMetalBufferData * QMetalBuffer::d': gives
-    'QMetalBufferData', which has no cute class yet.
+  - Qt's 'writes the data member QMetalBufferData * QMetalBuffer::d': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -98,6 +97,7 @@ class QMetalBuffer(QRhiBuffer):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  d = Field()
   generation = Field()
   lastActiveFrameSlot = Field()
 
@@ -106,6 +106,14 @@ class QMetalBuffer(QRhiBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalBufferData * QMetalBuffer::d'.
+    """
+    #  reads the data member QMetalBufferData * QMetalBuffer::d
+    return self.uglySide.call('ritual_get_12QMetalBuffer1d')
 
   @generation.GET
   def _getGeneration(self) -> int:
@@ -241,6 +249,27 @@ class QMetalBuffer(QRhiBuffer):
     #  QRhiBuffer::NativeBuffer QMetalBuffer::nativeBuffer()
     address = self.uglySide.call('ritual_ZN12QMetalBuffer12nativeBufferEv')
     return QRhiBuffer.NativeBuffer._cuteOwning(address)
+
+  def beginFullDynamicBufferUpdateForCurrentFrame(self) -> Optional[int]:
+    """
+    Calls Qt's 'char
+    *QMetalBuffer::beginFullDynamicBufferUpdateForCurrentFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetalbuffer.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QMetalBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
+    return self.uglySide.call(
+        'ritual_ZN12QMetalBuffer43beginFullDynamicBufferUpdateForCurrentFra'
+        'meEv',
+    )
 
   def endFullDynamicBufferUpdateForCurrentFrame(self) -> None:
     """

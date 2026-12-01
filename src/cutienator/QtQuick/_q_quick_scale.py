@@ -50,11 +50,11 @@ class QQuickScale(QQuickTransform):
   -----------
 
   Every function of Qt's QQuickScale that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'origin', 'setOrigin',
+  call so far, 17 names in all: 'metaObject', 'tr', 'origin', 'setOrigin',
   'xScale', 'setXScale', 'yScale', 'setYScale', 'zScale', 'setZScale',
   'applyTo', 'originChanged', 'xScaleChanged', 'yScaleChanged',
-  'zScaleChanged', 'scaleChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'zScaleChanged', 'scaleChanged', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,8 @@ class QQuickScale(QQuickTransform):
     inner workings.
   - Qt's 'int QQuickScale::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickScalePrivate *QQuickScale::d_func()': gives
-    'QQuickScalePrivate', which has no cute class yet.
-  - Qt's 'const QQuickScalePrivate *QQuickScale::d_func() const': gives
-    'QQuickScalePrivate', which has no cute class yet.
+  - Qt's 'const QQuickScalePrivate *QQuickScale::d_func() const': takes in
+    Python what 'QQuickScalePrivate *QQuickScale::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -143,6 +141,12 @@ class QQuickScale(QQuickTransform):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScale'
+  #  The signals Qt declares in QQuickScale, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'originChanged', 'xScaleChanged', 'yScaleChanged', 'zScaleChanged',
+      'scaleChanged',
+  )
 
   #  What C++ makes a QQuickScale of, unasked, where a QQuickScale is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -416,3 +420,19 @@ class QQuickScale(QQuickTransform):
     """
     #  void QQuickScale::scaleChanged()
     self.uglySide.call('ritual_ZN11QQuickScale12scaleChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickScalePrivate *QQuickScale::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickscale.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickScalePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickScalePrivate *QQuickScale::d_func()
+    return self.uglySide.call('ritual_ZN11QQuickScale6d_funcEv')

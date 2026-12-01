@@ -14,24 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
-from ..QtCore import QObject
+from ..cute import CuteNum, WAIT
+from ..occult import Rituals
+from ..QtCore import QEvent, QObject
 from ..QtQml import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QEvent, QMetaObject
+  from ..QtCore import QMetaObject
   from ..QtQml import QJSValue, QQmlV4Function
+  from . import QQmlListModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QEvent = WAIT['QEvent']
   QQmlV4Function = WAIT['QQmlV4Function']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -96,6 +99,247 @@ class QQmlListModelWorkerAgent(QObject):
     'NotImplementedError', and its docstring says why.
   """
 
+  #  The enums Qt writes inside QQmlListModelWorkerAgent, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlListModelWorkerAgent::QmlIsAnonymous' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  #  The classes Qt writes inside QQmlListModelWorkerAgent, each a class in
+  #  here as in C++.
+
+  class Sync(QEvent):
+    """
+    The cute side of Qt's QQmlListModelWorkerAgent::Sync: a plain Python
+    object standing in front of one C++ QQmlListModelWorkerAgent::Sync.
+
+    It is built on the cute 'QEvent', as Qt's QQmlListModelWorkerAgent::Sync
+    is built on Qt's QEvent, and has everything that class has.
+
+    C++ hands a QQmlListModelWorkerAgent::Sync around as a copy, so every C++
+    QQmlListModelWorkerAgent::Sync behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlListModelWorkerAgent::Sync yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlListModelWorkerAgent::Sync that Python can read are attributes, 1 in
+    all: 'list'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlListModelWorkerAgent::Sync::~Sync()': the destructor: Python
+      removes its C++ QQmlListModelWorkerAgent::Sync by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlListModelWorkerAgent::Sync is created at the first use, not
+      by 'QQmlListModelWorkerAgent::Sync(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlListModelWorkerAgent::Sync back gives a copy
+      the ritual made for Python, in a new cute
+      QQmlListModelWorkerAgent::Sync.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QQmlListModel = WAIT['QQmlListModel']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlListModelWorkerAgent::Sync'
+
+    #  What C++ makes a QQmlListModelWorkerAgent::Sync of, unasked, where a
+    #  QQmlListModelWorkerAgent::Sync is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQmlListModelWorkerAgent::Sync is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QQmlListModel',)
+
+    #  A C++ QQmlListModelWorkerAgent::Sync Python makes is of a C++ class of
+    #  ours, in which Python can take functions over. This ritual hands one
+    #  over; see 'CuteMixin._takeOver'.
+    __take_ritual__ = 'ritual_take_QQmlListModelWorkerAgent_Sync'
+
+    #  Qt's '~QQmlListModelWorkerAgent::Sync()'. Naming it makes this a value
+    #  class: Python owns every C++ QQmlListModelWorkerAgent::Sync behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN24QQmlListModelWorkerAgent4SyncD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlListModelWorkerAgent::Sync, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    list = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @list.GET
+    def _getList(self) -> Optional[QQmlListModel]:
+      """
+      Reads Qt's data member 'QQmlListModel *
+      QQmlListModelWorkerAgent::Sync::list'.
+      """
+      #  reads the data member QQmlListModel *
+      #      QQmlListModelWorkerAgent::Sync::list
+      address = self.uglySide.call(
+          'ritual_get_24QQmlListModelWorkerAgent4Sync4list',
+      )
+      from . import QQmlListModel
+      return QQmlListModel._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @list.SET
+    def _setList(self, value: QQmlListModel) -> None:
+      """
+      Writes Qt's data member 'QQmlListModel *
+      QQmlListModelWorkerAgent::Sync::list'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQmlListModel
+      if not isinstance(value, (QQmlListModel, NoneType)):
+        raise TypeException('list', value, QQmlListModel, NoneType)
+      #  writes the data member QQmlListModel *
+      #      QQmlListModelWorkerAgent::Sync::list
+      self.uglySide.call(
+          'ritual_set_24QQmlListModelWorkerAgent4Sync4list',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Sync:
+      """
+      Gives a new QQmlListModelWorkerAgent::Sync made by Qt's copy
+      constructor: a C++ QQmlListModelWorkerAgent::Sync of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlListModelWorkerAgent.Sync(self)
+
+    def __deepcopy__(self, memo: dict) -> Sync:
+      """As '__copy__': C++ copies a QQmlListModelWorkerAgent::Sync whole."""
+      return QQmlListModelWorkerAgent.Sync(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QQmlListModel)
+    @overload(NoneType)
+    def __init__(self, l: Optional[QQmlListModel]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListModelWorkerAgent::Sync::Sync(QQmlListModel *l)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistmodelworkeragent-sync.html#Sync
+
+      Parameters
+      ----------
+
+      l : Optional[QQmlListModel]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QQmlListModelWorkerAgent::Sync::Sync(QQmlListModel *l)
+      self._noteCreation(QQmlListModelWorkerAgent.Sync, lambda: Rituals.call(
+          'ritual_ZN24QQmlListModelWorkerAgent4SyncC1EP13QQmlListModel',
+          self._addressOf(l),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlListModelWorkerAgent.Sync) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListModelWorkerAgent::Sync::Sync(const
+      QQmlListModelWorkerAgent::Sync &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistmodelworkeragent-sync.html#Sync
+
+      Parameters
+      ----------
+
+      other : QQmlListModelWorkerAgent.Sync
+        Passed on as a value: Qt reads the C++
+        QQmlListModelWorkerAgent::Sync, which stays Python's own.
+      """
+      #  QQmlListModelWorkerAgent::Sync::Sync(const
+      #      QQmlListModelWorkerAgent::Sync &other)
+      self._noteCreation(QQmlListModelWorkerAgent.Sync, lambda: Rituals.call(
+          'ritual_ZN24QQmlListModelWorkerAgent4SyncC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +351,9 @@ class QQmlListModelWorkerAgent(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlListModelWorkerAgent'
+  #  The signals Qt declares in QQmlListModelWorkerAgent, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('engineChanged',)
 
   #  A C++ QQmlListModelWorkerAgent Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

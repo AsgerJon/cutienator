@@ -9,12 +9,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QList, QStringList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QStandardPaths(CuteMixin, metaclass=MetaCute):
@@ -28,13 +32,13 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QStandardPaths that has a ritual and that Python can
   call so far, 8 names in all: 'writableLocation', 'standardLocations',
   'locate', 'locateAll', 'displayName', 'findExecutable',
-  'setTestModeEnabled', 'isTestModeEnabled'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'setTestModeEnabled', 'isTestModeEnabled'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 5 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -279,8 +283,12 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str)
   @overload(str, QStringList)
-  def findExecutable(executableName: str, paths: QStringList) -> str:
+  def findExecutable(
+      executableName: str,
+      paths: Optional[QStringList] = None,
+  ) -> str:
     """
     Calls Qt's 'QString QStandardPaths::findExecutable(const QString
     &executableName, const QStringList &paths)'.
@@ -293,10 +301,11 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     executableName : str
       Passed on as it is: a QString is made of it for the call.
 
-    paths : QStringList
+    paths : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -306,6 +315,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QString QStandardPaths::findExecutable(const QString &executableName,
     #      const QStringList &paths)
+    if paths is None:
+      paths = QStringList()
     return Rituals.call(
         'ritual_ZN14QStandardPaths14findExecutableERK7QStringRK5QListIS0_E',
         executableName, CuteMixin._valueOf(paths),
@@ -375,6 +386,26 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QStandardPaths) -> None:
+    """
+    Notes what was given, for Qt's 'QStandardPaths::QStandardPaths(const
+    QStandardPaths &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandardpaths.html#QStandardPaths
+
+    Parameters
+    ----------
+
+    other : QStandardPaths
+      Passed on as a value: Qt reads the C++ QStandardPaths, which stays
+      Python's own.
+    """
+    #  QStandardPaths::QStandardPaths(const QStandardPaths &other)
+    self._noteCreation(QStandardPaths, lambda: Rituals.call(
+        'ritual_ZN14QStandardPathsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

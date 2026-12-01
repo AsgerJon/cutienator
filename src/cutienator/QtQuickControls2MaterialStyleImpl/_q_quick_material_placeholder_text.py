@@ -36,17 +36,17 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickMaterialPlaceholderText that has a ritual and
-  that Python can call so far, 24 names in all: 'metaObject', 'isFilled',
+  that Python can call so far, 25 names in all: 'metaObject', 'isFilled',
   'setFilled', 'largestHeight', 'controlHasActiveFocus', 'controlHasText',
   'controlImplicitBackgroundHeight', 'controlHeight', 'verticalPadding',
   'filledChanged', 'largestHeightChanged', 'controlHasActiveFocusChanged',
   'controlHasTextChanged', 'controlImplicitBackgroundHeightChanged',
   'verticalPaddingChanged', 'adjustTransformOrigin', 'shouldFloat',
-  'shouldAnimate', 'updateY', 'updateX', 'normalTargetY', 'normalTargetX',
-  'floatingTargetX', 'componentComplete'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QQuickMaterialPlaceholderText that Python can read are
-  attributes, 9 in all: 'm_filled', 'm_controlHasActiveFocus',
+  'shouldAnimate', 'updateY', 'updateX', 'normalTargetY', 'floatingTargetY',
+  'normalTargetX', 'floatingTargetX', 'componentComplete'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QQuickMaterialPlaceholderText that Python
+  can read are attributes, 9 in all: 'm_filled', 'm_controlHasActiveFocus',
   'm_controlHasText', 'm_largestHeight', 'm_verticalPadding',
   'm_controlImplicitBackgroundHeight', 'm_controlHeight', 'm_leftPadding',
   'm_floatingLeftPadding'; see the section 'NAMESPACE'.
@@ -62,9 +62,11 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  14 of the 40 functions Qt declares: 10 leans on
-  'QQuickMaterialPlaceholderText; 2 not a gap; 2 Qt's library has no name for
-  it, and its code in Qt's source does not compile apart from its file.
+  13 of the 40 functions Qt declares: 9 leans on
+  'QQuickMaterialPlaceholderText; 2 not a gap; 1 Qt's library has no name for
+  it, and its code in Qt's source does not compile apart from its file; 1
+  leans on 'vtable for QQuickMaterialPlaceholderText', which Qt's source does
+  not mark for use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -81,8 +83,8 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickMaterialPlaceholderText that has no cute function
-    yet, '__init__', 'controlActiveFocusChanged', 'floatingTargetY',
-    'setControlHasActiveFocus', 'setControlHasText', 'setControlHeight',
+    yet, '__init__', 'controlActiveFocusChanged', 'setControlHasActiveFocus',
+    'setControlHasText', 'setControlHeight',
     'setControlImplicitBackgroundHeight', 'setFloatingLeftPadding',
     'setVerticalPadding', 'updateFocusAnimation', holds a function that
     raises 'NotImplementedError', and its docstring says why.
@@ -99,6 +101,13 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMaterialPlaceholderText'
+  #  The signals Qt declares in QQuickMaterialPlaceholderText, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'filledChanged', 'largestHeightChanged',
+      'controlHasActiveFocusChanged', 'controlHasTextChanged',
+      'controlImplicitBackgroundHeightChanged', 'verticalPaddingChanged',
+  )
 
   #  Fallback Variables
 
@@ -380,6 +389,19 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK29QQuickMaterialPlaceholderText13normalTargetYEv',
     )
 
+  def floatingTargetY(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickMaterialPlaceholderText::floatingTargetY()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmaterialplaceholdertext.html#floatingTargetY
+    """
+    #  qreal QQuickMaterialPlaceholderText::floatingTargetY() const
+    return self.uglySide.call(
+        'ritual_ZNK29QQuickMaterialPlaceholderText15floatingTargetYEv',
+    )
+
   def normalTargetX(self) -> float:
     """
     Calls Qt's 'qreal QQuickMaterialPlaceholderText::normalTargetX() const'.
@@ -586,18 +608,17 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
     """
     Qt's
     'QQuickMaterialPlaceholderText::QQuickMaterialPlaceholderText(QQuickItem
-    *parent)': leans on 'QQuickMaterialPlaceholderText::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    *parent)': leans on 'vtable for QQuickMaterialPlaceholderText', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMaterialPlaceholderText.__init__' has no cute function yet. "
         "Qt's "
         "'QQuickMaterialPlaceholderText::QQuickMaterialPlaceholderText(QQuic"
-        "kItem *parent)': leans on "
-        "'QQuickMaterialPlaceholderText::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "kItem *parent)': leans on 'vtable for "
+        "QQuickMaterialPlaceholderText', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -756,21 +777,6 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
         "on 'QQuickMaterialPlaceholderText::updateFocusAnimation(bool)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def floatingTargetY(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickMaterialPlaceholderText::floatingTargetY() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'controlTopInset'.
-    """
-    raise NotImplementedError(
-        "'QQuickMaterialPlaceholderText.floatingTargetY' has no cute "
-        "function yet. Qt's 'qreal "
-        "QQuickMaterialPlaceholderText::floatingTargetY() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'controlTopInset'.")
 
   @staticmethod
   def setControlHasActiveFocus(*__, **_) -> Never:

@@ -49,25 +49,23 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
   can call so far, 3 names in all: 'lockFileContents', 'processNameByPid',
   'getLockFileHandle'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QLockFilePrivate that Python can read are
-  attributes, 4 in all: 'fileName', 'fileHandle', 'lockError', 'isLocked';
-  see the section 'NAMESPACE'.
+  attributes, 5 in all: 'fileName', 'fileHandle', 'staleLockTime',
+  'lockError', 'isLocked'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLockFilePrivate::~QLockFilePrivate()': the destructor: Python
     removes its C++ QLockFilePrivate by it, and has no other use for it.
-  - Qt's 'reads the data member std::chrono::milliseconds
-    QLockFilePrivate::staleLockTime': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member std::chrono::milliseconds
+    QLockFilePrivate::staleLockTime': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
   6 of the 12 functions Qt declares: 4 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 1
-  leans on 'QLockFilePrivate.
+  through the meta-object and cannot be copied; 2 leans on 'QLockFilePrivate.
 
   What to expect
   --------------
@@ -482,6 +480,7 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   fileName = Field()
   fileHandle = Field()
+  staleLockTime = Field()
   lockError = Field()
   isLocked = Field()
 
@@ -506,6 +505,16 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QLockFilePrivate::fileHandle
     return self.uglySide.call('ritual_get_16QLockFilePrivate10fileHandle')
+
+  @staleLockTime.GET
+  def _getStaleLockTime(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::milliseconds
+    QLockFilePrivate::staleLockTime'.
+    """
+    #  reads the data member std::chrono::milliseconds
+    #      QLockFilePrivate::staleLockTime
+    return self.uglySide.call('ritual_get_16QLockFilePrivate13staleLockTime')
 
   @lockError.GET
   def _getLockError(self) -> QLockFile.LockError:
@@ -703,16 +712,17 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def isApparentlyStale(*__, **_) -> Never:
     """
-    Qt's 'bool QLockFilePrivate::isApparentlyStale() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'machineName'.
+    Qt's 'bool QLockFilePrivate::isApparentlyStale() const': leans on
+    'QLockFilePrivate::isProcessRunning(long long, QString const&)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QLockFilePrivate.isApparentlyStale' has no cute function yet. "
-        "Qt's 'bool QLockFilePrivate::isApparentlyStale() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'machineName'.")
+        "Qt's 'bool QLockFilePrivate::isApparentlyStale() const': leans on "
+        "'QLockFilePrivate::isProcessRunning(long long, QString const&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def isProcessRunning(*__, **_) -> Never:

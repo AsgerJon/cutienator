@@ -55,8 +55,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QCoreApplicationPrivate that has a ritual and that
-  Python can call so far, 27 names in all: 'q_func', 'init', 'appName',
-  'appVersion', 'initLocale', 'checkInstance',
+  Python can call so far, 28 names in all: 'q_func', 'init', 'appName',
+  'appVersion', 'initLocale', 'checkInstance', 'addQtOptions',
   'sendThroughApplicationEventFilters', 'sendThroughObjectEventFilters',
   'notify_helper', 'setEventSpontaneous', 'createEventDispatcher',
   'eventDispatcherReady', 'compressEvent', 'removePostedEvent', 'ref',
@@ -78,10 +78,6 @@ class QCoreApplicationPrivate(QObjectPrivate):
     *QCoreApplicationPrivate::q_func()' takes.
   - Qt's 'QCoreApplicationPrivate::~QCoreApplicationPrivate()': the
     destructor: Python never removes a C++ QCoreApplicationPrivate.
-  - Qt's 'void
-    QCoreApplicationPrivate::addQtOptions(QList<QCommandLineOption>
-    *options)': names 'QList<QCommandLineOption>', which has no cute class
-    yet.
   - Qt's 'QPostEventListLocker
     QCoreApplicationPrivate::lockThreadPostEventList(QObject *object)': gives
     a type Python has no way to take yet.
@@ -98,7 +94,7 @@ class QCoreApplicationPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QCoreApplicationPrivate.
   - Each name of Qt's QCoreApplicationPrivate that has no cute function yet,
-    'addQtOptions', 'lockThreadPostEventList', holds a function that raises
+    'lockThreadPostEventList', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -999,6 +995,36 @@ class QCoreApplicationPrivate(QObjectPrivate):
     #  void QCoreApplicationPrivate::init()
     self.uglySide.call('ritual_ZN23QCoreApplicationPrivate4initEv')
 
+  @overload(int)
+  @overload(NoneType)
+  def addQtOptions(self, options: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QCoreApplicationPrivate::addQtOptions(QList<QCommandLineOption>
+    *options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplicationprivate.html#addQtOptions
+
+    Parameters
+    ----------
+
+    options : Optional[int]
+      The address of a 'QList<QCommandLineOption>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QCoreApplicationPrivate::addQtOptions(QList<QCommandLineOption>
+    #      *options)
+    ritual = (
+        'ritual_ZN23QCoreApplicationPrivate12addQtOptionsEP5QListI18QComman'
+        'dLineOptionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QCoreApplicationPrivate12addQtOptionsEP5QListI18Q'
+          'CommandLineOptionE')
+    self.uglySide.call(ritual, options)
+
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
@@ -1203,21 +1229,6 @@ class QCoreApplicationPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN23QCoreApplicationPrivate27processCommandLineArgumentsEv',
     )
-
-  @staticmethod
-  def addQtOptions(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QCoreApplicationPrivate::addQtOptions(QList<QCommandLineOption>
-    *options)': names 'QList<QCommandLineOption>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCoreApplicationPrivate.addQtOptions' has no cute function yet. "
-        "Qt's 'void "
-        "QCoreApplicationPrivate::addQtOptions(QList<QCommandLineOption> "
-        "*options)': names 'QList<QCommandLineOption>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def lockThreadPostEventList(*__, **_) -> Never:

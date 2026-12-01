@@ -9,13 +9,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QOpenGLContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QOpenGLContext = WAIT['QOpenGLContext']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QEGLContext(CuteMixin, metaclass=MetaCute):
@@ -27,24 +39,15 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNativeInterface::QEGLContext that has a ritual and
-  that Python can call so far, 1 name in all: 'invalidateContext'. It can be
-  made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 5 names in all: 'fromNative', 'nativeContext',
+  'config', 'display', 'invalidateContext'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNativeInterface::QEGLContext::~QEGLContext()': the destructor:
     Python never removes a C++ QNativeInterface::QEGLContext.
-  - Qt's 'QOpenGLContext
-    *QNativeInterface::QEGLContext::fromNative(EGLContext context, EGLDisplay
-    display, QOpenGLContext *shareContext)': names 'void', which has no cute
-    class yet.
-  - Qt's 'EGLContext QNativeInterface::QEGLContext::nativeContext() const':
-    gives 'void', which has no cute class yet.
-  - Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const': gives
-    'void', which has no cute class yet.
-  - Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const': gives
-    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -62,14 +65,230 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::QEGLContext.
-  - Each name of Qt's QNativeInterface::QEGLContext that has no cute function
-    yet, 'config', 'display', 'fromNative', 'nativeContext', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QNativeInterface::QEGLContext, each a class
+  #  in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QNativeInterface::QEGLContext::TypeInfo: a plain
+    Python object standing in front of one C++
+    QNativeInterface::QEGLContext::TypeInfo.
+
+    C++ hands a QNativeInterface::QEGLContext::TypeInfo around as a copy, so
+    every C++ QNativeInterface::QEGLContext::TypeInfo behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::QEGLContext::TypeInfo yet. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QNativeInterface::QEGLContext::TypeInfo::~TypeInfo()': the
+      destructor: Python removes its C++
+      QNativeInterface::QEGLContext::TypeInfo by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::QEGLContext::TypeInfo is created at the first
+      use, not by 'QNativeInterface::QEGLContext::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::QEGLContext::TypeInfo back gives
+      a copy the ritual made for Python, in a new cute
+      QNativeInterface::QEGLContext::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::QEGLContext::TypeInfo'
+
+    #  Qt's '~QNativeInterface::QEGLContext::TypeInfo()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QNativeInterface::QEGLContext::TypeInfo behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::QEGLContext::TypeInfo made by Qt's copy
+      constructor: a C++ QNativeInterface::QEGLContext::TypeInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QEGLContext.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::QEGLContext::TypeInfo whole."""
+      return QEGLContext.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QEGLContext::TypeInfo::TypeInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qeglcontext-typeinfo.html
+      """
+      #  QNativeInterface::QEGLContext::TypeInfo::TypeInfo()
+      self._noteCreation(QEGLContext.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QEGLContext.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QEGLContext::TypeInfo::TypeInfo(const
+      QNativeInterface::QEGLContext::TypeInfo &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qeglcontext-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QEGLContext.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::QEGLContext::TypeInfo, which stays Python's own.
+      """
+      #  QNativeInterface::QEGLContext::TypeInfo::TypeInfo(const
+      #      QNativeInterface::QEGLContext::TypeInfo &other)
+      self._noteCreation(QEGLContext.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object, object)
+  @overload(object, object, QOpenGLContext)
+  @overload(object, object, NoneType)
+  def fromNative(
+      context: object,
+      display: object,
+      shareContext: Optional[QOpenGLContext] = None,
+  ) -> Optional[QOpenGLContext]:
+    """
+    Calls Qt's 'QOpenGLContext
+    *QNativeInterface::QEGLContext::fromNative(EGLContext context, EGLDisplay
+    display, QOpenGLContext *shareContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#fromNative
+
+    Parameters
+    ----------
+
+    context : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    display : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    shareContext : Optional[QOpenGLContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QOpenGLContext]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpenGLContext *QNativeInterface::QEGLContext::fromNative(EGLContext
+    #      context, EGLDisplay display, QOpenGLContext *shareContext)
+    context = CuteMixin._memoryOf(context, None, True)
+    display = CuteMixin._memoryOf(display, None, True)
+    address = Rituals.call(
+        'ritual_ZN16QNativeInterface11QEGLContext10fromNativeEPvS1_P14QOpen'
+        'GLContext',
+        context[0], display[0], CuteMixin._addressOf(shareContext),
+    )
+    from . import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +343,64 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def nativeContext(self) -> Optional[int]:
+    """
+    Calls Qt's 'EGLContext QNativeInterface::QEGLContext::nativeContext()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#nativeContext
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'EGLContext', as a number; None when Qt
+      gave back no address.
+    """
+    #  EGLContext QNativeInterface::QEGLContext::nativeContext() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QEGLContext13nativeContextEv',
+    )
+
+  def config(self) -> Optional[int]:
+    """
+    Calls Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#config
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'EGLConfig', as a number; None when Qt gave
+      back no address.
+    """
+    #  EGLConfig QNativeInterface::QEGLContext::config() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QEGLContext6configEv',
+    )
+
+  def display(self) -> Optional[int]:
+    """
+    Calls Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#display
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'EGLDisplay', as a number; None when Qt
+      gave back no address.
+    """
+    #  EGLDisplay QNativeInterface::QEGLContext::display() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QEGLContext7displayEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,52 +464,3 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QNativeInterface11QEGLContext17invalidateContextEv',
     )
-
-  @staticmethod
-  def config(*__, **_) -> Never:
-    """
-    Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QEGLContext.config' has no cute function yet. "
-        "Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const': "
-        "gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def display(*__, **_) -> Never:
-    """
-    Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QEGLContext.display' has no cute function yet. "
-        "Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const': "
-        "gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def fromNative(*__, **_) -> Never:
-    """
-    Qt's 'QOpenGLContext
-    *QNativeInterface::QEGLContext::fromNative(EGLContext context, EGLDisplay
-    display, QOpenGLContext *shareContext)': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QEGLContext.fromNative' has no cute function "
-        "yet. Qt's 'QOpenGLContext "
-        "*QNativeInterface::QEGLContext::fromNative(EGLContext context, "
-        "EGLDisplay display, QOpenGLContext *shareContext)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def nativeContext(*__, **_) -> Never:
-    """
-    Qt's 'EGLContext QNativeInterface::QEGLContext::nativeContext() const':
-    gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QEGLContext.nativeContext' has no cute function "
-        "yet. Qt's 'EGLContext "
-        "QNativeInterface::QEGLContext::nativeContext() const': gives "
-        "'void', which has no cute class yet.")

@@ -18,11 +18,22 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QCryptographicHash
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QCryptographicHash = WAIT['QCryptographicHash']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
@@ -39,16 +50,13 @@ class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::ResolvedTypeReferenceMap yet. It can
-  be made from Python, in 2 ways; see '__init__'.
+  Every function of Qt's QV4::CompiledData::ResolvedTypeReferenceMap that has
+  a ritual and that Python can call so far, 1 name in all: 'addToHash'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    QV4::CompiledData::ResolvedTypeReferenceMap::addToHash(QCryptographicHash
-    *hash, QHash<quintptr, QByteArray> *checksums) const': names
-    'QHash<quintptr, QByteArray>', which has no cute class yet.
   - Qt's
     'QV4::CompiledData::ResolvedTypeReferenceMap::~ResolvedTypeReferenceMap(
     )': the destructor: Python removes its C++
@@ -68,9 +76,6 @@ class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::CompiledData::ResolvedTypeReferenceMap back
     gives a copy the ritual made for Python, in a new cute
     QV4::CompiledData::ResolvedTypeReferenceMap.
-  - Each name of Qt's QV4::CompiledData::ResolvedTypeReferenceMap that has no
-    cute function yet, 'addToHash', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +108,44 @@ class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QCryptographicHash, int)
+  @overload(QCryptographicHash, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def addToHash(
+      self,
+      hash: Optional[QCryptographicHash],
+      checksums: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QV4::CompiledData::ResolvedTypeReferenceMap::addToHash(QCryptographicHash
+    *hash, QHash<quintptr, QByteArray> *checksums) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-resolvedtypereferencemap.html
+
+    Parameters
+    ----------
+
+    hash : Optional[QCryptographicHash]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    checksums : Optional[int]
+      The address of a 'QHash<quintptr, QByteArray>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  bool QV4::CompiledData::ResolvedTypeReferenceMap::addToHash(
+    #      QCryptographicHash *hash, QHash<quintptr, QByteArray> *checksums)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData24ResolvedTypeReferenceMap9addToHashEP'
+        '18QCryptographicHashP5QHashIy10QByteArrayE',
+        self._addressOf(hash), checksums,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,18 +236,3 @@ class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def addToHash(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QV4::CompiledData::ResolvedTypeReferenceMap::addToHash(QCryptographicHash
-    *hash, QHash<quintptr, QByteArray> *checksums) const': names
-    'QHash<quintptr, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.ResolvedTypeReferenceMap.addToHash' has no cute "
-        "function yet. Qt's 'bool "
-        "QV4::CompiledData::ResolvedTypeReferenceMap::addToHash(QCryptograph"
-        "icHash *hash, QHash<quintptr, QByteArray> *checksums) const': "
-        "names 'QHash<quintptr, QByteArray>', which has no cute class yet.")

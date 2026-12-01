@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QSGInternalRectangleNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QRectF
   from ..QtGui import QColor
@@ -34,6 +34,10 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QRectF = WAIT['QRectF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
@@ -49,20 +53,20 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   -----------
 
   Every function of Qt's QSGBasicInternalRectangleNode that has a ritual and
-  that Python can call so far, 20 names in all: 'setRect', 'setColor',
+  that Python can call so far, 21 names in all: 'setRect', 'setColor',
   'setPenColor', 'setPenWidth', 'setGradientVertical', 'setRadius',
   'setTopLeftRadius', 'setTopRightRadius', 'setBottomLeftRadius',
   'setBottomRightRadius', 'resetTopLeftRadius', 'resetTopRightRadius',
   'resetBottomLeftRadius', 'resetBottomRightRadius', 'setAntialiasing',
   'setAligned', 'update', 'supportsAntialiasing',
-  'updateMaterialAntialiasing', 'updateGeometry'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's
-  QSGBasicInternalRectangleNode that Python can read are attributes, 18 in
-  all: 'm_rect', 'm_color', 'm_border_color', 'm_radius', 'm_topLeftRadius',
-  'm_topRightRadius', 'm_bottomLeftRadius', 'm_bottomRightRadius',
-  'm_pen_width', 'm_aligned', 'm_antialiasing', 'm_gradient_is_opaque',
-  'm_dirty_geometry', 'm_gradient_is_vertical', 'm_isTopLeftRadiusSet',
-  'm_isTopRightRadiusSet', 'm_isBottomLeftRadiusSet',
+  'updateMaterialAntialiasing', 'updateMaterialBlending', 'updateGeometry'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSGBasicInternalRectangleNode that Python can read are attributes, 18
+  in all: 'm_rect', 'm_color', 'm_border_color', 'm_radius',
+  'm_topLeftRadius', 'm_topRightRadius', 'm_bottomLeftRadius',
+  'm_bottomRightRadius', 'm_pen_width', 'm_aligned', 'm_antialiasing',
+  'm_gradient_is_opaque', 'm_dirty_geometry', 'm_gradient_is_vertical',
+  'm_isTopLeftRadiusSet', 'm_isTopRightRadiusSet', 'm_isBottomLeftRadiusSet',
   'm_isBottomRightRadiusSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -71,9 +75,6 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   - Qt's 'void QSGBasicInternalRectangleNode::setGradientStops(const
     QGradientStops &stops)': names 'QGradientStops', which has no cute class
     yet.
-  - Qt's 'void
-    QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::DirtyState
-    *state)': names 'QSGNode::DirtyState', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -93,8 +94,8 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
     is as in C++.
   - Python never removes the C++ QSGBasicInternalRectangleNode.
   - Each name of Qt's QSGBasicInternalRectangleNode that has no cute function
-    yet, 'updateGradientTexture', 'updateMaterialBlending', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'updateGradientTexture', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1115,6 +1116,33 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
         'ngEv',
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def updateMaterialBlending(self, state: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::DirtyState
+    *state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbasicinternalrectanglenode.html
+
+    Parameters
+    ----------
+
+    state : Optional[int]
+      The address of a 'QSGNode::DirtyState', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::
+    #      DirtyState *state)
+    self.uglySide.call(
+        'ritual_ZN29QSGBasicInternalRectangleNode22updateMaterialBlendingEP'
+        '6QFlagsIN7QSGNode13DirtyStateBitEE',
+        state,
+    )
+
   def updateGeometry(self) -> None:
     """
     Calls Qt's 'void QSGBasicInternalRectangleNode::updateGeometry()'.
@@ -1148,17 +1176,3 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
         "nowhere, and it is no signal, slot or invokable function giving "
         "back nothing, of a class built on QObject, and Qt's source has no "
         "code for it that could be told from the rest.")
-
-  @staticmethod
-  def updateMaterialBlending(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::DirtyState
-    *state)': names 'QSGNode::DirtyState', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGBasicInternalRectangleNode.updateMaterialBlending' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::Dirt"
-        "yState *state)': names 'QSGNode::DirtyState', which has no cute "
-        "class yet.")

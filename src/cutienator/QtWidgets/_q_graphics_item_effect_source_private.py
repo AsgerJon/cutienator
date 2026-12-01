@@ -21,11 +21,12 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import Qt
 from . import QGraphicsEffect, QGraphicsEffectSourcePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QRectF
   from ..QtGui import QPainter, QPixmap
@@ -34,6 +35,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGraphicsItem = WAIT['QGraphicsItem']
   QPainter = WAIT['QPainter']
   QPoint = WAIT['QPoint']
   QRectF = WAIT['QRectF']
@@ -58,16 +60,10 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   Every function of Qt's QGraphicsItemEffectSourcePrivate that has a ritual
   and that Python can call so far, 12 names in all: 'detach', 'graphicsItem',
   'widget', 'update', 'effectBoundingRectChanged', 'isPixmap', 'styleOption',
-  'deviceRect', 'boundingRect', 'draw', 'pixmap', 'paddedEffectRect'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QGraphicsItemEffectSourcePrivate
-  that Python can read are attributes, 3 in all: 'item', 'info',
-  'lastEffectTransform'; see the section 'NAMESPACE'.
-
-  What has no ritual
-  ------------------
-
-  1 of the 13 functions Qt declares: 1 leans on 'QGraphicsScenePrivate.
+  'deviceRect', 'boundingRect', 'draw', 'pixmap', 'paddedEffectRect'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsItemEffectSourcePrivate that Python can read are attributes, 3 in
+  all: 'item', 'info', 'lastEffectTransform'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -80,9 +76,6 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsItemEffectSourcePrivate.
-  - Each name of Qt's QGraphicsItemEffectSourcePrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +89,13 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsItemEffectSourcePrivate'
+
+  #  What C++ makes a QGraphicsItemEffectSourcePrivate of, unasked, where a
+  #  QGraphicsItemEffectSourcePrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QGraphicsItemEffectSourcePrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGraphicsItem',)
 
   #  A C++ QGraphicsItemEffectSourcePrivate Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -347,10 +347,15 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     """
     #  QPixmap QGraphicsItemEffectSourcePrivate::pixmap(Qt::CoordinateSystem
     #      system, QPoint *offset, QGraphicsEffect::PixmapPadMode mode) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK32QGraphicsItemEffectSourcePrivate6pixmapEN2Qt16Coordina'
-        'teSystemEP6QPointN15QGraphicsEffect13PixmapPadModeE',
-        system.value, self._addressOf(offset), mode.value,
+        'teSystemEP6QPointN15QGraphicsEffect13PixmapPadModeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK32QGraphicsItemEffectSourcePrivate6pixmapEN2Qt16Co'
+          'ordinateSystemEP6QPointN15QGraphicsEffect13PixmapPadModeE')
+    address = self.uglySide.call(
+        ritual, system.value, self._addressOf(offset), mode.value,
     )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
@@ -472,24 +477,31 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QGraphicsItem)
+  @overload(NoneType)
+  def __init__(self, i: Optional[QGraphicsItem]) -> None:
     """
-    Qt's 'QGraphicsItemEffectSourcePrivate::QGraphicsItemEffectSourcePrivate(
-    QGraphicsItem *i)': leans on 'QGraphicsScenePrivate::draw(QGraphicsItem*,
-    QPainter*, QTransform const*, QTransform const*, QRegion*, QWidget*,
-    double, QTransform const*, bool, bool)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QGraphicsItemEffectSourcePrivate::QGraphicsItemEffectSourcePrivate(
+    QGraphicsItem *i)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemeffectsourceprivate.html
+
+    Parameters
+    ----------
+
+    i : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QGraphicsItemEffectSourcePrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QGraphicsItemEffectSourcePrivate::QGraphicsItemEffectSourcePrivate"
-        "(QGraphicsItem *i)': leans on "
-        "'QGraphicsScenePrivate::draw(QGraphicsItem*, QPainter*, QTransform "
-        "const*, QTransform const*, QRegion*, QWidget*, double, QTransform "
-        "const*, bool, bool)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QGraphicsItemEffectSourcePrivate::
+    #      QGraphicsItemEffectSourcePrivate(QGraphicsItem *i)
+    self._noteCreation(
+        QGraphicsItemEffectSourcePrivate, lambda: Rituals.call(
+            'ritual_ZN32QGraphicsItemEffectSourcePrivateC1EP13QGraphicsItem',
+            self._addressOf(i, 'QGraphicsItem'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,7 +584,8 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
       object.
     """
     #  void QGraphicsItemEffectSourcePrivate::draw(QPainter *a0)
-    self.uglySide.call(
-        'ritual_ZN32QGraphicsItemEffectSourcePrivate4drawEP8QPainter',
-        self._addressOf(painter),
-    )
+    ritual = 'ritual_ZN32QGraphicsItemEffectSourcePrivate4drawEP8QPainter'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN32QGraphicsItemEffectSourcePrivate4drawEP8QPainter')
+    self.uglySide.call(ritual, self._addressOf(painter))

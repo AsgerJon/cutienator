@@ -135,6 +135,9 @@ class DeclarativePieSlice(QPieSlice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativePieSlice'
+  #  The signals Qt declares in DeclarativePieSlice, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('brushFilenameChanged',)
 
   #  Fallback Variables
 

@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtBluet",
+    "ooth/6.12.0/QtBluetooth/private/bluezperipheralconnectionmanager_p",
+    ".h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceDetailsC1Ev": [
+      "address"
+    ],
+    "ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails7address": [
+      "address", "address"
+    ],
+    "ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails7address": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails4name": [
+      "text", "address"
+    ],
+    "ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails3mtu": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails3mtu": [
+      "nothing", "address", "unsigned short"
+    ]
+  }
+}

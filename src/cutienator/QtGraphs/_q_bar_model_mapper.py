@@ -144,6 +144,13 @@ class QBarModelMapper(QObject):
   __qt_class__ = 'QBarModelMapper'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QBarModelMapper, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'seriesChanged', 'modelChanged', 'firstBarSetSectionChanged',
+      'lastBarSetSectionChanged', 'firstChanged', 'countChanged',
+      'orientationChanged',
+  )
 
   #  What C++ makes a QBarModelMapper of, unasked, where a QBarModelMapper is
   #  taken: the one argument of each constructor Qt does not declare

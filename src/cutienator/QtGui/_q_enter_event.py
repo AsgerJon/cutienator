@@ -41,6 +41,10 @@ class QEnterEvent(QSinglePointEvent):
   It is built on the cute 'QSinglePointEvent', as Qt's QEnterEvent is built
   on Qt's QSinglePointEvent, and has everything that class has.
 
+  C++ hands a QEnterEvent around as a copy, so every C++ QEnterEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -54,8 +58,8 @@ class QEnterEvent(QSinglePointEvent):
 
   - Qt's 'QEnterEvent &QEnterEvent::operator=(const QEnterEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QEnterEvent::~QEnterEvent()': the destructor: Python never removes
-    a C++ QEnterEvent.
+  - Qt's 'QEnterEvent::~QEnterEvent()': the destructor: Python removes its
+    C++ QEnterEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -72,7 +76,8 @@ class QEnterEvent(QSinglePointEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QEnterEvent.
+  - A function giving a QEnterEvent back gives a copy the ritual made for
+    Python, in a new cute QEnterEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,6 +96,10 @@ class QEnterEvent(QSinglePointEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QEnterEvent'
+
+  #  Qt's '~QEnterEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QEnterEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QEnterEventD1Ev'
 
   #  Fallback Variables
 
@@ -257,6 +266,17 @@ class QEnterEvent(QSinglePointEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEnterEvent:
+    """
+    Gives a new QEnterEvent made by Qt's copy constructor: a C++ QEnterEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QEnterEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QEnterEvent:
+    """As '__copy__': C++ copies a QEnterEvent whole."""
+    return QEnterEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,12 +293,12 @@ class QEnterEvent(QSinglePointEvent):
     ----------
 
     a0 : QEnterEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QEnterEvent, which stays
+      Python's own.
     """
     #  QEnterEvent::QEnterEvent(const QEnterEvent &a0)
     self._noteCreation(QEnterEvent, lambda: Rituals.call(
-        'ritual_ZN11QEnterEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN11QEnterEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QPointF, QPointF, QPointF)

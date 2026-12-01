@@ -23,7 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QDateTime, QLocale, QMarginsF, QMetaObject, QRectF
-  from ..QtCore import QTimerEvent
+  from ..QtCore import QTimerEvent, QVariant
+  from ..QtQml import QQmlComponent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,12 +52,13 @@ class QQuickMonthGrid(QQuickControl):
   -----------
 
   Every function of Qt's QQuickMonthGrid that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'monthChanged',
-  'yearChanged', 'sourceChanged', 'titleChanged', 'delegateChanged',
-  'pressed', 'released', 'clicked', 'pressAndHold', 'componentComplete',
-  'geometryChange', 'localeChange', 'paddingChange', 'updatePolish',
-  'timerEvent'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  can call so far, 22 names in all: 'metaObject', 'month', 'year', 'source',
+  'title', 'delegate', 'monthChanged', 'yearChanged', 'sourceChanged',
+  'titleChanged', 'delegateChanged', 'pressed', 'released', 'clicked',
+  'pressAndHold', 'componentComplete', 'geometryChange', 'localeChange',
+  'paddingChange', 'updatePolish', 'timerEvent', 'd_func'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,17 +67,15 @@ class QQuickMonthGrid(QQuickControl):
     own inner workings.
   - Qt's 'int QQuickMonthGrid::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickMonthGridPrivate *QQuickMonthGrid::d_func()': gives
-    'QQuickMonthGridPrivate', which has no cute class yet.
   - Qt's 'const QQuickMonthGridPrivate *QQuickMonthGrid::d_func() const':
-    gives 'QQuickMonthGridPrivate', which has no cute class yet.
+    takes in Python what 'QQuickMonthGridPrivate *QQuickMonthGrid::d_func()'
+    takes.
 
   What has no ritual
   ------------------
 
-  16 of the 36 functions Qt declares: 11 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickMonthGrid.
+  11 of the 36 functions Qt declares: 5 leans on 'QQuickMonthGrid; 2 not a
+  gap; 2 forbidden; 2 leans on 'QQuickMonthModel.
 
   What to expect
   --------------
@@ -92,9 +92,9 @@ class QQuickMonthGrid(QQuickControl):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickMonthGrid that has no cute function yet,
-    '__init__', 'delegate', 'month', 'setDelegate', 'setMonth', 'setSource',
-    'setTitle', 'setYear', 'source', 'title', 'year', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'setDelegate', 'setMonth', 'setSource', 'setTitle',
+    'setYear', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +108,12 @@ class QQuickMonthGrid(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMonthGrid'
+  #  The signals Qt declares in QQuickMonthGrid, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'monthChanged', 'yearChanged', 'sourceChanged', 'titleChanged',
+      'delegateChanged', 'pressed', 'released', 'clicked', 'pressAndHold',
+  )
 
   #  Fallback Variables
 
@@ -139,6 +145,74 @@ class QQuickMonthGrid(QQuickControl):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def month(self) -> int:
+    """
+    Calls Qt's 'int QQuickMonthGrid::month() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmonthgrid.html#month
+    """
+    #  int QQuickMonthGrid::month() const
+    return self.uglySide.call('ritual_ZNK15QQuickMonthGrid5monthEv')
+
+  def year(self) -> int:
+    """
+    Calls Qt's 'int QQuickMonthGrid::year() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmonthgrid.html#year
+    """
+    #  int QQuickMonthGrid::year() const
+    return self.uglySide.call('ritual_ZNK15QQuickMonthGrid4yearEv')
+
+  def source(self) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQuickMonthGrid::source() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmonthgrid.html#source
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQuickMonthGrid::source() const
+    address = self.uglySide.call('ritual_ZNK15QQuickMonthGrid6sourceEv')
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  def title(self) -> str:
+    """
+    Calls Qt's 'QString QQuickMonthGrid::title() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmonthgrid.html#title
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QQuickMonthGrid::title() const
+    return self.uglySide.call('ritual_ZNK15QQuickMonthGrid5titleEv')
+
+  def delegate(self) -> Optional[QQmlComponent]:
+    """
+    Calls Qt's 'QQmlComponent *QQuickMonthGrid::delegate() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmonthgrid.html#delegate
+
+    Returns
+    -------
+
+    Optional[QQmlComponent]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlComponent *QQuickMonthGrid::delegate() const
+    address = self.uglySide.call('ritual_ZNK15QQuickMonthGrid8delegateEv')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,17 +232,15 @@ class QQuickMonthGrid(QQuickControl):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQuickMonthGrid::QQuickMonthGrid(QQuickItem *parent)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type
-    'QQuickMonthGridPrivate'.
+    Qt's 'QQuickMonthGrid::QQuickMonthGrid(QQuickItem *parent)': leans on
+    'QQuickMonthGrid::yearChanged()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMonthGrid.__init__' has no cute function yet. Qt's "
-        "'QQuickMonthGrid::QQuickMonthGrid(QQuickItem *parent)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickMonthGridPrivate'.")
+        "'QQuickMonthGrid::QQuickMonthGrid(QQuickItem *parent)': leans on "
+        "'QQuickMonthGrid::yearChanged()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,141 +520,86 @@ class QQuickMonthGrid(QQuickControl):
         self._addressOf(event),
     )
 
-  @staticmethod
-  def delegate(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'QQmlComponent *QQuickMonthGrid::delegate() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickMonthGridPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickMonthGrid.delegate' has no cute function yet. Qt's "
-        "'QQmlComponent *QQuickMonthGrid::delegate() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuickMonthGridPrivate'.")
+    Calls Qt's 'QQuickMonthGridPrivate *QQuickMonthGrid::d_func()'.
 
-  @staticmethod
-  def month(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qquickmonthgrid.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickMonthGridPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    Qt's 'int QQuickMonthGrid::month() const': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickMonthGridPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickMonthGrid.month' has no cute function yet. Qt's 'int "
-        "QQuickMonthGrid::month() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuickMonthGridPrivate'.")
+    #  QQuickMonthGridPrivate *QQuickMonthGrid::d_func()
+    return self.uglySide.call('ritual_ZN15QQuickMonthGrid6d_funcEv')
 
   @staticmethod
   def setDelegate(*__, **_) -> Never:
     """
-    Qt's 'void QQuickMonthGrid::setDelegate(QQmlComponent *delegate)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickMonthGridPrivate'.
+    Qt's 'void QQuickMonthGrid::setDelegate(QQmlComponent *delegate)': leans
+    on 'QQuickMonthGrid::delegateChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMonthGrid.setDelegate' has no cute function yet. Qt's 'void "
-        "QQuickMonthGrid::setDelegate(QQmlComponent *delegate)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickMonthGridPrivate'.")
+        "QQuickMonthGrid::setDelegate(QQmlComponent *delegate)': leans on "
+        "'QQuickMonthGrid::delegateChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setMonth(*__, **_) -> Never:
     """
-    Qt's 'void QQuickMonthGrid::setMonth(int month)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuickMonthGridPrivate'.
+    Qt's 'void QQuickMonthGrid::setMonth(int month)': leans on
+    'QQuickMonthModel::monthChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMonthGrid.setMonth' has no cute function yet. Qt's 'void "
-        "QQuickMonthGrid::setMonth(int month)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type "
-        "'QQuickMonthGridPrivate'.")
+        "QQuickMonthGrid::setMonth(int month)': leans on "
+        "'QQuickMonthModel::monthChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setSource(*__, **_) -> Never:
     """
-    Qt's 'void QQuickMonthGrid::setSource(const QVariant &source)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickMonthGridPrivate'.
+    Qt's 'void QQuickMonthGrid::setSource(const QVariant &source)': leans on
+    'QQuickMonthGrid::sourceChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMonthGrid.setSource' has no cute function yet. Qt's 'void "
-        "QQuickMonthGrid::setSource(const QVariant &source)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QQuickMonthGridPrivate'.")
+        "QQuickMonthGrid::setSource(const QVariant &source)': leans on "
+        "'QQuickMonthGrid::sourceChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setTitle(*__, **_) -> Never:
     """
-    Qt's 'void QQuickMonthGrid::setTitle(const QString &title)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type
-    'QQuickMonthGridPrivate'.
+    Qt's 'void QQuickMonthGrid::setTitle(const QString &title)': leans on
+    'QQuickMonthGrid::titleChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMonthGrid.setTitle' has no cute function yet. Qt's 'void "
-        "QQuickMonthGrid::setTitle(const QString &title)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QQuickMonthGridPrivate'.")
+        "QQuickMonthGrid::setTitle(const QString &title)': leans on "
+        "'QQuickMonthGrid::titleChanged()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setYear(*__, **_) -> Never:
     """
-    Qt's 'void QQuickMonthGrid::setYear(int year)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QQuickMonthGridPrivate'.
+    Qt's 'void QQuickMonthGrid::setYear(int year)': leans on
+    'QQuickMonthModel::yearChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickMonthGrid.setYear' has no cute function yet. Qt's 'void "
-        "QQuickMonthGrid::setYear(int year)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QQuickMonthGridPrivate'.")
-
-  @staticmethod
-  def source(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQuickMonthGrid::source() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickMonthGridPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickMonthGrid.source' has no cute function yet. Qt's 'QVariant "
-        "QQuickMonthGrid::source() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuickMonthGridPrivate'.")
-
-  @staticmethod
-  def title(*__, **_) -> Never:
-    """
-    Qt's 'QString QQuickMonthGrid::title() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickMonthGridPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickMonthGrid.title' has no cute function yet. Qt's 'QString "
-        "QQuickMonthGrid::title() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuickMonthGridPrivate'.")
-
-  @staticmethod
-  def year(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickMonthGrid::year() const': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickMonthGridPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickMonthGrid.year' has no cute function yet. Qt's 'int "
-        "QQuickMonthGrid::year() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuickMonthGridPrivate'.")
+        "QQuickMonthGrid::setYear(int year)': leans on "
+        "'QQuickMonthModel::yearChanged()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")

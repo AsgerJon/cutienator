@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssglayerren",
+    "derdata_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK19QSSGLayerRenderData13CameraKeyHashclERKSt4pairIPK16QSSGRenderCamerajE": [
+      "size_t", "address", "address"
+    ],
+    "ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev": ["address"]
+  }
+}

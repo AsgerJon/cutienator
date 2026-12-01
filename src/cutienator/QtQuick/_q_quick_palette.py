@@ -180,6 +180,9 @@ class QQuickPalette(QQuickColorGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPalette'
+  #  The signals Qt declares in QQuickPalette, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('activeChanged', 'inactiveChanged', 'disabledChanged')
 
   #  Fallback Variables
 

@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
@@ -39,7 +39,8 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   No function of Qt's QtGrpcPrivate::InterceptorCapabilityBinding yet. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QtGrpcPrivate::InterceptorCapabilityBinding that Python can read are
-  attributes, 1 in all: 'capability'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'capability', 'interface'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +49,9 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
     ~InterceptorCapabilityBinding()': the destructor: Python removes its C++
     QtGrpcPrivate::InterceptorCapabilityBinding by it, and has no other use
     for it.
-  - Qt's 'reads the data member void *
-    QtGrpcPrivate::InterceptorCapabilityBinding::interface': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void *
+    QtGrpcPrivate::InterceptorCapabilityBinding::interface': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,6 +107,7 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   capability = Field()
+  interface = Field()
 
   #  Virtual Variables
 
@@ -125,6 +127,18 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
         'ritual_get_13QtGrpcPrivate28InterceptorCapabilityBinding10capabili'
         'ty',
     ))
+
+  @interface.GET
+  def _getInterface(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QtGrpcPrivate::InterceptorCapabilityBinding::interface'.
+    """
+    #  reads the data member void *
+    #      QtGrpcPrivate::InterceptorCapabilityBinding::interface
+    return self.uglySide.call(
+        'ritual_get_13QtGrpcPrivate28InterceptorCapabilityBinding9interface',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

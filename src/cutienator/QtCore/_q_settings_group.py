@@ -12,6 +12,7 @@ QSettingsGroup binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -267,7 +268,7 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QSettingsGroupC1Ev',
     ))
 
-  @overload(str)
+  @overload(builtins.str)
   def __init__(self, s: str) -> None:
     """
     Notes what was given, for Qt's 'QSettingsGroup::QSettingsGroup(const
@@ -286,7 +287,7 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QSettingsGroupC1ERK7QString', s,
     ))
 
-  @overload(str, bool)
+  @overload(builtins.str, bool)
   def __init__(self, s: str, guessArraySize: bool) -> None:
     """
     Notes what was given, for Qt's 'QSettingsGroup::QSettingsGroup(const

@@ -145,6 +145,11 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
   __qt_class__ = 'QLogValue3DAxisFormatter'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QLogValue3DAxisFormatter, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'baseChanged', 'autoSubGridChanged', 'edgeLabelsVisibleChanged',
+  )
 
   #  A C++ QLogValue3DAxisFormatter Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

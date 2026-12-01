@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QImage
 from . import AbstractRenderItem
@@ -74,13 +75,12 @@ class CustomRenderItem(AbstractRenderItem):
   'setDrawSlices', 'drawSlices', 'setDrawSliceFrames', 'drawSliceFrames',
   'setSliceFrameColor', 'sliceFrameColor', 'setSliceFrameWidths',
   'sliceFrameWidths', 'setSliceFrameGaps', 'sliceFrameGaps',
-  'setSliceFrameThicknesses', 'sliceFrameThicknesses'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's CustomRenderItem that Python can read are
-  attributes, 40 in all: 'm_texture', 'm_scaling', 'm_origScaling',
-  'm_position', 'm_origPosition', 'm_positionAbsolute', 'm_scalingAbsolute',
-  'm_object', 'm_needBlend', 'm_visible', 'm_valid', 'm_index',
-  'm_shadowCasting', 'm_isFacingCamera', 'm_item', 'm_renderer',
+  'setSliceFrameThicknesses', 'sliceFrameThicknesses'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's CustomRenderItem
+  that Python can read are attributes, 40 in all: 'm_texture', 'm_scaling',
+  'm_origScaling', 'm_position', 'm_origPosition', 'm_positionAbsolute',
+  'm_scalingAbsolute', 'm_object', 'm_needBlend', 'm_visible', 'm_valid',
+  'm_index', 'm_shadowCasting', 'm_isFacingCamera', 'm_item', 'm_renderer',
   'm_labelItem', 'm_textureWidth', 'm_textureHeight', 'm_textureDepth',
   'm_colorTable', 'm_isVolume', 'm_textureFormat', 'm_sliceIndexX',
   'm_sliceIndexY', 'm_sliceIndexZ', 'm_sliceFractions', 'm_alphaMultiplier',
@@ -98,7 +98,7 @@ class CustomRenderItem(AbstractRenderItem):
   What has no ritual
   ------------------
 
-  4 of the 82 functions Qt declares: 2 forbidden; 2 leans on 'ObjectHelper.
+  3 of the 82 functions Qt declares: 2 forbidden; 1 leans on 'MeshLoader.
 
   What to expect
   --------------
@@ -112,8 +112,8 @@ class CustomRenderItem(AbstractRenderItem):
     is as in C++.
   - Python never removes the C++ CustomRenderItem.
   - Each name of Qt's CustomRenderItem that has no cute function yet,
-    '__init__', 'setMesh', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setMesh', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2472,20 +2472,19 @@ class CustomRenderItem(AbstractRenderItem):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'CustomRenderItem::CustomRenderItem()': leans on
-    'ObjectHelper::releaseObjectHelper(Abstract3DRenderer const*,
-    ObjectHelper*&)', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    Notes what was given, for Qt's 'CustomRenderItem::CustomRenderItem()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/customrenderitem.html#CustomRenderItem
     """
-    raise NotImplementedError(
-        "'CustomRenderItem.__init__' has no cute function yet. Qt's "
-        "'CustomRenderItem::CustomRenderItem()': leans on "
-        "'ObjectHelper::releaseObjectHelper(Abstract3DRenderer const*, "
-        "ObjectHelper*&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  CustomRenderItem::CustomRenderItem()
+    self._noteCreation(CustomRenderItem, lambda: Rituals.call(
+        'ritual_ZN16CustomRenderItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2511,13 +2510,14 @@ class CustomRenderItem(AbstractRenderItem):
   def setMesh(*__, **_) -> Never:
     """
     Qt's 'bool CustomRenderItem::setMesh(const QString &meshFile)': leans on
-    'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&,
+    QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'CustomRenderItem.setMesh' has no cute function yet. Qt's 'bool "
         "CustomRenderItem::setMesh(const QString &meshFile)': leans on "
-        "'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, QString "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&, "
+        "QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

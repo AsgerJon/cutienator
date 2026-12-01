@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +45,9 @@ class QChannelMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
   -----------
 
   Every function of Qt's Qt3DAnimation::QChannelMappingPrivate that has a
-  ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  ritual and that Python can call so far, 2 names in all: 'q_func',
+  'updatePropertyNameTypeAndComponentCount'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
   Qt3DAnimation::QChannelMappingPrivate that Python can read are attributes,
   6 in all: 'm_channelName', 'm_target', 'm_property', 'm_propertyName',
   'm_type', 'm_componentCount'; see the section 'NAMESPACE'.
@@ -59,12 +60,6 @@ class QChannelMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     what 'QChannelMapping *Qt3DAnimation::QChannelMappingPrivate::q_func()'
     takes.
 
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
-
   What to expect
   --------------
 
@@ -76,9 +71,6 @@ class QChannelMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::QChannelMappingPrivate.
-  - Each name of Qt's Qt3DAnimation::QChannelMappingPrivate that has no cute
-    function yet, 'updatePropertyNameTypeAndComponentCount', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,18 +357,17 @@ class QChannelMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     )
     return Qt3DAnimation.QChannelMapping._cuteAt(address)
 
-  @staticmethod
-  def updatePropertyNameTypeAndComponentCount(*__, **_) -> Never:
+  def updatePropertyNameTypeAndComponentCount(self) -> None:
     """
-    Qt's 'void Qt3DAnimation::QChannelMappingPrivate::
-    updatePropertyNameTypeAndComponentCount()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'componentCountForType'.
+    Calls Qt's 'void Qt3DAnimation::QChannelMappingPrivate::
+    updatePropertyNameTypeAndComponentCount()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qchannelmappingprivate.html
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QChannelMappingPrivate.updatePropertyNameTypeAndComp"
-        "onentCount' has no cute function yet. Qt's 'void "
-        "Qt3DAnimation::QChannelMappingPrivate::updatePropertyNameTypeAndCom"
-        "ponentCount()': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'componentCountForType'.")
+    #  void Qt3DAnimation::QChannelMappingPrivate::
+    #      updatePropertyNameTypeAndComponentCount()
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation22QChannelMappingPrivate39updatePropertyNa'
+        'meTypeAndComponentCountEv',
+    )

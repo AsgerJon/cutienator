@@ -45,16 +45,17 @@ class Object(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QmlIR::Object that has a ritual and that Python can
-  call so far, 35 names in all: 'tr', 'firstProperty', 'propertyCount',
+  call so far, 37 names in all: 'tr', 'firstProperty', 'propertyCount',
   'firstAlias', 'aliasCount', 'firstEnum', 'enumCount', 'firstSignal',
   'signalCount', 'firstBinding', 'bindingCount', 'firstFunction',
   'functionCount', 'inlineComponent', 'inlineComponentCount',
   'requiredPropertyExtraData', 'requiredPropertyExtraDataCount',
-  'simplifyRequiredProperties', 'init', 'appendEnum', 'appendSignal',
-  'appendProperty', 'appendAlias', 'setFirstAlias', 'appendFunction',
-  'appendInlineComponent', 'appendRequiredPropertyExtraData',
-  'appendBinding', 'findBinding', 'unlinkBinding', 'bindingAsString',
-  'namedObjectsInComponentCount', 'hasFlag', 'objectId',
+  'simplifyRequiredProperties', 'sortAliasDependencies', 'init',
+  'appendEnum', 'appendSignal', 'appendProperty', 'appendAlias',
+  'setFirstAlias', 'appendFunction', 'appendInlineComponent',
+  'appendRequiredPropertyExtraData', 'appendBinding', 'findBinding',
+  'unlinkBinding', 'bindingAsString', 'namedObjectsInComponentCount',
+  'namedObjectsInComponentTable', 'hasFlag', 'objectId',
   'hasAliasAsDefaultProperty'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QmlIR::Object that Python can read are
   attributes, 9 in all: 'inheritedTypeNameIndex', 'idNameIndex', 'id',
@@ -65,11 +66,6 @@ class Object(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QmlIR::Object::sortAliasDependencies(const Document *doc,
-    QList<QQmlJS::DiagnosticMessage> *errors)': names
-    'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
-  - Qt's 'const quint32 *QmlIR::Object::namedObjectsInComponentTable()
-    const': gives 'unsigned int', which has no cute class yet.
   - Qt's 'QmlIR::Object::~Object()': the destructor: Python removes its C++
     QmlIR::Object by it, and has no other use for it.
 
@@ -94,11 +90,10 @@ class Object(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QmlIR::Object that has no cute function yet,
     'aliasesBegin', 'aliasesEnd', 'bindingsBegin', 'bindingsEnd',
     'enumsBegin', 'enumsEnd', 'functionsBegin', 'functionsEnd',
-    'inlineComponentsBegin', 'inlineComponentsEnd',
-    'namedObjectsInComponentTable', 'propertiesBegin', 'propertiesEnd',
-    'requiredPropertyExtraDataBegin', 'requiredPropertyExtraDataEnd',
-    'signalsBegin', 'signalsEnd', 'sortAliasDependencies', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'inlineComponentsBegin', 'inlineComponentsEnd', 'propertiesBegin',
+    'propertiesEnd', 'requiredPropertyExtraDataBegin',
+    'requiredPropertyExtraDataEnd', 'signalsBegin', 'signalsEnd', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -587,6 +582,26 @@ class Object(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK5QmlIR6Object28namedObjectsInComponentCountEv',
     )
 
+  def namedObjectsInComponentTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32 *QmlIR::Object::namedObjectsInComponentTable()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-object.html#namedObjectsInComponentTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32 *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const quint32 *QmlIR::Object::namedObjectsInComponentTable() const
+    return self.uglySide.call(
+        'ritual_ZNK5QmlIR6Object28namedObjectsInComponentTableEv',
+    )
+
   @overload(QV4.CompiledData.Object.Flag)
   def hasFlag(self, flag: QV4.CompiledData.Object.Flag) -> bool:
     """
@@ -864,6 +879,42 @@ class Object(CuteMixin, metaclass=MetaCute):
     #  void QmlIR::Object::simplifyRequiredProperties()
     self.uglySide.call(
         'ritual_ZN5QmlIR6Object26simplifyRequiredPropertiesEv',
+    )
+
+  @overload(WAIT['QmlIR.Document'], int)
+  @overload(WAIT['QmlIR.Document'], NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def sortAliasDependencies(
+      self,
+      doc: Optional[QmlIR.Document],
+      errors: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QmlIR::Object::sortAliasDependencies(const Document
+    *doc, QList<QQmlJS::DiagnosticMessage> *errors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-object.html#sortAliasDependencies
+
+    Parameters
+    ----------
+
+    doc : Optional[QmlIR.Document]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlJS::DiagnosticMessage>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QmlIR::Object::sortAliasDependencies(const Document *doc,
+    #      QList<QQmlJS::DiagnosticMessage> *errors)
+    self.uglySide.call(
+        'ritual_ZN5QmlIR6Object21sortAliasDependenciesEPKNS_8DocumentEP5QLi'
+        'stIN6QQmlJS17DiagnosticMessageEE',
+        self._addressOf(doc), errors,
     )
 
   @overload(
@@ -1387,18 +1438,6 @@ class Object(CuteMixin, metaclass=MetaCute):
         "'PoolList'; did you mean 'QmlIR::PoolList'?.")
 
   @staticmethod
-  def namedObjectsInComponentTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32 *QmlIR::Object::namedObjectsInComponentTable()
-    const': gives 'unsigned int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.Object.namedObjectsInComponentTable' has no cute function "
-        "yet. Qt's 'const quint32 "
-        "*QmlIR::Object::namedObjectsInComponentTable() const': gives "
-        "'unsigned int', which has no cute class yet.")
-
-  @staticmethod
   def propertiesBegin(*__, **_) -> Never:
     """
     Qt's 'PoolList<Property>::Iterator QmlIR::Object::propertiesBegin()
@@ -1481,19 +1520,6 @@ class Object(CuteMixin, metaclass=MetaCute):
         "'PoolList<Signal>::Iterator QmlIR::Object::signalsEnd() const': "
         "the compiler refuses its ritual as it would be written here: no "
         "template named 'PoolList'; did you mean 'QmlIR::PoolList'?.")
-
-  @staticmethod
-  def sortAliasDependencies(*__, **_) -> Never:
-    """
-    Qt's 'void QmlIR::Object::sortAliasDependencies(const Document *doc,
-    QList<QQmlJS::DiagnosticMessage> *errors)': names
-    'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.Object.sortAliasDependencies' has no cute function yet. "
-        "Qt's 'void QmlIR::Object::sortAliasDependencies(const Document "
-        "*doc, QList<QQmlJS::DiagnosticMessage> *errors)': names "
-        "'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QmlIR::Object *>': the list of QmlIR::Object, which

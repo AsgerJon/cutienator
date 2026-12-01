@@ -1,0 +1,43 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qtextengine_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN11QTextEngine15FontEngineCacheC1Ev": ["address"],
+    "ritual_ZN11QTextEngine15FontEngineCache5resetEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_11QTextEngine15FontEngineCache14prevFontEngine": [
+      "address", "address"
+    ],
+    "ritual_set_11QTextEngine15FontEngineCache14prevFontEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine15FontEngineCache20prevScaledFontEngine": [
+      "address", "address"
+    ],
+    "ritual_set_11QTextEngine15FontEngineCache20prevScaledFontEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine15FontEngineCache10prevScript": [
+      "int", "address"
+    ],
+    "ritual_set_11QTextEngine15FontEngineCache10prevScript": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QTextEngine15FontEngineCache12prevPosition": [
+      "int", "address"
+    ],
+    "ritual_set_11QTextEngine15FontEngineCache12prevPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QTextEngine15FontEngineCache10prevLength": [
+      "int", "address"
+    ],
+    "ritual_set_11QTextEngine15FontEngineCache10prevLength": [
+      "nothing", "address", "int"
+    ]
+  }
+}

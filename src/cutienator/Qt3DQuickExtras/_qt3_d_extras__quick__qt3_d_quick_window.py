@@ -18,6 +18,7 @@ from ..QtCore import QObject
 from ..QtGui import QWindow
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DQuick import Qt3DCore
+from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,12 +50,12 @@ class Qt3DQuickWindow(QWindow):
   -----------
 
   Every function of Qt's Qt3DExtras::Quick::Qt3DQuickWindow that has a ritual
-  and that Python can call so far, 13 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'registerAspect', 'setSource', 'engine', 'setCameraAspectRatioMode',
   'cameraAspectRatioMode', 'cameraAspectRatioModeChanged', 'showEvent',
   'onSceneCreated', 'setWindowSurface', 'setCameraAspectModeHelper',
-  'updateCameraAspectRatio'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'updateCameraAspectRatio', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,12 +68,10 @@ class Qt3DQuickWindow(QWindow):
   - Qt's 'Qt3DExtras::Quick::Qt3DQuickWindow::~Qt3DQuickWindow()': the
     destructor: Python never removes a C++
     Qt3DExtras::Quick::Qt3DQuickWindow.
-  - Qt's 'Qt3DQuickWindowPrivate
-    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()': gives
-    'Qt3DExtras::Quick::Qt3DQuickWindowPrivate', which has no cute class yet.
   - Qt's 'const Qt3DQuickWindowPrivate
-    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func() const': gives
-    'Qt3DExtras::Quick::Qt3DQuickWindowPrivate', which has no cute class yet.
+    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func() const': takes in Python
+    what 'Qt3DQuickWindowPrivate
+    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -164,6 +163,9 @@ class Qt3DQuickWindow(QWindow):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::Quick::Qt3DQuickWindow'
+  #  The signals Qt declares in Qt3DExtras::Quick::Qt3DQuickWindow, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('cameraAspectRatioModeChanged',)
 
   #  A C++ Qt3DExtras::Quick::Qt3DQuickWindow Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -540,3 +542,24 @@ class Qt3DQuickWindow(QWindow):
         'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow23updateCameraAspectRa'
         'tioEv',
     )
+
+  def d_func(self) -> Optional[Qt3DExtras.Quick.Qt3DQuickWindowPrivate]:
+    """
+    Calls Qt's 'Qt3DQuickWindowPrivate
+    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-quick-qt3dquickwindow.html#d_func
+
+    Returns
+    -------
+
+    Optional[Qt3DExtras.Quick.Qt3DQuickWindowPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Qt3DQuickWindowPrivate *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow6d_funcEv',
+    )
+    return Qt3DExtras.Quick.Qt3DQuickWindowPrivate._cuteAt(address)

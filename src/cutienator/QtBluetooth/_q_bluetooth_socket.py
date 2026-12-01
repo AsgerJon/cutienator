@@ -7,6 +7,7 @@ QBluetoothSocket binding of the Qt C++
 #  QtBluetooth/qbluetoothsocket.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -48,13 +49,13 @@ class QBluetoothSocket(QIODevice):
   -----------
 
   Every function of Qt's QBluetoothSocket that has a ritual and that Python
-  can call so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'abort',
+  can call so far, 36 names in all: 'metaObject', 'tr', 'd_func', 'abort',
   'close', 'isSequential', 'bytesAvailable', 'bytesToWrite', 'canReadLine',
   'connectToService', 'disconnectFromService', 'localName', 'localAddress',
   'localPort', 'peerName', 'peerAddress', 'peerPort', 'setSocketDescriptor',
   'socketDescriptor', 'socketType', 'state', 'error', 'errorString',
   'setPreferredSecurityFlags', 'preferredSecurityFlags', 'connected',
-  'disconnected', 'errorOccurred', 'stateChanged', 'writeData',
+  'disconnected', 'errorOccurred', 'stateChanged', 'readData', 'writeData',
   'setSocketState', 'setSocketError', 'doDeviceDiscovery',
   'serviceDiscovered', 'discoveryFinished'. It can be made from Python, in 3
   ways; see '__init__'. The data members of Qt's QBluetoothSocket that Python
@@ -72,9 +73,6 @@ class QBluetoothSocket(QIODevice):
     *QBluetoothSocket::d_func()' takes.
   - Qt's 'QBluetoothSocket::~QBluetoothSocket()': the destructor: Python
     never removes a C++ QBluetoothSocket.
-  - Qt's 'qint64 QBluetoothSocket::readData(char *data, qint64 maxSize)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -186,6 +184,11 @@ class QBluetoothSocket(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBluetoothSocket'
+  #  The signals Qt declares in QBluetoothSocket, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'connected', 'disconnected', 'errorOccurred', 'stateChanged',
+  )
 
   #  A C++ QBluetoothSocket Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1022,6 +1025,34 @@ class QBluetoothSocket(QIODevice):
         'ritual_ZN16QBluetoothSocket12stateChangedENS_11SocketStateE',
         state.value,
     )
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QBluetoothSocket::readData(char *data, qint64
+    maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbluetoothsocket.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QBluetoothSocket::readData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN16QBluetoothSocket8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QBluetoothSocket8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

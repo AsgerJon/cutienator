@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -47,7 +48,9 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   Every function of Qt's qdesigner_internal::QDesignerFormWindowManager that
   has a ritual and that Python can call so far, 4 names in all: 'metaObject',
   'tr', 'previewManager', 'showPluginDialog'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's qdesigner_internal::QDesignerFormWindowManager that Python
+  can read are attributes, 1 in all: 'm_unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +64,9 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   - Qt's 'qdesigner_internal::QDesignerFormWindowManager::
     ~QDesignerFormWindowManager()': the destructor: Python never removes a
     C++ qdesigner_internal::QDesignerFormWindowManager.
-  - Qt's 'reads the data member void *
-    qdesigner_internal::QDesignerFormWindowManager::m_unused': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void *
+    qdesigner_internal::QDesignerFormWindowManager::m_unused': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -177,12 +180,32 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerFormWindowManager,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unused.GET
+  def _getM_unused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    qdesigner_internal::QDesignerFormWindowManager::m_unused'.
+    """
+    #  reads the data member void *
+    #      qdesigner_internal::QDesignerFormWindowManager::m_unused
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal26QDesignerFormWindowManager8m_unus'
+        'ed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

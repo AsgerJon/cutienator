@@ -52,20 +52,17 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSValuePrivate that has a ritual and that Python
-  can call so far, 21 names in all: 'tag', 'encodeUndefined', 'encodeNull',
-  'intValue', 'encode', 'boolValue', 'qv4ValuePtr', 'qStringPtr',
-  'fromReturnedValue', 'takeManagedValue', 'asPrimitiveType', 'asQString',
-  'asReturnedValue', 'setString', 'adoptPersistentValue', 'setValue',
-  'manageStringOnV4Heap', 'convertToReturnedValue', 'engine', 'checkEngine',
-  'free'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 23 names in all: 'tag', 'pointer', 'encodePointer',
+  'encodeUndefined', 'encodeNull', 'intValue', 'encode', 'boolValue',
+  'qv4ValuePtr', 'qStringPtr', 'fromReturnedValue', 'takeManagedValue',
+  'asPrimitiveType', 'asQString', 'asReturnedValue', 'setString',
+  'adoptPersistentValue', 'setValue', 'manageStringOnV4Heap',
+  'convertToReturnedValue', 'engine', 'checkEngine', 'free'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void *QJSValuePrivate::pointer(quint64 raw)': gives 'void', which
-    has no cute class yet.
-  - Qt's 'quint64 QJSValuePrivate::encodePointer(void *pointer, Kind tag)':
-    names 'void', which has no cute class yet.
   - Qt's 'quint64 QJSValuePrivate::encode(uint uintValue)': takes in Python
     what 'quint64 QJSValuePrivate::encode(int intValue)' takes.
   - Qt's 'QJSValuePrivate::~QJSValuePrivate()': the destructor: Python
@@ -90,8 +87,8 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QJSValuePrivate back gives a copy the ritual made for
     Python, in a new cute QJSValuePrivate.
   - Each name of Qt's QJSValuePrivate that has no cute function yet,
-    'asManagedType', 'doublePtr', 'encodePointer', 'pointer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'asManagedType', 'doublePtr', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QJSValuePrivate, each a class in here as in
@@ -141,6 +138,59 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
     return QJSValuePrivate.Kind(Rituals.call(
         'ritual_ZN15QJSValuePrivate3tagEy', raw,
     ))
+
+  @staticmethod
+  @overload(int)
+  def pointer(raw: int) -> Optional[int]:
+    """
+    Calls Qt's 'void *QJSValuePrivate::pointer(quint64 raw)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsvalueprivate.html#pointer
+
+    Parameters
+    ----------
+
+    raw : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QJSValuePrivate::pointer(quint64 raw)
+    return Rituals.call('ritual_ZN15QJSValuePrivate7pointerEy', raw)
+
+  @staticmethod
+  @overload(object, Kind)
+  def encodePointer(pointer: object, tag: Kind) -> int:
+    """
+    Calls Qt's 'quint64 QJSValuePrivate::encodePointer(void *pointer, Kind
+    tag)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsvalueprivate.html#encodePointer
+
+    Parameters
+    ----------
+
+    pointer : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    tag : Kind
+      Passed on as its number.
+    """
+    #  quint64 QJSValuePrivate::encodePointer(void *pointer, Kind tag)
+    pointer = CuteMixin._memoryOf(pointer, None, True)
+    return Rituals.call(
+        'ritual_ZN15QJSValuePrivate13encodePointerEPvNS_4KindE',
+        pointer[0], tag.value,
+    )
 
   @staticmethod
   def encodeUndefined() -> int:
@@ -872,25 +922,3 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
         "'QJSValuePrivate.doublePtr' has no cute function yet. Qt's 'double "
         "*QJSValuePrivate::doublePtr(quint64 v)': takes or gives a type "
         "that cannot be passed yet: double *.")
-
-  @staticmethod
-  def encodePointer(*__, **_) -> Never:
-    """
-    Qt's 'quint64 QJSValuePrivate::encodePointer(void *pointer, Kind tag)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSValuePrivate.encodePointer' has no cute function yet. Qt's "
-        "'quint64 QJSValuePrivate::encodePointer(void *pointer, Kind tag)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def pointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QJSValuePrivate::pointer(quint64 raw)': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QJSValuePrivate.pointer' has no cute function yet. Qt's 'void "
-        "*QJSValuePrivate::pointer(quint64 raw)': gives 'void', which has "
-        "no cute class yet.")

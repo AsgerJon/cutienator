@@ -12,6 +12,7 @@ QHttp2Stream binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -57,7 +58,7 @@ class QHttp2Stream(QObject):
   -----------
 
   Every function of Qt's QHttp2Stream that has a ritual and that Python can
-  call so far, 41 names in all: 'metaObject', 'tr', 'streamID',
+  call so far, 42 names in all: 'metaObject', 'tr', 'streamID',
   'isUploadBlocked', 'isUploadingDATA', 'state', 'isActive',
   'isPromisedStream', 'wasReset', 'wasResetbyPeer', 'RST_STREAMCodeReceived',
   'RST_STREAMCodeSent', 'downloadBuffer', 'takeDownloadBuffer',
@@ -66,14 +67,15 @@ class QHttp2Stream(QObject):
   'rstFrameReceived', 'bytesWritten', 'uploadDeviceError', 'uploadFinished',
   'sendRST_STREAM', 'sendDATA', 'sendWINDOW_UPDATE', 'maybeResumeUpload',
   'uploadDeviceReadChannelFinished', 'uploadDeviceDestroyed',
-  'getConnection', 'setState', 'internalSendDATA', 'finishSendDATA',
-  'handleDATA', 'handleRST_STREAM', 'handleWINDOW_UPDATE', 'finishWithError',
-  'streamError'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QHttp2Stream that Python can read are attributes, 11
-  in all: 'm_streamID', 'm_recvWindow', 'm_sendWindow',
-  'm_endStreamAfterDATA', 'm_uploadDevice', 'm_uploadByteDevice',
-  'm_downloadBuffer', 'm_state', 'm_isReserved', 'm_owningByteDevice',
-  'm_configuration'; see the section 'NAMESPACE'.
+  'getConnection', 'setState', 'transitionState', 'internalSendDATA',
+  'finishSendDATA', 'handleDATA', 'handleRST_STREAM', 'handleWINDOW_UPDATE',
+  'finishWithError', 'streamError'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QHttp2Stream that Python can read are
+  attributes, 13 in all: 'm_streamID', 'm_recvWindow', 'm_sendWindow',
+  'm_endStreamAfterDATA', 'm_RST_STREAM_received', 'm_RST_STREAM_sent',
+  'm_uploadDevice', 'm_uploadByteDevice', 'm_downloadBuffer', 'm_state',
+  'm_isReserved', 'm_owningByteDevice', 'm_configuration'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +94,15 @@ class QHttp2Stream(QObject):
   - Qt's 'bool QHttp2Stream::sendHEADERS(const HPack::HttpHeader &headers,
     bool endStream, quint8 priority)': names 'HPack::HttpHeader', which has
     no cute class yet.
-  - Qt's 'void QHttp2Stream::transitionState(StateTransition transition)':
-    names the enum 'QHttp2Stream::StateTransition', whose class cannot be
-    named here.
   - Qt's 'void QHttp2Stream::handleHEADERS(Http2::FrameFlags frameFlags,
     const HPack::HttpHeader &headers)': names 'HPack::HttpHeader', which has
     no cute class yet.
+  - Qt's 'writes the data member std::optional<quint32>
+    QHttp2Stream::m_RST_STREAM_received': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member std::optional<quint32>
+    QHttp2Stream::m_RST_STREAM_sent': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -120,8 +125,8 @@ class QHttp2Stream(QObject):
     and nothing reaches C++.
   - Each name of Qt's QHttp2Stream that has no cute function yet,
     'handleHEADERS', 'headersReceived', 'receivedHeaders', 'sendHEADERS',
-    'transitionState', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QHttp2Stream, each a class in here as in C++,
@@ -140,6 +145,18 @@ class QHttp2Stream(QObject):
     HalfClosedLocal = Kee[int](3)
     HalfClosedRemote = Kee[int](4)
     Closed = Kee[int](5)
+
+  class StateTransition(CuteNum, scoped=True):
+    """
+    The enum 'QHttp2Stream::StateTransition' of Qt, with the 4 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    Open = Kee[int](0)
+    CloseLocal = Kee[int](1)
+    CloseRemote = Kee[int](2)
+    RST = Kee[int](3)
 
   #  The classes Qt writes inside QHttp2Stream, each a class in here as in
   #  C++.
@@ -416,6 +433,14 @@ class QHttp2Stream(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttp2Stream'
+  #  The signals Qt declares in QHttp2Stream, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'headersReceived', 'headersUpdated', 'errorOccurred', 'stateChanged',
+      'promisedStreamReceived', 'uploadBlocked', 'dataReceived',
+      'rstFrameReceived', 'bytesWritten', 'uploadDeviceError',
+      'uploadFinished',
+  )
 
   #  A C++ QHttp2Stream Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -436,6 +461,8 @@ class QHttp2Stream(QObject):
   m_recvWindow = Field()
   m_sendWindow = Field()
   m_endStreamAfterDATA = Field()
+  m_RST_STREAM_received = Field()
+  m_RST_STREAM_sent = Field()
   m_uploadDevice = Field()
   m_uploadByteDevice = Field()
   m_downloadBuffer = Field()
@@ -483,6 +510,38 @@ class QHttp2Stream(QObject):
     return self.uglySide.call(
         'ritual_get_12QHttp2Stream20m_endStreamAfterDATA',
     )
+
+  @m_RST_STREAM_received.GET
+  def _getM_RST_STREAM_received(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<quint32>
+    QHttp2Stream::m_RST_STREAM_received'.
+    """
+    #  reads the data member std::optional<quint32>
+    #      QHttp2Stream::m_RST_STREAM_received
+    address = self.uglySide.call(
+        'ritual_get_12QHttp2Stream21m_RST_STREAM_received',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
+  @m_RST_STREAM_sent.GET
+  def _getM_RST_STREAM_sent(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<quint32>
+    QHttp2Stream::m_RST_STREAM_sent'.
+    """
+    #  reads the data member std::optional<quint32>
+    #      QHttp2Stream::m_RST_STREAM_sent
+    address = self.uglySide.call(
+        'ritual_get_12QHttp2Stream17m_RST_STREAM_sent',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
 
   @m_uploadDevice.GET
   def _getM_uploadDevice(self) -> Optional[QIODevice]:
@@ -1303,6 +1362,26 @@ class QHttp2Stream(QObject):
     #  void QHttp2Stream::uploadDeviceDestroyed()
     self.uglySide.call('ritual_ZN12QHttp2Stream21uploadDeviceDestroyedEv')
 
+  @overload(StateTransition)
+  def transitionState(self, transition: StateTransition) -> None:
+    """
+    Calls Qt's 'void QHttp2Stream::transitionState(StateTransition
+    transition)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttp2stream.html#transitionState
+
+    Parameters
+    ----------
+
+    transition : StateTransition
+      Passed on as its number.
+    """
+    #  void QHttp2Stream::transitionState(StateTransition transition)
+    self.uglySide.call(
+        'ritual_ZN12QHttp2Stream15transitionStateENS_15StateTransitionE',
+        transition.value,
+    )
+
   def internalSendDATA(self) -> None:
     """
     Calls Qt's 'void QHttp2Stream::internalSendDATA()'.
@@ -1509,16 +1588,3 @@ class QHttp2Stream(QObject):
         "QHttp2Stream::sendHEADERS(const HPack::HttpHeader &headers, bool "
         "endStream, quint8 priority)': names 'HPack::HttpHeader', which has "
         "no cute class yet.")
-
-  @staticmethod
-  def transitionState(*__, **_) -> Never:
-    """
-    Qt's 'void QHttp2Stream::transitionState(StateTransition transition)':
-    names the enum 'QHttp2Stream::StateTransition', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QHttp2Stream.transitionState' has no cute function yet. Qt's "
-        "'void QHttp2Stream::transitionState(StateTransition transition)': "
-        "names the enum 'QHttp2Stream::StateTransition', whose class cannot "
-        "be named here.")

@@ -121,6 +121,12 @@ class QtBluezPeripheralApplication(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtBluezPeripheralApplication'
+  #  The signals Qt declares in QtBluezPeripheralApplication, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'errorOccurred', 'registered', 'remoteDeviceAccessEvent',
+      'characteristicValueUpdatedByRemote', 'descriptorValueUpdatedByRemote',
+  )
 
   #  A C++ QtBluezPeripheralApplication Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

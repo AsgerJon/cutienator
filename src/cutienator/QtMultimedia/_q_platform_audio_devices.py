@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -50,12 +51,13 @@ class QPlatformAudioDevices(QObject):
   -----------
 
   Every function of Qt's QPlatformAudioDevices that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr', 'audioInputs',
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'audioInputs',
   'audioOutputs', 'createAudioSource', 'createAudioSink', 'audioInputDevice',
   'audioOutputDevice', 'backendName', 'hasCallbackApi', 'findAudioInputs',
   'findAudioOutputs', 'onAudioInputsChanged', 'onAudioOutputsChanged',
-  'updateAudioInputsCache', 'updateAudioOutputsCache'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'updateAudioInputsCache', 'updateAudioOutputsCache', 'audioInputsChanged',
+  'audioOutputsChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +71,6 @@ class QPlatformAudioDevices(QObject):
   - Qt's 'std::unique_ptr<QPlatformAudioDevices>
     QPlatformAudioDevices::create()': gives a type Python has no way to take
     yet.
-  - Qt's 'void QPlatformAudioDevices::audioInputsChanged(PrivateTag a0)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QPlatformAudioDevices::audioOutputsChanged(PrivateTag a0)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -95,10 +93,169 @@ class QPlatformAudioDevices(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformAudioDevices that has no cute function yet,
-    'audioInputsChanged', 'audioOutputsChanged', 'create',
-    'initVideoDevicesConnection', holds a function that raises
+    'create', 'initVideoDevicesConnection', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QPlatformAudioDevices, each a class in here
+  #  as in C++.
+
+  class PrivateTag(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QPlatformAudioDevices::PrivateTag: a plain Python
+    object standing in front of one C++ QPlatformAudioDevices::PrivateTag.
+
+    C++ hands a QPlatformAudioDevices::PrivateTag around as a copy, so every
+    C++ QPlatformAudioDevices::PrivateTag behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QPlatformAudioDevices::PrivateTag yet. It can be made
+    from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QPlatformAudioDevices::PrivateTag::~PrivateTag()': the
+      destructor: Python removes its C++ QPlatformAudioDevices::PrivateTag by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QPlatformAudioDevices::PrivateTag is created at the first use,
+      not by 'QPlatformAudioDevices::PrivateTag(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QPlatformAudioDevices::PrivateTag back gives a copy
+      the ritual made for Python, in a new cute
+      QPlatformAudioDevices::PrivateTag.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QPlatformAudioDevices::PrivateTag'
+
+    #  Qt's '~QPlatformAudioDevices::PrivateTag()'. Naming it makes this a
+    #  value class: Python owns every C++ QPlatformAudioDevices::PrivateTag
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN21QPlatformAudioDevices10PrivateTagD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PrivateTag:
+      """
+      Gives a new QPlatformAudioDevices::PrivateTag made by Qt's copy
+      constructor: a C++ QPlatformAudioDevices::PrivateTag of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QPlatformAudioDevices.PrivateTag(self)
+
+    def __deepcopy__(self, memo: dict) -> PrivateTag:
+      """As '__copy__': C++ copies a QPlatformAudioDevices::PrivateTag whole."""
+      return QPlatformAudioDevices.PrivateTag(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPlatformAudioDevices::PrivateTag::PrivateTag()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qplatformaudiodevices-privatetag.html#PrivateTag
+      """
+      #  QPlatformAudioDevices::PrivateTag::PrivateTag()
+      self._noteCreation(
+          QPlatformAudioDevices.PrivateTag, lambda: Rituals.call(
+              'ritual_ZN21QPlatformAudioDevices10PrivateTagC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QPlatformAudioDevices.PrivateTag) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPlatformAudioDevices::PrivateTag::PrivateTag(const
+      QPlatformAudioDevices::PrivateTag &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qplatformaudiodevices-privatetag.html#PrivateTag
+
+      Parameters
+      ----------
+
+      other : QPlatformAudioDevices.PrivateTag
+        Passed on as a value: Qt reads the C++
+        QPlatformAudioDevices::PrivateTag, which stays Python's own.
+      """
+      #  QPlatformAudioDevices::PrivateTag::PrivateTag(const
+      #      QPlatformAudioDevices::PrivateTag &other)
+      self._noteCreation(
+          QPlatformAudioDevices.PrivateTag, lambda: Rituals.call(
+              'ritual_ZN21QPlatformAudioDevices10PrivateTagC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +311,9 @@ class QPlatformAudioDevices(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformAudioDevices'
+  #  The signals Qt declares in QPlatformAudioDevices, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('audioInputsChanged', 'audioOutputsChanged')
 
   #  A C++ QPlatformAudioDevices Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -673,29 +833,51 @@ class QPlatformAudioDevices(QObject):
         'ritual_ZN21QPlatformAudioDevices23updateAudioOutputsCacheEv',
     )
 
-  @staticmethod
-  def audioInputsChanged(*__, **_) -> Never:
+  @overload(PrivateTag)
+  def audioInputsChanged(self, a0: PrivateTag) -> None:
     """
-    Qt's 'void QPlatformAudioDevices::audioInputsChanged(PrivateTag a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioDevices.audioInputsChanged' has no cute function "
-        "yet. Qt's 'void "
-        "QPlatformAudioDevices::audioInputsChanged(PrivateTag a0)': takes a "
-        "type Python has no way to hand over yet.")
+    Calls Qt's 'void QPlatformAudioDevices::audioInputsChanged(PrivateTag
+    a0)'.
 
-  @staticmethod
-  def audioOutputsChanged(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudiodevices.html#audioInputsChanged
+
+    Parameters
+    ----------
+
+    a0 : PrivateTag
+      Passed on as a value: Qt reads the C++
+      QPlatformAudioDevices::PrivateTag, which stays Python's own.
     """
-    Qt's 'void QPlatformAudioDevices::audioOutputsChanged(PrivateTag a0)':
-    takes a type Python has no way to hand over yet.
+    #  void QPlatformAudioDevices::audioInputsChanged(PrivateTag a0)
+    self.uglySide.call(
+        'ritual_ZN21QPlatformAudioDevices18audioInputsChangedENS_10PrivateT'
+        'agE',
+        self._valueOf(a0),
+    )
+
+  @overload(PrivateTag)
+  def audioOutputsChanged(self, a0: PrivateTag) -> None:
     """
-    raise NotImplementedError(
-        "'QPlatformAudioDevices.audioOutputsChanged' has no cute function "
-        "yet. Qt's 'void "
-        "QPlatformAudioDevices::audioOutputsChanged(PrivateTag a0)': takes "
-        "a type Python has no way to hand over yet.")
+    Calls Qt's 'void QPlatformAudioDevices::audioOutputsChanged(PrivateTag
+    a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudiodevices.html#audioOutputsChanged
+
+    Parameters
+    ----------
+
+    a0 : PrivateTag
+      Passed on as a value: Qt reads the C++
+      QPlatformAudioDevices::PrivateTag, which stays Python's own.
+    """
+    #  void QPlatformAudioDevices::audioOutputsChanged(PrivateTag a0)
+    self.uglySide.call(
+        'ritual_ZN21QPlatformAudioDevices19audioOutputsChangedENS_10Private'
+        'TagE',
+        self._valueOf(a0),
+    )
 
   @staticmethod
   def create(*__, **_) -> Never:

@@ -59,17 +59,17 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QScxmlStateMachinePrivate that has a ritual and that
-  Python can call so far, 55 names in all: 'q_func', 'get',
+  Python can call so far, 56 names in all: 'q_func', 'get',
   'generateSessionId', 'parserData', 'setIsInvoked', 'addService',
   'removeService', 'serviceFactory', 'executeInitialSetup', 'routeEvent',
   'postEvent', 'submitDelayedEvent', 'submitError', 'start', 'pause',
   'processEvents', 'setEvent', 'resetEvent', 'emitStateActive',
   'emitInvokedServicesChanged', 'attach', 'configuration', 'updateMetaCache',
   'exitInterpreter', 'returnDoneEvent', 'removeConflictingTransitions',
-  'microstep', 'exitStates', 'computeExitSet', 'executeTransitionContent',
-  'enterStates', 'computeEntrySet', 'addDescendantStatesToEnter',
-  'addAncestorStatesToEnter', 'hasDescendant', 'allDescendants',
-  'isDescendant', 'isInFinalState', 'getTransitionDomain',
+  'getProperAncestors', 'microstep', 'exitStates', 'computeExitSet',
+  'executeTransitionContent', 'enterStates', 'computeEntrySet',
+  'addDescendantStatesToEnter', 'addAncestorStatesToEnter', 'hasDescendant',
+  'allDescendants', 'isDescendant', 'isInFinalState', 'getTransitionDomain',
   'getEffectiveTargetStates', 'isInitializedChanged',
   '_qt_property_m_isInitialized_offset', 'initialValuesChanged',
   '_qt_property_m_initialValues_offset', 'loaderChanged',
@@ -102,9 +102,6 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     &enabledTransitions, const std::vector<int> &configInDocumentOrder,
     QScxmlEvent *event) const': names 'std::vector<int>', which has no cute
     class yet.
-  - Qt's 'void QScxmlStateMachinePrivate::getProperAncestors(std::vector<int>
-    *ancestors, int state1, int state2) const': names 'std::vector<int>',
-    which has no cute class yet.
   - Qt's 'bool QScxmlStateMachinePrivate::allInFinalStates(const
     std::vector<int> &states) const': names 'std::vector<int>', which has no
     cute class yet.
@@ -114,8 +111,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   - Qt's 'int QScxmlStateMachinePrivate::findLCCA(OrderedSet &&states)
     const': takes a type Python has no way to hand over yet.
   - Qt's 'writes the data member const StateTable *
-    QScxmlStateMachinePrivate::m_stateTable': names
-    'QScxmlStateMachinePrivate::StateTable', which has no cute class yet.
+    QScxmlStateMachinePrivate::m_stateTable': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -135,10 +132,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QScxmlStateMachinePrivate.
   - Each name of Qt's QScxmlStateMachinePrivate that has no cute function
-    yet, 'allInFinalStates', 'findLCCA', 'getChildStates',
-    'getProperAncestors', 'historyStates', 'nameMatch', 'selectTransitions',
-    'someInFinalStates', 'stateNames', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'allInFinalStates', 'findLCCA', 'getChildStates', 'historyStates',
+    'nameMatch', 'selectTransitions', 'someInFinalStates', 'stateNames',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QScxmlStateMachinePrivate, each a class in
@@ -336,6 +333,274 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class InvokedService(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QScxmlStateMachinePrivate::InvokedService: a plain
+    Python object standing in front of one C++
+    QScxmlStateMachinePrivate::InvokedService.
+
+    C++ hands a QScxmlStateMachinePrivate::InvokedService around as a copy,
+    so every C++ QScxmlStateMachinePrivate::InvokedService behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QScxmlStateMachinePrivate::InvokedService yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QScxmlStateMachinePrivate::InvokedService that Python can read are
+    attributes, 3 in all: 'invokingState', 'service', 'serviceName'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QScxmlStateMachinePrivate::InvokedService::~InvokedService()':
+      the destructor: Python removes its C++
+      QScxmlStateMachinePrivate::InvokedService by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QScxmlStateMachinePrivate::InvokedService is created at the
+      first use, not by 'QScxmlStateMachinePrivate::InvokedService(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QScxmlStateMachinePrivate::InvokedService back
+      gives a copy the ritual made for Python, in a new cute
+      QScxmlStateMachinePrivate::InvokedService.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QScxmlStateMachinePrivate::InvokedService'
+
+    #  Qt's '~QScxmlStateMachinePrivate::InvokedService()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QScxmlStateMachinePrivate::InvokedService behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QScxmlStateMachinePrivate::InvokedService,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    invokingState = Field()
+    service = Field()
+    serviceName = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @invokingState.GET
+    def _getInvokingState(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QScxmlStateMachinePrivate::InvokedService::invokingState'.
+      """
+      #  reads the data member int
+      #      QScxmlStateMachinePrivate::InvokedService::invokingState
+      return self.uglySide.call(
+          'ritual_get_25QScxmlStateMachinePrivate14InvokedService13invoking'
+          'State',
+      )
+
+    @service.GET
+    def _getService(self) -> Optional[QScxmlInvokableService]:
+      """
+      Reads Qt's data member 'QScxmlInvokableService *
+      QScxmlStateMachinePrivate::InvokedService::service'.
+      """
+      #  reads the data member QScxmlInvokableService *
+      #      QScxmlStateMachinePrivate::InvokedService::service
+      address = self.uglySide.call(
+          'ritual_get_25QScxmlStateMachinePrivate14InvokedService7service',
+      )
+      from . import QScxmlInvokableService
+      return QScxmlInvokableService._cuteAt(address)
+
+    @serviceName.GET
+    def _getServiceName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QScxmlStateMachinePrivate::InvokedService::serviceName'.
+      """
+      #  reads the data member QString
+      #      QScxmlStateMachinePrivate::InvokedService::serviceName
+      return self.uglySide.call(
+          'ritual_get_25QScxmlStateMachinePrivate14InvokedService11serviceN'
+          'ame',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @invokingState.SET
+    def _setInvokingState(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QScxmlStateMachinePrivate::InvokedService::invokingState'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('invokingState', value, int)
+      #  writes the data member int
+      #      QScxmlStateMachinePrivate::InvokedService::invokingState
+      self.uglySide.call(
+          'ritual_set_25QScxmlStateMachinePrivate14InvokedService13invoking'
+          'State',
+          value,
+      )
+
+    @service.SET
+    def _setService(self, value: QScxmlInvokableService) -> None:
+      """
+      Writes Qt's data member 'QScxmlInvokableService *
+      QScxmlStateMachinePrivate::InvokedService::service'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QScxmlInvokableService
+      if not isinstance(value, (QScxmlInvokableService, NoneType)):
+        raise TypeException(
+            'service', value, QScxmlInvokableService, NoneType)
+      #  writes the data member QScxmlInvokableService *
+      #      QScxmlStateMachinePrivate::InvokedService::service
+      self.uglySide.call(
+          'ritual_set_25QScxmlStateMachinePrivate14InvokedService7service',
+          self._addressOf(value),
+      )
+
+    @serviceName.SET
+    def _setServiceName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QScxmlStateMachinePrivate::InvokedService::serviceName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('serviceName', value, str)
+      #  writes the data member QString
+      #      QScxmlStateMachinePrivate::InvokedService::serviceName
+      self.uglySide.call(
+          'ritual_set_25QScxmlStateMachinePrivate14InvokedService11serviceN'
+          'ame',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> InvokedService:
+      """
+      Gives a new QScxmlStateMachinePrivate::InvokedService made by Qt's copy
+      constructor: a C++ QScxmlStateMachinePrivate::InvokedService of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QScxmlStateMachinePrivate.InvokedService(self)
+
+    def __deepcopy__(self, memo: dict) -> InvokedService:
+      """As '__copy__': C++ copies a QScxmlStateMachinePrivate::InvokedService whole."""
+      return QScxmlStateMachinePrivate.InvokedService(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlStateMachinePrivate::InvokedService::InvokedService()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlstatemachineprivate-invokedservice.html
+      """
+      #  QScxmlStateMachinePrivate::InvokedService::InvokedService()
+      self._noteCreation(
+          QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.call(
+              'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QScxmlStateMachinePrivate.InvokedService,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlStateMachinePrivate::InvokedService::InvokedService(const
+      QScxmlStateMachinePrivate::InvokedService &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlstatemachineprivate-invokedservice.html
+
+      Parameters
+      ----------
+
+      other : QScxmlStateMachinePrivate.InvokedService
+        Passed on as a value: Qt reads the C++
+        QScxmlStateMachinePrivate::InvokedService, which stays Python's own.
+      """
+      #  QScxmlStateMachinePrivate::InvokedService::InvokedService(const
+      #      QScxmlStateMachinePrivate::InvokedService &other)
+      self._noteCreation(
+          QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.call(
+              'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   class OrderedSet(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QScxmlStateMachinePrivate::OrderedSet: a plain
@@ -368,9 +633,15 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       &QScxmlStateMachinePrivate::OrderedSet::list() const': gives
       'std::vector<int>', which has no cute class yet.
     - Qt's 'const_iterator QScxmlStateMachinePrivate::OrderedSet::begin()
-      const': gives a type Python has no way to take yet.
+      const': gives an iterator of C++,
+      'QScxmlStateMachinePrivate::OrderedSet::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'const_iterator QScxmlStateMachinePrivate::OrderedSet::end()
-      const': gives a type Python has no way to take yet.
+      const': gives an iterator of C++,
+      'QScxmlStateMachinePrivate::OrderedSet::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QScxmlStateMachinePrivate::OrderedSet::~OrderedSet()': the
       destructor: Python removes its C++
       QScxmlStateMachinePrivate::OrderedSet by it, and has no other use for
@@ -642,25 +913,37 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     def begin(*__, **_) -> Never:
       """
       Qt's 'const_iterator QScxmlStateMachinePrivate::OrderedSet::begin()
-      const': gives a type Python has no way to take yet.
+      const': gives an iterator of C++,
+      'QScxmlStateMachinePrivate::OrderedSet::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QScxmlStateMachinePrivate.OrderedSet.begin' has no cute "
           "function yet. Qt's 'const_iterator "
-          "QScxmlStateMachinePrivate::OrderedSet::begin() const': gives a "
-          "type Python has no way to take yet.")
+          "QScxmlStateMachinePrivate::OrderedSet::begin() const': gives an "
+          "iterator of C++, "
+          "'QScxmlStateMachinePrivate::OrderedSet::const_iterator', which "
+          "has no cute class: '__iter__' goes through the elements where "
+          "the class has 'at' and 'size'.")
 
     @staticmethod
     def end(*__, **_) -> Never:
       """
       Qt's 'const_iterator QScxmlStateMachinePrivate::OrderedSet::end()
-      const': gives a type Python has no way to take yet.
+      const': gives an iterator of C++,
+      'QScxmlStateMachinePrivate::OrderedSet::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QScxmlStateMachinePrivate.OrderedSet.end' has no cute function "
           "yet. Qt's 'const_iterator "
-          "QScxmlStateMachinePrivate::OrderedSet::end() const': gives a "
-          "type Python has no way to take yet.")
+          "QScxmlStateMachinePrivate::OrderedSet::end() const': gives an "
+          "iterator of C++, "
+          "'QScxmlStateMachinePrivate::OrderedSet::const_iterator', which "
+          "has no cute class: '__iter__' goes through the elements where "
+          "the class has 'at' and 'size'.")
 
     @staticmethod
     def list(*__, **_) -> Never:
@@ -2413,6 +2696,43 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
         self._addressOf(enabledTransitions),
     )
 
+  @overload(int, int, int)
+  @overload(NoneType, int, int)
+  def getProperAncestors(
+      self,
+      ancestors: Optional[int],
+      state1: int,
+      state2: int,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QScxmlStateMachinePrivate::getProperAncestors(std::vector<int>
+    *ancestors, int state1, int state2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineprivate.html#getProperAncestors
+
+    Parameters
+    ----------
+
+    ancestors : Optional[int]
+      The address of a 'std::vector<int>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    state1 : int
+      Passed on as it is.
+
+    state2 : int
+      Passed on as it is.
+    """
+    #  void QScxmlStateMachinePrivate::getProperAncestors(std::vector<int>
+    #      *ancestors, int state1, int state2) const
+    self.uglySide.call(
+        'ritual_ZNK25QScxmlStateMachinePrivate18getProperAncestorsEPSt6vect'
+        'orIiSaIiEEii',
+        ancestors, state1, state2,
+    )
+
   @overload(OrderedSet)
   def microstep(self, enabledTransitions: OrderedSet) -> None:
     """
@@ -2814,20 +3134,6 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
         "&state) const': the compiler refuses its ritual as it would be "
         "written here: use of undeclared identifier 'StateTable'; did you "
         "mean 'QScxmlExecutableContent::StateTable'?.")
-
-  @staticmethod
-  def getProperAncestors(*__, **_) -> Never:
-    """
-    Qt's 'void QScxmlStateMachinePrivate::getProperAncestors(std::vector<int>
-    *ancestors, int state1, int state2) const': names 'std::vector<int>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachinePrivate.getProperAncestors' has no cute "
-        "function yet. Qt's 'void "
-        "QScxmlStateMachinePrivate::getProperAncestors(std::vector<int> "
-        "*ancestors, int state1, int state2) const': names "
-        "'std::vector<int>', which has no cute class yet.")
 
   @staticmethod
   def historyStates(*__, **_) -> Never:

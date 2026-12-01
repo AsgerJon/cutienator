@@ -30,13 +30,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QNonContiguousByteDevice, QUrl
-  from . import QNetworkReplyHttpImpl, QSslConfiguration
+  from . import QNetworkReplyHttpImpl, QSslConfiguration, QSslError
   from . import QSslPreSharedKeyAuthenticator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSslConfiguration = WAIT['QSslConfiguration']
+  QSslError = WAIT['QSslError']
   QSslPreSharedKeyAuthenticator = WAIT['QSslPreSharedKeyAuthenticator']
   QUrl = WAIT['QUrl']
 
@@ -58,7 +59,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   -----------
 
   Every function of Qt's QNetworkReplyHttpImplPrivate that has a ritual and
-  that Python can call so far, 31 names in all: 'convert',
+  that Python can call so far, 32 names in all: 'convert',
   '_q_bufferOutgoingData', '_q_bufferOutgoingDataFinished',
   '_q_cacheSaveDeviceAboutToClose', '_q_finished', 'finished', 'error',
   '_q_error', '_q_metaDataChanged', 'checkForRedirect',
@@ -66,12 +67,12 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   'completeCacheSave', 'setCachingEnabled', 'isCachingEnabled',
   'isCachingAllowed', 'canResume', 'setResumeOffset', 'invalidateCache',
   'getRedirectOperation', 'createRedirectRequest', 'isHttpRedirectResponse',
-  'replyFinished', 'httpError', 'replyEncrypted',
+  'replyFinished', 'httpError', 'replyEncrypted', 'replySslErrors',
   'replySslConfigurationChanged',
   'replyPreSharedKeyAuthenticationRequiredSlot', 'resetUploadDataSlot',
   'sentUploadDataSlot', 'q_func'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QNetworkReplyHttpImplPrivate that
-  Python can read are attributes, 27 in all: 'manager', 'managerPrivate',
+  Python can read are attributes, 28 in all: 'manager', 'managerPrivate',
   'httpRequest', 'synchronous', 'state', 'statusCode', 'reasonPhrase',
   'uploadByteDevicePosition', 'uploadDeviceChoking', 'outgoingData',
   'bytesUploaded', 'cacheLoadDevice', 'loadingFromCache', 'cacheSaveDevice',
@@ -79,23 +80,21 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   'resumeOffset', 'bytesDownloaded', 'bytesBuffered',
   'lastReadyReadEmittedSize', 'transferTimeout',
   'downloadBufferReadPosition', 'downloadBufferCurrentSize',
-  'pendingIgnoreAllSslErrors', 'pendingIgnoreSslErrorsList',
-  'redirectRequest'; see the section 'NAMESPACE'.
+  'downloadZerocopyBuffer', 'pendingIgnoreAllSslErrors',
+  'pendingIgnoreSslErrorsList', 'redirectRequest'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNetworkReplyHttpImplPrivate::~QNetworkReplyHttpImplPrivate()': the
     destructor: Python never removes a C++ QNetworkReplyHttpImplPrivate.
-  - Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const
-    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': names
-    'QList<QSslError>', which has no cute class yet.
   - Qt's 'const QNetworkReplyHttpImpl *QNetworkReplyHttpImplPrivate::q_func()
     const': takes in Python what 'QNetworkReplyHttpImpl
     *QNetworkReplyHttpImplPrivate::q_func()' takes.
-  - Qt's 'reads the data member char *
-    QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer': gives 'char',
-    which has no cute class yet.
+  - Qt's 'writes the data member char *
+    QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -123,7 +122,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     'httpAuthenticationRequired', 'initCacheSaveDevice',
     'loadFromCacheIfAllowed', 'onRedirected', 'postRequest',
     'proxyAuthenticationRequired', 'replyDownloadData',
-    'replyDownloadMetaData', 'replyDownloadProgressSlot', 'replySslErrors',
+    'replyDownloadMetaData', 'replyDownloadProgressSlot',
     'sendCacheContents', 'setupTransferTimeout',
     'uploadByteDeviceReadyReadSlot', 'wantUploadDataSlot', holds a function
     that raises 'NotImplementedError', and its docstring says why.
@@ -215,6 +214,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   transferTimeout = Field()
   downloadBufferReadPosition = Field()
   downloadBufferCurrentSize = Field()
+  downloadZerocopyBuffer = Field()
   pendingIgnoreAllSslErrors = Field()
   pendingIgnoreSslErrorsList = Field()
   redirectRequest = Field()
@@ -534,6 +534,18 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     return self.uglySide.call(
         'ritual_get_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSi'
         'ze',
+    )
+
+  @downloadZerocopyBuffer.GET
+  def _getDownloadZerocopyBuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char *
+    QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer'.
+    """
+    #  reads the data member char *
+    #      QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate22downloadZerocopyBuffer',
     )
 
   @pendingIgnoreAllSslErrors.GET
@@ -1544,6 +1556,48 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
         'ritual_ZN28QNetworkReplyHttpImplPrivate14replyEncryptedEv',
     )
 
+  @overload(QList[QSslError], int)
+  @overload(QList[QSslError], NoneType)
+  def replySslErrors(
+      self,
+      list: QList[QSslError],
+      toBeIgnored: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const
+    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreplyhttpimplprivate.html#replySslErrors
+
+    Parameters
+    ----------
+
+    list : QList[QSslError]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    toBeIgnored : Optional[int]
+      The address of a 'QList<QSslError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ignoreAll', in that order.
+    """
+    #  void QNetworkReplyHttpImplPrivate::replySslErrors(const
+    #      QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)
+    ignoreAll = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN28QNetworkReplyHttpImplPrivate14replySslErrorsERK5QListI9'
+        'QSslErrorEPbPS2_',
+        self._valueOf(list), ctypes.addressof(ignoreAll), toBeIgnored,
+    )
+    return ignoreAll.value
+
   @overload(QSslConfiguration)
   def replySslConfigurationChanged(
       self,
@@ -1922,19 +1976,6 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
         "'QNetworkReplyPrivate::progressSignalInterval', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def replySslErrors(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const
-    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': names
-    'QList<QSslError>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkReplyHttpImplPrivate.replySslErrors' has no cute function "
-        "yet. Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const "
-        "QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': names "
-        "'QList<QSslError>', which has no cute class yet.")
 
   @staticmethod
   def sendCacheContents(*__, **_) -> Never:

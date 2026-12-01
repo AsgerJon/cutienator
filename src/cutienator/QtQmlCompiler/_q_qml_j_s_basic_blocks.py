@@ -18,9 +18,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQml import QV4
@@ -54,30 +55,23 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   -----------
 
   Every function of Qt's QQmlJSBasicBlocks that has a ritual and that Python
-  can call so far, 18 names in all: 'run', 'basicBlocksValidation',
-  'objectAndArrayDefinitions', 'endInstruction', 'generate_Jump',
-  'generate_JumpTrue', 'generate_JumpFalse', 'generate_JumpNoException',
-  'generate_JumpNotUndefined', 'generate_IteratorNext',
-  'generate_GetOptionalLookup', 'generate_Ret', 'generate_ThrowException',
-  'generate_DefineArray', 'generate_DefineObjectLiteral',
-  'generate_Construct', 'dumpBasicBlocks', 'dumpDOTGraph'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJSBasicBlocks that Python can read are attributes, 4 in all:
-  'm_context', 'm_objectAndArrayDefinitions', 'm_skipUntilNextLabel',
-  'm_hadBackJumps'; see the section 'NAMESPACE'.
+  can call so far, 20 names in all: 'run', 'basicBlocksValidation',
+  'objectAndArrayDefinitions', 'startInstruction', 'endInstruction',
+  'generate_Jump', 'generate_JumpTrue', 'generate_JumpFalse',
+  'generate_JumpNoException', 'generate_JumpNotUndefined',
+  'generate_IteratorNext', 'generate_GetOptionalLookup', 'generate_Ret',
+  'generate_ThrowException', 'generate_DefineArray',
+  'generate_DefineObjectLiteral', 'generate_Construct', 'processJump',
+  'dumpBasicBlocks', 'dumpDOTGraph'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQmlJSBasicBlocks that Python can
+  read are attributes, 4 in all: 'm_context', 'm_objectAndArrayDefinitions',
+  'm_skipUntilNextLabel', 'm_hadBackJumps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlJSBasicBlocks::~QQmlJSBasicBlocks()': the destructor: Python
     never removes a C++ QQmlJSBasicBlocks.
-  - Qt's 'QV4::Moth::ByteCodeHandler::Verdict
-    QQmlJSBasicBlocks::startInstruction(QV4::Moth::Instr::Type type)': gives
-    the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot be
-    named here.
-  - Qt's 'void QQmlJSBasicBlocks::processJump(int offset, JumpMode mode)':
-    names the enum 'QQmlJSBasicBlocks::JumpMode', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -98,9 +92,21 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   - Python never removes the C++ QQmlJSBasicBlocks.
   - Each name of Qt's QQmlJSBasicBlocks that has no cute function yet,
     'basicBlockForInstruction', 'constBasicBlockForInstruction',
-    'findBasicBlockForInstruction', 'processJump', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'findBasicBlockForInstruction', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlJSBasicBlocks, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class JumpMode(CuteNum):
+    """
+    The enum 'QQmlJSBasicBlocks::JumpMode' of Qt, with the 2 names Qt gives
+    in it.
+    """
+
+    Unconditional = Kee[int](0)
+    Conditional = Kee[int](1)
 
   #  The classes Qt writes inside QQmlJSBasicBlocks, each a class in here as
   #  in C++.
@@ -717,6 +723,45 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
     return QQmlJSBasicBlocks.BasicBlocksValidationResult._cuteOwning(address)
 
   @overload(QV4.Moth.Instr.Type)
+  def startInstruction(
+      self,
+      type: QV4.Moth.Instr.Type,
+  ) -> QV4.Moth.ByteCodeHandler.Verdict:
+    """
+    Calls Qt's 'QV4::Moth::ByteCodeHandler::Verdict
+    QQmlJSBasicBlocks::startInstruction(QV4::Moth::Instr::Type type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsbasicblocks.html#startInstruction
+
+    Parameters
+    ----------
+
+    type : QV4.Moth.Instr.Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QV4.Moth.ByteCodeHandler.Verdict
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QV4.Moth.ByteCodeHandler.Verdict(number)' gives.
+    """
+    #  QV4::Moth::ByteCodeHandler::Verdict
+    #      QQmlJSBasicBlocks::startInstruction(QV4::Moth::Instr::Type type)
+    ritual = (
+        'ritual_ZN17QQmlJSBasicBlocks16startInstructionEN3QV44Moth5Instr4Ty'
+        'peE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QQmlJSBasicBlocks16startInstructionEN3QV44Moth5In'
+          'str4TypeE')
+    return QV4.Moth.ByteCodeHandler.Verdict(self.uglySide.call(
+        ritual, type.value,
+    ))
+
+  @overload(QV4.Moth.Instr.Type)
   def endInstruction(self, type: QV4.Moth.Instr.Type) -> None:
     """
     Calls Qt's 'void QQmlJSBasicBlocks::endInstruction(QV4::Moth::Instr::Type
@@ -1007,6 +1052,29 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
       ritual = 'ritual_own_ZN17QQmlJSBasicBlocks18generate_ConstructEiii'
     self.uglySide.call(ritual, func, argc, argv)
 
+  @overload(int, JumpMode)
+  def processJump(self, offset: int, mode: JumpMode) -> None:
+    """
+    Calls Qt's 'void QQmlJSBasicBlocks::processJump(int offset, JumpMode
+    mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsbasicblocks.html#processJump
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    mode : JumpMode
+      Passed on as its number.
+    """
+    #  void QQmlJSBasicBlocks::processJump(int offset, JumpMode mode)
+    self.uglySide.call(
+        'ritual_ZN17QQmlJSBasicBlocks11processJumpEiNS_8JumpModeE',
+        offset, mode.value,
+    )
+
   def dumpBasicBlocks(self) -> None:
     """
     Calls Qt's 'void QQmlJSBasicBlocks::dumpBasicBlocks()'.
@@ -1072,16 +1140,3 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
         "function yet. Qt's "
         "'QQmlJSBasicBlocks::findBasicBlockForInstruction': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def processJump(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSBasicBlocks::processJump(int offset, JumpMode mode)':
-    names the enum 'QQmlJSBasicBlocks::JumpMode', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSBasicBlocks.processJump' has no cute function yet. Qt's "
-        "'void QQmlJSBasicBlocks::processJump(int offset, JumpMode mode)': "
-        "names the enum 'QQmlJSBasicBlocks::JumpMode', whose class cannot "
-        "be named here.")

@@ -30,11 +30,16 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QRangeModelDetails::ConnectionStorage: a plain Python
   object standing in front of one C++ QRangeModelDetails::ConnectionStorage.
 
+  C++ hands a QRangeModelDetails::ConnectionStorage around as a copy, so
+  every C++ QRangeModelDetails::ConnectionStorage behind a cute one is
+  Python's own: it is removed, by the ritual named in '__delete_ritual__',
+  when the cute object goes.
+
   What exists
   -----------
 
   No function of Qt's QRangeModelDetails::ConnectionStorage yet. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QRangeModelDetails::ConnectionStorage that Python can read are attributes,
   1 in all: 'context'; see the section 'NAMESPACE'.
 
@@ -42,8 +47,8 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QRangeModelDetails::ConnectionStorage::~ConnectionStorage()': the
-    destructor: Python never removes a C++
-    QRangeModelDetails::ConnectionStorage.
+    destructor: Python removes its C++ QRangeModelDetails::ConnectionStorage
+    by it, and has no other use for it.
 
   What to expect
   --------------
@@ -55,7 +60,9 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QRangeModelDetails::ConnectionStorage.
+  - A function giving a QRangeModelDetails::ConnectionStorage back gives a
+    copy the ritual made for Python, in a new cute
+    QRangeModelDetails::ConnectionStorage.
   """
 
   #  The classes Qt writes inside QRangeModelDetails::ConnectionStorage, each
@@ -346,6 +353,11 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRangeModelDetails::ConnectionStorage'
 
+  #  Qt's '~QRangeModelDetails::ConnectionStorage()'. Naming it makes this a
+  #  value class: Python owns every C++ QRangeModelDetails::ConnectionStorage
+  #  behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN18QRangeModelDetails17ConnectionStorageD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -410,6 +422,18 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ConnectionStorage:
+    """
+    Gives a new QRangeModelDetails::ConnectionStorage made by Qt's copy
+    constructor: a C++ QRangeModelDetails::ConnectionStorage of its own,
+    which Python owns, holding what this one holds.
+    """
+    return ConnectionStorage(self)
+
+  def __deepcopy__(self, memo: dict) -> ConnectionStorage:
+    """As '__copy__': C++ copies a QRangeModelDetails::ConnectionStorage whole."""
+    return ConnectionStorage(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,6 +451,31 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     #  QRangeModelDetails::ConnectionStorage::ConnectionStorage()
     self._noteCreation(ConnectionStorage, lambda: Rituals.call(
         'ritual_ZN18QRangeModelDetails17ConnectionStorageC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ConnectionStorage) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRangeModelDetails::ConnectionStorage::ConnectionStorage(const
+    QRangeModelDetails::ConnectionStorage &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodeldetails-connectionstorage.html
+
+    Parameters
+    ----------
+
+    other : ConnectionStorage
+      Passed on as a value: Qt reads the C++
+      QRangeModelDetails::ConnectionStorage, which stays Python's own.
+    """
+    #  QRangeModelDetails::ConnectionStorage::ConnectionStorage(const
+    #      QRangeModelDetails::ConnectionStorage &other)
+    self._noteCreation(ConnectionStorage, lambda: Rituals.call(
+        'ritual_ZN18QRangeModelDetails17ConnectionStorageC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

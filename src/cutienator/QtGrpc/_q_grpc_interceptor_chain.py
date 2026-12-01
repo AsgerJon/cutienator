@@ -11,13 +11,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QGrpcInterceptorChainPrivate
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
@@ -29,9 +37,11 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorChain that has a ritual and that
-  Python can call so far, 7 names in all: 'swap', 'clear', 'size', 'isEmpty',
-  'empty', 'hasHandlerFor', 'warnNullInterceptor'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'swap', 'clear', 'size', 'isEmpty',
+  'empty', 'hasHandlerFor', 'warnNullInterceptor', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGrpcInterceptorChain that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,15 +55,10 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'bool QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn
     deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>
-    bindings)': names 'void', which has no cute class yet.
-  - Qt's 'QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()':
-    gives 'QGrpcInterceptorChainPrivate', which has no cute class yet.
+    bindings)': takes a type Python has no way to hand over yet.
   - Qt's 'const QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()
-    const': gives 'QGrpcInterceptorChainPrivate', which has no cute class
-    yet.
-  - Qt's 'reads the data member QGrpcInterceptorChainPrivate *
-    QGrpcInterceptorChain::d_ptr': gives 'QGrpcInterceptorChainPrivate',
-    which has no cute class yet.
+    const': takes in Python what 'QGrpcInterceptorChainPrivate
+    *QGrpcInterceptorChain::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -73,9 +78,9 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcInterceptorChain.
   - Each name of Qt's QGrpcInterceptorChain that has no cute function yet,
-    'add', 'addHelper', 'addImpl', 'capabilities', 'capabilitiesAt',
-    'd_func', 'set', 'setHelper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'add', 'addHelper', 'addImpl', 'capabilities', 'capabilitiesAt', 'set',
+    'setHelper', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,12 +100,30 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGrpcInterceptorChain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QGrpcInterceptorChainPrivate]:
+    """
+    Reads Qt's data member 'QGrpcInterceptorChainPrivate *
+    QGrpcInterceptorChain::d_ptr'.
+    """
+    #  reads the data member QGrpcInterceptorChainPrivate *
+    #      QGrpcInterceptorChain::d_ptr
+    address = self.uglySide.call('ritual_get_21QGrpcInterceptorChain5d_ptr')
+    from . import QGrpcInterceptorChainPrivate
+    return QGrpcInterceptorChainPrivate._cuteAt(address)
 
   def size(self) -> int:
     """
@@ -157,6 +180,23 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QGrpcInterceptorChainPrivate) -> None:
+    """
+    Writes Qt's data member 'QGrpcInterceptorChainPrivate *
+    QGrpcInterceptorChain::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGrpcInterceptorChainPrivate
+    if not isinstance(value, (QGrpcInterceptorChainPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QGrpcInterceptorChainPrivate, NoneType)
+    #  writes the data member QGrpcInterceptorChainPrivate *
+    #      QGrpcInterceptorChain::d_ptr
+    self.uglySide.call(
+        'ritual_set_21QGrpcInterceptorChain5d_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +301,25 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
         index, total,
     )
 
+  def d_func(self) -> Optional[QGrpcInterceptorChainPrivate]:
+    """
+    Calls Qt's 'QGrpcInterceptorChainPrivate
+    *QGrpcInterceptorChain::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html#d_func
+
+    Returns
+    -------
+
+    Optional[QGrpcInterceptorChainPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()
+    address = self.uglySide.call('ritual_ZN21QGrpcInterceptorChain6d_funcEv')
+    from . import QGrpcInterceptorChainPrivate
+    return QGrpcInterceptorChainPrivate._cuteAt(address)
+
   @staticmethod
   def add(*__, **_) -> Never:
     """
@@ -288,13 +347,13 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn
     deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>
-    bindings)': names 'void', which has no cute class yet.
+    bindings)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QGrpcInterceptorChain.addImpl' has no cute function yet. Qt's "
         "'bool QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn "
         "deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding> "
-        "bindings)': names 'void', which has no cute class yet.")
+        "bindings)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def capabilities(*__, **_) -> Never:
@@ -325,23 +384,6 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
         "QGrpcInterceptorChain::capabilitiesAt(qsizetype index) const': "
         "takes or gives a number that is not equally wide on every system: "
         "QtGrpc::InterceptorCapabilities.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()':
-      gives 'QGrpcInterceptorChainPrivate', which has no cute class yet.
-    - Qt's 'const QGrpcInterceptorChainPrivate
-      *QGrpcInterceptorChain::d_func() const': gives
-      'QGrpcInterceptorChainPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.d_func' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()': "
-        "gives 'QGrpcInterceptorChainPrivate', which has no cute class yet. "
-        "Qt's 'const QGrpcInterceptorChainPrivate "
-        "*QGrpcInterceptorChain::d_func() const': gives "
-        "'QGrpcInterceptorChainPrivate', which has no cute class yet.")
 
   @staticmethod
   def set(*__, **_) -> Never:

@@ -17,13 +17,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
@@ -48,7 +49,7 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'bool QGrpcInterceptorChainPrivate::add(void *interceptor, DeleterFn
     deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>
-    bindings)': names 'void', which has no cute class yet.
+    bindings)': takes a type Python has no way to hand over yet.
   - Qt's 'QGrpcInterceptorChainPrivate::~QGrpcInterceptorChainPrivate()': the
     destructor: Python removes its C++ QGrpcInterceptorChainPrivate by it,
     and has no other use for it.
@@ -90,7 +91,9 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QGrpcInterceptorChainPrivate::Entry that has a
     ritual and that Python can call so far, 1 name in all: 'swap'. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QGrpcInterceptorChainPrivate::Entry that Python can read are attributes,
+    2 in all: 'storage', 'deleter'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -98,18 +101,18 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
     - Qt's 'QGrpcInterceptorChainPrivate::Entry::~Entry()': the destructor:
       Python never removes a C++ QGrpcInterceptorChainPrivate::Entry.
     - Qt's 'QGrpcInterceptorChainPrivate::Entry::Entry(void *s, DeleterFn d,
-      std::vector<QtGrpcPrivate::InterceptorCapabilityBinding> b)': names
-      'void', which has no cute class yet.
+      std::vector<QtGrpcPrivate::InterceptorCapabilityBinding> b)': takes a
+      type Python has no way to hand over yet.
     - Qt's 'QGrpcInterceptorChainPrivate::Entry::Entry(Entry &&other)': takes
       a type Python has no way to hand over yet.
     - Qt's 'Entry &QGrpcInterceptorChainPrivate::Entry::operator=(Entry
       &&other)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'reads the data member void *
-      QGrpcInterceptorChainPrivate::Entry::storage': gives 'void', which has
-      no cute class yet.
-    - Qt's 'reads the data member DeleterFn
-      QGrpcInterceptorChainPrivate::Entry::deleter': gives a type Python has
-      no way to take yet.
+    - Qt's 'writes the data member void *
+      QGrpcInterceptorChainPrivate::Entry::storage': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member DeleterFn
+      QGrpcInterceptorChainPrivate::Entry::deleter': a data member of a type
+      Python has no way to hand over yet.
 
     What has no ritual
     ------------------
@@ -146,12 +149,44 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGrpcInterceptorChainPrivate::Entry, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    storage = Field()
+    deleter = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @storage.GET
+    def _getStorage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QGrpcInterceptorChainPrivate::Entry::storage'.
+      """
+      #  reads the data member void *
+      #      QGrpcInterceptorChainPrivate::Entry::storage
+      return self.uglySide.call(
+          'ritual_get_28QGrpcInterceptorChainPrivate5Entry7storage',
+      )
+
+    @deleter.GET
+    def _getDeleter(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QGrpcInterceptorChainPrivate::DeleterFn
+      QGrpcInterceptorChainPrivate::Entry::deleter'.
+      """
+      #  reads the data member DeleterFn
+      #      QGrpcInterceptorChainPrivate::Entry::deleter
+      return self.uglySide.call(
+          'ritual_get_28QGrpcInterceptorChainPrivate5Entry7deleter',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,11 +381,11 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QGrpcInterceptorChainPrivate::add(void *interceptor, DeleterFn
     deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>
-    bindings)': names 'void', which has no cute class yet.
+    bindings)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QGrpcInterceptorChainPrivate.add' has no cute function yet. Qt's "
         "'bool QGrpcInterceptorChainPrivate::add(void *interceptor, "
         "DeleterFn deleter, QSpan<const "
-        "QtGrpcPrivate::InterceptorCapabilityBinding> bindings)': names "
-        "'void', which has no cute class yet.")
+        "QtGrpcPrivate::InterceptorCapabilityBinding> bindings)': takes a "
+        "type Python has no way to hand over yet.")

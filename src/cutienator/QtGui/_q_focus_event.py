@@ -29,6 +29,10 @@ class QFocusEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QFocusEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QFocusEvent around as a copy, so every C++ QFocusEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -43,8 +47,8 @@ class QFocusEvent(QEvent):
 
   - Qt's 'QFocusEvent &QFocusEvent::operator=(const QFocusEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QFocusEvent::~QFocusEvent()': the destructor: Python never removes
-    a C++ QFocusEvent.
+  - Qt's 'QFocusEvent::~QFocusEvent()': the destructor: Python removes its
+    C++ QFocusEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -61,7 +65,8 @@ class QFocusEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QFocusEvent.
+  - A function giving a QFocusEvent back gives a copy the ritual made for
+    Python, in a new cute QFocusEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,6 +85,10 @@ class QFocusEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFocusEvent'
+
+  #  Qt's '~QFocusEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QFocusEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QFocusEventD1Ev'
 
   #  Fallback Variables
 
@@ -189,6 +198,17 @@ class QFocusEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFocusEvent:
+    """
+    Gives a new QFocusEvent made by Qt's copy constructor: a C++ QFocusEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QFocusEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QFocusEvent:
+    """As '__copy__': C++ copies a QFocusEvent whole."""
+    return QFocusEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,12 +225,12 @@ class QFocusEvent(QEvent):
     ----------
 
     a0 : QFocusEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFocusEvent, which stays
+      Python's own.
     """
     #  QFocusEvent::QFocusEvent(const QFocusEvent &a0)
     self._noteCreation(QFocusEvent, lambda: Rituals.call(
-        'ritual_ZN11QFocusEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN11QFocusEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QEvent.Type)

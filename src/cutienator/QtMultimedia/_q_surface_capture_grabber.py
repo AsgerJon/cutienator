@@ -12,6 +12,7 @@ QSurfaceCaptureGrabber binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -52,13 +53,14 @@ class QSurfaceCaptureGrabber(QObject):
   -----------
 
   Every function of Qt's QSurfaceCaptureGrabber that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'start',
-  'stop', 'frameRate', 'frameGrabbed', 'errorUpdated', 'updateError',
-  'grabFrame', 'updateTimerInterval', 'initializeGrabbingContext',
-  'finalizeGrabbingContext', 'isGrabbingContextInitialized',
-  'injectContextToGrabbingThread'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSurfaceCaptureGrabber that Python can
-  read are attributes, 1 in all: 'm_rate'; see the section 'NAMESPACE'.
+  Python can call so far, 15 names in all: 'metaObject', 'tr', 'start',
+  'stop', 'setFrameRate', 'frameRate', 'frameGrabbed', 'errorUpdated',
+  'updateError', 'grabFrame', 'updateTimerInterval',
+  'initializeGrabbingContext', 'finalizeGrabbingContext',
+  'isGrabbingContextInitialized', 'injectContextToGrabbingThread'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSurfaceCaptureGrabber that Python can read are attributes, 2 in all:
+  'm_prevError', 'm_rate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +71,10 @@ class QSurfaceCaptureGrabber(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSurfaceCaptureGrabber::~QSurfaceCaptureGrabber()': the destructor:
     Python never removes a C++ QSurfaceCaptureGrabber.
-  - Qt's 'void QSurfaceCaptureGrabber::setFrameRate(std::optional<qreal>
-    a0)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QPlatformSurfaceCapture::Error>
+    QSurfaceCaptureGrabber::m_prevError': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -92,8 +96,8 @@ class QSurfaceCaptureGrabber(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QSurfaceCaptureGrabber that has no cute function yet,
-    'addFrameCallback', 'setFrameRate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addFrameCallback', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSurfaceCaptureGrabber, each a class in here
@@ -163,6 +167,9 @@ class QSurfaceCaptureGrabber(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSurfaceCaptureGrabber'
+  #  The signals Qt declares in QSurfaceCaptureGrabber, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('frameGrabbed', 'errorUpdated')
 
   #  What C++ makes a QSurfaceCaptureGrabber of, unasked, where a
   #  QSurfaceCaptureGrabber is taken: the one argument of each constructor Qt
@@ -207,6 +214,7 @@ class QSurfaceCaptureGrabber(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_prevError = Field()
   m_rate = Field()
 
   #  Virtual Variables
@@ -214,6 +222,22 @@ class QSurfaceCaptureGrabber(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_prevError.GET
+  def _getM_prevError(self) -> Optional[QPlatformSurfaceCapture.Error]:
+    """
+    Reads Qt's data member 'std::optional<QPlatformSurfaceCapture::Error>
+    QSurfaceCaptureGrabber::m_prevError'.
+    """
+    #  reads the data member std::optional<QPlatformSurfaceCapture::Error>
+    #      QSurfaceCaptureGrabber::m_prevError
+    address = self.uglySide.call(
+        'ritual_get_22QSurfaceCaptureGrabber11m_prevError',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QPlatformSurfaceCapture.Error(found)
 
   @m_rate.GET
   def _getM_rate(self) -> float:
@@ -284,6 +308,29 @@ class QSurfaceCaptureGrabber(QObject):
       raise TypeException('m_rate', value, int, float)
     #  writes the data member qreal QSurfaceCaptureGrabber::m_rate
     self.uglySide.call('ritual_set_22QSurfaceCaptureGrabber6m_rate', value)
+
+  @overload(float)
+  @overload(NoneType)
+  def setFrameRate(self, rate: Optional[float]) -> None:
+    """
+    Calls Qt's 'void
+    QSurfaceCaptureGrabber::setFrameRate(std::optional<qreal> a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurfacecapturegrabber.html#setFrameRate
+
+    Parameters
+    ----------
+
+    rate : Optional[float]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QSurfaceCaptureGrabber::setFrameRate(std::optional<qreal> a0)
+    rate = self._memoryOf(None if rate is None else [rate], ctypes.c_double)
+    self.uglySide.call(
+        'ritual_ZN22QSurfaceCaptureGrabber12setFrameRateESt8optionalIdE',
+        rate[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,15 +596,3 @@ class QSurfaceCaptureGrabber(QObject):
         "'QSurfaceCaptureGrabber.addFrameCallback' has no cute function "
         "yet. Qt's 'QSurfaceCaptureGrabber::addFrameCallback': a template: "
         "a pattern and no single function.")
-
-  @staticmethod
-  def setFrameRate(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceCaptureGrabber::setFrameRate(std::optional<qreal>
-    a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceCaptureGrabber.setFrameRate' has no cute function yet. "
-        "Qt's 'void "
-        "QSurfaceCaptureGrabber::setFrameRate(std::optional<qreal> a0)': "
-        "takes a type Python has no way to hand over yet.")

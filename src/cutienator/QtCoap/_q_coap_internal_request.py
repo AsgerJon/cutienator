@@ -18,20 +18,19 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
-from . import QtCoap, QCoapInternalMessage, QCoapMessage
+from . import QtCoap, QCoapInternalMessage, QCoapMessage, QCoapOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl
-  from . import QCoapConnection, QCoapInternalRequestPrivate, QCoapOption
+  from . import QCoapConnection, QCoapInternalRequestPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QCoapConnection = WAIT['QCoapConnection']
-  QCoapOption = WAIT['QCoapOption']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,17 +51,17 @@ class QCoapInternalRequest(QCoapInternalMessage):
   -----------
 
   Every function of Qt's QCoapInternalRequest that has a ritual and that
-  Python can call so far, 32 names in all: 'metaObject', 'isValid',
-  'initEmptyMessage', 'setMessageId', 'setToken', 'setToRequestBlock',
-  'setToSendBlock', 'checkBlockNumber', 'addOption', 'token', 'targetUri',
-  'method', 'isObserve', 'isObserveCancelled', 'isMulticast', 'connection',
-  'retransmissionCounter', 'setMethod', 'setConnection',
-  'setObserveCancelled', 'setTargetUri', 'setTimeout',
+  Python can call so far, 34 names in all: 'metaObject', 'isValid',
+  'initEmptyMessage', 'toQByteArray', 'setMessageId', 'setToken',
+  'setToRequestBlock', 'setToSendBlock', 'checkBlockNumber', 'addOption',
+  'token', 'targetUri', 'method', 'isObserve', 'isObserveCancelled',
+  'isMulticast', 'connection', 'retransmissionCounter', 'setMethod',
+  'setConnection', 'setObserveCancelled', 'setTargetUri', 'setTimeout',
   'setMaxTransmissionWait', 'setMulticastTimeout', 'restartTransmission',
   'startMulticastTransmission', 'stopTransmission', 'timeout',
   'maxTransmissionSpanReached', 'multicastRequestExpired', 'uriHostOption',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'blockOption', 'd_func'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +77,8 @@ class QCoapInternalRequest(QCoapInternalMessage):
   What has no ritual
   ------------------
 
-  8 of the 43 functions Qt declares: 3 leans on 'QCoapInternalMessage; 2 not
-  a gap; 2 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file; 1 leans on 'QCoapInternalRequest.
+  6 of the 43 functions Qt declares: 2 not a gap; 2 leans on
+  'QCoapInternalRequest; 2 leans on 'QCoapInternalMessage.
 
   What to expect
   --------------
@@ -97,8 +95,8 @@ class QCoapInternalRequest(QCoapInternalMessage):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QCoapInternalRequest that has no cute function yet,
-    '__init__', 'addUriOptions', 'blockOption', 'toQByteArray', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addUriOptions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +110,11 @@ class QCoapInternalRequest(QCoapInternalMessage):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoapInternalRequest'
+  #  The signals Qt declares in QCoapInternalRequest, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'timeout', 'maxTransmissionSpanReached', 'multicastRequestExpired',
+  )
 
   #  Fallback Variables
 
@@ -157,6 +160,26 @@ class QCoapInternalRequest(QCoapInternalMessage):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QCoapInternalRequest7isValidEv'
     return self.uglySide.call(ritual)
+
+  def toQByteArray(self) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QCoapInternalRequest::toQByteArray() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapinternalrequest.html#toQByteArray
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QCoapInternalRequest::toQByteArray() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QCoapInternalRequest12toQByteArrayEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def token(self) -> QByteArray:
     """
@@ -307,7 +330,48 @@ class QCoapInternalRequest(QCoapInternalMessage):
         'ritual_ZNK20QCoapInternalRequest13uriHostOptionERK4QUrl',
         self._valueOf(uri),
     )
-    from . import QCoapOption
+    return QCoapOption._cuteOwning(address)
+
+  @overload(QCoapOption.OptionName, int, int)
+  def blockOption(
+      self,
+      name: QCoapOption.OptionName,
+      blockNumber: int,
+      blockSize: int,
+  ) -> QCoapOption:
+    """
+    Calls Qt's 'QCoapOption
+    QCoapInternalRequest::blockOption(QCoapOption::OptionName name, uint
+    blockNumber, uint blockSize) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapinternalrequest.html#blockOption
+
+    Parameters
+    ----------
+
+    name : QCoapOption.OptionName
+      Passed on as its number.
+
+    blockNumber : int
+      Passed on as it is.
+
+    blockSize : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QCoapOption
+      A new cute QCoapOption around the copy Qt gave back. Python owns it.
+    """
+    #  QCoapOption QCoapInternalRequest::blockOption(QCoapOption::OptionName
+    #      name, uint blockNumber, uint blockSize) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QCoapInternalRequest11blockOptionEN11QCoapOption10Opti'
+        'onNameEjj',
+        name.value, blockNumber, blockSize,
+    )
     return QCoapOption._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,9 +616,10 @@ class QCoapInternalRequest(QCoapInternalMessage):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QCoapInternalRequest::QCoapInternalRequest(QObject *parent)':
-      leans on 'QCoapInternalMessage::QCoapInternalMessage(
-      QCoapInternalMessagePrivate&, QObject*)', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
+      leans on
+      'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest*)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     - Qt's 'QCoapInternalRequest::QCoapInternalRequest(const QCoapRequest
       &request, QObject *parent)': leans on
       'QCoapInternalMessage::addOption(QCoapOption::OptionName, unsigned
@@ -565,9 +630,9 @@ class QCoapInternalRequest(QCoapInternalMessage):
         "'QCoapInternalRequest.__init__' has no cute function yet. Qt's "
         "'QCoapInternalRequest::QCoapInternalRequest(QObject *parent)': "
         "leans on "
-        "'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePri"
-        "vate&, QObject*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
+        "'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest"
+        "*)', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken. Qt's "
         "'QCoapInternalRequest::QCoapInternalRequest(const QCoapRequest "
         "&request, QObject *parent)': leans on "
         "'QCoapInternalMessage::addOption(QCoapOption::OptionName, unsigned "
@@ -812,34 +877,3 @@ class QCoapInternalRequest(QCoapInternalMessage):
         "'QCoapInternalMessage::addOption(QCoapOption::OptionName, unsigned "
         "int)', which Qt's source does not mark for use from outside Qt and "
         "has no code for that could be taken.")
-
-  @staticmethod
-  def blockOption(*__, **_) -> Never:
-    """
-    Qt's 'QCoapOption
-    QCoapInternalRequest::blockOption(QCoapOption::OptionName name, uint
-    blockNumber, uint blockSize) const': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'appendByte'.
-    """
-    raise NotImplementedError(
-        "'QCoapInternalRequest.blockOption' has no cute function yet. Qt's "
-        "'QCoapOption "
-        "QCoapInternalRequest::blockOption(QCoapOption::OptionName name, "
-        "uint blockNumber, uint blockSize) const': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'appendByte'.")
-
-  @staticmethod
-  def toQByteArray(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QCoapInternalRequest::toQByteArray() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'appendByte'.
-    """
-    raise NotImplementedError(
-        "'QCoapInternalRequest.toQByteArray' has no cute function yet. Qt's "
-        "'QByteArray QCoapInternalRequest::toQByteArray() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'appendByte'.")

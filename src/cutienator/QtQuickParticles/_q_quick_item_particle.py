@@ -62,10 +62,11 @@ class QQuickItemParticle(QQuickParticlePainter):
   'clockShouldUpdate', 'updateClock', 'reconnectSystem', 'reconnectParent',
   'processDeletables', 'tick'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickItemParticle that Python can
-  read are attributes, 10 in all: 'm_managed', 'm_fade', 'm_pendingItems',
-  'm_lastT', 'm_activeCount', 'm_delegate', 'm_systemRunStateConnection',
-  'm_systemPauseStateConnection', 'm_systemEnabledStateConnection',
-  'm_parentEnabledStateConnection'; see the section 'NAMESPACE'.
+  read are attributes, 11 in all: 'm_managed', 'm_fade', 'm_pendingItems',
+  'm_lastT', 'm_activeCount', 'm_delegate', 'clock',
+  'm_systemRunStateConnection', 'm_systemPauseStateConnection',
+  'm_systemEnabledStateConnection', 'm_parentEnabledStateConnection'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +79,8 @@ class QQuickItemParticle(QQuickParticlePainter):
     inner workings.
   - Qt's 'QQuickItemParticle::~QQuickItemParticle()': the destructor: Python
     never removes a C++ QQuickItemParticle.
-  - Qt's 'reads the data member Clock * QQuickItemParticle::clock': gives
-    'QTickAnimationProxy<QQuickItemParticle, &QQuickItemParticle::tick>',
-    which has no cute class yet.
+  - Qt's 'writes the data member Clock * QQuickItemParticle::clock': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -193,6 +193,9 @@ class QQuickItemParticle(QQuickParticlePainter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemParticle'
+  #  The signals Qt declares in QQuickItemParticle, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('fadeChanged', 'delegateChanged')
 
   #  A C++ QQuickItemParticle Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -215,6 +218,7 @@ class QQuickItemParticle(QQuickParticlePainter):
   m_lastT = Field()
   m_activeCount = Field()
   m_delegate = Field()
+  clock = Field()
   m_systemRunStateConnection = Field()
   m_systemPauseStateConnection = Field()
   m_systemEnabledStateConnection = Field()
@@ -291,6 +295,15 @@ class QQuickItemParticle(QQuickParticlePainter):
     )
     from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
+
+  @clock.GET
+  def _getClock(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickItemParticle::Clock *
+    QQuickItemParticle::clock'.
+    """
+    #  reads the data member Clock * QQuickItemParticle::clock
+    return self.uglySide.call('ritual_get_18QQuickItemParticle5clock')
 
   @m_systemRunStateConnection.GET
   def _getM_systemRunStateConnection(self) -> QMetaObject.Connection:

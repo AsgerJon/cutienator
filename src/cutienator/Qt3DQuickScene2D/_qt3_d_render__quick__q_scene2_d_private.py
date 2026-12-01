@@ -64,7 +64,7 @@ class QScene2DPrivate(Qt3DCore.QNodePrivate):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'Qt3DRender.
+  1 of the 4 functions Qt declares: 1 leans on 'vtable for Qt3DRender.
 
   What to expect
   --------------
@@ -275,16 +275,15 @@ class QScene2DPrivate(Qt3DCore.QNodePrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DRender::Quick::QScene2DPrivate::QScene2DPrivate()': leans on
-    'Qt3DRender::Quick::Scene2DManager::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'vtable for Qt3DRender::Quick::Scene2DManager', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DRender.Quick.QScene2DPrivate.__init__' has no cute function "
         "yet. Qt's 'Qt3DRender::Quick::QScene2DPrivate::QScene2DPrivate()': "
-        "leans on 'Qt3DRender::Quick::Scene2DManager::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "leans on 'vtable for Qt3DRender::Quick::Scene2DManager', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

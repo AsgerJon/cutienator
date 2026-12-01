@@ -62,19 +62,19 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
   'syncAllowed', 'paintAndFlush', 'flush', 'hasStaticContents',
   'updateStaticContentsSize'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QWidgetRepaintManager that Python can
-  read are attributes, 11 in all: 'tlw', 'store', 'dirty', 'dirtyWidgets',
+  read are attributes, 12 in all: 'tlw', 'store', 'dirty', 'dirtyWidgets',
   'dirtyRenderToTextureWidgets', 'topLevelNeedsFlush', 'needsFlushWidgets',
-  'staticWidgets', 'updateRequestSent', 'perfTime', 'perfFrames'; see the
-  section 'NAMESPACE'.
+  'staticWidgets', 'textureListWatcher', 'updateRequestSent', 'perfTime',
+  'perfFrames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QWidgetRepaintManager::~QWidgetRepaintManager()': the destructor:
     Python never removes a C++ QWidgetRepaintManager.
-  - Qt's 'reads the data member QPlatformTextureListWatcher *
-    QWidgetRepaintManager::textureListWatcher': gives
-    'QPlatformTextureListWatcher', which has no cute class yet.
+  - Qt's 'writes the data member QPlatformTextureListWatcher *
+    QWidgetRepaintManager::textureListWatcher': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -154,6 +154,7 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
   topLevelNeedsFlush = Field()
   needsFlushWidgets = Field()
   staticWidgets = Field()
+  textureListWatcher = Field()
   updateRequestSent = Field()
   perfTime = Field()
   perfFrames = Field()
@@ -276,6 +277,18 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
     )
     from . import QWidget
     return QList[QWidget]._cuteInside(address, self)
+
+  @textureListWatcher.GET
+  def _getTextureListWatcher(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPlatformTextureListWatcher *
+    QWidgetRepaintManager::textureListWatcher'.
+    """
+    #  reads the data member QPlatformTextureListWatcher *
+    #      QWidgetRepaintManager::textureListWatcher
+    return self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager18textureListWatcher',
+    )
 
   @updateRequestSent.GET
   def _getUpdateRequestSent(self) -> bool:

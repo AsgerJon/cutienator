@@ -624,8 +624,9 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     #  bool QJSValue::isCallable() const
     return self.uglySide.call('ritual_ZNK8QJSValue10isCallableEv')
 
+  @overload()
   @overload(QList[WAIT['QJSValue']])
-  def call(self, args: QList[QJSValue]) -> QJSValue:
+  def call(self, args: Optional[QList[QJSValue]] = None) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSValue::call(const QJSValueList &args) const'.
 
@@ -634,10 +635,11 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    args : QList[QJSValue]
+    args : Optional[QList[QJSValue]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
 
     Returns
     -------
@@ -646,16 +648,19 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
     #  QJSValue QJSValue::call(const QJSValueList &args) const
+    if args is None:
+      args = QList[QJSValue]()
     address = self.uglySide.call(
         'ritual_ZNK8QJSValue4callERK5QListIS_E', self._valueOf(args),
     )
     return QJSValue._cuteOwning(address)
 
+  @overload(THIS)
   @overload(THIS, QList[WAIT['QJSValue']])
   def callWithInstance(
       self,
       instance: QJSValue,
-      args: QList[QJSValue],
+      args: Optional[QList[QJSValue]] = None,
   ) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSValue::callWithInstance(const QJSValue &instance,
@@ -670,10 +675,11 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
       own.
 
-    args : QList[QJSValue]
+    args : Optional[QList[QJSValue]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
 
     Returns
     -------
@@ -683,14 +689,20 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue QJSValue::callWithInstance(const QJSValue &instance, const
     #      QJSValueList &args) const
+    if args is None:
+      args = QList[QJSValue]()
     address = self.uglySide.call(
         'ritual_ZNK8QJSValue16callWithInstanceERKS_RK5QListIS_E',
         self._valueOf(instance), self._valueOf(args),
     )
     return QJSValue._cuteOwning(address)
 
+  @overload()
   @overload(QList[WAIT['QJSValue']])
-  def callAsConstructor(self, args: QList[QJSValue]) -> QJSValue:
+  def callAsConstructor(
+      self,
+      args: Optional[QList[QJSValue]] = None,
+  ) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSValue::callAsConstructor(const QJSValueList
     &args) const'.
@@ -700,10 +712,11 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    args : QList[QJSValue]
+    args : Optional[QList[QJSValue]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
 
     Returns
     -------
@@ -712,6 +725,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
     #  QJSValue QJSValue::callAsConstructor(const QJSValueList &args) const
+    if args is None:
+      args = QList[QJSValue]()
     address = self.uglySide.call(
         'ritual_ZNK8QJSValue17callAsConstructorERK5QListIS_E',
         self._valueOf(args),

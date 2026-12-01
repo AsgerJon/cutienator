@@ -1,0 +1,64 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DHelpers/6.12.0/QtQuick3DHelpers/private/capsulegeometry_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15CapsuleGeometry12GeometryDataC1Ev": ["address"],
+    "ritual_get_15CapsuleGeometry12GeometryData10vertexData": [
+      "address", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData10vertexData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData9indexData": [
+      "address", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData9indexData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData9boundsMin": [
+      "address", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData9boundsMin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData9boundsMax": [
+      "address", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData9boundsMax": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData6stride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData6stride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData12strideNormal": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData12strideNormal": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData8strideUV": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData8strideUV": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData13enableNormals": [
+      "bool", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData13enableNormals": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15CapsuleGeometry12GeometryData8enableUV": [
+      "bool", "address"
+    ],
+    "ritual_set_15CapsuleGeometry12GeometryData8enableUV": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

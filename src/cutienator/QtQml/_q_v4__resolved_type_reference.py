@@ -24,16 +24,21 @@ from ..occult import Rituals
 from . import QQmlPropertyCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QTypeRevision
+  from ..QtCore import QCryptographicHash, QTypeRevision
   from . import QQmlType
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCryptographicHash = WAIT['QCryptographicHash']
   QQmlType = WAIT['QQmlType']
   QTypeRevision = WAIT['QTypeRevision']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
@@ -45,8 +50,8 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::ResolvedTypeReference that has a ritual and
-  that Python can call so far, 12 names in all: 'createPropertyCache',
-  'doDynamicTypeCheck', 'type', 'setType', 'typePropertyCache',
+  that Python can call so far, 13 names in all: 'createPropertyCache',
+  'addToHash', 'doDynamicTypeCheck', 'type', 'setType', 'typePropertyCache',
   'setTypePropertyCache', 'version', 'setVersion', 'isFullyDynamicType',
   'setFullyDynamicType', 'isSelfReference', 'setIsSelfReference'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
@@ -57,9 +62,6 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QV4::ResolvedTypeReference::addToHash(QCryptographicHash
-    *hash, QHash<quintptr, QByteArray> *checksums)': names 'QHash<quintptr,
-    QByteArray>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>
     QV4::ResolvedTypeReference::compilationUnit() const': gives a type Python
     has no way to take yet.
@@ -85,8 +87,8 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QV4::ResolvedTypeReference.
   - Each name of Qt's QV4::ResolvedTypeReference that has no cute function
-    yet, 'addToHash', 'compilationUnit', 'setCompilationUnit', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'compilationUnit', 'setCompilationUnit', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,6 +549,42 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
     )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
+  @overload(QCryptographicHash, int)
+  @overload(QCryptographicHash, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def addToHash(
+      self,
+      hash: Optional[QCryptographicHash],
+      checksums: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::ResolvedTypeReference::addToHash(QCryptographicHash
+    *hash, QHash<quintptr, QByteArray> *checksums)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-resolvedtypereference.html#addToHash
+
+    Parameters
+    ----------
+
+    hash : Optional[QCryptographicHash]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    checksums : Optional[int]
+      The address of a 'QHash<quintptr, QByteArray>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  bool QV4::ResolvedTypeReference::addToHash(QCryptographicHash *hash,
+    #      QHash<quintptr, QByteArray> *checksums)
+    return self.uglySide.call(
+        'ritual_ZN3QV421ResolvedTypeReference9addToHashEP18QCryptographicHa'
+        'shP5QHashIy10QByteArrayE',
+        self._addressOf(hash), checksums,
+    )
+
   def doDynamicTypeCheck(self) -> None:
     """
     Calls Qt's 'void QV4::ResolvedTypeReference::doDynamicTypeCheck()'.
@@ -558,20 +596,6 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN3QV421ResolvedTypeReference18doDynamicTypeCheckEv',
     )
-
-  @staticmethod
-  def addToHash(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::ResolvedTypeReference::addToHash(QCryptographicHash
-    *hash, QHash<quintptr, QByteArray> *checksums)': names 'QHash<quintptr,
-    QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ResolvedTypeReference.addToHash' has no cute function yet. "
-        "Qt's 'bool "
-        "QV4::ResolvedTypeReference::addToHash(QCryptographicHash *hash, "
-        "QHash<quintptr, QByteArray> *checksums)': names 'QHash<quintptr, "
-        "QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def compilationUnit(*__, **_) -> Never:

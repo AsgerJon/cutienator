@@ -170,6 +170,9 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOAuth2AuthorizationCodeFlow'
+  #  The signals Qt declares in QOAuth2AuthorizationCodeFlow, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('accessTokenUrlChanged',)
 
   #  A C++ QOAuth2AuthorizationCodeFlow Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

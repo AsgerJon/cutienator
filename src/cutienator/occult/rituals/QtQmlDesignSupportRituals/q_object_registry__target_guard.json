@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQmlDe",
+    "signSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistry_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QObjectRegistry11TargetGuardC1EPS_": ["address", "address"],
+    "ritual_ZN15QObjectRegistry11TargetGuard19objectDestroyedImplEP13QQmlGuardImpl": [
+      "nothing", "address"
+    ],
+    "ritual_get_15QObjectRegistry11TargetGuard7m_owner": [
+      "address", "address"
+    ],
+    "ritual_set_15QObjectRegistry11TargetGuard7m_owner": [
+      "nothing", "address", "address"
+    ]
+  }
+}

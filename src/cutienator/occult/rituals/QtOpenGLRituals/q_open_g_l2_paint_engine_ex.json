@@ -166,6 +166,9 @@
     ],
     "ritual_own_ZNK21QOpenGL2PaintEngineEx22shouldDrawCachedGlyphsEP11QFontEngineRK10QTransform": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_listed_ZN21QOpenGL2PaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE": [
+      "nothing", "address", "address", "address", "int"
     ]
   }
 }

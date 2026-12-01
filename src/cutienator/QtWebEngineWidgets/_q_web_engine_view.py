@@ -70,7 +70,7 @@ class QWebEngineView(QWidget):
   -----------
 
   Every function of Qt's QWebEngineView that has a ritual and that Python can
-  call so far, 53 names in all: 'metaObject', 'tr', 'forPage', 'page',
+  call so far, 54 names in all: 'metaObject', 'tr', 'forPage', 'page',
   'setPage', 'load', 'setHtml', 'setContent', 'history', 'title', 'setUrl',
   'url', 'iconUrl', 'icon', 'hasSelection', 'selectedText', 'pageAction',
   'triggerPageAction', 'zoomFactor', 'setZoomFactor', 'sizeHint', 'settings',
@@ -81,8 +81,8 @@ class QWebEngineView(QWidget):
   'pdfPrintingFinished', 'printRequested', 'printRequestedByFrame',
   'printFinished', 'createWindow', 'contextMenuEvent', 'event', 'showEvent',
   'hideEvent', 'closeEvent', 'dragEnterEvent', 'dragLeaveEvent',
-  'dragMoveEvent', 'dropEvent'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'dragMoveEvent', 'dropEvent', 'd_func'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,10 +101,8 @@ class QWebEngineView(QWidget):
     QByteArray &)> &resultCallback, const QPageLayout &layout, const
     QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
     which has no cute class yet.
-  - Qt's 'QWebEngineViewPrivate *QWebEngineView::d_func()': gives
-    'QWebEngineViewPrivate', which has no cute class yet.
-  - Qt's 'const QWebEngineViewPrivate *QWebEngineView::d_func() const': gives
-    'QWebEngineViewPrivate', which has no cute class yet.
+  - Qt's 'const QWebEngineViewPrivate *QWebEngineView::d_func() const': takes
+    in Python what 'QWebEngineViewPrivate *QWebEngineView::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -215,6 +213,14 @@ class QWebEngineView(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineView'
+  #  The signals Qt declares in QWebEngineView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'loadStarted', 'loadProgress', 'loadFinished', 'titleChanged',
+      'selectionChanged', 'urlChanged', 'iconUrlChanged', 'iconChanged',
+      'renderProcessTerminated', 'pdfPrintingFinished', 'printRequested',
+      'printRequestedByFrame', 'printFinished',
+  )
 
   #  A C++ QWebEngineView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1392,6 +1398,22 @@ class QWebEngineView(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView9dropEventEP10QDropEvent'
     self.uglySide.call(ritual, self._addressOf(e))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWebEngineViewPrivate *QWebEngineView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebengineview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWebEngineViewPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWebEngineViewPrivate *QWebEngineView::d_func()
+    return self.uglySide.call('ritual_ZN14QWebEngineView6d_funcEv')
 
   @staticmethod
   def findText(*__, **_) -> Never:

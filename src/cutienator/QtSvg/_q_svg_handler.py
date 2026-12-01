@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QGuiSvg
@@ -28,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QIODevice, QXmlStreamAttributes
+  from ..QtCore import QXmlStreamReader
   from ..QtGui import QColor, QPen
   from . import QSvgCssHandler, QSvgDocument, QSvgStyleProperty
 else:
@@ -39,6 +41,7 @@ else:
   QIODevice = WAIT['QIODevice']
   QSvgStyleProperty = WAIT['QSvgStyleProperty']
   QXmlStreamAttributes = WAIT['QXmlStreamAttributes']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -61,7 +64,7 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   'cssHandler', 'setAnimPeriod', 'animationDuration', 'defaultPen',
   'options', 'animatorType', 'trustedSourceMode', 'startElement',
   'endElement', 'characters', 'processingInstruction', 'init', 'parse',
-  'resolvePaintServers', 'resolveNodes'. It can be made from Python, in 2
+  'resolvePaintServers', 'resolveNodes'. It can be made from Python, in 3
   ways; see '__init__'. The data members of Qt's QSvgHandler that Python can
   read are attributes, 11 in all: 'm_toBeResolved', 'm_unresolvedStyles',
   'm_defaultCoords', 'm_animEnd', 'xml', 'm_inStyle', 'm_cssHandler',
@@ -71,9 +74,6 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSvgHandler::QSvgHandler(QXmlStreamReader *const data,
-    QtSvg::Options options, QtSvg::AnimatorType type)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QSvgHandler::~QSvgHandler()': the destructor: Python never removes
     a C++ QSvgHandler.
 
@@ -99,6 +99,177 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     its docstring says why.
   """
 
+  #  The enums Qt writes inside QSvgHandler, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class CurrentNode(CuteNum):
+    """
+    The enum 'QSvgHandler::CurrentNode' of Qt, with the 4 names Qt gives in
+    it.
+    """
+
+    Unknown = Kee[int](0)
+    Graphics = Kee[int](1)
+    Style = Kee[int](2)
+    Doc = Kee[int](3)
+
+  #  The classes Qt writes inside QSvgHandler, each a class in here as in
+  #  C++.
+
+  class SvgFontData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSvgHandler::SvgFontData: a plain Python object
+    standing in front of one C++ QSvgHandler::SvgFontData.
+
+    What exists
+    -----------
+
+    Every function of Qt's QSvgHandler::SvgFontData that has a ritual and
+    that Python can call so far, 2 names in all: 'isEmpty', 'reset'. It can
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QSvgHandler::SvgFontData that Python can read are attributes, 1 in all:
+    'fontFamily'; see the section 'NAMESPACE'.
+
+    What to expect
+    --------------
+
+    - The C++ QSvgHandler::SvgFontData is created at the first use, not by
+      'QSvgHandler::SvgFontData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QSvgHandler::SvgFontData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSvgHandler::SvgFontData'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSvgHandler::SvgFontData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    fontFamily = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fontFamily.GET
+    def _getFontFamily(self) -> str:
+      """
+      Reads Qt's data member 'QString QSvgHandler::SvgFontData::fontFamily'.
+      """
+      #  reads the data member QString QSvgHandler::SvgFontData::fontFamily
+      return self.uglySide.call(
+          'ritual_get_11QSvgHandler11SvgFontData10fontFamily',
+      )
+
+    def isEmpty(self) -> bool:
+      """
+      Calls Qt's 'bool QSvgHandler::SvgFontData::isEmpty() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsvghandler-svgfontdata.html#isEmpty
+      """
+      #  bool QSvgHandler::SvgFontData::isEmpty() const
+      return self.uglySide.call(
+          'ritual_ZNK11QSvgHandler11SvgFontData7isEmptyEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fontFamily.SET
+    def _setFontFamily(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QSvgHandler::SvgFontData::fontFamily'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fontFamily', value, str)
+      #  writes the data member QString QSvgHandler::SvgFontData::fontFamily
+      self.uglySide.call(
+          'ritual_set_11QSvgHandler11SvgFontData10fontFamily', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSvgHandler::SvgFontData::SvgFontData()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsvghandler-svgfontdata.html#SvgFontData
+      """
+      #  QSvgHandler::SvgFontData::SvgFontData()
+      self._noteCreation(QSvgHandler.SvgFontData, lambda: Rituals.call(
+          'ritual_ZN11QSvgHandler11SvgFontDataC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def reset(self) -> None:
+      """
+      Calls Qt's 'void QSvgHandler::SvgFontData::reset()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsvghandler-svgfontdata.html#reset
+      """
+      #  void QSvgHandler::SvgFontData::reset()
+      self.uglySide.call('ritual_ZN11QSvgHandler11SvgFontData5resetEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,7 +286,7 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QSvgHandler is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('QIODevice', 'QByteArray',)
+  __implicit_from__ = ('QIODevice', 'QByteArray', 'QXmlStreamReader',)
 
   #  Fallback Variables
 
@@ -727,6 +898,45 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QSvgHandlerC1ERK10QByteArray6QFlagsIN5QtSvg6OptionEENS4'
         '_12AnimatorTypeE',
         self._valueOf(data), options.value, type.value,
+    ))
+
+  @overload(QXmlStreamReader)
+  @overload(QXmlStreamReader, QtSvg.Options)
+  @overload(QXmlStreamReader, QtSvg.Options, QtSvg.AnimatorType)
+  def __init__(
+      self,
+      data: Optional[QXmlStreamReader],
+      options: QtSvg.Options = QtSvg.Options(),
+      type: QtSvg.AnimatorType = QtSvg.AnimatorType.Automatic,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgHandler::QSvgHandler(QXmlStreamReader
+    *const data, QtSvg::Options options, QtSvg::AnimatorType type)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvghandler.html#QSvgHandler
+
+    Parameters
+    ----------
+
+    data : Optional[QXmlStreamReader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    options : QtSvg.Options
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.Options().
+
+    type : QtSvg.AnimatorType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.AnimatorType.Automatic.
+    """
+    #  QSvgHandler::QSvgHandler(QXmlStreamReader *const data, QtSvg::Options
+    #      options, QtSvg::AnimatorType type)
+    self._noteCreation(QSvgHandler, lambda: Rituals.call(
+        'ritual_ZN11QSvgHandlerC1EP16QXmlStreamReader6QFlagsIN5QtSvg6Option'
+        'EENS3_12AnimatorTypeE',
+        self._addressOf(data), options.value, type.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,7 @@ QLatin1 binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +22,11 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLatin1(CuteMixin, metaclass=MetaCute):
@@ -36,18 +41,13 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLatin1 yet. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Every function of Qt's QLatin1 that has a ritual and that Python can call
+  so far, 1 name in all: 'convertFromUnicode'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in,
-    QStringConverter::State *state)': takes the address of numbers Qt writes,
-    'char', and Python cannot know how many Qt writes there.
-  - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'QLatin1::~QLatin1()': the destructor: Python removes its C++
     QLatin1 by it, and has no other use for it.
 
@@ -71,13 +71,96 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
   - A function giving a QLatin1 back gives a copy the ritual made for Python,
     in a new cute QLatin1.
   - Each name of Qt's QLatin1 that has no cute function yet,
-    'convertFromUnicode', 'convertToUnicode', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'convertToUnicode', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object, str, int)
+  @overload(object, str, NoneType)
+  def convertFromUnicode(
+      out: object,
+      in_: str,
+      state: Optional[int],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in,
+    QStringConverter::State *state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    state : Optional[int]
+      The address of a 'QStringConverter::State', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QLatin1::convertFromUnicode(char *out, QStringView in,
+    #      QStringConverter::State *state)
+    out = CuteMixin._memoryOf(out, ctypes.c_char, True)
+    return Rituals.call(
+        'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringViewPN20QStringCo'
+        'nverterBase5StateE',
+        out[0], in_, state,
+    )
+
+  @staticmethod
+  @overload(object, str)
+  def convertFromUnicode(out: object, in_: str) -> Optional[int]:
+    """
+    Calls Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView
+    in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QLatin1::convertFromUnicode(char *out, QStringView in)
+    out = CuteMixin._memoryOf(out, ctypes.c_char, True)
+    return Rituals.call(
+        'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringView', out[0], in_,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,25 +265,6 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def convertFromUnicode(*__, **_) -> Never:
-    """
-    - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in,
-      QStringConverter::State *state)': takes the address of numbers Qt
-      writes, 'char', and Python cannot know how many Qt writes there.
-    - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in)':
-      takes the address of numbers Qt writes, 'char', and Python cannot know
-      how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QLatin1.convertFromUnicode' has no cute function yet. Qt's 'char "
-        "*QLatin1::convertFromUnicode(char *out, QStringView in, "
-        "QStringConverter::State *state)': takes the address of numbers Qt "
-        "writes, 'char', and Python cannot know how many Qt writes there. "
-        "Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView "
-        "in)': takes the address of numbers Qt writes, 'char', and Python "
-        "cannot know how many Qt writes there.")
 
   @staticmethod
   def convertToUnicode(*__, **_) -> Never:

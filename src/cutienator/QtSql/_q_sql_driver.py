@@ -218,6 +218,9 @@ class QSqlDriver(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlDriver'
+  #  The signals Qt declares in QSqlDriver, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('notification',)
 
   #  What C++ makes a QSqlDriver of, unasked, where a QSqlDriver is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

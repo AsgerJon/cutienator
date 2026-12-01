@@ -13,14 +13,16 @@ QQmlDeferredAndCustomParserBindingScanner binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash
 from . import QQmlCompilePass
@@ -62,7 +64,7 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   ritual and that Python can call so far, 1 name in all: 'tr'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
   QQmlDeferredAndCustomParserBindingScanner that Python can read are
-  attributes, 3 in all: 'propertyCaches', 'customParsers',
+  attributes, 4 in all: 'qmlObjects', 'propertyCaches', 'customParsers',
   '_seenObjectWithId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -72,9 +74,9 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     ~QQmlDeferredAndCustomParserBindingScanner()': the destructor: Python
     removes its C++ QQmlDeferredAndCustomParserBindingScanner by it, and has
     no other use for it.
-  - Qt's 'reads the data member QList<QmlIR::Object *> *
-    QQmlDeferredAndCustomParserBindingScanner::qmlObjects': gives
-    'QList<QmlIR::Object *>', which has no cute class yet.
+  - Qt's 'writes the data member QList<QmlIR::Object *> *
+    QQmlDeferredAndCustomParserBindingScanner::qmlObjects': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,6 +102,20 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     cute function yet, 'scanObject', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlDeferredAndCustomParserBindingScanner,
+  #  each a class in here as in C++, and the names Qt has for the
+  #  combinations of its flags enums.
+
+  class ScopeDeferred(CuteNum, scoped=True):
+    """
+    The enum 'QQmlDeferredAndCustomParserBindingScanner::ScopeDeferred' of
+    Qt, with the 2 names Qt gives in it. C++ keeps these names inside the
+    enum, so the class that holds the enum does not have them.
+    """
+
+    FALSE = Kee[int](0)
+    TRUE = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +204,7 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  qmlObjects = Field()
   propertyCaches = Field()
   customParsers = Field()
   _seenObjectWithId = Field()
@@ -197,6 +214,18 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlObjects.GET
+  def _getQmlObjects(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QmlIR::Object *> *
+    QQmlDeferredAndCustomParserBindingScanner::qmlObjects'.
+    """
+    #  reads the data member QList<QmlIR::Object *> *
+    #      QQmlDeferredAndCustomParserBindingScanner::qmlObjects
+    return self.uglySide.call(
+        'ritual_get_41QQmlDeferredAndCustomParserBindingScanner10qmlObjects',
+    )
 
   @propertyCaches.GET
   def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
@@ -372,7 +401,7 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     - Qt's 'bool QQmlDeferredAndCustomParserBindingScanner::scanObject(int
       objectIndex, ScopeDeferred scopeDeferred)': Qt's library has no name
       for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'COMPILE_EXCEPTION'.
+      file: use of undeclared identifier 'disableInternalDeferredProperties'.
     - Qt's 'bool QQmlDeferredAndCustomParserBindingScanner::scanObject()':
       leans on 'QQmlDeferredAndCustomParserBindingScanner::scanObject(int,
       QQmlDeferredAndCustomParserBindingScanner::ScopeDeferred)', which Qt's
@@ -385,8 +414,8 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
         "QQmlDeferredAndCustomParserBindingScanner::scanObject(int "
         "objectIndex, ScopeDeferred scopeDeferred)': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'COMPILE_EXCEPTION'. "
-        "Qt's 'bool "
+        "from its file: use of undeclared identifier "
+        "'disableInternalDeferredProperties'. Qt's 'bool "
         "QQmlDeferredAndCustomParserBindingScanner::scanObject()': leans on "
         "'QQmlDeferredAndCustomParserBindingScanner::scanObject(int, "
         "QQmlDeferredAndCustomParserBindingScanner::ScopeDeferred)', which "

@@ -22,9 +22,10 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
+from . import QV4, QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,22 +44,20 @@ class Module(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Compiler::Module yet. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QV4::Compiler::Module
-  that Python can read are attributes, 15 in all: 'functions', 'blocks',
-  'classes', 'templateObjects', 'rootContext', 'fileName', 'finalUrl',
-  'sourceTimeStamp', 'unitFlags', 'debugMode', 'localExportEntries',
-  'indirectExportEntries', 'starExportEntries', 'importEntries',
-  'moduleRequests'; see the section 'NAMESPACE'.
+  Every function of Qt's QV4::Compiler::Module that has a ritual and that
+  Python can call so far, 1 name in all: 'newContext'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Compiler::Module that Python can read are attributes, 15 in all:
+  'functions', 'blocks', 'classes', 'templateObjects', 'rootContext',
+  'fileName', 'finalUrl', 'sourceTimeStamp', 'unitFlags', 'debugMode',
+  'localExportEntries', 'indirectExportEntries', 'starExportEntries',
+  'importEntries', 'moduleRequests'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::Compiler::Module::~Module()': the destructor: Python removes
     its C++ QV4::Compiler::Module by it, and has no other use for it.
-  - Qt's 'Context *QV4::Compiler::Module::newContext(QQmlJS::AST::Node *node,
-    Context *parent, ContextType compilationMode)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
 
   What to expect
   --------------
@@ -72,9 +71,6 @@ class Module(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::Compiler::Module back gives a copy the ritual
     made for Python, in a new cute QV4::Compiler::Module.
-  - Each name of Qt's QV4::Compiler::Module that has no cute function yet,
-    'newContext', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,15 +658,53 @@ class Module(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def newContext(*__, **_) -> Never:
+  @overload(
+      WAIT['QQmlJS.AST.Node'], WAIT['QV4.Compiler.Context'],
+      QV4.Compiler.ContextType,
+  )
+  @overload(WAIT['QQmlJS.AST.Node'], NoneType, QV4.Compiler.ContextType)
+  @overload(NoneType, WAIT['QV4.Compiler.Context'], QV4.Compiler.ContextType)
+  @overload(NoneType, NoneType, QV4.Compiler.ContextType)
+  def newContext(
+      self,
+      node: Optional[QQmlJS.AST.Node],
+      parent: Optional[QV4.Compiler.Context],
+      compilationMode: QV4.Compiler.ContextType,
+  ) -> Optional[QV4.Compiler.Context]:
     """
-    Qt's 'Context *QV4::Compiler::Module::newContext(QQmlJS::AST::Node *node,
-    Context *parent, ContextType compilationMode)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
+    Calls Qt's 'Context *QV4::Compiler::Module::newContext(QQmlJS::AST::Node
+    *node, Context *parent, ContextType compilationMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-module.html#newContext
+
+    Parameters
+    ----------
+
+    node : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QV4.Compiler.Context]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    compilationMode : QV4.Compiler.ContextType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QV4.Compiler.Context]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
     """
-    raise NotImplementedError(
-        "'QV4.Compiler.Module.newContext' has no cute function yet. Qt's "
-        "'Context *QV4::Compiler::Module::newContext(QQmlJS::AST::Node "
-        "*node, Context *parent, ContextType compilationMode)': names "
-        "'QQmlJS::AST::Node', which has no cute class yet.")
+    #  Context *QV4::Compiler::Module::newContext(QQmlJS::AST::Node *node,
+    #      Context *parent, ContextType compilationMode)
+    address = self.uglySide.call(
+        'ritual_ZN3QV48Compiler6Module10newContextEPN6QQmlJS3AST4NodeEPNS0_'
+        '7ContextENS0_11ContextTypeE',
+        self._addressOf(node), self._addressOf(parent),
+        compilationMode.value,
+    )
+    return QV4.Compiler.Context._cuteAt(address)

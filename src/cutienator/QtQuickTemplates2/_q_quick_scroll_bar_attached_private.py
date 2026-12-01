@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
   from ..QtQuick import QQuickFlickable, QQuickGeometryChange, QQuickItem
@@ -59,21 +59,15 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickScrollBarAttachedPrivate that has a ritual and
-  that Python can call so far, 16 names in all: 'get', 'setFlickable',
+  that Python can call so far, 17 names in all: 'get', 'setFlickable',
   'initHorizontal', 'initVertical', 'cleanupHorizontal', 'cleanupVertical',
   'activateHorizontal', 'activateVertical', 'scrollHorizontal',
-  'mirrorVertical', 'layoutHorizontal', 'layoutVertical',
+  'scrollVertical', 'mirrorVertical', 'layoutHorizontal', 'layoutVertical',
   'itemGeometryChanged', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged', 'itemDestroyed'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
   QQuickScrollBarAttachedPrivate that Python can read are attributes, 3 in
   all: 'flickable', 'horizontal', 'vertical'; see the section 'NAMESPACE'.
-
-  What has no ritual
-  ------------------
-
-  1 of the 18 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -86,9 +80,6 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickScrollBarAttachedPrivate.
-  - Each name of Qt's QQuickScrollBarAttachedPrivate that has no cute
-    function yet, 'scrollVertical', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,6 +451,18 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
         'ritual_ZN30QQuickScrollBarAttachedPrivate16scrollHorizontalEv',
     )
 
+  def scrollVertical(self) -> None:
+    """
+    Calls Qt's 'void QQuickScrollBarAttachedPrivate::scrollVertical()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickscrollbarattachedprivate.html#scrollVertical
+    """
+    #  void QQuickScrollBarAttachedPrivate::scrollVertical()
+    self.uglySide.call(
+        'ritual_ZN30QQuickScrollBarAttachedPrivate14scrollVerticalEv',
+    )
+
   def mirrorVertical(self) -> None:
     """
     Calls Qt's 'void QQuickScrollBarAttachedPrivate::mirrorVertical()'.
@@ -644,17 +647,3 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
           'ritual_own_ZN30QQuickScrollBarAttachedPrivate13itemDestroyedEP10'
           'QQuickItem')
     self.uglySide.call(ritual, self._addressOf(item))
-
-  @staticmethod
-  def scrollVertical(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickScrollBarAttachedPrivate::scrollVertical()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: unknown type name 'QQuickFriendlyFlickable'.
-    """
-    raise NotImplementedError(
-        "'QQuickScrollBarAttachedPrivate.scrollVertical' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickScrollBarAttachedPrivate::scrollVertical()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: unknown type name 'QQuickFriendlyFlickable'.")

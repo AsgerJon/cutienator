@@ -45,12 +45,12 @@ class QColorDialog(QDialog):
   -----------
 
   Every function of Qt's QColorDialog that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'setCurrentColor',
-  'currentColor', 'selectedColor', 'setOption', 'testOption', 'setOptions',
-  'options', 'open', 'setVisible', 'getColor', 'customCount', 'customColor',
-  'setCustomColor', 'standardColor', 'setStandardColor',
-  'currentColorChanged', 'colorSelected', 'changeEvent', 'done'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
+  'setCurrentColor', 'currentColor', 'selectedColor', 'setOption',
+  'testOption', 'setOptions', 'options', 'open', 'setVisible', 'getColor',
+  'customCount', 'customColor', 'setCustomColor', 'standardColor',
+  'setStandardColor', 'currentColorChanged', 'colorSelected', 'changeEvent',
+  'done'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +59,8 @@ class QColorDialog(QDialog):
     inner workings.
   - Qt's 'int QColorDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QColorDialogPrivate *QColorDialog::d_func()': gives
-    'QColorDialogPrivate', which has no cute class yet.
-  - Qt's 'const QColorDialogPrivate *QColorDialog::d_func() const': gives
-    'QColorDialogPrivate', which has no cute class yet.
+  - Qt's 'const QColorDialogPrivate *QColorDialog::d_func() const': takes in
+    Python what 'QColorDialogPrivate *QColorDialog::d_func()' takes.
   - Qt's 'QColorDialog::~QColorDialog()': the destructor: Python never
     removes a C++ QColorDialog.
 
@@ -328,6 +326,9 @@ class QColorDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QColorDialog'
+  #  The signals Qt declares in QColorDialog, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('currentColorChanged', 'colorSelected')
 
   #  A C++ QColorDialog Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -606,6 +607,22 @@ class QColorDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QColorDialogPrivate *QColorDialog::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolordialog.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QColorDialogPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QColorDialogPrivate *QColorDialog::d_func()
+    return self.uglySide.call('ritual_ZN12QColorDialog6d_funcEv')
 
   @overload(QObject, str)
   @overload(QObject, NoneType)

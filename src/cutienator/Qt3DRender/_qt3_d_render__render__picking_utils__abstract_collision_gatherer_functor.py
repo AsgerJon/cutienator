@@ -64,6 +64,10 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
     Qt3DRender::QPickingSettings::PickResultMode mode)': names
     'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
   - Qt's 'HitList
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
+    operator()(const Entity *entity) const': gives a type Python has no way
+    to take yet.
+  - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::pick(
     const Entity *entity) const': gives a type Python has no way to take yet.
   - Qt's 'void
@@ -74,9 +78,9 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 the class is abstract, so C++ cannot
+  1 of the 7 functions Qt declares: 1 the class is abstract, so C++ cannot
   make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 leans on 'Qt3DCore.
+  leaves open.
 
   What to expect
   --------------

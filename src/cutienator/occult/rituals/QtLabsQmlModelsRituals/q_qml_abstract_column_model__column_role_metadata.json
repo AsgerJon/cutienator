@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtLabsQ",
+    "mlModels/6.12.0/QtLabsQmlModels/private/qqmlabstractcolumnmodel_p.",
+    "h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1ENS_10ColumnRoleE7QStringiS2_": [
+      "address", "unsigned char", "text", "int", "text"
+    ],
+    "ritual_ZNK23QQmlAbstractColumnModel18ColumnRoleMetadata7isValidEv": [
+      "bool", "address"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata10columnRole": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata10columnRole": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata4name": [
+      "text", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata4type": [
+      "int", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel18ColumnRoleMetadata8typeName": [
+      "text", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel18ColumnRoleMetadata8typeName": [
+      "nothing", "address", "text"
+    ]
+  }
+}

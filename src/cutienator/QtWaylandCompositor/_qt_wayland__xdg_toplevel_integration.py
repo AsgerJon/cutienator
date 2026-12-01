@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..QtCore import Qt, QObject
 from . import QWaylandQuickShellIntegration
 
@@ -67,8 +68,9 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   'filterMouseMoveEvent', 'filterPointerReleaseEvent',
   'filterTouchUpdateEvent'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QtWayland::XdgToplevelIntegration that Python can read are attributes, 3 in
-  all: 'm_item', 'm_xdgSurface', 'm_toplevel'; see the section 'NAMESPACE'.
+  QtWayland::XdgToplevelIntegration that Python can read are attributes, 4 in
+  all: 'm_item', 'm_xdgSurface', 'm_toplevel', 'grabberState'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,15 +80,12 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   - Qt's 'int
     QtWayland::XdgToplevelIntegration::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'reads the data member GrabberState
-    QtWayland::XdgToplevelIntegration::grabberState': gives the enum
-    'QtWayland::XdgToplevelIntegration::GrabberState', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
 
-  4 of the 25 functions Qt declares: 2 not a gap; 2 leans on 'QtWayland.
+  4 of the 25 functions Qt declares: 2 not a gap; 1 leans on 'QtWayland; 1
+  leans on 'vtable for QtWayland.
 
   What to expect
   --------------
@@ -106,6 +105,21 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
     function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QtWayland::XdgToplevelIntegration, each a
+  #  class in here as in C++, and the names Qt has for the combinations of
+  #  its flags enums.
+
+  class GrabberState(CuteNum, scoped=True):
+    """
+    The enum 'QtWayland::XdgToplevelIntegration::GrabberState' of Qt, with
+    the 3 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    Default = Kee[int](0)
+    Resize = Kee[int](1)
+    Move = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +146,7 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   m_item = Field()
   m_xdgSurface = Field()
   m_toplevel = Field()
+  grabberState = Field()
 
   #  Virtual Variables
 
@@ -180,6 +195,18 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
     )
     from . import QWaylandXdgToplevel
     return QWaylandXdgToplevel._cuteAt(address)
+
+  @grabberState.GET
+  def _getGrabberState(self) -> GrabberState:
+    """
+    Reads Qt's data member 'QtWayland::XdgToplevelIntegration::GrabberState
+    QtWayland::XdgToplevelIntegration::grabberState'.
+    """
+    #  reads the data member GrabberState
+    #      QtWayland::XdgToplevelIntegration::grabberState
+    return XdgToplevelIntegration.GrabberState(self.uglySide.call(
+        'ritual_get_9QtWayland22XdgToplevelIntegration12grabberState',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -261,6 +288,23 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
         self._addressOf(value),
     )
 
+  @grabberState.SET
+  def _setGrabberState(self, value: GrabberState) -> None:
+    """
+    Writes Qt's data member 'QtWayland::XdgToplevelIntegration::GrabberState
+    QtWayland::XdgToplevelIntegration::grabberState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, XdgToplevelIntegration.GrabberState):
+      raise TypeException(
+          'grabberState', value, XdgToplevelIntegration.GrabberState)
+    #  writes the data member GrabberState
+    #      QtWayland::XdgToplevelIntegration::grabberState
+    self.uglySide.call(
+        'ritual_set_9QtWayland22XdgToplevelIntegration12grabberState',
+        value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,19 +321,18 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QtWayland::XdgToplevelIntegration::XdgToplevelIntegration(
-    QWaylandQuickShellSurfaceItem *item)': leans on
-    'QtWayland::XdgToplevelIntegration::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    QWaylandQuickShellSurfaceItem *item)': leans on 'vtable for
+    QtWayland::XdgToplevelIntegration', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QtWayland.XdgToplevelIntegration.__init__' has no cute function "
         "yet. Qt's "
         "'QtWayland::XdgToplevelIntegration::XdgToplevelIntegration(QWayland"
-        "QuickShellSurfaceItem *item)': leans on "
-        "'QtWayland::XdgToplevelIntegration::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "QuickShellSurfaceItem *item)': leans on 'vtable for "
+        "QtWayland::XdgToplevelIntegration', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

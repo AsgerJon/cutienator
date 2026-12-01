@@ -20,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QDataStream, QDebug
   from . import QFontPrivate, QPaintDevice
@@ -258,19 +258,15 @@ class QFont(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QFont::Tag that has a ritual and that Python can
-    call so far, 10 names in all: 'isValid', 'value', 'toString',
-    '__rlshift__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-    '__ge__'. It can be made from Python, in 2 ways; see '__init__'. The data
-    members of Qt's QFont::Tag that Python can read are attributes, 1 in all:
-    'm_value'; see the section 'NAMESPACE'.
+    call so far, 12 names in all: 'isValid', 'value', 'toString',
+    'fromValue', 'fromString', '__rlshift__', '__eq__', '__ne__', '__lt__',
+    '__gt__', '__le__', '__ge__'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QFont::Tag that Python can read are
+    attributes, 1 in all: 'm_value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'std::optional<Tag> QFont::Tag::fromValue(quint32 value)': gives a
-      type Python has no way to take yet.
-    - Qt's 'std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)':
-      gives a type Python has no way to take yet.
     - Qt's 'QDataStream &operator>>(QDataStream &a0, Tag &a1)': an operator
       between other classes, written inside this one.
     - Qt's 'QFont::Tag::~Tag()': the destructor: Python removes its C++
@@ -293,9 +289,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QFont::Tag back gives a copy the ritual made for
       Python, in a new cute QFont::Tag.
-    - Each name of Qt's QFont::Tag that has no cute function yet,
-      'fromString', 'fromValue', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -308,6 +301,63 @@ class QFont(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(int)
+    def fromValue(value: int) -> Optional[QFont.Tag]:
+      """
+      Calls Qt's 'std::optional<Tag> QFont::Tag::fromValue(quint32 value)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#fromValue
+
+      Parameters
+      ----------
+
+      value : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Optional[QFont.Tag]
+        A new cute QFont::Tag around the copy Qt gave back. Python owns it.
+        None where Qt gave back none.
+      """
+      #  std::optional<Tag> QFont::Tag::fromValue(quint32 value)
+      address = Rituals.call('ritual_ZN5QFont3Tag9fromValueEj', value)
+      if address is None:
+        return None
+      return QFont.Tag._cuteOwning(address)
+
+    @staticmethod
+    @overload(str)
+    def fromString(view: str) -> Optional[QFont.Tag]:
+      """
+      Calls Qt's 'std::optional<Tag> QFont::Tag::fromString(QAnyStringView
+      view)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#fromString
+
+      Parameters
+      ----------
+
+      view : str
+        Passed on as it is: a QString is made of it for the call.
+
+      Returns
+      -------
+
+      Optional[QFont.Tag]
+        A new cute QFont::Tag around the copy Qt gave back. Python owns it.
+        None where Qt gave back none.
+      """
+      #  std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)
+      address = Rituals.call(
+          'ritual_ZN5QFont3Tag10fromStringE14QAnyStringView', view,
+      )
+      if address is None:
+        return None
+      return QFont.Tag._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,28 +768,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @staticmethod
-    def fromString(*__, **_) -> Never:
-      """
-      Qt's 'std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)':
-      gives a type Python has no way to take yet.
-      """
-      raise NotImplementedError(
-          "'QFont.Tag.fromString' has no cute function yet. Qt's "
-          "'std::optional<Tag> QFont::Tag::fromString(QAnyStringView "
-          "view)': gives a type Python has no way to take yet.")
-
-    @staticmethod
-    def fromValue(*__, **_) -> Never:
-      """
-      Qt's 'std::optional<Tag> QFont::Tag::fromValue(quint32 value)': gives a
-      type Python has no way to take yet.
-      """
-      raise NotImplementedError(
-          "'QFont.Tag.fromValue' has no cute function yet. Qt's "
-          "'std::optional<Tag> QFont::Tag::fromValue(quint32 value)': gives "
-          "a type Python has no way to take yet.")
 
   #  Qt's 'QList<QFont::Tag>': the list of QFont::Tag, which 'QList[Tag]'
   #  gives. It is made here, so that there is one as soon as there can be a

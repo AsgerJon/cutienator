@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QtQuick3DXr
@@ -61,9 +62,10 @@ class QQuick3DXrAnchorManager(QObject):
   'setupSpatialAnchor', 'anchorAdded', 'anchorRemoved', 'anchorUpdated',
   'sceneCaptureCompleted'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQuick3DXrAnchorManager that Python can read are attributes, 3 in all:
-  'm_anchors', 'm_isInitialized', 'm_isPlaneDetectionSupported'; see the
-  section 'NAMESPACE'.
+  QQuick3DXrAnchorManager that Python can read are attributes, 5 in all:
+  'm_planeDetectionProvider', 'm_anchors', 'm_requestedAnchorType',
+  'm_isInitialized', 'm_isPlaneDetectionSupported'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,12 +76,9 @@ class QQuick3DXrAnchorManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DXrAnchorManager::~QQuick3DXrAnchorManager()': the
     destructor: Python never removes a C++ QQuick3DXrAnchorManager.
-  - Qt's 'reads the data member ar_plane_detection_provider_t
-    QQuick3DXrAnchorManager::m_planeDetectionProvider': gives 'struct
-    ar_plane_detection_provider_s', which has no cute class yet.
-  - Qt's 'reads the data member AnchorType
-    QQuick3DXrAnchorManager::m_requestedAnchorType': gives the enum
-    'QQuick3DXrAnchorManager::AnchorType', whose class cannot be named here.
+  - Qt's 'writes the data member ar_plane_detection_provider_t
+    QQuick3DXrAnchorManager::m_planeDetectionProvider': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -107,6 +106,18 @@ class QQuick3DXrAnchorManager(QObject):
     'updateAnchor', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DXrAnchorManager, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class AnchorType(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DXrAnchorManager::AnchorType' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Plane = Kee[int](0)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +194,12 @@ class QQuick3DXrAnchorManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrAnchorManager'
+  #  The signals Qt declares in QQuick3DXrAnchorManager, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'anchorAdded', 'anchorRemoved', 'anchorUpdated',
+      'sceneCaptureCompleted',
+  )
 
   #  Fallback Variables
 
@@ -194,7 +211,9 @@ class QQuick3DXrAnchorManager(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_planeDetectionProvider = Field()
   m_anchors = Field()
+  m_requestedAnchorType = Field()
   m_isInitialized = Field()
   m_isPlaneDetectionSupported = Field()
 
@@ -203,6 +222,18 @@ class QQuick3DXrAnchorManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_planeDetectionProvider.GET
+  def _getM_planeDetectionProvider(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ar_plane_detection_provider_t
+    QQuick3DXrAnchorManager::m_planeDetectionProvider'.
+    """
+    #  reads the data member ar_plane_detection_provider_t
+    #      QQuick3DXrAnchorManager::m_planeDetectionProvider
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DXrAnchorManager24m_planeDetectionProvider',
+    )
 
   @m_anchors.GET
   def _getM_anchors(self) -> QList[QQuick3DXrSpatialAnchor]:
@@ -219,6 +250,18 @@ class QQuick3DXrAnchorManager(QObject):
     )
     from . import QQuick3DXrSpatialAnchor
     return QList[QQuick3DXrSpatialAnchor]._cuteInside(address, self)
+
+  @m_requestedAnchorType.GET
+  def _getM_requestedAnchorType(self) -> AnchorType:
+    """
+    Reads Qt's data member 'QQuick3DXrAnchorManager::AnchorType
+    QQuick3DXrAnchorManager::m_requestedAnchorType'.
+    """
+    #  reads the data member AnchorType
+    #      QQuick3DXrAnchorManager::m_requestedAnchorType
+    return QQuick3DXrAnchorManager.AnchorType(self.uglySide.call(
+        'ritual_get_23QQuick3DXrAnchorManager21m_requestedAnchorType',
+    ))
 
   @m_isInitialized.GET
   def _getM_isInitialized(self) -> bool:
@@ -341,6 +384,23 @@ class QQuick3DXrAnchorManager(QObject):
     self.uglySide.call(
         'ritual_set_23QQuick3DXrAnchorManager9m_anchors',
         self._valueOf(value),
+    )
+
+  @m_requestedAnchorType.SET
+  def _setM_requestedAnchorType(self, value: AnchorType) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrAnchorManager::AnchorType
+    QQuick3DXrAnchorManager::m_requestedAnchorType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrAnchorManager.AnchorType):
+      raise TypeException(
+          'm_requestedAnchorType', value, QQuick3DXrAnchorManager.AnchorType)
+    #  writes the data member AnchorType
+    #      QQuick3DXrAnchorManager::m_requestedAnchorType
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrAnchorManager21m_requestedAnchorType',
+        value.value,
     )
 
   @m_isInitialized.SET

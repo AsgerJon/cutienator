@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,8 +58,8 @@ class QQuick3DProfiler(QObject):
   'initialize', 'registerObject', 'registerString', 'processMessage',
   'startProfilingImpl', 'stopProfilingImpl', 'reportDataImpl', 'setTimer'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DProfiler that Python can read are attributes, 3 in all: 'm_timer',
-  'm_data', 'm_sceneGraphData'; see the section 'NAMESPACE'.
+  QQuick3DProfiler that Python can read are attributes, 2 in all: 'm_timer',
+  'm_sceneGraphData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +74,10 @@ class QQuick3DProfiler(QObject):
     QVector<QQuick3DProfilerData> &data, const QHash<int, QByteArray>
     &eventData)': names 'QVector<QQuick3DProfilerData>', which has no cute
     class yet.
+  - Qt's 'reads the data member QVector<QQuick3DProfilerData>
+    QQuick3DProfiler::m_data': a list of 'QQuick3DProfilerData', whose class
+    has no rituals of that list, so its cute class makes no kind of list of
+    it.
 
   What has no ritual
   ------------------
@@ -233,6 +237,9 @@ class QQuick3DProfiler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DProfiler'
+  #  The signals Qt declares in QQuick3DProfiler, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('dataReady',)
 
   #  What C++ makes a QQuick3DProfiler of, unasked, where a QQuick3DProfiler
   #  is taken: the one argument of each constructor Qt does not declare
@@ -256,7 +263,6 @@ class QQuick3DProfiler(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_timer = Field()
-  m_data = Field()
   m_sceneGraphData = Field()
 
   #  Virtual Variables
@@ -277,20 +283,6 @@ class QQuick3DProfiler(QObject):
     address = self.uglySide.call('ritual_get_16QQuick3DProfiler7m_timer')
     from ..QtCore import QElapsedTimer
     return QElapsedTimer._cuteInside(address, self)
-
-  @m_data.GET
-  def _getM_data(self) -> QList[QQuick3DProfilerData]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DProfilerData>
-    QQuick3DProfiler::m_data' in place: what it gives stands for the member
-    itself, and a change made through it changes this QQuick3DProfiler. It
-    keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QQuick3DProfilerData>
-    #      QQuick3DProfiler::m_data
-    address = self.uglySide.call('ritual_get_16QQuick3DProfiler6m_data')
-    from . import QQuick3DProfilerData
-    return QList[QQuick3DProfilerData]._cuteInside(address, self)
 
   @m_sceneGraphData.GET
   def _getM_sceneGraphData(self) -> QQuick3DProfilerSceneGraphData:
@@ -344,24 +336,6 @@ class QQuick3DProfiler(QObject):
     #  writes the data member QElapsedTimer QQuick3DProfiler::m_timer
     self.uglySide.call(
         'ritual_set_16QQuick3DProfiler7m_timer', self._valueOf(value),
-    )
-
-  @m_data.SET
-  def _setM_data(self, value: QList[QQuick3DProfilerData]) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DProfilerData>
-    QQuick3DProfiler::m_data'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QQuick3DProfilerData
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DProfilerData](value)
-    if not isinstance(value, QList[QQuick3DProfilerData]):
-      raise TypeException('m_data', value, QList[QQuick3DProfilerData])
-    #  writes the data member QVector<QQuick3DProfilerData>
-    #      QQuick3DProfiler::m_data
-    self.uglySide.call(
-        'ritual_set_16QQuick3DProfiler6m_data', self._valueOf(value),
     )
 
   @m_sceneGraphData.SET

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from . import QQuick3DMaterial, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
@@ -54,7 +55,7 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   -----------
 
   Every function of Qt's QQuick3DCustomMaterial that has a ritual and that
-  Python can call so far, 41 names in all: 'metaObject', 'tr', 'shadingMode',
+  Python can call so far, 42 names in all: 'metaObject', 'tr', 'shadingMode',
   'vertexShader', 'fragmentShader', 'vertexShaderCode', 'fragmentShaderCode',
   'srcBlend', 'dstBlend', 'srcAlphaBlend', 'dstAlphaBlend', 'alwaysDirty',
   'lineWidth', 'setShadingMode', 'setVertexShader', 'setFragmentShader',
@@ -65,9 +66,9 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   'fragmentShaderCodeChanged', 'srcBlendChanged', 'dstBlendChanged',
   'srcAlphaBlendChanged', 'dstAlphaBlendChanged', 'alwaysDirtyChanged',
   'lineWidthChanged', 'updateSpatialNode', 'itemChange', 'markAllDirty',
-  'onPropertyDirty', 'onTextureDirty', 'setDynamicTextureMap'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DCustomMaterial that Python can read are attributes, 12 in all:
+  'markDirty', 'onPropertyDirty', 'onTextureDirty', 'setDynamicTextureMap'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DCustomMaterial that Python can read are attributes, 12 in all:
   'm_dirtyAttributes', 'm_srcBlend', 'm_dstBlend', 'm_srcAlphaBlend',
   'm_dstAlphaBlend', 'm_shadingMode', 'm_vertexShader', 'm_fragmentShader',
   'm_vertexShaderCode', 'm_fragmentShaderCode', 'm_alwaysDirty',
@@ -82,9 +83,6 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DCustomMaterial::~QQuick3DCustomMaterial()': the destructor:
     Python never removes a C++ QQuick3DCustomMaterial.
-  - Qt's 'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial
-    &that, QQuick3DCustomMaterial::Dirty type)': names the enum
-    'QQuick3DCustomMaterial::Dirty', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -105,9 +103,6 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   - Qt tells when it has removed the C++ QQuick3DCustomMaterial. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DCustomMaterial that has no cute function yet,
-    'markDirty', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DCustomMaterial, each a class in here
@@ -136,6 +131,18 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
     ConstantAlpha = Kee[int](13)
     OneMinusConstantAlpha = Kee[int](14)
     SrcAlphaSaturate = Kee[int](15)
+
+  class Dirty(CuteNum):
+    """
+    The enum 'QQuick3DCustomMaterial::Dirty' of Qt, with the 5 names Qt gives
+    in it.
+    """
+
+    TextureDirty = Kee[int](1)
+    PropertyDirty = Kee[int](2)
+    ShaderSettingsDirty = Kee[int](4)
+    DynamicPropertiesDirty = Kee[int](8)
+    AllDirty = Kee[int](4294967287)
 
   class ShadingMode(CuteNum, scoped=True):
     """
@@ -195,6 +202,33 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(THIS, Dirty)
+  def markDirty(that: QQuick3DCustomMaterial, type: Dirty) -> None:
+    """
+    Calls Qt's 'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial
+    &that, QQuick3DCustomMaterial::Dirty type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dcustommaterial.html#markDirty
+
+    Parameters
+    ----------
+
+    that : QQuick3DCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : Dirty
+      Passed on as its number.
+    """
+    #  void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial &that,
+    #      QQuick3DCustomMaterial::Dirty type)
+    Rituals.call(
+        'ritual_ZN22QQuick3DCustomMaterial9markDirtyERS_NS_5DirtyE',
+        CuteMixin._addressOf(that), type.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +236,14 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DCustomMaterial'
+  #  The signals Qt declares in QQuick3DCustomMaterial, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'shadingModeChanged', 'vertexShaderChanged', 'fragmentShaderChanged',
+      'vertexShaderCodeChanged', 'fragmentShaderCodeChanged',
+      'srcBlendChanged', 'dstBlendChanged', 'srcAlphaBlendChanged',
+      'dstAlphaBlendChanged', 'alwaysDirtyChanged', 'lineWidthChanged',
+  )
 
   #  A C++ QQuick3DCustomMaterial Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1349,16 +1391,3 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
     """
     #  void QQuick3DCustomMaterial::onTextureDirty()
     self.uglySide.call('ritual_ZN22QQuick3DCustomMaterial14onTextureDirtyEv')
-
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial
-    &that, QQuick3DCustomMaterial::Dirty type)': names the enum
-    'QQuick3DCustomMaterial::Dirty', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DCustomMaterial.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial "
-        "&that, QQuick3DCustomMaterial::Dirty type)': names the enum "
-        "'QQuick3DCustomMaterial::Dirty', whose class cannot be named here.")

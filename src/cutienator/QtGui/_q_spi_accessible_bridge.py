@@ -58,8 +58,9 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   'notifyAccessibilityUpdate', 'dBusConnection', 'instance',
   'enabledChanged', 'initializeConstantMappings', 'updateStatus'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSpiAccessibleBridge that Python can read are attributes, 1 in all:
-  'cache'; see the section 'NAMESPACE'.
+  QSpiAccessibleBridge that Python can read are attributes, 4 in all:
+  'cache', 'dec', 'dbusAdaptor', 'dbusConnection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,16 +73,15 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
     Python never removes a C++ QSpiAccessibleBridge.
   - Qt's 'const SpiRoleMapping &QSpiAccessibleBridge::spiRoleNames() const':
     gives 'QHash<QAccessible::Role, RoleNames>', which has no cute class yet.
-  - Qt's 'reads the data member QtGuiPrivate::DeviceEventControllerAdaptor *
-    QSpiAccessibleBridge::dec': gives
-    'QtGuiPrivate::DeviceEventControllerAdaptor', which has no cute class
-    yet.
-  - Qt's 'reads the data member AtSpiAdaptor *
-    QSpiAccessibleBridge::dbusAdaptor': gives 'AtSpiAdaptor', which has no
-    cute class yet.
-  - Qt's 'reads the data member QAtSpiDBusConnection *
-    QSpiAccessibleBridge::dbusConnection': gives 'QAtSpiDBusConnection',
-    which has no cute class yet.
+  - Qt's 'writes the data member QtGuiPrivate::DeviceEventControllerAdaptor *
+    QSpiAccessibleBridge::dec': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member AtSpiAdaptor *
+    QSpiAccessibleBridge::dbusAdaptor': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QAtSpiDBusConnection *
+    QSpiAccessibleBridge::dbusConnection': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -206,6 +206,9 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   cache = Field()
+  dec = Field()
+  dbusAdaptor = Field()
+  dbusConnection = Field()
 
   #  Virtual Variables
 
@@ -222,6 +225,39 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
     address = self.uglySide.call('ritual_get_20QSpiAccessibleBridge5cache')
     from . import QSpiDBusCache
     return QSpiDBusCache._cuteAt(address)
+
+  @dec.GET
+  def _getDec(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtGuiPrivate::DeviceEventControllerAdaptor *
+    QSpiAccessibleBridge::dec'.
+    """
+    #  reads the data member QtGuiPrivate::DeviceEventControllerAdaptor *
+    #      QSpiAccessibleBridge::dec
+    return self.uglySide.call('ritual_get_20QSpiAccessibleBridge3dec')
+
+  @dbusAdaptor.GET
+  def _getDbusAdaptor(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'AtSpiAdaptor *
+    QSpiAccessibleBridge::dbusAdaptor'.
+    """
+    #  reads the data member AtSpiAdaptor * QSpiAccessibleBridge::dbusAdaptor
+    return self.uglySide.call(
+        'ritual_get_20QSpiAccessibleBridge11dbusAdaptor',
+    )
+
+  @dbusConnection.GET
+  def _getDbusConnection(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QAtSpiDBusConnection *
+    QSpiAccessibleBridge::dbusConnection'.
+    """
+    #  reads the data member QAtSpiDBusConnection *
+    #      QSpiAccessibleBridge::dbusConnection
+    return self.uglySide.call(
+        'ritual_get_20QSpiAccessibleBridge14dbusConnection',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

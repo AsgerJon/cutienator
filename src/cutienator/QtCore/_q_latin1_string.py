@@ -20,7 +20,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QChar, QLatin1Char
 else:
@@ -49,18 +49,18 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLatin1String that has a ritual and that Python can
-  call so far, 55 names in all: 'toString', 'toUtf8', 'latin1', 'size',
+  call so far, 59 names in all: 'toString', 'toUtf8', 'latin1', 'size',
   'data', 'constData', 'constBegin', 'constEnd', 'first', 'last', 'length',
   'isNull', 'isEmpty', 'empty', 'at', '__getitem__', 'front', 'back',
   'compare', 'startsWith', 'endsWith', 'indexOf', 'contains', 'lastIndexOf',
   'count', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong',
-  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'max_size', 'maxSize',
-  'mid', 'left', 'right', 'sliced', 'chopped', 'slice', 'chop', 'truncate',
-  'trimmed', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  'verify', 'compare_helper', 'equal_helper'. It can be made from Python, in
-  7 ways; see '__init__'. The data members of Qt's QLatin1String that Python
-  can read are attributes, 2 in all: 'm_size', 'm_data'; see the section
-  'NAMESPACE'.
+  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'begin', 'cbegin',
+  'end', 'cend', 'max_size', 'maxSize', 'mid', 'left', 'right', 'sliced',
+  'chopped', 'slice', 'chop', 'truncate', 'trimmed', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__', 'verify', 'compare_helper',
+  'equal_helper'. It can be made from Python, in 7 ways; see '__init__'. The
+  data members of Qt's QLatin1String that Python can read are attributes, 2
+  in all: 'm_size', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,22 +68,22 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QLatin1String::compare(QUtf8StringView other,
     Qt::CaseSensitivity cs) const': takes a type Python has no way to hand
     over yet.
-  - Qt's 'const_iterator QLatin1String::begin() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QLatin1String::cbegin() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QLatin1String::end() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QLatin1String::cend() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_reverse_iterator QLatin1String::rbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QLatin1String::crbegin() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QLatin1String::rend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QLatin1String::crend() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'const_reverse_iterator QLatin1String::rbegin() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'const_reverse_iterator QLatin1String::crbegin() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'const_reverse_iterator QLatin1String::rend() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'const_reverse_iterator QLatin1String::crend() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'bool operator==(const QChar &lhs, const QLatin1StringView &rhs)':
     takes in Python what 'bool operator==(const QLatin1StringView &lhs, const
     QChar &rhs)' takes.
@@ -201,9 +201,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   - A function giving a QLatin1String back gives a copy the ritual made for
     Python, in a new cute QLatin1String.
   - Each name of Qt's QLatin1String that has no cute function yet, 'arg',
-    'begin', 'cbegin', 'cend', 'crbegin', 'crend', 'end', 'rbegin', 'rend',
-    'tokenize', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'crbegin', 'crend', 'rbegin', 'rend', 'tokenize', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1788,6 +1787,70 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     )
     return given, ok.value
 
+  def begin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QLatin1String::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#begin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QLatin1String::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QLatin1String::begin() const
+    return self.uglySide.call('ritual_ZNK13QLatin1String5beginEv')
+
+  def cbegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QLatin1String::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#cbegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QLatin1String::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QLatin1String::cbegin() const
+    return self.uglySide.call('ritual_ZNK13QLatin1String6cbeginEv')
+
+  def end(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QLatin1String::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#end
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QLatin1String::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QLatin1String::end() const
+    return self.uglySide.call('ritual_ZNK13QLatin1String3endEv')
+
+  def cend(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QLatin1String::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#cend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QLatin1String::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QLatin1String::cend() const
+    return self.uglySide.call('ritual_ZNK13QLatin1String4cendEv')
+
   def max_size(self) -> int:
     """
     Calls Qt's 'qsizetype QLatin1String::max_size() const'.
@@ -2010,6 +2073,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QLatin1String:
     """As '__copy__': C++ copies a QLatin1String whole."""
     return QLatin1String(self)
+
+  def __iter__(self) -> Iterator[QLatin1Char]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
 
   @overload(int)
   def __getitem__(self, i: int) -> QLatin1Char:
@@ -3002,92 +3074,64 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QLatin1String::begin() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.begin' has no cute function yet. Qt's "
-        "'const_iterator QLatin1String::begin() const': gives 'value_type', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QLatin1String::cbegin() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QLatin1String::cbegin() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QLatin1String::cend() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.cend' has no cute function yet. Qt's "
-        "'const_iterator QLatin1String::cend() const': gives 'value_type', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::crbegin() const': gives a
-    type Python has no way to take yet.
+    Qt's 'const_reverse_iterator QLatin1String::crbegin() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QLatin1String.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::crbegin() const': gives a "
-        "type Python has no way to take yet.")
+        "'const_reverse_iterator QLatin1String::crbegin() const': gives an "
+        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::crend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QLatin1String::crend() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QLatin1String.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::crend() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QLatin1String::end() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.end' has no cute function yet. Qt's 'const_iterator "
-        "QLatin1String::end() const': gives 'value_type', which has no cute "
-        "class yet.")
+        "'const_reverse_iterator QLatin1String::crend() const': gives an "
+        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::rbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QLatin1String::rbegin() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QLatin1String.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::rbegin() const': gives a "
-        "type Python has no way to take yet.")
+        "'const_reverse_iterator QLatin1String::rbegin() const': gives an "
+        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::rend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QLatin1String::rend() const': gives an
+    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QLatin1String.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::rend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QLatin1String::rend() const': gives an "
+        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def tokenize(*__, **_) -> Never:

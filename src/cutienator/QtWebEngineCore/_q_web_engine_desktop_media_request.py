@@ -26,6 +26,10 @@ else:
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   """
@@ -43,7 +47,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QWebEngineDesktopMediaRequest that has a ritual and
   that Python can call so far, 6 names in all: 'swap', 'screensModel',
   'windowsModel', 'selectScreen', 'selectWindow', 'cancel'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +65,6 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineDesktopMediaRequest
     &QWebEngineDesktopMediaRequest::operator=(QWebEngineDesktopMediaRequest
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(
-    QtWebEngineCore::DesktopMediaController *controller)': names
-    'QtWebEngineCore::DesktopMediaController', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -224,6 +225,34 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineDesktopMediaRequest, lambda: Rituals.call(
         'ritual_ZN29QWebEngineDesktopMediaRequestC1ERKS_',
         self._valueOf(other),
+    ))
+
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, controller: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(
+    QtWebEngineCore::DesktopMediaController *controller)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginedesktopmediarequest.html
+
+    Parameters
+    ----------
+
+    controller : Optional[int]
+      The address of a 'QtWebEngineCore::DesktopMediaController', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(
+    #      QtWebEngineCore::DesktopMediaController *controller)
+    self._noteCreation(QWebEngineDesktopMediaRequest, lambda: Rituals.call(
+        'ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore22De'
+        'sktopMediaControllerE',
+        controller,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

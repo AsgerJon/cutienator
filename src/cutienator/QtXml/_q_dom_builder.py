@@ -53,13 +53,13 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDomBuilder that has a ritual and that Python can
-  call so far, 10 names in all: 'endDocument', 'endElement', 'startEntity',
-  'endEntity', 'startDTD', 'parseDTD', 'fatalError', 'result',
-  'preserveSpacingOnlyNodes', 'dtdInternalSubset'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QDomBuilder
-  that Python can read are attributes, 6 in all: 'parseResult', 'doc',
-  'node', 'reader', 'entityName', 'parseOptions'; see the section
-  'NAMESPACE'.
+  call so far, 13 names in all: 'endDocument', 'endElement', 'startEntity',
+  'endEntity', 'startDTD', 'parseDTD', 'externalEntityDecl', 'notationDecl',
+  'unparsedEntityDecl', 'fatalError', 'result', 'preserveSpacingOnlyNodes',
+  'dtdInternalSubset'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QDomBuilder that Python can read are attributes, 6
+  in all: 'parseResult', 'doc', 'node', 'reader', 'entityName',
+  'parseOptions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +70,7 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 21 functions Qt declares: 4 leans on 'QDomNodePrivate; 3 leans on
-  'QDomDocumentPrivate; 1 leans on 'QDomImplementationPrivate.
+  5 of the 21 functions Qt declares: 5 leans on 'QDomImplementationPrivate.
 
   What to expect
   --------------
@@ -86,10 +85,9 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   - A function giving a QDomBuilder back gives a copy the ritual made for
     Python, in a new cute QDomBuilder.
   - Each name of Qt's QDomBuilder that has no cute function yet,
-    'characters', 'comment', 'externalEntityDecl', 'notationDecl',
-    'processingInstruction', 'skippedEntity', 'startElement',
-    'unparsedEntityDecl', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'characters', 'comment', 'processingInstruction', 'skippedEntity',
+    'startElement', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,6 +498,105 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QDomBuilder8parseDTDERK7QString', dtd,
     )
 
+  @overload(str, str, str)
+  def externalEntityDecl(
+      self,
+      name: str,
+      publicId: str,
+      systemId: str,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QDomBuilder::externalEntityDecl(const QString &name,
+    const QString &publicId, const QString &systemId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdombuilder.html#externalEntityDecl
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    publicId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    systemId : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDomBuilder::externalEntityDecl(const QString &name, const
+    #      QString &publicId, const QString &systemId)
+    return self.uglySide.call(
+        'ritual_ZN11QDomBuilder18externalEntityDeclERK7QStringS2_S2_',
+        name, publicId, systemId,
+    )
+
+  @overload(str, str, str)
+  def notationDecl(self, name: str, publicId: str, systemId: str) -> bool:
+    """
+    Calls Qt's 'bool QDomBuilder::notationDecl(const QString &name, const
+    QString &publicId, const QString &systemId)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdombuilder.html#notationDecl
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    publicId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    systemId : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDomBuilder::notationDecl(const QString &name, const QString
+    #      &publicId, const QString &systemId)
+    return self.uglySide.call(
+        'ritual_ZN11QDomBuilder12notationDeclERK7QStringS2_S2_',
+        name, publicId, systemId,
+    )
+
+  @overload(str, str, str, str)
+  def unparsedEntityDecl(
+      self,
+      name: str,
+      publicId: str,
+      systemId: str,
+      notationName: str,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QDomBuilder::unparsedEntityDecl(const QString &name,
+    const QString &publicId, const QString &systemId, const QString
+    &notationName)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdombuilder.html#unparsedEntityDecl
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    publicId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    systemId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    notationName : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDomBuilder::unparsedEntityDecl(const QString &name, const
+    #      QString &publicId, const QString &systemId, const QString
+    #      &notationName)
+    return self.uglySide.call(
+        'ritual_ZN11QDomBuilder18unparsedEntityDeclERK7QStringS2_S2_S2_',
+        name, publicId, systemId, notationName,
+    )
+
   @overload(str)
   def fatalError(self, message: str) -> None:
     """
@@ -546,16 +643,16 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   def characters(*__, **_) -> Never:
     """
     Qt's 'bool QDomBuilder::characters(const QString &characters, bool
-    cdata)': leans on 'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    cdata)': leans on 'QDomImplementationPrivate::invalidDataPolicy', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QDomBuilder.characters' has no cute function yet. Qt's 'bool "
         "QDomBuilder::characters(const QString &characters, bool cdata)': "
-        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "leans on 'QDomImplementationPrivate::invalidDataPolicy', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def comment(*__, **_) -> Never:
@@ -572,103 +669,47 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
         "could be taken.")
 
   @staticmethod
-  def externalEntityDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QDomBuilder::externalEntityDecl(const QString &name, const
-    QString &publicId, const QString &systemId)': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDomBuilder.externalEntityDecl' has no cute function yet. Qt's "
-        "'bool QDomBuilder::externalEntityDecl(const QString &name, const "
-        "QString &publicId, const QString &systemId)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def notationDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QDomBuilder::notationDecl(const QString &name, const QString
-    &publicId, const QString &systemId)': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDomBuilder.notationDecl' has no cute function yet. Qt's 'bool "
-        "QDomBuilder::notationDecl(const QString &name, const QString "
-        "&publicId, const QString &systemId)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
   def processingInstruction(*__, **_) -> Never:
     """
     Qt's 'bool QDomBuilder::processingInstruction(const QString &target,
     const QString &data)': leans on
-    'QDomDocumentPrivate::createProcessingInstruction(QString const&, QString
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'QDomImplementationPrivate::invalidDataPolicy', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomBuilder.processingInstruction' has no cute function yet. Qt's "
         "'bool QDomBuilder::processingInstruction(const QString &target, "
         "const QString &data)': leans on "
-        "'QDomDocumentPrivate::createProcessingInstruction(QString const&, "
-        "QString const&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QDomImplementationPrivate::invalidDataPolicy', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def skippedEntity(*__, **_) -> Never:
     """
     Qt's 'bool QDomBuilder::skippedEntity(const QString &name)': leans on
-    'QDomDocumentPrivate::createEntityReference(QString const&)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    'QDomImplementationPrivate::invalidDataPolicy', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomBuilder.skippedEntity' has no cute function yet. Qt's 'bool "
         "QDomBuilder::skippedEntity(const QString &name)': leans on "
-        "'QDomDocumentPrivate::createEntityReference(QString const&)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'QDomImplementationPrivate::invalidDataPolicy', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def startElement(*__, **_) -> Never:
     """
     Qt's 'bool QDomBuilder::startElement(const QString &nsURI, const QString
     &qName, const QXmlStreamAttributes &atts)': leans on
-    'QDomDocumentPrivate::createElementNS(QString const&, QString const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QDomImplementationPrivate::invalidDataPolicy', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomBuilder.startElement' has no cute function yet. Qt's 'bool "
         "QDomBuilder::startElement(const QString &nsURI, const QString "
         "&qName, const QXmlStreamAttributes &atts)': leans on "
-        "'QDomDocumentPrivate::createElementNS(QString const&, QString "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
-  def unparsedEntityDecl(*__, **_) -> Never:
-    """
-    Qt's 'bool QDomBuilder::unparsedEntityDecl(const QString &name, const
-    QString &publicId, const QString &systemId, const QString
-    &notationName)': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDomBuilder.unparsedEntityDecl' has no cute function yet. Qt's "
-        "'bool QDomBuilder::unparsedEntityDecl(const QString &name, const "
-        "QString &publicId, const QString &systemId, const QString "
-        "&notationName)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QDomImplementationPrivate::invalidDataPolicy', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

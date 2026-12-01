@@ -51,8 +51,8 @@ class QWaylandTouch(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandTouch that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'tr', 'seat', 'compositor',
-  'sendTouchPointEvent', 'sendFrameEvent', 'sendCancelEvent',
+  call so far, 10 names in all: 'metaObject', 'tr', 'd_func', 'seat',
+  'compositor', 'sendTouchPointEvent', 'sendFrameEvent', 'sendCancelEvent',
   'sendFullTouchEvent', 'addClient'. It can be made from Python, in 1 way;
   see '__init__'.
 
@@ -63,10 +63,8 @@ class QWaylandTouch(QWaylandObject):
     inner workings.
   - Qt's 'int QWaylandTouch::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandTouchPrivate *QWaylandTouch::d_func()': gives
-    'QWaylandTouchPrivate', which has no cute class yet.
-  - Qt's 'const QWaylandTouchPrivate *QWaylandTouch::d_func() const': gives
-    'QWaylandTouchPrivate', which has no cute class yet.
+  - Qt's 'const QWaylandTouchPrivate *QWaylandTouch::d_func() const': takes
+    in Python what 'QWaylandTouchPrivate *QWaylandTouch::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -340,6 +338,22 @@ class QWaylandTouch(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandTouchPrivate *QWaylandTouch::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandtouch.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandTouchPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QWaylandTouchPrivate *QWaylandTouch::d_func()
+    return self.uglySide.call('ritual_ZN13QWaylandTouch6d_funcEv')
 
   @overload(QWaylandSurface, int, QPointF, Qt.TouchPointState)
   @overload(NoneType, int, QPointF, Qt.TouchPointState)

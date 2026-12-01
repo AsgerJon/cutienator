@@ -50,11 +50,11 @@ class QQmlObjectModel(QQmlInstanceModel):
   -----------
 
   Every function of Qt's QQmlObjectModel that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'count', 'isValid',
-  'object', 'release', 'variantValue', 'setWatchedRoles', 'incubationStatus',
-  'indexOf', 'qmlAttachedProperties', 'get', 'append', 'insert', 'move',
-  'remove', 'clear', 'childrenChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func', 'count',
+  'isValid', 'object', 'release', 'variantValue', 'setWatchedRoles',
+  'incubationStatus', 'indexOf', 'qmlAttachedProperties', 'get', 'append',
+  'insert', 'move', 'remove', 'clear', 'childrenChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,9 @@ class QQmlObjectModel(QQmlInstanceModel):
     own inner workings.
   - Qt's 'int QQmlObjectModel::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlObjectModelPrivate *QQmlObjectModel::d_func()': gives
-    'QQmlObjectModelPrivate', which has no cute class yet.
   - Qt's 'const QQmlObjectModelPrivate *QQmlObjectModel::d_func() const':
-    gives 'QQmlObjectModelPrivate', which has no cute class yet.
+    takes in Python what 'QQmlObjectModelPrivate *QQmlObjectModel::d_func()'
+    takes.
   - Qt's 'void QQmlObjectModel::qt_qmlMarker_attached()': one of Qt's own
     inner workings.
   - Qt's 'QQmlObjectModel::~QQmlObjectModel()': the destructor: Python never
@@ -185,6 +184,9 @@ class QQmlObjectModel(QQmlInstanceModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlObjectModel'
+  #  The signals Qt declares in QQmlObjectModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('childrenChanged',)
 
   #  What C++ makes a QQmlObjectModel of, unasked, where a QQmlObjectModel is
   #  taken: the one argument of each constructor Qt does not declare
@@ -394,6 +396,22 @@ class QQmlObjectModel(QQmlInstanceModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlObjectModelPrivate *QQmlObjectModel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlobjectmodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlObjectModelPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlObjectModelPrivate *QQmlObjectModel::d_func()
+    return self.uglySide.call('ritual_ZN15QQmlObjectModel6d_funcEv')
 
   @overload(int)
   @overload(int, QQmlIncubator.IncubationMode)

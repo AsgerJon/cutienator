@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..QtQuick3D import QQuick3DPropertyChangedTracker, QQuick3DTextureData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,15 +49,16 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DQuadTextureProvider that has a ritual and
-  that Python can call so far, 13 names in all: 'metaObject',
+  that Python can call so far, 14 names in all: 'metaObject',
   'fragmentShader', 'fragmentShaderCode', 'width', 'height', 'format',
   'fragmentShaderChanged', 'fragmentShaderCodeChanged', 'widthChanged',
   'heightChanged', 'formatChanged', 'updateSpatialNode',
-  'markTrackedPropertyDirty'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QQuick3DQuadTextureProvider that Python can read are attributes, 6 in all:
-  'm_fragmentShader', 'm_fragmentShaderCode', 'm_width', 'm_height',
-  'm_format', 'm_dirtyFlag'; see the section 'NAMESPACE'.
+  'markTrackedPropertyDirty', 'markDirty'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuick3DQuadTextureProvider that Python can read are
+  attributes, 6 in all: 'm_fragmentShader', 'm_fragmentShaderCode',
+  'm_width', 'm_height', 'm_format', 'm_dirtyFlag'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +69,6 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DQuadTextureProvider::~QQuick3DQuadTextureProvider()': the
     destructor: Python never removes a C++ QQuick3DQuadTextureProvider.
-  - Qt's 'void QQuick3DQuadTextureProvider::markDirty(Dirty v)': names the
-    enum 'QQuick3DQuadTextureProvider::Dirty', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -92,10 +91,25 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DQuadTextureProvider that has no cute function
-    yet, '__init__', 'markDirty', 'setFormat', 'setFragmentShader',
+    yet, '__init__', 'setFormat', 'setFragmentShader',
     'setFragmentShaderCode', 'setHeight', 'setWidth', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DQuadTextureProvider, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Dirty(CuteNum):
+    """
+    The enum 'QQuick3DQuadTextureProvider::Dirty' of Qt, with the 4 names Qt
+    gives in it.
+    """
+
+    Dimensions = Kee[int](1)
+    TrackedProperty = Kee[int](2)
+    Format = Kee[int](4)
+    FragmentShader = Kee[int](8)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +122,12 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DQuadTextureProvider'
+  #  The signals Qt declares in QQuick3DQuadTextureProvider, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'fragmentShaderChanged', 'fragmentShaderCodeChanged', 'widthChanged',
+      'heightChanged', 'formatChanged',
+  )
 
   #  A C++ QQuick3DQuadTextureProvider Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -595,18 +615,25 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
           'ertyHintE')
     self.uglySide.call(ritual, self._valueOf(property), hint.value)
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(Dirty)
+  def markDirty(self, v: Dirty) -> None:
     """
-    Qt's 'void QQuick3DQuadTextureProvider::markDirty(Dirty v)': names the
-    enum 'QQuick3DQuadTextureProvider::Dirty', whose class cannot be named
-    here.
+    Calls Qt's 'void QQuick3DQuadTextureProvider::markDirty(Dirty v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dquadtextureprovider.html#markDirty
+
+    Parameters
+    ----------
+
+    v : Dirty
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DQuadTextureProvider.markDirty' has no cute function yet. "
-        "Qt's 'void QQuick3DQuadTextureProvider::markDirty(Dirty v)': names "
-        "the enum 'QQuick3DQuadTextureProvider::Dirty', whose class cannot "
-        "be named here.")
+    #  void QQuick3DQuadTextureProvider::markDirty(Dirty v)
+    self.uglySide.call(
+        'ritual_ZN27QQuick3DQuadTextureProvider9markDirtyENS_5DirtyE',
+        v.value,
+    )
 
   @staticmethod
   def setFormat(*__, **_) -> Never:

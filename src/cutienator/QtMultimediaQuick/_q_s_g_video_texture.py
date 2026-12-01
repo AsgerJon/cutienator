@@ -49,17 +49,16 @@ class QSGVideoTexture(QSGTexture):
   -----------
 
   Every function of Qt's QSGVideoTexture that has a ritual and that Python
-  can call so far, 7 names in all: 'comparisonKey', 'rhiTexture',
+  can call so far, 8 names in all: 'd_func', 'comparisonKey', 'rhiTexture',
   'textureSize', 'hasAlphaChannel', 'hasMipmaps', 'setRhiTexture', 'setData'.
   It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSGVideoTexturePrivate *QSGVideoTexture::d_func()': gives
-    'QSGVideoTexturePrivate', which has no cute class yet.
   - Qt's 'const QSGVideoTexturePrivate *QSGVideoTexture::d_func() const':
-    gives 'QSGVideoTexturePrivate', which has no cute class yet.
+    takes in Python what 'QSGVideoTexturePrivate *QSGVideoTexture::d_func()'
+    takes.
   - Qt's 'QSGVideoTexture::~QSGVideoTexture()': the destructor: Python never
     removes a C++ QSGVideoTexture.
 
@@ -210,12 +209,12 @@ class QSGVideoTexture(QSGTexture):
         self._addressOf(texture),
     )
 
-  @overload(QRhiTexture.Format, QSize, list, int)
+  @overload(QRhiTexture.Format, QSize, object, int)
   def setData(
       self,
       f: QRhiTexture.Format,
       s: QSize,
-      data: list,
+      data: object,
       bytes: int,
   ) -> None:
     """
@@ -233,20 +232,23 @@ class QSGVideoTexture(QSGTexture):
     s : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     bytes : int
       Passed on as it is.
     """
     #  void QSGVideoTexture::setData(QRhiTexture::Format f, const QSize &s,
     #      const uchar *data, int bytes)
-    data = (ctypes.c_ubyte * len(data))(*data)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
     self.uglySide.call(
         'ritual_ZN15QSGVideoTexture7setDataEN11QRhiTexture6FormatERK5QSizeP'
         'Khi',
-        f.value, self._valueOf(s), ctypes.addressof(data), bytes,
+        f.value, self._valueOf(s), data[0], bytes,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,3 +296,19 @@ class QSGVideoTexture(QSGTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSGVideoTexturePrivate *QSGVideoTexture::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgvideotexture.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSGVideoTexturePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QSGVideoTexturePrivate *QSGVideoTexture::d_func()
+    return self.uglySide.call('ritual_ZN15QSGVideoTexture6d_funcEv')

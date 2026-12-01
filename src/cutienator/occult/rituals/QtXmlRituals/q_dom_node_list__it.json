@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtXml/qdom.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN12QDomNodeList2ItC1EPK19QDomNodeListPrivateb": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZeqRKN12QDomNodeList2ItES2_": ["bool", "address", "address"],
+    "ritual_ZneRKN12QDomNodeList2ItES2_": ["bool", "address", "address"],
+    "ritual_ZN12QDomNodeList2It15findNextInOrderEPK19QDomNodeListPrivateP15QDomNodePrivate": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN12QDomNodeList2It15findPrevInOrderEPK19QDomNodeListPrivateP15QDomNodePrivate": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN12QDomNodeList2ItC1Ev": ["address"],
+    "ritual_ZNK12QDomNodeList2ItdeEv": ["address", "address"],
+    "ritual_ZNK12QDomNodeList2ItptEv": ["address", "address"],
+    "ritual_ZN12QDomNodeList2ItppEv": ["address", "address"],
+    "ritual_ZN12QDomNodeList2ItppEi": ["address", "address", "int"],
+    "ritual_ZN12QDomNodeList2ItmmEv": ["address", "address"],
+    "ritual_ZN12QDomNodeList2ItmmEi": ["address", "address", "int"],
+    "ritual_get_12QDomNodeList2It6parent": ["address", "address"],
+    "ritual_set_12QDomNodeList2It6parent": ["nothing", "address", "address"],
+    "ritual_get_12QDomNodeList2It7current": ["address", "address"],
+    "ritual_set_12QDomNodeList2It7current": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QDomNodeList_It__QDomNodeList_It_pointer": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QDomNodeList_It__QDomNodeList_It": ["nothing", "address"]
+  }
+}

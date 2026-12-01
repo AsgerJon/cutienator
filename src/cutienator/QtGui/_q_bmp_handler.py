@@ -56,15 +56,9 @@ class QBmpHandler(QImageIOHandler):
   call so far, 7 names in all: 'canRead', 'read', 'write', 'option',
   'setOption', 'supportsOption', 'formatName'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QBmpHandler that Python can read are attributes, 4 in all:
-  'm_format', 'fileHeader', 'infoHeader', 'startpos'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member State QBmpHandler::state': gives the enum
-    'QBmpHandler::State', whose class cannot be named here.
+  members of Qt's QBmpHandler that Python can read are attributes, 5 in all:
+  'm_format', 'state', 'fileHeader', 'infoHeader', 'startpos'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -101,6 +95,15 @@ class QBmpHandler(QImageIOHandler):
     DibFormat = Kee[int](0)
     BmpFormat = Kee[int](1)
 
+  class State(CuteNum):
+    """
+    The enum 'QBmpHandler::State' of Qt, with the 3 names Qt gives in it.
+    """
+
+    Ready = Kee[int](0)
+    ReadHeader = Kee[int](1)
+    Error = Kee[int](2)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +127,7 @@ class QBmpHandler(QImageIOHandler):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_format = Field()
+  state = Field()
   fileHeader = Field()
   infoHeader = Field()
   startpos = Field()
@@ -143,6 +147,16 @@ class QBmpHandler(QImageIOHandler):
     #  reads the data member const InternalFormat QBmpHandler::m_format
     return QBmpHandler.InternalFormat(self.uglySide.call(
         'ritual_get_11QBmpHandler8m_format',
+    ))
+
+  @state.GET
+  def _getState(self) -> State:
+    """
+    Reads Qt's data member 'QBmpHandler::State QBmpHandler::state'.
+    """
+    #  reads the data member State QBmpHandler::state
+    return QBmpHandler.State(self.uglySide.call(
+        'ritual_get_11QBmpHandler5state',
     ))
 
   @fileHeader.GET
@@ -283,6 +297,17 @@ class QBmpHandler(QImageIOHandler):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @state.SET
+  def _setState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QBmpHandler::State QBmpHandler::state'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBmpHandler.State):
+      raise TypeException('state', value, QBmpHandler.State)
+    #  writes the data member State QBmpHandler::state
+    self.uglySide.call('ritual_set_11QBmpHandler5state', value.value)
+
   @fileHeader.SET
   def _setFileHeader(self, value: BMP_FILEHDR) -> None:
     """
@@ -370,14 +395,15 @@ class QBmpHandler(QImageIOHandler):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QBmpHandler::QBmpHandler(InternalFormat fmt)': leans on
-    'QBmpHandler::read(QImage*)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'QBmpHandler::write(QImage const&)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QBmpHandler.__init__' has no cute function yet. Qt's "
         "'QBmpHandler::QBmpHandler(InternalFormat fmt)': leans on "
-        "'QBmpHandler::read(QImage*)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "'QBmpHandler::write(QImage const&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,10 +469,12 @@ class QBmpHandler(QImageIOHandler):
     """
     Qt's 'bool QBmpHandler::readHeader()': Qt's library has no name for it,
     and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'read_dib_fileheader'.
+    undeclared identifier 'read_dib_fileheader'; did you mean
+    'read_dib_infoheader'?.
     """
     raise NotImplementedError(
         "'QBmpHandler.readHeader' has no cute function yet. Qt's 'bool "
         "QBmpHandler::readHeader()': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'read_dib_fileheader'.")
+        "of undeclared identifier 'read_dib_fileheader'; did you mean "
+        "'read_dib_infoheader'?.")

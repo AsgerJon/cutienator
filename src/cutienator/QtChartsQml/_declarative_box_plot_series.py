@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 from ..QtCharts import QBoxPlotSeries
 
@@ -61,17 +61,18 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
   -----------
 
   Every function of Qt's DeclarativeBoxPlotSeries that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject', 'tr', 'axisX',
+  Python can call so far, 36 names in all: 'metaObject', 'tr', 'axisX',
   'setAxisX', 'axisY', 'setAxisY', 'axisXTop', 'setAxisXTop', 'axisYRight',
   'setAxisYRight', 'brushFilename', 'setBrushFilename', 'at', 'append',
   'insert', 'remove', 'clear', 'classBegin', 'componentComplete',
   'axisXChanged', 'axisYChanged', 'axisXTopChanged', 'axisYRightChanged',
   'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
   'brushFilenameChanged', 'onHovered', 'onClicked', 'onPressed',
-  'onReleased', 'onDoubleClicked', 'handleBrushChanged'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  DeclarativeBoxPlotSeries that Python can read are attributes, 3 in all:
-  'm_axes', 'm_brushFilename', 'm_brushImage'; see the section 'NAMESPACE'.
+  'onReleased', 'onDoubleClicked', 'handleBrushChanged',
+  'appendSeriesChildren'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's DeclarativeBoxPlotSeries that Python
+  can read are attributes, 3 in all: 'm_axes', 'm_brushFilename',
+  'm_brushImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,10 +84,6 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QObject>
     DeclarativeBoxPlotSeries::seriesChildren()': gives a type Python has no
     way to take yet.
-  - Qt's 'void
-    DeclarativeBoxPlotSeries::appendSeriesChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -108,8 +105,8 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeBoxPlotSeries that has no cute function yet,
-    'appendSeriesChildren', 'seriesChildren', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'seriesChildren', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +157,43 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendSeriesChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    DeclarativeBoxPlotSeries::appendSeriesChildren(QQmlListProperty<QObject>
+    *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativeboxplotseries.html#appendSeriesChildren
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeBoxPlotSeries::appendSeriesChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN24DeclarativeBoxPlotSeries20appendSeriesChildrenEP16QQmlL'
+        'istPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +201,13 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeBoxPlotSeries'
+  #  The signals Qt declares in DeclarativeBoxPlotSeries, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisXTopChanged', 'axisYRightChanged',
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+      'brushFilenameChanged',
+  )
 
   #  Qt's DeclarativeBoxPlotSeries is built on more than one class. The part
   #  of a C++ DeclarativeBoxPlotSeries that belongs to a class after the
@@ -1148,21 +1189,6 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN24DeclarativeBoxPlotSeries18handleBrushChangedEv',
     )
-
-  @staticmethod
-  def appendSeriesChildren(*__, **_) -> Never:
-    """
-    Qt's 'void
-    DeclarativeBoxPlotSeries::appendSeriesChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeBoxPlotSeries.appendSeriesChildren' has no cute "
-        "function yet. Qt's 'void "
-        "DeclarativeBoxPlotSeries::appendSeriesChildren(QQmlListProperty<QOb"
-        "ject> *list, QObject *element)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")
 
   @staticmethod
   def seriesChildren(*__, **_) -> Never:

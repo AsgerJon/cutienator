@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QRect, QSize, QVariant
 else:
@@ -43,8 +43,8 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QImageIOHandler that has a ritual and that Python
-  can call so far, 18 names in all: 'setDevice', 'device', 'setFormat',
-  'format', 'canRead', 'read', 'write', 'option', 'setOption',
+  can call so far, 19 names in all: 'd_func', 'setDevice', 'device',
+  'setFormat', 'format', 'canRead', 'read', 'write', 'option', 'setOption',
   'supportsOption', 'jumpToNextImage', 'jumpToImage', 'loopCount',
   'imageCount', 'nextImageDelay', 'currentImageNumber', 'currentImageRect',
   'allocateImage'. It can be made from Python, in 1 way; see '__init__'.
@@ -52,10 +52,9 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QImageIOHandlerPrivate *QImageIOHandler::d_func()': gives
-    'QImageIOHandlerPrivate', which has no cute class yet.
   - Qt's 'const QImageIOHandlerPrivate *QImageIOHandler::d_func() const':
-    gives 'QImageIOHandlerPrivate', which has no cute class yet.
+    takes in Python what 'QImageIOHandlerPrivate *QImageIOHandler::d_func()'
+    takes.
   - Qt's 'QImageIOHandler::~QImageIOHandler()': the destructor: Python never
     removes a C++ QImageIOHandler.
   - Qt's 'void QImageIOHandler::setFormat(const QByteArray &format) const':
@@ -80,9 +79,6 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QImageIOHandler.
-  - Each name of Qt's QImageIOHandler that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QImageIOHandler, each a class in here as in
@@ -565,6 +561,22 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QImageIOHandlerPrivate *QImageIOHandler::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimageiohandler.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QImageIOHandlerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QImageIOHandlerPrivate *QImageIOHandler::d_func()
+    return self.uglySide.call('ritual_ZN15QImageIOHandler6d_funcEv')
+
   @overload(QImage)
   @overload(NoneType)
   def read(self, image: Optional[QImage]) -> bool:
@@ -636,18 +648,3 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QImageIOHandler11jumpToImageEi'
     return self.uglySide.call(ritual, imageNumber)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QImageIOHandlerPrivate *QImageIOHandler::d_func()': gives
-      'QImageIOHandlerPrivate', which has no cute class yet.
-    - Qt's 'const QImageIOHandlerPrivate *QImageIOHandler::d_func() const':
-      gives 'QImageIOHandlerPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QImageIOHandler.d_func' has no cute function yet. Qt's "
-        "'QImageIOHandlerPrivate *QImageIOHandler::d_func()': gives "
-        "'QImageIOHandlerPrivate', which has no cute class yet. Qt's 'const "
-        "QImageIOHandlerPrivate *QImageIOHandler::d_func() const': gives "
-        "'QImageIOHandlerPrivate', which has no cute class yet.")

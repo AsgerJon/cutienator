@@ -147,9 +147,10 @@ class QTextEditMimeData(QMimeData):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QTextEditMimeData::hasFormat(const QString &format) const
-    return self.uglySide.call(
-        'ritual_ZNK17QTextEditMimeData9hasFormatERK7QString', format,
-    )
+    ritual = 'ritual_ZNK17QTextEditMimeData9hasFormatERK7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QTextEditMimeData9hasFormatERK7QString'
+    return self.uglySide.call(ritual, format)
 
   @overload(str, QMetaType)
   def retrieveData(self, mimeType: str, type: QMetaType) -> QVariant:

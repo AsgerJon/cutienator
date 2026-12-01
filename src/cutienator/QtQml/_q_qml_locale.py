@@ -93,6 +93,15 @@ class QQmlLocale(QLocale):
     Friday = Kee[int](5)
     Saturday = Kee[int](6)
 
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlLocale::QmlIsAnonymous' of Qt, with the 1 names Qt gives in
+    it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   #  Qt's 'QList<QQmlLocale::DayOfWeek>': the list of QQmlLocale::DayOfWeek,
   #  which 'QList[DayOfWeek]' gives. It is made here, so that there is one as
   #  soon as there can be a QQmlLocale::DayOfWeek.

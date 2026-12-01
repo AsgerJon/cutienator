@@ -58,13 +58,13 @@ extern "C" Q_DECL_EXPORT
 QtMultimediaPrivate::QRtAudioEngine *ritual_ZN19QtMultimediaPrivate14QRtAudioEngineC1ERK12QAudioDeviceRK12QAudioFormatSt8optionalINS_17AudioEndpointRoleEES7_INS_18NativePeriodFramesEE(
     const QAudioDevice *a0,
     const QAudioFormat *a1,
-    const std::optional<QtMultimediaPrivate::AudioEndpointRole> *a2,
-    const std::optional<QtMultimediaPrivate::NativePeriodFrames> *nativePeriodFrames) {
+    const long long *a2,
+    const long long *nativePeriodFrames) {
   return new QtMultimediaPrivate::QRtAudioEngine(
       *a0,
       *a1,
-      *a2,
-      *nativePeriodFrames);
+      a2 ? std::optional<QtMultimediaPrivate::AudioEndpointRole>(static_cast<QtMultimediaPrivate::AudioEndpointRole>(*a2)) : std::optional<QtMultimediaPrivate::AudioEndpointRole>(),
+      nativePeriodFrames ? std::optional<QtMultimediaPrivate::NativePeriodFrames>(static_cast<QtMultimediaPrivate::NativePeriodFrames>(*nativePeriodFrames)) : std::optional<QtMultimediaPrivate::NativePeriodFrames>());
 }
 
 //  QtMultimediaPrivate::QRtAudioEngine::~QRtAudioEngine()

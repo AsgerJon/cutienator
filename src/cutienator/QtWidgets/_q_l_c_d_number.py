@@ -45,12 +45,12 @@ class QLCDNumber(QFrame):
   -----------
 
   Every function of Qt's QLCDNumber that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'smallDecimalPoint',
+  call so far, 23 names in all: 'metaObject', 'tr', 'smallDecimalPoint',
   'digitCount', 'setDigitCount', 'checkOverflow', 'mode', 'setMode',
   'segmentStyle', 'setSegmentStyle', 'value', 'intValue', 'sizeHint',
   'display', 'setHexMode', 'setDecMode', 'setOctMode', 'setBinMode',
-  'setSmallDecimalPoint', 'overflow', 'event', 'paintEvent'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'setSmallDecimalPoint', 'overflow', 'event', 'paintEvent', 'd_func'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +61,8 @@ class QLCDNumber(QFrame):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QLCDNumber::~QLCDNumber()': the destructor: Python never removes a
     C++ QLCDNumber.
-  - Qt's 'QLCDNumberPrivate *QLCDNumber::d_func()': gives
-    'QLCDNumberPrivate', which has no cute class yet.
-  - Qt's 'const QLCDNumberPrivate *QLCDNumber::d_func() const': gives
-    'QLCDNumberPrivate', which has no cute class yet.
+  - Qt's 'const QLCDNumberPrivate *QLCDNumber::d_func() const': takes in
+    Python what 'QLCDNumberPrivate *QLCDNumber::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -160,6 +158,9 @@ class QLCDNumber(QFrame):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLCDNumber'
+  #  The signals Qt declares in QLCDNumber, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('overflow',)
 
   #  A C++ QLCDNumber Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -610,3 +611,19 @@ class QLCDNumber(QFrame):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QLCDNumber10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QLCDNumberPrivate *QLCDNumber::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlcdnumber.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QLCDNumberPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QLCDNumberPrivate *QLCDNumber::d_func()
+    return self.uglySide.call('ritual_ZN10QLCDNumber6d_funcEv')

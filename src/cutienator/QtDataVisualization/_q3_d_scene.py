@@ -165,6 +165,15 @@ class Q3DScene(QObject):
   __qt_class__ = 'Q3DScene'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in Q3DScene, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'viewportChanged', 'primarySubViewportChanged',
+      'secondarySubViewportChanged', 'secondarySubviewOnTopChanged',
+      'slicingActiveChanged', 'activeCameraChanged', 'activeLightChanged',
+      'devicePixelRatioChanged', 'selectionQueryPositionChanged',
+      'graphPositionQueryChanged',
+  )
 
   #  A C++ Q3DScene Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

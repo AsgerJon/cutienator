@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QPointF, QSize, QSizeF
   from . import QWaylandOutput, QWaylandResource, QWaylandSeat
@@ -53,16 +53,16 @@ class QWaylandXdgToplevel(QObject):
   -----------
 
   Every function of Qt's QWaylandXdgToplevel that has a ritual and that
-  Python can call so far, 45 names in all: 'metaObject', 'tr', 'xdgSurface',
-  'parentToplevel', 'title', 'appId', 'maxSize', 'minSize', 'states',
-  'maximized', 'fullscreen', 'resizing', 'activated', 'decorationMode',
-  'sizeForResize', 'sendConfigure', 'sendClose', 'sendMaximized',
-  'sendUnmaximized', 'sendFullscreen', 'sendResizing', 'role', 'isModal',
-  'parentToplevelChanged', 'titleChanged', 'appIdChanged', 'maxSizeChanged',
-  'minSizeChanged', 'startMove', 'startResize', 'statesChanged',
-  'maximizedChanged', 'fullscreenChanged', 'resizingChanged',
-  'activatedChanged', 'showWindowMenu', 'setMaximized', 'unsetMaximized',
-  'setFullscreen', 'unsetFullscreen', 'setMinimized',
+  Python can call so far, 47 names in all: 'metaObject', 'tr', 'd_func',
+  'xdgSurface', 'parentToplevel', 'title', 'appId', 'maxSize', 'minSize',
+  'states', 'maximized', 'fullscreen', 'resizing', 'activated',
+  'decorationMode', 'sizeForResize', 'sendConfigure', 'sendClose',
+  'sendMaximized', 'sendUnmaximized', 'sendFullscreen', 'sendResizing',
+  'role', 'fromResource', 'isModal', 'parentToplevelChanged', 'titleChanged',
+  'appIdChanged', 'maxSizeChanged', 'minSizeChanged', 'startMove',
+  'startResize', 'statesChanged', 'maximizedChanged', 'fullscreenChanged',
+  'resizingChanged', 'activatedChanged', 'showWindowMenu', 'setMaximized',
+  'unsetMaximized', 'setFullscreen', 'unsetFullscreen', 'setMinimized',
   'decorationModeChanged', 'modalChanged', 'statesAsInts', 'setModal'. It can
   be made from Python, in 1 way; see '__init__'.
 
@@ -73,15 +73,11 @@ class QWaylandXdgToplevel(QObject):
     Qt's own inner workings.
   - Qt's 'int QWaylandXdgToplevel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()': gives
-    'QWaylandXdgToplevelPrivate', which has no cute class yet.
   - Qt's 'const QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()
-    const': gives 'QWaylandXdgToplevelPrivate', which has no cute class yet.
+    const': takes in Python what 'QWaylandXdgToplevelPrivate
+    *QWaylandXdgToplevel::d_func()' takes.
   - Qt's 'QWaylandXdgToplevel::~QWaylandXdgToplevel()': the destructor:
     Python never removes a C++ QWaylandXdgToplevel.
-  - Qt's 'QWaylandXdgToplevel
-    *QWaylandXdgToplevel::fromResource(::wl_resource *resource)': names
-    '::wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -102,9 +98,6 @@ class QWaylandXdgToplevel(QObject):
   - Qt tells when it has removed the C++ QWaylandXdgToplevel. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandXdgToplevel that has no cute function yet,
-    'fromResource', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandXdgToplevel, each a class in here as
@@ -209,6 +202,39 @@ class QWaylandXdgToplevel(QObject):
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromResource(resource: Optional[int]) -> Optional[QWaylandXdgToplevel]:
+    """
+    Calls Qt's 'QWaylandXdgToplevel
+    *QWaylandXdgToplevel::fromResource(::wl_resource *resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#fromResource
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a '::wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandXdgToplevel]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandXdgToplevel *QWaylandXdgToplevel::fromResource(::wl_resource
+    #      *resource)
+    address = Rituals.call(
+        'ritual_ZN19QWaylandXdgToplevel12fromResourceEP11wl_resource',
+        resource,
+    )
+    return QWaylandXdgToplevel._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +242,16 @@ class QWaylandXdgToplevel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandXdgToplevel'
+  #  The signals Qt declares in QWaylandXdgToplevel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'parentToplevelChanged', 'titleChanged', 'appIdChanged',
+      'maxSizeChanged', 'minSizeChanged', 'startMove', 'startResize',
+      'statesChanged', 'maximizedChanged', 'fullscreenChanged',
+      'resizingChanged', 'activatedChanged', 'showWindowMenu',
+      'setMaximized', 'unsetMaximized', 'setFullscreen', 'unsetFullscreen',
+      'setMinimized', 'decorationModeChanged', 'modalChanged',
+  )
 
   #  A C++ QWaylandXdgToplevel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -638,6 +674,22 @@ class QWaylandXdgToplevel(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgToplevelPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()
+    return self.uglySide.call('ritual_ZN19QWaylandXdgToplevel6d_funcEv')
+
   @overload(QSize, QList[State])
   def sendConfigure(self, size: QSize, states: QList[State]) -> int:
     """
@@ -1017,16 +1069,3 @@ class QWaylandXdgToplevel(QObject):
     """
     #  void QWaylandXdgToplevel::modalChanged()
     self.uglySide.call('ritual_ZN19QWaylandXdgToplevel12modalChangedEv')
-
-  @staticmethod
-  def fromResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandXdgToplevel
-    *QWaylandXdgToplevel::fromResource(::wl_resource *resource)': names
-    '::wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgToplevel.fromResource' has no cute function yet. Qt's "
-        "'QWaylandXdgToplevel "
-        "*QWaylandXdgToplevel::fromResource(::wl_resource *resource)': "
-        "names '::wl_resource', which has no cute class yet.")

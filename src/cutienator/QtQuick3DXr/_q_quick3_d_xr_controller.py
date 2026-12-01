@@ -169,6 +169,13 @@ class QQuick3DXrController(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrController'
+  #  The signals Qt declares in QQuick3DXrController, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'controllerChanged', 'actionMapperChanged', 'poseSpaceChanged',
+      'pokePositionChanged', 'jointPositionsChanged',
+      'jointRotationsChanged', 'jointDataUpdated', 'isActiveChanged',
+  )
 
   #  Fallback Variables
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -67,7 +68,9 @@ class QMediaCaptureSession(QObject):
   'nativeVideoSourceChanged', 'screenCaptureChanged', 'windowCaptureChanged',
   'videoFrameInputChanged', 'imageCaptureChanged', 'recorderChanged',
   'videoOutputChanged', 'audioOutputChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QMediaCaptureSession that Python can read are attributes, 1 in all:
+  'unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,8 +84,8 @@ class QMediaCaptureSession(QObject):
   - Qt's 'const QMediaCaptureSessionPrivate *QMediaCaptureSession::d_func()
     const': takes in Python what 'QMediaCaptureSessionPrivate
     *QMediaCaptureSession::d_func()' takes.
-  - Qt's 'reads the data member void * QMediaCaptureSession::unused': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QMediaCaptureSession::unused': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -162,6 +165,15 @@ class QMediaCaptureSession(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMediaCaptureSession'
+  #  The signals Qt declares in QMediaCaptureSession, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'audioInputChanged', 'audioBufferInputChanged', 'cameraChanged',
+      'nativeVideoSourceChanged', 'screenCaptureChanged',
+      'windowCaptureChanged', 'videoFrameInputChanged',
+      'imageCaptureChanged', 'recorderChanged', 'videoOutputChanged',
+      'audioOutputChanged',
+  )
 
   #  A C++ QMediaCaptureSession Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -173,12 +185,26 @@ class QMediaCaptureSession(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaCaptureSession, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unused.GET
+  def _getUnused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QMediaCaptureSession::unused'.
+    """
+    #  reads the data member void * QMediaCaptureSession::unused
+    return self.uglySide.call('ritual_get_20QMediaCaptureSession6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

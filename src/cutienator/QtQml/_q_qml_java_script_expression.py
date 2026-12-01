@@ -18,22 +18,24 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from ..QtCore import QObject
+  from ..QtCore import QMetaType, QObject
   from . import QPropertyChangeTrigger, QQmlContext, QQmlDelayedError
   from . import QQmlEngine, QQmlError, QQmlSourceLocation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
   QObject = WAIT['QObject']
   QQmlEngine = WAIT['QQmlEngine']
 
@@ -51,18 +53,19 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJavaScriptExpression that has a ritual and that
-  Python can call so far, 29 names in all: 'expressionIdentifier',
+  Python can call so far, 30 names in all: 'expressionIdentifier',
   'expressionChanged', 'evaluate', 'notifyOnValueChanged',
   'setNotifyOnValueChanged', 'resetNotifyOnValueChanged', 'scopeObject',
   'setScopeObject', 'sourceLocation', 'hasContext', 'hasValidContext',
-  'publicContext', 'function', 'setFunction', 'compilationUnit',
-  'nextExpression', 'refresh', 'hasError', 'hasDelayedError', 'error',
-  'clearError', 'clearActiveGuards', 'delayedError',
-  'mustCaptureBindableProperty', 'engine', 'hasUnresolvedNames',
-  'needsPropertyChangeTrigger', 'allocatePropertyChangeTrigger',
-  'setupFunction'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlJavaScriptExpression that Python can read are
-  attributes, 5 in all: 'm_context', 'm_nextExpression', 'm_qmlScope',
+  'publicContext', 'insertIntoList', 'function', 'setFunction',
+  'compilationUnit', 'nextExpression', 'refresh', 'hasError',
+  'hasDelayedError', 'error', 'clearError', 'clearActiveGuards',
+  'delayedError', 'mustCaptureBindableProperty', 'engine',
+  'hasUnresolvedNames', 'needsPropertyChangeTrigger',
+  'allocatePropertyChangeTrigger', 'setupFunction'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJavaScriptExpression that Python can read are attributes, 6 in all:
+  'm_context', 'm_prevExpression', 'm_nextExpression', 'm_qmlScope',
   'm_v4Function', 'qpropertyChangeTriggers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -70,16 +73,11 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlJavaScriptExpression::~QQmlJavaScriptExpression()': the
     destructor: Python never removes a C++ QQmlJavaScriptExpression.
-  - Qt's 'bool QQmlJavaScriptExpression::evaluate(void **a, const QMetaType
-    *types, int argc)': takes a type Python has no way to hand over yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlJavaScriptExpression::context()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QQmlJavaScriptExpression::setContext(const
     QQmlRefPointer<QQmlContextData> &context)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'void
-    QQmlJavaScriptExpression::insertIntoList(QQmlJavaScriptExpression
-    **listHead)': takes a type Python has no way to hand over yet.
   - Qt's 'QV4::ReturnedValue QQmlJavaScriptExpression::evalFunction(const
     QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope, const QString
     &code, const QString &filename, quint16 line)': names
@@ -92,9 +90,9 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
     yet.
-  - Qt's 'reads the data member QQmlJavaScriptExpression **
-    QQmlJavaScriptExpression::m_prevExpression': gives a type Python has no
-    way to take yet.
+  - Qt's 'writes the data member QQmlJavaScriptExpression **
+    QQmlJavaScriptExpression::m_prevExpression': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -113,10 +111,32 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJavaScriptExpression.
   - Each name of Qt's QQmlJavaScriptExpression that has no cute function yet,
-    'context', 'createQmlBinding', 'evalFunction', 'insertIntoList',
-    'setCompilationUnit', 'setContext', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'context', 'createQmlBinding', 'evalFunction', 'setCompilationUnit',
+    'setContext', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlJavaScriptExpression, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class GuardTag(CuteNum):
+    """
+    The enum 'QQmlJavaScriptExpression::GuardTag' of Qt, with the 2 names Qt
+    gives in it.
+    """
+
+    NoGuardTag = Kee[int](0)
+    NotifyOnValueChanged = Kee[int](1)
+
+  class Tag(CuteNum):
+    """
+    The enum 'QQmlJavaScriptExpression::Tag' of Qt, with the 2 names Qt gives
+    in it.
+    """
+
+    NoTag = Kee[int](0)
+    InEvaluationLoop = Kee[int](1)
 
   #  The classes Qt writes inside QQmlJavaScriptExpression, each a class in
   #  here as in C++.
@@ -139,7 +159,7 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     ritual and that Python can call so far, 1 name in all: 'wasDeleted'. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QQmlJavaScriptExpression::DeleteWatcher that Python can read are
-    attributes, 2 in all: '_c', '_s'; see the section 'NAMESPACE'.
+    attributes, 3 in all: '_c', '_w', '_s'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -148,9 +168,9 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QQmlJavaScriptExpression::DeleteWatcher by it, and has no other use for
       it.
-    - Qt's 'reads the data member QQmlJavaScriptExpression **
-      QQmlJavaScriptExpression::DeleteWatcher::_w': gives a type Python has
-      no way to take yet.
+    - Qt's 'writes the data member QQmlJavaScriptExpression **
+      QQmlJavaScriptExpression::DeleteWatcher::_w': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -211,6 +231,7 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
     _c = Field()
+    _w = Field()
     _s = Field()
 
     #  Virtual Variables
@@ -232,6 +253,18 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
       )
       from ..QtCore import QObject
       return QObject._cuteAt(address)
+
+    @_w.GET
+    def _getW(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QQmlJavaScriptExpression **
+      QQmlJavaScriptExpression::DeleteWatcher::_w'.
+      """
+      #  reads the data member QQmlJavaScriptExpression **
+      #      QQmlJavaScriptExpression::DeleteWatcher::_w
+      return self.uglySide.call(
+          'ritual_get_24QQmlJavaScriptExpression13DeleteWatcher2_w',
+      )
 
     @_s.GET
     def _getS(self) -> Optional[QQmlJavaScriptExpression]:
@@ -456,6 +489,7 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_context = Field()
+  m_prevExpression = Field()
   m_nextExpression = Field()
   m_qmlScope = Field()
   m_v4Function = Field()
@@ -481,6 +515,19 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlContextData
     return QQmlContextData._cuteAt(address)
+
+  @m_prevExpression.GET
+  def _getM_prevExpression(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpression **
+    QQmlJavaScriptExpression::m_prevExpression'.
+    """
+    #  reads the data member QQmlJavaScriptExpression **
+    #      QQmlJavaScriptExpression::m_prevExpression
+    return self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_get_24QQmlJavaScriptExpression16m_prevExpression',
+    )
 
   @m_nextExpression.GET
   def _getM_nextExpression(self) -> Optional[QQmlJavaScriptExpression]:
@@ -1128,6 +1175,47 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     )
     return given, isUndefined.value
 
+  @overload(object, QMetaType, int)
+  @overload(object, NoneType, int)
+  def evaluate(
+      self,
+      a: object,
+      types: Optional[QMetaType],
+      argc: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlJavaScriptExpression::evaluate(void **a, const
+    QMetaType *types, int argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljavascriptexpression.html#evaluate
+
+    Parameters
+    ----------
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  bool QQmlJavaScriptExpression::evaluate(void **a, const QMetaType
+    #      *types, int argc)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_ZN24QQmlJavaScriptExpression8evaluateEPPvPK9QMetaTypei',
+        a[0], self._addressOf(types), argc,
+    )
+
   def resetNotifyOnValueChanged(self) -> None:
     """
     Calls Qt's 'void QQmlJavaScriptExpression::resetNotifyOnValueChanged()'.
@@ -1139,6 +1227,35 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     self._callAs(
         'QQmlJavaScriptExpression',
         'ritual_ZN24QQmlJavaScriptExpression25resetNotifyOnValueChangedEv',
+    )
+
+  @overload(object)
+  def insertIntoList(self, listHead: object) -> None:
+    """
+    Calls Qt's 'void
+    QQmlJavaScriptExpression::insertIntoList(QQmlJavaScriptExpression
+    **listHead)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljavascriptexpression.html#insertIntoList
+
+    Parameters
+    ----------
+
+    listHead : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlJavaScriptExpression::insertIntoList(QQmlJavaScriptExpression
+    #      **listHead)
+    listHead = self._memoryOf(listHead, ctypes.c_void_p, True)
+    self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_ZN24QQmlJavaScriptExpression14insertIntoListEPPS_',
+        listHead[0],
     )
 
   def refresh(self) -> None:
@@ -1359,19 +1476,6 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
         "QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope, const "
         "QString &code, const QString &filename, quint16 line)': names "
         "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
-
-  @staticmethod
-  def insertIntoList(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlJavaScriptExpression::insertIntoList(QQmlJavaScriptExpression
-    **listHead)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJavaScriptExpression.insertIntoList' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlJavaScriptExpression::insertIntoList(QQmlJavaScriptExpression "
-        "**listHead)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def setCompilationUnit(*__, **_) -> Never:

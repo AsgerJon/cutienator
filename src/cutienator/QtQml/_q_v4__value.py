@@ -47,12 +47,12 @@ class Value(QV4.StaticValue):
   -----------
 
   Every function of Qt's QV4::Value that has a ritual and that Python can
-  call so far, 41 names in all: 'fromStaticValue', 'undefined', 'isString',
+  call so far, 42 names in all: 'fromStaticValue', 'undefined', 'isString',
   'isStringOrSymbol', 'isSymbol', 'isObject', 'isFunctionObject',
   'stringValue', 'stringOrSymbolValue', 'symbolValue', 'objectValue',
-  'fromHeapObject', 'toUInt16', 'toInt32', 'toUInt32', 'toLength', 'toIndex',
-  'toBoolean', 'toBooleanImpl', 'toInteger', 'convertedToNumber', 'toNumber',
-  'toNumberImpl', 'toQStringNoThrow', 'toQString', 'toString',
+  'managed', 'fromHeapObject', 'toUInt16', 'toInt32', 'toUInt32', 'toLength',
+  'toIndex', 'toBoolean', 'toBooleanImpl', 'toInteger', 'convertedToNumber',
+  'toNumber', 'toNumberImpl', 'toQStringNoThrow', 'toQString', 'toString',
   'toPropertyKey', 'toObject', 'isPrimitive', 'asArrayLength',
   'fromReturnedValue', 'sameValue', 'sameValueZero', 'mark', 'emptyValue',
   'fromBoolean', 'fromInt32', 'undefinedValue', 'nullValue', 'fromDouble',
@@ -61,8 +61,6 @@ class Value(QV4.StaticValue):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ManagedPtr QV4::Value::managed() const': gives 'Managed', which has
-    no cute class yet.
   - Qt's 'QString QV4::Value::toQString(bool *ok) const': takes in Python
     what 'QString QV4::Value::toQString() const' takes.
   - Qt's 'Value &QV4::Value::operator=(const ScopedValue &v)': assignment:
@@ -94,8 +92,8 @@ class Value(QV4.StaticValue):
   - A function giving a QV4::Value back gives a copy the ritual made for
     Python, in a new cute QV4::Value.
   - Each name of Qt's QV4::Value that has no cute function yet, 'as_',
-    'cast', 'heapObject', 'managed', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'cast', 'heapObject', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,6 +533,22 @@ class Value(QV4.StaticValue):
     #  Object *QV4::Value::objectValue() const
     address = self.uglySide.call('ritual_ZNK3QV45Value11objectValueEv')
     return QV4.Object._cuteAt(address)
+
+  def managed(self) -> Optional[int]:
+    """
+    Calls Qt's 'ManagedPtr QV4::Value::managed() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-value.html#managed
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QV4::Value::ManagedPtr', as a number; None
+      when Qt gave back no address.
+    """
+    #  ManagedPtr QV4::Value::managed() const
+    return self.uglySide.call('ritual_ZNK3QV45Value7managedEv')
 
   def toUInt16(self) -> int:
     """
@@ -1073,17 +1087,6 @@ class Value(QV4.StaticValue):
         "'Value::HeapBasePtr QV4::Value::heapObject() const': the compiler "
         "refuses its ritual as it would be written here: use of undeclared "
         "identifier 'Value'.")
-
-  @staticmethod
-  def managed(*__, **_) -> Never:
-    """
-    Qt's 'ManagedPtr QV4::Value::managed() const': gives 'Managed', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Value.managed' has no cute function yet. Qt's 'ManagedPtr "
-        "QV4::Value::managed() const': gives 'Managed', which has no cute "
-        "class yet.")
 
 
 #  Qt's 'QList<QV4::Value *>': the list of QV4::Value, which 'QList[Value]'

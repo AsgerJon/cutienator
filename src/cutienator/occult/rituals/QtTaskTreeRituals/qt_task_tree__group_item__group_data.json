@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10QtTaskTree9GroupItem9GroupDataC1Ev": ["address"],
+    "ritual_get_10QtTaskTree9GroupItem9GroupData15m_parallelLimit": [
+      "address", "address"
+    ],
+    "ritual_set_10QtTaskTree9GroupItem9GroupData15m_parallelLimit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QtTaskTree9GroupItem9GroupData16m_workflowPolicy": [
+      "address", "address"
+    ],
+    "ritual_set_10QtTaskTree9GroupItem9GroupData16m_workflowPolicy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QtTaskTree9GroupItem9GroupData10m_iterator": [
+      "address", "address"
+    ],
+    "ritual_set_10QtTaskTree9GroupItem9GroupData10m_iterator": [
+      "nothing", "address", "address"
+    ]
+  }
+}

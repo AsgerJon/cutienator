@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtOpcUa/6.12.0/QtOpcUa/private/qopcuagenericstructhandler_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN33QOpcUaGenericStructHandlerPrivate12EnumMapEntryC1Ev": [
+      "address"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry4name": [
+      "text", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry6nodeId": [
+      "text", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry6nodeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry10isAbstract": [
+      "bool", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry10isAbstract": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry14enumDefinition": [
+      "address", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry14enumDefinition": [
+      "nothing", "address", "address"
+    ]
+  }
+}

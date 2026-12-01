@@ -156,6 +156,11 @@ class QQuick3DParticleDynamicBurst(QQuick3DParticleEmitBurst):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleDynamicBurst'
+  #  The signals Qt declares in QQuick3DParticleDynamicBurst, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'enabledChanged', 'amountVariationChanged', 'triggerModeChanged',
+  )
 
   #  Fallback Variables
 

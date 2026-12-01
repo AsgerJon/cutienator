@@ -10,12 +10,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
 from . import QSGGeometryNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QRectF
   from ..QtGui import QColor
 else:
@@ -39,13 +42,15 @@ class QSGSimpleRectNode(QSGGeometryNode):
 
   Every function of Qt's QSGSimpleRectNode that has a ritual and that Python
   can call so far, 4 names in all: 'setRect', 'rect', 'setColor', 'color'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSGSimpleRectNode that Python can read are attributes, 1 in all:
+  'reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member void * QSGSimpleRectNode::reserved': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSGSimpleRectNode::reserved': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -77,12 +82,26 @@ class QSGSimpleRectNode(QSGGeometryNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSimpleRectNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reserved.GET
+  def _getReserved(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSGSimpleRectNode::reserved'.
+    """
+    #  reads the data member void * QSGSimpleRectNode::reserved
+    return self.uglySide.call('ritual_get_17QSGSimpleRectNode8reserved')
 
   def rect(self) -> QRectF:
     """

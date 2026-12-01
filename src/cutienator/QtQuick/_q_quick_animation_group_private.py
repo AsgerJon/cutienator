@@ -19,21 +19,22 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QQuickAbstractAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtQml import QAbstractAnimationJob
-  from . import QQuickAnimationGroup
+  from . import QQuickAbstractAnimation, QQuickAnimationGroup
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractAnimationJob = WAIT['QAbstractAnimationJob']
+  QQuickAbstractAnimation = WAIT['QQuickAbstractAnimation']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,11 +54,13 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
   -----------
 
   Every function of Qt's QQuickAnimationGroupPrivate that has a ritual and
-  that Python can call so far, 3 names in all: 'q_func',
-  'restartFromCurrentLoop', 'animationCurrentLoopChanged'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickAnimationGroupPrivate that Python can read are attributes, 2 in all:
-  'animations', 'animationDirty'; see the section 'NAMESPACE'.
+  that Python can call so far, 9 names in all: 'q_func', 'append_animation',
+  'at_animation', 'count_animation', 'clear_animation', 'replace_animation',
+  'removeLast_animation', 'restartFromCurrentLoop',
+  'animationCurrentLoopChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickAnimationGroupPrivate that
+  Python can read are attributes, 2 in all: 'animations', 'animationDirty';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,26 +68,6 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
   - Qt's 'const QQuickAnimationGroup *QQuickAnimationGroupPrivate::q_func()
     const': takes in Python what 'QQuickAnimationGroup
     *QQuickAnimationGroupPrivate::q_func()' takes.
-  - Qt's 'void QQuickAnimationGroupPrivate::append_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list, QQuickAbstractAnimation
-    *role)': names 'QQmlListProperty<QQuickAbstractAnimation>', which has no
-    cute class yet.
-  - Qt's 'QQuickAbstractAnimation *QQuickAnimationGroupPrivate::at_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-  - Qt's 'qsizetype QQuickAnimationGroupPrivate::count_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-  - Qt's 'void QQuickAnimationGroupPrivate::clear_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-  - Qt's 'void QQuickAnimationGroupPrivate::replace_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index,
-    QQuickAbstractAnimation *role)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-  - Qt's 'void QQuickAnimationGroupPrivate::removeLast_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
 
   What to expect
   --------------
@@ -97,15 +80,215 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickAnimationGroupPrivate.
-  - Each name of Qt's QQuickAnimationGroupPrivate that has no cute function
-    yet, 'append_animation', 'at_animation', 'clear_animation',
-    'count_animation', 'removeLast_animation', 'replace_animation', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int, QQuickAbstractAnimation)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickAbstractAnimation)
+  @overload(NoneType, NoneType)
+  def append_animation(
+      list: Optional[int],
+      role: Optional[QQuickAbstractAnimation],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickAnimationGroupPrivate::append_animation(
+    QQmlListProperty<QQuickAbstractAnimation> *list, QQuickAbstractAnimation
+    *role)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationgroupprivate.html#append_animation
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickAbstractAnimation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    role : Optional[QQuickAbstractAnimation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickAnimationGroupPrivate::append_animation(
+    #      QQmlListProperty<QQuickAbstractAnimation> *list,
+    #      QQuickAbstractAnimation *role)
+    Rituals.call(
+        'ritual_ZN27QQuickAnimationGroupPrivate16append_animationEP16QQmlLi'
+        'stPropertyI23QQuickAbstractAnimationEPS1_',
+        list, CuteMixin._addressOf(role),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def at_animation(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuickAbstractAnimation]:
+    """
+    Calls Qt's 'QQuickAbstractAnimation
+    *QQuickAnimationGroupPrivate::at_animation(
+    QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationgroupprivate.html#at_animation
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickAbstractAnimation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickAbstractAnimation]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickAbstractAnimation *QQuickAnimationGroupPrivate::at_animation(
+    #      QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN27QQuickAnimationGroupPrivate12at_animationEP16QQmlListPr'
+        'opertyI23QQuickAbstractAnimationEx',
+        list, index,
+    )
+    from . import QQuickAbstractAnimation
+    return QQuickAbstractAnimation._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def count_animation(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuickAnimationGroupPrivate::count_animation(
+    QQmlListProperty<QQuickAbstractAnimation> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationgroupprivate.html#count_animation
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickAbstractAnimation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickAnimationGroupPrivate::count_animation(
+    #      QQmlListProperty<QQuickAbstractAnimation> *list)
+    return Rituals.call(
+        'ritual_ZN27QQuickAnimationGroupPrivate15count_animationEP16QQmlLis'
+        'tPropertyI23QQuickAbstractAnimationE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clear_animation(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickAnimationGroupPrivate::clear_animation(
+    QQmlListProperty<QQuickAbstractAnimation> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationgroupprivate.html#clear_animation
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickAbstractAnimation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickAnimationGroupPrivate::clear_animation(
+    #      QQmlListProperty<QQuickAbstractAnimation> *list)
+    Rituals.call(
+        'ritual_ZN27QQuickAnimationGroupPrivate15clear_animationEP16QQmlLis'
+        'tPropertyI23QQuickAbstractAnimationE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int, QQuickAbstractAnimation)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQuickAbstractAnimation)
+  @overload(NoneType, int, NoneType)
+  def replace_animation(
+      list: Optional[int],
+      index: int,
+      role: Optional[QQuickAbstractAnimation],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickAnimationGroupPrivate::replace_animation(
+    QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index,
+    QQuickAbstractAnimation *role)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationgroupprivate.html#replace_animation
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickAbstractAnimation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    role : Optional[QQuickAbstractAnimation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickAnimationGroupPrivate::replace_animation(
+    #      QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index,
+    #      QQuickAbstractAnimation *role)
+    Rituals.call(
+        'ritual_ZN27QQuickAnimationGroupPrivate17replace_animationEP16QQmlL'
+        'istPropertyI23QQuickAbstractAnimationExPS1_',
+        list, index, CuteMixin._addressOf(role),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def removeLast_animation(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuickAnimationGroupPrivate::removeLast_animation(
+    QQmlListProperty<QQuickAbstractAnimation> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationgroupprivate.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickAbstractAnimation>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickAnimationGroupPrivate::removeLast_animation(
+    #      QQmlListProperty<QQuickAbstractAnimation> *list)
+    Rituals.call(
+        'ritual_ZN27QQuickAnimationGroupPrivate20removeLast_animationEP16QQ'
+        'mlListPropertyI23QQuickAbstractAnimationE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,96 +499,3 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
           'ritual_own_ZN27QQuickAnimationGroupPrivate27animationCurrentLoop'
           'ChangedEP21QAbstractAnimationJob')
     self.uglySide.call(ritual, self._addressOf(job, 'QAbstractAnimationJob'))
-
-  @staticmethod
-  def append_animation(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimationGroupPrivate::append_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list, QQuickAbstractAnimation
-    *role)': names 'QQmlListProperty<QQuickAbstractAnimation>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimationGroupPrivate.append_animation' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickAnimationGroupPrivate::append_animation(QQmlListProperty<QQui"
-        "ckAbstractAnimation> *list, QQuickAbstractAnimation *role)': names "
-        "'QQmlListProperty<QQuickAbstractAnimation>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def at_animation(*__, **_) -> Never:
-    """
-    Qt's 'QQuickAbstractAnimation *QQuickAnimationGroupPrivate::at_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimationGroupPrivate.at_animation' has no cute function "
-        "yet. Qt's 'QQuickAbstractAnimation "
-        "*QQuickAnimationGroupPrivate::at_animation(QQmlListProperty<QQuickA"
-        "bstractAnimation> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuickAbstractAnimation>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def clear_animation(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimationGroupPrivate::clear_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimationGroupPrivate.clear_animation' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickAnimationGroupPrivate::clear_animation(QQmlListProperty<QQuic"
-        "kAbstractAnimation> *list)': names "
-        "'QQmlListProperty<QQuickAbstractAnimation>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def count_animation(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickAnimationGroupPrivate::count_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimationGroupPrivate.count_animation' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuickAnimationGroupPrivate::count_animation(QQmlListProperty<QQuic"
-        "kAbstractAnimation> *list)': names "
-        "'QQmlListProperty<QQuickAbstractAnimation>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def removeLast_animation(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimationGroupPrivate::removeLast_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimationGroupPrivate.removeLast_animation' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickAnimationGroupPrivate::removeLast_animation(QQmlListProperty<"
-        "QQuickAbstractAnimation> *list)': names "
-        "'QQmlListProperty<QQuickAbstractAnimation>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def replace_animation(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimationGroupPrivate::replace_animation(
-    QQmlListProperty<QQuickAbstractAnimation> *list, qsizetype index,
-    QQuickAbstractAnimation *role)': names
-    'QQmlListProperty<QQuickAbstractAnimation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimationGroupPrivate.replace_animation' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickAnimationGroupPrivate::replace_animation(QQmlListProperty<QQu"
-        "ickAbstractAnimation> *list, qsizetype index, "
-        "QQuickAbstractAnimation *role)': names "
-        "'QQmlListProperty<QQuickAbstractAnimation>', which has no cute "
-        "class yet.")

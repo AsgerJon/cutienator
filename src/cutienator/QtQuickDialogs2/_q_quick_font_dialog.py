@@ -169,6 +169,11 @@ class QQuickFontDialog(QQuickAbstractDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFontDialog'
+  #  The signals Qt declares in QQuickFontDialog, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'selectedFontChanged', 'currentFontChanged', 'optionsChanged',
+  )
 
   #  Fallback Variables
 

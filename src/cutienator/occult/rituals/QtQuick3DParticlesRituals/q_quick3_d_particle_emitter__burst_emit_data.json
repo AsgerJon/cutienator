@@ -1,0 +1,40 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleemit",
+    "ter_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1Ev": ["address"],
+    "ritual_get_23QQuick3DParticleEmitter13BurstEmitData9startTime": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter13BurstEmitData9startTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter13BurstEmitData7endTime": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter13BurstEmitData7endTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter13BurstEmitData10emitAmount": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter13BurstEmitData10emitAmount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter13BurstEmitData11emitCounter": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter13BurstEmitData11emitCounter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter13BurstEmitData13prevBurstTime": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter13BurstEmitData13prevBurstTime": [
+      "nothing", "address", "int"
+    ]
+  }
+}

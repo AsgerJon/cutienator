@@ -173,6 +173,14 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathAnimation'
+  #  The signals Qt declares in QQuickPathAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'durationChanged', 'easingChanged', 'pathChanged', 'targetChanged',
+      'orientationChanged', 'anchorPointChanged',
+      'orientationEntryDurationChanged', 'orientationExitDurationChanged',
+      'endRotationChanged',
+  )
 
   #  What C++ makes a QQuickPathAnimation of, unasked, where a
   #  QQuickPathAnimation is taken: the one argument of each constructor Qt

@@ -8,6 +8,7 @@ QWindowSystemInterface binding of the Qt C++
 #  here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,9 +22,9 @@ from ..QtCore import Qt, QEvent, QEventLoop, QList
 from . import QEventPoint
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMimeData, QPoint, QPointF, QRect, QUrl
+  from ..QtCore import QByteArray, QMimeData, QPoint, QPointF, QRect, QUrl
   from . import QInputDevice, QPlatformDragQtResponse
   from . import QPlatformDropQtResponse, QPlatformScreen, QPointingDevice
   from . import QScreen, QWindow
@@ -31,6 +32,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QInputDevice = WAIT['QInputDevice']
   QMimeData = WAIT['QMimeData']
   QPlatformScreen = WAIT['QPlatformScreen']
@@ -60,10 +62,10 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWindowSystemInterface that has a ritual and that
-  Python can call so far, 30 names in all: 'handleShortcutEvent',
+  Python can call so far, 31 names in all: 'handleShortcutEvent',
   'handleExtendedKeyEvent', 'handleWheelEvent', 'registerInputDevice',
-  'handleEnterLeaveEvent', 'handleDrag', 'handleDrop', 'handleScreenAdded',
-  'handleScreenRemoved', 'handlePrimaryScreenChanged',
+  'handleEnterLeaveEvent', 'handleDrag', 'handleDrop', 'handleNativeEvent',
+  'handleScreenAdded', 'handleScreenRemoved', 'handlePrimaryScreenChanged',
   'handleScreenOrientationChange', 'handleScreenGeometryChange',
   'handleScreenLogicalDotsPerInchChange', 'handleScreenRefreshRateChange',
   'handleFileOpenEvent', 'handleTabletEvent',
@@ -79,9 +81,6 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QWindowSystemInterface::handleNativeEvent(QWindow *window,
-    const QByteArray &eventType, void *message, qintptr *result)': names
-    'void', which has no cute class yet.
   - Qt's 'QWindowSystemInterface::~QWindowSystemInterface()': the destructor:
     Python removes its C++ QWindowSystemInterface by it, and has no other use
     for it.
@@ -108,8 +107,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     'handleCloseEvent', 'handleContextMenuEvent', 'handleEnterEvent',
     'handleExposeEvent', 'handleFocusWindowChanged', 'handleGeometryChange',
     'handleKeyEvent', 'handleLeaveEvent', 'handleMouseEvent',
-    'handleNativeEvent', 'handlePaintEvent', 'handleSafeAreaMarginsChanged',
-    'handleThemeChange', 'handleTouchCancelEvent', 'handleTouchEvent',
+    'handlePaintEvent', 'handleSafeAreaMarginsChanged', 'handleThemeChange',
+    'handleTouchCancelEvent', 'handleTouchEvent',
     'handleWindowDevicePixelRatioChanged', 'handleWindowScreenChanged',
     'handleWindowStateChanged', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -2113,6 +2112,57 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     return QPlatformDropQtResponse._cuteOwning(address)
 
   @staticmethod
+  @overload(QWindow, QByteArray, object)
+  @overload(NoneType, QByteArray, object)
+  def handleNativeEvent(
+      window: Optional[QWindow],
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QWindowSystemInterface::handleNativeEvent(QWindow
+    *window, const QByteArray &eventType, void *message, qintptr *result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleNativeEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QWindowSystemInterface::handleNativeEvent(QWindow *window, const
+    #      QByteArray &eventType, void *message, qintptr *result)
+    message = CuteMixin._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = Rituals.call(
+        'ritual_ZN22QWindowSystemInterface17handleNativeEventEP7QWindowRK10'
+        'QByteArrayPvPx',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(eventType),
+        message[0], ctypes.addressof(result),
+    )
+    return given, result.value
+
+  @staticmethod
   @overload(QPlatformScreen)
   @overload(NoneType)
   @overload(QPlatformScreen, bool)
@@ -4098,19 +4148,6 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         "'QWindowSystemInterface.handleMouseEvent' has no cute function "
         "yet. Qt's 'QWindowSystemInterface::handleMouseEvent': a template: "
         "a pattern and no single function.")
-
-  @staticmethod
-  def handleNativeEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QWindowSystemInterface::handleNativeEvent(QWindow *window,
-    const QByteArray &eventType, void *message, qintptr *result)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleNativeEvent' has no cute function "
-        "yet. Qt's 'bool QWindowSystemInterface::handleNativeEvent(QWindow "
-        "*window, const QByteArray &eventType, void *message, qintptr "
-        "*result)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def handlePaintEvent(*__, **_) -> Never:

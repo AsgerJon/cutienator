@@ -5,5 +5,8 @@
     "Kept as it is when the generator runs again."
   ],
   "sigils": {
+    "ritual_ZN3QV410VTableBaseC1Ev": ["address"],
+    "ritual_ZN3QV410VTableBaseC1ERKS0_": ["address", "address"],
+    "ritual_ZN3QV410VTableBaseD1Ev": ["nothing", "address"]
   }
 }

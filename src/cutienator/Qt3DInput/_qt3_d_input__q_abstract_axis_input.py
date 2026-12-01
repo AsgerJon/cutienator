@@ -135,6 +135,9 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAbstractAxisInput'
+  #  The signals Qt declares in Qt3DInput::QAbstractAxisInput, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('sourceDeviceChanged',)
 
   #  What C++ makes a Qt3DInput::QAbstractAxisInput of, unasked, where a
   #  Qt3DInput::QAbstractAxisInput is taken: the one argument of each

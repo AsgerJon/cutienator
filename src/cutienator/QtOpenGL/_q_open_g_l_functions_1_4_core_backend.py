@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_1_4_CoreBackend(QOpenGLVersionFunctionsBackend):
@@ -92,7 +93,11 @@ class QOpenGLFunctions_1_4_CoreBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_1_4_CoreBackend::Functions yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QOpenGLFunctions_1_4_CoreBackend::Functions that Python can read are
+    attributes, 7 in all: 'PointParameteriv', 'PointParameteri',
+    'PointParameterfv', 'PointParameterf', 'MultiDrawElements',
+    'MultiDrawArrays', 'BlendFuncSeparate'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,29 +106,29 @@ class QOpenGLFunctions_1_4_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_1_4_CoreBackend::Functions by it, and has no other use
       for it.
-    - Qt's 'reads the data member void (*)(GLenum, const GLint *)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteriv': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteri': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLfloat *)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterfv': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLfloat)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterf': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLsizei *, GLenum,
+    - Qt's 'writes the data member void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteriv': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteri': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterfv': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLfloat)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterf': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLsizei *, GLenum,
       const GLvoid *const *, GLsizei)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawElements': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, const GLint *, const
+      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawElements': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, const GLint *, const
       GLsizei *, GLsizei)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawArrays': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLenum)
-      QOpenGLFunctions_1_4_CoreBackend::Functions::BlendFuncSeparate': gives
-      a type Python has no way to take yet.
+      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawArrays': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLenum)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::BlendFuncSeparate': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -164,12 +169,120 @@ class QOpenGLFunctions_1_4_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLFunctions_1_4_CoreBackend::Functions,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    PointParameteriv = Field()
+    PointParameteri = Field()
+    PointParameterfv = Field()
+    PointParameterf = Field()
+    MultiDrawElements = Field()
+    MultiDrawArrays = Field()
+    BlendFuncSeparate = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @PointParameteriv.GET
+    def _getPointParameteriv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLint *)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteriv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLint *)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteriv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions16PointPa'
+          'rameteriv',
+      )
+
+    @PointParameteri.GET
+    def _getPointParameteri(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteri'.
+      """
+      #  reads the data member void (*)(GLenum, GLint)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameteri
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions15PointPa'
+          'rameteri',
+      )
+
+    @PointParameterfv.GET
+    def _getPointParameterfv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLfloat *)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterfv'.
+      """
+      #  reads the data member void (*)(GLenum, const GLfloat *)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterfv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions16PointPa'
+          'rameterfv',
+      )
+
+    @PointParameterf.GET
+    def _getPointParameterf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLfloat)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterf'.
+      """
+      #  reads the data member void (*)(GLenum, GLfloat)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::PointParameterf
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions15PointPa'
+          'rameterf',
+      )
+
+    @MultiDrawElements.GET
+    def _getMultiDrawElements(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLsizei *, GLenum, const
+      GLvoid *const *, GLsizei)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawElements'.
+      """
+      #  reads the data member void (*)(GLenum, const GLsizei *, GLenum,
+      #      const GLvoid *const *, GLsizei)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawElements
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions17MultiDr'
+          'awElements',
+      )
+
+    @MultiDrawArrays.GET
+    def _getMultiDrawArrays(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, const GLint *, const GLsizei
+      *, GLsizei)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawArrays'.
+      """
+      #  reads the data member void (*)(GLenum, const GLint *, const GLsizei
+      #      *, GLsizei)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::MultiDrawArrays
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions15MultiDr'
+          'awArrays',
+      )
+
+    @BlendFuncSeparate.GET
+    def _getBlendFuncSeparate(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLenum)
+      QOpenGLFunctions_1_4_CoreBackend::Functions::BlendFuncSeparate'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLenum, GLenum)
+      #      QOpenGLFunctions_1_4_CoreBackend::Functions::BlendFuncSeparate
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions17BlendFu'
+          'ncSeparate',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

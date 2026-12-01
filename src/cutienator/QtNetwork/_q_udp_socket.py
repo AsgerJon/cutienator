@@ -7,6 +7,7 @@ QUdpSocket binding of the Qt C++
 #  QtNetwork/qudpsocket.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import QObject
 from . import QAbstractSocket, QHostAddress
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QNetworkDatagram, QNetworkInterface
@@ -46,11 +47,11 @@ class QUdpSocket(QAbstractSocket):
   -----------
 
   Every function of Qt's QUdpSocket that has a ritual and that Python can
-  call so far, 11 names in all: 'metaObject', 'tr', 'bind',
+  call so far, 13 names in all: 'metaObject', 'tr', 'bind',
   'joinMulticastGroup', 'leaveMulticastGroup', 'multicastInterface',
   'setMulticastInterface', 'hasPendingDatagrams', 'pendingDatagramSize',
-  'receiveDatagram', 'writeDatagram'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'receiveDatagram', 'readDatagram', 'writeDatagram', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +62,8 @@ class QUdpSocket(QAbstractSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QUdpSocket::~QUdpSocket()': the destructor: Python never removes a
     C++ QUdpSocket.
-  - Qt's 'qint64 QUdpSocket::readDatagram(char *data, qint64 maxlen,
-    QHostAddress *host, quint16 *port)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
-  - Qt's 'QUdpSocketPrivate *QUdpSocket::d_func()': gives
-    'QUdpSocketPrivate', which has no cute class yet.
-  - Qt's 'const QUdpSocketPrivate *QUdpSocket::d_func() const': gives
-    'QUdpSocketPrivate', which has no cute class yet.
+  - Qt's 'const QUdpSocketPrivate *QUdpSocket::d_func() const': takes in
+    Python what 'QUdpSocketPrivate *QUdpSocket::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -87,9 +83,6 @@ class QUdpSocket(QAbstractSocket):
   - Qt tells when it has removed the C++ QUdpSocket. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QUdpSocket that has no cute function yet,
-    'readDatagram', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,6 +471,54 @@ class QUdpSocket(QAbstractSocket):
     from . import QNetworkDatagram
     return QNetworkDatagram._cuteOwning(address)
 
+  @overload(object, int)
+  @overload(object, int, QHostAddress)
+  @overload(object, int, NoneType)
+  def readDatagram(
+      self,
+      data: object,
+      maxlen: int,
+      host: Optional[QHostAddress] = None,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'qint64 QUdpSocket::readDatagram(char *data, qint64 maxlen,
+    QHostAddress *host, quint16 *port)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qudpsocket.html#readDatagram
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+
+    host : Optional[QHostAddress]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'port'.
+    """
+    #  qint64 QUdpSocket::readDatagram(char *data, qint64 maxlen,
+    #      QHostAddress *host, quint16 *port)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    port = ctypes.c_ushort()
+    given = self.uglySide.call(
+        'ritual_ZN10QUdpSocket12readDatagramEPcxP12QHostAddressPt',
+        data[0], maxlen, self._addressOf(host), ctypes.addressof(port),
+    )
+    return given, port.value
+
   @overload(QNetworkDatagram)
   def writeDatagram(self, datagram: QNetworkDatagram) -> int:
     """
@@ -563,15 +604,18 @@ class QUdpSocket(QAbstractSocket):
         self._valueOf(datagram), self._valueOf(host), port,
     )
 
-  @staticmethod
-  def readDatagram(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'qint64 QUdpSocket::readDatagram(char *data, qint64 maxlen,
-    QHostAddress *host, quint16 *port)': takes the address of numbers Qt
-    writes, 'char', and Python cannot know how many Qt writes there.
+    Calls Qt's 'QUdpSocketPrivate *QUdpSocket::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qudpsocket.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QUdpSocketPrivate *', as a number; None
+      when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QUdpSocket.readDatagram' has no cute function yet. Qt's 'qint64 "
-        "QUdpSocket::readDatagram(char *data, qint64 maxlen, QHostAddress "
-        "*host, quint16 *port)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")
+    #  QUdpSocketPrivate *QUdpSocket::d_func()
+    return self.uglySide.call('ritual_ZN10QUdpSocket6d_funcEv')

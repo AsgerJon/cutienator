@@ -16,6 +16,9 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QQmlTypeConstructor(QV4.QQmlTypeWrapper):
   """
@@ -30,23 +33,15 @@ class QQmlTypeConstructor(QV4.QQmlTypeWrapper):
   -----------
 
   Every function of Qt's QV4::QQmlTypeConstructor that has a ritual and that
-  Python can call so far, 1 name in all: '__dataTest'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QV4::Heap::QQmlTypeConstructor
-    *QV4::QQmlTypeConstructor::d_unchecked() const': gives 'QQmlTypeWrapper',
-    which has no cute class yet.
-  - Qt's 'QV4::Heap::QQmlTypeConstructor *QV4::QQmlTypeConstructor::d()
-    const': gives 'QQmlTypeWrapper', which has no cute class yet.
+  Python can call so far, 3 names in all: '__dataTest', 'd_unchecked', 'd'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has no ritual
   ------------------
 
-  6 of the 9 functions Qt declares: 3 forbidden; 1 not a gap; 1 leans on
-  'QV4; 1 leans on 'QQmlPropertyData.
+  6 of the 9 functions Qt declares: 3 forbidden; 2 leans on 'QV4; 1 not a
+  gap.
 
   What to expect
   --------------
@@ -84,6 +79,44 @@ class QQmlTypeConstructor(QV4.QQmlTypeWrapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_unchecked(self) -> Optional[int]:
+    """
+    Calls Qt's 'QV4::Heap::QQmlTypeConstructor
+    *QV4::QQmlTypeConstructor::d_unchecked() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmltypeconstructor.html#d_unchecked
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QV4::Heap::QQmlTypeConstructor *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QV4::Heap::QQmlTypeConstructor
+    #      *QV4::QQmlTypeConstructor::d_unchecked() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV419QQmlTypeConstructor11d_uncheckedEv',
+    )
+
+  def d(self) -> Optional[int]:
+    """
+    Calls Qt's 'QV4::Heap::QQmlTypeConstructor *QV4::QQmlTypeConstructor::d()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-qqmltypeconstructor.html#d
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QV4::Heap::QQmlTypeConstructor *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QV4::Heap::QQmlTypeConstructor *QV4::QQmlTypeConstructor::d() const
+    return self.uglySide.call('ritual_ZNK3QV419QQmlTypeConstructor1dEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

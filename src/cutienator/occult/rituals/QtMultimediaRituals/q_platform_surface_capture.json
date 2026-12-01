@@ -32,9 +32,7 @@
     "ritual_ZN23QPlatformSurfaceCapture12setFrameRateESt8optionalIdE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK23QPlatformSurfaceCapture9frameRateEv": [
-      "address", "address"
-    ],
+    "ritual_ZNK23QPlatformSurfaceCapture9frameRateEv": ["address", "address"],
     "ritual_ZN23QPlatformSurfaceCapture15setIgnoreCursorEb": [
       "nothing", "address", "bool"
     ],

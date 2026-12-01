@@ -51,22 +51,19 @@ class QXmlSimpleReader(QXmlReader):
   -----------
 
   Every function of Qt's QXmlSimpleReader that has a ritual and that Python
-  can call so far, 19 names in all: 'feature', 'setFeature', 'hasFeature',
-  'hasProperty', 'setEntityResolver', 'entityResolver', 'setDTDHandler',
-  'DTDHandler', 'setContentHandler', 'contentHandler', 'setErrorHandler',
-  'errorHandler', 'setLexicalHandler', 'lexicalHandler', 'setDeclHandler',
-  'declHandler', 'parse', 'parseContinue', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 21 names in all: 'feature', 'setFeature', 'hasFeature',
+  'property', 'setProperty', 'hasProperty', 'setEntityResolver',
+  'entityResolver', 'setDTDHandler', 'DTDHandler', 'setContentHandler',
+  'contentHandler', 'setErrorHandler', 'errorHandler', 'setLexicalHandler',
+  'lexicalHandler', 'setDeclHandler', 'declHandler', 'parse',
+  'parseContinue', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlSimpleReader::~QXmlSimpleReader()': the destructor: Python
     never removes a C++ QXmlSimpleReader.
-  - Qt's 'void *QXmlSimpleReader::property(const QString &name, bool *ok)
-    const': gives 'void', which has no cute class yet.
-  - Qt's 'void QXmlSimpleReader::setProperty(const QString &name, void
-    *value)': names 'void', which has no cute class yet.
   - Qt's 'const QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func() const':
     takes in Python what 'QXmlSimpleReaderPrivate
     *QXmlSimpleReader::d_func()' takes.
@@ -185,6 +182,35 @@ class QXmlSimpleReader(QXmlReader):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QXmlSimpleReader10hasFeatureERK7QString'
     return self.uglySide.call(ritual, name)
+
+  @overload(str)
+  def property(self, name: str) -> Tuple[Optional[int], bool]:
+    """
+    Calls Qt's 'void *QXmlSimpleReader::property(const QString &name, bool
+    *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereader.html#property
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[Optional[int], bool]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address. Then what Qt left in 'ok'.
+    """
+    #  void *QXmlSimpleReader::property(const QString &name, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK16QXmlSimpleReader8propertyERK7QStringPb',
+        name, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(str)
   def hasProperty(self, name: str) -> bool:
@@ -364,6 +390,34 @@ class QXmlSimpleReader(QXmlReader):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QXmlSimpleReader10setFeatureERK7QStringb'
     self.uglySide.call(ritual, name, value)
+
+  @overload(str, object)
+  def setProperty(self, name: str, value: object) -> None:
+    """
+    Calls Qt's 'void QXmlSimpleReader::setProperty(const QString &name, void
+    *value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereader.html#setProperty
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QXmlSimpleReader::setProperty(const QString &name, void *value)
+    value = self._memoryOf(value, None, True)
+    ritual = 'ritual_ZN16QXmlSimpleReader11setPropertyERK7QStringPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QXmlSimpleReader11setPropertyERK7QStringPv'
+    self.uglySide.call(ritual, name, value[0])
 
   @overload(QXmlEntityResolver)
   @overload(NoneType)

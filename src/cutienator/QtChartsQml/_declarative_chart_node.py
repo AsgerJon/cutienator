@@ -67,7 +67,9 @@ class DeclarativeChartNode(QSGRootNode):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'DeclarativeOpenGLRenderNode.
+  1 of the 5 functions Qt declares: 1 leans on 'vtable for
+  DeclarativeOpenGLRenderNode', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -301,17 +303,15 @@ class DeclarativeChartNode(QSGRootNode):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'DeclarativeChartNode::DeclarativeChartNode(QQuickWindow *window)':
-    leans on 'DeclarativeOpenGLRenderNode::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    leans on 'vtable for DeclarativeOpenGLRenderNode', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'DeclarativeChartNode.__init__' has no cute function yet. Qt's "
         "'DeclarativeChartNode::DeclarativeChartNode(QQuickWindow "
-        "*window)': leans on "
-        "'DeclarativeOpenGLRenderNode::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "*window)': leans on 'vtable for DeclarativeOpenGLRenderNode', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

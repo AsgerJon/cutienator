@@ -58,40 +58,47 @@ typedef void (*CuteQProcessCall5)(const void *, int *);
 typedef qint64 (*CuteQProcessCall6)(const void *, char *, qint64, int *);
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
-typedef qint64 (*CuteQProcessCall7)(const void *, int *);
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
+typedef const QProcess::Use_setChildProcessModifier_Instead * (*CuteQProcessCall7)(const void *, int *);
+#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
 typedef qint64 (*CuteQProcessCall8)(const void *, int *);
-typedef bool (*CuteQProcessCall9)(const void *, qint64, int *);
-typedef bool (*CuteQProcessCall10)(const void *, int *);
+typedef qint64 (*CuteQProcessCall9)(const void *, int *);
+typedef bool (*CuteQProcessCall10)(const void *, qint64, int *);
 typedef bool (*CuteQProcessCall11)(const void *, int *);
-typedef qint64 (*CuteQProcessCall12)(const void *, int *);
-typedef bool (*CuteQProcessCall13)(const void *, int *);
-typedef qint64 (*CuteQProcessCall14)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQProcessCall15)(const void *, qint64, int *);
+typedef bool (*CuteQProcessCall12)(const void *, int *);
+typedef qint64 (*CuteQProcessCall13)(const void *, int *);
+typedef bool (*CuteQProcessCall14)(const void *, int *);
+typedef qint64 (*CuteQProcessCall15)(const void *, char *, qint64, int *);
+typedef qint64 (*CuteQProcessCall16)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQProcessCall16)(const void *, QEvent *, int *);
+typedef bool (*CuteQProcessCall17)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQProcessCall17)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQProcessCall18)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProcessCall18)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQProcessCall19)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProcessCall19)(const void *, QChildEvent *, int *);
+typedef void (*CuteQProcessCall20)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProcessCall20)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProcessCall21)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQProcessCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQProcessCall22)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQProcessCall23)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQProcess : public QProcess {
 public:
   using QProcess::QProcess;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(processenvironment)
@@ -150,81 +157,91 @@ public:
     }
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
+    if (!std::strcmp(key, "_ZN8QProcess17setupChildProcessEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
+#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[16] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[22] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -336,11 +353,28 @@ public:
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 
-  //  qint64 QIODevice::pos() const
-  qint64 pos() const override {
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
+  //  Use_setChildProcessModifier_Instead QProcess::setupChildProcess()
+  QProcess::Use_setChildProcessModifier_Instead setupChildProcess() override {
     if (taken[7]) {
       int handled = 0;
       CuteQProcessCall7 call = reinterpret_cast<CuteQProcessCall7>(taken[7]);
+      const QProcess::Use_setChildProcessModifier_Instead * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QProcess::setupChildProcess();
+  }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+
+  //  qint64 QIODevice::pos() const
+  qint64 pos() const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQProcessCall8 call = reinterpret_cast<CuteQProcessCall8>(taken[8]);
       qint64 given = call(this, &handled);
       if (handled) return given;
     }
@@ -349,9 +383,9 @@ public:
 
   //  qint64 QIODevice::size() const
   qint64 size() const override {
-    if (taken[8]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQProcessCall8 call = reinterpret_cast<CuteQProcessCall8>(taken[8]);
+      CuteQProcessCall9 call = reinterpret_cast<CuteQProcessCall9>(taken[9]);
       qint64 given = call(this, &handled);
       if (handled) return given;
     }
@@ -360,9 +394,9 @@ public:
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQProcessCall9 call = reinterpret_cast<CuteQProcessCall9>(taken[9]);
+      CuteQProcessCall10 call = reinterpret_cast<CuteQProcessCall10>(taken[10]);
       bool given = call(this, pos, &handled);
       if (handled) return given;
     }
@@ -371,9 +405,9 @@ public:
 
   //  bool QIODevice::atEnd() const
   bool atEnd() const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQProcessCall10 call = reinterpret_cast<CuteQProcessCall10>(taken[10]);
+      CuteQProcessCall11 call = reinterpret_cast<CuteQProcessCall11>(taken[11]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -382,9 +416,9 @@ public:
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQProcessCall11 call = reinterpret_cast<CuteQProcessCall11>(taken[11]);
+      CuteQProcessCall12 call = reinterpret_cast<CuteQProcessCall12>(taken[12]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -393,9 +427,9 @@ public:
 
   //  qint64 QIODevice::bytesAvailable() const
   qint64 bytesAvailable() const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQProcessCall12 call = reinterpret_cast<CuteQProcessCall12>(taken[12]);
+      CuteQProcessCall13 call = reinterpret_cast<CuteQProcessCall13>(taken[13]);
       qint64 given = call(this, &handled);
       if (handled) return given;
     }
@@ -404,9 +438,9 @@ public:
 
   //  bool QIODevice::canReadLine() const
   bool canReadLine() const override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQProcessCall13 call = reinterpret_cast<CuteQProcessCall13>(taken[13]);
+      CuteQProcessCall14 call = reinterpret_cast<CuteQProcessCall14>(taken[14]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -415,9 +449,9 @@ public:
 
   //  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQProcessCall14 call = reinterpret_cast<CuteQProcessCall14>(taken[14]);
+      CuteQProcessCall15 call = reinterpret_cast<CuteQProcessCall15>(taken[15]);
       qint64 given = call(this, data, maxlen, &handled);
       if (handled) return given;
     }
@@ -426,9 +460,9 @@ public:
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQProcessCall15 call = reinterpret_cast<CuteQProcessCall15>(taken[15]);
+      CuteQProcessCall16 call = reinterpret_cast<CuteQProcessCall16>(taken[16]);
       qint64 given = call(this, maxSize, &handled);
       if (handled) return given;
     }
@@ -438,9 +472,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQProcessCall16 call = reinterpret_cast<CuteQProcessCall16>(taken[16]);
+      CuteQProcessCall17 call = reinterpret_cast<CuteQProcessCall17>(taken[17]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -451,9 +485,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQProcessCall17 call = reinterpret_cast<CuteQProcessCall17>(taken[17]);
+      CuteQProcessCall18 call = reinterpret_cast<CuteQProcessCall18>(taken[18]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -464,9 +498,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQProcessCall18 call = reinterpret_cast<CuteQProcessCall18>(taken[18]);
+      CuteQProcessCall19 call = reinterpret_cast<CuteQProcessCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -477,9 +511,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQProcessCall19 call = reinterpret_cast<CuteQProcessCall19>(taken[19]);
+      CuteQProcessCall20 call = reinterpret_cast<CuteQProcessCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -490,9 +524,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQProcessCall20 call = reinterpret_cast<CuteQProcessCall20>(taken[20]);
+      CuteQProcessCall21 call = reinterpret_cast<CuteQProcessCall21>(taken[21]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -503,9 +537,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQProcessCall21 call = reinterpret_cast<CuteQProcessCall21>(taken[21]);
+      CuteQProcessCall22 call = reinterpret_cast<CuteQProcessCall22>(taken[22]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -516,9 +550,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQProcessCall22 call = reinterpret_cast<CuteQProcessCall22>(taken[22]);
+      CuteQProcessCall23 call = reinterpret_cast<CuteQProcessCall23>(taken[23]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1153,6 +1187,27 @@ void ritual_drop_QProcess__QProcess_Use_setChildProcessModifier_Instead(
     QProcess::Use_setChildProcessModifier_Instead *self) {
   delete self;
 }
+
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+
+#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
+//  Use_setChildProcessModifier_Instead QProcess::setupChildProcess()
+extern "C" Q_DECL_EXPORT
+QProcess::Use_setChildProcessModifier_Instead *ritual_own_ZN8QProcess17setupChildProcessEv(
+    QProcess *self) {
+  return new QProcess::Use_setChildProcessModifier_Instead(
+      self->QProcess::setupChildProcess());
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
 
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)

@@ -121,6 +121,9 @@
     ],
     "ritual_own_ZN15QAbstractSlider11changeEventEP6QEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE": [
+      "nothing", "address", "int"
     ]
   }
 }

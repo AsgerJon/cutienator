@@ -44,6 +44,10 @@ class QNativeGestureEvent(QSinglePointEvent):
   It is built on the cute 'QSinglePointEvent', as Qt's QNativeGestureEvent is
   built on Qt's QSinglePointEvent, and has everything that class has.
 
+  C++ hands a QNativeGestureEvent around as a copy, so every C++
+  QNativeGestureEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -63,7 +67,8 @@ class QNativeGestureEvent(QSinglePointEvent):
     QNativeGestureEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QNativeGestureEvent::~QNativeGestureEvent()': the destructor:
-    Python never removes a C++ QNativeGestureEvent.
+    Python removes its C++ QNativeGestureEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -80,7 +85,8 @@ class QNativeGestureEvent(QSinglePointEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QNativeGestureEvent.
+  - A function giving a QNativeGestureEvent back gives a copy the ritual made
+    for Python, in a new cute QNativeGestureEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +105,11 @@ class QNativeGestureEvent(QSinglePointEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNativeGestureEvent'
+
+  #  Qt's '~QNativeGestureEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QNativeGestureEvent behind a cute one, and removes
+  #  it by this ritual.
+  __delete_ritual__ = 'ritual_ZN19QNativeGestureEventD1Ev'
 
   #  Fallback Variables
 
@@ -449,6 +460,18 @@ class QNativeGestureEvent(QSinglePointEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNativeGestureEvent:
+    """
+    Gives a new QNativeGestureEvent made by Qt's copy constructor: a C++
+    QNativeGestureEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNativeGestureEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QNativeGestureEvent:
+    """As '__copy__': C++ copies a QNativeGestureEvent whole."""
+    return QNativeGestureEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,13 +490,13 @@ class QNativeGestureEvent(QSinglePointEvent):
     ----------
 
     a0 : QNativeGestureEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QNativeGestureEvent, which stays
+      Python's own.
     """
     #  QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
     #      &a0)
     self._noteCreation(QNativeGestureEvent, lambda: Rituals.call(
-        'ritual_ZN19QNativeGestureEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN19QNativeGestureEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(

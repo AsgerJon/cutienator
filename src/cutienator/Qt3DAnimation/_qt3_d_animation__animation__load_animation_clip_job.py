@@ -20,6 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -46,11 +47,10 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
 
   Every function of Qt's Qt3DAnimation::Animation::LoadAnimationClipJob that
   has a ritual and that Python can call so far, 4 names in all: 'setHandler',
-  'handler', 'clearDirtyAnimationClips', 'run'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's Qt3DAnimation::Animation::LoadAnimationClipJob that Python
-  can read are attributes, 1 in all: 'm_handler'; see the section
-  'NAMESPACE'.
+  'handler', 'clearDirtyAnimationClips', 'run'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::LoadAnimationClipJob that Python can read are
+  attributes, 1 in all: 'm_handler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +64,8 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 2 the compiler refuses its ritual as it
-  would be written here; 1 leans on 'Qt3DAnimation.
+  2 of the 8 functions Qt declares: 2 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -80,8 +80,8 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
   - Python never removes the C++
     Qt3DAnimation::Animation::LoadAnimationClipJob.
   - Each name of Qt's Qt3DAnimation::Animation::LoadAnimationClipJob that has
-    no cute function yet, '__init__', 'addDirtyAnimationClips', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    no cute function yet, 'addDirtyAnimationClips', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,24 +216,20 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
-    'Qt3DAnimation::Animation::LoadAnimationClipJob::LoadAnimationClipJob()':
-    leans on
-    'Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::LoadAnimationClipJob::LoadAnimationClipJob()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-loadanimationclipjob.html
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.LoadAnimationClipJob.__init__' has no "
-        "cute function yet. Qt's "
-        "'Qt3DAnimation::Animation::LoadAnimationClipJob::LoadAnimationClipJ"
-        "ob()': leans on "
-        "'Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  Qt3DAnimation::Animation::LoadAnimationClipJob::LoadAnimationClipJob()
+    self._noteCreation(LoadAnimationClipJob, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,9 +275,12 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3danimation-animation-loadanimationclipjob.html
     """
     #  void Qt3DAnimation::Animation::LoadAnimationClipJob::run()
-    self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob3runEv',
-    )
+    ritual = 'ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob3runEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob3run'
+          'Ev')
+    self.uglySide.call(ritual)
 
   @staticmethod
   def addDirtyAnimationClips(*__, **_) -> Never:

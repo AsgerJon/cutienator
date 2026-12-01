@@ -12,6 +12,7 @@ QXmlStreamReaderPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -56,16 +57,16 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   -----------
 
   Every function of Qt's QXmlStreamReaderPrivate that has a ritual and that
-  Python can call so far, 37 names in all: 'q_func', 'init', 'isValidToken',
-  'resolvePublicNamespaces', 'resolveDtd', 'resolveCharRef', 'startDocument',
-  'resume', 'entitiesMustBeDeclared', 'reallocateStack', 'sym',
-  'clearTextBuffer', 'symString', 'symView', 'symName', 'symPrefix',
-  'clearSym', 'filterCarriageReturn', 'getChar', 'peekChar', 'putChar',
-  'putString', 'putStringLiteral', 'putReplacement',
+  Python can call so far, 39 names in all: 'q_func', 'init',
+  'referenceEntity', 'isValidToken', 'resolvePublicNamespaces', 'resolveDtd',
+  'resolveCharRef', 'startDocument', 'resume', 'entitiesMustBeDeclared',
+  'reallocateStack', 'sym', 'clearTextBuffer', 'symString', 'symView',
+  'symName', 'symPrefix', 'clearSym', 'filterCarriageReturn', 'getChar',
+  'peekChar', 'putChar', 'putString', 'putStringLiteral', 'putReplacement',
   'putReplacementInAttributeValue', 'getChar_helper', 'scanUntil',
   'scanString', 'injectToken', 'resolveUndeclaredEntity',
   'fastScanLiteralContent', 'fastScanSpace', 'fastScanContentCharList',
-  'fastScanNMTOKEN', 'raiseError', 'raiseWellFormedError',
+  'fastScanName', 'fastScanNMTOKEN', 'raiseError', 'raiseWellFormedError',
   'raiseNamePrefixTooLongError'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QXmlStreamReaderPrivate that Python
   can read are attributes, 61 in all: 'q_ptr', 'dataInfo', 'rawReadBuffer',
@@ -97,12 +98,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   - Qt's 'void QXmlStreamReaderPrivate::appendDataWithEncoding(const
     QByteArray &data, QStringDecoder::Encoding enc)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'bool QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView,
-    Entity> *hash, Entity &entity)': names 'QHash<QStringView,
-    QXmlStreamReaderPrivate::Entity>', which has no cute class yet.
-  - Qt's 'std::optional<qsizetype>
-    QXmlStreamReaderPrivate::fastScanName(Value *val)': gives a type Python
-    has no way to take yet.
   - Qt's 'void QXmlStreamReaderPrivate::setType(const
     QXmlStreamReader::TokenType t)': takes a type Python has no way to hand
     over yet.
@@ -129,11 +124,11 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   - Python never removes the C++ QXmlStreamReaderPrivate.
   - Each name of Qt's QXmlStreamReaderPrivate that has no cute function yet,
     'appendDataWithEncoding', 'checkPublicLiteral', 'checkStartDocument',
-    'checkToken', 'consumeRule', 'fastScanName', 'namespaceForPrefix',
-    'parse', 'parseEntity', 'parseError', 'referenceEntity', 'resolveTag',
-    'scanAfterDefaultDecl', 'scanAfterLangleBang', 'scanAttType',
-    'scanNData', 'scanPublicOrSystem', 'setType', 'symQName', 'write', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'checkToken', 'consumeRule', 'namespaceForPrefix', 'parse',
+    'parseEntity', 'parseError', 'resolveTag', 'scanAfterDefaultDecl',
+    'scanAfterLangleBang', 'scanAttType', 'scanNData', 'scanPublicOrSystem',
+    'setType', 'symQName', 'write', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QXmlStreamReaderPrivate, each a class in here
@@ -2094,7 +2089,7 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     No function of Qt's QXmlStreamReaderPrivate::QEntityReference yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QXmlStreamReaderPrivate::QEntityReference that Python can read are
-    attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'hash', 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2103,10 +2098,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       the destructor: Python removes its C++
       QXmlStreamReaderPrivate::QEntityReference by it, and has no other use
       for it.
-    - Qt's 'reads the data member QHash<QStringView, Entity> *
-      QXmlStreamReaderPrivate::QEntityReference::hash': gives
-      'QHash<QStringView, QXmlStreamReaderPrivate::Entity>', which has no
-      cute class yet.
+    - Qt's 'writes the data member QHash<QStringView, Entity> *
+      QXmlStreamReaderPrivate::QEntityReference::hash': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -2153,6 +2147,7 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    hash = Field()
     name = Field()
 
     #  Virtual Variables
@@ -2160,6 +2155,19 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hash.GET
+    def _getHash(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QHash<QStringView,
+      QXmlStreamReaderPrivate::Entity> *
+      QXmlStreamReaderPrivate::QEntityReference::hash'.
+      """
+      #  reads the data member QHash<QStringView, Entity> *
+      #      QXmlStreamReaderPrivate::QEntityReference::hash
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate16QEntityReference4hash',
+      )
 
     @name.GET
     def _getName(self) -> str:
@@ -4455,6 +4463,37 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  void QXmlStreamReaderPrivate::init()
     self.uglySide.call('ritual_ZN23QXmlStreamReaderPrivate4initEv')
 
+  @overload(int, Entity)
+  @overload(NoneType, Entity)
+  def referenceEntity(self, hash: Optional[int], entity: Entity) -> bool:
+    """
+    Calls Qt's 'bool
+    QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView, Entity>
+    *hash, Entity &entity)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#referenceEntity
+
+    Parameters
+    ----------
+
+    hash : Optional[int]
+      The address of a 'QHash<QStringView, QXmlStreamReaderPrivate::Entity>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    entity : Entity
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView,
+    #      Entity> *hash, Entity &entity)
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate15referenceEntityEP5QHashI11QStr'
+        'ingViewNS_6EntityEERS2_',
+        hash, self._addressOf(entity),
+    )
+
   @overload(QXmlStreamReader.TokenType)
   def isValidToken(self, type: QXmlStreamReader.TokenType) -> bool:
     """
@@ -5074,6 +5113,41 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         'ritual_ZN23QXmlStreamReaderPrivate23fastScanContentCharListEv',
     )
 
+  @overload()
+  @overload(Value)
+  @overload(NoneType)
+  def fastScanName(self, val: Optional[Value] = None) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<qsizetype>
+    QXmlStreamReaderPrivate::fastScanName(Value *val)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#fastScanName
+
+    Parameters
+    ----------
+
+    val : Optional[Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qsizetype> QXmlStreamReaderPrivate::fastScanName(Value
+    #      *val)
+    address = self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate12fastScanNameEPNS_5ValueE',
+        self._addressOf(val),
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
   def fastScanNMTOKEN(self) -> int:
     """
     Calls Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()'.
@@ -5235,19 +5309,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         "code for it that could be told from the rest.")
 
   @staticmethod
-  def fastScanName(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<qsizetype>
-    QXmlStreamReaderPrivate::fastScanName(Value *val)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.fastScanName' has no cute function yet. "
-        "Qt's 'std::optional<qsizetype> "
-        "QXmlStreamReaderPrivate::fastScanName(Value *val)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def namespaceForPrefix(*__, **_) -> Never:
     """
     Qt's 'XmlStringRef
@@ -5301,20 +5362,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         "Qt's 'void QXmlStreamReaderPrivate::parseError()': leans on "
         "'QXmlStreamGrammar::action_info', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def referenceEntity(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView,
-    Entity> *hash, Entity &entity)': names 'QHash<QStringView,
-    QXmlStreamReaderPrivate::Entity>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.referenceEntity' has no cute function "
-        "yet. Qt's 'bool "
-        "QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView, "
-        "Entity> *hash, Entity &entity)': names 'QHash<QStringView, "
-        "QXmlStreamReaderPrivate::Entity>', which has no cute class yet.")
 
   @staticmethod
   def resolveTag(*__, **_) -> Never:

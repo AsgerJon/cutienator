@@ -64,11 +64,11 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   'finishedTransition', 'resetNextTransitionPos',
   'clearCurrentScheduledTransition', 'stopTransition'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickItemViewTransitionableItem that Python can read are attributes, 11 in
+  QQuickItemViewTransitionableItem that Python can read are attributes, 12 in
   all: 'm_selfDeletable', 'nextTransitionTo', 'lastMovedTo',
-  'nextTransitionFrom', 'item', 'nextTransitionType', 'isTransitionTarget',
-  'nextTransitionToSet', 'nextTransitionFromSet', 'lastMovedToSet',
-  'prepared'; see the section 'NAMESPACE'.
+  'nextTransitionFrom', 'item', 'transition', 'nextTransitionType',
+  'isTransitionTarget', 'nextTransitionToSet', 'nextTransitionFromSet',
+  'lastMovedToSet', 'prepared'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,9 +77,9 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
     'QQuickItemViewTransitionableItem::~QQuickItemViewTransitionableItem()':
     the destructor: Python removes its C++ QQuickItemViewTransitionableItem
     by it, and has no other use for it.
-  - Qt's 'reads the data member QQuickItemViewTransitionJob *
-    QQuickItemViewTransitionableItem::transition': gives
-    'QQuickItemViewTransitionJob', which has no cute class yet.
+  - Qt's 'writes the data member QQuickItemViewTransitionJob *
+    QQuickItemViewTransitionableItem::transition': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -135,6 +135,7 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   lastMovedTo = Field()
   nextTransitionFrom = Field()
   item = Field()
+  transition = Field()
   nextTransitionType = Field()
   isTransitionTarget = Field()
   nextTransitionToSet = Field()
@@ -229,6 +230,18 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuickItem
     return QQuickItem._cuteAt(address)
+
+  @transition.GET
+  def _getTransition(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitionJob *
+    QQuickItemViewTransitionableItem::transition'.
+    """
+    #  reads the data member QQuickItemViewTransitionJob *
+    #      QQuickItemViewTransitionableItem::transition
+    return self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem10transition',
+    )
 
   @nextTransitionType.GET
   def _getNextTransitionType(

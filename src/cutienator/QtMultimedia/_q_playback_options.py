@@ -16,9 +16,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   """
@@ -33,10 +30,11 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaybackOptions that has a ritual and that Python
-  can call so far, 14 names in all: 'swap', 'resetNetworkTimeout',
-  'playbackIntent', 'setPlaybackIntent', 'resetPlaybackIntent', 'probeSize',
-  'setProbeSize', 'resetProbeSize', '__eq__', '__ne__', '__lt__', '__gt__',
-  '__le__', '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 16 names in all: 'swap', 'networkTimeout',
+  'setNetworkTimeout', 'resetNetworkTimeout', 'playbackIntent',
+  'setPlaybackIntent', 'resetPlaybackIntent', 'probeSize', 'setProbeSize',
+  'resetProbeSize', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
+  '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,10 +48,6 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaybackOptions::~QPlaybackOptions()': the destructor: Python
     removes its C++ QPlaybackOptions by it, and has no other use for it.
-  - Qt's 'std::chrono::milliseconds QPlaybackOptions::networkTimeout()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -72,9 +66,6 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaybackOptions back gives a copy the ritual made
     for Python, in a new cute QPlaybackOptions.
-  - Each name of Qt's QPlaybackOptions that has no cute function yet,
-    'networkTimeout', 'setNetworkTimeout', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPlaybackOptions, each a class in here as in
@@ -119,6 +110,26 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def networkTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds QPlaybackOptions::networkTimeout()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaybackoptions.html#networkTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QPlaybackOptions::networkTimeout() const
+    return self.uglySide.call(
+        'ritual_ZNK16QPlaybackOptions14networkTimeoutEv',
+    )
+
   def playbackIntent(self) -> PlaybackIntent:
     """
     Calls Qt's 'PlaybackIntent QPlaybackOptions::playbackIntent() const'.
@@ -151,6 +162,30 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def setNetworkTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaybackoptions.html#setNetworkTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds
+    #      timeout)
+    self.uglySide.call(
+        'ritual_ZN16QPlaybackOptions17setNetworkTimeoutENSt6chrono8duration'
+        'IlSt5ratioILl1ELl1000EEEE',
+        timeout,
+    )
 
   @overload(PlaybackIntent)
   def setPlaybackIntent(self, intent: PlaybackIntent) -> None:
@@ -506,26 +541,3 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaybackOptions::resetProbeSize()
     self.uglySide.call('ritual_ZN16QPlaybackOptions14resetProbeSizeEv')
-
-  @staticmethod
-  def networkTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QPlaybackOptions::networkTimeout()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlaybackOptions.networkTimeout' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QPlaybackOptions::networkTimeout() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setNetworkTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaybackOptions.setNetworkTimeout' has no cute function yet. "
-        "Qt's 'void "
-        "QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds "
-        "timeout)': takes a type Python has no way to hand over yet.")

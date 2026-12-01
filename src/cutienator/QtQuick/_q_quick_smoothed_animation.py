@@ -158,6 +158,11 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSmoothedAnimation'
+  #  The signals Qt declares in QQuickSmoothedAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'velocityChanged', 'reversingModeChanged', 'maximumEasingTimeChanged',
+  )
 
   #  What C++ makes a QQuickSmoothedAnimation of, unasked, where a
   #  QQuickSmoothedAnimation is taken: the one argument of each constructor

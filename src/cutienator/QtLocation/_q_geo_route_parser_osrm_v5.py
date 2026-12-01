@@ -49,8 +49,8 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
   -----------
 
   Every function of Qt's QGeoRouteParserOsrmV5 that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'setExtension'.
-  It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr', 'd_func',
+  'setExtension'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +59,9 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
     Qt's own inner workings.
   - Qt's 'int QGeoRouteParserOsrmV5::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QGeoRouteParserOsrmV5Private *QGeoRouteParserOsrmV5::d_func()':
-    gives 'QGeoRouteParserOsrmV5Private', which has no cute class yet.
   - Qt's 'const QGeoRouteParserOsrmV5Private *QGeoRouteParserOsrmV5::d_func()
-    const': gives 'QGeoRouteParserOsrmV5Private', which has no cute class
-    yet.
+    const': takes in Python what 'QGeoRouteParserOsrmV5Private
+    *QGeoRouteParserOsrmV5::d_func()' takes.
   - Qt's 'QGeoRouteParserOsrmV5::~QGeoRouteParserOsrmV5()': the destructor:
     Python never removes a C++ QGeoRouteParserOsrmV5.
 
@@ -276,3 +274,20 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGeoRouteParserOsrmV5Private
+    *QGeoRouteParserOsrmV5::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeorouteparserosrmv5.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGeoRouteParserOsrmV5Private *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGeoRouteParserOsrmV5Private *QGeoRouteParserOsrmV5::d_func()
+    return self.uglySide.call('ritual_ZN21QGeoRouteParserOsrmV56d_funcEv')

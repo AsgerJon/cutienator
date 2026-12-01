@@ -50,26 +50,20 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsEllipseItem that has a ritual and that
-  Python can call so far, 14 names in all: 'rect', 'setRect', 'startAngle',
+  Python can call so far, 17 names in all: 'rect', 'setRect', 'startAngle',
   'setStartAngle', 'spanAngle', 'setSpanAngle', 'boundingRect', 'shape',
-  'contains', 'paint', 'isObscuredBy', 'opaqueArea', 'type', 'extension'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'contains', 'paint', 'isObscuredBy', 'opaqueArea', 'type',
+  'supportsExtension', 'setExtension', 'extension', 'd_func'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsEllipseItem::~QGraphicsEllipseItem()': the destructor:
     Python never removes a C++ QGraphicsEllipseItem.
-  - Qt's 'bool QGraphicsEllipseItem::supportsExtension(Extension extension)
-    const': names the enum 'QGraphicsItem::Extension', whose class cannot be
-    named here.
-  - Qt's 'void QGraphicsEllipseItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
-  - Qt's 'QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()': gives
-    'QGraphicsEllipseItemPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()
-    const': gives 'QGraphicsEllipseItemPrivate', which has no cute class yet.
+    const': takes in Python what 'QGraphicsEllipseItemPrivate
+    *QGraphicsEllipseItem::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -279,6 +273,32 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
       ritual = 'ritual_own_ZNK20QGraphicsEllipseItem4typeEv'
     return self.uglySide.call(ritual)
 
+  @overload(QGraphicsItem.Extension)
+  def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsEllipseItem::supportsExtension(Extension
+    extension) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsellipseitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsEllipseItem::supportsExtension(Extension extension)
+    #      const
+    ritual = (
+        'ritual_ZNK20QGraphicsEllipseItem17supportsExtensionEN13QGraphicsIt'
+        'em9ExtensionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QGraphicsEllipseItem17supportsExtensionEN13QGrap'
+          'hicsItem9ExtensionE')
+    return self.uglySide.call(ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -399,6 +419,40 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     self.uglySide.call(
         'ritual_ZN20QGraphicsEllipseItem12setSpanAngleEi', angle,
     )
+
+  @overload(QGraphicsItem.Extension, QVariant)
+  def setExtension(
+      self,
+      extension: QGraphicsItem.Extension,
+      variant: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsEllipseItem::setExtension(Extension extension,
+    const QVariant &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsellipseitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsEllipseItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    ritual = (
+        'ritual_ZN20QGraphicsEllipseItem12setExtensionEN13QGraphicsItem9Ext'
+        'ensionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QGraphicsEllipseItem12setExtensionEN13QGraphicsIt'
+          'em9ExtensionERK8QVariant')
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,3 +643,19 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsellipseitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsEllipseItemPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()
+    return self.uglySide.call('ritual_ZN20QGraphicsEllipseItem6d_funcEv')

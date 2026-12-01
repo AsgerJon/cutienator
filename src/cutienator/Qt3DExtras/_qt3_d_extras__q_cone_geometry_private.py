@@ -25,7 +25,9 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from ..QtCore import QByteArray
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +47,9 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
   -----------
 
   Every function of Qt's Qt3DExtras::QConeGeometryPrivate that has a ritual
-  and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  and that Python can call so far, 4 names in all: 'init', 'q_func',
+  'generateVertexData', 'generateIndexData'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
   Qt3DExtras::QConeGeometryPrivate that Python can read are attributes, 14 in
   all: 'm_hasTopEndcap', 'm_hasBottomEndcap', 'm_rings', 'm_slices',
   'm_topRadius', 'm_bottomRadius', 'm_length', 'm_positionAttribute',
@@ -61,13 +64,6 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
     const': takes in Python what 'QConeGeometry
     *Qt3DExtras::QConeGeometryPrivate::q_func()' takes.
 
-  What has no ritual
-  ------------------
-
-  3 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'Qt3DExtras.
-
   What to expect
   --------------
 
@@ -79,9 +75,6 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DExtras::QConeGeometryPrivate.
-  - Each name of Qt's Qt3DExtras::QConeGeometryPrivate that has no cute
-    function yet, 'generateIndexData', 'generateVertexData', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,6 +294,49 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
         'ritual_get_10Qt3DExtras20QConeGeometryPrivate13m_indexBuffer',
     )
     return Qt3DCore.QBuffer._cuteAt(address)
+
+  def generateVertexData(self) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    Qt3DExtras::QConeGeometryPrivate::generateVertexData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qconegeometryprivate.html
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray Qt3DExtras::QConeGeometryPrivate::generateVertexData()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras20QConeGeometryPrivate18generateVertexDataEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  def generateIndexData(self) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    Qt3DExtras::QConeGeometryPrivate::generateIndexData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qconegeometryprivate.html
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray Qt3DExtras::QConeGeometryPrivate::generateIndexData() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras20QConeGeometryPrivate17generateIndexDataEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,6 +611,16 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def init(self) -> None:
+    """
+    Calls Qt's 'void Qt3DExtras::QConeGeometryPrivate::init()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qconegeometryprivate.html#init
+    """
+    #  void Qt3DExtras::QConeGeometryPrivate::init()
+    self.uglySide.call('ritual_ZN10Qt3DExtras20QConeGeometryPrivate4initEv')
+
   def q_func(self) -> Optional[Qt3DExtras.QConeGeometry]:
     """
     Calls Qt's 'QConeGeometry *Qt3DExtras::QConeGeometryPrivate::q_func()'.
@@ -594,35 +640,3 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
         'ritual_ZN10Qt3DExtras20QConeGeometryPrivate6q_funcEv',
     )
     return Qt3DExtras.QConeGeometry._cuteAt(address)
-
-  @staticmethod
-  def generateIndexData(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray Qt3DExtras::QConeGeometryPrivate::generateIndexData()
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'faceCount'.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QConeGeometryPrivate.generateIndexData' has no cute "
-        "function yet. Qt's 'QByteArray "
-        "Qt3DExtras::QConeGeometryPrivate::generateIndexData() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'faceCount'.")
-
-  @staticmethod
-  def generateVertexData(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray Qt3DExtras::QConeGeometryPrivate::generateVertexData()
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'vertexCount'.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QConeGeometryPrivate.generateVertexData' has no cute "
-        "function yet. Qt's 'QByteArray "
-        "Qt3DExtras::QConeGeometryPrivate::generateVertexData() const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'vertexCount'.")

@@ -160,6 +160,12 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBoxPlotSeriesPrivate'
+  #  The signals Qt declares in QBoxPlotSeriesPrivate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'updated', 'clicked', 'pressed', 'released', 'doubleClicked',
+      'updatedBoxes', 'updatedLayout', 'restructuredBoxes',
+  )
 
   #  What C++ makes a QBoxPlotSeriesPrivate of, unasked, where a
   #  QBoxPlotSeriesPrivate is taken: the one argument of each constructor Qt

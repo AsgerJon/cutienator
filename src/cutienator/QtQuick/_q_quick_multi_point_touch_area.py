@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject
 from . import QQuickItem
@@ -59,23 +60,24 @@ class QQuickMultiPointTouchArea(QQuickItem):
   -----------
 
   Every function of Qt's QQuickMultiPointTouchArea that has a ritual and that
-  Python can call so far, 33 names in all: 'metaObject', 'tr',
+  Python can call so far, 37 names in all: 'metaObject', 'tr',
   'minimumTouchPoints', 'setMinimumTouchPoints', 'maximumTouchPoints',
-  'setMaximumTouchPoints', 'mouseEnabled', 'setMouseEnabled', 'pressed',
+  'setMaximumTouchPoints', 'mouseEnabled', 'setMouseEnabled',
+  'touchPoint_append', 'touchPoint_count', 'touchPoint_at', 'pressed',
   'updated', 'released', 'canceled', 'gestureStarted', 'touchUpdated',
   'minimumTouchPointsChanged', 'maximumTouchPointsChanged',
   'mouseEnabledChanged', 'touchEvent', 'childMouseEventFilter',
   'mousePressEvent', 'mouseReleaseEvent', 'mouseMoveEvent',
   'mouseUngrabEvent', 'touchUngrabEvent', 'addTouchPrototype',
-  'addTouchPoint', 'clearTouchLists', 'updateTouchPoint', 'sendMouseEvent',
-  'shouldFilter', 'grabGesture', 'updatePaintNode', 'ungrab'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickMultiPointTouchArea that Python can read are attributes, 13 in all:
-  '_touchPrototypes', '_touchPoints', '_releasedTouchPoints',
-  '_pressedTouchPoints', '_movedTouchPoints', '_minimumTouchPoints',
-  '_maximumTouchPoints', '_lastFilterableTouchPointIds',
-  '_mouseQpaTouchPoint', '_touchMouseDevice', '_mousePos', '_stealMouse',
-  '_mouseEnabled'; see the section 'NAMESPACE'.
+  'addTouchPoint', 'clearTouchLists', 'updateTouchPoint', 'updateTouchData',
+  'sendMouseEvent', 'shouldFilter', 'grabGesture', 'updatePaintNode',
+  'ungrab'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickMultiPointTouchArea that Python can read are
+  attributes, 13 in all: '_touchPrototypes', '_touchPoints',
+  '_releasedTouchPoints', '_pressedTouchPoints', '_movedTouchPoints',
+  '_minimumTouchPoints', '_maximumTouchPoints',
+  '_lastFilterableTouchPointIds', '_mouseQpaTouchPoint', '_touchMouseDevice',
+  '_mousePos', '_stealMouse', '_mouseEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,19 +91,6 @@ class QQuickMultiPointTouchArea(QQuickItem):
   - Qt's 'QQmlListProperty<QQuickTouchPoint>
     QQuickMultiPointTouchArea::touchPoints()': gives a type Python has no way
     to take yet.
-  - Qt's 'void QQuickMultiPointTouchArea::touchPoint_append(
-    QQmlListProperty<QQuickTouchPoint> *list, QQuickTouchPoint *touch)':
-    names 'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.
-  - Qt's 'qsizetype QQuickMultiPointTouchArea::touchPoint_count(
-    QQmlListProperty<QQuickTouchPoint> *list)': names
-    'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.
-  - Qt's 'QQuickTouchPoint *QQuickMultiPointTouchArea::touchPoint_at(
-    QQmlListProperty<QQuickTouchPoint> *list, qsizetype index)': names
-    'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.
-  - Qt's 'void QQuickMultiPointTouchArea::updateTouchData(QEvent *a0,
-    RemapEventPoints remap)': names the enum
-    'QQuickMultiPointTouchArea::RemapEventPoints', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -123,10 +112,23 @@ class QQuickMultiPointTouchArea(QQuickItem):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickMultiPointTouchArea that has no cute function
-    yet, 'touchPoint_append', 'touchPoint_at', 'touchPoint_count',
-    'touchPoints', 'updateTouchData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'touchPoints', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickMultiPointTouchArea, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class RemapEventPoints(CuteNum, scoped=True):
+    """
+    The enum 'QQuickMultiPointTouchArea::RemapEventPoints' of Qt, with the 2
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    No = Kee[int](0)
+    ToLocal = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +178,111 @@ class QQuickMultiPointTouchArea(QQuickItem):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuickTouchPoint)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickTouchPoint)
+  @overload(NoneType, NoneType)
+  def touchPoint_append(
+      list: Optional[int],
+      touch: Optional[QQuickTouchPoint],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickMultiPointTouchArea::touchPoint_append(
+    QQmlListProperty<QQuickTouchPoint> *list, QQuickTouchPoint *touch)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointtoucharea.html#touchPoint_append
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTouchPoint>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    touch : Optional[QQuickTouchPoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickMultiPointTouchArea::touchPoint_append(
+    #      QQmlListProperty<QQuickTouchPoint> *list, QQuickTouchPoint *touch)
+    Rituals.call(
+        'ritual_ZN25QQuickMultiPointTouchArea17touchPoint_appendEP16QQmlLis'
+        'tPropertyI16QQuickTouchPointEPS1_',
+        list, CuteMixin._addressOf(touch),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def touchPoint_count(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuickMultiPointTouchArea::touchPoint_count(
+    QQmlListProperty<QQuickTouchPoint> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointtoucharea.html#touchPoint_count
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTouchPoint>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickMultiPointTouchArea::touchPoint_count(
+    #      QQmlListProperty<QQuickTouchPoint> *list)
+    return Rituals.call(
+        'ritual_ZN25QQuickMultiPointTouchArea16touchPoint_countEP16QQmlList'
+        'PropertyI16QQuickTouchPointE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def touchPoint_at(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuickTouchPoint]:
+    """
+    Calls Qt's 'QQuickTouchPoint *QQuickMultiPointTouchArea::touchPoint_at(
+    QQmlListProperty<QQuickTouchPoint> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointtoucharea.html#touchPoint_at
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuickTouchPoint>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickTouchPoint]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickTouchPoint *QQuickMultiPointTouchArea::touchPoint_at(
+    #      QQmlListProperty<QQuickTouchPoint> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN25QQuickMultiPointTouchArea13touchPoint_atEP16QQmlListPro'
+        'pertyI16QQuickTouchPointEx',
+        list, index,
+    )
+    from . import QQuickTouchPoint
+    return QQuickTouchPoint._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +290,13 @@ class QQuickMultiPointTouchArea(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMultiPointTouchArea'
+  #  The signals Qt declares in QQuickMultiPointTouchArea, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'pressed', 'updated', 'released', 'canceled', 'gestureStarted',
+      'touchUpdated', 'minimumTouchPointsChanged',
+      'maximumTouchPointsChanged', 'mouseEnabledChanged',
+  )
 
   #  What C++ makes a QQuickMultiPointTouchArea of, unasked, where a
   #  QQuickMultiPointTouchArea is taken: the one argument of each constructor
@@ -1317,6 +1431,41 @@ class QQuickMultiPointTouchArea(QQuickItem):
         self._addressOf(dtp), self._addressOf(e),
     )
 
+  @overload(QEvent)
+  @overload(NoneType)
+  @overload(QEvent, RemapEventPoints)
+  @overload(NoneType, RemapEventPoints)
+  def updateTouchData(
+      self,
+      event: Optional[QEvent],
+      remap: RemapEventPoints = RemapEventPoints.No,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickMultiPointTouchArea::updateTouchData(QEvent *a0,
+    RemapEventPoints remap)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointtoucharea.html#updateTouchData
+
+    Parameters
+    ----------
+
+    event : Optional[QEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    remap : RemapEventPoints
+      Passed on as its number. May be left out, as in Qt: it is then
+      RemapEventPoints.No.
+    """
+    #  void QQuickMultiPointTouchArea::updateTouchData(QEvent *a0,
+    #      RemapEventPoints remap)
+    self.uglySide.call(
+        'ritual_ZN25QQuickMultiPointTouchArea15updateTouchDataEP6QEventNS_1'
+        '6RemapEventPointsE',
+        self._addressOf(event), remap.value,
+    )
+
   @overload(QMouseEvent)
   @overload(NoneType)
   def sendMouseEvent(self, event: Optional[QMouseEvent]) -> bool:
@@ -1457,48 +1606,6 @@ class QQuickMultiPointTouchArea(QQuickItem):
     )
 
   @staticmethod
-  def touchPoint_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickMultiPointTouchArea::touchPoint_append(
-    QQmlListProperty<QQuickTouchPoint> *list, QQuickTouchPoint *touch)':
-    names 'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointTouchArea.touchPoint_append' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickMultiPointTouchArea::touchPoint_append(QQmlListProperty<QQuic"
-        "kTouchPoint> *list, QQuickTouchPoint *touch)': names "
-        "'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.")
-
-  @staticmethod
-  def touchPoint_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickTouchPoint *QQuickMultiPointTouchArea::touchPoint_at(
-    QQmlListProperty<QQuickTouchPoint> *list, qsizetype index)': names
-    'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointTouchArea.touchPoint_at' has no cute function "
-        "yet. Qt's 'QQuickTouchPoint "
-        "*QQuickMultiPointTouchArea::touchPoint_at(QQmlListProperty<QQuickTo"
-        "uchPoint> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.")
-
-  @staticmethod
-  def touchPoint_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickMultiPointTouchArea::touchPoint_count(
-    QQmlListProperty<QQuickTouchPoint> *list)': names
-    'QQmlListProperty<QQuickTouchPoint>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointTouchArea.touchPoint_count' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuickMultiPointTouchArea::touchPoint_count(QQmlListProperty<QQuick"
-        "TouchPoint> *list)': names 'QQmlListProperty<QQuickTouchPoint>', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def touchPoints(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QQuickTouchPoint>
@@ -1510,18 +1617,3 @@ class QQuickMultiPointTouchArea(QQuickItem):
         "Qt's 'QQmlListProperty<QQuickTouchPoint> "
         "QQuickMultiPointTouchArea::touchPoints()': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def updateTouchData(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickMultiPointTouchArea::updateTouchData(QEvent *a0,
-    RemapEventPoints remap)': names the enum
-    'QQuickMultiPointTouchArea::RemapEventPoints', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointTouchArea.updateTouchData' has no cute function "
-        "yet. Qt's 'void QQuickMultiPointTouchArea::updateTouchData(QEvent "
-        "*a0, RemapEventPoints remap)': names the enum "
-        "'QQuickMultiPointTouchArea::RemapEventPoints', whose class cannot "
-        "be named here.")

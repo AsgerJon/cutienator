@@ -10,8 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QObject, QStringList
 
@@ -43,10 +44,10 @@ class QQmlPropertyMap(QObject):
   -----------
 
   Every function of Qt's QQmlPropertyMap that has a ritual and that Python
-  can call so far, 15 names in all: 'metaObject', 'tr', 'create', 'value',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'create', 'value',
   'insert', 'clear', 'freeze', 'keys', 'count', 'size', 'isEmpty',
-  'contains', '__getitem__', 'valueChanged', 'updateValue'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'contains', '__getitem__', 'valueChanged', 'updateValue', 'd_func'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +63,9 @@ class QQmlPropertyMap(QObject):
   - Qt's 'QVariant QQmlPropertyMap::operator[](const QString &key) const':
     takes in Python what 'QVariant &QQmlPropertyMap::operator[](const QString
     &key)' takes.
-  - Qt's 'QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()': gives
-    'QQmlPropertyMapPrivate', which has no cute class yet.
   - Qt's 'const QQmlPropertyMapPrivate *QQmlPropertyMap::d_func() const':
-    gives 'QQmlPropertyMapPrivate', which has no cute class yet.
+    takes in Python what 'QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -87,6 +87,18 @@ class QQmlPropertyMap(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QQmlPropertyMap, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlPropertyMap::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +185,9 @@ class QQmlPropertyMap(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlPropertyMap'
+  #  The signals Qt declares in QQmlPropertyMap, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('valueChanged',)
 
   #  A C++ QQmlPropertyMap Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -564,3 +579,19 @@ class QQmlPropertyMap(QObject):
     address = self.uglySide.call(ritual, key, self._valueOf(input))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertymap.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlPropertyMapPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()
+    return self.uglySide.call('ritual_ZN15QQmlPropertyMap6d_funcEv')

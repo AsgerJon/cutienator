@@ -166,20 +166,21 @@ typedef void (*CuteQQmlJSTypePropagatorCall129)(const void *, int, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall130)(const void *, int, int, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall131)(const void *, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall132)(const void *, int, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall133)(const void *, int, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall134)(const void *, const QString *, bool, int *);
+typedef int (*CuteQQmlJSTypePropagatorCall133)(const void *, int, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall134)(const void *, int, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall135)(const void *, const QString *, bool, int *);
-typedef bool (*CuteQQmlJSTypePropagatorCall136)(const void *, const QString *, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall137)(const void *, const QString *, int *);
-typedef bool (*CuteQQmlJSTypePropagatorCall138)(const void *, const QQmlJSRegisterContent *, const QString *, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall139)(const void *, int, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall136)(const void *, const QString *, bool, int *);
+typedef bool (*CuteQQmlJSTypePropagatorCall137)(const void *, const QString *, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall138)(const void *, const QString *, int *);
+typedef bool (*CuteQQmlJSTypePropagatorCall139)(const void *, const QQmlJSRegisterContent *, const QString *, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall140)(const void *, int, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall141)(const void *, const QString *, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall142)(const void *, const QString *, int, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall141)(const void *, int, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall142)(const void *, const QString *, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall143)(const void *, const QString *, int, int *);
 class CuteQQmlJSTypePropagator : public QQmlJSTypePropagator {
 public:
   using QQmlJSTypePropagator::QQmlJSTypePropagator;
-  void *taken[143] = {};
+  void *taken[144] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler12generate_RetEv")) {
@@ -714,44 +715,48 @@ public:
       taken[132] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE")) {
+    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler16startInstructionENS0_5Instr4TypeE")) {
       taken[133] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QQmlJSTypePropagator23handleUnqualifiedAccessERK7QStringb")) {
+    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE")) {
       taken[134] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QQmlJSTypePropagator43handleUnqualifiedAccessAndContextPropertiesERK7QStringb")) {
+    if (!std::strcmp(key, "_ZNK20QQmlJSTypePropagator23handleUnqualifiedAccessERK7QStringb")) {
       taken[135] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator27handleImportNamespaceLookupERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QQmlJSTypePropagator43handleUnqualifiedAccessAndContextPropertiesERK7QStringb")) {
       taken[136] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator17handleLookupErrorERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator27handleImportNamespaceLookupERK7QString")) {
       taken[137] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator20checkForEnumProblemsE21QQmlJSRegisterContentRK7QString")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator17handleLookupErrorERK7QString")) {
       taken[138] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator21warnAboutTypeCoercionEi")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator20checkForEnumProblemsE21QQmlJSRegisterContentRK7QString")) {
       taken[139] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator24generate_StoreNameCommonEi")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator21warnAboutTypeCoercionEi")) {
       taken[140] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator34propagateTranslationMethod_SAcheckERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator24generate_StoreNameCommonEi")) {
       taken[141] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator23propagatePropertyLookupERK7QStringi")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator34propagateTranslationMethod_SAcheckERK7QString")) {
       taken[142] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator23propagatePropertyLookupERK7QStringi")) {
+      taken[143] = call;
       return true;
     }
     return false;
@@ -2283,12 +2288,25 @@ public:
     QQmlJSTypePropagator::generate_GetTemplateObject(index);
   }
 
-  //  void QQmlJSTypePropagator::endInstruction(QV4::Moth::Instr::Type
+  //  Verdict QQmlJSTypePropagator::startInstruction(QV4::Moth::Instr::Type
   //      instr)
-  void endInstruction(QV4::Moth::Instr::Type instr) override {
+  QV4::Moth::ByteCodeHandler::Verdict startInstruction(
+      QV4::Moth::Instr::Type instr) override {
     if (taken[133]) {
       int handled = 0;
       CuteQQmlJSTypePropagatorCall133 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall133>(taken[133]);
+      int given = call(this, static_cast<int>(instr), &handled);
+      if (handled) return static_cast<QV4::Moth::ByteCodeHandler::Verdict>(given);
+    }
+    return QQmlJSTypePropagator::startInstruction(instr);
+  }
+
+  //  void QQmlJSTypePropagator::endInstruction(QV4::Moth::Instr::Type
+  //      instr)
+  void endInstruction(QV4::Moth::Instr::Type instr) override {
+    if (taken[134]) {
+      int handled = 0;
+      CuteQQmlJSTypePropagatorCall134 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall134>(taken[134]);
       call(this, static_cast<int>(instr), &handled);
       if (handled) return;
     }
@@ -2300,9 +2318,9 @@ public:
   void handleUnqualifiedAccess(
       const QString &name,
       bool isMethod) const override {
-    if (taken[134]) {
+    if (taken[135]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall134 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall134>(taken[134]);
+      CuteQQmlJSTypePropagatorCall135 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall135>(taken[135]);
       call(this, &name, isMethod, &handled);
       if (handled) return;
     }
@@ -2314,9 +2332,9 @@ public:
   void handleUnqualifiedAccessAndContextProperties(
       const QString &name,
       bool isMethod) const override {
-    if (taken[135]) {
+    if (taken[136]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall135 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall135>(taken[135]);
+      CuteQQmlJSTypePropagatorCall136 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall136>(taken[136]);
       call(this, &name, isMethod, &handled);
       if (handled) return;
     }
@@ -2326,9 +2344,9 @@ public:
   //  bool QQmlJSTypePropagator::handleImportNamespaceLookup(const QString
   //      &propertyName)
   bool handleImportNamespaceLookup(const QString &propertyName) override {
-    if (taken[136]) {
+    if (taken[137]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall136 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall136>(taken[136]);
+      CuteQQmlJSTypePropagatorCall137 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall137>(taken[137]);
       bool given = call(this, &propertyName, &handled);
       if (handled) return given;
     }
@@ -2338,9 +2356,9 @@ public:
   //  void QQmlJSTypePropagator::handleLookupError(const QString
   //      &propertyName)
   void handleLookupError(const QString &propertyName) override {
-    if (taken[137]) {
+    if (taken[138]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall137 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall137>(taken[137]);
+      CuteQQmlJSTypePropagatorCall138 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall138>(taken[138]);
       call(this, &propertyName, &handled);
       if (handled) return;
     }
@@ -2352,9 +2370,9 @@ public:
   bool checkForEnumProblems(
       QQmlJSRegisterContent base,
       const QString &propertyName) override {
-    if (taken[138]) {
+    if (taken[139]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall138 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall138>(taken[138]);
+      CuteQQmlJSTypePropagatorCall139 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall139>(taken[139]);
       bool given = call(this, &base, &propertyName, &handled);
       if (handled) return given;
     }
@@ -2363,9 +2381,9 @@ public:
 
   //  void QQmlJSTypePropagator::warnAboutTypeCoercion(int lhs)
   void warnAboutTypeCoercion(int lhs) override {
-    if (taken[139]) {
+    if (taken[140]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall139 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall139>(taken[139]);
+      CuteQQmlJSTypePropagatorCall140 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall140>(taken[140]);
       call(this, lhs, &handled);
       if (handled) return;
     }
@@ -2374,9 +2392,9 @@ public:
 
   //  void QQmlJSTypePropagator::generate_StoreNameCommon(int nameIndex)
   void generate_StoreNameCommon(int nameIndex) override {
-    if (taken[140]) {
+    if (taken[141]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall140 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall140>(taken[140]);
+      CuteQQmlJSTypePropagatorCall141 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall141>(taken[141]);
       call(this, nameIndex, &handled);
       if (handled) return;
     }
@@ -2387,9 +2405,9 @@ public:
   //      QString &methodName)
   void propagateTranslationMethod_SAcheck(
       const QString &methodName) override {
-    if (taken[141]) {
+    if (taken[142]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall141 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall141>(taken[141]);
+      CuteQQmlJSTypePropagatorCall142 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall142>(taken[142]);
       call(this, &methodName, &handled);
       if (handled) return;
     }
@@ -2401,9 +2419,9 @@ public:
   void propagatePropertyLookup(
       const QString &name,
       int lookupIndex) override {
-    if (taken[142]) {
+    if (taken[143]) {
       int handled = 0;
-      CuteQQmlJSTypePropagatorCall142 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall142>(taken[142]);
+      CuteQQmlJSTypePropagatorCall143 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall143>(taken[143]);
       call(this, &name, lookupIndex, &handled);
       if (handled) return;
     }
@@ -5282,4 +5300,16 @@ void ritual_set_20QQmlJSTypePropagator12m_returnType(
     QQmlJSTypePropagator *self,
     const QQmlJSRegisterContent *value) {
   self->m_returnType = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+//  Verdict QQmlJSTypePropagator::startInstruction(QV4::Moth::Instr::Type
+//      instr)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::ByteCodeHandler::Verdict ritual_own_ZN20QQmlJSTypePropagator16startInstructionEN3QV44Moth5Instr4TypeE(
+    QQmlJSTypePropagator *self,
+    QV4::Moth::Instr::Type instr) {
+  return self->QQmlJSTypePropagator::startInstruction(instr);
 }

@@ -12,6 +12,7 @@ QSslSocketPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -100,9 +101,6 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   - Qt's 'std::shared_ptr<QSslContext>
     QSslSocketPrivate::sslContext(QSslSocket *socket)': gives a type Python
     has no way to take yet.
-  - Qt's 'qint64 QSslSocketPrivate::peek(char *data, qint64 maxSize)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
 
   What has no ritual
   ------------------
@@ -1619,6 +1617,33 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     address = self.uglySide.call(ritual, maxSize)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(object, int)
+  def peek(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QSslSocketPrivate::peek(char *data, qint64 maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslsocketprivate.html#peek
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QSslSocketPrivate::peek(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN17QSslSocketPrivate4peekEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QSslSocketPrivate4peekEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   def flush(self) -> bool:
     """

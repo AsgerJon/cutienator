@@ -25,7 +25,9 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from ..QtCore import QByteArray
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +47,9 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
   -----------
 
   Every function of Qt's Qt3DExtras::QCuboidGeometryPrivate that has a ritual
-  and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  and that Python can call so far, 4 names in all: 'init', 'q_func',
+  'generateVertexData', 'generateIndexData'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
   Qt3DExtras::QCuboidGeometryPrivate that Python can read are attributes, 13
   in all: 'm_xExtent', 'm_yExtent', 'm_zExtent', 'm_yzFaceResolution',
   'm_xzFaceResolution', 'm_xyFaceResolution', 'm_positionAttribute',
@@ -61,13 +64,6 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
     const': takes in Python what 'QCuboidGeometry
     *Qt3DExtras::QCuboidGeometryPrivate::q_func()' takes.
 
-  What has no ritual
-  ------------------
-
-  3 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'Qt3DExtras.
-
   What to expect
   --------------
 
@@ -79,9 +75,6 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DExtras::QCuboidGeometryPrivate.
-  - Each name of Qt's Qt3DExtras::QCuboidGeometryPrivate that has no cute
-    function yet, 'generateIndexData', 'generateVertexData', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,6 +307,52 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
         'ritual_get_10Qt3DExtras22QCuboidGeometryPrivate13m_indexBuffer',
     )
     return Qt3DCore.QBuffer._cuteAt(address)
+
+  def generateVertexData(self) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    Qt3DExtras::QCuboidGeometryPrivate::generateVertexData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometryprivate.html
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray Qt3DExtras::QCuboidGeometryPrivate::generateVertexData()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras22QCuboidGeometryPrivate18generateVertexData'
+        'Ev',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  def generateIndexData(self) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    Qt3DExtras::QCuboidGeometryPrivate::generateIndexData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometryprivate.html
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray Qt3DExtras::QCuboidGeometryPrivate::generateIndexData()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras22QCuboidGeometryPrivate17generateIndexDataE'
+        'v',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,6 +625,18 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def init(self) -> None:
+    """
+    Calls Qt's 'void Qt3DExtras::QCuboidGeometryPrivate::init()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometryprivate.html#init
+    """
+    #  void Qt3DExtras::QCuboidGeometryPrivate::init()
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras22QCuboidGeometryPrivate4initEv',
+    )
+
   def q_func(self) -> Optional[Qt3DExtras.QCuboidGeometry]:
     """
     Calls Qt's 'QCuboidGeometry
@@ -606,35 +657,3 @@ class QCuboidGeometryPrivate(Qt3DCore.QGeometryPrivate):
         'ritual_ZN10Qt3DExtras22QCuboidGeometryPrivate6q_funcEv',
     )
     return Qt3DExtras.QCuboidGeometry._cuteAt(address)
-
-  @staticmethod
-  def generateIndexData(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray Qt3DExtras::QCuboidGeometryPrivate::generateIndexData()
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'createCuboidIndexData'; did you mean 'createPlaneIndexData'?.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QCuboidGeometryPrivate.generateIndexData' has no cute "
-        "function yet. Qt's 'QByteArray "
-        "Qt3DExtras::QCuboidGeometryPrivate::generateIndexData() const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'createCuboidIndexData'; did you mean 'createPlaneIndexData'?.")
-
-  @staticmethod
-  def generateVertexData(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray Qt3DExtras::QCuboidGeometryPrivate::generateVertexData()
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'createCuboidVertexData'; did you mean 'createPlaneVertexData'?.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QCuboidGeometryPrivate.generateVertexData' has no cute "
-        "function yet. Qt's 'QByteArray "
-        "Qt3DExtras::QCuboidGeometryPrivate::generateVertexData() const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'createCuboidVertexData'; did you mean 'createPlaneVertexData'?.")

@@ -60,8 +60,8 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char *QSSGParticleBuffer::pointer()': gives 'char', which has no
-    cute class yet.
+  - Qt's 'char *QSSGParticleBuffer::pointer()': takes in Python what 'const
+    char *QSSGParticleBuffer::pointer() const' takes.
   - Qt's 'QSSGParticleBuffer::~QSSGParticleBuffer()': the destructor: Python
     removes its C++ QSSGParticleBuffer by it, and has no other use for it.
 

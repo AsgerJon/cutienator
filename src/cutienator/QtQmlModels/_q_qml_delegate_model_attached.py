@@ -99,6 +99,9 @@ class QQmlDelegateModelAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDelegateModelAttached'
+  #  The signals Qt declares in QQmlDelegateModelAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('groupsChanged', 'unresolvedChanged')
 
   #  A C++ QQmlDelegateModelAttached Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

@@ -40,10 +40,10 @@ class RegisterSingletonType(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQmlPrivate::RegisterSingletonType yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::RegisterSingletonType that Python can read are attributes, 8
+  QQmlPrivate::RegisterSingletonType that Python can read are attributes, 9
   in all: 'structVersion', 'uri', 'version', 'typeName',
-  'instanceMetaObject', 'typeId', 'extensionMetaObject', 'revision'; see the
-  section 'NAMESPACE'.
+  'instanceMetaObject', 'typeId', 'extensionObjectCreate',
+  'extensionMetaObject', 'revision'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +51,9 @@ class RegisterSingletonType(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::RegisterSingletonType::~RegisterSingletonType()': the
     destructor: Python removes its C++ QQmlPrivate::RegisterSingletonType by
     it, and has no other use for it.
-  - Qt's 'reads the data member QObject *(*)(QObject *)
-    QQmlPrivate::RegisterSingletonType::extensionObjectCreate': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member QObject *(*)(QObject *)
+    QQmlPrivate::RegisterSingletonType::extensionObjectCreate': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -103,6 +103,7 @@ class RegisterSingletonType(CuteMixin, metaclass=MetaCute):
   typeName = Field()
   instanceMetaObject = Field()
   typeId = Field()
+  extensionObjectCreate = Field()
   extensionMetaObject = Field()
   revision = Field()
 
@@ -198,6 +199,19 @@ class RegisterSingletonType(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QMetaType
     return QMetaType._cuteInside(address, self)
+
+  @extensionObjectCreate.GET
+  def _getExtensionObjectCreate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QObject *(*)(QObject *)
+    QQmlPrivate::RegisterSingletonType::extensionObjectCreate'.
+    """
+    #  reads the data member QObject *(*)(QObject *)
+    #      QQmlPrivate::RegisterSingletonType::extensionObjectCreate
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate21RegisterSingletonType21extensionObjectCr'
+        'eate',
+    )
 
   @extensionMetaObject.GET
   def _getExtensionMetaObject(self) -> Optional[QMetaObject]:

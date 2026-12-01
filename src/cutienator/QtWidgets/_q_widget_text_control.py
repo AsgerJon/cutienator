@@ -188,6 +188,16 @@ class QWidgetTextControl(QInputControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidgetTextControl'
+  #  The signals Qt declares in QWidgetTextControl, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'undoAvailable', 'redoAvailable',
+      'currentCharFormatChanged', 'copyAvailable', 'selectionChanged',
+      'cursorPositionChanged', 'updateRequest', 'documentSizeChanged',
+      'blockCountChanged', 'visibilityRequest', 'microFocusChanged',
+      'linkActivated', 'linkHovered', 'blockMarkerHovered',
+      'modificationChanged',
+  )
 
   #  A C++ QWidgetTextControl Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

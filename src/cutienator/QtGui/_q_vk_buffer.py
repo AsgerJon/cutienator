@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QRhiBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QVkBuffer(QRhiBuffer):
@@ -39,7 +39,8 @@ class QVkBuffer(QRhiBuffer):
   -----------
 
   Every function of Qt's QVkBuffer that has a ritual and that Python can call
-  so far, 4 names in all: 'destroy', 'create', 'nativeBuffer',
+  so far, 5 names in all: 'destroy', 'create', 'nativeBuffer',
+  'beginFullDynamicBufferUpdateForCurrentFrame',
   'endFullDynamicBufferUpdateForCurrentFrame'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
   members of Qt's QVkBuffer that Python can read are attributes, 2 in all:
@@ -50,8 +51,6 @@ class QVkBuffer(QRhiBuffer):
 
   - Qt's 'QVkBuffer::~QVkBuffer()': the destructor: Python never removes a
     C++ QVkBuffer.
-  - Qt's 'char *QVkBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
-    gives 'char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -654,6 +653,26 @@ class QVkBuffer(QRhiBuffer):
     #  QRhiBuffer::NativeBuffer QVkBuffer::nativeBuffer()
     address = self.uglySide.call('ritual_ZN9QVkBuffer12nativeBufferEv')
     return QRhiBuffer.NativeBuffer._cuteOwning(address)
+
+  def beginFullDynamicBufferUpdateForCurrentFrame(self) -> Optional[int]:
+    """
+    Calls Qt's 'char
+    *QVkBuffer::beginFullDynamicBufferUpdateForCurrentFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvkbuffer.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QVkBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
+    return self.uglySide.call(
+        'ritual_ZN9QVkBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv',
+    )
 
   def endFullDynamicBufferUpdateForCurrentFrame(self) -> None:
     """

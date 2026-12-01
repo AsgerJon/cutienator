@@ -142,6 +142,9 @@ class DateTimeAxisLabel(EditableAxisLabel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DateTimeAxisLabel'
+  #  The signals Qt declares in DateTimeAxisLabel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('dateTimeChanged',)
 
   #  What C++ makes a DateTimeAxisLabel of, unasked, where a
   #  DateTimeAxisLabel is taken: the one argument of each constructor Qt does

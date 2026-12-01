@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qv4executablecompilationunit_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1EPKS0_PNS_6StringE": [
+      "address", "address", "address"
+    ],
+    "ritual_get_3QV425ExecutableCompilationUnit15ResolveSetEntry6module": [
+      "address", "address"
+    ],
+    "ritual_set_3QV425ExecutableCompilationUnit15ResolveSetEntry6module": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV425ExecutableCompilationUnit15ResolveSetEntry10exportName": [
+      "address", "address"
+    ],
+    "ritual_set_3QV425ExecutableCompilationUnit15ResolveSetEntry10exportName": [
+      "nothing", "address", "address"
+    ]
+  }
+}

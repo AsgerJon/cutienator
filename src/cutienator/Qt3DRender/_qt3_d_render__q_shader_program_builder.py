@@ -158,6 +158,18 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QShaderProgramBuilder'
+  #  The signals Qt declares in Qt3DRender::QShaderProgramBuilder, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'shaderProgramChanged', 'enabledLayersChanged',
+      'vertexShaderGraphChanged', 'tessellationControlShaderGraphChanged',
+      'tessellationEvaluationShaderGraphChanged',
+      'geometryShaderGraphChanged', 'fragmentShaderGraphChanged',
+      'computeShaderGraphChanged', 'vertexShaderCodeChanged',
+      'tessellationControlShaderCodeChanged',
+      'tessellationEvaluationShaderCodeChanged', 'geometryShaderCodeChanged',
+      'fragmentShaderCodeChanged', 'computeShaderCodeChanged',
+  )
 
   #  A C++ Qt3DRender::QShaderProgramBuilder Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one

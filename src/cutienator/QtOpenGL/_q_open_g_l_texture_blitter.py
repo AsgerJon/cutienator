@@ -16,7 +16,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QRect, QRectF
   from ..QtGui import QMatrix4x4
@@ -38,10 +38,10 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTextureBlitter that has a ritual and that
-  Python can call so far, 11 names in all: 'create', 'isCreated', 'destroy',
+  Python can call so far, 12 names in all: 'create', 'isCreated', 'destroy',
   'supportsExternalOESTarget', 'supportsRectangleTarget', 'bind', 'release',
-  'setRedBlueSwizzle', 'setOpacity', 'blit', 'targetTransform'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'setRedBlueSwizzle', 'setOpacity', 'blit', 'targetTransform', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,11 +54,9 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const QRectF
     &subTexture, const QSize &textureSize, Origin origin)': gives a type
     Python has no way to take yet.
-  - Qt's 'QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()':
-    gives 'QOpenGLTextureBlitterPrivate', which has no cute class yet.
   - Qt's 'const QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()
-    const': gives 'QOpenGLTextureBlitterPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QOpenGLTextureBlitterPrivate
+    *QOpenGLTextureBlitter::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -77,8 +75,8 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QOpenGLTextureBlitter.
   - Each name of Qt's QOpenGLTextureBlitter that has no cute function yet,
-    'd_func', 'sourceTransform', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'sourceTransform', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLTextureBlitter, each a class in here
@@ -356,22 +354,22 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
         texture, self._valueOf(targetTransform), sourceOrigin.value,
     )
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()':
-      gives 'QOpenGLTextureBlitterPrivate', which has no cute class yet.
-    - Qt's 'const QOpenGLTextureBlitterPrivate
-      *QOpenGLTextureBlitter::d_func() const': gives
-      'QOpenGLTextureBlitterPrivate', which has no cute class yet.
+    Calls Qt's 'QOpenGLTextureBlitterPrivate
+    *QOpenGLTextureBlitter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltextureblitter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLTextureBlitterPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QOpenGLTextureBlitter.d_func' has no cute function yet. Qt's "
-        "'QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()': "
-        "gives 'QOpenGLTextureBlitterPrivate', which has no cute class yet. "
-        "Qt's 'const QOpenGLTextureBlitterPrivate "
-        "*QOpenGLTextureBlitter::d_func() const': gives "
-        "'QOpenGLTextureBlitterPrivate', which has no cute class yet.")
+    #  QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()
+    return self.uglySide.call('ritual_ZN21QOpenGLTextureBlitter6d_funcEv')
 
   @staticmethod
   def sourceTransform(*__, **_) -> Never:

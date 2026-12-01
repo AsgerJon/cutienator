@@ -112,12 +112,18 @@ typedef const QVariant * (*CuteQAbstractGraphicsShapeItemCall30)(const void *, i
 typedef const QVariant * (*CuteQAbstractGraphicsShapeItemCall31)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQAbstractGraphicsShapeItemCall32)(const void *, const QVariant *, int *);
+typedef bool (*CuteQAbstractGraphicsShapeItemCall32)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQAbstractGraphicsShapeItemCall33)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteQAbstractGraphicsShapeItemCall34)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQAbstractGraphicsShapeItem : public QAbstractGraphicsShapeItem {
 public:
   using QAbstractGraphicsShapeItem::QAbstractGraphicsShapeItem;
-  void *taken[33] = {};
+  void *taken[35] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -313,8 +319,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[32] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -370,7 +388,7 @@ public:
       const QRectF * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QRectF();
   }
 #endif  // QT_CONFIG(graphicsview)
 
@@ -758,11 +776,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[32]) {
       int handled = 0;
       CuteQAbstractGraphicsShapeItemCall32 call = reinterpret_cast<CuteQAbstractGraphicsShapeItemCall32>(taken[32]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[33]) {
+      int handled = 0;
+      CuteQAbstractGraphicsShapeItemCall33 call = reinterpret_cast<CuteQAbstractGraphicsShapeItemCall33>(taken[33]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[34]) {
+      int handled = 0;
+      CuteQAbstractGraphicsShapeItemCall34 call = reinterpret_cast<CuteQAbstractGraphicsShapeItemCall34>(taken[34]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

@@ -12,6 +12,7 @@ QMetaEnumBuilder binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QMetaObjectBuilder, QMetaType
 else:
@@ -52,23 +53,20 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaEnumBuilder that has a ritual and that Python
-  can call so far, 17 names in all: 'index', 'name', 'enumName',
+  can call so far, 19 names in all: 'index', 'name', 'enumName',
   'setEnumName', 'metaType', 'setMetaType', 'isFlag', 'setIsFlag',
   'isScoped', 'setIsScoped', 'is64Bit', 'setIs64Bit', 'keyCount', 'key',
-  'value', 'addKey', 'removeKey'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QMetaEnumBuilder that Python can read
-  are attributes, 2 in all: '_mobj', '_index'; see the section 'NAMESPACE'.
+  'value', 'value64', 'addKey', 'removeKey', 'd_func'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QMetaEnumBuilder that Python can read are attributes, 2 in all: '_mobj',
+  '_index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::optional<quint64> QMetaEnumBuilder::value64(int index) const':
-    gives a type Python has no way to take yet.
   - Qt's 'int QMetaEnumBuilder::addKey(const QByteArray &name, quint64
     value)': takes in Python what 'int QMetaEnumBuilder::addKey(const
     QByteArray &name, int value)' takes.
-  - Qt's 'QMetaEnumBuilderPrivate *QMetaEnumBuilder::d_func() const': gives
-    'QMetaEnumBuilderPrivate', which has no cute class yet.
   - Qt's 'QMetaEnumBuilder::~QMetaEnumBuilder()': the destructor: Python
     removes its C++ QMetaEnumBuilder by it, and has no other use for it.
 
@@ -84,9 +82,6 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaEnumBuilder back gives a copy the ritual made
     for Python, in a new cute QMetaEnumBuilder.
-  - Each name of Qt's QMetaEnumBuilder that has no cute function yet,
-    'd_func', 'value64', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +275,51 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  int QMetaEnumBuilder::value(int index) const
     return self.uglySide.call('ritual_ZNK16QMetaEnumBuilder5valueEi', index)
+
+  @overload(int)
+  def value64(self, index: int) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<quint64> QMetaEnumBuilder::value64(int index)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenumbuilder.html#value64
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<quint64> QMetaEnumBuilder::value64(int index) const
+    address = self.uglySide.call(
+        'ritual_ZNK16QMetaEnumBuilder7value64Ei', index,
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMetaEnumBuilderPrivate *QMetaEnumBuilder::d_func() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenumbuilder.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMetaEnumBuilderPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QMetaEnumBuilderPrivate *QMetaEnumBuilder::d_func() const
+    return self.uglySide.call('ritual_ZNK16QMetaEnumBuilder6d_funcEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,25 +585,3 @@ class QMetaEnumBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  void QMetaEnumBuilder::removeKey(int index)
     self.uglySide.call('ritual_ZN16QMetaEnumBuilder9removeKeyEi', index)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    Qt's 'QMetaEnumBuilderPrivate *QMetaEnumBuilder::d_func() const': gives
-    'QMetaEnumBuilderPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaEnumBuilder.d_func' has no cute function yet. Qt's "
-        "'QMetaEnumBuilderPrivate *QMetaEnumBuilder::d_func() const': gives "
-        "'QMetaEnumBuilderPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def value64(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<quint64> QMetaEnumBuilder::value64(int index) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMetaEnumBuilder.value64' has no cute function yet. Qt's "
-        "'std::optional<quint64> QMetaEnumBuilder::value64(int index) "
-        "const': gives a type Python has no way to take yet.")

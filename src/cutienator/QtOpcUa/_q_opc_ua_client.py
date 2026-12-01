@@ -215,6 +215,17 @@ class QOpcUaClient(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaClient'
+  #  The signals Qt declares in QOpcUaClient, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'connected', 'disconnected', 'stateChanged', 'errorChanged',
+      'connectError', 'namespaceArrayUpdated', 'namespaceArrayChanged',
+      'endpointsRequestFinished', 'findServersFinished',
+      'readNodeAttributesFinished', 'writeNodeAttributesFinished',
+      'addNodeFinished', 'deleteNodeFinished', 'addReferenceFinished',
+      'deleteReferenceFinished', 'passwordForPrivateKeyRequired',
+      'registerNodesFinished', 'unregisterNodesFinished',
+  )
 
   #  A C++ QOpcUaClient Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -931,12 +942,14 @@ class QOpcUaClient(QObject):
         self._valueOf(url),
     )
 
+  @overload(QUrl)
+  @overload(QUrl, QStringList)
   @overload(QUrl, QStringList, QStringList)
   def findServers(
       self,
       url: QUrl,
-      localeIds: QStringList,
-      serverUris: QStringList,
+      localeIds: Optional[QStringList] = None,
+      serverUris: Optional[QStringList] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QOpcUaClient::findServers(const QUrl &url, const
@@ -950,18 +963,24 @@ class QOpcUaClient(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    localeIds : QStringList
+    localeIds : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
-    serverUris : QStringList
+    serverUris : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
     """
     #  bool QOpcUaClient::findServers(const QUrl &url, const QStringList
     #      &localeIds, const QStringList &serverUris)
+    if localeIds is None:
+      localeIds = QStringList()
+    if serverUris is None:
+      serverUris = QStringList()
     return self.uglySide.call(
         'ritual_ZN12QOpcUaClient11findServersERK4QUrlRK5QListI7QStringES7_',
         self._valueOf(url), self._valueOf(localeIds),

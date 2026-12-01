@@ -1,0 +1,37 @@
+//  Written by dev_tooling.RitualGenerator from the records of QtMultimediaQu
+//  ick/6.12.0/QtMultimediaQuick/private/qquickgstreamervideosource_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtMultimedia/qtmultimediaglobal.h>
+#include <QtMultimediaQuick/qtmultimediaquickglobal.h>
+#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
+#if QT_CONFIG(gstreamer_qt_api)
+#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
+#include <QtMultimediaQuick/QtMultimediaQuick>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qquickgstreamervideosource_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QQuickGStreamerVideoSource::PendingProperties::PendingProperties()
+extern "C" Q_DECL_EXPORT
+QQuickGStreamerVideoSource::PendingProperties *ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesC1Ev() {
+  return new QQuickGStreamerVideoSource::PendingProperties();
+}
+
+//  reads the data member bool
+//      QQuickGStreamerVideoSource::PendingProperties::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickGStreamerVideoSource17PendingProperties6active(
+    QQuickGStreamerVideoSource::PendingProperties *self) {
+  return self->active;
+}
+
+//  writes the data member bool
+//      QQuickGStreamerVideoSource::PendingProperties::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickGStreamerVideoSource17PendingProperties6active(
+    QQuickGStreamerVideoSource::PendingProperties *self,
+    bool value) {
+  self->active = value;
+}
+
+#endif  // QT_CONFIG(gstreamer_qt_api)

@@ -20,39 +20,36 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
+class UiPragmaValueList(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::UiPragmaValueList: a plain Python object
   standing in front of one C++ QQmlJS::AST::UiPragmaValueList.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::UiPragmaValueList is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::UiPragmaValueList that has a ritual and
-  that Python can call so far, 3 names in all: 'firstSourceLocation',
-  'lastSourceLocation', 'finish'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QQmlJS::AST::UiPragmaValueList that
-  Python can read are attributes, 3 in all: 'value', 'next', 'location'; see
-  the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QQmlJS::AST::UiPragmaValueList::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+  that Python can call so far, 4 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation', 'finish'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiPragmaValueList that Python can read are attributes, 3 in
+  all: 'value', 'next', 'location'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -65,9 +62,6 @@ class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::UiPragmaValueList.
-  - Each name of Qt's QQmlJS::AST::UiPragmaValueList that has no cute
-    function yet, 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,6 +342,33 @@ class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::UiPragmaValueList::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uipragmavaluelist.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::UiPragmaValueList::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST17UiPragmaValueList7accept0EPNS0_11BaseVisitor'
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST17UiPragmaValueList7accept0EPNS0_11BaseV'
+          'isitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
+
   def finish(self) -> Optional[UiPragmaValueList]:
     """
     Calls Qt's 'UiPragmaValueList *QQmlJS::AST::UiPragmaValueList::finish()'.
@@ -367,16 +388,3 @@ class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS3AST17UiPragmaValueList6finishEv',
     )
     return UiPragmaValueList._cuteAt(address)
-
-  @staticmethod
-  def accept0(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::UiPragmaValueList::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiPragmaValueList.accept0' has no cute function yet. "
-        "Qt's 'void QQmlJS::AST::UiPragmaValueList::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")

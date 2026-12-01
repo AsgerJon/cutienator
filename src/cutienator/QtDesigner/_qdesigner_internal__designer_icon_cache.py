@@ -141,6 +141,9 @@ class DesignerIconCache(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::DesignerIconCache'
+  #  The signals Qt declares in qdesigner_internal::DesignerIconCache, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('reloaded',)
 
   #  Fallback Variables
 

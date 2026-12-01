@@ -68,8 +68,9 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'TimeoutTransition::~TimeoutTransition()': the destructor: Python
     never removes a C++ TimeoutTransition.
-  - Qt's 'QBindable<int> TimeoutTransition::bindableTimeout()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<int> TimeoutTransition::bindableTimeout()': gives a
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -344,10 +345,13 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
   @staticmethod
   def bindableTimeout(*__, **_) -> Never:
     """
-    Qt's 'QBindable<int> TimeoutTransition::bindableTimeout()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<int> TimeoutTransition::bindableTimeout()': gives a
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'TimeoutTransition.bindableTimeout' has no cute function yet. Qt's "
         "'QBindable<int> TimeoutTransition::bindableTimeout()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<int>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

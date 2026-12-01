@@ -15,8 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QQmlSorterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -35,19 +39,22 @@ else:
 NoneType = type(None)
 
 
-class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
+class QQmlSorterCompositor(QQmlSorterBase):
   """
   The cute side of Qt's QQmlSorterCompositor: a plain Python object standing
   in front of one C++ QQmlSorterCompositor.
+
+  It is built on the cute 'QQmlSorterBase', as Qt's QQmlSorterCompositor is
+  built on Qt's QQmlSorterBase, and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlSorterCompositor that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'compare',
-  'lessThan', 'updateSorters', 'updateEffectiveSorters', 'count', 'clear',
-  'updateCache', 'd_func'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 12 names in all: 'metaObject', 'sorters', 'append',
+  'count', 'at', 'clear', 'compare', 'lessThan', 'updateSorters',
+  'updateEffectiveSorters', 'updateCache', 'd_func'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,21 +67,9 @@ class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'QQmlSorterCompositor::~QQmlSorterCompositor()': the destructor:
     Python never removes a C++ QQmlSorterCompositor.
-  - Qt's 'QList<QQmlSorterBase *> QQmlSorterCompositor::sorters()': gives a
-    list of 'QQmlSorterBase', which has no cute class yet.
-  - Qt's 'qsizetype
-    QQmlSorterCompositor::count(QQmlListProperty<QQmlSorterBase>
-    *sorterComp)': names 'QQmlListProperty<QQmlSorterBase>', which has no
-    cute class yet.
-  - Qt's 'QQmlSorterBase
-    *QQmlSorterCompositor::at(QQmlListProperty<QQmlSorterBase> *sorterComp,
-    qsizetype index)': names 'QQmlListProperty<QQmlSorterBase>', which has no
-    cute class yet.
-  - Qt's 'void QQmlSorterCompositor::clear(QQmlListProperty<QQmlSorterBase>
-    *sorterComp)': names 'QQmlListProperty<QQmlSorterBase>', which has no
-    cute class yet.
-  - Qt's 'QQmlSorterBase *QQmlSorterCompositor::at(qsizetype index)': gives
-    'QQmlSorterBase', which has no cute class yet.
+  - Qt's 'QQmlListProperty<QQmlSorterBase>
+    QQmlSorterCompositor::sortersListProperty()': gives a type Python has no
+    way to take yet.
   - Qt's 'const QQmlSorterCompositorPrivate *QQmlSorterCompositor::d_func()
     const': takes in Python what 'QQmlSorterCompositorPrivate
     *QQmlSorterCompositor::d_func()' takes.
@@ -82,8 +77,8 @@ class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 26 functions Qt declares: 5 leans on 'QQmlSorterCompositor; 2 not
-  a gap.
+  4 of the 26 functions Qt declares: 2 not a gap; 2 leans on
+  'QQmlSorterCompositor.
 
   What to expect
   --------------
@@ -100,9 +95,21 @@ class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlSorterCompositor that has no cute function yet,
-    '__init__', 'append', 'at', 'sorters', 'sortersListProperty', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'sortersListProperty', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlSorterCompositor, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlSorterCompositor::QmlIsAnonymous' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,6 +306,218 @@ class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def sorters(self) -> QList[QQmlSorterBase]:
+    """
+    Calls Qt's 'QList<QQmlSorterBase *> QQmlSorterCompositor::sorters()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#sorters
+
+    Returns
+    -------
+
+    QList[QQmlSorterBase]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlSorterBase *> QQmlSorterCompositor::sorters()
+    address = self.uglySide.call('ritual_ZN20QQmlSorterCompositor7sortersEv')
+    return QList[QQmlSorterBase]._cuteOwning(address)
+
+  @overload(QQmlSorterBase)
+  @overload(NoneType)
+  def append(self, sorter: Optional[QQmlSorterBase]) -> None:
+    """
+    Calls Qt's 'void QQmlSorterCompositor::append(QQmlSorterBase *sorter)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#append
+
+    Parameters
+    ----------
+
+    sorter : Optional[QQmlSorterBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlSorterCompositor::append(QQmlSorterBase *sorter)
+    self.uglySide.call(
+        'ritual_ZN20QQmlSorterCompositor6appendEP14QQmlSorterBase',
+        self._addressOf(sorter),
+    )
+
+  @staticmethod
+  @overload(int, QQmlSorterBase)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlSorterBase)
+  @overload(NoneType, NoneType)
+  def append(
+      sorterComp: Optional[int],
+      sorter: Optional[QQmlSorterBase],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlSorterCompositor::append(QQmlListProperty<QQmlSorterBase>
+    *sorterComp, QQmlSorterBase *sorter)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#append
+
+    Parameters
+    ----------
+
+    sorterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlSorterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    sorter : Optional[QQmlSorterBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlSorterCompositor::append(QQmlListProperty<QQmlSorterBase>
+    #      *sorterComp, QQmlSorterBase *sorter)
+    Rituals.call(
+        'ritual_ZN20QQmlSorterCompositor6appendEP16QQmlListPropertyI14QQmlS'
+        'orterBaseEPS1_',
+        sorterComp, CuteMixin._addressOf(sorter),
+    )
+
+  @overload()
+  def count(self) -> int:
+    """
+    Calls Qt's 'qsizetype QQmlSorterCompositor::count()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#count
+    """
+    #  qsizetype QQmlSorterCompositor::count()
+    return self.uglySide.call('ritual_ZN20QQmlSorterCompositor5countEv')
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def count(sorterComp: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQmlSorterCompositor::count(QQmlListProperty<QQmlSorterBase>
+    *sorterComp)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#count
+
+    Parameters
+    ----------
+
+    sorterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlSorterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQmlSorterCompositor::count(QQmlListProperty<QQmlSorterBase>
+    #      *sorterComp)
+    return Rituals.call(
+        'ritual_ZN20QQmlSorterCompositor5countEP16QQmlListPropertyI14QQmlSo'
+        'rterBaseE',
+        sorterComp,
+    )
+
+  @overload(int)
+  def at(self, index: int) -> Optional[QQmlSorterBase]:
+    """
+    Calls Qt's 'QQmlSorterBase *QQmlSorterCompositor::at(qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#at
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlSorterBase]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlSorterBase *QQmlSorterCompositor::at(qsizetype index)
+    address = self.uglySide.call(
+        'ritual_ZN20QQmlSorterCompositor2atEx', index,
+    )
+    return QQmlSorterBase._cuteAt(address)
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def at(sorterComp: Optional[int], index: int) -> Optional[QQmlSorterBase]:
+    """
+    Calls Qt's 'QQmlSorterBase
+    *QQmlSorterCompositor::at(QQmlListProperty<QQmlSorterBase> *sorterComp,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#at
+
+    Parameters
+    ----------
+
+    sorterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlSorterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlSorterBase]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlSorterBase
+    #      *QQmlSorterCompositor::at(QQmlListProperty<QQmlSorterBase>
+    #      *sorterComp, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN20QQmlSorterCompositor2atEP16QQmlListPropertyI14QQmlSorte'
+        'rBaseEx',
+        sorterComp, index,
+    )
+    return QQmlSorterBase._cuteAt(address)
+
+  @overload()
+  def clear(self) -> None:
+    """
+    Calls Qt's 'void QQmlSorterCompositor::clear()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#clear
+    """
+    #  void QQmlSorterCompositor::clear()
+    self.uglySide.call('ritual_ZN20QQmlSorterCompositor5clearEv')
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clear(sorterComp: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlSorterCompositor::clear(QQmlListProperty<QQmlSorterBase>
+    *sorterComp)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#clear
+
+    Parameters
+    ----------
+
+    sorterComp : Optional[int]
+      The address of a 'QQmlListProperty<QQmlSorterBase>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQmlSorterCompositor::clear(QQmlListProperty<QQmlSorterBase>
+    #      *sorterComp)
+    Rituals.call(
+        'ritual_ZN20QQmlSorterCompositor5clearEP16QQmlListPropertyI14QQmlSo'
+        'rterBaseE',
+        sorterComp,
+    )
+
   def updateSorters(self) -> None:
     """
     Calls Qt's 'void QQmlSorterCompositor::updateSorters()'.
@@ -320,24 +539,6 @@ class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QQmlSorterCompositor22updateEffectiveSortersEv',
     )
-
-  def count(self) -> int:
-    """
-    Calls Qt's 'qsizetype QQmlSorterCompositor::count()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#count
-    """
-    #  qsizetype QQmlSorterCompositor::count()
-    return self.uglySide.call('ritual_ZN20QQmlSorterCompositor5countEv')
-
-  def clear(self) -> None:
-    """
-    Calls Qt's 'void QQmlSorterCompositor::clear()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsortercompositor.html#clear
-    """
-    #  void QQmlSorterCompositor::clear()
-    self.uglySide.call('ritual_ZN20QQmlSorterCompositor5clearEv')
 
   def updateCache(self) -> None:
     """
@@ -368,70 +569,14 @@ class QQmlSorterCompositor(CuteMixin, metaclass=MetaCute):
     return QQmlSorterCompositorPrivate._cuteAt(address)
 
   @staticmethod
-  def append(*__, **_) -> Never:
-    """
-    - Qt's 'void
-      QQmlSorterCompositor::append(QQmlListProperty<QQmlSorterBase>
-      *sorterComp, QQmlSorterBase *sorter)': leans on
-      'QQmlSorterCompositor::staticMetaObject', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    - Qt's 'void QQmlSorterCompositor::append(QQmlSorterBase *sorter)': leans
-      on 'QQmlSorterCompositor::staticMetaObject', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlSorterCompositor.append' has no cute function yet. Qt's 'void "
-        "QQmlSorterCompositor::append(QQmlListProperty<QQmlSorterBase> "
-        "*sorterComp, QQmlSorterBase *sorter)': leans on "
-        "'QQmlSorterCompositor::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken. Qt's 'void QQmlSorterCompositor::append(QQmlSorterBase "
-        "*sorter)': leans on 'QQmlSorterCompositor::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def at(*__, **_) -> Never:
-    """
-    - Qt's 'QQmlSorterBase
-      *QQmlSorterCompositor::at(QQmlListProperty<QQmlSorterBase> *sorterComp,
-      qsizetype index)': names 'QQmlListProperty<QQmlSorterBase>', which has
-      no cute class yet.
-    - Qt's 'QQmlSorterBase *QQmlSorterCompositor::at(qsizetype index)': gives
-      'QQmlSorterBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSorterCompositor.at' has no cute function yet. Qt's "
-        "'QQmlSorterBase "
-        "*QQmlSorterCompositor::at(QQmlListProperty<QQmlSorterBase> "
-        "*sorterComp, qsizetype index)': names "
-        "'QQmlListProperty<QQmlSorterBase>', which has no cute class yet. "
-        "Qt's 'QQmlSorterBase *QQmlSorterCompositor::at(qsizetype index)': "
-        "gives 'QQmlSorterBase', which has no cute class yet.")
-
-  @staticmethod
-  def sorters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlSorterBase *> QQmlSorterCompositor::sorters()': gives a
-    list of 'QQmlSorterBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSorterCompositor.sorters' has no cute function yet. Qt's "
-        "'QList<QQmlSorterBase *> QQmlSorterCompositor::sorters()': gives a "
-        "list of 'QQmlSorterBase', which has no cute class yet.")
-
-  @staticmethod
   def sortersListProperty(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QQmlSorterBase>
-    QQmlSorterCompositor::sortersListProperty()': leans on
-    'QQmlSorterCompositor::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    QQmlSorterCompositor::sortersListProperty()': gives a type Python has no
+    way to take yet.
     """
     raise NotImplementedError(
         "'QQmlSorterCompositor.sortersListProperty' has no cute function "
         "yet. Qt's 'QQmlListProperty<QQmlSorterBase> "
-        "QQmlSorterCompositor::sortersListProperty()': leans on "
-        "'QQmlSorterCompositor::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "QQmlSorterCompositor::sortersListProperty()': gives a type Python "
+        "has no way to take yet.")

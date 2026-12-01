@@ -92,6 +92,11 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrSimpleHapticEffect'
+  #  The signals Qt declares in QQuick3DXrSimpleHapticEffect, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'amplitudeChanged', 'durationChanged', 'frequencyChanged',
+  )
 
   #  Fallback Variables
 

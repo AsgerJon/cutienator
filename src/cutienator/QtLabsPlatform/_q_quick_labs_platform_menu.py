@@ -29,14 +29,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QQuickLabsPlatformMenuBar, QQuickLabsPlatformMenuItem
   from . import QQuickLabsPlatformSystemTrayIcon
-  from ..QtCore import QMetaObject
-  from ..QtGui import QFont
+  from ..QtCore import QMetaObject, QObject, QPoint
+  from ..QtGui import QFont, QWindow
   from ..QtQml import QQmlV4Function
+  from ..QtQuick import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPoint = WAIT['QPoint']
   QQmlV4Function = WAIT['QQmlV4Function']
+  QQuickItem = WAIT['QQuickItem']
   QQuickLabsPlatformMenuItem = WAIT['QQuickLabsPlatformMenuItem']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,7 +56,7 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickLabsPlatformMenu that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject',
+  Python can call so far, 41 names in all: 'metaObject',
   'qmlExtendedNamespace', 'handle', 'menuBar', 'parentMenu',
   'systemTrayIcon', 'isEnabled', 'isVisible', 'minimumWidth', 'type',
   'title', 'font', 'addItem', 'removeItem', 'addMenu', 'removeMenu', 'clear',
@@ -61,13 +64,14 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
   'menuBarChanged', 'parentMenuChanged', 'systemTrayIconChanged',
   'titleChanged', 'enabledChanged', 'visibleChanged', 'minimumWidthChanged',
   'fontChanged', 'typeChanged', 'iconChanged', 'classBegin',
-  'componentComplete', 'updateIcon'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QQuickLabsPlatformMenu that Python can read are attributes, 15 in all:
-  'm_complete', 'm_enabled', 'm_visible', 'm_minimumWidth', 'm_type',
-  'm_title', 'm_font', 'm_data', 'm_items', 'm_menuBar', 'm_parentMenu',
-  'm_systemTrayIcon', 'm_menuItem', 'm_iconLoader', 'm_handle'; see the
-  section 'NAMESPACE'.
+  'componentComplete', 'findWindow', 'data_count', 'data_at', 'data_clear',
+  'items_count', 'items_at', 'updateIcon'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickLabsPlatformMenu that Python can read are attributes,
+  15 in all: 'm_complete', 'm_enabled', 'm_visible', 'm_minimumWidth',
+  'm_type', 'm_title', 'm_font', 'm_data', 'm_items', 'm_menuBar',
+  'm_parentMenu', 'm_systemTrayIcon', 'm_menuItem', 'm_iconLoader',
+  'm_handle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,29 +84,12 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'QQuickLabsPlatformMenu::~QQuickLabsPlatformMenu()': the destructor:
     Python never removes a C++ QQuickLabsPlatformMenu.
-  - Qt's 'qsizetype
-    QQuickLabsPlatformMenu::data_count(QQmlListProperty<QObject> *property)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQuickLabsPlatformMenu::data_at(QQmlListProperty<QObject>
-    *property, qsizetype index)': names 'QQmlListProperty<QObject>', which
-    has no cute class yet.
-  - Qt's 'void QQuickLabsPlatformMenu::data_clear(QQmlListProperty<QObject>
-    *property)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-  - Qt's 'qsizetype QQuickLabsPlatformMenu::items_count(
-    QQmlListProperty<QQuickLabsPlatformMenuItem> *property)': names
-    'QQmlListProperty<QQuickLabsPlatformMenuItem>', which has no cute class
-    yet.
-  - Qt's 'QQuickLabsPlatformMenuItem *QQuickLabsPlatformMenu::items_at(
-    QQmlListProperty<QQuickLabsPlatformMenuItem> *property, qsizetype
-    index)': names 'QQmlListProperty<QQuickLabsPlatformMenuItem>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
 
-  29 of the 73 functions Qt declares: 23 leans on 'QQuickLabsPlatformMenu; 2
-  not a gap; 2 the compiler refuses its ritual as it would be written here; 2
+  28 of the 73 functions Qt declares: 23 leans on 'QQuickLabsPlatformMenu; 2
+  not a gap; 2 the compiler refuses its ritual as it would be written here; 1
   Qt's library has no name for it, and its code in Qt's source does not
   compile apart from its file.
 
@@ -121,14 +108,12 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickLabsPlatformMenu that has no cute function yet,
-    '__init__', 'create', 'data', 'data_append', 'data_at', 'data_clear',
-    'data_count', 'destroy', 'findWindow', 'icon', 'iconLoader',
-    'insertItem', 'insertMenu', 'items', 'items_append', 'items_at',
-    'items_clear', 'items_count', 'menuItem', 'setEnabled', 'setFont',
-    'setIcon', 'setMenuBar', 'setMinimumWidth', 'setParentMenu',
-    'setSystemTrayIcon', 'setTitle', 'setType', 'setVisible', 'sync',
-    'unparentSubmenus', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'create', 'data', 'data_append', 'destroy', 'icon',
+    'iconLoader', 'insertItem', 'insertMenu', 'items', 'items_append',
+    'items_clear', 'menuItem', 'setEnabled', 'setFont', 'setIcon',
+    'setMenuBar', 'setMinimumWidth', 'setParentMenu', 'setSystemTrayIcon',
+    'setTitle', 'setType', 'setVisible', 'sync', 'unparentSubmenus', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +143,171 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickLabsPlatformMenu::data_count(QQmlListProperty<QObject> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformmenu.html#data_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickLabsPlatformMenu::data_count(QQmlListProperty<QObject>
+    #      *property)
+    return Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformMenu10data_countEP16QQmlListPropertyI'
+        '7QObjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def data_at(property: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQuickLabsPlatformMenu::data_at(QQmlListProperty<QObject> *property,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformmenu.html#data_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQuickLabsPlatformMenu::data_at(QQmlListProperty<QObject>
+    #      *property, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformMenu7data_atEP16QQmlListPropertyI7QOb'
+        'jectEx',
+        property, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_clear(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickLabsPlatformMenu::data_clear(QQmlListProperty<QObject> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformmenu.html#data_clear
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickLabsPlatformMenu::data_clear(QQmlListProperty<QObject>
+    #      *property)
+    Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformMenu10data_clearEP16QQmlListPropertyI'
+        '7QObjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def items_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuickLabsPlatformMenu::items_count(
+    QQmlListProperty<QQuickLabsPlatformMenuItem> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformmenu.html#items_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQuickLabsPlatformMenuItem>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype QQuickLabsPlatformMenu::items_count(
+    #      QQmlListProperty<QQuickLabsPlatformMenuItem> *property)
+    return Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformMenu11items_countEP16QQmlListProperty'
+        'I26QQuickLabsPlatformMenuItemE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def items_at(
+      property: Optional[int],
+      index: int,
+  ) -> Optional[QQuickLabsPlatformMenuItem]:
+    """
+    Calls Qt's 'QQuickLabsPlatformMenuItem *QQuickLabsPlatformMenu::items_at(
+    QQmlListProperty<QQuickLabsPlatformMenuItem> *property, qsizetype
+    index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformmenu.html#items_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQuickLabsPlatformMenuItem>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickLabsPlatformMenuItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickLabsPlatformMenuItem *QQuickLabsPlatformMenu::items_at(
+    #      QQmlListProperty<QQuickLabsPlatformMenuItem> *property, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformMenu8items_atEP16QQmlListPropertyI26Q'
+        'QuickLabsPlatformMenuItemEx',
+        property, index,
+    )
+    from . import QQuickLabsPlatformMenuItem
+    return QQuickLabsPlatformMenuItem._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +315,14 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformMenu'
+  #  The signals Qt declares in QQuickLabsPlatformMenu, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'aboutToShow', 'aboutToHide', 'itemsChanged', 'menuBarChanged',
+      'parentMenuChanged', 'systemTrayIconChanged', 'titleChanged',
+      'enabledChanged', 'visibleChanged', 'minimumWidthChanged',
+      'fontChanged', 'typeChanged', 'iconChanged',
+  )
 
   #  A C++ QQuickLabsPlatformMenu Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -586,6 +744,50 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK22QQuickLabsPlatformMenu4fontEv')
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
+
+  @overload(QQuickItem, QPoint)
+  @overload(QQuickItem, NoneType)
+  @overload(NoneType, QPoint)
+  @overload(NoneType, NoneType)
+  def findWindow(
+      self,
+      target: Optional[QQuickItem],
+      offset: Optional[QPoint],
+  ) -> Optional[QWindow]:
+    """
+    Calls Qt's 'QWindow *QQuickLabsPlatformMenu::findWindow(QQuickItem
+    *target, QPoint *offset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformmenu.html#findWindow
+
+    Parameters
+    ----------
+
+    target : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    offset : Optional[QPoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QWindow]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWindow *QQuickLabsPlatformMenu::findWindow(QQuickItem *target, QPoint
+    #      *offset) const
+    address = self.uglySide.call(
+        'ritual_ZNK22QQuickLabsPlatformMenu10findWindowEP10QQuickItemP6QPoi'
+        'nt',
+        self._addressOf(target), self._addressOf(offset),
+    )
+    from ..QtGui import QWindow
+    return QWindow._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1225,47 +1427,6 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
         "taken.")
 
   @staticmethod
-  def data_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQuickLabsPlatformMenu::data_at(QQmlListProperty<QObject>
-    *property, qsizetype index)': names 'QQmlListProperty<QObject>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformMenu.data_at' has no cute function yet. Qt's "
-        "'QObject "
-        "*QQuickLabsPlatformMenu::data_at(QQmlListProperty<QObject> "
-        "*property, qsizetype index)': names 'QQmlListProperty<QObject>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def data_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickLabsPlatformMenu::data_clear(QQmlListProperty<QObject>
-    *property)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformMenu.data_clear' has no cute function yet. Qt's "
-        "'void QQuickLabsPlatformMenu::data_clear(QQmlListProperty<QObject> "
-        "*property)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def data_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickLabsPlatformMenu::data_count(QQmlListProperty<QObject> *property)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformMenu.data_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickLabsPlatformMenu::data_count(QQmlListProperty<QObject> "
-        "*property)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def destroy(*__, **_) -> Never:
     """
     Qt's 'void QQuickLabsPlatformMenu::destroy()': leans on
@@ -1278,21 +1439,6 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
         "'QQuickLabsPlatformMenu::parentMenuChanged()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def findWindow(*__, **_) -> Never:
-    """
-    Qt's 'QWindow *QQuickLabsPlatformMenu::findWindow(QQuickItem *target,
-    QPoint *offset) const': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'effectiveWindow'.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformMenu.findWindow' has no cute function yet. Qt's "
-        "'QWindow *QQuickLabsPlatformMenu::findWindow(QQuickItem *target, "
-        "QPoint *offset) const': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'effectiveWindow'.")
 
   @staticmethod
   def icon(*__, **_) -> Never:
@@ -1389,22 +1535,6 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
         "that could be taken.")
 
   @staticmethod
-  def items_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickLabsPlatformMenuItem *QQuickLabsPlatformMenu::items_at(
-    QQmlListProperty<QQuickLabsPlatformMenuItem> *property, qsizetype
-    index)': names 'QQmlListProperty<QQuickLabsPlatformMenuItem>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformMenu.items_at' has no cute function yet. Qt's "
-        "'QQuickLabsPlatformMenuItem "
-        "*QQuickLabsPlatformMenu::items_at(QQmlListProperty<QQuickLabsPlatfo"
-        "rmMenuItem> *property, qsizetype index)': names "
-        "'QQmlListProperty<QQuickLabsPlatformMenuItem>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def items_clear(*__, **_) -> Never:
     """
     Qt's 'void QQuickLabsPlatformMenu::items_clear(
@@ -1420,22 +1550,6 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
         "'QQuickLabsPlatformMenu::itemsChanged()', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def items_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuickLabsPlatformMenu::items_count(
-    QQmlListProperty<QQuickLabsPlatformMenuItem> *property)': names
-    'QQmlListProperty<QQuickLabsPlatformMenuItem>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformMenu.items_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuickLabsPlatformMenu::items_count(QQmlListProperty<QQuickLabsPlat"
-        "formMenuItem> *property)': names "
-        "'QQmlListProperty<QQuickLabsPlatformMenuItem>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def menuItem(*__, **_) -> Never:

@@ -172,6 +172,15 @@ class QQuickFontDialogImplAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFontDialogImplAttached'
+  #  The signals Qt declares in QQuickFontDialogImplAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'buttonBoxChanged', 'familyListViewChanged', 'styleListViewChanged',
+      'sizeListViewChanged', 'sampleEditChanged',
+      'writingSystemComboBoxChanged', 'underlineCheckBoxChanged',
+      'strikeoutCheckBoxChanged', 'familyEditChanged', 'styleEditChanged',
+      'sizeEditChanged',
+  )
 
   #  Fallback Variables
 

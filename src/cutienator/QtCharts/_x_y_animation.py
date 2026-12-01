@@ -16,15 +16,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QAbstractAnimation, QList
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEasingCurve, QPointF, QVariant
   from . import XYChart
@@ -54,21 +55,17 @@ class XYAnimation(ChartAnimation):
   -----------
 
   Every function of Qt's XYAnimation that has a ritual and that Python can
-  call so far, 5 names in all: 'setup', 'interpolated', 'updateCurrentValue',
-  'updateState', 'chartItem'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's XYAnimation that Python can read are
-  attributes, 5 in all: 'm_dirty', 'm_index', 'm_item', 'm_oldPoints',
-  'm_newPoints'; see the section 'NAMESPACE'.
+  call so far, 6 names in all: 'setup', 'animationType', 'interpolated',
+  'updateCurrentValue', 'updateState', 'chartItem'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's XYAnimation that
+  Python can read are attributes, 6 in all: 'm_type', 'm_dirty', 'm_index',
+  'm_item', 'm_oldPoints', 'm_newPoints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'XYAnimation::~XYAnimation()': the destructor: Python never removes
     a C++ XYAnimation.
-  - Qt's 'Animation XYAnimation::animationType() const': gives the enum
-    'XYAnimation::Animation', whose class cannot be named here.
-  - Qt's 'reads the data member Animation XYAnimation::m_type': gives the
-    enum 'XYAnimation::Animation', whose class cannot be named here.
 
   What to expect
   --------------
@@ -84,10 +81,20 @@ class XYAnimation(ChartAnimation):
   - Qt tells when it has removed the C++ XYAnimation. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's XYAnimation that has no cute function yet,
-    'animationType', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
+
+  #  The enums Qt writes inside XYAnimation, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class Animation(CuteNum):
+    """
+    The enum 'XYAnimation::Animation' of Qt, with the 4 names Qt gives in it.
+    """
+
+    AddPointAnimation = Kee[int](0)
+    RemovePointAnimation = Kee[int](1)
+    ReplacePointAnimation = Kee[int](2)
+    NewAnimation = Kee[int](3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +123,7 @@ class XYAnimation(ChartAnimation):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  m_type = Field()
   m_dirty = Field()
   m_index = Field()
   m_item = Field()
@@ -127,6 +135,16 @@ class XYAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Animation:
+    """
+    Reads Qt's data member 'XYAnimation::Animation XYAnimation::m_type'.
+    """
+    #  reads the data member Animation XYAnimation::m_type
+    return XYAnimation.Animation(self.uglySide.call(
+        'ritual_get_11XYAnimation6m_type',
+    ))
 
   @m_dirty.GET
   def _getM_dirty(self) -> bool:
@@ -180,6 +198,24 @@ class XYAnimation(ChartAnimation):
     from ..QtCore import QPointF
     return QList[QPointF]._cuteInside(address, self)
 
+  def animationType(self) -> Animation:
+    """
+    Calls Qt's 'Animation XYAnimation::animationType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/xyanimation.html#animationType
+
+    Returns
+    -------
+
+    Animation
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Animation(number)' gives.
+    """
+    #  Animation XYAnimation::animationType() const
+    return XYAnimation.Animation(self.uglySide.call(
+        'ritual_ZNK11XYAnimation13animationTypeEv',
+    ))
+
   @overload(QVariant, QVariant, float)
   def interpolated(
       self,
@@ -227,6 +263,17 @@ class XYAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: Animation) -> None:
+    """
+    Writes Qt's data member 'XYAnimation::Animation XYAnimation::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, XYAnimation.Animation):
+      raise TypeException('m_type', value, XYAnimation.Animation)
+    #  writes the data member Animation XYAnimation::m_type
+    self.uglySide.call('ritual_set_11XYAnimation6m_type', value.value)
 
   @m_dirty.SET
   def _setM_dirty(self, value: bool) -> None:
@@ -470,14 +517,3 @@ class XYAnimation(ChartAnimation):
     address = self.uglySide.call('ritual_ZN11XYAnimation9chartItemEv')
     from . import XYChart
     return XYChart._cuteAt(address)
-
-  @staticmethod
-  def animationType(*__, **_) -> Never:
-    """
-    Qt's 'Animation XYAnimation::animationType() const': gives the enum
-    'XYAnimation::Animation', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'XYAnimation.animationType' has no cute function yet. Qt's "
-        "'Animation XYAnimation::animationType() const': gives the enum "
-        "'XYAnimation::Animation', whose class cannot be named here.")

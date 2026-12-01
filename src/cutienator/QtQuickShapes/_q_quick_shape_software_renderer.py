@@ -16,17 +16,19 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
-from ..QtCore import QList
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import Qt, QList
 from . import QQuickAbstractPathRenderer, QQuickShapePath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQuickShapeGradient, QQuickShapeSoftwareRenderNode
   from ..QtGui import QColor, QPainterPath
@@ -71,10 +73,10 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   'setFillRule', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
   'setFillGradient', 'setStrokeGradient', 'setFillTextureProvider',
   'setFillTransform', 'setTriangulationScale', 'endSync',
-  'handleSceneChange', 'updateNode', 'setNode'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QQuickShapeSoftwareRenderer that Python can read are
-  attributes, 2 in all: 'm_node', 'm_accDirty'; see the section 'NAMESPACE'.
+  'handleSceneChange', 'updateNode', 'setNode'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's
+  QQuickShapeSoftwareRenderer that Python can read are attributes, 3 in all:
+  'm_node', 'm_accDirty', 'm_sp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,11 +84,6 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   - Qt's 'QQuickShapeSoftwareRenderer::~QQuickShapeSoftwareRenderer()': the
     destructor: Python removes its C++ QQuickShapeSoftwareRenderer by it, and
     has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 22 functions Qt declares: 2 leans on 'QQuickShapeSoftwareRenderer.
 
   What to expect
   --------------
@@ -100,9 +97,6 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     is as in C++.
   - A function giving a QQuickShapeSoftwareRenderer back gives a copy the
     ritual made for Python, in a new cute QQuickShapeSoftwareRenderer.
-  - Each name of Qt's QQuickShapeSoftwareRenderer that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickShapeSoftwareRenderer, each a class in
@@ -120,6 +114,465 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     DirtyFillRule = Kee[int](4)
     DirtyBrush = Kee[int](8)
     DirtyList = Kee[int](16)
+
+  #  The classes Qt writes inside QQuickShapeSoftwareRenderer, each a class
+  #  in here as in C++.
+
+  class ShapePathGuiData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickShapeSoftwareRenderer::ShapePathGuiData: a
+    plain Python object standing in front of one C++
+    QQuickShapeSoftwareRenderer::ShapePathGuiData.
+
+    C++ hands a QQuickShapeSoftwareRenderer::ShapePathGuiData around as a
+    copy, so every C++ QQuickShapeSoftwareRenderer::ShapePathGuiData behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickShapeSoftwareRenderer::ShapePathGuiData yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuickShapeSoftwareRenderer::ShapePathGuiData that Python can read
+    are attributes, 8 in all: 'dirty', 'path', 'pen', 'strokeWidth',
+    'triangulationScale', 'fillColor', 'brush', 'fillRule'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQuickShapeSoftwareRenderer::ShapePathGuiData::~ShapePathGuiData()':
+      the destructor: Python removes its C++
+      QQuickShapeSoftwareRenderer::ShapePathGuiData by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickShapeSoftwareRenderer::ShapePathGuiData is created at the
+      first use, not by 'QQuickShapeSoftwareRenderer::ShapePathGuiData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickShapeSoftwareRenderer::ShapePathGuiData back
+      gives a copy the ritual made for Python, in a new cute
+      QQuickShapeSoftwareRenderer::ShapePathGuiData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickShapeSoftwareRenderer::ShapePathGuiData'
+
+    #  Qt's '~QQuickShapeSoftwareRenderer::ShapePathGuiData()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQuickShapeSoftwareRenderer::ShapePathGuiData behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQuickShapeSoftwareRenderer::ShapePathGuiData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    dirty = Field()
+    path = Field()
+    pen = Field()
+    strokeWidth = Field()
+    triangulationScale = Field()
+    fillColor = Field()
+    brush = Field()
+    fillRule = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @dirty.GET
+    def _getDirty(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::dirty'.
+      """
+      #  reads the data member int
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::dirty
+      return self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData5dirty',
+      )
+
+    @path.GET
+    def _getPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::path' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeSoftwareRenderer::ShapePathGuiData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPainterPath
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::path
+      address = self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData4path',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @pen.GET
+    def _getPen(self) -> QPen:
+      """
+      Reads Qt's data member 'QPen
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::pen' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeSoftwareRenderer::ShapePathGuiData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPen
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::pen
+      address = self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData3pen',
+      )
+      from ..QtGui import QPen
+      return QPen._cuteInside(address, self)
+
+    @strokeWidth.GET
+    def _getStrokeWidth(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::strokeWidth'.
+      """
+      #  reads the data member float
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::strokeWidth
+      return self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData11stro'
+          'keWidth',
+      )
+
+    @triangulationScale.GET
+    def _getTriangulationScale(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::triangulationScale'.
+      """
+      #  reads the data member float
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::
+      #      triangulationScale
+      return self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData18tria'
+          'ngulationScale',
+      )
+
+    @fillColor.GET
+    def _getFillColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillColor' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuickShapeSoftwareRenderer::ShapePathGuiData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QColor
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillColor
+      address = self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData9fillC'
+          'olor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @brush.GET
+    def _getBrush(self) -> QBrush:
+      """
+      Reads Qt's data member 'QBrush
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::brush' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeSoftwareRenderer::ShapePathGuiData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QBrush
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::brush
+      address = self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData5brush',
+      )
+      from ..QtGui import QBrush
+      return QBrush._cuteInside(address, self)
+
+    @fillRule.GET
+    def _getFillRule(self) -> Qt.FillRule:
+      """
+      Reads Qt's data member 'Qt::FillRule
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillRule'.
+      """
+      #  reads the data member Qt::FillRule
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillRule
+      return Qt.FillRule(self.uglySide.call(
+          'ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData8fillR'
+          'ule',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @dirty.SET
+    def _setDirty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::dirty'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('dirty', value, int)
+      #  writes the data member int
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::dirty
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData5dirty',
+          value,
+      )
+
+    @path.SET
+    def _setPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::path'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('path', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::path
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData4path',
+          self._valueOf(value),
+      )
+
+    @pen.SET
+    def _setPen(self, value: QPen) -> None:
+      """
+      Writes Qt's data member 'QPen
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::pen'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPen
+      if not isinstance(value, QPen):
+        raise TypeException('pen', value, QPen)
+      #  writes the data member QPen
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::pen
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData3pen',
+          self._valueOf(value),
+      )
+
+    @strokeWidth.SET
+    def _setStrokeWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::strokeWidth'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('strokeWidth', value, int, float)
+      #  writes the data member float
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::strokeWidth
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData11stro'
+          'keWidth',
+          value,
+      )
+
+    @triangulationScale.SET
+    def _setTriangulationScale(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::triangulationScale'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('triangulationScale', value, int, float)
+      #  writes the data member float
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::
+      #      triangulationScale
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData18tria'
+          'ngulationScale',
+          value,
+      )
+
+    @fillColor.SET
+    def _setFillColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillColor'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('fillColor', value, QColor)
+      #  writes the data member QColor
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillColor
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData9fillC'
+          'olor',
+          self._valueOf(value),
+      )
+
+    @brush.SET
+    def _setBrush(self, value: QBrush) -> None:
+      """
+      Writes Qt's data member 'QBrush
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::brush'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QBrush
+      if not isinstance(value, QBrush):
+        raise TypeException('brush', value, QBrush)
+      #  writes the data member QBrush
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::brush
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData5brush',
+          self._valueOf(value),
+      )
+
+    @fillRule.SET
+    def _setFillRule(self, value: Qt.FillRule) -> None:
+      """
+      Writes Qt's data member 'Qt::FillRule
+      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillRule'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.FillRule):
+        raise TypeException('fillRule', value, Qt.FillRule)
+      #  writes the data member Qt::FillRule
+      #      QQuickShapeSoftwareRenderer::ShapePathGuiData::fillRule
+      self.uglySide.call(
+          'ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData8fillR'
+          'ule',
+          value.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ShapePathGuiData:
+      """
+      Gives a new QQuickShapeSoftwareRenderer::ShapePathGuiData made by Qt's
+      copy constructor: a C++ QQuickShapeSoftwareRenderer::ShapePathGuiData
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QQuickShapeSoftwareRenderer.ShapePathGuiData(self)
+
+    def __deepcopy__(self, memo: dict) -> ShapePathGuiData:
+      """As '__copy__': C++ copies a QQuickShapeSoftwareRenderer::ShapePathGuiData whole."""
+      return QQuickShapeSoftwareRenderer.ShapePathGuiData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShapeSoftwareRenderer::ShapePathGuiData::ShapePathGuiData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapesoftwarerenderer-shapepathguidata.html
+      """
+      #  QQuickShapeSoftwareRenderer::ShapePathGuiData::ShapePathGuiData()
+      self._noteCreation(
+          QQuickShapeSoftwareRenderer.ShapePathGuiData, lambda: Rituals.call(
+              'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickShapeSoftwareRenderer.ShapePathGuiData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShapeSoftwareRenderer::ShapePathGuiData::ShapePathGuiData(const
+      QQuickShapeSoftwareRenderer::ShapePathGuiData &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapesoftwarerenderer-shapepathguidata.html
+
+      Parameters
+      ----------
+
+      other : QQuickShapeSoftwareRenderer.ShapePathGuiData
+        Passed on as a value: Qt reads the C++
+        QQuickShapeSoftwareRenderer::ShapePathGuiData, which stays Python's
+        own.
+      """
+      #  QQuickShapeSoftwareRenderer::ShapePathGuiData::ShapePathGuiData(
+      #      const QQuickShapeSoftwareRenderer::ShapePathGuiData &other)
+      self._noteCreation(
+          QQuickShapeSoftwareRenderer.ShapePathGuiData, lambda: Rituals.call(
+              'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1ER'
+              'KS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>': the list of
+  #  QQuickShapeSoftwareRenderer::ShapePathGuiData, which
+  #  'QList[ShapePathGuiData]' gives. It is made here, so that there is one
+  #  as soon as there can be a QQuickShapeSoftwareRenderer::ShapePathGuiData.
+  QList.createKind(
+      ShapePathGuiData, 'value',
+      make='ritual_list_make_QQuickShapeSoftwareRenderer__ShapePathGuiData',
+      add='ritual_list_add_QQuickShapeSoftwareRenderer__ShapePathGuiData',
+      size='ritual_list_size_QQuickShapeSoftwareRenderer__ShapePathGuiData',
+      at='ritual_list_at_QQuickShapeSoftwareRenderer__ShapePathGuiData',
+      drop='ritual_list_drop_QQuickShapeSoftwareRenderer__ShapePathGuiData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +603,7 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   #  be changed has no function writing it, and writing it is refused.
   m_node = Field()
   m_accDirty = Field()
+  m_sp = Field()
 
   #  Virtual Variables
 
@@ -180,6 +634,22 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     return self.uglySide.call(
         'ritual_get_27QQuickShapeSoftwareRenderer10m_accDirty',
     )
+
+  @m_sp.GET
+  def _getM_sp(self) -> QList[ShapePathGuiData]:
+    """
+    Reads Qt's data member
+    'QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>
+    QQuickShapeSoftwareRenderer::m_sp' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickShapeSoftwareRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ShapePathGuiData>
+    #      QQuickShapeSoftwareRenderer::m_sp
+    address = self.uglySide.call(
+        'ritual_get_27QQuickShapeSoftwareRenderer4m_sp',
+    )
+    return QList[QQuickShapeSoftwareRenderer.ShapePathGuiData]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +684,26 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     #  writes the data member int QQuickShapeSoftwareRenderer::m_accDirty
     self.uglySide.call(
         'ritual_set_27QQuickShapeSoftwareRenderer10m_accDirty', value,
+    )
+
+  @m_sp.SET
+  def _setM_sp(self, value: QList[ShapePathGuiData]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>
+    QQuickShapeSoftwareRenderer::m_sp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickShapeSoftwareRenderer.ShapePathGuiData](value)
+    if not isinstance(value, QList[QQuickShapeSoftwareRenderer.ShapePathGuiData]):
+      raise TypeException(
+          'm_sp', value, QList[QQuickShapeSoftwareRenderer.ShapePathGuiData])
+    #  writes the data member QList<ShapePathGuiData>
+    #      QQuickShapeSoftwareRenderer::m_sp
+    self.uglySide.call(
+        'ritual_set_27QQuickShapeSoftwareRenderer4m_sp',
+        self._valueOf(value),
     )
 
   @overload(int, QPainterPath)
@@ -535,11 +1025,14 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     """
     #  void QQuickShapeSoftwareRenderer::setFillGradient(int index,
     #      QQuickShapeGradient *gradient)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27QQuickShapeSoftwareRenderer15setFillGradientEiP19QQuick'
-        'ShapeGradient',
-        index, self._addressOf(gradient),
-    )
+        'ShapeGradient')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QQuickShapeSoftwareRenderer15setFillGradientEiP19'
+          'QQuickShapeGradient')
+    self.uglySide.call(ritual, index, self._addressOf(gradient))
 
   @overload(int, QQuickShapeGradient)
   @overload(int, NoneType)
@@ -567,11 +1060,14 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     """
     #  void QQuickShapeSoftwareRenderer::setStrokeGradient(int index,
     #      QQuickShapeGradient *gradient)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27QQuickShapeSoftwareRenderer17setStrokeGradientEiP19QQui'
-        'ckShapeGradient',
-        index, self._addressOf(gradient),
-    )
+        'ckShapeGradient')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QQuickShapeSoftwareRenderer17setStrokeGradientEiP'
+          '19QQuickShapeGradient')
+    self.uglySide.call(ritual, index, self._addressOf(gradient))
 
   @overload(int, QQuickItem)
   @overload(int, NoneType)
@@ -701,34 +1197,60 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickShapeSoftwareRenderer:
+    """
+    Gives a new QQuickShapeSoftwareRenderer made by Qt's copy constructor: a
+    C++ QQuickShapeSoftwareRenderer of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickShapeSoftwareRenderer(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickShapeSoftwareRenderer:
+    """As '__copy__': C++ copies a QQuickShapeSoftwareRenderer whole."""
+    return QQuickShapeSoftwareRenderer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()':
-      leans on 'QQuickShapeSoftwareRenderer::setFillGradient(int,
-      QQuickShapeGradient*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
-    - Qt's 'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const
-      QQuickShapeSoftwareRenderer &other)': leans on
-      'QQuickShapeSoftwareRenderer::setFillGradient(int,
-      QQuickShapeGradient*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapesoftwarerenderer.html
     """
-    raise NotImplementedError(
-        "'QQuickShapeSoftwareRenderer.__init__' has no cute function yet. "
-        "Qt's 'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()': "
-        "leans on 'QQuickShapeSoftwareRenderer::setFillGradient(int, "
-        "QQuickShapeGradient*)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken. Qt's "
-        "'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const "
-        "QQuickShapeSoftwareRenderer &other)': leans on "
-        "'QQuickShapeSoftwareRenderer::setFillGradient(int, "
-        "QQuickShapeGradient*)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+    #  QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()
+    self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.call(
+        'ritual_ZN27QQuickShapeSoftwareRendererC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickShapeSoftwareRenderer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const
+    QQuickShapeSoftwareRenderer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapesoftwarerenderer.html
+
+    Parameters
+    ----------
+
+    other : QQuickShapeSoftwareRenderer
+      Passed on as a value: Qt reads the C++ QQuickShapeSoftwareRenderer,
+      which stays Python's own.
+    """
+    #  QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const
+    #      QQuickShapeSoftwareRenderer &other)
+    self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.call(
+        'ritual_ZN27QQuickShapeSoftwareRendererC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -46,11 +46,11 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::PersistentValueStorage that has a ritual and
-  that Python can call so far, 6 names in all: 'allocate', 'free', 'mark',
-  'clearFreePageHint', 'getEngine', 'freeUnchecked'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QV4::PersistentValueStorage that Python can read are attributes, 1 in all:
-  'engine'; see the section 'NAMESPACE'.
+  that Python can call so far, 7 names in all: 'allocate', 'free', 'mark',
+  'clearFreePageHint', 'getEngine', 'freeUnchecked', 'freePage'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::PersistentValueStorage that Python can read are attributes, 3 in all:
+  'engine', 'firstPage', 'freePageHint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +58,12 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   - Qt's 'QV4::PersistentValueStorage::~PersistentValueStorage()': the
     destructor: Python removes its C++ QV4::PersistentValueStorage by it, and
     has no other use for it.
-  - Qt's 'void QV4::PersistentValueStorage::freePage(void *page)': names
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member void *
-    QV4::PersistentValueStorage::firstPage': gives 'void', which has no cute
-    class yet.
-  - Qt's 'reads the data member void *
-    QV4::PersistentValueStorage::freePageHint': gives 'void', which has no
-    cute class yet.
+  - Qt's 'writes the data member void *
+    QV4::PersistentValueStorage::firstPage': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member void *
+    QV4::PersistentValueStorage::freePageHint': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,8 +83,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::PersistentValueStorage back gives a copy the
     ritual made for Python, in a new cute QV4::PersistentValueStorage.
   - Each name of Qt's QV4::PersistentValueStorage that has no cute function
-    yet, 'begin', 'end', 'freePage', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'begin', 'end', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QV4::PersistentValueStorage, each a class
@@ -106,14 +104,14 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     be made from Python: one comes out of a function of another class that
     gives one back. The data members of Qt's
     QV4::PersistentValueStorage::Iterator that Python can read are
-    attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'p', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'reads the data member void *
-      QV4::PersistentValueStorage::Iterator::p': gives 'void', which has no
-      cute class yet.
+    - Qt's 'writes the data member void *
+      QV4::PersistentValueStorage::Iterator::p': a data member of a type
+      Python has no way to hand over yet.
 
     What has no ritual
     ------------------
@@ -160,6 +158,7 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     #  itself, so a change made through it changes this object, as in C++.
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
+    p = Field()
     index = Field()
 
     #  Virtual Variables
@@ -167,6 +166,18 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @p.GET
+    def _getP(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QV4::PersistentValueStorage::Iterator::p'.
+      """
+      #  reads the data member void *
+      #      QV4::PersistentValueStorage::Iterator::p
+      return self.uglySide.call(
+          'ritual_get_3QV422PersistentValueStorage8Iterator1p',
+      )
 
     @index.GET
     def _getIndex(self) -> int:
@@ -247,23 +258,24 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     @staticmethod
     def __init__(*__, **_) -> Never:
       """
-      - Qt's 'QV4::PersistentValueStorage::Iterator::Iterator(const Iterator
-        &o)': Qt's library has no name for it, and its code in Qt's source
-        does not compile apart from its file: unknown type name 'Page'.
       - Qt's 'QV4::PersistentValueStorage::Iterator::Iterator(void *p, int
         idx)': Qt's library has no name for it, and its code in Qt's source
+        does not compile apart from its file: member access into incomplete
+        type 'Page'.
+      - Qt's 'QV4::PersistentValueStorage::Iterator::Iterator(const Iterator
+        &o)': Qt's library has no name for it, and its code in Qt's source
         does not compile apart from its file: member access into incomplete
         type 'Page'.
       """
       raise NotImplementedError(
           "'QV4.PersistentValueStorage.Iterator.__init__' has no cute "
           "function yet. Qt's "
-          "'QV4::PersistentValueStorage::Iterator::Iterator(const Iterator "
-          "&o)': Qt's library has no name for it, and its code in Qt's "
-          "source does not compile apart from its file: unknown type name "
-          "'Page'. Qt's "
           "'QV4::PersistentValueStorage::Iterator::Iterator(void *p, int "
           "idx)': Qt's library has no name for it, and its code in Qt's "
+          "source does not compile apart from its file: member access into "
+          "incomplete type 'Page'. Qt's "
+          "'QV4::PersistentValueStorage::Iterator::Iterator(const Iterator "
+          "&o)': Qt's library has no name for it, and its code in Qt's "
           "source does not compile apart from its file: member access into "
           "incomplete type 'Page'.")
 
@@ -370,6 +382,31 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(v),
     )
 
+  @staticmethod
+  @overload(object)
+  def freePage(page: object) -> None:
+    """
+    Calls Qt's 'void QV4::PersistentValueStorage::freePage(void *page)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-persistentvaluestorage.html#freePage
+
+    Parameters
+    ----------
+
+    page : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QV4::PersistentValueStorage::freePage(void *page)
+    page = CuteMixin._memoryOf(page, None, True)
+    Rituals.call(
+        'ritual_ZN3QV422PersistentValueStorage8freePageEPv', page[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +438,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   engine = Field()
+  firstPage = Field()
+  freePageHint = Field()
 
   #  Virtual Variables
 
@@ -420,6 +459,27 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
         'ritual_get_3QV422PersistentValueStorage6engine',
     )
     return QV4.ExecutionEngine._cuteAt(address)
+
+  @firstPage.GET
+  def _getFirstPage(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QV4::PersistentValueStorage::firstPage'.
+    """
+    #  reads the data member void * QV4::PersistentValueStorage::firstPage
+    return self.uglySide.call(
+        'ritual_get_3QV422PersistentValueStorage9firstPage',
+    )
+
+  @freePageHint.GET
+  def _getFreePageHint(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QV4::PersistentValueStorage::freePageHint'.
+    """
+    #  reads the data member void * QV4::PersistentValueStorage::freePageHint
+    return self.uglySide.call(
+        'ritual_get_3QV422PersistentValueStorage12freePageHint',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -618,14 +678,3 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
         "'QV4::PersistentValueStorage::Iterator::Iterator(void*, int)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def freePage(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::PersistentValueStorage::freePage(void *page)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.PersistentValueStorage.freePage' has no cute function yet. "
-        "Qt's 'void QV4::PersistentValueStorage::freePage(void *page)': "
-        "names 'void', which has no cute class yet.")

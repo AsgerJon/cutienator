@@ -26,14 +26,19 @@ from ..QtCore import QList
 from . import QCanvasBrush, QCanvasBrushPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QCanvasGradient
+  from . import QCanvasGradient, QCanvasPainter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCanvasGradient = WAIT['QCanvasGradient']
+  QCanvasPainter = WAIT['QCanvasPainter']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
@@ -49,12 +54,12 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   -----------
 
   Every function of Qt's QCanvasGradientBrushPrivate that has a ritual and
-  that Python can call so far, 3 names in all: 'equals',
-  'generateGradientKey', 'get'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QCanvasGradientBrushPrivate that
-  Python can read are attributes, 7 in all: 'gradientStops', 'data',
-  'imageId', 'imageY', 'paint', 'dirty', 'textureId'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'equals',
+  'generateGradientKey', 'updateGradientTexture', 'get'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QCanvasGradientBrushPrivate that Python can read are attributes, 7 in all:
+  'gradientStops', 'data', 'imageId', 'imageY', 'paint', 'dirty',
+  'textureId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +73,7 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 a template; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  1 of the 7 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -82,9 +86,6 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanvasGradientBrushPrivate.
-  - Each name of Qt's QCanvasGradientBrushPrivate that has no cute function
-    yet, 'updateGradientTexture', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCanvasGradientBrushPrivate, each a class in
@@ -299,8 +300,8 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     ----------
 
     gradient : QCanvasGradient
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QCanvasGradient, which stays
+      Python's own.
 
     Returns
     -------
@@ -313,7 +314,7 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     #      *QCanvasGradientBrushPrivate::get(const QCanvasGradient &gradient)
     address = Rituals.call(
         'ritual_ZN27QCanvasGradientBrushPrivate3getERK15QCanvasGradient',
-        CuteMixin._addressOf(gradient),
+        CuteMixin._valueOf(gradient),
     )
     return QCanvasGradientBrushPrivate._cuteAt(address)
 
@@ -650,19 +651,28 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def updateGradientTexture(*__, **_) -> Never:
+  @overload(QCanvasPainter)
+  @overload(NoneType)
+  def updateGradientTexture(self, painter: Optional[QCanvasPainter]) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter
-    *painter)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'QCPAINTER_GRADIENT_SIZE'.
+    *painter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradientbrushprivate.html
+
+    Parameters
+    ----------
+
+    painter : Optional[QCanvasPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QCanvasGradientBrushPrivate.updateGradientTexture' has no cute "
-        "function yet. Qt's 'void "
-        "QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter "
-        "*painter)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'QCPAINTER_GRADIENT_SIZE'.")
+    #  void QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter
+    #      *painter)
+    self.uglySide.call(
+        'ritual_ZN27QCanvasGradientBrushPrivate21updateGradientTextureEP14Q'
+        'CanvasPainter',
+        self._addressOf(painter),
+    )

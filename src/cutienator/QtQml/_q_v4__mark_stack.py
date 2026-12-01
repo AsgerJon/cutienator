@@ -12,6 +12,7 @@ QV4::MarkStack binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -55,22 +56,22 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
   call so far, 7 names in all: 'push', 'isEmpty', 'remainingBeforeSoftLimit',
   'engine', 'drain', 'setSoftLimit', 'pop'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QV4::MarkStack that Python
-  can read are attributes, 2 in all: 'm_engine', 'm_drainRecursion'; see the
-  section 'NAMESPACE'.
+  can read are attributes, 6 in all: 'm_top', 'm_base', 'm_softLimit',
+  'm_hardLimit', 'm_engine', 'm_drainRecursion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::MarkStack::~MarkStack()': the destructor: Python removes its
     C++ QV4::MarkStack by it, and has no other use for it.
-  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_top': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_base': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_softLimit':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_hardLimit':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member Heap::Base ** QV4::MarkStack::m_top': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Heap::Base ** QV4::MarkStack::m_base': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Heap::Base ** QV4::MarkStack::m_softLimit':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Heap::Base ** QV4::MarkStack::m_hardLimit':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -132,6 +133,10 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_top = Field()
+  m_base = Field()
+  m_softLimit = Field()
+  m_hardLimit = Field()
   m_engine = Field()
   m_drainRecursion = Field()
 
@@ -140,6 +145,38 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_top.GET
+  def _getM_top(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::Base ** QV4::MarkStack::m_top'.
+    """
+    #  reads the data member Heap::Base ** QV4::MarkStack::m_top
+    return self.uglySide.call('ritual_get_3QV49MarkStack5m_top')
+
+  @m_base.GET
+  def _getM_base(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::Base ** QV4::MarkStack::m_base'.
+    """
+    #  reads the data member Heap::Base ** QV4::MarkStack::m_base
+    return self.uglySide.call('ritual_get_3QV49MarkStack6m_base')
+
+  @m_softLimit.GET
+  def _getM_softLimit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::Base ** QV4::MarkStack::m_softLimit'.
+    """
+    #  reads the data member Heap::Base ** QV4::MarkStack::m_softLimit
+    return self.uglySide.call('ritual_get_3QV49MarkStack11m_softLimit')
+
+  @m_hardLimit.GET
+  def _getM_hardLimit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::Base ** QV4::MarkStack::m_hardLimit'.
+    """
+    #  reads the data member Heap::Base ** QV4::MarkStack::m_hardLimit
+    return self.uglySide.call('ritual_get_3QV49MarkStack11m_hardLimit')
 
   @m_engine.GET
   def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:

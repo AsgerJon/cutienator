@@ -161,6 +161,9 @@ class QPlatformMenu(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformMenu'
+  #  The signals Qt declares in QPlatformMenu, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('aboutToShow', 'aboutToHide')
 
   #  The functions Qt calls itself that QPlatformMenu is the first to
   #  declare. A class of a program built on it can write one anew, and Qt

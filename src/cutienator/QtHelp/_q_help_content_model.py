@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -48,7 +49,9 @@ class QHelpContentModel(QAbstractItemModel):
   'createContentsForCurrentFilter', 'createContents', 'contentItemAt',
   'data', 'index', 'parent', 'rowCount', 'columnCount', 'isCreatingContents',
   'contentsCreationStarted', 'contentsCreated', 'insertContents'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QHelpContentModel that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +62,9 @@ class QHelpContentModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpContentModel::~QHelpContentModel()': the destructor: Python
     never removes a C++ QHelpContentModel.
-  - Qt's 'reads the data member QHelpContentModelPrivate *
-    QHelpContentModel::d': gives 'QHelpContentModelPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QHelpContentModelPrivate *
+    QHelpContentModel::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -138,6 +141,9 @@ class QHelpContentModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpContentModel'
+  #  The signals Qt declares in QHelpContentModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('contentsCreationStarted', 'contentsCreated')
 
   #  What C++ makes a QHelpContentModel of, unasked, where a
   #  QHelpContentModel is taken: the one argument of each constructor Qt does
@@ -155,12 +161,26 @@ class QHelpContentModel(QAbstractItemModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpContentModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QHelpContentModelPrivate * QHelpContentModel::d'.
+    """
+    #  reads the data member QHelpContentModelPrivate * QHelpContentModel::d
+    return self.uglySide.call('ritual_get_17QHelpContentModel1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

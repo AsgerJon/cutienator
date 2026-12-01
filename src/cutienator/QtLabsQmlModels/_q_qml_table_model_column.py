@@ -155,6 +155,15 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTableModelColumn'
+  #  The signals Qt declares in QQmlTableModelColumn, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexChanged', 'displayChanged', 'decorationChanged', 'editChanged',
+      'toolTipChanged', 'statusTipChanged', 'whatsThisChanged',
+      'fontChanged', 'textAlignmentChanged', 'backgroundChanged',
+      'foregroundChanged', 'checkStateChanged', 'accessibleTextChanged',
+      'accessibleDescriptionChanged', 'sizeHintChanged',
+  )
 
   #  What C++ makes a QQmlTableModelColumn of, unasked, where a
   #  QQmlTableModelColumn is taken: the one argument of each constructor Qt

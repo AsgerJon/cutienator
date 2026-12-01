@@ -49,9 +49,9 @@ class QQuickTranslate(QQuickTransform):
   -----------
 
   Every function of Qt's QQuickTranslate that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'x', 'setX', 'y',
-  'setY', 'applyTo', 'xChanged', 'yChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 10 names in all: 'metaObject', 'tr', 'x', 'setX', 'y',
+  'setY', 'applyTo', 'xChanged', 'yChanged', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,9 @@ class QQuickTranslate(QQuickTransform):
     own inner workings.
   - Qt's 'int QQuickTranslate::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickTranslatePrivate *QQuickTranslate::d_func()': gives
-    'QQuickTranslatePrivate', which has no cute class yet.
   - Qt's 'const QQuickTranslatePrivate *QQuickTranslate::d_func() const':
-    gives 'QQuickTranslatePrivate', which has no cute class yet.
+    takes in Python what 'QQuickTranslatePrivate *QQuickTranslate::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -140,6 +139,9 @@ class QQuickTranslate(QQuickTransform):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTranslate'
+  #  The signals Qt declares in QQuickTranslate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('xChanged', 'yChanged')
 
   #  What C++ makes a QQuickTranslate of, unasked, where a QQuickTranslate is
   #  taken: the one argument of each constructor Qt does not declare
@@ -325,3 +327,19 @@ class QQuickTranslate(QQuickTransform):
     """
     #  void QQuickTranslate::yChanged()
     self.uglySide.call('ritual_ZN15QQuickTranslate8yChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickTranslatePrivate *QQuickTranslate::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktranslate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickTranslatePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickTranslatePrivate *QQuickTranslate::d_func()
+    return self.uglySide.call('ritual_ZN15QQuickTranslate6d_funcEv')

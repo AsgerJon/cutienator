@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QRandomGenerator7Storage6engineEv": ["address", "address"],
+    "ritual_ZNK16QRandomGenerator7Storage6engineEv": ["address", "address"],
+    "ritual_ZN16QRandomGenerator7StorageC1Ev": ["address"],
+    "ritual_get_16QRandomGenerator7Storage5dummy": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QRandomGenerator7Storage5dummy": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

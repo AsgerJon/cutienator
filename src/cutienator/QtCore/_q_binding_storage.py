@@ -50,16 +50,16 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   'registerDependency', 'bindingData', 'reinitAfterThreadMove', 'clear',
   'registerDependency_helper', 'bindingData_helper'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's QBindingStorage
-  that Python can read are attributes, 1 in all: 'bindingStatus'; see the
-  section 'NAMESPACE'.
+  that Python can read are attributes, 2 in all: 'd', 'bindingStatus'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QBindingStorage::~QBindingStorage()': the destructor: Python
     removes its C++ QBindingStorage by it, and has no other use for it.
-  - Qt's 'reads the data member QBindingStorageData * QBindingStorage::d':
-    gives 'QBindingStorageData', which has no cute class yet.
+  - Qt's 'writes the data member QBindingStorageData * QBindingStorage::d': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -102,6 +102,7 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d = Field()
   bindingStatus = Field()
 
   #  Virtual Variables
@@ -109,6 +110,14 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QBindingStorageData * QBindingStorage::d'.
+    """
+    #  reads the data member QBindingStorageData * QBindingStorage::d
+    return self.uglySide.call('ritual_get_15QBindingStorage1d')
 
   @bindingStatus.GET
   def _getBindingStatus(self) -> Optional[QBindingStatus]:

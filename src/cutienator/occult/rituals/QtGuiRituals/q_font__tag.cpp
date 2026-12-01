@@ -35,15 +35,21 @@ QByteArray *ritual_ZNK5QFont3Tag8toStringEv(const QFont::Tag *self) {
 
 //  std::optional<Tag> QFont::Tag::fromValue(quint32 value)
 extern "C" Q_DECL_EXPORT
-std::optional<QFont::Tag> *ritual_ZN5QFont3Tag9fromValueEj(quint32 value) {
-  return new std::optional<QFont::Tag>(QFont::Tag::fromValue(value));
+QFont::Tag *ritual_ZN5QFont3Tag9fromValueEj(quint32 value) {
+  return [](std::optional<QFont::Tag> given) -> QFont::Tag * {
+    return given ? new QFont::Tag(std::move(*given)) : nullptr;
+  }(
+      QFont::Tag::fromValue(
+          value));
 }
 
 //  std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)
 extern "C" Q_DECL_EXPORT
-std::optional<QFont::Tag> *ritual_ZN5QFont3Tag10fromStringE14QAnyStringView(
+QFont::Tag *ritual_ZN5QFont3Tag10fromStringE14QAnyStringView(
     const QString *view) {
-  return new std::optional<QFont::Tag>(
+  return [](std::optional<QFont::Tag> given) -> QFont::Tag * {
+    return given ? new QFont::Tag(std::move(*given)) : nullptr;
+  }(
       QFont::Tag::fromString(
           QAnyStringView(*view)));
 }

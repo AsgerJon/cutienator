@@ -13,16 +13,21 @@ QSSGPipelineStateOverrideCommand binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtGui import QRhiGraphicsPipeline
 from . import QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -50,7 +55,15 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
 
   Every function of Qt's QSSGPipelineStateOverrideCommand that has a ritual
   and that Python can call so far, 1 name in all: 'addDebug'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGPipelineStateOverrideCommand that Python can read are attributes, 21 in
+  all: 'm_depthTestEnabled', 'm_depthWriteEnabled', 'm_blendEnabled',
+  'm_usesStencilReference', 'm_usesScissor', 'm_depthFunction', 'm_cullMode',
+  'm_polygonMode', 'm_stencilOpFrontState', 'm_stencilWriteMask',
+  'm_stencilReference', 'm_viewport', 'm_scissor', 'm_targetBlend0',
+  'm_targetBlend1', 'm_targetBlend2', 'm_targetBlend3', 'm_targetBlend4',
+  'm_targetBlend5', 'm_targetBlend6', 'm_targetBlend7'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +72,81 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
     'QSSGPipelineStateOverrideCommand::~QSSGPipelineStateOverrideCommand()':
     the destructor: Python removes its C++ QSSGPipelineStateOverrideCommand
     by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_depthTestEnabled': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_depthWriteEnabled': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_blendEnabled': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_usesStencilReference': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_usesScissor': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::CompareOp>
+    QSSGPipelineStateOverrideCommand::m_depthFunction': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::CullMode>
+    QSSGPipelineStateOverrideCommand::m_cullMode': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::PolygonMode>
+    QSSGPipelineStateOverrideCommand::m_polygonMode': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::StencilOpState>
+    QSSGPipelineStateOverrideCommand::m_stencilOpFrontState': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<quint32>
+    QSSGPipelineStateOverrideCommand::m_stencilWriteMask': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<quint32>
+    QSSGPipelineStateOverrideCommand::m_stencilReference': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<QRhiViewport>
+    QSSGPipelineStateOverrideCommand::m_viewport': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<QRhiScissor>
+    QSSGPipelineStateOverrideCommand::m_scissor': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend0': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend1': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend2': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend3': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend4': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend5': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend6': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend7': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -97,12 +185,371 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGPipelineStateOverrideCommand, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_depthTestEnabled = Field()
+  m_depthWriteEnabled = Field()
+  m_blendEnabled = Field()
+  m_usesStencilReference = Field()
+  m_usesScissor = Field()
+  m_depthFunction = Field()
+  m_cullMode = Field()
+  m_polygonMode = Field()
+  m_stencilOpFrontState = Field()
+  m_stencilWriteMask = Field()
+  m_stencilReference = Field()
+  m_viewport = Field()
+  m_scissor = Field()
+  m_targetBlend0 = Field()
+  m_targetBlend1 = Field()
+  m_targetBlend2 = Field()
+  m_targetBlend3 = Field()
+  m_targetBlend4 = Field()
+  m_targetBlend5 = Field()
+  m_targetBlend6 = Field()
+  m_targetBlend7 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_depthTestEnabled.GET
+  def _getM_depthTestEnabled(self) -> Optional[bool]:
+    """
+    Reads Qt's data member 'std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_depthTestEnabled'.
+    """
+    #  reads the data member std::optional<bool>
+    #      QSSGPipelineStateOverrideCommand::m_depthTestEnabled
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand18m_depthTestEnabled',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
+
+  @m_depthWriteEnabled.GET
+  def _getM_depthWriteEnabled(self) -> Optional[bool]:
+    """
+    Reads Qt's data member 'std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_depthWriteEnabled'.
+    """
+    #  reads the data member std::optional<bool>
+    #      QSSGPipelineStateOverrideCommand::m_depthWriteEnabled
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand19m_depthWriteEnabled',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
+
+  @m_blendEnabled.GET
+  def _getM_blendEnabled(self) -> Optional[bool]:
+    """
+    Reads Qt's data member 'std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_blendEnabled'.
+    """
+    #  reads the data member std::optional<bool>
+    #      QSSGPipelineStateOverrideCommand::m_blendEnabled
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_blendEnabled',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
+
+  @m_usesStencilReference.GET
+  def _getM_usesStencilReference(self) -> Optional[bool]:
+    """
+    Reads Qt's data member 'std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_usesStencilReference'.
+    """
+    #  reads the data member std::optional<bool>
+    #      QSSGPipelineStateOverrideCommand::m_usesStencilReference
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand22m_usesStencilRefere'
+        'nce',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
+
+  @m_usesScissor.GET
+  def _getM_usesScissor(self) -> Optional[bool]:
+    """
+    Reads Qt's data member 'std::optional<bool>
+    QSSGPipelineStateOverrideCommand::m_usesScissor'.
+    """
+    #  reads the data member std::optional<bool>
+    #      QSSGPipelineStateOverrideCommand::m_usesScissor
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand13m_usesScissor',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
+
+  @m_depthFunction.GET
+  def _getM_depthFunction(self) -> Optional[QRhiGraphicsPipeline.CompareOp]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::CompareOp>
+    QSSGPipelineStateOverrideCommand::m_depthFunction'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::CompareOp>
+    #      QSSGPipelineStateOverrideCommand::m_depthFunction
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand15m_depthFunction',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QRhiGraphicsPipeline.CompareOp(found)
+
+  @m_cullMode.GET
+  def _getM_cullMode(self) -> Optional[QRhiGraphicsPipeline.CullMode]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::CullMode>
+    QSSGPipelineStateOverrideCommand::m_cullMode'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::CullMode>
+    #      QSSGPipelineStateOverrideCommand::m_cullMode
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand10m_cullMode',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QRhiGraphicsPipeline.CullMode(found)
+
+  @m_polygonMode.GET
+  def _getM_polygonMode(self) -> Optional[QRhiGraphicsPipeline.PolygonMode]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::PolygonMode>
+    QSSGPipelineStateOverrideCommand::m_polygonMode'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::PolygonMode>
+    #      QSSGPipelineStateOverrideCommand::m_polygonMode
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand13m_polygonMode',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QRhiGraphicsPipeline.PolygonMode(found)
+
+  @m_stencilOpFrontState.GET
+  def _getM_stencilOpFrontState(
+      self,
+  ) -> Optional[QRhiGraphicsPipeline.StencilOpState]:
+    """
+    Reads Qt's data member
+    'std::optional<QRhiGraphicsPipeline::StencilOpState>
+    QSSGPipelineStateOverrideCommand::m_stencilOpFrontState'.
+    """
+    #  reads the data member
+    #      std::optional<QRhiGraphicsPipeline::StencilOpState>
+    #      QSSGPipelineStateOverrideCommand::m_stencilOpFrontState
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand21m_stencilOpFrontSta'
+        'te',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.StencilOpState._cuteOwning(address)
+
+  @m_stencilWriteMask.GET
+  def _getM_stencilWriteMask(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<quint32>
+    QSSGPipelineStateOverrideCommand::m_stencilWriteMask'.
+    """
+    #  reads the data member std::optional<quint32>
+    #      QSSGPipelineStateOverrideCommand::m_stencilWriteMask
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand18m_stencilWriteMask',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
+  @m_stencilReference.GET
+  def _getM_stencilReference(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<quint32>
+    QSSGPipelineStateOverrideCommand::m_stencilReference'.
+    """
+    #  reads the data member std::optional<quint32>
+    #      QSSGPipelineStateOverrideCommand::m_stencilReference
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand18m_stencilReference',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
+  @m_viewport.GET
+  def _getM_viewport(self) -> Optional[QRhiViewport]:
+    """
+    Reads Qt's data member 'std::optional<QRhiViewport>
+    QSSGPipelineStateOverrideCommand::m_viewport'.
+    """
+    #  reads the data member std::optional<QRhiViewport>
+    #      QSSGPipelineStateOverrideCommand::m_viewport
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand10m_viewport',
+    )
+    if address is None:
+      return None
+    from ..QtGui import QRhiViewport
+    return QRhiViewport._cuteOwning(address)
+
+  @m_scissor.GET
+  def _getM_scissor(self) -> Optional[QRhiScissor]:
+    """
+    Reads Qt's data member 'std::optional<QRhiScissor>
+    QSSGPipelineStateOverrideCommand::m_scissor'.
+    """
+    #  reads the data member std::optional<QRhiScissor>
+    #      QSSGPipelineStateOverrideCommand::m_scissor
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand9m_scissor',
+    )
+    if address is None:
+      return None
+    from ..QtGui import QRhiScissor
+    return QRhiScissor._cuteOwning(address)
+
+  @m_targetBlend0.GET
+  def _getM_targetBlend0(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend0'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend0
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend0',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend1.GET
+  def _getM_targetBlend1(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend1'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend1
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend1',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend2.GET
+  def _getM_targetBlend2(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend2'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend2
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend2',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend3.GET
+  def _getM_targetBlend3(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend3'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend3
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend3',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend4.GET
+  def _getM_targetBlend4(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend4'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend4
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend4',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend5.GET
+  def _getM_targetBlend5(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend5'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend5
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend5',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend6.GET
+  def _getM_targetBlend6(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend6'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend6
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend6',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
+
+  @m_targetBlend7.GET
+  def _getM_targetBlend7(self) -> Optional[QRhiGraphicsPipeline.TargetBlend]:
+    """
+    Reads Qt's data member 'std::optional<QRhiGraphicsPipeline::TargetBlend>
+    QSSGPipelineStateOverrideCommand::m_targetBlend7'.
+    """
+    #  reads the data member std::optional<QRhiGraphicsPipeline::TargetBlend>
+    #      QSSGPipelineStateOverrideCommand::m_targetBlend7
+    address = self.uglySide.call(
+        'ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend7',
+    )
+    if address is None:
+      return None
+    return QRhiGraphicsPipeline.TargetBlend._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

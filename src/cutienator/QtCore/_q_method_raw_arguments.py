@@ -7,13 +7,18 @@ QMethodRawArguments binding of the Qt C++
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
@@ -29,7 +34,9 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QMethodRawArguments yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QMethodRawArguments that
+  Python can read are attributes, 1 in all: 'arguments'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -37,8 +44,8 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMethodRawArguments::~QMethodRawArguments()': the destructor:
     Python removes its C++ QMethodRawArguments by it, and has no other use
     for it.
-  - Qt's 'reads the data member void ** QMethodRawArguments::arguments':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member void ** QMethodRawArguments::arguments': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -76,12 +83,26 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMethodRawArguments, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  arguments = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @arguments.GET
+  def _getArguments(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void ** QMethodRawArguments::arguments'.
+    """
+    #  reads the data member void ** QMethodRawArguments::arguments
+    return self.uglySide.call('ritual_get_19QMethodRawArguments9arguments')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

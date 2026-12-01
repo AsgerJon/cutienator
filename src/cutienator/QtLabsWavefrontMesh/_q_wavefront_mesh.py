@@ -53,12 +53,12 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWavefrontMesh that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'source', 'setSource',
+  call so far, 19 names in all: 'metaObject', 'tr', 'source', 'setSource',
   'lastError', 'setLastError', 'validateAttributes', 'updateGeometry', 'log',
   'projectionPlaneV', 'setProjectionPlaneV', 'projectionPlaneW',
   'setProjectionPlaneW', 'sourceChanged', 'lastErrorChanged',
-  'projectionPlaneVChanged', 'projectionPlaneWChanged', 'readData'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'projectionPlaneVChanged', 'projectionPlaneWChanged', 'readData', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +69,8 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWavefrontMesh::~QWavefrontMesh()': the destructor: Python never
     removes a C++ QWavefrontMesh.
-  - Qt's 'QWavefrontMeshPrivate *QWavefrontMesh::d_func()': gives
-    'QWavefrontMeshPrivate', which has no cute class yet.
-  - Qt's 'const QWavefrontMeshPrivate *QWavefrontMesh::d_func() const': gives
-    'QWavefrontMeshPrivate', which has no cute class yet.
+  - Qt's 'const QWavefrontMeshPrivate *QWavefrontMesh::d_func() const': takes
+    in Python what 'QWavefrontMeshPrivate *QWavefrontMesh::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -169,6 +167,12 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWavefrontMesh'
+  #  The signals Qt declares in QWavefrontMesh, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'lastErrorChanged', 'projectionPlaneVChanged',
+      'projectionPlaneWChanged',
+  )
 
   #  What C++ makes a QWavefrontMesh of, unasked, where a QWavefrontMesh is
   #  taken: the one argument of each constructor Qt does not declare
@@ -596,3 +600,19 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
     """
     #  void QWavefrontMesh::readData()
     self.uglySide.call('ritual_ZN14QWavefrontMesh8readDataEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWavefrontMeshPrivate *QWavefrontMesh::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwavefrontmesh.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWavefrontMeshPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWavefrontMeshPrivate *QWavefrontMesh::d_func()
+    return self.uglySide.call('ritual_ZN14QWavefrontMesh6d_funcEv')

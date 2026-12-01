@@ -52,14 +52,14 @@ class QQuickScrollIndicator(QQuickControl):
   -----------
 
   Every function of Qt's QQuickScrollIndicator that has a ritual and that
-  Python can call so far, 26 names in all: 'metaObject', 'tr',
+  Python can call so far, 27 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'size', 'position', 'isActive', 'setActive',
   'orientation', 'setOrientation', 'isHorizontal', 'isVertical',
   'minimumSize', 'setMinimumSize', 'visualSize', 'visualPosition', 'setSize',
   'setPosition', 'sizeChanged', 'positionChanged', 'activeChanged',
   'orientationChanged', 'minimumSizeChanged', 'visualSizeChanged',
-  'visualPositionChanged', 'touchEvent', 'accessibleRole'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'visualPositionChanged', 'touchEvent', 'accessibleRole', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,11 +70,9 @@ class QQuickScrollIndicator(QQuickControl):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickScrollIndicator::qt_qmlMarker_attached()': one of Qt's
     own inner workings.
-  - Qt's 'QQuickScrollIndicatorPrivate *QQuickScrollIndicator::d_func()':
-    gives 'QQuickScrollIndicatorPrivate', which has no cute class yet.
   - Qt's 'const QQuickScrollIndicatorPrivate *QQuickScrollIndicator::d_func()
-    const': gives 'QQuickScrollIndicatorPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickScrollIndicatorPrivate
+    *QQuickScrollIndicator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -187,6 +185,13 @@ class QQuickScrollIndicator(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScrollIndicator'
+  #  The signals Qt declares in QQuickScrollIndicator, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'sizeChanged', 'positionChanged', 'activeChanged',
+      'orientationChanged', 'minimumSizeChanged', 'visualSizeChanged',
+      'visualPositionChanged',
+  )
 
   #  Fallback Variables
 
@@ -611,3 +616,20 @@ class QQuickScrollIndicator(QQuickControl):
       ritual = (
           'ritual_own_ZN21QQuickScrollIndicator10touchEventEP11QTouchEvent')
     self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickScrollIndicatorPrivate
+    *QQuickScrollIndicator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickscrollindicator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickScrollIndicatorPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickScrollIndicatorPrivate *QQuickScrollIndicator::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickScrollIndicator6d_funcEv')

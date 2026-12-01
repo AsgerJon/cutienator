@@ -19,7 +19,13 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QJsonObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStaticPlugin(CuteMixin, metaclass=MetaCute):
@@ -35,23 +41,21 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStaticPlugin that has a ritual and that Python can
-  call so far, 1 name in all: 'metaData'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QStaticPlugin that Python can
-  read are attributes, 1 in all: 'rawMetaDataSize'; see the section
-  'NAMESPACE'.
+  call so far, 1 name in all: 'metaData'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QStaticPlugin that Python
+  can read are attributes, 3 in all: 'instance', 'rawMetaDataSize',
+  'rawMetaData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
-    QtPluginMetaDataFunction m)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QStaticPlugin::~QStaticPlugin()': the destructor: Python removes
     its C++ QStaticPlugin by it, and has no other use for it.
-  - Qt's 'reads the data member QtPluginInstanceFunction
-    QStaticPlugin::instance': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member const void * QStaticPlugin::rawMetaData':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member QtPluginInstanceFunction
+    QStaticPlugin::instance': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member const void * QStaticPlugin::rawMetaData': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,13 +98,24 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  instance = Field()
   rawMetaDataSize = Field()
+  rawMetaData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @instance.GET
+  def _getInstance(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPluginInstanceFunction
+    QStaticPlugin::instance'.
+    """
+    #  reads the data member QtPluginInstanceFunction QStaticPlugin::instance
+    return self.uglySide.call('ritual_get_13QStaticPlugin8instance')
 
   @rawMetaDataSize.GET
   def _getRawMetaDataSize(self) -> int:
@@ -109,6 +124,14 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member qsizetype QStaticPlugin::rawMetaDataSize
     return self.uglySide.call('ritual_get_13QStaticPlugin15rawMetaDataSize')
+
+  @rawMetaData.GET
+  def _getRawMetaData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QStaticPlugin::rawMetaData'.
+    """
+    #  reads the data member const void * QStaticPlugin::rawMetaData
+    return self.uglySide.call('ritual_get_13QStaticPlugin11rawMetaData')
 
   def metaData(self) -> QJsonObject:
     """
@@ -183,6 +206,37 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     #  QStaticPlugin::QStaticPlugin(const QStaticPlugin &other)
     self._noteCreation(QStaticPlugin, lambda: Rituals.call(
         'ritual_ZN13QStaticPluginC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def __init__(self, i: Optional[int], m: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
+    QtPluginMetaDataFunction m)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstaticplugin.html#QStaticPlugin
+
+    Parameters
+    ----------
+
+    i : Optional[int]
+      The address of a 'QObject *(*)()', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    m : Optional[int]
+      The address of a 'QPluginMetaData (*)()', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
+    #      QtPluginMetaDataFunction m)
+    self._noteCreation(QStaticPlugin, lambda: Rituals.call(
+        'ritual_ZN13QStaticPluginC1EPFP7QObjectvEPF15QPluginMetaDatavE',
+        i, m,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

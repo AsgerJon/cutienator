@@ -353,11 +353,11 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QPointF
     return QList[QPointF]._cuteOwning(address)
 
-  @overload(list, QPointF, int)
-  @overload(list, NoneType, int)
+  @overload(object, QPointF, int)
+  @overload(object, NoneType, int)
   def advancesForGlyphIndexes(
       self,
-      glyphIndexes: list,
+      glyphIndexes: object,
       advances: Optional[QPointF],
       numGlyphs: int,
   ) -> bool:
@@ -371,9 +371,12 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    glyphIndexes : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphIndexes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     advances : Optional[QPointF]
       Passed on as the address of its C++ object. None is passed on as no
@@ -384,18 +387,17 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     """
     #  bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
     #      QPointF *advances, int numGlyphs) const
-    glyphIndexes = (ctypes.c_uint * len(glyphIndexes))(*glyphIndexes)
+    glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, False)
     return self.uglySide.call(
         'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi',
-        ctypes.addressof(glyphIndexes), self._addressOf(advances, 'QPointF'),
-        numGlyphs,
+        glyphIndexes[0], self._addressOf(advances, 'QPointF'), numGlyphs,
     )
 
-  @overload(list, QPointF, int, LayoutFlags)
-  @overload(list, NoneType, int, LayoutFlags)
+  @overload(object, QPointF, int, LayoutFlags)
+  @overload(object, NoneType, int, LayoutFlags)
   def advancesForGlyphIndexes(
       self,
-      glyphIndexes: list,
+      glyphIndexes: object,
       advances: Optional[QPointF],
       numGlyphs: int,
       layoutFlags: LayoutFlags,
@@ -411,9 +413,12 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    glyphIndexes : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphIndexes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     advances : Optional[QPointF]
       Passed on as the address of its C++ object. None is passed on as no
@@ -427,12 +432,12 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     """
     #  bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
     #      QPointF *advances, int numGlyphs, LayoutFlags layoutFlags) const
-    glyphIndexes = (ctypes.c_uint * len(glyphIndexes))(*glyphIndexes)
+    glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, False)
     return self.uglySide.call(
         'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi6QFlagsI'
         'NS_10LayoutFlagEE',
-        ctypes.addressof(glyphIndexes), self._addressOf(advances, 'QPointF'),
-        numGlyphs, layoutFlags.value,
+        glyphIndexes[0], self._addressOf(advances, 'QPointF'), numGlyphs,
+        layoutFlags.value,
     )
 
   @overload(QChar, int)

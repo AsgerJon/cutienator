@@ -1,0 +1,41 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtCanva",
+    "sPainter/6.12.0/QtCanvasPainter/private/qcrhicolorglyphcache_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK20QCRhiColorGlyphCache8GlyphKeyeqERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1Ev": ["address"],
+    "ritual_get_20QCRhiColorGlyphCache8GlyphKey6faceId": [
+      "address", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache8GlyphKey6faceId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache8GlyphKey5glyph": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache8GlyphKey5glyph": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache8GlyphKey9pixelSize": [
+      "int", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache8GlyphKey9pixelSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache8GlyphKey5scale": ["float", "address"],
+    "ritual_set_20QCRhiColorGlyphCache8GlyphKey5scale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache8GlyphKey5color": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache8GlyphKey5color": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

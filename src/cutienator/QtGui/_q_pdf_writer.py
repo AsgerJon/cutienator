@@ -50,13 +50,13 @@ class QPdfWriter(QObject, QPagedPaintDevice):
   -----------
 
   Every function of Qt's QPdfWriter that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'setPdfVersion',
+  call so far, 25 names in all: 'metaObject', 'tr', 'setPdfVersion',
   'pdfVersion', 'title', 'setTitle', 'creator', 'setCreator', 'documentId',
   'setDocumentId', 'author', 'setAuthor', 'newPage', 'setResolution',
   'resolution', 'setDocumentXmpMetadata', 'documentXmpMetadata',
   'addFileAttachment', 'colorModel', 'setColorModel', 'outputIntent',
-  'setOutputIntent', 'paintEngine', 'metric'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'setOutputIntent', 'paintEngine', 'metric', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfWriter::~QPdfWriter()': the destructor: Python never removes a
     C++ QPdfWriter.
-  - Qt's 'QPdfWriterPrivate *QPdfWriter::d_func()': gives
-    'QPdfWriterPrivate', which has no cute class yet.
-  - Qt's 'const QPdfWriterPrivate *QPdfWriter::d_func() const': gives
-    'QPdfWriterPrivate', which has no cute class yet.
+  - Qt's 'const QPdfWriterPrivate *QPdfWriter::d_func() const': takes in
+    Python what 'QPdfWriterPrivate *QPdfWriter::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -683,3 +681,19 @@ class QPdfWriter(QObject, QPagedPaintDevice):
         '2_',
         fileName, self._valueOf(data), mimeType,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPdfWriterPrivate *QPdfWriter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfwriter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPdfWriterPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QPdfWriterPrivate *QPdfWriter::d_func()
+    return self.uglySide.call('ritual_ZN10QPdfWriter6d_funcEv')

@@ -188,6 +188,9 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickColorDialogImpl'
+  #  The signals Qt declares in QQuickColorDialogImpl, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('colorChanged', 'specChanged')
 
   #  Fallback Variables
 

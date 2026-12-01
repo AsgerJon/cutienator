@@ -19,10 +19,10 @@ from ..QtCore import QObject
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QOpcUaClient, QOpcUaEnumDefinition
+  from . import QOpcUaClient, QOpcUaEnumDefinition, QOpcUaExtensionObject
   from . import QOpcUaGenericStructHandlerPrivate, QOpcUaGenericStructValue
   from . import QOpcUaStructureDefinition
 else:
@@ -31,6 +31,8 @@ else:
   #  see 'WAIT'.
   QOpcUaClient = WAIT['QOpcUaClient']
   QOpcUaEnumDefinition = WAIT['QOpcUaEnumDefinition']
+  QOpcUaExtensionObject = WAIT['QOpcUaExtensionObject']
+  QOpcUaGenericStructValue = WAIT['QOpcUaGenericStructValue']
   QOpcUaStructureDefinition = WAIT['QOpcUaStructureDefinition']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,8 +52,8 @@ class QOpcUaGenericStructHandler(QObject):
   -----------
 
   Every function of Qt's QOpcUaGenericStructHandler that has a ritual and
-  that Python can call so far, 17 names in all: 'metaObject', 'tr', 'd_func',
-  'initialize', 'createGenericStructValueForTypeId',
+  that Python can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'decode', 'encode', 'createGenericStructValueForTypeId',
   'structureDefinitionForBinaryEncodingId', 'structureDefinitionForTypeId',
   'enumDefinitionForTypeId', 'typeNameForBinaryEncodingId',
   'typeNameForTypeId', 'isAbstractTypeId', 'addCustomStructureDefinition',
@@ -72,12 +74,6 @@ class QOpcUaGenericStructHandler(QObject):
     takes.
   - Qt's 'QOpcUaGenericStructHandler::~QOpcUaGenericStructHandler()': the
     destructor: Python never removes a C++ QOpcUaGenericStructHandler.
-  - Qt's 'std::optional<QOpcUaGenericStructValue>
-    QOpcUaGenericStructHandler::decode(const QOpcUaExtensionObject
-    &extensionObject) const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<QOpcUaExtensionObject>
-    QOpcUaGenericStructHandler::encode(const QOpcUaGenericStructValue
-    &value)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -98,9 +94,6 @@ class QOpcUaGenericStructHandler(QObject):
   - Qt tells when it has removed the C++ QOpcUaGenericStructHandler. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOpcUaGenericStructHandler that has no cute function
-    yet, 'decode', 'encode', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaGenericStructHandler, each a class in
@@ -174,6 +167,9 @@ class QOpcUaGenericStructHandler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaGenericStructHandler'
+  #  The signals Qt declares in QOpcUaGenericStructHandler, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('initializedChanged',)
 
   #  A C++ QOpcUaGenericStructHandler Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -213,6 +209,46 @@ class QOpcUaGenericStructHandler(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QOpcUaExtensionObject)
+  def decode(
+      self,
+      extensionObject: QOpcUaExtensionObject,
+  ) -> Optional[QOpcUaGenericStructValue]:
+    """
+    Calls Qt's 'std::optional<QOpcUaGenericStructValue>
+    QOpcUaGenericStructHandler::decode(const QOpcUaExtensionObject
+    &extensionObject) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuagenericstructhandler.html#decode
+
+    Parameters
+    ----------
+
+    extensionObject : QOpcUaExtensionObject
+      Passed on as a value: Qt reads the C++ QOpcUaExtensionObject, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QOpcUaGenericStructValue]
+      A new cute QOpcUaGenericStructValue around the copy Qt gave back.
+      Python owns it. None where Qt gave back none.
+    """
+    #  std::optional<QOpcUaGenericStructValue>
+    #      QOpcUaGenericStructHandler::decode(const QOpcUaExtensionObject
+    #      &extensionObject) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QOpcUaGenericStructHandler6decodeERK21QOpcUaExtensionO'
+        'bject',
+        self._valueOf(extensionObject),
+    )
+    if address is None:
+      return None
+    from . import QOpcUaGenericStructValue
+    return QOpcUaGenericStructValue._cuteOwning(address)
 
   @overload(str)
   def structureDefinitionForBinaryEncodingId(
@@ -585,6 +621,46 @@ class QOpcUaGenericStructHandler(QObject):
         'ritual_ZN26QOpcUaGenericStructHandler10initializeEv',
     )
 
+  @overload(QOpcUaGenericStructValue)
+  def encode(
+      self,
+      value: QOpcUaGenericStructValue,
+  ) -> Optional[QOpcUaExtensionObject]:
+    """
+    Calls Qt's 'std::optional<QOpcUaExtensionObject>
+    QOpcUaGenericStructHandler::encode(const QOpcUaGenericStructValue
+    &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuagenericstructhandler.html#encode
+
+    Parameters
+    ----------
+
+    value : QOpcUaGenericStructValue
+      Passed on as a value: Qt reads the C++ QOpcUaGenericStructValue, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QOpcUaExtensionObject]
+      A new cute QOpcUaExtensionObject around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<QOpcUaExtensionObject>
+    #      QOpcUaGenericStructHandler::encode(const QOpcUaGenericStructValue
+    #      &value)
+    address = self.uglySide.call(
+        'ritual_ZN26QOpcUaGenericStructHandler6encodeERK24QOpcUaGenericStru'
+        'ctValue',
+        self._valueOf(value),
+    )
+    if address is None:
+      return None
+    from . import QOpcUaExtensionObject
+    return QOpcUaExtensionObject._cuteOwning(address)
+
   @overload(str)
   def createGenericStructValueForTypeId(
       self,
@@ -730,30 +806,3 @@ class QOpcUaGenericStructHandler(QObject):
         'ritual_ZN26QOpcUaGenericStructHandler18initializedChangedEb',
         initialized,
     )
-
-  @staticmethod
-  def decode(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QOpcUaGenericStructValue>
-    QOpcUaGenericStructHandler::decode(const QOpcUaExtensionObject
-    &extensionObject) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaGenericStructHandler.decode' has no cute function yet. Qt's "
-        "'std::optional<QOpcUaGenericStructValue> "
-        "QOpcUaGenericStructHandler::decode(const QOpcUaExtensionObject "
-        "&extensionObject) const': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def encode(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QOpcUaExtensionObject>
-    QOpcUaGenericStructHandler::encode(const QOpcUaGenericStructValue
-    &value)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaGenericStructHandler.encode' has no cute function yet. Qt's "
-        "'std::optional<QOpcUaExtensionObject> "
-        "QOpcUaGenericStructHandler::encode(const QOpcUaGenericStructValue "
-        "&value)': gives a type Python has no way to take yet.")

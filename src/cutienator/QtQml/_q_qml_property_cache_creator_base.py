@@ -54,21 +54,14 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyCacheCreatorBase that has a ritual and
-  that Python can call so far, 4 names in all: 'tr',
+  that Python can call so far, 6 names in all: 'tr',
+  'metaTypeForPropertyType', 'listTypeForPropertyType',
   'propertyTypeForMetaType', 'canCreateClassNameTypeByUrl', 'explain'. It can
   be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::optional<QMetaType>
-    QQmlPropertyCacheCreatorBase::metaTypeForPropertyType(QV4::
-    CompiledData::CommonType type)': gives a type Python has no way to take
-    yet.
-  - Qt's 'std::optional<QMetaType>
-    QQmlPropertyCacheCreatorBase::listTypeForPropertyType(QV4::
-    CompiledData::CommonType type)': gives a type Python has no way to take
-    yet.
   - Qt's 'QQmlPropertyCacheCreatorBase::~QQmlPropertyCacheCreatorBase()': the
     destructor: Python removes its C++ QQmlPropertyCacheCreatorBase by it,
     and has no other use for it.
@@ -76,8 +69,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  2 of the 11 functions Qt declares: 2 leans on
+  'QQmlPropertyCacheCreatorBase.
 
   What to expect
   --------------
@@ -93,8 +86,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     ritual made for Python, in a new cute QQmlPropertyCacheCreatorBase.
   - Each name of Qt's QQmlPropertyCacheCreatorBase that has no cute function
     yet, 'createClassNameForInlineComponent', 'createClassNameTypeByUrl',
-    'listTypeForPropertyType', 'metaTypeForPropertyType', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QQmlPropertyCacheCreatorBase, each a class
@@ -434,6 +427,84 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QV4.CompiledData.CommonType)
+  def metaTypeForPropertyType(
+      type: QV4.CompiledData.CommonType,
+  ) -> Optional[QMetaType]:
+    """
+    Calls Qt's 'std::optional<QMetaType>
+    QQmlPropertyCacheCreatorBase::metaTypeForPropertyType(QV4::
+    CompiledData::CommonType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycachecreatorbase.html
+
+    Parameters
+    ----------
+
+    type : QV4.CompiledData.CommonType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QMetaType]
+      A new cute QMetaType around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QMetaType>
+    #      QQmlPropertyCacheCreatorBase::metaTypeForPropertyType(QV4::
+    #      CompiledData::CommonType type)
+    address = Rituals.call(
+        'ritual_ZN28QQmlPropertyCacheCreatorBase23metaTypeForPropertyTypeEN'
+        '3QV412CompiledData10CommonTypeE',
+        type.value,
+    )
+    if address is None:
+      return None
+    from ..QtCore import QMetaType
+    return QMetaType._cuteOwning(address)
+
+  @staticmethod
+  @overload(QV4.CompiledData.CommonType)
+  def listTypeForPropertyType(
+      type: QV4.CompiledData.CommonType,
+  ) -> Optional[QMetaType]:
+    """
+    Calls Qt's 'std::optional<QMetaType>
+    QQmlPropertyCacheCreatorBase::listTypeForPropertyType(QV4::
+    CompiledData::CommonType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycachecreatorbase.html
+
+    Parameters
+    ----------
+
+    type : QV4.CompiledData.CommonType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QMetaType]
+      A new cute QMetaType around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QMetaType>
+    #      QQmlPropertyCacheCreatorBase::listTypeForPropertyType(QV4::
+    #      CompiledData::CommonType type)
+    address = Rituals.call(
+        'ritual_ZN28QQmlPropertyCacheCreatorBase23listTypeForPropertyTypeEN'
+        '3QV412CompiledData10CommonTypeE',
+        type.value,
+    )
+    if address is None:
+      return None
+    from ..QtCore import QMetaType
+    return QMetaType._cuteOwning(address)
+
+  @staticmethod
   @overload(QMetaType)
   def propertyTypeForMetaType(
       metaType: QMetaType,
@@ -643,61 +714,33 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QByteArray
     QQmlPropertyCacheCreatorBase::createClassNameForInlineComponent(const
-    QUrl &url)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'processUrlForClassName'.
+    QUrl &url)': leans on 'QQmlPropertyCacheCreatorBase::classIndexCounter',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlPropertyCacheCreatorBase.createClassNameForInlineComponent' "
         "has no cute function yet. Qt's 'QByteArray "
         "QQmlPropertyCacheCreatorBase::createClassNameForInlineComponent(con"
-        "st QUrl &url)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'processUrlForClassName'.")
+        "st QUrl &url)': leans on "
+        "'QQmlPropertyCacheCreatorBase::classIndexCounter', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def createClassNameTypeByUrl(*__, **_) -> Never:
     """
     Qt's 'QByteArray
     QQmlPropertyCacheCreatorBase::createClassNameTypeByUrl(const QUrl &url)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'processUrlForClassName'.
+    leans on 'QQmlPropertyCacheCreatorBase::classIndexCounter', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QQmlPropertyCacheCreatorBase.createClassNameTypeByUrl' has no "
         "cute function yet. Qt's 'QByteArray "
         "QQmlPropertyCacheCreatorBase::createClassNameTypeByUrl(const QUrl "
-        "&url)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'processUrlForClassName'.")
-
-  @staticmethod
-  def listTypeForPropertyType(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QMetaType>
-    QQmlPropertyCacheCreatorBase::listTypeForPropertyType(QV4::
-    CompiledData::CommonType type)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyCacheCreatorBase.listTypeForPropertyType' has no cute "
-        "function yet. Qt's 'std::optional<QMetaType> "
-        "QQmlPropertyCacheCreatorBase::listTypeForPropertyType(QV4::Compiled"
-        "Data::CommonType type)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def metaTypeForPropertyType(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QMetaType>
-    QQmlPropertyCacheCreatorBase::metaTypeForPropertyType(QV4::
-    CompiledData::CommonType type)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyCacheCreatorBase.metaTypeForPropertyType' has no cute "
-        "function yet. Qt's 'std::optional<QMetaType> "
-        "QQmlPropertyCacheCreatorBase::metaTypeForPropertyType(QV4::Compiled"
-        "Data::CommonType type)': gives a type Python has no way to take "
-        "yet.")
+        "&url)': leans on "
+        "'QQmlPropertyCacheCreatorBase::classIndexCounter', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

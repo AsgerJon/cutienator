@@ -19,7 +19,11 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGenericArgument(CuteMixin, metaclass=MetaCute):
@@ -35,21 +39,18 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGenericArgument that has a ritual and that Python
-  can call so far, 1 name in all: 'name'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QGenericArgument that Python
-  can read are attributes, 1 in all: '_name'; see the section 'NAMESPACE'.
+  can call so far, 2 names in all: 'data', 'name'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGenericArgument that Python can read are attributes, 2 in all: '_data',
+  '_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGenericArgument::QGenericArgument(const char *aName, const void
-    *aData)': names 'void', which has no cute class yet.
-  - Qt's 'void *QGenericArgument::data() const': gives 'void', which has no
-    cute class yet.
   - Qt's 'QGenericArgument::~QGenericArgument()': the destructor: Python
     removes its C++ QGenericArgument by it, and has no other use for it.
-  - Qt's 'reads the data member const void * QGenericArgument::_data': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member const void * QGenericArgument::_data': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -63,9 +64,6 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGenericArgument back gives a copy the ritual made
     for Python, in a new cute QGenericArgument.
-  - Each name of Qt's QGenericArgument that has no cute function yet, 'data',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +93,7 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  _data = Field()
   _name = Field()
 
   #  Virtual Variables
@@ -102,6 +101,14 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QGenericArgument::_data'.
+    """
+    #  reads the data member const void * QGenericArgument::_data
+    return self.uglySide.call('ritual_get_16QGenericArgument5_data')
 
   @_name.GET
   def _getName(self) -> Optional[str]:
@@ -111,6 +118,22 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     #  reads the data member const char * QGenericArgument::_name
     chars = self.uglySide.call('ritual_get_16QGenericArgument5_name')
     return None if not chars else ctypes.string_at(chars).decode()
+
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QGenericArgument::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgenericargument.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QGenericArgument::data() const
+    return self.uglySide.call('ritual_ZNK16QGenericArgument4dataEv')
 
   def name(self) -> Optional[str]:
     """
@@ -190,6 +213,45 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QGenericArgumentC1ERKS_', self._valueOf(other),
     ))
 
+  @overload()
+  @overload(str)
+  @overload(NoneType)
+  @overload(str, object)
+  @overload(NoneType, object)
+  def __init__(
+      self,
+      aName: Optional[str] = None,
+      aData: object = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QGenericArgument::QGenericArgument(const
+    char *aName, const void *aData)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgenericargument.html#QGenericArgument
+
+    Parameters
+    ----------
+
+    aName : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    aData : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+    """
+    #  QGenericArgument::QGenericArgument(const char *aName, const void
+    #      *aData)
+    aData = self._memoryOf(aData, None, False)
+    self._noteCreation(QGenericArgument, lambda: Rituals.call(
+        'ritual_ZN16QGenericArgumentC1EPKcPKv',
+        self._bytesOf(aName), aData[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,14 +271,3 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'void *QGenericArgument::data() const': gives 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGenericArgument.data' has no cute function yet. Qt's 'void "
-        "*QGenericArgument::data() const': gives 'void', which has no cute "
-        "class yet.")

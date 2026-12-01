@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from . import QHash, QList, QMimeProviderBase, QStringList
+from . import QList, QMimeProviderBase, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -57,8 +57,8 @@ class QMimeXMLProvider(QMimeProviderBase):
   'addGlobPattern', 'addParent', 'addAlias', 'addMagicMatcher'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QMimeXMLProvider that Python can read
-  are attributes, 4 in all: 'm_nameMimeTypeMap', 'm_mimeTypeGlobs',
-  'm_magicMatchers', 'm_allFiles'; see the section 'NAMESPACE'.
+  are attributes, 3 in all: 'm_mimeTypeGlobs', 'm_magicMatchers',
+  'm_allFiles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,14 +73,16 @@ class QMimeXMLProvider(QMimeProviderBase):
     names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash QMimeXMLProvider::localeComments(const
     QString &name)': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member NameMimeTypeMap
+    QMimeXMLProvider::m_nameMimeTypeMap': a map to 'QMimeTypeXMLData', whose
+    class has no rituals of that map, so its cute class makes no kind of map
+    of it.
 
   What has no ritual
   ------------------
 
-  6 of the 26 functions Qt declares: 4 leans on 'QMimeTypeParserBase; 1
-  cannot be called and cannot be called through the meta-object and cannot be
-  copied; 1 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file.
+  6 of the 26 functions Qt declares: 5 leans on 'QMimeMagicRule; 1 cannot be
+  called and cannot be called through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -131,7 +133,6 @@ class QMimeXMLProvider(QMimeProviderBase):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  m_nameMimeTypeMap = Field()
   m_mimeTypeGlobs = Field()
   m_magicMatchers = Field()
   m_allFiles = Field()
@@ -141,22 +142,6 @@ class QMimeXMLProvider(QMimeProviderBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_nameMimeTypeMap.GET
-  def _getM_nameMimeTypeMap(self) -> QHash[str, QMimeTypeXMLData]:
-    """
-    Reads Qt's data member 'QMimeXMLProvider::NameMimeTypeMap
-    QMimeXMLProvider::m_nameMimeTypeMap' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QMimeXMLProvider. It keeps this object alive while it is held.
-    """
-    #  reads the data member NameMimeTypeMap
-    #      QMimeXMLProvider::m_nameMimeTypeMap
-    address = self.uglySide.call(
-        'ritual_get_16QMimeXMLProvider17m_nameMimeTypeMap',
-    )
-    from . import QMimeTypeXMLData
-    return QHash[str, QMimeTypeXMLData]._cuteInside(address, self)
 
   @m_mimeTypeGlobs.GET
   def _getM_mimeTypeGlobs(self) -> QMimeAllGlobPatterns:
@@ -217,29 +202,6 @@ class QMimeXMLProvider(QMimeProviderBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_nameMimeTypeMap.SET
-  def _setM_nameMimeTypeMap(
-      self,
-      value: QHash[str, QMimeTypeXMLData],
-  ) -> None:
-    """
-    Writes Qt's data member 'QMimeXMLProvider::NameMimeTypeMap
-    QMimeXMLProvider::m_nameMimeTypeMap'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    from . import QMimeTypeXMLData
-    if isinstance(value, (list, tuple)):
-      value = QHash[str, QMimeTypeXMLData](value)
-    if not isinstance(value, QHash[str, QMimeTypeXMLData]):
-      raise TypeException(
-          'm_nameMimeTypeMap', value, QHash[str, QMimeTypeXMLData])
-    #  writes the data member NameMimeTypeMap
-    #      QMimeXMLProvider::m_nameMimeTypeMap
-    self.uglySide.call(
-        'ritual_set_16QMimeXMLProvider17m_nameMimeTypeMap',
-        self._valueOf(value),
-    )
 
   @m_mimeTypeGlobs.SET
   def _setM_mimeTypeGlobs(self, value: QMimeAllGlobPatterns) -> None:
@@ -317,9 +279,10 @@ class QMimeXMLProvider(QMimeProviderBase):
       and Qt's source has no code for it that could be told from the rest.
     - Qt's 'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate *db,
       const QString &directory)': leans on
-      'QMimeTypeParserBase::parse(QIODevice*, QString const&, QString*)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+      'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&,
+      QString const&, QByteArray const&, QString*)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QMimeXMLProvider.__init__' has no cute function yet. Qt's "
@@ -333,9 +296,10 @@ class QMimeXMLProvider(QMimeProviderBase):
         "from the rest. Qt's "
         "'QMimeXMLProvider::QMimeXMLProvider(QMimeDatabasePrivate *db, "
         "const QString &directory)': leans on "
-        "'QMimeTypeParserBase::parse(QIODevice*, QString const&, "
-        "QString*)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
+        "'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&, "
+        "QString const&, QByteArray const&, QString*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,30 +641,36 @@ class QMimeXMLProvider(QMimeProviderBase):
   @staticmethod
   def load(*__, **_) -> Never:
     """
-    - Qt's 'void QMimeXMLProvider::load(const char *data, qsizetype len)':
-      Qt's library has no name for it, and its code in Qt's source does not
-      compile apart from its file: use of undeclared identifier
-      'internalMimeFileName'.
     - Qt's 'bool QMimeXMLProvider::load(const QString &fileName, QString
-      *errorMessage)': leans on 'QMimeTypeParserBase::parse(QIODevice*,
-      QString const&, QString*)', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+      *errorMessage)': leans on 'QMimeMagicRule::QMimeMagicRule(QString
+      const&, QByteArray const&, QString const&, QByteArray const&,
+      QString*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
     - Qt's 'void QMimeXMLProvider::load(const QString &fileName)': leans on
-      'QMimeTypeParserBase::parse(QIODevice*, QString const&, QString*)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+      'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&,
+      QString const&, QByteArray const&, QString*)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'void QMimeXMLProvider::load(const char *data, qsizetype len)':
+      leans on 'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray
+      const&, QString const&, QByteArray const&, QString*)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
-        "'QMimeXMLProvider.load' has no cute function yet. Qt's 'void "
-        "QMimeXMLProvider::load(const char *data, qsizetype len)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'internalMimeFileName'. Qt's 'bool QMimeXMLProvider::load(const "
-        "QString &fileName, QString *errorMessage)': leans on "
-        "'QMimeTypeParserBase::parse(QIODevice*, QString const&, "
+        "'QMimeXMLProvider.load' has no cute function yet. Qt's 'bool "
+        "QMimeXMLProvider::load(const QString &fileName, QString "
+        "*errorMessage)': leans on 'QMimeMagicRule::QMimeMagicRule(QString "
+        "const&, QByteArray const&, QString const&, QByteArray const&, "
         "QString*)', which Qt's source does not mark for use from outside "
         "Qt and has no code for that could be taken. Qt's 'void "
         "QMimeXMLProvider::load(const QString &fileName)': leans on "
-        "'QMimeTypeParserBase::parse(QIODevice*, QString const&, "
-        "QString*)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
+        "'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&, "
+        "QString const&, QByteArray const&, QString*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's 'void QMimeXMLProvider::load(const char "
+        "*data, qsizetype len)': leans on "
+        "'QMimeMagicRule::QMimeMagicRule(QString const&, QByteArray const&, "
+        "QString const&, QByteArray const&, QString*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

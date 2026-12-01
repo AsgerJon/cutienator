@@ -85,11 +85,13 @@ void ritual_ZN30QQuick3DPropertyChangedTracker24markTrackedPropertyDirtyE13QMeta
 //      QQuick3DPropertyChangedTracker::createOrUpdateTrackedProperty(const
 //      QMetaProperty property, bool addWatchers)
 extern "C" Q_DECL_EXPORT
-std::optional<QQuick3DPropertyChangedTracker::UniformProperty> *ritual_ZN30QQuick3DPropertyChangedTracker29createOrUpdateTrackedPropertyE13QMetaPropertyb(
+QSSGBaseTypeProperty *ritual_ZN30QQuick3DPropertyChangedTracker29createOrUpdateTrackedPropertyE13QMetaPropertyb(
     QQuick3DPropertyChangedTracker *self,
     const QMetaProperty *property,
     bool addWatchers) {
-  return new std::optional<QQuick3DPropertyChangedTracker::UniformProperty>(
+  return [](std::optional<QQuick3DPropertyChangedTracker::UniformProperty> given) -> QSSGBaseTypeProperty * {
+    return given ? new QSSGBaseTypeProperty(std::move(*given)) : nullptr;
+  }(
       self->createOrUpdateTrackedProperty(
           *property,
           addWatchers));

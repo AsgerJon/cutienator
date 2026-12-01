@@ -14,14 +14,37 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtGui import QRhiRenderPassDescriptor
+  from . import QSSGLayerRenderData, QSSGRenderContextInterface
+  from . import QSSGRenderableObjectHandle, QSSGRenderer
+  from . import QSSGRhiGraphicsPipelineState, QSSGShaderFeatures
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderableObjectHandle = WAIT['QSSGRenderableObjectHandle']
+  QSSGRenderer = WAIT['QSSGRenderer']
+  QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
+  QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class TransparentPass(QSSGRenderPass):
@@ -40,31 +63,25 @@ class TransparentPass(QSSGRenderPass):
   -----------
 
   Every function of Qt's TransparentPass that has a ritual and that Python
-  can call so far, 2 names in all: 'passType', 'resetForFrame'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's TransparentPass that Python can read are
-  attributes, 3 in all: 'sortedTransparentObjects', 'ps', 'shaderFeatures';
-  see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'prep', 'render', 'renderPrep',
+  'passType', 'resetForFrame'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  TransparentPass that Python can read are attributes, 3 in all:
+  'sortedTransparentObjects', 'ps', 'shaderFeatures'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void TransparentPass::prep(const QSSGRenderContextInterface &ctx,
-    QSSGLayerRenderData &data, QSSGPassKey passKey,
-    QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
-    QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedTransparentObjects, bool oit)': names 'void', which has no cute
-    class yet.
   - Qt's 'TransparentPass::~TransparentPass()': the destructor: Python
     removes its C++ TransparentPass by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  5 of the 9 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'vtable for TransparentPass', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  3 of the 9 functions Qt declares: 2 leans on 'TransparentPass; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -79,13 +96,152 @@ class TransparentPass(QSSGRenderPass):
   - A function giving a TransparentPass back gives a copy the ritual made for
     Python, in a new cute TransparentPass.
   - Each name of Qt's TransparentPass that has no cute function yet,
-    '__init__', 'prep', 'render', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QSSGRenderContextInterface, QSSGLayerRenderData, object,
+      QSSGRhiGraphicsPipelineState, QSSGShaderFeatures,
+      QRhiRenderPassDescriptor, QList[QSSGRenderableObjectHandle],
+  )
+  @overload(
+      QSSGRenderContextInterface, QSSGLayerRenderData, object,
+      QSSGRhiGraphicsPipelineState, QSSGShaderFeatures, NoneType,
+      QList[QSSGRenderableObjectHandle],
+  )
+  @overload(
+      QSSGRenderContextInterface, QSSGLayerRenderData, object,
+      QSSGRhiGraphicsPipelineState, QSSGShaderFeatures,
+      QRhiRenderPassDescriptor, QList[QSSGRenderableObjectHandle], bool,
+  )
+  @overload(
+      QSSGRenderContextInterface, QSSGLayerRenderData, object,
+      QSSGRhiGraphicsPipelineState, QSSGShaderFeatures, NoneType,
+      QList[QSSGRenderableObjectHandle], bool,
+  )
+  def prep(
+      ctx: QSSGRenderContextInterface,
+      data: QSSGLayerRenderData,
+      passKey: object,
+      ps: QSSGRhiGraphicsPipelineState,
+      shaderFeatures: QSSGShaderFeatures,
+      rpDesc: Optional[QRhiRenderPassDescriptor],
+      sortedTransparentObjects: QList[QSSGRenderableObjectHandle],
+      oit: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void TransparentPass::prep(const QSSGRenderContextInterface
+    &ctx, QSSGLayerRenderData &data, QSSGPassKey passKey,
+    QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
+    QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
+    &sortedTransparentObjects, bool oit)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/transparentpass.html#prep
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    passKey : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    rpDesc : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sortedTransparentObjects : QList[QSSGRenderableObjectHandle]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    oit : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void TransparentPass::prep(const QSSGRenderContextInterface &ctx,
+    #      QSSGLayerRenderData &data, QSSGPassKey passKey,
+    #      QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures
+    #      shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const
+    #      QSSGRenderableObjectList &sortedTransparentObjects, bool oit)
+    passKey = CuteMixin._memoryOf(passKey, None, True)
+    Rituals.call(
+        'ritual_ZN15TransparentPass4prepERK26QSSGRenderContextInterfaceR19Q'
+        'SSGLayerRenderDataPvR28QSSGRhiGraphicsPipelineState18QSSGShaderFea'
+        'turesP24QRhiRenderPassDescriptorRK5QListI26QSSGRenderableObjectHan'
+        'dleEb',
+        CuteMixin._addressOf(ctx), CuteMixin._addressOf(data), passKey[0],
+        CuteMixin._addressOf(ps), CuteMixin._valueOf(shaderFeatures),
+        CuteMixin._addressOf(rpDesc),
+        CuteMixin._valueOf(sortedTransparentObjects), oit,
+    )
+
+  @staticmethod
+  @overload(
+      QSSGRenderContextInterface, QSSGRhiGraphicsPipelineState,
+      QList[QSSGRenderableObjectHandle],
+  )
+  def render(
+      ctx: QSSGRenderContextInterface,
+      ps: QSSGRhiGraphicsPipelineState,
+      sortedTransparentObjects: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Calls Qt's 'void TransparentPass::render(const QSSGRenderContextInterface
+    &ctx, const QSSGRhiGraphicsPipelineState &ps, const
+    QSSGRenderableObjectList &sortedTransparentObjects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/transparentpass.html#render
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+
+    sortedTransparentObjects : QList[QSSGRenderableObjectHandle]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void TransparentPass::render(const QSSGRenderContextInterface &ctx,
+    #      const QSSGRhiGraphicsPipelineState &ps, const
+    #      QSSGRenderableObjectList &sortedTransparentObjects)
+    Rituals.call(
+        'ritual_ZN15TransparentPass6renderERK26QSSGRenderContextInterfaceRK'
+        '28QSSGRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandl'
+        'eE',
+        CuteMixin._addressOf(ctx), CuteMixin._valueOf(ps),
+        CuteMixin._valueOf(sortedTransparentObjects),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,22 +416,25 @@ class TransparentPass(QSSGRenderPass):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'TransparentPass::TransparentPass()': leans on 'vtable for
-      TransparentPass', which Qt's source does not mark for use from outside
-      Qt and has no code for that could be taken.
+    - Qt's 'TransparentPass::TransparentPass()': leans on
+      'TransparentPass::renderPass(QSSGRenderer&)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     - Qt's 'TransparentPass::TransparentPass(const TransparentPass &other)':
-      leans on 'vtable for TransparentPass', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+      leans on 'TransparentPass::renderPass(QSSGRenderer&)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'TransparentPass.__init__' has no cute function yet. Qt's "
-        "'TransparentPass::TransparentPass()': leans on 'vtable for "
-        "TransparentPass', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'TransparentPass::TransparentPass(const TransparentPass &other)': "
-        "leans on 'vtable for TransparentPass', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'TransparentPass::TransparentPass()': leans on "
+        "'TransparentPass::renderPass(QSSGRenderer&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's 'TransparentPass::TransparentPass(const "
+        "TransparentPass &other)': leans on "
+        "'TransparentPass::renderPass(QSSGRenderer&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +456,37 @@ class TransparentPass(QSSGRenderPass):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void TransparentPass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/transparentpass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void TransparentPass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN15TransparentPass10renderPrepER12QSSGRendererR19QSSGLayer'
+        'RenderData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
+
   def resetForFrame(self) -> None:
     """
     Calls Qt's 'void TransparentPass::resetForFrame()'.
@@ -305,40 +495,3 @@ class TransparentPass(QSSGRenderPass):
     """
     #  void TransparentPass::resetForFrame()
     self.uglySide.call('ritual_ZN15TransparentPass13resetForFrameEv')
-
-  @staticmethod
-  def prep(*__, **_) -> Never:
-    """
-    Qt's 'void TransparentPass::prep(const QSSGRenderContextInterface &ctx,
-    QSSGLayerRenderData &data, QSSGPassKey passKey,
-    QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
-    QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedTransparentObjects, bool oit)': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'TransparentPass.prep' has no cute function yet. Qt's 'void "
-        "TransparentPass::prep(const QSSGRenderContextInterface &ctx, "
-        "QSSGLayerRenderData &data, QSSGPassKey passKey, "
-        "QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures "
-        "shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const "
-        "QSSGRenderableObjectList &sortedTransparentObjects, bool oit)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def render(*__, **_) -> Never:
-    """
-    Qt's 'void TransparentPass::render(const QSSGRenderContextInterface &ctx,
-    const QSSGRhiGraphicsPipelineState &ps, const QSSGRenderableObjectList
-    &sortedTransparentObjects)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: member access
-    into incomplete type 'const QSSGRenderContextInterface'.
-    """
-    raise NotImplementedError(
-        "'TransparentPass.render' has no cute function yet. Qt's 'void "
-        "TransparentPass::render(const QSSGRenderContextInterface &ctx, "
-        "const QSSGRhiGraphicsPipelineState &ps, const "
-        "QSSGRenderableObjectList &sortedTransparentObjects)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QSSGRenderContextInterface'.")

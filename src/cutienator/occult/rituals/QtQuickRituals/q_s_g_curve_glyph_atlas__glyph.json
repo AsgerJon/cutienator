@@ -1,0 +1,54 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgcurveglyphatlas_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN18QSGCurveGlyphAtlas5GlyphC1Ev": ["address"],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph8vertices": ["address", "address"],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph8vertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph3uvs": ["address", "address"],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph3uvs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph7normals": ["address", "address"],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph7normals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph5duvdx": ["address", "address"],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph5duvdx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph5duvdy": ["address", "address"],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph5duvdy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph14strokeVertices": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph14strokeVertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph9strokeUvs": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph9strokeUvs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph13strokeNormals": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph13strokeNormals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGCurveGlyphAtlas5Glyph19strokeElementIsLine": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGCurveGlyphAtlas5Glyph19strokeElementIsLine": [
+      "nothing", "address", "address"
+    ]
+  }
+}

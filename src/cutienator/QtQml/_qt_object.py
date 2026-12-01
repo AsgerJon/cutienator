@@ -14,12 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QLocale, QObject, QStringList
 from . import QQmlComponent, QV4
@@ -64,7 +65,7 @@ class QtObject(QObject):
   -----------
 
   Every function of Qt's QtObject that has a ritual and that Python can call
-  so far, 55 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
+  so far, 56 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
   'create', 'include', 'isQtObject', 'color', 'rgba', 'hsla', 'hsva',
   'colorEqual', 'rect', 'point', 'size', 'vector2d', 'vector3d', 'vector4d',
   'quaternion', 'matrix4x4', 'lighter', 'darker', 'alpha', 'tint',
@@ -74,10 +75,10 @@ class QtObject(QObject):
   'binding', 'callLater', 'enumStringToValue', 'enumValueToString',
   'enumValueToStrings', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
   'platform', 'application', 'inputMethod', 'styleHints', 'qmlEngine',
-  'jsEngine', 'v4Engine'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QtObject that Python can read are
-  attributes, 3 in all: 'm_platform', 'm_application', 'm_engine'; see the
-  section 'NAMESPACE'.
+  'jsEngine', 'v4Engine', 'getContexts'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QtObject that Python can read
+  are attributes, 3 in all: 'm_platform', 'm_application', 'm_engine'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,10 +91,9 @@ class QtObject(QObject):
     workings.
   - Qt's 'void QtObject::qt_qmlMarker_extendedNamespace()': one of Qt's own
     inner workings.
-  - Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a type
-    Python has no way to take yet.
-  - Qt's 'Contexts QtObject::getContexts() const': gives a type Python has no
-    way to take yet.
+  - Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a binding
+    of Qt's properties, 'QBindable<QString>', which has no cute class: the
+    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -113,7 +113,7 @@ class QtObject(QObject):
   - Qt tells when it has removed the C++ QtObject. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QtObject that has no cute function yet, 'getContexts',
+  - Each name of Qt's QtObject that has no cute function yet,
     'retrieveFromEnum', 'uiLanguageBindable', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -128,6 +128,162 @@ class QtObject(QObject):
 
     Asynchronous = Kee[int](0)
     Synchronous = Kee[int](1)
+
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QtObject::QmlIsSingleton' of Qt, with the 1 names Qt gives in
+    it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  #  The classes Qt writes inside QtObject, each a class in here as in C++.
+
+  class Contexts(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QtObject::Contexts: a plain Python object standing
+    in front of one C++ QtObject::Contexts.
+
+    C++ hands a QtObject::Contexts around as a copy, so every C++
+    QtObject::Contexts behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QtObject::Contexts yet. It can be made from Python,
+    in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QtObject::Contexts::~Contexts()': the destructor: Python removes
+      its C++ QtObject::Contexts by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QtObject::Contexts is created at the first use, not by
+      'QtObject::Contexts(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QtObject::Contexts back gives a copy the ritual
+      made for Python, in a new cute QtObject::Contexts.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QtObject::Contexts'
+
+    #  Qt's '~QtObject::Contexts()'. Naming it makes this a value class:
+    #  Python owns every C++ QtObject::Contexts behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN8QtObject8ContextsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Contexts:
+      """
+      Gives a new QtObject::Contexts made by Qt's copy constructor: a C++
+      QtObject::Contexts of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QtObject.Contexts(self)
+
+    def __deepcopy__(self, memo: dict) -> Contexts:
+      """As '__copy__': C++ copies a QtObject::Contexts whole."""
+      return QtObject.Contexts(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QtObject::Contexts::Contexts()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qtobject-contexts.html#Contexts
+      """
+      #  QtObject::Contexts::Contexts()
+      self._noteCreation(QtObject.Contexts, lambda: Rituals.call(
+          'ritual_ZN8QtObject8ContextsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QtObject.Contexts) -> None:
+      """
+      Notes what was given, for Qt's 'QtObject::Contexts::Contexts(const
+      QtObject::Contexts &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qtobject-contexts.html#Contexts
+
+      Parameters
+      ----------
+
+      other : QtObject.Contexts
+        Passed on as a value: Qt reads the C++ QtObject::Contexts, which
+        stays Python's own.
+      """
+      #  QtObject::Contexts::Contexts(const QtObject::Contexts &other)
+      self._noteCreation(QtObject.Contexts, lambda: Rituals.call(
+          'ritual_ZN8QtObject8ContextsC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,6 +397,9 @@ class QtObject(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtObject'
+  #  The signals Qt declares in QtObject, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('uiLanguageChanged',)
 
   #  What C++ makes a QtObject of, unasked, where a QtObject is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
@@ -2613,6 +2772,23 @@ class QtObject(QObject):
     address = self.uglySide.call('ritual_ZNK8QtObject8v4EngineEv')
     return QV4.ExecutionEngine._cuteAt(address)
 
+  def getContexts(self) -> Contexts:
+    """
+    Calls Qt's 'Contexts QtObject::getContexts() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtobject.html#getContexts
+
+    Returns
+    -------
+
+    Contexts
+      A new cute QtObject::Contexts around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Contexts QtObject::getContexts() const
+    address = self.uglySide.call('ritual_ZNK8QtObject11getContextsEv')
+    return QtObject.Contexts._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2923,17 +3099,6 @@ class QtObject(QObject):
     return QQmlApplication._cuteAt(address)
 
   @staticmethod
-  def getContexts(*__, **_) -> Never:
-    """
-    Qt's 'Contexts QtObject::getContexts() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtObject.getContexts' has no cute function yet. Qt's 'Contexts "
-        "QtObject::getContexts() const': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
   def retrieveFromEnum(*__, **_) -> Never:
     """
     Qt's 'QtObject::retrieveFromEnum': a template: a pattern and no single
@@ -2947,10 +3112,13 @@ class QtObject(QObject):
   @staticmethod
   def uiLanguageBindable(*__, **_) -> Never:
     """
-    Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a binding
+    of Qt's properties, 'QBindable<QString>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QtObject.uiLanguageBindable' has no cute function yet. Qt's "
-        "'QBindable<QString> QtObject::uiLanguageBindable()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<QString> QtObject::uiLanguageBindable()': gives a "
+        "binding of Qt's properties, 'QBindable<QString>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

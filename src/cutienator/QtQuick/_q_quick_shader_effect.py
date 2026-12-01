@@ -177,6 +177,13 @@ class QQuickShaderEffect(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShaderEffect'
+  #  The signals Qt declares in QQuickShaderEffect, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fragmentShaderChanged', 'vertexShaderChanged', 'blendingChanged',
+      'meshChanged', 'cullModeChanged', 'logChanged', 'statusChanged',
+      'supportsAtlasTexturesChanged',
+  )
 
   #  What C++ makes a QQuickShaderEffect of, unasked, where a
   #  QQuickShaderEffect is taken: the one argument of each constructor Qt

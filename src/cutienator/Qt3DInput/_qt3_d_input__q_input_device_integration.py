@@ -46,10 +46,11 @@ class QInputDeviceIntegration(QObject):
   -----------
 
   Every function of Qt's Qt3DInput::QInputDeviceIntegration that has a ritual
-  and that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 10 names in all: 'metaObject', 'tr',
   'initialize', 'createPhysicalDevice', 'physicalDevices', 'physicalDevice',
-  'deviceNames', 'inputAspect', 'onInitialize'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'deviceNames', 'inputAspect', 'onInitialize', 'd_func'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,12 +67,10 @@ class QInputDeviceIntegration(QObject):
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DInput::QInputDeviceIntegration::jobsToExecute(qint64 time)': gives a
     type Python has no way to take yet.
-  - Qt's 'QInputDeviceIntegrationPrivate
-    *Qt3DInput::QInputDeviceIntegration::d_func()': gives
-    'Qt3DInput::QInputDeviceIntegrationPrivate', which has no cute class yet.
   - Qt's 'const QInputDeviceIntegrationPrivate
-    *Qt3DInput::QInputDeviceIntegration::d_func() const': gives
-    'Qt3DInput::QInputDeviceIntegrationPrivate', which has no cute class yet.
+    *Qt3DInput::QInputDeviceIntegration::d_func() const': takes in Python
+    what 'QInputDeviceIntegrationPrivate
+    *Qt3DInput::QInputDeviceIntegration::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -473,6 +472,28 @@ class QInputDeviceIntegration(QObject):
     self.uglySide.call(
         'ritual_ZN9Qt3DInput23QInputDeviceIntegration12onInitializeEv',
     )
+
+  def d_func(self) -> Optional[Qt3DInput.QInputDeviceIntegrationPrivate]:
+    """
+    Calls Qt's 'QInputDeviceIntegrationPrivate
+    *Qt3DInput::QInputDeviceIntegration::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html#d_func
+
+    Returns
+    -------
+
+    Optional[Qt3DInput.QInputDeviceIntegrationPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QInputDeviceIntegrationPrivate
+    #      *Qt3DInput::QInputDeviceIntegration::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN9Qt3DInput23QInputDeviceIntegration6d_funcEv',
+    )
+    return Qt3DInput.QInputDeviceIntegrationPrivate._cuteAt(address)
 
   @staticmethod
   def jobsToExecute(*__, **_) -> Never:

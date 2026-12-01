@@ -149,6 +149,11 @@ class QQuick3DParticleVectorDirection(QQuick3DParticleDirection):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleVectorDirection'
+  #  The signals Qt declares in QQuick3DParticleVectorDirection, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'directionChanged', 'directionVariationChanged', 'normalizedChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleVectorDirection of, unasked, where a
   #  QQuick3DParticleVectorDirection is taken: the one argument of each

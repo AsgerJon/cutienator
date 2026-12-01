@@ -28,7 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtCore import QRegularExpressionMatch
-  from . import QCanMessageDescription
+  from . import QCanMessageDescription, QCanSignalDescription
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,13 +49,15 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanDbcFileParserPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'reset', 'parseFile',
-  'extractMessage', 'parseSignal', 'addCurrentMessage', 'getMessages'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QCanDbcFileParserPrivate that Python can read are attributes, 8 in all:
-  'm_fileName', 'm_error', 'm_errorString', 'm_warnings', 'm_lineOffset',
-  'm_isProcessingMessage', 'm_seenExtraData', 'm_currentMessage'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 15 names in all: 'reset', 'parseFile', 'parseData',
+  'processLine', 'parseMessage', 'extractMessage', 'parseSignal',
+  'extractSignal', 'parseSignalType', 'parseComment', 'parseExtendedMux',
+  'parseValueDescriptions', 'postProcessSignalMultiplexing',
+  'addCurrentMessage', 'getMessages'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QCanDbcFileParserPrivate that
+  Python can read are attributes, 8 in all: 'm_fileName', 'm_error',
+  'm_errorString', 'm_warnings', 'm_lineOffset', 'm_isProcessingMessage',
+  'm_seenExtraData', 'm_currentMessage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,12 +67,6 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanDbcFileParserPrivate::~QCanDbcFileParserPrivate()': the
     destructor: Python removes its C++ QCanDbcFileParserPrivate by it, and
     has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  9 of the 19 functions Qt declares: 9 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -85,11 +81,8 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanDbcFileParserPrivate back gives a copy the ritual
     made for Python, in a new cute QCanDbcFileParserPrivate.
   - Each name of Qt's QCanDbcFileParserPrivate that has no cute function yet,
-    'addWarning', 'extractSignal', 'parseComment', 'parseData',
-    'parseExtendedMux', 'parseMessage', 'parseSignalType',
-    'parseValueDescriptions', 'postProcessSignalMultiplexing', 'processLine',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'addWarning', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,6 +481,67 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QCanDbcFileParserPrivate9parseFileERK7QString', fileName,
     )
 
+  @overload(str)
+  def parseData(self, data: str) -> bool:
+    """
+    Calls Qt's 'bool QCanDbcFileParserPrivate::parseData(QStringView data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#parseData
+
+    Parameters
+    ----------
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QCanDbcFileParserPrivate::parseData(QStringView data)
+    return self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate9parseDataE11QStringView', data,
+    )
+
+  @overload(str)
+  def processLine(self, line: str) -> bool:
+    """
+    Calls Qt's 'bool QCanDbcFileParserPrivate::processLine(const QStringView
+    line)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#processLine
+
+    Parameters
+    ----------
+
+    line : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QCanDbcFileParserPrivate::processLine(const QStringView line)
+    return self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate11processLineE11QStringView',
+        line,
+    )
+
+  @overload(str)
+  def parseMessage(self, data: str) -> bool:
+    """
+    Calls Qt's 'bool QCanDbcFileParserPrivate::parseMessage(const QStringView
+    data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#parseMessage
+
+    Parameters
+    ----------
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QCanDbcFileParserPrivate::parseMessage(const QStringView data)
+    return self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate12parseMessageE11QStringView',
+        data,
+    )
+
   @overload(QRegularExpressionMatch)
   def extractMessage(
       self,
@@ -546,6 +600,145 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
         data,
     )
 
+  @overload(QRegularExpressionMatch)
+  def extractSignal(
+      self,
+      match: QRegularExpressionMatch,
+  ) -> QCanSignalDescription:
+    """
+    Calls Qt's 'QCanSignalDescription
+    QCanDbcFileParserPrivate::extractSignal(const QRegularExpressionMatch
+    &match)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#extractSignal
+
+    Parameters
+    ----------
+
+    match : QRegularExpressionMatch
+      Passed on as a value: Qt reads the C++ QRegularExpressionMatch, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QCanSignalDescription
+      A new cute QCanSignalDescription around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QCanSignalDescription QCanDbcFileParserPrivate::extractSignal(const
+    #      QRegularExpressionMatch &match)
+    address = self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate13extractSignalERK23QRegularExp'
+        'ressionMatch',
+        self._valueOf(match),
+    )
+    from . import QCanSignalDescription
+    return QCanSignalDescription._cuteOwning(address)
+
+  @overload(str)
+  def parseSignalType(self, data: str) -> None:
+    """
+    Calls Qt's 'void QCanDbcFileParserPrivate::parseSignalType(const
+    QStringView data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#parseSignalType
+
+    Parameters
+    ----------
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QCanDbcFileParserPrivate::parseSignalType(const QStringView data)
+    self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate15parseSignalTypeE11QStringView',
+        data,
+    )
+
+  @overload(str)
+  def parseComment(self, data: str) -> None:
+    """
+    Calls Qt's 'void QCanDbcFileParserPrivate::parseComment(const QStringView
+    data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#parseComment
+
+    Parameters
+    ----------
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QCanDbcFileParserPrivate::parseComment(const QStringView data)
+    self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate12parseCommentE11QStringView',
+        data,
+    )
+
+  @overload(str)
+  def parseExtendedMux(self, data: str) -> None:
+    """
+    Calls Qt's 'void QCanDbcFileParserPrivate::parseExtendedMux(const
+    QStringView data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html#parseExtendedMux
+
+    Parameters
+    ----------
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QCanDbcFileParserPrivate::parseExtendedMux(const QStringView
+    #      data)
+    self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate16parseExtendedMuxE11QStringVie'
+        'w',
+        data,
+    )
+
+  @overload(str)
+  def parseValueDescriptions(self, data: str) -> None:
+    """
+    Calls Qt's 'void QCanDbcFileParserPrivate::parseValueDescriptions(const
+    QStringView data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html
+
+    Parameters
+    ----------
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QCanDbcFileParserPrivate::parseValueDescriptions(const
+    #      QStringView data)
+    self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate22parseValueDescriptionsE11QStr'
+        'ingView',
+        data,
+    )
+
+  def postProcessSignalMultiplexing(self) -> None:
+    """
+    Calls Qt's 'void
+    QCanDbcFileParserPrivate::postProcessSignalMultiplexing()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html
+    """
+    #  void QCanDbcFileParserPrivate::postProcessSignalMultiplexing()
+    self.uglySide.call(
+        'ritual_ZN24QCanDbcFileParserPrivate29postProcessSignalMultiplexing'
+        'Ev',
+    )
+
   def addCurrentMessage(self) -> None:
     """
     Calls Qt's 'void QCanDbcFileParserPrivate::addCurrentMessage()'.
@@ -568,140 +761,3 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
         "'QCanDbcFileParserPrivate.addWarning' has no cute function yet. "
         "Qt's 'void QCanDbcFileParserPrivate::addWarning(QString "
         "&&warning)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def extractSignal(*__, **_) -> Never:
-    """
-    Qt's 'QCanSignalDescription QCanDbcFileParserPrivate::extractSignal(const
-    QRegularExpressionMatch &match)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'kQtDummySignal'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.extractSignal' has no cute function yet. "
-        "Qt's 'QCanSignalDescription "
-        "QCanDbcFileParserPrivate::extractSignal(const "
-        "QRegularExpressionMatch &match)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'kQtDummySignal'.")
-
-  @staticmethod
-  def parseComment(*__, **_) -> Never:
-    """
-    Qt's 'void QCanDbcFileParserPrivate::parseComment(const QStringView
-    data)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'kMessageDef'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.parseComment' has no cute function yet. "
-        "Qt's 'void QCanDbcFileParserPrivate::parseComment(const "
-        "QStringView data)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'kMessageDef'.")
-
-  @staticmethod
-  def parseData(*__, **_) -> Never:
-    """
-    Qt's 'bool QCanDbcFileParserPrivate::parseData(QStringView data)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'readUntilNewline'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.parseData' has no cute function yet. "
-        "Qt's 'bool QCanDbcFileParserPrivate::parseData(QStringView data)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'readUntilNewline'.")
-
-  @staticmethod
-  def parseExtendedMux(*__, **_) -> Never:
-    """
-    Qt's 'void QCanDbcFileParserPrivate::parseExtendedMux(const QStringView
-    data)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'kQtDummySignal'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.parseExtendedMux' has no cute function "
-        "yet. Qt's 'void QCanDbcFileParserPrivate::parseExtendedMux(const "
-        "QStringView data)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'kQtDummySignal'.")
-
-  @staticmethod
-  def parseMessage(*__, **_) -> Never:
-    """
-    Qt's 'bool QCanDbcFileParserPrivate::parseMessage(const QStringView
-    data)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'kMessageDef'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.parseMessage' has no cute function yet. "
-        "Qt's 'bool QCanDbcFileParserPrivate::parseMessage(const "
-        "QStringView data)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'kMessageDef'.")
-
-  @staticmethod
-  def parseSignalType(*__, **_) -> Never:
-    """
-    Qt's 'void QCanDbcFileParserPrivate::parseSignalType(const QStringView
-    data)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'kMaybeSpaceRegExp'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.parseSignalType' has no cute function "
-        "yet. Qt's 'void QCanDbcFileParserPrivate::parseSignalType(const "
-        "QStringView data)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'kMaybeSpaceRegExp'.")
-
-  @staticmethod
-  def parseValueDescriptions(*__, **_) -> Never:
-    """
-    Qt's 'void QCanDbcFileParserPrivate::parseValueDescriptions(const
-    QStringView data)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'kDbcIdentRegExp'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.parseValueDescriptions' has no cute "
-        "function yet. Qt's 'void "
-        "QCanDbcFileParserPrivate::parseValueDescriptions(const QStringView "
-        "data)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'kDbcIdentRegExp'.")
-
-  @staticmethod
-  def postProcessSignalMultiplexing(*__, **_) -> Never:
-    """
-    Qt's 'void QCanDbcFileParserPrivate::postProcessSignalMultiplexing()':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'kQtDummySignal'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.postProcessSignalMultiplexing' has no "
-        "cute function yet. Qt's 'void "
-        "QCanDbcFileParserPrivate::postProcessSignalMultiplexing()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'kQtDummySignal'.")
-
-  @staticmethod
-  def processLine(*__, **_) -> Never:
-    """
-    Qt's 'bool QCanDbcFileParserPrivate::processLine(const QStringView
-    line)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'kMessageDef'.
-    """
-    raise NotImplementedError(
-        "'QCanDbcFileParserPrivate.processLine' has no cute function yet. "
-        "Qt's 'bool QCanDbcFileParserPrivate::processLine(const QStringView "
-        "line)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'kMessageDef'.")

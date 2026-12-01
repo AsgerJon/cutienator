@@ -25,7 +25,7 @@ from ..QtCore import QList
 from . import QAbstractObjectRegistryRefPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from ..QtQml import QQmlEngine
@@ -55,11 +55,11 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
   -----------
 
   Every function of Qt's QMultiObjectRegistryRefPrivate that has a ritual and
-  that Python can call so far, 4 names in all: 'q_func', 'handleObjectAdded',
-  'handleObjectRemoved', 'handleInitialObjects'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's
-  QMultiObjectRegistryRefPrivate that Python can read are attributes, 1 in
-  all: 'm_objects'; see the section 'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'q_func', 'handleObjectAdded',
+  'handleObjectRemoved', 'handleInitialObjects', 'objectsCount', 'objectsAt'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QMultiObjectRegistryRefPrivate that Python can read are attributes, 1
+  in all: 'm_objects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,13 +68,6 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
     *QMultiObjectRegistryRefPrivate::q_func() const': takes in Python what
     'QMultiObjectRegistryRef *QMultiObjectRegistryRefPrivate::q_func()'
     takes.
-  - Qt's 'qsizetype
-    QMultiObjectRegistryRefPrivate::objectsCount(QQmlListProperty<QObject>
-    *l)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject
-    *QMultiObjectRegistryRefPrivate::objectsAt(QQmlListProperty<QObject> *l,
-    qsizetype i)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -87,14 +80,79 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMultiObjectRegistryRefPrivate.
-  - Each name of Qt's QMultiObjectRegistryRefPrivate that has no cute
-    function yet, 'objectsAt', 'objectsCount', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def objectsCount(l: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QMultiObjectRegistryRefPrivate::objectsCount(QQmlListProperty<QObject>
+    *l)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmultiobjectregistryrefprivate.html#objectsCount
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QMultiObjectRegistryRefPrivate::objectsCount(
+    #      QQmlListProperty<QObject> *l)
+    return Rituals.call(
+        'ritual_ZN30QMultiObjectRegistryRefPrivate12objectsCountEP16QQmlLis'
+        'tPropertyI7QObjectE',
+        l,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def objectsAt(l: Optional[int], i: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QMultiObjectRegistryRefPrivate::objectsAt(QQmlListProperty<QObject> *l,
+    qsizetype i)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmultiobjectregistryrefprivate.html#objectsAt
+
+    Parameters
+    ----------
+
+    l : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QMultiObjectRegistryRefPrivate::objectsAt(
+    #      QQmlListProperty<QObject> *l, qsizetype i)
+    address = Rituals.call(
+        'ritual_ZN30QMultiObjectRegistryRefPrivate9objectsAtEP16QQmlListPro'
+        'pertyI7QObjectEx',
+        l, i,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,32 +369,3 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
           'ritual_own_ZN30QMultiObjectRegistryRefPrivate20handleInitialObje'
           'ctsEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def objectsAt(*__, **_) -> Never:
-    """
-    Qt's 'QObject
-    *QMultiObjectRegistryRefPrivate::objectsAt(QQmlListProperty<QObject> *l,
-    qsizetype i)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMultiObjectRegistryRefPrivate.objectsAt' has no cute function "
-        "yet. Qt's 'QObject "
-        "*QMultiObjectRegistryRefPrivate::objectsAt(QQmlListProperty<QObject"
-        "> *l, qsizetype i)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def objectsCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QMultiObjectRegistryRefPrivate::objectsCount(QQmlListProperty<QObject>
-    *l)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMultiObjectRegistryRefPrivate.objectsCount' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QMultiObjectRegistryRefPrivate::objectsCount(QQmlListProperty<QObje"
-        "ct> *l)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")

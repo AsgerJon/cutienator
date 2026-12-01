@@ -49,7 +49,7 @@ class QQuick3DXrManager(QObject):
   -----------
 
   Every function of Qt's QQuick3DXrManager that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject',
+  can call so far, 13 names in all: 'metaObject', 'd_func',
   'isMultiViewRenderingSupported', 'isMultiviewRenderingDisabled', 'update',
   'initialized', 'sessionEnded', 'xrOriginChanged', 'frameReady',
   'referenceSpaceChanged', 'multiViewRenderingEnabledChanged', 'event',
@@ -66,10 +66,9 @@ class QQuick3DXrManager(QObject):
     own inner workings.
   - Qt's 'int QQuick3DXrManager::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuick3DXrManagerPrivate *QQuick3DXrManager::d_func()': gives
-    'QQuick3DXrManagerPrivate', which has no cute class yet.
   - Qt's 'const QQuick3DXrManagerPrivate *QQuick3DXrManager::d_func() const':
-    gives 'QQuick3DXrManagerPrivate', which has no cute class yet.
+    takes in Python what 'QQuick3DXrManagerPrivate
+    *QQuick3DXrManager::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -128,6 +127,12 @@ class QQuick3DXrManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrManager'
+  #  The signals Qt declares in QQuick3DXrManager, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'initialized', 'sessionEnded', 'xrOriginChanged', 'frameReady',
+      'referenceSpaceChanged', 'multiViewRenderingEnabledChanged',
+  )
 
   #  A C++ QQuick3DXrManager Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -415,6 +420,22 @@ class QQuick3DXrManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuick3DXrManagerPrivate *QQuick3DXrManager::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxrmanager.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuick3DXrManagerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuick3DXrManagerPrivate *QQuick3DXrManager::d_func()
+    return self.uglySide.call('ritual_ZN17QQuick3DXrManager6d_funcEv')
 
   def update(self) -> None:
     """

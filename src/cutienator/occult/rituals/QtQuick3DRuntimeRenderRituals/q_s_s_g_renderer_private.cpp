@@ -151,13 +151,15 @@ void ritual_ZN19QSSGRendererPrivate22intersectRayWithItem2DERK15QSSGRenderLayerR
 //      QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
 //      QVector3D &center, float radiusSquared, const QSSGRenderNode &node)
 extern "C" Q_DECL_EXPORT
-std::optional<QSSGRenderPickResult> *ritual_ZN19QSSGRendererPrivate30closestPointOnSubsetRenderableERK15QSSGRenderLayerR17QSSGBufferManagerRK9QVector3DfRK14QSSGRenderNode(
+QSSGRenderPickResult *ritual_ZN19QSSGRendererPrivate30closestPointOnSubsetRenderableERK15QSSGRenderLayerR17QSSGBufferManagerRK9QVector3DfRK14QSSGRenderNode(
     const QSSGRenderLayer *layer,
     QSSGBufferManager *bufferManager,
     const QVector3D *center,
     float radiusSquared,
     const QSSGRenderNode *node) {
-  return new std::optional<QSSGRenderPickResult>(
+  return [](std::optional<QSSGRenderPickResult> given) -> QSSGRenderPickResult * {
+    return given ? new QSSGRenderPickResult(std::move(*given)) : nullptr;
+  }(
       QSSGRendererPrivate::closestPointOnSubsetRenderable(
           *layer,
           *bufferManager,
@@ -220,13 +222,15 @@ QSSGRendererPrivate::PickResultList *ritual_ZN19QSSGRendererPrivate14syncPickSub
 //      QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
 //      QVector3D &center, const float radiusSquared, QSSGRenderNode *target)
 extern "C" Q_DECL_EXPORT
-std::optional<QSSGRenderPickResult> *ritual_ZN19QSSGRendererPrivate20syncPickClosestPointERK26QSSGRenderContextInterfaceRK15QSSGRenderLayerRK9QVector3DfP14QSSGRenderNode(
+QSSGRenderPickResult *ritual_ZN19QSSGRendererPrivate20syncPickClosestPointERK26QSSGRenderContextInterfaceRK15QSSGRenderLayerRK9QVector3DfP14QSSGRenderNode(
     const QSSGRenderContextInterface *ctx,
     const QSSGRenderLayer *layer,
     const QVector3D *center,
     float radiusSquared,
     QSSGRenderNode *target) {
-  return new std::optional<QSSGRenderPickResult>(
+  return [](std::optional<QSSGRenderPickResult> given) -> QSSGRenderPickResult * {
+    return given ? new QSSGRenderPickResult(std::move(*given)) : nullptr;
+  }(
       QSSGRendererPrivate::syncPickClosestPoint(
           *ctx,
           *layer,

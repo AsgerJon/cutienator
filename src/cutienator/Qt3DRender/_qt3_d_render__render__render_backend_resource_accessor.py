@@ -13,11 +13,14 @@ Qt3DRender::Render::RenderBackendResourceAccessor binding of the Qt C++
 #  handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,9 +35,10 @@ class RenderBackendResourceAccessor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Render::RenderBackendResourceAccessor yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  Every function of Qt's Qt3DRender::Render::RenderBackendResourceAccessor
+  that has a ritual and that Python can call so far, 1 name in all:
+  'accessResource'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,10 +46,6 @@ class RenderBackendResourceAccessor(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::Render::RenderBackendResourceAccessor::
     ~RenderBackendResourceAccessor()': the destructor: Python never removes a
     C++ Qt3DRender::Render::RenderBackendResourceAccessor.
-  - Qt's 'bool
-    Qt3DRender::Render::RenderBackendResourceAccessor::accessResource(
-    ResourceType type, Qt3DCore::QNodeId nodeId, void **handle, QMutex
-    **lock)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -68,8 +68,8 @@ class RenderBackendResourceAccessor(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++
     Qt3DRender::Render::RenderBackendResourceAccessor.
   - Each name of Qt's Qt3DRender::Render::RenderBackendResourceAccessor that
-    has no cute function yet, '__init__', 'accessResource', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    has no cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside
@@ -177,17 +177,55 @@ class RenderBackendResourceAccessor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accessResource(*__, **_) -> Never:
+  @overload(ResourceType, WAIT['Qt3DCore.QNodeId'], object, object)
+  def accessResource(
+      self,
+      type: ResourceType,
+      nodeId: Qt3DCore.QNodeId,
+      handle: object,
+      lock: object,
+  ) -> bool:
     """
-    Qt's 'bool
+    Calls Qt's 'bool
     Qt3DRender::Render::RenderBackendResourceAccessor::accessResource(
     ResourceType type, Qt3DCore::QNodeId nodeId, void **handle, QMutex
-    **lock)': takes a type Python has no way to hand over yet.
+    **lock)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderbackendresourceaccessor.html
+
+    Parameters
+    ----------
+
+    type : ResourceType
+      Passed on as its number.
+
+    nodeId : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    lock : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RenderBackendResourceAccessor.accessResource' "
-        "has no cute function yet. Qt's 'bool "
-        "Qt3DRender::Render::RenderBackendResourceAccessor::accessResource(R"
-        "esourceType type, Qt3DCore::QNodeId nodeId, void **handle, QMutex "
-        "**lock)': takes a type Python has no way to hand over yet.")
+    #  bool
+    #      Qt3DRender::Render::RenderBackendResourceAccessor::accessResource(
+    #      ResourceType type, Qt3DCore::QNodeId nodeId, void **handle, QMutex
+    #      **lock)
+    handle = self._memoryOf(handle, ctypes.c_void_p, True)
+    lock = self._memoryOf(lock, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render29RenderBackendResourceAccessor14acces'
+        'sResourceENS1_12ResourceTypeEN8Qt3DCore7QNodeIdEPPvPP6QMutex',
+        type.value, self._valueOf(nodeId), handle[0], lock[0],
+    )

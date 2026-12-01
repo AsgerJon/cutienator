@@ -20,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from . import QSsl, QTlsPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray
 else:
@@ -28,6 +28,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class TlsKey(CuteMixin, metaclass=MetaCute):
@@ -39,26 +43,20 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTlsPrivate::TlsKey that has a ritual and that
-  Python can call so far, 13 names in all: 'decodeDer', 'decodePem', 'toPem',
-  'isNull', 'type', 'algorithm', 'length', 'clear', 'isPkcs8', 'decrypt',
-  'encrypt', 'pemHeader', 'pemFooter'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  Python can call so far, 16 names in all: 'decodeDer', 'decodePem', 'toPem',
+  'derFromPem', 'fromHandle', 'handle', 'isNull', 'type', 'algorithm',
+  'length', 'clear', 'isPkcs8', 'decrypt', 'encrypt', 'pemHeader',
+  'pemFooter'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTlsPrivate::TlsKey::~TlsKey()': the destructor: Python never
     removes a C++ QTlsPrivate::TlsKey.
-  - Qt's 'QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray &pem,
-    QMap<QByteArray, QByteArray> *headers) const': names 'QMap<QByteArray,
-    QByteArray>', which has no cute class yet.
   - Qt's 'QByteArray QTlsPrivate::TlsKey::pemFromDer(const QByteArray &der,
     const QMap<QByteArray, QByteArray> &headers) const': names
     'QMap<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType
-    type)': names 'void', which has no cute class yet.
-  - Qt's 'Qt::HANDLE QTlsPrivate::TlsKey::handle() const': gives 'void',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -79,8 +77,8 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTlsPrivate::TlsKey.
   - Each name of Qt's QTlsPrivate::TlsKey that has no cute function yet,
-    '__init__', 'derFromPem', 'fromHandle', 'handle', 'pemFromDer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'pemFromDer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +252,63 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(QByteArray, int)
+  @overload(QByteArray, NoneType)
+  def derFromPem(
+      self,
+      pem: QByteArray,
+      headers: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray
+    &pem, QMap<QByteArray, QByteArray> *headers) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#derFromPem
+
+    Parameters
+    ----------
+
+    pem : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    headers : Optional[int]
+      The address of a 'QMap<QByteArray, QByteArray>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray &pem,
+    #      QMap<QByteArray, QByteArray> *headers) const
+    address = self.uglySide.call(
+        'ritual_ZNK11QTlsPrivate6TlsKey10derFromPemERK10QByteArrayP4QMapIS1'
+        '_S1_E',
+        self._valueOf(pem), headers,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QTlsPrivate::TlsKey::handle() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QTlsPrivate::TlsKey::handle() const
+    return self.uglySide.call('ritual_ZNK11QTlsPrivate6TlsKey6handleEv')
 
   def isNull(self) -> bool:
     """
@@ -600,6 +655,34 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
         self._valueOf(passPhrase), deepClear,
     )
 
+  @overload(object, QSsl.KeyType)
+  def fromHandle(self, handle: object, type: QSsl.KeyType) -> None:
+    """
+    Calls Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle,
+    KeyType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-tlskey.html#fromHandle
+
+    Parameters
+    ----------
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    type : QSsl.KeyType
+      Passed on as its number.
+    """
+    #  void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType type)
+    handle = self._memoryOf(handle, None, True)
+    self.uglySide.call(
+        'ritual_ZN11QTlsPrivate6TlsKey10fromHandleEPvN4QSsl7KeyTypeE',
+        handle[0], type.value,
+    )
+
   @overload(bool)
   def clear(self, deepClear: bool) -> None:
     """
@@ -615,41 +698,6 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     """
     #  void QTlsPrivate::TlsKey::clear(bool deepClear)
     self.uglySide.call('ritual_ZN11QTlsPrivate6TlsKey5clearEb', deepClear)
-
-  @staticmethod
-  def derFromPem(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray &pem,
-    QMap<QByteArray, QByteArray> *headers) const': names 'QMap<QByteArray,
-    QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.TlsKey.derFromPem' has no cute function yet. Qt's "
-        "'QByteArray QTlsPrivate::TlsKey::derFromPem(const QByteArray &pem, "
-        "QMap<QByteArray, QByteArray> *headers) const': names "
-        "'QMap<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
-  def fromHandle(*__, **_) -> Never:
-    """
-    Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType
-    type)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.TlsKey.fromHandle' has no cute function yet. Qt's "
-        "'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType "
-        "type)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QTlsPrivate::TlsKey::handle() const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.TlsKey.handle' has no cute function yet. Qt's "
-        "'Qt::HANDLE QTlsPrivate::TlsKey::handle() const': gives 'void', "
-        "which has no cute class yet.")
 
   @staticmethod
   def pemFromDer(*__, **_) -> Never:

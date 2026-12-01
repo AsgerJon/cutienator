@@ -193,6 +193,9 @@ class QOpenGLCompositor(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLCompositor'
+  #  The signals Qt declares in QOpenGLCompositor, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('topWindowChanged',)
 
   #  Fallback Variables
 

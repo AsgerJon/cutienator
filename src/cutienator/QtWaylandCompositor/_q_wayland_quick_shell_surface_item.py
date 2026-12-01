@@ -146,6 +146,13 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickShellSurfaceItem'
+  #  The signals Qt declares in QWaylandQuickShellSurfaceItem, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'shellSurfaceChanged', 'moveItemChanged',
+      'autoCreatePopupItemsChanged', 'staysOnTopChanged',
+      'staysOnBottomChanged',
+  )
 
   #  What C++ makes a QWaylandQuickShellSurfaceItem of, unasked, where a
   #  QWaylandQuickShellSurfaceItem is taken: the one argument of each

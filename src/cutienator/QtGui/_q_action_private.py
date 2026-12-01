@@ -52,17 +52,17 @@ class QActionPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QActionPrivate that has a ritual and that Python can
-  call so far, 11 names in all: 'q_func', 'destroy', 'get', 'setEnabled',
-  'setVisible', 'menu', 'setMenu', 'redoGrab', 'setShortcutEnabled',
-  'showStatusText', 'sendDataChanged'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QActionPrivate that Python can
-  read are attributes, 26 in all: 'text', 'iconText', 'icon', 'tooltip',
-  'statustip', 'whatsthis', 'shortcuts', 'userData', 'associatedObjects',
-  'shortcutIds', 'shortcutContext', 'autorepeat', 'font', 'enabled',
-  'explicitEnabled', 'explicitEnabledValue', 'visible', 'forceInvisible',
-  'checkable', 'checked', 'separator', 'fontSet', 'iconVisibleInMenu',
-  'shortcutVisibleInContextMenu', 'menuRole', 'priority'; see the section
-  'NAMESPACE'.
+  call so far, 12 names in all: 'q_func', 'destroy', 'contextMatcher', 'get',
+  'setEnabled', 'setVisible', 'menu', 'setMenu', 'redoGrab',
+  'setShortcutEnabled', 'showStatusText', 'sendDataChanged'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QActionPrivate that Python can read are attributes, 26 in all: 'text',
+  'iconText', 'icon', 'tooltip', 'statustip', 'whatsthis', 'shortcuts',
+  'userData', 'associatedObjects', 'shortcutIds', 'shortcutContext',
+  'autorepeat', 'font', 'enabled', 'explicitEnabled', 'explicitEnabledValue',
+  'visible', 'forceInvisible', 'checkable', 'checked', 'separator',
+  'fontSet', 'iconVisibleInMenu', 'shortcutVisibleInContextMenu', 'menuRole',
+  'priority'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +71,6 @@ class QActionPrivate(QObjectPrivate):
     what 'QAction *QActionPrivate::q_func()' takes.
   - Qt's 'QActionPrivate::~QActionPrivate()': the destructor: Python never
     removes a C++ QActionPrivate.
-  - Qt's 'QShortcutMap::ContextMatcher QActionPrivate::contextMatcher()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -92,8 +90,8 @@ class QActionPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QActionPrivate.
   - Each name of Qt's QActionPrivate that has no cute function yet,
-    'contextMatcher', 'redoGrabAlternate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'redoGrabAlternate', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,6 +467,23 @@ class QActionPrivate(QObjectPrivate):
     return QAction.Priority(self.uglySide.call(
         'ritual_get_14QActionPrivate8priority',
     ))
+
+  def contextMatcher(self) -> Optional[int]:
+    """
+    Calls Qt's 'QShortcutMap::ContextMatcher QActionPrivate::contextMatcher()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qactionprivate.html#contextMatcher
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'bool (*)(QObject *, Qt::ShortcutContext)',
+      as a number; None when Qt gave back no address.
+    """
+    #  QShortcutMap::ContextMatcher QActionPrivate::contextMatcher() const
+    return self.uglySide.call('ritual_ZNK14QActionPrivate14contextMatcherEv')
 
   def menu(self) -> Optional[QObject]:
     """
@@ -1030,17 +1045,6 @@ class QActionPrivate(QObjectPrivate):
     """
     #  void QActionPrivate::sendDataChanged()
     self.uglySide.call('ritual_ZN14QActionPrivate15sendDataChangedEv')
-
-  @staticmethod
-  def contextMatcher(*__, **_) -> Never:
-    """
-    Qt's 'QShortcutMap::ContextMatcher QActionPrivate::contextMatcher()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QActionPrivate.contextMatcher' has no cute function yet. Qt's "
-        "'QShortcutMap::ContextMatcher QActionPrivate::contextMatcher() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def redoGrabAlternate(*__, **_) -> Never:

@@ -27,6 +27,10 @@ class QHideEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QHideEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QHideEvent around as a copy, so every C++ QHideEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -39,8 +43,8 @@ class QHideEvent(QEvent):
 
   - Qt's 'QHideEvent &QHideEvent::operator=(const QHideEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QHideEvent::~QHideEvent()': the destructor: Python never removes a
-    C++ QHideEvent.
+  - Qt's 'QHideEvent::~QHideEvent()': the destructor: Python removes its C++
+    QHideEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -56,7 +60,8 @@ class QHideEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QHideEvent.
+  - A function giving a QHideEvent back gives a copy the ritual made for
+    Python, in a new cute QHideEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,6 +80,10 @@ class QHideEvent(QEvent):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QHideEvent'
+
+  #  Qt's '~QHideEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QHideEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN10QHideEventD1Ev'
 
   #  Fallback Variables
 
@@ -120,6 +129,17 @@ class QHideEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHideEvent:
+    """
+    Gives a new QHideEvent made by Qt's copy constructor: a C++ QHideEvent of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QHideEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QHideEvent:
+    """As '__copy__': C++ copies a QHideEvent whole."""
+    return QHideEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,12 +156,12 @@ class QHideEvent(QEvent):
     ----------
 
     a0 : QHideEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QHideEvent, which stays Python's
+      own.
     """
     #  QHideEvent::QHideEvent(const QHideEvent &a0)
     self._noteCreation(QHideEvent, lambda: Rituals.call(
-        'ritual_ZN10QHideEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN10QHideEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload()

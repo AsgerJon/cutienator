@@ -12,12 +12,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray
   from . import QBluetoothUuid, QLowEnergyDescriptor
 else:
@@ -44,7 +47,8 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   'uuid', 'value', 'properties', 'descriptor', 'descriptors',
   'clientCharacteristicConfiguration', 'isValid', 'handle',
   'attributeHandle', 'equals'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLowEnergyCharacteristic that Python
+  can read are attributes, 1 in all: 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +62,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyCharacteristic::QLowEnergyCharacteristic(
     QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle handle)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member QLowEnergyCharacteristicPrivate *
-    QLowEnergyCharacteristic::data': gives 'QLowEnergyCharacteristicPrivate',
-    which has no cute class yet.
+  - Qt's 'writes the data member QLowEnergyCharacteristicPrivate *
+    QLowEnergyCharacteristic::data': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -152,12 +156,28 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLowEnergyCharacteristic, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QLowEnergyCharacteristicPrivate *
+    QLowEnergyCharacteristic::data'.
+    """
+    #  reads the data member QLowEnergyCharacteristicPrivate *
+    #      QLowEnergyCharacteristic::data
+    return self.uglySide.call('ritual_get_24QLowEnergyCharacteristic4data')
 
   def name(self) -> str:
     """

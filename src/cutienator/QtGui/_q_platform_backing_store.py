@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
@@ -22,7 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPoint, QSize
   from . import QBackingStore, QImage, QPaintDevice
   from . import QPlatformBackingStoreRhiConfig, QPlatformGraphicsBuffer
-  from . import QPlatformTextureList, QRegion, QRhi, QWindow
+  from . import QPlatformTextureList, QRegion, QRhi, QRhiResourceUpdateBatch
+  from . import QRhiTexture, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,6 +34,7 @@ else:
   QPlatformTextureList = WAIT['QPlatformTextureList']
   QPoint = WAIT['QPoint']
   QRegion = WAIT['QRegion']
+  QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QSize = WAIT['QSize']
   QWindow = WAIT['QWindow']
 
@@ -49,25 +52,22 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformBackingStore that has a ritual and that
-  Python can call so far, 15 names in all: 'window', 'backingStore',
-  'paintDevice', 'flush', 'rhiFlush', 'toImage', 'graphicsBuffer', 'resize',
-  'scroll', 'beginPaint', 'endPaint', 'createRhi', 'rhi',
-  'graphicsDeviceReportedLost', 'setBackingStore'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 16 names in all: 'window', 'backingStore',
+  'paintDevice', 'flush', 'rhiFlush', 'toImage', 'toTexture',
+  'graphicsBuffer', 'resize', 'scroll', 'beginPaint', 'endPaint',
+  'createRhi', 'rhi', 'graphicsDeviceReportedLost', 'setBackingStore'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformBackingStore that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPlatformBackingStore::~QPlatformBackingStore()': the destructor:
     Python never removes a C++ QPlatformBackingStore.
-  - Qt's 'QRhiTexture
-    *QPlatformBackingStore::toTexture(QRhiResourceUpdateBatch
-    *resourceUpdates, const QRegion &dirtyRegion, TextureFlags *flags)
-    const': names 'QPlatformBackingStore::TextureFlags', which has no cute
-    class yet.
-  - Qt's 'reads the data member QPlatformBackingStorePrivate *
-    QPlatformBackingStore::d_ptr': gives 'QPlatformBackingStorePrivate',
-    which has no cute class yet.
+  - Qt's 'writes the data member QPlatformBackingStorePrivate *
+    QPlatformBackingStore::d_ptr': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,7 +87,7 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformBackingStore.
   - Each name of Qt's QPlatformBackingStore that has no cute function yet,
-    'surfaceAboutToBeDestroyed', 'toTexture', holds a function that raises
+    'surfaceAboutToBeDestroyed', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -225,12 +225,28 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformBackingStore, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPlatformBackingStorePrivate *
+    QPlatformBackingStore::d_ptr'.
+    """
+    #  reads the data member QPlatformBackingStorePrivate *
+    #      QPlatformBackingStore::d_ptr
+    return self.uglySide.call('ritual_get_21QPlatformBackingStore5d_ptr')
 
   def window(self) -> Optional[QWindow]:
     """
@@ -292,6 +308,65 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual)
     from . import QImage
     return QImage._cuteOwning(address)
+
+  @overload(QRhiResourceUpdateBatch, QRegion, int)
+  @overload(QRhiResourceUpdateBatch, QRegion, NoneType)
+  @overload(NoneType, QRegion, int)
+  @overload(NoneType, QRegion, NoneType)
+  def toTexture(
+      self,
+      resourceUpdates: Optional[QRhiResourceUpdateBatch],
+      dirtyRegion: QRegion,
+      flags: Optional[int],
+  ) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture
+    *QPlatformBackingStore::toTexture(QRhiResourceUpdateBatch
+    *resourceUpdates, const QRegion &dirtyRegion, TextureFlags *flags)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformbackingstore.html#toTexture
+
+    Parameters
+    ----------
+
+    resourceUpdates : Optional[QRhiResourceUpdateBatch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dirtyRegion : QRegion
+      Passed on as a value: Qt reads the C++ QRegion, which stays Python's
+      own.
+
+    flags : Optional[int]
+      The address of a 'QPlatformBackingStore::TextureFlags', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QRhiTexture *QPlatformBackingStore::toTexture(QRhiResourceUpdateBatch
+    #      *resourceUpdates, const QRegion &dirtyRegion, TextureFlags *flags)
+    #      const
+    ritual = (
+        'ritual_ZNK21QPlatformBackingStore9toTextureEP23QRhiResourceUpdateB'
+        'atchRK7QRegionP6QFlagsINS_11TextureFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QPlatformBackingStore9toTextureEP23QRhiResourceU'
+          'pdateBatchRK7QRegionP6QFlagsINS_11TextureFlagEE')
+    address = self.uglySide.call(
+        ritual,
+        self._addressOf(resourceUpdates), self._valueOf(dirtyRegion), flags,
+    )
+    from . import QRhiTexture
+    return QRhiTexture._cuteAt(address)
 
   def graphicsBuffer(self) -> Optional[QPlatformGraphicsBuffer]:
     """
@@ -746,20 +821,3 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
         "nowhere, and it is no signal, slot or invokable function giving "
         "back nothing, of a class built on QObject, and Qt's source has no "
         "code for it that could be told from the rest.")
-
-  @staticmethod
-  def toTexture(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture
-    *QPlatformBackingStore::toTexture(QRhiResourceUpdateBatch
-    *resourceUpdates, const QRegion &dirtyRegion, TextureFlags *flags)
-    const': names 'QPlatformBackingStore::TextureFlags', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformBackingStore.toTexture' has no cute function yet. Qt's "
-        "'QRhiTexture "
-        "*QPlatformBackingStore::toTexture(QRhiResourceUpdateBatch "
-        "*resourceUpdates, const QRegion &dirtyRegion, TextureFlags *flags) "
-        "const': names 'QPlatformBackingStore::TextureFlags', which has no "
-        "cute class yet.")

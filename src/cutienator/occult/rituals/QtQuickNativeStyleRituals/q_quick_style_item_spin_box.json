@@ -19,6 +19,16 @@
     ],
     "ritual_ZN22QQuickStyleItemSpinBox17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK22QQuickStyleItemSpinBox15initStyleOptionERN4QQC219QStyleOptionSpinBoxE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStyleItemSpinBox12m_subControl": ["int", "address"],
+    "ritual_set_22QQuickStyleItemSpinBox12m_subControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK22QQuickStyleItemSpinBox16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

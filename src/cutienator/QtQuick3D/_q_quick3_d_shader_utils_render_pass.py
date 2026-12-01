@@ -19,15 +19,21 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QQuick3DShaderUtilsRenderCommand, QQuick3DShaderUtilsShader
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuick3DShaderUtilsRenderCommand = WAIT['QQuick3DShaderUtilsRenderCommand']
+  QQuick3DShaderUtilsShader = WAIT['QQuick3DShaderUtilsShader']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,10 +53,12 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DShaderUtilsRenderPass that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'changed'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuick3DShaderUtilsRenderPass that Python can read are attributes, 2
-  in all: 'm_commands', 'outputBuffer'; see the section 'NAMESPACE'.
+  that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  'qmlAppendCommand', 'qmlCommandAt', 'qmlCommandCount', 'qmlCommandClear',
+  'qmlAppendShader', 'qmlShaderAt', 'qmlShaderCount', 'qmlShaderClear',
+  'changed'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuick3DShaderUtilsRenderPass that Python can read are
+  attributes, 1 in all: 'outputBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,48 +69,16 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DShaderUtilsRenderPass::~QQuick3DShaderUtilsRenderPass()':
     the destructor: Python never removes a C++ QQuick3DShaderUtilsRenderPass.
-  - Qt's 'void QQuick3DShaderUtilsRenderPass::qmlAppendCommand(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
-    QQuick3DShaderUtilsRenderCommand *command)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-  - Qt's 'QQuick3DShaderUtilsRenderCommand
-    *QQuick3DShaderUtilsRenderPass::qmlCommandAt(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list, qsizetype
-    index)': names 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
-    which has no cute class yet.
-  - Qt's 'qsizetype QQuick3DShaderUtilsRenderPass::qmlCommandCount(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-  - Qt's 'void QQuick3DShaderUtilsRenderPass::qmlCommandClear(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-  - Qt's 'void QQuick3DShaderUtilsRenderPass::qmlAppendShader(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list,
-    QQuick3DShaderUtilsShader *shader)': names
-    'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute class
-    yet.
-  - Qt's 'QQuick3DShaderUtilsShader
-    *QQuick3DShaderUtilsRenderPass::qmlShaderAt(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list, qsizetype index)':
-    names 'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute
-    class yet.
-  - Qt's 'qsizetype QQuick3DShaderUtilsRenderPass::qmlShaderCount(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DShaderUtilsRenderPass::qmlShaderClear(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute class
-    yet.
   - Qt's 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>
     QQuick3DShaderUtilsRenderPass::commands()': gives a type Python has no
     way to take yet.
   - Qt's 'QQmlListProperty<QQuick3DShaderUtilsShader>
     QQuick3DShaderUtilsRenderPass::shaders()': gives a type Python has no way
     to take yet.
+  - Qt's 'reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DShaderUtilsRenderPass::m_commands': a list of
+    'QQuick3DShaderUtilsRenderCommand', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -124,9 +100,7 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DShaderUtilsRenderPass that has no cute function
-    yet, 'commands', 'qmlAppendCommand', 'qmlAppendShader', 'qmlCommandAt',
-    'qmlCommandClear', 'qmlCommandCount', 'qmlShaderAt', 'qmlShaderClear',
-    'qmlShaderCount', 'shaders', holds a function that raises
+    yet, 'commands', 'shaders', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -179,6 +153,280 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuick3DShaderUtilsRenderCommand)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DShaderUtilsRenderCommand)
+  @overload(NoneType, NoneType)
+  def qmlAppendCommand(
+      list: Optional[int],
+      command: Optional[QQuick3DShaderUtilsRenderCommand],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DShaderUtilsRenderPass::qmlAppendCommand(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
+    QQuick3DShaderUtilsRenderCommand *command)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    command : Optional[QQuick3DShaderUtilsRenderCommand]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DShaderUtilsRenderPass::qmlAppendCommand(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
+    #      QQuick3DShaderUtilsRenderCommand *command)
+    Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass16qmlAppendCommandEP16QQml'
+        'ListPropertyI32QQuick3DShaderUtilsRenderCommandEPS1_',
+        list, CuteMixin._addressOf(command),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlCommandAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DShaderUtilsRenderCommand]:
+    """
+    Calls Qt's 'QQuick3DShaderUtilsRenderCommand
+    *QQuick3DShaderUtilsRenderPass::qmlCommandAt(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list, qsizetype
+    index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlCommandAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DShaderUtilsRenderCommand]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DShaderUtilsRenderCommand
+    #      *QQuick3DShaderUtilsRenderPass::qmlCommandAt(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
+    #      qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass12qmlCommandAtEP16QQmlList'
+        'PropertyI32QQuick3DShaderUtilsRenderCommandEx',
+        list, index,
+    )
+    from . import QQuick3DShaderUtilsRenderCommand
+    return QQuick3DShaderUtilsRenderCommand._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlCommandCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DShaderUtilsRenderPass::qmlCommandCount(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlCommandCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+    """
+    #  qsizetype QQuick3DShaderUtilsRenderPass::qmlCommandCount(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
+    return Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlCommandCountEP16QQmlL'
+        'istPropertyI32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlCommandClear(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DShaderUtilsRenderPass::qmlCommandClear(
+    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlCommandClear
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+    """
+    #  void QQuick3DShaderUtilsRenderPass::qmlCommandClear(
+    #      QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)
+    Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlCommandClearEP16QQmlL'
+        'istPropertyI32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, QQuick3DShaderUtilsShader)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DShaderUtilsShader)
+  @overload(NoneType, NoneType)
+  def qmlAppendShader(
+      list: Optional[int],
+      shader: Optional[QQuick3DShaderUtilsShader],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DShaderUtilsRenderPass::qmlAppendShader(
+    QQmlListProperty<QQuick3DShaderUtilsShader> *list,
+    QQuick3DShaderUtilsShader *shader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlAppendShader
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsShader>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    shader : Optional[QQuick3DShaderUtilsShader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DShaderUtilsRenderPass::qmlAppendShader(
+    #      QQmlListProperty<QQuick3DShaderUtilsShader> *list,
+    #      QQuick3DShaderUtilsShader *shader)
+    Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlAppendShaderEP16QQmlL'
+        'istPropertyI25QQuick3DShaderUtilsShaderEPS1_',
+        list, CuteMixin._addressOf(shader),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlShaderAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DShaderUtilsShader]:
+    """
+    Calls Qt's 'QQuick3DShaderUtilsShader
+    *QQuick3DShaderUtilsRenderPass::qmlShaderAt(
+    QQmlListProperty<QQuick3DShaderUtilsShader> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlShaderAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsShader>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DShaderUtilsShader]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DShaderUtilsShader *QQuick3DShaderUtilsRenderPass::qmlShaderAt(
+    #      QQmlListProperty<QQuick3DShaderUtilsShader> *list, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass11qmlShaderAtEP16QQmlListP'
+        'ropertyI25QQuick3DShaderUtilsShaderEx',
+        list, index,
+    )
+    from . import QQuick3DShaderUtilsShader
+    return QQuick3DShaderUtilsShader._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlShaderCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DShaderUtilsRenderPass::qmlShaderCount(
+    QQmlListProperty<QQuick3DShaderUtilsShader> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlShaderCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsShader>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype QQuick3DShaderUtilsRenderPass::qmlShaderCount(
+    #      QQmlListProperty<QQuick3DShaderUtilsShader> *list)
+    return Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass14qmlShaderCountEP16QQmlLi'
+        'stPropertyI25QQuick3DShaderUtilsShaderE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlShaderClear(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DShaderUtilsRenderPass::qmlShaderClear(
+    QQmlListProperty<QQuick3DShaderUtilsShader> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dshaderutilsrenderpass.html#qmlShaderClear
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DShaderUtilsShader>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QQuick3DShaderUtilsRenderPass::qmlShaderClear(
+    #      QQmlListProperty<QQuick3DShaderUtilsShader> *list)
+    Rituals.call(
+        'ritual_ZN29QQuick3DShaderUtilsRenderPass14qmlShaderClearEP16QQmlLi'
+        'stPropertyI25QQuick3DShaderUtilsShaderE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +434,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DShaderUtilsRenderPass'
+  #  The signals Qt declares in QQuick3DShaderUtilsRenderPass, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('changed',)
 
   #  A C++ QQuick3DShaderUtilsRenderPass Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -202,7 +453,6 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
-  m_commands = Field()
   outputBuffer = Field()
 
   #  Virtual Variables
@@ -210,23 +460,6 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_commands.GET
-  def _getM_commands(self) -> QList[QQuick3DShaderUtilsRenderCommand]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
-    QQuick3DShaderUtilsRenderPass::m_commands' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QQuick3DShaderUtilsRenderPass. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
-    #      QQuick3DShaderUtilsRenderPass::m_commands
-    address = self.uglySide.call(
-        'ritual_get_29QQuick3DShaderUtilsRenderPass10m_commands',
-    )
-    from . import QQuick3DShaderUtilsRenderCommand
-    return QList[QQuick3DShaderUtilsRenderCommand]._cuteInside(address, self)
 
   @outputBuffer.GET
   def _getOutputBuffer(self) -> Optional[QQuick3DShaderUtilsBuffer]:
@@ -267,29 +500,6 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_commands.SET
-  def _setM_commands(
-      self,
-      value: QList[QQuick3DShaderUtilsRenderCommand],
-  ) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
-    QQuick3DShaderUtilsRenderPass::m_commands'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QQuick3DShaderUtilsRenderCommand
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DShaderUtilsRenderCommand](value)
-    if not isinstance(value, QList[QQuick3DShaderUtilsRenderCommand]):
-      raise TypeException(
-          'm_commands', value, QList[QQuick3DShaderUtilsRenderCommand])
-    #  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
-    #      QQuick3DShaderUtilsRenderPass::m_commands
-    self.uglySide.call(
-        'ritual_set_29QQuick3DShaderUtilsRenderPass10m_commands',
-        self._valueOf(value),
-    )
 
   @outputBuffer.SET
   def _setOutputBuffer(self, value: QQuick3DShaderUtilsBuffer) -> None:
@@ -378,139 +588,6 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
         "Qt's 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand> "
         "QQuick3DShaderUtilsRenderPass::commands()': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def qmlAppendCommand(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DShaderUtilsRenderPass::qmlAppendCommand(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list,
-    QQuick3DShaderUtilsRenderCommand *command)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlAppendCommand' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DShaderUtilsRenderPass::qmlAppendCommand(QQmlListProperty<QQ"
-        "uick3DShaderUtilsRenderCommand> *list, "
-        "QQuick3DShaderUtilsRenderCommand *command)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlAppendShader(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DShaderUtilsRenderPass::qmlAppendShader(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list,
-    QQuick3DShaderUtilsShader *shader)': names
-    'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlAppendShader' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DShaderUtilsRenderPass::qmlAppendShader(QQmlListProperty<QQu"
-        "ick3DShaderUtilsShader> *list, QQuick3DShaderUtilsShader "
-        "*shader)': names 'QQmlListProperty<QQuick3DShaderUtilsShader>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def qmlCommandAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DShaderUtilsRenderCommand
-    *QQuick3DShaderUtilsRenderPass::qmlCommandAt(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list, qsizetype
-    index)': names 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlCommandAt' has no cute function "
-        "yet. Qt's 'QQuick3DShaderUtilsRenderCommand "
-        "*QQuick3DShaderUtilsRenderPass::qmlCommandAt(QQmlListProperty<QQuic"
-        "k3DShaderUtilsRenderCommand> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlCommandClear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DShaderUtilsRenderPass::qmlCommandClear(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlCommandClear' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DShaderUtilsRenderPass::qmlCommandClear(QQmlListProperty<QQu"
-        "ick3DShaderUtilsRenderCommand> *list)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlCommandCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DShaderUtilsRenderPass::qmlCommandCount(
-    QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlCommandCount' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QQuick3DShaderUtilsRenderPass::qmlCommandCount(QQmlListProperty<QQu"
-        "ick3DShaderUtilsRenderCommand> *list)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def qmlShaderAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DShaderUtilsShader
-    *QQuick3DShaderUtilsRenderPass::qmlShaderAt(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list, qsizetype index)':
-    names 'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlShaderAt' has no cute function "
-        "yet. Qt's 'QQuick3DShaderUtilsShader "
-        "*QQuick3DShaderUtilsRenderPass::qmlShaderAt(QQmlListProperty<QQuick"
-        "3DShaderUtilsShader> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def qmlShaderClear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DShaderUtilsRenderPass::qmlShaderClear(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlShaderClear' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DShaderUtilsRenderPass::qmlShaderClear(QQmlListProperty<QQui"
-        "ck3DShaderUtilsShader> *list)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def qmlShaderCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DShaderUtilsRenderPass::qmlShaderCount(
-    QQmlListProperty<QQuick3DShaderUtilsShader> *list)': names
-    'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DShaderUtilsRenderPass.qmlShaderCount' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QQuick3DShaderUtilsRenderPass::qmlShaderCount(QQmlListProperty<QQui"
-        "ck3DShaderUtilsShader> *list)': names "
-        "'QQmlListProperty<QQuick3DShaderUtilsShader>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def shaders(*__, **_) -> Never:

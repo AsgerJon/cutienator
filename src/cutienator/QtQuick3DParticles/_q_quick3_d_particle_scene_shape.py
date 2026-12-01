@@ -15,19 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QMetaObject, QObject
 from . import QQuick3DParticleAbstractShape
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
   from ..QtQuick3D import QQuick3DGeometry, QQuick3DModel, QQuick3DNode
 else:
@@ -67,9 +67,9 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
   'excludeTriangles', 'updateGeometry', 'isVisibleRecursive', 'isExcluded',
   'markDirty'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QQuick3DParticleSceneShape that Python can read are
-  attributes, 9 in all: 'm_excludeList', 'm_geometry', 'm_root', 'm_scene',
-  'm_cachedNormal', 'm_sceneCenter', 'm_sceneExtents', 'm_shapeResolution',
-  'm_cachedIndex'; see the section 'NAMESPACE'.
+  attributes, 10 in all: 'm_excludeList', 'm_geometry', 'm_root', 'm_scene',
+  'm_sceneData', 'm_cachedNormal', 'm_sceneCenter', 'm_sceneExtents',
+  'm_shapeResolution', 'm_cachedIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +101,591 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QQuick3DParticleSceneShape, each a class in
+  #  here as in C++.
+
+  class ShapeData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DParticleSceneShape::ShapeData: a plain
+    Python object standing in front of one C++
+    QQuick3DParticleSceneShape::ShapeData.
+
+    C++ hands a QQuick3DParticleSceneShape::ShapeData around as a copy, so
+    every C++ QQuick3DParticleSceneShape::ShapeData behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuick3DParticleSceneShape::ShapeData that has a
+    ritual and that Python can call so far, 1 name in all: 'clear'. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DParticleSceneShape::ShapeData that Python can read are
+    attributes, 12 in all: 'model', 'vertexPositions',
+    'modelTriangleAreasSum', 'modelTriangleAreas', 'modelTriangleCenter',
+    'dirty', 'hasVertices', 'visible', 'excluded', 'excludedDirty',
+    'sceneTransformConnection', 'visibilityConnection'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DParticleSceneShape::ShapeData::~ShapeData()': the
+      destructor: Python removes its C++
+      QQuick3DParticleSceneShape::ShapeData by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleSceneShape::ShapeData is created at the first
+      use, not by 'QQuick3DParticleSceneShape::ShapeData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DParticleSceneShape::ShapeData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuick3DParticleSceneShape::ShapeData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleSceneShape::ShapeData'
+
+    #  Qt's '~QQuick3DParticleSceneShape::ShapeData()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QQuick3DParticleSceneShape::ShapeData behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = 'ritual_ZN26QQuick3DParticleSceneShape9ShapeDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DParticleSceneShape::ShapeData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    model = Field()
+    vertexPositions = Field()
+    modelTriangleAreasSum = Field()
+    modelTriangleAreas = Field()
+    modelTriangleCenter = Field()
+    dirty = Field()
+    hasVertices = Field()
+    visible = Field()
+    excluded = Field()
+    excludedDirty = Field()
+    sceneTransformConnection = Field()
+    visibilityConnection = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.GET
+    def _getModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuick3DParticleSceneShape::ShapeData::model'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuick3DParticleSceneShape::ShapeData::model
+      address = self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData5model',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @vertexPositions.GET
+    def _getVertexPositions(self) -> QList[QVector3D]:
+      """
+      Reads Qt's data member 'QVector<QVector3D>
+      QQuick3DParticleSceneShape::ShapeData::vertexPositions' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuick3DParticleSceneShape::ShapeData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector<QVector3D>
+      #      QQuick3DParticleSceneShape::ShapeData::vertexPositions
+      address = self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData15vertexPositio'
+          'ns',
+      )
+      from ..QtGui import QVector3D
+      return QList[QVector3D]._cuteInside(address, self)
+
+    @modelTriangleAreasSum.GET
+    def _getModelTriangleAreasSum(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreasSum'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreasSum
+      return self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData21modelTriangle'
+          'AreasSum',
+      )
+
+    @modelTriangleAreas.GET
+    def _getModelTriangleAreas(self) -> QList['float']:
+      """
+      Reads Qt's data member 'QVector<float>
+      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreas' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuick3DParticleSceneShape::ShapeData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector<float>
+      #      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreas
+      address = self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData18modelTriangle'
+          'Areas',
+      )
+      return QList['float']._cuteInside(address, self)
+
+    @modelTriangleCenter.GET
+    def _getModelTriangleCenter(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleSceneShape::ShapeData::modelTriangleCenter' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuick3DParticleSceneShape::ShapeData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleSceneShape::ShapeData::modelTriangleCenter
+      address = self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData19modelTriangle'
+          'Center',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @dirty.GET
+    def _getDirty(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::dirty'.
+      """
+      #  reads the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::dirty
+      return self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData5dirty',
+      )
+
+    @hasVertices.GET
+    def _getHasVertices(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::hasVertices'.
+      """
+      #  reads the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::hasVertices
+      return self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData11hasVertices',
+      )
+
+    @visible.GET
+    def _getVisible(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::visible'.
+      """
+      #  reads the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::visible
+      return self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData7visible',
+      )
+
+    @excluded.GET
+    def _getExcluded(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::excluded'.
+      """
+      #  reads the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::excluded
+      return self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData8excluded',
+      )
+
+    @excludedDirty.GET
+    def _getExcludedDirty(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::excludedDirty'.
+      """
+      #  reads the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::excludedDirty
+      return self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData13excludedDirty',
+      )
+
+    @sceneTransformConnection.GET
+    def _getSceneTransformConnection(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QQuick3DParticleSceneShape::ShapeData::sceneTransformConnection' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuick3DParticleSceneShape::ShapeData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QQuick3DParticleSceneShape::ShapeData::sceneTransformConnection
+      address = self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData24sceneTransfor'
+          'mConnection',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @visibilityConnection.GET
+    def _getVisibilityConnection(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QQuick3DParticleSceneShape::ShapeData::visibilityConnection' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuick3DParticleSceneShape::ShapeData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QQuick3DParticleSceneShape::ShapeData::visibilityConnection
+      address = self.uglySide.call(
+          'ritual_get_26QQuick3DParticleSceneShape9ShapeData20visibilityCon'
+          'nection',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.SET
+    def _setModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuick3DParticleSceneShape::ShapeData::model'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('model', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuick3DParticleSceneShape::ShapeData::model
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData5model',
+          self._addressOf(value),
+      )
+
+    @vertexPositions.SET
+    def _setVertexPositions(self, value: QList[QVector3D]) -> None:
+      """
+      Writes Qt's data member 'QVector<QVector3D>
+      QQuick3DParticleSceneShape::ShapeData::vertexPositions'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QVector3D](value)
+      if not isinstance(value, QList[QVector3D]):
+        raise TypeException('vertexPositions', value, QList[QVector3D])
+      #  writes the data member QVector<QVector3D>
+      #      QQuick3DParticleSceneShape::ShapeData::vertexPositions
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData15vertexPositio'
+          'ns',
+          self._valueOf(value),
+      )
+
+    @modelTriangleAreasSum.SET
+    def _setModelTriangleAreasSum(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreasSum'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('modelTriangleAreasSum', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreasSum
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData21modelTriangle'
+          'AreasSum',
+          value,
+      )
+
+    @modelTriangleAreas.SET
+    def _setModelTriangleAreas(self, value: QList['float']) -> None:
+      """
+      Writes Qt's data member 'QVector<float>
+      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreas'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['float'](value)
+      if not isinstance(value, QList['float']):
+        raise TypeException('modelTriangleAreas', value, QList['float'])
+      #  writes the data member QVector<float>
+      #      QQuick3DParticleSceneShape::ShapeData::modelTriangleAreas
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData18modelTriangle'
+          'Areas',
+          self._valueOf(value),
+      )
+
+    @modelTriangleCenter.SET
+    def _setModelTriangleCenter(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleSceneShape::ShapeData::modelTriangleCenter'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('modelTriangleCenter', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleSceneShape::ShapeData::modelTriangleCenter
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData19modelTriangle'
+          'Center',
+          self._valueOf(value),
+      )
+
+    @dirty.SET
+    def _setDirty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::dirty'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('dirty', value, bool)
+      #  writes the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::dirty
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData5dirty', value,
+      )
+
+    @hasVertices.SET
+    def _setHasVertices(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::hasVertices'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasVertices', value, bool)
+      #  writes the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::hasVertices
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData11hasVertices',
+          value,
+      )
+
+    @visible.SET
+    def _setVisible(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::visible'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('visible', value, bool)
+      #  writes the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::visible
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData7visible', value,
+      )
+
+    @excluded.SET
+    def _setExcluded(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::excluded'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('excluded', value, bool)
+      #  writes the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::excluded
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData8excluded',
+          value,
+      )
+
+    @excludedDirty.SET
+    def _setExcludedDirty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DParticleSceneShape::ShapeData::excludedDirty'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('excludedDirty', value, bool)
+      #  writes the data member bool
+      #      QQuick3DParticleSceneShape::ShapeData::excludedDirty
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData13excludedDirty',
+          value,
+      )
+
+    @sceneTransformConnection.SET
+    def _setSceneTransformConnection(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QQuick3DParticleSceneShape::ShapeData::sceneTransformConnection'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'sceneTransformConnection', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QQuick3DParticleSceneShape::ShapeData::sceneTransformConnection
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData24sceneTransfor'
+          'mConnection',
+          self._valueOf(value),
+      )
+
+    @visibilityConnection.SET
+    def _setVisibilityConnection(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QQuick3DParticleSceneShape::ShapeData::visibilityConnection'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'visibilityConnection', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QQuick3DParticleSceneShape::ShapeData::visibilityConnection
+      self.uglySide.call(
+          'ritual_set_26QQuick3DParticleSceneShape9ShapeData20visibilityCon'
+          'nection',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ShapeData:
+      """
+      Gives a new QQuick3DParticleSceneShape::ShapeData made by Qt's copy
+      constructor: a C++ QQuick3DParticleSceneShape::ShapeData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleSceneShape.ShapeData(self)
+
+    def __deepcopy__(self, memo: dict) -> ShapeData:
+      """As '__copy__': C++ copies a QQuick3DParticleSceneShape::ShapeData whole."""
+      return QQuick3DParticleSceneShape.ShapeData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSceneShape::ShapeData::ShapeData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlesceneshape-shapedata.html
+      """
+      #  QQuick3DParticleSceneShape::ShapeData::ShapeData()
+      self._noteCreation(
+          QQuick3DParticleSceneShape.ShapeData, lambda: Rituals.call(
+              'ritual_ZN26QQuick3DParticleSceneShape9ShapeDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DParticleSceneShape.ShapeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSceneShape::ShapeData::ShapeData(const
+      QQuick3DParticleSceneShape::ShapeData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlesceneshape-shapedata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleSceneShape.ShapeData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleSceneShape::ShapeData, which stays Python's own.
+      """
+      #  QQuick3DParticleSceneShape::ShapeData::ShapeData(const
+      #      QQuick3DParticleSceneShape::ShapeData &other)
+      self._noteCreation(
+          QQuick3DParticleSceneShape.ShapeData, lambda: Rituals.call(
+              'ritual_ZN26QQuick3DParticleSceneShape9ShapeDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def clear(self) -> None:
+      """
+      Calls Qt's 'void QQuick3DParticleSceneShape::ShapeData::clear()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlesceneshape-shapedata.html#clear
+      """
+      #  void QQuick3DParticleSceneShape::ShapeData::clear()
+      self.uglySide.call(
+          'ritual_ZN26QQuick3DParticleSceneShape9ShapeData5clearEv',
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +742,12 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSceneShape'
+  #  The signals Qt declares in QQuick3DParticleSceneShape, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'sceneChanged', 'sceneCenterChanged', 'sceneExtentsChanged',
+      'shapeResolutionChanged', 'geometryChanged', 'excludedNodesChanged',
+  )
 
   #  A C++ QQuick3DParticleSceneShape Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -177,6 +768,7 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
   m_geometry = Field()
   m_root = Field()
   m_scene = Field()
+  m_sceneData = Field()
   m_cachedNormal = Field()
   m_sceneCenter = Field()
   m_sceneExtents = Field()
@@ -246,6 +838,21 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
     )
     from ..QtQuick3D import QQuick3DNode
     return QQuick3DNode._cuteAt(address)
+
+  @m_sceneData.GET
+  def _getM_sceneData(self) -> ShapeData:
+    """
+    Reads Qt's data member 'QQuick3DParticleSceneShape::ShapeData
+    QQuick3DParticleSceneShape::m_sceneData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSceneShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member ShapeData
+    #      QQuick3DParticleSceneShape::m_sceneData
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape11m_sceneData',
+    )
+    return QQuick3DParticleSceneShape.ShapeData._cuteInside(address, self)
 
   @m_cachedNormal.GET
   def _getM_cachedNormal(self) -> QVector3D:
@@ -528,6 +1135,23 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
     self.uglySide.call(
         'ritual_set_26QQuick3DParticleSceneShape7m_scene',
         self._addressOf(value),
+    )
+
+  @m_sceneData.SET
+  def _setM_sceneData(self, value: ShapeData) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSceneShape::ShapeData
+    QQuick3DParticleSceneShape::m_sceneData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleSceneShape.ShapeData):
+      raise TypeException(
+          'm_sceneData', value, QQuick3DParticleSceneShape.ShapeData)
+    #  writes the data member ShapeData
+    #      QQuick3DParticleSceneShape::m_sceneData
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape11m_sceneData',
+        self._valueOf(value),
     )
 
   @m_cachedNormal.SET

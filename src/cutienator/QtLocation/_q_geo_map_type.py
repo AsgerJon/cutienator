@@ -23,6 +23,8 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QVariant
   from . import QGeoCameraCapabilities
 else:
@@ -404,6 +406,10 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
 
   @overload(
       MapStyle, str, str, bool, bool, int, QByteArray,
+      QGeoCameraCapabilities,
+  )
+  @overload(
+      MapStyle, str, str, bool, bool, int, QByteArray,
       QGeoCameraCapabilities, QMap[str, QVariant],
   )
   def __init__(
@@ -416,7 +422,7 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
       mapId: int,
       pluginName: QByteArray,
       cameraCapabilities: QGeoCameraCapabilities,
-      metadata: QMap[str, QVariant],
+      metadata: Optional[QMap[str, QVariant]] = None,
   ) -> None:
     """
     Notes what was given, for Qt's 'QGeoMapType::QGeoMapType(MapStyle style,
@@ -456,15 +462,19 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QGeoCameraCapabilities, which
       stays Python's own.
 
-    metadata : QMap[str, QVariant]
+    metadata : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
     """
     #  QGeoMapType::QGeoMapType(MapStyle style, const QString &name, const
     #      QString &description, bool mobile, bool night, int mapId, const
     #      QByteArray &pluginName, const QGeoCameraCapabilities
     #      &cameraCapabilities, const QVariantMap &metadata)
+    if metadata is None:
+      from ..QtCore import QVariant
+      metadata = QMap[str, QVariant]()
     self._noteCreation(QGeoMapType, lambda: Rituals.call(
         'ritual_ZN11QGeoMapTypeC1ENS_8MapStyleERK7QStringS3_bbiRK10QByteArr'
         'ayRK22QGeoCameraCapabilitiesRK4QMapIS1_8QVariantE',

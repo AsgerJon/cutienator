@@ -57,24 +57,18 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   -----------
 
   Every function of Qt's QV4::Heap::VariantAssociationObject that has a
-  ritual and that Python can call so far, 3 names in all: 'markObjects',
-  'init', 'setVariant'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QV4::Heap::VariantAssociationObject that Python can read are attributes, 1
-  in all: 'm_type'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void *QV4::Heap::VariantAssociationObject::storagePointer()': gives
-    'void', which has no cute class yet.
+  ritual and that Python can call so far, 4 names in all: 'markObjects',
+  'init', 'storagePointer', 'setVariant'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QV4::Heap::VariantAssociationObject that Python can read
+  are attributes, 1 in all: 'm_type'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
   6 of the 11 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 a template;
-  1 the compiler refuses its ritual as it would be written here.
+  1 forbidden.
 
   What to expect
   --------------
@@ -88,9 +82,9 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
     is as in C++.
   - Python never removes the C++ QV4::Heap::VariantAssociationObject.
   - Each name of Qt's QV4::Heap::VariantAssociationObject that has no cute
-    function yet, '__init__', 'createElementWrappers', 'detached',
-    'getElement', 'storagePointer', 'toVariant', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'createElementWrappers', 'detached', 'getElement',
+    'toVariant', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::VariantAssociationObject, each a
@@ -253,20 +247,6 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::VariantAssociationObject::VariantAssociationObject()':
-    the compiler refuses its ritual as it would be written here: call to
-    deleted function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.VariantAssociationObject.__init__' has no cute function "
-        "yet. Qt's "
-        "'QV4::Heap::VariantAssociationObject::VariantAssociationObject()': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,6 +367,25 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
         flags.value,
     )
 
+  def storagePointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::Heap::VariantAssociationObject::storagePointer()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-variantassociationobject.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::Heap::VariantAssociationObject::storagePointer()
+    return self.uglySide.call(
+        'ritual_ZN3QV44Heap24VariantAssociationObject14storagePointerEv',
+    )
+
   @staticmethod
   def createElementWrappers(*__, **_) -> Never:
     """
@@ -431,18 +430,6 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
         "bool *hasProperty)': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: use of "
         "undeclared identifier 'visitVariantAssociation'.")
-
-  @staticmethod
-  def storagePointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QV4::Heap::VariantAssociationObject::storagePointer()': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.VariantAssociationObject.storagePointer' has no cute "
-        "function yet. Qt's 'void "
-        "*QV4::Heap::VariantAssociationObject::storagePointer()': gives "
-        "'void', which has no cute class yet.")
 
   @staticmethod
   def toVariant(*__, **_) -> Never:

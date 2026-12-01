@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,8 +51,7 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 leans on 'QV4.
+  1 of the 7 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -65,9 +64,6 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::StringObject.
-  - Each name of Qt's QV4::Heap::StringObject that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,19 +187,6 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::StringObject::StringObject()': the compiler refuses its
-    ritual as it would be written here: call to deleted function 'operator
-    new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.StringObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::StringObject::StringObject()': the compiler refuses "
-        "its ritual as it would be written here: call to deleted function "
-        "'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +222,16 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
     """
     #  void QV4::Heap::StringObject::init(bool a0)
     self.uglySide.call('ritual_ZN3QV44Heap12StringObject4initEb', str)
+
+  @overload()
+  def init(self) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::StringObject::init()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-stringobject.html#init
+    """
+    #  void QV4::Heap::StringObject::init()
+    self.uglySide.call('ritual_ZN3QV44Heap12StringObject4initEv')
 
   @overload(WAIT['QV4.String'])
   @overload(NoneType)

@@ -30,45 +30,47 @@ class QMetaTypeInterface(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QtPrivate::QMetaTypeInterface yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QtPrivate::QMetaTypeInterface that Python can read are attributes, 5 in
-  all: 'revision', 'alignment', 'size', 'flags', 'name'; see the section
-  'NAMESPACE'.
+  QtPrivate::QMetaTypeInterface that Python can read are attributes, 16 in
+  all: 'revision', 'alignment', 'size', 'flags', 'metaObjectFn', 'name',
+  'defaultCtr', 'copyCtr', 'moveCtr', 'dtor', 'equals', 'lessThan',
+  'debugStream', 'dataStreamOut', 'dataStreamIn', 'legacyRegisterOp'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member MetaObjectFn
-    QtPrivate::QMetaTypeInterface::metaObjectFn': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member DefaultCtrFn
-    QtPrivate::QMetaTypeInterface::defaultCtr': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member CopyCtrFn
-    QtPrivate::QMetaTypeInterface::copyCtr': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member MoveCtrFn
-    QtPrivate::QMetaTypeInterface::moveCtr': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member DtorFn QtPrivate::QMetaTypeInterface::dtor':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member EqualsFn
-    QtPrivate::QMetaTypeInterface::equals': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member LessThanFn
-    QtPrivate::QMetaTypeInterface::lessThan': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member DebugStreamFn
-    QtPrivate::QMetaTypeInterface::debugStream': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member DataStreamOutFn
-    QtPrivate::QMetaTypeInterface::dataStreamOut': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member DataStreamInFn
-    QtPrivate::QMetaTypeInterface::dataStreamIn': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member LegacyRegisterOp
-    QtPrivate::QMetaTypeInterface::legacyRegisterOp': gives a type Python has
-    no way to take yet.
+  - Qt's 'writes the data member MetaObjectFn
+    QtPrivate::QMetaTypeInterface::metaObjectFn': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member DefaultCtrFn
+    QtPrivate::QMetaTypeInterface::defaultCtr': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member CopyCtrFn
+    QtPrivate::QMetaTypeInterface::copyCtr': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member MoveCtrFn
+    QtPrivate::QMetaTypeInterface::moveCtr': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member DtorFn QtPrivate::QMetaTypeInterface::dtor':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member EqualsFn
+    QtPrivate::QMetaTypeInterface::equals': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member LessThanFn
+    QtPrivate::QMetaTypeInterface::lessThan': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member DebugStreamFn
+    QtPrivate::QMetaTypeInterface::debugStream': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member DataStreamOutFn
+    QtPrivate::QMetaTypeInterface::dataStreamOut': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member DataStreamInFn
+    QtPrivate::QMetaTypeInterface::dataStreamIn': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member LegacyRegisterOp
+    QtPrivate::QMetaTypeInterface::legacyRegisterOp': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,7 +111,18 @@ class QMetaTypeInterface(CuteMixin, metaclass=MetaCute):
   alignment = Field()
   size = Field()
   flags = Field()
+  metaObjectFn = Field()
   name = Field()
+  defaultCtr = Field()
+  copyCtr = Field()
+  moveCtr = Field()
+  dtor = Field()
+  equals = Field()
+  lessThan = Field()
+  debugStream = Field()
+  dataStreamOut = Field()
+  dataStreamIn = Field()
+  legacyRegisterOp = Field()
 
   #  Virtual Variables
 
@@ -157,6 +170,18 @@ class QMetaTypeInterface(CuteMixin, metaclass=MetaCute):
         'ritual_get_9QtPrivate18QMetaTypeInterface5flags',
     )
 
+  @metaObjectFn.GET
+  def _getMetaObjectFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::MetaObjectFn
+    QtPrivate::QMetaTypeInterface::metaObjectFn'.
+    """
+    #  reads the data member MetaObjectFn
+    #      QtPrivate::QMetaTypeInterface::metaObjectFn
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface12metaObjectFn',
+    )
+
   @name.GET
   def _getName(self) -> Optional[str]:
     """
@@ -168,6 +193,122 @@ class QMetaTypeInterface(CuteMixin, metaclass=MetaCute):
         'ritual_get_9QtPrivate18QMetaTypeInterface4name',
     )
     return None if not chars else ctypes.string_at(chars).decode()
+
+  @defaultCtr.GET
+  def _getDefaultCtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::DefaultCtrFn
+    QtPrivate::QMetaTypeInterface::defaultCtr'.
+    """
+    #  reads the data member DefaultCtrFn
+    #      QtPrivate::QMetaTypeInterface::defaultCtr
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface10defaultCtr',
+    )
+
+  @copyCtr.GET
+  def _getCopyCtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::CopyCtrFn
+    QtPrivate::QMetaTypeInterface::copyCtr'.
+    """
+    #  reads the data member CopyCtrFn QtPrivate::QMetaTypeInterface::copyCtr
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface7copyCtr',
+    )
+
+  @moveCtr.GET
+  def _getMoveCtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::MoveCtrFn
+    QtPrivate::QMetaTypeInterface::moveCtr'.
+    """
+    #  reads the data member MoveCtrFn QtPrivate::QMetaTypeInterface::moveCtr
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface7moveCtr',
+    )
+
+  @dtor.GET
+  def _getDtor(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::DtorFn
+    QtPrivate::QMetaTypeInterface::dtor'.
+    """
+    #  reads the data member DtorFn QtPrivate::QMetaTypeInterface::dtor
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface4dtor',
+    )
+
+  @equals.GET
+  def _getEquals(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::EqualsFn
+    QtPrivate::QMetaTypeInterface::equals'.
+    """
+    #  reads the data member EqualsFn QtPrivate::QMetaTypeInterface::equals
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface6equals',
+    )
+
+  @lessThan.GET
+  def _getLessThan(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::LessThanFn
+    QtPrivate::QMetaTypeInterface::lessThan'.
+    """
+    #  reads the data member LessThanFn
+    #      QtPrivate::QMetaTypeInterface::lessThan
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface8lessThan',
+    )
+
+  @debugStream.GET
+  def _getDebugStream(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::DebugStreamFn
+    QtPrivate::QMetaTypeInterface::debugStream'.
+    """
+    #  reads the data member DebugStreamFn
+    #      QtPrivate::QMetaTypeInterface::debugStream
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface11debugStream',
+    )
+
+  @dataStreamOut.GET
+  def _getDataStreamOut(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::DataStreamOutFn
+    QtPrivate::QMetaTypeInterface::dataStreamOut'.
+    """
+    #  reads the data member DataStreamOutFn
+    #      QtPrivate::QMetaTypeInterface::dataStreamOut
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface13dataStreamOut',
+    )
+
+  @dataStreamIn.GET
+  def _getDataStreamIn(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::DataStreamInFn
+    QtPrivate::QMetaTypeInterface::dataStreamIn'.
+    """
+    #  reads the data member DataStreamInFn
+    #      QtPrivate::QMetaTypeInterface::dataStreamIn
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface12dataStreamIn',
+    )
+
+  @legacyRegisterOp.GET
+  def _getLegacyRegisterOp(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::QMetaTypeInterface::LegacyRegisterOp
+    QtPrivate::QMetaTypeInterface::legacyRegisterOp'.
+    """
+    #  reads the data member LegacyRegisterOp
+    #      QtPrivate::QMetaTypeInterface::legacyRegisterOp
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18QMetaTypeInterface16legacyRegisterOp',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

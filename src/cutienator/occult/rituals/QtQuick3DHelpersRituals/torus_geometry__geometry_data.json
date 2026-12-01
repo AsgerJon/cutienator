@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DHelpers/6.12.0/QtQuick3DHelpers/private/torusgeometry_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13TorusGeometry12GeometryDataC1Ev": ["address"],
+    "ritual_get_13TorusGeometry12GeometryData10vertexData": [
+      "address", "address"
+    ],
+    "ritual_set_13TorusGeometry12GeometryData10vertexData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13TorusGeometry12GeometryData9indexData": [
+      "address", "address"
+    ],
+    "ritual_set_13TorusGeometry12GeometryData9indexData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13TorusGeometry12GeometryData9boundsMin": [
+      "address", "address"
+    ],
+    "ritual_set_13TorusGeometry12GeometryData9boundsMin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13TorusGeometry12GeometryData9boundsMax": [
+      "address", "address"
+    ],
+    "ritual_set_13TorusGeometry12GeometryData9boundsMax": [
+      "nothing", "address", "address"
+    ]
+  }
+}

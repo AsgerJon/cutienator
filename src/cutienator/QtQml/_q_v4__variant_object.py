@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,16 +40,10 @@ class VariantObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::VariantObject that has a ritual and that Python
-  can call so far, 7 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultPrototype', 'addVmePropertyReference',
+  can call so far, 8 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'defaultPrototype', 'addVmePropertyReference',
   'removeVmePropertyReference', 'virtualIsEqualTo'. None can be made from
   Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::VariantObject::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -68,14 +62,30 @@ class VariantObject(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::VariantObject.
-  - Each name of Qt's QV4::VariantObject that has no cute function yet,
-    'virtualDestroy', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::VariantObject::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-variantobject.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::VariantObject::staticVTable()
+    address = Rituals.call('ritual_ZN3QV413VariantObject12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -271,17 +281,3 @@ class VariantObject(QV4.Object):
     self.uglySide.call(
         'ritual_ZNK3QV413VariantObject26removeVmePropertyReferenceEv',
     )
-
-  @staticmethod
-  def virtualDestroy(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::VariantObject::virtualDestroy(QV4::Heap::Base *b)': leans
-    on 'QV4::Heap::VariantObject::isScarce() const', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QV4.VariantObject.virtualDestroy' has no cute function yet. Qt's "
-        "'void QV4::VariantObject::virtualDestroy(QV4::Heap::Base *b)': "
-        "leans on 'QV4::Heap::VariantObject::isScarce() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")

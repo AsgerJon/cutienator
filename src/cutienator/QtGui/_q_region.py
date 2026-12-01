@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -50,13 +51,15 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegion that has a ritual and that Python can call
-  so far, 34 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
+  so far, 35 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
   'end', 'cend', 'contains', 'translate', 'translated', 'united',
   'intersected', 'subtracted', 'xored', 'intersects', 'boundingRect',
   'setRects', 'rectCount', '__or__', '__add__', '__and__', '__sub__',
   '__xor__', '__ior__', '__iadd__', '__iand__', '__isub__', '__ixor__',
-  '__eq__', '__ne__', '__rlshift__', 'copy', 'detach', 'exec'. It can be made
-  from Python, in 6 ways; see '__init__'.
+  '__eq__', '__ne__', '__rlshift__', 'copy', 'detach', 'exec', 'cleanUp'. It
+  can be made from Python, in 6 ways; see '__init__'. The data members of
+  Qt's QRegion that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,14 +72,18 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QRegion &QRegion::operator=(QRegion &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'const_reverse_iterator QRegion::rbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QRegion::crbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QRegion::rend() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'const_reverse_iterator QRegion::crend() const': gives a type Python
-    has no way to take yet.
+  - Qt's 'const_reverse_iterator QRegion::rbegin() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QRegion::crbegin() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QRegion::rend() const': gives an iterator of
+    C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QRegion::crend() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'void QRegion::setRects(QSpan<const QRect> r)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QSpan<const QRect> QRegion::rects() const': gives a type Python has
@@ -85,10 +92,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QRegion &a1)': an operator
     between other classes, written inside this one.
-  - Qt's 'void QRegion::cleanUp(QRegionData *x)': names
-    'QRegion::QRegionData', which has no cute class yet.
-  - Qt's 'reads the data member struct QRegionData * QRegion::d': gives
-    'struct QRegion::QRegionData', which has no cute class yet.
+  - Qt's 'writes the data member struct QRegionData * QRegion::d': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -101,9 +106,9 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRegion back gives a copy the ritual made for Python,
     in a new cute QRegion.
-  - Each name of Qt's QRegion that has no cute function yet, 'cleanUp',
-    'crbegin', 'crend', 'rbegin', 'rects', 'rend', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QRegion that has no cute function yet, 'crbegin',
+    'crend', 'rbegin', 'rects', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRegion, each a class in here as in C++, and
@@ -117,9 +122,154 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     Rectangle = Kee[int](0)
     Ellipse = Kee[int](1)
 
+  #  The classes Qt writes inside QRegion, each a class in here as in C++.
+
+  class QRegionData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QRegion::QRegionData: a plain Python object
+    standing in front of one C++ QRegion::QRegionData.
+
+    What exists
+    -----------
+
+    No function of Qt's QRegion::QRegionData yet. It can be made from Python,
+    in 1 way; see '__init__'. The data members of Qt's QRegion::QRegionData
+    that Python can read are attributes, 1 in all: 'qt_rgn'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'writes the data member QRegionPrivate *
+      QRegion::QRegionData::qt_rgn': a data member of a type Python has no
+      way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QRegion::QRegionData is created at the first use, not by
+      'QRegion::QRegionData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QRegion::QRegionData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QRegion::QRegionData'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QRegion::QRegionData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    qt_rgn = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @qt_rgn.GET
+    def _getQt_rgn(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QRegionPrivate * QRegion::QRegionData::qt_rgn'.
+      """
+      #  reads the data member QRegionPrivate * QRegion::QRegionData::qt_rgn
+      return self.uglySide.call('ritual_get_7QRegion11QRegionData6qt_rgn')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QRegion::QRegionData::QRegionData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qregion-qregiondata.html#QRegionData
+      """
+      #  QRegion::QRegionData::QRegionData()
+      self._noteCreation(QRegion.QRegionData, lambda: Rituals.call(
+          'ritual_ZN7QRegion11QRegionDataC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QRegionData)
+  @overload(NoneType)
+  def cleanUp(x: Optional[QRegionData]) -> None:
+    """
+    Calls Qt's 'void QRegion::cleanUp(QRegionData *x)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qregion.html#cleanUp
+
+    Parameters
+    ----------
+
+    x : Optional[QRegionData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QRegion::cleanUp(QRegionData *x)
+    Rituals.call(
+        'ritual_ZN7QRegion7cleanUpEPNS_11QRegionDataE',
+        CuteMixin._addressOf(x),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,12 +294,26 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRegion, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct QRegion::QRegionData * QRegion::d'.
+    """
+    #  reads the data member struct QRegionData * QRegion::d
+    return self.uglySide.call('ritual_get_7QRegion1d')
 
   def isEmpty(self) -> bool:
     """
@@ -1365,48 +1529,46 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def cleanUp(*__, **_) -> Never:
-    """
-    Qt's 'void QRegion::cleanUp(QRegionData *x)': names
-    'QRegion::QRegionData', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRegion.cleanUp' has no cute function yet. Qt's 'void "
-        "QRegion::cleanUp(QRegionData *x)': names 'QRegion::QRegionData', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QRegion::crbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QRegion::crbegin() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QRegion.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QRegion::crbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QRegion::crbegin() const': gives an "
+        "iterator of C++, 'QRegion::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QRegion::crend() const': gives a type Python
-    has no way to take yet.
+    Qt's 'const_reverse_iterator QRegion::crend() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QRegion.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QRegion::crend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QRegion::crend() const': gives an iterator "
+        "of C++, 'QRegion::const_reverse_iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QRegion::rbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QRegion::rbegin() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QRegion.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QRegion::rbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QRegion::rbegin() const': gives an "
+        "iterator of C++, 'QRegion::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def rects(*__, **_) -> Never:
@@ -1422,10 +1584,13 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QRegion::rend() const': gives a type Python
-    has no way to take yet.
+    Qt's 'const_reverse_iterator QRegion::rend() const': gives an iterator of
+    C++, 'QRegion::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QRegion.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QRegion::rend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QRegion::rend() const': gives an iterator "
+        "of C++, 'QRegion::const_reverse_iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")

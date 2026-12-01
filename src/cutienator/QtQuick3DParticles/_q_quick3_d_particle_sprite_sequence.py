@@ -167,6 +167,13 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSpriteSequence'
+  #  The signals Qt declares in QQuick3DParticleSpriteSequence, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'frameCountChanged', 'frameIndexChanged', 'interpolateChanged',
+      'durationChanged', 'durationVariationChanged', 'randomStartChanged',
+      'animationDirectionChanged',
+  )
 
   #  Qt's QQuick3DParticleSpriteSequence is built on more than one class. The
   #  part of a C++ QQuick3DParticleSpriteSequence that belongs to a class

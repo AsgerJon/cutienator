@@ -30,6 +30,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QChar, QLocaleId
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QLocaleData(CuteMixin, metaclass=MetaCute):
   """
@@ -104,14 +108,10 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   ------------------
 
   26 of the 71 functions Qt declares: 15 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 5 leans on
-  'QLocaleData; 3 leans on 'qulltoa(unsigned long long, int, QStringView)',
-  which Qt's source does not mark for use from outside Qt and has no code for
-  that could be taken; 2 leans on 'qstrntoull(char const*, long long, int)',
-  which Qt's source does not mark for use from outside Qt and has no code for
-  that could be taken; 1 leans on 'qt_asciiToDouble(char const*, long long,
-  StrayCharacterMode)', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken.
+  its code in Qt's source does not compile apart from its file; 9 leans on
+  'QLocaleData; 2 leans on 'qstrntoull(char const*, long long, int)', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -178,6 +178,16 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     IntegerMode = Kee[int](0)
     DoubleStandardMode = Kee[int](1)
     DoubleScientificMode = Kee[int](2)
+
+  class PrecisionMode(CuteNum):
+    """
+    The enum 'QLocaleData::PrecisionMode' of Qt, with the 3 names Qt gives in
+    it.
+    """
+
+    PMDecimalDigits = Kee[int](1)
+    PMSignificantDigits = Kee[int](2)
+    PMChopTrailingZeros = Kee[int](3)
 
   #  The classes Qt writes inside QLocaleData, each a class in here as in
   #  C++.
@@ -276,8 +286,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       #  reads the data member Index QLocaleData::DataRange::size
       return self.uglySide.call('ritual_get_11QLocaleData9DataRange4size')
 
-    @overload(list)
-    def getData(self, table: list) -> str:
+    @overload(object)
+    def getData(self, table: object) -> str:
       """
       Calls Qt's 'QString QLocaleData::DataRange::getData(const char16_t
       *table) const'.
@@ -288,9 +298,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
 
       Returns
       -------
@@ -299,14 +312,13 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QLocaleData::DataRange::getData(const char16_t *table) const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       return self.uglySide.call(
-          'ritual_ZNK11QLocaleData9DataRange7getDataEPKDs',
-          ctypes.addressof(table),
+          'ritual_ZNK11QLocaleData9DataRange7getDataEPKDs', table[0],
       )
 
-    @overload(list)
-    def viewData(self, table: list) -> str:
+    @overload(object)
+    def viewData(self, table: object) -> str:
       """
       Calls Qt's 'QStringView QLocaleData::DataRange::viewData(const char16_t
       *table) const'.
@@ -317,9 +329,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
 
       Returns
       -------
@@ -329,14 +344,13 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QStringView QLocaleData::DataRange::viewData(const char16_t *table)
       #      const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       return self.uglySide.call(
-          'ritual_ZNK11QLocaleData9DataRange8viewDataEPKDs',
-          ctypes.addressof(table),
+          'ritual_ZNK11QLocaleData9DataRange8viewDataEPKDs', table[0],
       )
 
-    @overload(list, int)
-    def getListEntry(self, table: list, index: int) -> str:
+    @overload(object, int)
+    def getListEntry(self, table: object, index: int) -> str:
       """
       Calls Qt's 'QString QLocaleData::DataRange::getListEntry(const char16_t
       *table, qsizetype index) const'.
@@ -347,9 +361,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
 
       index : int
         Passed on as it is.
@@ -362,14 +379,14 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QString QLocaleData::DataRange::getListEntry(const char16_t *table,
       #      qsizetype index) const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       return self.uglySide.call(
           'ritual_ZNK11QLocaleData9DataRange12getListEntryEPKDsx',
-          ctypes.addressof(table), index,
+          table[0], index,
       )
 
-    @overload(list, int)
-    def viewListEntry(self, table: list, index: int) -> str:
+    @overload(object, int)
+    def viewListEntry(self, table: object, index: int) -> str:
       """
       Calls Qt's 'QStringView QLocaleData::DataRange::viewListEntry(const
       char16_t *table, qsizetype index) const'.
@@ -380,9 +397,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
 
       index : int
         Passed on as it is.
@@ -395,14 +415,14 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QStringView QLocaleData::DataRange::viewListEntry(const char16_t
       #      *table, qsizetype index) const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       return self.uglySide.call(
           'ritual_ZNK11QLocaleData9DataRange13viewListEntryEPKDsx',
-          ctypes.addressof(table), index,
+          table[0], index,
       )
 
-    @overload(list)
-    def ucsFirst(self, table: list) -> int:
+    @overload(object)
+    def ucsFirst(self, table: object) -> int:
       """
       Calls Qt's 'char32_t QLocaleData::DataRange::ucsFirst(const char16_t
       *table) const'.
@@ -413,20 +433,22 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
       """
       #  char32_t QLocaleData::DataRange::ucsFirst(const char16_t *table)
       #      const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       return self.uglySide.call(
-          'ritual_ZNK11QLocaleData9DataRange8ucsFirstEPKDs',
-          ctypes.addressof(table),
+          'ritual_ZNK11QLocaleData9DataRange8ucsFirstEPKDs', table[0],
       )
 
-    @overload(list)
-    def stringStart(self, table: list) -> Optional[QChar]:
+    @overload(object)
+    def stringStart(self, table: object) -> Optional[QChar]:
       """
       Calls Qt's 'const QChar *QLocaleData::DataRange::stringStart(const
       char16_t *table) const'.
@@ -437,9 +459,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
 
       Returns
       -------
@@ -450,10 +475,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  const QChar *QLocaleData::DataRange::stringStart(const char16_t
       #      *table) const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       address = self.uglySide.call(
-          'ritual_ZNK11QLocaleData9DataRange11stringStartEPKDs',
-          ctypes.addressof(table),
+          'ritual_ZNK11QLocaleData9DataRange11stringStartEPKDs', table[0],
       )
       from . import QChar
       return QChar._cuteAt(address)
@@ -470,8 +494,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
           'ritual_ZNK11QLocaleData9DataRange10stringSizeEv',
       )
 
-    @overload(list, int)
-    def listEntry(self, table: list, index: int) -> QLocaleData.DataRange:
+    @overload(object, int)
+    def listEntry(self, table: object, index: int) -> QLocaleData.DataRange:
       """
       Calls Qt's 'DataRange QLocaleData::DataRange::listEntry(const char16_t
       *table, qsizetype index) const'.
@@ -482,9 +506,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      table : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
+      table : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
 
       index : int
         Passed on as it is.
@@ -498,10 +525,10 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  DataRange QLocaleData::DataRange::listEntry(const char16_t *table,
       #      qsizetype index) const
-      table = (ctypes.c_ushort * len(table))(*table)
+      table = self._memoryOf(table, ctypes.c_ushort, False)
       address = self.uglySide.call(
           'ritual_ZNK11QLocaleData9DataRange9listEntryEPKDsx',
-          ctypes.addressof(table), index,
+          table[0], index,
       )
       return QLocaleData.DataRange._cuteOwning(address)
 
@@ -627,11 +654,11 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QLocaleData::DigitSequence that has a ritual and
-    that Python can call so far, 8 names in all: 'endIndex', 'size',
-    'isEmpty', 'hasSign', 'first', 'last', 'sliced', 'used'. It can be made
-    from Python, in 1 way; see '__init__'. The data members of Qt's
-    QLocaleData::DigitSequence that Python can read are attributes, 2 in all:
-    'digits', 'digitBounds'; see the section 'NAMESPACE'.
+    that Python can call so far, 9 names in all: 'endIndex', 'size',
+    'isEmpty', 'hasSign', 'transcribeTo', 'first', 'last', 'sliced', 'used'.
+    It can be made from Python, in 1 way; see '__init__'. The data members of
+    Qt's QLocaleData::DigitSequence that Python can read are attributes, 3 in
+    all: 'digits', 'digitBounds', 'sign'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -647,13 +674,11 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QLocaleData::DigitSequence::~DigitSequence()': the destructor:
       Python removes its C++ QLocaleData::DigitSequence by it, and has no
       other use for it.
-    - Qt's 'void QLocaleData::DigitSequence::transcribeTo(CharBuff *buff)
-      const': names 'QLocaleData::CharBuff', which has no cute class yet.
     - Qt's 'QLocaleData::DigitSequence::DigitSequence(QByteArray &&digs,
       QList<qsizetype> &&bounds, char sgn)': takes a type Python has no way
       to hand over yet.
-    - Qt's 'reads the data member char QLocaleData::DigitSequence::sign':
-      gives a single letter as C has it.
+    - Qt's 'writes the data member char QLocaleData::DigitSequence::sign': a
+      data member of a type Python has no way to hand over yet.
 
     What has no ritual
     ------------------
@@ -673,9 +698,6 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QLocaleData::DigitSequence back gives a copy the
       ritual made for Python, in a new cute QLocaleData::DigitSequence.
-    - Each name of Qt's QLocaleData::DigitSequence that has no cute function
-      yet, 'transcribeTo', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     #  The enums Qt writes inside QLocaleData::DigitSequence, each a class in
@@ -725,6 +747,7 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  refused.
     digits = Field()
     digitBounds = Field()
+    sign = Field()
 
     #  Virtual Variables
 
@@ -762,6 +785,17 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
           'ritual_get_11QLocaleData13DigitSequence11digitBounds',
       )
       return QList['qint64']._cuteInside(address, self)
+
+    @sign.GET
+    def _getSign(self) -> str:
+      """
+      Reads Qt's data member 'char QLocaleData::DigitSequence::sign'.
+      """
+      #  reads the data member char QLocaleData::DigitSequence::sign
+      letter = self.uglySide.call(
+          'ritual_get_11QLocaleData13DigitSequence4sign',
+      )
+      return letter.decode('latin-1')
 
     def endIndex(self) -> int:
       """
@@ -1092,17 +1126,30 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def transcribeTo(*__, **_) -> Never:
+    @overload(int)
+    @overload(NoneType)
+    def transcribeTo(self, buff: Optional[int]) -> None:
       """
-      Qt's 'void QLocaleData::DigitSequence::transcribeTo(CharBuff *buff)
-      const': names 'QLocaleData::CharBuff', which has no cute class yet.
+      Calls Qt's 'void QLocaleData::DigitSequence::transcribeTo(CharBuff
+      *buff) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-digitsequence.html#transcribeTo
+
+      Parameters
+      ----------
+
+      buff : Optional[int]
+        The address of a 'QLocaleData::CharBuff', which no cute class stands
+        for, as a number: an int, passed on as it is. None is passed on as no
+        address.
       """
-      raise NotImplementedError(
-          "'QLocaleData.DigitSequence.transcribeTo' has no cute function "
-          "yet. Qt's 'void "
-          "QLocaleData::DigitSequence::transcribeTo(CharBuff *buff) const': "
-          "names 'QLocaleData::CharBuff', which has no cute class yet.")
+      #  void QLocaleData::DigitSequence::transcribeTo(CharBuff *buff) const
+      self.uglySide.call(
+          'ritual_ZNK11QLocaleData13DigitSequence12transcribeToEP15QVarLeng'
+          'thArrayIcLx256EE',
+          buff,
+      )
 
   class GroupSizes(CuteMixin, metaclass=MetaCute):
     """
@@ -5008,14 +5055,14 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     Qt's 'const QLocaleData *QLocaleData::dataForLocaleIndex(qsizetype
     index)': Qt's library has no name for it, and its code in Qt's source
     does not compile apart from its file: use of undeclared identifier
-    'locale_data_size'.
+    'locale_data'.
     """
     raise NotImplementedError(
         "'QLocaleData.dataForLocaleIndex' has no cute function yet. Qt's "
         "'const QLocaleData *QLocaleData::dataForLocaleIndex(qsizetype "
         "index)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'locale_data_size'.")
+        "identifier 'locale_data'.")
 
   @staticmethod
   def decimalForm(*__, **_) -> Never:
@@ -5086,17 +5133,17 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QString QLocaleData::exponentForm(QString &&digits, int decpt, int
     precision, PrecisionMode pm, bool mustMarkDecimal, int minExponentDigits)
-    const': leans on 'qulltoa(unsigned long long, int, QStringView)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    const': leans on 'QLocaleData::decimalPoint() const', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QLocaleData.exponentForm' has no cute function yet. Qt's 'QString "
         "QLocaleData::exponentForm(QString &&digits, int decpt, int "
         "precision, PrecisionMode pm, bool mustMarkDecimal, int "
-        "minExponentDigits) const': leans on 'qulltoa(unsigned long long, "
-        "int, QStringView)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "minExponentDigits) const': leans on 'QLocaleData::decimalPoint() "
+        "const', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def exponentSeparator(*__, **_) -> Never:
@@ -5117,15 +5164,14 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'qsizetype QLocaleData::findLocaleIndex(QLocaleId localeId)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'findLocaleIndexById';
-    did you mean 'findLocaleIndex'?.
+    apart from its file: use of undeclared identifier 'locale_index'.
     """
     raise NotImplementedError(
         "'QLocaleData.findLocaleIndex' has no cute function yet. Qt's "
         "'qsizetype QLocaleData::findLocaleIndex(QLocaleId localeId)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
-        "'findLocaleIndexById'; did you mean 'findLocaleIndex'?.")
+        "'locale_index'.")
 
   @staticmethod
   def groupSeparator(*__, **_) -> Never:
@@ -5158,17 +5204,17 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   def longLongToString(*__, **_) -> Never:
     """
     Qt's 'QString QLocaleData::longLongToString(qint64 l, int precision, int
-    base, int width, unsigned int flags) const': leans on 'qulltoa(unsigned
-    long long, int, QStringView)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    base, int width, unsigned int flags) const': leans on
+    'QLocaleData::negativeSign() const', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QLocaleData.longLongToString' has no cute function yet. Qt's "
         "'QString QLocaleData::longLongToString(qint64 l, int precision, "
         "int base, int width, unsigned int flags) const': leans on "
-        "'qulltoa(unsigned long long, int, QStringView)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QLocaleData::negativeSign() const', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def negativeSign(*__, **_) -> Never:
@@ -5245,17 +5291,21 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   def stringToDouble(*__, **_) -> Never:
     """
     Qt's 'double QLocaleData::stringToDouble(QStringView str, bool *ok,
-    QLocale::NumberOptions options) const': leans on 'qt_asciiToDouble(char
-    const*, long long, StrayCharacterMode)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    QLocale::NumberOptions options) const': leans on
+    'QLocaleData::numberToCLocale(QStringView, QFlags<QLocale::NumberOption>,
+    QLocaleData::NumberMode, QVarLengthArray<char, 256ll>*) const', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QLocaleData.stringToDouble' has no cute function yet. Qt's "
         "'double QLocaleData::stringToDouble(QStringView str, bool *ok, "
         "QLocale::NumberOptions options) const': leans on "
-        "'qt_asciiToDouble(char const*, long long, StrayCharacterMode)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'QLocaleData::numberToCLocale(QStringView, "
+        "QFlags<QLocale::NumberOption>, QLocaleData::NumberMode, "
+        "QVarLengthArray<char, 256ll>*) const', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def stringToLongLong(*__, **_) -> Never:
@@ -5301,16 +5351,16 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QString QLocaleData::unsLongLongToString(quint64 l, int precision,
     int base, int width, unsigned int flags) const': leans on
-    'qulltoa(unsigned long long, int, QStringView)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QLocaleData::negativeSign() const', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QLocaleData.unsLongLongToString' has no cute function yet. Qt's "
         "'QString QLocaleData::unsLongLongToString(quint64 l, int "
         "precision, int base, int width, unsigned int flags) const': leans "
-        "on 'qulltoa(unsigned long long, int, QStringView)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "on 'QLocaleData::negativeSign() const', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def zeroDigit(*__, **_) -> Never:

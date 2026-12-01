@@ -150,6 +150,14 @@ class QQuickPathCubic(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathCubic'
+  #  The signals Qt declares in QQuickPathCubic, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'control1XChanged', 'control1YChanged', 'control2XChanged',
+      'control2YChanged', 'relativeControl1XChanged',
+      'relativeControl1YChanged', 'relativeControl2XChanged',
+      'relativeControl2YChanged',
+  )
 
   #  What C++ makes a QQuickPathCubic of, unasked, where a QQuickPathCubic is
   #  taken: the one argument of each constructor Qt does not declare

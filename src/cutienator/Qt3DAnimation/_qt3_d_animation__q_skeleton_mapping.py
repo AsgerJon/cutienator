@@ -134,6 +134,9 @@ class QSkeletonMapping(Qt3DAnimation.QAbstractChannelMapping):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QSkeletonMapping'
+  #  The signals Qt declares in Qt3DAnimation::QSkeletonMapping, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('skeletonChanged',)
 
   #  What C++ makes a Qt3DAnimation::QSkeletonMapping of, unasked, where a
   #  Qt3DAnimation::QSkeletonMapping is taken: the one argument of each

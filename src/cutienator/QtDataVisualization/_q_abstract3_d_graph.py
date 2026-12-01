@@ -238,6 +238,18 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstract3DGraph'
+  #  The signals Qt declares in QAbstract3DGraph, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activeInputHandlerChanged', 'activeThemeChanged',
+      'selectionModeChanged', 'shadowQualityChanged',
+      'selectedElementChanged', 'measureFpsChanged', 'currentFpsChanged',
+      'orthoProjectionChanged', 'aspectRatioChanged',
+      'optimizationHintsChanged', 'polarChanged', 'radialLabelOffsetChanged',
+      'horizontalAspectRatioChanged', 'reflectionChanged',
+      'reflectivityChanged', 'localeChanged', 'queriedGraphPositionChanged',
+      'marginChanged',
+  )
 
   #  Qt's QAbstract3DGraph is built on more than one class. The part of a C++
   #  QAbstract3DGraph that belongs to a class after the first begins

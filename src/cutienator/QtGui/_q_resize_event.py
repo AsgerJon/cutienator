@@ -37,6 +37,10 @@ class QResizeEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QResizeEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QResizeEvent around as a copy, so every C++ QResizeEvent behind
+  a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -51,8 +55,8 @@ class QResizeEvent(QEvent):
 
   - Qt's 'QResizeEvent &QResizeEvent::operator=(const QResizeEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QResizeEvent::~QResizeEvent()': the destructor: Python never
-    removes a C++ QResizeEvent.
+  - Qt's 'QResizeEvent::~QResizeEvent()': the destructor: Python removes its
+    C++ QResizeEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -69,7 +73,8 @@ class QResizeEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QResizeEvent.
+  - A function giving a QResizeEvent back gives a copy the ritual made for
+    Python, in a new cute QResizeEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +93,10 @@ class QResizeEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QResizeEvent'
+
+  #  Qt's '~QResizeEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QResizeEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN12QResizeEventD1Ev'
 
   #  Fallback Variables
 
@@ -226,6 +235,17 @@ class QResizeEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QResizeEvent:
+    """
+    Gives a new QResizeEvent made by Qt's copy constructor: a C++
+    QResizeEvent of its own, which Python owns, holding what this one holds.
+    """
+    return QResizeEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QResizeEvent:
+    """As '__copy__': C++ copies a QResizeEvent whole."""
+    return QResizeEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,12 +262,12 @@ class QResizeEvent(QEvent):
     ----------
 
     a0 : QResizeEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QResizeEvent, which stays
+      Python's own.
     """
     #  QResizeEvent::QResizeEvent(const QResizeEvent &a0)
     self._noteCreation(QResizeEvent, lambda: Rituals.call(
-        'ritual_ZN12QResizeEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN12QResizeEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QSize, QSize)

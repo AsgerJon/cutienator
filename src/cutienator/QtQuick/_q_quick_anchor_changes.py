@@ -52,12 +52,12 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
   -----------
 
   Every function of Qt's QQuickAnchorChanges that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr', 'actions',
-  'anchors', 'object', 'setObject', 'execute', 'isReversable', 'reverse',
-  'type', 'mayOverride', 'changesBindings', 'saveOriginals', 'needsCopy',
-  'copyOriginals', 'clearBindings', 'rewind', 'saveCurrentValues',
-  'additionalActions', 'saveTargetValues'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
+  'actions', 'anchors', 'object', 'setObject', 'execute', 'isReversable',
+  'reverse', 'type', 'mayOverride', 'changesBindings', 'saveOriginals',
+  'needsCopy', 'copyOriginals', 'clearBindings', 'rewind',
+  'saveCurrentValues', 'additionalActions', 'saveTargetValues'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +66,9 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
     Qt's own inner workings.
   - Qt's 'int QQuickAnchorChanges::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickAnchorChangesPrivate *QQuickAnchorChanges::d_func()': gives
-    'QQuickAnchorChangesPrivate', which has no cute class yet.
   - Qt's 'const QQuickAnchorChangesPrivate *QQuickAnchorChanges::d_func()
-    const': gives 'QQuickAnchorChangesPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickAnchorChangesPrivate
+    *QQuickAnchorChanges::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -359,6 +358,22 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickAnchorChangesPrivate *QQuickAnchorChanges::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanchorchanges.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickAnchorChangesPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickAnchorChangesPrivate *QQuickAnchorChanges::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickAnchorChanges6d_funcEv')
 
   def actions(self) -> QList[QQuickStateAction]:
     """

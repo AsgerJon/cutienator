@@ -38,7 +38,6 @@ else:
   #  see 'WAIT'.
   AxisRenderer = WAIT['AxisRenderer']
   QAbstractSeries = WAIT['QtGraphs:QAbstractSeries']
-  QCanvasPainter = WAIT['QCanvasPainter']
   QEventPoint = WAIT['QEventPoint']
   QHoverEvent = WAIT['QHoverEvent']
   QXYSeries = WAIT['QtGraphs:QXYSeries']
@@ -60,20 +59,21 @@ class PointRenderer(QQuickItem):
   -----------
 
   Every function of Qt's PointRenderer that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'resetShapePathCount',
+  call so far, 20 names in all: 'metaObject', 'resetShapePathCount',
   'paintSnapshot', 'synchronizeData', 'updateSeries',
   'seriesAboutToBeRemoved', 'handleHoverMove', 'reverseRenderCoordinates',
-  'defaultSize', 'calculateRenderCoordinates', 'hidePointDelegates',
+  'defaultSize', 'getSeriesStyle', 'calculateRenderCoordinates',
+  'updatePointDelegate', 'hidePointDelegates', 'destroyGroupMarkers',
   'onSingleTapped', 'onDoubleTapped', 'onPressedChanged',
   'adjustPressedPointIndexForRemoval', 'adjustPressedPointIndexForInsertion',
   'forgetPressedPoint'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  PointRenderer that Python can read are attributes, 13 in all:
+  PointRenderer that Python can read are attributes, 14 in all:
   'm_pointPaintSnapshot', 'm_tempMarker', 'm_graph',
-  'm_currentShapePathIndex', 'm_previousDelta', 'm_pressedPointIndex',
-  'm_maxVertical', 'm_maxHorizontal', 'm_verticalOffset',
-  'm_horizontalOffset', 'm_areaWidth', 'm_areaHeight', 'm_tapHandler'; see
-  the section 'NAMESPACE'.
+  'm_currentShapePathIndex', 'm_previousDelta', 'm_pressedGroup',
+  'm_pressedPointIndex', 'm_maxVertical', 'm_maxHorizontal',
+  'm_verticalOffset', 'm_horizontalOffset', 'm_areaWidth', 'm_areaHeight',
+  'm_tapHandler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,16 +87,6 @@ class PointRenderer(QQuickItem):
   - Qt's 'void PointRenderer::afterUpdate(QList<QAbstractSeries *>
     &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
     class yet.
-  - Qt's 'SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)':
-    names 'PointRenderer::PointGroup', which has no cute class yet.
-  - Qt's 'void PointRenderer::updatePointDelegate(QXYSeries *series,
-    PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': names
-    'PointRenderer::PointGroup', which has no cute class yet.
-  - Qt's 'void PointRenderer::destroyGroupMarkers(PointGroup *group,
-    qsizetype keepCount)': names 'PointRenderer::PointGroup', which has no
-    cute class yet.
-  - Qt's 'reads the data member PointGroup * PointRenderer::m_pressedGroup':
-    gives 'PointRenderer::PointGroup', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -120,14 +110,495 @@ class PointRenderer(QQuickItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's PointRenderer that has no cute function yet,
-    '__init__', 'afterPolish', 'afterUpdate', 'destroyGroupMarkers',
-    'getSeriesStyle', 'handlePolish', 'updateLegendData', 'updateLineSeries',
-    'updatePointDelegate', 'updateScatterSeries', 'updateSplineSeries', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'afterPolish', 'afterUpdate', 'handlePolish',
+    'updateLegendData', 'updateLineSeries', 'updateScatterSeries',
+    'updateSplineSeries', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside PointRenderer, each a class in here as in
   #  C++.
+
+  class PointGroup(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's PointRenderer::PointGroup: a plain Python object
+    standing in front of one C++ PointRenderer::PointGroup.
+
+    C++ hands a PointRenderer::PointGroup around as a copy, so every C++
+    PointRenderer::PointGroup behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's PointRenderer::PointGroup yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    PointRenderer::PointGroup that Python can read are attributes, 10 in all:
+    'series', 'painterPath', 'markers', 'dragHandlers', 'currentMarker',
+    'previousMarker', 'rects', 'colorIndex', 'hover', 'shapePath'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'PointRenderer::PointGroup::~PointGroup()': the destructor: Python
+      removes its C++ PointRenderer::PointGroup by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ PointRenderer::PointGroup is created at the first use, not by
+      'PointRenderer::PointGroup(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a PointRenderer::PointGroup back gives a copy the
+      ritual made for Python, in a new cute PointRenderer::PointGroup.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'PointRenderer::PointGroup'
+
+    #  Qt's '~PointRenderer::PointGroup()'. Naming it makes this a value
+    #  class: Python owns every C++ PointRenderer::PointGroup behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13PointRenderer10PointGroupD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's PointRenderer::PointGroup, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    painterPath = Field()
+    markers = Field()
+    dragHandlers = Field()
+    currentMarker = Field()
+    previousMarker = Field()
+    rects = Field()
+    colorIndex = Field()
+    hover = Field()
+    shapePath = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.GET
+    def _getSeries(self) -> Optional[QXYSeries]:
+      """
+      Reads Qt's data member 'QXYSeries * PointRenderer::PointGroup::series'.
+      """
+      #  reads the data member QXYSeries * PointRenderer::PointGroup::series
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup6series',
+      )
+      from . import QXYSeries
+      return QXYSeries._cuteAt(address)
+
+    @painterPath.GET
+    def _getPainterPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      PointRenderer::PointGroup::painterPath' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      PointRenderer::PointGroup. It keeps this object alive while it is held.
+      """
+      #  reads the data member QPainterPath
+      #      PointRenderer::PointGroup::painterPath
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup11painterPath',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @markers.GET
+    def _getMarkers(self) -> QList[QQuickItem]:
+      """
+      Reads Qt's data member 'QList<QQuickItem *>
+      PointRenderer::PointGroup::markers' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      PointRenderer::PointGroup. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QQuickItem *>
+      #      PointRenderer::PointGroup::markers
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup7markers',
+      )
+      from ..QtQuick import QQuickItem
+      return QList[QQuickItem]._cuteInside(address, self)
+
+    @dragHandlers.GET
+    def _getDragHandlers(self) -> QList[QQuickDragHandler]:
+      """
+      Reads Qt's data member 'QList<QQuickDragHandler *>
+      PointRenderer::PointGroup::dragHandlers' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      PointRenderer::PointGroup. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QQuickDragHandler *>
+      #      PointRenderer::PointGroup::dragHandlers
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup12dragHandlers',
+      )
+      from ..QtQuick import QQuickDragHandler
+      return QList[QQuickDragHandler]._cuteInside(address, self)
+
+    @currentMarker.GET
+    def _getCurrentMarker(self) -> Optional[QQmlComponent]:
+      """
+      Reads Qt's data member 'QQmlComponent *
+      PointRenderer::PointGroup::currentMarker'.
+      """
+      #  reads the data member QQmlComponent *
+      #      PointRenderer::PointGroup::currentMarker
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup13currentMarker',
+      )
+      from ..QtQml import QQmlComponent
+      return QQmlComponent._cuteAt(address)
+
+    @previousMarker.GET
+    def _getPreviousMarker(self) -> Optional[QQmlComponent]:
+      """
+      Reads Qt's data member 'QQmlComponent *
+      PointRenderer::PointGroup::previousMarker'.
+      """
+      #  reads the data member QQmlComponent *
+      #      PointRenderer::PointGroup::previousMarker
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup14previousMarker',
+      )
+      from ..QtQml import QQmlComponent
+      return QQmlComponent._cuteAt(address)
+
+    @rects.GET
+    def _getRects(self) -> QList[QRectF]:
+      """
+      Reads Qt's data member 'QList<QRectF> PointRenderer::PointGroup::rects'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this PointRenderer::PointGroup. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<QRectF> PointRenderer::PointGroup::rects
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup5rects',
+      )
+      from ..QtCore import QRectF
+      return QList[QRectF]._cuteInside(address, self)
+
+    @colorIndex.GET
+    def _getColorIndex(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      PointRenderer::PointGroup::colorIndex'.
+      """
+      #  reads the data member qsizetype
+      #      PointRenderer::PointGroup::colorIndex
+      return self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup10colorIndex',
+      )
+
+    @hover.GET
+    def _getHover(self) -> bool:
+      """
+      Reads Qt's data member 'bool PointRenderer::PointGroup::hover'.
+      """
+      #  reads the data member bool PointRenderer::PointGroup::hover
+      return self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup5hover',
+      )
+
+    @shapePath.GET
+    def _getShapePath(self) -> Optional[QQuickShapePath]:
+      """
+      Reads Qt's data member 'QQuickShapePath *
+      PointRenderer::PointGroup::shapePath'.
+      """
+      #  reads the data member QQuickShapePath *
+      #      PointRenderer::PointGroup::shapePath
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer10PointGroup9shapePath',
+      )
+      from ..QtQuickShapes import QQuickShapePath
+      return QQuickShapePath._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QXYSeries) -> None:
+      """
+      Writes Qt's data member 'QXYSeries *
+      PointRenderer::PointGroup::series'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QXYSeries
+      if not isinstance(value, (QXYSeries, NoneType)):
+        raise TypeException('series', value, QXYSeries, NoneType)
+      #  writes the data member QXYSeries * PointRenderer::PointGroup::series
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup6series',
+          self._addressOf(value),
+      )
+
+    @painterPath.SET
+    def _setPainterPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      PointRenderer::PointGroup::painterPath'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('painterPath', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      PointRenderer::PointGroup::painterPath
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup11painterPath',
+          self._valueOf(value),
+      )
+
+    @markers.SET
+    def _setMarkers(self, value: QList[QQuickItem]) -> None:
+      """
+      Writes Qt's data member 'QList<QQuickItem *>
+      PointRenderer::PointGroup::markers'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuickItem
+      if isinstance(value, (list, tuple)):
+        value = QList[QQuickItem](value)
+      if not isinstance(value, QList[QQuickItem]):
+        raise TypeException('markers', value, QList[QQuickItem])
+      #  writes the data member QList<QQuickItem *>
+      #      PointRenderer::PointGroup::markers
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup7markers',
+          self._valueOf(value),
+      )
+
+    @dragHandlers.SET
+    def _setDragHandlers(self, value: QList[QQuickDragHandler]) -> None:
+      """
+      Writes Qt's data member 'QList<QQuickDragHandler *>
+      PointRenderer::PointGroup::dragHandlers'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuickDragHandler
+      if isinstance(value, (list, tuple)):
+        value = QList[QQuickDragHandler](value)
+      if not isinstance(value, QList[QQuickDragHandler]):
+        raise TypeException('dragHandlers', value, QList[QQuickDragHandler])
+      #  writes the data member QList<QQuickDragHandler *>
+      #      PointRenderer::PointGroup::dragHandlers
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup12dragHandlers',
+          self._valueOf(value),
+      )
+
+    @currentMarker.SET
+    def _setCurrentMarker(self, value: QQmlComponent) -> None:
+      """
+      Writes Qt's data member 'QQmlComponent *
+      PointRenderer::PointGroup::currentMarker'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQml import QQmlComponent
+      if not isinstance(value, (QQmlComponent, NoneType)):
+        raise TypeException('currentMarker', value, QQmlComponent, NoneType)
+      #  writes the data member QQmlComponent *
+      #      PointRenderer::PointGroup::currentMarker
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup13currentMarker',
+          self._addressOf(value),
+      )
+
+    @previousMarker.SET
+    def _setPreviousMarker(self, value: QQmlComponent) -> None:
+      """
+      Writes Qt's data member 'QQmlComponent *
+      PointRenderer::PointGroup::previousMarker'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQml import QQmlComponent
+      if not isinstance(value, (QQmlComponent, NoneType)):
+        raise TypeException('previousMarker', value, QQmlComponent, NoneType)
+      #  writes the data member QQmlComponent *
+      #      PointRenderer::PointGroup::previousMarker
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup14previousMarker',
+          self._addressOf(value),
+      )
+
+    @rects.SET
+    def _setRects(self, value: QList[QRectF]) -> None:
+      """
+      Writes Qt's data member 'QList<QRectF>
+      PointRenderer::PointGroup::rects'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if isinstance(value, (list, tuple)):
+        value = QList[QRectF](value)
+      if not isinstance(value, QList[QRectF]):
+        raise TypeException('rects', value, QList[QRectF])
+      #  writes the data member QList<QRectF>
+      #      PointRenderer::PointGroup::rects
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup5rects',
+          self._valueOf(value),
+      )
+
+    @colorIndex.SET
+    def _setColorIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      PointRenderer::PointGroup::colorIndex'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('colorIndex', value, int)
+      #  writes the data member qsizetype
+      #      PointRenderer::PointGroup::colorIndex
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup10colorIndex', value,
+      )
+
+    @hover.SET
+    def _setHover(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool PointRenderer::PointGroup::hover'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hover', value, bool)
+      #  writes the data member bool PointRenderer::PointGroup::hover
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup5hover', value,
+      )
+
+    @shapePath.SET
+    def _setShapePath(self, value: QQuickShapePath) -> None:
+      """
+      Writes Qt's data member 'QQuickShapePath *
+      PointRenderer::PointGroup::shapePath'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuickShapes import QQuickShapePath
+      if not isinstance(value, (QQuickShapePath, NoneType)):
+        raise TypeException('shapePath', value, QQuickShapePath, NoneType)
+      #  writes the data member QQuickShapePath *
+      #      PointRenderer::PointGroup::shapePath
+      self.uglySide.call(
+          'ritual_set_13PointRenderer10PointGroup9shapePath',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PointGroup:
+      """
+      Gives a new PointRenderer::PointGroup made by Qt's copy constructor: a
+      C++ PointRenderer::PointGroup of its own, which Python owns, holding
+      what this one holds.
+      """
+      return PointRenderer.PointGroup(self)
+
+    def __deepcopy__(self, memo: dict) -> PointGroup:
+      """As '__copy__': C++ copies a PointRenderer::PointGroup whole."""
+      return PointRenderer.PointGroup(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'PointRenderer::PointGroup::PointGroup()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/pointrenderer-pointgroup.html#PointGroup
+      """
+      #  PointRenderer::PointGroup::PointGroup()
+      self._noteCreation(PointRenderer.PointGroup, lambda: Rituals.call(
+          'ritual_ZN13PointRenderer10PointGroupC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: PointRenderer.PointGroup) -> None:
+      """
+      Notes what was given, for Qt's
+      'PointRenderer::PointGroup::PointGroup(const PointRenderer::PointGroup
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/pointrenderer-pointgroup.html#PointGroup
+
+      Parameters
+      ----------
+
+      other : PointRenderer.PointGroup
+        Passed on as a value: Qt reads the C++ PointRenderer::PointGroup,
+        which stays Python's own.
+      """
+      #  PointRenderer::PointGroup::PointGroup(const
+      #      PointRenderer::PointGroup &other)
+      self._noteCreation(PointRenderer.PointGroup, lambda: Rituals.call(
+          'ritual_ZN13PointRenderer10PointGroupC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class PointPaintData(CuteMixin, metaclass=MetaCute):
     """
@@ -430,6 +901,292 @@ class PointRenderer(QQuickItem):
       drop='ritual_list_drop_PointRenderer__PointPaintData',
   )
 
+  class SeriesStyle(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's PointRenderer::SeriesStyle: a plain Python object
+    standing in front of one C++ PointRenderer::SeriesStyle.
+
+    C++ hands a PointRenderer::SeriesStyle around as a copy, so every C++
+    PointRenderer::SeriesStyle behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's PointRenderer::SeriesStyle yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    PointRenderer::SeriesStyle that Python can read are attributes, 4 in all:
+    'color', 'selectedColor', 'borderColor', 'borderWidth'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'PointRenderer::SeriesStyle::~SeriesStyle()': the destructor:
+      Python removes its C++ PointRenderer::SeriesStyle by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ PointRenderer::SeriesStyle is created at the first use, not by
+      'PointRenderer::SeriesStyle(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a PointRenderer::SeriesStyle back gives a copy the
+      ritual made for Python, in a new cute PointRenderer::SeriesStyle.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'PointRenderer::SeriesStyle'
+
+    #  Qt's '~PointRenderer::SeriesStyle()'. Naming it makes this a value
+    #  class: Python owns every C++ PointRenderer::SeriesStyle behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13PointRenderer11SeriesStyleD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's PointRenderer::SeriesStyle, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    color = Field()
+    selectedColor = Field()
+    borderColor = Field()
+    borderWidth = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @color.GET
+    def _getColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor PointRenderer::SeriesStyle::color' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this PointRenderer::SeriesStyle. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QColor PointRenderer::SeriesStyle::color
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer11SeriesStyle5color',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @selectedColor.GET
+    def _getSelectedColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      PointRenderer::SeriesStyle::selectedColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      PointRenderer::SeriesStyle. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QColor
+      #      PointRenderer::SeriesStyle::selectedColor
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer11SeriesStyle13selectedColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @borderColor.GET
+    def _getBorderColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor PointRenderer::SeriesStyle::borderColor'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this PointRenderer::SeriesStyle. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QColor PointRenderer::SeriesStyle::borderColor
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer11SeriesStyle11borderColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @borderWidth.GET
+    def _getBorderWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal PointRenderer::SeriesStyle::borderWidth'.
+      """
+      #  reads the data member qreal PointRenderer::SeriesStyle::borderWidth
+      return self.uglySide.call(
+          'ritual_get_13PointRenderer11SeriesStyle11borderWidth',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @color.SET
+    def _setColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor PointRenderer::SeriesStyle::color'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('color', value, QColor)
+      #  writes the data member QColor PointRenderer::SeriesStyle::color
+      self.uglySide.call(
+          'ritual_set_13PointRenderer11SeriesStyle5color',
+          self._valueOf(value),
+      )
+
+    @selectedColor.SET
+    def _setSelectedColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      PointRenderer::SeriesStyle::selectedColor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('selectedColor', value, QColor)
+      #  writes the data member QColor
+      #      PointRenderer::SeriesStyle::selectedColor
+      self.uglySide.call(
+          'ritual_set_13PointRenderer11SeriesStyle13selectedColor',
+          self._valueOf(value),
+      )
+
+    @borderColor.SET
+    def _setBorderColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      PointRenderer::SeriesStyle::borderColor'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('borderColor', value, QColor)
+      #  writes the data member QColor
+      #      PointRenderer::SeriesStyle::borderColor
+      self.uglySide.call(
+          'ritual_set_13PointRenderer11SeriesStyle11borderColor',
+          self._valueOf(value),
+      )
+
+    @borderWidth.SET
+    def _setBorderWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      PointRenderer::SeriesStyle::borderWidth'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('borderWidth', value, int, float)
+      #  writes the data member qreal PointRenderer::SeriesStyle::borderWidth
+      self.uglySide.call(
+          'ritual_set_13PointRenderer11SeriesStyle11borderWidth', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SeriesStyle:
+      """
+      Gives a new PointRenderer::SeriesStyle made by Qt's copy constructor: a
+      C++ PointRenderer::SeriesStyle of its own, which Python owns, holding
+      what this one holds.
+      """
+      return PointRenderer.SeriesStyle(self)
+
+    def __deepcopy__(self, memo: dict) -> SeriesStyle:
+      """As '__copy__': C++ copies a PointRenderer::SeriesStyle whole."""
+      return PointRenderer.SeriesStyle(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'PointRenderer::SeriesStyle::SeriesStyle()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/pointrenderer-seriesstyle.html#SeriesStyle
+      """
+      #  PointRenderer::SeriesStyle::SeriesStyle()
+      self._noteCreation(PointRenderer.SeriesStyle, lambda: Rituals.call(
+          'ritual_ZN13PointRenderer11SeriesStyleC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: PointRenderer.SeriesStyle) -> None:
+      """
+      Notes what was given, for Qt's
+      'PointRenderer::SeriesStyle::SeriesStyle(const
+      PointRenderer::SeriesStyle &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/pointrenderer-seriesstyle.html#SeriesStyle
+
+      Parameters
+      ----------
+
+      other : PointRenderer.SeriesStyle
+        Passed on as a value: Qt reads the C++ PointRenderer::SeriesStyle,
+        which stays Python's own.
+      """
+      #  PointRenderer::SeriesStyle::SeriesStyle(const
+      #      PointRenderer::SeriesStyle &other)
+      self._noteCreation(PointRenderer.SeriesStyle, lambda: Rituals.call(
+          'ritual_ZN13PointRenderer11SeriesStyleC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,6 +1271,7 @@ class PointRenderer(QQuickItem):
   m_graph = Field()
   m_currentShapePathIndex = Field()
   m_previousDelta = Field()
+  m_pressedGroup = Field()
   m_pressedPointIndex = Field()
   m_maxVertical = Field()
   m_maxHorizontal = Field()
@@ -588,6 +1346,18 @@ class PointRenderer(QQuickItem):
     )
     from ..QtCore import QPoint
     return QPoint._cuteInside(address, self)
+
+  @m_pressedGroup.GET
+  def _getM_pressedGroup(self) -> Optional[PointGroup]:
+    """
+    Reads Qt's data member 'PointRenderer::PointGroup *
+    PointRenderer::m_pressedGroup'.
+    """
+    #  reads the data member PointGroup * PointRenderer::m_pressedGroup
+    address = self.uglySide.call(
+        'ritual_get_13PointRenderer14m_pressedGroup',
+    )
+    return PointRenderer.PointGroup._cuteAt(address)
 
   @m_pressedPointIndex.GET
   def _getM_pressedPointIndex(self) -> int:
@@ -755,6 +1525,21 @@ class PointRenderer(QQuickItem):
     #  writes the data member QPoint PointRenderer::m_previousDelta
     self.uglySide.call(
         'ritual_set_13PointRenderer15m_previousDelta', self._valueOf(value),
+    )
+
+  @m_pressedGroup.SET
+  def _setM_pressedGroup(self, value: PointGroup) -> None:
+    """
+    Writes Qt's data member 'PointRenderer::PointGroup *
+    PointRenderer::m_pressedGroup'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (PointRenderer.PointGroup, NoneType)):
+      raise TypeException(
+          'm_pressedGroup', value, PointRenderer.PointGroup, NoneType)
+    #  writes the data member PointGroup * PointRenderer::m_pressedGroup
+    self.uglySide.call(
+        'ritual_set_13PointRenderer14m_pressedGroup', self._addressOf(value),
     )
 
   @m_pressedPointIndex.SET
@@ -1110,6 +1895,36 @@ class PointRenderer(QQuickItem):
         self._addressOf(series),
     )
 
+  @overload(PointGroup)
+  @overload(NoneType)
+  def getSeriesStyle(self, group: Optional[PointGroup]) -> SeriesStyle:
+    """
+    Calls Qt's 'SeriesStyle PointRenderer::getSeriesStyle(PointGroup
+    *group)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/pointrenderer.html#getSeriesStyle
+
+    Parameters
+    ----------
+
+    group : Optional[PointGroup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    SeriesStyle
+      A new cute PointRenderer::SeriesStyle around the copy Qt gave back.
+      Python owns it.
+    """
+    #  SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)
+    address = self.uglySide.call(
+        'ritual_ZN13PointRenderer14getSeriesStyleEPNS_10PointGroupE',
+        self._addressOf(group),
+    )
+    return PointRenderer.SeriesStyle._cuteOwning(address)
+
   @overload(AxisRenderer, QAbstractSeries, float, float)
   @overload(AxisRenderer, NoneType, float, float)
   @overload(NoneType, QAbstractSeries, float, float)
@@ -1165,6 +1980,53 @@ class PointRenderer(QQuickItem):
     )
     return renderX.value, renderY.value
 
+  @overload(QXYSeries, PointGroup, int, float, float)
+  @overload(QXYSeries, NoneType, int, float, float)
+  @overload(NoneType, PointGroup, int, float, float)
+  @overload(NoneType, NoneType, int, float, float)
+  def updatePointDelegate(
+      self,
+      series: Optional[QXYSeries],
+      group: Optional[PointGroup],
+      pointIndex: int,
+      x: float,
+      y: float,
+  ) -> None:
+    """
+    Calls Qt's 'void PointRenderer::updatePointDelegate(QXYSeries *series,
+    PointGroup *group, qsizetype pointIndex, qreal x, qreal y)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/pointrenderer.html#updatePointDelegate
+
+    Parameters
+    ----------
+
+    series : Optional[QXYSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    group : Optional[PointGroup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    pointIndex : int
+      Passed on as it is.
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+    """
+    #  void PointRenderer::updatePointDelegate(QXYSeries *series, PointGroup
+    #      *group, qsizetype pointIndex, qreal x, qreal y)
+    self.uglySide.call(
+        'ritual_ZN13PointRenderer19updatePointDelegateEP9QXYSeriesPNS_10Poi'
+        'ntGroupExdd',
+        self._addressOf(series), self._addressOf(group), pointIndex, x, y,
+    )
+
   @overload(QXYSeries)
   @overload(NoneType)
   def hidePointDelegates(self, series: Optional[QXYSeries]) -> None:
@@ -1185,6 +2047,39 @@ class PointRenderer(QQuickItem):
     self.uglySide.call(
         'ritual_ZN13PointRenderer18hidePointDelegatesEP9QXYSeries',
         self._addressOf(series),
+    )
+
+  @overload(PointGroup)
+  @overload(NoneType)
+  @overload(PointGroup, int)
+  @overload(NoneType, int)
+  def destroyGroupMarkers(
+      self,
+      group: Optional[PointGroup],
+      keepCount: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void PointRenderer::destroyGroupMarkers(PointGroup *group,
+    qsizetype keepCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/pointrenderer.html#destroyGroupMarkers
+
+    Parameters
+    ----------
+
+    group : Optional[PointGroup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    keepCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void PointRenderer::destroyGroupMarkers(PointGroup *group, qsizetype
+    #      keepCount)
+    self.uglySide.call(
+        'ritual_ZN13PointRenderer19destroyGroupMarkersEPNS_10PointGroupEx',
+        self._addressOf(group), keepCount,
     )
 
   @overload(QEventPoint, Qt.MouseButton)
@@ -1382,30 +2277,6 @@ class PointRenderer(QQuickItem):
         "cute class yet.")
 
   @staticmethod
-  def destroyGroupMarkers(*__, **_) -> Never:
-    """
-    Qt's 'void PointRenderer::destroyGroupMarkers(PointGroup *group,
-    qsizetype keepCount)': names 'PointRenderer::PointGroup', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'PointRenderer.destroyGroupMarkers' has no cute function yet. Qt's "
-        "'void PointRenderer::destroyGroupMarkers(PointGroup *group, "
-        "qsizetype keepCount)': names 'PointRenderer::PointGroup', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def getSeriesStyle(*__, **_) -> Never:
-    """
-    Qt's 'SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)':
-    names 'PointRenderer::PointGroup', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'PointRenderer.getSeriesStyle' has no cute function yet. Qt's "
-        "'SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)': "
-        "names 'PointRenderer::PointGroup', which has no cute class yet.")
-
-  @staticmethod
   def handlePolish(*__, **_) -> Never:
     """
     Qt's 'void PointRenderer::handlePolish(QXYSeries *series)': leans on
@@ -1450,19 +2321,6 @@ class PointRenderer(QQuickItem):
         "its code in Qt's source does not compile apart from its file: use "
         "of undeclared identifier "
         "'QGraphs2DPointRendererUpdateLineSeries_entry'.")
-
-  @staticmethod
-  def updatePointDelegate(*__, **_) -> Never:
-    """
-    Qt's 'void PointRenderer::updatePointDelegate(QXYSeries *series,
-    PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': names
-    'PointRenderer::PointGroup', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'PointRenderer.updatePointDelegate' has no cute function yet. Qt's "
-        "'void PointRenderer::updatePointDelegate(QXYSeries *series, "
-        "PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': names "
-        "'PointRenderer::PointGroup', which has no cute class yet.")
 
   @staticmethod
   def updateScatterSeries(*__, **_) -> Never:

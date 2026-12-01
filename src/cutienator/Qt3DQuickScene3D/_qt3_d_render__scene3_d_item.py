@@ -56,18 +56,18 @@ class Scene3DItem(QQuickItem):
   -----------
 
   Every function of Qt's Qt3DRender::Scene3DItem that has a ritual and that
-  Python can call so far, 29 names in all: 'metaObject', 'aspects', 'entity',
+  Python can call so far, 31 names in all: 'metaObject', 'aspects', 'entity',
   'multisample', 'setItemAreaAndDevicePixelRatio', 'isHoverEnabled',
   'cameraAspectRatioMode', 'compositingMode', 'setAspects', 'setEntity',
   'setCameraAspectRatioMode', 'setHoverEnabled', 'setCompositingMode',
   'aspectsChanged', 'entityChanged', 'multisampleChanged',
   'cameraAspectRatioModeChanged', 'hoverEnabledChanged',
   'compositingModeChanged', 'applyRootEntityChange', 'requestUpdate',
-  'prepareQt3DFrame', 'updatePaintNode', 'setWindowSurface',
-  'updateCameraAspectRatio', 'mousePressEvent', 'needsRender',
-  'updateWindowSurface', 'applyAspects'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's Qt3DRender::Scene3DItem that Python can read are
+  'synchronize', 'prepareQt3DFrame', 'updatePaintNode', 'setWindowSurface',
+  'setCameraAspectModeHelper', 'updateCameraAspectRatio', 'mousePressEvent',
+  'needsRender', 'updateWindowSurface', 'applyAspects'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's Qt3DRender::Scene3DItem that Python can read are
   attributes, 13 in all: 'm_aspects', 'm_entity', 'm_aspectEngine',
   'm_aspectToDelete', 'm_lastManagerNode', 'm_multisample', 'm_dirty',
   'm_wasFrameProcessed', 'm_wasSGUpdated', 'm_cameraAspectRatioMode',
@@ -87,9 +87,7 @@ class Scene3DItem(QQuickItem):
   What has no ritual
   ------------------
 
-  7 of the 39 functions Qt declares: 4 leans on 'Qt3DRender; 2 not a gap; 1
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
+  5 of the 39 functions Qt declares: 3 leans on 'Qt3DRender; 2 not a gap.
 
   What to expect
   --------------
@@ -106,9 +104,8 @@ class Scene3DItem(QQuickItem):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DRender::Scene3DItem that has no cute function yet,
-    '__init__', 'setCameraAspectModeHelper', 'setMultisample', 'synchronize',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'setMultisample', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Scene3DItem, each a class in here
@@ -143,6 +140,13 @@ class Scene3DItem(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Scene3DItem'
+  #  The signals Qt declares in Qt3DRender::Scene3DItem, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'aspectsChanged', 'entityChanged', 'multisampleChanged',
+      'cameraAspectRatioModeChanged', 'hoverEnabledChanged',
+      'compositingModeChanged',
+  )
 
   #  A C++ Qt3DRender::Scene3DItem Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -833,6 +837,18 @@ class Scene3DItem(QQuickItem):
         self._addressOf(rootObject, 'QObject'),
     )
 
+  def setCameraAspectModeHelper(self) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Scene3DItem::setCameraAspectModeHelper()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-scene3ditem.html
+    """
+    #  void Qt3DRender::Scene3DItem::setCameraAspectModeHelper()
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender11Scene3DItem25setCameraAspectModeHelperEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -986,6 +1002,16 @@ class Scene3DItem(QQuickItem):
     #  void Qt3DRender::Scene3DItem::requestUpdate()
     self.uglySide.call('ritual_ZN10Qt3DRender11Scene3DItem13requestUpdateEv')
 
+  def synchronize(self) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Scene3DItem::synchronize()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-scene3ditem.html#synchronize
+    """
+    #  void Qt3DRender::Scene3DItem::synchronize()
+    self.uglySide.call('ritual_ZN10Qt3DRender11Scene3DItem11synchronizeEv')
+
   def prepareQt3DFrame(self) -> bool:
     """
     Calls Qt's 'bool Qt3DRender::Scene3DItem::prepareQt3DFrame()'.
@@ -1130,21 +1156,6 @@ class Scene3DItem(QQuickItem):
     self.uglySide.call('ritual_ZN10Qt3DRender11Scene3DItem12applyAspectsEv')
 
   @staticmethod
-  def setCameraAspectModeHelper(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Scene3DItem::setCameraAspectModeHelper()': leans
-    on 'Qt3DRender::Scene3DItem::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Scene3DItem.setCameraAspectModeHelper' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Scene3DItem::setCameraAspectModeHelper()': leans on "
-        "'Qt3DRender::Scene3DItem::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
-
-  @staticmethod
   def setMultisample(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Scene3DItem::setMultisample(bool enable)': leans
@@ -1158,17 +1169,3 @@ class Scene3DItem(QQuickItem):
         "leans on 'Qt3DRender::Scene3DItem::multisampleChanged()', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def synchronize(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Scene3DItem::synchronize()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'AspectEngineDestroyer'.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Scene3DItem.synchronize' has no cute function yet. "
-        "Qt's 'void Qt3DRender::Scene3DItem::synchronize()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'AspectEngineDestroyer'.")

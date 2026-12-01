@@ -17,9 +17,6 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class MemberDataSizeStruct(QV4.Heap.Base, QV4.Heap.MemberDataOffsetStruct):
   """
@@ -43,8 +40,7 @@ class MemberDataSizeStruct(QV4.Heap.Base, QV4.Heap.MemberDataOffsetStruct):
   What has no ritual
   ------------------
 
-  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 1 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -57,9 +53,6 @@ class MemberDataSizeStruct(QV4.Heap.Base, QV4.Heap.MemberDataOffsetStruct):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::MemberDataSizeStruct.
-  - Each name of Qt's QV4::Heap::MemberDataSizeStruct that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,19 +103,6 @@ class MemberDataSizeStruct(QV4.Heap.Base, QV4.Heap.MemberDataOffsetStruct):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::MemberDataSizeStruct::MemberDataSizeStruct()': the
-    compiler refuses its ritual as it would be written here: call to deleted
-    function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.MemberDataSizeStruct.__init__' has no cute function yet. "
-        "Qt's 'QV4::Heap::MemberDataSizeStruct::MemberDataSizeStruct()': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

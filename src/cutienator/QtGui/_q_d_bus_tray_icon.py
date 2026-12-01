@@ -82,7 +82,9 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
 
   6 of the 43 functions Qt declares: 2 not a gap; 2 leans on 'QDBusTrayIcon;
   1 Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 1 leans on 'QDBusMenuConnection.
+  compile apart from its file; 1 leans on 'vtable for QDBusMenuConnection',
+  which Qt's source does not mark for use from outside Qt and has no code for
+  that could be taken.
 
   What to expect
   --------------
@@ -114,6 +116,12 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusTrayIcon'
+  #  The signals Qt declares in QDBusTrayIcon, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'categoryChanged', 'statusChanged', 'tooltipChanged', 'iconChanged',
+      'attention', 'menuChanged',
+  )
 
   #  A C++ QDBusTrayIcon Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1208,16 +1216,14 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   def dBusConnection(*__, **_) -> Never:
     """
     Qt's 'QDBusMenuConnection *QDBusTrayIcon::dBusConnection()': leans on
-    'QDBusMenuConnection::QDBusMenuConnection(QObject*, QString const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'vtable for QDBusMenuConnection', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusTrayIcon.dBusConnection' has no cute function yet. Qt's "
         "'QDBusMenuConnection *QDBusTrayIcon::dBusConnection()': leans on "
-        "'QDBusMenuConnection::QDBusMenuConnection(QObject*, QString "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'vtable for QDBusMenuConnection', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setStatus(*__, **_) -> Never:

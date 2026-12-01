@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtGui import QSurfaceFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
@@ -35,7 +36,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QOpenGLVersionProfile that has a ritual and that
   Python can call so far, 8 names in all: 'setVersion', 'profile',
   'setProfile', 'hasProfiles', 'isLegacyVersion', 'isValid', '__eq__',
-  '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QOpenGLVersionProfile that Python can read are attributes,
+  1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +51,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'std::pair<int, int> QOpenGLVersionProfile::version() const': gives
     a type Python has no way to take yet.
-  - Qt's 'reads the data member QOpenGLVersionProfilePrivate *
-    QOpenGLVersionProfile::d': gives 'QOpenGLVersionProfilePrivate', which
-    has no cute class yet.
+  - Qt's 'writes the data member QOpenGLVersionProfilePrivate *
+    QOpenGLVersionProfile::d': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -91,12 +94,28 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLVersionProfile, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QOpenGLVersionProfilePrivate *
+    QOpenGLVersionProfile::d'.
+    """
+    #  reads the data member QOpenGLVersionProfilePrivate *
+    #      QOpenGLVersionProfile::d
+    return self.uglySide.call('ritual_get_21QOpenGLVersionProfile1d')
 
   def profile(self) -> QSurfaceFormat.OpenGLContextProfile:
     """

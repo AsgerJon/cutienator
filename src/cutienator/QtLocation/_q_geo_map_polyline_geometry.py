@@ -18,13 +18,21 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QGeoMapItemGeometry
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtGui import QPainterPath
+  from ..QtPositioning import QDoubleVector2D
+  from . import QGeoMap
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDoubleVector2D = WAIT['QDoubleVector2D']
+  QGeoMap = WAIT['QGeoMap']
 
 
 class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
@@ -40,16 +48,10 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
   -----------
 
   Every function of Qt's QGeoMapPolylineGeometry that has a ritual and that
-  Python can call so far, 1 name in all: 'srcPath'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  Python can call so far, 2 names in all: 'updateSourcePoints', 'srcPath'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QGeoMapPolylineGeometry that Python can read are attributes, 2 in all:
   'srcPath_', 'maxCoord_'; see the section 'NAMESPACE'.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -62,9 +64,6 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoMapPolylineGeometry.
-  - Each name of Qt's QGeoMapPolylineGeometry that has no cute function yet,
-    'updateSourcePoints', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,18 +226,35 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def updateSourcePoints(*__, **_) -> Never:
+  @overload(QGeoMap, QList[QDoubleVector2D])
+  def updateSourcePoints(
+      self,
+      map: QGeoMap,
+      basePath: QList[QDoubleVector2D],
+  ) -> None:
     """
-    Qt's 'void QGeoMapPolylineGeometry::updateSourcePoints(const QGeoMap
-    &map, const QList<QDoubleVector2D> &basePath)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'clipLine'.
+    Calls Qt's 'void QGeoMapPolylineGeometry::updateSourcePoints(const
+    QGeoMap &map, const QList<QDoubleVector2D> &basePath)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomappolylinegeometry.html#updateSourcePoints
+
+    Parameters
+    ----------
+
+    map : QGeoMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    basePath : QList[QDoubleVector2D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QGeoMapPolylineGeometry.updateSourcePoints' has no cute function "
-        "yet. Qt's 'void QGeoMapPolylineGeometry::updateSourcePoints(const "
-        "QGeoMap &map, const QList<QDoubleVector2D> &basePath)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'clipLine'.")
+    #  void QGeoMapPolylineGeometry::updateSourcePoints(const QGeoMap &map,
+    #      const QList<QDoubleVector2D> &basePath)
+    self.uglySide.call(
+        'ritual_ZN23QGeoMapPolylineGeometry18updateSourcePointsERK7QGeoMapR'
+        'K5QListI15QDoubleVector2DE',
+        self._addressOf(map), self._valueOf(basePath),
+    )

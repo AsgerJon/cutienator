@@ -1,0 +1,66 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgrhivisualizer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVis16releaseResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVis6renderEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVisC1Ev": [
+      "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis10visualizer": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis10visualizer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis9drawCalls": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis9drawCalls": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4vbuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4vbuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4ibuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4ibuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4ubuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4ubuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis3srb": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis3srb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4step": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis4step": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11OverdrawVis8rotation": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis8rotation": [
+      "nothing", "address", "address"
+    ]
+  }
+}

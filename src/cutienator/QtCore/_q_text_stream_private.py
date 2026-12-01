@@ -50,18 +50,19 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextStreamPrivate that has a ritual and that Python
-  can call so far, 16 names in all: 'q_func', 'reset', 'setupDevice',
-  'disconnectFromDevice', 'read', 'readPtr', 'consumeLastToken', 'consume',
-  'saveConverterState', 'restoreToSavedConverterState', 'getChar',
-  'ungetChar', 'getReal', 'padding', 'resetReadBuffer', 'flushWriteBuffer'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QTextStreamPrivate that Python can read are attributes, 20 in all:
-  'device', 'aboutToCloseConnection', 'string', 'stringOffset',
-  'stringOpenMode', 'encoding', 'writeBuffer', 'readBuffer',
-  'readBufferOffset', 'readConverterSavedStateOffset',
-  'readBufferStartDevicePos', 'params', 'status', 'locale', 'q_ptr',
-  'lastTokenSize', 'deleteDevice', 'autoDetectUnicode', 'hasWrittenData',
-  'generateBOM'; see the section 'NAMESPACE'.
+  can call so far, 19 names in all: 'q_func', 'reset', 'setupDevice',
+  'disconnectFromDevice', 'read', 'scan', 'readPtr', 'consumeLastToken',
+  'consume', 'saveConverterState', 'restoreToSavedConverterState', 'getChar',
+  'ungetChar', 'getReal', 'writePadding', 'padding', 'fillReadBuffer',
+  'resetReadBuffer', 'flushWriteBuffer'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QTextStreamPrivate that
+  Python can read are attributes, 20 in all: 'device',
+  'aboutToCloseConnection', 'string', 'stringOffset', 'stringOpenMode',
+  'encoding', 'writeBuffer', 'readBuffer', 'readBufferOffset',
+  'readConverterSavedStateOffset', 'readBufferStartDevicePos', 'params',
+  'status', 'locale', 'q_ptr', 'lastTokenSize', 'deleteDevice',
+  'autoDetectUnicode', 'hasWrittenData', 'generateBOM'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,16 +71,13 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     Python what 'QTextStream *QTextStreamPrivate::q_func()' takes.
   - Qt's 'QTextStreamPrivate::~QTextStreamPrivate()': the destructor: Python
     never removes a C++ QTextStreamPrivate.
-  - Qt's 'bool QTextStreamPrivate::scan(const QChar **ptr, qsizetype
-    *tokenLength, qsizetype maxlen, TokenDelimiter delimiter)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  13 of the 33 functions Qt declares: 8 leans on 'void QTextStreamPrivate; 3
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 2 a template.
+  11 of the 33 functions Qt declares: 8 leans on 'void QTextStreamPrivate; 2
+  a template; 1 Qt's library has no name for it, and its code in Qt's source
+  does not compile apart from its file.
 
   What to expect
   --------------
@@ -93,9 +91,9 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTextStreamPrivate.
   - Each name of Qt's QTextStreamPrivate that has no cute function yet,
-    'fillReadBuffer', 'getNumber', 'putChar', 'putNumber', 'putString',
-    'putStringImpl', 'scan', 'write', 'writeImpl', 'writePadding', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'getNumber', 'putChar', 'putNumber', 'putString', 'putStringImpl',
+    'write', 'writeImpl', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextStreamPrivate, each a class in here as
@@ -1452,6 +1450,52 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     #  QString QTextStreamPrivate::read(qsizetype maxlen)
     return self.uglySide.call('ritual_ZN18QTextStreamPrivate4readEx', maxlen)
 
+  @overload(object, int, TokenDelimiter)
+  def scan(
+      self,
+      ptr: object,
+      maxlen: int,
+      delimiter: TokenDelimiter,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QTextStreamPrivate::scan(const QChar **ptr, qsizetype
+    *tokenLength, qsizetype maxlen, TokenDelimiter delimiter)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstreamprivate.html#scan
+
+    Parameters
+    ----------
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+
+    delimiter : TokenDelimiter
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'tokenLength'.
+    """
+    #  bool QTextStreamPrivate::scan(const QChar **ptr, qsizetype
+    #      *tokenLength, qsizetype maxlen, TokenDelimiter delimiter)
+    ptr = self._memoryOf(ptr, ctypes.c_void_p, True)
+    tokenLength = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN18QTextStreamPrivate4scanEPPK5QCharPxxNS_14TokenDelimiter'
+        'E',
+        ptr[0], ctypes.addressof(tokenLength), maxlen, delimiter.value,
+    )
+    return given, tokenLength.value
+
   def consumeLastToken(self) -> None:
     """
     Calls Qt's 'void QTextStreamPrivate::consumeLastToken()'.
@@ -1566,6 +1610,43 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     )
     return given, f.value
 
+  @overload(int)
+  def writePadding(self, len: int) -> None:
+    """
+    Calls Qt's 'void QTextStreamPrivate::writePadding(qsizetype len)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextstreamprivate.html#writePadding
+
+    Parameters
+    ----------
+
+    len : int
+      Passed on as it is.
+    """
+    #  void QTextStreamPrivate::writePadding(qsizetype len)
+    self.uglySide.call('ritual_ZN18QTextStreamPrivate12writePaddingEx', len)
+
+  @overload()
+  @overload(int)
+  def fillReadBuffer(self, maxBytes: int = -1) -> bool:
+    """
+    Calls Qt's 'bool QTextStreamPrivate::fillReadBuffer(qint64 maxBytes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextstreamprivate.html#fillReadBuffer
+
+    Parameters
+    ----------
+
+    maxBytes : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  bool QTextStreamPrivate::fillReadBuffer(qint64 maxBytes)
+    return self.uglySide.call(
+        'ritual_ZN18QTextStreamPrivate14fillReadBufferEx', maxBytes,
+    )
+
   def resetReadBuffer(self) -> None:
     """
     Calls Qt's 'void QTextStreamPrivate::resetReadBuffer()'.
@@ -1585,21 +1666,6 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextStreamPrivate::flushWriteBuffer()
     self.uglySide.call('ritual_ZN18QTextStreamPrivate16flushWriteBufferEv')
-
-  @staticmethod
-  def fillReadBuffer(*__, **_) -> Never:
-    """
-    Qt's 'bool QTextStreamPrivate::fillReadBuffer(qint64 maxBytes)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'QTEXTSTREAM_BUFFERSIZE'.
-    """
-    raise NotImplementedError(
-        "'QTextStreamPrivate.fillReadBuffer' has no cute function yet. Qt's "
-        "'bool QTextStreamPrivate::fillReadBuffer(qint64 maxBytes)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'QTEXTSTREAM_BUFFERSIZE'.")
 
   @staticmethod
   def getNumber(*__, **_) -> Never:
@@ -1700,19 +1766,6 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
         "single function.")
 
   @staticmethod
-  def scan(*__, **_) -> Never:
-    """
-    Qt's 'bool QTextStreamPrivate::scan(const QChar **ptr, qsizetype
-    *tokenLength, qsizetype maxlen, TokenDelimiter delimiter)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTextStreamPrivate.scan' has no cute function yet. Qt's 'bool "
-        "QTextStreamPrivate::scan(const QChar **ptr, qsizetype "
-        "*tokenLength, qsizetype maxlen, TokenDelimiter delimiter)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
   def write(*__, **_) -> Never:
     """
     - Qt's 'void QTextStreamPrivate::write(QStringView data)': leans on 'void
@@ -1753,17 +1806,3 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
         "'QTextStreamPrivate.writeImpl' has no cute function yet. Qt's "
         "'QTextStreamPrivate::writeImpl': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def writePadding(*__, **_) -> Never:
-    """
-    Qt's 'void QTextStreamPrivate::writePadding(qsizetype len)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'QTEXTSTREAM_BUFFERSIZE'.
-    """
-    raise NotImplementedError(
-        "'QTextStreamPrivate.writePadding' has no cute function yet. Qt's "
-        "'void QTextStreamPrivate::writePadding(qsizetype len)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'QTEXTSTREAM_BUFFERSIZE'.")

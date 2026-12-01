@@ -183,6 +183,20 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
   __qt_class__ = 'QItemModelSurfaceDataProxy'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QItemModelSurfaceDataProxy, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'itemModelChanged', 'rowRoleChanged', 'columnRoleChanged',
+      'xPosRoleChanged', 'yPosRoleChanged', 'zPosRoleChanged',
+      'rowCategoriesChanged', 'columnCategoriesChanged',
+      'useModelCategoriesChanged', 'autoRowCategoriesChanged',
+      'autoColumnCategoriesChanged', 'rowRolePatternChanged',
+      'columnRolePatternChanged', 'xPosRolePatternChanged',
+      'yPosRolePatternChanged', 'zPosRolePatternChanged',
+      'rowRoleReplaceChanged', 'columnRoleReplaceChanged',
+      'xPosRoleReplaceChanged', 'yPosRoleReplaceChanged',
+      'zPosRoleReplaceChanged', 'multiMatchBehaviorChanged',
+  )
 
   #  A C++ QItemModelSurfaceDataProxy Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

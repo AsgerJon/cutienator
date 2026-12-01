@@ -59,7 +59,7 @@ class QQuickSearchField(QQuickControl):
   -----------
 
   Every function of Qt's QQuickSearchField that has a ritual and that Python
-  can call so far, 68 names in all: 'metaObject', 'tr', 'suggestionModel',
+  can call so far, 69 names in all: 'metaObject', 'tr', 'suggestionModel',
   'setSuggestionModel', 'delegateModel', 'suggestionCount', 'currentIndex',
   'setCurrentIndex', 'highlightedIndex', 'text', 'setText', 'textRole',
   'setTextRole', 'isLive', 'setLive', 'searchIndicator', 'clearIndicator',
@@ -76,8 +76,8 @@ class QQuickSearchField(QQuickControl):
   'cursorPositionChanged', 'searchButtonPressed', 'clearButtonPressed',
   'eventFilter', 'focusInEvent', 'focusOutEvent', 'hoverEnterEvent',
   'hoverMoveEvent', 'hoverLeaveEvent', 'keyPressEvent', 'classBegin',
-  'componentComplete', 'contentItemChange', 'itemChange'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'componentComplete', 'contentItemChange', 'itemChange', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,10 +88,9 @@ class QQuickSearchField(QQuickControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickSearchField::~QQuickSearchField()': the destructor: Python
     never removes a C++ QQuickSearchField.
-  - Qt's 'QQuickSearchFieldPrivate *QQuickSearchField::d_func()': gives
-    'QQuickSearchFieldPrivate', which has no cute class yet.
   - Qt's 'const QQuickSearchFieldPrivate *QQuickSearchField::d_func() const':
-    gives 'QQuickSearchFieldPrivate', which has no cute class yet.
+    takes in Python what 'QQuickSearchFieldPrivate
+    *QQuickSearchField::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -168,6 +167,18 @@ class QQuickSearchField(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSearchField'
+  #  The signals Qt declares in QQuickSearchField, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activated', 'highlighted', 'accepted', 'searchTriggered',
+      'textEdited', 'suggestionModelChanged', 'delegateModelChanged',
+      'suggestionCountChanged', 'currentIndexChanged',
+      'highlightedIndexChanged', 'textChanged', 'textRoleChanged',
+      'liveChanged', 'popupChanged', 'delegateChanged',
+      'placeholderTextChanged', 'selectTextByMouseChanged',
+      'selectedTextChanged', 'selectionStartChanged', 'selectionEndChanged',
+      'cursorPositionChanged', 'searchButtonPressed', 'clearButtonPressed',
+  )
 
   #  A C++ QQuickSearchField Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1311,3 +1322,19 @@ class QQuickSearchField(QQuickControl):
           'ritual_own_ZN17QQuickSearchField10itemChangeEN10QQuickItem10Item'
           'ChangeERKNS0_14ItemChangeDataE')
     self.uglySide.call(ritual, change.value, self._valueOf(data))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSearchFieldPrivate *QQuickSearchField::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicksearchfield.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSearchFieldPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickSearchFieldPrivate *QQuickSearchField::d_func()
+    return self.uglySide.call('ritual_ZN17QQuickSearchField6d_funcEv')

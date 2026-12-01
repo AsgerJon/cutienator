@@ -43,7 +43,7 @@ class QHelpSearchEngineCore(QObject):
   -----------
 
   Every function of Qt's QHelpSearchEngineCore that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr',
+  Python can call so far, 15 names in all: 'metaObject', 'tr', 'd_func',
   'searchResultCount', 'searchResults', 'searchInput',
   'reindexDocumentation', 'cancelIndexing', 'search', 'cancelSearching',
   'scheduleIndexDocumentation', 'indexingStarted', 'indexingFinished',
@@ -57,11 +57,9 @@ class QHelpSearchEngineCore(QObject):
     Qt's own inner workings.
   - Qt's 'int QHelpSearchEngineCore::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QHelpSearchEngineCorePrivate *QHelpSearchEngineCore::d_func()':
-    gives 'QHelpSearchEngineCorePrivate', which has no cute class yet.
   - Qt's 'const QHelpSearchEngineCorePrivate *QHelpSearchEngineCore::d_func()
-    const': gives 'QHelpSearchEngineCorePrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QHelpSearchEngineCorePrivate
+    *QHelpSearchEngineCore::d_func()' takes.
   - Qt's 'QHelpSearchEngineCore::~QHelpSearchEngineCore()': the destructor:
     Python never removes a C++ QHelpSearchEngineCore.
 
@@ -140,6 +138,12 @@ class QHelpSearchEngineCore(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpSearchEngineCore'
+  #  The signals Qt declares in QHelpSearchEngineCore, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexingStarted', 'indexingFinished', 'searchingStarted',
+      'searchingFinished',
+  )
 
   #  A C++ QHelpSearchEngineCore Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -314,6 +318,23 @@ class QHelpSearchEngineCore(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QHelpSearchEngineCorePrivate
+    *QHelpSearchEngineCore::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpsearchenginecore.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QHelpSearchEngineCorePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QHelpSearchEngineCorePrivate *QHelpSearchEngineCore::d_func()
+    return self.uglySide.call('ritual_ZN21QHelpSearchEngineCore6d_funcEv')
 
   def reindexDocumentation(self) -> None:
     """

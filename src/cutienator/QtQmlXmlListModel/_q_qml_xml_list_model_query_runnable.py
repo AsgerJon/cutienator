@@ -66,12 +66,10 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
   - Qt's 'QFuture<QQmlXmlListModelQueryResult>
     QQmlXmlListModelQueryRunnable::future() const': gives a type Python has
     no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  - Qt's 'void QQmlXmlListModelQueryRunnable::readSubTree(const QString
+    &prefix, QXmlStreamReader &reader, QFlatMap<int, QString> &results,
+    QList<std::pair<void *, QString>> *errors)': names 'QFlatMap<int,
+    QString>', which has no cute class yet.
 
   What to expect
   --------------
@@ -302,15 +300,12 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
     """
     Qt's 'void QQmlXmlListModelQueryRunnable::readSubTree(const QString
     &prefix, QXmlStreamReader &reader, QFlatMap<int, QString> &results,
-    QList<std::pair<void *, QString>> *errors)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'findIndexOfName'.
+    QList<std::pair<void *, QString>> *errors)': names 'QFlatMap<int,
+    QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlXmlListModelQueryRunnable.readSubTree' has no cute function "
         "yet. Qt's 'void QQmlXmlListModelQueryRunnable::readSubTree(const "
         "QString &prefix, QXmlStreamReader &reader, QFlatMap<int, QString> "
-        "&results, QList<std::pair<void *, QString>> *errors)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'findIndexOfName'.")
+        "&results, QList<std::pair<void *, QString>> *errors)': names "
+        "'QFlatMap<int, QString>', which has no cute class yet.")

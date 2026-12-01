@@ -26336,8 +26336,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list)
-  def unpack(c: list) -> Type:
+  @overload(object)
+  def unpack(c: object) -> Type:
     """
     Calls Qt's 'Type QV4::Moth::Instr::unpack(const uchar *c)'.
 
@@ -26346,9 +26346,12 @@ class Instr(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    c : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    c : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -26358,9 +26361,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Type(number)' gives.
     """
     #  Type QV4::Moth::Instr::unpack(const uchar *c)
-    c = (ctypes.c_ubyte * len(c))(*c)
+    c = CuteMixin._memoryOf(c, ctypes.c_ubyte, False)
     return Instr.Type(Rituals.call(
-        'ritual_ZN3QV44Moth5Instr6unpackEPKh', ctypes.addressof(c),
+        'ritual_ZN3QV44Moth5Instr6unpackEPKh', c[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

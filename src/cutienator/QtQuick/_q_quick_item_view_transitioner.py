@@ -26,7 +26,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QQuickItemViewTransitionChangeListener
@@ -57,16 +57,16 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickItemViewTransitioner that has a ritual and
-  that Python can call so far, 10 names in all: 'canTransition',
+  that Python can call so far, 11 names in all: 'canTransition',
   'transitionNextReposition', 'addToTargetLists', 'resetTargetLists',
   'transitionObject', 'targetIndexes', 'targetItems',
   'setPopulateTransitionEnabled', 'populateTransitionEnabled',
-  'setChangeListener'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QQuickItemViewTransitioner that Python can read
-  are attributes, 8 in all: 'addTransitionIndexes', 'moveTransitionIndexes',
-  'removeTransitionIndexes', 'addTransitionTargets', 'moveTransitionTargets',
-  'removeTransitionTargets', 'changeListener', 'usePopulateTransition'; see
-  the section 'NAMESPACE'.
+  'setChangeListener', 'finishedTransition'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQuickItemViewTransitioner
+  that Python can read are attributes, 8 in all: 'addTransitionIndexes',
+  'moveTransitionIndexes', 'removeTransitionIndexes', 'addTransitionTargets',
+  'moveTransitionTargets', 'removeTransitionTargets', 'changeListener',
+  'usePopulateTransition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +74,6 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickItemViewTransitioner::~QQuickItemViewTransitioner()': the
     destructor: Python removes its C++ QQuickItemViewTransitioner by it, and
     has no other use for it.
-  - Qt's 'void QQuickItemViewTransitioner::finishedTransition(
-    QQuickItemViewTransitionJob *job, QQuickItemViewTransitionableItem
-    *item)': names 'QQuickItemViewTransitionJob', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -91,9 +87,6 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickItemViewTransitioner back gives a copy the
     ritual made for Python, in a new cute QQuickItemViewTransitioner.
-  - Each name of Qt's QQuickItemViewTransitioner that has no cute function
-    yet, 'finishedTransition', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickItemViewTransitioner, each a class in
@@ -797,17 +790,40 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QQuickItemViewTransitioner16resetTargetListsEv',
     )
 
-  @staticmethod
-  def finishedTransition(*__, **_) -> Never:
+  @overload(int, QQuickItemViewTransitionableItem)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickItemViewTransitionableItem)
+  @overload(NoneType, NoneType)
+  def finishedTransition(
+      self,
+      job: Optional[int],
+      item: Optional[QQuickItemViewTransitionableItem],
+  ) -> None:
     """
-    Qt's 'void QQuickItemViewTransitioner::finishedTransition(
+    Calls Qt's 'void QQuickItemViewTransitioner::finishedTransition(
     QQuickItemViewTransitionJob *job, QQuickItemViewTransitionableItem
-    *item)': names 'QQuickItemViewTransitionJob', which has no cute class
-    yet.
+    *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewtransitioner.html#finishedTransition
+
+    Parameters
+    ----------
+
+    job : Optional[int]
+      The address of a 'QQuickItemViewTransitionJob', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    item : Optional[QQuickItemViewTransitionableItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickItemViewTransitioner.finishedTransition' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickItemViewTransitioner::finishedTransition(QQuickItemViewTransi"
-        "tionJob *job, QQuickItemViewTransitionableItem *item)': names "
-        "'QQuickItemViewTransitionJob', which has no cute class yet.")
+    #  void QQuickItemViewTransitioner::finishedTransition(
+    #      QQuickItemViewTransitionJob *job, QQuickItemViewTransitionableItem
+    #      *item)
+    self.uglySide.call(
+        'ritual_ZN26QQuickItemViewTransitioner18finishedTransitionEP27QQuic'
+        'kItemViewTransitionJobP32QQuickItemViewTransitionableItem',
+        job, self._addressOf(item),
+    )

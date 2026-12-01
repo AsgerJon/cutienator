@@ -11,11 +11,22 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QMetaType, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
@@ -27,9 +38,9 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWindowsMimeConverter that has a ritual and that
-  Python can call so far, 1 name in all: 'registerMimeType'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 3 names in all: 'registerMimeType',
+  'canConvertToMime', 'convertToMime'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,12 +56,6 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<FORMATETC> QWindowsMimeConverter::formatsForMime(const
     QString &mimeType, const QMimeData *mimeData) const': gives a type Python
     has no way to take yet.
-  - Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString
-    &mimeType, IDataObject *pDataObj) const': names 'IDataObject', which has
-    no cute class yet.
-  - Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString
-    &mimeType, IDataObject *pDataObj, QMetaType preferredType) const': names
-    'IDataObject', which has no cute class yet.
   - Qt's 'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC
     &formatetc) const': names 'FORMATETC', which has no cute class yet.
 
@@ -73,9 +78,9 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWindowsMimeConverter.
   - Each name of Qt's QWindowsMimeConverter that has no cute function yet,
-    '__init__', 'canConvertFromMime', 'canConvertToMime', 'convertFromMime',
-    'convertToMime', 'formatsForMime', 'mimeForFormat', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'canConvertFromMime', 'convertFromMime', 'formatsForMime',
+    'mimeForFormat', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +165,79 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str, int)
+  @overload(str, NoneType)
+  def canConvertToMime(self, mimeType: str, pDataObj: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString
+    &mimeType, IDataObject *pDataObj) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#canConvertToMime
+
+    Parameters
+    ----------
+
+    mimeType : str
+      Passed on as it is: a QString is made of it for the call.
+
+    pDataObj : Optional[int]
+      The address of a 'IDataObject', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QWindowsMimeConverter::canConvertToMime(const QString &mimeType,
+    #      IDataObject *pDataObj) const
+    return self.uglySide.call(
+        'ritual_ZNK21QWindowsMimeConverter16canConvertToMimeERK7QStringP11I'
+        'DataObject',
+        mimeType, pDataObj,
+    )
+
+  @overload(str, int, QMetaType)
+  @overload(str, NoneType, QMetaType)
+  def convertToMime(
+      self,
+      mimeType: str,
+      pDataObj: Optional[int],
+      preferredType: QMetaType,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString
+    &mimeType, IDataObject *pDataObj, QMetaType preferredType) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#convertToMime
+
+    Parameters
+    ----------
+
+    mimeType : str
+      Passed on as it is: a QString is made of it for the call.
+
+    pDataObj : Optional[int]
+      The address of a 'IDataObject', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    preferredType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QWindowsMimeConverter::convertToMime(const QString &mimeType,
+    #      IDataObject *pDataObj, QMetaType preferredType) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QWindowsMimeConverter13convertToMimeERK7QStringP11IDat'
+        'aObject9QMetaType',
+        mimeType, pDataObj, self._valueOf(preferredType),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,19 +301,6 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
         "'FORMATETC', which has no cute class yet.")
 
   @staticmethod
-  def canConvertToMime(*__, **_) -> Never:
-    """
-    Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString
-    &mimeType, IDataObject *pDataObj) const': names 'IDataObject', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWindowsMimeConverter.canConvertToMime' has no cute function yet. "
-        "Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString "
-        "&mimeType, IDataObject *pDataObj) const': names 'IDataObject', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def convertFromMime(*__, **_) -> Never:
     """
     Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC
@@ -247,19 +312,6 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
         "Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC "
         "&formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const': "
         "names 'FORMATETC', which has no cute class yet.")
-
-  @staticmethod
-  def convertToMime(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString
-    &mimeType, IDataObject *pDataObj, QMetaType preferredType) const': names
-    'IDataObject', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWindowsMimeConverter.convertToMime' has no cute function yet. "
-        "Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString "
-        "&mimeType, IDataObject *pDataObj, QMetaType preferredType) const': "
-        "names 'IDataObject', which has no cute class yet.")
 
   @staticmethod
   def formatsForMime(*__, **_) -> Never:

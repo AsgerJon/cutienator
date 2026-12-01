@@ -132,6 +132,9 @@ class QAnimationGroup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAnimationGroup'
+  #  The signals Qt declares in Qt3DAnimation::QAnimationGroup, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('nameChanged', 'positionChanged', 'durationChanged')
 
   #  Fallback Variables
 

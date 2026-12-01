@@ -46,10 +46,10 @@ class QQuickToolSeparator(QQuickControl):
   -----------
 
   Every function of Qt's QQuickToolSeparator that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'orientation',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'orientation',
   'setOrientation', 'isHorizontal', 'isVertical', 'orientationChanged',
-  'defaultFont', 'accessibleRole'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'defaultFont', 'accessibleRole', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +58,9 @@ class QQuickToolSeparator(QQuickControl):
     Qt's own inner workings.
   - Qt's 'int QQuickToolSeparator::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickToolSeparatorPrivate *QQuickToolSeparator::d_func()': gives
-    'QQuickToolSeparatorPrivate', which has no cute class yet.
   - Qt's 'const QQuickToolSeparatorPrivate *QQuickToolSeparator::d_func()
-    const': gives 'QQuickToolSeparatorPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickToolSeparatorPrivate
+    *QQuickToolSeparator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -138,6 +137,9 @@ class QQuickToolSeparator(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickToolSeparator'
+  #  The signals Qt declares in QQuickToolSeparator, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('orientationChanged',)
 
   #  Fallback Variables
 
@@ -352,3 +354,19 @@ class QQuickToolSeparator(QQuickControl):
     self.uglySide.call(
         'ritual_ZN19QQuickToolSeparator18orientationChangedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickToolSeparatorPrivate *QQuickToolSeparator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktoolseparator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickToolSeparatorPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickToolSeparatorPrivate *QQuickToolSeparator::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickToolSeparator6d_funcEv')

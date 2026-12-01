@@ -170,6 +170,14 @@ class QOpcUaNodeImpl(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaNodeImpl'
+  #  The signals Qt declares in QOpcUaNodeImpl, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'attributesRead', 'attributeWritten', 'browseFinished',
+      'dataChangeOccurred', 'eventOccurred', 'monitoringEnableDisable',
+      'monitoringStatusChanged', 'methodCallFinished',
+      'resolveBrowsePathFinished', 'readHistoryRawFinished',
+  )
 
   #  A C++ QOpcUaNodeImpl Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -90,27 +90,27 @@ QString *ritual_ZNK4QDir13canonicalPathEv(const QDir *self) {
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QDir::filesystemPath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK4QDir14filesystemPathB5cxx11Ev(
-    const QDir *self) {
-  return new std::filesystem::path(self->filesystemPath());
+QString *ritual_ZNK4QDir14filesystemPathB5cxx11Ev(const QDir *self) {
+  return new QString(QtPrivate::fromFilesystemPath(self->filesystemPath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QDir::filesystemAbsolutePath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK4QDir22filesystemAbsolutePathB5cxx11Ev(
-    const QDir *self) {
-  return new std::filesystem::path(self->filesystemAbsolutePath());
+QString *ritual_ZNK4QDir22filesystemAbsolutePathB5cxx11Ev(const QDir *self) {
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemAbsolutePath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QDir::filesystemCanonicalPath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK4QDir23filesystemCanonicalPathB5cxx11Ev(
+QString *ritual_ZNK4QDir23filesystemCanonicalPathB5cxx11Ev(
     const QDir *self) {
-  return new std::filesystem::path(self->filesystemCanonicalPath());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemCanonicalPath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
@@ -329,8 +329,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK4QDir5mkdirERK7QStringSt8optionalI6QFlagsIN11QFileDevice10PermissionEEE(
     const QDir *self,
     const QString *dirName,
-    const std::optional<QFile::Permissions> *p) {
-  return self->mkdir(*dirName, *p);
+    const long long *p) {
+  return self->mkdir(
+      *dirName,
+      p ? std::optional<QFile::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*p))) : std::optional<QFile::Permissions>());
 }
 
 //  bool QDir::rmdir(const QString &dirName) const
@@ -347,8 +349,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK4QDir6mkpathERK7QStringSt8optionalI6QFlagsIN11QFileDevice10PermissionEEE(
     const QDir *self,
     const QString *dirPath,
-    const std::optional<QFile::Permissions> *p) {
-  return self->mkpath(*dirPath, *p);
+    const long long *p) {
+  return self->mkpath(
+      *dirPath,
+      p ? std::optional<QFile::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*p))) : std::optional<QFile::Permissions>());
 }
 
 //  bool QDir::rmpath(const QString &dirPath) const

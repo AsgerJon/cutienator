@@ -139,6 +139,9 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAbstractAnimationClip'
+  #  The signals Qt declares in Qt3DAnimation::QAbstractAnimationClip, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('durationChanged',)
 
   #  What C++ makes a Qt3DAnimation::QAbstractAnimationClip of, unasked,
   #  where a Qt3DAnimation::QAbstractAnimationClip is taken: the one argument

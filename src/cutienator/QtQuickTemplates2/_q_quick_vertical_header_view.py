@@ -144,6 +144,9 @@ class QQuickVerticalHeaderView(QQuickHeaderViewBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVerticalHeaderView'
+  #  The signals Qt declares in QQuickVerticalHeaderView, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('movableRowsChanged',)
 
   #  What C++ makes a QQuickVerticalHeaderView of, unasked, where a
   #  QQuickVerticalHeaderView is taken: the one argument of each constructor

@@ -18,18 +18,25 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QDeadlineTimer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDeadlineTimer = WAIT['QDeadlineTimer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
@@ -47,26 +54,19 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlInstantiationInterrupt that has a ritual and
   that Python can call so far, 1 name in all: 'shouldInterrupt'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QQmlInstantiationInterrupt that Python can read are attributes, 1 in all:
-  'deadline'; see the section 'NAMESPACE'.
+  made from Python, in 4 ways; see '__init__'. The data members of Qt's
+  QQmlInstantiationInterrupt that Python can read are attributes, 3 in all:
+  'mode', 'deadline', 'runWhile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QQmlInstantiationInterrupt::QQmlInstantiationInterrupt(std::atomic<bool>
-    *runWhile, QDeadlineTimer deadline)': names 'std::atomic<bool>', which
-    has no cute class yet.
   - Qt's 'QQmlInstantiationInterrupt::~QQmlInstantiationInterrupt()': the
     destructor: Python removes its C++ QQmlInstantiationInterrupt by it, and
     has no other use for it.
-  - Qt's 'reads the data member Mode QQmlInstantiationInterrupt::mode': gives
-    the enum 'QQmlInstantiationInterrupt::Mode', whose class cannot be named
-    here.
-  - Qt's 'reads the data member std::atomic<bool> *
-    QQmlInstantiationInterrupt::runWhile': gives 'std::atomic<bool>', which
-    has no cute class yet.
+  - Qt's 'writes the data member std::atomic<bool> *
+    QQmlInstantiationInterrupt::runWhile': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -81,6 +81,20 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlInstantiationInterrupt back gives a copy the
     ritual made for Python, in a new cute QQmlInstantiationInterrupt.
   """
+
+  #  The enums Qt writes inside QQmlInstantiationInterrupt, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Mode(CuteNum):
+    """
+    The enum 'QQmlInstantiationInterrupt::Mode' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    NULL = Kee[int](0)
+    Time = Kee[int](1)
+    Flag = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,13 +130,26 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  mode = Field()
   deadline = Field()
+  runWhile = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mode.GET
+  def _getMode(self) -> Mode:
+    """
+    Reads Qt's data member 'QQmlInstantiationInterrupt::Mode
+    QQmlInstantiationInterrupt::mode'.
+    """
+    #  reads the data member Mode QQmlInstantiationInterrupt::mode
+    return QQmlInstantiationInterrupt.Mode(self.uglySide.call(
+        'ritual_get_26QQmlInstantiationInterrupt4mode',
+    ))
 
   @deadline.GET
   def _getDeadline(self) -> QDeadlineTimer:
@@ -140,6 +167,18 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDeadlineTimer
     return QDeadlineTimer._cuteInside(address, self)
 
+  @runWhile.GET
+  def _getRunWhile(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::atomic<bool> *
+    QQmlInstantiationInterrupt::runWhile'.
+    """
+    #  reads the data member std::atomic<bool> *
+    #      QQmlInstantiationInterrupt::runWhile
+    return self.uglySide.call(
+        'ritual_get_26QQmlInstantiationInterrupt8runWhile',
+    )
+
   def shouldInterrupt(self) -> bool:
     """
     Calls Qt's 'bool QQmlInstantiationInterrupt::shouldInterrupt() const'.
@@ -155,6 +194,20 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mode.SET
+  def _setMode(self, value: Mode) -> None:
+    """
+    Writes Qt's data member 'QQmlInstantiationInterrupt::Mode
+    QQmlInstantiationInterrupt::mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlInstantiationInterrupt.Mode):
+      raise TypeException('mode', value, QQmlInstantiationInterrupt.Mode)
+    #  writes the data member Mode QQmlInstantiationInterrupt::mode
+    self.uglySide.call(
+        'ritual_set_26QQmlInstantiationInterrupt4mode', value.value,
+    )
 
   @deadline.SET
   def _setDeadline(self, value: QDeadlineTimer) -> None:
@@ -257,6 +310,41 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     #      QQmlInstantiationInterrupt &other)
     self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.call(
         'ritual_ZN26QQmlInstantiationInterruptC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(int, QDeadlineTimer)
+  @overload(NoneType, QDeadlineTimer)
+  def __init__(
+      self,
+      runWhile: Optional[int],
+      deadline: QDeadlineTimer,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlInstantiationInterrupt::QQmlInstantiationInterrupt(std::atomic<bool>
+    *runWhile, QDeadlineTimer deadline)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlinstantiationinterrupt.html
+
+    Parameters
+    ----------
+
+    runWhile : Optional[int]
+      The address of a 'std::atomic<bool>', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+    """
+    #  QQmlInstantiationInterrupt::QQmlInstantiationInterrupt(std::
+    #      atomic<bool> *runWhile, QDeadlineTimer deadline)
+    self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.call(
+        'ritual_ZN26QQmlInstantiationInterruptC1EPSt6atomicIbE14QDeadlineTi'
+        'mer',
+        runWhile, self._valueOf(deadline),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -337,6 +337,9 @@ class QScroller(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScroller'
+  #  The signals Qt declares in QScroller, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('stateChanged', 'scrollerPropertiesChanged')
 
   #  What C++ makes a QScroller of, unasked, where a QScroller is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call

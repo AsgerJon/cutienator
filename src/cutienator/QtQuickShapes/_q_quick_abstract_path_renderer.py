@@ -55,8 +55,8 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickAbstractPathRenderer that has a ritual and
-  that Python can call so far, 19 names in all: 'beginSync', 'endSync',
-  'flags', 'setPath', 'setStrokeColor', 'setStrokeWidth',
+  that Python can call so far, 20 names in all: 'beginSync', 'endSync',
+  'setAsyncCallback', 'flags', 'setPath', 'setStrokeColor', 'setStrokeWidth',
   'setCosmeticStroke', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
   'setFillColor', 'setFillRule', 'setFillGradient', 'setStrokeGradient',
   'setFillTextureProvider', 'setFillTransform', 'setTriangulationScale',
@@ -68,8 +68,6 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuickAbstractPathRenderer::~QQuickAbstractPathRenderer()': the
     destructor: Python never removes a C++ QQuickAbstractPathRenderer.
-  - Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *)
-    a0, void *a1)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -90,8 +88,8 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuickAbstractPathRenderer.
   - Each name of Qt's QQuickAbstractPathRenderer that has no cute function
-    yet, '__init__', 'setAsyncCallback', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickAbstractPathRenderer, each a class in
@@ -342,6 +340,38 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, object)
+  @overload(NoneType, object)
+  def setAsyncCallback(self, a0: Optional[int], data: object) -> None:
+    """
+    Calls Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void
+    (*)(void *) a0, void *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setAsyncCallback
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *) a0,
+    #      void *a1)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvPvES0_',
+        a0, data[0],
+    )
 
   @overload(int, QQuickPath)
   @overload(int, NoneType)
@@ -923,15 +953,3 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickAbstractPathRenderer::updateNode()
     self.uglySide.call('ritual_ZN26QQuickAbstractPathRenderer10updateNodeEv')
-
-  @staticmethod
-  def setAsyncCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *)
-    a0, void *a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAbstractPathRenderer.setAsyncCallback' has no cute function "
-        "yet. Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void "
-        "(*)(void *) a0, void *a1)': takes a type Python has no way to hand "
-        "over yet.")

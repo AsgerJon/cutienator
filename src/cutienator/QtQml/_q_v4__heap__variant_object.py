@@ -59,8 +59,7 @@ class VariantObject(QV4.Heap.Object):
   ------------------
 
   4 of the 9 functions Qt declares: 2 leans on 'QV4; 1 cannot be called and
-  cannot be called through the meta-object and cannot be copied; 1 the
-  compiler refuses its ritual as it would be written here.
+  cannot be called through the meta-object and cannot be copied; 1 forbidden.
 
   What to expect
   --------------
@@ -74,8 +73,8 @@ class VariantObject(QV4.Heap.Object):
     is as in C++.
   - Python never removes the C++ QV4::Heap::VariantObject.
   - Each name of Qt's QV4::Heap::VariantObject that has no cute function yet,
-    '__init__', 'isScarce', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'isScarce', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,19 +203,6 @@ class VariantObject(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::VariantObject::VariantObject()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.VariantObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::VariantObject::VariantObject()': the compiler refuses "
-        "its ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

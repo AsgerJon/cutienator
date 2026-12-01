@@ -49,8 +49,9 @@ class QWaylandXdgOutputV1(QObject):
   -----------
 
   Every function of Qt's QWaylandXdgOutputV1 that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr', 'manager',
-  'output', 'name', 'setName', 'description', 'setDescription',
+  Python can call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
+  'manager', 'output', 'name', 'setName', 'description', 'setDescription',
   'logicalPosition', 'setLogicalPosition', 'logicalSize', 'setLogicalSize',
   'logicalGeometry', 'managerChanged', 'outputChanged',
   'logicalPositionChanged', 'logicalSizeChanged', 'logicalGeometryChanged',
@@ -66,23 +67,11 @@ class QWaylandXdgOutputV1(QObject):
     Qt's own inner workings.
   - Qt's 'int QWaylandXdgOutputV1::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgOutputV1Private *QWaylandXdgOutputV1::d_func()': gives
-    'QWaylandXdgOutputV1Private', which has no cute class yet.
   - Qt's 'const QWaylandXdgOutputV1Private *QWaylandXdgOutputV1::d_func()
-    const': gives 'QWaylandXdgOutputV1Private', which has no cute class yet.
+    const': takes in Python what 'QWaylandXdgOutputV1Private
+    *QWaylandXdgOutputV1::d_func()' takes.
   - Qt's 'QQmlListProperty<QObject> QWaylandXdgOutputV1::data()': gives a
     type Python has no way to take yet.
-  - Qt's 'void QWaylandXdgOutputV1::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QWaylandXdgOutputV1::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QWaylandXdgOutputV1::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QWaylandXdgOutputV1::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'QWaylandXdgOutputV1::~QWaylandXdgOutputV1()': the destructor:
     Python never removes a C++ QWaylandXdgOutputV1.
 
@@ -106,9 +95,8 @@ class QWaylandXdgOutputV1(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandXdgOutputV1 that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction', 'data',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +146,133 @@ class QWaylandXdgOutputV1(QObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandXdgOutputV1::appendFunction(QQmlListProperty<QObject> *list,
+    QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandXdgOutputV1::appendFunction(QQmlListProperty<QObject>
+    #      *list, QObject *object)
+    Rituals.call(
+        'ritual_ZN19QWaylandXdgOutputV114appendFunctionEP16QQmlListProperty'
+        'I7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandXdgOutputV1::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QWaylandXdgOutputV1::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN19QWaylandXdgOutputV113countFunctionEP16QQmlListPropertyI'
+        '7QObjectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QWaylandXdgOutputV1::atFunction(QQmlListProperty<QObject> *list,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandXdgOutputV1::atFunction(QQmlListProperty<QObject>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN19QWaylandXdgOutputV110atFunctionEP16QQmlListPropertyI7QO'
+        'bjectEx',
+        list, index,
+    )
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandXdgOutputV1::clearFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandXdgOutputV1::clearFunction(QQmlListProperty<QObject>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN19QWaylandXdgOutputV113clearFunctionEP16QQmlListPropertyI'
+        '7QObjectE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +280,13 @@ class QWaylandXdgOutputV1(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandXdgOutputV1'
+  #  The signals Qt declares in QWaylandXdgOutputV1, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'managerChanged', 'outputChanged', 'logicalPositionChanged',
+      'logicalSizeChanged', 'logicalGeometryChanged', 'nameChanged',
+      'descriptionChanged',
+  )
 
   #  A C++ QWaylandXdgOutputV1 Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -538,6 +660,22 @@ class QWaylandXdgOutputV1(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgOutputV1Private *QWaylandXdgOutputV1::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgOutputV1Private *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandXdgOutputV1Private *QWaylandXdgOutputV1::d_func()
+    return self.uglySide.call('ritual_ZN19QWaylandXdgOutputV16d_funcEv')
+
   def managerChanged(self) -> None:
     """
     Calls Qt's 'void QWaylandXdgOutputV1::managerChanged()'.
@@ -615,60 +753,6 @@ class QWaylandXdgOutputV1(QObject):
     self.uglySide.call(
         'ritual_ZN19QWaylandXdgOutputV118descriptionChangedEv',
     )
-
-  @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandXdgOutputV1::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgOutputV1.appendFunction' has no cute function yet. "
-        "Qt's 'void "
-        "QWaylandXdgOutputV1::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QWaylandXdgOutputV1::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgOutputV1.atFunction' has no cute function yet. Qt's "
-        "'QObject "
-        "*QWaylandXdgOutputV1::atFunction(QQmlListProperty<QObject> *list, "
-        "qsizetype index)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandXdgOutputV1::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgOutputV1.clearFunction' has no cute function yet. Qt's "
-        "'void QWaylandXdgOutputV1::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandXdgOutputV1::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgOutputV1.countFunction' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QWaylandXdgOutputV1::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def data(*__, **_) -> Never:

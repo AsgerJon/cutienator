@@ -2,8 +2,12 @@
 //  QtCore/6.12.0/QtCore/private/qparallelanimationgroup_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: completed by hand:
 //  disconnectUncontrolledAnimations and _q_uncontrolledAnimationFinished,
-//  Qt's code taken from its source. Kept as it is when the generator runs
-//  again.
+//  Qt's code taken from its source. Edited by hand on 2026-11-30 (the hand
+//  fix): the rituals the cute class calls that this file lacked are added at
+//  its end, under the heading of that day: written by
+//  dev_tooling.RitualGenerator, with its probe compiled as the summon
+//  compiles the file, which its probe of every part at once refused. Kept as
+//  it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(animation)
@@ -295,4 +299,73 @@ void ritual_ZN30QParallelAnimationGroupPrivate32_q_uncontrolledAnimationFinished
   self->_q_uncontrolledAnimationFinished();
 }
 
+#endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/private/qparallelanimationgroup_p.h>
+#include <QtCore/qanimationgroup.h>
+#include <QtCore/private/qanimationgroup_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/animation/qparallelanimationgroup.cpp, line 37, as local:qparallelanimationgroup.cpp:AnimationTimeHashIt
+typedef QHash<QAbstractAnimation*, int>::Iterator AnimationTimeHashIt;
+
+//  from src/corelib/animation/qparallelanimationgroup.cpp, line 38, as local:qparallelanimationgroup.cpp:AnimationTimeHashConstIt
+typedef QHash<QAbstractAnimation*, int>::ConstIterator AnimationTimeHashConstIt;
+
+//  -----------------------------------------------------------------------
+
+//  QParallelAnimationGroupPrivate::QParallelAnimationGroupPrivate()
+extern "C" Q_DECL_EXPORT
+QParallelAnimationGroupPrivate *ritual_ZN30QParallelAnimationGroupPrivateC1Ev() {
+  return new CuteQParallelAnimationGroupPrivate();
+}
+
+//  reads the data member int QParallelAnimationGroupPrivate::lastLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QParallelAnimationGroupPrivate8lastLoop(
+    QParallelAnimationGroupPrivate *self) {
+  return self->lastLoop;
+}
+
+//  writes the data member int QParallelAnimationGroupPrivate::lastLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QParallelAnimationGroupPrivate8lastLoop(
+    QParallelAnimationGroupPrivate *self,
+    int value) {
+  self->lastLoop = value;
+}
+
+//  reads the data member int QParallelAnimationGroupPrivate::lastCurrentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QParallelAnimationGroupPrivate15lastCurrentTime(
+    QParallelAnimationGroupPrivate *self) {
+  return self->lastCurrentTime;
+}
+
+//  writes the data member int
+//      QParallelAnimationGroupPrivate::lastCurrentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QParallelAnimationGroupPrivate15lastCurrentTime(
+    QParallelAnimationGroupPrivate *self,
+    int value) {
+  self->lastCurrentTime = value;
+}
+
+#endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)

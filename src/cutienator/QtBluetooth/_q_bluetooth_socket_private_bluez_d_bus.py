@@ -13,6 +13,7 @@ QBluetoothSocketPrivateBluezDBus binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -52,25 +53,19 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
   -----------
 
   Every function of Qt's QBluetoothSocketPrivateBluezDBus that has a ritual
-  and that Python can call so far, 7 names in all: 'connectToServiceHelper',
-  'ensureNativeSocket', 'writeData', 'setSocketDescriptor', 'bytesAvailable',
-  'canReadLine', 'bytesToWrite'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QBluetoothSocketPrivateBluezDBus that Python can read are attributes,
-  6 in all: 'profileManager', 'profileContext', 'remoteDevicePath',
-  'profileUuid', 'profilePath', 'localSocket'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'qint64 QBluetoothSocketPrivateBluezDBus::readData(char *data,
-    qint64 maxSize)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
+  and that Python can call so far, 10 names in all: 'connectToServiceHelper',
+  'ensureNativeSocket', 'localPort', 'peerPort', 'writeData', 'readData',
+  'setSocketDescriptor', 'bytesAvailable', 'canReadLine', 'bytesToWrite'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's
+  QBluetoothSocketPrivateBluezDBus that Python can read are attributes, 6 in
+  all: 'profileManager', 'profileContext', 'remoteDevicePath', 'profileUuid',
+  'profilePath', 'localSocket'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  24 of the 32 functions Qt declares: 11 Qt's library has no name for it, and
+  22 of the 32 functions Qt declares: 9 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 9 leans on
   'QBluetoothSocketPrivateBluezDBus; 2 not a gap; 1 leans on 'vtable for
   QBluetoothSocketPrivateBluezDBus', which Qt's source does not mark for use
@@ -213,6 +208,30 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
     )
     from ..QtNetwork import QLocalSocket
     return QLocalSocket._cuteAt(address)
+
+  def localPort(self) -> int:
+    """
+    Calls Qt's 'quint16 QBluetoothSocketPrivateBluezDBus::localPort() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluezdbus.html#localPort
+    """
+    #  quint16 QBluetoothSocketPrivateBluezDBus::localPort() const
+    return self.uglySide.call(
+        'ritual_ZNK32QBluetoothSocketPrivateBluezDBus9localPortEv',
+    )
+
+  def peerPort(self) -> int:
+    """
+    Calls Qt's 'quint16 QBluetoothSocketPrivateBluezDBus::peerPort() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluezdbus.html#peerPort
+    """
+    #  quint16 QBluetoothSocketPrivateBluezDBus::peerPort() const
+    return self.uglySide.call(
+        'ritual_ZNK32QBluetoothSocketPrivateBluezDBus8peerPortEv',
+    )
 
   def bytesAvailable(self) -> int:
     """
@@ -549,6 +568,36 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
         data, len(data),
     )
 
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QBluetoothSocketPrivateBluezDBus::readData(char *data,
+    qint64 maxSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluezdbus.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QBluetoothSocketPrivateBluezDBus::readData(char *data, qint64
+    #      maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN32QBluetoothSocketPrivateBluezDBus8readDataEPcx',
+        data[0], maxSize,
+    )
+
   @staticmethod
   def clearSocket(*__, **_) -> Never:
     """
@@ -587,16 +636,15 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
     """
     Qt's 'void QBluetoothSocketPrivateBluezDBus::remoteConnected(const
     QDBusUnixFileDescriptor &fd)': leans on
-    'QBluetoothSocketPrivateBluezDBus::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QBluetoothSocketPrivateBluezDBus::clearSocket()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QBluetoothSocketPrivateBluezDBus.remoteConnected' has no cute "
         "function yet. Qt's 'void "
         "QBluetoothSocketPrivateBluezDBus::remoteConnected(const "
         "QDBusUnixFileDescriptor &fd)': leans on "
-        "'QBluetoothSocketPrivateBluezDBus::staticMetaObject', which Qt's "
+        "'QBluetoothSocketPrivateBluezDBus::clearSocket()', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
 

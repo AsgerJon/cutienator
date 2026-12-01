@@ -23,7 +23,7 @@ from ..QtCore import QObject
 from . import QPixmapFilter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QRectF
   from ..QtGui import QPainter, QPixmap
@@ -53,9 +53,9 @@ class QPixmapConvolutionFilter(QPixmapFilter):
   -----------
 
   Every function of Qt's QPixmapConvolutionFilter that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'setConvolutionKernel', 'boundingRectFor', 'draw', 'rows', 'columns'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  'setConvolutionKernel', 'boundingRectFor', 'draw', 'convolutionKernel',
+  'rows', 'columns'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,16 +64,12 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     of Qt's own inner workings.
   - Qt's 'int QPixmapConvolutionFilter::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPixmapConvolutionFilterPrivate
-    *QPixmapConvolutionFilter::d_func()': gives
-    'QPixmapConvolutionFilterPrivate', which has no cute class yet.
   - Qt's 'const QPixmapConvolutionFilterPrivate
-    *QPixmapConvolutionFilter::d_func() const': gives
-    'QPixmapConvolutionFilterPrivate', which has no cute class yet.
+    *QPixmapConvolutionFilter::d_func() const': takes in Python what
+    'QPixmapConvolutionFilterPrivate *QPixmapConvolutionFilter::d_func()'
+    takes.
   - Qt's 'QPixmapConvolutionFilter::~QPixmapConvolutionFilter()': the
     destructor: Python never removes a C++ QPixmapConvolutionFilter.
-  - Qt's 'const qreal *QPixmapConvolutionFilter::convolutionKernel() const':
-    gives 'double', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -94,9 +90,6 @@ class QPixmapConvolutionFilter(QPixmapFilter):
   - Qt tells when it has removed the C++ QPixmapConvolutionFilter. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPixmapConvolutionFilter that has no cute function yet,
-    'convolutionKernel', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +227,26 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
+  def convolutionKernel(self) -> Optional[int]:
+    """
+    Calls Qt's 'const qreal *QPixmapConvolutionFilter::convolutionKernel()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapconvolutionfilter.html#convolutionKernel
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const qreal *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const qreal *QPixmapConvolutionFilter::convolutionKernel() const
+    return self.uglySide.call(
+        'ritual_ZNK24QPixmapConvolutionFilter17convolutionKernelEv',
+    )
+
   def rows(self) -> int:
     """
     Calls Qt's 'int QPixmapConvolutionFilter::rows() const'.
@@ -259,10 +272,10 @@ class QPixmapConvolutionFilter(QPixmapFilter):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(list, int, int)
+  @overload(object, int, int)
   def setConvolutionKernel(
       self,
-      matrix: list,
+      matrix: object,
       rows: int,
       columns: int,
   ) -> None:
@@ -276,9 +289,12 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     Parameters
     ----------
 
-    matrix : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    matrix : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     rows : int
       Passed on as it is.
@@ -288,10 +304,10 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     """
     #  void QPixmapConvolutionFilter::setConvolutionKernel(const qreal
     #      *matrix, int rows, int columns)
-    matrix = (ctypes.c_double * len(matrix))(*matrix)
+    matrix = self._memoryOf(matrix, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZN24QPixmapConvolutionFilter20setConvolutionKernelEPKdii',
-        ctypes.addressof(matrix), rows, columns,
+        matrix[0], rows, columns,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,6 +367,24 @@ class QPixmapConvolutionFilter(QPixmapFilter):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPixmapConvolutionFilterPrivate
+    *QPixmapConvolutionFilter::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapconvolutionfilter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPixmapConvolutionFilterPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPixmapConvolutionFilterPrivate *QPixmapConvolutionFilter::d_func()
+    return self.uglySide.call('ritual_ZN24QPixmapConvolutionFilter6d_funcEv')
+
   @overload(QPainter, QPointF, QPixmap)
   @overload(NoneType, QPointF, QPixmap)
   @overload(QPainter, QPointF, QPixmap, QRectF)
@@ -404,15 +438,3 @@ class QPixmapConvolutionFilter(QPixmapFilter):
         self._addressOf(painter), self._valueOf(dest, 'QPointF'),
         self._valueOf(src), self._valueOf(srcRect),
     )
-
-  @staticmethod
-  def convolutionKernel(*__, **_) -> Never:
-    """
-    Qt's 'const qreal *QPixmapConvolutionFilter::convolutionKernel() const':
-    gives 'double', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPixmapConvolutionFilter.convolutionKernel' has no cute function "
-        "yet. Qt's 'const qreal "
-        "*QPixmapConvolutionFilter::convolutionKernel() const': gives "
-        "'double', which has no cute class yet.")

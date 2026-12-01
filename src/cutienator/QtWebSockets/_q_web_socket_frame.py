@@ -17,14 +17,15 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QWebSocketProtocol
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice
 else:
@@ -51,32 +52,21 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebSocketFrame that has a ritual and that Python
-  can call so far, 23 names in all: 'tr', 'setMaxAllowedFrameSize',
+  can call so far, 27 names in all: 'tr', 'setMaxAllowedFrameSize',
   'maxAllowedFrameSize', 'maxFrameSize', 'closeCode', 'closeReason',
   'isFinalFrame', 'isControlFrame', 'isDataFrame', 'isContinuationFrame',
   'hasMask', 'mask', 'rsv1', 'rsv2', 'rsv3', 'opCode', 'payload', 'clear',
-  'isValid', 'isDone', 'readFrame', 'setError', 'checkValidity'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWebSocketFrame that Python can read are attributes, 12 in all:
-  'm_closeReason', 'm_payload', 'm_length', 'm_mask', 'm_closeCode',
-  'm_opCode', 'm_isFinalFrame', 'm_rsv1', 'm_rsv2', 'm_rsv3', 'm_isValid',
-  'm_maxAllowedFrameSize'; see the section 'NAMESPACE'.
+  'isValid', 'isDone', 'readFrame', 'readFrameHeader',
+  'readFramePayloadLength', 'readFrameMask', 'readFramePayload', 'setError',
+  'checkValidity'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QWebSocketFrame that Python can read are attributes,
+  12 in all: 'm_closeReason', 'm_payload', 'm_length', 'm_mask',
+  'm_closeCode', 'm_opCode', 'm_isFinalFrame', 'm_rsv1', 'm_rsv2', 'm_rsv3',
+  'm_isValid', 'm_maxAllowedFrameSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ProcessingState QWebSocketFrame::readFrameHeader(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-  - Qt's 'ProcessingState QWebSocketFrame::readFramePayloadLength(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-  - Qt's 'ProcessingState QWebSocketFrame::readFrameMask(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-  - Qt's 'ProcessingState QWebSocketFrame::readFramePayload(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
   - Qt's 'QWebSocketFrame::~QWebSocketFrame()': the destructor: Python
     removes its C++ QWebSocketFrame by it, and has no other use for it.
 
@@ -92,11 +82,23 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebSocketFrame back gives a copy the ritual made for
     Python, in a new cute QWebSocketFrame.
-  - Each name of Qt's QWebSocketFrame that has no cute function yet,
-    'readFrameHeader', 'readFrameMask', 'readFramePayload',
-    'readFramePayloadLength', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QWebSocketFrame, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class ProcessingState(CuteNum):
+    """
+    The enum 'QWebSocketFrame::ProcessingState' of Qt, with the 6 names Qt
+    gives in it.
+    """
+
+    PS_READ_HEADER = Kee[int](0)
+    PS_READ_PAYLOAD_LENGTH = Kee[int](1)
+    PS_READ_MASK = Kee[int](2)
+    PS_READ_PAYLOAD = Kee[int](3)
+    PS_DISPATCH_RESULT = Kee[int](4)
+    PS_WAIT_FOR_MORE_DATA = Kee[int](5)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -809,6 +811,140 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
         self._addressOf(pIoDevice),
     )
 
+  @overload(QIODevice)
+  @overload(NoneType)
+  def readFrameHeader(
+      self,
+      pIoDevice: Optional[QIODevice],
+  ) -> ProcessingState:
+    """
+    Calls Qt's 'ProcessingState QWebSocketFrame::readFrameHeader(QIODevice
+    *pIoDevice)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketframe.html#readFrameHeader
+
+    Parameters
+    ----------
+
+    pIoDevice : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    ProcessingState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ProcessingState(number)'
+      gives.
+    """
+    #  ProcessingState QWebSocketFrame::readFrameHeader(QIODevice *pIoDevice)
+    return QWebSocketFrame.ProcessingState(self.uglySide.call(
+        'ritual_ZN15QWebSocketFrame15readFrameHeaderEP9QIODevice',
+        self._addressOf(pIoDevice),
+    ))
+
+  @overload(QIODevice)
+  @overload(NoneType)
+  def readFramePayloadLength(
+      self,
+      pIoDevice: Optional[QIODevice],
+  ) -> ProcessingState:
+    """
+    Calls Qt's 'ProcessingState
+    QWebSocketFrame::readFramePayloadLength(QIODevice *pIoDevice)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketframe.html#readFramePayloadLength
+
+    Parameters
+    ----------
+
+    pIoDevice : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    ProcessingState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ProcessingState(number)'
+      gives.
+    """
+    #  ProcessingState QWebSocketFrame::readFramePayloadLength(QIODevice
+    #      *pIoDevice)
+    return QWebSocketFrame.ProcessingState(self.uglySide.call(
+        'ritual_ZN15QWebSocketFrame22readFramePayloadLengthEP9QIODevice',
+        self._addressOf(pIoDevice),
+    ))
+
+  @overload(QIODevice)
+  @overload(NoneType)
+  def readFrameMask(self, pIoDevice: Optional[QIODevice]) -> ProcessingState:
+    """
+    Calls Qt's 'ProcessingState QWebSocketFrame::readFrameMask(QIODevice
+    *pIoDevice)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebsocketframe.html#readFrameMask
+
+    Parameters
+    ----------
+
+    pIoDevice : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    ProcessingState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ProcessingState(number)'
+      gives.
+    """
+    #  ProcessingState QWebSocketFrame::readFrameMask(QIODevice *pIoDevice)
+    return QWebSocketFrame.ProcessingState(self.uglySide.call(
+        'ritual_ZN15QWebSocketFrame13readFrameMaskEP9QIODevice',
+        self._addressOf(pIoDevice),
+    ))
+
+  @overload(QIODevice)
+  @overload(NoneType)
+  def readFramePayload(
+      self,
+      pIoDevice: Optional[QIODevice],
+  ) -> ProcessingState:
+    """
+    Calls Qt's 'ProcessingState QWebSocketFrame::readFramePayload(QIODevice
+    *pIoDevice)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketframe.html#readFramePayload
+
+    Parameters
+    ----------
+
+    pIoDevice : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    ProcessingState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ProcessingState(number)'
+      gives.
+    """
+    #  ProcessingState QWebSocketFrame::readFramePayload(QIODevice
+    #      *pIoDevice)
+    return QWebSocketFrame.ProcessingState(self.uglySide.call(
+        'ritual_ZN15QWebSocketFrame16readFramePayloadEP9QIODevice',
+        self._addressOf(pIoDevice),
+    ))
+
   def checkValidity(self) -> bool:
     """
     Calls Qt's 'bool QWebSocketFrame::checkValidity()'.
@@ -817,56 +953,3 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     """
     #  bool QWebSocketFrame::checkValidity()
     return self.uglySide.call('ritual_ZN15QWebSocketFrame13checkValidityEv')
-
-  @staticmethod
-  def readFrameHeader(*__, **_) -> Never:
-    """
-    Qt's 'ProcessingState QWebSocketFrame::readFrameHeader(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QWebSocketFrame.readFrameHeader' has no cute function yet. Qt's "
-        "'ProcessingState QWebSocketFrame::readFrameHeader(QIODevice "
-        "*pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', "
-        "whose class cannot be named here.")
-
-  @staticmethod
-  def readFrameMask(*__, **_) -> Never:
-    """
-    Qt's 'ProcessingState QWebSocketFrame::readFrameMask(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QWebSocketFrame.readFrameMask' has no cute function yet. Qt's "
-        "'ProcessingState QWebSocketFrame::readFrameMask(QIODevice "
-        "*pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', "
-        "whose class cannot be named here.")
-
-  @staticmethod
-  def readFramePayload(*__, **_) -> Never:
-    """
-    Qt's 'ProcessingState QWebSocketFrame::readFramePayload(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QWebSocketFrame.readFramePayload' has no cute function yet. Qt's "
-        "'ProcessingState QWebSocketFrame::readFramePayload(QIODevice "
-        "*pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', "
-        "whose class cannot be named here.")
-
-  @staticmethod
-  def readFramePayloadLength(*__, **_) -> Never:
-    """
-    Qt's 'ProcessingState QWebSocketFrame::readFramePayloadLength(QIODevice
-    *pIoDevice)': gives the enum 'QWebSocketFrame::ProcessingState', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QWebSocketFrame.readFramePayloadLength' has no cute function yet. "
-        "Qt's 'ProcessingState "
-        "QWebSocketFrame::readFramePayloadLength(QIODevice *pIoDevice)': "
-        "gives the enum 'QWebSocketFrame::ProcessingState', whose class "
-        "cannot be named here.")

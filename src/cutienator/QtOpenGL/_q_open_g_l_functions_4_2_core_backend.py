@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_4_2_CoreBackend(QOpenGLVersionFunctionsBackend):
@@ -92,7 +93,15 @@ class QOpenGLFunctions_4_2_CoreBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_4_2_CoreBackend::Functions yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QOpenGLFunctions_4_2_CoreBackend::Functions that Python can read are
+    attributes, 12 in all: 'TexStorage3D', 'TexStorage2D', 'TexStorage1D',
+    'MemoryBarrier', 'BindImageTexture', 'GetActiveAtomicCounterBufferiv',
+    'GetInternalformativ', 'DrawTransformFeedbackStreamInstanced',
+    'DrawTransformFeedbackInstanced',
+    'DrawElementsInstancedBaseVertexBaseInstance',
+    'DrawElementsInstancedBaseInstance', 'DrawArraysInstancedBaseInstance';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,52 +110,52 @@ class QOpenGLFunctions_4_2_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_4_2_CoreBackend::Functions by it, and has no other use
       for it.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
       GLsizei, GLsizei)
-      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage3D': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
-      GLsizei) QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage2D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei)
-      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage1D': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLbitfield)
-      QOpenGLFunctions_4_2_CoreBackend::Functions::MemoryBarrier': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLuint, GLint, GLboolean,
+      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage3D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+      GLsizei) QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage2D': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage1D': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLbitfield)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::MemoryBarrier': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLuint, GLint, GLboolean,
       GLint, GLenum, GLenum)
-      QOpenGLFunctions_4_2_CoreBackend::Functions::BindImageTexture': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLuint, GLenum, GLint *)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::BindImageTexture': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLuint, GLenum, GLint *)
       QOpenGLFunctions_4_2_CoreBackend::Functions::
-      GetActiveAtomicCounterBufferiv': gives a type Python has no way to take
-      yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLsizei,
+      GetActiveAtomicCounterBufferiv': a data member of a type Python has no
+      way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLenum, GLenum, GLsizei,
       GLint *)
-      QOpenGLFunctions_4_2_CoreBackend::Functions::GetInternalformativ':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLuint, GLuint, GLsizei)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::GetInternalformativ': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLuint, GLuint, GLsizei)
       QOpenGLFunctions_4_2_CoreBackend::Functions::
-      DrawTransformFeedbackStreamInstanced': gives a type Python has no way
-      to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLuint, GLsizei)
+      DrawTransformFeedbackStreamInstanced': a data member of a type Python
+      has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLuint, GLsizei)
       QOpenGLFunctions_4_2_CoreBackend::Functions::
-      DrawTransformFeedbackInstanced': gives a type Python has no way to take
-      yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, const
+      DrawTransformFeedbackInstanced': a data member of a type Python has no
+      way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, const
       void *, GLsizei, GLint, GLuint)
       QOpenGLFunctions_4_2_CoreBackend::Functions::
-      DrawElementsInstancedBaseVertexBaseInstance': gives a type Python has
-      no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, const
+      DrawElementsInstancedBaseVertexBaseInstance': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizei, GLenum, const
       void *, GLsizei, GLuint) QOpenGLFunctions_4_2_CoreBackend::Functions::
-      DrawElementsInstancedBaseInstance': gives a type Python has no way to
-      take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLsizei, GLsizei,
+      DrawElementsInstancedBaseInstance': a data member of a type Python has
+      no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLsizei, GLsizei,
       GLuint) QOpenGLFunctions_4_2_CoreBackend::Functions::
-      DrawArraysInstancedBaseInstance': gives a type Python has no way to
-      take yet.
+      DrawArraysInstancedBaseInstance': a data member of a type Python has no
+      way to hand over yet.
 
     What to expect
     --------------
@@ -187,12 +196,205 @@ class QOpenGLFunctions_4_2_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLFunctions_4_2_CoreBackend::Functions,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    TexStorage3D = Field()
+    TexStorage2D = Field()
+    TexStorage1D = Field()
+    MemoryBarrier = Field()
+    BindImageTexture = Field()
+    GetActiveAtomicCounterBufferiv = Field()
+    GetInternalformativ = Field()
+    DrawTransformFeedbackStreamInstanced = Field()
+    DrawTransformFeedbackInstanced = Field()
+    DrawElementsInstancedBaseVertexBaseInstance = Field()
+    DrawElementsInstancedBaseInstance = Field()
+    DrawArraysInstancedBaseInstance = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @TexStorage3D.GET
+    def _getTexStorage3D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, GLsizei,
+      GLsizei, GLsizei)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage3D'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+      #      GLsizei, GLsizei)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage3D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions12TexStor'
+          'age3D',
+      )
+
+    @TexStorage2D.GET
+    def _getTexStorage2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, GLsizei,
+      GLsizei) QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+      #      GLsizei)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage2D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions12TexStor'
+          'age2D',
+      )
+
+    @TexStorage1D.GET
+    def _getTexStorage1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, GLsizei)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::TexStorage1D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions12TexStor'
+          'age1D',
+      )
+
+    @MemoryBarrier.GET
+    def _getMemoryBarrier(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLbitfield)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::MemoryBarrier'.
+      """
+      #  reads the data member void (*)(GLbitfield)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::MemoryBarrier
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions13MemoryB'
+          'arrier',
+      )
+
+    @BindImageTexture.GET
+    def _getBindImageTexture(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLuint, GLint, GLboolean,
+      GLint, GLenum, GLenum)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::BindImageTexture'.
+      """
+      #  reads the data member void (*)(GLuint, GLuint, GLint, GLboolean,
+      #      GLint, GLenum, GLenum)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::BindImageTexture
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions16BindIma'
+          'geTexture',
+      )
+
+    @GetActiveAtomicCounterBufferiv.GET
+    def _getGetActiveAtomicCounterBufferiv(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLuint, GLenum, GLint *)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::GetActiveAtomicCounterBufferiv'.
+      """
+      #  reads the data member void (*)(GLuint, GLuint, GLenum, GLint *)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::
+      #      GetActiveAtomicCounterBufferiv
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions30GetActi'
+          'veAtomicCounterBufferiv',
+      )
+
+    @GetInternalformativ.GET
+    def _getGetInternalformativ(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLenum, GLenum, GLsizei, GLint
+      *) QOpenGLFunctions_4_2_CoreBackend::Functions::GetInternalformativ'.
+      """
+      #  reads the data member void (*)(GLenum, GLenum, GLenum, GLsizei,
+      #      GLint *)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::GetInternalformativ
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions19GetInte'
+          'rnalformativ',
+      )
+
+    @DrawTransformFeedbackStreamInstanced.GET
+    def _getDrawTransformFeedbackStreamInstanced(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLuint, GLuint, GLsizei)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::DrawTransformFeedbackStreamInstanced'.
+      """
+      #  reads the data member void (*)(GLenum, GLuint, GLuint, GLsizei)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::
+      #      DrawTransformFeedbackStreamInstanced
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions36DrawTra'
+          'nsformFeedbackStreamInstanced',
+      )
+
+    @DrawTransformFeedbackInstanced.GET
+    def _getDrawTransformFeedbackInstanced(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLuint, GLsizei)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::DrawTransformFeedbackInstanced'.
+      """
+      #  reads the data member void (*)(GLenum, GLuint, GLsizei)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::
+      #      DrawTransformFeedbackInstanced
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions30DrawTra'
+          'nsformFeedbackInstanced',
+      )
+
+    @DrawElementsInstancedBaseVertexBaseInstance.GET
+    def _getDrawElementsInstancedBaseVertexBaseInstance(
+        self,
+    ) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, const void *,
+      GLsizei, GLint, GLuint)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::DrawElementsInstancedBaseVertexBaseInstance'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, const void
+      #      *, GLsizei, GLint, GLuint)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::
+      #      DrawElementsInstancedBaseVertexBaseInstance
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions43DrawEle'
+          'mentsInstancedBaseVertexBaseInstance',
+      )
+
+    @DrawElementsInstancedBaseInstance.GET
+    def _getDrawElementsInstancedBaseInstance(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizei, GLenum, const void *,
+      GLsizei, GLuint)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::DrawElementsInstancedBaseInstance'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizei, GLenum, const void
+      #      *, GLsizei, GLuint)
+      #      QOpenGLFunctions_4_2_CoreBackend::Functions::
+      #      DrawElementsInstancedBaseInstance
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions33DrawEle'
+          'mentsInstancedBaseInstance',
+      )
+
+    @DrawArraysInstancedBaseInstance.GET
+    def _getDrawArraysInstancedBaseInstance(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLsizei, GLsizei,
+      GLuint)
+      QOpenGLFunctions_4_2_CoreBackend::Functions::DrawArraysInstancedBaseInstance'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLsizei, GLsizei,
+      #      GLuint) QOpenGLFunctions_4_2_CoreBackend::Functions::
+      #      DrawArraysInstancedBaseInstance
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_2_CoreBackend9Functions31DrawArr'
+          'aysInstancedBaseInstance',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

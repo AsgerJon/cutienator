@@ -186,6 +186,15 @@ class QQuickDialog(QQuickPopup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDialog'
+  #  The signals Qt declares in QQuickDialog, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'accepted', 'rejected', 'titleChanged', 'headerChanged',
+      'footerChanged', 'standardButtonsChanged', 'applied', 'reset',
+      'discarded', 'helpRequested', 'resultChanged',
+      'implicitHeaderWidthChanged', 'implicitHeaderHeightChanged',
+      'implicitFooterWidthChanged', 'implicitFooterHeightChanged',
+  )
 
   #  A C++ QQuickDialog Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

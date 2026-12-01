@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtWidgets import QSizePolicy, QWidget
@@ -59,9 +60,9 @@ class Spacer(QWidget):
   'orientation', 'setOrientation', 'setInteractiveMode', 'event',
   'paintEvent', 'resizeEvent', 'updateMask', 'isInLayout', 'updateToolTip'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's Spacer that Python can read are attributes, 5 in all: 'm_SizeOffset',
-  'm_formWindow', 'm_orientation', 'm_interactive', 'm_sizeHint'; see the
-  section 'NAMESPACE'.
+  Qt's Spacer that Python can read are attributes, 6 in all: 'm_SizeOffset',
+  'm_formWindow', 'm_orientation', 'm_interactive', 'm_layoutState',
+  'm_sizeHint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +71,6 @@ class Spacer(QWidget):
     workings.
   - Qt's 'int Spacer::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'reads the data member LayoutState Spacer::m_layoutState': gives the
-    enum 'Spacer::LayoutState', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -92,6 +91,18 @@ class Spacer(QWidget):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside Spacer, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class LayoutState(CuteNum):
+    """
+    The enum 'Spacer::LayoutState' of Qt, with the 3 names Qt gives in it.
+    """
+
+    InLayout = Kee[int](0)
+    OutsideLayout = Kee[int](1)
+    UnknownLayoutState = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +178,7 @@ class Spacer(QWidget):
   m_formWindow = Field()
   m_orientation = Field()
   m_interactive = Field()
+  m_layoutState = Field()
   m_sizeHint = Field()
 
   #  Virtual Variables
@@ -214,6 +226,16 @@ class Spacer(QWidget):
     """
     #  reads the data member bool Spacer::m_interactive
     return self.uglySide.call('ritual_get_6Spacer13m_interactive')
+
+  @m_layoutState.GET
+  def _getM_layoutState(self) -> LayoutState:
+    """
+    Reads Qt's data member 'Spacer::LayoutState Spacer::m_layoutState'.
+    """
+    #  reads the data member LayoutState Spacer::m_layoutState
+    return Spacer.LayoutState(self.uglySide.call(
+        'ritual_get_6Spacer13m_layoutState',
+    ))
 
   @m_sizeHint.GET
   def _getM_sizeHint(self) -> QSize:
@@ -386,6 +408,17 @@ class Spacer(QWidget):
       raise TypeException('m_interactive', value, bool)
     #  writes the data member bool Spacer::m_interactive
     self.uglySide.call('ritual_set_6Spacer13m_interactive', value)
+
+  @m_layoutState.SET
+  def _setM_layoutState(self, value: LayoutState) -> None:
+    """
+    Writes Qt's data member 'Spacer::LayoutState Spacer::m_layoutState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Spacer.LayoutState):
+      raise TypeException('m_layoutState', value, Spacer.LayoutState)
+    #  writes the data member LayoutState Spacer::m_layoutState
+    self.uglySide.call('ritual_set_6Spacer13m_layoutState', value.value)
 
   @m_sizeHint.SET
   def _setM_sizeHint(self, value: QSize) -> None:

@@ -24,24 +24,27 @@ from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQml import QV4
 from ..QtQuick import QQuickItemViewTransitionChangeListener
-from . import QQuickControlPrivate
+from . import QQuickControlPrivate, QQuickStackView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtQml import QQmlEngine
+  from ..QtQml import QQmlEngine, QQmlV4Function
   from ..QtQuick import QQuickItem, QQuickItemViewTransitionableItem
-  from . import QQuickStackElement, QQuickStackView, QQuickStackViewArg
+  from ..QtQuick import QQuickTransition
+  from . import QQuickStackElement, QQuickStackTransition, QQuickStackViewArg
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlEngine = WAIT['QQmlEngine']
+  QQmlV4Function = WAIT['QQmlV4Function']
   QQuickItem = WAIT['QQuickItem']
   QQuickItemViewTransitionableItem = WAIT['QQuickItemViewTransitionableItem']
   QQuickStackElement = WAIT['QQuickStackElement']
-  QQuickStackView = WAIT['QQuickStackView']
+  QQuickStackTransition = WAIT['QQuickStackTransition']
   QQuickStackViewArg = WAIT['QQuickStackViewArg']
+  QQuickTransition = WAIT['QQuickTransition']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -65,11 +68,12 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   -----------
 
   Every function of Qt's QQuickStackViewPrivate that has a ritual and that
-  Python can call so far, 12 names in all: 'q_func', 'get', 'warn',
+  Python can call so far, 18 names in all: 'q_func', 'get', 'warn',
   'warnOfInterruption', 'setCurrentItem', 'parseElements', 'findElement',
-  'popElements', 'ensureTransitioner', 'viewItemTransitionFinished',
-  'setBusy', 'depthChange'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
+  'pushElements', 'pushElement', 'popElements', 'replaceElements',
+  'popToItem', 'ensureTransitioner', 'startTransition', 'completeTransition',
+  'viewItemTransitionFinished', 'setBusy', 'depthChange'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
   QQuickStackViewPrivate that Python can read are attributes, 7 in all:
   'busy', 'modifyingElements', 'operation', 'initialItem', 'currentItem',
   'removed', 'transitioner'; see the section 'NAMESPACE'.
@@ -80,13 +84,10 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   - Qt's 'const QQuickStackView *QQuickStackViewPrivate::q_func() const':
     takes in Python what 'QQuickStackView *QQuickStackViewPrivate::q_func()'
     takes.
-
-  What has no ritual
-  ------------------
-
-  9 of the 23 functions Qt declares: 7 leans on 'QQuickStackElement; 2 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file.
+  - Qt's 'QQuickStackElement *QQuickStackViewPrivate::createElement(const
+    QV4::Value &value, const QQmlRefPointer<QQmlContextData> &context,
+    QString *error)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -100,10 +101,8 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     is as in C++.
   - Python never removes the C++ QQuickStackViewPrivate.
   - Each name of Qt's QQuickStackViewPrivate that has no cute function yet,
-    '__init__', 'completeTransition', 'createElement', 'popToItem',
-    'pushElement', 'pushElements', 'replaceElements', 'startTransition',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'createElement', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickStackViewPrivate, each a class in here
@@ -520,20 +519,20 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQuickStackViewPrivate::QQuickStackViewPrivate()': leans on
-    'QQuickStackElement::setStatus(QQuickStackView::Status)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    Notes what was given, for Qt's
+    'QQuickStackViewPrivate::QQuickStackViewPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#QQuickStackViewPrivate
     """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.__init__' has no cute function yet. Qt's "
-        "'QQuickStackViewPrivate::QQuickStackViewPrivate()': leans on "
-        "'QQuickStackElement::setStatus(QQuickStackView::Status)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+    #  QQuickStackViewPrivate::QQuickStackViewPrivate()
+    self._noteCreation(QQuickStackViewPrivate, lambda: Rituals.call(
+        'ritual_ZN22QQuickStackViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,7 +571,6 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     address = self.uglySide.call(
         'ritual_ZN22QQuickStackViewPrivate6q_funcEv',
     )
-    from . import QQuickStackView
     return QQuickStackView._cuteAt(address)
 
   @overload(str)
@@ -659,6 +657,124 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     from . import QQuickStackElement
     return QList[QQuickStackElement]._cuteOwning(address)
 
+  @overload(int, QQmlV4Function, int)
+  @overload(int, QQmlV4Function, NoneType)
+  @overload(int, NoneType, int)
+  @overload(int, NoneType, NoneType)
+  def parseElements(
+      self,
+      from_: int,
+      args: Optional[QQmlV4Function],
+      errors: Optional[int],
+  ) -> QList[QQuickStackElement]:
+    """
+    Calls Qt's 'QList<QQuickStackElement *>
+    QQuickStackViewPrivate::parseElements(int from, QQmlV4FunctionPtr args,
+    QStringList *errors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#parseElements
+
+    Parameters
+    ----------
+
+    from_ : int
+      Passed on as it is.
+
+    args : Optional[QQmlV4Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errors : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QList[QQuickStackElement]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQuickStackElement *> QQuickStackViewPrivate::parseElements(int
+    #      from, QQmlV4FunctionPtr args, QStringList *errors)
+    address = self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate13parseElementsEiP14QQmlV4Functio'
+        'nP5QListI7QStringE',
+        from_, self._addressOf(args), errors,
+    )
+    from . import QQuickStackElement
+    return QList[QQuickStackElement]._cuteOwning(address)
+
+  @overload(WAIT['QV4.ExecutionEngine'], QList[QQuickStackElement])
+  @overload(NoneType, QList[QQuickStackElement])
+  def pushElements(
+      self,
+      v4: Optional[QV4.ExecutionEngine],
+      elements: QList[QQuickStackElement],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickStackViewPrivate::pushElements(QV4::ExecutionEngine *v4, const
+    QList<QQuickStackElement *> &elements)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#pushElements
+
+    Parameters
+    ----------
+
+    v4 : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    elements : QList[QQuickStackElement]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  bool QQuickStackViewPrivate::pushElements(QV4::ExecutionEngine *v4,
+    #      const QList<QQuickStackElement *> &elements)
+    return self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate12pushElementsEPN3QV415ExecutionE'
+        'ngineERK5QListIP18QQuickStackElementE',
+        self._addressOf(v4), self._valueOf(elements),
+    )
+
+  @overload(WAIT['QV4.ExecutionEngine'], QQuickStackElement)
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType)
+  @overload(NoneType, QQuickStackElement)
+  @overload(NoneType, NoneType)
+  def pushElement(
+      self,
+      v4: Optional[QV4.ExecutionEngine],
+      element: Optional[QQuickStackElement],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQuickStackViewPrivate::pushElement(QV4::ExecutionEngine
+    *v4, QQuickStackElement *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#pushElement
+
+    Parameters
+    ----------
+
+    v4 : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickStackViewPrivate::pushElement(QV4::ExecutionEngine *v4,
+    #      QQuickStackElement *element)
+    return self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate11pushElementEPN3QV415ExecutionEn'
+        'gineEP18QQuickStackElement',
+        self._addressOf(v4), self._addressOf(element),
+    )
+
   @overload(WAIT['QV4.ExecutionEngine'], QQuickStackElement)
   @overload(WAIT['QV4.ExecutionEngine'], NoneType)
   @overload(NoneType, QQuickStackElement)
@@ -694,6 +810,119 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
         self._addressOf(v4), self._addressOf(element),
     )
 
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QQuickStackElement,
+      QList[QQuickStackElement],
+  )
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, QList[QQuickStackElement])
+  @overload(NoneType, QQuickStackElement, QList[QQuickStackElement])
+  @overload(NoneType, NoneType, QList[QQuickStackElement])
+  def replaceElements(
+      self,
+      v4: Optional[QV4.ExecutionEngine],
+      element: Optional[QQuickStackElement],
+      elements: QList[QQuickStackElement],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickStackViewPrivate::replaceElements(QV4::ExecutionEngine *v4,
+    QQuickStackElement *element, const QList<QQuickStackElement *>
+    &elements)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#replaceElements
+
+    Parameters
+    ----------
+
+    v4 : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    elements : QList[QQuickStackElement]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  bool QQuickStackViewPrivate::replaceElements(QV4::ExecutionEngine *v4,
+    #      QQuickStackElement *element, const QList<QQuickStackElement *>
+    #      &elements)
+    return self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate15replaceElementsEPN3QV415Executi'
+        'onEngineEP18QQuickStackElementRK5QListIS4_E',
+        self._addressOf(v4), self._addressOf(element),
+        self._valueOf(elements),
+    )
+
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QQuickItem, QQuickStackView.Operation,
+      CurrentItemPolicy,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, QQuickStackView.Operation,
+      CurrentItemPolicy,
+  )
+  @overload(
+      NoneType, QQuickItem, QQuickStackView.Operation, CurrentItemPolicy,
+  )
+  @overload(NoneType, NoneType, QQuickStackView.Operation, CurrentItemPolicy)
+  def popToItem(
+      self,
+      v4: Optional[QV4.ExecutionEngine],
+      item: Optional[QQuickItem],
+      operation: QQuickStackView.Operation,
+      currentItemPolicy: CurrentItemPolicy,
+  ) -> Optional[QQuickItem]:
+    """
+    Calls Qt's 'QQuickItem
+    *QQuickStackViewPrivate::popToItem(QV4::ExecutionEngine *v4, QQuickItem
+    *item, QQuickStackView::Operation operation, CurrentItemPolicy
+    currentItemPolicy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#popToItem
+
+    Parameters
+    ----------
+
+    v4 : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    operation : QQuickStackView.Operation
+      Passed on as its number.
+
+    currentItemPolicy : CurrentItemPolicy
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QQuickItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickItem *QQuickStackViewPrivate::popToItem(QV4::ExecutionEngine
+    #      *v4, QQuickItem *item, QQuickStackView::Operation operation,
+    #      CurrentItemPolicy currentItemPolicy)
+    address = self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate9popToItemEPN3QV415ExecutionEngin'
+        'eEP10QQuickItemN15QQuickStackView9OperationENS_17CurrentItemPolicy'
+        'E',
+        self._addressOf(v4), self._addressOf(item), operation.value,
+        currentItemPolicy.value,
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
   def ensureTransitioner(self) -> None:
     """
     Calls Qt's 'void QQuickStackViewPrivate::ensureTransitioner()'.
@@ -704,6 +933,85 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     #  void QQuickStackViewPrivate::ensureTransitioner()
     self.uglySide.call(
         'ritual_ZN22QQuickStackViewPrivate18ensureTransitionerEv',
+    )
+
+  @overload(QQuickStackTransition, QQuickStackTransition, bool)
+  def startTransition(
+      self,
+      first: QQuickStackTransition,
+      second: QQuickStackTransition,
+      immediate: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickStackViewPrivate::startTransition(const
+    QQuickStackTransition &first, const QQuickStackTransition &second, bool
+    immediate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#startTransition
+
+    Parameters
+    ----------
+
+    first : QQuickStackTransition
+      Passed on as a value: Qt reads the C++ QQuickStackTransition, which
+      stays Python's own.
+
+    second : QQuickStackTransition
+      Passed on as a value: Qt reads the C++ QQuickStackTransition, which
+      stays Python's own.
+
+    immediate : bool
+      Passed on as it is.
+    """
+    #  void QQuickStackViewPrivate::startTransition(const
+    #      QQuickStackTransition &first, const QQuickStackTransition &second,
+    #      bool immediate)
+    self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate15startTransitionERK21QQuickStack'
+        'TransitionS2_b',
+        self._valueOf(first), self._valueOf(second), immediate,
+    )
+
+  @overload(QQuickStackElement, QQuickTransition, QQuickStackView.Status)
+  @overload(QQuickStackElement, NoneType, QQuickStackView.Status)
+  @overload(NoneType, QQuickTransition, QQuickStackView.Status)
+  @overload(NoneType, NoneType, QQuickStackView.Status)
+  def completeTransition(
+      self,
+      element: Optional[QQuickStackElement],
+      transition: Optional[QQuickTransition],
+      status: QQuickStackView.Status,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickStackViewPrivate::completeTransition(QQuickStackElement *element,
+    QQuickTransition *transition, QQuickStackView::Status status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstackviewprivate.html#completeTransition
+
+    Parameters
+    ----------
+
+    element : Optional[QQuickStackElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : Optional[QQuickTransition]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    status : QQuickStackView.Status
+      Passed on as its number.
+    """
+    #  void QQuickStackViewPrivate::completeTransition(QQuickStackElement
+    #      *element, QQuickTransition *transition, QQuickStackView::Status
+    #      status)
+    self.uglySide.call(
+        'ritual_ZN22QQuickStackViewPrivate18completeTransitionEP18QQuickSta'
+        'ckElementP16QQuickTransitionN15QQuickStackView6StatusE',
+        self._addressOf(element), self._addressOf(transition), status.value,
     )
 
   @overload(QQuickItemViewTransitionableItem)
@@ -728,11 +1036,14 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     """
     #  void QQuickStackViewPrivate::viewItemTransitionFinished(
     #      QQuickItemViewTransitionableItem *item)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN22QQuickStackViewPrivate26viewItemTransitionFinishedEP32Q'
-        'QuickItemViewTransitionableItem',
-        self._addressOf(item),
-    )
+        'QuickItemViewTransitionableItem')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QQuickStackViewPrivate26viewItemTransitionFinishe'
+          'dEP32QQuickItemViewTransitionableItem')
+    self.uglySide.call(ritual, self._addressOf(item))
 
   @overload(int, int)
   def depthChange(self, newDepth: int, oldDepth: int) -> None:
@@ -759,129 +1070,17 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     )
 
   @staticmethod
-  def completeTransition(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackViewPrivate::completeTransition(QQuickStackElement
-    *element, QQuickTransition *transition, QQuickStackView::Status status)':
-    leans on 'QQuickStackElement::setStatus(QQuickStackView::Status)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.completeTransition' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickStackViewPrivate::completeTransition(QQuickStackElement "
-        "*element, QQuickTransition *transition, QQuickStackView::Status "
-        "status)': leans on "
-        "'QQuickStackElement::setStatus(QQuickStackView::Status)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
-
-  @staticmethod
   def createElement(*__, **_) -> Never:
     """
     Qt's 'QQuickStackElement *QQuickStackViewPrivate::createElement(const
     QV4::Value &value, const QQmlRefPointer<QQmlContextData> &context,
-    QString *error)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'resolvedUrl'.
+    QString *error)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuickStackViewPrivate.createElement' has no cute function yet. "
         "Qt's 'QQuickStackElement "
         "*QQuickStackViewPrivate::createElement(const QV4::Value &value, "
         "const QQmlRefPointer<QQmlContextData> &context, QString *error)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'resolvedUrl'.")
-
-  @staticmethod
-  def popToItem(*__, **_) -> Never:
-    """
-    Qt's 'QQuickItem *QQuickStackViewPrivate::popToItem(QV4::ExecutionEngine
-    *v4, QQuickItem *item, QQuickStackView::Operation operation,
-    CurrentItemPolicy currentItemPolicy)': leans on
-    'QQuickStackElement::setStatus(QQuickStackView::Status)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.popToItem' has no cute function yet. Qt's "
-        "'QQuickItem "
-        "*QQuickStackViewPrivate::popToItem(QV4::ExecutionEngine *v4, "
-        "QQuickItem *item, QQuickStackView::Operation operation, "
-        "CurrentItemPolicy currentItemPolicy)': leans on "
-        "'QQuickStackElement::setStatus(QQuickStackView::Status)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
-
-  @staticmethod
-  def pushElement(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickStackViewPrivate::pushElement(QV4::ExecutionEngine *v4,
-    QQuickStackElement *element)': leans on
-    'QQuickStackElement::setIndex(int)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.pushElement' has no cute function yet. "
-        "Qt's 'bool "
-        "QQuickStackViewPrivate::pushElement(QV4::ExecutionEngine *v4, "
-        "QQuickStackElement *element)': leans on "
-        "'QQuickStackElement::setIndex(int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def pushElements(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickStackViewPrivate::pushElements(QV4::ExecutionEngine *v4,
-    const QList<QQuickStackElement *> &elements)': leans on
-    'QQuickStackElement::setIndex(int)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.pushElements' has no cute function yet. "
-        "Qt's 'bool "
-        "QQuickStackViewPrivate::pushElements(QV4::ExecutionEngine *v4, "
-        "const QList<QQuickStackElement *> &elements)': leans on "
-        "'QQuickStackElement::setIndex(int)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def replaceElements(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickStackViewPrivate::replaceElements(QV4::ExecutionEngine
-    *v4, QQuickStackElement *element, const QList<QQuickStackElement *>
-    &elements)': leans on 'QQuickStackElement::setIndex(int)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.replaceElements' has no cute function yet. "
-        "Qt's 'bool "
-        "QQuickStackViewPrivate::replaceElements(QV4::ExecutionEngine *v4, "
-        "QQuickStackElement *element, const QList<QQuickStackElement *> "
-        "&elements)': leans on 'QQuickStackElement::setIndex(int)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
-
-  @staticmethod
-  def startTransition(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackViewPrivate::startTransition(const
-    QQuickStackTransition &first, const QQuickStackTransition &second, bool
-    immediate)': leans on
-    'QQuickStackElement::setStatus(QQuickStackView::Status)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuickStackViewPrivate.startTransition' has no cute function yet. "
-        "Qt's 'void QQuickStackViewPrivate::startTransition(const "
-        "QQuickStackTransition &first, const QQuickStackTransition &second, "
-        "bool immediate)': leans on "
-        "'QQuickStackElement::setStatus(QQuickStackView::Status)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "names 'QQmlRefPointer<QQmlContextData>', which has no cute class "
+        "yet.")

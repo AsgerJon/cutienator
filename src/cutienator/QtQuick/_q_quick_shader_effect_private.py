@@ -12,13 +12,15 @@ QQuickShaderEffectPrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..QtCore import QMetaObject
 from . import QQuickItem, QQuickItemPrivate, QQuickShaderEffect
 from . import QSGShaderEffectNode
@@ -55,19 +57,21 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickShaderEffectPrivate that has a ritual and that
-  Python can call so far, 19 names in all: 'q_func', 'updatePolish',
+  Python can call so far, 24 names in all: 'q_func', 'updatePolish',
   'fragmentShader', 'vertexShader', 'blending', 'setBlending', 'mesh',
   'setMesh', 'cullMode', 'setCullMode', 'supportsAtlasTextures',
   'setSupportsAtlasTextures', 'handleEvent', 'handleGeometryChanged',
-  'handleItemChange', 'updateUniformValue', 'sourceDestroyed',
-  'markGeometryDirtyAndUpdate', 'markGeometryDirtyAndUpdateIfSupportsAtlas'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QQuickShaderEffectPrivate
-  that Python can read are attributes, 14 in all: 'inDestructor',
-  'm_itemMetaObject', 'm_meshResolution', 'm_mesh', 'm_meshConnection',
-  'm_cullMode', 'm_blending', 'm_supportsAtlasTextures', 'm_mgr',
-  'm_fragShader', 'm_fragNeedsUpdate', 'm_vertShader', 'm_vertNeedsUpdate',
-  'm_dirty'; see the section 'NAMESPACE'.
+  'handleItemChange', 'updateUniformValue', 'propertyChanged',
+  'sourceDestroyed', 'markGeometryDirtyAndUpdate',
+  'markGeometryDirtyAndUpdateIfSupportsAtlas', 'disconnectSignals',
+  'clearMappers', 'findMappedShaderVariableId', 'sourceIsUnique'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QQuickShaderEffectPrivate that Python
+  can read are attributes, 14 in all: 'inDestructor', 'm_itemMetaObject',
+  'm_meshResolution', 'm_mesh', 'm_meshConnection', 'm_cullMode',
+  'm_blending', 'm_supportsAtlasTextures', 'm_mgr', 'm_fragShader',
+  'm_fragNeedsUpdate', 'm_vertShader', 'm_vertNeedsUpdate', 'm_dirty'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,15 +81,12 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
     *QQuickShaderEffectPrivate::q_func()' takes.
   - Qt's 'QQuickShaderEffectPrivate::~QQuickShaderEffectPrivate()': the
     destructor: Python never removes a C++ QQuickShaderEffectPrivate.
-  - Qt's 'bool QQuickShaderEffectPrivate::sourceIsUnique(QQuickItem *source,
-    Shader typeToSkip, int indexToSkip) const': names the enum
-    'QQuickShaderEffectPrivate::Shader', whose class cannot be named here.
 
   What has no ritual
   ------------------
 
-  18 of the 40 functions Qt declares: 10 leans on 'QQuickShaderEffectPrivate;
-  7 Qt's library has no name for it, and its code in Qt's source does not
+  13 of the 40 functions Qt declares: 10 leans on 'QQuickShaderEffectPrivate;
+  2 Qt's library has no name for it, and its code in Qt's source does not
   compile apart from its file; 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
@@ -101,14 +102,26 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickShaderEffectPrivate.
   - Each name of Qt's QQuickShaderEffectPrivate that has no cute function
-    yet, '__init__', 'clearMappers', 'disconnectSignals',
-    'findMappedShaderVariableId', 'handleComponentComplete',
-    'handleUpdatePaintNode', 'log', 'maybeUpdateShaders', 'parseLog',
-    'propertyChanged', 'setFragmentShader', 'setVertexShader',
-    'shaderCodePrepared', 'shaderEffectManager', 'sourceIsUnique', 'status',
+    yet, '__init__', 'handleComponentComplete', 'handleUpdatePaintNode',
+    'log', 'maybeUpdateShaders', 'parseLog', 'setFragmentShader',
+    'setVertexShader', 'shaderCodePrepared', 'shaderEffectManager', 'status',
     'updateShader', 'updateShaderVars', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickShaderEffectPrivate, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Shader(CuteNum):
+    """
+    The enum 'QQuickShaderEffectPrivate::Shader' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    Vertex = Kee[int](0)
+    Fragment = Kee[int](1)
+    NShader = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,6 +458,121 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
     #  bool QQuickShaderEffectPrivate::supportsAtlasTextures() const
     return self.uglySide.call(
         'ritual_ZNK25QQuickShaderEffectPrivate21supportsAtlasTexturesEv',
+    )
+
+  @overload(QByteArray)
+  def findMappedShaderVariableId(self, name: QByteArray) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<int>
+    QQuickShaderEffectPrivate::findMappedShaderVariableId(const QByteArray
+    &name) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectprivate.html
+
+    Parameters
+    ----------
+
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<int>
+    #      QQuickShaderEffectPrivate::findMappedShaderVariableId(const
+    #      QByteArray &name) const
+    address = self.uglySide.call(
+        'ritual_ZNK25QQuickShaderEffectPrivate26findMappedShaderVariableIdE'
+        'RK10QByteArray',
+        self._valueOf(name),
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  @overload(QByteArray, Shader)
+  def findMappedShaderVariableId(
+      self,
+      name: QByteArray,
+      shaderType: Shader,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<int>
+    QQuickShaderEffectPrivate::findMappedShaderVariableId(const QByteArray
+    &name, Shader shaderType) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectprivate.html
+
+    Parameters
+    ----------
+
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    shaderType : Shader
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<int>
+    #      QQuickShaderEffectPrivate::findMappedShaderVariableId(const
+    #      QByteArray &name, Shader shaderType) const
+    address = self.uglySide.call(
+        'ritual_ZNK25QQuickShaderEffectPrivate26findMappedShaderVariableIdE'
+        'RK10QByteArrayNS_6ShaderE',
+        self._valueOf(name), shaderType.value,
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  @overload(QQuickItem, Shader, int)
+  @overload(NoneType, Shader, int)
+  def sourceIsUnique(
+      self,
+      source: Optional[QQuickItem],
+      typeToSkip: Shader,
+      indexToSkip: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQuickShaderEffectPrivate::sourceIsUnique(QQuickItem
+    *source, Shader typeToSkip, int indexToSkip) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectprivate.html#sourceIsUnique
+
+    Parameters
+    ----------
+
+    source : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    typeToSkip : Shader
+      Passed on as its number.
+
+    indexToSkip : int
+      Passed on as it is.
+    """
+    #  bool QQuickShaderEffectPrivate::sourceIsUnique(QQuickItem *source,
+    #      Shader typeToSkip, int indexToSkip) const
+    return self.uglySide.call(
+        'ritual_ZNK25QQuickShaderEffectPrivate14sourceIsUniqueEP10QQuickIte'
+        'mNS_6ShaderEi',
+        self._addressOf(source), typeToSkip.value, indexToSkip,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -960,6 +1088,26 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
         self._valueOf(name), self._valueOf(value), self._addressOf(node),
     )
 
+  @overload(int)
+  def propertyChanged(self, mappedId: int) -> None:
+    """
+    Calls Qt's 'void QQuickShaderEffectPrivate::propertyChanged(int
+    mappedId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectprivate.html#propertyChanged
+
+    Parameters
+    ----------
+
+    mappedId : int
+      Passed on as it is.
+    """
+    #  void QQuickShaderEffectPrivate::propertyChanged(int mappedId)
+    self.uglySide.call(
+        'ritual_ZN25QQuickShaderEffectPrivate15propertyChangedEi', mappedId,
+    )
+
   @overload(QObject)
   @overload(NoneType)
   def sourceDestroyed(self, object: Optional[QObject]) -> None:
@@ -1011,62 +1159,48 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
         'SupportsAtlasEv',
     )
 
-  @staticmethod
-  def clearMappers(*__, **_) -> Never:
+  @overload(Shader)
+  def disconnectSignals(self, shaderType: Shader) -> None:
     """
-    Qt's 'void QQuickShaderEffectPrivate::clearMappers(Shader shaderType)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QtPrivate::EffectSlotMapper'.
-    """
-    raise NotImplementedError(
-        "'QQuickShaderEffectPrivate.clearMappers' has no cute function yet. "
-        "Qt's 'void QQuickShaderEffectPrivate::clearMappers(Shader "
-        "shaderType)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QtPrivate::EffectSlotMapper'.")
+    Calls Qt's 'void QQuickShaderEffectPrivate::disconnectSignals(Shader
+    shaderType)'.
 
-  @staticmethod
-  def disconnectSignals(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickShaderEffectPrivate::disconnectSignals(Shader
-    shaderType)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: member access into
-    incomplete type 'QtPrivate::EffectSlotMapper'.
-    """
-    raise NotImplementedError(
-        "'QQuickShaderEffectPrivate.disconnectSignals' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickShaderEffectPrivate::disconnectSignals(Shader shaderType)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QtPrivate::EffectSlotMapper'.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectprivate.html#disconnectSignals
 
-  @staticmethod
-  def findMappedShaderVariableId(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    shaderType : Shader
+      Passed on as its number.
     """
-    - Qt's 'std::optional<int>
-      QQuickShaderEffectPrivate::findMappedShaderVariableId(const QByteArray
-      &name) const': Qt's library has no name for it, and its code in Qt's
-      source does not compile apart from its file: use of undeclared
-      identifier 'indexToMappedId'.
-    - Qt's 'std::optional<int>
-      QQuickShaderEffectPrivate::findMappedShaderVariableId(const QByteArray
-      &name, Shader shaderType) const': Qt's library has no name for it, and
-      its code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'indexToMappedId'.
+    #  void QQuickShaderEffectPrivate::disconnectSignals(Shader shaderType)
+    self.uglySide.call(
+        'ritual_ZN25QQuickShaderEffectPrivate17disconnectSignalsENS_6Shader'
+        'E',
+        shaderType.value,
+    )
+
+  @overload(Shader)
+  def clearMappers(self, shaderType: Shader) -> None:
     """
-    raise NotImplementedError(
-        "'QQuickShaderEffectPrivate.findMappedShaderVariableId' has no cute "
-        "function yet. Qt's 'std::optional<int> "
-        "QQuickShaderEffectPrivate::findMappedShaderVariableId(const "
-        "QByteArray &name) const': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'indexToMappedId'. Qt's 'std::optional<int> "
-        "QQuickShaderEffectPrivate::findMappedShaderVariableId(const "
-        "QByteArray &name, Shader shaderType) const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'indexToMappedId'.")
+    Calls Qt's 'void QQuickShaderEffectPrivate::clearMappers(Shader
+    shaderType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectprivate.html#clearMappers
+
+    Parameters
+    ----------
+
+    shaderType : Shader
+      Passed on as its number.
+    """
+    #  void QQuickShaderEffectPrivate::clearMappers(Shader shaderType)
+    self.uglySide.call(
+        'ritual_ZN25QQuickShaderEffectPrivate12clearMappersENS_6ShaderE',
+        shaderType.value,
+    )
 
   @staticmethod
   def handleComponentComplete(*__, **_) -> Never:
@@ -1161,21 +1295,6 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
         "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def propertyChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickShaderEffectPrivate::propertyChanged(int mappedId)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'mappedIdToShaderType'.
-    """
-    raise NotImplementedError(
-        "'QQuickShaderEffectPrivate.propertyChanged' has no cute function "
-        "yet. Qt's 'void QQuickShaderEffectPrivate::propertyChanged(int "
-        "mappedId)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'mappedIdToShaderType'.")
-
-  @staticmethod
   def setFragmentShader(*__, **_) -> Never:
     """
     Qt's 'void QQuickShaderEffectPrivate::setFragmentShader(const QUrl
@@ -1247,21 +1366,6 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
         "QSGGuiThreadShaderEffectManager::ShaderInfo*)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def sourceIsUnique(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickShaderEffectPrivate::sourceIsUnique(QQuickItem *source,
-    Shader typeToSkip, int indexToSkip) const': names the enum
-    'QQuickShaderEffectPrivate::Shader', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuickShaderEffectPrivate.sourceIsUnique' has no cute function "
-        "yet. Qt's 'bool "
-        "QQuickShaderEffectPrivate::sourceIsUnique(QQuickItem *source, "
-        "Shader typeToSkip, int indexToSkip) const': names the enum "
-        "'QQuickShaderEffectPrivate::Shader', whose class cannot be named "
-        "here.")
 
   @staticmethod
   def status(*__, **_) -> Never:

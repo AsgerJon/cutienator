@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QRhiShaderResourceBindings
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QVkShaderResourceBindings(QRhiShaderResourceBindings):
@@ -43,8 +43,8 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
   Python can call so far, 3 names in all: 'destroy', 'create',
   'updateResources'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QVkShaderResourceBindings that Python can read are attributes, 3 in all:
-  'poolIndex', 'lastActiveFrameSlot', 'generation'; see the section
+  QVkShaderResourceBindings that Python can read are attributes, 4 in all:
+  'poolIndex', 'layout', 'lastActiveFrameSlot', 'generation'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -52,9 +52,9 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
 
   - Qt's 'QVkShaderResourceBindings::~QVkShaderResourceBindings()': the
     destructor: Python never removes a C++ QVkShaderResourceBindings.
-  - Qt's 'reads the data member VkDescriptorSetLayout
-    QVkShaderResourceBindings::layout': gives 'VkDescriptorSetLayout', which
-    has no cute class yet.
+  - Qt's 'writes the data member VkDescriptorSetLayout
+    QVkShaderResourceBindings::layout': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1218,6 +1218,7 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   poolIndex = Field()
+  layout = Field()
   lastActiveFrameSlot = Field()
   generation = Field()
 
@@ -1235,6 +1236,18 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
     #  reads the data member int QVkShaderResourceBindings::poolIndex
     return self.uglySide.call(
         'ritual_get_25QVkShaderResourceBindings9poolIndex',
+    )
+
+  @layout.GET
+  def _getLayout(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDescriptorSetLayout
+    QVkShaderResourceBindings::layout'.
+    """
+    #  reads the data member VkDescriptorSetLayout
+    #      QVkShaderResourceBindings::layout
+    return self.uglySide.call(
+        'ritual_get_25QVkShaderResourceBindings6layout',
     )
 
   @lastActiveFrameSlot.GET

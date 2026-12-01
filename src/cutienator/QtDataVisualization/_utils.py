@@ -24,7 +24,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from ..QtCore import QByteArray, QPoint
+  from ..QtCore import QByteArray, QLocale, QPoint
   from ..QtGui import QColor, QImage, QLinearGradient, QQuaternion, QVector3D
   from ..QtGui import QVector4D
 else:
@@ -34,6 +34,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
   QLinearGradient = WAIT['QLinearGradient']
+  QLocale = WAIT['QLocale']
   QPoint = WAIT['QPoint']
   QVector3D = WAIT['QVector3D']
   QVector4D = WAIT['QVector4D']
@@ -52,10 +53,11 @@ class Utils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Utils that has a ritual and that Python can call so
-  far, 9 names in all: 'getNearestPowerOfTwo', 'vectorFromColor',
+  far, 11 names in all: 'getNearestPowerOfTwo', 'vectorFromColor',
   'colorFromVector', 'getSelection', 'getGradientImage',
-  'formatLabelSprintf', 'defaultLabelFormat', 'wrapValue',
-  'calculateRotation'. It can be made from Python, in 2 ways; see '__init__'.
+  'formatLabelSprintf', 'formatLabelLocalized', 'defaultLabelFormat',
+  'wrapValue', 'calculateRotation', 'mapFormatCharToParamType'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +65,6 @@ class Utils(CuteMixin, metaclass=MetaCute):
   - Qt's 'ParamType Utils::preParseFormat(const QString &format, QString
     &preStr, QString &postStr, int &precision, char &formatSpec)': names
     'char', which has no cute class yet.
-  - Qt's 'QString Utils::formatLabelLocalized(ParamType paramType, qreal
-    value, const QLocale &locale, const QString &preStr, const QString
-    &postStr, int precision, char formatSpec, const QByteArray &format)':
-    takes a single letter as C has it.
-  - Qt's 'ParamType Utils::mapFormatCharToParamType(char formatSpec)': takes
-    a single letter as C has it.
   - Qt's 'Utils::~Utils()': the destructor: Python removes its C++ Utils by
     it, and has no other use for it.
 
@@ -89,8 +85,7 @@ class Utils(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Utils back gives a copy the ritual made for Python,
     in a new cute Utils.
-  - Each name of Qt's Utils that has no cute function yet,
-    'formatLabelLocalized', 'isOpenGLES', 'mapFormatCharToParamType',
+  - Each name of Qt's Utils that has no cute function yet, 'isOpenGLES',
     'preParseFormat', 'printTextToImage', 'resolveStatics', holds a function
     that raises 'NotImplementedError', and its docstring says why.
   """
@@ -315,6 +310,72 @@ class Utils(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(ParamType, float, QLocale, str, str, int, str, QByteArray)
+  def formatLabelLocalized(
+      paramType: ParamType,
+      value: float,
+      locale: QLocale,
+      preStr: str,
+      postStr: str,
+      precision: int,
+      formatSpec: str,
+      format: QByteArray,
+  ) -> str:
+    """
+    Calls Qt's 'QString Utils::formatLabelLocalized(ParamType paramType,
+    qreal value, const QLocale &locale, const QString &preStr, const QString
+    &postStr, int precision, char formatSpec, const QByteArray &format)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/utils.html#formatLabelLocalized
+
+    Parameters
+    ----------
+
+    paramType : ParamType
+      Passed on as its number.
+
+    value : float
+      Passed on as it is.
+
+    locale : QLocale
+      Passed on as a value: Qt reads the C++ QLocale, which stays Python's
+      own.
+
+    preStr : str
+      Passed on as it is: a QString is made of it for the call.
+
+    postStr : str
+      Passed on as it is: a QString is made of it for the call.
+
+    precision : int
+      Passed on as it is.
+
+    formatSpec : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    format : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString Utils::formatLabelLocalized(ParamType paramType, qreal value,
+    #      const QLocale &locale, const QString &preStr, const QString
+    #      &postStr, int precision, char formatSpec, const QByteArray
+    #      &format)
+    return Rituals.call(
+        'ritual_ZN5Utils20formatLabelLocalizedENS_9ParamTypeEdRK7QLocaleRK7'
+        'QStringS6_icRK10QByteArray',
+        paramType.value, value, CuteMixin._valueOf(locale), preStr, postStr,
+        precision, formatSpec.encode('latin-1'), CuteMixin._valueOf(format),
+    )
+
+  @staticmethod
   def defaultLabelFormat() -> str:
     """
     Calls Qt's 'QString Utils::defaultLabelFormat()'.
@@ -382,6 +443,35 @@ class Utils(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
+
+  @staticmethod
+  @overload(str)
+  def mapFormatCharToParamType(formatSpec: str) -> ParamType:
+    """
+    Calls Qt's 'ParamType Utils::mapFormatCharToParamType(char formatSpec)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/utils.html#mapFormatCharToParamType
+
+    Parameters
+    ----------
+
+    formatSpec : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    ParamType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ParamType(number)' gives.
+    """
+    #  ParamType Utils::mapFormatCharToParamType(char formatSpec)
+    return Utils.ParamType(Rituals.call(
+        'ritual_ZN5Utils24mapFormatCharToParamTypeEc',
+        formatSpec.encode('latin-1'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,21 +575,6 @@ class Utils(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def formatLabelLocalized(*__, **_) -> Never:
-    """
-    Qt's 'QString Utils::formatLabelLocalized(ParamType paramType, qreal
-    value, const QLocale &locale, const QString &preStr, const QString
-    &postStr, int precision, char formatSpec, const QByteArray &format)':
-    takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'Utils.formatLabelLocalized' has no cute function yet. Qt's "
-        "'QString Utils::formatLabelLocalized(ParamType paramType, qreal "
-        "value, const QLocale &locale, const QString &preStr, const QString "
-        "&postStr, int precision, char formatSpec, const QByteArray "
-        "&format)': takes a single letter as C has it.")
-
-  @staticmethod
   def isOpenGLES(*__, **_) -> Never:
     """
     Qt's 'bool Utils::isOpenGLES()': Qt's library has no name for it, and its
@@ -511,17 +586,6 @@ class Utils(CuteMixin, metaclass=MetaCute):
         "Utils::isOpenGLES()': Qt's library has no name for it, and its "
         "code in Qt's source does not compile apart from its file: use of "
         "undeclared identifier 'staticsResolved'.")
-
-  @staticmethod
-  def mapFormatCharToParamType(*__, **_) -> Never:
-    """
-    Qt's 'ParamType Utils::mapFormatCharToParamType(char formatSpec)': takes
-    a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'Utils.mapFormatCharToParamType' has no cute function yet. Qt's "
-        "'ParamType Utils::mapFormatCharToParamType(char formatSpec)': "
-        "takes a single letter as C has it.")
 
   @staticmethod
   def preParseFormat(*__, **_) -> Never:

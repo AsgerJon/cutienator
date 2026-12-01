@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from . import QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,8 +52,8 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
   'close', 'size', 'open', 'flush', 'read', 'write'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QRandomAccessAsyncFileBackend that Python can read
-  are attributes, 3 in all: 'm_filePath', 'm_owner', 'm_openMode'; see the
-  section 'NAMESPACE'.
+  are attributes, 4 in all: 'm_filePath', 'm_owner', 'm_openMode',
+  'm_fileState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,10 +77,6 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
     *QRandomAccessAsyncFileBackend::writeFrom(qint64 offset, QSpan<const
     QSpan<const std::byte>> buffers)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'reads the data member FileState
-    QRandomAccessAsyncFileBackend::m_fileState': gives the enum
-    'QRandomAccessAsyncFileBackend::FileState', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -103,6 +100,21 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
     yet, '__init__', 'readInto', 'writeFrom', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QRandomAccessAsyncFileBackend, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class FileState(CuteNum, scoped=True):
+    """
+    The enum 'QRandomAccessAsyncFileBackend::FileState' of Qt, with the 3
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    Closed = Kee[int](0)
+    OpenPending = Kee[int](1)
+    Opened = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +230,7 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
   m_filePath = Field()
   m_owner = Field()
   m_openMode = Field()
+  m_fileState = Field()
 
   #  Virtual Variables
 
@@ -261,6 +274,18 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
     #      QRandomAccessAsyncFileBackend::m_openMode
     return QIODeviceBase.OpenMode(self.uglySide.call(
         'ritual_get_29QRandomAccessAsyncFileBackend10m_openMode',
+    ))
+
+  @m_fileState.GET
+  def _getM_fileState(self) -> FileState:
+    """
+    Reads Qt's data member 'QRandomAccessAsyncFileBackend::FileState
+    QRandomAccessAsyncFileBackend::m_fileState'.
+    """
+    #  reads the data member FileState
+    #      QRandomAccessAsyncFileBackend::m_fileState
+    return QRandomAccessAsyncFileBackend.FileState(self.uglySide.call(
+        'ritual_get_29QRandomAccessAsyncFileBackend11m_fileState',
     ))
 
   def size(self) -> int:
@@ -324,6 +349,23 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
     #      QRandomAccessAsyncFileBackend::m_openMode
     self.uglySide.call(
         'ritual_set_29QRandomAccessAsyncFileBackend10m_openMode',
+        value.value,
+    )
+
+  @m_fileState.SET
+  def _setM_fileState(self, value: FileState) -> None:
+    """
+    Writes Qt's data member 'QRandomAccessAsyncFileBackend::FileState
+    QRandomAccessAsyncFileBackend::m_fileState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRandomAccessAsyncFileBackend.FileState):
+      raise TypeException(
+          'm_fileState', value, QRandomAccessAsyncFileBackend.FileState)
+    #  writes the data member FileState
+    #      QRandomAccessAsyncFileBackend::m_fileState
+    self.uglySide.call(
+        'ritual_set_29QRandomAccessAsyncFileBackend11m_fileState',
         value.value,
     )
 

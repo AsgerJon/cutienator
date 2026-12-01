@@ -43,9 +43,9 @@ class QTranslator(QObject):
   -----------
 
   Every function of Qt's QTranslator that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'translate', 'isEmpty',
-  'language', 'filePath', 'load'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'translate', 'isEmpty',
+  'language', 'filePath', 'load', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,10 +56,8 @@ class QTranslator(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTranslator::~QTranslator()': the destructor: Python never removes
     a C++ QTranslator.
-  - Qt's 'QTranslatorPrivate *QTranslator::d_func()': gives
-    'QTranslatorPrivate', which has no cute class yet.
-  - Qt's 'const QTranslatorPrivate *QTranslator::d_func() const': gives
-    'QTranslatorPrivate', which has no cute class yet.
+  - Qt's 'const QTranslatorPrivate *QTranslator::d_func() const': takes in
+    Python what 'QTranslatorPrivate *QTranslator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -451,9 +449,9 @@ class QTranslator(QObject):
         self._valueOf(locale), filename, prefix, directory, suffix,
     )
 
-  @overload(list, int)
-  @overload(list, int, str)
-  def load(self, data: list, len: int, directory: str = '') -> bool:
+  @overload(object, int)
+  @overload(object, int, str)
+  def load(self, data: object, len: int, directory: str = '') -> bool:
     """
     Calls Qt's 'bool QTranslator::load(const uchar *data, int len, const
     QString &directory)'.
@@ -463,9 +461,12 @@ class QTranslator(QObject):
     Parameters
     ----------
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     len : int
       Passed on as it is.
@@ -476,11 +477,27 @@ class QTranslator(QObject):
     """
     #  bool QTranslator::load(const uchar *data, int len, const QString
     #      &directory)
-    data = (ctypes.c_ubyte * len(data))(*data)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
     return self.uglySide.call(
         'ritual_ZN11QTranslator4loadEPKhiRK7QString',
-        ctypes.addressof(data), len, directory,
+        data[0], len, directory,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTranslatorPrivate *QTranslator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtranslator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QTranslatorPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QTranslatorPrivate *QTranslator::d_func()
+    return self.uglySide.call('ritual_ZN11QTranslator6d_funcEv')
 
 
 #  Qt's 'QList<QTranslator *>': the list of QTranslator, which

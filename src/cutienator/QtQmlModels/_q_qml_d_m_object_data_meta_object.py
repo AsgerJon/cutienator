@@ -13,16 +13,25 @@ QQmlDMObjectDataMetaObject binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..QtCore import QAbstractDynamicMetaObject, QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,11 +56,11 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   -----------
 
   Every function of Qt's QQmlDMObjectDataMetaObject that has a ritual and
-  that Python can call so far, 1 name in all: 'createProperty'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QQmlDMObjectDataMetaObject that Python
-  can read are attributes, 2 in all: 'm_data', 'm_type'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 2 names in all: 'metaCall', 'createProperty'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QQmlDMObjectDataMetaObject
+  that Python can read are attributes, 2 in all: 'm_data', 'm_type'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +68,6 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   - Qt's 'QQmlDMObjectDataMetaObject::~QQmlDMObjectDataMetaObject()': the
     destructor: Python removes its C++ QQmlDMObjectDataMetaObject by it, and
     has no other use for it.
-  - Qt's 'int QQmlDMObjectDataMetaObject::metaCall(QObject *o,
-    QMetaObject::Call call, int id, void **arguments)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -250,6 +256,51 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QObject, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def metaCall(
+      self,
+      o: Optional[QObject],
+      call: QMetaObject.Call,
+      id: int,
+      arguments: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QQmlDMObjectDataMetaObject::metaCall(QObject *o,
+    QMetaObject::Call call, int id, void **arguments)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldmobjectdatametaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    id : int
+      Passed on as it is.
+
+    arguments : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlDMObjectDataMetaObject::metaCall(QObject *o, QMetaObject::Call
+    #      call, int id, void **arguments)
+    arguments = self._memoryOf(arguments, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN26QQmlDMObjectDataMetaObject8metaCallEP7QObjectN11QMetaOb'
+        'ject4CallEiPPv',
+        self._addressOf(o, 'QObject'), call.value, id, arguments[0],
+    )
 
   @overload(str, str)
   @overload(str, NoneType)

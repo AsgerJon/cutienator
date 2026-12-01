@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -91,6 +92,19 @@ class EnterKeyActionAttachedType(QObject):
     and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside
+  #  QtVirtualKeyboard::EnterKeyActionAttachedType, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QtVirtualKeyboard::EnterKeyActionAttachedType::QmlIsAnonymous'
+    of Qt, with the 1 names Qt gives in it. C++ keeps these names inside the
+    enum, so the class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +163,10 @@ class EnterKeyActionAttachedType(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::EnterKeyActionAttachedType'
+  #  The signals Qt declares in
+  #  QtVirtualKeyboard::EnterKeyActionAttachedType, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('actionIdChanged', 'labelChanged', 'enabledChanged')
 
   #  Fallback Variables
 

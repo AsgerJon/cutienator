@@ -42,11 +42,11 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderMotionVectorMap that has a ritual and that
-  Python can call so far, 3 names in all: 'endFrame',
-  'releaseCachedResources', 'cleanupStaleEntries'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRenderMotionVectorMap that Python can read are attributes, 1 in all:
-  'm_context'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'endFrame',
+  'releaseCachedResources', 'cleanupStaleEntries', 'releaseEntryResources'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSSGRenderMotionVectorMap that Python can read are attributes, 1 in
+  all: 'm_context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +58,8 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     QMatrix4x4 &currentInstanceLocal, const QMatrix4x4
     &currentInstanceGlobal, QSSGRenderTextureData *currentBoneTextureData,
     QSSGRenderInstanceTable *currentInstanceTable, const QVector<float>
-    &currentMorphWeights)': names 'void', which has no cute class yet.
-  - Qt's 'void
-    QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData
-    &entry)': names 'QSSGRenderMotionVectorMap::MotionStoreData', which has
-    no cute class yet.
+    &currentMorphWeights)': names 'QVector<float>', which has no cute class
+    yet.
   - Qt's 'QSSGRenderImageTexture
     QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
     std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)':
@@ -86,9 +83,8 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderMotionVectorMap.
   - Each name of Qt's QSSGRenderMotionVectorMap that has no cute function
-    yet, 'loadAndReleaseIfNeeded', 'releaseEntryResources',
-    'trackMotionData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'loadAndReleaseIfNeeded', 'trackMotionData', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRenderMotionVectorMap, each a class in
@@ -546,6 +542,521 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class MotionStoreData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSSGRenderMotionVectorMap::MotionStoreData: a plain
+    Python object standing in front of one C++
+    QSSGRenderMotionVectorMap::MotionStoreData.
+
+    C++ hands a QSSGRenderMotionVectorMap::MotionStoreData around as a copy,
+    so every C++ QSSGRenderMotionVectorMap::MotionStoreData behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSSGRenderMotionVectorMap::MotionStoreData yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSSGRenderMotionVectorMap::MotionStoreData that Python can read are
+    attributes, 9 in all: 'prevModelViewProjection', 'prevInstanceLocal',
+    'prevInstanceGlobal', 'lastPrevBoneTextureDataSize',
+    'lastPrevInstanceTextureDataSize', 'lastPrevMorphWeightTextureDataSize',
+    'lastCurrentMorphWeightTextureDataSize', 'frameAge', 'visitedThisFrame';
+    see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSSGRenderMotionVectorMap::MotionStoreData::~MotionStoreData()':
+      the destructor: Python removes its C++
+      QSSGRenderMotionVectorMap::MotionStoreData by it, and has no other use
+      for it.
+    - Qt's 'reads the data member MotionResultData
+      QSSGRenderMotionVectorMap::MotionStoreData::cachedResult': names
+      'QSSGRenderMotionVectorMap::MotionResultData', which stands beside this
+      class inside 'QSSGRenderMotionVectorMap' and cannot be named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QSSGRenderMotionVectorMap::MotionStoreData is created at the
+      first use, not by 'QSSGRenderMotionVectorMap::MotionStoreData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSSGRenderMotionVectorMap::MotionStoreData back
+      gives a copy the ritual made for Python, in a new cute
+      QSSGRenderMotionVectorMap::MotionStoreData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSSGRenderMotionVectorMap::MotionStoreData'
+
+    #  Qt's '~QSSGRenderMotionVectorMap::MotionStoreData()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QSSGRenderMotionVectorMap::MotionStoreData behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSSGRenderMotionVectorMap::MotionStoreData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    prevModelViewProjection = Field()
+    prevInstanceLocal = Field()
+    prevInstanceGlobal = Field()
+    lastPrevBoneTextureDataSize = Field()
+    lastPrevInstanceTextureDataSize = Field()
+    lastPrevMorphWeightTextureDataSize = Field()
+    lastCurrentMorphWeightTextureDataSize = Field()
+    frameAge = Field()
+    visitedThisFrame = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevModelViewProjection.GET
+    def _getPrevModelViewProjection(self) -> QMatrix4x4:
+      """
+      Reads Qt's data member 'QMatrix4x4
+      QSSGRenderMotionVectorMap::MotionStoreData::prevModelViewProjection' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMatrix4x4
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      prevModelViewProjection
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData23prevMod'
+          'elViewProjection',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteInside(address, self)
+
+    @prevInstanceLocal.GET
+    def _getPrevInstanceLocal(self) -> QMatrix4x4:
+      """
+      Reads Qt's data member 'QMatrix4x4
+      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceLocal' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMatrix4x4
+      #      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceLocal
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData17prevIns'
+          'tanceLocal',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteInside(address, self)
+
+    @prevInstanceGlobal.GET
+    def _getPrevInstanceGlobal(self) -> QMatrix4x4:
+      """
+      Reads Qt's data member 'QMatrix4x4
+      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceGlobal' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMatrix4x4
+      #      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceGlobal
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData18prevIns'
+          'tanceGlobal',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteInside(address, self)
+
+    @lastPrevBoneTextureDataSize.GET
+    def _getLastPrevBoneTextureDataSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastPrevBoneTextureDataSize'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastPrevBoneTextureDataSize
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData27lastPre'
+          'vBoneTextureDataSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @lastPrevInstanceTextureDataSize.GET
+    def _getLastPrevInstanceTextureDataSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastPrevInstanceTextureDataSize'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastPrevInstanceTextureDataSize
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData31lastPre'
+          'vInstanceTextureDataSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @lastPrevMorphWeightTextureDataSize.GET
+    def _getLastPrevMorphWeightTextureDataSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastPrevMorphWeightTextureDataSize'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastPrevMorphWeightTextureDataSize
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData34lastPre'
+          'vMorphWeightTextureDataSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @lastCurrentMorphWeightTextureDataSize.GET
+    def _getLastCurrentMorphWeightTextureDataSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastCurrentMorphWeightTextureDataSize'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderMotionVectorMap::MotionStoreData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastCurrentMorphWeightTextureDataSize
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData37lastCur'
+          'rentMorphWeightTextureDataSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @frameAge.GET
+    def _getFrameAge(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGRenderMotionVectorMap::MotionStoreData::frameAge'.
+      """
+      #  reads the data member int
+      #      QSSGRenderMotionVectorMap::MotionStoreData::frameAge
+      return self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData8frameAge',
+      )
+
+    @visitedThisFrame.GET
+    def _getVisitedThisFrame(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGRenderMotionVectorMap::MotionStoreData::visitedThisFrame'.
+      """
+      #  reads the data member bool
+      #      QSSGRenderMotionVectorMap::MotionStoreData::visitedThisFrame
+      return self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData16visited'
+          'ThisFrame',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevModelViewProjection.SET
+    def _setPrevModelViewProjection(self, value: QMatrix4x4) -> None:
+      """
+      Writes Qt's data member 'QMatrix4x4
+      QSSGRenderMotionVectorMap::MotionStoreData::prevModelViewProjection'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QMatrix4x4
+      if not isinstance(value, QMatrix4x4):
+        raise TypeException('prevModelViewProjection', value, QMatrix4x4)
+      #  writes the data member QMatrix4x4
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      prevModelViewProjection
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData23prevMod'
+          'elViewProjection',
+          self._valueOf(value),
+      )
+
+    @prevInstanceLocal.SET
+    def _setPrevInstanceLocal(self, value: QMatrix4x4) -> None:
+      """
+      Writes Qt's data member 'QMatrix4x4
+      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceLocal'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QMatrix4x4
+      if not isinstance(value, QMatrix4x4):
+        raise TypeException('prevInstanceLocal', value, QMatrix4x4)
+      #  writes the data member QMatrix4x4
+      #      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceLocal
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData17prevIns'
+          'tanceLocal',
+          self._valueOf(value),
+      )
+
+    @prevInstanceGlobal.SET
+    def _setPrevInstanceGlobal(self, value: QMatrix4x4) -> None:
+      """
+      Writes Qt's data member 'QMatrix4x4
+      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceGlobal'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QMatrix4x4
+      if not isinstance(value, QMatrix4x4):
+        raise TypeException('prevInstanceGlobal', value, QMatrix4x4)
+      #  writes the data member QMatrix4x4
+      #      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceGlobal
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData18prevIns'
+          'tanceGlobal',
+          self._valueOf(value),
+      )
+
+    @lastPrevBoneTextureDataSize.SET
+    def _setLastPrevBoneTextureDataSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastPrevBoneTextureDataSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('lastPrevBoneTextureDataSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastPrevBoneTextureDataSize
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData27lastPre'
+          'vBoneTextureDataSize',
+          self._valueOf(value),
+      )
+
+    @lastPrevInstanceTextureDataSize.SET
+    def _setLastPrevInstanceTextureDataSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastPrevInstanceTextureDataSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('lastPrevInstanceTextureDataSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastPrevInstanceTextureDataSize
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData31lastPre'
+          'vInstanceTextureDataSize',
+          self._valueOf(value),
+      )
+
+    @lastPrevMorphWeightTextureDataSize.SET
+    def _setLastPrevMorphWeightTextureDataSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastPrevMorphWeightTextureDataSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException(
+            'lastPrevMorphWeightTextureDataSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastPrevMorphWeightTextureDataSize
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData34lastPre'
+          'vMorphWeightTextureDataSize',
+          self._valueOf(value),
+      )
+
+    @lastCurrentMorphWeightTextureDataSize.SET
+    def _setLastCurrentMorphWeightTextureDataSize(
+        self,
+        value: QSize,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGRenderMotionVectorMap::MotionStoreData::lastCurrentMorphWeightTextureDataSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException(
+            'lastCurrentMorphWeightTextureDataSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      lastCurrentMorphWeightTextureDataSize
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData37lastCur'
+          'rentMorphWeightTextureDataSize',
+          self._valueOf(value),
+      )
+
+    @frameAge.SET
+    def _setFrameAge(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGRenderMotionVectorMap::MotionStoreData::frameAge'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('frameAge', value, int)
+      #  writes the data member int
+      #      QSSGRenderMotionVectorMap::MotionStoreData::frameAge
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData8frameAge',
+          value,
+      )
+
+    @visitedThisFrame.SET
+    def _setVisitedThisFrame(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGRenderMotionVectorMap::MotionStoreData::visitedThisFrame'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('visitedThisFrame', value, bool)
+      #  writes the data member bool
+      #      QSSGRenderMotionVectorMap::MotionStoreData::visitedThisFrame
+      self.uglySide.call(
+          'ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData16visited'
+          'ThisFrame',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MotionStoreData:
+      """
+      Gives a new QSSGRenderMotionVectorMap::MotionStoreData made by Qt's
+      copy constructor: a C++ QSSGRenderMotionVectorMap::MotionStoreData of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSSGRenderMotionVectorMap.MotionStoreData(self)
+
+    def __deepcopy__(self, memo: dict) -> MotionStoreData:
+      """As '__copy__': C++ copies a QSSGRenderMotionVectorMap::MotionStoreData whole."""
+      return QSSGRenderMotionVectorMap.MotionStoreData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderMotionVectorMap::MotionStoreData::MotionStoreData()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendermotionvectormap-motionstoredata.html
+      """
+      #  QSSGRenderMotionVectorMap::MotionStoreData::MotionStoreData()
+      self._noteCreation(
+          QSSGRenderMotionVectorMap.MotionStoreData, lambda: Rituals.call(
+              'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGRenderMotionVectorMap.MotionStoreData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderMotionVectorMap::MotionStoreData::MotionStoreData(const
+      QSSGRenderMotionVectorMap::MotionStoreData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendermotionvectormap-motionstoredata.html
+
+      Parameters
+      ----------
+
+      other : QSSGRenderMotionVectorMap.MotionStoreData
+        Passed on as a value: Qt reads the C++
+        QSSGRenderMotionVectorMap::MotionStoreData, which stays Python's own.
+      """
+      #  QSSGRenderMotionVectorMap::MotionStoreData::MotionStoreData(const
+      #      QSSGRenderMotionVectorMap::MotionStoreData &other)
+      self._noteCreation(
+          QSSGRenderMotionVectorMap.MotionStoreData, lambda: Rituals.call(
+              'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,6 +1197,31 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QSSGRenderMotionVectorMap19cleanupStaleEntriesEv',
     )
 
+  @overload(MotionStoreData)
+  def releaseEntryResources(self, entry: MotionStoreData) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData
+    &entry)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendermotionvectormap.html
+
+    Parameters
+    ----------
+
+    entry : MotionStoreData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData
+    #      &entry)
+    self.uglySide.call(
+        'ritual_ZN25QSSGRenderMotionVectorMap21releaseEntryResourcesERNS_15'
+        'MotionStoreDataE',
+        self._addressOf(entry),
+    )
+
   @staticmethod
   def loadAndReleaseIfNeeded(*__, **_) -> Never:
     """
@@ -704,21 +1240,6 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
         "has no cute class yet.")
 
   @staticmethod
-  def releaseEntryResources(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData
-    &entry)': names 'QSSGRenderMotionVectorMap::MotionStoreData', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderMotionVectorMap.releaseEntryResources' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData "
-        "&entry)': names 'QSSGRenderMotionVectorMap::MotionStoreData', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def trackMotionData(*__, **_) -> Never:
     """
     Qt's 'MotionResultData QSSGRenderMotionVectorMap::trackMotionData(const
@@ -726,7 +1247,8 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     QMatrix4x4 &currentInstanceLocal, const QMatrix4x4
     &currentInstanceGlobal, QSSGRenderTextureData *currentBoneTextureData,
     QSSGRenderInstanceTable *currentInstanceTable, const QVector<float>
-    &currentMorphWeights)': names 'void', which has no cute class yet.
+    &currentMorphWeights)': names 'QVector<float>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderMotionVectorMap.trackMotionData' has no cute function "
@@ -736,5 +1258,5 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
         "&currentInstanceLocal, const QMatrix4x4 &currentInstanceGlobal, "
         "QSSGRenderTextureData *currentBoneTextureData, "
         "QSSGRenderInstanceTable *currentInstanceTable, const "
-        "QVector<float> &currentMorphWeights)': names 'void', which has no "
-        "cute class yet.")
+        "QVector<float> &currentMorphWeights)': names 'QVector<float>', "
+        "which has no cute class yet.")

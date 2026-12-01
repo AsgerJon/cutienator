@@ -14,19 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QVariant
+  from ..QtGui import QShortcutEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,16 +55,17 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickShortcut that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'sequence',
+  call so far, 28 names in all: 'metaObject', 'tr', 'sequence',
   'setSequence', 'sequences', 'setSequences', 'nativeText', 'portableText',
   'isEnabled', 'setEnabled', 'autoRepeat', 'setAutoRepeat', 'context',
   'setContext', 'sequenceChanged', 'sequencesChanged', 'nativeTextChanged',
   'portableTextChanged', 'enabledChanged', 'autoRepeatChanged',
   'contextChanged', 'activated', 'activatedAmbiguously', 'classBegin',
-  'componentComplete', 'event'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQuickShortcut that Python can read
-  are attributes, 4 in all: 'm_enabled', 'm_completed', 'm_autorepeat',
-  'm_context'; see the section 'NAMESPACE'.
+  'componentComplete', 'event', 'grabShortcut', 'ungrabShortcut'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShortcut that Python can read are attributes, 6 in all: 'm_enabled',
+  'm_completed', 'm_autorepeat', 'm_context', 'm_shortcut', 'm_shortcuts';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,15 +76,6 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickShortcut::~QQuickShortcut()': the destructor: Python never
     removes a C++ QQuickShortcut.
-  - Qt's 'void QQuickShortcut::setEnabled(Shortcut &shortcut, bool enabled)':
-    names 'QQuickShortcut::Shortcut', which has no cute class yet.
-  - Qt's 'void QQuickShortcut::setAutoRepeat(Shortcut &shortcut, bool
-    repeat)': names 'QQuickShortcut::Shortcut', which has no cute class yet.
-  - Qt's 'void QQuickShortcut::grabShortcut(Shortcut &shortcut,
-    Qt::ShortcutContext context)': names 'QQuickShortcut::Shortcut', which
-    has no cute class yet.
-  - Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': names
-    'QQuickShortcut::Shortcut', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -102,10 +96,297 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuickShortcut. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickShortcut that has no cute function yet,
-    'grabShortcut', 'ungrabShortcut', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuickShortcut, each a class in here as in
+  #  C++.
+
+  class Shortcut(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickShortcut::Shortcut: a plain Python object
+    standing in front of one C++ QQuickShortcut::Shortcut.
+
+    C++ hands a QQuickShortcut::Shortcut around as a copy, so every C++
+    QQuickShortcut::Shortcut behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickShortcut::Shortcut that has a ritual and
+    that Python can call so far, 1 name in all: 'matches'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickShortcut::Shortcut that Python can read are attributes, 3 in all:
+    'id', 'userValue', 'keySequence'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickShortcut::Shortcut::~Shortcut()': the destructor: Python
+      removes its C++ QQuickShortcut::Shortcut by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickShortcut::Shortcut is created at the first use, not by
+      'QQuickShortcut::Shortcut(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickShortcut::Shortcut back gives a copy the
+      ritual made for Python, in a new cute QQuickShortcut::Shortcut.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QShortcutEvent = WAIT['QShortcutEvent']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickShortcut::Shortcut'
+
+    #  Qt's '~QQuickShortcut::Shortcut()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuickShortcut::Shortcut behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14QQuickShortcut8ShortcutD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickShortcut::Shortcut, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    id = Field()
+    userValue = Field()
+    keySequence = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.GET
+    def _getId(self) -> int:
+      """
+      Reads Qt's data member 'int QQuickShortcut::Shortcut::id'.
+      """
+      #  reads the data member int QQuickShortcut::Shortcut::id
+      return self.uglySide.call('ritual_get_14QQuickShortcut8Shortcut2id')
+
+    @userValue.GET
+    def _getUserValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant QQuickShortcut::Shortcut::userValue'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickShortcut::Shortcut. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QVariant QQuickShortcut::Shortcut::userValue
+      address = self.uglySide.call(
+          'ritual_get_14QQuickShortcut8Shortcut9userValue',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @keySequence.GET
+    def _getKeySequence(self) -> QKeySequence:
+      """
+      Reads Qt's data member 'QKeySequence
+      QQuickShortcut::Shortcut::keySequence' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQuickShortcut::Shortcut. It keeps this object alive while it is held.
+      """
+      #  reads the data member QKeySequence
+      #      QQuickShortcut::Shortcut::keySequence
+      address = self.uglySide.call(
+          'ritual_get_14QQuickShortcut8Shortcut11keySequence',
+      )
+      from ..QtGui import QKeySequence
+      return QKeySequence._cuteInside(address, self)
+
+    @overload(QShortcutEvent)
+    @overload(NoneType)
+    def matches(self, event: Optional[QShortcutEvent]) -> bool:
+      """
+      Calls Qt's 'bool QQuickShortcut::Shortcut::matches(QShortcutEvent
+      *event) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshortcut-shortcut.html#matches
+
+      Parameters
+      ----------
+
+      event : Optional[QShortcutEvent]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  bool QQuickShortcut::Shortcut::matches(QShortcutEvent *event) const
+      return self.uglySide.call(
+          'ritual_ZNK14QQuickShortcut8Shortcut7matchesEP14QShortcutEvent',
+          self._addressOf(event),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.SET
+    def _setId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuickShortcut::Shortcut::id'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('id', value, int)
+      #  writes the data member int QQuickShortcut::Shortcut::id
+      self.uglySide.call('ritual_set_14QQuickShortcut8Shortcut2id', value)
+
+    @userValue.SET
+    def _setUserValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant QQuickShortcut::Shortcut::userValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('userValue', value, QVariant)
+      #  writes the data member QVariant QQuickShortcut::Shortcut::userValue
+      self.uglySide.call(
+          'ritual_set_14QQuickShortcut8Shortcut9userValue',
+          self._valueOf(value),
+      )
+
+    @keySequence.SET
+    def _setKeySequence(self, value: QKeySequence) -> None:
+      """
+      Writes Qt's data member 'QKeySequence
+      QQuickShortcut::Shortcut::keySequence'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QKeySequence
+      if not isinstance(value, QKeySequence):
+        raise TypeException('keySequence', value, QKeySequence)
+      #  writes the data member QKeySequence
+      #      QQuickShortcut::Shortcut::keySequence
+      self.uglySide.call(
+          'ritual_set_14QQuickShortcut8Shortcut11keySequence',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Shortcut:
+      """
+      Gives a new QQuickShortcut::Shortcut made by Qt's copy constructor: a
+      C++ QQuickShortcut::Shortcut of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQuickShortcut.Shortcut(self)
+
+    def __deepcopy__(self, memo: dict) -> Shortcut:
+      """As '__copy__': C++ copies a QQuickShortcut::Shortcut whole."""
+      return QQuickShortcut.Shortcut(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQuickShortcut::Shortcut::Shortcut()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshortcut-shortcut.html#Shortcut
+      """
+      #  QQuickShortcut::Shortcut::Shortcut()
+      self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.call(
+          'ritual_ZN14QQuickShortcut8ShortcutC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickShortcut.Shortcut) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShortcut::Shortcut::Shortcut(const QQuickShortcut::Shortcut
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshortcut-shortcut.html#Shortcut
+
+      Parameters
+      ----------
+
+      other : QQuickShortcut.Shortcut
+        Passed on as a value: Qt reads the C++ QQuickShortcut::Shortcut,
+        which stays Python's own.
+      """
+      #  QQuickShortcut::Shortcut::Shortcut(const QQuickShortcut::Shortcut
+      #      &other)
+      self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.call(
+          'ritual_ZN14QQuickShortcut8ShortcutC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickShortcut::Shortcut>': the list of
+  #  QQuickShortcut::Shortcut, which 'QList[Shortcut]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQuickShortcut::Shortcut.
+  QList.createKind(
+      Shortcut, 'value',
+      make='ritual_list_make_QQuickShortcut__Shortcut',
+      add='ritual_list_add_QQuickShortcut__Shortcut',
+      size='ritual_list_size_QQuickShortcut__Shortcut',
+      at='ritual_list_at_QQuickShortcut__Shortcut',
+      drop='ritual_list_drop_QQuickShortcut__Shortcut',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +442,13 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShortcut'
+  #  The signals Qt declares in QQuickShortcut, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sequenceChanged', 'sequencesChanged', 'nativeTextChanged',
+      'portableTextChanged', 'enabledChanged', 'autoRepeatChanged',
+      'contextChanged', 'activated', 'activatedAmbiguously',
+  )
 
   #  Qt's QQuickShortcut is built on more than one class. The part of a C++
   #  QQuickShortcut that belongs to a class after the first begins somewhere
@@ -189,6 +477,8 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   m_completed = Field()
   m_autorepeat = Field()
   m_context = Field()
+  m_shortcut = Field()
+  m_shortcuts = Field()
 
   #  Virtual Variables
 
@@ -229,6 +519,30 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     return Qt.ShortcutContext(self.uglySide.call(
         'ritual_get_14QQuickShortcut9m_context',
     ))
+
+  @m_shortcut.GET
+  def _getM_shortcut(self) -> Shortcut:
+    """
+    Reads Qt's data member 'QQuickShortcut::Shortcut
+    QQuickShortcut::m_shortcut' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuickShortcut. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member Shortcut QQuickShortcut::m_shortcut
+    address = self.uglySide.call('ritual_get_14QQuickShortcut10m_shortcut')
+    return QQuickShortcut.Shortcut._cuteInside(address, self)
+
+  @m_shortcuts.GET
+  def _getM_shortcuts(self) -> QList[Shortcut]:
+    """
+    Reads Qt's data member 'QList<QQuickShortcut::Shortcut>
+    QQuickShortcut::m_shortcuts' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuickShortcut.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Shortcut> QQuickShortcut::m_shortcuts
+    address = self.uglySide.call('ritual_get_14QQuickShortcut11m_shortcuts')
+    return QList[QQuickShortcut.Shortcut]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -397,6 +711,37 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     #  writes the data member Qt::ShortcutContext QQuickShortcut::m_context
     self.uglySide.call('ritual_set_14QQuickShortcut9m_context', value.value)
 
+  @m_shortcut.SET
+  def _setM_shortcut(self, value: Shortcut) -> None:
+    """
+    Writes Qt's data member 'QQuickShortcut::Shortcut
+    QQuickShortcut::m_shortcut'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShortcut.Shortcut):
+      raise TypeException('m_shortcut', value, QQuickShortcut.Shortcut)
+    #  writes the data member Shortcut QQuickShortcut::m_shortcut
+    self.uglySide.call(
+        'ritual_set_14QQuickShortcut10m_shortcut', self._valueOf(value),
+    )
+
+  @m_shortcuts.SET
+  def _setM_shortcuts(self, value: QList[Shortcut]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickShortcut::Shortcut>
+    QQuickShortcut::m_shortcuts'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickShortcut.Shortcut](value)
+    if not isinstance(value, QList[QQuickShortcut.Shortcut]):
+      raise TypeException(
+          'm_shortcuts', value, QList[QQuickShortcut.Shortcut])
+    #  writes the data member QList<Shortcut> QQuickShortcut::m_shortcuts
+    self.uglySide.call(
+        'ritual_set_14QQuickShortcut11m_shortcuts', self._valueOf(value),
+    )
+
   @overload(QVariant)
   def setSequence(self, sequence: QVariant) -> None:
     """
@@ -455,6 +800,30 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     #  void QQuickShortcut::setEnabled(bool enabled)
     self.uglySide.call('ritual_ZN14QQuickShortcut10setEnabledEb', enabled)
 
+  @overload(Shortcut, bool)
+  def setEnabled(self, shortcut: Shortcut, enabled: bool) -> None:
+    """
+    Calls Qt's 'void QQuickShortcut::setEnabled(Shortcut &shortcut, bool
+    enabled)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickshortcut.html#setEnabled
+
+    Parameters
+    ----------
+
+    shortcut : Shortcut
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    enabled : bool
+      Passed on as it is.
+    """
+    #  void QQuickShortcut::setEnabled(Shortcut &shortcut, bool enabled)
+    self.uglySide.call(
+        'ritual_ZN14QQuickShortcut10setEnabledERNS_8ShortcutEb',
+        self._addressOf(shortcut), enabled,
+    )
+
   @overload(bool)
   def setAutoRepeat(self, repeat: bool) -> None:
     """
@@ -470,6 +839,30 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     """
     #  void QQuickShortcut::setAutoRepeat(bool repeat)
     self.uglySide.call('ritual_ZN14QQuickShortcut13setAutoRepeatEb', repeat)
+
+  @overload(Shortcut, bool)
+  def setAutoRepeat(self, shortcut: Shortcut, repeat: bool) -> None:
+    """
+    Calls Qt's 'void QQuickShortcut::setAutoRepeat(Shortcut &shortcut, bool
+    repeat)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickshortcut.html#setAutoRepeat
+
+    Parameters
+    ----------
+
+    shortcut : Shortcut
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    repeat : bool
+      Passed on as it is.
+    """
+    #  void QQuickShortcut::setAutoRepeat(Shortcut &shortcut, bool repeat)
+    self.uglySide.call(
+        'ritual_ZN14QQuickShortcut13setAutoRepeatERNS_8ShortcutEb',
+        self._addressOf(shortcut), repeat,
+    )
 
   @overload(Qt.ShortcutContext)
   def setContext(self, context: Qt.ShortcutContext) -> None:
@@ -679,26 +1072,52 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       ritual = 'ritual_own_ZN14QQuickShortcut5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
-  @staticmethod
-  def grabShortcut(*__, **_) -> Never:
+  @overload(Shortcut, Qt.ShortcutContext)
+  def grabShortcut(
+      self,
+      shortcut: Shortcut,
+      context: Qt.ShortcutContext,
+  ) -> None:
     """
-    Qt's 'void QQuickShortcut::grabShortcut(Shortcut &shortcut,
-    Qt::ShortcutContext context)': names 'QQuickShortcut::Shortcut', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickShortcut.grabShortcut' has no cute function yet. Qt's 'void "
-        "QQuickShortcut::grabShortcut(Shortcut &shortcut, "
-        "Qt::ShortcutContext context)': names 'QQuickShortcut::Shortcut', "
-        "which has no cute class yet.")
+    Calls Qt's 'void QQuickShortcut::grabShortcut(Shortcut &shortcut,
+    Qt::ShortcutContext context)'.
 
-  @staticmethod
-  def ungrabShortcut(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qquickshortcut.html#grabShortcut
+
+    Parameters
+    ----------
+
+    shortcut : Shortcut
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    context : Qt.ShortcutContext
+      Passed on as its number.
     """
-    Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': names
-    'QQuickShortcut::Shortcut', which has no cute class yet.
+    #  void QQuickShortcut::grabShortcut(Shortcut &shortcut,
+    #      Qt::ShortcutContext context)
+    self.uglySide.call(
+        'ritual_ZN14QQuickShortcut12grabShortcutERNS_8ShortcutEN2Qt15Shortc'
+        'utContextE',
+        self._addressOf(shortcut), context.value,
+    )
+
+  @overload(Shortcut)
+  def ungrabShortcut(self, shortcut: Shortcut) -> None:
     """
-    raise NotImplementedError(
-        "'QQuickShortcut.ungrabShortcut' has no cute function yet. Qt's "
-        "'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': names "
-        "'QQuickShortcut::Shortcut', which has no cute class yet.")
+    Calls Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickshortcut.html#ungrabShortcut
+
+    Parameters
+    ----------
+
+    shortcut : Shortcut
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)
+    self.uglySide.call(
+        'ritual_ZN14QQuickShortcut14ungrabShortcutERNS_8ShortcutE',
+        self._addressOf(shortcut),
+    )

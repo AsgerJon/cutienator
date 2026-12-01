@@ -12,6 +12,7 @@ QNetworkAccessBackend binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList, QObject
 from . import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice, QMetaObject
   from ..QtCore import QUrl, QVariant
@@ -61,19 +62,19 @@ class QNetworkAccessBackend(QObject):
   -----------
 
   Every function of Qt's QNetworkAccessBackend that has a ritual and that
-  Python can call so far, 43 names in all: 'metaObject', 'tr',
+  Python can call so far, 45 names in all: 'metaObject', 'tr', 'd_func',
   'securityFeatures', 'targetTypes', 'ioFeatures',
   'needsResetableUploadData', 'start', 'open', 'close',
   'setSslConfiguration', 'sslConfiguration', 'ignoreSslErrors',
-  'bytesAvailable', 'readPointer', 'advanceReadPointer', 'wantToRead',
-  'proxyList', 'url', 'setUrl', 'header', 'setHeader', 'rawHeader',
-  'setRawHeader', 'headers', 'setHeaders', 'operation', 'isCachingEnabled',
-  'setCachingEnabled', 'setAttribute', 'createUploadByteDevice',
-  'uploadByteDevice', 'networkCache', 'readyRead', 'finished', 'error',
-  'proxyAuthenticationRequired', 'authenticationRequired', 'metaDataChanged',
-  'redirectionRequested', 'setReplyPrivate', 'setManagerPrivate',
-  'isSynchronous', 'setSynchronous'. It can be made from Python, in 4 ways;
-  see '__init__'.
+  'bytesAvailable', 'readPointer', 'advanceReadPointer', 'read',
+  'wantToRead', 'proxyList', 'url', 'setUrl', 'header', 'setHeader',
+  'rawHeader', 'setRawHeader', 'headers', 'setHeaders', 'operation',
+  'isCachingEnabled', 'setCachingEnabled', 'setAttribute',
+  'createUploadByteDevice', 'uploadByteDevice', 'networkCache', 'readyRead',
+  'finished', 'error', 'proxyAuthenticationRequired',
+  'authenticationRequired', 'metaDataChanged', 'redirectionRequested',
+  'setReplyPrivate', 'setManagerPrivate', 'isSynchronous', 'setSynchronous'.
+  It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,16 +83,11 @@ class QNetworkAccessBackend(QObject):
     Qt's own inner workings.
   - Qt's 'int QNetworkAccessBackend::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QNetworkAccessBackendPrivate *QNetworkAccessBackend::d_func()':
-    gives 'QNetworkAccessBackendPrivate', which has no cute class yet.
   - Qt's 'const QNetworkAccessBackendPrivate *QNetworkAccessBackend::d_func()
-    const': gives 'QNetworkAccessBackendPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QNetworkAccessBackendPrivate
+    *QNetworkAccessBackend::d_func()' takes.
   - Qt's 'QNetworkAccessBackend::~QNetworkAccessBackend()': the destructor:
     Python never removes a C++ QNetworkAccessBackend.
-  - Qt's 'qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'void QNetworkAccessBackend::setHeaders(QHttpHeaders &&newHeaders)':
     takes a type Python has no way to hand over yet.
 
@@ -114,9 +110,6 @@ class QNetworkAccessBackend(QObject):
   - Qt tells when it has removed the C++ QNetworkAccessBackend. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QNetworkAccessBackend that has no cute function yet,
-    'read', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkAccessBackend, each a class in here
@@ -1037,6 +1030,23 @@ class QNetworkAccessBackend(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QNetworkAccessBackendPrivate
+    *QNetworkAccessBackend::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkaccessbackend.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QNetworkAccessBackendPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QNetworkAccessBackendPrivate *QNetworkAccessBackend::d_func()
+    return self.uglySide.call('ritual_ZN21QNetworkAccessBackend6d_funcEv')
+
   def start(self) -> bool:
     """
     Calls Qt's 'bool QNetworkAccessBackend::start()'.
@@ -1147,6 +1157,34 @@ class QNetworkAccessBackend(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QNetworkAccessBackend18advanceReadPointerEx'
     self.uglySide.call(ritual, distance)
+
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QNetworkAccessBackend::read(char *data, qint64
+    maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkaccessbackend.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN21QNetworkAccessBackend4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QNetworkAccessBackend4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   def wantToRead(self) -> bool:
     """
@@ -1341,16 +1379,3 @@ class QNetworkAccessBackend(QObject):
         'ritual_ZN21QNetworkAccessBackend20redirectionRequestedERK4QUrl',
         self._valueOf(destination),
     )
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QNetworkAccessBackend.read' has no cute function yet. Qt's "
-        "'qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)': "
-        "takes the address of numbers Qt writes, 'char', and Python cannot "
-        "know how many Qt writes there.")

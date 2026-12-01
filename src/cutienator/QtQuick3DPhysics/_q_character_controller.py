@@ -51,11 +51,11 @@ class QCharacterController(QAbstractPhysicsBody):
   -----------
 
   Every function of Qt's QCharacterController that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr', 'movement',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'movement',
   'setMovement', 'gravity', 'setGravity', 'getDisplacement', 'getTeleport',
-  'midAirControl', 'setMidAirControl', 'teleport', 'enableShapeHitCallback',
-  'setEnableShapeHitCallback', 'movementChanged', 'gravityChanged',
-  'midAirControlChanged', 'collisionsChanged',
+  'midAirControl', 'setMidAirControl', 'teleport', 'createPhysXBackend',
+  'enableShapeHitCallback', 'setEnableShapeHitCallback', 'movementChanged',
+  'gravityChanged', 'midAirControlChanged', 'collisionsChanged',
   'enableShapeHitCallbackChanged', 'shapeHit'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QCharacterController that
   Python can read are attributes, 8 in all: 'm_movement', 'm_gravity',
@@ -75,8 +75,6 @@ class QCharacterController(QAbstractPhysicsBody):
   - Qt's 'void QCharacterController::setCollisions(const Collisions
     &newCollisions)': names 'QCharacterController::Collisions', which has no
     cute class yet.
-  - Qt's 'QAbstractPhysXNode *QCharacterController::createPhysXBackend()':
-    gives 'QAbstractPhysXNode', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -174,6 +172,12 @@ class QCharacterController(QAbstractPhysicsBody):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCharacterController'
+  #  The signals Qt declares in QCharacterController, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'movementChanged', 'gravityChanged', 'midAirControlChanged',
+      'collisionsChanged', 'enableShapeHitCallbackChanged', 'shapeHit',
+  )
 
   #  Fallback Variables
 
@@ -716,6 +720,26 @@ class QCharacterController(QAbstractPhysicsBody):
     self.uglySide.call(
         'ritual_ZN20QCharacterController8teleportERK9QVector3D',
         self._valueOf(position),
+    )
+
+  def createPhysXBackend(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractPhysXNode
+    *QCharacterController::createPhysXBackend()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcharactercontroller.html#createPhysXBackend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractPhysXNode *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QAbstractPhysXNode *QCharacterController::createPhysXBackend()
+    return self.uglySide.call(
+        'ritual_ZN20QCharacterController18createPhysXBackendEv',
     )
 
   def movementChanged(self) -> None:

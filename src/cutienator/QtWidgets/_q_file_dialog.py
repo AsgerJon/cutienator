@@ -296,18 +296,35 @@ class QFileDialog(QDialog):
     )
 
   @staticmethod
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, str)
+  @overload(NoneType, str)
+  @overload(QWidget, str, QUrl)
+  @overload(NoneType, str, QUrl)
+  @overload(QWidget, str, QUrl, str)
+  @overload(NoneType, str, QUrl, str)
+  @overload(QWidget, str, QUrl, str, QString)
+  @overload(QWidget, str, QUrl, str, NoneType)
+  @overload(NoneType, str, QUrl, str, QString)
+  @overload(NoneType, str, QUrl, str, NoneType)
+  @overload(QWidget, str, QUrl, str, QString, Options)
+  @overload(QWidget, str, QUrl, str, NoneType, Options)
+  @overload(NoneType, str, QUrl, str, QString, Options)
+  @overload(NoneType, str, QUrl, str, NoneType, Options)
   @overload(QWidget, str, QUrl, str, QString, Options, QStringList)
   @overload(QWidget, str, QUrl, str, NoneType, Options, QStringList)
   @overload(NoneType, str, QUrl, str, QString, Options, QStringList)
   @overload(NoneType, str, QUrl, str, NoneType, Options, QStringList)
   def getOpenFileUrl(
-      parent: Optional[QWidget],
-      caption: str,
-      dir: QUrl,
-      filter: str,
-      selectedFilter: Optional[QString],
-      options: Options,
-      supportedSchemes: QStringList,
+      parent: Optional[QWidget] = None,
+      caption: str = '',
+      dir: Optional[QUrl] = None,
+      filter: str = '',
+      selectedFilter: Optional[QString] = None,
+      options: Options = Options(),
+      supportedSchemes: Optional[QStringList] = None,
   ) -> QUrl:
     """
     Calls Qt's 'QUrl QFileDialog::getOpenFileUrl(QWidget *parent, const
@@ -321,28 +338,33 @@ class QFileDialog(QDialog):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
-    dir : QUrl
+    dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+      May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
     filter : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     options : Options
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      Options().
 
-    supportedSchemes : QStringList
+    supportedSchemes : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -354,6 +376,11 @@ class QFileDialog(QDialog):
     #      &caption, const QUrl &dir, const QString &filter, QString
     #      *selectedFilter, Options options, const QStringList
     #      &supportedSchemes)
+    if dir is None:
+      from ..QtCore import QUrl
+      dir = QUrl()
+    if supportedSchemes is None:
+      supportedSchemes = QStringList()
     address = Rituals.call(
         'ritual_ZN11QFileDialog14getOpenFileUrlEP7QWidgetRK7QStringRK4QUrlS'
         '4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
@@ -441,18 +468,35 @@ class QFileDialog(QDialog):
     )
 
   @staticmethod
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, str)
+  @overload(NoneType, str)
+  @overload(QWidget, str, QUrl)
+  @overload(NoneType, str, QUrl)
+  @overload(QWidget, str, QUrl, str)
+  @overload(NoneType, str, QUrl, str)
+  @overload(QWidget, str, QUrl, str, QString)
+  @overload(QWidget, str, QUrl, str, NoneType)
+  @overload(NoneType, str, QUrl, str, QString)
+  @overload(NoneType, str, QUrl, str, NoneType)
+  @overload(QWidget, str, QUrl, str, QString, Options)
+  @overload(QWidget, str, QUrl, str, NoneType, Options)
+  @overload(NoneType, str, QUrl, str, QString, Options)
+  @overload(NoneType, str, QUrl, str, NoneType, Options)
   @overload(QWidget, str, QUrl, str, QString, Options, QStringList)
   @overload(QWidget, str, QUrl, str, NoneType, Options, QStringList)
   @overload(NoneType, str, QUrl, str, QString, Options, QStringList)
   @overload(NoneType, str, QUrl, str, NoneType, Options, QStringList)
   def getSaveFileUrl(
-      parent: Optional[QWidget],
-      caption: str,
-      dir: QUrl,
-      filter: str,
-      selectedFilter: Optional[QString],
-      options: Options,
-      supportedSchemes: QStringList,
+      parent: Optional[QWidget] = None,
+      caption: str = '',
+      dir: Optional[QUrl] = None,
+      filter: str = '',
+      selectedFilter: Optional[QString] = None,
+      options: Options = Options(),
+      supportedSchemes: Optional[QStringList] = None,
   ) -> QUrl:
     """
     Calls Qt's 'QUrl QFileDialog::getSaveFileUrl(QWidget *parent, const
@@ -466,28 +510,33 @@ class QFileDialog(QDialog):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
-    dir : QUrl
+    dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+      May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
     filter : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     options : Options
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      Options().
 
-    supportedSchemes : QStringList
+    supportedSchemes : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -499,6 +548,11 @@ class QFileDialog(QDialog):
     #      &caption, const QUrl &dir, const QString &filter, QString
     #      *selectedFilter, Options options, const QStringList
     #      &supportedSchemes)
+    if dir is None:
+      from ..QtCore import QUrl
+      dir = QUrl()
+    if supportedSchemes is None:
+      supportedSchemes = QStringList()
     address = Rituals.call(
         'ritual_ZN11QFileDialog14getSaveFileUrlEP7QWidgetRK7QStringRK4QUrlS'
         '4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
@@ -566,14 +620,23 @@ class QFileDialog(QDialog):
     )
 
   @staticmethod
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, str)
+  @overload(NoneType, str)
+  @overload(QWidget, str, QUrl)
+  @overload(NoneType, str, QUrl)
+  @overload(QWidget, str, QUrl, Options)
+  @overload(NoneType, str, QUrl, Options)
   @overload(QWidget, str, QUrl, Options, QStringList)
   @overload(NoneType, str, QUrl, Options, QStringList)
   def getExistingDirectoryUrl(
-      parent: Optional[QWidget],
-      caption: str,
-      dir: QUrl,
-      options: Options,
-      supportedSchemes: QStringList,
+      parent: Optional[QWidget] = None,
+      caption: str = '',
+      dir: Optional[QUrl] = None,
+      options: Options = Options.ShowDirsOnly,
+      supportedSchemes: Optional[QStringList] = None,
   ) -> QUrl:
     """
     Calls Qt's 'QUrl QFileDialog::getExistingDirectoryUrl(QWidget *parent,
@@ -588,21 +651,25 @@ class QFileDialog(QDialog):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
-    dir : QUrl
+    dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+      May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
     options : Options
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      Options.ShowDirsOnly.
 
-    supportedSchemes : QStringList
+    supportedSchemes : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -613,6 +680,11 @@ class QFileDialog(QDialog):
     #  QUrl QFileDialog::getExistingDirectoryUrl(QWidget *parent, const
     #      QString &caption, const QUrl &dir, Options options, const
     #      QStringList &supportedSchemes)
+    if dir is None:
+      from ..QtCore import QUrl
+      dir = QUrl()
+    if supportedSchemes is None:
+      supportedSchemes = QStringList()
     address = Rituals.call(
         'ritual_ZN11QFileDialog23getExistingDirectoryUrlEP7QWidgetRK7QStrin'
         'gRK4QUrl6QFlagsINS_6OptionEERK5QListIS2_E',
@@ -700,18 +772,35 @@ class QFileDialog(QDialog):
     return QStringList._cuteOwning(address)
 
   @staticmethod
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, str)
+  @overload(NoneType, str)
+  @overload(QWidget, str, QUrl)
+  @overload(NoneType, str, QUrl)
+  @overload(QWidget, str, QUrl, str)
+  @overload(NoneType, str, QUrl, str)
+  @overload(QWidget, str, QUrl, str, QString)
+  @overload(QWidget, str, QUrl, str, NoneType)
+  @overload(NoneType, str, QUrl, str, QString)
+  @overload(NoneType, str, QUrl, str, NoneType)
+  @overload(QWidget, str, QUrl, str, QString, Options)
+  @overload(QWidget, str, QUrl, str, NoneType, Options)
+  @overload(NoneType, str, QUrl, str, QString, Options)
+  @overload(NoneType, str, QUrl, str, NoneType, Options)
   @overload(QWidget, str, QUrl, str, QString, Options, QStringList)
   @overload(QWidget, str, QUrl, str, NoneType, Options, QStringList)
   @overload(NoneType, str, QUrl, str, QString, Options, QStringList)
   @overload(NoneType, str, QUrl, str, NoneType, Options, QStringList)
   def getOpenFileUrls(
-      parent: Optional[QWidget],
-      caption: str,
-      dir: QUrl,
-      filter: str,
-      selectedFilter: Optional[QString],
-      options: Options,
-      supportedSchemes: QStringList,
+      parent: Optional[QWidget] = None,
+      caption: str = '',
+      dir: Optional[QUrl] = None,
+      filter: str = '',
+      selectedFilter: Optional[QString] = None,
+      options: Options = Options(),
+      supportedSchemes: Optional[QStringList] = None,
   ) -> QList[QUrl]:
     """
     Calls Qt's 'QList<QUrl> QFileDialog::getOpenFileUrls(QWidget *parent,
@@ -725,28 +814,33 @@ class QFileDialog(QDialog):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
-    dir : QUrl
+    dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+      May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
     filter : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     options : Options
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      Options().
 
-    supportedSchemes : QStringList
+    supportedSchemes : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -758,6 +852,11 @@ class QFileDialog(QDialog):
     #      QString &caption, const QUrl &dir, const QString &filter, QString
     #      *selectedFilter, Options options, const QStringList
     #      &supportedSchemes)
+    if dir is None:
+      from ..QtCore import QUrl
+      dir = QUrl()
+    if supportedSchemes is None:
+      supportedSchemes = QStringList()
     address = Rituals.call(
         'ritual_ZN11QFileDialog15getOpenFileUrlsEP7QWidgetRK7QStringRK4QUrl'
         'S4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
@@ -813,6 +912,13 @@ class QFileDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileDialog'
+  #  The signals Qt declares in QFileDialog, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'fileSelected', 'filesSelected', 'currentChanged', 'directoryEntered',
+      'urlSelected', 'urlsSelected', 'currentUrlChanged',
+      'directoryUrlEntered', 'filterSelected',
+  )
 
   #  What C++ makes a QFileDialog of, unasked, where a QFileDialog is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

@@ -55,12 +55,13 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
   -----------
 
   Every function of Qt's QQuickHoverHandler that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'event', 'isHovered',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'event', 'isHovered',
   'isBlocking', 'setBlocking', 'hoveredChanged', 'blockingChanged',
-  'componentComplete', 'wantsPointerEvent', 'handleEventPoint', 'setHovered'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuickHoverHandler that Python can read are attributes, 3 in all:
-  'm_hovered', 'm_hoveredTablet', 'm_blocking'; see the section 'NAMESPACE'.
+  'componentComplete', 'wantsPointerEvent', 'handleEventPoint', 'd_func',
+  'setHovered'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickHoverHandler that Python can read are
+  attributes, 3 in all: 'm_hovered', 'm_hoveredTablet', 'm_blocking'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,9 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickHoverHandler::~QQuickHoverHandler()': the destructor: Python
     never removes a C++ QQuickHoverHandler.
-  - Qt's 'QQuickHoverHandlerPrivate *QQuickHoverHandler::d_func()': gives
-    'QQuickHoverHandlerPrivate', which has no cute class yet.
   - Qt's 'const QQuickHoverHandlerPrivate *QQuickHoverHandler::d_func()
-    const': gives 'QQuickHoverHandlerPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickHoverHandlerPrivate
+    *QQuickHoverHandler::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -151,6 +151,9 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickHoverHandler'
+  #  The signals Qt declares in QQuickHoverHandler, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('hoveredChanged', 'blockingChanged')
 
   #  A C++ QQuickHoverHandler Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -486,3 +489,19 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
         '1QEventPoint',
         self._addressOf(ev), self._addressOf(point),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickHoverHandlerPrivate *QQuickHoverHandler::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickhoverhandler.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickHoverHandlerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickHoverHandlerPrivate *QQuickHoverHandler::d_func()
+    return self.uglySide.call('ritual_ZN18QQuickHoverHandler6d_funcEv')

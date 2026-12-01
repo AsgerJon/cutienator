@@ -135,6 +135,9 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformFontDialog'
+  #  The signals Qt declares in QQuickLabsPlatformFontDialog, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('fontChanged', 'currentFontChanged', 'optionsChanged')
 
   #  Fallback Variables
 

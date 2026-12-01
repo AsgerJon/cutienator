@@ -7,6 +7,7 @@ QDataStream binding of the Qt C++
 #  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -47,17 +48,17 @@ class QDataStream(QIODeviceBase):
   -----------
 
   Every function of Qt's QDataStream that has a ritual and that Python can
-  call so far, 24 names in all: 'device', 'setDevice', 'atEnd', 'status',
+  call so far, 26 names in all: 'device', 'setDevice', 'atEnd', 'status',
   'setStatus', 'resetStatus', 'floatingPointPrecision',
   'setFloatingPointPrecision', 'byteOrder', 'setByteOrder', 'version',
-  'setVersion', '__lshift__', '__bool__', 'writeBytes', 'writeRawData',
-  'skipRawData', 'startTransaction', 'commitTransaction',
+  'setVersion', '__lshift__', '__bool__', 'readRawData', 'writeBytes',
+  'writeRawData', 'skipRawData', 'startTransaction', 'commitTransaction',
   'rollbackTransaction', 'abortTransaction', 'isDeviceTransactionStarted',
-  'readQSizeType', 'writeQSizeType'. It can be made from Python, in 4 ways;
-  see '__init__'. The data members of Qt's QDataStream that Python can read
-  are attributes, 8 in all: 'dev', 'owndev', 'noswap', 'fpPrecision',
-  'q_status', 'byteorder', 'ver', 'transactionDepth'; see the section
-  'NAMESPACE'.
+  'readBlock', 'readQSizeType', 'writeQSizeType'. It can be made from Python,
+  in 4 ways; see '__init__'. The data members of Qt's QDataStream that Python
+  can read are attributes, 9 in all: 'd', 'dev', 'owndev', 'noswap',
+  'fpPrecision', 'q_status', 'byteorder', 'ver', 'transactionDepth'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,8 +95,6 @@ class QDataStream(QIODeviceBase):
     taking a number or text to change.
   - Qt's 'QDataStream &QDataStream::operator>>(char32_t &c)': an operator
     taking a number or text to change.
-  - Qt's 'QDataStream &QDataStream::operator<<(char i)': takes a single
-    letter as C has it.
   - Qt's 'QDataStream &QDataStream::operator<<(quint8 i)': takes in Python
     what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(qint16 i)': takes in Python
@@ -118,12 +117,6 @@ class QDataStream(QIODeviceBase):
     what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(char32_t c)': takes in Python
     what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'qint64 QDataStream::readRawData(char *a0, qint64 len)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'qint64 QDataStream::readBlock(char *data, qint64 len)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
   - Qt's 'QDataStream &operator<<(QDataStream &out, const QString &str)': an
     operator between other classes, written inside this one.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QString &str)': an
@@ -132,8 +125,6 @@ class QDataStream(QIODeviceBase):
     an operator between other classes, written inside this one.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QByteArray &ba)': an
     operator between other classes, written inside this one.
-  - Qt's 'reads the data member void *const QDataStream::d': gives 'void',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -152,9 +143,9 @@ class QDataStream(QIODeviceBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDataStream.
-  - Each name of Qt's QDataStream that has no cute function yet, 'readBlock',
-    'readBytes', 'readRawData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QDataStream that has no cute function yet, 'readBytes',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QDataStream, each a class in here as in C++,
@@ -313,6 +304,7 @@ class QDataStream(QIODeviceBase):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  d = Field()
   dev = Field()
   owndev = Field()
   noswap = Field()
@@ -327,6 +319,14 @@ class QDataStream(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QDataStream::d'.
+    """
+    #  reads the data member void *const QDataStream::d
+    return self.uglySide.call('ritual_get_11QDataStream1d')
 
   @dev.GET
   def _getDev(self) -> Optional[QIODevice]:
@@ -703,6 +703,33 @@ class QDataStream(QIODeviceBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def __lshift__(self, i: str) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QDataStream::operator<<(char i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator<<
+
+    Parameters
+    ----------
+
+    i : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QDataStream::operator<<(char i)
+    address = self.uglySide.call(
+        'ritual_ZN11QDataStreamlsEc', i.encode('latin-1'),
+    )
+    return QDataStream._cuteAt(address)
+
   @overload(int)
   def __lshift__(self, i: int) -> Optional[QDataStream]:
     """
@@ -751,7 +778,6 @@ class QDataStream(QIODeviceBase):
     address = self.uglySide.call('ritual_ZN11QDataStreamlsEf', f)
     return QDataStream._cuteAt(address)
 
-  @overload(str)
   @overload(NoneType)
   def __lshift__(self, str: Optional[str]) -> Optional[QDataStream]:
     """
@@ -913,6 +939,32 @@ class QDataStream(QIODeviceBase):
     #  void QDataStream::resetStatus()
     self.uglySide.call('ritual_ZN11QDataStream11resetStatusEv')
 
+  @overload(object, int)
+  def readRawData(self, s: object, len: int) -> int:
+    """
+    Calls Qt's 'qint64 QDataStream::readRawData(char *a0, qint64 len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#readRawData
+
+    Parameters
+    ----------
+
+    s : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    len : int
+      Passed on as it is.
+    """
+    #  qint64 QDataStream::readRawData(char *a0, qint64 len)
+    s = self._memoryOf(s, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN11QDataStream11readRawDataEPcx', s[0], len,
+    )
+
   @overload(bytes)
   def writeBytes(self, s: bytes) -> Optional[QDataStream]:
     """
@@ -1014,18 +1066,31 @@ class QDataStream(QIODeviceBase):
     #  void QDataStream::abortTransaction()
     self.uglySide.call('ritual_ZN11QDataStream16abortTransactionEv')
 
-  @staticmethod
-  def readBlock(*__, **_) -> Never:
+  @overload(object, int)
+  def readBlock(self, data: object, len: int) -> int:
     """
-    Qt's 'qint64 QDataStream::readBlock(char *data, qint64 len)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
+    Calls Qt's 'qint64 QDataStream::readBlock(char *data, qint64 len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#readBlock
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    len : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QDataStream.readBlock' has no cute function yet. Qt's 'qint64 "
-        "QDataStream::readBlock(char *data, qint64 len)': takes the address "
-        "of numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")
+    #  qint64 QDataStream::readBlock(char *data, qint64 len)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN11QDataStream9readBlockEPcx', data[0], len,
+    )
 
   @staticmethod
   def readBytes(*__, **_) -> Never:
@@ -1041,16 +1106,3 @@ class QDataStream(QIODeviceBase):
         "or gives a type that cannot be passed yet: char *&. Qt's "
         "'QDataStream &QDataStream::readBytes(char *&a0, qint64 &len)': "
         "takes or gives a type that cannot be passed yet: char *&.")
-
-  @staticmethod
-  def readRawData(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QDataStream::readRawData(char *a0, qint64 len)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-    """
-    raise NotImplementedError(
-        "'QDataStream.readRawData' has no cute function yet. Qt's 'qint64 "
-        "QDataStream::readRawData(char *a0, qint64 len)': takes the address "
-        "of numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")

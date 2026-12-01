@@ -7,6 +7,7 @@ QAbstractEventDispatcher binding of the Qt C++
 #  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,15 +20,16 @@ from ..occult import Rituals
 from . import Qt, QEventLoop, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QAbstractEventDispatcherPrivate, QAbstractNativeEventFilter
-  from . import QMetaObject, QSocketNotifier, QThread
+  from . import QByteArray, QMetaObject, QSocketNotifier, QThread
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractNativeEventFilter = WAIT['QAbstractNativeEventFilter']
+  QByteArray = WAIT['QByteArray']
   QSocketNotifier = WAIT['QSocketNotifier']
   QThread = WAIT['QThread']
 
@@ -48,14 +50,14 @@ class QAbstractEventDispatcher(QObject):
   -----------
 
   Every function of Qt's QAbstractEventDispatcher that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
   'instance', 'processEvents', 'registerSocketNotifier',
   'unregisterSocketNotifier', 'registerTimer', 'unregisterTimer',
   'unregisterTimers', 'registeredTimers', 'remainingTime', 'timersForObject',
   'wakeUp', 'interrupt', 'startingUp', 'closingDown',
-  'installNativeEventFilter', 'removeNativeEventFilter', 'aboutToBlock',
-  'awake'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'installNativeEventFilter', 'removeNativeEventFilter', 'filterNativeEvent',
+  'aboutToBlock', 'awake'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,17 +72,10 @@ class QAbstractEventDispatcher(QObject):
     takes.
   - Qt's 'QAbstractEventDispatcher::~QAbstractEventDispatcher()': the
     destructor: Python never removes a C++ QAbstractEventDispatcher.
-  - Qt's 'Qt::TimerId QAbstractEventDispatcher::registerTimer(Duration
-    interval, Qt::TimerType timerType, QObject *object)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QAbstractEventDispatcher::registerTimer(Qt::TimerId timerId,
-    Duration interval, Qt::TimerType timerType, QObject *object)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'Duration QAbstractEventDispatcher::remainingTime(Qt::TimerId
-    timerId) const': gives a type Python has no way to take yet.
-  - Qt's 'bool QAbstractEventDispatcher::filterNativeEvent(const QByteArray
-    &eventType, void *message, qintptr *result)': names 'void', which has no
-    cute class yet.
+  - Qt's 'int QAbstractEventDispatcher::registerTimer(qint64 interval,
+    Qt::TimerType timerType, QObject *object)': takes in Python what
+    'Qt::TimerId QAbstractEventDispatcher::registerTimer(Duration interval,
+    Qt::TimerType timerType, QObject *object)' takes.
 
   What has no ritual
   ------------------
@@ -104,8 +99,8 @@ class QAbstractEventDispatcher(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractEventDispatcher that has no cute function yet,
-    '__init__', 'filterNativeEvent', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractEventDispatcher, each a class in
@@ -423,7 +418,7 @@ class QAbstractEventDispatcher(QObject):
     No function of Qt's QAbstractEventDispatcher::TimerInfoV2 yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QAbstractEventDispatcher::TimerInfoV2 that Python can read are
-    attributes, 2 in all: 'timerId', 'timerType'; see the section
+    attributes, 3 in all: 'interval', 'timerId', 'timerType'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -433,9 +428,9 @@ class QAbstractEventDispatcher(QObject):
       destructor: Python removes its C++
       QAbstractEventDispatcher::TimerInfoV2 by it, and has no other use for
       it.
-    - Qt's 'reads the data member Duration
-      QAbstractEventDispatcher::TimerInfoV2::interval': gives a type Python
-      has no way to take yet.
+    - Qt's 'writes the data member Duration
+      QAbstractEventDispatcher::TimerInfoV2::interval': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -482,6 +477,7 @@ class QAbstractEventDispatcher(QObject):
     #  itself, so a change made through it changes this object, as in C++.
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
+    interval = Field()
     timerId = Field()
     timerType = Field()
 
@@ -490,6 +486,18 @@ class QAbstractEventDispatcher(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @interval.GET
+    def _getInterval(self) -> int:
+      """
+      Reads Qt's data member 'QAbstractEventDispatcher::Duration
+      QAbstractEventDispatcher::TimerInfoV2::interval'.
+      """
+      #  reads the data member Duration
+      #      QAbstractEventDispatcher::TimerInfoV2::interval
+      return self.uglySide.call(
+          'ritual_get_24QAbstractEventDispatcher11TimerInfoV28interval',
+      )
 
     @timerId.GET
     def _getTimerId(self) -> Qt.TimerId:
@@ -741,6 +749,9 @@ class QAbstractEventDispatcher(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractEventDispatcher'
+  #  The signals Qt declares in QAbstractEventDispatcher, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('aboutToBlock', 'awake')
 
   #  A C++ QAbstractEventDispatcher Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -1107,10 +1118,10 @@ class QAbstractEventDispatcher(QObject):
       interval: int,
       timerType: Qt.TimerType,
       object: Optional[QObject],
-  ) -> int:
+  ) -> Qt.TimerId:
     """
-    Calls Qt's 'int QAbstractEventDispatcher::registerTimer(qint64 interval,
-    Qt::TimerType timerType, QObject *object)'.
+    Calls Qt's 'Qt::TimerId QAbstractEventDispatcher::registerTimer(Duration
+    interval, Qt::TimerType timerType, QObject *object)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registerTimer
@@ -1119,7 +1130,8 @@ class QAbstractEventDispatcher(QObject):
     ----------
 
     interval : int
-      Passed on as it is.
+      A span of time, as the number of its steps, each step as long as Qt's
+      'QAbstractEventDispatcher::Duration' says. Passed on as it is.
 
     timerType : Qt.TimerType
       Passed on as its number.
@@ -1127,14 +1139,22 @@ class QAbstractEventDispatcher(QObject):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Returns
+    -------
+
+    Qt.TimerId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Qt.TimerId(number)'
+      gives.
     """
-    #  int QAbstractEventDispatcher::registerTimer(qint64 interval,
+    #  Qt::TimerId QAbstractEventDispatcher::registerTimer(Duration interval,
     #      Qt::TimerType timerType, QObject *object)
-    return self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher13registerTimerExN2Qt9TimerType'
-        'EP7QObject',
+    return Qt.TimerId(self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher13registerTimerENSt6chrono8dura'
+        'tionIlSt5ratioILl1ELl1000000000EEEEN2Qt9TimerTypeEP7QObject',
         interval, timerType.value, self._addressOf(object, 'QObject'),
-    )
+    ))
 
   @overload(int, int, Qt.TimerType, QObject)
   @overload(int, int, Qt.TimerType, NoneType)
@@ -1174,6 +1194,49 @@ class QAbstractEventDispatcher(QObject):
         'ritual_ZN24QAbstractEventDispatcher13registerTimerEixN2Qt9TimerTyp'
         'eEP7QObject',
         timerId, interval, timerType.value, self._addressOf(object,
+        'QObject'),
+    )
+
+  @overload(Qt.TimerId, int, Qt.TimerType, QObject)
+  @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
+  def registerTimer(
+      self,
+      timerId: Qt.TimerId,
+      interval: int,
+      timerType: Qt.TimerType,
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractEventDispatcher::registerTimer(Qt::TimerId
+    timerId, Duration interval, Qt::TimerType timerType, QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registerTimer
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'QAbstractEventDispatcher::Duration' says. Passed on as it is.
+
+    timerType : Qt.TimerType
+      Passed on as its number.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractEventDispatcher::registerTimer(Qt::TimerId timerId,
+    #      Duration interval, Qt::TimerType timerType, QObject *object)
+    self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher13registerTimerEN2Qt7TimerIdENS'
+        't6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7Q'
+        'Object',
+        timerId.value, interval, timerType.value, self._addressOf(object,
         'QObject'),
     )
 
@@ -1257,6 +1320,35 @@ class QAbstractEventDispatcher(QObject):
     #  int QAbstractEventDispatcher::remainingTime(int timerId)
     return self.uglySide.call(
         'ritual_ZN24QAbstractEventDispatcher13remainingTimeEi', timerId,
+    )
+
+  @overload(Qt.TimerId)
+  def remainingTime(self, timerId: Qt.TimerId) -> int:
+    """
+    Calls Qt's 'Duration QAbstractEventDispatcher::remainingTime(Qt::TimerId
+    timerId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html#remainingTime
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QAbstractEventDispatcher::Duration' says.
+    """
+    #  Duration QAbstractEventDispatcher::remainingTime(Qt::TimerId timerId)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK24QAbstractEventDispatcher13remainingTimeEN2Qt7TimerIdE',
+        timerId.value,
     )
 
   def wakeUp(self) -> None:
@@ -1361,6 +1453,50 @@ class QAbstractEventDispatcher(QObject):
         self._addressOf(filterObj),
     )
 
+  @overload(QByteArray, object)
+  def filterNativeEvent(
+      self,
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QAbstractEventDispatcher::filterNativeEvent(const
+    QByteArray &eventType, void *message, qintptr *result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html#filterNativeEvent
+
+    Parameters
+    ----------
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QAbstractEventDispatcher::filterNativeEvent(const QByteArray
+    #      &eventType, void *message, qintptr *result)
+    message = self._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher17filterNativeEventERK10QByteAr'
+        'rayPvPx',
+        self._valueOf(eventType), message[0], ctypes.addressof(result),
+    )
+    return given, result.value
+
   def aboutToBlock(self) -> None:
     """
     Calls Qt's 'void QAbstractEventDispatcher::aboutToBlock()'.
@@ -1380,16 +1516,3 @@ class QAbstractEventDispatcher(QObject):
     """
     #  void QAbstractEventDispatcher::awake()
     self.uglySide.call('ritual_ZN24QAbstractEventDispatcher5awakeEv')
-
-  @staticmethod
-  def filterNativeEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractEventDispatcher::filterNativeEvent(const QByteArray
-    &eventType, void *message, qintptr *result)': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractEventDispatcher.filterNativeEvent' has no cute function "
-        "yet. Qt's 'bool QAbstractEventDispatcher::filterNativeEvent(const "
-        "QByteArray &eventType, void *message, qintptr *result)': names "
-        "'void', which has no cute class yet.")

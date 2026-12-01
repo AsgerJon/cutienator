@@ -146,6 +146,14 @@ class QDateTimeAxis(QAbstractAxis):
   __qt_class__ = 'QDateTimeAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QDateTimeAxis, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'minChanged', 'maxChanged', 'labelFormatChanged',
+      'tickIntervalChanged', 'subTickCountChanged', 'timeZoneChanged',
+      'zoomChanged', 'panChanged', 'visualMinChanged', 'visualMaxChanged',
+      'tickCountChanged',
+  )
 
   #  What C++ makes a QDateTimeAxis of, unasked, where a QDateTimeAxis is
   #  taken: the one argument of each constructor Qt does not declare

@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/axisrenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN12AxisRenderer9DragStateC1Ev": ["address"],
+    "ritual_get_12AxisRenderer9DragState8dragging": ["bool", "address"],
+    "ritual_set_12AxisRenderer9DragState8dragging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer9DragState20touchPositionAtPress": [
+      "address", "address"
+    ],
+    "ritual_set_12AxisRenderer9DragState20touchPositionAtPress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer9DragState10panAtPress": [
+      "address", "address"
+    ],
+    "ritual_set_12AxisRenderer9DragState10panAtPress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer9DragState5delta": ["address", "address"],
+    "ritual_set_12AxisRenderer9DragState5delta": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractAnimationPrivate, QList, QMetaObject
+from ..QtCore import QList, QMetaObject
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,15 +32,16 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class QKeyframeAnimationPrivate(QAbstractAnimationPrivate):
+class QKeyframeAnimationPrivate(Qt3DAnimation.QAbstractAnimationPrivate):
   """
   The cute side of Qt's Qt3DAnimation::QKeyframeAnimationPrivate: a plain
   Python object standing in front of one C++
   Qt3DAnimation::QKeyframeAnimationPrivate.
 
-  It is built on the cute 'QAbstractAnimationPrivate', as Qt's
+  It is built on the cute 'Qt3DAnimation::QAbstractAnimationPrivate', as Qt's
   Qt3DAnimation::QKeyframeAnimationPrivate is built on Qt's
-  QAbstractAnimationPrivate, and has everything that class has.
+  Qt3DAnimation::QAbstractAnimationPrivate, and has everything that class
+  has.
 
   What exists
   -----------

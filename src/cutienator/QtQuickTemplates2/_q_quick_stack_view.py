@@ -239,6 +239,13 @@ class QQuickStackView(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStackView'
+  #  The signals Qt declares in QQuickStackView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'busyChanged', 'depthChanged', 'currentItemChanged', 'popEnterChanged',
+      'popExitChanged', 'pushEnterChanged', 'pushExitChanged',
+      'replaceEnterChanged', 'replaceExitChanged', 'emptyChanged',
+  )
 
   #  A C++ QQuickStackView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -867,6 +874,8 @@ class QQuickStackView(QQuickControl):
     )
     return QQuickItem._cuteAt(address)
 
+  @overload(QQuickItem)
+  @overload(NoneType)
   @overload(QQuickItem, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
   @overload(QQuickItem, QMap[str, QVariant], Operation)
@@ -874,7 +883,7 @@ class QQuickStackView(QQuickControl):
   def pushItem(
       self,
       item: Optional[QQuickItem],
-      properties: QMap[str, QVariant],
+      properties: Optional[QMap[str, QVariant]] = None,
       operation: Operation = Operation.PushTransition,
   ) -> Optional[QQuickItem]:
     """
@@ -890,10 +899,11 @@ class QQuickStackView(QQuickControl):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     operation : Operation
       Passed on as its number. May be left out, as in Qt: it is then
@@ -908,6 +918,9 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickItem *QQuickStackView::pushItem(QQuickItem *item, const
     #      QVariantMap &properties, Operation operation)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QQuickStackView8pushItemEP10QQuickItemRK4QMapI7QString8'
         'QVariantENS_9OperationE',
@@ -915,12 +928,13 @@ class QQuickStackView(QQuickControl):
     )
     return QQuickItem._cuteAt(address)
 
+  @overload(QQmlComponent)
   @overload(QQmlComponent, QMap[str, QVariant])
   @overload(QQmlComponent, QMap[str, QVariant], Operation)
   def pushItem(
       self,
       component: Optional[QQmlComponent],
-      properties: QMap[str, QVariant],
+      properties: Optional[QMap[str, QVariant]] = None,
       operation: Operation = Operation.PushTransition,
   ) -> Optional[QQuickItem]:
     """
@@ -936,10 +950,11 @@ class QQuickStackView(QQuickControl):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     operation : Operation
       Passed on as its number. May be left out, as in Qt: it is then
@@ -954,6 +969,9 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickItem *QQuickStackView::pushItem(QQmlComponent *component, const
     #      QVariantMap &properties, Operation operation)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QQuickStackView8pushItemEP13QQmlComponentRK4QMapI7QStri'
         'ng8QVariantENS_9OperationE',
@@ -962,12 +980,13 @@ class QQuickStackView(QQuickControl):
     )
     return QQuickItem._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   @overload(QUrl, QMap[str, QVariant], Operation)
   def pushItem(
       self,
       url: QUrl,
-      properties: QMap[str, QVariant],
+      properties: Optional[QMap[str, QVariant]] = None,
       operation: Operation = Operation.PushTransition,
   ) -> Optional[QQuickItem]:
     """
@@ -982,10 +1001,11 @@ class QQuickStackView(QQuickControl):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     operation : Operation
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1000,6 +1020,9 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickItem *QQuickStackView::pushItem(const QUrl &url, const
     #      QVariantMap &properties, Operation operation)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QQuickStackView8pushItemERK4QUrlRK4QMapI7QString8QVaria'
         'ntENS_9OperationE',
@@ -1162,6 +1185,8 @@ class QQuickStackView(QQuickControl):
     )
     return QQuickItem._cuteAt(address)
 
+  @overload(QQuickItem)
+  @overload(NoneType)
   @overload(QQuickItem, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
   @overload(QQuickItem, QMap[str, QVariant], Operation)
@@ -1169,7 +1194,7 @@ class QQuickStackView(QQuickControl):
   def replaceCurrentItem(
       self,
       item: Optional[QQuickItem],
-      properties: QMap[str, QVariant],
+      properties: Optional[QMap[str, QVariant]] = None,
       operation: Operation = Operation.ReplaceTransition,
   ) -> Optional[QQuickItem]:
     """
@@ -1186,10 +1211,11 @@ class QQuickStackView(QQuickControl):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     operation : Operation
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1204,6 +1230,9 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickItem *QQuickStackView::replaceCurrentItem(QQuickItem *item,
     #      const QVariantMap &properties, Operation operation)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QQuickStackView18replaceCurrentItemEP10QQuickItemRK4QMa'
         'pI7QString8QVariantENS_9OperationE',
@@ -1211,12 +1240,13 @@ class QQuickStackView(QQuickControl):
     )
     return QQuickItem._cuteAt(address)
 
+  @overload(QQmlComponent)
   @overload(QQmlComponent, QMap[str, QVariant])
   @overload(QQmlComponent, QMap[str, QVariant], Operation)
   def replaceCurrentItem(
       self,
       component: Optional[QQmlComponent],
-      properties: QMap[str, QVariant],
+      properties: Optional[QMap[str, QVariant]] = None,
       operation: Operation = Operation.ReplaceTransition,
   ) -> Optional[QQuickItem]:
     """
@@ -1233,10 +1263,11 @@ class QQuickStackView(QQuickControl):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     operation : Operation
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1251,6 +1282,9 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickItem *QQuickStackView::replaceCurrentItem(QQmlComponent
     #      *component, const QVariantMap &properties, Operation operation)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QQuickStackView18replaceCurrentItemEP13QQmlComponentRK4'
         'QMapI7QString8QVariantENS_9OperationE',
@@ -1259,12 +1293,13 @@ class QQuickStackView(QQuickControl):
     )
     return QQuickItem._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   @overload(QUrl, QMap[str, QVariant], Operation)
   def replaceCurrentItem(
       self,
       url: QUrl,
-      properties: QMap[str, QVariant],
+      properties: Optional[QMap[str, QVariant]] = None,
       operation: Operation = Operation.ReplaceTransition,
   ) -> Optional[QQuickItem]:
     """
@@ -1280,10 +1315,11 @@ class QQuickStackView(QQuickControl):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    properties : QMap[str, QVariant]
+    properties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     operation : Operation
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1298,6 +1334,9 @@ class QQuickStackView(QQuickControl):
     """
     #  QQuickItem *QQuickStackView::replaceCurrentItem(const QUrl &url, const
     #      QVariantMap &properties, Operation operation)
+    if properties is None:
+      from ..QtCore import QVariant
+      properties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QQuickStackView18replaceCurrentItemERK4QUrlRK4QMapI7QSt'
         'ring8QVariantENS_9OperationE',

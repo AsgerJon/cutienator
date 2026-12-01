@@ -53,7 +53,7 @@ class QDesignerFormWindowInterface(QWidget):
   -----------
 
   Every function of Qt's QDesignerFormWindowInterface that has a ritual and
-  that Python can call so far, 74 names in all: 'metaObject', 'tr',
+  that Python can call so far, 75 names in all: 'metaObject', 'tr',
   'fileName', 'absoluteDir', 'contents', 'checkContents', 'setContents',
   'features', 'hasFeature', 'author', 'setAuthor', 'comment', 'setComment',
   'layoutDefault', 'setLayoutDefault', 'layoutFunction', 'setLayoutFunction',
@@ -64,10 +64,10 @@ class QDesignerFormWindowInterface(QWidget):
   'setCurrentTool', 'tool', 'registerTool', 'grid', 'mainContainer',
   'setMainContainer', 'formContainer', 'isManaged', 'isDirty',
   'findFormWindow', 'commandHistory', 'beginCommand', 'endCommand',
-  'emitSelectionChanged', 'resourceFiles', 'addResourceFile',
-  'removeResourceFile', 'ensureUniqueObjectName', 'manageWidget',
-  'unmanageWidget', 'setFeatures', 'setDirty', 'clearSelection',
-  'selectWidget', 'setGrid', 'setFileName', 'editWidgets',
+  'simplifySelection', 'emitSelectionChanged', 'resourceFiles',
+  'addResourceFile', 'removeResourceFile', 'ensureUniqueObjectName',
+  'manageWidget', 'unmanageWidget', 'setFeatures', 'setDirty',
+  'clearSelection', 'selectWidget', 'setGrid', 'setFileName', 'editWidgets',
   'activateResourceFilePaths', 'mainContainerChanged', 'toolChanged',
   'fileNameChanged', 'featureChanged', 'selectionChanged', 'geometryChanged',
   'resourceFilesChanged', 'widgetManaged', 'widgetUnmanaged',
@@ -84,9 +84,6 @@ class QDesignerFormWindowInterface(QWidget):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerFormWindowInterface::~QDesignerFormWindowInterface()': the
     destructor: Python never removes a C++ QDesignerFormWindowInterface.
-  - Qt's 'void QDesignerFormWindowInterface::simplifySelection(QList<QWidget
-    *> *widgets) const': names 'QList<QWidget *>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -110,8 +107,8 @@ class QDesignerFormWindowInterface(QWidget):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDesignerFormWindowInterface that has no cute function
-    yet, '__init__', 'simplifySelection', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QDesignerFormWindowInterface, each a class in
@@ -267,6 +264,15 @@ class QDesignerFormWindowInterface(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerFormWindowInterface'
+  #  The signals Qt declares in QDesignerFormWindowInterface, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'mainContainerChanged', 'toolChanged', 'fileNameChanged',
+      'featureChanged', 'selectionChanged', 'geometryChanged',
+      'resourceFilesChanged', 'widgetManaged', 'widgetUnmanaged',
+      'aboutToUnmanageWidget', 'activated', 'changed', 'widgetRemoved',
+      'objectRemoved',
+  )
 
   #  A C++ QDesignerFormWindowInterface Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -1760,6 +1766,35 @@ class QDesignerFormWindowInterface(QWidget):
         'ritual_ZN28QDesignerFormWindowInterface10endCommandEv',
     )
 
+  @overload(object)
+  def simplifySelection(self, widgets: object) -> None:
+    """
+    Calls Qt's 'void
+    QDesignerFormWindowInterface::simplifySelection(QList<QWidget *>
+    *widgets) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
+
+    Parameters
+    ----------
+
+    widgets : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QDesignerFormWindowInterface::simplifySelection(QList<QWidget *>
+    #      *widgets) const
+    widgets = self._memoryOf(widgets, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZNK28QDesignerFormWindowInterface17simplifySelectionEP5QLis'
+        'tIP7QWidgetE',
+        widgets[0],
+    )
+
   def emitSelectionChanged(self) -> None:
     """
     Calls Qt's 'void QDesignerFormWindowInterface::emitSelectionChanged()'.
@@ -2274,17 +2309,3 @@ class QDesignerFormWindowInterface(QWidget):
         'ritual_ZN28QDesignerFormWindowInterface13objectRemovedEP7QObject',
         self._addressOf(o, 'QObject'),
     )
-
-  @staticmethod
-  def simplifySelection(*__, **_) -> Never:
-    """
-    Qt's 'void QDesignerFormWindowInterface::simplifySelection(QList<QWidget
-    *> *widgets) const': names 'QList<QWidget *>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDesignerFormWindowInterface.simplifySelection' has no cute "
-        "function yet. Qt's 'void "
-        "QDesignerFormWindowInterface::simplifySelection(QList<QWidget *> "
-        "*widgets) const': names 'QList<QWidget *>', which has no cute "
-        "class yet.")

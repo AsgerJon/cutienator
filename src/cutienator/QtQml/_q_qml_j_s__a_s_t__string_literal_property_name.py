@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,17 +45,10 @@ class StringLiteralPropertyName(QQmlJS.AST.PropertyName):
   -----------
 
   Every function of Qt's QQmlJS::AST::StringLiteralPropertyName that has a
-  ritual and that Python can call so far, 1 name in all: 'asString'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJS::AST::StringLiteralPropertyName that Python can read are attributes,
-  1 in all: 'id'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QQmlJS::AST::StringLiteralPropertyName::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+  ritual and that Python can call so far, 2 names in all: 'accept0',
+  'asString'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQmlJS::AST::StringLiteralPropertyName that Python can read
+  are attributes, 1 in all: 'id'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -68,9 +61,6 @@ class StringLiteralPropertyName(QQmlJS.AST.PropertyName):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::StringLiteralPropertyName.
-  - Each name of Qt's QQmlJS::AST::StringLiteralPropertyName that has no cute
-    function yet, 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,16 +211,30 @@ class StringLiteralPropertyName(QQmlJS.AST.PropertyName):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::StringLiteralPropertyName::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+    Calls Qt's 'void
+    QQmlJS::AST::StringLiteralPropertyName::accept0(BaseVisitor *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-stringliteralpropertyname.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.StringLiteralPropertyName.accept0' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlJS::AST::StringLiteralPropertyName::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")
+    #  void QQmlJS::AST::StringLiteralPropertyName::accept0(BaseVisitor
+    #      *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST25StringLiteralPropertyName7accept0EPNS0_11Bas'
+        'eVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST25StringLiteralPropertyName7accept0EPNS0'
+          '_11BaseVisitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

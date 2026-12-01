@@ -139,6 +139,9 @@ class InputView(QQuickView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::InputView'
+  #  The signals Qt declares in QtVirtualKeyboard::InputView, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('sizeChanged',)
 
   #  A C++ QtVirtualKeyboard::InputView Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

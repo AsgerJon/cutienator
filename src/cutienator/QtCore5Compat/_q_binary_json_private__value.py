@@ -61,6 +61,9 @@ class Value(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'bool QBinaryJsonPrivate::Value::isValidHelper(const Base *b,
+    IsValidStack &stack) const': names 'QBinaryJsonPrivate::IsValidStack',
+    which has no cute class yet.
   - Qt's 'QBinaryJsonPrivate::Value::~Value()': the destructor: Python
     removes its C++ QBinaryJsonPrivate::Value by it, and has no other use for
     it.
@@ -68,7 +71,7 @@ class Value(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 Qt's library has no name for it, and
+  1 of the 25 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -666,13 +669,11 @@ class Value(CuteMixin, metaclass=MetaCute):
   def isValidHelper(*__, **_) -> Never:
     """
     Qt's 'bool QBinaryJsonPrivate::Value::isValidHelper(const Base *b,
-    IsValidStack &stack) const': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'isValidValueOffset'.
+    IsValidStack &stack) const': names 'QBinaryJsonPrivate::IsValidStack',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBinaryJsonPrivate.Value.isValidHelper' has no cute function yet. "
         "Qt's 'bool QBinaryJsonPrivate::Value::isValidHelper(const Base *b, "
-        "IsValidStack &stack) const': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'isValidValueOffset'.")
+        "IsValidStack &stack) const': names "
+        "'QBinaryJsonPrivate::IsValidStack', which has no cute class yet.")

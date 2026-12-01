@@ -19,13 +19,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QKeySequence
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtCore import QKeyCombination
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QKeyCombination = WAIT['QKeyCombination']
 
 
 class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
@@ -41,8 +48,8 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QKeySequencePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'keyName'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Python can call so far, 2 names in all: 'encodeString', 'keyName'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QKeySequencePrivate that Python can read are attributes, 1 in all: 'ref';
   see the section 'NAMESPACE'.
 
@@ -56,7 +63,7 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
+  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -72,13 +79,50 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QKeySequencePrivate back gives a copy the ritual made
     for Python, in a new cute QKeySequencePrivate.
   - Each name of Qt's QKeySequencePrivate that has no cute function yet,
-    'decodeString', 'encodeString', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'decodeString', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QKeyCombination, QKeySequence.SequenceFormat)
+  def encodeString(
+      keyCombination: QKeyCombination,
+      format: QKeySequence.SequenceFormat,
+  ) -> str:
+    """
+    Calls Qt's 'QString QKeySequencePrivate::encodeString(QKeyCombination
+    keyCombination, QKeySequence::SequenceFormat format)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qkeysequenceprivate.html#encodeString
+
+    Parameters
+    ----------
+
+    keyCombination : QKeyCombination
+      Passed on as a value: Qt reads the C++ QKeyCombination, which stays
+      Python's own.
+
+    format : QKeySequence.SequenceFormat
+      Passed on as its number.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QKeySequencePrivate::encodeString(QKeyCombination
+    #      keyCombination, QKeySequence::SequenceFormat format)
+    return Rituals.call(
+        'ritual_ZN19QKeySequencePrivate12encodeStringE15QKeyCombinationN12Q'
+        'KeySequence14SequenceFormatE',
+        CuteMixin._valueOf(keyCombination), format.value,
+    )
 
   @staticmethod
   @overload(Qt.Key, QKeySequence.SequenceFormat)
@@ -270,19 +314,3 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
         "QKeySequence::SequenceFormat format)': Qt's library has no name "
         "for it, and its code in Qt's source does not compile apart from "
         "its file: use of undeclared identifier 'globalModifs'.")
-
-  @staticmethod
-  def encodeString(*__, **_) -> Never:
-    """
-    Qt's 'QString QKeySequencePrivate::encodeString(QKeyCombination
-    keyCombination, QKeySequence::SequenceFormat format)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'addKey'.
-    """
-    raise NotImplementedError(
-        "'QKeySequencePrivate.encodeString' has no cute function yet. Qt's "
-        "'QString QKeySequencePrivate::encodeString(QKeyCombination "
-        "keyCombination, QKeySequence::SequenceFormat format)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier 'addKey'."
-    )

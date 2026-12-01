@@ -20,11 +20,15 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class GCStateMachine(CuteMixin, metaclass=MetaCute):
@@ -39,17 +43,16 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
   Python can call so far, 5 names in all: 'step', 'inProgress', 'reset',
   'transition', 'handleTimeout'. None can be made from Python: one comes out
   of a function of another class that gives one back. The data members of
-  Qt's QV4::GCStateMachine that Python can read are attributes, 3 in all:
-  'state', 'deadline', 'collectTimings'; see the section 'NAMESPACE'.
+  Qt's QV4::GCStateMachine that Python can read are attributes, 5 in all:
+  'state', 'timeLimit', 'deadline', 'mm', 'collectTimings'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member std::chrono::microseconds
-    QV4::GCStateMachine::timeLimit': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member MemoryManager * QV4::GCStateMachine::mm':
-    gives 'QV4::MemoryManager', which has no cute class yet.
+  - Qt's 'writes the data member std::chrono::microseconds
+    QV4::GCStateMachine::timeLimit': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -120,8 +123,8 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QV4::GCStateMachine::GCStateInfo yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QV4::GCStateMachine::GCStateInfo that Python can read are attributes, 1
-    in all: 'breakAfter'; see the section 'NAMESPACE'.
+    QV4::GCStateMachine::GCStateInfo that Python can read are attributes, 2
+    in all: 'execute', 'breakAfter'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -129,9 +132,9 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     - Qt's 'QV4::GCStateMachine::GCStateInfo::~GCStateInfo()': the
       destructor: Python removes its C++ QV4::GCStateMachine::GCStateInfo by
       it, and has no other use for it.
-    - Qt's 'reads the data member GCState (*)(GCStateMachine *, ExtraData &)
-      QV4::GCStateMachine::GCStateInfo::execute': gives a type Python has no
-      way to take yet.
+    - Qt's 'writes the data member GCState (*)(GCStateMachine *, ExtraData &)
+      QV4::GCStateMachine::GCStateInfo::execute': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -176,6 +179,7 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    execute = Field()
     breakAfter = Field()
 
     #  Virtual Variables
@@ -183,6 +187,19 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @execute.GET
+    def _getExecute(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QV4::GCStateMachine::GCState
+      (*)(QV4::GCStateMachine *, QV4::GCStateMachine::GCStateInfo::ExtraData
+      &) QV4::GCStateMachine::GCStateInfo::execute'.
+      """
+      #  reads the data member GCState (*)(GCStateMachine *, ExtraData &)
+      #      QV4::GCStateMachine::GCStateInfo::execute
+      return self.uglySide.call(
+          'ritual_get_3QV414GCStateMachine11GCStateInfo7execute',
+      )
 
     @breakAfter.GET
     def _getBreakAfter(self) -> bool:
@@ -538,7 +555,9 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   state = Field()
+  timeLimit = Field()
   deadline = Field()
+  mm = Field()
   collectTimings = Field()
 
   #  Virtual Variables
@@ -558,6 +577,16 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
         'ritual_get_3QV414GCStateMachine5state',
     ))
 
+  @timeLimit.GET
+  def _getTimeLimit(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::microseconds
+    QV4::GCStateMachine::timeLimit'.
+    """
+    #  reads the data member std::chrono::microseconds
+    #      QV4::GCStateMachine::timeLimit
+    return self.uglySide.call('ritual_get_3QV414GCStateMachine9timeLimit')
+
   @deadline.GET
   def _getDeadline(self) -> QDeadlineTimer:
     """
@@ -570,6 +599,15 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_3QV414GCStateMachine8deadline')
     from ..QtCore import QDeadlineTimer
     return QDeadlineTimer._cuteInside(address, self)
+
+  @mm.GET
+  def _getMm(self) -> Optional[QV4.MemoryManager]:
+    """
+    Reads Qt's data member 'QV4::MemoryManager * QV4::GCStateMachine::mm'.
+    """
+    #  reads the data member MemoryManager * QV4::GCStateMachine::mm
+    address = self.uglySide.call('ritual_get_3QV414GCStateMachine2mm')
+    return QV4.MemoryManager._cuteAt(address)
 
   @collectTimings.GET
   def _getCollectTimings(self) -> bool:
@@ -609,6 +647,19 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  writes the data member QDeadlineTimer QV4::GCStateMachine::deadline
     self.uglySide.call(
         'ritual_set_3QV414GCStateMachine8deadline', self._valueOf(value),
+    )
+
+  @mm.SET
+  def _setMm(self, value: QV4.MemoryManager) -> None:
+    """
+    Writes Qt's data member 'QV4::MemoryManager * QV4::GCStateMachine::mm'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.MemoryManager, NoneType)):
+      raise TypeException('mm', value, QV4.MemoryManager, NoneType)
+    #  writes the data member MemoryManager * QV4::GCStateMachine::mm
+    self.uglySide.call(
+        'ritual_set_3QV414GCStateMachine2mm', self._addressOf(value),
     )
 
   @collectTimings.SET

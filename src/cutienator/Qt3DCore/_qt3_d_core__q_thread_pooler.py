@@ -49,9 +49,9 @@ class QThreadPooler(QObject):
   'waitForAllJobs', 'taskFinished', 'enqueueTasks', 'skipTask',
   'enqueueDepencies', 'acquire', 'release', 'currentCount'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DCore::QThreadPooler that Python can read are attributes, 3 in all:
-  'm_taskCount', 'm_threadPool', 'm_totalRunJobs'; see the section
-  'NAMESPACE'.
+  Qt3DCore::QThreadPooler that Python can read are attributes, 4 in all:
+  'm_futureInterface', 'm_taskCount', 'm_threadPool', 'm_totalRunJobs'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,9 @@ class QThreadPooler(QObject):
     cute class yet.
   - Qt's 'QFuture<void> Qt3DCore::QThreadPooler::future()': gives a type
     Python has no way to take yet.
-  - Qt's 'reads the data member QFutureInterface<void> *
-    Qt3DCore::QThreadPooler::m_futureInterface': gives
-    'QFutureInterface<void>', which has no cute class yet.
+  - Qt's 'writes the data member QFutureInterface<void> *
+    Qt3DCore::QThreadPooler::m_futureInterface': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -167,6 +167,7 @@ class QThreadPooler(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_futureInterface = Field()
   m_taskCount = Field()
   m_threadPool = Field()
   m_totalRunJobs = Field()
@@ -176,6 +177,18 @@ class QThreadPooler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_futureInterface.GET
+  def _getM_futureInterface(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFutureInterface<void> *
+    Qt3DCore::QThreadPooler::m_futureInterface'.
+    """
+    #  reads the data member QFutureInterface<void> *
+    #      Qt3DCore::QThreadPooler::m_futureInterface
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore13QThreadPooler17m_futureInterface',
+    )
 
   @m_taskCount.GET
   def _getM_taskCount(self) -> QAtomicInt:

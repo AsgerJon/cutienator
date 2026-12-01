@@ -144,6 +144,9 @@ class QQuickPathPolyline(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathPolyline'
+  #  The signals Qt declares in QQuickPathPolyline, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('pathChanged', 'startChanged')
 
   #  What C++ makes a QQuickPathPolyline of, unasked, where a
   #  QQuickPathPolyline is taken: the one argument of each constructor Qt

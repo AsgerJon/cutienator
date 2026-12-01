@@ -12,6 +12,7 @@ QSSGRhiShaderPipeline binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,13 +22,14 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderShaderValue
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QVariant
   from ..QtGui import QRhiShaderStage, QRhiTexture
-  from . import QSSGRhiContext, QSSGRhiTexture
+  from . import QSSGBufferManager, QSSGRhiContext, QSSGRhiTexture
   from . import QSSGShaderDirectionalLightsUniformData
   from . import QSSGShaderLightsUniformData
 else:
@@ -37,8 +39,10 @@ else:
   QByteArray = WAIT['QByteArray']
   QRhiShaderStage = WAIT['QRhiShaderStage']
   QRhiTexture = WAIT['QRhiTexture']
+  QSSGBufferManager = WAIT['QSSGBufferManager']
   QSSGRhiContext = WAIT['QSSGRhiContext']
   QSSGRhiTexture = WAIT['QSSGRhiTexture']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,17 +58,18 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiShaderPipeline that has a ritual and that
-  Python can call so far, 40 names in all: 'context', 'isNull', 'addStage',
+  Python can call so far, 47 names in all: 'context', 'isNull', 'addStage',
   'cbeginStages', 'cendStages', 'vertexStage', 'fragmentStage', 'ub0Size',
-  'ub0LightDataOffset', 'ub0DirectionalLightDataOffset', 'bindingForTexture',
-  'bindingForImage', 'setLightsEnabled', 'isLightingEnabled',
-  'lightProbeTexture', 'setScreenTexture', 'screenTexture',
-  'setDepthTexture', 'depthTexture', 'setNormalTexture', 'normalTexture',
-  'setSsaoTexture', 'ssaoTexture', 'setLightmapTexture', 'lightmapTexture',
-  'setMotionVectorTexture', 'MotionVectorTexture',
-  'setShadowMapAtlasTexture', 'shadowMapAtlasTexture',
+  'ub0LightDataOffset', 'ub0DirectionalLightDataOffset', 'setUniformValue',
+  'setUniform', 'setUniformArray', 'bindingForTexture', 'bindingForImage',
+  'setShaderResources', 'setLightsEnabled', 'isLightingEnabled',
+  'ensureCombinedUniformBuffer', 'ensureUniformBuffer', 'lightProbeTexture',
+  'setScreenTexture', 'screenTexture', 'setDepthTexture', 'depthTexture',
+  'setNormalTexture', 'normalTexture', 'setSsaoTexture', 'ssaoTexture',
+  'setLightmapTexture', 'lightmapTexture', 'setMotionVectorTexture',
+  'MotionVectorTexture', 'setShadowMapAtlasTexture', 'shadowMapAtlasTexture',
   'setShadowMapBlueNoiseTexture', 'shadowMapBlueNoiseTexture',
-  'setOITImages', 'resetExtraTextures', 'addExtraTexture',
+  'setOITImages', 'oitImages', 'resetExtraTextures', 'addExtraTexture',
   'extraTextureCount', 'extraTextureAt', 'lightsUniformData',
   'directionalLightsUniformData', 'instanceBufferLocations',
   'offsetOfUniform'. It can be made from Python, in 1 way; see '__init__'.
@@ -83,28 +88,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     QShaderDescription::InOutVariable> &QSSGRhiShaderPipeline::vertexInputs()
     const': gives 'QHash<QSSGRhiInputAssemblerState::InputSemantic,
     QShaderDescription::InOutVariable>', which has no cute class yet.
-  - Qt's 'void QSSGRhiShaderPipeline::setUniformValue(char *ubufData, const
-    char *name, const QVariant &value, QSSGRenderShaderValue::Type type)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-  - Qt's 'void QSSGRhiShaderPipeline::setUniform(char *ubufData, const char
-    *name, const void *data, size_t size, int *storeIndex, UniformFlags
-    flags)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-  - Qt's 'void QSSGRhiShaderPipeline::setUniformArray(char *ubufData, const
-    char *name, const void *data, size_t itemCount,
-    QSSGRenderShaderValue::Type type, int *storeIndex)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
-  - Qt's 'void QSSGRhiShaderPipeline::setShaderResources(char *ubufData,
-    QSSGBufferManager &theBufferManager, const QByteArray &inPropertyName,
-    const QVariant &propertyValue, QSSGRenderShaderValue::Type
-    inPropertyType)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-  - Qt's 'void QSSGRhiShaderPipeline::ensureCombinedUniformBuffer(QRhiBuffer
-    **ubuf)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRhiShaderPipeline::ensureUniformBuffer(QRhiBuffer
-    **ubuf)': takes a type Python has no way to hand over yet.
   - Qt's 'void QSSGRhiShaderPipeline::setLightProbeTexture(QRhiTexture
     *texture, QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp
     vTile)': names the enum 'QSSGRenderTextureCoordOp', whose class cannot be
@@ -112,8 +95,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp>
     QSSGRhiShaderPipeline::lightProbeTiling() const': gives a type Python has
     no way to take yet.
-  - Qt's 'QRhiTexture **QSSGRhiShaderPipeline::oitImages()': gives a type
-    Python has no way to take yet.
   - Qt's 'QSSGRhiTexture &QSSGRhiShaderPipeline::extraTextureAt(int index)':
     takes in Python what 'const QSSGRhiTexture
     &QSSGRhiShaderPipeline::extraTextureAt(int index) const' takes.
@@ -141,10 +122,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRhiShaderPipeline.
   - Each name of Qt's QSSGRhiShaderPipeline that has no cute function yet,
-    'ensureCombinedUniformBuffer', 'ensureUniformBuffer', 'lightProbeTiling',
-    'oitImages', 'setLightProbeTexture', 'setShaderResources', 'setUniform',
-    'setUniformArray', 'setUniformValue', 'vertexInputs', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'lightProbeTiling', 'setLightProbeTexture', 'vertexInputs', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRhiShaderPipeline, each a class in here
@@ -3365,6 +3344,240 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @overload(object, str, QVariant, QSSGRenderShaderValue.Type)
+  @overload(object, NoneType, QVariant, QSSGRenderShaderValue.Type)
+  def setUniformValue(
+      self,
+      ubufData: object,
+      name: Optional[str],
+      value: QVariant,
+      type: QSSGRenderShaderValue.Type,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRhiShaderPipeline::setUniformValue(char *ubufData,
+    const char *name, const QVariant &value, QSSGRenderShaderValue::Type
+    type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#setUniformValue
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    type : QSSGRenderShaderValue.Type
+      Passed on as its number.
+    """
+    #  void QSSGRhiShaderPipeline::setUniformValue(char *ubufData, const char
+    #      *name, const QVariant &value, QSSGRenderShaderValue::Type type)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline15setUniformValueEPcPKcRK8QVariant'
+        'N21QSSGRenderShaderValue4TypeE',
+        ubufData[0], self._bytesOf(name), self._valueOf(value), type.value,
+    )
+
+  @overload(object, str, object, int)
+  @overload(object, NoneType, object, int)
+  @overload(object, str, object, int, UniformFlags)
+  @overload(object, NoneType, object, int, UniformFlags)
+  def setUniform(
+      self,
+      ubufData: object,
+      name: Optional[str],
+      data: object,
+      size: int,
+      flags: UniformFlags = UniformFlags(),
+  ) -> int:
+    """
+    Calls Qt's 'void QSSGRhiShaderPipeline::setUniform(char *ubufData, const
+    char *name, const void *data, size_t size, int *storeIndex, UniformFlags
+    flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#setUniform
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    size : int
+      Passed on as it is.
+
+    flags : UniformFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      UniformFlags().
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'storeIndex', in that order.
+    """
+    #  void QSSGRhiShaderPipeline::setUniform(char *ubufData, const char
+    #      *name, const void *data, size_t size, int *storeIndex,
+    #      UniformFlags flags)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    data = self._memoryOf(data, None, False)
+    storeIndex = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline10setUniformEPcPKcPKvmPi6QFlagsINS'
+        '_11UniformFlagEE',
+        ubufData[0], self._bytesOf(name), data[0], size,
+        ctypes.addressof(storeIndex), flags.value,
+    )
+    return storeIndex.value
+
+  @overload(object, str, object, int, QSSGRenderShaderValue.Type)
+  @overload(object, NoneType, object, int, QSSGRenderShaderValue.Type)
+  def setUniformArray(
+      self,
+      ubufData: object,
+      name: Optional[str],
+      data: object,
+      itemCount: int,
+      type: QSSGRenderShaderValue.Type,
+  ) -> int:
+    """
+    Calls Qt's 'void QSSGRhiShaderPipeline::setUniformArray(char *ubufData,
+    const char *name, const void *data, size_t itemCount,
+    QSSGRenderShaderValue::Type type, int *storeIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#setUniformArray
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    itemCount : int
+      Passed on as it is.
+
+    type : QSSGRenderShaderValue.Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'storeIndex', in that order.
+    """
+    #  void QSSGRhiShaderPipeline::setUniformArray(char *ubufData, const char
+    #      *name, const void *data, size_t itemCount,
+    #      QSSGRenderShaderValue::Type type, int *storeIndex)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    data = self._memoryOf(data, None, False)
+    storeIndex = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline15setUniformArrayEPcPKcPKvmN21QSSG'
+        'RenderShaderValue4TypeEPi',
+        ubufData[0], self._bytesOf(name), data[0], itemCount, type.value,
+        ctypes.addressof(storeIndex),
+    )
+    return storeIndex.value
+
+  @overload(
+      object, QSSGBufferManager, QByteArray, QVariant,
+      QSSGRenderShaderValue.Type,
+  )
+  def setShaderResources(
+      self,
+      ubufData: object,
+      theBufferManager: QSSGBufferManager,
+      inPropertyName: QByteArray,
+      propertyValue: QVariant,
+      inPropertyType: QSSGRenderShaderValue.Type,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRhiShaderPipeline::setShaderResources(char
+    *ubufData, QSSGBufferManager &theBufferManager, const QByteArray
+    &inPropertyName, const QVariant &propertyValue,
+    QSSGRenderShaderValue::Type inPropertyType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#setShaderResources
+
+    Parameters
+    ----------
+
+    ubufData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    theBufferManager : QSSGBufferManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inPropertyName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    propertyValue : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    inPropertyType : QSSGRenderShaderValue.Type
+      Passed on as its number.
+    """
+    #  void QSSGRhiShaderPipeline::setShaderResources(char *ubufData,
+    #      QSSGBufferManager &theBufferManager, const QByteArray
+    #      &inPropertyName, const QVariant &propertyValue,
+    #      QSSGRenderShaderValue::Type inPropertyType)
+    ubufData = self._memoryOf(ubufData, ctypes.c_char, True)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline18setShaderResourcesEPcR17QSSGBuff'
+        'erManagerRK10QByteArrayRK8QVariantN21QSSGRenderShaderValue4TypeE',
+        ubufData[0], self._addressOf(theBufferManager),
+        self._valueOf(inPropertyName), self._valueOf(propertyValue),
+        inPropertyType.value,
+    )
+
   @overload(bool)
   def setLightsEnabled(self, enable: bool) -> None:
     """
@@ -3762,6 +3975,78 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         self._bytesOf(name),
     )
 
+  @overload(object)
+  def ensureCombinedUniformBuffer(self, ubuf: object) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRhiShaderPipeline::ensureCombinedUniformBuffer(QRhiBuffer **ubuf)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html
+
+    Parameters
+    ----------
+
+    ubuf : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSSGRhiShaderPipeline::ensureCombinedUniformBuffer(QRhiBuffer
+    #      **ubuf)
+    ubuf = self._memoryOf(ubuf, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline27ensureCombinedUniformBufferEPP10'
+        'QRhiBuffer',
+        ubuf[0],
+    )
+
+  @overload(object)
+  def ensureUniformBuffer(self, ubuf: object) -> None:
+    """
+    Calls Qt's 'void QSSGRhiShaderPipeline::ensureUniformBuffer(QRhiBuffer
+    **ubuf)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#ensureUniformBuffer
+
+    Parameters
+    ----------
+
+    ubuf : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSSGRhiShaderPipeline::ensureUniformBuffer(QRhiBuffer **ubuf)
+    ubuf = self._memoryOf(ubuf, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline19ensureUniformBufferEPP10QRhiBuff'
+        'er',
+        ubuf[0],
+    )
+
+  def oitImages(self) -> Optional[int]:
+    """
+    Calls Qt's 'QRhiTexture **QSSGRhiShaderPipeline::oitImages()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#oitImages
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QRhiTexture **', as a number; None when Qt
+      gave back no address.
+    """
+    #  QRhiTexture **QSSGRhiShaderPipeline::oitImages()
+    return self.uglySide.call('ritual_ZN21QSSGRhiShaderPipeline9oitImagesEv')
+
   def resetExtraTextures(self) -> None:
     """
     Calls Qt's 'void QSSGRhiShaderPipeline::resetExtraTextures()'.
@@ -3868,30 +4153,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def ensureCombinedUniformBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::ensureCombinedUniformBuffer(QRhiBuffer
-    **ubuf)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.ensureCombinedUniformBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGRhiShaderPipeline::ensureCombinedUniformBuffer(QRhiBuffer "
-        "**ubuf)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def ensureUniformBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::ensureUniformBuffer(QRhiBuffer
-    **ubuf)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.ensureUniformBuffer' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGRhiShaderPipeline::ensureUniformBuffer(QRhiBuffer **ubuf)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def lightProbeTiling(*__, **_) -> Never:
     """
     Qt's 'QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp>
@@ -3902,17 +4163,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         "'QSSGRhiShaderPipeline.lightProbeTiling' has no cute function yet. "
         "Qt's 'QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp> "
         "QSSGRhiShaderPipeline::lightProbeTiling() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def oitImages(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture **QSSGRhiShaderPipeline::oitImages()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.oitImages' has no cute function yet. Qt's "
-        "'QRhiTexture **QSSGRhiShaderPipeline::oitImages()': gives a type "
         "Python has no way to take yet.")
 
   @staticmethod
@@ -3930,72 +4180,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         "QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp vTile)': "
         "names the enum 'QSSGRenderTextureCoordOp', whose class cannot be "
         "named here.")
-
-  @staticmethod
-  def setShaderResources(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::setShaderResources(char *ubufData,
-    QSSGBufferManager &theBufferManager, const QByteArray &inPropertyName,
-    const QVariant &propertyValue, QSSGRenderShaderValue::Type
-    inPropertyType)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.setShaderResources' has no cute function "
-        "yet. Qt's 'void QSSGRhiShaderPipeline::setShaderResources(char "
-        "*ubufData, QSSGBufferManager &theBufferManager, const QByteArray "
-        "&inPropertyName, const QVariant &propertyValue, "
-        "QSSGRenderShaderValue::Type inPropertyType)': takes the address of "
-        "numbers Qt writes, 'char', and Python cannot know how many Qt "
-        "writes there.")
-
-  @staticmethod
-  def setUniform(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::setUniform(char *ubufData, const char
-    *name, const void *data, size_t size, int *storeIndex, UniformFlags
-    flags)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.setUniform' has no cute function yet. Qt's "
-        "'void QSSGRhiShaderPipeline::setUniform(char *ubufData, const char "
-        "*name, const void *data, size_t size, int *storeIndex, "
-        "UniformFlags flags)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")
-
-  @staticmethod
-  def setUniformArray(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::setUniformArray(char *ubufData, const
-    char *name, const void *data, size_t itemCount,
-    QSSGRenderShaderValue::Type type, int *storeIndex)': takes the address of
-    numbers Qt writes, 'char', and Python cannot know how many Qt writes
-    there.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.setUniformArray' has no cute function yet. "
-        "Qt's 'void QSSGRhiShaderPipeline::setUniformArray(char *ubufData, "
-        "const char *name, const void *data, size_t itemCount, "
-        "QSSGRenderShaderValue::Type type, int *storeIndex)': takes the "
-        "address of numbers Qt writes, 'char', and Python cannot know how "
-        "many Qt writes there.")
-
-  @staticmethod
-  def setUniformValue(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::setUniformValue(char *ubufData, const
-    char *name, const QVariant &value, QSSGRenderShaderValue::Type type)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.setUniformValue' has no cute function yet. "
-        "Qt's 'void QSSGRhiShaderPipeline::setUniformValue(char *ubufData, "
-        "const char *name, const QVariant &value, "
-        "QSSGRenderShaderValue::Type type)': takes the address of numbers "
-        "Qt writes, 'char', and Python cannot know how many Qt writes there."
-    )
 
   @staticmethod
   def vertexInputs(*__, **_) -> Never:

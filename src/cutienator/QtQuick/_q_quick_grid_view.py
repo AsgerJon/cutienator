@@ -52,7 +52,7 @@ class QQuickGridView(QQuickItemView):
   -----------
 
   Every function of Qt's QQuickGridView that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr',
+  call so far, 27 names in all: 'metaObject', 'tr', 'd_func',
   'setHighlightFollowsCurrentItem', 'setHighlightMoveDuration', 'flow',
   'setFlow', 'cellWidth', 'setCellWidth', 'cellHeight', 'setCellHeight',
   'snapMode', 'setSnapMode', 'qmlAttachedProperties', 'moveCurrentIndexUp',
@@ -69,10 +69,8 @@ class QQuickGridView(QQuickItemView):
     inner workings.
   - Qt's 'int QQuickGridView::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickGridViewPrivate *QQuickGridView::d_func()': gives
-    'QQuickGridViewPrivate', which has no cute class yet.
-  - Qt's 'const QQuickGridViewPrivate *QQuickGridView::d_func() const': gives
-    'QQuickGridViewPrivate', which has no cute class yet.
+  - Qt's 'const QQuickGridViewPrivate *QQuickGridView::d_func() const': takes
+    in Python what 'QQuickGridViewPrivate *QQuickGridView::d_func()' takes.
   - Qt's 'void QQuickGridView::qt_qmlMarker_attached()': one of Qt's own
     inner workings.
 
@@ -208,6 +206,12 @@ class QQuickGridView(QQuickItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGridView'
+  #  The signals Qt declares in QQuickGridView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'cellWidthChanged', 'cellHeightChanged',
+      'highlightMoveDurationChanged', 'flowChanged', 'snapModeChanged',
+  )
 
   #  What C++ makes a QQuickGridView of, unasked, where a QQuickGridView is
   #  taken: the one argument of each constructor Qt does not declare
@@ -475,6 +479,22 @@ class QQuickGridView(QQuickItemView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickGridViewPrivate *QQuickGridView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgridview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickGridViewPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickGridViewPrivate *QQuickGridView::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickGridView6d_funcEv')
 
   def moveCurrentIndexUp(self) -> None:
     """

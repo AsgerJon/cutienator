@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtCanva",
+    "sPainter/6.12.0/QtCanvasPainter/private/qcrhicolorglyphcache_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QCRhiColorGlyphCache9GlyphDataC1Ev": ["address"],
+    "ritual_get_20QCRhiColorGlyphCache9GlyphData9atlasRect": [
+      "address", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache9GlyphData9atlasRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache9GlyphData7bearing": [
+      "address", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache9GlyphData7bearing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache9GlyphData5valid": ["bool", "address"],
+    "ritual_set_20QCRhiColorGlyphCache9GlyphData5valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache9GlyphData3ref": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache9GlyphData3ref": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

@@ -17,6 +17,16 @@
     ],
     "ritual_ZN21QQuickStyleItemSlider17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK21QQuickStyleItemSlider15initStyleOptionERN4QQC218QStyleOptionSliderE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickStyleItemSlider12m_subControl": ["int", "address"],
+    "ritual_set_21QQuickStyleItemSlider12m_subControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK21QQuickStyleItemSlider16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

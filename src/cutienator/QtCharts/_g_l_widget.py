@@ -697,7 +697,10 @@ class GLWidget(QOpenGLFunctions):
     Qt's own words: https://doc.qt.io/qt-6/glwidget.html#initializeGL
     """
     #  void GLWidget::initializeGL()
-    self.uglySide.call('ritual_ZN8GLWidget12initializeGLEv')
+    ritual = 'ritual_ZN8GLWidget12initializeGLEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN8GLWidget12initializeGLEv'
+    self.uglySide.call(ritual)
 
   def paintGL(self) -> None:
     """

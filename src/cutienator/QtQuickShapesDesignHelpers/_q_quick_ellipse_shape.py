@@ -170,6 +170,16 @@ class QQuickEllipseShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickEllipseShape'
+  #  The signals Qt declares in QQuickEllipseShape, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'innerArcRatioChanged', 'cornerRadiusChanged', 'startAngleChanged',
+      'sweepAngleChanged', 'strokeColorChanged', 'strokeWidthChanged',
+      'fillColorChanged', 'joinStyleChanged', 'capStyleChanged',
+      'fillRuleChanged', 'strokeStyleChanged', 'dashOffsetChanged',
+      'dashPatternChanged', 'fillGradientChanged', 'borderModeChanged',
+      'fillItemChanged',
+  )
 
   #  What C++ makes a QQuickEllipseShape of, unasked, where a
   #  QQuickEllipseShape is taken: the one argument of each constructor Qt

@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -50,14 +51,14 @@ class QQuickRangeSliderNode(QObject):
   -----------
 
   Every function of Qt's QQuickRangeSliderNode that has a ritual and that
-  Python can call so far, 26 names in all: 'metaObject', 'tr', 'value',
+  Python can call so far, 27 names in all: 'metaObject', 'tr', 'value',
   'setValue', 'position', 'visualPosition', 'handle', 'setHandle',
   'isPressed', 'setPressed', 'isHovered', 'setHovered',
   'implicitHandleWidth', 'implicitHandleHeight', 'increase', 'decrease',
   'valueChanged', 'positionChanged', 'visualPositionChanged',
   'handleChanged', 'pressedChanged', 'hoveredChanged', 'moved',
   'implicitHandleWidthChanged', 'implicitHandleHeightChanged',
-  'updateHandleCrossing'. It can be made from Python, in 1 way; see
+  'updateHandleCrossing', 'd_func'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -71,11 +72,9 @@ class QQuickRangeSliderNode(QObject):
     own inner workings.
   - Qt's 'QQuickRangeSliderNode::~QQuickRangeSliderNode()': the destructor:
     Python never removes a C++ QQuickRangeSliderNode.
-  - Qt's 'QQuickRangeSliderNodePrivate *QQuickRangeSliderNode::d_func()':
-    gives 'QQuickRangeSliderNodePrivate', which has no cute class yet.
   - Qt's 'const QQuickRangeSliderNodePrivate *QQuickRangeSliderNode::d_func()
-    const': gives 'QQuickRangeSliderNodePrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickRangeSliderNodePrivate
+    *QQuickRangeSliderNode::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -97,6 +96,18 @@ class QQuickRangeSliderNode(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QQuickRangeSliderNode, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickRangeSliderNode::QmlIsAnonymous' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +163,13 @@ class QQuickRangeSliderNode(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRangeSliderNode'
+  #  The signals Qt declares in QQuickRangeSliderNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'valueChanged', 'positionChanged', 'visualPositionChanged',
+      'handleChanged', 'pressedChanged', 'hoveredChanged', 'moved',
+      'implicitHandleWidthChanged', 'implicitHandleHeightChanged',
+  )
 
   #  A C++ QQuickRangeSliderNode Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -562,3 +580,20 @@ class QQuickRangeSliderNode(QObject):
     self.uglySide.call(
         'ritual_ZN21QQuickRangeSliderNode20updateHandleCrossingEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickRangeSliderNodePrivate
+    *QQuickRangeSliderNode::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickrangeslidernode.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickRangeSliderNodePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickRangeSliderNodePrivate *QQuickRangeSliderNode::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickRangeSliderNode6d_funcEv')

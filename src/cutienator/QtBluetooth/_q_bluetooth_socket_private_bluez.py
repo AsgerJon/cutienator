@@ -13,6 +13,7 @@ QBluetoothSocketPrivateBluez binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,6 +24,8 @@ from . import QBluetoothSocketBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QBluetoothAddress
 
 
 class QBluetoothSocketPrivateBluez(QBluetoothSocketBasePrivate):
@@ -38,22 +41,16 @@ class QBluetoothSocketPrivateBluez(QBluetoothSocketBasePrivate):
   -----------
 
   Every function of Qt's QBluetoothSocketPrivateBluez that has a ritual and
-  that Python can call so far, 8 names in all: 'localName', 'abort', 'close',
-  'writeData', 'setSocketDescriptor', 'bytesAvailable', 'canReadLine',
+  that Python can call so far, 13 names in all: 'localName', 'localAddress',
+  'localPort', 'peerAddress', 'peerPort', 'abort', 'close', 'writeData',
+  'readData', 'setSocketDescriptor', 'bytesAvailable', 'canReadLine',
   'bytesToWrite'. None can be made from Python: one comes out of a function
   of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'qint64 QBluetoothSocketPrivateBluez::readData(char *data, qint64
-    maxSize)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
 
-  20 of the 29 functions Qt declares: 10 Qt's library has no name for it, and
+  16 of the 29 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 6 leans on
   'QBluetoothSocketPrivateBluez; 2 not a gap; 1 leans on 'vtable for
   QBluetoothSocketPrivateBluez', which Qt's source does not mark for use from
@@ -120,6 +117,74 @@ class QBluetoothSocketPrivateBluez(QBluetoothSocketBasePrivate):
     #  QString QBluetoothSocketPrivateBluez::localName() const
     return self.uglySide.call(
         'ritual_ZNK28QBluetoothSocketPrivateBluez9localNameEv',
+    )
+
+  def localAddress(self) -> QBluetoothAddress:
+    """
+    Calls Qt's 'QBluetoothAddress
+    QBluetoothSocketPrivateBluez::localAddress() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluez.html#localAddress
+
+    Returns
+    -------
+
+    QBluetoothAddress
+      A new cute QBluetoothAddress around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QBluetoothAddress QBluetoothSocketPrivateBluez::localAddress() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QBluetoothSocketPrivateBluez12localAddressEv',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteOwning(address)
+
+  def localPort(self) -> int:
+    """
+    Calls Qt's 'quint16 QBluetoothSocketPrivateBluez::localPort() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluez.html#localPort
+    """
+    #  quint16 QBluetoothSocketPrivateBluez::localPort() const
+    return self.uglySide.call(
+        'ritual_ZNK28QBluetoothSocketPrivateBluez9localPortEv',
+    )
+
+  def peerAddress(self) -> QBluetoothAddress:
+    """
+    Calls Qt's 'QBluetoothAddress QBluetoothSocketPrivateBluez::peerAddress()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluez.html#peerAddress
+
+    Returns
+    -------
+
+    QBluetoothAddress
+      A new cute QBluetoothAddress around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QBluetoothAddress QBluetoothSocketPrivateBluez::peerAddress() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QBluetoothSocketPrivateBluez11peerAddressEv',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteOwning(address)
+
+  def peerPort(self) -> int:
+    """
+    Calls Qt's 'quint16 QBluetoothSocketPrivateBluez::peerPort() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluez.html#peerPort
+    """
+    #  quint16 QBluetoothSocketPrivateBluez::peerPort() const
+    return self.uglySide.call(
+        'ritual_ZNK28QBluetoothSocketPrivateBluez8peerPortEv',
     )
 
   def bytesAvailable(self) -> int:
@@ -305,6 +370,36 @@ class QBluetoothSocketPrivateBluez(QBluetoothSocketBasePrivate):
     return self.uglySide.call(
         'ritual_ZN28QBluetoothSocketPrivateBluez9writeDataEPKcx',
         data, len(data),
+    )
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QBluetoothSocketPrivateBluez::readData(char *data,
+    qint64 maxSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothsocketprivatebluez.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QBluetoothSocketPrivateBluez::readData(char *data, qint64
+    #      maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN28QBluetoothSocketPrivateBluez8readDataEPcx',
+        data[0], maxSize,
     )
 
   @staticmethod

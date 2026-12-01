@@ -63,8 +63,7 @@ class LoadProxyDeviceJob(Qt3DCore.QAspectJob):
   ------------------
 
   4 of the 9 functions Qt declares: 2 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file; 1 leans on 'Qt3DInput.
+  would be written here; 2 leans on 'Qt3DInput.
 
   What to expect
   --------------

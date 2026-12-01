@@ -55,7 +55,7 @@ class QMessageBox(QDialog):
   -----------
 
   Every function of Qt's QMessageBox that has a ritual and that Python can
-  call so far, 54 names in all: 'metaObject', 'tr', 'addButton',
+  call so far, 55 names in all: 'metaObject', 'tr', 'addButton',
   'removeButton', 'open', 'buttons', 'buttonRole', 'setStandardButtons',
   'standardButtons', 'standardButton', 'button', 'defaultButton',
   'setDefaultButton', 'escapeButton', 'setEscapeButton', 'clickedButton',
@@ -67,7 +67,8 @@ class QMessageBox(QDialog):
   'informativeText', 'setInformativeText', 'detailedText', 'setDetailedText',
   'setWindowTitle', 'setWindowModality', 'standardIcon', 'buttonClicked',
   'event', 'resizeEvent', 'showEvent', 'closeEvent', 'keyPressEvent',
-  'changeEvent'. It can be made from Python, in 3 ways; see '__init__'.
+  'changeEvent', 'd_func'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,10 +100,8 @@ class QMessageBox(QDialog):
     takes in Python what 'StandardButton QMessageBox::critical(QWidget
     *parent, const QString &title, const QString &text, StandardButtons
     buttons, StandardButton defaultButton)' takes.
-  - Qt's 'QMessageBoxPrivate *QMessageBox::d_func()': gives
-    'QMessageBoxPrivate', which has no cute class yet.
-  - Qt's 'const QMessageBoxPrivate *QMessageBox::d_func() const': gives
-    'QMessageBoxPrivate', which has no cute class yet.
+  - Qt's 'const QMessageBoxPrivate *QMessageBox::d_func() const': takes in
+    Python what 'QMessageBoxPrivate *QMessageBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -1059,6 +1058,9 @@ class QMessageBox(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMessageBox'
+  #  The signals Qt declares in QMessageBox, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('buttonClicked',)
 
   #  A C++ QMessageBox Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2293,3 +2295,19 @@ class QMessageBox(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QMessageBox11changeEventEP6QEvent'
     self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMessageBoxPrivate *QMessageBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagebox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMessageBoxPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QMessageBoxPrivate *QMessageBox::d_func()
+    return self.uglySide.call('ritual_ZN11QMessageBox6d_funcEv')

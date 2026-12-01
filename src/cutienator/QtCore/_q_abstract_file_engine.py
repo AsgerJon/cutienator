@@ -49,25 +49,20 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFileEngine that has a ritual and that
-  Python can call so far, 32 names in all: 'close', 'flush', 'syncToDisk',
-  'size', 'pos', 'seek', 'isSequential', 'remove', 'copy', 'rename',
-  'renameOverwrite', 'link', 'rmdir', 'setSize', 'caseSensitive',
-  'isRelativePath', 'fileFlags', 'setPermissions', 'id', 'fileName',
-  'ownerId', 'owner', 'setFileName', 'handle', 'cloneTo', 'atEnd', 'unmap',
-  'write', 'errorString', 'extension', 'supportsExtension', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 36 names in all: 'open', 'close', 'flush',
+  'syncToDisk', 'size', 'pos', 'seek', 'isSequential', 'remove', 'copy',
+  'rename', 'renameOverwrite', 'link', 'mkdir', 'rmdir', 'setSize',
+  'caseSensitive', 'isRelativePath', 'fileFlags', 'setPermissions', 'id',
+  'fileName', 'ownerId', 'owner', 'setFileName', 'handle', 'cloneTo',
+  'atEnd', 'unmap', 'read', 'readLine', 'write', 'errorString', 'extension',
+  'supportsExtension', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFileEngine::~QAbstractFileEngine()': the destructor:
     Python never removes a C++ QAbstractFileEngine.
-  - Qt's 'bool QAbstractFileEngine::open(QIODevice::OpenMode openMode,
-    std::optional<QFile::Permissions> permissions)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QAbstractFileEngine::mkdir(const QString &dirName, bool
-    createParentDirectories, std::optional<QFile::Permissions> permissions)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'bool QAbstractFileEngine::setFileTime(const QDateTime &newDate,
     QFile::FileTime time)': takes a type Python has no way to hand over yet.
   - Qt's 'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time)
@@ -77,12 +72,6 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
     &filterNames)': gives a type Python has no way to take yet.
-  - Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'QFile::FileError QAbstractFileEngine::error() const': gives a type
     Python has no way to take yet.
   - Qt's 'std::unique_ptr<QAbstractFileEngine>
@@ -113,8 +102,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QAbstractFileEngine.
   - Each name of Qt's QAbstractFileEngine that has no cute function yet,
     'beginEntryList', 'create', 'endEntryList', 'error', 'fileTime', 'map',
-    'mkdir', 'open', 'read', 'readLine', 'setError', 'setFileTime', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'setError', 'setFileTime', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractFileEngine, each a class in here as
@@ -1261,6 +1250,44 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK19QAbstractFileEngine12isSequentialEv'
     return self.uglySide.call(ritual)
 
+  @overload(str, bool, QFileDevice.Permissions)
+  @overload(str, bool, NoneType)
+  def mkdir(
+      self,
+      dirName: str,
+      createParentDirectories: bool,
+      permissions: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QAbstractFileEngine::mkdir(const QString &dirName, bool
+    createParentDirectories, std::optional<QFile::Permissions> permissions)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#mkdir
+
+    Parameters
+    ----------
+
+    dirName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    createParentDirectories : bool
+      Passed on as it is.
+
+    permissions : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QAbstractFileEngine::mkdir(const QString &dirName, bool
+    #      createParentDirectories, std::optional<QFile::Permissions>
+    #      permissions) const
+    permissions = self._memoryOf(
+        None if permissions is None else [permissions.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZNK19QAbstractFileEngine5mkdirERK7QStringbSt8optionalI6QFla'
+        'gsIN11QFileDevice10PermissionEEE',
+        dirName, createParentDirectories, permissions[0],
+    )
+
   @overload(str, bool)
   def rmdir(self, dirName: str, recurseParentDirectories: bool) -> bool:
     """
@@ -1632,6 +1659,38 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QIODeviceBase.OpenMode, QFileDevice.Permissions)
+  @overload(QIODeviceBase.OpenMode, NoneType)
+  def open(
+      self,
+      openMode: QIODeviceBase.OpenMode,
+      permissions: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QAbstractFileEngine::open(QIODevice::OpenMode openMode,
+    std::optional<QFile::Permissions> permissions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#open
+
+    Parameters
+    ----------
+
+    openMode : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    permissions : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QAbstractFileEngine::open(QIODevice::OpenMode openMode,
+    #      std::optional<QFile::Permissions> permissions)
+    permissions = self._memoryOf(
+        None if permissions is None else [permissions.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZN19QAbstractFileEngine4openE6QFlagsIN13QIODeviceBase12Open'
+        'ModeFlagEESt8optionalIS0_IN11QFileDevice10PermissionEEE',
+        openMode.value, permissions[0],
+    )
+
   def close(self) -> bool:
     """
     Calls Qt's 'bool QAbstractFileEngine::close()'.
@@ -1831,6 +1890,61 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     )
     return given, ptr.value
 
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN19QAbstractFileEngine4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19QAbstractFileEngine4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
+  @overload(object, int)
+  def readLine(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QAbstractFileEngine::readLine(char *data, qint64
+    maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#readLine
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN19QAbstractFileEngine8readLineEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19QAbstractFileEngine8readLineEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
   @overload(bytes)
   def write(self, data: bytes) -> int:
     """
@@ -1988,59 +2102,6 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
         "*QAbstractFileEngine::map(qint64 offset, qint64 size, "
         "QFile::MemoryMapFlags flags)': takes or gives a type that cannot "
         "be passed yet: uchar *.")
-
-  @staticmethod
-  def mkdir(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractFileEngine::mkdir(const QString &dirName, bool
-    createParentDirectories, std::optional<QFile::Permissions> permissions)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.mkdir' has no cute function yet. Qt's 'bool "
-        "QAbstractFileEngine::mkdir(const QString &dirName, bool "
-        "createParentDirectories, std::optional<QFile::Permissions> "
-        "permissions) const': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def open(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractFileEngine::open(QIODevice::OpenMode openMode,
-    std::optional<QFile::Permissions> permissions)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.open' has no cute function yet. Qt's 'bool "
-        "QAbstractFileEngine::open(QIODevice::OpenMode openMode, "
-        "std::optional<QFile::Permissions> permissions)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.read' has no cute function yet. Qt's 'qint64 "
-        "QAbstractFileEngine::read(char *data, qint64 maxlen)': takes the "
-        "address of numbers Qt writes, 'char', and Python cannot know how "
-        "many Qt writes there.")
-
-  @staticmethod
-  def readLine(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.readLine' has no cute function yet. Qt's "
-        "'qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)': "
-        "takes the address of numbers Qt writes, 'char', and Python cannot "
-        "know how many Qt writes there.")
 
   @staticmethod
   def setError(*__, **_) -> Never:

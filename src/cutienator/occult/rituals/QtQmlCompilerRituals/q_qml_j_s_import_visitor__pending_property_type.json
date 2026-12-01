@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQmlCo",
+    "mpiler/6.12.0/QtQmlCompiler/private/qqmljsimportvisitor_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1Ev": ["address"],
+    "ritual_get_19QQmlJSImportVisitor19PendingPropertyType4name": [
+      "text", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor19PendingPropertyType4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQmlJSImportVisitor19PendingPropertyType8location": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor19PendingPropertyType8location": [
+      "nothing", "address", "address"
+    ]
+  }
+}

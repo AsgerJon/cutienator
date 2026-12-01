@@ -46,13 +46,13 @@ class QUiLoader(QObject):
   -----------
 
   Every function of Qt's QUiLoader that has a ritual and that Python can call
-  so far, 19 names in all: 'metaObject', 'tr', 'pluginPaths',
+  so far, 20 names in all: 'metaObject', 'tr', 'pluginPaths',
   'clearPluginPaths', 'addPluginPath', 'load', 'availableWidgets',
   'availableLayouts', 'createWidget', 'createLayout', 'createActionGroup',
   'createAction', 'setWorkingDirectory', 'workingDirectory',
   'setLanguageChangeEnabled', 'isLanguageChangeEnabled',
-  'setTranslationEnabled', 'isTranslationEnabled', 'errorString'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'setTranslationEnabled', 'isTranslationEnabled', 'errorString', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,8 @@ class QUiLoader(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QUiLoader::~QUiLoader()': the destructor: Python never removes a
     C++ QUiLoader.
-  - Qt's 'QUiLoaderPrivate *QUiLoader::d_func()': gives 'QUiLoaderPrivate',
-    which has no cute class yet.
-  - Qt's 'const QUiLoaderPrivate *QUiLoader::d_func() const': gives
-    'QUiLoaderPrivate', which has no cute class yet.
+  - Qt's 'const QUiLoaderPrivate *QUiLoader::d_func() const': takes in Python
+    what 'QUiLoaderPrivate *QUiLoader::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -691,3 +689,19 @@ class QUiLoader(QObject):
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QUiLoaderPrivate *QUiLoader::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/quiloader.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QUiLoaderPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QUiLoaderPrivate *QUiLoader::d_func()
+    return self.uglySide.call('ritual_ZN9QUiLoader6d_funcEv')

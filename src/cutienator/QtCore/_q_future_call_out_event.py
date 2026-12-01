@@ -36,6 +36,10 @@ class QFutureCallOutEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QFutureCallOutEvent is built on
   Qt's QEvent, and has everything that class has.
 
+  C++ hands a QFutureCallOutEvent around as a copy, so every C++
+  QFutureCallOutEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -52,7 +56,8 @@ class QFutureCallOutEvent(QEvent):
     QFutureCallOutEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QFutureCallOutEvent::~QFutureCallOutEvent()': the destructor:
-    Python never removes a C++ QFutureCallOutEvent.
+    Python removes its C++ QFutureCallOutEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -69,7 +74,8 @@ class QFutureCallOutEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QFutureCallOutEvent.
+  - A function giving a QFutureCallOutEvent back gives a copy the ritual made
+    for Python, in a new cute QFutureCallOutEvent.
   """
 
   #  The enums Qt writes inside QFutureCallOutEvent, each a class in here as
@@ -107,6 +113,11 @@ class QFutureCallOutEvent(QEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFutureCallOutEvent'
+
+  #  Qt's '~QFutureCallOutEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QFutureCallOutEvent behind a cute one, and removes
+  #  it by this ritual.
+  __delete_ritual__ = 'ritual_ZN19QFutureCallOutEventD1Ev'
 
   #  Fallback Variables
 
@@ -244,6 +255,18 @@ class QFutureCallOutEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFutureCallOutEvent:
+    """
+    Gives a new QFutureCallOutEvent made by Qt's copy constructor: a C++
+    QFutureCallOutEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFutureCallOutEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QFutureCallOutEvent:
+    """As '__copy__': C++ copies a QFutureCallOutEvent whole."""
+    return QFutureCallOutEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,13 +285,13 @@ class QFutureCallOutEvent(QEvent):
     ----------
 
     a0 : QFutureCallOutEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFutureCallOutEvent, which stays
+      Python's own.
     """
     #  QFutureCallOutEvent::QFutureCallOutEvent(const QFutureCallOutEvent
     #      &a0)
     self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
-        'ritual_ZN19QFutureCallOutEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN19QFutureCallOutEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload()

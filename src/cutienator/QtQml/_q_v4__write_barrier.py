@@ -49,12 +49,6 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
-    Heap::Base **slot, Heap::Base *value)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QV4::WriteBarrier::write_slowpath(EngineBase *engine,
-    Heap::Base *base, Heap::Base **slot, Heap::Base *value)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QV4::WriteBarrier::~WriteBarrier()': the destructor: Python removes
     its C++ QV4::WriteBarrier by it, and has no other use for it.
 
@@ -314,6 +308,62 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     return slot.value
 
   @staticmethod
+  @overload(
+      WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], object,
+      WAIT['QV4.Heap.Base'],
+  )
+  @overload(WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], object, NoneType)
+  @overload(WAIT['QV4.EngineBase'], NoneType, object, WAIT['QV4.Heap.Base'])
+  @overload(WAIT['QV4.EngineBase'], NoneType, object, NoneType)
+  @overload(NoneType, WAIT['QV4.Heap.Base'], object, WAIT['QV4.Heap.Base'])
+  @overload(NoneType, WAIT['QV4.Heap.Base'], object, NoneType)
+  @overload(NoneType, NoneType, object, WAIT['QV4.Heap.Base'])
+  @overload(NoneType, NoneType, object, NoneType)
+  def write(
+      engine: Optional[QV4.EngineBase],
+      base: Optional[QV4.Heap.Base],
+      slot: object,
+      value: Optional[QV4.Heap.Base],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base
+    *base, Heap::Base **slot, Heap::Base *value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-writebarrier.html#write
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.EngineBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    base : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    value : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
+    #      Heap::Base **slot, Heap::Base *value)
+    slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN3QV412WriteBarrier5writeEPNS_10EngineBaseEPNS_4Heap4BaseE'
+        'PS5_S5_',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(base), slot[0],
+        CuteMixin._addressOf(value),
+    )
+
+  @staticmethod
   @overload(WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], int)
   @overload(WAIT['QV4.EngineBase'], NoneType, int)
   @overload(NoneType, WAIT['QV4.Heap.Base'], int)
@@ -360,6 +410,63 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
         ctypes.addressof(slot), value,
     )
     return slot.value
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], object,
+      WAIT['QV4.Heap.Base'],
+  )
+  @overload(WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], object, NoneType)
+  @overload(WAIT['QV4.EngineBase'], NoneType, object, WAIT['QV4.Heap.Base'])
+  @overload(WAIT['QV4.EngineBase'], NoneType, object, NoneType)
+  @overload(NoneType, WAIT['QV4.Heap.Base'], object, WAIT['QV4.Heap.Base'])
+  @overload(NoneType, WAIT['QV4.Heap.Base'], object, NoneType)
+  @overload(NoneType, NoneType, object, WAIT['QV4.Heap.Base'])
+  @overload(NoneType, NoneType, object, NoneType)
+  def write_slowpath(
+      engine: Optional[QV4.EngineBase],
+      base: Optional[QV4.Heap.Base],
+      slot: object,
+      value: Optional[QV4.Heap.Base],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::WriteBarrier::write_slowpath(EngineBase *engine,
+    Heap::Base *base, Heap::Base **slot, Heap::Base *value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-writebarrier.html#write_slowpath
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.EngineBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    base : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    value : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::WriteBarrier::write_slowpath(EngineBase *engine, Heap::Base
+    #      *base, Heap::Base **slot, Heap::Base *value)
+    slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN3QV412WriteBarrier14write_slowpathEPNS_10EngineBaseEPNS_4'
+        'Heap4BaseEPS5_S5_',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(base), slot[0],
+        CuteMixin._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

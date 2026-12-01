@@ -835,10 +835,12 @@ QWebEngineFrame *ritual_ZN14QWebEnginePage9mainFrameEv(
 //  std::optional<QWebEngineFrame>
 //      QWebEnginePage::findFrameByName(QAnyStringView name)
 extern "C" Q_DECL_EXPORT
-std::optional<QWebEngineFrame> *ritual_ZN14QWebEnginePage15findFrameByNameE14QAnyStringView(
+QWebEngineFrame *ritual_ZN14QWebEnginePage15findFrameByNameE14QAnyStringView(
     QWebEnginePage *self,
     const QString *name) {
-  return new std::optional<QWebEngineFrame>(
+  return [](std::optional<QWebEngineFrame> given) -> QWebEngineFrame * {
+    return given ? new QWebEngineFrame(std::move(*given)) : nullptr;
+  }(
       self->findFrameByName(
           QAnyStringView(*name)));
 }

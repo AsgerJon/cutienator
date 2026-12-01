@@ -52,10 +52,10 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
   -----------
 
   Every function of Qt's QQuickHeaderViewDelegate that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'headerView',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'headerView',
   'setHeaderView', 'orientation', 'model', 'setModel', 'headerViewChanged',
-  'modelChanged', 'orientationChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'modelChanged', 'orientationChanged', 'd_func'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +64,10 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
     of Qt's own inner workings.
   - Qt's 'int QQuickHeaderViewDelegate::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickHeaderViewDelegatePrivate
-    *QQuickHeaderViewDelegate::d_func()': gives
-    'QQuickHeaderViewDelegatePrivate', which has no cute class yet.
   - Qt's 'const QQuickHeaderViewDelegatePrivate
-    *QQuickHeaderViewDelegate::d_func() const': gives
-    'QQuickHeaderViewDelegatePrivate', which has no cute class yet.
+    *QQuickHeaderViewDelegate::d_func() const': takes in Python what
+    'QQuickHeaderViewDelegatePrivate *QQuickHeaderViewDelegate::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -147,6 +145,11 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickHeaderViewDelegate'
+  #  The signals Qt declares in QQuickHeaderViewDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'headerViewChanged', 'modelChanged', 'orientationChanged',
+  )
 
   #  What C++ makes a QQuickHeaderViewDelegate of, unasked, where a
   #  QQuickHeaderViewDelegate is taken: the one argument of each constructor
@@ -396,3 +399,21 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
     self.uglySide.call(
         'ritual_ZN24QQuickHeaderViewDelegate18orientationChangedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickHeaderViewDelegatePrivate
+    *QQuickHeaderViewDelegate::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickheaderviewdelegate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickHeaderViewDelegatePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickHeaderViewDelegatePrivate *QQuickHeaderViewDelegate::d_func()
+    return self.uglySide.call('ritual_ZN24QQuickHeaderViewDelegate6d_funcEv')

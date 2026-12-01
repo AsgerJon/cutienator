@@ -29,10 +29,10 @@ typedef const QVersionNumber * (*CuteQBasicPlatformVulkanInstanceCall0)(const vo
 typedef bool (*CuteQBasicPlatformVulkanInstanceCall1)(const void *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-typedef void (*CuteQBasicPlatformVulkanInstanceCall2)(const void *, int *);
+typedef bool (*CuteQBasicPlatformVulkanInstanceCall2)(const void *, VkPhysicalDevice, uint32_t, QWindow *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-typedef void (*CuteQBasicPlatformVulkanInstanceCall3)(const void *, QWindow *, int *);
+typedef void (*CuteQBasicPlatformVulkanInstanceCall3)(const void *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
 typedef void (*CuteQBasicPlatformVulkanInstanceCall4)(const void *, QWindow *, int *);
@@ -43,10 +43,13 @@ typedef void (*CuteQBasicPlatformVulkanInstanceCall5)(const void *, QWindow *, i
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
 typedef void (*CuteQBasicPlatformVulkanInstanceCall6)(const void *, QWindow *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
+#if QT_CONFIG(vulkan) || defined(Q_QDOC)
+typedef void (*CuteQBasicPlatformVulkanInstanceCall7)(const void *, QWindow *, int *);
+#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 class CuteQBasicPlatformVulkanInstance : public QBasicPlatformVulkanInstance {
 public:
   using QBasicPlatformVulkanInstance::QBasicPlatformVulkanInstance;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -62,32 +65,38 @@ public:
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance21createOrAdoptInstanceEv")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance22presentAboutToBeQueuedEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance21createOrAdoptInstanceEv")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance13presentQueuedEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance22presentAboutToBeQueuedEP7QWindow")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance10beginFrameEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance13presentQueuedEP7QWindow")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance8endFrameEP7QWindow")) {
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance10beginFrameEP7QWindow")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
+#if QT_CONFIG(vulkan) || defined(Q_QDOC)
+    if (!std::strcmp(key, "_ZN23QPlatformVulkanInstance8endFrameEP7QWindow")) {
+      taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -122,11 +131,28 @@ public:
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-  //  void QPlatformVulkanInstance::createOrAdoptInstance()
-  void createOrAdoptInstance() override {
+  //  bool QBasicPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+  //      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+  bool supportsPresent(
+      VkPhysicalDevice physicalDevice,
+      uint32_t queueFamilyIndex,
+      QWindow *window) override {
     if (taken[2]) {
       int handled = 0;
       CuteQBasicPlatformVulkanInstanceCall2 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall2>(taken[2]);
+      bool given = call(this, physicalDevice, queueFamilyIndex, window, &handled);
+      if (handled) return given;
+    }
+    return QBasicPlatformVulkanInstance::supportsPresent(physicalDevice, queueFamilyIndex, window);
+  }
+#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
+
+#if QT_CONFIG(vulkan) || defined(Q_QDOC)
+  //  void QPlatformVulkanInstance::createOrAdoptInstance()
+  void createOrAdoptInstance() override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQBasicPlatformVulkanInstanceCall3 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall3>(taken[3]);
       call(this, &handled);
       if (handled) return;
     }
@@ -136,9 +162,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::presentAboutToBeQueued(QWindow *window)
   void presentAboutToBeQueued(QWindow *window) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQBasicPlatformVulkanInstanceCall3 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall3>(taken[3]);
+      CuteQBasicPlatformVulkanInstanceCall4 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall4>(taken[4]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -149,9 +175,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::presentQueued(QWindow *window)
   void presentQueued(QWindow *window) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQBasicPlatformVulkanInstanceCall4 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall4>(taken[4]);
+      CuteQBasicPlatformVulkanInstanceCall5 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall5>(taken[5]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -162,9 +188,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::beginFrame(QWindow *window)
   void beginFrame(QWindow *window) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQBasicPlatformVulkanInstanceCall5 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall5>(taken[5]);
+      CuteQBasicPlatformVulkanInstanceCall6 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall6>(taken[6]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -175,9 +201,9 @@ public:
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
   //  void QPlatformVulkanInstance::endFrame(QWindow *window)
   void endFrame(QWindow *window) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQBasicPlatformVulkanInstanceCall6 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall6>(taken[6]);
+      CuteQBasicPlatformVulkanInstanceCall7 call = reinterpret_cast<CuteQBasicPlatformVulkanInstanceCall7>(taken[7]);
       call(this, window, &handled);
       if (handled) return;
     }
@@ -549,4 +575,25 @@ QBasicPlatformVulkanInstance *ritual_ZN28QBasicPlatformVulkanInstanceC1Ev() {
 }
 
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  bool QBasicPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+//      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow(
+    QBasicPlatformVulkanInstance *self,
+    VkPhysicalDevice physicalDevice,
+    uint32_t queueFamilyIndex,
+    QWindow *window) {
+  return self->QBasicPlatformVulkanInstance::supportsPresent(
+      physicalDevice,
+      queueFamilyIndex,
+      window);
+}
+
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

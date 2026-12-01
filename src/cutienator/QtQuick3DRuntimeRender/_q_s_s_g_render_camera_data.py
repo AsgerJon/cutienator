@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
   """
@@ -37,8 +40,8 @@ class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGRenderCameraData yet. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QSSGRenderCameraData
-  that Python can read are attributes, 3 in all: 'viewProjection',
-  'direction', 'position'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 4 in all: 'viewProjection',
+  'clippingFrustum', 'direction', 'position'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +49,9 @@ class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRenderCameraData::~QSSGRenderCameraData()': the destructor:
     Python removes its C++ QSSGRenderCameraData by it, and has no other use
     for it.
+  - Qt's 'writes the data member std::optional<QSSGClippingFrustum>
+    QSSGRenderCameraData::clippingFrustum': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -89,6 +95,7 @@ class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   viewProjection = Field()
+  clippingFrustum = Field()
   direction = Field()
   position = Field()
 
@@ -112,6 +119,22 @@ class QSSGRenderCameraData(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteInside(address, self)
+
+  @clippingFrustum.GET
+  def _getClippingFrustum(self) -> Optional[QSSGClippingFrustum]:
+    """
+    Reads Qt's data member 'std::optional<QSSGClippingFrustum>
+    QSSGRenderCameraData::clippingFrustum'.
+    """
+    #  reads the data member std::optional<QSSGClippingFrustum>
+    #      QSSGRenderCameraData::clippingFrustum
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderCameraData15clippingFrustum',
+    )
+    if address is None:
+      return None
+    from . import QSSGClippingFrustum
+    return QSSGClippingFrustum._cuteOwning(address)
 
   @direction.GET
   def _getDirection(self) -> QVector3D:

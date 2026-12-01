@@ -61,11 +61,15 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     removes its C++ QQmlSA::MethodsPrivate by it, and has no other use for
     it.
   - Qt's 'QMultiHash<QString, Method>::const_iterator
-    QQmlSA::MethodsPrivate::constBegin() const': gives a type Python has no
-    way to take yet.
+    QQmlSA::MethodsPrivate::constBegin() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'QMultiHash<QString, Method>::const_iterator
-    QQmlSA::MethodsPrivate::constEnd() const': gives a type Python has no way
-    to take yet.
+    QQmlSA::MethodsPrivate::constEnd() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'QQmlSA::Method::Methods QQmlSA::MethodsPrivate::createMethods(const
     QMultiHash<QString, QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString,
     QQmlJSMetaMethod>', which has no cute class yet.
@@ -297,27 +301,35 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   def constBegin(*__, **_) -> Never:
     """
     Qt's 'QMultiHash<QString, Method>::const_iterator
-    QQmlSA::MethodsPrivate::constBegin() const': gives a type Python has no
-    way to take yet.
+    QQmlSA::MethodsPrivate::constBegin() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QQmlSA.MethodsPrivate.constBegin' has no cute function yet. Qt's "
         "'QMultiHash<QString, Method>::const_iterator "
-        "QQmlSA::MethodsPrivate::constBegin() const': gives a type Python "
-        "has no way to take yet.")
+        "QQmlSA::MethodsPrivate::constBegin() const': gives an iterator of "
+        "C++, 'QMultiHash<QString, QQmlSA::Method>::const_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def constEnd(*__, **_) -> Never:
     """
     Qt's 'QMultiHash<QString, Method>::const_iterator
-    QQmlSA::MethodsPrivate::constEnd() const': gives a type Python has no way
-    to take yet.
+    QQmlSA::MethodsPrivate::constEnd() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QQmlSA.MethodsPrivate.constEnd' has no cute function yet. Qt's "
         "'QMultiHash<QString, Method>::const_iterator "
-        "QQmlSA::MethodsPrivate::constEnd() const': gives a type Python has "
-        "no way to take yet.")
+        "QQmlSA::MethodsPrivate::constEnd() const': gives an iterator of "
+        "C++, 'QMultiHash<QString, QQmlSA::Method>::const_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def createMethods(*__, **_) -> Never:

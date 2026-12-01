@@ -64,8 +64,8 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   'regenerate', 'handleMaxAmountChanged', 'handleSortModeChanged',
   'clearInstanceTable', 'addInstance', 'commitInstance', 'updateDepthBias'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuick3DParticleModelParticle that Python can read are attributes, 1
-  in all: 'm_initialScale'; see the section 'NAMESPACE'.
+  Qt's QQuick3DParticleModelParticle that Python can read are attributes, 2
+  in all: 'm_instanceTable', 'm_initialScale'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +74,9 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
     one of Qt's own inner workings.
   - Qt's 'int QQuick3DParticleModelParticle::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'reads the data member QQuick3DParticleInstanceTable *
-    QQuick3DParticleModelParticle::m_instanceTable': gives
-    'QQuick3DParticleInstanceTable', which has no cute class yet.
+  - Qt's 'writes the data member QQuick3DParticleInstanceTable *
+    QQuick3DParticleModelParticle::m_instanceTable': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -155,6 +155,9 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleModelParticle'
+  #  The signals Qt declares in QQuick3DParticleModelParticle, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('delegateChanged', 'instanceTableChanged')
 
   #  What C++ makes a QQuick3DParticleModelParticle of, unasked, where a
   #  QQuick3DParticleModelParticle is taken: the one argument of each
@@ -173,6 +176,7 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_instanceTable = Field()
   m_initialScale = Field()
 
   #  Virtual Variables
@@ -180,6 +184,18 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceTable.GET
+  def _getM_instanceTable(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuick3DParticleInstanceTable *
+    QQuick3DParticleModelParticle::m_instanceTable'.
+    """
+    #  reads the data member QQuick3DParticleInstanceTable *
+    #      QQuick3DParticleModelParticle::m_instanceTable
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleModelParticle15m_instanceTable',
+    )
 
   @m_initialScale.GET
   def _getM_initialScale(self) -> QVector3D:

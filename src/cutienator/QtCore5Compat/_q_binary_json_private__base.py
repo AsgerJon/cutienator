@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class Base(CuteMixin, metaclass=MetaCute):
@@ -37,19 +37,15 @@ class Base(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::Base that has a ritual and that
-  Python can call so far, 7 names in all: 'setIsObject', 'isObject',
-  'setIsArray', 'isArray', 'setLength', 'length', 'reserveSpace'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 8 names in all: 'setIsObject', 'isObject',
+  'setIsArray', 'isArray', 'setLength', 'length', 'table', 'reserveSpace'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'offset *QBinaryJsonPrivate::Base::table()': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
-  - Qt's 'const offset *QBinaryJsonPrivate::Base::table() const': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
+  - Qt's 'const offset *QBinaryJsonPrivate::Base::table() const': takes in
+    Python what 'offset *QBinaryJsonPrivate::Base::table()' takes.
   - Qt's 'QBinaryJsonPrivate::Base::~Base()': the destructor: Python removes
     its C++ QBinaryJsonPrivate::Base by it, and has no other use for it.
 
@@ -65,9 +61,6 @@ class Base(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBinaryJsonPrivate::Base back gives a copy the ritual
     made for Python, in a new cute QBinaryJsonPrivate::Base.
-  - Each name of Qt's QBinaryJsonPrivate::Base that has no cute function yet,
-    'table', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,6 +246,22 @@ class Base(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def table(self) -> Optional[int]:
+    """
+    Calls Qt's 'offset *QBinaryJsonPrivate::Base::table()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbinaryjsonprivate-base.html#table
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QBinaryJsonPrivate::offset *', as a
+      number; None when Qt gave back no address.
+    """
+    #  offset *QBinaryJsonPrivate::Base::table()
+    return self.uglySide.call('ritual_ZN18QBinaryJsonPrivate4Base5tableEv')
+
   @overload(int, int, int, bool)
   def reserveSpace(
       self,
@@ -289,22 +298,3 @@ class Base(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QBinaryJsonPrivate4Base12reserveSpaceEjjjb',
         dataSize, posInTable, numItems, replace,
     )
-
-  @staticmethod
-  def table(*__, **_) -> Never:
-    """
-    - Qt's 'offset *QBinaryJsonPrivate::Base::table()': gives
-      'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-      cute class yet.
-    - Qt's 'const offset *QBinaryJsonPrivate::Base::table() const': gives
-      'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-      cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.Base.table' has no cute function yet. Qt's "
-        "'offset *QBinaryJsonPrivate::Base::table()': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet. Qt's 'const offset "
-        "*QBinaryJsonPrivate::Base::table() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")

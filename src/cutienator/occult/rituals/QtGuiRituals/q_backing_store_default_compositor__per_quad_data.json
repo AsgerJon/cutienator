@@ -1,0 +1,54 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qbackingstoredefaultcompositor_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK30QBackingStoreDefaultCompositor11PerQuadData7isValidEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor11PerQuadData5resetEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataC1Ev": [
+      "address"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor11PerQuadData4ubuf": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData4ubuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor11PerQuadData3srb": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData3srb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor11PerQuadData8srbExtra": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData8srbExtra": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor11PerQuadData15lastUsedTexture": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData15lastUsedTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor11PerQuadData20lastUsedTextureExtra": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData20lastUsedTextureExtra": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor11PerQuadData14lastUsedFilter": [
+      "int", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData14lastUsedFilter": [
+      "nothing", "address", "int"
+    ]
+  }
+}

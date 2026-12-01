@@ -140,19 +140,19 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
     ----------
 
     lhs : QAudioDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QAudioDevicePrivate, which stays
+      Python's own.
 
     rhs : QAudioDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QAudioDevicePrivate, which stays
+      Python's own.
     """
     #  bool QAudioDevicePrivateAllMembersEqual::operator()(const
     #      QAudioDevicePrivate &lhs, const QAudioDevicePrivate &rhs)
     return self.uglySide.call(
         'ritual_ZN34QAudioDevicePrivateAllMembersEqualclERK19QAudioDevicePr'
         'ivateS2_',
-        self._addressOf(lhs), self._addressOf(rhs),
+        self._valueOf(lhs), self._valueOf(rhs),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

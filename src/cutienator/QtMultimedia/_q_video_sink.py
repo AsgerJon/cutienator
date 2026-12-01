@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,7 +50,8 @@ class QVideoSink(QObject):
   'videoSize', 'subtitleText', 'setSubtitleText', 'setVideoFrame',
   'videoFrame', 'platformVideoSink', 'videoFrameChanged',
   'subtitleTextChanged', 'videoSizeChanged', 'setSource'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QVideoSink that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +62,8 @@ class QVideoSink(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QVideoSink::~QVideoSink()': the destructor: Python never removes a
     C++ QVideoSink.
-  - Qt's 'reads the data member QVideoSinkPrivate * QVideoSink::d': gives
-    'QVideoSinkPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QVideoSinkPrivate * QVideoSink::d': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -136,6 +138,11 @@ class QVideoSink(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVideoSink'
+  #  The signals Qt declares in QVideoSink, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'videoFrameChanged', 'subtitleTextChanged', 'videoSizeChanged',
+  )
 
   #  What C++ makes a QVideoSink of, unasked, where a QVideoSink is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -153,12 +160,26 @@ class QVideoSink(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoSink, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVideoSinkPrivate * QVideoSink::d'.
+    """
+    #  reads the data member QVideoSinkPrivate * QVideoSink::d
+    return self.uglySide.call('ritual_get_10QVideoSink1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

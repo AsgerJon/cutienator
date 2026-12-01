@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -89,6 +91,247 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
     function yet, 'drain', 'reuseItem', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQmlReusableDelegateModelItemsPool, each a
+  #  class in here as in C++.
+
+  class PoolItem(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlReusableDelegateModelItemsPool::PoolItem: a
+    plain Python object standing in front of one C++
+    QQmlReusableDelegateModelItemsPool::PoolItem.
+
+    C++ hands a QQmlReusableDelegateModelItemsPool::PoolItem around as a
+    copy, so every C++ QQmlReusableDelegateModelItemsPool::PoolItem behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlReusableDelegateModelItemsPool::PoolItem yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQmlReusableDelegateModelItemsPool::PoolItem that Python can read
+    are attributes, 2 in all: 'item', 'poolTime'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlReusableDelegateModelItemsPool::PoolItem::~PoolItem()': the
+      destructor: Python removes its C++
+      QQmlReusableDelegateModelItemsPool::PoolItem by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlReusableDelegateModelItemsPool::PoolItem is created at the
+      first use, not by 'QQmlReusableDelegateModelItemsPool::PoolItem(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlReusableDelegateModelItemsPool::PoolItem back
+      gives a copy the ritual made for Python, in a new cute
+      QQmlReusableDelegateModelItemsPool::PoolItem.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlReusableDelegateModelItemsPool::PoolItem'
+
+    #  Qt's '~QQmlReusableDelegateModelItemsPool::PoolItem()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QQmlReusableDelegateModelItemsPool::PoolItem behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlReusableDelegateModelItemsPool::PoolItem,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    item = Field()
+    poolTime = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> Optional[QQmlDelegateModelItem]:
+      """
+      Reads Qt's data member 'QQmlDelegateModelItem *
+      QQmlReusableDelegateModelItemsPool::PoolItem::item'.
+      """
+      #  reads the data member QQmlDelegateModelItem *
+      #      QQmlReusableDelegateModelItemsPool::PoolItem::item
+      address = self.uglySide.call(
+          'ritual_get_34QQmlReusableDelegateModelItemsPool8PoolItem4item',
+      )
+      from . import QQmlDelegateModelItem
+      return QQmlDelegateModelItem._cuteAt(address)
+
+    @poolTime.GET
+    def _getPoolTime(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlReusableDelegateModelItemsPool::PoolItem::poolTime'.
+      """
+      #  reads the data member int
+      #      QQmlReusableDelegateModelItemsPool::PoolItem::poolTime
+      return self.uglySide.call(
+          'ritual_get_34QQmlReusableDelegateModelItemsPool8PoolItem8poolTim'
+          'e',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: QQmlDelegateModelItem) -> None:
+      """
+      Writes Qt's data member 'QQmlDelegateModelItem *
+      QQmlReusableDelegateModelItemsPool::PoolItem::item'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QQmlDelegateModelItem
+      if not isinstance(value, (QQmlDelegateModelItem, NoneType)):
+        raise TypeException('item', value, QQmlDelegateModelItem, NoneType)
+      #  writes the data member QQmlDelegateModelItem *
+      #      QQmlReusableDelegateModelItemsPool::PoolItem::item
+      self.uglySide.call(
+          'ritual_set_34QQmlReusableDelegateModelItemsPool8PoolItem4item',
+          self._addressOf(value),
+      )
+
+    @poolTime.SET
+    def _setPoolTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlReusableDelegateModelItemsPool::PoolItem::poolTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('poolTime', value, int)
+      #  writes the data member int
+      #      QQmlReusableDelegateModelItemsPool::PoolItem::poolTime
+      self.uglySide.call(
+          'ritual_set_34QQmlReusableDelegateModelItemsPool8PoolItem8poolTim'
+          'e',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PoolItem:
+      """
+      Gives a new QQmlReusableDelegateModelItemsPool::PoolItem made by Qt's
+      copy constructor: a C++ QQmlReusableDelegateModelItemsPool::PoolItem of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQmlReusableDelegateModelItemsPool.PoolItem(self)
+
+    def __deepcopy__(self, memo: dict) -> PoolItem:
+      """As '__copy__': C++ copies a QQmlReusableDelegateModelItemsPool::PoolItem whole."""
+      return QQmlReusableDelegateModelItemsPool.PoolItem(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlReusableDelegateModelItemsPool::PoolItem::PoolItem()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlreusabledelegatemodelitemspool-poolitem.html
+      """
+      #  QQmlReusableDelegateModelItemsPool::PoolItem::PoolItem()
+      self._noteCreation(
+          QQmlReusableDelegateModelItemsPool.PoolItem, lambda: Rituals.call(
+              'ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlReusableDelegateModelItemsPool.PoolItem,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlReusableDelegateModelItemsPool::PoolItem::PoolItem(const
+      QQmlReusableDelegateModelItemsPool::PoolItem &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlreusabledelegatemodelitemspool-poolitem.html
+
+      Parameters
+      ----------
+
+      other : QQmlReusableDelegateModelItemsPool.PoolItem
+        Passed on as a value: Qt reads the C++
+        QQmlReusableDelegateModelItemsPool::PoolItem, which stays Python's
+        own.
+      """
+      #  QQmlReusableDelegateModelItemsPool::PoolItem::PoolItem(const
+      #      QQmlReusableDelegateModelItemsPool::PoolItem &other)
+      self._noteCreation(
+          QQmlReusableDelegateModelItemsPool.PoolItem, lambda: Rituals.call(
+              'ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

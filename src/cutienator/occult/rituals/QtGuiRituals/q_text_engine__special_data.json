@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qtextengine_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN11QTextEngine11SpecialDataC1Ev": ["address"],
+    "ritual_get_11QTextEngine11SpecialData15preeditPosition": [
+      "int", "address"
+    ],
+    "ritual_set_11QTextEngine11SpecialData15preeditPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QTextEngine11SpecialData11preeditText": [
+      "text", "address"
+    ],
+    "ritual_set_11QTextEngine11SpecialData11preeditText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QTextEngine11SpecialData7formats": ["address", "address"],
+    "ritual_set_11QTextEngine11SpecialData7formats": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine11SpecialData15resolvedFormats": [
+      "address", "address"
+    ],
+    "ritual_set_11QTextEngine11SpecialData15resolvedFormats": [
+      "nothing", "address", "address"
+    ]
+  }
+}

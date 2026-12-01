@@ -50,8 +50,8 @@ class QQmlTimer(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlTimer that has a ritual and that Python can call
-  so far, 23 names in all: 'metaObject', 'tr', 'setInterval', 'interval',
-  'isRunning', 'setRunning', 'isRepeating', 'setRepeating',
+  so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'setInterval',
+  'interval', 'isRunning', 'setRunning', 'isRepeating', 'setRepeating',
   'triggeredOnStart', 'setTriggeredOnStart', 'classBegin',
   'componentComplete', 'event', 'start', 'stop', 'restart', 'triggered',
   'runningChanged', 'intervalChanged', 'repeatChanged',
@@ -65,10 +65,8 @@ class QQmlTimer(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'int QQmlTimer::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlTimerPrivate *QQmlTimer::d_func()': gives 'QQmlTimerPrivate',
-    which has no cute class yet.
-  - Qt's 'const QQmlTimerPrivate *QQmlTimer::d_func() const': gives
-    'QQmlTimerPrivate', which has no cute class yet.
+  - Qt's 'const QQmlTimerPrivate *QQmlTimer::d_func() const': takes in Python
+    what 'QQmlTimerPrivate *QQmlTimer::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -143,6 +141,12 @@ class QQmlTimer(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTimer'
+  #  The signals Qt declares in QQmlTimer, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'triggered', 'runningChanged', 'intervalChanged', 'repeatChanged',
+      'triggeredOnStartChanged',
+  )
 
   #  Qt's QQmlTimer is built on more than one class. The part of a C++
   #  QQmlTimer that belongs to a class after the first begins somewhere
@@ -348,6 +352,22 @@ class QQmlTimer(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlTimerPrivate *QQmlTimer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltimer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlTimerPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQmlTimerPrivate *QQmlTimer::d_func()
+    return self.uglySide.call('ritual_ZN9QQmlTimer6d_funcEv')
 
   def classBegin(self) -> None:
     """

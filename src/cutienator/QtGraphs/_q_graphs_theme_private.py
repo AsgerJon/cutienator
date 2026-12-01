@@ -14,10 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList, QMetaObject, QObjectPrivate
 from . import QGraphsTheme
@@ -44,25 +46,26 @@ class QGraphsThemePrivate(QObjectPrivate):
   Every function of Qt's QGraphsThemePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphsThemePrivate that Python can read are attributes, 50 in all:
-  'm_dirtyBits', 'm_autoColorConnection', 'm_themeDirty', 'm_colorScheme',
-  'm_theme', 'm_colorStyle', 'm_themeChildren', 'm_plotAreaBackgroundColor',
-  'm_plotAreaBackgroundThemeColor', 'm_backgroundVisibility',
-  'm_gridVisibility', 'm_backgroundColor', 'm_backgroundThemeColor',
-  'm_plotAreaBackgroundVisibility', 'm_labelsVisibility',
-  'm_labelBackgroundColor', 'm_labelBackgroundThemeColor',
-  'm_labelTextColor', 'm_labelTextThemeColor', 'm_labelBackgroundVisibility',
-  'm_labelBorderVisibility', 'm_singleHighlightColor',
-  'm_singleHighlightThemeColor', 'm_multiHighlightColor',
-  'm_multiHighlightThemeColor', 'm_multiHighlightGradient',
-  'm_multiHighlightThemeGradient', 'm_singleHighlightGradient',
-  'm_singleHighlightThemeGradient', 'm_labelFont', 'm_seriesColors',
-  'm_seriesThemeColors', 'm_borderColors', 'm_borderThemeColors',
-  'm_borderWidth', 'm_seriesGradients', 'm_seriesThemeGradients', 'm_colors',
-  'm_gradients', 'm_singleHLQuickGradient', 'm_multiHLQuickGradient',
-  'm_axisXLabelFont', 'm_axisYLabelFont', 'm_axisZLabelFont', 'm_grid',
-  'm_axisX', 'm_axisY', 'm_axisZ', 'm_dummyColors', 'm_componentComplete';
-  see the section 'NAMESPACE'.
+  QGraphsThemePrivate that Python can read are attributes, 51 in all:
+  'm_dirtyBits', 'm_customBits', 'm_autoColorConnection', 'm_themeDirty',
+  'm_colorScheme', 'm_theme', 'm_colorStyle', 'm_themeChildren',
+  'm_plotAreaBackgroundColor', 'm_plotAreaBackgroundThemeColor',
+  'm_backgroundVisibility', 'm_gridVisibility', 'm_backgroundColor',
+  'm_backgroundThemeColor', 'm_plotAreaBackgroundVisibility',
+  'm_labelsVisibility', 'm_labelBackgroundColor',
+  'm_labelBackgroundThemeColor', 'm_labelTextColor', 'm_labelTextThemeColor',
+  'm_labelBackgroundVisibility', 'm_labelBorderVisibility',
+  'm_singleHighlightColor', 'm_singleHighlightThemeColor',
+  'm_multiHighlightColor', 'm_multiHighlightThemeColor',
+  'm_multiHighlightGradient', 'm_multiHighlightThemeGradient',
+  'm_singleHighlightGradient', 'm_singleHighlightThemeGradient',
+  'm_labelFont', 'm_seriesColors', 'm_seriesThemeColors', 'm_borderColors',
+  'm_borderThemeColors', 'm_borderWidth', 'm_seriesGradients',
+  'm_seriesThemeGradients', 'm_colors', 'm_gradients',
+  'm_singleHLQuickGradient', 'm_multiHLQuickGradient', 'm_axisXLabelFont',
+  'm_axisYLabelFont', 'm_axisZLabelFont', 'm_grid', 'm_axisX', 'm_axisY',
+  'm_axisZ', 'm_dummyColors', 'm_componentComplete'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +93,638 @@ class QGraphsThemePrivate(QObjectPrivate):
   - Python never removes the C++ QGraphsThemePrivate.
   """
 
+  #  The classes Qt writes inside QGraphsThemePrivate, each a class in here
+  #  as in C++.
+
+  class QGraphsCustomBitField(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QGraphsThemePrivate::QGraphsCustomBitField: a plain
+    Python object standing in front of one C++
+    QGraphsThemePrivate::QGraphsCustomBitField.
+
+    C++ hands a QGraphsThemePrivate::QGraphsCustomBitField around as a copy,
+    so every C++ QGraphsThemePrivate::QGraphsCustomBitField behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QGraphsThemePrivate::QGraphsCustomBitField yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QGraphsThemePrivate::QGraphsCustomBitField that Python can read are
+    attributes, 14 in all: 'plotAreaBackgroundColorCustom',
+    'seriesColorsCustom', 'borderColorsCustom', 'seriesGradientCustom',
+    'labelBackgroundColorCustom', 'labelTextColorCustom',
+    'multiHighlightColorCustom', 'multiHighlightGradientCustom',
+    'singleHighlightColorCustom', 'singleHighlightGradientCustom',
+    'backgroundColorCustom', 'axisXLabelFontCustom', 'axisYLabelFontCustom',
+    'axisZLabelFontCustom'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QGraphsThemePrivate::QGraphsCustomBitField::~QGraphsCustomBitField()':
+      the destructor: Python removes its C++
+      QGraphsThemePrivate::QGraphsCustomBitField by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QGraphsThemePrivate::QGraphsCustomBitField is created at the
+      first use, not by 'QGraphsThemePrivate::QGraphsCustomBitField(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QGraphsThemePrivate::QGraphsCustomBitField back
+      gives a copy the ritual made for Python, in a new cute
+      QGraphsThemePrivate::QGraphsCustomBitField.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QGraphsThemePrivate::QGraphsCustomBitField'
+
+    #  Qt's '~QGraphsThemePrivate::QGraphsCustomBitField()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QGraphsThemePrivate::QGraphsCustomBitField behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QGraphsThemePrivate::QGraphsCustomBitField,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    plotAreaBackgroundColorCustom = Field()
+    seriesColorsCustom = Field()
+    borderColorsCustom = Field()
+    seriesGradientCustom = Field()
+    labelBackgroundColorCustom = Field()
+    labelTextColorCustom = Field()
+    multiHighlightColorCustom = Field()
+    multiHighlightGradientCustom = Field()
+    singleHighlightColorCustom = Field()
+    singleHighlightGradientCustom = Field()
+    backgroundColorCustom = Field()
+    axisXLabelFontCustom = Field()
+    axisYLabelFontCustom = Field()
+    axisZLabelFontCustom = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @plotAreaBackgroundColorCustom.GET
+    def _getPlotAreaBackgroundColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::plotAreaBackgroundColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      plotAreaBackgroundColorCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField29plotAre'
+          'aBackgroundColorCustom',
+      )
+
+    @seriesColorsCustom.GET
+    def _getSeriesColorsCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::seriesColorsCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::seriesColorsCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField18seriesC'
+          'olorsCustom',
+      )
+
+    @borderColorsCustom.GET
+    def _getBorderColorsCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::borderColorsCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::borderColorsCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField18borderC'
+          'olorsCustom',
+      )
+
+    @seriesGradientCustom.GET
+    def _getSeriesGradientCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::seriesGradientCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::seriesGradientCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20seriesG'
+          'radientCustom',
+      )
+
+    @labelBackgroundColorCustom.GET
+    def _getLabelBackgroundColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::labelBackgroundColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      labelBackgroundColorCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField26labelBa'
+          'ckgroundColorCustom',
+      )
+
+    @labelTextColorCustom.GET
+    def _getLabelTextColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::labelTextColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::labelTextColorCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20labelTe'
+          'xtColorCustom',
+      )
+
+    @multiHighlightColorCustom.GET
+    def _getMultiHighlightColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::multiHighlightColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      multiHighlightColorCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField25multiHi'
+          'ghlightColorCustom',
+      )
+
+    @multiHighlightGradientCustom.GET
+    def _getMultiHighlightGradientCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::multiHighlightGradientCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      multiHighlightGradientCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField28multiHi'
+          'ghlightGradientCustom',
+      )
+
+    @singleHighlightColorCustom.GET
+    def _getSingleHighlightColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::singleHighlightColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      singleHighlightColorCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField26singleH'
+          'ighlightColorCustom',
+      )
+
+    @singleHighlightGradientCustom.GET
+    def _getSingleHighlightGradientCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::singleHighlightGradientCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      singleHighlightGradientCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField29singleH'
+          'ighlightGradientCustom',
+      )
+
+    @backgroundColorCustom.GET
+    def _getBackgroundColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::backgroundColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      backgroundColorCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField21backgro'
+          'undColorCustom',
+      )
+
+    @axisXLabelFontCustom.GET
+    def _getAxisXLabelFontCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::axisXLabelFontCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::axisXLabelFontCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20axisXLa'
+          'belFontCustom',
+      )
+
+    @axisYLabelFontCustom.GET
+    def _getAxisYLabelFontCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::axisYLabelFontCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::axisYLabelFontCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20axisYLa'
+          'belFontCustom',
+      )
+
+    @axisZLabelFontCustom.GET
+    def _getAxisZLabelFontCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::axisZLabelFontCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::axisZLabelFontCustom
+      return self.uglySide.call(
+          'ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20axisZLa'
+          'belFontCustom',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @plotAreaBackgroundColorCustom.SET
+    def _setPlotAreaBackgroundColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::plotAreaBackgroundColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('plotAreaBackgroundColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      plotAreaBackgroundColorCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField29plotAre'
+          'aBackgroundColorCustom',
+          value,
+      )
+
+    @seriesColorsCustom.SET
+    def _setSeriesColorsCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::seriesColorsCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('seriesColorsCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::seriesColorsCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField18seriesC'
+          'olorsCustom',
+          value,
+      )
+
+    @borderColorsCustom.SET
+    def _setBorderColorsCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::borderColorsCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('borderColorsCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::borderColorsCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField18borderC'
+          'olorsCustom',
+          value,
+      )
+
+    @seriesGradientCustom.SET
+    def _setSeriesGradientCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::seriesGradientCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('seriesGradientCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::seriesGradientCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20seriesG'
+          'radientCustom',
+          value,
+      )
+
+    @labelBackgroundColorCustom.SET
+    def _setLabelBackgroundColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::labelBackgroundColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('labelBackgroundColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      labelBackgroundColorCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField26labelBa'
+          'ckgroundColorCustom',
+          value,
+      )
+
+    @labelTextColorCustom.SET
+    def _setLabelTextColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::labelTextColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('labelTextColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::labelTextColorCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20labelTe'
+          'xtColorCustom',
+          value,
+      )
+
+    @multiHighlightColorCustom.SET
+    def _setMultiHighlightColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::multiHighlightColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('multiHighlightColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      multiHighlightColorCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField25multiHi'
+          'ghlightColorCustom',
+          value,
+      )
+
+    @multiHighlightGradientCustom.SET
+    def _setMultiHighlightGradientCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::multiHighlightGradientCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('multiHighlightGradientCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      multiHighlightGradientCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField28multiHi'
+          'ghlightGradientCustom',
+          value,
+      )
+
+    @singleHighlightColorCustom.SET
+    def _setSingleHighlightColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::singleHighlightColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('singleHighlightColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      singleHighlightColorCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField26singleH'
+          'ighlightColorCustom',
+          value,
+      )
+
+    @singleHighlightGradientCustom.SET
+    def _setSingleHighlightGradientCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::singleHighlightGradientCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('singleHighlightGradientCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      singleHighlightGradientCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField29singleH'
+          'ighlightGradientCustom',
+          value,
+      )
+
+    @backgroundColorCustom.SET
+    def _setBackgroundColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::backgroundColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('backgroundColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::
+      #      backgroundColorCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField21backgro'
+          'undColorCustom',
+          value,
+      )
+
+    @axisXLabelFontCustom.SET
+    def _setAxisXLabelFontCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::axisXLabelFontCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('axisXLabelFontCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::axisXLabelFontCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisXLa'
+          'belFontCustom',
+          value,
+      )
+
+    @axisYLabelFontCustom.SET
+    def _setAxisYLabelFontCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::axisYLabelFontCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('axisYLabelFontCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::axisYLabelFontCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisYLa'
+          'belFontCustom',
+          value,
+      )
+
+    @axisZLabelFontCustom.SET
+    def _setAxisZLabelFontCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsThemePrivate::QGraphsCustomBitField::axisZLabelFontCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('axisZLabelFontCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsThemePrivate::QGraphsCustomBitField::axisZLabelFontCustom
+      self.uglySide.call(
+          'ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisZLa'
+          'belFontCustom',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QGraphsCustomBitField:
+      """
+      Gives a new QGraphsThemePrivate::QGraphsCustomBitField made by Qt's
+      copy constructor: a C++ QGraphsThemePrivate::QGraphsCustomBitField of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QGraphsThemePrivate.QGraphsCustomBitField(self)
+
+    def __deepcopy__(self, memo: dict) -> QGraphsCustomBitField:
+      """As '__copy__': C++ copies a QGraphsThemePrivate::QGraphsCustomBitField whole."""
+      return QGraphsThemePrivate.QGraphsCustomBitField(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphsThemePrivate::QGraphsCustomBitField::QGraphsCustomBitField()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphsthemeprivate-qgraphscustombitfield.html
+      """
+      #  QGraphsThemePrivate::QGraphsCustomBitField::QGraphsCustomBitField()
+      self._noteCreation(
+          QGraphsThemePrivate.QGraphsCustomBitField, lambda: Rituals.call(
+              'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGraphsThemePrivate.QGraphsCustomBitField,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphsThemePrivate::QGraphsCustomBitField::QGraphsCustomBitField(
+      const QGraphsThemePrivate::QGraphsCustomBitField &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphsthemeprivate-qgraphscustombitfield.html
+
+      Parameters
+      ----------
+
+      other : QGraphsThemePrivate.QGraphsCustomBitField
+        Passed on as a value: Qt reads the C++
+        QGraphsThemePrivate::QGraphsCustomBitField, which stays Python's own.
+      """
+      #  QGraphsThemePrivate::QGraphsCustomBitField::
+      #      QGraphsCustomBitField(const
+      #      QGraphsThemePrivate::QGraphsCustomBitField &other)
+      self._noteCreation(
+          QGraphsThemePrivate.QGraphsCustomBitField, lambda: Rituals.call(
+              'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +748,7 @@ class QGraphsThemePrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_dirtyBits = Field()
+  m_customBits = Field()
   m_autoColorConnection = Field()
   m_themeDirty = Field()
   m_colorScheme = Field()
@@ -184,6 +820,21 @@ class QGraphsThemePrivate(QObjectPrivate):
     )
     from . import QGraphsThemeDirtyBitField
     return QGraphsThemeDirtyBitField._cuteInside(address, self)
+
+  @m_customBits.GET
+  def _getM_customBits(self) -> QGraphsCustomBitField:
+    """
+    Reads Qt's data member 'QGraphsThemePrivate::QGraphsCustomBitField
+    QGraphsThemePrivate::m_customBits' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGraphsThemePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGraphsCustomBitField
+    #      QGraphsThemePrivate::m_customBits
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsThemePrivate12m_customBits',
+    )
+    return QGraphsThemePrivate.QGraphsCustomBitField._cuteInside(address, self)
 
   @m_autoColorConnection.GET
   def _getM_autoColorConnection(self) -> QMetaObject.Connection:
@@ -896,6 +1547,23 @@ class QGraphsThemePrivate(QObjectPrivate):
     #      QGraphsThemePrivate::m_dirtyBits
     self.uglySide.call(
         'ritual_set_19QGraphsThemePrivate11m_dirtyBits',
+        self._valueOf(value),
+    )
+
+  @m_customBits.SET
+  def _setM_customBits(self, value: QGraphsCustomBitField) -> None:
+    """
+    Writes Qt's data member 'QGraphsThemePrivate::QGraphsCustomBitField
+    QGraphsThemePrivate::m_customBits'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphsThemePrivate.QGraphsCustomBitField):
+      raise TypeException(
+          'm_customBits', value, QGraphsThemePrivate.QGraphsCustomBitField)
+    #  writes the data member QGraphsCustomBitField
+    #      QGraphsThemePrivate::m_customBits
+    self.uglySide.call(
+        'ritual_set_19QGraphsThemePrivate12m_customBits',
         self._valueOf(value),
     )
 

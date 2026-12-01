@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
 else:
@@ -41,11 +41,11 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineHistoryPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'updateItems',
+  Python can call so far, 3 names in all: 'updateItems', 'adapter',
   'urlOrImageProviderUrl'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QWebEngineHistoryPrivate that Python can read are attributes, 1 in all:
-  'items'; see the section 'NAMESPACE'.
+  QWebEngineHistoryPrivate that Python can read are attributes, 2 in all:
+  'client', 'items'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,16 +53,13 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's
     'QWebEngineHistoryPrivate::QWebEngineHistoryPrivate(QtWebEngineCore::
     WebContentsAdapterClient *client, const ImageProviderUrl
-    &imageProviderUrl)': names 'QtWebEngineCore::WebContentsAdapterClient',
+    &imageProviderUrl)': names 'QWebEngineHistoryPrivate::ImageProviderUrl',
     which has no cute class yet.
   - Qt's 'QWebEngineHistoryPrivate::~QWebEngineHistoryPrivate()': the
     destructor: Python never removes a C++ QWebEngineHistoryPrivate.
-  - Qt's 'QtWebEngineCore::WebContentsAdapter
-    *QWebEngineHistoryPrivate::adapter() const': gives
-    'QtWebEngineCore::WebContentsAdapter', which has no cute class yet.
-  - Qt's 'reads the data member QtWebEngineCore::WebContentsAdapterClient *
-    QWebEngineHistoryPrivate::client': gives
-    'QtWebEngineCore::WebContentsAdapterClient', which has no cute class yet.
+  - Qt's 'writes the data member QtWebEngineCore::WebContentsAdapterClient *
+    QWebEngineHistoryPrivate::client': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -76,8 +73,8 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWebEngineHistoryPrivate.
   - Each name of Qt's QWebEngineHistoryPrivate that has no cute function yet,
-    '__init__', 'adapter', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +99,7 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  client = Field()
   items = Field()
 
   #  Virtual Variables
@@ -109,6 +107,16 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @client.GET
+  def _getClient(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::WebContentsAdapterClient *
+    QWebEngineHistoryPrivate::client'.
+    """
+    #  reads the data member QtWebEngineCore::WebContentsAdapterClient *
+    #      QWebEngineHistoryPrivate::client
+    return self.uglySide.call('ritual_get_24QWebEngineHistoryPrivate6client')
 
   @items.GET
   def _getItems(self) -> QList[QWebEngineHistoryItem]:
@@ -125,6 +133,27 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QWebEngineHistoryItem
     return QList[QWebEngineHistoryItem]._cuteInside(address, self)
+
+  def adapter(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtWebEngineCore::WebContentsAdapter
+    *QWebEngineHistoryPrivate::adapter() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehistoryprivate.html#adapter
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtWebEngineCore::WebContentsAdapter *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QtWebEngineCore::WebContentsAdapter
+    #      *QWebEngineHistoryPrivate::adapter() const
+    return self.uglySide.call(
+        'ritual_ZNK24QWebEngineHistoryPrivate7adapterEv',
+    )
 
   @overload(QUrl)
   def urlOrImageProviderUrl(self, url: QUrl) -> QUrl:
@@ -197,7 +226,7 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
     Qt's
     'QWebEngineHistoryPrivate::QWebEngineHistoryPrivate(QtWebEngineCore::
     WebContentsAdapterClient *client, const ImageProviderUrl
-    &imageProviderUrl)': names 'QtWebEngineCore::WebContentsAdapterClient',
+    &imageProviderUrl)': names 'QWebEngineHistoryPrivate::ImageProviderUrl',
     which has no cute class yet.
     """
     raise NotImplementedError(
@@ -205,7 +234,7 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
         "'QWebEngineHistoryPrivate::QWebEngineHistoryPrivate(QtWebEngineCore"
         "::WebContentsAdapterClient *client, const ImageProviderUrl "
         "&imageProviderUrl)': names "
-        "'QtWebEngineCore::WebContentsAdapterClient', which has no cute "
+        "'QWebEngineHistoryPrivate::ImageProviderUrl', which has no cute "
         "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,17 +266,3 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineHistoryPrivate::updateItems() const
     self.uglySide.call('ritual_ZNK24QWebEngineHistoryPrivate11updateItemsEv')
-
-  @staticmethod
-  def adapter(*__, **_) -> Never:
-    """
-    Qt's 'QtWebEngineCore::WebContentsAdapter
-    *QWebEngineHistoryPrivate::adapter() const': gives
-    'QtWebEngineCore::WebContentsAdapter', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineHistoryPrivate.adapter' has no cute function yet. Qt's "
-        "'QtWebEngineCore::WebContentsAdapter "
-        "*QWebEngineHistoryPrivate::adapter() const': gives "
-        "'QtWebEngineCore::WebContentsAdapter', which has no cute class yet."
-    )

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -22,7 +23,11 @@ from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
@@ -37,24 +42,17 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::IndexedBuiltinFunction yet. None can be made
+  Every function of Qt's QV4::Heap::IndexedBuiltinFunction that has a ritual
+  and that Python can call so far, 1 name in all: 'init'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QV4::Heap::IndexedBuiltinFunction that
   Python can read are attributes, 1 in all: 'index'; see the section
   'NAMESPACE'.
 
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QV4::Heap::IndexedBuiltinFunction::init(QV4::ExecutionEngine
-    *engine, qsizetype index, VTable::Call call)': takes a type Python has no
-    way to hand over yet.
-
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 2 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -67,9 +65,6 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::IndexedBuiltinFunction.
-  - Each name of Qt's QV4::Heap::IndexedBuiltinFunction that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,20 +140,6 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::IndexedBuiltinFunction::IndexedBuiltinFunction()': the
-    compiler refuses its ritual as it would be written here: call to deleted
-    function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.IndexedBuiltinFunction.__init__' has no cute function "
-        "yet. Qt's "
-        "'QV4::Heap::IndexedBuiltinFunction::IndexedBuiltinFunction()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,3 +159,45 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.ExecutionEngine'], int, int)
+  @overload(WAIT['QV4.ExecutionEngine'], int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def init(
+      self,
+      engine: Optional[QV4.ExecutionEngine],
+      index: int,
+      call: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QV4::Heap::IndexedBuiltinFunction::init(QV4::ExecutionEngine *engine,
+    qsizetype index, VTable::Call call)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-indexedbuiltinfunction.html#init
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    call : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const
+      QV4::Heap::FunctionObject *, const QV4::Value *, const QV4::Value *,
+      int)', which no cute class stands for, as a number: an int, passed on
+      as it is. None is passed on as no address.
+    """
+    #  void QV4::Heap::IndexedBuiltinFunction::init(QV4::ExecutionEngine
+    #      *engine, qsizetype index, VTable::Call call)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap22IndexedBuiltinFunction4initEPNS_15ExecutionEng'
+        'ineExPFyPKNS_14FunctionObjectEPKNS_5ValueES9_iE',
+        self._addressOf(engine), index, call,
+    )

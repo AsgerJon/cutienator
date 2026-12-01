@@ -66,8 +66,8 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 10 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
+  4 of the 10 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
   'QPdf.
 
   What to expect
@@ -435,15 +435,16 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def createToUnicodeMap(*__, **_) -> Never:
     """
-    Qt's 'QByteArray QFontSubset::createToUnicodeMap() const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'checkRanges'.
+    Qt's 'QByteArray QFontSubset::createToUnicodeMap() const': leans on
+    'QPdf::ByteStream::operator<<(char const*)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QFontSubset.createToUnicodeMap' has no cute function yet. Qt's "
-        "'QByteArray QFontSubset::createToUnicodeMap() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'checkRanges'.")
+        "'QByteArray QFontSubset::createToUnicodeMap() const': leans on "
+        "'QPdf::ByteStream::operator<<(char const*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def glyphName(*__, **_) -> Never:
@@ -463,13 +464,13 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QByteArray QFontSubset::toTruetype() const': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'qttf_font_tables'.
+    file: no member named 'ascender' in 'qttf_head_table'.
     """
     raise NotImplementedError(
         "'QFontSubset.toTruetype' has no cute function yet. Qt's "
         "'QByteArray QFontSubset::toTruetype() const': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qttf_font_tables'.")
+        "from its file: no member named 'ascender' in 'qttf_head_table'.")
 
   @staticmethod
   def widthArray(*__, **_) -> Never:

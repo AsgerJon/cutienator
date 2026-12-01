@@ -114,6 +114,15 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     BeforeItem = Kee[int](0)
     AfterItem = Kee[int](1)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickKeyNavigationAttached::QmlIsUncreatable' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +215,12 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickKeyNavigationAttached'
+  #  The signals Qt declares in QQuickKeyNavigationAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'leftChanged', 'rightChanged', 'upChanged', 'downChanged',
+      'tabChanged', 'backtabChanged', 'priorityChanged',
+  )
 
   #  Qt's QQuickKeyNavigationAttached is built on more than one class. The
   #  part of a C++ QQuickKeyNavigationAttached that belongs to a class after

@@ -65,8 +65,9 @@ class QCoapInternalReply(QCoapInternalMessage):
   What has no ritual
   ------------------
 
-  5 of the 17 functions Qt declares: 2 not a gap; 2 leans on
-  'QCoapInternalMessage; 1 leans on 'QCoapInternalReply.
+  5 of the 17 functions Qt declares: 2 not a gap; 2 leans on 'vtable for
+  QCoapInternalReply', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken; 1 leans on 'QCoapInternalReply.
 
   What to expect
   --------------
@@ -238,17 +239,15 @@ class QCoapInternalReply(QCoapInternalMessage):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QCoapInternalReply::QCoapInternalReply(QObject *parent)': leans on
-    'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePrivate&,
-    QObject*)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    'vtable for QCoapInternalReply', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QCoapInternalReply.__init__' has no cute function yet. Qt's "
         "'QCoapInternalReply::QCoapInternalReply(QObject *parent)': leans "
-        "on "
-        "'QCoapInternalMessage::QCoapInternalMessage(QCoapInternalMessagePri"
-        "vate&, QObject*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "on 'vtable for QCoapInternalReply', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,16 +332,14 @@ class QCoapInternalReply(QCoapInternalMessage):
   def createFromFrame(*__, **_) -> Never:
     """
     Qt's 'QCoapInternalReply *QCoapInternalReply::createFromFrame(const
-    QByteArray &frame, QObject *parent)': leans on
-    'QCoapInternalMessage::addOption(QCoapOption::OptionName, QByteArray
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    QByteArray &frame, QObject *parent)': leans on 'vtable for
+    QCoapInternalReply', which Qt's source does not mark for use from outside
+    Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QCoapInternalReply.createFromFrame' has no cute function yet. "
         "Qt's 'QCoapInternalReply "
         "*QCoapInternalReply::createFromFrame(const QByteArray &frame, "
-        "QObject *parent)': leans on "
-        "'QCoapInternalMessage::addOption(QCoapOption::OptionName, "
-        "QByteArray const&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "QObject *parent)': leans on 'vtable for QCoapInternalReply', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")

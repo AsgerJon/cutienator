@@ -25,12 +25,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QDBusTrayIcon
   from ..QtDBus import QDBusConnection, QDBusError, QDBusServiceWatcher
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusError = WAIT['QDBusError']
+  QDBusTrayIcon = WAIT['QDBusTrayIcon']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,12 +51,15 @@ class QDBusMenuConnection(QObject):
   -----------
 
   Every function of Qt's QDBusMenuConnection that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'connection',
-  'dbusWatcher', 'isWatcherRegistered', 'trayIconRegistered', 'dbusError'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QDBusMenuConnection that
-  Python can read are attributes, 4 in all: 'm_serviceName', 'm_connection',
-  'm_dbusWatcher', 'm_watcherRegistered'; see the section 'NAMESPACE'.
+  Python can call so far, 11 names in all: 'metaObject', 'connection',
+  'dbusWatcher', 'isWatcherRegistered', 'registerTrayIconMenu',
+  'unregisterTrayIconMenu', 'registerTrayIcon',
+  'registerTrayIconWithWatcher', 'unregisterTrayIcon', 'trayIconRegistered',
+  'dbusError'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QDBusMenuConnection that Python can read are attributes, 4 in all:
+  'm_serviceName', 'm_connection', 'm_dbusWatcher', 'm_watcherRegistered';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +74,8 @@ class QDBusMenuConnection(QObject):
   What has no ritual
   ------------------
 
-  9 of the 18 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  1 leans on 'QDBusMenuConnection.
+  4 of the 18 functions Qt declares: 2 not a gap; 2 leans on
+  'QDBusMenuConnection.
 
   What to expect
   --------------
@@ -88,10 +92,8 @@ class QDBusMenuConnection(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDBusMenuConnection that has no cute function yet,
-    '__init__', 'registerTrayIcon', 'registerTrayIconMenu',
-    'registerTrayIconWithWatcher', 'unregisterTrayIcon',
-    'unregisterTrayIconMenu', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +107,9 @@ class QDBusMenuConnection(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusMenuConnection'
+  #  The signals Qt declares in QDBusMenuConnection, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('trayIconRegistered',)
 
   #  A C++ QDBusMenuConnection Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -339,16 +344,18 @@ class QDBusMenuConnection(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QDBusMenuConnection::QDBusMenuConnection(QObject *parent, const
-    QString &serviceName)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'StatusNotifierWatcherService'.
+    QString &serviceName)': leans on
+    'QDBusMenuConnection::qt_metacall(QMetaObject::Call, int, void**)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QDBusMenuConnection.__init__' has no cute function yet. Qt's "
         "'QDBusMenuConnection::QDBusMenuConnection(QObject *parent, const "
-        "QString &serviceName)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'StatusNotifierWatcherService'.")
+        "QString &serviceName)': leans on "
+        "'QDBusMenuConnection::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,6 +376,129 @@ class QDBusMenuConnection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDBusTrayIcon)
+  @overload(NoneType)
+  def registerTrayIconMenu(self, item: Optional[QDBusTrayIcon]) -> bool:
+    """
+    Calls Qt's 'bool QDBusMenuConnection::registerTrayIconMenu(QDBusTrayIcon
+    *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuconnection.html#registerTrayIconMenu
+
+    Parameters
+    ----------
+
+    item : Optional[QDBusTrayIcon]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QDBusMenuConnection::registerTrayIconMenu(QDBusTrayIcon *item)
+    return self.uglySide.call(
+        'ritual_ZN19QDBusMenuConnection20registerTrayIconMenuEP13QDBusTrayI'
+        'con',
+        self._addressOf(item),
+    )
+
+  @overload(QDBusTrayIcon)
+  @overload(NoneType)
+  def unregisterTrayIconMenu(self, item: Optional[QDBusTrayIcon]) -> None:
+    """
+    Calls Qt's 'void
+    QDBusMenuConnection::unregisterTrayIconMenu(QDBusTrayIcon *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuconnection.html#unregisterTrayIconMenu
+
+    Parameters
+    ----------
+
+    item : Optional[QDBusTrayIcon]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDBusMenuConnection::unregisterTrayIconMenu(QDBusTrayIcon *item)
+    self.uglySide.call(
+        'ritual_ZN19QDBusMenuConnection22unregisterTrayIconMenuEP13QDBusTra'
+        'yIcon',
+        self._addressOf(item),
+    )
+
+  @overload(QDBusTrayIcon)
+  @overload(NoneType)
+  def registerTrayIcon(self, item: Optional[QDBusTrayIcon]) -> bool:
+    """
+    Calls Qt's 'bool QDBusMenuConnection::registerTrayIcon(QDBusTrayIcon
+    *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuconnection.html#registerTrayIcon
+
+    Parameters
+    ----------
+
+    item : Optional[QDBusTrayIcon]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QDBusMenuConnection::registerTrayIcon(QDBusTrayIcon *item)
+    return self.uglySide.call(
+        'ritual_ZN19QDBusMenuConnection16registerTrayIconEP13QDBusTrayIcon',
+        self._addressOf(item),
+    )
+
+  @overload(QDBusTrayIcon)
+  @overload(NoneType)
+  def registerTrayIconWithWatcher(
+      self,
+      item: Optional[QDBusTrayIcon],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QDBusMenuConnection::registerTrayIconWithWatcher(QDBusTrayIcon *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuconnection.html
+
+    Parameters
+    ----------
+
+    item : Optional[QDBusTrayIcon]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QDBusMenuConnection::registerTrayIconWithWatcher(QDBusTrayIcon
+    #      *item)
+    return self.uglySide.call(
+        'ritual_ZN19QDBusMenuConnection27registerTrayIconWithWatcherEP13QDB'
+        'usTrayIcon',
+        self._addressOf(item),
+    )
+
+  @overload(QDBusTrayIcon)
+  @overload(NoneType)
+  def unregisterTrayIcon(self, item: Optional[QDBusTrayIcon]) -> None:
+    """
+    Calls Qt's 'void QDBusMenuConnection::unregisterTrayIcon(QDBusTrayIcon
+    *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuconnection.html#unregisterTrayIcon
+
+    Parameters
+    ----------
+
+    item : Optional[QDBusTrayIcon]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDBusMenuConnection::unregisterTrayIcon(QDBusTrayIcon *item)
+    self.uglySide.call(
+        'ritual_ZN19QDBusMenuConnection18unregisterTrayIconEP13QDBusTrayIco'
+        'n',
+        self._addressOf(item),
+    )
 
   def trayIconRegistered(self) -> None:
     """
@@ -402,81 +532,3 @@ class QDBusMenuConnection(QObject):
         'ritual_ZN19QDBusMenuConnection9dbusErrorERK10QDBusError',
         self._valueOf(error),
     )
-
-  @staticmethod
-  def registerTrayIcon(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusMenuConnection::registerTrayIcon(QDBusTrayIcon *item)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'StatusNotifierItemPath'.
-    """
-    raise NotImplementedError(
-        "'QDBusMenuConnection.registerTrayIcon' has no cute function yet. "
-        "Qt's 'bool QDBusMenuConnection::registerTrayIcon(QDBusTrayIcon "
-        "*item)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'StatusNotifierItemPath'.")
-
-  @staticmethod
-  def registerTrayIconMenu(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusMenuConnection::registerTrayIconMenu(QDBusTrayIcon
-    *item)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'MenuBarPath'.
-    """
-    raise NotImplementedError(
-        "'QDBusMenuConnection.registerTrayIconMenu' has no cute function "
-        "yet. Qt's 'bool "
-        "QDBusMenuConnection::registerTrayIconMenu(QDBusTrayIcon *item)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'MenuBarPath'.")
-
-  @staticmethod
-  def registerTrayIconWithWatcher(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusMenuConnection::registerTrayIconWithWatcher(QDBusTrayIcon
-    *item)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'StatusNotifierWatcherService'.
-    """
-    raise NotImplementedError(
-        "'QDBusMenuConnection.registerTrayIconWithWatcher' has no cute "
-        "function yet. Qt's 'bool "
-        "QDBusMenuConnection::registerTrayIconWithWatcher(QDBusTrayIcon "
-        "*item)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'StatusNotifierWatcherService'.")
-
-  @staticmethod
-  def unregisterTrayIcon(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusMenuConnection::unregisterTrayIcon(QDBusTrayIcon *item)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'StatusNotifierItemPath'.
-    """
-    raise NotImplementedError(
-        "'QDBusMenuConnection.unregisterTrayIcon' has no cute function yet. "
-        "Qt's 'void QDBusMenuConnection::unregisterTrayIcon(QDBusTrayIcon "
-        "*item)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'StatusNotifierItemPath'.")
-
-  @staticmethod
-  def unregisterTrayIconMenu(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusMenuConnection::unregisterTrayIconMenu(QDBusTrayIcon
-    *item)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'MenuBarPath'.
-    """
-    raise NotImplementedError(
-        "'QDBusMenuConnection.unregisterTrayIconMenu' has no cute function "
-        "yet. Qt's 'void "
-        "QDBusMenuConnection::unregisterTrayIconMenu(QDBusTrayIcon *item)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'MenuBarPath'.")

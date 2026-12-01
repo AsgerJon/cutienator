@@ -143,6 +143,9 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QSystemInformationService'
+  #  The signals Qt declares in Qt3DCore::QSystemInformationService, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('traceEnabledChanged', 'graphicsTraceEnabledChanged')
 
   #  What C++ makes a Qt3DCore::QSystemInformationService of, unasked, where
   #  a Qt3DCore::QSystemInformationService is taken: the one argument of each

@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QQuickText, QSGDistanceFieldGlyphCache
 from . import QSGDistanceFieldGlyphConsumer, QSGGlyphNode
@@ -56,32 +59,23 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   -----------
 
   Every function of Qt's QSGDistanceFieldGlyphNode that has a ritual and that
-  Python can call so far, 13 names in all: 'baseLine', 'setGlyphs',
+  Python can call so far, 14 names in all: 'baseLine', 'setGlyphs',
   'setColor', 'setPreferredAntialiasingMode', 'setRenderTypeQuality',
   'setStyle', 'setStyleColor', 'update', 'preprocess', 'invalidateGlyphs',
-  'recycle', 'cleanup', 'updateMaterial'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QSGDistanceFieldGlyphNode that Python can read are
-  attributes, 16 in all: 'm_color', 'm_baseLine', 'm_context', 'm_material',
-  'm_originalPosition', 'm_position', 'm_glyphs', 'm_glyph_cache', 'm_style',
-  'm_styleColor', 'm_antialiasingMode', 'm_boundingRect', 'm_texture',
-  'm_renderTypeQuality', 'm_dirtyGeometry', 'm_dirtyMaterial'; see the
-  section 'NAMESPACE'.
+  'recycle', 'cleanup', 'setGlyphNodeType', 'updateMaterial'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QSGDistanceFieldGlyphNode that Python
+  can read are attributes, 17 in all: 'm_glyphNodeType', 'm_color',
+  'm_baseLine', 'm_context', 'm_material', 'm_originalPosition',
+  'm_position', 'm_glyphs', 'm_glyph_cache', 'm_style', 'm_styleColor',
+  'm_antialiasingMode', 'm_boundingRect', 'm_texture', 'm_renderTypeQuality',
+  'm_dirtyGeometry', 'm_dirtyMaterial'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGDistanceFieldGlyphNode::~QSGDistanceFieldGlyphNode()': the
     destructor: Python never removes a C++ QSGDistanceFieldGlyphNode.
-  - Qt's 'void
-    QSGDistanceFieldGlyphNode::setGlyphNodeType(DistanceFieldGlyphNodeType
-    type)': names the enum
-    'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType', whose class
-    cannot be named here.
-  - Qt's 'reads the data member DistanceFieldGlyphNodeType
-    QSGDistanceFieldGlyphNode::m_glyphNodeType': gives the enum
-    'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType', whose class
-    cannot be named here.
 
   What has no ritual
   ------------------
@@ -102,9 +96,264 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
     is as in C++.
   - Python never removes the C++ QSGDistanceFieldGlyphNode.
   - Each name of Qt's QSGDistanceFieldGlyphNode that has no cute function
-    yet, '__init__', 'setGlyphNodeType', 'updateGeometry', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'updateGeometry', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSGDistanceFieldGlyphNode, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class DistanceFieldGlyphNodeType(CuteNum):
+    """
+    The enum 'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType' of Qt,
+    with the 2 names Qt gives in it.
+    """
+
+    RootGlyphNode = Kee[int](0)
+    SubGlyphNode = Kee[int](1)
+
+  #  The classes Qt writes inside QSGDistanceFieldGlyphNode, each a class in
+  #  here as in C++.
+
+  class GlyphInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGDistanceFieldGlyphNode::GlyphInfo: a plain
+    Python object standing in front of one C++
+    QSGDistanceFieldGlyphNode::GlyphInfo.
+
+    C++ hands a QSGDistanceFieldGlyphNode::GlyphInfo around as a copy, so
+    every C++ QSGDistanceFieldGlyphNode::GlyphInfo behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGDistanceFieldGlyphNode::GlyphInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGDistanceFieldGlyphNode::GlyphInfo that Python can read are attributes,
+    2 in all: 'indexes', 'positions'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGDistanceFieldGlyphNode::GlyphInfo::~GlyphInfo()': the
+      destructor: Python removes its C++ QSGDistanceFieldGlyphNode::GlyphInfo
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGDistanceFieldGlyphNode::GlyphInfo is created at the first
+      use, not by 'QSGDistanceFieldGlyphNode::GlyphInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGDistanceFieldGlyphNode::GlyphInfo back gives a
+      copy the ritual made for Python, in a new cute
+      QSGDistanceFieldGlyphNode::GlyphInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGDistanceFieldGlyphNode::GlyphInfo'
+
+    #  Qt's '~QSGDistanceFieldGlyphNode::GlyphInfo()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QSGDistanceFieldGlyphNode::GlyphInfo behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGDistanceFieldGlyphNode::GlyphInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    indexes = Field()
+    positions = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.GET
+    def _getIndexes(self) -> QList['quint32']:
+      """
+      Reads Qt's data member 'QList<quint32>
+      QSGDistanceFieldGlyphNode::GlyphInfo::indexes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSGDistanceFieldGlyphNode::GlyphInfo. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QList<quint32>
+      #      QSGDistanceFieldGlyphNode::GlyphInfo::indexes
+      address = self.uglySide.call(
+          'ritual_get_25QSGDistanceFieldGlyphNode9GlyphInfo7indexes',
+      )
+      return QList['quint32']._cuteInside(address, self)
+
+    @positions.GET
+    def _getPositions(self) -> QList[QPointF]:
+      """
+      Reads Qt's data member 'QList<QPointF>
+      QSGDistanceFieldGlyphNode::GlyphInfo::positions' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGDistanceFieldGlyphNode::GlyphInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<QPointF>
+      #      QSGDistanceFieldGlyphNode::GlyphInfo::positions
+      address = self.uglySide.call(
+          'ritual_get_25QSGDistanceFieldGlyphNode9GlyphInfo9positions',
+      )
+      from ..QtCore import QPointF
+      return QList[QPointF]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.SET
+    def _setIndexes(self, value: QList['quint32']) -> None:
+      """
+      Writes Qt's data member 'QList<quint32>
+      QSGDistanceFieldGlyphNode::GlyphInfo::indexes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['quint32'](value)
+      if not isinstance(value, QList['quint32']):
+        raise TypeException('indexes', value, QList['quint32'])
+      #  writes the data member QList<quint32>
+      #      QSGDistanceFieldGlyphNode::GlyphInfo::indexes
+      self.uglySide.call(
+          'ritual_set_25QSGDistanceFieldGlyphNode9GlyphInfo7indexes',
+          self._valueOf(value),
+      )
+
+    @positions.SET
+    def _setPositions(self, value: QList[QPointF]) -> None:
+      """
+      Writes Qt's data member 'QList<QPointF>
+      QSGDistanceFieldGlyphNode::GlyphInfo::positions'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if isinstance(value, (list, tuple)):
+        value = QList[QPointF](value)
+      if not isinstance(value, QList[QPointF]):
+        raise TypeException('positions', value, QList[QPointF])
+      #  writes the data member QList<QPointF>
+      #      QSGDistanceFieldGlyphNode::GlyphInfo::positions
+      self.uglySide.call(
+          'ritual_set_25QSGDistanceFieldGlyphNode9GlyphInfo9positions',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphInfo:
+      """
+      Gives a new QSGDistanceFieldGlyphNode::GlyphInfo made by Qt's copy
+      constructor: a C++ QSGDistanceFieldGlyphNode::GlyphInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSGDistanceFieldGlyphNode.GlyphInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphInfo:
+      """As '__copy__': C++ copies a QSGDistanceFieldGlyphNode::GlyphInfo whole."""
+      return QSGDistanceFieldGlyphNode.GlyphInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDistanceFieldGlyphNode::GlyphInfo::GlyphInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdistancefieldglyphnode-glyphinfo.html
+      """
+      #  QSGDistanceFieldGlyphNode::GlyphInfo::GlyphInfo()
+      self._noteCreation(
+          QSGDistanceFieldGlyphNode.GlyphInfo, lambda: Rituals.call(
+              'ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGDistanceFieldGlyphNode.GlyphInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDistanceFieldGlyphNode::GlyphInfo::GlyphInfo(const
+      QSGDistanceFieldGlyphNode::GlyphInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdistancefieldglyphnode-glyphinfo.html
+
+      Parameters
+      ----------
+
+      other : QSGDistanceFieldGlyphNode.GlyphInfo
+        Passed on as a value: Qt reads the C++
+        QSGDistanceFieldGlyphNode::GlyphInfo, which stays Python's own.
+      """
+      #  QSGDistanceFieldGlyphNode::GlyphInfo::GlyphInfo(const
+      #      QSGDistanceFieldGlyphNode::GlyphInfo &other)
+      self._noteCreation(
+          QSGDistanceFieldGlyphNode.GlyphInfo, lambda: Rituals.call(
+              'ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +391,7 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_glyphNodeType = Field()
   m_color = Field()
   m_baseLine = Field()
   m_context = Field()
@@ -164,6 +414,20 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_glyphNodeType.GET
+  def _getM_glyphNodeType(self) -> DistanceFieldGlyphNodeType:
+    """
+    Reads Qt's data member
+    'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType
+    QSGDistanceFieldGlyphNode::m_glyphNodeType'.
+    """
+    #  reads the data member DistanceFieldGlyphNodeType
+    #      QSGDistanceFieldGlyphNode::m_glyphNodeType
+    return QSGDistanceFieldGlyphNode.DistanceFieldGlyphNodeType(
+        self.uglySide.call(
+            'ritual_get_25QSGDistanceFieldGlyphNode15m_glyphNodeType',
+        ))
 
   @m_color.GET
   def _getM_color(self) -> QColor:
@@ -405,6 +669,24 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_glyphNodeType.SET
+  def _setM_glyphNodeType(self, value: DistanceFieldGlyphNodeType) -> None:
+    """
+    Writes Qt's data member
+    'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType
+    QSGDistanceFieldGlyphNode::m_glyphNodeType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGDistanceFieldGlyphNode.DistanceFieldGlyphNodeType):
+      raise TypeException(
+          'm_glyphNodeType', value, QSGDistanceFieldGlyphNode.DistanceFieldGlyphNodeType)
+    #  writes the data member DistanceFieldGlyphNodeType
+    #      QSGDistanceFieldGlyphNode::m_glyphNodeType
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode15m_glyphNodeType',
+        value.value,
+    )
 
   @m_color.SET
   def _setM_color(self, value: QColor) -> None:
@@ -819,6 +1101,30 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
           'r')
     self.uglySide.call(ritual, self._valueOf(color))
 
+  @overload(DistanceFieldGlyphNodeType)
+  def setGlyphNodeType(self, type: DistanceFieldGlyphNodeType) -> None:
+    """
+    Calls Qt's 'void
+    QSGDistanceFieldGlyphNode::setGlyphNodeType(DistanceFieldGlyphNodeType
+    type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphnode.html#setGlyphNodeType
+
+    Parameters
+    ----------
+
+    type : DistanceFieldGlyphNodeType
+      Passed on as its number.
+    """
+    #  void QSGDistanceFieldGlyphNode::setGlyphNodeType(
+    #      DistanceFieldGlyphNodeType type)
+    self.uglySide.call(
+        'ritual_ZN25QSGDistanceFieldGlyphNode16setGlyphNodeTypeENS_26Distan'
+        'ceFieldGlyphNodeTypeE',
+        type.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -951,23 +1257,6 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
     self.uglySide.call(
         'ritual_ZN25QSGDistanceFieldGlyphNode14updateMaterialEv',
     )
-
-  @staticmethod
-  def setGlyphNodeType(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGDistanceFieldGlyphNode::setGlyphNodeType(DistanceFieldGlyphNodeType
-    type)': names the enum
-    'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphNode.setGlyphNodeType' has no cute function "
-        "yet. Qt's 'void "
-        "QSGDistanceFieldGlyphNode::setGlyphNodeType(DistanceFieldGlyphNodeT"
-        "ype type)': names the enum "
-        "'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType', whose "
-        "class cannot be named here.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:

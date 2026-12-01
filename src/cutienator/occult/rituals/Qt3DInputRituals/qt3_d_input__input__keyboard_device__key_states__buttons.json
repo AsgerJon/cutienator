@@ -1,0 +1,882 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "Qt3DInput/6.12.0/Qt3DInput/private/keyboarddevice_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStates7ButtonsC1Ev": [
+      "address"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyEscape": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyEscape": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyTab": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyTab": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyBacktab": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyBacktab": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyBackspace": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyBackspace": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyReturn": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyReturn": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyEnter": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyEnter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyInsert": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyInsert": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyDelete": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyDelete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyPause": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyPause": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyPrint": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyPrint": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keySysReq": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keySysReq": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyClear": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyClear": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyHome": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyHome": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyEnd": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyEnd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyLeft": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyLeft": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyUp": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyUp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyRight": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyRight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyDown": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyDown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyPageUp": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyPageUp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyPageDown": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyPageDown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyShift": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyShift": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyControl": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyControl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyMeta": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyMeta": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyAlt": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyAlt": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyCapsLock": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyCapsLock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyNumLock": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyNumLock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyScrollLock": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyScrollLock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF1": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF1": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF2": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF2": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF3": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF3": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF4": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF4": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF5": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF5": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF6": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF6": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF7": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF7": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF8": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF8": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF9": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyF9": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF10": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF10": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF11": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF11": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF12": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF12": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF13": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF13": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF14": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF14": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF15": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF15": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF16": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF16": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF17": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF17": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF18": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF18": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF19": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF19": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF20": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF20": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF21": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF21": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF22": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF22": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF23": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF23": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF24": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF24": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF25": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF25": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF26": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF26": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF27": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF27": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF28": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF28": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF29": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF29": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF30": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF30": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF31": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF31": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF32": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF32": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF33": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF33": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF34": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF34": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF35": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyF35": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keySuper_L": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keySuper_L": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keySuper_R": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keySuper_R": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyMenu": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyMenu": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyHyper_L": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyHyper_L": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyHyper_R": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyHyper_R": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyHelp": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyHelp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyDirection_L": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyDirection_L": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyDirection_R": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyDirection_R": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keySpace": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keySpace": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyAny": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyAny": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyExclam": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyExclam": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyQuoteDbl": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyQuoteDbl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyNumberSign": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyNumberSign": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyDollar": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyDollar": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyPercent": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyPercent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyAmpersand": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyAmpersand": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyApostrophe": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyApostrophe": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyParenLeft": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyParenLeft": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyParenRight": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyParenRight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyAsterisk": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyAsterisk": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyPlus": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyPlus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyComma": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyComma": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyMinus": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyMinus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyPeriod": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons9keyPeriod": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keySlash": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keySlash": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key0": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key0": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key1": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key1": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key2": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key2": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key3": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key3": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key4": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key4": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key5": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key5": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key6": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key6": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key7": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key7": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key8": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key8": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key9": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4key9": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyColon": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyColon": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keySemicolon": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keySemicolon": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyLess": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons7keyLess": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyEqual": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons8keyEqual": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyGreater": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons10keyGreater": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyQuestion": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keyQuestion": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyAt": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons5keyAt": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyA": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyA": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyB": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyB": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyC": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyC": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyD": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyD": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyE": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyE": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyF": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyF": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyG": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyG": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyH": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyH": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyI": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyI": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyJ": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyJ": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyK": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyK": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyL": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyL": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyM": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyM": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyN": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyN": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyO": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyO": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyP": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyP": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyQ": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyQ": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyR": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyR": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyS": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyS": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyT": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyT": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyU": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyU": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyV": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyV": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyW": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyW": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyX": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyY": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyZ": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons4keyZ": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyBracketLeft": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyBracketLeft": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyBackslash": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyBackslash": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons15keyBracketRight": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons15keyBracketRight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyAsciiCircum": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyAsciiCircum": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyUnderscore": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyUnderscore": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyQuoteLeft": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyQuoteLeft": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyBraceLeft": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyBraceLeft": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyBar": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons6keyBar": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyBraceRight": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyBraceRight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyAsciiTilde": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyAsciiTilde": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyplusminus": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons12keyplusminus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyonesuperior": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons14keyonesuperior": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keymultiply": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keymultiply": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keydivision": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons11keydivision": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyydiaeresis": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyydiaeresis": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

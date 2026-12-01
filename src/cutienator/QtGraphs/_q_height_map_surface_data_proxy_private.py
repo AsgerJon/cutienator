@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from . import QSurfaceDataProxyPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,13 +43,12 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   Every function of Qt's QHeightMapSurfaceDataProxyPrivate that has a ritual
   and that Python can call so far, 9 names in all: 'q_func',
   'setValueRanges', 'setMinXValue', 'setMaxXValue', 'setMinZValue',
-  'setMaxZValue', 'setMinYValue', 'setMaxYValue', 'setAutoScaleY'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QHeightMapSurfaceDataProxyPrivate
-  that Python can read are attributes, 9 in all: 'm_heightMap',
-  'm_heightMapFile', 'm_minXValue', 'm_maxXValue', 'm_minZValue',
-  'm_maxZValue', 'm_minYValue', 'm_maxYValue', 'm_autoScaleY'; see the
-  section 'NAMESPACE'.
+  'setMaxZValue', 'setMinYValue', 'setMaxYValue', 'setAutoScaleY'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QHeightMapSurfaceDataProxyPrivate that Python can read are attributes, 9 in
+  all: 'm_heightMap', 'm_heightMapFile', 'm_minXValue', 'm_maxXValue',
+  'm_minZValue', 'm_maxZValue', 'm_minYValue', 'm_maxYValue', 'm_autoScaleY';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +65,7 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 Qt's library has no name for it, and
+  1 of the 13 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -80,8 +80,8 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
     is as in C++.
   - Python never removes the C++ QHeightMapSurfaceDataProxyPrivate.
   - Each name of Qt's QHeightMapSurfaceDataProxyPrivate that has no cute
-    function yet, '__init__', 'handlePendingResolve', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'handlePendingResolve', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,23 +575,21 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
-    'QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate()':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'defaultMinValue'; did you mean 'QFontVariableAxis::defaultValue'?.
+    Notes what was given, for Qt's
+    'QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qheightmapsurfacedataproxyprivate.html
     """
-    raise NotImplementedError(
-        "'QHeightMapSurfaceDataProxyPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPriva"
-        "te()': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'defaultMinValue'; did you mean "
-        "'QFontVariableAxis::defaultValue'?.")
+    #  QHeightMapSurfaceDataProxyPrivate::QHeightMapSurfaceDataProxyPrivate()
+    self._noteCreation(
+        QHeightMapSurfaceDataProxyPrivate, lambda: Rituals.call(
+            'ritual_ZN33QHeightMapSurfaceDataProxyPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

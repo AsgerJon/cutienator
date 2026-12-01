@@ -18,6 +18,10 @@
     "ritual_ZNK18QQuickStyleMargins4leftEv": ["int", "address"],
     "ritual_ZNK18QQuickStyleMargins5rightEv": ["int", "address"],
     "ritual_ZNK18QQuickStyleMargins3topEv": ["int", "address"],
-    "ritual_ZNK18QQuickStyleMargins6bottomEv": ["int", "address"]
+    "ritual_ZNK18QQuickStyleMargins6bottomEv": ["int", "address"],
+    "ritual_get_18QQuickStyleMargins9m_margins": ["address", "address"],
+    "ritual_set_18QQuickStyleMargins9m_margins": [
+      "nothing", "address", "address"
+    ]
   }
 }

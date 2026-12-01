@@ -98,6 +98,15 @@ class QAbstractDataProxy(QObject):
     Scatter = Kee[int](2)
     Surface = Kee[int](3)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QAbstractDataProxy::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

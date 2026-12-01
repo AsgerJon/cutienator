@@ -157,6 +157,13 @@ class QQuick3DParticleAttractor(QQuick3DParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleAttractor'
+  #  The signals Qt declares in QQuick3DParticleAttractor, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'positionVariationChanged', 'shapeChanged', 'durationChanged',
+      'durationVariationChanged', 'hideAtEndChanged',
+      'useCachedPositionsChanged', 'positionsAmountChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleAttractor of, unasked, where a
   #  QQuick3DParticleAttractor is taken: the one argument of each constructor

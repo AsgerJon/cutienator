@@ -18,6 +18,28 @@
     ],
     "ritual_ZN25QPropertyAnimationPrivate14updatePropertyERK8QVariant": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25QPropertyAnimationPrivateC1Ev": ["address"],
+    "ritual_ZN25QPropertyAnimationPrivate32_qt_property_targetObject_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QPropertyAnimationPrivate32_qt_property_propertyName_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN25QPropertyAnimationPrivate18updateMetaPropertyEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_25QPropertyAnimationPrivate12propertyType": [
+      "int", "address"
+    ],
+    "ritual_set_25QPropertyAnimationPrivate12propertyType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QPropertyAnimationPrivate13propertyIndex": [
+      "int", "address"
+    ],
+    "ritual_set_25QPropertyAnimationPrivate13propertyIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

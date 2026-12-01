@@ -43,28 +43,31 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   It is built on the cute 'QCoapMessagePrivate', as Qt's QCoapRequestPrivate
   is built on Qt's QCoapMessagePrivate, and has everything that class has.
 
+  C++ hands a QCoapRequestPrivate around as a copy, so every C++
+  QCoapRequestPrivate behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's QCoapRequestPrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'clone', 'setUrl', 'adjustUrl',
-  'createRequest'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QCoapRequestPrivate that Python can read are attributes, 3 in all: 'uri',
-  'proxyUri', 'method'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'clone', 'setUrl', 'adjustUrl',
+  'createRequest', 'adjustedUrl', 'isUrlValid'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QCoapRequestPrivate that Python can read are attributes, 3
+  in all: 'uri', 'proxyUri', 'method'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCoapRequestPrivate::~QCoapRequestPrivate()': the destructor:
-    Python never removes a C++ QCoapRequestPrivate.
+    Python removes its C++ QCoapRequestPrivate by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
 
-  4 of the 9 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QCoapMessagePrivate.
+  2 of the 9 functions Qt declares: 2 leans on 'QCoapMessagePrivate.
 
   What to expect
   --------------
@@ -76,10 +79,11 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QCoapRequestPrivate.
+  - A function giving a QCoapRequestPrivate back gives a copy the ritual made
+    for Python, in a new cute QCoapRequestPrivate.
   - Each name of Qt's QCoapRequestPrivate that has no cute function yet,
-    '__init__', 'adjustedUrl', 'isUrlValid', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +134,60 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
     from . import QCoapRequest
     return QCoapRequest._cuteOwning(address)
 
+  @staticmethod
+  @overload(QUrl, bool)
+  def adjustedUrl(url: QUrl, secure: bool) -> QUrl:
+    """
+    Calls Qt's 'QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool
+    secure)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoaprequestprivate.html#adjustedUrl
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    secure : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QUrl
+      A new cute QUrl around the copy Qt gave back. Python owns it.
+    """
+    #  QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool secure)
+    address = Rituals.call(
+        'ritual_ZN19QCoapRequestPrivate11adjustedUrlERK4QUrlb',
+        CuteMixin._valueOf(url), secure,
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteOwning(address)
+
+  @staticmethod
+  @overload(QUrl)
+  def isUrlValid(url: QUrl) -> bool:
+    """
+    Calls Qt's 'bool QCoapRequestPrivate::isUrlValid(const QUrl &url)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoaprequestprivate.html#isUrlValid
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+    """
+    #  bool QCoapRequestPrivate::isUrlValid(const QUrl &url)
+    return Rituals.call(
+        'ritual_ZN19QCoapRequestPrivate10isUrlValidERK4QUrl',
+        CuteMixin._valueOf(url),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +200,11 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCoapRequestPrivate'
+
+  #  Qt's '~QCoapRequestPrivate()'. Naming it makes this a value class:
+  #  Python owns every C++ QCoapRequestPrivate behind a cute one, and removes
+  #  it by this ritual.
+  __delete_ritual__ = 'ritual_ZN19QCoapRequestPrivateD1Ev'
 
   #  Fallback Variables
 
@@ -293,26 +356,26 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QCoapRequestPrivate::QCoapRequestPrivate(const QUrl &url,
-      QCoapMessage::Type type, const QUrl &proxyUrl)': leans on
-      'QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessage::Type)', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
     - Qt's 'QCoapRequestPrivate::QCoapRequestPrivate(const
       QCoapRequestPrivate &other)': leans on
+      'QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessagePrivate const&)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
+    - Qt's 'QCoapRequestPrivate::QCoapRequestPrivate(const QUrl &url,
+      QCoapMessage::Type type, const QUrl &proxyUrl)': leans on
       'QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessagePrivate const&)',
       which Qt's source does not mark for use from outside Qt and has no code
       for that could be taken.
     """
     raise NotImplementedError(
         "'QCoapRequestPrivate.__init__' has no cute function yet. Qt's "
-        "'QCoapRequestPrivate::QCoapRequestPrivate(const QUrl &url, "
-        "QCoapMessage::Type type, const QUrl &proxyUrl)': leans on "
-        "'QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessage::Type)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's "
         "'QCoapRequestPrivate::QCoapRequestPrivate(const "
         "QCoapRequestPrivate &other)': leans on "
+        "'QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessagePrivate "
+        "const&)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken. Qt's "
+        "'QCoapRequestPrivate::QCoapRequestPrivate(const QUrl &url, "
+        "QCoapMessage::Type type, const QUrl &proxyUrl)': leans on "
         "'QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessagePrivate "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
@@ -352,33 +415,3 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
     """
     #  void QCoapRequestPrivate::adjustUrl(bool secure)
     self.uglySide.call('ritual_ZN19QCoapRequestPrivate9adjustUrlEb', secure)
-
-  @staticmethod
-  def adjustedUrl(*__, **_) -> Never:
-    """
-    Qt's 'QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool
-    secure)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'CoapSecureScheme'; did you mean 'QWebEngineUrlScheme::SecureScheme'?.
-    """
-    raise NotImplementedError(
-        "'QCoapRequestPrivate.adjustedUrl' has no cute function yet. Qt's "
-        "'QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool "
-        "secure)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'CoapSecureScheme'; did you mean "
-        "'QWebEngineUrlScheme::SecureScheme'?.")
-
-  @staticmethod
-  def isUrlValid(*__, **_) -> Never:
-    """
-    Qt's 'bool QCoapRequestPrivate::isUrlValid(const QUrl &url)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'CoapScheme'.
-    """
-    raise NotImplementedError(
-        "'QCoapRequestPrivate.isUrlValid' has no cute function yet. Qt's "
-        "'bool QCoapRequestPrivate::isUrlValid(const QUrl &url)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'CoapScheme'.")

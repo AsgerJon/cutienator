@@ -168,12 +168,12 @@ inline void QPlatformAudioIOStream::requestStop()
 //      QAudioFormat &a2)
 extern "C" Q_DECL_EXPORT
 qsizetype ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStream21inferRingbufferFramesERKSt8optionalIiERKS1_INS_18NativePeriodFramesEERK12QAudioFormat(
-    const std::optional<int> *ringbufferSize,
-    const std::optional<QtMultimediaPrivate::NativePeriodFrames> *nativePeriodFrames,
+    const long long *ringbufferSize,
+    const long long *nativePeriodFrames,
     const QAudioFormat *a2) {
   return QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames(
-      *ringbufferSize,
-      *nativePeriodFrames,
+      ringbufferSize ? std::optional<int>(static_cast<int>(*ringbufferSize)) : std::optional<int>(),
+      nativePeriodFrames ? std::optional<QtMultimediaPrivate::NativePeriodFrames>(static_cast<QtMultimediaPrivate::NativePeriodFrames>(*nativePeriodFrames)) : std::optional<QtMultimediaPrivate::NativePeriodFrames>(),
       *a2);
 }
 
@@ -184,12 +184,12 @@ qsizetype ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStream21inferRingbuffe
 //      QAudioFormat &a2)
 extern "C" Q_DECL_EXPORT
 qsizetype ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStream20inferRingbufferBytesERKSt8optionalIiERKS1_INS_18NativePeriodFramesEERK12QAudioFormat(
-    const std::optional<int> *ringbufferSize,
-    const std::optional<QtMultimediaPrivate::NativePeriodFrames> *nativePeriodFrames,
+    const long long *ringbufferSize,
+    const long long *nativePeriodFrames,
     const QAudioFormat *a2) {
   return QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(
-      *ringbufferSize,
-      *nativePeriodFrames,
+      ringbufferSize ? std::optional<int>(static_cast<int>(*ringbufferSize)) : std::optional<int>(),
+      nativePeriodFrames ? std::optional<QtMultimediaPrivate::NativePeriodFrames>(static_cast<QtMultimediaPrivate::NativePeriodFrames>(*nativePeriodFrames)) : std::optional<QtMultimediaPrivate::NativePeriodFrames>(),
       *a2);
 }
 
@@ -201,14 +201,14 @@ extern "C" Q_DECL_EXPORT
 QtMultimediaPrivate::QPlatformAudioIOStream *ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStreamC1E12QAudioDevice12QAudioFormatSt8optionalIiES3_INS_18NativePeriodFramesEEf(
     const QAudioDevice *m_audioDevice,
     const QAudioFormat *m_format,
-    const std::optional<int> *ringbufferSize,
-    const std::optional<QtMultimediaPrivate::NativePeriodFrames> *nativePeriodFrames,
+    const long long *ringbufferSize,
+    const long long *nativePeriodFrames,
     float volume) {
   return new QtMultimediaPrivate::QPlatformAudioIOStream(
       *m_audioDevice,
       *m_format,
-      *ringbufferSize,
-      *nativePeriodFrames,
+      ringbufferSize ? std::optional<int>(static_cast<int>(*ringbufferSize)) : std::optional<int>(),
+      nativePeriodFrames ? std::optional<QtMultimediaPrivate::NativePeriodFrames>(static_cast<QtMultimediaPrivate::NativePeriodFrames>(*nativePeriodFrames)) : std::optional<QtMultimediaPrivate::NativePeriodFrames>(),
       volume);
 }
 
@@ -239,8 +239,9 @@ float ritual_ZNK19QtMultimediaPrivate22QPlatformAudioIOStream6volumeEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStream17prepareRingbufferESt8optionalIiE(
     QtMultimediaPrivate::QPlatformAudioIOStream *self,
-    const std::optional<int> *ringbufferSize) {
-  self->prepareRingbuffer(*ringbufferSize);
+    const long long *ringbufferSize) {
+  self->prepareRingbuffer(
+      ringbufferSize ? std::optional<int>(static_cast<int>(*ringbufferSize)) : std::optional<int>());
 }
 
 //  int QtMultimediaPrivate::QPlatformAudioIOStream::ringbufferSizeInBytes()

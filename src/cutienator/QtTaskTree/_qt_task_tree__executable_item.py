@@ -39,18 +39,15 @@ class ExecutableItem(QtTaskTree.GroupItem):
 
   Every function of Qt's QtTaskTree::ExecutableItem that has a ritual and
   that Python can call so far, 1 name in all: 'withLog'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Group
     QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds
-    timeout, const std::function<void ()> &handler) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QtTaskTree::ExecutableItem::ExecutableItem(const TaskHandler
-    &handler)': names 'QtTaskTree::GroupItem::TaskHandler', which has no cute
-    class yet.
+    timeout, const std::function<void ()> &handler) const': names
+    'std::function<void ()>', which has no cute class yet.
   - Qt's 'Group operator!(const ExecutableItem &item)': an operator Python
     has no name for.
   - Qt's 'Group operator&&(const ExecutableItem &first, const ExecutableItem
@@ -197,6 +194,30 @@ class ExecutableItem(QtTaskTree.GroupItem):
         'ritual_ZN10QtTaskTree14ExecutableItemC1Ev',
     ))
 
+  @overload(QtTaskTree.GroupItem.TaskHandler)
+  def __init__(self, handler: QtTaskTree.GroupItem.TaskHandler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::ExecutableItem::ExecutableItem(const TaskHandler &handler)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#ExecutableItem
+
+    Parameters
+    ----------
+
+    handler : QtTaskTree.GroupItem.TaskHandler
+      Passed on as a value: Qt reads the C++
+      QtTaskTree::GroupItem::TaskHandler, which stays Python's own.
+    """
+    #  QtTaskTree::ExecutableItem::ExecutableItem(const TaskHandler &handler)
+    self._noteCreation(ExecutableItem, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree14ExecutableItemC1ERKNS_9GroupItem11TaskHandl'
+        'erE',
+        self._valueOf(handler),
+    ))
+
   @overload(THIS)
   def __init__(self, other: ExecutableItem) -> None:
     """
@@ -310,12 +331,12 @@ class ExecutableItem(QtTaskTree.GroupItem):
     """
     Qt's 'Group
     QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds
-    timeout, const std::function<void ()> &handler) const': takes a type
-    Python has no way to hand over yet.
+    timeout, const std::function<void ()> &handler) const': names
+    'std::function<void ()>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.ExecutableItem.withTimeout' has no cute function yet. "
         "Qt's 'Group "
         "QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds "
-        "timeout, const std::function<void ()> &handler) const': takes a "
-        "type Python has no way to hand over yet.")
+        "timeout, const std::function<void ()> &handler) const': names "
+        "'std::function<void ()>', which has no cute class yet.")

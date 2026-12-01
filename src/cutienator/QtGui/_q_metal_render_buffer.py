@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiRenderBuffer, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QMetalRenderBuffer(QRhiRenderBuffer):
@@ -38,15 +38,15 @@ class QMetalRenderBuffer(QRhiRenderBuffer):
   can call so far, 3 names in all: 'destroy', 'create', 'backingFormat'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QMetalRenderBuffer that Python can
-  read are attributes, 3 in all: 'samples', 'generation',
+  read are attributes, 4 in all: 'd', 'samples', 'generation',
   'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalRenderBufferData *
-    QMetalRenderBuffer::d': gives 'QMetalRenderBufferData', which has no cute
-    class yet.
+  - Qt's 'writes the data member QMetalRenderBufferData *
+    QMetalRenderBuffer::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -97,6 +97,7 @@ class QMetalRenderBuffer(QRhiRenderBuffer):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d = Field()
   samples = Field()
   generation = Field()
   lastActiveFrameSlot = Field()
@@ -106,6 +107,14 @@ class QMetalRenderBuffer(QRhiRenderBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalRenderBufferData * QMetalRenderBuffer::d'.
+    """
+    #  reads the data member QMetalRenderBufferData * QMetalRenderBuffer::d
+    return self.uglySide.call('ritual_get_18QMetalRenderBuffer1d')
 
   @samples.GET
   def _getSamples(self) -> int:

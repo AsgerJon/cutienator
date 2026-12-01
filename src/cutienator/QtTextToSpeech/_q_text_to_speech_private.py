@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QMetaObject, QObjectPrivate
 from . import QTextToSpeech
@@ -45,10 +46,10 @@ class QTextToSpeechPrivate(QObjectPrivate):
   Python can call so far, 3 names in all: 'q_func', 'updateState',
   'disconnectSynthesizeFunctor'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QTextToSpeechPrivate that Python can
-  read are attributes, 11 in all: 'q_ptr', 'm_plugin', 'm_providerName',
-  'm_metaData', 'm_state', 'm_synthesizeConnection', 'm_utteranceCounter',
-  'm_currentUtterance', 'm_storedPitch', 'm_storedVolume', 'm_storedRate';
-  see the section 'NAMESPACE'.
+  read are attributes, 12 in all: 'q_ptr', 'm_plugin', 'm_providerName',
+  'm_metaData', 'm_state', 'm_synthesizeConnection', 'm_slotObject',
+  'm_utteranceCounter', 'm_currentUtterance', 'm_storedPitch',
+  'm_storedVolume', 'm_storedRate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +58,6 @@ class QTextToSpeechPrivate(QObjectPrivate):
     in Python what 'QTextToSpeech *QTextToSpeechPrivate::q_func()' takes.
   - Qt's 'QTextToSpeechPrivate::~QTextToSpeechPrivate()': the destructor:
     Python never removes a C++ QTextToSpeechPrivate.
-  - Qt's 'reads the data member QtPrivate::QSlotObjectBase *
-    QTextToSpeechPrivate::m_slotObject': gives 'QtPrivate::QSlotObjectBase',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -119,6 +117,7 @@ class QTextToSpeechPrivate(QObjectPrivate):
   m_metaData = Field()
   m_state = Field()
   m_synthesizeConnection = Field()
+  m_slotObject = Field()
   m_utteranceCounter = Field()
   m_currentUtterance = Field()
   m_storedPitch = Field()
@@ -205,6 +204,19 @@ class QTextToSpeechPrivate(QObjectPrivate):
         'ritual_get_20QTextToSpeechPrivate22m_synthesizeConnection',
     )
     return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_slotObject.GET
+  def _getM_slotObject(self) -> Optional[QtPrivate.QSlotObjectBase]:
+    """
+    Reads Qt's data member 'QtPrivate::QSlotObjectBase *
+    QTextToSpeechPrivate::m_slotObject'.
+    """
+    #  reads the data member QtPrivate::QSlotObjectBase *
+    #      QTextToSpeechPrivate::m_slotObject
+    address = self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate12m_slotObject',
+    )
+    return QtPrivate.QSlotObjectBase._cuteAt(address)
 
   @m_utteranceCounter.GET
   def _getM_utteranceCounter(self) -> int:
@@ -354,6 +366,23 @@ class QTextToSpeechPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_set_20QTextToSpeechPrivate22m_synthesizeConnection',
         self._valueOf(value),
+    )
+
+  @m_slotObject.SET
+  def _setM_slotObject(self, value: QtPrivate.QSlotObjectBase) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::QSlotObjectBase *
+    QTextToSpeechPrivate::m_slotObject'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QSlotObjectBase, NoneType)):
+      raise TypeException(
+          'm_slotObject', value, QtPrivate.QSlotObjectBase, NoneType)
+    #  writes the data member QtPrivate::QSlotObjectBase *
+    #      QTextToSpeechPrivate::m_slotObject
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate12m_slotObject',
+        self._addressOf(value, 'QtPrivate::QSlotObjectBase'),
     )
 
   @m_utteranceCounter.SET

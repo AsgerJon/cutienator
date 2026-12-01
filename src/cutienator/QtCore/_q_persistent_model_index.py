@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractItemModel, QDebug, QModelIndex, QModelRoleDataSpan
   from . import QVariant
@@ -49,12 +49,13 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPersistentModelIndex that has a ritual and that
-  Python can call so far, 18 names in all: 'swap', 'row', 'column',
-  'internalId', 'parent', 'sibling', 'data', 'multiData', 'flags', 'model',
-  'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'. The
-  data members of Qt's QPersistentModelIndex that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  Python can call so far, 20 names in all: 'swap', 'row', 'column',
+  'internalPointer', 'constInternalPointer', 'internalId', 'parent',
+  'sibling', 'data', 'multiData', 'flags', 'model', 'isValid', '__eq__',
+  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', '__rlshift__'. It can be
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QPersistentModelIndex that Python can read are attributes, 1 in all: 'd';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +76,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'QModelIndex QPersistentModelIndex::operator QModelIndex() const':
     an operator Python has no name for.
-  - Qt's 'void *QPersistentModelIndex::internalPointer() const': gives
-    'void', which has no cute class yet.
-  - Qt's 'const void *QPersistentModelIndex::constInternalPointer() const':
-    gives 'void', which has no cute class yet.
   - Qt's 'bool operator==(const QModelIndex &lhs, const QPersistentModelIndex
     &rhs)': takes in Python what 'bool operator==(const QPersistentModelIndex
     &lhs, const QModelIndex &rhs)' takes.
@@ -110,9 +107,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPersistentModelIndex back gives a copy the ritual
     made for Python, in a new cute QPersistentModelIndex.
-  - Each name of Qt's QPersistentModelIndex that has no cute function yet,
-    'constInternalPointer', 'internalPointer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +179,45 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  int QPersistentModelIndex::column() const
     return self.uglySide.call('ritual_ZNK21QPersistentModelIndex6columnEv')
+
+  def internalPointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QPersistentModelIndex::internalPointer() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpersistentmodelindex.html#internalPointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QPersistentModelIndex::internalPointer() const
+    return self.uglySide.call(
+        'ritual_ZNK21QPersistentModelIndex15internalPointerEv',
+    )
+
+  def constInternalPointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QPersistentModelIndex::constInternalPointer()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpersistentmodelindex.html#constInternalPointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QPersistentModelIndex::constInternalPointer() const
+    return self.uglySide.call(
+        'ritual_ZNK21QPersistentModelIndex20constInternalPointerEv',
+    )
 
   def internalId(self) -> int:
     """
@@ -855,29 +888,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK21QPersistentModelIndex9multiDataE18QModelRoleDataSpan',
         self._valueOf(roleDataSpan),
     )
-
-  @staticmethod
-  def constInternalPointer(*__, **_) -> Never:
-    """
-    Qt's 'const void *QPersistentModelIndex::constInternalPointer() const':
-    gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPersistentModelIndex.constInternalPointer' has no cute function "
-        "yet. Qt's 'const void "
-        "*QPersistentModelIndex::constInternalPointer() const': gives "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def internalPointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QPersistentModelIndex::internalPointer() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPersistentModelIndex.internalPointer' has no cute function yet. "
-        "Qt's 'void *QPersistentModelIndex::internalPointer() const': gives "
-        "'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QPersistentModelIndex>': the list of QPersistentModelIndex,

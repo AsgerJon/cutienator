@@ -21,7 +21,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from ..QtWidgets import QWidget
 from . import QDesignerNewFormWidgetInterface, qdesigner_internal
 
@@ -68,9 +67,9 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
   'currentTemplateI', 'templateSize', 'setTemplateSize', 'profileComboIndex',
   'currentDeviceProfile', 'showCurrentItemPixmap'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  qdesigner_internal::NewFormWidget that Python can read are attributes, 4 in
-  all: 'm_core', 'm_currentItem', 'm_acceptedItem', 'm_deviceProfiles'; see
-  the section 'NAMESPACE'.
+  qdesigner_internal::NewFormWidget that Python can read are attributes, 3 in
+  all: 'm_core', 'm_currentItem', 'm_acceptedItem'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +81,10 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::NewFormWidget::~NewFormWidget()': the
     destructor: Python never removes a C++ qdesigner_internal::NewFormWidget.
+  - Qt's 'reads the data member DeviceProfileList
+    qdesigner_internal::NewFormWidget::m_deviceProfiles': a list of
+    'qdesigner_internal::DeviceProfile', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -242,7 +245,6 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
   m_core = Field()
   m_currentItem = Field()
   m_acceptedItem = Field()
-  m_deviceProfiles = Field()
 
   #  Virtual Variables
 
@@ -291,23 +293,6 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     )
     from ..QtWidgets import QTreeWidgetItem
     return QTreeWidgetItem._cuteAt(address)
-
-  @m_deviceProfiles.GET
-  def _getM_deviceProfiles(self) -> QList[qdesigner_internal.DeviceProfile]:
-    """
-    Reads Qt's data member
-    'qdesigner_internal::NewFormWidget::DeviceProfileList
-    qdesigner_internal::NewFormWidget::m_deviceProfiles' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this qdesigner_internal::NewFormWidget. It keeps this object alive while
-    it is held.
-    """
-    #  reads the data member DeviceProfileList
-    #      qdesigner_internal::NewFormWidget::m_deviceProfiles
-    address = self.uglySide.call(
-        'ritual_get_18qdesigner_internal13NewFormWidget16m_deviceProfiles',
-    )
-    return QList[qdesigner_internal.DeviceProfile]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -626,29 +611,6 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     self.uglySide.call(
         'ritual_set_18qdesigner_internal13NewFormWidget14m_acceptedItem',
         self._addressOf(value),
-    )
-
-  @m_deviceProfiles.SET
-  def _setM_deviceProfiles(
-      self,
-      value: QList[qdesigner_internal.DeviceProfile],
-  ) -> None:
-    """
-    Writes Qt's data member
-    'qdesigner_internal::NewFormWidget::DeviceProfileList
-    qdesigner_internal::NewFormWidget::m_deviceProfiles'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[qdesigner_internal.DeviceProfile](value)
-    if not isinstance(value, QList[qdesigner_internal.DeviceProfile]):
-      raise TypeException(
-          'm_deviceProfiles', value, QList[qdesigner_internal.DeviceProfile])
-    #  writes the data member DeviceProfileList
-    #      qdesigner_internal::NewFormWidget::m_deviceProfiles
-    self.uglySide.call(
-        'ritual_set_18qdesigner_internal13NewFormWidget16m_deviceProfiles',
-        self._valueOf(value),
     )
 
   @overload(bool)

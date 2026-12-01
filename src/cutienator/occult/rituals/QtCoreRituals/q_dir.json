@@ -17,13 +17,9 @@
     "ritual_ZNK4QDir4pathEv": ["text", "address"],
     "ritual_ZNK4QDir12absolutePathEv": ["text", "address"],
     "ritual_ZNK4QDir13canonicalPathEv": ["text", "address"],
-    "ritual_ZNK4QDir14filesystemPathB5cxx11Ev": ["address", "address"],
-    "ritual_ZNK4QDir22filesystemAbsolutePathB5cxx11Ev": [
-      "address", "address"
-    ],
-    "ritual_ZNK4QDir23filesystemCanonicalPathB5cxx11Ev": [
-      "address", "address"
-    ],
+    "ritual_ZNK4QDir14filesystemPathB5cxx11Ev": ["text", "address"],
+    "ritual_ZNK4QDir22filesystemAbsolutePathB5cxx11Ev": ["text", "address"],
+    "ritual_ZNK4QDir23filesystemCanonicalPathB5cxx11Ev": ["text", "address"],
     "ritual_ZN4QDir14setSearchPathsERK7QStringRK5QListIS0_E": [
       "nothing", "text", "address"
     ],

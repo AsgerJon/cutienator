@@ -26,13 +26,18 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QSize
-  from ..QtGui import QRhiResourceUpdateBatch
+  from ..QtGui import QRhiGraphicsPipeline, QRhiResourceUpdateBatch
+  from ..QtGui import QRhiShaderResourceBindings
+  from . import QVideoFrameFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QRhiGraphicsPipeline = WAIT['QRhiGraphicsPipeline']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QSize = WAIT['QSize']
+  QVideoFrameFormat = WAIT['QVideoFrameFormat']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,14 +53,15 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoWindowPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'canRender', 'rhi', 'init',
-  'render', 'resizeSwapChain', 'releaseSwapChain', 'updateTextures',
-  'updateSubtitle'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QVideoWindowPrivate that Python can read are attributes, 12 in all: 'q',
-  'aspectRatioMode', 'backingStore', 'm_vertexBufReady', 'm_graphicsApi',
-  'initialized', 'isExposed', 'm_useRhi', 'm_hasSwapChain',
-  'm_subtitleDirty', 'm_hasSubtitle', 'format'; see the section 'NAMESPACE'.
+  Python can call so far, 10 names in all: 'canRender', 'rhi', 'init',
+  'render', 'initRhi', 'resizeSwapChain', 'releaseSwapChain',
+  'updateTextures', 'updateSubtitle', 'setupGraphicsPipeline'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QVideoWindowPrivate that Python can read
+  are attributes, 12 in all: 'q', 'aspectRatioMode', 'backingStore',
+  'm_vertexBufReady', 'm_graphicsApi', 'initialized', 'isExposed',
+  'm_useRhi', 'm_hasSwapChain', 'm_subtitleDirty', 'm_hasSubtitle', 'format';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +72,7 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 3 Qt's library has no name for it, and
+  1 of the 12 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -81,8 +87,8 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QVideoWindowPrivate.
   - Each name of Qt's QVideoWindowPrivate that has no cute function yet,
-    '__init__', 'initRhi', 'setupGraphicsPipeline', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,6 +516,15 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
     #  void QVideoWindowPrivate::render()
     self.uglySide.call('ritual_ZN19QVideoWindowPrivate6renderEv')
 
+  def initRhi(self) -> None:
+    """
+    Calls Qt's 'void QVideoWindowPrivate::initRhi()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideowindowprivate.html#initRhi
+    """
+    #  void QVideoWindowPrivate::initRhi()
+    self.uglySide.call('ritual_ZN19QVideoWindowPrivate7initRhiEv')
+
   def resizeSwapChain(self) -> None:
     """
     Calls Qt's 'void QVideoWindowPrivate::resizeSwapChain()'.
@@ -587,34 +602,48 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(rub), self._valueOf(frameSize),
     )
 
-  @staticmethod
-  def initRhi(*__, **_) -> Never:
+  @overload(
+      QRhiGraphicsPipeline, QRhiShaderResourceBindings, QVideoFrameFormat,
+  )
+  @overload(QRhiGraphicsPipeline, NoneType, QVideoFrameFormat)
+  @overload(NoneType, QRhiShaderResourceBindings, QVideoFrameFormat)
+  @overload(NoneType, NoneType, QVideoFrameFormat)
+  def setupGraphicsPipeline(
+      self,
+      pipeline: Optional[QRhiGraphicsPipeline],
+      bindings: Optional[QRhiShaderResourceBindings],
+      fmt: QVideoFrameFormat,
+  ) -> None:
     """
-    Qt's 'void QVideoWindowPrivate::initRhi()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'g_vw_quad'.
-    """
-    raise NotImplementedError(
-        "'QVideoWindowPrivate.initRhi' has no cute function yet. Qt's 'void "
-        "QVideoWindowPrivate::initRhi()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'g_vw_quad'.")
-
-  @staticmethod
-  def setupGraphicsPipeline(*__, **_) -> Never:
-    """
-    Qt's 'void
+    Calls Qt's 'void
     QVideoWindowPrivate::setupGraphicsPipeline(QRhiGraphicsPipeline
     *pipeline, QRhiShaderResourceBindings *bindings, const QVideoFrameFormat
-    &fmt)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'vwGetShader'.
+    &fmt)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideowindowprivate.html#setupGraphicsPipeline
+
+    Parameters
+    ----------
+
+    pipeline : Optional[QRhiGraphicsPipeline]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    bindings : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fmt : QVideoFrameFormat
+      Passed on as a value: Qt reads the C++ QVideoFrameFormat, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QVideoWindowPrivate.setupGraphicsPipeline' has no cute function "
-        "yet. Qt's 'void "
-        "QVideoWindowPrivate::setupGraphicsPipeline(QRhiGraphicsPipeline "
-        "*pipeline, QRhiShaderResourceBindings *bindings, const "
-        "QVideoFrameFormat &fmt)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'vwGetShader'.")
+    #  void QVideoWindowPrivate::setupGraphicsPipeline(QRhiGraphicsPipeline
+    #      *pipeline, QRhiShaderResourceBindings *bindings, const
+    #      QVideoFrameFormat &fmt)
+    self.uglySide.call(
+        'ritual_ZN19QVideoWindowPrivate21setupGraphicsPipelineEP20QRhiGraph'
+        'icsPipelineP26QRhiShaderResourceBindingsRK17QVideoFrameFormat',
+        self._addressOf(pipeline), self._addressOf(bindings),
+        self._valueOf(fmt),
+    )

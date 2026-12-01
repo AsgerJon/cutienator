@@ -12,6 +12,7 @@ QQuickImageParticle binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList
 from ..QtQuick import QQuickItem
@@ -30,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtGui import QColor
-  from ..QtQuick import QQuickStochasticEngine, QSGNode
+  from ..QtQuick import QQuickStochasticEngine, QSGMaterial, QSGNode
   from . import QQuickDirection, QQuickParticleData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,6 +40,7 @@ else:
   QColor = WAIT['QColor']
   QQuickDirection = WAIT['QQuickDirection']
   QQuickParticleData = WAIT['QQuickParticleData']
+  QSGMaterial = WAIT['QSGMaterial']
   QSGNode = WAIT['QSGNode']
   QUrl = WAIT['QUrl']
 
@@ -60,7 +62,7 @@ class QQuickImageParticle(QQuickParticlePainter):
   -----------
 
   Every function of Qt's QQuickImageParticle that has a ritual and that
-  Python can call so far, 85 names in all: 'metaObject', 'tr',
+  Python can call so far, 89 names in all: 'metaObject', 'tr',
   'spriteEngine', 'image', 'setImage', 'colortable', 'setColortable',
   'sizetable', 'setSizetable', 'opacitytable', 'setOpacitytable', 'color',
   'setColor', 'colorVariation', 'setColorVariation', 'alphaVariation',
@@ -81,12 +83,13 @@ class QQuickImageParticle(QQuickParticlePainter):
   'setRotationVelocity', 'setRotationVelocityVariation', 'setAutoRotation',
   'setXVector', 'setYVector', 'setSpritesInterpolate',
   'setBypassOptimizations', 'setEntryEffect', 'reset', 'initialize',
-  'commit', 'updatePaintNode', 'sceneGraphInvalidated', 'createEngine',
-  'spriteAdvance', 'spritesUpdate', 'mainThreadFetchImageData',
-  'invalidateSceneGraph', 'loadingSomething', 'clearShadows',
-  'getShadowDatum', 'checkPerfLevel'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QQuickImageParticle that Python
-  can read are attributes, 36 in all: 'm_color', 'm_color_variation',
+  'commit', 'updatePaintNode', 'prepareNextFrame', 'buildParticleNodes',
+  'sceneGraphInvalidated', 'createEngine', 'spriteAdvance', 'spritesUpdate',
+  'mainThreadFetchImageData', 'invalidateSceneGraph', 'loadingSomething',
+  'finishBuildParticleNodes', 'clearShadows', 'getShadowDatum',
+  'checkPerfLevel', 'getState'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickImageParticle that Python can
+  read are attributes, 36 in all: 'm_color', 'm_color_variation',
   'm_outgoingNode', 'm_nodes', 'm_lastIdxStart', 'm_material',
   'm_alphaVariation', 'm_alpha', 'm_redVariation', 'm_greenVariation',
   'm_blueVariation', 'm_rotation', 'm_rotationVariation',
@@ -109,14 +112,6 @@ class QQuickImageParticle(QQuickParticlePainter):
     Python never removes a C++ QQuickImageParticle.
   - Qt's 'QQmlListProperty<QQuickSprite> QQuickImageParticle::sprites()':
     gives a type Python has no way to take yet.
-  - Qt's 'bool QQuickImageParticle::prepareNextFrame(QSGNode **a0)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QQuickImageParticle::buildParticleNodes(QSGNode **a0)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QQuickImageParticle::finishBuildParticleNodes(QSGNode **n)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'ImageMaterialData *QQuickImageParticle::getState(QSGMaterial *m)':
-    gives 'ImageMaterialData', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -138,9 +133,8 @@ class QQuickImageParticle(QQuickParticlePainter):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickImageParticle that has no cute function yet,
-    'buildParticleNodes', 'finishBuildParticleNodes', 'getState',
-    'initTexCoords', 'prepareNextFrame', 'sprites', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'initTexCoords', 'sprites', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickImageParticle, each a class in here as
@@ -180,6 +174,147 @@ class QQuickImageParticle(QQuickParticlePainter):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside QQuickImageParticle, each a class in here
+  #  as in C++.
+
+  class ImageData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickImageParticle::ImageData: a plain Python
+    object standing in front of one C++ QQuickImageParticle::ImageData.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickImageParticle::ImageData yet. It can be made
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQuickImageParticle::ImageData that Python can read are attributes, 1 in
+    all: 'source'; see the section 'NAMESPACE'.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickImageParticle::ImageData is created at the first use, not
+      by 'QQuickImageParticle::ImageData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QQuickImageParticle::ImageData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickImageParticle::ImageData'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickImageParticle::ImageData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    source = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @source.GET
+    def _getSource(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl QQuickImageParticle::ImageData::source' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickImageParticle::ImageData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QUrl QQuickImageParticle::ImageData::source
+      address = self.uglySide.call(
+          'ritual_get_19QQuickImageParticle9ImageData6source',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @source.SET
+    def _setSource(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl QQuickImageParticle::ImageData::source'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('source', value, QUrl)
+      #  writes the data member QUrl QQuickImageParticle::ImageData::source
+      self.uglySide.call(
+          'ritual_set_19QQuickImageParticle9ImageData6source',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickImageParticle::ImageData::ImageData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickimageparticle-imagedata.html#ImageData
+      """
+      #  QQuickImageParticle::ImageData::ImageData()
+      self._noteCreation(QQuickImageParticle.ImageData, lambda: Rituals.call(
+          'ritual_ZN19QQuickImageParticle9ImageDataC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,6 +370,18 @@ class QQuickImageParticle(QQuickParticlePainter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImageParticle'
+  #  The signals Qt declares in QQuickImageParticle, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'imageChanged', 'colortableChanged', 'sizetableChanged',
+      'opacitytableChanged', 'colorChanged', 'colorVariationChanged',
+      'alphaVariationChanged', 'alphaChanged', 'redVariationChanged',
+      'greenVariationChanged', 'blueVariationChanged', 'rotationChanged',
+      'rotationVariationChanged', 'rotationVelocityChanged',
+      'rotationVelocityVariationChanged', 'autoRotationChanged',
+      'xVectorChanged', 'yVectorChanged', 'spritesInterpolateChanged',
+      'bypassOptimizationsChanged', 'entryEffectChanged', 'statusChanged',
+  )
 
   #  A C++ QQuickImageParticle Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -2533,6 +2680,56 @@ class QQuickImageParticle(QQuickParticlePainter):
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
 
+  @overload(object)
+  def prepareNextFrame(self, node: object) -> bool:
+    """
+    Calls Qt's 'bool QQuickImageParticle::prepareNextFrame(QSGNode **a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimageparticle.html#prepareNextFrame
+
+    Parameters
+    ----------
+
+    node : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQuickImageParticle::prepareNextFrame(QSGNode **a0)
+    node = self._memoryOf(node, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN19QQuickImageParticle16prepareNextFrameEPP7QSGNode',
+        node[0],
+    )
+
+  @overload(object)
+  def buildParticleNodes(self, passThrough: object) -> None:
+    """
+    Calls Qt's 'void QQuickImageParticle::buildParticleNodes(QSGNode **a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimageparticle.html#buildParticleNodes
+
+    Parameters
+    ----------
+
+    passThrough : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickImageParticle::buildParticleNodes(QSGNode **a0)
+    passThrough = self._memoryOf(passThrough, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN19QQuickImageParticle18buildParticleNodesEPP7QSGNode',
+        passThrough[0],
+    )
+
   def sceneGraphInvalidated(self) -> None:
     """
     Calls Qt's 'void QQuickImageParticle::sceneGraphInvalidated()'.
@@ -2631,6 +2828,33 @@ class QQuickImageParticle(QQuickParticlePainter):
         'ritual_ZN19QQuickImageParticle16loadingSomethingEv',
     )
 
+  @overload(object)
+  def finishBuildParticleNodes(self, n: object) -> None:
+    """
+    Calls Qt's 'void QQuickImageParticle::finishBuildParticleNodes(QSGNode
+    **n)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimageparticle.html#finishBuildParticleNodes
+
+    Parameters
+    ----------
+
+    n : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickImageParticle::finishBuildParticleNodes(QSGNode **n)
+    n = self._memoryOf(n, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN19QQuickImageParticle24finishBuildParticleNodesEPP7QSGNod'
+        'e',
+        n[0],
+    )
+
   def clearShadows(self) -> None:
     """
     Calls Qt's 'void QQuickImageParticle::clearShadows()'.
@@ -2700,39 +2924,34 @@ class QQuickImageParticle(QQuickParticlePainter):
         level.value,
     )
 
-  @staticmethod
-  def buildParticleNodes(*__, **_) -> Never:
+  @overload(QSGMaterial)
+  @overload(NoneType)
+  def getState(self, m: Optional[QSGMaterial]) -> Optional[int]:
     """
-    Qt's 'void QQuickImageParticle::buildParticleNodes(QSGNode **a0)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickImageParticle.buildParticleNodes' has no cute function yet. "
-        "Qt's 'void QQuickImageParticle::buildParticleNodes(QSGNode **a0)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'ImageMaterialData *QQuickImageParticle::getState(QSGMaterial
+    *m)'.
 
-  @staticmethod
-  def finishBuildParticleNodes(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickImageParticle::finishBuildParticleNodes(QSGNode **n)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickImageParticle.finishBuildParticleNodes' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickImageParticle::finishBuildParticleNodes(QSGNode **n)': takes "
-        "a type Python has no way to hand over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qquickimageparticle.html#getState
 
-  @staticmethod
-  def getState(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    m : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'ImageMaterialData *', as a number; None
+      when Qt gave back no address.
     """
-    Qt's 'ImageMaterialData *QQuickImageParticle::getState(QSGMaterial *m)':
-    gives 'ImageMaterialData', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickImageParticle.getState' has no cute function yet. Qt's "
-        "'ImageMaterialData *QQuickImageParticle::getState(QSGMaterial "
-        "*m)': gives 'ImageMaterialData', which has no cute class yet.")
+    #  ImageMaterialData *QQuickImageParticle::getState(QSGMaterial *m)
+    return self.uglySide.call(
+        'ritual_ZN19QQuickImageParticle8getStateEP11QSGMaterial',
+        self._addressOf(m),
+    )
 
   @staticmethod
   def initTexCoords(*__, **_) -> Never:
@@ -2744,17 +2963,6 @@ class QQuickImageParticle(QQuickParticlePainter):
         "'QQuickImageParticle.initTexCoords' has no cute function yet. Qt's "
         "'QQuickImageParticle::initTexCoords': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def prepareNextFrame(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickImageParticle::prepareNextFrame(QSGNode **a0)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickImageParticle.prepareNextFrame' has no cute function yet. "
-        "Qt's 'bool QQuickImageParticle::prepareNextFrame(QSGNode **a0)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def sprites(*__, **_) -> Never:

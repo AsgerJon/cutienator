@@ -1,0 +1,46 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtMultimedia/qwavedecoder.h, Qt 6.12.0. Changes made here are",
+    "lost."
+  ],
+  "sigils": {
+    "ritual_ZN12QWaveDecoder10WAVEHeaderC1Ev": ["address"],
+    "ritual_get_12QWaveDecoder10WAVEHeader11audioFormat": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader11audioFormat": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12QWaveDecoder10WAVEHeader11numChannels": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader11numChannels": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12QWaveDecoder10WAVEHeader10sampleRate": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader10sampleRate": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QWaveDecoder10WAVEHeader8byteRate": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader8byteRate": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QWaveDecoder10WAVEHeader10blockAlign": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader10blockAlign": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12QWaveDecoder10WAVEHeader13bitsPerSample": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader13bitsPerSample": [
+      "nothing", "address", "unsigned short"
+    ]
+  }
+}

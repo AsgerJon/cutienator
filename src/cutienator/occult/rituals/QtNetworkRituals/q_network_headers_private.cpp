@@ -578,9 +578,16 @@ QByteArray *ritual_ZN22QNetworkHeadersPrivate10toHttpDateERK9QDateTime(
 
 //  std::optional<qint64> QNetworkHeadersPrivate::toInt(QByteArrayView value)
 extern "C" Q_DECL_EXPORT
-std::optional<qint64> *ritual_ZN22QNetworkHeadersPrivate5toIntE14QByteArrayView(
+long long *ritual_ZN22QNetworkHeadersPrivate5toIntE14QByteArrayView(
     const QByteArrayView *value) {
-  return new std::optional<qint64>(QNetworkHeadersPrivate::toInt(*value));
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      QNetworkHeadersPrivate::toInt(
+          *value));
 }
 
 //  QByteArray QNetworkHeadersPrivate::fromCookieList(const NetworkCookieList

@@ -22,7 +22,7 @@ from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaType, QObject
 else:
@@ -50,11 +50,11 @@ class QmlListWrapper(QV4.Heap.Object):
   -----------
 
   Every function of Qt's QV4::Heap::QmlListWrapper that has a ritual and that
-  Python can call so far, 5 names in all: 'init', 'destroy', 'object',
-  'propertyType', 'elementType'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QV4::Heap::QmlListWrapper that Python can read are attributes, 1 in
-  all: 'm_propertyType'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'init', 'destroy', 'object',
+  'propertyType', 'elementType', 'property'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QV4::Heap::QmlListWrapper that Python can read are
+  attributes, 1 in all: 'm_propertyType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,18 +62,15 @@ class QmlListWrapper(QV4.Heap.Object):
   - Qt's 'void QV4::Heap::QmlListWrapper::init(QObject *object, const
     QQmlListProperty<QObject> &list, QMetaType propertyType)': names
     'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'const QQmlListProperty<QObject>
-    *QV4::Heap::QmlListWrapper::property() const': gives
-    'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'QQmlListProperty<QObject> *QV4::Heap::QmlListWrapper::property()':
-    gives 'QQmlListProperty<QObject>', which has no cute class yet.
+    takes in Python what 'const QQmlListProperty<QObject>
+    *QV4::Heap::QmlListWrapper::property() const' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  2 of the 10 functions Qt declares: 1 forbidden; 1 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -86,9 +83,6 @@ class QmlListWrapper(QV4.Heap.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::QmlListWrapper.
-  - Each name of Qt's QV4::Heap::QmlListWrapper that has no cute function
-    yet, '__init__', 'property', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +189,27 @@ class QmlListWrapper(QV4.Heap.Object):
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
+  def property(self) -> Optional[int]:
+    """
+    Calls Qt's 'const QQmlListProperty<QObject>
+    *QV4::Heap::QmlListWrapper::property() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qmllistwrapper.html#property
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QQmlListProperty<QObject> *', as a
+      number; None when Qt gave back no address.
+    """
+    #  const QQmlListProperty<QObject> *QV4::Heap::QmlListWrapper::property()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK3QV44Heap14QmlListWrapper8propertyEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,19 +242,6 @@ class QmlListWrapper(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::QmlListWrapper::QmlListWrapper()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QmlListWrapper.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::QmlListWrapper::QmlListWrapper()': the compiler "
-        "refuses its ritual as it would be written here: call to deleted "
-        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,22 +308,3 @@ class QmlListWrapper(QV4.Heap.Object):
     """
     #  void QV4::Heap::QmlListWrapper::destroy()
     self.uglySide.call('ritual_ZN3QV44Heap14QmlListWrapper7destroyEv')
-
-  @staticmethod
-  def property(*__, **_) -> Never:
-    """
-    - Qt's 'const QQmlListProperty<QObject>
-      *QV4::Heap::QmlListWrapper::property() const': gives
-      'QQmlListProperty<QObject>', which has no cute class yet.
-    - Qt's 'QQmlListProperty<QObject>
-      *QV4::Heap::QmlListWrapper::property()': gives
-      'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QmlListWrapper.property' has no cute function yet. Qt's "
-        "'const QQmlListProperty<QObject> "
-        "*QV4::Heap::QmlListWrapper::property() const': gives "
-        "'QQmlListProperty<QObject>', which has no cute class yet. Qt's "
-        "'QQmlListProperty<QObject> "
-        "*QV4::Heap::QmlListWrapper::property()': gives "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")

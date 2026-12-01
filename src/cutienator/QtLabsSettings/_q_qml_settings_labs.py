@@ -51,10 +51,10 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlSettingsLabs that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'category',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'category',
   'setCategory', 'fileName', 'setFileName', 'value', 'setValue', 'sync',
-  'timerEvent', 'classBegin', 'componentComplete'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'timerEvent', 'classBegin', 'componentComplete', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +65,9 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlSettingsLabs::~QQmlSettingsLabs()': the destructor: Python
     never removes a C++ QQmlSettingsLabs.
-  - Qt's 'QQmlSettingsLabsPrivate *QQmlSettingsLabs::d_func()': gives
-    'QQmlSettingsLabsPrivate', which has no cute class yet.
   - Qt's 'const QQmlSettingsLabsPrivate *QQmlSettingsLabs::d_func() const':
-    gives 'QQmlSettingsLabsPrivate', which has no cute class yet.
+    takes in Python what 'QQmlSettingsLabsPrivate
+    *QQmlSettingsLabs::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -438,3 +437,19 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QQmlSettingsLabs17componentCompleteEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlSettingsLabsPrivate *QQmlSettingsLabs::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsettingslabs.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlSettingsLabsPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlSettingsLabsPrivate *QQmlSettingsLabs::d_func()
+    return self.uglySide.call('ritual_ZN16QQmlSettingsLabs6d_funcEv')

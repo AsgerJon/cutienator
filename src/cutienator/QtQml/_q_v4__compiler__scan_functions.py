@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from . import QV4, QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,35 +49,22 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   -----------
 
   Every function of Qt's QV4::Compiler::ScanFunctions that has a ritual and
-  that Python can call so far, 9 names in all:
+  that Python can call so far, 11 names in all:
   'handleTopLevelFunctionFormals', 'enterGlobalEnvironment',
-  'leaveEnvironment', 'enterQmlFunction', 'checkDirectivePrologue',
-  'checkName', 'visit', 'endVisit', 'throwRecursionDepthError'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QV4::Compiler::ScanFunctions that Python
-  can read are attributes, 4 in all: '_sourceCode', '_context',
-  '_allowFuncDecls', 'defaultProgramType'; see the section 'NAMESPACE'.
+  'enterEnvironment', 'leaveEnvironment', 'enterQmlFunction',
+  'checkDirectivePrologue', 'checkName', 'visit', 'endVisit',
+  'enterFunction', 'throwRecursionDepthError'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QV4::Compiler::ScanFunctions that Python can read are
+  attributes, 5 in all: '_cg', '_sourceCode', '_context', '_allowFuncDecls',
+  'defaultProgramType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QV4::Compiler::ScanFunctions::enterEnvironment(QQmlJS::AST::Node *node,
-    ContextType compilationMode, const QString &name)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'bool QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::
-    FunctionExpression *ast, FunctionNameContext nameContext)': names the
-    enum 'QV4::Compiler::ScanFunctions::FunctionNameContext', whose class
-    cannot be named here.
-  - Qt's 'bool QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::Node
-    *ast, const QString &name, QQmlJS::AST::FormalParameterList *formals,
-    QQmlJS::AST::StatementList *body, FunctionNameContext nameContext)':
-    names 'QQmlJS::AST::Node', which has no cute class yet.
   - Qt's 'QV4::Compiler::ScanFunctions::~ScanFunctions()': the destructor:
     Python removes its C++ QV4::Compiler::ScanFunctions by it, and has no
     other use for it.
-  - Qt's 'reads the data member Codegen * QV4::Compiler::ScanFunctions::_cg':
-    gives 'QV4::Compiler::Codegen', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -98,10 +86,24 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   - A function giving a QV4::Compiler::ScanFunctions back gives a copy the
     ritual made for Python, in a new cute QV4::Compiler::ScanFunctions.
   - Each name of Qt's QV4::Compiler::ScanFunctions that has no cute function
-    yet, '__init__', 'calcEscapingVariables', 'enterEnvironment',
-    'enterFunction', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    yet, '__init__', 'calcEscapingVariables', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QV4::Compiler::ScanFunctions, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class FunctionNameContext(CuteNum, scoped=True):
+    """
+    The enum 'QV4::Compiler::ScanFunctions::FunctionNameContext' of Qt, with
+    the 3 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    NULL = Kee[int](0)
+    Inner = Kee[int](1)
+    Outer = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +132,7 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  _cg = Field()
   _sourceCode = Field()
   _context = Field()
   _allowFuncDecls = Field()
@@ -140,6 +143,18 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_cg.GET
+  def _getCg(self) -> Optional[QV4.Compiler.Codegen]:
+    """
+    Reads Qt's data member 'QV4::Compiler::Codegen *
+    QV4::Compiler::ScanFunctions::_cg'.
+    """
+    #  reads the data member Codegen * QV4::Compiler::ScanFunctions::_cg
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler13ScanFunctions3_cg',
+    )
+    return QV4.Compiler.Codegen._cuteAt(address)
 
   @_sourceCode.GET
   def _getSourceCode(self) -> str:
@@ -192,6 +207,21 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_cg.SET
+  def _setCg(self, value: QV4.Compiler.Codegen) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::Codegen *
+    QV4::Compiler::ScanFunctions::_cg'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Codegen, NoneType)):
+      raise TypeException('_cg', value, QV4.Compiler.Codegen, NoneType)
+    #  writes the data member Codegen * QV4::Compiler::ScanFunctions::_cg
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler13ScanFunctions3_cg',
+        self._addressOf(value),
+    )
 
   @_context.SET
   def _setContext(self, value: QV4.Compiler.Context) -> None:
@@ -355,6 +385,43 @@ class ScanFunctions(QQmlJS.AST.Visitor):
         'ritual_ZN3QV48Compiler13ScanFunctions22enterGlobalEnvironmentENS0_'
         '11ContextTypeE',
         compilationMode.value,
+    )
+
+  @overload(WAIT['QQmlJS.AST.Node'], QV4.Compiler.ContextType, str)
+  @overload(NoneType, QV4.Compiler.ContextType, str)
+  def enterEnvironment(
+      self,
+      node: Optional[QQmlJS.AST.Node],
+      compilationMode: QV4.Compiler.ContextType,
+      name: str,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QV4::Compiler::ScanFunctions::enterEnvironment(QQmlJS::AST::Node *node,
+    ContextType compilationMode, const QString &name)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-scanfunctions.html#enterEnvironment
+
+    Parameters
+    ----------
+
+    node : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    compilationMode : QV4.Compiler.ContextType
+      Passed on as its number.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QV4::Compiler::ScanFunctions::enterEnvironment(QQmlJS::AST::Node
+    #      *node, ContextType compilationMode, const QString &name)
+    self.uglySide.call(
+        'ritual_ZN3QV48Compiler13ScanFunctions16enterEnvironmentEPN6QQmlJS3'
+        'AST4NodeENS0_11ContextTypeERK7QString',
+        self._addressOf(node), compilationMode.value, name,
     )
 
   def leaveEnvironment(self) -> None:
@@ -1512,6 +1579,117 @@ class ScanFunctions(QQmlJS.AST.Visitor):
           '13WithStatementE')
     self.uglySide.call(ritual, self._addressOf(ast))
 
+  @overload(WAIT['QQmlJS.AST.FunctionExpression'], FunctionNameContext)
+  @overload(NoneType, FunctionNameContext)
+  def enterFunction(
+      self,
+      ast: Optional[QQmlJS.AST.FunctionExpression],
+      nameContext: FunctionNameContext,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::
+    FunctionExpression *ast, FunctionNameContext nameContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-scanfunctions.html#enterFunction
+
+    Parameters
+    ----------
+
+    ast : Optional[QQmlJS.AST.FunctionExpression]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nameContext : FunctionNameContext
+      Passed on as its number.
+    """
+    #  bool QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::
+    #      FunctionExpression *ast, FunctionNameContext nameContext)
+    return self.uglySide.call(
+        'ritual_ZN3QV48Compiler13ScanFunctions13enterFunctionEPN6QQmlJS3AST'
+        '18FunctionExpressionENS1_19FunctionNameContextE',
+        self._addressOf(ast), nameContext.value,
+    )
+
+  @overload(
+      WAIT['QQmlJS.AST.Node'], str, WAIT['QQmlJS.AST.FormalParameterList'],
+      WAIT['QQmlJS.AST.StatementList'], FunctionNameContext,
+  )
+  @overload(
+      WAIT['QQmlJS.AST.Node'], str, WAIT['QQmlJS.AST.FormalParameterList'],
+      NoneType, FunctionNameContext,
+  )
+  @overload(
+      WAIT['QQmlJS.AST.Node'], str, NoneType,
+      WAIT['QQmlJS.AST.StatementList'], FunctionNameContext,
+  )
+  @overload(
+      WAIT['QQmlJS.AST.Node'], str, NoneType, NoneType, FunctionNameContext,
+  )
+  @overload(
+      NoneType, str, WAIT['QQmlJS.AST.FormalParameterList'],
+      WAIT['QQmlJS.AST.StatementList'], FunctionNameContext,
+  )
+  @overload(
+      NoneType, str, WAIT['QQmlJS.AST.FormalParameterList'], NoneType,
+      FunctionNameContext,
+  )
+  @overload(
+      NoneType, str, NoneType, WAIT['QQmlJS.AST.StatementList'],
+      FunctionNameContext,
+  )
+  @overload(NoneType, str, NoneType, NoneType, FunctionNameContext)
+  def enterFunction(
+      self,
+      ast: Optional[QQmlJS.AST.Node],
+      name: str,
+      formals: Optional[QQmlJS.AST.FormalParameterList],
+      body: Optional[QQmlJS.AST.StatementList],
+      nameContext: FunctionNameContext,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::Node *ast, const
+    QString &name, QQmlJS::AST::FormalParameterList *formals,
+    QQmlJS::AST::StatementList *body, FunctionNameContext nameContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-scanfunctions.html#enterFunction
+
+    Parameters
+    ----------
+
+    ast : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    formals : Optional[QQmlJS.AST.FormalParameterList]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    body : Optional[QQmlJS.AST.StatementList]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nameContext : FunctionNameContext
+      Passed on as its number.
+    """
+    #  bool QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::Node
+    #      *ast, const QString &name, QQmlJS::AST::FormalParameterList
+    #      *formals, QQmlJS::AST::StatementList *body, FunctionNameContext
+    #      nameContext)
+    return self.uglySide.call(
+        'ritual_ZN3QV48Compiler13ScanFunctions13enterFunctionEPN6QQmlJS3AST'
+        '4NodeERK7QStringPNS3_19FormalParameterListEPNS3_13StatementListENS'
+        '1_19FunctionNameContextE',
+        self._addressOf(ast), name, self._addressOf(formals),
+        self._addressOf(body), nameContext.value,
+    )
+
   def throwRecursionDepthError(self) -> None:
     """
     Calls Qt's 'void
@@ -1534,54 +1712,12 @@ class ScanFunctions(QQmlJS.AST.Visitor):
     """
     Qt's 'void QV4::Compiler::ScanFunctions::calcEscapingVariables()': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'Iteration'; did you
-    mean 'QtTaskTree::Iterator'?.
+    apart from its file: no matching function for call to 'forEachContext'.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ScanFunctions.calcEscapingVariables' has no cute "
         "function yet. Qt's 'void "
         "QV4::Compiler::ScanFunctions::calcEscapingVariables()': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'Iteration'; did you mean 'QtTaskTree::Iterator'?.")
-
-  @staticmethod
-  def enterEnvironment(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QV4::Compiler::ScanFunctions::enterEnvironment(QQmlJS::AST::Node *node,
-    ContextType compilationMode, const QString &name)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.ScanFunctions.enterEnvironment' has no cute function "
-        "yet. Qt's 'void "
-        "QV4::Compiler::ScanFunctions::enterEnvironment(QQmlJS::AST::Node "
-        "*node, ContextType compilationMode, const QString &name)': names "
-        "'QQmlJS::AST::Node', which has no cute class yet.")
-
-  @staticmethod
-  def enterFunction(*__, **_) -> Never:
-    """
-    - Qt's 'bool QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::
-      FunctionExpression *ast, FunctionNameContext nameContext)': names the
-      enum 'QV4::Compiler::ScanFunctions::FunctionNameContext', whose class
-      cannot be named here.
-    - Qt's 'bool
-      QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::Node *ast,
-      const QString &name, QQmlJS::AST::FormalParameterList *formals,
-      QQmlJS::AST::StatementList *body, FunctionNameContext nameContext)':
-      names 'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.ScanFunctions.enterFunction' has no cute function "
-        "yet. Qt's 'bool "
-        "QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::FunctionEx"
-        "pression *ast, FunctionNameContext nameContext)': names the enum "
-        "'QV4::Compiler::ScanFunctions::FunctionNameContext', whose class "
-        "cannot be named here. Qt's 'bool "
-        "QV4::Compiler::ScanFunctions::enterFunction(QQmlJS::AST::Node "
-        "*ast, const QString &name, QQmlJS::AST::FormalParameterList "
-        "*formals, QQmlJS::AST::StatementList *body, FunctionNameContext "
-        "nameContext)': names 'QQmlJS::AST::Node', which has no cute class "
-        "yet.")
+        "compile apart from its file: no matching function for call to "
+        "'forEachContext'.")

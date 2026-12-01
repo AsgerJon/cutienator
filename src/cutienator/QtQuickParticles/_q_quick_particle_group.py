@@ -150,6 +150,9 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickParticleGroup'
+  #  The signals Qt declares in QQuickParticleGroup, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('systemChanged',)
 
   #  Qt's QQuickParticleGroup is built on more than one class. The part of a
   #  C++ QQuickParticleGroup that belongs to a class after the first begins

@@ -17,11 +17,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class HeapItem(CuteMixin, metaclass=MetaCute):
@@ -37,16 +38,15 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::HeapItem that has a ritual and that Python can
-  call so far, 4 names in all: 'isBlack', 'isInUse', 'setAllocatedSlots',
-  'size'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 5 names in all: 'chunk', 'isBlack', 'isInUse',
+  'setAllocatedSlots', 'size'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Heap::Base *QV4::HeapItem::operator QV4::Heap::Base *()': an
     operator Python has no name for.
-  - Qt's 'Chunk *QV4::HeapItem::chunk() const': gives 'QV4::Chunk', which has
-    no cute class yet.
   - Qt's 'QV4::HeapItem::~HeapItem()': the destructor: Python removes its C++
     QV4::HeapItem by it, and has no other use for it.
 
@@ -68,8 +68,8 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::HeapItem back gives a copy the ritual made for
     Python, in a new cute QV4::HeapItem.
   - Each name of Qt's QV4::HeapItem that has no cute function yet, 'as_',
-    'chunk', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +100,23 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def chunk(self) -> Optional[QV4.Chunk]:
+    """
+    Calls Qt's 'Chunk *QV4::HeapItem::chunk() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heapitem.html#chunk
+
+    Returns
+    -------
+
+    Optional[QV4.Chunk]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Chunk *QV4::HeapItem::chunk() const
+    address = self.uglySide.call('ritual_ZNK3QV48HeapItem5chunkEv')
+    return QV4.Chunk._cuteAt(address)
 
   def isBlack(self) -> bool:
     """
@@ -233,14 +250,3 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QV4.HeapItem.as_' has no cute function yet. Qt's "
         "'QV4::HeapItem::as': a template: a pattern and no single function.")
-
-  @staticmethod
-  def chunk(*__, **_) -> Never:
-    """
-    Qt's 'Chunk *QV4::HeapItem::chunk() const': gives 'QV4::Chunk', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.HeapItem.chunk' has no cute function yet. Qt's 'Chunk "
-        "*QV4::HeapItem::chunk() const': gives 'QV4::Chunk', which has no "
-        "cute class yet.")

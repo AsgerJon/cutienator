@@ -7,6 +7,7 @@ QInternal binding of the Qt C++
 #  QtCore/qnamespace.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,11 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QInternal(CuteMixin, metaclass=MetaCute):
@@ -32,18 +37,13 @@ class QInternal(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QInternal yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Every function of Qt's QInternal that has a ritual and that Python can call
+  so far, 3 names in all: 'registerCallback', 'unregisterCallback',
+  'activateCallbacks'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QInternal::registerCallback(Callback a0, qInternalCallback
-    a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QInternal::unregisterCallback(Callback a0, qInternalCallback
-    a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QInternal::activateCallbacks(Callback a0, void **a1)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QInternal::~QInternal()': the destructor: Python removes its C++
     QInternal by it, and has no other use for it.
 
@@ -58,9 +58,6 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QInternal back gives a copy the ritual made for
     Python, in a new cute QInternal.
-  - Each name of Qt's QInternal that has no cute function yet,
-    'activateCallbacks', 'registerCallback', 'unregisterCallback', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QInternal, each a class in here as in C++,
@@ -134,6 +131,88 @@ class QInternal(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(Callback, int)
+  @overload(Callback, NoneType)
+  def registerCallback(cb: Callback, callback: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QInternal::registerCallback(Callback a0,
+    qInternalCallback a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinternal.html#registerCallback
+
+    Parameters
+    ----------
+
+    cb : Callback
+      Passed on as its number.
+
+    callback : Optional[int]
+      The address of a 'bool (*)(void **)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  bool QInternal::registerCallback(Callback a0, qInternalCallback a1)
+    return Rituals.call(
+        'ritual_ZN9QInternal16registerCallbackENS_8CallbackEPFbPPvE',
+        cb.value, callback,
+    )
+
+  @staticmethod
+  @overload(Callback, int)
+  @overload(Callback, NoneType)
+  def unregisterCallback(cb: Callback, callback: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QInternal::unregisterCallback(Callback a0,
+    qInternalCallback a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinternal.html#unregisterCallback
+
+    Parameters
+    ----------
+
+    cb : Callback
+      Passed on as its number.
+
+    callback : Optional[int]
+      The address of a 'bool (*)(void **)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  bool QInternal::unregisterCallback(Callback a0, qInternalCallback a1)
+    return Rituals.call(
+        'ritual_ZN9QInternal18unregisterCallbackENS_8CallbackEPFbPPvE',
+        cb.value, callback,
+    )
+
+  @staticmethod
+  @overload(Callback, object)
+  def activateCallbacks(cb: Callback, parameters: object) -> bool:
+    """
+    Calls Qt's 'bool QInternal::activateCallbacks(Callback a0, void **a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinternal.html#activateCallbacks
+
+    Parameters
+    ----------
+
+    cb : Callback
+      Passed on as its number.
+
+    parameters : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QInternal::activateCallbacks(Callback a0, void **a1)
+    parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN9QInternal17activateCallbacksENS_8CallbackEPPv',
+        cb.value, parameters[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,36 +317,3 @@ class QInternal(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def activateCallbacks(*__, **_) -> Never:
-    """
-    Qt's 'bool QInternal::activateCallbacks(Callback a0, void **a1)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QInternal.activateCallbacks' has no cute function yet. Qt's 'bool "
-        "QInternal::activateCallbacks(Callback a0, void **a1)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def registerCallback(*__, **_) -> Never:
-    """
-    Qt's 'bool QInternal::registerCallback(Callback a0, qInternalCallback
-    a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QInternal.registerCallback' has no cute function yet. Qt's 'bool "
-        "QInternal::registerCallback(Callback a0, qInternalCallback a1)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def unregisterCallback(*__, **_) -> Never:
-    """
-    Qt's 'bool QInternal::unregisterCallback(Callback a0, qInternalCallback
-    a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QInternal.unregisterCallback' has no cute function yet. Qt's "
-        "'bool QInternal::unregisterCallback(Callback a0, qInternalCallback "
-        "a1)': takes a type Python has no way to hand over yet.")

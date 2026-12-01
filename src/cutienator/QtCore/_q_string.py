@@ -18,7 +18,7 @@ from ..occult import Rituals
 from . import Qt, QArrayData, QChar, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QLatin1String, QRegularExpression
   from . import QRegularExpressionMatch
@@ -50,19 +50,20 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 124 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  so far, 128 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
   'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
   'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
   'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
-  'front', 'back', 'arg_impl', 'indexOf', 'lastIndexOf', 'contains',
-  'section', 'left', 'right', 'mid', 'first', 'last', 'sliced', 'chopped',
-  'startsWith', 'endsWith', 'isUpper', 'isLower', 'leftJustified',
+  'front', 'back', 'arg_impl', 'vasprintf', 'indexOf', 'lastIndexOf',
+  'contains', 'section', 'left', 'right', 'mid', 'first', 'last', 'sliced',
+  'chopped', 'startsWith', 'endsWith', 'isUpper', 'isLower', 'leftJustified',
   'rightJustified', 'toLower', 'toUpper', 'toCaseFolded', 'trimmed',
   'simplified', 'toHtmlEscaped', 'insert', 'append', 'prepend', 'assign',
   '__iadd__', 'remove', 'removeAt', 'removeFirst', 'removeLast', 'replace',
-  'split', 'normalized', 'repeated', 'nullTerminated', 'nullTerminate',
-  'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'fromLatin1', 'fromUtf8',
-  'fromLocal8Bit', 'fromUtf16', 'fromUcs4', 'fromRawData', 'setRawData',
+  'split', 'normalized', 'repeated', 'utf16', 'nullTerminated',
+  'nullTerminate', 'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4',
+  'fromLatin1', 'fromUtf8', 'fromLocal8Bit', 'fromUtf16', 'fromUcs4',
+  'fromRawData', 'toWCharArray', 'fromWCharArray', 'setRawData',
   'setUnicode', 'setUtf16', 'compare', 'localeAwareCompare', 'toShort',
   'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
   'toULongLong', 'toFloat', 'toDouble', 'setNum', 'number', 'begin',
@@ -107,10 +108,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     QChar fillChar) const': takes in Python what 'QString
     QString::arg_impl(qlonglong a, int fieldwidth, int base, QChar fillChar)
     const' takes.
-  - Qt's 'QString QString::arg_impl(double a, int fieldWidth, char format,
-    int precision, QChar fillChar) const': takes a single letter as C has it.
-  - Qt's 'QString QString::vasprintf(const char *format, __va_list_tag *ap)':
-    names '__va_list_tag', which has no cute class yet.
   - Qt's 'qsizetype QString::indexOf(QStringView s, qsizetype from,
     Qt::CaseSensitivity cs) const': takes in Python what 'qsizetype
     QString::indexOf(const QString &s, qsizetype from, Qt::CaseSensitivity
@@ -151,18 +148,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     'QString &QString::operator+=(const QString &s)' takes.
   - Qt's 'QString &QString::operator+=(QUtf8StringView s)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'const ushort *QString::utf16() const': gives 'unsigned short',
-    which has no cute class yet.
   - Qt's 'QString QString::fromUtf16(const ushort *str, qsizetype size)':
     takes in Python what 'QString QString::fromUtf16(const char16_t *a0,
     qsizetype size)' takes.
   - Qt's 'QString QString::fromUcs4(const uint *str, qsizetype size)': takes
     in Python what 'QString QString::fromUcs4(const char32_t *a0, qsizetype
     size)' takes.
-  - Qt's 'qsizetype QString::toWCharArray(wchar_t *array) const': names
-    'wchar_t', which has no cute class yet.
-  - Qt's 'QString QString::fromWCharArray(const wchar_t *string, qsizetype
-    size)': names 'wchar_t', which has no cute class yet.
   - Qt's 'int QString::compare(QStringView s, Qt::CaseSensitivity cs) const':
     takes in Python what 'int QString::compare(const QString &s,
     Qt::CaseSensitivity cs) const' takes.
@@ -194,10 +185,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     what 'QString &QString::setNum(short a0, int base)' takes.
   - Qt's 'QString &QString::setNum(qulonglong a0, int base)': takes in Python
     what 'QString &QString::setNum(short a0, int base)' takes.
-  - Qt's 'QString &QString::setNum(float a0, char format, int precision)':
-    takes a single letter as C has it.
   - Qt's 'QString &QString::setNum(double a0, char format, int precision)':
-    takes a single letter as C has it.
+    takes in Python what 'QString &QString::setNum(float a0, char format, int
+    precision)' takes.
   - Qt's 'QString QString::number(uint a0, int base)': takes in Python what
     'QString QString::number(int a0, int base)' takes.
   - Qt's 'QString QString::number(long a0, int base)': takes in Python what
@@ -208,8 +198,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     what 'QString QString::number(int a0, int base)' takes.
   - Qt's 'QString QString::number(qulonglong a0, int base)': takes in Python
     what 'QString QString::number(int a0, int base)' takes.
-  - Qt's 'QString QString::number(double a0, char format, int precision)':
-    takes a single letter as C has it.
   - Qt's 'bool operator==(const QString &lhs, const QString &rhs)': an
     operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QString &lhs, const QString &rhs)': an
@@ -400,18 +388,24 @@ class QString(CuteMixin, metaclass=MetaCute):
     'iterator QString::begin()' takes.
   - Qt's 'const_iterator QString::end() const': takes in Python what
     'iterator QString::end()' takes.
-  - Qt's 'reverse_iterator QString::rbegin()': gives a type Python has no way
-    to take yet.
-  - Qt's 'reverse_iterator QString::rend()': gives a type Python has no way
-    to take yet.
-  - Qt's 'const_reverse_iterator QString::rbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QString::rend() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'const_reverse_iterator QString::crbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QString::crend() const': gives a type Python
-    has no way to take yet.
+  - Qt's 'reverse_iterator QString::rbegin()': gives an iterator of C++,
+    'QString::reverse_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'reverse_iterator QString::rend()': gives an iterator of C++,
+    'QString::reverse_iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QString::rbegin() const': gives an iterator
+    of C++, 'QString::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QString::rend() const': gives an iterator of
+    C++, 'QString::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QString::crbegin() const': gives an iterator
+    of C++, 'QString::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
+    of C++, 'QString::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'QString QString::fromStdString(const std::string &s)': names
     'std::string', which has no cute class yet.
   - Qt's 'std::string QString::toStdString() const': gives a type Python has
@@ -472,10 +466,9 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QString that has no cute function yet, 'arg',
     'asprintf', 'assign_helper_char8', 'crbegin', 'crend', 'data_ptr',
     'fromStdString', 'fromStdU16String', 'fromStdU32String',
-    'fromStdWString', 'fromWCharArray', 'rbegin', 'removeIf',
-    'removeIf_helper', 'rend', 'toStdString', 'toStdU16String',
-    'toStdU32String', 'toStdWString', 'toWCharArray', 'tokenize', 'utf16',
-    'vasprintf', holds a function that raises 'NotImplementedError', and its
+    'fromStdWString', 'rbegin', 'removeIf', 'removeIf_helper', 'rend',
+    'toStdString', 'toStdU16String', 'toStdU32String', 'toStdWString',
+    'tokenize', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
 
@@ -520,6 +513,40 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QString::maxSize()
     return Rituals.call('ritual_ZN7QString7maxSizeEv')
+
+  @staticmethod
+  @overload(str, int)
+  @overload(str, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def vasprintf(format: Optional[str], ap: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QString::vasprintf(const char *format, __va_list_tag
+    *ap)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#vasprintf
+
+    Parameters
+    ----------
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    ap : Optional[int]
+      The address of a '__va_list_tag', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::vasprintf(const char *format, __va_list_tag *ap)
+    return Rituals.call(
+        'ritual_ZN7QString9vasprintfEPKcP13__va_list_tag',
+        CuteMixin._bytesOf(format), ap,
+    )
 
   @staticmethod
   @overload(QByteArrayView)
@@ -679,9 +706,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list)
-  @overload(list, int)
-  def fromUtf16(unicode: list, size: int = -1) -> str:
+  @overload(object)
+  @overload(object, int)
+  def fromUtf16(unicode: object, size: int = -1) -> str:
     """
     Calls Qt's 'QString QString::fromUtf16(const char16_t *a0, qsizetype
     size)'.
@@ -691,9 +718,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    unicode : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    unicode : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     size : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -705,15 +735,15 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromUtf16(const char16_t *a0, qsizetype size)
-    unicode = (ctypes.c_ushort * len(unicode))(*unicode)
+    unicode = CuteMixin._memoryOf(unicode, ctypes.c_ushort, False)
     return Rituals.call(
-        'ritual_ZN7QString9fromUtf16EPKDsx', ctypes.addressof(unicode), size,
+        'ritual_ZN7QString9fromUtf16EPKDsx', unicode[0], size,
     )
 
   @staticmethod
-  @overload(list)
-  @overload(list, int)
-  def fromUcs4(unicode: list, size: int = -1) -> str:
+  @overload(object)
+  @overload(object, int)
+  def fromUcs4(unicode: object, size: int = -1) -> str:
     """
     Calls Qt's 'QString QString::fromUcs4(const char32_t *a0, qsizetype
     size)'.
@@ -723,9 +753,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    unicode : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    unicode : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     size : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -737,42 +770,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromUcs4(const char32_t *a0, qsizetype size)
-    unicode = (ctypes.c_uint * len(unicode))(*unicode)
-    return Rituals.call(
-        'ritual_ZN7QString8fromUcs4EPKDix', ctypes.addressof(unicode), size,
-    )
-
-  @staticmethod
-  @overload(list, int)
-  def fromRawData(unicode: list, size: int) -> str:
-    """
-    Calls Qt's 'QString QString::fromRawData(const char16_t *unicode,
-    qsizetype size)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromRawData
-
-    Parameters
-    ----------
-
-    unicode : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    size : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QString::fromRawData(const char16_t *unicode, qsizetype size)
-    unicode = (ctypes.c_ushort * len(unicode))(*unicode)
-    return Rituals.call(
-        'ritual_ZN7QString11fromRawDataEPKDsx',
-        ctypes.addressof(unicode), size,
-    )
+    unicode = CuteMixin._memoryOf(unicode, ctypes.c_uint, False)
+    return Rituals.call('ritual_ZN7QString8fromUcs4EPKDix', unicode[0], size)
 
   @staticmethod
   @overload(QChar, int)
@@ -807,6 +806,73 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(object, int)
+  def fromRawData(unicode: object, size: int) -> str:
+    """
+    Calls Qt's 'QString QString::fromRawData(const char16_t *unicode,
+    qsizetype size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromRawData
+
+    Parameters
+    ----------
+
+    unicode : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::fromRawData(const char16_t *unicode, qsizetype size)
+    unicode = CuteMixin._memoryOf(unicode, ctypes.c_ushort, False)
+    return Rituals.call(
+        'ritual_ZN7QString11fromRawDataEPKDsx', unicode[0], size,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, int)
+  @overload(NoneType, int)
+  def fromWCharArray(string: Optional[int], size: int = -1) -> str:
+    """
+    Calls Qt's 'QString QString::fromWCharArray(const wchar_t *string,
+    qsizetype size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromWCharArray
+
+    Parameters
+    ----------
+
+    string : Optional[int]
+      The address of a 'wchar_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    size : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::fromWCharArray(const wchar_t *string, qsizetype size)
+    return Rituals.call(
+        'ritual_ZN7QString14fromWCharArrayEPKwx', string, size,
+    )
+
+  @staticmethod
   @overload(int)
   @overload(int, int)
   def number(n: int, base: int = 10) -> str:
@@ -832,6 +898,41 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::number(int a0, int base)
     return Rituals.call('ritual_ZN7QString6numberEii', n, base)
+
+  @staticmethod
+  @overload(float, str)
+  @overload(float, str, int)
+  def number(n: float, format: str, precision: int = 6) -> str:
+    """
+    Calls Qt's 'QString QString::number(double a0, char format, int
+    precision)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#number
+
+    Parameters
+    ----------
+
+    n : float
+      Passed on as it is.
+
+    format : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    precision : int
+      Passed on as it is. May be left out, as in Qt: it is then 6.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::number(double a0, char format, int precision)
+    return Rituals.call(
+        'ritual_ZN7QString6numberEdci',
+        n, format.encode('latin-1'), precision,
+    )
 
   @staticmethod
   @overload(QChar, int, QChar, int)
@@ -1244,8 +1345,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
-  @overload(list, int)
-  def toUcs4_helper(uc: list, length: int) -> Tuple[int, int]:
+  @overload(object, int)
+  def toUcs4_helper(uc: object, length: int) -> Tuple[int, int]:
     """
     Calls Qt's 'qsizetype QString::toUcs4_helper(const char16_t *uc,
     qsizetype length, char32_t *out)'.
@@ -1255,9 +1356,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    uc : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    uc : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     length : int
       Passed on as it is.
@@ -1270,11 +1374,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QString::toUcs4_helper(const char16_t *uc, qsizetype length,
     #      char32_t *out)
-    uc = (ctypes.c_ushort * len(uc))(*uc)
+    uc = CuteMixin._memoryOf(uc, ctypes.c_ushort, False)
     out = ctypes.c_uint()
     given = Rituals.call(
         'ritual_ZN7QString13toUcs4_helperEPKDsxPDi',
-        ctypes.addressof(uc), length, ctypes.addressof(out),
+        uc[0], length, ctypes.addressof(out),
     )
     return given, out.value
 
@@ -1619,6 +1723,54 @@ class QString(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK7QString8arg_implExii5QChar',
         a, fieldwidth, base, self._valueOf(fillChar),
+    )
+
+  @overload(float, int, str, int, QChar)
+  def arg_impl(
+      self,
+      a: float,
+      fieldWidth: int,
+      format: str,
+      precision: int,
+      fillChar: QChar,
+  ) -> str:
+    """
+    Calls Qt's 'QString QString::arg_impl(double a, int fieldWidth, char
+    format, int precision, QChar fillChar) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#arg_impl
+
+    Parameters
+    ----------
+
+    a : float
+      Passed on as it is.
+
+    fieldWidth : int
+      Passed on as it is.
+
+    format : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    precision : int
+      Passed on as it is.
+
+    fillChar : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::arg_impl(double a, int fieldWidth, char format, int
+    #      precision, QChar fillChar) const
+    return self.uglySide.call(
+        'ritual_ZNK7QString8arg_implEdici5QChar',
+        a, fieldWidth, format.encode('latin-1'), precision,
+        self._valueOf(fillChar),
     )
 
   @overload(str, int, QChar)
@@ -3025,6 +3177,22 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  QString QString::repeated(qsizetype times) const
     return self.uglySide.call('ritual_ZNK7QString8repeatedEx', times)
 
+  def utf16(self) -> Optional[int]:
+    """
+    Calls Qt's 'const ushort *QString::utf16() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#utf16
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const ushort *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const ushort *QString::utf16() const
+    return self.uglySide.call('ritual_ZNK7QString5utf16Ev')
+
   def nullTerminated(self) -> str:
     """
     Calls Qt's 'QString QString::nullTerminated() const'.
@@ -3106,6 +3274,24 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  QList<uint> QString::toUcs4() const
     address = self.uglySide.call('ritual_ZNK7QString6toUcs4Ev')
     return QList['quint32']._cuteOwning(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def toWCharArray(self, array: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QString::toWCharArray(wchar_t *array) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toWCharArray
+
+    Parameters
+    ----------
+
+    array : Optional[int]
+      The address of a 'wchar_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  qsizetype QString::toWCharArray(wchar_t *array) const
+    return self.uglySide.call('ritual_ZNK7QString12toWCharArrayEPw', array)
 
   @overload(str)
   @overload(str, Qt.CaseSensitivity)
@@ -3768,8 +3954,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
     return Rituals.takeText(address)
 
-  @overload(list, int)
-  def setUtf16(self, utf16: list, size: int) -> str:
+  @overload(object, int)
+  def setUtf16(self, utf16: object, size: int) -> str:
     """
     Calls Qt's 'QString &QString::setUtf16(const char16_t *utf16, qsizetype
     size)'.
@@ -3779,9 +3965,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    utf16 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    utf16 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     size : int
       Passed on as it is.
@@ -3793,9 +3982,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::setUtf16(const char16_t *utf16, qsizetype size)
-    utf16 = (ctypes.c_ushort * len(utf16))(*utf16)
+    utf16 = self._memoryOf(utf16, ctypes.c_ushort, False)
     address = self.uglySide.call(
-        'ritual_ZN7QString8setUtf16EPKDsx', ctypes.addressof(utf16), size,
+        'ritual_ZN7QString8setUtf16EPKDsx', utf16[0], size,
     )
     return Rituals.takeText(address)
 
@@ -3826,6 +4015,41 @@ class QString(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN7QString6setNumEsi', n, base)
     return Rituals.takeText(address)
 
+  @overload(float, str)
+  @overload(float, str, int)
+  def setNum(self, n: float, format: str, precision: int = 6) -> str:
+    """
+    Calls Qt's 'QString &QString::setNum(float a0, char format, int
+    precision)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#setNum
+
+    Parameters
+    ----------
+
+    n : float
+      Passed on as it is.
+
+    format : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    precision : int
+      Passed on as it is. May be left out, as in Qt: it is then 6.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::setNum(float a0, char format, int precision)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6setNumEfci',
+        n, format.encode('latin-1'), precision,
+    )
+    return Rituals.takeText(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3833,6 +4057,15 @@ class QString(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __iter__(self) -> Iterator[QChar]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
 
   @overload(int)
   def __getitem__(self, i: int) -> QChar:
@@ -5850,8 +6083,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  void QString::reallocGrowData(qsizetype n)
     self.uglySide.call('ritual_ZN7QString15reallocGrowDataEx', n)
 
-  @overload(list, int)
-  def assign_helper(self, data: list, len: int) -> str:
+  @overload(object, int)
+  def assign_helper(self, data: object, len: int) -> str:
     """
     Calls Qt's 'QString &QString::assign_helper(const char32_t *data,
     qsizetype len)'.
@@ -5861,9 +6094,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     len : int
       Passed on as it is.
@@ -5875,10 +6111,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::assign_helper(const char32_t *data, qsizetype len)
-    data = (ctypes.c_uint * len(data))(*data)
+    data = self._memoryOf(data, ctypes.c_uint, False)
     address = self.uglySide.call(
-        'ritual_ZN7QString13assign_helperEPKDix',
-        ctypes.addressof(data), len,
+        'ritual_ZN7QString13assign_helperEPKDix', data[0], len,
     )
     return Rituals.takeText(address)
 
@@ -5935,24 +6170,30 @@ class QString(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QString::crbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QString::crbegin() const': gives an iterator
+    of C++, 'QString::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QString.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QString::crbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QString::crbegin() const': gives an "
+        "iterator of C++, 'QString::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QString::crend() const': gives a type Python
-    has no way to take yet.
+    Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
+    of C++, 'QString::const_reverse_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QString.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QString::crend() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QString::crend() const': gives an iterator "
+        "of C++, 'QString::const_reverse_iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -6014,29 +6255,25 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'std::wstring', which has no cute class yet.")
 
   @staticmethod
-  def fromWCharArray(*__, **_) -> Never:
-    """
-    Qt's 'QString QString::fromWCharArray(const wchar_t *string, qsizetype
-    size)': names 'wchar_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.fromWCharArray' has no cute function yet. Qt's 'QString "
-        "QString::fromWCharArray(const wchar_t *string, qsizetype size)': "
-        "names 'wchar_t', which has no cute class yet.")
-
-  @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    - Qt's 'reverse_iterator QString::rbegin()': gives a type Python has no
-      way to take yet.
-    - Qt's 'const_reverse_iterator QString::rbegin() const': gives a type
-      Python has no way to take yet.
+    - Qt's 'reverse_iterator QString::rbegin()': gives an iterator of C++,
+      'QString::reverse_iterator', which has no cute class: '__iter__' goes
+      through the elements where the class has 'at' and 'size'.
+    - Qt's 'const_reverse_iterator QString::rbegin() const': gives an
+      iterator of C++, 'QString::const_reverse_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     """
     raise NotImplementedError(
         "'QString.rbegin' has no cute function yet. Qt's 'reverse_iterator "
-        "QString::rbegin()': gives a type Python has no way to take yet. "
-        "Qt's 'const_reverse_iterator QString::rbegin() const': gives a "
-        "type Python has no way to take yet.")
+        "QString::rbegin()': gives an iterator of C++, "
+        "'QString::reverse_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'. "
+        "Qt's 'const_reverse_iterator QString::rbegin() const': gives an "
+        "iterator of C++, 'QString::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def removeIf(*__, **_) -> Never:
@@ -6061,16 +6298,23 @@ class QString(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    - Qt's 'reverse_iterator QString::rend()': gives a type Python has no way
-      to take yet.
-    - Qt's 'const_reverse_iterator QString::rend() const': gives a type
-      Python has no way to take yet.
+    - Qt's 'reverse_iterator QString::rend()': gives an iterator of C++,
+      'QString::reverse_iterator', which has no cute class: '__iter__' goes
+      through the elements where the class has 'at' and 'size'.
+    - Qt's 'const_reverse_iterator QString::rend() const': gives an iterator
+      of C++, 'QString::const_reverse_iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
     """
     raise NotImplementedError(
         "'QString.rend' has no cute function yet. Qt's 'reverse_iterator "
-        "QString::rend()': gives a type Python has no way to take yet. Qt's "
-        "'const_reverse_iterator QString::rend() const': gives a type "
-        "Python has no way to take yet.")
+        "QString::rend()': gives an iterator of C++, "
+        "'QString::reverse_iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'. "
+        "Qt's 'const_reverse_iterator QString::rend() const': gives an "
+        "iterator of C++, 'QString::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def toStdString(*__, **_) -> Never:
@@ -6117,17 +6361,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "has no way to take yet.")
 
   @staticmethod
-  def toWCharArray(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QString::toWCharArray(wchar_t *array) const': names
-    'wchar_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.toWCharArray' has no cute function yet. Qt's 'qsizetype "
-        "QString::toWCharArray(wchar_t *array) const': names 'wchar_t', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def tokenize(*__, **_) -> Never:
     """
     Qt's 'QString::tokenize': a template: a pattern and no single function.
@@ -6135,25 +6368,3 @@ class QString(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QString.tokenize' has no cute function yet. Qt's "
         "'QString::tokenize': a template: a pattern and no single function.")
-
-  @staticmethod
-  def utf16(*__, **_) -> Never:
-    """
-    Qt's 'const ushort *QString::utf16() const': gives 'unsigned short',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.utf16' has no cute function yet. Qt's 'const ushort "
-        "*QString::utf16() const': gives 'unsigned short', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def vasprintf(*__, **_) -> Never:
-    """
-    Qt's 'QString QString::vasprintf(const char *format, __va_list_tag *ap)':
-    names '__va_list_tag', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.vasprintf' has no cute function yet. Qt's 'QString "
-        "QString::vasprintf(const char *format, __va_list_tag *ap)': names "
-        "'__va_list_tag', which has no cute class yet.")

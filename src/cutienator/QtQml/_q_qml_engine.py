@@ -55,10 +55,10 @@ class QQmlEngine(QJSEngine):
   -----------
 
   Every function of Qt's QQmlEngine that has a ritual and that Python can
-  call so far, 46 names in all: 'metaObject', 'tr', 'rootContext',
+  call so far, 47 names in all: 'metaObject', 'tr', 'rootContext',
   'clearComponentCache', 'trimComponentCache', 'clearSingletons',
   'importPathList', 'setImportPathList', 'addImportPath', 'pluginPathList',
-  'setPluginPathList', 'addPluginPath', 'addNamedBundle',
+  'setPluginPathList', 'addPluginPath', 'addNamedBundle', 'importPlugin',
   'setNetworkAccessManagerFactory', 'networkAccessManagerFactory',
   'networkAccessManager', 'setUrlInterceptor', 'urlInterceptor',
   'addUrlInterceptor', 'removeUrlInterceptor', 'urlInterceptors',
@@ -82,9 +82,6 @@ class QQmlEngine(QJSEngine):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlEngine::~QQmlEngine()': the destructor: Python never removes a
     C++ QQmlEngine.
-  - Qt's 'bool QQmlEngine::importPlugin(const QString &filePath, const
-    QString &uri, QList<QQmlError> *errors)': names 'QList<QQmlError>', which
-    has no cute class yet.
   - Qt's 'const QQmlEnginePrivate *QQmlEngine::d_func() const': takes in
     Python what 'QQmlEnginePrivate *QQmlEngine::d_func()' takes.
 
@@ -107,8 +104,8 @@ class QQmlEngine(QJSEngine):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QQmlEngine that has no cute function yet,
-    'importPlugin', 'singletonInstance', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'singletonInstance', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +227,9 @@ class QQmlEngine(QJSEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlEngine'
+  #  The signals Qt declares in QQmlEngine, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('offlineStoragePathChanged', 'quit', 'exit', 'warnings')
 
   #  A C++ QQmlEngine Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -947,6 +947,41 @@ class QQmlEngine(QJSEngine):
         'ritual_ZN10QQmlEngine14addNamedBundleERK7QStringS2_', a0, a1,
     )
 
+  @overload(str, str, int)
+  @overload(str, str, NoneType)
+  def importPlugin(
+      self,
+      filePath: str,
+      uri: str,
+      errors: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlEngine::importPlugin(const QString &filePath, const
+    QString &uri, QList<QQmlError> *errors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlengine.html#importPlugin
+
+    Parameters
+    ----------
+
+    filePath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    errors : Optional[int]
+      The address of a 'QList<QQmlError>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QQmlEngine::importPlugin(const QString &filePath, const QString
+    #      &uri, QList<QQmlError> *errors)
+    return self.uglySide.call(
+        'ritual_ZN10QQmlEngine12importPluginERK7QStringS2_P5QListI9QQmlErro'
+        'rE',
+        filePath, uri, errors,
+    )
+
   @overload(QQmlAbstractUrlInterceptor)
   @overload(NoneType)
   def addUrlInterceptor(
@@ -1199,19 +1234,6 @@ class QQmlEngine(QJSEngine):
     address = self.uglySide.call('ritual_ZN10QQmlEngine6d_funcEv')
     from . import QQmlEnginePrivate
     return QQmlEnginePrivate._cuteAt(address)
-
-  @staticmethod
-  def importPlugin(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlEngine::importPlugin(const QString &filePath, const
-    QString &uri, QList<QQmlError> *errors)': names 'QList<QQmlError>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEngine.importPlugin' has no cute function yet. Qt's 'bool "
-        "QQmlEngine::importPlugin(const QString &filePath, const QString "
-        "&uri, QList<QQmlError> *errors)': names 'QList<QQmlError>', which "
-        "has no cute class yet.")
 
   @staticmethod
   def singletonInstance(*__, **_) -> Never:

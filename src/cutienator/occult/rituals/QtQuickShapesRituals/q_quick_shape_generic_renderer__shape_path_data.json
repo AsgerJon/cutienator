@@ -1,0 +1,124 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Shapes/6.12.0/QtQuickShapes/private/qquickshapegenericrenderer_p.h",
+    ", Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataC1Ev": ["address"],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData11strokeWidth": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData11strokeWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData18triangulationScale": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData18triangulationScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData3pen": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData3pen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData11strokeColor": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData11strokeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData9fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData8fillRule": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData8fillRule": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData4path": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData12fillGradient": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData12fillGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData14strokeGradient": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData14strokeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData23fillTextureProviderItem": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData23fillTextureProviderItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData13fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData13fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData12fillVertices": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData12fillVertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData11fillIndices": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData11fillIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData9indexType": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData9indexType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData14strokeVertices": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData14strokeVertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData9syncDirty": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData9syncDirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData14effectiveDirty": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData14effectiveDirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData11pendingFill": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData11pendingFill": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer13ShapePathData13pendingStroke": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer13ShapePathData13pendingStroke": [
+      "nothing", "address", "address"
+    ]
+  }
+}

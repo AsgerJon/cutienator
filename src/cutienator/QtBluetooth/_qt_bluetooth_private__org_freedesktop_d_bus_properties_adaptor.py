@@ -102,6 +102,10 @@ class OrgFreedesktopDBusPropertiesAdaptor(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor'
+  #  The signals Qt declares in
+  #  QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('PropertiesChanged',)
 
   #  A C++ QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor Python
   #  makes is of a C++ class of ours, in which Python can take functions

@@ -14,24 +14,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QJsonArray, QJsonObject, QJsonValue, QMetaMethod
-  from ..QtCore import QMetaObject, QTimerEvent, QVariant
+  from ..QtCore import QByteArray, QJsonArray, QJsonObject, QJsonValue
+  from ..QtCore import QMetaMethod, QMetaObject, QTimerEvent, QVariant
   from . import QWebChannel, QWebChannelAbstractTransport
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QJsonArray = WAIT['QJsonArray']
   QJsonObject = WAIT['QJsonObject']
   QJsonValue = WAIT['QJsonValue']
@@ -58,18 +60,20 @@ class QMetaObjectPublisher(QObject):
   -----------
 
   Every function of Qt's QMetaObjectPublisher that has a ritual and that
-  Python can call so far, 39 names in all: 'metaObject', 'tr',
+  Python can call so far, 43 names in all: 'metaObject', 'tr',
   'registerObject', 'broadcastMessage', 'enqueueBroadcastMessage',
   'enqueueMessage', 'sendEnqueuedPropertyUpdates', 'classInfoForObject',
   'setClientIsIdle', 'isClientIdle', 'initializeClient',
-  'sendPendingPropertyUpdates', 'setProperty', 'signalEmitted',
+  'initializePropertyUpdates', 'sendPendingPropertyUpdates',
+  'invokeMethod_helper', 'invokeMethod', 'setProperty', 'signalEmitted',
   'propertyValueChanged', 'startPropertyUpdateTimer', 'objectDestroyed',
   'unwrapObject', 'unwrapMap', 'unwrapList', 'unwrapVariant', 'toVariant',
   'conversionScore', 'methodOverloadBadness', 'transportRemoved',
   'wrapResult', 'wrapList', 'wrapMap', 'deleteWrappedObject',
   'propertyUpdateInterval', 'setPropertyUpdateInterval', 'setBlockUpdates',
   'blockUpdates', 'blockUpdatesChanged', 'handleMessage', 'timerEvent',
-  'onBlockUpdatesChanged', '_qt_property_blockUpdatesStatus_offset',
+  'onBlockUpdatesChanged', 'signalHandlerFor',
+  '_qt_property_blockUpdatesStatus_offset',
   '_qt_property_propertyUpdateIntervalTime_offset'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   QMetaObjectPublisher that Python can read are attributes, 3 in all:
@@ -85,24 +89,6 @@ class QMetaObjectPublisher(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QMetaObjectPublisher::~QMetaObjectPublisher()': the destructor:
     Python never removes a C++ QMetaObjectPublisher.
-  - Qt's 'void QMetaObjectPublisher::initializePropertyUpdates(QObject *const
-    object, const QJsonObject &objectInfo)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QVariant QMetaObjectPublisher::invokeMethod_helper(QObject *const
-    object, const QMetaMethod &method, const QJsonArray &args)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const object,
-    const QMetaMethod &method, const QJsonArray &args)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const object,
-    const int methodIndex, const QJsonArray &args)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const object,
-    const QByteArray &methodName, const QJsonArray &args)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'SignalHandler<QMetaObjectPublisher>
-    *QMetaObjectPublisher::signalHandlerFor(const QObject *object)': gives
-    'SignalHandler<QMetaObjectPublisher>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -123,11 +109,681 @@ class QMetaObjectPublisher(QObject):
   - Qt tells when it has removed the C++ QMetaObjectPublisher. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QMetaObjectPublisher that has no cute function yet,
-    'initializePropertyUpdates', 'invokeMethod', 'invokeMethod_helper',
-    'signalHandlerFor', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
+
+  #  The classes Qt writes inside QMetaObjectPublisher, each a class in here
+  #  as in C++.
+
+  class ObjectInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMetaObjectPublisher::ObjectInfo: a plain Python
+    object standing in front of one C++ QMetaObjectPublisher::ObjectInfo.
+
+    C++ hands a QMetaObjectPublisher::ObjectInfo around as a copy, so every
+    C++ QMetaObjectPublisher::ObjectInfo behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QMetaObjectPublisher::ObjectInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QMetaObjectPublisher::ObjectInfo that Python can read are attributes, 3
+    in all: 'object', 'transports', 'isBeingWrapped'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QMetaObjectPublisher::ObjectInfo::~ObjectInfo()': the destructor:
+      Python removes its C++ QMetaObjectPublisher::ObjectInfo by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QMetaObjectPublisher::ObjectInfo is created at the first use,
+      not by 'QMetaObjectPublisher::ObjectInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMetaObjectPublisher::ObjectInfo back gives a copy
+      the ritual made for Python, in a new cute
+      QMetaObjectPublisher::ObjectInfo.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QObject = WAIT['QObject']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMetaObjectPublisher::ObjectInfo'
+
+    #  What C++ makes a QMetaObjectPublisher::ObjectInfo of, unasked, where a
+    #  QMetaObjectPublisher::ObjectInfo is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QMetaObjectPublisher::ObjectInfo is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QObject',)
+
+    #  Qt's '~QMetaObjectPublisher::ObjectInfo()'. Naming it makes this a
+    #  value class: Python owns every C++ QMetaObjectPublisher::ObjectInfo
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QMetaObjectPublisher10ObjectInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QMetaObjectPublisher::ObjectInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    object = Field()
+    transports = Field()
+    isBeingWrapped = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.GET
+    def _getObject(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QMetaObjectPublisher::ObjectInfo::object'.
+      """
+      #  reads the data member QObject *
+      #      QMetaObjectPublisher::ObjectInfo::object
+      address = self.uglySide.call(
+          'ritual_get_20QMetaObjectPublisher10ObjectInfo6object',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @transports.GET
+    def _getTransports(self) -> QList[QWebChannelAbstractTransport]:
+      """
+      Reads Qt's data member 'QList<QWebChannelAbstractTransport *>
+      QMetaObjectPublisher::ObjectInfo::transports' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QMetaObjectPublisher::ObjectInfo. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QWebChannelAbstractTransport *>
+      #      QMetaObjectPublisher::ObjectInfo::transports
+      address = self.uglySide.call(
+          'ritual_get_20QMetaObjectPublisher10ObjectInfo10transports',
+      )
+      from . import QWebChannelAbstractTransport
+      return QList[QWebChannelAbstractTransport]._cuteInside(address, self)
+
+    @isBeingWrapped.GET
+    def _getIsBeingWrapped(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QMetaObjectPublisher::ObjectInfo::isBeingWrapped'.
+      """
+      #  reads the data member bool
+      #      QMetaObjectPublisher::ObjectInfo::isBeingWrapped
+      return self.uglySide.call(
+          'ritual_get_20QMetaObjectPublisher10ObjectInfo14isBeingWrapped',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.SET
+    def _setObject(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QMetaObjectPublisher::ObjectInfo::object'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('object', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QMetaObjectPublisher::ObjectInfo::object
+      self.uglySide.call(
+          'ritual_set_20QMetaObjectPublisher10ObjectInfo6object',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @transports.SET
+    def _setTransports(
+        self,
+        value: QList[QWebChannelAbstractTransport],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QWebChannelAbstractTransport *>
+      QMetaObjectPublisher::ObjectInfo::transports'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QWebChannelAbstractTransport
+      if isinstance(value, (list, tuple)):
+        value = QList[QWebChannelAbstractTransport](value)
+      if not isinstance(value, QList[QWebChannelAbstractTransport]):
+        raise TypeException(
+            'transports', value, QList[QWebChannelAbstractTransport])
+      #  writes the data member QList<QWebChannelAbstractTransport *>
+      #      QMetaObjectPublisher::ObjectInfo::transports
+      self.uglySide.call(
+          'ritual_set_20QMetaObjectPublisher10ObjectInfo10transports',
+          self._valueOf(value),
+      )
+
+    @isBeingWrapped.SET
+    def _setIsBeingWrapped(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QMetaObjectPublisher::ObjectInfo::isBeingWrapped'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isBeingWrapped', value, bool)
+      #  writes the data member bool
+      #      QMetaObjectPublisher::ObjectInfo::isBeingWrapped
+      self.uglySide.call(
+          'ritual_set_20QMetaObjectPublisher10ObjectInfo14isBeingWrapped',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ObjectInfo:
+      """
+      Gives a new QMetaObjectPublisher::ObjectInfo made by Qt's copy
+      constructor: a C++ QMetaObjectPublisher::ObjectInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QMetaObjectPublisher.ObjectInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> ObjectInfo:
+      """As '__copy__': C++ copies a QMetaObjectPublisher::ObjectInfo whole."""
+      return QMetaObjectPublisher.ObjectInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    @overload(QObject)
+    @overload(NoneType)
+    def __init__(self, o: Optional[QObject] = None) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObjectPublisher::ObjectInfo::ObjectInfo(QObject *o)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobjectpublisher-objectinfo.html#ObjectInfo
+
+      Parameters
+      ----------
+
+      o : Optional[QObject]
+        Passed on as the address of its C++ object. None is passed on as no
+        object. May be left out, as in Qt: it is then None.
+      """
+      #  QMetaObjectPublisher::ObjectInfo::ObjectInfo(QObject *o)
+      self._noteCreation(
+          QMetaObjectPublisher.ObjectInfo, lambda: Rituals.call(
+              'ritual_ZN20QMetaObjectPublisher10ObjectInfoC1EP7QObject',
+              self._addressOf(o, 'QObject'),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaObjectPublisher.ObjectInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObjectPublisher::ObjectInfo::ObjectInfo(const
+      QMetaObjectPublisher::ObjectInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobjectpublisher-objectinfo.html#ObjectInfo
+
+      Parameters
+      ----------
+
+      other : QMetaObjectPublisher.ObjectInfo
+        Passed on as a value: Qt reads the C++
+        QMetaObjectPublisher::ObjectInfo, which stays Python's own.
+      """
+      #  QMetaObjectPublisher::ObjectInfo::ObjectInfo(const
+      #      QMetaObjectPublisher::ObjectInfo &other)
+      self._noteCreation(
+          QMetaObjectPublisher.ObjectInfo, lambda: Rituals.call(
+              'ritual_ZN20QMetaObjectPublisher10ObjectInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class PropertyUpdate(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMetaObjectPublisher::PropertyUpdate: a plain
+    Python object standing in front of one C++
+    QMetaObjectPublisher::PropertyUpdate.
+
+    C++ hands a QMetaObjectPublisher::PropertyUpdate around as a copy, so
+    every C++ QMetaObjectPublisher::PropertyUpdate behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QMetaObjectPublisher::PropertyUpdate yet. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSet<int>
+      QMetaObjectPublisher::PropertyUpdate::propertyIndices(const
+      SignalToPropertyNameMap &map) const': names
+      'QMetaObjectPublisher::SignalToPropertyNameMap', which has no cute
+      class yet.
+    - Qt's 'QMetaObjectPublisher::PropertyUpdate::~PropertyUpdate()': the
+      destructor: Python removes its C++ QMetaObjectPublisher::PropertyUpdate
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QMetaObjectPublisher::PropertyUpdate is created at the first
+      use, not by 'QMetaObjectPublisher::PropertyUpdate(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMetaObjectPublisher::PropertyUpdate back gives a
+      copy the ritual made for Python, in a new cute
+      QMetaObjectPublisher::PropertyUpdate.
+    - Each name of Qt's QMetaObjectPublisher::PropertyUpdate that has no cute
+      function yet, 'propertyIndices', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMetaObjectPublisher::PropertyUpdate'
+
+    #  Qt's '~QMetaObjectPublisher::PropertyUpdate()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QMetaObjectPublisher::PropertyUpdate behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QMetaObjectPublisher14PropertyUpdateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PropertyUpdate:
+      """
+      Gives a new QMetaObjectPublisher::PropertyUpdate made by Qt's copy
+      constructor: a C++ QMetaObjectPublisher::PropertyUpdate of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QMetaObjectPublisher.PropertyUpdate(self)
+
+    def __deepcopy__(self, memo: dict) -> PropertyUpdate:
+      """As '__copy__': C++ copies a QMetaObjectPublisher::PropertyUpdate whole."""
+      return QMetaObjectPublisher.PropertyUpdate(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObjectPublisher::PropertyUpdate::PropertyUpdate()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobjectpublisher-propertyupdate.html
+      """
+      #  QMetaObjectPublisher::PropertyUpdate::PropertyUpdate()
+      self._noteCreation(
+          QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.call(
+              'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaObjectPublisher.PropertyUpdate) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObjectPublisher::PropertyUpdate::PropertyUpdate(const
+      QMetaObjectPublisher::PropertyUpdate &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobjectpublisher-propertyupdate.html
+
+      Parameters
+      ----------
+
+      other : QMetaObjectPublisher.PropertyUpdate
+        Passed on as a value: Qt reads the C++
+        QMetaObjectPublisher::PropertyUpdate, which stays Python's own.
+      """
+      #  QMetaObjectPublisher::PropertyUpdate::PropertyUpdate(const
+      #      QMetaObjectPublisher::PropertyUpdate &other)
+      self._noteCreation(
+          QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.call(
+              'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def propertyIndices(*__, **_) -> Never:
+      """
+      Qt's 'QSet<int>
+      QMetaObjectPublisher::PropertyUpdate::propertyIndices(const
+      SignalToPropertyNameMap &map) const': names
+      'QMetaObjectPublisher::SignalToPropertyNameMap', which has no cute
+      class yet.
+      """
+      raise NotImplementedError(
+          "'QMetaObjectPublisher.PropertyUpdate.propertyIndices' has no "
+          "cute function yet. Qt's 'QSet<int> "
+          "QMetaObjectPublisher::PropertyUpdate::propertyIndices(const "
+          "SignalToPropertyNameMap &map) const': names "
+          "'QMetaObjectPublisher::SignalToPropertyNameMap', which has no "
+          "cute class yet.")
+
+  class TransportState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMetaObjectPublisher::TransportState: a plain
+    Python object standing in front of one C++
+    QMetaObjectPublisher::TransportState.
+
+    C++ hands a QMetaObjectPublisher::TransportState around as a copy, so
+    every C++ QMetaObjectPublisher::TransportState behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QMetaObjectPublisher::TransportState yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QMetaObjectPublisher::TransportState that Python can read are attributes,
+    1 in all: 'clientIsIdle'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QMetaObjectPublisher::TransportState::~TransportState()': the
+      destructor: Python removes its C++ QMetaObjectPublisher::TransportState
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QMetaObjectPublisher::TransportState is created at the first
+      use, not by 'QMetaObjectPublisher::TransportState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMetaObjectPublisher::TransportState back gives a
+      copy the ritual made for Python, in a new cute
+      QMetaObjectPublisher::TransportState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMetaObjectPublisher::TransportState'
+
+    #  Qt's '~QMetaObjectPublisher::TransportState()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QMetaObjectPublisher::TransportState behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QMetaObjectPublisher14TransportStateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QMetaObjectPublisher::TransportState, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    clientIsIdle = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @clientIsIdle.GET
+    def _getClientIsIdle(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QMetaObjectPublisher::TransportState::clientIsIdle'.
+      """
+      #  reads the data member bool
+      #      QMetaObjectPublisher::TransportState::clientIsIdle
+      return self.uglySide.call(
+          'ritual_get_20QMetaObjectPublisher14TransportState12clientIsIdle',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @clientIsIdle.SET
+    def _setClientIsIdle(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QMetaObjectPublisher::TransportState::clientIsIdle'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('clientIsIdle', value, bool)
+      #  writes the data member bool
+      #      QMetaObjectPublisher::TransportState::clientIsIdle
+      self.uglySide.call(
+          'ritual_set_20QMetaObjectPublisher14TransportState12clientIsIdle',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TransportState:
+      """
+      Gives a new QMetaObjectPublisher::TransportState made by Qt's copy
+      constructor: a C++ QMetaObjectPublisher::TransportState of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QMetaObjectPublisher.TransportState(self)
+
+    def __deepcopy__(self, memo: dict) -> TransportState:
+      """As '__copy__': C++ copies a QMetaObjectPublisher::TransportState whole."""
+      return QMetaObjectPublisher.TransportState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObjectPublisher::TransportState::TransportState()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobjectpublisher-transportstate.html
+      """
+      #  QMetaObjectPublisher::TransportState::TransportState()
+      self._noteCreation(
+          QMetaObjectPublisher.TransportState, lambda: Rituals.call(
+              'ritual_ZN20QMetaObjectPublisher14TransportStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaObjectPublisher.TransportState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMetaObjectPublisher::TransportState::TransportState(const
+      QMetaObjectPublisher::TransportState &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobjectpublisher-transportstate.html
+
+      Parameters
+      ----------
+
+      other : QMetaObjectPublisher.TransportState
+        Passed on as a value: Qt reads the C++
+        QMetaObjectPublisher::TransportState, which stays Python's own.
+      """
+      #  QMetaObjectPublisher::TransportState::TransportState(const
+      #      QMetaObjectPublisher::TransportState &other)
+      self._noteCreation(
+          QMetaObjectPublisher.TransportState, lambda: Rituals.call(
+              'ritual_ZN20QMetaObjectPublisher14TransportStateC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +870,9 @@ class QMetaObjectPublisher(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMetaObjectPublisher'
+  #  The signals Qt declares in QMetaObjectPublisher, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('blockUpdatesChanged',)
 
   #  A C++ QMetaObjectPublisher Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -991,6 +1650,39 @@ class QMetaObjectPublisher(QObject):
     from ..QtCore import QJsonObject
     return QJsonObject._cuteOwning(address)
 
+  @overload(QObject, QJsonObject)
+  @overload(NoneType, QJsonObject)
+  def initializePropertyUpdates(
+      self,
+      object: Optional[QObject],
+      objectInfo: QJsonObject,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaObjectPublisher::initializePropertyUpdates(QObject
+    *const object, const QJsonObject &objectInfo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectpublisher.html
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    objectInfo : QJsonObject
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own.
+    """
+    #  void QMetaObjectPublisher::initializePropertyUpdates(QObject *const
+    #      object, const QJsonObject &objectInfo)
+    self.uglySide.call(
+        'ritual_ZN20QMetaObjectPublisher25initializePropertyUpdatesEP7QObje'
+        'ctRK11QJsonObject',
+        self._addressOf(object, 'QObject'), self._valueOf(objectInfo),
+    )
+
   def sendPendingPropertyUpdates(self) -> None:
     """
     Calls Qt's 'void QMetaObjectPublisher::sendPendingPropertyUpdates()'.
@@ -1002,6 +1694,192 @@ class QMetaObjectPublisher(QObject):
     self.uglySide.call(
         'ritual_ZN20QMetaObjectPublisher26sendPendingPropertyUpdatesEv',
     )
+
+  @overload(QObject, QMetaMethod, QJsonArray)
+  @overload(NoneType, QMetaMethod, QJsonArray)
+  def invokeMethod_helper(
+      self,
+      object: Optional[QObject],
+      method: QMetaMethod,
+      args: QJsonArray,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QMetaObjectPublisher::invokeMethod_helper(QObject
+    *const object, const QMetaMethod &method, const QJsonArray &args)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectpublisher.html#invokeMethod_helper
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    method : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+
+    args : QJsonArray
+      Passed on as a value: Qt reads the C++ QJsonArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QMetaObjectPublisher::invokeMethod_helper(QObject *const
+    #      object, const QMetaMethod &method, const QJsonArray &args)
+    address = self.uglySide.call(
+        'ritual_ZN20QMetaObjectPublisher19invokeMethod_helperEP7QObjectRK11'
+        'QMetaMethodRK10QJsonArray',
+        self._addressOf(object, 'QObject'), self._valueOf(method),
+        self._valueOf(args),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QObject, QMetaMethod, QJsonArray)
+  @overload(NoneType, QMetaMethod, QJsonArray)
+  def invokeMethod(
+      self,
+      object: Optional[QObject],
+      method: QMetaMethod,
+      args: QJsonArray,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const
+    object, const QMetaMethod &method, const QJsonArray &args)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectpublisher.html#invokeMethod
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    method : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+
+    args : QJsonArray
+      Passed on as a value: Qt reads the C++ QJsonArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QMetaObjectPublisher::invokeMethod(QObject *const object,
+    #      const QMetaMethod &method, const QJsonArray &args)
+    address = self.uglySide.call(
+        'ritual_ZN20QMetaObjectPublisher12invokeMethodEP7QObjectRK11QMetaMe'
+        'thodRK10QJsonArray',
+        self._addressOf(object, 'QObject'), self._valueOf(method),
+        self._valueOf(args),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QObject, int, QJsonArray)
+  @overload(NoneType, int, QJsonArray)
+  def invokeMethod(
+      self,
+      object: Optional[QObject],
+      methodIndex: int,
+      args: QJsonArray,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const
+    object, const int methodIndex, const QJsonArray &args)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectpublisher.html#invokeMethod
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    methodIndex : int
+      Passed on as it is.
+
+    args : QJsonArray
+      Passed on as a value: Qt reads the C++ QJsonArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QMetaObjectPublisher::invokeMethod(QObject *const object,
+    #      const int methodIndex, const QJsonArray &args)
+    address = self.uglySide.call(
+        'ritual_ZN20QMetaObjectPublisher12invokeMethodEP7QObjectiRK10QJsonA'
+        'rray',
+        self._addressOf(object, 'QObject'), methodIndex, self._valueOf(args),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QObject, QByteArray, QJsonArray)
+  @overload(NoneType, QByteArray, QJsonArray)
+  def invokeMethod(
+      self,
+      object: Optional[QObject],
+      methodName: QByteArray,
+      args: QJsonArray,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const
+    object, const QByteArray &methodName, const QJsonArray &args)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectpublisher.html#invokeMethod
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    methodName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    args : QJsonArray
+      Passed on as a value: Qt reads the C++ QJsonArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QMetaObjectPublisher::invokeMethod(QObject *const object,
+    #      const QByteArray &methodName, const QJsonArray &args)
+    address = self.uglySide.call(
+        'ritual_ZN20QMetaObjectPublisher12invokeMethodEP7QObjectRK10QByteAr'
+        'rayRK10QJsonArray',
+        self._addressOf(object, 'QObject'), self._valueOf(methodName),
+        self._valueOf(args),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(QObject, int, QList[QVariant])
   @overload(NoneType, int, QList[QVariant])
@@ -1419,69 +2297,33 @@ class QMetaObjectPublisher(QObject):
         'ritual_ZN20QMetaObjectPublisher21onBlockUpdatesChangedEv',
     )
 
-  @staticmethod
-  def initializePropertyUpdates(*__, **_) -> Never:
+  @overload(QObject)
+  @overload(NoneType)
+  def signalHandlerFor(self, object: Optional[QObject]) -> Optional[int]:
     """
-    Qt's 'void QMetaObjectPublisher::initializePropertyUpdates(QObject *const
-    object, const QJsonObject &objectInfo)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectPublisher.initializePropertyUpdates' has no cute "
-        "function yet. Qt's 'void "
-        "QMetaObjectPublisher::initializePropertyUpdates(QObject *const "
-        "object, const QJsonObject &objectInfo)': takes a type Python has "
-        "no way to hand over yet.")
+    Calls Qt's 'SignalHandler<QMetaObjectPublisher>
+    *QMetaObjectPublisher::signalHandlerFor(const QObject *object)'.
 
-  @staticmethod
-  def invokeMethod(*__, **_) -> Never:
-    """
-    - Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const
-      object, const QMetaMethod &method, const QJsonArray &args)': takes a
-      type Python has no way to hand over yet.
-    - Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const
-      object, const int methodIndex, const QJsonArray &args)': takes a type
-      Python has no way to hand over yet.
-    - Qt's 'QVariant QMetaObjectPublisher::invokeMethod(QObject *const
-      object, const QByteArray &methodName, const QJsonArray &args)': takes a
-      type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectPublisher.invokeMethod' has no cute function yet. Qt's "
-        "'QVariant QMetaObjectPublisher::invokeMethod(QObject *const "
-        "object, const QMetaMethod &method, const QJsonArray &args)': takes "
-        "a type Python has no way to hand over yet. Qt's 'QVariant "
-        "QMetaObjectPublisher::invokeMethod(QObject *const object, const "
-        "int methodIndex, const QJsonArray &args)': takes a type Python has "
-        "no way to hand over yet. Qt's 'QVariant "
-        "QMetaObjectPublisher::invokeMethod(QObject *const object, const "
-        "QByteArray &methodName, const QJsonArray &args)': takes a type "
-        "Python has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectpublisher.html#signalHandlerFor
 
-  @staticmethod
-  def invokeMethod_helper(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QMetaObjectPublisher::invokeMethod_helper(QObject *const
-    object, const QMetaMethod &method, const QJsonArray &args)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectPublisher.invokeMethod_helper' has no cute function "
-        "yet. Qt's 'QVariant "
-        "QMetaObjectPublisher::invokeMethod_helper(QObject *const object, "
-        "const QMetaMethod &method, const QJsonArray &args)': takes a type "
-        "Python has no way to hand over yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def signalHandlerFor(*__, **_) -> Never:
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'SignalHandler<QMetaObjectPublisher> *', as
+      a number; None when Qt gave back no address.
     """
-    Qt's 'SignalHandler<QMetaObjectPublisher>
-    *QMetaObjectPublisher::signalHandlerFor(const QObject *object)': gives
-    'SignalHandler<QMetaObjectPublisher>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectPublisher.signalHandlerFor' has no cute function yet. "
-        "Qt's 'SignalHandler<QMetaObjectPublisher> "
-        "*QMetaObjectPublisher::signalHandlerFor(const QObject *object)': "
-        "gives 'SignalHandler<QMetaObjectPublisher>', which has no cute "
-        "class yet.")
+    #  SignalHandler<QMetaObjectPublisher>
+    #      *QMetaObjectPublisher::signalHandlerFor(const QObject *object)
+    return self.uglySide.call(
+        'ritual_ZN20QMetaObjectPublisher16signalHandlerForEPK7QObject',
+        self._addressOf(object, 'QObject'),
+    )

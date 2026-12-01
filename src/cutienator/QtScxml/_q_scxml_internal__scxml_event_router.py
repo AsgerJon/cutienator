@@ -60,9 +60,8 @@ class ScxmlEventRouter(QObject):
   What has no ritual
   ------------------
 
-  8 of the 13 functions Qt declares: 3 leans on 'vtable for QScxmlInternal; 2
-  not a gap; 2 leans on 'QScxmlInternal; 1 Qt's library has no name for it,
-  and its code in Qt's source does not compile apart from its file.
+  8 of the 13 functions Qt declares: 4 leans on 'vtable for QScxmlInternal; 2
+  not a gap; 2 leans on 'QScxmlInternal.
 
   What to expect
   --------------
@@ -94,6 +93,9 @@ class ScxmlEventRouter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlInternal::ScxmlEventRouter'
+  #  The signals Qt declares in QScxmlInternal::ScxmlEventRouter, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('eventOccurred',)
 
   #  Fallback Variables
 
@@ -251,32 +253,33 @@ class ScxmlEventRouter(QObject):
     """
     - Qt's 'QMetaObject::Connection
       QScxmlInternal::ScxmlEventRouter::connectToEvent(const QStringList
-      &segments, const QObject *receiver, void **slot,
-      QtPrivate::QSlotObjectBase *method, Qt::ConnectionType type)': Qt's
-      library has no name for it, and its code in Qt's source does not
-      compile apart from its file: use of undeclared identifier
-      'nextSegment'.
-    - Qt's 'QMetaObject::Connection
-      QScxmlInternal::ScxmlEventRouter::connectToEvent(const QStringList
       &segments, const QObject *receiver, const char *method,
       Qt::ConnectionType type)': leans on 'vtable for
       QScxmlInternal::ScxmlEventRouter', which Qt's source does not mark for
       use from outside Qt and has no code for that could be taken.
+    - Qt's 'QMetaObject::Connection
+      QScxmlInternal::ScxmlEventRouter::connectToEvent(const QStringList
+      &segments, const QObject *receiver, void **slot,
+      QtPrivate::QSlotObjectBase *method, Qt::ConnectionType type)': leans on
+      'vtable for QScxmlInternal::ScxmlEventRouter', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QScxmlInternal.ScxmlEventRouter.connectToEvent' has no cute "
         "function yet. Qt's 'QMetaObject::Connection "
         "QScxmlInternal::ScxmlEventRouter::connectToEvent(const QStringList "
-        "&segments, const QObject *receiver, void **slot, "
-        "QtPrivate::QSlotObjectBase *method, Qt::ConnectionType type)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'nextSegment'. Qt's 'QMetaObject::Connection "
-        "QScxmlInternal::ScxmlEventRouter::connectToEvent(const QStringList "
         "&segments, const QObject *receiver, const char *method, "
         "Qt::ConnectionType type)': leans on 'vtable for "
         "QScxmlInternal::ScxmlEventRouter', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'QMetaObject::Connection "
+        "QScxmlInternal::ScxmlEventRouter::connectToEvent(const QStringList "
+        "&segments, const QObject *receiver, void **slot, "
+        "QtPrivate::QSlotObjectBase *method, Qt::ConnectionType type)': "
+        "leans on 'vtable for QScxmlInternal::ScxmlEventRouter', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def route(*__, **_) -> Never:

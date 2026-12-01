@@ -18,7 +18,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
@@ -35,32 +35,29 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl yet. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl that Python can read are
-  attributes, 2 in all: '_metaType_first', '_metaType_second'; see the
-  section 'NAMESPACE'.
+  Every function of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl that
+  has a ritual and that Python can call so far, 2 names in all: 'first',
+  'second'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl that Python
+  can read are attributes, 5 in all: '_pair', '_metaType_first',
+  '_metaType_second', '_getFirst', '_getSecond'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QtMetaTypePrivate::QPairVariantInterfaceImpl::first(void
-    *dataPtr) const': names 'void', which has no cute class yet.
-  - Qt's 'void QtMetaTypePrivate::QPairVariantInterfaceImpl::second(void
-    *dataPtr) const': names 'void', which has no cute class yet.
   - Qt's 'QtMetaTypePrivate::QPairVariantInterfaceImpl::
     ~QPairVariantInterfaceImpl()': the destructor: Python removes its C++
     QtMetaTypePrivate::QPairVariantInterfaceImpl by it, and has no other use
     for it.
-  - Qt's 'reads the data member const void *
-    QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair': gives 'void', which
-    has no cute class yet.
-  - Qt's 'reads the data member getFunc
-    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member getFunc
-    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member const void *
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member getFunc
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member getFunc
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -81,9 +78,8 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     gives a copy the ritual made for Python, in a new cute
     QtMetaTypePrivate::QPairVariantInterfaceImpl.
   - Each name of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl that has
-    no cute function yet, 'first', 'getFirstImpl', 'getSecondImpl', 'second',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    no cute function yet, 'getFirstImpl', 'getSecondImpl', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,14 +112,29 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  _pair = Field()
   _metaType_first = Field()
   _metaType_second = Field()
+  _getFirst = Field()
+  _getSecond = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_pair.GET
+  def _getPair(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void *
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair'.
+    """
+    #  reads the data member const void *
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair
+    return self.uglySide.call(
+        'ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl5_pair',
+    )
 
   @_metaType_first.GET
   def _getMetaType_first(self) -> QMetaType:
@@ -160,6 +171,34 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     )
     from . import QMetaType
     return QMetaType._cuteInside(address, self)
+
+  @_getFirst.GET
+  def _getGetFirst(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaTypePrivate::QPairVariantInterfaceImpl::getFunc
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst'.
+    """
+    #  reads the data member getFunc
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst
+    return self.uglySide.call(
+        'ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl9_getFirs'
+        't',
+    )
+
+  @_getSecond.GET
+  def _getGetSecond(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaTypePrivate::QPairVariantInterfaceImpl::getFunc
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond'.
+    """
+    #  reads the data member getFunc
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond
+    return self.uglySide.call(
+        'ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl10_getSec'
+        'ond',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,17 +326,60 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def first(*__, **_) -> Never:
+  @overload(object)
+  def first(self, dataPtr: object) -> None:
     """
-    Qt's 'void QtMetaTypePrivate::QPairVariantInterfaceImpl::first(void
-    *dataPtr) const': names 'void', which has no cute class yet.
+    Calls Qt's 'void QtMetaTypePrivate::QPairVariantInterfaceImpl::first(void
+    *dataPtr) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetatypeprivate-qpairvariantinterfaceimpl.html
+
+    Parameters
+    ----------
+
+    dataPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QtMetaTypePrivate.QPairVariantInterfaceImpl.first' has no cute "
-        "function yet. Qt's 'void "
-        "QtMetaTypePrivate::QPairVariantInterfaceImpl::first(void *dataPtr) "
-        "const': names 'void', which has no cute class yet.")
+    #  void QtMetaTypePrivate::QPairVariantInterfaceImpl::first(void
+    #      *dataPtr) const
+    dataPtr = self._memoryOf(dataPtr, None, True)
+    self.uglySide.call(
+        'ritual_ZNK17QtMetaTypePrivate25QPairVariantInterfaceImpl5firstEPv',
+        dataPtr[0],
+    )
+
+  @overload(object)
+  def second(self, dataPtr: object) -> None:
+    """
+    Calls Qt's 'void
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::second(void *dataPtr)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetatypeprivate-qpairvariantinterfaceimpl.html
+
+    Parameters
+    ----------
+
+    dataPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QtMetaTypePrivate::QPairVariantInterfaceImpl::second(void
+    #      *dataPtr) const
+    dataPtr = self._memoryOf(dataPtr, None, True)
+    self.uglySide.call(
+        'ritual_ZNK17QtMetaTypePrivate25QPairVariantInterfaceImpl6secondEPv',
+        dataPtr[0],
+    )
 
   @staticmethod
   def getFirstImpl(*__, **_) -> Never:
@@ -322,15 +404,3 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
         "cute function yet. Qt's "
         "'QtMetaTypePrivate::QPairVariantInterfaceImpl::getSecondImpl': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def second(*__, **_) -> Never:
-    """
-    Qt's 'void QtMetaTypePrivate::QPairVariantInterfaceImpl::second(void
-    *dataPtr) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtMetaTypePrivate.QPairVariantInterfaceImpl.second' has no cute "
-        "function yet. Qt's 'void "
-        "QtMetaTypePrivate::QPairVariantInterfaceImpl::second(void "
-        "*dataPtr) const': names 'void', which has no cute class yet.")

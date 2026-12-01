@@ -53,11 +53,11 @@ class QGraphicsSceneIndex(QObject):
   -----------
 
   Every function of Qt's QGraphicsSceneIndex that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'scene', 'items',
+  Python can call so far, 13 names in all: 'metaObject', 'scene', 'items',
   'estimateItems', 'estimateTopLevelItems', 'updateSceneRect', 'clear',
-  'addItem', 'removeItem', 'deleteItem', 'prepareBoundingRectChange',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'addItem', 'removeItem', 'deleteItem', 'itemChange',
+  'prepareBoundingRectChange', 'd_func'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,6 @@ class QGraphicsSceneIndex(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsSceneIndex::~QGraphicsSceneIndex()': the destructor:
     Python never removes a C++ QGraphicsSceneIndex.
-  - Qt's 'void QGraphicsSceneIndex::itemChange(const QGraphicsItem *item,
-    QGraphicsItem::GraphicsItemChange a1, const void *const value)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QGraphicsSceneIndexPrivate *QGraphicsSceneIndex::d_func()
     const': takes in Python what 'QGraphicsSceneIndexPrivate
     *QGraphicsSceneIndex::d_func()' takes.
@@ -97,8 +94,8 @@ class QGraphicsSceneIndex(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGraphicsSceneIndex that has no cute function yet,
-    '__init__', 'itemChange', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -776,6 +773,46 @@ class QGraphicsSceneIndex(QObject):
           'ritual_own_ZN19QGraphicsSceneIndex10deleteItemEP13QGraphicsItem')
     self.uglySide.call(ritual, self._addressOf(item, 'QGraphicsItem'))
 
+  @overload(QGraphicsItem, QGraphicsItem.GraphicsItemChange, object)
+  @overload(NoneType, QGraphicsItem.GraphicsItemChange, object)
+  def itemChange(
+      self,
+      item: Optional[QGraphicsItem],
+      change: QGraphicsItem.GraphicsItemChange,
+      value: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsSceneIndex::itemChange(const QGraphicsItem
+    *item, QGraphicsItem::GraphicsItemChange a1, const void *const value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneindex.html#itemChange
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    change : QGraphicsItem.GraphicsItemChange
+      Passed on as its number.
+
+    value : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QGraphicsSceneIndex::itemChange(const QGraphicsItem *item,
+    #      QGraphicsItem::GraphicsItemChange a1, const void *const value)
+    value = self._memoryOf(value, None, False)
+    self.uglySide.call(
+        'ritual_ZN19QGraphicsSceneIndex10itemChangeEPK13QGraphicsItemNS0_18'
+        'GraphicsItemChangeEPKv',
+        self._addressOf(item, 'QGraphicsItem'), change.value, value[0],
+    )
+
   @overload(QGraphicsItem)
   @overload(NoneType)
   def prepareBoundingRectChange(self, item: Optional[QGraphicsItem]) -> None:
@@ -821,16 +858,3 @@ class QGraphicsSceneIndex(QObject):
     address = self.uglySide.call('ritual_ZN19QGraphicsSceneIndex6d_funcEv')
     from . import QGraphicsSceneIndexPrivate
     return QGraphicsSceneIndexPrivate._cuteAt(address)
-
-  @staticmethod
-  def itemChange(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsSceneIndex::itemChange(const QGraphicsItem *item,
-    QGraphicsItem::GraphicsItemChange a1, const void *const value)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsSceneIndex.itemChange' has no cute function yet. Qt's "
-        "'void QGraphicsSceneIndex::itemChange(const QGraphicsItem *item, "
-        "QGraphicsItem::GraphicsItemChange a1, const void *const value)': "
-        "takes a type Python has no way to hand over yet.")

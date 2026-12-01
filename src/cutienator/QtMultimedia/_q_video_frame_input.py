@@ -46,10 +46,10 @@ class QVideoFrameInput(QObject):
   -----------
 
   Every function of Qt's QVideoFrameInput that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'sendVideoFrame',
+  can call so far, 9 names in all: 'metaObject', 'tr', 'sendVideoFrame',
   'format', 'captureSession', 'readyToSendVideoFrame', 'setCaptureSession',
-  'platformVideoFrameInput'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'platformVideoFrameInput', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,9 @@ class QVideoFrameInput(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QVideoFrameInput::~QVideoFrameInput()': the destructor: Python
     never removes a C++ QVideoFrameInput.
-  - Qt's 'QVideoFrameInputPrivate *QVideoFrameInput::d_func()': gives
-    'QVideoFrameInputPrivate', which has no cute class yet.
   - Qt's 'const QVideoFrameInputPrivate *QVideoFrameInput::d_func() const':
-    gives 'QVideoFrameInputPrivate', which has no cute class yet.
+    takes in Python what 'QVideoFrameInputPrivate
+    *QVideoFrameInput::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -140,6 +139,9 @@ class QVideoFrameInput(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVideoFrameInput'
+  #  The signals Qt declares in QVideoFrameInput, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('readyToSendVideoFrame',)
 
   #  A C++ QVideoFrameInput Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -397,3 +399,19 @@ class QVideoFrameInput(QObject):
     self.uglySide.call(
         'ritual_ZN16QVideoFrameInput21readyToSendVideoFrameEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QVideoFrameInputPrivate *QVideoFrameInput::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideoframeinput.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVideoFrameInputPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QVideoFrameInputPrivate *QVideoFrameInput::d_func()
+    return self.uglySide.call('ritual_ZN16QVideoFrameInput6d_funcEv')

@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,8 +61,8 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
   'handleHoverEnterEvent', 'handleHoverMoveEvent', 'handleHoverLeaveEvent',
   'setMouseCursor', 'determineMousePosition'. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's LegendMoveResizeHandler
-  that Python can read are attributes, 3 in all: 'm_legend', 'm_moveOffset',
-  'm_reattachThreshold'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 5 in all: 'm_legend', 'm_moveOffset',
+  'm_action', 'm_mode', 'm_reattachThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,16 +70,6 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
   - Qt's 'LegendMoveResizeHandler::~LegendMoveResizeHandler()': the
     destructor: Python removes its C++ LegendMoveResizeHandler by it, and has
     no other use for it.
-  - Qt's 'void LegendMoveResizeHandler::setMouseCursor(MousePosition mpos)':
-    names the enum 'LegendMoveResizeHandler::MousePosition', whose class
-    cannot be named here.
-  - Qt's 'reads the data member Action LegendMoveResizeHandler::m_action':
-    gives the enum 'LegendMoveResizeHandler::Action', whose class cannot be
-    named here.
-  - Qt's 'reads the data member MousePosition
-    LegendMoveResizeHandler::m_mode': gives the enum
-    'LegendMoveResizeHandler::MousePosition', whose class cannot be named
-    here.
 
   What to expect
   --------------
@@ -93,6 +84,39 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
   - A function giving a LegendMoveResizeHandler back gives a copy the ritual
     made for Python, in a new cute LegendMoveResizeHandler.
   """
+
+  #  The enums Qt writes inside LegendMoveResizeHandler, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class Action(CuteNum, scoped=True):
+    """
+    The enum 'LegendMoveResizeHandler::Action' of Qt, with the 5 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Idle = Kee[int](0)
+    Hovered = Kee[int](1)
+    Pressed = Kee[int](2)
+    Moving = Kee[int](4)
+    Resizing = Kee[int](8)
+
+  class MousePosition(CuteNum, scoped=True):
+    """
+    The enum 'LegendMoveResizeHandler::MousePosition' of Qt, with the 9 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Nowhere = Kee[int](0)
+    TopLeft = Kee[int](1)
+    BottomRight = Kee[int](2)
+    BottomLeft = Kee[int](3)
+    TopRight = Kee[int](4)
+    Top = Kee[int](5)
+    Bottom = Kee[int](6)
+    Left = Kee[int](7)
+    Right = Kee[int](8)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +153,8 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_legend = Field()
   m_moveOffset = Field()
+  m_action = Field()
+  m_mode = Field()
   m_reattachThreshold = Field()
 
   #  Virtual Variables
@@ -163,6 +189,28 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @m_action.GET
+  def _getM_action(self) -> Action:
+    """
+    Reads Qt's data member 'LegendMoveResizeHandler::Action
+    LegendMoveResizeHandler::m_action'.
+    """
+    #  reads the data member Action LegendMoveResizeHandler::m_action
+    return LegendMoveResizeHandler.Action(self.uglySide.call(
+        'ritual_get_23LegendMoveResizeHandler8m_action',
+    ))
+
+  @m_mode.GET
+  def _getM_mode(self) -> MousePosition:
+    """
+    Reads Qt's data member 'LegendMoveResizeHandler::MousePosition
+    LegendMoveResizeHandler::m_mode'.
+    """
+    #  reads the data member MousePosition LegendMoveResizeHandler::m_mode
+    return LegendMoveResizeHandler.MousePosition(self.uglySide.call(
+        'ritual_get_23LegendMoveResizeHandler6m_mode',
+    ))
 
   @m_reattachThreshold.GET
   def _getM_reattachThreshold(self) -> float:
@@ -222,6 +270,35 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
         self._valueOf(value, 'QPointF'),
     )
 
+  @m_action.SET
+  def _setM_action(self, value: Action) -> None:
+    """
+    Writes Qt's data member 'LegendMoveResizeHandler::Action
+    LegendMoveResizeHandler::m_action'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, LegendMoveResizeHandler.Action):
+      raise TypeException('m_action', value, LegendMoveResizeHandler.Action)
+    #  writes the data member Action LegendMoveResizeHandler::m_action
+    self.uglySide.call(
+        'ritual_set_23LegendMoveResizeHandler8m_action', value.value,
+    )
+
+  @m_mode.SET
+  def _setM_mode(self, value: MousePosition) -> None:
+    """
+    Writes Qt's data member 'LegendMoveResizeHandler::MousePosition
+    LegendMoveResizeHandler::m_mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, LegendMoveResizeHandler.MousePosition):
+      raise TypeException(
+          'm_mode', value, LegendMoveResizeHandler.MousePosition)
+    #  writes the data member MousePosition LegendMoveResizeHandler::m_mode
+    self.uglySide.call(
+        'ritual_set_23LegendMoveResizeHandler6m_mode', value.value,
+    )
+
   @m_reattachThreshold.SET
   def _setM_reattachThreshold(self, value: float) -> None:
     """
@@ -237,6 +314,7 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
         'ritual_set_23LegendMoveResizeHandler19m_reattachThreshold', value,
     )
 
+  @overload()
   def setMouseCursor(self) -> None:
     """
     Calls Qt's 'void LegendMoveResizeHandler::setMouseCursor()'.
@@ -247,6 +325,28 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
     #  void LegendMoveResizeHandler::setMouseCursor()
     self.uglySide.call(
         'ritual_ZN23LegendMoveResizeHandler14setMouseCursorEv',
+    )
+
+  @overload(MousePosition)
+  def setMouseCursor(self, mpos: MousePosition) -> None:
+    """
+    Calls Qt's 'void LegendMoveResizeHandler::setMouseCursor(MousePosition
+    mpos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/legendmoveresizehandler.html#setMouseCursor
+
+    Parameters
+    ----------
+
+    mpos : MousePosition
+      Passed on as its number.
+    """
+    #  void LegendMoveResizeHandler::setMouseCursor(MousePosition mpos)
+    self.uglySide.call(
+        'ritual_ZN23LegendMoveResizeHandler14setMouseCursorENS_13MousePosit'
+        'ionE',
+        mpos.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

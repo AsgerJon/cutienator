@@ -155,6 +155,14 @@ class QQuick3DParticleWander(QQuick3DParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleWander'
+  #  The signals Qt declares in QQuick3DParticleWander, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'globalAmountChanged', 'globalPaceChanged', 'globalPaceStartChanged',
+      'uniqueAmountChanged', 'uniquePaceChanged',
+      'uniqueAmountVariationChanged', 'uniquePaceVariationChanged',
+      'fadeInDurationChanged', 'fadeOutDurationChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleWander of, unasked, where a
   #  QQuick3DParticleWander is taken: the one argument of each constructor Qt

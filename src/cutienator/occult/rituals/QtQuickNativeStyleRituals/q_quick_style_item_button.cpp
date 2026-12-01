@@ -7,6 +7,11 @@
 //  offers nothing of it by name: only its virtual functions are
 //  called, through the object.
 //  Not written: the constructor, 'tr', 'qt_metacast', 'qt_metacall'
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -64,6 +69,82 @@ void ritual_ZNK21QQuickStyleItemButton15initStyleOptionERN4QQC218QStyleOptionBut
     const QQuickStyleItemButton *self,
     QQC2::QStyleOptionButton *styleOption) {
   self->initStyleOption(*styleOption);
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickNativeStyle/private/qquickstyleitembutton_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickTemplates2/private/qquickbutton_p.h>
+#include <QtQuickTemplates2/private/qquickcontrol_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitembutton_p.h>
+#include <QtQuick/private/qquickwindow_p.h>
+#include <QtQuick/qquickrendercontrol.h>
+#include <QtQuick/qquickwindow.h>
+#include <QtQuick/qsgninepatchnode.h>
+#include <QtQml/qqml.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qscopedvaluerollback.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitembutton.cpp, line 14, as _ZNK21QQuickStyleItemButton16connectToControlEv
+inline void QQuickStyleItemButton::connectToControl() const
+{
+    QQuickStyleItem::connectToControl();
+    auto button = control<QQuickButton>();
+    connect(button, &QQuickButton::downChanged, this, &QQuickStyleItem::markImageDirty);
+    connect(button, &QQuickButton::checkedChanged, this, &QQuickStyleItem::markImageDirty);
+}
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 92, as _ZN15QQuickStyleItem14markImageDirtyEv
+inline void QQuickStyleItem::markImageDirty()
+{
+    m_dirty.setFlag(DirtyFlag::Image);
+    if (isComponentComplete())
+        polish();
+}
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 81, as _ZNK15QQuickStyleItem16connectToControlEv
+inline void QQuickStyleItem::connectToControl() const
+{
+    connect(m_control, &QQuickStyleItem::enabledChanged, this, &QQuickStyleItem::markImageDirty);
+    connect(m_control, &QQuickItem::activeFocusChanged, this, &QQuickStyleItem::markImageDirty);
+
+    if (QQuickWindow *win = window()) {
+        connect(win, &QQuickWindow::activeChanged, this, &QQuickStyleItem::markImageDirty);
+        m_connectedWindow = win;
+    }
+}
+
+//  -----------------------------------------------------------------------
+
+//  Only a class built on QQuickStyleItemButton may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQQuickStyleItemButton : QQuickStyleItemButton {
+  using QQuickStyleItemButton::connectToControl;
+};
+
+//  void QQuickStyleItemButton::connectToControl() const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK21QQuickStyleItemButton16connectToControlEv(
+    const QQuickStyleItemButton *self) {
+  static_cast<const OwnQQuickStyleItemButton *>(self)->OwnQQuickStyleItemButton::connectToControl();
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

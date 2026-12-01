@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QObject
+from . import Qt, QObject, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -42,11 +42,12 @@ class QTimer(QObject):
   -----------
 
   Every function of Qt's QTimer that has a ritual and that Python can call so
-  far, 21 names in all: 'metaObject', 'tr', 'isActive', 'timerId', 'id',
+  far, 26 names in all: 'metaObject', 'tr', 'isActive', 'timerId', 'id',
   'setInterval', 'interval', 'remainingTime', 'setTimerType', 'timerType',
   'setSingleShot', 'isSingleShot', 'singleShot', 'start', 'stop', 'timeout',
-  'timerEvent', 'd_func', 'startTimer', 'killTimer', 'defaultTypeFor'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'intervalAsDuration', 'remainingTimeAsDuration', 'timerEvent', 'd_func',
+  'from_msecs', 'toDuration', 'startTimer', 'killTimer', 'defaultTypeFor',
+  'singleShotImpl'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,44 +58,38 @@ class QTimer(QObject):
     one of Qt's own inner workings.
   - Qt's 'QTimer::~QTimer()': the destructor: Python never removes a C++
     QTimer.
-  - Qt's 'QBindable<bool> QTimer::bindableActive()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QBindable<int> QTimer::bindableInterval()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QBindable<Qt::TimerType> QTimer::bindableTimerType()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QBindable<bool> QTimer::bindableSingleShot()': gives a type Python
-    has no way to take yet.
-  - Qt's 'void QTimer::setInterval(std::chrono::milliseconds value)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds QTimer::intervalAsDuration() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::chrono::milliseconds QTimer::remainingTimeAsDuration() const':
-    gives a type Python has no way to take yet.
+  - Qt's 'QBindable<bool> QTimer::bindableActive()': gives a binding of Qt's
+    properties, 'QBindable<bool>', which has no cute class: the property is
+    read and written by its own getter and setter.
+  - Qt's 'QBindable<int> QTimer::bindableInterval()': gives a binding of Qt's
+    properties, 'QBindable<int>', which has no cute class: the property is
+    read and written by its own getter and setter.
+  - Qt's 'QBindable<Qt::TimerType> QTimer::bindableTimerType()': gives a
+    binding of Qt's properties, 'QBindable<Qt::TimerType>', which has no cute
+    class: the property is read and written by its own getter and setter.
+  - Qt's 'QBindable<bool> QTimer::bindableSingleShot()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
+  - Qt's 'void QTimer::setInterval(std::chrono::milliseconds value)': takes
+    in Python what 'void QTimer::setInterval(int msec)' takes.
   - Qt's 'void QTimer::singleShot(std::chrono::nanoseconds value, const
-    QObject *receiver, const char *member)': takes a type Python has no way
-    to hand over yet.
+    QObject *receiver, const char *member)': takes in Python what 'void
+    QTimer::singleShot(int msec, const QObject *receiver, const char
+    *member)' takes.
   - Qt's 'void QTimer::singleShot(std::chrono::nanoseconds interval,
     Qt::TimerType timerType, const QObject *receiver, const char *member)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QTimer::start(std::chrono::milliseconds value)': takes a type
-    Python has no way to hand over yet.
+    takes in Python what 'void QTimer::singleShot(int msec, Qt::TimerType
+    timerType, const QObject *receiver, const char *member)' takes.
+  - Qt's 'void QTimer::start(std::chrono::milliseconds value)': takes in
+    Python what 'void QTimer::start(int msec)' takes.
   - Qt's 'const QTimerPrivate *QTimer::d_func() const': takes in Python what
     'QTimerPrivate *QTimer::d_func()' takes.
   - Qt's 'std::chrono::nanoseconds
-    QTimer::from_msecs(std::chrono::milliseconds a0)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'std::chrono::nanoseconds QTimer::toDuration(int msecs)': gives a
-    type Python has no way to take yet.
-  - Qt's 'std::chrono::nanoseconds
-    QTimer::toDuration(std::chrono::nanoseconds ns)': takes a type Python has
-    no way to hand over yet.
+    QTimer::toDuration(std::chrono::nanoseconds ns)': takes in Python what
+    'std::chrono::nanoseconds QTimer::toDuration(int msecs)' takes.
   - Qt's 'Qt::TimerType QTimer::defaultTypeFor(std::chrono::nanoseconds
-    interval)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QTimer::singleShotImpl(std::chrono::nanoseconds interval,
-    Qt::TimerType timerType, const QObject *receiver,
-    QtPrivate::QSlotObjectBase *slotObj)': takes a type Python has no way to
-    hand over yet.
+    interval)': takes in Python what 'Qt::TimerType
+    QTimer::defaultTypeFor(int msecs)' takes.
 
   What has no ritual
   ------------------
@@ -116,9 +111,8 @@ class QTimer(QObject):
     and nothing reaches C++.
   - Each name of Qt's QTimer that has no cute function yet, 'bindableActive',
     'bindableInterval', 'bindableSingleShot', 'bindableTimerType',
-    'callOnTimeout', 'from_msecs', 'intervalAsDuration',
-    'remainingTimeAsDuration', 'singleShotImpl', 'toDuration', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'callOnTimeout', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,6 +241,61 @@ class QTimer(QObject):
 
   @staticmethod
   @overload(int)
+  def from_msecs(ms: int) -> int:
+    """
+    Calls Qt's 'std::chrono::nanoseconds
+    QTimer::from_msecs(std::chrono::milliseconds a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#from_msecs
+
+    Parameters
+    ----------
+
+    ms : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::nanoseconds' says.
+    """
+    #  std::chrono::nanoseconds QTimer::from_msecs(std::chrono::milliseconds
+    #      a0)
+    return Rituals.call(
+        'ritual_ZN6QTimer10from_msecsENSt6chrono8durationIlSt5ratioILl1ELl1'
+        '000EEEE',
+        ms,
+    )
+
+  @staticmethod
+  @overload(int)
+  def toDuration(msecs: int) -> int:
+    """
+    Calls Qt's 'std::chrono::nanoseconds QTimer::toDuration(int msecs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#toDuration
+
+    Parameters
+    ----------
+
+    msecs : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::nanoseconds' says.
+    """
+    #  std::chrono::nanoseconds QTimer::toDuration(int msecs)
+    return Rituals.call('ritual_ZN6QTimer10toDurationEi', msecs)
+
+  @staticmethod
+  @overload(int)
   def defaultTypeFor(msecs: int) -> Qt.TimerType:
     """
     Calls Qt's 'Qt::TimerType QTimer::defaultTypeFor(int msecs)'.
@@ -272,6 +321,53 @@ class QTimer(QObject):
         'ritual_ZN6QTimer14defaultTypeForEi', msecs,
     ))
 
+  @staticmethod
+  @overload(int, Qt.TimerType, QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(int, Qt.TimerType, QObject, NoneType)
+  @overload(int, Qt.TimerType, NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(int, Qt.TimerType, NoneType, NoneType)
+  def singleShotImpl(
+      interval: int,
+      timerType: Qt.TimerType,
+      receiver: Optional[QObject],
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QTimer::singleShotImpl(std::chrono::nanoseconds
+    interval, Qt::TimerType timerType, const QObject *receiver,
+    QtPrivate::QSlotObjectBase *slotObj)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#singleShotImpl
+
+    Parameters
+    ----------
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::nanoseconds' says. Passed on as it is.
+
+    timerType : Qt.TimerType
+      Passed on as its number.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QTimer::singleShotImpl(std::chrono::nanoseconds interval,
+    #      Qt::TimerType timerType, const QObject *receiver,
+    #      QtPrivate::QSlotObjectBase *slotObj)
+    Rituals.call(
+        'ritual_ZN6QTimer14singleShotImplENSt6chrono8durationIlSt5ratioILl1'
+        'ELl1000000000EEEEN2Qt9TimerTypeEPK7QObjectPN9QtPrivate15QSlotObjec'
+        'tBaseE',
+        interval, timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,6 +375,9 @@ class QTimer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTimer'
+  #  The signals Qt declares in QTimer, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('timeout',)
 
   #  A C++ QTimer Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -393,6 +492,41 @@ class QTimer(QObject):
     """
     #  bool QTimer::isSingleShot() const
     return self.uglySide.call('ritual_ZNK6QTimer12isSingleShotEv')
+
+  def intervalAsDuration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds QTimer::intervalAsDuration()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#intervalAsDuration
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QTimer::intervalAsDuration() const
+    return self.uglySide.call('ritual_ZNK6QTimer18intervalAsDurationEv')
+
+  def remainingTimeAsDuration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds QTimer::remainingTimeAsDuration()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtimer.html#remainingTimeAsDuration
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QTimer::remainingTimeAsDuration() const
+    return self.uglySide.call('ritual_ZNK6QTimer23remainingTimeAsDurationEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -620,46 +754,55 @@ class QTimer(QObject):
   @staticmethod
   def bindableActive(*__, **_) -> Never:
     """
-    Qt's 'QBindable<bool> QTimer::bindableActive()': gives a type Python has
-    no way to take yet.
+    Qt's 'QBindable<bool> QTimer::bindableActive()': gives a binding of Qt's
+    properties, 'QBindable<bool>', which has no cute class: the property is
+    read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QTimer.bindableActive' has no cute function yet. Qt's "
-        "'QBindable<bool> QTimer::bindableActive()': gives a type Python "
-        "has no way to take yet.")
+        "'QBindable<bool> QTimer::bindableActive()': gives a binding of "
+        "Qt's properties, 'QBindable<bool>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableInterval(*__, **_) -> Never:
     """
-    Qt's 'QBindable<int> QTimer::bindableInterval()': gives a type Python has
-    no way to take yet.
+    Qt's 'QBindable<int> QTimer::bindableInterval()': gives a binding of Qt's
+    properties, 'QBindable<int>', which has no cute class: the property is
+    read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QTimer.bindableInterval' has no cute function yet. Qt's "
-        "'QBindable<int> QTimer::bindableInterval()': gives a type Python "
-        "has no way to take yet.")
+        "'QBindable<int> QTimer::bindableInterval()': gives a binding of "
+        "Qt's properties, 'QBindable<int>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableSingleShot(*__, **_) -> Never:
     """
-    Qt's 'QBindable<bool> QTimer::bindableSingleShot()': gives a type Python
-    has no way to take yet.
+    Qt's 'QBindable<bool> QTimer::bindableSingleShot()': gives a binding of
+    Qt's properties, 'QBindable<bool>', which has no cute class: the property
+    is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QTimer.bindableSingleShot' has no cute function yet. Qt's "
-        "'QBindable<bool> QTimer::bindableSingleShot()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<bool> QTimer::bindableSingleShot()': gives a binding of "
+        "Qt's properties, 'QBindable<bool>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableTimerType(*__, **_) -> Never:
     """
-    Qt's 'QBindable<Qt::TimerType> QTimer::bindableTimerType()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<Qt::TimerType> QTimer::bindableTimerType()': gives a
+    binding of Qt's properties, 'QBindable<Qt::TimerType>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QTimer.bindableTimerType' has no cute function yet. Qt's "
         "'QBindable<Qt::TimerType> QTimer::bindableTimerType()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<Qt::TimerType>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def callOnTimeout(*__, **_) -> Never:
@@ -671,69 +814,3 @@ class QTimer(QObject):
         "'QTimer.callOnTimeout' has no cute function yet. Qt's "
         "'QTimer::callOnTimeout': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def from_msecs(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::nanoseconds
-    QTimer::from_msecs(std::chrono::milliseconds a0)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTimer.from_msecs' has no cute function yet. Qt's "
-        "'std::chrono::nanoseconds "
-        "QTimer::from_msecs(std::chrono::milliseconds a0)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def intervalAsDuration(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QTimer::intervalAsDuration() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimer.intervalAsDuration' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QTimer::intervalAsDuration() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def remainingTimeAsDuration(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QTimer::remainingTimeAsDuration() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimer.remainingTimeAsDuration' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QTimer::remainingTimeAsDuration() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def singleShotImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QTimer::singleShotImpl(std::chrono::nanoseconds interval,
-    Qt::TimerType timerType, const QObject *receiver,
-    QtPrivate::QSlotObjectBase *slotObj)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTimer.singleShotImpl' has no cute function yet. Qt's 'void "
-        "QTimer::singleShotImpl(std::chrono::nanoseconds interval, "
-        "Qt::TimerType timerType, const QObject *receiver, "
-        "QtPrivate::QSlotObjectBase *slotObj)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def toDuration(*__, **_) -> Never:
-    """
-    - Qt's 'std::chrono::nanoseconds QTimer::toDuration(int msecs)': gives a
-      type Python has no way to take yet.
-    - Qt's 'std::chrono::nanoseconds
-      QTimer::toDuration(std::chrono::nanoseconds ns)': takes a type Python
-      has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTimer.toDuration' has no cute function yet. Qt's "
-        "'std::chrono::nanoseconds QTimer::toDuration(int msecs)': gives a "
-        "type Python has no way to take yet. Qt's 'std::chrono::nanoseconds "
-        "QTimer::toDuration(std::chrono::nanoseconds ns)': takes a type "
-        "Python has no way to hand over yet.")

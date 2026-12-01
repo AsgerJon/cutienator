@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/6.12.0/QtCore/private/qdatetimeparser_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QDateTimeParser13ParsedSectionC1ENS_5StateEiii": [
+      "address", "int", "int", "int", "int"
+    ],
+    "ritual_get_15QDateTimeParser13ParsedSection5value": ["int", "address"],
+    "ritual_set_15QDateTimeParser13ParsedSection5value": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser13ParsedSection4used": ["int", "address"],
+    "ritual_set_15QDateTimeParser13ParsedSection4used": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser13ParsedSection6zeroes": ["int", "address"],
+    "ritual_set_15QDateTimeParser13ParsedSection6zeroes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser13ParsedSection5state": ["int", "address"],
+    "ritual_set_15QDateTimeParser13ParsedSection5state": [
+      "nothing", "address", "int"
+    ]
+  }
+}

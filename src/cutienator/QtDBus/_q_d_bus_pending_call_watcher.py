@@ -131,6 +131,9 @@ class QDBusPendingCallWatcher(QObject, QDBusPendingCall):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusPendingCallWatcher'
+  #  The signals Qt declares in QDBusPendingCallWatcher, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('finished',)
 
   #  Qt's QDBusPendingCallWatcher is built on more than one class. The part
   #  of a C++ QDBusPendingCallWatcher that belongs to a class after the first

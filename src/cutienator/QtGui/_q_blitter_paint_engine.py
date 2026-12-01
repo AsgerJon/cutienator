@@ -71,21 +71,21 @@ class QBlitterPaintEngine(QRasterPaintEngine):
   -----------
 
   Every function of Qt's QBlitterPaintEngine that has a ritual and that
-  Python can call so far, 26 names in all: 'type', 'begin', 'end', 'fill',
-  'fillRect', 'drawRects', 'drawPixmap', 'setState', 'clipEnabledChanged',
-  'penChanged', 'brushChanged', 'opacityChanged', 'compositionModeChanged',
-  'renderHintsChanged', 'transformChanged', 'drawPolygon', 'fillPath',
-  'fillPolygon', 'drawEllipse', 'drawImage', 'drawTiledPixmap',
-  'drawTextItem', 'drawPoints', 'stroke', 'drawStaticTextItem',
-  'drawCachedGlyphs'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 27 names in all: 'd_func', 'type', 'begin', 'end',
+  'fill', 'fillRect', 'drawRects', 'drawPixmap', 'setState',
+  'clipEnabledChanged', 'penChanged', 'brushChanged', 'opacityChanged',
+  'compositionModeChanged', 'renderHintsChanged', 'transformChanged',
+  'drawPolygon', 'fillPath', 'fillPolygon', 'drawEllipse', 'drawImage',
+  'drawTiledPixmap', 'drawTextItem', 'drawPoints', 'stroke',
+  'drawStaticTextItem', 'drawCachedGlyphs'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QBlitterPaintEnginePrivate *QBlitterPaintEngine::d_func()': gives
-    'QBlitterPaintEnginePrivate', which has no cute class yet.
   - Qt's 'const QBlitterPaintEnginePrivate *QBlitterPaintEngine::d_func()
-    const': gives 'QBlitterPaintEnginePrivate', which has no cute class yet.
+    const': takes in Python what 'QBlitterPaintEnginePrivate
+    *QBlitterPaintEngine::d_func()' takes.
 
   What to expect
   --------------
@@ -235,6 +235,22 @@ class QBlitterPaintEngine(QRasterPaintEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QBlitterPaintEnginePrivate *QBlitterPaintEngine::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblitterpaintengine.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QBlitterPaintEnginePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QBlitterPaintEnginePrivate *QBlitterPaintEngine::d_func()
+    return self.uglySide.call('ritual_ZN19QBlitterPaintEngine6d_funcEv')
 
   @overload(QPaintDevice)
   @overload(NoneType)
@@ -1162,14 +1178,14 @@ class QBlitterPaintEngine(QRasterPaintEngine):
           'cTextItem')
     self.uglySide.call(ritual, self._addressOf(sti))
 
-  @overload(int, list, QFixedPoint, QFontEngine)
-  @overload(int, list, QFixedPoint, NoneType)
-  @overload(int, list, NoneType, QFontEngine)
-  @overload(int, list, NoneType, NoneType)
+  @overload(int, object, QFixedPoint, QFontEngine)
+  @overload(int, object, QFixedPoint, NoneType)
+  @overload(int, object, NoneType, QFontEngine)
+  @overload(int, object, NoneType, NoneType)
   def drawCachedGlyphs(
       self,
       numGlyphs: int,
-      glyphs: list,
+      glyphs: object,
       positions: Optional[QFixedPoint],
       fontEngine: Optional[QFontEngine],
   ) -> bool:
@@ -1187,9 +1203,12 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     numGlyphs : int
       Passed on as it is.
 
-    glyphs : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphs : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     positions : Optional[QFixedPoint]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1202,7 +1221,7 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     #  bool QBlitterPaintEngine::drawCachedGlyphs(int numGlyphs, const
     #      glyph_t *glyphs, const QFixedPoint *positions, QFontEngine
     #      *fontEngine)
-    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    glyphs = self._memoryOf(glyphs, ctypes.c_uint, False)
     ritual = (
         'ritual_ZN19QBlitterPaintEngine16drawCachedGlyphsEiPKjPK11QFixedPoi'
         'ntP11QFontEngine')
@@ -1212,6 +1231,6 @@ class QBlitterPaintEngine(QRasterPaintEngine):
           'xedPointP11QFontEngine')
     return self.uglySide.call(
         ritual,
-        numGlyphs, ctypes.addressof(glyphs), self._addressOf(positions),
+        numGlyphs, glyphs[0], self._addressOf(positions),
         self._addressOf(fontEngine),
     )

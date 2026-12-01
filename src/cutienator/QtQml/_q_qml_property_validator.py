@@ -22,10 +22,10 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import QQmlPropertyCache, QV4
+from . import QQmlPropertyCache, QQmlPropertyResolver, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaType, QUrl
   from . import QQmlError, QQmlPropertyData, QQmlTypeLoader
@@ -55,12 +55,14 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyValidator that has a ritual and that
-  Python can call so far, 9 names in all: 'tr', 'rootPropertyCache',
-  'documentSourceUrl', 'typeLoader', 'validateObjectBinding', 'canCoerce',
+  Python can call so far, 12 names in all: 'tr', 'validate',
+  'rootPropertyCache', 'documentSourceUrl', 'typeLoader', 'validateObject',
+  'validateLiteralBinding', 'validateObjectBinding', 'canCoerce',
   'recordError', 'stringAt', 'resolvedType'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQmlPropertyValidator that
-  Python can read are attributes, 4 in all: 'm_typeLoader', 'imports',
-  'qmlUnit', 'propertyCaches'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'm_typeLoader', 'imports',
+  'qmlUnit', 'propertyCaches', 'bindingPropertyDataPerObject'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,17 +75,6 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPropertyValidator::~QQmlPropertyValidator()': the destructor:
     Python removes its C++ QQmlPropertyValidator by it, and has no other use
     for it.
-  - Qt's 'reads the data member QList<QV4::CompiledData::BindingPropertyData>
-    *const QQmlPropertyValidator::bindingPropertyDataPerObject': gives
-    'QList<QV4::CompiledData::BindingPropertyData>', which has no cute class
-    yet.
-
-  What has no ritual
-  ------------------
-
-  3 of the 16 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QQmlValueTypeProvider; 1 leans on 'QQmlPropertyValidator.
 
   What to expect
   --------------
@@ -97,9 +88,6 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlPropertyValidator back gives a copy the ritual
     made for Python, in a new cute QQmlPropertyValidator.
-  - Each name of Qt's QQmlPropertyValidator that has no cute function yet,
-    'validate', 'validateLiteralBinding', 'validateObject', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +170,7 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   imports = Field()
   qmlUnit = Field()
   propertyCaches = Field()
+  bindingPropertyDataPerObject = Field()
 
   #  Virtual Variables
 
@@ -243,6 +232,18 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlPropertyCacheVector
     return QQmlPropertyCacheVector._cuteAt(address)
+
+  @bindingPropertyDataPerObject.GET
+  def _getBindingPropertyDataPerObject(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QV4::CompiledData::BindingPropertyData> *
+    QQmlPropertyValidator::bindingPropertyDataPerObject'.
+    """
+    #  reads the data member QList<QV4::CompiledData::BindingPropertyData>
+    #      *const QQmlPropertyValidator::bindingPropertyDataPerObject
+    return self.uglySide.call(
+        'ritual_get_21QQmlPropertyValidator28bindingPropertyDataPerObject',
+    )
 
   def rootPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
     """
@@ -306,6 +307,125 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlTypeLoader
     return QQmlTypeLoader._cuteAt(address)
+
+  @overload(int, WAIT['QV4.CompiledData.Binding'])
+  @overload(int, NoneType)
+  @overload(int, WAIT['QV4.CompiledData.Binding'], bool)
+  @overload(int, NoneType, bool)
+  @overload(
+      int, WAIT['QV4.CompiledData.Binding'], bool,
+      QQmlPropertyResolver.RevisionCheck,
+  )
+  @overload(int, NoneType, bool, QQmlPropertyResolver.RevisionCheck)
+  def validateObject(
+      self,
+      objectIndex: int,
+      instantiatingBinding: Optional[QV4.CompiledData.Binding],
+      populatingValueTypeGroupProperty: bool = False,
+      checkRevision: QQmlPropertyResolver.RevisionCheck = (
+          QQmlPropertyResolver.RevisionCheck.CheckRevision),
+  ) -> QList[QQmlError]:
+    """
+    Calls Qt's 'QList<QQmlError> QQmlPropertyValidator::validateObject(int
+    objectIndex, const QV4::CompiledData::Binding *instantiatingBinding, bool
+    populatingValueTypeGroupProperty, QQmlPropertyResolver::RevisionCheck
+    checkRevision) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyvalidator.html#validateObject
+
+    Parameters
+    ----------
+
+    objectIndex : int
+      Passed on as it is.
+
+    instantiatingBinding : Optional[QV4.CompiledData.Binding]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    populatingValueTypeGroupProperty : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    checkRevision : QQmlPropertyResolver.RevisionCheck
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlPropertyResolver.RevisionCheck.CheckRevision.
+
+    Returns
+    -------
+
+    QList[QQmlError]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlError> QQmlPropertyValidator::validateObject(int
+    #      objectIndex, const QV4::CompiledData::Binding
+    #      *instantiatingBinding, bool populatingValueTypeGroupProperty,
+    #      QQmlPropertyResolver::RevisionCheck checkRevision) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QQmlPropertyValidator14validateObjectEiPKN3QV412Compil'
+        'edData7BindingEbN20QQmlPropertyResolver13RevisionCheckE',
+        objectIndex, self._addressOf(instantiatingBinding),
+        populatingValueTypeGroupProperty, checkRevision.value,
+    )
+    from . import QQmlError
+    return QList[QQmlError]._cuteOwning(address)
+
+  @overload(
+      QQmlPropertyCache.ConstPtr, QQmlPropertyData,
+      WAIT['QV4.CompiledData.Binding'],
+  )
+  @overload(QQmlPropertyCache.ConstPtr, QQmlPropertyData, NoneType)
+  @overload(
+      QQmlPropertyCache.ConstPtr, NoneType, WAIT['QV4.CompiledData.Binding'],
+  )
+  @overload(QQmlPropertyCache.ConstPtr, NoneType, NoneType)
+  def validateLiteralBinding(
+      self,
+      propertyCache: QQmlPropertyCache.ConstPtr,
+      property: Optional[QQmlPropertyData],
+      binding: Optional[QV4.CompiledData.Binding],
+  ) -> QQmlError:
+    """
+    Calls Qt's 'QQmlError QQmlPropertyValidator::validateLiteralBinding(const
+    QQmlPropertyCache::ConstPtr &propertyCache, const QQmlPropertyData
+    *property, const QV4::CompiledData::Binding *binding) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyvalidator.html#validateLiteralBinding
+
+    Parameters
+    ----------
+
+    propertyCache : QQmlPropertyCache.ConstPtr
+      Passed on as a value: Qt reads the C++ QQmlPropertyCache::ConstPtr,
+      which stays Python's own.
+
+    property : Optional[QQmlPropertyData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    binding : Optional[QV4.CompiledData.Binding]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQmlError
+      A new cute QQmlError around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlError QQmlPropertyValidator::validateLiteralBinding(const
+    #      QQmlPropertyCache::ConstPtr &propertyCache, const QQmlPropertyData
+    #      *property, const QV4::CompiledData::Binding *binding) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QQmlPropertyValidator22validateLiteralBindingERKN17QQm'
+        'lPropertyCache8ConstPtrEPK16QQmlPropertyDataPKN3QV412CompiledData7'
+        'BindingE',
+        self._valueOf(propertyCache), self._addressOf(property),
+        self._addressOf(binding),
+    )
+    from . import QQmlError
+    return QQmlError._cuteOwning(address)
 
   @overload(QQmlPropertyData, str, WAIT['QV4.CompiledData.Binding'])
   @overload(QQmlPropertyData, str, NoneType)
@@ -633,60 +753,22 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def validate(*__, **_) -> Never:
+  def validate(self) -> QList[QQmlError]:
     """
-    Qt's 'QList<QQmlError> QQmlPropertyValidator::validate()': leans on
-    'QQmlPropertyValidator::validateObject(int, QV4::CompiledData::Binding
-    const*, bool, QQmlPropertyResolver::RevisionCheck) const', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyValidator.validate' has no cute function yet. Qt's "
-        "'QList<QQmlError> QQmlPropertyValidator::validate()': leans on "
-        "'QQmlPropertyValidator::validateObject(int, "
-        "QV4::CompiledData::Binding const*, bool, "
-        "QQmlPropertyResolver::RevisionCheck) const', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+    Calls Qt's 'QList<QQmlError> QQmlPropertyValidator::validate()'.
 
-  @staticmethod
-  def validateLiteralBinding(*__, **_) -> Never:
-    """
-    Qt's 'QQmlError QQmlPropertyValidator::validateLiteralBinding(const
-    QQmlPropertyCache::ConstPtr &propertyCache, const QQmlPropertyData
-    *property, const QV4::CompiledData::Binding *binding) const': leans on
-    'QQmlValueTypeProvider::createValueType(QString const&, QMetaType)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyValidator.validateLiteralBinding' has no cute "
-        "function yet. Qt's 'QQmlError "
-        "QQmlPropertyValidator::validateLiteralBinding(const "
-        "QQmlPropertyCache::ConstPtr &propertyCache, const QQmlPropertyData "
-        "*property, const QV4::CompiledData::Binding *binding) const': "
-        "leans on 'QQmlValueTypeProvider::createValueType(QString const&, "
-        "QMetaType)', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyvalidator.html#validate
 
-  @staticmethod
-  def validateObject(*__, **_) -> Never:
+    Returns
+    -------
+
+    QList[QQmlError]
+      A new cute list around the copy Qt gave back. Python owns it.
     """
-    Qt's 'QList<QQmlError> QQmlPropertyValidator::validateObject(int
-    objectIndex, const QV4::CompiledData::Binding *instantiatingBinding, bool
-    populatingValueTypeGroupProperty, QQmlPropertyResolver::RevisionCheck
-    checkRevision) const': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'GroupPropertyVector'.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyValidator.validateObject' has no cute function yet. "
-        "Qt's 'QList<QQmlError> QQmlPropertyValidator::validateObject(int "
-        "objectIndex, const QV4::CompiledData::Binding "
-        "*instantiatingBinding, bool populatingValueTypeGroupProperty, "
-        "QQmlPropertyResolver::RevisionCheck checkRevision) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'GroupPropertyVector'.")
+    #  QList<QQmlError> QQmlPropertyValidator::validate()
+    address = self.uglySide.call(
+        'ritual_ZN21QQmlPropertyValidator8validateEv',
+    )
+    from . import QQmlError
+    return QList[QQmlError]._cuteOwning(address)

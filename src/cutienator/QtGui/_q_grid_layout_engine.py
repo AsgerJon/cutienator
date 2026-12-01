@@ -1894,17 +1894,19 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(
-      QGridLayoutRowData, list, list, Qt.Orientation,
+      QGridLayoutRowData, object, object, Qt.Orientation,
       QAbstractLayoutStyleInfo,
   )
-  @overload(QGridLayoutRowData, list, list, Qt.Orientation, NoneType)
-  @overload(NoneType, list, list, Qt.Orientation, QAbstractLayoutStyleInfo)
-  @overload(NoneType, list, list, Qt.Orientation, NoneType)
+  @overload(QGridLayoutRowData, object, object, Qt.Orientation, NoneType)
+  @overload(
+      NoneType, object, object, Qt.Orientation, QAbstractLayoutStyleInfo,
+  )
+  @overload(NoneType, object, object, Qt.Orientation, NoneType)
   def fillRowData(
       self,
       rowData: Optional[QGridLayoutRowData],
-      colPositions: list,
-      colSizes: list,
+      colPositions: object,
+      colSizes: object,
       orientation: Qt.Orientation,
       styleInfo: Optional[QAbstractLayoutStyleInfo],
   ) -> None:
@@ -1923,13 +1925,19 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    colPositions : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    colPositions : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    colSizes : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    colSizes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     orientation : Qt.Orientation
       Passed on as its number.
@@ -1941,14 +1949,13 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     #  void QGridLayoutEngine::fillRowData(QGridLayoutRowData *rowData, const
     #      qreal *colPositions, const qreal *colSizes, Qt::Orientation
     #      orientation, const QAbstractLayoutStyleInfo *styleInfo) const
-    colPositions = (ctypes.c_double * len(colPositions))(*colPositions)
-    colSizes = (ctypes.c_double * len(colSizes))(*colSizes)
+    colPositions = self._memoryOf(colPositions, ctypes.c_double, False)
+    colSizes = self._memoryOf(colSizes, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZNK17QGridLayoutEngine11fillRowDataEP18QGridLayoutRowDataPK'
         'dS3_N2Qt11OrientationEPK24QAbstractLayoutStyleInfo',
-        self._addressOf(rowData), ctypes.addressof(colPositions),
-        ctypes.addressof(colSizes), orientation.value,
-        self._addressOf(styleInfo),
+        self._addressOf(rowData), colPositions[0], colSizes[0],
+        orientation.value, self._addressOf(styleInfo),
     )
 
   def ensureEffectiveFirstAndLastRows(self) -> None:
@@ -1965,36 +1972,38 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(
-      QGridLayoutRowData, QGridLayoutBox, list, list, Qt.Orientation,
+      QGridLayoutRowData, QGridLayoutBox, object, object, Qt.Orientation,
       QAbstractLayoutStyleInfo,
   )
   @overload(
-      QGridLayoutRowData, QGridLayoutBox, list, list, Qt.Orientation,
+      QGridLayoutRowData, QGridLayoutBox, object, object, Qt.Orientation,
       NoneType,
   )
   @overload(
-      QGridLayoutRowData, NoneType, list, list, Qt.Orientation,
+      QGridLayoutRowData, NoneType, object, object, Qt.Orientation,
       QAbstractLayoutStyleInfo,
   )
   @overload(
-      QGridLayoutRowData, NoneType, list, list, Qt.Orientation, NoneType,
+      QGridLayoutRowData, NoneType, object, object, Qt.Orientation, NoneType,
   )
   @overload(
-      NoneType, QGridLayoutBox, list, list, Qt.Orientation,
+      NoneType, QGridLayoutBox, object, object, Qt.Orientation,
       QAbstractLayoutStyleInfo,
   )
-  @overload(NoneType, QGridLayoutBox, list, list, Qt.Orientation, NoneType)
   @overload(
-      NoneType, NoneType, list, list, Qt.Orientation,
+      NoneType, QGridLayoutBox, object, object, Qt.Orientation, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, object, object, Qt.Orientation,
       QAbstractLayoutStyleInfo,
   )
-  @overload(NoneType, NoneType, list, list, Qt.Orientation, NoneType)
+  @overload(NoneType, NoneType, object, object, Qt.Orientation, NoneType)
   def ensureColumnAndRowData(
       self,
       rowData: Optional[QGridLayoutRowData],
       totalBox: Optional[QGridLayoutBox],
-      colPositions: list,
-      colSizes: list,
+      colPositions: object,
+      colSizes: object,
       orientation: Qt.Orientation,
       styleInfo: Optional[QAbstractLayoutStyleInfo],
   ) -> None:
@@ -2019,13 +2028,19 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    colPositions : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    colPositions : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    colSizes : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    colSizes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     orientation : Qt.Orientation
       Passed on as its number.
@@ -2038,15 +2053,14 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     #      *rowData, QGridLayoutBox *totalBox, const qreal *colPositions,
     #      const qreal *colSizes, Qt::Orientation orientation, const
     #      QAbstractLayoutStyleInfo *styleInfo) const
-    colPositions = (ctypes.c_double * len(colPositions))(*colPositions)
-    colSizes = (ctypes.c_double * len(colSizes))(*colSizes)
+    colPositions = self._memoryOf(colPositions, ctypes.c_double, False)
+    colSizes = self._memoryOf(colSizes, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZNK17QGridLayoutEngine22ensureColumnAndRowDataEP18QGridLayo'
         'utRowDataP14QGridLayoutBoxPKdS5_N2Qt11OrientationEPK24QAbstractLay'
         'outStyleInfo',
-        self._addressOf(rowData), self._addressOf(totalBox),
-        ctypes.addressof(colPositions), ctypes.addressof(colSizes),
-        orientation.value, self._addressOf(styleInfo),
+        self._addressOf(rowData), self._addressOf(totalBox), colPositions[0],
+        colSizes[0], orientation.value, self._addressOf(styleInfo),
     )
 
   @overload(QSizeF, QAbstractLayoutStyleInfo)

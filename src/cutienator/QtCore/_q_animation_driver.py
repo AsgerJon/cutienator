@@ -135,6 +135,9 @@ class QAnimationDriver(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAnimationDriver'
+  #  The signals Qt declares in QAnimationDriver, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('started', 'stopped')
 
   #  What C++ makes a QAnimationDriver of, unasked, where a QAnimationDriver
   #  is taken: the one argument of each constructor Qt does not declare

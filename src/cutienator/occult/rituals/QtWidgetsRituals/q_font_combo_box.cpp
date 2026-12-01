@@ -1193,10 +1193,14 @@ void ritual_ZN13QFontComboBox14setDisplayFontERK7QStringRK5QFont(
 //  std::optional<QFont> QFontComboBox::displayFont(const QString
 //      &fontFamily) const
 extern "C" Q_DECL_EXPORT
-std::optional<QFont> *ritual_ZNK13QFontComboBox11displayFontERK7QString(
+QFont *ritual_ZNK13QFontComboBox11displayFontERK7QString(
     const QFontComboBox *self,
     const QString *fontFamily) {
-  return new std::optional<QFont>(self->displayFont(*fontFamily));
+  return [](std::optional<QFont> given) -> QFont * {
+    return given ? new QFont(std::move(*given)) : nullptr;
+  }(
+      self->displayFont(
+          *fontFamily));
 }
 
 //  void QFontComboBox::setCurrentFont(const QFont &f)

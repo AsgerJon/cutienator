@@ -167,6 +167,12 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleScaleAffector'
+  #  The signals Qt declares in QQuick3DParticleScaleAffector, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'minSizeChanged', 'maxSizeChanged', 'durationChanged', 'typeChanged',
+      'easingCurveChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleScaleAffector of, unasked, where a
   #  QQuick3DParticleScaleAffector is taken: the one argument of each

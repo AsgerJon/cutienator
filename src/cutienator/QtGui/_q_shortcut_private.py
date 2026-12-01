@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QShortcut, QShortcutMap
@@ -51,20 +51,18 @@ class QShortcutPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QShortcutPrivate that has a ritual and that Python
-  can call so far, 4 names in all: 'q_func', 'handleWhatsThis',
-  'simpleContextMatcher', 'redoGrab'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QShortcutPrivate that Python can
-  read are attributes, 6 in all: 'sc_sequences', 'sc_whatsthis',
-  'sc_context', 'sc_enabled', 'sc_autorepeat', 'sc_ids'; see the section
-  'NAMESPACE'.
+  can call so far, 5 names in all: 'q_func', 'contextMatcher',
+  'handleWhatsThis', 'simpleContextMatcher', 'redoGrab'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QShortcutPrivate
+  that Python can read are attributes, 6 in all: 'sc_sequences',
+  'sc_whatsthis', 'sc_context', 'sc_enabled', 'sc_autorepeat', 'sc_ids'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QShortcut *QShortcutPrivate::q_func() const': takes in Python
     what 'QShortcut *QShortcutPrivate::q_func()' takes.
-  - Qt's 'QShortcutMap::ContextMatcher QShortcutPrivate::contextMatcher()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -77,9 +75,6 @@ class QShortcutPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QShortcutPrivate.
-  - Each name of Qt's QShortcutPrivate that has no cute function yet,
-    'contextMatcher', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +234,26 @@ class QShortcutPrivate(QObjectPrivate):
     #  reads the data member QList<int> QShortcutPrivate::sc_ids
     address = self.uglySide.call('ritual_get_16QShortcutPrivate6sc_ids')
     return QList[int]._cuteInside(address, self)
+
+  def contextMatcher(self) -> Optional[int]:
+    """
+    Calls Qt's 'QShortcutMap::ContextMatcher
+    QShortcutPrivate::contextMatcher() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshortcutprivate.html#contextMatcher
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'bool (*)(QObject *, Qt::ShortcutContext)',
+      as a number; None when Qt gave back no address.
+    """
+    #  QShortcutMap::ContextMatcher QShortcutPrivate::contextMatcher() const
+    return self.uglySide.call(
+        'ritual_ZNK16QShortcutPrivate14contextMatcherEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,14 +436,3 @@ class QShortcutPrivate(QObjectPrivate):
         'ritual_ZN16QShortcutPrivate8redoGrabER12QShortcutMap',
         self._addressOf(map),
     )
-
-  @staticmethod
-  def contextMatcher(*__, **_) -> Never:
-    """
-    Qt's 'QShortcutMap::ContextMatcher QShortcutPrivate::contextMatcher()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShortcutPrivate.contextMatcher' has no cute function yet. Qt's "
-        "'QShortcutMap::ContextMatcher QShortcutPrivate::contextMatcher() "
-        "const': gives a type Python has no way to take yet.")

@@ -12,8 +12,10 @@ QQmlBoundSignalExpression binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -44,12 +46,12 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
   -----------
 
   Every function of Qt's QQmlBoundSignalExpression that has a ritual and that
-  Python can call so far, 6 names in all: 'expressionIdentifier',
-  'expressionChanged', 'mustCaptureBindableProperty', 'expression', 'target',
-  'expressionFunctionValid'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlBoundSignalExpression that Python can read are attributes, 2 in all:
-  'm_index', 'm_target'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'expressionIdentifier',
+  'expressionChanged', 'evaluate', 'mustCaptureBindableProperty',
+  'expression', 'target', 'expressionFunctionValid'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlBoundSignalExpression that Python can read are
+  attributes, 2 in all: 'm_index', 'm_target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +66,6 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
     *target, int index, const QQmlRefPointer<QQmlContextData> &ctxt, QObject
     *scopeObject, QV4::Function *function, QV4::ExecutionContext *scope)':
     names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'void QQmlBoundSignalExpression::evaluate(void **a)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QQmlBoundSignalExpression::~QQmlBoundSignalExpression()': the
     destructor: Python never removes a C++ QQmlBoundSignalExpression.
   - Qt's 'void QQmlBoundSignalExpression::init(const
@@ -333,6 +333,30 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
     #  void QQmlBoundSignalExpression::expressionChanged()
     self.uglySide.call(
         'ritual_ZN25QQmlBoundSignalExpression17expressionChangedEv',
+    )
+
+  @overload(object)
+  def evaluate(self, a: object) -> None:
+    """
+    Calls Qt's 'void QQmlBoundSignalExpression::evaluate(void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlboundsignalexpression.html#evaluate
+
+    Parameters
+    ----------
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlBoundSignalExpression::evaluate(void **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN25QQmlBoundSignalExpression8evaluateEPPv', a[0],
     )
 
   @staticmethod

@@ -170,6 +170,12 @@ class QQuickWebView(QQuickWindowContainer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebView'
+  #  The signals Qt declares in QQuickWebView, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'urlChanged', 'loadingChanged', 'loadProgressChanged',
+      'httpUserAgentChanged', 'cookieAdded', 'cookieRemoved',
+  )
 
   #  What C++ makes a QQuickWebView of, unasked, where a QQuickWebView is
   #  taken: the one argument of each constructor Qt does not declare

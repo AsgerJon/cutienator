@@ -1,0 +1,43 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssglayerren",
+    "derdata_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QSSGLayerRenderData16ExtensionContextC1Ev": ["address"],
+    "ritual_ZN19QSSGLayerRenderData16ExtensionContextC1ERK19QSSGRenderExtensionP16QSSGRenderCameramj": [
+      "address", "address", "address", "size_t", "unsigned int"
+    ],
+    "ritual_get_19QSSGLayerRenderData16ExtensionContext5owner": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16ExtensionContext5owner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16ExtensionContext6camera": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16ExtensionContext6camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16ExtensionContext6filter": [
+      "int", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16ExtensionContext6filter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSSGLayerRenderData16ExtensionContext5index": [
+      "size_t", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16ExtensionContext5index": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_19QSSGLayerRenderData16ExtensionContext4slot": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16ExtensionContext4slot": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

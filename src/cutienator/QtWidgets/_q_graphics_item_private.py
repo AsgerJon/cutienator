@@ -12,6 +12,7 @@ QGraphicsItemPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,7 +27,7 @@ from ..QtCore import Qt, QList
 from . import QGraphicsItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QPointF, QRectF, QVariant
   from ..QtGui import QRegion, QTransform
@@ -64,7 +65,7 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsItemPrivate that has a ritual and that
-  Python can call so far, 75 names in all: 'q_func', 'get',
+  Python can call so far, 76 names in all: 'q_func', 'get',
   'updateChildWithGraphicsEffectFlagRecursively', 'updateAncestorFlag',
   'updateAncestorFlags', 'setIsMemberOfGroup', 'remapItemPos',
   'genericMapFromSceneTransform', 'genericMapFromScene',
@@ -80,10 +81,10 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
   'sceneEffectiveBoundingRect', 'resolveFont', 'resolvePalette',
   'isProxyWidget', 'extra', 'setExtra', 'unsetExtra', 'maybeExtraItemCache',
   'extraItemCache', 'removeExtraItemCache', 'updatePaintedViewBoundingRects',
-  'ensureSceneTransform', 'hasTranslateOnlySceneTransform',
-  'invalidateChildrenSceneTransform', 'calcEffectiveOpacity',
-  'isOpacityNull', 'isFullyTransparent', 'effectiveOpacity',
-  'combineOpacityFromParent', 'childrenCombineOpacity',
+  'ensureSceneTransformRecursive', 'ensureSceneTransform',
+  'hasTranslateOnlySceneTransform', 'invalidateChildrenSceneTransform',
+  'calcEffectiveOpacity', 'isOpacityNull', 'isFullyTransparent',
+  'effectiveOpacity', 'combineOpacityFromParent', 'childrenCombineOpacity',
   'childrenClippedToShape', 'isInvisible', 'markParentDirty',
   'setFocusHelper', 'clearFocusHelper', 'setSubFocus', 'clearSubFocus',
   'resetFocusProxy', 'subFocusItemChange', 'focusScopeItemChange',
@@ -124,9 +125,6 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGraphicsItemPrivate *QGraphicsItemPrivate::get(QGraphicsItem
     *item)': takes in Python what 'const QGraphicsItemPrivate
     *QGraphicsItemPrivate::get(const QGraphicsItem *item)' takes.
-  - Qt's 'void
-    QGraphicsItemPrivate::ensureSceneTransformRecursive(QGraphicsItem
-    **topMostDirtyItem)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -140,9 +138,6 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGraphicsItemPrivate back gives a copy the ritual
     made for Python, in a new cute QGraphicsItemPrivate.
-  - Each name of Qt's QGraphicsItemPrivate that has no cute function yet,
-    'ensureSceneTransformRecursive', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsItemPrivate, each a class in here as
@@ -4344,6 +4339,36 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
         updateChildren,
     )
 
+  @overload(object)
+  def ensureSceneTransformRecursive(self, topMostDirtyItem: object) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsItemPrivate::ensureSceneTransformRecursive(QGraphicsItem
+    **topMostDirtyItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemprivate.html
+
+    Parameters
+    ----------
+
+    topMostDirtyItem : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QGraphicsItemPrivate::ensureSceneTransformRecursive(QGraphicsItem
+    #      **topMostDirtyItem)
+    topMostDirtyItem = self._memoryOf(
+        topMostDirtyItem, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN20QGraphicsItemPrivate29ensureSceneTransformRecursiveEPP1'
+        '3QGraphicsItem',
+        topMostDirtyItem[0],
+    )
+
   def ensureSceneTransform(self) -> None:
     """
     Calls Qt's 'void QGraphicsItemPrivate::ensureSceneTransform()'.
@@ -4589,17 +4614,3 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QGraphicsItemPrivate11resetHeightEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def ensureSceneTransformRecursive(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGraphicsItemPrivate::ensureSceneTransformRecursive(QGraphicsItem
-    **topMostDirtyItem)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItemPrivate.ensureSceneTransformRecursive' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsItemPrivate::ensureSceneTransformRecursive(QGraphicsItem "
-        "**topMostDirtyItem)': takes a type Python has no way to hand over "
-        "yet.")

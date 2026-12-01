@@ -39,23 +39,13 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBasicReadWriteLock that has a ritual and that
-  Python can call so far, 13 names in all: 'lockForRead', 'tryLockForRead',
+  Python can call so far, 17 names in all: 'lockForRead', 'tryLockForRead',
   'lockForWrite', 'tryLockForWrite', 'unlock', 'lock', 'lock_shared',
   'try_lock', 'try_lock_shared', 'unlock_shared', 'tryLockForReadInternal',
-  'tryLockForWriteInternal', 'describeLockForTSan'. It can be made from
-  Python, in 2 ways; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QBasicReadWriteLock::contendedTryLockForRead(QDeadlineTimer
-    timeout, void *dd)': names 'void', which has no cute class yet.
-  - Qt's 'bool QBasicReadWriteLock::contendedTryLockForWrite(QDeadlineTimer
-    timeout, void *dd)': names 'void', which has no cute class yet.
-  - Qt's 'void QBasicReadWriteLock::contendedUnlock(void *dd)': names 'void',
-    which has no cute class yet.
-  - Qt's 'quintptr QBasicReadWriteLock::describeLockInternal(void *dd)':
-    names 'void', which has no cute class yet.
+  'tryLockForWriteInternal', 'contendedTryLockForRead',
+  'contendedTryLockForWrite', 'contendedUnlock', 'describeLockInternal',
+  'describeLockForTSan'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has no ritual
   ------------------
@@ -75,15 +65,39 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QBasicReadWriteLock.
   - Each name of Qt's QBasicReadWriteLock that has no cute function yet,
-    'contendedTryLockForRead', 'contendedTryLockForWrite', 'contendedUnlock',
-    'describeLockInternal', 'fastTryLockForRead', 'fastTryLockForWrite',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'fastTryLockForRead', 'fastTryLockForWrite', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object)
+  def describeLockInternal(dd: object) -> int:
+    """
+    Calls Qt's 'quintptr QBasicReadWriteLock::describeLockInternal(void
+    *dd)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicreadwritelock.html#describeLockInternal
+
+    Parameters
+    ----------
+
+    dd : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  quintptr QBasicReadWriteLock::describeLockInternal(void *dd)
+    dd = CuteMixin._memoryOf(dd, None, True)
+    return Rituals.call(
+        'ritual_ZN19QBasicReadWriteLock20describeLockInternalEPv', dd[0],
+    )
 
   @staticmethod
   @overload(QReadWriteLockPrivate)
@@ -434,51 +448,103 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
         self._valueOf(timeout), tsanFlags,
     )
 
-  @staticmethod
-  def contendedTryLockForRead(*__, **_) -> Never:
+  @overload(QDeadlineTimer, object)
+  def contendedTryLockForRead(
+      self,
+      timeout: QDeadlineTimer,
+      dd: object,
+  ) -> bool:
     """
-    Qt's 'bool QBasicReadWriteLock::contendedTryLockForRead(QDeadlineTimer
-    timeout, void *dd)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBasicReadWriteLock.contendedTryLockForRead' has no cute function "
-        "yet. Qt's 'bool "
-        "QBasicReadWriteLock::contendedTryLockForRead(QDeadlineTimer "
-        "timeout, void *dd)': names 'void', which has no cute class yet.")
+    Calls Qt's 'bool
+    QBasicReadWriteLock::contendedTryLockForRead(QDeadlineTimer timeout, void
+    *dd)'.
 
-  @staticmethod
-  def contendedTryLockForWrite(*__, **_) -> Never:
-    """
-    Qt's 'bool QBasicReadWriteLock::contendedTryLockForWrite(QDeadlineTimer
-    timeout, void *dd)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBasicReadWriteLock.contendedTryLockForWrite' has no cute "
-        "function yet. Qt's 'bool "
-        "QBasicReadWriteLock::contendedTryLockForWrite(QDeadlineTimer "
-        "timeout, void *dd)': names 'void', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicreadwritelock.html#contendedTryLockForRead
 
-  @staticmethod
-  def contendedUnlock(*__, **_) -> Never:
-    """
-    Qt's 'void QBasicReadWriteLock::contendedUnlock(void *dd)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBasicReadWriteLock.contendedUnlock' has no cute function yet. "
-        "Qt's 'void QBasicReadWriteLock::contendedUnlock(void *dd)': names "
-        "'void', which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def describeLockInternal(*__, **_) -> Never:
+    timeout : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    dd : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'quintptr QBasicReadWriteLock::describeLockInternal(void *dd)':
-    names 'void', which has no cute class yet.
+    #  bool QBasicReadWriteLock::contendedTryLockForRead(QDeadlineTimer
+    #      timeout, void *dd)
+    dd = self._memoryOf(dd, None, True)
+    return self.uglySide.call(
+        'ritual_ZN19QBasicReadWriteLock23contendedTryLockForReadE14QDeadlin'
+        'eTimerPv',
+        self._valueOf(timeout), dd[0],
+    )
+
+  @overload(QDeadlineTimer, object)
+  def contendedTryLockForWrite(
+      self,
+      timeout: QDeadlineTimer,
+      dd: object,
+  ) -> bool:
     """
-    raise NotImplementedError(
-        "'QBasicReadWriteLock.describeLockInternal' has no cute function "
-        "yet. Qt's 'quintptr QBasicReadWriteLock::describeLockInternal(void "
-        "*dd)': names 'void', which has no cute class yet.")
+    Calls Qt's 'bool
+    QBasicReadWriteLock::contendedTryLockForWrite(QDeadlineTimer timeout,
+    void *dd)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicreadwritelock.html#contendedTryLockForWrite
+
+    Parameters
+    ----------
+
+    timeout : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    dd : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QBasicReadWriteLock::contendedTryLockForWrite(QDeadlineTimer
+    #      timeout, void *dd)
+    dd = self._memoryOf(dd, None, True)
+    return self.uglySide.call(
+        'ritual_ZN19QBasicReadWriteLock24contendedTryLockForWriteE14QDeadli'
+        'neTimerPv',
+        self._valueOf(timeout), dd[0],
+    )
+
+  @overload(object)
+  def contendedUnlock(self, dd: object) -> None:
+    """
+    Calls Qt's 'void QBasicReadWriteLock::contendedUnlock(void *dd)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicreadwritelock.html#contendedUnlock
+
+    Parameters
+    ----------
+
+    dd : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QBasicReadWriteLock::contendedUnlock(void *dd)
+    dd = self._memoryOf(dd, None, True)
+    self.uglySide.call(
+        'ritual_ZN19QBasicReadWriteLock15contendedUnlockEPv', dd[0],
+    )
 
   @staticmethod
   def fastTryLockForRead(*__, **_) -> Never:

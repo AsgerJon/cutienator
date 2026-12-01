@@ -12,6 +12,7 @@ QImageData binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +26,7 @@ from ..QtCore import Qt, QList
 from . import QImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QSize
   from . import QImageWriter
@@ -57,27 +58,24 @@ class QImageData(CuteMixin, metaclass=MetaCute):
   call so far, 6 names in all: 'create', 'get', 'checkForAlphaPixels',
   'convertInPlace', 'doImageIO', 'calculateImageParameters'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's QImageData
-  that Python can read are attributes, 20 in all: 'ref', 'width', 'height',
+  that Python can read are attributes, 22 in all: 'ref', 'width', 'height',
   'depth', 'nbytes', 'devicePixelRatio', 'colortable', 'format',
   'bytes_per_line', 'ser_no', 'detach_no', 'dpmx', 'dpmy', 'offset',
-  'own_data', 'ro_data', 'has_alpha_clut', 'is_cached', 'paintEngine',
-  'colorSpace'; see the section 'NAMESPACE'.
+  'own_data', 'ro_data', 'has_alpha_clut', 'is_cached', 'cleanupFunction',
+  'cleanupInfo', 'paintEngine', 'colorSpace'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QImageData::~QImageData()': the destructor: Python removes its C++
     QImageData by it, and has no other use for it.
-  - Qt's 'QImageData *QImageData::create(uchar *data, int w, int h, qsizetype
-    bpl, QImage::Format format, bool readOnly, QImageCleanupFunction
-    cleanupFunction, void *cleanupInfo)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'const QImageData *QImageData::get(const QImage &img)': takes in
     Python what 'QImageData *QImageData::get(QImage &img)' takes.
-  - Qt's 'reads the data member QImageCleanupFunction
-    QImageData::cleanupFunction': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member void * QImageData::cleanupInfo': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member QImageCleanupFunction
+    QImageData::cleanupFunction': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member void * QImageData::cleanupInfo': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -367,6 +365,78 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     return QImageData._cuteAt(address)
 
   @staticmethod
+  @overload(int, int, int, QImage.Format, bool)
+  @overload(int, int, int, QImage.Format, bool, int)
+  @overload(int, int, int, QImage.Format, bool, NoneType)
+  @overload(int, int, int, QImage.Format, bool, int, object)
+  @overload(int, int, int, QImage.Format, bool, NoneType, object)
+  def create(
+      w: int,
+      h: int,
+      bpl: int,
+      format: QImage.Format,
+      readOnly: bool,
+      cleanupFunction: Optional[int] = None,
+      cleanupInfo: object = None,
+  ) -> Tuple[Optional[QImageData], int]:
+    """
+    Calls Qt's 'QImageData *QImageData::create(uchar *data, int w, int h,
+    qsizetype bpl, QImage::Format format, bool readOnly,
+    QImageCleanupFunction cleanupFunction, void *cleanupInfo)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimagedata.html#create
+
+    Parameters
+    ----------
+
+    w : int
+      Passed on as it is.
+
+    h : int
+      Passed on as it is.
+
+    bpl : int
+      Passed on as it is.
+
+    format : QImage.Format
+      Passed on as its number.
+
+    readOnly : bool
+      Passed on as it is.
+
+    cleanupFunction : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    cleanupInfo : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[Optional[QImageData], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'data'.
+    """
+    #  QImageData *QImageData::create(uchar *data, int w, int h, qsizetype
+    #      bpl, QImage::Format format, bool readOnly, QImageCleanupFunction
+    #      cleanupFunction, void *cleanupInfo)
+    cleanupInfo = CuteMixin._memoryOf(cleanupInfo, None, True)
+    data = ctypes.c_ubyte()
+    address = Rituals.call(
+        'ritual_ZN10QImageData6createEPhiixN6QImage6FormatEbPFvPvES3_',
+        ctypes.addressof(data), w, h, bpl, format.value, readOnly,
+        cleanupFunction, cleanupInfo[0],
+    )
+    given = QImageData._cuteAt(address)
+    return given, data.value
+
+  @staticmethod
   @overload(QImage)
   def get(img: QImage) -> Optional[QImageData]:
     """
@@ -476,6 +546,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
   ro_data = Field()
   has_alpha_clut = Field()
   is_cached = Field()
+  cleanupFunction = Field()
+  cleanupInfo = Field()
   paintEngine = Field()
   colorSpace = Field()
 
@@ -641,6 +713,24 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member uint QImageData::is_cached
     return self.uglySide.call('ritual_get_10QImageData9is_cached')
+
+  @cleanupFunction.GET
+  def _getCleanupFunction(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QImageCleanupFunction
+    QImageData::cleanupFunction'.
+    """
+    #  reads the data member QImageCleanupFunction
+    #      QImageData::cleanupFunction
+    return self.uglySide.call('ritual_get_10QImageData15cleanupFunction')
+
+  @cleanupInfo.GET
+  def _getCleanupInfo(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QImageData::cleanupInfo'.
+    """
+    #  reads the data member void * QImageData::cleanupInfo
+    return self.uglySide.call('ritual_get_10QImageData11cleanupInfo')
 
   @paintEngine.GET
   def _getPaintEngine(self) -> Optional[QPaintEngine]:

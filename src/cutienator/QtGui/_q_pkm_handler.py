@@ -60,8 +60,9 @@ class QPkmHandler(QTextureFileHandler):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 leans on 'QPkmHandler.
+  2 of the 5 functions Qt declares: 1 forbidden; 1 leans on
+  'lcQtGuiTextureIO()', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -159,21 +160,15 @@ class QPkmHandler(QTextureFileHandler):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QPkmHandler::QPkmHandler()': the compiler refuses its ritual as
-      it would be written here: call to implicitly-deleted default
-      constructor of 'CuteQPkmHandler'.
-    - Qt's 'QPkmHandler::QPkmHandler(const QPkmHandler &other)': leans on
-      'QPkmHandler::read()', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+    Qt's 'QPkmHandler::QPkmHandler(const QPkmHandler &other)': leans on
+    'lcQtGuiTextureIO()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QPkmHandler.__init__' has no cute function yet. Qt's "
-        "'QPkmHandler::QPkmHandler()': the compiler refuses its ritual as "
-        "it would be written here: call to implicitly-deleted default "
-        "constructor of 'CuteQPkmHandler'. Qt's "
         "'QPkmHandler::QPkmHandler(const QPkmHandler &other)': leans on "
-        "'QPkmHandler::read()', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'lcQtGuiTextureIO()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,7 +22,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,15 +54,22 @@ class Node(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGSceneDesc::Node that has a ritual and that
   Python can call so far, 1 name in all: 'cleanupChildren'. It can be made
   from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QSSGSceneDesc::Node that Python can read are attributes, 8 in all: 'name',
-  'scene', 'obj', 'children', 'properties', 'id', 'runtimeType', 'nodeType';
-  see the section 'NAMESPACE'.
+  QSSGSceneDesc::Node that Python can read are attributes, 6 in all: 'name',
+  'scene', 'obj', 'id', 'runtimeType', 'nodeType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGSceneDesc::Node::~Node()': the destructor: Python removes its
     C++ QSSGSceneDesc::Node by it, and has no other use for it.
+  - Qt's 'reads the data member ChildList QSSGSceneDesc::Node::children': a
+    list of 'QSSGSceneDesc::Node', whose class has no rituals of that list,
+    so its cute class makes no kind of list of it.
+  - Qt's 'reads the data member PropertyList
+    QSSGSceneDesc::Node::properties': a list of 'QSSGSceneDesc::Property',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
 
   What to expect
   --------------
@@ -131,8 +137,6 @@ class Node(CuteMixin, metaclass=MetaCute):
   name = Field()
   scene = Field()
   obj = Field()
-  children = Field()
-  properties = Field()
   id = Field()
   runtimeType = Field()
   nodeType = Field()
@@ -175,32 +179,6 @@ class Node(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_13QSSGSceneDesc4Node3obj')
     from ..QtCore import QObject
     return QObject._cuteAt(address)
-
-  @children.GET
-  def _getChildren(self) -> QList[Node]:
-    """
-    Reads Qt's data member 'QSSGSceneDesc::Node::ChildList
-    QSSGSceneDesc::Node::children' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QSSGSceneDesc::Node. It keeps this object alive while it is held.
-    """
-    #  reads the data member ChildList QSSGSceneDesc::Node::children
-    address = self.uglySide.call('ritual_get_13QSSGSceneDesc4Node8children')
-    return QList[Node]._cuteInside(address, self)
-
-  @properties.GET
-  def _getProperties(self) -> QList[QSSGSceneDesc.Property]:
-    """
-    Reads Qt's data member 'QSSGSceneDesc::Node::PropertyList
-    QSSGSceneDesc::Node::properties' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QSSGSceneDesc::Node. It keeps this object alive while it is held.
-    """
-    #  reads the data member PropertyList QSSGSceneDesc::Node::properties
-    address = self.uglySide.call(
-        'ritual_get_13QSSGSceneDesc4Node10properties',
-    )
-    return QList[QSSGSceneDesc.Property]._cuteInside(address, self)
 
   @id.GET
   def _getId(self) -> int:
@@ -277,38 +255,6 @@ class Node(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_13QSSGSceneDesc4Node3obj',
         self._addressOf(value, 'QObject'),
-    )
-
-  @children.SET
-  def _setChildren(self, value: QList[Node]) -> None:
-    """
-    Writes Qt's data member 'QSSGSceneDesc::Node::ChildList
-    QSSGSceneDesc::Node::children'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Node](value)
-    if not isinstance(value, QList[Node]):
-      raise TypeException('children', value, QList[Node])
-    #  writes the data member ChildList QSSGSceneDesc::Node::children
-    self.uglySide.call(
-        'ritual_set_13QSSGSceneDesc4Node8children', self._valueOf(value),
-    )
-
-  @properties.SET
-  def _setProperties(self, value: QList[QSSGSceneDesc.Property]) -> None:
-    """
-    Writes Qt's data member 'QSSGSceneDesc::Node::PropertyList
-    QSSGSceneDesc::Node::properties'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGSceneDesc.Property](value)
-    if not isinstance(value, QList[QSSGSceneDesc.Property]):
-      raise TypeException('properties', value, QList[QSSGSceneDesc.Property])
-    #  writes the data member PropertyList QSSGSceneDesc::Node::properties
-    self.uglySide.call(
-        'ritual_set_13QSSGSceneDesc4Node10properties', self._valueOf(value),
     )
 
   @id.SET

@@ -37,11 +37,12 @@ class QSqlCachedResult(QSqlResult):
   -----------
 
   Every function of Qt's QSqlCachedResult that has a ritual and that Python
-  can call so far, 15 names in all: 'd_func', 'init', 'cleanup',
+  can call so far, 16 names in all: 'd_func', 'init', 'cleanup',
   'clearValues', 'data', 'isNull', 'fetch', 'fetchNext', 'fetchPrevious',
-  'fetchFirst', 'fetchLast', 'colCount', 'detachFromResultSet',
-  'setNumericalPrecisionPolicy', 'cacheNext'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'fetchFirst', 'fetchLast', 'colCount', 'virtual_hook',
+  'detachFromResultSet', 'setNumericalPrecisionPolicy', 'cacheNext'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +54,6 @@ class QSqlCachedResult(QSqlResult):
     names 'QSqlCachedResult::ValueCache', which has no cute class yet.
   - Qt's 'ValueCache &QSqlCachedResult::cache()': gives 'QList<QVariant>',
     which has no cute class yet.
-  - Qt's 'void QSqlCachedResult::virtual_hook(int id, void *data)': names
-    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -365,6 +364,33 @@ class QSqlCachedResult(QSqlResult):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QSqlCachedResult9fetchLastEv'
     return self.uglySide.call(ritual)
+
+  @overload(int, object)
+  def virtual_hook(self, id: int, data: object) -> None:
+    """
+    Calls Qt's 'void QSqlCachedResult::virtual_hook(int id, void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlcachedresult.html#virtual_hook
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSqlCachedResult::virtual_hook(int id, void *data)
+    data = self._memoryOf(data, None, True)
+    ritual = 'ritual_ZN16QSqlCachedResult12virtual_hookEiPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QSqlCachedResult12virtual_hookEiPv'
+    self.uglySide.call(ritual, id, data[0])
 
   def detachFromResultSet(self) -> None:
     """

@@ -21,8 +21,9 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QItemSelectionModel, QList
-from . import QAbstractItemViewPrivate, QListView
+from . import QAbstractItemView, QAbstractItemViewPrivate, QListView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -60,23 +61,24 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QListViewPrivate that has a ritual and that Python
-  can call so far, 40 names in all: 'q_func', 'clear', 'prepareItemsLayout',
+  can call so far, 42 names in all: 'q_func', 'clear', 'prepareItemsLayout',
   'doItemsLayout', 'intersectingSet', 'resetBatchStartRow', 'batchStartRow',
   'contentsSize', 'setContentsSize', 'flipX', 'viewItemRect',
   'indexToListViewItem', 'listViewItemToIndex', 'hasRectForIndex',
   'rectForIndex', 'cellRectForIndex', 'viewUpdateGeometries',
   'mapToViewport', 'closestIndex', 'itemSize', 'selectionAllowed',
-  'selection', 'selectAll', 'dropOn', 'accessibleChildIndex', 'setGridSize',
-  'gridSize', 'setWrapping', 'isWrapping', 'setSpacing', 'spacing',
-  'setSelectionRectVisible', 'isSelectionRectVisible', 'modelIndex',
-  'isHidden', 'hiddenRowIds', 'isHiddenOrDisabled', 'scrollElasticBandBy',
-  'draggablePaintPairs', 'emitIndexesMoved'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QListViewPrivate that Python can read are attributes, 18 in
-  all: 'commonListView', 'wrap', 'space', 'grid', 'flow', 'movement',
-  'resizeMode', 'layoutMode', 'viewMode', 'modeProperties', 'layoutBounds',
-  'column', 'uniformItemSizes', 'cachedItemSize', 'batchSize', 'elasticBand',
-  'showElasticBand', 'itemAlignment'; see the section 'NAMESPACE'.
+  'selection', 'selectAll', 'position', 'dropOn', 'accessibleChildIndex',
+  'setGridSize', 'gridSize', 'setWrapping', 'isWrapping', 'setSpacing',
+  'spacing', 'setSelectionRectVisible', 'isSelectionRectVisible',
+  'modelIndex', 'isHidden', 'hiddenRowIds', 'isHiddenOrDisabled',
+  'removeCurrentAndDisabled', 'scrollElasticBandBy', 'draggablePaintPairs',
+  'emitIndexesMoved'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QListViewPrivate that Python can read are
+  attributes, 18 in all: 'commonListView', 'wrap', 'space', 'grid', 'flow',
+  'movement', 'resizeMode', 'layoutMode', 'viewMode', 'modeProperties',
+  'layoutBounds', 'column', 'uniformItemSizes', 'cachedItemSize',
+  'batchSize', 'elasticBand', 'showElasticBand', 'itemAlignment'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,19 +93,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   - Qt's 'int QListViewPrivate::verticalScrollToValue(const QModelIndex
     &index, const QRect &rect, QListView::ScrollHint hint) const': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QAbstractItemView::DropIndicatorPosition
-    QListViewPrivate::position(const QPoint &pos, const QRect &rect, const
-    QModelIndex &idx) const': gives the enum
-    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
-    here.
-  - Qt's 'void QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex>
-    *indexes, const QModelIndex &current) const': names 'QList<QModelIndex>',
-    which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 49 functions Qt declares: 1 leans on 'QAbstractItemViewPrivate.
 
   What to expect
   --------------
@@ -117,9 +106,8 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QListViewPrivate.
   - Each name of Qt's QListViewPrivate that has no cute function yet,
-    '__init__', 'horizontalScrollToValue', 'removeCurrentAndDisabled',
-    'verticalScrollToValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'horizontalScrollToValue', 'verticalScrollToValue', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QListViewPrivate, each a class in here as in
@@ -834,6 +822,56 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     from ..QtCore import QItemSelection
     return QItemSelection._cuteOwning(address)
 
+  @overload(QPoint, QRect, QModelIndex)
+  def position(
+      self,
+      pos: QPoint,
+      rect: QRect,
+      idx: QModelIndex,
+  ) -> QAbstractItemView.DropIndicatorPosition:
+    """
+    Calls Qt's 'QAbstractItemView::DropIndicatorPosition
+    QListViewPrivate::position(const QPoint &pos, const QRect &rect, const
+    QModelIndex &idx) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistviewprivate.html#position
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    idx : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QAbstractItemView.DropIndicatorPosition
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QAbstractItemView.DropIndicatorPosition(number)' gives.
+    """
+    #  QAbstractItemView::DropIndicatorPosition
+    #      QListViewPrivate::position(const QPoint &pos, const QRect &rect,
+    #      const QModelIndex &idx) const
+    ritual = (
+        'ritual_ZNK16QListViewPrivate8positionERK6QPointRK5QRectRK11QModelI'
+        'ndex')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16QListViewPrivate8positionERK6QPointRK5QRectRK11Q'
+          'ModelIndex')
+    return QAbstractItemView.DropIndicatorPosition(self.uglySide.call(
+        ritual, self._valueOf(pos), self._valueOf(rect), self._valueOf(idx),
+    ))
+
   @overload(QModelIndex)
   def accessibleChildIndex(self, index: QModelIndex) -> int:
     """
@@ -1372,20 +1410,19 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QListViewPrivate::QListViewPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's 'QListViewPrivate::QListViewPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistviewprivate.html#QListViewPrivate
     """
-    raise NotImplementedError(
-        "'QListViewPrivate.__init__' has no cute function yet. Qt's "
-        "'QListViewPrivate::QListViewPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QListViewPrivate::QListViewPrivate()
+    self._noteCreation(QListViewPrivate, lambda: Rituals.call(
+        'ritual_ZN16QListViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1582,6 +1619,41 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     )
     return given, row.value, col.value
 
+  @overload(int, QModelIndex)
+  @overload(NoneType, QModelIndex)
+  def removeCurrentAndDisabled(
+      self,
+      indexes: Optional[int],
+      current: QModelIndex,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex> *indexes,
+    const QModelIndex &current) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistviewprivate.html#removeCurrentAndDisabled
+
+    Parameters
+    ----------
+
+    indexes : Optional[int]
+      The address of a 'QList<QModelIndex>', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    current : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+    """
+    #  void QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex>
+    #      *indexes, const QModelIndex &current) const
+    self.uglySide.call(
+        'ritual_ZNK16QListViewPrivate24removeCurrentAndDisabledEP5QListI11Q'
+        'ModelIndexERKS1_',
+        indexes, self._valueOf(current),
+    )
+
   @overload(int, int)
   def scrollElasticBandBy(self, dx: int, dy: int) -> None:
     """
@@ -1641,20 +1713,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
         "yet. Qt's 'int QListViewPrivate::horizontalScrollToValue(const "
         "QModelIndex &index, const QRect &rect, QListView::ScrollHint hint) "
         "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def removeCurrentAndDisabled(*__, **_) -> Never:
-    """
-    Qt's 'void QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex>
-    *indexes, const QModelIndex &current) const': names 'QList<QModelIndex>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QListViewPrivate.removeCurrentAndDisabled' has no cute function "
-        "yet. Qt's 'void "
-        "QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex> "
-        "*indexes, const QModelIndex &current) const': names "
-        "'QList<QModelIndex>', which has no cute class yet.")
 
   @staticmethod
   def verticalScrollToValue(*__, **_) -> Never:

@@ -22,7 +22,8 @@ from ..QtCore import QAbstractListModel, QHash
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QByteArray, QLocale, QMetaObject, QModelIndex
+  from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,10 +43,11 @@ class QQuickWeekNumberModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QQuickWeekNumberModel that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'roleNames', 'data',
-  'rowCount', 'monthChanged', 'yearChanged', 'localeChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 13 names in all: 'metaObject', 'month', 'year',
+  'locale', 'weekNumberAt', 'indexOf', 'roleNames', 'data', 'rowCount',
+  'monthChanged', 'yearChanged', 'localeChanged', 'd_func'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,20 +56,17 @@ class QQuickWeekNumberModel(QAbstractListModel):
     Qt's own inner workings.
   - Qt's 'int QQuickWeekNumberModel::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickWeekNumberModelPrivate *QQuickWeekNumberModel::d_func()':
-    gives 'QQuickWeekNumberModelPrivate', which has no cute class yet.
   - Qt's 'const QQuickWeekNumberModelPrivate *QQuickWeekNumberModel::d_func()
-    const': gives 'QQuickWeekNumberModelPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickWeekNumberModelPrivate
+    *QQuickWeekNumberModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  14 of the 25 functions Qt declares: 8 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickWeekNumberModel; 1 leans on 'vtable for
-  QQuickWeekNumberModel', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  9 of the 25 functions Qt declares: 4 leans on 'QQuickWeekNumberModel; 2 not
+  a gap; 2 forbidden; 1 leans on 'vtable for QQuickWeekNumberModel', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -84,9 +83,8 @@ class QQuickWeekNumberModel(QAbstractListModel):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickWeekNumberModel that has no cute function yet,
-    '__init__', 'indexOf', 'locale', 'month', 'setLocale', 'setMonth',
-    'setYear', 'weekNumberAt', 'year', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'setLocale', 'setMonth', 'setYear', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +98,9 @@ class QQuickWeekNumberModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWeekNumberModel'
+  #  The signals Qt declares in QQuickWeekNumberModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('monthChanged', 'yearChanged', 'localeChanged')
 
   #  Fallback Variables
 
@@ -134,6 +135,80 @@ class QQuickWeekNumberModel(QAbstractListModel):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def month(self) -> int:
+    """
+    Calls Qt's 'int QQuickWeekNumberModel::month() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbermodel.html#month
+    """
+    #  int QQuickWeekNumberModel::month() const
+    return self.uglySide.call('ritual_ZNK21QQuickWeekNumberModel5monthEv')
+
+  def year(self) -> int:
+    """
+    Calls Qt's 'int QQuickWeekNumberModel::year() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbermodel.html#year
+    """
+    #  int QQuickWeekNumberModel::year() const
+    return self.uglySide.call('ritual_ZNK21QQuickWeekNumberModel4yearEv')
+
+  def locale(self) -> QLocale:
+    """
+    Calls Qt's 'QLocale QQuickWeekNumberModel::locale() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbermodel.html#locale
+
+    Returns
+    -------
+
+    QLocale
+      A new cute QLocale around the copy Qt gave back. Python owns it.
+    """
+    #  QLocale QQuickWeekNumberModel::locale() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QQuickWeekNumberModel6localeEv',
+    )
+    from ..QtCore import QLocale
+    return QLocale._cuteOwning(address)
+
+  @overload(int)
+  def weekNumberAt(self, index: int) -> int:
+    """
+    Calls Qt's 'int QQuickWeekNumberModel::weekNumberAt(int index) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickweeknumbermodel.html#weekNumberAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  int QQuickWeekNumberModel::weekNumberAt(int index) const
+    return self.uglySide.call(
+        'ritual_ZNK21QQuickWeekNumberModel12weekNumberAtEi', index,
+    )
+
+  @overload(int)
+  def indexOf(self, weekNumber: int) -> int:
+    """
+    Calls Qt's 'int QQuickWeekNumberModel::indexOf(int weekNumber) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbermodel.html#indexOf
+
+    Parameters
+    ----------
+
+    weekNumber : int
+      Passed on as it is.
+    """
+    #  int QQuickWeekNumberModel::indexOf(int weekNumber) const
+    return self.uglySide.call(
+        'ritual_ZNK21QQuickWeekNumberModel7indexOfEi', weekNumber,
+    )
 
   def roleNames(self) -> QHash[int, QByteArray]:
     """
@@ -297,119 +372,61 @@ class QQuickWeekNumberModel(QAbstractListModel):
     #  void QQuickWeekNumberModel::localeChanged()
     self.uglySide.call('ritual_ZN21QQuickWeekNumberModel13localeChangedEv')
 
-  @staticmethod
-  def indexOf(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'int QQuickWeekNumberModel::indexOf(int weekNumber) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickWeekNumberModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberModel.indexOf' has no cute function yet. Qt's "
-        "'int QQuickWeekNumberModel::indexOf(int weekNumber) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickWeekNumberModelPrivate'.")
+    Calls Qt's 'QQuickWeekNumberModelPrivate
+    *QQuickWeekNumberModel::d_func()'.
 
-  @staticmethod
-  def locale(*__, **_) -> Never:
-    """
-    Qt's 'QLocale QQuickWeekNumberModel::locale() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const
-    QQuickWeekNumberModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberModel.locale' has no cute function yet. Qt's "
-        "'QLocale QQuickWeekNumberModel::locale() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickWeekNumberModelPrivate'.")
+    Qt's own words: https://doc.qt.io/qt-6/qquickweeknumbermodel.html#d_func
 
-  @staticmethod
-  def month(*__, **_) -> Never:
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickWeekNumberModelPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    Qt's 'int QQuickWeekNumberModel::month() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickWeekNumberModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberModel.month' has no cute function yet. Qt's 'int "
-        "QQuickWeekNumberModel::month() const': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type 'const "
-        "QQuickWeekNumberModelPrivate'.")
+    #  QQuickWeekNumberModelPrivate *QQuickWeekNumberModel::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickWeekNumberModel6d_funcEv')
 
   @staticmethod
   def setLocale(*__, **_) -> Never:
     """
-    Qt's 'void QQuickWeekNumberModel::setLocale(const QLocale &locale)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickWeekNumberModelPrivate'.
+    Qt's 'void QQuickWeekNumberModel::setLocale(const QLocale &locale)':
+    leans on 'QQuickWeekNumberModel::localeChanged()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberModel.setLocale' has no cute function yet. Qt's "
         "'void QQuickWeekNumberModel::setLocale(const QLocale &locale)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuickWeekNumberModelPrivate'.")
+        "leans on 'QQuickWeekNumberModel::localeChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setMonth(*__, **_) -> Never:
     """
-    Qt's 'void QQuickWeekNumberModel::setMonth(int month)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type
-    'QQuickWeekNumberModelPrivate'.
+    Qt's 'void QQuickWeekNumberModel::setMonth(int month)': leans on
+    'QQuickWeekNumberModel::monthChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberModel.setMonth' has no cute function yet. Qt's "
-        "'void QQuickWeekNumberModel::setMonth(int month)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QQuickWeekNumberModelPrivate'.")
+        "'void QQuickWeekNumberModel::setMonth(int month)': leans on "
+        "'QQuickWeekNumberModel::monthChanged()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setYear(*__, **_) -> Never:
     """
-    Qt's 'void QQuickWeekNumberModel::setYear(int year)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuickWeekNumberModelPrivate'.
+    Qt's 'void QQuickWeekNumberModel::setYear(int year)': leans on
+    'QQuickWeekNumberModel::yearChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickWeekNumberModel.setYear' has no cute function yet. Qt's "
-        "'void QQuickWeekNumberModel::setYear(int year)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QQuickWeekNumberModelPrivate'.")
-
-  @staticmethod
-  def weekNumberAt(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickWeekNumberModel::weekNumberAt(int index) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickWeekNumberModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberModel.weekNumberAt' has no cute function yet. "
-        "Qt's 'int QQuickWeekNumberModel::weekNumberAt(int index) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'const QQuickWeekNumberModelPrivate'.")
-
-  @staticmethod
-  def year(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickWeekNumberModel::year() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickWeekNumberModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickWeekNumberModel.year' has no cute function yet. Qt's 'int "
-        "QQuickWeekNumberModel::year() const': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'const "
-        "QQuickWeekNumberModelPrivate'.")
+        "'void QQuickWeekNumberModel::setYear(int year)': leans on "
+        "'QQuickWeekNumberModel::yearChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

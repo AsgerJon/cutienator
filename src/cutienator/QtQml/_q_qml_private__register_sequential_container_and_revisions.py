@@ -42,9 +42,9 @@ class RegisterSequentialContainerAndRevisions(CuteMixin, metaclass=MetaCute):
   No function of Qt's QQmlPrivate::RegisterSequentialContainerAndRevisions
   yet. It can be made from Python, in 2 ways; see '__init__'. The data
   members of Qt's QQmlPrivate::RegisterSequentialContainerAndRevisions that
-  Python can read are attributes, 6 in all: 'structVersion', 'uri',
-  'version', 'classInfoMetaObject', 'typeId', 'metaSequence'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 7 in all: 'structVersion', 'uri',
+  'version', 'classInfoMetaObject', 'typeId', 'metaSequence', 'qmlTypeIds';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +53,9 @@ class RegisterSequentialContainerAndRevisions(CuteMixin, metaclass=MetaCute):
     ~RegisterSequentialContainerAndRevisions()': the destructor: Python
     removes its C++ QQmlPrivate::RegisterSequentialContainerAndRevisions by
     it, and has no other use for it.
-  - Qt's 'reads the data member QList<int> *
-    QQmlPrivate::RegisterSequentialContainerAndRevisions::qmlTypeIds': gives
-    'QList<int>', which has no cute class yet.
+  - Qt's 'writes the data member QList<int> *
+    QQmlPrivate::RegisterSequentialContainerAndRevisions::qmlTypeIds': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,6 +109,7 @@ class RegisterSequentialContainerAndRevisions(CuteMixin, metaclass=MetaCute):
   classInfoMetaObject = Field()
   typeId = Field()
   metaSequence = Field()
+  qmlTypeIds = Field()
 
   #  Virtual Variables
 
@@ -214,6 +215,19 @@ class RegisterSequentialContainerAndRevisions(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QMetaSequence
     return QMetaSequence._cuteInside(address, self)
+
+  @qmlTypeIds.GET
+  def _getQmlTypeIds(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<int> *
+    QQmlPrivate::RegisterSequentialContainerAndRevisions::qmlTypeIds'.
+    """
+    #  reads the data member QList<int> *
+    #      QQmlPrivate::RegisterSequentialContainerAndRevisions::qmlTypeIds
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions1'
+        '0qmlTypeIds',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -42,11 +42,11 @@ class QStackedWidget(QFrame):
   -----------
 
   Every function of Qt's QStackedWidget that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'addWidget',
+  call so far, 17 names in all: 'metaObject', 'tr', 'addWidget',
   'insertWidget', 'removeWidget', 'currentWidget', 'currentIndex', 'indexOf',
   'widget', 'count', 'setCurrentIndex', 'setCurrentWidget', 'currentChanged',
-  'widgetRemoved', 'widgetAdded', 'event'. It can be made from Python, in 1
-  way; see '__init__'.
+  'widgetRemoved', 'widgetAdded', 'event', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +57,8 @@ class QStackedWidget(QFrame):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QStackedWidget::~QStackedWidget()': the destructor: Python never
     removes a C++ QStackedWidget.
-  - Qt's 'QStackedWidgetPrivate *QStackedWidget::d_func()': gives
-    'QStackedWidgetPrivate', which has no cute class yet.
-  - Qt's 'const QStackedWidgetPrivate *QStackedWidget::d_func() const': gives
-    'QStackedWidgetPrivate', which has no cute class yet.
+  - Qt's 'const QStackedWidgetPrivate *QStackedWidget::d_func() const': takes
+    in Python what 'QStackedWidgetPrivate *QStackedWidget::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -137,6 +135,9 @@ class QStackedWidget(QFrame):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStackedWidget'
+  #  The signals Qt declares in QStackedWidget, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('currentChanged', 'widgetRemoved', 'widgetAdded')
 
   #  A C++ QStackedWidget Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -487,3 +488,19 @@ class QStackedWidget(QFrame):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QStackedWidget5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QStackedWidgetPrivate *QStackedWidget::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstackedwidget.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStackedWidgetPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QStackedWidgetPrivate *QStackedWidget::d_func()
+    return self.uglySide.call('ritual_ZN14QStackedWidget6d_funcEv')

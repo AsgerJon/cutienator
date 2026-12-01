@@ -25,7 +25,7 @@ from ..QtCore import QList, QObject
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickParticleAffector, QQuickParticleData
@@ -59,7 +59,7 @@ class QQuickParticleSystem(QQuickItem):
   -----------
 
   Every function of Qt's QQuickParticleSystem that has a ritual and that
-  Python can call so far, 45 names in all: 'metaObject', 'tr', 'isRunning',
+  Python can call so far, 46 names in all: 'metaObject', 'tr', 'isRunning',
   'count', 'systemInitialized', 'runningChanged', 'pausedChanged',
   'emptyChanged', 'start', 'stop', 'restart', 'pause', 'resume', 'reset',
   'setRunning', 'setPaused', 'duration', 'componentComplete',
@@ -69,15 +69,15 @@ class QQuickParticleSystem(QQuickItem):
   'updateCurrentTime', 'registerParticlePainter', 'registerParticleEmitter',
   'finishRegisteringParticleEmitter', 'registerParticleAffector',
   'registerParticleGroup', 'unregisterParticlePainter',
-  'unregisterParticleEmitter', 'unregisterParticleAffector', 'stateRedirect',
-  'isPaused', 'isEmpty', 'searchNextFreeGroupId', 'emitterAdded',
-  'postProcessEmitters', 'initGroups'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QQuickParticleSystem that Python
-  can read are attributes, 15 in all: 'bySysIdx', 'stateEngine',
-  'nextFreeGroupId', 'm_animation', 'm_running', 'm_debugMode', 'timeInt',
-  'initialized', 'particleCount', 'm_groups', 'm_nextIndex',
-  'm_componentComplete', 'm_paused', 'm_allDead', 'm_empty'; see the section
-  'NAMESPACE'.
+  'unregisterParticleEmitter', 'unregisterParticleAffector',
+  'statePropertyRedirect', 'stateRedirect', 'isPaused', 'isEmpty',
+  'searchNextFreeGroupId', 'emitterAdded', 'postProcessEmitters',
+  'initGroups'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickParticleSystem that Python can read are
+  attributes, 15 in all: 'bySysIdx', 'stateEngine', 'nextFreeGroupId',
+  'm_animation', 'm_running', 'm_debugMode', 'timeInt', 'initialized',
+  'particleCount', 'm_groups', 'm_nextIndex', 'm_componentComplete',
+  'm_paused', 'm_allDead', 'm_empty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,10 +88,6 @@ class QQuickParticleSystem(QQuickItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickParticleSystem::~QQuickParticleSystem()': the destructor:
     Python never removes a C++ QQuickParticleSystem.
-  - Qt's 'void
-    QQuickParticleSystem::statePropertyRedirect(QQmlListProperty<QObject>
-    *prop, QObject *value)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -112,9 +108,6 @@ class QQuickParticleSystem(QQuickItem):
   - Qt tells when it has removed the C++ QQuickParticleSystem. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickParticleSystem that has no cute function yet,
-    'statePropertyRedirect', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +155,43 @@ class QQuickParticleSystem(QQuickItem):
     return Rituals.call(
         'ritual_ZN20QQuickParticleSystem2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def statePropertyRedirect(
+      prop: Optional[int],
+      value: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickParticleSystem::statePropertyRedirect(QQmlListProperty<QObject>
+    *prop, QObject *value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickparticlesystem.html#statePropertyRedirect
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    value : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickParticleSystem::statePropertyRedirect(
+    #      QQmlListProperty<QObject> *prop, QObject *value)
+    Rituals.call(
+        'ritual_ZN20QQuickParticleSystem21statePropertyRedirectEP16QQmlList'
+        'PropertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(value, 'QObject'),
     )
 
   @staticmethod
@@ -216,6 +246,11 @@ class QQuickParticleSystem(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickParticleSystem'
+  #  The signals Qt declares in QQuickParticleSystem, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'systemInitialized', 'runningChanged', 'pausedChanged', 'emptyChanged',
+  )
 
   #  A C++ QQuickParticleSystem Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1506,18 +1541,3 @@ class QQuickParticleSystem(QQuickItem):
     """
     #  void QQuickParticleSystem::initGroups()
     self.uglySide.call('ritual_ZN20QQuickParticleSystem10initGroupsEv')
-
-  @staticmethod
-  def statePropertyRedirect(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickParticleSystem::statePropertyRedirect(QQmlListProperty<QObject>
-    *prop, QObject *value)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickParticleSystem.statePropertyRedirect' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickParticleSystem::statePropertyRedirect(QQmlListProperty<QObjec"
-        "t> *prop, QObject *value)': names 'QQmlListProperty<QObject>', "
-        "which has no cute class yet.")

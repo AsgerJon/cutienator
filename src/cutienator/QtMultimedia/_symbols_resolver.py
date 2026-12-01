@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
@@ -22,7 +23,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,8 +39,9 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's SymbolsResolver that has a ritual and that Python
-  can call so far, 2 names in all: 'isLazyLoadEnabled', 'isLoaded'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  can call so far, 5 names in all: 'isLazyLoadEnabled', 'isLoaded',
+  'initOptionalFunction', 'initFunction', 'checkLibrariesLoaded'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   SymbolsResolver that Python can read are attributes, 1 in all:
   'm_libLoggingName'; see the section 'NAMESPACE'.
 
@@ -48,15 +50,6 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'SymbolsResolver::~SymbolsResolver()': the destructor: Python never
     removes a C++ SymbolsResolver.
-  - Qt's 'SymbolsResolver::SymbolsResolver(const char *libLoggingName,
-    LibraryLoader loader)': takes a type Python has no way to hand over yet.
-  - Qt's 'QFunctionPointer SymbolsResolver::initOptionalFunction(const char
-    *name)': gives a type Python has no way to take yet.
-  - Qt's 'QFunctionPointer SymbolsResolver::initFunction(const char *name)':
-    gives a type Python has no way to take yet.
-  - Qt's 'void SymbolsResolver::checkLibrariesLoaded(SymbolsMarker *begin,
-    SymbolsMarker *end)': names 'SymbolsResolver::SymbolsMarker', which has
-    no cute class yet.
 
   What to expect
   --------------
@@ -69,10 +62,165 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ SymbolsResolver.
-  - Each name of Qt's SymbolsResolver that has no cute function yet,
-    'checkLibrariesLoaded', 'initFunction', 'initOptionalFunction', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside SymbolsResolver, each a class in here as in
+  #  C++.
+
+  class SymbolsMarker(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's SymbolsResolver::SymbolsMarker: a plain Python
+    object standing in front of one C++ SymbolsResolver::SymbolsMarker.
+
+    C++ hands a SymbolsResolver::SymbolsMarker around as a copy, so every C++
+    SymbolsResolver::SymbolsMarker behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's SymbolsResolver::SymbolsMarker yet. It can be made
+    from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'SymbolsResolver::SymbolsMarker::~SymbolsMarker()': the
+      destructor: Python removes its C++ SymbolsResolver::SymbolsMarker by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ SymbolsResolver::SymbolsMarker is created at the first use, not
+      by 'SymbolsResolver::SymbolsMarker(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a SymbolsResolver::SymbolsMarker back gives a copy
+      the ritual made for Python, in a new cute
+      SymbolsResolver::SymbolsMarker.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'SymbolsResolver::SymbolsMarker'
+
+    #  Qt's '~SymbolsResolver::SymbolsMarker()'. Naming it makes this a value
+    #  class: Python owns every C++ SymbolsResolver::SymbolsMarker behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15SymbolsResolver13SymbolsMarkerD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SymbolsMarker:
+      """
+      Gives a new SymbolsResolver::SymbolsMarker made by Qt's copy
+      constructor: a C++ SymbolsResolver::SymbolsMarker of its own, which
+      Python owns, holding what this one holds.
+      """
+      return SymbolsResolver.SymbolsMarker(self)
+
+    def __deepcopy__(self, memo: dict) -> SymbolsMarker:
+      """As '__copy__': C++ copies a SymbolsResolver::SymbolsMarker whole."""
+      return SymbolsResolver.SymbolsMarker(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'SymbolsResolver::SymbolsMarker::SymbolsMarker()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/symbolsresolver-symbolsmarker.html#SymbolsMarker
+      """
+      #  SymbolsResolver::SymbolsMarker::SymbolsMarker()
+      self._noteCreation(SymbolsResolver.SymbolsMarker, lambda: Rituals.call(
+          'ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: SymbolsResolver.SymbolsMarker) -> None:
+      """
+      Notes what was given, for Qt's
+      'SymbolsResolver::SymbolsMarker::SymbolsMarker(const
+      SymbolsResolver::SymbolsMarker &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/symbolsresolver-symbolsmarker.html#SymbolsMarker
+
+      Parameters
+      ----------
+
+      other : SymbolsResolver.SymbolsMarker
+        Passed on as a value: Qt reads the C++
+        SymbolsResolver::SymbolsMarker, which stays Python's own.
+      """
+      #  SymbolsResolver::SymbolsMarker::SymbolsMarker(const
+      #      SymbolsResolver::SymbolsMarker &other)
+      self._noteCreation(SymbolsResolver.SymbolsMarker, lambda: Rituals.call(
+          'ritual_ZN15SymbolsResolver13SymbolsMarkerC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +313,8 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  @overload(NoneType)
   @overload(str, str)
   @overload(str, NoneType)
   @overload(NoneType, str)
@@ -180,7 +330,7 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
   def __init__(
       self,
       libName: Optional[str],
-      version: Optional[str],
+      version: Optional[str] = '',
       libLoggingName: Optional[str] = None,
   ) -> None:
     """
@@ -198,7 +348,8 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
 
     version : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then ''.
 
     libLoggingName : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
@@ -210,6 +361,40 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15SymbolsResolverC1EPKcS1_S1_',
         self._bytesOf(libName), self._bytesOf(version),
         self._bytesOf(libLoggingName),
+    ))
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def __init__(
+      self,
+      libLoggingName: Optional[str],
+      loader: Optional[int],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'SymbolsResolver::SymbolsResolver(const
+    char *libLoggingName, LibraryLoader loader)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/symbolsresolver.html#SymbolsResolver
+
+    Parameters
+    ----------
+
+    libLoggingName : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    loader : Optional[int]
+      The address of a 'std::unique_ptr<QLibrary> (*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  SymbolsResolver::SymbolsResolver(const char *libLoggingName,
+    #      LibraryLoader loader)
+    self._noteCreation(SymbolsResolver, lambda: Rituals.call(
+        'ritual_ZN15SymbolsResolverC1EPKcPFSt10unique_ptrI8QLibrarySt14defa'
+        'ult_deleteIS3_EEvE',
+        self._bytesOf(libLoggingName), loader,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,37 +417,94 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def checkLibrariesLoaded(*__, **_) -> Never:
+  @overload(str)
+  @overload(NoneType)
+  def initOptionalFunction(self, name: Optional[str]) -> Optional[int]:
     """
-    Qt's 'void SymbolsResolver::checkLibrariesLoaded(SymbolsMarker *begin,
-    SymbolsMarker *end)': names 'SymbolsResolver::SymbolsMarker', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'SymbolsResolver.checkLibrariesLoaded' has no cute function yet. "
-        "Qt's 'void SymbolsResolver::checkLibrariesLoaded(SymbolsMarker "
-        "*begin, SymbolsMarker *end)': names "
-        "'SymbolsResolver::SymbolsMarker', which has no cute class yet.")
+    Calls Qt's 'QFunctionPointer SymbolsResolver::initOptionalFunction(const
+    char *name)'.
 
-  @staticmethod
-  def initFunction(*__, **_) -> Never:
-    """
-    Qt's 'QFunctionPointer SymbolsResolver::initFunction(const char *name)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'SymbolsResolver.initFunction' has no cute function yet. Qt's "
-        "'QFunctionPointer SymbolsResolver::initFunction(const char "
-        "*name)': gives a type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/symbolsresolver.html#initOptionalFunction
 
-  @staticmethod
-  def initOptionalFunction(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
     """
-    Qt's 'QFunctionPointer SymbolsResolver::initOptionalFunction(const char
-    *name)': gives a type Python has no way to take yet.
+    #  QFunctionPointer SymbolsResolver::initOptionalFunction(const char
+    #      *name)
+    return self.uglySide.call(
+        'ritual_ZN15SymbolsResolver20initOptionalFunctionEPKc',
+        self._bytesOf(name),
+    )
+
+  @overload(str)
+  @overload(NoneType)
+  def initFunction(self, name: Optional[str]) -> Optional[int]:
     """
-    raise NotImplementedError(
-        "'SymbolsResolver.initOptionalFunction' has no cute function yet. "
-        "Qt's 'QFunctionPointer SymbolsResolver::initOptionalFunction(const "
-        "char *name)': gives a type Python has no way to take yet.")
+    Calls Qt's 'QFunctionPointer SymbolsResolver::initFunction(const char
+    *name)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/symbolsresolver.html#initFunction
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer SymbolsResolver::initFunction(const char *name)
+    return self.uglySide.call(
+        'ritual_ZN15SymbolsResolver12initFunctionEPKc', self._bytesOf(name),
+    )
+
+  @overload(SymbolsMarker, SymbolsMarker)
+  @overload(SymbolsMarker, NoneType)
+  @overload(NoneType, SymbolsMarker)
+  @overload(NoneType, NoneType)
+  def checkLibrariesLoaded(
+      self,
+      begin: Optional[SymbolsMarker],
+      end: Optional[SymbolsMarker],
+  ) -> None:
+    """
+    Calls Qt's 'void SymbolsResolver::checkLibrariesLoaded(SymbolsMarker
+    *begin, SymbolsMarker *end)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/symbolsresolver.html#checkLibrariesLoaded
+
+    Parameters
+    ----------
+
+    begin : Optional[SymbolsMarker]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    end : Optional[SymbolsMarker]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void SymbolsResolver::checkLibrariesLoaded(SymbolsMarker *begin,
+    #      SymbolsMarker *end)
+    self.uglySide.call(
+        'ritual_ZN15SymbolsResolver20checkLibrariesLoadedEPNS_13SymbolsMark'
+        'erES1_',
+        self._addressOf(begin), self._addressOf(end),
+    )

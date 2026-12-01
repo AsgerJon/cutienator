@@ -17,12 +17,13 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
-from ..QtQml import QQmlJS
+from ..QtQml import QQmlDirParser, QQmlJS
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,15 +56,19 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSImporter that has a ritual and that Python can
-  call so far, 15 names in all: 'resourceFileMapper',
+  call so far, 29 names in all: 'resourceFileMapper',
   'setResourceFileMapper', 'metaDataMapper', 'setMetaDataMapper',
   'importHardCodedBuiltins', 'importQmldirs', 'importDirectory',
-  'builtinInternalNames', 'takeGlobalWarnings', 'importPaths',
-  'setImportPaths', 'clearCache', 'pathOfModule', 'useOptionalImports',
+  'importModule', 'builtinInternalNames', 'takeGlobalWarnings',
+  'importPaths', 'setImportPaths', 'clearCache', 'pathOfModule',
+  'runImportVisitor', 'builtinImportHelper', 'importHelper', 'processImport',
+  'insertAliases', 'insertExport', 'computeSeenVersion',
+  'importDependencies', 'createQmldirParserForFile', 'readQmltypes',
+  'readQmldir', 'readDirectory', 'setQualifiedNamesOn', 'useOptionalImports',
   'preferQmlFilesFromSourceFolder'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQmlJSImporter that Python can read
-  are attributes, 4 in all: 'm_importPaths', 'm_globalWarnings', 'm_mapper',
-  'm_metaDataMapper'; see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'm_importPaths', 'm_globalWarnings',
+  'm_builtins', 'm_mapper', 'm_metaDataMapper'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,39 +80,14 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'QHash<QString, QQmlJSScope::Ptr> QQmlJSImporter::importedFiles()
     const': gives a type Python has no way to take yet.
-  - Qt's 'ImportedTypes QQmlJSImporter::importModule(const QString &module,
-    quint8 precedence, const QString &prefix, QTypeRevision version,
-    QStringList *staticModuleList)': names 'QStringList', which has no cute
-    class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSImporter::jsGlobalObject()': gives a
     type Python has no way to take yet.
-  - Qt's 'void QQmlJSImporter::runImportVisitor(QQmlJS::AST::Node *rootNode,
-    const ImportVisitorPrerequisites &prerequisites)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
   - Qt's 'void QQmlJSImporter::setImportVisitor(ImportVisitor visitor)':
     takes a type Python has no way to hand over yet.
   - Qt's 'void QQmlJSImporter::setFlags(const QQmlJSImporterFlags &flags)':
     names 'QQmlJSImporterFlags', which has no cute class yet.
   - Qt's 'QQmlJSImporterFlags QQmlJSImporter::flags() const': gives the enum
     'QQmlJSImporterFlag', whose class cannot be named here.
-  - Qt's 'AvailableTypes QQmlJSImporter::builtinImportHelper()': gives a type
-    Python has no way to take yet.
-  - Qt's 'bool QQmlJSImporter::importHelper(const QString &module,
-    AvailableTypes *types, quint8 precedence, const QString &prefix,
-    QTypeRevision version, bool isDependency, bool isFile)': names
-    'QQmlJSImporter::AvailableTypes', which has no cute class yet.
-  - Qt's 'void QQmlJSImporter::processImport(const QQmlJS::Import
-    &importDescription, const Import &import, quint8 precedence,
-    AvailableTypes *types)': names 'QQmlJSImporter::Import', which has no
-    cute class yet.
-  - Qt's 'void QQmlJSImporter::insertAliases(const QQmlJS::ContextualType
-    &type, QQmlJSImporter::AvailableTypes *types)': names
-    'QQmlJSImporter::AvailableTypes', which has no cute class yet.
-  - Qt's 'void QQmlJSImporter::insertExport(const QQmlJS::ContextualType
-    &type, const QQmlJS::Export &valExport, const QString &qmlName,
-    QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
-    QQmlJSImporter::AvailableTypes *types) const': names 'QHash<QString,
-    QList<QQmlJSScope::Export>>', which has no cute class yet.
   - Qt's 'QQmlJSScope::Export QQmlJSImporter::resolveConflictingExports(const
     QQmlJS::Import &importDescription, const QQmlJSExportedScope &val, quint8
     precedence, QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
@@ -119,34 +99,18 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
     QQmlJSImporter::AvailableTypes *types, SeenVersion seenVersion) const':
     names 'QQmlJSExportedScope', which has no cute class yet.
-  - Qt's 'SeenVersion QQmlJSImporter::computeSeenVersion(const QQmlJS::Import
-    &importDescription, const QList<QQmlJS::Export> &existingExports,
-    QTypeRevision valExportVersion) const': gives the enum
-    'QQmlJSImporter::SeenVersion', whose class cannot be named here.
   - Qt's 'void QQmlJSImporter::insertExports(const QQmlJS::Import
     &importDescription, const QQmlJSExportedScope &val, const QString
     &cppName, quint8 precedence, QHash<QString, QList<QQmlJSScope::Export>>
     *seenExports, QQmlJSImporter::AvailableTypes *types)': names
     'QQmlJSExportedScope', which has no cute class yet.
-  - Qt's 'void QQmlJSImporter::importDependencies(const Import &import,
-    quint8 precedence, AvailableTypes *types, const QString &prefix,
-    QTypeRevision version, bool isDependency)': names
-    'QQmlJSImporter::Import', which has no cute class yet.
-  - Qt's 'QQmlDirParser QQmlJSImporter::createQmldirParserForFile(const
-    QString &filename, Import *import)': names 'QQmlJSImporter::Import',
-    which has no cute class yet.
-  - Qt's 'void QQmlJSImporter::readQmltypes(const QString &filename, Import
-    *result)': names 'QQmlJSImporter::Import', which has no cute class yet.
-  - Qt's 'Import QQmlJSImporter::readQmldir(const QString &dirname)': gives a
-    type Python has no way to take yet.
-  - Qt's 'Import QQmlJSImporter::readDirectory(const QString &directory)':
-    gives a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::Ptr QQmlJSImporter::localFile2QQmlJSScope(const
     QString &filePath)': gives a type Python has no way to take yet.
-  - Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import &import)':
-    names 'QQmlJSImporter::Import', which has no cute class yet.
   - Qt's 'QQmlJSImporter::~QQmlJSImporter()': the destructor: Python removes
     its C++ QQmlJSImporter by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<AvailableTypes>
+    QQmlJSImporter::m_builtins': a data member of a type Python has no way to
+    hand over yet.
   - Qt's 'reads the data member QQmlJSImporterFlags QQmlJSImporter::m_flags':
     gives the enum 'QQmlJSImporterFlag', whose class cannot be named here.
 
@@ -162,19 +126,741 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlJSImporter back gives a copy the ritual made for
     Python, in a new cute QQmlJSImporter.
-  - Each name of Qt's QQmlJSImporter that has no cute function yet,
-    'builtinImportHelper', 'computeSeenVersion', 'createQmldirParserForFile',
-    'flags', 'importDependencies', 'importFile', 'importHelper',
-    'importModule', 'importedFiles', 'insertAliases', 'insertExport',
-    'insertExportWithConflictingVersion', 'insertExports', 'jsGlobalObject',
-    'localFile2QQmlJSScope', 'processImport', 'readDirectory', 'readQmldir',
-    'readQmltypes', 'resolveConflictingExports', 'runImportVisitor',
-    'setFlags', 'setImportVisitor', 'setQualifiedNamesOn', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QQmlJSImporter that has no cute function yet, 'flags',
+    'importFile', 'importedFiles', 'insertExportWithConflictingVersion',
+    'insertExports', 'jsGlobalObject', 'localFile2QQmlJSScope',
+    'resolveConflictingExports', 'setFlags', 'setImportVisitor', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlJSImporter, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class SeenVersion(CuteNum):
+    """
+    The enum 'QQmlJSImporter::SeenVersion' of Qt, with the 3 names Qt gives
+    in it.
+    """
+
+    LowerVersion = Kee[int](0)
+    SameVersion = Kee[int](1)
+    HigherVersion = Kee[int](2)
 
   #  The classes Qt writes inside QQmlJSImporter, each a class in here as in
   #  C++.
+
+  class AvailableTypes(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSImporter::AvailableTypes: a plain Python
+    object standing in front of one C++ QQmlJSImporter::AvailableTypes.
+
+    C++ hands a QQmlJSImporter::AvailableTypes around as a copy, so every C++
+    QQmlJSImporter::AvailableTypes behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSImporter::AvailableTypes yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSImporter::AvailableTypes that Python can read are attributes, 5 in
+    all: 'cppNames', 'qmlNames', 'staticModules', 'warnings',
+    'hasSystemModule'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSImporter::AvailableTypes::~AvailableTypes()': the
+      destructor: Python removes its C++ QQmlJSImporter::AvailableTypes by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSImporter::AvailableTypes is created at the first use, not
+      by 'QQmlJSImporter::AvailableTypes(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSImporter::AvailableTypes back gives a copy
+      the ritual made for Python, in a new cute
+      QQmlJSImporter::AvailableTypes.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSImporter::AvailableTypes'
+
+    #  What C++ makes a QQmlJSImporter::AvailableTypes of, unasked, where a
+    #  QQmlJSImporter::AvailableTypes is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQmlJSImporter::AvailableTypes is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QQmlJS.ContextualTypes',)
+
+    #  Qt's '~QQmlJSImporter::AvailableTypes()'. Naming it makes this a value
+    #  class: Python owns every C++ QQmlJSImporter::AvailableTypes behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14QQmlJSImporter14AvailableTypesD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSImporter::AvailableTypes, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    cppNames = Field()
+    qmlNames = Field()
+    staticModules = Field()
+    warnings = Field()
+    hasSystemModule = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cppNames.GET
+    def _getCppNames(self) -> QQmlJS.ContextualTypes:
+      """
+      Reads Qt's data member 'QQmlJS::ContextualTypes
+      QQmlJSImporter::AvailableTypes::cppNames' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSImporter::AvailableTypes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlJS::ContextualTypes
+      #      QQmlJSImporter::AvailableTypes::cppNames
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter14AvailableTypes8cppNames',
+      )
+      return QQmlJS.ContextualTypes._cuteInside(address, self)
+
+    @qmlNames.GET
+    def _getQmlNames(self) -> QQmlJS.ContextualTypes:
+      """
+      Reads Qt's data member 'QQmlJS::ContextualTypes
+      QQmlJSImporter::AvailableTypes::qmlNames' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSImporter::AvailableTypes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlJS::ContextualTypes
+      #      QQmlJSImporter::AvailableTypes::qmlNames
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter14AvailableTypes8qmlNames',
+      )
+      return QQmlJS.ContextualTypes._cuteInside(address, self)
+
+    @staticModules.GET
+    def _getStaticModules(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QQmlJSImporter::AvailableTypes::staticModules' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSImporter::AvailableTypes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QStringList
+      #      QQmlJSImporter::AvailableTypes::staticModules
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter14AvailableTypes13staticModules',
+      )
+      return QStringList._cuteInside(address, self)
+
+    @warnings.GET
+    def _getWarnings(self) -> QList[QQmlJS.DiagnosticMessage]:
+      """
+      Reads Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+      QQmlJSImporter::AvailableTypes::warnings' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSImporter::AvailableTypes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QQmlJS::DiagnosticMessage>
+      #      QQmlJSImporter::AvailableTypes::warnings
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter14AvailableTypes8warnings',
+      )
+      return QList[QQmlJS.DiagnosticMessage]._cuteInside(address, self)
+
+    @hasSystemModule.GET
+    def _getHasSystemModule(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSImporter::AvailableTypes::hasSystemModule'.
+      """
+      #  reads the data member bool
+      #      QQmlJSImporter::AvailableTypes::hasSystemModule
+      return self.uglySide.call(
+          'ritual_get_14QQmlJSImporter14AvailableTypes15hasSystemModule',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cppNames.SET
+    def _setCppNames(self, value: QQmlJS.ContextualTypes) -> None:
+      """
+      Writes Qt's data member 'QQmlJS::ContextualTypes
+      QQmlJSImporter::AvailableTypes::cppNames'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJS.ContextualTypes):
+        raise TypeException('cppNames', value, QQmlJS.ContextualTypes)
+      #  writes the data member QQmlJS::ContextualTypes
+      #      QQmlJSImporter::AvailableTypes::cppNames
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter14AvailableTypes8cppNames',
+          self._valueOf(value),
+      )
+
+    @qmlNames.SET
+    def _setQmlNames(self, value: QQmlJS.ContextualTypes) -> None:
+      """
+      Writes Qt's data member 'QQmlJS::ContextualTypes
+      QQmlJSImporter::AvailableTypes::qmlNames'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJS.ContextualTypes):
+        raise TypeException('qmlNames', value, QQmlJS.ContextualTypes)
+      #  writes the data member QQmlJS::ContextualTypes
+      #      QQmlJSImporter::AvailableTypes::qmlNames
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter14AvailableTypes8qmlNames',
+          self._valueOf(value),
+      )
+
+    @staticModules.SET
+    def _setStaticModules(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QQmlJSImporter::AvailableTypes::staticModules'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('staticModules', value, QStringList)
+      #  writes the data member QStringList
+      #      QQmlJSImporter::AvailableTypes::staticModules
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter14AvailableTypes13staticModules',
+          self._valueOf(value),
+      )
+
+    @warnings.SET
+    def _setWarnings(self, value: QList[QQmlJS.DiagnosticMessage]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+      QQmlJSImporter::AvailableTypes::warnings'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlJS.DiagnosticMessage](value)
+      if not isinstance(value, QList[QQmlJS.DiagnosticMessage]):
+        raise TypeException(
+            'warnings', value, QList[QQmlJS.DiagnosticMessage])
+      #  writes the data member QList<QQmlJS::DiagnosticMessage>
+      #      QQmlJSImporter::AvailableTypes::warnings
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter14AvailableTypes8warnings',
+          self._valueOf(value),
+      )
+
+    @hasSystemModule.SET
+    def _setHasSystemModule(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSImporter::AvailableTypes::hasSystemModule'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasSystemModule', value, bool)
+      #  writes the data member bool
+      #      QQmlJSImporter::AvailableTypes::hasSystemModule
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter14AvailableTypes15hasSystemModule',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AvailableTypes:
+      """
+      Gives a new QQmlJSImporter::AvailableTypes made by Qt's copy
+      constructor: a C++ QQmlJSImporter::AvailableTypes of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSImporter.AvailableTypes(self)
+
+    def __deepcopy__(self, memo: dict) -> AvailableTypes:
+      """As '__copy__': C++ copies a QQmlJSImporter::AvailableTypes whole."""
+      return QQmlJSImporter.AvailableTypes(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(WAIT['QQmlJS.ContextualTypes'])
+    def __init__(self, builtins: QQmlJS.ContextualTypes) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImporter::AvailableTypes::AvailableTypes(QQmlJS::ContextualTypes
+      builtins)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimporter-availabletypes.html
+
+      Parameters
+      ----------
+
+      builtins : QQmlJS.ContextualTypes
+        Passed on as a value: Qt reads the C++ QQmlJS::ContextualTypes, which
+        stays Python's own.
+      """
+      #  QQmlJSImporter::AvailableTypes::AvailableTypes(QQmlJS::
+      #      ContextualTypes builtins)
+      self._noteCreation(QQmlJSImporter.AvailableTypes, lambda: Rituals.call(
+          'ritual_ZN14QQmlJSImporter14AvailableTypesC1EN6QQmlJS15Contextual'
+          'TypesE',
+          self._valueOf(builtins),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSImporter.AvailableTypes) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImporter::AvailableTypes::AvailableTypes(const
+      QQmlJSImporter::AvailableTypes &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimporter-availabletypes.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSImporter.AvailableTypes
+        Passed on as a value: Qt reads the C++
+        QQmlJSImporter::AvailableTypes, which stays Python's own.
+      """
+      #  QQmlJSImporter::AvailableTypes::AvailableTypes(const
+      #      QQmlJSImporter::AvailableTypes &other)
+      self._noteCreation(QQmlJSImporter.AvailableTypes, lambda: Rituals.call(
+          'ritual_ZN14QQmlJSImporter14AvailableTypesC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class Import(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSImporter::Import: a plain Python object
+    standing in front of one C++ QQmlJSImporter::Import.
+
+    C++ hands a QQmlJSImporter::Import around as a copy, so every C++
+    QQmlJSImporter::Import behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSImporter::Import yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSImporter::Import that Python can read are attributes, 7 in all:
+    'name', 'isStaticModule', 'isSystemModule', 'type', 'imports',
+    'dependencies', 'warnings'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSImporter::Import::~Import()': the destructor: Python
+      removes its C++ QQmlJSImporter::Import by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSImporter::Import is created at the first use, not by
+      'QQmlJSImporter::Import(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSImporter::Import back gives a copy the ritual
+      made for Python, in a new cute QQmlJSImporter::Import.
+    """
+
+    #  The enums Qt writes inside QQmlJSImporter::Import, each a class in
+    #  here as in C++, and the names Qt has for the combinations of its flags
+    #  enums.
+
+    class Type(CuteNum):
+      """
+      The enum 'QQmlJSImporter::Import::Type' of Qt, with the 2 names Qt
+      gives in it.
+      """
+
+      Directory = Kee[int](0)
+      Qmldir = Kee[int](1)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSImporter::Import'
+
+    #  Qt's '~QQmlJSImporter::Import()'. Naming it makes this a value class:
+    #  Python owns every C++ QQmlJSImporter::Import behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14QQmlJSImporter6ImportD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSImporter::Import, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    name = Field()
+    isStaticModule = Field()
+    isSystemModule = Field()
+    type = Field()
+    imports = Field()
+    dependencies = Field()
+    warnings = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlJSImporter::Import::name'.
+      """
+      #  reads the data member QString QQmlJSImporter::Import::name
+      return self.uglySide.call('ritual_get_14QQmlJSImporter6Import4name')
+
+    @isStaticModule.GET
+    def _getIsStaticModule(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlJSImporter::Import::isStaticModule'.
+      """
+      #  reads the data member bool QQmlJSImporter::Import::isStaticModule
+      return self.uglySide.call(
+          'ritual_get_14QQmlJSImporter6Import14isStaticModule',
+      )
+
+    @isSystemModule.GET
+    def _getIsSystemModule(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlJSImporter::Import::isSystemModule'.
+      """
+      #  reads the data member bool QQmlJSImporter::Import::isSystemModule
+      return self.uglySide.call(
+          'ritual_get_14QQmlJSImporter6Import14isSystemModule',
+      )
+
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QQmlJSImporter::Import::Type
+      QQmlJSImporter::Import::type'.
+      """
+      #  reads the data member Type QQmlJSImporter::Import::type
+      return QQmlJSImporter.Import.Type(self.uglySide.call(
+          'ritual_get_14QQmlJSImporter6Import4type',
+      ))
+
+    @imports.GET
+    def _getImports(self) -> QList[QQmlDirParser.Import]:
+      """
+      Reads Qt's data member 'QList<QQmlDirParser::Import>
+      QQmlJSImporter::Import::imports' in place: what it gives stands for the
+      member itself, and a change made through it changes this
+      QQmlJSImporter::Import. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QQmlDirParser::Import>
+      #      QQmlJSImporter::Import::imports
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter6Import7imports',
+      )
+      return QList[QQmlDirParser.Import]._cuteInside(address, self)
+
+    @dependencies.GET
+    def _getDependencies(self) -> QList[QQmlDirParser.Import]:
+      """
+      Reads Qt's data member 'QList<QQmlDirParser::Import>
+      QQmlJSImporter::Import::dependencies' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQmlJSImporter::Import. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QQmlDirParser::Import>
+      #      QQmlJSImporter::Import::dependencies
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter6Import12dependencies',
+      )
+      return QList[QQmlDirParser.Import]._cuteInside(address, self)
+
+    @warnings.GET
+    def _getWarnings(self) -> QList[QQmlJS.DiagnosticMessage]:
+      """
+      Reads Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+      QQmlJSImporter::Import::warnings' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QQmlJSImporter::Import. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QQmlJS::DiagnosticMessage>
+      #      QQmlJSImporter::Import::warnings
+      address = self.uglySide.call(
+          'ritual_get_14QQmlJSImporter6Import8warnings',
+      )
+      return QList[QQmlJS.DiagnosticMessage]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlJSImporter::Import::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QQmlJSImporter::Import::name
+      self.uglySide.call('ritual_set_14QQmlJSImporter6Import4name', value)
+
+    @isStaticModule.SET
+    def _setIsStaticModule(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlJSImporter::Import::isStaticModule'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isStaticModule', value, bool)
+      #  writes the data member bool QQmlJSImporter::Import::isStaticModule
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter6Import14isStaticModule', value,
+      )
+
+    @isSystemModule.SET
+    def _setIsSystemModule(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlJSImporter::Import::isSystemModule'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isSystemModule', value, bool)
+      #  writes the data member bool QQmlJSImporter::Import::isSystemModule
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter6Import14isSystemModule', value,
+      )
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QQmlJSImporter::Import::Type
+      QQmlJSImporter::Import::type'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJSImporter.Import.Type):
+        raise TypeException('type', value, QQmlJSImporter.Import.Type)
+      #  writes the data member Type QQmlJSImporter::Import::type
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter6Import4type', value.value,
+      )
+
+    @imports.SET
+    def _setImports(self, value: QList[QQmlDirParser.Import]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlDirParser::Import>
+      QQmlJSImporter::Import::imports'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlDirParser.Import](value)
+      if not isinstance(value, QList[QQmlDirParser.Import]):
+        raise TypeException('imports', value, QList[QQmlDirParser.Import])
+      #  writes the data member QList<QQmlDirParser::Import>
+      #      QQmlJSImporter::Import::imports
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter6Import7imports', self._valueOf(value),
+      )
+
+    @dependencies.SET
+    def _setDependencies(self, value: QList[QQmlDirParser.Import]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlDirParser::Import>
+      QQmlJSImporter::Import::dependencies'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlDirParser.Import](value)
+      if not isinstance(value, QList[QQmlDirParser.Import]):
+        raise TypeException(
+            'dependencies', value, QList[QQmlDirParser.Import])
+      #  writes the data member QList<QQmlDirParser::Import>
+      #      QQmlJSImporter::Import::dependencies
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter6Import12dependencies',
+          self._valueOf(value),
+      )
+
+    @warnings.SET
+    def _setWarnings(self, value: QList[QQmlJS.DiagnosticMessage]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+      QQmlJSImporter::Import::warnings'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlJS.DiagnosticMessage](value)
+      if not isinstance(value, QList[QQmlJS.DiagnosticMessage]):
+        raise TypeException(
+            'warnings', value, QList[QQmlJS.DiagnosticMessage])
+      #  writes the data member QList<QQmlJS::DiagnosticMessage>
+      #      QQmlJSImporter::Import::warnings
+      self.uglySide.call(
+          'ritual_set_14QQmlJSImporter6Import8warnings',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Import:
+      """
+      Gives a new QQmlJSImporter::Import made by Qt's copy constructor: a C++
+      QQmlJSImporter::Import of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlJSImporter.Import(self)
+
+    def __deepcopy__(self, memo: dict) -> Import:
+      """As '__copy__': C++ copies a QQmlJSImporter::Import whole."""
+      return QQmlJSImporter.Import(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlJSImporter::Import::Import()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimporter-import.html#Import
+      """
+      #  QQmlJSImporter::Import::Import()
+      self._noteCreation(QQmlJSImporter.Import, lambda: Rituals.call(
+          'ritual_ZN14QQmlJSImporter6ImportC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSImporter.Import) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlJSImporter::Import::Import(const
+      QQmlJSImporter::Import &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimporter-import.html#Import
+
+      Parameters
+      ----------
+
+      other : QQmlJSImporter.Import
+        Passed on as a value: Qt reads the C++ QQmlJSImporter::Import, which
+        stays Python's own.
+      """
+      #  QQmlJSImporter::Import::Import(const QQmlJSImporter::Import &other)
+      self._noteCreation(QQmlJSImporter.Import, lambda: Rituals.call(
+          'ritual_ZN14QQmlJSImporter6ImportC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class ImportVisitorPrerequisites(CuteMixin, metaclass=MetaCute):
     """
@@ -938,6 +1624,61 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(WAIT['QQmlJS.ContextualType'], AvailableTypes)
+  @overload(WAIT['QQmlJS.ContextualType'], NoneType)
+  def insertAliases(
+      type: QQmlJS.ContextualType,
+      types: Optional[AvailableTypes],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSImporter::insertAliases(const
+    QQmlJS::ContextualType &type, QQmlJSImporter::AvailableTypes *types)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#insertAliases
+
+    Parameters
+    ----------
+
+    type : QQmlJS.ContextualType
+      Passed on as a value: Qt reads the C++ QQmlJS::ContextualType, which
+      stays Python's own.
+
+    types : Optional[AvailableTypes]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJSImporter::insertAliases(const QQmlJS::ContextualType &type,
+    #      QQmlJSImporter::AvailableTypes *types)
+    Rituals.call(
+        'ritual_ZN14QQmlJSImporter13insertAliasesERKN6QQmlJS14ContextualTyp'
+        'eEPNS_14AvailableTypesE',
+        CuteMixin._valueOf(type), CuteMixin._addressOf(types),
+    )
+
+  @staticmethod
+  @overload(Import)
+  def setQualifiedNamesOn(import_: Import) -> None:
+    """
+    Calls Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import
+    &import)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimporter.html#setQualifiedNamesOn
+
+    Parameters
+    ----------
+
+    import_ : Import
+      Passed on as a value: Qt reads the C++ QQmlJSImporter::Import, which
+      stays Python's own.
+    """
+    #  void QQmlJSImporter::setQualifiedNamesOn(const Import &import)
+    Rituals.call(
+        'ritual_ZN14QQmlJSImporter19setQualifiedNamesOnERKNS_6ImportE',
+        CuteMixin._valueOf(import_),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -963,6 +1704,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_importPaths = Field()
   m_globalWarnings = Field()
+  m_builtins = Field()
   m_mapper = Field()
   m_metaDataMapper = Field()
 
@@ -1000,6 +1742,19 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         'ritual_get_14QQmlJSImporter16m_globalWarnings',
     )
     return QList[QQmlJS.DiagnosticMessage]._cuteInside(address, self)
+
+  @m_builtins.GET
+  def _getM_builtins(self) -> Optional[AvailableTypes]:
+    """
+    Reads Qt's data member 'std::optional<QQmlJSImporter::AvailableTypes>
+    QQmlJSImporter::m_builtins'.
+    """
+    #  reads the data member std::optional<AvailableTypes>
+    #      QQmlJSImporter::m_builtins
+    address = self.uglySide.call('ritual_get_14QQmlJSImporter10m_builtins')
+    if address is None:
+      return None
+    return QQmlJSImporter.AvailableTypes._cuteOwning(address)
 
   @m_mapper.GET
   def _getM_mapper(self) -> Optional[QQmlJSResourceFileMapper]:
@@ -1117,6 +1872,57 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QQmlJSImporter12pathOfModuleERK7QString13QTypeRevision',
         moduleName, self._valueOf(revision),
     )
+
+  @overload(
+      WAIT['QQmlJS.Import'], QList[WAIT['QQmlJS.Export']], QTypeRevision,
+  )
+  def computeSeenVersion(
+      self,
+      importDescription: QQmlJS.Import,
+      existingExports: QList[QQmlJS.Export],
+      valExportVersion: QTypeRevision,
+  ) -> SeenVersion:
+    """
+    Calls Qt's 'SeenVersion QQmlJSImporter::computeSeenVersion(const
+    QQmlJS::Import &importDescription, const QList<QQmlJS::Export>
+    &existingExports, QTypeRevision valExportVersion) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimporter.html#computeSeenVersion
+
+    Parameters
+    ----------
+
+    importDescription : QQmlJS.Import
+      Passed on as a value: Qt reads the C++ QQmlJS::Import, which stays
+      Python's own.
+
+    existingExports : QList[QQmlJS.Export]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    valExportVersion : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    SeenVersion
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'SeenVersion(number)'
+      gives.
+    """
+    #  SeenVersion QQmlJSImporter::computeSeenVersion(const QQmlJS::Import
+    #      &importDescription, const QList<QQmlJS::Export> &existingExports,
+    #      QTypeRevision valExportVersion) const
+    return QQmlJSImporter.SeenVersion(self.uglySide.call(
+        'ritual_ZNK14QQmlJSImporter18computeSeenVersionERKN6QQmlJS6ImportER'
+        'K5QListINS0_6ExportEE13QTypeRevision',
+        self._valueOf(importDescription), self._valueOf(existingExports),
+        self._valueOf(valExportVersion),
+    ))
 
   def useOptionalImports(self) -> bool:
     """
@@ -1456,6 +2262,69 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     )
     return QQmlJSImporter.ImportedTypes._cuteOwning(address)
 
+  @overload(str, int)
+  @overload(str, int, str)
+  @overload(str, int, str, QTypeRevision)
+  @overload(str, int, str, QTypeRevision, int)
+  @overload(str, int, str, QTypeRevision, NoneType)
+  def importModule(
+      self,
+      module: str,
+      precedence: int,
+      prefix: str = '',
+      version: Optional[QTypeRevision] = None,
+      staticModuleList: Optional[int] = None,
+  ) -> ImportedTypes:
+    """
+    Calls Qt's 'ImportedTypes QQmlJSImporter::importModule(const QString
+    &module, quint8 precedence, const QString &prefix, QTypeRevision version,
+    QStringList *staticModuleList)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#importModule
+
+    Parameters
+    ----------
+
+    module : str
+      Passed on as it is: a QString is made of it for the call.
+
+    precedence : int
+      Passed on as it is.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    version : Optional[QTypeRevision]
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own. May be left out, as in Qt: a new 'QTypeRevision()' is
+      then passed on.
+
+    staticModuleList : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    ImportedTypes
+      A new cute QQmlJSImporter::ImportedTypes around the copy Qt gave back.
+      Python owns it.
+    """
+    #  ImportedTypes QQmlJSImporter::importModule(const QString &module,
+    #      quint8 precedence, const QString &prefix, QTypeRevision version,
+    #      QStringList *staticModuleList)
+    if version is None:
+      from ..QtCore import QTypeRevision
+      version = QTypeRevision()
+    address = self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter12importModuleERK7QStringhS2_13QTypeRevis'
+        'ionP5QListIS0_E',
+        module, precedence, prefix, self._valueOf(version), staticModuleList,
+    )
+    return QQmlJSImporter.ImportedTypes._cuteOwning(address)
+
   def builtinInternalNames(self) -> ImportedTypes:
     """
     Calls Qt's 'ImportedTypes QQmlJSImporter::builtinInternalNames()'.
@@ -1505,46 +2374,420 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     #  void QQmlJSImporter::clearCache()
     self.uglySide.call('ritual_ZN14QQmlJSImporter10clearCacheEv')
 
-  @staticmethod
-  def builtinImportHelper(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.Node'], ImportVisitorPrerequisites)
+  @overload(NoneType, ImportVisitorPrerequisites)
+  def runImportVisitor(
+      self,
+      rootNode: Optional[QQmlJS.AST.Node],
+      prerequisites: ImportVisitorPrerequisites,
+  ) -> None:
     """
-    Qt's 'AvailableTypes QQmlJSImporter::builtinImportHelper()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.builtinImportHelper' has no cute function yet. "
-        "Qt's 'AvailableTypes QQmlJSImporter::builtinImportHelper()': gives "
-        "a type Python has no way to take yet.")
+    Calls Qt's 'void QQmlJSImporter::runImportVisitor(QQmlJS::AST::Node
+    *rootNode, const ImportVisitorPrerequisites &prerequisites)'.
 
-  @staticmethod
-  def computeSeenVersion(*__, **_) -> Never:
-    """
-    Qt's 'SeenVersion QQmlJSImporter::computeSeenVersion(const QQmlJS::Import
-    &importDescription, const QList<QQmlJS::Export> &existingExports,
-    QTypeRevision valExportVersion) const': gives the enum
-    'QQmlJSImporter::SeenVersion', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.computeSeenVersion' has no cute function yet. Qt's "
-        "'SeenVersion QQmlJSImporter::computeSeenVersion(const "
-        "QQmlJS::Import &importDescription, const QList<QQmlJS::Export> "
-        "&existingExports, QTypeRevision valExportVersion) const': gives "
-        "the enum 'QQmlJSImporter::SeenVersion', whose class cannot be "
-        "named here.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimporter.html#runImportVisitor
 
-  @staticmethod
-  def createQmldirParserForFile(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    rootNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    prerequisites : ImportVisitorPrerequisites
+      Passed on as a value: Qt reads the C++
+      QQmlJSImporter::ImportVisitorPrerequisites, which stays Python's own.
     """
-    Qt's 'QQmlDirParser QQmlJSImporter::createQmldirParserForFile(const
-    QString &filename, Import *import)': names 'QQmlJSImporter::Import',
-    which has no cute class yet.
+    #  void QQmlJSImporter::runImportVisitor(QQmlJS::AST::Node *rootNode,
+    #      const ImportVisitorPrerequisites &prerequisites)
+    self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter16runImportVisitorEPN6QQmlJS3AST4NodeERKN'
+        'S_26ImportVisitorPrerequisitesE',
+        self._addressOf(rootNode), self._valueOf(prerequisites),
+    )
+
+  def builtinImportHelper(self) -> AvailableTypes:
     """
-    raise NotImplementedError(
-        "'QQmlJSImporter.createQmldirParserForFile' has no cute function "
-        "yet. Qt's 'QQmlDirParser "
-        "QQmlJSImporter::createQmldirParserForFile(const QString &filename, "
-        "Import *import)': names 'QQmlJSImporter::Import', which has no "
-        "cute class yet.")
+    Calls Qt's 'AvailableTypes QQmlJSImporter::builtinImportHelper()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimporter.html#builtinImportHelper
+
+    Returns
+    -------
+
+    AvailableTypes
+      A new cute QQmlJSImporter::AvailableTypes around the copy Qt gave back.
+      Python owns it.
+    """
+    #  AvailableTypes QQmlJSImporter::builtinImportHelper()
+    address = self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter19builtinImportHelperEv',
+    )
+    return QQmlJSImporter.AvailableTypes._cuteOwning(address)
+
+  @overload(str, AvailableTypes, int)
+  @overload(str, NoneType, int)
+  @overload(str, AvailableTypes, int, str)
+  @overload(str, NoneType, int, str)
+  @overload(str, AvailableTypes, int, str, QTypeRevision)
+  @overload(str, NoneType, int, str, QTypeRevision)
+  @overload(str, AvailableTypes, int, str, QTypeRevision, bool)
+  @overload(str, NoneType, int, str, QTypeRevision, bool)
+  @overload(str, AvailableTypes, int, str, QTypeRevision, bool, bool)
+  @overload(str, NoneType, int, str, QTypeRevision, bool, bool)
+  def importHelper(
+      self,
+      module: str,
+      types: Optional[AvailableTypes],
+      precedence: int,
+      prefix: str = '',
+      version: Optional[QTypeRevision] = None,
+      isDependency: bool = False,
+      isFile: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlJSImporter::importHelper(const QString &module,
+    AvailableTypes *types, quint8 precedence, const QString &prefix,
+    QTypeRevision version, bool isDependency, bool isFile)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#importHelper
+
+    Parameters
+    ----------
+
+    module : str
+      Passed on as it is: a QString is made of it for the call.
+
+    types : Optional[AvailableTypes]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    precedence : int
+      Passed on as it is.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    version : Optional[QTypeRevision]
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own. May be left out, as in Qt: a new 'QTypeRevision()' is
+      then passed on.
+
+    isDependency : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    isFile : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  bool QQmlJSImporter::importHelper(const QString &module,
+    #      AvailableTypes *types, quint8 precedence, const QString &prefix,
+    #      QTypeRevision version, bool isDependency, bool isFile)
+    if version is None:
+      from ..QtCore import QTypeRevision
+      version = QTypeRevision()
+    return self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter12importHelperERK7QStringPNS_14AvailableT'
+        'ypesEhS2_13QTypeRevisionbb',
+        module, self._addressOf(types), precedence, prefix,
+        self._valueOf(version), isDependency, isFile,
+    )
+
+  @overload(WAIT['QQmlJS.Import'], Import, int, AvailableTypes)
+  @overload(WAIT['QQmlJS.Import'], Import, int, NoneType)
+  def processImport(
+      self,
+      importDescription: QQmlJS.Import,
+      import_: Import,
+      precedence: int,
+      types: Optional[AvailableTypes],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSImporter::processImport(const QQmlJS::Import
+    &importDescription, const Import &import, quint8 precedence,
+    AvailableTypes *types)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#processImport
+
+    Parameters
+    ----------
+
+    importDescription : QQmlJS.Import
+      Passed on as a value: Qt reads the C++ QQmlJS::Import, which stays
+      Python's own.
+
+    import_ : Import
+      Passed on as a value: Qt reads the C++ QQmlJSImporter::Import, which
+      stays Python's own.
+
+    precedence : int
+      Passed on as it is.
+
+    types : Optional[AvailableTypes]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJSImporter::processImport(const QQmlJS::Import
+    #      &importDescription, const Import &import, quint8 precedence,
+    #      AvailableTypes *types)
+    self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter13processImportERKN6QQmlJS6ImportERKNS_6I'
+        'mportEhPNS_14AvailableTypesE',
+        self._valueOf(importDescription), self._valueOf(import_), precedence,
+        self._addressOf(types),
+    )
+
+  @overload(
+      WAIT['QQmlJS.ContextualType'], WAIT['QQmlJS.Export'], str, int,
+      AvailableTypes,
+  )
+  @overload(
+      WAIT['QQmlJS.ContextualType'], WAIT['QQmlJS.Export'], str, int,
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.ContextualType'], WAIT['QQmlJS.Export'], str, NoneType,
+      AvailableTypes,
+  )
+  @overload(
+      WAIT['QQmlJS.ContextualType'], WAIT['QQmlJS.Export'], str, NoneType,
+      NoneType,
+  )
+  def insertExport(
+      self,
+      type: QQmlJS.ContextualType,
+      valExport: QQmlJS.Export,
+      qmlName: str,
+      seenExports: Optional[int],
+      types: Optional[AvailableTypes],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSImporter::insertExport(const
+    QQmlJS::ContextualType &type, const QQmlJS::Export &valExport, const
+    QString &qmlName, QHash<QString, QList<QQmlJSScope::Export>>
+    *seenExports, QQmlJSImporter::AvailableTypes *types) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#insertExport
+
+    Parameters
+    ----------
+
+    type : QQmlJS.ContextualType
+      Passed on as a value: Qt reads the C++ QQmlJS::ContextualType, which
+      stays Python's own.
+
+    valExport : QQmlJS.Export
+      Passed on as a value: Qt reads the C++ QQmlJS::Export, which stays
+      Python's own.
+
+    qmlName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    seenExports : Optional[int]
+      The address of a 'QHash<QString, QList<QQmlJSScope::Export>>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    types : Optional[AvailableTypes]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJSImporter::insertExport(const QQmlJS::ContextualType &type,
+    #      const QQmlJS::Export &valExport, const QString &qmlName,
+    #      QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
+    #      QQmlJSImporter::AvailableTypes *types) const
+    self.uglySide.call(
+        'ritual_ZNK14QQmlJSImporter12insertExportERKN6QQmlJS14ContextualTyp'
+        'eERKNS0_6ExportERK7QStringP5QHashIS7_5QListIS4_EEPNS_14AvailableTy'
+        'pesE',
+        self._valueOf(type), self._valueOf(valExport), qmlName, seenExports,
+        self._addressOf(types),
+    )
+
+  @overload(Import, int, AvailableTypes)
+  @overload(Import, int, NoneType)
+  @overload(Import, int, AvailableTypes, str)
+  @overload(Import, int, NoneType, str)
+  @overload(Import, int, AvailableTypes, str, QTypeRevision)
+  @overload(Import, int, NoneType, str, QTypeRevision)
+  @overload(Import, int, AvailableTypes, str, QTypeRevision, bool)
+  @overload(Import, int, NoneType, str, QTypeRevision, bool)
+  def importDependencies(
+      self,
+      import_: Import,
+      precedence: int,
+      types: Optional[AvailableTypes],
+      prefix: str = '',
+      version: Optional[QTypeRevision] = None,
+      isDependency: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSImporter::importDependencies(const Import &import,
+    quint8 precedence, AvailableTypes *types, const QString &prefix,
+    QTypeRevision version, bool isDependency)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimporter.html#importDependencies
+
+    Parameters
+    ----------
+
+    import_ : Import
+      Passed on as a value: Qt reads the C++ QQmlJSImporter::Import, which
+      stays Python's own.
+
+    precedence : int
+      Passed on as it is.
+
+    types : Optional[AvailableTypes]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    version : Optional[QTypeRevision]
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own. May be left out, as in Qt: a new 'QTypeRevision()' is
+      then passed on.
+
+    isDependency : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QQmlJSImporter::importDependencies(const Import &import, quint8
+    #      precedence, AvailableTypes *types, const QString &prefix,
+    #      QTypeRevision version, bool isDependency)
+    if version is None:
+      from ..QtCore import QTypeRevision
+      version = QTypeRevision()
+    self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter18importDependenciesERKNS_6ImportEhPNS_14'
+        'AvailableTypesERK7QString13QTypeRevisionb',
+        self._valueOf(import_), precedence, self._addressOf(types), prefix,
+        self._valueOf(version), isDependency,
+    )
+
+  @overload(str, Import)
+  @overload(str, NoneType)
+  def createQmldirParserForFile(
+      self,
+      filename: str,
+      import_: Optional[Import],
+  ) -> QQmlDirParser:
+    """
+    Calls Qt's 'QQmlDirParser QQmlJSImporter::createQmldirParserForFile(const
+    QString &filename, Import *import)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimporter.html#createQmldirParserForFile
+
+    Parameters
+    ----------
+
+    filename : str
+      Passed on as it is: a QString is made of it for the call.
+
+    import_ : Optional[Import]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQmlDirParser
+      A new cute QQmlDirParser around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlDirParser QQmlJSImporter::createQmldirParserForFile(const QString
+    #      &filename, Import *import)
+    address = self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter25createQmldirParserForFileERK7QStringPNS'
+        '_6ImportE',
+        filename, self._addressOf(import_),
+    )
+    from ..QtQml import QQmlDirParser
+    return QQmlDirParser._cuteOwning(address)
+
+  @overload(str, Import)
+  @overload(str, NoneType)
+  def readQmltypes(self, filename: str, result: Optional[Import]) -> None:
+    """
+    Calls Qt's 'void QQmlJSImporter::readQmltypes(const QString &filename,
+    Import *result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#readQmltypes
+
+    Parameters
+    ----------
+
+    filename : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : Optional[Import]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJSImporter::readQmltypes(const QString &filename, Import
+    #      *result)
+    self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter12readQmltypesERK7QStringPNS_6ImportE',
+        filename, self._addressOf(result),
+    )
+
+  @overload(str)
+  def readQmldir(self, dirname: str) -> Import:
+    """
+    Calls Qt's 'Import QQmlJSImporter::readQmldir(const QString &dirname)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#readQmldir
+
+    Parameters
+    ----------
+
+    dirname : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Import
+      A new cute QQmlJSImporter::Import around the copy Qt gave back. Python
+      owns it.
+    """
+    #  Import QQmlJSImporter::readQmldir(const QString &dirname)
+    address = self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter10readQmldirERK7QString', dirname,
+    )
+    return QQmlJSImporter.Import._cuteOwning(address)
+
+  @overload(str)
+  def readDirectory(self, directory: str) -> Import:
+    """
+    Calls Qt's 'Import QQmlJSImporter::readDirectory(const QString
+    &directory)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#readDirectory
+
+    Parameters
+    ----------
+
+    directory : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Import
+      A new cute QQmlJSImporter::Import around the copy Qt gave back. Python
+      owns it.
+    """
+    #  Import QQmlJSImporter::readDirectory(const QString &directory)
+    address = self.uglySide.call(
+        'ritual_ZN14QQmlJSImporter13readDirectoryERK7QString', directory,
+    )
+    return QQmlJSImporter.Import._cuteOwning(address)
 
   @staticmethod
   def flags(*__, **_) -> Never:
@@ -1558,21 +2801,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "enum 'QQmlJSImporterFlag', whose class cannot be named here.")
 
   @staticmethod
-  def importDependencies(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::importDependencies(const Import &import,
-    quint8 precedence, AvailableTypes *types, const QString &prefix,
-    QTypeRevision version, bool isDependency)': names
-    'QQmlJSImporter::Import', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.importDependencies' has no cute function yet. Qt's "
-        "'void QQmlJSImporter::importDependencies(const Import &import, "
-        "quint8 precedence, AvailableTypes *types, const QString &prefix, "
-        "QTypeRevision version, bool isDependency)': names "
-        "'QQmlJSImporter::Import', which has no cute class yet.")
-
-  @staticmethod
   def importFile(*__, **_) -> Never:
     """
     Qt's 'QQmlJSScope::Ptr QQmlJSImporter::importFile(const QString &file)':
@@ -1584,36 +2812,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "&file)': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def importHelper(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlJSImporter::importHelper(const QString &module,
-    AvailableTypes *types, quint8 precedence, const QString &prefix,
-    QTypeRevision version, bool isDependency, bool isFile)': names
-    'QQmlJSImporter::AvailableTypes', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.importHelper' has no cute function yet. Qt's 'bool "
-        "QQmlJSImporter::importHelper(const QString &module, AvailableTypes "
-        "*types, quint8 precedence, const QString &prefix, QTypeRevision "
-        "version, bool isDependency, bool isFile)': names "
-        "'QQmlJSImporter::AvailableTypes', which has no cute class yet.")
-
-  @staticmethod
-  def importModule(*__, **_) -> Never:
-    """
-    Qt's 'ImportedTypes QQmlJSImporter::importModule(const QString &module,
-    quint8 precedence, const QString &prefix, QTypeRevision version,
-    QStringList *staticModuleList)': names 'QStringList', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.importModule' has no cute function yet. Qt's "
-        "'ImportedTypes QQmlJSImporter::importModule(const QString &module, "
-        "quint8 precedence, const QString &prefix, QTypeRevision version, "
-        "QStringList *staticModuleList)': names 'QStringList', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def importedFiles(*__, **_) -> Never:
     """
     Qt's 'QHash<QString, QQmlJSScope::Ptr> QQmlJSImporter::importedFiles()
@@ -1623,37 +2821,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "'QQmlJSImporter.importedFiles' has no cute function yet. Qt's "
         "'QHash<QString, QQmlJSScope::Ptr> QQmlJSImporter::importedFiles() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def insertAliases(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::insertAliases(const QQmlJS::ContextualType
-    &type, QQmlJSImporter::AvailableTypes *types)': names
-    'QQmlJSImporter::AvailableTypes', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.insertAliases' has no cute function yet. Qt's "
-        "'void QQmlJSImporter::insertAliases(const QQmlJS::ContextualType "
-        "&type, QQmlJSImporter::AvailableTypes *types)': names "
-        "'QQmlJSImporter::AvailableTypes', which has no cute class yet.")
-
-  @staticmethod
-  def insertExport(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::insertExport(const QQmlJS::ContextualType
-    &type, const QQmlJS::Export &valExport, const QString &qmlName,
-    QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
-    QQmlJSImporter::AvailableTypes *types) const': names 'QHash<QString,
-    QList<QQmlJSScope::Export>>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.insertExport' has no cute function yet. Qt's 'void "
-        "QQmlJSImporter::insertExport(const QQmlJS::ContextualType &type, "
-        "const QQmlJS::Export &valExport, const QString &qmlName, "
-        "QHash<QString, QList<QQmlJSScope::Export>> *seenExports, "
-        "QQmlJSImporter::AvailableTypes *types) const': names "
-        "'QHash<QString, QList<QQmlJSScope::Export>>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def insertExportWithConflictingVersion(*__, **_) -> Never:
@@ -1717,55 +2884,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "QString &filePath)': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def processImport(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::processImport(const QQmlJS::Import
-    &importDescription, const Import &import, quint8 precedence,
-    AvailableTypes *types)': names 'QQmlJSImporter::Import', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.processImport' has no cute function yet. Qt's "
-        "'void QQmlJSImporter::processImport(const QQmlJS::Import "
-        "&importDescription, const Import &import, quint8 precedence, "
-        "AvailableTypes *types)': names 'QQmlJSImporter::Import', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def readDirectory(*__, **_) -> Never:
-    """
-    Qt's 'Import QQmlJSImporter::readDirectory(const QString &directory)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.readDirectory' has no cute function yet. Qt's "
-        "'Import QQmlJSImporter::readDirectory(const QString &directory)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def readQmldir(*__, **_) -> Never:
-    """
-    Qt's 'Import QQmlJSImporter::readQmldir(const QString &dirname)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.readQmldir' has no cute function yet. Qt's 'Import "
-        "QQmlJSImporter::readQmldir(const QString &dirname)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def readQmltypes(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::readQmltypes(const QString &filename, Import
-    *result)': names 'QQmlJSImporter::Import', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.readQmltypes' has no cute function yet. Qt's 'void "
-        "QQmlJSImporter::readQmltypes(const QString &filename, Import "
-        "*result)': names 'QQmlJSImporter::Import', which has no cute class "
-        "yet.")
-
-  @staticmethod
   def resolveConflictingExports(*__, **_) -> Never:
     """
     Qt's 'QQmlJSScope::Export QQmlJSImporter::resolveConflictingExports(const
@@ -1782,19 +2900,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "precedence, QHash<QString, QList<QQmlJSScope::Export>> "
         "*seenExports, QQmlJSImporter::AvailableTypes *types)': names "
         "'QQmlJSExportedScope', which has no cute class yet.")
-
-  @staticmethod
-  def runImportVisitor(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::runImportVisitor(QQmlJS::AST::Node *rootNode,
-    const ImportVisitorPrerequisites &prerequisites)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.runImportVisitor' has no cute function yet. Qt's "
-        "'void QQmlJSImporter::runImportVisitor(QQmlJS::AST::Node "
-        "*rootNode, const ImportVisitorPrerequisites &prerequisites)': "
-        "names 'QQmlJS::AST::Node', which has no cute class yet.")
 
   @staticmethod
   def setFlags(*__, **_) -> Never:
@@ -1817,15 +2922,3 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "'QQmlJSImporter.setImportVisitor' has no cute function yet. Qt's "
         "'void QQmlJSImporter::setImportVisitor(ImportVisitor visitor)': "
         "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setQualifiedNamesOn(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import &import)':
-    names 'QQmlJSImporter::Import', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.setQualifiedNamesOn' has no cute function yet. "
-        "Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import "
-        "&import)': names 'QQmlJSImporter::Import', which has no cute class "
-        "yet.")

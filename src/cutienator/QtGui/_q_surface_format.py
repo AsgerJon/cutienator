@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QDebug
   from . import QColorSpace
@@ -53,7 +54,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   'setOption', 'testOption', 'options', 'swapInterval', 'setSwapInterval',
   'colorSpace', 'setColorSpace', 'setDefaultFormat', 'defaultFormat',
   'detach', 'equals', '__eq__', '__ne__', '__rlshift__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's QSurfaceFormat
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +67,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     its C++ QSurfaceFormat by it, and has no other use for it.
   - Qt's 'std::pair<int, int> QSurfaceFormat::version() const': gives a type
     Python has no way to take yet.
-  - Qt's 'reads the data member QSurfaceFormatPrivate * QSurfaceFormat::d':
-    gives 'QSurfaceFormatPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QSurfaceFormatPrivate * QSurfaceFormat::d':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -216,12 +219,26 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSurfaceFormat, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSurfaceFormatPrivate * QSurfaceFormat::d'.
+    """
+    #  reads the data member QSurfaceFormatPrivate * QSurfaceFormat::d
+    return self.uglySide.call('ritual_get_14QSurfaceFormat1d')
 
   def depthBufferSize(self) -> int:
     """

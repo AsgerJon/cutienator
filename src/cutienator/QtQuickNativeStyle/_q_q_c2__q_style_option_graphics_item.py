@@ -21,8 +21,9 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from . import QQC2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QTransform
@@ -33,10 +34,14 @@ else:
   QTransform = WAIT['QTransform']
 
 
-class QStyleOptionGraphicsItem(CuteMixin, metaclass=MetaCute):
+class QStyleOptionGraphicsItem(QQC2.QStyleOption):
   """
   The cute side of Qt's QQC2::QStyleOptionGraphicsItem: a plain Python object
   standing in front of one C++ QQC2::QStyleOptionGraphicsItem.
+
+  It is built on the cute 'QQC2::QStyleOption', as Qt's
+  QQC2::QStyleOptionGraphicsItem is built on Qt's QQC2::QStyleOption, and has
+  everything that class has.
 
   C++ hands a QQC2::QStyleOptionGraphicsItem around as a copy, so every C++
   QQC2::QStyleOptionGraphicsItem behind a cute one is Python's own: it is

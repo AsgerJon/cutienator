@@ -62,11 +62,15 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     Python removes its C++ QQmlSA::BindingsPrivate by it, and has no other
     use for it.
   - Qt's 'QMultiHash<QString, Binding>::const_iterator
-    QQmlSA::BindingsPrivate::constBegin() const': gives a type Python has no
-    way to take yet.
+    QQmlSA::BindingsPrivate::constBegin() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'QMultiHash<QString, Binding>::const_iterator
-    QQmlSA::BindingsPrivate::constEnd() const': gives a type Python has no
-    way to take yet.
+    QQmlSA::BindingsPrivate::constEnd() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'QQmlSA::Binding::Bindings
     QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
     QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString,
@@ -308,27 +312,35 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
   def constBegin(*__, **_) -> Never:
     """
     Qt's 'QMultiHash<QString, Binding>::const_iterator
-    QQmlSA::BindingsPrivate::constBegin() const': gives a type Python has no
-    way to take yet.
+    QQmlSA::BindingsPrivate::constBegin() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QQmlSA.BindingsPrivate.constBegin' has no cute function yet. Qt's "
         "'QMultiHash<QString, Binding>::const_iterator "
-        "QQmlSA::BindingsPrivate::constBegin() const': gives a type Python "
-        "has no way to take yet.")
+        "QQmlSA::BindingsPrivate::constBegin() const': gives an iterator of "
+        "C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def constEnd(*__, **_) -> Never:
     """
     Qt's 'QMultiHash<QString, Binding>::const_iterator
-    QQmlSA::BindingsPrivate::constEnd() const': gives a type Python has no
-    way to take yet.
+    QQmlSA::BindingsPrivate::constEnd() const': gives an iterator of C++,
+    'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QQmlSA.BindingsPrivate.constEnd' has no cute function yet. Qt's "
         "'QMultiHash<QString, Binding>::const_iterator "
-        "QQmlSA::BindingsPrivate::constEnd() const': gives a type Python "
-        "has no way to take yet.")
+        "QQmlSA::BindingsPrivate::constEnd() const': gives an iterator of "
+        "C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def createBindings(*__, **_) -> Never:

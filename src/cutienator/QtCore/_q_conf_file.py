@@ -302,14 +302,14 @@ class QConfFile(CuteMixin, metaclass=MetaCute):
     Qt's 'QConfFile *QConfFile::fromName(const QString &name, bool
     _userPerms)': Qt's library has no name for it, and its code in Qt's
     source does not compile apart from its file: use of undeclared identifier
-    'settingsGlobalMutex'.
+    'usedHashFunc'.
     """
     raise NotImplementedError(
         "'QConfFile.fromName' has no cute function yet. Qt's 'QConfFile "
         "*QConfFile::fromName(const QString &name, bool _userPerms)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
-        "'settingsGlobalMutex'.")
+        "'usedHashFunc'.")
 
   @staticmethod
   def mergedKeyMap(*__, **_) -> Never:

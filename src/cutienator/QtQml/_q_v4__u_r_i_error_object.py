@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,23 +40,20 @@ class URIErrorObject(QV4.ErrorObject):
   -----------
 
   Every function of Qt's QV4::URIErrorObject that has a ritual and that
-  Python can call so far, 1 name in all: 'defaultPrototype'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 2 names in all: 'defaultPrototype', 'd'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const Data *QV4::URIErrorObject::d() const': gives
-    'Heap::URIErrorObject', which has no cute class yet.
-  - Qt's 'Data *QV4::URIErrorObject::d()': gives 'Heap::URIErrorObject',
-    which has no cute class yet.
+  - Qt's 'Data *QV4::URIErrorObject::d()': takes in Python what 'const Data
+    *QV4::URIErrorObject::d() const' takes.
 
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 4 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -69,9 +66,6 @@ class URIErrorObject(QV4.ErrorObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::URIErrorObject.
-  - Each name of Qt's QV4::URIErrorObject that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +128,22 @@ class URIErrorObject(QV4.ErrorObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d(self) -> Optional[int]:
+    """
+    Calls Qt's 'const Data *QV4::URIErrorObject::d() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-urierrorobject.html#d
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QV4::URIErrorObject::Data *', as a
+      number; None when Qt gave back no address.
+    """
+    #  const Data *QV4::URIErrorObject::d() const
+    return self.uglySide.call('ritual_ZNK3QV414URIErrorObject1dEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,19 +159,6 @@ class URIErrorObject(QV4.ErrorObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::URIErrorObject::URIErrorObject()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::URIErrorObject'.
-    """
-    raise NotImplementedError(
-        "'QV4.URIErrorObject.__init__' has no cute function yet. Qt's "
-        "'QV4::URIErrorObject::URIErrorObject()': the compiler refuses its "
-        "ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::URIErrorObject'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

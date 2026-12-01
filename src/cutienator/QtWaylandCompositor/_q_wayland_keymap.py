@@ -41,7 +41,8 @@ class QWaylandKeymap(QObject):
   -----------
 
   Every function of Qt's QWaylandKeymap that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'd_func', 'layout',
+  call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction', 'layout',
   'setLayout', 'variant', 'setVariant', 'options', 'setOptions', 'rules',
   'setRules', 'model', 'setModel', 'layoutChanged', 'variantChanged',
   'optionsChanged', 'rulesChanged', 'modelChanged'. It can be made from
@@ -60,16 +61,6 @@ class QWaylandKeymap(QObject):
     in Python what 'QWaylandKeymapPrivate *QWaylandKeymap::d_func()' takes.
   - Qt's 'QQmlListProperty<QObject> QWaylandKeymap::data()': gives a type
     Python has no way to take yet.
-  - Qt's 'void QWaylandKeymap::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype QWaylandKeymap::countFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QWaylandKeymap::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,8 +81,7 @@ class QWaylandKeymap(QObject):
   - Qt tells when it has removed the C++ QWaylandKeymap. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandKeymap that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction', 'data',
+  - Each name of Qt's QWaylandKeymap that has no cute function yet, 'data',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
   """
@@ -143,6 +133,126 @@ class QWaylandKeymap(QObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void QWaylandKeymap::appendFunction(QQmlListProperty<QObject>
+    *list, QObject *object)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandKeymap::appendFunction(QQmlListProperty<QObject> *list,
+    #      QObject *object)
+    Rituals.call(
+        'ritual_ZN14QWaylandKeymap14appendFunctionEP16QQmlListPropertyI7QOb'
+        'jectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandKeymap::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QWaylandKeymap::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN14QWaylandKeymap13countFunctionEP16QQmlListPropertyI7QObj'
+        'ectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject>
+    *list, qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject> *list,
+    #      qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN14QWaylandKeymap10atFunctionEP16QQmlListPropertyI7QObject'
+        'Ex',
+        list, index,
+    )
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QWaylandKeymap::clearFunction(QQmlListProperty<QObject>
+    *list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandKeymap::clearFunction(QQmlListProperty<QObject> *list)
+    Rituals.call(
+        'ritual_ZN14QWaylandKeymap13clearFunctionEP16QQmlListPropertyI7QObj'
+        'ectE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +260,12 @@ class QWaylandKeymap(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandKeymap'
+  #  The signals Qt declares in QWaylandKeymap, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'layoutChanged', 'variantChanged', 'optionsChanged', 'rulesChanged',
+      'modelChanged',
+  )
 
   #  What C++ makes a QWaylandKeymap of, unasked, where a QWaylandKeymap is
   #  taken: the one argument of each constructor Qt does not declare
@@ -549,56 +665,6 @@ class QWaylandKeymap(QObject):
     """
     #  void QWaylandKeymap::modelChanged()
     self.uglySide.call('ritual_ZN14QWaylandKeymap12modelChangedEv')
-
-  @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandKeymap::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandKeymap.appendFunction' has no cute function yet. Qt's "
-        "'void QWaylandKeymap::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandKeymap.atFunction' has no cute function yet. Qt's "
-        "'QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandKeymap::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandKeymap.clearFunction' has no cute function yet. Qt's "
-        "'void QWaylandKeymap::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QWaylandKeymap::countFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandKeymap.countFunction' has no cute function yet. Qt's "
-        "'qsizetype QWaylandKeymap::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def data(*__, **_) -> Never:

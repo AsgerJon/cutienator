@@ -18,6 +18,12 @@
     ],
     "ritual_ZN19QQuickStyleItemDial17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK19QQuickStyleItemDial15initStyleOptionERN4QQC218QStyleOptionSliderE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK19QQuickStyleItemDial16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

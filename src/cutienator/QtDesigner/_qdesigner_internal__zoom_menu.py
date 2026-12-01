@@ -188,6 +188,9 @@ class ZoomMenu(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ZoomMenu'
+  #  The signals Qt declares in qdesigner_internal::ZoomMenu, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('zoomChanged',)
 
   #  What C++ makes a qdesigner_internal::ZoomMenu of, unasked, where a
   #  qdesigner_internal::ZoomMenu is taken: the one argument of each

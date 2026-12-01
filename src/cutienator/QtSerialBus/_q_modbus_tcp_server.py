@@ -141,6 +141,9 @@ class QModbusTcpServer(QModbusServer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusTcpServer'
+  #  The signals Qt declares in QModbusTcpServer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('modbusClientDisconnected',)
 
   #  What C++ makes a QModbusTcpServer of, unasked, where a QModbusTcpServer
   #  is taken: the one argument of each constructor Qt does not declare
@@ -392,8 +395,8 @@ class QModbusTcpServer(QModbusServer):
     ----------
 
     request : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     Returns
     -------
@@ -404,9 +407,10 @@ class QModbusTcpServer(QModbusServer):
     """
     #  QModbusResponse QModbusTcpServer::processRequest(const QModbusPdu
     #      &request)
-    address = self.uglySide.call(
-        'ritual_ZN16QModbusTcpServer14processRequestERK10QModbusPdu',
-        self._addressOf(request),
-    )
+    ritual = 'ritual_ZN16QModbusTcpServer14processRequestERK10QModbusPdu'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QModbusTcpServer14processRequestERK10QModbusPdu')
+    address = self.uglySide.call(ritual, self._valueOf(request))
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)

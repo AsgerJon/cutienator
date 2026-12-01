@@ -135,6 +135,12 @@ class QHBoxPlotModelMapper(QBoxPlotModelMapper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHBoxPlotModelMapper'
+  #  The signals Qt declares in QHBoxPlotModelMapper, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'seriesReplaced', 'modelReplaced', 'firstBoxSetRowChanged',
+      'lastBoxSetRowChanged', 'firstColumnChanged', 'columnCountChanged',
+  )
 
   #  A C++ QHBoxPlotModelMapper Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

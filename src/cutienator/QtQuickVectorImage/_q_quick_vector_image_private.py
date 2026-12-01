@@ -41,10 +41,11 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickVectorImagePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickVectorImagePrivate that Python can read are attributes, 9 in all:
+  QQuickVectorImagePrivate that Python can read are attributes, 10 in all:
   'sourceFile', 'rootItem', 'fillMode', 'preferredRendererType',
   'assumeTrustedSource', 'm_asyncShapes', 'asynchronous',
-  'retainWhileLoading', 'animations'; see the section 'NAMESPACE'.
+  'retainWhileLoading', 'animations', 'incubator'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +53,9 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QQuickVectorImage *QQuickVectorImagePrivate::q_func() const':
     takes in Python what 'QQuickVectorImage
     *QQuickVectorImagePrivate::q_func()' takes.
-  - Qt's 'reads the data member QQuickVectorImageIncubator *
-    QQuickVectorImagePrivate::incubator': gives 'QQuickVectorImageIncubator',
-    which has no cute class yet.
+  - Qt's 'writes the data member QQuickVectorImageIncubator *
+    QQuickVectorImagePrivate::incubator': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -149,6 +150,7 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
   asynchronous = Field()
   retainWhileLoading = Field()
   animations = Field()
+  incubator = Field()
 
   #  Virtual Variables
 
@@ -264,6 +266,18 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuickVectorImageAnimations
     return QQuickVectorImageAnimations._cuteAt(address)
+
+  @incubator.GET
+  def _getIncubator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickVectorImageIncubator *
+    QQuickVectorImagePrivate::incubator'.
+    """
+    #  reads the data member QQuickVectorImageIncubator *
+    #      QQuickVectorImagePrivate::incubator
+    return self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate9incubator',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

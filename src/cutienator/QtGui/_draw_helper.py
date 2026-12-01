@@ -16,9 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class DrawHelper(CuteMixin, metaclass=MetaCute):
@@ -34,23 +38,25 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's DrawHelper yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's DrawHelper that Python can read
+  are attributes, 5 in all: 'blendColor', 'bitmapBlit', 'alphamapBlit',
+  'alphaRGBBlit', 'fillRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DrawHelper::~DrawHelper()': the destructor: Python removes its C++
     DrawHelper by it, and has no other use for it.
-  - Qt's 'reads the data member ProcessSpans DrawHelper::blendColor': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member BitmapBlitFunc DrawHelper::bitmapBlit': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member AlphamapBlitFunc DrawHelper::alphamapBlit':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member AlphaRGBBlitFunc DrawHelper::alphaRGBBlit':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member RectFillFunc DrawHelper::fillRect': gives a
-    type Python has no way to take yet.
+  - Qt's 'writes the data member ProcessSpans DrawHelper::blendColor': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member BitmapBlitFunc DrawHelper::bitmapBlit': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AlphamapBlitFunc DrawHelper::alphamapBlit':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AlphaRGBBlitFunc DrawHelper::alphaRGBBlit':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member RectFillFunc DrawHelper::fillRect': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,12 +92,62 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DrawHelper, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  blendColor = Field()
+  bitmapBlit = Field()
+  alphamapBlit = Field()
+  alphaRGBBlit = Field()
+  fillRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blendColor.GET
+  def _getBlendColor(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ProcessSpans DrawHelper::blendColor'.
+    """
+    #  reads the data member ProcessSpans DrawHelper::blendColor
+    return self.uglySide.call('ritual_get_10DrawHelper10blendColor')
+
+  @bitmapBlit.GET
+  def _getBitmapBlit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'BitmapBlitFunc DrawHelper::bitmapBlit'.
+    """
+    #  reads the data member BitmapBlitFunc DrawHelper::bitmapBlit
+    return self.uglySide.call('ritual_get_10DrawHelper10bitmapBlit')
+
+  @alphamapBlit.GET
+  def _getAlphamapBlit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'AlphamapBlitFunc DrawHelper::alphamapBlit'.
+    """
+    #  reads the data member AlphamapBlitFunc DrawHelper::alphamapBlit
+    return self.uglySide.call('ritual_get_10DrawHelper12alphamapBlit')
+
+  @alphaRGBBlit.GET
+  def _getAlphaRGBBlit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'AlphaRGBBlitFunc DrawHelper::alphaRGBBlit'.
+    """
+    #  reads the data member AlphaRGBBlitFunc DrawHelper::alphaRGBBlit
+    return self.uglySide.call('ritual_get_10DrawHelper12alphaRGBBlit')
+
+  @fillRect.GET
+  def _getFillRect(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'RectFillFunc DrawHelper::fillRect'.
+    """
+    #  reads the data member RectFillFunc DrawHelper::fillRect
+    return self.uglySide.call('ritual_get_10DrawHelper8fillRect')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

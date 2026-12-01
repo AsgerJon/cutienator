@@ -50,10 +50,11 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
   -----------
 
   Every function of Qt's QEventDispatcherUNIX that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
   'processEvents', 'registerSocketNotifier', 'unregisterSocketNotifier',
-  'unregisterTimer', 'unregisterTimers', 'timersForObject', 'wakeUp',
-  'interrupt'. It can be made from Python, in 2 ways; see '__init__'.
+  'registerTimer', 'unregisterTimer', 'unregisterTimers', 'timersForObject',
+  'remainingTime', 'wakeUp', 'interrupt'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,11 +68,6 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
     *QEventDispatcherUNIX::d_func()' takes.
   - Qt's 'QEventDispatcherUNIX::~QEventDispatcherUNIX()': the destructor:
     Python never removes a C++ QEventDispatcherUNIX.
-  - Qt's 'void QEventDispatcherUNIX::registerTimer(Qt::TimerId timerId,
-    Duration interval, Qt::TimerType timerType, QObject *object)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'Duration QEventDispatcherUNIX::remainingTime(Qt::TimerId timerId)
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -226,6 +222,35 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
         self._addressOf(object, 'QObject'),
     )
     return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
+
+  @overload(Qt.TimerId)
+  def remainingTime(self, timerId: Qt.TimerId) -> int:
+    """
+    Calls Qt's 'Duration QEventDispatcherUNIX::remainingTime(Qt::TimerId
+    timerId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qeventdispatcherunix.html#remainingTime
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QAbstractEventDispatcher::Duration' says.
+    """
+    #  Duration QEventDispatcherUNIX::remainingTime(Qt::TimerId timerId)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK20QEventDispatcherUNIX13remainingTimeEN2Qt7TimerIdE',
+        timerId.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,6 +449,49 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
         'ritual_ZN20QEventDispatcherUNIX24unregisterSocketNotifierEP15QSock'
         'etNotifier',
         self._addressOf(notifier),
+    )
+
+  @overload(Qt.TimerId, int, Qt.TimerType, QObject)
+  @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
+  def registerTimer(
+      self,
+      timerId: Qt.TimerId,
+      interval: int,
+      timerType: Qt.TimerType,
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QEventDispatcherUNIX::registerTimer(Qt::TimerId timerId,
+    Duration interval, Qt::TimerType timerType, QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qeventdispatcherunix.html#registerTimer
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'QAbstractEventDispatcher::Duration' says. Passed on as it is.
+
+    timerType : Qt.TimerType
+      Passed on as its number.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QEventDispatcherUNIX::registerTimer(Qt::TimerId timerId, Duration
+    #      interval, Qt::TimerType timerType, QObject *object)
+    self.uglySide.call(
+        'ritual_ZN20QEventDispatcherUNIX13registerTimerEN2Qt7TimerIdENSt6ch'
+        'rono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7QObje'
+        'ct',
+        timerId.value, interval, timerType.value, self._addressOf(object,
+        'QObject'),
     )
 
   @overload(Qt.TimerId)

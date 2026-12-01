@@ -40,7 +40,7 @@ class QInputDialog(QDialog):
   -----------
 
   Every function of Qt's QInputDialog that has a ritual and that Python can
-  call so far, 58 names in all: 'metaObject', 'tr', 'setInputMode',
+  call so far, 59 names in all: 'metaObject', 'tr', 'd_func', 'setInputMode',
   'inputMode', 'setLabelText', 'labelText', 'setOption', 'testOption',
   'setOptions', 'options', 'setTextValue', 'textValue', 'setTextEchoMode',
   'textEchoMode', 'setComboBoxEditable', 'isComboBoxEditable',
@@ -63,10 +63,8 @@ class QInputDialog(QDialog):
     inner workings.
   - Qt's 'int QInputDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QInputDialogPrivate *QInputDialog::d_func()': gives
-    'QInputDialogPrivate', which has no cute class yet.
-  - Qt's 'const QInputDialogPrivate *QInputDialog::d_func() const': gives
-    'QInputDialogPrivate', which has no cute class yet.
+  - Qt's 'const QInputDialogPrivate *QInputDialog::d_func() const': takes in
+    Python what 'QInputDialogPrivate *QInputDialog::d_func()' takes.
   - Qt's 'QInputDialog::~QInputDialog()': the destructor: Python never
     removes a C++ QInputDialog.
 
@@ -574,6 +572,12 @@ class QInputDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInputDialog'
+  #  The signals Qt declares in QInputDialog, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'textValueChanged', 'textValueSelected', 'intValueChanged',
+      'intValueSelected', 'doubleValueChanged', 'doubleValueSelected',
+  )
 
   #  What C++ makes a QInputDialog of, unasked, where a QInputDialog is
   #  taken: the one argument of each constructor Qt does not declare
@@ -1369,6 +1373,22 @@ class QInputDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QInputDialogPrivate *QInputDialog::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QInputDialogPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QInputDialogPrivate *QInputDialog::d_func()
+    return self.uglySide.call('ritual_ZN12QInputDialog6d_funcEv')
 
   @overload(QObject, str)
   @overload(QObject, NoneType)

@@ -22,8 +22,8 @@ from ..QtCore import Qt, QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QPoint, QPointF, QSize
-  from ..QtCore import QSizeF
+  from ..QtCore import QByteArray, QMetaObject, QObject, QPoint, QPointF
+  from ..QtCore import QSize, QSizeF
   from . import QWaylandOutput, QWaylandQuickShellIntegration
   from . import QWaylandQuickShellSurfaceItem, QWaylandResource, QWaylandSeat
   from . import QWaylandSurface, QWaylandSurfaceRole, QWaylandWlShell
@@ -31,6 +31,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObject = WAIT['QObject']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
   QSize = WAIT['QSize']
@@ -56,15 +57,17 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandWlShellSurface that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr', 'initialize',
-  'title', 'className', 'surface', 'shell', 'windowType', 'interfaceName',
-  'role', 'sizeForResize', 'sendConfigure', 'sendPopupDone',
-  'createIntegration', 'ping', 'surfaceChanged', 'shellChanged',
-  'titleChanged', 'classNameChanged', 'pong', 'startMove', 'startResize',
-  'setDefaultToplevel', 'setTransient', 'setFullScreen', 'setPopup',
-  'setMaximized'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QWaylandWlShellSurface that Python can read are
-  attributes, 1 in all: 'm_children'; see the section 'NAMESPACE'.
+  Python can call so far, 34 names in all: 'metaObject', 'tr', 'd_func',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
+  'initialize', 'title', 'className', 'surface', 'shell', 'windowType',
+  'interface', 'interfaceName', 'role', 'fromResource', 'sizeForResize',
+  'sendConfigure', 'sendPopupDone', 'createIntegration', 'ping',
+  'surfaceChanged', 'shellChanged', 'titleChanged', 'classNameChanged',
+  'pong', 'startMove', 'startResize', 'setDefaultToplevel', 'setTransient',
+  'setFullScreen', 'setPopup', 'setMaximized'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QWaylandWlShellSurface
+  that Python can read are attributes, 1 in all: 'm_children'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,34 +76,13 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QWaylandWlShellSurface::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()':
-    gives 'QWaylandWlShellSurfacePrivate', which has no cute class yet.
   - Qt's 'const QWaylandWlShellSurfacePrivate
-    *QWaylandWlShellSurface::d_func() const': gives
-    'QWaylandWlShellSurfacePrivate', which has no cute class yet.
+    *QWaylandWlShellSurface::d_func() const': takes in Python what
+    'QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()' takes.
   - Qt's 'QQmlListProperty<QObject> QWaylandWlShellSurface::data()': gives a
     type Python has no way to take yet.
-  - Qt's 'void
-    QWaylandWlShellSurface::appendFunction(QQmlListProperty<QObject> *list,
-    QObject *object)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject
-    *QWaylandWlShellSurface::atFunction(QQmlListProperty<QObject> *list,
-    qsizetype index)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void
-    QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'QWaylandWlShellSurface::~QWaylandWlShellSurface()': the destructor:
     Python never removes a C++ QWaylandWlShellSurface.
-  - Qt's 'const struct wl_interface *QWaylandWlShellSurface::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
-  - Qt's 'QWaylandWlShellSurface
-    *QWaylandWlShellSurface::fromResource(wl_resource *res)': names
-    'wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -119,9 +101,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWaylandWlShellSurface.
   - Each name of Qt's QWaylandWlShellSurface that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction',
-    'd_func', 'data', 'fromResource', 'interface', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandWlShellSurface, each a class in here
@@ -203,6 +184,154 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandWlShellSurface::appendFunction(QQmlListProperty<QObject> *list,
+    QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandWlShellSurface::appendFunction(QQmlListProperty<QObject>
+    #      *list, QObject *object)
+    Rituals.call(
+        'ritual_ZN22QWaylandWlShellSurface14appendFunctionEP16QQmlListPrope'
+        'rtyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN22QWaylandWlShellSurface13countFunctionEP16QQmlListProper'
+        'tyI7QObjectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QWaylandWlShellSurface::atFunction(QQmlListProperty<QObject> *list,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandWlShellSurface::atFunction(QQmlListProperty<QObject>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN22QWaylandWlShellSurface10atFunctionEP16QQmlListPropertyI'
+        '7QObjectEx',
+        list, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN22QWaylandWlShellSurface13clearFunctionEP16QQmlListProper'
+        'tyI7QObjectE',
+        list,
+    )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandWlShellSurface::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandWlShellSurface::interface()
+    return Rituals.call('ritual_ZN22QWaylandWlShellSurface9interfaceEv')
+
+  @staticmethod
   def interfaceName() -> QByteArray:
     """
     Calls Qt's 'QByteArray QWaylandWlShellSurface::interfaceName()'.
@@ -242,6 +371,39 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromResource(res: Optional[int]) -> Optional[QWaylandWlShellSurface]:
+    """
+    Calls Qt's 'QWaylandWlShellSurface
+    *QWaylandWlShellSurface::fromResource(wl_resource *res)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#fromResource
+
+    Parameters
+    ----------
+
+    res : Optional[int]
+      The address of a 'wl_resource', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandWlShellSurface]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandWlShellSurface
+    #      *QWaylandWlShellSurface::fromResource(wl_resource *res)
+    address = Rituals.call(
+        'ritual_ZN22QWaylandWlShellSurface12fromResourceEP11wl_resource',
+        res,
+    )
+    return QWaylandWlShellSurface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +411,13 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandWlShellSurface'
+  #  The signals Qt declares in QWaylandWlShellSurface, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'surfaceChanged', 'shellChanged', 'titleChanged', 'classNameChanged',
+      'pong', 'startMove', 'startResize', 'setDefaultToplevel',
+      'setTransient', 'setFullScreen', 'setPopup', 'setMaximized',
+  )
 
   #  A C++ QWaylandWlShellSurface Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -696,6 +865,23 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandWlShellSurfacePrivate
+    *QWaylandWlShellSurface::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandWlShellSurfacePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()
+    return self.uglySide.call('ritual_ZN22QWaylandWlShellSurface6d_funcEv')
+
   @overload(QWaylandWlShell, QWaylandSurface, QWaylandResource)
   @overload(QWaylandWlShell, NoneType, QWaylandResource)
   @overload(NoneType, QWaylandSurface, QWaylandResource)
@@ -988,81 +1174,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWaylandWlShellSurface::appendFunction(QQmlListProperty<QObject> *list,
-    QObject *object)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.appendFunction' has no cute function yet. "
-        "Qt's 'void "
-        "QWaylandWlShellSurface::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject
-    *QWaylandWlShellSurface::atFunction(QQmlListProperty<QObject> *list,
-    qsizetype index)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.atFunction' has no cute function yet. Qt's "
-        "'QObject "
-        "*QWaylandWlShellSurface::atFunction(QQmlListProperty<QObject> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.clearFunction' has no cute function yet. "
-        "Qt's 'void "
-        "QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.countFunction' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()':
-      gives 'QWaylandWlShellSurfacePrivate', which has no cute class yet.
-    - Qt's 'const QWaylandWlShellSurfacePrivate
-      *QWaylandWlShellSurface::d_func() const': gives
-      'QWaylandWlShellSurfacePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.d_func' has no cute function yet. Qt's "
-        "'QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()': "
-        "gives 'QWaylandWlShellSurfacePrivate', which has no cute class "
-        "yet. Qt's 'const QWaylandWlShellSurfacePrivate "
-        "*QWaylandWlShellSurface::d_func() const': gives "
-        "'QWaylandWlShellSurfacePrivate', which has no cute class yet.")
-
-  @staticmethod
   def data(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QObject> QWaylandWlShellSurface::data()': gives a
@@ -1072,30 +1183,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         "'QWaylandWlShellSurface.data' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QWaylandWlShellSurface::data()': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def fromResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandWlShellSurface
-    *QWaylandWlShellSurface::fromResource(wl_resource *res)': names
-    'wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.fromResource' has no cute function yet. "
-        "Qt's 'QWaylandWlShellSurface "
-        "*QWaylandWlShellSurface::fromResource(wl_resource *res)': names "
-        "'wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandWlShellSurface::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandWlShellSurface.interface' has no cute function yet. Qt's "
-        "'const struct wl_interface *QWaylandWlShellSurface::interface()': "
-        "gives 'struct wl_interface', which has no cute class yet.")
 
 
 #  Qt's 'QList<QWaylandWlShellSurface *>': the list of

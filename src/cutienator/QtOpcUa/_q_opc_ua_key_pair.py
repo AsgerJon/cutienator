@@ -43,10 +43,10 @@ class QOpcUaKeyPair(QObject):
   -----------
 
   Every function of Qt's QOpcUaKeyPair that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'tr', 'loadFromPemData',
-  'publicKeyToByteArray', 'privateKeyToByteArray', 'type', 'hasPrivateKey',
-  'generateRsaKey', 'passphraseNeeded'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 10 names in all: 'metaObject', 'tr', 'd_func',
+  'loadFromPemData', 'publicKeyToByteArray', 'privateKeyToByteArray', 'type',
+  'hasPrivateKey', 'generateRsaKey', 'passphraseNeeded'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +55,8 @@ class QOpcUaKeyPair(QObject):
     inner workings.
   - Qt's 'int QOpcUaKeyPair::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func()': gives
-    'QOpcUaKeyPairPrivate', which has no cute class yet.
-  - Qt's 'const QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func() const': gives
-    'QOpcUaKeyPairPrivate', which has no cute class yet.
+  - Qt's 'const QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func() const': takes
+    in Python what 'QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func()' takes.
   - Qt's 'QOpcUaKeyPair::~QOpcUaKeyPair()': the destructor: Python never
     removes a C++ QOpcUaKeyPair.
 
@@ -172,6 +170,9 @@ class QOpcUaKeyPair(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaKeyPair'
+  #  The signals Qt declares in QOpcUaKeyPair, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('passphraseNeeded',)
 
   #  What C++ makes a QOpcUaKeyPair of, unasked, where a QOpcUaKeyPair is
   #  taken: the one argument of each constructor Qt does not declare
@@ -357,6 +358,22 @@ class QOpcUaKeyPair(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuakeypair.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpcUaKeyPairPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func()
+    return self.uglySide.call('ritual_ZN13QOpcUaKeyPair6d_funcEv')
 
   @overload(QByteArray)
   def loadFromPemData(self, data: QByteArray) -> bool:

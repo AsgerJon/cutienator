@@ -62,31 +62,29 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QToolBarAreaLayout that has a ritual and that Python
-  can call so far, 27 names in all: 'minimumSize', 'rectHint', 'sizeHint',
+  can call so far, 29 names in all: 'minimumSize', 'rectHint', 'sizeHint',
   'itemAt', 'takeAt', 'deleteAllLayoutItems', 'insertToolBar',
   'removeToolBar', 'addToolBar', 'insertToolBarBreak', 'removeToolBarBreak',
-  'addToolBarBreak', 'insertItem', 'toolBarBreak', 'getStyleOptionInfo',
-  'indexOf', 'gapIndex', 'currentGapIndex', 'insertGap', 'remove', 'clear',
-  'item', 'itemRect', 'plug', 'unplug', 'saveState', 'isEmpty'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QToolBarAreaLayout that Python can read are attributes, 3 in all: 'rect',
-  'mainWindow', 'visible'; see the section 'NAMESPACE'.
+  'addToolBarBreak', 'insertItem', 'findToolBar', 'toolBarBreak',
+  'getStyleOptionInfo', 'indexOf', 'gapIndex', 'currentGapIndex',
+  'insertGap', 'remove', 'clear', 'item', 'itemRect', 'plug', 'unplug',
+  'saveState', 'restoreState', 'isEmpty'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QToolBarAreaLayout that
+  Python can read are attributes, 3 in all: 'rect', 'mainWindow', 'visible';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::optional<QInternal::DockPosition>
-    QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const': gives a
-    type Python has no way to take yet.
   - Qt's 'QToolBarAreaLayout::~QToolBarAreaLayout()': the destructor: Python
     removes its C++ QToolBarAreaLayout by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  4 of the 37 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QToolBarLayout.
+  3 of the 37 functions Qt declares: 2 leans on 'QToolBarLayout; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -101,8 +99,8 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   - A function giving a QToolBarAreaLayout back gives a copy the ritual made
     for Python, in a new cute QToolBarAreaLayout.
   - Each name of Qt's QToolBarAreaLayout that has no cute function yet,
-    'apply', 'findToolBar', 'fitLayout', 'moveToolBar', 'restoreState', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'apply', 'fitLayout', 'moveToolBar', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +293,45 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     from . import QLayoutItem
     given = QLayoutItem._cuteAt(address)
     return given, x.value
+
+  @overload(QToolBar)
+  @overload(NoneType)
+  def findToolBar(
+      self,
+      toolBar: Optional[QToolBar],
+  ) -> Optional[QInternal.DockPosition]:
+    """
+    Calls Qt's 'std::optional<QInternal::DockPosition>
+    QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtoolbararealayout.html#findToolBar
+
+    Parameters
+    ----------
+
+    toolBar : Optional[QToolBar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QInternal.DockPosition]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QInternal.DockPosition(number)' gives. None where Qt gave back none.
+    """
+    #  std::optional<QInternal::DockPosition>
+    #      QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout11findToolBarEPK8QToolBar',
+        self._addressOf(toolBar),
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QInternal.DockPosition(found)
 
   @overload(QToolBar)
   @overload(NoneType)
@@ -1091,6 +1128,50 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         self._addressOf(stream),
     )
 
+  @overload(QDataStream, QList[QToolBar], int, QInternal.CallMode)
+  def restoreState(
+      self,
+      stream: QDataStream,
+      toolBars: QList[QToolBar],
+      tmarker: int,
+      callMode: QInternal.CallMode,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QToolBarAreaLayout::restoreState(QDataStream &stream,
+    const QList<QToolBar *> &toolBars, uchar tmarker, QInternal::CallMode
+    callMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtoolbararealayout.html#restoreState
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    toolBars : QList[QToolBar]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    tmarker : int
+      Passed on as it is.
+
+    callMode : QInternal.CallMode
+      Passed on as its number.
+    """
+    #  bool QToolBarAreaLayout::restoreState(QDataStream &stream, const
+    #      QList<QToolBar *> &toolBars, uchar tmarker, QInternal::CallMode
+    #      callMode)
+    return self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout12restoreStateER11QDataStreamRK5QList'
+        'IP8QToolBarEhN9QInternal8CallModeE',
+        self._addressOf(stream), self._valueOf(toolBars), tmarker,
+        callMode.value,
+    )
+
   @staticmethod
   def apply(*__, **_) -> Never:
     """
@@ -1105,19 +1186,6 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
         "'qt_mainwindow_layout'.")
-
-  @staticmethod
-  def findToolBar(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QInternal::DockPosition>
-    QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.findToolBar' has no cute function yet. Qt's "
-        "'std::optional<QInternal::DockPosition> "
-        "QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def fitLayout(*__, **_) -> Never:
@@ -1146,21 +1214,3 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "pos)': leans on 'QToolBarLayout::staticMetaObject', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def restoreState(*__, **_) -> Never:
-    """
-    Qt's 'bool QToolBarAreaLayout::restoreState(QDataStream &stream, const
-    QList<QToolBar *> &toolBars, uchar tmarker, QInternal::CallMode
-    callMode)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: unknown type name 'StateMarkers';
-    did you mean 'QMainWindowLayoutState::StateMarkers'?.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.restoreState' has no cute function yet. Qt's "
-        "'bool QToolBarAreaLayout::restoreState(QDataStream &stream, const "
-        "QList<QToolBar *> &toolBars, uchar tmarker, QInternal::CallMode "
-        "callMode)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: unknown type name "
-        "'StateMarkers'; did you mean "
-        "'QMainWindowLayoutState::StateMarkers'?.")

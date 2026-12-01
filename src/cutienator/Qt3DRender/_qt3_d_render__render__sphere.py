@@ -36,6 +36,10 @@ else:
   QMatrix4x4 = WAIT['QMatrix4x4']
   QVector3D = WAIT['QVector3D']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   """
@@ -55,12 +59,12 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Sphere that has a ritual and
-  that Python can call so far, 11 names in all: 'setCenter', 'center',
+  that Python can call so far, 12 names in all: 'setCenter', 'center',
   'isNull', 'setRadius', 'radius', 'clear', 'expandToContain', 'transformed',
-  'transform', 'id', 'type'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's Qt3DRender::Render::Sphere that Python
-  can read are attributes, 3 in all: 'm_center', 'm_radius', 'm_id'; see the
-  section 'NAMESPACE'.
+  'transform', 'id', 'intersects', 'type'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's Qt3DRender::Render::Sphere
+  that Python can read are attributes, 3 in all: 'm_center', 'm_radius',
+  'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +75,6 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   - Qt's 'void Qt3DRender::Render::Sphere::expandToContain(const
     QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
     class yet.
-  - Qt's 'bool Qt3DRender::Render::Sphere::intersects(const
-    RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const': names
-    'Vector3D', which has no cute class yet.
   - Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
     &points)': names 'QList<Vector3D>', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::Sphere::~Sphere()': the destructor: Python
@@ -271,6 +272,49 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     #  Qt3DCore::QNodeId Qt3DRender::Render::Sphere::id() const
     address = self.uglySide.call('ritual_ZNK10Qt3DRender6Render6Sphere2idEv')
     return Qt3DCore.QNodeId._cuteOwning(address)
+
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, NoneType)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, NoneType)
+  def intersects(
+      self,
+      ray: Qt3DRender.RayCasting.QRay3D,
+      q: Optional[int],
+      uvw: Optional[int] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool Qt3DRender::Render::Sphere::intersects(const
+    RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sphere.html#intersects
+
+    Parameters
+    ----------
+
+    ray : Qt3DRender.RayCasting.QRay3D
+      Passed on as a value: Qt reads the C++ Qt3DRender::RayCasting::QRay3D,
+      which stays Python's own.
+
+    q : Optional[int]
+      The address of a 'Vector3D', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    uvw : Optional[int]
+      The address of a 'Vector3D', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  bool Qt3DRender::Render::Sphere::intersects(const RayCasting::QRay3D
+    #      &ray, Vector3D *q, Vector3D *uvw) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render6Sphere10intersectsERKNS_10RayCasting'
+        '6QRay3DEP9QVector3DS7_',
+        self._valueOf(ray), q, uvw,
+    )
 
   def type(self) -> Qt3DRender.RayCasting.QBoundingVolume.Type:
     """

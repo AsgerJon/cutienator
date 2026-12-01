@@ -135,6 +135,12 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QButtonAxisInput'
+  #  The signals Qt declares in Qt3DInput::QButtonAxisInput, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'scaleChanged', 'buttonsChanged', 'accelerationChanged',
+      'decelerationChanged',
+  )
 
   #  A C++ Qt3DInput::QButtonAxisInput Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

@@ -53,9 +53,9 @@ class ThemeManager(QObject):
   -----------
 
   Every function of Qt's ThemeManager that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'activeTheme', 'themes',
-  'connectThemeSignals', 'createGradient', 'setBaseColors',
-  'setBackgroundColor', 'setWindowColor', 'setTextColor',
+  call so far, 27 names in all: 'metaObject', 'activeTheme', 'themes',
+  'setPredefinedPropertiesToTheme', 'connectThemeSignals', 'createGradient',
+  'setBaseColors', 'setBackgroundColor', 'setWindowColor', 'setTextColor',
   'setTextBackgroundColor', 'setGridLineColor', 'setSingleHighlightColor',
   'setMultiHighlightColor', 'setLightColor', 'setBaseGradients',
   'setSingleHighlightGradient', 'setMultiHighlightGradient',
@@ -80,9 +80,7 @@ class ThemeManager(QObject):
   What has no ritual
   ------------------
 
-  8 of the 37 functions Qt declares: 5 leans on 'ThemeManager; 2 not a gap; 1
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
+  7 of the 37 functions Qt declares: 5 leans on 'ThemeManager; 2 not a gap.
 
   What to expect
   --------------
@@ -99,14 +97,45 @@ class ThemeManager(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's ThemeManager that has no cute function yet, '__init__',
-    'addTheme', 'releaseTheme', 'setActiveTheme',
-    'setPredefinedPropertiesToTheme', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addTheme', 'releaseTheme', 'setActiveTheme', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(Q3DTheme, Q3DTheme.Theme)
+  @overload(NoneType, Q3DTheme.Theme)
+  def setPredefinedPropertiesToTheme(
+      theme: Optional[Q3DTheme],
+      type: Q3DTheme.Theme,
+  ) -> None:
+    """
+    Calls Qt's 'void ThemeManager::setPredefinedPropertiesToTheme(Q3DTheme
+    *theme, Q3DTheme::Theme type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/thememanager.html#setPredefinedPropertiesToTheme
+
+    Parameters
+    ----------
+
+    theme : Optional[Q3DTheme]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Q3DTheme.Theme
+      Passed on as its number.
+    """
+    #  void ThemeManager::setPredefinedPropertiesToTheme(Q3DTheme *theme,
+    #      Q3DTheme::Theme type)
+    Rituals.call(
+        'ritual_ZN12ThemeManager30setPredefinedPropertiesToThemeEP8Q3DTheme'
+        'NS0_5ThemeE',
+        CuteMixin._addressOf(theme), type.value,
+    )
 
   @staticmethod
   @overload(QColor, float)
@@ -1032,19 +1061,3 @@ class ThemeManager(QObject):
         "ThemeManager::setActiveTheme(Q3DTheme *theme)': leans on "
         "'ThemeManager::staticMetaObject', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def setPredefinedPropertiesToTheme(*__, **_) -> Never:
-    """
-    Qt's 'void ThemeManager::setPredefinedPropertiesToTheme(Q3DTheme *theme,
-    Q3DTheme::Theme type)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'defaultColorLevel'.
-    """
-    raise NotImplementedError(
-        "'ThemeManager.setPredefinedPropertiesToTheme' has no cute function "
-        "yet. Qt's 'void "
-        "ThemeManager::setPredefinedPropertiesToTheme(Q3DTheme *theme, "
-        "Q3DTheme::Theme type)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'defaultColorLevel'.")

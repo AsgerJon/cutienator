@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -19,11 +20,15 @@ from ..occult import Rituals
 from . import QWaylandSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize
   from ..QtGui import QImage
   from ..QtOpenGL import QOpenGLTexture
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
@@ -39,11 +44,13 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandBufferRef that has a ritual and that Python
-  can call so far, 16 names in all: 'isNull', 'hasBuffer', 'hasContent',
-  'hasProtectedContent', 'isDestroyed', 'size', 'origin', 'bufferType',
-  'bufferFormatEgl', 'isSharedMemory', 'image', 'toOpenGLTexture',
-  'lockNativeBuffer', 'unlockNativeBuffer', '__eq__', '__ne__'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  can call so far, 18 names in all: 'isNull', 'hasBuffer', 'hasContent',
+  'hasProtectedContent', 'isDestroyed', 'wl_buffer', 'size', 'origin',
+  'bufferType', 'bufferFormatEgl', 'isSharedMemory', 'image',
+  'toOpenGLTexture', 'lockNativeBuffer', 'unlockNativeBuffer', 'buffer',
+  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  The data members of Qt's QWaylandBufferRef that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +60,6 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWaylandBufferRef &QWaylandBufferRef::operator=(const
     QWaylandBufferRef &ref)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'struct wl_resource *QWaylandBufferRef::wl_buffer() const': gives
-    'struct wl_resource', which has no cute class yet.
-  - Qt's 'QWaylandBufferRef::QWaylandBufferRef(QtWayland::ClientBuffer
-    *buffer)': names 'QtWayland::ClientBuffer', which has no cute class yet.
-  - Qt's 'QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const': gives
-    'QtWayland::ClientBuffer', which has no cute class yet.
-  - Qt's 'reads the data member class QWaylandBufferRefPrivate *const
-    QWaylandBufferRef::d': gives 'class QWaylandBufferRefPrivate', which has
-    no cute class yet.
 
   What to expect
   --------------
@@ -75,9 +73,6 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWaylandBufferRef back gives a copy the ritual made
     for Python, in a new cute QWaylandBufferRef.
-  - Each name of Qt's QWaylandBufferRef that has no cute function yet,
-    'buffer', 'wl_buffer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandBufferRef, each a class in here as in
@@ -129,12 +124,28 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandBufferRef, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'class QWaylandBufferRefPrivate *
+    QWaylandBufferRef::d'.
+    """
+    #  reads the data member class QWaylandBufferRefPrivate *const
+    #      QWaylandBufferRef::d
+    return self.uglySide.call('ritual_get_17QWaylandBufferRef1d')
 
   def isNull(self) -> bool:
     """
@@ -183,6 +194,22 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     """
     #  bool QWaylandBufferRef::isDestroyed() const
     return self.uglySide.call('ritual_ZNK17QWaylandBufferRef11isDestroyedEv')
+
+  def wl_buffer(self) -> Optional[int]:
+    """
+    Calls Qt's 'struct wl_resource *QWaylandBufferRef::wl_buffer() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandbufferref.html#wl_buffer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'struct wl_resource *', as a number; None
+      when Qt gave back no address.
+    """
+    #  struct wl_resource *QWaylandBufferRef::wl_buffer() const
+    return self.uglySide.call('ritual_ZNK17QWaylandBufferRef9wl_bufferEv')
 
   def size(self) -> QSize:
     """
@@ -318,6 +345,22 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     from ..QtOpenGL import QOpenGLTexture
     return QOpenGLTexture._cuteAt(address)
 
+  def buffer(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandbufferref.html#buffer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtWayland::ClientBuffer *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const
+    return self.uglySide.call('ritual_ZNK17QWaylandBufferRef6bufferEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,6 +487,30 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QWaylandBufferRefC1ERKS_', self._valueOf(ref),
     ))
 
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, buffer: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandBufferRef::QWaylandBufferRef(QtWayland::ClientBuffer *buffer)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandbufferref.html#QWaylandBufferRef
+
+    Parameters
+    ----------
+
+    buffer : Optional[int]
+      The address of a 'QtWayland::ClientBuffer', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  QWaylandBufferRef::QWaylandBufferRef(QtWayland::ClientBuffer *buffer)
+    self._noteCreation(QWaylandBufferRef, lambda: Rituals.call(
+        'ritual_ZN17QWaylandBufferRefC1EPN9QtWayland12ClientBufferE', buffer,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,25 +561,3 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QWaylandBufferRef18unlockNativeBufferEy', handle,
     )
-
-  @staticmethod
-  def buffer(*__, **_) -> Never:
-    """
-    Qt's 'QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const': gives
-    'QtWayland::ClientBuffer', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandBufferRef.buffer' has no cute function yet. Qt's "
-        "'QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const': "
-        "gives 'QtWayland::ClientBuffer', which has no cute class yet.")
-
-  @staticmethod
-  def wl_buffer(*__, **_) -> Never:
-    """
-    Qt's 'struct wl_resource *QWaylandBufferRef::wl_buffer() const': gives
-    'struct wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandBufferRef.wl_buffer' has no cute function yet. Qt's "
-        "'struct wl_resource *QWaylandBufferRef::wl_buffer() const': gives "
-        "'struct wl_resource', which has no cute class yet.")

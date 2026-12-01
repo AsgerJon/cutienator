@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QSGAbstractRenderer, QSGMaterialShader, QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from ..QtGui import QMatrix4x4, QRhi, QRhiResourceUpdateBatch
@@ -54,7 +54,7 @@ class QSGRenderer(QSGAbstractRenderer):
   -----------
 
   Every function of Qt's QSGRenderer that has a ritual and that Python can
-  call so far, 31 names in all: 'currentProjectionMatrix',
+  call so far, 32 names in all: 'currentProjectionMatrix',
   'currentModelViewMatrix', 'currentCombinedMatrix', 'currentOpacity',
   'determinant', 'setDevicePixelRatio', 'devicePixelRatio', 'context',
   'isMirrored', 'renderScene', 'prepareSceneInline', 'renderSceneInline',
@@ -62,13 +62,14 @@ class QSGRenderer(QSGAbstractRenderer):
   'setVisualizationMode', 'hasVisualizationModeWithContinuousUpdate',
   'releaseCachedResources', 'clearChangedFlag', 'currentUniformData',
   'currentResourceUpdateBatch', 'currentRhi', 'setRenderTarget',
-  'renderTarget', 'render', 'prepareInline', 'renderInline', 'preprocess',
-  'addNodesToPreprocess', 'removeNodesToPreprocess'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QSGRenderer that
-  Python can read are attributes, 13 in all: 'm_current_model_view_matrix',
-  'm_current_opacity', 'm_current_determinant', 'm_device_pixel_ratio',
-  'm_context', 'm_current_uniform_data', 'm_current_resource_update_batch',
-  'm_rhi', 'm_rt', 'm_node_updater', 'm_changed_emitted', 'm_is_rendering',
+  'renderTarget', 'setRenderPassRecordingCallbacks', 'render',
+  'prepareInline', 'renderInline', 'preprocess', 'addNodesToPreprocess',
+  'removeNodesToPreprocess'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSGRenderer that Python can read are
+  attributes, 13 in all: 'm_current_model_view_matrix', 'm_current_opacity',
+  'm_current_determinant', 'm_device_pixel_ratio', 'm_context',
+  'm_current_uniform_data', 'm_current_resource_update_batch', 'm_rhi',
+  'm_rt', 'm_node_updater', 'm_changed_emitted', 'm_is_rendering',
   'm_is_preprocessing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -76,10 +77,6 @@ class QSGRenderer(QSGAbstractRenderer):
 
   - Qt's 'QSGRenderer::~QSGRenderer()': the destructor: Python never removes
     a C++ QSGRenderer.
-  - Qt's 'void
-    QSGRenderer::setRenderPassRecordingCallbacks(QSGRenderContext::
-    RenderPassCallback start, QSGRenderContext::RenderPassCallback end, void
-    *userData)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -95,9 +92,6 @@ class QSGRenderer(QSGAbstractRenderer):
   - Qt tells when it has removed the C++ QSGRenderer. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSGRenderer that has no cute function yet,
-    'setRenderPassRecordingCallbacks', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -885,6 +879,53 @@ class QSGRenderer(QSGAbstractRenderer):
         self._valueOf(rt),
     )
 
+  @overload(int, int, object)
+  @overload(int, NoneType, object)
+  @overload(NoneType, int, object)
+  @overload(NoneType, NoneType, object)
+  def setRenderPassRecordingCallbacks(
+      self,
+      start: Optional[int],
+      end: Optional[int],
+      userData: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSGRenderer::setRenderPassRecordingCallbacks(QSGRenderContext::
+    RenderPassCallback start, QSGRenderContext::RenderPassCallback end, void
+    *userData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrenderer.html#setRenderPassRecordingCallbacks
+
+    Parameters
+    ----------
+
+    start : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    end : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    userData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSGRenderer::setRenderPassRecordingCallbacks(QSGRenderContext::
+    #      RenderPassCallback start, QSGRenderContext::RenderPassCallback
+    #      end, void *userData)
+    userData = self._memoryOf(userData, None, True)
+    self.uglySide.call(
+        'ritual_ZN11QSGRenderer31setRenderPassRecordingCallbacksEPFvPvES2_S'
+        '0_',
+        start, end, userData[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1120,18 +1161,3 @@ class QSGRenderer(QSGAbstractRenderer):
         'ritual_ZN11QSGRenderer23removeNodesToPreprocessEP7QSGNode',
         self._addressOf(node, 'QSGNode'),
     )
-
-  @staticmethod
-  def setRenderPassRecordingCallbacks(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSGRenderer::setRenderPassRecordingCallbacks(QSGRenderContext::
-    RenderPassCallback start, QSGRenderContext::RenderPassCallback end, void
-    *userData)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSGRenderer.setRenderPassRecordingCallbacks' has no cute function "
-        "yet. Qt's 'void "
-        "QSGRenderer::setRenderPassRecordingCallbacks(QSGRenderContext::Rend"
-        "erPassCallback start, QSGRenderContext::RenderPassCallback end, "
-        "void *userData)': takes a type Python has no way to hand over yet.")

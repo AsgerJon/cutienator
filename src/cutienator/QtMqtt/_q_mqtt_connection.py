@@ -12,14 +12,17 @@ QMqttConnection binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList, QObject
 from ..QtNetwork import QAbstractSocket
 from . import QMqttClient, QMqttControlPacket
@@ -58,15 +61,15 @@ class QMqttConnection(QObject):
   can call so far, 14 names in all: 'metaObject', 'transport',
   'setClientPrivate', 'unusedPacketIdentifier', 'internalState',
   'setClientDestruction', 'cleanSubscriptions', 'transportConnectionClosed',
-  'transportError', 'timerEvent', 'closeConnection', 'readBuffer',
+  'transportError', 'timerEvent', 'readBuffer', 'closeConnection',
   'isPendingUnsubscribe', 'findActiveSubscription'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QMqttConnection that Python can read are
-  attributes, 13 in all: 'm_transportType', 'm_transportIsSet',
+  attributes, 14 in all: 'm_transportType', 'm_transportIsSet',
   'm_connectedTransport', 'm_clientPrivate', 'm_sslConfiguration',
-  'm_readBuffer', 'm_readPosition', 'm_missingData', 'm_currentPacket',
-  'm_internalState', 'm_pingTimeout', 'm_receiveAliases', 'm_publishAliases';
-  see the section 'NAMESPACE'.
+  'm_readBuffer', 'm_readPosition', 'm_missingData', 'm_currentPublish',
+  'm_currentPacket', 'm_internalState', 'm_pingTimeout', 'm_receiveAliases',
+  'm_publishAliases'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,16 +80,13 @@ class QMqttConnection(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMqttConnection::~QMqttConnection()': the destructor: Python never
     removes a C++ QMqttConnection.
-  - Qt's 'bool QMqttConnection::readBuffer(char *data, quint64 size)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
 
   What has no ritual
   ------------------
 
   47 of the 65 functions Qt declares: 17 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 10 leans on
-  'QMqttControlPacket; 9 leans on 'QMqttConnection; 3 leans on 'QByteArray
+  its code in Qt's source does not compile apart from its file; 11 leans on
+  'QMqttControlPacket; 8 leans on 'QMqttConnection; 3 leans on 'QByteArray
   QMqttConnection; 2 not a gap; 2 forbidden; 2 leans on 'QString
   QMqttConnection; 1 a template; 1 leans on 'unsigned char QMqttConnection.
 
@@ -141,6 +141,243 @@ class QMqttConnection(QObject):
     BrokerConnected = Kee[int](3)
     ClientDestruction = Kee[int](4)
 
+  #  The classes Qt writes inside QMqttConnection, each a class in here as in
+  #  C++.
+
+  class PublishData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMqttConnection::PublishData: a plain Python object
+    standing in front of one C++ QMqttConnection::PublishData.
+
+    C++ hands a QMqttConnection::PublishData around as a copy, so every C++
+    QMqttConnection::PublishData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QMqttConnection::PublishData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QMqttConnection::PublishData that Python can read are attributes, 3 in
+    all: 'qos', 'dup', 'retain'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QMqttConnection::PublishData::~PublishData()': the destructor:
+      Python removes its C++ QMqttConnection::PublishData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QMqttConnection::PublishData is created at the first use, not
+      by 'QMqttConnection::PublishData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMqttConnection::PublishData back gives a copy the
+      ritual made for Python, in a new cute QMqttConnection::PublishData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMqttConnection::PublishData'
+
+    #  Qt's '~QMqttConnection::PublishData()'. Naming it makes this a value
+    #  class: Python owns every C++ QMqttConnection::PublishData behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15QMqttConnection11PublishDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QMqttConnection::PublishData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    qos = Field()
+    dup = Field()
+    retain = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @qos.GET
+    def _getQos(self) -> int:
+      """
+      Reads Qt's data member 'quint8 QMqttConnection::PublishData::qos'.
+      """
+      #  reads the data member quint8 QMqttConnection::PublishData::qos
+      return self.uglySide.call(
+          'ritual_get_15QMqttConnection11PublishData3qos',
+      )
+
+    @dup.GET
+    def _getDup(self) -> bool:
+      """
+      Reads Qt's data member 'bool QMqttConnection::PublishData::dup'.
+      """
+      #  reads the data member bool QMqttConnection::PublishData::dup
+      return self.uglySide.call(
+          'ritual_get_15QMqttConnection11PublishData3dup',
+      )
+
+    @retain.GET
+    def _getRetain(self) -> bool:
+      """
+      Reads Qt's data member 'bool QMqttConnection::PublishData::retain'.
+      """
+      #  reads the data member bool QMqttConnection::PublishData::retain
+      return self.uglySide.call(
+          'ritual_get_15QMqttConnection11PublishData6retain',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @qos.SET
+    def _setQos(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8 QMqttConnection::PublishData::qos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('qos', value, int)
+      #  writes the data member quint8 QMqttConnection::PublishData::qos
+      self.uglySide.call(
+          'ritual_set_15QMqttConnection11PublishData3qos', value,
+      )
+
+    @dup.SET
+    def _setDup(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QMqttConnection::PublishData::dup'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('dup', value, bool)
+      #  writes the data member bool QMqttConnection::PublishData::dup
+      self.uglySide.call(
+          'ritual_set_15QMqttConnection11PublishData3dup', value,
+      )
+
+    @retain.SET
+    def _setRetain(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QMqttConnection::PublishData::retain'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('retain', value, bool)
+      #  writes the data member bool QMqttConnection::PublishData::retain
+      self.uglySide.call(
+          'ritual_set_15QMqttConnection11PublishData6retain', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PublishData:
+      """
+      Gives a new QMqttConnection::PublishData made by Qt's copy constructor:
+      a C++ QMqttConnection::PublishData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QMqttConnection.PublishData(self)
+
+    def __deepcopy__(self, memo: dict) -> PublishData:
+      """As '__copy__': C++ copies a QMqttConnection::PublishData whole."""
+      return QMqttConnection.PublishData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMqttConnection::PublishData::PublishData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmqttconnection-publishdata.html#PublishData
+      """
+      #  QMqttConnection::PublishData::PublishData()
+      self._noteCreation(QMqttConnection.PublishData, lambda: Rituals.call(
+          'ritual_ZN15QMqttConnection11PublishDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMqttConnection.PublishData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMqttConnection::PublishData::PublishData(const
+      QMqttConnection::PublishData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmqttconnection-publishdata.html#PublishData
+
+      Parameters
+      ----------
+
+      other : QMqttConnection.PublishData
+        Passed on as a value: Qt reads the C++ QMqttConnection::PublishData,
+        which stays Python's own.
+      """
+      #  QMqttConnection::PublishData::PublishData(const
+      #      QMqttConnection::PublishData &other)
+      self._noteCreation(QMqttConnection.PublishData, lambda: Rituals.call(
+          'ritual_ZN15QMqttConnection11PublishDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +413,7 @@ class QMqttConnection(QObject):
   m_readBuffer = Field()
   m_readPosition = Field()
   m_missingData = Field()
+  m_currentPublish = Field()
   m_currentPacket = Field()
   m_internalState = Field()
   m_pingTimeout = Field()
@@ -280,6 +518,20 @@ class QMqttConnection(QObject):
     """
     #  reads the data member qint64 QMqttConnection::m_missingData
     return self.uglySide.call('ritual_get_15QMqttConnection13m_missingData')
+
+  @m_currentPublish.GET
+  def _getM_currentPublish(self) -> PublishData:
+    """
+    Reads Qt's data member 'QMqttConnection::PublishData
+    QMqttConnection::m_currentPublish' in place: what it gives stands for the
+    member itself, and a change made through it changes this QMqttConnection.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member PublishData QMqttConnection::m_currentPublish
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection16m_currentPublish',
+    )
+    return QMqttConnection.PublishData._cuteInside(address, self)
 
   @m_currentPacket.GET
   def _getM_currentPacket(self) -> QMqttControlPacket.PacketType:
@@ -592,6 +844,22 @@ class QMqttConnection(QObject):
     #  writes the data member qint64 QMqttConnection::m_missingData
     self.uglySide.call('ritual_set_15QMqttConnection13m_missingData', value)
 
+  @m_currentPublish.SET
+  def _setM_currentPublish(self, value: PublishData) -> None:
+    """
+    Writes Qt's data member 'QMqttConnection::PublishData
+    QMqttConnection::m_currentPublish'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMqttConnection.PublishData):
+      raise TypeException(
+          'm_currentPublish', value, QMqttConnection.PublishData)
+    #  writes the data member PublishData QMqttConnection::m_currentPublish
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection16m_currentPublish',
+        self._valueOf(value),
+    )
+
   @m_currentPacket.SET
   def _setM_currentPacket(
       self,
@@ -825,28 +1093,6 @@ class QMqttConnection(QObject):
         self._addressOf(event),
     )
 
-  @overload(QMqttClient.ClientError)
-  def closeConnection(self, error: QMqttClient.ClientError) -> None:
-    """
-    Calls Qt's 'void
-    QMqttConnection::closeConnection(QMqttClient::ClientError error)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmqttconnection.html#closeConnection
-
-    Parameters
-    ----------
-
-    error : QMqttClient.ClientError
-      Passed on as its number.
-    """
-    #  void QMqttConnection::closeConnection(QMqttClient::ClientError error)
-    self.uglySide.call(
-        'ritual_ZN15QMqttConnection15closeConnectionEN11QMqttClient11Client'
-        'ErrorE',
-        error.value,
-    )
-
   @overload(int)
   def readBuffer(self, size: int) -> QByteArray:
     """
@@ -873,21 +1119,69 @@ class QMqttConnection(QObject):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload(object, int)
+  def readBuffer(self, data: object, size: int) -> bool:
+    """
+    Calls Qt's 'bool QMqttConnection::readBuffer(char *data, quint64 size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmqttconnection.html#readBuffer
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    size : int
+      Passed on as it is.
+    """
+    #  bool QMqttConnection::readBuffer(char *data, quint64 size)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN15QMqttConnection10readBufferEPcy', data[0], size,
+    )
+
+  @overload(QMqttClient.ClientError)
+  def closeConnection(self, error: QMqttClient.ClientError) -> None:
+    """
+    Calls Qt's 'void
+    QMqttConnection::closeConnection(QMqttClient::ClientError error)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmqttconnection.html#closeConnection
+
+    Parameters
+    ----------
+
+    error : QMqttClient.ClientError
+      Passed on as its number.
+    """
+    #  void QMqttConnection::closeConnection(QMqttClient::ClientError error)
+    self.uglySide.call(
+        'ritual_ZN15QMqttConnection15closeConnectionEN11QMqttClient11Client'
+        'ErrorE',
+        error.value,
+    )
+
   @staticmethod
   def connectTransport(*__, **_) -> Never:
     """
     Qt's 'void QMqttConnection::connectTransport(QMqttClient::TransportType
     transport, const std::shared_ptr<QIODevice> &device)': leans on
-    'QMqttConnection::staticMetaObject', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QMqttControlPacket::append(unsigned short)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.connectTransport' has no cute function yet. Qt's "
         "'void QMqttConnection::connectTransport(QMqttClient::TransportType "
         "transport, const std::shared_ptr<QIODevice> &device)': leans on "
-        "'QMqttConnection::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QMqttControlPacket::append(unsigned short)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def disconnectAndResetTransport(*__, **_) -> Never:
@@ -907,30 +1201,31 @@ class QMqttConnection(QObject):
   def ensureTransport(*__, **_) -> Never:
     """
     Qt's 'bool QMqttConnection::ensureTransport(bool createSecureIfNeeded)':
-    leans on 'QMqttConnection::staticMetaObject', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    leans on 'QMqttControlPacket::append(unsigned short)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.ensureTransport' has no cute function yet. Qt's "
         "'bool QMqttConnection::ensureTransport(bool "
         "createSecureIfNeeded)': leans on "
-        "'QMqttConnection::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QMqttControlPacket::append(unsigned short)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def ensureTransportOpen(*__, **_) -> Never:
     """
     Qt's 'bool QMqttConnection::ensureTransportOpen(const QString
-    &sslPeerName)': leans on 'QMqttControlPacket::append(QByteArray const&)',
+    &sslPeerName)': leans on 'QMqttControlPacket::append(unsigned short)',
     which Qt's source does not mark for use from outside Qt and has no code
     for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.ensureTransportOpen' has no cute function yet. "
         "Qt's 'bool QMqttConnection::ensureTransportOpen(const QString "
-        "&sslPeerName)': leans on 'QMqttControlPacket::append(QByteArray "
-        "const&)', which Qt's source does not mark for use from outside Qt "
+        "&sslPeerName)': leans on 'QMqttControlPacket::append(unsigned "
+        "short)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
 
   @staticmethod
@@ -1191,28 +1486,29 @@ class QMqttConnection(QObject):
     """
     Qt's 'bool QMqttConnection::sendControlAuthenticate(const
     QMqttAuthenticationProperties &properties)': leans on
-    'QMqttControlPacket::append(char)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QMqttConnection::writePacketToTransport(QMqttControlPacket const&)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.sendControlAuthenticate' has no cute function "
         "yet. Qt's 'bool QMqttConnection::sendControlAuthenticate(const "
         "QMqttAuthenticationProperties &properties)': leans on "
-        "'QMqttControlPacket::append(char)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QMqttConnection::writePacketToTransport(QMqttControlPacket "
+        "const&)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def sendControlConnect(*__, **_) -> Never:
     """
     Qt's 'bool QMqttConnection::sendControlConnect()': leans on
-    'QMqttControlPacket::append(QByteArray const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QMqttControlPacket::append(unsigned short)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.sendControlConnect' has no cute function yet. "
         "Qt's 'bool QMqttConnection::sendControlConnect()': leans on "
-        "'QMqttControlPacket::append(QByteArray const&)', which Qt's source "
+        "'QMqttControlPacket::append(unsigned short)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -1329,7 +1625,7 @@ class QMqttConnection(QObject):
     """
     Qt's 'QMqttSubscription *QMqttConnection::sendControlSubscribe(const
     QMqttTopicFilter &topic, quint8 qos, const QMqttSubscriptionProperties
-    &properties)': leans on 'QMqttControlPacket::append(QByteArray const&)',
+    &properties)': leans on 'QMqttControlPacket::append(unsigned short)',
     which Qt's source does not mark for use from outside Qt and has no code
     for that could be taken.
     """
@@ -1338,8 +1634,8 @@ class QMqttConnection(QObject):
         "Qt's 'QMqttSubscription "
         "*QMqttConnection::sendControlSubscribe(const QMqttTopicFilter "
         "&topic, quint8 qos, const QMqttSubscriptionProperties "
-        "&properties)': leans on 'QMqttControlPacket::append(QByteArray "
-        "const&)', which Qt's source does not mark for use from outside Qt "
+        "&properties)': leans on 'QMqttControlPacket::append(unsigned "
+        "short)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
 
   @staticmethod
@@ -1347,15 +1643,15 @@ class QMqttConnection(QObject):
     """
     Qt's 'bool QMqttConnection::sendControlUnsubscribe(const QMqttTopicFilter
     &topic, const QMqttUnsubscriptionProperties &properties)': leans on
-    'QMqttControlPacket::append(QByteArray const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QMqttControlPacket::append(unsigned short)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.sendControlUnsubscribe' has no cute function yet. "
         "Qt's 'bool QMqttConnection::sendControlUnsubscribe(const "
         "QMqttTopicFilter &topic, const QMqttUnsubscriptionProperties "
-        "&properties)': leans on 'QMqttControlPacket::append(QByteArray "
-        "const&)', which Qt's source does not mark for use from outside Qt "
+        "&properties)': leans on 'QMqttControlPacket::append(unsigned "
+        "short)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
 
   @staticmethod
@@ -1363,29 +1659,29 @@ class QMqttConnection(QObject):
     """
     Qt's 'void QMqttConnection::setTransport(QIODevice *device,
     QMqttClient::TransportType transport)': leans on
-    'QMqttConnection::staticMetaObject', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QMqttConnection::transportReadyRead()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.setTransport' has no cute function yet. Qt's "
         "'void QMqttConnection::setTransport(QIODevice *device, "
         "QMqttClient::TransportType transport)': leans on "
-        "'QMqttConnection::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
+        "'QMqttConnection::transportReadyRead()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
         "taken.")
 
   @staticmethod
   def transportConnectionEstablished(*__, **_) -> Never:
     """
     Qt's 'void QMqttConnection::transportConnectionEstablished()': leans on
-    'QMqttControlPacket::append(QByteArray const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QMqttControlPacket::append(unsigned short)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMqttConnection.transportConnectionEstablished' has no cute "
         "function yet. Qt's 'void "
         "QMqttConnection::transportConnectionEstablished()': leans on "
-        "'QMqttControlPacket::append(QByteArray const&)', which Qt's source "
+        "'QMqttControlPacket::append(unsigned short)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 

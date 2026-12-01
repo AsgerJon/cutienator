@@ -25,7 +25,7 @@ from ..QtCore import Qt, QList
 from . import QGraphicsItemPrivate, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QFont, QPalette
   from . import QGraphicsItem, QGraphicsLayout, QGraphicsScene
@@ -63,12 +63,12 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
   -----------
 
   Every function of Qt's QGraphicsWidgetPrivate that has a ritual and that
-  Python can call so far, 35 names in all: 'q_func', 'init',
+  Python can call so far, 36 names in all: 'q_func', 'init',
   'titleBarHeight', 'ensureMargins', 'fixFocusChainBeforeReparenting',
   'setLayout_helper', 'setLayoutDirection_helper', 'resolveLayoutDirection',
   'setPalette_helper', 'resolvePalette', 'updatePalette',
   'naturalWidgetPalette', 'setFont_helper', 'resolveFont', 'updateFont',
-  'naturalWidgetFont', 'initStyleOptionTitleBar',
+  'naturalWidgetFont', 'initStyleOptionTitleBar', 'adjustWindowFlags',
   'windowFrameMouseReleaseEvent', 'windowFrameMousePressEvent',
   'windowFrameMouseMoveEvent', 'windowFrameHoverMoveEvent',
   'windowFrameHoverLeaveEvent', 'hasDecoration', 'width', 'setWidth',
@@ -91,8 +91,6 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     takes.
   - Qt's 'QGraphicsWidgetPrivate::~QGraphicsWidgetPrivate()': the destructor:
     Python never removes a C++ QGraphicsWidgetPrivate.
-  - Qt's 'void QGraphicsWidgetPrivate::adjustWindowFlags(Qt::WindowFlags
-    *wFlags)': names 'Qt::WindowFlags', which has no cute class yet.
 
   What to expect
   --------------
@@ -105,9 +103,6 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsWidgetPrivate.
-  - Each name of Qt's QGraphicsWidgetPrivate that has no cute function yet,
-    'adjustWindowFlags', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The classes Qt writes inside QGraphicsWidgetPrivate, each a class in
@@ -1581,6 +1576,31 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
         self._addressOf(option),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def adjustWindowFlags(self, wFlags: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsWidgetPrivate::adjustWindowFlags(Qt::WindowFlags *wFlags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicswidgetprivate.html#adjustWindowFlags
+
+    Parameters
+    ----------
+
+    wFlags : Optional[int]
+      The address of a 'Qt::WindowFlags', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QGraphicsWidgetPrivate::adjustWindowFlags(Qt::WindowFlags
+    #      *wFlags)
+    self.uglySide.call(
+        'ritual_ZN22QGraphicsWidgetPrivate17adjustWindowFlagsEP6QFlagsIN2Qt'
+        '10WindowTypeEE',
+        wFlags,
+    )
+
   @overload(QGraphicsSceneMouseEvent)
   @overload(NoneType)
   def windowFrameMouseReleaseEvent(
@@ -1771,15 +1791,3 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     self.uglySide.call(
         'ritual_ZNK22QGraphicsWidgetPrivate24ensureWindowFrameMarginsEv',
     )
-
-  @staticmethod
-  def adjustWindowFlags(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsWidgetPrivate::adjustWindowFlags(Qt::WindowFlags
-    *wFlags)': names 'Qt::WindowFlags', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsWidgetPrivate.adjustWindowFlags' has no cute function "
-        "yet. Qt's 'void "
-        "QGraphicsWidgetPrivate::adjustWindowFlags(Qt::WindowFlags "
-        "*wFlags)': names 'Qt::WindowFlags', which has no cute class yet.")

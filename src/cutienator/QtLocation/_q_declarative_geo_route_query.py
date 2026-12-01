@@ -254,6 +254,14 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoRouteQuery'
+  #  The signals Qt declares in QDeclarativeGeoRouteQuery, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'numberAlternativeRoutesChanged', 'travelModesChanged',
+      'routeOptimizationsChanged', 'waypointsChanged',
+      'excludedAreasChanged', 'featureTypesChanged', 'maneuverDetailChanged',
+      'segmentDetailChanged', 'queryDetailsChanged', 'departureTimeChanged',
+  )
 
   #  Qt's QDeclarativeGeoRouteQuery is built on more than one class. The part
   #  of a C++ QDeclarativeGeoRouteQuery that belongs to a class after the

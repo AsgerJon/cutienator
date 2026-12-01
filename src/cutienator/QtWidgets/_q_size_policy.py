@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,7 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
   '__ne__', 'horizontalStretch', 'verticalStretch', 'setHorizontalStretch',
   'setVerticalStretch', 'retainSizeWhenHidden', 'setRetainSizeWhenHidden',
   'transpose', 'transposed', '__rlshift__', 'toControlTypeFieldValue'. It can
-  be made from Python, in 4 ways; see '__init__'.
+  be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +59,6 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     Python has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QSizePolicy &a1)': an
     operator between other classes, written inside this one.
-  - Qt's 'QSizePolicy::QSizePolicy(Bits b)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QSizePolicy::~QSizePolicy()': the destructor: Python removes its
     C++ QSizePolicy by it, and has no other use for it.
 
@@ -132,6 +132,350 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     ExpandFlag = Kee[int](2)
     ShrinkFlag = Kee[int](4)
     IgnoreFlag = Kee[int](8)
+
+  #  The classes Qt writes inside QSizePolicy, each a class in here as in
+  #  C++.
+
+  class Bits(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSizePolicy::Bits: a plain Python object standing
+    in front of one C++ QSizePolicy::Bits.
+
+    C++ hands a QSizePolicy::Bits around as a copy, so every C++
+    QSizePolicy::Bits behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QSizePolicy::Bits that has a ritual and that
+    Python can call so far, 1 name in all: 'transposed'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSizePolicy::Bits that Python can read are attributes, 8 in all:
+    'horStretch', 'verStretch', 'horPolicy', 'verPolicy', 'ctype', 'hfw',
+    'wfh', 'retainSizeWhenHidden'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSizePolicy::Bits::~Bits()': the destructor: Python removes its
+      C++ QSizePolicy::Bits by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSizePolicy::Bits is created at the first use, not by
+      'QSizePolicy::Bits(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSizePolicy::Bits back gives a copy the ritual made
+      for Python, in a new cute QSizePolicy::Bits.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSizePolicy::Bits'
+
+    #  Qt's '~QSizePolicy::Bits()'. Naming it makes this a value class:
+    #  Python owns every C++ QSizePolicy::Bits behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = 'ritual_ZN11QSizePolicy4BitsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSizePolicy::Bits, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    horStretch = Field()
+    verStretch = Field()
+    horPolicy = Field()
+    verPolicy = Field()
+    ctype = Field()
+    hfw = Field()
+    wfh = Field()
+    retainSizeWhenHidden = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @horStretch.GET
+    def _getHorStretch(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::horStretch'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::horStretch
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits10horStretch')
+
+    @verStretch.GET
+    def _getVerStretch(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::verStretch'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::verStretch
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits10verStretch')
+
+    @horPolicy.GET
+    def _getHorPolicy(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::horPolicy'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::horPolicy
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits9horPolicy')
+
+    @verPolicy.GET
+    def _getVerPolicy(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::verPolicy'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::verPolicy
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits9verPolicy')
+
+    @ctype.GET
+    def _getCtype(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::ctype'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::ctype
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits5ctype')
+
+    @hfw.GET
+    def _getHfw(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::hfw'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::hfw
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits3hfw')
+
+    @wfh.GET
+    def _getWfh(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSizePolicy::Bits::wfh'.
+      """
+      #  reads the data member quint32 QSizePolicy::Bits::wfh
+      return self.uglySide.call('ritual_get_11QSizePolicy4Bits3wfh')
+
+    @retainSizeWhenHidden.GET
+    def _getRetainSizeWhenHidden(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QSizePolicy::Bits::retainSizeWhenHidden'.
+      """
+      #  reads the data member quint32
+      #      QSizePolicy::Bits::retainSizeWhenHidden
+      return self.uglySide.call(
+          'ritual_get_11QSizePolicy4Bits20retainSizeWhenHidden',
+      )
+
+    def transposed(self) -> QSizePolicy.Bits:
+      """
+      Calls Qt's 'Bits QSizePolicy::Bits::transposed() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qsizepolicy-bits.html#transposed
+
+      Returns
+      -------
+
+      QSizePolicy.Bits
+        A new cute QSizePolicy::Bits around the copy Qt gave back. Python
+        owns it.
+      """
+      #  Bits QSizePolicy::Bits::transposed() const
+      address = self.uglySide.call(
+          'ritual_ZNK11QSizePolicy4Bits10transposedEv',
+      )
+      return QSizePolicy.Bits._cuteOwning(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @horStretch.SET
+    def _setHorStretch(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::horStretch'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('horStretch', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::horStretch
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits10horStretch', value)
+
+    @verStretch.SET
+    def _setVerStretch(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::verStretch'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('verStretch', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::verStretch
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits10verStretch', value)
+
+    @horPolicy.SET
+    def _setHorPolicy(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::horPolicy'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('horPolicy', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::horPolicy
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits9horPolicy', value)
+
+    @verPolicy.SET
+    def _setVerPolicy(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::verPolicy'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('verPolicy', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::verPolicy
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits9verPolicy', value)
+
+    @ctype.SET
+    def _setCtype(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::ctype'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ctype', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::ctype
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits5ctype', value)
+
+    @hfw.SET
+    def _setHfw(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::hfw'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hfw', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::hfw
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits3hfw', value)
+
+    @wfh.SET
+    def _setWfh(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSizePolicy::Bits::wfh'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('wfh', value, int)
+      #  writes the data member quint32 QSizePolicy::Bits::wfh
+      self.uglySide.call('ritual_set_11QSizePolicy4Bits3wfh', value)
+
+    @retainSizeWhenHidden.SET
+    def _setRetainSizeWhenHidden(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QSizePolicy::Bits::retainSizeWhenHidden'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('retainSizeWhenHidden', value, int)
+      #  writes the data member quint32
+      #      QSizePolicy::Bits::retainSizeWhenHidden
+      self.uglySide.call(
+          'ritual_set_11QSizePolicy4Bits20retainSizeWhenHidden', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Bits:
+      """
+      Gives a new QSizePolicy::Bits made by Qt's copy constructor: a C++
+      QSizePolicy::Bits of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QSizePolicy.Bits(self)
+
+    def __deepcopy__(self, memo: dict) -> Bits:
+      """As '__copy__': C++ copies a QSizePolicy::Bits whole."""
+      return QSizePolicy.Bits(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSizePolicy::Bits::Bits()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qsizepolicy-bits.html#Bits
+      """
+      #  QSizePolicy::Bits::Bits()
+      self._noteCreation(QSizePolicy.Bits, lambda: Rituals.call(
+          'ritual_ZN11QSizePolicy4BitsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSizePolicy.Bits) -> None:
+      """
+      Notes what was given, for Qt's 'QSizePolicy::Bits::Bits(const
+      QSizePolicy::Bits &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qsizepolicy-bits.html#Bits
+
+      Parameters
+      ----------
+
+      other : QSizePolicy.Bits
+        Passed on as a value: Qt reads the C++ QSizePolicy::Bits, which stays
+        Python's own.
+      """
+      #  QSizePolicy::Bits::Bits(const QSizePolicy::Bits &other)
+      self._noteCreation(QSizePolicy.Bits, lambda: Rituals.call(
+          'ritual_ZN11QSizePolicy4BitsC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,6 +1002,26 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     #  QSizePolicy::QSizePolicy(int i)
     self._noteCreation(QSizePolicy, lambda: Rituals.call(
         'ritual_ZN11QSizePolicyC1Ei', i,
+    ))
+
+  @overload(Bits)
+  def __init__(self, b: Bits) -> None:
+    """
+    Notes what was given, for Qt's 'QSizePolicy::QSizePolicy(Bits b)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsizepolicy.html#QSizePolicy
+
+    Parameters
+    ----------
+
+    b : Bits
+      Passed on as a value: Qt reads the C++ QSizePolicy::Bits, which stays
+      Python's own.
+    """
+    #  QSizePolicy::QSizePolicy(Bits b)
+    self._noteCreation(QSizePolicy, lambda: Rituals.call(
+        'ritual_ZN11QSizePolicyC1ENS_4BitsE', self._valueOf(b),
     ))
 
   @overload(THIS)

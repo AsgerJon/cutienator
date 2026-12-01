@@ -164,6 +164,16 @@ class QPieSeries(QAbstractSeries):
   __qt_class__ = 'QPieSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QPieSeries, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'added', 'removed', 'replaced', 'countChanged', 'sumChanged',
+      'pieSizeChanged', 'startAngleChanged', 'endAngleChanged',
+      'horizontalPositionChanged', 'verticalPositionChanged',
+      'holeSizeChanged', 'clicked', 'doubleClicked', 'pressed', 'released',
+      'angleSpanVisibleLimitChanged', 'angleSpanLabelVisibilityChanged',
+      'sliceDataChanged', 'sliceLabelsChanged',
+  )
 
   #  What C++ makes a QPieSeries of, unasked, where a QPieSeries is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

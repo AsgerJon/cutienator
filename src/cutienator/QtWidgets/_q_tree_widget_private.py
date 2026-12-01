@@ -12,11 +12,15 @@ QTreeWidgetPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
+from ..QtCore import Qt
 from . import QTreeViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,23 +41,24 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
   -----------
 
   Every function of Qt's QTreeWidgetPrivate that has a ritual and that Python
-  can call so far, 2 names in all: 'q_func', 'clearConnections'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QTreeWidgetPrivate that Python can read
-  are attributes, 1 in all: 'explicitSortColumn'; see the section
-  'NAMESPACE'.
+  can call so far, 2 names in all: 'q_func', 'clearConnections'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTreeWidgetPrivate that Python can read are attributes, 2 in all:
+  'explicitSortColumn', 'supportedDragActions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QTreeWidget *QTreeWidgetPrivate::q_func() const': takes in
     Python what 'QTreeWidget *QTreeWidgetPrivate::q_func()' takes.
+  - Qt's 'writes the data member std::optional<Qt::DropActions>
+    QTreeWidgetPrivate::supportedDragActions': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  16 of the 19 functions Qt declares: 15 leans on 'QTreeModel; 1 leans on
-  'QAbstractItemViewPrivate.
+  15 of the 19 functions Qt declares: 15 leans on 'QTreeModel.
 
   What to expect
   --------------
@@ -67,7 +72,7 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
     is as in C++.
   - Python never removes the C++ QTreeWidgetPrivate.
   - Each name of Qt's QTreeWidgetPrivate that has no cute function yet,
-    '__init__', 'dataChanged', 'emitCurrentItemChanged', 'emitItemActivated',
+    'dataChanged', 'emitCurrentItemChanged', 'emitItemActivated',
     'emitItemChanged', 'emitItemClicked', 'emitItemCollapsed',
     'emitItemDoubleClicked', 'emitItemEntered', 'emitItemExpanded',
     'emitItemPressed', 'index', 'item', 'selectionChanged', 'sort',
@@ -103,6 +108,7 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   explicitSortColumn = Field()
+  supportedDragActions = Field()
 
   #  Virtual Variables
 
@@ -119,6 +125,22 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
     return self.uglySide.call(
         'ritual_get_18QTreeWidgetPrivate18explicitSortColumn',
     )
+
+  @supportedDragActions.GET
+  def _getSupportedDragActions(self) -> Optional[Qt.DropActions]:
+    """
+    Reads Qt's data member 'std::optional<Qt::DropActions>
+    QTreeWidgetPrivate::supportedDragActions'.
+    """
+    #  reads the data member std::optional<Qt::DropActions>
+    #      QTreeWidgetPrivate::supportedDragActions
+    address = self.uglySide.call(
+        'ritual_get_18QTreeWidgetPrivate20supportedDragActions',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return Qt.DropActions(found)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,20 +171,20 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTreeWidgetPrivate::QTreeWidgetPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QTreeWidgetPrivate::QTreeWidgetPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreewidgetprivate.html#QTreeWidgetPrivate
     """
-    raise NotImplementedError(
-        "'QTreeWidgetPrivate.__init__' has no cute function yet. Qt's "
-        "'QTreeWidgetPrivate::QTreeWidgetPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QTreeWidgetPrivate::QTreeWidgetPrivate()
+    self._noteCreation(QTreeWidgetPrivate, lambda: Rituals.call(
+        'ritual_ZN18QTreeWidgetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

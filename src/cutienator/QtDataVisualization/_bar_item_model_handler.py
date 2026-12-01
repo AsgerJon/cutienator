@@ -53,9 +53,9 @@ class BarItemModelHandler(AbstractItemModelHandler):
   Python can call so far, 3 names in all: 'metaObject', 'handleDataChanged',
   'resolveModel'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  BarItemModelHandler that Python can read are attributes, 10 in all:
-  'm_proxy', 'm_columnCount', 'm_valueRole', 'm_rotationRole',
-  'm_valuePattern', 'm_rotationPattern', 'm_valueReplace',
+  BarItemModelHandler that Python can read are attributes, 11 in all:
+  'm_proxy', 'm_proxyArray', 'm_columnCount', 'm_valueRole',
+  'm_rotationRole', 'm_valuePattern', 'm_rotationPattern', 'm_valueReplace',
   'm_rotationReplace', 'm_haveValuePattern', 'm_haveRotationPattern'; see the
   section 'NAMESPACE'.
 
@@ -68,9 +68,9 @@ class BarItemModelHandler(AbstractItemModelHandler):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'BarItemModelHandler::~BarItemModelHandler()': the destructor:
     Python never removes a C++ BarItemModelHandler.
-  - Qt's 'reads the data member QBarDataArray *
-    BarItemModelHandler::m_proxyArray': gives 'QList<QList<QBarDataItem> *>',
-    which has no cute class yet.
+  - Qt's 'writes the data member QBarDataArray *
+    BarItemModelHandler::m_proxyArray': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -127,6 +127,7 @@ class BarItemModelHandler(AbstractItemModelHandler):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_proxy = Field()
+  m_proxyArray = Field()
   m_columnCount = Field()
   m_valueRole = Field()
   m_rotationRole = Field()
@@ -154,6 +155,18 @@ class BarItemModelHandler(AbstractItemModelHandler):
     address = self.uglySide.call('ritual_get_19BarItemModelHandler7m_proxy')
     from . import QItemModelBarDataProxy
     return QItemModelBarDataProxy._cuteAt(address)
+
+  @m_proxyArray.GET
+  def _getM_proxyArray(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QBarDataArray *
+    BarItemModelHandler::m_proxyArray'.
+    """
+    #  reads the data member QBarDataArray *
+    #      BarItemModelHandler::m_proxyArray
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler12m_proxyArray',
+    )
 
   @m_columnCount.GET
   def _getM_columnCount(self) -> int:
@@ -473,12 +486,13 @@ class BarItemModelHandler(AbstractItemModelHandler):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def handleDataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void BarItemModelHandler::handleDataChanged(const QModelIndex
@@ -498,13 +512,16 @@ class BarItemModelHandler(AbstractItemModelHandler):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void BarItemModelHandler::handleDataChanged(const QModelIndex
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN19BarItemModelHandler17handleDataChangedERK11QModelIndexS'
         '2_RK5QListIiE',

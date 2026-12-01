@@ -21,8 +21,9 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,24 +47,18 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Compiler::ControlFlow that has a ritual and
-  that Python can call so far, 5 names in all: 'unwindTarget', 'label',
-  'hasLoop', 'requiresUnwind', 'loopLabel'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QV4::Compiler::ControlFlow
-  that Python can read are attributes, 2 in all: 'parent', 'type'; see the
-  section 'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'unwindTarget', 'label',
+  'hasLoop', 'requiresUnwind', 'loopLabel', 'generator'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Compiler::ControlFlow that Python can read are attributes, 3 in all:
+  'cg', 'parent', 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::Compiler::ControlFlow::ControlFlow(Codegen *cg, Type type)':
-    names 'QV4::Compiler::Codegen', which has no cute class yet.
   - Qt's 'QV4::Compiler::ControlFlow::~ControlFlow()': the destructor: Python
     removes its C++ QV4::Compiler::ControlFlow by it, and has no other use
     for it.
-  - Qt's 'BytecodeGenerator *QV4::Compiler::ControlFlow::generator() const':
-    gives 'Moth::BytecodeGenerator', which has no cute class yet.
-  - Qt's 'reads the data member Codegen * QV4::Compiler::ControlFlow::cg':
-    gives 'QV4::Compiler::Codegen', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -84,9 +79,8 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::Compiler::ControlFlow back gives a copy the
     ritual made for Python, in a new cute QV4::Compiler::ControlFlow.
   - Each name of Qt's QV4::Compiler::ControlFlow that has no cute function
-    yet, 'generator', 'getUnwindTarget', 'parentUnwindHandler',
-    'unwindHandler', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    yet, 'getUnwindTarget', 'parentUnwindHandler', 'unwindHandler', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Compiler::ControlFlow, each a class in
@@ -380,6 +374,7 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  cg = Field()
   parent = Field()
   type = Field()
 
@@ -388,6 +383,16 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cg.GET
+  def _getCg(self) -> Optional[QV4.Compiler.Codegen]:
+    """
+    Reads Qt's data member 'QV4::Compiler::Codegen *
+    QV4::Compiler::ControlFlow::cg'.
+    """
+    #  reads the data member Codegen * QV4::Compiler::ControlFlow::cg
+    address = self.uglySide.call('ritual_get_3QV48Compiler11ControlFlow2cg')
+    return QV4.Compiler.Codegen._cuteAt(address)
 
   @parent.GET
   def _getParent(self) -> Optional[ControlFlow]:
@@ -461,9 +466,44 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV48Compiler11ControlFlow9loopLabelEv',
     )
 
+  def generator(self) -> Optional[int]:
+    """
+    Calls Qt's 'BytecodeGenerator *QV4::Compiler::ControlFlow::generator()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-controlflow.html#generator
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a
+      'QV4::Compiler::ControlFlow::BytecodeGenerator *', as a number; None
+      when Qt gave back no address.
+    """
+    #  BytecodeGenerator *QV4::Compiler::ControlFlow::generator() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV48Compiler11ControlFlow9generatorEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cg.SET
+  def _setCg(self, value: QV4.Compiler.Codegen) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::Codegen *
+    QV4::Compiler::ControlFlow::cg'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Codegen, NoneType)):
+      raise TypeException('cg', value, QV4.Compiler.Codegen, NoneType)
+    #  writes the data member Codegen * QV4::Compiler::ControlFlow::cg
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler11ControlFlow2cg', self._addressOf(value),
+    )
 
   @parent.SET
   def _setParent(self, value: ControlFlow) -> None:
@@ -518,6 +558,33 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.Compiler.Codegen'], Type)
+  @overload(NoneType, Type)
+  def __init__(self, cg: Optional[QV4.Compiler.Codegen], type: Type) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Compiler::ControlFlow::ControlFlow(Codegen *cg, Type type)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-controlflow.html#ControlFlow
+
+    Parameters
+    ----------
+
+    cg : Optional[QV4.Compiler.Codegen]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Type
+      Passed on as its number.
+    """
+    #  QV4::Compiler::ControlFlow::ControlFlow(Codegen *cg, Type type)
+    self._noteCreation(ControlFlow, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler11ControlFlowC1EPNS0_7CodegenENS1_4TypeE',
+        self._addressOf(cg), type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ControlFlow) -> None:
@@ -611,18 +678,6 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN3QV48Compiler11ControlFlow14requiresUnwindEv'
     return self.uglySide.call(ritual)
-
-  @staticmethod
-  def generator(*__, **_) -> Never:
-    """
-    Qt's 'BytecodeGenerator *QV4::Compiler::ControlFlow::generator() const':
-    gives 'Moth::BytecodeGenerator', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.ControlFlow.generator' has no cute function yet. "
-        "Qt's 'BytecodeGenerator *QV4::Compiler::ControlFlow::generator() "
-        "const': gives 'Moth::BytecodeGenerator', which has no cute class "
-        "yet.")
 
   @staticmethod
   def getUnwindTarget(*__, **_) -> Never:

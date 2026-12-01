@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtSvg/6.12.0/QtSvg/private/qsvghandler_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK11QSvgHandler11SvgFontData7isEmptyEv": ["bool", "address"],
+    "ritual_ZN11QSvgHandler11SvgFontData5resetEv": ["nothing", "address"],
+    "ritual_ZN11QSvgHandler11SvgFontDataC1Ev": ["address"],
+    "ritual_get_11QSvgHandler11SvgFontData10fontFamily": ["text", "address"],
+    "ritual_set_11QSvgHandler11SvgFontData10fontFamily": [
+      "nothing", "address", "text"
+    ]
+  }
+}

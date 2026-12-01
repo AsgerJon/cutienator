@@ -141,6 +141,13 @@ class QQuickItemViewAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemViewAttached'
+  #  The signals Qt declares in QQuickItemViewAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'viewChanged', 'currentItemChanged', 'delayRemoveChanged', 'add',
+      'remove', 'sectionChanged', 'prevSectionChanged', 'nextSectionChanged',
+      'pooled', 'reused',
+  )
 
   #  What C++ makes a QQuickItemViewAttached of, unasked, where a
   #  QQuickItemViewAttached is taken: the one argument of each constructor Qt

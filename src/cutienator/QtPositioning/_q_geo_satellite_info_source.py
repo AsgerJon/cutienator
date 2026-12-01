@@ -65,7 +65,8 @@ class QGeoSatelliteInfoSource(QObject):
   - Qt's 'QGeoSatelliteInfoSource::~QGeoSatelliteInfoSource()': the
     destructor: Python never removes a C++ QGeoSatelliteInfoSource.
   - Qt's 'QBindable<int> QGeoSatelliteInfoSource::bindableUpdateInterval()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'const QGeoSatelliteInfoSourcePrivate
     *QGeoSatelliteInfoSource::d_func() const': takes in Python what
     'QGeoSatelliteInfoSourcePrivate *QGeoSatelliteInfoSource::d_func()'
@@ -355,6 +356,11 @@ class QGeoSatelliteInfoSource(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoSatelliteInfoSource'
+  #  The signals Qt declares in QGeoSatelliteInfoSource, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'satellitesInViewUpdated', 'satellitesInUseUpdated', 'errorOccurred',
+  )
 
   #  A C++ QGeoSatelliteInfoSource Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -835,10 +841,13 @@ class QGeoSatelliteInfoSource(QObject):
   def bindableUpdateInterval(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QGeoSatelliteInfoSource::bindableUpdateInterval()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QGeoSatelliteInfoSource.bindableUpdateInterval' has no cute "
         "function yet. Qt's 'QBindable<int> "
-        "QGeoSatelliteInfoSource::bindableUpdateInterval()': gives a type "
-        "Python has no way to take yet.")
+        "QGeoSatelliteInfoSource::bindableUpdateInterval()': gives a "
+        "binding of Qt's properties, 'QBindable<int>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

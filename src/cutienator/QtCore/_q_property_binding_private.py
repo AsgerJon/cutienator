@@ -58,10 +58,10 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
   -----------
 
   Every function of Qt's QPropertyBindingPrivate that has a ritual and that
-  Python can call so far, 24 names in all: 'getSizeEnsuringAlignment',
+  Python can call so far, 25 names in all: 'getSizeEnsuringAlignment',
   'bindingFunctionVTable', 'isUpdating', 'setSticky', 'isSticky',
-  'scheduleNotify', 'setProperty', 'prependObserver', 'takeObservers',
-  'clearDependencyObservers', 'allocateDependencyObserver',
+  'scheduleNotify', 'setProperty', 'setStaticObserver', 'prependObserver',
+  'takeObservers', 'clearDependencyObservers', 'allocateDependencyObserver',
   'allocateDependencyObserver_slow', 'sourceLocation', 'bindingError',
   'valueMetaType', 'unlinkAndDeref', 'notifyNonRecursive', 'get',
   'makeUntyped', 'detachFromProperty', 'currentlyEvaluatingBinding',
@@ -78,9 +78,6 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
 
   - Qt's 'QPropertyBindingPrivate::~QPropertyBindingPrivate()': the
     destructor: Python never removes a C++ QPropertyBindingPrivate.
-  - Qt's 'void QPropertyBindingPrivate::setStaticObserver(QtPrivate::
-    QPropertyObserverCallback callback, QtPrivate::QPropertyBindingWrapper
-    bindingWrapper)': takes a type Python has no way to hand over yet.
   - Qt's 'bool
     QPropertyBindingPrivate::evaluateRecursive(PendingBindingObserverList
     &bindingObservers, QBindingStatus *status)': names
@@ -106,9 +103,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     is as in C++.
   - Python never removes the C++ QPropertyBindingPrivate.
   - Each name of Qt's QPropertyBindingPrivate that has no cute function yet,
-    'evaluateRecursive', 'evaluateRecursive_inline', 'setError',
-    'setStaticObserver', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'evaluateRecursive', 'evaluateRecursive_inline', 'setError', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPropertyBindingPrivate, each a class in here
@@ -786,6 +782,47 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
         self._addressOf(propertyPtr),
     )
 
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def setStaticObserver(
+      self,
+      callback: Optional[int],
+      bindingWrapper: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QPropertyBindingPrivate::setStaticObserver(QtPrivate::
+    QPropertyObserverCallback callback, QtPrivate::QPropertyBindingWrapper
+    bindingWrapper)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingprivate.html#setStaticObserver
+
+    Parameters
+    ----------
+
+    callback : Optional[int]
+      The address of a 'void (*)(QUntypedPropertyData *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    bindingWrapper : Optional[int]
+      The address of a 'bool (*)(QMetaType, QUntypedPropertyData *,
+      QtPrivate::QPropertyBindingFunction)', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QPropertyBindingPrivate::setStaticObserver(QtPrivate::
+    #      QPropertyObserverCallback callback,
+    #      QtPrivate::QPropertyBindingWrapper bindingWrapper)
+    self.uglySide.call(
+        'ritual_ZN23QPropertyBindingPrivate17setStaticObserverEPFvP20QUntyp'
+        'edPropertyDataEPFb9QMetaTypeS1_N9QtPrivate24QPropertyBindingFuncti'
+        'onEE',
+        callback, bindingWrapper,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1100,17 +1137,3 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
         "'QPropertyBindingPrivate.setError' has no cute function yet. Qt's "
         "'void QPropertyBindingPrivate::setError(QPropertyBindingError "
         "&&e)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setStaticObserver(*__, **_) -> Never:
-    """
-    Qt's 'void QPropertyBindingPrivate::setStaticObserver(QtPrivate::
-    QPropertyObserverCallback callback, QtPrivate::QPropertyBindingWrapper
-    bindingWrapper)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPropertyBindingPrivate.setStaticObserver' has no cute function "
-        "yet. Qt's 'void "
-        "QPropertyBindingPrivate::setStaticObserver(QtPrivate::QPropertyObse"
-        "rverCallback callback, QtPrivate::QPropertyBindingWrapper "
-        "bindingWrapper)': takes a type Python has no way to hand over yet.")

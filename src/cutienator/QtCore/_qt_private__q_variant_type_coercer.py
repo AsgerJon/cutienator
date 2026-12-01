@@ -14,11 +14,19 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QMetaType, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaType = WAIT['QMetaType']
+  QVariant = WAIT['QVariant']
 
 
 class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
@@ -34,20 +42,15 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QVariantTypeCoercer yet. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Every function of Qt's QtPrivate::QVariantTypeCoercer that has a ritual and
+  that Python can call so far, 2 names in all: 'convert', 'coerce'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QtPrivate::QVariantTypeCoercer that Python can read are attributes, 1 in
   all: 'converted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const void *QtPrivate::QVariantTypeCoercer::convert(const QVariant
-    &value, const QMetaType &type)': gives 'void', which has no cute class
-    yet.
-  - Qt's 'const void *QtPrivate::QVariantTypeCoercer::coerce(const QVariant
-    &value, const QMetaType &type)': gives 'void', which has no cute class
-    yet.
   - Qt's 'QtPrivate::QVariantTypeCoercer::~QVariantTypeCoercer()': the
     destructor: Python removes its C++ QtPrivate::QVariantTypeCoercer by it,
     and has no other use for it.
@@ -64,9 +67,6 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::QVariantTypeCoercer back gives a copy the
     ritual made for Python, in a new cute QtPrivate::QVariantTypeCoercer.
-  - Each name of Qt's QtPrivate::QVariantTypeCoercer that has no cute
-    function yet, 'coerce', 'convert', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,28 +226,72 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def coerce(*__, **_) -> Never:
+  @overload(QVariant, QMetaType)
+  def convert(self, value: QVariant, type: QMetaType) -> Optional[int]:
     """
-    Qt's 'const void *QtPrivate::QVariantTypeCoercer::coerce(const QVariant
-    &value, const QMetaType &type)': gives 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QVariantTypeCoercer.coerce' has no cute function yet. "
-        "Qt's 'const void *QtPrivate::QVariantTypeCoercer::coerce(const "
-        "QVariant &value, const QMetaType &type)': gives 'void', which has "
-        "no cute class yet.")
+    Calls Qt's 'const void *QtPrivate::QVariantTypeCoercer::convert(const
+    QVariant &value, const QMetaType &type)'.
 
-  @staticmethod
-  def convert(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qvarianttypecoercer.html#convert
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
     """
-    Qt's 'const void *QtPrivate::QVariantTypeCoercer::convert(const QVariant
-    &value, const QMetaType &type)': gives 'void', which has no cute class
-    yet.
+    #  const void *QtPrivate::QVariantTypeCoercer::convert(const QVariant
+    #      &value, const QMetaType &type)
+    return self.uglySide.call(
+        'ritual_ZN9QtPrivate19QVariantTypeCoercer7convertERK8QVariantRK9QMe'
+        'taType',
+        self._valueOf(value), self._valueOf(type),
+    )
+
+  @overload(QVariant, QMetaType)
+  def coerce(self, value: QVariant, type: QMetaType) -> Optional[int]:
     """
-    raise NotImplementedError(
-        "'QtPrivate.QVariantTypeCoercer.convert' has no cute function yet. "
-        "Qt's 'const void *QtPrivate::QVariantTypeCoercer::convert(const "
-        "QVariant &value, const QMetaType &type)': gives 'void', which has "
-        "no cute class yet.")
+    Calls Qt's 'const void *QtPrivate::QVariantTypeCoercer::coerce(const
+    QVariant &value, const QMetaType &type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qvarianttypecoercer.html#coerce
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QtPrivate::QVariantTypeCoercer::coerce(const QVariant
+    #      &value, const QMetaType &type)
+    return self.uglySide.call(
+        'ritual_ZN9QtPrivate19QVariantTypeCoercer6coerceERK8QVariantRK9QMet'
+        'aType',
+        self._valueOf(value), self._valueOf(type),
+    )

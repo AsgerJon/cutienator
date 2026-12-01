@@ -60,7 +60,8 @@ class XdgPopupIntegration(QWaylandQuickShellIntegration):
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 2 not a gap; 2 leans on 'QtWayland.
+  4 of the 8 functions Qt declares: 2 not a gap; 1 leans on 'QtWayland; 1
+  leans on 'vtable for QtWayland.
 
   What to expect
   --------------
@@ -250,19 +251,17 @@ class XdgPopupIntegration(QWaylandQuickShellIntegration):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QtWayland::XdgPopupIntegration::XdgPopupIntegration(
-    QWaylandQuickShellSurfaceItem *item)': leans on
-    'QtWayland::XdgPopupIntegration::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    QWaylandQuickShellSurfaceItem *item)': leans on 'vtable for
+    QtWayland::XdgPopupIntegration', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QtWayland.XdgPopupIntegration.__init__' has no cute function yet. "
         "Qt's "
         "'QtWayland::XdgPopupIntegration::XdgPopupIntegration(QWaylandQuickS"
-        "hellSurfaceItem *item)': leans on "
-        "'QtWayland::XdgPopupIntegration::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "hellSurfaceItem *item)': leans on 'vtable for "
+        "QtWayland::XdgPopupIntegration', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

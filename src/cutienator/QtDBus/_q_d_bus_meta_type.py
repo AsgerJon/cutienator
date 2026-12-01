@@ -17,14 +17,16 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaType
+  from . import QDBusArgument
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QDBusArgument = WAIT['QDBusArgument']
   QMetaType = WAIT['QMetaType']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,19 +47,13 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusMetaType that has a ritual and that Python can
-  call so far, 3 names in all: 'registerCustomType', 'signatureToMetaType',
+  call so far, 6 names in all: 'registerMarshallOperators', 'marshall',
+  'demarshall', 'registerCustomType', 'signatureToMetaType',
   'typeToSignature'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDBusMetaType::registerMarshallOperators(QMetaType typeId,
-    MarshallFunction a1, DemarshallFunction a2)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const
-    void *data)': names 'void', which has no cute class yet.
-  - Qt's 'bool QDBusMetaType::demarshall(const QDBusArgument &a0, QMetaType
-    id, void *data)': names 'void', which has no cute class yet.
   - Qt's 'QDBusMetaType::~QDBusMetaType()': the destructor: Python removes
     its C++ QDBusMetaType by it, and has no other use for it.
 
@@ -73,14 +69,122 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusMetaType back gives a copy the ritual made for
     Python, in a new cute QDBusMetaType.
-  - Each name of Qt's QDBusMetaType that has no cute function yet,
-    'demarshall', 'marshall', 'registerMarshallOperators', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QMetaType, int, int)
+  @overload(QMetaType, int, NoneType)
+  @overload(QMetaType, NoneType, int)
+  @overload(QMetaType, NoneType, NoneType)
+  def registerMarshallOperators(
+      typeId: QMetaType,
+      mf: Optional[int],
+      df: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QDBusMetaType::registerMarshallOperators(QMetaType
+    typeId, MarshallFunction a1, DemarshallFunction a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmetatype.html#registerMarshallOperators
+
+    Parameters
+    ----------
+
+    typeId : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    mf : Optional[int]
+      The address of a 'void (*)(QDBusArgument &, const void *)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    df : Optional[int]
+      The address of a 'void (*)(const QDBusArgument &, void *)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QDBusMetaType::registerMarshallOperators(QMetaType typeId,
+    #      MarshallFunction a1, DemarshallFunction a2)
+    Rituals.call(
+        'ritual_ZN13QDBusMetaType25registerMarshallOperatorsE9QMetaTypePFvR'
+        '13QDBusArgumentPKvEPFvRKS1_PvE',
+        CuteMixin._valueOf(typeId), mf, df,
+    )
+
+  @staticmethod
+  @overload(QDBusArgument, QMetaType, object)
+  def marshall(arg: QDBusArgument, id: QMetaType, data: object) -> bool:
+    """
+    Calls Qt's 'bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id,
+    const void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmetatype.html#marshall
+
+    Parameters
+    ----------
+
+    arg : QDBusArgument
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    id : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const
+    #      void *data)
+    data = CuteMixin._memoryOf(data, None, False)
+    return Rituals.call(
+        'ritual_ZN13QDBusMetaType8marshallER13QDBusArgument9QMetaTypePKv',
+        CuteMixin._addressOf(arg), CuteMixin._valueOf(id), data[0],
+    )
+
+  @staticmethod
+  @overload(QDBusArgument, QMetaType, object)
+  def demarshall(arg: QDBusArgument, id: QMetaType, data: object) -> bool:
+    """
+    Calls Qt's 'bool QDBusMetaType::demarshall(const QDBusArgument &a0,
+    QMetaType id, void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmetatype.html#demarshall
+
+    Parameters
+    ----------
+
+    arg : QDBusArgument
+      Passed on as a value: Qt reads the C++ QDBusArgument, which stays
+      Python's own.
+
+    id : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QDBusMetaType::demarshall(const QDBusArgument &a0, QMetaType id,
+    #      void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    return Rituals.call(
+        'ritual_ZN13QDBusMetaType10demarshallERK13QDBusArgument9QMetaTypePv',
+        CuteMixin._valueOf(arg), CuteMixin._valueOf(id), data[0],
+    )
 
   @staticmethod
   @overload(QMetaType, QByteArray)
@@ -274,38 +378,3 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def demarshall(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusMetaType::demarshall(const QDBusArgument &a0, QMetaType
-    id, void *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDBusMetaType.demarshall' has no cute function yet. Qt's 'bool "
-        "QDBusMetaType::demarshall(const QDBusArgument &a0, QMetaType id, "
-        "void *data)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def marshall(*__, **_) -> Never:
-    """
-    Qt's 'bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const
-    void *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDBusMetaType.marshall' has no cute function yet. Qt's 'bool "
-        "QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const "
-        "void *data)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def registerMarshallOperators(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusMetaType::registerMarshallOperators(QMetaType typeId,
-    MarshallFunction a1, DemarshallFunction a2)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDBusMetaType.registerMarshallOperators' has no cute function "
-        "yet. Qt's 'void QDBusMetaType::registerMarshallOperators(QMetaType "
-        "typeId, MarshallFunction a1, DemarshallFunction a2)': takes a type "
-        "Python has no way to hand over yet.")

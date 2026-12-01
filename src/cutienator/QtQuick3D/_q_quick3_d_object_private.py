@@ -12,6 +12,7 @@ QQuick3DObjectPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -58,18 +59,20 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuick3DObjectPrivate that has a ritual and that
-  Python can call so far, 28 names in all: 'q_func', 'get',
-  'updateSpatialNode', 'init', 'state', 'setState',
-  '_q_resourceObjectDeleted', '_q_cleanupContentItem2D',
-  '_q_createJSWrapper', 'addItemChangeListener',
+  Python can call so far, 40 names in all: 'q_func', 'get',
+  'updateSpatialNode', 'init', 'state', 'setState', 'data_append',
+  'data_count', 'data_at', 'data_clear', 'resources_at', 'resources_append',
+  'resources_count', 'resources_clear', 'children_append', 'children_count',
+  'children_at', 'children_clear', '_q_resourceObjectDeleted',
+  '_q_cleanupContentItem2D', '_q_createJSWrapper', 'addItemChangeListener',
   'updateOrAddItemChangeListener', 'removeItemChangeListener', '_states',
   'dirtyToString', 'dirty', 'addToDirtyList', 'removeFromDirtyList',
   'hasFlag', 'setCulled', 'addChild', 'removeChild', 'siblingOrderChanged',
   'refSceneManager', 'derefSceneManager', 'updateSubFocusItem', 'itemChange',
   'updatePolish', 'requestSecondaryUpdate'. It can be made from Python, in 3
   ways; see '__init__'. The data members of Qt's QQuick3DObjectPrivate that
-  Python can read are attributes, 18 in all: 'changeListeners',
-  '_stateGroup', 'dirtyAttributes', 'nextDirtyItem', 'sceneRefCount',
+  Python can read are attributes, 18 in all: '_stateGroup',
+  'dirtyAttributes', 'nextDirtyItem', 'prevDirtyItem', 'sceneRefCount',
   'parentItem', 'childItems', 'subFocusItem', 'spatialNode', 'type', 'flags',
   'secondaryUpdateRequested', 'componentComplete', 'preSyncNeeded', 'culled',
   'sharedResource', 'contentItem2d', 'profilingId'; see the section
@@ -97,50 +100,14 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   - Qt's 'QQmlListProperty<QQuickTransition>
     QQuick3DObjectPrivate::transitions()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuick3DObjectPrivate::data_append(QQmlListProperty<QObject>
-    *a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'qsizetype
-    QQuick3DObjectPrivate::data_count(QQmlListProperty<QObject> *a0)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQuick3DObjectPrivate::data_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void QQuick3DObjectPrivate::data_clear(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject
-    *QQuick3DObjectPrivate::resources_at(QQmlListProperty<QObject> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuick3DObjectPrivate::resources_append(QQmlListProperty<QObject> *a0,
-    QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-  - Qt's 'qsizetype
-    QQuick3DObjectPrivate::resources_count(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void
-    QQuick3DObjectPrivate::resources_clear(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void
-    QQuick3DObjectPrivate::children_append(QQmlListProperty<QQuick3DObject>
-    *a0, QQuick3DObject *a1)': names 'QQmlListProperty<QQuick3DObject>',
-    which has no cute class yet.
-  - Qt's 'qsizetype
-    QQuick3DObjectPrivate::children_count(QQmlListProperty<QQuick3DObject>
-    *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no cute class
-    yet.
-  - Qt's 'QQuick3DObject
-    *QQuick3DObjectPrivate::children_at(QQmlListProperty<QQuick3DObject> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QQuick3DObject>', which has no
-    cute class yet.
-  - Qt's 'void
-    QQuick3DObjectPrivate::children_clear(QQmlListProperty<QQuick3DObject>
-    *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no cute class
-    yet.
-  - Qt's 'reads the data member QQuick3DObject **
-    QQuick3DObjectPrivate::prevDirtyItem': gives a type Python has no way to
-    take yet.
+  - Qt's 'reads the data member
+    QVector<QQuick3DObjectPrivate::ChangeListener>
+    QQuick3DObjectPrivate::changeListeners': a list of
+    'QQuick3DObjectPrivate::ChangeListener', whose class has no rituals of
+    that list, so its cute class makes no kind of list of it.
+  - Qt's 'writes the data member QQuick3DObject **
+    QQuick3DObjectPrivate::prevDirtyItem': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -159,10 +126,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQuick3DObjectPrivate.
   - Each name of Qt's QQuick3DObjectPrivate that has no cute function yet,
-    'attachWatcher', 'attachWatcherPriv', 'children_append', 'children_at',
-    'children_clear', 'children_count', 'data', 'data_append', 'data_at',
-    'data_clear', 'data_count', 'resources', 'resources_append',
-    'resources_at', 'resources_clear', 'resources_count', 'states',
+    'attachWatcher', 'attachWatcherPriv', 'data', 'resources', 'states',
     'transitions', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -174,7 +138,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     """
     The flags enum 'QQuick3DObjectPrivate::ChangeType' of Qt, with the 11
     names Qt gives in it. Qt names the type of its combinations
-    'QQuick3DObjectPrivate::ChangeListener::ChangeTypes'.
+    'QQuick3DObjectPrivate::ChangeTypes'.
     """
 
     Geometry = 0x1
@@ -1009,6 +973,399 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     )
     return QSSGRenderGraphObject._cuteAt(address)
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def data_append(prop: Optional[int], o: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::data_append(QQmlListProperty<QObject> *a0, QObject
+    *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#data_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DObjectPrivate::data_append(QQmlListProperty<QObject> *a0,
+    #      QObject *a1)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate11data_appendEP16QQmlListPropertyI'
+        '7QObjectEPS1_',
+        prop, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuick3DObjectPrivate::data_count(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#data_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuick3DObjectPrivate::data_count(QQmlListProperty<QObject>
+    #      *a0)
+    return Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate10data_countEP16QQmlListPropertyI7'
+        'QObjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def data_at(property: Optional[int], i: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQuick3DObjectPrivate::data_at(QQmlListProperty<QObject> *a0, qsizetype
+    a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dobjectprivate.html#data_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQuick3DObjectPrivate::data_at(QQmlListProperty<QObject> *a0,
+    #      qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate7data_atEP16QQmlListPropertyI7QObj'
+        'ectEx',
+        property, i,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def data_clear(property: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::data_clear(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#data_clear
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuick3DObjectPrivate::data_clear(QQmlListProperty<QObject> *a0)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate10data_clearEP16QQmlListPropertyI7'
+        'QObjectE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def resources_at(prop: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQuick3DObjectPrivate::resources_at(QQmlListProperty<QObject> *a0,
+    qsizetype a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#resources_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQuick3DObjectPrivate::resources_at(QQmlListProperty<QObject>
+    #      *a0, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate12resources_atEP16QQmlListProperty'
+        'I7QObjectEx',
+        prop, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def resources_append(
+      prop: Optional[int],
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::resources_append(QQmlListProperty<QObject> *a0,
+    QObject *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#resources_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DObjectPrivate::resources_append(QQmlListProperty<QObject>
+    #      *a0, QObject *a1)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate16resources_appendEP16QQmlListProp'
+        'ertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def resources_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuick3DObjectPrivate::resources_count(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#resources_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QQuick3DObjectPrivate::resources_count(QQmlListProperty<QObject>
+    #      *a0)
+    return Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate15resources_countEP16QQmlListPrope'
+        'rtyI7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def resources_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::resources_clear(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#resources_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuick3DObjectPrivate::resources_clear(QQmlListProperty<QObject>
+    #      *a0)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate15resources_clearEP16QQmlListPrope'
+        'rtyI7QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, QQuick3DObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DObject)
+  @overload(NoneType, NoneType)
+  def children_append(
+      prop: Optional[int],
+      o: Optional[QQuick3DObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::children_append(QQmlListProperty<QQuick3DObject>
+    *a0, QQuick3DObject *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#children_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DObject>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    o : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DObjectPrivate::children_append(
+    #      QQmlListProperty<QQuick3DObject> *a0, QQuick3DObject *a1)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate15children_appendEP16QQmlListPrope'
+        'rtyI14QQuick3DObjectEPS1_',
+        prop, CuteMixin._addressOf(o),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def children_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuick3DObjectPrivate::children_count(QQmlListProperty<QQuick3DObject>
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#children_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DObject>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DObjectPrivate::children_count(
+    #      QQmlListProperty<QQuick3DObject> *a0)
+    return Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate14children_countEP16QQmlListProper'
+        'tyI14QQuick3DObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def children_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DObject]:
+    """
+    Calls Qt's 'QQuick3DObject
+    *QQuick3DObjectPrivate::children_at(QQmlListProperty<QQuick3DObject> *a0,
+    qsizetype a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#children_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DObject>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DObject *QQuick3DObjectPrivate::children_at(
+    #      QQmlListProperty<QQuick3DObject> *a0, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate11children_atEP16QQmlListPropertyI'
+        '14QQuick3DObjectEx',
+        prop, index,
+    )
+    return QQuick3DObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def children_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::children_clear(QQmlListProperty<QQuick3DObject>
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#children_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DObject>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DObjectPrivate::children_clear(
+    #      QQmlListProperty<QQuick3DObject> *a0)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate14children_clearEP16QQmlListProper'
+        'tyI14QQuick3DObjectE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1044,10 +1401,10 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  changeListeners = Field()
   _stateGroup = Field()
   dirtyAttributes = Field()
   nextDirtyItem = Field()
+  prevDirtyItem = Field()
   sceneRefCount = Field()
   parentItem = Field()
   childItems = Field()
@@ -1068,21 +1425,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @changeListeners.GET
-  def _getChangeListeners(self) -> QList[ChangeListener]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DObjectPrivate::ChangeListener>
-    QQuick3DObjectPrivate::changeListeners' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QQuick3DObjectPrivate. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QQuick3DObjectPrivate::ChangeListener>
-    #      QQuick3DObjectPrivate::changeListeners
-    address = self.uglySide.call(
-        'ritual_get_21QQuick3DObjectPrivate15changeListeners',
-    )
-    return QList[QQuick3DObjectPrivate.ChangeListener]._cuteInside(address, self)
 
   @_stateGroup.GET
   def _getStateGroup(self) -> Optional[QQuickStateGroup]:
@@ -1120,6 +1462,18 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         'ritual_get_21QQuick3DObjectPrivate13nextDirtyItem',
     )
     return QQuick3DObject._cuteAt(address)
+
+  @prevDirtyItem.GET
+  def _getPrevDirtyItem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuick3DObject **
+    QQuick3DObjectPrivate::prevDirtyItem'.
+    """
+    #  reads the data member QQuick3DObject **
+    #      QQuick3DObjectPrivate::prevDirtyItem
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate13prevDirtyItem',
+    )
 
   @sceneRefCount.GET
   def _getSceneRefCount(self) -> int:
@@ -1315,25 +1669,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @changeListeners.SET
-  def _setChangeListeners(self, value: QList[ChangeListener]) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DObjectPrivate::ChangeListener>
-    QQuick3DObjectPrivate::changeListeners'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DObjectPrivate.ChangeListener](value)
-    if not isinstance(value, QList[QQuick3DObjectPrivate.ChangeListener]):
-      raise TypeException(
-          'changeListeners', value, QList[QQuick3DObjectPrivate.ChangeListener])
-    #  writes the data member QVector<QQuick3DObjectPrivate::ChangeListener>
-    #      QQuick3DObjectPrivate::changeListeners
-    self.uglySide.call(
-        'ritual_set_21QQuick3DObjectPrivate15changeListeners',
-        self._valueOf(value),
-    )
 
   @_stateGroup.SET
   def _setStateGroup(self, value: QQuickStateGroup) -> None:
@@ -2262,66 +2597,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         "a pattern and no single function.")
 
   @staticmethod
-  def children_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DObjectPrivate::children_append(QQmlListProperty<QQuick3DObject>
-    *a0, QQuick3DObject *a1)': names 'QQmlListProperty<QQuick3DObject>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.children_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DObjectPrivate::children_append(QQmlListProperty<QQuick3DObj"
-        "ect> *a0, QQuick3DObject *a1)': names "
-        "'QQmlListProperty<QQuick3DObject>', which has no cute class yet.")
-
-  @staticmethod
-  def children_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DObject
-    *QQuick3DObjectPrivate::children_at(QQmlListProperty<QQuick3DObject> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QQuick3DObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.children_at' has no cute function yet. Qt's "
-        "'QQuick3DObject "
-        "*QQuick3DObjectPrivate::children_at(QQmlListProperty<QQuick3DObject"
-        "> *a0, qsizetype a1)': names 'QQmlListProperty<QQuick3DObject>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def children_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DObjectPrivate::children_clear(QQmlListProperty<QQuick3DObject>
-    *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.children_clear' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DObjectPrivate::children_clear(QQmlListProperty<QQuick3DObje"
-        "ct> *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def children_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuick3DObjectPrivate::children_count(QQmlListProperty<QQuick3DObject>
-    *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.children_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuick3DObjectPrivate::children_count(QQmlListProperty<QQuick3DObje"
-        "ct> *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def data(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QObject> QQuick3DObjectPrivate::data()': gives a
@@ -2333,57 +2608,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         "type Python has no way to take yet.")
 
   @staticmethod
-  def data_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DObjectPrivate::data_append(QQmlListProperty<QObject>
-    *a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.data_append' has no cute function yet. Qt's "
-        "'void QQuick3DObjectPrivate::data_append(QQmlListProperty<QObject> "
-        "*a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQuick3DObjectPrivate::data_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.data_at' has no cute function yet. Qt's "
-        "'QObject *QQuick3DObjectPrivate::data_at(QQmlListProperty<QObject> "
-        "*a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def data_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DObjectPrivate::data_clear(QQmlListProperty<QObject>
-    *a0)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.data_clear' has no cute function yet. Qt's "
-        "'void QQuick3DObjectPrivate::data_clear(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def data_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuick3DObjectPrivate::data_count(QQmlListProperty<QObject> *a0)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.data_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuick3DObjectPrivate::data_count(QQmlListProperty<QObject> *a0)': "
-        "names 'QQmlListProperty<QObject>', which has no cute class yet.")
-
-  @staticmethod
   def resources(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QObject> QQuick3DObjectPrivate::resources()':
@@ -2393,64 +2617,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         "'QQuick3DObjectPrivate.resources' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QQuick3DObjectPrivate::resources()': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def resources_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DObjectPrivate::resources_append(QQmlListProperty<QObject> *a0,
-    QObject *a1)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.resources_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DObjectPrivate::resources_append(QQmlListProperty<QObject> "
-        "*a0, QObject *a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def resources_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject
-    *QQuick3DObjectPrivate::resources_at(QQmlListProperty<QObject> *a0,
-    qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.resources_at' has no cute function yet. "
-        "Qt's 'QObject "
-        "*QQuick3DObjectPrivate::resources_at(QQmlListProperty<QObject> "
-        "*a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def resources_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DObjectPrivate::resources_clear(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.resources_clear' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DObjectPrivate::resources_clear(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def resources_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuick3DObjectPrivate::resources_count(QQmlListProperty<QObject> *a0)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.resources_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuick3DObjectPrivate::resources_count(QQmlListProperty<QObject> "
-        "*a0)': names 'QQmlListProperty<QObject>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def states(*__, **_) -> Never:

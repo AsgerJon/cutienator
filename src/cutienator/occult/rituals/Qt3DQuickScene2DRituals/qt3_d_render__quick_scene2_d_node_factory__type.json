@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of Qt3DQui",
+    "ckScene2D/6.12.0/Qt3DQuickScene2D/private/qt3dquickscene2dnodefact",
+    "ory_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "parts first": [
+    "Qt3DQuickScene2D", "Qt3DCore", "Qt3DQuick", "Qt3DRender", "QtCore",
+    "QtGui", "QtQml", "QtConcurrent", "QtNetwork", "QtQuick", "QtOpenGL",
+    "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeC1EPKcii": [
+      "address", "chars", "int", "int"
+    ],
+    "ritual_get_10Qt3DRender23QuickScene2DNodeFactory4Type9quickName": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QuickScene2DNodeFactory4Type9quickName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QuickScene2DNodeFactory4Type1t": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QuickScene2DNodeFactory4Type1t": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QuickScene2DNodeFactory4Type8resolved": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender23QuickScene2DNodeFactory4Type8resolved": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

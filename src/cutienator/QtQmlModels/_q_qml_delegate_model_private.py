@@ -30,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QObject
   from ..QtQml import QQmlComponent
   from . import QQDMIncubationTask, QQmlChangeSet, QQmlDelegateModel
-  from . import QQmlDelegateModelItem, QQuickPackage
+  from . import QQmlDelegateModelGroup, QQmlDelegateModelItem, QQuickPackage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,6 +39,7 @@ else:
   QQDMIncubationTask = WAIT['QQDMIncubationTask']
   QQmlChangeSet = WAIT['QQmlChangeSet']
   QQmlDelegateModel = WAIT['QQmlDelegateModel']
+  QQmlDelegateModelGroup = WAIT['QQmlDelegateModelGroup']
   QQmlDelegateModelItem = WAIT['QQmlDelegateModelItem']
   QQuickPackage = WAIT['QQuickPackage']
 
@@ -62,20 +63,22 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   -----------
 
   Every function of Qt's QQmlDelegateModelPrivate that has a ritual and that
-  Python can call so far, 16 names in all: 'q_func', 'get', 'init',
+  Python can call so far, 22 names in all: 'q_func', 'get', 'init',
   'connectToAbstractItemModel', 'disconnectFromAbstractItemModel',
-  'requestMoreIfNecessary', 'emitCreatedPackage', 'emitCreatedItem',
-  'emitInitItem', 'emitDestroyingItem', 'destroyCacheItem',
-  'drainReusableItemsPool', 'resolveDelegate', 'emitModelUpdated',
-  'adaptorModelCount', 'releaseIncubator'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QQmlDelegateModelPrivate that Python can read are
-  attributes, 18 in all: 'm_compositor', 'm_delegateChooser',
-  'm_delegateChooserChanged', 'm_parts', 'm_cache', 'm_reusableItemsPool',
-  'm_finishedIncubating', 'm_watchedRoles', 'm_filterGroup', 'm_count',
-  'm_groupCount', 'm_compositorGroup', 'm_complete', 'm_delegateValidated',
-  'm_reset', 'm_transaction', 'm_incubatorCleanupScheduled',
-  'm_waitingToFetchMore'; see the section 'NAMESPACE'.
+  'requestMoreIfNecessary', 'emitCreatedPackage', 'emitInitPackage',
+  'emitCreatedItem', 'emitInitItem', 'emitDestroyingPackage',
+  'emitDestroyingItem', 'destroyCacheItem', 'drainReusableItemsPool',
+  'resolveDelegate', 'emitModelUpdated', 'adaptorModelCount', 'group_append',
+  'group_count', 'group_at', 'releaseIncubator', 'setInitialState'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QQmlDelegateModelPrivate that
+  Python can read are attributes, 18 in all: 'm_compositor',
+  'm_delegateChooser', 'm_delegateChooserChanged', 'm_parts', 'm_cache',
+  'm_reusableItemsPool', 'm_finishedIncubating', 'm_watchedRoles',
+  'm_filterGroup', 'm_count', 'm_groupCount', 'm_compositorGroup',
+  'm_complete', 'm_delegateValidated', 'm_reset', 'm_transaction',
+  'm_incubatorCleanupScheduled', 'm_waitingToFetchMore'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,33 +89,25 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   - Qt's 'QQmlDelegateModelPrivate::~QQmlDelegateModelPrivate()': the
     destructor: Python never removes a C++ QQmlDelegateModelPrivate.
   - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
+    QList<Compositor::Insert> &inserts,
+    QVarLengthArray<QList<QQmlChangeSet::Change>,
+    Compositor::MaximumGroupCount> *translatedInserts, QHash<int,
+    QList<QQmlDelegateModelItem *>> *movedItems)': names
+    'QList<Compositor::Insert>', which has no cute class yet.
+  - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
     QList<Compositor::Insert> &inserts)': names 'QList<Compositor::Insert>',
     which has no cute class yet.
   - Qt's 'void QQmlDelegateModelPrivate::itemsChanged(const
     QList<Compositor::Change> &changes)': names 'QList<Compositor::Change>',
     which has no cute class yet.
-  - Qt's 'void QQmlDelegateModelPrivate::group_append(
-    QQmlListProperty<QQmlDelegateModelGroup> *property,
-    QQmlDelegateModelGroup *group)': names
-    'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute class yet.
-  - Qt's 'qsizetype QQmlDelegateModelPrivate::group_count(
-    QQmlListProperty<QQmlDelegateModelGroup> *property)': names
-    'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute class yet.
-  - Qt's 'QQmlDelegateModelGroup *QQmlDelegateModelPrivate::group_at(
-    QQmlListProperty<QQmlDelegateModelGroup> *property, qsizetype index)':
-    names 'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
 
-  23 of the 46 functions Qt declares: 11 leans on 'QQmlListCompositor; 3 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 2 leans on 'QQDMIncubationTask; 2 leans on
-  'QQmlDelegateModelGroupPrivate; 2 leans on 'QQmlDelegateModelAttached; 1
-  cannot be called and cannot be called through the meta-object and cannot be
-  copied; 1 leans on 'non-virtual thunk to QQmlDelegateModelPrivate; 1 leans
-  on 'QQmlPartsModel.
+  19 of the 46 functions Qt declares: 14 leans on 'QQmlListCompositor; 2
+  leans on 'QQmlDelegateModelAttached; 1 cannot be called and cannot be
+  called through the meta-object and cannot be copied; 1 leans on
+  'non-virtual thunk to QQmlDelegateModelPrivate; 1 leans on 'QQmlPartsModel.
 
   What to expect
   --------------
@@ -127,11 +122,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   - Python never removes the C++ QQmlDelegateModelPrivate.
   - Each name of Qt's QQmlDelegateModelPrivate that has no cute function yet,
     '__init__', 'addCacheItem', 'addGroups', 'connectModel',
-    'delegateChanged', 'emitChanges', 'emitDestroyingPackage',
-    'emitInitPackage', 'group_append', 'group_at', 'group_count',
-    'incubatorStatusChanged', 'insert', 'itemsChanged', 'itemsInserted',
-    'itemsMoved', 'itemsRemoved', 'object', 'release', 'removeCacheItem',
-    'removeGroups', 'reuseItem', 'setGroups', 'setInitialState',
+    'delegateChanged', 'emitChanges', 'incubatorStatusChanged', 'insert',
+    'itemsChanged', 'itemsInserted', 'itemsMoved', 'itemsRemoved', 'object',
+    'release', 'removeCacheItem', 'removeGroups', 'reuseItem', 'setGroups',
     'updateFilterGroup', 'variantValue', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -188,6 +181,114 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         CuteMixin._addressOf(m),
     )
     return QQmlDelegateModelPrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QQmlDelegateModelGroup)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlDelegateModelGroup)
+  @overload(NoneType, NoneType)
+  def group_append(
+      property: Optional[int],
+      group: Optional[QQmlDelegateModelGroup],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlDelegateModelPrivate::group_append(
+    QQmlListProperty<QQmlDelegateModelGroup> *property,
+    QQmlDelegateModelGroup *group)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelprivate.html#group_append
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateModelGroup>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    group : Optional[QQmlDelegateModelGroup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateModelPrivate::group_append(
+    #      QQmlListProperty<QQmlDelegateModelGroup> *property,
+    #      QQmlDelegateModelGroup *group)
+    Rituals.call(
+        'ritual_ZN24QQmlDelegateModelPrivate12group_appendEP16QQmlListPrope'
+        'rtyI22QQmlDelegateModelGroupEPS1_',
+        property, CuteMixin._addressOf(group),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def group_count(property: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQmlDelegateModelPrivate::group_count(
+    QQmlListProperty<QQmlDelegateModelGroup> *property)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelprivate.html#group_count
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateModelGroup>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQmlDelegateModelPrivate::group_count(
+    #      QQmlListProperty<QQmlDelegateModelGroup> *property)
+    return Rituals.call(
+        'ritual_ZN24QQmlDelegateModelPrivate11group_countEP16QQmlListProper'
+        'tyI22QQmlDelegateModelGroupE',
+        property,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def group_at(
+      property: Optional[int],
+      index: int,
+  ) -> Optional[QQmlDelegateModelGroup]:
+    """
+    Calls Qt's 'QQmlDelegateModelGroup *QQmlDelegateModelPrivate::group_at(
+    QQmlListProperty<QQmlDelegateModelGroup> *property, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelprivate.html#group_at
+
+    Parameters
+    ----------
+
+    property : Optional[int]
+      The address of a 'QQmlListProperty<QQmlDelegateModelGroup>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlDelegateModelGroup]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlDelegateModelGroup *QQmlDelegateModelPrivate::group_at(
+    #      QQmlListProperty<QQmlDelegateModelGroup> *property, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN24QQmlDelegateModelPrivate8group_atEP16QQmlListPropertyI2'
+        '2QQmlDelegateModelGroupEx',
+        property, index,
+    )
+    from . import QQmlDelegateModelGroup
+    return QQmlDelegateModelGroup._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -791,6 +892,42 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         'ritual_set_24QQmlDelegateModelPrivate20m_waitingToFetchMore', value,
     )
 
+  @overload(QQDMIncubationTask, QObject)
+  @overload(QQDMIncubationTask, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def setInitialState(
+      self,
+      incubationTask: Optional[QQDMIncubationTask],
+      o: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateModelPrivate::setInitialState(QQDMIncubationTask
+    *incubationTask, QObject *o)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelprivate.html#setInitialState
+
+    Parameters
+    ----------
+
+    incubationTask : Optional[QQDMIncubationTask]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateModelPrivate::setInitialState(QQDMIncubationTask
+    #      *incubationTask, QObject *o)
+    self.uglySide.call(
+        'ritual_ZN24QQmlDelegateModelPrivate15setInitialStateEP18QQDMIncuba'
+        'tionTaskP7QObject',
+        self._addressOf(incubationTask), self._addressOf(o, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -944,6 +1081,42 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         self._addressOf(incubationTask), self._addressOf(package),
     )
 
+  @overload(QQDMIncubationTask, QQuickPackage)
+  @overload(QQDMIncubationTask, NoneType)
+  @overload(NoneType, QQuickPackage)
+  @overload(NoneType, NoneType)
+  def emitInitPackage(
+      self,
+      incubationTask: Optional[QQDMIncubationTask],
+      package: Optional[QQuickPackage],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateModelPrivate::emitInitPackage(QQDMIncubationTask
+    *incubationTask, QQuickPackage *package)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelprivate.html#emitInitPackage
+
+    Parameters
+    ----------
+
+    incubationTask : Optional[QQDMIncubationTask]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    package : Optional[QQuickPackage]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateModelPrivate::emitInitPackage(QQDMIncubationTask
+    #      *incubationTask, QQuickPackage *package)
+    self.uglySide.call(
+        'ritual_ZN24QQmlDelegateModelPrivate15emitInitPackageEP18QQDMIncuba'
+        'tionTaskP13QQuickPackage',
+        self._addressOf(incubationTask), self._addressOf(package),
+    )
+
   @overload(QQDMIncubationTask, QObject)
   @overload(QQDMIncubationTask, NoneType)
   @overload(NoneType, QObject)
@@ -1014,6 +1187,31 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         'ritual_ZN24QQmlDelegateModelPrivate12emitInitItemEP18QQDMIncubatio'
         'nTaskP7QObject',
         self._addressOf(incubationTask), self._addressOf(item, 'QObject'),
+    )
+
+  @overload(QQuickPackage)
+  @overload(NoneType)
+  def emitDestroyingPackage(self, package: Optional[QQuickPackage]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateModelPrivate::emitDestroyingPackage(QQuickPackage *package)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelprivate.html
+
+    Parameters
+    ----------
+
+    package : Optional[QQuickPackage]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateModelPrivate::emitDestroyingPackage(QQuickPackage
+    #      *package)
+    self.uglySide.call(
+        'ritual_ZN24QQmlDelegateModelPrivate21emitDestroyingPackageEP13QQui'
+        'ckPackage',
+        self._addressOf(package),
     )
 
   @overload(QObject)
@@ -1272,104 +1470,26 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         "could be taken.")
 
   @staticmethod
-  def emitDestroyingPackage(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModelPrivate::emitDestroyingPackage(QQuickPackage
-    *package)': leans on
-    'QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage*)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelPrivate.emitDestroyingPackage' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlDelegateModelPrivate::emitDestroyingPackage(QQuickPackage "
-        "*package)': leans on "
-        "'QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage*)',"
-        " which Qt's source does not mark for use from outside Qt and has "
-        "no code for that could be taken.")
-
-  @staticmethod
-  def emitInitPackage(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModelPrivate::emitInitPackage(QQDMIncubationTask
-    *incubationTask, QQuickPackage *package)': leans on
-    'QQmlDelegateModelGroupPrivate::initPackage(int, QQuickPackage*)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelPrivate.emitInitPackage' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlDelegateModelPrivate::emitInitPackage(QQDMIncubationTask "
-        "*incubationTask, QQuickPackage *package)': leans on "
-        "'QQmlDelegateModelGroupPrivate::initPackage(int, QQuickPackage*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def group_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModelPrivate::group_append(
-    QQmlListProperty<QQmlDelegateModelGroup> *property,
-    QQmlDelegateModelGroup *group)': names
-    'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelPrivate.group_append' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlDelegateModelPrivate::group_append(QQmlListProperty<QQmlDelegat"
-        "eModelGroup> *property, QQmlDelegateModelGroup *group)': names "
-        "'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def group_at(*__, **_) -> Never:
-    """
-    Qt's 'QQmlDelegateModelGroup *QQmlDelegateModelPrivate::group_at(
-    QQmlListProperty<QQmlDelegateModelGroup> *property, qsizetype index)':
-    names 'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelPrivate.group_at' has no cute function yet. Qt's "
-        "'QQmlDelegateModelGroup "
-        "*QQmlDelegateModelPrivate::group_at(QQmlListProperty<QQmlDelegateMo"
-        "delGroup> *property, qsizetype index)': names "
-        "'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def group_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQmlDelegateModelPrivate::group_count(
-    QQmlListProperty<QQmlDelegateModelGroup> *property)': names
-    'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelPrivate.group_count' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQmlDelegateModelPrivate::group_count(QQmlListProperty<QQmlDelegate"
-        "ModelGroup> *property)': names "
-        "'QQmlListProperty<QQmlDelegateModelGroup>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def incubatorStatusChanged(*__, **_) -> Never:
     """
     Qt's 'void
     QQmlDelegateModelPrivate::incubatorStatusChanged(QQDMIncubationTask
-    *incubationTask, QQmlIncubator::Status status)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'isDoneIncubating'.
+    *incubationTask, QQmlIncubator::Status status)': leans on
+    'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, int,
+    QQmlListCompositor::Group, unsigned int,
+    QList<QQmlListCompositor::Remove>*)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelPrivate.incubatorStatusChanged' has no cute "
         "function yet. Qt's 'void "
         "QQmlDelegateModelPrivate::incubatorStatusChanged(QQDMIncubationTask"
-        " *incubationTask, QQmlIncubator::Status status)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'isDoneIncubating'.")
+        " *incubationTask, QQmlIncubator::Status status)': leans on "
+        "'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, "
+        "int, QQmlListCompositor::Group, unsigned int, "
+        "QList<QQmlListCompositor::Remove>*)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def insert(*__, **_) -> Never:
@@ -1409,28 +1529,26 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   def itemsInserted(*__, **_) -> Never:
     """
     - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
-      QList<Compositor::Insert> &inserts)': names
-      'QList<Compositor::Insert>', which has no cute class yet.
-    - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
       QList<Compositor::Insert> &inserts,
       QVarLengthArray<QList<QQmlChangeSet::Change>,
       Compositor::MaximumGroupCount> *translatedInserts, QHash<int,
-      QList<QQmlDelegateModelItem *>> *movedItems)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'incrementIndexes'.
+      QList<QQmlDelegateModelItem *>> *movedItems)': names
+      'QList<Compositor::Insert>', which has no cute class yet.
+    - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
+      QList<Compositor::Insert> &inserts)': names
+      'QList<Compositor::Insert>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelPrivate.itemsInserted' has no cute function yet. "
         "Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const "
-        "QList<Compositor::Insert> &inserts)': names "
-        "'QList<Compositor::Insert>', which has no cute class yet. Qt's "
-        "'void QQmlDelegateModelPrivate::itemsInserted(const "
         "QList<Compositor::Insert> &inserts, "
         "QVarLengthArray<QList<QQmlChangeSet::Change>, "
         "Compositor::MaximumGroupCount> *translatedInserts, QHash<int, "
-        "QList<QQmlDelegateModelItem *>> *movedItems)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'incrementIndexes'.")
+        "QList<QQmlDelegateModelItem *>> *movedItems)': names "
+        "'QList<Compositor::Insert>', which has no cute class yet. Qt's "
+        "'void QQmlDelegateModelPrivate::itemsInserted(const "
+        "QList<Compositor::Insert> &inserts)': names "
+        "'QList<Compositor::Insert>', which has no cute class yet.")
 
   @staticmethod
   def itemsMoved(*__, **_) -> Never:
@@ -1461,9 +1579,11 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
       QList<Compositor::Remove> &removes,
       QVarLengthArray<QList<QQmlChangeSet::Change>,
       Compositor::MaximumGroupCount> *translatedRemoves, QHash<int,
-      QList<QQmlDelegateModelItem *>> *movedItems)': Qt's library has no name
-      for it, and its code in Qt's source does not compile apart from its
-      file: use of undeclared identifier 'incrementIndexes'.
+      QList<QQmlDelegateModelItem *>> *movedItems)': leans on
+      'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, int,
+      QQmlListCompositor::Group, unsigned int,
+      QList<QQmlListCompositor::Remove>*)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     - Qt's 'void QQmlDelegateModelPrivate::itemsRemoved(const
       QList<Compositor::Remove> &removes)': leans on
       'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, int,
@@ -1477,10 +1597,12 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         "QList<Compositor::Remove> &removes, "
         "QVarLengthArray<QList<QQmlChangeSet::Change>, "
         "Compositor::MaximumGroupCount> *translatedRemoves, QHash<int, "
-        "QList<QQmlDelegateModelItem *>> *movedItems)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'incrementIndexes'. "
-        "Qt's 'void QQmlDelegateModelPrivate::itemsRemoved(const "
+        "QList<QQmlDelegateModelItem *>> *movedItems)': leans on "
+        "'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, "
+        "int, QQmlListCompositor::Group, unsigned int, "
+        "QList<QQmlListCompositor::Remove>*)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'void QQmlDelegateModelPrivate::itemsRemoved(const "
         "QList<Compositor::Remove> &removes)': leans on "
         "'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, "
         "int, QQmlListCompositor::Group, unsigned int, "
@@ -1493,20 +1615,21 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     """
     Qt's 'QObject *QQmlDelegateModelPrivate::object(Compositor::Group group,
     int index, QQmlIncubator::IncubationMode incubationMode)': leans on
-    'QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelItem*,
-    QObject*, QQmlDelegateModel::DelegateModelAccess)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, int,
+    QQmlListCompositor::Group, unsigned int,
+    QList<QQmlListCompositor::Remove>*)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelPrivate.object' has no cute function yet. Qt's "
         "'QObject *QQmlDelegateModelPrivate::object(Compositor::Group "
         "group, int index, QQmlIncubator::IncubationMode incubationMode)': "
         "leans on "
-        "'QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModel"
-        "Item*, QObject*, QQmlDelegateModel::DelegateModelAccess)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, "
+        "int, QQmlListCompositor::Group, unsigned int, "
+        "QList<QQmlListCompositor::Remove>*)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def release(*__, **_) -> Never:
@@ -1611,26 +1734,6 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         "QList<QQmlListCompositor::Remove>*)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def setInitialState(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModelPrivate::setInitialState(QQDMIncubationTask
-    *incubationTask, QObject *o)': leans on
-    'QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelItem*,
-    QObject*, QQmlDelegateModel::DelegateModelAccess)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelPrivate.setInitialState' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlDelegateModelPrivate::setInitialState(QQDMIncubationTask "
-        "*incubationTask, QObject *o)': leans on "
-        "'QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModel"
-        "Item*, QObject*, QQmlDelegateModel::DelegateModelAccess)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
 
   @staticmethod
   def updateFilterGroup(*__, **_) -> Never:

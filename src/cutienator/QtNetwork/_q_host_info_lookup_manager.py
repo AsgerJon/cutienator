@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QHostInfoRunnable
 else:
@@ -46,24 +46,18 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostInfoLookupManager that has a ritual and that
-  Python can call so far, 5 names in all: 'clear', 'scheduleLookup',
-  'abortLookup', 'lookupFinished', 'wasAborted'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QHostInfoLookupManager
-  that Python can read are attributes, 5 in all: 'currentLookups',
-  'postponedLookups', 'finishedLookups', 'abortedLookups', 'wasDeleted'; see
-  the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'clear', 'scheduleLookup',
+  'abortLookup', 'lookupFinished', 'wasAborted', 'rescheduleWithMutexHeld'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QHostInfoLookupManager that Python can read are attributes, 5 in all:
+  'currentLookups', 'postponedLookups', 'finishedLookups', 'abortedLookups',
+  'wasDeleted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QHostInfoLookupManager::~QHostInfoLookupManager()': the destructor:
     Python never removes a C++ QHostInfoLookupManager.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -76,9 +70,6 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHostInfoLookupManager.
-  - Each name of Qt's QHostInfoLookupManager that has no cute function yet,
-    'rescheduleWithMutexHeld', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,16 +414,14 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QHostInfoLookupManager10wasAbortedEi', id,
     )
 
-  @staticmethod
-  def rescheduleWithMutexHeld(*__, **_) -> Never:
+  def rescheduleWithMutexHeld(self) -> None:
     """
-    Qt's 'void QHostInfoLookupManager::rescheduleWithMutexHeld()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'separate_if'.
+    Calls Qt's 'void QHostInfoLookupManager::rescheduleWithMutexHeld()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhostinfolookupmanager.html
     """
-    raise NotImplementedError(
-        "'QHostInfoLookupManager.rescheduleWithMutexHeld' has no cute "
-        "function yet. Qt's 'void "
-        "QHostInfoLookupManager::rescheduleWithMutexHeld()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'separate_if'.")
+    #  void QHostInfoLookupManager::rescheduleWithMutexHeld()
+    self.uglySide.call(
+        'ritual_ZN22QHostInfoLookupManager23rescheduleWithMutexHeldEv',
+    )

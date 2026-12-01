@@ -52,11 +52,12 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQmlDelegateModelGroupPrivate that has a ritual and
-  that Python can call so far, 5 names in all: 'q_func', 'get',
-  'isChangedConnected', 'emitModelUpdated', 'createdPackage'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlDelegateModelGroupPrivate that Python can read are attributes, 3 in
-  all: 'changeSet', 'name', 'defaultInclude'; see the section 'NAMESPACE'.
+  that Python can call so far, 7 names in all: 'q_func', 'get',
+  'isChangedConnected', 'emitModelUpdated', 'createdPackage', 'initPackage',
+  'destroyingPackage'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlDelegateModelGroupPrivate that Python can read
+  are attributes, 3 in all: 'changeSet', 'name', 'defaultInclude'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +72,9 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QQmlDelegateModelItemObject.
+  3 of the 13 functions Qt declares: 2 leans on 'QQmlDelegateModelItemObject;
+  1 Qt's library has no name for it, and its code in Qt's source does not
+  compile apart from its file.
 
   What to expect
   --------------
@@ -87,9 +88,8 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQmlDelegateModelGroupPrivate.
   - Each name of Qt's QQmlDelegateModelGroupPrivate that has no cute function
-    yet, 'destroyingPackage', 'emitChanges', 'initPackage', 'parseGroupArgs',
-    'parseIndex', 'setModel', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'emitChanges', 'parseGroupArgs', 'parseIndex', 'setModel', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,21 +382,63 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
         index, self._addressOf(package),
     )
 
-  @staticmethod
-  def destroyingPackage(*__, **_) -> Never:
+  @overload(int, QQuickPackage)
+  @overload(int, NoneType)
+  def initPackage(
+      self,
+      index: int,
+      package: Optional[QQuickPackage],
+  ) -> None:
     """
-    Qt's 'void QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage
-    *package)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: unknown type name
-    'GroupEmitterListIt'.
+    Calls Qt's 'void QQmlDelegateModelGroupPrivate::initPackage(int index,
+    QQuickPackage *package)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelgroupprivate.html#initPackage
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    package : Optional[QQuickPackage]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlDelegateModelGroupPrivate.destroyingPackage' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage "
-        "*package)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: unknown type name "
-        "'GroupEmitterListIt'.")
+    #  void QQmlDelegateModelGroupPrivate::initPackage(int index,
+    #      QQuickPackage *package)
+    self.uglySide.call(
+        'ritual_ZN29QQmlDelegateModelGroupPrivate11initPackageEiP13QQuickPa'
+        'ckage',
+        index, self._addressOf(package),
+    )
+
+  @overload(QQuickPackage)
+  @overload(NoneType)
+  def destroyingPackage(self, package: Optional[QQuickPackage]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage
+    *package)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelgroupprivate.html
+
+    Parameters
+    ----------
+
+    package : Optional[QQuickPackage]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage
+    #      *package)
+    self.uglySide.call(
+        'ritual_ZN29QQmlDelegateModelGroupPrivate17destroyingPackageEP13QQu'
+        'ickPackage',
+        self._addressOf(package),
+    )
 
   @staticmethod
   def emitChanges(*__, **_) -> Never:
@@ -414,21 +456,6 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
         "*engine)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
         "identifier 'qdmEngineData'.")
-
-  @staticmethod
-  def initPackage(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModelGroupPrivate::initPackage(int index,
-    QQuickPackage *package)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: unknown type name
-    'GroupEmitterListIt'.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelGroupPrivate.initPackage' has no cute function "
-        "yet. Qt's 'void QQmlDelegateModelGroupPrivate::initPackage(int "
-        "index, QQuickPackage *package)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'GroupEmitterListIt'.")
 
   @staticmethod
   def parseGroupArgs(*__, **_) -> Never:

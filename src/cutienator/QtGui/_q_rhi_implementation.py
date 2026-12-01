@@ -74,27 +74,28 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiImplementation that has a ritual and that Python
-  can call so far, 81 names in all: 'create', 'destroy',
+  can call so far, 84 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
   'endFrame', 'endOffscreenFrame', 'finish', 'resourceUpdate', 'beginPass',
-  'endPass', 'setGraphicsPipeline', 'setViewport', 'setScissor',
-  'setBlendConstants', 'setStencilRef', 'setShadingRate', 'draw',
-  'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
-  'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
-  'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
-  'ubufAlignment', 'supportedShadingRates', 'isYUpInFramebuffer',
-  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
-  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
-  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
-  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData', 'prepareForCreate',
-  'isCompressedFormat', 'compressedFormatInfo', 'textureFormatInfo',
-  'isStencilSupportingFormat', 'registerResource', 'unregisterResource',
-  'addDeleteLater', 'sanityCheckGraphicsPipeline',
+  'endPass', 'setGraphicsPipeline', 'setShaderResources', 'setVertexInput',
+  'setViewport', 'setScissor', 'setBlendConstants', 'setStencilRef',
+  'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg',
+  'beginComputePass', 'endComputePass', 'setComputePipeline', 'dispatch',
+  'nativeHandles', 'beginExternal', 'endExternal', 'lastCompletedGpuTime',
+  'supportedSampleCounts', 'ubufAlignment', 'supportedShadingRates',
+  'isYUpInFramebuffer', 'isYUpInNDC', 'isClipDepthZeroToOne',
+  'clipSpaceCorrMatrix', 'isTextureFormatSupported', 'isFeatureSupported',
+  'resourceLimit', 'driverInfo', 'statistics',
+  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
+  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
+  'setPipelineCacheData', 'prepareForCreate', 'isCompressedFormat',
+  'compressedFormatInfo', 'textureFormatInfo', 'isStencilSupportingFormat',
+  'registerResource', 'unregisterResource', 'addDeleteLater',
+  'removeCleanupCallback', 'sanityCheckGraphicsPipeline',
   'sanityCheckShaderResourceBindings', 'sanityCheckResourceOwnership',
   'updateLayoutDesc', 'pipelineCacheRhiId', 'pipelineCreationStart',
   'pipelineCreationEnd', 'totalPipelineCreationTime',
@@ -119,25 +120,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     'QRhi::BeginFrameFlag', whose class cannot be named here.
   - Qt's 'QRhi::FrameOpResult
     QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    QRhi::BeginFrameFlags flags)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-  - Qt's 'void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, int
-    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
-    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
-    QRhiCommandBuffer::IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
+    QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
+    whose class cannot be named here.
   - Qt's 'void QRhiImplementation::addCleanupCallback(const
     QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', which
     has no cute class yet.
   - Qt's 'void QRhiImplementation::addCleanupCallback(const void *key, const
-    QRhi::CleanupCallback &callback)': names 'void', which has no cute class
-    yet.
-  - Qt's 'void QRhiImplementation::removeCleanupCallback(const void *key)':
-    names 'void', which has no cute class yet.
+    QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', which
+    has no cute class yet.
   - Qt's 'QRhiShaderResourceBinding::Data
     *QRhiImplementation::shaderResourceBindingData(QRhiShaderResourceBinding
     &binding)': takes in Python what 'const QRhiShaderResourceBinding::Data
@@ -166,8 +156,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QRhiImplementation.
   - Each name of Qt's QRhiImplementation that has no cute function yet,
     '__init__', 'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
-    'effectiveSampleCount', 'newInstance', 'removeCleanupCallback',
-    'setShaderResources', 'setVertexInput', holds a function that raises
+    'effectiveSampleCount', 'newInstance', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -1579,6 +1568,147 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QRhiImplementation19setGraphicsPipelineEP17QRhiCommandB'
         'ufferP20QRhiGraphicsPipeline',
         self._addressOf(cb), self._addressOf(ps),
+    )
+
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, int)
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, NoneType)
+  @overload(QRhiCommandBuffer, NoneType, int, int)
+  @overload(QRhiCommandBuffer, NoneType, int, NoneType)
+  @overload(NoneType, QRhiShaderResourceBindings, int, int)
+  @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  def setShaderResources(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      srb: Optional[QRhiShaderResourceBindings],
+      dynamicOffsetCount: int,
+      dynamicOffsets: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer
+    *cb, QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#setShaderResources
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dynamicOffsetCount : int
+      Passed on as it is.
+
+    dynamicOffsets : Optional[int]
+      The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+    self.uglySide.call(
+        'ritual_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBu'
+        'fferP26QRhiShaderResourceBindingsiPKSt4pairIijE',
+        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
+        dynamicOffsets,
+    )
+
+  @overload(
+      QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, int, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, NoneType, int, QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  def setVertexInput(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      startBinding: int,
+      bindingCount: int,
+      bindings: Optional[int],
+      indexBuf: Optional[QRhiBuffer],
+      indexOffset: int,
+      indexFormat: QRhiCommandBuffer.IndexFormat,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiImplementation::setVertexInput(QRhiCommandBuffer
+    *cb, int startBinding, int bindingCount, const
+    QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf, quint32
+    indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#setVertexInput
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    startBinding : int
+      Passed on as it is.
+
+    bindingCount : int
+      Passed on as it is.
+
+    bindings : Optional[int]
+      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    indexOffset : int
+      Passed on as it is.
+
+    indexFormat : QRhiCommandBuffer.IndexFormat
+      Passed on as its number.
+    """
+    #  void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, int
+    #      startBinding, int bindingCount, const
+    #      QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf,
+    #      quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)
+    self.uglySide.call(
+        'ritual_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBuffer'
+        'iiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE',
+        self._addressOf(cb), startBinding, bindingCount, bindings,
+        self._addressOf(indexBuf), indexOffset, indexFormat.value,
     )
 
   @overload(QRhiCommandBuffer, QRhiViewport)
@@ -3255,6 +3385,30 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         self._addressOf(res),
     )
 
+  @overload(object)
+  def removeCleanupCallback(self, key: object) -> None:
+    """
+    Calls Qt's 'void QRhiImplementation::removeCleanupCallback(const void
+    *key)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#removeCleanupCallback
+
+    Parameters
+    ----------
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QRhiImplementation::removeCleanupCallback(const void *key)
+    key = self._memoryOf(key, None, False)
+    self.uglySide.call(
+        'ritual_ZN18QRhiImplementation21removeCleanupCallbackEPKv', key[0],
+    )
+
   @overload(QRhiGraphicsPipeline)
   @overload(NoneType)
   def sanityCheckGraphicsPipeline(
@@ -3516,8 +3670,8 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', which
       has no cute class yet.
     - Qt's 'void QRhiImplementation::addCleanupCallback(const void *key,
-      const QRhi::CleanupCallback &callback)': names 'void', which has no
-      cute class yet.
+      const QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback',
+      which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRhiImplementation.addCleanupCallback' has no cute function yet. "
@@ -3525,8 +3679,8 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         "QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', "
         "which has no cute class yet. Qt's 'void "
         "QRhiImplementation::addCleanupCallback(const void *key, const "
-        "QRhi::CleanupCallback &callback)': names 'void', which has no cute "
-        "class yet.")
+        "QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', "
+        "which has no cute class yet.")
 
   @staticmethod
   def beginFrame(*__, **_) -> Never:
@@ -3546,15 +3700,15 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QRhi::FrameOpResult
     QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    QRhi::BeginFrameFlags flags)': takes a type Python has no way to hand
-    over yet.
+    QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
+    whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QRhiImplementation.beginOffscreenFrame' has no cute function yet. "
         "Qt's 'QRhi::FrameOpResult "
         "QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **cb, "
-        "QRhi::BeginFrameFlags flags)': takes a type Python has no way to "
-        "hand over yet.")
+        "QRhi::BeginFrameFlags flags)': names the enum "
+        "'QRhi::BeginFrameFlag', whose class cannot be named here.")
 
   @staticmethod
   def effectiveSampleCount(*__, **_) -> Never:
@@ -3588,48 +3742,3 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         "on 'QRhiMetal::QRhiMetal(QRhiMetalInitParams*, "
         "QRhiMetalNativeHandles*)', which Qt's source does not mark for use "
         "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def removeCleanupCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiImplementation::removeCleanupCallback(const void *key)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiImplementation.removeCleanupCallback' has no cute function "
-        "yet. Qt's 'void QRhiImplementation::removeCleanupCallback(const "
-        "void *key)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def setShaderResources(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiImplementation.setShaderResources' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb, "
-        "QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const "
-        "QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names "
-        "'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.")
-
-  @staticmethod
-  def setVertexInput(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, int
-    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
-    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
-    QRhiCommandBuffer::IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiImplementation.setVertexInput' has no cute function yet. Qt's "
-        "'void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, "
-        "int startBinding, int bindingCount, const "
-        "QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf, "
-        "quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)': "
-        "names 'QRhiCommandBuffer::VertexInput', which has no cute class "
-        "yet.")

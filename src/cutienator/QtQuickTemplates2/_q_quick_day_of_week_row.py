@@ -22,7 +22,8 @@ from . import QQuickControl
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QLocale, QMarginsF, QMetaObject, QRectF
+  from ..QtCore import QLocale, QMarginsF, QMetaObject, QRectF, QVariant
+  from ..QtQml import QQmlComponent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,10 +45,10 @@ class QQuickDayOfWeekRow(QQuickControl):
   -----------
 
   Every function of Qt's QQuickDayOfWeekRow that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'sourceChanged',
-  'delegateChanged', 'componentComplete', 'geometryChange', 'localeChange',
-  'paddingChange'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  can call so far, 10 names in all: 'metaObject', 'source', 'delegate',
+  'sourceChanged', 'delegateChanged', 'componentComplete', 'geometryChange',
+  'localeChange', 'paddingChange', 'd_func'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,17 +57,15 @@ class QQuickDayOfWeekRow(QQuickControl):
     own inner workings.
   - Qt's 'int QQuickDayOfWeekRow::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickDayOfWeekRowPrivate *QQuickDayOfWeekRow::d_func()': gives
-    'QQuickDayOfWeekRowPrivate', which has no cute class yet.
   - Qt's 'const QQuickDayOfWeekRowPrivate *QQuickDayOfWeekRow::d_func()
-    const': gives 'QQuickDayOfWeekRowPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickDayOfWeekRowPrivate
+    *QQuickDayOfWeekRow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  10 of the 21 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickDayOfWeekRow.
+  8 of the 21 functions Qt declares: 3 leans on 'QQuickDayOfWeekRow; 2 not a
+  gap; 2 forbidden; 1 leans on 'QQuickDayOfWeekModel.
 
   What to expect
   --------------
@@ -83,8 +82,8 @@ class QQuickDayOfWeekRow(QQuickControl):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickDayOfWeekRow that has no cute function yet,
-    '__init__', 'delegate', 'setDelegate', 'setSource', 'source', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'setDelegate', 'setSource', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +97,9 @@ class QQuickDayOfWeekRow(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDayOfWeekRow'
+  #  The signals Qt declares in QQuickDayOfWeekRow, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('sourceChanged', 'delegateChanged')
 
   #  Fallback Variables
 
@@ -131,6 +133,41 @@ class QQuickDayOfWeekRow(QQuickControl):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def source(self) -> QVariant:
+    """
+    Calls Qt's 'QVariant QQuickDayOfWeekRow::source() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdayofweekrow.html#source
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQuickDayOfWeekRow::source() const
+    address = self.uglySide.call('ritual_ZNK18QQuickDayOfWeekRow6sourceEv')
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  def delegate(self) -> Optional[QQmlComponent]:
+    """
+    Calls Qt's 'QQmlComponent *QQuickDayOfWeekRow::delegate() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdayofweekrow.html#delegate
+
+    Returns
+    -------
+
+    Optional[QQmlComponent]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlComponent *QQuickDayOfWeekRow::delegate() const
+    address = self.uglySide.call('ritual_ZNK18QQuickDayOfWeekRow8delegateEv')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,17 +187,16 @@ class QQuickDayOfWeekRow(QQuickControl):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQuickDayOfWeekRow::QQuickDayOfWeekRow(QQuickItem *parent)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickDayOfWeekRowPrivate'.
+    Qt's 'QQuickDayOfWeekRow::QQuickDayOfWeekRow(QQuickItem *parent)': leans
+    on 'QQuickDayOfWeekModel::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickDayOfWeekRow.__init__' has no cute function yet. Qt's "
-        "'QQuickDayOfWeekRow::QQuickDayOfWeekRow(QQuickItem *parent)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickDayOfWeekRowPrivate'.")
+        "'QQuickDayOfWeekRow::QQuickDayOfWeekRow(QQuickItem *parent)': "
+        "leans on 'QQuickDayOfWeekModel::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,62 +342,46 @@ class QQuickDayOfWeekRow(QQuickControl):
         ritual, self._valueOf(newPadding), self._valueOf(oldPadding),
     )
 
-  @staticmethod
-  def delegate(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'QQmlComponent *QQuickDayOfWeekRow::delegate() const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'const
-    QQuickDayOfWeekRowPrivate'.
+    Calls Qt's 'QQuickDayOfWeekRowPrivate *QQuickDayOfWeekRow::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdayofweekrow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickDayOfWeekRowPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QQuickDayOfWeekRow.delegate' has no cute function yet. Qt's "
-        "'QQmlComponent *QQuickDayOfWeekRow::delegate() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickDayOfWeekRowPrivate'.")
+    #  QQuickDayOfWeekRowPrivate *QQuickDayOfWeekRow::d_func()
+    return self.uglySide.call('ritual_ZN18QQuickDayOfWeekRow6d_funcEv')
 
   @staticmethod
   def setDelegate(*__, **_) -> Never:
     """
     Qt's 'void QQuickDayOfWeekRow::setDelegate(QQmlComponent *delegate)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickDayOfWeekRowPrivate'.
+    leans on 'QQuickDayOfWeekRow::delegateChanged()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickDayOfWeekRow.setDelegate' has no cute function yet. Qt's "
         "'void QQuickDayOfWeekRow::setDelegate(QQmlComponent *delegate)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuickDayOfWeekRowPrivate'.")
+        "leans on 'QQuickDayOfWeekRow::delegateChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setSource(*__, **_) -> Never:
     """
-    Qt's 'void QQuickDayOfWeekRow::setSource(const QVariant &source)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickDayOfWeekRowPrivate'.
+    Qt's 'void QQuickDayOfWeekRow::setSource(const QVariant &source)': leans
+    on 'QQuickDayOfWeekRow::sourceChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickDayOfWeekRow.setSource' has no cute function yet. Qt's "
-        "'void QQuickDayOfWeekRow::setSource(const QVariant &source)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickDayOfWeekRowPrivate'.")
-
-  @staticmethod
-  def source(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQuickDayOfWeekRow::source() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const
-    QQuickDayOfWeekRowPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickDayOfWeekRow.source' has no cute function yet. Qt's "
-        "'QVariant QQuickDayOfWeekRow::source() const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickDayOfWeekRowPrivate'.")
+        "'void QQuickDayOfWeekRow::setSource(const QVariant &source)': "
+        "leans on 'QQuickDayOfWeekRow::sourceChanged()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

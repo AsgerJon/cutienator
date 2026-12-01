@@ -1,0 +1,60 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtScxml/6.12.0/QtScxml/private/qscxmlcompiler_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QScxmlCompilerPrivate11ParserState12collectCharsEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserStateC1ENS0_4KindE": [
+      "address", "int"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserStateD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK21QScxmlCompilerPrivate11ParserState10validChildENS0_4KindE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserState10validChildENS0_4KindES1_": [
+      "bool", "int", "int"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserState19isExecutableContentENS0_4KindE": [
+      "bool", "int"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserState21nameToParserStateKindE11QStringView": [
+      "int", "text"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserState18requiredAttributesENS0_4KindE": [
+      "address", "int"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate11ParserState18optionalAttributesENS0_4KindE": [
+      "address", "int"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate11ParserState4kind": [
+      "int", "address"
+    ],
+    "ritual_set_21QScxmlCompilerPrivate11ParserState4kind": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate11ParserState5chars": [
+      "text", "address"
+    ],
+    "ritual_set_21QScxmlCompilerPrivate11ParserState5chars": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate11ParserState11instruction": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlCompilerPrivate11ParserState11instruction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate11ParserState20instructionContainer": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlCompilerPrivate11ParserState20instructionContainer": [
+      "nothing", "address", "address"
+    ]
+  }
+}

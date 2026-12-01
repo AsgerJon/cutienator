@@ -151,6 +151,13 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DSurfaceWidgetItem'
+  #  The signals Qt declares in Q3DSurfaceWidgetItem, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisZChanged',
+      'selectedSeriesChanged', 'flipHorizontalGridChanged',
+      'sliceImageChanged',
+  )
 
   #  A C++ Q3DSurfaceWidgetItem Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

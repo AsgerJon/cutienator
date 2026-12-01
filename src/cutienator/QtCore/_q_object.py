@@ -7,6 +7,7 @@ QObject binding of the Qt C++
 #  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -14,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QMap, QMetaObject
+from . import Qt, QHash, QList, QMap, QMetaObject, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -47,7 +48,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QObject that has a ritual and that Python can call
-  so far, 45 names in all: 'metaObject', 'tr', 'd_func', 'event',
+  so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'event',
   'eventFilter', 'objectName', 'setObjectName', 'isWidgetType',
   'isWindowType', 'isQuickItemType', 'isQmlExposed', 'signalsBlocked',
   'blockSignals', 'thread', 'moveToThread', 'startTimer', 'killTimer',
@@ -57,8 +58,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
   'objectNameChanged', 'parent', 'inherits', 'deleteLater', 'sender',
   'senderSignalIndex', 'receivers', 'isSignalConnected', 'timerEvent',
   'childEvent', 'customEvent', 'connectNotify', 'disconnectNotify',
-  'doSetObjectName', 'doSetProperty'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'doSetObjectName', 'doSetProperty', 'connectImpl', 'disconnectImpl'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,11 +72,12 @@ class QObject(CuteMixin, metaclass=MetaCute):
     what 'QObjectPrivate *QObject::d_func()' takes.
   - Qt's 'QObject::~QObject()': the destructor: Python never removes a C++
     QObject.
-  - Qt's 'QBindable<QString> QObject::bindableObjectName()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<QString> QObject::bindableObjectName()': gives a binding
+    of Qt's properties, 'QBindable<QString>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'int QObject::startTimer(std::chrono::nanoseconds time,
-    Qt::TimerType timerType)': takes a type Python has no way to hand over
-    yet.
+    Qt::TimerType timerType)': takes in Python what 'int
+    QObject::startTimer(int interval, Qt::TimerType timerType)' takes.
   - Qt's 'bool QObject::disconnect(QMetaObject::Connection &a0)': takes in
     Python what 'bool QObject::disconnect(const QMetaObject::Connection &a0)'
     takes.
@@ -85,14 +87,6 @@ class QObject(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'const QBindingStorage *QObject::bindingStorage() const': takes in
     Python what 'QBindingStorage *QObject::bindingStorage()' takes.
-  - Qt's 'QMetaObject::Connection QObject::connectImpl(const QObject *sender,
-    void **signal, const QObject *receiver, void **slotPtr,
-    QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const int
-    *types, const QMetaObject *senderMetaObject)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QObject::disconnectImpl(const QObject *sender, void **signal,
-    const QObject *receiver, void **slot, const QMetaObject
-    *senderMetaObject)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -114,9 +108,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QObject that has no cute function yet,
-    'bindableObjectName', 'connectImpl', 'disconnectImpl', 'findChild',
-    'findChildren', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'bindableObjectName', 'findChild', 'findChildren', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,6 +578,220 @@ class QObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(connection),
     )
 
+  @staticmethod
+  @overload(
+      THIS, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, QMetaObject,
+  )
+  @overload(
+      THIS, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, NoneType,
+  )
+  @overload(
+      THIS, object, THIS, object, NoneType, Qt.ConnectionType, object,
+      QMetaObject,
+  )
+  @overload(
+      THIS, object, THIS, object, NoneType, Qt.ConnectionType, object,
+      NoneType,
+  )
+  @overload(
+      THIS, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, QMetaObject,
+  )
+  @overload(
+      THIS, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, NoneType,
+  )
+  @overload(
+      THIS, object, NoneType, object, NoneType, Qt.ConnectionType, object,
+      QMetaObject,
+  )
+  @overload(
+      THIS, object, NoneType, object, NoneType, Qt.ConnectionType, object,
+      NoneType,
+  )
+  @overload(
+      NoneType, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, QMetaObject,
+  )
+  @overload(
+      NoneType, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, NoneType,
+  )
+  @overload(
+      NoneType, object, THIS, object, NoneType, Qt.ConnectionType, object,
+      QMetaObject,
+  )
+  @overload(
+      NoneType, object, THIS, object, NoneType, Qt.ConnectionType, object,
+      NoneType,
+  )
+  @overload(
+      NoneType, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, QMetaObject,
+  )
+  @overload(
+      NoneType, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType, object, NoneType,
+  )
+  @overload(
+      NoneType, object, NoneType, object, NoneType, Qt.ConnectionType,
+      object, QMetaObject,
+  )
+  @overload(
+      NoneType, object, NoneType, object, NoneType, Qt.ConnectionType,
+      object, NoneType,
+  )
+  def connectImpl(
+      sender: Optional[QObject],
+      signal: object,
+      receiver: Optional[QObject],
+      slotPtr: object,
+      slot: Optional[QtPrivate.QSlotObjectBase],
+      type: Qt.ConnectionType,
+      types: object,
+      senderMetaObject: Optional[QMetaObject],
+  ) -> QMetaObject.Connection:
+    """
+    Calls Qt's 'QMetaObject::Connection QObject::connectImpl(const QObject
+    *sender, void **signal, const QObject *receiver, void **slotPtr,
+    QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const int
+    *types, const QMetaObject *senderMetaObject)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#connectImpl
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Qt.ConnectionType
+      Passed on as its number.
+
+    types : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    senderMetaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QMetaObject::Connection QObject::connectImpl(const QObject *sender,
+    #      void **signal, const QObject *receiver, void **slotPtr,
+    #      QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const
+    #      int *types, const QMetaObject *senderMetaObject)
+    signal = CuteMixin._memoryOf(signal, ctypes.c_void_p, True)
+    slotPtr = CuteMixin._memoryOf(slotPtr, ctypes.c_void_p, True)
+    types = CuteMixin._memoryOf(types, ctypes.c_int, False)
+    address = Rituals.call(
+        'ritual_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObj'
+        'ectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject',
+        CuteMixin._addressOf(sender, 'QObject'), signal[0],
+        CuteMixin._addressOf(receiver, 'QObject'), slotPtr[0],
+        CuteMixin._addressOf(slot, 'QtPrivate::QSlotObjectBase'), type.value,
+        types[0], CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
+    )
+    return QMetaObject.Connection._cuteOwning(address)
+
+  @staticmethod
+  @overload(THIS, object, THIS, object, QMetaObject)
+  @overload(THIS, object, THIS, object, NoneType)
+  @overload(THIS, object, NoneType, object, QMetaObject)
+  @overload(THIS, object, NoneType, object, NoneType)
+  @overload(NoneType, object, THIS, object, QMetaObject)
+  @overload(NoneType, object, THIS, object, NoneType)
+  @overload(NoneType, object, NoneType, object, QMetaObject)
+  @overload(NoneType, object, NoneType, object, NoneType)
+  def disconnectImpl(
+      sender: Optional[QObject],
+      signal: object,
+      receiver: Optional[QObject],
+      slot: object,
+      senderMetaObject: Optional[QMetaObject],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QObject::disconnectImpl(const QObject *sender, void
+    **signal, const QObject *receiver, void **slot, const QMetaObject
+    *senderMetaObject)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#disconnectImpl
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    senderMetaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QObject::disconnectImpl(const QObject *sender, void **signal,
+    #      const QObject *receiver, void **slot, const QMetaObject
+    #      *senderMetaObject)
+    signal = CuteMixin._memoryOf(signal, ctypes.c_void_p, True)
+    slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN7QObject14disconnectImplEPKS_PPvS1_S3_PK11QMetaObject',
+        CuteMixin._addressOf(sender, 'QObject'), signal[0],
+        CuteMixin._addressOf(receiver, 'QObject'), slot[0],
+        CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,6 +799,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QObject'
+  #  The signals Qt declares in QObject, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('destroyed', 'objectNameChanged')
 
   #  Qt can watch a QObject and tell when it has removed it. Every class
   #  built on this one is a QObject too, and inherits this.
@@ -1567,44 +1777,16 @@ class QObject(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def bindableObjectName(*__, **_) -> Never:
     """
-    Qt's 'QBindable<QString> QObject::bindableObjectName()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<QString> QObject::bindableObjectName()': gives a binding
+    of Qt's properties, 'QBindable<QString>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QObject.bindableObjectName' has no cute function yet. Qt's "
-        "'QBindable<QString> QObject::bindableObjectName()': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def connectImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObject::Connection QObject::connectImpl(const QObject *sender,
-    void **signal, const QObject *receiver, void **slotPtr,
-    QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const int
-    *types, const QMetaObject *senderMetaObject)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QObject.connectImpl' has no cute function yet. Qt's "
-        "'QMetaObject::Connection QObject::connectImpl(const QObject "
-        "*sender, void **signal, const QObject *receiver, void **slotPtr, "
-        "QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const "
-        "int *types, const QMetaObject *senderMetaObject)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def disconnectImpl(*__, **_) -> Never:
-    """
-    Qt's 'bool QObject::disconnectImpl(const QObject *sender, void **signal,
-    const QObject *receiver, void **slot, const QMetaObject
-    *senderMetaObject)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QObject.disconnectImpl' has no cute function yet. Qt's 'bool "
-        "QObject::disconnectImpl(const QObject *sender, void **signal, "
-        "const QObject *receiver, void **slot, const QMetaObject "
-        "*senderMetaObject)': takes a type Python has no way to hand over "
-        "yet.")
+        "'QBindable<QString> QObject::bindableObjectName()': gives a "
+        "binding of Qt's properties, 'QBindable<QString>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def findChild(*__, **_) -> Never:

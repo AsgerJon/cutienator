@@ -73,7 +73,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   -----------
 
   Every function of Qt's QQuickItemViewPrivate that has a ritual and that
-  Python can call so far, 88 names in all: 'q_func', 'get', 'isValid',
+  Python can call so far, 90 names in all: 'q_func', 'get', 'isValid',
   'position', 'size', 'startPosition', 'endPosition', 'contentStartOffset',
   'findLastVisibleIndex', 'visibleItem', 'firstItemInView',
   'findLastIndexInView', 'mapFromModel', 'init', 'clear', 'updateViewport',
@@ -86,10 +86,11 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'applyDelegateModelAccessChange', 'applyRemovalChange', 'removeItem',
   'updateSizeChangesBeforeVisiblePos', 'repositionFirstItem',
   'createTransitioner', 'prepareVisibleItemTransitions',
-  'prepareNonVisibleItemTransition', 'viewItemTransitionFinished',
-  'findMoveKeyIndex', 'checkVisible', 'showVisibleItems', 'markExtentsDirty',
-  'hasPendingChanges', 'forceLayoutPolish', 'releaseVisibleItems',
-  'getAttachedObject', 'storeFirstVisibleItemPosition', 'layoutOrientation',
+  'prepareRemoveTransitions', 'prepareNonVisibleItemTransition',
+  'viewItemTransitionFinished', 'findMoveKeyIndex', 'checkVisible',
+  'showVisibleItems', 'markExtentsDirty', 'hasPendingChanges',
+  'forceLayoutPolish', 'releaseVisibleItems', 'getAttachedObject',
+  'storeFirstVisibleItemPosition', 'layoutOrientation',
   'isContentFlowReversed', 'positionAt', 'endPositionAt', 'originPosition',
   'lastPosition', 'headerSize', 'footerSize', 'showHeaderForIndex',
   'showFooterForIndex', 'updateHeader', 'updateFooter', 'hasStickyHeader',
@@ -98,7 +99,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'fixupPosition', 'addVisibleItems', 'removeNonVisibleItems',
   'visibleItemsChanged', 'newViewItem', 'repositionItemAt',
   'repositionPackageItemAt', 'resetFirstItemPosition', 'adjustFirstItem',
-  'layoutVisibleItems', 'changedVisibleIndex',
+  'layoutVisibleItems', 'changedVisibleIndex', 'applyInsertionChange',
   'needsRefillForAddedOrRemovedIndex', 'translateAndTransitionItemsAfter',
   'initializeViewItem', 'initializeCurrentItem', 'updateSectionCriteria',
   'updateSections', 'itemGeometryChanged'. None can be made from Python: one
@@ -127,14 +128,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     in Python what 'QQuickItemView *QQuickItemViewPrivate::q_func()' takes.
   - Qt's 'QQuickItemViewPrivate::~QQuickItemViewPrivate()': the destructor:
     Python never removes a C++ QQuickItemViewPrivate.
-  - Qt's 'void QQuickItemViewPrivate::prepareRemoveTransitions(
-    QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *> *removedItems)': names
-    'QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *>', which has no cute
-    class yet.
-  - Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
-    QQmlChangeSet::Change &insert, ChangeResult *changeResult,
-    QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)': names
-    'QList<FxViewItem *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -156,12 +149,11 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     is as in C++.
   - Python never removes the C++ QQuickItemViewPrivate.
   - Each name of Qt's QQuickItemViewPrivate that has no cute function yet,
-    '__init__', 'applyDelegateChange', 'applyInsertionChange',
-    'applyModelChanges', 'applyPendingChanges', 'connectModel',
-    'disconnectModel', 'emitCountChanged', 'layout', 'positionViewAtIndex',
-    'prepareRemoveTransitions', 'refill', 'refillOrLayout', 'regenerate',
-    'updateCurrent', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'applyDelegateChange', 'applyModelChanges',
+    'applyPendingChanges', 'connectModel', 'disconnectModel',
+    'emitCountChanged', 'layout', 'positionViewAtIndex', 'refill',
+    'refillOrLayout', 'regenerate', 'updateCurrent', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickItemViewPrivate, each a class in here
@@ -3738,6 +3730,34 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         'ritual_ZN21QQuickItemViewPrivate29prepareVisibleItemTransitionsEv',
     )
 
+  @overload(object)
+  def prepareRemoveTransitions(self, removedItems: object) -> None:
+    """
+    Calls Qt's 'void QQuickItemViewPrivate::prepareRemoveTransitions(
+    QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *> *removedItems)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewprivate.html
+
+    Parameters
+    ----------
+
+    removedItems : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickItemViewPrivate::prepareRemoveTransitions(
+    #      QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *> *removedItems)
+    removedItems = self._memoryOf(removedItems, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN21QQuickItemViewPrivate24prepareRemoveTransitionsEP10QMul'
+        'tiHashIN13QQmlChangeSet7MoveKeyEP10FxViewItemE',
+        removedItems[0],
+    )
+
   @overload(FxViewItem, QRectF)
   @overload(NoneType, QRectF)
   def prepareNonVisibleItemTransition(
@@ -4261,6 +4281,60 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         'ritual_ZN21QQuickItemViewPrivate19changedVisibleIndexEi', newIndex,
     )
 
+  @overload(QQmlChangeSet.Change, ChangeResult, object, int)
+  @overload(QQmlChangeSet.Change, ChangeResult, object, NoneType)
+  @overload(QQmlChangeSet.Change, NoneType, object, int)
+  @overload(QQmlChangeSet.Change, NoneType, object, NoneType)
+  def applyInsertionChange(
+      self,
+      insert: QQmlChangeSet.Change,
+      changeResult: Optional[ChangeResult],
+      newItems: object,
+      movingIntoView: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
+    QQmlChangeSet::Change &insert, ChangeResult *changeResult,
+    QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewprivate.html#applyInsertionChange
+
+    Parameters
+    ----------
+
+    insert : QQmlChangeSet.Change
+      Passed on as a value: Qt reads the C++ QQmlChangeSet::Change, which
+      stays Python's own.
+
+    changeResult : Optional[ChangeResult]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    newItems : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    movingIntoView : Optional[int]
+      The address of a 'QList<QQuickItemViewPrivate::MovedItem>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  bool QQuickItemViewPrivate::applyInsertionChange(const
+    #      QQmlChangeSet::Change &insert, ChangeResult *changeResult,
+    #      QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)
+    newItems = self._memoryOf(newItems, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN21QQuickItemViewPrivate20applyInsertionChangeERKN13QQmlCh'
+        'angeSet6ChangeEPNS_12ChangeResultEP5QListIP10FxViewItemEPS6_INS_9M'
+        'ovedItemEE',
+        self._valueOf(insert), self._addressOf(changeResult), newItems[0],
+        movingIntoView,
+    )
+
   @overload(int, ChangeResult, ChangeResult)
   def translateAndTransitionItemsAfter(
       self,
@@ -4427,21 +4501,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         "that could be taken.")
 
   @staticmethod
-  def applyInsertionChange(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
-    QQmlChangeSet::Change &insert, ChangeResult *changeResult,
-    QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)': names
-    'QList<FxViewItem *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewPrivate.applyInsertionChange' has no cute function "
-        "yet. Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const "
-        "QQmlChangeSet::Change &insert, ChangeResult *changeResult, "
-        "QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)': "
-        "names 'QList<FxViewItem *>', which has no cute class yet.")
-
-  @staticmethod
   def applyModelChanges(*__, **_) -> Never:
     """
     Qt's 'bool QQuickItemViewPrivate::applyModelChanges(ChangeResult
@@ -4547,22 +4606,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         "'QQuickItemViewPrivate::emitCountChanged()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def prepareRemoveTransitions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItemViewPrivate::prepareRemoveTransitions(
-    QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *> *removedItems)': names
-    'QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewPrivate.prepareRemoveTransitions' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickItemViewPrivate::prepareRemoveTransitions(QMultiHash<QQmlChan"
-        "geSet::MoveKey, FxViewItem *> *removedItems)': names "
-        "'QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def refill(*__, **_) -> Never:

@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QTextStreamManipulator
 else:
@@ -24,6 +24,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextStreamManipulator = WAIT['QTextStreamManipulator']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QNoDebug(CuteMixin, metaclass=MetaCute):
@@ -39,17 +43,13 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNoDebug that has a ritual and that Python can call
-  so far, 7 names in all: '__lshift__', 'space', 'nospace', 'maybeSpace',
-  'quote', 'noquote', 'verbosity'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  so far, 8 names in all: '__lshift__', 'space', 'nospace', 'maybeSpace',
+  'quote', 'noquote', 'maybeQuote', 'verbosity'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QNoDebug &QNoDebug::operator<<(QTextStreamFunction a0)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)': takes a single
-    letter as C has it.
   - Qt's 'QNoDebug::~QNoDebug()': the destructor: Python removes its C++
     QNoDebug by it, and has no other use for it.
 
@@ -69,9 +69,6 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNoDebug back gives a copy the ritual made for
     Python, in a new cute QNoDebug.
-  - Each name of Qt's QNoDebug that has no cute function yet, 'maybeQuote',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +146,35 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     #  QNoDebug &QNoDebug::operator<<(QTextStreamManipulator a0)
     address = self.uglySide.call(
         'ritual_ZN8QNoDebuglsE22QTextStreamManipulator', self._valueOf(a0),
+    )
+    return QNoDebug._cuteAt(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def __lshift__(self, a0: Optional[int]) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::operator<<(QTextStreamFunction a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'QTextStream &(*)(QTextStream &)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::operator<<(QTextStreamFunction a0)
+    address = self.uglySide.call(
+        'ritual_ZN8QNoDebuglsEPFR11QTextStreamS1_E', a0,
     )
     return QNoDebug._cuteAt(address)
 
@@ -303,6 +329,33 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN8QNoDebug7noquoteEv')
     return QNoDebug._cuteAt(address)
 
+  @overload(str)
+  def maybeQuote(self, a0: str) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#maybeQuote
+
+    Parameters
+    ----------
+
+    a0 : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::maybeQuote(const char a0)
+    address = self.uglySide.call(
+        'ritual_ZN8QNoDebug10maybeQuoteEc', a0.encode('latin-1'),
+    )
+    return QNoDebug._cuteAt(address)
+
   @overload(int)
   def verbosity(self, a0: int) -> Optional[QNoDebug]:
     """
@@ -326,14 +379,3 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     #  QNoDebug &QNoDebug::verbosity(int a0)
     address = self.uglySide.call('ritual_ZN8QNoDebug9verbosityEi', a0)
     return QNoDebug._cuteAt(address)
-
-  @staticmethod
-  def maybeQuote(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)': takes a single
-    letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.maybeQuote' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::maybeQuote(const char a0)': takes a single letter as C "
-        "has it.")

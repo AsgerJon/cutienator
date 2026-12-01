@@ -17,15 +17,17 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize
-  from . import QWaylandSurfaceRole, QWaylandXdgSurface
+  from . import QWaylandResource, QWaylandSurfaceRole, QWaylandXdgSurface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRect = WAIT['QRect']
+  QWaylandResource = WAIT['QWaylandResource']
+  QWaylandXdgSurface = WAIT['QWaylandXdgSurface']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,12 +46,12 @@ class QWaylandXdgPopup(QObject):
   -----------
 
   Every function of Qt's QWaylandXdgPopup that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'xdgSurface',
-  'parentXdgSurface', 'configuredGeometry', 'anchorRect', 'anchorEdges',
-  'gravityEdges', 'slideConstraints', 'flipConstraints', 'resizeConstraints',
-  'offset', 'positionerSize', 'unconstrainedPosition', 'sendConfigure',
-  'sendPopupDone', 'role', 'configuredGeometryChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  'xdgSurface', 'parentXdgSurface', 'configuredGeometry', 'anchorRect',
+  'anchorEdges', 'gravityEdges', 'slideConstraints', 'flipConstraints',
+  'resizeConstraints', 'offset', 'positionerSize', 'unconstrainedPosition',
+  'sendConfigure', 'sendPopupDone', 'role', 'configuredGeometryChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +60,9 @@ class QWaylandXdgPopup(QObject):
     own inner workings.
   - Qt's 'int QWaylandXdgPopup::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgPopupPrivate *QWaylandXdgPopup::d_func()': gives
-    'QWaylandXdgPopupPrivate', which has no cute class yet.
   - Qt's 'const QWaylandXdgPopupPrivate *QWaylandXdgPopup::d_func() const':
-    gives 'QWaylandXdgPopupPrivate', which has no cute class yet.
-  - Qt's 'QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface *xdgSurface,
-    QWaylandXdgSurface *parentXdgSurface, QWaylandXdgPositioner *positioner,
-    QWaylandResource &resource)': names 'QWaylandXdgPositioner', which has no
-    cute class yet.
+    takes in Python what 'QWaylandXdgPopupPrivate
+    *QWaylandXdgPopup::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -86,9 +83,6 @@ class QWaylandXdgPopup(QObject):
   - Qt tells when it has removed the C++ QWaylandXdgPopup. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandXdgPopup that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +158,9 @@ class QWaylandXdgPopup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandXdgPopup'
+  #  The signals Qt declares in QWaylandXdgPopup, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('configuredGeometryChanged',)
 
   #  Fallback Variables
 
@@ -440,20 +437,61 @@ class QWaylandXdgPopup(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QWaylandXdgSurface, QWaylandXdgSurface, int, QWaylandResource)
+  @overload(
+      QWaylandXdgSurface, QWaylandXdgSurface, NoneType, QWaylandResource,
+  )
+  @overload(QWaylandXdgSurface, NoneType, int, QWaylandResource)
+  @overload(QWaylandXdgSurface, NoneType, NoneType, QWaylandResource)
+  @overload(NoneType, QWaylandXdgSurface, int, QWaylandResource)
+  @overload(NoneType, QWaylandXdgSurface, NoneType, QWaylandResource)
+  @overload(NoneType, NoneType, int, QWaylandResource)
+  @overload(NoneType, NoneType, NoneType, QWaylandResource)
+  def __init__(
+      self,
+      xdgSurface: Optional[QWaylandXdgSurface],
+      parentXdgSurface: Optional[QWaylandXdgSurface],
+      positioner: Optional[int],
+      resource: QWaylandResource,
+  ) -> None:
     """
-    Qt's 'QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface *xdgSurface,
+    Notes what was given, for Qt's
+    'QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface *xdgSurface,
     QWaylandXdgSurface *parentXdgSurface, QWaylandXdgPositioner *positioner,
-    QWaylandResource &resource)': names 'QWaylandXdgPositioner', which has no
-    cute class yet.
+    QWaylandResource &resource)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgpopup.html#QWaylandXdgPopup
+
+    Parameters
+    ----------
+
+    xdgSurface : Optional[QWaylandXdgSurface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentXdgSurface : Optional[QWaylandXdgSurface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    positioner : Optional[int]
+      The address of a 'QWaylandXdgPositioner', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    resource : QWaylandResource
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWaylandXdgPopup.__init__' has no cute function yet. Qt's "
-        "'QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface "
-        "*xdgSurface, QWaylandXdgSurface *parentXdgSurface, "
-        "QWaylandXdgPositioner *positioner, QWaylandResource &resource)': "
-        "names 'QWaylandXdgPositioner', which has no cute class yet.")
+    #  QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface *xdgSurface,
+    #      QWaylandXdgSurface *parentXdgSurface, QWaylandXdgPositioner
+    #      *positioner, QWaylandResource &resource)
+    self._noteCreation(QWaylandXdgPopup, lambda: Rituals.call(
+        'ritual_ZN16QWaylandXdgPopupC1EP18QWaylandXdgSurfaceS1_P21QWaylandX'
+        'dgPositionerR16QWaylandResource',
+        self._addressOf(xdgSurface), self._addressOf(parentXdgSurface),
+        positioner, self._addressOf(resource),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,6 +512,22 @@ class QWaylandXdgPopup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgPopupPrivate *QWaylandXdgPopup::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgpopup.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgPopupPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandXdgPopupPrivate *QWaylandXdgPopup::d_func()
+    return self.uglySide.call('ritual_ZN16QWaylandXdgPopup6d_funcEv')
 
   @overload(QRect)
   def sendConfigure(self, geometry: QRect) -> int:

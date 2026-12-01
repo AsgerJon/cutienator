@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsscope_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1Ev": ["address"],
+    "ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERK7QStringj": [
+      "address", "text", "unsigned int"
+    ],
+    "ritual_get_11QQmlJSScope29QmlIRCompatibilityBindingData12propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlJSScope29QmlIRCompatibilityBindingData12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope29QmlIRCompatibilityBindingData20sourceLocationOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QQmlJSScope29QmlIRCompatibilityBindingData20sourceLocationOffset": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

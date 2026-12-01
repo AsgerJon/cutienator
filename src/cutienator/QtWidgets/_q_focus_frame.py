@@ -47,9 +47,9 @@ class QFocusFrame(QWidget):
   -----------
 
   Every function of Qt's QFocusFrame that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'setWidget', 'widget',
-  'event', 'eventFilter', 'paintEvent', 'initStyleOption'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 9 names in all: 'metaObject', 'tr', 'setWidget', 'widget',
+  'event', 'eventFilter', 'paintEvent', 'initStyleOption', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,8 @@ class QFocusFrame(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QFocusFrame::~QFocusFrame()': the destructor: Python never removes
     a C++ QFocusFrame.
-  - Qt's 'QFocusFramePrivate *QFocusFrame::d_func()': gives
-    'QFocusFramePrivate', which has no cute class yet.
-  - Qt's 'const QFocusFramePrivate *QFocusFrame::d_func() const': gives
-    'QFocusFramePrivate', which has no cute class yet.
+  - Qt's 'const QFocusFramePrivate *QFocusFrame::d_func() const': takes in
+    Python what 'QFocusFramePrivate *QFocusFrame::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -384,3 +382,19 @@ class QFocusFrame(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QFocusFrame15initStyleOptionEP12QStyleOption'
     self.uglySide.call(ritual, self._addressOf(option))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QFocusFramePrivate *QFocusFrame::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfocusframe.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QFocusFramePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QFocusFramePrivate *QFocusFrame::d_func()
+    return self.uglySide.call('ritual_ZN11QFocusFrame6d_funcEv')

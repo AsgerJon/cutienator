@@ -1,0 +1,27 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtMultimedia/qwavedecoder.h, Qt 6.12.0. Changes made here are lost.
+#include <QtMultimedia/qtmultimediaglobal.h>
+#if QT_DEPRECATED_SINCE(6, 11)
+#include <QtMultimedia/qwavedecoder.h>
+
+//  QWaveDecoder::chunk::chunk()
+extern "C" Q_DECL_EXPORT
+QWaveDecoder::chunk *ritual_ZN12QWaveDecoder5chunkC1Ev() {
+  return new QWaveDecoder::chunk();
+}
+
+//  reads the data member quint32 QWaveDecoder::chunk::size
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QWaveDecoder5chunk4size(QWaveDecoder::chunk *self) {
+  return self->size;
+}
+
+//  writes the data member quint32 QWaveDecoder::chunk::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder5chunk4size(
+    QWaveDecoder::chunk *self,
+    quint32 value) {
+  self->size = value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 11)

@@ -157,6 +157,9 @@ class DeclarativeBoxSet(QBoxSet):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeBoxSet'
+  #  The signals Qt declares in DeclarativeBoxSet, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('changedValues', 'changedValue', 'brushFilenameChanged')
 
   #  Fallback Variables
 

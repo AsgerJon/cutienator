@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -220,3 +221,16 @@ class QSSGSkyIblFaceTargets(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGSkyIblFaceTargets>': the list of QSSGSkyIblFaceTargets,
+#  which 'QList[QSSGSkyIblFaceTargets]' gives. It is made here, so that there
+#  is one as soon as there can be a QSSGSkyIblFaceTargets.
+QList.createKind(
+    QSSGSkyIblFaceTargets, 'value',
+    make='ritual_list_make_QSSGSkyIblFaceTargets',
+    add='ritual_list_add_QSSGSkyIblFaceTargets',
+    size='ritual_list_size_QSSGSkyIblFaceTargets',
+    at='ritual_list_at_QSSGSkyIblFaceTargets',
+    drop='ritual_list_drop_QSSGSkyIblFaceTargets',
+)

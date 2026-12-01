@@ -21,7 +21,7 @@ from ..QtCore import Qt
 from . import QtVideo, QVideoFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF, QSize
   from ..QtGui import QImage, QPainter
@@ -53,14 +53,15 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoFrame that has a ritual and that Python can
-  call so far, 36 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  call so far, 37 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'pixelFormat', 'surfaceFormat', 'handleType', 'size', 'width', 'height',
   'isMapped', 'isReadable', 'isWritable', 'mapMode', 'map', 'unmap',
-  'bytesPerLine', 'mappedBytes', 'planeCount', 'startTime', 'setStartTime',
-  'endTime', 'setEndTime', 'setRotationAngle', 'rotationAngle',
-  'setRotation', 'rotation', 'setMirrored', 'mirrored', 'setStreamFrameRate',
-  'streamFrameRate', 'toImage', 'subtitleText', 'setSubtitleText', 'paint',
-  'videoBuffer'. It can be made from Python, in 5 ways; see '__init__'.
+  'bytesPerLine', 'bits', 'mappedBytes', 'planeCount', 'startTime',
+  'setStartTime', 'endTime', 'setEndTime', 'setRotationAngle',
+  'rotationAngle', 'setRotation', 'rotation', 'setMirrored', 'mirrored',
+  'setStreamFrameRate', 'streamFrameRate', 'toImage', 'subtitleText',
+  'setSubtitleText', 'paint', 'videoBuffer'. It can be made from Python, in 5
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +74,6 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVideoFrame &QVideoFrame::operator=(const QVideoFrame &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const uchar *QVideoFrame::bits(int plane) const': gives 'unsigned
-    char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -95,9 +94,6 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVideoFrame back gives a copy the ritual made for
     Python, in a new cute QVideoFrame.
-  - Each name of Qt's QVideoFrame that has no cute function yet, 'bits',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QVideoFrame, each a class in here as in C++,
@@ -601,6 +597,29 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK11QVideoFrame12bytesPerLineEi', plane,
     )
+
+  @overload(int)
+  def bits(self, plane: int) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QVideoFrame::bits(int plane) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#bits
+
+    Parameters
+    ----------
+
+    plane : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QVideoFrame::bits(int plane) const
+    return self.uglySide.call('ritual_ZNK11QVideoFrame4bitsEi', plane)
 
   @overload(int)
   def mappedBytes(self, plane: int) -> int:
@@ -1169,17 +1188,3 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         self._addressOf(painter), self._valueOf(rect),
         self._valueOf(options),
     )
-
-  @staticmethod
-  def bits(*__, **_) -> Never:
-    """
-    - Qt's 'const uchar *QVideoFrame::bits(int plane) const': gives 'unsigned
-      char', which has no cute class yet.
-    - Qt's 'uchar *QVideoFrame::bits(int plane)': takes or gives a type that
-      cannot be passed yet: uchar *.
-    """
-    raise NotImplementedError(
-        "'QVideoFrame.bits' has no cute function yet. Qt's 'const uchar "
-        "*QVideoFrame::bits(int plane) const': gives 'unsigned char', which "
-        "has no cute class yet. Qt's 'uchar *QVideoFrame::bits(int plane)': "
-        "takes or gives a type that cannot be passed yet: uchar *.")

@@ -187,6 +187,9 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'LegendMarkerItem'
+  #  The signals Qt declares in LegendMarkerItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('markerRectChanged',)
 
   #  Qt's LegendMarkerItem is built on more than one class. The part of a C++
   #  LegendMarkerItem that belongs to a class after the first begins

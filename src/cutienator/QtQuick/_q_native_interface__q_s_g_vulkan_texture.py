@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -40,8 +44,8 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
     type Python has no way to take yet.
   - Qt's 'QSGTexture *QNativeInterface::QSGVulkanTexture::fromNative(VkImage
     image, VkImageLayout layout, QQuickWindow *window, const QSize &size,
-    QQuickWindow::CreateTextureOptions options)': names 'struct VkImage_T',
-    which has no cute class yet.
+    QQuickWindow::CreateTextureOptions options)': takes a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -66,6 +70,169 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
     'nativeImageLayout', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
+
+  #  The classes Qt writes inside QNativeInterface::QSGVulkanTexture, each a
+  #  class in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QNativeInterface::QSGVulkanTexture::TypeInfo: a
+    plain Python object standing in front of one C++
+    QNativeInterface::QSGVulkanTexture::TypeInfo.
+
+    C++ hands a QNativeInterface::QSGVulkanTexture::TypeInfo around as a
+    copy, so every C++ QNativeInterface::QSGVulkanTexture::TypeInfo behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::QSGVulkanTexture::TypeInfo yet. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QNativeInterface::QSGVulkanTexture::TypeInfo::~TypeInfo()': the
+      destructor: Python removes its C++
+      QNativeInterface::QSGVulkanTexture::TypeInfo by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::QSGVulkanTexture::TypeInfo is created at the
+      first use, not by 'QNativeInterface::QSGVulkanTexture::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::QSGVulkanTexture::TypeInfo back
+      gives a copy the ritual made for Python, in a new cute
+      QNativeInterface::QSGVulkanTexture::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::QSGVulkanTexture::TypeInfo'
+
+    #  Qt's '~QNativeInterface::QSGVulkanTexture::TypeInfo()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QNativeInterface::QSGVulkanTexture::TypeInfo behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::QSGVulkanTexture::TypeInfo made by Qt's
+      copy constructor: a C++ QNativeInterface::QSGVulkanTexture::TypeInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSGVulkanTexture.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::QSGVulkanTexture::TypeInfo whole."""
+      return QSGVulkanTexture.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qsgvulkantexture-typeinfo.html
+      """
+      #  QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo()
+      self._noteCreation(QSGVulkanTexture.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGVulkanTexture.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo(const
+      QNativeInterface::QSGVulkanTexture::TypeInfo &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qsgvulkantexture-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QSGVulkanTexture.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::QSGVulkanTexture::TypeInfo, which stays Python's
+        own.
+      """
+      #  QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo(const
+      #      QNativeInterface::QSGVulkanTexture::TypeInfo &other)
+      self._noteCreation(QSGVulkanTexture.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,16 +328,16 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSGTexture *QNativeInterface::QSGVulkanTexture::fromNative(VkImage
     image, VkImageLayout layout, QQuickWindow *window, const QSize &size,
-    QQuickWindow::CreateTextureOptions options)': names 'struct VkImage_T',
-    which has no cute class yet.
+    QQuickWindow::CreateTextureOptions options)': takes a type Python has no
+    way to hand over yet.
     """
     raise NotImplementedError(
         "'QNativeInterface.QSGVulkanTexture.fromNative' has no cute "
         "function yet. Qt's 'QSGTexture "
         "*QNativeInterface::QSGVulkanTexture::fromNative(VkImage image, "
         "VkImageLayout layout, QQuickWindow *window, const QSize &size, "
-        "QQuickWindow::CreateTextureOptions options)': names 'struct "
-        "VkImage_T', which has no cute class yet.")
+        "QQuickWindow::CreateTextureOptions options)': takes a type Python "
+        "has no way to hand over yet.")
 
   @staticmethod
   def nativeImage(*__, **_) -> Never:

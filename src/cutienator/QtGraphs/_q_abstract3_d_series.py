@@ -138,6 +138,15 @@ class QAbstract3DSeries(QObject):
     Arrow = Kee[int](10)
     Point = Kee[int](11)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QAbstract3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class SeriesType(CuteNum, scoped=True):
     """
     The enum 'QAbstract3DSeries::SeriesType' of Qt, with the 4 names Qt gives
@@ -206,6 +215,17 @@ class QAbstract3DSeries(QObject):
   __qt_class__ = 'QAbstract3DSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QAbstract3DSeries, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'itemLabelFormatChanged', 'visibleChanged', 'meshChanged',
+      'meshSmoothChanged', 'meshRotationChanged', 'userDefinedMeshChanged',
+      'colorStyleChanged', 'baseColorChanged', 'baseGradientChanged',
+      'singleHighlightColorChanged', 'singleHighlightGradientChanged',
+      'multiHighlightColorChanged', 'multiHighlightGradientChanged',
+      'nameChanged', 'itemLabelChanged', 'itemLabelVisibleChanged',
+      'lightingModeChanged',
+  )
 
   #  A C++ QAbstract3DSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

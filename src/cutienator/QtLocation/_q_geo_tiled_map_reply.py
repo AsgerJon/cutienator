@@ -159,6 +159,9 @@ class QGeoTiledMapReply(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoTiledMapReply'
+  #  The signals Qt declares in QGeoTiledMapReply, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('finished', 'aborted', 'errorOccurred')
 
   #  What C++ makes a QGeoTiledMapReply of, unasked, where a
   #  QGeoTiledMapReply is taken: the one argument of each constructor Qt does

@@ -51,9 +51,9 @@ class EnumGenerator:
     The header says it for some enums; for the others it follows from
     the numbers, as the compiler has it: no sign when a number needs
     the last bit.
-  - An enum that code outside its class may not use, or whose numbers
-    the compiler did not write down as whole numbers, is refused;
-    'findRefusal' says why.
+  - An enum whose numbers the compiler did not write down as whole
+    numbers is refused; 'findRefusal' says why. One Qt keeps for its
+    class, private or protected, is written as any other.
   - The numbers are what the compiler wrote down when the headers were
     read. 'EnumTester' asks the compiler again and compares.
   """
@@ -173,10 +173,17 @@ class EnumGenerator:
     """
     wanted = 'QFlags<%s>' % self.getEnumName()
     aliasTypes = self.getDependencyTree().getAliasTypes(self.getPartName())
-    for aliasName in sorted(aliasTypes):
-      if aliasTypes[aliasName] == wanted:
+    found = [
+        aliasName for aliasName in sorted(aliasTypes)
+        if aliasTypes[aliasName] == wanted]
+    #  The name the class or namespace of the enum declares comes first:
+    #  'QtMocConstants::MetaObjectFlags', not the second name
+    #  'QMetaObjectBuilder::MetaObjectFlags' another class gives it.
+    owner = self.getEnumRecord()['ownerName']
+    for aliasName in found:
+      if aliasName.rpartition('::')[0] == owner:
         return aliasName
-    return None
+    return found[0] if found else None
 
   def isFlags(self) -> bool:
     """Says whether Qt combines the names of the enum into flags."""
@@ -253,13 +260,22 @@ class EnumGenerator:
     -------
 
     Optional[str]
-      'not for others' for an enum written where code outside its class
-      may not use it, 'numbers not known' for one whose numbers the
-      compiler did not write down as whole numbers, or None.
+      'numbers not known' for an enum whose numbers the compiler did not
+      write down as whole numbers; 'None names a flag' for a flags enum
+      with a flag named 'None', which Python writes 'NULL', the name a
+      flags class keeps for 0; or None. An enum Qt keeps for its
+      class, private or protected, is written as any other: nothing of
+      C++ is private to us, and the rituals are compiled with
+      '-fno-access-control'.
     """
     record = self.getEnumRecord()
-    if record['access'] != 'public':
-      return 'not for others'
+    if self.isFlags() and any(
+        PYTHON_WORDS.get(name) == 'NULL' and number != 0
+        for name, number in record['members']):
+      #  'None' is a word of Python, written 'NULL', and a flags class
+      #  keeps 'NULL' for the number 0: 'FileInfoThread::UpdateType'
+      #  names its first flag 'None'.
+      return 'None names a flag'
     if record['unsure'] is not None:
       return 'numbers not known'
     return None

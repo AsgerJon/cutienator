@@ -648,10 +648,14 @@ void ritual_ZN24QConfFileSettingsPrivate3setERK7QStringRK8QVariant(
 //  std::optional<QVariant> QConfFileSettingsPrivate::get(const QString &key)
 //      const
 extern "C" Q_DECL_EXPORT
-std::optional<QVariant> *ritual_ZNK24QConfFileSettingsPrivate3getERK7QString(
+QVariant *ritual_ZNK24QConfFileSettingsPrivate3getERK7QString(
     const QConfFileSettingsPrivate *self,
     const QString *key) {
-  return new std::optional<QVariant>(self->get(*key));
+  return [](std::optional<QVariant> given) -> QVariant * {
+    return given ? new QVariant(std::move(*given)) : nullptr;
+  }(
+      self->get(
+          *key));
 }
 
 //  QStringList QConfFileSettingsPrivate::children(const QString &prefix,

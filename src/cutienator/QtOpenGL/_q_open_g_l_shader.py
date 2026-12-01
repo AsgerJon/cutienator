@@ -44,10 +44,10 @@ class QOpenGLShader(QObject):
   -----------
 
   Every function of Qt's QOpenGLShader that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'tr', 'shaderType',
+  call so far, 11 names in all: 'metaObject', 'tr', 'shaderType',
   'compileSourceCode', 'compileSourceFile', 'sourceCode', 'isCompiled',
-  'log', 'shaderId', 'hasOpenGLShaders'. It can be made from Python, in 1
-  way; see '__init__'.
+  'log', 'shaderId', 'hasOpenGLShaders', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +61,8 @@ class QOpenGLShader(QObject):
   - Qt's 'bool QOpenGLShader::compileSourceCode(const QString &source)':
     takes in Python what 'bool QOpenGLShader::compileSourceCode(const char
     *source)' takes.
-  - Qt's 'QOpenGLShaderPrivate *QOpenGLShader::d_func()': gives
-    'QOpenGLShaderPrivate', which has no cute class yet.
-  - Qt's 'const QOpenGLShaderPrivate *QOpenGLShader::d_func() const': gives
-    'QOpenGLShaderPrivate', which has no cute class yet.
+  - Qt's 'const QOpenGLShaderPrivate *QOpenGLShader::d_func() const': takes
+    in Python what 'QOpenGLShaderPrivate *QOpenGLShader::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -426,6 +424,22 @@ class QOpenGLShader(QObject):
     return self.uglySide.call(
         'ritual_ZN13QOpenGLShader17compileSourceFileERK7QString', fileName,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QOpenGLShaderPrivate *QOpenGLShader::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglshader.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLShaderPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QOpenGLShaderPrivate *QOpenGLShader::d_func()
+    return self.uglySide.call('ritual_ZN13QOpenGLShader6d_funcEv')
 
 
 #  Qt's 'QList<QOpenGLShader *>': the list of QOpenGLShader, which

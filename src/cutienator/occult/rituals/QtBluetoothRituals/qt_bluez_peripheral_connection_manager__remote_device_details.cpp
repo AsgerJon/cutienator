@@ -1,0 +1,73 @@
+//  Written by dev_tooling.RitualGenerator from the records of QtBluetooth/6.
+//  12.0/QtBluetooth/private/bluezperipheralconnectionmanager_p.h, Qt 6.12.0.
+//  Changes made here are lost.
+#include <QtBluetooth/qtbluetoothglobal.h>
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#if QT_CONFIG(bluez)
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/QtBluetooth>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtBluetooth/6.12.0/QtBluetooth/private/bluezperipheralconnectionmanager_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtBluetooth/qbluetoothaddress.h>
+#include <QtCore/qstring.h>
+
+//  QtBluezPeripheralConnectionManager::RemoteDeviceDetails::RemoteDeviceDeta
+//      ils()
+extern "C" Q_DECL_EXPORT
+QtBluezPeripheralConnectionManager::RemoteDeviceDetails *ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceDetailsC1Ev() {
+  return new QtBluezPeripheralConnectionManager::RemoteDeviceDetails();
+}
+
+//  reads the data member QBluetoothAddress
+//      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::address
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails7address(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self) {
+  return &self->address;
+}
+
+//  writes the data member QBluetoothAddress
+//      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::address
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails7address(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self,
+    const QBluetoothAddress *value) {
+  self->address = *value;
+}
+
+//  reads the data member QString
+//      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails4name(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails4name(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member quint16
+//      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::mtu
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails3mtu(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self) {
+  return self->mtu;
+}
+
+//  writes the data member quint16
+//      QtBluezPeripheralConnectionManager::RemoteDeviceDetails::mtu
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails3mtu(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self,
+    quint16 value) {
+  self->mtu = value;
+}
+
+#endif  // QT_CONFIG(bluez)

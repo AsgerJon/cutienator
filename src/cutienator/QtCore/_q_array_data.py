@@ -7,6 +7,7 @@ QArrayData binding of the Qt C++
 #  QtCore/qarraydata.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -35,28 +36,20 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QArrayData that has a ritual and that Python can
-  call so far, 8 names in all: 'allocatedCapacity', 'constAllocatedCapacity',
-  'ref', 'deref', 'isShared', 'needsDetach', 'detachCapacity', 'deallocate'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QArrayData that Python can read are attributes, 2 in all: 'flags',
-  'alloc'; see the section 'NAMESPACE'.
+  call so far, 11 names in all: 'allocatedCapacity',
+  'constAllocatedCapacity', 'ref', 'deref', 'isShared', 'needsDetach',
+  'detachCapacity', 'allocate', 'allocate1', 'allocate2', 'deallocate'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QArrayData that Python can read are attributes, 2 in all: 'flags', 'alloc';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void *QArrayData::allocate(QArrayData **pdata, qsizetype
-    objectSize, qsizetype alignment, qsizetype capacity, AllocationOption
-    option)': takes a type Python has no way to hand over yet.
-  - Qt's 'void *QArrayData::allocate1(QArrayData **pdata, qsizetype capacity,
-    AllocationOption option)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void *QArrayData::allocate2(QArrayData **pdata, qsizetype capacity,
-    AllocationOption option)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'std::pair<QArrayData *, void *>
     QArrayData::reallocateUnaligned(QArrayData *data, void *dataPointer,
     qsizetype objectSize, qsizetype newCapacity, AllocationOption option)':
-    names 'void', which has no cute class yet.
+    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -68,9 +61,9 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QArrayData.
-  - Each name of Qt's QArrayData that has no cute function yet, 'allocate',
-    'allocate1', 'allocate2', 'reallocateUnaligned', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QArrayData that has no cute function yet,
+    'reallocateUnaligned', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QArrayData, each a class in here as in C++,
@@ -108,6 +101,153 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object, int, int, int)
+  @overload(object, int, int, int, AllocationOption)
+  def allocate(
+      pdata: object,
+      objectSize: int,
+      alignment: int,
+      capacity: int,
+      option: AllocationOption = AllocationOption.KeepSize,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QArrayData::allocate(QArrayData **pdata, qsizetype
+    objectSize, qsizetype alignment, qsizetype capacity, AllocationOption
+    option)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qarraydata.html#allocate
+
+    Parameters
+    ----------
+
+    pdata : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    objectSize : int
+      Passed on as it is.
+
+    alignment : int
+      Passed on as it is.
+
+    capacity : int
+      Passed on as it is.
+
+    option : AllocationOption
+      Passed on as its number. May be left out, as in Qt: it is then
+      AllocationOption.KeepSize.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QArrayData::allocate(QArrayData **pdata, qsizetype objectSize,
+    #      qsizetype alignment, qsizetype capacity, AllocationOption option)
+    pdata = CuteMixin._memoryOf(pdata, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN10QArrayData8allocateEPPS_xxxNS_16AllocationOptionE',
+        pdata[0], objectSize, alignment, capacity, option.value,
+    )
+
+  @staticmethod
+  @overload(object, int)
+  @overload(object, int, AllocationOption)
+  def allocate1(
+      pdata: object,
+      capacity: int,
+      option: AllocationOption = AllocationOption.KeepSize,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QArrayData::allocate1(QArrayData **pdata, qsizetype
+    capacity, AllocationOption option)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qarraydata.html#allocate1
+
+    Parameters
+    ----------
+
+    pdata : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    capacity : int
+      Passed on as it is.
+
+    option : AllocationOption
+      Passed on as its number. May be left out, as in Qt: it is then
+      AllocationOption.KeepSize.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QArrayData::allocate1(QArrayData **pdata, qsizetype capacity,
+    #      AllocationOption option)
+    pdata = CuteMixin._memoryOf(pdata, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN10QArrayData9allocate1EPPS_xNS_16AllocationOptionE',
+        pdata[0], capacity, option.value,
+    )
+
+  @staticmethod
+  @overload(object, int)
+  @overload(object, int, AllocationOption)
+  def allocate2(
+      pdata: object,
+      capacity: int,
+      option: AllocationOption = AllocationOption.KeepSize,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QArrayData::allocate2(QArrayData **pdata, qsizetype
+    capacity, AllocationOption option)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qarraydata.html#allocate2
+
+    Parameters
+    ----------
+
+    pdata : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    capacity : int
+      Passed on as it is.
+
+    option : AllocationOption
+      Passed on as its number. May be left out, as in Qt: it is then
+      AllocationOption.KeepSize.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QArrayData::allocate2(QArrayData **pdata, qsizetype capacity,
+    #      AllocationOption option)
+    pdata = CuteMixin._memoryOf(pdata, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN10QArrayData9allocate2EPPS_xNS_16AllocationOptionE',
+        pdata[0], capacity, option.value,
+    )
 
   @staticmethod
   @overload(THIS, int, int)
@@ -336,56 +476,17 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZN10QArrayData11needsDetachEv')
 
   @staticmethod
-  def allocate(*__, **_) -> Never:
-    """
-    Qt's 'void *QArrayData::allocate(QArrayData **pdata, qsizetype
-    objectSize, qsizetype alignment, qsizetype capacity, AllocationOption
-    option)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QArrayData.allocate' has no cute function yet. Qt's 'void "
-        "*QArrayData::allocate(QArrayData **pdata, qsizetype objectSize, "
-        "qsizetype alignment, qsizetype capacity, AllocationOption "
-        "option)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def allocate1(*__, **_) -> Never:
-    """
-    Qt's 'void *QArrayData::allocate1(QArrayData **pdata, qsizetype capacity,
-    AllocationOption option)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QArrayData.allocate1' has no cute function yet. Qt's 'void "
-        "*QArrayData::allocate1(QArrayData **pdata, qsizetype capacity, "
-        "AllocationOption option)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def allocate2(*__, **_) -> Never:
-    """
-    Qt's 'void *QArrayData::allocate2(QArrayData **pdata, qsizetype capacity,
-    AllocationOption option)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QArrayData.allocate2' has no cute function yet. Qt's 'void "
-        "*QArrayData::allocate2(QArrayData **pdata, qsizetype capacity, "
-        "AllocationOption option)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
   def reallocateUnaligned(*__, **_) -> Never:
     """
     Qt's 'std::pair<QArrayData *, void *>
     QArrayData::reallocateUnaligned(QArrayData *data, void *dataPointer,
     qsizetype objectSize, qsizetype newCapacity, AllocationOption option)':
-    names 'void', which has no cute class yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QArrayData.reallocateUnaligned' has no cute function yet. Qt's "
         "'std::pair<QArrayData *, void *> "
         "QArrayData::reallocateUnaligned(QArrayData *data, void "
         "*dataPointer, qsizetype objectSize, qsizetype newCapacity, "
-        "AllocationOption option)': names 'void', which has no cute class "
+        "AllocationOption option)': gives a type Python has no way to take "
         "yet.")

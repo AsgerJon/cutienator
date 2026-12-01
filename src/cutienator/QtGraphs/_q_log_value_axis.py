@@ -145,6 +145,14 @@ class QLogValueAxis(QAbstractAxis):
   __qt_class__ = 'QLogValueAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QLogValueAxis, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'minChanged', 'maxChanged', 'baseChanged', 'rangeChanged',
+      'subTickCountChanged', 'labelFormatChanged', 'labelPostFormatChanged',
+      'labelPrecisionChanged', 'tickCountChanged', 'zoomChanged',
+      'panChanged', 'visualMinChanged', 'visualMaxChanged',
+  )
 
   #  What C++ makes a QLogValueAxis of, unasked, where a QLogValueAxis is
   #  taken: the one argument of each constructor Qt does not declare

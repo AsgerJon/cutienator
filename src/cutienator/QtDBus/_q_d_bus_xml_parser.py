@@ -237,8 +237,7 @@ class QDBusXmlParser(CuteMixin, metaclass=MetaCute):
     QString &path, const QString &xmlData,
     QDBusIntrospection::DiagnosticsReporter *reporter)': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'qDBusParserError'; did you mean
-    'QCborParserError'?.
+    file: use of undeclared identifier 'qDBusParserWarning'.
     """
     raise NotImplementedError(
         "'QDBusXmlParser.__init__' has no cute function yet. Qt's "
@@ -247,7 +246,7 @@ class QDBusXmlParser(CuteMixin, metaclass=MetaCute):
         "QDBusIntrospection::DiagnosticsReporter *reporter)': Qt's library "
         "has no name for it, and its code in Qt's source does not compile "
         "apart from its file: use of undeclared identifier "
-        "'qDBusParserError'; did you mean 'QCborParserError'?.")
+        "'qDBusParserWarning'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

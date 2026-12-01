@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QWaylandCompositor
@@ -40,8 +40,9 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandTextInputManager that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr', 'initialize',
-  'interfaceName'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'interface', 'interfaceName'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,14 +51,10 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'int QWaylandTextInputManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandTextInputManagerPrivate
-    *QWaylandTextInputManager::d_func()': gives
-    'QWaylandTextInputManagerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandTextInputManagerPrivate
-    *QWaylandTextInputManager::d_func() const': gives
-    'QWaylandTextInputManagerPrivate', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandTextInputManager::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
+    *QWaylandTextInputManager::d_func() const': takes in Python what
+    'QWaylandTextInputManagerPrivate *QWaylandTextInputManager::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -75,9 +72,6 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandTextInputManager.
-  - Each name of Qt's QWaylandTextInputManager that has no cute function yet,
-    'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +121,25 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QWaylandTextInputManager2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandTextInputManager::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandtextinputmanager.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandTextInputManager::interface()
+    return Rituals.call('ritual_ZN24QWaylandTextInputManager9interfaceEv')
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -290,6 +303,24 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandTextInputManagerPrivate
+    *QWaylandTextInputManager::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandtextinputmanager.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandTextInputManagerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandTextInputManagerPrivate *QWaylandTextInputManager::d_func()
+    return self.uglySide.call('ritual_ZN24QWaylandTextInputManager6d_funcEv')
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandTextInputManager::initialize()'.
@@ -302,34 +333,3 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN24QWaylandTextInputManager10initializeEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandTextInputManagerPrivate
-      *QWaylandTextInputManager::d_func()': gives
-      'QWaylandTextInputManagerPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandTextInputManagerPrivate
-      *QWaylandTextInputManager::d_func() const': gives
-      'QWaylandTextInputManagerPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandTextInputManager.d_func' has no cute function yet. Qt's "
-        "'QWaylandTextInputManagerPrivate "
-        "*QWaylandTextInputManager::d_func()': gives "
-        "'QWaylandTextInputManagerPrivate', which has no cute class yet. "
-        "Qt's 'const QWaylandTextInputManagerPrivate "
-        "*QWaylandTextInputManager::d_func() const': gives "
-        "'QWaylandTextInputManagerPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandTextInputManager::interface()':
-    gives 'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandTextInputManager.interface' has no cute function yet. "
-        "Qt's 'const struct wl_interface "
-        "*QWaylandTextInputManager::interface()': gives 'struct "
-        "wl_interface', which has no cute class yet.")

@@ -49,7 +49,7 @@ class QQuickFontLoader(QObject):
   -----------
 
   Every function of Qt's QQuickFontLoader that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'source',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'source',
   'setSource', 'name', 'font', 'status', 'updateFontInfo', 'sourceChanged',
   'nameChanged', 'fontChanged', 'statusChanged'. It can be made from Python,
   in 1 way; see '__init__'.
@@ -61,10 +61,9 @@ class QQuickFontLoader(QObject):
     own inner workings.
   - Qt's 'int QQuickFontLoader::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickFontLoaderPrivate *QQuickFontLoader::d_func()': gives
-    'QQuickFontLoaderPrivate', which has no cute class yet.
   - Qt's 'const QQuickFontLoaderPrivate *QQuickFontLoader::d_func() const':
-    gives 'QQuickFontLoaderPrivate', which has no cute class yet.
+    takes in Python what 'QQuickFontLoaderPrivate
+    *QQuickFontLoader::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -155,6 +154,11 @@ class QQuickFontLoader(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFontLoader'
+  #  The signals Qt declares in QQuickFontLoader, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'nameChanged', 'fontChanged', 'statusChanged',
+  )
 
   #  What C++ makes a QQuickFontLoader of, unasked, where a QQuickFontLoader
   #  is taken: the one argument of each constructor Qt does not declare
@@ -344,6 +348,22 @@ class QQuickFontLoader(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFontLoaderPrivate *QQuickFontLoader::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickfontloader.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFontLoaderPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickFontLoaderPrivate *QQuickFontLoader::d_func()
+    return self.uglySide.call('ritual_ZN16QQuickFontLoader6d_funcEv')
 
   @overload(int)
   def updateFontInfo(self, id: int) -> None:

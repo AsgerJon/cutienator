@@ -62,8 +62,8 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
   'rhiSizeScale', 'rhiPlaneSize', 'hasTextureFormat'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
   QVideoTextureHelper::TextureDescription that Python can read are
-  attributes, 2 in all: 'nplanes', 'strideFactor'; see the section
-  'NAMESPACE'.
+  attributes, 3 in all: 'nplanes', 'strideFactor', 'bytesRequired'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +72,9 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     the destructor: Python removes its C++
     QVideoTextureHelper::TextureDescription by it, and has no other use for
     it.
-  - Qt's 'reads the data member BytesRequired
-    QVideoTextureHelper::TextureDescription::bytesRequired': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member BytesRequired
+    QVideoTextureHelper::TextureDescription::bytesRequired': a data member of
+    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -386,6 +386,7 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
   #  refused.
   nplanes = Field()
   strideFactor = Field()
+  bytesRequired = Field()
 
   #  Virtual Variables
 
@@ -415,6 +416,20 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     #      QVideoTextureHelper::TextureDescription::strideFactor
     return self.uglySide.call(
         'ritual_get_19QVideoTextureHelper18TextureDescription12strideFactor',
+    )
+
+  @bytesRequired.GET
+  def _getBytesRequired(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QVideoTextureHelper::TextureDescription::BytesRequired
+    QVideoTextureHelper::TextureDescription::bytesRequired'.
+    """
+    #  reads the data member BytesRequired
+    #      QVideoTextureHelper::TextureDescription::bytesRequired
+    return self.uglySide.call(
+        'ritual_get_19QVideoTextureHelper18TextureDescription13bytesRequire'
+        'd',
     )
 
   @overload(int, QRhi)

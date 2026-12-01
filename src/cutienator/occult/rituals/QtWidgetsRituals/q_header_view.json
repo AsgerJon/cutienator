@@ -343,6 +343,9 @@
     ],
     "ritual_own_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "address", "address", "int", "int"
     ]
   }
 }

@@ -145,6 +145,9 @@ class QQuickMessageDialogImplAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMessageDialogImplAttached'
+  #  The signals Qt declares in QQuickMessageDialogImplAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('buttonBoxChanged', 'detailedTextButtonChanged')
 
   #  Fallback Variables
 

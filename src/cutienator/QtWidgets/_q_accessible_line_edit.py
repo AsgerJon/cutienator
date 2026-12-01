@@ -52,20 +52,14 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
   -----------
 
   Every function of Qt's QAccessibleLineEdit that has a ritual and that
-  Python can call so far, 22 names in all: 'text', 'setText', 'state',
-  'addSelection', 'attributes', 'cursorPosition', 'characterRect',
-  'selectionCount', 'offsetAtPoint', 'selection', 'textBeforeOffset',
-  'textAfterOffset', 'textAtOffset', 'removeSelection', 'setCursorPosition',
-  'setSelection', 'characterCount', 'scrollToSubstring', 'deleteText',
-  'insertText', 'replaceText', 'lineEdit'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleLineEdit::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
+  Python can call so far, 23 names in all: 'text', 'setText', 'state',
+  'interface_cast', 'addSelection', 'attributes', 'cursorPosition',
+  'characterRect', 'selectionCount', 'offsetAtPoint', 'selection',
+  'textBeforeOffset', 'textAfterOffset', 'textAtOffset', 'removeSelection',
+  'setCursorPosition', 'setSelection', 'characterCount', 'scrollToSubstring',
+  'deleteText', 'insertText', 'replaceText', 'lineEdit'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has no ritual
   ------------------
@@ -609,6 +603,39 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleLineEdit::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblelineedit.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleLineEdit::interface_cast(QAccessible::InterfaceType
+    #      t)
+    ritual = (
+        'ritual_ZN19QAccessibleLineEdit14interface_castEN11QAccessible13Int'
+        'erfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QAccessibleLineEdit14interface_castEN11QAccessibl'
+          'e13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)
 
   @overload(int, int)
   def addSelection(self, startOffset: int, endOffset: int) -> None:

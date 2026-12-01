@@ -155,6 +155,15 @@ class QQuickTouchPoint(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTouchPoint'
+  #  The signals Qt declares in QQuickTouchPoint, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'pressedChanged', 'pointIdChanged', 'uniqueIdChanged', 'xChanged',
+      'yChanged', 'ellipseDiametersChanged', 'pressureChanged',
+      'rotationChanged', 'velocityChanged', 'areaChanged', 'startXChanged',
+      'startYChanged', 'previousXChanged', 'previousYChanged',
+      'sceneXChanged', 'sceneYChanged',
+  )
 
   #  What C++ makes a QQuickTouchPoint of, unasked, where a QQuickTouchPoint
   #  is taken: the one argument of each constructor Qt does not declare

@@ -50,8 +50,8 @@ class QDashStroker(QStrokerOps):
   -----------
 
   Every function of Qt's QDashStroker that has a ritual and that Python can
-  call so far, 8 names in all: 'stroker', 'repetitionLimit', 'setDashOffset',
-  'dashOffset', 'end', 'setStrokeWidth', 'setMiterLimit',
+  call so far, 9 names in all: 'stroker', 'repetitionLimit', 'setDashOffset',
+  'dashOffset', 'begin', 'end', 'setStrokeWidth', 'setMiterLimit',
   'processCurrentSubpath'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QDashStroker that Python can read are
   attributes, 5 in all: 'm_stroker', 'm_dashPattern', 'm_dashOffset',
@@ -68,8 +68,6 @@ class QDashStroker(QStrokerOps):
     &dashPattern)': names 'QList<qfixed>', which has no cute class yet.
   - Qt's 'QList<qfixed> QDashStroker::dashPattern() const': gives a type
     Python has no way to take yet.
-  - Qt's 'void QDashStroker::begin(void *data)': names 'void', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -381,6 +379,30 @@ class QDashStroker(QStrokerOps):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object)
+  def begin(self, data: object) -> None:
+    """
+    Calls Qt's 'void QDashStroker::begin(void *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdashstroker.html#begin
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QDashStroker::begin(void *data)
+    data = self._memoryOf(data, None, True)
+    ritual = 'ritual_ZN12QDashStroker5beginEPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QDashStroker5beginEPv'
+    self.uglySide.call(ritual, data[0])
 
   def end(self) -> None:
     """

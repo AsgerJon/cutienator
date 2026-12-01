@@ -286,6 +286,12 @@
     ],
     "ritual_own_ZN28QOpenGL2PaintEngineExPrivate18systemStateChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivateC1EP21QOpenGL2PaintEngineEx": [
+      "address", "address"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate19updateBrushUniformsEv": [
+      "nothing", "address"
     ]
   }
 }

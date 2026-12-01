@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QJSPrimitiveValue12MulOperators2opEdd": [
+      "double", "double", "double"
+    ],
+    "ritual_ZN17QJSPrimitiveValue12MulOperators10opOverflowEiiPi": [
+      "bool", "int", "int", "address"
+    ],
+    "ritual_ZN17QJSPrimitiveValue12MulOperatorsC1Ev": ["address"]
+  }
+}

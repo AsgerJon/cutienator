@@ -178,6 +178,15 @@ class QQuickItemView(QQuickFlickable):
     Contain = Kee[int](4)
     SnapPosition = Kee[int](5)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickItemView::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class VerticalLayoutDirection(CuteNum):
     """
     The enum 'QQuickItemView::VerticalLayoutDirection' of Qt, with the 2
@@ -241,6 +250,26 @@ class QQuickItemView(QQuickFlickable):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemView'
+  #  The signals Qt declares in QQuickItemView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'delegateChanged', 'countChanged',
+      'currentIndexChanged', 'currentItemChanged',
+      'keyNavigationWrapsChanged', 'keyNavigationEnabledChanged',
+      'cacheBufferChanged', 'displayMarginBeginningChanged',
+      'displayMarginEndChanged', 'layoutDirectionChanged',
+      'effectiveLayoutDirectionChanged', 'verticalLayoutDirectionChanged',
+      'headerChanged', 'footerChanged', 'headerItemChanged',
+      'footerItemChanged', 'populateTransitionChanged',
+      'addTransitionChanged', 'addDisplacedTransitionChanged',
+      'moveTransitionChanged', 'moveDisplacedTransitionChanged',
+      'removeTransitionChanged', 'removeDisplacedTransitionChanged',
+      'displacedTransitionChanged', 'highlightChanged',
+      'highlightItemChanged', 'highlightFollowsCurrentItemChanged',
+      'highlightRangeModeChanged', 'preferredHighlightBeginChanged',
+      'preferredHighlightEndChanged', 'highlightMoveDurationChanged',
+      'reuseItemsChanged', 'delegateModelAccessChanged',
+  )
 
   #  What C++ makes a QQuickItemView of, unasked, where a QQuickItemView is
   #  taken: the one argument of each constructor Qt does not declare

@@ -96,6 +96,9 @@ class QOpcUaInternalDataTypeNode(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaInternalDataTypeNode'
+  #  The signals Qt declares in QOpcUaInternalDataTypeNode, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('initializeFinished',)
 
   #  Fallback Variables
 

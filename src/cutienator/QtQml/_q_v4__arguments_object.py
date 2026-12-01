@@ -41,20 +41,12 @@ class ArgumentsObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::ArgumentsObject that has a ritual and that
-  Python can call so far, 14 names in all: '__dataTest', 'd_unchecked', 'd',
+  Python can call so far, 15 names in all: '__dataTest', 'd_unchecked', 'd',
   'context', 'fullyCreated', 'virtualDefineOwnProperty', 'virtualGet',
   'virtualPut', 'virtualDeleteProperty', 'virtualGetOwnProperty',
-  'virtualGetLength', 'fullyCreate', 'isMapped', 'removeMapping'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'OwnPropertyKeyIterator
-    *QV4::ArgumentsObject::virtualOwnPropertyKeys(const Object *m, Value
-    *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
-    yet.
+  'virtualGetLength', 'virtualOwnPropertyKeys', 'fullyCreate', 'isMapped',
+  'removeMapping'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -341,6 +333,51 @@ class ArgumentsObject(QV4.Object):
         'ritual_ZN3QV415ArgumentsObject16virtualGetLengthEPKNS_7ManagedE',
         CuteMixin._addressOf(m),
     )
+
+  @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::ArgumentsObject::virtualOwnPropertyKeys(const Object *m, Value
+    *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-argumentsobject.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator
+    #      *QV4::ArgumentsObject::virtualOwnPropertyKeys(const Object *m,
+    #      Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV415ArgumentsObject22virtualOwnPropertyKeysEPKNS_6Objec'
+        'tEPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

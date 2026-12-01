@@ -12,6 +12,7 @@ QFSFileEnginePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -56,29 +57,25 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   -----------
 
   Every function of Qt's QFSFileEnginePrivate that has a ritual and that
-  Python can call so far, 9 names in all: 'q_func', 'openFd', 'closeFdFh',
-  'flushFh', 'posFdFh', 'seekFdFh', 'openModeCanCreate',
-  'openModeToOpenFlags', 'init'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QFSFileEnginePrivate that Python can
-  read are attributes, 11 in all: 'fileEntry', 'openMode', 'metaData', 'fd',
-  'lastIOCommand', 'lastFlushFailed', 'closeFileHandle', 'is_sequential',
-  'tried_stat', 'need_lstat', 'is_link'; see the section 'NAMESPACE'.
+  Python can call so far, 11 names in all: 'q_func', 'openFh', 'openFd',
+  'closeFdFh', 'flushFh', 'posFdFh', 'seekFdFh', 'readLineFdFh',
+  'openModeCanCreate', 'openModeToOpenFlags', 'init'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QFSFileEnginePrivate that Python can read are attributes, 12 in all:
+  'fileEntry', 'openMode', 'metaData', 'fh', 'fd', 'lastIOCommand',
+  'lastFlushFailed', 'closeFileHandle', 'is_sequential', 'tried_stat',
+  'need_lstat', 'is_link'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QFSFileEngine *QFSFileEnginePrivate::q_func() const': takes
     in Python what 'QFSFileEngine *QFSFileEnginePrivate::q_func()' takes.
-  - Qt's 'bool QFSFileEnginePrivate::openFh(QIODevice::OpenMode flags, FILE
-    *fh)': names 'FILE', which has no cute class yet.
-  - Qt's 'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64
-    maxlen)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
   - Qt's 'QFSFileEnginePrivate::~QFSFileEnginePrivate()': the destructor:
     Python removes its C++ QFSFileEnginePrivate by it, and has no other use
     for it.
-  - Qt's 'reads the data member FILE * QFSFileEnginePrivate::fh': gives
-    'FILE', which has no cute class yet.
+  - Qt's 'writes the data member FILE * QFSFileEnginePrivate::fh': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,9 +103,9 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     'nativeClose', 'nativeFlush', 'nativeHandle', 'nativeIsSequential',
     'nativeOpen', 'nativeOpenImpl', 'nativePos', 'nativeRead',
     'nativeReadLine', 'nativeSeek', 'nativeSize', 'nativeSyncToDisk',
-    'nativeWrite', 'openFh', 'readFdFh', 'readLineFdFh', 'sizeFdFh', 'unmap',
-    'unmapAll', 'writeFdFh', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nativeWrite', 'readFdFh', 'sizeFdFh', 'unmap', 'unmapAll', 'writeFdFh',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QFSFileEnginePrivate, each a class in here as
@@ -434,6 +431,7 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   fileEntry = Field()
   openMode = Field()
   metaData = Field()
+  fh = Field()
   fd = Field()
   lastIOCommand = Field()
   lastFlushFailed = Field()
@@ -491,6 +489,14 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     )
     from . import QFileSystemMetaData
     return QFileSystemMetaData._cuteInside(address, self)
+
+  @fh.GET
+  def _getFh(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'FILE * QFSFileEnginePrivate::fh'.
+    """
+    #  reads the data member FILE * QFSFileEnginePrivate::fh
+    return self.uglySide.call('ritual_get_20QFSFileEnginePrivate2fh')
 
   @fd.GET
   def _getFd(self) -> int:
@@ -843,6 +849,32 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     return QFSFileEngine._cuteAt(address)
 
   @overload(QIODeviceBase.OpenMode, int)
+  @overload(QIODeviceBase.OpenMode, NoneType)
+  def openFh(self, flags: QIODeviceBase.OpenMode, fh: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QFSFileEnginePrivate::openFh(QIODevice::OpenMode flags,
+    FILE *fh)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengineprivate.html#openFh
+
+    Parameters
+    ----------
+
+    flags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    fh : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QFSFileEnginePrivate::openFh(QIODevice::OpenMode flags, FILE *fh)
+    return self.uglySide.call(
+        'ritual_ZN20QFSFileEnginePrivate6openFhE6QFlagsIN13QIODeviceBase12O'
+        'penModeFlagEEP8_IO_FILE',
+        flags.value, fh,
+    )
+
+  @overload(QIODeviceBase.OpenMode, int)
   def openFd(self, flags: QIODeviceBase.OpenMode, fd: int) -> bool:
     """
     Calls Qt's 'bool QFSFileEnginePrivate::openFd(QIODevice::OpenMode flags,
@@ -901,6 +933,34 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     #  bool QFSFileEnginePrivate::seekFdFh(qint64 a0)
     return self.uglySide.call(
         'ritual_ZN20QFSFileEnginePrivate8seekFdFhEx', pos,
+    )
+
+  @overload(object, int)
+  def readLineFdFh(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64
+    maxlen)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfsfileengineprivate.html#readLineFdFh
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN20QFSFileEnginePrivate12readLineFdFhEPcx', data[0], maxlen,
     )
 
   def init(self) -> None:
@@ -1287,17 +1347,6 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
         "from the rest.")
 
   @staticmethod
-  def openFh(*__, **_) -> Never:
-    """
-    Qt's 'bool QFSFileEnginePrivate::openFh(QIODevice::OpenMode flags, FILE
-    *fh)': names 'FILE', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFSFileEnginePrivate.openFh' has no cute function yet. Qt's 'bool "
-        "QFSFileEnginePrivate::openFh(QIODevice::OpenMode flags, FILE "
-        "*fh)': names 'FILE', which has no cute class yet.")
-
-  @staticmethod
   def readFdFh(*__, **_) -> Never:
     """
     Qt's 'qint64 QFSFileEnginePrivate::readFdFh(char *data, qint64 maxlen)':
@@ -1310,19 +1359,6 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
         "maxlen)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: unknown type name "
         "'SignedIOType'.")
-
-  @staticmethod
-  def readLineFdFh(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64
-    maxlen)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QFSFileEnginePrivate.readLineFdFh' has no cute function yet. Qt's "
-        "'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64 "
-        "maxlen)': takes the address of numbers Qt writes, 'char', and "
-        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def sizeFdFh(*__, **_) -> Never:

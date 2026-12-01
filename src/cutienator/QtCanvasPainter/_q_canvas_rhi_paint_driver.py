@@ -14,12 +14,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QSize
+  from ..QtCore import QObject, QSize
   from ..QtGui import QColor, QMatrix4x4, QRhiCommandBuffer, QRhiRenderTarget
   from . import QCanvasOffscreenCanvas
 else:
@@ -29,6 +29,7 @@ else:
   QCanvasOffscreenCanvas = WAIT['QCanvasOffscreenCanvas']
   QColor = WAIT['QColor']
   QMatrix4x4 = WAIT['QMatrix4x4']
+  QObject = WAIT['QObject']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
   QSize = WAIT['QSize']
@@ -47,19 +48,15 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasRhiPaintDriver that has a ritual and that
-  Python can call so far, 4 names in all: 'resetForNewFrame', 'beginPaint',
-  'endPaint', 'renderPaint'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 5 names in all: 'resetForNewFrame', 'beginPaint',
+  'endPaint', 'renderPaint', 'grabCanvasImpl'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasRhiPaintDriver::~QCanvasRhiPaintDriver()': the destructor:
     Python never removes a C++ QCanvasRhiPaintDriver.
-  - Qt's 'void QCanvasRhiPaintDriver::grabCanvasImpl(const
-    QCanvasOffscreenCanvas &canvas, const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,8 +75,8 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCanvasRhiPaintDriver.
   - Each name of Qt's QCanvasRhiPaintDriver that has no cute function yet,
-    'grabCanvas', 'grabCanvasImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'grabCanvas', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QCanvasRhiPaintDriver, each a class in here
@@ -407,6 +404,53 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
     #  void QCanvasRhiPaintDriver::renderPaint()
     self.uglySide.call('ritual_ZN21QCanvasRhiPaintDriver11renderPaintEv')
 
+  @overload(
+      QCanvasOffscreenCanvas, QObject, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QCanvasOffscreenCanvas, QObject, NoneType)
+  @overload(
+      QCanvasOffscreenCanvas, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
+  )
+  @overload(QCanvasOffscreenCanvas, NoneType, NoneType)
+  def grabCanvasImpl(
+      self,
+      canvas: QCanvasOffscreenCanvas,
+      context: Optional[QObject],
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QCanvasRhiPaintDriver::grabCanvasImpl(const
+    QCanvasOffscreenCanvas &canvas, const QObject *context,
+    QtPrivate::QSlotObjectBase *slotObj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasrhipaintdriver.html#grabCanvasImpl
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as a value: Qt reads the C++ QCanvasOffscreenCanvas, which
+      stays Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QCanvasRhiPaintDriver::grabCanvasImpl(const
+    #      QCanvasOffscreenCanvas &canvas, const QObject *context,
+    #      QtPrivate::QSlotObjectBase *slotObj)
+    self.uglySide.call(
+        'ritual_ZN21QCanvasRhiPaintDriver14grabCanvasImplERK22QCanvasOffscr'
+        'eenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
+        self._valueOf(canvas), self._addressOf(context, 'QObject'),
+        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+    )
+
   @staticmethod
   def grabCanvas(*__, **_) -> Never:
     """
@@ -417,18 +461,3 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
         "'QCanvasRhiPaintDriver.grabCanvas' has no cute function yet. Qt's "
         "'QCanvasRhiPaintDriver::grabCanvas': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def grabCanvasImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasRhiPaintDriver::grabCanvasImpl(const
-    QCanvasOffscreenCanvas &canvas, const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasRhiPaintDriver.grabCanvasImpl' has no cute function yet. "
-        "Qt's 'void QCanvasRhiPaintDriver::grabCanvasImpl(const "
-        "QCanvasOffscreenCanvas &canvas, const QObject *context, "
-        "QtPrivate::QSlotObjectBase *slotObj)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")

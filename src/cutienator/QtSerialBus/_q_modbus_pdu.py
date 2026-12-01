@@ -34,6 +34,10 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QModbusPdu: a plain Python object standing in front
   of one C++ QModbusPdu.
 
+  C++ hands a QModbusPdu around as a copy, so every C++ QModbusPdu behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -47,8 +51,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModbusPdu::~QModbusPdu()': the destructor: Python never removes a
-    C++ QModbusPdu.
+  - Qt's 'QModbusPdu::~QModbusPdu()': the destructor: Python removes its C++
+    QModbusPdu by it, and has no other use for it.
   - Qt's 'QModbusPdu &QModbusPdu::operator=(const QModbusPdu &a0)':
     assignment: Python binds a name and has no operator for it.
 
@@ -66,7 +70,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QModbusPdu.
+  - A function giving a QModbusPdu back gives a copy the ritual made for
+    Python, in a new cute QModbusPdu.
   - Each name of Qt's QModbusPdu that has no cute function yet, 'decode',
     'decodeData', 'encode', 'encodeData', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -151,6 +156,10 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
            )),
       ),
   }
+
+  #  Qt's '~QModbusPdu()'. Naming it makes this a value class: Python owns
+  #  every C++ QModbusPdu behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN10QModbusPduD1Ev'
 
   #  Fallback Variables
 
@@ -361,6 +370,17 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QModbusPdu:
+    """
+    Gives a new QModbusPdu made by Qt's copy constructor: a C++ QModbusPdu of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QModbusPdu(self)
+
+  def __deepcopy__(self, memo: dict) -> QModbusPdu:
+    """As '__copy__': C++ copies a QModbusPdu whole."""
+    return QModbusPdu(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,12 +434,12 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     ----------
 
     a0 : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
     """
     #  QModbusPdu::QModbusPdu(const QModbusPdu &a0)
     self._noteCreation(QModbusPdu, lambda: Rituals.call(
-        'ritual_ZN10QModbusPduC1ERKS_', self._addressOf(a0),
+        'ritual_ZN10QModbusPduC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

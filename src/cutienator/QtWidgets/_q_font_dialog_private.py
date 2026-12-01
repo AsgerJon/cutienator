@@ -54,18 +54,21 @@ class QFontDialogPrivate(QDialogPrivate):
   -----------
 
   Every function of Qt's QFontDialogPrivate that has a ritual and that Python
-  can call so far, 10 names in all: 'q_func', 'platformFontDialogHelper',
-  'getFont', 'writingSystemHighlighted', 'updateSampleFont',
+  can call so far, 18 names in all: 'q_func', 'platformFontDialogHelper',
+  'updateFamilies', 'updateStyles', 'updateSizes', 'getFont', 'sizeChanged',
+  'familyHighlighted', 'writingSystemHighlighted', 'styleHighlighted',
+  'sizeHighlighted', 'updateSample', 'updateSampleFont',
   'retranslateStrings', 'canBeNativeDialog', 'setVisible', 'initHelper',
   'helperPrepareShow'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QFontDialogPrivate that Python can read are
-  attributes, 27 in all: 'familyAccel', 'familyEdit', 'styleAccel',
-  'styleEdit', 'sizeAccel', 'sizeEdit', 'effects', 'strikeout', 'underline',
-  'color', 'sample', 'sampleEdit', 'writingSystemAccel',
-  'writingSystemCombo', 'buttonLayout', 'effectsLayout', 'sampleLayout',
-  'sampleEditLayout', 'buttonBox', 'family', 'writingSystem', 'style',
-  'size', 'smoothScalable', 'selectedFont', 'memberToDisconnectOnClose',
-  'optionsExplicitlySet'; see the section 'NAMESPACE'.
+  attributes, 30 in all: 'familyAccel', 'familyEdit', 'familyList',
+  'styleAccel', 'styleEdit', 'styleList', 'sizeAccel', 'sizeEdit',
+  'sizeList', 'effects', 'strikeout', 'underline', 'color', 'sample',
+  'sampleEdit', 'writingSystemAccel', 'writingSystemCombo', 'buttonLayout',
+  'effectsLayout', 'sampleLayout', 'sampleEditLayout', 'buttonBox', 'family',
+  'writingSystem', 'style', 'size', 'smoothScalable', 'selectedFont',
+  'memberToDisconnectOnClose', 'optionsExplicitlySet'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,22 +77,21 @@ class QFontDialogPrivate(QDialogPrivate):
     Python what 'QFontDialog *QFontDialogPrivate::q_func()' takes.
   - Qt's 'QFontDialogPrivate::~QFontDialogPrivate()': the destructor: Python
     never removes a C++ QFontDialogPrivate.
-  - Qt's 'reads the data member QFontListView *
-    QFontDialogPrivate::familyList': gives 'QFontListView', which has no cute
-    class yet.
-  - Qt's 'reads the data member QFontListView *
-    QFontDialogPrivate::styleList': gives 'QFontListView', which has no cute
-    class yet.
-  - Qt's 'reads the data member QFontListView *
-    QFontDialogPrivate::sizeList': gives 'QFontListView', which has no cute
-    class yet.
+  - Qt's 'writes the data member QFontListView *
+    QFontDialogPrivate::familyList': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QFontListView *
+    QFontDialogPrivate::styleList': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QFontListView *
+    QFontDialogPrivate::sizeList': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
 
-  10 of the 23 functions Qt declares: 9 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 cannot be
-  called and cannot be called through the meta-object and cannot be copied.
+  2 of the 23 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 1 leans on 'QFontListView.
 
   What to expect
   --------------
@@ -103,9 +105,7 @@ class QFontDialogPrivate(QDialogPrivate):
     is as in C++.
   - Python never removes the C++ QFontDialogPrivate.
   - Each name of Qt's QFontDialogPrivate that has no cute function yet,
-    '_q_runNativeAppModalPanel', 'familyHighlighted', 'sizeChanged',
-    'sizeHighlighted', 'styleHighlighted', 'updateFamilies', 'updateSample',
-    'updateSizes', 'updateStyles', holds a function that raises
+    '_q_runNativeAppModalPanel', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -191,10 +191,13 @@ class QFontDialogPrivate(QDialogPrivate):
   #  changed has no function writing it, and writing it is refused.
   familyAccel = Field()
   familyEdit = Field()
+  familyList = Field()
   styleAccel = Field()
   styleEdit = Field()
+  styleList = Field()
   sizeAccel = Field()
   sizeEdit = Field()
+  sizeList = Field()
   effects = Field()
   strikeout = Field()
   underline = Field()
@@ -247,6 +250,14 @@ class QFontDialogPrivate(QDialogPrivate):
     from . import QLineEdit
     return QLineEdit._cuteAt(address)
 
+  @familyList.GET
+  def _getFamilyList(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFontListView * QFontDialogPrivate::familyList'.
+    """
+    #  reads the data member QFontListView * QFontDialogPrivate::familyList
+    return self.uglySide.call('ritual_get_18QFontDialogPrivate10familyList')
+
   @styleAccel.GET
   def _getStyleAccel(self) -> Optional[QLabel]:
     """
@@ -269,6 +280,14 @@ class QFontDialogPrivate(QDialogPrivate):
     from . import QLineEdit
     return QLineEdit._cuteAt(address)
 
+  @styleList.GET
+  def _getStyleList(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFontListView * QFontDialogPrivate::styleList'.
+    """
+    #  reads the data member QFontListView * QFontDialogPrivate::styleList
+    return self.uglySide.call('ritual_get_18QFontDialogPrivate9styleList')
+
   @sizeAccel.GET
   def _getSizeAccel(self) -> Optional[QLabel]:
     """
@@ -288,6 +307,14 @@ class QFontDialogPrivate(QDialogPrivate):
     address = self.uglySide.call('ritual_get_18QFontDialogPrivate8sizeEdit')
     from . import QLineEdit
     return QLineEdit._cuteAt(address)
+
+  @sizeList.GET
+  def _getSizeList(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFontListView * QFontDialogPrivate::sizeList'.
+    """
+    #  reads the data member QFontListView * QFontDialogPrivate::sizeList
+    return self.uglySide.call('ritual_get_18QFontDialogPrivate8sizeList')
 
   @effects.GET
   def _getEffects(self) -> Optional[QGroupBox]:
@@ -1038,6 +1065,74 @@ class QFontDialogPrivate(QDialogPrivate):
     address = self.uglySide.call('ritual_ZN18QFontDialogPrivate6q_funcEv')
     return QFontDialog._cuteAt(address)
 
+  def updateFamilies(self) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::updateFamilies()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#updateFamilies
+    """
+    #  void QFontDialogPrivate::updateFamilies()
+    self.uglySide.call('ritual_ZN18QFontDialogPrivate14updateFamiliesEv')
+
+  def updateStyles(self) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::updateStyles()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#updateStyles
+    """
+    #  void QFontDialogPrivate::updateStyles()
+    self.uglySide.call('ritual_ZN18QFontDialogPrivate12updateStylesEv')
+
+  def updateSizes(self) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::updateSizes()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#updateSizes
+    """
+    #  void QFontDialogPrivate::updateSizes()
+    self.uglySide.call('ritual_ZN18QFontDialogPrivate11updateSizesEv')
+
+  @overload(str)
+  def sizeChanged(self, s: str) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::sizeChanged(const QString &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#sizeChanged
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QFontDialogPrivate::sizeChanged(const QString &a0)
+    self.uglySide.call(
+        'ritual_ZN18QFontDialogPrivate11sizeChangedERK7QString', s,
+    )
+
+  @overload(int)
+  def familyHighlighted(self, i: int) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::familyHighlighted(int a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#familyHighlighted
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+    """
+    #  void QFontDialogPrivate::familyHighlighted(int a0)
+    self.uglySide.call(
+        'ritual_ZN18QFontDialogPrivate17familyHighlightedEi', i,
+    )
+
   @overload(int)
   def writingSystemHighlighted(self, index: int) -> None:
     """
@@ -1056,6 +1151,54 @@ class QFontDialogPrivate(QDialogPrivate):
     self.uglySide.call(
         'ritual_ZN18QFontDialogPrivate24writingSystemHighlightedEi', index,
     )
+
+  @overload(int)
+  def styleHighlighted(self, index: int) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::styleHighlighted(int a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#styleHighlighted
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  void QFontDialogPrivate::styleHighlighted(int a0)
+    self.uglySide.call(
+        'ritual_ZN18QFontDialogPrivate16styleHighlightedEi', index,
+    )
+
+  @overload(int)
+  def sizeHighlighted(self, index: int) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::sizeHighlighted(int a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#sizeHighlighted
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  void QFontDialogPrivate::sizeHighlighted(int a0)
+    self.uglySide.call(
+        'ritual_ZN18QFontDialogPrivate15sizeHighlightedEi', index,
+    )
+
+  def updateSample(self) -> None:
+    """
+    Calls Qt's 'void QFontDialogPrivate::updateSample()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogprivate.html#updateSample
+    """
+    #  void QFontDialogPrivate::updateSample()
+    self.uglySide.call('ritual_ZN18QFontDialogPrivate12updateSampleEv')
 
   @overload(QFont)
   def updateSampleFont(self, newFont: QFont) -> None:
@@ -1161,111 +1304,3 @@ class QFontDialogPrivate(QDialogPrivate):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def familyHighlighted(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::familyHighlighted(int a0)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.familyHighlighted' has no cute function yet. "
-        "Qt's 'void QFontDialogPrivate::familyHighlighted(int a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QFontListView'.")
-
-  @staticmethod
-  def sizeChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::sizeChanged(const QString &a0)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.sizeChanged' has no cute function yet. Qt's "
-        "'void QFontDialogPrivate::sizeChanged(const QString &a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QFontListView'.")
-
-  @staticmethod
-  def sizeHighlighted(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::sizeHighlighted(int a0)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.sizeHighlighted' has no cute function yet. "
-        "Qt's 'void QFontDialogPrivate::sizeHighlighted(int a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QFontListView'.")
-
-  @staticmethod
-  def styleHighlighted(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::styleHighlighted(int a0)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.styleHighlighted' has no cute function yet. "
-        "Qt's 'void QFontDialogPrivate::styleHighlighted(int a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QFontListView'.")
-
-  @staticmethod
-  def updateFamilies(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::updateFamilies()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.updateFamilies' has no cute function yet. Qt's "
-        "'void QFontDialogPrivate::updateFamilies()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'QFontListView'.")
-
-  @staticmethod
-  def updateSample(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::updateSample()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.updateSample' has no cute function yet. Qt's "
-        "'void QFontDialogPrivate::updateSample()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'QFontListView'.")
-
-  @staticmethod
-  def updateSizes(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::updateSizes()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.updateSizes' has no cute function yet. Qt's "
-        "'void QFontDialogPrivate::updateSizes()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type 'QFontListView'.")
-
-  @staticmethod
-  def updateStyles(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDialogPrivate::updateStyles()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QFontListView'.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.updateStyles' has no cute function yet. Qt's "
-        "'void QFontDialogPrivate::updateStyles()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'QFontListView'.")

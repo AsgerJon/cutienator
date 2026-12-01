@@ -1,0 +1,35 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/arearenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN12AreaRenderer11SeriesStyleC1Ev": ["address"],
+    "ritual_get_12AreaRenderer11SeriesStyle5color": ["address", "address"],
+    "ritual_set_12AreaRenderer11SeriesStyle5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer11SeriesStyle8gradient": [
+      "address", "address"
+    ],
+    "ritual_set_12AreaRenderer11SeriesStyle8gradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer11SeriesStyle11borderColor": [
+      "address", "address"
+    ],
+    "ritual_set_12AreaRenderer11SeriesStyle11borderColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer11SeriesStyle11borderWidth": [
+      "double", "address"
+    ],
+    "ritual_set_12AreaRenderer11SeriesStyle11borderWidth": [
+      "nothing", "address", "double"
+    ]
+  }
+}

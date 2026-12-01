@@ -40,15 +40,15 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   call so far, 6 names in all: 'type', 'createShader', 'compare', 'flags',
   'setFlag', 'viewCount'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGMaterial that Python can read are
-  attributes, 1 in all: 'm_flags'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'm_flags', 'm_reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGMaterial::~QSGMaterial()': the destructor: Python never removes
     a C++ QSGMaterial.
-  - Qt's 'reads the data member void * QSGMaterial::m_reserved': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSGMaterial::m_reserved': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -144,6 +144,7 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_flags = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
@@ -160,6 +161,14 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     return QSGMaterial.Flags(self.uglySide.call(
         'ritual_get_11QSGMaterial7m_flags',
     ))
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSGMaterial::m_reserved'.
+    """
+    #  reads the data member void * QSGMaterial::m_reserved
+    return self.uglySide.call('ritual_get_11QSGMaterial10m_reserved')
 
   def type(self) -> Optional[QSGMaterialType]:
     """

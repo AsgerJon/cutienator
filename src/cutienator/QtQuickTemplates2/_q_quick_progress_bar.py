@@ -44,12 +44,13 @@ class QQuickProgressBar(QQuickControl):
   -----------
 
   Every function of Qt's QQuickProgressBar that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'from_', 'setFrom',
+  can call so far, 22 names in all: 'metaObject', 'tr', 'from_', 'setFrom',
   'to', 'setTo', 'value', 'setValue', 'position', 'visualPosition',
   'isIndeterminate', 'setIndeterminate', 'fromChanged', 'toChanged',
   'valueChanged', 'positionChanged', 'visualPositionChanged',
   'indeterminateChanged', 'mirrorChange', 'componentComplete',
-  'accessibleRole'. It can be made from Python, in 1 way; see '__init__'.
+  'accessibleRole', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +59,9 @@ class QQuickProgressBar(QQuickControl):
     own inner workings.
   - Qt's 'int QQuickProgressBar::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickProgressBarPrivate *QQuickProgressBar::d_func()': gives
-    'QQuickProgressBarPrivate', which has no cute class yet.
   - Qt's 'const QQuickProgressBarPrivate *QQuickProgressBar::d_func() const':
-    gives 'QQuickProgressBarPrivate', which has no cute class yet.
+    takes in Python what 'QQuickProgressBarPrivate
+    *QQuickProgressBar::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -138,6 +138,12 @@ class QQuickProgressBar(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickProgressBar'
+  #  The signals Qt declares in QQuickProgressBar, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fromChanged', 'toChanged', 'valueChanged', 'positionChanged',
+      'visualPositionChanged', 'indeterminateChanged',
+  )
 
   #  Fallback Variables
 
@@ -468,3 +474,19 @@ class QQuickProgressBar(QQuickControl):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQuickProgressBar17componentCompleteEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickProgressBarPrivate *QQuickProgressBar::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickprogressbar.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickProgressBarPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickProgressBarPrivate *QQuickProgressBar::d_func()
+    return self.uglySide.call('ritual_ZN17QQuickProgressBar6d_funcEv')

@@ -15,6 +15,11 @@
 //  'QQC2::style' that Qt's library offers not, and the template 'control'.
 //  No include of QtWidgets, whose 'QStyle' would be ambiguous with that of
 //  QQC2 under the header's 'using'.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -1004,6 +1009,1329 @@ bool ritual_ZN15QQuickStyleItem5eventEP6QEvent(
     QQuickStyleItem *self,
     QEvent *event) {
   return self->event(event);
+}
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+#include <QtQuick/QtQuick>
+#include <QtQuick/qquickitem.h>
+#include <QtQuickNativeStyle/QtQuickNativeStyle>
+#include <QtCore/qpoint.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmetaobject.h>
+#include <QtGui/qimage.h>
+#include <cstring>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickTemplates2/private/qquickbutton_p.h>
+#include <QtQuickTemplates2/private/qquickcontrol_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitembutton_p.h>
+#include <QtQuick/private/qquickwindow_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  Edited by hand on 2026-11-30: the pieces of qquickstyleitem.cpp
+//  taken here are taken out: this file holds the whole of that
+//  file already.
+
+//  -----------------------------------------------------------------------
+
+//  Only a class built on QQuickStyleItem may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQQuickStyleItem : QQuickStyleItem {
+  using QQuickStyleItem::updatePaintNode;
+  using QQuickStyleItem::geometryChange;
+  using QQuickStyleItem::itemChange;
+  using QQuickStyleItem::connectToControl;
+};
+
+//  A QQuickStyleItem that Python can take functions over in. Every QQuickStyleItem
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef const QFont * (*CuteQQuickStyleItemCall0)(const void *, QQuickItem *, int *);
+typedef void (*CuteQQuickStyleItemCall1)(const void *, int *);
+typedef void * (*CuteQQuickStyleItemCall2)(const void *, QSGNode *, QQuickItem::UpdatePaintNodeData *, int *);
+typedef void (*CuteQQuickStyleItemCall3)(const void *, const QRectF *, const QRectF *, int *);
+typedef void (*CuteQQuickStyleItemCall4)(const void *, int, const QQuickItem::ItemChangeData *, int *);
+typedef void (*CuteQQuickStyleItemCall5)(const void *, int *);
+typedef void (*CuteQQuickStyleItemCall6)(const void *, int *);
+typedef void (*CuteQQuickStyleItemCall7)(const void *, QPainter *, int *);
+typedef const StyleItemGeometry * (*CuteQQuickStyleItemCall8)(const void *, int *);
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQQuickStyleItemCall9)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+typedef const QRectF * (*CuteQQuickStyleItemCall10)(const void *, int *);
+typedef const QRectF * (*CuteQQuickStyleItemCall11)(const void *, int *);
+typedef bool (*CuteQQuickStyleItemCall12)(const void *, const QPointF *, int *);
+#if QT_CONFIG(im)
+typedef const QVariant * (*CuteQQuickStyleItemCall13)(const void *, int, int *);
+#endif  // QT_CONFIG(im)
+typedef bool (*CuteQQuickStyleItemCall14)(const void *, int *);
+typedef void * (*CuteQQuickStyleItemCall15)(const void *, int *);
+typedef void (*CuteQQuickStyleItemCall16)(const void *, int *);
+typedef void (*CuteQQuickStyleItemCall17)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall18)(const void *, QKeyEvent *, int *);
+#if QT_CONFIG(im)
+typedef void (*CuteQQuickStyleItemCall19)(const void *, QInputMethodEvent *, int *);
+#endif  // QT_CONFIG(im)
+typedef void (*CuteQQuickStyleItemCall20)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall21)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall22)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall23)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall24)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall25)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall26)(const void *, int *);
+typedef void (*CuteQQuickStyleItemCall27)(const void *, int *);
+#if QT_CONFIG(wheelevent)
+typedef void (*CuteQQuickStyleItemCall28)(const void *, QWheelEvent *, int *);
+#endif  // QT_CONFIG(wheelevent)
+typedef void (*CuteQQuickStyleItemCall29)(const void *, QTouchEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall30)(const void *, QHoverEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall31)(const void *, QHoverEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall32)(const void *, QHoverEvent *, int *);
+#if QT_CONFIG(quick_draganddrop)
+typedef void (*CuteQQuickStyleItemCall33)(const void *, QDragEnterEvent *, int *);
+#endif  // QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+typedef void (*CuteQQuickStyleItemCall34)(const void *, QDragMoveEvent *, int *);
+#endif  // QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+typedef void (*CuteQQuickStyleItemCall35)(const void *, QDragLeaveEvent *, int *);
+#endif  // QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+typedef void (*CuteQQuickStyleItemCall36)(const void *, QDropEvent *, int *);
+#endif  // QT_CONFIG(quick_draganddrop)
+typedef bool (*CuteQQuickStyleItemCall37)(const void *, QQuickItem *, QEvent *, int *);
+typedef void (*CuteQQuickStyleItemCall38)(const void *, int *);
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQQuickStyleItemCall39)(const void *, QObject *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickStyleItemCall40)(const void *, QTimerEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickStyleItemCall41)(const void *, QChildEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickStyleItemCall42)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickStyleItemCall43)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickStyleItemCall44)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+class CuteQQuickStyleItem : public QQuickStyleItem {
+public:
+  using QQuickStyleItem::QQuickStyleItem;
+  void *taken[45] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK15QQuickStyleItem9styleFontEP10QQuickItem")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
+      taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem15updatePaintNodeEP7QSGNodePNS_19UpdatePaintNodeDataE")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem14geometryChangeERK6QRectFS2_")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem10itemChangeENS_10ItemChangeERKNS_14ItemChangeDataE")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem12updatePolishEv")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QQuickStyleItem16connectToControlEv")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QQuickStyleItem10paintEventEP8QPainter")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN15QQuickStyleItem17calculateGeometryEv")) {
+      taken[8] = call;
+      return true;
+    }
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZNK10QQuickItem12boundingRectEv")) {
+      taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QQuickItem8clipRectEv")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QQuickItem8containsERK7QPointF")) {
+      taken[12] = call;
+      return true;
+    }
+#if QT_CONFIG(im)
+    if (!std::strcmp(key, "_ZNK10QQuickItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+      taken[13] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(im)
+    if (!std::strcmp(key, "_ZNK10QQuickItem17isTextureProviderEv")) {
+      taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QQuickItem15textureProviderEv")) {
+      taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
+      taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem13keyPressEventEP9QKeyEvent")) {
+      taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem15keyReleaseEventEP9QKeyEvent")) {
+      taken[18] = call;
+      return true;
+    }
+#if QT_CONFIG(im)
+    if (!std::strcmp(key, "_ZN10QQuickItem16inputMethodEventEP17QInputMethodEvent")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(im)
+    if (!std::strcmp(key, "_ZN10QQuickItem12focusInEventEP11QFocusEvent")) {
+      taken[20] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem13focusOutEventEP11QFocusEvent")) {
+      taken[21] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem15mousePressEventEP11QMouseEvent")) {
+      taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem14mouseMoveEventEP11QMouseEvent")) {
+      taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem17mouseReleaseEventEP11QMouseEvent")) {
+      taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem21mouseDoubleClickEventEP11QMouseEvent")) {
+      taken[25] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem16mouseUngrabEventEv")) {
+      taken[26] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem16touchUngrabEventEv")) {
+      taken[27] = call;
+      return true;
+    }
+#if QT_CONFIG(wheelevent)
+    if (!std::strcmp(key, "_ZN10QQuickItem10wheelEventEP11QWheelEvent")) {
+      taken[28] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(wheelevent)
+    if (!std::strcmp(key, "_ZN10QQuickItem10touchEventEP11QTouchEvent")) {
+      taken[29] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem15hoverEnterEventEP11QHoverEvent")) {
+      taken[30] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem14hoverMoveEventEP11QHoverEvent")) {
+      taken[31] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem15hoverLeaveEventEP11QHoverEvent")) {
+      taken[32] = call;
+      return true;
+    }
+#if QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem14dragEnterEventEP15QDragEnterEvent")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent")) {
+      taken[34] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent")) {
+      taken[35] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem9dropEventEP10QDropEvent")) {
+      taken[36] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem21childMouseEventFilterEPS_P6QEvent")) {
+      taken[37] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem16releaseResourcesEv")) {
+      taken[38] = call;
+      return true;
+    }
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+      taken[39] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+      taken[40] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[41] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[42] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[43] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[44] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+    return false;
+  }
+
+  //  QFont QQuickStyleItem::styleFont(QQuickItem *control) const
+  QFont styleFont(QQuickItem *control) const override {
+    if (taken[0]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall0 call = reinterpret_cast<CuteQQuickStyleItemCall0>(taken[0]);
+      const QFont * given = call(this, control, &handled);
+      if (handled && given) return *given;
+    }
+    return QQuickStyleItem::styleFont(control);
+  }
+
+  //  void QQuickStyleItem::componentComplete()
+  void componentComplete() override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall1 call = reinterpret_cast<CuteQQuickStyleItemCall1>(taken[1]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickStyleItem::componentComplete();
+  }
+
+  //  QSGNode *QQuickStyleItem::updatePaintNode(QSGNode *oldNode,
+  //      QQuickItem::UpdatePaintNodeData *updatePaintNodeData)
+  QSGNode *updatePaintNode(
+      QSGNode *oldNode,
+      QQuickItem::UpdatePaintNodeData *updatePaintNodeData) override {
+    if (taken[2]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall2 call = reinterpret_cast<CuteQQuickStyleItemCall2>(taken[2]);
+      void * given = call(this, oldNode, updatePaintNodeData, &handled);
+      if (handled) return static_cast<QSGNode *>(given);
+    }
+    return QQuickStyleItem::updatePaintNode(oldNode, updatePaintNodeData);
+  }
+
+  //  void QQuickStyleItem::geometryChange(const QRectF &newGeometry, const
+  //      QRectF &oldGeometry)
+  void geometryChange(
+      const QRectF &newGeometry,
+      const QRectF &oldGeometry) override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall3 call = reinterpret_cast<CuteQQuickStyleItemCall3>(taken[3]);
+      call(this, &newGeometry, &oldGeometry, &handled);
+      if (handled) return;
+    }
+    QQuickStyleItem::geometryChange(newGeometry, oldGeometry);
+  }
+
+  //  void QQuickStyleItem::itemChange(ItemChange change, const
+  //      ItemChangeData &data)
+  void itemChange(
+      QQuickItem::ItemChange change,
+      const QQuickItem::ItemChangeData &data) override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall4 call = reinterpret_cast<CuteQQuickStyleItemCall4>(taken[4]);
+      call(this, static_cast<int>(change), &data, &handled);
+      if (handled) return;
+    }
+    QQuickStyleItem::itemChange(change, data);
+  }
+
+  //  void QQuickStyleItem::updatePolish()
+  void updatePolish() override {
+    if (taken[5]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall5 call = reinterpret_cast<CuteQQuickStyleItemCall5>(taken[5]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickStyleItem::updatePolish();
+  }
+
+  //  void QQuickStyleItem::connectToControl() const
+  void connectToControl() const override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall6 call = reinterpret_cast<CuteQQuickStyleItemCall6>(taken[6]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickStyleItem::connectToControl();
+  }
+
+  //  void QQuickStyleItem::paintEvent(QPainter *painter) const
+  void paintEvent(QPainter *painter) const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall7 call = reinterpret_cast<CuteQQuickStyleItemCall7>(taken[7]);
+      call(this, painter, &handled);
+      if (handled) return;
+    }
+  }
+
+  //  StyleItemGeometry QQuickStyleItem::calculateGeometry()
+  StyleItemGeometry calculateGeometry() override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall8 call = reinterpret_cast<CuteQQuickStyleItemCall8>(taken[8]);
+      const StyleItemGeometry * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return {};
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QQuickStyleItem::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall9 call = reinterpret_cast<CuteQQuickStyleItemCall9>(taken[9]);
+      bool given = call(this, event, &handled);
+      if (handled) return given;
+    }
+    return QQuickStyleItem::event(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+  //  QRectF QQuickItem::boundingRect() const
+  QRectF boundingRect() const override {
+    if (taken[10]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall10 call = reinterpret_cast<CuteQQuickStyleItemCall10>(taken[10]);
+      const QRectF * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QQuickItem::boundingRect();
+  }
+
+  //  QRectF QQuickItem::clipRect() const
+  QRectF clipRect() const override {
+    if (taken[11]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall11 call = reinterpret_cast<CuteQQuickStyleItemCall11>(taken[11]);
+      const QRectF * given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return QQuickItem::clipRect();
+  }
+
+  //  bool QQuickItem::contains(const QPointF &point) const
+  bool contains(const QPointF &point) const override {
+    if (taken[12]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall12 call = reinterpret_cast<CuteQQuickStyleItemCall12>(taken[12]);
+      bool given = call(this, &point, &handled);
+      if (handled) return given;
+    }
+    return QQuickItem::contains(point);
+  }
+
+#if QT_CONFIG(im)
+  //  QVariant QQuickItem::inputMethodQuery(Qt::InputMethodQuery query)
+  //      const
+  QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
+    if (taken[13]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall13 call = reinterpret_cast<CuteQQuickStyleItemCall13>(taken[13]);
+      const QVariant * given = call(this, static_cast<int>(query), &handled);
+      if (handled && given) return *given;
+    }
+    return QQuickItem::inputMethodQuery(query);
+  }
+#endif  // QT_CONFIG(im)
+
+  //  bool QQuickItem::isTextureProvider() const
+  bool isTextureProvider() const override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall14 call = reinterpret_cast<CuteQQuickStyleItemCall14>(taken[14]);
+      bool given = call(this, &handled);
+      if (handled) return given;
+    }
+    return QQuickItem::isTextureProvider();
+  }
+
+  //  QSGTextureProvider *QQuickItem::textureProvider() const
+  QSGTextureProvider *textureProvider() const override {
+    if (taken[15]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall15 call = reinterpret_cast<CuteQQuickStyleItemCall15>(taken[15]);
+      void * given = call(this, &handled);
+      if (handled) return static_cast<QSGTextureProvider *>(given);
+    }
+    return QQuickItem::textureProvider();
+  }
+
+  //  void QQuickItem::classBegin()
+  void classBegin() override {
+    if (taken[16]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall16 call = reinterpret_cast<CuteQQuickStyleItemCall16>(taken[16]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickItem::classBegin();
+  }
+
+  //  void QQuickItem::keyPressEvent(QKeyEvent *event)
+  void keyPressEvent(QKeyEvent *event) override {
+    if (taken[17]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall17 call = reinterpret_cast<CuteQQuickStyleItemCall17>(taken[17]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::keyPressEvent(event);
+  }
+
+  //  void QQuickItem::keyReleaseEvent(QKeyEvent *event)
+  void keyReleaseEvent(QKeyEvent *event) override {
+    if (taken[18]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall18 call = reinterpret_cast<CuteQQuickStyleItemCall18>(taken[18]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::keyReleaseEvent(event);
+  }
+
+#if QT_CONFIG(im)
+  //  void QQuickItem::inputMethodEvent(QInputMethodEvent *a0)
+  void inputMethodEvent(QInputMethodEvent *a0) override {
+    if (taken[19]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall19 call = reinterpret_cast<CuteQQuickStyleItemCall19>(taken[19]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::inputMethodEvent(a0);
+  }
+#endif  // QT_CONFIG(im)
+
+  //  void QQuickItem::focusInEvent(QFocusEvent *a0)
+  void focusInEvent(QFocusEvent *a0) override {
+    if (taken[20]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall20 call = reinterpret_cast<CuteQQuickStyleItemCall20>(taken[20]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::focusInEvent(a0);
+  }
+
+  //  void QQuickItem::focusOutEvent(QFocusEvent *a0)
+  void focusOutEvent(QFocusEvent *a0) override {
+    if (taken[21]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall21 call = reinterpret_cast<CuteQQuickStyleItemCall21>(taken[21]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::focusOutEvent(a0);
+  }
+
+  //  void QQuickItem::mousePressEvent(QMouseEvent *event)
+  void mousePressEvent(QMouseEvent *event) override {
+    if (taken[22]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall22 call = reinterpret_cast<CuteQQuickStyleItemCall22>(taken[22]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::mousePressEvent(event);
+  }
+
+  //  void QQuickItem::mouseMoveEvent(QMouseEvent *event)
+  void mouseMoveEvent(QMouseEvent *event) override {
+    if (taken[23]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall23 call = reinterpret_cast<CuteQQuickStyleItemCall23>(taken[23]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::mouseMoveEvent(event);
+  }
+
+  //  void QQuickItem::mouseReleaseEvent(QMouseEvent *event)
+  void mouseReleaseEvent(QMouseEvent *event) override {
+    if (taken[24]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall24 call = reinterpret_cast<CuteQQuickStyleItemCall24>(taken[24]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::mouseReleaseEvent(event);
+  }
+
+  //  void QQuickItem::mouseDoubleClickEvent(QMouseEvent *event)
+  void mouseDoubleClickEvent(QMouseEvent *event) override {
+    if (taken[25]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall25 call = reinterpret_cast<CuteQQuickStyleItemCall25>(taken[25]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::mouseDoubleClickEvent(event);
+  }
+
+  //  void QQuickItem::mouseUngrabEvent()
+  void mouseUngrabEvent() override {
+    if (taken[26]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall26 call = reinterpret_cast<CuteQQuickStyleItemCall26>(taken[26]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickItem::mouseUngrabEvent();
+  }
+
+  //  void QQuickItem::touchUngrabEvent()
+  void touchUngrabEvent() override {
+    if (taken[27]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall27 call = reinterpret_cast<CuteQQuickStyleItemCall27>(taken[27]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickItem::touchUngrabEvent();
+  }
+
+#if QT_CONFIG(wheelevent)
+  //  void QQuickItem::wheelEvent(QWheelEvent *event)
+  void wheelEvent(QWheelEvent *event) override {
+    if (taken[28]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall28 call = reinterpret_cast<CuteQQuickStyleItemCall28>(taken[28]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::wheelEvent(event);
+  }
+#endif  // QT_CONFIG(wheelevent)
+
+  //  void QQuickItem::touchEvent(QTouchEvent *event)
+  void touchEvent(QTouchEvent *event) override {
+    if (taken[29]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall29 call = reinterpret_cast<CuteQQuickStyleItemCall29>(taken[29]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::touchEvent(event);
+  }
+
+  //  void QQuickItem::hoverEnterEvent(QHoverEvent *event)
+  void hoverEnterEvent(QHoverEvent *event) override {
+    if (taken[30]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall30 call = reinterpret_cast<CuteQQuickStyleItemCall30>(taken[30]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::hoverEnterEvent(event);
+  }
+
+  //  void QQuickItem::hoverMoveEvent(QHoverEvent *event)
+  void hoverMoveEvent(QHoverEvent *event) override {
+    if (taken[31]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall31 call = reinterpret_cast<CuteQQuickStyleItemCall31>(taken[31]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::hoverMoveEvent(event);
+  }
+
+  //  void QQuickItem::hoverLeaveEvent(QHoverEvent *event)
+  void hoverLeaveEvent(QHoverEvent *event) override {
+    if (taken[32]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall32 call = reinterpret_cast<CuteQQuickStyleItemCall32>(taken[32]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QQuickItem::hoverLeaveEvent(event);
+  }
+
+#if QT_CONFIG(quick_draganddrop)
+  //  void QQuickItem::dragEnterEvent(QDragEnterEvent *a0)
+  void dragEnterEvent(QDragEnterEvent *a0) override {
+    if (taken[33]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall33 call = reinterpret_cast<CuteQQuickStyleItemCall33>(taken[33]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::dragEnterEvent(a0);
+  }
+#endif  // QT_CONFIG(quick_draganddrop)
+
+#if QT_CONFIG(quick_draganddrop)
+  //  void QQuickItem::dragMoveEvent(QDragMoveEvent *a0)
+  void dragMoveEvent(QDragMoveEvent *a0) override {
+    if (taken[34]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall34 call = reinterpret_cast<CuteQQuickStyleItemCall34>(taken[34]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::dragMoveEvent(a0);
+  }
+#endif  // QT_CONFIG(quick_draganddrop)
+
+#if QT_CONFIG(quick_draganddrop)
+  //  void QQuickItem::dragLeaveEvent(QDragLeaveEvent *a0)
+  void dragLeaveEvent(QDragLeaveEvent *a0) override {
+    if (taken[35]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall35 call = reinterpret_cast<CuteQQuickStyleItemCall35>(taken[35]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::dragLeaveEvent(a0);
+  }
+#endif  // QT_CONFIG(quick_draganddrop)
+
+#if QT_CONFIG(quick_draganddrop)
+  //  void QQuickItem::dropEvent(QDropEvent *a0)
+  void dropEvent(QDropEvent *a0) override {
+    if (taken[36]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall36 call = reinterpret_cast<CuteQQuickStyleItemCall36>(taken[36]);
+      call(this, a0, &handled);
+      if (handled) return;
+    }
+    QQuickItem::dropEvent(a0);
+  }
+#endif  // QT_CONFIG(quick_draganddrop)
+
+  //  bool QQuickItem::childMouseEventFilter(QQuickItem *a0, QEvent *a1)
+  bool childMouseEventFilter(QQuickItem *a0, QEvent *a1) override {
+    if (taken[37]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall37 call = reinterpret_cast<CuteQQuickStyleItemCall37>(taken[37]);
+      bool given = call(this, a0, a1, &handled);
+      if (handled) return given;
+    }
+    return QQuickItem::childMouseEventFilter(a0, a1);
+  }
+
+  //  void QQuickItem::releaseResources()
+  void releaseResources() override {
+    if (taken[38]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall38 call = reinterpret_cast<CuteQQuickStyleItemCall38>(taken[38]);
+      call(this, &handled);
+      if (handled) return;
+    }
+    QQuickItem::releaseResources();
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::eventFilter(QObject *watched, QEvent *event)
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (taken[39]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall39 call = reinterpret_cast<CuteQQuickStyleItemCall39>(taken[39]);
+      bool given = call(this, watched, event, &handled);
+      if (handled) return given;
+    }
+    return QObject::eventFilter(watched, event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::timerEvent(QTimerEvent *event)
+  void timerEvent(QTimerEvent *event) override {
+    if (taken[40]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall40 call = reinterpret_cast<CuteQQuickStyleItemCall40>(taken[40]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::timerEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::childEvent(QChildEvent *event)
+  void childEvent(QChildEvent *event) override {
+    if (taken[41]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall41 call = reinterpret_cast<CuteQQuickStyleItemCall41>(taken[41]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::childEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::customEvent(QEvent *event)
+  void customEvent(QEvent *event) override {
+    if (taken[42]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall42 call = reinterpret_cast<CuteQQuickStyleItemCall42>(taken[42]);
+      call(this, event, &handled);
+      if (handled) return;
+    }
+    QObject::customEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::connectNotify(const QMetaMethod &signal)
+  void connectNotify(const QMetaMethod &signal) override {
+    if (taken[43]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall43 call = reinterpret_cast<CuteQQuickStyleItemCall43>(taken[43]);
+      call(this, &signal, &handled);
+      if (handled) return;
+    }
+    QObject::connectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::disconnectNotify(const QMetaMethod &signal)
+  void disconnectNotify(const QMetaMethod &signal) override {
+    if (taken[44]) {
+      int handled = 0;
+      CuteQQuickStyleItemCall44 call = reinterpret_cast<CuteQQuickStyleItemCall44>(taken[44]);
+      call(this, &signal, &handled);
+      if (handled) return;
+    }
+    QObject::disconnectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+};
+
+//  qreal QQuickStyleItem::contentWidth()
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZN15QQuickStyleItem12contentWidthEv(QQuickStyleItem *self) {
+  return self->contentWidth();
+}
+
+//  void QQuickStyleItem::setContentWidth(qreal contentWidth)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem15setContentWidthEd(
+    QQuickStyleItem *self,
+    qreal contentWidth) {
+  self->setContentWidth(contentWidth);
+}
+
+//  qreal QQuickStyleItem::contentHeight()
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZN15QQuickStyleItem13contentHeightEv(QQuickStyleItem *self) {
+  return self->contentHeight();
+}
+
+//  void QQuickStyleItem::setContentHeight(qreal contentHeight)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem16setContentHeightEd(
+    QQuickStyleItem *self,
+    qreal contentHeight) {
+  self->setContentHeight(contentHeight);
+}
+
+//  QQuickStyleMargins QQuickStyleItem::contentPadding() const
+extern "C" Q_DECL_EXPORT
+QQuickStyleMargins *ritual_ZNK15QQuickStyleItem14contentPaddingEv(
+    const QQuickStyleItem *self) {
+  return new QQuickStyleMargins(self->contentPadding());
+}
+
+//  QQuickStyleMargins QQuickStyleItem::layoutMargins() const
+extern "C" Q_DECL_EXPORT
+QQuickStyleMargins *ritual_ZNK15QQuickStyleItem13layoutMarginsEv(
+    const QQuickStyleItem *self) {
+  return new QQuickStyleMargins(self->layoutMargins());
+}
+
+//  QSize QQuickStyleItem::minimumSize() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK15QQuickStyleItem11minimumSizeEv(
+    const QQuickStyleItem *self) {
+  return new QSize(self->minimumSize());
+}
+
+//  QSize QQuickStyleItem::imageSize() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK15QQuickStyleItem9imageSizeEv(const QQuickStyleItem *self) {
+  return new QSize(self->imageSize());
+}
+
+//  qreal QQuickStyleItem::focusFrameRadius() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK15QQuickStyleItem16focusFrameRadiusEv(
+    const QQuickStyleItem *self) {
+  return self->focusFrameRadius();
+}
+
+//  void QQuickStyleItem::markGeometryDirty()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem17markGeometryDirtyEv(QQuickStyleItem *self) {
+  self->markGeometryDirty();
+}
+
+//  void QQuickStyleItem::markImageDirty()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem14markImageDirtyEv(QQuickStyleItem *self) {
+  self->markImageDirty();
+}
+
+//  void QQuickStyleItem::controlChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem14controlChangedEv(QQuickStyleItem *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuickStyleItem")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "controlChanged()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "controlChanged()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuickStyleItem::contentPaddingChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem21contentPaddingChangedEv(
+    QQuickStyleItem *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuickStyleItem")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "contentPaddingChanged()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "contentPaddingChanged()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuickStyleItem::layoutMarginsChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem20layoutMarginsChangedEv(
+    QQuickStyleItem *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuickStyleItem")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "layoutMarginsChanged()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "layoutMarginsChanged()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuickStyleItem::fontChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem11fontChangedEv(QQuickStyleItem *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuickStyleItem")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "fontChanged()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "fontChanged()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  void QQuickStyleItem::minimumSizeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem18minimumSizeChangedEv(
+    QQuickStyleItem *self) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QQuickStyleItem")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "minimumSizeChanged()").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "minimumSizeChanged()");
+  void *arguments[] = {
+      nullptr,
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN15QQuickStyleItem11controlSizeEP10QQuickItem(QQuickItem *item) {
+  return static_cast<int>(QQuickStyleItem::controlSize(item).toInt());
+}
+
+//  void QQuickStyleItem::initStyleOptionBase(QStyleOption &styleOption)
+//      const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK15QQuickStyleItem19initStyleOptionBaseERN4QQC212QStyleOptionE(
+    const QQuickStyleItem *self,
+    QStyleOption *styleOption) {
+  self->initStyleOptionBase(*styleOption);
+}
+
+//  void QQuickStyleItem::paintControlToImage()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem19paintControlToImageEv(
+    QQuickStyleItem *self) {
+  self->paintControlToImage();
+}
+
+//  int QQuickStyleItem::dprAlignedSize(const int size) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK15QQuickStyleItem14dprAlignedSizeEi(
+    const QQuickStyleItem *self,
+    int size) {
+  return self->dprAlignedSize(size);
+}
+
+#if defined(QT_DEBUG)
+//  void QQuickStyleItem::addDebugInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQuickStyleItem12addDebugInfoEv(QQuickStyleItem *self) {
+  self->addDebugInfo();
+}
+#endif  // defined(QT_DEBUG)
+
+#if defined(QT_DEBUG)
+//  reads the data member DebugFlags QQuickStyleItem::m_debugFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickStyleItem12m_debugFlags(QQuickStyleItem *self) {
+  return static_cast<int>(self->m_debugFlags.toInt());
+}
+#endif  // defined(QT_DEBUG)
+
+#if defined(QT_DEBUG)
+//  writes the data member DebugFlags QQuickStyleItem::m_debugFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem12m_debugFlags(
+    QQuickStyleItem *self,
+    int value) {
+  self->m_debugFlags = QFlags<QQuickStyleItem::DebugFlag>::fromInt(value);
+}
+#endif  // defined(QT_DEBUG)
+
+//  reads the data member OverrideState QQuickStyleItem::m_overrideState
+extern "C" Q_DECL_EXPORT
+QQuickStyleItem::OverrideState ritual_get_15QQuickStyleItem15m_overrideState(
+    QQuickStyleItem *self) {
+  return self->m_overrideState;
+}
+
+//  writes the data member OverrideState QQuickStyleItem::m_overrideState
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem15m_overrideState(
+    QQuickStyleItem *self,
+    QQuickStyleItem::OverrideState value) {
+  self->m_overrideState = value;
+}
+
+//  reads the data member QImage QQuickStyleItem::m_paintedImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_15QQuickStyleItem14m_paintedImage(QQuickStyleItem *self) {
+  return &self->m_paintedImage;
+}
+
+//  writes the data member QImage QQuickStyleItem::m_paintedImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem14m_paintedImage(
+    QQuickStyleItem *self,
+    const QImage *value) {
+  self->m_paintedImage = *value;
+}
+
+//  reads the data member StyleItemGeometry
+//      QQuickStyleItem::m_styleItemGeometry
+extern "C" Q_DECL_EXPORT
+StyleItemGeometry *ritual_get_15QQuickStyleItem19m_styleItemGeometry(
+    QQuickStyleItem *self) {
+  return &self->m_styleItemGeometry;
+}
+
+//  writes the data member StyleItemGeometry
+//      QQuickStyleItem::m_styleItemGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem19m_styleItemGeometry(
+    QQuickStyleItem *self,
+    const StyleItemGeometry *value) {
+  self->m_styleItemGeometry = *value;
+}
+
+//  reads the data member QSizeF QQuickStyleItem::m_contentSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_15QQuickStyleItem13m_contentSize(QQuickStyleItem *self) {
+  return &self->m_contentSize;
+}
+
+//  writes the data member QSizeF QQuickStyleItem::m_contentSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem13m_contentSize(
+    QQuickStyleItem *self,
+    const QSizeF *value) {
+  self->m_contentSize = *value;
+}
+
+//  reads the data member DirtyFlags QQuickStyleItem::m_dirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickStyleItem7m_dirty(QQuickStyleItem *self) {
+  return static_cast<int>(self->m_dirty.toInt());
+}
+
+//  writes the data member DirtyFlags QQuickStyleItem::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem7m_dirty(QQuickStyleItem *self, int value) {
+  self->m_dirty = QFlags<QQuickStyleItem::DirtyFlag>::fromInt(value);
+}
+
+//  reads the data member bool QQuickStyleItem::m_useNinePatchImage
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickStyleItem19m_useNinePatchImage(
+    QQuickStyleItem *self) {
+  return self->m_useNinePatchImage;
+}
+
+//  writes the data member bool QQuickStyleItem::m_useNinePatchImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem19m_useNinePatchImage(
+    QQuickStyleItem *self,
+    bool value) {
+  self->m_useNinePatchImage = value;
+}
+
+//  reads the data member bool QQuickStyleItem::m_polishing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickStyleItem11m_polishing(QQuickStyleItem *self) {
+  return self->m_polishing;
+}
+
+//  writes the data member bool QQuickStyleItem::m_polishing
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem11m_polishing(
+    QQuickStyleItem *self,
+    bool value) {
+  self->m_polishing = value;
+}
+
+//  reads the data member QQuickWindow * QQuickStyleItem::m_connectedWindow
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_15QQuickStyleItem17m_connectedWindow(
+    QQuickStyleItem *self) {
+  return self->m_connectedWindow;
+}
+
+//  writes the data member QQuickWindow * QQuickStyleItem::m_connectedWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem17m_connectedWindow(
+    QQuickStyleItem *self,
+    QQuickWindow *value) {
+  self->m_connectedWindow = value;
+}
+
+#if !(defined(Q_OS_MACOS))
+//  reads the data member int QQuickStyleItem::m_transitionDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickStyleItem20m_transitionDuration(
+    QQuickStyleItem *self) {
+  return self->m_transitionDuration;
+}
+#endif  // !(defined(Q_OS_MACOS))
+
+#if !(defined(Q_OS_MACOS))
+//  writes the data member int QQuickStyleItem::m_transitionDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickStyleItem20m_transitionDuration(
+    QQuickStyleItem *self,
+    int value) {
+  self->m_transitionDuration = value;
+}
+#endif  // !(defined(Q_OS_MACOS))
+
+//  a Python function taken by a CuteQQuickStyleItem, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQuickStyleItem(
+    QQuickStyleItem *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQuickStyleItem *>(self)->take(key, call);
+}
+
+//  QFont QQuickStyleItem::styleFont(QQuickItem *control) const
+extern "C" Q_DECL_EXPORT
+QFont *ritual_own_ZNK15QQuickStyleItem9styleFontEP10QQuickItem(
+    const QQuickStyleItem *self,
+    QQuickItem *control) {
+  return new QFont(self->QQuickStyleItem::styleFont(control));
+}
+
+//  QSGNode *QQuickStyleItem::updatePaintNode(QSGNode *oldNode,
+//      QQuickItem::UpdatePaintNodeData *updatePaintNodeData)
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_own_ZN15QQuickStyleItem15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE(
+    QQuickStyleItem *self,
+    QSGNode *oldNode,
+    QQuickItem::UpdatePaintNodeData *updatePaintNodeData) {
+  return static_cast<OwnQQuickStyleItem *>(self)->OwnQQuickStyleItem::updatePaintNode(
+      oldNode,
+      updatePaintNodeData);
+}
+
+//  void QQuickStyleItem::geometryChange(const QRectF &newGeometry, const
+//      QRectF &oldGeometry)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QQuickStyleItem14geometryChangeERK6QRectFS2_(
+    QQuickStyleItem *self,
+    const QRectF *newGeometry,
+    const QRectF *oldGeometry) {
+  static_cast<OwnQQuickStyleItem *>(self)->OwnQQuickStyleItem::geometryChange(
+      *newGeometry,
+      *oldGeometry);
+}
+
+//  void QQuickStyleItem::itemChange(ItemChange change, const ItemChangeData
+//      &data)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QQuickStyleItem10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE(
+    QQuickStyleItem *self,
+    QQuickItem::ItemChange change,
+    const QQuickItem::ItemChangeData *data) {
+  static_cast<OwnQQuickStyleItem *>(self)->OwnQQuickStyleItem::itemChange(
+      change,
+      *data);
+}
+
+//  void QQuickStyleItem::connectToControl() const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK15QQuickStyleItem16connectToControlEv(
+    const QQuickStyleItem *self) {
+  static_cast<const OwnQQuickStyleItem *>(self)->OwnQQuickStyleItem::connectToControl();
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

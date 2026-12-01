@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qquickmultipointhandler_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN23QQuickMultiPointHandler9PointDataC1Ev": ["address"],
+    "ritual_ZN23QQuickMultiPointHandler9PointDataC1Eyd": [
+      "address", "unsigned long long", "double"
+    ],
+    "ritual_get_23QQuickMultiPointHandler9PointData2id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_23QQuickMultiPointHandler9PointData2id": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_23QQuickMultiPointHandler9PointData5angle": [
+      "double", "address"
+    ],
+    "ritual_set_23QQuickMultiPointHandler9PointData5angle": [
+      "nothing", "address", "double"
+    ]
+  }
+}

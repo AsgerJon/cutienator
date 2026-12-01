@@ -144,6 +144,13 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QCuboidGeometry'
+  #  The signals Qt declares in Qt3DExtras::QCuboidGeometry, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'xExtentChanged', 'yExtentChanged', 'zExtentChanged',
+      'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
+      'xyMeshResolutionChanged',
+  )
 
   #  What C++ makes a Qt3DExtras::QCuboidGeometry of, unasked, where a
   #  Qt3DExtras::QCuboidGeometry is taken: the one argument of each

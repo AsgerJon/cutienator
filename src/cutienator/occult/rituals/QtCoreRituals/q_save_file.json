@@ -30,9 +30,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZNK9QSaveFile19directWriteFallbackEv": ["bool", "address"],
-    "ritual_ZNK9QSaveFile18filesystemFileNameB5cxx11Ev": [
-      "address", "address"
-    ],
+    "ritual_ZNK9QSaveFile18filesystemFileNameB5cxx11Ev": ["text", "address"],
     "ritual_ZN9QSaveFile9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ],

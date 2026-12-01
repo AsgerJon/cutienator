@@ -1,0 +1,31 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQml/6.12.0/QtQml/private/qv4bytecodegenerator_p.h, Qt 6.12.0. Changes
+//  made here are lost.
+#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/QtQml>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/6.12.0/QtQml/private/qv4bytecodegenerator_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QV4::Moth::BytecodeGenerator::LabelInfo::LabelInfo()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator::LabelInfo *ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoC1Ev() {
+  return new QV4::Moth::BytecodeGenerator::LabelInfo();
+}
+
+//  reads the data member int
+//      QV4::Moth::BytecodeGenerator::LabelInfo::labelIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator9LabelInfo10labelIndex(
+    QV4::Moth::BytecodeGenerator::LabelInfo *self) {
+  return self->labelIndex;
+}
+
+//  writes the data member int
+//      QV4::Moth::BytecodeGenerator::LabelInfo::labelIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator9LabelInfo10labelIndex(
+    QV4::Moth::BytecodeGenerator::LabelInfo *self,
+    int value) {
+  self->labelIndex = value;
+}

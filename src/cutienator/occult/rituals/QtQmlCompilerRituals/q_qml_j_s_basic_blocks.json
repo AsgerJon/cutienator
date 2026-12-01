@@ -127,6 +127,9 @@
     "ritual_get_17QQmlJSBasicBlocks14m_hadBackJumps": ["bool", "address"],
     "ritual_set_17QQmlJSBasicBlocks14m_hadBackJumps": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN17QQmlJSBasicBlocks16startInstructionEN3QV44Moth5Instr4TypeE": [
+      "int", "address", "int"
     ]
   }
 }

@@ -493,10 +493,15 @@ class QQuickBasicBusyIndicator(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNode *QQuickBasicBusyIndicator::updatePaintNode(QSGNode *oldNode,
     #      UpdatePaintNodeData *a1)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN24QQuickBasicBusyIndicator15updatePaintNodeEP7QSGNodePN10'
-        'QQuickItem19UpdatePaintNodeDataE',
-        self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
+        'QQuickItem19UpdatePaintNodeDataE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QQuickBasicBusyIndicator15updatePaintNodeEP7QSGNo'
+          'dePN10QQuickItem19UpdatePaintNodeDataE')
+    address = self.uglySide.call(
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)

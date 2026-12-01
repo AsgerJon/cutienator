@@ -161,6 +161,9 @@ class PlatformInputContext(QPlatformInputContext):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::PlatformInputContext'
+  #  The signals Qt declares in QtVirtualKeyboard::PlatformInputContext, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('focusObjectChanged',)
 
   #  A C++ QtVirtualKeyboard::PlatformInputContext Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

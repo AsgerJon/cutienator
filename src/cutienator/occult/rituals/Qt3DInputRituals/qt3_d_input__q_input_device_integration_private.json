@@ -14,6 +14,12 @@
     ],
     "ritual_take_Qt3DInput_QInputDeviceIntegrationPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput30QInputDeviceIntegrationPrivate8m_aspect": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput30QInputDeviceIntegrationPrivate8m_aspect": [
+      "nothing", "address", "address"
     ]
   }
 }

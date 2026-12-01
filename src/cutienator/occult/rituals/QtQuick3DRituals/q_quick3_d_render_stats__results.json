@@ -1,0 +1,112 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick3D/6.12.0/QtQuick3D/private/qquick3drenderstats_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QQuick3DRenderStats7ResultsC1Ev": ["address"],
+    "ritual_get_19QQuick3DRenderStats7Results9frameTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results9frameTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results10renderTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results10renderTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results17renderPrepareTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results17renderPrepareTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results8syncTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results8syncTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results20lastCompletedGpuTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results20lastCompletedGpuTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results13drawCallCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results13drawCallCount": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results15drawVertexCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results15drawVertexCount": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results13imageDataSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results13imageDataSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results12meshDataSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results12meshDataSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results15renderPassCount": [
+      "int", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results15renderPassCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results17renderPassDetails": [
+      "text", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results17renderPassDetails": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results14textureDetails": [
+      "text", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results14textureDetails": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results11meshDetails": [
+      "text", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results11meshDetails": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results13pipelineCount": [
+      "int", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results13pipelineCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results22materialGenerationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results22materialGenerationTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results20effectGenerationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results20effectGenerationTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results8rhiStats": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results8rhiStats": [
+      "nothing", "address", "address"
+    ]
+  }
+}

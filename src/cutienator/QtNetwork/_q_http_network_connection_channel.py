@@ -66,30 +66,33 @@ class QHttpNetworkConnectionChannel(QObject):
   'isSocketWriting', 'isSocketWaiting', 'isSocketReading'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QHttpNetworkConnectionChannel that Python
-  can read are attributes, 27 in all: 'socket', 'ssl', 'isInitialized',
+  can read are attributes, 28 in all: 'socket', 'ssl', 'isInitialized',
   'waitingForPotentialAbort', 'needInvokeReceiveReply',
   'needInvokeReadyRead', 'needInvokeSendRequest', 'state', 'request',
   'reply', 'written', 'bytesTotal', 'resendCurrent', 'lastStatus',
   'pendingEncrypt', 'reconnectAttempts', 'authenticator',
   'proxyAuthenticator', 'authenticationCredentialsSent',
   'proxyCredentialsSent', 'switchedToHttp2', 'ignoreAllSslErrors',
-  'ignoreSslErrorsList', 'pipeliningSupported', 'pipeline',
-  'networkLayerPreference', 'proxy'; see the section 'NAMESPACE'.
+  'ignoreSslErrorsList', 'sslConfiguration', 'pipeliningSupported',
+  'pipeline', 'networkLayerPreference', 'proxy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QHttpNetworkConnectionChannel::pipelineInto(HttpMessagePair
     &pair)': names 'HttpMessagePair', which has no cute class yet.
+  - Qt's 'writes the data member std::optional<QSslConfiguration>
+    QHttpNetworkConnectionChannel::sslConfiguration': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  25 of the 53 functions Qt declares: 21 leans on
-  'QHttpNetworkConnectionChannel; 2 not a gap; 1 Qt's library has no name for
-  it, and its code in Qt's source does not compile apart from its file; 1
-  leans on 'vtable for QHttpNetworkConnectionChannel', which Qt's source does
-  not mark for use from outside Qt and has no code for that could be taken.
+  25 of the 53 functions Qt declares: 19 leans on
+  'QHttpNetworkConnectionChannel; 3 leans on 'QHttp2ProtocolHandler; 2 not a
+  gap; 1 leans on 'vtable for QHttpNetworkConnectionChannel', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken.
 
   What to expect
   --------------
@@ -189,6 +192,7 @@ class QHttpNetworkConnectionChannel(QObject):
   switchedToHttp2 = Field()
   ignoreAllSslErrors = Field()
   ignoreSslErrorsList = Field()
+  sslConfiguration = Field()
   pipeliningSupported = Field()
   pipeline = Field()
   networkLayerPreference = Field()
@@ -494,6 +498,22 @@ class QHttpNetworkConnectionChannel(QObject):
     )
     from . import QSslError
     return QList[QSslError]._cuteInside(address, self)
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> Optional[QSslConfiguration]:
+    """
+    Reads Qt's data member 'std::optional<QSslConfiguration>
+    QHttpNetworkConnectionChannel::sslConfiguration'.
+    """
+    #  reads the data member std::optional<QSslConfiguration>
+    #      QHttpNetworkConnectionChannel::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel16sslConfiguration',
+    )
+    if address is None:
+      return None
+    from . import QSslConfiguration
+    return QSslConfiguration._cuteOwning(address)
 
   @pipeliningSupported.GET
   def _getPipeliningSupported(self) -> PipeliningSupport:
@@ -1700,46 +1720,48 @@ class QHttpNetworkConnectionChannel(QObject):
   @staticmethod
   def allDone(*__, **_) -> Never:
     """
-    Qt's 'void QHttpNetworkConnectionChannel::allDone()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'reconnectAttemptsDefault'; did you
-    mean 'reconnectAttempts'?.
+    Qt's 'void QHttpNetworkConnectionChannel::allDone()': leans on
+    'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionChannel.allDone' has no cute function yet. "
-        "Qt's 'void QHttpNetworkConnectionChannel::allDone()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'reconnectAttemptsDefault'; did you mean 'reconnectAttempts'?.")
+        "Qt's 'void QHttpNetworkConnectionChannel::allDone()': leans on "
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def ensureConnection(*__, **_) -> Never:
     """
     Qt's 'bool QHttpNetworkConnectionChannel::ensureConnection()': leans on
-    'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionChannel.ensureConnection' has no cute "
         "function yet. Qt's 'bool "
         "QHttpNetworkConnectionChannel::ensureConnection()': leans on "
-        "'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def init(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionChannel::init()': leans on
-    'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QHttp2ProtocolHandler::QHttp2ProtocolHandler(
+    QHttpNetworkConnectionChannel*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionChannel.init' has no cute function yet. "
         "Qt's 'void QHttpNetworkConnectionChannel::init()': leans on "
-        "'QHttpNetworkConnectionChannel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QHttp2ProtocolHandler::QHttp2ProtocolHandler(QHttpNetworkConnectio"
+        "nChannel*)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken.")
 
   @staticmethod
   def pipelineInto(*__, **_) -> Never:

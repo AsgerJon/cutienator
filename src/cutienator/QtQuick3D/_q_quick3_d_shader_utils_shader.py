@@ -151,6 +151,9 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DShaderUtilsShader'
+  #  The signals Qt declares in QQuick3DShaderUtilsShader, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('shaderChanged', 'stageChanged')
 
   #  A C++ QQuick3DShaderUtilsShader Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see

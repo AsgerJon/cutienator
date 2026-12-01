@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
@@ -33,10 +34,12 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLBuffer that has a ritual and that Python can
-  call so far, 13 names in all: 'swap', 'type', 'usagePattern',
+  call so far, 18 names in all: 'swap', 'type', 'usagePattern',
   'setUsagePattern', 'create', 'isCreated', 'destroy', 'bind', 'release',
-  'bufferId', 'size', 'allocate', 'unmap'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'bufferId', 'size', 'read', 'write', 'allocate', 'map', 'mapRange',
+  'unmap', 'd_func'. It can be made from Python, in 3 ways; see '__init__'.
+  The data members of Qt's QOpenGLBuffer that Python can read are attributes,
+  1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,23 +52,11 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOpenGLBuffer &QOpenGLBuffer::operator=(QOpenGLBuffer &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'bool QOpenGLBuffer::read(int offset, void *data, int count)': names
-    'void', which has no cute class yet.
-  - Qt's 'void QOpenGLBuffer::write(int offset, const void *data, int
-    count)': names 'void', which has no cute class yet.
-  - Qt's 'void QOpenGLBuffer::allocate(const void *data, int count)': names
-    'void', which has no cute class yet.
-  - Qt's 'void *QOpenGLBuffer::map(QOpenGLBuffer::Access access)': gives
-    'void', which has no cute class yet.
-  - Qt's 'void *QOpenGLBuffer::mapRange(int offset, int count,
-    QOpenGLBuffer::RangeAccessFlags access)': gives 'void', which has no cute
-    class yet.
-  - Qt's 'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()': gives
-    'QOpenGLBufferPrivate', which has no cute class yet.
-  - Qt's 'const QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const': gives
-    'QOpenGLBufferPrivate', which has no cute class yet.
-  - Qt's 'reads the data member QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr':
-    gives 'QOpenGLBufferPrivate', which has no cute class yet.
+  - Qt's 'const QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const': takes
+    in Python what 'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()' takes.
+  - Qt's 'writes the data member QOpenGLBufferPrivate *
+    QOpenGLBuffer::d_ptr': a data member of a type Python has no way to hand
+    over yet.
 
   What to expect
   --------------
@@ -79,9 +70,6 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLBuffer back gives a copy the ritual made for
     Python, in a new cute QOpenGLBuffer.
-  - Each name of Qt's QOpenGLBuffer that has no cute function yet, 'd_func',
-    'map', 'mapRange', 'read', 'write', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLBuffer, each a class in here as in
@@ -160,12 +148,26 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLBuffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr'.
+    """
+    #  reads the data member QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr
+    return self.uglySide.call('ritual_get_13QOpenGLBuffer5d_ptr')
 
   def type(self) -> Type:
     """
@@ -425,6 +427,64 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     #  void QOpenGLBuffer::release(QOpenGLBuffer::Type type)
     Rituals.call('ritual_ZN13QOpenGLBuffer7releaseENS_4TypeE', type.value)
 
+  @overload(int, object, int)
+  def read(self, offset: int, data: object, count: int) -> bool:
+    """
+    Calls Qt's 'bool QOpenGLBuffer::read(int offset, void *data, int count)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#read
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  bool QOpenGLBuffer::read(int offset, void *data, int count)
+    data = self._memoryOf(data, None, True)
+    return self.uglySide.call(
+        'ritual_ZN13QOpenGLBuffer4readEiPvi', offset, data[0], count,
+    )
+
+  @overload(int, object, int)
+  def write(self, offset: int, data: object, count: int) -> None:
+    """
+    Calls Qt's 'void QOpenGLBuffer::write(int offset, const void *data, int
+    count)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#write
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGLBuffer::write(int offset, const void *data, int count)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN13QOpenGLBuffer5writeEiPKvi', offset, data[0], count,
+    )
+
   @overload(int)
   def allocate(self, count: int) -> None:
     """
@@ -441,6 +501,95 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     #  void QOpenGLBuffer::allocate(int count)
     self.uglySide.call('ritual_ZN13QOpenGLBuffer8allocateEi', count)
 
+  @overload(object, int)
+  def allocate(self, data: object, count: int) -> None:
+    """
+    Calls Qt's 'void QOpenGLBuffer::allocate(const void *data, int count)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#allocate
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGLBuffer::allocate(const void *data, int count)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN13QOpenGLBuffer8allocateEPKvi', data[0], count,
+    )
+
+  @overload(Access)
+  def map(self, access: Access) -> Optional[int]:
+    """
+    Calls Qt's 'void *QOpenGLBuffer::map(QOpenGLBuffer::Access access)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#map
+
+    Parameters
+    ----------
+
+    access : Access
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QOpenGLBuffer::map(QOpenGLBuffer::Access access)
+    return self.uglySide.call(
+        'ritual_ZN13QOpenGLBuffer3mapENS_6AccessE', access.value,
+    )
+
+  @overload(int, int, RangeAccessFlags)
+  def mapRange(
+      self,
+      offset: int,
+      count: int,
+      access: RangeAccessFlags,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QOpenGLBuffer::mapRange(int offset, int count,
+    QOpenGLBuffer::RangeAccessFlags access)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#mapRange
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    access : RangeAccessFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QOpenGLBuffer::mapRange(int offset, int count,
+    #      QOpenGLBuffer::RangeAccessFlags access)
+    return self.uglySide.call(
+        'ritual_ZN13QOpenGLBuffer8mapRangeEii6QFlagsINS_15RangeAccessFlagEE',
+        offset, count, access.value,
+    )
+
   def unmap(self) -> bool:
     """
     Calls Qt's 'bool QOpenGLBuffer::unmap()'.
@@ -450,63 +599,18 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     #  bool QOpenGLBuffer::unmap()
     return self.uglySide.call('ritual_ZN13QOpenGLBuffer5unmapEv')
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()': gives
-      'QOpenGLBufferPrivate', which has no cute class yet.
-    - Qt's 'const QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const': gives
-      'QOpenGLBufferPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLBuffer.d_func' has no cute function yet. Qt's "
-        "'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()': gives "
-        "'QOpenGLBufferPrivate', which has no cute class yet. Qt's 'const "
-        "QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const': gives "
-        "'QOpenGLBufferPrivate', which has no cute class yet.")
+    Calls Qt's 'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()'.
 
-  @staticmethod
-  def map(*__, **_) -> Never:
-    """
-    Qt's 'void *QOpenGLBuffer::map(QOpenGLBuffer::Access access)': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLBuffer.map' has no cute function yet. Qt's 'void "
-        "*QOpenGLBuffer::map(QOpenGLBuffer::Access access)': gives 'void', "
-        "which has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#d_func
 
-  @staticmethod
-  def mapRange(*__, **_) -> Never:
-    """
-    Qt's 'void *QOpenGLBuffer::mapRange(int offset, int count,
-    QOpenGLBuffer::RangeAccessFlags access)': gives 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLBuffer.mapRange' has no cute function yet. Qt's 'void "
-        "*QOpenGLBuffer::mapRange(int offset, int count, "
-        "QOpenGLBuffer::RangeAccessFlags access)': gives 'void', which has "
-        "no cute class yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLBufferPrivate *', as a number; None
+      when Qt gave back no address.
     """
-    Qt's 'bool QOpenGLBuffer::read(int offset, void *data, int count)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLBuffer.read' has no cute function yet. Qt's 'bool "
-        "QOpenGLBuffer::read(int offset, void *data, int count)': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLBuffer::write(int offset, const void *data, int
-    count)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLBuffer.write' has no cute function yet. Qt's 'void "
-        "QOpenGLBuffer::write(int offset, const void *data, int count)': "
-        "names 'void', which has no cute class yet.")
+    #  QOpenGLBufferPrivate *QOpenGLBuffer::d_func()
+    return self.uglySide.call('ritual_ZN13QOpenGLBuffer6d_funcEv')

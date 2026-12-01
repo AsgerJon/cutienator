@@ -1,0 +1,56 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWidgets/6.12.0/QtWidgets/private/qdockwidget_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN18QDockWidgetPrivate9DragStateC1Ev": ["address"],
+    "ritual_get_18QDockWidgetPrivate9DragState8pressPos": [
+      "address", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState8pressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState14globalPressPos": [
+      "address", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState14globalPressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState16widgetInitialPos": [
+      "address", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState16widgetInitialPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState8dragging": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState8dragging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState10widgetItem": [
+      "address", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState10widgetItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState13ownWidgetItem": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState13ownWidgetItem": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState3nca": ["bool", "address"],
+    "ritual_set_18QDockWidgetPrivate9DragState3nca": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDockWidgetPrivate9DragState8ctrlDrag": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate9DragState8ctrlDrag": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

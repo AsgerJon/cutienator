@@ -50,11 +50,11 @@ class QCustomSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QCustomSeries that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'type', 'dataItems',
+  call so far, 18 names in all: 'metaObject', 'tr', 'type', 'dataItems',
   'delegate', 'setDelegate', 'setCustomSeriesPainter', 'mapX', 'mapY',
   'append', 'insert', 'remove', 'clear', 'delegateChanged',
-  'componentComplete', 'updateDelegate', 'event'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'componentComplete', 'updateDelegate', 'event', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,8 @@ class QCustomSeries(QAbstractSeries):
     removes a C++ QCustomSeries.
   - Qt's 'QCustomSeries::QCustomSeries(QCustomSeriesPrivate &dd, QObject
     *parent)': names 'QCustomSeriesPrivate', which has no cute class yet.
-  - Qt's 'QCustomSeriesPrivate *QCustomSeries::d_func()': gives
-    'QCustomSeriesPrivate', which has no cute class yet.
-  - Qt's 'const QCustomSeriesPrivate *QCustomSeries::d_func() const': gives
-    'QCustomSeriesPrivate', which has no cute class yet.
+  - Qt's 'const QCustomSeriesPrivate *QCustomSeries::d_func() const': takes
+    in Python what 'QCustomSeriesPrivate *QCustomSeries::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -147,6 +145,9 @@ class QCustomSeries(QAbstractSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCustomSeries'
+  #  The signals Qt declares in QCustomSeries, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('delegateChanged',)
 
   #  A C++ QCustomSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -558,3 +559,19 @@ class QCustomSeries(QAbstractSeries):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QCustomSeries5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QCustomSeriesPrivate *QCustomSeries::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcustomseries.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QCustomSeriesPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QCustomSeriesPrivate *QCustomSeries::d_func()
+    return self.uglySide.call('ritual_ZN13QCustomSeries6d_funcEv')

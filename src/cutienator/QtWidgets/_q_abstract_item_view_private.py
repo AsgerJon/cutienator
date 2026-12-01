@@ -20,6 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QItemSelectionModel, QList, QMetaObject
 from . import QAbstractItemView, QAbstractScrollAreaPrivate
 
@@ -65,7 +66,7 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QAbstractItemViewPrivate that has a ritual and that
-  Python can call so far, 73 names in all: 'q_func', 'init', 'rowsRemoved',
+  Python can call so far, 74 names in all: 'q_func', 'init', 'rowsRemoved',
   'rowsInserted', 'columnsAboutToBeRemoved', 'columnsRemoved',
   'columnsInserted', 'modelDestroyed', 'layoutChanged', 'rowsMoved',
   'columnsMoved', 'intersectedRect', 'headerDataChanged',
@@ -75,29 +76,30 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   'droppingOnItself', 'editor', 'sendDelegateEvent', 'openEditor',
   'updateEditorData', 'selectAllInEditor', 'multiSelectionCommand',
   'extendedSelectionCommand', 'contiguousSelectionCommand', 'selectAll',
-  'setHoverIndex', 'checkMouseMove', 'selectionBehaviorFlags', 'canDrop',
-  'paintDropIndicator', 'draggablePaintPairs', 'adjustViewOptionsForIndex',
-  'releaseEditor', 'executePostedLayout', 'setDirtyRegion',
-  'scrollDirtyRegion', 'scrollContentsBy', 'updateDirtyRegion',
-  'clearOrRemove', 'checkPersistentEditorFocus', 'renderToPixmap', 'offset',
-  'editorForIndex', 'hasEditor', 'indexForEditor', 'addEditor',
-  'removeEditor', 'isAnimating', 'isIndexValid', 'isIndexSelectable',
-  'isIndexEnabled', 'isIndexDropEnabled', 'isIndexDragEnabled',
-  'selectionAllowed', 'accessibleChildIndex', 'updateItemAccessibility',
-  'contentsOffset', 'delegateRefCount', 'isPersistent',
-  'selectedDraggableIndexes', 'maybeStartDrag', 'doDelayedReset',
-  'visualRect', 'delegateForIndex'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QAbstractItemViewPrivate that Python can read are attributes, 55 in
-  all: 'model', 'ctrlDragSelectionFlag', 'noSelectionOnMousePress',
+  'setHoverIndex', 'checkMouseMove', 'selectionBehaviorFlags', 'position',
+  'canDrop', 'paintDropIndicator', 'draggablePaintPairs',
+  'adjustViewOptionsForIndex', 'releaseEditor', 'executePostedLayout',
+  'setDirtyRegion', 'scrollDirtyRegion', 'scrollContentsBy',
+  'updateDirtyRegion', 'clearOrRemove', 'checkPersistentEditorFocus',
+  'renderToPixmap', 'offset', 'editorForIndex', 'hasEditor',
+  'indexForEditor', 'addEditor', 'removeEditor', 'isAnimating',
+  'isIndexValid', 'isIndexSelectable', 'isIndexEnabled',
+  'isIndexDropEnabled', 'isIndexDragEnabled', 'selectionAllowed',
+  'accessibleChildIndex', 'updateItemAccessibility', 'contentsOffset',
+  'delegateRefCount', 'isPersistent', 'selectedDraggableIndexes',
+  'maybeStartDrag', 'doDelayedReset', 'visualRect', 'delegateForIndex'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractItemViewPrivate that Python can read are attributes, 58 in all:
+  'model', 'ctrlDragSelectionFlag', 'noSelectionOnMousePress',
   'selectionMode', 'selectionBehavior', 'currentlyCommittingEditor',
   'lastEditedIndex', 'pressClosedEditor', 'waitForIMCommit', 'enteredIndex',
   'pressedIndex', 'currentSelectionStartIndex', 'pressedModifiers',
   'pressedPosition', 'draggedPosition', 'pressedAlreadySelected',
-  'releaseFromDoubleClick', 'viewportEnteredNeeded', 'editTriggers',
-  'lastTrigger', 'root', 'hover', 'tabKeyNavigation', 'showDropIndicator',
-  'dropIndicatorRect', 'dragEnabled', 'dragDropMode', 'overwrite',
-  'dropEventMoved', 'defaultDropAction', 'keyboardInput',
+  'releaseFromDoubleClick', 'viewportEnteredNeeded', 'state',
+  'stateBeforeAnimation', 'editTriggers', 'lastTrigger', 'root', 'hover',
+  'tabKeyNavigation', 'showDropIndicator', 'dropIndicatorRect',
+  'dragEnabled', 'dragDropMode', 'overwrite', 'dropEventMoved',
+  'dropIndicatorPosition', 'defaultDropAction', 'keyboardInput',
   'keyboardInputTime', 'keyboardSearchFlags', 'autoScroll',
   'autoScrollMargin', 'autoScrollCount', 'shouldScrollToCurrentOnShow',
   'shouldClearStatusTip', 'alternatingColors', 'iconSize', 'textElideMode',
@@ -115,26 +117,11 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     *QAbstractItemViewPrivate::q_func()' takes.
   - Qt's 'QAbstractItemViewPrivate::~QAbstractItemViewPrivate()': the
     destructor: Python never removes a C++ QAbstractItemViewPrivate.
-  - Qt's 'QAbstractItemView::DropIndicatorPosition
-    QAbstractItemViewPrivate::position(const QPoint &pos, const QRect &rect,
-    const QModelIndex &idx) const': gives the enum
-    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
-    here.
-  - Qt's 'reads the data member QAbstractItemView::State
-    QAbstractItemViewPrivate::state': gives the enum
-    'QAbstractItemView::State', whose class cannot be named here.
-  - Qt's 'reads the data member QAbstractItemView::State
-    QAbstractItemViewPrivate::stateBeforeAnimation': gives the enum
-    'QAbstractItemView::State', whose class cannot be named here.
-  - Qt's 'reads the data member QAbstractItemView::DropIndicatorPosition
-    QAbstractItemViewPrivate::dropIndicatorPosition': gives the enum
-    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
 
-  5 of the 82 functions Qt declares: 4 leans on 'QAbstractItemViewPrivate; 1
+  4 of the 82 functions Qt declares: 3 leans on 'QAbstractItemViewPrivate; 1
   Qt's library has no name for it, and its code in Qt's source does not
   compile apart from its file.
 
@@ -150,9 +137,9 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     is as in C++.
   - Python never removes the C++ QAbstractItemViewPrivate.
   - Each name of Qt's QAbstractItemViewPrivate that has no cute function yet,
-    '__init__', 'connectDelegate', 'delegateSizeHintChanged',
-    'disconnectAll', 'disconnectDelegate', 'position', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'connectDelegate', 'delegateSizeHintChanged', 'disconnectAll',
+    'disconnectDelegate', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,11 +167,6 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
       'dropOn': (
           'bool QAbstractItemViewPrivate::dropOn(QDropEvent *, int *, int '
           '*, QModelIndex *)',
-      ),
-      'position': (
-          'QAbstractItemView::DropIndicatorPosition '
-          'QAbstractItemViewPrivate::position(const QPoint &, const QRect '
-          '&, const QModelIndex &) const',
       ),
       'draggablePaintPairs': (
           'QItemViewPaintPairs '
@@ -296,6 +278,17 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
                ('int', 'flags', 'QtCore:QItemSelectionModel.SelectionFlag'),
            )),
       ),
+      'position': (
+          ('_ZNK24QAbstractItemViewPrivate8positionERK6QPointRK5QRectRK11QM'
+           'odelIndex',
+           ('int', 'enum',
+            'QtWidgets:QAbstractItemView.DropIndicatorPosition'),
+           (
+               ('address', 'value', 'QtCore:QPoint'),
+               ('address', 'value', 'QtCore:QRect'),
+               ('address', 'value', 'QtCore:QModelIndex'),
+           )),
+      ),
       'adjustViewOptionsForIndex': (
           ('_ZNK24QAbstractItemViewPrivate25adjustViewOptionsForIndexEP20QS'
            'tyleOptionViewItemRK11QModelIndex',
@@ -358,6 +351,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   pressedAlreadySelected = Field()
   releaseFromDoubleClick = Field()
   viewportEnteredNeeded = Field()
+  state = Field()
+  stateBeforeAnimation = Field()
   editTriggers = Field()
   lastTrigger = Field()
   root = Field()
@@ -369,6 +364,7 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   dragDropMode = Field()
   overwrite = Field()
   dropEventMoved = Field()
+  dropIndicatorPosition = Field()
   defaultDropAction = Field()
   keyboardInput = Field()
   keyboardInputTime = Field()
@@ -642,6 +638,30 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         'ritual_get_24QAbstractItemViewPrivate21viewportEnteredNeeded',
     )
 
+  @state.GET
+  def _getState(self) -> QAbstractItemView.State:
+    """
+    Reads Qt's data member 'QAbstractItemView::State
+    QAbstractItemViewPrivate::state'.
+    """
+    #  reads the data member QAbstractItemView::State
+    #      QAbstractItemViewPrivate::state
+    return QAbstractItemView.State(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate5state',
+    ))
+
+  @stateBeforeAnimation.GET
+  def _getStateBeforeAnimation(self) -> QAbstractItemView.State:
+    """
+    Reads Qt's data member 'QAbstractItemView::State
+    QAbstractItemViewPrivate::stateBeforeAnimation'.
+    """
+    #  reads the data member QAbstractItemView::State
+    #      QAbstractItemViewPrivate::stateBeforeAnimation
+    return QAbstractItemView.State(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate20stateBeforeAnimation',
+    ))
+
   @editTriggers.GET
   def _getEditTriggers(self) -> QAbstractItemView.EditTriggers:
     """
@@ -776,6 +796,20 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     return self.uglySide.call(
         'ritual_get_24QAbstractItemViewPrivate14dropEventMoved',
     )
+
+  @dropIndicatorPosition.GET
+  def _getDropIndicatorPosition(
+      self,
+  ) -> QAbstractItemView.DropIndicatorPosition:
+    """
+    Reads Qt's data member 'QAbstractItemView::DropIndicatorPosition
+    QAbstractItemViewPrivate::dropIndicatorPosition'.
+    """
+    #  reads the data member QAbstractItemView::DropIndicatorPosition
+    #      QAbstractItemViewPrivate::dropIndicatorPosition
+    return QAbstractItemView.DropIndicatorPosition(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate21dropIndicatorPosition',
+    ))
 
   @defaultDropAction.GET
   def _getDefaultDropAction(self) -> Qt.DropAction:
@@ -1411,6 +1445,57 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     #      QAbstractItemViewPrivate::selectionBehaviorFlags() const
     return QItemSelectionModel.SelectionFlags(self.uglySide.call(
         'ritual_ZNK24QAbstractItemViewPrivate22selectionBehaviorFlagsEv',
+    ))
+
+  @overload(QPoint, QRect, QModelIndex)
+  def position(
+      self,
+      pos: QPoint,
+      rect: QRect,
+      idx: QModelIndex,
+  ) -> QAbstractItemView.DropIndicatorPosition:
+    """
+    Calls Qt's 'QAbstractItemView::DropIndicatorPosition
+    QAbstractItemViewPrivate::position(const QPoint &pos, const QRect &rect,
+    const QModelIndex &idx) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemviewprivate.html#position
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    idx : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QAbstractItemView.DropIndicatorPosition
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QAbstractItemView.DropIndicatorPosition(number)' gives.
+    """
+    #  QAbstractItemView::DropIndicatorPosition
+    #      QAbstractItemViewPrivate::position(const QPoint &pos, const QRect
+    #      &rect, const QModelIndex &idx) const
+    ritual = (
+        'ritual_ZNK24QAbstractItemViewPrivate8positionERK6QPointRK5QRectRK1'
+        '1QModelIndex')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QAbstractItemViewPrivate8positionERK6QPointRK5QR'
+          'ectRK11QModelIndex')
+    return QAbstractItemView.DropIndicatorPosition(self.uglySide.call(
+        ritual, self._valueOf(pos), self._valueOf(rect), self._valueOf(idx),
     ))
 
   @overload(QList[QModelIndex], QRect)
@@ -2270,6 +2355,38 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         value,
     )
 
+  @state.SET
+  def _setState(self, value: QAbstractItemView.State) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::State
+    QAbstractItemViewPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.State):
+      raise TypeException('state', value, QAbstractItemView.State)
+    #  writes the data member QAbstractItemView::State
+    #      QAbstractItemViewPrivate::state
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate5state', value.value,
+    )
+
+  @stateBeforeAnimation.SET
+  def _setStateBeforeAnimation(self, value: QAbstractItemView.State) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::State
+    QAbstractItemViewPrivate::stateBeforeAnimation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.State):
+      raise TypeException(
+          'stateBeforeAnimation', value, QAbstractItemView.State)
+    #  writes the data member QAbstractItemView::State
+    #      QAbstractItemViewPrivate::stateBeforeAnimation
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate20stateBeforeAnimation',
+        value.value,
+    )
+
   @editTriggers.SET
   def _setEditTriggers(self, value: QAbstractItemView.EditTriggers) -> None:
     """
@@ -2433,6 +2550,26 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     #  writes the data member bool QAbstractItemViewPrivate::dropEventMoved
     self.uglySide.call(
         'ritual_set_24QAbstractItemViewPrivate14dropEventMoved', value,
+    )
+
+  @dropIndicatorPosition.SET
+  def _setDropIndicatorPosition(
+      self,
+      value: QAbstractItemView.DropIndicatorPosition,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::DropIndicatorPosition
+    QAbstractItemViewPrivate::dropIndicatorPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.DropIndicatorPosition):
+      raise TypeException(
+          'dropIndicatorPosition', value, QAbstractItemView.DropIndicatorPosition)
+    #  writes the data member QAbstractItemView::DropIndicatorPosition
+    #      QAbstractItemViewPrivate::dropIndicatorPosition
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate21dropIndicatorPosition',
+        value.value,
     )
 
   @defaultDropAction.SET
@@ -2896,20 +3033,20 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAbstractItemViewPrivate::QAbstractItemViewPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QAbstractItemViewPrivate::QAbstractItemViewPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemviewprivate.html
     """
-    raise NotImplementedError(
-        "'QAbstractItemViewPrivate.__init__' has no cute function yet. Qt's "
-        "'QAbstractItemViewPrivate::QAbstractItemViewPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QAbstractItemViewPrivate::QAbstractItemViewPrivate()
+    self._noteCreation(QAbstractItemViewPrivate, lambda: Rituals.call(
+        'ritual_ZN24QAbstractItemViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3054,11 +3191,14 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     """
     #  void QAbstractItemViewPrivate::columnsAboutToBeRemoved(const
     #      QModelIndex &parent, int start, int end)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24QAbstractItemViewPrivate23columnsAboutToBeRemovedERK11Q'
-        'ModelIndexii',
-        self._valueOf(parent), start, end,
-    )
+        'ModelIndexii')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QAbstractItemViewPrivate23columnsAboutToBeRemoved'
+          'ERK11QModelIndexii')
+    self.uglySide.call(ritual, self._valueOf(parent), start, end)
 
   @overload(QModelIndex, int, int)
   def columnsRemoved(
@@ -4061,20 +4201,3 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         "'QAbstractItemViewPrivate::delegateSizeHintChanged(QModelIndex "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def position(*__, **_) -> Never:
-    """
-    Qt's 'QAbstractItemView::DropIndicatorPosition
-    QAbstractItemViewPrivate::position(const QPoint &pos, const QRect &rect,
-    const QModelIndex &idx) const': gives the enum
-    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemViewPrivate.position' has no cute function yet. Qt's "
-        "'QAbstractItemView::DropIndicatorPosition "
-        "QAbstractItemViewPrivate::position(const QPoint &pos, const QRect "
-        "&rect, const QModelIndex &idx) const': gives the enum "
-        "'QAbstractItemView::DropIndicatorPosition', whose class cannot be "
-        "named here.")

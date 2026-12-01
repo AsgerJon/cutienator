@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtNetwo",
+    "rkAuth/6.12.0/QtNetworkAuth/private/qoauthhttpserverreplyhandler_p",
+    ".h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest10readMethodEP10QTcpSocket": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7readUrlEP10QTcpSocket": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest10readStatusEP10QTcpSocket": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest10readHeaderEP10QTcpSocket": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequestC1Ev": [
+      "address"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest4port": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest4port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest8fragment": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest8fragment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest3url": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest3url": [
+      "nothing", "address", "address"
+    ]
+  }
+}

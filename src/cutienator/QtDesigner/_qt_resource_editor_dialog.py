@@ -34,9 +34,9 @@ class QtResourceEditorDialog(QDialog):
   -----------
 
   Every function of Qt's QtResourceEditorDialog that has a ritual and that
-  Python can call so far, 2 names in all: 'metaObject', 'accept'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 3 names in all: 'metaObject', 'accept', 'd_func'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,11 +47,9 @@ class QtResourceEditorDialog(QDialog):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QtResourceEditorDialog::~QtResourceEditorDialog()': the destructor:
     Python never removes a C++ QtResourceEditorDialog.
-  - Qt's 'QtResourceEditorDialogPrivate *QtResourceEditorDialog::d_func()':
-    gives 'QtResourceEditorDialogPrivate', which has no cute class yet.
   - Qt's 'const QtResourceEditorDialogPrivate
-    *QtResourceEditorDialog::d_func() const': gives
-    'QtResourceEditorDialogPrivate', which has no cute class yet.
+    *QtResourceEditorDialog::d_func() const': takes in Python what
+    'QtResourceEditorDialogPrivate *QtResourceEditorDialog::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -148,16 +146,16 @@ class QtResourceEditorDialog(QDialog):
     Qt's 'QtResourceEditorDialog::QtResourceEditorDialog(
     QDesignerFormEditorInterface *core, QDesignerDialogGuiInterface *dlgGui,
     QWidget *parent)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: allocation of incomplete
-    type 'QtResourceEditorDialogPrivate'.
+    source does not compile apart from its file: unknown type name
+    'QtQrcManager'.
     """
     raise NotImplementedError(
         "'QtResourceEditorDialog.__init__' has no cute function yet. Qt's "
         "'QtResourceEditorDialog::QtResourceEditorDialog(QDesignerFormEditor"
         "Interface *core, QDesignerDialogGuiInterface *dlgGui, QWidget "
         "*parent)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: allocation of "
-        "incomplete type 'QtResourceEditorDialogPrivate'.")
+        "source does not compile apart from its file: unknown type name "
+        "'QtQrcManager'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +185,23 @@ class QtResourceEditorDialog(QDialog):
     """
     #  void QtResourceEditorDialog::accept()
     self.uglySide.call('ritual_ZN22QtResourceEditorDialog6acceptEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtResourceEditorDialogPrivate
+    *QtResourceEditorDialog::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourceeditordialog.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtResourceEditorDialogPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QtResourceEditorDialogPrivate *QtResourceEditorDialog::d_func()
+    return self.uglySide.call('ritual_ZN22QtResourceEditorDialog6d_funcEv')
 
   @staticmethod
   def displayResourceFailures(*__, **_) -> Never:
@@ -246,27 +261,26 @@ class QtResourceEditorDialog(QDialog):
     """
     Qt's 'QString QtResourceEditorDialog::selectedResource() const': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: no member named 'prefix' in 'QtResourceSet'.
+    apart from its file: unknown type name 'QtResourcePrefix'.
     """
     raise NotImplementedError(
         "'QtResourceEditorDialog.selectedResource' has no cute function "
         "yet. Qt's 'QString QtResourceEditorDialog::selectedResource() "
         "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: no member named "
-        "'prefix' in 'QtResourceSet'.")
+        "source does not compile apart from its file: unknown type name "
+        "'QtResourcePrefix'.")
 
   @staticmethod
   def setResourceModel(*__, **_) -> Never:
     """
     Qt's 'void QtResourceEditorDialog::setResourceModel(QtResourceModel
     *model)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'QtResourceEditorDialogPrivate'.
+    does not compile apart from its file: unknown type name 'QtQrcFileData'.
     """
     raise NotImplementedError(
         "'QtResourceEditorDialog.setResourceModel' has no cute function "
         "yet. Qt's 'void "
         "QtResourceEditorDialog::setResourceModel(QtResourceModel *model)': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QtResourceEditorDialogPrivate'.")
+        "not compile apart from its file: unknown type name 'QtQrcFileData'."
+    )

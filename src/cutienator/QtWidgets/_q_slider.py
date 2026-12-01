@@ -49,11 +49,11 @@ class QSlider(QAbstractSlider):
   -----------
 
   Every function of Qt's QSlider that has a ritual and that Python can call
-  so far, 14 names in all: 'metaObject', 'tr', 'sizeHint', 'minimumSizeHint',
+  so far, 15 names in all: 'metaObject', 'tr', 'sizeHint', 'minimumSizeHint',
   'setTickPosition', 'tickPosition', 'setTickInterval', 'tickInterval',
   'event', 'paintEvent', 'mousePressEvent', 'mouseReleaseEvent',
-  'mouseMoveEvent', 'initStyleOption'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'mouseMoveEvent', 'initStyleOption', 'd_func'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +64,8 @@ class QSlider(QAbstractSlider):
     one of Qt's own inner workings.
   - Qt's 'QSlider::~QSlider()': the destructor: Python never removes a C++
     QSlider.
-  - Qt's 'QSliderPrivate *QSlider::d_func()': gives 'QSliderPrivate', which
-    has no cute class yet.
-  - Qt's 'const QSliderPrivate *QSlider::d_func() const': gives
-    'QSliderPrivate', which has no cute class yet.
+  - Qt's 'const QSliderPrivate *QSlider::d_func() const': takes in Python
+    what 'QSliderPrivate *QSlider::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -525,3 +523,19 @@ class QSlider(QAbstractSlider):
       ritual = (
           'ritual_own_ZNK7QSlider15initStyleOptionEP18QStyleOptionSlider')
     self.uglySide.call(ritual, self._addressOf(option))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSliderPrivate *QSlider::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qslider.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSliderPrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QSliderPrivate *QSlider::d_func()
+    return self.uglySide.call('ritual_ZN7QSlider6d_funcEv')

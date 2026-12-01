@@ -134,6 +134,9 @@ class QQuickUniformAnimator(QQuickAnimator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickUniformAnimator'
+  #  The signals Qt declares in QQuickUniformAnimator, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('uniformChanged',)
 
   #  What C++ makes a QQuickUniformAnimator of, unasked, where a
   #  QQuickUniformAnimator is taken: the one argument of each constructor Qt

@@ -21,7 +21,8 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from . import QQuickBulkValueUpdater, QQuickPathAnimation
+from ..QtCore import QList
+from . import QQuickBulkValueUpdater, QQuickPath, QQuickPathAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,11 +52,11 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
   Every function of Qt's QQuickPathAnimationUpdater that has a ritual and
   that Python can call so far, 1 name in all: 'setValue'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickPathAnimationUpdater that Python can read are attributes, 16 in all:
-  'path', 'painterPath', 'prevBez', 'pathLength', 'target', 'reverse',
-  'fromIsSourced', 'fromIsDefined', 'toIsDefined', 'toX', 'toY', 'currentV',
-  'orientation', 'anchorPoint', 'entryInterval', 'exitInterval'; see the
-  section 'NAMESPACE'.
+  QQuickPathAnimationUpdater that Python can read are attributes, 17 in all:
+  'path', 'painterPath', 'prevBez', 'pathLength', 'attributePoints',
+  'target', 'reverse', 'fromIsSourced', 'fromIsDefined', 'toIsDefined',
+  'toX', 'toY', 'currentV', 'orientation', 'anchorPoint', 'entryInterval',
+  'exitInterval'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,6 +115,7 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
   painterPath = Field()
   prevBez = Field()
   pathLength = Field()
+  attributePoints = Field()
   target = Field()
   reverse = Field()
   fromIsSourced = Field()
@@ -142,7 +144,6 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
     address = self.uglySide.call(
         'ritual_get_26QQuickPathAnimationUpdater4path',
     )
-    from . import QQuickPath
     return QQuickPath._cuteAt(address)
 
   @painterPath.GET
@@ -186,6 +187,21 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
     return self.uglySide.call(
         'ritual_get_26QQuickPathAnimationUpdater10pathLength',
     )
+
+  @attributePoints.GET
+  def _getAttributePoints(self) -> QList[QQuickPath.AttributePoint]:
+    """
+    Reads Qt's data member 'QList<QQuickPath::AttributePoint>
+    QQuickPathAnimationUpdater::attributePoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickPathAnimationUpdater. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickPath::AttributePoint>
+    #      QQuickPathAnimationUpdater::attributePoints
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationUpdater15attributePoints',
+    )
+    return QList[QQuickPath.AttributePoint]._cuteInside(address, self)
 
   @target.GET
   def _getTarget(self) -> Optional[QQuickItem]:
@@ -322,7 +338,6 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
     Writes Qt's data member 'QQuickPath * QQuickPathAnimationUpdater::path'.
     Anything but what the member holds is refused with 'TypeException'.
     """
-    from . import QQuickPath
     if not isinstance(value, (QQuickPath, NoneType)):
       raise TypeException('path', value, QQuickPath, NoneType)
     #  writes the data member QQuickPath * QQuickPathAnimationUpdater::path
@@ -376,6 +391,28 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
     #  writes the data member qreal QQuickPathAnimationUpdater::pathLength
     self.uglySide.call(
         'ritual_set_26QQuickPathAnimationUpdater10pathLength', value,
+    )
+
+  @attributePoints.SET
+  def _setAttributePoints(
+      self,
+      value: QList[QQuickPath.AttributePoint],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickPath::AttributePoint>
+    QQuickPathAnimationUpdater::attributePoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickPath.AttributePoint](value)
+    if not isinstance(value, QList[QQuickPath.AttributePoint]):
+      raise TypeException(
+          'attributePoints', value, QList[QQuickPath.AttributePoint])
+    #  writes the data member QList<QQuickPath::AttributePoint>
+    #      QQuickPathAnimationUpdater::attributePoints
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationUpdater15attributePoints',
+        self._valueOf(value),
     )
 
   @target.SET

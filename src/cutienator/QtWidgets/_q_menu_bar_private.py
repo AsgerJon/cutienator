@@ -25,7 +25,7 @@ from ..QtGui import QAction
 from . import QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint, QRect
   from ..QtGui import QPlatformMenu
@@ -54,18 +54,19 @@ class QMenuBarPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QMenuBarPrivate that has a ritual and that Python
-  can call so far, 21 names in all: 'q_func', 'getNextAction',
-  'calcActionRects', 'actionRect', 'mouseRelaseEventFromQMenu', 'actionAt',
-  'setCurrentAction', 'popupAction', 'focusFirstAction', 'setKeyboardMode',
-  'activateAction', '_q_actionTriggered', '_q_actionHovered',
-  '_q_internalShortcutActivated', '_q_updateLayout', 'isVisible',
-  'handleReparent', 'getPlatformMenu', 'findInsertionPlatformMenu',
-  'copyActionToPlatformMenu', 'indexOf'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QMenuBarPrivate that Python
-  can read are attributes, 12 in all: 'itemsDirty', 'shortcutIndexMap',
-  'actionRects', 'mouseDown', 'closePopupMode', 'defaultPopDown',
-  'popupState', 'keyboardState', 'altPressed', 'doChildEffects',
-  'hiddenActions', 'platformMenuBar'; see the section 'NAMESPACE'.
+  can call so far, 24 names in all: 'q_func', 'init', 'getNextAction',
+  'calcActionRects', 'actionRect', 'updateGeometries',
+  'mouseRelaseEventFromQMenu', 'actionAt', 'setCurrentAction', 'popupAction',
+  'focusFirstAction', 'setKeyboardMode', 'activateAction',
+  '_q_actionTriggered', '_q_actionHovered', '_q_internalShortcutActivated',
+  '_q_updateLayout', 'isVisible', 'menuRect', 'handleReparent',
+  'getPlatformMenu', 'findInsertionPlatformMenu', 'copyActionToPlatformMenu',
+  'indexOf'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QMenuBarPrivate that Python can read are attributes, 13 in
+  all: 'itemsDirty', 'shortcutIndexMap', 'actionRects', 'mouseDown',
+  'closePopupMode', 'defaultPopDown', 'popupState', 'keyboardState',
+  'altPressed', 'extension', 'doChildEffects', 'hiddenActions',
+  'platformMenuBar'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,15 +75,9 @@ class QMenuBarPrivate(QWidgetPrivate):
     what 'QMenuBar *QMenuBarPrivate::q_func()' takes.
   - Qt's 'QMenuBarPrivate::~QMenuBarPrivate()': the destructor: Python never
     removes a C++ QMenuBarPrivate.
-  - Qt's 'reads the data member QMenuBarExtension *
-    QMenuBarPrivate::extension': gives 'QMenuBarExtension', which has no cute
-    class yet.
-
-  What has no ritual
-  ------------------
-
-  3 of the 27 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  - Qt's 'writes the data member QMenuBarExtension *
+    QMenuBarPrivate::extension': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -95,9 +90,6 @@ class QMenuBarPrivate(QWidgetPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMenuBarPrivate.
-  - Each name of Qt's QMenuBarPrivate that has no cute function yet,
-    'menuRect', 'updateGeometries', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +128,7 @@ class QMenuBarPrivate(QWidgetPrivate):
   popupState = Field()
   keyboardState = Field()
   altPressed = Field()
+  extension = Field()
   doChildEffects = Field()
   hiddenActions = Field()
   platformMenuBar = Field()
@@ -228,6 +221,14 @@ class QMenuBarPrivate(QWidgetPrivate):
     """
     #  reads the data member uint QMenuBarPrivate::altPressed
     return self.uglySide.call('ritual_get_15QMenuBarPrivate10altPressed')
+
+  @extension.GET
+  def _getExtension(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMenuBarExtension * QMenuBarPrivate::extension'.
+    """
+    #  reads the data member QMenuBarExtension * QMenuBarPrivate::extension
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate9extension')
 
   @doChildEffects.GET
   def _getDoChildEffects(self) -> bool:
@@ -351,6 +352,32 @@ class QMenuBarPrivate(QWidgetPrivate):
         'ritual_ZNK15QMenuBarPrivate8actionAtE6QPoint', self._valueOf(p),
     )
     return QAction._cuteAt(address)
+
+  @overload(bool)
+  def menuRect(self, extVisible: bool) -> QRect:
+    """
+    Calls Qt's 'QRect QMenuBarPrivate::menuRect(bool a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenubarprivate.html#menuRect
+
+    Parameters
+    ----------
+
+    extVisible : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+    """
+    #  QRect QMenuBarPrivate::menuRect(bool a0) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QMenuBarPrivate8menuRectEb', extVisible,
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @overload(QAction)
   @overload(NoneType)
@@ -650,6 +677,15 @@ class QMenuBarPrivate(QWidgetPrivate):
     from . import QMenuBar
     return QMenuBar._cuteAt(address)
 
+  def init(self) -> None:
+    """
+    Calls Qt's 'void QMenuBarPrivate::init()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenubarprivate.html#init
+    """
+    #  void QMenuBarPrivate::init()
+    self.uglySide.call('ritual_ZN15QMenuBarPrivate4initEv')
+
   @overload(int, int)
   def calcActionRects(self, max_width: int, start: int) -> None:
     """
@@ -672,6 +708,16 @@ class QMenuBarPrivate(QWidgetPrivate):
     self.uglySide.call(
         'ritual_ZNK15QMenuBarPrivate15calcActionRectsEii', max_width, start,
     )
+
+  def updateGeometries(self) -> None:
+    """
+    Calls Qt's 'void QMenuBarPrivate::updateGeometries()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmenubarprivate.html#updateGeometries
+    """
+    #  void QMenuBarPrivate::updateGeometries()
+    self.uglySide.call('ritual_ZN15QMenuBarPrivate16updateGeometriesEv')
 
   def mouseRelaseEventFromQMenu(self) -> None:
     """
@@ -940,31 +986,3 @@ class QMenuBarPrivate(QWidgetPrivate):
         'QPlatformMenu',
         self._addressOf(e), self._addressOf(menu),
     )
-
-  @staticmethod
-  def menuRect(*__, **_) -> Never:
-    """
-    Qt's 'QRect QMenuBarPrivate::menuRect(bool a0) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'QMenuBarExtension'.
-    """
-    raise NotImplementedError(
-        "'QMenuBarPrivate.menuRect' has no cute function yet. Qt's 'QRect "
-        "QMenuBarPrivate::menuRect(bool a0) const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QMenuBarExtension'.")
-
-  @staticmethod
-  def updateGeometries(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuBarPrivate::updateGeometries()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QMenuBarExtension'.
-    """
-    raise NotImplementedError(
-        "'QMenuBarPrivate.updateGeometries' has no cute function yet. Qt's "
-        "'void QMenuBarPrivate::updateGeometries()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QMenuBarExtension'.")

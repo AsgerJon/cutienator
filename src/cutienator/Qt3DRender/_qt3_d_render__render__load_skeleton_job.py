@@ -51,20 +51,26 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
   -----------
 
   Every function of Qt's Qt3DRender::Render::LoadSkeletonJob that has a
-  ritual and that Python can call so far, 6 names in all: 'setNodeManagers',
-  'run', 'loadSkeletonFromData', 'createFrontendJoints',
-  'createFrontendJoint', 'processJointHierarchy'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's Qt3DRender::Render::LoadSkeletonJob that Python
-  can read are attributes, 1 in all: 'm_nodeManagers'; see the section
-  'NAMESPACE'.
+  ritual and that Python can call so far, 8 names in all: 'setNodeManagers',
+  'run', 'loadSkeleton', 'loadSkeletonFromUrl', 'loadSkeletonFromData',
+  'createFrontendJoints', 'createFrontendJoint', 'processJointHierarchy'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's
+  Qt3DRender::Render::LoadSkeletonJob that Python can read are attributes, 1
+  in all: 'm_nodeManagers'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'Qt3DRender::Render::LoadSkeletonJob::LoadSkeletonJob(const
+    HSkeleton &handle)': names 'Qt3DRender::Render::HSkeleton', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
 
-  5 of the 11 functions Qt declares: 2 the compiler refuses its ritual as it
-  would be written here; 2 leans on 'Qt3DRender; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  2 of the 11 functions Qt declares: 2 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -78,8 +84,8 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::LoadSkeletonJob.
   - Each name of Qt's Qt3DRender::Render::LoadSkeletonJob that has no cute
-    function yet, '__init__', 'loadSkeleton', 'loadSkeletonFromUrl', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,19 +286,15 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DRender::Render::LoadSkeletonJob::LoadSkeletonJob(const
-    HSkeleton &handle)': leans on
-    'Qt3DRender::Render::GLTFSkeletonLoader::BufferView::BufferView(
-    QJsonObject const&)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    HSkeleton &handle)': names 'Qt3DRender::Render::HSkeleton', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.LoadSkeletonJob.__init__' has no cute function "
         "yet. Qt's "
         "'Qt3DRender::Render::LoadSkeletonJob::LoadSkeletonJob(const "
-        "HSkeleton &handle)': leans on "
-        "'Qt3DRender::Render::GLTFSkeletonLoader::BufferView::BufferView(QJs"
-        "onObject const&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "HSkeleton &handle)': names 'Qt3DRender::Render::HSkeleton', which "
+        "has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +324,67 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
     https://doc.qt.io/qt-6/qt3drender-render-loadskeletonjob.html#run
     """
     #  void Qt3DRender::Render::LoadSkeletonJob::run()
-    self.uglySide.call('ritual_ZN10Qt3DRender6Render15LoadSkeletonJob3runEv')
+    ritual = 'ritual_ZN10Qt3DRender6Render15LoadSkeletonJob3runEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10Qt3DRender6Render15LoadSkeletonJob3runEv'
+    self.uglySide.call(ritual)
+
+  @overload(WAIT['Qt3DRender.Render.Skeleton'])
+  @overload(NoneType)
+  def loadSkeleton(
+      self,
+      skeleton: Optional[Qt3DRender.Render.Skeleton],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::Render::LoadSkeletonJob::loadSkeleton(Skeleton *skeleton)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-loadskeletonjob.html
+
+    Parameters
+    ----------
+
+    skeleton : Optional[Qt3DRender.Render.Skeleton]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DRender::Render::LoadSkeletonJob::loadSkeleton(Skeleton
+    #      *skeleton)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render15LoadSkeletonJob12loadSkeletonEPNS0_8'
+        'SkeletonE',
+        self._addressOf(skeleton),
+    )
+
+  @overload(WAIT['Qt3DRender.Render.Skeleton'])
+  @overload(NoneType)
+  def loadSkeletonFromUrl(
+      self,
+      skeleton: Optional[Qt3DRender.Render.Skeleton],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::Render::LoadSkeletonJob::loadSkeletonFromUrl(Skeleton
+    *skeleton)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-loadskeletonjob.html
+
+    Parameters
+    ----------
+
+    skeleton : Optional[Qt3DRender.Render.Skeleton]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DRender::Render::LoadSkeletonJob::loadSkeletonFromUrl(Skeleton
+    #      *skeleton)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render15LoadSkeletonJob19loadSkeletonFromUrl'
+        'EPNS0_8SkeletonE',
+        self._addressOf(skeleton),
+    )
 
   @overload(WAIT['Qt3DRender.Render.Skeleton'])
   @overload(NoneType)
@@ -394,38 +456,3 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
         self._valueOf(jointId), parentJointIndex,
         self._addressOf(skeletonData),
     )
-
-  @staticmethod
-  def loadSkeleton(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Render::LoadSkeletonJob::loadSkeleton(Skeleton
-    *skeleton)': leans on
-    'Qt3DRender::Render::GLTFSkeletonLoader::BufferView::BufferView(
-    QJsonObject const&)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.LoadSkeletonJob.loadSkeleton' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::LoadSkeletonJob::loadSkeleton(Skeleton "
-        "*skeleton)': leans on "
-        "'Qt3DRender::Render::GLTFSkeletonLoader::BufferView::BufferView(QJs"
-        "onObject const&)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def loadSkeletonFromUrl(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DRender::Render::LoadSkeletonJob::loadSkeletonFromUrl(Skeleton
-    *skeleton)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'LoadSkeletonJobPrivate'.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.LoadSkeletonJob.loadSkeletonFromUrl' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DRender::Render::LoadSkeletonJob::loadSkeletonFromUrl(Skeleton "
-        "*skeleton)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'LoadSkeletonJobPrivate'.")

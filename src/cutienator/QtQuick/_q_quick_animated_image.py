@@ -167,6 +167,13 @@ class QQuickAnimatedImage(QQuickImage):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimatedImage'
+  #  The signals Qt declares in QQuickAnimatedImage, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'playingChanged', 'pausedChanged', 'frameChanged',
+      'currentFrameChanged', 'frameCountChanged', 'speedChanged',
+      'loopsChanged', 'finishBehaviorChanged', 'finished',
+  )
 
   #  What C++ makes a QQuickAnimatedImage of, unasked, where a
   #  QQuickAnimatedImage is taken: the one argument of each constructor Qt

@@ -80,8 +80,8 @@ class ActionTreeView(QTreeView):
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 2 not a gap; 2 leans on
-  'qdesigner_internal.
+  4 of the 20 functions Qt declares: 2 not a gap; 1 leans on
+  'qdesigner_internal; 1 leans on 'vtable for qdesigner_internal.
 
   What to expect
   --------------
@@ -113,6 +113,12 @@ class ActionTreeView(QTreeView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ActionTreeView'
+  #  The signals Qt declares in qdesigner_internal::ActionTreeView, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'actionContextMenuRequested', 'currentActionChanged',
+      'actionActivated',
+  )
 
   #  Fallback Variables
 
@@ -227,19 +233,18 @@ class ActionTreeView(QTreeView):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'qdesigner_internal::ActionTreeView::ActionTreeView(ActionModel
-    *model, QWidget *parent)': leans on
-    'qdesigner_internal::ActionTreeView::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    *model, QWidget *parent)': leans on 'vtable for
+    qdesigner_internal::ActionTreeView', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'qdesigner_internal.ActionTreeView.__init__' has no cute function "
         "yet. Qt's "
         "'qdesigner_internal::ActionTreeView::ActionTreeView(ActionModel "
-        "*model, QWidget *parent)': leans on "
-        "'qdesigner_internal::ActionTreeView::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "*model, QWidget *parent)': leans on 'vtable for "
+        "qdesigner_internal::ActionTreeView', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,11 +460,14 @@ class ActionTreeView(QTreeView):
     """
     #  void qdesigner_internal::ActionTreeView::dragMoveEvent(QDragMoveEvent
     #      *event)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal14ActionTreeView13dragMoveEventEP14QD'
-        'ragMoveEvent',
-        self._addressOf(event),
-    )
+        'ragMoveEvent')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal14ActionTreeView13dragMoveEvent'
+          'EP14QDragMoveEvent')
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDropEvent)
   @overload(NoneType)

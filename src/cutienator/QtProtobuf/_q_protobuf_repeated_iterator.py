@@ -12,8 +12,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,7 +35,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QProtobufRepeatedIterator that has a ritual and that
   Python can call so far, 6 names in all: 'swap', 'isValid', 'hasNext',
   'next', 'addNext', 'push'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QProtobufRepeatedIterator that Python
+  can read are attributes, 1 in all: 'm_impl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +49,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufRepeatedIterator
     &QProtobufRepeatedIterator::operator=(QProtobufRepeatedIterator
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'reads the data member ImplFn QProtobufRepeatedIterator::m_impl':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member ImplFn QProtobufRepeatedIterator::m_impl': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -70,6 +73,23 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     'NotImplementedError', and its docstring says why.
   """
 
+  #  The enums Qt writes inside QProtobufRepeatedIterator, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Operation(CuteNum, scoped=True):
+    """
+    The enum 'QProtobufRepeatedIterator::Operation' of Qt, with the 5 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    HasNext = Kee[int](0)
+    Next = Kee[int](1)
+    AddNext = Kee[int](2)
+    Push = Kee[int](3)
+    Deleter = Kee[int](4)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,12 +107,29 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProtobufRepeatedIterator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_impl.GET
+  def _getM_impl(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QProtobufRepeatedIterator::ImplFn
+    QProtobufRepeatedIterator::m_impl'.
+    """
+    #  reads the data member ImplFn QProtobufRepeatedIterator::m_impl
+    return self.uglySide.call(
+        'ritual_get_25QProtobufRepeatedIterator6m_impl',
+    )
 
   def isValid(self) -> bool:
     """

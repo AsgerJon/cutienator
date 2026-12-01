@@ -42,11 +42,12 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlPrivate::RegisterType that has a ritual and that
   Python can call so far, 1 name in all: 'has'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::RegisterType that Python can read are attributes, 18 in all:
-  'structVersion', 'typeId', 'listId', 'objectSize', 'noCreationReason',
-  'uri', 'version', 'elementName', 'metaObject',
-  'attachedPropertiesMetaObject', 'parserStatusCast', 'valueSourceCast',
-  'valueInterceptorCast', 'extensionMetaObject', 'customParser', 'revision',
+  QQmlPrivate::RegisterType that Python can read are attributes, 23 in all:
+  'structVersion', 'typeId', 'listId', 'objectSize', 'create', 'userdata',
+  'noCreationReason', 'createValueType', 'uri', 'version', 'elementName',
+  'metaObject', 'attachedPropertiesFunction', 'attachedPropertiesMetaObject',
+  'parserStatusCast', 'valueSourceCast', 'valueInterceptorCast',
+  'extensionObjectCreate', 'extensionMetaObject', 'customParser', 'revision',
   'finalizerCast', 'creationMethod'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -55,20 +56,17 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::RegisterType::~RegisterType()': the destructor: Python
     removes its C++ QQmlPrivate::RegisterType by it, and has no other use for
     it.
-  - Qt's 'reads the data member void (*)(void *, void *)
-    QQmlPrivate::RegisterType::create': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void * QQmlPrivate::RegisterType::userdata':
-    gives 'void', which has no cute class yet.
-  - Qt's 'reads the data member QVariant (*)(const QJSValue &)
-    QQmlPrivate::RegisterType::createValueType': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member QQmlAttachedPropertiesFunc<QObject>
-    QQmlPrivate::RegisterType::attachedPropertiesFunction': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member QObject *(*)(QObject *)
-    QQmlPrivate::RegisterType::extensionObjectCreate': gives a type Python
-    has no way to take yet.
+  - Qt's 'writes the data member void (*)(void *, void *)
+    QQmlPrivate::RegisterType::create': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member void * QQmlPrivate::RegisterType::userdata':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QVariant (*)(const QJSValue &)
+    QQmlPrivate::RegisterType::createValueType': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QObject *(*)(QObject *)
+    QQmlPrivate::RegisterType::extensionObjectCreate': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -130,15 +128,20 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
   typeId = Field()
   listId = Field()
   objectSize = Field()
+  create = Field()
+  userdata = Field()
   noCreationReason = Field()
+  createValueType = Field()
   uri = Field()
   version = Field()
   elementName = Field()
   metaObject = Field()
+  attachedPropertiesFunction = Field()
   attachedPropertiesMetaObject = Field()
   parserStatusCast = Field()
   valueSourceCast = Field()
   valueInterceptorCast = Field()
+  extensionObjectCreate = Field()
   extensionMetaObject = Field()
   customParser = Field()
   revision = Field()
@@ -201,6 +204,28 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
         'ritual_get_11QQmlPrivate12RegisterType10objectSize',
     )
 
+  @create.GET
+  def _getCreate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(void *, void *)
+    QQmlPrivate::RegisterType::create'.
+    """
+    #  reads the data member void (*)(void *, void *)
+    #      QQmlPrivate::RegisterType::create
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate12RegisterType6create',
+    )
+
+  @userdata.GET
+  def _getUserdata(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QQmlPrivate::RegisterType::userdata'.
+    """
+    #  reads the data member void * QQmlPrivate::RegisterType::userdata
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate12RegisterType8userdata',
+    )
+
   @noCreationReason.GET
   def _getNoCreationReason(self) -> str:
     """
@@ -211,6 +236,18 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::RegisterType::noCreationReason
     return self.uglySide.call(
         'ritual_get_11QQmlPrivate12RegisterType16noCreationReason',
+    )
+
+  @createValueType.GET
+  def _getCreateValueType(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVariant (*)(const QJSValue &)
+    QQmlPrivate::RegisterType::createValueType'.
+    """
+    #  reads the data member QVariant (*)(const QJSValue &)
+    #      QQmlPrivate::RegisterType::createValueType
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate12RegisterType15createValueType',
     )
 
   @uri.GET
@@ -264,6 +301,18 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @attachedPropertiesFunction.GET
+  def _getAttachedPropertiesFunction(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlAttachedPropertiesFunc<QObject>
+    QQmlPrivate::RegisterType::attachedPropertiesFunction'.
+    """
+    #  reads the data member QQmlAttachedPropertiesFunc<QObject>
+    #      QQmlPrivate::RegisterType::attachedPropertiesFunction
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate12RegisterType26attachedPropertiesFunction',
+    )
+
   @attachedPropertiesMetaObject.GET
   def _getAttachedPropertiesMetaObject(self) -> Optional[QMetaObject]:
     """
@@ -309,6 +358,18 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::RegisterType::valueInterceptorCast
     return self.uglySide.call(
         'ritual_get_11QQmlPrivate12RegisterType20valueInterceptorCast',
+    )
+
+  @extensionObjectCreate.GET
+  def _getExtensionObjectCreate(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QObject *(*)(QObject *)
+    QQmlPrivate::RegisterType::extensionObjectCreate'.
+    """
+    #  reads the data member QObject *(*)(QObject *)
+    #      QQmlPrivate::RegisterType::extensionObjectCreate
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate12RegisterType21extensionObjectCreate',
     )
 
   @extensionMetaObject.GET

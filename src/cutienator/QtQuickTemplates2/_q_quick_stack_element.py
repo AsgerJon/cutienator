@@ -66,7 +66,8 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   -----------
 
   Every function of Qt's QQuickStackElement that has a ritual and that Python
-  can call so far, 8 names in all: 'load', 'incubate', 'initialize',
+  can call so far, 12 names in all: 'load', 'incubate', 'initialize',
+  'setIndex', 'setView', 'setStatus', 'setVisible',
   'transitionNextReposition', 'prepareTransition', 'startTransition',
   'completeTransition', 'itemDestroyed'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
@@ -84,9 +85,8 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   What has no ritual
   ------------------
 
-  9 of the 18 functions Qt declares: 5 leans on 'non-virtual thunk to
-  QQuickStackElement; 4 Qt's library has no name for it, and its code in Qt's
-  source does not compile apart from its file.
+  5 of the 18 functions Qt declares: 5 leans on 'non-virtual thunk to
+  QQuickStackElement.
 
   What to expect
   --------------
@@ -101,9 +101,8 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   - A function giving a QQuickStackElement back gives a copy the ritual made
     for Python, in a new cute QQuickStackElement.
   - Each name of Qt's QQuickStackElement that has no cute function yet,
-    '__init__', 'fromObject', 'fromStackViewArg', 'fromString', 'setIndex',
-    'setStatus', 'setView', 'setVisible', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'fromObject', 'fromStackViewArg', 'fromString', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,6 +436,81 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
     self.uglySide.call(
         'ritual_set_18QQuickStackElement17qmlCallingContext',
         self._valueOf(value),
+    )
+
+  @overload(int)
+  def setIndex(self, index: int) -> None:
+    """
+    Calls Qt's 'void QQuickStackElement::setIndex(int index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstackelement.html#setIndex
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  void QQuickStackElement::setIndex(int index)
+    self.uglySide.call('ritual_ZN18QQuickStackElement8setIndexEi', index)
+
+  @overload(QQuickStackView)
+  @overload(NoneType)
+  def setView(self, view: Optional[QQuickStackView]) -> None:
+    """
+    Calls Qt's 'void QQuickStackElement::setView(QQuickStackView *view)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstackelement.html#setView
+
+    Parameters
+    ----------
+
+    view : Optional[QQuickStackView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickStackElement::setView(QQuickStackView *view)
+    self.uglySide.call(
+        'ritual_ZN18QQuickStackElement7setViewEP15QQuickStackView',
+        self._addressOf(view),
+    )
+
+  @overload(QQuickStackView.Status)
+  def setStatus(self, status: QQuickStackView.Status) -> None:
+    """
+    Calls Qt's 'void QQuickStackElement::setStatus(QQuickStackView::Status
+    status)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstackelement.html#setStatus
+
+    Parameters
+    ----------
+
+    status : QQuickStackView.Status
+      Passed on as its number.
+    """
+    #  void QQuickStackElement::setStatus(QQuickStackView::Status status)
+    self.uglySide.call(
+        'ritual_ZN18QQuickStackElement9setStatusEN15QQuickStackView6StatusE',
+        status.value,
+    )
+
+  @overload(bool)
+  def setVisible(self, visible: bool) -> None:
+    """
+    Calls Qt's 'void QQuickStackElement::setVisible(bool visible)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstackelement.html#setVisible
+
+    Parameters
+    ----------
+
+    visible : bool
+      Passed on as it is.
+    """
+    #  void QQuickStackElement::setVisible(bool visible)
+    self.uglySide.call(
+        'ritual_ZN18QQuickStackElement10setVisibleEb', visible,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,62 +895,6 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
         "QQuickStackElement::itemDestroyed(QQuickItem*)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def setIndex(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackElement::setIndex(int index)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'attachedStackObject'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackElement.setIndex' has no cute function yet. Qt's 'void "
-        "QQuickStackElement::setIndex(int index)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'attachedStackObject'.")
-
-  @staticmethod
-  def setStatus(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackElement::setStatus(QQuickStackView::Status
-    status)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'attachedStackObject'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackElement.setStatus' has no cute function yet. Qt's "
-        "'void QQuickStackElement::setStatus(QQuickStackView::Status "
-        "status)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'attachedStackObject'.")
-
-  @staticmethod
-  def setView(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackElement::setView(QQuickStackView *view)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'attachedStackObject'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackElement.setView' has no cute function yet. Qt's 'void "
-        "QQuickStackElement::setView(QQuickStackView *view)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'attachedStackObject'.")
-
-  @staticmethod
-  def setVisible(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackElement::setVisible(bool visible)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'attachedStackObject'.
-    """
-    raise NotImplementedError(
-        "'QQuickStackElement.setVisible' has no cute function yet. Qt's "
-        "'void QQuickStackElement::setVisible(bool visible)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'attachedStackObject'.")
 
 
 #  Qt's 'QList<QQuickStackElement *>': the list of QQuickStackElement, which

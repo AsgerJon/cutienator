@@ -12,6 +12,7 @@ Bars3DRenderer binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -64,7 +65,7 @@ class Bars3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Bars3DRenderer that has a ritual and that Python can
-  call so far, 49 names in all: 'metaObject', 'tr', 'updateData',
+  call so far, 50 names in all: 'metaObject', 'tr', 'updateData',
   'updateSeries', 'createNewCache', 'updateRows', 'updateItems',
   'updateScene', 'render', 'convertPositionToTranslation',
   'updateAspectRatio', 'updateFloorLevel', 'updateMargin', 'contextCleanup',
@@ -74,10 +75,11 @@ class Bars3DRenderer(Abstract3DRenderer):
   'resetClickedStatus', 'updateAxisRange', 'updateAxisReversed',
   'initShaders', 'initGradientShaders', 'updateShadowQuality',
   'updateTextures', 'fixMeshFileName', 'drawSlicedScene', 'drawScene',
-  'drawLabels', 'drawBackground', 'drawGridLines', 'loadBackgroundMesh',
-  'initSelectionShader', 'initBackgroundShaders', 'initSelectionBuffer',
-  'initDepthShader', 'updateDepthBuffer', 'calculateSceneScalingFactors',
-  'calculateHeightAdjustment', 'calculateSeriesStartPosition', 'isSelected',
+  'drawLabels', 'drawBars', 'drawBackground', 'drawGridLines',
+  'loadBackgroundMesh', 'initSelectionShader', 'initBackgroundShaders',
+  'initSelectionBuffer', 'initDepthShader', 'updateDepthBuffer',
+  'calculateSceneScalingFactors', 'calculateHeightAdjustment',
+  'calculateSeriesStartPosition', 'isSelected',
   'selectionColorToArrayPosition', 'selectionColorToSeries',
   'updateRenderItem'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
@@ -108,15 +110,9 @@ class Bars3DRenderer(Abstract3DRenderer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Bars3DRenderer::~Bars3DRenderer()': the destructor: Python never
     removes a C++ Bars3DRenderer.
-  - Qt's 'bool Bars3DRenderer::drawBars(BarRenderItem **selectedBar, const
-    QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4
-    &projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint startRow,
-    GLint stopRow, GLint stepRow, GLint startBar, GLint stopBar, GLint
-    stepBar, GLfloat reflection)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow,
-    BarRenderItemRow &renderRow)': names 'QBarDataRow', which has no cute
-    class yet.
+    BarRenderItemRow &renderRow)': names 'BarRenderItemRow', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -139,7 +135,7 @@ class Bars3DRenderer(Abstract3DRenderer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Bars3DRenderer that has no cute function yet,
-    '__init__', 'drawBars', 'updateRenderRow', holds a function that raises
+    '__init__', 'updateRenderRow', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -2302,6 +2298,94 @@ class Bars3DRenderer(Abstract3DRenderer):
         self._valueOf(viewMatrix), self._valueOf(projectionMatrix),
     )
 
+  @overload(
+      object, QMatrix4x4, QMatrix4x4, QMatrix4x4, int, int, int, int, int,
+      int,
+  )
+  @overload(
+      object, QMatrix4x4, QMatrix4x4, QMatrix4x4, int, int, int, int, int,
+      int, float,
+  )
+  def drawBars(
+      self,
+      selectedBar: object,
+      depthProjectionViewMatrix: QMatrix4x4,
+      projectionViewMatrix: QMatrix4x4,
+      viewMatrix: QMatrix4x4,
+      startRow: int,
+      stopRow: int,
+      stepRow: int,
+      startBar: int,
+      stopBar: int,
+      stepBar: int,
+      reflection: float = 1.0,
+  ) -> bool:
+    """
+    Calls Qt's 'bool Bars3DRenderer::drawBars(BarRenderItem **selectedBar,
+    const QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4
+    &projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint startRow,
+    GLint stopRow, GLint stepRow, GLint startBar, GLint stopBar, GLint
+    stepBar, GLfloat reflection)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/bars3drenderer.html#drawBars
+
+    Parameters
+    ----------
+
+    selectedBar : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    depthProjectionViewMatrix : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    projectionViewMatrix : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    viewMatrix : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    startRow : int
+      Passed on as it is.
+
+    stopRow : int
+      Passed on as it is.
+
+    stepRow : int
+      Passed on as it is.
+
+    startBar : int
+      Passed on as it is.
+
+    stopBar : int
+      Passed on as it is.
+
+    stepBar : int
+      Passed on as it is.
+
+    reflection : float
+      Passed on as it is. May be left out, as in Qt: it is then 1.0.
+    """
+    #  bool Bars3DRenderer::drawBars(BarRenderItem **selectedBar, const
+    #      QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4
+    #      &projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint
+    #      startRow, GLint stopRow, GLint stepRow, GLint startBar, GLint
+    #      stopBar, GLint stepBar, GLfloat reflection)
+    selectedBar = self._memoryOf(selectedBar, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer8drawBarsEPP13BarRenderItemRK10QMatrix4x4'
+        'S5_S5_iiiiiif',
+        selectedBar[0], self._valueOf(depthProjectionViewMatrix),
+        self._valueOf(projectionViewMatrix), self._valueOf(viewMatrix),
+        startRow, stopRow, stepRow, startBar, stopBar, stepBar, reflection,
+    )
+
   @overload(float, QMatrix4x4, QMatrix4x4, QMatrix4x4)
   @overload(float, QMatrix4x4, QMatrix4x4, QMatrix4x4, bool)
   @overload(float, QMatrix4x4, QMatrix4x4, QMatrix4x4, bool, bool)
@@ -2664,33 +2748,14 @@ class Bars3DRenderer(Abstract3DRenderer):
     )
 
   @staticmethod
-  def drawBars(*__, **_) -> Never:
-    """
-    Qt's 'bool Bars3DRenderer::drawBars(BarRenderItem **selectedBar, const
-    QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4
-    &projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint startRow,
-    GLint stopRow, GLint stepRow, GLint startBar, GLint stopBar, GLint
-    stepBar, GLfloat reflection)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'Bars3DRenderer.drawBars' has no cute function yet. Qt's 'bool "
-        "Bars3DRenderer::drawBars(BarRenderItem **selectedBar, const "
-        "QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4 "
-        "&projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint "
-        "startRow, GLint stopRow, GLint stepRow, GLint startBar, GLint "
-        "stopBar, GLint stepBar, GLfloat reflection)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
   def updateRenderRow(*__, **_) -> Never:
     """
     Qt's 'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow,
-    BarRenderItemRow &renderRow)': names 'QBarDataRow', which has no cute
-    class yet.
+    BarRenderItemRow &renderRow)': names 'BarRenderItemRow', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Bars3DRenderer.updateRenderRow' has no cute function yet. Qt's "
         "'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow, "
-        "BarRenderItemRow &renderRow)': names 'QBarDataRow', which has no "
-        "cute class yet.")
+        "BarRenderItemRow &renderRow)': names 'BarRenderItemRow', which has "
+        "no cute class yet.")

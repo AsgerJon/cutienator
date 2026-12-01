@@ -48,9 +48,10 @@ class QRadioButton(QAbstractButton):
   -----------
 
   Every function of Qt's QRadioButton that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 10 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'event', 'hitButton', 'paintEvent', 'mouseMoveEvent',
-  'initStyleOption'. It can be made from Python, in 2 ways; see '__init__'.
+  'initStyleOption', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +62,8 @@ class QRadioButton(QAbstractButton):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QRadioButton::~QRadioButton()': the destructor: Python never
     removes a C++ QRadioButton.
-  - Qt's 'QRadioButtonPrivate *QRadioButton::d_func()': gives
-    'QRadioButtonPrivate', which has no cute class yet.
-  - Qt's 'const QRadioButtonPrivate *QRadioButton::d_func() const': gives
-    'QRadioButtonPrivate', which has no cute class yet.
+  - Qt's 'const QRadioButtonPrivate *QRadioButton::d_func() const': takes in
+    Python what 'QRadioButtonPrivate *QRadioButton::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -422,3 +421,19 @@ class QRadioButton(QAbstractButton):
           'ritual_own_ZNK12QRadioButton15initStyleOptionEP18QStyleOptionBut'
           'ton')
     self.uglySide.call(ritual, self._addressOf(button))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QRadioButtonPrivate *QRadioButton::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qradiobutton.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QRadioButtonPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QRadioButtonPrivate *QRadioButton::d_func()
+    return self.uglySide.call('ritual_ZN12QRadioButton6d_funcEv')

@@ -12,9 +12,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QtOrderingPrivate, QIODeviceBase, Qt
 
@@ -57,22 +59,19 @@ class QDebug(QIODeviceBase):
   -----------
 
   Every function of Qt's QDebug that has a ritual and that Python can call so
-  far, 18 names in all: 'putUcs4', 'putString', 'putTimeUnit',
-  'putQtOrdering', 'swap', 'resetFormat', 'space', 'nospace', 'maybeSpace',
-  'verbosity', 'setVerbosity', 'autoInsertSpaces', 'setAutoInsertSpaces',
-  'quoteStrings', 'setQuoteStrings', 'quote', 'noquote', '__lshift__'. It can
-  be made from Python, in 4 ways; see '__init__'.
+  far, 25 names in all: 'putUcs4', 'putString', 'putByteArray',
+  'putTimeUnit', 'putInt128', 'putUInt128', 'putQtOrdering', 'swap',
+  'resetFormat', 'space', 'nospace', 'maybeSpace', 'verbosity',
+  'setVerbosity', 'autoInsertSpaces', 'setAutoInsertSpaces', 'quoteStrings',
+  'setQuoteStrings', 'quote', 'noquote', 'maybeQuote', '__lshift__',
+  'toStringImpl', 'toBytesImpl', 'putTupleLikeImplImpl'. It can be made from
+  Python, in 4 ways; see '__init__'. The data members of Qt's QDebug that
+  Python can read are attributes, 1 in all: 'stream'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDebug::putByteArray(const char *begin, size_t length,
-    Latin1Content content)': names the enum 'QDebug::Latin1Content', whose
-    class cannot be named here.
-  - Qt's 'void QDebug::putInt128(const void *i)': names 'void', which has no
-    cute class yet.
-  - Qt's 'void QDebug::putUInt128(const void *i)': names 'void', which has no
-    cute class yet.
   - Qt's 'QDebug::QDebug(QtMsgType t)': names the enum 'QtMsgType', whose
     class cannot be named here.
   - Qt's 'QDebug::QDebug(QDebug &&other)': takes a type Python has no way to
@@ -83,10 +82,6 @@ class QDebug(QIODeviceBase):
     binds a name and has no operator for it.
   - Qt's 'QDebug::~QDebug()': the destructor: Python removes its C++ QDebug
     by it, and has no other use for it.
-  - Qt's 'QDebug &QDebug::maybeQuote(char c)': takes a single letter as C has
-    it.
-  - Qt's 'QDebug &QDebug::operator<<(char t)': takes a single letter as C has
-    it.
   - Qt's 'QDebug &QDebug::operator<<(unsigned short t)': takes in Python what
     'QDebug &QDebug::operator<<(short t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(char16_t t)': takes in Python what
@@ -108,28 +103,21 @@ class QDebug(QIODeviceBase):
   - Qt's 'QDebug &QDebug::operator<<(double t)': takes in Python what 'QDebug
     &QDebug::operator<<(float t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(const QString &t)': takes in Python what
-    'QDebug &QDebug::operator<<(const char *t)' takes.
+    'QDebug &QDebug::operator<<(char t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(QStringView s)': takes in Python what
-    'QDebug &QDebug::operator<<(const char *t)' takes.
+    'QDebug &QDebug::operator<<(char t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(QUtf8StringView s)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QDebug &QDebug::operator<<(const void *t)': names 'void', which has
-    no cute class yet.
+  - Qt's 'QDebug &QDebug::operator<<(const void *t)': takes in Python what
+    'QDebug &QDebug::operator<<(const char16_t *t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(std::nullptr_t a0)': an operator Python
     has no name for.
   - Qt's 'QDebug &QDebug::operator<<(std::nullopt_t a0)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QDebug &QDebug::operator<<(QTextStreamFunction f)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QString QDebug::toStringImpl(StreamTypeErased s, const void *obj)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void
-    *obj)': takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const char
-    *what, size_t n, StreamTypeErased *ops, const void **data)': names
-    'QDebug::StreamTypeErased', which has no cute class yet.
-  - Qt's 'reads the data member struct Stream * QDebug::stream': gives
-    'struct QDebug::Stream', which has no cute class yet.
+  - Qt's 'QDebug &QDebug::operator<<(QTextStreamFunction f)': takes in Python
+    what 'QDebug &QDebug::operator<<(const char *t)' takes.
+  - Qt's 'writes the data member struct Stream * QDebug::stream': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -147,15 +135,21 @@ class QDebug(QIODeviceBase):
     is as in C++.
   - A function giving a QDebug back gives a copy the ritual made for Python,
     in a new cute QDebug.
-  - Each name of Qt's QDebug that has no cute function yet, 'maybeQuote',
-    'putByteArray', 'putInt128', 'putTupleLike', 'putTupleLikeImpl',
-    'putTupleLikeImplImpl', 'putUInt128', 'streamTypeErased', 'toBytes',
-    'toBytesImpl', 'toString', 'toStringImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QDebug that has no cute function yet, 'putTupleLike',
+    'putTupleLikeImpl', 'streamTypeErased', 'toBytes', 'toString', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDebug, each a class in here as in C++, and
   #  the names Qt has for the combinations of its flags enums.
+
+  class Latin1Content(CuteNum):
+    """
+    The enum 'QDebug::Latin1Content' of Qt, with the 2 names Qt gives in it.
+    """
+
+    ContainsBinary = Kee[int](0)
+    ContainsLatin1 = Kee[int](1)
 
   class VerbosityLevel(CuteNum):
     """
@@ -166,9 +160,373 @@ class QDebug(QIODeviceBase):
     DefaultVerbosity = Kee[int](2)
     MaximumVerbosity = Kee[int](7)
 
+  #  The classes Qt writes inside QDebug, each a class in here as in C++.
+
+  class Stream(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QDebug::Stream: a plain Python object standing in
+    front of one C++ QDebug::Stream.
+
+    What exists
+    -----------
+
+    No function of Qt's QDebug::Stream yet. It can be made from Python, in 3
+    ways; see '__init__'. The data members of Qt's QDebug::Stream that Python
+    can read are attributes, 6 in all: 'buffer', 'ref', 'space', 'noQuotes',
+    'message_output', 'verbosity'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QDebug::Stream::Stream(QtMsgType t)': names the enum 'QtMsgType',
+      whose class cannot be named here.
+    - Qt's 'reads the data member QtMsgType QDebug::Stream::type': gives the
+      enum 'QtMsgType', whose class cannot be named here.
+
+    What to expect
+    --------------
+
+    - The C++ QDebug::Stream is created at the first use, not by
+      'QDebug::Stream(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QDebug::Stream.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QByteArray = WAIT['QByteArray']
+      QIODevice = WAIT['QIODevice']
+      QString = WAIT['QString']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QDebug::Stream'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QDebug::Stream, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    buffer = Field()
+    ref = Field()
+    space = Field()
+    noQuotes = Field()
+    message_output = Field()
+    verbosity = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buffer.GET
+    def _getBuffer(self) -> str:
+      """
+      Reads Qt's data member 'QString QDebug::Stream::buffer'.
+      """
+      #  reads the data member QString QDebug::Stream::buffer
+      return self.uglySide.call('ritual_get_6QDebug6Stream6buffer')
+
+    @ref.GET
+    def _getRef(self) -> int:
+      """
+      Reads Qt's data member 'int QDebug::Stream::ref'.
+      """
+      #  reads the data member int QDebug::Stream::ref
+      return self.uglySide.call('ritual_get_6QDebug6Stream3ref')
+
+    @space.GET
+    def _getSpace(self) -> bool:
+      """
+      Reads Qt's data member 'bool QDebug::Stream::space'.
+      """
+      #  reads the data member bool QDebug::Stream::space
+      return self.uglySide.call('ritual_get_6QDebug6Stream5space')
+
+    @noQuotes.GET
+    def _getNoQuotes(self) -> bool:
+      """
+      Reads Qt's data member 'bool QDebug::Stream::noQuotes'.
+      """
+      #  reads the data member bool QDebug::Stream::noQuotes
+      return self.uglySide.call('ritual_get_6QDebug6Stream8noQuotes')
+
+    @message_output.GET
+    def _getMessage_output(self) -> bool:
+      """
+      Reads Qt's data member 'bool QDebug::Stream::message_output'.
+      """
+      #  reads the data member bool QDebug::Stream::message_output
+      return self.uglySide.call('ritual_get_6QDebug6Stream14message_output')
+
+    @verbosity.GET
+    def _getVerbosity(self) -> int:
+      """
+      Reads Qt's data member 'int QDebug::Stream::verbosity'.
+      """
+      #  reads the data member int QDebug::Stream::verbosity
+      return self.uglySide.call('ritual_get_6QDebug6Stream9verbosity')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buffer.SET
+    def _setBuffer(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDebug::Stream::buffer'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('buffer', value, str)
+      #  writes the data member QString QDebug::Stream::buffer
+      self.uglySide.call('ritual_set_6QDebug6Stream6buffer', value)
+
+    @ref.SET
+    def _setRef(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDebug::Stream::ref'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ref', value, int)
+      #  writes the data member int QDebug::Stream::ref
+      self.uglySide.call('ritual_set_6QDebug6Stream3ref', value)
+
+    @space.SET
+    def _setSpace(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QDebug::Stream::space'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('space', value, bool)
+      #  writes the data member bool QDebug::Stream::space
+      self.uglySide.call('ritual_set_6QDebug6Stream5space', value)
+
+    @noQuotes.SET
+    def _setNoQuotes(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QDebug::Stream::noQuotes'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('noQuotes', value, bool)
+      #  writes the data member bool QDebug::Stream::noQuotes
+      self.uglySide.call('ritual_set_6QDebug6Stream8noQuotes', value)
+
+    @message_output.SET
+    def _setMessage_output(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QDebug::Stream::message_output'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('message_output', value, bool)
+      #  writes the data member bool QDebug::Stream::message_output
+      self.uglySide.call('ritual_set_6QDebug6Stream14message_output', value)
+
+    @verbosity.SET
+    def _setVerbosity(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDebug::Stream::verbosity'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('verbosity', value, int)
+      #  writes the data member int QDebug::Stream::verbosity
+      self.uglySide.call('ritual_set_6QDebug6Stream9verbosity', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QIODevice)
+    @overload(NoneType)
+    def __init__(self, device: Optional[QIODevice]) -> None:
+      """
+      Notes what was given, for Qt's 'QDebug::Stream::Stream(QIODevice
+      *device)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qdebug-stream.html#Stream
+
+      Parameters
+      ----------
+
+      device : Optional[QIODevice]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QDebug::Stream::Stream(QIODevice *device)
+      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
+          'ritual_ZN6QDebug6StreamC1EP9QIODevice', self._addressOf(device),
+      ))
+
+    @overload(QString)
+    def __init__(self, string: Optional[QString]) -> None:
+      """
+      Notes what was given, for Qt's 'QDebug::Stream::Stream(QString
+      *string)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qdebug-stream.html#Stream
+
+      Parameters
+      ----------
+
+      string : Optional[QString]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QDebug::Stream::Stream(QString *string)
+      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
+          'ritual_ZN6QDebug6StreamC1EP7QString', self._addressOf(string),
+      ))
+
+    @overload(QByteArray)
+    def __init__(self, ba: Optional[QByteArray]) -> None:
+      """
+      Notes what was given, for Qt's 'QDebug::Stream::Stream(QByteArray
+      *ba)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qdebug-stream.html#Stream
+
+      Parameters
+      ----------
+
+      ba : Optional[QByteArray]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QDebug::Stream::Stream(QByteArray *ba)
+      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
+          'ritual_ZN6QDebug6StreamC1EP10QByteArray', self._addressOf(ba),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int, object)
+  @overload(NoneType, object)
+  def toStringImpl(s: Optional[int], obj: object) -> str:
+    """
+    Calls Qt's 'QString QDebug::toStringImpl(StreamTypeErased s, const void
+    *obj)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#toStringImpl
+
+    Parameters
+    ----------
+
+    s : Optional[int]
+      The address of a 'void (*)(QDebug &, const void *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    obj : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QDebug::toStringImpl(StreamTypeErased s, const void *obj)
+    obj = CuteMixin._memoryOf(obj, None, False)
+    return Rituals.call(
+        'ritual_ZN6QDebug12toStringImplEPFvRS_PKvES2_', s, obj[0],
+    )
+
+  @staticmethod
+  @overload(int, object)
+  @overload(NoneType, object)
+  def toBytesImpl(s: Optional[int], obj: object) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void
+    *obj)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#toBytesImpl
+
+    Parameters
+    ----------
+
+    s : Optional[int]
+      The address of a 'void (*)(QDebug &, const void *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    obj : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void *obj)
+    obj = CuteMixin._memoryOf(obj, None, False)
+    address = Rituals.call(
+        'ritual_ZN6QDebug11toBytesImplEPFvRS_PKvES2_', s, obj[0],
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,12 +545,26 @@ class QDebug(QIODeviceBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDebug, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  stream = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stream.GET
+  def _getStream(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct QDebug::Stream * QDebug::stream'.
+    """
+    #  reads the data member struct Stream * QDebug::stream
+    return self.uglySide.call('ritual_get_6QDebug6stream')
 
   def autoInsertSpaces(self) -> bool:
     """
@@ -333,6 +705,31 @@ class QDebug(QIODeviceBase):
     address = self.uglySide.call('ritual_ZN6QDebuglsEb', t)
     return QDebug._cuteAt(address)
 
+  @overload(str)
+  def __lshift__(self, t: str) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(char t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(char t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEc', t.encode('latin-1'))
+    return QDebug._cuteAt(address)
+
   @overload(int)
   def __lshift__(self, t: int) -> Optional[QDebug]:
     """
@@ -408,7 +805,6 @@ class QDebug(QIODeviceBase):
     address = self.uglySide.call('ritual_ZN6QDebuglsEf', t)
     return QDebug._cuteAt(address)
 
-  @overload(str)
   @overload(NoneType)
   def __lshift__(self, t: Optional[str]) -> Optional[QDebug]:
     """
@@ -431,34 +827,6 @@ class QDebug(QIODeviceBase):
     """
     #  QDebug &QDebug::operator<<(const char *t)
     address = self.uglySide.call('ritual_ZN6QDebuglsEPKc', self._bytesOf(t))
-    return QDebug._cuteAt(address)
-
-  @overload(list)
-  def __lshift__(self, t: list) -> Optional[QDebug]:
-    """
-    Calls Qt's 'QDebug &QDebug::operator<<(const char16_t *t)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
-
-    Parameters
-    ----------
-
-    t : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    Returns
-    -------
-
-    Optional[QDebug]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDebug &QDebug::operator<<(const char16_t *t)
-    t = (ctypes.c_ushort * len(t))(*t)
-    address = self.uglySide.call(
-        'ritual_ZN6QDebuglsEPKDs', ctypes.addressof(t),
-    )
     return QDebug._cuteAt(address)
 
   @overload(QLatin1String)
@@ -567,6 +935,35 @@ class QDebug(QIODeviceBase):
     address = self.uglySide.call(
         'ritual_ZN6QDebuglsE22QTextStreamManipulator', self._valueOf(m),
     )
+    return QDebug._cuteAt(address)
+
+  @overload(object)
+  def __lshift__(self, t: object) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(const char16_t *t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(const char16_t *t)
+    t = self._memoryOf(t, ctypes.c_ushort, False)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEPKDs', t[0])
     return QDebug._cuteAt(address)
 
   @overload.fallback
@@ -723,6 +1120,31 @@ class QDebug(QIODeviceBase):
         self._addressOf(begin), length,
     )
 
+  @overload(bytes, Latin1Content)
+  def putByteArray(self, begin: bytes, content: Latin1Content) -> None:
+    """
+    Calls Qt's 'void QDebug::putByteArray(const char *begin, size_t length,
+    Latin1Content content)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#putByteArray
+
+    Parameters
+    ----------
+
+    begin : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    content : Latin1Content
+      Passed on as its number.
+    """
+    #  void QDebug::putByteArray(const char *begin, size_t length,
+    #      Latin1Content content)
+    self.uglySide.call(
+        'ritual_ZN6QDebug12putByteArrayEPKcmNS_13Latin1ContentE',
+        begin, len(begin), content.value,
+    )
+
   @overload(int, int)
   def putTimeUnit(self, num: int, den: int) -> None:
     """
@@ -741,6 +1163,46 @@ class QDebug(QIODeviceBase):
     """
     #  void QDebug::putTimeUnit(qint64 num, qint64 den)
     self.uglySide.call('ritual_ZN6QDebug11putTimeUnitExx', num, den)
+
+  @overload(object)
+  def putInt128(self, i: object) -> None:
+    """
+    Calls Qt's 'void QDebug::putInt128(const void *i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#putInt128
+
+    Parameters
+    ----------
+
+    i : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QDebug::putInt128(const void *i)
+    i = self._memoryOf(i, None, False)
+    self.uglySide.call('ritual_ZN6QDebug9putInt128EPKv', i[0])
+
+  @overload(object)
+  def putUInt128(self, i: object) -> None:
+    """
+    Calls Qt's 'void QDebug::putUInt128(const void *i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#putUInt128
+
+    Parameters
+    ----------
+
+    i : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QDebug::putUInt128(const void *i)
+    i = self._memoryOf(i, None, False)
+    self.uglySide.call('ritual_ZN6QDebug10putUInt128EPKv', i[0])
 
   @overload(
       QtOrderingPrivate.QtOrderingTypeFlag, WAIT['Qt.partial_ordering'],
@@ -930,39 +1392,94 @@ class QDebug(QIODeviceBase):
     address = self.uglySide.call('ritual_ZN6QDebug7noquoteEv')
     return QDebug._cuteAt(address)
 
-  @staticmethod
-  def maybeQuote(*__, **_) -> Never:
+  @overload(str)
+  def maybeQuote(self, c: str) -> Optional[QDebug]:
     """
-    Qt's 'QDebug &QDebug::maybeQuote(char c)': takes a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QDebug.maybeQuote' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::maybeQuote(char c)': takes a single letter as C has it.")
+    Calls Qt's 'QDebug &QDebug::maybeQuote(char c)'.
 
-  @staticmethod
-  def putByteArray(*__, **_) -> Never:
-    """
-    Qt's 'void QDebug::putByteArray(const char *begin, size_t length,
-    Latin1Content content)': names the enum 'QDebug::Latin1Content', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QDebug.putByteArray' has no cute function yet. Qt's 'void "
-        "QDebug::putByteArray(const char *begin, size_t length, "
-        "Latin1Content content)': names the enum 'QDebug::Latin1Content', "
-        "whose class cannot be named here.")
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#maybeQuote
 
-  @staticmethod
-  def putInt128(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    Qt's 'void QDebug::putInt128(const void *i)': names 'void', which has no
-    cute class yet.
+    #  QDebug &QDebug::maybeQuote(char c)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebug10maybeQuoteEc', c.encode('latin-1'),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload(str, str, int, int, object)
+  @overload(str, str, int, NoneType, object)
+  @overload(str, NoneType, int, int, object)
+  @overload(str, NoneType, int, NoneType, object)
+  @overload(NoneType, str, int, int, object)
+  @overload(NoneType, str, int, NoneType, object)
+  @overload(NoneType, NoneType, int, int, object)
+  @overload(NoneType, NoneType, int, NoneType, object)
+  def putTupleLikeImplImpl(
+      self,
+      ns: Optional[str],
+      what: Optional[str],
+      n: int,
+      ops: Optional[int],
+      data: object,
+  ) -> Optional[QDebug]:
     """
-    raise NotImplementedError(
-        "'QDebug.putInt128' has no cute function yet. Qt's 'void "
-        "QDebug::putInt128(const void *i)': names 'void', which has no cute "
-        "class yet.")
+    Calls Qt's 'QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const
+    char *what, size_t n, StreamTypeErased *ops, const void **data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#putTupleLikeImplImpl
+
+    Parameters
+    ----------
+
+    ns : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    what : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    n : int
+      Passed on as it is.
+
+    ops : Optional[int]
+      The address of a 'QDebug::StreamTypeErased', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const char *what,
+    #      size_t n, StreamTypeErased *ops, const void **data)
+    data = self._memoryOf(data, ctypes.c_void_p, True)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebug20putTupleLikeImplImplEPKcS1_mPPFvRS_PKvEPS4_',
+        self._bytesOf(ns), self._bytesOf(what), n, ops, data[0],
+    )
+    return QDebug._cuteAt(address)
 
   @staticmethod
   def putTupleLike(*__, **_) -> Never:
@@ -987,30 +1504,6 @@ class QDebug(QIODeviceBase):
         "function.")
 
   @staticmethod
-  def putTupleLikeImplImpl(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const char
-    *what, size_t n, StreamTypeErased *ops, const void **data)': names
-    'QDebug::StreamTypeErased', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.putTupleLikeImplImpl' has no cute function yet. Qt's "
-        "'QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const char "
-        "*what, size_t n, StreamTypeErased *ops, const void **data)': names "
-        "'QDebug::StreamTypeErased', which has no cute class yet.")
-
-  @staticmethod
-  def putUInt128(*__, **_) -> Never:
-    """
-    Qt's 'void QDebug::putUInt128(const void *i)': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.putUInt128' has no cute function yet. Qt's 'void "
-        "QDebug::putUInt128(const void *i)': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def streamTypeErased(*__, **_) -> Never:
     """
     Qt's 'QDebug::streamTypeErased': a template: a pattern and no single
@@ -1031,17 +1524,6 @@ class QDebug(QIODeviceBase):
         "a template: a pattern and no single function.")
 
   @staticmethod
-  def toBytesImpl(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void
-    *obj)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.toBytesImpl' has no cute function yet. Qt's 'QByteArray "
-        "QDebug::toBytesImpl(StreamTypeErased s, const void *obj)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def toString(*__, **_) -> Never:
     """
     Qt's 'QDebug::toString': a template: a pattern and no single function.
@@ -1049,14 +1531,3 @@ class QDebug(QIODeviceBase):
     raise NotImplementedError(
         "'QDebug.toString' has no cute function yet. Qt's "
         "'QDebug::toString': a template: a pattern and no single function.")
-
-  @staticmethod
-  def toStringImpl(*__, **_) -> Never:
-    """
-    Qt's 'QString QDebug::toStringImpl(StreamTypeErased s, const void *obj)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.toStringImpl' has no cute function yet. Qt's 'QString "
-        "QDebug::toStringImpl(StreamTypeErased s, const void *obj)': takes "
-        "a type Python has no way to hand over yet.")

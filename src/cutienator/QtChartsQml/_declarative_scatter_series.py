@@ -60,7 +60,7 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
   -----------
 
   Every function of Qt's DeclarativeScatterSeries that has a ritual and that
-  Python can call so far, 42 names in all: 'metaObject', 'tr', 'xySeries',
+  Python can call so far, 43 names in all: 'metaObject', 'tr', 'xySeries',
   'axisX', 'setAxisX', 'axisY', 'setAxisY', 'axisXTop', 'setAxisXTop',
   'axisYRight', 'setAxisYRight', 'axisAngular', 'setAxisAngular',
   'axisRadial', 'setAxisRadial', 'borderWidth', 'setBorderWidth',
@@ -69,10 +69,11 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
   'insert', 'clear', 'at', 'countChanged', 'axisXChanged', 'axisYChanged',
   'borderWidthChanged', 'axisXTopChanged', 'axisYRightChanged',
   'axisAngularChanged', 'axisRadialChanged', 'brushFilenameChanged',
-  'brushChanged', 'handleCountChanged', 'handleBrushChanged'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  DeclarativeScatterSeries that Python can read are attributes, 3 in all:
-  'm_axes', 'm_brushFilename', 'm_brushImage'; see the section 'NAMESPACE'.
+  'brushChanged', 'handleCountChanged', 'handleBrushChanged',
+  'appendDeclarativeChildren'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's DeclarativeScatterSeries that Python
+  can read are attributes, 3 in all: 'm_axes', 'm_brushFilename',
+  'm_brushImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,9 +85,6 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
   - Qt's 'QQmlListProperty<QObject>
     DeclarativeScatterSeries::declarativeChildren()': gives a type Python has
     no way to take yet.
-  - Qt's 'void DeclarativeScatterSeries::appendDeclarativeChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -108,8 +106,8 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeScatterSeries that has no cute function yet,
-    'appendDeclarativeChildren', 'declarativeChildren', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'declarativeChildren', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +158,42 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendDeclarativeChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void DeclarativeScatterSeries::appendDeclarativeChildren(
+    QQmlListProperty<QObject> *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativescatterseries.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeScatterSeries::appendDeclarativeChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN24DeclarativeScatterSeries25appendDeclarativeChildrenEP16'
+        'QQmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +201,13 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeScatterSeries'
+  #  The signals Qt declares in DeclarativeScatterSeries, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'axisXChanged', 'axisYChanged', 'borderWidthChanged',
+      'axisXTopChanged', 'axisYRightChanged', 'axisAngularChanged',
+      'axisRadialChanged', 'brushFilenameChanged', 'brushChanged',
+  )
 
   #  Qt's DeclarativeScatterSeries is built on more than one class. The part
   #  of a C++ DeclarativeScatterSeries that belongs to a class after the
@@ -1249,20 +1290,6 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
     self.uglySide.call(
         'ritual_ZN24DeclarativeScatterSeries18handleBrushChangedEv',
     )
-
-  @staticmethod
-  def appendDeclarativeChildren(*__, **_) -> Never:
-    """
-    Qt's 'void DeclarativeScatterSeries::appendDeclarativeChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeScatterSeries.appendDeclarativeChildren' has no cute "
-        "function yet. Qt's 'void "
-        "DeclarativeScatterSeries::appendDeclarativeChildren(QQmlListPropert"
-        "y<QObject> *list, QObject *element)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")
 
   @staticmethod
   def declarativeChildren(*__, **_) -> Never:

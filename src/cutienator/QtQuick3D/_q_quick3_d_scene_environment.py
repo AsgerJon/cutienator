@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMetaObject
+from ..QtCore import QMetaObject
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,8 +30,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRect
   from ..QtGui import QColor, QVector3D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DCubeMapTexture, QQuick3DDebugSettings, QQuick3DFog
-  from . import QQuick3DLightmapper, QQuick3DSceneManager
+  from . import QQuick3DCubeMapTexture, QQuick3DDebugSettings, QQuick3DEffect
+  from . import QQuick3DFog, QQuick3DLightmapper, QQuick3DSceneManager
   from . import QQuick3DSkyMaterial, QQuick3DTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,6 +40,7 @@ else:
   QColor = WAIT['QColor']
   QQuick3DCubeMapTexture = WAIT['QQuick3DCubeMapTexture']
   QQuick3DDebugSettings = WAIT['QQuick3DDebugSettings']
+  QQuick3DEffect = WAIT['QQuick3DEffect']
   QQuick3DFog = WAIT['QQuick3DFog']
   QQuick3DLightmapper = WAIT['QQuick3DLightmapper']
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
@@ -66,7 +67,7 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DSceneEnvironment that has a ritual and that
-  Python can call so far, 102 names in all: 'metaObject', 'tr',
+  Python can call so far, 106 names in all: 'metaObject', 'tr',
   'antialiasingMode', 'antialiasingQuality', 'temporalAAMode',
   'temporalAAEnabled', 'temporalAAStrength', 'backgroundMode', 'clearColor',
   'aoStrength', 'aoDistance', 'aoSoftness', 'aoDither', 'aoSampleRate',
@@ -96,21 +97,21 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   'specularAAEnabledChanged', 'lightmapperChanged', 'skyBoxCubeMapChanged',
   'debugSettingsChanged', 'scissorRectChanged', 'fogChanged',
   'oitMethodChanged', 'updateSpatialNode', 'itemChange',
-  'useBuiltinTonemapper', 'defaultAoDistance', 'updateSceneManager'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSceneEnvironment that Python can read are attributes, 38 in all:
-  'm_effects', 'm_antialiasingMode', 'm_antialiasingQuality',
-  'm_temporalAAMode', 'm_temporalAAEnabled', 'm_temporalAAStrength',
-  'm_specularAAEnabled', 'm_backgroundMode', 'm_clearColor', 'm_aoStrength',
-  'm_aoDistance', 'm_aoSoftness', 'm_aoBias', 'm_aoSampleRate', 'm_aoDither',
-  'm_aoEnabled', 'm_lightProbe', 'm_skyMaterial', 'm_probeExposure',
-  'm_probeHorizon', 'm_probeOrientation', 'm_depthTestEnabled',
-  'm_depthPrePassEnabled', 'm_tonemapMode', 'm_skyboxBlurAmount',
-  'm_lightmapper', 'm_lightmapperSignalConnection', 'm_skyBoxCubeMap',
-  'm_debugSettings', 'm_scissorRect', 'm_debugSettingsSignalConnection',
-  'm_gridEnabled', 'm_gridFlags', 'm_gridScale', 'm_fog',
-  'm_fogSignalConnection', 'm_oitMethod', 'm_dirtyFlags'; see the section
-  'NAMESPACE'.
+  'useBuiltinTonemapper', 'defaultAoDistance', 'qmlAppendEffect',
+  'qmlEffectAt', 'qmlEffectsCount', 'qmlClearEffects', 'updateSceneManager'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DSceneEnvironment that Python can read are attributes, 37 in
+  all: 'm_antialiasingMode', 'm_antialiasingQuality', 'm_temporalAAMode',
+  'm_temporalAAEnabled', 'm_temporalAAStrength', 'm_specularAAEnabled',
+  'm_backgroundMode', 'm_clearColor', 'm_aoStrength', 'm_aoDistance',
+  'm_aoSoftness', 'm_aoBias', 'm_aoSampleRate', 'm_aoDither', 'm_aoEnabled',
+  'm_lightProbe', 'm_skyMaterial', 'm_probeExposure', 'm_probeHorizon',
+  'm_probeOrientation', 'm_depthTestEnabled', 'm_depthPrePassEnabled',
+  'm_tonemapMode', 'm_skyboxBlurAmount', 'm_lightmapper',
+  'm_lightmapperSignalConnection', 'm_skyBoxCubeMap', 'm_debugSettings',
+  'm_scissorRect', 'm_debugSettingsSignalConnection', 'm_gridEnabled',
+  'm_gridFlags', 'm_gridScale', 'm_fog', 'm_fogSignalConnection',
+  'm_oitMethod', 'm_dirtyFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,19 +132,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   - Qt's 'const QVector<QQuick3DEffect *>
     &QQuick3DSceneEnvironment::effectList() const': gives
     'QVector<QQuick3DEffect *>', which has no cute class yet.
-  - Qt's 'void QQuick3DSceneEnvironment::qmlAppendEffect(
-    QQmlListProperty<QQuick3DEffect> *list, QQuick3DEffect *effect)': names
-    'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
-  - Qt's 'QQuick3DEffect
-    *QQuick3DSceneEnvironment::qmlEffectAt(QQmlListProperty<QQuick3DEffect>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DEffect>', which
-    has no cute class yet.
-  - Qt's 'qsizetype QQuick3DSceneEnvironment::qmlEffectsCount(
-    QQmlListProperty<QQuick3DEffect> *list)': names
-    'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
-  - Qt's 'void QQuick3DSceneEnvironment::qmlClearEffects(
-    QQmlListProperty<QQuick3DEffect> *list)': names
-    'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
+  - Qt's 'reads the data member QVector<QQuick3DEffect *>
+    QQuick3DSceneEnvironment::m_effects': a list of 'QQuick3DEffect', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
 
   What has no ritual
   ------------------
@@ -165,14 +157,21 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DSceneEnvironment that has no cute function yet,
-    'effectList', 'effects', 'qmlAppendEffect', 'qmlClearEffects',
-    'qmlEffectAt', 'qmlEffectsCount', 'setTemporalAAMode', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'effectList', 'effects', 'setTemporalAAMode', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DSceneEnvironment, each a class in
   #  here as in C++, and the names Qt has for the combinations of its flags
   #  enums.
+
+  class InternalDirtyFlag(CuteNum):
+    """
+    The enum 'QQuick3DSceneEnvironment::InternalDirtyFlag' of Qt, with the 1
+    names Qt gives in it.
+    """
+
+    LightmapperDirty = Kee[int](1)
 
   class QQuick3DEnvironmentAAModeValues(CuteNum):
     """
@@ -300,6 +299,139 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
         'ritual_ZN24QQuick3DSceneEnvironment17defaultAoDistanceEv',
     )
 
+  @staticmethod
+  @overload(int, QQuick3DEffect)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DEffect)
+  @overload(NoneType, NoneType)
+  def qmlAppendEffect(
+      list: Optional[int],
+      effect: Optional[QQuick3DEffect],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DSceneEnvironment::qmlAppendEffect(
+    QQmlListProperty<QQuick3DEffect> *list, QQuick3DEffect *effect)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dsceneenvironment.html#qmlAppendEffect
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DEffect>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    effect : Optional[QQuick3DEffect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DSceneEnvironment::qmlAppendEffect(
+    #      QQmlListProperty<QQuick3DEffect> *list, QQuick3DEffect *effect)
+    Rituals.call(
+        'ritual_ZN24QQuick3DSceneEnvironment15qmlAppendEffectEP16QQmlListPr'
+        'opertyI14QQuick3DEffectEPS1_',
+        list, CuteMixin._addressOf(effect),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlEffectAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DEffect]:
+    """
+    Calls Qt's 'QQuick3DEffect
+    *QQuick3DSceneEnvironment::qmlEffectAt(QQmlListProperty<QQuick3DEffect>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dsceneenvironment.html#qmlEffectAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DEffect>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DEffect]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DEffect *QQuick3DSceneEnvironment::qmlEffectAt(
+    #      QQmlListProperty<QQuick3DEffect> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN24QQuick3DSceneEnvironment11qmlEffectAtEP16QQmlListProper'
+        'tyI14QQuick3DEffectEx',
+        list, index,
+    )
+    from . import QQuick3DEffect
+    return QQuick3DEffect._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlEffectsCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DSceneEnvironment::qmlEffectsCount(
+    QQmlListProperty<QQuick3DEffect> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dsceneenvironment.html#qmlEffectsCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DEffect>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DSceneEnvironment::qmlEffectsCount(
+    #      QQmlListProperty<QQuick3DEffect> *list)
+    return Rituals.call(
+        'ritual_ZN24QQuick3DSceneEnvironment15qmlEffectsCountEP16QQmlListPr'
+        'opertyI14QQuick3DEffectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearEffects(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DSceneEnvironment::qmlClearEffects(
+    QQmlListProperty<QQuick3DEffect> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dsceneenvironment.html#qmlClearEffects
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DEffect>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DSceneEnvironment::qmlClearEffects(
+    #      QQmlListProperty<QQuick3DEffect> *list)
+    Rituals.call(
+        'ritual_ZN24QQuick3DSceneEnvironment15qmlClearEffectsEP16QQmlListPr'
+        'opertyI14QQuick3DEffectE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,6 +439,22 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSceneEnvironment'
+  #  The signals Qt declares in QQuick3DSceneEnvironment, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'antialiasingModeChanged', 'antialiasingQualityChanged',
+      'temporalAAModeChanged', 'temporalAAEnabledChanged',
+      'temporalAAStrengthChanged', 'backgroundModeChanged',
+      'clearColorChanged', 'aoStrengthChanged', 'aoDistanceChanged',
+      'aoSoftnessChanged', 'aoDitherChanged', 'aoSampleRateChanged',
+      'aoBiasChanged', 'aoEnabledChanged', 'lightProbeChanged',
+      'skyMaterialChanged', 'probeExposureChanged', 'probeHorizonChanged',
+      'probeOrientationChanged', 'depthTestEnabledChanged',
+      'depthPrePassEnabledChanged', 'tonemapModeChanged',
+      'skyboxBlurAmountChanged', 'specularAAEnabledChanged',
+      'lightmapperChanged', 'skyBoxCubeMapChanged', 'debugSettingsChanged',
+      'scissorRectChanged', 'fogChanged', 'oitMethodChanged',
+  )
 
   #  A C++ QQuick3DSceneEnvironment Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -346,7 +494,6 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  m_effects = Field()
   m_antialiasingMode = Field()
   m_antialiasingQuality = Field()
   m_temporalAAMode = Field()
@@ -390,22 +537,6 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_effects.GET
-  def _getM_effects(self) -> QList[QQuick3DEffect]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DEffect *>
-    QQuick3DSceneEnvironment::m_effects' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QQuick3DSceneEnvironment. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<QQuick3DEffect *>
-    #      QQuick3DSceneEnvironment::m_effects
-    address = self.uglySide.call(
-        'ritual_get_24QQuick3DSceneEnvironment9m_effects',
-    )
-    from . import QQuick3DEffect
-    return QList[QQuick3DEffect]._cuteInside(address, self)
 
   @m_antialiasingMode.GET
   def _getM_antialiasingMode(self) -> QQuick3DEnvironmentAAModeValues:
@@ -1456,25 +1587,6 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_effects.SET
-  def _setM_effects(self, value: QList[QQuick3DEffect]) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DEffect *>
-    QQuick3DSceneEnvironment::m_effects'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    from . import QQuick3DEffect
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DEffect](value)
-    if not isinstance(value, QList[QQuick3DEffect]):
-      raise TypeException('m_effects', value, QList[QQuick3DEffect])
-    #  writes the data member QVector<QQuick3DEffect *>
-    #      QQuick3DSceneEnvironment::m_effects
-    self.uglySide.call(
-        'ritual_set_24QQuick3DSceneEnvironment9m_effects',
-        self._valueOf(value),
-    )
 
   @m_antialiasingMode.SET
   def _setM_antialiasingMode(
@@ -3354,63 +3466,6 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
         "'QQmlListProperty<QQuick3DEffect> "
         "QQuick3DSceneEnvironment::effects()': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def qmlAppendEffect(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSceneEnvironment::qmlAppendEffect(
-    QQmlListProperty<QQuick3DEffect> *list, QQuick3DEffect *effect)': names
-    'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneEnvironment.qmlAppendEffect' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DSceneEnvironment::qmlAppendEffect(QQmlListProperty<QQuick3D"
-        "Effect> *list, QQuick3DEffect *effect)': names "
-        "'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlClearEffects(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSceneEnvironment::qmlClearEffects(
-    QQmlListProperty<QQuick3DEffect> *list)': names
-    'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneEnvironment.qmlClearEffects' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DSceneEnvironment::qmlClearEffects(QQmlListProperty<QQuick3D"
-        "Effect> *list)': names 'QQmlListProperty<QQuick3DEffect>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def qmlEffectAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DEffect
-    *QQuick3DSceneEnvironment::qmlEffectAt(QQmlListProperty<QQuick3DEffect>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DEffect>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneEnvironment.qmlEffectAt' has no cute function yet. "
-        "Qt's 'QQuick3DEffect "
-        "*QQuick3DSceneEnvironment::qmlEffectAt(QQmlListProperty<QQuick3DEff"
-        "ect> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlEffectsCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DSceneEnvironment::qmlEffectsCount(
-    QQmlListProperty<QQuick3DEffect> *list)': names
-    'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneEnvironment.qmlEffectsCount' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuick3DSceneEnvironment::qmlEffectsCount(QQmlListProperty<QQuick3D"
-        "Effect> *list)': names 'QQmlListProperty<QQuick3DEffect>', which "
-        "has no cute class yet.")
 
   @staticmethod
   def setTemporalAAMode(*__, **_) -> Never:

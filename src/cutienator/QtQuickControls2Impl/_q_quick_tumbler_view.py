@@ -146,6 +146,9 @@ class QQuickTumblerView(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTumblerView'
+  #  The signals Qt declares in QQuickTumblerView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('modelChanged', 'delegateChanged', 'pathChanged')
 
   #  What C++ makes a QQuickTumblerView of, unasked, where a
   #  QQuickTumblerView is taken: the one argument of each constructor Qt does

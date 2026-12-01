@@ -561,6 +561,18 @@ class JSTypesStackFrame(QV4.CppStackFrame):
   @overload(
       WAIT['QV4.Value'], WAIT['QV4.Value'],
       WAIT['QV4.Heap.ExecutionContext'], WAIT['QV4.Value'],
+  )
+  @overload(
+      WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType, WAIT['QV4.Value'],
+  )
+  @overload(
+      NoneType, WAIT['QV4.Value'], WAIT['QV4.Heap.ExecutionContext'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, WAIT['QV4.Value'], NoneType, WAIT['QV4.Value'])
+  @overload(
+      WAIT['QV4.Value'], WAIT['QV4.Value'],
+      WAIT['QV4.Heap.ExecutionContext'], WAIT['QV4.Value'],
       WAIT['QV4.Value'],
   )
   @overload(
@@ -581,7 +593,7 @@ class JSTypesStackFrame(QV4.CppStackFrame):
       function: QV4.Value,
       scope: Optional[QV4.Heap.ExecutionContext],
       thisObject: QV4.Value,
-      newTarget: QV4.Value,
+      newTarget: Optional[QV4.Value] = None,
   ) -> None:
     """
     Calls Qt's 'void QV4::JSTypesStackFrame::setupJSFrame(Value *stackSpace,
@@ -612,11 +624,15 @@ class JSTypesStackFrame(QV4.CppStackFrame):
 
     newTarget : QV4.Value
       Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
-      own.
+      own. May be left out, as in Qt: what 'QV4.Value.undefinedValue()' gives
+      is then passed on.
     """
     #  void QV4::JSTypesStackFrame::setupJSFrame(Value *stackSpace, const
     #      Value &function, const Heap::ExecutionContext *scope, const Value
     #      &thisObject, const Value &newTarget)
+    if newTarget is None:
+      from . import QV4
+      newTarget = QV4.Value.undefinedValue()
     self.uglySide.call(
         'ritual_ZN3QV417JSTypesStackFrame12setupJSFrameEPNS_5ValueERKS1_PKN'
         'S_4Heap16ExecutionContextES4_S4_',

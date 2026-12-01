@@ -91,6 +91,12 @@ class QMutableTouchEvent(QTouchEvent):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMutableTouchEvent'
 
+  #  What C++ makes a QMutableTouchEvent of, unasked, where a
+  #  QMutableTouchEvent is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QMutableTouchEvent is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QEvent.Type',)
+
   #  A C++ QMutableTouchEvent Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -191,16 +197,22 @@ class QMutableTouchEvent(QTouchEvent):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  @overload(QEvent.Type)
+  @overload(QEvent.Type, QPointingDevice)
+  @overload(QEvent.Type, NoneType)
+  @overload(QEvent.Type, QPointingDevice, Qt.KeyboardModifiers)
+  @overload(QEvent.Type, NoneType, Qt.KeyboardModifiers)
   @overload(
       QEvent.Type, QPointingDevice, Qt.KeyboardModifiers, QList[QEventPoint],
   )
   @overload(QEvent.Type, NoneType, Qt.KeyboardModifiers, QList[QEventPoint])
   def __init__(
       self,
-      eventType: QEvent.Type,
-      device: Optional[QPointingDevice],
-      modifiers: Qt.KeyboardModifiers,
-      touchPoints: QList[QEventPoint],
+      eventType: QEvent.Type = QEvent.Type.TouchBegin,
+      device: Optional[QPointingDevice] = None,
+      modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+      touchPoints: Optional[QList[QEventPoint]] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -215,23 +227,29 @@ class QMutableTouchEvent(QTouchEvent):
     ----------
 
     eventType : QEvent.Type
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      QEvent.Type.TouchBegin.
 
     device : Optional[QPointingDevice]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     modifiers : Qt.KeyboardModifiers
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
 
-    touchPoints : QList[QEventPoint]
+    touchPoints : Optional[QList[QEventPoint]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QEventPoint]()' is then passed on.
     """
     #  QMutableTouchEvent::QMutableTouchEvent(QEvent::Type eventType, const
     #      QPointingDevice *device, Qt::KeyboardModifiers modifiers, const
     #      QList<QEventPoint> &touchPoints)
+    if touchPoints is None:
+      from . import QEventPoint
+      touchPoints = QList[QEventPoint]()
     self._noteCreation(QMutableTouchEvent, lambda: Rituals.call(
         'ritual_ZN18QMutableTouchEventC1EN6QEvent4TypeEPK15QPointingDevice6'
         'QFlagsIN2Qt16KeyboardModifierEERK5QListI11QEventPointE',

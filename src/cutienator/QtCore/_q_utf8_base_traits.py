@@ -48,10 +48,6 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'uchar QUtf8BaseTraits::peekByte(const qchar8_t *ptr, qsizetype n)':
-    names 'qchar8_t', which has no cute class yet.
-  - Qt's 'qptrdiff QUtf8BaseTraits::availableBytes(const qchar8_t *ptr, const
-    qchar8_t *end)': names 'qchar8_t', which has no cute class yet.
   - Qt's 'QUtf8BaseTraits::~QUtf8BaseTraits()': the destructor: Python
     removes its C++ QUtf8BaseTraits by it, and has no other use for it.
 
@@ -111,9 +107,34 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list)
-  @overload(list, int)
-  def peekByte(ptr: list, n: int = 0) -> int:
+  @overload(int)
+  @overload(int, int)
+  def peekByte(ptr: Optional[int], n: int = 0) -> int:
+    """
+    Calls Qt's 'uchar QUtf8BaseTraits::peekByte(const qchar8_t *ptr,
+    qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8basetraits.html#peekByte
+
+    Parameters
+    ----------
+
+    ptr : Optional[int]
+      The address of a 'qchar8_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    n : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  uchar QUtf8BaseTraits::peekByte(const qchar8_t *ptr, qsizetype n)
+    return Rituals.call(
+        'ritual_ZN15QUtf8BaseTraits8peekByteEPK8qchar8_tx', ptr, n,
+    )
+
+  @staticmethod
+  @overload(object)
+  @overload(object, int)
+  def peekByte(ptr: object, n: int = 0) -> int:
     """
     Calls Qt's 'uchar QUtf8BaseTraits::peekByte(const uchar *ptr, qsizetype
     n)'.
@@ -123,17 +144,20 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ptr : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     n : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  uchar QUtf8BaseTraits::peekByte(const uchar *ptr, qsizetype n)
-    ptr = (ctypes.c_ubyte * len(ptr))(*ptr)
+    ptr = CuteMixin._memoryOf(ptr, ctypes.c_ubyte, False)
     return Rituals.call(
-        'ritual_ZN15QUtf8BaseTraits8peekByteEPKhx', ctypes.addressof(ptr), n,
+        'ritual_ZN15QUtf8BaseTraits8peekByteEPKhx', ptr[0], n,
     )
 
   @staticmethod
@@ -166,8 +190,38 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list, list)
-  def availableBytes(ptr: list, end: list) -> int:
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  def availableBytes(ptr: Optional[int], end: Optional[int]) -> int:
+    """
+    Calls Qt's 'qptrdiff QUtf8BaseTraits::availableBytes(const qchar8_t *ptr,
+    const qchar8_t *end)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutf8basetraits.html#availableBytes
+
+    Parameters
+    ----------
+
+    ptr : Optional[int]
+      The address of a 'qchar8_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    end : Optional[int]
+      The address of a 'qchar8_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  qptrdiff QUtf8BaseTraits::availableBytes(const qchar8_t *ptr, const
+    #      qchar8_t *end)
+    return Rituals.call(
+        'ritual_ZN15QUtf8BaseTraits14availableBytesEPK8qchar8_tS2_',
+        ptr, end,
+    )
+
+  @staticmethod
+  @overload(object, object)
+  def availableBytes(ptr: object, end: object) -> int:
     """
     Calls Qt's 'qptrdiff QUtf8BaseTraits::availableBytes(const uchar *ptr,
     const uchar *end)'.
@@ -178,27 +232,32 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ptr : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    end : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    end : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  qptrdiff QUtf8BaseTraits::availableBytes(const uchar *ptr, const uchar
     #      *end)
-    ptr = (ctypes.c_ubyte * len(ptr))(*ptr)
-    end = (ctypes.c_ubyte * len(end))(*end)
+    ptr = CuteMixin._memoryOf(ptr, ctypes.c_ubyte, False)
+    end = CuteMixin._memoryOf(end, ctypes.c_ubyte, False)
     return Rituals.call(
-        'ritual_ZN15QUtf8BaseTraits14availableBytesEPKhS1_',
-        ctypes.addressof(ptr), ctypes.addressof(end),
+        'ritual_ZN15QUtf8BaseTraits14availableBytesEPKhS1_', ptr[0], end[0],
     )
 
   @staticmethod
-  @overload(list)
-  @overload(list, int)
-  def peekUtf16(ptr: list, n: int = 0) -> int:
+  @overload(object)
+  @overload(object, int)
+  def peekUtf16(ptr: object, n: int = 0) -> int:
     """
     Calls Qt's 'char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr,
     qsizetype n)'.
@@ -208,23 +267,25 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ptr : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     n : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr, qsizetype n)
-    ptr = (ctypes.c_ushort * len(ptr))(*ptr)
+    ptr = CuteMixin._memoryOf(ptr, ctypes.c_ushort, False)
     return Rituals.call(
-        'ritual_ZN15QUtf8BaseTraits9peekUtf16EPKDsx',
-        ctypes.addressof(ptr), n,
+        'ritual_ZN15QUtf8BaseTraits9peekUtf16EPKDsx', ptr[0], n,
     )
 
   @staticmethod
-  @overload(list, list)
-  def availableUtf16(ptr: list, end: list) -> int:
+  @overload(object, object)
+  def availableUtf16(ptr: object, end: object) -> int:
     """
     Calls Qt's 'qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr,
     const char16_t *end)'.
@@ -235,21 +296,26 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ptr : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    end : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    end : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr, const
     #      char16_t *end)
-    ptr = (ctypes.c_ushort * len(ptr))(*ptr)
-    end = (ctypes.c_ushort * len(end))(*end)
+    ptr = CuteMixin._memoryOf(ptr, ctypes.c_ushort, False)
+    end = CuteMixin._memoryOf(end, ctypes.c_ushort, False)
     return Rituals.call(
-        'ritual_ZN15QUtf8BaseTraits14availableUtf16EPKDsS1_',
-        ctypes.addressof(ptr), ctypes.addressof(end),
+        'ritual_ZN15QUtf8BaseTraits14availableUtf16EPKDsS1_', ptr[0], end[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

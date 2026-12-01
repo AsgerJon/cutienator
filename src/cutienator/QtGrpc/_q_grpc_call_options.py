@@ -7,6 +7,7 @@ QGrpcCallOptions binding of the Qt C++
 #  QtGrpc/qgrpccalloptions.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -41,10 +42,12 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcCallOptions that has a ritual and that Python
-  can call so far, 8 names in all: 'swap', 'addMetadata',
-  'setFilterServerMetadata', 'setMaximumReceiveMessageSize',
-  'setRequestCompression', '__eq__', '__ne__', '__rlshift__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  can call so far, 14 names in all: 'swap', 'deadlineTimeout',
+  'setDeadlineTimeout', 'addMetadata', 'filterServerMetadata',
+  'setFilterServerMetadata', 'maximumReceiveMessageSize',
+  'setMaximumReceiveMessageSize', 'requestCompression',
+  'setRequestCompression', '__eq__', '__ne__', '__rlshift__', 'd_func'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,12 +63,6 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcCallOptions::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'std::optional<std::chrono::milliseconds>
-    QGrpcCallOptions::deadlineTimeout() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QGrpcCallOptions
-    &QGrpcCallOptions::setDeadlineTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
   - Qt's 'const QHash<QByteArray, QByteArray> &QGrpcCallOptions::metadata()
     const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
     yet.
@@ -88,18 +85,9 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcCallOptions::setMetadata(std::initializer_list<std::
     pair<QByteArray, QByteArray>> list)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'std::optional<bool> QGrpcCallOptions::filterServerMetadata()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<quint64>
-    QGrpcCallOptions::maximumReceiveMessageSize() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'std::optional<QtGrpc::CompressionAlgorithm>
-    QGrpcCallOptions::requestCompression() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()': gives
-    'QGrpcCallOptionsPrivate', which has no cute class yet.
   - Qt's 'const QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func() const':
-    gives 'QGrpcCallOptionsPrivate', which has no cute class yet.
+    takes in Python what 'QGrpcCallOptionsPrivate
+    *QGrpcCallOptions::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -119,9 +107,7 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   - A function giving a QGrpcCallOptions back gives a copy the ritual made
     for Python, in a new cute QGrpcCallOptions.
   - Each name of Qt's QGrpcCallOptions that has no cute function yet,
-    'd_func', 'deadlineTimeout', 'filterServerMetadata',
-    'maximumReceiveMessageSize', 'metadata', 'requestCompression',
-    'setDeadlineTimeout', 'setMetadata', holds a function that raises
+    'metadata', 'setMetadata', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -154,9 +140,143 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def deadlineTimeout(self) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<std::chrono::milliseconds>
+    QGrpcCallOptions::deadlineTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#deadlineTimeout
+
+    Returns
+    -------
+
+    Optional[int]
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says. None where Qt gave back
+      none.
+    """
+    #  std::optional<std::chrono::milliseconds>
+    #      QGrpcCallOptions::deadlineTimeout() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QGrpcCallOptions15deadlineTimeoutEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  def filterServerMetadata(self) -> Optional[bool]:
+    """
+    Calls Qt's 'std::optional<bool> QGrpcCallOptions::filterServerMetadata()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#filterServerMetadata
+
+    Returns
+    -------
+
+    Optional[bool]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<bool> QGrpcCallOptions::filterServerMetadata() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QGrpcCallOptions20filterServerMetadataEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
+
+  def maximumReceiveMessageSize(self) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<quint64>
+    QGrpcCallOptions::maximumReceiveMessageSize() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#maximumReceiveMessageSize
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<quint64> QGrpcCallOptions::maximumReceiveMessageSize()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK16QGrpcCallOptions25maximumReceiveMessageSizeEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
+  def requestCompression(self) -> Optional[QtGrpc.CompressionAlgorithm]:
+    """
+    Calls Qt's 'std::optional<QtGrpc::CompressionAlgorithm>
+    QGrpcCallOptions::requestCompression() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#requestCompression
+
+    Returns
+    -------
+
+    Optional[QtGrpc.CompressionAlgorithm]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QtGrpc.CompressionAlgorithm(number)' gives. None where Qt gave back
+      none.
+    """
+    #  std::optional<QtGrpc::CompressionAlgorithm>
+    #      QGrpcCallOptions::requestCompression() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QGrpcCallOptions18requestCompressionEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QtGrpc.CompressionAlgorithm(found)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def setDeadlineTimeout(self, timeout: int) -> Optional[QGrpcCallOptions]:
+    """
+    Calls Qt's 'QGrpcCallOptions
+    &QGrpcCallOptions::setDeadlineTimeout(std::chrono::milliseconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#setDeadlineTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QGrpcCallOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcCallOptions
+    #      &QGrpcCallOptions::setDeadlineTimeout(std::chrono::milliseconds
+    #      timeout)
+    address = self.uglySide.call(
+        'ritual_ZN16QGrpcCallOptions18setDeadlineTimeoutENSt6chrono8duratio'
+        'nIlSt5ratioILl1ELl1000EEEE',
+        timeout,
+    )
+    return QGrpcCallOptions._cuteAt(address)
 
   @overload(bool)
   def setFilterServerMetadata(
@@ -494,57 +614,21 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     )
     return QGrpcCallOptions._cuteAt(address)
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()': gives
-      'QGrpcCallOptionsPrivate', which has no cute class yet.
-    - Qt's 'const QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func() const':
-      gives 'QGrpcCallOptionsPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.d_func' has no cute function yet. Qt's "
-        "'QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()': gives "
-        "'QGrpcCallOptionsPrivate', which has no cute class yet. Qt's "
-        "'const QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func() const': "
-        "gives 'QGrpcCallOptionsPrivate', which has no cute class yet.")
+    Calls Qt's 'QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()'.
 
-  @staticmethod
-  def deadlineTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<std::chrono::milliseconds>
-    QGrpcCallOptions::deadlineTimeout() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.deadlineTimeout' has no cute function yet. Qt's "
-        "'std::optional<std::chrono::milliseconds> "
-        "QGrpcCallOptions::deadlineTimeout() const': gives a type Python "
-        "has no way to take yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qgrpccalloptions.html#d_func
 
-  @staticmethod
-  def filterServerMetadata(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<bool> QGrpcCallOptions::filterServerMetadata()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.filterServerMetadata' has no cute function yet. "
-        "Qt's 'std::optional<bool> QGrpcCallOptions::filterServerMetadata() "
-        "const': gives a type Python has no way to take yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def maximumReceiveMessageSize(*__, **_) -> Never:
+    Optional[int]
+      The address Qt gave back, a 'QGrpcCallOptionsPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    Qt's 'std::optional<quint64>
-    QGrpcCallOptions::maximumReceiveMessageSize() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.maximumReceiveMessageSize' has no cute function "
-        "yet. Qt's 'std::optional<quint64> "
-        "QGrpcCallOptions::maximumReceiveMessageSize() const': gives a type "
-        "Python has no way to take yet.")
+    #  QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()
+    return self.uglySide.call('ritual_ZN16QGrpcCallOptions6d_funcEv')
 
   @staticmethod
   def metadata(*__, **_) -> Never:
@@ -563,32 +647,6 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
         "class yet. Qt's 'const QMultiHash<QByteArray, QByteArray> "
         "&QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const': gives "
         "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
-  def requestCompression(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QtGrpc::CompressionAlgorithm>
-    QGrpcCallOptions::requestCompression() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.requestCompression' has no cute function yet. "
-        "Qt's 'std::optional<QtGrpc::CompressionAlgorithm> "
-        "QGrpcCallOptions::requestCompression() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def setDeadlineTimeout(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcCallOptions
-    &QGrpcCallOptions::setDeadlineTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.setDeadlineTimeout' has no cute function yet. "
-        "Qt's 'QGrpcCallOptions "
-        "&QGrpcCallOptions::setDeadlineTimeout(std::chrono::milliseconds "
-        "timeout)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def setMetadata(*__, **_) -> Never:

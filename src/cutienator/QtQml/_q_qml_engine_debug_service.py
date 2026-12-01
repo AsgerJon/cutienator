@@ -22,7 +22,7 @@ from ..QtCore import QObject
 from . import QQmlDebugService
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QJSEngine, QQmlBoundSignal, QQmlDebugStatesDelegate
@@ -50,9 +50,9 @@ class QQmlEngineDebugService(QQmlDebugService):
   -----------
 
   Every function of Qt's QQmlEngineDebugService that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'objectCreated', 'createStatesDelegate', 'nextSignal'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'objectCreated', 'setStatesDelegateFactory', 'createStatesDelegate',
+  'nextSignal'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,6 @@ class QQmlEngineDebugService(QQmlDebugService):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlEngineDebugService::~QQmlEngineDebugService()': the destructor:
     Python never removes a C++ QQmlEngineDebugService.
-  - Qt's 'void
-    QQmlEngineDebugService::setStatesDelegateFactory(QQmlDebugStatesDelegate
-    *(*)() factory)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +83,6 @@ class QQmlEngineDebugService(QQmlDebugService):
   - Qt tells when it has removed the C++ QQmlEngineDebugService. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlEngineDebugService that has no cute function yet,
-    'setStatesDelegateFactory', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +131,34 @@ class QQmlEngineDebugService(QQmlDebugService):
     return Rituals.call(
         'ritual_ZN22QQmlEngineDebugService2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def setStatesDelegateFactory(factory: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlEngineDebugService::setStatesDelegateFactory(QQmlDebugStatesDelegate
+    *(*)() factory)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlenginedebugservice.html
+
+    Parameters
+    ----------
+
+    factory : Optional[int]
+      The address of a 'QQmlDebugStatesDelegate *(*)()', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlEngineDebugService::setStatesDelegateFactory(
+    #      QQmlDebugStatesDelegate *(*)() factory)
+    Rituals.call(
+        'ritual_ZN22QQmlEngineDebugService24setStatesDelegateFactoryEPFP23Q'
+        'QmlDebugStatesDelegatevE',
+        factory,
     )
 
   @staticmethod
@@ -364,17 +386,3 @@ class QQmlEngineDebugService(QQmlDebugService):
     )
     from . import QQmlBoundSignal
     return QQmlBoundSignal._cuteAt(address)
-
-  @staticmethod
-  def setStatesDelegateFactory(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlEngineDebugService::setStatesDelegateFactory(QQmlDebugStatesDelegate
-    *(*)() factory)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEngineDebugService.setStatesDelegateFactory' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlEngineDebugService::setStatesDelegateFactory(QQmlDebugStatesDel"
-        "egate *(*)() factory)': takes a type Python has no way to hand "
-        "over yet.")

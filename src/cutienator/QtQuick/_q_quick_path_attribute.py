@@ -134,6 +134,9 @@ class QQuickPathAttribute(QQuickPathElement):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathAttribute'
+  #  The signals Qt declares in QQuickPathAttribute, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('nameChanged', 'valueChanged')
 
   #  What C++ makes a QQuickPathAttribute of, unasked, where a
   #  QQuickPathAttribute is taken: the one argument of each constructor Qt

@@ -13,6 +13,7 @@ QtPrivate::BindingEvaluationState binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -54,8 +55,9 @@ class BindingEvaluationState(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QtPrivate::BindingEvaluationState yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QtPrivate::BindingEvaluationState that Python can read are attributes, 2 in
-  all: 'binding', 'previousState'; see the section 'NAMESPACE'.
+  QtPrivate::BindingEvaluationState that Python can read are attributes, 3 in
+  all: 'binding', 'previousState', 'currentState'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +65,9 @@ class BindingEvaluationState(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::BindingEvaluationState::~BindingEvaluationState()': the
     destructor: Python removes its C++ QtPrivate::BindingEvaluationState by
     it, and has no other use for it.
-  - Qt's 'reads the data member BindingEvaluationState **
-    QtPrivate::BindingEvaluationState::currentState': gives a type Python has
-    no way to take yet.
+  - Qt's 'writes the data member BindingEvaluationState **
+    QtPrivate::BindingEvaluationState::currentState': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -111,6 +113,7 @@ class BindingEvaluationState(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   binding = Field()
   previousState = Field()
+  currentState = Field()
 
   #  Virtual Variables
 
@@ -144,6 +147,18 @@ class BindingEvaluationState(CuteMixin, metaclass=MetaCute):
         'ritual_get_9QtPrivate22BindingEvaluationState13previousState',
     )
     return BindingEvaluationState._cuteAt(address)
+
+  @currentState.GET
+  def _getCurrentState(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::BindingEvaluationState **
+    QtPrivate::BindingEvaluationState::currentState'.
+    """
+    #  reads the data member BindingEvaluationState **
+    #      QtPrivate::BindingEvaluationState::currentState
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate22BindingEvaluationState12currentState',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

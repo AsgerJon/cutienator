@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QEventLoop, QObject, QStringList
+from . import Qt, QEventLoop, QObject, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +51,7 @@ class QCoreApplication(QObject):
   -----------
 
   Every function of Qt's QCoreApplication that has a ritual and that Python
-  can call so far, 56 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 58 names in all: 'metaObject', 'tr', 'd_func',
   'arguments', 'setAttribute', 'testAttribute', 'setOrganizationDomain',
   'organizationDomain', 'setOrganizationName', 'organizationName',
   'setApplicationName', 'applicationName', 'setApplicationVersion',
@@ -62,12 +62,13 @@ class QCoreApplication(QObject):
   'applicationDirPath', 'applicationFilePath', 'applicationPid',
   'checkPermission', 'setLibraryPaths', 'libraryPaths', 'addLibraryPath',
   'removeLibraryPath', 'installTranslator', 'removeTranslator', 'translate',
-  'installNativeEventFilter', 'removeNativeEventFilter', 'isQuitLockEnabled',
-  'setQuitLockEnabled', 'quit', 'exit', 'aboutToQuit',
+  'resolveInterface', 'installNativeEventFilter', 'removeNativeEventFilter',
+  'isQuitLockEnabled', 'setQuitLockEnabled', 'quit', 'exit', 'aboutToQuit',
   'organizationNameChanged', 'organizationDomainChanged',
   'applicationNameChanged', 'applicationVersionChanged', 'event',
-  'compressEvent', 'sendSpontaneousEvent', 'notifyInternal2', 'forwardEvent'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'compressEvent', 'sendSpontaneousEvent', 'notifyInternal2', 'forwardEvent',
+  'requestPermissionImpl'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +82,6 @@ class QCoreApplication(QObject):
     *QCoreApplication::d_func()' takes.
   - Qt's 'QCoreApplication::~QCoreApplication()': the destructor: Python
     never removes a C++ QCoreApplication.
-  - Qt's 'void *QCoreApplication::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
-  - Qt's 'void QCoreApplication::requestPermissionImpl(const QPermission
-    &permission, QtPrivate::QSlotObjectBase *slotObj, const QObject
-    *context)': names 'QtPrivate::QSlotObjectBase', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -108,9 +103,8 @@ class QCoreApplication(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QCoreApplication that has no cute function yet,
-    'nativeInterface', 'requestPermission', 'requestPermissionImpl',
-    'resolveInterface', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'nativeInterface', 'requestPermission', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1179,6 +1173,12 @@ class QCoreApplication(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoreApplication'
+  #  The signals Qt declares in QCoreApplication, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'aboutToQuit', 'organizationNameChanged', 'organizationDomainChanged',
+      'applicationNameChanged', 'applicationVersionChanged',
+  )
 
   #  What C++ makes a QCoreApplication of, unasked, where a QCoreApplication
   #  is taken: the one argument of each constructor Qt does not declare
@@ -1247,6 +1247,43 @@ class QCoreApplication(QObject):
     )
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QCoreApplication::resolveInterface(const char *name,
+    int revision) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplication.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QCoreApplication::resolveInterface(const char *name, int
+    #      revision) const
+    return self.uglySide.call(
+        'ritual_ZNK16QCoreApplication16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1607,6 +1644,49 @@ class QCoreApplication(QObject):
         self._addressOf(postedEvents),
     )
 
+  @overload(QPermission, WAIT['QtPrivate.QSlotObjectBase'], QObject)
+  @overload(QPermission, WAIT['QtPrivate.QSlotObjectBase'], NoneType)
+  @overload(QPermission, NoneType, QObject)
+  @overload(QPermission, NoneType, NoneType)
+  def requestPermissionImpl(
+      self,
+      permission: QPermission,
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      context: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QCoreApplication::requestPermissionImpl(const
+    QPermission &permission, QtPrivate::QSlotObjectBase *slotObj, const
+    QObject *context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplication.html#requestPermissionImpl
+
+    Parameters
+    ----------
+
+    permission : QPermission
+      Passed on as a value: Qt reads the C++ QPermission, which stays
+      Python's own.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QCoreApplication::requestPermissionImpl(const QPermission
+    #      &permission, QtPrivate::QSlotObjectBase *slotObj, const QObject
+    #      *context)
+    self.uglySide.call(
+        'ritual_ZN16QCoreApplication21requestPermissionImplERK11QPermission'
+        'PN9QtPrivate15QSlotObjectBaseEPK7QObject',
+        self._valueOf(permission), self._addressOf(slotObj,
+        'QtPrivate::QSlotObjectBase'), self._addressOf(context, 'QObject'),
+    )
+
   @staticmethod
   def nativeInterface(*__, **_) -> Never:
     """
@@ -1628,29 +1708,3 @@ class QCoreApplication(QObject):
         "'QCoreApplication.requestPermission' has no cute function yet. "
         "Qt's 'QCoreApplication::requestPermission': a template: a pattern "
         "and no single function.")
-
-  @staticmethod
-  def requestPermissionImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QCoreApplication::requestPermissionImpl(const QPermission
-    &permission, QtPrivate::QSlotObjectBase *slotObj, const QObject
-    *context)': names 'QtPrivate::QSlotObjectBase', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCoreApplication.requestPermissionImpl' has no cute function yet. "
-        "Qt's 'void QCoreApplication::requestPermissionImpl(const "
-        "QPermission &permission, QtPrivate::QSlotObjectBase *slotObj, "
-        "const QObject *context)': names 'QtPrivate::QSlotObjectBase', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QCoreApplication::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCoreApplication.resolveInterface' has no cute function yet. Qt's "
-        "'void *QCoreApplication::resolveInterface(const char *name, int "
-        "revision) const': gives 'void', which has no cute class yet.")

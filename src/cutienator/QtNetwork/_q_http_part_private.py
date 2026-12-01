@@ -12,6 +12,7 @@ QHttpPartPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +26,7 @@ from ..QtCore import QSharedData
 from . import QNetworkHeadersPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice
 else:
@@ -58,9 +59,9 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   -----------
 
   Every function of Qt's QHttpPartPrivate that has a ritual and that Python
-  can call so far, 7 names in all: '__eq__', 'setBodyDevice', 'setBody',
-  'bytesAvailable', 'size', 'reset', 'checkHeaderCreated'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  can call so far, 8 names in all: '__eq__', 'setBodyDevice', 'setBody',
+  'bytesAvailable', 'readData', 'size', 'reset', 'checkHeaderCreated'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QHttpPartPrivate that Python can read are attributes, 5 in all: 'body',
   'bodyDevice', 'header', 'headerCreated', 'readPointer'; see the section
   'NAMESPACE'.
@@ -70,9 +71,6 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
 
   - Qt's 'QHttpPartPrivate::~QHttpPartPrivate()': the destructor: Python
     removes its C++ QHttpPartPrivate by it, and has no other use for it.
-  - Qt's 'qint64 QHttpPartPrivate::readData(char *data, qint64 maxSize)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
 
   What to expect
   --------------
@@ -86,9 +84,6 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
     is as in C++.
   - A function giving a QHttpPartPrivate back gives a copy the ritual made
     for Python, in a new cute QHttpPartPrivate.
-  - Each name of Qt's QHttpPartPrivate that has no cute function yet,
-    'readData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,6 +425,33 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QHttpPartPrivate::readData(char *data, qint64
+    maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttppartprivate.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QHttpPartPrivate::readData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN16QHttpPartPrivate8readDataEPcx', data[0], maxSize,
+    )
+
   def reset(self) -> bool:
     """
     Calls Qt's 'bool QHttpPartPrivate::reset()'.
@@ -448,16 +470,3 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
     """
     #  void QHttpPartPrivate::checkHeaderCreated() const
     self.uglySide.call('ritual_ZNK16QHttpPartPrivate18checkHeaderCreatedEv')
-
-  @staticmethod
-  def readData(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QHttpPartPrivate::readData(char *data, qint64 maxSize)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QHttpPartPrivate.readData' has no cute function yet. Qt's 'qint64 "
-        "QHttpPartPrivate::readData(char *data, qint64 maxSize)': takes the "
-        "address of numbers Qt writes, 'char', and Python cannot know how "
-        "many Qt writes there.")

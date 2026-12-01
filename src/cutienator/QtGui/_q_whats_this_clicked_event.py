@@ -29,6 +29,10 @@ class QWhatsThisClickedEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QWhatsThisClickedEvent is built
   on Qt's QEvent, and has everything that class has.
 
+  C++ hands a QWhatsThisClickedEvent around as a copy, so every C++
+  QWhatsThisClickedEvent behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -45,7 +49,8 @@ class QWhatsThisClickedEvent(QEvent):
     QWhatsThisClickedEvent &other)': assignment: Python binds a name and has
     no operator for it.
   - Qt's 'QWhatsThisClickedEvent::~QWhatsThisClickedEvent()': the destructor:
-    Python never removes a C++ QWhatsThisClickedEvent.
+    Python removes its C++ QWhatsThisClickedEvent by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -62,7 +67,8 @@ class QWhatsThisClickedEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QWhatsThisClickedEvent.
+  - A function giving a QWhatsThisClickedEvent back gives a copy the ritual
+    made for Python, in a new cute QWhatsThisClickedEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +87,11 @@ class QWhatsThisClickedEvent(QEvent):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWhatsThisClickedEvent'
+
+  #  Qt's '~QWhatsThisClickedEvent()'. Naming it makes this a value class:
+  #  Python owns every C++ QWhatsThisClickedEvent behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN22QWhatsThisClickedEventD1Ev'
 
   #  Fallback Variables
 
@@ -167,6 +178,18 @@ class QWhatsThisClickedEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWhatsThisClickedEvent:
+    """
+    Gives a new QWhatsThisClickedEvent made by Qt's copy constructor: a C++
+    QWhatsThisClickedEvent of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWhatsThisClickedEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QWhatsThisClickedEvent:
+    """As '__copy__': C++ copies a QWhatsThisClickedEvent whole."""
+    return QWhatsThisClickedEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,13 +208,13 @@ class QWhatsThisClickedEvent(QEvent):
     ----------
 
     href : QWhatsThisClickedEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QWhatsThisClickedEvent, which
+      stays Python's own.
     """
     #  QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
     #      QWhatsThisClickedEvent &a0)
     self._noteCreation(QWhatsThisClickedEvent, lambda: Rituals.call(
-        'ritual_ZN22QWhatsThisClickedEventC1ERKS_', self._addressOf(href),
+        'ritual_ZN22QWhatsThisClickedEventC1ERKS_', self._valueOf(href),
     ))
 
   @overload(str)

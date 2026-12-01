@@ -554,18 +554,19 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
   def initialize(*__, **_) -> Never:
     """
     Qt's 'void QConnectedReplicaImplementation::initialize(QVariantList
-    &&values)': leans on 'QRemoteObjectPackets::decodeVariant(QVariant&&,
-    QMetaType)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    &&values)': leans on 'QRemoteObjectPackets::operator<<(QDataStream&,
+    QRemoteObjectPackets::QAS_ const&)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QConnectedReplicaImplementation.initialize' has no cute function "
         "yet. Qt's 'void "
         "QConnectedReplicaImplementation::initialize(QVariantList "
         "&&values)': leans on "
-        "'QRemoteObjectPackets::decodeVariant(QVariant&&, QMetaType)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'QRemoteObjectPackets::operator<<(QDataStream&, "
+        "QRemoteObjectPackets::QAS_ const&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def requestRemoteObjectSource(*__, **_) -> Never:

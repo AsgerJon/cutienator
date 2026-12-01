@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QQC2
@@ -43,16 +43,20 @@ else:
 NoneType = type(None)
 
 
-class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
+class QCommonStylePrivate(QQC2.QStylePrivate):
   """
   The cute side of Qt's QQC2::QCommonStylePrivate: a plain Python object
   standing in front of one C++ QQC2::QCommonStylePrivate.
+
+  It is built on the cute 'QQC2::QStylePrivate', as Qt's
+  QQC2::QCommonStylePrivate is built on Qt's QQC2::QStylePrivate, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQC2::QCommonStylePrivate that has a ritual and that
-  Python can call so far, 7 names in all: 'calculateElidedText',
+  Python can call so far, 8 names in all: 'q_func', 'calculateElidedText',
   'viewItemDrawText', 'viewItemLayout', 'viewItemSize', 'isViewItemCached',
   'toolButtonElideText', 'tabLayout'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQC2::QCommonStylePrivate that
@@ -63,10 +67,9 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCommonStyle *QQC2::QCommonStylePrivate::q_func()': gives
-    'QQC2::QCommonStyle', which has no cute class yet.
   - Qt's 'const QCommonStyle *QQC2::QCommonStylePrivate::q_func() const':
-    gives 'QQC2::QCommonStyle', which has no cute class yet.
+    takes in Python what 'QCommonStyle *QQC2::QCommonStylePrivate::q_func()'
+    takes.
   - Qt's 'QQC2::QCommonStylePrivate::~QCommonStylePrivate()': the destructor:
     Python never removes a C++ QQC2::QCommonStylePrivate.
 
@@ -535,6 +538,26 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def q_func(self) -> Optional[QQC2.QCommonStyle]:
+    """
+    Calls Qt's 'QCommonStyle *QQC2::QCommonStylePrivate::q_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qcommonstyleprivate.html#q_func
+
+    Returns
+    -------
+
+    Optional[QQC2.QCommonStyle]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QCommonStyle *QQC2::QCommonStylePrivate::q_func()
+    address = self.uglySide.call(
+        'ritual_ZN4QQC219QCommonStylePrivate6q_funcEv',
+    )
+    return QQC2.QCommonStyle._cuteAt(address)
 
   @overload(QPainter, WAIT['QQC2.QStyleOptionViewItem'], QRect)
   @overload(QPainter, NoneType, QRect)

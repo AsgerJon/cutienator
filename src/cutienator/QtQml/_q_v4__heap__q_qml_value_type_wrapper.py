@@ -13,6 +13,7 @@ QV4::Heap::QQmlValueTypeWrapper binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QMetaType, QVariant
 else:
@@ -56,37 +57,26 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
   -----------
 
   Every function of Qt's QV4::Heap::QQmlValueTypeWrapper that has a ritual
-  and that Python can call so far, 11 names in all: 'markObjects',
-  'detached', 'destroy', 'metaType', 'metaObject', 'toVariant', 'setVariant',
+  and that Python can call so far, 16 names in all: 'markObjects', 'init',
+  'detached', 'destroy', 'metaType', 'setGadgetPtr', 'gadgetPtr',
+  'metaObject', 'setData', 'toVariant', 'storagePointer', 'setVariant',
   'readReference', 'writeBack', 'setMetaObject', 'setMetaType'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QV4::Heap::QQmlValueTypeWrapper that
-  Python can read are attributes, 2 in all: 'm_metaType', 'm_metaObject'; see
-  the section 'NAMESPACE'.
+  Python can read are attributes, 3 in all: 'm_gadgetPtr', 'm_metaType',
+  'm_metaObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QV4::Heap::QQmlValueTypeWrapper::init(const void *data,
-    QMetaType metaType, const QMetaObject *metaObject, Object *object, int
-    property, Flags flags)': names 'void', which has no cute class yet.
-  - Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setGadgetPtr(void
-    *gadgetPtr)': names 'void', which has no cute class yet.
-  - Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::gadgetPtr() const': gives
-    'void', which has no cute class yet.
-  - Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setData(const void *data)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::storagePointer()': gives
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member void *
-    QV4::Heap::QQmlValueTypeWrapper::m_gadgetPtr': gives 'void', which has no
-    cute class yet.
+  - Qt's 'writes the data member void *
+    QV4::Heap::QQmlValueTypeWrapper::m_gadgetPtr': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  1 of the 17 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 17 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -99,10 +89,6 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::QQmlValueTypeWrapper.
-  - Each name of Qt's QV4::Heap::QQmlValueTypeWrapper that has no cute
-    function yet, '__init__', 'gadgetPtr', 'setData', 'setGadgetPtr',
-    'storagePointer', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +157,7 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_gadgetPtr = Field()
   m_metaType = Field()
   m_metaObject = Field()
 
@@ -179,6 +166,18 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gadgetPtr.GET
+  def _getM_gadgetPtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QV4::Heap::QQmlValueTypeWrapper::m_gadgetPtr'.
+    """
+    #  reads the data member void *
+    #      QV4::Heap::QQmlValueTypeWrapper::m_gadgetPtr
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap20QQmlValueTypeWrapper11m_gadgetPtr',
+    )
 
   @m_metaType.GET
   def _getM_metaType(self) -> Optional[QtPrivate.QMetaTypeInterface]:
@@ -248,6 +247,25 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
     )
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
+
+  def gadgetPtr(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::gadgetPtr() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlvaluetypewrapper.html#gadgetPtr
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::Heap::QQmlValueTypeWrapper::gadgetPtr() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV44Heap20QQmlValueTypeWrapper9gadgetPtrEv',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -327,6 +345,56 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
     self.uglySide.call(
         'ritual_set_3QV44Heap20QQmlValueTypeWrapper12m_metaObject',
         self._addressOf(value, 'QMetaObject'),
+    )
+
+  @overload(builtins.object)
+  def setGadgetPtr(self, gadgetPtr: object) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setGadgetPtr(void
+    *gadgetPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlvaluetypewrapper.html#setGadgetPtr
+
+    Parameters
+    ----------
+
+    gadgetPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QV4::Heap::QQmlValueTypeWrapper::setGadgetPtr(void *gadgetPtr)
+    gadgetPtr = self._memoryOf(gadgetPtr, None, True)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap20QQmlValueTypeWrapper12setGadgetPtrEPv',
+        gadgetPtr[0],
+    )
+
+  @overload(builtins.object)
+  def setData(self, data: object) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setData(const void
+    *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlvaluetypewrapper.html#setData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QV4::Heap::QQmlValueTypeWrapper::setData(const void *data)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap20QQmlValueTypeWrapper7setDataEPKv', data[0],
     )
 
   @overload(QVariant)
@@ -411,19 +479,6 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::QQmlValueTypeWrapper::QQmlValueTypeWrapper()': the
-    compiler refuses its ritual as it would be written here: call to deleted
-    function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QQmlValueTypeWrapper.__init__' has no cute function yet. "
-        "Qt's 'QV4::Heap::QQmlValueTypeWrapper::QQmlValueTypeWrapper()': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,6 +499,77 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(
+      builtins.object, QMetaType, QMetaObject, QV4.Heap.Object, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      builtins.object, QMetaType, QMetaObject, NoneType, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      builtins.object, QMetaType, NoneType, QV4.Heap.Object, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      builtins.object, QMetaType, NoneType, NoneType, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  def init(
+      self,
+      data: object,
+      metaType: QMetaType,
+      metaObject: Optional[QMetaObject],
+      object: Optional[QV4.Heap.Object],
+      property: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::QQmlValueTypeWrapper::init(const void *data,
+    QMetaType metaType, const QMetaObject *metaObject, Object *object, int
+    property, Flags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlvaluetypewrapper.html#init
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  void QV4::Heap::QQmlValueTypeWrapper::init(const void *data, QMetaType
+    #      metaType, const QMetaObject *metaObject, Object *object, int
+    #      property, Flags flags)
+    data = self._memoryOf(data, None, False)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap20QQmlValueTypeWrapper4initEPKv9QMetaTypePK11QMe'
+        'taObjectPNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE',
+        data[0], self._valueOf(metaType), self._addressOf(metaObject,
+        'QMetaObject'), self._addressOf(object), property, flags.value,
+    )
+
   def destroy(self) -> None:
     """
     Calls Qt's 'void QV4::Heap::QQmlValueTypeWrapper::destroy()'.
@@ -453,6 +579,25 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
     """
     #  void QV4::Heap::QQmlValueTypeWrapper::destroy()
     self.uglySide.call('ritual_ZN3QV44Heap20QQmlValueTypeWrapper7destroyEv')
+
+  def storagePointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::storagePointer()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlvaluetypewrapper.html#storagePointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::Heap::QQmlValueTypeWrapper::storagePointer()
+    return self.uglySide.call(
+        'ritual_ZN3QV44Heap20QQmlValueTypeWrapper14storagePointerEv',
+    )
 
   def readReference(self) -> bool:
     """
@@ -487,48 +632,3 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
         'ritual_ZN3QV44Heap20QQmlValueTypeWrapper9writeBackEi',
         propertyIndex,
     )
-
-  @staticmethod
-  def gadgetPtr(*__, **_) -> Never:
-    """
-    Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::gadgetPtr() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QQmlValueTypeWrapper.gadgetPtr' has no cute function "
-        "yet. Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::gadgetPtr() "
-        "const': gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def setData(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setData(const void *data)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QQmlValueTypeWrapper.setData' has no cute function yet. "
-        "Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setData(const void "
-        "*data)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def setGadgetPtr(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setGadgetPtr(void
-    *gadgetPtr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QQmlValueTypeWrapper.setGadgetPtr' has no cute function "
-        "yet. Qt's 'void QV4::Heap::QQmlValueTypeWrapper::setGadgetPtr(void "
-        "*gadgetPtr)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def storagePointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QV4::Heap::QQmlValueTypeWrapper::storagePointer()': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.QQmlValueTypeWrapper.storagePointer' has no cute "
-        "function yet. Qt's 'void "
-        "*QV4::Heap::QQmlValueTypeWrapper::storagePointer()': gives 'void', "
-        "which has no cute class yet.")

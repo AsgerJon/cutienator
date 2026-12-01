@@ -231,6 +231,18 @@
     "ritual_get_15QCPainterEngine10m_renderer": ["address", "address"],
     "ritual_set_15QCPainterEngine10m_renderer": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN15QCPainterEngine19setDevicePixelRatioEf": [
+      "nothing", "address", "float"
+    ],
+    "ritual_ZN15QCPainterEngine12addBevelJoinERK7QCPointS2_ffff": [
+      "nothing", "address", "address", "address", "float", "float", "float", "float"
+    ],
+    "ritual_ZN15QCPainterEngine12addRoundJoinERK7QCPointS2_ffffi": [
+      "nothing", "address", "address", "address", "float", "float", "float", "float", "int"
+    ],
+    "ritual_ZN15QCPainterEngine14getStrokePaintEPfb": [
+      "address", "address", "address", "bool"
     ]
   }
 }

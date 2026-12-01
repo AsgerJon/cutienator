@@ -54,8 +54,6 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMqttControlPacket::append(char value)': takes a single letter
-    as C has it.
   - Qt's 'void QMqttControlPacket::append(quint32 value)': takes in Python
     what 'void QMqttControlPacket::append(quint16 value)' takes.
   - Qt's 'QMqttControlPacket::~QMqttControlPacket()': the destructor: Python
@@ -412,6 +410,25 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
     """
     #  void QMqttControlPacket::clear()
     self.uglySide.call('ritual_ZN18QMqttControlPacket5clearEv')
+
+  @overload(str)
+  def append(self, value: str) -> None:
+    """
+    Calls Qt's 'void QMqttControlPacket::append(char value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmqttcontrolpacket.html#append
+
+    Parameters
+    ----------
+
+    value : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  void QMqttControlPacket::append(char value)
+    self.uglySide.call(
+        'ritual_ZN18QMqttControlPacket6appendEc', value.encode('latin-1'),
+    )
 
   @overload(int)
   def append(self, value: int) -> None:

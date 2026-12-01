@@ -12,6 +12,7 @@ QFontDatabasePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,7 +27,7 @@ from ..QtCore import QList, QStringList
 from . import QFont, QtFontStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QFontDef, QFontEngine, QFontPrivate, QtFontFamily
@@ -56,33 +57,25 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontDatabasePrivate that has a ritual and that
-  Python can call so far, 17 names in all: 'clearFamilies', 'family',
+  Python can call so far, 19 names in all: 'clearFamilies', 'family',
   'addAppFont', 'isApplicationFont', 'setApplicationFallbackFontFamilies',
   'applicationFallbackFontFamilies', 'removeApplicationFallbackFontFamily',
   'addApplicationFallbackFontFamily', 'instance', 'parseFontName',
   'resolveFontFamilyAlias', 'findFont', 'load', 'ensureFontDatabase',
-  'invalidate', 'loadSingleEngine', 'loadEngine'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QFontDatabasePrivate
-  that Python can read are attributes, 3 in all: 'count', 'populated',
-  'applicationFonts'; see the section 'NAMESPACE'.
+  'invalidate', 'match', 'bestFoundry', 'loadSingleEngine', 'loadEngine'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFontDatabasePrivate that Python can read are attributes, 4 in all:
+  'count', 'families', 'populated', 'applicationFonts'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFontDatabasePrivate::~QFontDatabasePrivate()': the destructor:
     Python never removes a C++ QFontDatabasePrivate.
-  - Qt's 'int QFontDatabasePrivate::match(int script, const QFontDef
-    &request, const QString &family_name, const QString &foundry_name,
-    QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned int
-    *resultingScore)': names 'QtFontDesc', which has no cute class yet.
-  - Qt's 'unsigned int QFontDatabasePrivate::bestFoundry(int script, unsigned
-    int score, int styleStrategy, const QtFontFamily *family, const QString
-    &foundry_name, QtFontStyle::Key styleKey, int pixelSize, char pitch,
-    QtFontDesc *desc, const QString &styleName)': takes a single letter as C
-    has it.
-  - Qt's 'reads the data member QtFontFamily **
-    QFontDatabasePrivate::families': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member QtFontFamily **
+    QFontDatabasePrivate::families': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -95,9 +88,6 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFontDatabasePrivate.
-  - Each name of Qt's QFontDatabasePrivate that has no cute function yet,
-    'bestFoundry', 'match', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontDatabasePrivate, each a class in here as
@@ -976,6 +966,163 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     return QFontDatabasePrivate._cuteAt(address)
 
   @staticmethod
+  @overload(int, QFontDef, str, str, int, QList[int])
+  @overload(int, QFontDef, str, str, NoneType, QList[int])
+  def match(
+      script: int,
+      request: QFontDef,
+      family_name: str,
+      foundry_name: str,
+      desc: Optional[int],
+      blacklistedFamilies: QList[int],
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QFontDatabasePrivate::match(int script, const QFontDef
+    &request, const QString &family_name, const QString &foundry_name,
+    QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned int
+    *resultingScore)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabaseprivate.html#match
+
+    Parameters
+    ----------
+
+    script : int
+      Passed on as it is.
+
+    request : QFontDef
+      Passed on as a value: Qt reads the C++ QFontDef, which stays Python's
+      own.
+
+    family_name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    foundry_name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    desc : Optional[int]
+      The address of a 'QtFontDesc', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    blacklistedFamilies : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'resultingScore'.
+    """
+    #  int QFontDatabasePrivate::match(int script, const QFontDef &request,
+    #      const QString &family_name, const QString &foundry_name,
+    #      QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned
+    #      int *resultingScore)
+    resultingScore = ctypes.c_uint()
+    given = Rituals.call(
+        'ritual_ZN20QFontDatabasePrivate5matchEiRK8QFontDefRK7QStringS5_P10'
+        'QtFontDescRK5QListIiEPj',
+        script, CuteMixin._valueOf(request), family_name, foundry_name, desc,
+        CuteMixin._valueOf(blacklistedFamilies),
+        ctypes.addressof(resultingScore),
+    )
+    return given, resultingScore.value
+
+  @staticmethod
+  @overload(int, int, int, QtFontFamily, str, QtFontStyle.Key, int, str, int)
+  @overload(
+      int, int, int, QtFontFamily, str, QtFontStyle.Key, int, str, NoneType,
+  )
+  @overload(int, int, int, NoneType, str, QtFontStyle.Key, int, str, int)
+  @overload(
+      int, int, int, NoneType, str, QtFontStyle.Key, int, str, NoneType,
+  )
+  @overload(
+      int, int, int, QtFontFamily, str, QtFontStyle.Key, int, str, int, str,
+  )
+  @overload(
+      int, int, int, QtFontFamily, str, QtFontStyle.Key, int, str, NoneType,
+      str,
+  )
+  @overload(
+      int, int, int, NoneType, str, QtFontStyle.Key, int, str, int, str,
+  )
+  @overload(
+      int, int, int, NoneType, str, QtFontStyle.Key, int, str, NoneType, str,
+  )
+  def bestFoundry(
+      script: int,
+      score: int,
+      styleStrategy: int,
+      family: Optional[QtFontFamily],
+      foundry_name: str,
+      styleKey: QtFontStyle.Key,
+      pixelSize: int,
+      pitch: str,
+      desc: Optional[int],
+      styleName: str = '',
+  ) -> int:
+    """
+    Calls Qt's 'unsigned int QFontDatabasePrivate::bestFoundry(int script,
+    unsigned int score, int styleStrategy, const QtFontFamily *family, const
+    QString &foundry_name, QtFontStyle::Key styleKey, int pixelSize, char
+    pitch, QtFontDesc *desc, const QString &styleName)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdatabaseprivate.html#bestFoundry
+
+    Parameters
+    ----------
+
+    script : int
+      Passed on as it is.
+
+    score : int
+      Passed on as it is.
+
+    styleStrategy : int
+      Passed on as it is.
+
+    family : Optional[QtFontFamily]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    foundry_name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    styleKey : QtFontStyle.Key
+      Passed on as a value: Qt reads the C++ QtFontStyle::Key, which stays
+      Python's own.
+
+    pixelSize : int
+      Passed on as it is.
+
+    pitch : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    desc : Optional[int]
+      The address of a 'QtFontDesc', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    styleName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  unsigned int QFontDatabasePrivate::bestFoundry(int script, unsigned
+    #      int score, int styleStrategy, const QtFontFamily *family, const
+    #      QString &foundry_name, QtFontStyle::Key styleKey, int pixelSize,
+    #      char pitch, QtFontDesc *desc, const QString &styleName)
+    return Rituals.call(
+        'ritual_ZN20QFontDatabasePrivate11bestFoundryEijiPK12QtFontFamilyRK'
+        '7QStringN11QtFontStyle3KeyEicP10QtFontDescS5_',
+        script, score, styleStrategy, CuteMixin._addressOf(family),
+        foundry_name, CuteMixin._valueOf(styleKey), pixelSize,
+        pitch.encode('latin-1'), desc, styleName,
+    )
+
+  @staticmethod
   @overload(
       int, QFontDef, QtFontFamily, QtFontFoundry, QtFontStyle, QtFontSize,
   )
@@ -1160,6 +1307,7 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   count = Field()
+  families = Field()
   populated = Field()
   applicationFonts = Field()
 
@@ -1176,6 +1324,14 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QFontDatabasePrivate::count
     return self.uglySide.call('ritual_get_20QFontDatabasePrivate5count')
+
+  @families.GET
+  def _getFamilies(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtFontFamily ** QFontDatabasePrivate::families'.
+    """
+    #  reads the data member QtFontFamily ** QFontDatabasePrivate::families
+    return self.uglySide.call('ritual_get_20QFontDatabasePrivate8families')
 
   @populated.GET
   def _getPopulated(self) -> bool:
@@ -1528,36 +1684,3 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QFontDatabasePrivate::invalidate()
     self.uglySide.call('ritual_ZN20QFontDatabasePrivate10invalidateEv')
-
-  @staticmethod
-  def bestFoundry(*__, **_) -> Never:
-    """
-    Qt's 'unsigned int QFontDatabasePrivate::bestFoundry(int script, unsigned
-    int score, int styleStrategy, const QtFontFamily *family, const QString
-    &foundry_name, QtFontStyle::Key styleKey, int pixelSize, char pitch,
-    QtFontDesc *desc, const QString &styleName)': takes a single letter as C
-    has it.
-    """
-    raise NotImplementedError(
-        "'QFontDatabasePrivate.bestFoundry' has no cute function yet. Qt's "
-        "'unsigned int QFontDatabasePrivate::bestFoundry(int script, "
-        "unsigned int score, int styleStrategy, const QtFontFamily *family, "
-        "const QString &foundry_name, QtFontStyle::Key styleKey, int "
-        "pixelSize, char pitch, QtFontDesc *desc, const QString "
-        "&styleName)': takes a single letter as C has it.")
-
-  @staticmethod
-  def match(*__, **_) -> Never:
-    """
-    Qt's 'int QFontDatabasePrivate::match(int script, const QFontDef
-    &request, const QString &family_name, const QString &foundry_name,
-    QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned int
-    *resultingScore)': names 'QtFontDesc', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontDatabasePrivate.match' has no cute function yet. Qt's 'int "
-        "QFontDatabasePrivate::match(int script, const QFontDef &request, "
-        "const QString &family_name, const QString &foundry_name, "
-        "QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned "
-        "int *resultingScore)': names 'QtFontDesc', which has no cute class "
-        "yet.")

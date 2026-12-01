@@ -1,0 +1,44 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h, Qt
+//  6.12.0. Changes made here are lost.
+#include <QtLabsStyleKit/qtlabsstylekitexports.h>
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#if 1
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/QtLabsStyleKit>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  bool operator==(const Action &l, const Action &r)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRKN21QStyleKitStylePrivate13SubElementKey6ActionES3_(
+    const QStyleKitStylePrivate::SubElementKey::Action *l,
+    const QStyleKitStylePrivate::SubElementKey::Action *r) {
+  return operator==(*l, *r);
+}
+
+//  QStyleKitStylePrivate::SubElementKey::Action::Action()
+extern "C" Q_DECL_EXPORT
+QStyleKitStylePrivate::SubElementKey::Action *ritual_ZN21QStyleKitStylePrivate13SubElementKey6ActionC1Ev() {
+  return new QStyleKitStylePrivate::SubElementKey::Action();
+}
+
+//  reads the data member const QAction *
+//      QStyleKitStylePrivate::SubElementKey::Action::action
+extern "C" Q_DECL_EXPORT
+const QAction *ritual_get_21QStyleKitStylePrivate13SubElementKey6Action6action(
+    QStyleKitStylePrivate::SubElementKey::Action *self) {
+  return self->action;
+}
+
+//  writes the data member const QAction *
+//      QStyleKitStylePrivate::SubElementKey::Action::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate13SubElementKey6Action6action(
+    QStyleKitStylePrivate::SubElementKey::Action *self,
+    const QAction *value) {
+  self->action = value;
+}
+
+#endif  // 1

@@ -10,13 +10,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags
+from ..cute import CuteMixin, CuteFlags, CuteNum
 from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaObject
 
@@ -37,10 +38,10 @@ class QLibrary(QObject):
   -----------
 
   Every function of Qt's QLibrary that has a ritual and that Python can call
-  so far, 12 names in all: 'metaObject', 'tr', 'load', 'unload', 'isLoaded',
-  'isLibrary', 'setFileName', 'fileName', 'setFileNameAndVersion',
-  'errorString', 'setLoadHints', 'loadHints'. It can be made from Python, in
-  4 ways; see '__init__'.
+  so far, 13 names in all: 'metaObject', 'tr', 'resolve', 'load', 'unload',
+  'isLoaded', 'isLibrary', 'setFileName', 'fileName',
+  'setFileNameAndVersion', 'errorString', 'setLoadHints', 'loadHints'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,15 +52,6 @@ class QLibrary(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QLibrary::~QLibrary()': the destructor: Python never removes a C++
     QLibrary.
-  - Qt's 'QFunctionPointer QLibrary::resolve(const char *symbol)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName, const
-    char *symbol)': gives a type Python has no way to take yet.
-  - Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName, int
-    verNum, const char *symbol)': gives a type Python has no way to take yet.
-  - Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName, const
-    QString &version, const char *symbol)': gives a type Python has no way to
-    take yet.
 
   What has no ritual
   ------------------
@@ -79,9 +71,6 @@ class QLibrary(QObject):
   - Qt tells when it has removed the C++ QLibrary. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QLibrary that has no cute function yet, 'resolve',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QLibrary, each a class in here as in C++, and
@@ -100,6 +89,15 @@ class QLibrary(QObject):
     DeepBindHint = 0x10
 
   LoadHints = LoadHint
+
+  class LoadStatusTag(CuteNum):
+    """
+    The enum 'QLibrary::LoadStatusTag' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    NotLoaded = Kee[int](0)
+    Loaded = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,6 +508,145 @@ class QLibrary(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  @overload(NoneType)
+  def resolve(self, symbol: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QLibrary::resolve(const char *symbol)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#resolve
+
+    Parameters
+    ----------
+
+    symbol : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QLibrary::resolve(const char *symbol)
+    return self.uglySide.call(
+        'ritual_ZN8QLibrary7resolveEPKc', self._bytesOf(symbol),
+    )
+
+  @staticmethod
+  @overload(str, str)
+  @overload(str, NoneType)
+  def resolve(fileName: str, symbol: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName,
+    const char *symbol)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#resolve
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    symbol : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QLibrary::resolve(const QString &fileName, const char
+    #      *symbol)
+    return Rituals.call(
+        'ritual_ZN8QLibrary7resolveERK7QStringPKc',
+        fileName, CuteMixin._bytesOf(symbol),
+    )
+
+  @staticmethod
+  @overload(str, int, str)
+  @overload(str, int, NoneType)
+  def resolve(
+      fileName: str,
+      verNum: int,
+      symbol: Optional[str],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName,
+    int verNum, const char *symbol)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#resolve
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    verNum : int
+      Passed on as it is.
+
+    symbol : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QLibrary::resolve(const QString &fileName, int
+    #      verNum, const char *symbol)
+    return Rituals.call(
+        'ritual_ZN8QLibrary7resolveERK7QStringiPKc',
+        fileName, verNum, CuteMixin._bytesOf(symbol),
+    )
+
+  @staticmethod
+  @overload(str, str, str)
+  @overload(str, str, NoneType)
+  def resolve(
+      fileName: str,
+      version: str,
+      symbol: Optional[str],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName,
+    const QString &version, const char *symbol)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#resolve
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : str
+      Passed on as it is: a QString is made of it for the call.
+
+    symbol : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QLibrary::resolve(const QString &fileName, const
+    #      QString &version, const char *symbol)
+    return Rituals.call(
+        'ritual_ZN8QLibrary7resolveERK7QStringS2_PKc',
+        fileName, version, CuteMixin._bytesOf(symbol),
+    )
+
   def load(self) -> bool:
     """
     Calls Qt's 'bool QLibrary::load()'.
@@ -527,29 +664,3 @@ class QLibrary(QObject):
     """
     #  bool QLibrary::unload()
     return self.uglySide.call('ritual_ZN8QLibrary6unloadEv')
-
-  @staticmethod
-  def resolve(*__, **_) -> Never:
-    """
-    - Qt's 'QFunctionPointer QLibrary::resolve(const char *symbol)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName, const
-      char *symbol)': gives a type Python has no way to take yet.
-    - Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName, int
-      verNum, const char *symbol)': gives a type Python has no way to take
-      yet.
-    - Qt's 'QFunctionPointer QLibrary::resolve(const QString &fileName, const
-      QString &version, const char *symbol)': gives a type Python has no way
-      to take yet.
-    """
-    raise NotImplementedError(
-        "'QLibrary.resolve' has no cute function yet. Qt's "
-        "'QFunctionPointer QLibrary::resolve(const char *symbol)': gives a "
-        "type Python has no way to take yet. Qt's 'QFunctionPointer "
-        "QLibrary::resolve(const QString &fileName, const char *symbol)': "
-        "gives a type Python has no way to take yet. Qt's 'QFunctionPointer "
-        "QLibrary::resolve(const QString &fileName, int verNum, const char "
-        "*symbol)': gives a type Python has no way to take yet. Qt's "
-        "'QFunctionPointer QLibrary::resolve(const QString &fileName, const "
-        "QString &version, const char *symbol)': gives a type Python has no "
-        "way to take yet.")

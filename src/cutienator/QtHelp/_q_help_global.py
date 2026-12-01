@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QHelpGlobal(CuteMixin, metaclass=MetaCute):
   """
@@ -32,14 +29,12 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHelpGlobal that has a ritual and that Python can
-  call so far, 1 name in all: 'documentTitle'. It can be made from Python, in
-  2 ways; see '__init__'.
+  call so far, 2 names in all: 'uniquifyConnectionName', 'documentTitle'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QString QHelpGlobal::uniquifyConnectionName(const QString &name,
-    void *pointer)': names 'void', which has no cute class yet.
   - Qt's 'QHelpGlobal::~QHelpGlobal()': the destructor: Python removes its
     C++ QHelpGlobal by it, and has no other use for it.
 
@@ -55,14 +50,48 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHelpGlobal back gives a copy the ritual made for
     Python, in a new cute QHelpGlobal.
-  - Each name of Qt's QHelpGlobal that has no cute function yet,
-    'uniquifyConnectionName', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str, object)
+  def uniquifyConnectionName(name: str, pointer: object) -> str:
+    """
+    Calls Qt's 'QString QHelpGlobal::uniquifyConnectionName(const QString
+    &name, void *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpglobal.html#uniquifyConnectionName
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    pointer : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QHelpGlobal::uniquifyConnectionName(const QString &name, void
+    #      *pointer)
+    pointer = CuteMixin._memoryOf(pointer, None, True)
+    return Rituals.call(
+        'ritual_ZN11QHelpGlobal22uniquifyConnectionNameERK7QStringPv',
+        name, pointer[0],
+    )
 
   @staticmethod
   @overload(str)
@@ -192,14 +221,3 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def uniquifyConnectionName(*__, **_) -> Never:
-    """
-    Qt's 'QString QHelpGlobal::uniquifyConnectionName(const QString &name,
-    void *pointer)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHelpGlobal.uniquifyConnectionName' has no cute function yet. "
-        "Qt's 'QString QHelpGlobal::uniquifyConnectionName(const QString "
-        "&name, void *pointer)': names 'void', which has no cute class yet.")

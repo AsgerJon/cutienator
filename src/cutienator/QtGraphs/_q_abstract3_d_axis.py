@@ -119,6 +119,15 @@ class QAbstract3DAxis(QObject):
     Category = Kee[int](1)
     Value = Kee[int](2)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QAbstract3DAxis::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +184,15 @@ class QAbstract3DAxis(QObject):
   __qt_class__ = 'QAbstract3DAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QAbstract3DAxis, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'labelsChanged', 'orientationChanged', 'minChanged',
+      'maxChanged', 'rangeChanged', 'autoAdjustRangeChanged',
+      'scaleLabelsByCountChanged', 'labelSizeChanged',
+      'labelAutoAngleChanged', 'titleVisibleChanged', 'labelVisibleChanged',
+      'titleFixedChanged', 'titleOffsetChanged',
+  )
 
   #  A C++ QAbstract3DAxis Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

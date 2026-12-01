@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,16 +42,17 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHelpContentItem that has a ritual and that Python
   can call so far, 7 names in all: 'child', 'childCount', 'title', 'url',
   'row', 'parent', 'childPosition'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QHelpContentItem that Python can read
+  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QHelpContentItem::~QHelpContentItem()': the destructor: Python
     never removes a C++ QHelpContentItem.
-  - Qt's 'reads the data member QHelpContentItemPrivate *
-    QHelpContentItem::d': gives 'QHelpContentItemPrivate', which has no cute
-    class yet.
+  - Qt's 'writes the data member QHelpContentItemPrivate *
+    QHelpContentItem::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -87,12 +89,26 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpContentItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QHelpContentItemPrivate * QHelpContentItem::d'.
+    """
+    #  reads the data member QHelpContentItemPrivate * QHelpContentItem::d
+    return self.uglySide.call('ritual_get_16QHelpContentItem1d')
 
   @overload(int)
   def child(self, row: int) -> Optional[QHelpContentItem]:

@@ -71,9 +71,8 @@ class QFileInfoPrivate(QSharedData):
   What has no ritual
   ------------------
 
-  8 of the 17 functions Qt declares: 4 leans on 'QFileSystemEngine; 2 a
-  template; 1 the compiler refuses its ritual as it would be written here; 1
-  leans on 'QFileSystemEntry.
+  8 of the 17 functions Qt declares: 5 leans on 'QFileSystemEngine; 2 a
+  template; 1 the compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------

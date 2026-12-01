@@ -10,6 +10,18 @@
     "ritual_ZN27QQuickFocusFrameDescriptionD1Ev": ["nothing", "address"],
     "ritual_ZNK27QQuickFocusFrameDescription7isValidEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_ZN27QQuickFocusFrameDescriptionC1ERKS_": ["address", "address"],
+    "ritual_get_27QQuickFocusFrameDescription6target": ["address", "address"],
+    "ritual_set_27QQuickFocusFrameDescription6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFocusFrameDescription7margins": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFocusFrameDescription7margins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFocusFrameDescription6radius": ["double", "address"]
   }
 }

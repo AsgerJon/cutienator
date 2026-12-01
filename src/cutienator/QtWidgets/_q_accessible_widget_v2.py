@@ -48,17 +48,14 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
   -----------
 
   Every function of Qt's QAccessibleWidgetV2 that has a ritual and that
-  Python can call so far, 2 names in all: 'attributeKeys', 'attributeValue'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 3 names in all: 'interface_cast', 'attributeKeys',
+  'attributeValue'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleWidgetV2::~QAccessibleWidgetV2()': the destructor:
     Python never removes a C++ QAccessibleWidgetV2.
-  - Qt's 'void
-    *QAccessibleWidgetV2::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -280,3 +277,36 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleWidgetV2::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblewidgetv2.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleWidgetV2::interface_cast(QAccessible::InterfaceType
+    #      t)
+    ritual = (
+        'ritual_ZN19QAccessibleWidgetV214interface_castEN11QAccessible13Int'
+        'erfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QAccessibleWidgetV214interface_castEN11QAccessibl'
+          'e13InterfaceTypeE')
+    return self._callAs('QAccessibleWidgetV2', ritual, t.value)

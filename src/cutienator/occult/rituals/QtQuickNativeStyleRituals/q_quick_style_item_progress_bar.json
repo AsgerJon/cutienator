@@ -20,6 +20,12 @@
     ],
     "ritual_ZN26QQuickStyleItemProgressBar17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK26QQuickStyleItemProgressBar15initStyleOptionERN4QQC223QStyleOptionProgressBarE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK26QQuickStyleItemProgressBar16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

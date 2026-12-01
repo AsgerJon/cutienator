@@ -450,10 +450,15 @@ class QQuickMaterialProgressBar(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNode *QQuickMaterialProgressBar::updatePaintNode(QSGNode *oldNode,
     #      UpdatePaintNodeData *a1)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN25QQuickMaterialProgressBar15updatePaintNodeEP7QSGNodePN1'
-        '0QQuickItem19UpdatePaintNodeDataE',
-        self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
+        '0QQuickItem19UpdatePaintNodeDataE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QQuickMaterialProgressBar15updatePaintNodeEP7QSGN'
+          'odePN10QQuickItem19UpdatePaintNodeDataE')
+    address = self.uglySide.call(
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)

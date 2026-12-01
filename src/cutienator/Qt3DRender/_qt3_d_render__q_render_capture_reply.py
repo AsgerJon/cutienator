@@ -132,6 +132,9 @@ class QRenderCaptureReply(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QRenderCaptureReply'
+  #  The signals Qt declares in Qt3DRender::QRenderCaptureReply, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('completed',)
 
   #  What C++ makes a Qt3DRender::QRenderCaptureReply of, unasked, where a
   #  Qt3DRender::QRenderCaptureReply is taken: the one argument of each

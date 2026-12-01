@@ -26,12 +26,15 @@ from ..QtCore import QObjectPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QByteArray
+  from ..QtProtobuf import QProtobufMessage
   from . import QGrpcOperation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGrpcOperation = WAIT['QGrpcOperation']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,10 +53,11 @@ class QGrpcOperationPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGrpcOperationPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGrpcOperationPrivate that Python can read are attributes, 3 in all:
-  'data', 'operationContext', 'state'; see the section 'NAMESPACE'.
+  Python can call so far, 3 names in all: 'q_func', 'get',
+  'serializeInitialMessage'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QGrpcOperationPrivate that Python can
+  read are attributes, 3 in all: 'data', 'operationContext', 'state'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +71,6 @@ class QGrpcOperationPrivate(QObjectPrivate):
     *QGrpcOperationPrivate::get(const QGrpcOperation *op)' takes.
   - Qt's 'void QGrpcOperationPrivate::asyncFinishInvalid(QGrpcStatus
     &&status)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::optional<QByteArray>
-    QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage
-    &message)': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -83,8 +84,8 @@ class QGrpcOperationPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QGrpcOperationPrivate.
   - Each name of Qt's QGrpcOperationPrivate that has no cute function yet,
-    'asyncFinishInvalid', 'serializeInitialMessage', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'asyncFinishInvalid', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QGrpcOperationPrivate, each a class in here
@@ -318,6 +319,46 @@ class QGrpcOperationPrivate(QObjectPrivate):
     from . import QGrpcOperation
     return QGrpcOperation._cuteAt(address)
 
+  @overload(QProtobufMessage)
+  def serializeInitialMessage(
+      self,
+      message: QProtobufMessage,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'std::optional<QByteArray>
+    QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage
+    &message)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperationprivate.html#serializeInitialMessage
+
+    Parameters
+    ----------
+
+    message : QProtobufMessage
+      Passed on as a value: Qt reads the C++ QProtobufMessage, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      None where Qt gave back none.
+    """
+    #  std::optional<QByteArray>
+    #      QGrpcOperationPrivate::serializeInitialMessage(const
+    #      QProtobufMessage &message)
+    address = self.uglySide.call(
+        'ritual_ZN21QGrpcOperationPrivate23serializeInitialMessageERK16QPro'
+        'tobufMessage',
+        self._valueOf(message),
+    )
+    if address is None:
+      return None
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
   @staticmethod
   def asyncFinishInvalid(*__, **_) -> Never:
     """
@@ -329,17 +370,3 @@ class QGrpcOperationPrivate(QObjectPrivate):
         "yet. Qt's 'void "
         "QGrpcOperationPrivate::asyncFinishInvalid(QGrpcStatus &&status)': "
         "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def serializeInitialMessage(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QByteArray>
-    QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage
-    &message)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperationPrivate.serializeInitialMessage' has no cute "
-        "function yet. Qt's 'std::optional<QByteArray> "
-        "QGrpcOperationPrivate::serializeInitialMessage(const "
-        "QProtobufMessage &message)': gives a type Python has no way to "
-        "take yet.")

@@ -13,6 +13,9 @@
     ],
     "ritual_ZNK26QQuickStyleItemDelayButton15initStyleOptionERN4QQC218QStyleOptionButtonE": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK26QQuickStyleItemDelayButton16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

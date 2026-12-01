@@ -17,14 +17,19 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
@@ -56,14 +61,6 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     its C++ QQmlChangeSet by it, and has no other use for it.
   - Qt's 'QQmlChangeSet &QQmlChangeSet::operator=(const QQmlChangeSet
     &changeSet)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QQmlChangeSet::remove(const QList<Change> &removes,
-    QList<Change> *inserts)': names 'QList<QQmlChangeSet::Change>', which has
-    no cute class yet.
-  - Qt's 'void QQmlChangeSet::remove(QList<Change> *removes, QList<Change>
-    *inserts)': names 'QList<QQmlChangeSet::Change>', which has no cute class
-    yet.
-  - Qt's 'void QQmlChangeSet::change(QList<Change> *changes)': names
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -83,6 +80,18 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlChangeSet back gives a copy the ritual made for
     Python, in a new cute QQmlChangeSet.
   """
+
+  #  The enums Qt writes inside QQmlChangeSet, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlChangeSet::QmlIsAnonymous' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   #  The classes Qt writes inside QQmlChangeSet, each a class in here as in
   #  C++.
@@ -1151,6 +1160,70 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  void QQmlChangeSet::remove(int index, int count)
     self.uglySide.call('ritual_ZN13QQmlChangeSet6removeEii', index, count)
 
+  @overload(QList[Change])
+  @overload(QList[Change], int)
+  @overload(QList[Change], NoneType)
+  def remove(
+      self,
+      removes: QList[Change],
+      inserts: Optional[int] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlChangeSet::remove(const QList<Change> &removes,
+    QList<Change> *inserts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#remove
+
+    Parameters
+    ----------
+
+    removes : QList[Change]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    inserts : Optional[int]
+      The address of a 'QList<QQmlChangeSet::Change>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address. May be left out, as in Qt: it is then None.
+    """
+    #  void QQmlChangeSet::remove(const QList<Change> &removes, QList<Change>
+    #      *inserts)
+    self.uglySide.call(
+        'ritual_ZN13QQmlChangeSet6removeERK5QListINS_6ChangeEEPS2_',
+        self._valueOf(removes), inserts,
+    )
+
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def remove(self, removes: Optional[int], inserts: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQmlChangeSet::remove(QList<Change> *removes,
+    QList<Change> *inserts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#remove
+
+    Parameters
+    ----------
+
+    removes : Optional[int]
+      The address of a 'QList<QQmlChangeSet::Change>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    inserts : Optional[int]
+      The address of a 'QList<QQmlChangeSet::Change>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlChangeSet::remove(QList<Change> *removes, QList<Change>
+    #      *inserts)
+    self.uglySide.call(
+        'ritual_ZN13QQmlChangeSet6removeEP5QListINS_6ChangeEES3_',
+        removes, inserts,
+    )
+
   @overload(int, int, int, int)
   def move(self, from_: int, to: int, count: int, moveId: int) -> None:
     """
@@ -1245,6 +1318,27 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN13QQmlChangeSet6changeERK5QListINS_6ChangeEE',
         self._valueOf(changes),
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def change(self, changes: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQmlChangeSet::change(QList<Change> *changes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#change
+
+    Parameters
+    ----------
+
+    changes : Optional[int]
+      The address of a 'QList<QQmlChangeSet::Change>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlChangeSet::change(QList<Change> *changes)
+    self.uglySide.call(
+        'ritual_ZN13QQmlChangeSet6changeEP5QListINS_6ChangeEE', changes,
     )
 
   @overload(THIS)

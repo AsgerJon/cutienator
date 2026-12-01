@@ -125,17 +125,26 @@ QT_WARNING_POP
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(future)
-typedef void (*CuteQFutureWatcherBasePrivateCall0)(const void *, int *);
+typedef void (*CuteQFutureWatcherBasePrivateCall0)(const void *, const QFutureCallOutEvent *, int *);
+#endif  // QT_CONFIG(future)
+#if QT_CONFIG(future)
+typedef void (*CuteQFutureWatcherBasePrivateCall1)(const void *, int *);
 #endif  // QT_CONFIG(future)
 class CuteQFutureWatcherBasePrivate : public QFutureWatcherBasePrivate {
 public:
   using QFutureWatcherBasePrivate::QFutureWatcherBasePrivate;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(future)
-    if (!std::strcmp(key, "_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv")) {
+    if (!std::strcmp(key, "_ZN23QFutureCallOutInterface16postCallOutEventERK19QFutureCallOutEvent")) {
       taken[0] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(future)
+#if QT_CONFIG(future)
+    if (!std::strcmp(key, "_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv")) {
+      taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(future)
@@ -143,11 +152,25 @@ public:
   }
 
 #if QT_CONFIG(future)
-  //  void QFutureWatcherBasePrivate::callOutInterfaceDisconnected()
-  void callOutInterfaceDisconnected() override {
+  //  void QFutureWatcherBasePrivate::postCallOutEvent(const
+  //      QFutureCallOutEvent &callOutEvent)
+  void postCallOutEvent(const QFutureCallOutEvent &callOutEvent) override {
     if (taken[0]) {
       int handled = 0;
       CuteQFutureWatcherBasePrivateCall0 call = reinterpret_cast<CuteQFutureWatcherBasePrivateCall0>(taken[0]);
+      call(this, &callOutEvent, &handled);
+      if (handled) return;
+    }
+    QFutureWatcherBasePrivate::postCallOutEvent(callOutEvent);
+  }
+#endif  // QT_CONFIG(future)
+
+#if QT_CONFIG(future)
+  //  void QFutureWatcherBasePrivate::callOutInterfaceDisconnected()
+  void callOutInterfaceDisconnected() override {
+    if (taken[1]) {
+      int handled = 0;
+      CuteQFutureWatcherBasePrivateCall1 call = reinterpret_cast<CuteQFutureWatcherBasePrivateCall1>(taken[1]);
       call(this, &handled);
       if (handled) return;
     }
@@ -279,6 +302,24 @@ void ritual_set_25QFutureWatcherBasePrivate17resultAtConnected(
     QFutureWatcherBasePrivate *self,
     const QAtomicInt *value) {
   self->resultAtConnected = *value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  void QFutureWatcherBasePrivate::postCallOutEvent(const
+//      QFutureCallOutEvent &callOutEvent)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN25QFutureWatcherBasePrivate16postCallOutEventERK19QFutureCallOutEvent(
+    QFutureWatcherBasePrivate *self,
+    const QFutureCallOutEvent *callOutEvent) {
+  self->QFutureWatcherBasePrivate::postCallOutEvent(*callOutEvent);
 }
 
 #endif  // QT_CONFIG(future)

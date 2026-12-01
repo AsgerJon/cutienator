@@ -45,14 +45,14 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickFrameAnimation that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr', 'isRunning',
-  'setRunning', 'isPaused', 'setPaused', 'currentFrame', 'frameTime',
-  'smoothFrameTime', 'elapsedTime', 'classBegin', 'componentComplete',
-  'start', 'stop', 'restart', 'pause', 'resume', 'reset', 'triggered',
-  'runningChanged', 'pausedChanged', 'currentFrameChanged',
-  'frameTimeChanged', 'smoothFrameTimeChanged', 'elapsedTimeChanged',
-  'setCurrentFrame', 'setElapsedTime'. It can be made from Python, in 1 way;
-  see '__init__'.
+  Python can call so far, 28 names in all: 'metaObject', 'tr', 'd_func',
+  'isRunning', 'setRunning', 'isPaused', 'setPaused', 'currentFrame',
+  'frameTime', 'smoothFrameTime', 'elapsedTime', 'classBegin',
+  'componentComplete', 'start', 'stop', 'restart', 'pause', 'resume',
+  'reset', 'triggered', 'runningChanged', 'pausedChanged',
+  'currentFrameChanged', 'frameTimeChanged', 'smoothFrameTimeChanged',
+  'elapsedTimeChanged', 'setCurrentFrame', 'setElapsedTime'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +61,9 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
     Qt's own inner workings.
   - Qt's 'int QQuickFrameAnimation::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickFrameAnimationPrivate *QQuickFrameAnimation::d_func()': gives
-    'QQuickFrameAnimationPrivate', which has no cute class yet.
   - Qt's 'const QQuickFrameAnimationPrivate *QQuickFrameAnimation::d_func()
-    const': gives 'QQuickFrameAnimationPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickFrameAnimationPrivate
+    *QQuickFrameAnimation::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -141,6 +140,12 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFrameAnimation'
+  #  The signals Qt declares in QQuickFrameAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'triggered', 'runningChanged', 'pausedChanged', 'currentFrameChanged',
+      'frameTimeChanged', 'smoothFrameTimeChanged', 'elapsedTimeChanged',
+  )
 
   #  Qt's QQuickFrameAnimation is built on more than one class. The part of a
   #  C++ QQuickFrameAnimation that belongs to a class after the first begins
@@ -390,6 +395,22 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFrameAnimationPrivate *QQuickFrameAnimation::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickframeanimation.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFrameAnimationPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickFrameAnimationPrivate *QQuickFrameAnimation::d_func()
+    return self.uglySide.call('ritual_ZN20QQuickFrameAnimation6d_funcEv')
 
   def classBegin(self) -> None:
     """

@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/qguiapplication_platform.h, Qt 6.12.0. Changes made here are",
+    "lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1Ev": [
+      "address"
+    ]
+  }
+}

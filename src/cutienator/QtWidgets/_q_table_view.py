@@ -56,7 +56,7 @@ class QTableView(QAbstractItemView):
   -----------
 
   Every function of Qt's QTableView that has a ritual and that Python can
-  call so far, 77 names in all: 'metaObject', 'tr', 'setModel',
+  call so far, 78 names in all: 'metaObject', 'tr', 'setModel',
   'setRootIndex', 'setSelectionModel', 'doItemsLayout', 'horizontalHeader',
   'verticalHeader', 'setHorizontalHeader', 'setVerticalHeader',
   'rowViewportPosition', 'rowAt', 'setRowHeight', 'rowHeight',
@@ -72,7 +72,7 @@ class QTableView(QAbstractItemView):
   'columnMoved', 'rowResized', 'columnResized', 'rowCountChanged',
   'columnCountChanged', 'scrollContentsBy', 'initViewItemOption',
   'paintEvent', 'timerEvent', 'dropEvent', 'horizontalOffset',
-  'verticalOffset', 'setSelection', 'visualRegionForSelection',
+  'verticalOffset', 'moveCursor', 'setSelection', 'visualRegionForSelection',
   'selectedIndexes', 'updateGeometries', 'viewportSizeHint',
   'sizeHintForRow', 'sizeHintForColumn', 'verticalScrollbarAction',
   'horizontalScrollbarAction', 'isIndexHidden', 'selectionChanged',
@@ -88,9 +88,6 @@ class QTableView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTableView::~QTableView()': the destructor: Python never removes a
     C++ QTableView.
-  - Qt's 'QModelIndex QTableView::moveCursor(CursorAction cursorAction,
-    Qt::KeyboardModifiers modifiers)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
   - Qt's 'const QTableViewPrivate *QTableView::d_func() const': takes in
     Python what 'QTableViewPrivate *QTableView::d_func()' takes.
 
@@ -1634,6 +1631,46 @@ class QTableView(QAbstractItemView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTableView9dropEventEP10QDropEvent'
     self.uglySide.call(ritual, self._addressOf(event))
+
+  @overload(QAbstractItemView.CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      cursorAction: QAbstractItemView.CursorAction,
+      modifiers: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QTableView::moveCursor(CursorAction cursorAction,
+    Qt::KeyboardModifiers modifiers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtableview.html#moveCursor
+
+    Parameters
+    ----------
+
+    cursorAction : QAbstractItemView.CursorAction
+      Passed on as its number.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QTableView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    ritual = (
+        'ritual_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActi'
+        'onE6QFlagsIN2Qt16KeyboardModifierEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12Curs'
+          'orActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    address = self.uglySide.call(ritual, cursorAction.value, modifiers.value)
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   def updateGeometries(self) -> None:
     """

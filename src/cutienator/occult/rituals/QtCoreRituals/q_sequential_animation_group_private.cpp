@@ -2,8 +2,12 @@
 //  QtCore/6.12.0/QtCore/private/qsequentialanimationgroup_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: completed by hand: indexForCurrentTime
 //  (Qt's code taken from its source) and animationRemoved (a virtual
-//  function, called through the object). Kept as it is when the generator
-//  runs again.
+//  function, called through the object). Edited by hand on 2026-11-30 (the
+//  hand fix): the rituals the cute class calls that this file lacked are
+//  added at its end, under the heading of that day: written by
+//  dev_tooling.RitualGenerator, with its probe compiled as the summon
+//  compiles the file, which its probe of every part at once refused. Kept as
+//  it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(animation)
@@ -467,4 +471,165 @@ void ritual_ZN32QSequentialAnimationGroupPrivate16animationRemovedExP18QAbstract
   self->animationRemoved(index, anim);
 }
 
+#endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+#include <QtCore/qlist.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/private/qsequentialanimationgroup_p.h>
+#include <QtCore/qpauseanimation.h>
+#include <QtCore/qanimationgroup.h>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/private/qanimationgroup_p.h>
+#include <algorithm>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/animation/qsequentialanimationgroup.cpp, line 525, as _ZN32QSequentialAnimationGroupPrivate16animationRemovedExP18QAbstractAnimation
+inline void QSequentialAnimationGroupPrivate::animationRemoved(qsizetype index, QAbstractAnimation *anim)
+{
+    Q_Q(QSequentialAnimationGroup);
+    QAnimationGroupPrivate::animationRemoved(index, anim);
+
+    if (!currentAnimation)
+        return;
+
+    if (actualDuration.size() > index)
+        actualDuration.removeAt(index);
+
+    const qsizetype currentIndex = animations.indexOf(currentAnimation);
+    if (currentIndex == -1) {
+        //we're removing the current animation
+
+        disconnectUncontrolledAnimation(currentAnimation);
+
+        if (index < animations.size())
+            setCurrentAnimation(index); //let's try to take the next one
+        else if (index > 0)
+            setCurrentAnimation(index - 1);
+        else// case all animations were removed
+            setCurrentAnimation(-1);
+    } else if (currentAnimationIndex > index) {
+        currentAnimationIndex--;
+    }
+
+    // duration of the previous animations up to the current animation
+    currentTime = 0;
+    for (qsizetype i = 0; i < currentAnimationIndex; ++i) {
+        const int current = animationActualTotalDuration(i);
+        currentTime = addSaturating(currentTime, current);
+    }
+
+    if (currentIndex != -1) {
+        //the current animation is not the one being removed
+        //so we add its current time to the current time of this group
+        const int currAnimTotalTime =
+                QAbstractAnimationPrivate::get(currentAnimation)->totalCurrentTime;
+        currentTime = addSaturating(currentTime, currAnimTotalTime);
+    }
+
+    //let's also update the total current time
+    totalCurrentTime = addSaturating(currentTime, q->totalDuration());
+}
+
+//  from src/corelib/animation/qanimationgroup.cpp, line 287, as _ZN22QAnimationGroupPrivate16animationRemovedExP18QAbstractAnimation
+inline void QAnimationGroupPrivate::animationRemoved(qsizetype index, QAbstractAnimation *)
+{
+    Q_Q(QAnimationGroup);
+    Q_UNUSED(index);
+    if (animations.isEmpty()) {
+        currentTime = 0;
+        q->stop();
+    }
+}
+
+//  -----------------------------------------------------------------------
+
+//  QSequentialAnimationGroupPrivate::QSequentialAnimationGroupPrivate()
+extern "C" Q_DECL_EXPORT
+QSequentialAnimationGroupPrivate *ritual_ZN32QSequentialAnimationGroupPrivateC1Ev() {
+  return new CuteQSequentialAnimationGroupPrivate();
+}
+
+//  size_t
+//      QSequentialAnimationGroupPrivate::_qt_property_currentAnimation_offse
+//      t()
+extern "C" Q_DECL_EXPORT
+size_t ritual_ZN32QSequentialAnimationGroupPrivate36_qt_property_currentAnimation_offsetEv() {
+  return QSequentialAnimationGroupPrivate::_qt_property_currentAnimation_offset();
+}
+
+//  reads the data member int
+//      QSequentialAnimationGroupPrivate::currentAnimationIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QSequentialAnimationGroupPrivate21currentAnimationIndex(
+    QSequentialAnimationGroupPrivate *self) {
+  return self->currentAnimationIndex;
+}
+
+//  writes the data member int
+//      QSequentialAnimationGroupPrivate::currentAnimationIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSequentialAnimationGroupPrivate21currentAnimationIndex(
+    QSequentialAnimationGroupPrivate *self,
+    int value) {
+  self->currentAnimationIndex = value;
+}
+
+//  reads the data member QList<int>
+//      QSequentialAnimationGroupPrivate::actualDuration
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_32QSequentialAnimationGroupPrivate14actualDuration(
+    QSequentialAnimationGroupPrivate *self) {
+  return &self->actualDuration;
+}
+
+//  writes the data member QList<int>
+//      QSequentialAnimationGroupPrivate::actualDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSequentialAnimationGroupPrivate14actualDuration(
+    QSequentialAnimationGroupPrivate *self,
+    const QList<int> *value) {
+  self->actualDuration = *value;
+}
+
+//  reads the data member int QSequentialAnimationGroupPrivate::lastLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QSequentialAnimationGroupPrivate8lastLoop(
+    QSequentialAnimationGroupPrivate *self) {
+  return self->lastLoop;
+}
+
+//  writes the data member int QSequentialAnimationGroupPrivate::lastLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSequentialAnimationGroupPrivate8lastLoop(
+    QSequentialAnimationGroupPrivate *self,
+    int value) {
+  self->lastLoop = value;
+}
+
+//  void QSequentialAnimationGroupPrivate::animationRemoved(qsizetype index,
+//      QAbstractAnimation *anim)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN32QSequentialAnimationGroupPrivate16animationRemovedExP18QAbstractAnimation(
+    QSequentialAnimationGroupPrivate *self,
+    qsizetype index,
+    QAbstractAnimation *anim) {
+  self->QSequentialAnimationGroupPrivate::animationRemoved(index, anim);
+}
+
+#endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)

@@ -23,15 +23,16 @@ from ..QtCore import QStringList
 from . import QFont, QFontDatabasePrivate, QFreeTypeFontDatabase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
-  from . import QFontEngine, QFontEngineMulti
+  from . import QFontDef, QFontEngine, QFontEngineMulti
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QFontDef = WAIT['QFontDef']
   QFontEngine = WAIT['QFontEngine']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,11 +57,11 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
   -----------
 
   Every function of Qt's QFontconfigDatabase that has a ritual and that
-  Python can call so far, 9 names in all: 'populateFontDatabase',
+  Python can call so far, 10 names in all: 'populateFontDatabase',
   'invalidate', 'supportsVariableApplicationFonts', 'fontEngineMulti',
   'fontEngine', 'fallbacksForFamily', 'addApplicationFont',
-  'resolveFontFamilyAlias', 'defaultFont'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'resolveFontFamilyAlias', 'defaultFont', 'setupFontEngine'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,11 +69,6 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
   - Qt's 'QFontconfigDatabase::~QFontconfigDatabase()': the destructor:
     Python removes its C++ QFontconfigDatabase by it, and has no other use
     for it.
-  - Qt's 'QFontEngine *QFontconfigDatabase::fontEngine(const QFontDef
-    &fontDef, void *handle)': names 'void', which has no cute class yet.
-  - Qt's 'void QFontconfigDatabase::setupFontEngine(QFontEngineFT *engine,
-    const QFontDef &fontDef) const': names 'QFontEngineFT', which has no cute
-    class yet.
 
   What to expect
   --------------
@@ -86,9 +82,6 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     is as in C++.
   - A function giving a QFontconfigDatabase back gives a copy the ritual made
     for Python, in a new cute QFontconfigDatabase.
-  - Each name of Qt's QFontconfigDatabase that has no cute function yet,
-    'setupFontEngine', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,6 +445,50 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
+  @overload(QFontDef, object)
+  def fontEngine(
+      self,
+      fontDef: QFontDef,
+      handle: object,
+  ) -> Optional[QFontEngine]:
+    """
+    Calls Qt's 'QFontEngine *QFontconfigDatabase::fontEngine(const QFontDef
+    &fontDef, void *handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontconfigdatabase.html#fontEngine
+
+    Parameters
+    ----------
+
+    fontDef : QFontDef
+      Passed on as a value: Qt reads the C++ QFontDef, which stays Python's
+      own.
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QFontEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QFontEngine *QFontconfigDatabase::fontEngine(const QFontDef &fontDef,
+    #      void *handle)
+    handle = self._memoryOf(handle, None, True)
+    ritual = 'ritual_ZN19QFontconfigDatabase10fontEngineERK8QFontDefPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19QFontconfigDatabase10fontEngineERK8QFontDefPv'
+    address = self.uglySide.call(ritual, self._valueOf(fontDef), handle[0])
+    from . import QFontEngine
+    return QFontEngine._cuteAt(address)
+
   @overload(QByteArray, str)
   @overload(QByteArray, str, QFontDatabasePrivate.ApplicationFont)
   @overload(QByteArray, str, NoneType)
@@ -499,15 +536,35 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     )
     return QStringList._cuteOwning(address)
 
-  @staticmethod
-  def setupFontEngine(*__, **_) -> Never:
+  @overload(int, QFontDef)
+  @overload(NoneType, QFontDef)
+  def setupFontEngine(
+      self,
+      engine: Optional[int],
+      fontDef: QFontDef,
+  ) -> None:
     """
-    Qt's 'void QFontconfigDatabase::setupFontEngine(QFontEngineFT *engine,
-    const QFontDef &fontDef) const': names 'QFontEngineFT', which has no cute
-    class yet.
+    Calls Qt's 'void QFontconfigDatabase::setupFontEngine(QFontEngineFT
+    *engine, const QFontDef &fontDef) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontconfigdatabase.html#setupFontEngine
+
+    Parameters
+    ----------
+
+    engine : Optional[int]
+      The address of a 'QFontEngineFT', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    fontDef : QFontDef
+      Passed on as a value: Qt reads the C++ QFontDef, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QFontconfigDatabase.setupFontEngine' has no cute function yet. "
-        "Qt's 'void QFontconfigDatabase::setupFontEngine(QFontEngineFT "
-        "*engine, const QFontDef &fontDef) const': names 'QFontEngineFT', "
-        "which has no cute class yet.")
+    #  void QFontconfigDatabase::setupFontEngine(QFontEngineFT *engine, const
+    #      QFontDef &fontDef) const
+    self.uglySide.call(
+        'ritual_ZNK19QFontconfigDatabase15setupFontEngineEP13QFontEngineFTR'
+        'K8QFontDef',
+        engine, self._valueOf(fontDef),
+    )

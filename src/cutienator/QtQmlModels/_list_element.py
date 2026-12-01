@@ -60,7 +60,7 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  36 of the 41 functions Qt declares: 25 leans on 'ListElement; 11 Qt's
+  36 of the 41 functions Qt declares: 35 leans on 'ListElement; 1 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file.
 
@@ -328,16 +328,14 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def clearProperty(*__, **_) -> Never:
     """
     Qt's 'void ListElement::clearProperty(const ListLayout::Role &role)':
-    leans on 'ListElement::setVariantMapProperty(ListLayout::Role const&,
-    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    leans on 'ListElement::ListElement()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.clearProperty' has no cute function yet. Qt's 'void "
         "ListElement::clearProperty(const ListLayout::Role &role)': leans "
-        "on 'ListElement::setVariantMapProperty(ListLayout::Role const&, "
-        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "on 'ListElement::ListElement()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def destroy(*__, **_) -> Never:
@@ -356,31 +354,29 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def getDateTimeProperty(*__, **_) -> Never:
     """
     Qt's 'QDateTime *ListElement::getDateTimeProperty(const ListLayout::Role
-    &role)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'isMemoryUsed'.
+    &role)': leans on 'ListElement::ListElement()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.getDateTimeProperty' has no cute function yet. Qt's "
         "'QDateTime *ListElement::getDateTimeProperty(const "
-        "ListLayout::Role &role)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'isMemoryUsed'.")
+        "ListLayout::Role &role)': leans on 'ListElement::ListElement()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def getFunctionProperty(*__, **_) -> Never:
     """
     Qt's 'QJSValue *ListElement::getFunctionProperty(const ListLayout::Role
-    &role)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'isMemoryUsed'.
+    &role)': leans on 'ListElement::ListElement()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.getFunctionProperty' has no cute function yet. Qt's "
         "'QJSValue *ListElement::getFunctionProperty(const ListLayout::Role "
-        "&role)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'isMemoryUsed'.")
+        "&role)': leans on 'ListElement::ListElement()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def getGuardProperty(*__, **_) -> Never:
@@ -415,16 +411,16 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def getProperty(*__, **_) -> Never:
     """
     Qt's 'QVariant ListElement::getProperty(const ListLayout::Role &role,
-    const QQmlListModel *owner, QV4::ExecutionEngine *eng)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'isMemoryUsed'.
+    const QQmlListModel *owner, QV4::ExecutionEngine *eng)': leans on
+    'ListElement::ListElement()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.getProperty' has no cute function yet. Qt's 'QVariant "
         "ListElement::getProperty(const ListLayout::Role &role, const "
-        "QQmlListModel *owner, QV4::ExecutionEngine *eng)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isMemoryUsed'.")
+        "QQmlListModel *owner, QV4::ExecutionEngine *eng)': leans on "
+        "'ListElement::ListElement()', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def getPropertyMemory(*__, **_) -> Never:
@@ -474,30 +470,29 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def getUrlProperty(*__, **_) -> Never:
     """
     Qt's 'QUrl *ListElement::getUrlProperty(const ListLayout::Role &role)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'isMemoryUsed'.
+    leans on 'ListElement::ListElement()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.getUrlProperty' has no cute function yet. Qt's 'QUrl "
-        "*ListElement::getUrlProperty(const ListLayout::Role &role)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'isMemoryUsed'.")
+        "*ListElement::getUrlProperty(const ListLayout::Role &role)': leans "
+        "on 'ListElement::ListElement()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def getVariantMapProperty(*__, **_) -> Never:
     """
     Qt's 'QVariantMap *ListElement::getVariantMapProperty(const
-    ListLayout::Role &role)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'isMemoryUsed'.
+    ListLayout::Role &role)': leans on 'ListElement::ListElement()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.getVariantMapProperty' has no cute function yet. Qt's "
         "'QVariantMap *ListElement::getVariantMapProperty(const "
-        "ListLayout::Role &role)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'isMemoryUsed'.")
+        "ListLayout::Role &role)': leans on 'ListElement::ListElement()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setBoolProperty(*__, **_) -> Never:
@@ -531,16 +526,16 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def setDateTimeProperty(*__, **_) -> Never:
     """
     Qt's 'int ListElement::setDateTimeProperty(const ListLayout::Role &role,
-    const QDateTime &dt)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'isMemoryUsed'.
+    const QDateTime &dt)': leans on 'ListElement::ListElement()', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'ListElement.setDateTimeProperty' has no cute function yet. Qt's "
         "'int ListElement::setDateTimeProperty(const ListLayout::Role "
-        "&role, const QDateTime &dt)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'isMemoryUsed'.")
+        "&role, const QDateTime &dt)': leans on "
+        "'ListElement::ListElement()', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setDateTimePropertyFast(*__, **_) -> Never:
@@ -590,16 +585,16 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def setFunctionProperty(*__, **_) -> Never:
     """
     Qt's 'int ListElement::setFunctionProperty(const ListLayout::Role &role,
-    const QJSValue &f)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'isMemoryUsed'.
+    const QJSValue &f)': leans on 'ListElement::ListElement()', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'ListElement.setFunctionProperty' has no cute function yet. Qt's "
         "'int ListElement::setFunctionProperty(const ListLayout::Role "
-        "&role, const QJSValue &f)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'isMemoryUsed'.")
+        "&role, const QJSValue &f)': leans on 'ListElement::ListElement()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setFunctionPropertyFast(*__, **_) -> Never:
@@ -621,16 +616,14 @@ class ListElement(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'int ListElement::setJsProperty(const ListLayout::Role &role, const
     QV4::Value &d, QV4::ExecutionEngine *eng)': leans on
-    'ListElement::setVariantMapProperty(ListLayout::Role const&,
-    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    'ListElement::ListElement()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.setJsProperty' has no cute function yet. Qt's 'int "
         "ListElement::setJsProperty(const ListLayout::Role &role, const "
         "QV4::Value &d, QV4::ExecutionEngine *eng)': leans on "
-        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
-        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
+        "'ListElement::ListElement()', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
@@ -743,16 +736,16 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def setUrlProperty(*__, **_) -> Never:
     """
     Qt's 'int ListElement::setUrlProperty(const ListLayout::Role &role, const
-    QUrl &url)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'isMemoryUsed'.
+    QUrl &url)': leans on 'ListElement::ListElement()', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'ListElement.setUrlProperty' has no cute function yet. Qt's 'int "
         "ListElement::setUrlProperty(const ListLayout::Role &role, const "
-        "QUrl &url)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'isMemoryUsed'.")
+        "QUrl &url)': leans on 'ListElement::ListElement()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setUrlPropertyFast(*__, **_) -> Never:
@@ -788,55 +781,51 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   def setVariantMapProperty(*__, **_) -> Never:
     """
     - Qt's 'int ListElement::setVariantMapProperty(const ListLayout::Role
-      &role, QV4::Object *o)': Qt's library has no name for it, and its code
-      in Qt's source does not compile apart from its file: use of undeclared
-      identifier 'isMemoryUsed'.
+      &role, QV4::Object *o)': leans on 'ListElement::ListElement()', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     - Qt's 'int ListElement::setVariantMapProperty(const ListLayout::Role
-      &role, QVariantMap *m)': Qt's library has no name for it, and its code
-      in Qt's source does not compile apart from its file: use of undeclared
-      identifier 'isMemoryUsed'.
+      &role, QVariantMap *m)': leans on 'ListElement::ListElement()', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.setVariantMapProperty' has no cute function yet. Qt's "
         "'int ListElement::setVariantMapProperty(const ListLayout::Role "
-        "&role, QV4::Object *o)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'isMemoryUsed'. Qt's 'int "
+        "&role, QV4::Object *o)': leans on 'ListElement::ListElement()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken. Qt's 'int "
         "ListElement::setVariantMapProperty(const ListLayout::Role &role, "
-        "QVariantMap *m)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'isMemoryUsed'.")
+        "QVariantMap *m)': leans on 'ListElement::ListElement()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def setVariantProperty(*__, **_) -> Never:
     """
     Qt's 'int ListElement::setVariantProperty(const ListLayout::Role &role,
-    const QVariant &d)': leans on
-    'ListElement::setVariantMapProperty(ListLayout::Role const&,
-    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    const QVariant &d)': leans on 'ListElement::ListElement()', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'ListElement.setVariantProperty' has no cute function yet. Qt's "
         "'int ListElement::setVariantProperty(const ListLayout::Role &role, "
-        "const QVariant &d)': leans on "
-        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
-        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "const QVariant &d)': leans on 'ListElement::ListElement()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def sync(*__, **_) -> Never:
     """
     Qt's 'QList<int> ListElement::sync(ListElement *src, ListLayout
     *srcLayout, ListElement *target, ListLayout *targetLayout)': leans on
-    'ListElement::setVariantMapProperty(ListLayout::Role const&,
-    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    'ListElement::ListElement()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListElement.sync' has no cute function yet. Qt's 'QList<int> "
         "ListElement::sync(ListElement *src, ListLayout *srcLayout, "
         "ListElement *target, ListLayout *targetLayout)': leans on "
-        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
-        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
+        "'ListElement::ListElement()', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")

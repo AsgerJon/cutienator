@@ -97,12 +97,14 @@ inline QRhiBuffer::NativeBuffer QVkBuffer::nativeBuffer()
 typedef void (*CuteQVkBufferCall0)(const void *, int *);
 typedef bool (*CuteQVkBufferCall1)(const void *, int *);
 typedef const QRhiBuffer::NativeBuffer * (*CuteQVkBufferCall2)(const void *, int *);
-typedef void (*CuteQVkBufferCall3)(const void *, int *);
-typedef int (*CuteQVkBufferCall4)(const void *, int *);
+typedef void * (*CuteQVkBufferCall3)(const void *, int *);
+typedef void (*CuteQVkBufferCall4)(const void *, int *);
+typedef int (*CuteQVkBufferCall5)(const void *, int *);
+typedef void (*CuteQVkBufferCall6)(const void *, const void *, quint32, int *);
 class CuteQVkBuffer : public QVkBuffer {
 public:
   using QVkBuffer::QVkBuffer;
-  void *taken[5] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QRhiResource7destroyEv")) {
@@ -117,12 +119,20 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QRhiBuffer41endFullDynamicBufferUpdateForCurrentFrameEv")) {
+    if (!std::strcmp(key, "_ZN10QRhiBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+    if (!std::strcmp(key, "_ZN10QRhiBuffer41endFullDynamicBufferUpdateForCurrentFrameEv")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QRhiBuffer38fullDynamicBufferUpdateForCurrentFrameEPKvj")) {
+      taken[6] = call;
       return true;
     }
     return false;
@@ -161,11 +171,22 @@ public:
     return QVkBuffer::nativeBuffer();
   }
 
-  //  void QVkBuffer::endFullDynamicBufferUpdateForCurrentFrame()
-  void endFullDynamicBufferUpdateForCurrentFrame() override {
+  //  char *QVkBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
+  char *beginFullDynamicBufferUpdateForCurrentFrame() override {
     if (taken[3]) {
       int handled = 0;
       CuteQVkBufferCall3 call = reinterpret_cast<CuteQVkBufferCall3>(taken[3]);
+      void * given = call(this, &handled);
+      if (handled) return static_cast<char *>(given);
+    }
+    return QVkBuffer::beginFullDynamicBufferUpdateForCurrentFrame();
+  }
+
+  //  void QVkBuffer::endFullDynamicBufferUpdateForCurrentFrame()
+  void endFullDynamicBufferUpdateForCurrentFrame() override {
+    if (taken[4]) {
+      int handled = 0;
+      CuteQVkBufferCall4 call = reinterpret_cast<CuteQVkBufferCall4>(taken[4]);
       call(this, &handled);
       if (handled) return;
     }
@@ -174,13 +195,27 @@ public:
 
   //  QRhiResource::Type QRhiBuffer::resourceType() const
   QRhiResource::Type resourceType() const override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQVkBufferCall4 call = reinterpret_cast<CuteQVkBufferCall4>(taken[4]);
+      CuteQVkBufferCall5 call = reinterpret_cast<CuteQVkBufferCall5>(taken[5]);
       int given = call(this, &handled);
       if (handled) return static_cast<QRhiResource::Type>(given);
     }
     return QRhiBuffer::resourceType();
+  }
+
+  //  void QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const void
+  //      *data, quint32 size)
+  void fullDynamicBufferUpdateForCurrentFrame(
+      const void *data,
+      quint32 size) override {
+    if (taken[6]) {
+      int handled = 0;
+      CuteQVkBufferCall6 call = reinterpret_cast<CuteQVkBufferCall6>(taken[6]);
+      call(this, data, size, &handled);
+      if (handled) return;
+    }
+    QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(data, size);
   }
 };
 

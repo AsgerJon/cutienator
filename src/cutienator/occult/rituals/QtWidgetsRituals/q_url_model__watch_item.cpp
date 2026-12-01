@@ -1,0 +1,52 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtWidgets/6.12.0/QtWidgets/private/qsidebar_p.h, Qt 6.12.0. Changes made
+//  here are lost.
+#include <QtWidgets/qtwidgetsglobal.h>
+#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/QtWidgets>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtWidgets/6.12.0/QtWidgets/private/qsidebar_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qabstractitemmodel.h>
+#include <QtCore/qstring.h>
+
+//  QUrlModel::WatchItem::WatchItem()
+extern "C" Q_DECL_EXPORT
+QUrlModel::WatchItem *ritual_ZN9QUrlModel9WatchItemC1Ev() {
+  return new QUrlModel::WatchItem();
+}
+
+//  reads the data member QModelIndex QUrlModel::WatchItem::index
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_9QUrlModel9WatchItem5index(
+    QUrlModel::WatchItem *self) {
+  return &self->index;
+}
+
+//  writes the data member QModelIndex QUrlModel::WatchItem::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QUrlModel9WatchItem5index(
+    QUrlModel::WatchItem *self,
+    const QModelIndex *value) {
+  self->index = *value;
+}
+
+//  reads the data member QString QUrlModel::WatchItem::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QUrlModel9WatchItem4path(QUrlModel::WatchItem *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString QUrlModel::WatchItem::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QUrlModel9WatchItem4path(
+    QUrlModel::WatchItem *self,
+    const QString *value) {
+  self->path = *value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

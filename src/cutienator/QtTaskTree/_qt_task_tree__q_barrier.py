@@ -7,6 +7,7 @@ QtTaskTree::QBarrier binding of the Qt C++
 #  QtTaskTree/qbarriertask.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import QObject
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -43,9 +44,10 @@ class QBarrier(QObject):
   -----------
 
   Every function of Qt's QtTaskTree::QBarrier that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setLimit',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'setLimit',
   'limit', 'start', 'advance', 'stopWithResult', 'isRunning', 'current',
-  'done', 'event'. It can be made from Python, in 2 ways; see '__init__'.
+  'result', 'done', 'event'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +58,6 @@ class QBarrier(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QtTaskTree::QBarrier::~QBarrier()': the destructor: Python never
     removes a C++ QtTaskTree::QBarrier.
-  - Qt's 'std::optional<DoneResult> QtTaskTree::QBarrier::result() const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -79,9 +79,6 @@ class QBarrier(QObject):
   - Qt tells when it has removed the C++ QtTaskTree::QBarrier. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QtTaskTree::QBarrier that has no cute function yet,
-    'result', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +135,9 @@ class QBarrier(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::QBarrier'
+  #  The signals Qt declares in QtTaskTree::QBarrier, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('done',)
 
   #  A C++ QtTaskTree::QBarrier Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -203,6 +203,28 @@ class QBarrier(QObject):
     """
     #  qsizetype QtTaskTree::QBarrier::current() const
     return self.uglySide.call('ritual_ZNK10QtTaskTree8QBarrier7currentEv')
+
+  def result(self) -> Optional[QtTaskTree.DoneResult]:
+    """
+    Calls Qt's 'std::optional<DoneResult> QtTaskTree::QBarrier::result()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-qbarrier.html#result
+
+    Returns
+    -------
+
+    Optional[QtTaskTree.DoneResult]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QtTaskTree.DoneResult(number)' gives. None where Qt gave back none.
+    """
+    #  std::optional<DoneResult> QtTaskTree::QBarrier::result() const
+    address = self.uglySide.call('ritual_ZNK10QtTaskTree8QBarrier6resultEv')
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QtTaskTree.DoneResult(found)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,14 +394,3 @@ class QBarrier(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QtTaskTree8QBarrier5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  @staticmethod
-  def result(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<DoneResult> QtTaskTree::QBarrier::result() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.QBarrier.result' has no cute function yet. Qt's "
-        "'std::optional<DoneResult> QtTaskTree::QBarrier::result() const': "
-        "gives a type Python has no way to take yet.")

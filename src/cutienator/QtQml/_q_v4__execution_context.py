@@ -41,9 +41,9 @@ class ExecutionContext(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::ExecutionContext that has a ritual and that
-  Python can call so far, 16 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultInternalClass', 'newBlockContext', 'cloneBlockContext',
-  'newCallContext', 'newWithContext', 'newCatchContext',
+  Python can call so far, 17 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'defaultInternalClass', 'newBlockContext',
+  'cloneBlockContext', 'newCallContext', 'newWithContext', 'newCatchContext',
   'createMutableBinding', 'setProperty', 'getProperty', 'getPropertyAndBase',
   'deleteProperty', 'asCallContext', 'virtualDeleteProperty'. None can be
   made from Python: one comes out of a function of another class that gives
@@ -52,8 +52,6 @@ class ExecutionContext(QV4.Managed):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::ExecutionContext::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'const CallContext *QV4::ExecutionContext::asCallContext() const':
     takes in Python what 'CallContext
     *QV4::ExecutionContext::asCallContext()' takes.
@@ -92,6 +90,25 @@ class ExecutionContext(QV4.Managed):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::ExecutionContext::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executioncontext.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::ExecutionContext::staticVTable()
+    address = Rituals.call('ritual_ZN3QV416ExecutionContext12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'])

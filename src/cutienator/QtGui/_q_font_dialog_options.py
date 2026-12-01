@@ -11,11 +11,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
@@ -28,23 +34,23 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QFontDialogOptions that has a ritual and that Python
   can call so far, 6 names in all: 'windowTitle', 'setWindowTitle',
-  'setOption', 'testOption', 'setOptions', 'options'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'setOption', 'testOption', 'setOptions', 'options'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QFontDialogOptions that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate
-    *dd)': names 'QFontDialogOptionsPrivate', which has no cute class yet.
   - Qt's 'QFontDialogOptions::~QFontDialogOptions()': the destructor: Python
     never removes a C++ QFontDialogOptions.
   - Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::create()':
     gives a type Python has no way to take yet.
   - Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::clone()
     const': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QFontDialogOptionsPrivate *
-    QFontDialogOptions::d': gives 'QFontDialogOptionsPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QFontDialogOptionsPrivate *
+    QFontDialogOptions::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -63,8 +69,8 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFontDialogOptions.
   - Each name of Qt's QFontDialogOptions that has no cute function yet,
-    '__init__', 'clone', 'create', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'clone', 'create', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontDialogOptions, each a class in here as
@@ -103,12 +109,28 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontDialogOptions, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFontDialogOptionsPrivate *
+    QFontDialogOptions::d'.
+    """
+    #  reads the data member QFontDialogOptionsPrivate *
+    #      QFontDialogOptions::d
+    return self.uglySide.call('ritual_get_18QFontDialogOptions1d')
 
   def windowTitle(self) -> str:
     """
@@ -245,17 +267,29 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, dd: Optional[int]) -> None:
     """
-    Qt's 'QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate
-    *dd)': names 'QFontDialogOptionsPrivate', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate *dd)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogoptions.html#QFontDialogOptions
+
+    Parameters
+    ----------
+
+    dd : Optional[int]
+      The address of a 'QFontDialogOptionsPrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QFontDialogOptions.__init__' has no cute function yet. Qt's "
-        "'QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate "
-        "*dd)': names 'QFontDialogOptionsPrivate', which has no cute class "
-        "yet.")
+    #  QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate *dd)
+    self._noteCreation(QFontDialogOptions, lambda: Rituals.call(
+        'ritual_ZN18QFontDialogOptionsC1EP25QFontDialogOptionsPrivate', dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

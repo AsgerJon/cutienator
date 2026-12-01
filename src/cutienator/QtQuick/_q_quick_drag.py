@@ -118,6 +118,15 @@ class QQuickDrag(QObject):
     Automatic = Kee[int](1)
     Internal = Kee[int](2)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickDrag::QmlIsUncreatable' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +215,13 @@ class QQuickDrag(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDrag'
+  #  The signals Qt declares in QQuickDrag, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'targetChanged', 'axisChanged', 'minimumXChanged', 'maximumXChanged',
+      'minimumYChanged', 'maximumYChanged', 'activeChanged',
+      'filterChildrenChanged', 'smoothedChanged', 'thresholdChanged',
+  )
 
   #  What C++ makes a QQuickDrag of, unasked, where a QQuickDrag is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

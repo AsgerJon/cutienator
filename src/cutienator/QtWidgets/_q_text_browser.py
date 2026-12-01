@@ -50,7 +50,7 @@ class QTextBrowser(QTextEdit):
   -----------
 
   Every function of Qt's QTextBrowser that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'source', 'sourceType',
+  call so far, 39 names in all: 'metaObject', 'tr', 'source', 'sourceType',
   'searchPaths', 'setSearchPaths', 'loadResource', 'isBackwardAvailable',
   'isForwardAvailable', 'clearHistory', 'historyTitle', 'historyUrl',
   'backwardHistoryCount', 'forwardHistoryCount', 'openExternalLinks',
@@ -59,8 +59,8 @@ class QTextBrowser(QTextEdit):
   'forwardAvailable', 'historyChanged', 'sourceChanged', 'highlighted',
   'anchorClicked', 'event', 'keyPressEvent', 'mouseMoveEvent',
   'mousePressEvent', 'mouseReleaseEvent', 'focusOutEvent',
-  'focusNextPrevChild', 'paintEvent', 'doSetSource'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'focusNextPrevChild', 'paintEvent', 'doSetSource', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +71,8 @@ class QTextBrowser(QTextEdit):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextBrowser::~QTextBrowser()': the destructor: Python never
     removes a C++ QTextBrowser.
-  - Qt's 'QTextBrowserPrivate *QTextBrowser::d_func()': gives
-    'QTextBrowserPrivate', which has no cute class yet.
-  - Qt's 'const QTextBrowserPrivate *QTextBrowser::d_func() const': gives
-    'QTextBrowserPrivate', which has no cute class yet.
+  - Qt's 'const QTextBrowserPrivate *QTextBrowser::d_func() const': takes in
+    Python what 'QTextBrowserPrivate *QTextBrowser::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -151,6 +149,12 @@ class QTextBrowser(QTextEdit):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextBrowser'
+  #  The signals Qt declares in QTextBrowser, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'backwardAvailable', 'forwardAvailable', 'historyChanged',
+      'sourceChanged', 'highlighted', 'anchorClicked',
+  )
 
   #  A C++ QTextBrowser Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -925,3 +929,19 @@ class QTextBrowser(QTextEdit):
           'ritual_own_ZN12QTextBrowser11doSetSourceERK4QUrlN13QTextDocument'
           '12ResourceTypeE')
     self.uglySide.call(ritual, self._valueOf(name), type.value)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QTextBrowserPrivate *QTextBrowser::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextbrowser.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QTextBrowserPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QTextBrowserPrivate *QTextBrowser::d_func()
+    return self.uglySide.call('ritual_ZN12QTextBrowser6d_funcEv')

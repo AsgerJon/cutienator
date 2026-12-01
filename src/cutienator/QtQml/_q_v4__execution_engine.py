@@ -66,7 +66,7 @@ class ExecutionEngine(QV4.EngineBase):
   -----------
 
   Every function of Qt's QV4::ExecutionEngine that has a ritual and that
-  Python can call so far, 224 names in all: 'jsAlloca', 'jsEngine',
+  Python can call so far, 231 names in all: 'jsAlloca', 'jsEngine',
   'qmlEngine', 'rootContext', 'scriptContext', 'setScriptContext',
   'objectCtor', 'stringCtor', 'symbolCtor', 'numberCtor', 'booleanCtor',
   'arrayCtor', 'functionCtor', 'generatorFunctionCtor', 'dateCtor',
@@ -105,55 +105,48 @@ class ExecutionEngine(QV4.EngineBase):
   'symbol_species', 'symbol_split', 'symbol_toPrimitive',
   'symbol_toStringTag', 'symbol_unscopables', 'symbol_revokableProxy',
   'debugger', 'profiler', 'setDebugger', 'setProfiler', 'setPreviewing',
-  'newProtoId', 'newObject', 'newString', 'newIdentifier', 'newStringObject',
-  'newSymbolObject', 'newNumberObject', 'newBooleanObject', 'newArrayObject',
-  'newArrayBuffer', 'newDateObject', 'newRegExpObject', 'newUrlObject',
-  'newUrlSearchParamsObject', 'newErrorObject', 'newSyntaxErrorObject',
-  'newReferenceErrorObject', 'newTypeErrorObject', 'newRangeErrorObject',
-  'newURIErrorObject', 'newEvalErrorObject', 'newPromiseObject',
-  'getPromiseReactionHandler', 'newForInIteratorObject',
-  'newSetIteratorObject', 'newMapIteratorObject', 'newArrayIteratorObject',
-  'qmlContext', 'qmlScopeObject', 'stackTrace', 'resolvedUrl', 'markObjects',
-  'initRootContext', 'newClass', 'throwError', 'throwSyntaxError',
+  'newProtoId', 'newInternalClass', 'newObject', 'newString',
+  'newIdentifier', 'newStringObject', 'newSymbolObject', 'newNumberObject',
+  'newBooleanObject', 'newArrayObject', 'newArrayBuffer', 'newDateObject',
+  'newRegExpObject', 'newUrlObject', 'newUrlSearchParamsObject',
+  'newErrorObject', 'newSyntaxErrorObject', 'newReferenceErrorObject',
+  'newTypeErrorObject', 'newRangeErrorObject', 'newURIErrorObject',
+  'newEvalErrorObject', 'newPromiseObject', 'getPromiseReactionHandler',
+  'newVariantObject', 'newForInIteratorObject', 'newSetIteratorObject',
+  'newMapIteratorObject', 'newArrayIteratorObject', 'qmlContext',
+  'qmlScopeObject', 'resolvedUrl', 'markObjects', 'initRootContext',
+  'newClass', 'throwError', 'catchException', 'throwSyntaxError',
   'throwTypeError', 'throwReferenceError', 'throwRangeError',
   'throwURIError', 'throwUnimplemented', 'catchExceptionAsQmlError',
   'amendException', 'toVariant', 'toVariantLossy', 'fromVariant',
-  'variantMapFromJS', 'variantHashFromJS', 'maxJSStackSize',
-  'maxGCStackSize', 'safeForAllocLength', 'global_', 'initQmlGlobalObject',
-  'initializeGlobal', 'createQtObject', 'freezeObject', 'lockObject',
-  'setupXmlHttpRequestExtension', 'setQmlEngine', 'resetQmlEngine',
-  'delayedCallQueue', 'startTimer', 'stopTimer', 'consoleCountHelper',
-  'registrationMutex', 'registerExtension', 'setExtensionData',
-  'extensionData', 'trimCompilationUnits', 'trimCompilationUnitsForUrl',
-  'diskCacheOptions', 'callInContext', 'setMaxCallDepth', 'maxCallDepth',
-  'initializeStaticMembers', 'hasJsStackOverflow'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QV4::ExecutionEngine that Python can read are attributes, 17 in all:
-  'globalCode', 'publicEngine', 'jsObjects', 'typedArrayCtors',
-  'typedArrayPrototype', 'networkAccessManager', 'jsStrings', 'jsSymbols',
-  'm_engineId', 'm_multiplyWrappedQObjects', 'm_canAllocateExecutableMemory',
-  'protoIdCount', 'exceptionStackTrace', 'localTZA', 'm_qmlEngine', 'm_time',
-  'm_extensionData'; see the section 'NAMESPACE'.
+  'variantMapFromJS', 'variantHashFromJS', 'metaTypeFromJS', 'metaTypeToJS',
+  'maxJSStackSize', 'maxGCStackSize', 'safeForAllocLength', 'global_',
+  'initQmlGlobalObject', 'initializeGlobal', 'createQtObject',
+  'freezeObject', 'lockObject', 'setupXmlHttpRequestExtension',
+  'xmlHttpRequestData', 'setQmlEngine', 'resetQmlEngine', 'delayedCallQueue',
+  'startTimer', 'stopTimer', 'consoleCountHelper', 'registrationMutex',
+  'registerExtension', 'setExtensionData', 'extensionData',
+  'trimCompilationUnits', 'trimCompilationUnitsForUrl', 'diskCacheOptions',
+  'callInContext', 'fromData', 'setMaxCallDepth', 'maxCallDepth',
+  'initializeStaticMembers', 'inStack', 'hasJsStackOverflow'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QV4::ExecutionEngine that Python can read are attributes, 22 in all:
+  'executableAllocator', 'regExpAllocator', 'bumperPointerAllocator',
+  'jsStack', 'gcStack', 'globalCode', 'publicEngine', 'jsObjects',
+  'typedArrayCtors', 'typedArrayPrototype', 'networkAccessManager',
+  'jsStrings', 'jsSymbols', 'm_engineId', 'm_multiplyWrappedQObjects',
+  'm_canAllocateExecutableMemory', 'protoIdCount', 'localTZA',
+  'm_xmlHttpRequestData', 'm_qmlEngine', 'm_time', 'm_extensionData'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::ExecutionEngine::~ExecutionEngine()': the destructor: Python
     never removes a C++ QV4::ExecutionEngine.
-  - Qt's 'Heap::InternalClass *QV4::ExecutionEngine::newInternalClass(const
-    VTable *vtable, Object *prototype)': names 'QV4::VTable', which has no
-    cute class yet.
-  - Qt's 'Heap::Object *QV4::ExecutionEngine::newVariantObject(const
-    QMetaType type, const void *data)': names 'void', which has no cute class
-    yet.
-  - Qt's 'ReturnedValue QV4::ExecutionEngine::catchException(StackTrace
-    *trace)': names 'QV4::StackTrace', which has no cute class yet.
-  - Qt's 'bool QV4::ExecutionEngine::metaTypeFromJS(const Value &value,
-    QMetaType type, void *data)': names 'void', which has no cute class yet.
-  - Qt's 'QV4::ReturnedValue QV4::ExecutionEngine::metaTypeToJS(QMetaType
-    type, const void *data)': names 'void', which has no cute class yet.
-  - Qt's 'void *QV4::ExecutionEngine::xmlHttpRequestData() const': gives
-    'void', which has no cute class yet.
+  - Qt's 'StackTrace QV4::ExecutionEngine::stackTrace(int frameLimit) const':
+    gives a list of 'QV4::StackFrame', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
   - Qt's 'QQmlRefPointer<ExecutableCompilationUnit>
     QV4::ExecutionEngine::compilationUnitForUrl(const QUrl &url) const':
     gives a type Python has no way to take yet.
@@ -173,32 +166,22 @@ class ExecutionEngine(QV4.EngineBase):
   - Qt's 'Module QV4::ExecutionEngine::moduleForUrl(const QUrl &_url, const
     ExecutableCompilationUnit *referrer)': gives a type Python has no way to
     take yet.
-  - Qt's 'void QV4::ExecutionEngine::callInContext(QV4::Function *function,
-    QObject *self_, QV4::ExecutionContext *ctxt, int argc, void **args,
-    QMetaType *types)': takes a type Python has no way to hand over yet.
-  - Qt's 'QV4::ReturnedValue QV4::ExecutionEngine::fromData(QMetaType type,
-    const void *ptr, Heap::Object *parent, int property, uint flags)': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QV4::ExecutionEngine::inStack(const void *current) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'reads the data member ExecutableAllocator *
-    QV4::ExecutionEngine::executableAllocator': gives
-    'QV4::ExecutableAllocator', which has no cute class yet.
-  - Qt's 'reads the data member ExecutableAllocator *
-    QV4::ExecutionEngine::regExpAllocator': gives 'QV4::ExecutableAllocator',
-    which has no cute class yet.
-  - Qt's 'reads the data member WTF::BumpPointerAllocator *
-    QV4::ExecutionEngine::bumperPointerAllocator': gives
-    'WTF::BumpPointerAllocator', which has no cute class yet.
-  - Qt's 'reads the data member WTF::PageAllocation *
-    QV4::ExecutionEngine::jsStack': gives 'WTF::PageAllocation', which has no
-    cute class yet.
-  - Qt's 'reads the data member WTF::PageAllocation *
-    QV4::ExecutionEngine::gcStack': gives 'WTF::PageAllocation', which has no
-    cute class yet.
-  - Qt's 'reads the data member void *
-    QV4::ExecutionEngine::m_xmlHttpRequestData': gives 'void', which has no
-    cute class yet.
+  - Qt's 'writes the data member WTF::BumpPointerAllocator *
+    QV4::ExecutionEngine::bumperPointerAllocator': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member WTF::PageAllocation *
+    QV4::ExecutionEngine::jsStack': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member WTF::PageAllocation *
+    QV4::ExecutionEngine::gcStack': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'reads the data member StackTrace
+    QV4::ExecutionEngine::exceptionStackTrace': a list of 'QV4::StackFrame',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+  - Qt's 'writes the data member void *
+    QV4::ExecutionEngine::m_xmlHttpRequestData': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -218,15 +201,13 @@ class ExecutionEngine(QV4.EngineBase):
     is as in C++.
   - Python never removes the C++ QV4::ExecutionEngine.
   - Each name of Qt's QV4::ExecutionEngine that has no cute function yet,
-    'callingQmlContext', 'canJIT', 'catchException', 'checkStackLimits',
+    'callingQmlContext', 'canJIT', 'checkStackLimits',
     'compilationUnitForUrl', 'compilationUnits', 'createPrimitive',
-    'currentContext', 'executableCompilationUnit', 'fromData',
-    'hasCppStackOverflow', 'hasStackOverflow', 'inStack',
-    'insertCompilationUnit', 'metaTypeFromJS', 'metaTypeToJS',
-    'moduleForUrl', 'newInternalClass', 'newVariantObject',
-    'registerNativeModule', 'setCppStackProperties', 'typeLoader',
-    'xmlHttpRequestData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'currentContext', 'executableCompilationUnit', 'hasCppStackOverflow',
+    'hasStackOverflow', 'insertCompilationUnit', 'moduleForUrl',
+    'registerNativeModule', 'setCppStackProperties', 'stackTrace',
+    'typeLoader', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::ExecutionEngine, each a class in here as
@@ -600,17 +581,13 @@ class ExecutionEngine(QV4.EngineBase):
     -----------
 
     No function of Qt's QV4::ExecutionEngine::ScarceResourceData yet. It can
-    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
     QV4::ExecutionEngine::ScarceResourceData that Python can read are
     attributes, 2 in all: 'data', 'node'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's
-      'QV4::ExecutionEngine::ScarceResourceData::ScarceResourceData(const
-      QMetaType type, const void *data)': names 'void', which has no cute
-      class yet.
     - Qt's 'QV4::ExecutionEngine::ScarceResourceData::~ScarceResourceData()':
       the destructor: Python removes its C++
       QV4::ExecutionEngine::ScarceResourceData by it, and has no other use
@@ -630,6 +607,12 @@ class ExecutionEngine(QV4.EngineBase):
       a copy the ritual made for Python, in a new cute
       QV4::ExecutionEngine::ScarceResourceData.
     """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QMetaType = WAIT['QMetaType']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -806,6 +789,39 @@ class ExecutionEngine(QV4.EngineBase):
           ExecutionEngine.ScarceResourceData, lambda: Rituals.call(
               'ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1ERKS1_',
               self._valueOf(other),
+          ))
+
+    @overload(QMetaType, object)
+    def __init__(self, type: QMetaType, data: object) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ExecutionEngine::ScarceResourceData::ScarceResourceData(const
+      QMetaType type, const void *data)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-executionengine-scarceresourcedata.html
+
+      Parameters
+      ----------
+
+      type : QMetaType
+        Passed on as a value: Qt reads the C++ QMetaType, which stays
+        Python's own.
+
+      data : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. An int is taken as
+        an address and passed on as it is, and None as no address.
+      """
+      #  QV4::ExecutionEngine::ScarceResourceData::ScarceResourceData(const
+      #      QMetaType type, const void *data)
+      data = self._memoryOf(data, None, False)
+      self._noteCreation(
+          ExecutionEngine.ScarceResourceData, lambda: Rituals.call(
+              'ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1E9QMetaT'
+              'ypePKv',
+              self._valueOf(type), data[0],
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1049,6 +1065,47 @@ class ExecutionEngine(QV4.EngineBase):
     return QHash[str, QVariant]._cuteOwning(address)
 
   @staticmethod
+  @overload(WAIT['QV4.Value'], QMetaType, object)
+  def metaTypeFromJS(
+      value: QV4.Value,
+      type: QMetaType,
+      data: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::ExecutionEngine::metaTypeFromJS(const Value &value,
+    QMetaType type, void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#metaTypeFromJS
+
+    Parameters
+    ----------
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QV4::ExecutionEngine::metaTypeFromJS(const Value &value,
+    #      QMetaType type, void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    return Rituals.call(
+        'ritual_ZN3QV415ExecutionEngine14metaTypeFromJSERKNS_5ValueE9QMetaT'
+        'ypePv',
+        CuteMixin._valueOf(value), CuteMixin._valueOf(type), data[0],
+    )
+
+  @staticmethod
   def registrationMutex() -> Optional[QMutex]:
     """
     Calls Qt's 'QMutex *QV4::ExecutionEngine::registrationMutex()'.
@@ -1150,6 +1207,11 @@ class ExecutionEngine(QV4.EngineBase):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  executableAllocator = Field()
+  regExpAllocator = Field()
+  bumperPointerAllocator = Field()
+  jsStack = Field()
+  gcStack = Field()
   globalCode = Field()
   publicEngine = Field()
   jsObjects = Field()
@@ -1162,8 +1224,8 @@ class ExecutionEngine(QV4.EngineBase):
   m_multiplyWrappedQObjects = Field()
   m_canAllocateExecutableMemory = Field()
   protoIdCount = Field()
-  exceptionStackTrace = Field()
   localTZA = Field()
+  m_xmlHttpRequestData = Field()
   m_qmlEngine = Field()
   m_time = Field()
   m_extensionData = Field()
@@ -1173,6 +1235,64 @@ class ExecutionEngine(QV4.EngineBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @executableAllocator.GET
+  def _getExecutableAllocator(self) -> Optional[QV4.ExecutableAllocator]:
+    """
+    Reads Qt's data member 'QV4::ExecutableAllocator *
+    QV4::ExecutionEngine::executableAllocator'.
+    """
+    #  reads the data member ExecutableAllocator *
+    #      QV4::ExecutionEngine::executableAllocator
+    address = self.uglySide.call(
+        'ritual_get_3QV415ExecutionEngine19executableAllocator',
+    )
+    return QV4.ExecutableAllocator._cuteAt(address)
+
+  @regExpAllocator.GET
+  def _getRegExpAllocator(self) -> Optional[QV4.ExecutableAllocator]:
+    """
+    Reads Qt's data member 'QV4::ExecutableAllocator *
+    QV4::ExecutionEngine::regExpAllocator'.
+    """
+    #  reads the data member ExecutableAllocator *
+    #      QV4::ExecutionEngine::regExpAllocator
+    address = self.uglySide.call(
+        'ritual_get_3QV415ExecutionEngine15regExpAllocator',
+    )
+    return QV4.ExecutableAllocator._cuteAt(address)
+
+  @bumperPointerAllocator.GET
+  def _getBumperPointerAllocator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'WTF::BumpPointerAllocator *
+    QV4::ExecutionEngine::bumperPointerAllocator'.
+    """
+    #  reads the data member WTF::BumpPointerAllocator *
+    #      QV4::ExecutionEngine::bumperPointerAllocator
+    return self.uglySide.call(
+        'ritual_get_3QV415ExecutionEngine22bumperPointerAllocator',
+    )
+
+  @jsStack.GET
+  def _getJsStack(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'WTF::PageAllocation *
+    QV4::ExecutionEngine::jsStack'.
+    """
+    #  reads the data member WTF::PageAllocation *
+    #      QV4::ExecutionEngine::jsStack
+    return self.uglySide.call('ritual_get_3QV415ExecutionEngine7jsStack')
+
+  @gcStack.GET
+  def _getGcStack(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'WTF::PageAllocation *
+    QV4::ExecutionEngine::gcStack'.
+    """
+    #  reads the data member WTF::PageAllocation *
+    #      QV4::ExecutionEngine::gcStack
+    return self.uglySide.call('ritual_get_3QV415ExecutionEngine7gcStack')
 
   @globalCode.GET
   def _getGlobalCode(self) -> Optional[QV4.Function]:
@@ -1316,21 +1436,6 @@ class ExecutionEngine(QV4.EngineBase):
         'ritual_get_3QV415ExecutionEngine12protoIdCount',
     )
 
-  @exceptionStackTrace.GET
-  def _getExceptionStackTrace(self) -> QList[QV4.StackFrame]:
-    """
-    Reads Qt's data member 'QV4::StackTrace
-    QV4::ExecutionEngine::exceptionStackTrace' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QV4::ExecutionEngine. It keeps this object alive while it is held.
-    """
-    #  reads the data member StackTrace
-    #      QV4::ExecutionEngine::exceptionStackTrace
-    address = self.uglySide.call(
-        'ritual_get_3QV415ExecutionEngine19exceptionStackTrace',
-    )
-    return QList[QV4.StackFrame]._cuteInside(address, self)
-
   @localTZA.GET
   def _getLocalTZA(self) -> float:
     """
@@ -1338,6 +1443,18 @@ class ExecutionEngine(QV4.EngineBase):
     """
     #  reads the data member double QV4::ExecutionEngine::localTZA
     return self.uglySide.call('ritual_get_3QV415ExecutionEngine8localTZA')
+
+  @m_xmlHttpRequestData.GET
+  def _getM_xmlHttpRequestData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QV4::ExecutionEngine::m_xmlHttpRequestData'.
+    """
+    #  reads the data member void *
+    #      QV4::ExecutionEngine::m_xmlHttpRequestData
+    return self.uglySide.call(
+        'ritual_get_3QV415ExecutionEngine20m_xmlHttpRequestData',
+    )
 
   @m_qmlEngine.GET
   def _getM_qmlEngine(self) -> Optional[QQmlEngine]:
@@ -4144,34 +4261,6 @@ class ExecutionEngine(QV4.EngineBase):
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
-  @overload()
-  @overload(int)
-  def stackTrace(self, frameLimit: int = -1) -> QList[QV4.StackFrame]:
-    """
-    Calls Qt's 'StackTrace QV4::ExecutionEngine::stackTrace(int frameLimit)
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qv4-executionengine.html#stackTrace
-
-    Parameters
-    ----------
-
-    frameLimit : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
-
-    Returns
-    -------
-
-    QList[QV4.StackFrame]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  StackTrace QV4::ExecutionEngine::stackTrace(int frameLimit) const
-    address = self.uglySide.call(
-        'ritual_ZNK3QV415ExecutionEngine10stackTraceEi', frameLimit,
-    )
-    return QList[QV4.StackFrame]._cuteOwning(address)
-
   def maxJSStackSize(self) -> int:
     """
     Calls Qt's 'int QV4::ExecutionEngine::maxJSStackSize() const'.
@@ -4194,6 +4283,25 @@ class ExecutionEngine(QV4.EngineBase):
     #  int QV4::ExecutionEngine::maxGCStackSize() const
     return self.uglySide.call(
         'ritual_ZNK3QV415ExecutionEngine14maxGCStackSizeEv',
+    )
+
+  def xmlHttpRequestData(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::ExecutionEngine::xmlHttpRequestData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#xmlHttpRequestData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::ExecutionEngine::xmlHttpRequestData() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV415ExecutionEngine18xmlHttpRequestDataEv',
     )
 
   @overload(int)
@@ -4243,6 +4351,29 @@ class ExecutionEngine(QV4.EngineBase):
         'ritual_ZNK3QV415ExecutionEngine16diskCacheOptionsEv',
     ))
 
+  @overload(object)
+  def inStack(self, current: object) -> bool:
+    """
+    Calls Qt's 'bool QV4::ExecutionEngine::inStack(const void *current)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-executionengine.html#inStack
+
+    Parameters
+    ----------
+
+    current : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QV4::ExecutionEngine::inStack(const void *current) const
+    current = self._memoryOf(current, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK3QV415ExecutionEngine7inStackEPKv', current[0],
+    )
+
   def hasJsStackOverflow(self) -> bool:
     """
     Calls Qt's 'bool QV4::ExecutionEngine::hasJsStackOverflow() const'.
@@ -4258,6 +4389,40 @@ class ExecutionEngine(QV4.EngineBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @executableAllocator.SET
+  def _setExecutableAllocator(self, value: QV4.ExecutableAllocator) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutableAllocator *
+    QV4::ExecutionEngine::executableAllocator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutableAllocator, NoneType)):
+      raise TypeException(
+          'executableAllocator', value, QV4.ExecutableAllocator, NoneType)
+    #  writes the data member ExecutableAllocator *
+    #      QV4::ExecutionEngine::executableAllocator
+    self.uglySide.call(
+        'ritual_set_3QV415ExecutionEngine19executableAllocator',
+        self._addressOf(value),
+    )
+
+  @regExpAllocator.SET
+  def _setRegExpAllocator(self, value: QV4.ExecutableAllocator) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutableAllocator *
+    QV4::ExecutionEngine::regExpAllocator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutableAllocator, NoneType)):
+      raise TypeException(
+          'regExpAllocator', value, QV4.ExecutableAllocator, NoneType)
+    #  writes the data member ExecutableAllocator *
+    #      QV4::ExecutionEngine::regExpAllocator
+    self.uglySide.call(
+        'ritual_set_3QV415ExecutionEngine15regExpAllocator',
+        self._addressOf(value),
+    )
 
   @globalCode.SET
   def _setGlobalCode(self, value: QV4.Function) -> None:
@@ -4421,25 +4586,6 @@ class ExecutionEngine(QV4.EngineBase):
     #  writes the data member quintptr QV4::ExecutionEngine::protoIdCount
     self.uglySide.call(
         'ritual_set_3QV415ExecutionEngine12protoIdCount', value,
-    )
-
-  @exceptionStackTrace.SET
-  def _setExceptionStackTrace(self, value: QList[QV4.StackFrame]) -> None:
-    """
-    Writes Qt's data member 'QV4::StackTrace
-    QV4::ExecutionEngine::exceptionStackTrace'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QV4.StackFrame](value)
-    if not isinstance(value, QList[QV4.StackFrame]):
-      raise TypeException(
-          'exceptionStackTrace', value, QList[QV4.StackFrame])
-    #  writes the data member StackTrace
-    #      QV4::ExecutionEngine::exceptionStackTrace
-    self.uglySide.call(
-        'ritual_set_3QV415ExecutionEngine19exceptionStackTrace',
-        self._valueOf(value),
     )
 
   @localTZA.SET
@@ -4788,6 +4934,50 @@ class ExecutionEngine(QV4.EngineBase):
     """
     #  quintptr QV4::ExecutionEngine::newProtoId()
     return self.uglySide.call('ritual_ZN3QV415ExecutionEngine10newProtoIdEv')
+
+  @overload(WAIT['QV4.VTable'], WAIT['QV4.Object'])
+  @overload(WAIT['QV4.VTable'], NoneType)
+  @overload(NoneType, WAIT['QV4.Object'])
+  @overload(NoneType, NoneType)
+  def newInternalClass(
+      self,
+      vtable: Optional[QV4.VTable],
+      prototype: Optional[QV4.Object],
+  ) -> Optional[QV4.Heap.InternalClass]:
+    """
+    Calls Qt's 'Heap::InternalClass
+    *QV4::ExecutionEngine::newInternalClass(const VTable *vtable, Object
+    *prototype)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#newInternalClass
+
+    Parameters
+    ----------
+
+    vtable : Optional[QV4.VTable]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    prototype : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.Heap.InternalClass]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Heap::InternalClass *QV4::ExecutionEngine::newInternalClass(const
+    #      VTable *vtable, Object *prototype)
+    address = self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine16newInternalClassEPKNS_6VTableEPNS_'
+        '6ObjectE',
+        self._addressOf(vtable), self._addressOf(prototype),
+    )
+    return QV4.Heap.InternalClass._cuteAt(address)
 
   @overload()
   def newObject(self) -> Optional[QV4.Heap.Object]:
@@ -6069,6 +6259,48 @@ class ExecutionEngine(QV4.EngineBase):
     )
     return QV4.Promise.ReactionHandler._cuteAt(address)
 
+  @overload(QMetaType, object)
+  def newVariantObject(
+      self,
+      type: QMetaType,
+      data: object,
+  ) -> Optional[QV4.Heap.Object]:
+    """
+    Calls Qt's 'Heap::Object *QV4::ExecutionEngine::newVariantObject(const
+    QMetaType type, const void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#newVariantObject
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[QV4.Heap.Object]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  Heap::Object *QV4::ExecutionEngine::newVariantObject(const QMetaType
+    #      type, const void *data)
+    data = self._memoryOf(data, None, False)
+    address = self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine16newVariantObjectE9QMetaTypePKv',
+        self._valueOf(type), data[0],
+    )
+    return QV4.Heap.Object._cuteAt(address)
+
   @overload(WAIT['QV4.Object'])
   @overload(NoneType)
   def newForInIteratorObject(
@@ -6341,6 +6573,32 @@ class ExecutionEngine(QV4.EngineBase):
     #  ReturnedValue QV4::ExecutionEngine::throwError(const QString &message)
     return self.uglySide.call(
         'ritual_ZN3QV415ExecutionEngine10throwErrorERK7QString', message,
+    )
+
+  @overload()
+  @overload(int)
+  @overload(NoneType)
+  def catchException(self, trace: Optional[int] = None) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::ExecutionEngine::catchException(StackTrace
+    *trace)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#catchException
+
+    Parameters
+    ----------
+
+    trace : Optional[int]
+      The address of a 'QV4::StackTrace', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  ReturnedValue QV4::ExecutionEngine::catchException(StackTrace *trace)
+    return self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine14catchExceptionEP5QListINS_10StackF'
+        'rameEE',
+        trace,
     )
 
   @overload(str)
@@ -6702,6 +6960,36 @@ class ExecutionEngine(QV4.EngineBase):
         self._valueOf(variant), self._addressOf(parent), property, flags,
     )
 
+  @overload(QMetaType, object)
+  def metaTypeToJS(self, type: QMetaType, data: object) -> int:
+    """
+    Calls Qt's 'QV4::ReturnedValue
+    QV4::ExecutionEngine::metaTypeToJS(QMetaType type, const void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#metaTypeToJS
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  QV4::ReturnedValue QV4::ExecutionEngine::metaTypeToJS(QMetaType type,
+    #      const void *data)
+    data = self._memoryOf(data, None, False)
+    return self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine12metaTypeToJSE9QMetaTypePKv',
+        self._valueOf(type), data[0],
+    )
+
   @overload(int)
   def safeForAllocLength(self, len64: int) -> int:
     """
@@ -7042,6 +7330,156 @@ class ExecutionEngine(QV4.EngineBase):
         self._addressOf(ctxt), argc, self._addressOf(argv),
     )
 
+  @overload(
+      WAIT['QV4.Function'], QObject, WAIT['QV4.ExecutionContext'], int,
+      object, QMetaType,
+  )
+  @overload(
+      WAIT['QV4.Function'], QObject, WAIT['QV4.ExecutionContext'], int,
+      object, NoneType,
+  )
+  @overload(WAIT['QV4.Function'], QObject, NoneType, int, object, QMetaType)
+  @overload(WAIT['QV4.Function'], QObject, NoneType, int, object, NoneType)
+  @overload(
+      WAIT['QV4.Function'], NoneType, WAIT['QV4.ExecutionContext'], int,
+      object, QMetaType,
+  )
+  @overload(
+      WAIT['QV4.Function'], NoneType, WAIT['QV4.ExecutionContext'], int,
+      object, NoneType,
+  )
+  @overload(WAIT['QV4.Function'], NoneType, NoneType, int, object, QMetaType)
+  @overload(WAIT['QV4.Function'], NoneType, NoneType, int, object, NoneType)
+  @overload(
+      NoneType, QObject, WAIT['QV4.ExecutionContext'], int, object,
+      QMetaType,
+  )
+  @overload(
+      NoneType, QObject, WAIT['QV4.ExecutionContext'], int, object, NoneType,
+  )
+  @overload(NoneType, QObject, NoneType, int, object, QMetaType)
+  @overload(NoneType, QObject, NoneType, int, object, NoneType)
+  @overload(
+      NoneType, NoneType, WAIT['QV4.ExecutionContext'], int, object,
+      QMetaType,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.ExecutionContext'], int, object,
+      NoneType,
+  )
+  @overload(NoneType, NoneType, NoneType, int, object, QMetaType)
+  @overload(NoneType, NoneType, NoneType, int, object, NoneType)
+  def callInContext(
+      self,
+      function: Optional[QV4.Function],
+      self_: Optional[QObject],
+      ctxt: Optional[QV4.ExecutionContext],
+      argc: int,
+      args: object,
+      types: Optional[QMetaType],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::ExecutionEngine::callInContext(QV4::Function
+    *function, QObject *self_, QV4::ExecutionContext *ctxt, int argc, void
+    **args, QMetaType *types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-executionengine.html#callInContext
+
+    Parameters
+    ----------
+
+    function : Optional[QV4.Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    self_ : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ctxt : Optional[QV4.ExecutionContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    types : Optional[QMetaType]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::ExecutionEngine::callInContext(QV4::Function *function,
+    #      QObject *self_, QV4::ExecutionContext *ctxt, int argc, void
+    #      **args, QMetaType *types)
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine13callInContextEPNS_8FunctionEP7QObj'
+        'ectPNS_16ExecutionContextEiPPvP9QMetaType',
+        self._addressOf(function), self._addressOf(self_, 'QObject'),
+        self._addressOf(ctxt), argc, args[0], self._addressOf(types),
+    )
+
+  @overload(QMetaType, object)
+  @overload(QMetaType, object, WAIT['QV4.Heap.Object'])
+  @overload(QMetaType, object, NoneType)
+  @overload(QMetaType, object, WAIT['QV4.Heap.Object'], int)
+  @overload(QMetaType, object, NoneType, int)
+  @overload(QMetaType, object, WAIT['QV4.Heap.Object'], int, int)
+  @overload(QMetaType, object, NoneType, int, int)
+  def fromData(
+      self,
+      type: QMetaType,
+      ptr: object,
+      parent: Optional[QV4.Heap.Object] = None,
+      property: int = -1,
+      flags: int = 0,
+  ) -> int:
+    """
+    Calls Qt's 'QV4::ReturnedValue QV4::ExecutionEngine::fromData(QMetaType
+    type, const void *ptr, Heap::Object *parent, int property, uint flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-executionengine.html#fromData
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    ptr : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    parent : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    property : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    flags : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  QV4::ReturnedValue QV4::ExecutionEngine::fromData(QMetaType type,
+    #      const void *ptr, Heap::Object *parent, int property, uint flags)
+    ptr = self._memoryOf(ptr, None, False)
+    return self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine8fromDataE9QMetaTypePKvPNS_4Heap6Obj'
+        'ectEij',
+        self._valueOf(type), ptr[0], self._addressOf(parent), property,
+        flags,
+    )
+
   @staticmethod
   def callingQmlContext(*__, **_) -> Never:
     """
@@ -7067,18 +7505,6 @@ class ExecutionEngine(QV4.EngineBase):
         "'QV4.ExecutionEngine.canJIT' has no cute function yet. Qt's "
         "'QV4::ExecutionEngine::canJIT': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def catchException(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::ExecutionEngine::catchException(StackTrace
-    *trace)': names 'QV4::StackTrace', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.catchException' has no cute function yet. "
-        "Qt's 'ReturnedValue "
-        "QV4::ExecutionEngine::catchException(StackTrace *trace)': names "
-        "'QV4::StackTrace', which has no cute class yet.")
 
   @staticmethod
   def checkStackLimits(*__, **_) -> Never:
@@ -7157,19 +7583,6 @@ class ExecutionEngine(QV4.EngineBase):
         "no way to hand over yet.")
 
   @staticmethod
-  def fromData(*__, **_) -> Never:
-    """
-    Qt's 'QV4::ReturnedValue QV4::ExecutionEngine::fromData(QMetaType type,
-    const void *ptr, Heap::Object *parent, int property, uint flags)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.fromData' has no cute function yet. Qt's "
-        "'QV4::ReturnedValue QV4::ExecutionEngine::fromData(QMetaType type, "
-        "const void *ptr, Heap::Object *parent, int property, uint flags)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
   def hasCppStackOverflow(*__, **_) -> Never:
     """
     Qt's 'bool QV4::ExecutionEngine::hasCppStackOverflow()': leans on
@@ -7196,17 +7609,6 @@ class ExecutionEngine(QV4.EngineBase):
         "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def inStack(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::ExecutionEngine::inStack(const void *current) const':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.inStack' has no cute function yet. Qt's 'bool "
-        "QV4::ExecutionEngine::inStack(const void *current) const': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
   def insertCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<ExecutableCompilationUnit>
@@ -7222,30 +7624,6 @@ class ExecutionEngine(QV4.EngineBase):
         "way to hand over yet.")
 
   @staticmethod
-  def metaTypeFromJS(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::ExecutionEngine::metaTypeFromJS(const Value &value,
-    QMetaType type, void *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.metaTypeFromJS' has no cute function yet. "
-        "Qt's 'bool QV4::ExecutionEngine::metaTypeFromJS(const Value "
-        "&value, QMetaType type, void *data)': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def metaTypeToJS(*__, **_) -> Never:
-    """
-    Qt's 'QV4::ReturnedValue QV4::ExecutionEngine::metaTypeToJS(QMetaType
-    type, const void *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.metaTypeToJS' has no cute function yet. Qt's "
-        "'QV4::ReturnedValue QV4::ExecutionEngine::metaTypeToJS(QMetaType "
-        "type, const void *data)': names 'void', which has no cute class "
-        "yet.")
-
-  @staticmethod
   def moduleForUrl(*__, **_) -> Never:
     """
     Qt's 'Module QV4::ExecutionEngine::moduleForUrl(const QUrl &_url, const
@@ -7257,33 +7635,6 @@ class ExecutionEngine(QV4.EngineBase):
         "'Module QV4::ExecutionEngine::moduleForUrl(const QUrl &_url, const "
         "ExecutableCompilationUnit *referrer)': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def newInternalClass(*__, **_) -> Never:
-    """
-    Qt's 'Heap::InternalClass *QV4::ExecutionEngine::newInternalClass(const
-    VTable *vtable, Object *prototype)': names 'QV4::VTable', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.newInternalClass' has no cute function yet. "
-        "Qt's 'Heap::InternalClass "
-        "*QV4::ExecutionEngine::newInternalClass(const VTable *vtable, "
-        "Object *prototype)': names 'QV4::VTable', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def newVariantObject(*__, **_) -> Never:
-    """
-    Qt's 'Heap::Object *QV4::ExecutionEngine::newVariantObject(const
-    QMetaType type, const void *data)': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.newVariantObject' has no cute function yet. "
-        "Qt's 'Heap::Object *QV4::ExecutionEngine::newVariantObject(const "
-        "QMetaType type, const void *data)': names 'void', which has no "
-        "cute class yet.")
 
   @staticmethod
   def registerNativeModule(*__, **_) -> Never:
@@ -7311,6 +7662,20 @@ class ExecutionEngine(QV4.EngineBase):
         "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
+  def stackTrace(*__, **_) -> Never:
+    """
+    Qt's 'StackTrace QV4::ExecutionEngine::stackTrace(int frameLimit) const':
+    gives a list of 'QV4::StackFrame', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
+    """
+    raise NotImplementedError(
+        "'QV4.ExecutionEngine.stackTrace' has no cute function yet. Qt's "
+        "'StackTrace QV4::ExecutionEngine::stackTrace(int frameLimit) "
+        "const': gives a list of 'QV4::StackFrame', whose class has no "
+        "rituals of that list, so its cute class makes no kind of list of "
+        "it.")
+
+  @staticmethod
   def typeLoader(*__, **_) -> Never:
     """
     Qt's 'QV4::ExecutionEngine::typeLoader': a template: a pattern and no
@@ -7320,14 +7685,3 @@ class ExecutionEngine(QV4.EngineBase):
         "'QV4.ExecutionEngine.typeLoader' has no cute function yet. Qt's "
         "'QV4::ExecutionEngine::typeLoader': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def xmlHttpRequestData(*__, **_) -> Never:
-    """
-    Qt's 'void *QV4::ExecutionEngine::xmlHttpRequestData() const': gives
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.xmlHttpRequestData' has no cute function yet. "
-        "Qt's 'void *QV4::ExecutionEngine::xmlHttpRequestData() const': "
-        "gives 'void', which has no cute class yet.")

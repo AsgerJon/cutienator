@@ -44,9 +44,9 @@ class QEventTransition(QAbstractTransition):
   -----------
 
   Every function of Qt's QEventTransition that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'eventSource',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'eventSource',
   'setEventSource', 'eventType', 'setEventType', 'eventTest', 'onTransition',
-  'event'. It can be made from Python, in 2 ways; see '__init__'.
+  'event', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,19 +58,22 @@ class QEventTransition(QAbstractTransition):
   - Qt's 'QEventTransition::~QEventTransition()': the destructor: Python
     never removes a C++ QEventTransition.
   - Qt's 'QBindable<QObject *> QEventTransition::bindableEventSource()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QObject *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QEvent::Type> QEventTransition::bindableEventType()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QEvent::Type>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QEventTransition::QEventTransition(QEventTransitionPrivate &dd,
     QState *parent)': names 'QEventTransitionPrivate', which has no cute
     class yet.
   - Qt's 'QEventTransition::QEventTransition(QEventTransitionPrivate &dd,
     QObject *object, QEvent::Type type, QState *parent)': names
     'QEventTransitionPrivate', which has no cute class yet.
-  - Qt's 'QEventTransitionPrivate *QEventTransition::d_func()': gives
-    'QEventTransitionPrivate', which has no cute class yet.
   - Qt's 'const QEventTransitionPrivate *QEventTransition::d_func() const':
-    gives 'QEventTransitionPrivate', which has no cute class yet.
+    takes in Python what 'QEventTransitionPrivate
+    *QEventTransition::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -438,26 +441,48 @@ class QEventTransition(QAbstractTransition):
       ritual = 'ritual_own_ZN16QEventTransition5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QEventTransitionPrivate *QEventTransition::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeventtransition.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QEventTransitionPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QEventTransitionPrivate *QEventTransition::d_func()
+    return self.uglySide.call('ritual_ZN16QEventTransition6d_funcEv')
+
   @staticmethod
   def bindableEventSource(*__, **_) -> Never:
     """
     Qt's 'QBindable<QObject *> QEventTransition::bindableEventSource()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QObject *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QEventTransition.bindableEventSource' has no cute function yet. "
         "Qt's 'QBindable<QObject *> "
-        "QEventTransition::bindableEventSource()': gives a type Python has "
-        "no way to take yet.")
+        "QEventTransition::bindableEventSource()': gives a binding of Qt's "
+        "properties, 'QBindable<QObject *>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableEventType(*__, **_) -> Never:
     """
     Qt's 'QBindable<QEvent::Type> QEventTransition::bindableEventType()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QEvent::Type>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QEventTransition.bindableEventType' has no cute function yet. "
         "Qt's 'QBindable<QEvent::Type> "
-        "QEventTransition::bindableEventType()': gives a type Python has no "
-        "way to take yet.")
+        "QEventTransition::bindableEventType()': gives a binding of Qt's "
+        "properties, 'QBindable<QEvent::Type>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")

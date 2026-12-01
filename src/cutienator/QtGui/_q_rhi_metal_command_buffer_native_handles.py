@@ -12,9 +12,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from . import QRhiNativeHandles
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
@@ -35,7 +39,9 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
   -----------
 
   No function of Qt's QRhiMetalCommandBufferNativeHandles yet. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRhiMetalCommandBufferNativeHandles that Python can read are attributes, 2
+  in all: 'commandBuffer', 'encoder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,12 +50,12 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
     ~QRhiMetalCommandBufferNativeHandles()': the destructor: Python removes
     its C++ QRhiMetalCommandBufferNativeHandles by it, and has no other use
     for it.
-  - Qt's 'reads the data member MTLCommandBuffer *
-    QRhiMetalCommandBufferNativeHandles::commandBuffer': gives
-    'MTLCommandBuffer', which has no cute class yet.
-  - Qt's 'reads the data member MTLRenderCommandEncoder *
-    QRhiMetalCommandBufferNativeHandles::encoder': gives
-    'MTLRenderCommandEncoder', which has no cute class yet.
+  - Qt's 'writes the data member MTLCommandBuffer *
+    QRhiMetalCommandBufferNativeHandles::commandBuffer': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member MTLRenderCommandEncoder *
+    QRhiMetalCommandBufferNativeHandles::encoder': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -88,12 +94,43 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiMetalCommandBufferNativeHandles, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  commandBuffer = Field()
+  encoder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commandBuffer.GET
+  def _getCommandBuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'MTLCommandBuffer *
+    QRhiMetalCommandBufferNativeHandles::commandBuffer'.
+    """
+    #  reads the data member MTLCommandBuffer *
+    #      QRhiMetalCommandBufferNativeHandles::commandBuffer
+    return self.uglySide.call(
+        'ritual_get_35QRhiMetalCommandBufferNativeHandles13commandBuffer',
+    )
+
+  @encoder.GET
+  def _getEncoder(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'MTLRenderCommandEncoder *
+    QRhiMetalCommandBufferNativeHandles::encoder'.
+    """
+    #  reads the data member MTLRenderCommandEncoder *
+    #      QRhiMetalCommandBufferNativeHandles::encoder
+    return self.uglySide.call(
+        'ritual_get_35QRhiMetalCommandBufferNativeHandles7encoder',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -134,6 +134,11 @@ class QQuick3DBakedLightmap(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DBakedLightmap'
+  #  The signals Qt declares in QQuick3DBakedLightmap, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'changed', 'enabledChanged', 'keyChanged', 'loadPrefixChanged',
+  )
 
   #  Fallback Variables
 

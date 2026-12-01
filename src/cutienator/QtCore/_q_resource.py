@@ -18,7 +18,7 @@ from ..occult import Rituals
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QDateTime, QLocale
 else:
@@ -37,23 +37,19 @@ class QResource(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QResource that has a ritual and that Python can call
-  so far, 16 names in all: 'setFileName', 'fileName', 'absoluteFilePath',
-  'setLocale', 'locale', 'isValid', 'compressionAlgorithm', 'size',
+  so far, 18 names in all: 'setFileName', 'fileName', 'absoluteFilePath',
+  'setLocale', 'locale', 'isValid', 'compressionAlgorithm', 'size', 'data',
   'uncompressedSize', 'uncompressedData', 'lastModified', 'registerResource',
-  'unregisterResource', 'isDir', 'isFile', 'children'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'unregisterResource', 'isDir', 'isFile', 'children', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QResource::~QResource()': the destructor: Python never removes a
     C++ QResource.
-  - Qt's 'const uchar *QResource::data() const': gives 'unsigned char', which
-    has no cute class yet.
-  - Qt's 'QResourcePrivate *QResource::d_func()': gives 'QResourcePrivate',
-    which has no cute class yet.
-  - Qt's 'const QResourcePrivate *QResource::d_func() const': gives
-    'QResourcePrivate', which has no cute class yet.
+  - Qt's 'const QResourcePrivate *QResource::d_func() const': takes in Python
+    what 'QResourcePrivate *QResource::d_func()' takes.
 
   What to expect
   --------------
@@ -65,9 +61,6 @@ class QResource(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QResource.
-  - Each name of Qt's QResource that has no cute function yet, 'd_func',
-    'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QResource, each a class in here as in C++,
@@ -114,9 +107,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list)
-  @overload(list, str)
-  def registerResource(rccData: list, resourceRoot: str = '') -> bool:
+  @overload(object)
+  @overload(object, str)
+  def registerResource(rccData: object, resourceRoot: str = '') -> bool:
     """
     Calls Qt's 'bool QResource::registerResource(const uchar *rccData, const
     QString &resourceRoot)'.
@@ -126,9 +119,12 @@ class QResource(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    rccData : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    rccData : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     resourceRoot : str
       Passed on as it is: a QString is made of it for the call. May be left
@@ -136,10 +132,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
     """
     #  bool QResource::registerResource(const uchar *rccData, const QString
     #      &resourceRoot)
-    rccData = (ctypes.c_ubyte * len(rccData))(*rccData)
+    rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
     return Rituals.call(
         'ritual_ZN9QResource16registerResourceEPKhRK7QString',
-        ctypes.addressof(rccData), resourceRoot,
+        rccData[0], resourceRoot,
     )
 
   @staticmethod
@@ -170,9 +166,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(list)
-  @overload(list, str)
-  def unregisterResource(rccData: list, resourceRoot: str = '') -> bool:
+  @overload(object)
+  @overload(object, str)
+  def unregisterResource(rccData: object, resourceRoot: str = '') -> bool:
     """
     Calls Qt's 'bool QResource::unregisterResource(const uchar *rccData,
     const QString &resourceRoot)'.
@@ -182,9 +178,12 @@ class QResource(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    rccData : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    rccData : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     resourceRoot : str
       Passed on as it is: a QString is made of it for the call. May be left
@@ -192,10 +191,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
     """
     #  bool QResource::unregisterResource(const uchar *rccData, const QString
     #      &resourceRoot)
-    rccData = (ctypes.c_ubyte * len(rccData))(*rccData)
+    rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
     return Rituals.call(
         'ritual_ZN9QResource18unregisterResourceEPKhRK7QString',
-        ctypes.addressof(rccData), resourceRoot,
+        rccData[0], resourceRoot,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +307,22 @@ class QResource(CuteMixin, metaclass=MetaCute):
     """
     #  qint64 QResource::size() const
     return self.uglySide.call('ritual_ZNK9QResource4sizeEv')
+
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QResource::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresource.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QResource::data() const
+    return self.uglySide.call('ritual_ZNK9QResource4dataEv')
 
   def uncompressedSize(self) -> int:
     """
@@ -491,28 +506,18 @@ class QResource(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QResourcePrivate *QResource::d_func()': gives 'QResourcePrivate',
-      which has no cute class yet.
-    - Qt's 'const QResourcePrivate *QResource::d_func() const': gives
-      'QResourcePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QResource.d_func' has no cute function yet. Qt's "
-        "'QResourcePrivate *QResource::d_func()': gives 'QResourcePrivate', "
-        "which has no cute class yet. Qt's 'const QResourcePrivate "
-        "*QResource::d_func() const': gives 'QResourcePrivate', which has "
-        "no cute class yet.")
+    Calls Qt's 'QResourcePrivate *QResource::d_func()'.
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qresource.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QResourcePrivate *', as a number; None
+      when Qt gave back no address.
     """
-    Qt's 'const uchar *QResource::data() const': gives 'unsigned char', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QResource.data' has no cute function yet. Qt's 'const uchar "
-        "*QResource::data() const': gives 'unsigned char', which has no "
-        "cute class yet.")
+    #  QResourcePrivate *QResource::d_func()
+    return self.uglySide.call('ritual_ZN9QResource6d_funcEv')

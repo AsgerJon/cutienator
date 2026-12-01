@@ -1,0 +1,46 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgrhivisualizer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVis16releaseResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVis6renderEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVisC1Ev": ["address"],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer8BatchVis10visualizer": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer8BatchVis10visualizer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer8BatchVis14forceUintIndex": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer8BatchVis14forceUintIndex": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer8BatchVis9drawCalls": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer8BatchVis9drawCalls": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer8BatchVis4ubuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer8BatchVis4ubuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer8BatchVis3srb": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer8BatchVis3srb": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -118,6 +118,18 @@ class AxisGrid(QQuickShaderEffect):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'AxisGrid'
+  #  The signals Qt declares in AxisGrid, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'iResolutionChanged', 'smoothingChanged', 'origoChanged',
+      'gridVisibilityChanged', 'gridWidthChanged', 'gridHeightChanged',
+      'gridMovementChanged', 'subGridColorChanged', 'gridColorChanged',
+      'plotAreaBackgroundColorChanged', 'subGridLineWidthChanged',
+      'gridLineWidthChanged', 'verticalSubGridScaleChanged',
+      'horizontalSubGridScaleChanged', 'verticalLogarithmicChanged',
+      'horizontalLogarithmicChanged', 'verticalBaseChanged',
+      'horizontalBaseChanged',
+  )
 
   #  A C++ AxisGrid Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

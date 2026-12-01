@@ -47,8 +47,8 @@ class UrlPrototype(QV4.Object):
   ------------------
 
   24 of the 25 functions Qt declares: 22 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 the
-  compiler refuses its ritual as it would be written here; 1 leans on 'QV4.
+  its code in Qt's source does not compile apart from its file; 1 forbidden;
+  1 leans on 'QV4.
 
   What to expect
   --------------
@@ -62,15 +62,15 @@ class UrlPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::UrlPrototype.
   - Each name of Qt's QV4::UrlPrototype that has no cute function yet,
-    '__init__', 'init', 'method_getHash', 'method_getHost',
-    'method_getHostname', 'method_getHref', 'method_getOrigin',
-    'method_getPassword', 'method_getPathname', 'method_getPort',
-    'method_getProtocol', 'method_getSearch', 'method_getSearchParams',
-    'method_getUsername', 'method_setHash', 'method_setHost',
-    'method_setHostname', 'method_setHref', 'method_setPassword',
-    'method_setPathname', 'method_setPort', 'method_setProtocol',
-    'method_setSearch', 'method_setUsername', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'init', 'method_getHash', 'method_getHost', 'method_getHostname',
+    'method_getHref', 'method_getOrigin', 'method_getPassword',
+    'method_getPathname', 'method_getPort', 'method_getProtocol',
+    'method_getSearch', 'method_getSearchParams', 'method_getUsername',
+    'method_setHash', 'method_setHost', 'method_setHostname',
+    'method_setHref', 'method_setPassword', 'method_setPathname',
+    'method_setPort', 'method_setProtocol', 'method_setSearch',
+    'method_setUsername', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,19 +148,6 @@ class UrlPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::UrlPrototype::UrlPrototype()': the compiler refuses its ritual
-    as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::UrlPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.UrlPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::UrlPrototype::UrlPrototype()': the compiler refuses its "
-        "ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::UrlPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

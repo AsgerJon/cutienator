@@ -345,14 +345,14 @@ extern "C" Q_DECL_EXPORT
 QtMultimediaPrivate::QPlatformAudioSourceStream *ritual_ZN19QtMultimediaPrivate26QPlatformAudioSourceStreamC1E12QAudioDeviceRK12QAudioFormatSt8optionalIiES5_INS_18NativePeriodFramesEEf(
     const QAudioDevice *a0,
     const QAudioFormat *a1,
-    const std::optional<int> *ringbufferSize,
-    const std::optional<QtMultimediaPrivate::NativePeriodFrames> *nativePeriodFrames,
+    const long long *ringbufferSize,
+    const long long *nativePeriodFrames,
     float volume) {
   return new CuteQtMultimediaPrivate_QPlatformAudioSourceStream(
       *a0,
       *a1,
-      *ringbufferSize,
-      *nativePeriodFrames,
+      ringbufferSize ? std::optional<int>(static_cast<int>(*ringbufferSize)) : std::optional<int>(),
+      nativePeriodFrames ? std::optional<QtMultimediaPrivate::NativePeriodFrames>(static_cast<QtMultimediaPrivate::NativePeriodFrames>(*nativePeriodFrames)) : std::optional<QtMultimediaPrivate::NativePeriodFrames>(),
       volume);
 }
 

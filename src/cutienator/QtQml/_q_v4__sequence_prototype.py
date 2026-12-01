@@ -22,13 +22,14 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaType, QVariant
+  from ..QtCore import QMetaSequence, QMetaType, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMetaSequence = WAIT['QMetaSequence']
   QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
 
@@ -49,38 +50,18 @@ class SequencePrototype(QV4.Object):
   -----------
 
   Every function of Qt's QV4::SequencePrototype that has a ritual and that
-  Python can call so far, 12 names in all: 'defaultPrototype', 'init',
+  Python can call so far, 17 names in all: 'defaultPrototype', 'init',
   'method_valueOf', 'method_shift', 'method_unshift', 'method_push',
-  'method_pop', 'method_getLength', 'method_setLength', 'fromVariant',
-  'metaTypeForSequence', 'toVariant'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'ReturnedValue
-    QV4::SequencePrototype::newSequence(QV4::ExecutionEngine *engine,
-    QMetaType type, QMetaSequence metaSequence, const void *data,
-    Heap::Object *object, int propertyIndex, Heap::ReferenceObject::Flags
-    flags)': names 'void', which has no cute class yet.
-  - Qt's 'ReturnedValue QV4::SequencePrototype::fromData(QV4::ExecutionEngine
-    *engine, QMetaType type, QMetaSequence metaSequence, const void *data)':
-    names 'void', which has no cute class yet.
-  - Qt's 'void *QV4::SequencePrototype::rawContainerPtr(const Sequence
-    *sequence, QMetaType typeHint)': gives 'void', which has no cute class
-    yet.
-  - Qt's 'RawCopyResult QV4::SequencePrototype::setRawContainer(Sequence
-    *sequence, const void *container, QMetaType typeHint)': names 'void',
-    which has no cute class yet.
-  - Qt's 'RawCopyResult QV4::SequencePrototype::getRawContainer(const
-    Sequence *sequence, void *container, QMetaType typeHint)': names 'void',
-    which has no cute class yet.
+  'method_pop', 'method_getLength', 'method_setLength', 'newSequence',
+  'fromVariant', 'fromData', 'metaTypeForSequence', 'toVariant',
+  'rawContainerPtr', 'setRawContainer', 'getRawContainer'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has no ritual
   ------------------
 
-  1 of the 19 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 19 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -93,10 +74,6 @@ class SequencePrototype(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::SequencePrototype.
-  - Each name of Qt's QV4::SequencePrototype that has no cute function yet,
-    '__init__', 'fromData', 'getRawContainer', 'newSequence',
-    'rawContainerPtr', 'setRawContainer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::SequencePrototype, each a class in here
@@ -506,6 +483,87 @@ class SequencePrototype(QV4.Object):
     )
 
   @staticmethod
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QMetaType, QMetaSequence, object,
+      WAIT['QV4.Heap.Object'], int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QMetaType, QMetaSequence, object,
+      NoneType, int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      NoneType, QMetaType, QMetaSequence, object, WAIT['QV4.Heap.Object'],
+      int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      NoneType, QMetaType, QMetaSequence, object, NoneType, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  def newSequence(
+      engine: Optional[QV4.ExecutionEngine],
+      type: QMetaType,
+      metaSequence: QMetaSequence,
+      data: object,
+      object: Optional[QV4.Heap.Object],
+      propertyIndex: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::SequencePrototype::newSequence(QV4::ExecutionEngine *engine,
+    QMetaType type, QMetaSequence metaSequence, const void *data,
+    Heap::Object *object, int propertyIndex, Heap::ReferenceObject::Flags
+    flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sequenceprototype.html#newSequence
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaSequence : QMetaSequence
+      Passed on as a value: Qt reads the C++ QMetaSequence, which stays
+      Python's own.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    object : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    propertyIndex : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  ReturnedValue QV4::SequencePrototype::newSequence(QV4::ExecutionEngine
+    #      *engine, QMetaType type, QMetaSequence metaSequence, const void
+    #      *data, Heap::Object *object, int propertyIndex,
+    #      Heap::ReferenceObject::Flags flags)
+    data = CuteMixin._memoryOf(data, None, False)
+    return Rituals.call(
+        'ritual_ZN3QV417SequencePrototype11newSequenceEPNS_15ExecutionEngin'
+        'eE9QMetaType13QMetaSequencePKvPNS_4Heap6ObjectEi6QFlagsINS7_15Refe'
+        'renceObject4FlagEE',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(type),
+        CuteMixin._valueOf(metaSequence), data[0],
+        CuteMixin._addressOf(object), propertyIndex, flags.value,
+    )
+
+  @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QVariant)
   @overload(NoneType, QVariant)
   def fromVariant(
@@ -537,6 +595,55 @@ class SequencePrototype(QV4.Object):
         'ritual_ZN3QV417SequencePrototype11fromVariantEPNS_15ExecutionEngin'
         'eERK8QVariant',
         CuteMixin._addressOf(engine), CuteMixin._valueOf(vd),
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.ExecutionEngine'], QMetaType, QMetaSequence, object)
+  @overload(NoneType, QMetaType, QMetaSequence, object)
+  def fromData(
+      engine: Optional[QV4.ExecutionEngine],
+      type: QMetaType,
+      metaSequence: QMetaSequence,
+      data: object,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::SequencePrototype::fromData(QV4::ExecutionEngine *engine, QMetaType
+    type, QMetaSequence metaSequence, const void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sequenceprototype.html#fromData
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaSequence : QMetaSequence
+      Passed on as a value: Qt reads the C++ QMetaSequence, which stays
+      Python's own.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  ReturnedValue QV4::SequencePrototype::fromData(QV4::ExecutionEngine
+    #      *engine, QMetaType type, QMetaSequence metaSequence, const void
+    #      *data)
+    data = CuteMixin._memoryOf(data, None, False)
+    return Rituals.call(
+        'ritual_ZN3QV417SequencePrototype8fromDataEPNS_15ExecutionEngineE9Q'
+        'MetaType13QMetaSequencePKv',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(type),
+        CuteMixin._valueOf(metaSequence), data[0],
     )
 
   @staticmethod
@@ -641,6 +748,148 @@ class SequencePrototype(QV4.Object):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @staticmethod
+  @overload(WAIT['QV4.Sequence'], QMetaType)
+  @overload(NoneType, QMetaType)
+  def rawContainerPtr(
+      sequence: Optional[QV4.Sequence],
+      typeHint: QMetaType,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QV4::SequencePrototype::rawContainerPtr(const Sequence
+    *sequence, QMetaType typeHint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sequenceprototype.html#rawContainerPtr
+
+    Parameters
+    ----------
+
+    sequence : Optional[QV4.Sequence]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    typeHint : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QV4::SequencePrototype::rawContainerPtr(const Sequence
+    #      *sequence, QMetaType typeHint)
+    return Rituals.call(
+        'ritual_ZN3QV417SequencePrototype15rawContainerPtrEPKNS_8SequenceE9'
+        'QMetaType',
+        CuteMixin._addressOf(sequence), CuteMixin._valueOf(typeHint),
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.Sequence'], object, QMetaType)
+  @overload(NoneType, object, QMetaType)
+  def setRawContainer(
+      sequence: Optional[QV4.Sequence],
+      container: object,
+      typeHint: QMetaType,
+  ) -> RawCopyResult:
+    """
+    Calls Qt's 'RawCopyResult
+    QV4::SequencePrototype::setRawContainer(Sequence *sequence, const void
+    *container, QMetaType typeHint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sequenceprototype.html#setRawContainer
+
+    Parameters
+    ----------
+
+    sequence : Optional[QV4.Sequence]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    typeHint : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    RawCopyResult
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'RawCopyResult(number)'
+      gives.
+    """
+    #  RawCopyResult QV4::SequencePrototype::setRawContainer(Sequence
+    #      *sequence, const void *container, QMetaType typeHint)
+    container = CuteMixin._memoryOf(container, None, False)
+    return SequencePrototype.RawCopyResult(Rituals.call(
+        'ritual_ZN3QV417SequencePrototype15setRawContainerEPNS_8SequenceEPK'
+        'v9QMetaType',
+        CuteMixin._addressOf(sequence), container[0],
+        CuteMixin._valueOf(typeHint),
+    ))
+
+  @staticmethod
+  @overload(WAIT['QV4.Sequence'], object, QMetaType)
+  @overload(NoneType, object, QMetaType)
+  def getRawContainer(
+      sequence: Optional[QV4.Sequence],
+      container: object,
+      typeHint: QMetaType,
+  ) -> RawCopyResult:
+    """
+    Calls Qt's 'RawCopyResult QV4::SequencePrototype::getRawContainer(const
+    Sequence *sequence, void *container, QMetaType typeHint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sequenceprototype.html#getRawContainer
+
+    Parameters
+    ----------
+
+    sequence : Optional[QV4.Sequence]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    typeHint : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    RawCopyResult
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'RawCopyResult(number)'
+      gives.
+    """
+    #  RawCopyResult QV4::SequencePrototype::getRawContainer(const Sequence
+    #      *sequence, void *container, QMetaType typeHint)
+    container = CuteMixin._memoryOf(container, None, True)
+    return SequencePrototype.RawCopyResult(Rituals.call(
+        'ritual_ZN3QV417SequencePrototype15getRawContainerEPKNS_8SequenceEP'
+        'v9QMetaType',
+        CuteMixin._addressOf(sequence), container[0],
+        CuteMixin._valueOf(typeHint),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,20 +926,6 @@ class SequencePrototype(QV4.Object):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::SequencePrototype::SequencePrototype()': the compiler refuses
-    its ritual as it would be written here: call to implicitly-deleted
-    default constructor of 'QV4::SequencePrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.SequencePrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::SequencePrototype::SequencePrototype()': the compiler "
-        "refuses its ritual as it would be written here: call to "
-        "implicitly-deleted default constructor of 'QV4::SequencePrototype'."
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -719,75 +954,3 @@ class SequencePrototype(QV4.Object):
     """
     #  void QV4::SequencePrototype::init()
     self.uglySide.call('ritual_ZN3QV417SequencePrototype4initEv')
-
-  @staticmethod
-  def fromData(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::SequencePrototype::fromData(QV4::ExecutionEngine
-    *engine, QMetaType type, QMetaSequence metaSequence, const void *data)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.SequencePrototype.fromData' has no cute function yet. Qt's "
-        "'ReturnedValue "
-        "QV4::SequencePrototype::fromData(QV4::ExecutionEngine *engine, "
-        "QMetaType type, QMetaSequence metaSequence, const void *data)': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def getRawContainer(*__, **_) -> Never:
-    """
-    Qt's 'RawCopyResult QV4::SequencePrototype::getRawContainer(const
-    Sequence *sequence, void *container, QMetaType typeHint)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.SequencePrototype.getRawContainer' has no cute function yet. "
-        "Qt's 'RawCopyResult QV4::SequencePrototype::getRawContainer(const "
-        "Sequence *sequence, void *container, QMetaType typeHint)': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def newSequence(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue
-    QV4::SequencePrototype::newSequence(QV4::ExecutionEngine *engine,
-    QMetaType type, QMetaSequence metaSequence, const void *data,
-    Heap::Object *object, int propertyIndex, Heap::ReferenceObject::Flags
-    flags)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.SequencePrototype.newSequence' has no cute function yet. Qt's "
-        "'ReturnedValue "
-        "QV4::SequencePrototype::newSequence(QV4::ExecutionEngine *engine, "
-        "QMetaType type, QMetaSequence metaSequence, const void *data, "
-        "Heap::Object *object, int propertyIndex, "
-        "Heap::ReferenceObject::Flags flags)': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def rawContainerPtr(*__, **_) -> Never:
-    """
-    Qt's 'void *QV4::SequencePrototype::rawContainerPtr(const Sequence
-    *sequence, QMetaType typeHint)': gives 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QV4.SequencePrototype.rawContainerPtr' has no cute function yet. "
-        "Qt's 'void *QV4::SequencePrototype::rawContainerPtr(const Sequence "
-        "*sequence, QMetaType typeHint)': gives 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setRawContainer(*__, **_) -> Never:
-    """
-    Qt's 'RawCopyResult QV4::SequencePrototype::setRawContainer(Sequence
-    *sequence, const void *container, QMetaType typeHint)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.SequencePrototype.setRawContainer' has no cute function yet. "
-        "Qt's 'RawCopyResult "
-        "QV4::SequencePrototype::setRawContainer(Sequence *sequence, const "
-        "void *container, QMetaType typeHint)': names 'void', which has no "
-        "cute class yet.")

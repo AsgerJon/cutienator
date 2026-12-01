@@ -258,10 +258,12 @@ bool ritual_ZN26QOpcUaGenericStructHandler10initializeEv(
 //      QOpcUaGenericStructHandler::decode(const QOpcUaExtensionObject
 //      &extensionObject) const
 extern "C" Q_DECL_EXPORT
-std::optional<QOpcUaGenericStructValue> *ritual_ZNK26QOpcUaGenericStructHandler6decodeERK21QOpcUaExtensionObject(
+QOpcUaGenericStructValue *ritual_ZNK26QOpcUaGenericStructHandler6decodeERK21QOpcUaExtensionObject(
     const QOpcUaGenericStructHandler *self,
     const QOpcUaExtensionObject *extensionObject) {
-  return new std::optional<QOpcUaGenericStructValue>(
+  return [](std::optional<QOpcUaGenericStructValue> given) -> QOpcUaGenericStructValue * {
+    return given ? new QOpcUaGenericStructValue(std::move(*given)) : nullptr;
+  }(
       self->decode(
           *extensionObject));
 }
@@ -270,10 +272,14 @@ std::optional<QOpcUaGenericStructValue> *ritual_ZNK26QOpcUaGenericStructHandler6
 //      QOpcUaGenericStructHandler::encode(const QOpcUaGenericStructValue
 //      &value)
 extern "C" Q_DECL_EXPORT
-std::optional<QOpcUaExtensionObject> *ritual_ZN26QOpcUaGenericStructHandler6encodeERK24QOpcUaGenericStructValue(
+QOpcUaExtensionObject *ritual_ZN26QOpcUaGenericStructHandler6encodeERK24QOpcUaGenericStructValue(
     QOpcUaGenericStructHandler *self,
     const QOpcUaGenericStructValue *value) {
-  return new std::optional<QOpcUaExtensionObject>(self->encode(*value));
+  return [](std::optional<QOpcUaExtensionObject> given) -> QOpcUaExtensionObject * {
+    return given ? new QOpcUaExtensionObject(std::move(*given)) : nullptr;
+  }(
+      self->encode(
+          *value));
 }
 
 //  QOpcUaGenericStructValue

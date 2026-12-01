@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QMicrophonePermission1UC1Ev": ["address"],
+    "ritual_ZN21QMicrophonePermission1UC1ENS_9ShortDataE": [
+      "address", "address"
+    ],
+    "ritual_ZN21QMicrophonePermission1UC1EP28QMicrophonePermissionPrivate": [
+      "address", "address"
+    ],
+    "ritual_get_21QMicrophonePermission1U1d": ["address", "address"],
+    "ritual_set_21QMicrophonePermission1U1d": [
+      "nothing", "address", "address"
+    ]
+  }
+}

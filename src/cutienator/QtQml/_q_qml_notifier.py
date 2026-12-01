@@ -12,6 +12,7 @@ QQmlNotifier binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlData, QQmlNotifierEndpoint
 else:
@@ -51,18 +52,16 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlNotifier that has a ritual and that Python can
-  call so far, 2 names in all: 'notify', 'connect'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QQmlNotifier
-  that Python can read are attributes, 1 in all: 'endpoints'; see the section
-  'NAMESPACE'.
+  call so far, 3 names in all: 'notify', 'connect', 'emitNotify'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlNotifier that Python can read are attributes, 1 in all: 'endpoints';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlNotifier::~QQmlNotifier()': the destructor: Python removes its
     C++ QQmlNotifier by it, and has no other use for it.
-  - Qt's 'void QQmlNotifier::emitNotify(QQmlNotifierEndpoint *a0, void **a)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -76,14 +75,45 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlNotifier back gives a copy the ritual made for
     Python, in a new cute QQmlNotifier.
-  - Each name of Qt's QQmlNotifier that has no cute function yet,
-    'emitNotify', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QQmlNotifierEndpoint, object)
+  @overload(NoneType, object)
+  def emitNotify(
+      endpoint: Optional[QQmlNotifierEndpoint],
+      a: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlNotifier::emitNotify(QQmlNotifierEndpoint *a0, void
+    **a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlnotifier.html#emitNotify
+
+    Parameters
+    ----------
+
+    endpoint : Optional[QQmlNotifierEndpoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlNotifier::emitNotify(QQmlNotifierEndpoint *a0, void **a)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN12QQmlNotifier10emitNotifyEP20QQmlNotifierEndpointPPv',
+        CuteMixin._addressOf(endpoint, 'QQmlNotifierEndpoint'), a[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,14 +306,3 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlNotifier7connectEP20QQmlNotifierEndpoint',
         self._addressOf(endpoint, 'QQmlNotifierEndpoint'),
     )
-
-  @staticmethod
-  def emitNotify(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlNotifier::emitNotify(QQmlNotifierEndpoint *a0, void **a)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlNotifier.emitNotify' has no cute function yet. Qt's 'void "
-        "QQmlNotifier::emitNotify(QQmlNotifierEndpoint *a0, void **a)': "
-        "takes a type Python has no way to hand over yet.")

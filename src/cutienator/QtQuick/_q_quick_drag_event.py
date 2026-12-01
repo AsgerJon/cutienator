@@ -16,16 +16,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
+  from ..QtGui import QDropEvent
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDropEvent = WAIT['QDropEvent']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,10 +56,9 @@ class QQuickDragEvent(QObject):
   'keys', 'accepted', 'setAccepted', 'hasColor', 'hasHtml', 'hasText',
   'hasUrls', 'colorData', 'html', 'text', 'urls', 'formats',
   'getDataAsString', 'getDataAsArrayBuffer', 'acceptProposedAction',
-  'accept'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's QQuickDragEvent
-  that Python can read are attributes, 1 in all: 'event'; see the section
-  'NAMESPACE'.
+  'accept'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickDragEvent that Python can read are attributes, 2 in
+  all: 'd', 'event'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,11 +69,8 @@ class QQuickDragEvent(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickDragEvent::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
-  - Qt's 'QQuickDragEvent::QQuickDragEvent(QQuickDropAreaPrivate *d,
-    QDropEvent *event)': names 'QQuickDropAreaPrivate', which has no cute
-    class yet.
-  - Qt's 'reads the data member QQuickDropAreaPrivate * QQuickDragEvent::d':
-    gives 'QQuickDropAreaPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QQuickDropAreaPrivate * QQuickDragEvent::d':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -88,10 +91,19 @@ class QQuickDragEvent(QObject):
   - Qt tells when it has removed the C++ QQuickDragEvent. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickDragEvent that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickDragEvent, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickDragEvent::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +170,7 @@ class QQuickDragEvent(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d = Field()
   event = Field()
 
   #  Virtual Variables
@@ -165,6 +178,14 @@ class QQuickDragEvent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickDropAreaPrivate * QQuickDragEvent::d'.
+    """
+    #  reads the data member QQuickDropAreaPrivate * QQuickDragEvent::d
+    return self.uglySide.call('ritual_get_15QQuickDragEvent1d')
 
   @event.GET
   def _getEvent(self) -> Optional[QDropEvent]:
@@ -546,18 +567,37 @@ class QQuickDragEvent(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int, QDropEvent)
+  @overload(int, NoneType)
+  @overload(NoneType, QDropEvent)
+  @overload(NoneType, NoneType)
+  def __init__(self, d: Optional[int], event: Optional[QDropEvent]) -> None:
     """
-    Qt's 'QQuickDragEvent::QQuickDragEvent(QQuickDropAreaPrivate *d,
-    QDropEvent *event)': names 'QQuickDropAreaPrivate', which has no cute
-    class yet.
+    Notes what was given, for Qt's
+    'QQuickDragEvent::QQuickDragEvent(QQuickDropAreaPrivate *d, QDropEvent
+    *event)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdragevent.html#QQuickDragEvent
+
+    Parameters
+    ----------
+
+    d : Optional[int]
+      The address of a 'QQuickDropAreaPrivate', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    event : Optional[QDropEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickDragEvent.__init__' has no cute function yet. Qt's "
-        "'QQuickDragEvent::QQuickDragEvent(QQuickDropAreaPrivate *d, "
-        "QDropEvent *event)': names 'QQuickDropAreaPrivate', which has no "
-        "cute class yet.")
+    #  QQuickDragEvent::QQuickDragEvent(QQuickDropAreaPrivate *d, QDropEvent
+    #      *event)
+    self._noteCreation(QQuickDragEvent, lambda: Rituals.call(
+        'ritual_ZN15QQuickDragEventC1EP21QQuickDropAreaPrivateP10QDropEvent',
+        d, self._addressOf(event),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

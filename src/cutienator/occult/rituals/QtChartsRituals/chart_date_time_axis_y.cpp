@@ -179,12 +179,18 @@ typedef const QVariant * (*CuteChartDateTimeAxisYCall56)(const void *, int, int 
 typedef const QVariant * (*CuteChartDateTimeAxisYCall57)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteChartDateTimeAxisYCall58)(const void *, const QVariant *, int *);
+typedef bool (*CuteChartDateTimeAxisYCall58)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteChartDateTimeAxisYCall59)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteChartDateTimeAxisYCall60)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteChartDateTimeAxisY : public ChartDateTimeAxisY {
 public:
   using ChartDateTimeAxisY::ChartDateTimeAxisY;
-  void *taken[59] = {};
+  void *taken[61] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -508,8 +514,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[58] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[59] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -1270,11 +1288,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[58]) {
       int handled = 0;
       CuteChartDateTimeAxisYCall58 call = reinterpret_cast<CuteChartDateTimeAxisYCall58>(taken[58]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[59]) {
+      int handled = 0;
+      CuteChartDateTimeAxisYCall59 call = reinterpret_cast<CuteChartDateTimeAxisYCall59>(taken[59]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[60]) {
+      int handled = 0;
+      CuteChartDateTimeAxisYCall60 call = reinterpret_cast<CuteChartDateTimeAxisYCall60>(taken[60]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

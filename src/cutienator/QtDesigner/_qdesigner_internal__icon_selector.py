@@ -307,6 +307,9 @@ class IconSelector(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::IconSelector'
+  #  The signals Qt declares in qdesigner_internal::IconSelector, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('iconChanged',)
 
   #  What C++ makes a qdesigner_internal::IconSelector of, unasked, where a
   #  qdesigner_internal::IconSelector is taken: the one argument of each

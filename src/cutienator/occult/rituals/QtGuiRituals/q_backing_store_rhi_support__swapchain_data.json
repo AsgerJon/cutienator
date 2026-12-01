@@ -1,0 +1,31 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qbackingstorerhisupport_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN23QBackingStoreRhiSupport13SwapchainData5resetEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN23QBackingStoreRhiSupport13SwapchainDataC1Ev": ["address"],
+    "ritual_get_23QBackingStoreRhiSupport13SwapchainData9swapchain": [
+      "address", "address"
+    ],
+    "ritual_set_23QBackingStoreRhiSupport13SwapchainData9swapchain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBackingStoreRhiSupport13SwapchainData20renderPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_23QBackingStoreRhiSupport13SwapchainData20renderPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBackingStoreRhiSupport13SwapchainData13windowWatcher": [
+      "address", "address"
+    ],
+    "ritual_set_23QBackingStoreRhiSupport13SwapchainData13windowWatcher": [
+      "nothing", "address", "address"
+    ]
+  }
+}

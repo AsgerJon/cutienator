@@ -1,0 +1,41 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphsitem_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN16QQuickGraphsItem9MultiAxisC1Ev": ["address"],
+    "ritual_get_16QQuickGraphsItem9MultiAxis8repeater": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem9MultiAxis8repeater": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem9MultiAxis10titleLabel": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem9MultiAxis10titleLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem9MultiAxis13delegateModel": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem9MultiAxis13delegateModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem9MultiAxis4grid": ["address", "address"],
+    "ritual_set_16QQuickGraphsItem9MultiAxis4grid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem9MultiAxis11seriesIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem9MultiAxis11seriesIndex": [
+      "nothing", "address", "long long"
+    ]
+  }
+}

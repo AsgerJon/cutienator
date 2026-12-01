@@ -27,7 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtGui import QSurfaceFormat
-  from . import QQuickPaintedItem, QSGGlyphNode
+  from . import QQuickPaintedItem, QQuickWindow, QSGGlyphNode
   from . import QSGGuiThreadShaderEffectManager, QSGImageNode
   from . import QSGInternalImageNode, QSGInternalRectangleNode
   from . import QSGInternalTextNode, QSGLayer, QSGNinePatchNode
@@ -38,6 +38,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQuickPaintedItem = WAIT['QQuickPaintedItem']
+  QQuickWindow = WAIT['QQuickWindow']
   QSGRenderContext = WAIT['QSGRenderContext']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -59,7 +60,7 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   -----------
 
   Every function of Qt's QSGDefaultContext that has a ritual and that Python
-  can call so far, 24 names in all: 'renderContextInitialized',
+  can call so far, 25 names in all: 'renderContextInitialized',
   'renderContextInvalidated', 'createRenderContext',
   'createInternalRectangleNode', 'createInternalImageNode',
   'createPainterNode', 'createGlyphNode', 'createInternalTextNode',
@@ -68,9 +69,9 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   'createSpriteNode', 'createGuiThreadShaderEffectManager',
   'createShaderEffectNode', 'setDistanceFieldEnabled',
   'isDistanceFieldEnabled', 'processTextRenderType', 'graphicsApi',
-  'shaderType', 'shaderCompilationType', 'shaderSourceType'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSGDefaultContext that Python can read are attributes, 3 in all:
+  'getResource', 'shaderType', 'shaderCompilationType', 'shaderSourceType'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSGDefaultContext that Python can read are attributes, 3 in all:
   'm_antialiasingMethod', 'm_distanceFieldDisabled',
   'm_distanceFieldAntialiasingDecided'; see the section 'NAMESPACE'.
 
@@ -79,8 +80,6 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
 
   - Qt's 'QSGDefaultContext::~QSGDefaultContext()': the destructor: Python
     never removes a C++ QSGDefaultContext.
-  - Qt's 'void *QSGDefaultContext::getResource(QQuickWindow *window, Resource
-    resource) const': gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -237,6 +236,49 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QSGDefaultContext11graphicsApiEv'
     return QSGRendererInterface.GraphicsApi(self.uglySide.call(ritual))
+
+  @overload(QQuickWindow, QSGRendererInterface.Resource)
+  @overload(NoneType, QSGRendererInterface.Resource)
+  def getResource(
+      self,
+      window: Optional[QQuickWindow],
+      resource: QSGRendererInterface.Resource,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGDefaultContext::getResource(QQuickWindow *window,
+    Resource resource) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgdefaultcontext.html#getResource
+
+    Parameters
+    ----------
+
+    window : Optional[QQuickWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resource : QSGRendererInterface.Resource
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGDefaultContext::getResource(QQuickWindow *window, Resource
+    #      resource) const
+    ritual = (
+        'ritual_ZNK17QSGDefaultContext11getResourceEP12QQuickWindowN20QSGRe'
+        'ndererInterface8ResourceE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QSGDefaultContext11getResourceEP12QQuickWindowN2'
+          '0QSGRendererInterface8ResourceE')
+    return self.uglySide.call(
+        ritual, self._addressOf(window), resource.value,
+    )
 
   def shaderType(self) -> QSGRendererInterface.ShaderType:
     """

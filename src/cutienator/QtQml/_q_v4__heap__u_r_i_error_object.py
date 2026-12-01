@@ -19,9 +19,6 @@ from worktoy.dispatch import overload
 from ..cute import WAIT
 from . import QV4
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class URIErrorObject(QV4.Heap.ErrorObject):
   """
@@ -42,8 +39,7 @@ class URIErrorObject(QV4.Heap.ErrorObject):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 2 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -56,9 +52,6 @@ class URIErrorObject(QV4.Heap.ErrorObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::URIErrorObject.
-  - Each name of Qt's QV4::Heap::URIErrorObject that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,19 +93,6 @@ class URIErrorObject(QV4.Heap.ErrorObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::URIErrorObject::URIErrorObject()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.URIErrorObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::URIErrorObject::URIErrorObject()': the compiler "
-        "refuses its ritual as it would be written here: call to deleted "
-        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

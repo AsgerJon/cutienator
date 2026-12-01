@@ -53,26 +53,24 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QScxmlEventBuilder that has a ritual and that Python
   can call so far, 2 names in all: 'init', 'submitError'. It can be made from
   Python, in 4 ways; see '__init__'. The data members of Qt's
-  QScxmlEventBuilder that Python can read are attributes, 13 in all:
+  QScxmlEventBuilder that Python can read are attributes, 15 in all:
   'stateMachine', 'instructionLocation', 'event', 'eventexpr', 'contents',
-  'contentExpr', 'eventType', 'id', 'idLocation', 'target', 'targetexpr',
-  'type', 'typeexpr'; see the section 'NAMESPACE'.
+  'contentExpr', 'params', 'eventType', 'id', 'idLocation', 'target',
+  'targetexpr', 'type', 'typeexpr', 'namelist'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QScxmlEventBuilder::~QScxmlEventBuilder()': the destructor: Python
     removes its C++ QScxmlEventBuilder by it, and has no other use for it.
-  - Qt's 'reads the data member const
+  - Qt's 'writes the data member const
     QScxmlExecutableContent::Array<QScxmlExecutableContent::ParameterInfo> *
-    QScxmlEventBuilder::params': gives
-    'QScxmlExecutableContent::Array<QScxmlExecutableContent::ParameterInfo>',
-    which has no cute class yet.
-  - Qt's 'reads the data member const
+    QScxmlEventBuilder::params': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member const
     QScxmlExecutableContent::Array<QScxmlExecutableContent::StringId> *
-    QScxmlEventBuilder::namelist': gives
-    'QScxmlExecutableContent::Array<QScxmlExecutableContent::StringId>',
-    which has no cute class yet.
+    QScxmlEventBuilder::namelist': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -132,6 +130,7 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
   eventexpr = Field()
   contents = Field()
   contentExpr = Field()
+  params = Field()
   eventType = Field()
   id = Field()
   idLocation = Field()
@@ -139,6 +138,7 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
   targetexpr = Field()
   type = Field()
   typeexpr = Field()
+  namelist = Field()
 
   #  Virtual Variables
 
@@ -208,6 +208,18 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
     #      QScxmlEventBuilder::contentExpr
     return self.uglySide.call('ritual_get_18QScxmlEventBuilder11contentExpr')
 
+  @params.GET
+  def _getParams(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const
+    QScxmlExecutableContent::Array<QScxmlExecutableContent::ParameterInfo> *
+    QScxmlEventBuilder::params'.
+    """
+    #  reads the data member const
+    #      QScxmlExecutableContent::Array<QScxmlExecutableContent::
+    #      ParameterInfo> * QScxmlEventBuilder::params
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder6params')
+
   @eventType.GET
   def _getEventType(self) -> QScxmlEvent.EventType:
     """
@@ -271,6 +283,18 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
     #  reads the data member QScxmlExecutableContent::EvaluatorId
     #      QScxmlEventBuilder::typeexpr
     return self.uglySide.call('ritual_get_18QScxmlEventBuilder8typeexpr')
+
+  @namelist.GET
+  def _getNamelist(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const
+    QScxmlExecutableContent::Array<QScxmlExecutableContent::StringId> *
+    QScxmlEventBuilder::namelist'.
+    """
+    #  reads the data member const
+    #      QScxmlExecutableContent::Array<QScxmlExecutableContent::StringId>
+    #      * QScxmlEventBuilder::namelist
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder8namelist')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,11 @@
 //  the data member, and 'flagsForDumping' of QObjectPrivate (it gives a
 //  std::string). The Cute class takes the one other virtual function of
 //  QObjectPrivate.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
 #include <Qt3DInput/6.12.0/Qt3DInput/private/qinputdeviceintegration_p.h>
@@ -81,4 +86,25 @@ bool ritual_take_Qt3DInput_QInputDeviceIntegrationPrivate(
     const char *key,
     void *call) {
   return static_cast<CuteQt3DInput_QInputDeviceIntegrationPrivate *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  reads the data member QInputAspect *
+//      Qt3DInput::QInputDeviceIntegrationPrivate::m_aspect
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputAspect *ritual_get_9Qt3DInput30QInputDeviceIntegrationPrivate8m_aspect(
+    Qt3DInput::QInputDeviceIntegrationPrivate *self) {
+  return self->m_aspect;
+}
+
+//  writes the data member QInputAspect *
+//      Qt3DInput::QInputDeviceIntegrationPrivate::m_aspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput30QInputDeviceIntegrationPrivate8m_aspect(
+    Qt3DInput::QInputDeviceIntegrationPrivate *self,
+    Qt3DInput::QInputAspect *value) {
+  self->m_aspect = value;
 }

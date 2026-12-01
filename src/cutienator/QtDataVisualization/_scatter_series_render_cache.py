@@ -890,10 +890,11 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
       object.
     """
     #  void ScatterSeriesRenderCache::cleanup(TextureHelper *texHelper)
-    self.uglySide.call(
-        'ritual_ZN24ScatterSeriesRenderCache7cleanupEP13TextureHelper',
-        self._addressOf(texHelper),
-    )
+    ritual = 'ritual_ZN24ScatterSeriesRenderCache7cleanupEP13TextureHelper'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24ScatterSeriesRenderCache7cleanupEP13TextureHelper')
+    self.uglySide.call(ritual, self._addressOf(texHelper))
 
   @staticmethod
   def bufferIndices(*__, **_) -> Never:

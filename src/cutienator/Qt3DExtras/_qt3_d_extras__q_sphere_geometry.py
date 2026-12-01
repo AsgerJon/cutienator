@@ -136,6 +136,12 @@ class QSphereGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QSphereGeometry'
+  #  The signals Qt declares in Qt3DExtras::QSphereGeometry, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'radiusChanged', 'ringsChanged', 'slicesChanged',
+      'generateTangentsChanged',
+  )
 
   #  What C++ makes a Qt3DExtras::QSphereGeometry of, unasked, where a
   #  Qt3DExtras::QSphereGeometry is taken: the one argument of each

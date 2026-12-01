@@ -14,13 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
@@ -33,15 +40,15 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QFileSystemIterator yet. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QFileSystemIterator that Python can read are attributes, 2
-  in all: 'dirPath', 'lastError'; see the section 'NAMESPACE'.
+  members of Qt's QFileSystemIterator that Python can read are attributes, 3
+  in all: 'dirPath', 'dirEntry', 'lastError'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member struct dirent *
-    QFileSystemIterator::dirEntry': gives 'struct dirent', which has no cute
-    class yet.
+  - Qt's 'writes the data member struct dirent *
+    QFileSystemIterator::dirEntry': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -64,6 +71,192 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
     '__init__', 'advance', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QFileSystemIterator, each a class in here
+  #  as in C++.
+
+  class DirStreamCloser(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QFileSystemIterator::DirStreamCloser: a plain
+    Python object standing in front of one C++
+    QFileSystemIterator::DirStreamCloser.
+
+    C++ hands a QFileSystemIterator::DirStreamCloser around as a copy, so
+    every C++ QFileSystemIterator::DirStreamCloser behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QFileSystemIterator::DirStreamCloser that has a
+    ritual and that Python can call so far, 1 name in all: '__call__'. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QFileSystemIterator::DirStreamCloser::~DirStreamCloser()': the
+      destructor: Python removes its C++ QFileSystemIterator::DirStreamCloser
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QFileSystemIterator::DirStreamCloser is created at the first
+      use, not by 'QFileSystemIterator::DirStreamCloser(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QFileSystemIterator::DirStreamCloser back gives a
+      copy the ritual made for Python, in a new cute
+      QFileSystemIterator::DirStreamCloser.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QFileSystemIterator::DirStreamCloser'
+
+    #  Qt's '~QFileSystemIterator::DirStreamCloser()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QFileSystemIterator::DirStreamCloser behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN19QFileSystemIterator15DirStreamCloserD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DirStreamCloser:
+      """
+      Gives a new QFileSystemIterator::DirStreamCloser made by Qt's copy
+      constructor: a C++ QFileSystemIterator::DirStreamCloser of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QFileSystemIterator.DirStreamCloser(self)
+
+    def __deepcopy__(self, memo: dict) -> DirStreamCloser:
+      """As '__copy__': C++ copies a QFileSystemIterator::DirStreamCloser whole."""
+      return QFileSystemIterator.DirStreamCloser(self)
+
+    @overload(int)
+    @overload(NoneType)
+    def __call__(self, dir: Optional[int]) -> None:
+      """
+      Calls Qt's 'void QFileSystemIterator::DirStreamCloser::operator()(DIR
+      *dir)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemiterator-dirstreamcloser.html
+
+      Parameters
+      ----------
+
+      dir : Optional[int]
+        The address of a 'DIR', which no cute class stands for, as a number:
+        an int, passed on as it is. None is passed on as no address.
+      """
+      #  void QFileSystemIterator::DirStreamCloser::operator()(DIR *dir)
+      self.uglySide.call(
+          'ritual_ZN19QFileSystemIterator15DirStreamCloserclEP11__dirstream',
+          dir,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemIterator::DirStreamCloser::DirStreamCloser()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemiterator-dirstreamcloser.html
+      """
+      #  QFileSystemIterator::DirStreamCloser::DirStreamCloser()
+      self._noteCreation(
+          QFileSystemIterator.DirStreamCloser, lambda: Rituals.call(
+              'ritual_ZN19QFileSystemIterator15DirStreamCloserC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFileSystemIterator.DirStreamCloser) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemIterator::DirStreamCloser::DirStreamCloser(const
+      QFileSystemIterator::DirStreamCloser &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemiterator-dirstreamcloser.html
+
+      Parameters
+      ----------
+
+      other : QFileSystemIterator.DirStreamCloser
+        Passed on as a value: Qt reads the C++
+        QFileSystemIterator::DirStreamCloser, which stays Python's own.
+      """
+      #  QFileSystemIterator::DirStreamCloser::DirStreamCloser(const
+      #      QFileSystemIterator::DirStreamCloser &other)
+      self._noteCreation(
+          QFileSystemIterator.DirStreamCloser, lambda: Rituals.call(
+              'ritual_ZN19QFileSystemIterator15DirStreamCloserC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +281,7 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   dirPath = Field()
+  dirEntry = Field()
   lastError = Field()
 
   #  Virtual Variables
@@ -103,6 +297,14 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member QString QFileSystemIterator::dirPath
     return self.uglySide.call('ritual_get_19QFileSystemIterator7dirPath')
+
+  @dirEntry.GET
+  def _getDirEntry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct dirent * QFileSystemIterator::dirEntry'.
+    """
+    #  reads the data member struct dirent * QFileSystemIterator::dirEntry
+    return self.uglySide.call('ritual_get_19QFileSystemIterator8dirEntry')
 
   @lastError.GET
   def _getLastError(self) -> int:

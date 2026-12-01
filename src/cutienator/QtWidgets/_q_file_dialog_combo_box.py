@@ -59,7 +59,9 @@ class QFileDialogComboBox(QComboBox):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 leans on 'QUrlModel.
+  1 of the 6 functions Qt declares: 1 leans on 'vtable for QUrlModel', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -335,14 +337,13 @@ class QFileDialogComboBox(QComboBox):
   def setFileDialogPrivate(*__, **_) -> Never:
     """
     Qt's 'void QFileDialogComboBox::setFileDialogPrivate(QFileDialogPrivate
-    *d_pointer)': leans on 'QUrlModel::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    *d_pointer)': leans on 'vtable for QUrlModel', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QFileDialogComboBox.setFileDialogPrivate' has no cute function "
         "yet. Qt's 'void "
         "QFileDialogComboBox::setFileDialogPrivate(QFileDialogPrivate "
-        "*d_pointer)': leans on 'QUrlModel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "*d_pointer)': leans on 'vtable for QUrlModel', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

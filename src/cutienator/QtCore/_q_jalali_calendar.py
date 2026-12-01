@@ -38,16 +38,10 @@ class QJalaliCalendar(QCalendarBackend):
   -----------
 
   Every function of Qt's QJalaliCalendar that has a ritual and that Python
-  can call so far, 10 names in all: 'name', 'nameList', 'daysInMonth',
+  can call so far, 11 names in all: 'name', 'nameList', 'daysInMonth',
   'isLeapYear', 'isLunar', 'isLuniSolar', 'isSolar', 'dateToJulianDay',
-  'julianDayToDate', 'localeMonthIndexData'. It can be made from Python, in 1
-  way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const char16_t *QJalaliCalendar::localeMonthData() const': gives
-    'unsigned short', which has no cute class yet.
+  'julianDayToDate', 'localeMonthIndexData', 'localeMonthData'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -296,6 +290,26 @@ class QJalaliCalendar(QCalendarBackend):
     address = self.uglySide.call(ritual)
     from . import QCalendarLocale
     return QCalendarLocale._cuteAt(address)
+
+  def localeMonthData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const char16_t *QJalaliCalendar::localeMonthData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjalalicalendar.html#localeMonthData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const char16_t *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const char16_t *QJalaliCalendar::localeMonthData() const
+    ritual = 'ritual_ZNK15QJalaliCalendar15localeMonthDataEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QJalaliCalendar15localeMonthDataEv'
+    return self.uglySide.call(ritual)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

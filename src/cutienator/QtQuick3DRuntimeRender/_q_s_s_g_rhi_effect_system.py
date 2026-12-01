@@ -12,6 +12,7 @@ QSSGRhiEffectSystem binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -28,13 +29,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QSize
-  from . import QSSGApplyInstanceValue, QSSGApplyValue, QSSGBindShader
-  from . import QSSGRenderEffect, QSSGRenderLayer, QSSGRhiSamplerDescription
+  from . import QSSGAllocateBuffer, QSSGApplyInstanceValue, QSSGApplyValue
+  from . import QSSGBindShader, QSSGRenderEffect, QSSGRenderLayer
+  from . import QSSGRhiSamplerDescription
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QSSGAllocateBuffer = WAIT['QSSGAllocateBuffer']
   QSSGApplyInstanceValue = WAIT['QSSGApplyInstanceValue']
   QSSGApplyValue = WAIT['QSSGApplyValue']
   QSSGBindShader = WAIT['QSSGBindShader']
@@ -61,14 +64,16 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiEffectSystem that has a ritual and that
-  Python can call so far, 10 names in all: 'setup', 'process',
-  'overriddenOutputFormat', 'releaseResources', 'applyInstanceValueCmd',
-  'applyValueCmd', 'bindShaderCmd', 'addCommonEffectUniforms',
-  'addTextureToShaderPipeline', 'releaseTextures'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRhiEffectSystem that Python can read are attributes, 7 in all:
-  'm_outSize', 'm_depthTexture', 'm_normalTexture', 'm_motionVectorTexture',
-  'm_cameraClipRange', 'm_currentUbufIndex', 'm_currentShaderPipeline'; see
+  Python can call so far, 16 names in all: 'setup', 'process',
+  'overriddenOutputFormat', 'releaseResources', 'doRenderEffect',
+  'allocateBufferCmd', 'applyInstanceValueCmd', 'applyValueCmd',
+  'bindShaderCmd', 'renderCmd', 'addCommonEffectUniforms',
+  'addTextureToShaderPipeline', 'findTexture', 'getTexture',
+  'releaseTexture', 'releaseTextures'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QSSGRhiEffectSystem that Python
+  can read are attributes, 8 in all: 'm_outSize', 'm_depthTexture',
+  'm_normalTexture', 'm_motionVectorTexture', 'm_cameraClipRange',
+  'm_currentUbufIndex', 'm_currentShaderPipeline', 'm_currentUBufData'; see
   the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -86,29 +91,9 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     QSSGProgramGenerator &generator, QSSGShaderLibraryManager &shaderLib,
     QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, int viewCount)':
     gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::doRenderEffect(const
-    QSSGRenderEffect *inEffect, QSSGRhiEffectTexture *inTexture, quint8
-    viewCount)': names 'QSSGRhiEffectTexture', which has no cute class yet.
-  - Qt's 'void QSSGRhiEffectSystem::allocateBufferCmd(const
-    QSSGAllocateBuffer *inCmd, QSSGRhiEffectTexture *inTexture, const
-    QSSGRenderEffect *inEffect, quint8 viewCount)': names
-    'QSSGRhiEffectTexture', which has no cute class yet.
-  - Qt's 'void QSSGRhiEffectSystem::renderCmd(const QSSGRenderEffect
-    *inEffect, QSSGRhiEffectTexture *inTexture, QSSGRhiEffectTexture *target,
-    quint8 viewCount)': names 'QSSGRhiEffectTexture', which has no cute class
-    yet.
-  - Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::findTexture(const
-    QByteArray &bufferName)': gives 'QSSGRhiEffectTexture', which has no cute
-    class yet.
-  - Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::getTexture(const
-    QByteArray &bufferName, const QSize &size, QRhiTexture::Format format,
-    bool isFinalOutput, const QSSGRenderEffect *inEffect, quint8 viewCount)':
-    gives 'QSSGRhiEffectTexture', which has no cute class yet.
-  - Qt's 'void QSSGRhiEffectSystem::releaseTexture(QSSGRhiEffectTexture
-    *texture)': names 'QSSGRhiEffectTexture', which has no cute class yet.
-  - Qt's 'reads the data member char *
-    QSSGRhiEffectSystem::m_currentUBufData': gives 'char', which has no cute
-    class yet.
+  - Qt's 'writes the data member char *
+    QSSGRhiEffectSystem::m_currentUBufData': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -123,9 +108,8 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRhiEffectSystem back gives a copy the ritual made
     for Python, in a new cute QSSGRhiEffectSystem.
   - Each name of Qt's QSSGRhiEffectSystem that has no cute function yet,
-    'allocateBufferCmd', 'buildShaderForEffect', 'doRenderEffect',
-    'findTexture', 'getTexture', 'releaseTexture', 'renderCmd', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'buildShaderForEffect', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +184,7 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   m_cameraClipRange = Field()
   m_currentUbufIndex = Field()
   m_currentShaderPipeline = Field()
+  m_currentUBufData = Field()
 
   #  Virtual Variables
 
@@ -299,6 +284,16 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGRhiShaderPipeline
     return QSSGRhiShaderPipeline._cuteAt(address)
+
+  @m_currentUBufData.GET
+  def _getM_currentUBufData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QSSGRhiEffectSystem::m_currentUBufData'.
+    """
+    #  reads the data member char * QSSGRhiEffectSystem::m_currentUBufData
+    return self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem17m_currentUBufData',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,6 +585,107 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     #  void QSSGRhiEffectSystem::releaseResources()
     self.uglySide.call('ritual_ZN19QSSGRhiEffectSystem16releaseResourcesEv')
 
+  @overload(QSSGRenderEffect, int, int)
+  @overload(QSSGRenderEffect, NoneType, int)
+  @overload(NoneType, int, int)
+  @overload(NoneType, NoneType, int)
+  def doRenderEffect(
+      self,
+      inEffect: Optional[QSSGRenderEffect],
+      inTexture: Optional[int],
+      viewCount: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QSSGRhiEffectTexture
+    *QSSGRhiEffectSystem::doRenderEffect(const QSSGRenderEffect *inEffect,
+    QSSGRhiEffectTexture *inTexture, quint8 viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#doRenderEffect
+
+    Parameters
+    ----------
+
+    inEffect : Optional[QSSGRenderEffect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inTexture : Optional[int]
+      The address of a 'QSSGRhiEffectTexture', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSSGRhiEffectTexture *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSSGRhiEffectTexture *QSSGRhiEffectSystem::doRenderEffect(const
+    #      QSSGRenderEffect *inEffect, QSSGRhiEffectTexture *inTexture,
+    #      quint8 viewCount)
+    return self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem14doRenderEffectEPK16QSSGRenderEffec'
+        'tP20QSSGRhiEffectTextureh',
+        self._addressOf(inEffect), inTexture, viewCount,
+    )
+
+  @overload(QSSGAllocateBuffer, int, QSSGRenderEffect, int)
+  @overload(QSSGAllocateBuffer, int, NoneType, int)
+  @overload(QSSGAllocateBuffer, NoneType, QSSGRenderEffect, int)
+  @overload(QSSGAllocateBuffer, NoneType, NoneType, int)
+  @overload(NoneType, int, QSSGRenderEffect, int)
+  @overload(NoneType, int, NoneType, int)
+  @overload(NoneType, NoneType, QSSGRenderEffect, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def allocateBufferCmd(
+      self,
+      inCmd: Optional[QSSGAllocateBuffer],
+      inTexture: Optional[int],
+      inEffect: Optional[QSSGRenderEffect],
+      viewCount: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRhiEffectSystem::allocateBufferCmd(const
+    QSSGAllocateBuffer *inCmd, QSSGRhiEffectTexture *inTexture, const
+    QSSGRenderEffect *inEffect, quint8 viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#allocateBufferCmd
+
+    Parameters
+    ----------
+
+    inCmd : Optional[QSSGAllocateBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inTexture : Optional[int]
+      The address of a 'QSSGRhiEffectTexture', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    inEffect : Optional[QSSGRenderEffect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    viewCount : int
+      Passed on as it is.
+    """
+    #  void QSSGRhiEffectSystem::allocateBufferCmd(const QSSGAllocateBuffer
+    #      *inCmd, QSSGRhiEffectTexture *inTexture, const QSSGRenderEffect
+    #      *inEffect, quint8 viewCount)
+    self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem17allocateBufferCmdEPK18QSSGAllocate'
+        'BufferP20QSSGRhiEffectTexturePK16QSSGRenderEffecth',
+        self._addressOf(inCmd), inTexture, self._addressOf(inEffect),
+        viewCount,
+    )
+
   @overload(QSSGApplyInstanceValue, QSSGRenderEffect)
   @overload(QSSGApplyInstanceValue, NoneType)
   @overload(NoneType, QSSGRenderEffect)
@@ -699,6 +795,57 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(inCmd), self._addressOf(inEffect), viewCount,
     )
 
+  @overload(QSSGRenderEffect, int, int, int)
+  @overload(QSSGRenderEffect, int, NoneType, int)
+  @overload(QSSGRenderEffect, NoneType, int, int)
+  @overload(QSSGRenderEffect, NoneType, NoneType, int)
+  @overload(NoneType, int, int, int)
+  @overload(NoneType, int, NoneType, int)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def renderCmd(
+      self,
+      inEffect: Optional[QSSGRenderEffect],
+      inTexture: Optional[int],
+      target: Optional[int],
+      viewCount: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRhiEffectSystem::renderCmd(const QSSGRenderEffect
+    *inEffect, QSSGRhiEffectTexture *inTexture, QSSGRhiEffectTexture *target,
+    quint8 viewCount)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhieffectsystem.html#renderCmd
+
+    Parameters
+    ----------
+
+    inEffect : Optional[QSSGRenderEffect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inTexture : Optional[int]
+      The address of a 'QSSGRhiEffectTexture', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    target : Optional[int]
+      The address of a 'QSSGRhiEffectTexture', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    viewCount : int
+      Passed on as it is.
+    """
+    #  void QSSGRhiEffectSystem::renderCmd(const QSSGRenderEffect *inEffect,
+    #      QSSGRhiEffectTexture *inTexture, QSSGRhiEffectTexture *target,
+    #      quint8 viewCount)
+    self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem9renderCmdEPK16QSSGRenderEffectP20QS'
+        'SGRhiEffectTextureS4_h',
+        self._addressOf(inEffect), inTexture, target, viewCount,
+    )
+
   @overload(QSSGRenderEffect, QSize, QSize, int)
   @overload(NoneType, QSize, QSize, int)
   def addCommonEffectUniforms(
@@ -783,6 +930,123 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         self._valueOf(samplerDesc),
     )
 
+  @overload(QByteArray)
+  def findTexture(self, bufferName: QByteArray) -> Optional[int]:
+    """
+    Calls Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::findTexture(const
+    QByteArray &bufferName)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#findTexture
+
+    Parameters
+    ----------
+
+    bufferName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSSGRhiEffectTexture *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSSGRhiEffectTexture *QSSGRhiEffectSystem::findTexture(const
+    #      QByteArray &bufferName)
+    return self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem11findTextureERK10QByteArray',
+        self._valueOf(bufferName),
+    )
+
+  @overload(
+      QByteArray, QSize, QRhiTexture.Format, bool, QSSGRenderEffect, int,
+  )
+  @overload(QByteArray, QSize, QRhiTexture.Format, bool, NoneType, int)
+  def getTexture(
+      self,
+      bufferName: QByteArray,
+      size: QSize,
+      format: QRhiTexture.Format,
+      isFinalOutput: bool,
+      inEffect: Optional[QSSGRenderEffect],
+      viewCount: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::getTexture(const
+    QByteArray &bufferName, const QSize &size, QRhiTexture::Format format,
+    bool isFinalOutput, const QSSGRenderEffect *inEffect, quint8 viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#getTexture
+
+    Parameters
+    ----------
+
+    bufferName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    format : QRhiTexture.Format
+      Passed on as its number.
+
+    isFinalOutput : bool
+      Passed on as it is.
+
+    inEffect : Optional[QSSGRenderEffect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSSGRhiEffectTexture *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSSGRhiEffectTexture *QSSGRhiEffectSystem::getTexture(const QByteArray
+    #      &bufferName, const QSize &size, QRhiTexture::Format format, bool
+    #      isFinalOutput, const QSSGRenderEffect *inEffect, quint8 viewCount)
+    return self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem10getTextureERK10QByteArrayRK5QSizeN'
+        '11QRhiTexture6FormatEbPK16QSSGRenderEffecth',
+        self._valueOf(bufferName), self._valueOf(size), format.value,
+        isFinalOutput, self._addressOf(inEffect), viewCount,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def releaseTexture(self, texture: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QSSGRhiEffectSystem::releaseTexture(QSSGRhiEffectTexture
+    *texture)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#releaseTexture
+
+    Parameters
+    ----------
+
+    texture : Optional[int]
+      The address of a 'QSSGRhiEffectTexture', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QSSGRhiEffectSystem::releaseTexture(QSSGRhiEffectTexture
+    #      *texture)
+    self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem14releaseTextureEP20QSSGRhiEffectTex'
+        'ture',
+        texture,
+    )
+
   def releaseTextures(self) -> None:
     """
     Calls Qt's 'void QSSGRhiEffectSystem::releaseTextures()'.
@@ -792,21 +1056,6 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRhiEffectSystem::releaseTextures()
     self.uglySide.call('ritual_ZN19QSSGRhiEffectSystem15releaseTexturesEv')
-
-  @staticmethod
-  def allocateBufferCmd(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiEffectSystem::allocateBufferCmd(const
-    QSSGAllocateBuffer *inCmd, QSSGRhiEffectTexture *inTexture, const
-    QSSGRenderEffect *inEffect, quint8 viewCount)': names
-    'QSSGRhiEffectTexture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.allocateBufferCmd' has no cute function yet. "
-        "Qt's 'void QSSGRhiEffectSystem::allocateBufferCmd(const "
-        "QSSGAllocateBuffer *inCmd, QSSGRhiEffectTexture *inTexture, const "
-        "QSSGRenderEffect *inEffect, quint8 viewCount)': names "
-        "'QSSGRhiEffectTexture', which has no cute class yet.")
 
   @staticmethod
   def buildShaderForEffect(*__, **_) -> Never:
@@ -824,74 +1073,3 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         "&inCmd, QSSGProgramGenerator &generator, QSSGShaderLibraryManager "
         "&shaderLib, QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, "
         "int viewCount)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def doRenderEffect(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::doRenderEffect(const
-    QSSGRenderEffect *inEffect, QSSGRhiEffectTexture *inTexture, quint8
-    viewCount)': names 'QSSGRhiEffectTexture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.doRenderEffect' has no cute function yet. "
-        "Qt's 'QSSGRhiEffectTexture "
-        "*QSSGRhiEffectSystem::doRenderEffect(const QSSGRenderEffect "
-        "*inEffect, QSSGRhiEffectTexture *inTexture, quint8 viewCount)': "
-        "names 'QSSGRhiEffectTexture', which has no cute class yet.")
-
-  @staticmethod
-  def findTexture(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::findTexture(const
-    QByteArray &bufferName)': gives 'QSSGRhiEffectTexture', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.findTexture' has no cute function yet. Qt's "
-        "'QSSGRhiEffectTexture *QSSGRhiEffectSystem::findTexture(const "
-        "QByteArray &bufferName)': gives 'QSSGRhiEffectTexture', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def getTexture(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::getTexture(const
-    QByteArray &bufferName, const QSize &size, QRhiTexture::Format format,
-    bool isFinalOutput, const QSSGRenderEffect *inEffect, quint8 viewCount)':
-    gives 'QSSGRhiEffectTexture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.getTexture' has no cute function yet. Qt's "
-        "'QSSGRhiEffectTexture *QSSGRhiEffectSystem::getTexture(const "
-        "QByteArray &bufferName, const QSize &size, QRhiTexture::Format "
-        "format, bool isFinalOutput, const QSSGRenderEffect *inEffect, "
-        "quint8 viewCount)': gives 'QSSGRhiEffectTexture', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def releaseTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiEffectSystem::releaseTexture(QSSGRhiEffectTexture
-    *texture)': names 'QSSGRhiEffectTexture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.releaseTexture' has no cute function yet. "
-        "Qt's 'void "
-        "QSSGRhiEffectSystem::releaseTexture(QSSGRhiEffectTexture "
-        "*texture)': names 'QSSGRhiEffectTexture', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def renderCmd(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiEffectSystem::renderCmd(const QSSGRenderEffect
-    *inEffect, QSSGRhiEffectTexture *inTexture, QSSGRhiEffectTexture *target,
-    quint8 viewCount)': names 'QSSGRhiEffectTexture', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.renderCmd' has no cute function yet. Qt's "
-        "'void QSSGRhiEffectSystem::renderCmd(const QSSGRenderEffect "
-        "*inEffect, QSSGRhiEffectTexture *inTexture, QSSGRhiEffectTexture "
-        "*target, quint8 viewCount)': names 'QSSGRhiEffectTexture', which "
-        "has no cute class yet.")

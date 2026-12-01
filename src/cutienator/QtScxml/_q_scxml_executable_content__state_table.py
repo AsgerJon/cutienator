@@ -24,6 +24,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class StateTable(CuteMixin, metaclass=MetaCute):
   """
@@ -89,7 +92,9 @@ class StateTable(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QScxmlExecutableContent::StateTable::Array that
     has a ritual and that Python can call so far, 5 names in all: 'size',
     'isValid', '__getitem__', 'begin', 'end'. It can be made from Python, in
-    2 ways; see '__init__'.
+    2 ways; see '__init__'. The data members of Qt's
+    QScxmlExecutableContent::StateTable::Array that Python can read are
+    attributes, 1 in all: 'start'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -98,9 +103,9 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QScxmlExecutableContent::StateTable::Array by it, and has no other use
       for it.
-    - Qt's 'reads the data member const int *
-      QScxmlExecutableContent::StateTable::Array::start': gives 'int', which
-      has no cute class yet.
+    - Qt's 'writes the data member const int *
+      QScxmlExecutableContent::StateTable::Array::start': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -429,12 +434,31 @@ class StateTable(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QScxmlExecutableContent::StateTable::Array,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    start = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @start.GET
+    def _getStart(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const int *
+      QScxmlExecutableContent::StateTable::Array::start'.
+      """
+      #  reads the data member const int *
+      #      QScxmlExecutableContent::StateTable::Array::start
+      return self.uglySide.call(
+          'ritual_get_23QScxmlExecutableContent10StateTable5Array5start',
+      )
 
     def size(self) -> int:
       """
@@ -555,30 +579,6 @@ class StateTable(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(list)
-    def __init__(self, start: list) -> None:
-      """
-      Notes what was given, for Qt's
-      'QScxmlExecutableContent::StateTable::Array::Array(const int *start)',
-      which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qscxmlexecutablecontent-statetable-array.html
-
-      Parameters
-      ----------
-
-      start : list
-        A list of numbers, passed on as Qt takes it: where the numbers begin.
-        Qt reads as many as it needs, as in C++.
-      """
-      #  QScxmlExecutableContent::StateTable::Array::Array(const int *start)
-      start = (ctypes.c_int * len(start))(*start)
-      self._noteCreation(StateTable.Array, lambda: Rituals.call(
-          'ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1EPKi',
-          ctypes.addressof(start),
-      ))
-
     @overload(THIS)
     def __init__(self, other: StateTable.Array) -> None:
       """
@@ -602,6 +602,33 @@ class StateTable(CuteMixin, metaclass=MetaCute):
       self._noteCreation(StateTable.Array, lambda: Rituals.call(
           'ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1ERKS1_',
           self._valueOf(other),
+      ))
+
+    @overload(object)
+    def __init__(self, start: object) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlExecutableContent::StateTable::Array::Array(const int *start)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlexecutablecontent-statetable-array.html
+
+      Parameters
+      ----------
+
+      start : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. A list or tuple of
+        numbers is made into numbers as C has them for the call. An int is
+        taken as an address and passed on as it is, and None as no address.
+      """
+      #  QScxmlExecutableContent::StateTable::Array::Array(const int *start)
+      start = self._memoryOf(start, ctypes.c_int, False)
+      self._noteCreation(StateTable.Array, lambda: Rituals.call(
+          'ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1EPKi',
+          start[0],
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

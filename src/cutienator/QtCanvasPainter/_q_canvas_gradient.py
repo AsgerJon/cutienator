@@ -20,6 +20,9 @@ from ..QtCore import QList
 from . import QCanvasBrush
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QDataStream, QDebug
   from ..QtGui import QColor
   from . import QCanvasGradientStop, QCanvasImage
 else:
@@ -29,6 +32,8 @@ else:
   QCanvasGradientStop = WAIT['QCanvasGradientStop']
   QCanvasImage = WAIT['QCanvasImage']
   QColor = WAIT['QColor']
+  QDataStream = WAIT['QDataStream']
+  QDebug = WAIT['QDebug']
 
 
 class QCanvasGradient(CuteMixin, metaclass=MetaCute):
@@ -36,15 +41,20 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QCanvasGradient: a plain Python object standing in
   front of one C++ QCanvasGradient.
 
+  C++ hands a QCanvasGradient around as a copy, so every C++ QCanvasGradient
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's QCanvasGradient that has a ritual and that Python
-  can call so far, 11 names in all: 'type', 'startColor', 'setStartColor',
+  can call so far, 14 names in all: 'type', 'startColor', 'setStartColor',
   'endColor', 'setEndColor', 'setColorAt', 'setStops', 'stops', 'setImage',
-  'addColorStop', 'swap'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QCanvasGradient that Python can read
-  are attributes, 1 in all: 'm_brush'; see the section 'NAMESPACE'.
+  'addColorStop', 'swap', '__eq__', '__ne__', '__rlshift__'. It can be made
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QCanvasGradient that Python can read are attributes, 1 in all: 'm_brush';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,16 +69,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'QCanvasGradient &QCanvasGradient::operator=(QCanvasGradient &&a0)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QCanvasGradient::~QCanvasGradient()': the destructor: Python never
-    removes a C++ QCanvasGradient.
-  - Qt's 'bool operator==(const QCanvasGradient &lhs, const QCanvasGradient
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QCanvasGradient &lhs, const QCanvasGradient
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'QDebug operator<<(QDebug a0, const QCanvasGradient &a1)': an
-    operator between other classes, written inside this one.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QCanvasGradient
-    &a1)': an operator between other classes, written inside this one.
+  - Qt's 'QCanvasGradient::~QCanvasGradient()': the destructor: Python
+    removes its C++ QCanvasGradient by it, and has no other use for it.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasGradient &a1)': an
     operator between other classes, written inside this one.
 
@@ -87,7 +89,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QCanvasGradient.
+  - A function giving a QCanvasGradient back gives a copy the ritual made for
+    Python, in a new cute QCanvasGradient.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +104,11 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanvasGradient'
+
+  #  Qt's '~QCanvasGradient()'. Naming it makes this a value class: Python
+  #  owns every C++ QCanvasGradient behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN15QCanvasGradientD1Ev'
 
   #  Fallback Variables
 
@@ -339,6 +347,147 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasGradient:
+    """
+    Gives a new QCanvasGradient made by Qt's copy constructor: a C++
+    QCanvasGradient of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasGradient:
+    """As '__copy__': C++ copies a QCanvasGradient whole."""
+    return QCanvasGradient(self)
+
+  @overload(THIS)
+  def __eq__(self, rhs: QCanvasGradient) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QCanvasGradient &lhs, const
+    QCanvasGradient &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgradient.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : QCanvasGradient
+      Passed on as a value: Qt reads the C++ QCanvasGradient, which stays
+      Python's own.
+    """
+    #  bool operator==(const QCanvasGradient &lhs, const QCanvasGradient
+    #      &rhs)
+    return Rituals.call(
+        'ritual_ZeqRK15QCanvasGradientS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  def __ne__(self, rhs: QCanvasGradient) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QCanvasGradient &lhs, const
+    QCanvasGradient &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgradient.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : QCanvasGradient
+      Passed on as a value: Qt reads the C++ QCanvasGradient, which stays
+      Python's own.
+    """
+    #  bool operator!=(const QCanvasGradient &lhs, const QCanvasGradient
+    #      &rhs)
+    return Rituals.call(
+        'ritual_ZneRK15QCanvasGradientS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload.fallback
+  def __ne__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QDebug)
+  def __rlshift__(self, a0: QDebug) -> QDebug:
+    """
+    Calls Qt's 'QDebug operator<<(QDebug a0, const QCanvasGradient &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgradient.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDebug
+      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug operator<<(QDebug a0, const QCanvasGradient &a1)
+    address = Rituals.call(
+        'ritual_Zls6QDebugRK15QCanvasGradient',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QCanvasGradient &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgradient.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasGradient &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK15QCanvasGradient',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,12 +549,12 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     ----------
 
     a0 : QCanvasGradient
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QCanvasGradient, which stays
+      Python's own.
     """
     #  QCanvasGradient::QCanvasGradient(const QCanvasGradient &a0)
     self._noteCreation(QCanvasGradient, lambda: Rituals.call(
-        'ritual_ZN15QCanvasGradientC1ERKS_', self._addressOf(a0),
+        'ritual_ZN15QCanvasGradientC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

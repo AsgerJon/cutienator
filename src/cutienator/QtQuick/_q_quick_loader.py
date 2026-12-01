@@ -164,6 +164,13 @@ class QQuickLoader(QQuickImplicitSizeItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLoader'
+  #  The signals Qt declares in QQuickLoader, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'itemChanged', 'activeChanged', 'sourceChanged',
+      'sourceComponentChanged', 'statusChanged', 'progressChanged', 'loaded',
+      'asynchronousChanged',
+  )
 
   #  What C++ makes a QQuickLoader of, unasked, where a QQuickLoader is
   #  taken: the one argument of each constructor Qt does not declare

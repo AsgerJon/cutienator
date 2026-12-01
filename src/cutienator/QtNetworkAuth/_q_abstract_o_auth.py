@@ -249,6 +249,14 @@ class QAbstractOAuth(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractOAuth'
+  #  The signals Qt declares in QAbstractOAuth, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'clientIdentifierChanged', 'tokenChanged', 'statusChanged',
+      'authorizationUrlChanged', 'extraTokensChanged', 'contentTypeChanged',
+      'requestFailed', 'authorizeWithBrowser', 'granted', 'finished',
+      'replyDataReceived',
+  )
 
   #  A C++ QAbstractOAuth Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -707,11 +715,12 @@ class QAbstractOAuth(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def head(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth::head(const QUrl &url, const
@@ -725,10 +734,11 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -739,6 +749,9 @@ class QAbstractOAuth(QObject):
     """
     #  QNetworkReply *QAbstractOAuth::head(const QUrl &url, const QVariantMap
     #      &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN14QAbstractOAuth4headERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -746,11 +759,12 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def get(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth::get(const QUrl &url, const
@@ -764,10 +778,11 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -778,6 +793,9 @@ class QAbstractOAuth(QObject):
     """
     #  QNetworkReply *QAbstractOAuth::get(const QUrl &url, const QVariantMap
     #      &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN14QAbstractOAuth3getERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -785,11 +803,12 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def post(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth::post(const QUrl &url, const
@@ -803,10 +822,11 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -817,6 +837,9 @@ class QAbstractOAuth(QObject):
     """
     #  QNetworkReply *QAbstractOAuth::post(const QUrl &url, const QVariantMap
     #      &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN14QAbstractOAuth4postERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -824,11 +847,12 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def put(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth::put(const QUrl &url, const
@@ -842,10 +866,11 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -856,6 +881,9 @@ class QAbstractOAuth(QObject):
     """
     #  QNetworkReply *QAbstractOAuth::put(const QUrl &url, const QVariantMap
     #      &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN14QAbstractOAuth3putERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -863,11 +891,12 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def deleteResource(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth::deleteResource(const QUrl
@@ -881,10 +910,11 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -895,6 +925,9 @@ class QAbstractOAuth(QObject):
     """
     #  QNetworkReply *QAbstractOAuth::deleteResource(const QUrl &url, const
     #      QVariantMap &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN14QAbstractOAuth14deleteResourceERK4QUrlRK4QMapI7QString8'
         'QVariantE',

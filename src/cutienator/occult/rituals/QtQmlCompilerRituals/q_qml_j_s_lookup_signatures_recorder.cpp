@@ -100,10 +100,12 @@ bool ritual_ZNK30QQmlJSLookupSignaturesRecorder22isUnnamedCompositeTypeERK22QDef
 //      QQmlJSLookupSignaturesRecorder::type(const QQmlJSScope::ConstPtr
 //      &type)
 extern "C" Q_DECL_EXPORT
-std::optional<QQmlPrivate::AOTLookupValidation::Type> *ritual_ZN30QQmlJSLookupSignaturesRecorder4typeERK22QDeferredSharedPointerIK11QQmlJSScopeE(
+QQmlPrivate::AOTLookupValidation::Type *ritual_ZN30QQmlJSLookupSignaturesRecorder4typeERK22QDeferredSharedPointerIK11QQmlJSScopeE(
     QQmlJSLookupSignaturesRecorder *self,
     const QQmlJSScope::ConstPtr *type) {
-  return new std::optional<QQmlPrivate::AOTLookupValidation::Type>(
+  return [](std::optional<QQmlPrivate::AOTLookupValidation::Type> given) -> QQmlPrivate::AOTLookupValidation::Type * {
+    return given ? new QQmlPrivate::AOTLookupValidation::Type(std::move(*given)) : nullptr;
+  }(
       self->type(
           *type));
 }

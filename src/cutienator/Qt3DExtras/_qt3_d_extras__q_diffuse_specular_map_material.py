@@ -150,6 +150,12 @@ class QDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QDiffuseSpecularMapMaterial'
+  #  The signals Qt declares in Qt3DExtras::QDiffuseSpecularMapMaterial, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'ambientChanged', 'diffuseChanged', 'specularChanged',
+      'shininessChanged', 'textureScaleChanged',
+  )
 
   #  A C++ Qt3DExtras::QDiffuseSpecularMapMaterial Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

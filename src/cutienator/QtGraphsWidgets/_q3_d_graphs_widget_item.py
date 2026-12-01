@@ -220,6 +220,30 @@ class Q3DGraphsWidgetItem(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DGraphsWidgetItem'
+  #  The signals Qt declares in Q3DGraphsWidgetItem, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'activeThemeChanged', 'shadowQualityChanged',
+      'transparencyTechniqueChanged', 'selectionModeChanged',
+      'selectedElementChanged', 'measureFpsChanged', 'currentFpsChanged',
+      'orthoProjectionChanged', 'aspectRatioChanged',
+      'optimizationHintChanged', 'polarChanged', 'labelMarginChanged',
+      'radialLabelOffsetChanged', 'horizontalAspectRatioChanged',
+      'localeChanged', 'queriedGraphPositionChanged', 'marginChanged',
+      'cutoffMarginChanged', 'cameraPresetChanged', 'cameraXRotationChanged',
+      'cameraYRotationChanged', 'cameraZoomLevelChanged',
+      'cameraTargetPositionChanged', 'minCameraZoomLevelChanged',
+      'maxCameraZoomLevelChanged', 'minCameraXRotationChanged',
+      'minCameraYRotationChanged', 'maxCameraXRotationChanged',
+      'maxCameraYRotationChanged', 'wrapCameraXRotationChanged',
+      'wrapCameraYRotationChanged', 'msaaSamplesChanged', 'tapped',
+      'doubleTapped', 'longPressed', 'dragged', 'wheel', 'pinch',
+      'mouseMove', 'zoomEnabledChanged', 'zoomAtTargetEnabledChanged',
+      'rotationEnabledChanged', 'panEnabledChanged', 'dragModeChanged',
+      'selectionEnabledChanged', 'ambientLightStrengthChanged',
+      'lightStrengthChanged', 'shadowStrengthChanged', 'lightColorChanged',
+      'gridLineTypeChanged',
+  )
 
   #  A C++ Q3DGraphsWidgetItem Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

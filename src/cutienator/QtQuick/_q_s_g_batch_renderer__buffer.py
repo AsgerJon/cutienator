@@ -12,6 +12,7 @@ QSGBatchRenderer::Buffer binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -44,8 +45,9 @@ class Buffer(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSGBatchRenderer::Buffer yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSGBatchRenderer::Buffer that Python can read are attributes, 3 in all:
-  'size', 'buf', 'nonDynamicChangeCount'; see the section 'NAMESPACE'.
+  QSGBatchRenderer::Buffer that Python can read are attributes, 4 in all:
+  'size', 'data', 'buf', 'nonDynamicChangeCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +55,8 @@ class Buffer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSGBatchRenderer::Buffer::~Buffer()': the destructor: Python
     removes its C++ QSGBatchRenderer::Buffer by it, and has no other use for
     it.
-  - Qt's 'reads the data member char * QSGBatchRenderer::Buffer::data': gives
-    'char', which has no cute class yet.
+  - Qt's 'writes the data member char * QSGBatchRenderer::Buffer::data': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -98,6 +100,7 @@ class Buffer(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   size = Field()
+  data = Field()
   buf = Field()
   nonDynamicChangeCount = Field()
 
@@ -114,6 +117,14 @@ class Buffer(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quint32 QSGBatchRenderer::Buffer::size
     return self.uglySide.call('ritual_get_16QSGBatchRenderer6Buffer4size')
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QSGBatchRenderer::Buffer::data'.
+    """
+    #  reads the data member char * QSGBatchRenderer::Buffer::data
+    return self.uglySide.call('ritual_get_16QSGBatchRenderer6Buffer4data')
 
   @buf.GET
   def _getBuf(self) -> Optional[QRhiBuffer]:

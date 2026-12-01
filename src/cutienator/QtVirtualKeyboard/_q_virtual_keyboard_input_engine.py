@@ -51,8 +51,8 @@ class QVirtualKeyboardInputEngine(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputEngine that has a ritual and
-  that Python can call so far, 38 names in all: 'metaObject', 'tr', 'init',
-  'virtualKeyPress', 'virtualKeyCancel', 'virtualKeyRelease',
+  that Python can call so far, 39 names in all: 'metaObject', 'tr', 'd_func',
+  'init', 'virtualKeyPress', 'virtualKeyCancel', 'virtualKeyRelease',
   'virtualKeyClick', 'inputContext', 'activeKey', 'previousKey',
   'inputMethod', 'setInputMethod', 'inputModes', 'inputMode', 'setInputMode',
   'wordCandidateListModel', 'wordCandidateListVisibleHint',
@@ -72,12 +72,10 @@ class QVirtualKeyboardInputEngine(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QVirtualKeyboardInputEngine::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QVirtualKeyboardInputEnginePrivate
-    *QVirtualKeyboardInputEngine::d_func()': gives
-    'QVirtualKeyboardInputEnginePrivate', which has no cute class yet.
   - Qt's 'const QVirtualKeyboardInputEnginePrivate
-    *QVirtualKeyboardInputEngine::d_func() const': gives
-    'QVirtualKeyboardInputEnginePrivate', which has no cute class yet.
+    *QVirtualKeyboardInputEngine::d_func() const': takes in Python what
+    'QVirtualKeyboardInputEnginePrivate
+    *QVirtualKeyboardInputEngine::d_func()' takes.
   - Qt's 'void QVirtualKeyboardInputEngine::qt_qmlMarker_uncreatable()': one
     of Qt's own inner workings.
   - Qt's 'QVirtualKeyboardInputEngine::~QVirtualKeyboardInputEngine()': the
@@ -155,6 +153,15 @@ class QVirtualKeyboardInputEngine(QObject):
     PatternRecognitionDisabled = Kee[int](0)
     Handwriting = Kee[int](1)
     HandwritingRecoginition = Kee[int](1)
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QVirtualKeyboardInputEngine::QmlIsUncreatable' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   class ReselectFlag(CuteFlags, scoped=True):
     """
@@ -263,6 +270,15 @@ class QVirtualKeyboardInputEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVirtualKeyboardInputEngine'
+  #  The signals Qt declares in QVirtualKeyboardInputEngine, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'virtualKeyClicked', 'activeKeyChanged', 'previousKeyChanged',
+      'inputMethodChanged', 'inputMethodReset', 'inputMethodUpdate',
+      'inputModesChanged', 'inputModeChanged',
+      'patternRecognitionModesChanged', 'wordCandidateListModelChanged',
+      'wordCandidateListVisibleHintChanged',
+  )
 
   #  A C++ QVirtualKeyboardInputEngine Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -600,6 +616,27 @@ class QVirtualKeyboardInputEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QVirtualKeyboardInputEnginePrivate
+    *QVirtualKeyboardInputEngine::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVirtualKeyboardInputEnginePrivate *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QVirtualKeyboardInputEnginePrivate
+    #      *QVirtualKeyboardInputEngine::d_func()
+    return self.uglySide.call(
+        'ritual_ZN27QVirtualKeyboardInputEngine6d_funcEv',
+    )
 
   def init(self) -> None:
     """

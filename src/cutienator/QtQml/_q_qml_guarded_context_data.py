@@ -12,6 +12,7 @@ QQmlGuardedContextData binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -41,7 +42,7 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
   Python can call so far, 4 names in all: 'isNull', 'next', 'reset',
   'unlink'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QQmlGuardedContextData that Python can read are attributes,
-  1 in all: 'm_next'; see the section 'NAMESPACE'.
+  2 in all: 'm_next', 'm_prev'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +74,9 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QQmlContextData *QQmlGuardedContextData::operator->() const': an
     operator Python has no name for.
-  - Qt's 'reads the data member QQmlGuardedContextData **
-    QQmlGuardedContextData::m_prev': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member QQmlGuardedContextData **
+    QQmlGuardedContextData::m_prev': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -121,6 +122,7 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_next = Field()
+  m_prev = Field()
 
   #  Virtual Variables
 
@@ -140,6 +142,16 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
         'ritual_get_22QQmlGuardedContextData6m_next',
     )
     return QQmlGuardedContextData._cuteAt(address)
+
+  @m_prev.GET
+  def _getM_prev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlGuardedContextData **
+    QQmlGuardedContextData::m_prev'.
+    """
+    #  reads the data member QQmlGuardedContextData **
+    #      QQmlGuardedContextData::m_prev
+    return self.uglySide.call('ritual_get_22QQmlGuardedContextData6m_prev')
 
   def isNull(self) -> bool:
     """

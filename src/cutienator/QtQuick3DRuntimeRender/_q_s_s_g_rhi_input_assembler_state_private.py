@@ -20,9 +20,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QSSGRhiGraphicsPipelineState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
@@ -38,21 +39,18 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRhiInputAssemblerStatePrivate yet. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Every function of Qt's QSSGRhiInputAssemblerStatePrivate that has a ritual
+  and that Python can call so far, 1 name in all: 'get'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const InputAssemblerState
-    &QSSGRhiInputAssemblerStatePrivate::get(const
-    QSSGRhiGraphicsPipelineState &ps)': gives
-    'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no cute
-    class yet.
   - Qt's 'InputAssemblerState
     &QSSGRhiInputAssemblerStatePrivate::get(QSSGRhiGraphicsPipelineState
-    &ps)': gives 'QSSGRhiGraphicsPipelineState::InputAssemblerState', which
-    has no cute class yet.
+    &ps)': takes in Python what 'const InputAssemblerState
+    &QSSGRhiInputAssemblerStatePrivate::get(const
+    QSSGRhiGraphicsPipelineState &ps)' takes.
   - Qt's
     'QSSGRhiInputAssemblerStatePrivate::~QSSGRhiInputAssemblerStatePrivate(
     )': the destructor: Python removes its C++
@@ -71,14 +69,48 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRhiInputAssemblerStatePrivate back gives a copy
     the ritual made for Python, in a new cute
     QSSGRhiInputAssemblerStatePrivate.
-  - Each name of Qt's QSSGRhiInputAssemblerStatePrivate that has no cute
-    function yet, 'get', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGRhiGraphicsPipelineState)
+  def get(
+      ps: QSSGRhiGraphicsPipelineState,
+  ) -> QSSGRhiGraphicsPipelineState.InputAssemblerState:
+    """
+    Calls Qt's 'const InputAssemblerState
+    &QSSGRhiInputAssemblerStatePrivate::get(const
+    QSSGRhiGraphicsPipelineState &ps)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhiinputassemblerstateprivate.html#get
+
+    Parameters
+    ----------
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    QSSGRhiGraphicsPipelineState.InputAssemblerState
+      A new cute QSSGRhiGraphicsPipelineState::InputAssemblerState around the
+      copy Qt gave back. Python owns it.
+    """
+    #  const InputAssemblerState
+    #      &QSSGRhiInputAssemblerStatePrivate::get(const
+    #      QSSGRhiGraphicsPipelineState &ps)
+    address = Rituals.call(
+        'ritual_ZN33QSSGRhiInputAssemblerStatePrivate3getERK28QSSGRhiGraphi'
+        'csPipelineState',
+        CuteMixin._valueOf(ps),
+    )
+    return QSSGRhiGraphicsPipelineState.InputAssemblerState._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,28 +227,3 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    - Qt's 'const InputAssemblerState
-      &QSSGRhiInputAssemblerStatePrivate::get(const
-      QSSGRhiGraphicsPipelineState &ps)': gives
-      'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no cute
-      class yet.
-    - Qt's 'InputAssemblerState
-      &QSSGRhiInputAssemblerStatePrivate::get(QSSGRhiGraphicsPipelineState
-      &ps)': gives 'QSSGRhiGraphicsPipelineState::InputAssemblerState', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiInputAssemblerStatePrivate.get' has no cute function yet. "
-        "Qt's 'const InputAssemblerState "
-        "&QSSGRhiInputAssemblerStatePrivate::get(const "
-        "QSSGRhiGraphicsPipelineState &ps)': gives "
-        "'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no "
-        "cute class yet. Qt's 'InputAssemblerState "
-        "&QSSGRhiInputAssemblerStatePrivate::get(QSSGRhiGraphicsPipelineStat"
-        "e &ps)': gives "
-        "'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no "
-        "cute class yet.")

@@ -1,0 +1,46 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qv4bytecodegenerator_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN3QV44Moth17BytecodeGenerator1IC1Ev": ["address"],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I4type": ["int", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I4size": ["short", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I4size": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I8position": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I8position": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I4line": ["int", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I4line": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I9statement": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I9statement": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I13offsetForJump": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I13offsetForJump": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator1I11linkedLabel": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator1I11linkedLabel": [
+      "nothing", "address", "int"
+    ]
+  }
+}

@@ -72,11 +72,13 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
   - Qt's 'QPlatformAudioSource::~QPlatformAudioSource()': the destructor:
     Python never removes a C++ QPlatformAudioSource.
   - Qt's 'void QPlatformAudioSource::setNativePeriodFrames(std::
-    optional<NativePeriodFrames> a0)': takes a type Python has no way to hand
-    over yet.
+    optional<NativePeriodFrames> a0)': names the enum
+    'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be named
+    here.
   - Qt's 'std::optional<NativePeriodFrames>
-    QPlatformAudioSource::nativePeriodFrames()': gives a type Python has no
-    way to take yet.
+    QPlatformAudioSource::nativePeriodFrames()': gives the enum
+    'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be named
+    here.
   - Qt's 'void QPlatformAudioSource::start(AudioCallback &&a0)': takes a type
     Python has no way to hand over yet.
 
@@ -569,24 +571,29 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
   def nativePeriodFrames(*__, **_) -> Never:
     """
     Qt's 'std::optional<NativePeriodFrames>
-    QPlatformAudioSource::nativePeriodFrames()': gives a type Python has no
-    way to take yet.
+    QPlatformAudioSource::nativePeriodFrames()': gives the enum
+    'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be named
+    here.
     """
     raise NotImplementedError(
         "'QPlatformAudioSource.nativePeriodFrames' has no cute function "
         "yet. Qt's 'std::optional<NativePeriodFrames> "
-        "QPlatformAudioSource::nativePeriodFrames()': gives a type Python "
-        "has no way to take yet.")
+        "QPlatformAudioSource::nativePeriodFrames()': gives the enum "
+        "'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be "
+        "named here.")
 
   @staticmethod
   def setNativePeriodFrames(*__, **_) -> Never:
     """
     Qt's 'void QPlatformAudioSource::setNativePeriodFrames(std::
-    optional<NativePeriodFrames> a0)': takes a type Python has no way to hand
-    over yet.
+    optional<NativePeriodFrames> a0)': names the enum
+    'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be named
+    here.
     """
     raise NotImplementedError(
         "'QPlatformAudioSource.setNativePeriodFrames' has no cute function "
         "yet. Qt's 'void "
         "QPlatformAudioSource::setNativePeriodFrames(std::optional<NativePer"
-        "iodFrames> a0)': takes a type Python has no way to hand over yet.")
+        "iodFrames> a0)': names the enum "
+        "'QtMultimediaPrivate::NativePeriodFrames', whose class cannot be "
+        "named here.")

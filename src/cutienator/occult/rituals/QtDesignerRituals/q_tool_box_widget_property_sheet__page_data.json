@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtDesigner/6.12.0/QtDesigner/private/qdesigner_toolbox_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN27QToolBoxWidgetPropertySheet8PageDataC1Ev": ["address"],
+    "ritual_get_27QToolBoxWidgetPropertySheet8PageData4text": [
+      "address", "address"
+    ],
+    "ritual_set_27QToolBoxWidgetPropertySheet8PageData4text": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QToolBoxWidgetPropertySheet8PageData7tooltip": [
+      "address", "address"
+    ],
+    "ritual_set_27QToolBoxWidgetPropertySheet8PageData7tooltip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QToolBoxWidgetPropertySheet8PageData4icon": [
+      "address", "address"
+    ],
+    "ritual_set_27QToolBoxWidgetPropertySheet8PageData4icon": [
+      "nothing", "address", "address"
+    ]
+  }
+}

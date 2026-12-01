@@ -146,6 +146,9 @@ class Quick3DBuffer(Qt3DCore.QBuffer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::Quick::Quick3DBuffer'
+  #  The signals Qt declares in Qt3DCore::Quick::Quick3DBuffer, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('bufferDataChanged',)
 
   #  Fallback Variables
 

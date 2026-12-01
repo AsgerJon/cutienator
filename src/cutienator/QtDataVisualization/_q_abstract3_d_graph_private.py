@@ -25,11 +25,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstract3DAxis
+  from . import Abstract3DController, QAbstract3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  Abstract3DController = WAIT['Abstract3DController']
   QAbstract3DAxis = WAIT['QtDataVisualization:QAbstract3DAxis']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,14 +50,15 @@ class QAbstract3DGraphPrivate(QObject):
   -----------
 
   Every function of Qt's QAbstract3DGraphPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject',
-  'handleDevicePixelRatioChange', 'render', 'renderLater', 'renderNow',
-  'handleAxisXChanged', 'handleAxisYChanged', 'handleAxisZChanged'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QAbstract3DGraphPrivate that
-  Python can read are attributes, 7 in all: 'q_ptr', 'm_updatePending',
-  'm_context', 'm_visualController', 'm_devicePixelRatio',
-  'm_offscreenSurface', 'm_initialized'; see the section 'NAMESPACE'.
+  Python can call so far, 9 names in all: 'metaObject',
+  'setVisualController', 'handleDevicePixelRatioChange', 'render',
+  'renderLater', 'renderNow', 'handleAxisXChanged', 'handleAxisYChanged',
+  'handleAxisZChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QAbstract3DGraphPrivate that Python can read are attributes, 7 in all:
+  'q_ptr', 'm_updatePending', 'm_context', 'm_visualController',
+  'm_devicePixelRatio', 'm_offscreenSurface', 'm_initialized'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +73,8 @@ class QAbstract3DGraphPrivate(QObject):
   What has no ritual
   ------------------
 
-  6 of the 17 functions Qt declares: 3 leans on 'QAbstract3DGraphPrivate; 2
-  not a gap; 1 leans on 'Utils.
+  5 of the 17 functions Qt declares: 2 not a gap; 2 leans on
+  'QAbstract3DGraphPrivate; 1 leans on 'Utils.
 
   What to expect
   --------------
@@ -89,8 +91,8 @@ class QAbstract3DGraphPrivate(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstract3DGraphPrivate that has no cute function yet,
-    '__init__', 'renderToImage', 'setVisualController', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'renderToImage', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,6 +391,35 @@ class QAbstract3DGraphPrivate(QObject):
         'ritual_set_23QAbstract3DGraphPrivate13m_initialized', value,
     )
 
+  @overload(Abstract3DController)
+  @overload(NoneType)
+  def setVisualController(
+      self,
+      controller: Optional[Abstract3DController],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstract3DGraphPrivate::setVisualController(Abstract3DController
+    *controller)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstract3dgraphprivate.html#setVisualController
+
+    Parameters
+    ----------
+
+    controller : Optional[Abstract3DController]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstract3DGraphPrivate::setVisualController(Abstract3DController
+    #      *controller)
+    self.uglySide.call(
+        'ritual_ZN23QAbstract3DGraphPrivate19setVisualControllerEP20Abstrac'
+        't3DController',
+        self._addressOf(controller),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,21 +600,3 @@ class QAbstract3DGraphPrivate(QObject):
         "msaaSamples, const QSize &imageSize)': leans on "
         "'Utils::isOpenGLES()', which Qt's source does not mark for use "
         "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def setVisualController(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstract3DGraphPrivate::setVisualController(Abstract3DController
-    *controller)': leans on 'QAbstract3DGraphPrivate::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QAbstract3DGraphPrivate.setVisualController' has no cute function "
-        "yet. Qt's 'void "
-        "QAbstract3DGraphPrivate::setVisualController(Abstract3DController "
-        "*controller)': leans on "
-        "'QAbstract3DGraphPrivate::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")

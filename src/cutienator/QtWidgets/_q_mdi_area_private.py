@@ -54,37 +54,38 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QMdiAreaPrivate that has a ritual and that Python
-  can call so far, 17 names in all: 'q_func', '_q_closeTab', '_q_moveTab',
-  'resetActiveWindow', 'scrollBarsEnabled', 'lastWindowAboutToBeDestroyed',
+  can call so far, 21 names in all: 'q_func', '_q_closeTab', '_q_moveTab',
+  'resetActiveWindow', 'updateScrollBars', 'internalRaise',
+  'scrollBarsEnabled', 'lastWindowAboutToBeDestroyed',
   'setChildActivationEnabled', 'resizeToMinimumTileSize',
-  'scrollBarPolicyChanged', 'highlightNextSubWindow', 'subWindowList',
-  'disconnectSubWindow', 'startResizeTimer', 'startTabToPreviousTimer',
-  'windowStaysOnTop', 'isExplicitlyDeactivated', 'hideRubberBand'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QMdiAreaPrivate that Python can read are attributes, 28 in all: 'cascader',
-  'regularTiler', 'iconTiler', 'placer', 'rubberBand',
-  'pendingRearrangements', 'indicesToActivatedChildren', 'background',
-  'activationOrder', 'options', 'viewMode', 'documentMode', 'tabsClosable',
-  'tabsMovable', 'tabShape', 'tabPosition', 'ignoreGeometryChange',
-  'ignoreWindowStateChange', 'isActivated', 'isSubWindowsTiled',
-  'showActiveWindowMaximized', 'tileCalledFromResizeEvent',
-  'updatesDisabledByUs', 'inViewModeChange', 'indexToNextWindow',
-  'indexToPreviousWindow', 'indexToHighlighted', 'indexToLastActiveTab'; see
-  the section 'NAMESPACE'.
+  'scrollBarPolicyChanged', 'nextVisibleSubWindow', 'highlightNextSubWindow',
+  'subWindowList', 'disconnectSubWindow', 'startResizeTimer',
+  'startTabToPreviousTimer', 'windowStaysOnTop', 'isExplicitlyDeactivated',
+  'showRubberBandFor', 'hideRubberBand'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QMdiAreaPrivate that Python
+  can read are attributes, 29 in all: 'cascader', 'regularTiler',
+  'iconTiler', 'placer', 'rubberBand', 'tabBar', 'pendingRearrangements',
+  'indicesToActivatedChildren', 'background', 'activationOrder', 'options',
+  'viewMode', 'documentMode', 'tabsClosable', 'tabsMovable', 'tabShape',
+  'tabPosition', 'ignoreGeometryChange', 'ignoreWindowStateChange',
+  'isActivated', 'isSubWindowsTiled', 'showActiveWindowMaximized',
+  'tileCalledFromResizeEvent', 'updatesDisabledByUs', 'inViewModeChange',
+  'indexToNextWindow', 'indexToPreviousWindow', 'indexToHighlighted',
+  'indexToLastActiveTab'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QMdiArea *QMdiAreaPrivate::q_func() const': takes in Python
     what 'QMdiArea *QMdiAreaPrivate::q_func()' takes.
-  - Qt's 'reads the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar':
-    gives 'QMdiAreaTabBar', which has no cute class yet.
+  - Qt's 'writes the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  20 of the 39 functions Qt declares: 14 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 5 leans on
+  16 of the 39 functions Qt declares: 8 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 7 leans on
   'QMdiSubWindowPrivate; 1 leans on 'QMdiAreaPrivate.
 
   What to expect
@@ -102,11 +103,10 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     '_q_currentTabChanged', '_q_deactivateAllWindows',
     '_q_processWindowStateChanged', 'activateCurrentWindow',
     'activateHighlightedWindow', 'activateWindow', 'appendChild',
-    'arrangeMinimizedSubWindows', 'emitWindowActivated', 'internalRaise',
-    'nextVisibleSubWindow', 'place', 'rearrange', 'refreshTabBar',
-    'setActive', 'setViewMode', 'showRubberBandFor', 'updateActiveWindow',
-    'updateScrollBars', 'updateTabBarGeometry', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'arrangeMinimizedSubWindows', 'emitWindowActivated', 'place',
+    'rearrange', 'refreshTabBar', 'setActive', 'setViewMode',
+    'updateActiveWindow', 'updateTabBarGeometry', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +141,7 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   iconTiler = Field()
   placer = Field()
   rubberBand = Field()
+  tabBar = Field()
   pendingRearrangements = Field()
   indicesToActivatedChildren = Field()
   background = Field()
@@ -219,6 +220,14 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     address = self.uglySide.call('ritual_get_15QMdiAreaPrivate10rubberBand')
     from . import QRubberBand
     return QRubberBand._cuteAt(address)
+
+  @tabBar.GET
+  def _getTabBar(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMdiAreaTabBar * QMdiAreaPrivate::tabBar'.
+    """
+    #  reads the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar
+    return self.uglySide.call('ritual_get_15QMdiAreaPrivate6tabBar')
 
   @pendingRearrangements.GET
   def _getPendingRearrangements(self) -> QList[QMdi.Rearranger]:
@@ -482,6 +491,57 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     return self.uglySide.call(
         'ritual_ZNK15QMdiAreaPrivate28lastWindowAboutToBeDestroyedEv',
     )
+
+  @overload(int, QMdiArea.WindowOrder)
+  @overload(int, QMdiArea.WindowOrder, int)
+  @overload(int, QMdiArea.WindowOrder, int, int)
+  def nextVisibleSubWindow(
+      self,
+      increaseFactor: int,
+      order: QMdiArea.WindowOrder,
+      removed: int = -1,
+      fromIndex: int = -1,
+  ) -> Optional[QMdiSubWindow]:
+    """
+    Calls Qt's 'QMdiSubWindow *QMdiAreaPrivate::nextVisibleSubWindow(int
+    increaseFactor, QMdiArea::WindowOrder a1, int removed, int fromIndex)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdiareaprivate.html#nextVisibleSubWindow
+
+    Parameters
+    ----------
+
+    increaseFactor : int
+      Passed on as it is.
+
+    order : QMdiArea.WindowOrder
+      Passed on as its number.
+
+    removed : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    fromIndex : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    Optional[QMdiSubWindow]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QMdiSubWindow *QMdiAreaPrivate::nextVisibleSubWindow(int
+    #      increaseFactor, QMdiArea::WindowOrder a1, int removed, int
+    #      fromIndex) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QMdiAreaPrivate20nextVisibleSubWindowEiN8QMdiArea11Win'
+        'dowOrderEii',
+        increaseFactor, order.value, removed, fromIndex,
+    )
+    from . import QMdiSubWindow
+    return QMdiSubWindow._cuteAt(address)
 
   @overload(QMdiArea.WindowOrder)
   @overload(QMdiArea.WindowOrder, bool)
@@ -1104,6 +1164,38 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
         self._addressOf(child),
     )
 
+  def updateScrollBars(self) -> None:
+    """
+    Calls Qt's 'void QMdiAreaPrivate::updateScrollBars()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdiareaprivate.html#updateScrollBars
+    """
+    #  void QMdiAreaPrivate::updateScrollBars()
+    self.uglySide.call('ritual_ZN15QMdiAreaPrivate16updateScrollBarsEv')
+
+  @overload(QMdiSubWindow)
+  @overload(NoneType)
+  def internalRaise(self, child: Optional[QMdiSubWindow]) -> None:
+    """
+    Calls Qt's 'void QMdiAreaPrivate::internalRaise(QMdiSubWindow *child)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdiareaprivate.html#internalRaise
+
+    Parameters
+    ----------
+
+    child : Optional[QMdiSubWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMdiAreaPrivate::internalRaise(QMdiSubWindow *child) const
+    self.uglySide.call(
+        'ritual_ZNK15QMdiAreaPrivate13internalRaiseEP13QMdiSubWindow',
+        self._addressOf(child),
+    )
+
   @overload(QSize, int)
   def resizeToMinimumTileSize(
       self,
@@ -1240,6 +1332,29 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
         'ritual_ZN15QMdiAreaPrivate23startTabToPreviousTimerEv',
     )
 
+  @overload(QMdiSubWindow)
+  @overload(NoneType)
+  def showRubberBandFor(self, subWindow: Optional[QMdiSubWindow]) -> None:
+    """
+    Calls Qt's 'void QMdiAreaPrivate::showRubberBandFor(QMdiSubWindow
+    *subWindow)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdiareaprivate.html#showRubberBandFor
+
+    Parameters
+    ----------
+
+    subWindow : Optional[QMdiSubWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMdiAreaPrivate::showRubberBandFor(QMdiSubWindow *subWindow)
+    self.uglySide.call(
+        'ritual_ZN15QMdiAreaPrivate17showRubberBandForEP13QMdiSubWindow',
+        self._addressOf(subWindow),
+    )
+
   def hideRubberBand(self) -> None:
     """
     Calls Qt's 'void QMdiAreaPrivate::hideRubberBand()'.
@@ -1253,16 +1368,17 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   @staticmethod
   def _q_currentTabChanged(*__, **_) -> Never:
     """
-    Qt's 'void QMdiAreaPrivate::_q_currentTabChanged(int index)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QMdiAreaTabBar'.
+    Qt's 'void QMdiAreaPrivate::_q_currentTabChanged(int index)': leans on
+    'QMdiSubWindowPrivate::showButtonsInMenuBar(QMenuBar*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QMdiAreaPrivate._q_currentTabChanged' has no cute function yet. "
-        "Qt's 'void QMdiAreaPrivate::_q_currentTabChanged(int index)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QMdiAreaTabBar'.")
+        "Qt's 'void QMdiAreaPrivate::_q_currentTabChanged(int index)': "
+        "leans on 'QMdiSubWindowPrivate::showButtonsInMenuBar(QMenuBar*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def _q_deactivateAllWindows(*__, **_) -> Never:
@@ -1378,46 +1494,17 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   def emitWindowActivated(*__, **_) -> Never:
     """
     Qt's 'void QMdiAreaPrivate::emitWindowActivated(QMdiSubWindow *child)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QMdiAreaTabBar'.
+    leans on 'QMdiSubWindowPrivate::showButtonsInMenuBar(QMenuBar*)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QMdiAreaPrivate.emitWindowActivated' has no cute function yet. "
         "Qt's 'void QMdiAreaPrivate::emitWindowActivated(QMdiSubWindow "
-        "*child)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QMdiAreaTabBar'.")
-
-  @staticmethod
-  def internalRaise(*__, **_) -> Never:
-    """
-    Qt's 'void QMdiAreaPrivate::internalRaise(QMdiSubWindow *child) const':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'sanityCheck'.
-    """
-    raise NotImplementedError(
-        "'QMdiAreaPrivate.internalRaise' has no cute function yet. Qt's "
-        "'void QMdiAreaPrivate::internalRaise(QMdiSubWindow *child) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'sanityCheck'.")
-
-  @staticmethod
-  def nextVisibleSubWindow(*__, **_) -> Never:
-    """
-    Qt's 'QMdiSubWindow *QMdiAreaPrivate::nextVisibleSubWindow(int
-    increaseFactor, QMdiArea::WindowOrder a1, int removed, int fromIndex)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'setIndex'.
-    """
-    raise NotImplementedError(
-        "'QMdiAreaPrivate.nextVisibleSubWindow' has no cute function yet. "
-        "Qt's 'QMdiSubWindow *QMdiAreaPrivate::nextVisibleSubWindow(int "
-        "increaseFactor, QMdiArea::WindowOrder a1, int removed, int "
-        "fromIndex) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'setIndex'.")
+        "*child)': leans on "
+        "'QMdiSubWindowPrivate::showButtonsInMenuBar(QMenuBar*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def place(*__, **_) -> Never:
@@ -1451,13 +1538,13 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     """
     Qt's 'void QMdiAreaPrivate::refreshTabBar()': Qt's library has no name
     for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QMdiAreaTabBar'.
+    use of undeclared identifier '_q_tb_tabBarShapeFrom'.
     """
     raise NotImplementedError(
         "'QMdiAreaPrivate.refreshTabBar' has no cute function yet. Qt's "
         "'void QMdiAreaPrivate::refreshTabBar()': Qt's library has no name "
         "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type 'QMdiAreaTabBar'.")
+        "its file: use of undeclared identifier '_q_tb_tabBarShapeFrom'.")
 
   @staticmethod
   def setActive(*__, **_) -> Never:
@@ -1481,29 +1568,15 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     """
     Qt's 'void QMdiAreaPrivate::setViewMode(QMdiArea::ViewMode mode)': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: allocation of incomplete type 'QMdiAreaTabBar'.
+    apart from its file: use of undeclared identifier
+    '_q_tb_tabBarShapeFrom'.
     """
     raise NotImplementedError(
         "'QMdiAreaPrivate.setViewMode' has no cute function yet. Qt's 'void "
         "QMdiAreaPrivate::setViewMode(QMdiArea::ViewMode mode)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: allocation of incomplete type "
-        "'QMdiAreaTabBar'.")
-
-  @staticmethod
-  def showRubberBandFor(*__, **_) -> Never:
-    """
-    Qt's 'void QMdiAreaPrivate::showRubberBandFor(QMdiSubWindow *subWindow)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QMdiAreaTabBar'.
-    """
-    raise NotImplementedError(
-        "'QMdiAreaPrivate.showRubberBandFor' has no cute function yet. Qt's "
-        "'void QMdiAreaPrivate::showRubberBandFor(QMdiSubWindow "
-        "*subWindow)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QMdiAreaTabBar'.")
+        "compile apart from its file: use of undeclared identifier "
+        "'_q_tb_tabBarShapeFrom'.")
 
   @staticmethod
   def updateActiveWindow(*__, **_) -> Never:
@@ -1519,20 +1592,6 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
         "bool activeRemoved)': Qt's library has no name for it, and its "
         "code in Qt's source does not compile apart from its file: no "
         "matching constructor for initialization of 'const QSignalBlocker'.")
-
-  @staticmethod
-  def updateScrollBars(*__, **_) -> Never:
-    """
-    Qt's 'void QMdiAreaPrivate::updateScrollBars()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'useScrollBar'; did you mean 'QScrollBar'?.
-    """
-    raise NotImplementedError(
-        "'QMdiAreaPrivate.updateScrollBars' has no cute function yet. Qt's "
-        "'void QMdiAreaPrivate::updateScrollBars()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'useScrollBar'; did "
-        "you mean 'QScrollBar'?.")
 
   @staticmethod
   def updateTabBarGeometry(*__, **_) -> Never:

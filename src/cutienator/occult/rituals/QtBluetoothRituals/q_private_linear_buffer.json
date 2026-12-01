@@ -18,6 +18,15 @@
     "ritual_ZN20QPrivateLinearBuffer8readLineEPcx": ["long long", "address", "address", "long long"],
     "ritual_ZNK20QPrivateLinearBuffer11canReadLineEv": ["bool", "address"],
     "ritual_ZN20QPrivateLinearBuffer9ungetCharEc": ["nothing", "address", "char"],
-    "ritual_ZN20QPrivateLinearBuffer10ungetBlockEPKcx": ["nothing", "address", "chars", "long long"]
+    "ritual_ZN20QPrivateLinearBuffer10ungetBlockEPKcx": ["nothing", "address", "chars", "long long"],
+    "ritual_ZN20QPrivateLinearBufferC1Ev": ["address"],
+    "ritual_get_20QPrivateLinearBuffer3len": ["long long", "address"],
+    "ritual_set_20QPrivateLinearBuffer3len": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QPrivateLinearBuffer8capacity": ["size_t", "address"],
+    "ritual_set_20QPrivateLinearBuffer8capacity": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

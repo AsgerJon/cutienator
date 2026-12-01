@@ -24,7 +24,7 @@ from ..QtCore import QObject
 from . import QAudioDecoder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QIODevice, QMetaObject, QUrl
   from . import QAudioBuffer, QAudioFormat
@@ -53,15 +53,17 @@ class QPlatformAudioDecoder(QObject):
   -----------
 
   Every function of Qt's QPlatformAudioDecoder that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'tr', 'source',
+  Python can call so far, 27 names in all: 'metaObject', 'tr', 'source',
   'setSource', 'sourceDevice', 'setSourceDevice', 'start', 'stop',
-  'audioFormat', 'setAudioFormat', 'read', 'bufferAvailable',
-  'formatChanged', 'sourceChanged', 'error', 'clearError', 'bufferReady',
-  'bufferAvailableChanged', 'setIsDecoding', 'finished', 'isDecoding',
-  'errorString', 'canReadQrc'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QPlatformAudioDecoder that Python can
-  read are attributes, 5 in all: 'q', 'm_error', 'm_errorString',
-  'm_isDecoding', 'm_bufferAvailable'; see the section 'NAMESPACE'.
+  'audioFormat', 'setAudioFormat', 'read', 'bufferAvailable', 'position',
+  'duration', 'formatChanged', 'sourceChanged', 'error', 'clearError',
+  'bufferReady', 'bufferAvailableChanged', 'setIsDecoding', 'finished',
+  'isDecoding', 'positionChanged', 'durationChanged', 'errorString',
+  'canReadQrc'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QPlatformAudioDecoder that Python can read are
+  attributes, 7 in all: 'q', 'm_duration', 'm_position', 'm_error',
+  'm_errorString', 'm_isDecoding', 'm_bufferAvailable'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,24 +72,14 @@ class QPlatformAudioDecoder(QObject):
     Qt's own inner workings.
   - Qt's 'int QPlatformAudioDecoder::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'std::chrono::milliseconds QPlatformAudioDecoder::position() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'std::chrono::milliseconds QPlatformAudioDecoder::duration() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void
-    QPlatformAudioDecoder::positionChanged(std::chrono::milliseconds a0)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QPlatformAudioDecoder::durationChanged(std::chrono::milliseconds a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QPlatformAudioDecoder::~QPlatformAudioDecoder()': the destructor:
     Python never removes a C++ QPlatformAudioDecoder.
-  - Qt's 'reads the data member std::chrono::milliseconds
-    QPlatformAudioDecoder::m_duration': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member std::chrono::milliseconds
-    QPlatformAudioDecoder::m_position': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member std::chrono::milliseconds
+    QPlatformAudioDecoder::m_duration': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member std::chrono::milliseconds
+    QPlatformAudioDecoder::m_position': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -108,9 +100,6 @@ class QPlatformAudioDecoder(QObject):
   - Qt tells when it has removed the C++ QPlatformAudioDecoder. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformAudioDecoder that has no cute function yet,
-    'duration', 'durationChanged', 'position', 'positionChanged', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +241,8 @@ class QPlatformAudioDecoder(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   q = Field()
+  m_duration = Field()
+  m_position = Field()
   m_error = Field()
   m_errorString = Field()
   m_isDecoding = Field()
@@ -271,6 +262,30 @@ class QPlatformAudioDecoder(QObject):
     #  reads the data member QAudioDecoder * QPlatformAudioDecoder::q
     address = self.uglySide.call('ritual_get_21QPlatformAudioDecoder1q')
     return QAudioDecoder._cuteAt(address)
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::milliseconds
+    QPlatformAudioDecoder::m_duration'.
+    """
+    #  reads the data member std::chrono::milliseconds
+    #      QPlatformAudioDecoder::m_duration
+    return self.uglySide.call(
+        'ritual_get_21QPlatformAudioDecoder10m_duration',
+    )
+
+  @m_position.GET
+  def _getM_position(self) -> int:
+    """
+    Reads Qt's data member 'std::chrono::milliseconds
+    QPlatformAudioDecoder::m_position'.
+    """
+    #  reads the data member std::chrono::milliseconds
+    #      QPlatformAudioDecoder::m_position
+    return self.uglySide.call(
+        'ritual_get_21QPlatformAudioDecoder10m_position',
+    )
 
   @m_error.GET
   def _getM_error(self) -> QAudioDecoder.Error:
@@ -408,6 +423,42 @@ class QPlatformAudioDecoder(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK21QPlatformAudioDecoder15bufferAvailableEv'
     return self.uglySide.call(ritual)
+
+  def position(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds QPlatformAudioDecoder::position()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudiodecoder.html#position
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QPlatformAudioDecoder::position() const
+    return self.uglySide.call('ritual_ZNK21QPlatformAudioDecoder8positionEv')
+
+  def duration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds QPlatformAudioDecoder::duration()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudiodecoder.html#duration
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QPlatformAudioDecoder::duration() const
+    return self.uglySide.call('ritual_ZNK21QPlatformAudioDecoder8durationEv')
 
   def isDecoding(self) -> bool:
     """
@@ -827,50 +878,50 @@ class QPlatformAudioDecoder(QObject):
     #  void QPlatformAudioDecoder::finished()
     self.uglySide.call('ritual_ZN21QPlatformAudioDecoder8finishedEv')
 
-  @staticmethod
-  def duration(*__, **_) -> Never:
+  @overload(int)
+  def positionChanged(self, position: int) -> None:
     """
-    Qt's 'std::chrono::milliseconds QPlatformAudioDecoder::duration() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioDecoder.duration' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QPlatformAudioDecoder::duration() "
-        "const': gives a type Python has no way to take yet.")
+    Calls Qt's 'void
+    QPlatformAudioDecoder::positionChanged(std::chrono::milliseconds a0)'.
 
-  @staticmethod
-  def durationChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QPlatformAudioDecoder::durationChanged(std::chrono::milliseconds a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioDecoder.durationChanged' has no cute function yet. "
-        "Qt's 'void "
-        "QPlatformAudioDecoder::durationChanged(std::chrono::milliseconds "
-        "a0)': takes a type Python has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudiodecoder.html#positionChanged
 
-  @staticmethod
-  def position(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QPlatformAudioDecoder::position() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioDecoder.position' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QPlatformAudioDecoder::position() "
-        "const': gives a type Python has no way to take yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def positionChanged(*__, **_) -> Never:
+    position : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
     """
-    Qt's 'void
-    QPlatformAudioDecoder::positionChanged(std::chrono::milliseconds a0)':
-    takes a type Python has no way to hand over yet.
+    #  void QPlatformAudioDecoder::positionChanged(std::chrono::milliseconds
+    #      a0)
+    self.uglySide.call(
+        'ritual_ZN21QPlatformAudioDecoder15positionChangedENSt6chrono8durat'
+        'ionIlSt5ratioILl1ELl1000EEEE',
+        position,
+    )
+
+  @overload(int)
+  def durationChanged(self, duration: int) -> None:
     """
-    raise NotImplementedError(
-        "'QPlatformAudioDecoder.positionChanged' has no cute function yet. "
-        "Qt's 'void "
-        "QPlatformAudioDecoder::positionChanged(std::chrono::milliseconds "
-        "a0)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void
+    QPlatformAudioDecoder::durationChanged(std::chrono::milliseconds a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudiodecoder.html#durationChanged
+
+    Parameters
+    ----------
+
+    duration : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QPlatformAudioDecoder::durationChanged(std::chrono::milliseconds
+    #      a0)
+    self.uglySide.call(
+        'ritual_ZN21QPlatformAudioDecoder15durationChangedENSt6chrono8durat'
+        'ionIlSt5ratioILl1ELl1000EEEE',
+        duration,
+    )

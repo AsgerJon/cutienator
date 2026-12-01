@@ -108,6 +108,9 @@ class QQmlDMAbstractItemModelData(QQmlDelegateModelItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDMAbstractItemModelData'
+  #  The signals Qt declares in QQmlDMAbstractItemModelData, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('modelDataChanged',)
 
   #  Fallback Variables
 
@@ -304,11 +307,14 @@ class QQmlDMAbstractItemModelData(QQmlDelegateModelItem):
     """
     #  void QQmlDMAbstractItemModelData::setValue(const QString &role, const
     #      QVariant &value)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27QQmlDMAbstractItemModelData8setValueERK7QStringRK8QVari'
-        'ant',
-        role, self._valueOf(value),
-    )
+        'ant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QQmlDMAbstractItemModelData8setValueERK7QStringRK'
+          '8QVariant')
+    self.uglySide.call(ritual, role, self._valueOf(value))
 
   @overload(int, QVariant)
   def setValue(self, role: int, value: QVariant) -> None:

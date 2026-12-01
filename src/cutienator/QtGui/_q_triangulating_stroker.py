@@ -25,7 +25,7 @@ from ..QtCore import Qt
 from . import QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QRectF
   from . import QPen, QVectorPath
@@ -47,20 +47,19 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTriangulatingStroker that has a ritual and that
-  Python can call so far, 11 names in all: 'process', 'vertexCount',
-  'setInvScale', 'emitLineSegment', 'moveTo', 'lineTo', 'cubicTo', 'join',
-  'normalVector', 'endCap', 'endCapOrJoinClosed'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QTriangulatingStroker
-  that Python can read are attributes, 14 in all: 'm_cx', 'm_cy', 'm_nvx',
-  'm_nvy', 'm_width', 'm_miter_limit', 'm_roundness', 'm_sin_theta',
-  'm_cos_theta', 'm_inv_scale', 'm_curvyness_mul', 'm_curvyness_add',
-  'm_join_style', 'm_cap_style'; see the section 'NAMESPACE'.
+  Python can call so far, 12 names in all: 'process', 'vertexCount',
+  'vertices', 'setInvScale', 'emitLineSegment', 'moveTo', 'lineTo',
+  'cubicTo', 'join', 'normalVector', 'endCap', 'endCapOrJoinClosed'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTriangulatingStroker that Python can read are attributes, 14 in all:
+  'm_cx', 'm_cy', 'm_nvx', 'm_nvy', 'm_width', 'm_miter_limit',
+  'm_roundness', 'm_sin_theta', 'm_cos_theta', 'm_inv_scale',
+  'm_curvyness_mul', 'm_curvyness_add', 'm_join_style', 'm_cap_style'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const float *QTriangulatingStroker::vertices() const': gives
-    'float', which has no cute class yet.
   - Qt's 'void QTriangulatingStroker::arcPoints(float cx, float cy, float
     fromX, float fromY, float toX, float toY, QVarLengthArray<float>
     &points)': names 'QVarLengthArray<float>', which has no cute class yet.
@@ -77,8 +76,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTriangulatingStroker.
   - Each name of Qt's QTriangulatingStroker that has no cute function yet,
-    'arcPoints', 'vertices', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'arcPoints', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +268,23 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK21QTriangulatingStroker11vertexCountEv',
     )
+
+  def vertices(self) -> Optional[int]:
+    """
+    Calls Qt's 'const float *QTriangulatingStroker::vertices() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtriangulatingstroker.html#vertices
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const float *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const float *QTriangulatingStroker::vertices() const
+    return self.uglySide.call('ritual_ZNK21QTriangulatingStroker8verticesEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -593,8 +609,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
         x, y, nx, ny,
     )
 
-  @overload(list)
-  def moveTo(self, pts: list) -> None:
+  @overload(object)
+  def moveTo(self, pts: object) -> None:
     """
     Calls Qt's 'void QTriangulatingStroker::moveTo(const qreal *pts)'.
 
@@ -603,18 +619,19 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pts : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    pts : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QTriangulatingStroker::moveTo(const qreal *pts)
-    pts = (ctypes.c_double * len(pts))(*pts)
-    self.uglySide.call(
-        'ritual_ZN21QTriangulatingStroker6moveToEPKd', ctypes.addressof(pts),
-    )
+    pts = self._memoryOf(pts, ctypes.c_double, False)
+    self.uglySide.call('ritual_ZN21QTriangulatingStroker6moveToEPKd', pts[0])
 
-  @overload(list)
-  def lineTo(self, pts: list) -> None:
+  @overload(object)
+  def lineTo(self, pts: object) -> None:
     """
     Calls Qt's 'void QTriangulatingStroker::lineTo(const qreal *pts)'.
 
@@ -623,18 +640,19 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pts : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    pts : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QTriangulatingStroker::lineTo(const qreal *pts)
-    pts = (ctypes.c_double * len(pts))(*pts)
-    self.uglySide.call(
-        'ritual_ZN21QTriangulatingStroker6lineToEPKd', ctypes.addressof(pts),
-    )
+    pts = self._memoryOf(pts, ctypes.c_double, False)
+    self.uglySide.call('ritual_ZN21QTriangulatingStroker6lineToEPKd', pts[0])
 
-  @overload(list)
-  def cubicTo(self, pts: list) -> None:
+  @overload(object)
+  def cubicTo(self, pts: object) -> None:
     """
     Calls Qt's 'void QTriangulatingStroker::cubicTo(const qreal *pts)'.
 
@@ -643,19 +661,21 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pts : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    pts : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QTriangulatingStroker::cubicTo(const qreal *pts)
-    pts = (ctypes.c_double * len(pts))(*pts)
+    pts = self._memoryOf(pts, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN21QTriangulatingStroker7cubicToEPKd',
-        ctypes.addressof(pts),
+        'ritual_ZN21QTriangulatingStroker7cubicToEPKd', pts[0],
     )
 
-  @overload(list)
-  def join(self, pts: list) -> None:
+  @overload(object)
+  def join(self, pts: object) -> None:
     """
     Calls Qt's 'void QTriangulatingStroker::join(const qreal *pts)'.
 
@@ -664,15 +684,16 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pts : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    pts : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QTriangulatingStroker::join(const qreal *pts)
-    pts = (ctypes.c_double * len(pts))(*pts)
-    self.uglySide.call(
-        'ritual_ZN21QTriangulatingStroker4joinEPKd', ctypes.addressof(pts),
-    )
+    pts = self._memoryOf(pts, ctypes.c_double, False)
+    self.uglySide.call('ritual_ZN21QTriangulatingStroker4joinEPKd', pts[0])
 
   @overload(float, float, float, float)
   def normalVector(
@@ -720,8 +741,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     )
     return nx.value, ny.value
 
-  @overload(list)
-  def endCap(self, pts: list) -> None:
+  @overload(object)
+  def endCap(self, pts: object) -> None:
     """
     Calls Qt's 'void QTriangulatingStroker::endCap(const qreal *pts)'.
 
@@ -730,21 +751,22 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pts : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    pts : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QTriangulatingStroker::endCap(const qreal *pts)
-    pts = (ctypes.c_double * len(pts))(*pts)
-    self.uglySide.call(
-        'ritual_ZN21QTriangulatingStroker6endCapEPKd', ctypes.addressof(pts),
-    )
+    pts = self._memoryOf(pts, ctypes.c_double, False)
+    self.uglySide.call('ritual_ZN21QTriangulatingStroker6endCapEPKd', pts[0])
 
-  @overload(list, list, bool, bool)
+  @overload(object, object, bool, bool)
   def endCapOrJoinClosed(
       self,
-      start: list,
-      cur: list,
+      start: object,
+      cur: object,
       implicitClose: bool,
       endsAtStart: bool,
   ) -> None:
@@ -758,13 +780,19 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    start : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    start : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    cur : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    cur : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     implicitClose : bool
       Passed on as it is.
@@ -774,12 +802,11 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     """
     #  void QTriangulatingStroker::endCapOrJoinClosed(const qreal *start,
     #      const qreal *cur, bool implicitClose, bool endsAtStart)
-    start = (ctypes.c_double * len(start))(*start)
-    cur = (ctypes.c_double * len(cur))(*cur)
+    start = self._memoryOf(start, ctypes.c_double, False)
+    cur = self._memoryOf(cur, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZN21QTriangulatingStroker18endCapOrJoinClosedEPKdS1_bb',
-        ctypes.addressof(start), ctypes.addressof(cur), implicitClose,
-        endsAtStart,
+        start[0], cur[0], implicitClose, endsAtStart,
     )
 
   @staticmethod
@@ -795,14 +822,3 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
         "fromX, float fromY, float toX, float toY, QVarLengthArray<float> "
         "&points)': names 'QVarLengthArray<float>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def vertices(*__, **_) -> Never:
-    """
-    Qt's 'const float *QTriangulatingStroker::vertices() const': gives
-    'float', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.vertices' has no cute function yet. Qt's "
-        "'const float *QTriangulatingStroker::vertices() const': gives "
-        "'float', which has no cute class yet.")

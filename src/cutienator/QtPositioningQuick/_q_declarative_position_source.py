@@ -30,11 +30,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtPositioning import QGeoPositionInfo, QGeoPositionInfoSource
-  from . import QDeclarativePosition
+  from . import QDeclarativePluginParameter, QDeclarativePosition
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeclarativePluginParameter = WAIT['QDeclarativePluginParameter']
   QGeoPositionInfo = WAIT['QGeoPositionInfo']
   QGeoPositionInfoSource = WAIT['QGeoPositionInfoSource']
   QVariant = WAIT['QVariant']
@@ -58,7 +59,7 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QDeclarativePositionSource that has a ritual and
-  that Python can call so far, 47 names in all: 'metaObject', 'tr',
+  that Python can call so far, 51 names in all: 'metaObject', 'tr',
   'setUpdateInterval', 'setActive', 'setPreferredPositioningMethods', 'name',
   'setName', 'updateInterval', 'isActive', 'isValid', 'position',
   'supportedPositioningMethods', 'preferredPositioningMethods',
@@ -69,7 +70,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   'preferredPositioningMethodsChanged', 'sourceErrorChanged', 'nameChanged',
   'validityChanged', 'positionUpdateReceived', 'onParameterInitialized',
   'notifySupportedPositioningMethodsChanged', 'setPosition', 'setSource',
-  'parametersReady', 'tryAttach', 'isValidActualComputation',
+  'parametersReady', 'tryAttach', 'parameter_append', 'parameter_count',
+  'parameter_at', 'parameter_clear', 'isValidActualComputation',
   'supportedMethodsActualComputation', 'executeStart',
   '_qt_property_m_sourceName_offset', '_qt_property_m_active_offset',
   '_qt_property_m_position_offset', '_qt_property_m_sourceError_offset',
@@ -96,40 +98,33 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     to take yet.
   - Qt's 'QBindable<PositioningMethods>
     QDeclarativePositionSource::bindableSupportedPositioningMethods() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QDeclarativePositionSource::PositioningMethods>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<SourceError>
-    QDeclarativePositionSource::bindableSourceError() const': gives a type
-    Python has no way to take yet.
+    QDeclarativePositionSource::bindableSourceError() const': gives a binding
+    of Qt's properties, 'QBindable<QDeclarativePositionSource::SourceError>',
+    which has no cute class: the property is read and written by its own
+    getter and setter.
   - Qt's 'QBindable<bool> QDeclarativePositionSource::bindableIsValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QString> QDeclarativePositionSource::bindableName()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QString>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QDeclarativePosition *>
-    QDeclarativePositionSource::bindablePosition() const': gives a type
-    Python has no way to take yet.
+    QDeclarativePositionSource::bindablePosition() const': gives a binding of
+    Qt's properties, 'QBindable<QDeclarativePosition *>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<bool> QDeclarativePositionSource::bindableActive()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'void QDeclarativePositionSource::sourceErrorReceived(const
     QGeoPositionInfoSource::Error error)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'void QDeclarativePositionSource::parameter_append(
-    QQmlListProperty<QDeclarativePluginParameter> *prop,
-    QDeclarativePluginParameter *mapObject)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-  - Qt's 'qsizetype QDeclarativePositionSource::parameter_count(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-  - Qt's 'QDeclarativePluginParameter
-    *QDeclarativePositionSource::parameter_at(
-    QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype index)':
-    names 'QQmlListProperty<QDeclarativePluginParameter>', which has no cute
-    class yet.
-  - Qt's 'void QDeclarativePositionSource::parameter_clear(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -153,8 +148,7 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   - Each name of Qt's QDeclarativePositionSource that has no cute function
     yet, 'bindableActive', 'bindableIsValid', 'bindableName',
     'bindablePosition', 'bindableSourceError',
-    'bindableSupportedPositioningMethods', 'parameter_append',
-    'parameter_at', 'parameter_clear', 'parameter_count', 'parameters',
+    'bindableSupportedPositioningMethods', 'parameters',
     'sourceErrorReceived', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -235,6 +229,142 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.call(
         'ritual_ZN26QDeclarativePositionSource2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  @overload(int, QDeclarativePluginParameter)
+  @overload(int, NoneType)
+  @overload(NoneType, QDeclarativePluginParameter)
+  @overload(NoneType, NoneType)
+  def parameter_append(
+      prop: Optional[int],
+      mapObject: Optional[QDeclarativePluginParameter],
+  ) -> None:
+    """
+    Calls Qt's 'void QDeclarativePositionSource::parameter_append(
+    QQmlListProperty<QDeclarativePluginParameter> *prop,
+    QDeclarativePluginParameter *mapObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepositionsource.html#parameter_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    mapObject : Optional[QDeclarativePluginParameter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDeclarativePositionSource::parameter_append(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop,
+    #      QDeclarativePluginParameter *mapObject)
+    Rituals.call(
+        'ritual_ZN26QDeclarativePositionSource16parameter_appendEP16QQmlLis'
+        'tPropertyI27QDeclarativePluginParameterEPS1_',
+        prop, CuteMixin._addressOf(mapObject),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def parameter_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QDeclarativePositionSource::parameter_count(
+    QQmlListProperty<QDeclarativePluginParameter> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepositionsource.html#parameter_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype QDeclarativePositionSource::parameter_count(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop)
+    return Rituals.call(
+        'ritual_ZN26QDeclarativePositionSource15parameter_countEP16QQmlList'
+        'PropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def parameter_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QDeclarativePluginParameter]:
+    """
+    Calls Qt's 'QDeclarativePluginParameter
+    *QDeclarativePositionSource::parameter_at(
+    QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepositionsource.html#parameter_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDeclarativePluginParameter]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDeclarativePluginParameter *QDeclarativePositionSource::parameter_at(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN26QDeclarativePositionSource12parameter_atEP16QQmlListPro'
+        'pertyI27QDeclarativePluginParameterEx',
+        prop, index,
+    )
+    from . import QDeclarativePluginParameter
+    return QDeclarativePluginParameter._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def parameter_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QDeclarativePositionSource::parameter_clear(
+    QQmlListProperty<QDeclarativePluginParameter> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepositionsource.html#parameter_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativePluginParameter>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QDeclarativePositionSource::parameter_clear(
+    #      QQmlListProperty<QDeclarativePluginParameter> *prop)
+    Rituals.call(
+        'ritual_ZN26QDeclarativePositionSource15parameter_clearEP16QQmlList'
+        'PropertyI27QDeclarativePluginParameterE',
+        prop,
     )
 
   @staticmethod
@@ -335,6 +465,14 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePositionSource'
+  #  The signals Qt declares in QDeclarativePositionSource, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'positionChanged', 'activeChanged', 'updateIntervalChanged',
+      'supportedPositioningMethodsChanged',
+      'preferredPositioningMethodsChanged', 'sourceErrorChanged',
+      'nameChanged', 'validityChanged',
+  )
 
   #  Qt's QDeclarativePositionSource is built on more than one class. The
   #  part of a C++ QDeclarativePositionSource that belongs to a class after
@@ -1428,143 +1566,99 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   def bindableActive(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePositionSource::bindableActive()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePositionSource.bindableActive' has no cute function "
         "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePositionSource::bindableActive()': gives a type Python "
-        "has no way to take yet.")
+        "QDeclarativePositionSource::bindableActive()': gives a binding of "
+        "Qt's properties, 'QBindable<bool>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableIsValid(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QDeclarativePositionSource::bindableIsValid()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties, 'QBindable<bool>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePositionSource.bindableIsValid' has no cute function "
         "yet. Qt's 'QBindable<bool> "
-        "QDeclarativePositionSource::bindableIsValid() const': gives a type "
-        "Python has no way to take yet.")
+        "QDeclarativePositionSource::bindableIsValid() const': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableName(*__, **_) -> Never:
     """
     Qt's 'QBindable<QString> QDeclarativePositionSource::bindableName()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QString>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePositionSource.bindableName' has no cute function "
         "yet. Qt's 'QBindable<QString> "
-        "QDeclarativePositionSource::bindableName()': gives a type Python "
-        "has no way to take yet.")
+        "QDeclarativePositionSource::bindableName()': gives a binding of "
+        "Qt's properties, 'QBindable<QString>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindablePosition(*__, **_) -> Never:
     """
     Qt's 'QBindable<QDeclarativePosition *>
-    QDeclarativePositionSource::bindablePosition() const': gives a type
-    Python has no way to take yet.
+    QDeclarativePositionSource::bindablePosition() const': gives a binding of
+    Qt's properties, 'QBindable<QDeclarativePosition *>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePositionSource.bindablePosition' has no cute function "
         "yet. Qt's 'QBindable<QDeclarativePosition *> "
         "QDeclarativePositionSource::bindablePosition() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<QDeclarativePosition *>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableSourceError(*__, **_) -> Never:
     """
     Qt's 'QBindable<SourceError>
-    QDeclarativePositionSource::bindableSourceError() const': gives a type
-    Python has no way to take yet.
+    QDeclarativePositionSource::bindableSourceError() const': gives a binding
+    of Qt's properties, 'QBindable<QDeclarativePositionSource::SourceError>',
+    which has no cute class: the property is read and written by its own
+    getter and setter.
     """
     raise NotImplementedError(
         "'QDeclarativePositionSource.bindableSourceError' has no cute "
         "function yet. Qt's 'QBindable<SourceError> "
         "QDeclarativePositionSource::bindableSourceError() const': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, "
+        "'QBindable<QDeclarativePositionSource::SourceError>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableSupportedPositioningMethods(*__, **_) -> Never:
     """
     Qt's 'QBindable<PositioningMethods>
     QDeclarativePositionSource::bindableSupportedPositioningMethods() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QDeclarativePositionSource::PositioningMethods>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QDeclarativePositionSource.bindableSupportedPositioningMethods' "
         "has no cute function yet. Qt's 'QBindable<PositioningMethods> "
         "QDeclarativePositionSource::bindableSupportedPositioningMethods() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def parameter_append(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativePositionSource::parameter_append(
-    QQmlListProperty<QDeclarativePluginParameter> *prop,
-    QDeclarativePluginParameter *mapObject)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.parameter_append' has no cute function "
-        "yet. Qt's 'void "
-        "QDeclarativePositionSource::parameter_append(QQmlListProperty<QDecl"
-        "arativePluginParameter> *prop, QDeclarativePluginParameter "
-        "*mapObject)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameter_at(*__, **_) -> Never:
-    """
-    Qt's 'QDeclarativePluginParameter
-    *QDeclarativePositionSource::parameter_at(
-    QQmlListProperty<QDeclarativePluginParameter> *prop, qsizetype index)':
-    names 'QQmlListProperty<QDeclarativePluginParameter>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.parameter_at' has no cute function "
-        "yet. Qt's 'QDeclarativePluginParameter "
-        "*QDeclarativePositionSource::parameter_at(QQmlListProperty<QDeclara"
-        "tivePluginParameter> *prop, qsizetype index)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameter_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativePositionSource::parameter_clear(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.parameter_clear' has no cute function "
-        "yet. Qt's 'void "
-        "QDeclarativePositionSource::parameter_clear(QQmlListProperty<QDecla"
-        "rativePluginParameter> *prop)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameter_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QDeclarativePositionSource::parameter_count(
-    QQmlListProperty<QDeclarativePluginParameter> *prop)': names
-    'QQmlListProperty<QDeclarativePluginParameter>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePositionSource.parameter_count' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QDeclarativePositionSource::parameter_count(QQmlListProperty<QDecla"
-        "rativePluginParameter> *prop)': names "
-        "'QQmlListProperty<QDeclarativePluginParameter>', which has no cute "
-        "class yet.")
+        "const': gives a binding of Qt's properties, "
+        "'QBindable<QDeclarativePositionSource::PositioningMethods>', which "
+        "has no cute class: the property is read and written by its own "
+        "getter and setter.")
 
   @staticmethod
   def parameters(*__, **_) -> Never:

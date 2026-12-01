@@ -1,0 +1,51 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgbatchrenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonData5resetEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC1Ev": [
+      "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData9replacePs": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData9replacePs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData6incrPs": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData6incrPs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData2vs": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData2vs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData2fs": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData2fs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData11inputLayout": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData11inputLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer21StencilClipCommonData8topology": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer21StencilClipCommonData8topology": [
+      "nothing", "address", "int"
+    ]
+  }
+}

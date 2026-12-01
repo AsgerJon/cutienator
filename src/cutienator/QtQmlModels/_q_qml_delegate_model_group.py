@@ -146,6 +146,11 @@ class QQmlDelegateModelGroup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDelegateModelGroup'
+  #  The signals Qt declares in QQmlDelegateModelGroup, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'nameChanged', 'defaultIncludeChanged', 'changed',
+  )
 
   #  What C++ makes a QQmlDelegateModelGroup of, unasked, where a
   #  QQmlDelegateModelGroup is taken: the one argument of each constructor Qt

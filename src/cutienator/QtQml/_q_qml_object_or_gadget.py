@@ -12,6 +12,7 @@ QQmlObjectOrGadget binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..QtCore import QMetaObject
 from . import QQmlMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
 else:
@@ -53,17 +54,12 @@ class QQmlObjectOrGadget(QQmlMetaObject):
   -----------
 
   Every function of Qt's QQmlObjectOrGadget that has a ritual and that Python
-  can call so far, 2 names in all: 'isNull', 'qObject'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  can call so far, 3 names in all: 'metacall', 'isNull', 'qObject'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlObjectOrGadget::QQmlObjectOrGadget(const QMetaObject
-    *metaObject, void *gadget)': names 'void', which has no cute class yet.
-  - Qt's 'void QQmlObjectOrGadget::metacall(QMetaObject::Call type, int
-    index, void **argv) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QQmlObjectOrGadget::~QQmlObjectOrGadget()': the destructor: Python
     removes its C++ QQmlObjectOrGadget by it, and has no other use for it.
 
@@ -79,9 +75,6 @@ class QQmlObjectOrGadget(QQmlMetaObject):
     is as in C++.
   - A function giving a QQmlObjectOrGadget back gives a copy the ritual made
     for Python, in a new cute QQmlObjectOrGadget.
-  - Each name of Qt's QQmlObjectOrGadget that has no cute function yet,
-    'metacall', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +237,43 @@ class QQmlObjectOrGadget(QQmlMetaObject):
         'ritual_ZN18QQmlObjectOrGadgetC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QMetaObject, object)
+  @overload(NoneType, object)
+  def __init__(
+      self,
+      metaObject: Optional[QMetaObject],
+      gadget: object,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlObjectOrGadget::QQmlObjectOrGadget(const QMetaObject *metaObject,
+    void *gadget)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlobjectorgadget.html#QQmlObjectOrGadget
+
+    Parameters
+    ----------
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    gadget : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  QQmlObjectOrGadget::QQmlObjectOrGadget(const QMetaObject *metaObject,
+    #      void *gadget)
+    gadget = self._memoryOf(gadget, None, True)
+    self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.call(
+        'ritual_ZN18QQmlObjectOrGadgetC1EPK11QMetaObjectPv',
+        self._addressOf(metaObject, 'QMetaObject'), gadget[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,15 +294,39 @@ class QQmlObjectOrGadget(QQmlMetaObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def metacall(*__, **_) -> Never:
+  @overload(QMetaObject.Call, int, object)
+  def metacall(
+      self,
+      type: QMetaObject.Call,
+      index: int,
+      argv: object,
+  ) -> None:
     """
-    Qt's 'void QQmlObjectOrGadget::metacall(QMetaObject::Call type, int
-    index, void **argv) const': takes a type Python has no way to hand over
-    yet.
+    Calls Qt's 'void QQmlObjectOrGadget::metacall(QMetaObject::Call type, int
+    index, void **argv) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlobjectorgadget.html#metacall
+
+    Parameters
+    ----------
+
+    type : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QQmlObjectOrGadget.metacall' has no cute function yet. Qt's 'void "
-        "QQmlObjectOrGadget::metacall(QMetaObject::Call type, int index, "
-        "void **argv) const': takes a type Python has no way to hand over "
-        "yet.")
+    #  void QQmlObjectOrGadget::metacall(QMetaObject::Call type, int index,
+    #      void **argv) const
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZNK18QQmlObjectOrGadget8metacallEN11QMetaObject4CallEiPPv',
+        type.value, index, argv[0],
+    )

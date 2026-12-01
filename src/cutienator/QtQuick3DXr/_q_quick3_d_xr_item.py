@@ -21,6 +21,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QColor
+  from ..QtQuick import QQuickItem
 
 
 class QQuick3DXrItem(QQuick3DNode):
@@ -35,7 +37,9 @@ class QQuick3DXrItem(QQuick3DNode):
   -----------
 
   Every function of Qt's QQuick3DXrItem that has a ritual and that Python can
-  call so far, 11 names in all: 'metaObject', 'componentComplete',
+  call so far, 20 names in all: 'metaObject', 'd_func', 'contentItem',
+  'pixelsPerUnit', 'manualPixelsPerUnit', 'width', 'height', 'color',
+  'automaticHeight', 'automaticWidth', 'componentComplete',
   'contentItemChanged', 'pixelsPerUnitChanged', 'flagsChanged',
   'manualPixelsPerUnitChanged', 'widthChanged', 'heightChanged',
   'colorChanged', 'automaticHeightChanged', 'automaticWidthChanged'. None can
@@ -49,19 +53,16 @@ class QQuick3DXrItem(QQuick3DNode):
     inner workings.
   - Qt's 'int QQuick3DXrItem::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuick3DXrItemPrivate *QQuick3DXrItem::d_func()': gives
-    'QQuick3DXrItemPrivate', which has no cute class yet.
-  - Qt's 'const QQuick3DXrItemPrivate *QQuick3DXrItem::d_func() const': gives
-    'QQuick3DXrItemPrivate', which has no cute class yet.
+  - Qt's 'const QQuick3DXrItemPrivate *QQuick3DXrItem::d_func() const': takes
+    in Python what 'QQuick3DXrItemPrivate *QQuick3DXrItem::d_func()' takes.
   - Qt's 'QQuick3DXrItem::~QQuick3DXrItem()': the destructor: Python never
     removes a C++ QQuick3DXrItem.
 
   What has no ritual
   ------------------
 
-  20 of the 36 functions Qt declares: 16 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 leans on 'QQuick3DXrItem.
+  12 of the 36 functions Qt declares: 10 leans on 'QQuick3DXrItem; 2 not a
+  gap.
 
   What to expect
   --------------
@@ -78,11 +79,10 @@ class QQuick3DXrItem(QQuick3DNode):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DXrItem that has no cute function yet,
-    '__init__', 'automaticHeight', 'automaticWidth', 'color', 'contentItem',
-    'height', 'manualPixelsPerUnit', 'pixelsPerUnit', 'setAutomaticHeight',
-    'setAutomaticWidth', 'setColor', 'setContentItem', 'setHeight',
-    'setManualPixelsPerUnit', 'setPixelsPerUnit', 'setWidth', 'width', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'setAutomaticHeight', 'setAutomaticWidth', 'setColor',
+    'setContentItem', 'setHeight', 'setManualPixelsPerUnit',
+    'setPixelsPerUnit', 'setWidth', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +96,13 @@ class QQuick3DXrItem(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrItem'
+  #  The signals Qt declares in QQuick3DXrItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'contentItemChanged', 'pixelsPerUnitChanged', 'flagsChanged',
+      'manualPixelsPerUnitChanged', 'widthChanged', 'heightChanged',
+      'colorChanged', 'automaticHeightChanged', 'automaticWidthChanged',
+  )
 
   #  A C++ QQuick3DXrItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -131,6 +138,101 @@ class QQuick3DXrItem(QQuick3DNode):
     address = self.uglySide.call('ritual_ZNK14QQuick3DXrItem10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def contentItem(self) -> Optional[QQuickItem]:
+    """
+    Calls Qt's 'QQuickItem *QQuick3DXrItem::contentItem() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#contentItem
+
+    Returns
+    -------
+
+    Optional[QQuickItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickItem *QQuick3DXrItem::contentItem() const
+    address = self.uglySide.call('ritual_ZNK14QQuick3DXrItem11contentItemEv')
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  def pixelsPerUnit(self) -> float:
+    """
+    Calls Qt's 'qreal QQuick3DXrItem::pixelsPerUnit() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#pixelsPerUnit
+    """
+    #  qreal QQuick3DXrItem::pixelsPerUnit() const
+    return self.uglySide.call('ritual_ZNK14QQuick3DXrItem13pixelsPerUnitEv')
+
+  def manualPixelsPerUnit(self) -> bool:
+    """
+    Calls Qt's 'bool QQuick3DXrItem::manualPixelsPerUnit() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxritem.html#manualPixelsPerUnit
+    """
+    #  bool QQuick3DXrItem::manualPixelsPerUnit() const
+    return self.uglySide.call(
+        'ritual_ZNK14QQuick3DXrItem19manualPixelsPerUnitEv',
+    )
+
+  def width(self) -> float:
+    """
+    Calls Qt's 'qreal QQuick3DXrItem::width() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#width
+    """
+    #  qreal QQuick3DXrItem::width() const
+    return self.uglySide.call('ritual_ZNK14QQuick3DXrItem5widthEv')
+
+  def height(self) -> float:
+    """
+    Calls Qt's 'qreal QQuick3DXrItem::height() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#height
+    """
+    #  qreal QQuick3DXrItem::height() const
+    return self.uglySide.call('ritual_ZNK14QQuick3DXrItem6heightEv')
+
+  def color(self) -> QColor:
+    """
+    Calls Qt's 'QColor QQuick3DXrItem::color() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#color
+
+    Returns
+    -------
+
+    QColor
+      A new cute QColor around the copy Qt gave back. Python owns it.
+    """
+    #  QColor QQuick3DXrItem::color() const
+    address = self.uglySide.call('ritual_ZNK14QQuick3DXrItem5colorEv')
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  def automaticHeight(self) -> bool:
+    """
+    Calls Qt's 'bool QQuick3DXrItem::automaticHeight() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxritem.html#automaticHeight
+    """
+    #  bool QQuick3DXrItem::automaticHeight() const
+    return self.uglySide.call(
+        'ritual_ZNK14QQuick3DXrItem15automaticHeightEv',
+    )
+
+  def automaticWidth(self) -> bool:
+    """
+    Calls Qt's 'bool QQuick3DXrItem::automaticWidth() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#automaticWidth
+    """
+    #  bool QQuick3DXrItem::automaticWidth() const
+    return self.uglySide.call('ritual_ZNK14QQuick3DXrItem14automaticWidthEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +284,22 @@ class QQuick3DXrItem(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuick3DXrItemPrivate *QQuick3DXrItem::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dxritem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuick3DXrItemPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuick3DXrItemPrivate *QQuick3DXrItem::d_func()
+    return self.uglySide.call('ritual_ZN14QQuick3DXrItem6d_funcEv')
 
   def componentComplete(self) -> None:
     """
@@ -282,233 +400,115 @@ class QQuick3DXrItem(QQuick3DNode):
     self.uglySide.call('ritual_ZN14QQuick3DXrItem21automaticWidthChangedEv')
 
   @staticmethod
-  def automaticHeight(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuick3DXrItem::automaticHeight() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.automaticHeight' has no cute function yet. Qt's "
-        "'bool QQuick3DXrItem::automaticHeight() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def automaticWidth(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuick3DXrItem::automaticWidth() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.automaticWidth' has no cute function yet. Qt's "
-        "'bool QQuick3DXrItem::automaticWidth() const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def color(*__, **_) -> Never:
-    """
-    Qt's 'QColor QQuick3DXrItem::color() const': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.color' has no cute function yet. Qt's 'QColor "
-        "QQuick3DXrItem::color() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def contentItem(*__, **_) -> Never:
-    """
-    Qt's 'QQuickItem *QQuick3DXrItem::contentItem() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.contentItem' has no cute function yet. Qt's "
-        "'QQuickItem *QQuick3DXrItem::contentItem() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def height(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuick3DXrItem::height() const': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.height' has no cute function yet. Qt's 'qreal "
-        "QQuick3DXrItem::height() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def manualPixelsPerUnit(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuick3DXrItem::manualPixelsPerUnit() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.manualPixelsPerUnit' has no cute function yet. "
-        "Qt's 'bool QQuick3DXrItem::manualPixelsPerUnit() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def pixelsPerUnit(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuick3DXrItem::pixelsPerUnit() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.pixelsPerUnit' has no cute function yet. Qt's "
-        "'qreal QQuick3DXrItem::pixelsPerUnit() const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuick3DXrItemPrivate'.")
-
-  @staticmethod
   def setAutomaticHeight(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrItem::setAutomaticHeight(bool newAutomaticHeight)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuick3DXrItemPrivate'.
+    leans on 'QQuick3DXrItem::heightChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setAutomaticHeight' has no cute function yet. Qt's "
         "'void QQuick3DXrItem::setAutomaticHeight(bool "
-        "newAutomaticHeight)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QQuick3DXrItemPrivate'.")
+        "newAutomaticHeight)': leans on 'QQuick3DXrItem::heightChanged()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setAutomaticWidth(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrItem::setAutomaticWidth(bool newAutomaticHeight)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuick3DXrItemPrivate'.
+    leans on 'QQuick3DXrItem::widthChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setAutomaticWidth' has no cute function yet. Qt's "
         "'void QQuick3DXrItem::setAutomaticWidth(bool newAutomaticHeight)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuick3DXrItemPrivate'.")
+        "leans on 'QQuick3DXrItem::widthChanged()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setColor(*__, **_) -> Never:
     """
-    Qt's 'void QQuick3DXrItem::setColor(const QColor &newColor)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuick3DXrItemPrivate'.
+    Qt's 'void QQuick3DXrItem::setColor(const QColor &newColor)': leans on
+    'QQuick3DXrItem::colorChanged()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setColor' has no cute function yet. Qt's 'void "
-        "QQuick3DXrItem::setColor(const QColor &newColor)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QQuick3DXrItemPrivate'.")
+        "QQuick3DXrItem::setColor(const QColor &newColor)': leans on "
+        "'QQuick3DXrItem::colorChanged()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setContentItem(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrItem::setContentItem(QQuickItem *newContentItem)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuick3DXrItemPrivate'.
+    leans on 'QQuick3DXrItem::widthChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setContentItem' has no cute function yet. Qt's "
         "'void QQuick3DXrItem::setContentItem(QQuickItem *newContentItem)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuick3DXrItemPrivate'.")
+        "leans on 'QQuick3DXrItem::widthChanged()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setHeight(*__, **_) -> Never:
     """
-    Qt's 'void QQuick3DXrItem::setHeight(qreal newHeight)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'QQuick3DXrItemPrivate'.
+    Qt's 'void QQuick3DXrItem::setHeight(qreal newHeight)': leans on
+    'QQuick3DXrItem::heightChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setHeight' has no cute function yet. Qt's 'void "
-        "QQuick3DXrItem::setHeight(qreal newHeight)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QQuick3DXrItemPrivate'.")
+        "QQuick3DXrItem::setHeight(qreal newHeight)': leans on "
+        "'QQuick3DXrItem::heightChanged()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setManualPixelsPerUnit(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrItem::setManualPixelsPerUnit(bool
-    newManualPixelsPerUnit)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: member access into
-    incomplete type 'QQuick3DXrItemPrivate'.
+    newManualPixelsPerUnit)': leans on
+    'QQuick3DXrItem::pixelsPerUnitChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setManualPixelsPerUnit' has no cute function yet. "
         "Qt's 'void QQuick3DXrItem::setManualPixelsPerUnit(bool "
-        "newManualPixelsPerUnit)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QQuick3DXrItemPrivate'.")
+        "newManualPixelsPerUnit)': leans on "
+        "'QQuick3DXrItem::pixelsPerUnitChanged()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setPixelsPerUnit(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrItem::setPixelsPerUnit(qreal newPixelsPerUnit)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuick3DXrItemPrivate'.
+    leans on 'QQuick3DXrItem::pixelsPerUnitChanged()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setPixelsPerUnit' has no cute function yet. Qt's "
         "'void QQuick3DXrItem::setPixelsPerUnit(qreal newPixelsPerUnit)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuick3DXrItemPrivate'.")
+        "leans on 'QQuick3DXrItem::pixelsPerUnitChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setWidth(*__, **_) -> Never:
     """
-    Qt's 'void QQuick3DXrItem::setWidth(qreal newWidth)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuick3DXrItemPrivate'.
+    Qt's 'void QQuick3DXrItem::setWidth(qreal newWidth)': leans on
+    'QQuick3DXrItem::widthChanged()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuick3DXrItem.setWidth' has no cute function yet. Qt's 'void "
-        "QQuick3DXrItem::setWidth(qreal newWidth)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QQuick3DXrItemPrivate'.")
-
-  @staticmethod
-  def width(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuick3DXrItem::width() const': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuick3DXrItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrItem.width' has no cute function yet. Qt's 'qreal "
-        "QQuick3DXrItem::width() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const QQuick3DXrItemPrivate'.")
+        "QQuick3DXrItem::setWidth(qreal newWidth)': leans on "
+        "'QQuick3DXrItem::widthChanged()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
 
 #  Qt's 'QList<QQuick3DXrItem *>': the list of QQuick3DXrItem, which

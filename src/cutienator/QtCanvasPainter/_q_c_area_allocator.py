@@ -23,15 +23,20 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QPoint, QRect, QSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
@@ -47,25 +52,20 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCAreaAllocator that has a ritual and that Python
-  can call so far, 4 names in all: 'allocate', 'deallocate', 'isEmpty',
-  'size'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QCAreaAllocator that Python can read are attributes, 1 in
-  all: 'm_size'; see the section 'NAMESPACE'.
+  can call so far, 7 names in all: 'allocate', 'deallocate', 'isEmpty',
+  'size', 'allocateInNode', 'deallocateInNode', 'mergeNodeWithNeighbors'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QCAreaAllocator that Python can read are attributes, 2 in all:
+  'm_root', 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCAreaAllocator::~QCAreaAllocator()': the destructor: Python
     removes its C++ QCAreaAllocator by it, and has no other use for it.
-  - Qt's 'reads the data member QCAreaAllocatorNode *
-    QCAreaAllocator::m_root': gives 'QCAreaAllocatorNode', which has no cute
-    class yet.
-
-  What has no ritual
-  ------------------
-
-  3 of the 10 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  - Qt's 'writes the data member QCAreaAllocatorNode *
+    QCAreaAllocator::m_root': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -79,9 +79,6 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCAreaAllocator back gives a copy the ritual made for
     Python, in a new cute QCAreaAllocator.
-  - Each name of Qt's QCAreaAllocator that has no cute function yet,
-    'allocateInNode', 'deallocateInNode', 'mergeNodeWithNeighbors', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +114,7 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_root = Field()
   m_size = Field()
 
   #  Virtual Variables
@@ -124,6 +122,14 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QCAreaAllocatorNode * QCAreaAllocator::m_root'.
+    """
+    #  reads the data member QCAreaAllocatorNode * QCAreaAllocator::m_root
+    return self.uglySide.call('ritual_get_15QCAreaAllocator6m_root')
 
   @m_size.GET
   def _getM_size(self) -> QSize:
@@ -310,49 +316,101 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QCAreaAllocator10deallocateE5QRect', self._valueOf(rect),
     )
 
-  @staticmethod
-  def allocateInNode(*__, **_) -> Never:
+  @overload(QSize, QPoint, QRect, int)
+  @overload(QSize, QPoint, QRect, NoneType)
+  def allocateInNode(
+      self,
+      size: QSize,
+      result: QPoint,
+      currentRect: QRect,
+      node: Optional[int],
+  ) -> bool:
     """
-    Qt's 'bool QCAreaAllocator::allocateInNode(QSize size, QPoint &result,
-    QRect currentRect, QCAreaAllocatorNode *node)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QCAreaAllocatorNode'.
-    """
-    raise NotImplementedError(
-        "'QCAreaAllocator.allocateInNode' has no cute function yet. Qt's "
-        "'bool QCAreaAllocator::allocateInNode(QSize size, QPoint &result, "
-        "QRect currentRect, QCAreaAllocatorNode *node)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QCAreaAllocatorNode'.")
+    Calls Qt's 'bool QCAreaAllocator::allocateInNode(QSize size, QPoint
+    &result, QRect currentRect, QCAreaAllocatorNode *node)'.
 
-  @staticmethod
-  def deallocateInNode(*__, **_) -> Never:
-    """
-    Qt's 'bool QCAreaAllocator::deallocateInNode(QPoint pos,
-    QCAreaAllocatorNode *node)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: member access
-    into incomplete type 'QCAreaAllocatorNode'.
-    """
-    raise NotImplementedError(
-        "'QCAreaAllocator.deallocateInNode' has no cute function yet. Qt's "
-        "'bool QCAreaAllocator::deallocateInNode(QPoint pos, "
-        "QCAreaAllocatorNode *node)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QCAreaAllocatorNode'.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcareaallocator.html#allocateInNode
 
-  @staticmethod
-  def mergeNodeWithNeighbors(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    result : QPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    currentRect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    node : Optional[int]
+      The address of a 'QCAreaAllocatorNode', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
     """
-    Qt's 'void QCAreaAllocator::mergeNodeWithNeighbors(QCAreaAllocatorNode
-    *node)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'QCAreaAllocatorNode'.
+    #  bool QCAreaAllocator::allocateInNode(QSize size, QPoint &result, QRect
+    #      currentRect, QCAreaAllocatorNode *node)
+    return self.uglySide.call(
+        'ritual_ZN15QCAreaAllocator14allocateInNodeE5QSizeR6QPoint5QRectP19'
+        'QCAreaAllocatorNode',
+        self._valueOf(size), self._addressOf(result),
+        self._valueOf(currentRect), node,
+    )
+
+  @overload(QPoint, int)
+  @overload(QPoint, NoneType)
+  def deallocateInNode(self, pos: QPoint, node: Optional[int]) -> bool:
     """
-    raise NotImplementedError(
-        "'QCAreaAllocator.mergeNodeWithNeighbors' has no cute function yet. "
-        "Qt's 'void "
-        "QCAreaAllocator::mergeNodeWithNeighbors(QCAreaAllocatorNode "
-        "*node)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QCAreaAllocatorNode'.")
+    Calls Qt's 'bool QCAreaAllocator::deallocateInNode(QPoint pos,
+    QCAreaAllocatorNode *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcareaallocator.html#deallocateInNode
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    node : Optional[int]
+      The address of a 'QCAreaAllocatorNode', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  bool QCAreaAllocator::deallocateInNode(QPoint pos, QCAreaAllocatorNode
+    #      *node)
+    return self.uglySide.call(
+        'ritual_ZN15QCAreaAllocator16deallocateInNodeE6QPointP19QCAreaAlloc'
+        'atorNode',
+        self._valueOf(pos), node,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def mergeNodeWithNeighbors(self, node: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QCAreaAllocator::mergeNodeWithNeighbors(QCAreaAllocatorNode *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcareaallocator.html#mergeNodeWithNeighbors
+
+    Parameters
+    ----------
+
+    node : Optional[int]
+      The address of a 'QCAreaAllocatorNode', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QCAreaAllocator::mergeNodeWithNeighbors(QCAreaAllocatorNode
+    #      *node)
+    self.uglySide.call(
+        'ritual_ZN15QCAreaAllocator22mergeNodeWithNeighborsEP19QCAreaAlloca'
+        'torNode',
+        node,
+    )

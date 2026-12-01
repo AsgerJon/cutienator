@@ -16,13 +16,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QNativeIpcKey
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
@@ -39,15 +40,17 @@ class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSharedMemoryWin32 that has a ritual and that Python
   can call so far, 2 names in all: 'runtimeSupportCheck', 'supports'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSharedMemoryWin32 that Python can read are attributes, 1 in all: 'hand';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSharedMemoryWin32::~QSharedMemoryWin32()': the destructor: Python
     removes its C++ QSharedMemoryWin32 by it, and has no other use for it.
-  - Qt's 'reads the data member Qt::HANDLE QSharedMemoryWin32::hand': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member Qt::HANDLE QSharedMemoryWin32::hand': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -127,12 +130,26 @@ class QSharedMemoryWin32(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSharedMemoryWin32, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hand = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hand.GET
+  def _getHand(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE QSharedMemoryWin32::hand'.
+    """
+    #  reads the data member Qt::HANDLE QSharedMemoryWin32::hand
+    return self.uglySide.call('ritual_get_18QSharedMemoryWin324hand')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

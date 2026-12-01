@@ -26,9 +26,9 @@ from ..QtCore import QList
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
-  from ..QtCore import QSize
+  from ..QtCore import QSize, QString
   from . import QBrush, QFont, QIcon, QPalette, QTextLength
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,6 +39,7 @@ else:
   QIcon = WAIT['QIcon']
   QPalette = WAIT['QPalette']
   QSize = WAIT['QSize']
+  QString = WAIT['QString']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -58,9 +59,11 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::ValueExtractor that has a ritual and that
-  Python can call so far, 11 names in all: 'extractFont', 'extractGeometry',
-  'extractBox', 'extractPalette', 'extractStyleFeatures', 'extractIcon',
-  'lengthValues', 'textLength', 'lengthValue', 'sizeValue', 'sizeValues'. It
+  Python can call so far, 17 names in all: 'extractFont',
+  'extractBackground', 'extractGeometry', 'extractPosition', 'extractBox',
+  'extractBorder', 'extractOutline', 'extractPalette',
+  'extractStyleFeatures', 'extractImage', 'extractIcon', 'lengthValues',
+  'textLength', 'borderValue', 'lengthValue', 'sizeValue', 'sizeValues'. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's QCss::ValueExtractor that Python can read are attributes, 5 in all:
   'declarations', 'f', 'adjustment', 'fontExtracted', 'pal'; see the section
@@ -69,25 +72,6 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCss::ValueExtractor::extractBackground(QBrush *a0, QString
-    *a1, Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4, QCss::Attachment
-    *a5, QCss::Origin *a6) const': names 'QCss::Repeat', which has no cute
-    class yet.
-  - Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t, int *r,
-    int *b, QCss::Origin *a4, Qt::Alignment *a5, QCss::PositionMode *a6,
-    Qt::Alignment *a7)': names 'QCss::Origin', which has no cute class yet.
-  - Qt's 'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii)': names 'QCss::BorderStyle',
-    which has no cute class yet.
-  - Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii, int *offsets)': names
-    'QCss::BorderStyle', which has no cute class yet.
-  - Qt's 'bool QCss::ValueExtractor::extractImage(QIcon *icon, Qt::Alignment
-    *a, QSize *size) const': names 'Qt::Alignment', which has no cute class
-    yet.
-  - Qt's 'void QCss::ValueExtractor::borderValue(const Declaration &decl, int
-    *width, QCss::BorderStyle *style, QBrush *color)': names
-    'QCss::BorderStyle', which has no cute class yet.
   - Qt's 'QCss::ValueExtractor::~ValueExtractor()': the destructor: Python
     removes its C++ QCss::ValueExtractor by it, and has no other use for it.
 
@@ -103,10 +87,6 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCss::ValueExtractor back gives a copy the ritual
     made for Python, in a new cute QCss::ValueExtractor.
-  - Each name of Qt's QCss::ValueExtractor that has no cute function yet,
-    'borderValue', 'extractBackground', 'extractBorder', 'extractImage',
-    'extractOutline', 'extractPosition', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +185,202 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_4QCss14ValueExtractor3pal')
     from . import QPalette
     return QPalette._cuteInside(address, self)
+
+  @overload(QBrush, QString, int, int, int, int, int)
+  @overload(QBrush, QString, int, int, int, int, NoneType)
+  @overload(QBrush, QString, int, int, int, NoneType, int)
+  @overload(QBrush, QString, int, int, int, NoneType, NoneType)
+  @overload(QBrush, QString, int, int, NoneType, int, int)
+  @overload(QBrush, QString, int, int, NoneType, int, NoneType)
+  @overload(QBrush, QString, int, int, NoneType, NoneType, int)
+  @overload(QBrush, QString, int, int, NoneType, NoneType, NoneType)
+  @overload(QBrush, QString, int, NoneType, int, int, int)
+  @overload(QBrush, QString, int, NoneType, int, int, NoneType)
+  @overload(QBrush, QString, int, NoneType, int, NoneType, int)
+  @overload(QBrush, QString, int, NoneType, int, NoneType, NoneType)
+  @overload(QBrush, QString, int, NoneType, NoneType, int, int)
+  @overload(QBrush, QString, int, NoneType, NoneType, int, NoneType)
+  @overload(QBrush, QString, int, NoneType, NoneType, NoneType, int)
+  @overload(QBrush, QString, int, NoneType, NoneType, NoneType, NoneType)
+  @overload(QBrush, QString, NoneType, int, int, int, int)
+  @overload(QBrush, QString, NoneType, int, int, int, NoneType)
+  @overload(QBrush, QString, NoneType, int, int, NoneType, int)
+  @overload(QBrush, QString, NoneType, int, int, NoneType, NoneType)
+  @overload(QBrush, QString, NoneType, int, NoneType, int, int)
+  @overload(QBrush, QString, NoneType, int, NoneType, int, NoneType)
+  @overload(QBrush, QString, NoneType, int, NoneType, NoneType, int)
+  @overload(QBrush, QString, NoneType, int, NoneType, NoneType, NoneType)
+  @overload(QBrush, QString, NoneType, NoneType, int, int, int)
+  @overload(QBrush, QString, NoneType, NoneType, int, int, NoneType)
+  @overload(QBrush, QString, NoneType, NoneType, int, NoneType, int)
+  @overload(QBrush, QString, NoneType, NoneType, int, NoneType, NoneType)
+  @overload(QBrush, QString, NoneType, NoneType, NoneType, int, int)
+  @overload(QBrush, QString, NoneType, NoneType, NoneType, int, NoneType)
+  @overload(QBrush, QString, NoneType, NoneType, NoneType, NoneType, int)
+  @overload(
+      QBrush, QString, NoneType, NoneType, NoneType, NoneType, NoneType,
+  )
+  @overload(QBrush, NoneType, int, int, int, int, int)
+  @overload(QBrush, NoneType, int, int, int, int, NoneType)
+  @overload(QBrush, NoneType, int, int, int, NoneType, int)
+  @overload(QBrush, NoneType, int, int, int, NoneType, NoneType)
+  @overload(QBrush, NoneType, int, int, NoneType, int, int)
+  @overload(QBrush, NoneType, int, int, NoneType, int, NoneType)
+  @overload(QBrush, NoneType, int, int, NoneType, NoneType, int)
+  @overload(QBrush, NoneType, int, int, NoneType, NoneType, NoneType)
+  @overload(QBrush, NoneType, int, NoneType, int, int, int)
+  @overload(QBrush, NoneType, int, NoneType, int, int, NoneType)
+  @overload(QBrush, NoneType, int, NoneType, int, NoneType, int)
+  @overload(QBrush, NoneType, int, NoneType, int, NoneType, NoneType)
+  @overload(QBrush, NoneType, int, NoneType, NoneType, int, int)
+  @overload(QBrush, NoneType, int, NoneType, NoneType, int, NoneType)
+  @overload(QBrush, NoneType, int, NoneType, NoneType, NoneType, int)
+  @overload(QBrush, NoneType, int, NoneType, NoneType, NoneType, NoneType)
+  @overload(QBrush, NoneType, NoneType, int, int, int, int)
+  @overload(QBrush, NoneType, NoneType, int, int, int, NoneType)
+  @overload(QBrush, NoneType, NoneType, int, int, NoneType, int)
+  @overload(QBrush, NoneType, NoneType, int, int, NoneType, NoneType)
+  @overload(QBrush, NoneType, NoneType, int, NoneType, int, int)
+  @overload(QBrush, NoneType, NoneType, int, NoneType, int, NoneType)
+  @overload(QBrush, NoneType, NoneType, int, NoneType, NoneType, int)
+  @overload(QBrush, NoneType, NoneType, int, NoneType, NoneType, NoneType)
+  @overload(QBrush, NoneType, NoneType, NoneType, int, int, int)
+  @overload(QBrush, NoneType, NoneType, NoneType, int, int, NoneType)
+  @overload(QBrush, NoneType, NoneType, NoneType, int, NoneType, int)
+  @overload(QBrush, NoneType, NoneType, NoneType, int, NoneType, NoneType)
+  @overload(QBrush, NoneType, NoneType, NoneType, NoneType, int, int)
+  @overload(QBrush, NoneType, NoneType, NoneType, NoneType, int, NoneType)
+  @overload(QBrush, NoneType, NoneType, NoneType, NoneType, NoneType, int)
+  @overload(
+      QBrush, NoneType, NoneType, NoneType, NoneType, NoneType, NoneType,
+  )
+  @overload(NoneType, QString, int, int, int, int, int)
+  @overload(NoneType, QString, int, int, int, int, NoneType)
+  @overload(NoneType, QString, int, int, int, NoneType, int)
+  @overload(NoneType, QString, int, int, int, NoneType, NoneType)
+  @overload(NoneType, QString, int, int, NoneType, int, int)
+  @overload(NoneType, QString, int, int, NoneType, int, NoneType)
+  @overload(NoneType, QString, int, int, NoneType, NoneType, int)
+  @overload(NoneType, QString, int, int, NoneType, NoneType, NoneType)
+  @overload(NoneType, QString, int, NoneType, int, int, int)
+  @overload(NoneType, QString, int, NoneType, int, int, NoneType)
+  @overload(NoneType, QString, int, NoneType, int, NoneType, int)
+  @overload(NoneType, QString, int, NoneType, int, NoneType, NoneType)
+  @overload(NoneType, QString, int, NoneType, NoneType, int, int)
+  @overload(NoneType, QString, int, NoneType, NoneType, int, NoneType)
+  @overload(NoneType, QString, int, NoneType, NoneType, NoneType, int)
+  @overload(NoneType, QString, int, NoneType, NoneType, NoneType, NoneType)
+  @overload(NoneType, QString, NoneType, int, int, int, int)
+  @overload(NoneType, QString, NoneType, int, int, int, NoneType)
+  @overload(NoneType, QString, NoneType, int, int, NoneType, int)
+  @overload(NoneType, QString, NoneType, int, int, NoneType, NoneType)
+  @overload(NoneType, QString, NoneType, int, NoneType, int, int)
+  @overload(NoneType, QString, NoneType, int, NoneType, int, NoneType)
+  @overload(NoneType, QString, NoneType, int, NoneType, NoneType, int)
+  @overload(NoneType, QString, NoneType, int, NoneType, NoneType, NoneType)
+  @overload(NoneType, QString, NoneType, NoneType, int, int, int)
+  @overload(NoneType, QString, NoneType, NoneType, int, int, NoneType)
+  @overload(NoneType, QString, NoneType, NoneType, int, NoneType, int)
+  @overload(NoneType, QString, NoneType, NoneType, int, NoneType, NoneType)
+  @overload(NoneType, QString, NoneType, NoneType, NoneType, int, int)
+  @overload(NoneType, QString, NoneType, NoneType, NoneType, int, NoneType)
+  @overload(NoneType, QString, NoneType, NoneType, NoneType, NoneType, int)
+  @overload(
+      NoneType, QString, NoneType, NoneType, NoneType, NoneType, NoneType,
+  )
+  @overload(NoneType, NoneType, int, int, int, int, int)
+  @overload(NoneType, NoneType, int, int, int, int, NoneType)
+  @overload(NoneType, NoneType, int, int, int, NoneType, int)
+  @overload(NoneType, NoneType, int, int, int, NoneType, NoneType)
+  @overload(NoneType, NoneType, int, int, NoneType, int, int)
+  @overload(NoneType, NoneType, int, int, NoneType, int, NoneType)
+  @overload(NoneType, NoneType, int, int, NoneType, NoneType, int)
+  @overload(NoneType, NoneType, int, int, NoneType, NoneType, NoneType)
+  @overload(NoneType, NoneType, int, NoneType, int, int, int)
+  @overload(NoneType, NoneType, int, NoneType, int, int, NoneType)
+  @overload(NoneType, NoneType, int, NoneType, int, NoneType, int)
+  @overload(NoneType, NoneType, int, NoneType, int, NoneType, NoneType)
+  @overload(NoneType, NoneType, int, NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType, NoneType, int, NoneType)
+  @overload(NoneType, NoneType, int, NoneType, NoneType, NoneType, int)
+  @overload(NoneType, NoneType, int, NoneType, NoneType, NoneType, NoneType)
+  @overload(NoneType, NoneType, NoneType, int, int, int, int)
+  @overload(NoneType, NoneType, NoneType, int, int, int, NoneType)
+  @overload(NoneType, NoneType, NoneType, int, int, NoneType, int)
+  @overload(NoneType, NoneType, NoneType, int, int, NoneType, NoneType)
+  @overload(NoneType, NoneType, NoneType, int, NoneType, int, int)
+  @overload(NoneType, NoneType, NoneType, int, NoneType, int, NoneType)
+  @overload(NoneType, NoneType, NoneType, int, NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType, int, NoneType, NoneType, NoneType)
+  @overload(NoneType, NoneType, NoneType, NoneType, int, int, int)
+  @overload(NoneType, NoneType, NoneType, NoneType, int, int, NoneType)
+  @overload(NoneType, NoneType, NoneType, NoneType, int, NoneType, int)
+  @overload(NoneType, NoneType, NoneType, NoneType, int, NoneType, NoneType)
+  @overload(NoneType, NoneType, NoneType, NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, NoneType, NoneType, NoneType, int, NoneType)
+  @overload(NoneType, NoneType, NoneType, NoneType, NoneType, NoneType, int)
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, NoneType, NoneType,
+  )
+  def extractBackground(
+      self,
+      brush: Optional[QBrush],
+      image: Optional[QString],
+      repeat: Optional[int],
+      alignment: Optional[int],
+      origin: Optional[int],
+      attachment: Optional[int],
+      clip: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractBackground(QBrush *a0,
+    QString *a1, Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4,
+    QCss::Attachment *a5, QCss::Origin *a6) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractBackground
+
+    Parameters
+    ----------
+
+    brush : Optional[QBrush]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    image : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    repeat : Optional[int]
+      The address of a 'QCss::Repeat', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    alignment : Optional[int]
+      The address of a 'Qt::Alignment', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    origin : Optional[int]
+      The address of a 'QCss::Origin', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    attachment : Optional[int]
+      The address of a 'QCss::Attachment', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    clip : Optional[int]
+      The address of a 'QCss::Origin', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QCss::ValueExtractor::extractBackground(QBrush *a0, QString *a1,
+    #      Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4, QCss::Attachment
+    #      *a5, QCss::Origin *a6) const
+    return self.uglySide.call(
+        'ritual_ZNK4QCss14ValueExtractor17extractBackgroundEP6QBrushP7QStri'
+        'ngPNS_6RepeatEP6QFlagsIN2Qt13AlignmentFlagEEPNS_6OriginEPNS_10Atta'
+        'chmentESD_',
+        self._addressOf(brush), self._addressOf(image), repeat, alignment,
+        origin, attachment, clip,
+    )
 
   @overload(QBrush, QBrush, QBrush, QBrush, QBrush, QBrush)
   @overload(QBrush, QBrush, QBrush, QBrush, QBrush, NoneType)
@@ -338,6 +514,50 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     #  int QCss::ValueExtractor::extractStyleFeatures() const
     return self.uglySide.call(
         'ritual_ZNK4QCss14ValueExtractor20extractStyleFeaturesEv',
+    )
+
+  @overload(QIcon, int, QSize)
+  @overload(QIcon, int, NoneType)
+  @overload(QIcon, NoneType, QSize)
+  @overload(QIcon, NoneType, NoneType)
+  @overload(NoneType, int, QSize)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, QSize)
+  @overload(NoneType, NoneType, NoneType)
+  def extractImage(
+      self,
+      icon: Optional[QIcon],
+      a: Optional[int],
+      size: Optional[QSize],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractImage(QIcon *icon,
+    Qt::Alignment *a, QSize *size) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractImage
+
+    Parameters
+    ----------
+
+    icon : Optional[QIcon]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a : Optional[int]
+      The address of a 'Qt::Alignment', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    size : Optional[QSize]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QCss::ValueExtractor::extractImage(QIcon *icon, Qt::Alignment *a,
+    #      QSize *size) const
+    return self.uglySide.call(
+        'ritual_ZNK4QCss14ValueExtractor12extractImageEP5QIconP6QFlagsIN2Qt'
+        '13AlignmentFlagEEP5QSize',
+        self._addressOf(icon), a, self._addressOf(size),
     )
 
   @overload(QIcon, QSize)
@@ -629,6 +849,78 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
         maxh.value
     )
 
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  @overload(int, int, NoneType, int)
+  @overload(int, int, NoneType, NoneType)
+  @overload(int, NoneType, int, int)
+  @overload(int, NoneType, int, NoneType)
+  @overload(int, NoneType, NoneType, int)
+  @overload(int, NoneType, NoneType, NoneType)
+  @overload(NoneType, int, int, int)
+  @overload(NoneType, int, int, NoneType)
+  @overload(NoneType, int, NoneType, int)
+  @overload(NoneType, int, NoneType, NoneType)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  @overload(NoneType, NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def extractPosition(
+      self,
+      origin: Optional[int],
+      position: Optional[int],
+      mode: Optional[int],
+      textAlignment: Optional[int],
+  ) -> Tuple[bool, int, int, int, int]:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t,
+    int *r, int *b, QCss::Origin *a4, Qt::Alignment *a5, QCss::PositionMode
+    *a6, Qt::Alignment *a7)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractPosition
+
+    Parameters
+    ----------
+
+    origin : Optional[int]
+      The address of a 'QCss::Origin', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    position : Optional[int]
+      The address of a 'Qt::Alignment', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    mode : Optional[int]
+      The address of a 'QCss::PositionMode', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    textAlignment : Optional[int]
+      The address of a 'Qt::Alignment', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int, int, int]
+      What Qt gave back. Then what Qt left in 'l', 't', 'r' and 'b'.
+    """
+    #  bool QCss::ValueExtractor::extractPosition(int *l, int *t, int *r, int
+    #      *b, QCss::Origin *a4, Qt::Alignment *a5, QCss::PositionMode *a6,
+    #      Qt::Alignment *a7)
+    l = ctypes.c_int()
+    t = ctypes.c_int()
+    r = ctypes.c_int()
+    b = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor15extractPositionEPiS1_S1_S1_PNS_6Or'
+        'iginEP6QFlagsIN2Qt13AlignmentFlagEEPNS_12PositionModeES8_',
+        ctypes.addressof(l), ctypes.addressof(t), ctypes.addressof(r),
+        ctypes.addressof(b), origin, position, mode, textAlignment,
+    )
+    return given, l.value, t.value, r.value, b.value
+
   def extractBox(self) -> Tuple[bool, int, int, int]:
     """
     Calls Qt's 'bool QCss::ValueExtractor::extractBox(int *margins, int
@@ -655,6 +947,115 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
         ctypes.addressof(spacing),
     )
     return given, margins.value, paddings.value, spacing.value
+
+  @overload(QBrush, int, QSize)
+  @overload(QBrush, int, NoneType)
+  @overload(QBrush, NoneType, QSize)
+  @overload(QBrush, NoneType, NoneType)
+  @overload(NoneType, int, QSize)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, QSize)
+  @overload(NoneType, NoneType, NoneType)
+  def extractBorder(
+      self,
+      colors: Optional[QBrush],
+      Styles: Optional[int],
+      radii: Optional[QSize],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush
+    *colors, BorderStyle *Styles, QSize *radii)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractBorder
+
+    Parameters
+    ----------
+
+    colors : Optional[QBrush]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Styles : Optional[int]
+      The address of a 'QCss::BorderStyle', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    radii : Optional[QSize]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'borders'.
+    """
+    #  bool QCss::ValueExtractor::extractBorder(int *borders, QBrush *colors,
+    #      BorderStyle *Styles, QSize *radii)
+    borders = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor13extractBorderEPiP6QBrushPNS_11Bord'
+        'erStyleEP5QSize',
+        ctypes.addressof(borders), self._addressOf(colors), Styles,
+        self._addressOf(radii),
+    )
+    return given, borders.value
+
+  @overload(QBrush, int, QSize)
+  @overload(QBrush, int, NoneType)
+  @overload(QBrush, NoneType, QSize)
+  @overload(QBrush, NoneType, NoneType)
+  @overload(NoneType, int, QSize)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, QSize)
+  @overload(NoneType, NoneType, NoneType)
+  def extractOutline(
+      self,
+      colors: Optional[QBrush],
+      Styles: Optional[int],
+      radii: Optional[QSize],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders,
+    QBrush *colors, BorderStyle *Styles, QSize *radii, int *offsets)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractOutline
+
+    Parameters
+    ----------
+
+    colors : Optional[QBrush]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Styles : Optional[int]
+      The address of a 'QCss::BorderStyle', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    radii : Optional[QSize]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'borders' and 'offsets'.
+    """
+    #  bool QCss::ValueExtractor::extractOutline(int *borders, QBrush
+    #      *colors, BorderStyle *Styles, QSize *radii, int *offsets)
+    borders = ctypes.c_int()
+    offsets = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor14extractOutlineEPiP6QBrushPNS_11Bor'
+        'derStyleEP5QSizeS1_',
+        ctypes.addressof(borders), self._addressOf(colors), Styles,
+        self._addressOf(radii), ctypes.addressof(offsets),
+    )
+    return given, borders.value, offsets.value
 
   @overload(WAIT['QCss.Declaration'])
   def lengthValues(self, decl: QCss.Declaration) -> int:
@@ -716,6 +1117,56 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     )
     from . import QTextLength
     return QTextLength._cuteOwning(address)
+
+  @overload(WAIT['QCss.Declaration'], int, QBrush)
+  @overload(WAIT['QCss.Declaration'], int, NoneType)
+  @overload(WAIT['QCss.Declaration'], NoneType, QBrush)
+  @overload(WAIT['QCss.Declaration'], NoneType, NoneType)
+  def borderValue(
+      self,
+      decl: QCss.Declaration,
+      style: Optional[int],
+      color: Optional[QBrush],
+  ) -> int:
+    """
+    Calls Qt's 'void QCss::ValueExtractor::borderValue(const Declaration
+    &decl, int *width, QCss::BorderStyle *style, QBrush *color)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#borderValue
+
+    Parameters
+    ----------
+
+    decl : QCss.Declaration
+      Passed on as a value: Qt reads the C++ QCss::Declaration, which stays
+      Python's own.
+
+    style : Optional[int]
+      The address of a 'QCss::BorderStyle', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    color : Optional[QBrush]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'width', in that order.
+    """
+    #  void QCss::ValueExtractor::borderValue(const Declaration &decl, int
+    #      *width, QCss::BorderStyle *style, QBrush *color)
+    width = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor11borderValueERKNS_11DeclarationEPiP'
+        'NS_11BorderStyleEP6QBrush',
+        self._valueOf(decl), ctypes.addressof(width), style,
+        self._addressOf(color),
+    )
+    return width.value
 
   @overload(WAIT['QCss.Value'])
   def lengthValue(self, v: QCss.Value) -> QCss.LengthData:
@@ -830,84 +1281,3 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
         'ize',
         self._valueOf(decl), self._addressOf(radii),
     )
-
-  @staticmethod
-  def borderValue(*__, **_) -> Never:
-    """
-    Qt's 'void QCss::ValueExtractor::borderValue(const Declaration &decl, int
-    *width, QCss::BorderStyle *style, QBrush *color)': names
-    'QCss::BorderStyle', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.borderValue' has no cute function yet. Qt's "
-        "'void QCss::ValueExtractor::borderValue(const Declaration &decl, "
-        "int *width, QCss::BorderStyle *style, QBrush *color)': names "
-        "'QCss::BorderStyle', which has no cute class yet.")
-
-  @staticmethod
-  def extractBackground(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractBackground(QBrush *a0, QString
-    *a1, Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4, QCss::Attachment
-    *a5, QCss::Origin *a6) const': names 'QCss::Repeat', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractBackground' has no cute function yet. "
-        "Qt's 'bool QCss::ValueExtractor::extractBackground(QBrush *a0, "
-        "QString *a1, Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4, "
-        "QCss::Attachment *a5, QCss::Origin *a6) const': names "
-        "'QCss::Repeat', which has no cute class yet.")
-
-  @staticmethod
-  def extractBorder(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii)': names 'QCss::BorderStyle',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractBorder' has no cute function yet. Qt's "
-        "'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush "
-        "*colors, BorderStyle *Styles, QSize *radii)': names "
-        "'QCss::BorderStyle', which has no cute class yet.")
-
-  @staticmethod
-  def extractImage(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractImage(QIcon *icon, Qt::Alignment
-    *a, QSize *size) const': names 'Qt::Alignment', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractImage' has no cute function yet. Qt's "
-        "'bool QCss::ValueExtractor::extractImage(QIcon *icon, "
-        "Qt::Alignment *a, QSize *size) const': names 'Qt::Alignment', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def extractOutline(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii, int *offsets)': names
-    'QCss::BorderStyle', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractOutline' has no cute function yet. "
-        "Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders, "
-        "QBrush *colors, BorderStyle *Styles, QSize *radii, int *offsets)': "
-        "names 'QCss::BorderStyle', which has no cute class yet.")
-
-  @staticmethod
-  def extractPosition(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t, int *r,
-    int *b, QCss::Origin *a4, Qt::Alignment *a5, QCss::PositionMode *a6,
-    Qt::Alignment *a7)': names 'QCss::Origin', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractPosition' has no cute function yet. "
-        "Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t, "
-        "int *r, int *b, QCss::Origin *a4, Qt::Alignment *a5, "
-        "QCss::PositionMode *a6, Qt::Alignment *a7)': names 'QCss::Origin', "
-        "which has no cute class yet.")

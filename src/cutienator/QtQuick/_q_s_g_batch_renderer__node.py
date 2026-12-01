@@ -48,17 +48,17 @@ class Node(CuteMixin, metaclass=MetaCute):
   'firstChild', 'sibling', 'setParent', 'hasChild', 'type', 'element',
   'renderNodeElement', 'clipInfo', 'rootInfo'. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QSGBatchRenderer::Node
-  that Python can read are attributes, 9 in all: 'sgNode', 'm_parent',
-  'm_child', 'm_next', 'm_prev', 'dirtyState', 'isOpaque', 'isBatchRoot',
-  'becameBatchRoot'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 10 in all: 'sgNode', 'data',
+  'm_parent', 'm_child', 'm_next', 'm_prev', 'dirtyState', 'isOpaque',
+  'isBatchRoot', 'becameBatchRoot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGBatchRenderer::Node::~Node()': the destructor: Python removes
     its C++ QSGBatchRenderer::Node by it, and has no other use for it.
-  - Qt's 'reads the data member void * QSGBatchRenderer::Node::data': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSGBatchRenderer::Node::data': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -102,6 +102,7 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   sgNode = Field()
+  data = Field()
   m_parent = Field()
   m_child = Field()
   m_next = Field()
@@ -125,6 +126,14 @@ class Node(CuteMixin, metaclass=MetaCute):
     #  reads the data member QSGNode * QSGBatchRenderer::Node::sgNode
     address = self.uglySide.call('ritual_get_16QSGBatchRenderer4Node6sgNode')
     return QSGNode._cuteAt(address)
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSGBatchRenderer::Node::data'.
+    """
+    #  reads the data member void * QSGBatchRenderer::Node::data
+    return self.uglySide.call('ritual_get_16QSGBatchRenderer4Node4data')
 
   @m_parent.GET
   def _getM_parent(self) -> Optional[Node]:

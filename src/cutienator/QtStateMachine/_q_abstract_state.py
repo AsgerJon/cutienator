@@ -44,9 +44,9 @@ class QAbstractState(QObject):
   -----------
 
   Every function of Qt's QAbstractState that has a ritual and that Python can
-  call so far, 11 names in all: 'metaObject', 'tr', 'parentState', 'machine',
+  call so far, 12 names in all: 'metaObject', 'tr', 'parentState', 'machine',
   'active', 'entered', 'exited', 'activeChanged', 'onEntry', 'onExit',
-  'event'. It can be made from Python, in 1 way; see '__init__'.
+  'event', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +57,13 @@ class QAbstractState(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractState::~QAbstractState()': the destructor: Python never
     removes a C++ QAbstractState.
-  - Qt's 'QBindable<bool> QAbstractState::bindableActive()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<bool> QAbstractState::bindableActive()': gives a binding
+    of Qt's properties, 'QBindable<bool>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QAbstractState::QAbstractState(QAbstractStatePrivate &dd, QState
     *parent)': names 'QAbstractStatePrivate', which has no cute class yet.
-  - Qt's 'QAbstractStatePrivate *QAbstractState::d_func()': gives
-    'QAbstractStatePrivate', which has no cute class yet.
-  - Qt's 'const QAbstractStatePrivate *QAbstractState::d_func() const': gives
-    'QAbstractStatePrivate', which has no cute class yet.
+  - Qt's 'const QAbstractStatePrivate *QAbstractState::d_func() const': takes
+    in Python what 'QAbstractStatePrivate *QAbstractState::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -144,6 +143,9 @@ class QAbstractState(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractState'
+  #  The signals Qt declares in QAbstractState, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('entered', 'exited', 'activeChanged')
 
   #  What C++ makes a QAbstractState of, unasked, where a QAbstractState is
   #  taken: the one argument of each constructor Qt does not declare
@@ -409,16 +411,35 @@ class QAbstractState(QObject):
       ritual = 'ritual_own_ZN14QAbstractState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractStatePrivate *QAbstractState::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractStatePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QAbstractStatePrivate *QAbstractState::d_func()
+    return self.uglySide.call('ritual_ZN14QAbstractState6d_funcEv')
+
   @staticmethod
   def bindableActive(*__, **_) -> Never:
     """
-    Qt's 'QBindable<bool> QAbstractState::bindableActive()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<bool> QAbstractState::bindableActive()': gives a binding
+    of Qt's properties, 'QBindable<bool>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QAbstractState.bindableActive' has no cute function yet. Qt's "
-        "'QBindable<bool> QAbstractState::bindableActive()': gives a type "
-        "Python has no way to take yet.")
+        "'QBindable<bool> QAbstractState::bindableActive()': gives a "
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
 
 #  Qt's 'QList<QAbstractState *>': the list of QAbstractState, which

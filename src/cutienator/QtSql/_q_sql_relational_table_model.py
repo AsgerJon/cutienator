@@ -49,11 +49,11 @@ class QSqlRelationalTableModel(QSqlTableModel):
   -----------
 
   Every function of Qt's QSqlRelationalTableModel that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'data',
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'data',
   'setData', 'removeColumns', 'clear', 'select', 'setTable', 'setRelation',
   'relation', 'relationModel', 'setJoinMode', 'revertRow', 'selectStatement',
-  'updateRowInTable', 'insertRowIntoTable', 'orderByClause'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'updateRowInTable', 'insertRowIntoTable', 'orderByClause', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +64,10 @@ class QSqlRelationalTableModel(QSqlTableModel):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSqlRelationalTableModel::~QSqlRelationalTableModel()': the
     destructor: Python never removes a C++ QSqlRelationalTableModel.
-  - Qt's 'QSqlRelationalTableModelPrivate
-    *QSqlRelationalTableModel::d_func()': gives
-    'QSqlRelationalTableModelPrivate', which has no cute class yet.
   - Qt's 'const QSqlRelationalTableModelPrivate
-    *QSqlRelationalTableModel::d_func() const': gives
-    'QSqlRelationalTableModelPrivate', which has no cute class yet.
+    *QSqlRelationalTableModel::d_func() const': takes in Python what
+    'QSqlRelationalTableModelPrivate *QSqlRelationalTableModel::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -689,3 +687,21 @@ class QSqlRelationalTableModel(QSqlTableModel):
           'ritual_own_ZN24QSqlRelationalTableModel18insertRowIntoTableERK10'
           'QSqlRecord')
     return self.uglySide.call(ritual, self._valueOf(values))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSqlRelationalTableModelPrivate
+    *QSqlRelationalTableModel::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqlrelationaltablemodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSqlRelationalTableModelPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QSqlRelationalTableModelPrivate *QSqlRelationalTableModel::d_func()
+    return self.uglySide.call('ritual_ZN24QSqlRelationalTableModel6d_funcEv')

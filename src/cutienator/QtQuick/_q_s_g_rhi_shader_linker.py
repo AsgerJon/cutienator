@@ -25,7 +25,7 @@ from ..QtCore import QHash
 from . import QSGShaderEffectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtGui import QShader
 else:
@@ -33,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QShader = WAIT['QShader']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
@@ -48,20 +52,15 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGRhiShaderLinker that has a ritual and that Python
-  can call so far, 2 names in all: 'reset', 'linkTextureSubRects'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSGRhiShaderLinker that Python can read are attributes, 4 in all:
-  'm_error', 'm_vs', 'm_fs', 'm_samplers'; see the section 'NAMESPACE'.
+  can call so far, 4 names in all: 'reset', 'feedConstants', 'feedSamplers',
+  'linkTextureSubRects'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSGRhiShaderLinker that Python can
+  read are attributes, 4 in all: 'm_error', 'm_vs', 'm_fs', 'm_samplers'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSGRhiShaderLinker::feedConstants(const
-    QSGShaderEffectNode::ShaderData &shader, const QSet<int> *dirtyIndices)':
-    names 'QSet<int>', which has no cute class yet.
-  - Qt's 'void QSGRhiShaderLinker::feedSamplers(const
-    QSGShaderEffectNode::ShaderData &shader, const QSet<int> *dirtyIndices)':
-    names 'QSet<int>', which has no cute class yet.
   - Qt's 'QSGRhiShaderLinker::~QSGRhiShaderLinker()': the destructor: Python
     removes its C++ QSGRhiShaderLinker by it, and has no other use for it.
 
@@ -84,8 +83,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   - A function giving a QSGRhiShaderLinker back gives a copy the ritual made
     for Python, in a new cute QSGRhiShaderLinker.
   - Each name of Qt's QSGRhiShaderLinker that has no cute function yet,
-    'dump', 'feedConstants', 'feedSamplers', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'dump', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QSGRhiShaderLinker, each a class in here as
@@ -633,6 +632,78 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
         self._valueOf(vs), self._valueOf(fs),
     )
 
+  @overload(QSGShaderEffectNode.ShaderData)
+  @overload(QSGShaderEffectNode.ShaderData, int)
+  @overload(QSGShaderEffectNode.ShaderData, NoneType)
+  def feedConstants(
+      self,
+      shader: QSGShaderEffectNode.ShaderData,
+      dirtyIndices: Optional[int] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGRhiShaderLinker::feedConstants(const
+    QSGShaderEffectNode::ShaderData &shader, const QSet<int> *dirtyIndices)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhishaderlinker.html#feedConstants
+
+    Parameters
+    ----------
+
+    shader : QSGShaderEffectNode.ShaderData
+      Passed on as a value: Qt reads the C++ QSGShaderEffectNode::ShaderData,
+      which stays Python's own.
+
+    dirtyIndices : Optional[int]
+      The address of a 'QSet<int>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  void QSGRhiShaderLinker::feedConstants(const
+    #      QSGShaderEffectNode::ShaderData &shader, const QSet<int>
+    #      *dirtyIndices)
+    self.uglySide.call(
+        'ritual_ZN18QSGRhiShaderLinker13feedConstantsERKN19QSGShaderEffectN'
+        'ode10ShaderDataEPK4QSetIiE',
+        self._valueOf(shader), dirtyIndices,
+    )
+
+  @overload(QSGShaderEffectNode.ShaderData)
+  @overload(QSGShaderEffectNode.ShaderData, int)
+  @overload(QSGShaderEffectNode.ShaderData, NoneType)
+  def feedSamplers(
+      self,
+      shader: QSGShaderEffectNode.ShaderData,
+      dirtyIndices: Optional[int] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGRhiShaderLinker::feedSamplers(const
+    QSGShaderEffectNode::ShaderData &shader, const QSet<int> *dirtyIndices)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhishaderlinker.html#feedSamplers
+
+    Parameters
+    ----------
+
+    shader : QSGShaderEffectNode.ShaderData
+      Passed on as a value: Qt reads the C++ QSGShaderEffectNode::ShaderData,
+      which stays Python's own.
+
+    dirtyIndices : Optional[int]
+      The address of a 'QSet<int>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+    """
+    #  void QSGRhiShaderLinker::feedSamplers(const
+    #      QSGShaderEffectNode::ShaderData &shader, const QSet<int>
+    #      *dirtyIndices)
+    self.uglySide.call(
+        'ritual_ZN18QSGRhiShaderLinker12feedSamplersERKN19QSGShaderEffectNo'
+        'de10ShaderDataEPK4QSetIiE',
+        self._valueOf(shader), dirtyIndices,
+    )
+
   def linkTextureSubRects(self) -> None:
     """
     Calls Qt's 'void QSGRhiShaderLinker::linkTextureSubRects()'.
@@ -658,29 +729,3 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
         "QSGRhiShaderLinker::Constant const&)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def feedConstants(*__, **_) -> Never:
-    """
-    Qt's 'void QSGRhiShaderLinker::feedConstants(const
-    QSGShaderEffectNode::ShaderData &shader, const QSet<int> *dirtyIndices)':
-    names 'QSet<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiShaderLinker.feedConstants' has no cute function yet. Qt's "
-        "'void QSGRhiShaderLinker::feedConstants(const "
-        "QSGShaderEffectNode::ShaderData &shader, const QSet<int> "
-        "*dirtyIndices)': names 'QSet<int>', which has no cute class yet.")
-
-  @staticmethod
-  def feedSamplers(*__, **_) -> Never:
-    """
-    Qt's 'void QSGRhiShaderLinker::feedSamplers(const
-    QSGShaderEffectNode::ShaderData &shader, const QSet<int> *dirtyIndices)':
-    names 'QSet<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiShaderLinker.feedSamplers' has no cute function yet. Qt's "
-        "'void QSGRhiShaderLinker::feedSamplers(const "
-        "QSGShaderEffectNode::ShaderData &shader, const QSet<int> "
-        "*dirtyIndices)': names 'QSet<int>', which has no cute class yet.")

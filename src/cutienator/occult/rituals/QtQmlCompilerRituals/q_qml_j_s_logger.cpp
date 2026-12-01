@@ -161,16 +161,16 @@ void ritual_ZN12QQmlJSLogger3logERK7QStringN6QQmlSA15LoggerWarningIdERKN6QQmlJS1
     const QQmlJS::SourceLocation *srcLocation,
     bool showContext,
     bool showFileName,
-    const std::optional<QQmlJSFixSuggestion> *suggestion,
-    const std::optional<quint32> *customLineForDisabling) {
+    const QQmlJSFixSuggestion *suggestion,
+    const unsigned long long *customLineForDisabling) {
   self->log(
       *message,
       *id,
       *srcLocation,
       showContext,
       showFileName,
-      *suggestion,
-      *customLineForDisabling);
+      suggestion ? std::optional<QQmlJSFixSuggestion>(*suggestion) : std::optional<QQmlJSFixSuggestion>(),
+      customLineForDisabling ? std::optional<quint32>(static_cast<quint32>(*customLineForDisabling)) : std::optional<quint32>());
 }
 
 //  void QQmlJSLogger::logCompileError(const QString &message, const

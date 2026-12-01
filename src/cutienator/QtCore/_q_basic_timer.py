@@ -56,10 +56,11 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QBasicTimer &QBasicTimer::operator=(QBasicTimer &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QBasicTimer::start(Duration duration, QObject *obj)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QBasicTimer::start(Duration duration, QObject *obj)': takes in
+    Python what 'void QBasicTimer::start(int msec, QObject *obj)' takes.
   - Qt's 'void QBasicTimer::start(Duration duration, Qt::TimerType timerType,
-    QObject *obj)': takes a type Python has no way to hand over yet.
+    QObject *obj)': takes in Python what 'void QBasicTimer::start(int msec,
+    Qt::TimerType timerType, QObject *obj)' takes.
 
   What has no ritual
   ------------------

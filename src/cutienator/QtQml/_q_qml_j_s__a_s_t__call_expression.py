@@ -15,14 +15,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,24 +44,12 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
   -----------
 
   Every function of Qt's QQmlJS::AST::CallExpression that has a ritual and
-  that Python can call so far, 2 names in all: 'firstSourceLocation',
-  'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlJS::AST::CallExpression that Python can read are attributes, 5 in all:
-  'arguments', 'optionalToken', 'lparenToken', 'rparenToken', 'isOptional';
-  see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::CallExpression::CallExpression(ExpressionNode *b,
-    ArgumentList *a)': names 'QQmlJS::AST::ExpressionNode', which has no cute
-    class yet.
-  - Qt's 'void QQmlJS::AST::CallExpression::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::CallExpression::base': gives 'QQmlJS::AST::ExpressionNode',
-    which has no cute class yet.
+  that Python can call so far, 3 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QQmlJS::AST::CallExpression
+  that Python can read are attributes, 6 in all: 'base', 'arguments',
+  'optionalToken', 'lparenToken', 'rparenToken', 'isOptional'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -72,9 +62,6 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::CallExpression.
-  - Each name of Qt's QQmlJS::AST::CallExpression that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +91,7 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  base = Field()
   arguments = Field()
   optionalToken = Field()
   lparenToken = Field()
@@ -115,6 +103,19 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.GET
+  def _getBase(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::CallExpression::base'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::CallExpression::base
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14CallExpression4base',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @arguments.GET
   def _getArguments(self) -> Optional[QQmlJS.AST.ArgumentList]:
@@ -235,6 +236,22 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @base.SET
+  def _setBase(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::CallExpression::base'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException('base', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::CallExpression::base
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14CallExpression4base',
+        self._addressOf(value),
+    )
+
   @arguments.SET
   def _setArguments(self, value: QQmlJS.AST.ArgumentList) -> None:
     """
@@ -325,18 +342,57 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode,
+      WAIT['QQmlJS.AST.ArgumentList'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode, NoneType)
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.ArgumentList'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType)
+  @overload(
+      NoneType, QQmlJS.AST.ExpressionNode, WAIT['QQmlJS.AST.ArgumentList'],
+  )
+  @overload(NoneType, QQmlJS.AST.ExpressionNode, NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.ArgumentList'])
+  @overload(NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      b: Optional[QQmlJS.AST.ExpressionNode],
+      a: Optional[QQmlJS.AST.ArgumentList],
+  ) -> None:
     """
-    Qt's 'QQmlJS::AST::CallExpression::CallExpression(ExpressionNode *b,
-    ArgumentList *a)': names 'QQmlJS::AST::ExpressionNode', which has no cute
-    class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::CallExpression::CallExpression(ExpressionNode *b,
+    ArgumentList *a)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-callexpression.html#CallExpression
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    b : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a : Optional[QQmlJS.AST.ArgumentList]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.CallExpression.__init__' has no cute function yet. "
-        "Qt's 'QQmlJS::AST::CallExpression::CallExpression(ExpressionNode "
-        "*b, ArgumentList *a)': names 'QQmlJS::AST::ExpressionNode', which "
-        "has no cute class yet.")
+    #  QQmlJS::AST::CallExpression::CallExpression(ExpressionNode *b,
+    #      ArgumentList *a)
+    self._noteCreation(CallExpression, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST14CallExpressionC1EPNS0_14ExpressionNodeEPNS0_'
+        '12ArgumentListE',
+        self._addressOf(pool), self._addressOf(b), self._addressOf(a),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,13 +414,28 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::CallExpression::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+    Calls Qt's 'void QQmlJS::AST::CallExpression::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-callexpression.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.CallExpression.accept0' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::CallExpression::accept0(BaseVisitor *visitor)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")
+    #  void QQmlJS::AST::CallExpression::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST14CallExpression7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST14CallExpression7accept0EPNS0_11BaseVisi'
+          'torE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

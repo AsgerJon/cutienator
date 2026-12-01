@@ -164,6 +164,13 @@ class QGraphicsApiFilter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QGraphicsApiFilter'
+  #  The signals Qt declares in Qt3DRender::QGraphicsApiFilter, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'apiChanged', 'profileChanged', 'minorVersionChanged',
+      'majorVersionChanged', 'extensionsChanged', 'vendorChanged',
+      'graphicsApiFilterChanged',
+  )
 
   #  A C++ Qt3DRender::QGraphicsApiFilter Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

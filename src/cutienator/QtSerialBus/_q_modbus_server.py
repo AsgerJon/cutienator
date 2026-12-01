@@ -165,6 +165,9 @@ class QModbusServer(QModbusDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusServer'
+  #  The signals Qt declares in QModbusServer, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('dataWritten',)
 
   #  What C++ makes a QModbusServer of, unasked, where a QModbusServer is
   #  taken: the one argument of each constructor Qt does not declare
@@ -184,14 +187,6 @@ class QModbusServer(QModbusDevice):
   __virtual_left_out__ = {
       'setMap': (
           'bool QModbusServer::setMap(const QModbusDataUnitMap &)',
-      ),
-      'processRequest': (
-          'QModbusResponse QModbusServer::processRequest(const QModbusPdu '
-          '&)',
-      ),
-      'processPrivateRequest': (
-          'QModbusResponse QModbusServer::processPrivateRequest(const '
-          'QModbusPdu &)',
       ),
   }
 
@@ -232,6 +227,20 @@ class QModbusServer(QModbusDevice):
            ('bool', 'number', ''),
            (
                ('address', 'address', 'QtSerialBus:QModbusDataUnit'),
+           )),
+      ),
+      'processRequest': (
+          ('_ZN13QModbusServer14processRequestERK10QModbusPdu',
+           ('address', 'value', 'QtSerialBus:QModbusResponse'),
+           (
+               ('address', 'value', 'QtSerialBus:QModbusPdu'),
+           )),
+      ),
+      'processPrivateRequest': (
+          ('_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu',
+           ('address', 'value', 'QtSerialBus:QModbusResponse'),
+           (
+               ('address', 'value', 'QtSerialBus:QModbusPdu'),
            )),
       ),
   }
@@ -666,8 +675,8 @@ class QModbusServer(QModbusDevice):
     ----------
 
     request : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     Returns
     -------
@@ -678,10 +687,10 @@ class QModbusServer(QModbusDevice):
     """
     #  QModbusResponse QModbusServer::processRequest(const QModbusPdu
     #      &request)
-    address = self.uglySide.call(
-        'ritual_ZN13QModbusServer14processRequestERK10QModbusPdu',
-        self._addressOf(request),
-    )
+    ritual = 'ritual_ZN13QModbusServer14processRequestERK10QModbusPdu'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QModbusServer14processRequestERK10QModbusPdu'
+    address = self.uglySide.call(ritual, self._valueOf(request))
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
 
@@ -698,8 +707,8 @@ class QModbusServer(QModbusDevice):
     ----------
 
     request : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
 
     Returns
     -------
@@ -710,10 +719,12 @@ class QModbusServer(QModbusDevice):
     """
     #  QModbusResponse QModbusServer::processPrivateRequest(const QModbusPdu
     #      &request)
-    address = self.uglySide.call(
-        'ritual_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu',
-        self._addressOf(request),
-    )
+    ritual = 'ritual_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QModbusServer21processPrivateRequestERK10QModbusP'
+          'du')
+    address = self.uglySide.call(ritual, self._valueOf(request))
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
 

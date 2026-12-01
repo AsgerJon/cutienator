@@ -70,9 +70,7 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 leans on
-  'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's source does
-  not mark for use from outside Qt and has no code for that could be taken.
+  2 of the 4 functions Qt declares: 2 leans on 'QDBusAdaptorConnector.
 
   What to expect
   --------------
@@ -297,14 +295,13 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
     - Qt's 'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const
       QDBusConnection &c, QObject *sender, const
       QDBusConnectionPrivate::ObjectTreeNode &n, int p, const QDBusMessage
-      &m, QLatch *l)': leans on 'qDBusInterfaceInObject(QObject*, QString
-      const&)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
+      &m, QLatch *l)': leans on 'QDBusAdaptorConnector::staticMetaObject',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     - Qt's 'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const
       QDBusActivateObjectEvent &other)': leans on
-      'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's source
-      does not mark for use from outside Qt and has no code for that could be
-      taken.
+      'QDBusAdaptorConnector::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusActivateObjectEvent.__init__' has no cute function yet. Qt's "
@@ -312,14 +309,14 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
         "QDBusConnection &c, QObject *sender, const "
         "QDBusConnectionPrivate::ObjectTreeNode &n, int p, const "
         "QDBusMessage &m, QLatch *l)': leans on "
-        "'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken. Qt's "
+        "'QDBusAdaptorConnector::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
         "'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const "
         "QDBusActivateObjectEvent &other)': leans on "
-        "'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QDBusAdaptorConnector::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

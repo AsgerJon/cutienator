@@ -49,11 +49,11 @@ class QCheckBox(QAbstractButton):
   -----------
 
   Every function of Qt's QCheckBox that has a ritual and that Python can call
-  so far, 17 names in all: 'metaObject', 'tr', 'sizeHint', 'minimumSizeHint',
+  so far, 18 names in all: 'metaObject', 'tr', 'sizeHint', 'minimumSizeHint',
   'setTristate', 'isTristate', 'checkState', 'setCheckState', 'stateChanged',
   'checkStateChanged', 'event', 'hitButton', 'checkStateSet',
-  'nextCheckState', 'paintEvent', 'mouseMoveEvent', 'initStyleOption'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'nextCheckState', 'paintEvent', 'mouseMoveEvent', 'initStyleOption',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +64,8 @@ class QCheckBox(QAbstractButton):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCheckBox::~QCheckBox()': the destructor: Python never removes a
     C++ QCheckBox.
-  - Qt's 'QCheckBoxPrivate *QCheckBox::d_func()': gives 'QCheckBoxPrivate',
-    which has no cute class yet.
-  - Qt's 'const QCheckBoxPrivate *QCheckBox::d_func() const': gives
-    'QCheckBoxPrivate', which has no cute class yet.
+  - Qt's 'const QCheckBoxPrivate *QCheckBox::d_func() const': takes in Python
+    what 'QCheckBoxPrivate *QCheckBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -142,6 +140,9 @@ class QCheckBox(QAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCheckBox'
+  #  The signals Qt declares in QCheckBox, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('stateChanged', 'checkStateChanged')
 
   #  A C++ QCheckBox Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -542,3 +543,19 @@ class QCheckBox(QAbstractButton):
       ritual = (
           'ritual_own_ZNK9QCheckBox15initStyleOptionEP18QStyleOptionButton')
     self.uglySide.call(ritual, self._addressOf(option))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QCheckBoxPrivate *QCheckBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcheckbox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QCheckBoxPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QCheckBoxPrivate *QCheckBox::d_func()
+    return self.uglySide.call('ritual_ZN9QCheckBox6d_funcEv')

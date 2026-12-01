@@ -12,6 +12,7 @@ QQuickTurbulenceAffector binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -57,9 +58,9 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
   'noiseSourceChanged', 'setStrength', 'setNoiseSource', 'geometryChange',
   'ensureInit', 'initializeGrid', 'boundsRespectingField'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickTurbulenceAffector that Python can read are attributes, 4 in all:
-  'm_strength', 'm_gridSize', 'm_inited', 'm_noiseSource'; see the section
-  'NAMESPACE'.
+  QQuickTurbulenceAffector that Python can read are attributes, 6 in all:
+  'm_strength', 'm_gridSize', 'm_field', 'm_vectorField', 'm_inited',
+  'm_noiseSource'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,11 +71,11 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickTurbulenceAffector::~QQuickTurbulenceAffector()': the
     destructor: Python never removes a C++ QQuickTurbulenceAffector.
-  - Qt's 'reads the data member qreal ** QQuickTurbulenceAffector::m_field':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QPointF **
-    QQuickTurbulenceAffector::m_vectorField': gives a type Python has no way
-    to take yet.
+  - Qt's 'writes the data member qreal ** QQuickTurbulenceAffector::m_field':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointF **
+    QQuickTurbulenceAffector::m_vectorField': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -152,6 +153,9 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTurbulenceAffector'
+  #  The signals Qt declares in QQuickTurbulenceAffector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('strengthChanged', 'noiseSourceChanged')
 
   #  A C++ QQuickTurbulenceAffector Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -170,6 +174,8 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
   #  changed has no function writing it, and writing it is refused.
   m_strength = Field()
   m_gridSize = Field()
+  m_field = Field()
+  m_vectorField = Field()
   m_inited = Field()
   m_noiseSource = Field()
 
@@ -197,6 +203,28 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
     #  reads the data member int QQuickTurbulenceAffector::m_gridSize
     return self.uglySide.call(
         'ritual_get_24QQuickTurbulenceAffector10m_gridSize',
+    )
+
+  @m_field.GET
+  def _getM_field(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'qreal ** QQuickTurbulenceAffector::m_field'.
+    """
+    #  reads the data member qreal ** QQuickTurbulenceAffector::m_field
+    return self.uglySide.call(
+        'ritual_get_24QQuickTurbulenceAffector7m_field',
+    )
+
+  @m_vectorField.GET
+  def _getM_vectorField(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPointF **
+    QQuickTurbulenceAffector::m_vectorField'.
+    """
+    #  reads the data member QPointF **
+    #      QQuickTurbulenceAffector::m_vectorField
+    return self.uglySide.call(
+        'ritual_get_24QQuickTurbulenceAffector13m_vectorField',
     )
 
   @m_inited.GET

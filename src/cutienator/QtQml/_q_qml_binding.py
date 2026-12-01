@@ -61,15 +61,15 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   -----------
 
   Every function of Qt's QQmlBinding that has a ritual and that Python can
-  call so far, 20 names in all: 'create', 'kind',
+  call so far, 21 names in all: 'create', 'kind',
   'mustCaptureBindableProperty', 'refresh', 'setEnabled', 'expression',
   'update', 'printBindingLoopError', 'evaluate', 'expressionChanged',
   'sourceLocation', 'setSourceLocation', 'setBoundFunction',
   'hasBoundFunction', 'dependencies', 'hasDependencies', 'doUpdate', 'write',
-  'slowWrite', 'newBinding'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlBinding that Python can read are
-  attributes, 2 in all: 'm_sourceLocation', 'm_boundFunction'; see the
-  section 'NAMESPACE'.
+  'slowWrite', 'newBinding', 'handleWriteError'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQmlBinding that Python
+  can read are attributes, 2 in all: 'm_sourceLocation', 'm_boundFunction';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,20 +100,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     which has no cute class yet.
   - Qt's 'QQmlBinding::~QQmlBinding()': the destructor: Python never removes
     a C++ QQmlBinding.
-  - Qt's 'bool QQmlBinding::evaluate(void *result, QMetaType type)': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QQmlBinding::write(void *result, QMetaType type, bool
-    isUndefined, QQmlPropertyData::WriteFlags flags)': names 'void', which
-    has no cute class yet.
-  - Qt's 'bool QQmlBinding::slowWrite(const QQmlPropertyData &core, const
-    QQmlPropertyData &valueTypeData, const void *result, QMetaType
-    resultType, bool isUndefined, QQmlPropertyData::WriteFlags flags)': names
-    'void', which has no cute class yet.
   - Qt's 'QV4::ReturnedValue QQmlBinding::evaluate(bool *isUndefined)': takes
     in Python what 'QVariant QQmlBinding::evaluate()' takes.
-  - Qt's 'void QQmlBinding::handleWriteError(const void *result, QMetaType
-    resultType, QMetaType metaType)': names 'void', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -133,8 +121,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     is as in C++.
   - Python never removes the C++ QQmlBinding.
   - Each name of Qt's QQmlBinding that has no cute function yet,
-    'createTranslationBinding', 'getPropertyType', 'handleWriteError', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'createTranslationBinding', 'getPropertyType', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -695,6 +683,7 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
           'ty')
     self.uglySide.call(ritual, self._valueOf(prop))
 
+  @overload()
   def evaluate(self) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlBinding::evaluate()'.
@@ -711,6 +700,34 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     address = self.uglySide.call('ritual_ZN11QQmlBinding8evaluateEv')
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(object, QMetaType)
+  def evaluate(self, result: object, type: QMetaType) -> bool:
+    """
+    Calls Qt's 'bool QQmlBinding::evaluate(void *result, QMetaType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#evaluate
+
+    Parameters
+    ----------
+
+    result : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+    """
+    #  bool QQmlBinding::evaluate(void *result, QMetaType type)
+    result = self._memoryOf(result, None, True)
+    return self.uglySide.call(
+        'ritual_ZN11QQmlBinding8evaluateEPv9QMetaType',
+        result[0], self._valueOf(type),
+    )
 
   def expressionChanged(self) -> None:
     """
@@ -796,6 +813,49 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
         self._valueOf(result), isUndefined, flags.value,
     )
 
+  @overload(object, QMetaType, bool, QQmlPropertyData.WriteFlags)
+  def write(
+      self,
+      result: object,
+      type: QMetaType,
+      isUndefined: bool,
+      flags: QQmlPropertyData.WriteFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlBinding::write(void *result, QMetaType type, bool
+    isUndefined, QQmlPropertyData::WriteFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#write
+
+    Parameters
+    ----------
+
+    result : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    isUndefined : bool
+      Passed on as it is.
+
+    flags : QQmlPropertyData.WriteFlags
+      Passed on as its number.
+    """
+    #  bool QQmlBinding::write(void *result, QMetaType type, bool
+    #      isUndefined, QQmlPropertyData::WriteFlags flags)
+    result = self._memoryOf(result, None, True)
+    return self.uglySide.call(
+        'ritual_ZN11QQmlBinding5writeEPv9QMetaTypeb6QFlagsIN16QQmlPropertyD'
+        'ata9WriteFlagEE',
+        result[0], self._valueOf(type), isUndefined, flags.value,
+    )
+
   @overload(
       QQmlPropertyData, QQmlPropertyData, WAIT['QV4.Value'], bool,
       QQmlPropertyData.WriteFlags,
@@ -844,6 +904,102 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
         'lueEb6QFlagsINS0_9WriteFlagEE',
         self._valueOf(core), self._valueOf(valueTypeData),
         self._valueOf(result), isUndefined, flags.value,
+    )
+
+  @overload(
+      QQmlPropertyData, QQmlPropertyData, object, QMetaType, bool,
+      QQmlPropertyData.WriteFlags,
+  )
+  def slowWrite(
+      self,
+      core: QQmlPropertyData,
+      valueTypeData: QQmlPropertyData,
+      result: object,
+      resultType: QMetaType,
+      isUndefined: bool,
+      flags: QQmlPropertyData.WriteFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlBinding::slowWrite(const QQmlPropertyData &core,
+    const QQmlPropertyData &valueTypeData, const void *result, QMetaType
+    resultType, bool isUndefined, QQmlPropertyData::WriteFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#slowWrite
+
+    Parameters
+    ----------
+
+    core : QQmlPropertyData
+      Passed on as a value: Qt reads the C++ QQmlPropertyData, which stays
+      Python's own.
+
+    valueTypeData : QQmlPropertyData
+      Passed on as a value: Qt reads the C++ QQmlPropertyData, which stays
+      Python's own.
+
+    result : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    resultType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    isUndefined : bool
+      Passed on as it is.
+
+    flags : QQmlPropertyData.WriteFlags
+      Passed on as its number.
+    """
+    #  bool QQmlBinding::slowWrite(const QQmlPropertyData &core, const
+    #      QQmlPropertyData &valueTypeData, const void *result, QMetaType
+    #      resultType, bool isUndefined, QQmlPropertyData::WriteFlags flags)
+    result = self._memoryOf(result, None, False)
+    return self.uglySide.call(
+        'ritual_ZN11QQmlBinding9slowWriteERK16QQmlPropertyDataS2_PKv9QMetaT'
+        'ypeb6QFlagsINS0_9WriteFlagEE',
+        self._valueOf(core), self._valueOf(valueTypeData), result[0],
+        self._valueOf(resultType), isUndefined, flags.value,
+    )
+
+  @overload(object, QMetaType, QMetaType)
+  def handleWriteError(
+      self,
+      result: object,
+      resultType: QMetaType,
+      metaType: QMetaType,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlBinding::handleWriteError(const void *result,
+    QMetaType resultType, QMetaType metaType)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#handleWriteError
+
+    Parameters
+    ----------
+
+    result : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    resultType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+    """
+    #  void QQmlBinding::handleWriteError(const void *result, QMetaType
+    #      resultType, QMetaType metaType)
+    result = self._memoryOf(result, None, False)
+    self.uglySide.call(
+        'ritual_ZN11QQmlBinding16handleWriteErrorEPKv9QMetaTypeS2_',
+        result[0], self._valueOf(resultType), self._valueOf(metaType),
     )
 
   @staticmethod
@@ -898,16 +1054,3 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
-
-  @staticmethod
-  def handleWriteError(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlBinding::handleWriteError(const void *result, QMetaType
-    resultType, QMetaType metaType)': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlBinding.handleWriteError' has no cute function yet. Qt's "
-        "'void QQmlBinding::handleWriteError(const void *result, QMetaType "
-        "resultType, QMetaType metaType)': names 'void', which has no cute "
-        "class yet.")

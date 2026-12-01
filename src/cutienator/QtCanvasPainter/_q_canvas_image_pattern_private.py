@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QCanvasBrushPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QCPaint, QCanvasBrush, QCanvasImagePattern, QCanvasPainter
 else:
@@ -60,12 +60,11 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
 
   Every function of Qt's QCanvasImagePatternPrivate that has a ritual and
   that Python can call so far, 7 names in all: 'nextSerialNumber', 'clone',
-  'equals', 'createPaint', 'get', 'create', 'getFromCanvasBrush'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QCanvasImagePatternPrivate that Python
-  can read are attributes, 10 in all: 'image', 'paint', 'tintColor', 'x',
-  'y', 'width', 'height', 'angle', 'changed', 'serialNumber'; see the section
-  'NAMESPACE'.
+  'equals', 'createPaint', 'get', 'create', 'getFromCanvasBrush'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanvasImagePatternPrivate that Python can read are attributes, 10 in all:
+  'image', 'paint', 'tintColor', 'x', 'y', 'width', 'height', 'angle',
+  'changed', 'serialNumber'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,11 +76,6 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   - Qt's 'QCanvasImagePatternPrivate::~QCanvasImagePatternPrivate()': the
     destructor: Python removes its C++ QCanvasImagePatternPrivate by it, and
     has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 11 functions Qt declares: 2 leans on 'QCanvasImagePatternPrivate.
 
   What to expect
   --------------
@@ -95,9 +89,6 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     is as in C++.
   - A function giving a QCanvasImagePatternPrivate back gives a copy the
     ritual made for Python, in a new cute QCanvasImagePatternPrivate.
-  - Each name of Qt's QCanvasImagePatternPrivate that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,11 +418,14 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     """
     #  QCPaint QCanvasImagePatternPrivate::createPaint(QCanvasPainter
     #      *painter) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanvasPain'
-        'ter',
-        self._addressOf(painter),
-    )
+        'ter')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanv'
+          'asPainter')
+    address = self.uglySide.call(ritual, self._addressOf(painter))
     from . import QCPaint
     return QCPaint._cuteOwning(address)
 
@@ -579,34 +573,59 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasImagePatternPrivate:
+    """
+    Gives a new QCanvasImagePatternPrivate made by Qt's copy constructor: a
+    C++ QCanvasImagePatternPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QCanvasImagePatternPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasImagePatternPrivate:
+    """As '__copy__': C++ copies a QCanvasImagePatternPrivate whole."""
+    return QCanvasImagePatternPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, a0: QCanvasImagePatternPrivate) -> None:
     """
-    - Qt's 'QCanvasImagePatternPrivate::QCanvasImagePatternPrivate(const
-      QCanvasImagePatternPrivate &a0)': leans on
-      'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) const', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
-    - Qt's 'QCanvasImagePatternPrivate::QCanvasImagePatternPrivate()': leans
-      on 'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) const',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+    Notes what was given, for Qt's
+    'QCanvasImagePatternPrivate::QCanvasImagePatternPrivate(const
+    QCanvasImagePatternPrivate &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimagepatternprivate.html
+
+    Parameters
+    ----------
+
+    a0 : QCanvasImagePatternPrivate
+      Passed on as a value: Qt reads the C++ QCanvasImagePatternPrivate,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QCanvasImagePatternPrivate.__init__' has no cute function yet. "
-        "Qt's 'QCanvasImagePatternPrivate::QCanvasImagePatternPrivate(const "
-        "QCanvasImagePatternPrivate &a0)': leans on "
-        "'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's "
-        "'QCanvasImagePatternPrivate::QCanvasImagePatternPrivate()': leans "
-        "on 'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  QCanvasImagePatternPrivate::QCanvasImagePatternPrivate(const
+    #      QCanvasImagePatternPrivate &a0)
+    self._noteCreation(QCanvasImagePatternPrivate, lambda: Rituals.call(
+        'ritual_ZN26QCanvasImagePatternPrivateC1ERKS_', self._valueOf(a0),
+    ))
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasImagePatternPrivate::QCanvasImagePatternPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimagepatternprivate.html
+    """
+    #  QCanvasImagePatternPrivate::QCanvasImagePatternPrivate()
+    self._noteCreation(QCanvasImagePatternPrivate, lambda: Rituals.call(
+        'ritual_ZN26QCanvasImagePatternPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,7 +662,8 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
       no object.
     """
     #  QCanvasBrushPrivate *QCanvasImagePatternPrivate::clone()
-    address = self.uglySide.call(
-        'ritual_ZN26QCanvasImagePatternPrivate5cloneEv',
-    )
+    ritual = 'ritual_ZN26QCanvasImagePatternPrivate5cloneEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN26QCanvasImagePatternPrivate5cloneEv'
+    address = self.uglySide.call(ritual)
     return QCanvasBrushPrivate._cuteAt(address)

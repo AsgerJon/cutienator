@@ -21,6 +21,7 @@ from ._waiting_overload import WaitingOverload
 from ._waiting_signature import WaitingSignature
 from ._wait import WAIT
 from ._cute_overload import CuteOverload
+from ._signal import Signal
 from ._cute_space import CuteSpace
 from ._meta_cute import MetaCute
 from ._event_classes import EventClasses
@@ -43,6 +44,7 @@ __all__ = (
     'WaitingSignature',
     'WAIT',
     'CuteOverload',
+    'Signal',
     'CuteSpace',
     'EventClasses',
     'MetaCute',

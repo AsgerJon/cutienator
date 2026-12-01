@@ -17,8 +17,6 @@ from ..occult import Rituals
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QDebug, QUrl, QUrlQuery, QVariant
   from . import QHttpHeaders, QSslConfiguration
 else:
@@ -47,15 +45,15 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkRequestFactory that has a ritual and that
-  Python can call so far, 28 names in all: 'swap', 'baseUrl', 'setBaseUrl',
+  Python can call so far, 30 names in all: 'swap', 'baseUrl', 'setBaseUrl',
   'sslConfiguration', 'setSslConfiguration', 'createRequest',
   'setCommonHeaders', 'commonHeaders', 'clearCommonHeaders', 'bearerToken',
   'setBearerToken', 'clearBearerToken', 'userName', 'setUserName',
   'clearUserName', 'password', 'setPassword', 'clearPassword',
-  'queryParameters', 'setQueryParameters', 'clearQueryParameters',
-  'setPriority', 'priority', 'attribute', 'setAttribute', 'clearAttribute',
-  'clearAttributes', '__rlshift__'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'setTransferTimeout', 'transferTimeout', 'queryParameters',
+  'setQueryParameters', 'clearQueryParameters', 'setPriority', 'priority',
+  'attribute', 'setAttribute', 'clearAttribute', 'clearAttributes',
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +70,6 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNetworkRequestFactory
     &QNetworkRequestFactory::operator=(QNetworkRequestFactory &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void
-    QNetworkRequestFactory::setTransferTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds QNetworkRequestFactory::transferTimeout()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -90,9 +83,6 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkRequestFactory back gives a copy the ritual
     made for Python, in a new cute QNetworkRequestFactory.
-  - Each name of Qt's QNetworkRequestFactory that has no cute function yet,
-    'setTransferTimeout', 'transferTimeout', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,6 +349,27 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK22QNetworkRequestFactory8passwordEv',
     )
 
+  def transferTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QNetworkRequestFactory::transferTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequestfactory.html#transferTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QNetworkRequestFactory::transferTimeout()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK22QNetworkRequestFactory15transferTimeoutEv',
+    )
+
   def queryParameters(self) -> QUrlQuery:
     """
     Calls Qt's 'QUrlQuery QNetworkRequestFactory::queryParameters() const'.
@@ -606,6 +617,31 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN22QNetworkRequestFactory11setPasswordERK7QString',
         password,
+    )
+
+  @overload(int)
+  def setTransferTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkRequestFactory::setTransferTimeout(std::chrono::milliseconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequestfactory.html#setTransferTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QNetworkRequestFactory::setTransferTimeout(std::chrono::
+    #      milliseconds timeout)
+    self.uglySide.call(
+        'ritual_ZN22QNetworkRequestFactory18setTransferTimeoutENSt6chrono8d'
+        'urationIlSt5ratioILl1ELl1000EEEE',
+        timeout,
     )
 
   @overload(QUrlQuery)
@@ -940,28 +976,3 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN22QNetworkRequestFactory15clearAttributesEv',
     )
-
-  @staticmethod
-  def setTransferTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QNetworkRequestFactory::setTransferTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequestFactory.setTransferTimeout' has no cute function "
-        "yet. Qt's 'void "
-        "QNetworkRequestFactory::setTransferTimeout(std::chrono::millisecond"
-        "s timeout)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def transferTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QNetworkRequestFactory::transferTimeout()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequestFactory.transferTimeout' has no cute function yet. "
-        "Qt's 'std::chrono::milliseconds "
-        "QNetworkRequestFactory::transferTimeout() const': gives a type "
-        "Python has no way to take yet.")

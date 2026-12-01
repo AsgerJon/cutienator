@@ -19,13 +19,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QObject
-  from . import QAudioDevice, QCamera
+  from . import QAudioDevice, QCamera, QMediaCaptureSession, QMediaPlayer
+  from . import QVideoFrame
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QMediaCaptureSession = WAIT['QMediaCaptureSession']
+  QMediaPlayer = WAIT['QMediaPlayer']
   QObject = WAIT['QObject']
+  QVideoFrame = WAIT['QVideoFrame']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,31 +45,23 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGStreamerInterface that has a ritual and that
-  Python can call so far, 4 names in all: 'instance',
+  Python can call so far, 6 names in all: 'instance',
   'makeCustomGStreamerCamera', 'makeCustomGStreamerAudioInput',
-  'makeCustomGStreamerAudioOutput'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'makeCustomGStreamerAudioOutput', 'gstPipeline', 'gstBuffer'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGStreamerInterface::~QGStreamerInterface()': the destructor:
     Python never removes a C++ QGStreamerInterface.
-  - Qt's 'QCamera *QGStreamerInterface::makeCustomGStreamerCamera(GstElement
-    *element, QObject *parent)': names 'GstElement', which has no cute class
-    yet.
-  - Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)':
-    gives 'struct _GstPipeline', which has no cute class yet.
-  - Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaCaptureSession
-    *a0)': gives 'struct _GstPipeline', which has no cute class yet.
-  - Qt's 'GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame
-    &frame)': gives 'struct _GstBuffer', which has no cute class yet.
   - Qt's 'QVideoFrame QGStreamerInterface::createFrameFromGstBuffer(GstBuffer
-    *buffer, const GstVideoInfo &videoInfo)': names 'GstBuffer', which has no
-    cute class yet.
+    *buffer, const GstVideoInfo &videoInfo)': names 'GstVideoInfo', which has
+    no cute class yet.
   - Qt's 'QVideoFrame QGStreamerInterface::createFrameFromGstBuffer(GstBuffer
-    *buffer, const GstVideoInfoDmaDrm &videoInfo)': names 'GstBuffer', which
-    has no cute class yet.
+    *buffer, const GstVideoInfoDmaDrm &videoInfo)': names
+    'GstVideoInfoDmaDrm', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -86,8 +82,8 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGStreamerInterface.
   - Each name of Qt's QGStreamerInterface that has no cute function yet,
-    '__init__', 'createFrameFromGstBuffer', 'gstBuffer', 'gstPipeline', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createFrameFromGstBuffer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,6 +279,51 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     from . import QCamera
     return QCamera._cuteAt(address)
 
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def makeCustomGStreamerCamera(
+      self,
+      element: Optional[int],
+      parent: Optional[QObject],
+  ) -> Optional[QCamera]:
+    """
+    Calls Qt's 'QCamera
+    *QGStreamerInterface::makeCustomGStreamerCamera(GstElement *element,
+    QObject *parent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamerinterface.html#makeCustomGStreamerCamera
+
+    Parameters
+    ----------
+
+    element : Optional[int]
+      The address of a 'GstElement', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QCamera]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QCamera *QGStreamerInterface::makeCustomGStreamerCamera(GstElement
+    #      *element, QObject *parent)
+    address = self.uglySide.call(
+        'ritual_ZN19QGStreamerInterface25makeCustomGStreamerCameraEP11_GstE'
+        'lementP7QObject',
+        element, self._addressOf(parent, 'QObject'),
+    )
+    from . import QCamera
+    return QCamera._cuteAt(address)
+
   @overload(QByteArray)
   def makeCustomGStreamerAudioInput(
       self,
@@ -355,52 +396,113 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     from . import QAudioDevice
     return QAudioDevice._cuteOwning(address)
 
+  @overload(QMediaPlayer)
+  @overload(NoneType)
+  def gstPipeline(self, a0: Optional[QMediaPlayer]) -> Optional[int]:
+    """
+    Calls Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer
+    *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamerinterface.html#gstPipeline
+
+    Parameters
+    ----------
+
+    a0 : Optional[QMediaPlayer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'GstPipeline *', as a number; None when Qt
+      gave back no address.
+    """
+    #  GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)
+    return self.uglySide.call(
+        'ritual_ZN19QGStreamerInterface11gstPipelineEP12QMediaPlayer',
+        self._addressOf(a0),
+    )
+
+  @overload(QMediaCaptureSession)
+  def gstPipeline(self, a0: Optional[QMediaCaptureSession]) -> Optional[int]:
+    """
+    Calls Qt's 'GstPipeline
+    *QGStreamerInterface::gstPipeline(QMediaCaptureSession *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamerinterface.html#gstPipeline
+
+    Parameters
+    ----------
+
+    a0 : Optional[QMediaCaptureSession]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'GstPipeline *', as a number; None when Qt
+      gave back no address.
+    """
+    #  GstPipeline *QGStreamerInterface::gstPipeline(QMediaCaptureSession
+    #      *a0)
+    return self.uglySide.call(
+        'ritual_ZN19QGStreamerInterface11gstPipelineEP20QMediaCaptureSessio'
+        'n',
+        self._addressOf(a0),
+    )
+
+  @overload(QVideoFrame)
+  def gstBuffer(self, frame: QVideoFrame) -> Optional[int]:
+    """
+    Calls Qt's 'GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame
+    &frame)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgstreamerinterface.html#gstBuffer
+
+    Parameters
+    ----------
+
+    frame : QVideoFrame
+      Passed on as a value: Qt reads the C++ QVideoFrame, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'GstBuffer *', as a number; None when Qt
+      gave back no address.
+    """
+    #  GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame &frame)
+    return self.uglySide.call(
+        'ritual_ZN19QGStreamerInterface9gstBufferERK11QVideoFrame',
+        self._valueOf(frame),
+    )
+
   @staticmethod
   def createFrameFromGstBuffer(*__, **_) -> Never:
     """
     - Qt's 'QVideoFrame
       QGStreamerInterface::createFrameFromGstBuffer(GstBuffer *buffer, const
-      GstVideoInfo &videoInfo)': names 'GstBuffer', which has no cute class
-      yet.
+      GstVideoInfo &videoInfo)': names 'GstVideoInfo', which has no cute
+      class yet.
     - Qt's 'QVideoFrame
       QGStreamerInterface::createFrameFromGstBuffer(GstBuffer *buffer, const
-      GstVideoInfoDmaDrm &videoInfo)': names 'GstBuffer', which has no cute
-      class yet.
+      GstVideoInfoDmaDrm &videoInfo)': names 'GstVideoInfoDmaDrm', which has
+      no cute class yet.
     """
     raise NotImplementedError(
         "'QGStreamerInterface.createFrameFromGstBuffer' has no cute "
         "function yet. Qt's 'QVideoFrame "
         "QGStreamerInterface::createFrameFromGstBuffer(GstBuffer *buffer, "
-        "const GstVideoInfo &videoInfo)': names 'GstBuffer', which has no "
-        "cute class yet. Qt's 'QVideoFrame "
+        "const GstVideoInfo &videoInfo)': names 'GstVideoInfo', which has "
+        "no cute class yet. Qt's 'QVideoFrame "
         "QGStreamerInterface::createFrameFromGstBuffer(GstBuffer *buffer, "
-        "const GstVideoInfoDmaDrm &videoInfo)': names 'GstBuffer', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def gstBuffer(*__, **_) -> Never:
-    """
-    Qt's 'GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame
-    &frame)': gives 'struct _GstBuffer', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGStreamerInterface.gstBuffer' has no cute function yet. Qt's "
-        "'GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame "
-        "&frame)': gives 'struct _GstBuffer', which has no cute class yet.")
-
-  @staticmethod
-  def gstPipeline(*__, **_) -> Never:
-    """
-    - Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)':
-      gives 'struct _GstPipeline', which has no cute class yet.
-    - Qt's 'GstPipeline
-      *QGStreamerInterface::gstPipeline(QMediaCaptureSession *a0)': gives
-      'struct _GstPipeline', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGStreamerInterface.gstPipeline' has no cute function yet. Qt's "
-        "'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)': "
-        "gives 'struct _GstPipeline', which has no cute class yet. Qt's "
-        "'GstPipeline "
-        "*QGStreamerInterface::gstPipeline(QMediaCaptureSession *a0)': "
-        "gives 'struct _GstPipeline', which has no cute class yet.")
+        "const GstVideoInfoDmaDrm &videoInfo)': names 'GstVideoInfoDmaDrm', "
+        "which has no cute class yet.")

@@ -8,6 +8,7 @@ QPlatformAccessibility binding of the Qt C++
 #  here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -52,7 +53,8 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   'setRootObject', 'initialize', 'cleanup', 'isActive', 'setActive',
   'clearActiveNotificationState'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QPlatformAccessibility that Python can
-  read are attributes, 1 in all: 'm_active'; see the section 'NAMESPACE'.
+  read are attributes, 2 in all: 'm_active', 'm_activeNotificationState'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +62,9 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlatformAccessibility::~QPlatformAccessibility()': the destructor:
     Python removes its C++ QPlatformAccessibility by it, and has no other use
     for it.
+  - Qt's 'writes the data member std::optional<bool>
+    QPlatformAccessibility::m_activeNotificationState': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -140,6 +145,7 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_active = Field()
+  m_activeNotificationState = Field()
 
   #  Virtual Variables
 
@@ -157,6 +163,23 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
         'QPlatformAccessibility',
         'ritual_get_22QPlatformAccessibility8m_active',
     )
+
+  @m_activeNotificationState.GET
+  def _getM_activeNotificationState(self) -> Optional[bool]:
+    """
+    Reads Qt's data member 'std::optional<bool>
+    QPlatformAccessibility::m_activeNotificationState'.
+    """
+    #  reads the data member std::optional<bool>
+    #      QPlatformAccessibility::m_activeNotificationState
+    address = self._callAs(
+        'QPlatformAccessibility',
+        'ritual_get_22QPlatformAccessibility25m_activeNotificationState',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_bool.from_address(address).value
+    return found
 
   def isActive(self) -> bool:
     """

@@ -52,12 +52,12 @@ class QQuickPageIndicator(QQuickControl):
   -----------
 
   Every function of Qt's QQuickPageIndicator that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'count',
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'count',
   'setCount', 'currentIndex', 'setCurrentIndex', 'isInteractive',
   'setInteractive', 'delegate', 'setDelegate', 'countChanged',
   'currentIndexChanged', 'interactiveChanged', 'delegateChanged',
-  'contentItemChange', 'touchEvent', 'accessibleRole'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'contentItemChange', 'touchEvent', 'accessibleRole', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,9 @@ class QQuickPageIndicator(QQuickControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickPageIndicator::~QQuickPageIndicator()': the destructor:
     Python never removes a C++ QQuickPageIndicator.
-  - Qt's 'QQuickPageIndicatorPrivate *QQuickPageIndicator::d_func()': gives
-    'QQuickPageIndicatorPrivate', which has no cute class yet.
   - Qt's 'const QQuickPageIndicatorPrivate *QQuickPageIndicator::d_func()
-    const': gives 'QQuickPageIndicatorPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickPageIndicatorPrivate
+    *QQuickPageIndicator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -148,6 +147,12 @@ class QQuickPageIndicator(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPageIndicator'
+  #  The signals Qt declares in QQuickPageIndicator, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'currentIndexChanged', 'interactiveChanged',
+      'delegateChanged',
+  )
 
   #  A C++ QQuickPageIndicator Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -505,3 +510,19 @@ class QQuickPageIndicator(QQuickControl):
       ritual = (
           'ritual_own_ZN19QQuickPageIndicator10touchEventEP11QTouchEvent')
     self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickPageIndicatorPrivate *QQuickPageIndicator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpageindicator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickPageIndicatorPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickPageIndicatorPrivate *QQuickPageIndicator::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickPageIndicator6d_funcEv')

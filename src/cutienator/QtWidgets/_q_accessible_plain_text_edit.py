@@ -46,17 +46,11 @@ class QAccessiblePlainTextEdit(QAccessibleTextWidget):
   -----------
 
   Every function of Qt's QAccessiblePlainTextEdit that has a ritual and that
-  Python can call so far, 10 names in all: 'text', 'setText', 'state',
-  'scrollToSubstring', 'plainTextEdit', 'scrollBarPosition', 'textCursor',
-  'setTextCursor', 'textDocument', 'viewport'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessiblePlainTextEdit::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
+  Python can call so far, 11 names in all: 'text', 'setText', 'state',
+  'interface_cast', 'scrollToSubstring', 'plainTextEdit',
+  'scrollBarPosition', 'textCursor', 'setTextCursor', 'textDocument',
+  'viewport'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has no ritual
   ------------------
@@ -374,6 +368,39 @@ class QAccessiblePlainTextEdit(QAccessibleTextWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessiblePlainTextEdit::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleplaintextedit.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessiblePlainTextEdit::interface_cast(QAccessible::
+    #      InterfaceType t)
+    ritual = (
+        'ritual_ZN24QAccessiblePlainTextEdit14interface_castEN11QAccessible'
+        '13InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QAccessiblePlainTextEdit14interface_castEN11QAcce'
+          'ssible13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)
 
   @overload(int, int)
   def scrollToSubstring(self, startIndex: int, endIndex: int) -> None:

@@ -54,20 +54,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWindowSystemInterfacePrivate that has a ritual and
-  that Python can call so far, 9 names in all: 'windowSystemEventsQueued',
+  that Python can call so far, 10 names in all: 'windowSystemEventsQueued',
   'nonUserInputEventsQueued', 'getWindowSystemEvent',
   'getNonUserInputWindowSystemEvent', 'peekWindowSystemEvent',
-  'removeWindowSystemEvent', 'toNativeTouchPoint',
+  'removeWindowSystemEvent', 'fromNativeTouchPoints', 'toNativeTouchPoint',
   'installWindowSystemEventHandler', 'removeWindowSystemEventhandler'. It can
   be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<QEventPoint>
-    QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
-    QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
-    QEvent::Type *type)': names 'QEvent::Type', which has no cute class yet.
   - Qt's 'QWindowSystemInterfacePrivate::~QWindowSystemInterfacePrivate()':
     the destructor: Python removes its C++ QWindowSystemInterfacePrivate by
     it, and has no other use for it.
@@ -90,8 +86,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QWindowSystemInterfacePrivate back gives a copy the
     ritual made for Python, in a new cute QWindowSystemInterfacePrivate.
   - Each name of Qt's QWindowSystemInterfacePrivate that has no cute function
-    yet, 'fromNativeTouchPoints', 'toNativeTouchPoints', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'toNativeTouchPoints', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWindowSystemInterfacePrivate, each a class
@@ -10293,6 +10289,63 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QList[QWindowSystemInterface.TouchPoint], QWindow)
+  @overload(QList[QWindowSystemInterface.TouchPoint], NoneType)
+  @overload(QList[QWindowSystemInterface.TouchPoint], QWindow, int)
+  @overload(QList[QWindowSystemInterface.TouchPoint], QWindow, NoneType)
+  @overload(QList[QWindowSystemInterface.TouchPoint], NoneType, int)
+  @overload(QList[QWindowSystemInterface.TouchPoint], NoneType, NoneType)
+  def fromNativeTouchPoints(
+      points: QList[QWindowSystemInterface.TouchPoint],
+      window: Optional[QWindow],
+      type: Optional[int] = None,
+  ) -> QList[QEventPoint]:
+    """
+    Calls Qt's 'QList<QEventPoint>
+    QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
+    QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
+    QEvent::Type *type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
+
+    Parameters
+    ----------
+
+    points : QList[QWindowSystemInterface.TouchPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Optional[int]
+      The address of a 'QEvent::Type', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QList[QEventPoint]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QEventPoint>
+    #      QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
+    #      QList<QWindowSystemInterface::TouchPoint> &points, const QWindow
+    #      *window, QEvent::Type *type)
+    address = Rituals.call(
+        'ritual_ZN29QWindowSystemInterfacePrivate21fromNativeTouchPointsERK'
+        '5QListIN22QWindowSystemInterface10TouchPointEEPK7QWindowPN6QEvent4'
+        'TypeE',
+        CuteMixin._valueOf(points), CuteMixin._addressOf(window), type,
+    )
+    from . import QEventPoint
+    return QList[QEventPoint]._cuteOwning(address)
+
+  @staticmethod
   @overload(QEventPoint, QWindow)
   @overload(QEventPoint, NoneType)
   def toNativeTouchPoint(
@@ -10504,22 +10557,6 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def fromNativeTouchPoints(*__, **_) -> Never:
-    """
-    Qt's 'QList<QEventPoint>
-    QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
-    QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
-    QEvent::Type *type)': names 'QEvent::Type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWindowSystemInterfacePrivate.fromNativeTouchPoints' has no cute "
-        "function yet. Qt's 'QList<QEventPoint> "
-        "QWindowSystemInterfacePrivate::fromNativeTouchPoints(const "
-        "QList<QWindowSystemInterface::TouchPoint> &points, const QWindow "
-        "*window, QEvent::Type *type)': names 'QEvent::Type', which has no "
-        "cute class yet.")
 
   @staticmethod
   def toNativeTouchPoints(*__, **_) -> Never:

@@ -23,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from . import QColor, QPainter, QStaticText
@@ -54,11 +54,11 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStaticTextPrivate that has a ritual and that Python
-  can call so far, 3 names in all: 'paintText', 'invalidate', 'get'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QStaticTextPrivate that Python can read are attributes, 15 in all: 'ref',
-  'text', 'font', 'textWidth', 'actualSize', 'position', 'matrix', 'items',
-  'itemCount', 'positionPool', 'textOption', 'needsRelayout',
+  can call so far, 4 names in all: 'init', 'paintText', 'invalidate', 'get'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QStaticTextPrivate that Python can read are attributes, 15 in all:
+  'ref', 'text', 'font', 'textWidth', 'actualSize', 'position', 'matrix',
+  'items', 'itemCount', 'positionPool', 'textOption', 'needsRelayout',
   'useBackendOptimizations', 'textFormat', 'untransformedCoordinates'; see
   the section 'NAMESPACE'.
 
@@ -67,12 +67,6 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QStaticTextPrivate::~QStaticTextPrivate()': the destructor: Python
     removes its C++ QStaticTextPrivate by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 7 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -86,9 +80,6 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QStaticTextPrivate back gives a copy the ritual made
     for Python, in a new cute QStaticTextPrivate.
-  - Each name of Qt's QStaticTextPrivate that has no cute function yet,
-    'init', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,6 +619,15 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def init(self) -> None:
+    """
+    Calls Qt's 'void QStaticTextPrivate::init()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstatictextprivate.html#init
+    """
+    #  void QStaticTextPrivate::init()
+    self.uglySide.call('ritual_ZN18QStaticTextPrivate4initEv')
+
   @overload(QPointF, QPainter, QColor)
   @overload(QPointF, NoneType, QColor)
   def paintText(
@@ -674,17 +674,3 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QStaticTextPrivate::invalidate()
     self.uglySide.call('ritual_ZN18QStaticTextPrivate10invalidateEv')
-
-  @staticmethod
-  def init(*__, **_) -> Never:
-    """
-    Qt's 'void QStaticTextPrivate::init()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: unknown
-    type name 'DrawTextItemDevice'; did you mean 'DrawTextItemRecorder'?.
-    """
-    raise NotImplementedError(
-        "'QStaticTextPrivate.init' has no cute function yet. Qt's 'void "
-        "QStaticTextPrivate::init()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'DrawTextItemDevice'; did you mean "
-        "'DrawTextItemRecorder'?.")

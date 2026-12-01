@@ -1,0 +1,38 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost.
+#include <QtQml/QtQml>
+#include <QtQml/qjsprimitivevalue.h>
+#include <QtCore/qstring.h>
+
+//  double QJSPrimitiveValue::AddOperators::op(double lhs, double rhs)
+extern "C" Q_DECL_EXPORT
+double ritual_ZN17QJSPrimitiveValue12AddOperators2opEdd(
+    double lhs,
+    double rhs) {
+  return QJSPrimitiveValue::AddOperators::op(lhs, rhs);
+}
+
+//  bool QJSPrimitiveValue::AddOperators::opOverflow(int lhs, int rhs, int
+//      *result)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QJSPrimitiveValue12AddOperators10opOverflowEiiPi(
+    int lhs,
+    int rhs,
+    int *result) {
+  return QJSPrimitiveValue::AddOperators::opOverflow(lhs, rhs, result);
+}
+
+//  QString QJSPrimitiveValue::AddOperators::op(const QString &lhs, const
+//      QString &rhs)
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN17QJSPrimitiveValue12AddOperators2opERK7QStringS3_(
+    const QString *lhs,
+    const QString *rhs) {
+  return new QString(QJSPrimitiveValue::AddOperators::op(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue::AddOperators::AddOperators()
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue::AddOperators *ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev() {
+  return new QJSPrimitiveValue::AddOperators();
+}

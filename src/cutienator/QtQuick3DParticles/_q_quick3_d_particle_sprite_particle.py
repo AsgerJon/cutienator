@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from ..QtQuick3DRuntimeRender import QSSGRenderParticles
 from ..QtQuick3D import QQuick3DNode, QQuick3DObject
 from . import QQuick3DParticle
@@ -34,14 +34,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D, QVector4D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from ..QtQuick3D import QQuick3DSceneManager, QQuick3DTexture
+  from ..QtQuick3D import QQuick3DAbstractLight, QQuick3DSceneManager
+  from ..QtQuick3D import QQuick3DTexture
   from . import QQuick3DParticleEmitter, QQuick3DParticleSpriteSequence
   from . import QQuick3DParticleSystem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QQuick3DNode = WAIT['QQuick3DNode']
+  QQuick3DAbstractLight = WAIT['QQuick3DAbstractLight']
   QQuick3DParticleEmitter = WAIT['QQuick3DParticleEmitter']
   QQuick3DParticleSpriteSequence = WAIT['QQuick3DParticleSpriteSequence']
   QQuick3DParticleSystem = WAIT['QQuick3DParticleSystem']
@@ -69,7 +70,7 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   -----------
 
   Every function of Qt's QQuick3DParticleSpriteParticle that has a ritual and
-  that Python can call so far, 52 names in all: 'metaObject', 'tr',
+  that Python can call so far, 56 names in all: 'metaObject', 'tr',
   'blendMode', 'sprite', 'spriteSequence', 'billboard', 'particleScale',
   'colorTable', 'offsetX', 'offsetY', 'castsReflections', 'setBlendMode',
   'setSprite', 'setSpriteSequence', 'setBillboard', 'setParticleScale',
@@ -83,12 +84,12 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   'updateParticleNode', 'handleMaxAmountChanged', 'handleSystemChanged',
   'updateNodes', 'deleteNodes', 'markNodesDirty', 'updateNodeLayers',
   'mapFeatureLevel', 'updateParticleBuffer', 'updateAnimatedParticleBuffer',
-  'updateSceneManager', 'updateFeatureLevel'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's
-  QQuick3DParticleSpriteParticle that Python can read are attributes, 13 in
-  all: 'm_spriteParticleData', 'm_nextEmitterIndex', 'm_featureLevel',
-  'n_noPerEmitterData', 'm_blendMode', 'm_sprite', 'm_colorTable',
-  'm_particleScale', 'm_billboard', 'm_useAnimatedParticle', 'm_lights',
+  'updateSceneManager', 'updateFeatureLevel', 'qmlAppendLight', 'qmlLightAt',
+  'qmlLightsCount', 'qmlClearLights'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQuick3DParticleSpriteParticle
+  that Python can read are attributes, 11 in all: 'm_nextEmitterIndex',
+  'm_featureLevel', 'n_noPerEmitterData', 'm_blendMode', 'm_sprite',
+  'm_colorTable', 'm_particleScale', 'm_billboard', 'm_useAnimatedParticle',
   'm_offset', 'm_castsReflections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -104,19 +105,14 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   - Qt's 'QQmlListProperty<QQuick3DAbstractLight>
     QQuick3DParticleSpriteParticle::lights()': gives a type Python has no way
     to take yet.
-  - Qt's 'void QQuick3DParticleSpriteParticle::qmlAppendLight(
-    QQmlListProperty<QQuick3DAbstractLight> *list, QQuick3DAbstractLight
-    *light)': names 'QQmlListProperty<QQuick3DAbstractLight>', which has no
-    cute class yet.
-  - Qt's 'QQuick3DAbstractLight *QQuick3DParticleSpriteParticle::qmlLightAt(
-    QQmlListProperty<QQuick3DAbstractLight> *list, qsizetype index)': names
-    'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class yet.
-  - Qt's 'qsizetype QQuick3DParticleSpriteParticle::qmlLightsCount(
-    QQmlListProperty<QQuick3DAbstractLight> *list)': names
-    'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class yet.
-  - Qt's 'void QQuick3DParticleSpriteParticle::qmlClearLights(
-    QQmlListProperty<QQuick3DAbstractLight> *list)': names
-    'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class yet.
+  - Qt's 'reads the data member QVector<SpriteParticleData>
+    QQuick3DParticleSpriteParticle::m_spriteParticleData': a list of
+    'QQuick3DParticleSpriteParticle::SpriteParticleData', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
+  - Qt's 'reads the data member QVector<QQuick3DAbstractLight *>
+    QQuick3DParticleSpriteParticle::m_lights': a list of
+    'QQuick3DAbstractLight', whose class has no rituals of that list, so its
+    cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -138,9 +134,8 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DParticleSpriteParticle that has no cute
-    function yet, 'lights', 'qmlAppendLight', 'qmlClearLights', 'qmlLightAt',
-    'qmlLightsCount', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    function yet, 'lights', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DParticleSpriteParticle, each a class
@@ -1220,6 +1215,141 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
         level.value,
     ))
 
+  @staticmethod
+  @overload(int, QQuick3DAbstractLight)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DAbstractLight)
+  @overload(NoneType, NoneType)
+  def qmlAppendLight(
+      list: Optional[int],
+      light: Optional[QQuick3DAbstractLight],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSpriteParticle::qmlAppendLight(
+    QQmlListProperty<QQuick3DAbstractLight> *list, QQuick3DAbstractLight
+    *light)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlespriteparticle.html#qmlAppendLight
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DAbstractLight>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    light : Optional[QQuick3DAbstractLight]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleSpriteParticle::qmlAppendLight(
+    #      QQmlListProperty<QQuick3DAbstractLight> *list,
+    #      QQuick3DAbstractLight *light)
+    Rituals.call(
+        'ritual_ZN30QQuick3DParticleSpriteParticle14qmlAppendLightEP16QQmlL'
+        'istPropertyI21QQuick3DAbstractLightEPS1_',
+        list, CuteMixin._addressOf(light),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlLightAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DAbstractLight]:
+    """
+    Calls Qt's 'QQuick3DAbstractLight
+    *QQuick3DParticleSpriteParticle::qmlLightAt(
+    QQmlListProperty<QQuick3DAbstractLight> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlespriteparticle.html#qmlLightAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DAbstractLight>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DAbstractLight]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DAbstractLight *QQuick3DParticleSpriteParticle::qmlLightAt(
+    #      QQmlListProperty<QQuick3DAbstractLight> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN30QQuick3DParticleSpriteParticle10qmlLightAtEP16QQmlListP'
+        'ropertyI21QQuick3DAbstractLightEx',
+        list, index,
+    )
+    from ..QtQuick3D import QQuick3DAbstractLight
+    return QQuick3DAbstractLight._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlLightsCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DParticleSpriteParticle::qmlLightsCount(
+    QQmlListProperty<QQuick3DAbstractLight> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlespriteparticle.html#qmlLightsCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DAbstractLight>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DParticleSpriteParticle::qmlLightsCount(
+    #      QQmlListProperty<QQuick3DAbstractLight> *list)
+    return Rituals.call(
+        'ritual_ZN30QQuick3DParticleSpriteParticle14qmlLightsCountEP16QQmlL'
+        'istPropertyI21QQuick3DAbstractLightE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearLights(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSpriteParticle::qmlClearLights(
+    QQmlListProperty<QQuick3DAbstractLight> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlespriteparticle.html#qmlClearLights
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DAbstractLight>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DParticleSpriteParticle::qmlClearLights(
+    #      QQmlListProperty<QQuick3DAbstractLight> *list)
+    Rituals.call(
+        'ritual_ZN30QQuick3DParticleSpriteParticle14qmlClearLightsEP16QQmlL'
+        'istPropertyI21QQuick3DAbstractLightE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1227,6 +1357,14 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSpriteParticle'
+  #  The signals Qt declares in QQuick3DParticleSpriteParticle, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'blendModeChanged', 'spriteChanged', 'spriteSequenceChanged',
+      'billboardChanged', 'particleScaleChanged', 'colorTableChanged',
+      'lightsChanged', 'offsetXChanged', 'offsetYChanged',
+      'castsReflectionsChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleSpriteParticle of, unasked, where a
   #  QQuick3DParticleSpriteParticle is taken: the one argument of each
@@ -1301,7 +1439,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
-  m_spriteParticleData = Field()
   m_nextEmitterIndex = Field()
   m_featureLevel = Field()
   n_noPerEmitterData = Field()
@@ -1311,7 +1448,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   m_particleScale = Field()
   m_billboard = Field()
   m_useAnimatedParticle = Field()
-  m_lights = Field()
   m_offset = Field()
   m_castsReflections = Field()
 
@@ -1320,23 +1456,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_spriteParticleData.GET
-  def _getM_spriteParticleData(self) -> QList[SpriteParticleData]:
-    """
-    Reads Qt's data member
-    'QVector<QQuick3DParticleSpriteParticle::SpriteParticleData>
-    QQuick3DParticleSpriteParticle::m_spriteParticleData' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QQuick3DParticleSpriteParticle. It keeps this object alive while it
-    is held.
-    """
-    #  reads the data member QVector<SpriteParticleData>
-    #      QQuick3DParticleSpriteParticle::m_spriteParticleData
-    address = self.uglySide.call(
-        'ritual_get_30QQuick3DParticleSpriteParticle20m_spriteParticleData',
-    )
-    return QList[QQuick3DParticleSpriteParticle.SpriteParticleData]._cuteInside(address, self)
 
   @m_nextEmitterIndex.GET
   def _getM_nextEmitterIndex(self) -> int:
@@ -1452,23 +1571,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     return self.uglySide.call(
         'ritual_get_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle',
     )
-
-  @m_lights.GET
-  def _getM_lights(self) -> QList[QQuick3DAbstractLight]:
-    """
-    Reads Qt's data member 'QVector<QQuick3DAbstractLight *>
-    QQuick3DParticleSpriteParticle::m_lights' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QQuick3DParticleSpriteParticle. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QVector<QQuick3DAbstractLight *>
-    #      QQuick3DParticleSpriteParticle::m_lights
-    address = self.uglySide.call(
-        'ritual_get_30QQuick3DParticleSpriteParticle8m_lights',
-    )
-    from ..QtQuick3D import QQuick3DAbstractLight
-    return QList[QQuick3DAbstractLight]._cuteInside(address, self)
 
   @m_offset.GET
   def _getM_offset(self) -> QVector3D:
@@ -1672,29 +1774,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_spriteParticleData.SET
-  def _setM_spriteParticleData(
-      self,
-      value: QList[SpriteParticleData],
-  ) -> None:
-    """
-    Writes Qt's data member
-    'QVector<QQuick3DParticleSpriteParticle::SpriteParticleData>
-    QQuick3DParticleSpriteParticle::m_spriteParticleData'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DParticleSpriteParticle.SpriteParticleData](value)
-    if not isinstance(value, QList[QQuick3DParticleSpriteParticle.SpriteParticleData]):
-      raise TypeException(
-          'm_spriteParticleData', value, QList[QQuick3DParticleSpriteParticle.SpriteParticleData])
-    #  writes the data member QVector<SpriteParticleData>
-    #      QQuick3DParticleSpriteParticle::m_spriteParticleData
-    self.uglySide.call(
-        'ritual_set_30QQuick3DParticleSpriteParticle20m_spriteParticleData',
-        self._valueOf(value),
-    )
-
   @m_nextEmitterIndex.SET
   def _setM_nextEmitterIndex(self, value: int) -> None:
     """
@@ -1841,25 +1920,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     self.uglySide.call(
         'ritual_set_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle',
         value,
-    )
-
-  @m_lights.SET
-  def _setM_lights(self, value: QList[QQuick3DAbstractLight]) -> None:
-    """
-    Writes Qt's data member 'QVector<QQuick3DAbstractLight *>
-    QQuick3DParticleSpriteParticle::m_lights'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from ..QtQuick3D import QQuick3DAbstractLight
-    if isinstance(value, (list, tuple)):
-      value = QList[QQuick3DAbstractLight](value)
-    if not isinstance(value, QList[QQuick3DAbstractLight]):
-      raise TypeException('m_lights', value, QList[QQuick3DAbstractLight])
-    #  writes the data member QVector<QQuick3DAbstractLight *>
-    #      QQuick3DParticleSpriteParticle::m_lights
-    self.uglySide.call(
-        'ritual_set_30QQuick3DParticleSpriteParticle8m_lights',
-        self._valueOf(value),
     )
 
   @m_offset.SET
@@ -2876,64 +2936,3 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
         "Qt's 'QQmlListProperty<QQuick3DAbstractLight> "
         "QQuick3DParticleSpriteParticle::lights()': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def qmlAppendLight(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSpriteParticle::qmlAppendLight(
-    QQmlListProperty<QQuick3DAbstractLight> *list, QQuick3DAbstractLight
-    *light)': names 'QQmlListProperty<QQuick3DAbstractLight>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSpriteParticle.qmlAppendLight' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSpriteParticle::qmlAppendLight(QQmlListProperty<QQu"
-        "ick3DAbstractLight> *list, QQuick3DAbstractLight *light)': names "
-        "'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlClearLights(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSpriteParticle::qmlClearLights(
-    QQmlListProperty<QQuick3DAbstractLight> *list)': names
-    'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSpriteParticle.qmlClearLights' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSpriteParticle::qmlClearLights(QQmlListProperty<QQu"
-        "ick3DAbstractLight> *list)': names "
-        "'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlLightAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DAbstractLight *QQuick3DParticleSpriteParticle::qmlLightAt(
-    QQmlListProperty<QQuick3DAbstractLight> *list, qsizetype index)': names
-    'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSpriteParticle.qmlLightAt' has no cute function "
-        "yet. Qt's 'QQuick3DAbstractLight "
-        "*QQuick3DParticleSpriteParticle::qmlLightAt(QQmlListProperty<QQuick"
-        "3DAbstractLight> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def qmlLightsCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DParticleSpriteParticle::qmlLightsCount(
-    QQmlListProperty<QQuick3DAbstractLight> *list)': names
-    'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSpriteParticle.qmlLightsCount' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QQuick3DParticleSpriteParticle::qmlLightsCount(QQmlListProperty<QQu"
-        "ick3DAbstractLight> *list)': names "
-        "'QQmlListProperty<QQuick3DAbstractLight>', which has no cute class "
-        "yet.")

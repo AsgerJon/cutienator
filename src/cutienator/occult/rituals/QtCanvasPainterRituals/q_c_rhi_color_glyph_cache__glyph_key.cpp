@@ -1,0 +1,103 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcrhicolorglyphcache_p.h,
+//  Qt 6.12.0. Changes made here are lost.
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCanvasPainter/QtCanvasPainter>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcrhicolorglyphcache_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/QtGui>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  bool QCRhiColorGlyphCache::GlyphKey::operator==(const GlyphKey &o) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK20QCRhiColorGlyphCache8GlyphKeyeqERKS0_(
+    const QCRhiColorGlyphCache::GlyphKey *self,
+    const QCRhiColorGlyphCache::GlyphKey *o) {
+  return self->operator==(*o);
+}
+
+//  QCRhiColorGlyphCache::GlyphKey::GlyphKey()
+extern "C" Q_DECL_EXPORT
+QCRhiColorGlyphCache::GlyphKey *ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1Ev() {
+  return new QCRhiColorGlyphCache::GlyphKey();
+}
+
+//  reads the data member QFontEngine::FaceId
+//      QCRhiColorGlyphCache::GlyphKey::faceId
+extern "C" Q_DECL_EXPORT
+QFontEngine::FaceId *ritual_get_20QCRhiColorGlyphCache8GlyphKey6faceId(
+    QCRhiColorGlyphCache::GlyphKey *self) {
+  return &self->faceId;
+}
+
+//  writes the data member QFontEngine::FaceId
+//      QCRhiColorGlyphCache::GlyphKey::faceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache8GlyphKey6faceId(
+    QCRhiColorGlyphCache::GlyphKey *self,
+    const QFontEngine::FaceId *value) {
+  self->faceId = *value;
+}
+
+//  reads the data member quint32 QCRhiColorGlyphCache::GlyphKey::glyph
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_20QCRhiColorGlyphCache8GlyphKey5glyph(
+    QCRhiColorGlyphCache::GlyphKey *self) {
+  return self->glyph;
+}
+
+//  writes the data member quint32 QCRhiColorGlyphCache::GlyphKey::glyph
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache8GlyphKey5glyph(
+    QCRhiColorGlyphCache::GlyphKey *self,
+    quint32 value) {
+  self->glyph = value;
+}
+
+//  reads the data member int QCRhiColorGlyphCache::GlyphKey::pixelSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCRhiColorGlyphCache8GlyphKey9pixelSize(
+    QCRhiColorGlyphCache::GlyphKey *self) {
+  return self->pixelSize;
+}
+
+//  writes the data member int QCRhiColorGlyphCache::GlyphKey::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache8GlyphKey9pixelSize(
+    QCRhiColorGlyphCache::GlyphKey *self,
+    int value) {
+  self->pixelSize = value;
+}
+
+//  reads the data member float QCRhiColorGlyphCache::GlyphKey::scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QCRhiColorGlyphCache8GlyphKey5scale(
+    QCRhiColorGlyphCache::GlyphKey *self) {
+  return self->scale;
+}
+
+//  writes the data member float QCRhiColorGlyphCache::GlyphKey::scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache8GlyphKey5scale(
+    QCRhiColorGlyphCache::GlyphKey *self,
+    float value) {
+  self->scale = value;
+}
+
+//  reads the data member QRgb QCRhiColorGlyphCache::GlyphKey::color
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_20QCRhiColorGlyphCache8GlyphKey5color(
+    QCRhiColorGlyphCache::GlyphKey *self) {
+  return self->color;
+}
+
+//  writes the data member QRgb QCRhiColorGlyphCache::GlyphKey::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache8GlyphKey5color(
+    QCRhiColorGlyphCache::GlyphKey *self,
+    QRgb value) {
+  self->color = value;
+}

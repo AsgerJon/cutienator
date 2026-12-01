@@ -45,13 +45,11 @@ class QStringDecoder(QStringConverter):
   Every function of Qt's QStringDecoder that has a ritual and that Python can
   call so far, 5 names in all: 'requiredSpace', 'appendToBuffer',
   'invalidateAndReturnNull', 'decodeAsStringImpl', 'decodeAsString'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QStringDecoder::QStringDecoder(const Interface *i)': names
-    'QStringConverter::Interface', which has no cute class yet.
   - Qt's 'FinalizeResultQChar QStringDecoder::finalize(QChar *out, qsizetype
     maxlen)': gives a type Python has no way to take yet.
   - Qt's 'FinalizeResult QStringDecoder::finalize(char16_t *out, qsizetype
@@ -142,6 +140,28 @@ class QStringDecoder(QStringConverter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QStringConverter.Interface)
+  @overload(NoneType)
+  def __init__(self, i: Optional[QStringConverter.Interface]) -> None:
+    """
+    Notes what was given, for Qt's 'QStringDecoder::QStringDecoder(const
+    Interface *i)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringdecoder.html#QStringDecoder
+
+    Parameters
+    ----------
+
+    i : Optional[QStringConverter.Interface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QStringDecoder::QStringDecoder(const Interface *i)
+    self._noteCreation(QStringDecoder, lambda: Rituals.call(
+        'ritual_ZN14QStringDecoderC1EPKN16QStringConverter9InterfaceE',
+        self._addressOf(i),
+    ))
 
   @overload(QStringConverter.Encoding)
   @overload(QStringConverter.Encoding, QStringConverterBase.Flags)

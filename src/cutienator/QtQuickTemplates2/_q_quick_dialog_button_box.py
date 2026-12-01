@@ -234,6 +234,14 @@ class QQuickDialogButtonBox(QQuickContainer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDialogButtonBox'
+  #  The signals Qt declares in QQuickDialogButtonBox, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'accepted', 'rejected', 'helpRequested', 'clicked', 'positionChanged',
+      'alignmentChanged', 'standardButtonsChanged', 'delegateChanged',
+      'applied', 'reset', 'discarded', 'buttonLayoutChanged',
+      'defaultStandardButtonChanged', 'defaultButtonChanged',
+  )
 
   #  A C++ QQuickDialogButtonBox Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

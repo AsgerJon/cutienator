@@ -16,6 +16,15 @@
     ],
     "ritual_ZN28QQuickStyleItemTreeIndicator17calculateGeometryEv": [
       "address", "address"
+    ],
+    "ritual_ZNK28QQuickStyleItemTreeIndicator15initStyleOptionERN4QQC220QStyleOptionViewItemE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK28QQuickStyleItemTreeIndicator16connectToControlEv": [
+      "nothing", "address"
+    ],
+    "ritual_own_ZN28QQuickStyleItemTreeIndicator17calculateGeometryEv": [
+      "address", "address"
     ]
   }
 }

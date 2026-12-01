@@ -197,6 +197,65 @@ were not there.
   yet**, as `QAbstractListModel`, which leaves `rowCount` and `data` to
   your program.
 
+# Signals
+
+A signal of Qt is connected to any function of Python, and emitted:
+
+```python
+from cutienator.cute import Signal
+from cutienator.QtCore import QObject
+from cutienator.QtWidgets import QPushButton
+
+
+class Counter(QObject):
+  changed = Signal(int)
+
+
+button, counter = QPushButton('Count'), Counter()
+button.clicked.connect(lambda: counter.changed.emit(1))
+counter.changed.connect(print)
+```
+
+`connect` gives the `QMetaObject.Connection` Qt made; `disconnect` takes
+that, the function, or nothing for all of them.
+
+## What You Will Notice
+
+- **A signal of your class is a signal of Qt.** It is added to the
+  meta-object of each object of the class when the object is made, so
+  it queues between threads and ends with the object as any signal of
+  Qt does.
+- **A function may take fewer arguments than the signal hands over**,
+  as in Qt: it gets the first ones.
+- **A method is held weakly.** When its object goes, so does the
+  connection, as in PySide6. Any other function is held as long as the
+  connection lasts. A method of a QObject ends the connection when that
+  object goes, and runs in its thread.
+- **Overloads are picked by type.** `emit` emits the form of the signal
+  whose types the arguments are of. A method with `@overload` records
+  connected in the body of a class connects each form its records name,
+  for every object:
+
+```python
+from worktoy.dispatch import overload
+
+
+class Thing(QObject):
+  derp = Signal()
+
+  @derp.connect
+  @overload(int, int)
+  def derpSlot(self, a: int, b: int) -> None: ...
+
+  @derp.connect
+  @overload(int)
+  def derpSlot(self, a: int) -> None: ...
+```
+
+- **A signal of your class hands over** bool, int, float, str, an enum
+  or flags of Qt, a QObject of any cute class and a value class of Qt,
+  as `QPoint`. Anything else is refused when the object is made.
+
 # Where It Runs
 
 On Linux, on macOS and on Windows. On Intel chips and on Apple silicon.
@@ -216,6 +275,11 @@ only if all 35 pass.
 
 *There is no Python 3.7 for Apple silicon. Maybe it is time to consider
 updating if you are still using Python 3.7.
+
+Four parts are not distributed by Qt's installer: QtCoap, QtMqtt,
+QtOpcUa and QtDeclarativeOpcua. Their ritual files are shipped, but no
+release machine has these parts, so none of the 35 builds them. A Qt
+built with them from Qt's source gets them summoned like any other.
 
 # What It Needs
 

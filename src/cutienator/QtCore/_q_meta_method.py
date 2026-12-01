@@ -52,40 +52,21 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaMethod that has a ritual and that Python can
-  call so far, 28 names in all: 'methodSignature', 'name', 'nameView',
+  call so far, 31 names in all: 'methodSignature', 'name', 'nameView',
   'typeName', 'returnType', 'returnMetaType', 'parameterCount',
   'parameterType', 'parameterMetaType', 'getParameterTypes',
   'parameterTypes', 'parameterTypeName', 'parameterNames', 'tag', 'access',
   'methodType', 'attributes', 'methodIndex', 'relativeMethodIndex',
-  'revision', 'isConst', 'enclosingMetaObject', 'invoke', 'isValid',
-  'fromRelativeMethodIndex', 'fromRelativeConstructorIndex', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QMetaMethod that Python can read are attributes, 1 in all:
-  'mobj'; see the section 'NAMESPACE'.
+  'revision', 'isConst', 'enclosingMetaObject', 'invoke', 'invokeOnGadget',
+  'isValid', 'invokeImpl', 'fromSignalImpl', 'fromRelativeMethodIndex',
+  'fromRelativeConstructorIndex', '__eq__', '__ne__'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's QMetaMethod
+  that Python can read are attributes, 2 in all: 'mobj', 'data'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget,
-    QGenericReturnArgument returnValue, QGenericArgument val0,
-    QGenericArgument val1, QGenericArgument val2, QGenericArgument val3,
-    QGenericArgument val4, QGenericArgument val5, QGenericArgument val6,
-    QGenericArgument val7, QGenericArgument val8, QGenericArgument val9)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget, QGenericArgument
-    val0, QGenericArgument val1, QGenericArgument val2, QGenericArgument
-    val3, QGenericArgument val4, QGenericArgument val5, QGenericArgument
-    val6, QGenericArgument val7, QGenericArgument val8, QGenericArgument
-    val9) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
-    Qt::ConnectionType a2, qsizetype paramCount, const void *const
-    *parameters, const char *const *typeNames, const
-    QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void', which
-    has no cute class yet.
-  - Qt's 'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, void
-    **a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'QMetaMethod::QMetaMethod(const QMetaObject *metaObject, const Data
-    &data_)': names 'QMetaMethod::Data', which has no cute class yet.
   - Qt's 'QMetaMethod::~QMetaMethod()': the destructor: Python removes its
     C++ QMetaMethod by it, and has no other use for it.
 
@@ -107,8 +88,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaMethod back gives a copy the ritual made for
     Python, in a new cute QMetaMethod.
   - Each name of Qt's QMetaMethod that has no cute function yet,
-    'fromSignal', 'fromSignalImpl', 'invokeImpl', 'invokeOnGadget', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'fromSignal', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QMetaMethod, each a class in here as in C++,
@@ -144,9 +125,381 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     Slot = Kee[int](2)
     Constructor = Kee[int](3)
 
+  #  The classes Qt writes inside QMetaMethod, each a class in here as in
+  #  C++.
+
+  class Data(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMetaMethod::Data: a plain Python object standing
+    in front of one C++ QMetaMethod::Data.
+
+    C++ hands a QMetaMethod::Data around as a copy, so every C++
+    QMetaMethod::Data behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QMetaMethod::Data that has a ritual and that
+    Python can call so far, 7 names in all: 'name', 'argc', 'parameters',
+    'tag', 'flags', 'metaTypeOffset', '__eq__'. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's QMetaMethod::Data
+    that Python can read are attributes, 1 in all: 'd'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QMetaMethod::Data::~Data()': the destructor: Python removes its
+      C++ QMetaMethod::Data by it, and has no other use for it.
+    - Qt's 'writes the data member const uint * QMetaMethod::Data::d': a data
+      member of a type Python has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QMetaMethod::Data is created at the first use, not by
+      'QMetaMethod::Data(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMetaMethod::Data back gives a copy the ritual made
+      for Python, in a new cute QMetaMethod::Data.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMetaMethod::Data'
+
+    #  Qt's '~QMetaMethod::Data()'. Naming it makes this a value class:
+    #  Python owns every C++ QMetaMethod::Data behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = 'ritual_ZN11QMetaMethod4DataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QMetaMethod::Data, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    d = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @d.GET
+    def _getD(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const uint * QMetaMethod::Data::d'.
+      """
+      #  reads the data member const uint * QMetaMethod::Data::d
+      return self.uglySide.call('ritual_get_11QMetaMethod4Data1d')
+
+    def name(self) -> int:
+      """
+      Calls Qt's 'uint QMetaMethod::Data::name() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#name
+      """
+      #  uint QMetaMethod::Data::name() const
+      return self.uglySide.call('ritual_ZNK11QMetaMethod4Data4nameEv')
+
+    def argc(self) -> int:
+      """
+      Calls Qt's 'uint QMetaMethod::Data::argc() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#argc
+      """
+      #  uint QMetaMethod::Data::argc() const
+      return self.uglySide.call('ritual_ZNK11QMetaMethod4Data4argcEv')
+
+    def parameters(self) -> int:
+      """
+      Calls Qt's 'uint QMetaMethod::Data::parameters() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#parameters
+      """
+      #  uint QMetaMethod::Data::parameters() const
+      return self.uglySide.call('ritual_ZNK11QMetaMethod4Data10parametersEv')
+
+    def tag(self) -> int:
+      """
+      Calls Qt's 'uint QMetaMethod::Data::tag() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#tag
+      """
+      #  uint QMetaMethod::Data::tag() const
+      return self.uglySide.call('ritual_ZNK11QMetaMethod4Data3tagEv')
+
+    def flags(self) -> int:
+      """
+      Calls Qt's 'uint QMetaMethod::Data::flags() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#flags
+      """
+      #  uint QMetaMethod::Data::flags() const
+      return self.uglySide.call('ritual_ZNK11QMetaMethod4Data5flagsEv')
+
+    def metaTypeOffset(self) -> int:
+      """
+      Calls Qt's 'uint QMetaMethod::Data::metaTypeOffset() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetamethod-data.html#metaTypeOffset
+      """
+      #  uint QMetaMethod::Data::metaTypeOffset() const
+      return self.uglySide.call(
+          'ritual_ZNK11QMetaMethod4Data14metaTypeOffsetEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Data:
+      """
+      Gives a new QMetaMethod::Data made by Qt's copy constructor: a C++
+      QMetaMethod::Data of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QMetaMethod.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QMetaMethod::Data whole."""
+      return QMetaMethod.Data(self)
+
+    @overload(THIS)
+    def __eq__(self, other: QMetaMethod.Data) -> bool:
+      """
+      Calls Qt's 'bool QMetaMethod::Data::operator==(const Data &other)
+      const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#operator==
+
+      Parameters
+      ----------
+
+      other : QMetaMethod.Data
+        Passed on as a value: Qt reads the C++ QMetaMethod::Data, which stays
+        Python's own.
+      """
+      #  bool QMetaMethod::Data::operator==(const Data &other) const
+      return self.uglySide.call(
+          'ritual_ZNK11QMetaMethod4DataeqERKS0_', self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaMethod::Data::Data()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#Data
+      """
+      #  QMetaMethod::Data::Data()
+      self._noteCreation(QMetaMethod.Data, lambda: Rituals.call(
+          'ritual_ZN11QMetaMethod4DataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaMethod.Data) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaMethod::Data::Data(const
+      QMetaMethod::Data &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#Data
+
+      Parameters
+      ----------
+
+      other : QMetaMethod.Data
+        Passed on as a value: Qt reads the C++ QMetaMethod::Data, which stays
+        Python's own.
+      """
+      #  QMetaMethod::Data::Data(const QMetaMethod::Data &other)
+      self._noteCreation(QMetaMethod.Data, lambda: Rituals.call(
+          'ritual_ZN11QMetaMethod4DataC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(THIS, object, Qt.ConnectionType, int, object, object, object)
+  def invokeImpl(
+      self_: QMetaMethod,
+      target: object,
+      connectionType: Qt.ConnectionType,
+      paramCount: int,
+      parameters: object,
+      typeNames: object,
+      metaTypes: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
+    Qt::ConnectionType a2, qsizetype paramCount, const void *const
+    *parameters, const char *const *typeNames, const
+    QtPrivate::QMetaTypeInterface *const *metaTypes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#invokeImpl
+
+    Parameters
+    ----------
+
+    self_ : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    connectionType : Qt.ConnectionType
+      Passed on as its number.
+
+    paramCount : int
+      Passed on as it is.
+
+    parameters : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    typeNames : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of texts,
+      each a str or bytes, is passed on as the addresses of the texts, each
+      ending in a zero byte. An int is taken as an address and passed on as
+      it is, and None as no address.
+
+    metaTypes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
+    #      Qt::ConnectionType a2, qsizetype paramCount, const void *const
+    #      *parameters, const char *const *typeNames, const
+    #      QtPrivate::QMetaTypeInterface *const *metaTypes)
+    target = CuteMixin._memoryOf(target, None, True)
+    parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, False)
+    typeNames = CuteMixin._memoryOf(typeNames, ctypes.c_char_p, False)
+    metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, False)
+    return Rituals.call(
+        'ritual_ZN11QMetaMethod10invokeImplES_PvN2Qt14ConnectionTypeExPKPKv'
+        'PKPKcPKPKN9QtPrivate18QMetaTypeInterfaceE',
+        CuteMixin._valueOf(self_), target[0], connectionType.value,
+        paramCount, parameters[0], typeNames[0], metaTypes[0],
+    )
+
+  @staticmethod
+  @overload(QMetaObject, object)
+  @overload(NoneType, object)
+  def fromSignalImpl(
+      metaObject: Optional[QMetaObject],
+      signal: object,
+  ) -> QMetaMethod:
+    """
+    Calls Qt's 'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject
+    *a0, void **a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#fromSignalImpl
+
+    Parameters
+    ----------
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QMetaMethod
+      A new cute QMetaMethod around the copy Qt gave back. Python owns it.
+    """
+    #  QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, void
+    #      **a1)
+    signal = CuteMixin._memoryOf(signal, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN11QMetaMethod14fromSignalImplEPK11QMetaObjectPPv',
+        CuteMixin._addressOf(metaObject, 'QMetaObject'), signal[0],
+    )
+    return QMetaMethod._cuteOwning(address)
 
   @staticmethod
   @overload(QMetaObject, int)
@@ -248,6 +601,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   mobj = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -264,6 +618,17 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_11QMetaMethod4mobj')
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @data.GET
+  def _getData(self) -> Data:
+    """
+    Reads Qt's data member 'QMetaMethod::Data QMetaMethod::data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMetaMethod. It keeps this object alive while it is held.
+    """
+    #  reads the data member Data QMetaMethod::data
+    address = self.uglySide.call('ritual_get_11QMetaMethod4data')
+    return QMetaMethod.Data._cuteInside(address, self)
 
   def methodSignature(self) -> QByteArray:
     """
@@ -999,6 +1364,199 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         self._valueOf(val7), self._valueOf(val8), self._valueOf(val9),
     )
 
+  @overload(
+      object, QGenericReturnArgument, QGenericArgument, QGenericArgument,
+      QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument,
+      QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument,
+  )
+  def invokeOnGadget(
+      self,
+      gadget: object,
+      returnValue: QGenericReturnArgument,
+      val0: QGenericArgument,
+      val1: QGenericArgument,
+      val2: QGenericArgument,
+      val3: QGenericArgument,
+      val4: QGenericArgument,
+      val5: QGenericArgument,
+      val6: QGenericArgument,
+      val7: QGenericArgument,
+      val8: QGenericArgument,
+      val9: QGenericArgument,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget,
+    QGenericReturnArgument returnValue, QGenericArgument val0,
+    QGenericArgument val1, QGenericArgument val2, QGenericArgument val3,
+    QGenericArgument val4, QGenericArgument val5, QGenericArgument val6,
+    QGenericArgument val7, QGenericArgument val8, QGenericArgument val9)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#invokeOnGadget
+
+    Parameters
+    ----------
+
+    gadget : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    returnValue : QGenericReturnArgument
+      Passed on as a value: Qt reads the C++ QGenericReturnArgument, which
+      stays Python's own.
+
+    val0 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val1 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val2 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val3 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val4 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val5 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val6 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val7 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val8 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val9 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+    """
+    #  bool QMetaMethod::invokeOnGadget(void *gadget, QGenericReturnArgument
+    #      returnValue, QGenericArgument val0, QGenericArgument val1,
+    #      QGenericArgument val2, QGenericArgument val3, QGenericArgument
+    #      val4, QGenericArgument val5, QGenericArgument val6,
+    #      QGenericArgument val7, QGenericArgument val8, QGenericArgument
+    #      val9) const
+    gadget = self._memoryOf(gadget, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QMetaMethod14invokeOnGadgetEPv22QGenericReturnArgument'
+        '16QGenericArgumentS2_S2_S2_S2_S2_S2_S2_S2_S2_',
+        gadget[0], self._valueOf(returnValue), self._valueOf(val0),
+        self._valueOf(val1), self._valueOf(val2), self._valueOf(val3),
+        self._valueOf(val4), self._valueOf(val5), self._valueOf(val6),
+        self._valueOf(val7), self._valueOf(val8), self._valueOf(val9),
+    )
+
+  @overload(
+      object, QGenericArgument, QGenericArgument, QGenericArgument,
+      QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument,
+      QGenericArgument, QGenericArgument, QGenericArgument,
+  )
+  def invokeOnGadget(
+      self,
+      gadget: object,
+      val0: QGenericArgument,
+      val1: QGenericArgument,
+      val2: QGenericArgument,
+      val3: QGenericArgument,
+      val4: QGenericArgument,
+      val5: QGenericArgument,
+      val6: QGenericArgument,
+      val7: QGenericArgument,
+      val8: QGenericArgument,
+      val9: QGenericArgument,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget,
+    QGenericArgument val0, QGenericArgument val1, QGenericArgument val2,
+    QGenericArgument val3, QGenericArgument val4, QGenericArgument val5,
+    QGenericArgument val6, QGenericArgument val7, QGenericArgument val8,
+    QGenericArgument val9) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#invokeOnGadget
+
+    Parameters
+    ----------
+
+    gadget : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    val0 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val1 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val2 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val3 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val4 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val5 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val6 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val7 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val8 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+
+    val9 : QGenericArgument
+      Passed on as a value: Qt reads the C++ QGenericArgument, which stays
+      Python's own.
+    """
+    #  bool QMetaMethod::invokeOnGadget(void *gadget, QGenericArgument val0,
+    #      QGenericArgument val1, QGenericArgument val2, QGenericArgument
+    #      val3, QGenericArgument val4, QGenericArgument val5,
+    #      QGenericArgument val6, QGenericArgument val7, QGenericArgument
+    #      val8, QGenericArgument val9) const
+    gadget = self._memoryOf(gadget, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QMetaMethod14invokeOnGadgetEPv16QGenericArgumentS1_S1_'
+        'S1_S1_S1_S1_S1_S1_S1_',
+        gadget[0], self._valueOf(val0), self._valueOf(val1),
+        self._valueOf(val2), self._valueOf(val3), self._valueOf(val4),
+        self._valueOf(val5), self._valueOf(val6), self._valueOf(val7),
+        self._valueOf(val8), self._valueOf(val9),
+    )
+
   def isValid(self) -> bool:
     """
     Calls Qt's 'bool QMetaMethod::isValid() const'.
@@ -1026,6 +1584,17 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         'ritual_set_11QMetaMethod4mobj',
         self._addressOf(value, 'QMetaObject'),
     )
+
+  @data.SET
+  def _setData(self, value: Data) -> None:
+    """
+    Writes Qt's data member 'QMetaMethod::Data QMetaMethod::data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaMethod.Data):
+      raise TypeException('data', value, QMetaMethod.Data)
+    #  writes the data member Data QMetaMethod::data
+    self.uglySide.call('ritual_set_11QMetaMethod4data', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1123,6 +1692,34 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QMetaMethodC1Ev',
     ))
 
+  @overload(QMetaObject, Data)
+  @overload(NoneType, Data)
+  def __init__(self, metaObject: Optional[QMetaObject], data_: Data) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaMethod::QMetaMethod(const
+    QMetaObject *metaObject, const Data &data_)', which is called at the
+    first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#QMetaMethod
+
+    Parameters
+    ----------
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    data_ : Data
+      Passed on as a value: Qt reads the C++ QMetaMethod::Data, which stays
+      Python's own.
+    """
+    #  QMetaMethod::QMetaMethod(const QMetaObject *metaObject, const Data
+    #      &data_)
+    self._noteCreation(QMetaMethod, lambda: Rituals.call(
+        'ritual_ZN11QMetaMethodC1EPK11QMetaObjectRKNS_4DataE',
+        self._addressOf(metaObject, 'QMetaObject'), self._valueOf(data_),
+    ))
+
   @overload(THIS)
   def __init__(self, other: QMetaMethod) -> None:
     """
@@ -1192,66 +1789,4 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QMetaMethod.fromSignal' has no cute function yet. Qt's "
         "'QMetaMethod::fromSignal': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def fromSignalImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, void
-    **a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMetaMethod.fromSignalImpl' has no cute function yet. Qt's "
-        "'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, "
-        "void **a1)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def invokeImpl(*__, **_) -> Never:
-    """
-    Qt's 'bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
-    Qt::ConnectionType a2, qsizetype paramCount, const void *const
-    *parameters, const char *const *typeNames, const
-    QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaMethod.invokeImpl' has no cute function yet. Qt's 'bool "
-        "QMetaMethod::invokeImpl(QMetaMethod self_, void *target, "
-        "Qt::ConnectionType a2, qsizetype paramCount, const void *const "
-        "*parameters, const char *const *typeNames, const "
-        "QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def invokeOnGadget(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget,
-      QGenericReturnArgument returnValue, QGenericArgument val0,
-      QGenericArgument val1, QGenericArgument val2, QGenericArgument val3,
-      QGenericArgument val4, QGenericArgument val5, QGenericArgument val6,
-      QGenericArgument val7, QGenericArgument val8, QGenericArgument val9)
-      const': names 'void', which has no cute class yet.
-    - Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget, QGenericArgument
-      val0, QGenericArgument val1, QGenericArgument val2, QGenericArgument
-      val3, QGenericArgument val4, QGenericArgument val5, QGenericArgument
-      val6, QGenericArgument val7, QGenericArgument val8, QGenericArgument
-      val9) const': names 'void', which has no cute class yet.
-    - Qt's 'QMetaMethod::invokeOnGadget': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QMetaMethod.invokeOnGadget' has no cute function yet. Qt's 'bool "
-        "QMetaMethod::invokeOnGadget(void *gadget, QGenericReturnArgument "
-        "returnValue, QGenericArgument val0, QGenericArgument val1, "
-        "QGenericArgument val2, QGenericArgument val3, QGenericArgument "
-        "val4, QGenericArgument val5, QGenericArgument val6, "
-        "QGenericArgument val7, QGenericArgument val8, QGenericArgument "
-        "val9) const': names 'void', which has no cute class yet. Qt's "
-        "'bool QMetaMethod::invokeOnGadget(void *gadget, QGenericArgument "
-        "val0, QGenericArgument val1, QGenericArgument val2, "
-        "QGenericArgument val3, QGenericArgument val4, QGenericArgument "
-        "val5, QGenericArgument val6, QGenericArgument val7, "
-        "QGenericArgument val8, QGenericArgument val9) const': names "
-        "'void', which has no cute class yet. Qt's "
-        "'QMetaMethod::invokeOnGadget': a template: a pattern and no single "
         "function.")

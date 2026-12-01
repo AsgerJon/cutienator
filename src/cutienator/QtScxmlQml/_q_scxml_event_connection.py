@@ -68,10 +68,13 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
   - Qt's 'QScxmlEventConnection::~QScxmlEventConnection()': the destructor:
     Python never removes a C++ QScxmlEventConnection.
   - Qt's 'QBindable<QStringList> QScxmlEventConnection::bindableEvents()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QStringList>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlEventConnection::bindableStateMachine()': gives a type Python has
-    no way to take yet.
+    QScxmlEventConnection::bindableStateMachine()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -180,6 +183,9 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlEventConnection'
+  #  The signals Qt declares in QScxmlEventConnection, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('eventsChanged', 'stateMachineChanged', 'occurred')
 
   #  Qt's QScxmlEventConnection is built on more than one class. The part of
   #  a C++ QScxmlEventConnection that belongs to a class after the first
@@ -472,23 +478,29 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
   def bindableEvents(*__, **_) -> Never:
     """
     Qt's 'QBindable<QStringList> QScxmlEventConnection::bindableEvents()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QStringList>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QScxmlEventConnection.bindableEvents' has no cute function yet. "
         "Qt's 'QBindable<QStringList> "
-        "QScxmlEventConnection::bindableEvents()': gives a type Python has "
-        "no way to take yet.")
+        "QScxmlEventConnection::bindableEvents()': gives a binding of Qt's "
+        "properties, 'QBindable<QStringList>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableStateMachine(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlStateMachine *>
-    QScxmlEventConnection::bindableStateMachine()': gives a type Python has
-    no way to take yet.
+    QScxmlEventConnection::bindableStateMachine()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlStateMachine *>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlEventConnection.bindableStateMachine' has no cute function "
         "yet. Qt's 'QBindable<QScxmlStateMachine *> "
-        "QScxmlEventConnection::bindableStateMachine()': gives a type "
-        "Python has no way to take yet.")
+        "QScxmlEventConnection::bindableStateMachine()': gives a binding of "
+        "Qt's properties, 'QBindable<QScxmlStateMachine *>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

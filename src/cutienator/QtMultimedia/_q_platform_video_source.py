@@ -12,6 +12,7 @@ QPlatformVideoSource binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QPlatformMediaCaptureSession, QVideoFrame, QVideoFrameFormat
@@ -49,10 +50,10 @@ class QPlatformVideoSource(QObject):
   -----------
 
   Every function of Qt's QPlatformVideoSource that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setActive',
-  'isActive', 'frameFormat', 'setCaptureSession', 'errorString', 'hasError',
-  'newVideoFrame', 'activeChanged', 'errorChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'setActive',
+  'isActive', 'frameFormat', 'ffmpegHWPixelFormat', 'setCaptureSession',
+  'errorString', 'hasError', 'newVideoFrame', 'activeChanged',
+  'errorChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,6 @@ class QPlatformVideoSource(QObject):
     Qt's own inner workings.
   - Qt's 'int QPlatformVideoSource::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'std::optional<int> QPlatformVideoSource::ffmpegHWPixelFormat()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -83,9 +82,6 @@ class QPlatformVideoSource(QObject):
   - Qt tells when it has removed the C++ QPlatformVideoSource. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformVideoSource that has no cute function yet,
-    'ffmpegHWPixelFormat', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +138,9 @@ class QPlatformVideoSource(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformVideoSource'
+  #  The signals Qt declares in QPlatformVideoSource, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('newVideoFrame', 'activeChanged', 'errorChanged')
 
   #  A C++ QPlatformVideoSource Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -259,6 +258,29 @@ class QPlatformVideoSource(QObject):
     )
     from . import QVideoFrameFormat
     return QVideoFrameFormat._cuteOwning(address)
+
+  def ffmpegHWPixelFormat(self) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<int>
+    QPlatformVideoSource::ffmpegHWPixelFormat() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformvideosource.html#ffmpegHWPixelFormat
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<int> QPlatformVideoSource::ffmpegHWPixelFormat() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QPlatformVideoSource19ffmpegHWPixelFormatEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   def errorString(self) -> str:
     """
@@ -437,15 +459,3 @@ class QPlatformVideoSource(QObject):
     """
     #  void QPlatformVideoSource::errorChanged()
     self.uglySide.call('ritual_ZN20QPlatformVideoSource12errorChangedEv')
-
-  @staticmethod
-  def ffmpegHWPixelFormat(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<int> QPlatformVideoSource::ffmpegHWPixelFormat()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformVideoSource.ffmpegHWPixelFormat' has no cute function "
-        "yet. Qt's 'std::optional<int> "
-        "QPlatformVideoSource::ffmpegHWPixelFormat() const': gives a type "
-        "Python has no way to take yet.")

@@ -14,15 +14,24 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QQmlDataBlob, QQmlPrivate, QQmlTypeLoader, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QUrl
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,15 +48,21 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlQmldirData that has a ritual and that Python can
   call so far, 4 names in all: 'content', 'importLocation', 'dataReceived',
-  'initializeFromCachedUnit'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QQmlQmldirData that Python can read are attributes, 1 in all: 'm_content';
-  see the section 'NAMESPACE'.
+  'initializeFromCachedUnit'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlQmldirData that Python can read
+  are attributes, 1 in all: 'm_content'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'void QQmlQmldirData::setPriority(Blob *a0, const PendingImportPtr
+    &a1, int a2)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 2 leans on 'QQmlThread; 1 a template.
+  1 of the 7 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -61,9 +76,205 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlQmldirData.
   - Each name of Qt's QQmlQmldirData that has no cute function yet,
-    '__init__', 'processImports', 'setPriority', holds a function that raises
+    'processImports', 'setPriority', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQmlQmldirData, each a class in here as in
+  #  C++.
+
+  class PrioritizedImport(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlQmldirData::PrioritizedImport: a plain Python
+    object standing in front of one C++ QQmlQmldirData::PrioritizedImport.
+
+    C++ hands a QQmlQmldirData::PrioritizedImport around as a copy, so every
+    C++ QQmlQmldirData::PrioritizedImport behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlQmldirData::PrioritizedImport yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlQmldirData::PrioritizedImport that Python can read are attributes, 1
+    in all: 'priority'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlQmldirData::PrioritizedImport::~PrioritizedImport()': the
+      destructor: Python removes its C++ QQmlQmldirData::PrioritizedImport by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlQmldirData::PrioritizedImport is created at the first use,
+      not by 'QQmlQmldirData::PrioritizedImport(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlQmldirData::PrioritizedImport back gives a copy
+      the ritual made for Python, in a new cute
+      QQmlQmldirData::PrioritizedImport.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlQmldirData::PrioritizedImport'
+
+    #  Qt's '~QQmlQmldirData::PrioritizedImport()'. Naming it makes this a
+    #  value class: Python owns every C++ QQmlQmldirData::PrioritizedImport
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14QQmlQmldirData17PrioritizedImportD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlQmldirData::PrioritizedImport, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    priority = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @priority.GET
+    def _getPriority(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlQmldirData::PrioritizedImport::priority'.
+      """
+      #  reads the data member int
+      #      QQmlQmldirData::PrioritizedImport::priority
+      return self.uglySide.call(
+          'ritual_get_14QQmlQmldirData17PrioritizedImport8priority',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @priority.SET
+    def _setPriority(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlQmldirData::PrioritizedImport::priority'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('priority', value, int)
+      #  writes the data member int
+      #      QQmlQmldirData::PrioritizedImport::priority
+      self.uglySide.call(
+          'ritual_set_14QQmlQmldirData17PrioritizedImport8priority', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PrioritizedImport:
+      """
+      Gives a new QQmlQmldirData::PrioritizedImport made by Qt's copy
+      constructor: a C++ QQmlQmldirData::PrioritizedImport of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlQmldirData.PrioritizedImport(self)
+
+    def __deepcopy__(self, memo: dict) -> PrioritizedImport:
+      """As '__copy__': C++ copies a QQmlQmldirData::PrioritizedImport whole."""
+      return QQmlQmldirData.PrioritizedImport(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlQmldirData::PrioritizedImport::PrioritizedImport()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlqmldirdata-prioritizedimport.html
+      """
+      #  QQmlQmldirData::PrioritizedImport::PrioritizedImport()
+      self._noteCreation(
+          QQmlQmldirData.PrioritizedImport, lambda: Rituals.call(
+              'ritual_ZN14QQmlQmldirData17PrioritizedImportC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlQmldirData.PrioritizedImport) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlQmldirData::PrioritizedImport::PrioritizedImport(const
+      QQmlQmldirData::PrioritizedImport &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlqmldirdata-prioritizedimport.html
+
+      Parameters
+      ----------
+
+      other : QQmlQmldirData.PrioritizedImport
+        Passed on as a value: Qt reads the C++
+        QQmlQmldirData::PrioritizedImport, which stays Python's own.
+      """
+      #  QQmlQmldirData::PrioritizedImport::PrioritizedImport(const
+      #      QQmlQmldirData::PrioritizedImport &other)
+      self._noteCreation(
+          QQmlQmldirData.PrioritizedImport, lambda: Rituals.call(
+              'ritual_ZN14QQmlQmldirData17PrioritizedImportC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,20 +391,30 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QUrl, QQmlTypeLoader)
+  @overload(QUrl, NoneType)
+  def __init__(self, url: QUrl, loader: Optional[QQmlTypeLoader]) -> None:
     """
-    Qt's 'QQmlQmldirData::QQmlQmldirData(const QUrl &a0, QQmlTypeLoader
-    *a1)': leans on 'QQmlThread::isThisThread() const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    Notes what was given, for Qt's 'QQmlQmldirData::QQmlQmldirData(const QUrl
+    &a0, QQmlTypeLoader *a1)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlqmldirdata.html#QQmlQmldirData
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    loader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlQmldirData.__init__' has no cute function yet. Qt's "
-        "'QQmlQmldirData::QQmlQmldirData(const QUrl &a0, QQmlTypeLoader "
-        "*a1)': leans on 'QQmlThread::isThisThread() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    #  QQmlQmldirData::QQmlQmldirData(const QUrl &a0, QQmlTypeLoader *a1)
+    self._noteCreation(QQmlQmldirData, lambda: Rituals.call(
+        'ritual_ZN14QQmlQmldirDataC1ERK4QUrlP14QQmlTypeLoader',
+        self._valueOf(url), self._addressOf(loader),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,11 +451,14 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
     """
     #  void QQmlQmldirData::dataReceived(const SourceCodeData &a0)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14QQmlQmldirData12dataReceivedERKN12QQmlDataBlob14SourceC'
-        'odeDataE',
-        self._valueOf(data),
-    )
+        'odeDataE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQmlQmldirData12dataReceivedERKN12QQmlDataBlob14S'
+          'ourceCodeDataE')
+    self.uglySide.call(ritual, self._valueOf(data))
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])
   @overload(NoneType)
@@ -258,11 +482,14 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlQmldirData::initializeFromCachedUnit(const
     #      QQmlPrivate::CachedQmlUnit *a0)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14QQmlQmldirData24initializeFromCachedUnitEPKN11QQmlPriva'
-        'te13CachedQmlUnitE',
-        self._addressOf(a0),
-    )
+        'te13CachedQmlUnitE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQmlQmldirData24initializeFromCachedUnitEPKN11QQm'
+          'lPrivate13CachedQmlUnitE')
+    self.uglySide.call(ritual, self._addressOf(a0))
 
   @staticmethod
   def processImports(*__, **_) -> Never:
@@ -279,13 +506,11 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
   def setPriority(*__, **_) -> Never:
     """
     Qt's 'void QQmlQmldirData::setPriority(Blob *a0, const PendingImportPtr
-    &a1, int a2)': leans on 'QQmlThread::isThisThread() const', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    &a1, int a2)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlQmldirData.setPriority' has no cute function yet. Qt's 'void "
         "QQmlQmldirData::setPriority(Blob *a0, const PendingImportPtr &a1, "
-        "int a2)': leans on 'QQmlThread::isThisThread() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "int a2)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which "
+        "has no cute class yet.")

@@ -55,7 +55,7 @@ class QWebEngineProfile(QObject):
   -----------
 
   Every function of Qt's QWebEngineProfile that has a ritual and that Python
-  can call so far, 52 names in all: 'metaObject', 'tr', 'storageName',
+  can call so far, 53 names in all: 'metaObject', 'tr', 'storageName',
   'isOffTheRecord', 'persistentStoragePath', 'setPersistentStoragePath',
   'cachePath', 'setCachePath', 'httpUserAgent', 'setHttpUserAgent',
   'httpCacheType', 'setHttpCacheType', 'setHttpAcceptLanguage',
@@ -73,8 +73,8 @@ class QWebEngineProfile(QObject):
   'additionalTrustedCertificates', 'queryPermission', 'listAllPermissions',
   'listPermissionsForOrigin', 'listPermissionsForPermissionType',
   'extensionManager', 'defaultProfile', 'downloadRequested',
-  'clearHttpCacheCompleted'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'clearHttpCacheCompleted', 'd_func'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,13 +100,9 @@ class QWebEngineProfile(QObject):
     QWebEngineProfile::setCryptoModulePasswordFunction(std::function<std::
     string (std::string, std::string, bool)> passwordFunction)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QWebEngineProfilePrivate *QWebEngineProfile::d_func()': gives
-    'QWebEngineProfilePrivate', which has no cute class yet.
   - Qt's 'const QWebEngineProfilePrivate *QWebEngineProfile::d_func() const':
-    gives 'QWebEngineProfilePrivate', which has no cute class yet.
-  - Qt's 'QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
-    QObject *parent)': names 'QWebEngineProfilePrivate', which has no cute
-    class yet.
+    takes in Python what 'QWebEngineProfilePrivate
+    *QWebEngineProfile::d_func()' takes.
   - Qt's 'std::function<void (std::unique_ptr<QWebEngineNotification>)>
     QWebEngineProfile::notificationPresenter()': gives a type Python has no
     way to take yet.
@@ -245,6 +241,9 @@ class QWebEngineProfile(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineProfile'
+  #  The signals Qt declares in QWebEngineProfile, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('downloadRequested', 'clearHttpCacheCompleted')
 
   #  A C++ QWebEngineProfile Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1166,6 +1165,44 @@ class QWebEngineProfile(QObject):
         name, self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(int)
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      a0: Optional[int],
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofile.html#QWebEngineProfile
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'QWebEngineProfilePrivate', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
+    #      QObject *parent)
+    self._noteCreation(QWebEngineProfile, lambda: Rituals.call(
+        'ritual_ZN17QWebEngineProfileC1EP24QWebEngineProfilePrivateP7QObjec'
+        't',
+        a0, self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1412,6 +1449,22 @@ class QWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile23clearHttpCacheCompletedEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWebEngineProfilePrivate *QWebEngineProfile::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebengineprofile.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWebEngineProfilePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWebEngineProfilePrivate *QWebEngineProfile::d_func()
+    return self.uglySide.call('ritual_ZN17QWebEngineProfile6d_funcEv')
 
   @staticmethod
   def notificationPresenter(*__, **_) -> Never:

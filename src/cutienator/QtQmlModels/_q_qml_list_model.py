@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QAbstractListModel, QHash, QList, QObject, QStringList
 from ..QtQml import QV4
@@ -79,6 +79,9 @@ class QQmlListModel(QAbstractListModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListModel::~QQmlListModel()': the destructor: Python never
     removes a C++ QQmlListModel.
+  - Qt's 'reads the data member QList<class DynamicRoleModelNode *>
+    QQmlListModel::m_modelObjects': a list of 'DynamicRoleModelNode', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -100,6 +103,286 @@ class QQmlListModel(QAbstractListModel):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The classes Qt writes inside QQmlListModel, each a class in here as in
+  #  C++.
+
+  class ElementSync(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlListModel::ElementSync: a plain Python object
+    standing in front of one C++ QQmlListModel::ElementSync.
+
+    C++ hands a QQmlListModel::ElementSync around as a copy, so every C++
+    QQmlListModel::ElementSync behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlListModel::ElementSync yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlListModel::ElementSync that Python can read are attributes, 5 in all:
+    'src', 'target', 'srcIndex', 'targetIndex', 'changedRoles'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlListModel::ElementSync::~ElementSync()': the destructor:
+      Python removes its C++ QQmlListModel::ElementSync by it, and has no
+      other use for it.
+    - Qt's 'writes the data member DynamicRoleModelNode *
+      QQmlListModel::ElementSync::src': a data member of a type Python has no
+      way to hand over yet.
+    - Qt's 'writes the data member DynamicRoleModelNode *
+      QQmlListModel::ElementSync::target': a data member of a type Python has
+      no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlListModel::ElementSync is created at the first use, not by
+      'QQmlListModel::ElementSync(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlListModel::ElementSync back gives a copy the
+      ritual made for Python, in a new cute QQmlListModel::ElementSync.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlListModel::ElementSync'
+
+    #  Qt's '~QQmlListModel::ElementSync()'. Naming it makes this a value
+    #  class: Python owns every C++ QQmlListModel::ElementSync behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13QQmlListModel11ElementSyncD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlListModel::ElementSync, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    src = Field()
+    target = Field()
+    srcIndex = Field()
+    targetIndex = Field()
+    changedRoles = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @src.GET
+    def _getSrc(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'DynamicRoleModelNode *
+      QQmlListModel::ElementSync::src'.
+      """
+      #  reads the data member DynamicRoleModelNode *
+      #      QQmlListModel::ElementSync::src
+      return self.uglySide.call(
+          'ritual_get_13QQmlListModel11ElementSync3src',
+      )
+
+    @target.GET
+    def _getTarget(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'DynamicRoleModelNode *
+      QQmlListModel::ElementSync::target'.
+      """
+      #  reads the data member DynamicRoleModelNode *
+      #      QQmlListModel::ElementSync::target
+      return self.uglySide.call(
+          'ritual_get_13QQmlListModel11ElementSync6target',
+      )
+
+    @srcIndex.GET
+    def _getSrcIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlListModel::ElementSync::srcIndex'.
+      """
+      #  reads the data member int QQmlListModel::ElementSync::srcIndex
+      return self.uglySide.call(
+          'ritual_get_13QQmlListModel11ElementSync8srcIndex',
+      )
+
+    @targetIndex.GET
+    def _getTargetIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlListModel::ElementSync::targetIndex'.
+      """
+      #  reads the data member int QQmlListModel::ElementSync::targetIndex
+      return self.uglySide.call(
+          'ritual_get_13QQmlListModel11ElementSync11targetIndex',
+      )
+
+    @changedRoles.GET
+    def _getChangedRoles(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QQmlListModel::ElementSync::changedRoles' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlListModel::ElementSync. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<int>
+      #      QQmlListModel::ElementSync::changedRoles
+      address = self.uglySide.call(
+          'ritual_get_13QQmlListModel11ElementSync12changedRoles',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @srcIndex.SET
+    def _setSrcIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlListModel::ElementSync::srcIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('srcIndex', value, int)
+      #  writes the data member int QQmlListModel::ElementSync::srcIndex
+      self.uglySide.call(
+          'ritual_set_13QQmlListModel11ElementSync8srcIndex', value,
+      )
+
+    @targetIndex.SET
+    def _setTargetIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlListModel::ElementSync::targetIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('targetIndex', value, int)
+      #  writes the data member int QQmlListModel::ElementSync::targetIndex
+      self.uglySide.call(
+          'ritual_set_13QQmlListModel11ElementSync11targetIndex', value,
+      )
+
+    @changedRoles.SET
+    def _setChangedRoles(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QQmlListModel::ElementSync::changedRoles'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('changedRoles', value, QList[int])
+      #  writes the data member QList<int>
+      #      QQmlListModel::ElementSync::changedRoles
+      self.uglySide.call(
+          'ritual_set_13QQmlListModel11ElementSync12changedRoles',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ElementSync:
+      """
+      Gives a new QQmlListModel::ElementSync made by Qt's copy constructor: a
+      C++ QQmlListModel::ElementSync of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlListModel.ElementSync(self)
+
+    def __deepcopy__(self, memo: dict) -> ElementSync:
+      """As '__copy__': C++ copies a QQmlListModel::ElementSync whole."""
+      return QQmlListModel.ElementSync(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListModel::ElementSync::ElementSync()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistmodel-elementsync.html#ElementSync
+      """
+      #  QQmlListModel::ElementSync::ElementSync()
+      self._noteCreation(QQmlListModel.ElementSync, lambda: Rituals.call(
+          'ritual_ZN13QQmlListModel11ElementSyncC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlListModel.ElementSync) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlListModel::ElementSync::ElementSync(const
+      QQmlListModel::ElementSync &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmllistmodel-elementsync.html#ElementSync
+
+      Parameters
+      ----------
+
+      other : QQmlListModel.ElementSync
+        Passed on as a value: Qt reads the C++ QQmlListModel::ElementSync,
+        which stays Python's own.
+      """
+      #  QQmlListModel::ElementSync::ElementSync(const
+      #      QQmlListModel::ElementSync &other)
+      self._noteCreation(QQmlListModel.ElementSync, lambda: Rituals.call(
+          'ritual_ZN13QQmlListModel11ElementSyncC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +471,9 @@ class QQmlListModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlListModel'
+  #  The signals Qt declares in QQmlListModel, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('countChanged',)
 
   #  What C++ makes a QQmlListModel of, unasked, where a QQmlListModel is
   #  taken: the one argument of each constructor Qt does not declare

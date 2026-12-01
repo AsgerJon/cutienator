@@ -12,6 +12,7 @@ QtPrivate::QDequeIODevice binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -39,15 +40,8 @@ class QDequeIODevice(QIODevice):
   -----------
 
   Every function of Qt's QtPrivate::QDequeIODevice that has a ritual and that
-  Python can call so far, 2 names in all: 'bytesAvailable', 'writeData'. It
-  can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'qint64 QtPrivate::QDequeIODevice::readData(char *data, qint64
-    maxlen)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
+  Python can call so far, 3 names in all: 'bytesAvailable', 'readData',
+  'writeData'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -161,6 +155,34 @@ class QDequeIODevice(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QtPrivate::QDequeIODevice::readData(char *data, qint64
+    maxlen)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qdequeiodevice.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QtPrivate::QDequeIODevice::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN9QtPrivate14QDequeIODevice8readDataEPcx', data[0], maxlen,
+    )
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

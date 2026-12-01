@@ -12,9 +12,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt
 
@@ -81,6 +82,14 @@ class QTime(CuteMixin, metaclass=MetaCute):
   - A function giving a QTime back gives a copy the ritual made for Python,
     in a new cute QTime.
   """
+
+  #  The enums Qt writes inside QTime, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class TimeFlag(CuteNum):
+    """The enum 'QTime::TimeFlag' of Qt, with the 1 names Qt gives in it."""
+
+    NullTime = Kee[int](-1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

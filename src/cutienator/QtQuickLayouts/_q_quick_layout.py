@@ -12,6 +12,7 @@ QQuickLayout binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -26,7 +27,7 @@ from ..QtGui import QLayoutPolicy
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject, QRectF, QSizeF
   from . import QQuickLayoutAttached, QQuickLayoutPrivate
@@ -54,12 +55,13 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickLayout that has a ritual and that Python can
-  call so far, 34 names in all: 'metaObject', 'tr', 'qmlAttachedProperties',
+  call so far, 35 names in all: 'metaObject', 'tr', 'qmlAttachedProperties',
   'componentComplete', 'sizeHint', 'setAlignment', 'setStretchFactor',
   'invalidate', 'updateLayoutItems', 'ensureLayoutItemsUpdated', 'itemAt',
-  'itemCount', 'rearrange', 'effectiveSizePolicy_helper', 'shouldIgnoreItem',
-  'checkAnchors', 'itemChange', 'geometryChange', 'isReady',
-  'deactivateRecur', 'invalidated', 'invalidatedArrangement', 'isMirrored',
+  'itemCount', 'rearrange', 'effectiveSizeHints_helper',
+  'effectiveSizePolicy_helper', 'shouldIgnoreItem', 'checkAnchors',
+  'itemChange', 'geometryChange', 'isReady', 'deactivateRecur',
+  'invalidated', 'invalidatedArrangement', 'isMirrored',
   'itemSiblingOrderChanged', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged', 'itemDestroyed', 'itemVisibilityChanged',
   'maybeSubscribeToBaseLineOffsetChanges', '_q_dumpLayoutTree',
@@ -82,10 +84,6 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     workings.
   - Qt's 'QQuickLayout::~QQuickLayout()': the destructor: Python never
     removes a C++ QQuickLayout.
-  - Qt's 'void QQuickLayout::effectiveSizeHints_helper(QQuickItem *item,
-    QSizeF *cachedSizeHints, QQuickLayoutAttached **info, bool
-    useFallbackToWidthOrHeight)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QQuickLayoutPrivate *QQuickLayout::d_func() const': takes in
     Python what 'QQuickLayoutPrivate *QQuickLayout::d_func()' takes.
 
@@ -108,9 +106,6 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickLayout. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQuickLayout that has no cute function yet,
-    'effectiveSizeHints_helper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickLayout, each a class in here as in C++,
@@ -127,6 +122,25 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     ApplySizeHints = 0x2
 
   EnsureLayoutItemsUpdatedOptions = EnsureLayoutItemsUpdatedOption
+
+  class Orientation(CuteNum):
+    """
+    The enum 'QQuickLayout::Orientation' of Qt, with the 3 names Qt gives in
+    it.
+    """
+
+    Vertical = Kee[int](0)
+    Horizontal = Kee[int](1)
+    NOrientations = Kee[int](2)
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickLayout::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   class SizeHint(CuteNum):
     """
@@ -229,6 +243,57 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuickLayoutAttached
     return QQuickLayoutAttached._cuteAt(address)
+
+  @staticmethod
+  @overload(QQuickItem, QSizeF, object, bool)
+  @overload(QQuickItem, NoneType, object, bool)
+  @overload(NoneType, QSizeF, object, bool)
+  @overload(NoneType, NoneType, object, bool)
+  def effectiveSizeHints_helper(
+      item: Optional[QQuickItem],
+      cachedSizeHints: Optional[QSizeF],
+      info: object,
+      useFallbackToWidthOrHeight: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickLayout::effectiveSizeHints_helper(QQuickItem
+    *item, QSizeF *cachedSizeHints, QQuickLayoutAttached **info, bool
+    useFallbackToWidthOrHeight)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklayout.html#effectiveSizeHints_helper
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    cachedSizeHints : Optional[QSizeF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    info : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    useFallbackToWidthOrHeight : bool
+      Passed on as it is.
+    """
+    #  void QQuickLayout::effectiveSizeHints_helper(QQuickItem *item, QSizeF
+    #      *cachedSizeHints, QQuickLayoutAttached **info, bool
+    #      useFallbackToWidthOrHeight)
+    info = CuteMixin._memoryOf(info, ctypes.c_void_p, True)
+    Rituals.call(
+        'ritual_ZN12QQuickLayout25effectiveSizeHints_helperEP10QQuickItemP6'
+        'QSizeFPP20QQuickLayoutAttachedb',
+        CuteMixin._addressOf(item), CuteMixin._addressOf(cachedSizeHints),
+        info[0], useFallbackToWidthOrHeight,
+    )
 
   @staticmethod
   @overload(QQuickItem, Qt.Orientation, QQuickLayoutAttached)
@@ -1112,18 +1177,3 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN12QQuickLayout6d_funcEv')
     from . import QQuickLayoutPrivate
     return QQuickLayoutPrivate._cuteAt(address)
-
-  @staticmethod
-  def effectiveSizeHints_helper(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickLayout::effectiveSizeHints_helper(QQuickItem *item,
-    QSizeF *cachedSizeHints, QQuickLayoutAttached **info, bool
-    useFallbackToWidthOrHeight)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLayout.effectiveSizeHints_helper' has no cute function yet. "
-        "Qt's 'void QQuickLayout::effectiveSizeHints_helper(QQuickItem "
-        "*item, QSizeF *cachedSizeHints, QQuickLayoutAttached **info, bool "
-        "useFallbackToWidthOrHeight)': takes a type Python has no way to "
-        "hand over yet.")

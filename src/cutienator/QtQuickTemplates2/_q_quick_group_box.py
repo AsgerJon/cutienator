@@ -45,12 +45,12 @@ class QQuickGroupBox(QQuickFrame):
   -----------
 
   Every function of Qt's QQuickGroupBox that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'title', 'setTitle',
+  call so far, 17 names in all: 'metaObject', 'tr', 'title', 'setTitle',
   'label', 'setLabel', 'implicitLabelWidth', 'implicitLabelHeight',
   'titleChanged', 'labelChanged', 'implicitLabelWidthChanged',
   'implicitLabelHeightChanged', 'componentComplete', 'defaultFont',
-  'accessibleRole', 'accessibilityActiveChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'accessibleRole', 'accessibilityActiveChanged', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +61,8 @@ class QQuickGroupBox(QQuickFrame):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickGroupBox::~QQuickGroupBox()': the destructor: Python never
     removes a C++ QQuickGroupBox.
-  - Qt's 'QQuickGroupBoxPrivate *QQuickGroupBox::d_func()': gives
-    'QQuickGroupBoxPrivate', which has no cute class yet.
-  - Qt's 'const QQuickGroupBoxPrivate *QQuickGroupBox::d_func() const': gives
-    'QQuickGroupBoxPrivate', which has no cute class yet.
+  - Qt's 'const QQuickGroupBoxPrivate *QQuickGroupBox::d_func() const': takes
+    in Python what 'QQuickGroupBoxPrivate *QQuickGroupBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -141,6 +139,12 @@ class QQuickGroupBox(QQuickFrame):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGroupBox'
+  #  The signals Qt declares in QQuickGroupBox, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'labelChanged', 'implicitLabelWidthChanged',
+      'implicitLabelHeightChanged',
+  )
 
   #  A C++ QQuickGroupBox Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -445,3 +449,19 @@ class QQuickGroupBox(QQuickFrame):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickGroupBox26accessibilityActiveChangedEb'
     self.uglySide.call(ritual, active)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickGroupBoxPrivate *QQuickGroupBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgroupbox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickGroupBoxPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickGroupBoxPrivate *QQuickGroupBox::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickGroupBox6d_funcEv')

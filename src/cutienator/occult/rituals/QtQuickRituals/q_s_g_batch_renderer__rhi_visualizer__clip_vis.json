@@ -1,0 +1,52 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgrhivisualizer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVis16releaseResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVis6renderEP17QRhiCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVisC1Ev": ["address"],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer7ClipVis10visualizer": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis10visualizer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer7ClipVis9drawCalls": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis9drawCalls": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer7ClipVis4vbuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis4vbuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer7ClipVis4ibuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis4ibuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer7ClipVis4ubuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis4ubuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer7ClipVis3srb": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis3srb": [
+      "nothing", "address", "address"
+    ]
+  }
+}

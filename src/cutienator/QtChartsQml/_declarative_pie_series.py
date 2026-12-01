@@ -16,8 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
-from ..QtCore import QList
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 from ..QtCharts import QPieSeries
 
@@ -52,11 +53,11 @@ class DeclarativePieSeries(QPieSeries, QQmlParserStatus):
   -----------
 
   Every function of Qt's DeclarativePieSeries that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'at', 'find',
+  Python can call so far, 13 names in all: 'metaObject', 'at', 'find',
   'append', 'remove', 'clear', 'classBegin', 'componentComplete',
-  'sliceAdded', 'sliceRemoved', 'handleAdded', 'handleRemoved'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'sliceAdded', 'sliceRemoved', 'handleAdded', 'handleRemoved',
+  'appendSeriesChildren'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +68,6 @@ class DeclarativePieSeries(QPieSeries, QQmlParserStatus):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListProperty<QObject> DeclarativePieSeries::seriesChildren()':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    DeclarativePieSeries::appendSeriesChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -95,13 +92,50 @@ class DeclarativePieSeries(QPieSeries, QQmlParserStatus):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativePieSeries that has no cute function yet,
-    '__init__', 'appendSeriesChildren', 'seriesChildren', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'seriesChildren', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendSeriesChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    DeclarativePieSeries::appendSeriesChildren(QQmlListProperty<QObject>
+    *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativepieseries.html#appendSeriesChildren
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativePieSeries::appendSeriesChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN20DeclarativePieSeries20appendSeriesChildrenEP16QQmlListP'
+        'ropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +144,9 @@ class DeclarativePieSeries(QPieSeries, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativePieSeries'
+  #  The signals Qt declares in DeclarativePieSeries, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('sliceAdded', 'sliceRemoved')
 
   #  Qt's DeclarativePieSeries is built on more than one class. The part of a
   #  C++ DeclarativePieSeries that belongs to a class after the first begins
@@ -441,21 +478,6 @@ class DeclarativePieSeries(QPieSeries, QQmlParserStatus):
         'eE',
         self._valueOf(slices),
     )
-
-  @staticmethod
-  def appendSeriesChildren(*__, **_) -> Never:
-    """
-    Qt's 'void
-    DeclarativePieSeries::appendSeriesChildren(QQmlListProperty<QObject>
-    *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativePieSeries.appendSeriesChildren' has no cute function "
-        "yet. Qt's 'void "
-        "DeclarativePieSeries::appendSeriesChildren(QQmlListProperty<QObject"
-        "> *list, QObject *element)': names 'QQmlListProperty<QObject>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def seriesChildren(*__, **_) -> Never:

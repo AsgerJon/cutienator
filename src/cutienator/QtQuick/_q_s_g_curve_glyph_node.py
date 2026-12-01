@@ -14,12 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickText, QSGGlyphNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -81,6 +83,243 @@ class QSGCurveGlyphNode(QSGGlyphNode):
     is as in C++.
   - Python never removes the C++ QSGCurveGlyphNode.
   """
+
+  #  The classes Qt writes inside QSGCurveGlyphNode, each a class in here as
+  #  in C++.
+
+  class GlyphInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGCurveGlyphNode::GlyphInfo: a plain Python object
+    standing in front of one C++ QSGCurveGlyphNode::GlyphInfo.
+
+    C++ hands a QSGCurveGlyphNode::GlyphInfo around as a copy, so every C++
+    QSGCurveGlyphNode::GlyphInfo behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGCurveGlyphNode::GlyphInfo yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGCurveGlyphNode::GlyphInfo that Python can read are attributes, 2 in
+    all: 'indexes', 'positions'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGCurveGlyphNode::GlyphInfo::~GlyphInfo()': the destructor:
+      Python removes its C++ QSGCurveGlyphNode::GlyphInfo by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGCurveGlyphNode::GlyphInfo is created at the first use, not
+      by 'QSGCurveGlyphNode::GlyphInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGCurveGlyphNode::GlyphInfo back gives a copy the
+      ritual made for Python, in a new cute QSGCurveGlyphNode::GlyphInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGCurveGlyphNode::GlyphInfo'
+
+    #  Qt's '~QSGCurveGlyphNode::GlyphInfo()'. Naming it makes this a value
+    #  class: Python owns every C++ QSGCurveGlyphNode::GlyphInfo behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QSGCurveGlyphNode9GlyphInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGCurveGlyphNode::GlyphInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    indexes = Field()
+    positions = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.GET
+    def _getIndexes(self) -> QList['quint32']:
+      """
+      Reads Qt's data member 'QList<quint32>
+      QSGCurveGlyphNode::GlyphInfo::indexes' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSGCurveGlyphNode::GlyphInfo. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<quint32>
+      #      QSGCurveGlyphNode::GlyphInfo::indexes
+      address = self.uglySide.call(
+          'ritual_get_17QSGCurveGlyphNode9GlyphInfo7indexes',
+      )
+      return QList['quint32']._cuteInside(address, self)
+
+    @positions.GET
+    def _getPositions(self) -> QList[QPointF]:
+      """
+      Reads Qt's data member 'QList<QPointF>
+      QSGCurveGlyphNode::GlyphInfo::positions' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSGCurveGlyphNode::GlyphInfo. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QPointF>
+      #      QSGCurveGlyphNode::GlyphInfo::positions
+      address = self.uglySide.call(
+          'ritual_get_17QSGCurveGlyphNode9GlyphInfo9positions',
+      )
+      from ..QtCore import QPointF
+      return QList[QPointF]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.SET
+    def _setIndexes(self, value: QList['quint32']) -> None:
+      """
+      Writes Qt's data member 'QList<quint32>
+      QSGCurveGlyphNode::GlyphInfo::indexes'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['quint32'](value)
+      if not isinstance(value, QList['quint32']):
+        raise TypeException('indexes', value, QList['quint32'])
+      #  writes the data member QList<quint32>
+      #      QSGCurveGlyphNode::GlyphInfo::indexes
+      self.uglySide.call(
+          'ritual_set_17QSGCurveGlyphNode9GlyphInfo7indexes',
+          self._valueOf(value),
+      )
+
+    @positions.SET
+    def _setPositions(self, value: QList[QPointF]) -> None:
+      """
+      Writes Qt's data member 'QList<QPointF>
+      QSGCurveGlyphNode::GlyphInfo::positions'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if isinstance(value, (list, tuple)):
+        value = QList[QPointF](value)
+      if not isinstance(value, QList[QPointF]):
+        raise TypeException('positions', value, QList[QPointF])
+      #  writes the data member QList<QPointF>
+      #      QSGCurveGlyphNode::GlyphInfo::positions
+      self.uglySide.call(
+          'ritual_set_17QSGCurveGlyphNode9GlyphInfo9positions',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphInfo:
+      """
+      Gives a new QSGCurveGlyphNode::GlyphInfo made by Qt's copy constructor:
+      a C++ QSGCurveGlyphNode::GlyphInfo of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSGCurveGlyphNode.GlyphInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphInfo:
+      """As '__copy__': C++ copies a QSGCurveGlyphNode::GlyphInfo whole."""
+      return QSGCurveGlyphNode.GlyphInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGCurveGlyphNode::GlyphInfo::GlyphInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgcurveglyphnode-glyphinfo.html#GlyphInfo
+      """
+      #  QSGCurveGlyphNode::GlyphInfo::GlyphInfo()
+      self._noteCreation(QSGCurveGlyphNode.GlyphInfo, lambda: Rituals.call(
+          'ritual_ZN17QSGCurveGlyphNode9GlyphInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGCurveGlyphNode.GlyphInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGCurveGlyphNode::GlyphInfo::GlyphInfo(const
+      QSGCurveGlyphNode::GlyphInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgcurveglyphnode-glyphinfo.html#GlyphInfo
+
+      Parameters
+      ----------
+
+      other : QSGCurveGlyphNode.GlyphInfo
+        Passed on as a value: Qt reads the C++ QSGCurveGlyphNode::GlyphInfo,
+        which stays Python's own.
+      """
+      #  QSGCurveGlyphNode::GlyphInfo::GlyphInfo(const
+      #      QSGCurveGlyphNode::GlyphInfo &other)
+      self._noteCreation(QSGCurveGlyphNode.GlyphInfo, lambda: Rituals.call(
+          'ritual_ZN17QSGCurveGlyphNode9GlyphInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

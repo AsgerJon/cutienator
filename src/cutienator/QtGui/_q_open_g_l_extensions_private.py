@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..occult import Rituals
 from . import QOpenGLExtraFunctionsPrivate
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   """
@@ -41,7 +44,8 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
 
   No function of Qt's QOpenGLExtensionsPrivate yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLExtensionsPrivate that Python can read are attributes, 2 in all:
+  QOpenGLExtensionsPrivate that Python can read are attributes, 5 in all:
+  'MapBuffer', 'GetBufferSubData', 'DiscardFramebuffer',
   'flushVendorChecked', 'flushIsSufficientToSyncContexts'; see the section
   'NAMESPACE'.
 
@@ -51,16 +55,16 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   - Qt's 'QOpenGLExtensionsPrivate::~QOpenGLExtensionsPrivate()': the
     destructor: Python removes its C++ QOpenGLExtensionsPrivate by it, and
     has no other use for it.
-  - Qt's 'reads the data member GLvoid *(*)(GLenum, GLenum)
-    QOpenGLExtensionsPrivate::MapBuffer': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member void (*)(GLenum, qopengl_GLintptr,
+  - Qt's 'writes the data member GLvoid *(*)(GLenum, GLenum)
+    QOpenGLExtensionsPrivate::MapBuffer': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, qopengl_GLintptr,
     qopengl_GLsizeiptr, GLvoid *)
-    QOpenGLExtensionsPrivate::GetBufferSubData': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member void (*)(GLenum, GLsizei, const GLenum *)
-    QOpenGLExtensionsPrivate::DiscardFramebuffer': gives a type Python has no
-    way to take yet.
+    QOpenGLExtensionsPrivate::GetBufferSubData': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member void (*)(GLenum, GLsizei, const GLenum *)
+    QOpenGLExtensionsPrivate::DiscardFramebuffer': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -109,6 +113,9 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  MapBuffer = Field()
+  GetBufferSubData = Field()
+  DiscardFramebuffer = Field()
   flushVendorChecked = Field()
   flushIsSufficientToSyncContexts = Field()
 
@@ -117,6 +124,44 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @MapBuffer.GET
+  def _getMapBuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'GLvoid *(*)(GLenum, GLenum)
+    QOpenGLExtensionsPrivate::MapBuffer'.
+    """
+    #  reads the data member GLvoid *(*)(GLenum, GLenum)
+    #      QOpenGLExtensionsPrivate::MapBuffer
+    return self.uglySide.call(
+        'ritual_get_24QOpenGLExtensionsPrivate9MapBuffer',
+    )
+
+  @GetBufferSubData.GET
+  def _getGetBufferSubData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, qopengl_GLintptr,
+    qopengl_GLsizeiptr, GLvoid *)
+    QOpenGLExtensionsPrivate::GetBufferSubData'.
+    """
+    #  reads the data member void (*)(GLenum, qopengl_GLintptr,
+    #      qopengl_GLsizeiptr, GLvoid *)
+    #      QOpenGLExtensionsPrivate::GetBufferSubData
+    return self.uglySide.call(
+        'ritual_get_24QOpenGLExtensionsPrivate16GetBufferSubData',
+    )
+
+  @DiscardFramebuffer.GET
+  def _getDiscardFramebuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(GLenum, GLsizei, const GLenum *)
+    QOpenGLExtensionsPrivate::DiscardFramebuffer'.
+    """
+    #  reads the data member void (*)(GLenum, GLsizei, const GLenum *)
+    #      QOpenGLExtensionsPrivate::DiscardFramebuffer
+    return self.uglySide.call(
+        'ritual_get_24QOpenGLExtensionsPrivate18DiscardFramebuffer',
+    )
 
   @flushVendorChecked.GET
   def _getFlushVendorChecked(self) -> bool:

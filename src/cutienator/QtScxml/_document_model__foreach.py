@@ -20,7 +20,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +45,16 @@ class Foreach(DocumentModel.Instruction):
   Every function of Qt's DocumentModel::Foreach that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  DocumentModel::Foreach that Python can read are attributes, 4 in all:
-  'array', 'item', 'index', 'block'; see the section 'NAMESPACE'.
+  DocumentModel::Foreach that Python can read are attributes, 3 in all:
+  'array', 'item', 'index'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member InstructionSequence
+    DocumentModel::Foreach::block': a list of 'DocumentModel::Instruction',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
 
   What to expect
   --------------
@@ -98,7 +105,6 @@ class Foreach(DocumentModel.Instruction):
   array = Field()
   item = Field()
   index = Field()
-  block = Field()
 
   #  Virtual Variables
 
@@ -129,19 +135,6 @@ class Foreach(DocumentModel.Instruction):
     """
     #  reads the data member QString DocumentModel::Foreach::index
     return self.uglySide.call('ritual_get_13DocumentModel7Foreach5index')
-
-  @block.GET
-  def _getBlock(self) -> QList[DocumentModel.Instruction]:
-    """
-    Reads Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Foreach::block' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    DocumentModel::Foreach. It keeps this object alive while it is held.
-    """
-    #  reads the data member InstructionSequence
-    #      DocumentModel::Foreach::block
-    address = self.uglySide.call('ritual_get_13DocumentModel7Foreach5block')
-    return QList[DocumentModel.Instruction]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,23 +172,6 @@ class Foreach(DocumentModel.Instruction):
       raise TypeException('index', value, str)
     #  writes the data member QString DocumentModel::Foreach::index
     self.uglySide.call('ritual_set_13DocumentModel7Foreach5index', value)
-
-  @block.SET
-  def _setBlock(self, value: QList[DocumentModel.Instruction]) -> None:
-    """
-    Writes Qt's data member 'DocumentModel::InstructionSequence
-    DocumentModel::Foreach::block'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[DocumentModel.Instruction](value)
-    if not isinstance(value, QList[DocumentModel.Instruction]):
-      raise TypeException('block', value, QList[DocumentModel.Instruction])
-    #  writes the data member InstructionSequence
-    #      DocumentModel::Foreach::block
-    self.uglySide.call(
-        'ritual_set_13DocumentModel7Foreach5block', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

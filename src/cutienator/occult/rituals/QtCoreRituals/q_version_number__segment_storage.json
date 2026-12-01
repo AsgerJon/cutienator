@@ -1,0 +1,73 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QVersionNumber14SegmentStorageC1Ev": ["address"],
+    "ritual_ZN14QVersionNumber14SegmentStorageC1ERK5QListIiE": [
+      "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage11setListDataERK5QListIiE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageC1EOS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageaSEOS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage4swapERS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageC1EO5QListIiE": [
+      "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage11setListDataEO5QListIiE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageC1E5QSpanIKiLm18446744073709551615EE": [
+      "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageC1EPKiS2_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage11setListDataEPKiS2_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorageD1Ev": ["nothing", "address"],
+    "ritual_ZNK14QVersionNumber14SegmentStorage14isUsingPointerEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK14QVersionNumber14SegmentStorage4sizeEv": [
+      "long long", "address"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage13setInlineSizeEx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage6resizeEx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_ZNK14QVersionNumber14SegmentStorage2atEx": [
+      "int", "address", "long long"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage11setSegmentsEiiii": [
+      "nothing", "address", "int", "int", "int", "int"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage14dataFitsInlineEPKix": [
+      "bool", "address", "long long"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage13setInlineDataEPKix": [
+      "nothing", "address", "address", "long long"
+    ],
+    "ritual_ZN14QVersionNumber14SegmentStorage9setVectorEiiii": [
+      "nothing", "address", "int", "int", "int", "int"
+    ]
+  }
+}

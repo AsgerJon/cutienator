@@ -12,6 +12,7 @@ QIntrusiveListNode binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -45,16 +46,17 @@ class QIntrusiveListNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QIntrusiveListNode that has a ritual and that Python
   can call so far, 2 names in all: 'remove', 'isInList'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QIntrusiveListNode that Python can read are attributes, 1 in all: '_next';
-  see the section 'NAMESPACE'.
+  QIntrusiveListNode that Python can read are attributes, 2 in all: '_next',
+  '_prev'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QIntrusiveListNode::~QIntrusiveListNode()': the destructor: Python
     removes its C++ QIntrusiveListNode by it, and has no other use for it.
-  - Qt's 'reads the data member QIntrusiveListNode **
-    QIntrusiveListNode::_prev': gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QIntrusiveListNode **
+    QIntrusiveListNode::_prev': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -98,6 +100,7 @@ class QIntrusiveListNode(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   _next = Field()
+  _prev = Field()
 
   #  Virtual Variables
 
@@ -113,6 +116,14 @@ class QIntrusiveListNode(CuteMixin, metaclass=MetaCute):
     #  reads the data member QIntrusiveListNode * QIntrusiveListNode::_next
     address = self.uglySide.call('ritual_get_18QIntrusiveListNode5_next')
     return QIntrusiveListNode._cuteAt(address)
+
+  @_prev.GET
+  def _getPrev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QIntrusiveListNode ** QIntrusiveListNode::_prev'.
+    """
+    #  reads the data member QIntrusiveListNode ** QIntrusiveListNode::_prev
+    return self.uglySide.call('ritual_get_18QIntrusiveListNode5_prev')
 
   def isInList(self) -> bool:
     """

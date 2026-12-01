@@ -17,11 +17,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QLocale, QStringList
+from ..QtCore import Qt, QList, QLocale, QStringList
 from . import QQmlLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,11 +55,11 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlLocaleValueType that has a ritual and that
-  Python can call so far, 29 names in all: 'currencySymbol',
+  Python can call so far, 30 names in all: 'currencySymbol',
   'dateTimeFormat', 'timeFormat', 'dateFormat', 'monthName',
   'standaloneMonthName', 'dayName', 'standaloneDayName', 'formattedDataSize',
   'toString', 'createSeparatedList', 'firstDayOfWeek', 'measurementSystem',
-  'textDirection', 'uiLanguages', 'name', 'nativeLanguageName',
+  'textDirection', 'weekDays', 'uiLanguages', 'name', 'nativeLanguageName',
   'nativeCountryName', 'nativeTerritoryName', 'decimalPoint',
   'groupSeparator', 'percent', 'zeroDigit', 'negativeSign', 'positiveSign',
   'exponential', 'amText', 'pmText', 'numberOptions'. It can be made from
@@ -85,7 +86,7 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 47 functions Qt declares: 3 not a gap; 2 Qt's library has no name
+  4 of the 47 functions Qt declares: 3 not a gap; 1 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -101,9 +102,21 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlLocaleValueType back gives a copy the ritual made
     for Python, in a new cute QQmlLocaleValueType.
   - Each name of Qt's QQmlLocaleValueType that has no cute function yet,
-    'setNumberOptions', 'weekDays', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setNumberOptions', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlLocaleValueType, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlLocaleValueType::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,6 +718,25 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK19QQmlLocaleValueType13textDirectionEv',
     ))
 
+  def weekDays(self) -> QList[QQmlLocale.DayOfWeek]:
+    """
+    Calls Qt's 'QList<QQmlLocale::DayOfWeek> QQmlLocaleValueType::weekDays()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmllocalevaluetype.html#weekDays
+
+    Returns
+    -------
+
+    QList[QQmlLocale.DayOfWeek]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlLocale::DayOfWeek> QQmlLocaleValueType::weekDays() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QQmlLocaleValueType8weekDaysEv',
+    )
+    return QList[QQmlLocale.DayOfWeek]._cuteOwning(address)
+
   def uiLanguages(self) -> QStringList:
     """
     Calls Qt's 'QStringList QQmlLocaleValueType::uiLanguages() const'.
@@ -1148,18 +1180,3 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QQmlLocaleValueType::setNumberOptions(const "
         "QLocale::NumberOptions &numberOptions)': names "
         "'QLocale::NumberOptions', which has no cute class yet.")
-
-  @staticmethod
-  def weekDays(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlLocale::DayOfWeek> QQmlLocaleValueType::weekDays()
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'qtDayToQmlDay'.
-    """
-    raise NotImplementedError(
-        "'QQmlLocaleValueType.weekDays' has no cute function yet. Qt's "
-        "'QList<QQmlLocale::DayOfWeek> QQmlLocaleValueType::weekDays() "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'qtDayToQmlDay'.")

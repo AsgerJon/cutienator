@@ -20,12 +20,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QUrl
 else:
@@ -55,11 +54,17 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   that Python can call so far, 13 names in all: 'setNodeManagers',
   'nodeManagers', 'setDownloaderService', 'downloaderService',
   'setSourceData', 'sourceData', 'sourcePath', 'mesh', 'meshName', 'status',
-  '__call__', 'equals', 'id'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's Qt3DRender::MeshLoaderFunctor that
-  Python can read are attributes, 7 in all: 'm_mesh', 'm_sourcePath',
-  'm_meshName', 'm_sourceData', 'm_nodeManagers', 'm_downloaderService',
-  'm_status'; see the section 'NAMESPACE'.
+  '__call__', 'equals', 'id'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  Qt3DRender::MeshLoaderFunctor that Python can read are attributes, 7 in
+  all: 'm_mesh', 'm_sourcePath', 'm_meshName', 'm_sourceData',
+  'm_nodeManagers', 'm_downloaderService', 'm_status'; see the section
+  'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 14 functions Qt declares: 1 leans on 'vtable for Qt3DRender.
 
   What to expect
   --------------
@@ -72,6 +77,9 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::MeshLoaderFunctor.
+  - Each name of Qt's Qt3DRender::MeshLoaderFunctor that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,13 +93,6 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::MeshLoaderFunctor'
-
-  #  What C++ makes a Qt3DRender::MeshLoaderFunctor of, unasked, where a
-  #  Qt3DRender::MeshLoaderFunctor is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DRender::MeshLoaderFunctor is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DRender.QMesh',)
 
   #  Fallback Variables
 
@@ -637,44 +638,20 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DRender.QMesh'])
-  @overload(NoneType)
-  @overload(WAIT['Qt3DRender.QMesh'], QByteArray)
-  @overload(NoneType, QByteArray)
-  def __init__(
-      self,
-      mesh: Optional[Qt3DRender.QMesh],
-      sourceData: Optional[QByteArray] = None,
-  ) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::MeshLoaderFunctor::MeshLoaderFunctor(QMesh *mesh, const
-    QByteArray &sourceData)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-meshloaderfunctor.html
-
-    Parameters
-    ----------
-
-    mesh : Optional[Qt3DRender.QMesh]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    sourceData : Optional[QByteArray]
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+    Qt's 'Qt3DRender::MeshLoaderFunctor::MeshLoaderFunctor(QMesh *mesh, const
+    QByteArray &sourceData)': leans on 'vtable for
+    Qt3DRender::MeshLoaderFunctor', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
-    #  Qt3DRender::MeshLoaderFunctor::MeshLoaderFunctor(QMesh *mesh, const
-    #      QByteArray &sourceData)
-    if sourceData is None:
-      from ..QtCore import QByteArray
-      sourceData = QByteArray()
-    self._noteCreation(MeshLoaderFunctor, lambda: Rituals.call(
-        'ritual_ZN10Qt3DRender17MeshLoaderFunctorC1EPNS_5QMeshERK10QByteArr'
-        'ay',
-        self._addressOf(mesh), self._valueOf(sourceData),
-    ))
+    raise NotImplementedError(
+        "'Qt3DRender.MeshLoaderFunctor.__init__' has no cute function yet. "
+        "Qt's 'Qt3DRender::MeshLoaderFunctor::MeshLoaderFunctor(QMesh "
+        "*mesh, const QByteArray &sourceData)': leans on 'vtable for "
+        "Qt3DRender::MeshLoaderFunctor', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

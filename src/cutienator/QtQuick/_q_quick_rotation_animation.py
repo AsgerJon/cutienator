@@ -154,6 +154,9 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRotationAnimation'
+  #  The signals Qt declares in QQuickRotationAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('directionChanged',)
 
   #  What C++ makes a QQuickRotationAnimation of, unasked, where a
   #  QQuickRotationAnimation is taken: the one argument of each constructor

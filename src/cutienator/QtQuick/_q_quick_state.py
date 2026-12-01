@@ -158,6 +158,9 @@ class QQuickState(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickState'
+  #  The signals Qt declares in QQuickState, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('completed',)
 
   #  What C++ makes a QQuickState of, unasked, where a QQuickState is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

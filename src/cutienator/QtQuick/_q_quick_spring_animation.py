@@ -44,11 +44,11 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
   -----------
 
   Every function of Qt's QQuickSpringAnimation that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'velocity',
-  'setVelocity', 'spring', 'setSpring', 'damping', 'setDamping', 'epsilon',
-  'setEpsilon', 'mass', 'setMass', 'modulus', 'setModulus', 'modulusChanged',
-  'massChanged', 'syncChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  'velocity', 'setVelocity', 'spring', 'setSpring', 'damping', 'setDamping',
+  'epsilon', 'setEpsilon', 'mass', 'setMass', 'modulus', 'setModulus',
+  'modulusChanged', 'massChanged', 'syncChanged'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +57,9 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
     Qt's own inner workings.
   - Qt's 'int QQuickSpringAnimation::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickSpringAnimationPrivate *QQuickSpringAnimation::d_func()':
-    gives 'QQuickSpringAnimationPrivate', which has no cute class yet.
   - Qt's 'const QQuickSpringAnimationPrivate *QQuickSpringAnimation::d_func()
-    const': gives 'QQuickSpringAnimationPrivate', which has no cute class
-    yet.
+    const': takes in Python what 'QQuickSpringAnimationPrivate
+    *QQuickSpringAnimation::d_func()' takes.
   - Qt's 'QQuickSpringAnimation::~QQuickSpringAnimation()': the destructor:
     Python never removes a C++ QQuickSpringAnimation.
   - Qt's 'QAbstractAnimationJob
@@ -145,6 +143,9 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSpringAnimation'
+  #  The signals Qt declares in QQuickSpringAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('modulusChanged', 'massChanged', 'syncChanged')
 
   #  What C++ makes a QQuickSpringAnimation of, unasked, where a
   #  QQuickSpringAnimation is taken: the one argument of each constructor Qt
@@ -417,6 +418,23 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSpringAnimationPrivate
+    *QQuickSpringAnimation::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickspringanimation.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSpringAnimationPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickSpringAnimationPrivate *QQuickSpringAnimation::d_func()
+    return self.uglySide.call('ritual_ZN21QQuickSpringAnimation6d_funcEv')
 
   def modulusChanged(self) -> None:
     """

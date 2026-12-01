@@ -12,6 +12,7 @@ QQmlPropertyData binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -60,7 +61,7 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyData that has a ritual and that Python
-  can call so far, 72 names in all: '__eq__', 'flags', 'setFlags', 'isValid',
+  can call so far, 77 names in all: '__eq__', 'flags', 'setFlags', 'isValid',
   'isConstant', 'isWritable', 'setWritable', 'isResettable', 'isAlias',
   'isFinal', 'isVirtual', 'doesOverride', 'isOverridden', 'isRequired',
   'isFunction', 'isQObject', 'isEnum', 'isQList', 'isVarProperty',
@@ -75,8 +76,10 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   'setAliasTargetObjectId', 'wrappedObjectIndex', 'setWrappedObjectIndex',
   'revision', 'setRevision', 'typeVersion', 'setTypeVersion', 'arguments',
   'setArguments', 'metaObject', 'setMetaObject', 'metaMethod',
-  'metaObjectOffset', 'setMetaObjectOffset', 'relativePropertyIndex',
-  'flagsForProperty', 'load', 'name', 'markAsOverrideOf', 'resetProperty',
+  'metaObjectOffset', 'setMetaObjectOffset', 'staticMetaCallFunction',
+  'trySetStaticMetaCallFunction', 'relativePropertyIndex',
+  'flagsForProperty', 'load', 'name', 'markAsOverrideOf', 'readProperty',
+  'readPropertyWithArgs', 'writeProperty', 'resetProperty',
   'propertyBindable', 'defaultSignalFlags', 'defaultSlotFlags'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QQmlPropertyData that Python can read are attributes, 8 in all: 'm_flags',
@@ -87,18 +90,6 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'StaticMetaCallFunction QQmlPropertyData::staticMetaCallFunction()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    QQmlPropertyData::trySetStaticMetaCallFunction(StaticMetaCallFunction f,
-    unsigned int relativePropertyIndex)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QQmlPropertyData::readProperty(QObject *target, void
-    *property) const': names 'void', which has no cute class yet.
-  - Qt's 'void QQmlPropertyData::readPropertyWithArgs(QObject *target, void
-    **args) const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QQmlPropertyData::writeProperty(QObject *target, void *value,
-    WriteFlags flags) const': names 'void', which has no cute class yet.
   - Qt's 'QQmlPropertyData::~QQmlPropertyData()': the destructor: Python
     removes its C++ QQmlPropertyData by it, and has no other use for it.
 
@@ -120,10 +111,8 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlPropertyData back gives a copy the ritual made
     for Python, in a new cute QQmlPropertyData.
   - Each name of Qt's QQmlPropertyData that has no cute function yet,
-    'doMetacall', 'readProperty', 'readPropertyWithArgs',
-    'staticMetaCallFunction', 'trySetStaticMetaCallFunction',
-    'writeProperty', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'doMetacall', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlPropertyData, each a class in here as in
@@ -2015,6 +2004,27 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QQmlPropertyData16metaObjectOffsetEv',
     )
 
+  def staticMetaCallFunction(self) -> Optional[int]:
+    """
+    Calls Qt's 'StaticMetaCallFunction
+    QQmlPropertyData::staticMetaCallFunction() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertydata.html#staticMetaCallFunction
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(QObject *, QMetaObject::Call,
+      int, void **)', as a number; None when Qt gave back no address.
+    """
+    #  StaticMetaCallFunction QQmlPropertyData::staticMetaCallFunction()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK16QQmlPropertyData22staticMetaCallFunctionEv',
+    )
+
   def relativePropertyIndex(self) -> int:
     """
     Calls Qt's 'quint16 QQmlPropertyData::relativePropertyIndex() const'.
@@ -2079,6 +2089,47 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK16QQmlPropertyData4nameEPK11QMetaObject',
         self._addressOf(metaObject, 'QMetaObject'),
+    )
+
+  @overload(QObject, object, WriteFlags)
+  @overload(NoneType, object, WriteFlags)
+  def writeProperty(
+      self,
+      target: Optional[QObject],
+      value: object,
+      flags: WriteFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPropertyData::writeProperty(QObject *target, void
+    *value, WriteFlags flags) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertydata.html#writeProperty
+
+    Parameters
+    ----------
+
+    target : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    flags : WriteFlags
+      Passed on as its number.
+    """
+    #  bool QQmlPropertyData::writeProperty(QObject *target, void *value,
+    #      WriteFlags flags) const
+    value = self._memoryOf(value, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK16QQmlPropertyData13writePropertyEP7QObjectPv6QFlagsINS_'
+        '9WriteFlagEE',
+        self._addressOf(target, 'QObject'), value[0], flags.value,
     )
 
   @overload(QObject, WriteFlags)
@@ -2664,6 +2715,40 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, int)
+  @overload(NoneType, int)
+  def trySetStaticMetaCallFunction(
+      self,
+      f: Optional[int],
+      relativePropertyIndex: int,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlPropertyData::trySetStaticMetaCallFunction(StaticMetaCallFunction f,
+    unsigned int relativePropertyIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertydata.html#trySetStaticMetaCallFunction
+
+    Parameters
+    ----------
+
+    f : Optional[int]
+      The address of a 'void (*)(QObject *, QMetaObject::Call, int, void
+      **)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+
+    relativePropertyIndex : int
+      Passed on as it is.
+    """
+    #  void QQmlPropertyData::trySetStaticMetaCallFunction(
+    #      StaticMetaCallFunction f, unsigned int relativePropertyIndex)
+    self.uglySide.call(
+        'ritual_ZN16QQmlPropertyData28trySetStaticMetaCallFunctionEPFvP7QOb'
+        'jectN11QMetaObject4CallEiPPvEj',
+        f, relativePropertyIndex,
+    )
+
   @overload(QMetaProperty)
   def load(self, a0: QMetaProperty) -> None:
     """
@@ -2730,6 +2815,77 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
         self._addressOf(predecessor),
     )
 
+  @overload(QObject, object)
+  @overload(NoneType, object)
+  def readProperty(
+      self,
+      target: Optional[QObject],
+      property: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlPropertyData::readProperty(QObject *target, void
+    *property) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertydata.html#readProperty
+
+    Parameters
+    ----------
+
+    target : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlPropertyData::readProperty(QObject *target, void *property)
+    #      const
+    property = self._memoryOf(property, None, True)
+    self.uglySide.call(
+        'ritual_ZNK16QQmlPropertyData12readPropertyEP7QObjectPv',
+        self._addressOf(target, 'QObject'), property[0],
+    )
+
+  @overload(QObject, object)
+  @overload(NoneType, object)
+  def readPropertyWithArgs(
+      self,
+      target: Optional[QObject],
+      args: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlPropertyData::readPropertyWithArgs(QObject *target,
+    void **args) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertydata.html#readPropertyWithArgs
+
+    Parameters
+    ----------
+
+    target : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlPropertyData::readPropertyWithArgs(QObject *target, void
+    #      **args) const
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZNK16QQmlPropertyData20readPropertyWithArgsEP7QObjectPPv',
+        self._addressOf(target, 'QObject'), args[0],
+    )
+
   @staticmethod
   def doMetacall(*__, **_) -> Never:
     """
@@ -2740,68 +2896,6 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
         "'QQmlPropertyData.doMetacall' has no cute function yet. Qt's "
         "'QQmlPropertyData::doMetacall': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def readProperty(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlPropertyData::readProperty(QObject *target, void
-    *property) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyData.readProperty' has no cute function yet. Qt's "
-        "'void QQmlPropertyData::readProperty(QObject *target, void "
-        "*property) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def readPropertyWithArgs(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlPropertyData::readPropertyWithArgs(QObject *target, void
-    **args) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyData.readPropertyWithArgs' has no cute function yet. "
-        "Qt's 'void QQmlPropertyData::readPropertyWithArgs(QObject *target, "
-        "void **args) const': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def staticMetaCallFunction(*__, **_) -> Never:
-    """
-    Qt's 'StaticMetaCallFunction QQmlPropertyData::staticMetaCallFunction()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyData.staticMetaCallFunction' has no cute function "
-        "yet. Qt's 'StaticMetaCallFunction "
-        "QQmlPropertyData::staticMetaCallFunction() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def trySetStaticMetaCallFunction(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlPropertyData::trySetStaticMetaCallFunction(StaticMetaCallFunction f,
-    unsigned int relativePropertyIndex)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyData.trySetStaticMetaCallFunction' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlPropertyData::trySetStaticMetaCallFunction(StaticMetaCallFuncti"
-        "on f, unsigned int relativePropertyIndex)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def writeProperty(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPropertyData::writeProperty(QObject *target, void *value,
-    WriteFlags flags) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyData.writeProperty' has no cute function yet. Qt's "
-        "'bool QQmlPropertyData::writeProperty(QObject *target, void "
-        "*value, WriteFlags flags) const': names 'void', which has no cute "
-        "class yet.")
 
 
 #  Qt's 'QList<QQmlPropertyData>': the list of QQmlPropertyData, which

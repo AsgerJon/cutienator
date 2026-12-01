@@ -46,22 +46,17 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaEnum that has a ritual and that Python can call
-  so far, 16 names in all: 'name', 'enumName', 'metaType', 'isFlag',
-  'isScoped', 'is64Bit', 'keyCount', 'key', 'value', 'scope', 'keyToValue',
-  'keysToValue', 'valueToKey', 'valueToKeys', 'enclosingMetaObject',
-  'isValid'. It can be made from Python, in 3 ways; see '__init__'. The data
-  members of Qt's QMetaEnum that Python can read are attributes, 1 in all:
-  'mobj'; see the section 'NAMESPACE'.
+  so far, 19 names in all: 'name', 'enumName', 'metaType', 'isFlag',
+  'isScoped', 'is64Bit', 'keyCount', 'key', 'value', 'value64', 'scope',
+  'keyToValue', 'keysToValue', 'keyToValue64', 'keysToValue64', 'valueToKey',
+  'valueToKeys', 'enclosingMetaObject', 'isValid'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's QMetaEnum that
+  Python can read are attributes, 2 in all: 'mobj', 'data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::optional<quint64> QMetaEnum::value64(int index) const': gives
-    a type Python has no way to take yet.
-  - Qt's 'std::optional<quint64> QMetaEnum::keyToValue64(const char *key)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<quint64> QMetaEnum::keysToValue64(const char *keys)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QMetaEnum::~QMetaEnum()': the destructor: Python removes its C++
     QMetaEnum by it, and has no other use for it.
 
@@ -82,9 +77,247 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaEnum back gives a copy the ritual made for
     Python, in a new cute QMetaEnum.
   - Each name of Qt's QMetaEnum that has no cute function yet, 'fromType',
-    'keyToValue64', 'keysToValue64', 'value64', 'value_helper', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'value_helper', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
+
+  #  The classes Qt writes inside QMetaEnum, each a class in here as in C++.
+
+  class Data(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMetaEnum::Data: a plain Python object standing in
+    front of one C++ QMetaEnum::Data.
+
+    C++ hands a QMetaEnum::Data around as a copy, so every C++
+    QMetaEnum::Data behind a cute one is Python's own: it is removed, by the
+    ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QMetaEnum::Data that has a ritual and that Python
+    can call so far, 6 names in all: 'name', 'alias', 'flags', 'keyCount',
+    'data', 'index'. It can be made from Python, in 2 ways; see '__init__'.
+    The data members of Qt's QMetaEnum::Data that Python can read are
+    attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QMetaEnum::Data::~Data()': the destructor: Python removes its C++
+      QMetaEnum::Data by it, and has no other use for it.
+    - Qt's 'writes the data member const uint * QMetaEnum::Data::d': a data
+      member of a type Python has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QMetaEnum::Data is created at the first use, not by
+      'QMetaEnum::Data(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMetaEnum::Data back gives a copy the ritual made
+      for Python, in a new cute QMetaEnum::Data.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QMetaObject = WAIT['QMetaObject']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMetaEnum::Data'
+
+    #  Qt's '~QMetaEnum::Data()'. Naming it makes this a value class: Python
+    #  owns every C++ QMetaEnum::Data behind a cute one, and removes it by
+    #  this ritual.
+    __delete_ritual__ = 'ritual_ZN9QMetaEnum4DataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QMetaEnum::Data, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    d = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @d.GET
+    def _getD(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const uint * QMetaEnum::Data::d'.
+      """
+      #  reads the data member const uint * QMetaEnum::Data::d
+      return self.uglySide.call('ritual_get_9QMetaEnum4Data1d')
+
+    def name(self) -> int:
+      """
+      Calls Qt's 'quint32 QMetaEnum::Data::name() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#name
+      """
+      #  quint32 QMetaEnum::Data::name() const
+      return self.uglySide.call('ritual_ZNK9QMetaEnum4Data4nameEv')
+
+    def alias(self) -> int:
+      """
+      Calls Qt's 'quint32 QMetaEnum::Data::alias() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#alias
+      """
+      #  quint32 QMetaEnum::Data::alias() const
+      return self.uglySide.call('ritual_ZNK9QMetaEnum4Data5aliasEv')
+
+    def flags(self) -> int:
+      """
+      Calls Qt's 'quint32 QMetaEnum::Data::flags() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#flags
+      """
+      #  quint32 QMetaEnum::Data::flags() const
+      return self.uglySide.call('ritual_ZNK9QMetaEnum4Data5flagsEv')
+
+    def keyCount(self) -> int:
+      """
+      Calls Qt's 'qint32 QMetaEnum::Data::keyCount() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#keyCount
+      """
+      #  qint32 QMetaEnum::Data::keyCount() const
+      return self.uglySide.call('ritual_ZNK9QMetaEnum4Data8keyCountEv')
+
+    def data(self) -> int:
+      """
+      Calls Qt's 'quint32 QMetaEnum::Data::data() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#data
+      """
+      #  quint32 QMetaEnum::Data::data() const
+      return self.uglySide.call('ritual_ZNK9QMetaEnum4Data4dataEv')
+
+    @overload(QMetaObject)
+    @overload(NoneType)
+    def index(self, mobj: Optional[QMetaObject]) -> int:
+      """
+      Calls Qt's 'int QMetaEnum::Data::index(const QMetaObject *mobj) const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#index
+
+      Parameters
+      ----------
+
+      mobj : Optional[QMetaObject]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  int QMetaEnum::Data::index(const QMetaObject *mobj) const
+      return self.uglySide.call(
+          'ritual_ZNK9QMetaEnum4Data5indexEPK11QMetaObject',
+          self._addressOf(mobj, 'QMetaObject'),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Data:
+      """
+      Gives a new QMetaEnum::Data made by Qt's copy constructor: a C++
+      QMetaEnum::Data of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QMetaEnum.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QMetaEnum::Data whole."""
+      return QMetaEnum.Data(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaEnum::Data::Data()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#Data
+      """
+      #  QMetaEnum::Data::Data()
+      self._noteCreation(QMetaEnum.Data, lambda: Rituals.call(
+          'ritual_ZN9QMetaEnum4DataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaEnum.Data) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaEnum::Data::Data(const
+      QMetaEnum::Data &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaenum-data.html#Data
+
+      Parameters
+      ----------
+
+      other : QMetaEnum.Data
+        Passed on as a value: Qt reads the C++ QMetaEnum::Data, which stays
+        Python's own.
+      """
+      #  QMetaEnum::Data::Data(const QMetaEnum::Data &other)
+      self._noteCreation(QMetaEnum.Data, lambda: Rituals.call(
+          'ritual_ZN9QMetaEnum4DataC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +346,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   mobj = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -129,6 +363,17 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_9QMetaEnum4mobj')
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @data.GET
+  def _getData(self) -> Data:
+    """
+    Reads Qt's data member 'QMetaEnum::Data QMetaEnum::data' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMetaEnum. It keeps this object alive while it is held.
+    """
+    #  reads the data member Data QMetaEnum::data
+    address = self.uglySide.call('ritual_get_9QMetaEnum4data')
+    return QMetaEnum.Data._cuteInside(address, self)
 
   def name(self) -> Optional[str]:
     """
@@ -254,6 +499,32 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     #  int QMetaEnum::value(int index) const
     return self.uglySide.call('ritual_ZNK9QMetaEnum5valueEi', index)
 
+  @overload(int)
+  def value64(self, index: int) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<quint64> QMetaEnum::value64(int index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#value64
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<quint64> QMetaEnum::value64(int index) const
+    address = self.uglySide.call('ritual_ZNK9QMetaEnum7value64Ei', index)
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
   def scope(self) -> Optional[str]:
     """
     Calls Qt's 'const char *QMetaEnum::scope() const'.
@@ -326,6 +597,67 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
         self._bytesOf(keys), ctypes.addressof(ok),
     )
     return given, ok.value
+
+  @overload(str)
+  @overload(NoneType)
+  def keyToValue64(self, key: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<quint64> QMetaEnum::keyToValue64(const char
+    *key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#keyToValue64
+
+    Parameters
+    ----------
+
+    key : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<quint64> QMetaEnum::keyToValue64(const char *key) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QMetaEnum12keyToValue64EPKc', self._bytesOf(key),
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
+  @overload(str)
+  @overload(NoneType)
+  def keysToValue64(self, keys: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<quint64> QMetaEnum::keysToValue64(const char
+    *keys) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#keysToValue64
+
+    Parameters
+    ----------
+
+    keys : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<quint64> QMetaEnum::keysToValue64(const char *keys)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK9QMetaEnum13keysToValue64EPKc', self._bytesOf(keys),
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
 
   @overload(int)
   def valueToKey(self, value: int) -> Optional[str]:
@@ -422,6 +754,17 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_9QMetaEnum4mobj', self._addressOf(value, 'QMetaObject'),
     )
+
+  @data.SET
+  def _setData(self, value: Data) -> None:
+    """
+    Writes Qt's data member 'QMetaEnum::Data QMetaEnum::data'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaEnum.Data):
+      raise TypeException('data', value, QMetaEnum.Data)
+    #  writes the data member Data QMetaEnum::data
+    self.uglySide.call('ritual_set_9QMetaEnum4data', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,39 +876,6 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
         "'QMetaEnum.fromType' has no cute function yet. Qt's "
         "'QMetaEnum::fromType': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def keyToValue64(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<quint64> QMetaEnum::keyToValue64(const char *key)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.keyToValue64' has no cute function yet. Qt's "
-        "'std::optional<quint64> QMetaEnum::keyToValue64(const char *key) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def keysToValue64(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<quint64> QMetaEnum::keysToValue64(const char *keys)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.keysToValue64' has no cute function yet. Qt's "
-        "'std::optional<quint64> QMetaEnum::keysToValue64(const char *keys) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def value64(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<quint64> QMetaEnum::value64(int index) const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.value64' has no cute function yet. Qt's "
-        "'std::optional<quint64> QMetaEnum::value64(int index) const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def value_helper(*__, **_) -> Never:

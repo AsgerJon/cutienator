@@ -160,6 +160,9 @@ class QLabel(QFrame):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLabel'
+  #  The signals Qt declares in QLabel, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('linkActivated', 'linkHovered')
 
   #  A C++ QLabel Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see

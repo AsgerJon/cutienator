@@ -53,7 +53,7 @@ class QPixmapDropShadowFilter(QPixmapFilter):
   -----------
 
   Every function of Qt's QPixmapDropShadowFilter that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
   'boundingRectFor', 'draw', 'blurRadius', 'setBlurRadius', 'color',
   'setColor', 'offset', 'setOffset'. It can be made from Python, in 1 way;
   see '__init__'.
@@ -65,11 +65,10 @@ class QPixmapDropShadowFilter(QPixmapFilter):
     Qt's own inner workings.
   - Qt's 'int QPixmapDropShadowFilter::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPixmapDropShadowFilterPrivate *QPixmapDropShadowFilter::d_func()':
-    gives 'QPixmapDropShadowFilterPrivate', which has no cute class yet.
   - Qt's 'const QPixmapDropShadowFilterPrivate
-    *QPixmapDropShadowFilter::d_func() const': gives
-    'QPixmapDropShadowFilterPrivate', which has no cute class yet.
+    *QPixmapDropShadowFilter::d_func() const': takes in Python what
+    'QPixmapDropShadowFilterPrivate *QPixmapDropShadowFilter::d_func()'
+    takes.
   - Qt's 'QPixmapDropShadowFilter::~QPixmapDropShadowFilter()': the
     destructor: Python never removes a C++ QPixmapDropShadowFilter.
 
@@ -423,6 +422,24 @@ class QPixmapDropShadowFilter(QPixmapFilter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPixmapDropShadowFilterPrivate
+    *QPixmapDropShadowFilter::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapdropshadowfilter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPixmapDropShadowFilterPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPixmapDropShadowFilterPrivate *QPixmapDropShadowFilter::d_func()
+    return self.uglySide.call('ritual_ZN23QPixmapDropShadowFilter6d_funcEv')
 
   @overload(QPainter, QPointF, QPixmap)
   @overload(NoneType, QPointF, QPixmap)

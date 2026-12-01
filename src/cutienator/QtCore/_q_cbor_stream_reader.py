@@ -685,33 +685,6 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QCborStreamReaderC1EPKcx', data, len(data),
     ))
 
-  @overload(list, int)
-  def __init__(self, data: list, len: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
-    len)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
-
-    Parameters
-    ----------
-
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    len : int
-      Passed on as it is.
-    """
-    #  QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
-    #      len)
-    data = (ctypes.c_ubyte * len(data))(*data)
-    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1EPKhx', ctypes.addressof(data), len,
-    ))
-
   @overload(QByteArray)
   def __init__(self, data: QByteArray) -> None:
     """
@@ -756,6 +729,36 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborStreamReader, lambda: Rituals.call(
         'ritual_ZN17QCborStreamReaderC1EP9QIODevice',
         self._addressOf(device),
+    ))
+
+  @overload(object, int)
+  def __init__(self, data: object, len: int) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
+    len)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    len : int
+      Passed on as it is.
+    """
+    #  QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
+    #      len)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
+        'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,8 +821,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QCborStreamReader7addDataEPKcx', data, len(data),
     )
 
-  @overload(list, int)
-  def addData(self, data: list, len: int) -> None:
+  @overload(object, int)
+  def addData(self, data: object, len: int) -> None:
     """
     Calls Qt's 'void QCborStreamReader::addData(const quint8 *data, qsizetype
     len)'.
@@ -829,18 +832,20 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     len : int
       Passed on as it is.
     """
     #  void QCborStreamReader::addData(const quint8 *data, qsizetype len)
-    data = (ctypes.c_ubyte * len(data))(*data)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN17QCborStreamReader7addDataEPKhx',
-        ctypes.addressof(data), len,
+        'ritual_ZN17QCborStreamReader7addDataEPKhx', data[0], len,
     )
 
   def reparse(self) -> None:
@@ -1194,15 +1199,13 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QCborStreamReader::preparse()': Qt's library has no name for
     it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'CborInvalidType'; did you mean
-    'QOpenGLDebugMessage::InvalidType'?.
+    of undeclared identifier 'cbor_value_get_type'.
     """
     raise NotImplementedError(
         "'QCborStreamReader.preparse' has no cute function yet. Qt's 'void "
         "QCborStreamReader::preparse()': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'CborInvalidType'; did you mean "
-        "'QOpenGLDebugMessage::InvalidType'?.")
+        "use of undeclared identifier 'cbor_value_get_type'.")
 
   @staticmethod
   def readByteArray(*__, **_) -> Never:

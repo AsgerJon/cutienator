@@ -31,7 +31,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QUrl, QVariant
   from ..QtQml import QQmlPropertyMap
   from ..QtPositioningQuick import QDeclarativeGeoLocation
-  from . import QDeclarativeContactDetails, QDeclarativeGeoServiceProvider
+  from . import QDeclarativeCategory, QDeclarativeContactDetails
+  from . import QDeclarativeGeoServiceProvider
   from . import QDeclarativePlaceEditorialModel, QDeclarativePlaceImageModel
   from . import QDeclarativePlaceReviewModel, QPlace, QPlaceIcon
   from . import QPlaceManager, QPlaceRatings, QPlaceSupplier
@@ -39,6 +40,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeclarativeCategory = WAIT['QDeclarativeCategory']
   QDeclarativeGeoLocation = WAIT['QDeclarativeGeoLocation']
   QDeclarativeGeoServiceProvider = WAIT['QDeclarativeGeoServiceProvider']
   QPlace = WAIT['QPlace']
@@ -66,15 +68,16 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QDeclarativePlace that has a ritual and that Python
-  can call so far, 76 names in all: 'metaObject', 'tr', 'classBegin',
+  can call so far, 80 names in all: 'metaObject', 'tr', 'classBegin',
   'componentComplete', 'setPlugin', 'plugin', 'reviewModel', 'imageModel',
-  'editorialModel', 'place', 'setPlace', 'location', 'setLocation',
-  'ratings', 'setRatings', 'supplier', 'setSupplier', 'icon', 'setIcon',
-  'name', 'setName', 'placeId', 'setPlaceId', 'attribution',
-  'setAttribution', 'detailsFetched', 'status', 'setStatus', 'getDetails',
-  'save', 'remove', 'errorString', 'primaryPhone', 'primaryFax',
-  'primaryEmail', 'primaryWebsite', 'extendedAttributes', 'contactDetails',
-  'visibility', 'setVisibility', 'favorite', 'setFavorite', 'copyFrom',
+  'editorialModel', 'place', 'setPlace', 'category_append', 'category_count',
+  'category_at', 'category_clear', 'location', 'setLocation', 'ratings',
+  'setRatings', 'supplier', 'setSupplier', 'icon', 'setIcon', 'name',
+  'setName', 'placeId', 'setPlaceId', 'attribution', 'setAttribution',
+  'detailsFetched', 'status', 'setStatus', 'getDetails', 'save', 'remove',
+  'errorString', 'primaryPhone', 'primaryFax', 'primaryEmail',
+  'primaryWebsite', 'extendedAttributes', 'contactDetails', 'visibility',
+  'setVisibility', 'favorite', 'setFavorite', 'copyFrom',
   'initializeFavorite', 'pluginChanged', 'categoriesChanged',
   'locationChanged', 'ratingsChanged', 'supplierChanged', 'iconChanged',
   'nameChanged', 'placeIdChanged', 'attributionChanged',
@@ -106,22 +109,6 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QDeclarativeCategory>
     QDeclarativePlace::categories()': gives a type Python has no way to take
     yet.
-  - Qt's 'void
-    QDeclarativePlace::category_append(QQmlListProperty<QDeclarativeCategory>
-    *prop, QDeclarativeCategory *value)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QDeclarativePlace::category_count(QQmlListProperty<QDeclarativeCategory>
-    *prop)': names 'QQmlListProperty<QDeclarativeCategory>', which has no
-    cute class yet.
-  - Qt's 'QDeclarativeCategory
-    *QDeclarativePlace::category_at(QQmlListProperty<QDeclarativeCategory>
-    *prop, qsizetype index)': names 'QQmlListProperty<QDeclarativeCategory>',
-    which has no cute class yet.
-  - Qt's 'void
-    QDeclarativePlace::category_clear(QQmlListProperty<QDeclarativeCategory>
-    *prop)': names 'QQmlListProperty<QDeclarativeCategory>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -143,9 +130,8 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDeclarativePlace that has no cute function yet,
-    'categories', 'category_append', 'category_at', 'category_clear',
-    'category_count', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'categories', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QDeclarativePlace, each a class in here as in
@@ -221,6 +207,142 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QDeclarativeCategory)
+  @overload(int, NoneType)
+  @overload(NoneType, QDeclarativeCategory)
+  @overload(NoneType, NoneType)
+  def category_append(
+      prop: Optional[int],
+      value: Optional[QDeclarativeCategory],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativePlace::category_append(QQmlListProperty<QDeclarativeCategory>
+    *prop, QDeclarativeCategory *value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativeplace.html#category_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    value : Optional[QDeclarativeCategory]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDeclarativePlace::category_append(
+    #      QQmlListProperty<QDeclarativeCategory> *prop, QDeclarativeCategory
+    #      *value)
+    Rituals.call(
+        'ritual_ZN17QDeclarativePlace15category_appendEP16QQmlListPropertyI'
+        '20QDeclarativeCategoryEPS1_',
+        prop, CuteMixin._addressOf(value),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def category_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QDeclarativePlace::category_count(QQmlListProperty<QDeclarativeCategory>
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativeplace.html#category_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QDeclarativePlace::category_count(
+    #      QQmlListProperty<QDeclarativeCategory> *prop)
+    return Rituals.call(
+        'ritual_ZN17QDeclarativePlace14category_countEP16QQmlListPropertyI2'
+        '0QDeclarativeCategoryE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def category_at(
+      prop: Optional[int],
+      index: int,
+  ) -> Optional[QDeclarativeCategory]:
+    """
+    Calls Qt's 'QDeclarativeCategory
+    *QDeclarativePlace::category_at(QQmlListProperty<QDeclarativeCategory>
+    *prop, qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdeclarativeplace.html#category_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDeclarativeCategory]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDeclarativeCategory *QDeclarativePlace::category_at(
+    #      QQmlListProperty<QDeclarativeCategory> *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN17QDeclarativePlace11category_atEP16QQmlListPropertyI20QD'
+        'eclarativeCategoryEx',
+        prop, index,
+    )
+    from . import QDeclarativeCategory
+    return QDeclarativeCategory._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def category_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativePlace::category_clear(QQmlListProperty<QDeclarativeCategory>
+    *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativeplace.html#category_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QDeclarativePlace::category_clear(
+    #      QQmlListProperty<QDeclarativeCategory> *prop)
+    Rituals.call(
+        'ritual_ZN17QDeclarativePlace14category_clearEP16QQmlListPropertyI2'
+        '0QDeclarativeCategoryE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +350,18 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePlace'
+  #  The signals Qt declares in QDeclarativePlace, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'pluginChanged', 'categoriesChanged', 'locationChanged',
+      'ratingsChanged', 'supplierChanged', 'iconChanged', 'nameChanged',
+      'placeIdChanged', 'attributionChanged', 'detailsFetchedChanged',
+      'reviewModelChanged', 'imageModelChanged', 'editorialModelChanged',
+      'primaryPhoneChanged', 'primaryFaxChanged', 'primaryEmailChanged',
+      'primaryWebsiteChanged', 'extendedAttributesChanged',
+      'contactDetailsChanged', 'statusChanged', 'visibilityChanged',
+      'favoriteChanged',
+  )
 
   #  Qt's QDeclarativePlace is built on more than one class. The part of a
   #  C++ QDeclarativePlace that belongs to a class after the first begins
@@ -2119,68 +2253,6 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
         "'QQmlListProperty<QDeclarativeCategory> "
         "QDeclarativePlace::categories()': gives a type Python has no way "
         "to take yet.")
-
-  @staticmethod
-  def category_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativePlace::category_append(QQmlListProperty<QDeclarativeCategory>
-    *prop, QDeclarativeCategory *value)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePlace.category_append' has no cute function yet. Qt's "
-        "'void "
-        "QDeclarativePlace::category_append(QQmlListProperty<QDeclarativeCat"
-        "egory> *prop, QDeclarativeCategory *value)': names "
-        "'QQmlListProperty<QDeclarativeCategory>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def category_at(*__, **_) -> Never:
-    """
-    Qt's 'QDeclarativeCategory
-    *QDeclarativePlace::category_at(QQmlListProperty<QDeclarativeCategory>
-    *prop, qsizetype index)': names 'QQmlListProperty<QDeclarativeCategory>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePlace.category_at' has no cute function yet. Qt's "
-        "'QDeclarativeCategory "
-        "*QDeclarativePlace::category_at(QQmlListProperty<QDeclarativeCatego"
-        "ry> *prop, qsizetype index)': names "
-        "'QQmlListProperty<QDeclarativeCategory>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def category_clear(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativePlace::category_clear(QQmlListProperty<QDeclarativeCategory>
-    *prop)': names 'QQmlListProperty<QDeclarativeCategory>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePlace.category_clear' has no cute function yet. Qt's "
-        "'void "
-        "QDeclarativePlace::category_clear(QQmlListProperty<QDeclarativeCate"
-        "gory> *prop)': names 'QQmlListProperty<QDeclarativeCategory>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def category_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QDeclarativePlace::category_count(QQmlListProperty<QDeclarativeCategory>
-    *prop)': names 'QQmlListProperty<QDeclarativeCategory>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativePlace.category_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QDeclarativePlace::category_count(QQmlListProperty<QDeclarativeCate"
-        "gory> *prop)': names 'QQmlListProperty<QDeclarativeCategory>', "
-        "which has no cute class yet.")
 
 
 #  Qt's 'QList<QDeclarativePlace *>': the list of QDeclarativePlace, which

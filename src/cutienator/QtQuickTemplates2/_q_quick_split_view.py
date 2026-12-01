@@ -58,13 +58,13 @@ class QQuickSplitView(QQuickContainer):
   -----------
 
   Every function of Qt's QQuickSplitView that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'orientation',
+  can call so far, 24 names in all: 'metaObject', 'tr', 'orientation',
   'setOrientation', 'isResizing', 'handle', 'setHandle', 'isContent',
   'qmlAttachedProperties', 'saveState', 'restoreState', 'orientationChanged',
   'resizingChanged', 'handleChanged', 'componentComplete', 'hoverMoveEvent',
   'hoverLeaveEvent', 'childMouseEventFilter', 'geometryChange', 'itemAdded',
-  'itemMoved', 'itemRemoved', 'accessibleRole'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'itemMoved', 'itemRemoved', 'accessibleRole', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +80,9 @@ class QQuickSplitView(QQuickContainer):
   - Qt's 'QQuickSplitView::QQuickSplitView(QQuickSplitViewPrivate &dd,
     QQuickItem *parent)': names 'QQuickSplitViewPrivate', which has no cute
     class yet.
-  - Qt's 'QQuickSplitViewPrivate *QQuickSplitView::d_func()': gives
-    'QQuickSplitViewPrivate', which has no cute class yet.
   - Qt's 'const QQuickSplitViewPrivate *QQuickSplitView::d_func() const':
-    gives 'QQuickSplitViewPrivate', which has no cute class yet.
+    takes in Python what 'QQuickSplitViewPrivate *QQuickSplitView::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -207,6 +206,9 @@ class QQuickSplitView(QQuickContainer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSplitView'
+  #  The signals Qt declares in QQuickSplitView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('orientationChanged', 'resizingChanged', 'handleChanged')
 
   #  A C++ QQuickSplitView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -702,3 +704,19 @@ class QQuickSplitView(QQuickContainer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QQuickSplitView11itemRemovedEiP10QQuickItem'
     self.uglySide.call(ritual, index, self._addressOf(item))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSplitViewPrivate *QQuickSplitView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicksplitview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSplitViewPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickSplitViewPrivate *QQuickSplitView::d_func()
+    return self.uglySide.call('ritual_ZN15QQuickSplitView6d_funcEv')

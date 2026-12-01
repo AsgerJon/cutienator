@@ -145,6 +145,9 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickHorizontalHeaderView'
+  #  The signals Qt declares in QQuickHorizontalHeaderView, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('movableColumnsChanged',)
 
   #  What C++ makes a QQuickHorizontalHeaderView of, unasked, where a
   #  QQuickHorizontalHeaderView is taken: the one argument of each

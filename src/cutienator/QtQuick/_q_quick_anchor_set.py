@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -48,12 +49,13 @@ class QQuickAnchorSet(QObject):
   -----------
 
   Every function of Qt's QQuickAnchorSet that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'left', 'setLeft',
+  can call so far, 24 names in all: 'metaObject', 'tr', 'left', 'setLeft',
   'resetLeft', 'right', 'setRight', 'resetRight', 'horizontalCenter',
   'setHorizontalCenter', 'resetHorizontalCenter', 'top', 'setTop',
   'resetTop', 'bottom', 'setBottom', 'resetBottom', 'verticalCenter',
   'setVerticalCenter', 'resetVerticalCenter', 'baseline', 'setBaseline',
-  'resetBaseline'. It can be made from Python, in 1 way; see '__init__'.
+  'resetBaseline', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +68,9 @@ class QQuickAnchorSet(QObject):
     inner workings.
   - Qt's 'QQuickAnchorSet::~QQuickAnchorSet()': the destructor: Python never
     removes a C++ QQuickAnchorSet.
-  - Qt's 'QQuickAnchorSetPrivate *QQuickAnchorSet::d_func()': gives
-    'QQuickAnchorSetPrivate', which has no cute class yet.
   - Qt's 'const QQuickAnchorSetPrivate *QQuickAnchorSet::d_func() const':
-    gives 'QQuickAnchorSetPrivate', which has no cute class yet.
+    takes in Python what 'QQuickAnchorSetPrivate *QQuickAnchorSet::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -95,6 +96,18 @@ class QQuickAnchorSet(QObject):
     'usedAnchors', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickAnchorSet, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAnchorSet::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,6 +610,22 @@ class QQuickAnchorSet(QObject):
     """
     #  void QQuickAnchorSet::resetBaseline()
     self.uglySide.call('ritual_ZN15QQuickAnchorSet13resetBaselineEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickAnchorSetPrivate *QQuickAnchorSet::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanchorset.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickAnchorSetPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickAnchorSetPrivate *QQuickAnchorSet::d_func()
+    return self.uglySide.call('ritual_ZN15QQuickAnchorSet6d_funcEv')
 
   @staticmethod
   def usedAnchors(*__, **_) -> Never:

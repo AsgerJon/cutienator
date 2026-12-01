@@ -15,19 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQuick3D import QQuick3DObject
 from . import QQuick3DParticle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4, QVector3D, QVector4D
@@ -67,7 +68,7 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   -----------
 
   Every function of Qt's QQuick3DParticleModelBlendParticle that has a ritual
-  and that Python can call so far, 38 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 39 names in all: 'metaObject', 'tr',
   'delegate', 'endNode', 'modelBlendMode', 'endTime', 'activationNode',
   'emitMode', 'setDelegate', 'setEndNode', 'setEndTime', 'setModelBlendMode',
   'setActivationNode', 'setEmitMode', 'delegateChanged',
@@ -77,15 +78,15 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   'nextCurrentIndex', 'setParticleData', 'particleCenter',
   'particleEndPosition', 'particleEndRotation', 'randomIndex',
   'commitParticles', 'updateSpatialNode', 'updateParticleBuffer',
-  'regenerate', 'updateParticles', 'handleEndNodeChanged'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DParticleModelBlendParticle that Python can read are attributes, 18
-  in all: 'm_centerData', 'm_randomParticles', 'm_nextEmitterIndex',
-  'm_delegate', 'm_model', 'm_modelGeometry', 'm_endNode',
-  'm_endNodePosition', 'm_endNodeRotation', 'm_endNodeScale',
-  'm_endRotationMatrix', 'm_particleCount', 'm_modelBlendMode', 'm_endTime',
-  'm_dataChanged', 'm_emitMode', 'm_activationNode', 'm_maxTriangleRadius';
-  see the section 'NAMESPACE'.
+  'regenerate', 'updateParticles', 'handleEndNodeChanged', 'perEmitterData'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DParticleModelBlendParticle that Python can read are
+  attributes, 19 in all: 'm_centerData', 'm_randomParticles',
+  'n_noPerEmitterData', 'm_nextEmitterIndex', 'm_delegate', 'm_model',
+  'm_modelGeometry', 'm_endNode', 'm_endNodePosition', 'm_endNodeRotation',
+  'm_endNodeScale', 'm_endRotationMatrix', 'm_particleCount',
+  'm_modelBlendMode', 'm_endTime', 'm_dataChanged', 'm_emitMode',
+  'm_activationNode', 'm_maxTriangleRadius'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,10 +100,11 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     'QQuick3DParticleModelBlendParticle::~QQuick3DParticleModelBlendParticle(
     )': the destructor: Python never removes a C++
     QQuick3DParticleModelBlendParticle.
-  - Qt's 'PerEmitterData
-    &QQuick3DParticleModelBlendParticle::perEmitterData(int emitterIndex)':
-    gives 'QQuick3DParticleModelBlendParticle::PerEmitterData', which has no
-    cute class yet.
+  - Qt's 'reads the data member QVector<TriangleParticleData>
+    QQuick3DParticleModelBlendParticle::m_triangleParticleData': a list of
+    'QQuick3DParticleModelBlendParticle::TriangleParticleData', whose class
+    has no rituals of that list, so its cute class makes no kind of list of
+    it.
 
   What has no ritual
   ------------------
@@ -123,9 +125,6 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   - Qt tells when it has removed the C++ QQuick3DParticleModelBlendParticle.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DParticleModelBlendParticle that has no cute
-    function yet, 'perEmitterData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DParticleModelBlendParticle, each a
@@ -151,6 +150,726 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     Explode = Kee[int](0)
     Construct = Kee[int](1)
     Transfer = Kee[int](2)
+
+  #  The classes Qt writes inside QQuick3DParticleModelBlendParticle, each a
+  #  class in here as in C++.
+
+  class PerEmitterData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DParticleModelBlendParticle::PerEmitterData:
+    a plain Python object standing in front of one C++
+    QQuick3DParticleModelBlendParticle::PerEmitterData.
+
+    C++ hands a QQuick3DParticleModelBlendParticle::PerEmitterData around as
+    a copy, so every C++ QQuick3DParticleModelBlendParticle::PerEmitterData
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DParticleModelBlendParticle::PerEmitterData
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQuick3DParticleModelBlendParticle::PerEmitterData that
+    Python can read are attributes, 3 in all: 'particleCount',
+    'emitterIndex', 'emitter'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQuick3DParticleModelBlendParticle::PerEmitterData::~PerEmitterData(
+      )': the destructor: Python removes its C++
+      QQuick3DParticleModelBlendParticle::PerEmitterData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleModelBlendParticle::PerEmitterData is created
+      at the first use, not by
+      'QQuick3DParticleModelBlendParticle::PerEmitterData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DParticleModelBlendParticle::PerEmitterData
+      back gives a copy the ritual made for Python, in a new cute
+      QQuick3DParticleModelBlendParticle::PerEmitterData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleModelBlendParticle::PerEmitterData'
+
+    #  Qt's '~QQuick3DParticleModelBlendParticle::PerEmitterData()'. Naming
+    #  it makes this a value class: Python owns every C++
+    #  QQuick3DParticleModelBlendParticle::PerEmitterData behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQuick3DParticleModelBlendParticle::PerEmitterData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    particleCount = Field()
+    emitterIndex = Field()
+    emitter = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @particleCount.GET
+    def _getParticleCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleModelBlendParticle::PerEmitterData::particleCount'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData::
+      #      particleCount
+      return self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle14PerEmitterData1'
+          '3particleCount',
+      )
+
+    @emitterIndex.GET
+    def _getEmitterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleModelBlendParticle::PerEmitterData::emitterIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData::emitterIndex
+      return self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle14PerEmitterData1'
+          '2emitterIndex',
+      )
+
+    @emitter.GET
+    def _getEmitter(self) -> Optional[QQuick3DParticleEmitter]:
+      """
+      Reads Qt's data member 'const QQuick3DParticleEmitter *
+      QQuick3DParticleModelBlendParticle::PerEmitterData::emitter'.
+      """
+      #  reads the data member const QQuick3DParticleEmitter *
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData::emitter
+      address = self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle14PerEmitterData7'
+          'emitter',
+      )
+      from . import QQuick3DParticleEmitter
+      return QQuick3DParticleEmitter._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @particleCount.SET
+    def _setParticleCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleModelBlendParticle::PerEmitterData::particleCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('particleCount', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData::
+      #      particleCount
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle14PerEmitterData1'
+          '3particleCount',
+          value,
+      )
+
+    @emitterIndex.SET
+    def _setEmitterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleModelBlendParticle::PerEmitterData::emitterIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitterIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData::emitterIndex
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle14PerEmitterData1'
+          '2emitterIndex',
+          value,
+      )
+
+    @emitter.SET
+    def _setEmitter(self, value: QQuick3DParticleEmitter) -> None:
+      """
+      Writes Qt's data member 'const QQuick3DParticleEmitter *
+      QQuick3DParticleModelBlendParticle::PerEmitterData::emitter'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DParticleEmitter
+      if not isinstance(value, (QQuick3DParticleEmitter, NoneType)):
+        raise TypeException(
+            'emitter', value, QQuick3DParticleEmitter, NoneType)
+      #  writes the data member const QQuick3DParticleEmitter *
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData::emitter
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle14PerEmitterData7'
+          'emitter',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PerEmitterData:
+      """
+      Gives a new QQuick3DParticleModelBlendParticle::PerEmitterData made by
+      Qt's copy constructor: a C++
+      QQuick3DParticleModelBlendParticle::PerEmitterData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleModelBlendParticle.PerEmitterData(self)
+
+    def __deepcopy__(self, memo: dict) -> PerEmitterData:
+      """As '__copy__': C++ copies a QQuick3DParticleModelBlendParticle::PerEmitterData whole."""
+      return QQuick3DParticleModelBlendParticle.PerEmitterData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleModelBlendParticle::PerEmitterData::PerEmitterData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlemodelblendparticle-peremitterdata.html
+      """
+      #  QQuick3DParticleModelBlendParticle::PerEmitterData::PerEmitterData()
+      self._noteCreation(
+          QQuick3DParticleModelBlendParticle.PerEmitterData, lambda: Rituals.call(
+              'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDat'
+              'aC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DParticleModelBlendParticle.PerEmitterData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleModelBlendParticle::PerEmitterData::PerEmitterData(
+      const QQuick3DParticleModelBlendParticle::PerEmitterData &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlemodelblendparticle-peremitterdata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleModelBlendParticle.PerEmitterData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleModelBlendParticle::PerEmitterData, which stays
+        Python's own.
+      """
+      #  QQuick3DParticleModelBlendParticle::PerEmitterData::
+      #      PerEmitterData(const
+      #      QQuick3DParticleModelBlendParticle::PerEmitterData &other)
+      self._noteCreation(
+          QQuick3DParticleModelBlendParticle.PerEmitterData, lambda: Rituals.call(
+              'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDat'
+              'aC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class TriangleParticleData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QQuick3DParticleModelBlendParticle::TriangleParticleData: a plain Python
+    object standing in front of one C++
+    QQuick3DParticleModelBlendParticle::TriangleParticleData.
+
+    C++ hands a QQuick3DParticleModelBlendParticle::TriangleParticleData
+    around as a copy, so every C++
+    QQuick3DParticleModelBlendParticle::TriangleParticleData behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's
+    QQuick3DParticleModelBlendParticle::TriangleParticleData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DParticleModelBlendParticle::TriangleParticleData that Python can
+    read are attributes, 7 in all: 'position', 'rotation', 'center', 'color',
+    'age', 'size', 'emitterIndex'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      ~TriangleParticleData()': the destructor: Python removes its C++
+      QQuick3DParticleModelBlendParticle::TriangleParticleData by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DParticleModelBlendParticle::TriangleParticleData is
+      created at the first use, not by
+      'QQuick3DParticleModelBlendParticle::TriangleParticleData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a
+      QQuick3DParticleModelBlendParticle::TriangleParticleData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuick3DParticleModelBlendParticle::TriangleParticleData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DParticleModelBlendParticle::TriangleParticleData'
+
+    #  Qt's '~QQuick3DParticleModelBlendParticle::TriangleParticleData()'.
+    #  Naming it makes this a value class: Python owns every C++
+    #  QQuick3DParticleModelBlendParticle::TriangleParticleData behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParticleDataD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QQuick3DParticleModelBlendParticle::TriangleParticleData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    position = Field()
+    rotation = Field()
+    center = Field()
+    color = Field()
+    age = Field()
+    size = Field()
+    emitterIndex = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.GET
+    def _getPosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::position' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QQuick3DParticleModelBlendParticle::TriangleParticleData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      position
+      address = self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData8position',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @rotation.GET
+    def _getRotation(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::rotation' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QQuick3DParticleModelBlendParticle::TriangleParticleData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      rotation
+      address = self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData8rotation',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @center.GET
+    def _getCenter(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::center' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QQuick3DParticleModelBlendParticle::TriangleParticleData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::center
+      address = self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData6center',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @color.GET
+    def _getColor(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::color' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QQuick3DParticleModelBlendParticle::TriangleParticleData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::color
+      address = self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData5color',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @age.GET
+    def _getAge(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::age'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::age
+      return self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData3age',
+      )
+
+    @size.GET
+    def _getSize(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::size'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::size
+      return self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData4size',
+      )
+
+    @emitterIndex.GET
+    def _getEmitterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::emitterIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      emitterIndex
+      return self.uglySide.call(
+          'ritual_get_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData12emitterIndex',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::position'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('position', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      position
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData8position',
+          self._valueOf(value),
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::rotation'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('rotation', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      rotation
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData8rotation',
+          self._valueOf(value),
+      )
+
+    @center.SET
+    def _setCenter(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::center'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('center', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::center
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData6center',
+          self._valueOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::color'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('color', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::color
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData5color',
+          self._valueOf(value),
+      )
+
+    @age.SET
+    def _setAge(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::age'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('age', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::age
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData3age',
+          value,
+      )
+
+    @size.SET
+    def _setSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::size'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('size', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::size
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData4size',
+          value,
+      )
+
+    @emitterIndex.SET
+    def _setEmitterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleModelBlendParticle::TriangleParticleData::emitterIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitterIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      emitterIndex
+      self.uglySide.call(
+          'ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticl'
+          'eData12emitterIndex',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TriangleParticleData:
+      """
+      Gives a new QQuick3DParticleModelBlendParticle::TriangleParticleData
+      made by Qt's copy constructor: a C++
+      QQuick3DParticleModelBlendParticle::TriangleParticleData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleModelBlendParticle.TriangleParticleData(self)
+
+    def __deepcopy__(self, memo: dict) -> TriangleParticleData:
+      """As '__copy__': C++ copies a QQuick3DParticleModelBlendParticle::TriangleParticleData whole."""
+      return QQuick3DParticleModelBlendParticle.TriangleParticleData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      TriangleParticleData()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlemodelblendparticle-triangleparticledata.html
+      """
+      #  QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      TriangleParticleData()
+      self._noteCreation(
+          QQuick3DParticleModelBlendParticle.TriangleParticleData, lambda: Rituals.call(
+              'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParti'
+              'cleDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DParticleModelBlendParticle.TriangleParticleData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      TriangleParticleData(const
+      QQuick3DParticleModelBlendParticle::TriangleParticleData &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlemodelblendparticle-triangleparticledata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleModelBlendParticle.TriangleParticleData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleModelBlendParticle::TriangleParticleData, which stays
+        Python's own.
+      """
+      #  QQuick3DParticleModelBlendParticle::TriangleParticleData::
+      #      TriangleParticleData(const
+      #      QQuick3DParticleModelBlendParticle::TriangleParticleData &other)
+      self._noteCreation(
+          QQuick3DParticleModelBlendParticle.TriangleParticleData, lambda: Rituals.call(
+              'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParti'
+              'cleDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,6 +927,13 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleModelBlendParticle'
+  #  The signals Qt declares in QQuick3DParticleModelBlendParticle, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'delegateChanged', 'blendFactorChanged', 'endNodeChanged',
+      'modelBlendModeChanged', 'endTimeChanged', 'activationNodeChanged',
+      'emitModeChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleModelBlendParticle of, unasked, where a
   #  QQuick3DParticleModelBlendParticle is taken: the one argument of each
@@ -233,6 +959,7 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   #  be changed has no function writing it, and writing it is refused.
   m_centerData = Field()
   m_randomParticles = Field()
+  n_noPerEmitterData = Field()
   m_nextEmitterIndex = Field()
   m_delegate = Field()
   m_model = Field()
@@ -288,6 +1015,24 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
         'ritual_get_34QQuick3DParticleModelBlendParticle17m_randomParticles',
     )
     return QList[int]._cuteInside(address, self)
+
+  @n_noPerEmitterData.GET
+  def _getN_noPerEmitterData(self) -> PerEmitterData:
+    """
+    Reads Qt's data member
+    'QQuick3DParticleModelBlendParticle::PerEmitterData
+    QQuick3DParticleModelBlendParticle::n_noPerEmitterData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleModelBlendParticle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member PerEmitterData
+    #      QQuick3DParticleModelBlendParticle::n_noPerEmitterData
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle18n_noPerEmitterDat'
+        'a',
+    )
+    return QQuick3DParticleModelBlendParticle.PerEmitterData._cuteInside(address, self)
 
   @m_nextEmitterIndex.GET
   def _getM_nextEmitterIndex(self) -> int:
@@ -814,6 +1559,25 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     #      QQuick3DParticleModelBlendParticle::m_randomParticles
     self.uglySide.call(
         'ritual_set_34QQuick3DParticleModelBlendParticle17m_randomParticles',
+        self._valueOf(value),
+    )
+
+  @n_noPerEmitterData.SET
+  def _setN_noPerEmitterData(self, value: PerEmitterData) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DParticleModelBlendParticle::PerEmitterData
+    QQuick3DParticleModelBlendParticle::n_noPerEmitterData'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleModelBlendParticle.PerEmitterData):
+      raise TypeException(
+          'n_noPerEmitterData', value, QQuick3DParticleModelBlendParticle.PerEmitterData)
+    #  writes the data member PerEmitterData
+    #      QQuick3DParticleModelBlendParticle::n_noPerEmitterData
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle18n_noPerEmitterDat'
+        'a',
         self._valueOf(value),
     )
 
@@ -1710,18 +2474,32 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
         'dEv',
     )
 
-  @staticmethod
-  def perEmitterData(*__, **_) -> Never:
+  @overload(int)
+  def perEmitterData(self, emitterIndex: int) -> Optional[PerEmitterData]:
     """
-    Qt's 'PerEmitterData
-    &QQuick3DParticleModelBlendParticle::perEmitterData(int emitterIndex)':
-    gives 'QQuick3DParticleModelBlendParticle::PerEmitterData', which has no
-    cute class yet.
+    Calls Qt's 'PerEmitterData
+    &QQuick3DParticleModelBlendParticle::perEmitterData(int emitterIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlemodelblendparticle.html
+
+    Parameters
+    ----------
+
+    emitterIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[PerEmitterData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QQuick3DParticleModelBlendParticle.perEmitterData' has no cute "
-        "function yet. Qt's 'PerEmitterData "
-        "&QQuick3DParticleModelBlendParticle::perEmitterData(int "
-        "emitterIndex)': gives "
-        "'QQuick3DParticleModelBlendParticle::PerEmitterData', which has no "
-        "cute class yet.")
+    #  PerEmitterData &QQuick3DParticleModelBlendParticle::perEmitterData(int
+    #      emitterIndex)
+    address = self.uglySide.call(
+        'ritual_ZN34QQuick3DParticleModelBlendParticle14perEmitterDataEi',
+        emitterIndex,
+    )
+    return QQuick3DParticleModelBlendParticle.PerEmitterData._cuteAt(address)

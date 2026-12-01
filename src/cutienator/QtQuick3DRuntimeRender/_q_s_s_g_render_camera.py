@@ -40,7 +40,6 @@ else:
   QRectF = WAIT['QRectF']
   QSSGRenderCameraConfiguration = WAIT['QSSGRenderCameraConfiguration']
   QSSGRenderCameraFieldOfView = WAIT['QSSGRenderCameraFieldOfView']
-  QVector2D = WAIT['QVector2D']
   QVector3D = WAIT['QVector3D']
 
 

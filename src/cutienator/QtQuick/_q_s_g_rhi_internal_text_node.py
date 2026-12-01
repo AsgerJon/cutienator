@@ -57,7 +57,7 @@ class QSGRhiInternalTextNode(QSGInternalTextNode):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 leans on 'QSGRhiInternalTextNode.
+  1 of the 2 functions Qt declares: 1 leans on 'QSGCurveStrokeNode.
 
   What to expect
   --------------
@@ -125,20 +125,20 @@ class QSGRhiInternalTextNode(QSGInternalTextNode):
     """
     Qt's 'QSGRhiInternalTextNode::QSGRhiInternalTextNode(QSGRenderContext
     *renderContext)': leans on
-    'QSGRhiInternalTextNode::addDecorationNode(QRectF const&, QColor const&,
-    QTextCharFormat::UnderlineStyle, QSGInternalTextNode::RecycleBin*)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QSGCurveStrokeNode::appendTriangle(std::array<QVector2D, 3ul> const&,
+    std::array<QVector2D, 2ul> const&, std::array<QVector2D, 3ul> const&,
+    std::array<float, 3ul> const&)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSGRhiInternalTextNode.__init__' has no cute function yet. Qt's "
         "'QSGRhiInternalTextNode::QSGRhiInternalTextNode(QSGRenderContext "
         "*renderContext)': leans on "
-        "'QSGRhiInternalTextNode::addDecorationNode(QRectF const&, QColor "
-        "const&, QTextCharFormat::UnderlineStyle, "
-        "QSGInternalTextNode::RecycleBin*)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QSGCurveStrokeNode::appendTriangle(std::array<QVector2D, 3ul> "
+        "const&, std::array<QVector2D, 2ul> const&, std::array<QVector2D, "
+        "3ul> const&, std::array<float, 3ul> const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

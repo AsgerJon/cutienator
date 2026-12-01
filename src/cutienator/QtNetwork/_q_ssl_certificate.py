@@ -29,6 +29,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
+  QSslKey = WAIT['QSslKey']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,13 +49,14 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslCertificate that has a ritual and that Python
-  can call so far, 28 names in all: 'swap', '__eq__', '__ne__', 'isNull',
+  can call so far, 30 names in all: 'swap', '__eq__', '__ne__', 'isNull',
   'isBlacklisted', 'isSelfSigned', 'clear', 'version', 'serialNumber',
   'digest', 'issuerInfo', 'subjectInfo', 'issuerDisplayName',
   'subjectDisplayName', 'subjectInfoAttributes', 'issuerInfoAttributes',
   'effectiveDate', 'expiryDate', 'publicKey', 'extensions', 'toPem', 'toDer',
-  'toText', 'fromPath', 'fromDevice', 'fromData', 'fromFile', 'verify'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'toText', 'fromPath', 'fromDevice', 'fromData', 'fromFile', 'verify',
+  'importPkcs12', 'handle'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,12 +72,6 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
     QSslCertificate::subjectAlternativeNames() const': gives a type Python
     has no way to take yet.
-  - Qt's 'bool QSslCertificate::importPkcs12(QIODevice *device, QSslKey *key,
-    QSslCertificate *cert, QList<QSslCertificate> *caCertificates, const
-    QByteArray &passPhrase)': names 'QList<QSslCertificate>', which has no
-    cute class yet.
-  - Qt's 'Qt::HANDLE QSslCertificate::handle() const': gives 'void', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -90,8 +86,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   - A function giving a QSslCertificate back gives a copy the ritual made for
     Python, in a new cute QSslCertificate.
   - Each name of Qt's QSslCertificate that has no cute function yet,
-    'handle', 'importPkcs12', 'subjectAlternativeNames', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'subjectAlternativeNames', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSslCertificate, each a class in here as in
@@ -329,6 +325,99 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     )
     from . import QSslError
     return QList[QSslError]._cuteOwning(address)
+
+  @staticmethod
+  @overload(QIODevice, QSslKey, THIS)
+  @overload(QIODevice, QSslKey, NoneType)
+  @overload(QIODevice, NoneType, THIS)
+  @overload(QIODevice, NoneType, NoneType)
+  @overload(NoneType, QSslKey, THIS)
+  @overload(NoneType, QSslKey, NoneType)
+  @overload(NoneType, NoneType, THIS)
+  @overload(NoneType, NoneType, NoneType)
+  @overload(QIODevice, QSslKey, THIS, int)
+  @overload(QIODevice, QSslKey, THIS, NoneType)
+  @overload(QIODevice, QSslKey, NoneType, int)
+  @overload(QIODevice, QSslKey, NoneType, NoneType)
+  @overload(QIODevice, NoneType, THIS, int)
+  @overload(QIODevice, NoneType, THIS, NoneType)
+  @overload(QIODevice, NoneType, NoneType, int)
+  @overload(QIODevice, NoneType, NoneType, NoneType)
+  @overload(NoneType, QSslKey, THIS, int)
+  @overload(NoneType, QSslKey, THIS, NoneType)
+  @overload(NoneType, QSslKey, NoneType, int)
+  @overload(NoneType, QSslKey, NoneType, NoneType)
+  @overload(NoneType, NoneType, THIS, int)
+  @overload(NoneType, NoneType, THIS, NoneType)
+  @overload(NoneType, NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  @overload(QIODevice, QSslKey, THIS, int, QByteArray)
+  @overload(QIODevice, QSslKey, THIS, NoneType, QByteArray)
+  @overload(QIODevice, QSslKey, NoneType, int, QByteArray)
+  @overload(QIODevice, QSslKey, NoneType, NoneType, QByteArray)
+  @overload(QIODevice, NoneType, THIS, int, QByteArray)
+  @overload(QIODevice, NoneType, THIS, NoneType, QByteArray)
+  @overload(QIODevice, NoneType, NoneType, int, QByteArray)
+  @overload(QIODevice, NoneType, NoneType, NoneType, QByteArray)
+  @overload(NoneType, QSslKey, THIS, int, QByteArray)
+  @overload(NoneType, QSslKey, THIS, NoneType, QByteArray)
+  @overload(NoneType, QSslKey, NoneType, int, QByteArray)
+  @overload(NoneType, QSslKey, NoneType, NoneType, QByteArray)
+  @overload(NoneType, NoneType, THIS, int, QByteArray)
+  @overload(NoneType, NoneType, THIS, NoneType, QByteArray)
+  @overload(NoneType, NoneType, NoneType, int, QByteArray)
+  @overload(NoneType, NoneType, NoneType, NoneType, QByteArray)
+  def importPkcs12(
+      device: Optional[QIODevice],
+      key: Optional[QSslKey],
+      cert: Optional[QSslCertificate],
+      caCertificates: Optional[int] = None,
+      passPhrase: Optional[QByteArray] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSslCertificate::importPkcs12(QIODevice *device, QSslKey
+    *key, QSslCertificate *cert, QList<QSslCertificate> *caCertificates,
+    const QByteArray &passPhrase)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslcertificate.html#importPkcs12
+
+    Parameters
+    ----------
+
+    device : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    key : Optional[QSslKey]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    cert : Optional[QSslCertificate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    caCertificates : Optional[int]
+      The address of a 'QList<QSslCertificate>', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address. May be left out, as in Qt: it is then None.
+
+    passPhrase : Optional[QByteArray]
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+    """
+    #  bool QSslCertificate::importPkcs12(QIODevice *device, QSslKey *key,
+    #      QSslCertificate *cert, QList<QSslCertificate> *caCertificates,
+    #      const QByteArray &passPhrase)
+    if passPhrase is None:
+      from ..QtCore import QByteArray
+      passPhrase = QByteArray()
+    return Rituals.call(
+        'ritual_ZN15QSslCertificate12importPkcs12EP9QIODeviceP7QSslKeyPS_P5'
+        'QListIS_ERK10QByteArray',
+        CuteMixin._addressOf(device), CuteMixin._addressOf(key),
+        CuteMixin._addressOf(cert), caCertificates,
+        CuteMixin._valueOf(passPhrase),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,6 +853,22 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     #  QString QSslCertificate::toText() const
     return self.uglySide.call('ritual_ZNK15QSslCertificate6toTextEv')
 
+  def handle(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QSslCertificate::handle() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslcertificate.html#handle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QSslCertificate::handle() const
+    return self.uglySide.call('ritual_ZNK15QSslCertificate6handleEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -990,32 +1095,6 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslCertificate::clear()
     self.uglySide.call('ritual_ZN15QSslCertificate5clearEv')
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QSslCertificate::handle() const': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSslCertificate.handle' has no cute function yet. Qt's "
-        "'Qt::HANDLE QSslCertificate::handle() const': gives 'void', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def importPkcs12(*__, **_) -> Never:
-    """
-    Qt's 'bool QSslCertificate::importPkcs12(QIODevice *device, QSslKey *key,
-    QSslCertificate *cert, QList<QSslCertificate> *caCertificates, const
-    QByteArray &passPhrase)': names 'QList<QSslCertificate>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSslCertificate.importPkcs12' has no cute function yet. Qt's "
-        "'bool QSslCertificate::importPkcs12(QIODevice *device, QSslKey "
-        "*key, QSslCertificate *cert, QList<QSslCertificate> "
-        "*caCertificates, const QByteArray &passPhrase)': names "
-        "'QList<QSslCertificate>', which has no cute class yet.")
 
   @staticmethod
   def subjectAlternativeNames(*__, **_) -> Never:

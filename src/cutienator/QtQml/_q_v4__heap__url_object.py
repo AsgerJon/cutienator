@@ -63,8 +63,7 @@ class UrlObject(QV4.Heap.Object, QV4.Heap.UrlObjectData):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 7 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -78,8 +77,8 @@ class UrlObject(QV4.Heap.Object, QV4.Heap.UrlObjectData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::UrlObject.
   - Each name of Qt's QV4::Heap::UrlObject that has no cute function yet,
-    '__init__', 'setUrl', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'setUrl', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,18 +181,6 @@ class UrlObject(QV4.Heap.Object, QV4.Heap.UrlObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::UrlObject::UrlObject()': the compiler refuses its ritual
-    as it would be written here: call to deleted function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.UrlObject.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::UrlObject::UrlObject()': the compiler refuses its "
-        "ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -44,8 +44,9 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
 
   No function of Qt's QRhiVulkanNativeHandles yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QRhiVulkanNativeHandles that Python can read are attributes, 3 in all:
-  'gfxQueueFamilyIdx', 'gfxQueueIdx', 'inst'; see the section 'NAMESPACE'.
+  QRhiVulkanNativeHandles that Python can read are attributes, 7 in all:
+  'physDev', 'dev', 'gfxQueueFamilyIdx', 'gfxQueueIdx', 'vmemAllocator',
+  'gfxQueue', 'inst'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,16 +54,16 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   - Qt's 'QRhiVulkanNativeHandles::~QRhiVulkanNativeHandles()': the
     destructor: Python removes its C++ QRhiVulkanNativeHandles by it, and has
     no other use for it.
-  - Qt's 'reads the data member VkPhysicalDevice
-    QRhiVulkanNativeHandles::physDev': gives 'VkPhysicalDevice', which has no
-    cute class yet.
-  - Qt's 'reads the data member VkDevice QRhiVulkanNativeHandles::dev': gives
-    'VkDevice', which has no cute class yet.
-  - Qt's 'reads the data member void *
-    QRhiVulkanNativeHandles::vmemAllocator': gives 'void', which has no cute
-    class yet.
-  - Qt's 'reads the data member VkQueue QRhiVulkanNativeHandles::gfxQueue':
-    gives 'VkQueue', which has no cute class yet.
+  - Qt's 'writes the data member VkPhysicalDevice
+    QRhiVulkanNativeHandles::physDev': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member VkDevice QRhiVulkanNativeHandles::dev': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void *
+    QRhiVulkanNativeHandles::vmemAllocator': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member VkQueue QRhiVulkanNativeHandles::gfxQueue':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -105,8 +106,12 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  physDev = Field()
+  dev = Field()
   gfxQueueFamilyIdx = Field()
   gfxQueueIdx = Field()
+  vmemAllocator = Field()
+  gfxQueue = Field()
   inst = Field()
 
   #  Virtual Variables
@@ -114,6 +119,24 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @physDev.GET
+  def _getPhysDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkPhysicalDevice
+    QRhiVulkanNativeHandles::physDev'.
+    """
+    #  reads the data member VkPhysicalDevice
+    #      QRhiVulkanNativeHandles::physDev
+    return self.uglySide.call('ritual_get_23QRhiVulkanNativeHandles7physDev')
+
+  @dev.GET
+  def _getDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDevice QRhiVulkanNativeHandles::dev'.
+    """
+    #  reads the data member VkDevice QRhiVulkanNativeHandles::dev
+    return self.uglySide.call('ritual_get_23QRhiVulkanNativeHandles3dev')
 
   @gfxQueueFamilyIdx.GET
   def _getGfxQueueFamilyIdx(self) -> int:
@@ -135,6 +158,26 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
     #  reads the data member quint32 QRhiVulkanNativeHandles::gfxQueueIdx
     return self.uglySide.call(
         'ritual_get_23QRhiVulkanNativeHandles11gfxQueueIdx',
+    )
+
+  @vmemAllocator.GET
+  def _getVmemAllocator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QRhiVulkanNativeHandles::vmemAllocator'.
+    """
+    #  reads the data member void * QRhiVulkanNativeHandles::vmemAllocator
+    return self.uglySide.call(
+        'ritual_get_23QRhiVulkanNativeHandles13vmemAllocator',
+    )
+
+  @gfxQueue.GET
+  def _getGfxQueue(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkQueue QRhiVulkanNativeHandles::gfxQueue'.
+    """
+    #  reads the data member VkQueue QRhiVulkanNativeHandles::gfxQueue
+    return self.uglySide.call(
+        'ritual_get_23QRhiVulkanNativeHandles8gfxQueue',
     )
 
   @inst.GET

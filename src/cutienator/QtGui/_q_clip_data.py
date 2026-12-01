@@ -23,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRect
   from . import QRegion
@@ -33,6 +33,10 @@ else:
   #  see 'WAIT'.
   QRect = WAIT['QRect']
   QRegion = WAIT['QRegion']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QClipData(CuteMixin, metaclass=MetaCute):
@@ -48,26 +52,23 @@ class QClipData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QClipData that has a ritual and that Python can call
-  so far, 6 names in all: 'initialize', 'clipLines', 'appendSpan',
-  'setClipRect', 'setClipRegion', 'fixup'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QClipData that Python can
-  read are attributes, 12 in all: 'clipSpanHeight', 'allocated', 'count',
-  'xmin', 'xmax', 'ymin', 'ymax', 'clipRect', 'clipRegion', 'enabled',
-  'hasRectClip', 'hasRegionClip'; see the section 'NAMESPACE'.
+  so far, 8 names in all: 'initialize', 'clipLines', 'spans', 'appendSpan',
+  'appendSpans', 'setClipRect', 'setClipRegion', 'fixup'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QClipData that
+  Python can read are attributes, 14 in all: 'clipSpanHeight', 'm_clipLines',
+  'allocated', 'count', 'm_spans', 'xmin', 'xmax', 'ymin', 'ymax',
+  'clipRect', 'clipRegion', 'enabled', 'hasRectClip', 'hasRegionClip'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QClipData::~QClipData()': the destructor: Python removes its C++
     QClipData by it, and has no other use for it.
-  - Qt's 'QT_FT_Span *QClipData::spans()': gives 'struct QT_FT_Span_', which
-    has no cute class yet.
-  - Qt's 'void QClipData::appendSpans(const QT_FT_Span *s, int num)': names
-    'QT_FT_Span', which has no cute class yet.
-  - Qt's 'reads the data member struct ClipLine * QClipData::m_clipLines':
-    gives 'struct QClipData::ClipLine', which has no cute class yet.
-  - Qt's 'reads the data member QT_FT_Span * QClipData::m_spans': gives
-    'struct QT_FT_Span_', which has no cute class yet.
+  - Qt's 'writes the data member struct ClipLine * QClipData::m_clipLines': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QT_FT_Span * QClipData::m_spans': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -80,9 +81,6 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QClipData back gives a copy the ritual made for
     Python, in a new cute QClipData.
-  - Each name of Qt's QClipData that has no cute function yet, 'appendSpans',
-    'spans', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QClipData, each a class in here as in C++.
@@ -101,16 +99,16 @@ class QClipData(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QClipData::ClipLine yet. It can be made from Python,
     in 2 ways; see '__init__'. The data members of Qt's QClipData::ClipLine
-    that Python can read are attributes, 1 in all: 'count'; see the section
-    'NAMESPACE'.
+    that Python can read are attributes, 2 in all: 'count', 'spans'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QClipData::ClipLine::~ClipLine()': the destructor: Python removes
       its C++ QClipData::ClipLine by it, and has no other use for it.
-    - Qt's 'reads the data member QT_FT_Span * QClipData::ClipLine::spans':
-      gives 'struct QT_FT_Span_', which has no cute class yet.
+    - Qt's 'writes the data member QT_FT_Span * QClipData::ClipLine::spans':
+      a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -154,6 +152,7 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     #  made through it changes this object, as in C++. One that cannot be
     #  changed has no function writing it, and writing it is refused.
     count = Field()
+    spans = Field()
 
     #  Virtual Variables
 
@@ -168,6 +167,14 @@ class QClipData(CuteMixin, metaclass=MetaCute):
       """
       #  reads the data member int QClipData::ClipLine::count
       return self.uglySide.call('ritual_get_9QClipData8ClipLine5count')
+
+    @spans.GET
+    def _getSpans(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QT_FT_Span * QClipData::ClipLine::spans'.
+      """
+      #  reads the data member QT_FT_Span * QClipData::ClipLine::spans
+      return self.uglySide.call('ritual_get_9QClipData8ClipLine5spans')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,8 +301,10 @@ class QClipData(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   clipSpanHeight = Field()
+  m_clipLines = Field()
   allocated = Field()
   count = Field()
+  m_spans = Field()
   xmin = Field()
   xmax = Field()
   ymin = Field()
@@ -320,6 +329,15 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     #  reads the data member int QClipData::clipSpanHeight
     return self.uglySide.call('ritual_get_9QClipData14clipSpanHeight')
 
+  @m_clipLines.GET
+  def _getM_clipLines(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct QClipData::ClipLine *
+    QClipData::m_clipLines'.
+    """
+    #  reads the data member struct ClipLine * QClipData::m_clipLines
+    return self.uglySide.call('ritual_get_9QClipData11m_clipLines')
+
   @allocated.GET
   def _getAllocated(self) -> int:
     """
@@ -335,6 +353,14 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QClipData::count
     return self.uglySide.call('ritual_get_9QClipData5count')
+
+  @m_spans.GET
+  def _getM_spans(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QT_FT_Span * QClipData::m_spans'.
+    """
+    #  reads the data member QT_FT_Span * QClipData::m_spans
+    return self.uglySide.call('ritual_get_9QClipData7m_spans')
 
   @xmin.GET
   def _getXmin(self) -> int:
@@ -704,6 +730,22 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN9QClipData9clipLinesEv')
     return QClipData.ClipLine._cuteAt(address)
 
+  def spans(self) -> Optional[int]:
+    """
+    Calls Qt's 'QT_FT_Span *QClipData::spans()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclipdata.html#spans
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QT_FT_Span *', as a number; None when Qt
+      gave back no address.
+    """
+    #  QT_FT_Span *QClipData::spans()
+    return self.uglySide.call('ritual_ZN9QClipData5spansEv')
+
   @overload(int, int, int, int)
   def appendSpan(self, x: int, length: int, y: int, coverage: int) -> None:
     """
@@ -732,6 +774,29 @@ class QClipData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QClipData10appendSpanEiiii', x, length, y, coverage,
     )
 
+  @overload(int, int)
+  @overload(NoneType, int)
+  def appendSpans(self, s: Optional[int], num: int) -> None:
+    """
+    Calls Qt's 'void QClipData::appendSpans(const QT_FT_Span *s, int num)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclipdata.html#appendSpans
+
+    Parameters
+    ----------
+
+    s : Optional[int]
+      The address of a 'QT_FT_Span', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    num : int
+      Passed on as it is.
+    """
+    #  void QClipData::appendSpans(const QT_FT_Span *s, int num)
+    self.uglySide.call(
+        'ritual_ZN9QClipData11appendSpansEPK11QT_FT_Span_i', s, num,
+    )
+
   def fixup(self) -> None:
     """
     Calls Qt's 'void QClipData::fixup()'.
@@ -740,25 +805,3 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     """
     #  void QClipData::fixup()
     self.uglySide.call('ritual_ZN9QClipData5fixupEv')
-
-  @staticmethod
-  def appendSpans(*__, **_) -> Never:
-    """
-    Qt's 'void QClipData::appendSpans(const QT_FT_Span *s, int num)': names
-    'QT_FT_Span', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QClipData.appendSpans' has no cute function yet. Qt's 'void "
-        "QClipData::appendSpans(const QT_FT_Span *s, int num)': names "
-        "'QT_FT_Span', which has no cute class yet.")
-
-  @staticmethod
-  def spans(*__, **_) -> Never:
-    """
-    Qt's 'QT_FT_Span *QClipData::spans()': gives 'struct QT_FT_Span_', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QClipData.spans' has no cute function yet. Qt's 'QT_FT_Span "
-        "*QClipData::spans()': gives 'struct QT_FT_Span_', which has no "
-        "cute class yet.")

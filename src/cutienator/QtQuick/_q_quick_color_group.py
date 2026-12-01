@@ -222,6 +222,17 @@ class QQuickColorGroup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickColorGroup'
+  #  The signals Qt declares in QQuickColorGroup, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'alternateBaseChanged', 'baseChanged', 'brightTextChanged',
+      'buttonChanged', 'buttonTextChanged', 'darkChanged',
+      'highlightChanged', 'highlightedTextChanged', 'lightChanged',
+      'linkChanged', 'linkVisitedChanged', 'midChanged', 'midlightChanged',
+      'shadowChanged', 'textChanged', 'toolTipBaseChanged',
+      'toolTipTextChanged', 'windowChanged', 'windowTextChanged',
+      'placeholderTextChanged', 'accentChanged', 'changed',
+  )
 
   #  The functions Qt calls itself that QQuickColorGroup is the first to
   #  declare. A class of a program built on it can write one anew, and Qt

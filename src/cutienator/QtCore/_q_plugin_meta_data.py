@@ -18,7 +18,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QPluginMetaData(CuteMixin, metaclass=MetaCute):
@@ -36,16 +36,16 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPluginMetaData that has a ritual and that Python
   can call so far, 1 name in all: 'archRequirements'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's QPluginMetaData
-  that Python can read are attributes, 1 in all: 'size'; see the section
-  'NAMESPACE'.
+  that Python can read are attributes, 2 in all: 'data', 'size'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPluginMetaData::~QPluginMetaData()': the destructor: Python
     removes its C++ QPluginMetaData by it, and has no other use for it.
-  - Qt's 'reads the data member const void * QPluginMetaData::data': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member const void * QPluginMetaData::data': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -798,6 +798,7 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  data = Field()
   size = Field()
 
   #  Virtual Variables
@@ -805,6 +806,14 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QPluginMetaData::data'.
+    """
+    #  reads the data member const void * QPluginMetaData::data
+    return self.uglySide.call('ritual_get_15QPluginMetaData4data')
 
   @size.GET
   def _getSize(self) -> int:

@@ -30,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPointF, QRectF
   from ..QtGui import QBrush, QColor, QGlyphRun, QImage, QTextBlock
-  from ..QtGui import QTextDocument, QTextFrame, QTextLine
+  from ..QtGui import QTextDocument, QTextFrame, QTextLayout, QTextLine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,6 +44,7 @@ else:
   QTextBlock = WAIT['QTextBlock']
   QTextDocument = WAIT['QTextDocument']
   QTextFrame = WAIT['QTextFrame']
+  QTextLayout = WAIT['QTextLayout']
   QTextLine = WAIT['QTextLine']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -64,19 +65,19 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickTextNodeEngine that has a ritual and that
-  Python can call so far, 19 names in all: 'hasContents', 'addTextBlock',
+  Python can call so far, 20 names in all: 'hasContents', 'addTextBlock',
   'currentLine', 'setCurrentLine', 'setCurrentTextDirection', 'addBorder',
   'addFrameDecorations', 'addImage', 'addTextObject', 'addSelectedGlyphs',
   'addUnselectedGlyphs', 'addGlyphsInRange', 'setSelectionColor',
   'setSelectedTextColor', 'setTextColor', 'setAnchorColor', 'setPosition',
-  'setDevicePixelRatio', 'processCurrentLine'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QQuickTextNodeEngine that
-  Python can read are attributes, 15 in all: 'm_selectionColor',
-  'm_textColor', 'm_backgroundColor', 'm_decorationColor',
-  'm_selectedTextColor', 'm_anchorColor', 'm_position', 'm_underlineStyle',
-  'm_currentLine', 'm_currentTextDirection', 'm_selectionRects',
-  'm_processedNodes', 'm_devicePixelRatio', 'm_hasSelection',
-  'm_hasContents'; see the section 'NAMESPACE'.
+  'setDevicePixelRatio', 'processCurrentLine', 'mergeFormats'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickTextNodeEngine that Python can read are attributes, 16 in all:
+  'm_selectionColor', 'm_textColor', 'm_backgroundColor',
+  'm_decorationColor', 'm_selectedTextColor', 'm_anchorColor', 'm_position',
+  'm_underlineStyle', 'm_currentLine', 'm_currentTextDirection',
+  'm_selectionRects', 'm_lines', 'm_processedNodes', 'm_devicePixelRatio',
+  'm_hasSelection', 'm_hasContents'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +94,6 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQuickTextNodeEngine::addTextDecorations(QSpan<const
     TextDecoration> textDecorations, qreal offset, qreal thickness)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'void QQuickTextNodeEngine::mergeFormats(QTextLayout *textLayout,
-    QVarLengthArray<QTextLayout::FormatRange> *mergedFormats)': names
-    'QVarLengthArray<QTextLayout::FormatRange>', which has no cute class yet.
   - Qt's 'QQuickTextNodeEngine::~QQuickTextNodeEngine()': the destructor:
     Python removes its C++ QQuickTextNodeEngine by it, and has no other use
     for it.
@@ -121,7 +119,7 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QQuickTextNodeEngine.
   - Each name of Qt's QQuickTextNodeEngine that has no cute function yet,
     'addGlyphsForRanges', 'addText', 'addTextDecorations', 'addToSceneGraph',
-    'mergeFormats', 'mergeProcessedNodes', holds a function that raises
+    'mergeProcessedNodes', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -169,8 +167,9 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQuickTextNodeEngine::BinaryTreeNode yet. It can be
-    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Every function of Qt's QQuickTextNodeEngine::BinaryTreeNode that has a
+    ritual and that Python can call so far, 1 name in all: 'insert'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QQuickTextNodeEngine::BinaryTreeNode that Python can read are attributes,
     12 in all: 'glyphRun', 'boundingRect', 'clipNode', 'underlineStyle',
     'color', 'backgroundColor', 'decorationColor', 'position', 'image',
@@ -193,21 +192,16 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
       QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const QRectF &rect,
       const QImage &image, qreal ascent, SelectionState selectionState)':
-      names 'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>',
-      which has no cute class yet.
+      names the enum 'QQuickTextNodeEngine::SelectionState', whose class
+      cannot be named here.
     - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
       QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const QGlyphRun
       &glyphRun, SelectionState selectionState, Decorations decorations,
       QTextCharFormat::UnderlineStyle underlineStyle, const QColor
       &textColor, const QColor &backgroundColor, const QColor
-      &underlineColor, const QPointF &position)': names
-      'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which has
-      no cute class yet.
-    - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
-      QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const BinaryTreeNode
-      &binaryTreeNode)': names
-      'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which has
-      no cute class yet.
+      &underlineColor, const QPointF &position)': names the enum
+      'QQuickTextNodeEngine::SelectionState', whose class cannot be named
+      here.
     - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::inOrder(const
       QVarLengthArray<BinaryTreeNode, 16> &binaryTree, QVarLengthArray<int>
       *sortedIndexes, int currentIndex)': names
@@ -238,13 +232,50 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       copy the ritual made for Python, in a new cute
       QQuickTextNodeEngine::BinaryTreeNode.
     - Each name of Qt's QQuickTextNodeEngine::BinaryTreeNode that has no cute
-      function yet, 'inOrder', 'insert', holds a function that raises
+      function yet, 'inOrder', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(int, THIS)
+    @overload(NoneType, THIS)
+    def insert(
+        binaryTree: Optional[int],
+        binaryTreeNode: QQuickTextNodeEngine.BinaryTreeNode,
+    ) -> None:
+      """
+      Calls Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
+      QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const BinaryTreeNode
+      &binaryTreeNode)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextnodeengine-binarytreenode.html#insert
+
+      Parameters
+      ----------
+
+      binaryTree : Optional[int]
+        The address of a
+        'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which no
+        cute class stands for, as a number: an int, passed on as it is. None
+        is passed on as no address.
+
+      binaryTreeNode : QQuickTextNodeEngine.BinaryTreeNode
+        Passed on as a value: Qt reads the C++
+        QQuickTextNodeEngine::BinaryTreeNode, which stays Python's own.
+      """
+      #  void QQuickTextNodeEngine::BinaryTreeNode::insert(
+      #      QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const
+      #      BinaryTreeNode &binaryTreeNode)
+      Rituals.call(
+          'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNode6insertEP15QVarLe'
+          'ngthArrayIS0_Lx16EERKS0_',
+          binaryTree, CuteMixin._valueOf(binaryTreeNode),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -793,50 +824,6 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
           "'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', "
           "which has no cute class yet.")
 
-    @staticmethod
-    def insert(*__, **_) -> Never:
-      """
-      - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
-        QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const QRectF &rect,
-        const QImage &image, qreal ascent, SelectionState selectionState)':
-        names 'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>',
-        which has no cute class yet.
-      - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
-        QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const QGlyphRun
-        &glyphRun, SelectionState selectionState, Decorations decorations,
-        QTextCharFormat::UnderlineStyle underlineStyle, const QColor
-        &textColor, const QColor &backgroundColor, const QColor
-        &underlineColor, const QPointF &position)': names
-        'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which
-        has no cute class yet.
-      - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::insert(
-        QVarLengthArray<BinaryTreeNode, 16> *binaryTree, const BinaryTreeNode
-        &binaryTreeNode)': names
-        'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which
-        has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QQuickTextNodeEngine.BinaryTreeNode.insert' has no cute "
-          "function yet. Qt's 'void "
-          "QQuickTextNodeEngine::BinaryTreeNode::insert(QVarLengthArray<Bina"
-          "ryTreeNode, 16> *binaryTree, const QRectF &rect, const QImage "
-          "&image, qreal ascent, SelectionState selectionState)': names "
-          "'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', "
-          "which has no cute class yet. Qt's 'void "
-          "QQuickTextNodeEngine::BinaryTreeNode::insert(QVarLengthArray<Bina"
-          "ryTreeNode, 16> *binaryTree, const QGlyphRun &glyphRun, "
-          "SelectionState selectionState, Decorations decorations, "
-          "QTextCharFormat::UnderlineStyle underlineStyle, const QColor "
-          "&textColor, const QColor &backgroundColor, const QColor "
-          "&underlineColor, const QPointF &position)': names "
-          "'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', "
-          "which has no cute class yet. Qt's 'void "
-          "QQuickTextNodeEngine::BinaryTreeNode::insert(QVarLengthArray<Bina"
-          "ryTreeNode, 16> *binaryTree, const BinaryTreeNode "
-          "&binaryTreeNode)': names "
-          "'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', "
-          "which has no cute class yet.")
-
   #  Qt's 'QList<QQuickTextNodeEngine::BinaryTreeNode>': the list of
   #  QQuickTextNodeEngine::BinaryTreeNode, which 'QList[BinaryTreeNode]'
   #  gives. It is made here, so that there is one as soon as there can be a
@@ -1173,6 +1160,299 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class TextDecoration(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickTextNodeEngine::TextDecoration: a plain
+    Python object standing in front of one C++
+    QQuickTextNodeEngine::TextDecoration.
+
+    C++ hands a QQuickTextNodeEngine::TextDecoration around as a copy, so
+    every C++ QQuickTextNodeEngine::TextDecoration behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickTextNodeEngine::TextDecoration yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTextNodeEngine::TextDecoration that Python can read are attributes,
+    3 in all: 'underlineStyle', 'rect', 'color'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickTextNodeEngine::TextDecoration::TextDecoration(const
+      SelectionState &s, const QRectF &r, const QColor &c,
+      QTextCharFormat::UnderlineStyle us)': names
+      'QQuickTextNodeEngine::SelectionState', which has no cute class yet.
+    - Qt's 'QQuickTextNodeEngine::TextDecoration::~TextDecoration()': the
+      destructor: Python removes its C++ QQuickTextNodeEngine::TextDecoration
+      by it, and has no other use for it.
+    - Qt's 'reads the data member SelectionState
+      QQuickTextNodeEngine::TextDecoration::selectionState': gives the enum
+      'QQuickTextNodeEngine::SelectionState', whose class cannot be named
+      here.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickTextNodeEngine::TextDecoration is created at the first
+      use, not by 'QQuickTextNodeEngine::TextDecoration(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickTextNodeEngine::TextDecoration back gives a
+      copy the ritual made for Python, in a new cute
+      QQuickTextNodeEngine::TextDecoration.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickTextNodeEngine::TextDecoration'
+
+    #  Qt's '~QQuickTextNodeEngine::TextDecoration()'. Naming it makes this a
+    #  value class: Python owns every C++
+    #  QQuickTextNodeEngine::TextDecoration behind a cute one, and removes it
+    #  by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QQuickTextNodeEngine14TextDecorationD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickTextNodeEngine::TextDecoration, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    underlineStyle = Field()
+    rect = Field()
+    color = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @underlineStyle.GET
+    def _getUnderlineStyle(self) -> QTextCharFormat.UnderlineStyle:
+      """
+      Reads Qt's data member 'QTextCharFormat::UnderlineStyle
+      QQuickTextNodeEngine::TextDecoration::underlineStyle'.
+      """
+      #  reads the data member QTextCharFormat::UnderlineStyle
+      #      QQuickTextNodeEngine::TextDecoration::underlineStyle
+      return QTextCharFormat.UnderlineStyle(self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14TextDecoration14underlineStyl'
+          'e',
+      ))
+
+    @rect.GET
+    def _getRect(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QQuickTextNodeEngine::TextDecoration::rect' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickTextNodeEngine::TextDecoration. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QRectF
+      #      QQuickTextNodeEngine::TextDecoration::rect
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14TextDecoration4rect',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @color.GET
+    def _getColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QQuickTextNodeEngine::TextDecoration::color' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickTextNodeEngine::TextDecoration. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QColor
+      #      QQuickTextNodeEngine::TextDecoration::color
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14TextDecoration5color',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @underlineStyle.SET
+    def _setUnderlineStyle(
+        self,
+        value: QTextCharFormat.UnderlineStyle,
+    ) -> None:
+      """
+      Writes Qt's data member 'QTextCharFormat::UnderlineStyle
+      QQuickTextNodeEngine::TextDecoration::underlineStyle'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QTextCharFormat.UnderlineStyle):
+        raise TypeException(
+            'underlineStyle', value, QTextCharFormat.UnderlineStyle)
+      #  writes the data member QTextCharFormat::UnderlineStyle
+      #      QQuickTextNodeEngine::TextDecoration::underlineStyle
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14TextDecoration14underlineStyl'
+          'e',
+          value.value,
+      )
+
+    @rect.SET
+    def _setRect(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QQuickTextNodeEngine::TextDecoration::rect'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('rect', value, QRectF)
+      #  writes the data member QRectF
+      #      QQuickTextNodeEngine::TextDecoration::rect
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14TextDecoration4rect',
+          self._valueOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QQuickTextNodeEngine::TextDecoration::color'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('color', value, QColor)
+      #  writes the data member QColor
+      #      QQuickTextNodeEngine::TextDecoration::color
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14TextDecoration5color',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TextDecoration:
+      """
+      Gives a new QQuickTextNodeEngine::TextDecoration made by Qt's copy
+      constructor: a C++ QQuickTextNodeEngine::TextDecoration of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickTextNodeEngine.TextDecoration(self)
+
+    def __deepcopy__(self, memo: dict) -> TextDecoration:
+      """As '__copy__': C++ copies a QQuickTextNodeEngine::TextDecoration whole."""
+      return QQuickTextNodeEngine.TextDecoration(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextNodeEngine::TextDecoration::TextDecoration()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextnodeengine-textdecoration.html
+      """
+      #  QQuickTextNodeEngine::TextDecoration::TextDecoration()
+      self._noteCreation(
+          QQuickTextNodeEngine.TextDecoration, lambda: Rituals.call(
+              'ritual_ZN20QQuickTextNodeEngine14TextDecorationC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTextNodeEngine.TextDecoration) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextNodeEngine::TextDecoration::TextDecoration(const
+      QQuickTextNodeEngine::TextDecoration &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextnodeengine-textdecoration.html
+
+      Parameters
+      ----------
+
+      other : QQuickTextNodeEngine.TextDecoration
+        Passed on as a value: Qt reads the C++
+        QQuickTextNodeEngine::TextDecoration, which stays Python's own.
+      """
+      #  QQuickTextNodeEngine::TextDecoration::TextDecoration(const
+      #      QQuickTextNodeEngine::TextDecoration &other)
+      self._noteCreation(
+          QQuickTextNodeEngine.TextDecoration, lambda: Rituals.call(
+              'ritual_ZN20QQuickTextNodeEngine14TextDecorationC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickTextNodeEngine::TextDecoration>': the list of
+  #  QQuickTextNodeEngine::TextDecoration, which 'QList[TextDecoration]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQuickTextNodeEngine::TextDecoration.
+  QList.createKind(
+      TextDecoration, 'value',
+      make='ritual_list_make_QQuickTextNodeEngine__TextDecoration',
+      add='ritual_list_add_QQuickTextNodeEngine__TextDecoration',
+      size='ritual_list_size_QQuickTextNodeEngine__TextDecoration',
+      at='ritual_list_at_QQuickTextNodeEngine__TextDecoration',
+      drop='ritual_list_drop_QQuickTextNodeEngine__TextDecoration',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1211,6 +1491,7 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   m_currentLine = Field()
   m_currentTextDirection = Field()
   m_selectionRects = Field()
+  m_lines = Field()
   m_processedNodes = Field()
   m_devicePixelRatio = Field()
   m_hasSelection = Field()
@@ -1381,6 +1662,19 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QRectF
     return QList[QRectF]._cuteInside(address, self)
+
+  @m_lines.GET
+  def _getM_lines(self) -> QList[TextDecoration]:
+    """
+    Reads Qt's data member 'QList<QQuickTextNodeEngine::TextDecoration>
+    QQuickTextNodeEngine::m_lines' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTextNodeEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<TextDecoration>
+    #      QQuickTextNodeEngine::m_lines
+    address = self.uglySide.call('ritual_get_20QQuickTextNodeEngine7m_lines')
+    return QList[QQuickTextNodeEngine.TextDecoration]._cuteInside(address, self)
 
   @m_processedNodes.GET
   def _getM_processedNodes(self) -> QList[BinaryTreeNode]:
@@ -1638,6 +1932,24 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_20QQuickTextNodeEngine16m_selectionRects',
         self._valueOf(value),
+    )
+
+  @m_lines.SET
+  def _setM_lines(self, value: QList[TextDecoration]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickTextNodeEngine::TextDecoration>
+    QQuickTextNodeEngine::m_lines'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickTextNodeEngine.TextDecoration](value)
+    if not isinstance(value, QList[QQuickTextNodeEngine.TextDecoration]):
+      raise TypeException(
+          'm_lines', value, QList[QQuickTextNodeEngine.TextDecoration])
+    #  writes the data member QList<TextDecoration>
+    #      QQuickTextNodeEngine::m_lines
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine7m_lines', self._valueOf(value),
     )
 
   @m_processedNodes.SET
@@ -2361,6 +2673,42 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QQuickTextNodeEngine18processCurrentLineEv',
     )
 
+  @overload(QTextLayout, int)
+  @overload(QTextLayout, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def mergeFormats(
+      self,
+      textLayout: Optional[QTextLayout],
+      mergedFormats: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTextNodeEngine::mergeFormats(QTextLayout
+    *textLayout, QVarLengthArray<QTextLayout::FormatRange> *mergedFormats)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextnodeengine.html#mergeFormats
+
+    Parameters
+    ----------
+
+    textLayout : Optional[QTextLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mergedFormats : Optional[int]
+      The address of a 'QVarLengthArray<QTextLayout::FormatRange>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickTextNodeEngine::mergeFormats(QTextLayout *textLayout,
+    #      QVarLengthArray<QTextLayout::FormatRange> *mergedFormats)
+    self.uglySide.call(
+        'ritual_ZN20QQuickTextNodeEngine12mergeFormatsEP11QTextLayoutP15QVa'
+        'rLengthArrayINS0_11FormatRangeELx256EE',
+        self._addressOf(textLayout), mergedFormats,
+    )
+
   @staticmethod
   def addGlyphsForRanges(*__, **_) -> Never:
     """
@@ -2432,20 +2780,6 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
         "QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode*, 8ll>*)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def mergeFormats(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTextNodeEngine::mergeFormats(QTextLayout *textLayout,
-    QVarLengthArray<QTextLayout::FormatRange> *mergedFormats)': names
-    'QVarLengthArray<QTextLayout::FormatRange>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTextNodeEngine.mergeFormats' has no cute function yet. Qt's "
-        "'void QQuickTextNodeEngine::mergeFormats(QTextLayout *textLayout, "
-        "QVarLengthArray<QTextLayout::FormatRange> *mergedFormats)': names "
-        "'QVarLengthArray<QTextLayout::FormatRange>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def mergeProcessedNodes(*__, **_) -> Never:

@@ -19,11 +19,13 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from . import QMetaType, QVariant
+  from . import QMetaSequence, QMetaType, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMetaSequence = WAIT['QMetaSequence']
+  QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
 
 
@@ -43,34 +45,47 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtMetaContainerPrivate::Sequence that has a ritual
   and that Python can call so far, 9 names in all: 'at', 'setAt', 'append',
   'prepend', 'removeLast', 'removeFirst', 'addValue', 'removeValue',
-  'valueMetaType'. It can be made from Python, in 2 ways; see '__init__'.
+  'valueMetaType'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
-    &metaSequence, QMetaType metaType, void *iterable)': names 'void', which
-    has no cute class yet.
-  - Qt's 'QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
-    &metaSequence, QMetaType metaType, const void *iterable)': names 'void',
-    which has no cute class yet.
+    &metaSequence, QMetaType metaType, const void *iterable)': takes in
+    Python what 'QtMetaContainerPrivate::Sequence::Sequence(const
+    QMetaSequence &metaSequence, QMetaType metaType, void *iterable)' takes.
   - Qt's 'QtMetaContainerPrivate::Sequence::Sequence(QIterable<QMetaSequence>
     &&other)': takes a type Python has no way to hand over yet.
   - Qt's 'Sequence
     &QtMetaContainerPrivate::Sequence::operator=(QIterable<QMetaSequence>
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QtMetaContainerPrivate::Sequence::ConstIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()': gives a
-    type Python has no way to take yet.
-  - Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()': gives a
-    type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()': gives
+    an iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which
+    has no cute class: '__iter__' goes through the elements where the class
+    has 'at' and 'size'.
+  - Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()': gives an
+    iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
   - Qt's 'QtMetaContainerPrivate::Sequence::~Sequence()': the destructor:
     Python removes its C++ QtMetaContainerPrivate::Sequence by it, and has no
     other use for it.
@@ -285,6 +300,49 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
+  @overload(QMetaSequence, QMetaType, object)
+  def __init__(
+      self,
+      metaSequence: QMetaSequence,
+      metaType: QMetaType,
+      iterable: object,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
+    &metaSequence, QMetaType metaType, void *iterable)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#Sequence
+
+    Parameters
+    ----------
+
+    metaSequence : QMetaSequence
+      Passed on as a value: Qt reads the C++ QMetaSequence, which stays
+      Python's own.
+
+    metaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    iterable : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
+    #      &metaSequence, QMetaType metaType, void *iterable)
+    iterable = self._memoryOf(iterable, None, True)
+    self._noteCreation(Sequence, lambda: Rituals.call(
+        'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERK13QMetaSequence9QMe'
+        'taTypePv',
+        self._valueOf(metaSequence), self._valueOf(metaType), iterable[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,68 +492,99 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   def begin(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Sequence.begin' has no cute function yet. "
         "Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def constBegin(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Sequence.constBegin' has no cute function "
         "yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Sequence::constBegin() const': gives a "
-        "type Python has no way to take yet.")
+        "QtMetaContainerPrivate::Sequence::constBegin() const': gives an "
+        "iterator of C++, "
+        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def constEnd(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Sequence.constEnd' has no cute function "
         "yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Sequence::constEnd() const': gives a type "
-        "Python has no way to take yet.")
+        "QtMetaContainerPrivate::Sequence::constEnd() const': gives an "
+        "iterator of C++, "
+        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def end(*__, **_) -> Never:
     """
     Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QtMetaContainerPrivate::Sequence::ConstIterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Sequence.end' has no cute function yet. "
         "Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def mutableBegin(*__, **_) -> Never:
     """
-    Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()': gives a
-    type Python has no way to take yet.
+    Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()': gives
+    an iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which
+    has no cute class: '__iter__' goes through the elements where the class
+    has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Sequence.mutableBegin' has no cute "
         "function yet. Qt's 'Iterator "
-        "QtMetaContainerPrivate::Sequence::mutableBegin()': gives a type "
-        "Python has no way to take yet.")
+        "QtMetaContainerPrivate::Sequence::mutableBegin()': gives an "
+        "iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def mutableEnd(*__, **_) -> Never:
     """
-    Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()': gives a
-    type Python has no way to take yet.
+    Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()': gives an
+    iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which has
+    no cute class: '__iter__' goes through the elements where the class has
+    'at' and 'size'.
     """
     raise NotImplementedError(
         "'QtMetaContainerPrivate.Sequence.mutableEnd' has no cute function "
         "yet. Qt's 'Iterator "
-        "QtMetaContainerPrivate::Sequence::mutableEnd()': gives a type "
-        "Python has no way to take yet.")
+        "QtMetaContainerPrivate::Sequence::mutableEnd()': gives an iterator "
+        "of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")

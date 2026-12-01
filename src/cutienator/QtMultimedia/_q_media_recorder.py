@@ -206,6 +206,17 @@ class QMediaRecorder(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMediaRecorder'
+  #  The signals Qt declares in QMediaRecorder, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'recorderStateChanged', 'durationChanged', 'actualLocationChanged',
+      'encoderSettingsChanged', 'errorOccurred', 'errorChanged',
+      'metaDataChanged', 'mediaFormatChanged', 'encodingModeChanged',
+      'qualityChanged', 'videoResolutionChanged', 'videoFrameRateChanged',
+      'videoBitRateChanged', 'audioBitRateChanged',
+      'audioChannelCountChanged', 'audioSampleRateChanged',
+      'autoStopChanged',
+  )
 
   #  What C++ makes a QMediaRecorder of, unasked, where a QMediaRecorder is
   #  taken: the one argument of each constructor Qt does not declare

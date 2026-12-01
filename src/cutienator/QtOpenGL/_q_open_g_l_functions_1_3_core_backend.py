@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
@@ -92,7 +93,12 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_1_3_CoreBackend::Functions yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QOpenGLFunctions_1_3_CoreBackend::Functions that Python can read are
+    attributes, 9 in all: 'GetCompressedTexImage', 'CompressedTexSubImage1D',
+    'CompressedTexSubImage2D', 'CompressedTexSubImage3D',
+    'CompressedTexImage1D', 'CompressedTexImage2D', 'CompressedTexImage3D',
+    'SampleCoverage', 'ActiveTexture'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,39 +107,39 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_1_3_CoreBackend::Functions by it, and has no other use
       for it.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLvoid *)
-      QOpenGLFunctions_1_3_CoreBackend::Functions::GetCompressedTexImage':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::GetCompressedTexImage': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLsizei,
       GLenum, GLsizei, const GLvoid *)
       QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexSubImage1D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint,
       GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
       QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexSubImage2D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLint, GLint,
       GLint, GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
       QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexSubImage3D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLsizei,
       GLint, GLsizei, const GLvoid *)
-      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage1D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage1D': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLsizei,
       GLsizei, GLint, GLsizei, const GLvoid *)
-      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage2D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage2D': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLint, GLenum, GLsizei,
       GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
-      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage3D':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLfloat, GLboolean)
-      QOpenGLFunctions_1_3_CoreBackend::Functions::SampleCoverage': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum)
-      QOpenGLFunctions_1_3_CoreBackend::Functions::ActiveTexture': gives a
-      type Python has no way to take yet.
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage3D': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLfloat, GLboolean)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::SampleCoverage': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::ActiveTexture': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -174,12 +180,163 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLFunctions_1_3_CoreBackend::Functions,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    GetCompressedTexImage = Field()
+    CompressedTexSubImage1D = Field()
+    CompressedTexSubImage2D = Field()
+    CompressedTexSubImage3D = Field()
+    CompressedTexImage1D = Field()
+    CompressedTexImage2D = Field()
+    CompressedTexImage3D = Field()
+    SampleCoverage = Field()
+    ActiveTexture = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @GetCompressedTexImage.GET
+    def _getGetCompressedTexImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::GetCompressedTexImage'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      GetCompressedTexImage
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions21GetComp'
+          'ressedTexImage',
+      )
+
+    @CompressedTexSubImage1D.GET
+    def _getCompressedTexSubImage1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+      GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexSubImage1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+      #      GLenum, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      CompressedTexSubImage1D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions23Compres'
+          'sedTexSubImage1D',
+      )
+
+    @CompressedTexSubImage2D.GET
+    def _getCompressedTexSubImage2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLsizei,
+      GLsizei, GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexSubImage2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLsizei,
+      #      GLsizei, GLenum, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      CompressedTexSubImage2D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions23Compres'
+          'sedTexSubImage2D',
+      )
+
+    @CompressedTexSubImage3D.GET
+    def _getCompressedTexSubImage3D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLint, GLint, GLint,
+      GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexSubImage3D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+      #      GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      CompressedTexSubImage3D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions23Compres'
+          'sedTexSubImage3D',
+      )
+
+    @CompressedTexImage1D.GET
+    def _getCompressedTexImage1D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+      GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage1D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+      #      GLint, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      CompressedTexImage1D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions20Compres'
+          'sedTexImage1D',
+      )
+
+    @CompressedTexImage2D.GET
+    def _getCompressedTexImage2D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLsizei,
+      GLsizei, GLint, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage2D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+      #      GLsizei, GLint, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      CompressedTexImage2D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions20Compres'
+          'sedTexImage2D',
+      )
+
+    @CompressedTexImage3D.GET
+    def _getCompressedTexImage3D(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLint, GLenum, GLsizei,
+      GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::CompressedTexImage3D'.
+      """
+      #  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+      #      GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::
+      #      CompressedTexImage3D
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions20Compres'
+          'sedTexImage3D',
+      )
+
+    @SampleCoverage.GET
+    def _getSampleCoverage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLfloat, GLboolean)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::SampleCoverage'.
+      """
+      #  reads the data member void (*)(GLfloat, GLboolean)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::SampleCoverage
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions14SampleC'
+          'overage',
+      )
+
+    @ActiveTexture.GET
+    def _getActiveTexture(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum)
+      QOpenGLFunctions_1_3_CoreBackend::Functions::ActiveTexture'.
+      """
+      #  reads the data member void (*)(GLenum)
+      #      QOpenGLFunctions_1_3_CoreBackend::Functions::ActiveTexture
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions13ActiveT'
+          'exture',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

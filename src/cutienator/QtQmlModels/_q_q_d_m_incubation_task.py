@@ -21,16 +21,19 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..QtCore import QList
 from ..QtQml import QQmlIncubator
+from . import QQmlDelegateModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject
+  from . import QQmlDelegateModelItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QObject = WAIT['QObject']
+  QQmlDelegateModelItem = WAIT['QQmlDelegateModelItem']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,18 +52,16 @@ class QQDMIncubationTask(QQmlIncubator):
   -----------
 
   Every function of Qt's QQDMIncubationTask that has a ritual and that Python
-  can call so far, 2 names in all: 'statusChanged', 'setInitialState'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QQDMIncubationTask that Python can
-  read are attributes, 2 in all: 'incubating', 'vdm'; see the section
-  'NAMESPACE'.
+  can call so far, 3 names in all: 'initializeRequiredProperties',
+  'statusChanged', 'setInitialState'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QQDMIncubationTask that Python can read are attributes, 2 in all:
+  'incubating', 'vdm'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QQmlListCompositor.
+  1 of the 4 functions Qt declares: 1 leans on 'QQmlListCompositor.
 
   What to expect
   --------------
@@ -74,8 +75,8 @@ class QQDMIncubationTask(QQmlIncubator):
     is as in C++.
   - Python never removes the C++ QQDMIncubationTask.
   - Each name of Qt's QQDMIncubationTask that has no cute function yet,
-    '__init__', 'initializeRequiredProperties', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +253,54 @@ class QQDMIncubationTask(QQmlIncubator):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(
+      QQmlDelegateModelItem, QObject, QQmlDelegateModel.DelegateModelAccess,
+  )
+  @overload(
+      QQmlDelegateModelItem, NoneType, QQmlDelegateModel.DelegateModelAccess,
+  )
+  @overload(NoneType, QObject, QQmlDelegateModel.DelegateModelAccess)
+  @overload(NoneType, NoneType, QQmlDelegateModel.DelegateModelAccess)
+  def initializeRequiredProperties(
+      self,
+      modelItemToIncubate: Optional[QQmlDelegateModelItem],
+      object: Optional[QObject],
+      access: QQmlDelegateModel.DelegateModelAccess,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelItem
+    *modelItemToIncubate, QObject *object,
+    QQmlDelegateModel::DelegateModelAccess access)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqdmincubationtask.html
+
+    Parameters
+    ----------
+
+    modelItemToIncubate : Optional[QQmlDelegateModelItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    access : QQmlDelegateModel.DelegateModelAccess
+      Passed on as its number.
+    """
+    #  void QQDMIncubationTask::initializeRequiredProperties(
+    #      QQmlDelegateModelItem *modelItemToIncubate, QObject *object,
+    #      QQmlDelegateModel::DelegateModelAccess access)
+    self.uglySide.call(
+        'ritual_ZN18QQDMIncubationTask28initializeRequiredPropertiesEP21QQm'
+        'lDelegateModelItemP7QObjectN17QQmlDelegateModel19DelegateModelAcce'
+        'ssE',
+        self._addressOf(modelItemToIncubate), self._addressOf(object,
+        'QObject'), access.value,
+    )
+
   @overload(QQmlIncubator.Status)
   def statusChanged(self, status: QQmlIncubator.Status) -> None:
     """
@@ -272,27 +321,6 @@ class QQDMIncubationTask(QQmlIncubator):
         'usE',
         status.value,
     )
-
-  @staticmethod
-  def initializeRequiredProperties(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelItem
-    *modelItemToIncubate, QObject *object,
-    QQmlDelegateModel::DelegateModelAccess access)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    type 'const RequiredPropertiesAndTarget' does not provide a call
-    operator.
-    """
-    raise NotImplementedError(
-        "'QQDMIncubationTask.initializeRequiredProperties' has no cute "
-        "function yet. Qt's 'void "
-        "QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelI"
-        "tem *modelItemToIncubate, QObject *object, "
-        "QQmlDelegateModel::DelegateModelAccess access)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: type 'const RequiredPropertiesAndTarget' does not "
-        "provide a call operator.")
 
 
 #  Qt's 'QList<QQDMIncubationTask *>': the list of QQDMIncubationTask, which

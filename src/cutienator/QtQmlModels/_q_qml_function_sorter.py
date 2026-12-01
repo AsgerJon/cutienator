@@ -18,19 +18,20 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QObject
 from ..QtQml import QQmlParserStatus
+from . import QQmlSorterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QModelIndex, QObject, QPartialOrdering
+  from ..QtCore import QMetaObject, QModelIndex, QPartialOrdering
   from . import QQmlFunctionSorterPrivate, QQmlSortFilterProxyModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
-  QObject = WAIT['QObject']
   QQmlSortFilterProxyModel = WAIT['QQmlSortFilterProxyModel']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -38,10 +39,15 @@ else:
 NoneType = type(None)
 
 
-class QQmlFunctionSorter(QQmlParserStatus):
+class QQmlFunctionSorter(QQmlSorterBase, QQmlParserStatus):
   """
   The cute side of Qt's QQmlFunctionSorter: a plain Python object standing in
   front of one C++ QQmlFunctionSorter.
+
+  It is built on the cute 'QQmlSorterBase', as Qt's QQmlFunctionSorter is
+  built on Qt's QQmlSorterBase, and has everything that class has. It is
+  built on the cute 'QQmlParserStatus' as well, as Qt's QQmlFunctionSorter is
+  built on Qt's QQmlParserStatus too, and has everything that class has.
 
   What exists
   -----------

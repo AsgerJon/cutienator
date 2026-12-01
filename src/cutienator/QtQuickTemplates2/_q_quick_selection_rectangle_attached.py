@@ -142,6 +142,9 @@ class QQuickSelectionRectangleAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSelectionRectangleAttached'
+  #  The signals Qt declares in QQuickSelectionRectangleAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('controlChanged', 'draggingChanged')
 
   #  What C++ makes a QQuickSelectionRectangleAttached of, unasked, where a
   #  QQuickSelectionRectangleAttached is taken: the one argument of each

@@ -249,9 +249,14 @@ class FunctionPlan:
         return own
       selfPassed = own['passed']
     sourceNames = self._findSourceNames()
+    #  A name from Qt's source that the header gives another argument
+    #  already is not taken: Python refuses two arguments of one name.
+    headerNames = {argument['name'] for argument in arguments}
     while arguments:
       argument = arguments.pop(0)
       named = self._nameFromSource(argument, sourceNames)
+      if named in headerNames:
+        named = None
       if named is not None:
         argument = dict(argument, name=named)
       passing = argument['passing']
@@ -472,7 +477,13 @@ class FunctionPlan:
     if kind == 'number':
       number = passing['className']
       if number == 'char':
-        return 'takes a single letter as C has it'
+        infoSpec = """A single letter, a 'str' of one letter, passed on
+        as the one byte C has for it."""
+        return dict(
+            record, kind='letter', entry='str', annotation='str',
+            passed="%s.encode('latin-1')" % name,
+            words=' '.join(infoSpec.split()),
+        )
       annotation = PYTHON_NUMBERS.get(number, 'int')
       return dict(
           record, entry=annotation, annotation=annotation, passed=name,
@@ -508,6 +519,28 @@ class FunctionPlan:
           passed='%s.value' % name, words='Passed on as its number.',
           enumGenerator=found['generator'], key='enum %s' % enumName,
       )
+    if kind == 'duration':
+      annotation = 'float' if passing['word'] == 'double' else 'int'
+      infoSpec = """A span of time, as the number of its steps, each
+      step as long as Qt's '%s' says. Passed on as it is."""
+      return dict(
+          record, entry=annotation, annotation=annotation, passed=name,
+          words=' '.join((infoSpec % passing['className']).split()),
+      )
+    if kind in ('raw address', 'function address'):
+      return self._planRawAddress(argument, record, helper)
+    if kind == 'path':
+      viewer._note('top', 'os')
+      infoSpec = """A path, a str or any os.PathLike, as a
+      'pathlib.Path': passed on as its text, of which the path of C++
+      is made for the call."""
+      return dict(
+          record, entry='object', annotation='str',
+          passed='os.fsdecode(%s)' % name, key='object',
+          words=' '.join(infoSpec.split()),
+      )
+    if kind == 'optional':
+      return self._planOptional(argument, record, helper)
     if kind == 'map':
       found = viewer._findMap(passing['mapped'])
       if isinstance(found, str):
@@ -541,10 +574,13 @@ class FunctionPlan:
     if kind in ('address', 'value'):
       if kind == 'address':
         pointed = argument['plain'][:-2]
+        if '*' in pointed:
+          #  An address of addresses, as 'GLvoid *const *'.
+          return self._planRawAddress(argument, record, helper)
         readOnly = pointed.startswith('const ')
         if readOnly:
           pointed = pointed[6:]
-        numbers = self._planNumbers(record, pointed, readOnly)
+        numbers = self._planNumbers(record, pointed, readOnly, helper)
         if numbers is not None:
           return numbers
       else:
@@ -552,6 +588,10 @@ class FunctionPlan:
       found = viewer.getCuteName(pointed).findClassEntry()
       if isinstance(found, str):
         return found
+      if found is None and kind == 'address':
+        #  An address of something no cute class stands for, as a
+        #  'struct wl_resource *' of Wayland: an address as a number.
+        return self._planHandle(record, pointed)
       if found is None:
         return "names '%s', which has no cute class yet" % pointed
       #  A class other classes are built on beside another is named, so
@@ -577,46 +617,192 @@ class FunctionPlan:
       return self._planChanged(argument, record)
     if kind == 'reference':
       return self._planReference(argument, record, helper)
-    return 'takes a type Python has no way to hand over yet'
+    return self._findHeldReason(passing, 'takes')
 
   def _planNumbers(
       self,
       record: Record,
       pointed: str,
       readOnly: bool,
+      helper: str,
   ) -> Any:
     """
-    Says how the address of numbers looks in Python, as 'const GLfloat
-    *values' or 'const float *values' of 'QMatrix4x4': a list of
-    numbers, which is made into numbers as C has them for the call, and
-    whose address Qt is handed. Qt reads as many as it needs, as in C++.
-    None for the address of anything but numbers. The address of numbers
-    Qt writes is refused: Python cannot know how many Qt writes there.
+    Says how the address of numbers, or of memory of no type, looks in
+    Python, as 'const GLfloat *values' of 'QOpenGLFunctions' or 'const
+    void *data': memory, see '_planMemory'. A list of numbers is made
+    into numbers as C has them where their size is the same on every
+    system, and text is taken where the numbers are letters. None for
+    the address of anything but numbers or 'void'.
     """
     viewer = self.getViewer()
     generator = viewer.getRitualGenerator()
     number = generator._followAliases(pointed.strip())
+    if number == 'void':
+      return self._planMemory(record, '', readOnly, helper)
     if number not in NumberExpert.getNumberTypes():
       return None
-    if not readOnly:
-      infoSpec = """takes the address of numbers Qt writes, '%s', and
-      Python cannot know how many Qt writes there"""
-      return ' '.join((infoSpec % pointed).split())
     word = NumberExpert.findNumberWord(pointed.strip(), number)
-    maker = CTYPES_NUMBERS.get(word)
-    if maker is None:
-      infoSpec = """takes the address of numbers, '%s', whose size is
-      not the same on every system"""
-      return ' '.join((infoSpec % pointed).split())
-    viewer._note('top', 'ctypes')
-    infoSpec = """A list of numbers, passed on as Qt takes it: where
-    the numbers begin. Qt reads as many as it needs, as in C++."""
+    if word == 'char':
+      return self._planMemory(record, 'c_char', readOnly, helper)
+    return self._planMemory(
+        record, CTYPES_NUMBERS.get(word, ''), readOnly, helper)
+
+  def _planMemory(
+      self,
+      record: Record,
+      maker: str,
+      readOnly: bool,
+      helper: str,
+  ) -> Record:
+    """
+    Says how an address of memory Qt reads or writes looks in Python,
+    as 'const void *data' or 'GLint *params': any object holding memory
+    by the buffer protocol, as bytes, a bytearray, a memoryview, an
+    array.array or an array of numpy. The memory is not copied where it
+    can be written, and Qt is handed where it begins. Memory Qt writes
+    has to be writable, and as large as Qt needs: Python cannot know
+    how much Qt writes, so the caller sizes it. An int is an address
+    passed on as it is, and None no address. 'CuteMixin._memoryOf'
+    does the work, and keeps what it made for the call.
+
+    Parameters
+    ----------
+
+    maker : str
+      The 'ctypes' number of the numbers there, as 'c_float', by which
+      a list or tuple of numbers is made into numbers as C has them; ''
+      where no list is taken, as for 'void' and for numbers of another
+      size on each system. 'c_char' takes text too, and 'c_char_p' a
+      list of texts.
+    """
+    name = record['name']
+    if maker:
+      self.getViewer()._note('top', 'ctypes')
+    words = []  # type: List[str]
+    if readOnly:
+      words.append("""Memory Qt reads: any object with the buffer
+      protocol, as bytes, a bytearray, a memoryview or an array.array.
+      Qt is handed where it begins and reads as much as it needs, as in
+      C++.""")
+    else:
+      words.append("""Memory Qt writes: a writable object with the
+      buffer protocol, as a bytearray, a writable memoryview or an
+      array.array, as large as Qt needs: Python cannot know how much Qt
+      writes there. Qt is handed where it begins.""")
+    if maker == 'c_char' and readOnly:
+      words.append("""A str is passed on as its bytes in UTF-8, with a
+      zero byte after them.""")
+    elif maker == 'c_char_p':
+      words.append("""A list or tuple of texts, each a str or bytes, is
+      passed on as the addresses of the texts, each ending in a zero
+      byte.""")
+    elif maker and readOnly:
+      words.append("""A list or tuple of numbers is made into numbers as
+      C has them for the call.""")
+    words.append("""An int is taken as an address and passed on as it
+    is, and None as no address.""")
+    made = 'ctypes.%s' % maker if maker else 'None'
     return dict(
-        record, kind='numbers', entry='list', annotation='list',
-        passed='ctypes.addressof(%s)' % record['name'],
-        maker='ctypes.%s' % maker, words=' '.join(infoSpec.split()),
-        key='numbers %s' % word,
+        record, kind='memory', entry='object', annotation='object',
+        passed='%s[0]' % name, key='object',
+        memory='%s._memoryOf(%s, %s, %s)' % (
+            helper, name, made, 'False' if readOnly else 'True'),
+        words=' '.join(' '.join(words).split()),
     )
+
+  def _planOptional(
+      self,
+      argument: Record,
+      record: Record,
+      helper: str,
+  ) -> Any:
+    """
+    Says how a value that may be there or not looks in Python, as the
+    'std::optional<QFile::Permissions>' of 'QDir::mkdir': the value,
+    as the type inside would look alone, or None for none. A value of a
+    class is passed on by its address; a number, an enum or flags as
+    the address of its number as 'OptionalExpert' has it, made for the
+    call by 'CuteMixin._memoryOf'.
+    """
+    passing, name = argument['passing'], record['name']
+    inner = passing['inner']
+    planned = self._planParameter(dict(
+        argument, passing=inner, plain=inner['plain'],
+        written=inner['written']), helper == 'CuteMixin')
+    if isinstance(planned, str):
+      return planned
+    planned = dict(planned, kind='optional', nullable=True)
+    if inner['kind'] == 'value':
+      planned['passed'] = 'None if %s is None else %s' % (
+          name, planned['passed'])
+      return planned
+    maker = dict(
+        double='c_double', bool='c_bool', **{
+            'unsigned long long': 'c_ulonglong', 'long long': 'c_longlong',
+        })[passing['held']]
+    self.getViewer()._note('top', 'ctypes')
+    number = name if inner['kind'] == 'number' else '%s.value' % name
+    planned['passed'] = '%s[0]' % name
+    planned['memory'] = '%s._memoryOf(None if %s is None else [%s], %s)' % (
+        helper, name, number, 'ctypes.%s' % maker)
+    return planned
+
+  @staticmethod
+  def _planHandle(record: Record, pointed: str) -> Record:
+    """
+    Says how an address of something no cute class stands for looks in
+    Python, as 'struct wl_resource *', OpenGL's 'GLsync' or the address
+    of a function: a number, passed on as it is, or None for no
+    address. What lies there is for whoever got the address to know.
+    """
+    infoSpec = """The address of a '%s', which no cute class stands
+    for, as a number: an int, passed on as it is."""
+    return dict(
+        record, kind='handle', entry='int', annotation='int',
+        passed=record['name'], nullable=True, key='int',
+        words=' '.join((infoSpec % pointed.strip()).split()),
+    )
+
+  def _planRawAddress(
+      self,
+      argument: Record,
+      record: Record,
+      helper: str,
+  ) -> Any:
+    """
+    Says how an address 'RawAddressExpert' or 'FunctionAddressExpert'
+    passes looks in Python. An address that may not change itself, as
+    'const QOpenGLPixelTransferOptions *const', is an address as any
+    other. A thing of the system that is an address by its name, as
+    'GLsync', and the address of a function, are numbers; see
+    '_planHandle'. An address of addresses, as 'void **' or 'const
+    GLchar *const *', is memory holding addresses, see '_planMemory':
+    a list or tuple of texts is taken for addresses of letters, and of
+    numbers for any other.
+    """
+    plain = argument['plain'].strip()
+    if argument['passing']['kind'] == 'function address':
+      return self._planHandle(record, plain)
+    if not plain.endswith('*') and not plain.endswith('const'):
+      return self._planHandle(record, plain)
+    bare = re.sub(r'\*\s*const$', '*', plain).strip()
+    if bare.count('*') == 1:
+      plainArgument = dict(argument, plain=bare)
+      return self._planParameter(
+          dict(plainArgument, passing=dict(
+              argument['passing'], kind='address')),
+          helper == 'CuteMixin')
+    inner = bare[:-1].strip()
+    readOnly = inner.endswith('const')
+    if readOnly:
+      inner = inner[:-5].strip()
+    pointed = inner[:-1].strip() if inner.endswith('*') else ''
+    if pointed.startswith('const '):
+      pointed = pointed[6:]
+    generator = self.getViewer().getRitualGenerator()
+    letters = generator._followAliases(pointed) == 'char'
+    maker = 'c_char_p' if letters and readOnly else 'c_void_p'
+    return self._planMemory(record, maker, readOnly, helper)
 
   def _planChanged(self, argument: Record, record: Record) -> Any:
     """
@@ -694,9 +880,12 @@ class FunctionPlan:
         holder=found['holder'], key='class %s' % pointed, reference=True,
     )
 
-  def _planGiving(self, static: bool) -> Any:
+  def _planGiving(self, static: bool, giving: Optional[Record] = None
+                  ) -> Any:
     """
-    Says how what a Qt function gives looks in Python.
+    Says how what a Qt function gives looks in Python: what the plan
+    gives, or 'giving' where it is given, as the type inside a
+    'std::optional'.
 
     Returns
     -------
@@ -708,15 +897,30 @@ class FunctionPlan:
       'name' and 'late'.
     """
     viewer, plan = self.getViewer(), self.getPlan()
-    giving = plan['giving']
+    giving = plan['giving'] if giving is None else giving
     kind = giving['kind']
     if kind == 'nothing':
       return dict(kind=kind, annotation='None', words='')
     if kind == 'number':
       annotation = PYTHON_NUMBERS.get(giving['className'], 'int')
       if giving['className'] == 'char':
-        return 'gives a single letter as C has it'
+        words = 'The letter Qt gave back, of the one byte C has for it.'
+        return dict(kind='letter', annotation='str', words=words)
       return dict(kind=kind, annotation=annotation, words='')
+    if kind == 'duration':
+      annotation = 'float' if giving['word'] == 'double' else 'int'
+      infoSpec = """The span of time Qt gave back, as the number of its
+      steps, each step as long as Qt's '%s' says."""
+      return dict(kind='number', annotation=annotation, words=' '.join(
+          (infoSpec % giving['className']).split()))
+    if kind in ('raw address', 'function address'):
+      return self._planGivenHandle(
+          viewer.getRitualGenerator()._followAliases(giving['written']))
+    if kind == 'path':
+      return dict(kind='text', annotation='str',
+                  words='The path Qt gave back, as its text.')
+    if kind == 'optional':
+      return self._planGivenOptional(static, giving)
     if kind in ('text', 'view'):
       words = 'The text Qt gave back.'
       return dict(kind='text', annotation='str', words=words)
@@ -790,9 +994,16 @@ class FunctionPlan:
         pointed = viewer.getRitualGenerator()._followAliases(pointed)
       else:
         pointed = giving['className']
+      if kind == 'address':
+        number = viewer.getRitualGenerator()._followAliases(pointed)
+        if number == 'void' or number in NumberExpert.getNumberTypes():
+          #  The address of numbers, or of memory of no type.
+          return self._planGivenHandle(giving['written'])
       found = viewer.getCuteName(pointed).findClassEntry()
       if isinstance(found, str):
         return found.replace('names', 'gives', 1)
+      if found is None and kind == 'address':
+        return self._planGivenHandle(giving['written'])
       if found is None:
         return "gives '%s', which has no cute class yet" % pointed
       if kind == 'value' and not viewer._canBeOwned(pointed):
@@ -817,7 +1028,75 @@ class FunctionPlan:
       )
     if kind == 'reference':
       return self._planGivenReference(giving)
+    return self._findHeldReason(giving, 'gives')
+
+  def _findHeldReason(self, passing: Record, how: str) -> str:
+    """
+    Says why a type Python has no way to hand over or take is refused,
+    as 'how' ('takes' or 'gives') says: a binding of Qt's properties,
+    'QBindable<T>', is read and written by the property's own getter
+    and setter; an iterator of C++ is gone through by '__iter__' where
+    the class has 'at' and 'size'; any other in general words.
+    """
+    className = passing.get('className', '') or ''
+    if className.startswith('QBindable<'):
+      infoSpec = """%s a binding of Qt's properties, '%s', which has no
+      cute class: the property is read and written by its own getter and
+      setter"""
+      return ' '.join((infoSpec % (how, className)).split())
+    if re.search(r'(?:^|::)(?:const_)?(?:reverse_)?(?:key_value_)?'
+                 r'[Ii]terator$|Iterator$', className):
+      infoSpec = """%s an iterator of C++, '%s', which has no cute
+      class: '__iter__' goes through the elements where the class has
+      'at' and 'size'"""
+      return ' '.join((infoSpec % (how, className)).split())
+    if how == 'takes':
+      return 'takes a type Python has no way to hand over yet'
     return 'gives a type Python has no way to take yet'
+
+  def _planGivenOptional(self, static: bool, giving: Record) -> Any:
+    """
+    Says how a value that may be there or not, which a Qt function
+    gives, looks in Python: the value, as the type inside would look
+    alone, or None for none. 'OptionalExpert' gives the address of
+    the value, or of its number, and no address for none.
+    """
+    inner = giving['inner']
+    planned = self._planGiving(static, dict(inner, written=inner['written']))
+    if isinstance(planned, str):
+      return planned
+    viewer = self.getViewer()
+    viewer._note('typing', 'Optional')
+    annotation = 'Optional[%s]' % planned['annotation']
+    words = '%s None where Qt gave back none.' % (
+        planned['words'] or 'What Qt gave back.')
+    if inner['kind'] == 'value':
+      return dict(planned, kind='optional value', annotation=annotation,
+                  words=words)
+    maker = dict(
+        double='c_double', bool='c_bool', **{
+            'unsigned long long': 'c_ulonglong', 'long long': 'c_longlong',
+        })[giving['held']]
+    viewer._note('top', 'ctypes')
+    reader = 'ctypes.%s.from_address(address).value' % maker
+    made = planned['maker'] if inner['kind'] in ('enum', 'flags') else ''
+    return dict(planned, kind='optional number', annotation=annotation,
+                words=words, reader=reader, made=made)
+
+  def _planGivenHandle(self, written: str) -> Record:
+    """
+    Says how an address Qt gives of something no cute class stands for
+    looks in Python, as the 'void *' of 'QOpenGLBuffer::map' or OpenGL's
+    'GLsync': a number, the address as it is, or None for no address.
+    What lies there is for the caller to know.
+    """
+    self.getViewer()._note('typing', 'Optional')
+    infoSpec = """The address Qt gave back, a '%s', as a number; None
+    when Qt gave back no address."""
+    return dict(
+        kind='handle', annotation='Optional[int]',
+        words=' '.join((infoSpec % written.strip()).split()),
+    )
 
   def _planGivenReference(self, giving: Record) -> Any:
     """

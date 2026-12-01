@@ -1,0 +1,87 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qquickpositioners_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QQuickBasePositioner14PositionedItemC1EP10QQuickItem": [
+      "address", "address"
+    ],
+    "ritual_ZNK20QQuickBasePositioner14PositionedItemeqERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK20QQuickBasePositioner14PositionedItemeqEPK10QQuickItem": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK20QQuickBasePositioner14PositionedItem5itemXEv": [
+      "double", "address"
+    ],
+    "ritual_ZNK20QQuickBasePositioner14PositionedItem5itemYEv": [
+      "double", "address"
+    ],
+    "ritual_ZN20QQuickBasePositioner14PositionedItem6moveToERK7QPointF": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN20QQuickBasePositioner14PositionedItem24transitionNextRepositionEP26QQuickItemViewTransitionerNS1_14TransitionTypeEb": [
+      "nothing", "address", "address", "int", "bool"
+    ],
+    "ritual_ZN20QQuickBasePositioner14PositionedItem17prepareTransitionEP26QQuickItemViewTransitionerRK6QRectF": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QQuickBasePositioner14PositionedItem15startTransitionEP26QQuickItemViewTransitioner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN20QQuickBasePositioner14PositionedItem13updatePaddingEdddd": [
+      "nothing", "address", "double", "double", "double", "double"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem4item": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem5index": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem5isNew": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem5isNew": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem9isVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem9isVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem10topPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem10topPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem11leftPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem11leftPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem12rightPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem12rightPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickBasePositioner14PositionedItem13bottomPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickBasePositioner14PositionedItem13bottomPadding": [
+      "nothing", "address", "double"
+    ]
+  }
+}

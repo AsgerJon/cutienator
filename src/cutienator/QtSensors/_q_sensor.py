@@ -260,6 +260,16 @@ class QSensor(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSensor'
+  #  The signals Qt declares in QSensor, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'busyChanged', 'activeChanged', 'readingChanged', 'sensorError',
+      'availableSensorsChanged', 'alwaysOnChanged', 'dataRateChanged',
+      'skipDuplicatesChanged', 'axesOrientationModeChanged',
+      'currentOrientationChanged', 'userOrientationChanged',
+      'maxBufferSizeChanged', 'efficientBufferSizeChanged',
+      'bufferSizeChanged', 'identifierChanged',
+  )
 
   #  A C++ QSensor Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

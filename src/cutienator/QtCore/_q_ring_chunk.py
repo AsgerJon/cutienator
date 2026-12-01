@@ -60,8 +60,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QRingChunk::QRingChunk(QByteArray &&qba)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'char *QRingChunk::data()': gives 'char', which has no cute class
-    yet.
+  - Qt's 'char *QRingChunk::data()': takes in Python what 'const char
+    *QRingChunk::data() const' takes.
   - Qt's 'void QRingChunk::assign(QByteArray &&qba)': takes a type Python has
     no way to hand over yet.
   - Qt's 'QRingChunk::~QRingChunk()': the destructor: Python removes its C++

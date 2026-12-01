@@ -29,14 +29,13 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QCaseSensitiveLatin1Hash yet. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Every function of Qt's QtPrivate::QCaseSensitiveLatin1Hash that has a
+  ritual and that Python can call so far, 1 name in all: '__call__'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::size_t QtPrivate::QCaseSensitiveLatin1Hash::operator()(char c)
-    const': takes a single letter as C has it.
   - Qt's 'QtPrivate::QCaseSensitiveLatin1Hash::~QCaseSensitiveLatin1Hash()':
     the destructor: Python removes its C++
     QtPrivate::QCaseSensitiveLatin1Hash by it, and has no other use for it.
@@ -108,6 +107,29 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QCaseSensitiveLatin1Hash:
     """As '__copy__': C++ copies a QtPrivate::QCaseSensitiveLatin1Hash whole."""
     return QCaseSensitiveLatin1Hash(self)
+
+  @overload(str)
+  def __call__(self, c: str) -> int:
+    """
+    Calls Qt's 'std::size_t
+    QtPrivate::QCaseSensitiveLatin1Hash::operator()(char c) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcasesensitivelatin1hash.html#operator()
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  std::size_t QtPrivate::QCaseSensitiveLatin1Hash::operator()(char c)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK9QtPrivate24QCaseSensitiveLatin1HashclEc',
+        c.encode('latin-1'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

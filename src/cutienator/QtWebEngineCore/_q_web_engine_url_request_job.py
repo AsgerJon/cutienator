@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -48,8 +49,9 @@ class QWebEngineUrlRequestJob(QObject):
   Every function of Qt's QWebEngineUrlRequestJob that has a ritual and that
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'requestUrl',
   'requestMethod', 'initiator', 'requestBody', 'reply', 'fail', 'redirect'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QWebEngineUrlRequestJob that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,14 +68,9 @@ class QWebEngineUrlRequestJob(QObject):
   - Qt's 'void QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
     QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) const':
     names 'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::
-    URLRequestCustomJobDelegate *a0)': names
-    'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute class
-    yet.
-  - Qt's 'reads the data member QtWebEngineCore::URLRequestCustomJobDelegate
-    * QWebEngineUrlRequestJob::d_ptr': gives
-    'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute class
-    yet.
+  - Qt's 'writes the data member QtWebEngineCore::URLRequestCustomJobDelegate
+    * QWebEngineUrlRequestJob::d_ptr': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -95,8 +92,8 @@ class QWebEngineUrlRequestJob(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebEngineUrlRequestJob that has no cute function yet,
-    '__init__', 'requestHeaders', 'setAdditionalResponseHeaders', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'requestHeaders', 'setAdditionalResponseHeaders', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineUrlRequestJob, each a class in here
@@ -181,12 +178,28 @@ class QWebEngineUrlRequestJob(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineUrlRequestJob, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::URLRequestCustomJobDelegate *
+    QWebEngineUrlRequestJob::d_ptr'.
+    """
+    #  reads the data member QtWebEngineCore::URLRequestCustomJobDelegate *
+    #      QWebEngineUrlRequestJob::d_ptr
+    return self.uglySide.call('ritual_get_23QWebEngineUrlRequestJob5d_ptr')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -307,20 +320,32 @@ class QWebEngineUrlRequestJob(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, p: Optional[int]) -> None:
     """
-    Qt's 'QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::
-    URLRequestCustomJobDelegate *a0)': names
-    'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute class
-    yet.
+    Notes what was given, for Qt's
+    'QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::
+    URLRequestCustomJobDelegate *a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineurlrequestjob.html
+
+    Parameters
+    ----------
+
+    p : Optional[int]
+      The address of a 'QtWebEngineCore::URLRequestCustomJobDelegate', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QWebEngineUrlRequestJob.__init__' has no cute function yet. Qt's "
-        "'QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::"
-        "URLRequestCustomJobDelegate *a0)': names "
-        "'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute "
-        "class yet.")
+    #  QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(
+    #      QtWebEngineCore::URLRequestCustomJobDelegate *a0)
+    self._noteCreation(QWebEngineUrlRequestJob, lambda: Rituals.call(
+        'ritual_ZN23QWebEngineUrlRequestJobC1EPN15QtWebEngineCore27URLReque'
+        'stCustomJobDelegateE',
+        p,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

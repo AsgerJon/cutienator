@@ -14,16 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..QtCore import QList
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QChar
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSimpleTextCodec(QTextCodec):
@@ -38,22 +49,17 @@ class QSimpleTextCodec(QTextCodec):
   -----------
 
   Every function of Qt's QSimpleTextCodec that has a ritual and that Python
-  can call so far, 3 names in all: 'name', 'aliases', 'mibEnum'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QSimpleTextCodec that Python can read
-  are attributes, 1 in all: 'forwardIndex'; see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'convertToUnicode', 'convertFromUnicode',
+  'name', 'aliases', 'mibEnum'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QSimpleTextCodec that Python can read are attributes, 1 in all:
+  'forwardIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSimpleTextCodec::~QSimpleTextCodec()': the destructor: Python
     never removes a C++ QSimpleTextCodec.
-  - Qt's 'QString QSimpleTextCodec::convertToUnicode(const char *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
-  - Qt's 'QByteArray QSimpleTextCodec::convertFromUnicode(const QChar *a0,
-    int a1, ConverterState *a2) const': names 'QTextCodec::ConverterState',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -118,6 +124,90 @@ class QSimpleTextCodec(QTextCodec):
     """
     #  reads the data member int QSimpleTextCodec::forwardIndex
     return self.uglySide.call('ritual_get_16QSimpleTextCodec12forwardIndex')
+
+  @overload(bytes, int)
+  @overload(bytes, NoneType)
+  def convertToUnicode(self, chars: bytes, a2: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QSimpleTextCodec::convertToUnicode(const char *a0,
+    int a1, ConverterState *a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsimpletextcodec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    a2 : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QSimpleTextCodec::convertToUnicode(const char *a0, int a1,
+    #      ConverterState *a2) const
+    return self.uglySide.call(
+        'ritual_ZNK16QSimpleTextCodec16convertToUnicodeEPKciPN20QStringConv'
+        'erterBase5StateE',
+        chars, len(chars), a2,
+    )
+
+  @overload(QChar, int, int)
+  @overload(QChar, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def convertFromUnicode(
+      self,
+      in_: Optional[QChar],
+      length: int,
+      state: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSimpleTextCodec::convertFromUnicode(const QChar
+    *a0, int a1, ConverterState *a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsimpletextcodec.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    in_ : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    length : int
+      Passed on as it is.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSimpleTextCodec::convertFromUnicode(const QChar *a0, int
+    #      a1, ConverterState *a2) const
+    address = self.uglySide.call(
+        'ritual_ZNK16QSimpleTextCodec18convertFromUnicodeEPK5QChariPN20QStr'
+        'ingConverterBase5StateE',
+        self._addressOf(in_), length, state,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def name(self) -> QByteArray:
     """

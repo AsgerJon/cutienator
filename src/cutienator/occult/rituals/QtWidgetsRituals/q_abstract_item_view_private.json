@@ -599,6 +599,12 @@
     ],
     "ritual_set_24QAbstractItemViewPrivate17scollerConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QAbstractItemViewPrivate23columnsAboutToBeRemovedERK11QModelIndexii": [
+      "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_own_ZNK24QAbstractItemViewPrivate8positionERK6QPointRK5QRectRK11QModelIndex": [
+      "int", "address", "address", "address", "address"
     ]
   }
 }

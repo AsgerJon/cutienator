@@ -112,6 +112,16 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
   #  here as in C++, and the names Qt has for the combinations of its flags
   #  enums.
 
+  class SatelliteInfoParseStatus(CuteNum):
+    """
+    The enum 'QNmeaSatelliteInfoSource::SatelliteInfoParseStatus' of Qt, with
+    the 3 names Qt gives in it.
+    """
+
+    NotParsed = Kee[int](0)
+    PartiallyParsed = Kee[int](1)
+    FullyParsed = Kee[int](2)
+
   class UpdateMode(CuteNum, scoped=True):
     """
     The enum 'QNmeaSatelliteInfoSource::UpdateMode' of Qt, with the 2 names

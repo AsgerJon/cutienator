@@ -52,16 +52,16 @@ class QQuickListView(QQuickItemView):
   -----------
 
   Every function of Qt's QQuickListView that has a ritual and that Python can
-  call so far, 40 names in all: 'metaObject', 'tr', 'spacing', 'setSpacing',
-  'orientation', 'setOrientation', 'sectionCriteria', 'currentSection',
-  'setHighlightFollowsCurrentItem', 'highlightMoveVelocity',
-  'setHighlightMoveVelocity', 'highlightResizeVelocity',
-  'setHighlightResizeVelocity', 'highlightResizeDuration',
-  'setHighlightResizeDuration', 'setHighlightMoveDuration', 'snapMode',
-  'setSnapMode', 'headerPositioning', 'setHeaderPositioning',
-  'footerPositioning', 'setFooterPositioning', 'qmlAttachedProperties',
-  'incrementCurrentIndex', 'decrementCurrentIndex', 'spacingChanged',
-  'orientationChanged', 'currentSectionChanged',
+  call so far, 41 names in all: 'metaObject', 'tr', 'd_func', 'spacing',
+  'setSpacing', 'orientation', 'setOrientation', 'sectionCriteria',
+  'currentSection', 'setHighlightFollowsCurrentItem',
+  'highlightMoveVelocity', 'setHighlightMoveVelocity',
+  'highlightResizeVelocity', 'setHighlightResizeVelocity',
+  'highlightResizeDuration', 'setHighlightResizeDuration',
+  'setHighlightMoveDuration', 'snapMode', 'setSnapMode', 'headerPositioning',
+  'setHeaderPositioning', 'footerPositioning', 'setFooterPositioning',
+  'qmlAttachedProperties', 'incrementCurrentIndex', 'decrementCurrentIndex',
+  'spacingChanged', 'orientationChanged', 'currentSectionChanged',
   'highlightMoveVelocityChanged', 'highlightResizeVelocityChanged',
   'highlightResizeDurationChanged', 'snapModeChanged',
   'headerPositioningChanged', 'footerPositioningChanged', 'viewportMoved',
@@ -75,10 +75,8 @@ class QQuickListView(QQuickItemView):
     inner workings.
   - Qt's 'int QQuickListView::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickListViewPrivate *QQuickListView::d_func()': gives
-    'QQuickListViewPrivate', which has no cute class yet.
-  - Qt's 'const QQuickListViewPrivate *QQuickListView::d_func() const': gives
-    'QQuickListViewPrivate', which has no cute class yet.
+  - Qt's 'const QQuickListViewPrivate *QQuickListView::d_func() const': takes
+    in Python what 'QQuickListViewPrivate *QQuickListView::d_func()' takes.
   - Qt's 'void QQuickListView::qt_qmlMarker_attached()': one of Qt's own
     inner workings.
   - Qt's 'QQuickListView::~QQuickListView()': the destructor: Python never
@@ -237,6 +235,14 @@ class QQuickListView(QQuickItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickListView'
+  #  The signals Qt declares in QQuickListView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'spacingChanged', 'orientationChanged', 'currentSectionChanged',
+      'highlightMoveVelocityChanged', 'highlightResizeVelocityChanged',
+      'highlightResizeDurationChanged', 'snapModeChanged',
+      'headerPositioningChanged', 'footerPositioningChanged',
+  )
 
   #  What C++ makes a QQuickListView of, unasked, where a QQuickListView is
   #  taken: the one argument of each constructor Qt does not declare
@@ -695,6 +701,22 @@ class QQuickListView(QQuickItemView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickListViewPrivate *QQuickListView::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicklistview.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickListViewPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickListViewPrivate *QQuickListView::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickListView6d_funcEv')
 
   def sectionCriteria(self) -> Optional[QQuickViewSection]:
     """

@@ -12,6 +12,7 @@ QQmlTypeData binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,13 +23,18 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import QQmlDataBlob, QQmlNotifyingBlob, QQmlPrivate, QV4
+from . import QQmlDataBlob, QQmlNotifyingBlob, QQmlPrivate, QQmlType, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QByteArray
-  from . import QQmlType
+  from ..QtCore import QByteArray, QTypeRevision
+  from . import QQmlError
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTypeRevision = WAIT['QTypeRevision']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,22 +53,32 @@ class QQmlTypeData(QQmlNotifyingBlob):
   -----------
 
   Every function of Qt's QQmlTypeData that has a ritual and that Python can
-  call so far, 15 names in all: 'tr', 'compilationUnit', 'qmlType',
+  call so far, 23 names in all: 'tr', 'compilationUnit', 'qmlType',
   'typeClassName', 'backupSourceCode', 'done', 'dataReceived',
   'initializeFromCachedUnit', 'allDependenciesDone', 'stringAt',
-  'checkScripts', 'checkDependencies', 'createError',
-  'checkCompositeSingletons', 'createQQmlType'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QQmlTypeData that Python can read are attributes, 8 in all:
-  'm_backupSourceCode', 'm_typeReferences', 'm_scripts',
-  'm_compositeSingletons', 'm_typesResolved', 'm_qmlType', 'm_typeClassName',
-  'm_implicitImportLoaded'; see the section 'NAMESPACE'.
+  'tryLoadFromDiskCache', 'loadFromSource', 'continueLoadFromIR',
+  'resolveTypes', 'buildTypeResolutionCaches', 'resolveType',
+  'loadImplicitImport', 'checkScripts', 'checkDependencies', 'createError',
+  'checkCompositeSingletons', 'createQQmlType', 'rebuildFromSource'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QQmlTypeData that Python can read
+  are attributes, 8 in all: 'm_backupSourceCode', 'm_typeReferences',
+  'm_scripts', 'm_compositeSingletons', 'm_typesResolved', 'm_qmlType',
+  'm_typeClassName', 'm_implicitImportLoaded'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlTypeData::~QQmlTypeData()': the destructor: Python never
     removes a C++ QQmlTypeData.
+  - Qt's 'bool QQmlTypeData::loadFromDiskCache(const
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
+  - Qt's 'void QQmlTypeData::restoreIR(const
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'void QQmlTypeData::scriptImported(const
     QQmlRefPointer<QQmlScriptBlob> &blob, const QV4::CompiledData::Location
     &location, const QString &nameSpace, const QString &qualifier)': names
@@ -71,13 +87,9 @@ class QQmlTypeData(QQmlNotifyingBlob):
   What has no ritual
   ------------------
 
-  14 of the 32 functions Qt declares: 7 leans on 'lcQmlImport()', which Qt's
-  source does not mark for use from outside Qt and has no code for that could
-  be taken; 3 leans on 'QQmlThread; 1 a template; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 1
-  leans on 'invalidOverride()', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken; 1 leans on
-  'QQmlTypeData.
+  4 of the 32 functions Qt declares: 3 leans on 'invalidOverride()', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken; 1 a template.
 
   What to expect
   --------------
@@ -91,11 +103,9 @@ class QQmlTypeData(QQmlNotifyingBlob):
     is as in C++.
   - Python never removes the C++ QQmlTypeData.
   - Each name of Qt's QQmlTypeData that has no cute function yet, '__init__',
-    'buildTypeResolutionCaches', 'compile', 'continueLoadFromIR',
-    'createTypeAndPropertyCaches', 'loadFromDiskCache', 'loadFromSource',
-    'loadImplicitImport', 'rebuildFromSource', 'resolveType', 'resolveTypes',
-    'restoreIR', 'tryLoadFromDiskCache', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'compile', 'createTypeAndPropertyCaches', 'loadFromDiskCache',
+    'restoreIR', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QQmlTypeData, each a class in here as in
@@ -875,7 +885,6 @@ class QQmlTypeData(QQmlNotifyingBlob):
     """
     #  reads the data member QQmlType QQmlTypeData::m_qmlType
     address = self.uglySide.call('ritual_get_12QQmlTypeData9m_qmlType')
-    from . import QQmlType
     return QQmlType._cuteInside(address, self)
 
   @m_typeClassName.GET
@@ -951,7 +960,6 @@ class QQmlTypeData(QQmlNotifyingBlob):
     address = self.uglySide.call(
         'ritual_ZNK12QQmlTypeData7qmlTypeERK7QString', inlineComponentName,
     )
-    from . import QQmlType
     return QQmlType._cuteOwning(address)
 
   def typeClassName(self) -> QByteArray:
@@ -1014,6 +1022,55 @@ class QQmlTypeData(QQmlNotifyingBlob):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK12QQmlTypeData8stringAtEi'
     return self.uglySide.call(ritual, index)
+
+  @overload(int, WAIT['QV4.CompiledData.ResolvedTypeReferenceMap'])
+  @overload(int, NoneType)
+  @overload(NoneType, WAIT['QV4.CompiledData.ResolvedTypeReferenceMap'])
+  @overload(NoneType, NoneType)
+  def buildTypeResolutionCaches(
+      self,
+      typeNameCache: Optional[int],
+      resolvedTypeCache: Optional[QV4.CompiledData.ResolvedTypeReferenceMap],
+  ) -> QQmlError:
+    """
+    Calls Qt's 'QQmlError
+    QQmlTypeData::buildTypeResolutionCaches(QQmlRefPointer<QQmlTypeNameCache>
+    *typeNameCache, QV4::CompiledData::ResolvedTypeReferenceMap
+    *resolvedTypeCache) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypedata.html#buildTypeResolutionCaches
+
+    Parameters
+    ----------
+
+    typeNameCache : Optional[int]
+      The address of a 'QQmlRefPointer<QQmlTypeNameCache>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    resolvedTypeCache : Optional[QV4.CompiledData.ResolvedTypeReferenceMap]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQmlError
+      A new cute QQmlError around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlError QQmlTypeData::buildTypeResolutionCaches(
+    #      QQmlRefPointer<QQmlTypeNameCache> *typeNameCache,
+    #      QV4::CompiledData::ResolvedTypeReferenceMap *resolvedTypeCache)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK12QQmlTypeData25buildTypeResolutionCachesEP14QQmlRefPoin'
+        'terI17QQmlTypeNameCacheEPN3QV412CompiledData24ResolvedTypeReferenc'
+        'eMapE',
+        typeNameCache, self._addressOf(resolvedTypeCache),
+    )
+    from . import QQmlError
+    return QQmlError._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1110,7 +1167,6 @@ class QQmlTypeData(QQmlNotifyingBlob):
     Writes Qt's data member 'QQmlType QQmlTypeData::m_qmlType'. Anything but
     what the member holds is refused with 'TypeException'.
     """
-    from . import QQmlType
     if not isinstance(value, QQmlType):
       raise TypeException('m_qmlType', value, QQmlType)
     #  writes the data member QQmlType QQmlTypeData::m_qmlType
@@ -1161,14 +1217,14 @@ class QQmlTypeData(QQmlNotifyingBlob):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQmlTypeData::QQmlTypeData(const QUrl &a0, QQmlTypeLoader *a1)':
-    leans on 'QQmlTypeData::done()', which Qt's source does not mark for use
+    leans on 'invalidOverride()', which Qt's source does not mark for use
     from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlTypeData.__init__' has no cute function yet. Qt's "
         "'QQmlTypeData::QQmlTypeData(const QUrl &a0, QQmlTypeLoader *a1)': "
-        "leans on 'QQmlTypeData::done()', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "leans on 'invalidOverride()', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1214,11 +1270,14 @@ class QQmlTypeData(QQmlNotifyingBlob):
       which stays Python's own.
     """
     #  void QQmlTypeData::dataReceived(const SourceCodeData &a0)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN12QQmlTypeData12dataReceivedERKN12QQmlDataBlob14SourceCod'
-        'eDataE',
-        self._valueOf(data),
-    )
+        'eDataE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QQmlTypeData12dataReceivedERKN12QQmlDataBlob14Sou'
+          'rceCodeDataE')
+    self.uglySide.call(ritual, self._valueOf(data))
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])
   @overload(NoneType)
@@ -1242,11 +1301,14 @@ class QQmlTypeData(QQmlNotifyingBlob):
     """
     #  void QQmlTypeData::initializeFromCachedUnit(const
     #      QQmlPrivate::CachedQmlUnit *unit)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN12QQmlTypeData24initializeFromCachedUnitEPKN11QQmlPrivate'
-        '13CachedQmlUnitE',
-        self._addressOf(unit),
-    )
+        '13CachedQmlUnitE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QQmlTypeData24initializeFromCachedUnitEPKN11QQmlP'
+          'rivate13CachedQmlUnitE')
+    self.uglySide.call(ritual, self._addressOf(unit))
 
   def allDependenciesDone(self) -> None:
     """
@@ -1256,7 +1318,136 @@ class QQmlTypeData(QQmlNotifyingBlob):
     https://doc.qt.io/qt-6/qqmltypedata.html#allDependenciesDone
     """
     #  void QQmlTypeData::allDependenciesDone()
-    self.uglySide.call('ritual_ZN12QQmlTypeData19allDependenciesDoneEv')
+    ritual = 'ritual_ZN12QQmlTypeData19allDependenciesDoneEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QQmlTypeData19allDependenciesDoneEv'
+    self.uglySide.call(ritual)
+
+  def tryLoadFromDiskCache(self) -> bool:
+    """
+    Calls Qt's 'bool QQmlTypeData::tryLoadFromDiskCache()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypedata.html#tryLoadFromDiskCache
+    """
+    #  bool QQmlTypeData::tryLoadFromDiskCache()
+    return self.uglySide.call(
+        'ritual_ZN12QQmlTypeData20tryLoadFromDiskCacheEv',
+    )
+
+  def loadFromSource(self) -> bool:
+    """
+    Calls Qt's 'bool QQmlTypeData::loadFromSource()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltypedata.html#loadFromSource
+    """
+    #  bool QQmlTypeData::loadFromSource()
+    return self.uglySide.call('ritual_ZN12QQmlTypeData14loadFromSourceEv')
+
+  def continueLoadFromIR(self) -> None:
+    """
+    Calls Qt's 'void QQmlTypeData::continueLoadFromIR()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypedata.html#continueLoadFromIR
+    """
+    #  void QQmlTypeData::continueLoadFromIR()
+    self.uglySide.call('ritual_ZN12QQmlTypeData18continueLoadFromIREv')
+
+  def resolveTypes(self) -> bool:
+    """
+    Calls Qt's 'bool QQmlTypeData::resolveTypes()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltypedata.html#resolveTypes
+    """
+    #  bool QQmlTypeData::resolveTypes()
+    return self.uglySide.call('ritual_ZN12QQmlTypeData12resolveTypesEv')
+
+  @overload(str, QTypeRevision, TypeReference)
+  @overload(str, QTypeRevision, TypeReference, int)
+  @overload(str, QTypeRevision, TypeReference, int, int)
+  @overload(str, QTypeRevision, TypeReference, int, int, bool)
+  @overload(
+      str, QTypeRevision, TypeReference, int, int, bool,
+      QQmlType.RegistrationType,
+  )
+  def resolveType(
+      self,
+      typeName: str,
+      version: QTypeRevision,
+      ref: TypeReference,
+      lineNumber: int = -1,
+      columnNumber: int = -1,
+      reportErrors: bool = True,
+      registrationType: QQmlType.RegistrationType = (
+          QQmlType.RegistrationType.AnyRegistrationType),
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QQmlTypeData::resolveType(const QString &typeName,
+    QTypeRevision &version, TypeReference &ref, int lineNumber, int
+    columnNumber, bool reportErrors, QQmlType::RegistrationType
+    registrationType, bool *typeRecursionDetected)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltypedata.html#resolveType
+
+    Parameters
+    ----------
+
+    typeName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : QTypeRevision
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    ref : TypeReference
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    lineNumber : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    columnNumber : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    reportErrors : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    registrationType : QQmlType.RegistrationType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlType.RegistrationType.AnyRegistrationType.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'typeRecursionDetected'.
+    """
+    #  bool QQmlTypeData::resolveType(const QString &typeName, QTypeRevision
+    #      &version, TypeReference &ref, int lineNumber, int columnNumber,
+    #      bool reportErrors, QQmlType::RegistrationType registrationType,
+    #      bool *typeRecursionDetected)
+    typeRecursionDetected = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN12QQmlTypeData11resolveTypeERK7QStringR13QTypeRevisionRNS'
+        '_13TypeReferenceEiibN8QQmlType16RegistrationTypeEPb',
+        typeName, self._addressOf(version), self._addressOf(ref), lineNumber,
+        columnNumber, reportErrors, registrationType.value,
+        ctypes.addressof(typeRecursionDetected),
+    )
+    return given, typeRecursionDetected.value
+
+  def loadImplicitImport(self) -> bool:
+    """
+    Calls Qt's 'bool QQmlTypeData::loadImplicitImport()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypedata.html#loadImplicitImport
+    """
+    #  bool QQmlTypeData::loadImplicitImport()
+    return self.uglySide.call(
+        'ritual_ZN12QQmlTypeData18loadImplicitImportEv',
+    )
 
   def checkScripts(self) -> bool:
     """
@@ -1350,24 +1541,15 @@ class QQmlTypeData(QQmlNotifyingBlob):
     #  void QQmlTypeData::createQQmlType()
     self.uglySide.call('ritual_ZN12QQmlTypeData14createQQmlTypeEv')
 
-  @staticmethod
-  def buildTypeResolutionCaches(*__, **_) -> Never:
+  def rebuildFromSource(self) -> bool:
     """
-    Qt's 'QQmlError
-    QQmlTypeData::buildTypeResolutionCaches(QQmlRefPointer<QQmlTypeNameCache>
-    *typeNameCache, QV4::CompiledData::ResolvedTypeReferenceMap
-    *resolvedTypeCache) const': leans on 'QQmlThread::isThisThread() const',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    Calls Qt's 'bool QQmlTypeData::rebuildFromSource()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypedata.html#rebuildFromSource
     """
-    raise NotImplementedError(
-        "'QQmlTypeData.buildTypeResolutionCaches' has no cute function yet. "
-        "Qt's 'QQmlError "
-        "QQmlTypeData::buildTypeResolutionCaches(QQmlRefPointer<QQmlTypeName"
-        "Cache> *typeNameCache, QV4::CompiledData::ResolvedTypeReferenceMap "
-        "*resolvedTypeCache) const': leans on 'QQmlThread::isThisThread() "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  bool QQmlTypeData::rebuildFromSource()
+    return self.uglySide.call('ritual_ZN12QQmlTypeData17rebuildFromSourceEv')
 
   @staticmethod
   def compile(*__, **_) -> Never:
@@ -1375,31 +1557,17 @@ class QQmlTypeData(QQmlNotifyingBlob):
     Qt's 'void QQmlTypeData::compile(const QQmlRefPointer<QQmlTypeNameCache>
     &typeNameCache, QV4::CompiledData::ResolvedTypeReferenceMap
     *resolvedTypeCache, const QV4::CompiledData::DependentTypesHasher
-    &dependencyHasher)': leans on 'QQmlThread::isThisThread() const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    &dependencyHasher)': leans on 'invalidOverride()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlTypeData.compile' has no cute function yet. Qt's 'void "
         "QQmlTypeData::compile(const QQmlRefPointer<QQmlTypeNameCache> "
         "&typeNameCache, QV4::CompiledData::ResolvedTypeReferenceMap "
         "*resolvedTypeCache, const QV4::CompiledData::DependentTypesHasher "
-        "&dependencyHasher)': leans on 'QQmlThread::isThisThread() const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def continueLoadFromIR(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTypeData::continueLoadFromIR()': leans on 'lcQmlImport()',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.continueLoadFromIR' has no cute function yet. Qt's "
-        "'void QQmlTypeData::continueLoadFromIR()': leans on "
-        "'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "&dependencyHasher)': leans on 'invalidOverride()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def createTypeAndPropertyCaches(*__, **_) -> Never:
@@ -1423,113 +1591,28 @@ class QQmlTypeData(QQmlNotifyingBlob):
   def loadFromDiskCache(*__, **_) -> Never:
     """
     Qt's 'bool QQmlTypeData::loadFromDiskCache(const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': leans on
-    'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeData.loadFromDiskCache' has no cute function yet. Qt's "
         "'bool QQmlTypeData::loadFromDiskCache(const "
-        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': leans "
-        "on 'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def loadFromSource(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeData::loadFromSource()': leans on
-    'QQmlThread::isThisThread() const', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.loadFromSource' has no cute function yet. Qt's 'bool "
-        "QQmlTypeData::loadFromSource()': leans on "
-        "'QQmlThread::isThisThread() const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def loadImplicitImport(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeData::loadImplicitImport()': leans on 'lcQmlImport()',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.loadImplicitImport' has no cute function yet. Qt's "
-        "'bool QQmlTypeData::loadImplicitImport()': leans on "
-        "'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def rebuildFromSource(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeData::rebuildFromSource()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'setupICs'.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.rebuildFromSource' has no cute function yet. Qt's "
-        "'bool QQmlTypeData::rebuildFromSource()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'setupICs'.")
-
-  @staticmethod
-  def resolveType(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeData::resolveType(const QString &typeName,
-    QTypeRevision &version, TypeReference &ref, int lineNumber, int
-    columnNumber, bool reportErrors, QQmlType::RegistrationType
-    registrationType, bool *typeRecursionDetected)': leans on
-    'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.resolveType' has no cute function yet. Qt's 'bool "
-        "QQmlTypeData::resolveType(const QString &typeName, QTypeRevision "
-        "&version, TypeReference &ref, int lineNumber, int columnNumber, "
-        "bool reportErrors, QQmlType::RegistrationType registrationType, "
-        "bool *typeRecursionDetected)': leans on 'lcQmlImport()', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
-
-  @staticmethod
-  def resolveTypes(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeData::resolveTypes()': leans on 'lcQmlImport()', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.resolveTypes' has no cute function yet. Qt's 'bool "
-        "QQmlTypeData::resolveTypes()': leans on 'lcQmlImport()', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names "
+        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def restoreIR(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeData::restoreIR(const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': leans on
-    'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeData.restoreIR' has no cute function yet. Qt's 'void "
         "QQmlTypeData::restoreIR(const "
-        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': leans "
-        "on 'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def tryLoadFromDiskCache(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTypeData::tryLoadFromDiskCache()': leans on
-    'lcQmlImport()', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeData.tryLoadFromDiskCache' has no cute function yet. Qt's "
-        "'bool QQmlTypeData::tryLoadFromDiskCache()': leans on "
-        "'lcQmlImport()', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names "
+        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
+        "cute class yet.")

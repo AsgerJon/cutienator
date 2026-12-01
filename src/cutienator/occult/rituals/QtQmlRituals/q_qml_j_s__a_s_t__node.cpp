@@ -9,6 +9,11 @@
 //  'lastSourceLocation') has no 'own' ritual, as it has no body of
 //  Qt's to run, and its Cute function gives an empty answer when
 //  Python has taken nothing over for it.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
 #include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
@@ -370,4 +375,26 @@ extern "C" Q_DECL_EXPORT
 QQmlJS::AST::ClassExpression *ritual_own_ZN6QQmlJS3AST4Node17asClassDefinitionEv(
     QQmlJS::AST::Node *self) {
   return self->QQmlJS::AST::Node::asClassDefinition();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  QQmlJS::AST::Node::Node()
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_ZN6QQmlJS3AST4NodeC1Ev(QQmlJS::MemoryPool *pool) {
+  return new (pool) CuteQQmlJS_AST_Node();
+}
+
+//  reads the data member int QQmlJS::AST::Node::kind
+extern "C" Q_DECL_EXPORT
+int ritual_get_6QQmlJS3AST4Node4kind(QQmlJS::AST::Node *self) {
+  return self->kind;
+}
+
+//  writes the data member int QQmlJS::AST::Node::kind
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST4Node4kind(QQmlJS::AST::Node *self, int value) {
+  self->kind = value;
 }

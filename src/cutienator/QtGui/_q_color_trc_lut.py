@@ -105,8 +105,8 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(int, list)
-  def convertWithTable(rgb32: int, table: list) -> int:
+  @overload(int, object)
+  def convertWithTable(rgb32: int, table: object) -> int:
     """
     Calls Qt's 'QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort
     *table)'.
@@ -119,20 +119,22 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     rgb32 : int
       Passed on as it is.
 
-    table : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    table : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort *table)
-    table = (ctypes.c_ushort * len(table))(*table)
+    table = CuteMixin._memoryOf(table, ctypes.c_ushort, False)
     return Rituals.call(
-        'ritual_ZN12QColorTrcLut16convertWithTableEjPKt',
-        rgb32, ctypes.addressof(table),
+        'ritual_ZN12QColorTrcLut16convertWithTableEjPKt', rgb32, table[0],
     )
 
   @staticmethod
-  @overload(QRgba64, list)
-  def convertWithTable(rgb64: QRgba64, table: list) -> QRgba64:
+  @overload(QRgba64, object)
+  def convertWithTable(rgb64: QRgba64, table: object) -> QRgba64:
     """
     Calls Qt's 'QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const
     ushort *table)'.
@@ -146,9 +148,12 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QRgba64, which stays Python's
       own.
 
-    table : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    table : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -158,10 +163,10 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     """
     #  QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const ushort
     #      *table)
-    table = (ctypes.c_ushort * len(table))(*table)
+    table = CuteMixin._memoryOf(table, ctypes.c_ushort, False)
     address = Rituals.call(
         'ritual_ZN12QColorTrcLut16convertWithTableE7QRgba64PKt',
-        CuteMixin._valueOf(rgb64), ctypes.addressof(table),
+        CuteMixin._valueOf(rgb64), table[0],
     )
     from . import QRgba64
     return QRgba64._cuteOwning(address)

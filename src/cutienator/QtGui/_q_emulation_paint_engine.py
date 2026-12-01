@@ -19,11 +19,12 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import Qt
 from . import QPaintEngine, QPaintEngineEx
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF
   from . import QBrush, QImage, QPaintDevice, QPainterState, QPen, QPixmap
@@ -67,21 +68,15 @@ class QEmulationPaintEngine(QPaintEngineEx):
   'penChanged', 'brushChanged', 'brushOriginChanged', 'opacityChanged',
   'compositionModeChanged', 'renderHintsChanged', 'transformChanged',
   'setState', 'beginNativePainting', 'endNativePainting', 'flags', 'state',
-  'fillBGRect'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QEmulationPaintEngine that Python can read are attributes, 1 in all:
-  'real_engine'; see the section 'NAMESPACE'.
+  'fillBGRect'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QEmulationPaintEngine that Python can read are
+  attributes, 1 in all: 'real_engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QPainterState *QEmulationPaintEngine::state() const': takes
     in Python what 'QPainterState *QEmulationPaintEngine::state()' takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 28 functions Qt declares: 1 leans on 'QEmulationPaintEngine.
 
   What to expect
   --------------
@@ -94,9 +89,6 @@ class QEmulationPaintEngine(QPaintEngineEx):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QEmulationPaintEngine.
-  - Each name of Qt's QEmulationPaintEngine that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +102,12 @@ class QEmulationPaintEngine(QPaintEngineEx):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QEmulationPaintEngine'
+
+  #  What C++ makes a QEmulationPaintEngine of, unasked, where a
+  #  QEmulationPaintEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QEmulationPaintEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPaintEngineEx',)
 
   #  Fallback Variables
 
@@ -268,20 +266,29 @@ class QEmulationPaintEngine(QPaintEngineEx):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QPaintEngineEx)
+  @overload(NoneType)
+  def __init__(self, engine: Optional[QPaintEngineEx]) -> None:
     """
-    Qt's 'QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx
-    *engine)': leans on 'QEmulationPaintEngine::drawTextItem(QPointF const&,
-    QTextItem const&)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx *engine)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qemulationpaintengine.html#QEmulationPaintEngine
+
+    Parameters
+    ----------
+
+    engine : Optional[QPaintEngineEx]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QEmulationPaintEngine.__init__' has no cute function yet. Qt's "
-        "'QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx "
-        "*engine)': leans on 'QEmulationPaintEngine::drawTextItem(QPointF "
-        "const&, QTextItem const&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+    #  QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx *engine)
+    self._noteCreation(QEmulationPaintEngine, lambda: Rituals.call(
+        'ritual_ZN21QEmulationPaintEngineC1EP14QPaintEngineEx',
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -472,10 +479,15 @@ class QEmulationPaintEngine(QPaintEngineEx):
     """
     #  void QEmulationPaintEngine::drawTextItem(const QPointF &p, const
     #      QTextItem &textItem)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QEmulationPaintEngine12drawTextItemERK7QPointFRK9QTextI'
-        'tem',
-        self._valueOf(p, 'QPointF'), self._valueOf(textItem),
+        'tem')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QEmulationPaintEngine12drawTextItemERK7QPointFRK9'
+          'QTextItem')
+    self.uglySide.call(
+        ritual, self._valueOf(p, 'QPointF'), self._valueOf(textItem),
     )
 
   @overload(QStaticTextItem)

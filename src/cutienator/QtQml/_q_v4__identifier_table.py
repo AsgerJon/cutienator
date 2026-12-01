@@ -12,6 +12,7 @@ QV4::IdentifierTable binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -50,20 +51,20 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   'stringForId', 'symbolForId', 'markObjects', 'sweep', 'addIdentifierHash',
   'removeIdentifierHash', 'resolveStringEntry'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QV4::IdentifierTable
-  that Python can read are attributes, 4 in all: 'engine', 'alloc', 'size',
-  'numBits'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 6 in all: 'engine', 'alloc', 'size',
+  'numBits', 'entriesByHash', 'entriesById'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::IdentifierTable::~IdentifierTable()': the destructor: Python
     removes its C++ QV4::IdentifierTable by it, and has no other use for it.
-  - Qt's 'reads the data member Heap::StringOrSymbol **
-    QV4::IdentifierTable::entriesByHash': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member Heap::StringOrSymbol **
-    QV4::IdentifierTable::entriesById': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member Heap::StringOrSymbol **
+    QV4::IdentifierTable::entriesByHash': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member Heap::StringOrSymbol **
+    QV4::IdentifierTable::entriesById': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -128,6 +129,8 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   alloc = Field()
   size = Field()
   numBits = Field()
+  entriesByHash = Field()
+  entriesById = Field()
 
   #  Virtual Variables
 
@@ -168,6 +171,30 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QV4::IdentifierTable::numBits
     return self.uglySide.call('ritual_get_3QV415IdentifierTable7numBits')
+
+  @entriesByHash.GET
+  def _getEntriesByHash(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::StringOrSymbol **
+    QV4::IdentifierTable::entriesByHash'.
+    """
+    #  reads the data member Heap::StringOrSymbol **
+    #      QV4::IdentifierTable::entriesByHash
+    return self.uglySide.call(
+        'ritual_get_3QV415IdentifierTable13entriesByHash',
+    )
+
+  @entriesById.GET
+  def _getEntriesById(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::Heap::StringOrSymbol **
+    QV4::IdentifierTable::entriesById'.
+    """
+    #  reads the data member Heap::StringOrSymbol **
+    #      QV4::IdentifierTable::entriesById
+    return self.uglySide.call(
+        'ritual_get_3QV415IdentifierTable11entriesById',
+    )
 
   @overload(WAIT['QV4.PropertyKey'])
   def resolveId(

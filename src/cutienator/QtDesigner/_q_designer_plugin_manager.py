@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +58,8 @@ class QDesignerPluginManager(QObject):
   'customWidgetData', 'registerNewPlugins', 'defaultPluginPaths',
   'syncSettings', 'ensureInitialized', 'updateRegisteredPlugins',
   'registerPath', 'registerPlugin'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QDesignerPluginManager that Python
+  can read are attributes, 1 in all: 'm_d'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +70,9 @@ class QDesignerPluginManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerPluginManager::~QDesignerPluginManager()': the destructor:
     Python never removes a C++ QDesignerPluginManager.
-  - Qt's 'reads the data member QDesignerPluginManagerPrivate *
-    QDesignerPluginManager::m_d': gives 'QDesignerPluginManagerPrivate',
-    which has no cute class yet.
+  - Qt's 'writes the data member QDesignerPluginManagerPrivate *
+    QDesignerPluginManager::m_d': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -179,12 +181,28 @@ class QDesignerPluginManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerPluginManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_d.GET
+  def _getM_d(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QDesignerPluginManagerPrivate *
+    QDesignerPluginManager::m_d'.
+    """
+    #  reads the data member QDesignerPluginManagerPrivate *
+    #      QDesignerPluginManager::m_d
+    return self.uglySide.call('ritual_get_22QDesignerPluginManager3m_d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

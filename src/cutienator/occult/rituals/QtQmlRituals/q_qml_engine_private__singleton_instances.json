@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qqmlengine_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QQmlEnginePrivate18SingletonInstances16convertAndInsertEPN3QV415ExecutionEngineERK14QQmlRefPointerIKN8QQmlType21SingletonInstanceInfoEEP8QJSValue": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN17QQmlEnginePrivate18SingletonInstances5clearEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev": ["address"]
+  }
+}

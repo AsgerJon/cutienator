@@ -76,8 +76,7 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  5 of the 13 functions Qt declares: 5 leans on 'QOAuth1Private.
 
   What to expect
   --------------
@@ -620,66 +619,65 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   def _q_tokensReceived(*__, **_) -> Never:
     """
     Qt's 'void QOAuth1Private::_q_tokensReceived(const QVariantMap &tokens)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'OAuth1'; did
-    you mean 'QOAuth1'?.
+    leans on 'QOAuth1Private::OAuth1KeyString::oauthToken', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QOAuth1Private._q_tokensReceived' has no cute function yet. Qt's "
         "'void QOAuth1Private::_q_tokensReceived(const QVariantMap "
-        "&tokens)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'OAuth1'; did you mean 'QOAuth1'?.")
+        "&tokens)': leans on 'QOAuth1Private::OAuth1KeyString::oauthToken', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def appendCommonHeaders(*__, **_) -> Never:
     """
     Qt's 'void QOAuth1Private::appendCommonHeaders(QVariantMap *headers)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'OAuth1'; did
-    you mean 'QOAuth1'?.
+    leans on 'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QOAuth1Private.appendCommonHeaders' has no cute function yet. "
         "Qt's 'void QOAuth1Private::appendCommonHeaders(QVariantMap "
-        "*headers)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'OAuth1'; did you mean 'QOAuth1'?.")
+        "*headers)': leans on "
+        "'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def appendSignature(*__, **_) -> Never:
     """
     Qt's 'void QOAuth1Private::appendSignature(QAbstractOAuth::Stage stage,
     QVariantMap *headers, const QUrl &url, QNetworkAccessManager::Operation
-    operation, const QMultiMap<QString, QVariant> parameters)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'OAuth1'; did you mean
-    'QOAuth1'?.
+    operation, const QMultiMap<QString, QVariant> parameters)': leans on
+    'QOAuth1Private::OAuth1KeyString::oauthSignature', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QOAuth1Private.appendSignature' has no cute function yet. Qt's "
         "'void QOAuth1Private::appendSignature(QAbstractOAuth::Stage stage, "
         "QVariantMap *headers, const QUrl &url, "
         "QNetworkAccessManager::Operation operation, const "
-        "QMultiMap<QString, QVariant> parameters)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'OAuth1'; did you mean "
-        "'QOAuth1'?.")
+        "QMultiMap<QString, QVariant> parameters)': leans on "
+        "'QOAuth1Private::OAuth1KeyString::oauthSignature', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def createOAuthBaseParams(*__, **_) -> Never:
     """
-    Qt's 'QVariantMap QOAuth1Private::createOAuthBaseParams() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'OAuth1'; did you mean
-    'QOAuth1'?.
+    Qt's 'QVariantMap QOAuth1Private::createOAuthBaseParams() const': leans
+    on 'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QOAuth1Private.createOAuthBaseParams' has no cute function yet. "
         "Qt's 'QVariantMap QOAuth1Private::createOAuthBaseParams() const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'OAuth1'; did you mean 'QOAuth1'?.")
+        "leans on 'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def generateSignature(*__, **_) -> Never:
@@ -710,16 +708,16 @@ class QOAuth1Private(QAbstractOAuthPrivate):
     Qt's 'QNetworkReply
     *QOAuth1Private::requestToken(QNetworkAccessManager::Operation operation,
     const QUrl &url, const std::pair<QString, QString> &token, const
-    QVariantMap &additionalParameters)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'OAuth1'; did you mean 'QOAuth1'?.
+    QVariantMap &additionalParameters)': leans on
+    'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QOAuth1Private.requestToken' has no cute function yet. Qt's "
         "'QNetworkReply "
         "*QOAuth1Private::requestToken(QNetworkAccessManager::Operation "
         "operation, const QUrl &url, const std::pair<QString, QString> "
-        "&token, const QVariantMap &additionalParameters)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'OAuth1'; did "
-        "you mean 'QOAuth1'?.")
+        "&token, const QVariantMap &additionalParameters)': leans on "
+        "'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

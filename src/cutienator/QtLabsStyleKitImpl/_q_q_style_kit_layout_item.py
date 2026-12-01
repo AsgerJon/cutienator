@@ -93,6 +93,13 @@ class QQStyleKitLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitLayoutItem'
+  #  The signals Qt declares in QQStyleKitLayoutItem, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'itemChanged', 'xChanged', 'yChanged', 'widthChanged', 'heightChanged',
+      'alignmentChanged', 'marginsChanged', 'fillWidthChanged',
+      'fillHeightChanged',
+  )
 
   #  Fallback Variables
 

@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsshadowcheck_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1Ev": ["address"],
+    "ritual_get_17QQmlJSShadowCheck15ResettableStore13accumulatorIn": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSShadowCheck15ResettableStore13accumulatorIn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSShadowCheck15ResettableStore17instructionOffset": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSShadowCheck15ResettableStore17instructionOffset": [
+      "nothing", "address", "int"
+    ]
+  }
+}

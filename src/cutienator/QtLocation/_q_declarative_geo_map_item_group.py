@@ -148,6 +148,12 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoMapItemGroup'
+  #  The signals Qt declares in QDeclarativeGeoMapItemGroup, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'mapItemOpacityChanged', 'addTransitionFinished',
+      'removeTransitionFinished',
+  )
 
   #  A C++ QDeclarativeGeoMapItemGroup Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

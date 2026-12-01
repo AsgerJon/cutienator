@@ -44,8 +44,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   Every function of Qt's QQmlFunctionFilterPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlFunctionFilterPrivate that Python can read are attributes, 1 in all:
-  'method'; see the section 'NAMESPACE'.
+  QQmlFunctionFilterPrivate that Python can read are attributes, 2 in all:
+  'method', 'parameterCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +53,9 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   - Qt's 'const QQmlFunctionFilter *QQmlFunctionFilterPrivate::q_func()
     const': takes in Python what 'QQmlFunctionFilter
     *QQmlFunctionFilterPrivate::q_func()' takes.
+  - Qt's 'writes the data member std::optional<ParameterCache>
+    QQmlFunctionFilterPrivate::parameterCache': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -536,6 +539,7 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   method = Field()
+  parameterCache = Field()
 
   #  Virtual Variables
 
@@ -557,6 +561,22 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     )
     from ..QtCore import QMetaMethod
     return QMetaMethod._cuteInside(address, self)
+
+  @parameterCache.GET
+  def _getParameterCache(self) -> Optional[ParameterCache]:
+    """
+    Reads Qt's data member
+    'std::optional<QQmlFunctionFilterPrivate::ParameterCache>
+    QQmlFunctionFilterPrivate::parameterCache'.
+    """
+    #  reads the data member std::optional<ParameterCache>
+    #      QQmlFunctionFilterPrivate::parameterCache
+    address = self.uglySide.call(
+        'ritual_get_25QQmlFunctionFilterPrivate14parameterCache',
+    )
+    if address is None:
+      return None
+    return QQmlFunctionFilterPrivate.ParameterCache._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,7 @@ QSSGBufferManager binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,7 +27,7 @@ from ..QtGui import QRhiTexture
 from ..QtQuick3DUtils import QSSGMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMutex
   from ..QtGui import QRhiResourceUpdateBatch
@@ -71,7 +72,7 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGBufferManager that has a ritual and that Python
-  can call so far, 39 names in all: 'setRenderContextInterface',
+  can call so far, 40 names in all: 'setRenderContextInterface',
   'releaseCachedResources', 'releaseResourcesForLayer', 'loadRenderImage',
   'loadTextureData', 'loadLightmap', 'loadSkinmap', 'getMeshForPicking',
   'getModelBounds', 'loadMesh', 'loadLightmapMesh',
@@ -82,7 +83,7 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   'runtimeMeshSourceName', 'primitivePath', 'meshUpdateMutex',
   'increaseMemoryStat', 'decreaseMemoryStat', 'setLightmapSource',
   'setCurrentlyLightmapBaking', 'clear', 'meshBufferUpdateBatch',
-  'loadPrimitive', 'loadRenderMesh', 'createRenderMesh',
+  'loadPrimitive', 'setRhiTexture', 'loadRenderMesh', 'createRenderMesh',
   'createEnvironmentMap', 'releaseMesh', 'releaseImage', 'validateLightmap'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
   Qt's QSSGBufferManager that Python can read are attributes, 10 in all:
@@ -129,12 +130,6 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGBufferManager::registerUserRenderPassManager(const
     QSSGUserRenderPassManagerPtr &userPassManager)': names
     'QSSGUserRenderPassManagerPtr', which has no cute class yet.
-  - Qt's 'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture
-    &texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode,
-    CreateRhiTextureFlags inFlags, const QString &debugObjectName, bool
-    *wasTextureCreated)': names the enum
-    'QSSGBufferManager::CreateRhiTextureFlag', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -155,12 +150,25 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QSSGBufferManager that has no cute function yet,
     'getCustomMeshMap', 'getCustomTextureMap', 'getImageMap', 'getMeshMap',
     'getSGImageMap', 'loadMeshBVH', 'registerMeshData',
-    'registerUserRenderPassManager', 'setRhiTexture', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'registerUserRenderPassManager', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGBufferManager, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class CreateRhiTextureFlag(CuteFlags):
+    """
+    The flags enum 'QSSGBufferManager::CreateRhiTextureFlag' of Qt, with the
+    3 names Qt gives in it. Qt names the type of its combinations
+    'QSSGBufferManager::CreateRhiTextureFlags'.
+    """
+
+    ScanForTransparency = 0x1
+    CubeMap = 0x2
+    Texture3D = 0x4
+
+  CreateRhiTextureFlags = CreateRhiTextureFlag
 
   class LoadRenderImageFlag(CuteFlags):
     """
@@ -2024,6 +2032,71 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QSSGBufferManager26setCurrentlyLightmapBakingEb', value,
     )
 
+  @overload(
+      QSSGRenderImageTexture, QSSGLoadedTexture, MipMode,
+      CreateRhiTextureFlags, str,
+  )
+  @overload(
+      QSSGRenderImageTexture, NoneType, MipMode, CreateRhiTextureFlags, str,
+  )
+  def setRhiTexture(
+      self,
+      texture: QSSGRenderImageTexture,
+      inTexture: Optional[QSSGLoadedTexture],
+      inMipMode: MipMode,
+      inFlags: CreateRhiTextureFlags,
+      debugObjectName: str,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture
+    &texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode,
+    CreateRhiTextureFlags inFlags, const QString &debugObjectName, bool
+    *wasTextureCreated)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#setRhiTexture
+
+    Parameters
+    ----------
+
+    texture : QSSGRenderImageTexture
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inTexture : Optional[QSSGLoadedTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inMipMode : MipMode
+      Passed on as its number.
+
+    inFlags : CreateRhiTextureFlags
+      Passed on as its number.
+
+    debugObjectName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'wasTextureCreated'.
+    """
+    #  bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture &texture,
+    #      const QSSGLoadedTexture *inTexture, MipMode inMipMode,
+    #      CreateRhiTextureFlags inFlags, const QString &debugObjectName,
+    #      bool *wasTextureCreated)
+    wasTextureCreated = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager13setRhiTextureER22QSSGRenderImageText'
+        'urePK17QSSGLoadedTextureNS_7MipModeE6QFlagsINS_20CreateRhiTextureF'
+        'lagEERK7QStringPb',
+        self._addressOf(texture), self._addressOf(inTexture),
+        inMipMode.value, inFlags.value, debugObjectName,
+        ctypes.addressof(wasTextureCreated),
+    )
+    return given, wasTextureCreated.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3127,22 +3200,3 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         "QSSGBufferManager::registerUserRenderPassManager(const "
         "QSSGUserRenderPassManagerPtr &userPassManager)': names "
         "'QSSGUserRenderPassManagerPtr', which has no cute class yet.")
-
-  @staticmethod
-  def setRhiTexture(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture
-    &texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode,
-    CreateRhiTextureFlags inFlags, const QString &debugObjectName, bool
-    *wasTextureCreated)': names the enum
-    'QSSGBufferManager::CreateRhiTextureFlag', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.setRhiTexture' has no cute function yet. Qt's "
-        "'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture "
-        "&texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode, "
-        "CreateRhiTextureFlags inFlags, const QString &debugObjectName, "
-        "bool *wasTextureCreated)': names the enum "
-        "'QSSGBufferManager::CreateRhiTextureFlag', whose class cannot be "
-        "named here.")

@@ -55,21 +55,22 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
   that Python can call so far, 6 names in all: 'setRhi', 'startCaptureFrame',
   'endCaptureFrame', 'initialized', 'isCapturing', 'openCapture'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphicsFrameCaptureMetal that Python can read are attributes, 1 in all:
-  'm_initialized'; see the section 'NAMESPACE'.
+  QGraphicsFrameCaptureMetal that Python can read are attributes, 4 in all:
+  'm_captureManager', 'm_captureDescriptor', 'm_traceURL', 'm_initialized';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member MTLCaptureManager *
-    QGraphicsFrameCaptureMetal::m_captureManager': gives 'MTLCaptureManager',
-    which has no cute class yet.
-  - Qt's 'reads the data member MTLCaptureDescriptor *
-    QGraphicsFrameCaptureMetal::m_captureDescriptor': gives
-    'MTLCaptureDescriptor', which has no cute class yet.
-  - Qt's 'reads the data member NSURL *
-    QGraphicsFrameCaptureMetal::m_traceURL': gives 'NSURL', which has no cute
-    class yet.
+  - Qt's 'writes the data member MTLCaptureManager *
+    QGraphicsFrameCaptureMetal::m_captureManager': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member MTLCaptureDescriptor *
+    QGraphicsFrameCaptureMetal::m_captureDescriptor': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member NSURL *
+    QGraphicsFrameCaptureMetal::m_traceURL': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -120,6 +121,9 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_captureManager = Field()
+  m_captureDescriptor = Field()
+  m_traceURL = Field()
   m_initialized = Field()
 
   #  Virtual Variables
@@ -127,6 +131,40 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_captureManager.GET
+  def _getM_captureManager(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'MTLCaptureManager *
+    QGraphicsFrameCaptureMetal::m_captureManager'.
+    """
+    #  reads the data member MTLCaptureManager *
+    #      QGraphicsFrameCaptureMetal::m_captureManager
+    return self.uglySide.call(
+        'ritual_get_26QGraphicsFrameCaptureMetal16m_captureManager',
+    )
+
+  @m_captureDescriptor.GET
+  def _getM_captureDescriptor(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'MTLCaptureDescriptor *
+    QGraphicsFrameCaptureMetal::m_captureDescriptor'.
+    """
+    #  reads the data member MTLCaptureDescriptor *
+    #      QGraphicsFrameCaptureMetal::m_captureDescriptor
+    return self.uglySide.call(
+        'ritual_get_26QGraphicsFrameCaptureMetal19m_captureDescriptor',
+    )
+
+  @m_traceURL.GET
+  def _getM_traceURL(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'NSURL * QGraphicsFrameCaptureMetal::m_traceURL'.
+    """
+    #  reads the data member NSURL * QGraphicsFrameCaptureMetal::m_traceURL
+    return self.uglySide.call(
+        'ritual_get_26QGraphicsFrameCaptureMetal10m_traceURL',
+    )
 
   @m_initialized.GET
   def _getM_initialized(self) -> bool:

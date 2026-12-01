@@ -105,6 +105,9 @@ class QPdfPageSelectorSpinBox(QSpinBox):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfPageSelectorSpinBox'
+  #  The signals Qt declares in QPdfPageSelectorSpinBox, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('_q_documentChanged',)
 
   #  A C++ QPdfPageSelectorSpinBox Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -403,13 +406,14 @@ class QPdfPageSelectorSpinBox(QSpinBox):
   def setDocument(*__, **_) -> Never:
     """
     Qt's 'void QPdfPageSelectorSpinBox::setDocument(QPdfDocument *document)':
-    leans on 'QPdfPageSelectorSpinBox::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    leans on 'QPdfPageSelectorSpinBox::_q_documentChanged(QPdfDocument*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QPdfPageSelectorSpinBox.setDocument' has no cute function yet. "
         "Qt's 'void QPdfPageSelectorSpinBox::setDocument(QPdfDocument "
-        "*document)': leans on 'QPdfPageSelectorSpinBox::staticMetaObject', "
+        "*document)': leans on "
+        "'QPdfPageSelectorSpinBox::_q_documentChanged(QPdfDocument*)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")

@@ -42,23 +42,12 @@ class Sequence(QV4.ReferenceObject):
   -----------
 
   Every function of Qt's QV4::Sequence that has a ritual and that Python can
-  call so far, 10 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultPrototype', 'virtualDestroy', 'virtualGet', 'virtualGetLength',
-  'virtualPut', 'virtualDeleteProperty', 'virtualIsEqualTo'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::Sequence::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'QV4::OwnPropertyKeyIterator
-    *QV4::Sequence::virtualOwnPropertyKeys(const Object *m, Value *target)':
-    gives 'QV4::OwnPropertyKeyIterator', which has no cute class yet.
-  - Qt's 'int QV4::Sequence::virtualMetacall(Object *object,
-    QMetaObject::Call call, int index, void **a)': takes a type Python has no
-    way to hand over yet.
+  call so far, 13 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
+  'd', 'defaultPrototype', 'virtualDestroy', 'virtualGet',
+  'virtualGetLength', 'virtualPut', 'virtualDeleteProperty',
+  'virtualIsEqualTo', 'virtualOwnPropertyKeys', 'virtualMetacall'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has no ritual
   ------------------
@@ -81,6 +70,24 @@ class Sequence(QV4.ReferenceObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::Sequence::staticVTable()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-sequence.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::Sequence::staticVTable()
+    address = Rituals.call('ritual_ZN3QV48Sequence12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -316,6 +323,94 @@ class Sequence(QV4.ReferenceObject):
     return Rituals.call(
         'ritual_ZN3QV48Sequence16virtualIsEqualToEPNS_7ManagedES2_',
         CuteMixin._addressOf(that), CuteMixin._addressOf(other),
+    )
+
+  @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'QV4::OwnPropertyKeyIterator
+    *QV4::Sequence::virtualOwnPropertyKeys(const Object *m, Value *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sequence.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QV4::OwnPropertyKeyIterator
+    #      *QV4::Sequence::virtualOwnPropertyKeys(const Object *m, Value
+    #      *target)
+    address = Rituals.call(
+        'ritual_ZN3QV48Sequence22virtualOwnPropertyKeysEPKNS_6ObjectEPNS_5V'
+        'alueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
+  @staticmethod
+  @overload(QV4.Object, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def virtualMetacall(
+      object: Optional[QV4.Object],
+      call: QMetaObject.Call,
+      index: int,
+      a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QV4::Sequence::virtualMetacall(Object *object,
+    QMetaObject::Call call, int index, void **a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-sequence.html#virtualMetacall
+
+    Parameters
+    ----------
+
+    object : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QV4::Sequence::virtualMetacall(Object *object, QMetaObject::Call
+    #      call, int index, void **a)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN3QV48Sequence15virtualMetacallEPNS_6ObjectEN11QMetaObject'
+        '4CallEiPPv',
+        CuteMixin._addressOf(object), call.value, index, a[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

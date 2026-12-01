@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QLockFilePrivate, QString
 else:
@@ -40,10 +40,10 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLockFile that has a ritual and that Python can call
-  so far, 11 names in all: 'fileName', 'lock', 'tryLock', 'unlock',
-  'setStaleLockTime', 'staleLockTime', 'isLocked', 'getLockInfo',
-  'removeStaleLockFile', 'error', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  so far, 12 names in all: 'fileName', 'lock', 'tryLock', 'unlock',
+  'setStaleLockTime', 'staleLockTime', 'staleLockTimeAsDuration', 'isLocked',
+  'getLockInfo', 'removeStaleLockFile', 'error', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,11 +51,9 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLockFile::~QLockFile()': the destructor: Python never removes a
     C++ QLockFile.
   - Qt's 'bool QLockFile::tryLock(std::chrono::milliseconds timeout)': takes
-    a type Python has no way to hand over yet.
+    in Python what 'bool QLockFile::tryLock(int timeout)' takes.
   - Qt's 'void QLockFile::setStaleLockTime(std::chrono::milliseconds value)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds QLockFile::staleLockTimeAsDuration()
-    const': gives a type Python has no way to take yet.
+    takes in Python what 'void QLockFile::setStaleLockTime(int a0)' takes.
   - Qt's 'const QLockFilePrivate *QLockFile::d_func() const': takes in Python
     what 'QLockFilePrivate *QLockFile::d_func()' takes.
 
@@ -74,9 +72,6 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QLockFile.
-  - Each name of Qt's QLockFile that has no cute function yet,
-    'staleLockTimeAsDuration', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLockFile, each a class in here as in C++,
@@ -139,6 +134,26 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     """
     #  int QLockFile::staleLockTime() const
     return self.uglySide.call('ritual_ZNK9QLockFile13staleLockTimeEv')
+
+  def staleLockTimeAsDuration(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QLockFile::staleLockTimeAsDuration() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlockfile.html#staleLockTimeAsDuration
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QLockFile::staleLockTimeAsDuration() const
+    return self.uglySide.call(
+        'ritual_ZNK9QLockFile23staleLockTimeAsDurationEv',
+    )
 
   def isLocked(self) -> bool:
     """
@@ -342,14 +357,3 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN9QLockFile6d_funcEv')
     from . import QLockFilePrivate
     return QLockFilePrivate._cuteAt(address)
-
-  @staticmethod
-  def staleLockTimeAsDuration(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QLockFile::staleLockTimeAsDuration()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLockFile.staleLockTimeAsDuration' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QLockFile::staleLockTimeAsDuration() "
-        "const': gives a type Python has no way to take yet.")

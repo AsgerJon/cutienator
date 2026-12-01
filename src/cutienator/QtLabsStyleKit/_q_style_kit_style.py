@@ -153,6 +153,12 @@ class QStyleKitStyle(QCommonStyle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleKitStyle'
+  #  The signals Qt declares in QStyleKitStyle, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'stylePathChanged', 'themeNameChanged', 'availableThemeNamesChanged',
+      'customThemeNamesChanged',
+  )
 
   #  A C++ QStyleKitStyle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

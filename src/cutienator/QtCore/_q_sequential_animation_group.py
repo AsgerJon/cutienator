@@ -19,11 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QEvent, QMetaObject, QPauseAnimation
+  from . import QSequentialAnimationGroupPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QSequentialAnimationGroupPrivate = WAIT['QSequentialAnimationGroupPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,10 +45,10 @@ class QSequentialAnimationGroup(QAnimationGroup):
   -----------
 
   Every function of Qt's QSequentialAnimationGroup that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'addPause',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'addPause',
   'insertPause', 'currentAnimation', 'duration', 'currentAnimationChanged',
-  'event', 'updateCurrentTime', 'updateState', 'updateDirection'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,16 +61,13 @@ class QSequentialAnimationGroup(QAnimationGroup):
     destructor: Python never removes a C++ QSequentialAnimationGroup.
   - Qt's 'QBindable<QAbstractAnimation *>
     QSequentialAnimationGroup::bindableCurrentAnimation() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'QSequentialAnimationGroup::QSequentialAnimationGroup(
-    QSequentialAnimationGroupPrivate &dd, QObject *parent)': names
-    'QSequentialAnimationGroupPrivate', which has no cute class yet.
-  - Qt's 'QSequentialAnimationGroupPrivate
-    *QSequentialAnimationGroup::d_func()': gives
-    'QSequentialAnimationGroupPrivate', which has no cute class yet.
+    binding of Qt's properties, 'QBindable<QAbstractAnimation *>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'const QSequentialAnimationGroupPrivate
-    *QSequentialAnimationGroup::d_func() const': gives
-    'QSequentialAnimationGroupPrivate', which has no cute class yet.
+    *QSequentialAnimationGroup::d_func() const': takes in Python what
+    'QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -149,6 +148,9 @@ class QSequentialAnimationGroup(QAnimationGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSequentialAnimationGroup'
+  #  The signals Qt declares in QSequentialAnimationGroup, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('currentAnimationChanged',)
 
   #  What C++ makes a QSequentialAnimationGroup of, unasked, where a
   #  QSequentialAnimationGroup is taken: the one argument of each constructor
@@ -269,6 +271,41 @@ class QSequentialAnimationGroup(QAnimationGroup):
     self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.call(
         'ritual_ZN25QSequentialAnimationGroupC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QSequentialAnimationGroupPrivate, QObject)
+  @overload(QSequentialAnimationGroupPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QSequentialAnimationGroupPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSequentialAnimationGroup::QSequentialAnimationGroup(
+    QSequentialAnimationGroupPrivate &dd, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialanimationgroup.html
+
+    Parameters
+    ----------
+
+    dd : QSequentialAnimationGroupPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QSequentialAnimationGroup::QSequentialAnimationGroup(
+    #      QSequentialAnimationGroupPrivate &dd, QObject *parent)
+    self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.call(
+        'ritual_ZN25QSequentialAnimationGroupC1ER32QSequentialAnimationGrou'
+        'pPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,15 +523,41 @@ class QSequentialAnimationGroup(QAnimationGroup):
           'stractAnimation9DirectionE')
     self.uglySide.call(ritual, direction.value)
 
+  def d_func(self) -> Optional[QSequentialAnimationGroupPrivate]:
+    """
+    Calls Qt's 'QSequentialAnimationGroupPrivate
+    *QSequentialAnimationGroup::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialanimationgroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[QSequentialAnimationGroupPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()
+    address = self.uglySide.call(
+        'ritual_ZN25QSequentialAnimationGroup6d_funcEv',
+    )
+    from . import QSequentialAnimationGroupPrivate
+    return QSequentialAnimationGroupPrivate._cuteAt(address)
+
   @staticmethod
   def bindableCurrentAnimation(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractAnimation *>
     QSequentialAnimationGroup::bindableCurrentAnimation() const': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QAbstractAnimation *>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QSequentialAnimationGroup.bindableCurrentAnimation' has no cute "
         "function yet. Qt's 'QBindable<QAbstractAnimation *> "
         "QSequentialAnimationGroup::bindableCurrentAnimation() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<QAbstractAnimation "
+        "*>', which has no cute class: the property is read and written by "
+        "its own getter and setter.")

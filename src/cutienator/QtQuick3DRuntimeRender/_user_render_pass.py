@@ -14,9 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QSSGRenderPass
 
@@ -54,10 +57,11 @@ class UserRenderPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  8 of the 11 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 leans on
-  'UserRenderPass; 2 leans on 'vtable for Item2DPass', which Qt's source does
-  not mark for use from outside Qt and has no code for that could be taken.
+  8 of the 11 functions Qt declares: 3 leans on 'UserRenderPass; 2 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file; 2 leans on 'vtable for Item2DPass', which Qt's source
+  does not mark for use from outside Qt and has no code for that could be
+  taken; 1 leans on 'Item2DPass.
 
   What to expect
   --------------
@@ -76,6 +80,338 @@ class UserRenderPass(QSSGRenderPass):
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
   """
+
+  #  The classes Qt writes inside UserRenderPass, each a class in here as in
+  #  C++.
+
+  class UserPassData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's UserRenderPass::UserPassData: a plain Python object
+    standing in front of one C++ UserRenderPass::UserPassData.
+
+    What exists
+    -----------
+
+    No function of Qt's UserRenderPass::UserPassData yet. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    UserRenderPass::UserPassData that Python can read are attributes, 6 in
+    all: 'ps', 'renderables', 'shaderDefines', 'clearColor',
+    'depthStencilClearValue', 'index'; see the section 'NAMESPACE'.
+
+    What has no ritual
+    ------------------
+
+    2 of the 3 functions Qt declares: 2 leans on 'vtable for Item2DPass',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+
+    What to expect
+    --------------
+
+    - The C++ UserRenderPass::UserPassData is created at the first use, not
+      by 'UserRenderPass::UserPassData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ UserRenderPass::UserPassData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'UserRenderPass::UserPassData'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's UserRenderPass::UserPassData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    ps = Field()
+    renderables = Field()
+    shaderDefines = Field()
+    clearColor = Field()
+    depthStencilClearValue = Field()
+    index = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ps.GET
+    def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+      """
+      Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+      UserRenderPass::UserPassData::ps' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      UserRenderPass::UserPassData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSSGRhiGraphicsPipelineState
+      #      UserRenderPass::UserPassData::ps
+      address = self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData2ps',
+      )
+      from . import QSSGRhiGraphicsPipelineState
+      return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+    @renderables.GET
+    def _getRenderables(self) -> QList[QSSGRenderableObjectHandle]:
+      """
+      Reads Qt's data member 'QSSGRenderableObjectList
+      UserRenderPass::UserPassData::renderables' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      UserRenderPass::UserPassData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSSGRenderableObjectList
+      #      UserRenderPass::UserPassData::renderables
+      address = self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData11renderables',
+      )
+      from . import QSSGRenderableObjectHandle
+      return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
+    @shaderDefines.GET
+    def _getShaderDefines(self) -> QList[QSSGShaderDefine]:
+      """
+      Reads Qt's data member 'QSSGShaderDefineList
+      UserRenderPass::UserPassData::shaderDefines' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      UserRenderPass::UserPassData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSSGShaderDefineList
+      #      UserRenderPass::UserPassData::shaderDefines
+      address = self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData13shaderDefines',
+      )
+      from . import QSSGShaderDefine
+      return QList[QSSGShaderDefine]._cuteInside(address, self)
+
+    @clearColor.GET
+    def _getClearColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      UserRenderPass::UserPassData::clearColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      UserRenderPass::UserPassData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QColor
+      #      UserRenderPass::UserPassData::clearColor
+      address = self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData10clearColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @depthStencilClearValue.GET
+    def _getDepthStencilClearValue(self) -> QRhiDepthStencilClearValue:
+      """
+      Reads Qt's data member 'QRhiDepthStencilClearValue
+      UserRenderPass::UserPassData::depthStencilClearValue' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this UserRenderPass::UserPassData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QRhiDepthStencilClearValue
+      #      UserRenderPass::UserPassData::depthStencilClearValue
+      address = self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData22depthStencilClearValu'
+          'e',
+      )
+      from ..QtGui import QRhiDepthStencilClearValue
+      return QRhiDepthStencilClearValue._cuteInside(address, self)
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype UserRenderPass::UserPassData::index'.
+      """
+      #  reads the data member qsizetype UserRenderPass::UserPassData::index
+      return self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData5index',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ps.SET
+    def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+      """
+      Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+      UserRenderPass::UserPassData::ps'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QSSGRhiGraphicsPipelineState
+      if not isinstance(value, QSSGRhiGraphicsPipelineState):
+        raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+      #  writes the data member QSSGRhiGraphicsPipelineState
+      #      UserRenderPass::UserPassData::ps
+      self.uglySide.call(
+          'ritual_set_14UserRenderPass12UserPassData2ps',
+          self._valueOf(value),
+      )
+
+    @renderables.SET
+    def _setRenderables(
+        self,
+        value: QList[QSSGRenderableObjectHandle],
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderableObjectList
+      UserRenderPass::UserPassData::renderables'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderableObjectHandle
+      if isinstance(value, (list, tuple)):
+        value = QList[QSSGRenderableObjectHandle](value)
+      if not isinstance(value, QList[QSSGRenderableObjectHandle]):
+        raise TypeException(
+            'renderables', value, QList[QSSGRenderableObjectHandle])
+      #  writes the data member QSSGRenderableObjectList
+      #      UserRenderPass::UserPassData::renderables
+      self.uglySide.call(
+          'ritual_set_14UserRenderPass12UserPassData11renderables',
+          self._valueOf(value),
+      )
+
+    @shaderDefines.SET
+    def _setShaderDefines(self, value: QList[QSSGShaderDefine]) -> None:
+      """
+      Writes Qt's data member 'QSSGShaderDefineList
+      UserRenderPass::UserPassData::shaderDefines'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSSGShaderDefine
+      if isinstance(value, (list, tuple)):
+        value = QList[QSSGShaderDefine](value)
+      if not isinstance(value, QList[QSSGShaderDefine]):
+        raise TypeException('shaderDefines', value, QList[QSSGShaderDefine])
+      #  writes the data member QSSGShaderDefineList
+      #      UserRenderPass::UserPassData::shaderDefines
+      self.uglySide.call(
+          'ritual_set_14UserRenderPass12UserPassData13shaderDefines',
+          self._valueOf(value),
+      )
+
+    @clearColor.SET
+    def _setClearColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      UserRenderPass::UserPassData::clearColor'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('clearColor', value, QColor)
+      #  writes the data member QColor
+      #      UserRenderPass::UserPassData::clearColor
+      self.uglySide.call(
+          'ritual_set_14UserRenderPass12UserPassData10clearColor',
+          self._valueOf(value),
+      )
+
+    @depthStencilClearValue.SET
+    def _setDepthStencilClearValue(
+        self,
+        value: QRhiDepthStencilClearValue,
+    ) -> None:
+      """
+      Writes Qt's data member 'QRhiDepthStencilClearValue
+      UserRenderPass::UserPassData::depthStencilClearValue'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiDepthStencilClearValue
+      if not isinstance(value, QRhiDepthStencilClearValue):
+        raise TypeException(
+            'depthStencilClearValue', value, QRhiDepthStencilClearValue)
+      #  writes the data member QRhiDepthStencilClearValue
+      #      UserRenderPass::UserPassData::depthStencilClearValue
+      self.uglySide.call(
+          'ritual_set_14UserRenderPass12UserPassData22depthStencilClearValu'
+          'e',
+          self._valueOf(value),
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      UserRenderPass::UserPassData::index'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member qsizetype UserRenderPass::UserPassData::index
+      self.uglySide.call(
+          'ritual_set_14UserRenderPass12UserPassData5index', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'UserRenderPass::UserPassData::UserPassData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/userrenderpass-userpassdata.html#UserPassData
+      """
+      #  UserRenderPass::UserPassData::UserPassData()
+      self._noteCreation(UserRenderPass.UserPassData, lambda: Rituals.call(
+          'ritual_ZN14UserRenderPass12UserPassDataC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,8 +570,8 @@ class UserRenderPass(QSSGRenderPass):
     QSSGLayerRenderData &data, QSSGRenderUserPass *passNode,
     std::vector<UserPassData> &outData, QSSGRhiRenderableTextureV2Ptr
     renderableTexture)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'QSSGRenderContextInterface'.
+    Qt's source does not compile apart from its file: unknown type name
+    'lcUserRenderPass'; did you mean 'UserRenderPass'?.
     """
     raise NotImplementedError(
         "'UserRenderPass.preparePassImpl' has no cute function yet. Qt's "
@@ -243,8 +579,8 @@ class UserRenderPass(QSSGRenderPass):
         "QSSGLayerRenderData &data, QSSGRenderUserPass *passNode, "
         "std::vector<UserPassData> &outData, QSSGRhiRenderableTextureV2Ptr "
         "renderableTexture)': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QSSGRenderContextInterface'.")
+        "in Qt's source does not compile apart from its file: unknown type "
+        "name 'lcUserRenderPass'; did you mean 'UserRenderPass'?.")
 
   @staticmethod
   def prepareSubPass(*__, **_) -> Never:

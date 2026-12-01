@@ -17,8 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 
@@ -73,6 +74,19 @@ class QAbstractSkeletonForeign(CuteMixin, metaclass=MetaCute):
     a copy the ritual made for Python, in a new cute
     Qt3DCore::Quick::QAbstractSkeletonForeign.
   """
+
+  #  The enums Qt writes inside Qt3DCore::Quick::QAbstractSkeletonForeign,
+  #  each a class in here as in C++, and the names Qt has for the
+  #  combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'Qt3DCore::Quick::QAbstractSkeletonForeign::QmlIsUncreatable' of
+    Qt, with the 1 names Qt gives in it. C++ keeps these names inside the
+    enum, so the class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

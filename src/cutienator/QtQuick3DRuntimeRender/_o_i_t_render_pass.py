@@ -26,10 +26,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QSize
+  from . import QSSGLayerRenderData, QSSGRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderer = WAIT['QSSGRenderer']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,14 +56,14 @@ class OITRenderPass(QSSGRenderPass):
   -----------
 
   Every function of Qt's OITRenderPass that has a ritual and that Python can
-  call so far, 4 names in all: 'passType', 'resetForFrame', 'setMethod',
-  'linkedListRequiresResize'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  OITRenderPass that Python can read are attributes, 14 in all: 'method',
-  'clearSrb', 'sortedTransparentObjects', 'ps', 'shaderFeatures',
-  'rhiCounterImage', 'rhiCounterBuffer', 'readbackImage', 'rhiDepthTexture',
-  'renderTarget', 'reportedNodeCount', 'currentNodeCount', 'results', 'rub';
-  see the section 'NAMESPACE'.
+  call so far, 5 names in all: 'renderPrep', 'passType', 'resetForFrame',
+  'setMethod', 'linkedListRequiresResize'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's OITRenderPass that Python can read are attributes, 14 in
+  all: 'method', 'clearSrb', 'sortedTransparentObjects', 'ps',
+  'shaderFeatures', 'rhiCounterImage', 'rhiCounterBuffer', 'readbackImage',
+  'rhiDepthTexture', 'renderTarget', 'reportedNodeCount', 'currentNodeCount',
+  'results', 'rub'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +74,9 @@ class OITRenderPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  4 of the 9 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'vtable for OITRenderPass', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  3 of the 9 functions Qt declares: 2 leans on 'OITRenderPass; 1 Qt's library
+  has no name for it, and its code in Qt's source does not compile apart from
+  its file.
 
   What to expect
   --------------
@@ -590,21 +592,23 @@ class OITRenderPass(QSSGRenderPass):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'OITRenderPass::OITRenderPass()': leans on 'vtable for
-      OITRenderPass', which Qt's source does not mark for use from outside Qt
-      and has no code for that could be taken.
+    - Qt's 'OITRenderPass::OITRenderPass()': leans on
+      'OITRenderPass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'OITRenderPass::OITRenderPass(const OITRenderPass &other)': leans
-      on 'vtable for OITRenderPass', which Qt's source does not mark for use
-      from outside Qt and has no code for that could be taken.
+      on 'OITRenderPass::renderPass(QSSGRenderer&)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'OITRenderPass.__init__' has no cute function yet. Qt's "
-        "'OITRenderPass::OITRenderPass()': leans on 'vtable for "
-        "OITRenderPass', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'OITRenderPass::OITRenderPass(const OITRenderPass &other)': leans "
-        "on 'vtable for OITRenderPass', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "'OITRenderPass::OITRenderPass()': leans on "
+        "'OITRenderPass::renderPass(QSSGRenderer&)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'OITRenderPass::OITRenderPass(const OITRenderPass "
+        "&other)': leans on 'OITRenderPass::renderPass(QSSGRenderer&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -625,6 +629,37 @@ class OITRenderPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void OITRenderPass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/oitrenderpass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void OITRenderPass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN13OITRenderPass10renderPrepER12QSSGRendererR19QSSGLayerRe'
+        'nderData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
 
   def resetForFrame(self) -> None:
     """

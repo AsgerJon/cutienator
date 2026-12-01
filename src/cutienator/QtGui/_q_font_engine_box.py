@@ -433,24 +433,21 @@ class QFontEngineBox(QFontEngine):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QFontEngineBox::QFontEngineBox(int size)': leans on
-      'QFontEngineBox::boundingBox(QGlyphLayout const&)', which Qt's source
-      does not mark for use from outside Qt and has no code for that could be
-      taken.
+      'QFontEngineBox::boundingBox(unsigned int)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QFontEngineBox::QFontEngineBox(Type type, int size)': leans on
-      'QFontEngineBox::boundingBox(QGlyphLayout const&)', which Qt's source
-      does not mark for use from outside Qt and has no code for that could be
-      taken.
+      'QFontEngineBox::boundingBox(unsigned int)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QFontEngineBox.__init__' has no cute function yet. Qt's "
         "'QFontEngineBox::QFontEngineBox(int size)': leans on "
-        "'QFontEngineBox::boundingBox(QGlyphLayout const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken. Qt's 'QFontEngineBox::QFontEngineBox(Type "
-        "type, int size)': leans on "
-        "'QFontEngineBox::boundingBox(QGlyphLayout const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QFontEngineBox::boundingBox(unsigned int)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's 'QFontEngineBox::QFontEngineBox(Type type, "
+        "int size)': leans on 'QFontEngineBox::boundingBox(unsigned int)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,9 +621,11 @@ class QFontEngineBox(QFontEngine):
     """
     #  glyph_metrics_t QFontEngineBox::boundingBox(const QGlyphLayout
     #      &glyphs)
+    ritual = 'ritual_ZN14QFontEngineBox11boundingBoxERK12QGlyphLayout'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN14QFontEngineBox11boundingBoxERK12QGlyphLayout'
     address = self.uglySide.call(
-        'ritual_ZN14QFontEngineBox11boundingBoxERK12QGlyphLayout',
-        self._valueOf(glyphs, 'QGlyphLayout'),
+        ritual, self._valueOf(glyphs, 'QGlyphLayout'),
     )
     from . import glyph_metrics_t
     return glyph_metrics_t._cuteOwning(address)

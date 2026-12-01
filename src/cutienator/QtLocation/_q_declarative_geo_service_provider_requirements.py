@@ -18,9 +18,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QDeclarativeGeoServiceProvider
@@ -159,6 +160,19 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
     'NotImplementedError', and its docstring says why.
   """
 
+  #  The enums Qt writes inside QDeclarativeGeoServiceProviderRequirements,
+  #  each a class in here as in C++, and the names Qt has for the
+  #  combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QDeclarativeGeoServiceProviderRequirements::QmlIsUncreatable'
+    of Qt, with the 1 names Qt gives in it. C++ keeps these names inside the
+    enum, so the class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +229,13 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoServiceProviderRequirements'
+  #  The signals Qt declares in QDeclarativeGeoServiceProviderRequirements,
+  #  by name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'mappingRequirementsChanged', 'routingRequirementsChanged',
+      'geocodingRequirementsChanged', 'placesRequirementsChanged',
+      'navigationRequirementsChanged', 'requirementsChanged',
+  )
 
   #  A C++ QDeclarativeGeoServiceProviderRequirements Python makes is of a
   #  C++ class of ours, in which Python can take functions over. This ritual

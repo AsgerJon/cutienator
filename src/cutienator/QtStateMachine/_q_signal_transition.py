@@ -46,10 +46,10 @@ class QSignalTransition(QAbstractTransition):
   -----------
 
   Every function of Qt's QSignalTransition that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'senderObject',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'senderObject',
   'setSenderObject', 'signal', 'setSignal', 'eventTest', 'onTransition',
-  'event', 'senderObjectChanged', 'signalChanged'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'event', 'senderObjectChanged', 'signalChanged', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +61,15 @@ class QSignalTransition(QAbstractTransition):
   - Qt's 'QSignalTransition::~QSignalTransition()': the destructor: Python
     never removes a C++ QSignalTransition.
   - Qt's 'QBindable<const QObject *>
-    QSignalTransition::bindableSenderObject()': gives a type Python has no
-    way to take yet.
+    QSignalTransition::bindableSenderObject()': gives a binding of Qt's
+    properties, 'QBindable<const QObject *>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<QByteArray> QSignalTransition::bindableSignal()': gives a
-    type Python has no way to take yet.
-  - Qt's 'QSignalTransitionPrivate *QSignalTransition::d_func()': gives
-    'QSignalTransitionPrivate', which has no cute class yet.
+    binding of Qt's properties, 'QBindable<QByteArray>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'const QSignalTransitionPrivate *QSignalTransition::d_func() const':
-    gives 'QSignalTransitionPrivate', which has no cute class yet.
+    takes in Python what 'QSignalTransitionPrivate
+    *QSignalTransition::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -148,6 +149,9 @@ class QSignalTransition(QAbstractTransition):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSignalTransition'
+  #  The signals Qt declares in QSignalTransition, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('senderObjectChanged', 'signalChanged')
 
   #  What C++ makes a QSignalTransition of, unasked, where a
   #  QSignalTransition is taken: the one argument of each constructor Qt does
@@ -471,26 +475,48 @@ class QSignalTransition(QAbstractTransition):
         'ritual_ZN17QSignalTransition13signalChangedENS_14QPrivateSignalE',
     )
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSignalTransitionPrivate *QSignalTransition::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsignaltransition.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSignalTransitionPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QSignalTransitionPrivate *QSignalTransition::d_func()
+    return self.uglySide.call('ritual_ZN17QSignalTransition6d_funcEv')
+
   @staticmethod
   def bindableSenderObject(*__, **_) -> Never:
     """
     Qt's 'QBindable<const QObject *>
-    QSignalTransition::bindableSenderObject()': gives a type Python has no
-    way to take yet.
+    QSignalTransition::bindableSenderObject()': gives a binding of Qt's
+    properties, 'QBindable<const QObject *>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSignalTransition.bindableSenderObject' has no cute function yet. "
         "Qt's 'QBindable<const QObject *> "
-        "QSignalTransition::bindableSenderObject()': gives a type Python "
-        "has no way to take yet.")
+        "QSignalTransition::bindableSenderObject()': gives a binding of "
+        "Qt's properties, 'QBindable<const QObject *>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableSignal(*__, **_) -> Never:
     """
     Qt's 'QBindable<QByteArray> QSignalTransition::bindableSignal()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QByteArray>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QSignalTransition.bindableSignal' has no cute function yet. Qt's "
         "'QBindable<QByteArray> QSignalTransition::bindableSignal()': gives "
-        "a type Python has no way to take yet.")
+        "a binding of Qt's properties, 'QBindable<QByteArray>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")

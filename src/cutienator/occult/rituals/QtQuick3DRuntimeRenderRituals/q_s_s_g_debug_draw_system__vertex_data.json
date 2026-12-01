@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgdebugdra",
+    "wsystem_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19QSSGDebugDrawSystem10VertexDataC1Ev": ["address"],
+    "ritual_get_19QSSGDebugDrawSystem10VertexData8position": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem10VertexData8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem10VertexData5color": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem10VertexData5color": [
+      "nothing", "address", "address"
+    ]
+  }
+}

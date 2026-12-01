@@ -8,13 +8,24 @@ QAbstractNativeEventFilter binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+
+from ..cute import CuteMixin, MetaCute, WAIT
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional, Tuple
+
+  from . import QByteArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
 
 
 class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
@@ -25,20 +36,20 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAbstractNativeEventFilter yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Every function of Qt's QAbstractNativeEventFilter that has a ritual and
+  that Python can call so far, 1 name in all: 'nativeEventFilter'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QAbstractNativeEventFilter that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractNativeEventFilter::~QAbstractNativeEventFilter()': the
     destructor: Python never removes a C++ QAbstractNativeEventFilter.
-  - Qt's 'bool QAbstractNativeEventFilter::nativeEventFilter(const QByteArray
-    &eventType, void *message, qintptr *result)': names 'void', which has no
-    cute class yet.
-  - Qt's 'reads the data member QAbstractNativeEventFilterPrivate *
-    QAbstractNativeEventFilter::d': gives
-    'QAbstractNativeEventFilterPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QAbstractNativeEventFilterPrivate *
+    QAbstractNativeEventFilter::d': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -59,8 +70,8 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractNativeEventFilter.
   - Each name of Qt's QAbstractNativeEventFilter that has no cute function
-    yet, '__init__', 'nativeEventFilter', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,12 +103,28 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractNativeEventFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QAbstractNativeEventFilterPrivate *
+    QAbstractNativeEventFilter::d'.
+    """
+    #  reads the data member QAbstractNativeEventFilterPrivate *
+    #      QAbstractNativeEventFilter::d
+    return self.uglySide.call('ritual_get_26QAbstractNativeEventFilter1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,19 +175,49 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def nativeEventFilter(*__, **_) -> Never:
+  @overload(QByteArray, object)
+  def nativeEventFilter(
+      self,
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
     """
-    Qt's 'bool QAbstractNativeEventFilter::nativeEventFilter(const QByteArray
-    &eventType, void *message, qintptr *result)': names 'void', which has no
-    cute class yet.
+    Calls Qt's 'bool QAbstractNativeEventFilter::nativeEventFilter(const
+    QByteArray &eventType, void *message, qintptr *result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractnativeeventfilter.html#nativeEventFilter
+
+    Parameters
+    ----------
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
     """
-    raise NotImplementedError(
-        "'QAbstractNativeEventFilter.nativeEventFilter' has no cute "
-        "function yet. Qt's 'bool "
-        "QAbstractNativeEventFilter::nativeEventFilter(const QByteArray "
-        "&eventType, void *message, qintptr *result)': names 'void', which "
-        "has no cute class yet.")
+    #  bool QAbstractNativeEventFilter::nativeEventFilter(const QByteArray
+    #      &eventType, void *message, qintptr *result)
+    message = self._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN26QAbstractNativeEventFilter17nativeEventFilterERK10QByte'
+        'ArrayPvPx',
+        self._valueOf(eventType), message[0], ctypes.addressof(result),
+    )
+    return given, result.value
 
 
 #  Qt's 'QList<QAbstractNativeEventFilter *>': the list of

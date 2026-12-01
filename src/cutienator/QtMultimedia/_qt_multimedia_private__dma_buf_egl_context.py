@@ -24,7 +24,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QOpenGLContext, QRhi
 else:
@@ -52,23 +52,22 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::DmaBufEglContext that has a
-  ritual and that Python can call so far, 3 names in all: 'isValid',
-  'invalidate', 'glContext'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QtMultimediaPrivate::DmaBufEglContext
-  that Python can read are attributes, 2 in all: 'm_glContext', 'm_valid';
-  see the section 'NAMESPACE'.
+  ritual and that Python can call so far, 4 names in all: 'isValid',
+  'invalidate', 'glContext', 'eglDisplay'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
+  QtMultimediaPrivate::DmaBufEglContext that Python can read are attributes,
+  3 in all: 'm_glContext', 'm_eglDisplay', 'm_valid'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'EGLDisplay QtMultimediaPrivate::DmaBufEglContext::eglDisplay()
-    const': gives 'void', which has no cute class yet.
   - Qt's 'QtMultimediaPrivate::DmaBufEglContext::~DmaBufEglContext()': the
     destructor: Python removes its C++ QtMultimediaPrivate::DmaBufEglContext
     by it, and has no other use for it.
-  - Qt's 'reads the data member EGLDisplay
-    QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay': gives 'void', which
-    has no cute class yet.
+  - Qt's 'writes the data member EGLDisplay
+    QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -83,9 +82,6 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   - A function giving a QtMultimediaPrivate::DmaBufEglContext back gives a
     copy the ritual made for Python, in a new cute
     QtMultimediaPrivate::DmaBufEglContext.
-  - Each name of Qt's QtMultimediaPrivate::DmaBufEglContext that has no cute
-    function yet, 'eglDisplay', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +113,7 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   m_glContext = Field()
+  m_eglDisplay = Field()
   m_valid = Field()
 
   #  Virtual Variables
@@ -138,6 +135,18 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
+
+  @m_eglDisplay.GET
+  def _getM_eglDisplay(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'EGLDisplay
+    QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay'.
+    """
+    #  reads the data member EGLDisplay
+    #      QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate16DmaBufEglContext12m_eglDisplay',
+    )
 
   @m_valid.GET
   def _getM_valid(self) -> bool:
@@ -185,6 +194,26 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
+
+  def eglDisplay(self) -> Optional[int]:
+    """
+    Calls Qt's 'EGLDisplay
+    QtMultimediaPrivate::DmaBufEglContext::eglDisplay() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-dmabufeglcontext.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'EGLDisplay', as a number; None when Qt
+      gave back no address.
+    """
+    #  EGLDisplay QtMultimediaPrivate::DmaBufEglContext::eglDisplay() const
+    return self.uglySide.call(
+        'ritual_ZNK19QtMultimediaPrivate16DmaBufEglContext10eglDisplayEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,15 +355,3 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QtMultimediaPrivate16DmaBufEglContext10invalidateEv',
     )
-
-  @staticmethod
-  def eglDisplay(*__, **_) -> Never:
-    """
-    Qt's 'EGLDisplay QtMultimediaPrivate::DmaBufEglContext::eglDisplay()
-    const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.DmaBufEglContext.eglDisplay' has no cute "
-        "function yet. Qt's 'EGLDisplay "
-        "QtMultimediaPrivate::DmaBufEglContext::eglDisplay() const': gives "
-        "'void', which has no cute class yet.")

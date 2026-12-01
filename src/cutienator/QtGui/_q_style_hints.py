@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QChar, QMetaObject
   from . import QAccessibilityHints, QStyleHintsPrivate
@@ -38,7 +38,7 @@ class QStyleHints(QObject):
   -----------
 
   Every function of Qt's QStyleHints that has a ritual and that Python can
-  call so far, 60 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 63 names in all: 'metaObject', 'tr', 'd_func',
   'setMouseDoubleClickInterval', 'mouseDoubleClickInterval',
   'mouseDoubleClickDistance', 'touchDoubleTapDistance',
   'setMousePressAndHoldInterval', 'mousePressAndHoldInterval',
@@ -55,13 +55,14 @@ class QStyleHints(QObject):
   'wheelScrollLines', 'setWheelScrollLines',
   'setMouseQuickSelectionThreshold', 'mouseQuickSelectionThreshold',
   'colorScheme', 'setColorScheme', 'unsetColorScheme', 'accessibility',
-  'toolTipWakeUpDelayAsMSec', 'cursorFlashTimeChanged',
-  'keyboardInputIntervalChanged', 'mouseDoubleClickIntervalChanged',
-  'mousePressAndHoldIntervalChanged', 'startDragDistanceChanged',
-  'startDragTimeChanged', 'tabFocusBehaviorChanged',
-  'useHoverEffectsChanged', 'showShortcutsInContextMenusChanged',
-  'contextMenuTriggerChanged', 'wheelScrollLinesChanged',
-  'mouseQuickSelectionThresholdChanged', 'colorSchemeChanged',
+  'toolTipWakeUpDelay', 'setToolTipWakeUpDelay', 'toolTipWakeUpDelayAsMSec',
+  'cursorFlashTimeChanged', 'keyboardInputIntervalChanged',
+  'mouseDoubleClickIntervalChanged', 'mousePressAndHoldIntervalChanged',
+  'startDragDistanceChanged', 'startDragTimeChanged',
+  'tabFocusBehaviorChanged', 'useHoverEffectsChanged',
+  'showShortcutsInContextMenusChanged', 'contextMenuTriggerChanged',
+  'wheelScrollLinesChanged', 'mouseQuickSelectionThresholdChanged',
+  'colorSchemeChanged', 'toolTipWakeUpDelayChanged',
   'toolTipWakeUpDelayAsMSecChanged'. It can be made from Python, in 1 way;
   see '__init__'.
 
@@ -74,13 +75,6 @@ class QStyleHints(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'const QStyleHintsPrivate *QStyleHints::d_func() const': takes in
     Python what 'QStyleHintsPrivate *QStyleHints::d_func()' takes.
-  - Qt's 'std::chrono::milliseconds QStyleHints::toolTipWakeUpDelay() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QStyleHints::setToolTipWakeUpDelay(std::chrono::milliseconds
-    toolTipWakeUpDelay)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QStyleHints::toolTipWakeUpDelayChanged(std::chrono::milliseconds
-    toolTipWakeUpDelay)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -101,10 +95,6 @@ class QStyleHints(QObject):
   - Qt tells when it has removed the C++ QStyleHints. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QStyleHints that has no cute function yet,
-    'setToolTipWakeUpDelay', 'toolTipWakeUpDelay',
-    'toolTipWakeUpDelayChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +151,18 @@ class QStyleHints(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleHints'
+  #  The signals Qt declares in QStyleHints, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'cursorFlashTimeChanged', 'keyboardInputIntervalChanged',
+      'mouseDoubleClickIntervalChanged', 'mousePressAndHoldIntervalChanged',
+      'startDragDistanceChanged', 'startDragTimeChanged',
+      'tabFocusBehaviorChanged', 'useHoverEffectsChanged',
+      'showShortcutsInContextMenusChanged', 'contextMenuTriggerChanged',
+      'wheelScrollLinesChanged', 'mouseQuickSelectionThresholdChanged',
+      'colorSchemeChanged', 'toolTipWakeUpDelayChanged',
+      'toolTipWakeUpDelayAsMSecChanged',
+  )
 
   #  Fallback Variables
 
@@ -524,6 +526,26 @@ class QStyleHints(QObject):
     from . import QAccessibilityHints
     return QAccessibilityHints._cuteAt(address)
 
+  def toolTipWakeUpDelay(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds QStyleHints::toolTipWakeUpDelay()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstylehints.html#toolTipWakeUpDelay
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QStyleHints::toolTipWakeUpDelay() const
+    return self.uglySide.call(
+        'ritual_ZNK11QStyleHints18toolTipWakeUpDelayEv',
+    )
+
   def toolTipWakeUpDelayAsMSec(self) -> int:
     """
     Calls Qt's 'int QStyleHints::toolTipWakeUpDelayAsMSec() const'.
@@ -834,6 +856,31 @@ class QStyleHints(QObject):
     self.uglySide.call(
         'ritual_ZN11QStyleHints14setColorSchemeEN2Qt11ColorSchemeE',
         scheme.value,
+    )
+
+  @overload(int)
+  def setToolTipWakeUpDelay(self, toolTipWakeUpDelay: int) -> None:
+    """
+    Calls Qt's 'void
+    QStyleHints::setToolTipWakeUpDelay(std::chrono::milliseconds
+    toolTipWakeUpDelay)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstylehints.html#setToolTipWakeUpDelay
+
+    Parameters
+    ----------
+
+    toolTipWakeUpDelay : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QStyleHints::setToolTipWakeUpDelay(std::chrono::milliseconds
+    #      toolTipWakeUpDelay)
+    self.uglySide.call(
+        'ritual_ZN11QStyleHints21setToolTipWakeUpDelayENSt6chrono8durationI'
+        'lSt5ratioILl1ELl1000EEEE',
+        toolTipWakeUpDelay,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1196,6 +1243,31 @@ class QStyleHints(QObject):
     )
 
   @overload(int)
+  def toolTipWakeUpDelayChanged(self, toolTipWakeUpDelay: int) -> None:
+    """
+    Calls Qt's 'void
+    QStyleHints::toolTipWakeUpDelayChanged(std::chrono::milliseconds
+    toolTipWakeUpDelay)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstylehints.html#toolTipWakeUpDelayChanged
+
+    Parameters
+    ----------
+
+    toolTipWakeUpDelay : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QStyleHints::toolTipWakeUpDelayChanged(std::chrono::milliseconds
+    #      toolTipWakeUpDelay)
+    self.uglySide.call(
+        'ritual_ZN11QStyleHints25toolTipWakeUpDelayChangedENSt6chrono8durat'
+        'ionIlSt5ratioILl1ELl1000EEEE',
+        toolTipWakeUpDelay,
+    )
+
+  @overload(int)
   def toolTipWakeUpDelayAsMSecChanged(self, toolTipWakeUpDelay: int) -> None:
     """
     Calls Qt's 'void QStyleHints::toolTipWakeUpDelayAsMSecChanged(int
@@ -1216,40 +1288,3 @@ class QStyleHints(QObject):
         'ritual_ZN11QStyleHints31toolTipWakeUpDelayAsMSecChangedEi',
         toolTipWakeUpDelay,
     )
-
-  @staticmethod
-  def setToolTipWakeUpDelay(*__, **_) -> Never:
-    """
-    Qt's 'void QStyleHints::setToolTipWakeUpDelay(std::chrono::milliseconds
-    toolTipWakeUpDelay)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStyleHints.setToolTipWakeUpDelay' has no cute function yet. Qt's "
-        "'void QStyleHints::setToolTipWakeUpDelay(std::chrono::milliseconds "
-        "toolTipWakeUpDelay)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def toolTipWakeUpDelay(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QStyleHints::toolTipWakeUpDelay() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QStyleHints.toolTipWakeUpDelay' has no cute function yet. Qt's "
-        "'std::chrono::milliseconds QStyleHints::toolTipWakeUpDelay() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def toolTipWakeUpDelayChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QStyleHints::toolTipWakeUpDelayChanged(std::chrono::milliseconds
-    toolTipWakeUpDelay)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStyleHints.toolTipWakeUpDelayChanged' has no cute function yet. "
-        "Qt's 'void "
-        "QStyleHints::toolTipWakeUpDelayChanged(std::chrono::milliseconds "
-        "toolTipWakeUpDelay)': takes a type Python has no way to hand over "
-        "yet.")

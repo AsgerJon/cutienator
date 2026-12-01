@@ -42,44 +42,20 @@ class QMetaAssociation(QMetaContainer):
   -----------
 
   Every function of Qt's QMetaAssociation that has a ritual and that Python
-  can call so far, 18 names in all: 'keyMetaType', 'mappedMetaType',
-  'canInsertKey', 'canRemoveKey', 'canContainsKey', 'canGetMappedAtKey',
-  'canSetMappedAtKey', 'canGetKeyAtIterator', 'canGetKeyAtConstIterator',
-  'canGetMappedAtIterator', 'canGetMappedAtConstIterator',
-  'canSetMappedAtIterator', 'canCreateIteratorAtKey',
-  'canCreateConstIteratorAtKey', 'iface', '__eq__', '__ne__', 'd'. It can be
+  can call so far, 30 names in all: 'keyMetaType', 'mappedMetaType',
+  'canInsertKey', 'insertKey', 'canRemoveKey', 'removeKey', 'canContainsKey',
+  'containsKey', 'canGetMappedAtKey', 'mappedAtKey', 'canSetMappedAtKey',
+  'setMappedAtKey', 'canGetKeyAtIterator', 'keyAtIterator',
+  'canGetKeyAtConstIterator', 'keyAtConstIterator', 'canGetMappedAtIterator',
+  'mappedAtIterator', 'canGetMappedAtConstIterator', 'mappedAtConstIterator',
+  'canSetMappedAtIterator', 'setMappedAtIterator', 'canCreateIteratorAtKey',
+  'createIteratorAtKey', 'canCreateConstIteratorAtKey',
+  'createConstIteratorAtKey', 'iface', '__eq__', '__ne__', 'd'. It can be
   made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMetaAssociation::insertKey(void *container, const void *key)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaAssociation::removeKey(void *container, const void *key)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaAssociation::containsKey(const void *container, const
-    void *key) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaAssociation::mappedAtKey(const void *container, const
-    void *key, void *mapped) const': names 'void', which has no cute class
-    yet.
-  - Qt's 'void QMetaAssociation::setMappedAtKey(void *container, const void
-    *key, const void *mapped) const': names 'void', which has no cute class
-    yet.
-  - Qt's 'void QMetaAssociation::keyAtIterator(const void *iterator, void
-    *key) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaAssociation::keyAtConstIterator(const void *iterator,
-    void *key) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaAssociation::mappedAtIterator(const void *iterator, void
-    *mapped) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaAssociation::mappedAtConstIterator(const void *iterator,
-    void *mapped) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaAssociation::setMappedAtIterator(const void *iterator,
-    const void *mapped) const': names 'void', which has no cute class yet.
-  - Qt's 'void *QMetaAssociation::createIteratorAtKey(void *container, const
-    void *key) const': names 'void', which has no cute class yet.
-  - Qt's 'void *QMetaAssociation::createConstIteratorAtKey(const void
-    *container, const void *key) const': names 'void', which has no cute
-    class yet.
   - Qt's 'QMetaAssociation::~QMetaAssociation()': the destructor: Python
     removes its C++ QMetaAssociation by it, and has no other use for it.
 
@@ -101,11 +77,8 @@ class QMetaAssociation(QMetaContainer):
   - A function giving a QMetaAssociation back gives a copy the ritual made
     for Python, in a new cute QMetaAssociation.
   - Each name of Qt's QMetaAssociation that has no cute function yet,
-    'containsKey', 'createConstIteratorAtKey', 'createIteratorAtKey',
-    'fromContainer', 'insertKey', 'keyAtConstIterator', 'keyAtIterator',
-    'mappedAtConstIterator', 'mappedAtIterator', 'mappedAtKey', 'removeKey',
-    'setMappedAtIterator', 'setMappedAtKey', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromContainer', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +179,38 @@ class QMetaAssociation(QMetaContainer):
         'ritual_ZNK16QMetaAssociation14canContainsKeyEv',
     )
 
+  @overload(object, object)
+  def containsKey(self, container: object, key: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaAssociation::containsKey(const void *container,
+    const void *key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaassociation.html#containsKey
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaAssociation::containsKey(const void *container, const void
+    #      *key) const
+    container = self._memoryOf(container, None, False)
+    key = self._memoryOf(key, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation11containsKeyEPKvS1_',
+        container[0], key[0],
+    )
+
   def canGetMappedAtKey(self) -> bool:
     """
     Calls Qt's 'bool QMetaAssociation::canGetMappedAtKey() const'.
@@ -302,6 +307,51 @@ class QMetaAssociation(QMetaContainer):
         'ritual_ZNK16QMetaAssociation22canCreateIteratorAtKeyEv',
     )
 
+  @overload(object, object)
+  def createIteratorAtKey(
+      self,
+      container: object,
+      key: object,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaAssociation::createIteratorAtKey(void *container,
+    const void *key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#createIteratorAtKey
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaAssociation::createIteratorAtKey(void *container, const
+    #      void *key) const
+    container = self._memoryOf(container, None, True)
+    key = self._memoryOf(key, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation19createIteratorAtKeyEPvPKv',
+        container[0], key[0],
+    )
+
   def canCreateConstIteratorAtKey(self) -> bool:
     """
     Calls Qt's 'bool QMetaAssociation::canCreateConstIteratorAtKey() const'.
@@ -312,6 +362,50 @@ class QMetaAssociation(QMetaContainer):
     #  bool QMetaAssociation::canCreateConstIteratorAtKey() const
     return self.uglySide.call(
         'ritual_ZNK16QMetaAssociation27canCreateConstIteratorAtKeyEv',
+    )
+
+  @overload(object, object)
+  def createConstIteratorAtKey(
+      self,
+      container: object,
+      key: object,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaAssociation::createConstIteratorAtKey(const void
+    *container, const void *key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#createConstIteratorAtKey
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaAssociation::createConstIteratorAtKey(const void
+    #      *container, const void *key) const
+    container = self._memoryOf(container, None, False)
+    key = self._memoryOf(key, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation24createConstIteratorAtKeyEPKvS1_',
+        container[0], key[0],
     )
 
   def iface(
@@ -357,6 +451,85 @@ class QMetaAssociation(QMetaContainer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object, object, object)
+  def setMappedAtKey(
+      self,
+      container: object,
+      key: object,
+      mapped: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::setMappedAtKey(void *container, const
+    void *key, const void *mapped) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#setMappedAtKey
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    mapped : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaAssociation::setMappedAtKey(void *container, const void
+    #      *key, const void *mapped) const
+    container = self._memoryOf(container, None, True)
+    key = self._memoryOf(key, None, False)
+    mapped = self._memoryOf(mapped, None, False)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation14setMappedAtKeyEPvPKvS2_',
+        container[0], key[0], mapped[0],
+    )
+
+  @overload(object, object)
+  def setMappedAtIterator(self, iterator: object, mapped: object) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::setMappedAtIterator(const void
+    *iterator, const void *mapped) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#setMappedAtIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    mapped : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaAssociation::setMappedAtIterator(const void *iterator, const
+    #      void *mapped) const
+    iterator = self._memoryOf(iterator, None, False)
+    mapped = self._memoryOf(mapped, None, False)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation19setMappedAtIteratorEPKvS1_',
+        iterator[0], mapped[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,40 +701,249 @@ class QMetaAssociation(QMetaContainer):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def containsKey(*__, **_) -> Never:
+  @overload(object, object)
+  def insertKey(self, container: object, key: object) -> None:
     """
-    Qt's 'bool QMetaAssociation::containsKey(const void *container, const
-    void *key) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.containsKey' has no cute function yet. Qt's "
-        "'bool QMetaAssociation::containsKey(const void *container, const "
-        "void *key) const': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QMetaAssociation::insertKey(void *container, const void
+    *key) const'.
 
-  @staticmethod
-  def createConstIteratorAtKey(*__, **_) -> Never:
-    """
-    Qt's 'void *QMetaAssociation::createConstIteratorAtKey(const void
-    *container, const void *key) const': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.createConstIteratorAtKey' has no cute function "
-        "yet. Qt's 'void *QMetaAssociation::createConstIteratorAtKey(const "
-        "void *container, const void *key) const': names 'void', which has "
-        "no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qmetaassociation.html#insertKey
 
-  @staticmethod
-  def createIteratorAtKey(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
     """
-    Qt's 'void *QMetaAssociation::createIteratorAtKey(void *container, const
-    void *key) const': names 'void', which has no cute class yet.
+    #  void QMetaAssociation::insertKey(void *container, const void *key)
+    #      const
+    container = self._memoryOf(container, None, True)
+    key = self._memoryOf(key, None, False)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation9insertKeyEPvPKv', container[0], key[0],
+    )
+
+  @overload(object, object)
+  def removeKey(self, container: object, key: object) -> None:
     """
-    raise NotImplementedError(
-        "'QMetaAssociation.createIteratorAtKey' has no cute function yet. "
-        "Qt's 'void *QMetaAssociation::createIteratorAtKey(void *container, "
-        "const void *key) const': names 'void', which has no cute class yet."
+    Calls Qt's 'void QMetaAssociation::removeKey(void *container, const void
+    *key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaassociation.html#removeKey
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaAssociation::removeKey(void *container, const void *key)
+    #      const
+    container = self._memoryOf(container, None, True)
+    key = self._memoryOf(key, None, False)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation9removeKeyEPvPKv', container[0], key[0],
+    )
+
+  @overload(object, object, object)
+  def mappedAtKey(
+      self,
+      container: object,
+      key: object,
+      mapped: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::mappedAtKey(const void *container,
+    const void *key, void *mapped) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaassociation.html#mappedAtKey
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    key : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    mapped : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaAssociation::mappedAtKey(const void *container, const void
+    #      *key, void *mapped) const
+    container = self._memoryOf(container, None, False)
+    key = self._memoryOf(key, None, False)
+    mapped = self._memoryOf(mapped, None, True)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation11mappedAtKeyEPKvS1_Pv',
+        container[0], key[0], mapped[0],
+    )
+
+  @overload(object, object)
+  def keyAtIterator(self, iterator: object, key: object) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::keyAtIterator(const void *iterator,
+    void *key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#keyAtIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    key : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaAssociation::keyAtIterator(const void *iterator, void *key)
+    #      const
+    iterator = self._memoryOf(iterator, None, False)
+    key = self._memoryOf(key, None, True)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation13keyAtIteratorEPKvPv',
+        iterator[0], key[0],
+    )
+
+  @overload(object, object)
+  def keyAtConstIterator(self, iterator: object, key: object) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::keyAtConstIterator(const void
+    *iterator, void *key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#keyAtConstIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    key : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaAssociation::keyAtConstIterator(const void *iterator, void
+    #      *key) const
+    iterator = self._memoryOf(iterator, None, False)
+    key = self._memoryOf(key, None, True)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation18keyAtConstIteratorEPKvPv',
+        iterator[0], key[0],
+    )
+
+  @overload(object, object)
+  def mappedAtIterator(self, iterator: object, mapped: object) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::mappedAtIterator(const void *iterator,
+    void *mapped) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#mappedAtIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    mapped : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaAssociation::mappedAtIterator(const void *iterator, void
+    #      *mapped) const
+    iterator = self._memoryOf(iterator, None, False)
+    mapped = self._memoryOf(mapped, None, True)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation16mappedAtIteratorEPKvPv',
+        iterator[0], mapped[0],
+    )
+
+  @overload(object, object)
+  def mappedAtConstIterator(self, iterator: object, mapped: object) -> None:
+    """
+    Calls Qt's 'void QMetaAssociation::mappedAtConstIterator(const void
+    *iterator, void *mapped) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#mappedAtConstIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    mapped : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QMetaAssociation::mappedAtConstIterator(const void *iterator,
+    #      void *mapped) const
+    iterator = self._memoryOf(iterator, None, False)
+    mapped = self._memoryOf(mapped, None, True)
+    self.uglySide.call(
+        'ritual_ZNK16QMetaAssociation21mappedAtConstIteratorEPKvPv',
+        iterator[0], mapped[0],
     )
 
   @staticmethod
@@ -574,109 +956,3 @@ class QMetaAssociation(QMetaContainer):
         "'QMetaAssociation.fromContainer' has no cute function yet. Qt's "
         "'QMetaAssociation::fromContainer': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def insertKey(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::insertKey(void *container, const void *key)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.insertKey' has no cute function yet. Qt's 'void "
-        "QMetaAssociation::insertKey(void *container, const void *key) "
-        "const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def keyAtConstIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::keyAtConstIterator(const void *iterator,
-    void *key) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.keyAtConstIterator' has no cute function yet. "
-        "Qt's 'void QMetaAssociation::keyAtConstIterator(const void "
-        "*iterator, void *key) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def keyAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::keyAtIterator(const void *iterator, void
-    *key) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.keyAtIterator' has no cute function yet. Qt's "
-        "'void QMetaAssociation::keyAtIterator(const void *iterator, void "
-        "*key) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def mappedAtConstIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::mappedAtConstIterator(const void *iterator,
-    void *mapped) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.mappedAtConstIterator' has no cute function yet. "
-        "Qt's 'void QMetaAssociation::mappedAtConstIterator(const void "
-        "*iterator, void *mapped) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def mappedAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::mappedAtIterator(const void *iterator, void
-    *mapped) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.mappedAtIterator' has no cute function yet. Qt's "
-        "'void QMetaAssociation::mappedAtIterator(const void *iterator, "
-        "void *mapped) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def mappedAtKey(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::mappedAtKey(const void *container, const
-    void *key, void *mapped) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.mappedAtKey' has no cute function yet. Qt's "
-        "'void QMetaAssociation::mappedAtKey(const void *container, const "
-        "void *key, void *mapped) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def removeKey(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::removeKey(void *container, const void *key)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.removeKey' has no cute function yet. Qt's 'void "
-        "QMetaAssociation::removeKey(void *container, const void *key) "
-        "const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def setMappedAtIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::setMappedAtIterator(const void *iterator,
-    const void *mapped) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.setMappedAtIterator' has no cute function yet. "
-        "Qt's 'void QMetaAssociation::setMappedAtIterator(const void "
-        "*iterator, const void *mapped) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def setMappedAtKey(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaAssociation::setMappedAtKey(void *container, const void
-    *key, const void *mapped) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMetaAssociation.setMappedAtKey' has no cute function yet. Qt's "
-        "'void QMetaAssociation::setMappedAtKey(void *container, const void "
-        "*key, const void *mapped) const': names 'void', which has no cute "
-        "class yet.")

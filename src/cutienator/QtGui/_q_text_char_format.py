@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from . import QFont, QTextFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1547,3 +1547,16 @@ class QTextCharFormat(QTextFormat):
         "Qt's 'void QTextCharFormat::setFontVariableAxes(const "
         "QMap<QFont::Tag, float> &fontVariableAxes)': names "
         "'QMap<QFont::Tag, float>', which has no cute class yet.")
+
+
+#  Qt's 'QList<QTextCharFormat>': the list of QTextCharFormat, which
+#  'QList[QTextCharFormat]' gives. It is made here, so that there is one as
+#  soon as there can be a QTextCharFormat.
+QList.createKind(
+    QTextCharFormat, 'value',
+    make='ritual_list_make_QTextCharFormat',
+    add='ritual_list_add_QTextCharFormat',
+    size='ritual_list_size_QTextCharFormat',
+    at='ritual_list_at_QTextCharFormat',
+    drop='ritual_list_drop_QTextCharFormat',
+)

@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QItemSelectionModel, QList
+from ..QtCore import Qt, QItemSelectionModel, QList
 from . import QAbstractItemView, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,15 +52,16 @@ class QColumnView(QAbstractItemView):
   -----------
 
   Every function of Qt's QColumnView that has a ritual and that Python can
-  call so far, 31 names in all: 'metaObject', 'tr', 'updatePreviewWidget',
+  call so far, 32 names in all: 'metaObject', 'tr', 'updatePreviewWidget',
   'indexAt', 'scrollTo', 'sizeHint', 'visualRect', 'setModel',
   'setSelectionModel', 'setRootIndex', 'selectAll', 'setResizeGripsVisible',
   'resizeGripsVisible', 'setPreviewColumnVisible', 'isPreviewColumnVisible',
   'previewWidget', 'setPreviewWidget', 'setColumnWidths', 'columnWidths',
-  'isIndexHidden', 'resizeEvent', 'setSelection', 'visualRegionForSelection',
-  'horizontalOffset', 'verticalOffset', 'rowsInserted', 'currentChanged',
-  'scrollContentsBy', 'createColumn', 'initializeColumn', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'isIndexHidden', 'moveCursor', 'resizeEvent', 'setSelection',
+  'visualRegionForSelection', 'horizontalOffset', 'verticalOffset',
+  'rowsInserted', 'currentChanged', 'scrollContentsBy', 'createColumn',
+  'initializeColumn', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +72,6 @@ class QColumnView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QColumnView::~QColumnView()': the destructor: Python never removes
     a C++ QColumnView.
-  - Qt's 'QModelIndex QColumnView::moveCursor(CursorAction cursorAction,
-    Qt::KeyboardModifiers modifiers)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
   - Qt's 'const QColumnViewPrivate *QColumnView::d_func() const': takes in
     Python what 'QColumnViewPrivate *QColumnView::d_func()' takes.
 
@@ -152,6 +150,9 @@ class QColumnView(QAbstractItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QColumnView'
+  #  The signals Qt declares in QColumnView, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('updatePreviewWidget',)
 
   #  What C++ makes a QColumnView of, unasked, where a QColumnView is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -762,6 +763,46 @@ class QColumnView(QAbstractItemView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QColumnView9selectAllEv'
     self.uglySide.call(ritual)
+
+  @overload(QAbstractItemView.CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      cursorAction: QAbstractItemView.CursorAction,
+      modifiers: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QColumnView::moveCursor(CursorAction
+    cursorAction, Qt::KeyboardModifiers modifiers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolumnview.html#moveCursor
+
+    Parameters
+    ----------
+
+    cursorAction : QAbstractItemView.CursorAction
+      Passed on as its number.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QColumnView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    ritual = (
+        'ritual_ZN11QColumnView10moveCursorEN17QAbstractItemView12CursorAct'
+        'ionE6QFlagsIN2Qt16KeyboardModifierEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QColumnView10moveCursorEN17QAbstractItemView12Cur'
+          'sorActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    address = self.uglySide.call(ritual, cursorAction.value, modifiers.value)
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QResizeEvent)
   @overload(NoneType)

@@ -67,10 +67,14 @@ class QGeoPositionInfoSource(QObject):
   - Qt's 'QGeoPositionInfoSource::~QGeoPositionInfoSource()': the destructor:
     Python never removes a C++ QGeoPositionInfoSource.
   - Qt's 'QBindable<int> QGeoPositionInfoSource::bindableUpdateInterval()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<PositioningMethods>
     QGeoPositionInfoSource::bindablePreferredPositioningMethods()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties,
+    'QBindable<QGeoPositionInfoSource::PositioningMethods>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'const QGeoPositionInfoSourcePrivate
     *QGeoPositionInfoSource::d_func() const': takes in Python what
     'QGeoPositionInfoSourcePrivate *QGeoPositionInfoSource::d_func()' takes.
@@ -373,6 +377,12 @@ class QGeoPositionInfoSource(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPositionInfoSource'
+  #  The signals Qt declares in QGeoPositionInfoSource, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'positionUpdated', 'errorOccurred',
+      'supportedPositioningMethodsChanged',
+  )
 
   #  A C++ QGeoPositionInfoSource Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -961,22 +971,30 @@ class QGeoPositionInfoSource(QObject):
     """
     Qt's 'QBindable<PositioningMethods>
     QGeoPositionInfoSource::bindablePreferredPositioningMethods()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties,
+    'QBindable<QGeoPositionInfoSource::PositioningMethods>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QGeoPositionInfoSource.bindablePreferredPositioningMethods' has "
         "no cute function yet. Qt's 'QBindable<PositioningMethods> "
         "QGeoPositionInfoSource::bindablePreferredPositioningMethods()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, "
+        "'QBindable<QGeoPositionInfoSource::PositioningMethods>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableUpdateInterval(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QGeoPositionInfoSource::bindableUpdateInterval()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QGeoPositionInfoSource.bindableUpdateInterval' has no cute "
         "function yet. Qt's 'QBindable<int> "
-        "QGeoPositionInfoSource::bindableUpdateInterval()': gives a type "
-        "Python has no way to take yet.")
+        "QGeoPositionInfoSource::bindableUpdateInterval()': gives a binding "
+        "of Qt's properties, 'QBindable<int>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")

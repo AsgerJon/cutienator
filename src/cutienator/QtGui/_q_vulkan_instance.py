@@ -42,11 +42,14 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVulkanInstance that has a ritual and that Python
-  can call so far, 16 names in all: 'supportedApiVersion', 'setFlags',
-  'setLayers', 'setExtensions', 'setApiVersion', 'create', 'destroy',
-  'isValid', 'flags', 'layers', 'extensions', 'apiVersion', 'handle',
-  'presentAboutToBeQueued', 'presentQueued', 'clearDebugOutputFilters'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 23 names in all: 'supportedApiVersion', 'setVkInstance',
+  'setFlags', 'setLayers', 'setExtensions', 'setApiVersion', 'create',
+  'destroy', 'isValid', 'flags', 'layers', 'extensions', 'apiVersion',
+  'handle', 'functions', 'deviceFunctions', 'resetDeviceFunctions',
+  'supportsPresent', 'presentAboutToBeQueued', 'presentQueued',
+  'installDebugOutputFilter', 'removeDebugOutputFilter',
+  'clearDebugOutputFilters'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,30 +67,14 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   - Qt's 'QVulkanInfoVector<QVulkanExtension>
     QVulkanInstance::supportedExtensions() const': gives a type Python has no
     way to take yet.
-  - Qt's 'void QVulkanInstance::setVkInstance(VkInstance
-    existingVkInstance)': names 'struct VkInstance_T', which has no cute
-    class yet.
   - Qt's 'VkResult QVulkanInstance::errorCode() const': gives a type Python
     has no way to take yet.
   - Qt's 'VkInstance QVulkanInstance::vkInstance() const': gives a type
     Python has no way to take yet.
   - Qt's 'PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const char
     *name)': gives a type Python has no way to take yet.
-  - Qt's 'QVulkanFunctions *QVulkanInstance::functions() const': gives
-    'QVulkanFunctions', which has no cute class yet.
-  - Qt's 'QVulkanDeviceFunctions *QVulkanInstance::deviceFunctions(VkDevice
-    device)': names 'struct VkDevice_T', which has no cute class yet.
-  - Qt's 'void QVulkanInstance::resetDeviceFunctions(VkDevice device)': names
-    'struct VkDevice_T', which has no cute class yet.
   - Qt's 'VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)':
     gives a type Python has no way to take yet.
-  - Qt's 'bool QVulkanInstance::supportsPresent(VkPhysicalDevice
-    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
-    'struct VkPhysicalDevice_T', which has no cute class yet.
-  - Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugFilter
-    filter)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QVulkanInstance::removeDebugOutputFilter(DebugFilter filter)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter
     filter)': takes a type Python has no way to hand over yet.
 
@@ -108,12 +95,9 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QVulkanInstance.
   - Each name of Qt's QVulkanInstance that has no cute function yet,
-    'deviceFunctions', 'errorCode', 'functions', 'getInstanceProcAddr',
-    'installDebugOutputFilter', 'removeDebugOutputFilter',
-    'resetDeviceFunctions', 'setVkInstance', 'supportedExtensions',
-    'supportedLayers', 'supportsPresent', 'surfaceForWindow', 'vkInstance',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'errorCode', 'getInstanceProcAddr', 'supportedExtensions',
+    'supportedLayers', 'surfaceForWindow', 'vkInstance', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVulkanInstance, each a class in here as in
@@ -296,9 +280,48 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     from . import QPlatformVulkanInstance
     return QPlatformVulkanInstance._cuteAt(address)
 
+  def functions(self) -> Optional[int]:
+    """
+    Calls Qt's 'QVulkanFunctions *QVulkanInstance::functions() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#functions
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVulkanFunctions *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QVulkanFunctions *QVulkanInstance::functions() const
+    return self.uglySide.call('ritual_ZNK15QVulkanInstance9functionsEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  @overload(NoneType)
+  def setVkInstance(self, existingVkInstance: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QVulkanInstance::setVkInstance(VkInstance
+    existingVkInstance)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#setVkInstance
+
+    Parameters
+    ----------
+
+    existingVkInstance : Optional[int]
+      The address of a 'struct VkInstance_T', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QVulkanInstance::setVkInstance(VkInstance existingVkInstance)
+    self.uglySide.call(
+        'ritual_ZN15QVulkanInstance13setVkInstanceEP12VkInstance_T',
+        existingVkInstance,
+    )
 
   @overload(Flags)
   def setFlags(self, flags: Flags) -> None:
@@ -449,6 +472,100 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     #  void QVulkanInstance::destroy()
     self.uglySide.call('ritual_ZN15QVulkanInstance7destroyEv')
 
+  @overload(int)
+  @overload(NoneType)
+  def deviceFunctions(self, device: Optional[int]) -> Optional[int]:
+    """
+    Calls Qt's 'QVulkanDeviceFunctions
+    *QVulkanInstance::deviceFunctions(VkDevice device)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#deviceFunctions
+
+    Parameters
+    ----------
+
+    device : Optional[int]
+      The address of a 'struct VkDevice_T', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVulkanDeviceFunctions *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QVulkanDeviceFunctions *QVulkanInstance::deviceFunctions(VkDevice
+    #      device)
+    return self.uglySide.call(
+        'ritual_ZN15QVulkanInstance15deviceFunctionsEP10VkDevice_T', device,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def resetDeviceFunctions(self, device: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QVulkanInstance::resetDeviceFunctions(VkDevice device)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#resetDeviceFunctions
+
+    Parameters
+    ----------
+
+    device : Optional[int]
+      The address of a 'struct VkDevice_T', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QVulkanInstance::resetDeviceFunctions(VkDevice device)
+    self.uglySide.call(
+        'ritual_ZN15QVulkanInstance20resetDeviceFunctionsEP10VkDevice_T',
+        device,
+    )
+
+  @overload(int, int, QWindow)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QWindow)
+  @overload(NoneType, int, NoneType)
+  def supportsPresent(
+      self,
+      physicalDevice: Optional[int],
+      queueFamilyIndex: int,
+      window: Optional[QWindow],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QVulkanInstance::supportsPresent(VkPhysicalDevice
+    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#supportsPresent
+
+    Parameters
+    ----------
+
+    physicalDevice : Optional[int]
+      The address of a 'struct VkPhysicalDevice_T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    queueFamilyIndex : int
+      Passed on as it is.
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QVulkanInstance::supportsPresent(VkPhysicalDevice physicalDevice,
+    #      uint32_t queueFamilyIndex, QWindow *window)
+    return self.uglySide.call(
+        'ritual_ZN15QVulkanInstance15supportsPresentEP18VkPhysicalDevice_Tj'
+        'P7QWindow',
+        physicalDevice, queueFamilyIndex, self._addressOf(window),
+    )
+
   @overload(QWindow)
   @overload(NoneType)
   def presentAboutToBeQueued(self, window: Optional[QWindow]) -> None:
@@ -493,6 +610,58 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         self._addressOf(window),
     )
 
+  @overload(int)
+  @overload(NoneType)
+  def installDebugOutputFilter(self, filter: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugFilter
+    filter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#installDebugOutputFilter
+
+    Parameters
+    ----------
+
+    filter : Optional[int]
+      The address of a 'bool (*)(VkDebugReportFlagsEXT,
+      VkDebugReportObjectTypeEXT, uint64_t, size_t, int32_t, const char *,
+      const char *)', which no cute class stands for, as a number: an int,
+      passed on as it is. None is passed on as no address.
+    """
+    #  void QVulkanInstance::installDebugOutputFilter(DebugFilter filter)
+    self.uglySide.call(
+        'ritual_ZN15QVulkanInstance24installDebugOutputFilterEPFbj26VkDebug'
+        'ReportObjectTypeEXTmmiPKcS2_E',
+        filter,
+    )
+
+  @overload(int)
+  @overload(NoneType)
+  def removeDebugOutputFilter(self, filter: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QVulkanInstance::removeDebugOutputFilter(DebugFilter
+    filter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#removeDebugOutputFilter
+
+    Parameters
+    ----------
+
+    filter : Optional[int]
+      The address of a 'bool (*)(VkDebugReportFlagsEXT,
+      VkDebugReportObjectTypeEXT, uint64_t, size_t, int32_t, const char *,
+      const char *)', which no cute class stands for, as a number: an int,
+      passed on as it is. None is passed on as no address.
+    """
+    #  void QVulkanInstance::removeDebugOutputFilter(DebugFilter filter)
+    self.uglySide.call(
+        'ritual_ZN15QVulkanInstance23removeDebugOutputFilterEPFbj26VkDebugR'
+        'eportObjectTypeEXTmmiPKcS2_E',
+        filter,
+    )
+
   def clearDebugOutputFilters(self) -> None:
     """
     Calls Qt's 'void QVulkanInstance::clearDebugOutputFilters()'.
@@ -506,17 +675,6 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def deviceFunctions(*__, **_) -> Never:
-    """
-    Qt's 'QVulkanDeviceFunctions *QVulkanInstance::deviceFunctions(VkDevice
-    device)': names 'struct VkDevice_T', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.deviceFunctions' has no cute function yet. Qt's "
-        "'QVulkanDeviceFunctions *QVulkanInstance::deviceFunctions(VkDevice "
-        "device)': names 'struct VkDevice_T', which has no cute class yet.")
-
-  @staticmethod
   def errorCode(*__, **_) -> Never:
     """
     Qt's 'VkResult QVulkanInstance::errorCode() const': gives a type Python
@@ -526,17 +684,6 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         "'QVulkanInstance.errorCode' has no cute function yet. Qt's "
         "'VkResult QVulkanInstance::errorCode() const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def functions(*__, **_) -> Never:
-    """
-    Qt's 'QVulkanFunctions *QVulkanInstance::functions() const': gives
-    'QVulkanFunctions', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.functions' has no cute function yet. Qt's "
-        "'QVulkanFunctions *QVulkanInstance::functions() const': gives "
-        "'QVulkanFunctions', which has no cute class yet.")
 
   @staticmethod
   def getInstanceProcAddr(*__, **_) -> Never:
@@ -549,58 +696,6 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         "Qt's 'PFN_vkVoidFunction "
         "QVulkanInstance::getInstanceProcAddr(const char *name)': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def installDebugOutputFilter(*__, **_) -> Never:
-    """
-    - Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugFilter
-      filter)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter
-      filter)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.installDebugOutputFilter' has no cute function "
-        "yet. Qt's 'void "
-        "QVulkanInstance::installDebugOutputFilter(DebugFilter filter)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
-        "QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter "
-        "filter)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def removeDebugOutputFilter(*__, **_) -> Never:
-    """
-    Qt's 'void QVulkanInstance::removeDebugOutputFilter(DebugFilter filter)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.removeDebugOutputFilter' has no cute function "
-        "yet. Qt's 'void "
-        "QVulkanInstance::removeDebugOutputFilter(DebugFilter filter)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def resetDeviceFunctions(*__, **_) -> Never:
-    """
-    Qt's 'void QVulkanInstance::resetDeviceFunctions(VkDevice device)': names
-    'struct VkDevice_T', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.resetDeviceFunctions' has no cute function yet. "
-        "Qt's 'void QVulkanInstance::resetDeviceFunctions(VkDevice "
-        "device)': names 'struct VkDevice_T', which has no cute class yet.")
-
-  @staticmethod
-  def setVkInstance(*__, **_) -> Never:
-    """
-    Qt's 'void QVulkanInstance::setVkInstance(VkInstance
-    existingVkInstance)': names 'struct VkInstance_T', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.setVkInstance' has no cute function yet. Qt's "
-        "'void QVulkanInstance::setVkInstance(VkInstance "
-        "existingVkInstance)': names 'struct VkInstance_T', which has no "
-        "cute class yet.")
 
   @staticmethod
   def supportedExtensions(*__, **_) -> Never:
@@ -637,19 +732,6 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         "way to take yet. Qt's 'QVulkanInfoVector<QVulkanLayer> "
         "QVulkanInstance::supportedLayers() const': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def supportsPresent(*__, **_) -> Never:
-    """
-    Qt's 'bool QVulkanInstance::supportsPresent(VkPhysicalDevice
-    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
-    'struct VkPhysicalDevice_T', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.supportsPresent' has no cute function yet. Qt's "
-        "'bool QVulkanInstance::supportsPresent(VkPhysicalDevice "
-        "physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': "
-        "names 'struct VkPhysicalDevice_T', which has no cute class yet.")
 
   @staticmethod
   def surfaceForWindow(*__, **_) -> Never:

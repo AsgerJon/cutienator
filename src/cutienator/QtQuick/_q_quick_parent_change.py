@@ -54,7 +54,7 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
   -----------
 
   Every function of Qt's QQuickParentChange that has a ritual and that Python
-  can call so far, 34 names in all: 'metaObject', 'tr', 'object',
+  can call so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'object',
   'setObject', 'parent', 'setParent', 'originalParent', 'x', 'setX',
   'xIsSet', 'y', 'setY', 'yIsSet', 'width', 'setWidth', 'widthIsSet',
   'height', 'setHeight', 'heightIsSet', 'scale', 'setScale', 'scaleIsSet',
@@ -69,10 +69,9 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
     own inner workings.
   - Qt's 'int QQuickParentChange::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickParentChangePrivate *QQuickParentChange::d_func()': gives
-    'QQuickParentChangePrivate', which has no cute class yet.
   - Qt's 'const QQuickParentChangePrivate *QQuickParentChange::d_func()
-    const': gives 'QQuickParentChangePrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickParentChangePrivate
+    *QQuickParentChange::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -674,6 +673,22 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickParentChangePrivate *QQuickParentChange::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickparentchange.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickParentChangePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickParentChangePrivate *QQuickParentChange::d_func()
+    return self.uglySide.call('ritual_ZN18QQuickParentChange6d_funcEv')
 
   def actions(self) -> QList[QQuickStateAction]:
     """

@@ -63,9 +63,6 @@ class QWaylandObject(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWaylandObject::~QWaylandObject()': the destructor: Python never
     removes a C++ QWaylandObject.
-  - Qt's 'QWaylandCompositorExtension *QWaylandObject::extension(const
-    wl_interface *interface)': names 'wl_interface', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -370,6 +367,40 @@ class QWaylandObject(QObject):
     address = self.uglySide.call(
         'ritual_ZN14QWaylandObject9extensionERK10QByteArray',
         self._valueOf(name),
+    )
+    from . import QWaylandCompositorExtension
+    return QWaylandCompositorExtension._cuteAt(address)
+
+  @overload(int)
+  @overload(NoneType)
+  def extension(
+      self,
+      interface: Optional[int],
+  ) -> Optional[QWaylandCompositorExtension]:
+    """
+    Calls Qt's 'QWaylandCompositorExtension *QWaylandObject::extension(const
+    wl_interface *interface)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandobject.html#extension
+
+    Parameters
+    ----------
+
+    interface : Optional[int]
+      The address of a 'wl_interface', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandCompositorExtension]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandCompositorExtension *QWaylandObject::extension(const
+    #      wl_interface *interface)
+    address = self.uglySide.call(
+        'ritual_ZN14QWaylandObject9extensionEPK12wl_interface', interface,
     )
     from . import QWaylandCompositorExtension
     return QWaylandCompositorExtension._cuteAt(address)

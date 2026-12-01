@@ -164,6 +164,12 @@ class QQuickMessageDialog(QQuickAbstractDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMessageDialog'
+  #  The signals Qt declares in QQuickMessageDialog, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'informativeTextChanged', 'detailedTextChanged',
+      'buttonsChanged', 'buttonClicked',
+  )
 
   #  Fallback Variables
 

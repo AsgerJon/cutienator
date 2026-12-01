@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDataStream, QDebug, QPointF, QSizeF
   from ..QtGui import QColor
@@ -52,11 +52,11 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasImagePattern that has a ritual and that
-  Python can call so far, 15 names in all: 'startPosition',
+  Python can call so far, 16 names in all: 'startPosition',
   'setStartPosition', 'imageSize', 'setImageSize', 'image', 'setImage',
   'rotation', 'setRotation', 'tintColor', 'setTintColor', 'serialNumber',
-  'swap', '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 6
-  ways; see '__init__'.
+  'swap', '__eq__', '__ne__', 'detach', '__rlshift__'. It can be made from
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,11 +79,6 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasImagePattern &a1)':
     an operator between other classes, written inside this one.
 
-  What has no ritual
-  ------------------
-
-  1 of the 32 functions Qt declares: 1 leans on 'QCanvasImagePatternPrivate.
-
   What to expect
   --------------
 
@@ -96,9 +91,6 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasImagePattern back gives a copy the ritual made
     for Python, in a new cute QCanvasImagePattern.
-  - Each name of Qt's QCanvasImagePattern that has no cute function yet,
-    'detach', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,17 +737,11 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QCanvasImagePattern4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def detach(*__, **_) -> Never:
+  def detach(self) -> None:
     """
-    Qt's 'void QCanvasImagePattern::detach()': leans on
-    'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Calls Qt's 'void QCanvasImagePattern::detach()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasimagepattern.html#detach
     """
-    raise NotImplementedError(
-        "'QCanvasImagePattern.detach' has no cute function yet. Qt's 'void "
-        "QCanvasImagePattern::detach()': leans on "
-        "'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  void QCanvasImagePattern::detach()
+    self.uglySide.call('ritual_ZN19QCanvasImagePattern6detachEv')

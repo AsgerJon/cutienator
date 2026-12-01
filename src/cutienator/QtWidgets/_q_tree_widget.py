@@ -157,6 +157,13 @@ class QTreeWidget(QTreeView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTreeWidget'
+  #  The signals Qt declares in QTreeWidget, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'itemPressed', 'itemClicked', 'itemDoubleClicked', 'itemActivated',
+      'itemEntered', 'itemChanged', 'itemExpanded', 'itemCollapsed',
+      'currentItemChanged', 'itemSelectionChanged',
+  )
 
   #  A C++ QTreeWidget Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

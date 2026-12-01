@@ -1,0 +1,89 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtGui/6.12.0/QtGui/private/qtextdocumentfragment_p.h, Qt 6.12.0. Changes
+//  made here are lost.
+#include <QtGui/qtguiglobal.h>
+#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/QtGui>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/6.12.0/QtGui/private/qtextdocumentfragment_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/qtexttable.h>
+
+//  QTextHtmlImporter::TableCellIterator::TableCellIterator(QTextTable *t)
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter::TableCellIterator *ritual_ZN17QTextHtmlImporter17TableCellIteratorC1EP10QTextTable(
+    QTextTable *t) {
+  return new QTextHtmlImporter::TableCellIterator(t);
+}
+
+//  TableCellIterator &QTextHtmlImporter::TableCellIterator::operator++()
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter::TableCellIterator *ritual_ZN17QTextHtmlImporter17TableCellIteratorppEv(
+    QTextHtmlImporter::TableCellIterator *self) {
+  return &(self->operator++());
+}
+
+//  bool QTextHtmlImporter::TableCellIterator::atEnd() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK17QTextHtmlImporter17TableCellIterator5atEndEv(
+    const QTextHtmlImporter::TableCellIterator *self) {
+  return self->atEnd();
+}
+
+//  QTextTableCell QTextHtmlImporter::TableCellIterator::cell() const
+extern "C" Q_DECL_EXPORT
+QTextTableCell *ritual_ZNK17QTextHtmlImporter17TableCellIterator4cellEv(
+    const QTextHtmlImporter::TableCellIterator *self) {
+  return new QTextTableCell(self->cell());
+}
+
+//  reads the data member QTextTable *
+//      QTextHtmlImporter::TableCellIterator::table
+extern "C" Q_DECL_EXPORT
+QTextTable *ritual_get_17QTextHtmlImporter17TableCellIterator5table(
+    QTextHtmlImporter::TableCellIterator *self) {
+  return self->table;
+}
+
+//  writes the data member QTextTable *
+//      QTextHtmlImporter::TableCellIterator::table
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter17TableCellIterator5table(
+    QTextHtmlImporter::TableCellIterator *self,
+    QTextTable *value) {
+  self->table = value;
+}
+
+//  reads the data member int QTextHtmlImporter::TableCellIterator::row
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextHtmlImporter17TableCellIterator3row(
+    QTextHtmlImporter::TableCellIterator *self) {
+  return self->row;
+}
+
+//  writes the data member int QTextHtmlImporter::TableCellIterator::row
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter17TableCellIterator3row(
+    QTextHtmlImporter::TableCellIterator *self,
+    int value) {
+  self->row = value;
+}
+
+//  reads the data member int QTextHtmlImporter::TableCellIterator::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextHtmlImporter17TableCellIterator6column(
+    QTextHtmlImporter::TableCellIterator *self) {
+  return self->column;
+}
+
+//  writes the data member int QTextHtmlImporter::TableCellIterator::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter17TableCellIterator6column(
+    QTextHtmlImporter::TableCellIterator *self,
+    int value) {
+  self->column = value;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

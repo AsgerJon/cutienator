@@ -182,6 +182,13 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
   @overload(
       WAIT['Qt3DRender.Render.RenderTarget'],
       WAIT['Qt3DRender.Render.AttachmentManager'],
+  )
+  @overload(WAIT['Qt3DRender.Render.RenderTarget'], NoneType)
+  @overload(NoneType, WAIT['Qt3DRender.Render.AttachmentManager'])
+  @overload(NoneType, NoneType)
+  @overload(
+      WAIT['Qt3DRender.Render.RenderTarget'],
+      WAIT['Qt3DRender.Render.AttachmentManager'],
       QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
   )
   @overload(
@@ -200,7 +207,8 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
       self,
       target: Optional[Qt3DRender.Render.RenderTarget],
       attachmentManager: Optional[Qt3DRender.Render.AttachmentManager],
-      drawBuffers: QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+      drawBuffers: Optional[QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]] = (
+          None),
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -223,14 +231,18 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    drawBuffers : QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]
+    drawBuffers : Optional[QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]()' is then
+      passed on.
     """
     #  Qt3DRender::Render::AttachmentPack::AttachmentPack(const RenderTarget
     #      *target, AttachmentManager *attachmentManager, const
     #      QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)
+    if drawBuffers is None:
+      drawBuffers = QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]()
     self._noteCreation(AttachmentPack, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render14AttachmentPackC1EPKNS0_12RenderTarge'
         'tEPNS0_17AttachmentManagerERK5QListINS_19QRenderTargetOutput15Atta'

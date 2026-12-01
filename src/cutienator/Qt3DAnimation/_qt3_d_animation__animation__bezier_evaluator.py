@@ -13,6 +13,7 @@ Qt3DAnimation::Animation::BezierEvaluator binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +26,7 @@ from ..occult import Rituals
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
 
 class BezierEvaluator(CuteMixin, metaclass=MetaCute):
@@ -42,8 +43,10 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::Animation::BezierEvaluator yet. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Every function of Qt's Qt3DAnimation::Animation::BezierEvaluator that has a
+  ritual and that Python can call so far, 3 names in all: 'valueForTime',
+  'parameterForTime', 'findCubicRoots'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::BezierEvaluator that Python can read are
   attributes, 4 in all: 'm_time0', 'm_time1', 'm_keyframe0', 'm_keyframe1';
   see the section 'NAMESPACE'.
@@ -55,13 +58,6 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++
     Qt3DAnimation::Animation::BezierEvaluator by it, and has no other use for
     it.
-
-  What has no ritual
-  ------------------
-
-  3 of the 6 functions Qt declares: 2 leans on 'Qt3DAnimation; 1 Qt's library
-  has no name for it, and its code in Qt's source does not compile apart from
-  its file.
 
   What to expect
   --------------
@@ -76,15 +72,49 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DAnimation::Animation::BezierEvaluator back gives
     a copy the ritual made for Python, in a new cute
     Qt3DAnimation::Animation::BezierEvaluator.
-  - Each name of Qt's Qt3DAnimation::Animation::BezierEvaluator that has no
-    cute function yet, 'findCubicRoots', 'parameterForTime', 'valueForTime',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object)
+  def findCubicRoots(coefficients: object) -> Tuple[int, float]:
+    """
+    Calls Qt's 'int
+    Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(const float
+    *coefficients, float *roots)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-bezierevaluator.html
+
+    Parameters
+    ----------
+
+    coefficients : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Tuple[int, float]
+      What Qt gave back. Then what Qt left in 'roots'.
+    """
+    #  int Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(const
+    #      float *coefficients, float *roots)
+    coefficients = CuteMixin._memoryOf(coefficients, ctypes.c_float, False)
+    roots = ctypes.c_float()
+    given = Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRoot'
+        'sEPKfPf',
+        coefficients[0], ctypes.addressof(roots),
+    )
+    return given, roots.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +202,55 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
         'ritual_get_13Qt3DAnimation9Animation15BezierEvaluator11m_keyframe1',
     )
     return Qt3DAnimation.Animation.Keyframe._cuteOwning(address)
+
+  @overload(float)
+  def valueForTime(self, time: float) -> float:
+    """
+    Calls Qt's 'float
+    Qt3DAnimation::Animation::BezierEvaluator::valueForTime(float time)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-bezierevaluator.html
+
+    Parameters
+    ----------
+
+    time : float
+      Passed on as it is.
+    """
+    #  float Qt3DAnimation::Animation::BezierEvaluator::valueForTime(float
+    #      time) const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation15BezierEvaluator12valueForTime'
+        'Ef',
+        time,
+    )
+
+  @overload(float)
+  def parameterForTime(self, time: float) -> float:
+    """
+    Calls Qt's 'float
+    Qt3DAnimation::Animation::BezierEvaluator::parameterForTime(float time)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-bezierevaluator.html
+
+    Parameters
+    ----------
+
+    time : float
+      Passed on as it is.
+    """
+    #  float
+    #      Qt3DAnimation::Animation::BezierEvaluator::parameterForTime(float
+    #      time) const
+    return self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation15BezierEvaluator16parameterFor'
+        'TimeEf',
+        time,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,56 +402,3 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def findCubicRoots(*__, **_) -> Never:
-    """
-    Qt's 'int Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(const
-    float *coefficients, float *roots)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'almostZero'.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.BezierEvaluator.findCubicRoots' has no "
-        "cute function yet. Qt's 'int "
-        "Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(const "
-        "float *coefficients, float *roots)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'almostZero'.")
-
-  @staticmethod
-  def parameterForTime(*__, **_) -> Never:
-    """
-    Qt's 'float
-    Qt3DAnimation::Animation::BezierEvaluator::parameterForTime(float time)
-    const': leans on
-    'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float const*,
-    float*)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.BezierEvaluator.parameterForTime' has no "
-        "cute function yet. Qt's 'float "
-        "Qt3DAnimation::Animation::BezierEvaluator::parameterForTime(float "
-        "time) const': leans on "
-        "'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float "
-        "const*, float*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def valueForTime(*__, **_) -> Never:
-    """
-    Qt's 'float Qt3DAnimation::Animation::BezierEvaluator::valueForTime(float
-    time) const': leans on
-    'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float const*,
-    float*)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.BezierEvaluator.valueForTime' has no cute "
-        "function yet. Qt's 'float "
-        "Qt3DAnimation::Animation::BezierEvaluator::valueForTime(float "
-        "time) const': leans on "
-        "'Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(float "
-        "const*, float*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")

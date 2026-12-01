@@ -1,0 +1,97 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qgraphstheme_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1Ev": ["address"],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField29plotAreaBackgroundColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField29plotAreaBackgroundColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField18seriesColorsCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField18seriesColorsCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField18borderColorsCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField18borderColorsCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20seriesGradientCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20seriesGradientCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField26labelBackgroundColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField26labelBackgroundColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20labelTextColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20labelTextColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField25multiHighlightColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField25multiHighlightColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField28multiHighlightGradientCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField28multiHighlightGradientCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField26singleHighlightColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField26singleHighlightColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField29singleHighlightGradientCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField29singleHighlightGradientCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField21backgroundColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField21backgroundColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20axisXLabelFontCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisXLabelFontCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20axisYLabelFontCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisYLabelFontCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate21QGraphsCustomBitField20axisZLabelFontCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisZLabelFontCustom": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

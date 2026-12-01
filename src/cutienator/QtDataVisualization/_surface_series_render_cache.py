@@ -1247,10 +1247,11 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
       object.
     """
     #  void SurfaceSeriesRenderCache::cleanup(TextureHelper *texHelper)
-    self.uglySide.call(
-        'ritual_ZN24SurfaceSeriesRenderCache7cleanupEP13TextureHelper',
-        self._addressOf(texHelper),
-    )
+    ritual = 'ritual_ZN24SurfaceSeriesRenderCache7cleanupEP13TextureHelper'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24SurfaceSeriesRenderCache7cleanupEP13TextureHelper')
+    self.uglySide.call(ritual, self._addressOf(texHelper))
 
   def surfaceObject(self) -> Optional[SurfaceObject]:
     """

@@ -1,0 +1,87 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of Qt3DQui",
+    "ckScene3D/6.12.0/Qt3DQuickScene3D/private/scene3drenderer_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer10initializeEPS0_PNS_6Render16AbstractRendererE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer17beforeSynchronizeEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer15beforeRenderingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer25beforeRenderPassRecordingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer8shutdownEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender15Scene3DRenderer11RHIRenderer5isYUpEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer19releaseRHIResourcesEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer12m_rhiTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer12m_rhiTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiColorRenderBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiColorRenderBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer21m_rhiMSAARenderBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer21m_rhiMSAARenderBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiDepthRenderBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiDepthRenderBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer17m_rhiRenderTarget": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer17m_rhiRenderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer31m_rhiRenderTargetPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer31m_rhiRenderTargetPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer5m_rhi": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer10initializeEPS0_PNS_6Render16AbstractRendererE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer15beforeRenderingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer25beforeRenderPassRecordingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer8shutdownEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK10Qt3DRender15Scene3DRenderer11RHIRenderer5isYUpEv": [
+      "bool", "address"
+    ]
+  }
+}

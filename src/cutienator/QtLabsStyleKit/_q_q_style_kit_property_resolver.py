@@ -62,6 +62,12 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'bool QQStyleKitPropertyResolver::writeStyleProperty(const
+    QQStyleKitPropertyGroup *group, const QQSK::Property property, const
+    QVariant &value)': takes a type Python has no way to hand over yet.
+  - Qt's 'bool QQStyleKitPropertyResolver::hasLocalStyleProperty(const
+    QQStyleKitPropertyGroup *group, const QQSK::Property property)': takes a
+    type Python has no way to hand over yet.
   - Qt's 'const QList<QQStyleKitExtendableControlType>
     QQStyleKitPropertyResolver::baseTypesForType(
     QQStyleKitExtendableControlType exactType)': gives a type Python has no
@@ -77,9 +83,9 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 21 functions Qt declares: 5 leans on 'QQStyleKitPropertyResolver;
-  3 not a gap; 2 a template; 2 leans on 'QQStyleKitDebug; 2 leans on
-  'QQStyleKitControl; 1 leans on 'QQStyleKitVariation.
+  13 of the 21 functions Qt declares: 5 leans on 'QQStyleKitPropertyResolver;
+  3 not a gap; 2 a template; 2 leans on 'QQStyleKitDebug; 1 leans on
+  'QQStyleKitVariation.
 
   What to expect
   --------------
@@ -678,18 +684,15 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   def hasLocalStyleProperty(*__, **_) -> Never:
     """
     Qt's 'bool QQStyleKitPropertyResolver::hasLocalStyleProperty(const
-    QQStyleKitPropertyGroup *group, const QQSK::Property property)': leans on
-    'QQStyleKitControl::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    QQStyleKitPropertyGroup *group, const QQSK::Property property)': takes a
+    type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QQStyleKitPropertyResolver.hasLocalStyleProperty' has no cute "
         "function yet. Qt's 'bool "
         "QQStyleKitPropertyResolver::hasLocalStyleProperty(const "
         "QQStyleKitPropertyGroup *group, const QQSK::Property property)': "
-        "leans on 'QQStyleKitControl::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def readPropertyInControl(*__, **_) -> Never:
@@ -836,16 +839,12 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QQStyleKitPropertyResolver::writeStyleProperty(const
     QQStyleKitPropertyGroup *group, const QQSK::Property property, const
-    QVariant &value)': leans on 'QQStyleKitControl::staticMetaObject', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    QVariant &value)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QQStyleKitPropertyResolver.writeStyleProperty' has no cute "
         "function yet. Qt's 'bool "
         "QQStyleKitPropertyResolver::writeStyleProperty(const "
         "QQStyleKitPropertyGroup *group, const QQSK::Property property, "
-        "const QVariant &value)': leans on "
-        "'QQStyleKitControl::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "const QVariant &value)': takes a type Python has no way to hand "
+        "over yet.")

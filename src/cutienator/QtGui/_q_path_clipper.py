@@ -23,16 +23,17 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
-  from . import QPainterPath
+  from . import QPainterPath, QWingedEdge
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPainterPath = WAIT['QPainterPath']
   QRectF = WAIT['QRectF']
+  QWingedEdge = WAIT['QWingedEdge']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,21 +49,11 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPathClipper that has a ritual and that Python can
-  call so far, 4 names in all: 'clip', 'intersect', 'contains', 'pathToRect'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QPathClipper that Python can read are attributes, 5 in all:
-  'subjectPath', 'clipPath', 'op', 'aMask', 'bMask'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal y,
-    ClipperMode mode)': names the enum 'QPathClipper::ClipperMode', whose
-    class cannot be named here.
-  - Qt's 'bool QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)':
-    names the enum 'QPathClipper::ClipperMode', whose class cannot be named
-    here.
+  call so far, 6 names in all: 'clip', 'intersect', 'contains', 'pathToRect',
+  'handleCrossingEdges', 'doClip'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QPathClipper that Python can read are
+  attributes, 5 in all: 'subjectPath', 'clipPath', 'op', 'aMask', 'bMask';
+  see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -80,13 +71,19 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPathClipper.
-  - Each name of Qt's QPathClipper that has no cute function yet, 'doClip',
-    'handleCrossingEdges', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPathClipper, each a class in here as in C++,
   #  and the names Qt has for the combinations of its flags enums.
+
+  class ClipperMode(CuteNum):
+    """
+    The enum 'QPathClipper::ClipperMode' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    ClipMode = Kee[int](0)
+    CheckMode = Kee[int](1)
 
   class Operation(CuteNum):
     """
@@ -417,28 +414,61 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     #  bool QPathClipper::contains()
     return self.uglySide.call('ritual_ZN12QPathClipper8containsEv')
 
-  @staticmethod
-  def doClip(*__, **_) -> Never:
+  @overload(QWingedEdge, float, ClipperMode)
+  def handleCrossingEdges(
+      self,
+      list: QWingedEdge,
+      y: float,
+      mode: ClipperMode,
+  ) -> bool:
     """
-    Qt's 'bool QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)':
-    names the enum 'QPathClipper::ClipperMode', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QPathClipper.doClip' has no cute function yet. Qt's 'bool "
-        "QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)': names "
-        "the enum 'QPathClipper::ClipperMode', whose class cannot be named "
-        "here.")
+    Calls Qt's 'bool QPathClipper::handleCrossingEdges(QWingedEdge &list,
+    qreal y, ClipperMode mode)'.
 
-  @staticmethod
-  def handleCrossingEdges(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpathclipper.html#handleCrossingEdges
+
+    Parameters
+    ----------
+
+    list : QWingedEdge
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    y : float
+      Passed on as it is.
+
+    mode : ClipperMode
+      Passed on as its number.
     """
-    Qt's 'bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal y,
-    ClipperMode mode)': names the enum 'QPathClipper::ClipperMode', whose
-    class cannot be named here.
+    #  bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal y,
+    #      ClipperMode mode)
+    return self.uglySide.call(
+        'ritual_ZN12QPathClipper19handleCrossingEdgesER11QWingedEdgedNS_11C'
+        'lipperModeE',
+        self._addressOf(list), y, mode.value,
+    )
+
+  @overload(QWingedEdge, ClipperMode)
+  def doClip(self, list: QWingedEdge, mode: ClipperMode) -> bool:
     """
-    raise NotImplementedError(
-        "'QPathClipper.handleCrossingEdges' has no cute function yet. Qt's "
-        "'bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal "
-        "y, ClipperMode mode)': names the enum 'QPathClipper::ClipperMode', "
-        "whose class cannot be named here.")
+    Calls Qt's 'bool QPathClipper::doClip(QWingedEdge &list, ClipperMode
+    mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpathclipper.html#doClip
+
+    Parameters
+    ----------
+
+    list : QWingedEdge
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    mode : ClipperMode
+      Passed on as its number.
+    """
+    #  bool QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)
+    return self.uglySide.call(
+        'ritual_ZN12QPathClipper6doClipER11QWingedEdgeNS_11ClipperModeE',
+        self._addressOf(list), mode.value,
+    )

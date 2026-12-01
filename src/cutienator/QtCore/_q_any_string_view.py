@@ -9,11 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt
 
@@ -44,28 +46,22 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAnyStringView that has a ritual and that Python can
-  call so far, 33 names in all: 'toQChar', 'mid', 'left', 'right', 'sliced',
+  call so far, 35 names in all: 'toQChar', 'mid', 'left', 'right', 'sliced',
   'first', 'last', 'chopped', 'slice', 'truncate', 'chop', 'toString',
-  'size', 'compare', 'equal', 'front', 'back', 'empty', 'size_bytes',
-  'max_size', 'isNull', 'isEmpty', 'length', 'isUtf16', 'isUtf8', 'isLatin1',
-  'asStringView', 'asLatin1StringView', 'charSize', 'setSize',
-  'decreaseSize', 'advanceData', 'verify'. It can be made from Python, in 4
+  'size', 'data', 'compare', 'equal', 'front', 'back', 'empty', 'size_bytes',
+  'max_size', 'isNull', 'isEmpty', 'length', 'tag', 'isUtf16', 'isUtf8',
+  'isLatin1', 'asStringView', 'asLatin1StringView', 'charSize', 'setSize',
+  'decreaseSize', 'advanceData', 'verify'. It can be made from Python, in 5
   ways; see '__init__'. The data members of Qt's QAnyStringView that Python
   can read are attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QChar QAnyStringView::toQChar(char ch)': takes a single letter as C
-    has it.
-  - Qt's 'QAnyStringView::QAnyStringView(const void *d, qsizetype n,
-    std::size_t sizeAndType)': names 'void', which has no cute class yet.
   - Qt's 'QAnyStringView::QAnyStringView(std::nullptr_t a0)': takes in Python
     what 'QAnyStringView::QAnyStringView()' takes.
   - Qt's 'QAnyStringView::QAnyStringView(QStringView v)': takes in Python
     what 'QAnyStringView::QAnyStringView(const QString &str)' takes.
-  - Qt's 'const void *QAnyStringView::data() const': gives 'void', which has
-    no cute class yet.
   - Qt's 'bool operator==(const QAnyStringView &lhs, const QAnyStringView
     &rhs)': an operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QAnyStringView &lhs, const QAnyStringView
@@ -80,8 +76,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     &rhs)': an operator between other classes, written inside this one.
   - Qt's 'QDebug operator<<(QDebug d, QAnyStringView s)': an operator between
     other classes, written inside this one.
-  - Qt's 'Tag QAnyStringView::tag() const': gives the enum
-    'QAnyStringView::Tag', whose class cannot be named here.
   - Qt's 'q_no_char8_t::QUtf8StringView QAnyStringView::asUtf8StringView()
     const': gives a type Python has no way to take yet.
   - Qt's 'QAnyStringView::QAnyStringView(const QAnyStringView &other)': takes
@@ -108,15 +102,252 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   - A function giving a QAnyStringView back gives a copy the ritual made for
     Python, in a new cute QAnyStringView.
   - Each name of Qt's QAnyStringView that has no cute function yet, 'arg',
-    'asUtf8StringView', 'data', 'encodeType', 'fromArray',
-    'fromCharInternal', 'isAsciiOnlyCharsAtCompileTime',
-    'lengthHelperPointer', 'tag', 'visit', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'asUtf8StringView', 'encodeType', 'fromArray', 'fromCharInternal',
+    'isAsciiOnlyCharsAtCompileTime', 'lengthHelperPointer', 'visit', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QAnyStringView, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Tag(CuteNum):
+    """
+    The enum 'QAnyStringView::Tag' of Qt, with the 4 names Qt gives in it.
+    """
+
+    Utf8 = Kee[int](0)
+    Latin1 = Kee[int](4611686018427387904)
+    Utf16 = Kee[int](9223372036854775808)
+    Unused = Kee[int](13835058055282163712)
+
+  #  The classes Qt writes inside QAnyStringView, each a class in here as in
+  #  C++.
+
+  class QCharContainer(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QAnyStringView::QCharContainer: a plain Python
+    object standing in front of one C++ QAnyStringView::QCharContainer.
+
+    C++ hands a QAnyStringView::QCharContainer around as a copy, so every C++
+    QAnyStringView::QCharContainer behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QAnyStringView::QCharContainer yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAnyStringView::QCharContainer that Python can read are attributes, 1 in
+    all: 'ch'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QAnyStringView::QCharContainer::~QCharContainer()': the
+      destructor: Python removes its C++ QAnyStringView::QCharContainer by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QAnyStringView::QCharContainer is created at the first use, not
+      by 'QAnyStringView::QCharContainer(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QAnyStringView::QCharContainer back gives a copy
+      the ritual made for Python, in a new cute
+      QAnyStringView::QCharContainer.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QAnyStringView::QCharContainer'
+
+    #  Qt's '~QAnyStringView::QCharContainer()'. Naming it makes this a value
+    #  class: Python owns every C++ QAnyStringView::QCharContainer behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14QAnyStringView14QCharContainerD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QAnyStringView::QCharContainer, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    ch = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ch.GET
+    def _getCh(self) -> QChar:
+      """
+      Reads Qt's data member 'QChar QAnyStringView::QCharContainer::ch' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QAnyStringView::QCharContainer. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QChar QAnyStringView::QCharContainer::ch
+      address = self.uglySide.call(
+          'ritual_get_14QAnyStringView14QCharContainer2ch',
+      )
+      from . import QChar
+      return QChar._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ch.SET
+    def _setCh(self, value: QChar) -> None:
+      """
+      Writes Qt's data member 'QChar QAnyStringView::QCharContainer::ch'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QChar
+      if not isinstance(value, QChar):
+        raise TypeException('ch', value, QChar)
+      #  writes the data member QChar QAnyStringView::QCharContainer::ch
+      self.uglySide.call(
+          'ritual_set_14QAnyStringView14QCharContainer2ch',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QCharContainer:
+      """
+      Gives a new QAnyStringView::QCharContainer made by Qt's copy
+      constructor: a C++ QAnyStringView::QCharContainer of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QAnyStringView.QCharContainer(self)
+
+    def __deepcopy__(self, memo: dict) -> QCharContainer:
+      """As '__copy__': C++ copies a QAnyStringView::QCharContainer whole."""
+      return QAnyStringView.QCharContainer(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAnyStringView::QCharContainer::QCharContainer()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qanystringview-qcharcontainer.html
+      """
+      #  QAnyStringView::QCharContainer::QCharContainer()
+      self._noteCreation(QAnyStringView.QCharContainer, lambda: Rituals.call(
+          'ritual_ZN14QAnyStringView14QCharContainerC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QAnyStringView.QCharContainer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAnyStringView::QCharContainer::QCharContainer(const
+      QAnyStringView::QCharContainer &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qanystringview-qcharcontainer.html
+
+      Parameters
+      ----------
+
+      other : QAnyStringView.QCharContainer
+        Passed on as a value: Qt reads the C++
+        QAnyStringView::QCharContainer, which stays Python's own.
+      """
+      #  QAnyStringView::QCharContainer::QCharContainer(const
+      #      QAnyStringView::QCharContainer &other)
+      self._noteCreation(QAnyStringView.QCharContainer, lambda: Rituals.call(
+          'ritual_ZN14QAnyStringView14QCharContainerC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  def toQChar(ch: str) -> QChar:
+    """
+    Calls Qt's 'QChar QAnyStringView::toQChar(char ch)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#toQChar
+
+    Parameters
+    ----------
+
+    ch : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    Returns
+    -------
+
+    QChar
+      A new cute QChar around the copy Qt gave back. Python owns it.
+    """
+    #  QChar QAnyStringView::toQChar(char ch)
+    address = Rituals.call(
+        'ritual_ZN14QAnyStringView7toQCharEc', ch.encode('latin-1'),
+    )
+    from . import QChar
+    return QChar._cuteOwning(address)
 
   @staticmethod
   @overload(QChar)
@@ -484,6 +715,22 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  qsizetype QAnyStringView::size() const
     return self.uglySide.call('ritual_ZNK14QAnyStringView4sizeEv')
 
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QAnyStringView::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QAnyStringView::data() const
+    return self.uglySide.call('ritual_ZNK14QAnyStringView4dataEv')
+
   def front(self) -> QChar:
     """
     Calls Qt's 'QChar QAnyStringView::front() const'.
@@ -571,6 +818,24 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QAnyStringView::length() const
     return self.uglySide.call('ritual_ZNK14QAnyStringView6lengthEv')
+
+  def tag(self) -> Tag:
+    """
+    Calls Qt's 'Tag QAnyStringView::tag() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#tag
+
+    Returns
+    -------
+
+    Tag
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Tag(number)' gives.
+    """
+    #  Tag QAnyStringView::tag() const
+    return QAnyStringView.Tag(self.uglySide.call(
+        'ritual_ZNK14QAnyStringView3tagEv',
+    ))
 
   def isUtf16(self) -> bool:
     """
@@ -760,6 +1025,37 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QAnyStringViewC1E13QLatin1String', self._valueOf(str),
     ))
 
+  @overload(object, int, int)
+  def __init__(self, d: object, n: int, sizeAndType: int) -> None:
+    """
+    Notes what was given, for Qt's 'QAnyStringView::QAnyStringView(const void
+    *d, qsizetype n, std::size_t sizeAndType)', which is called at the first
+    use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#QAnyStringView
+
+    Parameters
+    ----------
+
+    d : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    n : int
+      Passed on as it is.
+
+    sizeAndType : int
+      Passed on as it is.
+    """
+    #  QAnyStringView::QAnyStringView(const void *d, qsizetype n, std::size_t
+    #      sizeAndType)
+    d = self._memoryOf(d, None, False)
+    self._noteCreation(QAnyStringView, lambda: Rituals.call(
+        'ritual_ZN14QAnyStringViewC1EPKvxm', d[0], n, sizeAndType,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -942,17 +1238,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
         "const': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'const void *QAnyStringView::data() const': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.data' has no cute function yet. Qt's 'const void "
-        "*QAnyStringView::data() const': gives 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def encodeType(*__, **_) -> Never:
     """
     Qt's 'QAnyStringView::encodeType': a template: a pattern and no single
@@ -1007,17 +1292,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
         "'QAnyStringView.lengthHelperPointer' has no cute function yet. "
         "Qt's 'QAnyStringView::lengthHelperPointer': a template: a pattern "
         "and no single function.")
-
-  @staticmethod
-  def tag(*__, **_) -> Never:
-    """
-    Qt's 'Tag QAnyStringView::tag() const': gives the enum
-    'QAnyStringView::Tag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.tag' has no cute function yet. Qt's 'Tag "
-        "QAnyStringView::tag() const': gives the enum "
-        "'QAnyStringView::Tag', whose class cannot be named here.")
 
   @staticmethod
   def visit(*__, **_) -> Never:

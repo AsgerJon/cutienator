@@ -18,9 +18,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -91,6 +92,19 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlItemSelectionRangeValueType back gives a copy the
     ritual made for Python, in a new cute QQmlItemSelectionRangeValueType.
   """
+
+  #  The enums Qt writes inside QQmlItemSelectionRangeValueType, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlItemSelectionRangeValueType::QmlIsAnonymous' of Qt, with
+    the 1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,13 +14,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from . import QSSGLayerRenderData, QSSGRenderer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderer = WAIT['QSSGRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,11 +53,11 @@ class SSAOMapPass(QSSGRenderPass):
   -----------
 
   Every function of Qt's SSAOMapPass that has a ritual and that Python can
-  call so far, 2 names in all: 'passType', 'resetForFrame'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's SSAOMapPass that Python can read are
-  attributes, 5 in all: 'rhiDepthTexture', 'camera', 'aoSettings', 'ps',
-  'rhiAoTexture'; see the section 'NAMESPACE'.
+  call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's SSAOMapPass that Python can
+  read are attributes, 5 in all: 'rhiDepthTexture', 'camera', 'aoSettings',
+  'ps', 'rhiAoTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +68,9 @@ class SSAOMapPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  4 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'vtable for SSAOMapPass', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  3 of the 7 functions Qt declares: 2 leans on 'SSAOMapPass; 1 Qt's library
+  has no name for it, and its code in Qt's source does not compile apart from
+  its file.
 
   What to expect
   --------------
@@ -293,21 +302,22 @@ class SSAOMapPass(QSSGRenderPass):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'SSAOMapPass::SSAOMapPass()': leans on 'vtable for SSAOMapPass',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+    - Qt's 'SSAOMapPass::SSAOMapPass()': leans on
+      'SSAOMapPass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'SSAOMapPass::SSAOMapPass(const SSAOMapPass &other)': leans on
-      'vtable for SSAOMapPass', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+      'SSAOMapPass::renderPass(QSSGRenderer&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'SSAOMapPass.__init__' has no cute function yet. Qt's "
-        "'SSAOMapPass::SSAOMapPass()': leans on 'vtable for SSAOMapPass', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's 'SSAOMapPass::SSAOMapPass(const "
-        "SSAOMapPass &other)': leans on 'vtable for SSAOMapPass', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "'SSAOMapPass::SSAOMapPass()': leans on "
+        "'SSAOMapPass::renderPass(QSSGRenderer&)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'SSAOMapPass::SSAOMapPass(const SSAOMapPass &other)': "
+        "leans on 'SSAOMapPass::renderPass(QSSGRenderer&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,6 +338,37 @@ class SSAOMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void SSAOMapPass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/ssaomappass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void SSAOMapPass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN11SSAOMapPass10renderPrepER12QSSGRendererR19QSSGLayerRend'
+        'erData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
 
   def resetForFrame(self) -> None:
     """

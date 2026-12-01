@@ -7,6 +7,7 @@ QDir binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -14,10 +15,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from . import QList, QStringList, Qt
+from . import QFileDevice, QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QChar, QDirPrivate, QFileInfo
 else:
@@ -25,6 +26,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDirPrivate = WAIT['QDirPrivate']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDir(CuteMixin, metaclass=MetaCute):
@@ -40,19 +45,20 @@ class QDir(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDir that has a ritual and that Python can call so
-  far, 59 names in all: 'swap', 'setPath', 'path', 'absolutePath',
-  'canonicalPath', 'setSearchPaths', 'addSearchPath', 'searchPaths',
-  'dirName', 'filePath', 'absoluteFilePath', 'relativeFilePath',
-  'toNativeSeparators', 'fromNativeSeparators', 'cd', 'cdUp', 'nameFilters',
-  'setNameFilters', 'filter', 'setFilter', 'sorting', 'setSorting', 'count',
-  'isEmpty', '__getitem__', 'nameFiltersFromString', 'entryList',
-  'entryInfoList', 'rmdir', 'rmpath', 'removeRecursively', 'isReadable',
-  'exists', 'isRoot', 'isRelativePath', 'isAbsolutePath', 'isRelative',
-  'isAbsolute', 'makeAbsolute', 'remove', 'rename', 'drives',
-  'listSeparator', 'separator', 'setCurrent', 'current', 'currentPath',
-  'home', 'homePath', 'root', 'rootPath', 'temp', 'tempPath', 'match',
-  'cleanPath', 'refresh', '__eq__', '__ne__', 'd_func'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  far, 64 names in all: 'swap', 'setPath', 'path', 'absolutePath',
+  'canonicalPath', 'filesystemPath', 'filesystemAbsolutePath',
+  'filesystemCanonicalPath', 'setSearchPaths', 'addSearchPath',
+  'searchPaths', 'dirName', 'filePath', 'absoluteFilePath',
+  'relativeFilePath', 'toNativeSeparators', 'fromNativeSeparators', 'cd',
+  'cdUp', 'nameFilters', 'setNameFilters', 'filter', 'setFilter', 'sorting',
+  'setSorting', 'count', 'isEmpty', '__getitem__', 'nameFiltersFromString',
+  'entryList', 'entryInfoList', 'mkdir', 'rmdir', 'mkpath', 'rmpath',
+  'removeRecursively', 'isReadable', 'exists', 'isRoot', 'isRelativePath',
+  'isAbsolutePath', 'isRelative', 'isAbsolute', 'makeAbsolute', 'remove',
+  'rename', 'drives', 'listSeparator', 'separator', 'setCurrent', 'current',
+  'currentPath', 'home', 'homePath', 'root', 'rootPath', 'temp', 'tempPath',
+  'match', 'cleanPath', 'refresh', '__eq__', '__ne__', 'd_func'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,18 +69,6 @@ class QDir(CuteMixin, metaclass=MetaCute):
     name and has no operator for it.
   - Qt's 'QDir &QDir::operator=(QDir &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'std::filesystem::path QDir::filesystemPath() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'std::filesystem::path QDir::filesystemAbsolutePath() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'std::filesystem::path QDir::filesystemCanonicalPath() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'bool QDir::mkdir(const QString &dirName,
-    std::optional<QFile::Permissions> p) const': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QDir::mkpath(const QString &dirPath,
-    std::optional<QFile::Permissions> p) const': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QDirPrivate *QDir::d_func() const': takes in Python what
     'QDirPrivate *QDir::d_func()' takes.
 
@@ -94,10 +88,6 @@ class QDir(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDir back gives a copy the ritual made for Python, in
     a new cute QDir.
-  - Each name of Qt's QDir that has no cute function yet,
-    'filesystemAbsolutePath', 'filesystemCanonicalPath', 'filesystemPath',
-    'mkdir', 'mkpath', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QDir, each a class in here as in C++, and the
@@ -690,6 +680,55 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  QString QDir::canonicalPath() const
     return self.uglySide.call('ritual_ZNK4QDir13canonicalPathEv')
 
+  def filesystemPath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QDir::filesystemPath() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#filesystemPath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QDir::filesystemPath() const
+    return self.uglySide.call('ritual_ZNK4QDir14filesystemPathB5cxx11Ev')
+
+  def filesystemAbsolutePath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QDir::filesystemAbsolutePath() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#filesystemAbsolutePath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QDir::filesystemAbsolutePath() const
+    return self.uglySide.call(
+        'ritual_ZNK4QDir22filesystemAbsolutePathB5cxx11Ev',
+    )
+
+  def filesystemCanonicalPath(self) -> str:
+    """
+    Calls Qt's 'std::filesystem::path QDir::filesystemCanonicalPath() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#filesystemCanonicalPath
+
+    Returns
+    -------
+
+    str
+      The path Qt gave back, as its text.
+    """
+    #  std::filesystem::path QDir::filesystemCanonicalPath() const
+    return self.uglySide.call(
+        'ritual_ZNK4QDir23filesystemCanonicalPathB5cxx11Ev',
+    )
+
   def dirName(self) -> str:
     """
     Calls Qt's 'QString QDir::dirName() const'.
@@ -1039,6 +1078,37 @@ class QDir(CuteMixin, metaclass=MetaCute):
     from . import QFileInfo
     return QList[QFileInfo]._cuteOwning(address)
 
+  @overload(str, QFileDevice.Permissions)
+  @overload(str, NoneType)
+  def mkdir(
+      self,
+      dirName: str,
+      p: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QDir::mkdir(const QString &dirName,
+    std::optional<QFile::Permissions> p) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#mkdir
+
+    Parameters
+    ----------
+
+    dirName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    p : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QDir::mkdir(const QString &dirName,
+    #      std::optional<QFile::Permissions> p) const
+    p = self._memoryOf(None if p is None else [p.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZNK4QDir5mkdirERK7QStringSt8optionalI6QFlagsIN11QFileDevice'
+        '10PermissionEEE',
+        dirName, p[0],
+    )
+
   @overload(str)
   def rmdir(self, dirName: str) -> bool:
     """
@@ -1054,6 +1124,37 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDir::rmdir(const QString &dirName) const
     return self.uglySide.call('ritual_ZNK4QDir5rmdirERK7QString', dirName)
+
+  @overload(str, QFileDevice.Permissions)
+  @overload(str, NoneType)
+  def mkpath(
+      self,
+      dirPath: str,
+      p: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QDir::mkpath(const QString &dirPath,
+    std::optional<QFile::Permissions> p) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#mkpath
+
+    Parameters
+    ----------
+
+    dirPath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    p : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QDir::mkpath(const QString &dirPath,
+    #      std::optional<QFile::Permissions> p) const
+    p = self._memoryOf(None if p is None else [p.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZNK4QDir6mkpathERK7QStringSt8optionalI6QFlagsIN11QFileDevic'
+        'e10PermissionEEE',
+        dirPath, p[0],
+    )
 
   @overload(str)
   def rmpath(self, dirPath: str) -> bool:
@@ -1557,62 +1658,3 @@ class QDir(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN4QDir6d_funcEv')
     from . import QDirPrivate
     return QDirPrivate._cuteAt(address)
-
-  @staticmethod
-  def filesystemAbsolutePath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QDir::filesystemAbsolutePath() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDir.filesystemAbsolutePath' has no cute function yet. Qt's "
-        "'std::filesystem::path QDir::filesystemAbsolutePath() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemCanonicalPath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QDir::filesystemCanonicalPath() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDir.filesystemCanonicalPath' has no cute function yet. Qt's "
-        "'std::filesystem::path QDir::filesystemCanonicalPath() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filesystemPath(*__, **_) -> Never:
-    """
-    Qt's 'std::filesystem::path QDir::filesystemPath() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDir.filesystemPath' has no cute function yet. Qt's "
-        "'std::filesystem::path QDir::filesystemPath() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def mkdir(*__, **_) -> Never:
-    """
-    Qt's 'bool QDir::mkdir(const QString &dirName,
-    std::optional<QFile::Permissions> p) const': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDir.mkdir' has no cute function yet. Qt's 'bool "
-        "QDir::mkdir(const QString &dirName, "
-        "std::optional<QFile::Permissions> p) const': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def mkpath(*__, **_) -> Never:
-    """
-    Qt's 'bool QDir::mkpath(const QString &dirPath,
-    std::optional<QFile::Permissions> p) const': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDir.mkpath' has no cute function yet. Qt's 'bool "
-        "QDir::mkpath(const QString &dirPath, "
-        "std::optional<QFile::Permissions> p) const': takes a type Python "
-        "has no way to hand over yet.")

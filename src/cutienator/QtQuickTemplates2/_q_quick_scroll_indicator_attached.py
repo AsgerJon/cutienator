@@ -49,10 +49,10 @@ class QQuickScrollIndicatorAttached(QObject):
   -----------
 
   Every function of Qt's QQuickScrollIndicatorAttached that has a ritual and
-  that Python can call so far, 8 names in all: 'metaObject', 'tr',
+  that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'horizontal', 'setHorizontal', 'vertical', 'setVertical',
-  'horizontalChanged', 'verticalChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  'horizontalChanged', 'verticalChanged', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +63,10 @@ class QQuickScrollIndicatorAttached(QObject):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickScrollIndicatorAttached::~QQuickScrollIndicatorAttached()':
     the destructor: Python never removes a C++ QQuickScrollIndicatorAttached.
-  - Qt's 'QQuickScrollIndicatorAttachedPrivate
-    *QQuickScrollIndicatorAttached::d_func()': gives
-    'QQuickScrollIndicatorAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickScrollIndicatorAttachedPrivate
-    *QQuickScrollIndicatorAttached::d_func() const': gives
-    'QQuickScrollIndicatorAttachedPrivate', which has no cute class yet.
+    *QQuickScrollIndicatorAttached::d_func() const': takes in Python what
+    'QQuickScrollIndicatorAttachedPrivate
+    *QQuickScrollIndicatorAttached::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -147,6 +145,9 @@ class QQuickScrollIndicatorAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScrollIndicatorAttached'
+  #  The signals Qt declares in QQuickScrollIndicatorAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('horizontalChanged', 'verticalChanged')
 
   #  A C++ QQuickScrollIndicatorAttached Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -372,4 +373,25 @@ class QQuickScrollIndicatorAttached(QObject):
     #  void QQuickScrollIndicatorAttached::verticalChanged()
     self.uglySide.call(
         'ritual_ZN29QQuickScrollIndicatorAttached15verticalChangedEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickScrollIndicatorAttachedPrivate
+    *QQuickScrollIndicatorAttached::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickscrollindicatorattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickScrollIndicatorAttachedPrivate *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QQuickScrollIndicatorAttachedPrivate
+    #      *QQuickScrollIndicatorAttached::d_func()
+    return self.uglySide.call(
+        'ritual_ZN29QQuickScrollIndicatorAttached6d_funcEv',
     )

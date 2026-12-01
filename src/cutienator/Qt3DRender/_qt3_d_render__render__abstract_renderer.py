@@ -13,6 +13,7 @@ Qt3DRender::Render::AbstractRenderer binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -58,7 +59,7 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::AbstractRenderer that has a
-  ritual and that Python can call so far, 48 names in all: 'dumpInfo', 'api',
+  ritual and that Python can call so far, 49 names in all: 'dumpInfo', 'api',
   'setRenderDriver', 'renderDriver', 'time', 'setTime', 'setJobsInLastFrame',
   'setAspect', 'setNodeManagers', 'setServices', 'setSurfaceExposed',
   'aspect', 'nodeManagers', 'services', 'initialize', 'shutdown',
@@ -68,11 +69,11 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   'sceneRoot', 'frameGraphRoot', 'frameAdvanceService', 'setSettings',
   'settings', 'executeCommand', 'setOpenGLContext', 'setRHIContext',
   'setDefaultRHIRenderTarget', 'setRHICommandBuffer', 'setScreen', 'screen',
-  'setOffscreenSurfaceHelper', 'format', 'shareContext', 'contextInfo',
-  'containsGeneratedShaderGraph', 'cachedGeneratedShaderGraph',
-  'insertGeneratedShaderGraph', 'removeGeneratedShaderGraph'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'accessOpenGLTexture', 'setOffscreenSurfaceHelper', 'format',
+  'shareContext', 'contextInfo', 'containsGeneratedShaderGraph',
+  'cachedGeneratedShaderGraph', 'insertGeneratedShaderGraph',
+  'removeGeneratedShaderGraph'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,10 +87,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DRender::Render::AbstractRenderer::renderBinJobs()': gives a type
     Python has no way to take yet.
-  - Qt's 'bool
-    Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCore::
-    QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool readonly)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QSharedPointer<RenderBackendResourceAccessor>
     Qt3DRender::Render::AbstractRenderer::resourceAccessor() const': gives a
     type Python has no way to take yet.
@@ -113,9 +110,9 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::AbstractRenderer.
   - Each name of Qt's Qt3DRender::Render::AbstractRenderer that has no cute
-    function yet, '__init__', 'accessOpenGLTexture', 'preRenderingJobs',
-    'renderBinJobs', 'resourceAccessor', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'preRenderingJobs', 'renderBinJobs',
+    'resourceAccessor', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::AbstractRenderer, each a
@@ -1596,6 +1593,57 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(WAIT['Qt3DCore.QNodeId'], object, object, bool)
+  def accessOpenGLTexture(
+      self,
+      nodeId: Qt3DCore.QNodeId,
+      texture: object,
+      lock: object,
+      readonly: bool,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCore::
+    QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool readonly)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
+
+    Parameters
+    ----------
+
+    nodeId : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    texture : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    lock : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    readonly : bool
+      Passed on as it is.
+    """
+    #  bool Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(
+    #      Qt3DCore::QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock,
+    #      bool readonly)
+    texture = self._memoryOf(texture, ctypes.c_void_p, True)
+    lock = self._memoryOf(lock, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render16AbstractRenderer19accessOpenGLTextur'
+        'eEN8Qt3DCore7QNodeIdEPP14QOpenGLTexturePP6QMutexb',
+        self._valueOf(nodeId), texture[0], lock[0], readonly,
+    )
+
   def format(self) -> QSurfaceFormat:
     """
     Calls Qt's 'QSurfaceFormat
@@ -1674,21 +1722,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
         'derGraphERK10QByteArray',
         self._valueOf(key),
     )
-
-  @staticmethod
-  def accessOpenGLTexture(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCore::
-    QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool readonly)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.AbstractRenderer.accessOpenGLTexture' has no "
-        "cute function yet. Qt's 'bool "
-        "Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCore:"
-        ":QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool "
-        "readonly)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def preRenderingJobs(*__, **_) -> Never:

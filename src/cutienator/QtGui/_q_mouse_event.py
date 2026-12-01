@@ -42,6 +42,10 @@ class QMouseEvent(QSinglePointEvent):
   It is built on the cute 'QSinglePointEvent', as Qt's QMouseEvent is built
   on Qt's QSinglePointEvent, and has everything that class has.
 
+  C++ hands a QMouseEvent around as a copy, so every C++ QMouseEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -55,8 +59,8 @@ class QMouseEvent(QSinglePointEvent):
 
   - Qt's 'QMouseEvent &QMouseEvent::operator=(const QMouseEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QMouseEvent::~QMouseEvent()': the destructor: Python never removes
-    a C++ QMouseEvent.
+  - Qt's 'QMouseEvent::~QMouseEvent()': the destructor: Python removes its
+    C++ QMouseEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -73,7 +77,8 @@ class QMouseEvent(QSinglePointEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QMouseEvent.
+  - A function giving a QMouseEvent back gives a copy the ritual made for
+    Python, in a new cute QMouseEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,6 +97,10 @@ class QMouseEvent(QSinglePointEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMouseEvent'
+
+  #  Qt's '~QMouseEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QMouseEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QMouseEventD1Ev'
 
   #  Fallback Variables
 
@@ -294,6 +303,17 @@ class QMouseEvent(QSinglePointEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMouseEvent:
+    """
+    Gives a new QMouseEvent made by Qt's copy constructor: a C++ QMouseEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QMouseEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QMouseEvent:
+    """As '__copy__': C++ copies a QMouseEvent whole."""
+    return QMouseEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,12 +330,12 @@ class QMouseEvent(QSinglePointEvent):
     ----------
 
     a0 : QMouseEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QMouseEvent, which stays
+      Python's own.
     """
     #  QMouseEvent::QMouseEvent(const QMouseEvent &a0)
     self._noteCreation(QMouseEvent, lambda: Rituals.call(
-        'ritual_ZN11QMouseEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN11QMouseEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(

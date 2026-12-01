@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,21 +42,17 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::GlobalFunctions that has a ritual and that
-  Python can call so far, 6 names in all: 'method_parseFloat',
-  'method_isNaN', 'method_isFinite', 'method_decodeURI', 'method_escape',
-  'method_unescape'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 10 names in all: 'method_parseInt',
+  'method_parseFloat', 'method_isNaN', 'method_isFinite', 'method_decodeURI',
+  'method_decodeURIComponent', 'method_encodeURI',
+  'method_encodeURIComponent', 'method_escape', 'method_unescape'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::GlobalFunctions::~GlobalFunctions()': the destructor: Python
     removes its C++ QV4::GlobalFunctions by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  4 of the 13 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -70,15 +66,64 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::GlobalFunctions back gives a copy the ritual
     made for Python, in a new cute QV4::GlobalFunctions.
-  - Each name of Qt's QV4::GlobalFunctions that has no cute function yet,
-    'method_decodeURIComponent', 'method_encodeURI',
-    'method_encodeURIComponent', 'method_parseInt', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], WAIT['QV4.Value'], int,
+  )
+  @overload(WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, WAIT['QV4.Value'], int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], int)
+  @overload(NoneType, WAIT['QV4.Value'], NoneType, int)
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_parseInt(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::GlobalFunctions::method_parseInt(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalfunctions.html#method_parseInt
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::GlobalFunctions::method_parseInt(const
+    #      FunctionObject *a0, const Value *thisObject, const Value *argv,
+    #      int argc)
+    return Rituals.call(
+        'ritual_ZN3QV415GlobalFunctions15method_parseIntEPKNS_14FunctionObj'
+        'ectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -302,6 +347,165 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, WAIT['QV4.Value'], NoneType, int)
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
+  def method_decodeURIComponent(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::GlobalFunctions::method_decodeURIComponent(const FunctionObject *a0,
+    const Value *thisObject, const Value *argv, int argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalfunctions.html#method_decodeURIComponent
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::GlobalFunctions::method_decodeURIComponent(const
+    #      FunctionObject *a0, const Value *thisObject, const Value *argv,
+    #      int argc)
+    return Rituals.call(
+        'ritual_ZN3QV415GlobalFunctions25method_decodeURIComponentEPKNS_14F'
+        'unctionObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], WAIT['QV4.Value'], int,
+  )
+  @overload(WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, WAIT['QV4.Value'], int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], int)
+  @overload(NoneType, WAIT['QV4.Value'], NoneType, int)
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_encodeURI(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue QV4::GlobalFunctions::method_encodeURI(const
+    FunctionObject *a0, const Value *thisObject, const Value *argv, int
+    argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalfunctions.html#method_encodeURI
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::GlobalFunctions::method_encodeURI(const
+    #      FunctionObject *a0, const Value *thisObject, const Value *argv,
+    #      int argc)
+    return Rituals.call(
+        'ritual_ZN3QV415GlobalFunctions16method_encodeURIEPKNS_14FunctionOb'
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], WAIT['QV4.Value'], int,
+  )
+  @overload(WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, WAIT['QV4.Value'], int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], int)
+  @overload(NoneType, WAIT['QV4.Value'], NoneType, int)
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
+  @overload(NoneType, NoneType, NoneType, int)
+  def method_encodeURIComponent(
+      b: Optional[QV4.FunctionObject],
+      thisObject: Optional[QV4.Value],
+      argv: Optional[QV4.Value],
+      argc: int,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::GlobalFunctions::method_encodeURIComponent(const FunctionObject *a0,
+    const Value *thisObject, const Value *argv, int argc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalfunctions.html#method_encodeURIComponent
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    thisObject : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argv : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  ReturnedValue QV4::GlobalFunctions::method_encodeURIComponent(const
+    #      FunctionObject *a0, const Value *thisObject, const Value *argv,
+    #      int argc)
+    return Rituals.call(
+        'ritual_ZN3QV415GlobalFunctions25method_encodeURIComponentEPKNS_14F'
+        'unctionObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], WAIT['QV4.Value'], int,
+  )
+  @overload(WAIT['QV4.FunctionObject'], WAIT['QV4.Value'], NoneType, int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, WAIT['QV4.Value'], int)
+  @overload(WAIT['QV4.FunctionObject'], NoneType, NoneType, int)
+  @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], int)
+  @overload(NoneType, WAIT['QV4.Value'], NoneType, int)
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
+  @overload(NoneType, NoneType, NoneType, int)
   def method_escape(
       b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
@@ -505,72 +709,3 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def method_decodeURIComponent(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::GlobalFunctions::method_decodeURIComponent(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'decode';
-    did you mean 'Encode'?.
-    """
-    raise NotImplementedError(
-        "'QV4.GlobalFunctions.method_decodeURIComponent' has no cute "
-        "function yet. Qt's 'ReturnedValue "
-        "QV4::GlobalFunctions::method_decodeURIComponent(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'decode'; did you mean 'Encode'?.")
-
-  @staticmethod
-  def method_encodeURI(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::GlobalFunctions::method_encodeURI(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'encode';
-    did you mean 'Encode'?.
-    """
-    raise NotImplementedError(
-        "'QV4.GlobalFunctions.method_encodeURI' has no cute function yet. "
-        "Qt's 'ReturnedValue QV4::GlobalFunctions::method_encodeURI(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'encode'; did you mean 'Encode'?.")
-
-  @staticmethod
-  def method_encodeURIComponent(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::GlobalFunctions::method_encodeURIComponent(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'encode';
-    did you mean 'Encode'?.
-    """
-    raise NotImplementedError(
-        "'QV4.GlobalFunctions.method_encodeURIComponent' has no cute "
-        "function yet. Qt's 'ReturnedValue "
-        "QV4::GlobalFunctions::method_encodeURIComponent(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'encode'; did you mean 'Encode'?.")
-
-  @staticmethod
-  def method_parseInt(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::GlobalFunctions::method_parseInt(const
-    FunctionObject *a0, const Value *thisObject, const Value *argv, int
-    argc)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'toInt'.
-    """
-    raise NotImplementedError(
-        "'QV4.GlobalFunctions.method_parseInt' has no cute function yet. "
-        "Qt's 'ReturnedValue QV4::GlobalFunctions::method_parseInt(const "
-        "FunctionObject *a0, const Value *thisObject, const Value *argv, "
-        "int argc)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'toInt'.")

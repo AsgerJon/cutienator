@@ -12,6 +12,7 @@ QDateTimePattern binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from . import QtTemporalPattern, QList, QLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QCalendar, QDateTime
 else:
@@ -48,12 +49,12 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDateTimePattern that has a ritual and that Python
-  can call so far, 11 names in all: 'dateTimeSupport', 'isValid',
-  'setLocale', 'locale', 'setBaseYear', 'clearBaseYear', 'setCalendar',
-  'calendar', 'serialize', 'fromQtFormat', 'forLocale'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QDateTimePattern
-  that Python can read are attributes, 3 in all: 'm_fields', 'm_locale',
-  'm_calendar'; see the section 'NAMESPACE'.
+  can call so far, 12 names in all: 'dateTimeSupport', 'isValid',
+  'setLocale', 'locale', 'setBaseYear', 'clearBaseYear', 'baseYear',
+  'setCalendar', 'calendar', 'serialize', 'fromQtFormat', 'forLocale'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDateTimePattern that Python can read are attributes, 4 in all: 'm_fields',
+  'm_locale', 'm_calendar', 'm_baseYear'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +64,14 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs, int
     centuryStart)': names 'QList<QDateTimePattern::Field>', which has no cute
     class yet.
-  - Qt's 'std::optional<int> QDateTimePattern::baseYear() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QtTemporalPattern::ParseResult<QDateTime>
     QDateTimePattern::parse(QStringView text, const QDateTime &defaults)
     const': gives a type Python has no way to take yet.
   - Qt's 'QDateTimePattern::~QDateTimePattern()': the destructor: Python
     removes its C++ QDateTimePattern by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<int>
+    QDateTimePattern::m_baseYear': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -84,8 +86,8 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   - A function giving a QDateTimePattern back gives a copy the ritual made
     for Python, in a new cute QDateTimePattern.
   - Each name of Qt's QDateTimePattern that has no cute function yet,
-    'baseYear', 'parse', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'parse', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +187,7 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   m_fields = Field()
   m_locale = Field()
   m_calendar = Field()
+  m_baseYear = Field()
 
   #  Virtual Variables
 
@@ -228,6 +231,18 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_16QDateTimePattern10m_calendar')
     from . import QCalendar
     return QCalendar._cuteInside(address, self)
+
+  @m_baseYear.GET
+  def _getM_baseYear(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<int> QDateTimePattern::m_baseYear'.
+    """
+    #  reads the data member std::optional<int> QDateTimePattern::m_baseYear
+    address = self.uglySide.call('ritual_get_16QDateTimePattern10m_baseYear')
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   def dateTimeSupport(self) -> QtTemporalPattern.SupportType:
     """
@@ -275,6 +290,25 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     #  const QLocale &QDateTimePattern::locale() const
     address = self.uglySide.call('ritual_ZNK16QDateTimePattern6localeEv')
     return QLocale._cuteOwning(address)
+
+  def baseYear(self) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<int> QDateTimePattern::baseYear() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimepattern.html#baseYear
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<int> QDateTimePattern::baseYear() const
+    address = self.uglySide.call('ritual_ZNK16QDateTimePattern8baseYearEv')
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   def calendar(self) -> QCalendar:
     """
@@ -503,17 +537,6 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     """
     #  void QDateTimePattern::clearBaseYear()
     self.uglySide.call('ritual_ZN16QDateTimePattern13clearBaseYearEv')
-
-  @staticmethod
-  def baseYear(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<int> QDateTimePattern::baseYear() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDateTimePattern.baseYear' has no cute function yet. Qt's "
-        "'std::optional<int> QDateTimePattern::baseYear() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def parse(*__, **_) -> Never:

@@ -26,8 +26,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaType, QObject, QUntypedPropertyBinding
-  from . import QQmlContext, QQmlPropertyBindingJS, QQmlPropertyData
-  from . import QQmlPropertyIndex, QQmlScriptString
+  from . import QQmlContext, QQmlEnginePrivate, QQmlPropertyBindingJS
+  from . import QQmlPropertyData, QQmlPropertyIndex, QQmlScriptString
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +35,7 @@ else:
   QMetaType = WAIT['QMetaType']
   QObject = WAIT['QObject']
   QQmlContext = WAIT['QQmlContext']
+  QQmlEnginePrivate = WAIT['QQmlEnginePrivate']
   QQmlPropertyData = WAIT['QQmlPropertyData']
   QQmlPropertyIndex = WAIT['QQmlPropertyIndex']
   QQmlScriptString = WAIT['QQmlScriptString']
@@ -58,10 +59,11 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
   -----------
 
   Every function of Qt's QQmlPropertyBinding that has a ritual and that
-  Python can call so far, 8 names in all: 'jsExpressionOffsetLength',
+  Python can call so far, 9 names in all: 'jsExpressionOffsetLength',
   'jsExpression', 'createFromScriptString', 'isUndefined', 'hasDependencies',
-  'createBindingLoopErrorDescription', 'makeUntyped', 'bindingErrorCallback'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'handleUndefinedAssignment', 'createBindingLoopErrorDescription',
+  'makeUntyped', 'bindingErrorCallback'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,9 +93,6 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
     QObject *target, QQmlPropertyIndex targetIndex)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'void
-    QQmlPropertyBinding::handleUndefinedAssignment(QQmlEnginePrivate *ep,
-    void *dataPtr)': names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -113,8 +112,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
   - Python never removes the C++ QQmlPropertyBinding.
   - Each name of Qt's QQmlPropertyBinding that has no cute function yet,
     'create', 'createFromBoundFunction', 'createFromCodeString',
-    'doEvaluate', 'evaluate', 'handleUndefinedAssignment', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'doEvaluate', 'evaluate', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,6 +519,44 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     from . import QQmlPropertyBindingJS
     return QQmlPropertyBindingJS._cuteAt(address)
 
+  @overload(QQmlEnginePrivate, object)
+  @overload(NoneType, object)
+  def handleUndefinedAssignment(
+      self,
+      ep: Optional[QQmlEnginePrivate],
+      dataPtr: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlPropertyBinding::handleUndefinedAssignment(QQmlEnginePrivate *ep,
+    void *dataPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertybinding.html#handleUndefinedAssignment
+
+    Parameters
+    ----------
+
+    ep : Optional[QQmlEnginePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dataPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlPropertyBinding::handleUndefinedAssignment(QQmlEnginePrivate
+    #      *ep, void *dataPtr)
+    dataPtr = self._memoryOf(dataPtr, None, True)
+    self.uglySide.call(
+        'ritual_ZN19QQmlPropertyBinding25handleUndefinedAssignmentEP17QQmlE'
+        'nginePrivatePv',
+        self._addressOf(ep), dataPtr[0],
+    )
+
   def createBindingLoopErrorDescription(self) -> str:
     """
     Calls Qt's 'QString
@@ -628,16 +665,3 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
         "'QQmlPropertyBinding.evaluate' has no cute function yet. Qt's "
         "'QQmlPropertyBinding::evaluate': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def handleUndefinedAssignment(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlPropertyBinding::handleUndefinedAssignment(QQmlEnginePrivate *ep,
-    void *dataPtr)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyBinding.handleUndefinedAssignment' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlPropertyBinding::handleUndefinedAssignment(QQmlEnginePrivate "
-        "*ep, void *dataPtr)': names 'void', which has no cute class yet.")

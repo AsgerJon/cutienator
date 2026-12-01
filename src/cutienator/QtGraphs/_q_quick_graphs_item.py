@@ -15,11 +15,13 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QStringList
 from ..QtQuick import QQuickItem
@@ -34,8 +36,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QLinearGradient, QQuaternion, QVector2D, QVector3D
   from ..QtQml import QQmlComponent
   from ..QtQuick import QQuickWheelEvent, QQuickWindow
-  from . import Q3DScene, QCategory3DAxis, QCustom3DItem, QGraphsInputHandler
-  from . import QValue3DAxis
+  from . import Q3DScene, QCategory3DAxis, QCustom3DItem, QCustom3DVolume
+  from . import QGraphsInputHandler, QValue3DAxis
   from ..QtQuick3D import QQuick3DCustomMaterial, QQuick3DDirectionalLight
   from ..QtQuick3D import QQuick3DModel, QQuick3DNode
   from ..QtQuick3D import QQuick3DPrincipledMaterial, QQuick3DRepeater
@@ -46,6 +48,7 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QCustom3DItem = WAIT['QtGraphs:QCustom3DItem']
+  QCustom3DVolume = WAIT['QtGraphs:QCustom3DVolume']
   QEvent = WAIT['QEvent']
   QEventPoint = WAIT['QEventPoint']
   QFont = WAIT['QFont']
@@ -82,7 +85,7 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickGraphsItem that has a ritual and that Python
-  can call so far, 405 names in all: 'metaObject', 'tr', 'markDataDirty',
+  can call so far, 415 names in all: 'metaObject', 'tr', 'markDataDirty',
   'markSeriesVisualsDirty', 'markSeriesItemLabelsDirty', 'emitNeedRender',
   'setQueriedGraphPosition', 'handleAxisTitleChangedBySender',
   'handleAxisLabelsChangedBySender', 'handleAxisRangeChangedBySender',
@@ -115,29 +118,31 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'addCustomItem', 'removeCustomItems', 'removeCustomItem',
   'removeCustomItemAt', 'releaseCustomItem', 'selectedLabelIndex',
   'selectedAxis', 'selectedCustomItemIndex', 'selectedCustomItem',
-  'geometryChange', 'resizeViewports', 'checkWindowList', 'setMeasureFps',
-  'measureFps', 'currentFps', 'setOrthoProjection', 'isOrthoProjection',
-  'setAspectRatio', 'aspectRatio', 'setOptimizationHint', 'optimizationHint',
-  'setPolar', 'isPolar', 'setLabelMargin', 'labelMargin',
-  'setRadialLabelOffset', 'radialLabelOffset', 'setHorizontalAspectRatio',
-  'horizontalAspectRatio', 'setLocale', 'locale', 'queriedGraphPosition',
-  'setMargin', 'margin', 'setCutoffMargin', 'cutoffMargin', 'isReady',
-  'rootNode', 'cameraTarget', 'setCameraTarget', 'background',
-  'setBackground', 'backgroundBB', 'light', 'createQmlCustomMaterial',
-  'createPrincipledMaterial', 'itemLabel', 'sliceItemLabel', 'repeaterX',
-  'repeaterY', 'repeaterZ', 'titleLabelX', 'titleLabelY', 'titleLabelZ',
-  'isXFlipped', 'setXFlipped', 'isYFlipped', 'setYFlipped', 'isZFlipped',
-  'setZFlipped', 'scaleWithBackground', 'backgroundScaleMargin',
-  'setScaleWithBackground', 'setBackgroundScaleMargin', 'rotation',
-  'setRotation', 'scale', 'setScale', 'translate', 'setTranslate',
-  'lineLengthScaleFactor', 'setLineLengthScaleFactor',
-  'lineWidthScaleFactor', 'setLineWidthScaleFactor', 'gridOffset',
-  'cameraPreset', 'setCameraPreset', 'cameraXRotation', 'setCameraXRotation',
-  'cameraYRotation', 'setCameraYRotation', 'minCameraXRotation',
-  'setMinCameraXRotation', 'maxCameraXRotation', 'setMaxCameraXRotation',
-  'minCameraYRotation', 'setMinCameraYRotation', 'maxCameraYRotation',
-  'setMaxCameraYRotation', 'setZoomAtTargetEnabled', 'zoomAtTargetEnabled',
-  'setZoomEnabled', 'zoomEnabled', 'setSelectionEnabled', 'selectionEnabled',
+  'appendCustomItemFunc', 'countCustomItemFunc', 'atCustomItemFunc',
+  'clearCustomItemFunc', 'geometryChange', 'resizeViewports',
+  'checkWindowList', 'setMeasureFps', 'measureFps', 'currentFps',
+  'setOrthoProjection', 'isOrthoProjection', 'setAspectRatio', 'aspectRatio',
+  'setOptimizationHint', 'optimizationHint', 'setPolar', 'isPolar',
+  'setLabelMargin', 'labelMargin', 'setRadialLabelOffset',
+  'radialLabelOffset', 'setHorizontalAspectRatio', 'horizontalAspectRatio',
+  'setLocale', 'locale', 'queriedGraphPosition', 'setMargin', 'margin',
+  'setCutoffMargin', 'cutoffMargin', 'isReady', 'rootNode', 'cameraTarget',
+  'setCameraTarget', 'background', 'setBackground', 'backgroundBB', 'light',
+  'createQmlCustomMaterial', 'createPrincipledMaterial', 'itemLabel',
+  'sliceItemLabel', 'repeaterX', 'repeaterY', 'repeaterZ', 'titleLabelX',
+  'titleLabelY', 'titleLabelZ', 'isXFlipped', 'setXFlipped', 'isYFlipped',
+  'setYFlipped', 'isZFlipped', 'setZFlipped', 'scaleWithBackground',
+  'backgroundScaleMargin', 'setScaleWithBackground',
+  'setBackgroundScaleMargin', 'rotation', 'setRotation', 'scale', 'setScale',
+  'translate', 'setTranslate', 'lineLengthScaleFactor',
+  'setLineLengthScaleFactor', 'lineWidthScaleFactor',
+  'setLineWidthScaleFactor', 'gridOffset', 'cameraPreset', 'setCameraPreset',
+  'cameraXRotation', 'setCameraXRotation', 'cameraYRotation',
+  'setCameraYRotation', 'minCameraXRotation', 'setMinCameraXRotation',
+  'maxCameraXRotation', 'setMaxCameraXRotation', 'minCameraYRotation',
+  'setMinCameraYRotation', 'maxCameraYRotation', 'setMaxCameraYRotation',
+  'setZoomAtTargetEnabled', 'zoomAtTargetEnabled', 'setZoomEnabled',
+  'zoomEnabled', 'setSelectionEnabled', 'selectionEnabled',
   'setRotationEnabled', 'rotationEnabled', 'setPanEnabled', 'panEnabled',
   'setDragMode', 'dragMode', 'setDefaultInputHandler',
   'unsetDefaultInputHandler', 'unsetDefaultTapHandler',
@@ -218,17 +223,19 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'createSliceCamera', 'isSliceOrthoProjection', 'setSliceOrthoProjection',
   'updateAxisRange', 'updateAxisReversed', 'updateSingleHighlightColor',
   'updateLightStrength', 'handleLabelCountChanged', 'updateMultiAxis',
-  'updateMultiAxisLabels', 'updateMultiAxisGrid', 'releaseMultiAxis',
-  'connectMultiAxis', 'getSeriesMultiAxis', 'isGridUpdated',
-  'setGridUpdated', 'graphsInputHandler', 'createDefaultAxis',
-  'createDefaultValueAxis', 'createDefaultCategoryAxis',
+  'updateMultiAxisLabels', 'getMultiAxis', 'createMultiAxis',
+  'updateMultiAxisGrid', 'releaseMultiAxis', 'connectMultiAxis',
+  'getSeriesMultiAxis', 'isGridUpdated', 'setGridUpdated',
+  'graphsInputHandler', 'createDefaultAxis', 'createDefaultValueAxis',
+  'createDefaultCategoryAxis', 'setAxisHelper',
   'startRecordingRemovesAndInserts', 'setUpCamera', 'setUpLight',
   'updateCamera', 'updateRadialLabelOffset', 'updateCustomData',
   'updateCustomLabelsRotation', 'fontScaleFactor', 'labelAdjustment',
-  'gridLineCountHelper', 'graphPosToAbsolute', 'updateSubViews',
+  'gridLineCountHelper', 'graphPosToAbsolute', 'createVolumeMaterial',
+  'createSliceFrame', 'updateSliceFrameMaterials', 'updateSubViews',
   'updateCustomVolumes'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickGraphsItem that Python can read
-  are attributes, 131 in all: 'm_targetVisualizer', 'm_graphType', 'm_scene',
+  are attributes, 134 in all: 'm_targetVisualizer', 'm_graphType', 'm_scene',
   'm_axisX', 'm_axisY', 'm_axisZ', 'm_axes', 'm_isDataDirty',
   'm_isCustomDataDirty', 'm_isCustomItemDirty', 'm_isSeriesVisualsDirty',
   'm_renderPending', 'm_graphInitialized', 'm_isPolar',
@@ -243,8 +250,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'm_locale', 'm_queriedGraphPosition', 'm_graphPositionQueryPending',
   'm_graphNode', 'm_background', 'm_backgroundBB', 'm_backgroundScale',
   'm_backgroundRotation', 'm_repeaterX', 'm_repeaterY', 'm_repeaterZ',
-  'm_titleLabelX', 'm_titleLabelY', 'm_titleLabelZ', 'm_itemLabel',
-  'm_sliceItemLabel', 'm_sliceView', 'm_sliceHorizontalLabelRepeater',
+  'm_titleLabelX', 'm_titleLabelY', 'm_titleLabelZ', 'm_multiAxesX',
+  'm_multiAxesY', 'm_multiAxesZ', 'm_itemLabel', 'm_sliceItemLabel',
+  'm_sliceView', 'm_sliceHorizontalLabelRepeater',
   'm_sliceVerticalLabelRepeater', 'm_sliceHorizontalTitleLabel',
   'm_sliceVerticalTitleLabel', 'm_cameraTarget', 'm_light', 'm_pCamera',
   'm_oCamera', 'm_cachedGeometry', 'm_renderMode', 'm_transparencyTechnique',
@@ -283,42 +291,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlListProperty<QCustom3DItem>
     QQuickGraphsItem::customItemList()': gives a type Python has no way to
     take yet.
-  - Qt's 'void
-    QQuickGraphsItem::appendCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list, QCustom3DItem *item)': names 'QQmlListProperty<QCustom3DItem>',
-    which has no cute class yet.
-  - Qt's 'qsizetype
-    QQuickGraphsItem::countCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list)': names 'QQmlListProperty<QCustom3DItem>', which has no cute class
-    yet.
-  - Qt's 'QCustom3DItem
-    *QQuickGraphsItem::atCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list, qsizetype index)': names 'QQmlListProperty<QCustom3DItem>', which
-    has no cute class yet.
-  - Qt's 'void
-    QQuickGraphsItem::clearCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list)': names 'QQmlListProperty<QCustom3DItem>', which has no cute class
-    yet.
   - Qt's 'void QQuickGraphsItem::setGridLineType(const
     QtGraphs3D::GridLineType &gridLineType)': names
     'QtGraphs3D::GridLineType', which has no cute class yet.
-  - Qt's 'MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex,
-    QAbstract3DAxis *axis)': gives a type Python has no way to take yet.
-  - Qt's 'MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype axisIndex)':
-    gives a type Python has no way to take yet.
-  - Qt's 'void
-    QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation
-    orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume
-    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
-    has no cute class yet.
-  - Qt's 'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume
-    &volumeItem)': names 'QQuickGraphsItem::Volume', which has no cute class
-    yet.
-  - Qt's 'void QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume
-    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -340,12 +315,943 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickGraphsItem that has no cute function yet,
-    'appendCustomItemFunc', 'atCustomItemFunc', 'clearCustomItemFunc',
-    'countCustomItemFunc', 'createMultiAxis', 'createSliceFrame',
-    'createVolumeMaterial', 'customItemList', 'getMultiAxis',
-    'setAxisHelper', 'setGridLineType', 'updateSliceFrameMaterials', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'customItemList', 'setGridLineType', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickGraphsItem, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickGraphsItem::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
+  #  The classes Qt writes inside QQuickGraphsItem, each a class in here as
+  #  in C++.
+
+  class MultiAxis(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGraphsItem::MultiAxis: a plain Python object
+    standing in front of one C++ QQuickGraphsItem::MultiAxis.
+
+    C++ hands a QQuickGraphsItem::MultiAxis around as a copy, so every C++
+    QQuickGraphsItem::MultiAxis behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGraphsItem::MultiAxis yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsItem::MultiAxis that Python can read are attributes, 5 in
+    all: 'repeater', 'titleLabel', 'delegateModel', 'grid', 'seriesIndex';
+    see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickGraphsItem::MultiAxis::~MultiAxis()': the destructor:
+      Python removes its C++ QQuickGraphsItem::MultiAxis by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGraphsItem::MultiAxis is created at the first use, not by
+      'QQuickGraphsItem::MultiAxis(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGraphsItem::MultiAxis back gives a copy the
+      ritual made for Python, in a new cute QQuickGraphsItem::MultiAxis.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGraphsItem::MultiAxis'
+
+    #  Qt's '~QQuickGraphsItem::MultiAxis()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuickGraphsItem::MultiAxis behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QQuickGraphsItem9MultiAxisD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickGraphsItem::MultiAxis, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    repeater = Field()
+    titleLabel = Field()
+    delegateModel = Field()
+    grid = Field()
+    seriesIndex = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @repeater.GET
+    def _getRepeater(self) -> Optional[QQuick3DRepeater]:
+      """
+      Reads Qt's data member 'QQuick3DRepeater *
+      QQuickGraphsItem::MultiAxis::repeater'.
+      """
+      #  reads the data member QQuick3DRepeater *
+      #      QQuickGraphsItem::MultiAxis::repeater
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem9MultiAxis8repeater',
+      )
+      from ..QtQuick3D import QQuick3DRepeater
+      return QQuick3DRepeater._cuteAt(address)
+
+    @titleLabel.GET
+    def _getTitleLabel(self) -> Optional[QQuick3DNode]:
+      """
+      Reads Qt's data member 'QQuick3DNode *
+      QQuickGraphsItem::MultiAxis::titleLabel'.
+      """
+      #  reads the data member QQuick3DNode *
+      #      QQuickGraphsItem::MultiAxis::titleLabel
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem9MultiAxis10titleLabel',
+      )
+      from ..QtQuick3D import QQuick3DNode
+      return QQuick3DNode._cuteAt(address)
+
+    @delegateModel.GET
+    def _getDelegateModel(self) -> Optional[QQmlComponent]:
+      """
+      Reads Qt's data member 'QQmlComponent *
+      QQuickGraphsItem::MultiAxis::delegateModel'.
+      """
+      #  reads the data member QQmlComponent *
+      #      QQuickGraphsItem::MultiAxis::delegateModel
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem9MultiAxis13delegateModel',
+      )
+      from ..QtQml import QQmlComponent
+      return QQmlComponent._cuteAt(address)
+
+    @grid.GET
+    def _getGrid(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::MultiAxis::grid'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsItem::MultiAxis::grid
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem9MultiAxis4grid',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @seriesIndex.GET
+    def _getSeriesIndex(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QQuickGraphsItem::MultiAxis::seriesIndex'.
+      """
+      #  reads the data member qsizetype
+      #      QQuickGraphsItem::MultiAxis::seriesIndex
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem9MultiAxis11seriesIndex',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @repeater.SET
+    def _setRepeater(self, value: QQuick3DRepeater) -> None:
+      """
+      Writes Qt's data member 'QQuick3DRepeater *
+      QQuickGraphsItem::MultiAxis::repeater'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DRepeater
+      if not isinstance(value, (QQuick3DRepeater, NoneType)):
+        raise TypeException('repeater', value, QQuick3DRepeater, NoneType)
+      #  writes the data member QQuick3DRepeater *
+      #      QQuickGraphsItem::MultiAxis::repeater
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem9MultiAxis8repeater',
+          self._addressOf(value),
+      )
+
+    @titleLabel.SET
+    def _setTitleLabel(self, value: QQuick3DNode) -> None:
+      """
+      Writes Qt's data member 'QQuick3DNode *
+      QQuickGraphsItem::MultiAxis::titleLabel'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DNode
+      if not isinstance(value, (QQuick3DNode, NoneType)):
+        raise TypeException('titleLabel', value, QQuick3DNode, NoneType)
+      #  writes the data member QQuick3DNode *
+      #      QQuickGraphsItem::MultiAxis::titleLabel
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem9MultiAxis10titleLabel',
+          self._addressOf(value),
+      )
+
+    @delegateModel.SET
+    def _setDelegateModel(self, value: QQmlComponent) -> None:
+      """
+      Writes Qt's data member 'QQmlComponent *
+      QQuickGraphsItem::MultiAxis::delegateModel'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQml import QQmlComponent
+      if not isinstance(value, (QQmlComponent, NoneType)):
+        raise TypeException('delegateModel', value, QQmlComponent, NoneType)
+      #  writes the data member QQmlComponent *
+      #      QQuickGraphsItem::MultiAxis::delegateModel
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem9MultiAxis13delegateModel',
+          self._addressOf(value),
+      )
+
+    @grid.SET
+    def _setGrid(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::MultiAxis::grid'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('grid', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsItem::MultiAxis::grid
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem9MultiAxis4grid',
+          self._addressOf(value),
+      )
+
+    @seriesIndex.SET
+    def _setSeriesIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QQuickGraphsItem::MultiAxis::seriesIndex'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('seriesIndex', value, int)
+      #  writes the data member qsizetype
+      #      QQuickGraphsItem::MultiAxis::seriesIndex
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem9MultiAxis11seriesIndex', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MultiAxis:
+      """
+      Gives a new QQuickGraphsItem::MultiAxis made by Qt's copy constructor:
+      a C++ QQuickGraphsItem::MultiAxis of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuickGraphsItem.MultiAxis(self)
+
+    def __deepcopy__(self, memo: dict) -> MultiAxis:
+      """As '__copy__': C++ copies a QQuickGraphsItem::MultiAxis whole."""
+      return QQuickGraphsItem.MultiAxis(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsItem::MultiAxis::MultiAxis()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsitem-multiaxis.html#MultiAxis
+      """
+      #  QQuickGraphsItem::MultiAxis::MultiAxis()
+      self._noteCreation(QQuickGraphsItem.MultiAxis, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsItem9MultiAxisC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsItem.MultiAxis) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsItem::MultiAxis::MultiAxis(const
+      QQuickGraphsItem::MultiAxis &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsitem-multiaxis.html#MultiAxis
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsItem.MultiAxis
+        Passed on as a value: Qt reads the C++ QQuickGraphsItem::MultiAxis,
+        which stays Python's own.
+      """
+      #  QQuickGraphsItem::MultiAxis::MultiAxis(const
+      #      QQuickGraphsItem::MultiAxis &other)
+      self._noteCreation(QQuickGraphsItem.MultiAxis, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsItem9MultiAxisC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsItem::MultiAxis>': the list of
+  #  QQuickGraphsItem::MultiAxis, which 'QList[MultiAxis]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQuickGraphsItem::MultiAxis.
+  QList.createKind(
+      MultiAxis, 'value',
+      make='ritual_list_make_QQuickGraphsItem__MultiAxis',
+      add='ritual_list_add_QQuickGraphsItem__MultiAxis',
+      size='ritual_list_size_QQuickGraphsItem__MultiAxis',
+      at='ritual_list_at_QQuickGraphsItem__MultiAxis',
+      drop='ritual_list_drop_QQuickGraphsItem__MultiAxis',
+  )
+
+  class Volume(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGraphsItem::Volume: a plain Python object
+    standing in front of one C++ QQuickGraphsItem::Volume.
+
+    C++ hands a QQuickGraphsItem::Volume around as a copy, so every C++
+    QQuickGraphsItem::Volume behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGraphsItem::Volume yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsItem::Volume that Python can read are attributes, 14 in all:
+    'model', 'texture', 'textureData', 'colorTexture', 'colorTextureData',
+    'updateTextureData', 'updateColorTextureData', 'useHighDefShader',
+    'drawSlices', 'drawSliceFrames', 'sliceFrameX', 'sliceFrameY',
+    'sliceFrameZ', 'sliceFrameTexture'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickGraphsItem::Volume::~Volume()': the destructor: Python
+      removes its C++ QQuickGraphsItem::Volume by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGraphsItem::Volume is created at the first use, not by
+      'QQuickGraphsItem::Volume(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGraphsItem::Volume back gives a copy the
+      ritual made for Python, in a new cute QQuickGraphsItem::Volume.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGraphsItem::Volume'
+
+    #  Qt's '~QQuickGraphsItem::Volume()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuickGraphsItem::Volume behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QQuickGraphsItem6VolumeD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickGraphsItem::Volume, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    model = Field()
+    texture = Field()
+    textureData = Field()
+    colorTexture = Field()
+    colorTextureData = Field()
+    updateTextureData = Field()
+    updateColorTextureData = Field()
+    useHighDefShader = Field()
+    drawSlices = Field()
+    drawSliceFrames = Field()
+    sliceFrameX = Field()
+    sliceFrameY = Field()
+    sliceFrameZ = Field()
+    sliceFrameTexture = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.GET
+    def _getModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::model'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::model
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume5model',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @texture.GET
+    def _getTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QQuickGraphsItem::Volume::texture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QQuickGraphsItem::Volume::texture
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume7texture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    @textureData.GET
+    def _getTextureData(self) -> Optional[QQuick3DTextureData]:
+      """
+      Reads Qt's data member 'QQuick3DTextureData *
+      QQuickGraphsItem::Volume::textureData'.
+      """
+      #  reads the data member QQuick3DTextureData *
+      #      QQuickGraphsItem::Volume::textureData
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume11textureData',
+      )
+      from ..QtQuick3D import QQuick3DTextureData
+      return QQuick3DTextureData._cuteAt(address)
+
+    @colorTexture.GET
+    def _getColorTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QQuickGraphsItem::Volume::colorTexture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QQuickGraphsItem::Volume::colorTexture
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume12colorTexture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    @colorTextureData.GET
+    def _getColorTextureData(self) -> Optional[QQuick3DTextureData]:
+      """
+      Reads Qt's data member 'QQuick3DTextureData *
+      QQuickGraphsItem::Volume::colorTextureData'.
+      """
+      #  reads the data member QQuick3DTextureData *
+      #      QQuickGraphsItem::Volume::colorTextureData
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume16colorTextureData',
+      )
+      from ..QtQuick3D import QQuick3DTextureData
+      return QQuick3DTextureData._cuteAt(address)
+
+    @updateTextureData.GET
+    def _getUpdateTextureData(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickGraphsItem::Volume::updateTextureData'.
+      """
+      #  reads the data member bool
+      #      QQuickGraphsItem::Volume::updateTextureData
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume17updateTextureData',
+      )
+
+    @updateColorTextureData.GET
+    def _getUpdateColorTextureData(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickGraphsItem::Volume::updateColorTextureData'.
+      """
+      #  reads the data member bool
+      #      QQuickGraphsItem::Volume::updateColorTextureData
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume22updateColorTextureData',
+      )
+
+    @useHighDefShader.GET
+    def _getUseHighDefShader(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickGraphsItem::Volume::useHighDefShader'.
+      """
+      #  reads the data member bool
+      #      QQuickGraphsItem::Volume::useHighDefShader
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume16useHighDefShader',
+      )
+
+    @drawSlices.GET
+    def _getDrawSlices(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuickGraphsItem::Volume::drawSlices'.
+      """
+      #  reads the data member bool QQuickGraphsItem::Volume::drawSlices
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume10drawSlices',
+      )
+
+    @drawSliceFrames.GET
+    def _getDrawSliceFrames(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickGraphsItem::Volume::drawSliceFrames'.
+      """
+      #  reads the data member bool QQuickGraphsItem::Volume::drawSliceFrames
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume15drawSliceFrames',
+      )
+
+    @sliceFrameX.GET
+    def _getSliceFrameX(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::sliceFrameX'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::sliceFrameX
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume11sliceFrameX',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @sliceFrameY.GET
+    def _getSliceFrameY(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::sliceFrameY'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::sliceFrameY
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume11sliceFrameY',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @sliceFrameZ.GET
+    def _getSliceFrameZ(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::sliceFrameZ'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::sliceFrameZ
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume11sliceFrameZ',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @sliceFrameTexture.GET
+    def _getSliceFrameTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QQuickGraphsItem::Volume::sliceFrameTexture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QQuickGraphsItem::Volume::sliceFrameTexture
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsItem6Volume17sliceFrameTexture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.SET
+    def _setModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::model'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('model', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::model
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume5model',
+          self._addressOf(value),
+      )
+
+    @texture.SET
+    def _setTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QQuickGraphsItem::Volume::texture'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException('texture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QQuickGraphsItem::Volume::texture
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume7texture',
+          self._addressOf(value),
+      )
+
+    @textureData.SET
+    def _setTextureData(self, value: QQuick3DTextureData) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTextureData *
+      QQuickGraphsItem::Volume::textureData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTextureData
+      if not isinstance(value, (QQuick3DTextureData, NoneType)):
+        raise TypeException(
+            'textureData', value, QQuick3DTextureData, NoneType)
+      #  writes the data member QQuick3DTextureData *
+      #      QQuickGraphsItem::Volume::textureData
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume11textureData',
+          self._addressOf(value),
+      )
+
+    @colorTexture.SET
+    def _setColorTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QQuickGraphsItem::Volume::colorTexture'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException('colorTexture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QQuickGraphsItem::Volume::colorTexture
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume12colorTexture',
+          self._addressOf(value),
+      )
+
+    @colorTextureData.SET
+    def _setColorTextureData(self, value: QQuick3DTextureData) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTextureData *
+      QQuickGraphsItem::Volume::colorTextureData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTextureData
+      if not isinstance(value, (QQuick3DTextureData, NoneType)):
+        raise TypeException(
+            'colorTextureData', value, QQuick3DTextureData, NoneType)
+      #  writes the data member QQuick3DTextureData *
+      #      QQuickGraphsItem::Volume::colorTextureData
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume16colorTextureData',
+          self._addressOf(value),
+      )
+
+    @updateTextureData.SET
+    def _setUpdateTextureData(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickGraphsItem::Volume::updateTextureData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('updateTextureData', value, bool)
+      #  writes the data member bool
+      #      QQuickGraphsItem::Volume::updateTextureData
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume17updateTextureData', value,
+      )
+
+    @updateColorTextureData.SET
+    def _setUpdateColorTextureData(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickGraphsItem::Volume::updateColorTextureData'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('updateColorTextureData', value, bool)
+      #  writes the data member bool
+      #      QQuickGraphsItem::Volume::updateColorTextureData
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume22updateColorTextureData',
+          value,
+      )
+
+    @useHighDefShader.SET
+    def _setUseHighDefShader(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickGraphsItem::Volume::useHighDefShader'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('useHighDefShader', value, bool)
+      #  writes the data member bool
+      #      QQuickGraphsItem::Volume::useHighDefShader
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume16useHighDefShader', value,
+      )
+
+    @drawSlices.SET
+    def _setDrawSlices(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuickGraphsItem::Volume::drawSlices'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('drawSlices', value, bool)
+      #  writes the data member bool QQuickGraphsItem::Volume::drawSlices
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume10drawSlices', value,
+      )
+
+    @drawSliceFrames.SET
+    def _setDrawSliceFrames(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickGraphsItem::Volume::drawSliceFrames'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('drawSliceFrames', value, bool)
+      #  writes the data member bool
+      #      QQuickGraphsItem::Volume::drawSliceFrames
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume15drawSliceFrames', value,
+      )
+
+    @sliceFrameX.SET
+    def _setSliceFrameX(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::sliceFrameX'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('sliceFrameX', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::sliceFrameX
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume11sliceFrameX',
+          self._addressOf(value),
+      )
+
+    @sliceFrameY.SET
+    def _setSliceFrameY(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::sliceFrameY'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('sliceFrameY', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::sliceFrameY
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume11sliceFrameY',
+          self._addressOf(value),
+      )
+
+    @sliceFrameZ.SET
+    def _setSliceFrameZ(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsItem::Volume::sliceFrameZ'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('sliceFrameZ', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsItem::Volume::sliceFrameZ
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume11sliceFrameZ',
+          self._addressOf(value),
+      )
+
+    @sliceFrameTexture.SET
+    def _setSliceFrameTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QQuickGraphsItem::Volume::sliceFrameTexture'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException(
+            'sliceFrameTexture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QQuickGraphsItem::Volume::sliceFrameTexture
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsItem6Volume17sliceFrameTexture',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Volume:
+      """
+      Gives a new QQuickGraphsItem::Volume made by Qt's copy constructor: a
+      C++ QQuickGraphsItem::Volume of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQuickGraphsItem.Volume(self)
+
+    def __deepcopy__(self, memo: dict) -> Volume:
+      """As '__copy__': C++ copies a QQuickGraphsItem::Volume whole."""
+      return QQuickGraphsItem.Volume(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQuickGraphsItem::Volume::Volume()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsitem-volume.html#Volume
+      """
+      #  QQuickGraphsItem::Volume::Volume()
+      self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsItem6VolumeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsItem.Volume) -> None:
+      """
+      Notes what was given, for Qt's 'QQuickGraphsItem::Volume::Volume(const
+      QQuickGraphsItem::Volume &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsitem-volume.html#Volume
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsItem.Volume
+        Passed on as a value: Qt reads the C++ QQuickGraphsItem::Volume,
+        which stays Python's own.
+      """
+      #  QQuickGraphsItem::Volume::Volume(const QQuickGraphsItem::Volume
+      #      &other)
+      self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsItem6VolumeC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,6 +1300,142 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QCustom3DItem)
+  @overload(int, NoneType)
+  @overload(NoneType, QCustom3DItem)
+  @overload(NoneType, NoneType)
+  def appendCustomItemFunc(
+      list: Optional[int],
+      item: Optional[QCustom3DItem],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsItem::appendCustomItemFunc(QQmlListProperty<QCustom3DItem>
+    *list, QCustom3DItem *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#appendCustomItemFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QCustom3DItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    item : Optional[QCustom3DItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsItem::appendCustomItemFunc(
+    #      QQmlListProperty<QCustom3DItem> *list, QCustom3DItem *item)
+    Rituals.call(
+        'ritual_ZN16QQuickGraphsItem20appendCustomItemFuncEP16QQmlListPrope'
+        'rtyI13QCustom3DItemEPS1_',
+        list, CuteMixin._addressOf(item),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countCustomItemFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickGraphsItem::countCustomItemFunc(QQmlListProperty<QCustom3DItem>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#countCustomItemFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QCustom3DItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuickGraphsItem::countCustomItemFunc(
+    #      QQmlListProperty<QCustom3DItem> *list)
+    return Rituals.call(
+        'ritual_ZN16QQuickGraphsItem19countCustomItemFuncEP16QQmlListProper'
+        'tyI13QCustom3DItemE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atCustomItemFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QCustom3DItem]:
+    """
+    Calls Qt's 'QCustom3DItem
+    *QQuickGraphsItem::atCustomItemFunc(QQmlListProperty<QCustom3DItem>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#atCustomItemFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QCustom3DItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QCustom3DItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QCustom3DItem *QQuickGraphsItem::atCustomItemFunc(
+    #      QQmlListProperty<QCustom3DItem> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN16QQuickGraphsItem16atCustomItemFuncEP16QQmlListPropertyI'
+        '13QCustom3DItemEx',
+        list, index,
+    )
+    from . import QCustom3DItem
+    return QCustom3DItem._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearCustomItemFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsItem::clearCustomItemFunc(QQmlListProperty<QCustom3DItem>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#clearCustomItemFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QCustom3DItem>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickGraphsItem::clearCustomItemFunc(
+    #      QQmlListProperty<QCustom3DItem> *list)
+    Rituals.call(
+        'ritual_ZN16QQuickGraphsItem19clearCustomItemFuncEP16QQmlListProper'
+        'tyI13QCustom3DItemE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +1443,32 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphsItem'
+  #  The signals Qt declares in QQuickGraphsItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'selectionModeChanged', 'shadowQualityChanged',
+      'shadowsSupportedChanged', 'msaaSamplesChanged', 'themeChanged',
+      'renderingModeChanged', 'transparencyTechniqueChanged',
+      'measureFpsChanged', 'currentFpsChanged', 'selectedElementChanged',
+      'orthoProjectionChanged', 'aspectRatioChanged',
+      'optimizationHintChanged', 'polarChanged', 'labelMarginChanged',
+      'radialLabelOffsetChanged', 'horizontalAspectRatioChanged',
+      'localeChanged', 'queriedGraphPositionChanged', 'marginChanged',
+      'cutoffMarginChanged', 'cameraPresetChanged', 'cameraXRotationChanged',
+      'cameraYRotationChanged', 'cameraZoomLevelChanged',
+      'cameraTargetPositionChanged', 'minCameraZoomLevelChanged',
+      'maxCameraZoomLevelChanged', 'minCameraXRotationChanged',
+      'minCameraYRotationChanged', 'maxCameraXRotationChanged',
+      'maxCameraYRotationChanged', 'wrapCameraXRotationChanged',
+      'wrapCameraYRotationChanged', 'needRender', 'themeTypeChanged',
+      'axisXChanged', 'axisYChanged', 'axisZChanged', 'activeThemeChanged',
+      'tapped', 'doubleTapped', 'longPressed', 'dragged', 'wheel', 'pinch',
+      'mouseMove', 'zoomEnabledChanged', 'zoomAtTargetEnabledChanged',
+      'rotationEnabledChanged', 'panEnabledChanged', 'dragModeChanged',
+      'selectionEnabledChanged', 'ambientLightStrengthChanged',
+      'lightStrengthChanged', 'shadowStrengthChanged', 'lightColorChanged',
+      'gridLineTypeChanged',
+  )
 
   #  A C++ QQuickGraphsItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1031,6 +2099,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   m_titleLabelX = Field()
   m_titleLabelY = Field()
   m_titleLabelZ = Field()
+  m_multiAxesX = Field()
+  m_multiAxesY = Field()
+  m_multiAxesZ = Field()
   m_itemLabel = Field()
   m_sliceItemLabel = Field()
   m_sliceView = Field()
@@ -1740,6 +2811,48 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     )
     from ..QtQuick3D import QQuick3DNode
     return QQuick3DNode._cuteAt(address)
+
+  @m_multiAxesX.GET
+  def _getM_multiAxesX(self) -> QList[MultiAxis]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsItem::MultiAxis>
+    QQuickGraphsItem::m_multiAxesX' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesX
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_multiAxesX',
+    )
+    return QList[QQuickGraphsItem.MultiAxis]._cuteInside(address, self)
+
+  @m_multiAxesY.GET
+  def _getM_multiAxesY(self) -> QList[MultiAxis]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsItem::MultiAxis>
+    QQuickGraphsItem::m_multiAxesY' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesY
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_multiAxesY',
+    )
+    return QList[QQuickGraphsItem.MultiAxis]._cuteInside(address, self)
+
+  @m_multiAxesZ.GET
+  def _getM_multiAxesZ(self) -> QList[MultiAxis]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsItem::MultiAxis>
+    QQuickGraphsItem::m_multiAxesZ' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesZ
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_multiAxesZ',
+    )
+    return QList[QQuickGraphsItem.MultiAxis]._cuteInside(address, self)
 
   @m_itemLabel.GET
   def _getM_itemLabel(self) -> Optional[QQuickItem]:
@@ -4641,6 +5754,57 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @m_multiAxesX.SET
+  def _setM_multiAxesX(self, value: QList[MultiAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsItem::MultiAxis>
+    QQuickGraphsItem::m_multiAxesX'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsItem.MultiAxis](value)
+    if not isinstance(value, QList[QQuickGraphsItem.MultiAxis]):
+      raise TypeException(
+          'm_multiAxesX', value, QList[QQuickGraphsItem.MultiAxis])
+    #  writes the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesX
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_multiAxesX', self._valueOf(value),
+    )
+
+  @m_multiAxesY.SET
+  def _setM_multiAxesY(self, value: QList[MultiAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsItem::MultiAxis>
+    QQuickGraphsItem::m_multiAxesY'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsItem.MultiAxis](value)
+    if not isinstance(value, QList[QQuickGraphsItem.MultiAxis]):
+      raise TypeException(
+          'm_multiAxesY', value, QList[QQuickGraphsItem.MultiAxis])
+    #  writes the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesY
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_multiAxesY', self._valueOf(value),
+    )
+
+  @m_multiAxesZ.SET
+  def _setM_multiAxesZ(self, value: QList[MultiAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsItem::MultiAxis>
+    QQuickGraphsItem::m_multiAxesZ'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsItem.MultiAxis](value)
+    if not isinstance(value, QList[QQuickGraphsItem.MultiAxis]):
+      raise TypeException(
+          'm_multiAxesZ', value, QList[QQuickGraphsItem.MultiAxis])
+    #  writes the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesZ
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_multiAxesZ', self._valueOf(value),
+    )
+
   @m_itemLabel.SET
   def _setM_itemLabel(self, value: QQuickItem) -> None:
     """
@@ -7239,6 +8403,48 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     #  void QQuickGraphsItem::setGridUpdated(bool updated)
     self.uglySide.call(
         'ritual_ZN16QQuickGraphsItem14setGridUpdatedEb', updated,
+    )
+
+  @overload(QAbstract3DAxis.AxisOrientation, QAbstract3DAxis, object)
+  @overload(QAbstract3DAxis.AxisOrientation, NoneType, object)
+  def setAxisHelper(
+      self,
+      orientation: QAbstract3DAxis.AxisOrientation,
+      axis: Optional[QAbstract3DAxis],
+      axisPtr: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation
+    orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#setAxisHelper
+
+    Parameters
+    ----------
+
+    orientation : QAbstract3DAxis.AxisOrientation
+      Passed on as its number.
+
+    axis : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    axisPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation
+    #      orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)
+    axisPtr = self._memoryOf(axisPtr, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem13setAxisHelperEN15QAbstract3DAxis15Axi'
+        'sOrientationEPS0_PS2_',
+        orientation.value, self._addressOf(axis), axisPtr[0],
     )
 
   def setUpCamera(self) -> None:
@@ -12724,6 +13930,72 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
 
   @overload(int, QAbstract3DAxis)
   @overload(int, NoneType)
+  def getMultiAxis(
+      self,
+      axisIndex: int,
+      axis: Optional[QAbstract3DAxis],
+  ) -> MultiAxis:
+    """
+    Calls Qt's 'MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex,
+    QAbstract3DAxis *axis)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgraphsitem.html#getMultiAxis
+
+    Parameters
+    ----------
+
+    axisIndex : int
+      Passed on as it is.
+
+    axis : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    MultiAxis
+      A new cute QQuickGraphsItem::MultiAxis around the copy Qt gave back.
+      Python owns it.
+    """
+    #  MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex,
+    #      QAbstract3DAxis *axis)
+    address = self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem12getMultiAxisExP15QAbstract3DAxis',
+        axisIndex, self._addressOf(axis),
+    )
+    return QQuickGraphsItem.MultiAxis._cuteOwning(address)
+
+  @overload(int)
+  def createMultiAxis(self, axisIndex: int) -> MultiAxis:
+    """
+    Calls Qt's 'MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype
+    axisIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#createMultiAxis
+
+    Parameters
+    ----------
+
+    axisIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    MultiAxis
+      A new cute QQuickGraphsItem::MultiAxis around the copy Qt gave back.
+      Python owns it.
+    """
+    #  MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype axisIndex)
+    address = self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem15createMultiAxisEx', axisIndex,
+    )
+    return QQuickGraphsItem.MultiAxis._cuteOwning(address)
+
+  @overload(int, QAbstract3DAxis)
+  @overload(int, NoneType)
   def updateMultiAxisGrid(
       self,
       axisIndex: int,
@@ -13115,6 +14387,104 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
+  @overload(QCustom3DVolume, Volume)
+  @overload(NoneType, Volume)
+  def createVolumeMaterial(
+      self,
+      volume: Optional[QCustom3DVolume],
+      volumeItem: Volume,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume
+    *volume, Volume &volumeItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#createVolumeMaterial
+
+    Parameters
+    ----------
+
+    volume : Optional[QCustom3DVolume]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    volumeItem : Volume
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume *volume,
+    #      Volume &volumeItem)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem20createVolumeMaterialEP15QCustom3DVolu'
+        'meRNS_6VolumeE',
+        self._addressOf(volume), self._addressOf(volumeItem),
+    )
+
+  @overload(Volume)
+  def createSliceFrame(self, volumeItem: Volume) -> Optional[QQuick3DModel]:
+    """
+    Calls Qt's 'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume
+    &volumeItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#createSliceFrame
+
+    Parameters
+    ----------
+
+    volumeItem : Volume
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QQuick3DModel]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume &volumeItem)
+    address = self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem16createSliceFrameERNS_6VolumeE',
+        self._addressOf(volumeItem),
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @overload(QCustom3DVolume, Volume)
+  @overload(NoneType, Volume)
+  def updateSliceFrameMaterials(
+      self,
+      volume: Optional[QCustom3DVolume],
+      volumeItem: Volume,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume *volume,
+    Volume &volumeItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#updateSliceFrameMaterials
+
+    Parameters
+    ----------
+
+    volume : Optional[QCustom3DVolume]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    volumeItem : Volume
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume
+    #      *volume, Volume &volumeItem)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem25updateSliceFrameMaterialsEP15QCustom3'
+        'DVolumeRNS_6VolumeE',
+        self._addressOf(volume), self._addressOf(volumeItem),
+    )
+
   def updateSubViews(self) -> None:
     """
     Calls Qt's 'void QQuickGraphsItem::updateSubViews()'.
@@ -13136,103 +14506,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN16QQuickGraphsItem19updateCustomVolumesEv')
 
   @staticmethod
-  def appendCustomItemFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsItem::appendCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list, QCustom3DItem *item)': names 'QQmlListProperty<QCustom3DItem>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.appendCustomItemFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickGraphsItem::appendCustomItemFunc(QQmlListProperty<QCustom3DIt"
-        "em> *list, QCustom3DItem *item)': names "
-        "'QQmlListProperty<QCustom3DItem>', which has no cute class yet.")
-
-  @staticmethod
-  def atCustomItemFunc(*__, **_) -> Never:
-    """
-    Qt's 'QCustom3DItem
-    *QQuickGraphsItem::atCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list, qsizetype index)': names 'QQmlListProperty<QCustom3DItem>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.atCustomItemFunc' has no cute function yet. Qt's "
-        "'QCustom3DItem "
-        "*QQuickGraphsItem::atCustomItemFunc(QQmlListProperty<QCustom3DItem>"
-        " *list, qsizetype index)': names "
-        "'QQmlListProperty<QCustom3DItem>', which has no cute class yet.")
-
-  @staticmethod
-  def clearCustomItemFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsItem::clearCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list)': names 'QQmlListProperty<QCustom3DItem>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.clearCustomItemFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickGraphsItem::clearCustomItemFunc(QQmlListProperty<QCustom3DIte"
-        "m> *list)': names 'QQmlListProperty<QCustom3DItem>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def countCustomItemFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickGraphsItem::countCustomItemFunc(QQmlListProperty<QCustom3DItem>
-    *list)': names 'QQmlListProperty<QCustom3DItem>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.countCustomItemFunc' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuickGraphsItem::countCustomItemFunc(QQmlListProperty<QCustom3DIte"
-        "m> *list)': names 'QQmlListProperty<QCustom3DItem>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def createMultiAxis(*__, **_) -> Never:
-    """
-    Qt's 'MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype axisIndex)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.createMultiAxis' has no cute function yet. Qt's "
-        "'MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype "
-        "axisIndex)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def createSliceFrame(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume
-    &volumeItem)': names 'QQuickGraphsItem::Volume', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.createSliceFrame' has no cute function yet. Qt's "
-        "'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume "
-        "&volumeItem)': names 'QQuickGraphsItem::Volume', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def createVolumeMaterial(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume
-    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.createVolumeMaterial' has no cute function yet. "
-        "Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume "
-        "*volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def customItemList(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QCustom3DItem>
@@ -13246,33 +14519,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         "way to take yet.")
 
   @staticmethod
-  def getMultiAxis(*__, **_) -> Never:
-    """
-    Qt's 'MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex,
-    QAbstract3DAxis *axis)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.getMultiAxis' has no cute function yet. Qt's "
-        "'MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex, "
-        "QAbstract3DAxis *axis)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def setAxisHelper(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation
-    orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.setAxisHelper' has no cute function yet. Qt's "
-        "'void "
-        "QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation "
-        "orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def setGridLineType(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsItem::setGridLineType(const
@@ -13284,17 +14530,3 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         "'void QQuickGraphsItem::setGridLineType(const "
         "QtGraphs3D::GridLineType &gridLineType)': names "
         "'QtGraphs3D::GridLineType', which has no cute class yet.")
-
-  @staticmethod
-  def updateSliceFrameMaterials(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume
-    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.updateSliceFrameMaterials' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume "
-        "*volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', "
-        "which has no cute class yet.")

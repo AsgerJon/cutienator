@@ -142,6 +142,14 @@ class QValueAxis(QAbstractAxis):
   __qt_class__ = 'QValueAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QValueAxis, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'minChanged', 'maxChanged', 'rangeChanged', 'subTickCountChanged',
+      'labelFormatChanged', 'labelPostFormatChanged', 'labelDecimalsChanged',
+      'tickAnchorChanged', 'tickIntervalChanged', 'zoomChanged',
+      'panChanged', 'visualMinChanged', 'visualMaxChanged',
+  )
 
   #  What C++ makes a QValueAxis of, unasked, where a QValueAxis is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

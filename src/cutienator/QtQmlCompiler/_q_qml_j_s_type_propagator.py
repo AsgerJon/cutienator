@@ -14,11 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQml import QSOperator, QV4
@@ -52,7 +54,7 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   -----------
 
   Every function of Qt's QQmlJSTypePropagator that has a ritual and that
-  Python can call so far, 176 names in all: 'run', 'generate_Ret',
+  Python can call so far, 178 names in all: 'run', 'generate_Ret',
   'generate_Debug', 'generate_LoadConst', 'generate_LoadZero',
   'generate_LoadTrue', 'generate_LoadFalse', 'generate_LoadNull',
   'generate_LoadUndefined', 'generate_LoadInt', 'generate_MoveConst',
@@ -105,7 +107,7 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   'generate_Exp', 'generate_Mul', 'generate_Div', 'generate_Mod',
   'generate_Sub', 'generate_InitializeBlockDeadTemporalZone',
   'generate_ThrowOnNullOrUndefined', 'generate_GetTemplateObject',
-  'endInstruction', 'handleUnqualifiedAccess',
+  'startInstruction', 'endInstruction', 'handleUnqualifiedAccess',
   'handleUnqualifiedAccessAndContextProperties',
   'handleImportNamespaceLookup', 'handleLookupError', 'checkForEnumProblems',
   'warnAboutTypeCoercion', 'checkConversion',
@@ -116,24 +118,21 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   'propagateTranslationMethod', 'propagateStringArgCall',
   'propagateArrayMethod', 'propagatePropertyLookup',
   'propagateScopeLookupCall', 'saveRegisterStateForJump', 'canConvertFromTo',
-  'registerName', 'checkedInputRegister', 'setAccumulator', 'setRegister',
-  'mergeRegister', 'addReadRegister', 'addReadAccumulator',
-  'populatesAccumulator', 'isNoop', 'recordEqualsNullType',
-  'recordEqualsIntType', 'recordEqualsType', 'recordCompareType',
-  'generate_CallProperty_SCMath', 'generate_CallProperty_SCconsole',
-  'generate_Construct_SCDate', 'generate_Construct_SCArray',
-  'isLoggingMethod', 'addError', 'setVarAccumulatorAndError'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QQmlJSTypePropagator that Python can
-  read are attributes, 1 in all: 'm_returnType'; see the section 'NAMESPACE'.
+  'registerName', 'checkedInputRegister', 'bestMatchForCall',
+  'setAccumulator', 'setRegister', 'mergeRegister', 'addReadRegister',
+  'addReadAccumulator', 'populatesAccumulator', 'isNoop',
+  'recordEqualsNullType', 'recordEqualsIntType', 'recordEqualsType',
+  'recordCompareType', 'generate_CallProperty_SCMath',
+  'generate_CallProperty_SCconsole', 'generate_Construct_SCDate',
+  'generate_Construct_SCArray', 'isLoggingMethod', 'addError',
+  'setVarAccumulatorAndError'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  QQmlJSTypePropagator that Python can read are attributes, 2 in all:
+  'm_returnType', 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Verdict
-    QQmlJSTypePropagator::startInstruction(QV4::Moth::Instr::Type instr)':
-    gives the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot
-    be named here.
   - Qt's 'void QQmlJSTypePropagator::checkDeprecated(QQmlJSScope::ConstPtr
     scope, const QString &name, bool isMethod) const': takes a type Python
     has no way to hand over yet.
@@ -147,9 +146,6 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   - Qt's 'bool QQmlJSTypePropagator::canConvertFromTo(QQmlJSRegisterContent
     from, const QQmlJSScope::ConstPtr &to)': names 'QQmlJSScope::ConstPtr',
     which has no cute class yet.
-  - Qt's 'QQmlJSMetaMethod QQmlJSTypePropagator::bestMatchForCall(const
-    QList<QQmlJSMetaMethod> &methods, int argc, int argv, QStringList
-    *errors)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QQmlJSTypePropagator::addReadRegister(int index, const
     QQmlJSScope::ConstPtr &convertTo)': names 'QQmlJSScope::ConstPtr', which
     has no cute class yet.
@@ -160,8 +156,7 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   What has no ritual
   ------------------
 
-  1 of the 187 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 187 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -175,10 +170,488 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     is as in C++.
   - Python never removes the C++ QQmlJSTypePropagator.
   - Each name of Qt's QQmlJSTypePropagator that has no cute function yet,
-    '__init__', 'bestMatchForCall', 'checkDeprecated', 'isCallingProperty',
-    'propertyResolution', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'checkDeprecated', 'isCallingProperty', 'propertyResolution', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlJSTypePropagator, each a class in here as
+  #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class PropertyResolution(CuteNum):
+    """
+    The enum 'QQmlJSTypePropagator::PropertyResolution' of Qt, with the 3
+    names Qt gives in it.
+    """
+
+    PropertyMissing = Kee[int](0)
+    PropertyTypeUnresolved = Kee[int](1)
+    PropertyFullyResolved = Kee[int](2)
+
+  #  The classes Qt writes inside QQmlJSTypePropagator, each a class in here
+  #  as in C++.
+
+  class ExpectedRegisterState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSTypePropagator::ExpectedRegisterState: a
+    plain Python object standing in front of one C++
+    QQmlJSTypePropagator::ExpectedRegisterState.
+
+    C++ hands a QQmlJSTypePropagator::ExpectedRegisterState around as a copy,
+    so every C++ QQmlJSTypePropagator::ExpectedRegisterState behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSTypePropagator::ExpectedRegisterState yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQmlJSTypePropagator::ExpectedRegisterState that Python can read are
+    attributes, 1 in all: 'originatingOffset'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQmlJSTypePropagator::ExpectedRegisterState::~ExpectedRegisterState(
+      )': the destructor: Python removes its C++
+      QQmlJSTypePropagator::ExpectedRegisterState by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSTypePropagator::ExpectedRegisterState is created at the
+      first use, not by 'QQmlJSTypePropagator::ExpectedRegisterState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSTypePropagator::ExpectedRegisterState back
+      gives a copy the ritual made for Python, in a new cute
+      QQmlJSTypePropagator::ExpectedRegisterState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSTypePropagator::ExpectedRegisterState'
+
+    #  Qt's '~QQmlJSTypePropagator::ExpectedRegisterState()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlJSTypePropagator::ExpectedRegisterState behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSTypePropagator::ExpectedRegisterState,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    originatingOffset = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @originatingOffset.GET
+    def _getOriginatingOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSTypePropagator::ExpectedRegisterState::originatingOffset'.
+      """
+      #  reads the data member int
+      #      QQmlJSTypePropagator::ExpectedRegisterState::originatingOffset
+      return self.uglySide.call(
+          'ritual_get_20QQmlJSTypePropagator21ExpectedRegisterState17origin'
+          'atingOffset',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @originatingOffset.SET
+    def _setOriginatingOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSTypePropagator::ExpectedRegisterState::originatingOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('originatingOffset', value, int)
+      #  writes the data member int
+      #      QQmlJSTypePropagator::ExpectedRegisterState::originatingOffset
+      self.uglySide.call(
+          'ritual_set_20QQmlJSTypePropagator21ExpectedRegisterState17origin'
+          'atingOffset',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExpectedRegisterState:
+      """
+      Gives a new QQmlJSTypePropagator::ExpectedRegisterState made by Qt's
+      copy constructor: a C++ QQmlJSTypePropagator::ExpectedRegisterState of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQmlJSTypePropagator.ExpectedRegisterState(self)
+
+    def __deepcopy__(self, memo: dict) -> ExpectedRegisterState:
+      """As '__copy__': C++ copies a QQmlJSTypePropagator::ExpectedRegisterState whole."""
+      return QQmlJSTypePropagator.ExpectedRegisterState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSTypePropagator::ExpectedRegisterState::ExpectedRegisterState()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljstypepropagator-expectedregisterstate.html
+      """
+      #  QQmlJSTypePropagator::ExpectedRegisterState::ExpectedRegisterState()
+      self._noteCreation(
+          QQmlJSTypePropagator.ExpectedRegisterState, lambda: Rituals.call(
+              'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSTypePropagator.ExpectedRegisterState,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSTypePropagator::ExpectedRegisterState::ExpectedRegisterState(
+      const QQmlJSTypePropagator::ExpectedRegisterState &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljstypepropagator-expectedregisterstate.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSTypePropagator.ExpectedRegisterState
+        Passed on as a value: Qt reads the C++
+        QQmlJSTypePropagator::ExpectedRegisterState, which stays Python's
+        own.
+      """
+      #  QQmlJSTypePropagator::ExpectedRegisterState::
+      #      ExpectedRegisterState(const
+      #      QQmlJSTypePropagator::ExpectedRegisterState &other)
+      self._noteCreation(
+          QQmlJSTypePropagator.ExpectedRegisterState, lambda: Rituals.call(
+              'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class PassState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlJSTypePropagator::PassState: a plain Python
+    object standing in front of one C++ QQmlJSTypePropagator::PassState.
+
+    C++ hands a QQmlJSTypePropagator::PassState around as a copy, so every
+    C++ QQmlJSTypePropagator::PassState behind a cute one is Python's own: it
+    is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQmlJSTypePropagator::PassState yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSTypePropagator::PassState that Python can read are attributes, 3 in
+    all: 'skipInstructionsUntilNextJumpTarget', 'needsMorePasses',
+    'instructionHasError'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQmlJSTypePropagator::PassState::~PassState()': the destructor:
+      Python removes its C++ QQmlJSTypePropagator::PassState by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlJSTypePropagator::PassState is created at the first use,
+      not by 'QQmlJSTypePropagator::PassState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlJSTypePropagator::PassState back gives a copy
+      the ritual made for Python, in a new cute
+      QQmlJSTypePropagator::PassState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlJSTypePropagator::PassState'
+
+    #  Qt's '~QQmlJSTypePropagator::PassState()'. Naming it makes this a
+    #  value class: Python owns every C++ QQmlJSTypePropagator::PassState
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QQmlJSTypePropagator9PassStateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlJSTypePropagator::PassState, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    skipInstructionsUntilNextJumpTarget = Field()
+    needsMorePasses = Field()
+    instructionHasError = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @skipInstructionsUntilNextJumpTarget.GET
+    def _getSkipInstructionsUntilNextJumpTarget(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSTypePropagator::PassState::skipInstructionsUntilNextJumpTarget'.
+      """
+      #  reads the data member bool QQmlJSTypePropagator::PassState::
+      #      skipInstructionsUntilNextJumpTarget
+      return self.uglySide.call(
+          'ritual_get_20QQmlJSTypePropagator9PassState35skipInstructionsUnt'
+          'ilNextJumpTarget',
+      )
+
+    @needsMorePasses.GET
+    def _getNeedsMorePasses(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSTypePropagator::PassState::needsMorePasses'.
+      """
+      #  reads the data member bool
+      #      QQmlJSTypePropagator::PassState::needsMorePasses
+      return self.uglySide.call(
+          'ritual_get_20QQmlJSTypePropagator9PassState15needsMorePasses',
+      )
+
+    @instructionHasError.GET
+    def _getInstructionHasError(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSTypePropagator::PassState::instructionHasError'.
+      """
+      #  reads the data member bool
+      #      QQmlJSTypePropagator::PassState::instructionHasError
+      return self.uglySide.call(
+          'ritual_get_20QQmlJSTypePropagator9PassState19instructionHasError',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @skipInstructionsUntilNextJumpTarget.SET
+    def _setSkipInstructionsUntilNextJumpTarget(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSTypePropagator::PassState::skipInstructionsUntilNextJumpTarget'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException(
+            'skipInstructionsUntilNextJumpTarget', value, bool)
+      #  writes the data member bool QQmlJSTypePropagator::PassState::
+      #      skipInstructionsUntilNextJumpTarget
+      self.uglySide.call(
+          'ritual_set_20QQmlJSTypePropagator9PassState35skipInstructionsUnt'
+          'ilNextJumpTarget',
+          value,
+      )
+
+    @needsMorePasses.SET
+    def _setNeedsMorePasses(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSTypePropagator::PassState::needsMorePasses'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('needsMorePasses', value, bool)
+      #  writes the data member bool
+      #      QQmlJSTypePropagator::PassState::needsMorePasses
+      self.uglySide.call(
+          'ritual_set_20QQmlJSTypePropagator9PassState15needsMorePasses',
+          value,
+      )
+
+    @instructionHasError.SET
+    def _setInstructionHasError(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSTypePropagator::PassState::instructionHasError'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('instructionHasError', value, bool)
+      #  writes the data member bool
+      #      QQmlJSTypePropagator::PassState::instructionHasError
+      self.uglySide.call(
+          'ritual_set_20QQmlJSTypePropagator9PassState19instructionHasError',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PassState:
+      """
+      Gives a new QQmlJSTypePropagator::PassState made by Qt's copy
+      constructor: a C++ QQmlJSTypePropagator::PassState of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSTypePropagator.PassState(self)
+
+    def __deepcopy__(self, memo: dict) -> PassState:
+      """As '__copy__': C++ copies a QQmlJSTypePropagator::PassState whole."""
+      return QQmlJSTypePropagator.PassState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSTypePropagator::PassState::PassState()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljstypepropagator-passstate.html#PassState
+      """
+      #  QQmlJSTypePropagator::PassState::PassState()
+      self._noteCreation(
+          QQmlJSTypePropagator.PassState, lambda: Rituals.call(
+              'ritual_ZN20QQmlJSTypePropagator9PassStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSTypePropagator.PassState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSTypePropagator::PassState::PassState(const
+      QQmlJSTypePropagator::PassState &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljstypepropagator-passstate.html#PassState
+
+      Parameters
+      ----------
+
+      other : QQmlJSTypePropagator.PassState
+        Passed on as a value: Qt reads the C++
+        QQmlJSTypePropagator::PassState, which stays Python's own.
+      """
+      #  QQmlJSTypePropagator::PassState::PassState(const
+      #      QQmlJSTypePropagator::PassState &other)
+      self._noteCreation(
+          QQmlJSTypePropagator.PassState, lambda: Rituals.call(
+              'ritual_ZN20QQmlJSTypePropagator9PassStateC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,6 +803,7 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_returnType = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
@@ -352,6 +826,18 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     )
     from . import QQmlJSRegisterContent
     return QQmlJSRegisterContent._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> PassState:
+    """
+    Reads Qt's data member 'QQmlJSTypePropagator::PassState
+    QQmlJSTypePropagator::m_state' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSTypePropagator. It keeps this object alive while it is held.
+    """
+    #  reads the data member PassState QQmlJSTypePropagator::m_state
+    address = self.uglySide.call('ritual_get_20QQmlJSTypePropagator7m_state')
+    return QQmlJSTypePropagator.PassState._cuteInside(address, self)
 
   @overload(int)
   def registerName(self, registerIndex: int) -> str:
@@ -444,6 +930,20 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
         self._valueOf(value),
     )
 
+  @m_state.SET
+  def _setM_state(self, value: PassState) -> None:
+    """
+    Writes Qt's data member 'QQmlJSTypePropagator::PassState
+    QQmlJSTypePropagator::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSTypePropagator.PassState):
+      raise TypeException('m_state', value, QQmlJSTypePropagator.PassState)
+    #  writes the data member PassState QQmlJSTypePropagator::m_state
+    self.uglySide.call(
+        'ritual_set_20QQmlJSTypePropagator7m_state', self._valueOf(value),
+    )
+
   @overload(QQmlJSRegisterContent)
   def setAccumulator(self, content: QQmlJSRegisterContent) -> None:
     """
@@ -518,20 +1018,6 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJSTypePropagator::QQmlJSTypePropagator()': the compiler refuses
-    its ritual as it would be written here: call to implicitly-deleted
-    default constructor of 'CuteQQmlJSTypePropagator'.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypePropagator.__init__' has no cute function yet. Qt's "
-        "'QQmlJSTypePropagator::QQmlJSTypePropagator()': the compiler "
-        "refuses its ritual as it would be written here: call to "
-        "implicitly-deleted default constructor of "
-        "'CuteQQmlJSTypePropagator'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3415,6 +3901,45 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     self.uglySide.call(ritual, index)
 
   @overload(QV4.Moth.Instr.Type)
+  def startInstruction(
+      self,
+      instr: QV4.Moth.Instr.Type,
+  ) -> QV4.Moth.ByteCodeHandler.Verdict:
+    """
+    Calls Qt's 'Verdict
+    QQmlJSTypePropagator::startInstruction(QV4::Moth::Instr::Type instr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljstypepropagator.html#startInstruction
+
+    Parameters
+    ----------
+
+    instr : QV4.Moth.Instr.Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QV4.Moth.ByteCodeHandler.Verdict
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QV4.Moth.ByteCodeHandler.Verdict(number)' gives.
+    """
+    #  Verdict QQmlJSTypePropagator::startInstruction(QV4::Moth::Instr::Type
+    #      instr)
+    ritual = (
+        'ritual_ZN20QQmlJSTypePropagator16startInstructionEN3QV44Moth5Instr'
+        '4TypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQmlJSTypePropagator16startInstructionEN3QV44Moth'
+          '5Instr4TypeE')
+    return QV4.Moth.ByteCodeHandler.Verdict(self.uglySide.call(
+        ritual, instr.value,
+    ))
+
+  @overload(QV4.Moth.Instr.Type)
   def endInstruction(self, instr: QV4.Moth.Instr.Type) -> None:
     """
     Calls Qt's 'void
@@ -4113,6 +4638,59 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     from . import QQmlJSRegisterContent
     return QQmlJSRegisterContent._cuteOwning(address)
 
+  @overload(QList[QQmlJSMetaMethod], int, int, int)
+  @overload(QList[QQmlJSMetaMethod], int, int, NoneType)
+  def bestMatchForCall(
+      self,
+      methods: QList[QQmlJSMetaMethod],
+      argc: int,
+      argv: int,
+      errors: Optional[int],
+  ) -> QQmlJSMetaMethod:
+    """
+    Calls Qt's 'QQmlJSMetaMethod QQmlJSTypePropagator::bestMatchForCall(const
+    QList<QQmlJSMetaMethod> &methods, int argc, int argv, QStringList
+    *errors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljstypepropagator.html#bestMatchForCall
+
+    Parameters
+    ----------
+
+    methods : QList[QQmlJSMetaMethod]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    argc : int
+      Passed on as it is.
+
+    argv : int
+      Passed on as it is.
+
+    errors : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QQmlJSMetaMethod
+      A new cute QQmlJSMetaMethod around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QQmlJSMetaMethod QQmlJSTypePropagator::bestMatchForCall(const
+    #      QList<QQmlJSMetaMethod> &methods, int argc, int argv, QStringList
+    #      *errors)
+    address = self.uglySide.call(
+        'ritual_ZN20QQmlJSTypePropagator16bestMatchForCallERK5QListI16QQmlJ'
+        'SMetaMethodEiiPS0_I7QStringE',
+        self._valueOf(methods), argc, argv, errors,
+    )
+    from . import QQmlJSMetaMethod
+    return QQmlJSMetaMethod._cuteOwning(address)
+
   @overload(
       int, QQmlJSCompilePass.VirtualRegister,
       QQmlJSCompilePass.VirtualRegister,
@@ -4466,20 +5044,6 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     self.uglySide.call(
         'ritual_ZN20QQmlJSTypePropagator8addErrorERK7QString', message,
     )
-
-  @staticmethod
-  def bestMatchForCall(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJSMetaMethod QQmlJSTypePropagator::bestMatchForCall(const
-    QList<QQmlJSMetaMethod> &methods, int argc, int argv, QStringList
-    *errors)': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypePropagator.bestMatchForCall' has no cute function yet. "
-        "Qt's 'QQmlJSMetaMethod "
-        "QQmlJSTypePropagator::bestMatchForCall(const "
-        "QList<QQmlJSMetaMethod> &methods, int argc, int argv, QStringList "
-        "*errors)': names 'QStringList', which has no cute class yet.")
 
   @staticmethod
   def checkDeprecated(*__, **_) -> Never:

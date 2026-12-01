@@ -162,6 +162,14 @@ class QQuickPinch(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPinch'
+  #  The signals Qt declares in QQuickPinch, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'targetChanged', 'minimumScaleChanged', 'maximumScaleChanged',
+      'minimumRotationChanged', 'maximumRotationChanged', 'dragAxisChanged',
+      'minimumXChanged', 'maximumXChanged', 'minimumYChanged',
+      'maximumYChanged', 'activeChanged',
+  )
 
   #  Fallback Variables
 

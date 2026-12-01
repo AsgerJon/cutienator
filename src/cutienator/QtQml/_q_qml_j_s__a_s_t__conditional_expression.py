@@ -15,50 +15,41 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
-class ConditionalExpression(CuteMixin, metaclass=MetaCute):
+class ConditionalExpression(QQmlJS.AST.ExpressionNode):
   """
   The cute side of Qt's QQmlJS::AST::ConditionalExpression: a plain Python
   object standing in front of one C++ QQmlJS::AST::ConditionalExpression.
+
+  It is built on the cute 'QQmlJS::AST::ExpressionNode', as Qt's
+  QQmlJS::AST::ConditionalExpression is built on Qt's
+  QQmlJS::AST::ExpressionNode, and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::ConditionalExpression that has a ritual
-  and that Python can call so far, 2 names in all: 'firstSourceLocation',
-  'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlJS::AST::ConditionalExpression that Python can read are attributes, 2
-  in all: 'questionToken', 'colonToken'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's
-    'QQmlJS::AST::ConditionalExpression::ConditionalExpression(ExpressionNode
-    *e, ExpressionNode *t, ExpressionNode *f)': names
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::ConditionalExpression::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::ConditionalExpression::expression': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::ConditionalExpression::ok': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::ConditionalExpression::ko': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  and that Python can call so far, 3 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::ConditionalExpression that Python can read are attributes, 5
+  in all: 'expression', 'ok', 'ko', 'questionToken', 'colonToken'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,9 +62,6 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::ConditionalExpression.
-  - Each name of Qt's QQmlJS::AST::ConditionalExpression that has no cute
-    function yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +91,9 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  expression = Field()
+  ok = Field()
+  ko = Field()
   questionToken = Field()
   colonToken = Field()
 
@@ -111,6 +102,45 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expression.GET
+  def _getExpression(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::expression'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::ConditionalExpression::expression
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ConditionalExpression10expression',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
+
+  @ok.GET
+  def _getOk(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::ok'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::ConditionalExpression::ok
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ConditionalExpression2ok',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
+
+  @ko.GET
+  def _getKo(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::ko'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::ConditionalExpression::ko
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ConditionalExpression2ko',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @questionToken.GET
   def _getQuestionToken(self) -> QQmlJS.SourceLocation:
@@ -201,6 +231,55 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @expression.SET
+  def _setExpression(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::expression'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException(
+          'expression', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::ConditionalExpression::expression
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ConditionalExpression10expression',
+        self._addressOf(value),
+    )
+
+  @ok.SET
+  def _setOk(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::ok'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException('ok', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::ConditionalExpression::ok
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ConditionalExpression2ok',
+        self._addressOf(value),
+    )
+
+  @ko.SET
+  def _setKo(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::ko'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException('ko', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::ConditionalExpression::ko
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ConditionalExpression2ko',
+        self._addressOf(value),
+    )
+
   @questionToken.SET
   def _setQuestionToken(self, value: QQmlJS.SourceLocation) -> None:
     """
@@ -245,20 +324,98 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode,
+      QQmlJS.AST.ExpressionNode, QQmlJS.AST.ExpressionNode,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode,
+      QQmlJS.AST.ExpressionNode, NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode, NoneType,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode, NoneType,
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, QQmlJS.AST.ExpressionNode,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, QQmlJS.AST.ExpressionNode,
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, NoneType,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType, NoneType)
+  @overload(
+      NoneType, QQmlJS.AST.ExpressionNode, QQmlJS.AST.ExpressionNode,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(
+      NoneType, QQmlJS.AST.ExpressionNode, QQmlJS.AST.ExpressionNode,
+      NoneType,
+  )
+  @overload(
+      NoneType, QQmlJS.AST.ExpressionNode, NoneType,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(NoneType, QQmlJS.AST.ExpressionNode, NoneType, NoneType)
+  @overload(
+      NoneType, NoneType, QQmlJS.AST.ExpressionNode,
+      QQmlJS.AST.ExpressionNode,
+  )
+  @overload(NoneType, NoneType, QQmlJS.AST.ExpressionNode, NoneType)
+  @overload(NoneType, NoneType, NoneType, QQmlJS.AST.ExpressionNode)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      e: Optional[QQmlJS.AST.ExpressionNode],
+      t: Optional[QQmlJS.AST.ExpressionNode],
+      f: Optional[QQmlJS.AST.ExpressionNode],
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QQmlJS::AST::ConditionalExpression::ConditionalExpression(ExpressionNode
-    *e, ExpressionNode *t, ExpressionNode *f)': names
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+    *e, ExpressionNode *t, ExpressionNode *f)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-conditionalexpression.html
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    e : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    t : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    f : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.ConditionalExpression.__init__' has no cute function "
-        "yet. Qt's "
-        "'QQmlJS::AST::ConditionalExpression::ConditionalExpression(Expressi"
-        "onNode *e, ExpressionNode *t, ExpressionNode *f)': names "
-        "'QQmlJS::AST::ExpressionNode', which has no cute class yet.")
+    #  QQmlJS::AST::ConditionalExpression::ConditionalExpression(
+    #      ExpressionNode *e, ExpressionNode *t, ExpressionNode *f)
+    self._noteCreation(ConditionalExpression, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST21ConditionalExpressionC1EPNS0_14ExpressionNod'
+        'eES3_S3_',
+        self._addressOf(pool), self._addressOf(e), self._addressOf(t),
+        self._addressOf(f),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,16 +437,29 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::ConditionalExpression::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+    Calls Qt's 'void QQmlJS::AST::ConditionalExpression::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-conditionalexpression.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.ConditionalExpression.accept0' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlJS::AST::ConditionalExpression::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")
+    #  void QQmlJS::AST::ConditionalExpression::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST21ConditionalExpression7accept0EPNS0_11BaseVis'
+        'itorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST21ConditionalExpression7accept0EPNS0_11B'
+          'aseVisitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

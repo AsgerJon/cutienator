@@ -142,6 +142,12 @@ class QXYModelMapper(QObject):
   __qt_class__ = 'QXYModelMapper'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QXYModelMapper, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'seriesChanged', 'modelChanged', 'xSectionChanged', 'ySectionChanged',
+      'firstChanged', 'countChanged', 'orientationChanged',
+  )
 
   #  What C++ makes a QXYModelMapper of, unasked, where a QXYModelMapper is
   #  taken: the one argument of each constructor Qt does not declare

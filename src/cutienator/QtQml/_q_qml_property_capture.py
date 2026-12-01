@@ -61,8 +61,8 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   'captureTranslation', 'captureBindableProperty',
   'captureNonBindableProperty'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QQmlPropertyCapture that Python can
-  read are attributes, 3 in all: 'engine', 'expression', 'watcher'; see the
-  section 'NAMESPACE'.
+  read are attributes, 4 in all: 'engine', 'expression', 'watcher',
+  'errorString'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,9 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPropertyCapture::~QQmlPropertyCapture()': the destructor:
     Python removes its C++ QQmlPropertyCapture by it, and has no other use
     for it.
-  - Qt's 'reads the data member QStringList *
-    QQmlPropertyCapture::errorString': gives 'QList<QString>', which has no
-    cute class yet.
+  - Qt's 'writes the data member QStringList *
+    QQmlPropertyCapture::errorString': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -118,6 +118,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   engine = Field()
   expression = Field()
   watcher = Field()
+  errorString = Field()
 
   #  Virtual Variables
 
@@ -158,6 +159,16 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     #      QQmlPropertyCapture::watcher
     address = self.uglySide.call('ritual_get_19QQmlPropertyCapture7watcher')
     return QQmlJavaScriptExpression.DeleteWatcher._cuteAt(address)
+
+  @errorString.GET
+  def _getErrorString(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QStringList * QQmlPropertyCapture::errorString'.
+    """
+    #  reads the data member QStringList * QQmlPropertyCapture::errorString
+    return self.uglySide.call(
+        'ritual_get_19QQmlPropertyCapture11errorString',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

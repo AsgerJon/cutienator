@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import Http2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Optional, Tuple
 
 
 class Frame(CuteMixin, metaclass=MetaCute):
@@ -39,18 +39,14 @@ class Frame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Http2::Frame that has a ritual and that Python can
-  call so far, 12 names in all: 'type', 'streamID', 'flags', 'payloadSize',
+  call so far, 14 names in all: 'type', 'streamID', 'flags', 'payloadSize',
   'padding', 'supportsPaddedFlag', 'isPadded', 'priority', 'validateHeader',
-  'validatePayload', 'dataSize', 'hpackBlockSize'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'validatePayload', 'dataSize', 'hpackBlockSize', 'dataBegin',
+  'hpackBlockBegin'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const uchar *Http2::Frame::dataBegin() const': gives 'unsigned
-    char', which has no cute class yet.
-  - Qt's 'const uchar *Http2::Frame::hpackBlockBegin() const': gives
-    'unsigned char', which has no cute class yet.
   - Qt's 'Http2::Frame::~Frame()': the destructor: Python removes its C++
     Http2::Frame by it, and has no other use for it.
 
@@ -66,9 +62,6 @@ class Frame(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Http2::Frame back gives a copy the ritual made for
     Python, in a new cute Http2::Frame.
-  - Each name of Qt's Http2::Frame that has no cute function yet,
-    'dataBegin', 'hpackBlockBegin', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +252,38 @@ class Frame(CuteMixin, metaclass=MetaCute):
     #  quint32 Http2::Frame::hpackBlockSize() const
     return self.uglySide.call('ritual_ZNK5Http25Frame14hpackBlockSizeEv')
 
+  def dataBegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *Http2::Frame::dataBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-frame.html#dataBegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *Http2::Frame::dataBegin() const
+    return self.uglySide.call('ritual_ZNK5Http25Frame9dataBeginEv')
+
+  def hpackBlockBegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *Http2::Frame::hpackBlockBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-frame.html#hpackBlockBegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *Http2::Frame::hpackBlockBegin() const
+    return self.uglySide.call('ritual_ZNK5Http25Frame15hpackBlockBeginEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,25 +363,3 @@ class Frame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def dataBegin(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *Http2::Frame::dataBegin() const': gives 'unsigned
-    char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Http2.Frame.dataBegin' has no cute function yet. Qt's 'const "
-        "uchar *Http2::Frame::dataBegin() const': gives 'unsigned char', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def hpackBlockBegin(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *Http2::Frame::hpackBlockBegin() const': gives
-    'unsigned char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Http2.Frame.hpackBlockBegin' has no cute function yet. Qt's "
-        "'const uchar *Http2::Frame::hpackBlockBegin() const': gives "
-        "'unsigned char', which has no cute class yet.")

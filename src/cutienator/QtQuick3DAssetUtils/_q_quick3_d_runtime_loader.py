@@ -218,6 +218,12 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DRuntimeLoader'
+  #  The signals Qt declares in QQuick3DRuntimeLoader, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'statusChanged', 'errorStringChanged',
+      'boundsChanged', 'instancingChanged',
+  )
 
   #  Fallback Variables
 

@@ -77,7 +77,8 @@ class QStandardItemModel(QAbstractItemModel):
   - Qt's 'QStandardItemModel::~QStandardItemModel()': the destructor: Python
     never removes a C++ QStandardItemModel.
   - Qt's 'QBindable<int> QStandardItemModel::bindableSortRole()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'const QStandardItemModelPrivate *QStandardItemModel::d_func()
     const': takes in Python what 'QStandardItemModelPrivate
     *QStandardItemModel::d_func()' takes.
@@ -160,6 +161,9 @@ class QStandardItemModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStandardItemModel'
+  #  The signals Qt declares in QStandardItemModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('itemChanged',)
 
   #  What C++ makes a QStandardItemModel of, unasked, where a
   #  QStandardItemModel is taken: the one argument of each constructor Qt
@@ -2079,9 +2083,12 @@ class QStandardItemModel(QAbstractItemModel):
   def bindableSortRole(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QStandardItemModel::bindableSortRole()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<int>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QStandardItemModel.bindableSortRole' has no cute function yet. "
         "Qt's 'QBindable<int> QStandardItemModel::bindableSortRole()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<int>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

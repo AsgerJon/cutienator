@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWidgets/6.12.0/QtWidgets/private/qgesturemanager_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QGestureManager13ObjectGestureC1EP7QObjectRKN2Qt11GestureTypeE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK15QGestureManager13ObjectGestureltERKS0_": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_15QGestureManager13ObjectGesture6object": [
+      "address", "address"
+    ],
+    "ritual_set_15QGestureManager13ObjectGesture6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGestureManager13ObjectGesture7gesture": [
+      "int", "address"
+    ],
+    "ritual_set_15QGestureManager13ObjectGesture7gesture": [
+      "nothing", "address", "int"
+    ]
+  }
+}

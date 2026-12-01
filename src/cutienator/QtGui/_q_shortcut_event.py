@@ -42,6 +42,10 @@ class QShortcutEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QShortcutEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QShortcutEvent around as a copy, so every C++ QShortcutEvent
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -56,8 +60,8 @@ class QShortcutEvent(QEvent):
 
   - Qt's 'QShortcutEvent &QShortcutEvent::operator=(const QShortcutEvent
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QShortcutEvent::~QShortcutEvent()': the destructor: Python never
-    removes a C++ QShortcutEvent.
+  - Qt's 'QShortcutEvent::~QShortcutEvent()': the destructor: Python removes
+    its C++ QShortcutEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -74,7 +78,8 @@ class QShortcutEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QShortcutEvent.
+  - A function giving a QShortcutEvent back gives a copy the ritual made for
+    Python, in a new cute QShortcutEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +104,11 @@ class QShortcutEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QShortcutEvent'
+
+  #  Qt's '~QShortcutEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QShortcutEvent behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN14QShortcutEventD1Ev'
 
   #  Fallback Variables
 
@@ -252,6 +262,18 @@ class QShortcutEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShortcutEvent:
+    """
+    Gives a new QShortcutEvent made by Qt's copy constructor: a C++
+    QShortcutEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QShortcutEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QShortcutEvent:
+    """As '__copy__': C++ copies a QShortcutEvent whole."""
+    return QShortcutEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,12 +290,12 @@ class QShortcutEvent(QEvent):
     ----------
 
     a0 : QShortcutEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QShortcutEvent, which stays
+      Python's own.
     """
     #  QShortcutEvent::QShortcutEvent(const QShortcutEvent &a0)
     self._noteCreation(QShortcutEvent, lambda: Rituals.call(
-        'ritual_ZN14QShortcutEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN14QShortcutEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QKeySequence, int)

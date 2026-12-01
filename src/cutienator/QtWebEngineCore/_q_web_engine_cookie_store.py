@@ -480,6 +480,9 @@ class QWebEngineCookieStore(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineCookieStore'
+  #  The signals Qt declares in QWebEngineCookieStore, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('cookieAdded', 'cookieRemoved')
 
   #  A C++ QWebEngineCookieStore Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

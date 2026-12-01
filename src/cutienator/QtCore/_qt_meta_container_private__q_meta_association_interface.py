@@ -48,7 +48,11 @@ class QMetaAssociationInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   No function of Qt's QtMetaContainerPrivate::QMetaAssociationInterface yet.
   It can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's QtMetaContainerPrivate::QMetaAssociationInterface that Python can read
-  are attributes, 2 in all: 'keyMetaType', 'mappedMetaType'; see the section
+  are attributes, 15 in all: 'keyMetaType', 'mappedMetaType', 'insertKeyFn',
+  'removeKeyFn', 'containsKeyFn', 'mappedAtKeyFn', 'setMappedAtKeyFn',
+  'createIteratorAtKeyFn', 'createConstIteratorAtKeyFn', 'keyAtIteratorFn',
+  'keyAtConstIteratorFn', 'mappedAtIteratorFn', 'mappedAtConstIteratorFn',
+  'setMappedAtIteratorFn', 'eraseKeyAtIteratorFn'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -58,45 +62,49 @@ class QMetaAssociationInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     ~QMetaAssociationInterface()': the destructor: Python removes its C++
     QtMetaContainerPrivate::QMetaAssociationInterface by it, and has no other
     use for it.
-  - Qt's 'reads the data member InsertKeyFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::insertKeyFn': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member RemoveKeyFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::removeKeyFn': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member ContainsKeyFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::containsKeyFn': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member MappedAtKeyFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtKeyFn': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member SetMappedAtKeyFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::setMappedAtKeyFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CreateIteratorAtKeyFn
+  - Qt's 'writes the data member InsertKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::insertKeyFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member RemoveKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::removeKeyFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ContainsKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::containsKeyFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member MappedAtKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtKeyFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SetMappedAtKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::setMappedAtKeyFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CreateIteratorAtKeyFn
     QtMetaContainerPrivate::QMetaAssociationInterface::
-    createIteratorAtKeyFn': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CreateConstIteratorAtKeyFn
+    createIteratorAtKeyFn': a data member of a type Python has no way to hand
+    over yet.
+  - Qt's 'writes the data member CreateConstIteratorAtKeyFn
     QtMetaContainerPrivate::QMetaAssociationInterface::
-    createConstIteratorAtKeyFn': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member KeyAtIteratorFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::keyAtIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member KeyAtIteratorFn
+    createConstIteratorAtKeyFn': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member KeyAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::keyAtIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member KeyAtIteratorFn
     QtMetaContainerPrivate::QMetaAssociationInterface::keyAtConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member MappedAtIteratorFn
-    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member MappedAtIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member MappedAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member MappedAtIteratorFn
     QtMetaContainerPrivate::QMetaAssociationInterface::
-    mappedAtConstIteratorFn': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member SetMappedAtIteratorFn
+    mappedAtConstIteratorFn': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member SetMappedAtIteratorFn
     QtMetaContainerPrivate::QMetaAssociationInterface::
-    setMappedAtIteratorFn': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member EraseKeyAtIteratorFn
+    setMappedAtIteratorFn': a data member of a type Python has no way to hand
+    over yet.
+  - Qt's 'writes the data member EraseKeyAtIteratorFn
     QtMetaContainerPrivate::QMetaAssociationInterface::eraseKeyAtIteratorFn':
-    gives a type Python has no way to take yet.
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -151,6 +159,19 @@ class QMetaAssociationInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   #  changed has no function writing it, and writing it is refused.
   keyMetaType = Field()
   mappedMetaType = Field()
+  insertKeyFn = Field()
+  removeKeyFn = Field()
+  containsKeyFn = Field()
+  mappedAtKeyFn = Field()
+  setMappedAtKeyFn = Field()
+  createIteratorAtKeyFn = Field()
+  createConstIteratorAtKeyFn = Field()
+  keyAtIteratorFn = Field()
+  keyAtConstIteratorFn = Field()
+  mappedAtIteratorFn = Field()
+  mappedAtConstIteratorFn = Field()
+  setMappedAtIteratorFn = Field()
+  eraseKeyAtIteratorFn = Field()
 
   #  Virtual Variables
 
@@ -185,6 +206,196 @@ class QMetaAssociationInterface(QtMetaContainerPrivate.QMetaContainerInterface):
         'ppedMetaType',
     )
     return QtPrivate.QMetaTypeInterface._cuteAt(address)
+
+  @insertKeyFn.GET
+  def _getInsertKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::InsertKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::insertKeyFn'.
+    """
+    #  reads the data member InsertKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::insertKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface11in'
+        'sertKeyFn',
+    )
+
+  @removeKeyFn.GET
+  def _getRemoveKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::RemoveKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::removeKeyFn'.
+    """
+    #  reads the data member RemoveKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::removeKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface11re'
+        'moveKeyFn',
+    )
+
+  @containsKeyFn.GET
+  def _getContainsKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::ContainsKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::containsKeyFn'.
+    """
+    #  reads the data member ContainsKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::containsKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface13co'
+        'ntainsKeyFn',
+    )
+
+  @mappedAtKeyFn.GET
+  def _getMappedAtKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::MappedAtKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtKeyFn'.
+    """
+    #  reads the data member MappedAtKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface13ma'
+        'ppedAtKeyFn',
+    )
+
+  @setMappedAtKeyFn.GET
+  def _getSetMappedAtKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::SetMappedAtKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::setMappedAtKeyFn'.
+    """
+    #  reads the data member SetMappedAtKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      setMappedAtKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface16se'
+        'tMappedAtKeyFn',
+    )
+
+  @createIteratorAtKeyFn.GET
+  def _getCreateIteratorAtKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::CreateIteratorAtKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::createIteratorAtKeyFn'.
+    """
+    #  reads the data member CreateIteratorAtKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      createIteratorAtKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface21cr'
+        'eateIteratorAtKeyFn',
+    )
+
+  @createConstIteratorAtKeyFn.GET
+  def _getCreateConstIteratorAtKeyFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::CreateConstIteratorAtKeyFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::createConstIteratorAtKeyFn'.
+    """
+    #  reads the data member CreateConstIteratorAtKeyFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      createConstIteratorAtKeyFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface26cr'
+        'eateConstIteratorAtKeyFn',
+    )
+
+  @keyAtIteratorFn.GET
+  def _getKeyAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::KeyAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::keyAtIteratorFn'.
+    """
+    #  reads the data member KeyAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::keyAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface15ke'
+        'yAtIteratorFn',
+    )
+
+  @keyAtConstIteratorFn.GET
+  def _getKeyAtConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::KeyAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::keyAtConstIteratorFn'.
+    """
+    #  reads the data member KeyAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      keyAtConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface20ke'
+        'yAtConstIteratorFn',
+    )
+
+  @mappedAtIteratorFn.GET
+  def _getMappedAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::MappedAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtIteratorFn'.
+    """
+    #  reads the data member MappedAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      mappedAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface18ma'
+        'ppedAtIteratorFn',
+    )
+
+  @mappedAtConstIteratorFn.GET
+  def _getMappedAtConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::MappedAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::mappedAtConstIteratorFn'.
+    """
+    #  reads the data member MappedAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      mappedAtConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface23ma'
+        'ppedAtConstIteratorFn',
+    )
+
+  @setMappedAtIteratorFn.GET
+  def _getSetMappedAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::SetMappedAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::setMappedAtIteratorFn'.
+    """
+    #  reads the data member SetMappedAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      setMappedAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface21se'
+        'tMappedAtIteratorFn',
+    )
+
+  @eraseKeyAtIteratorFn.GET
+  def _getEraseKeyAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaAssociationInterface::EraseKeyAtIteratorFn
+    QtMetaContainerPrivate::QMetaAssociationInterface::eraseKeyAtIteratorFn'.
+    """
+    #  reads the data member EraseKeyAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaAssociationInterface::
+    #      eraseKeyAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface20er'
+        'aseKeyAtIteratorFn',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

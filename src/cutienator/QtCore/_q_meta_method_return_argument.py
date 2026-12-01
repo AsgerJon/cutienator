@@ -39,8 +39,8 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QMetaMethodReturnArgument yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QMetaMethodReturnArgument that Python can read are attributes, 2 in all:
-  'metaType', 'name'; see the section 'NAMESPACE'.
+  QMetaMethodReturnArgument that Python can read are attributes, 3 in all:
+  'metaType', 'name', 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +48,8 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMetaMethodReturnArgument::~QMetaMethodReturnArgument()': the
     destructor: Python removes its C++ QMetaMethodReturnArgument by it, and
     has no other use for it.
-  - Qt's 'reads the data member void * QMetaMethodReturnArgument::data':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QMetaMethodReturnArgument::data': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,6 +94,7 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   metaType = Field()
   name = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -122,6 +123,14 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
     #  reads the data member const char * QMetaMethodReturnArgument::name
     chars = self.uglySide.call('ritual_get_25QMetaMethodReturnArgument4name')
     return None if not chars else ctypes.string_at(chars).decode()
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QMetaMethodReturnArgument::data'.
+    """
+    #  reads the data member void * QMetaMethodReturnArgument::data
+    return self.uglySide.call('ritual_get_25QMetaMethodReturnArgument4data')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

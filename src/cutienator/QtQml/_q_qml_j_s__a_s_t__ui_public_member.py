@@ -19,53 +19,42 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class UiPublicMember(CuteMixin, metaclass=MetaCute):
+class UiPublicMember(QQmlJS.AST.UiObjectMember):
   """
   The cute side of Qt's QQmlJS::AST::UiPublicMember: a plain Python object
   standing in front of one C++ QQmlJS::AST::UiPublicMember.
+
+  It is built on the cute 'QQmlJS::AST::UiObjectMember', as Qt's
+  QQmlJS::AST::UiPublicMember is built on Qt's QQmlJS::AST::UiObjectMember,
+  and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::UiPublicMember that has a ritual and
-  that Python can call so far, 17 names in all: 'firstSourceLocation',
-  'lastSourceLocation', 'defaultToken', 'isDefaultMember', 'requiredToken',
-  'isRequired', 'readonlyToken', 'isReadonly', 'finalToken', 'isFinal',
-  'overrideToken', 'isOverride', 'virtualToken', 'isVirtual',
-  'setAttributes', 'propertyToken', 'setPropertyToken'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJS::AST::UiPublicMember that Python can read are attributes, 12 in all:
-  'hasAttributes', 'typeModifier', 'memberType', 'name', 'parameters',
-  'typeModifierToken', 'typeToken', 'identifierToken', 'colonToken',
-  'semicolonToken', 'lparenToken', 'rparenToken'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::UiPublicMember::UiPublicMember(UiQualifiedId
-    *memberType, QStringView name, Statement *statement)': names
-    'QQmlJS::AST::Statement', which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::UiPublicMember::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member Statement *
-    QQmlJS::AST::UiPublicMember::statement': gives 'QQmlJS::AST::Statement',
-    which has no cute class yet.
-  - Qt's 'reads the data member UiObjectMember *
-    QQmlJS::AST::UiPublicMember::binding': gives
-    'QQmlJS::AST::UiObjectMember', which has no cute class yet.
+  that Python can call so far, 18 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation', 'defaultToken',
+  'isDefaultMember', 'requiredToken', 'isRequired', 'readonlyToken',
+  'isReadonly', 'finalToken', 'isFinal', 'overrideToken', 'isOverride',
+  'virtualToken', 'isVirtual', 'setAttributes', 'propertyToken',
+  'setPropertyToken'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiPublicMember that Python can read
+  are attributes, 14 in all: 'hasAttributes', 'typeModifier', 'memberType',
+  'name', 'statement', 'binding', 'parameters', 'typeModifierToken',
+  'typeToken', 'identifierToken', 'colonToken', 'semicolonToken',
+  'lparenToken', 'rparenToken'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -78,9 +67,6 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::UiPublicMember.
-  - Each name of Qt's QQmlJS::AST::UiPublicMember that has no cute function
-    yet, 'accept0', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +95,8 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
   typeModifier = Field()
   memberType = Field()
   name = Field()
+  statement = Field()
+  binding = Field()
   parameters = Field()
   typeModifierToken = Field()
   typeToken = Field()
@@ -166,6 +154,32 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member QStringView QQmlJS::AST::UiPublicMember::name
     return self.uglySide.call('ritual_get_6QQmlJS3AST14UiPublicMember4name')
+
+  @statement.GET
+  def _getStatement(self) -> Optional[QQmlJS.AST.Statement]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Statement *
+    QQmlJS::AST::UiPublicMember::statement'.
+    """
+    #  reads the data member Statement *
+    #      QQmlJS::AST::UiPublicMember::statement
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember9statement',
+    )
+    return QQmlJS.AST.Statement._cuteAt(address)
+
+  @binding.GET
+  def _getBinding(self) -> Optional[QQmlJS.AST.UiObjectMember]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiObjectMember *
+    QQmlJS::AST::UiPublicMember::binding'.
+    """
+    #  reads the data member UiObjectMember *
+    #      QQmlJS::AST::UiPublicMember::binding
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember7binding',
+    )
+    return QQmlJS.AST.UiObjectMember._cuteAt(address)
 
   @parameters.GET
   def _getParameters(self) -> Optional[QQmlJS.AST.UiParameterList]:
@@ -612,6 +626,39 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
     #  writes the data member QStringView QQmlJS::AST::UiPublicMember::name
     self.uglySide.call('ritual_set_6QQmlJS3AST14UiPublicMember4name', value)
 
+  @statement.SET
+  def _setStatement(self, value: QQmlJS.AST.Statement) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Statement *
+    QQmlJS::AST::UiPublicMember::statement'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Statement, NoneType)):
+      raise TypeException('statement', value, QQmlJS.AST.Statement, NoneType)
+    #  writes the data member Statement *
+    #      QQmlJS::AST::UiPublicMember::statement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember9statement',
+        self._addressOf(value),
+    )
+
+  @binding.SET
+  def _setBinding(self, value: QQmlJS.AST.UiObjectMember) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiObjectMember *
+    QQmlJS::AST::UiPublicMember::binding'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiObjectMember, NoneType)):
+      raise TypeException(
+          'binding', value, QQmlJS.AST.UiObjectMember, NoneType)
+    #  writes the data member UiObjectMember *
+    #      QQmlJS::AST::UiPublicMember::binding
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember7binding',
+        self._addressOf(value),
+    )
+
   @parameters.SET
   def _setParameters(self, value: QQmlJS.AST.UiParameterList) -> None:
     """
@@ -846,6 +893,68 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
         self._addressOf(pool), self._addressOf(memberType), name,
     ))
 
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiQualifiedId'], str,
+      WAIT['QQmlJS.AST.Statement'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiQualifiedId'], str,
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, str, WAIT['QQmlJS.AST.Statement'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str, NoneType)
+  @overload(
+      NoneType, WAIT['QQmlJS.AST.UiQualifiedId'], str,
+      WAIT['QQmlJS.AST.Statement'],
+  )
+  @overload(NoneType, WAIT['QQmlJS.AST.UiQualifiedId'], str, NoneType)
+  @overload(NoneType, NoneType, str, WAIT['QQmlJS.AST.Statement'])
+  @overload(NoneType, NoneType, str, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      memberType: Optional[QQmlJS.AST.UiQualifiedId],
+      name: str,
+      statement: Optional[QQmlJS.AST.Statement],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::UiPublicMember::UiPublicMember(UiQualifiedId *memberType,
+    QStringView name, Statement *statement)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uipublicmember.html#UiPublicMember
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    memberType : Optional[QQmlJS.AST.UiQualifiedId]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    statement : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlJS::AST::UiPublicMember::UiPublicMember(UiQualifiedId *memberType,
+    #      QStringView name, Statement *statement)
+    self._noteCreation(UiPublicMember, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST14UiPublicMemberC1EPNS0_13UiQualifiedIdE11QStr'
+        'ingViewPNS0_9StatementE',
+        self._addressOf(pool), self._addressOf(memberType), name,
+        self._addressOf(statement),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -866,13 +975,28 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::UiPublicMember::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+    Calls Qt's 'void QQmlJS::AST::UiPublicMember::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uipublicmember.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiPublicMember.accept0' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::UiPublicMember::accept0(BaseVisitor *visitor)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")
+    #  void QQmlJS::AST::UiPublicMember::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST14UiPublicMember7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST14UiPublicMember7accept0EPNS0_11BaseVisi'
+          'torE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

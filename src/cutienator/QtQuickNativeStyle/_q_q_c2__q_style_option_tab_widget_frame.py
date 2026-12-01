@@ -21,15 +21,19 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteNum
 from ..occult import Rituals
 from . import QQC2
 
 
-class QStyleOptionTabWidgetFrame(CuteMixin, metaclass=MetaCute):
+class QStyleOptionTabWidgetFrame(QQC2.QStyleOption):
   """
   The cute side of Qt's QQC2::QStyleOptionTabWidgetFrame: a plain Python
   object standing in front of one C++ QQC2::QStyleOptionTabWidgetFrame.
+
+  It is built on the cute 'QQC2::QStyleOption', as Qt's
+  QQC2::QStyleOptionTabWidgetFrame is built on Qt's QQC2::QStyleOption, and
+  has everything that class has.
 
   C++ hands a QQC2::QStyleOptionTabWidgetFrame around as a copy, so every C++
   QQC2::QStyleOptionTabWidgetFrame behind a cute one is Python's own: it is

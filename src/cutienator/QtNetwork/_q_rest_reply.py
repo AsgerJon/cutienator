@@ -14,14 +14,19 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QJsonDocument, QJsonParseError
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QJsonParseError = WAIT['QJsonParseError']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,11 +42,11 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRestReply that has a ritual and that Python can
-  call so far, 10 names in all: 'swap', 'networkReply', 'readBody',
-  'readText', 'isSuccess', 'httpStatus', 'isHttpStatusSuccess', 'hasError',
-  'error', 'errorString'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QRestReply that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  call so far, 11 names in all: 'swap', 'networkReply', 'readJson',
+  'readBody', 'readText', 'isSuccess', 'httpStatus', 'isHttpStatusSuccess',
+  'hasError', 'error', 'errorString'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QRestReply that Python can read
+  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +57,6 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QRestReply &QRestReply::operator=(QRestReply &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError
-    *error)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, const QRestReply &reply)': an
     operator between other classes, written inside this one.
 
@@ -72,9 +75,6 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRestReply.
-  - Each name of Qt's QRestReply that has no cute function yet, 'readJson',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +295,44 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QRestReply4swapERS_', self._addressOf(other),
     )
 
+  @overload()
+  @overload(QJsonParseError)
+  @overload(NoneType)
+  def readJson(
+      self,
+      error: Optional[QJsonParseError] = None,
+  ) -> Optional[QJsonDocument]:
+    """
+    Calls Qt's 'std::optional<QJsonDocument>
+    QRestReply::readJson(QJsonParseError *error)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrestreply.html#readJson
+
+    Parameters
+    ----------
+
+    error : Optional[QJsonParseError]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QJsonDocument]
+      A new cute QJsonDocument around the copy Qt gave back. Python owns it.
+      None where Qt gave back none.
+    """
+    #  std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError
+    #      *error)
+    address = self.uglySide.call(
+        'ritual_ZN10QRestReply8readJsonEP15QJsonParseError',
+        self._addressOf(error),
+    )
+    if address is None:
+      return None
+    from ..QtCore import QJsonDocument
+    return QJsonDocument._cuteOwning(address)
+
   def readBody(self) -> QByteArray:
     """
     Calls Qt's 'QByteArray QRestReply::readBody()'.
@@ -326,14 +364,3 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     """
     #  QString QRestReply::readText()
     return self.uglySide.call('ritual_ZN10QRestReply8readTextEv')
-
-  @staticmethod
-  def readJson(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError
-    *error)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRestReply.readJson' has no cute function yet. Qt's "
-        "'std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError "
-        "*error)': gives a type Python has no way to take yet.")

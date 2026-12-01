@@ -72,8 +72,9 @@ class QItemSelectionModel(QObject):
     what 'const QAbstractItemModel *QItemSelectionModel::model() const'
     takes.
   - Qt's 'QBindable<QAbstractItemModel *>
-    QItemSelectionModel::bindableModel()': gives a type Python has no way to
-    take yet.
+    QItemSelectionModel::bindableModel()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -177,6 +178,12 @@ class QItemSelectionModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QItemSelectionModel'
+  #  The signals Qt declares in QItemSelectionModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'selectionChanged', 'currentChanged', 'currentRowChanged',
+      'currentColumnChanged', 'modelChanged',
+  )
 
   #  A C++ QItemSelectionModel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1075,11 +1082,14 @@ class QItemSelectionModel(QObject):
   def bindableModel(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractItemModel *>
-    QItemSelectionModel::bindableModel()': gives a type Python has no way to
-    take yet.
+    QItemSelectionModel::bindableModel()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractItemModel *>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QItemSelectionModel.bindableModel' has no cute function yet. Qt's "
         "'QBindable<QAbstractItemModel *> "
-        "QItemSelectionModel::bindableModel()': gives a type Python has no "
-        "way to take yet.")
+        "QItemSelectionModel::bindableModel()': gives a binding of Qt's "
+        "properties, 'QBindable<QAbstractItemModel *>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

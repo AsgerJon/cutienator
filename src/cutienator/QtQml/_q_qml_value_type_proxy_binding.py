@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,19 +47,24 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
   QQmlValueTypeProxyBinding is built on Qt's QQmlAbstractBinding, and has
   everything that class has.
 
+  C++ hands a QQmlValueTypeProxyBinding around as a copy, so every C++
+  QQmlValueTypeProxyBinding behind a cute one is Python's own: it is removed,
+  by the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
   Every function of Qt's QQmlValueTypeProxyBinding that has a ritual and that
   Python can call so far, 5 names in all: 'subBindings', 'binding',
-  'removeBindings', 'setEnabled', 'kind'. It can be made from Python, in 1
-  way; see '__init__'.
+  'removeBindings', 'setEnabled', 'kind'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlValueTypeProxyBinding::~QQmlValueTypeProxyBinding()': the
-    destructor: Python never removes a C++ QQmlValueTypeProxyBinding.
+    destructor: Python removes its C++ QQmlValueTypeProxyBinding by it, and
+    has no other use for it.
 
   What to expect
   --------------
@@ -70,7 +76,8 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QQmlValueTypeProxyBinding.
+  - A function giving a QQmlValueTypeProxyBinding back gives a copy the
+    ritual made for Python, in a new cute QQmlValueTypeProxyBinding.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,6 +96,11 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlValueTypeProxyBinding'
+
+  #  Qt's '~QQmlValueTypeProxyBinding()'. Naming it makes this a value class:
+  #  Python owns every C++ QQmlValueTypeProxyBinding behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN25QQmlValueTypeProxyBindingD1Ev'
 
   #  Fallback Variables
 
@@ -220,6 +232,18 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlValueTypeProxyBinding:
+    """
+    Gives a new QQmlValueTypeProxyBinding made by Qt's copy constructor: a
+    C++ QQmlValueTypeProxyBinding of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QQmlValueTypeProxyBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlValueTypeProxyBinding:
+    """As '__copy__': C++ copies a QQmlValueTypeProxyBinding whole."""
+    return QQmlValueTypeProxyBinding(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +280,29 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
         'ritual_ZN25QQmlValueTypeProxyBindingC1EP7QObject17QQmlPropertyInde'
         'x',
         self._addressOf(o, 'QObject'), self._valueOf(coreIndex),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlValueTypeProxyBinding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlValueTypeProxyBinding::QQmlValueTypeProxyBinding(const
+    QQmlValueTypeProxyBinding &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeproxybinding.html
+
+    Parameters
+    ----------
+
+    other : QQmlValueTypeProxyBinding
+      Passed on as a value: Qt reads the C++ QQmlValueTypeProxyBinding, which
+      stays Python's own.
+    """
+    #  QQmlValueTypeProxyBinding::QQmlValueTypeProxyBinding(const
+    #      QQmlValueTypeProxyBinding &other)
+    self._noteCreation(QQmlValueTypeProxyBinding, lambda: Rituals.call(
+        'ritual_ZN25QQmlValueTypeProxyBindingC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

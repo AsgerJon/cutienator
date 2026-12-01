@@ -26,7 +26,7 @@ from ..QtCore import QObjectPrivate
 from . import QHttpNetworkHeaderPrivate, QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice, QUrl
   from . import QByteDataBuffer
@@ -60,34 +60,31 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
   -----------
 
   Every function of Qt's QHttpNetworkReplyPrivate that has a ritual and that
-  Python can call so far, 21 names in all: 'readStatus', 'parseStatus',
+  Python can call so far, 22 names in all: 'readStatus', 'parseStatus',
   'readHeader', 'parseHeader', 'appendHeaderField', 'readBody',
-  'readBodyFast', 'clear', 'clearHttpLayerInformation', 'readReplyBodyRaw',
-  'readReplyBodyChunked', 'getChunkSize', 'isRedirecting',
-  'shouldEmitSignals', 'expectContent', 'eraseData', 'bytesAvailable',
-  'isChunked', 'isConnectionCloseEnabled', 'isCompressed',
+  'readBodyVeryFast', 'readBodyFast', 'clear', 'clearHttpLayerInformation',
+  'readReplyBodyRaw', 'readReplyBodyChunked', 'getChunkSize',
+  'isRedirecting', 'shouldEmitSignals', 'expectContent', 'eraseData',
+  'bytesAvailable', 'isChunked', 'isConnectionCloseEnabled', 'isCompressed',
   'removeAutoDecompressHeader'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QHttpNetworkReplyPrivate that Python
-  can read are attributes, 24 in all: 'request', 'ssl', 'errorString',
+  can read are attributes, 25 in all: 'request', 'ssl', 'errorString',
   'bodyLength', 'contentRead', 'totalProgress', 'fragment',
   'chunkedTransferEncoding', 'connectionCloseEnabled',
   'forceConnectionCloseEnabled', 'lastChunkRead', 'currentChunkSize',
   'currentChunkRead', 'readBufferMaxSize', 'totallyUploadedData',
   'removedContentLength', 'httpErrorCode', 'autoDecompress', 'responseData',
   'requestIsPrepared', 'pipeliningUsed', 'h2Used', 'downstreamLimited',
-  'redirectUrl'; see the section 'NAMESPACE'.
+  'userProvidedDownloadBuffer', 'redirectUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QHttpNetworkReplyPrivate::~QHttpNetworkReplyPrivate()': the
     destructor: Python never removes a C++ QHttpNetworkReplyPrivate.
-  - Qt's 'qint64 QHttpNetworkReplyPrivate::readBodyVeryFast(QIODevice
-    *socket, char *b)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-  - Qt's 'reads the data member char *
-    QHttpNetworkReplyPrivate::userProvidedDownloadBuffer': gives 'char',
-    which has no cute class yet.
+  - Qt's 'writes the data member char *
+    QHttpNetworkReplyPrivate::userProvidedDownloadBuffer': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -100,9 +97,6 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHttpNetworkReplyPrivate.
-  - Each name of Qt's QHttpNetworkReplyPrivate that has no cute function yet,
-    'readBodyVeryFast', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpNetworkReplyPrivate, each a class in
@@ -182,6 +176,7 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
   pipeliningUsed = Field()
   h2Used = Field()
   downstreamLimited = Field()
+  userProvidedDownloadBuffer = Field()
   redirectUrl = Field()
 
   #  Virtual Variables
@@ -451,6 +446,18 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     #  reads the data member bool QHttpNetworkReplyPrivate::downstreamLimited
     return self.uglySide.call(
         'ritual_get_24QHttpNetworkReplyPrivate17downstreamLimited',
+    )
+
+  @userProvidedDownloadBuffer.GET
+  def _getUserProvidedDownloadBuffer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char *
+    QHttpNetworkReplyPrivate::userProvidedDownloadBuffer'.
+    """
+    #  reads the data member char *
+    #      QHttpNetworkReplyPrivate::userProvidedDownloadBuffer
+    return self.uglySide.call(
+        'ritual_get_24QHttpNetworkReplyPrivate26userProvidedDownloadBuffer',
     )
 
   @redirectUrl.GET
@@ -1065,6 +1072,39 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
         self._addressOf(socket), self._addressOf(out),
     )
 
+  @overload(QIODevice, object)
+  @overload(NoneType, object)
+  def readBodyVeryFast(self, socket: Optional[QIODevice], b: object) -> int:
+    """
+    Calls Qt's 'qint64 QHttpNetworkReplyPrivate::readBodyVeryFast(QIODevice
+    *socket, char *b)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkreplyprivate.html#readBodyVeryFast
+
+    Parameters
+    ----------
+
+    socket : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    b : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  qint64 QHttpNetworkReplyPrivate::readBodyVeryFast(QIODevice *socket,
+    #      char *b)
+    b = self._memoryOf(b, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN24QHttpNetworkReplyPrivate16readBodyVeryFastEP9QIODeviceP'
+        'c',
+        self._addressOf(socket), b[0],
+    )
+
   @overload(QIODevice, QByteDataBuffer)
   @overload(QIODevice, NoneType)
   @overload(NoneType, QByteDataBuffer)
@@ -1298,17 +1338,3 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     self.uglySide.call(
         'ritual_ZN24QHttpNetworkReplyPrivate26removeAutoDecompressHeaderEv',
     )
-
-  @staticmethod
-  def readBodyVeryFast(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QHttpNetworkReplyPrivate::readBodyVeryFast(QIODevice
-    *socket, char *b)': takes the address of numbers Qt writes, 'char', and
-    Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkReplyPrivate.readBodyVeryFast' has no cute function "
-        "yet. Qt's 'qint64 "
-        "QHttpNetworkReplyPrivate::readBodyVeryFast(QIODevice *socket, char "
-        "*b)': takes the address of numbers Qt writes, 'char', and Python "
-        "cannot know how many Qt writes there.")

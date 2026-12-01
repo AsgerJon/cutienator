@@ -25,9 +25,9 @@ from ..QtCore import QSharedData
 from . import QtProtobufPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArrayView, QMetaObject
+  from ..QtCore import QByteArrayView, QMetaObject, QMetaProperty
   from . import QProtobufMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -58,11 +58,11 @@ class QProtobufMessagePrivate(QSharedData):
   -----------
 
   Every function of Qt's QProtobufMessagePrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'propertyIndex',
-  'storeUnknownEntry', 'get'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QProtobufMessagePrivate that Python
-  can read are attributes, 2 in all: 'metaObject', 'ordering'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'propertyIndex',
+  'storeUnknownEntry', 'metaProperty', 'get'. It can be made from Python, in
+  3 ways; see '__init__'. The data members of Qt's QProtobufMessagePrivate
+  that Python can read are attributes, 2 in all: 'metaObject', 'ordering';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,13 +70,6 @@ class QProtobufMessagePrivate(QSharedData):
   - Qt's 'QProtobufMessagePrivate::~QProtobufMessagePrivate()': the
     destructor: Python removes its C++ QProtobufMessagePrivate by it, and has
     no other use for it.
-  - Qt's 'std::optional<QMetaProperty>
-    QProtobufMessagePrivate::metaProperty(QAnyStringView name) const': gives
-    a type Python has no way to take yet.
-  - Qt's 'std::optional<QMetaProperty>
-    QProtobufMessagePrivate::metaProperty(QtProtobufPrivate::
-    QProtobufFieldInfo ord) const': gives a type Python has no way to take
-    yet.
   - Qt's 'const QProtobufMessagePrivate *QProtobufMessagePrivate::get(const
     QProtobufMessage *message)': takes in Python what
     'QProtobufMessagePrivate *QProtobufMessagePrivate::get(QProtobufMessage
@@ -99,9 +92,6 @@ class QProtobufMessagePrivate(QSharedData):
     is as in C++.
   - A function giving a QProtobufMessagePrivate back gives a copy the ritual
     made for Python, in a new cute QProtobufMessagePrivate.
-  - Each name of Qt's QProtobufMessagePrivate that has no cute function yet,
-    'metaProperty', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,6 +257,79 @@ class QProtobufMessagePrivate(QSharedData):
         propertyName,
     )
 
+  @overload(str)
+  def metaProperty(self, name: str) -> Optional[QMetaProperty]:
+    """
+    Calls Qt's 'std::optional<QMetaProperty>
+    QProtobufMessagePrivate::metaProperty(QAnyStringView name) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessageprivate.html#metaProperty
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QMetaProperty]
+      A new cute QMetaProperty around the copy Qt gave back. Python owns it.
+      None where Qt gave back none.
+    """
+    #  std::optional<QMetaProperty>
+    #      QProtobufMessagePrivate::metaProperty(QAnyStringView name) const
+    address = self.uglySide.call(
+        'ritual_ZNK23QProtobufMessagePrivate12metaPropertyE14QAnyStringView',
+        name,
+    )
+    if address is None:
+      return None
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteOwning(address)
+
+  @overload(WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  def metaProperty(
+      self,
+      ord: QtProtobufPrivate.QProtobufFieldInfo,
+  ) -> Optional[QMetaProperty]:
+    """
+    Calls Qt's 'std::optional<QMetaProperty>
+    QProtobufMessagePrivate::metaProperty(QtProtobufPrivate::
+    QProtobufFieldInfo ord) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessageprivate.html#metaProperty
+
+    Parameters
+    ----------
+
+    ord : QtProtobufPrivate.QProtobufFieldInfo
+      Passed on as a value: Qt reads the C++
+      QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QMetaProperty]
+      A new cute QMetaProperty around the copy Qt gave back. Python owns it.
+      None where Qt gave back none.
+    """
+    #  std::optional<QMetaProperty>
+    #      QProtobufMessagePrivate::metaProperty(QtProtobufPrivate::
+    #      QProtobufFieldInfo ord) const
+    address = self.uglySide.call(
+        'ritual_ZNK23QProtobufMessagePrivate12metaPropertyEN17QtProtobufPri'
+        'vate18QProtobufFieldInfoE',
+        self._valueOf(ord),
+    )
+    if address is None:
+      return None
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,23 +493,3 @@ class QProtobufMessagePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def metaProperty(*__, **_) -> Never:
-    """
-    - Qt's 'std::optional<QMetaProperty>
-      QProtobufMessagePrivate::metaProperty(QAnyStringView name) const':
-      gives a type Python has no way to take yet.
-    - Qt's 'std::optional<QMetaProperty>
-      QProtobufMessagePrivate::metaProperty(QtProtobufPrivate::
-      QProtobufFieldInfo ord) const': gives a type Python has no way to take
-      yet.
-    """
-    raise NotImplementedError(
-        "'QProtobufMessagePrivate.metaProperty' has no cute function yet. "
-        "Qt's 'std::optional<QMetaProperty> "
-        "QProtobufMessagePrivate::metaProperty(QAnyStringView name) const': "
-        "gives a type Python has no way to take yet. Qt's "
-        "'std::optional<QMetaProperty> "
-        "QProtobufMessagePrivate::metaProperty(QtProtobufPrivate::QProtobufF"
-        "ieldInfo ord) const': gives a type Python has no way to take yet.")

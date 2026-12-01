@@ -27,6 +27,10 @@ class QShowEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QShowEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QShowEvent around as a copy, so every C++ QShowEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -39,8 +43,8 @@ class QShowEvent(QEvent):
 
   - Qt's 'QShowEvent &QShowEvent::operator=(const QShowEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QShowEvent::~QShowEvent()': the destructor: Python never removes a
-    C++ QShowEvent.
+  - Qt's 'QShowEvent::~QShowEvent()': the destructor: Python removes its C++
+    QShowEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -56,7 +60,8 @@ class QShowEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QShowEvent.
+  - A function giving a QShowEvent back gives a copy the ritual made for
+    Python, in a new cute QShowEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,6 +80,10 @@ class QShowEvent(QEvent):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QShowEvent'
+
+  #  Qt's '~QShowEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QShowEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN10QShowEventD1Ev'
 
   #  Fallback Variables
 
@@ -120,6 +129,17 @@ class QShowEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShowEvent:
+    """
+    Gives a new QShowEvent made by Qt's copy constructor: a C++ QShowEvent of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QShowEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QShowEvent:
+    """As '__copy__': C++ copies a QShowEvent whole."""
+    return QShowEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,12 +156,12 @@ class QShowEvent(QEvent):
     ----------
 
     a0 : QShowEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QShowEvent, which stays Python's
+      own.
     """
     #  QShowEvent::QShowEvent(const QShowEvent &a0)
     self._noteCreation(QShowEvent, lambda: Rituals.call(
-        'ritual_ZN10QShowEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN10QShowEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload()

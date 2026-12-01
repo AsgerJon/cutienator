@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -48,7 +49,7 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's CuboidGeometry that has a ritual and that Python can
-  call so far, 28 names in all: 'metaObject', 'tr', 'xExtent', 'setXExtent',
+  call so far, 30 names in all: 'metaObject', 'tr', 'xExtent', 'setXExtent',
   'yExtent', 'setYExtent', 'zExtent', 'setZExtent', 'yzMeshResolution',
   'setYzMeshResolution', 'xzMeshResolution', 'setXzMeshResolution',
   'xyMeshResolution', 'setXyMeshResolution', 'asynchronous',
@@ -56,12 +57,13 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   'xExtentChanged', 'yExtentChanged', 'zExtentChanged',
   'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
   'xyMeshResolutionChanged', 'asynchronousChanged', 'statusChanged',
-  'scheduleGeometryUpdate'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's CuboidGeometry that Python can read
-  are attributes, 10 in all: 'm_xExtent', 'm_yExtent', 'm_zExtent',
-  'm_yzMeshResolution', 'm_xzMeshResolution', 'm_xyMeshResolution',
-  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
-  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
+  'scheduleGeometryUpdate', 'updateGeometry', 'generateCuboidGeometry'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  CuboidGeometry that Python can read are attributes, 10 in all: 'm_xExtent',
+  'm_yExtent', 'm_zExtent', 'm_yzMeshResolution', 'm_xzMeshResolution',
+  'm_xyMeshResolution', 'm_asynchronous', 'm_status',
+  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,13 +74,6 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'CuboidGeometry::~CuboidGeometry()': the destructor: Python never
     removes a C++ CuboidGeometry.
-  - Qt's 'void CuboidGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'CuboidGeometry::GeometryData', which has no cute
-    class yet.
-  - Qt's 'CuboidGeometry::GeometryData
-    CuboidGeometry::generateCuboidGeometry(float xExtent, float yExtent,
-    float zExtent, QSize yzMeshResolution, QSize xzMeshResolution, QSize
-    xyMeshResolution)': gives a type Python has no way to take yet.
   - Qt's 'void
     CuboidGeometry::generateCuboidGeometryAsync(QPromise<CuboidGeometry::
     GeometryData> &promise, float xExtent, float yExtent, float zExtent,
@@ -106,9 +101,8 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's CuboidGeometry that has no cute function yet,
-    'generateCuboidGeometry', 'generateCuboidGeometryAsync',
-    'updateGeometry', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'generateCuboidGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside CuboidGeometry, each a class in here as in
@@ -123,6 +117,312 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     Ready = Kee[int](1)
     Loading = Kee[int](2)
     Error = Kee[int](3)
+
+  #  The classes Qt writes inside CuboidGeometry, each a class in here as in
+  #  C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's CuboidGeometry::GeometryData: a plain Python object
+    standing in front of one C++ CuboidGeometry::GeometryData.
+
+    C++ hands a CuboidGeometry::GeometryData around as a copy, so every C++
+    CuboidGeometry::GeometryData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's CuboidGeometry::GeometryData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    CuboidGeometry::GeometryData that Python can read are attributes, 4 in
+    all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'CuboidGeometry::GeometryData::~GeometryData()': the destructor:
+      Python removes its C++ CuboidGeometry::GeometryData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ CuboidGeometry::GeometryData is created at the first use, not
+      by 'CuboidGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a CuboidGeometry::GeometryData back gives a copy the
+      ritual made for Python, in a new cute CuboidGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'CuboidGeometry::GeometryData'
+
+    #  Qt's '~CuboidGeometry::GeometryData()'. Naming it makes this a value
+    #  class: Python owns every C++ CuboidGeometry::GeometryData behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN14CuboidGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's CuboidGeometry::GeometryData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      CuboidGeometry::GeometryData::vertexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CuboidGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      CuboidGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_14CuboidGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      CuboidGeometry::GeometryData::indexData' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      CuboidGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      CuboidGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_14CuboidGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      CuboidGeometry::GeometryData::boundsMin' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      CuboidGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      CuboidGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_14CuboidGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      CuboidGeometry::GeometryData::boundsMax' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      CuboidGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      CuboidGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_14CuboidGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      CuboidGeometry::GeometryData::vertexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      CuboidGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_14CuboidGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      CuboidGeometry::GeometryData::indexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      CuboidGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_14CuboidGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      CuboidGeometry::GeometryData::boundsMin'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      CuboidGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_14CuboidGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      CuboidGeometry::GeometryData::boundsMax'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      CuboidGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_14CuboidGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new CuboidGeometry::GeometryData made by Qt's copy constructor:
+      a C++ CuboidGeometry::GeometryData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return CuboidGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a CuboidGeometry::GeometryData whole."""
+      return CuboidGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'CuboidGeometry::GeometryData::GeometryData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/cuboidgeometry-geometrydata.html#GeometryData
+      """
+      #  CuboidGeometry::GeometryData::GeometryData()
+      self._noteCreation(CuboidGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN14CuboidGeometry12GeometryDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: CuboidGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'CuboidGeometry::GeometryData::GeometryData(const
+      CuboidGeometry::GeometryData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/cuboidgeometry-geometrydata.html#GeometryData
+
+      Parameters
+      ----------
+
+      other : CuboidGeometry.GeometryData
+        Passed on as a value: Qt reads the C++ CuboidGeometry::GeometryData,
+        which stays Python's own.
+      """
+      #  CuboidGeometry::GeometryData::GeometryData(const
+      #      CuboidGeometry::GeometryData &other)
+      self._noteCreation(CuboidGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN14CuboidGeometry12GeometryDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +471,65 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(float, float, float, QSize, QSize, QSize)
+  def generateCuboidGeometry(
+      xExtent: float,
+      yExtent: float,
+      zExtent: float,
+      yzMeshResolution: QSize,
+      xzMeshResolution: QSize,
+      xyMeshResolution: QSize,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'CuboidGeometry::GeometryData
+    CuboidGeometry::generateCuboidGeometry(float xExtent, float yExtent,
+    float zExtent, QSize yzMeshResolution, QSize xzMeshResolution, QSize
+    xyMeshResolution)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cuboidgeometry.html#generateCuboidGeometry
+
+    Parameters
+    ----------
+
+    xExtent : float
+      Passed on as it is.
+
+    yExtent : float
+      Passed on as it is.
+
+    zExtent : float
+      Passed on as it is.
+
+    yzMeshResolution : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    xzMeshResolution : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    xyMeshResolution : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute CuboidGeometry::GeometryData around the copy Qt gave back.
+      Python owns it.
+    """
+    #  CuboidGeometry::GeometryData
+    #      CuboidGeometry::generateCuboidGeometry(float xExtent, float
+    #      yExtent, float zExtent, QSize yzMeshResolution, QSize
+    #      xzMeshResolution, QSize xyMeshResolution)
+    address = Rituals.call(
+        'ritual_ZN14CuboidGeometry22generateCuboidGeometryEfff5QSizeS0_S0_',
+        xExtent, yExtent, zExtent, CuteMixin._valueOf(yzMeshResolution),
+        CuteMixin._valueOf(xzMeshResolution),
+        CuteMixin._valueOf(xyMeshResolution),
+    )
+    return CuboidGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +537,13 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'CuboidGeometry'
+  #  The signals Qt declares in CuboidGeometry, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'xExtentChanged', 'yExtentChanged', 'zExtentChanged',
+      'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
+      'xyMeshResolutionChanged', 'asynchronousChanged', 'statusChanged',
+  )
 
   #  A C++ CuboidGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -882,21 +1248,26 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     #  void CuboidGeometry::scheduleGeometryUpdate()
     self.uglySide.call('ritual_ZN14CuboidGeometry22scheduleGeometryUpdateEv')
 
-  @staticmethod
-  def generateCuboidGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'CuboidGeometry::GeometryData
-    CuboidGeometry::generateCuboidGeometry(float xExtent, float yExtent,
-    float zExtent, QSize yzMeshResolution, QSize xzMeshResolution, QSize
-    xyMeshResolution)': gives a type Python has no way to take yet.
+    Calls Qt's 'void CuboidGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/cuboidgeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++ CuboidGeometry::GeometryData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'CuboidGeometry.generateCuboidGeometry' has no cute function yet. "
-        "Qt's 'CuboidGeometry::GeometryData "
-        "CuboidGeometry::generateCuboidGeometry(float xExtent, float "
-        "yExtent, float zExtent, QSize yzMeshResolution, QSize "
-        "xzMeshResolution, QSize xyMeshResolution)': gives a type Python "
-        "has no way to take yet.")
+    #  void CuboidGeometry::updateGeometry(const GeometryData &geometryData)
+    self.uglySide.call(
+        'ritual_ZN14CuboidGeometry14updateGeometryERKNS_12GeometryDataE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generateCuboidGeometryAsync(*__, **_) -> Never:
@@ -917,16 +1288,3 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
         "xyMeshResolution)': names "
         "'QPromise<CuboidGeometry::GeometryData>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void CuboidGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'CuboidGeometry::GeometryData', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'CuboidGeometry.updateGeometry' has no cute function yet. Qt's "
-        "'void CuboidGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'CuboidGeometry::GeometryData', which has "
-        "no cute class yet.")

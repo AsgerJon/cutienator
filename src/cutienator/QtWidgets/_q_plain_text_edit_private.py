@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 from ..QtGui import QTextCursor, QTextOption
 from . import QAbstractScrollAreaPrivate, QPlainTextEdit
 
@@ -53,20 +54,21 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QPlainTextEditPrivate that has a ritual and that
-  Python can call so far, 18 names in all: 'q_func', 'repaintContents',
-  'updatePlaceholderVisibility', 'mapToContents',
-  'verticalScrollbarActionTriggered', 'ensureViewportLayouted', 'pageUpDown',
-  'horizontalOffset', 'verticalOffset', 'sendControlEvent',
-  'updateDefaultTextOption', 'setTopLine', 'setTopBlock', 'ensureVisible',
-  'ensureCursorVisible', 'updateViewport', 'cursorPositionChanged',
-  'placeHolderTextToBeShown'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QPlainTextEditPrivate that Python can
-  read are attributes, 17 in all: 'autoScrollDragPos', 'placeholderText',
-  'control', 'topLineFracture', 'pageUpDownLastCursorY', 'lineWrap',
-  'wordWrap', 'originalOffsetY', 'topLine', 'tabChangesFocus',
-  'showCursorOnInitialShow', 'backgroundVisible', 'centerOnScroll', 'inDrag',
-  'clickCausedFocus', 'pageUpDownLastCursorYIsValid', 'placeholderTextShown';
-  see the section 'NAMESPACE'.
+  Python can call so far, 21 names in all: 'q_func', 'repaintContents',
+  'updatePlaceholderVisibility', 'mapToContents', 'adjustScrollbars',
+  'verticalScrollbarActionTriggered', 'ensureViewportLayouted',
+  'relayoutDocument', 'pageUpDown', 'horizontalOffset', 'verticalOffset',
+  'sendControlEvent', 'updateDefaultTextOption', 'setTopLine', 'setTopBlock',
+  'ensureVisible', 'ensureCursorVisible', 'updateViewport', 'append',
+  'cursorPositionChanged', 'placeHolderTextToBeShown'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlainTextEditPrivate that Python can read are attributes, 17 in all:
+  'autoScrollDragPos', 'placeholderText', 'control', 'topLineFracture',
+  'pageUpDownLastCursorY', 'lineWrap', 'wordWrap', 'originalOffsetY',
+  'topLine', 'tabChangesFocus', 'showCursorOnInitialShow',
+  'backgroundVisible', 'centerOnScroll', 'inDrag', 'clickCausedFocus',
+  'pageUpDownLastCursorYIsValid', 'placeholderTextShown'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,11 +79,10 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   What has no ritual
   ------------------
 
-  5 of the 26 functions Qt declares: 3 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 cannot be
-  called and cannot be called through the meta-object and cannot be copied; 1
-  leans on 'vtable for QPlainTextEditControl', which Qt's source does not
-  mark for use from outside Qt and has no code for that could be taken.
+  2 of the 26 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 1 leans on 'vtable for
+  QPlainTextEditControl', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -95,9 +96,8 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     is as in C++.
   - Python never removes the C++ QPlainTextEditPrivate.
   - Each name of Qt's QPlainTextEditPrivate that has no cute function yet,
-    'adjustScrollbars', 'append', 'modificationChanged', 'relayoutDocument',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'modificationChanged', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -827,6 +827,18 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
         'ritual_ZN21QPlainTextEditPrivate27updatePlaceholderVisibilityEv',
     )
 
+  def adjustScrollbars(self) -> None:
+    """
+    Calls Qt's 'void QPlainTextEditPrivate::adjustScrollbars()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaintexteditprivate.html#adjustScrollbars
+    """
+    #  void QPlainTextEditPrivate::adjustScrollbars()
+    self.uglySide.call(
+        'ritual_ZN21QPlainTextEditPrivate16adjustScrollbarsEv',
+    )
+
   @overload(int)
   def verticalScrollbarActionTriggered(self, action: int) -> None:
     """
@@ -860,6 +872,18 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     #  void QPlainTextEditPrivate::ensureViewportLayouted()
     self.uglySide.call(
         'ritual_ZN21QPlainTextEditPrivate22ensureViewportLayoutedEv',
+    )
+
+  def relayoutDocument(self) -> None:
+    """
+    Calls Qt's 'void QPlainTextEditPrivate::relayoutDocument()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaintexteditprivate.html#relayoutDocument
+    """
+    #  void QPlainTextEditPrivate::relayoutDocument()
+    self.uglySide.call(
+        'ritual_ZN21QPlainTextEditPrivate16relayoutDocumentEv',
     )
 
   @overload(QTextCursor.MoveOperation, QTextCursor.MoveMode)
@@ -997,6 +1021,37 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     #  void QPlainTextEditPrivate::updateViewport()
     self.uglySide.call('ritual_ZN21QPlainTextEditPrivate14updateViewportEv')
 
+  @overload(str)
+  @overload(str, Qt.TextFormat)
+  def append(
+      self,
+      text: str,
+      format: Qt.TextFormat = Qt.TextFormat.AutoText,
+  ) -> None:
+    """
+    Calls Qt's 'void QPlainTextEditPrivate::append(const QString &text,
+    Qt::TextFormat format)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaintexteditprivate.html#append
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    format : Qt.TextFormat
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.TextFormat.AutoText.
+    """
+    #  void QPlainTextEditPrivate::append(const QString &text, Qt::TextFormat
+    #      format)
+    self.uglySide.call(
+        'ritual_ZN21QPlainTextEditPrivate6appendERK7QStringN2Qt10TextFormat'
+        'E',
+        text, format.value,
+    )
+
   def cursorPositionChanged(self) -> None:
     """
     Calls Qt's 'void QPlainTextEditPrivate::cursorPositionChanged()'.
@@ -1008,36 +1063,6 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     self.uglySide.call(
         'ritual_ZN21QPlainTextEditPrivate21cursorPositionChangedEv',
     )
-
-  @staticmethod
-  def adjustScrollbars(*__, **_) -> Never:
-    """
-    Qt's 'void QPlainTextEditPrivate::adjustScrollbars()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type
-    'QPlainTextDocumentLayoutPrivate'.
-    """
-    raise NotImplementedError(
-        "'QPlainTextEditPrivate.adjustScrollbars' has no cute function yet. "
-        "Qt's 'void QPlainTextEditPrivate::adjustScrollbars()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QPlainTextDocumentLayoutPrivate'.")
-
-  @staticmethod
-  def append(*__, **_) -> Never:
-    """
-    Qt's 'void QPlainTextEditPrivate::append(const QString &text,
-    Qt::TextFormat format)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'QPlainTextDocumentLayoutPrivate'.
-    """
-    raise NotImplementedError(
-        "'QPlainTextEditPrivate.append' has no cute function yet. Qt's "
-        "'void QPlainTextEditPrivate::append(const QString &text, "
-        "Qt::TextFormat format)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QPlainTextDocumentLayoutPrivate'.")
 
   @staticmethod
   def modificationChanged(*__, **_) -> Never:
@@ -1060,18 +1085,3 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def relayoutDocument(*__, **_) -> Never:
-    """
-    Qt's 'void QPlainTextEditPrivate::relayoutDocument()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type
-    'QPlainTextDocumentLayoutPrivate'.
-    """
-    raise NotImplementedError(
-        "'QPlainTextEditPrivate.relayoutDocument' has no cute function yet. "
-        "Qt's 'void QPlainTextEditPrivate::relayoutDocument()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QPlainTextDocumentLayoutPrivate'.")

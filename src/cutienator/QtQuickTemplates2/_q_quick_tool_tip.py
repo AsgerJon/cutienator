@@ -53,12 +53,12 @@ class QQuickToolTip(QQuickPopup):
   -----------
 
   Every function of Qt's QQuickToolTip that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'text', 'setText',
+  call so far, 21 names in all: 'metaObject', 'tr', 'text', 'setText',
   'delay', 'setDelay', 'timeout', 'setTimeout', 'setVisible',
   'qmlAttachedProperties', 'textChanged', 'delayChanged', 'timeoutChanged',
   'show', 'hide', 'defaultFont', 'itemChange', 'timerEvent',
-  'accessibleRole', 'accessibilityActiveChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'accessibleRole', 'accessibilityActiveChanged', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +69,8 @@ class QQuickToolTip(QQuickPopup):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickToolTip::qt_qmlMarker_attached()': one of Qt's own inner
     workings.
-  - Qt's 'QQuickToolTipPrivate *QQuickToolTip::d_func()': gives
-    'QQuickToolTipPrivate', which has no cute class yet.
-  - Qt's 'const QQuickToolTipPrivate *QQuickToolTip::d_func() const': gives
-    'QQuickToolTipPrivate', which has no cute class yet.
+  - Qt's 'const QQuickToolTipPrivate *QQuickToolTip::d_func() const': takes
+    in Python what 'QQuickToolTipPrivate *QQuickToolTip::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -196,6 +194,9 @@ class QQuickToolTip(QQuickPopup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickToolTip'
+  #  The signals Qt declares in QQuickToolTip, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('textChanged', 'delayChanged', 'timeoutChanged')
 
   #  Fallback Variables
 
@@ -554,3 +555,19 @@ class QQuickToolTip(QQuickPopup):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQuickToolTip26accessibilityActiveChangedEb'
     self.uglySide.call(ritual, active)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickToolTipPrivate *QQuickToolTip::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktooltip.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickToolTipPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickToolTipPrivate *QQuickToolTip::d_func()
+    return self.uglySide.call('ritual_ZN13QQuickToolTip6d_funcEv')

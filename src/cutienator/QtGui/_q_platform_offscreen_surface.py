@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QPlatformSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QOffscreenSurface, QPlatformScreen, QSurfaceFormat
 else:
@@ -44,18 +44,17 @@ class QPlatformOffscreenSurface(QPlatformSurface):
   -----------
 
   Every function of Qt's QPlatformOffscreenSurface that has a ritual and that
-  Python can call so far, 4 names in all: 'offscreenSurface', 'screen',
-  'format', 'isValid'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'd_func', 'offscreenSurface',
+  'screen', 'format', 'isValid'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPlatformOffscreenSurfacePrivate
-    *QPlatformOffscreenSurface::d_func()': gives
-    'QPlatformOffscreenSurfacePrivate', which has no cute class yet.
   - Qt's 'const QPlatformOffscreenSurfacePrivate
-    *QPlatformOffscreenSurface::d_func() const': gives
-    'QPlatformOffscreenSurfacePrivate', which has no cute class yet.
+    *QPlatformOffscreenSurface::d_func() const': takes in Python what
+    'QPlatformOffscreenSurfacePrivate *QPlatformOffscreenSurface::d_func()'
+    takes.
   - Qt's 'QPlatformOffscreenSurface::~QPlatformOffscreenSurface()': the
     destructor: Python never removes a C++ QPlatformOffscreenSurface.
 
@@ -75,9 +74,6 @@ class QPlatformOffscreenSurface(QPlatformSurface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformOffscreenSurface.
-  - Each name of Qt's QPlatformOffscreenSurface that has no cute function
-    yet, 'd_func', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,21 +256,22 @@ class QPlatformOffscreenSurface(QPlatformSurface):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QPlatformOffscreenSurfacePrivate
-      *QPlatformOffscreenSurface::d_func()': gives
-      'QPlatformOffscreenSurfacePrivate', which has no cute class yet.
-    - Qt's 'const QPlatformOffscreenSurfacePrivate
-      *QPlatformOffscreenSurface::d_func() const': gives
-      'QPlatformOffscreenSurfacePrivate', which has no cute class yet.
+    Calls Qt's 'QPlatformOffscreenSurfacePrivate
+    *QPlatformOffscreenSurface::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformoffscreensurface.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformOffscreenSurfacePrivate *', as a
+      number; None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QPlatformOffscreenSurface.d_func' has no cute function yet. Qt's "
-        "'QPlatformOffscreenSurfacePrivate "
-        "*QPlatformOffscreenSurface::d_func()': gives "
-        "'QPlatformOffscreenSurfacePrivate', which has no cute class yet. "
-        "Qt's 'const QPlatformOffscreenSurfacePrivate "
-        "*QPlatformOffscreenSurface::d_func() const': gives "
-        "'QPlatformOffscreenSurfacePrivate', which has no cute class yet.")
+    #  QPlatformOffscreenSurfacePrivate *QPlatformOffscreenSurface::d_func()
+    return self.uglySide.call(
+        'ritual_ZN25QPlatformOffscreenSurface6d_funcEv',
+    )

@@ -15,20 +15,28 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QDomNode, QDomNodePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QTextStream
+  from . import QDomDocumentPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDomDocumentPrivate = WAIT['QDomDocumentPrivate']
   QTextStream = WAIT['QTextStream']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDomProcessingInstructionPrivate(QDomNodePrivate):
@@ -50,8 +58,7 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
 
   Every function of Qt's QDomProcessingInstructionPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'cloneNode', 'nodeType',
-  'save'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'save'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +67,6 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     'QDomProcessingInstructionPrivate::~QDomProcessingInstructionPrivate()':
     the destructor: Python removes its C++ QDomProcessingInstructionPrivate
     by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  3 of the 7 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -79,9 +81,6 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
   - A function giving a QDomProcessingInstructionPrivate back gives a copy
     the ritual made for Python, in a new cute
     QDomProcessingInstructionPrivate.
-  - Each name of Qt's QDomProcessingInstructionPrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,52 +151,131 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomProcessingInstructionPrivate:
+    """
+    Gives a new QDomProcessingInstructionPrivate made by Qt's copy
+    constructor: a C++ QDomProcessingInstructionPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QDomProcessingInstructionPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomProcessingInstructionPrivate:
+    """As '__copy__': C++ copies a QDomProcessingInstructionPrivate whole."""
+    return QDomProcessingInstructionPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QDomDocumentPrivate, QDomNodePrivate, str, str)
+  @overload(QDomDocumentPrivate, NoneType, str, str)
+  @overload(NoneType, QDomNodePrivate, str, str)
+  @overload(NoneType, NoneType, str, str)
+  def __init__(
+      self,
+      d: Optional[QDomDocumentPrivate],
+      parent: Optional[QDomNodePrivate],
+      target: str,
+      data: str,
+  ) -> None:
     """
-    - Qt's
-      'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate(
-      QDomDocumentPrivate *a0, QDomNodePrivate *parent, const QString
-      &target, const QString &data)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-      QDomNodePrivate*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
-    - Qt's
-      'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate(
-      QDomProcessingInstructionPrivate *n, bool deep)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
-    - Qt's
-      'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate(
-      const QDomProcessingInstructionPrivate &other)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
+    Notes what was given, for Qt's
+    'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate(
+    QDomDocumentPrivate *a0, QDomNodePrivate *parent, const QString &target,
+    const QString &data)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomprocessinginstructionprivate.html
+
+    Parameters
+    ----------
+
+    d : Optional[QDomDocumentPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QDomNodePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : str
+      Passed on as it is: a QString is made of it for the call.
+
+    data : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'QDomProcessingInstructionPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate"
-        "(QDomDocumentPrivate *a0, QDomNodePrivate *parent, const QString "
-        "&target, const QString &data)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate"
-        "(QDomProcessingInstructionPrivate *n, bool deep)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's "
-        "'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate"
-        "(const QDomProcessingInstructionPrivate &other)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+    #  QDomProcessingInstructionPrivate::
+    #      QDomProcessingInstructionPrivate(QDomDocumentPrivate *a0,
+    #      QDomNodePrivate *parent, const QString &target, const QString
+    #      &data)
+    self._noteCreation(
+        QDomProcessingInstructionPrivate, lambda: Rituals.call(
+            'ritual_ZN32QDomProcessingInstructionPrivateC1EP19QDomDocumentP'
+            'rivateP15QDomNodePrivateRK7QStringS6_',
+            self._addressOf(d), self._addressOf(parent), target, data,
+        ))
+
+  @overload(THIS, bool)
+  @overload(NoneType, bool)
+  def __init__(
+      self,
+      n: Optional[QDomProcessingInstructionPrivate],
+      deep: bool,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate(
+    QDomProcessingInstructionPrivate *n, bool deep)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomprocessinginstructionprivate.html
+
+    Parameters
+    ----------
+
+    n : Optional[QDomProcessingInstructionPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    deep : bool
+      Passed on as it is.
+    """
+    #  QDomProcessingInstructionPrivate::
+    #      QDomProcessingInstructionPrivate(QDomProcessingInstructionPrivate
+    #      *n, bool deep)
+    self._noteCreation(
+        QDomProcessingInstructionPrivate, lambda: Rituals.call(
+            'ritual_ZN32QDomProcessingInstructionPrivateC1EPS_b',
+            self._addressOf(n), deep,
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomProcessingInstructionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDomProcessingInstructionPrivate::QDomProcessingInstructionPrivate(const
+    QDomProcessingInstructionPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomprocessinginstructionprivate.html
+
+    Parameters
+    ----------
+
+    other : QDomProcessingInstructionPrivate
+      Passed on as a value: Qt reads the C++
+      QDomProcessingInstructionPrivate, which stays Python's own.
+    """
+    #  QDomProcessingInstructionPrivate::
+    #      QDomProcessingInstructionPrivate(const
+    #      QDomProcessingInstructionPrivate &other)
+    self._noteCreation(
+        QDomProcessingInstructionPrivate, lambda: Rituals.call(
+            'ritual_ZN32QDomProcessingInstructionPrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,9 +322,10 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     """
     #  QDomNodePrivate *QDomProcessingInstructionPrivate::cloneNode(bool
     #      deep)
-    address = self.uglySide.call(
-        'ritual_ZN32QDomProcessingInstructionPrivate9cloneNodeEb', deep,
-    )
+    ritual = 'ritual_ZN32QDomProcessingInstructionPrivate9cloneNodeEb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN32QDomProcessingInstructionPrivate9cloneNodeEb'
+    address = self.uglySide.call(ritual, deep)
     return QDomNodePrivate._cuteAt(address)
 
   @overload(QTextStream, int, int)

@@ -77,9 +77,14 @@ void ritual_ZN12QDatePattern13clearBaseYearEv(QDatePattern *self) {
 
 //  std::optional<int> QDatePattern::baseYear() const
 extern "C" Q_DECL_EXPORT
-std::optional<int> *ritual_ZNK12QDatePattern8baseYearEv(
-    const QDatePattern *self) {
-  return new std::optional<int>(self->baseYear());
+long long *ritual_ZNK12QDatePattern8baseYearEv(const QDatePattern *self) {
+  static thread_local long long held;
+  return [](const std::optional<int> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->baseYear());
 }
 
 //  void QDatePattern::setCalendar(QCalendar cal)

@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/6.12.0/QtCore/private/qdirentryinfo_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QDirEntryInfo6NativeC1Ev": ["address"],
+    "ritual_get_13QDirEntryInfo6Native5entry": ["address", "address"],
+    "ritual_set_13QDirEntryInfo6Native5entry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDirEntryInfo6Native8metaData": ["address", "address"],
+    "ritual_set_13QDirEntryInfo6Native8metaData": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -26,13 +26,14 @@ from ..QtCore import QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from ..QtCore import QByteArray, QUrl
+  from ..QtCore import QByteArray, QByteArrayView, QUrl
   from ..QtNetwork import QHttpHeaders
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QByteArrayView = WAIT['QByteArrayView']
 
 
 class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
@@ -44,10 +45,10 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebSocketHandshakeRequest that has a ritual and
-  that Python can call so far, 13 names in all: 'clear', 'port', 'isSecure',
+  that Python can call so far, 14 names in all: 'clear', 'port', 'isSecure',
   'isValid', 'headers', 'hasHeader', 'key', 'origin', 'protocols',
-  'extensions', 'requestUrl', 'resourceName', 'host'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  'extensions', 'requestUrl', 'resourceName', 'host', 'readHandshake'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QWebSocketHandshakeRequest that Python can read are attributes, 9 in all:
   'm_port', 'm_isSecure', 'm_isValid', 'm_parser', 'm_key', 'm_origin',
   'm_protocols', 'm_extensions', 'm_requestUrl'; see the section 'NAMESPACE'.
@@ -69,8 +70,7 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 2 forbidden; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  2 of the 19 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -84,8 +84,8 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWebSocketHandshakeRequest.
   - Each name of Qt's QWebSocketHandshakeRequest that has no cute function
-    yet, 'readHandshake', 'versions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'versions', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,21 +650,36 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
     #  void QWebSocketHandshakeRequest::clear()
     self.uglySide.call('ritual_ZN26QWebSocketHandshakeRequest5clearEv')
 
-  @staticmethod
-  def readHandshake(*__, **_) -> Never:
+  @overload(QByteArrayView, int)
+  def readHandshake(
+      self,
+      header: QByteArrayView,
+      maxHeaderLineLength: int,
+  ) -> None:
     """
-    Qt's 'void QWebSocketHandshakeRequest::readHandshake(QByteArrayView
-    header, int maxHeaderLineLength)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'appendCommmaSeparatedLineToList'.
+    Calls Qt's 'void QWebSocketHandshakeRequest::readHandshake(QByteArrayView
+    header, int maxHeaderLineLength)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsockethandshakerequest.html#readHandshake
+
+    Parameters
+    ----------
+
+    header : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    maxHeaderLineLength : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QWebSocketHandshakeRequest.readHandshake' has no cute function "
-        "yet. Qt's 'void "
-        "QWebSocketHandshakeRequest::readHandshake(QByteArrayView header, "
-        "int maxHeaderLineLength)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'appendCommmaSeparatedLineToList'.")
+    #  void QWebSocketHandshakeRequest::readHandshake(QByteArrayView header,
+    #      int maxHeaderLineLength)
+    self.uglySide.call(
+        'ritual_ZN26QWebSocketHandshakeRequest13readHandshakeE14QByteArrayV'
+        'iewi',
+        self._valueOf(header), maxHeaderLineLength,
+    )
 
   @staticmethod
   def versions(*__, **_) -> Never:

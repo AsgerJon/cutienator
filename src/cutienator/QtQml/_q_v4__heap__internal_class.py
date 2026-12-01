@@ -45,35 +45,23 @@ class InternalClass(QV4.Heap.Base):
   -----------
 
   Every function of Qt's QV4::Heap::InternalClass that has a ritual and that
-  Python can call so far, 21 names in all: 'lookupOrInsertTransition',
+  Python can call so far, 24 names in all: 'lookupOrInsertTransition',
   'isExtensible', 'isSealed', 'isFrozen', 'isUsedAsProto', 'isLocked',
   'init', 'keyAt', 'nonExtensible', 'locked', 'findEntry', 'find',
   'findValueOrGetter', 'findValueOrSetter', 'indexOfValueOrGetter',
-  'verifyIndex', 'isImplicitlyFrozen', 'asProtoClass', 'changePrototype',
+  'verifyIndex', 'isImplicitlyFrozen', 'asProtoClass', 'changeVTable',
+  'changePrototype', 'updateProtoUsage', 'changeVTableImpl',
   'changePrototypeImpl', 'removeChildEntry'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
   members of Qt's QV4::Heap::InternalClass that Python can read are
-  attributes, 8 in all: 'engine', 'protoId', 'prototype', 'parent',
+  attributes, 9 in all: 'engine', 'vtable', 'protoId', 'prototype', 'parent',
   'propertyTable', 'size', 'numRedundantTransitions', 'flags'; see the
   section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTable(const VTable
-    *vt)': names 'QV4::VTable', which has no cute class yet.
-  - Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTableImpl(const
-    VTable *vt)': names 'QV4::VTable', which has no cute class yet.
-  - Qt's 'reads the data member const VTable *
-    QV4::Heap::InternalClass::vtable': gives 'QV4::VTable', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
 
-  15 of the 38 functions Qt declares: 12 leans on 'QV4; 2 Qt's library has no
-  name for it, and its code in Qt's source does not compile apart from its
-  file; 1 the compiler refuses its ritual as it would be written here.
+  14 of the 38 functions Qt declares: 13 leans on 'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -87,10 +75,9 @@ class InternalClass(QV4.Heap.Base):
     is as in C++.
   - Python never removes the C++ QV4::Heap::InternalClass.
   - Each name of Qt's QV4::Heap::InternalClass that has no cute function yet,
-    '__init__', 'addMember', 'addMemberImpl', 'canned', 'changeMember',
-    'changeVTable', 'changeVTableImpl', 'cryopreserved', 'frozen',
-    'removeMember', 'sealed', 'updateProtoUsage', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'addMember', 'addMemberImpl', 'canned', 'changeMember', 'cryopreserved',
+    'frozen', 'removeMember', 'sealed', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::InternalClass, each a class in
@@ -382,6 +369,7 @@ class InternalClass(QV4.Heap.Base):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   engine = Field()
+  vtable = Field()
   protoId = Field()
   prototype = Field()
   parent = Field()
@@ -408,6 +396,18 @@ class InternalClass(QV4.Heap.Base):
         'ritual_get_3QV44Heap13InternalClass6engine',
     )
     return QV4.ExecutionEngine._cuteAt(address)
+
+  @vtable.GET
+  def _getVtable(self) -> Optional[QV4.VTable]:
+    """
+    Reads Qt's data member 'const QV4::VTable *
+    QV4::Heap::InternalClass::vtable'.
+    """
+    #  reads the data member const VTable * QV4::Heap::InternalClass::vtable
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap13InternalClass6vtable',
+    )
+    return QV4.VTable._cuteAt(address)
 
   @protoId.GET
   def _getProtoId(self) -> int:
@@ -595,6 +595,20 @@ class InternalClass(QV4.Heap.Base):
         'ritual_set_3QV44Heap13InternalClass6engine', self._addressOf(value),
     )
 
+  @vtable.SET
+  def _setVtable(self, value: QV4.VTable) -> None:
+    """
+    Writes Qt's data member 'const QV4::VTable *
+    QV4::Heap::InternalClass::vtable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.VTable, NoneType)):
+      raise TypeException('vtable', value, QV4.VTable, NoneType)
+    #  writes the data member const VTable * QV4::Heap::InternalClass::vtable
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13InternalClass6vtable', self._addressOf(value),
+    )
+
   @protoId.SET
   def _setProtoId(self, value: int) -> None:
     """
@@ -702,19 +716,6 @@ class InternalClass(QV4.Heap.Base):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::InternalClass::InternalClass()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.InternalClass.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::InternalClass::InternalClass()': the compiler refuses "
-        "its ritual as it would be written here: call to deleted function "
-        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1031,6 +1032,41 @@ class InternalClass(QV4.Heap.Base):
     )
     return InternalClass._cuteAt(address)
 
+  @overload(WAIT['QV4.VTable'])
+  @overload(NoneType)
+  def changeVTable(
+      self,
+      vt: Optional[QV4.VTable],
+  ) -> Optional[InternalClass]:
+    """
+    Calls Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTable(const
+    VTable *vt)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-internalclass.html#changeVTable
+
+    Parameters
+    ----------
+
+    vt : Optional[QV4.VTable]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[InternalClass]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  InternalClass *QV4::Heap::InternalClass::changeVTable(const VTable
+    #      *vt)
+    address = self.uglySide.call(
+        'ritual_ZN3QV44Heap13InternalClass12changeVTableEPKNS_6VTableE',
+        self._addressOf(vt),
+    )
+    return InternalClass._cuteAt(address)
+
   @overload(WAIT['QV4.Heap.Object'])
   @overload(NoneType)
   def changePrototype(
@@ -1063,6 +1099,64 @@ class InternalClass(QV4.Heap.Base):
     address = self.uglySide.call(
         'ritual_ZN3QV44Heap13InternalClass15changePrototypeEPNS0_6ObjectE',
         self._addressOf(proto),
+    )
+    return InternalClass._cuteAt(address)
+
+  @overload(WAIT['QV4.Heap.Object'])
+  @overload(NoneType)
+  def updateProtoUsage(self, o: Optional[QV4.Heap.Object]) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::InternalClass::updateProtoUsage(Heap::Object
+    *o)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-internalclass.html#updateProtoUsage
+
+    Parameters
+    ----------
+
+    o : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::Heap::InternalClass::updateProtoUsage(Heap::Object *o)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap13InternalClass16updateProtoUsageEPNS0_6ObjectE',
+        self._addressOf(o),
+    )
+
+  @overload(WAIT['QV4.VTable'])
+  @overload(NoneType)
+  def changeVTableImpl(
+      self,
+      vt: Optional[QV4.VTable],
+  ) -> Optional[InternalClass]:
+    """
+    Calls Qt's 'InternalClass
+    *QV4::Heap::InternalClass::changeVTableImpl(const VTable *vt)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-internalclass.html#changeVTableImpl
+
+    Parameters
+    ----------
+
+    vt : Optional[QV4.VTable]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[InternalClass]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  InternalClass *QV4::Heap::InternalClass::changeVTableImpl(const VTable
+    #      *vt)
+    address = self.uglySide.call(
+        'ritual_ZN3QV44Heap13InternalClass16changeVTableImplEPKNS_6VTableE',
+        self._addressOf(vt),
     )
     return InternalClass._cuteAt(address)
 
@@ -1160,17 +1254,19 @@ class InternalClass(QV4.Heap.Base):
   def addMemberImpl(*__, **_) -> Never:
     """
     Qt's 'InternalClass *QV4::Heap::InternalClass::addMemberImpl(PropertyKey
-    identifier, PropertyAttributes data, InternalClassEntry *entry)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'addDummyEntry'.
+    identifier, PropertyAttributes data, InternalClassEntry *entry)': leans
+    on 'QV4::SharedInternalClassDataPrivate<QV4::PropertyKey>::set(unsigned
+    int, QV4::PropertyKey)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.Heap.InternalClass.addMemberImpl' has no cute function yet. "
         "Qt's 'InternalClass "
         "*QV4::Heap::InternalClass::addMemberImpl(PropertyKey identifier, "
-        "PropertyAttributes data, InternalClassEntry *entry)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'addDummyEntry'.")
+        "PropertyAttributes data, InternalClassEntry *entry)': leans on "
+        "'QV4::SharedInternalClassDataPrivate<QV4::PropertyKey>::set(unsigne"
+        "d int, QV4::PropertyKey)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def canned(*__, **_) -> Never:
@@ -1218,29 +1314,6 @@ class InternalClass(QV4.Heap.Base):
         "'QV4::SharedInternalClassDataPrivate<QV4::PropertyKey>::set(unsigne"
         "d int, QV4::PropertyKey)', which Qt's source does not mark for use "
         "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def changeVTable(*__, **_) -> Never:
-    """
-    Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTable(const VTable
-    *vt)': names 'QV4::VTable', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.InternalClass.changeVTable' has no cute function yet. "
-        "Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTable(const "
-        "VTable *vt)': names 'QV4::VTable', which has no cute class yet.")
-
-  @staticmethod
-  def changeVTableImpl(*__, **_) -> Never:
-    """
-    Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTableImpl(const
-    VTable *vt)': names 'QV4::VTable', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.InternalClass.changeVTableImpl' has no cute function "
-        "yet. Qt's 'InternalClass "
-        "*QV4::Heap::InternalClass::changeVTableImpl(const VTable *vt)': "
-        "names 'QV4::VTable', which has no cute class yet.")
 
   @staticmethod
   def cryopreserved(*__, **_) -> Never:
@@ -1310,22 +1383,6 @@ class InternalClass(QV4.Heap.Base):
         "edInternalClassDataPrivate(QV4::SharedInternalClassDataPrivate<QV4:"
         ":PropertyAttributes> const&)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def updateProtoUsage(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Heap::InternalClass::updateProtoUsage(Heap::Object *o)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: no member named 'updateProtoUsage' in
-    namespace 'QV4::Heap'; did you mean simply 'updateProtoUsage'?.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.InternalClass.updateProtoUsage' has no cute function "
-        "yet. Qt's 'void "
-        "QV4::Heap::InternalClass::updateProtoUsage(Heap::Object *o)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: no member named 'updateProtoUsage' in "
-        "namespace 'QV4::Heap'; did you mean simply 'updateProtoUsage'?.")
 
 
 #  Qt's 'QList<QV4::Heap::InternalClass *>': the list of

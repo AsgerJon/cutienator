@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,7 +63,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   'numericalPrecisionPolicy', 'moveToThread', 'thread', 'driver',
   'addDatabase', 'cloneDatabase', 'database', 'removeDatabase', 'contains',
   'drivers', 'connectionNames', 'registerSqlDriver', 'isDriverAvailable'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QSqlDatabase that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +74,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     C++ QSqlDatabase by it, and has no other use for it.
   - Qt's 'QSqlDatabase &QSqlDatabase::operator=(const QSqlDatabase &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'reads the data member QSqlDatabasePrivate * QSqlDatabase::d': gives
-    'QSqlDatabasePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QSqlDatabasePrivate * QSqlDatabase::d': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -408,12 +411,26 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlDatabase, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSqlDatabasePrivate * QSqlDatabase::d'.
+    """
+    #  reads the data member QSqlDatabasePrivate * QSqlDatabase::d
+    return self.uglySide.call('ritual_get_12QSqlDatabase1d')
 
   def isOpen(self) -> bool:
     """

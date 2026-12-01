@@ -26,8 +26,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QRect, QRectF, QSize, QSizeF
   from ..QtCore import QUrl
-  from ..QtQml import QQmlV4Function
-  from . import QSGNode, QSGTextureProvider
+  from ..QtGui import QImage
+  from ..QtQml import QJSValue, QQmlV4Function
+  from . import QQuickCanvasContext, QSGNode, QSGTextureProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -58,18 +59,21 @@ class QQuickCanvasItem(QQuickItem):
   -----------
 
   Every function of Qt's QQuickCanvasItem that has a ritual and that Python
-  can call so far, 35 names in all: 'metaObject', 'getContext',
+  can call so far, 50 names in all: 'metaObject', 'isAvailable',
+  'contextType', 'context', 'canvasSize', 'tileSize', 'canvasWindow',
+  'renderTarget', 'renderStrategy', 'rawContext', 'toImage', 'getContext',
   'requestAnimationFrame', 'cancelRequestAnimationFrame', 'requestPaint',
-  'markDirty', 'toDataURL', 'isTextureProvider', 'textureProvider', 'paint',
-  'painted', 'availableChanged', 'contextTypeChanged', 'contextChanged',
-  'canvasSizeChanged', 'tileSizeChanged', 'canvasWindowChanged',
-  'renderTargetChanged', 'renderStrategyChanged', 'imageLoaded', 'loadImage',
-  'unloadImage', 'sceneGraphInitialized', 'checkAnimationCallbacks',
-  'invalidateSceneGraph', 'schedulePolish', 'componentComplete',
-  'itemChange', 'updatePolish', 'updatePaintNode', 'geometryChange',
-  'releaseResources', 'event', 'delayedCreate', 'tiledRect'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'markDirty', 'save', 'toDataURL', 'isTextureProvider', 'textureProvider',
+  'paint', 'painted', 'availableChanged', 'contextTypeChanged',
+  'contextChanged', 'canvasSizeChanged', 'tileSizeChanged',
+  'canvasWindowChanged', 'renderTargetChanged', 'renderStrategyChanged',
+  'imageLoaded', 'loadImage', 'unloadImage', 'isImageLoaded',
+  'isImageLoading', 'isImageError', 'sceneGraphInitialized',
+  'checkAnimationCallbacks', 'invalidateSceneGraph', 'schedulePolish',
+  'componentComplete', 'itemChange', 'updatePolish', 'updatePaintNode',
+  'geometryChange', 'releaseResources', 'event', 'd_func', 'delayedCreate',
+  'tiledRect'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,17 +82,21 @@ class QQuickCanvasItem(QQuickItem):
     own inner workings.
   - Qt's 'int QQuickCanvasItem::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickCanvasItemPrivate *QQuickCanvasItem::d_func()': gives
-    'QQuickCanvasItemPrivate', which has no cute class yet.
+  - Qt's 'QQuickCanvasItem::~QQuickCanvasItem()': the destructor: Python
+    never removes a C++ QQuickCanvasItem.
+  - Qt's 'QQmlRefPointer<QQuickCanvasPixmap>
+    QQuickCanvasItem::loadedPixmap(const QUrl &url, QSizeF sourceSize)':
+    gives a type Python has no way to take yet.
   - Qt's 'const QQuickCanvasItemPrivate *QQuickCanvasItem::d_func() const':
-    gives 'QQuickCanvasItemPrivate', which has no cute class yet.
+    takes in Python what 'QQuickCanvasItemPrivate
+    *QQuickCanvasItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  29 of the 68 functions Qt declares: 25 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 leans on 'QQuickCanvasItem.
+  13 of the 68 functions Qt declares: 10 leans on 'QQuickCanvasItem; 2 not a
+  gap; 1 Qt's library has no name for it, and its code in Qt's source does
+  not compile apart from its file.
 
   What to expect
   --------------
@@ -105,12 +113,9 @@ class QQuickCanvasItem(QQuickItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickCanvasItem that has no cute function yet,
-    '__init__', 'canvasSize', 'canvasWindow', 'context', 'contextType',
-    'createContext', 'initializeContext', 'isAvailable', 'isImageError',
-    'isImageLoaded', 'isImageLoading', 'isPaintConnected', 'loadedPixmap',
-    'rawContext', 'renderStrategy', 'renderTarget', 'save', 'setCanvasSize',
-    'setCanvasWindow', 'setContextType', 'setRenderStrategy',
-    'setRenderTarget', 'setTileSize', 'tileSize', 'toImage', holds a function
+    '__init__', 'createContext', 'initializeContext', 'isPaintConnected',
+    'loadedPixmap', 'setCanvasSize', 'setCanvasWindow', 'setContextType',
+    'setRenderStrategy', 'setRenderTarget', 'setTileSize', holds a function
     that raises 'NotImplementedError', and its docstring says why.
   """
 
@@ -181,6 +186,14 @@ class QQuickCanvasItem(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCanvasItem'
+  #  The signals Qt declares in QQuickCanvasItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'paint', 'painted', 'availableChanged', 'contextTypeChanged',
+      'contextChanged', 'canvasSizeChanged', 'tileSizeChanged',
+      'canvasWindowChanged', 'renderTargetChanged', 'renderStrategyChanged',
+      'imageLoaded',
+  )
 
   #  A C++ QQuickCanvasItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -218,6 +231,222 @@ class QQuickCanvasItem(QQuickItem):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def isAvailable(self) -> bool:
+    """
+    Calls Qt's 'bool QQuickCanvasItem::isAvailable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#isAvailable
+    """
+    #  bool QQuickCanvasItem::isAvailable() const
+    return self.uglySide.call('ritual_ZNK16QQuickCanvasItem11isAvailableEv')
+
+  def contextType(self) -> str:
+    """
+    Calls Qt's 'QString QQuickCanvasItem::contextType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#contextType
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QQuickCanvasItem::contextType() const
+    return self.uglySide.call('ritual_ZNK16QQuickCanvasItem11contextTypeEv')
+
+  def context(self) -> QJSValue:
+    """
+    Calls Qt's 'QJSValue QQuickCanvasItem::context() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#context
+
+    Returns
+    -------
+
+    QJSValue
+      A new cute QJSValue around the copy Qt gave back. Python owns it.
+    """
+    #  QJSValue QQuickCanvasItem::context() const
+    address = self.uglySide.call('ritual_ZNK16QQuickCanvasItem7contextEv')
+    from ..QtQml import QJSValue
+    return QJSValue._cuteOwning(address)
+
+  def canvasSize(self) -> QSizeF:
+    """
+    Calls Qt's 'QSizeF QQuickCanvasItem::canvasSize() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#canvasSize
+
+    Returns
+    -------
+
+    QSizeF
+      A new cute QSizeF around the copy Qt gave back. Python owns it.
+    """
+    #  QSizeF QQuickCanvasItem::canvasSize() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem10canvasSizeEv',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteOwning(address)
+
+  def tileSize(self) -> QSize:
+    """
+    Calls Qt's 'QSize QQuickCanvasItem::tileSize() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#tileSize
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+    """
+    #  QSize QQuickCanvasItem::tileSize() const
+    address = self.uglySide.call('ritual_ZNK16QQuickCanvasItem8tileSizeEv')
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  def canvasWindow(self) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickCanvasItem::canvasWindow() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#canvasWindow
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickCanvasItem::canvasWindow() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem12canvasWindowEv',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  def renderTarget(self) -> RenderTarget:
+    """
+    Calls Qt's 'RenderTarget QQuickCanvasItem::renderTarget() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#renderTarget
+
+    Returns
+    -------
+
+    RenderTarget
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'RenderTarget(number)'
+      gives.
+    """
+    #  RenderTarget QQuickCanvasItem::renderTarget() const
+    return QQuickCanvasItem.RenderTarget(self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem12renderTargetEv',
+    ))
+
+  def renderStrategy(self) -> RenderStrategy:
+    """
+    Calls Qt's 'RenderStrategy QQuickCanvasItem::renderStrategy() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcanvasitem.html#renderStrategy
+
+    Returns
+    -------
+
+    RenderStrategy
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'RenderStrategy(number)'
+      gives.
+    """
+    #  RenderStrategy QQuickCanvasItem::renderStrategy() const
+    return QQuickCanvasItem.RenderStrategy(self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem14renderStrategyEv',
+    ))
+
+  def rawContext(self) -> Optional[QQuickCanvasContext]:
+    """
+    Calls Qt's 'QQuickCanvasContext *QQuickCanvasItem::rawContext() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#rawContext
+
+    Returns
+    -------
+
+    Optional[QQuickCanvasContext]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickCanvasContext *QQuickCanvasItem::rawContext() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem10rawContextEv',
+    )
+    from . import QQuickCanvasContext
+    return QQuickCanvasContext._cuteAt(address)
+
+  @overload()
+  @overload(QRectF)
+  def toImage(self, rect: Optional[QRectF] = None) -> QImage:
+    """
+    Calls Qt's 'QImage QQuickCanvasItem::toImage(const QRectF &rect) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#toImage
+
+    Parameters
+    ----------
+
+    rect : Optional[QRectF]
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own. May be left out, as in Qt: a new 'QRectF()' is then passed on.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QQuickCanvasItem::toImage(const QRectF &rect) const
+    if rect is None:
+      from ..QtCore import QRectF
+      rect = QRectF()
+    address = self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem7toImageERK6QRectF',
+        self._valueOf(rect),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
+  @overload(str)
+  @overload(str, QSizeF)
+  def save(self, filename: str, imageSize: Optional[QSizeF] = None) -> bool:
+    """
+    Calls Qt's 'bool QQuickCanvasItem::save(const QString &filename, const
+    QSizeF &imageSize) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#save
+
+    Parameters
+    ----------
+
+    filename : str
+      Passed on as it is: a QString is made of it for the call.
+
+    imageSize : Optional[QSizeF]
+      Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
+      own. May be left out, as in Qt: a new 'QSizeF()' is then passed on.
+    """
+    #  bool QQuickCanvasItem::save(const QString &filename, const QSizeF
+    #      &imageSize) const
+    if imageSize is None:
+      from ..QtCore import QSizeF
+      imageSize = QSizeF()
+    return self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem4saveERK7QStringRK6QSizeF',
+        filename, self._valueOf(imageSize),
+    )
 
   @overload(str)
   def toDataURL(self, type: str) -> str:
@@ -279,6 +508,66 @@ class QQuickCanvasItem(QQuickItem):
     address = self.uglySide.call(ritual)
     from . import QSGTextureProvider
     return QSGTextureProvider._cuteAt(address)
+
+  @overload(QUrl)
+  def isImageLoaded(self, url: QUrl) -> bool:
+    """
+    Calls Qt's 'bool QQuickCanvasItem::isImageLoaded(const QUrl &url) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcanvasitem.html#isImageLoaded
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+    """
+    #  bool QQuickCanvasItem::isImageLoaded(const QUrl &url) const
+    return self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem13isImageLoadedERK4QUrl',
+        self._valueOf(url),
+    )
+
+  @overload(QUrl)
+  def isImageLoading(self, url: QUrl) -> bool:
+    """
+    Calls Qt's 'bool QQuickCanvasItem::isImageLoading(const QUrl &url)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcanvasitem.html#isImageLoading
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+    """
+    #  bool QQuickCanvasItem::isImageLoading(const QUrl &url) const
+    return self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem14isImageLoadingERK4QUrl',
+        self._valueOf(url),
+    )
+
+  @overload(QUrl)
+  def isImageError(self, url: QUrl) -> bool:
+    """
+    Calls Qt's 'bool QQuickCanvasItem::isImageError(const QUrl &url) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#isImageError
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+    """
+    #  bool QQuickCanvasItem::isImageError(const QUrl &url) const
+    return self.uglySide.call(
+        'ritual_ZNK16QQuickCanvasItem12isImageErrorERK4QUrl',
+        self._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -810,6 +1099,22 @@ class QQuickCanvasItem(QQuickItem):
       ritual = 'ritual_own_ZN16QQuickCanvasItem5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickCanvasItemPrivate *QQuickCanvasItem::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcanvasitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickCanvasItemPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickCanvasItemPrivate *QQuickCanvasItem::d_func()
+    return self.uglySide.call('ritual_ZN16QQuickCanvasItem6d_funcEv')
+
   def delayedCreate(self) -> None:
     """
     Calls Qt's 'void QQuickCanvasItem::delayedCreate()'.
@@ -821,150 +1126,34 @@ class QQuickCanvasItem(QQuickItem):
     self.uglySide.call('ritual_ZN16QQuickCanvasItem13delayedCreateEv')
 
   @staticmethod
-  def canvasSize(*__, **_) -> Never:
-    """
-    Qt's 'QSizeF QQuickCanvasItem::canvasSize() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.canvasSize' has no cute function yet. Qt's "
-        "'QSizeF QQuickCanvasItem::canvasSize() const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def canvasWindow(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QQuickCanvasItem::canvasWindow() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.canvasWindow' has no cute function yet. Qt's "
-        "'QRectF QQuickCanvasItem::canvasWindow() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def context(*__, **_) -> Never:
-    """
-    Qt's 'QJSValue QQuickCanvasItem::context() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.context' has no cute function yet. Qt's "
-        "'QJSValue QQuickCanvasItem::context() const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def contextType(*__, **_) -> Never:
-    """
-    Qt's 'QString QQuickCanvasItem::contextType() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.contextType' has no cute function yet. Qt's "
-        "'QString QQuickCanvasItem::contextType() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
-
-  @staticmethod
   def createContext(*__, **_) -> Never:
     """
     Qt's 'bool QQuickCanvasItem::createContext(const QString &contextType)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    leans on 'QQuickCanvasItem::contextChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.createContext' has no cute function yet. Qt's "
         "'bool QQuickCanvasItem::createContext(const QString "
-        "&contextType)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QQuickCanvasItemPrivate'.")
+        "&contextType)': leans on 'QQuickCanvasItem::contextChanged()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def initializeContext(*__, **_) -> Never:
     """
     Qt's 'void QQuickCanvasItem::initializeContext(QQuickCanvasContext
-    *context, const QVariantMap &args)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QQuickCanvasItemPrivate'.
+    *context, const QVariantMap &args)': leans on
+    'QQuickCanvasItem::contextChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.initializeContext' has no cute function yet. "
         "Qt's 'void QQuickCanvasItem::initializeContext(QQuickCanvasContext "
-        "*context, const QVariantMap &args)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'QQuickCanvasItemPrivate'."
-    )
-
-  @staticmethod
-  def isAvailable(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickCanvasItem::isAvailable() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.isAvailable' has no cute function yet. Qt's "
-        "'bool QQuickCanvasItem::isAvailable() const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def isImageError(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickCanvasItem::isImageError(const QUrl &url) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.isImageError' has no cute function yet. Qt's "
-        "'bool QQuickCanvasItem::isImageError(const QUrl &url) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def isImageLoaded(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickCanvasItem::isImageLoaded(const QUrl &url) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.isImageLoaded' has no cute function yet. Qt's "
-        "'bool QQuickCanvasItem::isImageLoaded(const QUrl &url) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'const QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def isImageLoading(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickCanvasItem::isImageLoading(const QUrl &url) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.isImageLoading' has no cute function yet. Qt's "
-        "'bool QQuickCanvasItem::isImageLoading(const QUrl &url) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'const QQuickCanvasItemPrivate'.")
+        "*context, const QVariantMap &args)': leans on "
+        "'QQuickCanvasItem::contextChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def isPaintConnected(*__, **_) -> Never:
@@ -984,194 +1173,96 @@ class QQuickCanvasItem(QQuickItem):
   def loadedPixmap(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QQuickCanvasPixmap>
-    QQuickCanvasItem::loadedPixmap(const QUrl &url, QSizeF sourceSize)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    QQuickCanvasItem::loadedPixmap(const QUrl &url, QSizeF sourceSize)':
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.loadedPixmap' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQuickCanvasPixmap> "
         "QQuickCanvasItem::loadedPixmap(const QUrl &url, QSizeF "
-        "sourceSize)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def rawContext(*__, **_) -> Never:
-    """
-    Qt's 'QQuickCanvasContext *QQuickCanvasItem::rawContext() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.rawContext' has no cute function yet. Qt's "
-        "'QQuickCanvasContext *QQuickCanvasItem::rawContext() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def renderStrategy(*__, **_) -> Never:
-    """
-    Qt's 'RenderStrategy QQuickCanvasItem::renderStrategy() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.renderStrategy' has no cute function yet. Qt's "
-        "'RenderStrategy QQuickCanvasItem::renderStrategy() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def renderTarget(*__, **_) -> Never:
-    """
-    Qt's 'RenderTarget QQuickCanvasItem::renderTarget() const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.renderTarget' has no cute function yet. Qt's "
-        "'RenderTarget QQuickCanvasItem::renderTarget() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def save(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickCanvasItem::save(const QString &filename, const QSizeF
-    &imageSize) const': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: member access into
-    incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.save' has no cute function yet. Qt's 'bool "
-        "QQuickCanvasItem::save(const QString &filename, const QSizeF "
-        "&imageSize) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'const QQuickCanvasItemPrivate'.")
+        "sourceSize)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def setCanvasSize(*__, **_) -> Never:
     """
-    Qt's 'void QQuickCanvasItem::setCanvasSize(const QSizeF &a0)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    Qt's 'void QQuickCanvasItem::setCanvasSize(const QSizeF &a0)': leans on
+    'QQuickCanvasItem::canvasSizeChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.setCanvasSize' has no cute function yet. Qt's "
-        "'void QQuickCanvasItem::setCanvasSize(const QSizeF &a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickCanvasItemPrivate'.")
+        "'void QQuickCanvasItem::setCanvasSize(const QSizeF &a0)': leans on "
+        "'QQuickCanvasItem::canvasSizeChanged()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setCanvasWindow(*__, **_) -> Never:
     """
-    Qt's 'void QQuickCanvasItem::setCanvasWindow(const QRectF &rect)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    Qt's 'void QQuickCanvasItem::setCanvasWindow(const QRectF &rect)': leans
+    on 'QQuickCanvasItem::canvasWindowChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.setCanvasWindow' has no cute function yet. Qt's "
-        "'void QQuickCanvasItem::setCanvasWindow(const QRectF &rect)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickCanvasItemPrivate'.")
+        "'void QQuickCanvasItem::setCanvasWindow(const QRectF &rect)': "
+        "leans on 'QQuickCanvasItem::canvasWindowChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setContextType(*__, **_) -> Never:
     """
     Qt's 'void QQuickCanvasItem::setContextType(const QString &contextType)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    leans on 'QQuickCanvasItem::contextChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.setContextType' has no cute function yet. Qt's "
         "'void QQuickCanvasItem::setContextType(const QString "
-        "&contextType)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QQuickCanvasItemPrivate'.")
+        "&contextType)': leans on 'QQuickCanvasItem::contextChanged()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setRenderStrategy(*__, **_) -> Never:
     """
     Qt's 'void QQuickCanvasItem::setRenderStrategy(RenderStrategy strategy)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    leans on 'QQuickCanvasItem::renderStrategyChanged()', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.setRenderStrategy' has no cute function yet. "
         "Qt's 'void QQuickCanvasItem::setRenderStrategy(RenderStrategy "
-        "strategy)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QQuickCanvasItemPrivate'.")
+        "strategy)': leans on 'QQuickCanvasItem::renderStrategyChanged()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setRenderTarget(*__, **_) -> Never:
     """
-    Qt's 'void QQuickCanvasItem::setRenderTarget(RenderTarget target)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    Qt's 'void QQuickCanvasItem::setRenderTarget(RenderTarget target)': leans
+    on 'QQuickCanvasItem::renderTargetChanged()', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.setRenderTarget' has no cute function yet. Qt's "
         "'void QQuickCanvasItem::setRenderTarget(RenderTarget target)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuickCanvasItemPrivate'.")
+        "leans on 'QQuickCanvasItem::renderTargetChanged()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setTileSize(*__, **_) -> Never:
     """
-    Qt's 'void QQuickCanvasItem::setTileSize(const QSize &a0)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type
-    'QQuickCanvasItemPrivate'.
+    Qt's 'void QQuickCanvasItem::setTileSize(const QSize &a0)': leans on
+    'QQuickCanvasItem::tileSizeChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasItem.setTileSize' has no cute function yet. Qt's "
-        "'void QQuickCanvasItem::setTileSize(const QSize &a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def tileSize(*__, **_) -> Never:
-    """
-    Qt's 'QSize QQuickCanvasItem::tileSize() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.tileSize' has no cute function yet. Qt's 'QSize "
-        "QQuickCanvasItem::tileSize() const': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
-
-  @staticmethod
-  def toImage(*__, **_) -> Never:
-    """
-    Qt's 'QImage QQuickCanvasItem::toImage(const QRectF &rect) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QQuickCanvasItemPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCanvasItem.toImage' has no cute function yet. Qt's 'QImage "
-        "QQuickCanvasItem::toImage(const QRectF &rect) const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuickCanvasItemPrivate'.")
+        "'void QQuickCanvasItem::setTileSize(const QSize &a0)': leans on "
+        "'QQuickCanvasItem::tileSizeChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

@@ -63,11 +63,11 @@ class QDBusConnectionManager(QDaemonThread):
   What has no ritual
   ------------------
 
-  13 of the 25 functions Qt declares: 8 leans on 'qdbus_resolve_me(char
-  const*)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken; 2 not a gap; 2 leans on
-  'QDBusConnectionManager; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  13 of the 25 functions Qt declares: 4 leans on 'QDBusConnectionPrivate; 4
+  leans on 'qdbus_resolve_me(char const*)', which Qt's source does not mark
+  for use from outside Qt and has no code for that could be taken; 2 not a
+  gap; 2 leans on 'QDBusConnectionManager; 1 Qt's library has no name for it,
+  and its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -452,16 +452,17 @@ class QDBusConnectionManager(QDaemonThread):
     """
     Qt's 'QDBusConnectionPrivate
     *QDBusConnectionManager::busConnection(QDBusConnection::BusType type)':
-    leans on 'qdbus_resolve_me(char const*)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    leans on 'QDBusConnectionPrivate::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionManager.busConnection' has no cute function yet. "
         "Qt's 'QDBusConnectionPrivate "
         "*QDBusConnectionManager::busConnection(QDBusConnection::BusType "
-        "type)': leans on 'qdbus_resolve_me(char const*)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "type)': leans on 'QDBusConnectionPrivate::staticMetaObject', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def connectToBus(*__, **_) -> Never:
@@ -469,42 +470,44 @@ class QDBusConnectionManager(QDaemonThread):
     - Qt's 'QDBusConnectionPrivate
       *QDBusConnectionManager::connectToBus(QDBusConnection::BusType type,
       const QString &name, bool suspendedDelivery)': leans on
-      'qdbus_resolve_me(char const*)', which Qt's source does not mark for
-      use from outside Qt and has no code for that could be taken.
+      'QDBusConnectionPrivate::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'QDBusConnectionPrivate
       *QDBusConnectionManager::connectToBus(const QString &address, const
-      QString &name)': leans on 'qdbus_resolve_me(char const*)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
+      QString &name)': leans on 'QDBusConnectionPrivate::staticMetaObject',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionManager.connectToBus' has no cute function yet. "
         "Qt's 'QDBusConnectionPrivate "
         "*QDBusConnectionManager::connectToBus(QDBusConnection::BusType "
         "type, const QString &name, bool suspendedDelivery)': leans on "
-        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken. "
-        "Qt's 'QDBusConnectionPrivate "
+        "'QDBusConnectionPrivate::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QDBusConnectionPrivate "
         "*QDBusConnectionManager::connectToBus(const QString &address, "
-        "const QString &name)': leans on 'qdbus_resolve_me(char const*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "const QString &name)': leans on "
+        "'QDBusConnectionPrivate::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def connectToPeer(*__, **_) -> Never:
     """
     Qt's 'QDBusConnectionPrivate *QDBusConnectionManager::connectToPeer(const
-    QString &address, const QString &name)': leans on 'qdbus_resolve_me(char
-    const*)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    QString &address, const QString &name)': leans on
+    'QDBusConnectionPrivate::staticMetaObject', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusConnectionManager.connectToPeer' has no cute function yet. "
         "Qt's 'QDBusConnectionPrivate "
         "*QDBusConnectionManager::connectToPeer(const QString &address, "
-        "const QString &name)': leans on 'qdbus_resolve_me(char const*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "const QString &name)': leans on "
+        "'QDBusConnectionPrivate::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def createServer(*__, **_) -> Never:

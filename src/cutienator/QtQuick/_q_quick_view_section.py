@@ -59,8 +59,8 @@ class QQuickViewSection(QObject):
   'sectionsChanged', 'propertyChanged', 'criteriaChanged', 'delegateChanged',
   'labelPositioningChanged'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickViewSection that Python can read
-  are attributes, 4 in all: 'm_property', 'm_criteria', 'm_delegate',
-  'm_labelPositioning'; see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'm_property', 'm_criteria', 'm_delegate',
+  'm_labelPositioning', 'm_view'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,9 @@ class QQuickViewSection(QObject):
     own inner workings.
   - Qt's 'int QQuickViewSection::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'reads the data member QQuickListViewPrivate *
-    QQuickViewSection::m_view': gives 'QQuickListViewPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QQuickListViewPrivate *
+    QQuickViewSection::m_view': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -170,6 +170,12 @@ class QQuickViewSection(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickViewSection'
+  #  The signals Qt declares in QQuickViewSection, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sectionsChanged', 'propertyChanged', 'criteriaChanged',
+      'delegateChanged', 'labelPositioningChanged',
+  )
 
   #  What C++ makes a QQuickViewSection of, unasked, where a
   #  QQuickViewSection is taken: the one argument of each constructor Qt does
@@ -191,6 +197,7 @@ class QQuickViewSection(QObject):
   m_criteria = Field()
   m_delegate = Field()
   m_labelPositioning = Field()
+  m_view = Field()
 
   #  Virtual Variables
 
@@ -238,6 +245,16 @@ class QQuickViewSection(QObject):
     return self.uglySide.call(
         'ritual_get_17QQuickViewSection18m_labelPositioning',
     )
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickListViewPrivate *
+    QQuickViewSection::m_view'.
+    """
+    #  reads the data member QQuickListViewPrivate *
+    #      QQuickViewSection::m_view
+    return self.uglySide.call('ritual_get_17QQuickViewSection6m_view')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -49,8 +49,8 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAbstractGrpcChannelPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'get'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractGrpcChannelPrivate that Python can read are attributes, 1 in all:
-  'channelOptions'; see the section 'NAMESPACE'.
+  QAbstractGrpcChannelPrivate that Python can read are attributes, 2 in all:
+  'threadId', 'channelOptions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
     *QAbstractGrpcChannelPrivate::get(QAbstractGrpcChannel *ch)': takes in
     Python what 'const QAbstractGrpcChannelPrivate
     *QAbstractGrpcChannelPrivate::get(const QAbstractGrpcChannel *ch)' takes.
-  - Qt's 'reads the data member const Qt::HANDLE
-    QAbstractGrpcChannelPrivate::threadId': gives 'void', which has no cute
-    class yet.
 
   What to expect
   --------------
@@ -134,6 +131,7 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  threadId = Field()
   channelOptions = Field()
 
   #  Virtual Variables
@@ -141,6 +139,18 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @threadId.GET
+  def _getThreadId(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE
+    QAbstractGrpcChannelPrivate::threadId'.
+    """
+    #  reads the data member const Qt::HANDLE
+    #      QAbstractGrpcChannelPrivate::threadId
+    return self.uglySide.call(
+        'ritual_get_27QAbstractGrpcChannelPrivate8threadId',
+    )
 
   @channelOptions.GET
   def _getChannelOptions(self) -> QGrpcChannelOptions:

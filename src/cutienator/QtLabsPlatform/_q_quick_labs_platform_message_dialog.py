@@ -129,6 +129,17 @@ class QQuickLabsPlatformMessageDialog(QQuickLabsPlatformDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformMessageDialog'
+  #  The signals Qt declares in QQuickLabsPlatformMessageDialog, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'informativeTextChanged', 'detailedTextChanged',
+      'buttonsChanged', 'clicked', 'okClicked', 'saveClicked',
+      'saveAllClicked', 'openClicked', 'yesClicked', 'yesToAllClicked',
+      'noClicked', 'noToAllClicked', 'abortClicked', 'retryClicked',
+      'ignoreClicked', 'closeClicked', 'cancelClicked', 'discardClicked',
+      'helpClicked', 'applyClicked', 'resetClicked',
+      'restoreDefaultsClicked',
+  )
 
   #  Fallback Variables
 

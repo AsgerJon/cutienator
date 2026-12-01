@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -58,7 +59,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   'bindValue', 'addBindValue', 'boundValue', 'boundValues',
   'boundValueNames', 'boundValueName', 'executedQuery', 'lastInsertId',
   'finish', 'nextResult'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSqlQuery that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +73,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlQuery::~QSqlQuery()': the destructor: Python removes its C++
     QSqlQuery by it, and has no other use for it.
-  - Qt's 'reads the data member QSqlQueryPrivate * QSqlQuery::d': gives
-    'QSqlQueryPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QSqlQueryPrivate * QSqlQuery::d': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -125,12 +127,26 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlQuery, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSqlQueryPrivate * QSqlQuery::d'.
+    """
+    #  reads the data member QSqlQueryPrivate * QSqlQuery::d
+    return self.uglySide.call('ritual_get_9QSqlQuery1d')
 
   def isValid(self) -> bool:
     """

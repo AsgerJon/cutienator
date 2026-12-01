@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QtQuick3DXr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,8 +65,9 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   'unregisterController', 'isPoseInUse', 'leftHandInput', 'rightHandInput',
   'setupHandModel'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QQuick3DXrInputManagerPrivate that Python can read
-  are attributes, 4 in all: 'q_ptr', 'm_poseUsageDirty',
-  'm_isHandTrackingSupported', 'm_initialized'; see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'q_ptr', 'm_poseUsageDirty',
+  'm_handTrackingProvider', 'm_isHandTrackingSupported', 'm_initialized'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,9 +78,9 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DXrInputManagerPrivate::~QQuick3DXrInputManagerPrivate()':
     the destructor: Python removes its C++ QQuick3DXrInputManagerPrivate by
     it, and has no other use for it.
-  - Qt's 'reads the data member ar_hand_tracking_provider_t
-    QQuick3DXrInputManagerPrivate::m_handTrackingProvider': gives 'struct
-    ar_hand_tracking_provider_s', which has no cute class yet.
+  - Qt's 'writes the data member ar_hand_tracking_provider_t
+    QQuick3DXrInputManagerPrivate::m_handTrackingProvider': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -103,6 +105,256 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     'processSpatialEvents', 'updateHandtracking', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuick3DXrInputManagerPrivate, each a class
+  #  in here as in C++.
+
+  class JointCache(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DXrInputManagerPrivate::JointCache: a plain
+    Python object standing in front of one C++
+    QQuick3DXrInputManagerPrivate::JointCache.
+
+    C++ hands a QQuick3DXrInputManagerPrivate::JointCache around as a copy,
+    so every C++ QQuick3DXrInputManagerPrivate::JointCache behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DXrInputManagerPrivate::JointCache yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DXrInputManagerPrivate::JointCache that Python can read are
+    attributes, 2 in all: 'positions', 'rotations'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DXrInputManagerPrivate::JointCache::~JointCache()': the
+      destructor: Python removes its C++
+      QQuick3DXrInputManagerPrivate::JointCache by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DXrInputManagerPrivate::JointCache is created at the
+      first use, not by 'QQuick3DXrInputManagerPrivate::JointCache(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DXrInputManagerPrivate::JointCache back
+      gives a copy the ritual made for Python, in a new cute
+      QQuick3DXrInputManagerPrivate::JointCache.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DXrInputManagerPrivate::JointCache'
+
+    #  Qt's '~QQuick3DXrInputManagerPrivate::JointCache()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQuick3DXrInputManagerPrivate::JointCache behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DXrInputManagerPrivate::JointCache,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    positions = Field()
+    rotations = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @positions.GET
+    def _getPositions(self) -> QList[QVector3D]:
+      """
+      Reads Qt's data member 'QList<QVector3D>
+      QQuick3DXrInputManagerPrivate::JointCache::positions' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DXrInputManagerPrivate::JointCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QVector3D>
+      #      QQuick3DXrInputManagerPrivate::JointCache::positions
+      address = self.uglySide.call(
+          'ritual_get_29QQuick3DXrInputManagerPrivate10JointCache9positions',
+      )
+      from ..QtGui import QVector3D
+      return QList[QVector3D]._cuteInside(address, self)
+
+    @rotations.GET
+    def _getRotations(self) -> QList[QQuaternion]:
+      """
+      Reads Qt's data member 'QList<QQuaternion>
+      QQuick3DXrInputManagerPrivate::JointCache::rotations' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DXrInputManagerPrivate::JointCache. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QQuaternion>
+      #      QQuick3DXrInputManagerPrivate::JointCache::rotations
+      address = self.uglySide.call(
+          'ritual_get_29QQuick3DXrInputManagerPrivate10JointCache9rotations',
+      )
+      from ..QtGui import QQuaternion
+      return QList[QQuaternion]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @positions.SET
+    def _setPositions(self, value: QList[QVector3D]) -> None:
+      """
+      Writes Qt's data member 'QList<QVector3D>
+      QQuick3DXrInputManagerPrivate::JointCache::positions'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QVector3D](value)
+      if not isinstance(value, QList[QVector3D]):
+        raise TypeException('positions', value, QList[QVector3D])
+      #  writes the data member QList<QVector3D>
+      #      QQuick3DXrInputManagerPrivate::JointCache::positions
+      self.uglySide.call(
+          'ritual_set_29QQuick3DXrInputManagerPrivate10JointCache9positions',
+          self._valueOf(value),
+      )
+
+    @rotations.SET
+    def _setRotations(self, value: QList[QQuaternion]) -> None:
+      """
+      Writes Qt's data member 'QList<QQuaternion>
+      QQuick3DXrInputManagerPrivate::JointCache::rotations'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QQuaternion
+      if isinstance(value, (list, tuple)):
+        value = QList[QQuaternion](value)
+      if not isinstance(value, QList[QQuaternion]):
+        raise TypeException('rotations', value, QList[QQuaternion])
+      #  writes the data member QList<QQuaternion>
+      #      QQuick3DXrInputManagerPrivate::JointCache::rotations
+      self.uglySide.call(
+          'ritual_set_29QQuick3DXrInputManagerPrivate10JointCache9rotations',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> JointCache:
+      """
+      Gives a new QQuick3DXrInputManagerPrivate::JointCache made by Qt's copy
+      constructor: a C++ QQuick3DXrInputManagerPrivate::JointCache of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QQuick3DXrInputManagerPrivate.JointCache(self)
+
+    def __deepcopy__(self, memo: dict) -> JointCache:
+      """As '__copy__': C++ copies a QQuick3DXrInputManagerPrivate::JointCache whole."""
+      return QQuick3DXrInputManagerPrivate.JointCache(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DXrInputManagerPrivate::JointCache::JointCache()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dxrinputmanagerprivate-jointcache.html
+      """
+      #  QQuick3DXrInputManagerPrivate::JointCache::JointCache()
+      self._noteCreation(
+          QQuick3DXrInputManagerPrivate.JointCache, lambda: Rituals.call(
+              'ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DXrInputManagerPrivate.JointCache,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DXrInputManagerPrivate::JointCache::JointCache(const
+      QQuick3DXrInputManagerPrivate::JointCache &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dxrinputmanagerprivate-jointcache.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DXrInputManagerPrivate.JointCache
+        Passed on as a value: Qt reads the C++
+        QQuick3DXrInputManagerPrivate::JointCache, which stays Python's own.
+      """
+      #  QQuick3DXrInputManagerPrivate::JointCache::JointCache(const
+      #      QQuick3DXrInputManagerPrivate::JointCache &other)
+      self._noteCreation(
+          QQuick3DXrInputManagerPrivate.JointCache, lambda: Rituals.call(
+              'ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +423,7 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   q_ptr = Field()
   m_poseUsageDirty = Field()
+  m_handTrackingProvider = Field()
   m_isHandTrackingSupported = Field()
   m_initialized = Field()
 
@@ -204,6 +457,18 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     #      QQuick3DXrInputManagerPrivate::m_poseUsageDirty
     return self.uglySide.call(
         'ritual_get_29QQuick3DXrInputManagerPrivate16m_poseUsageDirty',
+    )
+
+  @m_handTrackingProvider.GET
+  def _getM_handTrackingProvider(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'ar_hand_tracking_provider_t
+    QQuick3DXrInputManagerPrivate::m_handTrackingProvider'.
+    """
+    #  reads the data member ar_hand_tracking_provider_t
+    #      QQuick3DXrInputManagerPrivate::m_handTrackingProvider
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DXrInputManagerPrivate22m_handTrackingProvider',
     )
 
   @m_isHandTrackingSupported.GET

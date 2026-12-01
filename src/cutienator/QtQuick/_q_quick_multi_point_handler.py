@@ -14,9 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QPointingDevice
@@ -56,15 +59,15 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
   -----------
 
   Every function of Qt's QQuickMultiPointHandler that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'tr',
+  Python can call so far, 25 names in all: 'metaObject', 'tr',
   'minimumPointCount', 'setMinimumPointCount', 'maximumPointCount',
   'setMaximumPointCount', 'centroid', 'minimumPointCountChanged',
   'maximumPointCountChanged', 'centroidChanged', 'wantsPointerEvent',
   'handlePointerEventImpl', 'onActiveChanged', 'onGrabChanged',
   'mutableCentroid', 'hasCurrentPoints', 'eligiblePoints',
-  'averageTouchPointDistance', 'averageStartingDistance', 'acceptPoints',
-  'grabPoints', 'moveTarget', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'averageTouchPointDistance', 'averageStartingDistance', 'angles',
+  'averageAngleDelta', 'acceptPoints', 'grabPoints', 'moveTarget', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,11 +79,6 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
   - Qt's 'QList<QQuickHandlerPoint>
     &QQuickMultiPointHandler::currentPoints()': gives
     'QList<QQuickHandlerPoint>', which has no cute class yet.
-  - Qt's 'QList<PointData> QQuickMultiPointHandler::angles(const QPointF
-    &ref) const': gives a type Python has no way to take yet.
-  - Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const
-    QList<PointData> &old, const QList<PointData> &newAngles)': names
-    'QList<QQuickMultiPointHandler::PointData>', which has no cute class yet.
   - Qt's 'const QQuickMultiPointHandlerPrivate
     *QQuickMultiPointHandler::d_func() const': takes in Python what
     'QQuickMultiPointHandlerPrivate *QQuickMultiPointHandler::d_func()'
@@ -107,10 +105,271 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickMultiPointHandler that has no cute function yet,
-    'angles', 'averageAngleDelta', 'averageStartingAngle',
-    'averageTouchPointAngle', 'currentPoints', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'averageStartingAngle', 'averageTouchPointAngle', 'currentPoints', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuickMultiPointHandler, each a class in
+  #  here as in C++.
+
+  class PointData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickMultiPointHandler::PointData: a plain Python
+    object standing in front of one C++ QQuickMultiPointHandler::PointData.
+
+    C++ hands a QQuickMultiPointHandler::PointData around as a copy, so every
+    C++ QQuickMultiPointHandler::PointData behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickMultiPointHandler::PointData yet. It can be
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQuickMultiPointHandler::PointData that Python can read are attributes, 2
+    in all: 'id', 'angle'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickMultiPointHandler::PointData::~PointData()': the
+      destructor: Python removes its C++ QQuickMultiPointHandler::PointData
+      by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickMultiPointHandler::PointData is created at the first use,
+      not by 'QQuickMultiPointHandler::PointData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickMultiPointHandler::PointData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuickMultiPointHandler::PointData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickMultiPointHandler::PointData'
+
+    #  Qt's '~QQuickMultiPointHandler::PointData()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuickMultiPointHandler::PointData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN23QQuickMultiPointHandler9PointDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickMultiPointHandler::PointData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    id = Field()
+    angle = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.GET
+    def _getId(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QQuickMultiPointHandler::PointData::id'.
+      """
+      #  reads the data member quint64 QQuickMultiPointHandler::PointData::id
+      return self.uglySide.call(
+          'ritual_get_23QQuickMultiPointHandler9PointData2id',
+      )
+
+    @angle.GET
+    def _getAngle(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickMultiPointHandler::PointData::angle'.
+      """
+      #  reads the data member qreal
+      #      QQuickMultiPointHandler::PointData::angle
+      return self.uglySide.call(
+          'ritual_get_23QQuickMultiPointHandler9PointData5angle',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.SET
+    def _setId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QQuickMultiPointHandler::PointData::id'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('id', value, int)
+      #  writes the data member quint64
+      #      QQuickMultiPointHandler::PointData::id
+      self.uglySide.call(
+          'ritual_set_23QQuickMultiPointHandler9PointData2id', value,
+      )
+
+    @angle.SET
+    def _setAngle(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickMultiPointHandler::PointData::angle'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('angle', value, int, float)
+      #  writes the data member qreal
+      #      QQuickMultiPointHandler::PointData::angle
+      self.uglySide.call(
+          'ritual_set_23QQuickMultiPointHandler9PointData5angle', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PointData:
+      """
+      Gives a new QQuickMultiPointHandler::PointData made by Qt's copy
+      constructor: a C++ QQuickMultiPointHandler::PointData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickMultiPointHandler.PointData(self)
+
+    def __deepcopy__(self, memo: dict) -> PointData:
+      """As '__copy__': C++ copies a QQuickMultiPointHandler::PointData whole."""
+      return QQuickMultiPointHandler.PointData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickMultiPointHandler::PointData::PointData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickmultipointhandler-pointdata.html#PointData
+      """
+      #  QQuickMultiPointHandler::PointData::PointData()
+      self._noteCreation(
+          QQuickMultiPointHandler.PointData, lambda: Rituals.call(
+              'ritual_ZN23QQuickMultiPointHandler9PointDataC1Ev',
+          ))
+
+    @overload(int, float)
+    def __init__(self, id: int, angle: float) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickMultiPointHandler::PointData::PointData(quint64 id, qreal
+      angle)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickmultipointhandler-pointdata.html#PointData
+
+      Parameters
+      ----------
+
+      id : int
+        Passed on as it is.
+
+      angle : float
+        Passed on as it is.
+      """
+      #  QQuickMultiPointHandler::PointData::PointData(quint64 id, qreal
+      #      angle)
+      self._noteCreation(
+          QQuickMultiPointHandler.PointData, lambda: Rituals.call(
+              'ritual_ZN23QQuickMultiPointHandler9PointDataC1Eyd', id, angle,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickMultiPointHandler.PointData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickMultiPointHandler::PointData::PointData(const
+      QQuickMultiPointHandler::PointData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickmultipointhandler-pointdata.html#PointData
+
+      Parameters
+      ----------
+
+      other : QQuickMultiPointHandler.PointData
+        Passed on as a value: Qt reads the C++
+        QQuickMultiPointHandler::PointData, which stays Python's own.
+      """
+      #  QQuickMultiPointHandler::PointData::PointData(const
+      #      QQuickMultiPointHandler::PointData &other)
+      self._noteCreation(
+          QQuickMultiPointHandler.PointData, lambda: Rituals.call(
+              'ritual_ZN23QQuickMultiPointHandler9PointDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickMultiPointHandler::PointData>': the list of
+  #  QQuickMultiPointHandler::PointData, which 'QList[PointData]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QQuickMultiPointHandler::PointData.
+  QList.createKind(
+      PointData, 'value',
+      make='ritual_list_make_QQuickMultiPointHandler__PointData',
+      add='ritual_list_add_QQuickMultiPointHandler__PointData',
+      size='ritual_list_size_QQuickMultiPointHandler__PointData',
+      at='ritual_list_at_QQuickMultiPointHandler__PointData',
+      drop='ritual_list_drop_QQuickMultiPointHandler__PointData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +419,40 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(QList[PointData], QList[PointData])
+  def averageAngleDelta(
+      old: QList[PointData],
+      newAngles: QList[PointData],
+  ) -> float:
+    """
+    Calls Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const
+    QList<PointData> &old, const QList<PointData> &newAngles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointhandler.html#averageAngleDelta
+
+    Parameters
+    ----------
+
+    old : QList[PointData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    newAngles : QList[PointData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  qreal QQuickMultiPointHandler::averageAngleDelta(const
+    #      QList<PointData> &old, const QList<PointData> &newAngles)
+    return Rituals.call(
+        'ritual_ZN23QQuickMultiPointHandler17averageAngleDeltaERK5QListINS_'
+        '9PointDataEES4_',
+        CuteMixin._valueOf(old), CuteMixin._valueOf(newAngles),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +460,12 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMultiPointHandler'
+  #  The signals Qt declares in QQuickMultiPointHandler, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'minimumPointCountChanged', 'maximumPointCountChanged',
+      'centroidChanged',
+  )
 
   #  A C++ QQuickMultiPointHandler Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -252,6 +551,36 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     )
     from . import QQuickHandlerPoint
     return QQuickHandlerPoint._cuteOwning(address)
+
+  @overload(QPointF)
+  def angles(self, ref: QPointF) -> QList[PointData]:
+    """
+    Calls Qt's 'QList<PointData> QQuickMultiPointHandler::angles(const
+    QPointF &ref) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointhandler.html#angles
+
+    Parameters
+    ----------
+
+    ref : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[PointData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<PointData> QQuickMultiPointHandler::angles(const QPointF &ref)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK23QQuickMultiPointHandler6anglesERK7QPointF',
+        self._valueOf(ref, 'QPointF'),
+    )
+    return QList[QQuickMultiPointHandler.PointData]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,31 +1093,6 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     )
     from . import QQuickMultiPointHandlerPrivate
     return QQuickMultiPointHandlerPrivate._cuteAt(address)
-
-  @staticmethod
-  def angles(*__, **_) -> Never:
-    """
-    Qt's 'QList<PointData> QQuickMultiPointHandler::angles(const QPointF
-    &ref) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointHandler.angles' has no cute function yet. Qt's "
-        "'QList<PointData> QQuickMultiPointHandler::angles(const QPointF "
-        "&ref) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def averageAngleDelta(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const
-    QList<PointData> &old, const QList<PointData> &newAngles)': names
-    'QList<QQuickMultiPointHandler::PointData>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointHandler.averageAngleDelta' has no cute function "
-        "yet. Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const "
-        "QList<PointData> &old, const QList<PointData> &newAngles)': names "
-        "'QList<QQuickMultiPointHandler::PointData>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def averageStartingAngle(*__, **_) -> Never:

@@ -49,17 +49,10 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   -----------
 
   Every function of Qt's QAccessibleAbstractSlider that has a ritual and that
-  Python can call so far, 8 names in all: 'attributeKeys', 'attributeValue',
-  'currentValue', 'setCurrentValue', 'maximumValue', 'minimumValue',
-  'minimumStepSize', 'abstractSlider'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleAbstractSlider::interface_cast(QAccessible::InterfaceType
-    t)': gives 'void', which has no cute class yet.
+  Python can call so far, 9 names in all: 'interface_cast', 'attributeKeys',
+  'attributeValue', 'currentValue', 'setCurrentValue', 'maximumValue',
+  'minimumValue', 'minimumStepSize', 'abstractSlider'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -360,3 +353,37 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleAbstractSlider::interface_cast(QAccessible::InterfaceType
+    t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractslider.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleAbstractSlider::interface_cast(QAccessible::
+    #      InterfaceType t)
+    ritual = (
+        'ritual_ZN25QAccessibleAbstractSlider14interface_castEN11QAccessibl'
+        'e13InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QAccessibleAbstractSlider14interface_castEN11QAcc'
+          'essible13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)

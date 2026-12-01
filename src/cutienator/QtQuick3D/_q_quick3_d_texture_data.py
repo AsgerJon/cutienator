@@ -136,6 +136,15 @@ class QQuick3DTextureData(QQuick3DObject):
     ASTC_12x10 = Kee[int](35)
     ASTC_12x12 = Kee[int](36)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DTextureData::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +199,9 @@ class QQuick3DTextureData(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DTextureData'
+  #  The signals Qt declares in QQuick3DTextureData, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('textureDataNodeDirty',)
 
   #  What C++ makes a QQuick3DTextureData of, unasked, where a
   #  QQuick3DTextureData is taken: the one argument of each constructor Qt

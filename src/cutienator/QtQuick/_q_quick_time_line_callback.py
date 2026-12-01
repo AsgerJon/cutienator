@@ -19,13 +19,18 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QQuickTimeLineObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickTimeLineObject = WAIT['QQuickTimeLineObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,26 +51,23 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickTimeLineCallback that has a ritual and that
   Python can call so far, 1 name in all: 'callbackObject'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickTimeLineCallback that Python can read are attributes, 1 in all: 'd2';
-  see the section 'NAMESPACE'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQuickTimeLineCallback that Python can read are attributes, 3 in all: 'd0',
+  'd1', 'd2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQuickTimeLineCallback::QQuickTimeLineCallback(QQuickTimeLineObject
-    *b, Callback a1, void *a2)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QQuickTimeLineCallback &QQuickTimeLineCallback::operator=(const
     QQuickTimeLineCallback &o)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QQuickTimeLineCallback::~QQuickTimeLineCallback()': the destructor:
     Python removes its C++ QQuickTimeLineCallback by it, and has no other use
     for it.
-  - Qt's 'reads the data member Callback QQuickTimeLineCallback::d0': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member void * QQuickTimeLineCallback::d1': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member Callback QQuickTimeLineCallback::d0': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member void * QQuickTimeLineCallback::d1': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -108,6 +110,8 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d0 = Field()
+  d1 = Field()
   d2 = Field()
 
   #  Virtual Variables
@@ -115,6 +119,23 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d0.GET
+  def _getD0(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickTimeLineCallback::Callback
+    QQuickTimeLineCallback::d0'.
+    """
+    #  reads the data member Callback QQuickTimeLineCallback::d0
+    return self.uglySide.call('ritual_get_22QQuickTimeLineCallback2d0')
+
+  @d1.GET
+  def _getD1(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QQuickTimeLineCallback::d1'.
+    """
+    #  reads the data member void * QQuickTimeLineCallback::d1
+    return self.uglySide.call('ritual_get_22QQuickTimeLineCallback2d1')
 
   @d2.GET
   def _getD2(self) -> Optional[QQuickTimeLineObject]:
@@ -230,6 +251,55 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     #      QQuickTimeLineCallback &o)
     self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.call(
         'ritual_ZN22QQuickTimeLineCallbackC1ERKS_', self._valueOf(o),
+    ))
+
+  @overload(QQuickTimeLineObject, int)
+  @overload(QQuickTimeLineObject, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  @overload(QQuickTimeLineObject, int, object)
+  @overload(QQuickTimeLineObject, NoneType, object)
+  @overload(NoneType, int, object)
+  @overload(NoneType, NoneType, object)
+  def __init__(
+      self,
+      b: Optional[QQuickTimeLineObject],
+      f: Optional[int],
+      d: object = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTimeLineCallback::QQuickTimeLineCallback(QQuickTimeLineObject *b,
+    Callback a1, void *a2)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktimelinecallback.html#QQuickTimeLineCallback
+
+    Parameters
+    ----------
+
+    b : Optional[QQuickTimeLineObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    f : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    d : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickTimeLineCallback::QQuickTimeLineCallback(QQuickTimeLineObject
+    #      *b, Callback a1, void *a2)
+    d = self._memoryOf(d, None, True)
+    self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.call(
+        'ritual_ZN22QQuickTimeLineCallbackC1EP20QQuickTimeLineObjectPFvPvES'
+        '2_',
+        self._addressOf(b), f, d[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

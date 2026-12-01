@@ -143,6 +143,11 @@ class QQuickFileNameFilter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFileNameFilter'
+  #  The signals Qt declares in QQuickFileNameFilter, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexChanged', 'nameChanged', 'extensionsChanged', 'globsChanged',
+  )
 
   #  Fallback Variables
 

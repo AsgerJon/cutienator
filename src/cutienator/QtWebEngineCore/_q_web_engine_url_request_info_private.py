@@ -48,10 +48,11 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QWebEngineUrlRequestInfoPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWebEngineUrlRequestInfoPrivate that Python can read are attributes, 11 in
+  QWebEngineUrlRequestInfoPrivate that Python can read are attributes, 12 in
   all: 'resourceType', 'navigationType', 'shouldBlockRequest',
   'shouldRedirectRequest', 'url', 'firstPartyUrl', 'initiator', 'method',
-  'changed', 'isDownload', 'q_ptr'; see the section 'NAMESPACE'.
+  'changed', 'resourceRequestBody', 'isDownload', 'q_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,15 +66,12 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
     QWebEngineUrlRequestInfo::NavigationType navigation, const QUrl &u, const
     QUrl &fpu, const QUrl &i, const QByteArray &m,
     QtWebEngineCore::ResourceRequestBody *const rb, const QHash<QByteArray,
-    QByteArray> &h, bool isDownload)': takes a type Python has no way to hand
-    over yet.
+    QByteArray> &h, bool isDownload)': names 'QHash<QByteArray, QByteArray>',
+    which has no cute class yet.
   - Qt's
     'QWebEngineUrlRequestInfoPrivate::~QWebEngineUrlRequestInfoPrivate()':
     the destructor: Python removes its C++ QWebEngineUrlRequestInfoPrivate by
     it, and has no other use for it.
-  - Qt's 'reads the data member QtWebEngineCore::ResourceRequestBody *const
-    QWebEngineUrlRequestInfoPrivate::resourceRequestBody': gives
-    'QtWebEngineCore::ResourceRequestBody', which has no cute class yet.
 
   What to expect
   --------------
@@ -125,6 +123,7 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
   initiator = Field()
   method = Field()
   changed = Field()
+  resourceRequestBody = Field()
   isDownload = Field()
   q_ptr = Field()
 
@@ -252,6 +251,18 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  reads the data member bool QWebEngineUrlRequestInfoPrivate::changed
     return self.uglySide.call(
         'ritual_get_31QWebEngineUrlRequestInfoPrivate7changed',
+    )
+
+  @resourceRequestBody.GET
+  def _getResourceRequestBody(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::ResourceRequestBody *
+    QWebEngineUrlRequestInfoPrivate::resourceRequestBody'.
+    """
+    #  reads the data member QtWebEngineCore::ResourceRequestBody *const
+    #      QWebEngineUrlRequestInfoPrivate::resourceRequestBody
+    return self.uglySide.call(
+        'ritual_get_31QWebEngineUrlRequestInfoPrivate19resourceRequestBody',
     )
 
   @isDownload.GET

@@ -47,14 +47,14 @@ class QIODevicePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QIODevicePrivate that has a ritual and that Python
-  can call so far, 14 names in all: 'q_func', 'isSequential',
-  'isBufferEmpty', 'allWriteBuffersEmpty', 'seekBuffer',
+  can call so far, 17 names in all: 'q_func', 'putCharHelper',
+  'isSequential', 'isBufferEmpty', 'allWriteBuffersEmpty', 'seekBuffer',
   'setCurrentReadChannel', 'setCurrentWriteChannel', 'setReadChannelCount',
-  'setWriteChannelCount', 'peek', 'skipByReading', 'skipLine', 'write',
-  'isWriteChunkCached'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QIODevicePrivate that Python can read are attributes, 17 in all: 'pos',
-  'devicePos', 'transactionPos', 'buffer', 'writeBuffer',
+  'setWriteChannelCount', 'read', 'readLine', 'peek', 'skipByReading',
+  'skipLine', 'write', 'isWriteChunkCached'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QIODevicePrivate that Python can read are attributes, 17 in
+  all: 'pos', 'devicePos', 'transactionPos', 'buffer', 'writeBuffer',
   'currentWriteChunk', 'readChannelCount', 'writeChannelCount',
   'currentReadChannel', 'currentWriteChannel', 'readBufferChunkSize',
   'writeBufferChunkSize', 'errorString', 'openMode', 'transactionStarted',
@@ -70,17 +70,6 @@ class QIODevicePrivate(QObjectPrivate):
     here.
   - Qt's 'QIODevicePrivate::~QIODevicePrivate()': the destructor: Python
     never removes a C++ QIODevicePrivate.
-  - Qt's 'bool QIODevicePrivate::putCharHelper(char c)': takes a single
-    letter as C has it.
-  - Qt's 'qint64 QIODevicePrivate::read(char *data, qint64 maxSize, bool
-    peeking)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-  - Qt's 'qint64 QIODevicePrivate::readLine(char *data, qint64 maxSize,
-    ReadLineOption option)': takes the address of numbers Qt writes, 'char',
-    and Python cannot know how many Qt writes there.
-  - Qt's 'qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
 
   What has no ritual
   ------------------
@@ -99,8 +88,8 @@ class QIODevicePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QIODevicePrivate.
   - Each name of Qt's QIODevicePrivate that has no cute function yet,
-    '__init__', 'putCharHelper', 'read', 'readLine', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QIODevicePrivate, each a class in here as in
@@ -146,10 +135,11 @@ class QIODevicePrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QIODevicePrivate::QRingBufferRef that has a ritual
-    and that Python can call so far, 16 names in all: 'setChunkSize',
+    and that Python can call so far, 22 names in all: 'setChunkSize',
     'chunkSize', 'nextDataBlockSize', 'readPointer', 'readPointerAtPosition',
-    'free', 'truncate', 'chop', 'isEmpty', 'getChar', 'size', 'clear',
-    'read', 'append', 'skip', 'canReadLine'. It can be made from Python, in 2
+    'free', 'reserve', 'reserveFront', 'truncate', 'chop', 'isEmpty',
+    'getChar', 'putChar', 'ungetChar', 'size', 'clear', 'indexOf', 'read',
+    'peek', 'append', 'skip', 'canReadLine'. It can be made from Python, in 2
     ways; see '__init__'. The data members of Qt's
     QIODevicePrivate::QRingBufferRef that Python can read are attributes, 1
     in all: 'm_buf'; see the section 'NAMESPACE'.
@@ -157,28 +147,9 @@ class QIODevicePrivate(QObjectPrivate):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'char *QIODevicePrivate::QRingBufferRef::reserve(qint64 bytes)':
-      gives 'char', which has no cute class yet.
-    - Qt's 'char *QIODevicePrivate::QRingBufferRef::reserveFront(qint64
-      bytes)': gives 'char', which has no cute class yet.
-    - Qt's 'void QIODevicePrivate::QRingBufferRef::putChar(char c)': takes a
-      single letter as C has it.
-    - Qt's 'void QIODevicePrivate::QRingBufferRef::ungetChar(char c)': takes
-      a single letter as C has it.
-    - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c) const':
-      takes a single letter as C has it.
-    - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c, qint64
-      maxLength, qint64 pos) const': takes a single letter as C has it.
-    - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::read(char *data, qint64
-      maxLength)': takes the address of numbers Qt writes, 'char', and Python
-      cannot know how many Qt writes there.
-    - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, qint64
-      maxLength, qint64 pos) const': takes the address of numbers Qt writes,
-      'char', and Python cannot know how many Qt writes there.
     - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::readLine(char *data,
-      qint64 maxLength, ReadLineOptions option)': takes the address of
-      numbers Qt writes, 'char', and Python cannot know how many Qt writes
-      there.
+      qint64 maxLength, ReadLineOptions option)': names the enum
+      'QIODevicePrivate::ReadLineOption', whose class cannot be named here.
     - Qt's 'QIODevicePrivate::QRingBufferRef::~QRingBufferRef()': the
       destructor: Python removes its C++ QIODevicePrivate::QRingBufferRef by
       it, and has no other use for it.
@@ -197,8 +168,7 @@ class QIODevicePrivate(QObjectPrivate):
       the ritual made for Python, in a new cute
       QIODevicePrivate::QRingBufferRef.
     - Each name of Qt's QIODevicePrivate::QRingBufferRef that has no cute
-      function yet, 'indexOf', 'peek', 'putChar', 'readLine', 'reserve',
-      'reserveFront', 'ungetChar', holds a function that raises
+      function yet, 'readLine', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -371,6 +341,92 @@ class QIODevicePrivate(QObjectPrivate):
           'ritual_ZNK16QIODevicePrivate14QRingBufferRef4sizeEv',
       )
 
+    @overload(str)
+    def indexOf(self, c: str) -> int:
+      """
+      Calls Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c)
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#indexOf
+
+      Parameters
+      ----------
+
+      c : str
+        A single letter, a 'str' of one letter, passed on as the one byte C
+        has for it.
+      """
+      #  qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c) const
+      return self.uglySide.call(
+          'ritual_ZNK16QIODevicePrivate14QRingBufferRef7indexOfEc',
+          c.encode('latin-1'),
+      )
+
+    @overload(str, int)
+    @overload(str, int, int)
+    def indexOf(self, c: str, maxLength: int, pos: int = 0) -> int:
+      """
+      Calls Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c,
+      qint64 maxLength, qint64 pos) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#indexOf
+
+      Parameters
+      ----------
+
+      c : str
+        A single letter, a 'str' of one letter, passed on as the one byte C
+        has for it.
+
+      maxLength : int
+        Passed on as it is.
+
+      pos : int
+        Passed on as it is. May be left out, as in Qt: it is then 0.
+      """
+      #  qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c, qint64
+      #      maxLength, qint64 pos) const
+      return self.uglySide.call(
+          'ritual_ZNK16QIODevicePrivate14QRingBufferRef7indexOfEcxx',
+          c.encode('latin-1'), maxLength, pos,
+      )
+
+    @overload(object, int)
+    @overload(object, int, int)
+    def peek(self, data: object, maxLength: int, pos: int = 0) -> int:
+      """
+      Calls Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data,
+      qint64 maxLength, qint64 pos) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#peek
+
+      Parameters
+      ----------
+
+      data : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+
+      maxLength : int
+        Passed on as it is.
+
+      pos : int
+        Passed on as it is. May be left out, as in Qt: it is then 0.
+      """
+      #  qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, qint64
+      #      maxLength, qint64 pos) const
+      data = self._memoryOf(data, ctypes.c_char, True)
+      return self.uglySide.call(
+          'ritual_ZNK16QIODevicePrivate14QRingBufferRef4peekEPcxx',
+          data[0], maxLength, pos,
+      )
+
     def canReadLine(self) -> bool:
       """
       Calls Qt's 'bool QIODevicePrivate::QRingBufferRef::canReadLine()
@@ -532,6 +588,61 @@ class QIODevicePrivate(QObjectPrivate):
       )
 
     @overload(int)
+    def reserve(self, bytes: int) -> Optional[int]:
+      """
+      Calls Qt's 'char *QIODevicePrivate::QRingBufferRef::reserve(qint64
+      bytes)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#reserve
+
+      Parameters
+      ----------
+
+      bytes : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'char *', as a number; None when Qt gave
+        back no address.
+      """
+      #  char *QIODevicePrivate::QRingBufferRef::reserve(qint64 bytes)
+      return self.uglySide.call(
+          'ritual_ZN16QIODevicePrivate14QRingBufferRef7reserveEx', bytes,
+      )
+
+    @overload(int)
+    def reserveFront(self, bytes: int) -> Optional[int]:
+      """
+      Calls Qt's 'char *QIODevicePrivate::QRingBufferRef::reserveFront(qint64
+      bytes)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html
+
+      Parameters
+      ----------
+
+      bytes : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'char *', as a number; None when Qt gave
+        back no address.
+      """
+      #  char *QIODevicePrivate::QRingBufferRef::reserveFront(qint64 bytes)
+      return self.uglySide.call(
+          'ritual_ZN16QIODevicePrivate14QRingBufferRef12reserveFrontEx',
+          bytes,
+      )
+
+    @overload(int)
     def truncate(self, pos: int) -> None:
       """
       Calls Qt's 'void QIODevicePrivate::QRingBufferRef::truncate(qint64
@@ -582,6 +693,48 @@ class QIODevicePrivate(QObjectPrivate):
           'ritual_ZN16QIODevicePrivate14QRingBufferRef7getCharEv',
       )
 
+    @overload(str)
+    def putChar(self, c: str) -> None:
+      """
+      Calls Qt's 'void QIODevicePrivate::QRingBufferRef::putChar(char c)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#putChar
+
+      Parameters
+      ----------
+
+      c : str
+        A single letter, a 'str' of one letter, passed on as the one byte C
+        has for it.
+      """
+      #  void QIODevicePrivate::QRingBufferRef::putChar(char c)
+      self.uglySide.call(
+          'ritual_ZN16QIODevicePrivate14QRingBufferRef7putCharEc',
+          c.encode('latin-1'),
+      )
+
+    @overload(str)
+    def ungetChar(self, c: str) -> None:
+      """
+      Calls Qt's 'void QIODevicePrivate::QRingBufferRef::ungetChar(char c)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#ungetChar
+
+      Parameters
+      ----------
+
+      c : str
+        A single letter, a 'str' of one letter, passed on as the one byte C
+        has for it.
+      """
+      #  void QIODevicePrivate::QRingBufferRef::ungetChar(char c)
+      self.uglySide.call(
+          'ritual_ZN16QIODevicePrivate14QRingBufferRef9ungetCharEc',
+          c.encode('latin-1'),
+      )
+
     def clear(self) -> None:
       """
       Calls Qt's 'void QIODevicePrivate::QRingBufferRef::clear()'.
@@ -594,6 +747,7 @@ class QIODevicePrivate(QObjectPrivate):
           'ritual_ZN16QIODevicePrivate14QRingBufferRef5clearEv',
       )
 
+    @overload()
     def read(self) -> QByteArray:
       """
       Calls Qt's 'QByteArray QIODevicePrivate::QRingBufferRef::read()'.
@@ -613,6 +767,36 @@ class QIODevicePrivate(QObjectPrivate):
       )
       from . import QByteArray
       return QByteArray._cuteOwning(address)
+
+    @overload(object, int)
+    def read(self, data: object, maxLength: int) -> int:
+      """
+      Calls Qt's 'qint64 QIODevicePrivate::QRingBufferRef::read(char *data,
+      qint64 maxLength)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html#read
+
+      Parameters
+      ----------
+
+      data : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+
+      maxLength : int
+        Passed on as it is.
+      """
+      #  qint64 QIODevicePrivate::QRingBufferRef::read(char *data, qint64
+      #      maxLength)
+      data = self._memoryOf(data, ctypes.c_char, True)
+      return self.uglySide.call(
+          'ritual_ZN16QIODevicePrivate14QRingBufferRef4readEPcx',
+          data[0], maxLength,
+      )
 
     @overload(bytes)
     def append(self, data: bytes) -> None:
@@ -681,96 +865,19 @@ class QIODevicePrivate(QObjectPrivate):
       )
 
     @staticmethod
-    def indexOf(*__, **_) -> Never:
-      """
-      - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c)
-        const': takes a single letter as C has it.
-      - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c, qint64
-        maxLength, qint64 pos) const': takes a single letter as C has it.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.indexOf' has no cute function "
-          "yet. Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char "
-          "c) const': takes a single letter as C has it. Qt's 'qint64 "
-          "QIODevicePrivate::QRingBufferRef::indexOf(char c, qint64 "
-          "maxLength, qint64 pos) const': takes a single letter as C has it."
-      )
-
-    @staticmethod
-    def peek(*__, **_) -> Never:
-      """
-      Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, qint64
-      maxLength, qint64 pos) const': takes the address of numbers Qt writes,
-      'char', and Python cannot know how many Qt writes there.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.peek' has no cute function yet. "
-          "Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, "
-          "qint64 maxLength, qint64 pos) const': takes the address of "
-          "numbers Qt writes, 'char', and Python cannot know how many Qt "
-          "writes there.")
-
-    @staticmethod
-    def putChar(*__, **_) -> Never:
-      """
-      Qt's 'void QIODevicePrivate::QRingBufferRef::putChar(char c)': takes a
-      single letter as C has it.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.putChar' has no cute function "
-          "yet. Qt's 'void QIODevicePrivate::QRingBufferRef::putChar(char "
-          "c)': takes a single letter as C has it.")
-
-    @staticmethod
     def readLine(*__, **_) -> Never:
       """
       Qt's 'qint64 QIODevicePrivate::QRingBufferRef::readLine(char *data,
-      qint64 maxLength, ReadLineOptions option)': takes the address of
-      numbers Qt writes, 'char', and Python cannot know how many Qt writes
-      there.
+      qint64 maxLength, ReadLineOptions option)': names the enum
+      'QIODevicePrivate::ReadLineOption', whose class cannot be named here.
       """
       raise NotImplementedError(
           "'QIODevicePrivate.QRingBufferRef.readLine' has no cute function "
           "yet. Qt's 'qint64 "
           "QIODevicePrivate::QRingBufferRef::readLine(char *data, qint64 "
-          "maxLength, ReadLineOptions option)': takes the address of "
-          "numbers Qt writes, 'char', and Python cannot know how many Qt "
-          "writes there.")
-
-    @staticmethod
-    def reserve(*__, **_) -> Never:
-      """
-      Qt's 'char *QIODevicePrivate::QRingBufferRef::reserve(qint64 bytes)':
-      gives 'char', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.reserve' has no cute function "
-          "yet. Qt's 'char "
-          "*QIODevicePrivate::QRingBufferRef::reserve(qint64 bytes)': gives "
-          "'char', which has no cute class yet.")
-
-    @staticmethod
-    def reserveFront(*__, **_) -> Never:
-      """
-      Qt's 'char *QIODevicePrivate::QRingBufferRef::reserveFront(qint64
-      bytes)': gives 'char', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.reserveFront' has no cute "
-          "function yet. Qt's 'char "
-          "*QIODevicePrivate::QRingBufferRef::reserveFront(qint64 bytes)': "
-          "gives 'char', which has no cute class yet.")
-
-    @staticmethod
-    def ungetChar(*__, **_) -> Never:
-      """
-      Qt's 'void QIODevicePrivate::QRingBufferRef::ungetChar(char c)': takes
-      a single letter as C has it.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.ungetChar' has no cute function "
-          "yet. Qt's 'void QIODevicePrivate::QRingBufferRef::ungetChar(char "
-          "c)': takes a single letter as C has it.")
+          "maxLength, ReadLineOptions option)': names the enum "
+          "'QIODevicePrivate::ReadLineOption', whose class cannot be named "
+          "here.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1439,6 +1546,27 @@ class QIODevicePrivate(QObjectPrivate):
     from . import QIODevice
     return QIODevice._cuteAt(address)
 
+  @overload(str)
+  def putCharHelper(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QIODevicePrivate::putCharHelper(char c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qiodeviceprivate.html#putCharHelper
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QIODevicePrivate::putCharHelper(char c)
+    ritual = 'ritual_ZN16QIODevicePrivate13putCharHelperEc'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QIODevicePrivate13putCharHelperEc'
+    return self.uglySide.call(ritual, c.encode('latin-1'))
+
   @overload(int)
   def seekBuffer(self, newPos: int) -> None:
     """
@@ -1454,6 +1582,77 @@ class QIODevicePrivate(QObjectPrivate):
     """
     #  void QIODevicePrivate::seekBuffer(qint64 newPos)
     self.uglySide.call('ritual_ZN16QIODevicePrivate10seekBufferEx', newPos)
+
+  @overload(object, int)
+  @overload(object, int, bool)
+  def read(self, data: object, maxSize: int, peeking: bool = False) -> int:
+    """
+    Calls Qt's 'qint64 QIODevicePrivate::read(char *data, qint64 maxSize,
+    bool peeking)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiodeviceprivate.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+
+    peeking : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  qint64 QIODevicePrivate::read(char *data, qint64 maxSize, bool
+    #      peeking)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN16QIODevicePrivate4readEPcxb', data[0], maxSize, peeking,
+    )
+
+  @overload(object, int)
+  @overload(object, int, ReadLineOption)
+  def readLine(
+      self,
+      data: object,
+      maxSize: int,
+      option: ReadLineOption = ReadLineOption.NullTerminated,
+  ) -> int:
+    """
+    Calls Qt's 'qint64 QIODevicePrivate::readLine(char *data, qint64 maxSize,
+    ReadLineOption option)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiodeviceprivate.html#readLine
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+
+    option : ReadLineOption
+      Passed on as its number. May be left out, as in Qt: it is then
+      ReadLineOption.NullTerminated.
+    """
+    #  qint64 QIODevicePrivate::readLine(char *data, qint64 maxSize,
+    #      ReadLineOption option)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN16QIODevicePrivate8readLineEPcxNS_14ReadLineOptionE',
+        data[0], maxSize, option.value,
+    )
 
   @overload(int)
   def peek(self, maxSize: int) -> QByteArray:
@@ -1481,6 +1680,33 @@ class QIODevicePrivate(QObjectPrivate):
     address = self.uglySide.call(ritual, maxSize)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(object, int)
+  def peek(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiodeviceprivate.html#peek
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN16QIODevicePrivate4peekEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QIODevicePrivate4peekEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   @overload(int)
   def skipByReading(self, maxSize: int) -> int:
@@ -1528,40 +1754,3 @@ class QIODevicePrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN16QIODevicePrivate5writeEPKcx', data, len(data),
     )
-
-  @staticmethod
-  def putCharHelper(*__, **_) -> Never:
-    """
-    Qt's 'bool QIODevicePrivate::putCharHelper(char c)': takes a single
-    letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QIODevicePrivate.putCharHelper' has no cute function yet. Qt's "
-        "'bool QIODevicePrivate::putCharHelper(char c)': takes a single "
-        "letter as C has it.")
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QIODevicePrivate::read(char *data, qint64 maxSize, bool
-    peeking)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QIODevicePrivate.read' has no cute function yet. Qt's 'qint64 "
-        "QIODevicePrivate::read(char *data, qint64 maxSize, bool peeking)': "
-        "takes the address of numbers Qt writes, 'char', and Python cannot "
-        "know how many Qt writes there.")
-
-  @staticmethod
-  def readLine(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QIODevicePrivate::readLine(char *data, qint64 maxSize,
-    ReadLineOption option)': takes the address of numbers Qt writes, 'char',
-    and Python cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QIODevicePrivate.readLine' has no cute function yet. Qt's 'qint64 "
-        "QIODevicePrivate::readLine(char *data, qint64 maxSize, "
-        "ReadLineOption option)': takes the address of numbers Qt writes, "
-        "'char', and Python cannot know how many Qt writes there.")

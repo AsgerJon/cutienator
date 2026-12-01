@@ -23,6 +23,9 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QPainter
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class Operator(CuteMixin, metaclass=MetaCute):
   """
@@ -38,43 +41,49 @@ class Operator(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's Operator yet. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's Operator that Python can read are
-  attributes, 1 in all: 'mode'; see the section 'NAMESPACE'.
+  attributes, 16 in all: 'mode', 'destFetch', 'destStore', 'srcFetch',
+  'funcSolid', 'func', 'destFetch64', 'destStore64', 'srcFetch64',
+  'funcSolid64', 'func64', 'destFetchFP', 'destStoreFP', 'srcFetchFP',
+  'funcSolidFP', 'funcFP'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Operator::~Operator()': the destructor: Python removes its C++
     Operator by it, and has no other use for it.
-  - Qt's 'reads the data member DestFetchProc Operator::destFetch': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member DestStoreProc Operator::destStore': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member SourceFetchProc Operator::srcFetch': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member CompositionFunctionSolid
-    Operator::funcSolid': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompositionFunction Operator::func': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member DestFetchProc64 Operator::destFetch64': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member DestStoreProc64 Operator::destStore64': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member SourceFetchProc64 Operator::srcFetch64':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompositionFunctionSolid64
-    Operator::funcSolid64': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompositionFunction64 Operator::func64':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member DestFetchProcFP Operator::destFetchFP': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member DestStoreProcFP Operator::destStoreFP': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member SourceFetchProcFP Operator::srcFetchFP':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompositionFunctionSolidFP
-    Operator::funcSolidFP': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member CompositionFunctionFP Operator::funcFP':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member DestFetchProc Operator::destFetch': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestStoreProc Operator::destStore': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SourceFetchProc Operator::srcFetch': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CompositionFunctionSolid
+    Operator::funcSolid': a data member of a type Python has no way to hand
+    over yet.
+  - Qt's 'writes the data member CompositionFunction Operator::func': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestFetchProc64 Operator::destFetch64': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestStoreProc64 Operator::destStore64': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SourceFetchProc64 Operator::srcFetch64': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CompositionFunctionSolid64
+    Operator::funcSolid64': a data member of a type Python has no way to hand
+    over yet.
+  - Qt's 'writes the data member CompositionFunction64 Operator::func64': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestFetchProcFP Operator::destFetchFP': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member DestStoreProcFP Operator::destStoreFP': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SourceFetchProcFP Operator::srcFetchFP': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member CompositionFunctionSolidFP
+    Operator::funcSolidFP': a data member of a type Python has no way to hand
+    over yet.
+  - Qt's 'writes the data member CompositionFunctionFP Operator::funcFP': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -116,6 +125,21 @@ class Operator(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   mode = Field()
+  destFetch = Field()
+  destStore = Field()
+  srcFetch = Field()
+  funcSolid = Field()
+  func = Field()
+  destFetch64 = Field()
+  destStore64 = Field()
+  srcFetch64 = Field()
+  funcSolid64 = Field()
+  func64 = Field()
+  destFetchFP = Field()
+  destStoreFP = Field()
+  srcFetchFP = Field()
+  funcSolidFP = Field()
+  funcFP = Field()
 
   #  Virtual Variables
 
@@ -132,6 +156,128 @@ class Operator(CuteMixin, metaclass=MetaCute):
     return QPainter.CompositionMode(self.uglySide.call(
         'ritual_get_8Operator4mode',
     ))
+
+  @destFetch.GET
+  def _getDestFetch(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DestFetchProc Operator::destFetch'.
+    """
+    #  reads the data member DestFetchProc Operator::destFetch
+    return self.uglySide.call('ritual_get_8Operator9destFetch')
+
+  @destStore.GET
+  def _getDestStore(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DestStoreProc Operator::destStore'.
+    """
+    #  reads the data member DestStoreProc Operator::destStore
+    return self.uglySide.call('ritual_get_8Operator9destStore')
+
+  @srcFetch.GET
+  def _getSrcFetch(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'SourceFetchProc Operator::srcFetch'.
+    """
+    #  reads the data member SourceFetchProc Operator::srcFetch
+    return self.uglySide.call('ritual_get_8Operator8srcFetch')
+
+  @funcSolid.GET
+  def _getFuncSolid(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CompositionFunctionSolid Operator::funcSolid'.
+    """
+    #  reads the data member CompositionFunctionSolid Operator::funcSolid
+    return self.uglySide.call('ritual_get_8Operator9funcSolid')
+
+  @func.GET
+  def _getFunc(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CompositionFunction Operator::func'.
+    """
+    #  reads the data member CompositionFunction Operator::func
+    return self.uglySide.call('ritual_get_8Operator4func')
+
+  @destFetch64.GET
+  def _getDestFetch64(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DestFetchProc64 Operator::destFetch64'.
+    """
+    #  reads the data member DestFetchProc64 Operator::destFetch64
+    return self.uglySide.call('ritual_get_8Operator11destFetch64')
+
+  @destStore64.GET
+  def _getDestStore64(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DestStoreProc64 Operator::destStore64'.
+    """
+    #  reads the data member DestStoreProc64 Operator::destStore64
+    return self.uglySide.call('ritual_get_8Operator11destStore64')
+
+  @srcFetch64.GET
+  def _getSrcFetch64(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'SourceFetchProc64 Operator::srcFetch64'.
+    """
+    #  reads the data member SourceFetchProc64 Operator::srcFetch64
+    return self.uglySide.call('ritual_get_8Operator10srcFetch64')
+
+  @funcSolid64.GET
+  def _getFuncSolid64(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CompositionFunctionSolid64
+    Operator::funcSolid64'.
+    """
+    #  reads the data member CompositionFunctionSolid64 Operator::funcSolid64
+    return self.uglySide.call('ritual_get_8Operator11funcSolid64')
+
+  @func64.GET
+  def _getFunc64(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CompositionFunction64 Operator::func64'.
+    """
+    #  reads the data member CompositionFunction64 Operator::func64
+    return self.uglySide.call('ritual_get_8Operator6func64')
+
+  @destFetchFP.GET
+  def _getDestFetchFP(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DestFetchProcFP Operator::destFetchFP'.
+    """
+    #  reads the data member DestFetchProcFP Operator::destFetchFP
+    return self.uglySide.call('ritual_get_8Operator11destFetchFP')
+
+  @destStoreFP.GET
+  def _getDestStoreFP(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'DestStoreProcFP Operator::destStoreFP'.
+    """
+    #  reads the data member DestStoreProcFP Operator::destStoreFP
+    return self.uglySide.call('ritual_get_8Operator11destStoreFP')
+
+  @srcFetchFP.GET
+  def _getSrcFetchFP(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'SourceFetchProcFP Operator::srcFetchFP'.
+    """
+    #  reads the data member SourceFetchProcFP Operator::srcFetchFP
+    return self.uglySide.call('ritual_get_8Operator10srcFetchFP')
+
+  @funcSolidFP.GET
+  def _getFuncSolidFP(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CompositionFunctionSolidFP
+    Operator::funcSolidFP'.
+    """
+    #  reads the data member CompositionFunctionSolidFP Operator::funcSolidFP
+    return self.uglySide.call('ritual_get_8Operator11funcSolidFP')
+
+  @funcFP.GET
+  def _getFuncFP(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'CompositionFunctionFP Operator::funcFP'.
+    """
+    #  reads the data member CompositionFunctionFP Operator::funcFP
+    return self.uglySide.call('ritual_get_8Operator6funcFP')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from . import QHttpServerResponder, QHttpServerStream
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,15 +53,15 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   -----------
 
   Every function of Qt's QHttpServerHttp1ProtocolHandler that has a ritual
-  and that Python can call so far, 9 names in all: 'metaObject',
+  and that Python can call so far, 10 names in all: 'metaObject',
   'startHandlingRequest', 'socketDisconnected', 'write', 'writeBeginChunked',
-  'writeHeader', 'addConnectionAndKeepAliveHeaders', 'checkKeepAliveTimeout',
-  'closeConnection'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QHttpServerHttp1ProtocolHandler that Python can read are attributes, 11 in
-  all: 'server', 'socket', 'tcpSocket', 'localSocket', 'm_filter',
-  'm_configuration', 'handlingRequest', 'protocolChanged', 'lastActiveTimer',
-  'useHttp1_1', 'keepAlive'; see the section 'NAMESPACE'.
+  'writeStatusAndHeaders', 'writeHeader', 'addConnectionAndKeepAliveHeaders',
+  'checkKeepAliveTimeout', 'closeConnection'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QHttpServerHttp1ProtocolHandler that Python can read are
+  attributes, 11 in all: 'server', 'socket', 'tcpSocket', 'localSocket',
+  'm_filter', 'm_configuration', 'handlingRequest', 'protocolChanged',
+  'lastActiveTimer', 'useHttp1_1', 'keepAlive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +74,10 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   What has no ritual
   ------------------
 
-  12 of the 26 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 leans on
-  'QHttpServerHttp1ProtocolHandler; 2 not a gap.
+  11 of the 26 functions Qt declares: 5 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 3 leans on
+  'QHttpServerParser; 2 not a gap; 1 leans on
+  'QHttpServerHttp1ProtocolHandler.
 
   What to expect
   --------------
@@ -93,9 +95,25 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHttpServerHttp1ProtocolHandler that has no cute
     function yet, '__init__', 'completeWriting', 'handleReadyRead',
-    'resumeListening', 'writeStatusAndHeaders', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'resumeListening', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QHttpServerHttp1ProtocolHandler, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class TransferState(CuteNum, scoped=True):
+    """
+    The enum 'QHttpServerHttp1ProtocolHandler::TransferState' of Qt, with the
+    4 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    Ready = Kee[int](0)
+    HeadersSent = Kee[int](1)
+    ChunkedTransferBegun = Kee[int](2)
+    IODeviceTransferBegun = Kee[int](3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -722,6 +740,38 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
         self._valueOf(headers), status.value, streamId,
     )
 
+  @overload(QHttpServerResponder.StatusCode, QHttpHeaders)
+  def writeStatusAndHeaders(
+      self,
+      status: QHttpServerResponder.StatusCode,
+      headers: QHttpHeaders,
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServerHttp1ProtocolHandler::writeStatusAndHeaders(
+    QHttpServerResponder::StatusCode status, const QHttpHeaders &headers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverhttp1protocolhandler.html
+
+    Parameters
+    ----------
+
+    status : QHttpServerResponder.StatusCode
+      Passed on as its number.
+
+    headers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+    """
+    #  void QHttpServerHttp1ProtocolHandler::writeStatusAndHeaders(
+    #      QHttpServerResponder::StatusCode status, const QHttpHeaders
+    #      &headers)
+    self.uglySide.call(
+        'ritual_ZN31QHttpServerHttp1ProtocolHandler21writeStatusAndHeadersE'
+        'N20QHttpServerResponder10StatusCodeERK12QHttpHeaders',
+        status.value, self._valueOf(headers),
+    )
+
   @overload(QByteArray, QByteArray)
   def writeHeader(self, key: QByteArray, value: QByteArray) -> None:
     """
@@ -806,17 +856,16 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   def completeWriting(*__, **_) -> Never:
     """
     Qt's 'void QHttpServerHttp1ProtocolHandler::completeWriting()': leans on
-    'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QHttpServerParser::readHeader(QIODevice*)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpServerHttp1ProtocolHandler.completeWriting' has no cute "
         "function yet. Qt's 'void "
         "QHttpServerHttp1ProtocolHandler::completeWriting()': leans on "
-        "'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QHttpServerParser::readHeader(QIODevice*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def handleReadyRead(*__, **_) -> Never:
@@ -838,31 +887,13 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   def resumeListening(*__, **_) -> Never:
     """
     Qt's 'void QHttpServerHttp1ProtocolHandler::resumeListening()': leans on
-    'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QHttpServerParser::readHeader(QIODevice*)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QHttpServerHttp1ProtocolHandler.resumeListening' has no cute "
         "function yet. Qt's 'void "
         "QHttpServerHttp1ProtocolHandler::resumeListening()': leans on "
-        "'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
-  def writeStatusAndHeaders(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerHttp1ProtocolHandler::writeStatusAndHeaders(
-    QHttpServerResponder::StatusCode status, const QHttpHeaders &headers)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'statusString'.
-    """
-    raise NotImplementedError(
-        "'QHttpServerHttp1ProtocolHandler.writeStatusAndHeaders' has no "
-        "cute function yet. Qt's 'void "
-        "QHttpServerHttp1ProtocolHandler::writeStatusAndHeaders(QHttpServerR"
-        "esponder::StatusCode status, const QHttpHeaders &headers)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'statusString'.")
+        "'QHttpServerParser::readHeader(QIODevice*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

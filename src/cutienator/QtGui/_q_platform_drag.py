@@ -11,13 +11,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDrag, QPixmap
 else:
@@ -40,21 +41,22 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformDrag that has a ritual and that Python can
-  call so far, 7 names in all: 'currentDrag', 'drag', 'cancelDrag',
+  call so far, 8 names in all: 'd_func', 'currentDrag', 'drag', 'cancelDrag',
   'updateAction', 'defaultAction', 'defaultPixmap', 'ownsDragObject'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformDrag that Python can read are attributes, 1 in all: 'd_ptr'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPlatformDragPrivate *QPlatformDrag::d_func()': gives
-    'QPlatformDragPrivate', which has no cute class yet.
-  - Qt's 'const QPlatformDragPrivate *QPlatformDrag::d_func() const': gives
-    'QPlatformDragPrivate', which has no cute class yet.
+  - Qt's 'const QPlatformDragPrivate *QPlatformDrag::d_func() const': takes
+    in Python what 'QPlatformDragPrivate *QPlatformDrag::d_func()' takes.
   - Qt's 'QPlatformDrag::~QPlatformDrag()': the destructor: Python never
     removes a C++ QPlatformDrag.
-  - Qt's 'reads the data member QPlatformDragPrivate * QPlatformDrag::d_ptr':
-    gives 'QPlatformDragPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QPlatformDragPrivate *
+    QPlatformDrag::d_ptr': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -72,9 +74,6 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformDrag.
-  - Each name of Qt's QPlatformDrag that has no cute function yet, 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,12 +149,26 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformDrag, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPlatformDragPrivate * QPlatformDrag::d_ptr'.
+    """
+    #  reads the data member QPlatformDragPrivate * QPlatformDrag::d_ptr
+    return self.uglySide.call('ritual_get_13QPlatformDrag5d_ptr')
 
   def currentDrag(self) -> Optional[QDrag]:
     """
@@ -278,6 +291,22 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformDragPrivate *QPlatformDrag::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformdrag.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformDragPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QPlatformDragPrivate *QPlatformDrag::d_func()
+    return self.uglySide.call('ritual_ZN13QPlatformDrag6d_funcEv')
+
   @overload(QDrag)
   @overload(NoneType)
   def drag(self, m_drag: Optional[QDrag]) -> Qt.DropAction:
@@ -336,18 +365,3 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QPlatformDrag12updateActionEN2Qt10DropActionE',
         action.value,
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QPlatformDragPrivate *QPlatformDrag::d_func()': gives
-      'QPlatformDragPrivate', which has no cute class yet.
-    - Qt's 'const QPlatformDragPrivate *QPlatformDrag::d_func() const': gives
-      'QPlatformDragPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformDrag.d_func' has no cute function yet. Qt's "
-        "'QPlatformDragPrivate *QPlatformDrag::d_func()': gives "
-        "'QPlatformDragPrivate', which has no cute class yet. Qt's 'const "
-        "QPlatformDragPrivate *QPlatformDrag::d_func() const': gives "
-        "'QPlatformDragPrivate', which has no cute class yet.")

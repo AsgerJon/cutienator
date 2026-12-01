@@ -18,6 +18,8 @@ from ..occult import Rituals
 from ..QtCore import QHash, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -278,10 +280,11 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str)
   @overload(str, QHash[str, QVariant])
   def startDebugConnector(
       pluginName: str,
-      configuration: QHash[str, QVariant],
+      configuration: Optional[QHash[str, QVariant]] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QQmlDebuggingEnabler::startDebugConnector(const QString
@@ -296,13 +299,17 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     pluginName : str
       Passed on as it is: a QString is made of it for the call.
 
-    configuration : QHash[str, QVariant]
+    configuration : Optional[QHash[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QHash[str,
+      QVariant]()' is then passed on.
     """
     #  bool QQmlDebuggingEnabler::startDebugConnector(const QString
     #      &pluginName, const QVariantHash &configuration)
+    if configuration is None:
+      from ..QtCore import QVariant
+      configuration = QHash[str, QVariant]()
     return Rituals.call(
         'ritual_ZN20QQmlDebuggingEnabler19startDebugConnectorERK7QStringRK5'
         'QHashIS0_8QVariantE',

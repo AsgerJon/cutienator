@@ -7,6 +7,7 @@ QScxmlStateMachine binding of the Qt C++
 #  QtScxml/qscxmlstatemachine.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -14,6 +15,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap, QMetaObject, QObject, QStringList
+from ..QtCore import QtPrivate
 from . import QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +54,7 @@ class QScxmlStateMachine(QObject):
   -----------
 
   Every function of Qt's QScxmlStateMachine that has a ritual and that Python
-  can call so far, 42 names in all: 'd_func', 'metaObject', 'tr', 'fromFile',
+  can call so far, 44 names in all: 'd_func', 'metaObject', 'tr', 'fromFile',
   'fromData', 'parseErrors', 'sessionId', 'isInvoked', 'isInitialized',
   'setDataModel', 'dataModel', 'setLoader', 'loader', 'isRunning',
   'setRunning', 'initialValues', 'setInitialValues', 'name', 'stateNames',
@@ -61,8 +63,9 @@ class QScxmlStateMachine(QObject):
   'invokedServices', 'tableData', 'setTableData', 'runningChanged',
   'invokedServicesChanged', 'log', 'reachedStableState', 'finished',
   'dataModelChanged', 'initialValuesChanged', 'initializedChanged',
-  'loaderChanged', 'tableDataChanged', 'start', 'stop', 'init'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'loaderChanged', 'tableDataChanged', 'start', 'stop', 'init',
+  'connectToStateImpl', 'connectToEventImpl'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,16 +78,20 @@ class QScxmlStateMachine(QObject):
   - Qt's 'int QScxmlStateMachine::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QScxmlDataModel *>
-    QScxmlStateMachine::bindableDataModel()': gives a type Python has no way
-    to take yet.
+    QScxmlStateMachine::bindableDataModel()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlDataModel *>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<QScxmlCompiler::Loader *>
-    QScxmlStateMachine::bindableLoader()': gives a type Python has no way to
-    take yet.
+    QScxmlStateMachine::bindableLoader()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlCompiler::Loader *>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<QVariantMap>
-    QScxmlStateMachine::bindableInitialValues()': gives a type Python has no
-    way to take yet.
+    QScxmlStateMachine::bindableInitialValues()': gives a binding of Qt's
+    properties, 'QBindable<QVariantMap>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'std::function<void (bool)> QScxmlStateMachine::onEntry(const
     QObject *receiver, const char *method)': gives a type Python has no way
     to take yet.
@@ -92,21 +99,14 @@ class QScxmlStateMachine(QObject):
     *receiver, const char *method)': gives a type Python has no way to take
     yet.
   - Qt's 'QBindable<QList<QScxmlInvokableService *>>
-    QScxmlStateMachine::bindableInvokedServices()': gives a type Python has
-    no way to take yet.
+    QScxmlStateMachine::bindableInvokedServices()': gives a binding of Qt's
+    properties, 'QBindable<QList<QScxmlInvokableService *>>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QScxmlTableData *>
-    QScxmlStateMachine::bindableTableData()': gives a type Python has no way
-    to take yet.
-  - Qt's 'QMetaObject::Connection
-    QScxmlStateMachine::connectToStateImpl(const QString &scxmlStateName,
-    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
-    *slotObj, Qt::ConnectionType type)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QMetaObject::Connection
-    QScxmlStateMachine::connectToEventImpl(const QString &scxmlEventSpec,
-    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
-    *slotObj, Qt::ConnectionType type)': takes a type Python has no way to
-    hand over yet.
+    QScxmlStateMachine::bindableTableData()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlTableData *>', which has no cute class: the
+    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -130,8 +130,8 @@ class QScxmlStateMachine(QObject):
   - Each name of Qt's QScxmlStateMachine that has no cute function yet,
     'bindableDataModel', 'bindableInitialValues', 'bindableInitialized',
     'bindableInvokedServices', 'bindableLoader', 'bindableTableData',
-    'connectToEventImpl', 'connectToStateImpl', 'onEntry', 'onExit', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'onEntry', 'onExit', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +258,14 @@ class QScxmlStateMachine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachine'
+  #  The signals Qt declares in QScxmlStateMachine, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'runningChanged', 'invokedServicesChanged', 'log',
+      'reachedStableState', 'finished', 'dataModelChanged',
+      'initialValuesChanged', 'initializedChanged', 'loaderChanged',
+      'tableDataChanged',
+  )
 
   #  What C++ makes a QScxmlStateMachine of, unasked, where a
   #  QScxmlStateMachine is taken: the one argument of each constructor Qt
@@ -1262,115 +1270,250 @@ class QScxmlStateMachine(QObject):
     #  bool QScxmlStateMachine::init()
     return self.uglySide.call('ritual_ZN18QScxmlStateMachine4initEv')
 
+  @overload(str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, QObject, object, NoneType)
+  @overload(str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, NoneType, object, NoneType)
+  @overload(
+      str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType,
+  )
+  @overload(str, QObject, object, NoneType, Qt.ConnectionType)
+  @overload(
+      str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType,
+  )
+  @overload(str, NoneType, object, NoneType, Qt.ConnectionType)
+  def connectToStateImpl(
+      self,
+      scxmlStateName: str,
+      receiver: Optional[QObject],
+      slot: object,
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      type: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
+  ) -> QMetaObject.Connection:
+    """
+    Calls Qt's 'QMetaObject::Connection
+    QScxmlStateMachine::connectToStateImpl(const QString &scxmlStateName,
+    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
+    *slotObj, Qt::ConnectionType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachine.html#connectToStateImpl
+
+    Parameters
+    ----------
+
+    scxmlStateName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Qt.ConnectionType
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.ConnectionType.AutoConnection.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QMetaObject::Connection QScxmlStateMachine::connectToStateImpl(const
+    #      QString &scxmlStateName, const QObject *receiver, void **slot,
+    #      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)
+    slot = self._memoryOf(slot, ctypes.c_void_p, True)
+    address = self.uglySide.call(
+        'ritual_ZN18QScxmlStateMachine18connectToStateImplERK7QStringPK7QOb'
+        'jectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE',
+        scxmlStateName, self._addressOf(receiver, 'QObject'), slot[0],
+        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'), type.value,
+    )
+    return QMetaObject.Connection._cuteOwning(address)
+
+  @overload(str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, QObject, object, NoneType)
+  @overload(str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, NoneType, object, NoneType)
+  @overload(
+      str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType,
+  )
+  @overload(str, QObject, object, NoneType, Qt.ConnectionType)
+  @overload(
+      str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
+      Qt.ConnectionType,
+  )
+  @overload(str, NoneType, object, NoneType, Qt.ConnectionType)
+  def connectToEventImpl(
+      self,
+      scxmlEventSpec: str,
+      receiver: Optional[QObject],
+      slot: object,
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      type: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
+  ) -> QMetaObject.Connection:
+    """
+    Calls Qt's 'QMetaObject::Connection
+    QScxmlStateMachine::connectToEventImpl(const QString &scxmlEventSpec,
+    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
+    *slotObj, Qt::ConnectionType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachine.html#connectToEventImpl
+
+    Parameters
+    ----------
+
+    scxmlEventSpec : str
+      Passed on as it is: a QString is made of it for the call.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : Qt.ConnectionType
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.ConnectionType.AutoConnection.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QMetaObject::Connection QScxmlStateMachine::connectToEventImpl(const
+    #      QString &scxmlEventSpec, const QObject *receiver, void **slot,
+    #      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)
+    slot = self._memoryOf(slot, ctypes.c_void_p, True)
+    address = self.uglySide.call(
+        'ritual_ZN18QScxmlStateMachine18connectToEventImplERK7QStringPK7QOb'
+        'jectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE',
+        scxmlEventSpec, self._addressOf(receiver, 'QObject'), slot[0],
+        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'), type.value,
+    )
+    return QMetaObject.Connection._cuteOwning(address)
+
   @staticmethod
   def bindableDataModel(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlDataModel *>
-    QScxmlStateMachine::bindableDataModel()': gives a type Python has no way
-    to take yet.
+    QScxmlStateMachine::bindableDataModel()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlDataModel *>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachine.bindableDataModel' has no cute function yet. "
         "Qt's 'QBindable<QScxmlDataModel *> "
-        "QScxmlStateMachine::bindableDataModel()': gives a type Python has "
-        "no way to take yet.")
+        "QScxmlStateMachine::bindableDataModel()': gives a binding of Qt's "
+        "properties, 'QBindable<QScxmlDataModel *>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableInitialValues(*__, **_) -> Never:
     """
     Qt's 'QBindable<QVariantMap>
-    QScxmlStateMachine::bindableInitialValues()': gives a type Python has no
-    way to take yet.
+    QScxmlStateMachine::bindableInitialValues()': gives a binding of Qt's
+    properties, 'QBindable<QVariantMap>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachine.bindableInitialValues' has no cute function "
         "yet. Qt's 'QBindable<QVariantMap> "
-        "QScxmlStateMachine::bindableInitialValues()': gives a type Python "
-        "has no way to take yet.")
+        "QScxmlStateMachine::bindableInitialValues()': gives a binding of "
+        "Qt's properties, 'QBindable<QVariantMap>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableInitialized(*__, **_) -> Never:
     """
     Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<bool>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachine.bindableInitialized' has no cute function yet. "
         "Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<bool>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableInvokedServices(*__, **_) -> Never:
     """
     Qt's 'QBindable<QList<QScxmlInvokableService *>>
-    QScxmlStateMachine::bindableInvokedServices()': gives a type Python has
-    no way to take yet.
+    QScxmlStateMachine::bindableInvokedServices()': gives a binding of Qt's
+    properties, 'QBindable<QList<QScxmlInvokableService *>>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachine.bindableInvokedServices' has no cute function "
         "yet. Qt's 'QBindable<QList<QScxmlInvokableService *>> "
-        "QScxmlStateMachine::bindableInvokedServices()': gives a type "
-        "Python has no way to take yet.")
+        "QScxmlStateMachine::bindableInvokedServices()': gives a binding of "
+        "Qt's properties, 'QBindable<QList<QScxmlInvokableService *>>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableLoader(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlCompiler::Loader *>
-    QScxmlStateMachine::bindableLoader()': gives a type Python has no way to
-    take yet.
+    QScxmlStateMachine::bindableLoader()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlCompiler::Loader *>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachine.bindableLoader' has no cute function yet. Qt's "
         "'QBindable<QScxmlCompiler::Loader *> "
-        "QScxmlStateMachine::bindableLoader()': gives a type Python has no "
-        "way to take yet.")
+        "QScxmlStateMachine::bindableLoader()': gives a binding of Qt's "
+        "properties, 'QBindable<QScxmlCompiler::Loader *>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindableTableData(*__, **_) -> Never:
     """
     Qt's 'QBindable<QScxmlTableData *>
-    QScxmlStateMachine::bindableTableData()': gives a type Python has no way
-    to take yet.
+    QScxmlStateMachine::bindableTableData()': gives a binding of Qt's
+    properties, 'QBindable<QScxmlTableData *>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QScxmlStateMachine.bindableTableData' has no cute function yet. "
         "Qt's 'QBindable<QScxmlTableData *> "
-        "QScxmlStateMachine::bindableTableData()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def connectToEventImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObject::Connection
-    QScxmlStateMachine::connectToEventImpl(const QString &scxmlEventSpec,
-    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
-    *slotObj, Qt::ConnectionType type)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.connectToEventImpl' has no cute function yet. "
-        "Qt's 'QMetaObject::Connection "
-        "QScxmlStateMachine::connectToEventImpl(const QString "
-        "&scxmlEventSpec, const QObject *receiver, void **slot, "
-        "QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def connectToStateImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObject::Connection
-    QScxmlStateMachine::connectToStateImpl(const QString &scxmlStateName,
-    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
-    *slotObj, Qt::ConnectionType type)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachine.connectToStateImpl' has no cute function yet. "
-        "Qt's 'QMetaObject::Connection "
-        "QScxmlStateMachine::connectToStateImpl(const QString "
-        "&scxmlStateName, const QObject *receiver, void **slot, "
-        "QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)': "
-        "takes a type Python has no way to hand over yet.")
+        "QScxmlStateMachine::bindableTableData()': gives a binding of Qt's "
+        "properties, 'QBindable<QScxmlTableData *>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def onEntry(*__, **_) -> Never:

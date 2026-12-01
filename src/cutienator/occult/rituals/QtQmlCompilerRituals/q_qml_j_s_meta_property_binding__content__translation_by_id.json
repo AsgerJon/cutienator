@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsmetatypes_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZeqN25QQmlJSMetaPropertyBinding7Content15TranslationByIdES1_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZneN25QQmlJSMetaPropertyBinding7Content15TranslationByIdES1_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN25QQmlJSMetaPropertyBinding7Content15TranslationByIdC1Ev": [
+      "address"
+    ],
+    "ritual_get_25QQmlJSMetaPropertyBinding7Content15TranslationById2id": [
+      "text", "address"
+    ],
+    "ritual_set_25QQmlJSMetaPropertyBinding7Content15TranslationById2id": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QQmlJSMetaPropertyBinding7Content15TranslationById6number": [
+      "int", "address"
+    ],
+    "ritual_set_25QQmlJSMetaPropertyBinding7Content15TranslationById6number": [
+      "nothing", "address", "int"
+    ]
+  }
+}

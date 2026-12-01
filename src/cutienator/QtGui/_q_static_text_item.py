@@ -54,21 +54,22 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
   can call so far, 4 names in all: 'setUserData', 'userData',
   'setFontEngine', 'fontEngine'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QStaticTextItem that Python can read
-  are attributes, 3 in all: 'numGlyphs', 'font', 'color'; see the section
-  'NAMESPACE'.
+  are attributes, 6 in all: 'numGlyphs', 'font', 'color',
+  'useBackendOptimizations', 'userDataNeedsUpdate', 'usesRawFont'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QStaticTextItem::~QStaticTextItem()': the destructor: Python
     removes its C++ QStaticTextItem by it, and has no other use for it.
-  - Qt's 'reads the data member char
-    QStaticTextItem::useBackendOptimizations': gives a single letter as C has
-    it.
-  - Qt's 'reads the data member char QStaticTextItem::userDataNeedsUpdate':
-    gives a single letter as C has it.
-  - Qt's 'reads the data member char QStaticTextItem::usesRawFont': gives a
-    single letter as C has it.
+  - Qt's 'writes the data member char
+    QStaticTextItem::useBackendOptimizations': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member char QStaticTextItem::userDataNeedsUpdate':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member char QStaticTextItem::usesRawFont': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -114,6 +115,9 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
   numGlyphs = Field()
   font = Field()
   color = Field()
+  useBackendOptimizations = Field()
+  userDataNeedsUpdate = Field()
+  usesRawFont = Field()
 
   #  Virtual Variables
 
@@ -152,6 +156,37 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_15QStaticTextItem5color')
     from . import QColor
     return QColor._cuteInside(address, self)
+
+  @useBackendOptimizations.GET
+  def _getUseBackendOptimizations(self) -> str:
+    """
+    Reads Qt's data member 'char QStaticTextItem::useBackendOptimizations'.
+    """
+    #  reads the data member char QStaticTextItem::useBackendOptimizations
+    letter = self.uglySide.call(
+        'ritual_get_15QStaticTextItem23useBackendOptimizations',
+    )
+    return letter.decode('latin-1')
+
+  @userDataNeedsUpdate.GET
+  def _getUserDataNeedsUpdate(self) -> str:
+    """
+    Reads Qt's data member 'char QStaticTextItem::userDataNeedsUpdate'.
+    """
+    #  reads the data member char QStaticTextItem::userDataNeedsUpdate
+    letter = self.uglySide.call(
+        'ritual_get_15QStaticTextItem19userDataNeedsUpdate',
+    )
+    return letter.decode('latin-1')
+
+  @usesRawFont.GET
+  def _getUsesRawFont(self) -> str:
+    """
+    Reads Qt's data member 'char QStaticTextItem::usesRawFont'.
+    """
+    #  reads the data member char QStaticTextItem::usesRawFont
+    letter = self.uglySide.call('ritual_get_15QStaticTextItem11usesRawFont')
+    return letter.decode('latin-1')
 
   def userData(self) -> Optional[QStaticTextUserData]:
     """

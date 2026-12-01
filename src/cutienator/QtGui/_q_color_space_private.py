@@ -25,7 +25,7 @@ from ..QtCore import QList, QSharedData
 from . import QColorSpace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from . import QColorTransform
@@ -34,6 +34,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPointF = WAIT['QPointF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QColorSpacePrivate(QSharedData):
@@ -52,11 +56,12 @@ class QColorSpacePrivate(QSharedData):
   -----------
 
   Every function of Qt's QColorSpacePrivate that has a ritual and that Python
-  can call so far, 10 names in all: 'get', 'isValid', 'initialize',
-  'setTransferFunction', 'identifyColorSpace', 'setTransferFunctionTable',
-  'setTransferFunctionTables', 'transformationToXYZ',
+  can call so far, 13 names in all: 'get', 'equals', 'isValid', 'initialize',
+  'setToXyzMatrix', 'setTransferFunction', 'identifyColorSpace',
+  'setTransferFunctionTable', 'setTransferFunctionTables',
+  'transformationToColorSpace', 'transformationToXYZ',
   'isThreeComponentMatrix', 'clearElementListProcessingForEdit'. It can be
-  made from Python, in 8 ways; see '__init__'. The data members of Qt's
+  made from Python, in 10 ways; see '__init__'. The data members of Qt's
   QColorSpacePrivate that Python can read are attributes, 13 in all:
   'namedColorSpace', 'primaries', 'transferFunction', 'transformModel',
   'colorModel', 'gamma', 'whitePoint', 'toXyz', 'chad', 'isPcsLab',
@@ -72,13 +77,6 @@ class QColorSpacePrivate(QSharedData):
   - Qt's 'QColorSpacePrivate::~QColorSpacePrivate()': the destructor: Python
     removes its C++ QColorSpacePrivate by it, and has no other use for it.
 
-  What has no ritual
-  ------------------
-
-  5 of the 25 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QColorSpacePrivate.
-
   What to expect
   --------------
 
@@ -91,9 +89,6 @@ class QColorSpacePrivate(QSharedData):
     is as in C++.
   - A function giving a QColorSpacePrivate back gives a copy the ritual made
     for Python, in a new cute QColorSpacePrivate.
-  - Each name of Qt's QColorSpacePrivate that has no cute function yet,
-    'equals', 'setToXyzMatrix', 'transformationToColorSpace', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QColorSpacePrivate, each a class in here as
@@ -681,6 +676,27 @@ class QColorSpacePrivate(QSharedData):
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
 
+  @overload(THIS)
+  @overload(NoneType)
+  def equals(self, other: Optional[QColorSpacePrivate]) -> bool:
+    """
+    Calls Qt's 'bool QColorSpacePrivate::equals(const QColorSpacePrivate
+    *other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorspaceprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : Optional[QColorSpacePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QColorSpacePrivate::equals(const QColorSpacePrivate *other) const
+    return self.uglySide.call(
+        'ritual_ZNK18QColorSpacePrivate6equalsEPKS_', self._addressOf(other),
+    )
+
   def isValid(self) -> bool:
     """
     Calls Qt's 'bool QColorSpacePrivate::isValid() const'.
@@ -689,6 +705,43 @@ class QColorSpacePrivate(QSharedData):
     """
     #  bool QColorSpacePrivate::isValid() const
     return self.uglySide.call('ritual_ZNK18QColorSpacePrivate7isValidEv')
+
+  @overload(THIS)
+  @overload(NoneType)
+  def transformationToColorSpace(
+      self,
+      out: Optional[QColorSpacePrivate],
+  ) -> QColorTransform:
+    """
+    Calls Qt's 'QColorTransform
+    QColorSpacePrivate::transformationToColorSpace(const QColorSpacePrivate
+    *out) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#transformationToColorSpace
+
+    Parameters
+    ----------
+
+    out : Optional[QColorSpacePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QColorTransform
+      A new cute QColorTransform around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QColorTransform QColorSpacePrivate::transformationToColorSpace(const
+    #      QColorSpacePrivate *out) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QColorSpacePrivate26transformationToColorSpaceEPKS_',
+        self._addressOf(out),
+    )
+    from . import QColorTransform
+    return QColorTransform._cuteOwning(address)
 
   def transformationToXYZ(self) -> QColorTransform:
     """
@@ -910,6 +963,16 @@ class QColorSpacePrivate(QSharedData):
     self.uglySide.call(
         'ritual_set_18QColorSpacePrivate10iccProfile', self._valueOf(value),
     )
+
+  def setToXyzMatrix(self) -> None:
+    """
+    Calls Qt's 'void QColorSpacePrivate::setToXyzMatrix()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#setToXyzMatrix
+    """
+    #  void QColorSpacePrivate::setToXyzMatrix()
+    self.uglySide.call('ritual_ZN18QColorSpacePrivate14setToXyzMatrixEv')
 
   def setTransferFunction(self) -> None:
     """
@@ -1168,6 +1231,98 @@ class QColorSpacePrivate(QSharedData):
         self._valueOf(primaries), transferFunction.value, gamma,
     ))
 
+  @overload(QColorSpace.PrimaryPoints, QList['quint16'])
+  def __init__(
+      self,
+      primaries: QColorSpace.PrimaryPoints,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorSpacePrivate::QColorSpacePrivate(const QColorSpace::PrimaryPoints
+    &primaries, const QList<uint16_t> &transferFunctionTable)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#QColorSpacePrivate
+
+    Parameters
+    ----------
+
+    primaries : QColorSpace.PrimaryPoints
+      Passed on as a value: Qt reads the C++ QColorSpace::PrimaryPoints,
+      which stays Python's own.
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpacePrivate::QColorSpacePrivate(const
+    #      QColorSpace::PrimaryPoints &primaries, const QList<uint16_t>
+    #      &transferFunctionTable)
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+        'ritual_ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsERK'
+        '5QListItE',
+        self._valueOf(primaries), self._valueOf(transferFunctionTable),
+    ))
+
+  @overload(
+      QColorSpace.PrimaryPoints, QList['quint16'], QList['quint16'],
+      QList['quint16'],
+  )
+  def __init__(
+      self,
+      primaries: QColorSpace.PrimaryPoints,
+      redTransferFunctionTable: QList['quint16'],
+      greenTransferFunctionTable: QList['quint16'],
+      blueRransferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorSpacePrivate::QColorSpacePrivate(const QColorSpace::PrimaryPoints
+    &primaries, const QList<uint16_t> &redTransferFunctionTable, const
+    QList<uint16_t> &greenTransferFunctionTable, const QList<uint16_t>
+    &blueRransferFunctionTable)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#QColorSpacePrivate
+
+    Parameters
+    ----------
+
+    primaries : QColorSpace.PrimaryPoints
+      Passed on as a value: Qt reads the C++ QColorSpace::PrimaryPoints,
+      which stays Python's own.
+
+    redTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    greenTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    blueRransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpacePrivate::QColorSpacePrivate(const
+    #      QColorSpace::PrimaryPoints &primaries, const QList<uint16_t>
+    #      &redTransferFunctionTable, const QList<uint16_t>
+    #      &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueRransferFunctionTable)
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+        'ritual_ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsERK'
+        '5QListItES7_S7_',
+        self._valueOf(primaries), self._valueOf(redTransferFunctionTable),
+        self._valueOf(greenTransferFunctionTable),
+        self._valueOf(blueRransferFunctionTable),
+    ))
+
   @overload(QPointF, QColorSpace.TransferFunction, float)
   def __init__(
       self,
@@ -1314,52 +1469,3 @@ class QColorSpacePrivate(QSharedData):
     self.uglySide.call(
         'ritual_ZN18QColorSpacePrivate33clearElementListProcessingForEditEv',
     )
-
-  @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    Qt's 'bool QColorSpacePrivate::equals(const QColorSpacePrivate *other)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'compareElements'.
-    """
-    raise NotImplementedError(
-        "'QColorSpacePrivate.equals' has no cute function yet. Qt's 'bool "
-        "QColorSpacePrivate::equals(const QColorSpacePrivate *other) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'compareElements'.")
-
-  @staticmethod
-  def setToXyzMatrix(*__, **_) -> Never:
-    """
-    Qt's 'void QColorSpacePrivate::setToXyzMatrix()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'qColorSpacePrimaryPointsToXyzMatrix';
-    did you mean 'qColorSpacePrimaryPointsAreValid'?.
-    """
-    raise NotImplementedError(
-        "'QColorSpacePrivate.setToXyzMatrix' has no cute function yet. Qt's "
-        "'void QColorSpacePrivate::setToXyzMatrix()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'qColorSpacePrimaryPointsToXyzMatrix'; did you mean "
-        "'qColorSpacePrimaryPointsAreValid'?.")
-
-  @staticmethod
-  def transformationToColorSpace(*__, **_) -> Never:
-    """
-    Qt's 'QColorTransform
-    QColorSpacePrivate::transformationToColorSpace(const QColorSpacePrivate
-    *out) const': leans on 'QColorSpacePrivate::equals(QColorSpacePrivate
-    const*) const', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QColorSpacePrivate.transformationToColorSpace' has no cute "
-        "function yet. Qt's 'QColorTransform "
-        "QColorSpacePrivate::transformationToColorSpace(const "
-        "QColorSpacePrivate *out) const': leans on "
-        "'QColorSpacePrivate::equals(QColorSpacePrivate const*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")

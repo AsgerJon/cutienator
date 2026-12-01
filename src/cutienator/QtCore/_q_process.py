@@ -47,7 +47,7 @@ class QProcess(QIODevice):
   -----------
 
   Every function of Qt's QProcess that has a ritual and that Python can call
-  so far, 60 names in all: 'metaObject', 'tr', 'start', 'startCommand',
+  so far, 62 names in all: 'metaObject', 'tr', 'start', 'startCommand',
   'startDetached', 'open', 'program', 'setProgram', 'arguments',
   'setArguments', 'processChannelMode', 'setProcessChannelMode',
   'inputChannelMode', 'setInputChannelMode', 'readChannel', 'setReadChannel',
@@ -63,8 +63,8 @@ class QProcess(QIODevice):
   'execute', 'systemEnvironment', 'nullDevice', 'splitCommand', 'terminate',
   'kill', 'started', 'finished', 'errorOccurred', 'stateChanged',
   'readyReadStandardOutput', 'readyReadStandardError', 'setProcessState',
-  'writeData', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'readData', 'writeData', 'd_func', 'setupChildProcess'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,13 +79,8 @@ class QProcess(QIODevice):
     gives a type Python has no way to take yet.
   - Qt's 'void QProcess::setChildProcessModifier(const std::function<void ()>
     &modifier)': names 'std::function<void ()>', which has no cute class yet.
-  - Qt's 'qint64 QProcess::readData(char *data, qint64 maxlen)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
   - Qt's 'const QProcessPrivate *QProcess::d_func() const': takes in Python
     what 'QProcessPrivate *QProcess::d_func()' takes.
-  - Qt's 'Use_setChildProcessModifier_Instead QProcess::setupChildProcess()':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -106,9 +101,8 @@ class QProcess(QIODevice):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QProcess that has no cute function yet,
-    'childProcessModifier', 'setChildProcessModifier', 'setupChildProcess',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'childProcessModifier', 'setChildProcessModifier', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QProcess, each a class in here as in C++, and
@@ -393,6 +387,176 @@ class QProcess(QIODevice):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  class Use_setChildProcessModifier_Instead(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QProcess::Use_setChildProcessModifier_Instead: a
+    plain Python object standing in front of one C++
+    QProcess::Use_setChildProcessModifier_Instead.
+
+    C++ hands a QProcess::Use_setChildProcessModifier_Instead around as a
+    copy, so every C++ QProcess::Use_setChildProcessModifier_Instead behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QProcess::Use_setChildProcessModifier_Instead yet. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QProcess::Use_setChildProcessModifier_Instead::
+      ~Use_setChildProcessModifier_Instead()': the destructor: Python removes
+      its C++ QProcess::Use_setChildProcessModifier_Instead by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QProcess::Use_setChildProcessModifier_Instead is created at the
+      first use, not by 'QProcess::Use_setChildProcessModifier_Instead(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QProcess::Use_setChildProcessModifier_Instead back
+      gives a copy the ritual made for Python, in a new cute
+      QProcess::Use_setChildProcessModifier_Instead.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QProcess::Use_setChildProcessModifier_Instead'
+
+    #  Qt's '~QProcess::Use_setChildProcessModifier_Instead()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QProcess::Use_setChildProcessModifier_Instead behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Use_setChildProcessModifier_Instead:
+      """
+      Gives a new QProcess::Use_setChildProcessModifier_Instead made by Qt's
+      copy constructor: a C++ QProcess::Use_setChildProcessModifier_Instead
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QProcess.Use_setChildProcessModifier_Instead(self)
+
+    def __deepcopy__(self, memo: dict) -> Use_setChildProcessModifier_Instead:
+      """As '__copy__': C++ copies a QProcess::Use_setChildProcessModifier_Instead whole."""
+      return QProcess.Use_setChildProcessModifier_Instead(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProcess::Use_setChildProcessModifier_Instead::
+      Use_setChildProcessModifier_Instead()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocess-use_setchildprocessmodifier_instead.html
+      """
+      #  QProcess::Use_setChildProcessModifier_Instead::
+      #      Use_setChildProcessModifier_Instead()
+      self._noteCreation(
+          QProcess.Use_setChildProcessModifier_Instead, lambda: Rituals.call(
+              'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QProcess.Use_setChildProcessModifier_Instead,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProcess::Use_setChildProcessModifier_Instead::
+      Use_setChildProcessModifier_Instead(const
+      QProcess::Use_setChildProcessModifier_Instead &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocess-use_setchildprocessmodifier_instead.html
+
+      Parameters
+      ----------
+
+      other : QProcess.Use_setChildProcessModifier_Instead
+        Passed on as a value: Qt reads the C++
+        QProcess::Use_setChildProcessModifier_Instead, which stays Python's
+        own.
+      """
+      #  QProcess::Use_setChildProcessModifier_Instead::
+      #      Use_setChildProcessModifier_Instead(const
+      #      QProcess::Use_setChildProcessModifier_Instead &other)
+      self._noteCreation(
+          QProcess.Use_setChildProcessModifier_Instead, lambda: Rituals.call(
+              'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,8 +604,9 @@ class QProcess(QIODevice):
     )
 
   @staticmethod
+  @overload(str)
   @overload(str, QStringList)
-  def execute(program: str, arguments: QStringList) -> int:
+  def execute(program: str, arguments: Optional[QStringList] = None) -> int:
     """
     Calls Qt's 'int QProcess::execute(const QString &program, const
     QStringList &arguments)'.
@@ -454,13 +619,16 @@ class QProcess(QIODevice):
     program : str
       Passed on as it is: a QString is made of it for the call.
 
-    arguments : QStringList
+    arguments : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
     """
     #  int QProcess::execute(const QString &program, const QStringList
     #      &arguments)
+    if arguments is None:
+      arguments = QStringList()
     return Rituals.call(
         'ritual_ZN8QProcess7executeERK7QStringRK5QListIS0_E',
         program, CuteMixin._valueOf(arguments),
@@ -532,20 +700,28 @@ class QProcess(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProcess'
+  #  The signals Qt declares in QProcess, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'started', 'finished', 'errorOccurred', 'stateChanged',
+      'readyReadStandardOutput', 'readyReadStandardError',
+  )
 
   #  A C++ QProcess Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QProcess'
 
-  #  The functions Qt calls itself that QProcess is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that QProcess is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'setupChildProcess': (
-          'Use_setChildProcessModifier_Instead '
-          'QProcess::setupChildProcess()',
+          ('_ZN8QProcess17setupChildProcessEv',
+           ('address', 'value',
+            'QtCore:QProcess.Use_setChildProcessModifier_Instead'),
+           ()),
       ),
   }
 
@@ -1226,12 +1402,13 @@ class QProcess(QIODevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
   @overload(str, QStringList)
   @overload(str, QStringList, QIODeviceBase.OpenMode)
   def start(
       self,
       program: str,
-      arguments: QStringList,
+      arguments: Optional[QStringList] = None,
       mode: QIODeviceBase.OpenMode = QIODeviceBase.OpenMode.ReadWrite,
   ) -> None:
     """
@@ -1246,10 +1423,11 @@ class QProcess(QIODevice):
     program : str
       Passed on as it is: a QString is made of it for the call.
 
-    arguments : QStringList
+    arguments : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     mode : QIODeviceBase.OpenMode
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1257,6 +1435,8 @@ class QProcess(QIODevice):
     """
     #  void QProcess::start(const QString &program, const QStringList
     #      &arguments, OpenMode mode)
+    if arguments is None:
+      arguments = QStringList()
     self.uglySide.call(
         'ritual_ZN8QProcess5startERK7QStringRK5QListIS0_E6QFlagsIN13QIODevi'
         'ceBase12OpenModeFlagEE',
@@ -1338,11 +1518,12 @@ class QProcess(QIODevice):
     return given, pid.value
 
   @staticmethod
+  @overload(str)
   @overload(str, QStringList)
   @overload(str, QStringList, str)
   def startDetached(
       program: str,
-      arguments: QStringList,
+      arguments: Optional[QStringList] = None,
       workingDirectory: str = '',
   ) -> Tuple[bool, int]:
     """
@@ -1357,10 +1538,11 @@ class QProcess(QIODevice):
     program : str
       Passed on as it is: a QString is made of it for the call.
 
-    arguments : QStringList
+    arguments : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     workingDirectory : str
       Passed on as it is: a QString is made of it for the call. May be left
@@ -1374,6 +1556,8 @@ class QProcess(QIODevice):
     """
     #  bool QProcess::startDetached(const QString &program, const QStringList
     #      &arguments, const QString &workingDirectory, qint64 *pid)
+    if arguments is None:
+      arguments = QStringList()
     pid = ctypes.c_longlong()
     given = Rituals.call(
         'ritual_ZN8QProcess13startDetachedERK7QStringRK5QListIS0_ES2_Px',
@@ -1714,6 +1898,33 @@ class QProcess(QIODevice):
         'ritual_ZN8QProcess22readyReadStandardErrorENS_14QPrivateSignalE',
     )
 
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QProcess::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprocess.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QProcess::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN8QProcess8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN8QProcess8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
   @overload(bytes)
   def writeData(self, data: bytes) -> int:
     """
@@ -1751,6 +1962,27 @@ class QProcess(QIODevice):
     from . import QProcessPrivate
     return QProcessPrivate._cuteAt(address)
 
+  def setupChildProcess(self) -> Use_setChildProcessModifier_Instead:
+    """
+    Calls Qt's 'Use_setChildProcessModifier_Instead
+    QProcess::setupChildProcess()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprocess.html#setupChildProcess
+
+    Returns
+    -------
+
+    Use_setChildProcessModifier_Instead
+      A new cute QProcess::Use_setChildProcessModifier_Instead around the
+      copy Qt gave back. Python owns it.
+    """
+    #  Use_setChildProcessModifier_Instead QProcess::setupChildProcess()
+    ritual = 'ritual_ZN8QProcess17setupChildProcessEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN8QProcess17setupChildProcessEv'
+    address = self.uglySide.call(ritual)
+    return QProcess.Use_setChildProcessModifier_Instead._cuteOwning(address)
+
   @staticmethod
   def childProcessModifier(*__, **_) -> Never:
     """
@@ -1773,15 +2005,3 @@ class QProcess(QIODevice):
         "'void QProcess::setChildProcessModifier(const std::function<void "
         "()> &modifier)': names 'std::function<void ()>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def setupChildProcess(*__, **_) -> Never:
-    """
-    Qt's 'Use_setChildProcessModifier_Instead QProcess::setupChildProcess()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QProcess.setupChildProcess' has no cute function yet. Qt's "
-        "'Use_setChildProcessModifier_Instead "
-        "QProcess::setupChildProcess()': gives a type Python has no way to "
-        "take yet.")

@@ -5,12 +5,15 @@ MetaCute provides the general 'metaclass' for the 'cutienator' library.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+from types import FunctionType
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import Dispatcher
 from worktoy.mcls import BaseMeta
 from worktoy.waitaminute import TypeException
 
 from . import WAIT, CuteSpace
+from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Tuple
@@ -271,6 +274,7 @@ class MetaCute(BaseMeta):
     madeBefore = madeClasses.get(known, None)
     try:
       super().__init__(name, bases, space, **kwargs)
+      mcls._placeSignals(cls)
       madeClasses[known] = cls
       mcls._settleReady()
     except BaseException:
@@ -288,6 +292,35 @@ class MetaCute(BaseMeta):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _placeSignals(cls: type) -> None:
+    """
+    Puts a 'Signal' at each name a '__qt_signals__' of the class or of a
+    class it is built on names, around the function emitting that signal
+    of Qt that stands at the name in the class itself: worktoy gives
+    each class a function of overloads of its own at every name it
+    inherits one, so each class gets its own 'Signal' too. A signal
+    with no cute function yet, as a private signal of Qt, gets one as
+    well, which connects and refuses to emit; see 'Signal'. A name the
+    class only inherits a plain function or a 'Signal' at is left as it
+    is.
+    """
+    names = []
+    for holder in cls.__mro__:
+      for name in type.__getattribute__(holder, '__dict__').get(
+          '__qt_signals__', ()):
+        if name not in names:
+          names.append(name)
+    for name in names:
+      emitting = type.__getattribute__(cls, '__dict__').get(name, None)
+      if not isinstance(emitting, (Dispatcher, staticmethod,
+                                   FunctionType)):
+        continue
+      signal = Signal()
+      signal.setEmitFunction(emitting)
+      type.__setattr__(cls, name, signal)
+      signal.__set_name__(cls, name)
 
   @staticmethod
   def _getKnownName(name: str, space: Any) -> str:
@@ -476,8 +509,15 @@ class MetaCute(BaseMeta):
         dispatcher = space.cuteLoadHook.buildAgain(methodName)
         if dispatcher is None:
           continue
-        type.__setattr__(cuteClass, methodName, dispatcher)
+        placed = type.__getattribute__(cuteClass, '__dict__').get(
+            methodName, None)
         dispatcher.__set_name__(cuteClass, methodName)
+        if isinstance(placed, Signal):
+          #  A signal stays in place, and emits through the function
+          #  built anew.
+          placed.setEmitFunction(dispatcher)
+          continue
+        type.__setattr__(cuteClass, methodName, dispatcher)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

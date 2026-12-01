@@ -66,17 +66,17 @@ class QStyleSheetStyle(QWindowsStyle):
   -----------
 
   Every function of Qt's QStyleSheetStyle that has a ritual and that Python
-  can call so far, 29 names in all: 'metaObject', 'drawComplexControl',
+  can call so far, 30 names in all: 'metaObject', 'drawComplexControl',
   'drawControl', 'drawItemPixmap', 'drawItemText', 'drawPrimitive',
   'generatedIconPixmap', 'hitTestComplexControl', 'itemPixmapRect',
   'itemTextRect', 'pixelMetric', 'polish', 'sizeFromContents',
   'standardPalette', 'standardIcon', 'standardPixmap', 'layoutSpacing',
   'styleHint', 'subElementRect', 'subControlRect', 'unpolish', 'ref',
   'deref', 'saveWidgetFont', 'clearWidgetFont', 'event', 'resolveAlignment',
-  'isNaturalChild', 'loadPixmap'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QStyleSheetStyle that Python can read are attributes, 3 in all:
-  'base', 'refcount', 'parser'; see the section 'NAMESPACE'.
+  'isNaturalChild', 'loadPixmap', 'd_func'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QStyleSheetStyle that Python can read are attributes, 3 in
+  all: 'base', 'refcount', 'parser'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,10 +85,9 @@ class QStyleSheetStyle(QWindowsStyle):
     own inner workings.
   - Qt's 'int QStyleSheetStyle::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QStyleSheetStylePrivate *QStyleSheetStyle::d_func()': gives
-    'QStyleSheetStylePrivate', which has no cute class yet.
   - Qt's 'const QStyleSheetStylePrivate *QStyleSheetStyle::d_func() const':
-    gives 'QStyleSheetStylePrivate', which has no cute class yet.
+    takes in Python what 'QStyleSheetStylePrivate
+    *QStyleSheetStyle::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -1482,6 +1481,22 @@ class QStyleSheetStyle(QWindowsStyle):
         'ritual_ZN16QStyleSheetStyle5eventEP6QEvent', self._addressOf(e),
     )
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QStyleSheetStylePrivate *QStyleSheetStyle::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstylesheetstyle.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStyleSheetStylePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QStyleSheetStylePrivate *QStyleSheetStyle::d_func()
+    return self.uglySide.call('ritual_ZN16QStyleSheetStyle6d_funcEv')
+
   @staticmethod
   def baseStyle(*__, **_) -> Never:
     """
@@ -1546,14 +1561,16 @@ class QStyleSheetStyle(QWindowsStyle):
     """
     Qt's 'bool QStyleSheetStyle::initWidget(const QWidget *w) const': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'styleSheetCaches'.
+    apart from its file: use of undeclared identifier 'styleSheetCaches'; did
+    you mean 'QStyleSheetStyleCaches::styleSheetCache'?.
     """
     raise NotImplementedError(
         "'QStyleSheetStyle.initWidget' has no cute function yet. Qt's 'bool "
         "QStyleSheetStyle::initWidget(const QWidget *w) const': Qt's "
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
-        "'styleSheetCaches'.")
+        "'styleSheetCaches'; did you mean "
+        "'QStyleSheetStyleCaches::styleSheetCache'?.")
 
   @staticmethod
   def nativeFrameWidth(*__, **_) -> Never:
@@ -1576,7 +1593,7 @@ class QStyleSheetStyle(QWindowsStyle):
       QRenderRule &a1, const QRenderRule &a2, int a3, const QRect &a4,
       Qt::LayoutDirection a5) const': Qt's library has no name for it, and
       its code in Qt's source does not compile apart from its file: unknown
-      type name 'Origin'; did you mean 'QCss::Origin'?.
+      type name 'QStyleSheetPositionData'.
     - Qt's 'QRect QStyleSheetStyle::positionRect(const QWidget *w, const
       QRenderRule &rule2, int pe, const QRect &originRect,
       Qt::LayoutDirection dir) const': Qt's library has no name for it, and
@@ -1589,12 +1606,12 @@ class QStyleSheetStyle(QWindowsStyle):
         "QRenderRule &a1, const QRenderRule &a2, int a3, const QRect &a4, "
         "Qt::LayoutDirection a5) const': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'Origin'; did you mean 'QCss::Origin'?. Qt's "
-        "'QRect QStyleSheetStyle::positionRect(const QWidget *w, const "
-        "QRenderRule &rule2, int pe, const QRect &originRect, "
-        "Qt::LayoutDirection dir) const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "unknown type name 'QStyleSheetPositionData'.")
+        "unknown type name 'QStyleSheetPositionData'. Qt's 'QRect "
+        "QStyleSheetStyle::positionRect(const QWidget *w, const QRenderRule "
+        "&rule2, int pe, const QRect &originRect, Qt::LayoutDirection dir) "
+        "const': Qt's library has no name for it, and its code in Qt's "
+        "source does not compile apart from its file: unknown type name "
+        "'QStyleSheetPositionData'.")
 
   @staticmethod
   def renderMenuItemIcon(*__, **_) -> Never:
@@ -1602,8 +1619,8 @@ class QStyleSheetStyle(QWindowsStyle):
     Qt's 'void QStyleSheetStyle::renderMenuItemIcon(const
     QStyleOptionMenuItem *mi, QPainter *p, const QWidget *w, const QRect
     &rect, QRenderRule &subRule) const': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'PseudoElement_MenuIcon'.
+    its code in Qt's source does not compile apart from its file: calling
+    'renderRule' with incomplete return type 'QRenderRule'.
     """
     raise NotImplementedError(
         "'QStyleSheetStyle.renderMenuItemIcon' has no cute function yet. "
@@ -1611,8 +1628,8 @@ class QStyleSheetStyle(QWindowsStyle):
         "QStyleOptionMenuItem *mi, QPainter *p, const QWidget *w, const "
         "QRect &rect, QRenderRule &subRule) const': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'PseudoElement_MenuIcon'.")
+        "from its file: calling 'renderRule' with incomplete return type "
+        "'QRenderRule'.")
 
   @staticmethod
   def renderRule(*__, **_) -> Never:
@@ -1664,14 +1681,15 @@ class QStyleSheetStyle(QWindowsStyle):
     """
     Qt's 'void QStyleSheetStyle::setGeometry(QWidget *a0)': Qt's library has
     no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'PseudoElement_None'.
+    its file: use of undeclared identifier 'PseudoClass_Enabled'; did you
+    mean 'QCss::PseudoClass_Enabled'?.
     """
     raise NotImplementedError(
         "'QStyleSheetStyle.setGeometry' has no cute function yet. Qt's "
         "'void QStyleSheetStyle::setGeometry(QWidget *a0)': Qt's library "
         "has no name for it, and its code in Qt's source does not compile "
         "apart from its file: use of undeclared identifier "
-        "'PseudoElement_None'.")
+        "'PseudoClass_Enabled'; did you mean 'QCss::PseudoClass_Enabled'?.")
 
   @staticmethod
   def setPalette(*__, **_) -> Never:
@@ -1781,12 +1799,11 @@ class QStyleSheetStyle(QWindowsStyle):
     Qt's 'void QStyleSheetStyle::updateStyleSheetFont(QWidget *w) const':
     Qt's library has no name for it, and its code in Qt's source does not
     compile apart from its file: use of undeclared identifier
-    'PseudoClass_Active'; did you mean 'QCss::PseudoClass_Active'?.
+    'PseudoClass_Active'.
     """
     raise NotImplementedError(
         "'QStyleSheetStyle.updateStyleSheetFont' has no cute function yet. "
         "Qt's 'void QStyleSheetStyle::updateStyleSheetFont(QWidget *w) "
         "const': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'PseudoClass_Active'; did you mean "
-        "'QCss::PseudoClass_Active'?.")
+        "identifier 'PseudoClass_Active'.")

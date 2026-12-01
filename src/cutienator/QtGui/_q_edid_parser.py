@@ -489,8 +489,8 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QEdidParser5parseERK10QByteArray', self._valueOf(blob),
     )
 
-  @overload(list)
-  def parseEdidString(self, data: list) -> str:
+  @overload(object)
+  def parseEdidString(self, data: object) -> str:
     """
     Calls Qt's 'QString QEdidParser::parseEdidString(const quint8 *data)'.
 
@@ -499,9 +499,12 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -510,8 +513,7 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QEdidParser::parseEdidString(const quint8 *data)
-    data = (ctypes.c_ubyte * len(data))(*data)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
     return self.uglySide.call(
-        'ritual_ZN11QEdidParser15parseEdidStringEPKh',
-        ctypes.addressof(data),
+        'ritual_ZN11QEdidParser15parseEdidStringEPKh', data[0],
     )

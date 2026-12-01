@@ -12,6 +12,7 @@ QtFontFoundry binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -43,15 +44,16 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtFontFoundry that has a ritual and that Python can
   call so far, 1 name in all: 'style'. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QtFontFoundry that Python can read
-  are attributes, 2 in all: 'name', 'count'; see the section 'NAMESPACE'.
+  are attributes, 3 in all: 'name', 'count', 'styles'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtFontFoundry::~QtFontFoundry()': the destructor: Python removes
     its C++ QtFontFoundry by it, and has no other use for it.
-  - Qt's 'reads the data member QtFontStyle ** QtFontFoundry::styles': gives
-    a type Python has no way to take yet.
+  - Qt's 'writes the data member QtFontStyle ** QtFontFoundry::styles': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -116,6 +118,7 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   name = Field()
   count = Field()
+  styles = Field()
 
   #  Virtual Variables
 
@@ -138,6 +141,14 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QtFontFoundry::count
     return self.uglySide.call('ritual_get_13QtFontFoundry5count')
+
+  @styles.GET
+  def _getStyles(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtFontStyle ** QtFontFoundry::styles'.
+    """
+    #  reads the data member QtFontStyle ** QtFontFoundry::styles
+    return self.uglySide.call('ritual_get_13QtFontFoundry6styles')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

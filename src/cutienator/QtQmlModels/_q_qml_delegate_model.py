@@ -224,6 +224,12 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDelegateModel'
+  #  The signals Qt declares in QQmlDelegateModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'filterGroupChanged', 'defaultGroupsChanged', 'rootIndexChanged',
+      'delegateChanged', 'delegateModelAccessChanged', 'modelChanged',
+  )
 
   #  Qt's QQmlDelegateModel is built on more than one class. The part of a
   #  C++ QQmlDelegateModel that belongs to a class after the first begins

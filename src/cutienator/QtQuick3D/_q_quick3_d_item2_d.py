@@ -55,13 +55,13 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
   -----------
 
   Every function of Qt's QQuick3DItem2D that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'contentItem', 'itemDestroyed',
-  'updatePicking', 'derefWindow', 'allChildrenRemoved', 'preSync',
-  'updateSpatialNode', 'markAllDirty'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QQuick3DItem2D that Python can read are attributes, 4 in
-  all: 'm_sourceItems', 'm_window', 'm_contentItem', 'm_pickingDirty'; see
-  the section 'NAMESPACE'.
+  call so far, 10 names in all: 'metaObject', 'addChildItem', 'contentItem',
+  'itemDestroyed', 'updatePicking', 'derefWindow', 'allChildrenRemoved',
+  'preSync', 'updateSpatialNode', 'markAllDirty'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuick3DItem2D that Python can read are
+  attributes, 4 in all: 'm_sourceItems', 'm_window', 'm_contentItem',
+  'm_pickingDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +76,7 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
   What has no ritual
   ------------------
 
-  6 of the 18 functions Qt declares: 4 leans on 'QQuick3DItem2D; 2 not a gap.
+  5 of the 18 functions Qt declares: 3 leans on 'QQuick3DItem2D; 2 not a gap.
 
   What to expect
   --------------
@@ -93,8 +93,8 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DItem2D that has no cute function yet,
-    '__init__', 'addChildItem', 'removeChildItem', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'removeChildItem', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +108,9 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DItem2D'
+  #  The signals Qt declares in QQuick3DItem2D, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('allChildrenRemoved',)
 
   #  Qt's QQuick3DItem2D is built on more than one class. The part of a C++
   #  QQuick3DItem2D that belongs to a class after the first begins somewhere
@@ -337,6 +340,27 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
 
   @overload(QQuickItem)
   @overload(NoneType)
+  def addChildItem(self, item: Optional[QQuickItem]) -> None:
+    """
+    Calls Qt's 'void QQuick3DItem2D::addChildItem(QQuickItem *item)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3ditem2d.html#addChildItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DItem2D::addChildItem(QQuickItem *item)
+    self.uglySide.call(
+        'ritual_ZN14QQuick3DItem2D12addChildItemEP10QQuickItem',
+        self._addressOf(item),
+    )
+
+  @overload(QQuickItem)
+  @overload(NoneType)
   def itemDestroyed(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuick3DItem2D::itemDestroyed(QQuickItem *item)'.
@@ -459,20 +483,6 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuick3DItem2D12markAllDirtyEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def addChildItem(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DItem2D::addChildItem(QQuickItem *item)': leans on
-    'QQuick3DItem2D::staticMetaObject', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQuick3DItem2D.addChildItem' has no cute function yet. Qt's 'void "
-        "QQuick3DItem2D::addChildItem(QQuickItem *item)': leans on "
-        "'QQuick3DItem2D::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def removeChildItem(*__, **_) -> Never:

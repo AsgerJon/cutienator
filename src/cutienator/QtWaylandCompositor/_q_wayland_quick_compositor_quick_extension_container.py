@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QWaylandQuickCompositor
@@ -28,6 +28,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QWaylandCompositorExtension
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWaylandCompositorExtension = WAIT['QWaylandCompositorExtension']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,11 +54,11 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   -----------
 
   Every function of Qt's QWaylandQuickCompositorQuickExtensionContainer that
-  has a ritual and that Python can call so far, 2 names in all: 'metaObject',
-  'tr'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QWaylandQuickCompositorQuickExtensionContainer that Python
-  can read are attributes, 1 in all: 'm_objects'; see the section
-  'NAMESPACE'.
+  has a ritual and that Python can call so far, 6 names in all: 'metaObject',
+  'tr', 'countFunction', 'atFunction', 'append_extension', 'clearFunction'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QWaylandQuickCompositorQuickExtensionContainer that Python can read
+  are attributes, 1 in all: 'm_objects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,26 +75,6 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   - Qt's 'QQmlListProperty<QWaylandCompositorExtension>
     QWaylandQuickCompositorQuickExtensionContainer::extensions()': gives a
     type Python has no way to take yet.
-  - Qt's 'qsizetype
-    QWaylandQuickCompositorQuickExtensionContainer::countFunction(
-    QQmlListProperty<QWaylandCompositorExtension> *list)': names
-    'QQmlListProperty<QWaylandCompositorExtension>', which has no cute class
-    yet.
-  - Qt's 'QWaylandCompositorExtension
-    *QWaylandQuickCompositorQuickExtensionContainer::atFunction(
-    QQmlListProperty<QWaylandCompositorExtension> *list, qsizetype index)':
-    names 'QQmlListProperty<QWaylandCompositorExtension>', which has no cute
-    class yet.
-  - Qt's 'void
-    QWaylandQuickCompositorQuickExtensionContainer::append_extension(
-    QQmlListProperty<QWaylandCompositorExtension> *list,
-    QWaylandCompositorExtension *extension)': names
-    'QQmlListProperty<QWaylandCompositorExtension>', which has no cute class
-    yet.
-  - Qt's 'void QWaylandQuickCompositorQuickExtensionContainer::clearFunction(
-    QQmlListProperty<QWaylandCompositorExtension> *list)': names
-    'QQmlListProperty<QWaylandCompositorExtension>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -112,8 +98,7 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QWaylandQuickCompositorQuickExtensionContainer that has
-    no cute function yet, 'append_extension', 'atFunction', 'clearFunction',
-    'countFunction', 'data', holds a function that raises
+    no cute function yet, 'data', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -166,6 +151,147 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer2trEPKcS1'
         '_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandQuickCompositorQuickExtensionContainer::countFunction(
+    QQmlListProperty<QWaylandCompositorExtension> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickcompositorquickextensioncontainer.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QWaylandCompositorExtension>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype
+    #      QWaylandQuickCompositorQuickExtensionContainer::countFunction(
+    #      QQmlListProperty<QWaylandCompositorExtension> *list)
+    return Rituals.call(
+        'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer13countFu'
+        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QWaylandCompositorExtension]:
+    """
+    Calls Qt's 'QWaylandCompositorExtension
+    *QWaylandQuickCompositorQuickExtensionContainer::atFunction(
+    QQmlListProperty<QWaylandCompositorExtension> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickcompositorquickextensioncontainer.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QWaylandCompositorExtension>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QWaylandCompositorExtension]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandCompositorExtension
+    #      *QWaylandQuickCompositorQuickExtensionContainer::atFunction(
+    #      QQmlListProperty<QWaylandCompositorExtension> *list, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer10atFunct'
+        'ionEP16QQmlListPropertyI27QWaylandCompositorExtensionEx',
+        list, index,
+    )
+    from . import QWaylandCompositorExtension
+    return QWaylandCompositorExtension._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QWaylandCompositorExtension)
+  @overload(int, NoneType)
+  @overload(NoneType, QWaylandCompositorExtension)
+  @overload(NoneType, NoneType)
+  def append_extension(
+      list: Optional[int],
+      extension: Optional[QWaylandCompositorExtension],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQuickCompositorQuickExtensionContainer::append_extension(
+    QQmlListProperty<QWaylandCompositorExtension> *list,
+    QWaylandCompositorExtension *extension)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickcompositorquickextensioncontainer.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QWaylandCompositorExtension>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    extension : Optional[QWaylandCompositorExtension]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandQuickCompositorQuickExtensionContainer::append_extension(
+    #      QQmlListProperty<QWaylandCompositorExtension> *list,
+    #      QWaylandCompositorExtension *extension)
+    Rituals.call(
+        'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer16append_'
+        'extensionEP16QQmlListPropertyI27QWaylandCompositorExtensionEPS1_',
+        list, CuteMixin._addressOf(extension),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQuickCompositorQuickExtensionContainer::clearFunction(
+    QQmlListProperty<QWaylandCompositorExtension> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickcompositorquickextensioncontainer.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QWaylandCompositorExtension>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QWaylandQuickCompositorQuickExtensionContainer::clearFunction(
+    #      QQmlListProperty<QWaylandCompositorExtension> *list)
+    Rituals.call(
+        'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer13clearFu'
+        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE',
+        list,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,75 +435,6 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def append_extension(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWaylandQuickCompositorQuickExtensionContainer::append_extension(
-    QQmlListProperty<QWaylandCompositorExtension> *list,
-    QWaylandCompositorExtension *extension)': names
-    'QQmlListProperty<QWaylandCompositorExtension>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickCompositorQuickExtensionContainer.append_extension' "
-        "has no cute function yet. Qt's 'void "
-        "QWaylandQuickCompositorQuickExtensionContainer::append_extension(QQ"
-        "mlListProperty<QWaylandCompositorExtension> *list, "
-        "QWaylandCompositorExtension *extension)': names "
-        "'QQmlListProperty<QWaylandCompositorExtension>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandCompositorExtension
-    *QWaylandQuickCompositorQuickExtensionContainer::atFunction(
-    QQmlListProperty<QWaylandCompositorExtension> *list, qsizetype index)':
-    names 'QQmlListProperty<QWaylandCompositorExtension>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickCompositorQuickExtensionContainer.atFunction' has no "
-        "cute function yet. Qt's 'QWaylandCompositorExtension "
-        "*QWaylandQuickCompositorQuickExtensionContainer::atFunction(QQmlLis"
-        "tProperty<QWaylandCompositorExtension> *list, qsizetype index)': "
-        "names 'QQmlListProperty<QWaylandCompositorExtension>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandQuickCompositorQuickExtensionContainer::clearFunction(
-    QQmlListProperty<QWaylandCompositorExtension> *list)': names
-    'QQmlListProperty<QWaylandCompositorExtension>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickCompositorQuickExtensionContainer.clearFunction' has "
-        "no cute function yet. Qt's 'void "
-        "QWaylandQuickCompositorQuickExtensionContainer::clearFunction(QQmlL"
-        "istProperty<QWaylandCompositorExtension> *list)': names "
-        "'QQmlListProperty<QWaylandCompositorExtension>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandQuickCompositorQuickExtensionContainer::countFunction(
-    QQmlListProperty<QWaylandCompositorExtension> *list)': names
-    'QQmlListProperty<QWaylandCompositorExtension>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickCompositorQuickExtensionContainer.countFunction' has "
-        "no cute function yet. Qt's 'qsizetype "
-        "QWaylandQuickCompositorQuickExtensionContainer::countFunction(QQmlL"
-        "istProperty<QWaylandCompositorExtension> *list)': names "
-        "'QQmlListProperty<QWaylandCompositorExtension>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def data(*__, **_) -> Never:

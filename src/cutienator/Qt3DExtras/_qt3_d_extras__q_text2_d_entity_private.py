@@ -47,13 +47,13 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
   -----------
 
   Every function of Qt's Qt3DExtras::QText2DEntityPrivate that has a ritual
-  and that Python can call so far, 3 names in all: 'q_func', 'setScene',
-  'computeActualScale'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  Qt3DExtras::QText2DEntityPrivate that Python can read are attributes, 10 in
-  all: 'm_currentGlyphRuns', 'm_glyphCache', 'm_font', 'm_scaledFont',
-  'm_color', 'm_text', 'm_width', 'm_height', 'm_alignment', 'm_renderers';
-  see the section 'NAMESPACE'.
+  and that Python can call so far, 4 names in all: 'q_func', 'setScene',
+  'computeActualScale', 'clearCurrentGlyphRuns'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's Qt3DExtras::QText2DEntityPrivate that Python can
+  read are attributes, 10 in all: 'm_currentGlyphRuns', 'm_glyphCache',
+  'm_font', 'm_scaledFont', 'm_color', 'm_text', 'm_width', 'm_height',
+  'm_alignment', 'm_renderers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +67,8 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
   What has no ritual
   ------------------
 
-  4 of the 9 functions Qt declares: 3 leans on 'Qt3DExtras; 1 Qt's library
-  has no name for it, and its code in Qt's source does not compile apart from
-  its file.
+  3 of the 9 functions Qt declares: 2 leans on 'vtable for Qt3DExtras; 1
+  leans on 'Qt3DExtras.
 
   What to expect
   --------------
@@ -83,9 +82,8 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
     is as in C++.
   - Python never removes the C++ Qt3DExtras::QText2DEntityPrivate.
   - Each name of Qt's Qt3DExtras::QText2DEntityPrivate that has no cute
-    function yet, '__init__', 'clearCurrentGlyphRuns', 'setCurrentGlyphRuns',
-    'updateGlyphs', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    function yet, '__init__', 'setCurrentGlyphRuns', 'updateGlyphs', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside Qt3DExtras::QText2DEntityPrivate, each a
@@ -793,50 +791,49 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
     )
     return Qt3DExtras.QText2DEntity._cuteAt(address)
 
-  @staticmethod
-  def clearCurrentGlyphRuns(*__, **_) -> Never:
+  def clearCurrentGlyphRuns(self) -> None:
     """
-    Qt's 'void Qt3DExtras::QText2DEntityPrivate::clearCurrentGlyphRuns()':
-    leans on 'Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(QGlyphRun
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    Calls Qt's 'void
+    Qt3DExtras::QText2DEntityPrivate::clearCurrentGlyphRuns()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtext2dentityprivate.html
     """
-    raise NotImplementedError(
-        "'Qt3DExtras.QText2DEntityPrivate.clearCurrentGlyphRuns' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DExtras::QText2DEntityPrivate::clearCurrentGlyphRuns()': leans "
-        "on 'Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(QGlyphRun "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  void Qt3DExtras::QText2DEntityPrivate::clearCurrentGlyphRuns()
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras20QText2DEntityPrivate21clearCurrentGlyphRuns'
+        'Ev',
+    )
 
   @staticmethod
   def setCurrentGlyphRuns(*__, **_) -> Never:
     """
     Qt's 'void Qt3DExtras::QText2DEntityPrivate::setCurrentGlyphRuns(const
-    QList<QGlyphRun> &runs)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: use of undeclared
-    identifier 'RenderData'; did you mean 'renderData'?.
+    QList<QGlyphRun> &runs)': leans on 'vtable for
+    Qt3DExtras::DistanceFieldTextRenderer', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QText2DEntityPrivate.setCurrentGlyphRuns' has no cute "
         "function yet. Qt's 'void "
         "Qt3DExtras::QText2DEntityPrivate::setCurrentGlyphRuns(const "
-        "QList<QGlyphRun> &runs)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'RenderData'; did you mean 'renderData'?.")
+        "QList<QGlyphRun> &runs)': leans on 'vtable for "
+        "Qt3DExtras::DistanceFieldTextRenderer', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def updateGlyphs(*__, **_) -> Never:
     """
     Qt's 'void Qt3DExtras::QText2DEntityPrivate::updateGlyphs()': leans on
-    'Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(QGlyphRun const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'vtable for Qt3DExtras::DistanceFieldTextRenderer', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QText2DEntityPrivate.updateGlyphs' has no cute "
         "function yet. Qt's 'void "
         "Qt3DExtras::QText2DEntityPrivate::updateGlyphs()': leans on "
-        "'Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(QGlyphRun "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'vtable for Qt3DExtras::DistanceFieldTextRenderer', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

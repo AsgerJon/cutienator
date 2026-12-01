@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "Qt3DRender/6.12.0/Qt3DRender/private/gltfskeletonloader_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferDataC1ERK11QJsonObject": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader10BufferData10byteLength": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader10BufferData10byteLength": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader10BufferData4path": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader10BufferData4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader10BufferData4data": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader10BufferData4data": [
+      "nothing", "address", "address"
+    ]
+  }
+}

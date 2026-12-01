@@ -51,8 +51,8 @@ class QDnsLookupRunnable(QObject, QRunnable):
   can call so far, 3 names in all: 'metaObject', 'run', 'finished'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QDnsLookupRunnable that Python can
-  read are attributes, 5 in all: 'requestName', 'nameserver', 'requestType',
-  'port', 'protocol'; see the section 'NAMESPACE'.
+  read are attributes, 6 in all: 'requestName', 'nameserver', 'requestType',
+  'port', 'protocol', 'sslConfiguration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +61,9 @@ class QDnsLookupRunnable(QObject, QRunnable):
     own inner workings.
   - Qt's 'int QDnsLookupRunnable::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member std::optional<QSslConfiguration>
+    QDnsLookupRunnable::sslConfiguration': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -103,6 +106,9 @@ class QDnsLookupRunnable(QObject, QRunnable):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDnsLookupRunnable'
+  #  The signals Qt declares in QDnsLookupRunnable, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('finished',)
 
   #  Qt's QDnsLookupRunnable is built on more than one class. The part of a
   #  C++ QDnsLookupRunnable that belongs to a class after the first begins
@@ -127,6 +133,7 @@ class QDnsLookupRunnable(QObject, QRunnable):
   requestType = Field()
   port = Field()
   protocol = Field()
+  sslConfiguration = Field()
 
   #  Virtual Variables
 
@@ -192,6 +199,22 @@ class QDnsLookupRunnable(QObject, QRunnable):
     return QDnsLookup.Protocol(self.uglySide.call(
         'ritual_get_18QDnsLookupRunnable8protocol',
     ))
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> Optional[QSslConfiguration]:
+    """
+    Reads Qt's data member 'std::optional<QSslConfiguration>
+    QDnsLookupRunnable::sslConfiguration'.
+    """
+    #  reads the data member std::optional<QSslConfiguration>
+    #      QDnsLookupRunnable::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_18QDnsLookupRunnable16sslConfiguration',
+    )
+    if address is None:
+      return None
+    from . import QSslConfiguration
+    return QSslConfiguration._cuteOwning(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

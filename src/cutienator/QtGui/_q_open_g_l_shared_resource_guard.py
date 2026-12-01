@@ -20,10 +20,11 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QOpenGLSharedResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QOpenGLContext
 else:
@@ -51,23 +52,18 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
 
   Every function of Qt's QOpenGLSharedResourceGuard that has a ritual and
   that Python can call so far, 3 names in all: 'id', 'invalidateResource',
-  'freeResource'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QOpenGLSharedResourceGuard that Python can read are attributes, 1 in all:
-  'm_id'; see the section 'NAMESPACE'.
+  'freeResource'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QOpenGLSharedResourceGuard that Python can read are
+  attributes, 2 in all: 'm_id', 'm_func'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QOpenGLSharedResourceGuard::QOpenGLSharedResourceGuard(QOpenGLContext
-    *context, GLuint id, FreeResourceFunc func)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QOpenGLSharedResourceGuard::~QOpenGLSharedResourceGuard()': the
     destructor: Python never removes a C++ QOpenGLSharedResourceGuard.
-  - Qt's 'reads the data member FreeResourceFunc
-    QOpenGLSharedResourceGuard::m_func': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member FreeResourceFunc
+    QOpenGLSharedResourceGuard::m_func': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -80,9 +76,6 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLSharedResourceGuard.
-  - Each name of Qt's QOpenGLSharedResourceGuard that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +106,7 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_id = Field()
+  m_func = Field()
 
   #  Virtual Variables
 
@@ -127,6 +121,18 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
     """
     #  reads the data member GLuint QOpenGLSharedResourceGuard::m_id
     return self.uglySide.call('ritual_get_26QOpenGLSharedResourceGuard4m_id')
+
+  @m_func.GET
+  def _getM_func(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QOpenGLSharedResourceGuard::FreeResourceFunc
+    QOpenGLSharedResourceGuard::m_func'.
+    """
+    #  reads the data member FreeResourceFunc
+    #      QOpenGLSharedResourceGuard::m_func
+    return self.uglySide.call(
+        'ritual_get_26QOpenGLSharedResourceGuard6m_func',
+    )
 
   def id(self) -> int:
     """
@@ -164,20 +170,47 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QOpenGLContext, int, int)
+  @overload(QOpenGLContext, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def __init__(
+      self,
+      context: Optional[QOpenGLContext],
+      id: int,
+      func: Optional[int],
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QOpenGLSharedResourceGuard::QOpenGLSharedResourceGuard(QOpenGLContext
-    *context, GLuint id, FreeResourceFunc func)': takes a type Python has no
-    way to hand over yet.
+    *context, GLuint id, FreeResourceFunc func)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglsharedresourceguard.html
+
+    Parameters
+    ----------
+
+    context : Optional[QOpenGLContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : int
+      Passed on as it is.
+
+    func : Optional[int]
+      The address of a 'void (*)(QOpenGLFunctions *, GLuint)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
     """
-    raise NotImplementedError(
-        "'QOpenGLSharedResourceGuard.__init__' has no cute function yet. "
-        "Qt's "
-        "'QOpenGLSharedResourceGuard::QOpenGLSharedResourceGuard(QOpenGLCont"
-        "ext *context, GLuint id, FreeResourceFunc func)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QOpenGLSharedResourceGuard::QOpenGLSharedResourceGuard(QOpenGLContext
+    #      *context, GLuint id, FreeResourceFunc func)
+    self._noteCreation(QOpenGLSharedResourceGuard, lambda: Rituals.call(
+        'ritual_ZN26QOpenGLSharedResourceGuardC1EP14QOpenGLContextjPFvP16QO'
+        'penGLFunctionsjE',
+        self._addressOf(context), id, func,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

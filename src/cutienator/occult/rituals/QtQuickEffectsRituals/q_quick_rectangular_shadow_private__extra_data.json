@@ -1,0 +1,58 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Effects/6.12.0/QtQuickEffects/private/qquickrectangularshadow_p_p.",
+    "h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN30QQuickRectangularShadowPrivate9ExtraDataC1Ev": ["address"],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData13topLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData13topLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData14topRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData14topRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData16bottomLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData16bottomLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData17bottomRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData17bottomRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData18isTopLeftRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData18isTopLeftRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData19isTopRightRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData19isTopRightRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData21isBottomLeftRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData21isBottomLeftRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate9ExtraData22isBottomRightRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate9ExtraData22isBottomRightRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

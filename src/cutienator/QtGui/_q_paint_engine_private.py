@@ -23,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from . import QPaintEngine, QRegion, QTextItemInt, QTransform
@@ -55,14 +55,14 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPaintEnginePrivate that has a ritual and that
-  Python can call so far, 9 names in all: 'q_func', 'updateSystemClip',
+  Python can call so far, 10 names in all: 'q_func', 'updateSystemClip',
   'setSystemTransform', 'setSystemViewport', 'setSystemTransformAndViewport',
-  'systemStateChanged', 'drawBoxTextItem', 'get', 'aggregateEngine'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QPaintEnginePrivate that Python can read are attributes, 10 in all: 'pdev',
-  'q_ptr', 'baseSystemClip', 'systemClip', 'systemRect', 'systemViewport',
-  'systemTransform', 'currentClipDevice', 'hasSystemTransform',
-  'hasSystemViewport'; see the section 'NAMESPACE'.
+  'systemStateChanged', 'drawBoxTextItem', 'get', 'aggregateEngine',
+  'nativeHandle'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QPaintEnginePrivate that Python can read are
+  attributes, 10 in all: 'pdev', 'q_ptr', 'baseSystemClip', 'systemClip',
+  'systemRect', 'systemViewport', 'systemTransform', 'currentClipDevice',
+  'hasSystemTransform', 'hasSystemViewport'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +72,6 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPaintEnginePrivate::~QPaintEnginePrivate()': the destructor:
     Python removes its C++ QPaintEnginePrivate by it, and has no other use
     for it.
-  - Qt's 'Qt::HANDLE QPaintEnginePrivate::nativeHandle()': gives 'void',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -87,9 +85,6 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPaintEnginePrivate back gives a copy the ritual made
     for Python, in a new cute QPaintEnginePrivate.
-  - Each name of Qt's QPaintEnginePrivate that has no cute function yet,
-    'nativeHandle', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,13 +725,22 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
     from . import QPaintEngine
     return QPaintEngine._cuteAt(address)
 
-  @staticmethod
-  def nativeHandle(*__, **_) -> Never:
+  def nativeHandle(self) -> Optional[int]:
     """
-    Qt's 'Qt::HANDLE QPaintEnginePrivate::nativeHandle()': gives 'void',
-    which has no cute class yet.
+    Calls Qt's 'Qt::HANDLE QPaintEnginePrivate::nativeHandle()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpaintengineprivate.html#nativeHandle
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
     """
-    raise NotImplementedError(
-        "'QPaintEnginePrivate.nativeHandle' has no cute function yet. Qt's "
-        "'Qt::HANDLE QPaintEnginePrivate::nativeHandle()': gives 'void', "
-        "which has no cute class yet.")
+    #  Qt::HANDLE QPaintEnginePrivate::nativeHandle()
+    ritual = 'ritual_ZN19QPaintEnginePrivate12nativeHandleEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19QPaintEnginePrivate12nativeHandleEv'
+    return self.uglySide.call(ritual)

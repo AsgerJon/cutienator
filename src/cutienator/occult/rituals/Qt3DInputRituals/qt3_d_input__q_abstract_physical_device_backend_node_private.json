@@ -28,6 +28,30 @@
     ],
     "ritual_take_Qt3DInput_QAbstractPhysicalDeviceBackendNodePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate23m_currentAxisSettingIds": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate23m_currentAxisSettingIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate14m_axisSettings": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate14m_axisSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_axisFilters": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_axisFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_inputAspect": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate13m_inputAspect": [
+      "nothing", "address", "address"
     ]
   }
 }

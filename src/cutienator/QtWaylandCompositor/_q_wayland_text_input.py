@@ -27,8 +27,9 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandTextInput that has a ritual and that Python
-  can call so far, 1 name in all: 'metaObject'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'metaObject', 'd_func'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -37,10 +38,9 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandTextInput::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandTextInputPrivate *QWaylandTextInput::d_func()': gives
-    'QWaylandTextInputPrivate', which has no cute class yet.
   - Qt's 'const QWaylandTextInputPrivate *QWaylandTextInput::d_func() const':
-    gives 'QWaylandTextInputPrivate', which has no cute class yet.
+    takes in Python what 'QWaylandTextInputPrivate
+    *QWaylandTextInput::d_func()' takes.
   - Qt's 'QWaylandTextInput::~QWaylandTextInput()': the destructor: Python
     never removes a C++ QWaylandTextInput.
 
@@ -64,12 +64,12 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWaylandTextInput.
   - Each name of Qt's QWaylandTextInput that has no cute function yet,
-    '__init__', 'add', 'd_func', 'focus', 'focusSurfaceDestroyed',
-    'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
-    'sendInputMethodEvent', 'sendInputPanelState', 'sendKeyEvent',
-    'sendLocale', 'sendModifiersMap', 'sendTextDirection', 'setFocus',
-    'surfaceDisabled', 'surfaceEnabled', 'tr', 'updateInputMethod', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'add', 'focus', 'focusSurfaceDestroyed', 'inputMethodQuery',
+    'interface', 'interfaceName', 'isSurfaceEnabled', 'sendInputMethodEvent',
+    'sendInputPanelState', 'sendKeyEvent', 'sendLocale', 'sendModifiersMap',
+    'sendTextDirection', 'setFocus', 'surfaceDisabled', 'surfaceEnabled',
+    'tr', 'updateInputMethod', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +83,9 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandTextInput'
+  #  The signals Qt declares in QWaylandTextInput, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('updateInputMethod', 'surfaceEnabled', 'surfaceDisabled')
 
   #  Fallback Variables
 
@@ -137,15 +140,15 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QWaylandTextInput::QWaylandTextInput(QWaylandObject *container,
     QWaylandCompositor *compositor)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: member
-    access into incomplete type 'QWaylandTextInputPrivate'.
+    its code in Qt's source does not compile apart from its file: allocation
+    of incomplete type 'QWaylandTextInputPrivate'.
     """
     raise NotImplementedError(
         "'QWaylandTextInput.__init__' has no cute function yet. Qt's "
         "'QWaylandTextInput::QWaylandTextInput(QWaylandObject *container, "
         "QWaylandCompositor *compositor)': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QWaylandTextInputPrivate'.")
+        "allocation of incomplete type 'QWaylandTextInputPrivate'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +170,22 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandTextInputPrivate *QWaylandTextInput::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandtextinput.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandTextInputPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandTextInputPrivate *QWaylandTextInput::d_func()
+    return self.uglySide.call('ritual_ZN17QWaylandTextInput6d_funcEv')
+
   @staticmethod
   def add(*__, **_) -> Never:
     """
@@ -181,22 +200,6 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
         "version)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: member access into "
         "incomplete type 'QWaylandTextInputPrivate'.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandTextInputPrivate *QWaylandTextInput::d_func()': gives
-      'QWaylandTextInputPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandTextInputPrivate *QWaylandTextInput::d_func()
-      const': gives 'QWaylandTextInputPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandTextInput.d_func' has no cute function yet. Qt's "
-        "'QWaylandTextInputPrivate *QWaylandTextInput::d_func()': gives "
-        "'QWaylandTextInputPrivate', which has no cute class yet. Qt's "
-        "'const QWaylandTextInputPrivate *QWaylandTextInput::d_func() "
-        "const': gives 'QWaylandTextInputPrivate', which has no cute class "
-        "yet.")
 
   @staticmethod
   def focus(*__, **_) -> Never:

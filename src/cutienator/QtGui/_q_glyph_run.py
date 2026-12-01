@@ -313,11 +313,11 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
         self._valueOf(rawFont),
     )
 
-  @overload(list, QPointF, int)
-  @overload(list, NoneType, int)
+  @overload(object, QPointF, int)
+  @overload(object, NoneType, int)
   def setRawData(
       self,
-      glyphIndexArray: list,
+      glyphIndexArray: object,
       glyphPositionArray: Optional[QPointF],
       size: int,
   ) -> None:
@@ -330,9 +330,12 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    glyphIndexArray : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    glyphIndexArray : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     glyphPositionArray : Optional[QPointF]
       Passed on as the address of its C++ object. None is passed on as no
@@ -343,11 +346,11 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     """
     #  void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
     #      QPointF *glyphPositionArray, int size)
-    glyphIndexArray = (ctypes.c_uint * len(glyphIndexArray))(*glyphIndexArray)
+    glyphIndexArray = self._memoryOf(glyphIndexArray, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZN9QGlyphRun10setRawDataEPKjPK7QPointFi',
-        ctypes.addressof(glyphIndexArray),
-        self._addressOf(glyphPositionArray, 'QPointF'), size,
+        glyphIndexArray[0], self._addressOf(glyphPositionArray, 'QPointF'),
+        size,
     )
 
   @overload(QList['quint32'])

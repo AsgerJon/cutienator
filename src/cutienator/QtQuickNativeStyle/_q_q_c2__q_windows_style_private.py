@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QQC2
 
@@ -38,10 +38,14 @@ else:
 NoneType = type(None)
 
 
-class QWindowsStylePrivate(CuteMixin, metaclass=MetaCute):
+class QWindowsStylePrivate(QQC2.QCommonStylePrivate):
   """
   The cute side of Qt's QQC2::QWindowsStylePrivate: a plain Python object
   standing in front of one C++ QQC2::QWindowsStylePrivate.
+
+  It is built on the cute 'QQC2::QCommonStylePrivate', as Qt's
+  QQC2::QWindowsStylePrivate is built on Qt's QQC2::QCommonStylePrivate, and
+  has everything that class has.
 
   What exists
   -----------

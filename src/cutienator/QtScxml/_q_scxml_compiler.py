@@ -19,9 +19,9 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QXmlStreamReader
+  from ..QtCore import QByteArray, QXmlStreamReader
   from . import QScxmlError, QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -83,7 +83,8 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QScxmlCompiler::Loader yet. It can be made from
+    Every function of Qt's QScxmlCompiler::Loader that has a ritual and that
+    Python can call so far, 1 name in all: 'load'. It can be made from
     Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
@@ -91,9 +92,6 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
 
     - Qt's 'QScxmlCompiler::Loader::~Loader()': the destructor: Python never
       removes a C++ QScxmlCompiler::Loader.
-    - Qt's 'QByteArray QScxmlCompiler::Loader::load(const QString &name,
-      const QString &baseDir, QStringList *errors)': names 'QStringList',
-      which has no cute class yet.
 
     What to expect
     --------------
@@ -106,9 +104,6 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QScxmlCompiler::Loader.
-    - Each name of Qt's QScxmlCompiler::Loader that has no cute function yet,
-      'load', holds a function that raises 'NotImplementedError', and its
-      docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,18 +197,47 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def load(*__, **_) -> Never:
+    @overload(str, str, int)
+    @overload(str, str, NoneType)
+    def load(
+        self,
+        name: str,
+        baseDir: str,
+        errors: Optional[int],
+    ) -> QByteArray:
       """
-      Qt's 'QByteArray QScxmlCompiler::Loader::load(const QString &name,
-      const QString &baseDir, QStringList *errors)': names 'QStringList',
-      which has no cute class yet.
+      Calls Qt's 'QByteArray QScxmlCompiler::Loader::load(const QString
+      &name, const QString &baseDir, QStringList *errors)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler-loader.html#load
+
+      Parameters
+      ----------
+
+      name : str
+        Passed on as it is: a QString is made of it for the call.
+
+      baseDir : str
+        Passed on as it is: a QString is made of it for the call.
+
+      errors : Optional[int]
+        The address of a 'QStringList', which no cute class stands for, as a
+        number: an int, passed on as it is. None is passed on as no address.
+
+      Returns
+      -------
+
+      QByteArray
+        A new cute QByteArray around the copy Qt gave back. Python owns it.
       """
-      raise NotImplementedError(
-          "'QScxmlCompiler.Loader.load' has no cute function yet. Qt's "
-          "'QByteArray QScxmlCompiler::Loader::load(const QString &name, "
-          "const QString &baseDir, QStringList *errors)': names "
-          "'QStringList', which has no cute class yet.")
+      #  QByteArray QScxmlCompiler::Loader::load(const QString &name, const
+      #      QString &baseDir, QStringList *errors)
+      address = self.uglySide.call(
+          'ritual_ZN14QScxmlCompiler6Loader4loadERK7QStringS3_P5QListIS1_E',
+          name, baseDir, errors,
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

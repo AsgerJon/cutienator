@@ -223,14 +223,14 @@ class QModbusExceptionResponse(QModbusResponse):
     ----------
 
     pdu : QModbusPdu
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QModbusPdu, which stays Python's
+      own.
     """
     #  QModbusExceptionResponse::QModbusExceptionResponse(const QModbusPdu
     #      &pdu)
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.call(
         'ritual_ZN24QModbusExceptionResponseC1ERK10QModbusPdu',
-        self._addressOf(pdu),
+        self._valueOf(pdu),
     ))
 
   @overload(QModbusPdu.FunctionCode, QModbusPdu.ExceptionCode)

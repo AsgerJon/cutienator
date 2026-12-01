@@ -54,7 +54,7 @@ class QCalendarWidget(QWidget):
   -----------
 
   Every function of Qt's QCalendarWidget that has a ritual and that Python
-  can call so far, 58 names in all: 'metaObject', 'tr', 'sizeHint',
+  can call so far, 59 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'selectedDate', 'yearShown', 'monthShown',
   'minimumDate', 'setMinimumDate', 'clearMinimumDate', 'maximumDate',
   'setMaximumDate', 'clearMaximumDate', 'firstDayOfWeek',
@@ -70,8 +70,8 @@ class QCalendarWidget(QWidget):
   'setDateRange', 'setCurrentPage', 'setGridVisible',
   'setNavigationBarVisible', 'showNextMonth', 'showPreviousMonth',
   'showNextYear', 'showPreviousYear', 'showSelectedDate', 'showToday',
-  'selectionChanged', 'clicked', 'activated', 'currentPageChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'selectionChanged', 'clicked', 'activated', 'currentPageChanged', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,10 +84,9 @@ class QCalendarWidget(QWidget):
     removes a C++ QCalendarWidget.
   - Qt's 'QMap<QDate, QTextCharFormat> QCalendarWidget::dateTextFormat()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QCalendarWidgetPrivate *QCalendarWidget::d_func()': gives
-    'QCalendarWidgetPrivate', which has no cute class yet.
   - Qt's 'const QCalendarWidgetPrivate *QCalendarWidget::d_func() const':
-    gives 'QCalendarWidgetPrivate', which has no cute class yet.
+    takes in Python what 'QCalendarWidgetPrivate *QCalendarWidget::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -196,6 +195,11 @@ class QCalendarWidget(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCalendarWidget'
+  #  The signals Qt declares in QCalendarWidget, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'selectionChanged', 'clicked', 'activated', 'currentPageChanged',
+  )
 
   #  A C++ QCalendarWidget Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1351,3 +1355,19 @@ class QCalendarWidget(QWidget):
     self.uglySide.call(
         'ritual_ZN15QCalendarWidget18currentPageChangedEii', year, month,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QCalendarWidgetPrivate *QCalendarWidget::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcalendarwidget.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QCalendarWidgetPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QCalendarWidgetPrivate *QCalendarWidget::d_func()
+    return self.uglySide.call('ritual_ZN15QCalendarWidget6d_funcEv')

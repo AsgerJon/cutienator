@@ -185,6 +185,21 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRectangleShape'
+  #  The signals Qt declares in QQuickRectangleShape, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'drawTopChanged', 'drawRightChanged', 'drawBottomChanged',
+      'drawLeftChanged', 'fillGradientChanged', 'radiusChanged',
+      'topLeftRadiusChanged', 'topRightRadiusChanged',
+      'bottomLeftRadiusChanged', 'bottomRightRadiusChanged', 'bevelChanged',
+      'topLeftBevelChanged', 'topRightBevelChanged',
+      'bottomLeftBevelChanged', 'bottomRightBevelChanged',
+      'shapePathChanged', 'strokeColorChanged', 'strokeWidthChanged',
+      'fillColorChanged', 'fillRuleChanged', 'joinStyleChanged',
+      'miterLimitChanged', 'capStyleChanged', 'strokeStyleChanged',
+      'dashOffsetChanged', 'dashPatternChanged', 'borderModeChanged',
+      'fillItemChanged',
+  )
 
   #  What C++ makes a QQuickRectangleShape of, unasked, where a
   #  QQuickRectangleShape is taken: the one argument of each constructor Qt

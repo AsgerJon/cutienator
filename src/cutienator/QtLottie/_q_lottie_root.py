@@ -22,10 +22,10 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..occult import Rituals
 from . import QLottieBase
-from ..QtCore import QMap
+from ..QtCore import QHash, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QLottiePrecomposition
   from ..QtCore import QByteArray, QSize, QUrl
@@ -35,6 +35,10 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLottieRoot(QLottieBase):
@@ -53,21 +57,19 @@ class QLottieRoot(QLottieBase):
   -----------
 
   Every function of Qt's QLottieRoot that has a ritual and that Python can
-  call so far, 9 names in all: 'clone', 'updateProperties', 'layerSize',
+  call so far, 10 names in all: 'clone', 'updateProperties', 'layerSize',
   'parseSource', 'setStructureDumping', 'startFrame', 'endFrame',
-  'frameRate', 'precompositions'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QLottieRoot that Python can read are
-  attributes, 5 in all: 'm_precompositions', 'm_size', 'm_frameRate',
-  'm_startFrame', 'm_endFrame'; see the section 'NAMESPACE'.
+  'frameRate', 'precompositions', 'resolvePrecompLayers'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QLottieRoot
+  that Python can read are attributes, 5 in all: 'm_precompositions',
+  'm_size', 'm_frameRate', 'm_startFrame', 'm_endFrame'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLottieRoot::~QLottieRoot()': the destructor: Python removes its
     C++ QLottieRoot by it, and has no other use for it.
-  - Qt's 'bool QLottieRoot::resolvePrecompLayers(QLottieBase *element,
-    QStack<QString> *visitedIds)': names 'QStack<QString>', which has no cute
-    class yet.
 
   What to expect
   --------------
@@ -81,9 +83,6 @@ class QLottieRoot(QLottieBase):
     is as in C++.
   - A function giving a QLottieRoot back gives a copy the ritual made for
     Python, in a new cute QLottieRoot.
-  - Each name of Qt's QLottieRoot that has no cute function yet,
-    'resolvePrecompLayers', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,15 +480,53 @@ class QLottieRoot(QLottieBase):
         self._valueOf(jsonSource), self._valueOf(fileSource),
     )
 
-  @staticmethod
-  def resolvePrecompLayers(*__, **_) -> Never:
+  @overload(QLottieBase, int)
+  @overload(QLottieBase, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def resolvePrecompLayers(
+      self,
+      element: Optional[QLottieBase],
+      visitedIds: Optional[int],
+  ) -> bool:
     """
-    Qt's 'bool QLottieRoot::resolvePrecompLayers(QLottieBase *element,
-    QStack<QString> *visitedIds)': names 'QStack<QString>', which has no cute
-    class yet.
+    Calls Qt's 'bool QLottieRoot::resolvePrecompLayers(QLottieBase *element,
+    QStack<QString> *visitedIds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlottieroot.html#resolvePrecompLayers
+
+    Parameters
+    ----------
+
+    element : Optional[QLottieBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    visitedIds : Optional[int]
+      The address of a 'QStack<QString>', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QLottieRoot.resolvePrecompLayers' has no cute function yet. Qt's "
-        "'bool QLottieRoot::resolvePrecompLayers(QLottieBase *element, "
-        "QStack<QString> *visitedIds)': names 'QStack<QString>', which has "
-        "no cute class yet.")
+    #  bool QLottieRoot::resolvePrecompLayers(QLottieBase *element,
+    #      QStack<QString> *visitedIds)
+    return self.uglySide.call(
+        'ritual_ZN11QLottieRoot20resolvePrecompLayersEP11QLottieBaseP6QStac'
+        'kI7QStringE',
+        self._addressOf(element), visitedIds,
+    )
+
+
+#  Qt's 'QHash<int, QLottieRoot *>': the QHash from a number to QLottieRoot,
+#  which 'QHash[int, QLottieRoot]' gives. It is completed here, in the file
+#  of the class of its values.
+QHash.createKind(
+    int, QLottieRoot, 'address',
+    make='ritual_map_make_QHash_int_QLottieRoot_ptr',
+    put='ritual_map_put_QHash_int_QLottieRoot_ptr',
+    size='ritual_map_size_QHash_int_QLottieRoot_ptr',
+    key='ritual_map_key_QHash_int_QLottieRoot_ptr',
+    value='ritual_map_value_QHash_int_QLottieRoot_ptr',
+    has='ritual_map_has_QHash_int_QLottieRoot_ptr',
+    get='ritual_map_get_QHash_int_QLottieRoot_ptr',
+    drop='ritual_map_drop_QHash_int_QLottieRoot_ptr',
+)

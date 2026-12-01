@@ -155,6 +155,12 @@ class QScene2D(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Quick::QScene2D'
+  #  The signals Qt declares in Qt3DRender::Quick::QScene2D, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'outputChanged', 'renderPolicyChanged', 'itemChanged',
+      'mouseEnabledChanged',
+  )
 
   #  A C++ Qt3DRender::Quick::QScene2D Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

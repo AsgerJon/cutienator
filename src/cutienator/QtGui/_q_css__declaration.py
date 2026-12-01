@@ -26,9 +26,9 @@ from ..QtCore import Qt, QList, QSharedData
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QRect, QSize, QString
   from . import QBrush, QColor, QIcon, QPalette
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -37,6 +37,7 @@ else:
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
   QPalette = WAIT['QPalette']
+  QString = WAIT['QString']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,21 +57,16 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Declaration that has a ritual and that Python
-  can call so far, 20 names in all: 'isEmpty', 'colorValue', 'colorValues',
-  'brushValue', 'brushValues', 'styleValue', 'originValue', 'repeatValue',
-  'alignmentValue', 'positionValue', 'attachmentValue', 'styleFeaturesValue',
-  'intValue', 'realValue', 'sizeValue', 'rectValue', 'uriValue', 'iconValue',
-  'borderCollapseValue', 'dashArray'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  can call so far, 22 names in all: 'isEmpty', 'colorValue', 'colorValues',
+  'brushValue', 'brushValues', 'styleValue', 'styleValues', 'originValue',
+  'repeatValue', 'alignmentValue', 'positionValue', 'attachmentValue',
+  'styleFeaturesValue', 'intValue', 'realValue', 'sizeValue', 'rectValue',
+  'uriValue', 'iconValue', 'borderImageValue', 'borderCollapseValue',
+  'dashArray'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QCss::Declaration::styleValues(BorderStyle *s) const': names
-    'QCss::BorderStyle', which has no cute class yet.
-  - Qt's 'void QCss::Declaration::borderImageValue(QString *image, int *cuts,
-    TileMode *h, TileMode *v) const': names 'QCss::TileMode', which has no
-    cute class yet.
   - Qt's 'QCss::Declaration::~Declaration()': the destructor: Python removes
     its C++ QCss::Declaration by it, and has no other use for it.
 
@@ -86,9 +82,6 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCss::Declaration back gives a copy the ritual made
     for Python, in a new cute QCss::Declaration.
-  - Each name of Qt's QCss::Declaration that has no cute function yet,
-    'borderImageValue', 'styleValues', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCss::Declaration, each a class in here as
@@ -986,29 +979,78 @@ class Declaration(CuteMixin, metaclass=MetaCute):
         self._addressOf(c), self._valueOf(pal),
     )
 
-  @staticmethod
-  def borderImageValue(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def styleValues(self, s: Optional[int]) -> None:
     """
-    Qt's 'void QCss::Declaration::borderImageValue(QString *image, int *cuts,
-    TileMode *h, TileMode *v) const': names 'QCss::TileMode', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Declaration.borderImageValue' has no cute function yet. Qt's "
-        "'void QCss::Declaration::borderImageValue(QString *image, int "
-        "*cuts, TileMode *h, TileMode *v) const': names 'QCss::TileMode', "
-        "which has no cute class yet.")
+    Calls Qt's 'void QCss::Declaration::styleValues(BorderStyle *s) const'.
 
-  @staticmethod
-  def styleValues(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qcss-declaration.html#styleValues
+
+    Parameters
+    ----------
+
+    s : Optional[int]
+      The address of a 'QCss::BorderStyle', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
     """
-    Qt's 'void QCss::Declaration::styleValues(BorderStyle *s) const': names
-    'QCss::BorderStyle', which has no cute class yet.
+    #  void QCss::Declaration::styleValues(BorderStyle *s) const
+    self.uglySide.call(
+        'ritual_ZNK4QCss11Declaration11styleValuesEPNS_11BorderStyleE', s,
+    )
+
+  @overload(QString, int, int)
+  @overload(QString, int, NoneType)
+  @overload(QString, NoneType, int)
+  @overload(QString, NoneType, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def borderImageValue(
+      self,
+      image: Optional[QString],
+      h: Optional[int],
+      v: Optional[int],
+  ) -> int:
     """
-    raise NotImplementedError(
-        "'QCss.Declaration.styleValues' has no cute function yet. Qt's "
-        "'void QCss::Declaration::styleValues(BorderStyle *s) const': names "
-        "'QCss::BorderStyle', which has no cute class yet.")
+    Calls Qt's 'void QCss::Declaration::borderImageValue(QString *image, int
+    *cuts, TileMode *h, TileMode *v) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-declaration.html#borderImageValue
+
+    Parameters
+    ----------
+
+    image : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    h : Optional[int]
+      The address of a 'QCss::TileMode', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    v : Optional[int]
+      The address of a 'QCss::TileMode', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'cuts', in that order.
+    """
+    #  void QCss::Declaration::borderImageValue(QString *image, int *cuts,
+    #      TileMode *h, TileMode *v) const
+    cuts = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK4QCss11Declaration16borderImageValueEP7QStringPiPNS_8Til'
+        'eModeES5_',
+        self._addressOf(image), ctypes.addressof(cuts), h, v,
+    )
+    return cuts.value
 
 
 #  Qt's 'QList<QCss::Declaration>': the list of QCss::Declaration, which

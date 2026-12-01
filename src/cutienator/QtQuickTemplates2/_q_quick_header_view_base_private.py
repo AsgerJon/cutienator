@@ -15,11 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtQuick import QQuickTableViewPrivate
@@ -91,6 +92,242 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
     yet, 'delegateItemAt', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuickHeaderViewBasePrivate, each a class
+  #  in here as in C++.
+
+  class SectionSize(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickHeaderViewBasePrivate::SectionSize: a plain
+    Python object standing in front of one C++
+    QQuickHeaderViewBasePrivate::SectionSize.
+
+    C++ hands a QQuickHeaderViewBasePrivate::SectionSize around as a copy, so
+    every C++ QQuickHeaderViewBasePrivate::SectionSize behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickHeaderViewBasePrivate::SectionSize yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickHeaderViewBasePrivate::SectionSize that Python can read are
+    attributes, 2 in all: 'section', 'previousSize'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickHeaderViewBasePrivate::SectionSize::~SectionSize()': the
+      destructor: Python removes its C++
+      QQuickHeaderViewBasePrivate::SectionSize by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickHeaderViewBasePrivate::SectionSize is created at the
+      first use, not by 'QQuickHeaderViewBasePrivate::SectionSize(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickHeaderViewBasePrivate::SectionSize back gives
+      a copy the ritual made for Python, in a new cute
+      QQuickHeaderViewBasePrivate::SectionSize.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickHeaderViewBasePrivate::SectionSize'
+
+    #  Qt's '~QQuickHeaderViewBasePrivate::SectionSize()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQuickHeaderViewBasePrivate::SectionSize behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickHeaderViewBasePrivate::SectionSize,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    section = Field()
+    previousSize = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @section.GET
+    def _getSection(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickHeaderViewBasePrivate::SectionSize::section'.
+      """
+      #  reads the data member int
+      #      QQuickHeaderViewBasePrivate::SectionSize::section
+      return self.uglySide.call(
+          'ritual_get_27QQuickHeaderViewBasePrivate11SectionSize7section',
+      )
+
+    @previousSize.GET
+    def _getPreviousSize(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickHeaderViewBasePrivate::SectionSize::previousSize'.
+      """
+      #  reads the data member qreal
+      #      QQuickHeaderViewBasePrivate::SectionSize::previousSize
+      return self.uglySide.call(
+          'ritual_get_27QQuickHeaderViewBasePrivate11SectionSize12previousS'
+          'ize',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @section.SET
+    def _setSection(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickHeaderViewBasePrivate::SectionSize::section'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('section', value, int)
+      #  writes the data member int
+      #      QQuickHeaderViewBasePrivate::SectionSize::section
+      self.uglySide.call(
+          'ritual_set_27QQuickHeaderViewBasePrivate11SectionSize7section',
+          value,
+      )
+
+    @previousSize.SET
+    def _setPreviousSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickHeaderViewBasePrivate::SectionSize::previousSize'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('previousSize', value, int, float)
+      #  writes the data member qreal
+      #      QQuickHeaderViewBasePrivate::SectionSize::previousSize
+      self.uglySide.call(
+          'ritual_set_27QQuickHeaderViewBasePrivate11SectionSize12previousS'
+          'ize',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SectionSize:
+      """
+      Gives a new QQuickHeaderViewBasePrivate::SectionSize made by Qt's copy
+      constructor: a C++ QQuickHeaderViewBasePrivate::SectionSize of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickHeaderViewBasePrivate.SectionSize(self)
+
+    def __deepcopy__(self, memo: dict) -> SectionSize:
+      """As '__copy__': C++ copies a QQuickHeaderViewBasePrivate::SectionSize whole."""
+      return QQuickHeaderViewBasePrivate.SectionSize(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickHeaderViewBasePrivate::SectionSize::SectionSize()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickheaderviewbaseprivate-sectionsize.html
+      """
+      #  QQuickHeaderViewBasePrivate::SectionSize::SectionSize()
+      self._noteCreation(
+          QQuickHeaderViewBasePrivate.SectionSize, lambda: Rituals.call(
+              'ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickHeaderViewBasePrivate.SectionSize,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickHeaderViewBasePrivate::SectionSize::SectionSize(const
+      QQuickHeaderViewBasePrivate::SectionSize &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickheaderviewbaseprivate-sectionsize.html
+
+      Parameters
+      ----------
+
+      other : QQuickHeaderViewBasePrivate.SectionSize
+        Passed on as a value: Qt reads the C++
+        QQuickHeaderViewBasePrivate::SectionSize, which stays Python's own.
+      """
+      #  QQuickHeaderViewBasePrivate::SectionSize::SectionSize(const
+      #      QQuickHeaderViewBasePrivate::SectionSize &other)
+      self._noteCreation(
+          QQuickHeaderViewBasePrivate.SectionSize, lambda: Rituals.call(
+              'ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

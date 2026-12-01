@@ -17,15 +17,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAudio
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QAudioDevice, QAudioFormat
@@ -53,10 +54,10 @@ class QPlatformAudioEndpointBase(QObject):
   -----------
 
   Every function of Qt's QPlatformAudioEndpointBase that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr', 'error',
+  that Python can call so far, 13 names in all: 'metaObject', 'tr', 'error',
   'state', 'setError', 'isFormatSupported', 'format', 'setVolume', 'volume',
-  'stateChanged', 'updateStreamState', 'inferState'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  'stateChanged', 'updateStreamState', 'updateStreamIdle', 'inferState'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QPlatformAudioEndpointBase that Python can read are attributes, 7 in all:
   'm_audioDevice', 'm_format', 'm_streamState', 'm_inferredState', 'm_error',
   'm_streamIsIdle', 'm_volume'; see the section 'NAMESPACE'.
@@ -70,10 +71,6 @@ class QPlatformAudioEndpointBase(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlatformAudioEndpointBase::~QPlatformAudioEndpointBase()': the
     destructor: Python never removes a C++ QPlatformAudioEndpointBase.
-  - Qt's 'void QPlatformAudioEndpointBase::updateStreamIdle(bool idle,
-    EmitStateSignal a1)': names the enum
-    'QPlatformAudioEndpointBase::EmitStateSignal', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -94,10 +91,21 @@ class QPlatformAudioEndpointBase(QObject):
   - Qt tells when it has removed the C++ QPlatformAudioEndpointBase. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformAudioEndpointBase that has no cute function
-    yet, 'updateStreamIdle', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QPlatformAudioEndpointBase, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class EmitStateSignal(CuteNum, scoped=True):
+    """
+    The enum 'QPlatformAudioEndpointBase::EmitStateSignal' of Qt, with the 2
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    TRUE = Kee[int](0)
+    FALSE = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +162,9 @@ class QPlatformAudioEndpointBase(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformAudioEndpointBase'
+  #  The signals Qt declares in QPlatformAudioEndpointBase, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('stateChanged',)
 
   #  A C++ QPlatformAudioEndpointBase Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -661,6 +672,38 @@ class QPlatformAudioEndpointBase(QObject):
         state.value,
     )
 
+  @overload(bool)
+  @overload(bool, EmitStateSignal)
+  def updateStreamIdle(
+      self,
+      idle: bool,
+      emitStateSignal: EmitStateSignal = EmitStateSignal.TRUE,
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformAudioEndpointBase::updateStreamIdle(bool idle,
+    EmitStateSignal a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudioendpointbase.html#updateStreamIdle
+
+    Parameters
+    ----------
+
+    idle : bool
+      Passed on as it is.
+
+    emitStateSignal : EmitStateSignal
+      Passed on as its number. May be left out, as in Qt: it is then
+      EmitStateSignal.TRUE.
+    """
+    #  void QPlatformAudioEndpointBase::updateStreamIdle(bool idle,
+    #      EmitStateSignal a1)
+    self.uglySide.call(
+        'ritual_ZN26QPlatformAudioEndpointBase16updateStreamIdleEbNS_15Emit'
+        'StateSignalE',
+        idle, emitStateSignal.value,
+    )
+
   def inferState(self) -> None:
     """
     Calls Qt's 'void QPlatformAudioEndpointBase::inferState()'.
@@ -670,18 +713,3 @@ class QPlatformAudioEndpointBase(QObject):
     """
     #  void QPlatformAudioEndpointBase::inferState()
     self.uglySide.call('ritual_ZN26QPlatformAudioEndpointBase10inferStateEv')
-
-  @staticmethod
-  def updateStreamIdle(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformAudioEndpointBase::updateStreamIdle(bool idle,
-    EmitStateSignal a1)': names the enum
-    'QPlatformAudioEndpointBase::EmitStateSignal', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioEndpointBase.updateStreamIdle' has no cute function "
-        "yet. Qt's 'void QPlatformAudioEndpointBase::updateStreamIdle(bool "
-        "idle, EmitStateSignal a1)': names the enum "
-        "'QPlatformAudioEndpointBase::EmitStateSignal', whose class cannot "
-        "be named here.")

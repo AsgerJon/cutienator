@@ -1,0 +1,20 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qglobal.h>
+#if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
+#include <QtCore/qprocess.h>
+
+//  QProcess::Use_setChildProcessModifier_Instead::Use_setChildProcessModifie
+//      r_Instead()
+extern "C" Q_DECL_EXPORT
+QProcess::Use_setChildProcessModifier_Instead *ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev() {
+  return new QProcess::Use_setChildProcessModifier_Instead();
+}
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))

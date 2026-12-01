@@ -21,10 +21,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QVector3D
 else:
@@ -47,10 +48,10 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::TrianglesVisitor that has a
-  ritual and that Python can call so far, 1 name in all: 'visit'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::TrianglesVisitor that Python can read are attributes, 2
-  in all: 'm_manager', 'm_nodeId'; see the section 'NAMESPACE'.
+  ritual and that Python can call so far, 2 names in all: 'apply', 'visit'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::TrianglesVisitor that Python can read are
+  attributes, 2 in all: 'm_manager', 'm_nodeId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,8 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 2 leans on 'Qt3DRender; 1 cannot be
-  called and cannot be called through the meta-object and cannot be copied.
+  1 of the 6 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -76,9 +77,6 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::TrianglesVisitor.
-  - Each name of Qt's Qt3DRender::Render::TrianglesVisitor that has no cute
-    function yet, 'apply', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,6 +262,66 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['Qt3DCore.QEntity'])
+  @overload(NoneType)
+  def apply(self, entity: Optional[Qt3DCore.QEntity]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Render::TrianglesVisitor::apply(const
+    Qt3DCore::QEntity *entity)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-trianglesvisitor.html#apply
+
+    Parameters
+    ----------
+
+    entity : Optional[Qt3DCore.QEntity]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DRender::Render::TrianglesVisitor::apply(const
+    #      Qt3DCore::QEntity *entity)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKN8Qt3DCore7'
+        'QEntityE',
+        self._addressOf(entity),
+    )
+
+  @overload(
+      WAIT['Qt3DRender.Render.GeometryRenderer'], WAIT['Qt3DCore.QNodeId'],
+  )
+  @overload(NoneType, WAIT['Qt3DCore.QNodeId'])
+  def apply(
+      self,
+      renderer: Optional[Qt3DRender.Render.GeometryRenderer],
+      id: Qt3DCore.QNodeId,
+  ) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Render::TrianglesVisitor::apply(const
+    GeometryRenderer *renderer, const Qt3DCore::QNodeId id)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-trianglesvisitor.html#apply
+
+    Parameters
+    ----------
+
+    renderer : Optional[Qt3DRender.Render.GeometryRenderer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+    """
+    #  void Qt3DRender::Render::TrianglesVisitor::apply(const
+    #      GeometryRenderer *renderer, const Qt3DCore::QNodeId id)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKNS0_16Geome'
+        'tryRendererEN8Qt3DCore7QNodeIdE',
+        self._addressOf(renderer), self._valueOf(id),
+    )
+
   @overload(int, QVector3D, int, QVector3D, int, QVector3D)
   def visit(
       self,
@@ -315,52 +373,3 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
         andx, self._valueOf(a), bndx, self._valueOf(b), cndx,
         self._valueOf(c),
     )
-
-  @staticmethod
-  def apply(*__, **_) -> Never:
-    """
-    - Qt's 'void Qt3DRender::Render::TrianglesVisitor::apply(const
-      PickingProxy *proxy, const Qt3DCore::QNodeId id)': cannot be called and
-      cannot be called through the meta-object and cannot be copied: no
-      header file has its code, Qt's source does not mark it or its class for
-      use from outside Qt or writes it 'inline' or nowhere, and it is no
-      signal, slot or invokable function giving back nothing, of a class
-      built on QObject, and Qt's source has no code for it that could be told
-      from the rest.
-    - Qt's 'void Qt3DRender::Render::TrianglesVisitor::apply(const
-      Qt3DCore::QEntity *entity)': leans on
-      'Qt3DRender::Render::BufferManager*
-      Qt3DRender::Render::NodeManagers::manager<Qt3DRender::Render::Buffer,
-      Qt3DRender::Render::BufferManager>() const', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    - Qt's 'void Qt3DRender::Render::TrianglesVisitor::apply(const
-      GeometryRenderer *renderer, const Qt3DCore::QNodeId id)': leans on
-      'Qt3DRender::Render::BufferManager*
-      Qt3DRender::Render::NodeManagers::manager<Qt3DRender::Render::Buffer,
-      Qt3DRender::Render::BufferManager>() const', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.TrianglesVisitor.apply' has no cute function "
-        "yet. Qt's 'void Qt3DRender::Render::TrianglesVisitor::apply(const "
-        "PickingProxy *proxy, const Qt3DCore::QNodeId id)': cannot be "
-        "called and cannot be called through the meta-object and cannot be "
-        "copied: no header file has its code, Qt's source does not mark it "
-        "or its class for use from outside Qt or writes it 'inline' or "
-        "nowhere, and it is no signal, slot or invokable function giving "
-        "back nothing, of a class built on QObject, and Qt's source has no "
-        "code for it that could be told from the rest. Qt's 'void "
-        "Qt3DRender::Render::TrianglesVisitor::apply(const "
-        "Qt3DCore::QEntity *entity)': leans on "
-        "'Qt3DRender::Render::BufferManager* "
-        "Qt3DRender::Render::NodeManagers::manager<Qt3DRender::Render::Buffe"
-        "r, Qt3DRender::Render::BufferManager>() const', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken. Qt's 'void "
-        "Qt3DRender::Render::TrianglesVisitor::apply(const GeometryRenderer "
-        "*renderer, const Qt3DCore::QNodeId id)': leans on "
-        "'Qt3DRender::Render::BufferManager* "
-        "Qt3DRender::Render::NodeManagers::manager<Qt3DRender::Render::Buffe"
-        "r, Qt3DRender::Render::BufferManager>() const', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")

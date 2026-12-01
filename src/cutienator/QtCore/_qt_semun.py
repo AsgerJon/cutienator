@@ -19,6 +19,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class qt_semun(CuteMixin, metaclass=MetaCute):
   """
@@ -34,8 +37,8 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's qt_semun yet. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's qt_semun that Python can read are attributes, 1 in all: 'val'; see the
-  section 'NAMESPACE'.
+  Qt's qt_semun that Python can read are attributes, 2 in all: 'val', 'buf';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,8 +48,8 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
     workings.
   - Qt's 'qt_semun::~qt_semun()': the destructor: Python removes its C++
     qt_semun by it, and has no other use for it.
-  - Qt's 'reads the data member struct semid_ds * qt_semun::buf': gives
-    'struct semid_ds', which has no cute class yet.
+  - Qt's 'writes the data member struct semid_ds * qt_semun::buf': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -88,6 +91,7 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   val = Field()
+  buf = Field()
 
   #  Virtual Variables
 
@@ -102,6 +106,14 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int qt_semun::val
     return self.uglySide.call('ritual_get_8qt_semun3val')
+
+  @buf.GET
+  def _getBuf(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'struct semid_ds * qt_semun::buf'.
+    """
+    #  reads the data member struct semid_ds * qt_semun::buf
+    return self.uglySide.call('ritual_get_8qt_semun3buf')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

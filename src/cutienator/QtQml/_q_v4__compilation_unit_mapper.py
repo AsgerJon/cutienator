@@ -24,7 +24,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
@@ -42,8 +42,8 @@ class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QV4::CompilationUnitMapper yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QV4::CompilationUnitMapper that Python can read are attributes, 1 in all:
-  'length'; see the section 'NAMESPACE'.
+  QV4::CompilationUnitMapper that Python can read are attributes, 2 in all:
+  'length', 'dataPtr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,8 @@ class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
   - Qt's 'QV4::CompilationUnitMapper::~CompilationUnitMapper()': the
     destructor: Python removes its C++ QV4::CompilationUnitMapper by it, and
     has no other use for it.
-  - Qt's 'reads the data member void * QV4::CompilationUnitMapper::dataPtr':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QV4::CompilationUnitMapper::dataPtr':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,6 +106,7 @@ class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   length = Field()
+  dataPtr = Field()
 
   #  Virtual Variables
 
@@ -121,6 +122,16 @@ class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
     #  reads the data member size_t QV4::CompilationUnitMapper::length
     return self.uglySide.call(
         'ritual_get_3QV421CompilationUnitMapper6length',
+    )
+
+  @dataPtr.GET
+  def _getDataPtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QV4::CompilationUnitMapper::dataPtr'.
+    """
+    #  reads the data member void * QV4::CompilationUnitMapper::dataPtr
+    return self.uglySide.call(
+        'ritual_get_3QV421CompilationUnitMapper7dataPtr',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

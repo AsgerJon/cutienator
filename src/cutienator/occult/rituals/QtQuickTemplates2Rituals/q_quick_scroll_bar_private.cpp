@@ -1166,8 +1166,10 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQuickScrollBarPrivate11updateHoverERK7QPointFSt8optionalIbE(
     QQuickScrollBarPrivate *self,
     const QPointF *pos,
-    const std::optional<bool> *newHoverState) {
-  self->updateHover(*pos, *newHoverState);
+    const bool *newHoverState) {
+  self->updateHover(
+      *pos,
+      newHoverState ? std::optional<bool>(static_cast<bool>(*newHoverState)) : std::optional<bool>());
 }
 
 //  a Python function taken by a CuteQQuickScrollBarPrivate, for the function

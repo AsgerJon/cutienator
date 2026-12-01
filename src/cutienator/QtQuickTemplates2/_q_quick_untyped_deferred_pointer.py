@@ -16,12 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
@@ -33,26 +34,19 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickUntypedDeferredPointer that has a ritual and
-  that Python can call so far, 5 names in all: 'clearDeferredState',
-  'wasExecuted', 'setExecuted', 'isExecuting', 'setExecuting'. It can be made
-  from Python, in 1 way; see '__init__'.
+  that Python can call so far, 7 names in all: 'deferredState',
+  'clearDeferredState', 'wasExecuted', 'setExecuted', 'isExecuting',
+  'setExecuting', 'data'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlComponentPrivate::DeferredState
-    *QQuickUntypedDeferredPointer::deferredState() const': gives
-    'std::vector<QQmlComponentPrivate::ConstructionState>', which has no cute
-    class yet.
-  - Qt's 'QQuickUntypedDeferredPointer::QQuickUntypedDeferredPointer(void
-    *v)': names 'void', which has no cute class yet.
   - Qt's 'QQuickUntypedDeferredPointer
     &QQuickUntypedDeferredPointer::operator=(void *v)': assignment: Python
     binds a name and has no operator for it.
   - Qt's 'QQuickUntypedDeferredPointer::~QQuickUntypedDeferredPointer()': the
     destructor: Python never removes a C++ QQuickUntypedDeferredPointer.
-  - Qt's 'void *QQuickUntypedDeferredPointer::data() const': gives 'void',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -70,10 +64,164 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickUntypedDeferredPointer.
-  - Each name of Qt's QQuickUntypedDeferredPointer that has no cute function
-    yet, 'data', 'deferredState', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuickUntypedDeferredPointer, each a class
+  #  in here as in C++.
+
+  class DeferredState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickUntypedDeferredPointer::DeferredState: a
+    plain Python object standing in front of one C++
+    QQuickUntypedDeferredPointer::DeferredState.
+
+    C++ hands a QQuickUntypedDeferredPointer::DeferredState around as a copy,
+    so every C++ QQuickUntypedDeferredPointer::DeferredState behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickUntypedDeferredPointer::DeferredState yet. It
+    can be made from Python, in 1 way; see '__init__'. The data members of
+    Qt's QQuickUntypedDeferredPointer::DeferredState that Python can read are
+    attributes, 1 in all: 'value'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickUntypedDeferredPointer::DeferredState::~DeferredState()':
+      the destructor: Python removes its C++
+      QQuickUntypedDeferredPointer::DeferredState by it, and has no other use
+      for it.
+    - Qt's 'writes the data member void *
+      QQuickUntypedDeferredPointer::DeferredState::value': a data member of a
+      type Python has no way to hand over yet.
+
+    What has no ritual
+    ------------------
+
+    1 of the 3 functions Qt declares: 1 the compiler refuses code it writes
+    itself for the class, where the file stands, and names no line of the
+    ritual.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickUntypedDeferredPointer::DeferredState is created at the
+      first use, not by 'QQuickUntypedDeferredPointer::DeferredState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickUntypedDeferredPointer::DeferredState back
+      gives a copy the ritual made for Python, in a new cute
+      QQuickUntypedDeferredPointer::DeferredState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickUntypedDeferredPointer::DeferredState'
+
+    #  Qt's '~QQuickUntypedDeferredPointer::DeferredState()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQuickUntypedDeferredPointer::DeferredState behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickUntypedDeferredPointer::DeferredState,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    value = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.GET
+    def _getValue(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickUntypedDeferredPointer::DeferredState::value'.
+      """
+      #  reads the data member void *
+      #      QQuickUntypedDeferredPointer::DeferredState::value
+      return self.uglySide.call(
+          'ritual_get_28QQuickUntypedDeferredPointer13DeferredState5value',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickUntypedDeferredPointer::DeferredState::DeferredState()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickuntypeddeferredpointer-deferredstate.html
+      """
+      #  QQuickUntypedDeferredPointer::DeferredState::DeferredState()
+      self._noteCreation(
+          QQuickUntypedDeferredPointer.DeferredState, lambda: Rituals.call(
+              'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev',
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +247,27 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def deferredState(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlComponentPrivate::DeferredState
+    *QQuickUntypedDeferredPointer::deferredState() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickuntypeddeferredpointer.html#deferredState
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlComponentPrivate::DeferredState *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QQmlComponentPrivate::DeferredState
+    #      *QQuickUntypedDeferredPointer::deferredState() const
+    return self.uglySide.call(
+        'ritual_ZNK28QQuickUntypedDeferredPointer13deferredStateEv',
+    )
+
   def wasExecuted(self) -> bool:
     """
     Calls Qt's 'bool QQuickUntypedDeferredPointer::wasExecuted() const'.
@@ -121,6 +290,25 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     #  bool QQuickUntypedDeferredPointer::isExecuting() const
     return self.uglySide.call(
         'ritual_ZNK28QQuickUntypedDeferredPointer11isExecutingEv',
+    )
+
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QQuickUntypedDeferredPointer::data() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickuntypeddeferredpointer.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QQuickUntypedDeferredPointer::data() const
+    return self.uglySide.call(
+        'ritual_ZNK28QQuickUntypedDeferredPointer4dataEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +373,32 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN28QQuickUntypedDeferredPointerC1Ev',
     ))
 
+  @overload(object)
+  def __init__(self, v: object) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickUntypedDeferredPointer::QQuickUntypedDeferredPointer(void *v)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickuntypeddeferredpointer.html
+
+    Parameters
+    ----------
+
+    v : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  QQuickUntypedDeferredPointer::QQuickUntypedDeferredPointer(void *v)
+    v = self._memoryOf(v, None, True)
+    self._noteCreation(QQuickUntypedDeferredPointer, lambda: Rituals.call(
+        'ritual_ZN28QQuickUntypedDeferredPointerC1EPv', v[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,29 +430,3 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN28QQuickUntypedDeferredPointer18clearDeferredStateEv',
     )
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'void *QQuickUntypedDeferredPointer::data() const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickUntypedDeferredPointer.data' has no cute function yet. Qt's "
-        "'void *QQuickUntypedDeferredPointer::data() const': gives 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def deferredState(*__, **_) -> Never:
-    """
-    Qt's 'QQmlComponentPrivate::DeferredState
-    *QQuickUntypedDeferredPointer::deferredState() const': gives
-    'std::vector<QQmlComponentPrivate::ConstructionState>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickUntypedDeferredPointer.deferredState' has no cute function "
-        "yet. Qt's 'QQmlComponentPrivate::DeferredState "
-        "*QQuickUntypedDeferredPointer::deferredState() const': gives "
-        "'std::vector<QQmlComponentPrivate::ConstructionState>', which has "
-        "no cute class yet.")

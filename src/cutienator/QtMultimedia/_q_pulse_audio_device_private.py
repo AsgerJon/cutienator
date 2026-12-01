@@ -50,8 +50,7 @@ class QPulseAudioDevicePrivate(QAudioDevicePrivate):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 3 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------

@@ -139,6 +139,13 @@ class QGraphicsObject(QObject, QGraphicsItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsObject'
+  #  The signals Qt declares in QGraphicsObject, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'parentChanged', 'opacityChanged', 'visibleChanged', 'enabledChanged',
+      'xChanged', 'yChanged', 'zChanged', 'rotationChanged', 'scaleChanged',
+      'childrenChanged', 'widthChanged', 'heightChanged',
+  )
 
   #  Qt's QGraphicsObject is built on more than one class. The part of a C++
   #  QGraphicsObject that belongs to a class after the first begins somewhere

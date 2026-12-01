@@ -174,6 +174,13 @@ class Q3DCamera(Q3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DCamera'
+  #  The signals Qt declares in Q3DCamera, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'xRotationChanged', 'yRotationChanged', 'zoomLevelChanged',
+      'cameraPresetChanged', 'wrapXRotationChanged', 'wrapYRotationChanged',
+      'targetChanged', 'minZoomLevelChanged', 'maxZoomLevelChanged',
+  )
 
   #  A C++ Q3DCamera Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

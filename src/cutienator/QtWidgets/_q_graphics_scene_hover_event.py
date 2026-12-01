@@ -17,6 +17,8 @@ from ..QtCore import Qt, QEvent
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,23 +41,21 @@ class QGraphicsSceneHoverEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneHoverEvent that has a ritual and that
-  Python can call so far, 14 names in all: 'pos', 'setPos', 'scenePos',
+  Python can call so far, 15 names in all: 'pos', 'setPos', 'scenePos',
   'setScenePos', 'screenPos', 'setScreenPos', 'lastPos', 'setLastPos',
   'lastScenePos', 'setLastScenePos', 'lastScreenPos', 'setLastScreenPos',
-  'modifiers', 'setModifiers'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'modifiers', 'setModifiers', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSceneHoverEvent::~QGraphicsSceneHoverEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneHoverEvent.
-  - Qt's 'QGraphicsSceneHoverEventPrivate
-    *QGraphicsSceneHoverEvent::d_func()': gives
-    'QGraphicsSceneHoverEventPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsSceneHoverEventPrivate
-    *QGraphicsSceneHoverEvent::d_func() const': gives
-    'QGraphicsSceneHoverEventPrivate', which has no cute class yet.
+    *QGraphicsSceneHoverEvent::d_func() const': takes in Python what
+    'QGraphicsSceneHoverEventPrivate *QGraphicsSceneHoverEvent::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -454,3 +454,21 @@ class QGraphicsSceneHoverEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsSceneHoverEventPrivate
+    *QGraphicsSceneHoverEvent::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenehoverevent.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsSceneHoverEventPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsSceneHoverEventPrivate *QGraphicsSceneHoverEvent::d_func()
+    return self.uglySide.call('ritual_ZN24QGraphicsSceneHoverEvent6d_funcEv')

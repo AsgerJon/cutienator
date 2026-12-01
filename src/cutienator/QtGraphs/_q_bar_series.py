@@ -184,6 +184,18 @@ class QBarSeries(QAbstractSeries):
   __qt_class__ = 'QBarSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QBarSeries, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'updatedBars', 'seriesColorsChanged', 'borderColorsChanged',
+      'countChanged', 'barWidthChanged', 'labelsVisibleChanged',
+      'labelsFormatChanged', 'labelsPositionChanged', 'barsTypeChanged',
+      'labelsMarginChanged', 'labelsAngleChanged', 'labelsPrecisionChanged',
+      'barDelegateChanged', 'barsetsAdded', 'barsetsReplaced',
+      'barsetsRemoved', 'setValueChanged', 'setValueAdded',
+      'setValueRemoved', 'barSetsChanged', 'clicked', 'doubleClicked',
+      'pressed', 'released',
+  )
 
   #  What C++ makes a QBarSeries of, unasked, where a QBarSeries is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

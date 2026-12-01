@@ -18,7 +18,7 @@ from ..QtCore import QObject
 from . import QCameraDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from . import QCameraFormat, QCameraPrivate, QMediaCaptureSession
@@ -47,7 +47,7 @@ class QCamera(QObject):
   -----------
 
   Every function of Qt's QCamera that has a ritual and that Python can call
-  so far, 87 names in all: 'metaObject', 'tr', 'isAvailable', 'isActive',
+  so far, 88 names in all: 'metaObject', 'tr', 'isAvailable', 'isActive',
   'captureSession', 'cameraDevice', 'setCameraDevice', 'cameraFormat',
   'setCameraFormat', 'error', 'errorString', 'supportedFeatures',
   'focusMode', 'setFocusMode', 'isFocusModeSupported', 'focusPoint',
@@ -72,8 +72,9 @@ class QCamera(QObject):
   'isoSensitivityChanged', 'manualIsoSensitivityChanged',
   'exposureCompensationChanged', 'exposureModeChanged',
   'whiteBalanceModeChanged', 'colorTemperatureChanged', 'brightnessChanged',
-  'contrastChanged', 'saturationChanged', 'hueChanged', 'setCaptureSession',
-  'd_func'. It can be made from Python, in 3 ways; see '__init__'.
+  'contrastChanged', 'saturationChanged', 'hueChanged', 'platformCamera',
+  'setCaptureSession', 'd_func'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +85,6 @@ class QCamera(QObject):
     one of Qt's own inner workings.
   - Qt's 'QCamera::~QCamera()': the destructor: Python never removes a C++
     QCamera.
-  - Qt's 'class QPlatformCamera *QCamera::platformCamera()': gives 'class
-    QPlatformCamera', which has no cute class yet.
   - Qt's 'const QCameraPrivate *QCamera::d_func() const': takes in Python
     what 'QCameraPrivate *QCamera::d_func()' takes.
 
@@ -107,9 +106,6 @@ class QCamera(QObject):
   - Qt tells when it has removed the C++ QCamera. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QCamera that has no cute function yet,
-    'platformCamera', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QCamera, each a class in here as in C++, and
@@ -260,6 +256,22 @@ class QCamera(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCamera'
+  #  The signals Qt declares in QCamera, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'activeChanged', 'errorChanged', 'errorOccurred',
+      'cameraDeviceChanged', 'cameraFormatChanged',
+      'supportedFeaturesChanged', 'focusModeChanged', 'zoomFactorChanged',
+      'minimumZoomFactorChanged', 'maximumZoomFactorChanged',
+      'focusDistanceChanged', 'focusPointChanged', 'customFocusPointChanged',
+      'flashReady', 'flashModeChanged', 'torchModeChanged',
+      'exposureTimeChanged', 'manualExposureTimeChanged',
+      'isoSensitivityChanged', 'manualIsoSensitivityChanged',
+      'exposureCompensationChanged', 'exposureModeChanged',
+      'whiteBalanceModeChanged', 'colorTemperatureChanged',
+      'brightnessChanged', 'contrastChanged', 'saturationChanged',
+      'hueChanged',
+  )
 
   #  A C++ QCamera Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1604,6 +1616,22 @@ class QCamera(QObject):
     #  void QCamera::hueChanged()
     self.uglySide.call('ritual_ZN7QCamera10hueChangedEv')
 
+  def platformCamera(self) -> Optional[int]:
+    """
+    Calls Qt's 'class QPlatformCamera *QCamera::platformCamera()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcamera.html#platformCamera
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'class QPlatformCamera *', as a number;
+      None when Qt gave back no address.
+    """
+    #  class QPlatformCamera *QCamera::platformCamera()
+    return self.uglySide.call('ritual_ZN7QCamera14platformCameraEv')
+
   def d_func(self) -> Optional[QCameraPrivate]:
     """
     Calls Qt's 'QCameraPrivate *QCamera::d_func()'.
@@ -1621,14 +1649,3 @@ class QCamera(QObject):
     address = self.uglySide.call('ritual_ZN7QCamera6d_funcEv')
     from . import QCameraPrivate
     return QCameraPrivate._cuteAt(address)
-
-  @staticmethod
-  def platformCamera(*__, **_) -> Never:
-    """
-    Qt's 'class QPlatformCamera *QCamera::platformCamera()': gives 'class
-    QPlatformCamera', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCamera.platformCamera' has no cute function yet. Qt's 'class "
-        "QPlatformCamera *QCamera::platformCamera()': gives 'class "
-        "QPlatformCamera', which has no cute class yet.")

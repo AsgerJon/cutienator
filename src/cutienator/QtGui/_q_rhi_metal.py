@@ -12,6 +12,7 @@ QRhiMetal binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -50,6 +51,7 @@ else:
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiScissor = WAIT['QRhiScissor']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QRhiSwapChain = WAIT['QRhiSwapChain']
   QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
   QRhiViewport = WAIT['QRhiViewport']
@@ -72,28 +74,29 @@ class QRhiMetal(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiMetal that has a ritual and that Python can call
-  so far, 57 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 59 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
   'endFrame', 'endOffscreenFrame', 'finish', 'resourceUpdate', 'beginPass',
-  'endPass', 'setGraphicsPipeline', 'setViewport', 'setScissor',
-  'setBlendConstants', 'setStencilRef', 'setShadingRate', 'draw',
-  'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
-  'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
-  'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
-  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
-  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
-  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
-  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
-  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QRhiMetal that Python can read are attributes, 8 in all:
-  'rhiFlags', 'importedDevice', 'importedCmdQueue', 'currentSwapChain',
-  'nativeHandlesStruct', 'driverInfoStruct', 'osMajor', 'osMinor'; see the
-  section 'NAMESPACE'.
+  'endPass', 'setGraphicsPipeline', 'setShaderResources', 'setVertexInput',
+  'setViewport', 'setScissor', 'setBlendConstants', 'setStencilRef',
+  'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg',
+  'beginComputePass', 'endComputePass', 'setComputePipeline', 'dispatch',
+  'nativeHandles', 'beginExternal', 'endExternal', 'lastCompletedGpuTime',
+  'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
+  'isYUpInFramebuffer', 'isYUpInNDC', 'isClipDepthZeroToOne',
+  'clipSpaceCorrMatrix', 'isTextureFormatSupported', 'isFeatureSupported',
+  'resourceLimit', 'driverInfo', 'statistics',
+  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
+  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
+  'setPipelineCacheData'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QRhiMetal that Python can read are attributes, 9 in all: 'rhiFlags',
+  'importedDevice', 'importedCmdQueue', 'currentSwapChain',
+  'nativeHandlesStruct', 'driverInfoStruct', 'osMajor', 'osMinor', 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,19 +106,10 @@ class QRhiMetal(QRhiImplementation):
     whose class cannot be named here.
   - Qt's 'QRhi::FrameOpResult
     QRhiMetal::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    QRhi::BeginFrameFlags flags)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QRhiMetal::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-  - Qt's 'void QRhiMetal::setVertexInput(QRhiCommandBuffer *cb, int
-    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
-    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
-    QRhiCommandBuffer::IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'reads the data member QRhiMetalData * QRhiMetal::d': gives
-    'QRhiMetalData', which has no cute class yet.
+    QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
+    whose class cannot be named here.
+  - Qt's 'writes the data member QRhiMetalData * QRhiMetal::d': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -205,8 +199,9 @@ class QRhiMetal(QRhiImplementation):
       No function of Qt's QRhiMetal::TessDrawArgs::IndexedArgs yet. It can be
       made from Python, in 2 ways; see '__init__'. The data members of Qt's
       QRhiMetal::TessDrawArgs::IndexedArgs that Python can read are
-      attributes, 5 in all: 'indexCount', 'instanceCount', 'firstIndex',
-      'vertexOffset', 'firstInstance'; see the section 'NAMESPACE'.
+      attributes, 6 in all: 'indexCount', 'instanceCount', 'firstIndex',
+      'vertexOffset', 'firstInstance', 'indexBuffer'; see the section
+      'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -215,9 +210,9 @@ class QRhiMetal(QRhiImplementation):
         destructor: Python removes its C++
         QRhiMetal::TessDrawArgs::IndexedArgs by it, and has no other use for
         it.
-      - Qt's 'reads the data member void *
-        QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer': gives 'void',
-        which has no cute class yet.
+      - Qt's 'writes the data member void *
+        QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer': a data member of
+        a type Python has no way to hand over yet.
 
       What to expect
       --------------
@@ -269,6 +264,7 @@ class QRhiMetal(QRhiImplementation):
       firstIndex = Field()
       vertexOffset = Field()
       firstInstance = Field()
+      indexBuffer = Field()
 
       #  Virtual Variables
 
@@ -336,6 +332,18 @@ class QRhiMetal(QRhiImplementation):
         return self.uglySide.call(
             'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstanc'
             'e',
+        )
+
+      @indexBuffer.GET
+      def _getIndexBuffer(self) -> Optional[int]:
+        """
+        Reads Qt's data member 'void *
+        QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer'.
+        """
+        #  reads the data member void *
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs11indexBuffer',
         )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -992,6 +1000,7 @@ class QRhiMetal(QRhiImplementation):
   driverInfoStruct = Field()
   osMajor = Field()
   osMinor = Field()
+  d = Field()
 
   #  Virtual Variables
 
@@ -1077,6 +1086,14 @@ class QRhiMetal(QRhiImplementation):
     """
     #  reads the data member quint32 QRhiMetal::osMinor
     return self.uglySide.call('ritual_get_9QRhiMetal7osMinor')
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QRhiMetalData * QRhiMetal::d'.
+    """
+    #  reads the data member QRhiMetalData * QRhiMetal::d
+    return self.uglySide.call('ritual_get_9QRhiMetal1d')
 
   def supportedSampleCounts(self) -> QList[int]:
     """
@@ -1414,6 +1431,145 @@ class QRhiMetal(QRhiImplementation):
         'ritual_ZN9QRhiMetal19setGraphicsPipelineEP17QRhiCommandBufferP20QR'
         'hiGraphicsPipeline',
         self._addressOf(cb), self._addressOf(ps),
+    )
+
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, int)
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, NoneType)
+  @overload(QRhiCommandBuffer, NoneType, int, int)
+  @overload(QRhiCommandBuffer, NoneType, int, NoneType)
+  @overload(NoneType, QRhiShaderResourceBindings, int, int)
+  @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  def setShaderResources(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      srb: Optional[QRhiShaderResourceBindings],
+      dynamicOffsetCount: int,
+      dynamicOffsets: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiMetal::setShaderResources(QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhimetal.html#setShaderResources
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dynamicOffsetCount : int
+      Passed on as it is.
+
+    dynamicOffsets : Optional[int]
+      The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QRhiMetal::setShaderResources(QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+    self.uglySide.call(
+        'ritual_ZN9QRhiMetal18setShaderResourcesEP17QRhiCommandBufferP26QRh'
+        'iShaderResourceBindingsiPKSt4pairIijE',
+        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
+        dynamicOffsets,
+    )
+
+  @overload(
+      QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, int, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, NoneType, int, QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  def setVertexInput(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      startBinding: int,
+      bindingCount: int,
+      bindings: Optional[int],
+      indexBuf: Optional[QRhiBuffer],
+      indexOffset: int,
+      indexFormat: QRhiCommandBuffer.IndexFormat,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiMetal::setVertexInput(QRhiCommandBuffer *cb, int
+    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
+    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhimetal.html#setVertexInput
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    startBinding : int
+      Passed on as it is.
+
+    bindingCount : int
+      Passed on as it is.
+
+    bindings : Optional[int]
+      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    indexOffset : int
+      Passed on as it is.
+
+    indexFormat : QRhiCommandBuffer.IndexFormat
+      Passed on as its number.
+    """
+    #  void QRhiMetal::setVertexInput(QRhiCommandBuffer *cb, int
+    #      startBinding, int bindingCount, const
+    #      QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf,
+    #      quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)
+    self.uglySide.call(
+        'ritual_ZN9QRhiMetal14setVertexInputEP17QRhiCommandBufferiiPKSt4pai'
+        'rIP10QRhiBufferjES4_jNS0_11IndexFormatE',
+        self._addressOf(cb), startBinding, bindingCount, bindings,
+        self._addressOf(indexBuf), indexOffset, indexFormat.value,
     )
 
   @overload(QRhiCommandBuffer, QRhiViewport)

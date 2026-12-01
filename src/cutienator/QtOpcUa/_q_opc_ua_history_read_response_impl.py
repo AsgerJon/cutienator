@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QOpcUa, QOpcUaHistoryReadResponse
@@ -66,10 +67,11 @@ class QOpcUaHistoryReadResponseImpl(QObject):
   'setState', 'createReadRawRequestWithContinuationPoints',
   'createEventRequestWithContinuationPoints'. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's
-  QOpcUaHistoryReadResponseImpl that Python can read are attributes, 9 in
-  all: 'm_state', 'm_continuationPoints', 'm_readRawRequest',
-  'm_readEventRequest', 'm_data', 'm_events', 'm_serviceResult',
-  'm_dataMapping', 'm_handle'; see the section 'NAMESPACE'.
+  QOpcUaHistoryReadResponseImpl that Python can read are attributes, 10 in
+  all: 'm_state', 'm_continuationPoints', 'm_requestType',
+  'm_readRawRequest', 'm_readEventRequest', 'm_data', 'm_events',
+  'm_serviceResult', 'm_dataMapping', 'm_handle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +82,6 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpcUaHistoryReadResponseImpl::~QOpcUaHistoryReadResponseImpl()':
     the destructor: Python never removes a C++ QOpcUaHistoryReadResponseImpl.
-  - Qt's 'reads the data member RequestType
-    QOpcUaHistoryReadResponseImpl::m_requestType': gives the enum
-    'QOpcUaHistoryReadResponseImpl::RequestType', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -105,6 +103,21 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QOpcUaHistoryReadResponseImpl, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class RequestType(CuteNum, scoped=True):
+    """
+    The enum 'QOpcUaHistoryReadResponseImpl::RequestType' of Qt, with the 3
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    Unknown = Kee[int](0)
+    ReadRaw = Kee[int](1)
+    ReadEvent = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +175,12 @@ class QOpcUaHistoryReadResponseImpl(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaHistoryReadResponseImpl'
+  #  The signals Qt declares in QOpcUaHistoryReadResponseImpl, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'historyReadRawRequested', 'historyReadEventsRequested',
+      'readHistoryDataFinished', 'readHistoryEventsFinished', 'stateChanged',
+  )
 
   #  What C++ makes a QOpcUaHistoryReadResponseImpl of, unasked, where a
   #  QOpcUaHistoryReadResponseImpl is taken: the one argument of each
@@ -189,6 +208,7 @@ class QOpcUaHistoryReadResponseImpl(QObject):
   #  be changed has no function writing it, and writing it is refused.
   m_state = Field()
   m_continuationPoints = Field()
+  m_requestType = Field()
   m_readRawRequest = Field()
   m_readEventRequest = Field()
   m_data = Field()
@@ -231,6 +251,18 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteInside(address, self)
+
+  @m_requestType.GET
+  def _getM_requestType(self) -> RequestType:
+    """
+    Reads Qt's data member 'QOpcUaHistoryReadResponseImpl::RequestType
+    QOpcUaHistoryReadResponseImpl::m_requestType'.
+    """
+    #  reads the data member RequestType
+    #      QOpcUaHistoryReadResponseImpl::m_requestType
+    return QOpcUaHistoryReadResponseImpl.RequestType(self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl13m_requestType',
+    ))
 
   @m_readRawRequest.GET
   def _getM_readRawRequest(self) -> QOpcUaHistoryReadRawRequest:
@@ -507,6 +539,23 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     self.uglySide.call(
         'ritual_set_29QOpcUaHistoryReadResponseImpl20m_continuationPoints',
         self._valueOf(value),
+    )
+
+  @m_requestType.SET
+  def _setM_requestType(self, value: RequestType) -> None:
+    """
+    Writes Qt's data member 'QOpcUaHistoryReadResponseImpl::RequestType
+    QOpcUaHistoryReadResponseImpl::m_requestType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpcUaHistoryReadResponseImpl.RequestType):
+      raise TypeException(
+          'm_requestType', value, QOpcUaHistoryReadResponseImpl.RequestType)
+    #  writes the data member RequestType
+    #      QOpcUaHistoryReadResponseImpl::m_requestType
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl13m_requestType',
+        value.value,
     )
 
   @m_readRawRequest.SET

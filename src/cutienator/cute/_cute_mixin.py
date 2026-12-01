@@ -17,6 +17,7 @@ from worktoy.mcls import BaseObject, BaseSpace
 
 from ..occult import Rituals, Ugly
 from ._event_classes import EventClasses
+from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Any, Callable, Dict, Tuple
@@ -85,6 +86,99 @@ class CuteMixin(BaseObject):
     if text is None:
       return None
     return text.encode()
+
+  @staticmethod
+  def _memoryOf(
+      memory: Any,
+      maker: Any = None,
+      writable: bool = False,
+  ) -> Tuple[Optional[int], Any]:
+    """
+    Gives what a ritual takes in the place of memory Qt reads or
+    writes, as 'const void *data' or 'GLint *params': where the memory
+    begins, and what was made for the call, which the caller keeps
+    until the call is done. Memory is any object with the buffer
+    protocol, as bytes, a bytearray, a memoryview, an array.array or
+    an array of numpy; it is not copied where it can be written. An int
+    is an address and passed on as it is; None is no address.
+
+    Parameters
+    ----------
+
+    memory : Any
+      What the function was given.
+
+    maker : Any
+      The 'ctypes' type of what lies there, as 'ctypes.c_float', of
+      which a list or tuple is made; or None, where no list is taken.
+      For 'ctypes.c_char' a str is taken too, as its bytes in UTF-8
+      with a zero byte after them; for 'ctypes.c_char_p' a list of
+      texts, each a str or bytes.
+
+    writable : bool
+      Whether Qt writes there. Memory Qt writes is never made for the
+      call, as what Qt wrote there would be lost: it has to be a
+      writable object, as large as Qt needs.
+
+    Raises
+    ------
+
+    TypeError
+      'memory' is no object of those, or cannot be written where Qt
+      writes.
+
+    ValueError
+      The memory is not one piece, as a memoryview of every other
+      element.
+    """
+    if memory is None:
+      return None, None
+    if isinstance(memory, int) and not isinstance(memory, bool):
+      return memory, None
+    if isinstance(memory, (str, list, tuple)):
+      if writable:
+        infoSpec = """Qt writes into this memory, so it has to be a
+        writable object with the buffer protocol, as a bytearray or an
+        array.array, not a '%s'."""
+        raise TypeError(' '.join(
+            (infoSpec % type(memory).__name__).split()))
+      if isinstance(memory, str) and maker is ctypes.c_char:
+        made = ctypes.create_string_buffer(memory.encode())
+        return ctypes.addressof(made), made
+      if isinstance(memory, (list, tuple)) and maker is not None:
+        items = memory
+        if maker is ctypes.c_char_p:
+          items = [i.encode() if isinstance(i, str) else i for i in memory]
+        made = (maker * len(items))(*items)
+        return ctypes.addressof(made), made
+      infoSpec = """A '%s' is not taken for this memory: give an object
+      with the buffer protocol, as bytes, a bytearray or an
+      array.array, or an address as an int."""
+      raise TypeError(' '.join((infoSpec % type(memory).__name__).split()))
+    try:
+      view = memoryview(memory)
+    except TypeError:
+      infoSpec = """A '%s' holds no memory to hand Qt: give an object
+      with the buffer protocol, as bytes, a bytearray or an
+      array.array, or an address as an int."""
+      raise TypeError(' '.join((infoSpec % type(memory).__name__).split()))
+    if not view.c_contiguous:
+      raise ValueError('The memory handed to Qt is not one piece.')
+    if view.readonly:
+      if writable:
+        infoSpec = """Qt writes into this memory, and the '%s' cannot be
+        written: give a bytearray, a writable memoryview or an
+        array.array."""
+        raise TypeError(' '.join(
+            (infoSpec % type(memory).__name__).split()))
+      if isinstance(memory, bytes):
+        #  The bytes themselves, where Python keeps them.
+        address = ctypes.cast(ctypes.c_char_p(memory), ctypes.c_void_p)
+        return address.value, memory
+      made = (ctypes.c_char * view.nbytes).from_buffer_copy(view)
+      return ctypes.addressof(made), made
+    made = (ctypes.c_char * view.nbytes).from_buffer(view)
+    return ctypes.addressof(made), made
 
   @staticmethod
   def _startTextsOf(texts: list) -> Tuple[int, int]:
@@ -636,6 +730,9 @@ class CuteMixin(BaseObject):
       else:
         letting = weakref.finalize(self, ugly.letGo)
         letting.atexit = False
+      #  The signals of the classes of a program, and the methods their
+      #  bodies connect; see 'Signal.settleObject'.
+      Signal.settleObject(self)
 
   @uglySide.GET
   def _getUglySide(self, **kwargs) -> object:

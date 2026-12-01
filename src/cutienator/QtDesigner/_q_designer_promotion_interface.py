@@ -44,8 +44,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerPromotionInterface that has a ritual and
-  that Python can call so far, 6 names in all: 'promotedClasses',
-  'addPromotedClass', 'removePromotedClass', 'changePromotedClassName',
+  that Python can call so far, 5 names in all: 'addPromotedClass',
+  'removePromotedClass', 'changePromotedClassName',
   'setPromotedClassIncludeFile', 'promotionBaseClasses'. None can be made
   from Python: one comes out of a function of another class that gives one
   back.
@@ -55,6 +55,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QDesignerPromotionInterface::~QDesignerPromotionInterface()': the
     destructor: Python never removes a C++ QDesignerPromotionInterface.
+  - Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
+    const': gives a list of 'QDesignerPromotionInterface::PromotedClass',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
   - Qt's 'QSet<QString>
     QDesignerPromotionInterface::referencedPromotedClassNames() const': gives
     a type Python has no way to take yet.
@@ -78,8 +82,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDesignerPromotionInterface.
   - Each name of Qt's QDesignerPromotionInterface that has no cute function
-    yet, '__init__', 'referencedPromotedClassNames', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'promotedClasses', 'referencedPromotedClassNames', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QDesignerPromotionInterface, each a class
@@ -432,26 +436,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def promotedClasses(self) -> QList[PromotedClass]:
-    """
-    Calls Qt's 'PromotedClasses
-    QDesignerPromotionInterface::promotedClasses() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#promotedClasses
-
-    Returns
-    -------
-
-    QList[PromotedClass]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  PromotedClasses QDesignerPromotionInterface::promotedClasses() const
-    address = self.uglySide.call(
-        'ritual_ZNK27QDesignerPromotionInterface15promotedClassesEv',
-    )
-    return QList[QDesignerPromotionInterface.PromotedClass]._cuteOwning(address)
-
   def promotionBaseClasses(
       self,
   ) -> QList[QDesignerWidgetDataBaseItemInterface]:
@@ -674,6 +658,22 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
         '7QStringS2_PS0_',
         oldClassName, newClassName, self._addressOf(errorMessage),
     )
+
+  @staticmethod
+  def promotedClasses(*__, **_) -> Never:
+    """
+    Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
+    const': gives a list of 'QDesignerPromotionInterface::PromotedClass',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+    """
+    raise NotImplementedError(
+        "'QDesignerPromotionInterface.promotedClasses' has no cute function "
+        "yet. Qt's 'PromotedClasses "
+        "QDesignerPromotionInterface::promotedClasses() const': gives a "
+        "list of 'QDesignerPromotionInterface::PromotedClass', whose class "
+        "has no rituals of that list, so its cute class makes no kind of "
+        "list of it.")
 
   @staticmethod
   def referencedPromotedClassNames(*__, **_) -> Never:

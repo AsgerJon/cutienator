@@ -37,6 +37,10 @@ class QHelpEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QHelpEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QHelpEvent around as a copy, so every C++ QHelpEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -51,8 +55,8 @@ class QHelpEvent(QEvent):
 
   - Qt's 'QHelpEvent &QHelpEvent::operator=(const QHelpEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QHelpEvent::~QHelpEvent()': the destructor: Python never removes a
-    C++ QHelpEvent.
+  - Qt's 'QHelpEvent::~QHelpEvent()': the destructor: Python removes its C++
+    QHelpEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -68,7 +72,8 @@ class QHelpEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QHelpEvent.
+  - A function giving a QHelpEvent back gives a copy the ritual made for
+    Python, in a new cute QHelpEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,6 +92,10 @@ class QHelpEvent(QEvent):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QHelpEvent'
+
+  #  Qt's '~QHelpEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QHelpEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN10QHelpEventD1Ev'
 
   #  Fallback Variables
 
@@ -259,6 +268,17 @@ class QHelpEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHelpEvent:
+    """
+    Gives a new QHelpEvent made by Qt's copy constructor: a C++ QHelpEvent of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QHelpEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QHelpEvent:
+    """As '__copy__': C++ copies a QHelpEvent whole."""
+    return QHelpEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,12 +295,12 @@ class QHelpEvent(QEvent):
     ----------
 
     a0 : QHelpEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QHelpEvent, which stays Python's
+      own.
     """
     #  QHelpEvent::QHelpEvent(const QHelpEvent &a0)
     self._noteCreation(QHelpEvent, lambda: Rituals.call(
-        'ritual_ZN10QHelpEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN10QHelpEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QEvent.Type, QPoint, QPoint)

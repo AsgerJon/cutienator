@@ -50,23 +50,21 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSTypeDescriptionReader that has a ritual and
-  that Python can call so far, 18 names in all: 'tr', 'errorMessage',
-  'warningMessage', 'readDocument', 'readModule', 'readDependencies',
-  'readComponent', 'readParameter', 'readStringBinding', 'readBoolBinding',
-  'readNumericBinding', 'readNumericVersionBinding', 'readIntBinding',
-  'readStringList', 'readEnumValues', 'addError', 'addWarning', 'getArray'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQmlJSTypeDescriptionReader that Python can read are attributes, 6 in
-  all: 'm_fileName', 'm_source', 'm_errorMessage', 'm_warningMessage',
-  'm_currentCtorIndex', 'm_currentMethodIndex'; see the section 'NAMESPACE'.
+  that Python can call so far, 20 names in all: 'tr', '__call__',
+  'errorMessage', 'warningMessage', 'readDocument', 'readModule',
+  'readDependencies', 'readComponent', 'readParameter', 'readStringBinding',
+  'readBoolBinding', 'readNumericBinding', 'readNumericVersionBinding',
+  'readIntBinding', 'checkMetaObjectRevisions', 'readStringList',
+  'readEnumValues', 'addError', 'addWarning', 'getArray'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJSTypeDescriptionReader that Python can read are attributes, 8 in all:
+  'm_fileName', 'm_source', 'm_errorMessage', 'm_warningMessage',
+  'm_objects', 'm_dependencies', 'm_currentCtorIndex',
+  'm_currentMethodIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    QQmlJSTypeDescriptionReader::operator()(QList<QQmlJSExportedScope>
-    *objects, QStringList *dependencies)': names
-    'QList<QQmlJSExportedScope>', which has no cute class yet.
   - Qt's 'void QQmlJSTypeDescriptionReader::readSignalOrMethod(QQmlJS::AST::
     UiObjectDefinition *ast, bool isMethod, const QQmlJSScope::Ptr &scope)':
     names 'QQmlJSScope::Ptr', which has no cute class yet.
@@ -89,22 +87,18 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     QQmlJSTypeDescriptionReader::readInterfaces(QQmlJS::AST::UiScriptBinding
     *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
     has no cute class yet.
-  - Qt's 'void
-    QQmlJSTypeDescriptionReader::checkMetaObjectRevisions(QQmlJS::AST::
-    UiScriptBinding *ast, QList<QQmlJSScope::Export> *exports)': names
-    'QList<QQmlJSScope::Export>', which has no cute class yet.
   - Qt's 'void QQmlJSTypeDescriptionReader::readDeferredNames(QQmlJS::AST::
     UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
     'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void QQmlJSTypeDescriptionReader::readImmediateNames(QQmlJS::AST::
     UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
     'QQmlJSScope::Ptr', which has no cute class yet.
-  - Qt's 'reads the data member QList<QQmlJSExportedScope> *
-    QQmlJSTypeDescriptionReader::m_objects': gives
-    'QList<QQmlJSExportedScope>', which has no cute class yet.
-  - Qt's 'reads the data member QStringList *
-    QQmlJSTypeDescriptionReader::m_dependencies': gives 'QList<QString>',
-    which has no cute class yet.
+  - Qt's 'writes the data member QList<QQmlJSExportedScope> *
+    QQmlJSTypeDescriptionReader::m_objects': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QStringList *
+    QQmlJSTypeDescriptionReader::m_dependencies': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -123,10 +117,10 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJSTypeDescriptionReader.
   - Each name of Qt's QQmlJSTypeDescriptionReader that has no cute function
-    yet, 'checkMetaObjectRevisions', 'readAliases', 'readDeferredNames',
-    'readEnum', 'readExports', 'readImmediateNames', 'readInterfaces',
-    'readProperty', 'readSignalOrMethod', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'readAliases', 'readDeferredNames', 'readEnum', 'readExports',
+    'readImmediateNames', 'readInterfaces', 'readProperty',
+    'readSignalOrMethod', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +199,8 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   m_source = Field()
   m_errorMessage = Field()
   m_warningMessage = Field()
+  m_objects = Field()
+  m_dependencies = Field()
   m_currentCtorIndex = Field()
   m_currentMethodIndex = Field()
 
@@ -256,6 +252,30 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     #      QQmlJSTypeDescriptionReader::m_warningMessage
     return self.uglySide.call(
         'ritual_get_27QQmlJSTypeDescriptionReader16m_warningMessage',
+    )
+
+  @m_objects.GET
+  def _getM_objects(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<QQmlJSExportedScope> *
+    QQmlJSTypeDescriptionReader::m_objects'.
+    """
+    #  reads the data member QList<QQmlJSExportedScope> *
+    #      QQmlJSTypeDescriptionReader::m_objects
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader9m_objects',
+    )
+
+  @m_dependencies.GET
+  def _getM_dependencies(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QStringList *
+    QQmlJSTypeDescriptionReader::m_dependencies'.
+    """
+    #  reads the data member QStringList *
+    #      QQmlJSTypeDescriptionReader::m_dependencies
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader14m_dependencies',
     )
 
   @m_currentCtorIndex.GET
@@ -418,6 +438,44 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def __call__(
+      self,
+      objects: Optional[int],
+      dependencies: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlJSTypeDescriptionReader::operator()(QList<QQmlJSExportedScope>
+    *objects, QStringList *dependencies)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljstypedescriptionreader.html#operator()
+
+    Parameters
+    ----------
+
+    objects : Optional[int]
+      The address of a 'QList<QQmlJSExportedScope>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    dependencies : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool
+    #      QQmlJSTypeDescriptionReader::operator()(QList<QQmlJSExportedScope>
+    #      *objects, QStringList *dependencies)
+    return self.uglySide.call(
+        'ritual_ZN27QQmlJSTypeDescriptionReaderclEP5QListIN6QQmlJS13Exporte'
+        'dScopeI22QDeferredSharedPointerI11QQmlJSScopeEEEEPS0_I7QStringE',
+        objects, dependencies,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,6 +827,43 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
         self._addressOf(ast),
     )
 
+  @overload(WAIT['QQmlJS.AST.UiScriptBinding'], int)
+  @overload(WAIT['QQmlJS.AST.UiScriptBinding'], NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def checkMetaObjectRevisions(
+      self,
+      ast: Optional[QQmlJS.AST.UiScriptBinding],
+      exports: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlJSTypeDescriptionReader::checkMetaObjectRevisions(QQmlJS::AST::
+    UiScriptBinding *ast, QList<QQmlJSScope::Export> *exports)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljstypedescriptionreader.html
+
+    Parameters
+    ----------
+
+    ast : Optional[QQmlJS.AST.UiScriptBinding]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    exports : Optional[int]
+      The address of a 'QList<QQmlJSScope::Export>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlJSTypeDescriptionReader::checkMetaObjectRevisions(QQmlJS::
+    #      AST::UiScriptBinding *ast, QList<QQmlJSScope::Export> *exports)
+    self.uglySide.call(
+        'ritual_ZN27QQmlJSTypeDescriptionReader24checkMetaObjectRevisionsEP'
+        'N6QQmlJS3AST15UiScriptBindingEP5QListINS0_6ExportEE',
+        self._addressOf(ast), exports,
+    )
+
   @overload(WAIT['QQmlJS.AST.UiScriptBinding'])
   @overload(NoneType)
   def readStringList(
@@ -932,21 +1027,6 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
         self._addressOf(ast),
     )
     return QQmlJS.AST.ArrayPattern._cuteAt(address)
-
-  @staticmethod
-  def checkMetaObjectRevisions(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlJSTypeDescriptionReader::checkMetaObjectRevisions(QQmlJS::AST::
-    UiScriptBinding *ast, QList<QQmlJSScope::Export> *exports)': names
-    'QList<QQmlJSScope::Export>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypeDescriptionReader.checkMetaObjectRevisions' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlJSTypeDescriptionReader::checkMetaObjectRevisions(QQmlJS::AST::"
-        "UiScriptBinding *ast, QList<QQmlJSScope::Export> *exports)': names "
-        "'QList<QQmlJSScope::Export>', which has no cute class yet.")
 
   @staticmethod
   def readAliases(*__, **_) -> Never:

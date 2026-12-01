@@ -55,7 +55,7 @@ class QQuickSlider(QQuickControl):
   -----------
 
   Every function of Qt's QQuickSlider that has a ritual and that Python can
-  call so far, 56 names in all: 'metaObject', 'tr', 'from_', 'setFrom', 'to',
+  call so far, 57 names in all: 'metaObject', 'tr', 'from_', 'setFrom', 'to',
   'setTo', 'value', 'setValue', 'position', 'visualPosition', 'stepSize',
   'setStepSize', 'snapMode', 'setSnapMode', 'isPressed', 'setPressed',
   'orientation', 'setOrientation', 'handle', 'setHandle', 'valueAt', 'live',
@@ -68,8 +68,8 @@ class QQuickSlider(QQuickControl):
   'touchDragThresholdChanged', 'implicitHandleWidthChanged',
   'implicitHandleHeightChanged', 'keyPressEvent', 'keyReleaseEvent',
   'mousePressEvent', 'touchEvent', 'wheelEvent', 'mirrorChange',
-  'componentComplete', 'accessibilityActiveChanged', 'accessibleRole'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'componentComplete', 'accessibilityActiveChanged', 'accessibleRole',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +80,8 @@ class QQuickSlider(QQuickControl):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickSlider::~QQuickSlider()': the destructor: Python never
     removes a C++ QQuickSlider.
-  - Qt's 'QQuickSliderPrivate *QQuickSlider::d_func()': gives
-    'QQuickSliderPrivate', which has no cute class yet.
-  - Qt's 'const QQuickSliderPrivate *QQuickSlider::d_func() const': gives
-    'QQuickSliderPrivate', which has no cute class yet.
+  - Qt's 'const QQuickSliderPrivate *QQuickSlider::d_func() const': takes in
+    Python what 'QQuickSliderPrivate *QQuickSlider::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -172,6 +170,15 @@ class QQuickSlider(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSlider'
+  #  The signals Qt declares in QQuickSlider, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'fromChanged', 'toChanged', 'valueChanged', 'positionChanged',
+      'visualPositionChanged', 'stepSizeChanged', 'snapModeChanged',
+      'pressedChanged', 'orientationChanged', 'handleChanged', 'moved',
+      'liveChanged', 'touchDragThresholdChanged',
+      'implicitHandleWidthChanged', 'implicitHandleHeightChanged',
+  )
 
   #  A C++ QQuickSlider Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -981,3 +988,19 @@ class QQuickSlider(QQuickControl):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickSlider26accessibilityActiveChangedEb'
     self.uglySide.call(ritual, active)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSliderPrivate *QQuickSlider::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickslider.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSliderPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickSliderPrivate *QQuickSlider::d_func()
+    return self.uglySide.call('ritual_ZN12QQuickSlider6d_funcEv')

@@ -15,12 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
-from . import QLowEnergyControllerPrivate
+from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QLowEnergyControllerPrivate, QLowEnergyService
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,21 +57,22 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   'handlePeripheralRemoteDeviceChanged'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's QLowEnergyControllerPrivateBluezDBus that Python can read
-  are attributes, 13 in all: 'adapter', 'device', 'managerBluez',
+  are attributes, 14 in all: 'adapter', 'device', 'managerBluez',
   'deviceMonitor', 'adapterPathWithPeripheralSupport', 'remoteMtu',
   'peripheralApplication', 'peripheralConnectionManager', 'advertiser',
-  'pendingConnect', 'disconnectSignalRequired', 'runningHandle',
+  'pendingConnect', 'disconnectSignalRequired', 'runningHandle', 'jobs',
   'jobPending'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  40 of the 42 functions Qt declares: 22 Qt's library has no name for it, and
+  40 of the 42 functions Qt declares: 17 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 12 leans on
-  'QLowEnergyControllerPrivateBluezDBus; 2 not a gap; 1 leans on 'vtable for
-  QLowEnergyControllerPrivateBluezDBus', which Qt's source does not mark for
-  use from outside Qt and has no code for that could be taken; 1 leans on
-  'QLowEnergyServicePrivate; 1 leans on 'QLeDBusAdvertiser; 1 leans on
+  'QLowEnergyControllerPrivateBluezDBus; 3 leans on
+  'QtBluezPeripheralApplication; 3 leans on 'QLeDBusAdvertiser; 2 not a gap;
+  1 leans on 'vtable for QLowEnergyControllerPrivateBluezDBus', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken; 1 leans on 'QLowEnergyServicePrivate; 1 leans on
   'QLowEnergyControllerPrivate.
 
   What to expect
@@ -100,6 +104,787 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     'scheduleNextJob', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
+
+  #  The classes Qt writes inside QLowEnergyControllerPrivateBluezDBus, each
+  #  a class in here as in C++.
+
+  class GattCharacteristic(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic: a plain Python
+    object standing in front of one C++
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic.
+
+    C++ hands a QLowEnergyControllerPrivateBluezDBus::GattCharacteristic
+    around as a copy, so every C++
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic behind a cute
+    one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic yet. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      ~GattCharacteristic()': the destructor: Python removes its C++
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QLowEnergyControllerPrivateBluezDBus::GattCharacteristic is
+      created at the first use, not by
+      'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic back gives a
+      copy the ritual made for Python, in a new cute
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic'
+
+    #  Qt's '~QLowEnergyControllerPrivateBluezDBus::GattCharacteristic()'.
+    #  Naming it makes this a value class: Python owns every C++
+    #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharacteristicD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GattCharacteristic:
+      """
+      Gives a new QLowEnergyControllerPrivateBluezDBus::GattCharacteristic
+      made by Qt's copy constructor: a C++
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QLowEnergyControllerPrivateBluezDBus.GattCharacteristic(self)
+
+    def __deepcopy__(self, memo: dict) -> GattCharacteristic:
+      """As '__copy__': C++ copies a QLowEnergyControllerPrivateBluezDBus::GattCharacteristic whole."""
+      return QLowEnergyControllerPrivateBluezDBus.GattCharacteristic(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      GattCharacteristic()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergycontrollerprivatebluezdbus-gattcharacteristic.html
+      """
+      #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      #      GattCharacteristic()
+      self._noteCreation(
+          QLowEnergyControllerPrivateBluezDBus.GattCharacteristic, lambda: Rituals.call(
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharact'
+              'eristicC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QLowEnergyControllerPrivateBluezDBus.GattCharacteristic,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      GattCharacteristic(const
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergycontrollerprivatebluezdbus-gattcharacteristic.html
+
+      Parameters
+      ----------
+
+      other : QLowEnergyControllerPrivateBluezDBus.GattCharacteristic
+        Passed on as a value: Qt reads the C++
+        QLowEnergyControllerPrivateBluezDBus::GattCharacteristic, which stays
+        Python's own.
+      """
+      #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      #      GattCharacteristic(const
+      #      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic &other)
+      self._noteCreation(
+          QLowEnergyControllerPrivateBluezDBus.GattCharacteristic, lambda: Rituals.call(
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharact'
+              'eristicC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic>':
+  #  the list of QLowEnergyControllerPrivateBluezDBus::GattCharacteristic,
+  #  which 'QList[GattCharacteristic]' gives. It is made here, so that there
+  #  is one as soon as there can be a
+  #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic.
+  QList.createKind(
+      GattCharacteristic, 'value',
+      make='ritual_list_make_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
+      add='ritual_list_add_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
+      size='ritual_list_size_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
+      at='ritual_list_at_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
+      drop='ritual_list_drop_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
+  )
+
+  class GattJob(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLowEnergyControllerPrivateBluezDBus::GattJob: a
+    plain Python object standing in front of one C++
+    QLowEnergyControllerPrivateBluezDBus::GattJob.
+
+    C++ hands a QLowEnergyControllerPrivateBluezDBus::GattJob around as a
+    copy, so every C++ QLowEnergyControllerPrivateBluezDBus::GattJob behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QLowEnergyControllerPrivateBluezDBus::GattJob yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QLowEnergyControllerPrivateBluezDBus::GattJob that Python can read
+    are attributes, 4 in all: 'flags', 'handle', 'value', 'writeMode'; see
+    the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLowEnergyControllerPrivateBluezDBus::GattJob::~GattJob()': the
+      destructor: Python removes its C++
+      QLowEnergyControllerPrivateBluezDBus::GattJob by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QLowEnergyControllerPrivateBluezDBus::GattJob is created at the
+      first use, not by 'QLowEnergyControllerPrivateBluezDBus::GattJob(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QLowEnergyControllerPrivateBluezDBus::GattJob back
+      gives a copy the ritual made for Python, in a new cute
+      QLowEnergyControllerPrivateBluezDBus::GattJob.
+    """
+
+    #  The enums Qt writes inside
+    #  QLowEnergyControllerPrivateBluezDBus::GattJob, each a class in here as
+    #  in C++, and the names Qt has for the combinations of its flags enums.
+
+    class JobFlag(CuteFlags):
+      """
+      The flags enum 'QLowEnergyControllerPrivateBluezDBus::GattJob::JobFlag'
+      of Qt, with the 7 names Qt gives in it. Qt names the type of its
+      combinations 'QLowEnergyControllerPrivateBluezDBus::GattJob::JobFlags'.
+      """
+
+      Unset = 0x0
+      CharRead = 0x1
+      CharWrite = 0x2
+      DescRead = 0x4
+      DescWrite = 0x8
+      ServiceDiscovery = 0x10
+      LastServiceDiscovery = 0x20
+
+    JobFlags = JobFlag
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLowEnergyControllerPrivateBluezDBus::GattJob'
+
+    #  Qt's '~QLowEnergyControllerPrivateBluezDBus::GattJob()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QLowEnergyControllerPrivateBluezDBus::GattJob behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QLowEnergyControllerPrivateBluezDBus::GattJob, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    flags = Field()
+    handle = Field()
+    value = Field()
+    writeMode = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.GET
+    def _getFlags(self) -> JobFlags:
+      """
+      Reads Qt's data member
+      'QLowEnergyControllerPrivateBluezDBus::GattJob::JobFlags
+      QLowEnergyControllerPrivateBluezDBus::GattJob::flags'.
+      """
+      #  reads the data member JobFlags
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::flags
+      return QLowEnergyControllerPrivateBluezDBus.GattJob.JobFlags(
+          self.uglySide.call(
+              'ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob5fl'
+              'ags',
+          ))
+
+    @handle.GET
+    def _getHandle(self) -> int:
+      """
+      Reads Qt's data member 'QLowEnergyHandle
+      QLowEnergyControllerPrivateBluezDBus::GattJob::handle'.
+      """
+      #  reads the data member QLowEnergyHandle
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::handle
+      return self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob6handle',
+      )
+
+    @value.GET
+    def _getValue(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QLowEnergyControllerPrivateBluezDBus::GattJob::value' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QLowEnergyControllerPrivateBluezDBus::GattJob. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::value
+      address = self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob5value',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @writeMode.GET
+    def _getWriteMode(self) -> QLowEnergyService.WriteMode:
+      """
+      Reads Qt's data member 'QLowEnergyService::WriteMode
+      QLowEnergyControllerPrivateBluezDBus::GattJob::writeMode'.
+      """
+      #  reads the data member QLowEnergyService::WriteMode
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::writeMode
+      return QLowEnergyService.WriteMode(self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeM'
+          'ode',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: JobFlags) -> None:
+      """
+      Writes Qt's data member
+      'QLowEnergyControllerPrivateBluezDBus::GattJob::JobFlags
+      QLowEnergyControllerPrivateBluezDBus::GattJob::flags'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QLowEnergyControllerPrivateBluezDBus.GattJob.JobFlags):
+        raise TypeException(
+            'flags', value, QLowEnergyControllerPrivateBluezDBus.GattJob.JobFlags)
+      #  writes the data member JobFlags
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::flags
+      self.uglySide.call(
+          'ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob5flags',
+          value.value,
+      )
+
+    @handle.SET
+    def _setHandle(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QLowEnergyHandle
+      QLowEnergyControllerPrivateBluezDBus::GattJob::handle'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('handle', value, int)
+      #  writes the data member QLowEnergyHandle
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::handle
+      self.uglySide.call(
+          'ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob6handle',
+          value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QLowEnergyControllerPrivateBluezDBus::GattJob::value'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('value', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::value
+      self.uglySide.call(
+          'ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob5value',
+          self._valueOf(value),
+      )
+
+    @writeMode.SET
+    def _setWriteMode(self, value: QLowEnergyService.WriteMode) -> None:
+      """
+      Writes Qt's data member 'QLowEnergyService::WriteMode
+      QLowEnergyControllerPrivateBluezDBus::GattJob::writeMode'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QLowEnergyService.WriteMode):
+        raise TypeException('writeMode', value, QLowEnergyService.WriteMode)
+      #  writes the data member QLowEnergyService::WriteMode
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::writeMode
+      self.uglySide.call(
+          'ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeM'
+          'ode',
+          value.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GattJob:
+      """
+      Gives a new QLowEnergyControllerPrivateBluezDBus::GattJob made by Qt's
+      copy constructor: a C++ QLowEnergyControllerPrivateBluezDBus::GattJob
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QLowEnergyControllerPrivateBluezDBus.GattJob(self)
+
+    def __deepcopy__(self, memo: dict) -> GattJob:
+      """As '__copy__': C++ copies a QLowEnergyControllerPrivateBluezDBus::GattJob whole."""
+      return QLowEnergyControllerPrivateBluezDBus.GattJob(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergycontrollerprivatebluezdbus-gattjob.html
+      """
+      #  QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob()
+      self._noteCreation(
+          QLowEnergyControllerPrivateBluezDBus.GattJob, lambda: Rituals.call(
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QLowEnergyControllerPrivateBluezDBus.GattJob,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob(const
+      QLowEnergyControllerPrivateBluezDBus::GattJob &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergycontrollerprivatebluezdbus-gattjob.html
+
+      Parameters
+      ----------
+
+      other : QLowEnergyControllerPrivateBluezDBus.GattJob
+        Passed on as a value: Qt reads the C++
+        QLowEnergyControllerPrivateBluezDBus::GattJob, which stays Python's
+        own.
+      """
+      #  QLowEnergyControllerPrivateBluezDBus::GattJob::GattJob(const
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob &other)
+      self._noteCreation(
+          QLowEnergyControllerPrivateBluezDBus.GattJob, lambda: Rituals.call(
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QLowEnergyControllerPrivateBluezDBus::GattJob>': the list of
+  #  QLowEnergyControllerPrivateBluezDBus::GattJob, which 'QList[GattJob]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QLowEnergyControllerPrivateBluezDBus::GattJob.
+  QList.createKind(
+      GattJob, 'value',
+      make='ritual_list_make_QLowEnergyControllerPrivateBluezDBus__GattJob',
+      add='ritual_list_add_QLowEnergyControllerPrivateBluezDBus__GattJob',
+      size='ritual_list_size_QLowEnergyControllerPrivateBluezDBus__GattJob',
+      at='ritual_list_at_QLowEnergyControllerPrivateBluezDBus__GattJob',
+      drop='ritual_list_drop_QLowEnergyControllerPrivateBluezDBus__GattJob',
+  )
+
+  class GattService(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLowEnergyControllerPrivateBluezDBus::GattService:
+    a plain Python object standing in front of one C++
+    QLowEnergyControllerPrivateBluezDBus::GattService.
+
+    C++ hands a QLowEnergyControllerPrivateBluezDBus::GattService around as a
+    copy, so every C++ QLowEnergyControllerPrivateBluezDBus::GattService
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QLowEnergyControllerPrivateBluezDBus::GattService
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QLowEnergyControllerPrivateBluezDBus::GattService that
+    Python can read are attributes, 2 in all: 'servicePath',
+    'hasBatteryService'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattService::~GattService()':
+      the destructor: Python removes its C++
+      QLowEnergyControllerPrivateBluezDBus::GattService by it, and has no
+      other use for it.
+    - Qt's 'reads the data member QList<GattCharacteristic>
+      QLowEnergyControllerPrivateBluezDBus::GattService::characteristics': a
+      list of 'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic':
+      names 'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic', which
+      stands beside this class inside 'QLowEnergyControllerPrivateBluezDBus'
+      and cannot be named from here.
+
+    What to expect
+    --------------
+
+    - The C++ QLowEnergyControllerPrivateBluezDBus::GattService is created at
+      the first use, not by
+      'QLowEnergyControllerPrivateBluezDBus::GattService(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QLowEnergyControllerPrivateBluezDBus::GattService
+      back gives a copy the ritual made for Python, in a new cute
+      QLowEnergyControllerPrivateBluezDBus::GattService.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLowEnergyControllerPrivateBluezDBus::GattService'
+
+    #  Qt's '~QLowEnergyControllerPrivateBluezDBus::GattService()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QLowEnergyControllerPrivateBluezDBus::GattService behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattServiceD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QLowEnergyControllerPrivateBluezDBus::GattService, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    servicePath = Field()
+    hasBatteryService = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @servicePath.GET
+    def _getServicePath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QLowEnergyControllerPrivateBluezDBus::GattService::servicePath'.
+      """
+      #  reads the data member QString
+      #      QLowEnergyControllerPrivateBluezDBus::GattService::servicePath
+      return self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService11'
+          'servicePath',
+      )
+
+    @hasBatteryService.GET
+    def _getHasBatteryService(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QLowEnergyControllerPrivateBluezDBus::GattService::hasBatteryService'.
+      """
+      #  reads the data member bool
+      #      QLowEnergyControllerPrivateBluezDBus::GattService::
+      #      hasBatteryService
+      return self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService17'
+          'hasBatteryService',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @servicePath.SET
+    def _setServicePath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QLowEnergyControllerPrivateBluezDBus::GattService::servicePath'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('servicePath', value, str)
+      #  writes the data member QString
+      #      QLowEnergyControllerPrivateBluezDBus::GattService::servicePath
+      self.uglySide.call(
+          'ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService11'
+          'servicePath',
+          value,
+      )
+
+    @hasBatteryService.SET
+    def _setHasBatteryService(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QLowEnergyControllerPrivateBluezDBus::GattService::hasBatteryService'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBatteryService', value, bool)
+      #  writes the data member bool
+      #      QLowEnergyControllerPrivateBluezDBus::GattService::
+      #      hasBatteryService
+      self.uglySide.call(
+          'ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService17'
+          'hasBatteryService',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GattService:
+      """
+      Gives a new QLowEnergyControllerPrivateBluezDBus::GattService made by
+      Qt's copy constructor: a C++
+      QLowEnergyControllerPrivateBluezDBus::GattService of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLowEnergyControllerPrivateBluezDBus.GattService(self)
+
+    def __deepcopy__(self, memo: dict) -> GattService:
+      """As '__copy__': C++ copies a QLowEnergyControllerPrivateBluezDBus::GattService whole."""
+      return QLowEnergyControllerPrivateBluezDBus.GattService(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattService::GattService()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergycontrollerprivatebluezdbus-gattservice.html
+      """
+      #  QLowEnergyControllerPrivateBluezDBus::GattService::GattService()
+      self._noteCreation(
+          QLowEnergyControllerPrivateBluezDBus.GattService, lambda: Rituals.call(
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattService'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QLowEnergyControllerPrivateBluezDBus.GattService,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyControllerPrivateBluezDBus::GattService::GattService(const
+      QLowEnergyControllerPrivateBluezDBus::GattService &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergycontrollerprivatebluezdbus-gattservice.html
+
+      Parameters
+      ----------
+
+      other : QLowEnergyControllerPrivateBluezDBus.GattService
+        Passed on as a value: Qt reads the C++
+        QLowEnergyControllerPrivateBluezDBus::GattService, which stays
+        Python's own.
+      """
+      #  QLowEnergyControllerPrivateBluezDBus::GattService::GattService(const
+      #      QLowEnergyControllerPrivateBluezDBus::GattService &other)
+      self._noteCreation(
+          QLowEnergyControllerPrivateBluezDBus.GattService, lambda: Rituals.call(
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattService'
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +920,7 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   pendingConnect = Field()
   disconnectSignalRequired = Field()
   runningHandle = Field()
+  jobs = Field()
   jobPending = Field()
 
   #  Virtual Variables
@@ -316,6 +1102,23 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     return self.uglySide.call(
         'ritual_get_36QLowEnergyControllerPrivateBluezDBus13runningHandle',
     )
+
+  @jobs.GET
+  def _getJobs(self) -> QList[GattJob]:
+    """
+    Reads Qt's data member
+    'QList<QLowEnergyControllerPrivateBluezDBus::GattJob>
+    QLowEnergyControllerPrivateBluezDBus::jobs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLowEnergyControllerPrivateBluezDBus. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<GattJob>
+    #      QLowEnergyControllerPrivateBluezDBus::jobs
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus4jobs',
+    )
+    return QList[QLowEnergyControllerPrivateBluezDBus.GattJob]._cuteInside(address, self)
 
   @jobPending.GET
   def _getJobPending(self) -> bool:
@@ -571,6 +1374,26 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
         value,
     )
 
+  @jobs.SET
+  def _setJobs(self, value: QList[GattJob]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QLowEnergyControllerPrivateBluezDBus::GattJob>
+    QLowEnergyControllerPrivateBluezDBus::jobs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QLowEnergyControllerPrivateBluezDBus.GattJob](value)
+    if not isinstance(value, QList[QLowEnergyControllerPrivateBluezDBus.GattJob]):
+      raise TypeException(
+          'jobs', value, QList[QLowEnergyControllerPrivateBluezDBus.GattJob])
+    #  writes the data member QList<GattJob>
+    #      QLowEnergyControllerPrivateBluezDBus::jobs
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus4jobs',
+        self._valueOf(value),
+    )
+
   @jobPending.SET
   def _setJobPending(self, value: bool) -> None:
     """
@@ -807,17 +1630,17 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   def handlePeripheralApplicationRegistered(*__, **_) -> Never:
     """
     Qt's 'void QLowEnergyControllerPrivateBluezDBus::
-    handlePeripheralApplicationRegistered()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'QtBluezPeripheralApplication'.
+    handlePeripheralApplicationRegistered()': leans on
+    'QLeDBusAdvertiser::startAdvertising()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QLowEnergyControllerPrivateBluezDBus.handlePeripheralApplicationRe"
         "gistered' has no cute function yet. Qt's 'void "
         "QLowEnergyControllerPrivateBluezDBus::handlePeripheralApplicationRe"
-        "gistered()': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QtBluezPeripheralApplication'.")
+        "gistered()': leans on 'QLeDBusAdvertiser::startAdvertising()', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def handlePeripheralCharacteristicValueUpdate(*__, **_) -> Never:
@@ -982,18 +1805,18 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   @staticmethod
   def resetController(*__, **_) -> Never:
     """
-    Qt's 'void QLowEnergyControllerPrivateBluezDBus::resetController()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QtBluezPeripheralApplication'.
+    Qt's 'void QLowEnergyControllerPrivateBluezDBus::resetController()':
+    leans on 'QtBluezPeripheralApplication::unregisterApplication()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QLowEnergyControllerPrivateBluezDBus.resetController' has no cute "
         "function yet. Qt's 'void "
-        "QLowEnergyControllerPrivateBluezDBus::resetController()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QtBluezPeripheralApplication'.")
+        "QLowEnergyControllerPrivateBluezDBus::resetController()': leans on "
+        "'QtBluezPeripheralApplication::unregisterApplication()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def scheduleNextJob(*__, **_) -> Never:

@@ -7,6 +7,7 @@ QGraphicsView binding of the Qt C++
 #  QtWidgets/qgraphicsview.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from ..QtGui import QPainter
 from . import QAbstractScrollArea, QGraphicsScene, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QPointF, QRect, QRectF
   from ..QtCore import QSize, QVariant
@@ -28,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QFocusEvent, QInputMethodEvent, QKeyEvent, QMouseEvent
   from ..QtGui import QPaintEvent, QPainterPath, QPolygon, QPolygonF
   from ..QtGui import QResizeEvent, QShowEvent, QTransform, QWheelEvent
-  from . import QGraphicsItem, QGraphicsViewPrivate
+  from . import QGraphicsItem, QGraphicsViewPrivate, QStyleOptionGraphicsItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -56,6 +57,7 @@ else:
   QRectF = WAIT['QRectF']
   QResizeEvent = WAIT['QResizeEvent']
   QShowEvent = WAIT['QShowEvent']
+  QStyleOptionGraphicsItem = WAIT['QStyleOptionGraphicsItem']
   QTransform = WAIT['QTransform']
   QWheelEvent = WAIT['QWheelEvent']
 
@@ -76,7 +78,7 @@ class QGraphicsView(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QGraphicsView that has a ritual and that Python can
-  call so far, 83 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 84 names in all: 'metaObject', 'tr', 'sizeHint',
   'renderHints', 'setRenderHint', 'setRenderHints', 'alignment',
   'setAlignment', 'transformationAnchor', 'setTransformationAnchor',
   'resizeAnchor', 'setResizeAnchor', 'viewportUpdateMode',
@@ -97,8 +99,8 @@ class QGraphicsView(QAbstractScrollArea):
   'keyReleaseEvent', 'mouseDoubleClickEvent', 'mousePressEvent',
   'mouseMoveEvent', 'mouseReleaseEvent', 'wheelEvent', 'paintEvent',
   'resizeEvent', 'scrollContentsBy', 'showEvent', 'inputMethodEvent',
-  'drawBackground', 'drawForeground', 'd_func'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  'drawBackground', 'drawForeground', 'drawItems', 'd_func'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,9 +111,6 @@ class QGraphicsView(QAbstractScrollArea):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsView::~QGraphicsView()': the destructor: Python never
     removes a C++ QGraphicsView.
-  - Qt's 'void QGraphicsView::drawItems(QPainter *painter, int numItems,
-    QGraphicsItem **items, const QStyleOptionGraphicsItem *options)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QGraphicsViewPrivate *QGraphicsView::d_func() const': takes
     in Python what 'QGraphicsViewPrivate *QGraphicsView::d_func()' takes.
 
@@ -134,9 +133,6 @@ class QGraphicsView(QAbstractScrollArea):
   - Qt tells when it has removed the C++ QGraphicsView. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGraphicsView that has no cute function yet,
-    'drawItems', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsView, each a class in here as in
@@ -253,6 +249,9 @@ class QGraphicsView(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsView'
+  #  The signals Qt declares in QGraphicsView, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('rubberBandChanged',)
 
   #  What C++ makes a QGraphicsView of, unasked, where a QGraphicsView is
   #  taken: the one argument of each constructor Qt does not declare
@@ -3002,6 +3001,55 @@ class QGraphicsView(QAbstractScrollArea):
           'ritual_own_ZN13QGraphicsView14drawForegroundEP8QPainterRK6QRectF')
     self.uglySide.call(ritual, self._addressOf(painter), self._valueOf(rect))
 
+  @overload(QPainter, int, object, QStyleOptionGraphicsItem)
+  @overload(QPainter, int, object, NoneType)
+  @overload(NoneType, int, object, QStyleOptionGraphicsItem)
+  @overload(NoneType, int, object, NoneType)
+  def drawItems(
+      self,
+      painter: Optional[QPainter],
+      numItems: int,
+      items: object,
+      options: Optional[QStyleOptionGraphicsItem],
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsView::drawItems(QPainter *painter, int
+    numItems, QGraphicsItem **items, const QStyleOptionGraphicsItem
+    *options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsview.html#drawItems
+
+    Parameters
+    ----------
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    numItems : int
+      Passed on as it is.
+
+    items : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    options : Optional[QStyleOptionGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGraphicsView::drawItems(QPainter *painter, int numItems,
+    #      QGraphicsItem **items, const QStyleOptionGraphicsItem *options)
+    items = self._memoryOf(items, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK2'
+        '4QStyleOptionGraphicsItem',
+        self._addressOf(painter), numItems, items[0],
+        self._addressOf(options),
+    )
+
   def d_func(self) -> Optional[QGraphicsViewPrivate]:
     """
     Calls Qt's 'QGraphicsViewPrivate *QGraphicsView::d_func()'.
@@ -3019,19 +3067,6 @@ class QGraphicsView(QAbstractScrollArea):
     address = self.uglySide.call('ritual_ZN13QGraphicsView6d_funcEv')
     from . import QGraphicsViewPrivate
     return QGraphicsViewPrivate._cuteAt(address)
-
-  @staticmethod
-  def drawItems(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsView::drawItems(QPainter *painter, int numItems,
-    QGraphicsItem **items, const QStyleOptionGraphicsItem *options)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsView.drawItems' has no cute function yet. Qt's 'void "
-        "QGraphicsView::drawItems(QPainter *painter, int numItems, "
-        "QGraphicsItem **items, const QStyleOptionGraphicsItem *options)': "
-        "takes a type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QGraphicsView *>': the list of QGraphicsView, which

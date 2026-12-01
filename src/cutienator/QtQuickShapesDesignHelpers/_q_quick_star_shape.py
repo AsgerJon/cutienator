@@ -152,6 +152,15 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStarShape'
+  #  The signals Qt declares in QQuickStarShape, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'cornerRadiusChanged', 'ratioChanged', 'pointCountChanged',
+      'strokeColorChanged', 'strokeWidthChanged', 'fillColorChanged',
+      'joinStyleChanged', 'capStyleChanged', 'strokeStyleChanged',
+      'dashOffsetChanged', 'dashPatternChanged', 'fillGradientChanged',
+      'fillItemChanged',
+  )
 
   #  What C++ makes a QQuickStarShape of, unasked, where a QQuickStarShape is
   #  taken: the one argument of each constructor Qt does not declare

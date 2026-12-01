@@ -41,6 +41,10 @@ class QChildEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QChildEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QChildEvent around as a copy, so every C++ QChildEvent behind a
+  cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -55,8 +59,8 @@ class QChildEvent(QEvent):
 
   - Qt's 'QChildEvent &QChildEvent::operator=(const QChildEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QChildEvent::~QChildEvent()': the destructor: Python never removes
-    a C++ QChildEvent.
+  - Qt's 'QChildEvent::~QChildEvent()': the destructor: Python removes its
+    C++ QChildEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -73,7 +77,8 @@ class QChildEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QChildEvent.
+  - A function giving a QChildEvent back gives a copy the ritual made for
+    Python, in a new cute QChildEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,6 +97,10 @@ class QChildEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QChildEvent'
+
+  #  Qt's '~QChildEvent()'. Naming it makes this a value class: Python owns
+  #  every C++ QChildEvent behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN11QChildEventD1Ev'
 
   #  Fallback Variables
 
@@ -212,6 +221,17 @@ class QChildEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QChildEvent:
+    """
+    Gives a new QChildEvent made by Qt's copy constructor: a C++ QChildEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QChildEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QChildEvent:
+    """As '__copy__': C++ copies a QChildEvent whole."""
+    return QChildEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,12 +248,12 @@ class QChildEvent(QEvent):
     ----------
 
     a0 : QChildEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QChildEvent, which stays
+      Python's own.
     """
     #  QChildEvent::QChildEvent(const QChildEvent &a0)
     self._noteCreation(QChildEvent, lambda: Rituals.call(
-        'ritual_ZN11QChildEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN11QChildEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(QEvent.Type, QObject)

@@ -114,6 +114,13 @@ class Q3DCameraPrivate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DCameraPrivate'
+  #  The signals Qt declares in Q3DCameraPrivate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'minXRotationChanged', 'minYRotationChanged', 'maxXRotationChanged',
+      'maxYRotationChanged', 'viewMatrixChanged',
+      'viewMatrixAutoUpdateChanged',
+  )
 
   #  A C++ Q3DCameraPrivate Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

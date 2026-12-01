@@ -20,11 +20,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtQml import QQmlJS, QV4
+from ..QtQml import QQmlJS, QV4, QmlIR
 from . import QQmlJSCompilePass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlJSLogger, QQmlJSTypeResolver
 else:
@@ -48,22 +48,10 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSFunctionInitializer that has a ritual and that
-  Python can call so far, 1 name in all: 'populateSignature'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Python can call so far, 2 names in all: 'run', 'populateSignature'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQmlJSFunctionInitializer that Python can read are attributes, 2 in all:
   'm_typeResolver', 'm_logger'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const
-    QV4::Compiler::Context *context, const QString &propertyName,
-    QQmlJS::AST::Node *astNode, const QmlIR::Binding &irBinding)': names
-    'QQmlJS::AST::Node', which has no cute class yet.
-  - Qt's 'QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const
-    QV4::Compiler::Context *context, const QString &functionName,
-    QQmlJS::AST::Node *astNode)': names 'QQmlJS::AST::Node', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -81,9 +69,6 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJSFunctionInitializer.
-  - Each name of Qt's QQmlJSFunctionInitializer that has no cute function
-    yet, 'run', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +265,114 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(
+      WAIT['QV4.Compiler.Context'], str, WAIT['QQmlJS.AST.Node'],
+      WAIT['QmlIR.Binding'],
+  )
+  @overload(
+      WAIT['QV4.Compiler.Context'], str, NoneType, WAIT['QmlIR.Binding'],
+  )
+  @overload(NoneType, str, WAIT['QQmlJS.AST.Node'], WAIT['QmlIR.Binding'])
+  @overload(NoneType, str, NoneType, WAIT['QmlIR.Binding'])
+  def run(
+      self,
+      context: Optional[QV4.Compiler.Context],
+      propertyName: str,
+      astNode: Optional[QQmlJS.AST.Node],
+      irBinding: QmlIR.Binding,
+  ) -> QQmlJSCompilePass.Function:
+    """
+    Calls Qt's 'QQmlJSCompilePass::Function
+    QQmlJSFunctionInitializer::run(const QV4::Compiler::Context *context,
+    const QString &propertyName, QQmlJS::AST::Node *astNode, const
+    QmlIR::Binding &irBinding)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsfunctioninitializer.html#run
+
+    Parameters
+    ----------
+
+    context : Optional[QV4.Compiler.Context]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    propertyName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    astNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    irBinding : QmlIR.Binding
+      Passed on as a value: Qt reads the C++ QmlIR::Binding, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QQmlJSCompilePass.Function
+      A new cute QQmlJSCompilePass::Function around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const
+    #      QV4::Compiler::Context *context, const QString &propertyName,
+    #      QQmlJS::AST::Node *astNode, const QmlIR::Binding &irBinding)
+    address = self.uglySide.call(
+        'ritual_ZN25QQmlJSFunctionInitializer3runEPKN3QV48Compiler7ContextE'
+        'RK7QStringPN6QQmlJS3AST4NodeERKN5QmlIR7BindingE',
+        self._addressOf(context), propertyName, self._addressOf(astNode),
+        self._valueOf(irBinding),
+    )
+    return QQmlJSCompilePass.Function._cuteOwning(address)
+
+  @overload(WAIT['QV4.Compiler.Context'], str, WAIT['QQmlJS.AST.Node'])
+  @overload(WAIT['QV4.Compiler.Context'], str, NoneType)
+  @overload(NoneType, str, WAIT['QQmlJS.AST.Node'])
+  @overload(NoneType, str, NoneType)
+  def run(
+      self,
+      context: Optional[QV4.Compiler.Context],
+      functionName: str,
+      astNode: Optional[QQmlJS.AST.Node],
+  ) -> QQmlJSCompilePass.Function:
+    """
+    Calls Qt's 'QQmlJSCompilePass::Function
+    QQmlJSFunctionInitializer::run(const QV4::Compiler::Context *context,
+    const QString &functionName, QQmlJS::AST::Node *astNode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsfunctioninitializer.html#run
+
+    Parameters
+    ----------
+
+    context : Optional[QV4.Compiler.Context]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    functionName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    astNode : Optional[QQmlJS.AST.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QQmlJSCompilePass.Function
+      A new cute QQmlJSCompilePass::Function around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const
+    #      QV4::Compiler::Context *context, const QString &functionName,
+    #      QQmlJS::AST::Node *astNode)
+    address = self.uglySide.call(
+        'ritual_ZN25QQmlJSFunctionInitializer3runEPKN3QV48Compiler7ContextE'
+        'RK7QStringPN6QQmlJS3AST4NodeE',
+        self._addressOf(context), functionName, self._addressOf(astNode),
+    )
+    return QQmlJSCompilePass.Function._cuteOwning(address)
+
+  @overload(
       WAIT['QV4.Compiler.Context'], WAIT['QQmlJS.AST.FunctionExpression'],
       QQmlJSCompilePass.Function,
   )
@@ -337,26 +430,3 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
         self._addressOf(context), self._addressOf(ast),
         self._addressOf(function),
     )
-
-  @staticmethod
-  def run(*__, **_) -> Never:
-    """
-    - Qt's 'QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const
-      QV4::Compiler::Context *context, const QString &propertyName,
-      QQmlJS::AST::Node *astNode, const QmlIR::Binding &irBinding)': names
-      'QQmlJS::AST::Node', which has no cute class yet.
-    - Qt's 'QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const
-      QV4::Compiler::Context *context, const QString &functionName,
-      QQmlJS::AST::Node *astNode)': names 'QQmlJS::AST::Node', which has no
-      cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSFunctionInitializer.run' has no cute function yet. Qt's "
-        "'QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const "
-        "QV4::Compiler::Context *context, const QString &propertyName, "
-        "QQmlJS::AST::Node *astNode, const QmlIR::Binding &irBinding)': "
-        "names 'QQmlJS::AST::Node', which has no cute class yet. Qt's "
-        "'QQmlJSCompilePass::Function QQmlJSFunctionInitializer::run(const "
-        "QV4::Compiler::Context *context, const QString &functionName, "
-        "QQmlJS::AST::Node *astNode)': names 'QQmlJS::AST::Node', which has "
-        "no cute class yet.")

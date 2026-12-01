@@ -218,6 +218,14 @@ class QQuickScrollBar(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScrollBar'
+  #  The signals Qt declares in QQuickScrollBar, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sizeChanged', 'positionChanged', 'stepSizeChanged', 'activeChanged',
+      'pressedChanged', 'orientationChanged', 'snapModeChanged',
+      'interactiveChanged', 'policyChanged', 'minimumSizeChanged',
+      'visualSizeChanged', 'visualPositionChanged',
+  )
 
   #  Fallback Variables
 

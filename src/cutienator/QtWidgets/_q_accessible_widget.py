@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,11 +50,13 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
   -----------
 
   Every function of Qt's QAccessibleWidget that has a ritual and that Python
-  can call so far, 19 names in all: 'isValid', 'window', 'childCount',
+  can call so far, 20 names in all: 'isValid', 'window', 'childCount',
   'indexOfChild', 'focusChild', 'rect', 'parent', 'child', 'text', 'role',
-  'state', 'foregroundColor', 'backgroundColor', 'actionNames', 'doAction',
-  'keyBindingsForAction', 'widget', 'parentObject', 'addControllingSignal'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'state', 'foregroundColor', 'backgroundColor', 'interface_cast',
+  'actionNames', 'doAction', 'keyBindingsForAction', 'widget',
+  'parentObject', 'addControllingSignal'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QAccessibleWidget that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +64,11 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
   - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
     QAccessibleWidget::relations(QAccessible::Relation match) const': gives a
     type Python has no way to take yet.
-  - Qt's 'void *QAccessibleWidget::interface_cast(QAccessible::InterfaceType
-    t)': gives 'void', which has no cute class yet.
   - Qt's 'QAccessibleWidget::~QAccessibleWidget()': the destructor: Python
     never removes a C++ QAccessibleWidget.
-  - Qt's 'reads the data member QAccessibleWidgetPrivate *
-    QAccessibleWidget::d': gives 'QAccessibleWidgetPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QAccessibleWidgetPrivate *
+    QAccessibleWidget::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -118,12 +119,28 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleWidget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QAccessibleWidgetPrivate * QAccessibleWidget::d'.
+    """
+    #  reads the data member QAccessibleWidgetPrivate * QAccessibleWidget::d
+    return self._callAs(
+        'QAccessibleWidget', 'ritual_get_17QAccessibleWidget1d',
+    )
 
   def isValid(self) -> bool:
     """
@@ -591,6 +608,38 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleWidget::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblewidget.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleWidget::interface_cast(QAccessible::InterfaceType t)
+    ritual = (
+        'ritual_ZN17QAccessibleWidget14interface_castEN11QAccessible13Inter'
+        'faceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QAccessibleWidget14interface_castEN11QAccessible1'
+          '3InterfaceTypeE')
+    return self._callAs('QAccessibleWidget', ritual, t.value)
 
   @overload(str)
   def doAction(self, actionName: str) -> None:

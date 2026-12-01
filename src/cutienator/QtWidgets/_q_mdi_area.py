@@ -182,6 +182,9 @@ class QMdiArea(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMdiArea'
+  #  The signals Qt declares in QMdiArea, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('subWindowActivated',)
 
   #  What C++ makes a QMdiArea of, unasked, where a QMdiArea is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call

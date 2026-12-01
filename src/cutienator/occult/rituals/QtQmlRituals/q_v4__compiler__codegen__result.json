@@ -1,0 +1,59 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qv4codegen_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN3QV48Compiler7Codegen6ResultC1ERK7QString": [
+      "address", "text"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen6ResultC1ERKNS1_9ReferenceE": [
+      "address", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen6ResultC1ENS1_6FormatE": [
+      "address", "int"
+    ],
+    "ritual_ZNK3QV48Compiler7Codegen6Result6formatEv": ["int", "address"],
+    "ritual_ZN3QV48Compiler7Codegen6Result6acceptENS1_6FormatE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZNK3QV48Compiler7Codegen6Result25trueBlockFollowsConditionEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK3QV48Compiler7Codegen6Result6resultEv": [
+      "address", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen6Result9setResultERKNS1_9ReferenceE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen6Result9setResultEONS1_9ReferenceE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen6Result15clearResultNameEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen6Result7_result": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen6Result7_result": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen6Result7_format": ["int", "address"],
+    "ritual_set_3QV48Compiler7Codegen6Result7_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen6Result10_requested": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen6Result10_requested": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen6Result26_trueBlockFollowsCondition": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen6Result26_trueBlockFollowsCondition": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

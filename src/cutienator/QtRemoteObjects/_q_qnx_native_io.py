@@ -8,6 +8,7 @@ QQnxNativeIo binding of the Qt C++
 #  are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -39,12 +40,12 @@ class QQnxNativeIo(QIODevice):
   -----------
 
   Every function of Qt's QQnxNativeIo that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'connectToServer',
-  'disconnectFromServer', 'setServerName', 'serverName', 'abort',
-  'isSequential', 'bytesAvailable', 'bytesToWrite', 'open', 'close', 'state',
-  'waitForBytesWritten', 'waitForReadyRead', 'connected', 'disconnected',
-  'error', 'stateChanged', 'writeData'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
+  'connectToServer', 'disconnectFromServer', 'setServerName', 'serverName',
+  'abort', 'isSequential', 'bytesAvailable', 'bytesToWrite', 'open', 'close',
+  'state', 'waitForBytesWritten', 'waitForReadyRead', 'connected',
+  'disconnected', 'error', 'stateChanged', 'readData', 'writeData'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +54,10 @@ class QQnxNativeIo(QIODevice):
     inner workings.
   - Qt's 'int QQnxNativeIo::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQnxNativeIoPrivate *QQnxNativeIo::d_func()': gives
-    'QQnxNativeIoPrivate', which has no cute class yet.
-  - Qt's 'const QQnxNativeIoPrivate *QQnxNativeIo::d_func() const': gives
-    'QQnxNativeIoPrivate', which has no cute class yet.
+  - Qt's 'const QQnxNativeIoPrivate *QQnxNativeIo::d_func() const': takes in
+    Python what 'QQnxNativeIoPrivate *QQnxNativeIo::d_func()' takes.
   - Qt's 'QQnxNativeIo::~QQnxNativeIo()': the destructor: Python never
     removes a C++ QQnxNativeIo.
-  - Qt's 'qint64 QQnxNativeIo::readData(char *a0, qint64 a1)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
 
   What has no ritual
   ------------------
@@ -142,6 +138,9 @@ class QQnxNativeIo(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQnxNativeIo'
+  #  The signals Qt declares in QQnxNativeIo, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('connected', 'disconnected', 'error', 'stateChanged')
 
   #  A C++ QQnxNativeIo Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -324,6 +323,22 @@ class QQnxNativeIo(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQnxNativeIoPrivate *QQnxNativeIo::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqnxnativeio.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQnxNativeIoPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQnxNativeIoPrivate *QQnxNativeIo::d_func()
+    return self.uglySide.call('ritual_ZN12QQnxNativeIo6d_funcEv')
 
   @overload()
   @overload(QIODeviceBase.OpenMode)
@@ -540,6 +555,33 @@ class QQnxNativeIo(QIODevice):
         'ateE',
         socketState.value,
     )
+
+  @overload(object, int)
+  def readData(self, data: object, size: int) -> int:
+    """
+    Calls Qt's 'qint64 QQnxNativeIo::readData(char *a0, qint64 a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqnxnativeio.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    size : int
+      Passed on as it is.
+    """
+    #  qint64 QQnxNativeIo::readData(char *a0, qint64 a1)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN12QQnxNativeIo8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QQnxNativeIo8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], size)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

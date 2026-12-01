@@ -18,11 +18,9 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from . import QtMultimediaPrivate
 
 
 class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
@@ -39,16 +37,13 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QRtAudioEngineVoiceCompare yet. It
+  Every function of Qt's QtMultimediaPrivate::QRtAudioEngineVoiceCompare that
+  has a ritual and that Python can call so far, 1 name in all: 'getId'. It
   can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'uint64_t
-    QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-    QRtAudioEngineVoice &arg)': names
-    'QtMultimediaPrivate::QRtAudioEngineVoice', which has no cute class yet.
   - Qt's 'uint64_t
     QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
     std::shared_ptr<QRtAudioEngineVoice> &arg)': names
@@ -78,14 +73,37 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
   - A function giving a QtMultimediaPrivate::QRtAudioEngineVoiceCompare back
     gives a copy the ritual made for Python, in a new cute
     QtMultimediaPrivate::QRtAudioEngineVoiceCompare.
-  - Each name of Qt's QtMultimediaPrivate::QRtAudioEngineVoiceCompare that
-    has no cute function yet, 'getId', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(WAIT['QtMultimediaPrivate.QRtAudioEngineVoice'])
+  def getId(arg: QtMultimediaPrivate.QRtAudioEngineVoice) -> int:
+    """
+    Calls Qt's 'uint64_t
+    QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
+    QRtAudioEngineVoice &arg)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qrtaudioenginevoicecompare.html
+
+    Parameters
+    ----------
+
+    arg : QtMultimediaPrivate.QRtAudioEngineVoice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  uint64_t QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
+    #      QRtAudioEngineVoice &arg)
+    return Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompare5getIdER'
+        'KNS_19QRtAudioEngineVoiceE',
+        CuteMixin._addressOf(arg),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,36 +223,3 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getId(*__, **_) -> Never:
-    """
-    - Qt's 'uint64_t
-      QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-      QRtAudioEngineVoice &arg)': names
-      'QtMultimediaPrivate::QRtAudioEngineVoice', which has no cute class
-      yet.
-    - Qt's 'uint64_t
-      QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-      std::shared_ptr<QRtAudioEngineVoice> &arg)': names
-      'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice>', which has
-      no cute class yet.
-    - Qt's 'uint64_t
-      QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(VoiceId arg)':
-      takes or gives a number that is not equally wide on every system:
-      QtMultimediaPrivate::VoiceId.
-    """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.QRtAudioEngineVoiceCompare.getId' has no cute "
-        "function yet. Qt's 'uint64_t "
-        "QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const "
-        "QRtAudioEngineVoice &arg)': names "
-        "'QtMultimediaPrivate::QRtAudioEngineVoice', which has no cute "
-        "class yet. Qt's 'uint64_t "
-        "QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const "
-        "std::shared_ptr<QRtAudioEngineVoice> &arg)': names "
-        "'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice>', which "
-        "has no cute class yet. Qt's 'uint64_t "
-        "QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(VoiceId "
-        "arg)': takes or gives a number that is not equally wide on every "
-        "system: QtMultimediaPrivate::VoiceId.")

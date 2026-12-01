@@ -24,6 +24,9 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 from . import qdesigner_internal
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableData):
   """
@@ -294,13 +297,14 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QStringList)
   @overload(QStringList, bool)
   @overload(QStringList, bool, str)
   @overload(QStringList, bool, str, str)
   def __init__(
       self,
-      value: QStringList,
+      value: Optional[QStringList] = None,
       translatable: bool = True,
       disambiguation: str = '',
       comment: str = '',
@@ -318,10 +322,11 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
     Parameters
     ----------
 
-    value : QStringList
+    value : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     translatable : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
@@ -338,6 +343,8 @@ class PropertySheetStringListValue(qdesigner_internal.PropertySheetTranslatableD
     #      PropertySheetStringListValue(const QStringList &value, bool
     #      translatable, const QString &disambiguation, const QString
     #      &comment)
+    if value is None:
+      value = QStringList()
     self._noteCreation(PropertySheetStringListValue, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal28PropertySheetStringListValueC1ERK5Q'
         'ListI7QStringEbRKS2_S7_',

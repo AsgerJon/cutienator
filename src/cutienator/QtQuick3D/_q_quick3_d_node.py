@@ -183,6 +183,16 @@ class QQuick3DNode(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DNode'
+  #  The signals Qt declares in QQuick3DNode, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'xChanged', 'yChanged', 'zChanged', 'rotationChanged',
+      'eulerRotationChanged', 'positionChanged', 'scaleChanged',
+      'pivotChanged', 'localOpacityChanged', 'visibleChanged',
+      'forwardChanged', 'upChanged', 'rightChanged', 'sceneTransformChanged',
+      'scenePositionChanged', 'sceneRotationChanged', 'sceneScaleChanged',
+      'staticFlagsChanged', 'layersChanged',
+  )
 
   #  What C++ makes a QQuick3DNode of, unasked, where a QQuick3DNode is
   #  taken: the one argument of each constructor Qt does not declare

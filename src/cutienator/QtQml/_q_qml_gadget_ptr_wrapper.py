@@ -12,9 +12,11 @@ QQmlGadgetPtrWrapper binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -22,7 +24,7 @@ from ..QtCore import QHash, QMetaObject, QObject
 from . import QQmlPropertyData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaProperty, QMetaType, QVariant
   from . import QQmlEngine, QQmlValueType
@@ -53,10 +55,12 @@ class QQmlGadgetPtrWrapper(QObject):
   -----------
 
   Every function of Qt's QQmlGadgetPtrWrapper that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'instance',
-  'read', 'write', 'value', 'setValue', 'metaType', 'property',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'instance',
+  'read', 'write', 'value', 'setValue', 'metaType', 'metaCall', 'property',
   'readOnGadget', 'writeOnGadget', 'valueType'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQmlGadgetPtrWrapper
+  that Python can read are attributes, 1 in all: 'm_gadgetPtr'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,13 +71,11 @@ class QQmlGadgetPtrWrapper(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGadgetPtrWrapper::~QQmlGadgetPtrWrapper()': the destructor:
     Python never removes a C++ QQmlGadgetPtrWrapper.
-  - Qt's 'int QQmlGadgetPtrWrapper::metaCall(QMetaObject::Call type, int id,
-    void **argv)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQmlGadgetPtrWrapper::writeOnGadget(const QMetaProperty
     &property, QVariant &&value)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'reads the data member void * QQmlGadgetPtrWrapper::m_gadgetPtr':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QQmlGadgetPtrWrapper::m_gadgetPtr': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -94,9 +96,6 @@ class QQmlGadgetPtrWrapper(QObject):
   - Qt tells when it has removed the C++ QQmlGadgetPtrWrapper. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlGadgetPtrWrapper that has no cute function yet,
-    'metaCall', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,12 +208,28 @@ class QQmlGadgetPtrWrapper(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlGadgetPtrWrapper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_gadgetPtr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gadgetPtr.GET
+  def _getM_gadgetPtr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QQmlGadgetPtrWrapper::m_gadgetPtr'.
+    """
+    #  reads the data member void * QQmlGadgetPtrWrapper::m_gadgetPtr
+    return self.uglySide.call(
+        'ritual_get_20QQmlGadgetPtrWrapper11m_gadgetPtr',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -508,6 +523,38 @@ class QQmlGadgetPtrWrapper(QObject):
         self._addressOf(obj, 'QObject'), idx, flags.value, internalIndex,
     )
 
+  @overload(QMetaObject.Call, int, object)
+  def metaCall(self, type: QMetaObject.Call, id: int, argv: object) -> int:
+    """
+    Calls Qt's 'int QQmlGadgetPtrWrapper::metaCall(QMetaObject::Call type,
+    int id, void **argv)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlgadgetptrwrapper.html#metaCall
+
+    Parameters
+    ----------
+
+    type : QMetaObject.Call
+      Passed on as its number.
+
+    id : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlGadgetPtrWrapper::metaCall(QMetaObject::Call type, int id,
+    #      void **argv)
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN20QQmlGadgetPtrWrapper8metaCallEN11QMetaObject4CallEiPPv',
+        type.value, id, argv[0],
+    )
+
   @overload(QMetaProperty, QVariant)
   def writeOnGadget(self, property: QMetaProperty, value: QVariant) -> None:
     """
@@ -534,18 +581,6 @@ class QQmlGadgetPtrWrapper(QObject):
         'ritual_ZN20QQmlGadgetPtrWrapper13writeOnGadgetERK13QMetaPropertyRK'
         '8QVariant',
         self._valueOf(property), self._valueOf(value),
-    )
-
-  @staticmethod
-  def metaCall(*__, **_) -> Never:
-    """
-    Qt's 'int QQmlGadgetPtrWrapper::metaCall(QMetaObject::Call type, int id,
-    void **argv)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlGadgetPtrWrapper.metaCall' has no cute function yet. Qt's "
-        "'int QQmlGadgetPtrWrapper::metaCall(QMetaObject::Call type, int "
-        "id, void **argv)': takes a type Python has no way to hand over yet."
     )
 
 

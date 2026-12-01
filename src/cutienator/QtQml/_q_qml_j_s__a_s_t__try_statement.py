@@ -14,51 +14,40 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class TryStatement(CuteMixin, metaclass=MetaCute):
+class TryStatement(QQmlJS.AST.Statement):
   """
   The cute side of Qt's QQmlJS::AST::TryStatement: a plain Python object
   standing in front of one C++ QQmlJS::AST::TryStatement.
+
+  It is built on the cute 'QQmlJS::AST::Statement', as Qt's
+  QQmlJS::AST::TryStatement is built on Qt's QQmlJS::AST::Statement, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::TryStatement that has a ritual and that
-  Python can call so far, 2 names in all: 'firstSourceLocation',
-  'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlJS::AST::TryStatement that Python can read are attributes, 3 in all:
-  'catchExpression', 'finallyExpression', 'tryToken'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch *c,
-    Finally *f)': names 'QQmlJS::AST::Statement', which has no cute class
-    yet.
-  - Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Finally
-    *f)': names 'QQmlJS::AST::Statement', which has no cute class yet.
-  - Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch
-    *c)': names 'QQmlJS::AST::Statement', which has no cute class yet.
-  - Qt's 'void QQmlJS::AST::TryStatement::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member Statement *
-    QQmlJS::AST::TryStatement::statement': gives 'QQmlJS::AST::Statement',
-    which has no cute class yet.
+  Python can call so far, 3 names in all: 'accept0', 'firstSourceLocation',
+  'lastSourceLocation'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QQmlJS::AST::TryStatement that Python
+  can read are attributes, 4 in all: 'statement', 'catchExpression',
+  'finallyExpression', 'tryToken'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,9 +60,6 @@ class TryStatement(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::TryStatement.
-  - Each name of Qt's QQmlJS::AST::TryStatement that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +89,7 @@ class TryStatement(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  statement = Field()
   catchExpression = Field()
   finallyExpression = Field()
   tryToken = Field()
@@ -112,6 +99,18 @@ class TryStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statement.GET
+  def _getStatement(self) -> Optional[QQmlJS.AST.Statement]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Statement *
+    QQmlJS::AST::TryStatement::statement'.
+    """
+    #  reads the data member Statement * QQmlJS::AST::TryStatement::statement
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12TryStatement9statement',
+    )
+    return QQmlJS.AST.Statement._cuteAt(address)
 
   @catchExpression.GET
   def _getCatchExpression(self) -> Optional[QQmlJS.AST.Catch]:
@@ -204,6 +203,22 @@ class TryStatement(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @statement.SET
+  def _setStatement(self, value: QQmlJS.AST.Statement) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Statement *
+    QQmlJS::AST::TryStatement::statement'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Statement, NoneType)):
+      raise TypeException('statement', value, QQmlJS.AST.Statement, NoneType)
+    #  writes the data member Statement *
+    #      QQmlJS::AST::TryStatement::statement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12TryStatement9statement',
+        self._addressOf(value),
+    )
+
   @catchExpression.SET
   def _setCatchExpression(self, value: QQmlJS.AST.Catch) -> None:
     """
@@ -266,27 +281,183 @@ class TryStatement(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement,
+      WAIT['QQmlJS.AST.Catch'], WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement,
+      WAIT['QQmlJS.AST.Catch'], NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement, NoneType,
+      WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement, NoneType, NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Catch'],
+      WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Catch'],
+      NoneType,
+  )
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], NoneType, NoneType,
+      WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType, NoneType)
+  @overload(
+      NoneType, QQmlJS.AST.Statement, WAIT['QQmlJS.AST.Catch'],
+      WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(
+      NoneType, QQmlJS.AST.Statement, WAIT['QQmlJS.AST.Catch'], NoneType,
+  )
+  @overload(
+      NoneType, QQmlJS.AST.Statement, NoneType, WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(NoneType, QQmlJS.AST.Statement, NoneType, NoneType)
+  @overload(
+      NoneType, NoneType, WAIT['QQmlJS.AST.Catch'],
+      WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Catch'], NoneType)
+  @overload(NoneType, NoneType, NoneType, WAIT['QQmlJS.AST.Finally'])
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      stmt: Optional[QQmlJS.AST.Statement],
+      c: Optional[QQmlJS.AST.Catch],
+      f: Optional[QQmlJS.AST.Finally],
+  ) -> None:
     """
-    - Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch
-      *c, Finally *f)': names 'QQmlJS::AST::Statement', which has no cute
-      class yet.
-    - Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Finally
-      *f)': names 'QQmlJS::AST::Statement', which has no cute class yet.
-    - Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch
-      *c)': names 'QQmlJS::AST::Statement', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch *c,
+    Finally *f)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-trystatement.html#TryStatement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    stmt : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    c : Optional[QQmlJS.AST.Catch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    f : Optional[QQmlJS.AST.Finally]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.TryStatement.__init__' has no cute function yet. Qt's "
-        "'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch "
-        "*c, Finally *f)': names 'QQmlJS::AST::Statement', which has no "
-        "cute class yet. Qt's "
-        "'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Finally "
-        "*f)': names 'QQmlJS::AST::Statement', which has no cute class yet. "
-        "Qt's 'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, "
-        "Catch *c)': names 'QQmlJS::AST::Statement', which has no cute "
-        "class yet.")
+    #  QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch *c,
+    #      Finally *f)
+    self._noteCreation(TryStatement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST12TryStatementC1EPNS0_9StatementEPNS0_5CatchEP'
+        'NS0_7FinallyE',
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(c),
+        self._addressOf(f),
+    ))
+
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement,
+      WAIT['QQmlJS.AST.Finally'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement, NoneType)
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Finally'])
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, NoneType)
+  @overload(NoneType, QQmlJS.AST.Statement, WAIT['QQmlJS.AST.Finally'])
+  @overload(NoneType, QQmlJS.AST.Statement, NoneType)
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Finally'])
+  @overload(NoneType, NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      stmt: Optional[QQmlJS.AST.Statement],
+      f: Optional[QQmlJS.AST.Finally],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Finally *f)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-trystatement.html#TryStatement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    stmt : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    f : Optional[QQmlJS.AST.Finally]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Finally *f)
+    self._noteCreation(TryStatement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST12TryStatementC1EPNS0_9StatementEPNS0_7Finally'
+        'E',
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(f),
+    ))
+
+  @overload(
+      WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement,
+      WAIT['QQmlJS.AST.Catch'],
+  )
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType, WAIT['QQmlJS.AST.Catch'])
+  @overload(NoneType, QQmlJS.AST.Statement, WAIT['QQmlJS.AST.Catch'])
+  @overload(NoneType, NoneType, WAIT['QQmlJS.AST.Catch'])
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      stmt: Optional[QQmlJS.AST.Statement],
+      c: Optional[QQmlJS.AST.Catch],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch *c)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-trystatement.html#TryStatement
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    stmt : Optional[QQmlJS.AST.Statement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    c : Optional[QQmlJS.AST.Catch]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlJS::AST::TryStatement::TryStatement(Statement *stmt, Catch *c)
+    self._noteCreation(TryStatement, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST12TryStatementC1EPNS0_9StatementEPNS0_5CatchE',
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(c),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,13 +479,27 @@ class TryStatement(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::TryStatement::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+    Calls Qt's 'void QQmlJS::AST::TryStatement::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-trystatement.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.TryStatement.accept0' has no cute function yet. Qt's "
-        "'void QQmlJS::AST::TryStatement::accept0(BaseVisitor *visitor)': "
-        "names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.")
+    #  void QQmlJS::AST::TryStatement::accept0(BaseVisitor *visitor)
+    ritual = 'ritual_ZN6QQmlJS3AST12TryStatement7accept0EPNS0_11BaseVisitorE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST12TryStatement7accept0EPNS0_11BaseVisito'
+          'rE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

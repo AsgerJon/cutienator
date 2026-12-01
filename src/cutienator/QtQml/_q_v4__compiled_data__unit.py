@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QDateTime, QString
 else:
@@ -51,45 +51,24 @@ class Unit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::Unit that has a ritual and that
-  Python can call so far, 18 names in all: 'qmlUnit', 'isSingleton',
+  Python can call so far, 25 names in all: 'qmlUnit', 'isSingleton',
   'isListPropertyAssignReplace', 'isListPropertyAssignReplaceIfNotDefault',
-  'stringAtInternal', 'functionAt', 'classAt', 'templateObjectAt', 'blockAt',
-  'lookupTable', 'regexpAt', 'jsClassAt', 'translations', 'importEntryTable',
+  'stringAtInternal', 'functionOffsetTable', 'classOffsetTable',
+  'templateObjectOffsetTable', 'blockOffsetTable', 'functionAt', 'classAt',
+  'templateObjectAt', 'blockAt', 'lookupTable', 'regexpAt', 'constants',
+  'jsClassAt', 'translations', 'translationContextIndex', 'importEntryTable',
   'localExportEntryTable', 'indirectExportEntryTable',
-  'starExportEntryTable', 'verifyHeader'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'starExportEntryTable', 'moduleRequestTable', 'verifyHeader'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QmlUnit *QV4::CompiledData::Unit::qmlUnit()': takes in Python what
     'const QmlUnit *QV4::CompiledData::Unit::qmlUnit() const' takes.
-  - Qt's 'const quint32_le *QV4::CompiledData::Unit::functionOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-  - Qt's 'const quint32_le *QV4::CompiledData::Unit::classOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-  - Qt's 'const quint32_le
-    *QV4::CompiledData::Unit::templateObjectOffsetTable() const': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
-  - Qt's 'const quint32_le *QV4::CompiledData::Unit::blockOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-  - Qt's 'const quint64_le *QV4::CompiledData::Unit::constants() const':
-    gives 'QSpecialInteger<QLittleEndianStorageType<unsigned long long>>',
-    which has no cute class yet.
-  - Qt's 'const quint32_le
-    *QV4::CompiledData::Unit::translationContextIndex() const': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
   - Qt's 'quint32_le *QV4::CompiledData::Unit::translationContextIndex()':
-    gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which
-    has no cute class yet.
-  - Qt's 'const quint32_le *QV4::CompiledData::Unit::moduleRequestTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
+    takes in Python what 'const quint32_le
+    *QV4::CompiledData::Unit::translationContextIndex() const' takes.
   - Qt's 'QV4::CompiledData::Unit::~Unit()': the destructor: Python removes
     its C++ QV4::CompiledData::Unit by it, and has no other use for it.
 
@@ -105,11 +84,6 @@ class Unit(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::CompiledData::Unit back gives a copy the ritual
     made for Python, in a new cute QV4::CompiledData::Unit.
-  - Each name of Qt's QV4::CompiledData::Unit that has no cute function yet,
-    'blockOffsetTable', 'classOffsetTable', 'constants',
-    'functionOffsetTable', 'moduleRequestTable', 'templateObjectOffsetTable',
-    'translationContextIndex', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +200,87 @@ class Unit(CuteMixin, metaclass=MetaCute):
     #  QString QV4::CompiledData::Unit::stringAtInternal(uint idx) const
     return self.uglySide.call(
         'ritual_ZNK3QV412CompiledData4Unit16stringAtInternalEj', idx,
+    )
+
+  def functionOffsetTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Unit::functionOffsetTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#functionOffsetTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Unit::functionOffsetTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit19functionOffsetTableEv',
+    )
+
+  def classOffsetTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le *QV4::CompiledData::Unit::classOffsetTable()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#classOffsetTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Unit::classOffsetTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit16classOffsetTableEv',
+    )
+
+  def templateObjectOffsetTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Unit::templateObjectOffsetTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Unit::templateObjectOffsetTable()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit25templateObjectOffsetTableEv',
+    )
+
+  def blockOffsetTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le *QV4::CompiledData::Unit::blockOffsetTable()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#blockOffsetTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Unit::blockOffsetTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit16blockOffsetTableEv',
     )
 
   @overload(int)
@@ -390,6 +445,26 @@ class Unit(CuteMixin, metaclass=MetaCute):
     )
     return QV4.CompiledData.RegExp._cuteAt(address)
 
+  def constants(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint64_le *QV4::CompiledData::Unit::constants()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#constants
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint64_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint64_le *QV4::CompiledData::Unit::constants() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit9constantsEv',
+    )
+
   @overload(int)
   def jsClassAt(
       self,
@@ -445,6 +520,27 @@ class Unit(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV412CompiledData4Unit12translationsEv',
     )
     return QV4.CompiledData.TranslationData._cuteAt(address)
+
+  def translationContextIndex(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Unit::translationContextIndex() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#translationContextIndex
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Unit::translationContextIndex()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit23translationContextIndexEv',
+    )
 
   def importEntryTable(self) -> Optional[QV4.CompiledData.ImportEntry]:
     """
@@ -534,6 +630,26 @@ class Unit(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV412CompiledData4Unit20starExportEntryTableEv',
     )
     return QV4.CompiledData.ExportEntry._cuteAt(address)
+
+  def moduleRequestTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Unit::moduleRequestTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#moduleRequestTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Unit::moduleRequestTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit18moduleRequestTableEv',
+    )
 
   @overload(QDateTime, QString)
   @overload(QDateTime, NoneType)
@@ -648,108 +764,3 @@ class Unit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def blockOffsetTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Unit::blockOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.blockOffsetTable' has no cute function yet. "
-        "Qt's 'const quint32_le "
-        "*QV4::CompiledData::Unit::blockOffsetTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def classOffsetTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Unit::classOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.classOffsetTable' has no cute function yet. "
-        "Qt's 'const quint32_le "
-        "*QV4::CompiledData::Unit::classOffsetTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def constants(*__, **_) -> Never:
-    """
-    Qt's 'const quint64_le *QV4::CompiledData::Unit::constants() const':
-    gives 'QSpecialInteger<QLittleEndianStorageType<unsigned long long>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.constants' has no cute function yet. Qt's "
-        "'const quint64_le *QV4::CompiledData::Unit::constants() const': "
-        "gives 'QSpecialInteger<QLittleEndianStorageType<unsigned long "
-        "long>>', which has no cute class yet.")
-
-  @staticmethod
-  def functionOffsetTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Unit::functionOffsetTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.functionOffsetTable' has no cute function "
-        "yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Unit::functionOffsetTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def moduleRequestTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Unit::moduleRequestTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.moduleRequestTable' has no cute function "
-        "yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Unit::moduleRequestTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def templateObjectOffsetTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le
-    *QV4::CompiledData::Unit::templateObjectOffsetTable() const': gives
-    'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.templateObjectOffsetTable' has no cute "
-        "function yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Unit::templateObjectOffsetTable() const': "
-        "gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def translationContextIndex(*__, **_) -> Never:
-    """
-    - Qt's 'const quint32_le
-      *QV4::CompiledData::Unit::translationContextIndex() const': gives
-      'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
-      cute class yet.
-    - Qt's 'quint32_le *QV4::CompiledData::Unit::translationContextIndex()':
-      gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.translationContextIndex' has no cute "
-        "function yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Unit::translationContextIndex() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet. Qt's 'quint32_le "
-        "*QV4::CompiledData::Unit::translationContextIndex()': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")

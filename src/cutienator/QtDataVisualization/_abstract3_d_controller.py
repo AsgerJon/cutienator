@@ -12,6 +12,7 @@ Abstract3DController binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -26,7 +27,7 @@ from . import Q3DTheme, QAbstract3DAxis, QAbstract3DGraph
 from . import QAbstract3DInputHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLocale, QMetaObject, QPoint, QRect
   from ..QtGui import QColor, QLinearGradient, QMouseEvent, QTouchEvent
@@ -70,7 +71,7 @@ class Abstract3DController(QObject):
   -----------
 
   Every function of Qt's Abstract3DController that has a ritual and that
-  Python can call so far, 155 names in all: 'metaObject', 'tr',
+  Python can call so far, 156 names in all: 'metaObject', 'tr',
   'isInitialized', 'synchDataToRenderer', 'render', 'initializeOpenGL',
   'setRenderer', 'addSeries', 'insertSeries', 'removeSeries', 'hasSeries',
   'seriesList', 'setAxisX', 'axisX', 'setAxisY', 'axisY', 'setAxisZ',
@@ -127,12 +128,12 @@ class Abstract3DController(QObject):
   'radialLabelOffsetChanged', 'reflectionChanged', 'reflectivityChanged',
   'localeChanged', 'queriedGraphPositionChanged', 'marginChanged',
   'createDefaultAxis', 'createDefaultValueAxis', 'createDefaultCategoryAxis',
-  'startRecordingRemovesAndInserts'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's Abstract3DController that Python
-  can read are attributes, 39 in all: 'm_changeTracker', 'm_themeManager',
-  'm_selectionMode', 'm_shadowQuality', 'm_useOrthoProjection',
-  'm_aspectRatio', 'm_horizontalAspectRatio', 'm_optimizationHints',
-  'm_reflectionEnabled', 'm_reflectivity', 'm_locale',
+  'startRecordingRemovesAndInserts', 'setAxisHelper'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Abstract3DController that Python can read are attributes, 39 in all:
+  'm_changeTracker', 'm_themeManager', 'm_selectionMode', 'm_shadowQuality',
+  'm_useOrthoProjection', 'm_aspectRatio', 'm_horizontalAspectRatio',
+  'm_optimizationHints', 'm_reflectionEnabled', 'm_reflectivity', 'm_locale',
   'm_queriedGraphPosition', 'm_scene', 'm_inputHandlers',
   'm_activeInputHandler', 'm_axisX', 'm_axisY', 'm_axisZ', 'm_axes',
   'm_renderer', 'm_isDataDirty', 'm_isCustomDataDirty',
@@ -152,10 +153,6 @@ class Abstract3DController(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Abstract3DController::~Abstract3DController()': the destructor:
     Python never removes a C++ Abstract3DController.
-  - Qt's 'void
-    Abstract3DController::setAxisHelper(QAbstract3DAxis::AxisOrientation
-    orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -176,9 +173,6 @@ class Abstract3DController(QObject):
   - Qt tells when it has removed the C++ Abstract3DController. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Abstract3DController that has no cute function yet,
-    'setAxisHelper', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside Abstract3DController, each a class in here as
@@ -249,6 +243,18 @@ class Abstract3DController(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Abstract3DController'
+  #  The signals Qt declares in Abstract3DController, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'shadowQualityChanged', 'activeInputHandlerChanged',
+      'activeThemeChanged', 'selectionModeChanged', 'needRender',
+      'axisXChanged', 'axisYChanged', 'axisZChanged', 'elementSelected',
+      'measureFpsChanged', 'currentFpsChanged', 'orthoProjectionChanged',
+      'aspectRatioChanged', 'horizontalAspectRatioChanged',
+      'optimizationHintsChanged', 'polarChanged', 'radialLabelOffsetChanged',
+      'reflectionChanged', 'reflectivityChanged', 'localeChanged',
+      'queriedGraphPositionChanged', 'marginChanged',
+  )
 
   #  A C++ Abstract3DController Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -2740,6 +2746,49 @@ class Abstract3DController(QObject):
     #  void Abstract3DController::setMargin(qreal margin)
     self.uglySide.call('ritual_ZN20Abstract3DController9setMarginEd', margin)
 
+  @overload(QAbstract3DAxis.AxisOrientation, QAbstract3DAxis, object)
+  @overload(QAbstract3DAxis.AxisOrientation, NoneType, object)
+  def setAxisHelper(
+      self,
+      orientation: QAbstract3DAxis.AxisOrientation,
+      axis: Optional[QAbstract3DAxis],
+      axisPtr: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Abstract3DController::setAxisHelper(QAbstract3DAxis::AxisOrientation
+    orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3dcontroller.html#setAxisHelper
+
+    Parameters
+    ----------
+
+    orientation : QAbstract3DAxis.AxisOrientation
+      Passed on as its number.
+
+    axis : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    axisPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void Abstract3DController::setAxisHelper(QAbstract3DAxis::
+    #      AxisOrientation orientation, QAbstract3DAxis *axis,
+    #      QAbstract3DAxis **axisPtr)
+    axisPtr = self._memoryOf(axisPtr, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN20Abstract3DController13setAxisHelperEN15QAbstract3DAxis1'
+        '5AxisOrientationEPS0_PS2_',
+        orientation.value, self._addressOf(axis), axisPtr[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5215,18 +5264,3 @@ class Abstract3DController(QObject):
           'ritual_own_ZN20Abstract3DController31startRecordingRemovesAndIns'
           'ertsEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def setAxisHelper(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Abstract3DController::setAxisHelper(QAbstract3DAxis::AxisOrientation
-    orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Abstract3DController.setAxisHelper' has no cute function yet. "
-        "Qt's 'void "
-        "Abstract3DController::setAxisHelper(QAbstract3DAxis::AxisOrientatio"
-        "n orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': "
-        "takes a type Python has no way to hand over yet.")

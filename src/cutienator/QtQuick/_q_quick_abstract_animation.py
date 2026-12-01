@@ -127,6 +127,15 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
 
     Infinite = Kee[int](-2)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAbstractAnimation::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class ThreadingModel(CuteNum):
     """
     The enum 'QQuickAbstractAnimation::ThreadingModel' of Qt, with the 3
@@ -201,6 +210,12 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAbstractAnimation'
+  #  The signals Qt declares in QQuickAbstractAnimation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'started', 'stopped', 'runningChanged', 'pausedChanged',
+      'alwaysRunToEndChanged', 'loopCountChanged', 'finished',
+  )
 
   #  Qt's QQuickAbstractAnimation is built on more than one class. The part
   #  of a C++ QQuickAbstractAnimation that belongs to a class after the first

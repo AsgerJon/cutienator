@@ -22,19 +22,18 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import QSql
+from . import QSql, QSqlResult
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QVariant
-  from . import QSqlDriver, QSqlResult
+  from . import QSqlDriver
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSqlDriver = WAIT['QSqlDriver']
-  QSqlResult = WAIT['QSqlResult']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -60,7 +59,7 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   'positionalToNamedBinding', 'namedToPositionalBinding', 'holderAt',
   'isVariantNull'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QSqlResultPrivate that Python can read are attributes,
-  13 in all: 'q_ptr', 'sql', 'error', 'executedQuery', 'values', 'holders',
+  13 in all: 'q_ptr', 'sql', 'error', 'executedQuery', 'values', 'binds',
   'precisionPolicy', 'idx', 'bindCount', 'active', 'isSel', 'forwardOnly',
   'positionalBindingEnabled'; see the section 'NAMESPACE'.
 
@@ -71,9 +70,9 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     Python what 'QSqlResult *QSqlResultPrivate::q_func()' takes.
   - Qt's 'QSqlResultPrivate::~QSqlResultPrivate()': the destructor: Python
     removes its C++ QSqlResultPrivate by it, and has no other use for it.
-  - Qt's 'reads the data member QSqlResult::BindingSyntax
-    QSqlResultPrivate::binds': gives the enum 'QSqlResult::BindingSyntax',
-    whose class cannot be named here.
+  - Qt's 'reads the data member QHolderVector QSqlResultPrivate::holders': a
+    list of 'QHolder', whose class has no rituals of that list, so its cute
+    class makes no kind of list of it.
 
   What to expect
   --------------
@@ -163,7 +162,7 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   error = Field()
   executedQuery = Field()
   values = Field()
-  holders = Field()
+  binds = Field()
   precisionPolicy = Field()
   idx = Field()
   bindCount = Field()
@@ -185,7 +184,6 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member QSqlResult * QSqlResultPrivate::q_ptr
     address = self.uglySide.call('ritual_get_17QSqlResultPrivate5q_ptr')
-    from . import QSqlResult
     return QSqlResult._cuteAt(address)
 
   @sql.GET
@@ -232,18 +230,17 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QList[QVariant]._cuteInside(address, self)
 
-  @holders.GET
-  def _getHolders(self) -> QList[QHolder]:
+  @binds.GET
+  def _getBinds(self) -> QSqlResult.BindingSyntax:
     """
-    Reads Qt's data member 'QSqlResultPrivate::QHolderVector
-    QSqlResultPrivate::holders' in place: what it gives stands for the member
-    itself, and a change made through it changes this QSqlResultPrivate. It
-    keeps this object alive while it is held.
+    Reads Qt's data member 'QSqlResult::BindingSyntax
+    QSqlResultPrivate::binds'.
     """
-    #  reads the data member QHolderVector QSqlResultPrivate::holders
-    address = self.uglySide.call('ritual_get_17QSqlResultPrivate7holders')
-    from . import QHolder
-    return QList[QHolder]._cuteInside(address, self)
+    #  reads the data member QSqlResult::BindingSyntax
+    #      QSqlResultPrivate::binds
+    return QSqlResult.BindingSyntax(self.uglySide.call(
+        'ritual_get_17QSqlResultPrivate5binds',
+    ))
 
   @precisionPolicy.GET
   def _getPrecisionPolicy(self) -> QSql.NumericalPrecisionPolicy:
@@ -395,7 +392,6 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     Writes Qt's data member 'QSqlResult * QSqlResultPrivate::q_ptr'. Anything
     but what the member holds is refused with 'TypeException'.
     """
-    from . import QSqlResult
     if not isinstance(value, (QSqlResult, NoneType)):
       raise TypeException('q_ptr', value, QSqlResult, NoneType)
     #  writes the data member QSqlResult * QSqlResultPrivate::q_ptr
@@ -457,22 +453,18 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_17QSqlResultPrivate6values', self._valueOf(value),
     )
 
-  @holders.SET
-  def _setHolders(self, value: QList[QHolder]) -> None:
+  @binds.SET
+  def _setBinds(self, value: QSqlResult.BindingSyntax) -> None:
     """
-    Writes Qt's data member 'QSqlResultPrivate::QHolderVector
-    QSqlResultPrivate::holders'. Anything but what the member holds is
-    refused with 'TypeException'.
+    Writes Qt's data member 'QSqlResult::BindingSyntax
+    QSqlResultPrivate::binds'. Anything but what the member holds is refused
+    with 'TypeException'.
     """
-    from . import QHolder
-    if isinstance(value, (list, tuple)):
-      value = QList[QHolder](value)
-    if not isinstance(value, QList[QHolder]):
-      raise TypeException('holders', value, QList[QHolder])
-    #  writes the data member QHolderVector QSqlResultPrivate::holders
-    self.uglySide.call(
-        'ritual_set_17QSqlResultPrivate7holders', self._valueOf(value),
-    )
+    if not isinstance(value, QSqlResult.BindingSyntax):
+      raise TypeException('binds', value, QSqlResult.BindingSyntax)
+    #  writes the data member QSqlResult::BindingSyntax
+    #      QSqlResultPrivate::binds
+    self.uglySide.call('ritual_set_17QSqlResultPrivate5binds', value.value)
 
   @precisionPolicy.SET
   def _setPrecisionPolicy(
@@ -679,7 +671,6 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlResult *QSqlResultPrivate::q_func()
     address = self.uglySide.call('ritual_ZN17QSqlResultPrivate6q_funcEv')
-    from . import QSqlResult
     return QSqlResult._cuteAt(address)
 
   def clearValues(self) -> None:

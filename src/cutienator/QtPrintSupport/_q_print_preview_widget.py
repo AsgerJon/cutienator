@@ -47,9 +47,9 @@ class QPrintPreviewWidget(QWidget):
   -----------
 
   Every function of Qt's QPrintPreviewWidget that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr', 'zoomFactor',
-  'orientation', 'viewMode', 'zoomMode', 'currentPage', 'pageCount',
-  'setVisible', 'print', 'zoomIn', 'zoomOut', 'setZoomFactor',
+  Python can call so far, 28 names in all: 'metaObject', 'tr', 'd_func',
+  'zoomFactor', 'orientation', 'viewMode', 'zoomMode', 'currentPage',
+  'pageCount', 'setVisible', 'print', 'zoomIn', 'zoomOut', 'setZoomFactor',
   'setOrientation', 'setViewMode', 'setZoomMode', 'setCurrentPage',
   'fitToWidth', 'fitInView', 'setLandscapeOrientation',
   'setPortraitOrientation', 'setSinglePageViewMode',
@@ -64,10 +64,9 @@ class QPrintPreviewWidget(QWidget):
     Qt's own inner workings.
   - Qt's 'int QPrintPreviewWidget::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()': gives
-    'QPrintPreviewWidgetPrivate', which has no cute class yet.
   - Qt's 'const QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()
-    const': gives 'QPrintPreviewWidgetPrivate', which has no cute class yet.
+    const': takes in Python what 'QPrintPreviewWidgetPrivate
+    *QPrintPreviewWidget::d_func()' takes.
   - Qt's 'QPrintPreviewWidget::~QPrintPreviewWidget()': the destructor:
     Python never removes a C++ QPrintPreviewWidget.
 
@@ -169,6 +168,9 @@ class QPrintPreviewWidget(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPrintPreviewWidget'
+  #  The signals Qt declares in QPrintPreviewWidget, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('paintRequested', 'previewChanged')
 
   #  A C++ QPrintPreviewWidget Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -598,6 +600,22 @@ class QPrintPreviewWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprintpreviewwidget.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPrintPreviewWidgetPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()
+    return self.uglySide.call('ritual_ZN19QPrintPreviewWidget6d_funcEv')
 
   def print(self) -> None:
     """

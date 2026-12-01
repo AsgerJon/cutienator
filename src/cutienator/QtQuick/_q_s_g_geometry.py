@@ -43,20 +43,21 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGGeometry that has a ritual and that Python can
-  call so far, 29 names in all: 'defaultAttributes_Point2D',
+  call so far, 33 names in all: 'defaultAttributes_Point2D',
   'defaultAttributes_TexturedPoint2D', 'defaultAttributes_ColoredPoint2D',
   'setDrawingMode', 'drawingMode', 'allocate', 'vertexCount',
-  'setVertexCount', 'vertexDataAsPoint2D', 'vertexDataAsTexturedPoint2D',
-  'vertexDataAsColoredPoint2D', 'indexType', 'indexCount', 'setIndexCount',
-  'sizeOfIndex', 'attributeCount', 'attributes', 'sizeOfVertex',
-  'updateRectGeometry', 'updateTexturedRectGeometry',
+  'setVertexCount', 'vertexData', 'vertexDataAsPoint2D',
+  'vertexDataAsTexturedPoint2D', 'vertexDataAsColoredPoint2D', 'indexType',
+  'indexCount', 'setIndexCount', 'indexData', 'sizeOfIndex',
+  'indexDataAsUInt', 'indexDataAsUShort', 'attributeCount', 'attributes',
+  'sizeOfVertex', 'updateRectGeometry', 'updateTexturedRectGeometry',
   'updateColoredRectGeometry', 'setIndexDataPattern', 'indexDataPattern',
   'setVertexDataPattern', 'vertexDataPattern', 'markIndexDataDirty',
   'markVertexDataDirty', 'lineWidth', 'setLineWidth'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's QSGGeometry that
-  Python can read are attributes, 14 in all: 'm_drawing_mode',
+  Python can read are attributes, 15 in all: 'm_drawing_mode',
   'm_vertex_count', 'm_index_count', 'm_index_type', 'm_attributes',
-  'm_index_data_offset', 'm_server_data', 'm_owns_data',
+  'm_data', 'm_index_data_offset', 'm_server_data', 'm_owns_data',
   'm_index_usage_pattern', 'm_vertex_usage_pattern', 'm_dirty_index_data',
   'm_dirty_vertex_data', 'm_reserved_bits', 'm_line_width'; see the section
   'NAMESPACE'.
@@ -66,10 +67,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSGGeometry::~QSGGeometry()': the destructor: Python never removes
     a C++ QSGGeometry.
-  - Qt's 'void *QSGGeometry::vertexData()': gives 'void', which has no cute
-    class yet.
-  - Qt's 'const void *QSGGeometry::vertexData() const': gives 'void', which
-    has no cute class yet.
+  - Qt's 'const void *QSGGeometry::vertexData() const': takes in Python what
+    'void *QSGGeometry::vertexData()' takes.
   - Qt's 'const Point2D *QSGGeometry::vertexDataAsPoint2D() const': takes in
     Python what 'Point2D *QSGGeometry::vertexDataAsPoint2D()' takes.
   - Qt's 'const TexturedPoint2D *QSGGeometry::vertexDataAsTexturedPoint2D()
@@ -78,16 +77,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'const ColoredPoint2D *QSGGeometry::vertexDataAsColoredPoint2D()
     const': takes in Python what 'ColoredPoint2D
     *QSGGeometry::vertexDataAsColoredPoint2D()' takes.
-  - Qt's 'void *QSGGeometry::indexData()': gives 'void', which has no cute
-    class yet.
-  - Qt's 'const void *QSGGeometry::indexData() const': gives 'void', which
-    has no cute class yet.
-  - Qt's 'const uint *QSGGeometry::indexDataAsUInt() const': gives 'unsigned
-    int', which has no cute class yet.
-  - Qt's 'const quint16 *QSGGeometry::indexDataAsUShort() const': gives
-    'unsigned short', which has no cute class yet.
-  - Qt's 'reads the data member void * QSGGeometry::m_data': gives 'void',
-    which has no cute class yet.
+  - Qt's 'const void *QSGGeometry::indexData() const': takes in Python what
+    'void *QSGGeometry::indexData()' takes.
+  - Qt's 'writes the data member void * QSGGeometry::m_data': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,9 +99,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGGeometry.
-  - Each name of Qt's QSGGeometry that has no cute function yet, 'indexData',
-    'indexDataAsUInt', 'indexDataAsUShort', 'vertexData', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSGGeometry, each a class in here as in C++,
@@ -1769,6 +1759,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   m_index_count = Field()
   m_index_type = Field()
   m_attributes = Field()
+  m_data = Field()
   m_index_data_offset = Field()
   m_server_data = Field()
   m_owns_data = Field()
@@ -1826,6 +1817,14 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  reads the data member const AttributeSet & QSGGeometry::m_attributes
     address = self.uglySide.call('ritual_get_11QSGGeometry12m_attributes')
     return QSGGeometry.AttributeSet._cuteOwning(address)
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSGGeometry::m_data'.
+    """
+    #  reads the data member void * QSGGeometry::m_data
+    return self.uglySide.call('ritual_get_11QSGGeometry6m_data')
 
   @m_index_data_offset.GET
   def _getM_index_data_offset(self) -> int:
@@ -1953,6 +1952,38 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  int QSGGeometry::sizeOfIndex() const
     return self.uglySide.call('ritual_ZNK11QSGGeometry11sizeOfIndexEv')
+
+  def indexDataAsUInt(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uint *QSGGeometry::indexDataAsUInt() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#indexDataAsUInt
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uint *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uint *QSGGeometry::indexDataAsUInt() const
+    return self.uglySide.call('ritual_ZNK11QSGGeometry15indexDataAsUIntEv')
+
+  def indexDataAsUShort(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint16 *QSGGeometry::indexDataAsUShort() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#indexDataAsUShort
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint16 *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const quint16 *QSGGeometry::indexDataAsUShort() const
+    return self.uglySide.call('ritual_ZNK11QSGGeometry17indexDataAsUShortEv')
 
   def attributeCount(self) -> int:
     """
@@ -2392,6 +2423,22 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QSGGeometry8allocateEii', vertexCount, indexCount,
     )
 
+  def vertexData(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGGeometry::vertexData()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#vertexData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGGeometry::vertexData()
+    return self.uglySide.call('ritual_ZN11QSGGeometry10vertexDataEv')
+
   def vertexDataAsPoint2D(self) -> Optional[Point2D]:
     """
     Calls Qt's 'Point2D *QSGGeometry::vertexDataAsPoint2D()'.
@@ -2452,6 +2499,22 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     )
     return QSGGeometry.ColoredPoint2D._cuteAt(address)
 
+  def indexData(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGGeometry::indexData()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#indexData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGGeometry::indexData()
+    return self.uglySide.call('ritual_ZN11QSGGeometry9indexDataEv')
+
   def markIndexDataDirty(self) -> None:
     """
     Calls Qt's 'void QSGGeometry::markIndexDataDirty()'.
@@ -2471,61 +2534,3 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  void QSGGeometry::markVertexDataDirty()
     self.uglySide.call('ritual_ZN11QSGGeometry19markVertexDataDirtyEv')
-
-  @staticmethod
-  def indexData(*__, **_) -> Never:
-    """
-    - Qt's 'void *QSGGeometry::indexData()': gives 'void', which has no cute
-      class yet.
-    - Qt's 'const void *QSGGeometry::indexData() const': gives 'void', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGGeometry.indexData' has no cute function yet. Qt's 'void "
-        "*QSGGeometry::indexData()': gives 'void', which has no cute class "
-        "yet. Qt's 'const void *QSGGeometry::indexData() const': gives "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def indexDataAsUInt(*__, **_) -> Never:
-    """
-    - Qt's 'const uint *QSGGeometry::indexDataAsUInt() const': gives
-      'unsigned int', which has no cute class yet.
-    - Qt's 'uint *QSGGeometry::indexDataAsUInt()': takes or gives a type that
-      cannot be passed yet: uint *.
-    """
-    raise NotImplementedError(
-        "'QSGGeometry.indexDataAsUInt' has no cute function yet. Qt's "
-        "'const uint *QSGGeometry::indexDataAsUInt() const': gives "
-        "'unsigned int', which has no cute class yet. Qt's 'uint "
-        "*QSGGeometry::indexDataAsUInt()': takes or gives a type that "
-        "cannot be passed yet: uint *.")
-
-  @staticmethod
-  def indexDataAsUShort(*__, **_) -> Never:
-    """
-    - Qt's 'const quint16 *QSGGeometry::indexDataAsUShort() const': gives
-      'unsigned short', which has no cute class yet.
-    - Qt's 'quint16 *QSGGeometry::indexDataAsUShort()': takes or gives a type
-      that cannot be passed yet: quint16 *.
-    """
-    raise NotImplementedError(
-        "'QSGGeometry.indexDataAsUShort' has no cute function yet. Qt's "
-        "'const quint16 *QSGGeometry::indexDataAsUShort() const': gives "
-        "'unsigned short', which has no cute class yet. Qt's 'quint16 "
-        "*QSGGeometry::indexDataAsUShort()': takes or gives a type that "
-        "cannot be passed yet: quint16 *.")
-
-  @staticmethod
-  def vertexData(*__, **_) -> Never:
-    """
-    - Qt's 'void *QSGGeometry::vertexData()': gives 'void', which has no cute
-      class yet.
-    - Qt's 'const void *QSGGeometry::vertexData() const': gives 'void', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGGeometry.vertexData' has no cute function yet. Qt's 'void "
-        "*QSGGeometry::vertexData()': gives 'void', which has no cute class "
-        "yet. Qt's 'const void *QSGGeometry::vertexData() const': gives "
-        "'void', which has no cute class yet.")

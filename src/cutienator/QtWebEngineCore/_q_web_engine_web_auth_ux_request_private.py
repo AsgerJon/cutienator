@@ -24,6 +24,13 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QWebEngineWebAuthUxRequest
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   """
@@ -39,27 +46,22 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QWebEngineWebAuthUxRequestPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWebEngineWebAuthUxRequestPrivate that Python can read are attributes, 1 in
-  all: 'm_currentState'; see the section 'NAMESPACE'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebEngineWebAuthUxRequestPrivate that Python can read are attributes, 2 in
+  all: 'm_currentState', 'webAuthDialogController'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's
-    'QWebEngineWebAuthUxRequestPrivate::QWebEngineWebAuthUxRequestPrivate(
-    QtWebEngineCore::AuthenticatorRequestDialogController *controller)':
-    names 'QtWebEngineCore::AuthenticatorRequestDialogController', which has
-    no cute class yet.
-  - Qt's
     'QWebEngineWebAuthUxRequestPrivate::~QWebEngineWebAuthUxRequestPrivate(
     )': the destructor: Python removes its C++
     QWebEngineWebAuthUxRequestPrivate by it, and has no other use for it.
-  - Qt's 'reads the data member
+  - Qt's 'writes the data member
     QtWebEngineCore::AuthenticatorRequestDialogController *
-    QWebEngineWebAuthUxRequestPrivate::webAuthDialogController': gives
-    'QtWebEngineCore::AuthenticatorRequestDialogController', which has no
-    cute class yet.
+    QWebEngineWebAuthUxRequestPrivate::webAuthDialogController': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -104,6 +106,7 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_currentState = Field()
+  webAuthDialogController = Field()
 
   #  Virtual Variables
 
@@ -122,6 +125,21 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
     return QWebEngineWebAuthUxRequest.WebAuthUxState(self.uglySide.call(
         'ritual_get_33QWebEngineWebAuthUxRequestPrivate14m_currentState',
     ))
+
+  @webAuthDialogController.GET
+  def _getWebAuthDialogController(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtWebEngineCore::AuthenticatorRequestDialogController *
+    QWebEngineWebAuthUxRequestPrivate::webAuthDialogController'.
+    """
+    #  reads the data member
+    #      QtWebEngineCore::AuthenticatorRequestDialogController *
+    #      QWebEngineWebAuthUxRequestPrivate::webAuthDialogController
+    return self.uglySide.call(
+        'ritual_get_33QWebEngineWebAuthUxRequestPrivate23webAuthDialogContr'
+        'oller',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +214,37 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
         QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.call(
             'ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1ERKS_',
             self._valueOf(other),
+        ))
+
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, controller: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineWebAuthUxRequestPrivate::QWebEngineWebAuthUxRequestPrivate(
+    QtWebEngineCore::AuthenticatorRequestDialogController *controller)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginewebauthuxrequestprivate.html
+
+    Parameters
+    ----------
+
+    controller : Optional[int]
+      The address of a
+      'QtWebEngineCore::AuthenticatorRequestDialogController', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  QWebEngineWebAuthUxRequestPrivate::
+    #      QWebEngineWebAuthUxRequestPrivate(QtWebEngineCore::
+    #      AuthenticatorRequestDialogController *controller)
+    self._noteCreation(
+        QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.call(
+            'ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1EPN15QtWebEngine'
+            'Core36AuthenticatorRequestDialogControllerE',
+            controller,
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

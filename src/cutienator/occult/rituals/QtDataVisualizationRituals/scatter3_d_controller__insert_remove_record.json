@@ -1,0 +1,37 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtDataV",
+    "isualization/6.12.0/QtDataVisualization/private/scatter3dcontrolle",
+    "r_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN19Scatter3DController18InsertRemoveRecordC1Ev": ["address"],
+    "ritual_ZN19Scatter3DController18InsertRemoveRecordC1EbiiP17QAbstract3DSeries": [
+      "address", "bool", "int", "int", "address"
+    ],
+    "ritual_get_19Scatter3DController18InsertRemoveRecord10m_isInsert": [
+      "bool", "address"
+    ],
+    "ritual_set_19Scatter3DController18InsertRemoveRecord10m_isInsert": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19Scatter3DController18InsertRemoveRecord12m_startIndex": [
+      "int", "address"
+    ],
+    "ritual_set_19Scatter3DController18InsertRemoveRecord12m_startIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19Scatter3DController18InsertRemoveRecord7m_count": [
+      "int", "address"
+    ],
+    "ritual_set_19Scatter3DController18InsertRemoveRecord7m_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19Scatter3DController18InsertRemoveRecord8m_series": [
+      "address", "address"
+    ],
+    "ritual_set_19Scatter3DController18InsertRemoveRecord8m_series": [
+      "nothing", "address", "address"
+    ]
+  }
+}

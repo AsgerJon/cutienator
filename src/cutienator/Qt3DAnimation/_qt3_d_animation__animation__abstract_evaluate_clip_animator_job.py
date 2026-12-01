@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,14 +41,21 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
   made from Python: one comes out of a function of another class that gives
   one back.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
+    setPostFrameData(const AnimationRecord &record, const
+    QVector<AnimationCallbackAndValue> &callbacks)': names
+    'QVector<Qt3DAnimation::Animation::AnimationCallbackAndValue>', which has
+    no cute class yet.
+
   What has no ritual
   ------------------
 
-  4 of the 4 functions Qt declares: 2 the compiler refuses its ritual as it
+  3 of the 4 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here; 1 the class is abstract, so C++ cannot make one, and
-  the C++ class of ours does not fill in every function it leaves open; 1
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file.
+  the C++ class of ours does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -149,17 +157,15 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
     setPostFrameData(const AnimationRecord &record, const
-    QVector<AnimationCallbackAndValue> &callbacks)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type
-    'AbstractEvaluateClipAnimatorJobPrivate'.
+    QVector<AnimationCallbackAndValue> &callbacks)': names
+    'QVector<Qt3DAnimation::Animation::AnimationCallbackAndValue>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.AbstractEvaluateClipAnimatorJob.setPostFra"
         "meData' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::setPostF"
         "rameData(const AnimationRecord &record, const "
-        "QVector<AnimationCallbackAndValue> &callbacks)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'AbstractEvaluateClipAnimatorJobPrivate'.")
+        "QVector<AnimationCallbackAndValue> &callbacks)': names "
+        "'QVector<Qt3DAnimation::Animation::AnimationCallbackAndValue>', "
+        "which has no cute class yet.")

@@ -1,0 +1,124 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Shapes/6.12.0/QtQuickShapes/private/qquickshapecurverenderer_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK24QQuickShapeCurveRenderer8PathData13isFillVisibleEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK24QQuickShapeCurveRenderer8PathData15isStrokeVisibleEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN24QQuickShapeCurveRenderer8PathDataC1Ev": ["address"],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData12gradientType": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData12gradientType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData8gradient": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData8gradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData18strokeGradientType": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData18strokeGradientType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData14strokeGradient": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData14strokeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData13fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData13fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData9fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData8fillRule": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData8fillRule": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData3pen": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData3pen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData13validPenWidth": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData13validPenWidth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData7m_dirty": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData7m_dirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData9pathHints": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData9pathHints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData12originalPath": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData12originalPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData4path": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData8fillPath": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData8fillPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData9fillNodes": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData9fillNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData11strokeNodes": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData11strokeNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData13currentRunner": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData13currentRunner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer8PathData23fillTextureProviderItem": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer8PathData23fillTextureProviderItem": [
+      "nothing", "address", "address"
+    ]
+  }
+}

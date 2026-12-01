@@ -15,18 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QSGDistanceFieldGlyphCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QRect
   from ..QtGui import QDistanceField, QRawFont, QRhiResourceUpdateBatch
   from . import QSGDefaultRenderContext
 else:
@@ -56,15 +58,16 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   -----------
 
   Every function of Qt's QSGRhiDistanceFieldGlyphCache that has a ritual and
-  that Python can call so far, 11 names in all: 'storeGlyphs',
+  that Python can call so far, 14 names in all: 'storeGlyphs',
   'useTextureResizeWorkaround', 'createFullSizeTextures', 'isActive',
   'maxTextureSize', 'setMaxTextureCount', 'maxTextureCount',
   'commitResourceUpdates', 'eightBitFormatIsAlphaSwizzled',
-  'screenSpaceDerivativesSupported', 'loadPregeneratedCache'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSGRhiDistanceFieldGlyphCache that Python can read are attributes, 5 in
+  'screenSpaceDerivativesSupported', 'loadPregeneratedCache',
+  'createTexture', 'resizeTexture', 'textureInfo'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGRhiDistanceFieldGlyphCache that Python can read are attributes, 6 in
   all: 'm_rc', 'm_rhi', 'm_maxTextureSize', 'm_maxTextureCount',
-  'm_areaAllocator'; see the section 'NAMESPACE'.
+  'm_areaAllocator', 'm_textures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,21 +83,6 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   - Qt's 'void QSGRhiDistanceFieldGlyphCache::releaseGlyphs(const
     QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
     yet.
-  - Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
-    *texInfo, int width, int height, const void *pixels)': names
-    'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class
-    yet.
-  - Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
-    *texInfo, int width, int height)': names
-    'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class
-    yet.
-  - Qt's 'void QSGRhiDistanceFieldGlyphCache::resizeTexture(TextureInfo
-    *texInfo, int width, int height)': names
-    'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class
-    yet.
-  - Qt's 'TextureInfo *QSGRhiDistanceFieldGlyphCache::textureInfo(int
-    index)': gives 'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -107,10 +95,393 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGRhiDistanceFieldGlyphCache.
-  - Each name of Qt's QSGRhiDistanceFieldGlyphCache that has no cute function
-    yet, 'createTexture', 'resizeTexture', 'textureInfo', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QSGRhiDistanceFieldGlyphCache, each a class
+  #  in here as in C++.
+
+  class TextureInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSGRhiDistanceFieldGlyphCache::TextureInfo: a plain
+    Python object standing in front of one C++
+    QSGRhiDistanceFieldGlyphCache::TextureInfo.
+
+    C++ hands a QSGRhiDistanceFieldGlyphCache::TextureInfo around as a copy,
+    so every C++ QSGRhiDistanceFieldGlyphCache::TextureInfo behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSGRhiDistanceFieldGlyphCache::TextureInfo yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSGRhiDistanceFieldGlyphCache::TextureInfo that Python can read are
+    attributes, 5 in all: 'texture', 'size', 'allocatedArea', 'image',
+    'padding'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSGRhiDistanceFieldGlyphCache::TextureInfo::~TextureInfo()': the
+      destructor: Python removes its C++
+      QSGRhiDistanceFieldGlyphCache::TextureInfo by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSGRhiDistanceFieldGlyphCache::TextureInfo is created at the
+      first use, not by 'QSGRhiDistanceFieldGlyphCache::TextureInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSGRhiDistanceFieldGlyphCache::TextureInfo back
+      gives a copy the ritual made for Python, in a new cute
+      QSGRhiDistanceFieldGlyphCache::TextureInfo.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QRect = WAIT['QRect']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSGRhiDistanceFieldGlyphCache::TextureInfo'
+
+    #  What C++ makes a QSGRhiDistanceFieldGlyphCache::TextureInfo of,
+    #  unasked, where a QSGRhiDistanceFieldGlyphCache::TextureInfo is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QSGRhiDistanceFieldGlyphCache::TextureInfo is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('QRect',)
+
+    #  Qt's '~QSGRhiDistanceFieldGlyphCache::TextureInfo()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QSGRhiDistanceFieldGlyphCache::TextureInfo behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QSGRhiDistanceFieldGlyphCache::TextureInfo,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    texture = Field()
+    size = Field()
+    allocatedArea = Field()
+    image = Field()
+    padding = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @texture.GET
+    def _getTexture(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::texture'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::texture
+      address = self.uglySide.call(
+          'ritual_get_29QSGRhiDistanceFieldGlyphCache11TextureInfo7texture',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @size.GET
+    def _getSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::size' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGRhiDistanceFieldGlyphCache::TextureInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::size
+      address = self.uglySide.call(
+          'ritual_get_29QSGRhiDistanceFieldGlyphCache11TextureInfo4size',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @allocatedArea.GET
+    def _getAllocatedArea(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::allocatedArea' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QSGRhiDistanceFieldGlyphCache::TextureInfo. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::allocatedArea
+      address = self.uglySide.call(
+          'ritual_get_29QSGRhiDistanceFieldGlyphCache11TextureInfo13allocat'
+          'edArea',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @image.GET
+    def _getImage(self) -> QDistanceField:
+      """
+      Reads Qt's data member 'QDistanceField
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::image' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGRhiDistanceFieldGlyphCache::TextureInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QDistanceField
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::image
+      address = self.uglySide.call(
+          'ritual_get_29QSGRhiDistanceFieldGlyphCache11TextureInfo5image',
+      )
+      from ..QtGui import QDistanceField
+      return QDistanceField._cuteInside(address, self)
+
+    @padding.GET
+    def _getPadding(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::padding'.
+      """
+      #  reads the data member int
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::padding
+      return self.uglySide.call(
+          'ritual_get_29QSGRhiDistanceFieldGlyphCache11TextureInfo7padding',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @texture.SET
+    def _setTexture(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::texture'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('texture', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::texture
+      self.uglySide.call(
+          'ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo7texture',
+          self._addressOf(value),
+      )
+
+    @size.SET
+    def _setSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::size'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('size', value, QSize)
+      #  writes the data member QSize
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::size
+      self.uglySide.call(
+          'ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo4size',
+          self._valueOf(value),
+      )
+
+    @allocatedArea.SET
+    def _setAllocatedArea(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::allocatedArea'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('allocatedArea', value, QRect)
+      #  writes the data member QRect
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::allocatedArea
+      self.uglySide.call(
+          'ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo13allocat'
+          'edArea',
+          self._valueOf(value),
+      )
+
+    @image.SET
+    def _setImage(self, value: QDistanceField) -> None:
+      """
+      Writes Qt's data member 'QDistanceField
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::image'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QDistanceField
+      if not isinstance(value, QDistanceField):
+        raise TypeException('image', value, QDistanceField)
+      #  writes the data member QDistanceField
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::image
+      self.uglySide.call(
+          'ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo5image',
+          self._valueOf(value),
+      )
+
+    @padding.SET
+    def _setPadding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSGRhiDistanceFieldGlyphCache::TextureInfo::padding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('padding', value, int)
+      #  writes the data member int
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo::padding
+      self.uglySide.call(
+          'ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo7padding',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TextureInfo:
+      """
+      Gives a new QSGRhiDistanceFieldGlyphCache::TextureInfo made by Qt's
+      copy constructor: a C++ QSGRhiDistanceFieldGlyphCache::TextureInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSGRhiDistanceFieldGlyphCache.TextureInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureInfo:
+      """As '__copy__': C++ copies a QSGRhiDistanceFieldGlyphCache::TextureInfo whole."""
+      return QSGRhiDistanceFieldGlyphCache.TextureInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    @overload(QRect)
+    def __init__(self, preallocRect: Optional[QRect] = None) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const QRect
+      &preallocRect)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache-textureinfo.html
+
+      Parameters
+      ----------
+
+      preallocRect : Optional[QRect]
+        Passed on as a value: Qt reads the C++ QRect, which stays Python's
+        own. May be left out, as in Qt: a new 'QRect()' is then passed on.
+      """
+      #  QSGRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const QRect
+      #      &preallocRect)
+      if preallocRect is None:
+        from ..QtCore import QRect
+        preallocRect = QRect()
+      self._noteCreation(
+          QSGRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.call(
+              'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoC1ERK5Q'
+              'Rect',
+              self._valueOf(preallocRect),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSGRhiDistanceFieldGlyphCache.TextureInfo,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const
+      QSGRhiDistanceFieldGlyphCache::TextureInfo &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache-textureinfo.html
+
+      Parameters
+      ----------
+
+      other : QSGRhiDistanceFieldGlyphCache.TextureInfo
+        Passed on as a value: Qt reads the C++
+        QSGRhiDistanceFieldGlyphCache::TextureInfo, which stays Python's own.
+      """
+      #  QSGRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const
+      #      QSGRhiDistanceFieldGlyphCache::TextureInfo &other)
+      self._noteCreation(
+          QSGRhiDistanceFieldGlyphCache.TextureInfo, lambda: Rituals.call(
+              'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>': the list of
+  #  QSGRhiDistanceFieldGlyphCache::TextureInfo, which 'QList[TextureInfo]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QSGRhiDistanceFieldGlyphCache::TextureInfo.
+  QList.createKind(
+      TextureInfo, 'value',
+      make='ritual_list_make_QSGRhiDistanceFieldGlyphCache__TextureInfo',
+      add='ritual_list_add_QSGRhiDistanceFieldGlyphCache__TextureInfo',
+      size='ritual_list_size_QSGRhiDistanceFieldGlyphCache__TextureInfo',
+      at='ritual_list_at_QSGRhiDistanceFieldGlyphCache__TextureInfo',
+      drop='ritual_list_drop_QSGRhiDistanceFieldGlyphCache__TextureInfo',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +515,7 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   m_maxTextureSize = Field()
   m_maxTextureCount = Field()
   m_areaAllocator = Field()
+  m_textures = Field()
 
   #  Virtual Variables
 
@@ -214,6 +586,22 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
     )
     from . import QSGAreaAllocator
     return QSGAreaAllocator._cuteAt(address)
+
+  @m_textures.GET
+  def _getM_textures(self) -> QList[TextureInfo]:
+    """
+    Reads Qt's data member 'QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>
+    QSGRhiDistanceFieldGlyphCache::m_textures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<TextureInfo>
+    #      QSGRhiDistanceFieldGlyphCache::m_textures
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache10m_textures',
+    )
+    return QList[QSGRhiDistanceFieldGlyphCache.TextureInfo]._cuteInside(address, self)
 
   def useTextureResizeWorkaround(self) -> bool:
     """
@@ -404,6 +792,26 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
         self._addressOf(value),
     )
 
+  @m_textures.SET
+  def _setM_textures(self, value: QList[TextureInfo]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>
+    QSGRhiDistanceFieldGlyphCache::m_textures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGRhiDistanceFieldGlyphCache.TextureInfo](value)
+    if not isinstance(value, QList[QSGRhiDistanceFieldGlyphCache.TextureInfo]):
+      raise TypeException(
+          'm_textures', value, QList[QSGRhiDistanceFieldGlyphCache.TextureInfo])
+    #  writes the data member QList<TextureInfo>
+    #      QSGRhiDistanceFieldGlyphCache::m_textures
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache10m_textures',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setMaxTextureCount(self, max: int) -> None:
     """
@@ -575,56 +983,146 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
         self._valueOf(font),
     )
 
-  @staticmethod
-  def createTexture(*__, **_) -> Never:
+  @overload(TextureInfo, int, int)
+  @overload(NoneType, int, int)
+  def createTexture(
+      self,
+      texInfo: Optional[TextureInfo],
+      width: int,
+      height: int,
+  ) -> None:
     """
-    - Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
-      *texInfo, int width, int height, const void *pixels)': names
-      'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class
-      yet.
-    - Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
-      *texInfo, int width, int height)': names
-      'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class
-      yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiDistanceFieldGlyphCache.createTexture' has no cute function "
-        "yet. Qt's 'void "
-        "QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo *texInfo, "
-        "int width, int height, const void *pixels)': names "
-        "'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute "
-        "class yet. Qt's 'void "
-        "QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo *texInfo, "
-        "int width, int height)': names "
-        "'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
+    *texInfo, int width, int height)'.
 
-  @staticmethod
-  def resizeTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QSGRhiDistanceFieldGlyphCache::resizeTexture(TextureInfo
-    *texInfo, int width, int height)': names
-    'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiDistanceFieldGlyphCache.resizeTexture' has no cute function "
-        "yet. Qt's 'void "
-        "QSGRhiDistanceFieldGlyphCache::resizeTexture(TextureInfo *texInfo, "
-        "int width, int height)': names "
-        "'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute "
-        "class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#createTexture
 
-  @staticmethod
-  def textureInfo(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    texInfo : Optional[TextureInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
     """
-    Qt's 'TextureInfo *QSGRhiDistanceFieldGlyphCache::textureInfo(int
-    index)': gives 'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no
-    cute class yet.
+    #  void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
+    #      *texInfo, int width, int height)
+    self.uglySide.call(
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache13createTextureEPNS_11Text'
+        'ureInfoEii',
+        self._addressOf(texInfo), width, height,
+    )
+
+  @overload(TextureInfo, int, int, object)
+  @overload(NoneType, int, int, object)
+  def createTexture(
+      self,
+      texInfo: Optional[TextureInfo],
+      width: int,
+      height: int,
+      pixels: object,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QSGRhiDistanceFieldGlyphCache.textureInfo' has no cute function "
-        "yet. Qt's 'TextureInfo "
-        "*QSGRhiDistanceFieldGlyphCache::textureInfo(int index)': gives "
-        "'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
+    *texInfo, int width, int height, const void *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#createTexture
+
+    Parameters
+    ----------
+
+    texInfo : Optional[TextureInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    pixels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
+    #      *texInfo, int width, int height, const void *pixels)
+    pixels = self._memoryOf(pixels, None, False)
+    self.uglySide.call(
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache13createTextureEPNS_11Text'
+        'ureInfoEiiPKv',
+        self._addressOf(texInfo), width, height, pixels[0],
+    )
+
+  @overload(TextureInfo, int, int)
+  @overload(NoneType, int, int)
+  def resizeTexture(
+      self,
+      texInfo: Optional[TextureInfo],
+      width: int,
+      height: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGRhiDistanceFieldGlyphCache::resizeTexture(TextureInfo
+    *texInfo, int width, int height)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#resizeTexture
+
+    Parameters
+    ----------
+
+    texInfo : Optional[TextureInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+    """
+    #  void QSGRhiDistanceFieldGlyphCache::resizeTexture(TextureInfo
+    #      *texInfo, int width, int height)
+    self.uglySide.call(
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache13resizeTextureEPNS_11Text'
+        'ureInfoEii',
+        self._addressOf(texInfo), width, height,
+    )
+
+  @overload(int)
+  def textureInfo(self, index: int) -> Optional[TextureInfo]:
+    """
+    Calls Qt's 'TextureInfo *QSGRhiDistanceFieldGlyphCache::textureInfo(int
+    index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#textureInfo
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[TextureInfo]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  TextureInfo *QSGRhiDistanceFieldGlyphCache::textureInfo(int index)
+    address = self.uglySide.call(
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache11textureInfoEi', index,
+    )
+    return QSGRhiDistanceFieldGlyphCache.TextureInfo._cuteAt(address)

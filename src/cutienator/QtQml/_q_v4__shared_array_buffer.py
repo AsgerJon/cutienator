@@ -41,19 +41,11 @@ class SharedArrayBuffer(QV4.Object):
   -----------
 
   Every function of Qt's QV4::SharedArrayBuffer that has a ritual and that
-  Python can call so far, 10 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'defaultPrototype', 'arrayDataLength', 'constArrayData',
-  'hasSharedArrayData', 'hasDetachedArrayData', 'isSharedArrayBuffer'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::SharedArrayBuffer::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'char *QV4::SharedArrayBuffer::arrayData()': gives 'char', which has
-    no cute class yet.
+  Python can call so far, 12 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'defaultPrototype',
+  'arrayDataLength', 'arrayData', 'constArrayData', 'hasSharedArrayData',
+  'hasDetachedArrayData', 'isSharedArrayBuffer'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -80,6 +72,27 @@ class SharedArrayBuffer(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::SharedArrayBuffer::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sharedarraybuffer.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::SharedArrayBuffer::staticVTable()
+    address = Rituals.call(
+        'ritual_ZN3QV417SharedArrayBuffer12staticVTableEv',
+    )
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])
@@ -301,6 +314,23 @@ class SharedArrayBuffer(QV4.Object):
     """
     #  void QV4::SharedArrayBuffer::__dataTest()
     self.uglySide.call('ritual_ZN3QV417SharedArrayBuffer10__dataTestEv')
+
+  def arrayData(self) -> Optional[int]:
+    """
+    Calls Qt's 'char *QV4::SharedArrayBuffer::arrayData()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sharedarraybuffer.html#arrayData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QV4::SharedArrayBuffer::arrayData()
+    return self.uglySide.call('ritual_ZN3QV417SharedArrayBuffer9arrayDataEv')
 
   def hasSharedArrayData(self) -> bool:
     """

@@ -25,13 +25,17 @@ from ..occult import Rituals
 from . import QRhiCommandBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QRhiImplementation
+  from ..QtCore import QByteArray
+  from . import QImage, QRhiBufferData, QRhiImplementation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QImage = WAIT['QImage']
+  QRhiBufferData = WAIT['QRhiBufferData']
   QRhiImplementation = WAIT['QRhiImplementation']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,12 +55,13 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
   -----------
 
   Every function of Qt's QGles2CommandBuffer that has a ritual and that
-  Python can call so far, 4 names in all: 'destroy', 'resetCommands',
-  'resetState', 'resetCachedState'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QGles2CommandBuffer that Python can
-  read are attributes, 11 in all: 'currentPassResTrackerIndex',
-  'recordingPass', 'passNeedsResourceTracking', 'lastGpuTime',
-  'currentTarget', 'currentGraphicsPipeline', 'currentComputePipeline',
+  Python can call so far, 7 names in all: 'destroy', 'retainData',
+  'retainBufferData', 'retainImage', 'resetCommands', 'resetState',
+  'resetCachedState'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGles2CommandBuffer that Python can read are
+  attributes, 11 in all: 'currentPassResTrackerIndex', 'recordingPass',
+  'passNeedsResourceTracking', 'lastGpuTime', 'currentTarget',
+  'currentGraphicsPipeline', 'currentComputePipeline',
   'currentPipelineGeneration', 'currentGraphicsSrb', 'currentComputeSrb',
   'currentSrbGeneration'; see the section 'NAMESPACE'.
 
@@ -65,13 +70,6 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
 
   - Qt's 'QGles2CommandBuffer::~QGles2CommandBuffer()': the destructor:
     Python never removes a C++ QGles2CommandBuffer.
-  - Qt's 'const void *QGles2CommandBuffer::retainData(const QByteArray
-    &data)': gives 'void', which has no cute class yet.
-  - Qt's 'const uchar *QGles2CommandBuffer::retainBufferData(const
-    QRhiBufferData &data)': gives 'unsigned char', which has no cute class
-    yet.
-  - Qt's 'const void *QGles2CommandBuffer::retainImage(const QImage &image)':
-    gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGles2CommandBuffer.
-  - Each name of Qt's QGles2CommandBuffer that has no cute function yet,
-    'retainBufferData', 'retainData', 'retainImage', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGles2CommandBuffer, each a class in here as
@@ -2400,7 +2395,7 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
     No function of Qt's QGles2CommandBuffer::TextureUnitState yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QGles2CommandBuffer::TextureUnitState that Python can read are
-    attributes, 2 in all: 'psGeneration', 'texture'; see the section
+    attributes, 3 in all: 'ps', 'psGeneration', 'texture'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -2410,9 +2405,9 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       destructor: Python removes its C++
       QGles2CommandBuffer::TextureUnitState by it, and has no other use for
       it.
-    - Qt's 'reads the data member void *
-      QGles2CommandBuffer::TextureUnitState::ps': gives 'void', which has no
-      cute class yet.
+    - Qt's 'writes the data member void *
+      QGles2CommandBuffer::TextureUnitState::ps': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -2459,6 +2454,7 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
     #  itself, so a change made through it changes this object, as in C++.
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
+    ps = Field()
     psGeneration = Field()
     texture = Field()
 
@@ -2467,6 +2463,18 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ps.GET
+    def _getPs(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QGles2CommandBuffer::TextureUnitState::ps'.
+      """
+      #  reads the data member void *
+      #      QGles2CommandBuffer::TextureUnitState::ps
+      return self.uglySide.call(
+          'ritual_get_19QGles2CommandBuffer16TextureUnitState2ps',
+      )
 
     @psGeneration.GET
     def _getPsGeneration(self) -> int:
@@ -3053,6 +3061,95 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
       ritual = 'ritual_own_ZN19QGles2CommandBuffer7destroyEv'
     self.uglySide.call(ritual)
 
+  @overload(QByteArray)
+  def retainData(self, data: QByteArray) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QGles2CommandBuffer::retainData(const QByteArray
+    &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2commandbuffer.html#retainData
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QGles2CommandBuffer::retainData(const QByteArray &data)
+    return self.uglySide.call(
+        'ritual_ZN19QGles2CommandBuffer10retainDataERK10QByteArray',
+        self._valueOf(data),
+    )
+
+  @overload(QRhiBufferData)
+  def retainBufferData(self, data: QRhiBufferData) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QGles2CommandBuffer::retainBufferData(const
+    QRhiBufferData &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2commandbuffer.html#retainBufferData
+
+    Parameters
+    ----------
+
+    data : QRhiBufferData
+      Passed on as a value: Qt reads the C++ QRhiBufferData, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QGles2CommandBuffer::retainBufferData(const
+    #      QRhiBufferData &data)
+    return self.uglySide.call(
+        'ritual_ZN19QGles2CommandBuffer16retainBufferDataERK14QRhiBufferDat'
+        'a',
+        self._valueOf(data),
+    )
+
+  @overload(QImage)
+  def retainImage(self, image: QImage) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QGles2CommandBuffer::retainImage(const QImage
+    &image)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2commandbuffer.html#retainImage
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QGles2CommandBuffer::retainImage(const QImage &image)
+    return self.uglySide.call(
+        'ritual_ZN19QGles2CommandBuffer11retainImageERK6QImage',
+        self._valueOf(image),
+    )
+
   def resetCommands(self) -> None:
     """
     Calls Qt's 'void QGles2CommandBuffer::resetCommands()'.
@@ -3082,38 +3179,3 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
     """
     #  void QGles2CommandBuffer::resetCachedState()
     self.uglySide.call('ritual_ZN19QGles2CommandBuffer16resetCachedStateEv')
-
-  @staticmethod
-  def retainBufferData(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QGles2CommandBuffer::retainBufferData(const
-    QRhiBufferData &data)': gives 'unsigned char', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGles2CommandBuffer.retainBufferData' has no cute function yet. "
-        "Qt's 'const uchar *QGles2CommandBuffer::retainBufferData(const "
-        "QRhiBufferData &data)': gives 'unsigned char', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def retainData(*__, **_) -> Never:
-    """
-    Qt's 'const void *QGles2CommandBuffer::retainData(const QByteArray
-    &data)': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGles2CommandBuffer.retainData' has no cute function yet. Qt's "
-        "'const void *QGles2CommandBuffer::retainData(const QByteArray "
-        "&data)': gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def retainImage(*__, **_) -> Never:
-    """
-    Qt's 'const void *QGles2CommandBuffer::retainImage(const QImage &image)':
-    gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGles2CommandBuffer.retainImage' has no cute function yet. Qt's "
-        "'const void *QGles2CommandBuffer::retainImage(const QImage "
-        "&image)': gives 'void', which has no cute class yet.")

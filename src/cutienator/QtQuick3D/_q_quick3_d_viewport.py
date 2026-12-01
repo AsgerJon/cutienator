@@ -12,6 +12,7 @@ QQuick3DViewport binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -20,7 +21,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQuick import QQuickItem, QQuickShaderEffectSource
@@ -79,7 +80,7 @@ class QQuick3DViewport(QQuickItem):
   -----------
 
   Every function of Qt's QQuick3DViewport that has a ritual and that Python
-  can call so far, 79 names in all: 'metaObject', 'tr', 'camera',
+  can call so far, 80 names in all: 'metaObject', 'tr', 'camera',
   'environment', 'scene', 'importScene', 'renderMode', 'renderFormat',
   'renderStats', 'createRenderer', 'isTextureProvider', 'textureProvider',
   'releaseResources', 'mapFrom3DScene', 'mapTo3DScene', 'pick', 'pickSubset',
@@ -98,16 +99,16 @@ class QQuick3DViewport(QQuickItem):
   'environmentChanged', 'sceneChanged', 'importSceneChanged',
   'renderModeChanged', 'renderFormatChanged', 'explicitTextureWidthChanged',
   'explicitTextureHeightChanged', 'effectiveTextureSizeChanged',
-  'renderOverridesChanged', 'getRenderer', 'updateDynamicTextures',
-  'setupOffscreenRenderer', 'setupInlineRenderer', 'setupDirectRenderer',
-  'checkIsVisible', 'internalPick', 'getSubSceneRootItem',
-  'processPickResult', 'findFrontendNode', 'findChildSceneManager',
-  'updateSceneManagerForImportScene'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QQuick3DViewport that Python can
-  read are attributes, 26 in all: 'm_camera', 'm_environment', 'm_sceneRoot',
-  'm_importScene', 'm_node', 'm_renderNode', 'm_directRenderer',
-  'm_renderModeDirty', 'm_renderMode', 'm_renderFormat',
-  'm_explicitTextureWidth', 'm_explicitTextureHeight',
+  'renderOverridesChanged', 'setMultiViewCameras', 'getRenderer',
+  'updateDynamicTextures', 'setupOffscreenRenderer', 'setupInlineRenderer',
+  'setupDirectRenderer', 'checkIsVisible', 'internalPick',
+  'getSubSceneRootItem', 'processPickResult', 'findFrontendNode',
+  'findChildSceneManager', 'updateSceneManagerForImportScene'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuick3DViewport that Python can read are attributes, 26 in all:
+  'm_camera', 'm_environment', 'm_sceneRoot', 'm_importScene', 'm_node',
+  'm_renderNode', 'm_directRenderer', 'm_renderModeDirty', 'm_renderMode',
+  'm_renderFormat', 'm_explicitTextureWidth', 'm_explicitTextureHeight',
   'm_effectiveTextureSize', 'm_widthMultiplier', 'm_heightMultiplier',
   'm_renderStats', 'm_enableInputProcessing', 'm_lightmapBaker',
   'm_extensions', 'm_extensionListDirty', 'm_isXrViewInstance',
@@ -127,9 +128,6 @@ class QQuick3DViewport(QQuickItem):
     Python has no way to take yet.
   - Qt's 'QQmlListProperty<QQuick3DObject> QQuick3DViewport::extensions()':
     gives a type Python has no way to take yet.
-  - Qt's 'void QQuick3DViewport::setMultiViewCameras(QQuick3DCamera
-    **firstCamera, int count)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QPair<QQuickItem *, QPointF>
     QQuick3DViewport::getItemAndPosition(const QSSGRenderPickResult
     &pickResult) const': gives a type Python has no way to take yet.
@@ -176,9 +174,8 @@ class QQuick3DViewport(QQuickItem):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DViewport that has no cute function yet, 'data',
     'extensions', 'forwardEventToSubscenes', 'getItemAndPosition',
-    'getNearestPickResult', 'getPickResults', 'processPickedObject',
-    'setMultiViewCameras', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getNearestPickResult', 'getPickResults', 'processPickedObject', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DViewport, each a class in here as in
@@ -216,6 +213,455 @@ class QQuick3DViewport(QQuickItem):
     DisableInternalPasses = 0x1
 
   RenderOverrides = RenderOverride
+
+  #  The classes Qt writes inside QQuick3DViewport, each a class in here as
+  #  in C++.
+
+  class SubsceneInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DViewport::SubsceneInfo: a plain Python
+    object standing in front of one C++ QQuick3DViewport::SubsceneInfo.
+
+    C++ hands a QQuick3DViewport::SubsceneInfo around as a copy, so every C++
+    QQuick3DViewport::SubsceneInfo behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DViewport::SubsceneInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DViewport::SubsceneInfo that Python can read are attributes, 1 in
+    all: 'obj'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DViewport::SubsceneInfo::~SubsceneInfo()': the destructor:
+      Python removes its C++ QQuick3DViewport::SubsceneInfo by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DViewport::SubsceneInfo is created at the first use, not
+      by 'QQuick3DViewport::SubsceneInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DViewport::SubsceneInfo back gives a copy
+      the ritual made for Python, in a new cute
+      QQuick3DViewport::SubsceneInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DViewport::SubsceneInfo'
+
+    #  Qt's '~QQuick3DViewport::SubsceneInfo()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuick3DViewport::SubsceneInfo behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QQuick3DViewport12SubsceneInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DViewport::SubsceneInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    obj = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @obj.GET
+    def _getObj(self) -> Optional[QQuick3DObject]:
+      """
+      Reads Qt's data member 'QQuick3DObject *
+      QQuick3DViewport::SubsceneInfo::obj'.
+      """
+      #  reads the data member QQuick3DObject *
+      #      QQuick3DViewport::SubsceneInfo::obj
+      address = self.uglySide.call(
+          'ritual_get_16QQuick3DViewport12SubsceneInfo3obj',
+      )
+      from . import QQuick3DObject
+      return QQuick3DObject._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @obj.SET
+    def _setObj(self, value: QQuick3DObject) -> None:
+      """
+      Writes Qt's data member 'QQuick3DObject *
+      QQuick3DViewport::SubsceneInfo::obj'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DObject
+      if not isinstance(value, (QQuick3DObject, NoneType)):
+        raise TypeException('obj', value, QQuick3DObject, NoneType)
+      #  writes the data member QQuick3DObject *
+      #      QQuick3DViewport::SubsceneInfo::obj
+      self.uglySide.call(
+          'ritual_set_16QQuick3DViewport12SubsceneInfo3obj',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SubsceneInfo:
+      """
+      Gives a new QQuick3DViewport::SubsceneInfo made by Qt's copy
+      constructor: a C++ QQuick3DViewport::SubsceneInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DViewport.SubsceneInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> SubsceneInfo:
+      """As '__copy__': C++ copies a QQuick3DViewport::SubsceneInfo whole."""
+      return QQuick3DViewport.SubsceneInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DViewport::SubsceneInfo::SubsceneInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dviewport-subsceneinfo.html#SubsceneInfo
+      """
+      #  QQuick3DViewport::SubsceneInfo::SubsceneInfo()
+      self._noteCreation(QQuick3DViewport.SubsceneInfo, lambda: Rituals.call(
+          'ritual_ZN16QQuick3DViewport12SubsceneInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DViewport.SubsceneInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DViewport::SubsceneInfo::SubsceneInfo(const
+      QQuick3DViewport::SubsceneInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dviewport-subsceneinfo.html#SubsceneInfo
+
+      Parameters
+      ----------
+
+      other : QQuick3DViewport.SubsceneInfo
+        Passed on as a value: Qt reads the C++
+        QQuick3DViewport::SubsceneInfo, which stays Python's own.
+      """
+      #  QQuick3DViewport::SubsceneInfo::SubsceneInfo(const
+      #      QQuick3DViewport::SubsceneInfo &other)
+      self._noteCreation(QQuick3DViewport.SubsceneInfo, lambda: Rituals.call(
+          'ritual_ZN16QQuick3DViewport12SubsceneInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class TouchState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuick3DViewport::TouchState: a plain Python object
+    standing in front of one C++ QQuick3DViewport::TouchState.
+
+    C++ hands a QQuick3DViewport::TouchState around as a copy, so every C++
+    QQuick3DViewport::TouchState behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuick3DViewport::TouchState yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DViewport::TouchState that Python can read are attributes, 3 in
+    all: 'target', 'position', 'isPressed'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuick3DViewport::TouchState::~TouchState()': the destructor:
+      Python removes its C++ QQuick3DViewport::TouchState by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuick3DViewport::TouchState is created at the first use, not
+      by 'QQuick3DViewport::TouchState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuick3DViewport::TouchState back gives a copy the
+      ritual made for Python, in a new cute QQuick3DViewport::TouchState.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuick3DViewport::TouchState'
+
+    #  Qt's '~QQuick3DViewport::TouchState()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuick3DViewport::TouchState behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QQuick3DViewport10TouchStateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuick3DViewport::TouchState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    target = Field()
+    position = Field()
+    isPressed = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @target.GET
+    def _getTarget(self) -> Optional[QQuickItem]:
+      """
+      Reads Qt's data member 'QQuickItem *
+      QQuick3DViewport::TouchState::target'.
+      """
+      #  reads the data member QQuickItem *
+      #      QQuick3DViewport::TouchState::target
+      address = self.uglySide.call(
+          'ritual_get_16QQuick3DViewport10TouchState6target',
+      )
+      from ..QtQuick import QQuickItem
+      return QQuickItem._cuteAt(address)
+
+    @position.GET
+    def _getPosition(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QQuick3DViewport::TouchState::position'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuick3DViewport::TouchState. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QQuick3DViewport::TouchState::position
+      address = self.uglySide.call(
+          'ritual_get_16QQuick3DViewport10TouchState8position',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @isPressed.GET
+    def _getIsPressed(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuick3DViewport::TouchState::isPressed'.
+      """
+      #  reads the data member bool QQuick3DViewport::TouchState::isPressed
+      return self.uglySide.call(
+          'ritual_get_16QQuick3DViewport10TouchState9isPressed',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @target.SET
+    def _setTarget(self, value: QQuickItem) -> None:
+      """
+      Writes Qt's data member 'QQuickItem *
+      QQuick3DViewport::TouchState::target'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuickItem
+      if not isinstance(value, (QQuickItem, NoneType)):
+        raise TypeException('target', value, QQuickItem, NoneType)
+      #  writes the data member QQuickItem *
+      #      QQuick3DViewport::TouchState::target
+      self.uglySide.call(
+          'ritual_set_16QQuick3DViewport10TouchState6target',
+          self._addressOf(value),
+      )
+
+    @position.SET
+    def _setPosition(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QQuick3DViewport::TouchState::position'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('position', value, QPointF)
+      #  writes the data member QPointF
+      #      QQuick3DViewport::TouchState::position
+      self.uglySide.call(
+          'ritual_set_16QQuick3DViewport10TouchState8position',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @isPressed.SET
+    def _setIsPressed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuick3DViewport::TouchState::isPressed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isPressed', value, bool)
+      #  writes the data member bool QQuick3DViewport::TouchState::isPressed
+      self.uglySide.call(
+          'ritual_set_16QQuick3DViewport10TouchState9isPressed', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TouchState:
+      """
+      Gives a new QQuick3DViewport::TouchState made by Qt's copy constructor:
+      a C++ QQuick3DViewport::TouchState of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuick3DViewport.TouchState(self)
+
+    def __deepcopy__(self, memo: dict) -> TouchState:
+      """As '__copy__': C++ copies a QQuick3DViewport::TouchState whole."""
+      return QQuick3DViewport.TouchState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DViewport::TouchState::TouchState()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dviewport-touchstate.html#TouchState
+      """
+      #  QQuick3DViewport::TouchState::TouchState()
+      self._noteCreation(QQuick3DViewport.TouchState, lambda: Rituals.call(
+          'ritual_ZN16QQuick3DViewport10TouchStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DViewport.TouchState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DViewport::TouchState::TouchState(const
+      QQuick3DViewport::TouchState &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dviewport-touchstate.html#TouchState
+
+      Parameters
+      ----------
+
+      other : QQuick3DViewport.TouchState
+        Passed on as a value: Qt reads the C++ QQuick3DViewport::TouchState,
+        which stays Python's own.
+      """
+      #  QQuick3DViewport::TouchState::TouchState(const
+      #      QQuick3DViewport::TouchState &other)
+      self._noteCreation(QQuick3DViewport.TouchState, lambda: Rituals.call(
+          'ritual_ZN16QQuick3DViewport10TouchStateC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,6 +749,14 @@ class QQuick3DViewport(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DViewport'
+  #  The signals Qt declares in QQuick3DViewport, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'cameraChanged', 'environmentChanged', 'sceneChanged',
+      'importSceneChanged', 'renderModeChanged', 'renderFormatChanged',
+      'explicitTextureWidthChanged', 'explicitTextureHeightChanged',
+      'effectiveTextureSizeChanged', 'renderOverridesChanged',
+  )
 
   #  A C++ QQuick3DViewport Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2234,6 +2688,37 @@ class QQuick3DViewport(QQuickItem):
         'ritual_ZN16QQuick3DViewport23setGlobalPickingEnabledEb', isEnabled,
     )
 
+  @overload(object, int)
+  def setMultiViewCameras(self, firstCamera: object, count: int) -> None:
+    """
+    Calls Qt's 'void QQuick3DViewport::setMultiViewCameras(QQuick3DCamera
+    **firstCamera, int count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dviewport.html#setMultiViewCameras
+
+    Parameters
+    ----------
+
+    firstCamera : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QQuick3DViewport::setMultiViewCameras(QQuick3DCamera
+    #      **firstCamera, int count)
+    firstCamera = self._memoryOf(firstCamera, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN16QQuick3DViewport19setMultiViewCamerasEPP14QQuick3DCamer'
+        'ai',
+        firstCamera[0], count,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3068,19 +3553,3 @@ class QQuick3DViewport(QQuickItem):
         "*event, QFlatMap<QQuickItem *, SubsceneInfo> &vistedSubscenes) "
         "const': names 'QFlatMap<QQuickItem *, "
         "QQuick3DViewport::SubsceneInfo>', which has no cute class yet.")
-
-  @staticmethod
-  def setMultiViewCameras(*__, **_) -> Never:
-    """
-    - Qt's 'void QQuick3DViewport::setMultiViewCameras(QQuick3DCamera
-      **firstCamera, int count)': takes a type Python has no way to hand over
-      yet.
-    - Qt's 'QQuick3DViewport::setMultiViewCameras': a template: a pattern and
-      no single function.
-    """
-    raise NotImplementedError(
-        "'QQuick3DViewport.setMultiViewCameras' has no cute function yet. "
-        "Qt's 'void QQuick3DViewport::setMultiViewCameras(QQuick3DCamera "
-        "**firstCamera, int count)': takes a type Python has no way to hand "
-        "over yet. Qt's 'QQuick3DViewport::setMultiViewCameras': a "
-        "template: a pattern and no single function.")

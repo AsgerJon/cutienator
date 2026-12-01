@@ -25,6 +25,7 @@ from . import QQuickContainerPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QObject
   from ..QtGui import QPalette, QPlatformMenuBar, QWindow
   from ..QtQuick import QQuickItem
   from . import QQuickMenu, QQuickMenuBar, QQuickMenuBarItem
@@ -32,6 +33,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObject = WAIT['QObject']
   QQuickItem = WAIT['QQuickItem']
   QQuickMenu = WAIT['QQuickMenu']
   QQuickMenuBar = WAIT['QQuickMenuBar']
@@ -55,7 +57,7 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   -----------
 
   Every function of Qt's QQuickMenuBarPrivate that has a ritual and that
-  Python can call so far, 31 names in all: 'q_func', 'get',
+  Python can call so far, 36 names in all: 'q_func', 'get',
   'createItemFromDelegate', 'createMenuBarItem', 'openCurrentMenu',
   'closeCurrentMenu', 'activateMenuItem', 'activateItem', 'activateNextItem',
   'activatePreviousItem', 'onItemHovered', 'onItemTriggered',
@@ -64,10 +66,12 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   'nativeHandle', 'useNativeMenuBar', 'useNativeMenu',
   'syncNativeMenuBarVisible', 'createNativeMenuBar', 'removeNativeMenuBar',
   'getContentWidth', 'getContentHeight', 'itemImplicitWidthChanged',
-  'itemImplicitHeightChanged', 'defaultPalette'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QQuickMenuBarPrivate
-  that Python can read are attributes, 4 in all: 'closingCurrentMenu',
-  'altPressed', 'currentMenuOpen', 'delegate'; see the section 'NAMESPACE'.
+  'itemImplicitHeightChanged', 'contentData_append', 'menus_append',
+  'menus_count', 'menus_at', 'menus_clear', 'defaultPalette'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickMenuBarPrivate that Python can read are attributes, 4 in all:
+  'closingCurrentMenu', 'altPressed', 'currentMenuOpen', 'delegate'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,24 +82,6 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QObject> QQuickMenuBarPrivate::contentData()':
     gives a type Python has no way to take yet.
-  - Qt's 'void
-    QQuickMenuBarPrivate::contentData_append(QQmlListProperty<QObject> *prop,
-    QObject *obj)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuickMenuBarPrivate::menus_append(QQmlListProperty<QQuickMenu> *prop,
-    QQuickMenu *obj)': names 'QQmlListProperty<QQuickMenu>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QQuickMenuBarPrivate::menus_count(QQmlListProperty<QQuickMenu> *prop)':
-    names 'QQmlListProperty<QQuickMenu>', which has no cute class yet.
-  - Qt's 'QQuickMenu
-    *QQuickMenuBarPrivate::menus_at(QQmlListProperty<QQuickMenu> *prop,
-    qsizetype index)': names 'QQmlListProperty<QQuickMenu>', which has no
-    cute class yet.
-  - Qt's 'void QQuickMenuBarPrivate::menus_clear(QQmlListProperty<QQuickMenu>
-    *prop)': names 'QQmlListProperty<QQuickMenu>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -109,8 +95,8 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     is as in C++.
   - Python never removes the C++ QQuickMenuBarPrivate.
   - Each name of Qt's QQuickMenuBarPrivate that has no cute function yet,
-    'menus', 'menus_append', 'menus_at', 'menus_clear', 'menus_count', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'menus', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +136,173 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
         CuteMixin._addressOf(menuBar),
     )
     return QQuickMenuBarPrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def contentData_append(
+      prop: Optional[int],
+      obj: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickMenuBarPrivate::contentData_append(QQmlListProperty<QObject> *prop,
+    QObject *obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenubarprivate.html#contentData_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    obj : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void
+    #      QQuickMenuBarPrivate::contentData_append(QQmlListProperty<QObject>
+    #      *prop, QObject *obj)
+    Rituals.call(
+        'ritual_ZN20QQuickMenuBarPrivate18contentData_appendEP16QQmlListPro'
+        'pertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(obj, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int, QQuickMenu)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuickMenu)
+  @overload(NoneType, NoneType)
+  def menus_append(prop: Optional[int], obj: Optional[QQuickMenu]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickMenuBarPrivate::menus_append(QQmlListProperty<QQuickMenu> *prop,
+    QQuickMenu *obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenubarprivate.html#menus_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickMenu>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    obj : Optional[QQuickMenu]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickMenuBarPrivate::menus_append(QQmlListProperty<QQuickMenu>
+    #      *prop, QQuickMenu *obj)
+    Rituals.call(
+        'ritual_ZN20QQuickMenuBarPrivate12menus_appendEP16QQmlListPropertyI'
+        '10QQuickMenuEPS1_',
+        prop, CuteMixin._addressOf(obj),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def menus_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickMenuBarPrivate::menus_count(QQmlListProperty<QQuickMenu> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenubarprivate.html#menus_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickMenu>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QQuickMenuBarPrivate::menus_count(QQmlListProperty<QQuickMenu>
+    #      *prop)
+    return Rituals.call(
+        'ritual_ZN20QQuickMenuBarPrivate11menus_countEP16QQmlListPropertyI1'
+        '0QQuickMenuE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def menus_at(prop: Optional[int], index: int) -> Optional[QQuickMenu]:
+    """
+    Calls Qt's 'QQuickMenu
+    *QQuickMenuBarPrivate::menus_at(QQmlListProperty<QQuickMenu> *prop,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmenubarprivate.html#menus_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickMenu>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickMenu]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickMenu
+    #      *QQuickMenuBarPrivate::menus_at(QQmlListProperty<QQuickMenu>
+    #      *prop, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN20QQuickMenuBarPrivate8menus_atEP16QQmlListPropertyI10QQu'
+        'ickMenuEx',
+        prop, index,
+    )
+    from . import QQuickMenu
+    return QQuickMenu._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def menus_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickMenuBarPrivate::menus_clear(QQmlListProperty<QQuickMenu> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenubarprivate.html#menus_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QQuickMenu>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuickMenuBarPrivate::menus_clear(QQmlListProperty<QQuickMenu>
+    #      *prop)
+    Rituals.call(
+        'ritual_ZN20QQuickMenuBarPrivate11menus_clearEP16QQmlListPropertyI1'
+        '0QQuickMenuE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -913,61 +1066,3 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
         "'QQuickMenuBarPrivate.menus' has no cute function yet. Qt's "
         "'QQmlListProperty<QQuickMenu> QQuickMenuBarPrivate::menus()': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def menus_append(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickMenuBarPrivate::menus_append(QQmlListProperty<QQuickMenu> *prop,
-    QQuickMenu *obj)': names 'QQmlListProperty<QQuickMenu>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuBarPrivate.menus_append' has no cute function yet. Qt's "
-        "'void "
-        "QQuickMenuBarPrivate::menus_append(QQmlListProperty<QQuickMenu> "
-        "*prop, QQuickMenu *obj)': names 'QQmlListProperty<QQuickMenu>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def menus_at(*__, **_) -> Never:
-    """
-    Qt's 'QQuickMenu
-    *QQuickMenuBarPrivate::menus_at(QQmlListProperty<QQuickMenu> *prop,
-    qsizetype index)': names 'QQmlListProperty<QQuickMenu>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuBarPrivate.menus_at' has no cute function yet. Qt's "
-        "'QQuickMenu "
-        "*QQuickMenuBarPrivate::menus_at(QQmlListProperty<QQuickMenu> "
-        "*prop, qsizetype index)': names 'QQmlListProperty<QQuickMenu>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def menus_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickMenuBarPrivate::menus_clear(QQmlListProperty<QQuickMenu>
-    *prop)': names 'QQmlListProperty<QQuickMenu>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuBarPrivate.menus_clear' has no cute function yet. Qt's "
-        "'void "
-        "QQuickMenuBarPrivate::menus_clear(QQmlListProperty<QQuickMenu> "
-        "*prop)': names 'QQmlListProperty<QQuickMenu>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def menus_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickMenuBarPrivate::menus_count(QQmlListProperty<QQuickMenu> *prop)':
-    names 'QQmlListProperty<QQuickMenu>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMenuBarPrivate.menus_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuickMenuBarPrivate::menus_count(QQmlListProperty<QQuickMenu> "
-        "*prop)': names 'QQmlListProperty<QQuickMenu>', which has no cute "
-        "class yet.")

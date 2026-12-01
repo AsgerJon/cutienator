@@ -188,6 +188,21 @@ class QQuickControl(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickControl'
+  #  The signals Qt declares in QQuickControl, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'fontChanged', 'availableWidthChanged', 'availableHeightChanged',
+      'paddingChanged', 'topPaddingChanged', 'leftPaddingChanged',
+      'rightPaddingChanged', 'bottomPaddingChanged', 'spacingChanged',
+      'localeChanged', 'focusReasonChanged', 'mirroredChanged',
+      'visualFocusChanged', 'hoveredChanged', 'hoverEnabledChanged',
+      'wheelEnabledChanged', 'backgroundChanged', 'contentItemChanged',
+      'baselineOffsetChanged', 'horizontalPaddingChanged',
+      'verticalPaddingChanged', 'implicitContentWidthChanged',
+      'implicitContentHeightChanged', 'implicitBackgroundWidthChanged',
+      'implicitBackgroundHeightChanged', 'topInsetChanged',
+      'leftInsetChanged', 'rightInsetChanged', 'bottomInsetChanged',
+  )
 
   #  A C++ QQuickControl Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

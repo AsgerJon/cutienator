@@ -17,9 +17,6 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class DynamicFunctionObjectSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObjectOffsetStruct):
   """
@@ -45,8 +42,7 @@ class DynamicFunctionObjectSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.DynamicF
   What has no ritual
   ------------------
 
-  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 1 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -59,9 +55,6 @@ class DynamicFunctionObjectSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.DynamicF
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::DynamicFunctionObjectSizeStruct.
-  - Each name of Qt's QV4::Heap::DynamicFunctionObjectSizeStruct that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,20 +106,6 @@ class DynamicFunctionObjectSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.DynamicF
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::DynamicFunctionObjectSizeStruct::
-    DynamicFunctionObjectSizeStruct()': the compiler refuses its ritual as it
-    would be written here: call to deleted function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.DynamicFunctionObjectSizeStruct.__init__' has no cute "
-        "function yet. Qt's "
-        "'QV4::Heap::DynamicFunctionObjectSizeStruct::DynamicFunctionObjectS"
-        "izeStruct()': the compiler refuses its ritual as it would be "
-        "written here: call to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

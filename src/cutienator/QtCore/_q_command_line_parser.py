@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -49,15 +50,14 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
   'value', 'values', 'positionalArguments', 'optionNames',
   'unknownOptionNames', 'showVersion', 'showHelp', 'helpText',
   'showMessageAndExit'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QCommandLineParser that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCommandLineParser::~QCommandLineParser()': the destructor: Python
     never removes a C++ QCommandLineParser.
-  - Qt's 'reads the data member QCommandLineParserPrivate *const
-    QCommandLineParser::d': gives 'QCommandLineParserPrivate', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -209,12 +209,28 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCommandLineParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QCommandLineParserPrivate *
+    QCommandLineParser::d'.
+    """
+    #  reads the data member QCommandLineParserPrivate *const
+    #      QCommandLineParser::d
+    return self.uglySide.call('ritual_get_18QCommandLineParser1d')
 
   def applicationDescription(self) -> str:
     """

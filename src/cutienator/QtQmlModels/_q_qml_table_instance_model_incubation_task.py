@@ -61,7 +61,7 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on 'QQDMIncubationTask.
+  1 of the 3 functions Qt declares: 1 leans on 'QQmlListCompositor.
 
   What to expect
   --------------
@@ -206,11 +206,14 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
     """
     #  void QQmlTableInstanceModelIncubationTask::setInitialState(QObject
     #      *object)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN36QQmlTableInstanceModelIncubationTask15setInitialStateEP'
-        '7QObject',
-        self._addressOf(object, 'QObject'),
-    )
+        '7QObject')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN36QQmlTableInstanceModelIncubationTask15setInitialS'
+          'tateEP7QObject')
+    self.uglySide.call(ritual, self._addressOf(object, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,10 +234,10 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
     QQmlTableInstanceModelIncubationTask(QQmlTableInstanceModel
     *tableInstanceModel, QQmlDelegateModelItem *modelItemToIncubate,
     IncubationMode mode)': leans on
-    'QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelItem*,
-    QObject*, QQmlDelegateModel::DelegateModelAccess)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, int,
+    QQmlListCompositor::Group, unsigned int,
+    QList<QQmlListCompositor::Remove>*)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlTableInstanceModelIncubationTask.__init__' has no cute "
@@ -243,10 +246,11 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
         "tionTask(QQmlTableInstanceModel *tableInstanceModel, "
         "QQmlDelegateModelItem *modelItemToIncubate, IncubationMode mode)': "
         "leans on "
-        "'QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModel"
-        "Item*, QObject*, QQmlDelegateModel::DelegateModelAccess)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "'QQmlListCompositor::clearFlags(QQmlListCompositor::Group, int, "
+        "int, QQmlListCompositor::Group, unsigned int, "
+        "QList<QQmlListCompositor::Remove>*)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

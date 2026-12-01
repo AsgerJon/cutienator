@@ -648,6 +648,12 @@ class QAbstractCameraController(Qt3DCore.QEntity):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QAbstractCameraController'
+  #  The signals Qt declares in Qt3DExtras::QAbstractCameraController, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'cameraChanged', 'linearSpeedChanged', 'lookSpeedChanged',
+      'accelerationChanged', 'decelerationChanged',
+  )
 
   #  What C++ makes a Qt3DExtras::QAbstractCameraController of, unasked,
   #  where a Qt3DExtras::QAbstractCameraController is taken: the one argument

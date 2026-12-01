@@ -14,6 +14,8 @@
 //  Only a class built on QGraphicsPolygonItem may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
 struct OwnQGraphicsPolygonItem : QGraphicsPolygonItem {
+  using QGraphicsPolygonItem::supportsExtension;
+  using QGraphicsPolygonItem::setExtension;
   using QGraphicsPolygonItem::extension;
 };
 
@@ -42,31 +44,31 @@ typedef const QPainterPath * (*CuteQGraphicsPolygonItemCall5)(const void *, int 
 typedef int (*CuteQGraphicsPolygonItemCall6)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQGraphicsPolygonItemCall7)(const void *, const QVariant *, int *);
+typedef bool (*CuteQGraphicsPolygonItemCall7)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall8)(const void *, int, int *);
+typedef void (*CuteQGraphicsPolygonItemCall8)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQGraphicsPolygonItemCall9)(const void *, const QGraphicsItem *, int, int *);
+typedef const QVariant * (*CuteQGraphicsPolygonItemCall9)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQGraphicsPolygonItemCall10)(const void *, const QPainterPath *, int, int *);
+typedef void (*CuteQGraphicsPolygonItemCall10)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQGraphicsPolygonItemCall11)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef bool (*CuteQGraphicsPolygonItemCall11)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQGraphicsPolygonItemCall12)(const void *, QEvent *, int *);
+typedef bool (*CuteQGraphicsPolygonItemCall12)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall13)(const void *, QGraphicsSceneContextMenuEvent *, int *);
+typedef bool (*CuteQGraphicsPolygonItemCall13)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall14)(const void *, QGraphicsSceneDragDropEvent *, int *);
+typedef bool (*CuteQGraphicsPolygonItemCall14)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall15)(const void *, QGraphicsSceneDragDropEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall15)(const void *, QGraphicsSceneContextMenuEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQGraphicsPolygonItemCall16)(const void *, QGraphicsSceneDragDropEvent *, int *);
@@ -75,31 +77,31 @@ typedef void (*CuteQGraphicsPolygonItemCall16)(const void *, QGraphicsSceneDragD
 typedef void (*CuteQGraphicsPolygonItemCall17)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall18)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall18)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall19)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall19)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall20)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall20)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall21)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall21)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQGraphicsPolygonItemCall22)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall23)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall23)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall24)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall24)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall25)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall25)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall26)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall26)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQGraphicsPolygonItemCall27)(const void *, QGraphicsSceneMouseEvent *, int *);
@@ -108,21 +110,27 @@ typedef void (*CuteQGraphicsPolygonItemCall27)(const void *, QGraphicsSceneMouse
 typedef void (*CuteQGraphicsPolygonItemCall28)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall29)(const void *, QGraphicsSceneWheelEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall29)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsPolygonItemCall30)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall30)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQGraphicsPolygonItemCall31)(const void *, int, int *);
+typedef void (*CuteQGraphicsPolygonItemCall31)(const void *, QGraphicsSceneWheelEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQGraphicsPolygonItemCall32)(const void *, int, const QVariant *, int *);
+typedef void (*CuteQGraphicsPolygonItemCall32)(const void *, QInputMethodEvent *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteQGraphicsPolygonItemCall33)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteQGraphicsPolygonItemCall34)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsPolygonItem : public QGraphicsPolygonItem {
 public:
   using QGraphicsPolygonItem::QGraphicsPolygonItem;
-  void *taken[33] = {};
+  void *taken[35] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -168,158 +176,170 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
       taken[32] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+      taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -423,12 +443,42 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsPolygonItem::extension(const QVariant &variant)
+  //  bool QGraphicsPolygonItem::supportsExtension(Extension extension)
   //      const
-  QVariant extension(const QVariant &variant) const override {
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[7]) {
       int handled = 0;
       CuteQGraphicsPolygonItemCall7 call = reinterpret_cast<CuteQGraphicsPolygonItemCall7>(taken[7]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsPolygonItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsPolygonItem::setExtension(Extension extension, const
+  //      QVariant &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQGraphicsPolygonItemCall8 call = reinterpret_cast<CuteQGraphicsPolygonItemCall8>(taken[8]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsPolygonItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsPolygonItem::extension(const QVariant &variant)
+  //      const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQGraphicsPolygonItemCall9 call = reinterpret_cast<CuteQGraphicsPolygonItemCall9>(taken[9]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }
@@ -439,9 +489,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall8 call = reinterpret_cast<CuteQGraphicsPolygonItemCall8>(taken[8]);
+      CuteQGraphicsPolygonItemCall10 call = reinterpret_cast<CuteQGraphicsPolygonItemCall10>(taken[10]);
       call(this, phase, &handled);
       if (handled) return;
     }
@@ -455,9 +505,9 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall9 call = reinterpret_cast<CuteQGraphicsPolygonItemCall9>(taken[9]);
+      CuteQGraphicsPolygonItemCall11 call = reinterpret_cast<CuteQGraphicsPolygonItemCall11>(taken[11]);
       bool given = call(this, other, static_cast<int>(mode), &handled);
       if (handled) return given;
     }
@@ -471,9 +521,9 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall10 call = reinterpret_cast<CuteQGraphicsPolygonItemCall10>(taken[10]);
+      CuteQGraphicsPolygonItemCall12 call = reinterpret_cast<CuteQGraphicsPolygonItemCall12>(taken[12]);
       bool given = call(this, &path, static_cast<int>(mode), &handled);
       if (handled) return given;
     }
@@ -485,9 +535,9 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall11 call = reinterpret_cast<CuteQGraphicsPolygonItemCall11>(taken[11]);
+      CuteQGraphicsPolygonItemCall13 call = reinterpret_cast<CuteQGraphicsPolygonItemCall13>(taken[13]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -498,9 +548,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall12 call = reinterpret_cast<CuteQGraphicsPolygonItemCall12>(taken[12]);
+      CuteQGraphicsPolygonItemCall14 call = reinterpret_cast<CuteQGraphicsPolygonItemCall14>(taken[14]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -512,9 +562,9 @@ public:
   //  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
   //      *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
-    if (taken[13]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall13 call = reinterpret_cast<CuteQGraphicsPolygonItemCall13>(taken[13]);
+      CuteQGraphicsPolygonItemCall15 call = reinterpret_cast<CuteQGraphicsPolygonItemCall15>(taken[15]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -526,9 +576,9 @@ public:
   //  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[14]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall14 call = reinterpret_cast<CuteQGraphicsPolygonItemCall14>(taken[14]);
+      CuteQGraphicsPolygonItemCall16 call = reinterpret_cast<CuteQGraphicsPolygonItemCall16>(taken[16]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -540,9 +590,9 @@ public:
   //  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[15]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall15 call = reinterpret_cast<CuteQGraphicsPolygonItemCall15>(taken[15]);
+      CuteQGraphicsPolygonItemCall17 call = reinterpret_cast<CuteQGraphicsPolygonItemCall17>(taken[17]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -553,9 +603,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[16]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall16 call = reinterpret_cast<CuteQGraphicsPolygonItemCall16>(taken[16]);
+      CuteQGraphicsPolygonItemCall18 call = reinterpret_cast<CuteQGraphicsPolygonItemCall18>(taken[18]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -566,9 +616,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[17]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall17 call = reinterpret_cast<CuteQGraphicsPolygonItemCall17>(taken[17]);
+      CuteQGraphicsPolygonItemCall19 call = reinterpret_cast<CuteQGraphicsPolygonItemCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -579,9 +629,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[18]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall18 call = reinterpret_cast<CuteQGraphicsPolygonItemCall18>(taken[18]);
+      CuteQGraphicsPolygonItemCall20 call = reinterpret_cast<CuteQGraphicsPolygonItemCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -592,9 +642,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[19]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall19 call = reinterpret_cast<CuteQGraphicsPolygonItemCall19>(taken[19]);
+      CuteQGraphicsPolygonItemCall21 call = reinterpret_cast<CuteQGraphicsPolygonItemCall21>(taken[21]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -605,9 +655,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[20]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall20 call = reinterpret_cast<CuteQGraphicsPolygonItemCall20>(taken[20]);
+      CuteQGraphicsPolygonItemCall22 call = reinterpret_cast<CuteQGraphicsPolygonItemCall22>(taken[22]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -618,9 +668,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[21]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall21 call = reinterpret_cast<CuteQGraphicsPolygonItemCall21>(taken[21]);
+      CuteQGraphicsPolygonItemCall23 call = reinterpret_cast<CuteQGraphicsPolygonItemCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -631,9 +681,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[22]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall22 call = reinterpret_cast<CuteQGraphicsPolygonItemCall22>(taken[22]);
+      CuteQGraphicsPolygonItemCall24 call = reinterpret_cast<CuteQGraphicsPolygonItemCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -644,9 +694,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[23]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall23 call = reinterpret_cast<CuteQGraphicsPolygonItemCall23>(taken[23]);
+      CuteQGraphicsPolygonItemCall25 call = reinterpret_cast<CuteQGraphicsPolygonItemCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -657,9 +707,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[24]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall24 call = reinterpret_cast<CuteQGraphicsPolygonItemCall24>(taken[24]);
+      CuteQGraphicsPolygonItemCall26 call = reinterpret_cast<CuteQGraphicsPolygonItemCall26>(taken[26]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -670,9 +720,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[25]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall25 call = reinterpret_cast<CuteQGraphicsPolygonItemCall25>(taken[25]);
+      CuteQGraphicsPolygonItemCall27 call = reinterpret_cast<CuteQGraphicsPolygonItemCall27>(taken[27]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -683,9 +733,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[26]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall26 call = reinterpret_cast<CuteQGraphicsPolygonItemCall26>(taken[26]);
+      CuteQGraphicsPolygonItemCall28 call = reinterpret_cast<CuteQGraphicsPolygonItemCall28>(taken[28]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -697,9 +747,9 @@ public:
   //  void QGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[27]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall27 call = reinterpret_cast<CuteQGraphicsPolygonItemCall27>(taken[27]);
+      CuteQGraphicsPolygonItemCall29 call = reinterpret_cast<CuteQGraphicsPolygonItemCall29>(taken[29]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -711,9 +761,9 @@ public:
   //  void QGraphicsItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[28]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall28 call = reinterpret_cast<CuteQGraphicsPolygonItemCall28>(taken[28]);
+      CuteQGraphicsPolygonItemCall30 call = reinterpret_cast<CuteQGraphicsPolygonItemCall30>(taken[30]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -724,9 +774,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
-    if (taken[29]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall29 call = reinterpret_cast<CuteQGraphicsPolygonItemCall29>(taken[29]);
+      CuteQGraphicsPolygonItemCall31 call = reinterpret_cast<CuteQGraphicsPolygonItemCall31>(taken[31]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -737,9 +787,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[30]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall30 call = reinterpret_cast<CuteQGraphicsPolygonItemCall30>(taken[30]);
+      CuteQGraphicsPolygonItemCall32 call = reinterpret_cast<CuteQGraphicsPolygonItemCall32>(taken[32]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -751,9 +801,9 @@ public:
   //  QVariant QGraphicsItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[31]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall31 call = reinterpret_cast<CuteQGraphicsPolygonItemCall31>(taken[31]);
+      CuteQGraphicsPolygonItemCall33 call = reinterpret_cast<CuteQGraphicsPolygonItemCall33>(taken[33]);
       const QVariant * given = call(this, static_cast<int>(query), &handled);
       if (handled && given) return *given;
     }
@@ -767,9 +817,9 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
-    if (taken[32]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQGraphicsPolygonItemCall32 call = reinterpret_cast<CuteQGraphicsPolygonItemCall32>(taken[32]);
+      CuteQGraphicsPolygonItemCall34 call = reinterpret_cast<CuteQGraphicsPolygonItemCall34>(taken[34]);
       const QVariant * given = call(this, static_cast<int>(change), &value, &handled);
       if (handled && given) return *given;
     }
@@ -998,6 +1048,36 @@ QVariant *ritual_own_ZNK20QGraphicsPolygonItem9extensionERK8QVariant(
   return new QVariant(
       static_cast<const OwnQGraphicsPolygonItem *>(self)->OwnQGraphicsPolygonItem::extension(
           *variant));
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  bool QGraphicsPolygonItem::supportsExtension(Extension extension) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK20QGraphicsPolygonItem17supportsExtensionEN13QGraphicsItem9ExtensionE(
+    const QGraphicsPolygonItem *self,
+    QGraphicsItem::Extension extension) {
+  return static_cast<const OwnQGraphicsPolygonItem *>(self)->OwnQGraphicsPolygonItem::supportsExtension(
+      extension);
+}
+
+//  void QGraphicsPolygonItem::setExtension(Extension extension, const
+//      QVariant &variant)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QGraphicsPolygonItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant(
+    QGraphicsPolygonItem *self,
+    QGraphicsItem::Extension extension,
+    const QVariant *variant) {
+  static_cast<OwnQGraphicsPolygonItem *>(self)->OwnQGraphicsPolygonItem::setExtension(
+      extension,
+      *variant);
 }
 
 #endif  // QT_CONFIG(graphicsview)

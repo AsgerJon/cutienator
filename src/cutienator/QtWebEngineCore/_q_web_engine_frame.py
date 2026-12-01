@@ -16,10 +16,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QSizeF, QUrl
   from ..QtQml import QJSValue
@@ -28,6 +28,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJSValue = WAIT['QJSValue']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
@@ -43,11 +47,11 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineFrame that has a ritual and that Python
-  can call so far, 11 names in all: 'isValid', 'name', 'htmlName',
+  can call so far, 12 names in all: 'isValid', 'name', 'htmlName',
   'children', 'url', 'size', 'isMainFrame', 'runJavaScript', 'printToPdf',
-  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QWebEngineFrame that Python can read are
-  attributes, 1 in all: 'm_id'; see the section 'NAMESPACE'.
+  '__eq__', '__ne__', 'runJavaScriptImpl'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QWebEngineFrame that Python
+  can read are attributes, 1 in all: 'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +67,6 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QWebEngineFrame::printToPdf(const std::function<void (const
     QByteArray &)> &callback)': names 'std::function<void (const QByteArray
     &)>', which has no cute class yet.
-  - Qt's 'void QWebEngineFrame::runJavaScriptImpl(const QString
-    &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)':
-    names 'QtPrivate::QSlotObjectBase', which has no cute class yet.
   - Qt's 'QWebEngineFrame::QWebEngineFrame(QWeakPointer<QtWebEngineCore::
     WebContentsAdapter> adapter, quint64 id)': takes a type Python has no way
     to hand over yet.
@@ -87,9 +88,6 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEngineFrame back gives a copy the ritual made for
     Python, in a new cute QWebEngineFrame.
-  - Each name of Qt's QWebEngineFrame that has no cute function yet,
-    'runJavaScriptImpl', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,19 +508,42 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
         self._valueOf(callback),
     )
 
-  @staticmethod
-  def runJavaScriptImpl(*__, **_) -> Never:
+  @overload(str, int, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, int, NoneType)
+  def runJavaScriptImpl(
+      self,
+      scriptSource: str,
+      worldId: int,
+      callback: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
     """
-    Qt's 'void QWebEngineFrame::runJavaScriptImpl(const QString
-    &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)':
-    names 'QtPrivate::QSlotObjectBase', which has no cute class yet.
+    Calls Qt's 'void QWebEngineFrame::runJavaScriptImpl(const QString
+    &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineframe.html#runJavaScriptImpl
+
+    Parameters
+    ----------
+
+    scriptSource : str
+      Passed on as it is: a QString is made of it for the call.
+
+    worldId : int
+      Passed on as it is.
+
+    callback : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QWebEngineFrame.runJavaScriptImpl' has no cute function yet. Qt's "
-        "'void QWebEngineFrame::runJavaScriptImpl(const QString "
-        "&scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase "
-        "*callback)': names 'QtPrivate::QSlotObjectBase', which has no cute "
-        "class yet.")
+    #  void QWebEngineFrame::runJavaScriptImpl(const QString &scriptSource,
+    #      quint32 worldId, QtPrivate::QSlotObjectBase *callback)
+    self.uglySide.call(
+        'ritual_ZN15QWebEngineFrame17runJavaScriptImplERK7QStringjPN9QtPriv'
+        'ate15QSlotObjectBaseE',
+        scriptSource, worldId, self._addressOf(callback,
+        'QtPrivate::QSlotObjectBase'),
+    )
 
 
 #  Qt's 'QList<QWebEngineFrame>': the list of QWebEngineFrame, which

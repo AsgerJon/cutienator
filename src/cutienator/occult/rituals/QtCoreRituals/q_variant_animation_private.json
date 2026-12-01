@@ -60,6 +60,28 @@
       "nothing",
       "address",
       "address"
+    ],
+    "ritual_ZN24QVariantAnimationPrivateC1Ev": ["address"],
+    "ritual_ZN24QVariantAnimationPrivate26_qt_property_easing_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN24QVariantAnimationPrivate28_qt_property_duration_offsetEv": [
+      "size_t"
+    ],
+    "ritual_ZN24QVariantAnimationPrivate13convertValuesEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QVariantAnimationPrivate12currentValue": [
+      "address", "address"
+    ],
+    "ritual_set_24QVariantAnimationPrivate12currentValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QVariantAnimationPrivate20defaultStartEndValue": [
+      "address", "address"
+    ],
+    "ritual_set_24QVariantAnimationPrivate20defaultStartEndValue": [
+      "nothing", "address", "address"
     ]
   }
 }

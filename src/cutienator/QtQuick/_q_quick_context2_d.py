@@ -62,18 +62,18 @@ class QQuickContext2D(QQuickCanvasContext):
   -----------
 
   Every function of Qt's QQuickContext2D that has a ritual and that Python
-  can call so far, 46 names in all: 'metaObject', 'contextNames', 'init',
+  can call so far, 47 names in all: 'metaObject', 'contextNames', 'init',
   'prepare', 'flush', 'thread', 'texture', 'toImage', 'v4value', 'v4Engine',
   'setV4Engine', 'canvas', 'buffer', 'bufferValid', 'popState', 'pushState',
   'reset', 'fill', 'clip', 'stroke', 'fillRect', 'strokeRect', 'clearRect',
   'drawText', 'scale', 'rotate', 'shear', 'translate', 'transform',
   'setTransform', 'beginPath', 'closePath', 'moveTo', 'lineTo',
   'quadraticCurveTo', 'bezierCurveTo', 'arcTo', 'rect', 'roundedRect',
-  'ellipse', 'text', 'arc', 'addArcTo', 'createTextGlyphs', 'surface',
-  'setGrabbedImage'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQuickContext2D that Python can read are attributes, 15 in all: 'state',
-  'm_canvas', 'm_buffer', 'm_path', 'm_fillStyle', 'm_strokeStyle',
+  'ellipse', 'text', 'arc', 'addArcTo', 'isPointInPath', 'createTextGlyphs',
+  'surface', 'setGrabbedImage'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QQuickContext2D that Python can read are attributes, 15 in all:
+  'state', 'm_canvas', 'm_buffer', 'm_path', 'm_fillStyle', 'm_strokeStyle',
   'm_v4path', 'm_v4engine', 'm_v4value', 'm_texture', 'm_renderTarget',
   'm_renderStrategy', 'm_thread', 'm_grabbedImage', 'm_grabbed'; see the
   section 'NAMESPACE'.
@@ -87,15 +87,16 @@ class QQuickContext2D(QQuickCanvasContext):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickContext2D::~QQuickContext2D()': the destructor: Python never
     removes a C++ QQuickContext2D.
+  - Qt's 'QQmlRefPointer<QQuickCanvasPixmap>
+    QQuickContext2D::createPixmap(const QUrl &url, QSizeF sourceSize)': gives
+    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  9 of the 58 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
+  7 of the 58 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
   'QQuickContext2D; 1 cannot be called and cannot be called through the
-  meta-object and cannot be copied; 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QQuickCanvasItem.
+  meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -112,8 +113,8 @@ class QQuickContext2D(QQuickCanvasContext):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickContext2D that has no cute function yet,
-    '__init__', 'createPixmap', 'isPointInPath', 'sync', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createPixmap', 'sync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickContext2D, each a class in here as in
@@ -1389,6 +1390,27 @@ class QQuickContext2D(QQuickCanvasContext):
     #  bool QQuickContext2D::bufferValid() const
     return self.uglySide.call('ritual_ZNK15QQuickContext2D11bufferValidEv')
 
+  @overload(float, float)
+  def isPointInPath(self, x: float, y: float) -> bool:
+    """
+    Calls Qt's 'bool QQuickContext2D::isPointInPath(qreal x, qreal y) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcontext2d.html#isPointInPath
+
+    Parameters
+    ----------
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+    """
+    #  bool QQuickContext2D::isPointInPath(qreal x, qreal y) const
+    return self.uglySide.call(
+        'ritual_ZNK15QQuickContext2D13isPointInPathEdd', x, y,
+    )
+
   def surface(self) -> Optional[QSurface]:
     """
     Calls Qt's 'QSurface *QQuickContext2D::surface() const'.
@@ -2574,32 +2596,14 @@ class QQuickContext2D(QQuickCanvasContext):
   def createPixmap(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QQuickCanvasPixmap>
-    QQuickContext2D::createPixmap(const QUrl &url, QSizeF sourceSize)': leans
-    on 'QQuickCanvasItem::loadedPixmap(QUrl const&, QSizeF)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    QQuickContext2D::createPixmap(const QUrl &url, QSizeF sourceSize)': gives
+    a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QQuickContext2D.createPixmap' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQuickCanvasPixmap> "
         "QQuickContext2D::createPixmap(const QUrl &url, QSizeF "
-        "sourceSize)': leans on 'QQuickCanvasItem::loadedPixmap(QUrl "
-        "const&, QSizeF)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def isPointInPath(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickContext2D::isPointInPath(qreal x, qreal y) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'withinRange'.
-    """
-    raise NotImplementedError(
-        "'QQuickContext2D.isPointInPath' has no cute function yet. Qt's "
-        "'bool QQuickContext2D::isPointInPath(qreal x, qreal y) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'withinRange'.")
+        "sourceSize)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def sync(*__, **_) -> Never:

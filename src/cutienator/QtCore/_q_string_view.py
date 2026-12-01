@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from . import QByteArray, QChar, QLatin1String, QRegularExpression
   from . import QRegularExpressionMatch
@@ -50,36 +50,28 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringView that has a ritual and that Python can
-  call so far, 55 names in all: 'lengthHelperPointer', 'toString', 'maxSize',
-  'size', '__getitem__', 'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'at',
-  'mid', 'left', 'right', 'first', 'last', 'sliced', 'chopped', 'truncate',
-  'chop', 'trimmed', 'slice', 'compare', 'localeAwareCompare', 'startsWith',
+  call so far, 66 names in all: 'lengthHelperPointer', 'castHelper',
+  'toString', 'maxSize', 'size', 'data', 'constData', 'utf16', '__getitem__',
+  'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'at', 'mid', 'left',
+  'right', 'first', 'last', 'sliced', 'chopped', 'truncate', 'chop',
+  'trimmed', 'slice', 'compare', 'localeAwareCompare', 'startsWith',
   'endsWith', 'indexOf', 'contains', 'count', 'lastIndexOf', 'isRightToLeft',
   'isValidUtf16', 'isUpper', 'isLower', 'toShort', 'toUShort', 'toInt',
   'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong', 'toFloat',
-  'toDouble', 'split', 'empty', 'front', 'back', 'max_size', 'isNull',
+  'toDouble', 'toWCharArray', 'split', 'begin', 'end', 'cbegin', 'cend',
+  'empty', 'front', 'back', 'max_size', 'constBegin', 'constEnd', 'isNull',
   'isEmpty', 'length', 'verify', 'compare_single_char_helper',
   'equal_helper', 'compare_helper'. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QStringView that Python can read
-  are attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'm_size', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const storage_type *QStringView::castHelper(const storage_type
-    *str)': gives 'unsigned short', which has no cute class yet.
   - Qt's 'QStringView::QStringView(std::nullptr_t a0)': takes in Python what
     'QStringView::QStringView()' takes.
-  - Qt's 'const_pointer QStringView::data() const': gives 'value_type', which
-    has no cute class yet.
-  - Qt's 'const_pointer QStringView::constData() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const storage_type *QStringView::utf16() const': gives 'unsigned
-    short', which has no cute class yet.
   - Qt's 'int QStringView::compare(QUtf8StringView other, Qt::CaseSensitivity
     cs) const': takes a type Python has no way to hand over yet.
-  - Qt's 'qsizetype QStringView::toWCharArray(wchar_t *array) const': names
-    'wchar_t', which has no cute class yet.
   - Qt's 'bool operator==(const QStringView &lhs, const QStringView &rhs)':
     an operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QStringView &lhs, const QStringView &rhs)':
@@ -116,28 +108,24 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     operator between other classes, written inside this one.
   - Qt's 'bool operator>=(const QChar &lhs, const QStringView &rhs)': an
     operator between other classes, written inside this one.
-  - Qt's 'const_iterator QStringView::begin() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QStringView::end() const': gives 'value_type', which
-    has no cute class yet.
-  - Qt's 'const_iterator QStringView::cbegin() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QStringView::cend() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_reverse_iterator QStringView::rbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QStringView::rend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QStringView::crbegin() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QStringView::crend() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'const_reverse_iterator QStringView::rbegin() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QStringView::rend() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QStringView::crbegin() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
+  - Qt's 'const_reverse_iterator QStringView::crend() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'std::u16string_view QStringView::operator basic_string_view()
     const': an operator Python has no name for.
-  - Qt's 'const_iterator QStringView::constBegin() const': gives
-    'value_type', which has no cute class yet.
-  - Qt's 'const_iterator QStringView::constEnd() const': gives 'value_type',
-    which has no cute class yet.
   - Qt's 'bool operator==(const QStringView &lhs, const QByteArrayView
     &rhs)': an operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QStringView &lhs, const QByteArrayView
@@ -212,8 +200,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     an operator between other classes, written inside this one.
   - Qt's 'QStringView::~QStringView()': the destructor: Python removes its
     C++ QStringView by it, and has no other use for it.
-  - Qt's 'reads the data member const storage_type * QStringView::m_data':
-    gives 'unsigned short', which has no cute class yet.
+  - Qt's 'writes the data member const storage_type * QStringView::m_data': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -233,10 +221,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   - A function giving a QStringView back gives a copy the ritual made for
     Python, in a new cute QStringView.
   - Each name of Qt's QStringView that has no cute function yet, 'arg',
-    'begin', 'castHelper', 'cbegin', 'cend', 'constBegin', 'constData',
-    'constEnd', 'crbegin', 'crend', 'data', 'end', 'fromArray', 'rbegin',
-    'rend', 'toWCharArray', 'tokenize', 'utf16', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'crbegin', 'crend', 'fromArray', 'rbegin', 'rend', 'tokenize', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +252,36 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QStringView19lengthHelperPointerEPK5QChar',
         CuteMixin._addressOf(str),
     )
+
+  @staticmethod
+  @overload(object)
+  def castHelper(str: object) -> Optional[int]:
+    """
+    Calls Qt's 'const storage_type *QStringView::castHelper(const
+    storage_type *str)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#castHelper
+
+    Parameters
+    ----------
+
+    str : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QStringView::storage_type *', as a
+      number; None when Qt gave back no address.
+    """
+    #  const storage_type *QStringView::castHelper(const storage_type *str)
+    str = CuteMixin._memoryOf(str, ctypes.c_ushort, False)
+    return Rituals.call('ritual_ZN11QStringView10castHelperEPKDs', str[0])
 
   @staticmethod
   def maxSize() -> int:
@@ -356,6 +372,7 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_size = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
@@ -370,6 +387,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member qsizetype QStringView::m_size
     return self.uglySide.call('ritual_get_11QStringView6m_size')
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QStringView::storage_type *
+    QStringView::m_data'.
+    """
+    #  reads the data member const storage_type * QStringView::m_data
+    return self.uglySide.call('ritual_get_11QStringView6m_data')
 
   def toString(self) -> str:
     """
@@ -394,6 +420,54 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QStringView::size() const
     return self.uglySide.call('ritual_ZNK11QStringView4sizeEv')
+
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_pointer QStringView::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_pointer', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_pointer QStringView::data() const
+    return self.uglySide.call('ritual_ZNK11QStringView4dataEv')
+
+  def constData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_pointer QStringView::constData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#constData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_pointer', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_pointer QStringView::constData() const
+    return self.uglySide.call('ritual_ZNK11QStringView9constDataEv')
+
+  def utf16(self) -> Optional[int]:
+    """
+    Calls Qt's 'const storage_type *QStringView::utf16() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#utf16
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QStringView::storage_type *', as a
+      number; None when Qt gave back no address.
+    """
+    #  const storage_type *QStringView::utf16() const
+    return self.uglySide.call('ritual_ZNK11QStringView5utf16Ev')
 
   def toLatin1(self) -> QByteArray:
     """
@@ -1958,6 +2032,26 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     )
     return given, ok.value
 
+  @overload(int)
+  @overload(NoneType)
+  def toWCharArray(self, array: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QStringView::toWCharArray(wchar_t *array) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toWCharArray
+
+    Parameters
+    ----------
+
+    array : Optional[int]
+      The address of a 'wchar_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  qsizetype QStringView::toWCharArray(wchar_t *array) const
+    return self.uglySide.call(
+        'ritual_ZNK11QStringView12toWCharArrayEPw', array,
+    )
+
   @overload(str)
   @overload(str, Qt.SplitBehavior)
   @overload(str, Qt.SplitBehavior, Qt.CaseSensitivity)
@@ -2085,6 +2179,70 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     )
     return QList[QStringView]._cuteOwning(address)
 
+  def begin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QStringView::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#begin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_iterator', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_iterator QStringView::begin() const
+    return self.uglySide.call('ritual_ZNK11QStringView5beginEv')
+
+  def end(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QStringView::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#end
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_iterator', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_iterator QStringView::end() const
+    return self.uglySide.call('ritual_ZNK11QStringView3endEv')
+
+  def cbegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QStringView::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#cbegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_iterator', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_iterator QStringView::cbegin() const
+    return self.uglySide.call('ritual_ZNK11QStringView6cbeginEv')
+
+  def cend(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QStringView::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#cend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_iterator', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_iterator QStringView::cend() const
+    return self.uglySide.call('ritual_ZNK11QStringView4cendEv')
+
   def empty(self) -> bool:
     """
     Calls Qt's 'bool QStringView::empty() const'.
@@ -2136,6 +2294,38 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QStringView::max_size() const
     return self.uglySide.call('ritual_ZNK11QStringView8max_sizeEv')
+
+  def constBegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QStringView::constBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#constBegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_iterator', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_iterator QStringView::constBegin() const
+    return self.uglySide.call('ritual_ZNK11QStringView10constBeginEv')
+
+  def constEnd(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QStringView::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#constEnd
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QStringView::const_iterator', as a number;
+      None when Qt gave back no address.
+    """
+    #  const_iterator QStringView::constEnd() const
+    return self.uglySide.call('ritual_ZNK11QStringView8constEndEv')
 
   def isNull(self) -> bool:
     """
@@ -2205,6 +2395,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __iter__(self) -> Iterator[QChar]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
 
   @overload(int)
   def __getitem__(self, n: int) -> QChar:
@@ -2400,129 +2599,34 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         "'QStringView::arg': a template: a pattern and no single function.")
 
   @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QStringView::begin() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.begin' has no cute function yet. Qt's 'const_iterator "
-        "QStringView::begin() const': gives 'value_type', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def castHelper(*__, **_) -> Never:
-    """
-    - Qt's 'const storage_type *QStringView::castHelper(const storage_type
-      *str)': gives 'unsigned short', which has no cute class yet.
-    - Qt's 'QStringView::castHelper': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QStringView.castHelper' has no cute function yet. Qt's 'const "
-        "storage_type *QStringView::castHelper(const storage_type *str)': "
-        "gives 'unsigned short', which has no cute class yet. Qt's "
-        "'QStringView::castHelper': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QStringView::cbegin() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QStringView::cbegin() const': gives 'value_type', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QStringView::cend() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.cend' has no cute function yet. Qt's 'const_iterator "
-        "QStringView::cend() const': gives 'value_type', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QStringView::constBegin() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QStringView::constBegin() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def constData(*__, **_) -> Never:
-    """
-    Qt's 'const_pointer QStringView::constData() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.constData' has no cute function yet. Qt's "
-        "'const_pointer QStringView::constData() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QStringView::constEnd() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.constEnd' has no cute function yet. Qt's "
-        "'const_iterator QStringView::constEnd() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringView::crbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringView::crbegin() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringView.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringView::crbegin() const': gives a "
-        "type Python has no way to take yet.")
+        "'const_reverse_iterator QStringView::crbegin() const': gives an "
+        "iterator of C++, 'QStringView::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringView::crend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringView::crend() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringView.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringView::crend() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'const_pointer QStringView::data() const': gives 'value_type', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.data' has no cute function yet. Qt's 'const_pointer "
-        "QStringView::data() const': gives 'value_type', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QStringView::end() const': gives 'value_type', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.end' has no cute function yet. Qt's 'const_iterator "
-        "QStringView::end() const': gives 'value_type', which has no cute "
-        "class yet.")
+        "'const_reverse_iterator QStringView::crend() const': gives an "
+        "iterator of C++, 'QStringView::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def fromArray(*__, **_) -> Never:
@@ -2538,35 +2642,32 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringView::rbegin() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringView::rbegin() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringView.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringView::rbegin() const': gives a type "
-        "Python has no way to take yet.")
+        "'const_reverse_iterator QStringView::rbegin() const': gives an "
+        "iterator of C++, 'QStringView::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QStringView::rend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QStringView::rend() const': gives an
+    iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QStringView.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QStringView::rend() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def toWCharArray(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QStringView::toWCharArray(wchar_t *array) const': names
-    'wchar_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.toWCharArray' has no cute function yet. Qt's "
-        "'qsizetype QStringView::toWCharArray(wchar_t *array) const': names "
-        "'wchar_t', which has no cute class yet.")
+        "'const_reverse_iterator QStringView::rend() const': gives an "
+        "iterator of C++, 'QStringView::const_reverse_iterator', which has "
+        "no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def tokenize(*__, **_) -> Never:
@@ -2578,17 +2679,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         "'QStringView.tokenize' has no cute function yet. Qt's "
         "'QStringView::tokenize': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def utf16(*__, **_) -> Never:
-    """
-    Qt's 'const storage_type *QStringView::utf16() const': gives 'unsigned
-    short', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.utf16' has no cute function yet. Qt's 'const "
-        "storage_type *QStringView::utf16() const': gives 'unsigned short', "
-        "which has no cute class yet.")
 
 
 #  Qt's 'QList<QStringView>': the list of QStringView, which

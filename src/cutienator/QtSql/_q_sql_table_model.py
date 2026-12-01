@@ -162,6 +162,11 @@ class QSqlTableModel(QSqlQueryModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlTableModel'
+  #  The signals Qt declares in QSqlTableModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'primeInsert', 'beforeInsert', 'beforeUpdate', 'beforeDelete',
+  )
 
   #  What C++ makes a QSqlTableModel of, unasked, where a QSqlTableModel is
   #  taken: the one argument of each constructor Qt does not declare

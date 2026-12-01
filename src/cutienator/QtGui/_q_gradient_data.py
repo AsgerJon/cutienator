@@ -12,6 +12,7 @@ QGradientData binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -45,16 +46,16 @@ class QGradientData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QGradientData yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QGradientData that Python
-  can read are attributes, 3 in all: 'spread', 'colorTable64', 'alphaColor';
-  see the section 'NAMESPACE'.
+  can read are attributes, 4 in all: 'spread', 'colorTable64',
+  'colorTable32', 'alphaColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGradientData::~QGradientData()': the destructor: Python removes
     its C++ QGradientData by it, and has no other use for it.
-  - Qt's 'reads the data member const QRgb * QGradientData::colorTable32':
-    gives 'unsigned int', which has no cute class yet.
+  - Qt's 'writes the data member const QRgb * QGradientData::colorTable32': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -99,6 +100,7 @@ class QGradientData(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   spread = Field()
   colorTable64 = Field()
+  colorTable32 = Field()
   alphaColor = Field()
 
   #  Virtual Variables
@@ -126,6 +128,14 @@ class QGradientData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_13QGradientData12colorTable64')
     from . import QRgba64
     return QRgba64._cuteAt(address)
+
+  @colorTable32.GET
+  def _getColorTable32(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QRgb * QGradientData::colorTable32'.
+    """
+    #  reads the data member const QRgb * QGradientData::colorTable32
+    return self.uglySide.call('ritual_get_13QGradientData12colorTable32')
 
   @alphaColor.GET
   def _getAlphaColor(self) -> int:

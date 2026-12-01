@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,8 +47,7 @@ class IteratorPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 4 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -61,9 +60,6 @@ class IteratorPrototype(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::IteratorPrototype.
-  - Each name of Qt's QV4::IteratorPrototype that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,20 +191,6 @@ class IteratorPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::IteratorPrototype::IteratorPrototype()': the compiler refuses
-    its ritual as it would be written here: call to implicitly-deleted
-    default constructor of 'QV4::IteratorPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.IteratorPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::IteratorPrototype::IteratorPrototype()': the compiler "
-        "refuses its ritual as it would be written here: call to "
-        "implicitly-deleted default constructor of 'QV4::IteratorPrototype'."
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

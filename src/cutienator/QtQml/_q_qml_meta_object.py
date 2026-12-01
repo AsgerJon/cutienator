@@ -56,21 +56,17 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlMetaObject that has a ritual and that Python can
-  call so far, 6 names in all: 'isNull', 'className', 'propertyCount',
-  'metaObject', 'methodReturnType', 'canConvert'. It can be made from Python,
-  in 5 ways; see '__init__'. The data members of Qt's QQmlMetaObject that
-  Python can read are attributes, 1 in all: '_m'; see the section
-  'NAMESPACE'.
+  call so far, 7 names in all: 'isNull', 'className', 'propertyCount',
+  'metaObject', 'methodReturnType', 'canConvert',
+  'resolveGadgetMethodOrPropertyIndex'. It can be made from Python, in 5
+  ways; see '__init__'. The data members of Qt's QQmlMetaObject that Python
+  can read are attributes, 1 in all: '_m'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlMetaObject &QQmlMetaObject::operator=(const QQmlMetaObject
     &a0)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void
-    QQmlMetaObject::resolveGadgetMethodOrPropertyIndex(QMetaObject::Call
-    type, const QMetaObject **metaObject, int *index)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QQmlMetaObject::~QQmlMetaObject()': the destructor: Python removes
     its C++ QQmlMetaObject by it, and has no other use for it.
 
@@ -94,8 +90,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QQmlMetaObject that has no cute function yet,
     'constructorParameterTypes', 'constructorReturnAndParameterTypes',
     'methodParameterTypes', 'methodReturnAndParameterTypes', 'parameterType',
-    'resolveGadgetMethodOrPropertyIndex', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +124,50 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QQmlMetaObject10canConvertERKS_S1_',
         CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
     )
+
+  @staticmethod
+  @overload(QMetaObject.Call, object)
+  def resolveGadgetMethodOrPropertyIndex(
+      type: QMetaObject.Call,
+      metaObject: object,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QQmlMetaObject::resolveGadgetMethodOrPropertyIndex(QMetaObject::Call
+    type, const QMetaObject **metaObject, int *index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetaobject.html
+
+    Parameters
+    ----------
+
+    type : QMetaObject.Call
+      Passed on as its number.
+
+    metaObject : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'index', in that order.
+    """
+    #  void QQmlMetaObject::resolveGadgetMethodOrPropertyIndex(QMetaObject::
+    #      Call type, const QMetaObject **metaObject, int *index)
+    metaObject = CuteMixin._memoryOf(metaObject, ctypes.c_void_p, True)
+    index = ctypes.c_int()
+    Rituals.call(
+        'ritual_ZN14QQmlMetaObject34resolveGadgetMethodOrPropertyIndexEN11Q'
+        'MetaObject4CallEPPKS0_Pi',
+        type.value, metaObject[0], ctypes.addressof(index),
+    )
+    return index.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,18 +525,3 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
         "'QQmlMetaObject.parameterType' has no cute function yet. Qt's "
         "'QQmlMetaObject::parameterType': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def resolveGadgetMethodOrPropertyIndex(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlMetaObject::resolveGadgetMethodOrPropertyIndex(QMetaObject::Call
-    type, const QMetaObject **metaObject, int *index)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaObject.resolveGadgetMethodOrPropertyIndex' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlMetaObject::resolveGadgetMethodOrPropertyIndex(QMetaObject::Cal"
-        "l type, const QMetaObject **metaObject, int *index)': takes a type "
-        "Python has no way to hand over yet.")

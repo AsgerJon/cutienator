@@ -1,0 +1,69 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQml/6.12.0/QtQml/private/qabstractanimationjob_p.h, Qt 6.12.0. Changes
+//  made here are lost.
+#include <QtQml/qtqmlglobal.h>
+#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/QtQml>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/6.12.0/QtQml/private/qabstractanimationjob_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QAbstractAnimationJob::ChangeListener::ChangeListener(QAnimationJobChange
+//      Listener *l, QAbstractAnimationJob::ChangeTypes t)
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob::ChangeListener *ritual_ZN21QAbstractAnimationJob14ChangeListenerC1EP27QAnimationJobChangeListener6QFlagsINS_10ChangeTypeEE(
+    QAnimationJobChangeListener *l,
+    int t) {
+  return new QAbstractAnimationJob::ChangeListener(
+      l,
+      QFlags<QAbstractAnimationJob::ChangeType>::fromInt(t));
+}
+
+//  bool QAbstractAnimationJob::ChangeListener::operator==(const
+//      ChangeListener &other) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK21QAbstractAnimationJob14ChangeListenereqERKS0_(
+    const QAbstractAnimationJob::ChangeListener *self,
+    const QAbstractAnimationJob::ChangeListener *other) {
+  return self->operator==(*other);
+}
+
+//  reads the data member QAnimationJobChangeListener *
+//      QAbstractAnimationJob::ChangeListener::listener
+extern "C" Q_DECL_EXPORT
+QAnimationJobChangeListener *ritual_get_21QAbstractAnimationJob14ChangeListener8listener(
+    QAbstractAnimationJob::ChangeListener *self) {
+  return self->listener;
+}
+
+//  writes the data member QAnimationJobChangeListener *
+//      QAbstractAnimationJob::ChangeListener::listener
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob14ChangeListener8listener(
+    QAbstractAnimationJob::ChangeListener *self,
+    QAnimationJobChangeListener *value) {
+  self->listener = value;
+}
+
+//  reads the data member QAbstractAnimationJob::ChangeTypes
+//      QAbstractAnimationJob::ChangeListener::types
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob14ChangeListener5types(
+    QAbstractAnimationJob::ChangeListener *self) {
+  return static_cast<int>(self->types.toInt());
+}
+
+//  writes the data member QAbstractAnimationJob::ChangeTypes
+//      QAbstractAnimationJob::ChangeListener::types
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob14ChangeListener5types(
+    QAbstractAnimationJob::ChangeListener *self,
+    int value) {
+  self->types = QFlags<QAbstractAnimationJob::ChangeType>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

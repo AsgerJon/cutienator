@@ -19,11 +19,18 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QDeadlineTimer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDeadlineTimer = WAIT['QDeadlineTimer']
 
 
 class QMutexPrivate(CuteMixin, metaclass=MetaCute):
@@ -39,10 +46,10 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMutexPrivate that has a ritual and that Python can
-  call so far, 1 name in all: 'ref'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QMutexPrivate that Python can read
-  are attributes, 4 in all: 'refCount', 'id', 'waiters', 'possiblyUnlocked';
-  see the section 'NAMESPACE'.
+  call so far, 3 names in all: 'wait', 'wakeUp', 'ref'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QMutexPrivate
+  that Python can read are attributes, 4 in all: 'refCount', 'id', 'waiters',
+  'possiblyUnlocked'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +60,7 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 10 functions Qt declares: 4 leans on 'QMutexPrivate; 3 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file.
+  4 of the 10 functions Qt declares: 4 leans on 'QMutexPrivate.
 
   What to expect
   --------------
@@ -70,8 +75,8 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QMutexPrivate back gives a copy the ritual made for
     Python, in a new cute QMutexPrivate.
   - Each name of Qt's QMutexPrivate that has no cute function yet,
-    'allocate', 'deref', 'derefWaiters', 'release', 'wait', 'wakeUp', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'allocate', 'deref', 'derefWaiters', 'release', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +244,19 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMutexPrivate::QMutexPrivate()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmutexprivate.html#QMutexPrivate
+    """
+    #  QMutexPrivate::QMutexPrivate()
+    self._noteCreation(QMutexPrivate, lambda: Rituals.call(
+        'ritual_ZN13QMutexPrivateC1Ev',
+    ))
+
   @overload(THIS)
   def __init__(self, other: QMutexPrivate) -> None:
     """
@@ -278,6 +296,35 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDeadlineTimer)
+  def wait(self, timeout: QDeadlineTimer) -> bool:
+    """
+    Calls Qt's 'bool QMutexPrivate::wait(QDeadlineTimer timeout)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmutexprivate.html#wait
+
+    Parameters
+    ----------
+
+    timeout : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+    """
+    #  bool QMutexPrivate::wait(QDeadlineTimer timeout)
+    return self.uglySide.call(
+        'ritual_ZN13QMutexPrivate4waitE14QDeadlineTimer',
+        self._valueOf(timeout),
+    )
+
+  def wakeUp(self) -> None:
+    """
+    Calls Qt's 'void QMutexPrivate::wakeUp()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmutexprivate.html#wakeUp
+    """
+    #  void QMutexPrivate::wakeUp()
+    self.uglySide.call('ritual_ZN13QMutexPrivate6wakeUpEv')
 
   def ref(self) -> bool:
     """
@@ -340,29 +387,3 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
         "QMutexPrivate::release()': leans on 'QMutexPrivate::release()', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def wait(*__, **_) -> Never:
-    """
-    Qt's 'bool QMutexPrivate::wait(QDeadlineTimer timeout)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'qt_report_error'.
-    """
-    raise NotImplementedError(
-        "'QMutexPrivate.wait' has no cute function yet. Qt's 'bool "
-        "QMutexPrivate::wait(QDeadlineTimer timeout)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qt_report_error'.")
-
-  @staticmethod
-  def wakeUp(*__, **_) -> Never:
-    """
-    Qt's 'void QMutexPrivate::wakeUp()': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qt_report_error'.
-    """
-    raise NotImplementedError(
-        "'QMutexPrivate.wakeUp' has no cute function yet. Qt's 'void "
-        "QMutexPrivate::wakeUp()': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'qt_report_error'.")

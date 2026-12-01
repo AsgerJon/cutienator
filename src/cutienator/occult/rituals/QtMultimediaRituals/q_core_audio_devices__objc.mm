@@ -8,7 +8,16 @@
 //  qmacosaudiodatautils.cpp (macOS only, as Qt builds it) and
 //  qaudiosystem_platform_stream_support.cpp, each from its
 //  QT_BEGIN_NAMESPACE to its QT_END_NAMESPACE, with their includes. Kept
-//  as it is when the generator runs again.
+//  as it is when the generator runs again. Edited by hand on 2026-11-30,
+//  after four-horsemen run 46491689893: Qt's library for macOS keeps
+//  QCoreAudioDevices itself to itself too, its constructor, its table of
+//  virtual functions and its type, which the Cute class here needs, and
+//  the QCoreAudioDeviceInfo it makes; so the whole of qcoreaudiodevices.mm,
+//  lines 22 to 328, and of qcoreaudiodevice.cpp, lines 16 to 205, is taken
+//  in place of the two functions, each function of a class with 'inline'
+//  put before it. qcoreaudiodevices.mm makes Apple's blocks of C++'s
+//  lambdas, which only Objective-C++ does, so this file is Objective-C++
+//  now, built on Apple's systems only: it was q_core_audio_devices.cpp.
 #include <QtMultimedia/qtmultimediaglobal.h>
 #include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_DARWIN)
@@ -56,6 +65,15 @@
 #include <QtCore/qdatastream.h>
 #include <AudioUnit/AudioComponent.h>
 #include <AudioToolbox/AudioConverter.h>
+#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtMultimedia/private/qaudiodevice_p.h>
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qspan.h>
+#include <QtCore/qfuture.h>
+#include <QtCore/qpromise.h>
+#include <memory>
+#include <optional>
 #ifdef Q_OS_MACOS
 #  include <QtMultimedia/private/qmacosaudiodatautils_p.h>
 #else
@@ -2054,9 +2072,412 @@ void QCoreAudioSource::resume()
 
 QT_END_NAMESPACE
 
+//  from ../qtmultimedia/src/multimedia/coreaudio/qcoreaudiodevice.cpp, lines 16 to 205
 QT_BEGIN_NAMESPACE
 
-//  from ../qtmultimedia/src/multimedia/coreaudio/qcoreaudiodevices.mm, line 235
+namespace {
+
+[[nodiscard]] QAudioFormat qDefaultPreferredFormat(
+    QAudioDevice::Mode mode,
+    QAudioFormat::ChannelConfig channelConfig)
+{
+    QAudioFormat format;
+    format.setSampleRate(44100);
+    format.setSampleFormat(QAudioFormat::Int16);
+    format.setChannelCount(mode == QAudioDevice::Input ? 1 : 2);
+    format.setChannelConfig(channelConfig);
+    return format;
+}
+
+[[nodiscard]] QAudioFormat::ChannelConfig qGetDefaultChannelLayout(QAudioDevice::Mode mode)
+{
+    return (mode == QAudioDevice::Input) ? QAudioFormat::ChannelConfigMono : QAudioFormat::ChannelConfigStereo;
+}
+
+[[nodiscard]] QString qGetDefaultDescription(const QByteArray &id)
+{
+    return QString::fromUtf8(id);
+}
+
+#ifdef Q_OS_MACOS
+
+[[nodiscard]] std::optional<QAudioFormat> qGetPreferredFormatForCoreAudioDevice(
+    QAudioDevice::Mode mode,
+    AudioDeviceID deviceId)
+{
+    using namespace QCoreAudioUtils;
+
+    const auto audioDevicePropertyStreamsAddress =
+            makePropertyAddress(kAudioDevicePropertyStreams, mode);
+    const auto audioDevicePhysicalFormatPropertyAddress =
+            makePropertyAddress(kAudioStreamPropertyPhysicalFormat, mode);
+
+    auto streamIDs =
+            getAudioPropertyList<AudioStreamID>(deviceId, audioDevicePropertyStreamsAddress);
+    if (!streamIDs || streamIDs->empty())
+        return std::nullopt;
+
+    for (auto streamID : *streamIDs) {
+        auto streamDescription = getAudioProperty<AudioStreamBasicDescription>(
+                streamID, audioDevicePhysicalFormatPropertyAddress);
+        if (!streamDescription)
+            continue;
+
+        QAudioFormat fmt = QCoreAudioUtils::toPreferredQAudioFormat(*streamDescription);
+        if (fmt.isValid())
+            return fmt;
+    }
+    return std::nullopt;
+}
+
+[[nodiscard]] std::optional<QAudioFormat::ChannelConfig> qGetChannelLayoutForCoreAudioDevice(
+    QAudioDevice::Mode mode,
+    AudioDeviceID deviceId)
+{
+    using namespace QCoreAudioUtils;
+
+    const auto propertyAddress =
+        makePropertyAddress(kAudioDevicePropertyPreferredChannelLayout, mode);
+
+    if (auto layout = getAudioPropertyWithFlexibleArrayMember<AudioChannelLayout>(deviceId, propertyAddress))
+        return QCoreAudioUtils::fromAudioChannelLayout(layout.get());
+
+    return std::nullopt;
+}
+
+[[nodiscard]] std::optional<QString> qGetDescriptionForCoreAudioDevice(
+    QAudioDevice::Mode mode,
+    AudioDeviceID deviceId)
+{
+    using namespace QCoreAudioUtils;
+
+    const auto propertyAddress = makePropertyAddress(kAudioObjectPropertyName, mode);
+    if (auto name = getAudioProperty<QCFString>(deviceId, propertyAddress))
+        return name;
+
+    return std::nullopt;
+}
+
+[[nodiscard]] std::optional<int> qSupportedNumberOfChannels(
+        QAudioDevice::Mode mode,
+        AudioDeviceID deviceId)
+{
+    using namespace QCoreAudioUtils;
+
+    const auto audioDevicePropertyStreamsAddress =
+            makePropertyAddress(kAudioDevicePropertyStreams, mode);
+
+    auto streamIDs = getAudioPropertyList<AudioStreamID>(deviceId, audioDevicePropertyStreamsAddress);
+    if (!streamIDs)
+        return std::nullopt;
+
+    const auto propVirtualFormat = makePropertyAddress(kAudioStreamPropertyVirtualFormat, mode);
+
+    int ret{};
+
+    for (auto streamID : *streamIDs) {
+        auto streamDescription = getAudioProperty<AudioStreamBasicDescription>(streamID, propVirtualFormat);
+        if (!streamDescription)
+            continue;
+        ret += streamDescription->mChannelsPerFrame;
+    }
+
+    return ret;
+}
+
+QAudioDevicePrivate::AudioDeviceFormat probeCoreAudioDeviceFormat(AudioDeviceID id,
+                                                                  QAudioDevice::Mode mode)
+{
+    QAudioDevicePrivate::AudioDeviceFormat format;
+
+    const std::optional<QAudioFormat::ChannelConfig> channelConfigOpt =
+            qGetChannelLayoutForCoreAudioDevice(mode, id);
+    if (channelConfigOpt.has_value())
+        format.channelConfiguration = channelConfigOpt.value();
+    else
+        format.channelConfiguration = qGetDefaultChannelLayout(mode);
+
+    const std::optional<QAudioFormat> preferredFormatOpt =
+            qGetPreferredFormatForCoreAudioDevice(mode, id);
+    if (preferredFormatOpt.has_value())
+        format.preferredFormat = preferredFormatOpt.value();
+    else
+        format.preferredFormat = qDefaultPreferredFormat(mode, format.channelConfiguration);
+
+    format.minimumSampleRate = QtMultimediaPrivate::allSupportedSampleRates.front();
+    format.maximumSampleRate = QtMultimediaPrivate::allSupportedSampleRates.back();
+    format.minimumChannelCount = 1;
+    format.maximumChannelCount = qSupportedNumberOfChannels(mode, id).value_or(16);
+
+    format.supportedSampleFormats = qAllSupportedSampleFormats();
+
+    return format;
+}
+
+#else
+
+QAudioDevicePrivate::AudioDeviceFormat createDefaultCoreAudioDeviceFormat(QAudioDevice::Mode mode)
+{
+    QAudioDevicePrivate::AudioDeviceFormat format;
+
+    format.channelConfiguration = qGetDefaultChannelLayout(mode);
+    format.preferredFormat = qDefaultPreferredFormat(mode, format.channelConfiguration);
+
+    format.minimumSampleRate = 1;
+    format.maximumSampleRate = 96000;
+    format.minimumChannelCount = 1;
+    format.maximumChannelCount = 16;
+    format.supportedSampleFormats = qAllSupportedSampleFormats();
+
+    return format;
+}
+
+#endif
+
+} // namespace
+
+#ifdef Q_OS_MACOS
+
+static QString getDescription(AudioDeviceID id, const QByteArray &device, QAudioDevice::Mode mode)
+{
+    if (auto optionalDescription = qGetDescriptionForCoreAudioDevice(mode, id))
+        return *optionalDescription;
+    return qGetDefaultDescription(device);
+}
+
+inline QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(AudioDeviceID id, const QByteArray &device,
+                                           QAudioDevice::Mode mode)
+    : QAudioDevicePrivate(device, mode, getDescription(id, device, mode), false,
+                          probeCoreAudioDeviceFormat(id, mode))
+{
+}
+
+#else
+
+inline QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(const QByteArray &device, QAudioDevice::Mode mode)
+    : QAudioDevicePrivate(device, mode, qGetDefaultDescription(device), false,
+                          createDefaultCoreAudioDeviceFormat(mode))
+{
+}
+
+#endif
+
+QT_END_NAMESPACE
+
+//  from ../qtmultimedia/src/multimedia/coreaudio/qcoreaudiodevices.mm, lines 22 to 328
+#if defined(Q_OS_MACOS)
+Q_STATIC_LOGGING_CATEGORY(qLcDarwinMediaDevices, "qt.multimedia.darwin.mediaDevices");
+#endif
+
+QT_BEGIN_NAMESPACE
+
+template <typename... Args>
+static QAudioDevice createAudioDevice(bool isDefault, Args &&...args)
+{
+    auto dev = std::make_unique<QCoreAudioDeviceInfo>(std::forward<Args>(args)...);
+    dev->isDefault = isDefault;
+    return QAudioDevicePrivate::createQAudioDevice(std::move(dev));
+}
+
+#if defined(Q_OS_MACOS)
+
+static AudioDeviceID defaultAudioDevice(QAudioDevice::Mode mode)
+{
+    const AudioObjectPropertySelector selector = (mode == QAudioDevice::Output)
+            ? kAudioHardwarePropertyDefaultOutputDevice
+            : kAudioHardwarePropertyDefaultInputDevice;
+    const AudioObjectPropertyAddress propertyAddress = {
+        selector,
+        kAudioObjectPropertyScopeGlobal,
+        kAudioObjectPropertyElementMain,
+    };
+
+    if (auto audioDevice = QCoreAudioUtils::getAudioProperty<AudioDeviceID>(kAudioObjectSystemObject, propertyAddress)) {
+        return *audioDevice;
+    }
+
+    return 0;
+}
+
+static QList<QAudioDevice> availableAudioDevices(QAudioDevice::Mode mode)
+{
+    using namespace QCoreAudioUtils;
+
+    QList<QAudioDevice> devices;
+
+    AudioDeviceID defaultDevice = defaultAudioDevice(mode);
+    if (defaultDevice != 0)
+        devices << createAudioDevice(
+            true,
+            defaultDevice,
+            QCoreAudioUtils::readPersistentDeviceId(defaultDevice, mode),
+            mode);
+
+    const AudioObjectPropertyAddress audioDevicesPropertyAddress = {
+        kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal,
+        kAudioObjectPropertyElementMain
+    };
+
+    if (auto audioDevices = getAudioPropertyList<AudioDeviceID>(
+                kAudioObjectSystemObject, audioDevicesPropertyAddress)) {
+        const AudioObjectPropertyAddress audioDeviceStreamFormatPropertyAddress =
+                makePropertyAddress(kAudioDevicePropertyStreamFormat, mode);
+
+        for (const auto &device : *audioDevices) {
+            if (device == defaultDevice)
+                continue;
+
+            if (getAudioProperty<AudioStreamBasicDescription>(device,
+                                                            audioDeviceStreamFormatPropertyAddress,
+                                                            /*warnIfMissing=*/false)) {
+                devices << createAudioDevice(false,
+                                             device,
+                                             QCoreAudioUtils::readPersistentDeviceId(device, mode),
+                                             mode);
+            }
+        }
+    }
+
+    return devices;
+}
+
+#elif defined(QT_PLATFORM_UIKIT)
+
+static QList<QAudioDevice> availableAudioDevices(QAudioDevice::Mode mode)
+{
+    QList<QAudioDevice> devices;
+
+    if (mode == QAudioDevice::Output) {
+        devices.append(createAudioDevice(true, "default", QAudioDevice::Output));
+    } else {
+#if !defined(Q_OS_VISIONOS)
+        AVCaptureDevice *defaultDevice =
+                [AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeAudio];
+
+        // TODO: Support Bluetooth and USB devices
+        AVCaptureDeviceDiscoverySession *captureDeviceDiscoverySession =
+            [AVCaptureDeviceDiscoverySession
+                discoverySessionWithDeviceTypes:@[ AVCaptureDeviceTypeMicrophone ]
+                                      mediaType:AVMediaTypeAudio
+                                       position:AVCaptureDevicePositionUnspecified];
+
+        NSArray *captureDevices = [captureDeviceDiscoverySession devices];
+        for (AVCaptureDevice *device in captureDevices) {
+            const bool isDefault =
+                    defaultDevice && [defaultDevice.uniqueID isEqualToString:device.uniqueID];
+            devices.append(createAudioDevice(isDefault,
+                                             QString::fromNSString(device.uniqueID).toUtf8(),
+                                             QAudioDevice::Input));
+        }
+#endif
+    }
+
+    return devices;
+}
+
+#endif
+
+#ifdef Q_OS_MACOS
+
+static constexpr AudioObjectPropertyAddress listenerAddresses[] = {
+    { kAudioHardwarePropertyDefaultInputDevice, kAudioObjectPropertyScopeGlobal,
+      kAudioObjectPropertyElementMain },
+    { kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal,
+      kAudioObjectPropertyElementMain },
+    { kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal,
+      kAudioObjectPropertyElementMain }
+};
+
+#endif
+
+inline QCoreAudioDevices::QCoreAudioDevices()
+{
+    if (!QThread::isMainThread())
+        moveToThread(qApp->thread());
+
+#ifdef Q_OS_MACOS
+    m_listenerQueue.reset(
+            dispatch_queue_create("QtAudioDevicesListener", /*dispatch_queue_attr=*/nullptr));
+    dispatch_set_target_queue(m_listenerQueue.get(), dispatch_get_main_queue());
+
+    std::shared_ptr destroyedFlag = m_destroyed; // capture shared_ptr
+    m_deviceListenerBlock = std::make_unique<AudioObjectPropertyListenerBlock>(
+            [this, destroyedFlag](UInt32 numberOfProps, const AudioObjectPropertyAddress *props) {
+        // the block is dispatched via a dispatch queue on the main thread and can be in-flight when
+        // the QCoreAudioDevices instance is being destroyed. Check the destroyed flag to avoid
+        // accessing deleted memory.
+        if (*destroyedFlag)
+            return;
+
+        Q_ASSERT(QThread::isMainThread());
+
+        auto properties = QSpan{ props, numberOfProps };
+
+        bool updateInputs = false;
+        bool updateOutputs = false;
+
+        for (const AudioObjectPropertyAddress &address : properties) {
+            qCDebug(qLcDarwinMediaDevices)
+                    << "audioDeviceChangeListenerBlock: address: " << address.mSelector
+                    << address.mScope << address.mElement;
+
+            switch (address.mSelector) {
+            case kAudioHardwarePropertyDefaultInputDevice:
+                updateInputs = true;
+                break;
+            case kAudioHardwarePropertyDefaultOutputDevice:
+                updateOutputs = true;
+                break;
+            default:
+                updateInputs = true;
+                updateOutputs = true;
+                break;
+            }
+        }
+
+        if (updateInputs)
+            updateAudioInputsCache();
+        if (updateOutputs)
+            updateAudioOutputsCache();
+    });
+
+    for (const auto &address : listenerAddresses) {
+        const auto err = AudioObjectAddPropertyListenerBlock(
+                kAudioObjectSystemObject, &address, m_listenerQueue.get(), *m_deviceListenerBlock);
+        if (err)
+            qWarning() << "Fail to add listener. mSelector:" << address.mSelector
+                       << "mScope:" << address.mScope << "mElement:" << address.mElement
+                       << "err:" << err;
+    }
+
+    updateAudioInputsCache();
+    updateAudioOutputsCache();
+#endif
+}
+
+inline QCoreAudioDevices::~QCoreAudioDevices()
+{
+#ifdef Q_OS_MACOS
+    *m_destroyed = true;
+    for (const auto &address : listenerAddresses) {
+        Q_ASSERT(m_deviceListenerBlock);
+        AudioObjectRemovePropertyListenerBlock(kAudioObjectSystemObject, &address,
+                                               m_listenerQueue.get(), *m_deviceListenerBlock);
+    }
+    m_listenerQueue = {};
+#endif
+}
+
+inline QList<QAudioDevice> QCoreAudioDevices::findAudioInputs() const
+{
+    return availableAudioDevices(QAudioDevice::Input);
+}
+
+inline QList<QAudioDevice> QCoreAudioDevices::findAudioOutputs() const
+{
+    return availableAudioDevices(QAudioDevice::Output);
+}
+
 inline QPlatformAudioSource *QCoreAudioDevices::createAudioSource(const QAudioDevice &info,
                                                              const QAudioFormat &fmt,
                                                              QObject *parent)
@@ -2064,12 +2485,91 @@ inline QPlatformAudioSource *QCoreAudioDevices::createAudioSource(const QAudioDe
     return new QCoreAudioSource(info, fmt, parent);
 }
 
-//  from ../qtmultimedia/src/multimedia/coreaudio/qcoreaudiodevices.mm, line 242
 inline QPlatformAudioSink *QCoreAudioDevices::createAudioSink(const QAudioDevice &info,
                                                          const QAudioFormat &fmt, QObject *parent)
 {
     return new QCoreAudioSink(info, fmt, parent);
 }
+
+namespace QCoreAudioUtils {
+
+#ifdef Q_OS_MACOS
+
+static constexpr AudioObjectPropertyAddress propertyAddressDeviceIsAlive = {
+    kAudioDevicePropertyDeviceIsAlive,
+    kAudioObjectPropertyScopeGlobal,
+    kAudioObjectPropertyElementMain,
+};
+
+static void removeListenerBlock(AudioObjectID id, AudioObjectPropertyListenerBlock listenerBlock)
+{
+    UInt32 isAlive = 0;
+    UInt32 size = sizeof(isAlive);
+    OSStatus status = AudioObjectGetPropertyData(id, &propertyAddressDeviceIsAlive, 0, nullptr,
+                                                 &size, &isAlive);
+    if (status == noErr)
+        AudioObjectRemovePropertyListenerBlock(id, &propertyAddressDeviceIsAlive,
+                                               /*inDispatchQueue=*/nullptr, listenerBlock);
+}
+
+// force dtor in a translation unit with ARC enabled
+inline DeviceDisconnectMonitor::~DeviceDisconnectMonitor()
+{
+    if (m_state)
+        removeListenerBlock(m_state->id, *m_state->block);
+}
+
+inline std::optional<QFuture<void>> DeviceDisconnectMonitor::setDisconnectListener(AudioObjectID id)
+{
+    if (m_state) {
+        removeListenerBlock(m_state->id, *m_state->block);
+        m_state = std::nullopt;
+    }
+
+    auto disconnectedPromise = std::make_shared<QPromise<void>>();
+
+    auto removeListenerPromise = std::make_shared<QPromise<void>>();
+    auto listenerBlock = std::make_shared<AudioObjectPropertyListenerBlock>(
+            [disconnectedPromise, removeListenerPromise](UInt32 numberOfProps,
+                                                         const AudioObjectPropertyAddress *props) {
+        // Called on HAL thread
+        auto properties = QSpan{ props, numberOfProps };
+
+        for (const AudioObjectPropertyAddress &address : properties) {
+            if (address.mSelector == kAudioDevicePropertyDeviceIsAlive) {
+                disconnectedPromise->start();
+                disconnectedPromise->finish();
+                removeListenerPromise->start();
+                removeListenerPromise->finish();
+                return;
+            }
+        }
+    });
+
+    OSStatus status =
+            AudioObjectAddPropertyListenerBlock(id, &propertyAddressDeviceIsAlive,
+                                                /*inDispatchQueue=*/nullptr, *listenerBlock);
+
+    if (status != noErr) {
+        qWarning() << "QAudioOutput: Failed to add property listener";
+        return std::nullopt;
+    }
+
+    removeListenerPromise->future().then(this, [id, listenerBlock] {
+        removeListenerBlock(id, *listenerBlock);
+    });
+
+    m_state = State{
+        id,
+        std::move(listenerBlock),
+    };
+
+    return disconnectedPromise->future();
+}
+
+#endif
+
+} // namespace QCoreAudioUtils
 
 QT_END_NAMESPACE
 //  ---------------------------------------------------------------------

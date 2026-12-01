@@ -20,11 +20,17 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtOpenGL import QOpenGLTexture
 from ..Qt3DRender import Qt3DRender
+from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
@@ -40,11 +46,11 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   -----------
 
   Every function of Qt's Qt3DExtras::QTextureAtlasGenerator that has a ritual
-  and that Python can call so far, 2 names in all: '__eq__', 'id'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's Qt3DExtras::QTextureAtlasGenerator
-  that Python can read are attributes, 4 in all: 'm_format', 'm_pixelFormat',
-  'm_generation', 'm_atlasId'; see the section 'NAMESPACE'.
+  and that Python can call so far, 2 names in all: '__eq__', 'id'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DExtras::QTextureAtlasGenerator that Python can read are attributes, 4
+  in all: 'm_format', 'm_pixelFormat', 'm_generation', 'm_atlasId'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,11 +61,6 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   - Qt's 'Qt3DRender::QTextureDataPtr
     Qt3DExtras::QTextureAtlasGenerator::operator()()': gives a type Python
     has no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 leans on 'Qt3DExtras.
 
   What to expect
   --------------
@@ -72,9 +73,6 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DExtras::QTextureAtlasGenerator.
-  - Each name of Qt's Qt3DExtras::QTextureAtlasGenerator that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +86,13 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QTextureAtlasGenerator'
+
+  #  What C++ makes a Qt3DExtras::QTextureAtlasGenerator of, unasked, where a
+  #  Qt3DExtras::QTextureAtlasGenerator is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DExtras::QTextureAtlasGenerator is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DExtras.QTextureAtlasPrivate',)
 
   #  A C++ Qt3DExtras::QTextureAtlasGenerator Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -297,23 +302,34 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DExtras.QTextureAtlasPrivate'])
+  @overload(NoneType)
+  def __init__(
+      self,
+      texAtlas: Optional[Qt3DExtras.QTextureAtlasPrivate],
+  ) -> None:
     """
-    Qt's 'Qt3DExtras::QTextureAtlasGenerator::QTextureAtlasGenerator(const
-    QTextureAtlasPrivate *texAtlas)': leans on
-    'Qt3DExtras::QTextureAtlasGenerator::operator()()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    Notes what was given, for Qt's
+    'Qt3DExtras::QTextureAtlasGenerator::QTextureAtlasGenerator(const
+    QTextureAtlasPrivate *texAtlas)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtextureatlasgenerator.html
+
+    Parameters
+    ----------
+
+    texAtlas : Optional[Qt3DExtras.QTextureAtlasPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'Qt3DExtras.QTextureAtlasGenerator.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DExtras::QTextureAtlasGenerator::QTextureAtlasGenerator(const "
-        "QTextureAtlasPrivate *texAtlas)': leans on "
-        "'Qt3DExtras::QTextureAtlasGenerator::operator()()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    #  Qt3DExtras::QTextureAtlasGenerator::QTextureAtlasGenerator(const
+    #      QTextureAtlasPrivate *texAtlas)
+    self._noteCreation(QTextureAtlasGenerator, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtl'
+        'asPrivateE',
+        self._addressOf(texAtlas),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

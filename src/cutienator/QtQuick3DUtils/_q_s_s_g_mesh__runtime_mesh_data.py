@@ -22,7 +22,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QSSGMesh
 
 
@@ -42,9 +41,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   Python can call so far, 3 names in all: 'clear', 'clearVertexAndIndex',
   'clearTarget'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QSSGMesh::RuntimeMeshData that Python can read are
-  attributes, 7 in all: 'm_vertexBuffer', 'm_indexBuffer', 'm_targetBuffer',
-  'm_subsets', 'm_attributeCount', 'm_targetAttributeCount', 'm_stride'; see
-  the section 'NAMESPACE'.
+  attributes, 6 in all: 'm_vertexBuffer', 'm_indexBuffer', 'm_targetBuffer',
+  'm_attributeCount', 'm_targetAttributeCount', 'm_stride'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,6 +51,10 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMesh::RuntimeMeshData::~RuntimeMeshData()': the destructor:
     Python removes its C++ QSSGMesh::RuntimeMeshData by it, and has no other
     use for it.
+  - Qt's 'reads the data member QVector<Mesh::Subset>
+    QSSGMesh::RuntimeMeshData::m_subsets': a list of
+    'QSSGMesh::Mesh::Subset', whose class has no rituals of that list, so its
+    cute class makes no kind of list of it.
   - Qt's 'reads the data member Mesh::DrawMode
     QSSGMesh::RuntimeMeshData::m_primitiveType': gives the enum
     'QSSGRenderDrawMode', whose class cannot be named here.
@@ -596,7 +599,6 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   m_vertexBuffer = Field()
   m_indexBuffer = Field()
   m_targetBuffer = Field()
-  m_subsets = Field()
   m_attributeCount = Field()
   m_targetAttributeCount = Field()
   m_stride = Field()
@@ -654,21 +656,6 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
-
-  @m_subsets.GET
-  def _getM_subsets(self) -> QList[QSSGMesh.Mesh.Subset]:
-    """
-    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
-    QSSGMesh::RuntimeMeshData::m_subsets' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QSSGMesh::RuntimeMeshData. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector<Mesh::Subset>
-    #      QSSGMesh::RuntimeMeshData::m_subsets
-    address = self.uglySide.call(
-        'ritual_get_8QSSGMesh15RuntimeMeshData9m_subsets',
-    )
-    return QList[QSSGMesh.Mesh.Subset]._cuteInside(address, self)
 
   @m_attributeCount.GET
   def _getM_attributeCount(self) -> int:
@@ -754,24 +741,6 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #      QSSGMesh::RuntimeMeshData::m_targetBuffer
     self.uglySide.call(
         'ritual_set_8QSSGMesh15RuntimeMeshData14m_targetBuffer',
-        self._valueOf(value),
-    )
-
-  @m_subsets.SET
-  def _setM_subsets(self, value: QList[QSSGMesh.Mesh.Subset]) -> None:
-    """
-    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
-    QSSGMesh::RuntimeMeshData::m_subsets'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QSSGMesh.Mesh.Subset](value)
-    if not isinstance(value, QList[QSSGMesh.Mesh.Subset]):
-      raise TypeException('m_subsets', value, QList[QSSGMesh.Mesh.Subset])
-    #  writes the data member QVector<Mesh::Subset>
-    #      QSSGMesh::RuntimeMeshData::m_subsets
-    self.uglySide.call(
-        'ritual_set_8QSSGMesh15RuntimeMeshData9m_subsets',
         self._valueOf(value),
     )
 

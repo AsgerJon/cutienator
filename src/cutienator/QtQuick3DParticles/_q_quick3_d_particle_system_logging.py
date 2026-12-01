@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -88,6 +89,19 @@ class QQuick3DParticleSystemLogging(QObject):
     'RuntimeError', and nothing reaches C++.
   """
 
+  #  The enums Qt writes inside QQuick3DParticleSystemLogging, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DParticleSystemLogging::QmlIsAnonymous' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +158,13 @@ class QQuick3DParticleSystemLogging(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSystemLogging'
+  #  The signals Qt declares in QQuick3DParticleSystemLogging, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'loggingIntervalChanged', 'updatesChanged', 'particlesMaxChanged',
+      'particlesUsedChanged', 'timeChanged', 'timeAverageChanged',
+      'timeDeviationChanged',
+  )
 
   #  What C++ makes a QQuick3DParticleSystemLogging of, unasked, where a
   #  QQuick3DParticleSystemLogging is taken: the one argument of each

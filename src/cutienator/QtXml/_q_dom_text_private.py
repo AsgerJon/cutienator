@@ -14,20 +14,28 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QDomCharacterDataPrivate, QDomNode, QDomNodePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QTextStream
+  from . import QDomDocumentPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDomDocumentPrivate = WAIT['QDomDocumentPrivate']
   QTextStream = WAIT['QTextStream']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDomTextPrivate(QDomCharacterDataPrivate):
@@ -47,20 +55,14 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
   -----------
 
   Every function of Qt's QDomTextPrivate that has a ritual and that Python
-  can call so far, 3 names in all: 'cloneNode', 'nodeType', 'save'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 4 names in all: 'splitText', 'cloneNode', 'nodeType',
+  'save'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDomTextPrivate::~QDomTextPrivate()': the destructor: Python
     removes its C++ QDomTextPrivate by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  4 of the 8 functions Qt declares: 4 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -74,9 +76,6 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
     is as in C++.
   - A function giving a QDomTextPrivate back gives a copy the ritual made for
     Python, in a new cute QDomTextPrivate.
-  - Each name of Qt's QDomTextPrivate that has no cute function yet,
-    '__init__', 'splitText', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,42 +144,109 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomTextPrivate:
+    """
+    Gives a new QDomTextPrivate made by Qt's copy constructor: a C++
+    QDomTextPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomTextPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomTextPrivate:
+    """As '__copy__': C++ copies a QDomTextPrivate whole."""
+    return QDomTextPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QDomDocumentPrivate, QDomNodePrivate, str)
+  @overload(QDomDocumentPrivate, NoneType, str)
+  @overload(NoneType, QDomNodePrivate, str)
+  @overload(NoneType, NoneType, str)
+  def __init__(
+      self,
+      d: Optional[QDomDocumentPrivate],
+      parent: Optional[QDomNodePrivate],
+      val: str,
+  ) -> None:
     """
-    - Qt's 'QDomTextPrivate::QDomTextPrivate(QDomDocumentPrivate *a0,
-      QDomNodePrivate *parent, const QString &val)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
-    - Qt's 'QDomTextPrivate::QDomTextPrivate(QDomTextPrivate *n, bool deep)':
-      leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
-    - Qt's 'QDomTextPrivate::QDomTextPrivate(const QDomTextPrivate &other)':
-      leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
-      which Qt's source does not mark for use from outside Qt and has no code
-      for that could be taken.
+    Notes what was given, for Qt's
+    'QDomTextPrivate::QDomTextPrivate(QDomDocumentPrivate *a0,
+    QDomNodePrivate *parent, const QString &val)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomtextprivate.html#QDomTextPrivate
+
+    Parameters
+    ----------
+
+    d : Optional[QDomDocumentPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QDomNodePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    val : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'QDomTextPrivate.__init__' has no cute function yet. Qt's "
-        "'QDomTextPrivate::QDomTextPrivate(QDomDocumentPrivate *a0, "
-        "QDomNodePrivate *parent, const QString &val)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's "
-        "'QDomTextPrivate::QDomTextPrivate(QDomTextPrivate *n, bool deep)': "
-        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
-        "bool)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken. Qt's "
-        "'QDomTextPrivate::QDomTextPrivate(const QDomTextPrivate &other)': "
-        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
-        "bool)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+    #  QDomTextPrivate::QDomTextPrivate(QDomDocumentPrivate *a0,
+    #      QDomNodePrivate *parent, const QString &val)
+    self._noteCreation(QDomTextPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomTextPrivateC1EP19QDomDocumentPrivateP15QDomNodePriv'
+        'ateRK7QString',
+        self._addressOf(d), self._addressOf(parent), val,
+    ))
+
+  @overload(THIS, bool)
+  @overload(NoneType, bool)
+  def __init__(self, n: Optional[QDomTextPrivate], deep: bool) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDomTextPrivate::QDomTextPrivate(QDomTextPrivate *n, bool deep)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomtextprivate.html#QDomTextPrivate
+
+    Parameters
+    ----------
+
+    n : Optional[QDomTextPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    deep : bool
+      Passed on as it is.
+    """
+    #  QDomTextPrivate::QDomTextPrivate(QDomTextPrivate *n, bool deep)
+    self._noteCreation(QDomTextPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomTextPrivateC1EPS_b', self._addressOf(n), deep,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomTextPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QDomTextPrivate::QDomTextPrivate(const
+    QDomTextPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomtextprivate.html#QDomTextPrivate
+
+    Parameters
+    ----------
+
+    other : QDomTextPrivate
+      Passed on as a value: Qt reads the C++ QDomTextPrivate, which stays
+      Python's own.
+    """
+    #  QDomTextPrivate::QDomTextPrivate(const QDomTextPrivate &other)
+    self._noteCreation(QDomTextPrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomTextPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +267,32 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def splitText(self, offset: int) -> Optional[QDomTextPrivate]:
+    """
+    Calls Qt's 'QDomTextPrivate *QDomTextPrivate::splitText(int offset)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomtextprivate.html#splitText
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDomTextPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDomTextPrivate *QDomTextPrivate::splitText(int offset)
+    address = self.uglySide.call(
+        'ritual_ZN15QDomTextPrivate9splitTextEi', offset,
+    )
+    return QDomTextPrivate._cuteAt(address)
 
   @overload()
   @overload(bool)
@@ -224,9 +316,10 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
       no object.
     """
     #  QDomNodePrivate *QDomTextPrivate::cloneNode(bool deep)
-    address = self.uglySide.call(
-        'ritual_ZN15QDomTextPrivate9cloneNodeEb', deep,
-    )
+    ritual = 'ritual_ZN15QDomTextPrivate9cloneNodeEb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QDomTextPrivate9cloneNodeEb'
+    address = self.uglySide.call(ritual, deep)
     return QDomNodePrivate._cuteAt(address)
 
   @overload(QTextStream, int, int)
@@ -255,18 +348,3 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
         'ritual_ZNK15QDomTextPrivate4saveER11QTextStreamii',
         self._addressOf(s), a1, a2,
     )
-
-  @staticmethod
-  def splitText(*__, **_) -> Never:
-    """
-    Qt's 'QDomTextPrivate *QDomTextPrivate::splitText(int offset)': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QDomTextPrivate.splitText' has no cute function yet. Qt's "
-        "'QDomTextPrivate *QDomTextPrivate::splitText(int offset)': leans "
-        "on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")

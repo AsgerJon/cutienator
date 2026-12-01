@@ -142,6 +142,9 @@ class QQuickPathText(QQuickPathElement):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathText'
+  #  The signals Qt declares in QQuickPathText, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('xChanged', 'yChanged', 'textChanged', 'fontChanged')
 
   #  What C++ makes a QQuickPathText of, unasked, where a QQuickPathText is
   #  taken: the one argument of each constructor Qt does not declare

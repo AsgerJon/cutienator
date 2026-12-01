@@ -10,10 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -47,8 +48,8 @@ class QWaylandWindow(QObject):
   -----------
 
   Every function of Qt's QNativeInterface::Private::QWaylandWindow that has a
-  ritual and that Python can call so far, 12 names in all: 'metaObject',
-  'tr', 'setCustomMargins', 'requestXdgActivationToken',
+  ritual and that Python can call so far, 13 names in all: 'metaObject',
+  'tr', 'surface', 'setCustomMargins', 'requestXdgActivationToken',
   'setSessionRestoreId', 'setExtendedWindowType', 'setParentControlGeometry',
   'surfaceCreated', 'surfaceDestroyed', 'surfaceRoleCreated',
   'surfaceRoleDestroyed', 'xdgActivationTokenCreated'. None can be made from
@@ -65,8 +66,6 @@ class QWaylandWindow(QObject):
   - Qt's 'QNativeInterface::Private::QWaylandWindow::~QWaylandWindow()': the
     destructor: Python never removes a C++
     QNativeInterface::Private::QWaylandWindow.
-  - Qt's 'wl_surface *QNativeInterface::Private::QWaylandWindow::surface()
-    const': gives 'wl_surface', which has no cute class yet.
   - Qt's 'std::any QNativeInterface::Private::QWaylandWindow::_surfaceRole()
     const': gives a type Python has no way to take yet.
 
@@ -93,9 +92,8 @@ class QWaylandWindow(QObject):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   - Each name of Qt's QNativeInterface::Private::QWaylandWindow that has no
-    cute function yet, '__init__', '_surfaceRole', 'surface', 'surfaceRole',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    cute function yet, '__init__', '_surfaceRole', 'surfaceRole', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNativeInterface::Private::QWaylandWindow,
@@ -113,6 +111,174 @@ class QWaylandWindow(QObject):
     ComboBox = Kee[int](2)
     Menu = Kee[int](3)
     SubMenu = Kee[int](4)
+
+  #  The classes Qt writes inside QNativeInterface::Private::QWaylandWindow,
+  #  each a class in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's
+    QNativeInterface::Private::QWaylandWindow::TypeInfo: a plain Python
+    object standing in front of one C++
+    QNativeInterface::Private::QWaylandWindow::TypeInfo.
+
+    C++ hands a QNativeInterface::Private::QWaylandWindow::TypeInfo around as
+    a copy, so every C++ QNativeInterface::Private::QWaylandWindow::TypeInfo
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::Private::QWaylandWindow::TypeInfo
+    yet. It can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QNativeInterface::Private::QWaylandWindow::TypeInfo::~TypeInfo()': the
+      destructor: Python removes its C++
+      QNativeInterface::Private::QWaylandWindow::TypeInfo by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::Private::QWaylandWindow::TypeInfo is created
+      at the first use, not by
+      'QNativeInterface::Private::QWaylandWindow::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::Private::QWaylandWindow::TypeInfo
+      back gives a copy the ritual made for Python, in a new cute
+      QNativeInterface::Private::QWaylandWindow::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::Private::QWaylandWindow::TypeInfo'
+
+    #  Qt's '~QNativeInterface::Private::QWaylandWindow::TypeInfo()'. Naming
+    #  it makes this a value class: Python owns every C++
+    #  QNativeInterface::Private::QWaylandWindow::TypeInfo behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::Private::QWaylandWindow::TypeInfo made by
+      Qt's copy constructor: a C++
+      QNativeInterface::Private::QWaylandWindow::TypeInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWaylandWindow.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::Private::QWaylandWindow::TypeInfo whole."""
+      return QWaylandWindow.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::Private::QWaylandWindow::TypeInfo::TypeInfo()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow-typeinfo.html
+      """
+      #  QNativeInterface::Private::QWaylandWindow::TypeInfo::TypeInfo()
+      self._noteCreation(QWaylandWindow.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaylandWindow.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::Private::QWaylandWindow::TypeInfo::TypeInfo(const
+      QNativeInterface::Private::QWaylandWindow::TypeInfo &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QWaylandWindow.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::Private::QWaylandWindow::TypeInfo, which stays
+        Python's own.
+      """
+      #  QNativeInterface::Private::QWaylandWindow::TypeInfo::TypeInfo(const
+      #      QNativeInterface::Private::QWaylandWindow::TypeInfo &other)
+      self._noteCreation(QWaylandWindow.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoC1ER'
+          'KS2_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +336,12 @@ class QWaylandWindow(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNativeInterface::Private::QWaylandWindow'
+  #  The signals Qt declares in QNativeInterface::Private::QWaylandWindow, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'surfaceCreated', 'surfaceDestroyed', 'surfaceRoleCreated',
+      'surfaceRoleDestroyed', 'xdgActivationTokenCreated',
+  )
 
   #  A C++ QNativeInterface::Private::QWaylandWindow Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -275,6 +447,26 @@ class QWaylandWindow(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def surface(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_surface
+    *QNativeInterface::Private::QWaylandWindow::surface() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_surface *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_surface *QNativeInterface::Private::QWaylandWindow::surface() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface7Private14QWaylandWindow7surfaceEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,18 +730,6 @@ class QWaylandWindow(QObject):
         "function yet. Qt's 'std::any "
         "QNativeInterface::Private::QWaylandWindow::_surfaceRole() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def surface(*__, **_) -> Never:
-    """
-    Qt's 'wl_surface *QNativeInterface::Private::QWaylandWindow::surface()
-    const': gives 'wl_surface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.Private.QWaylandWindow.surface' has no cute "
-        "function yet. Qt's 'wl_surface "
-        "*QNativeInterface::Private::QWaylandWindow::surface() const': "
-        "gives 'wl_surface', which has no cute class yet.")
 
   @staticmethod
   def surfaceRole(*__, **_) -> Never:

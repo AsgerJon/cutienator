@@ -50,7 +50,7 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   -----------
 
   Every function of Qt's QAudioEngineThreaded that has a ritual and that
-  Python can call so far, 7 names in all: 'setPaused', 'isPaused',
+  Python can call so far, 8 names in all: 'stop', 'setPaused', 'isPaused',
   'setOutputDevice', 'outputDevice', 'addSound', 'removeSound',
   'updateRoomEffects'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
@@ -68,9 +68,10 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   What has no ritual
   ------------------
 
-  8 of the 16 functions Qt declares: 4 forbidden; 4 leans on 'typeinfo for
+  7 of the 16 functions Qt declares: 4 forbidden; 2 leans on 'vtable for
   QAudioOutputStream', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken.
+  Qt and has no code for that could be taken; 1 leans on
+  'QAudioEnginePrivate.
 
   What to expect
   --------------
@@ -235,13 +236,13 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAudioEngineThreaded::QAudioEngineThreaded(int sampleRate)': leans
-    on 'typeinfo for QAudioOutputStream', which Qt's source does not mark for
+    on 'vtable for QAudioOutputStream', which Qt's source does not mark for
     use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QAudioEngineThreaded.__init__' has no cute function yet. Qt's "
         "'QAudioEngineThreaded::QAudioEngineThreaded(int sampleRate)': "
-        "leans on 'typeinfo for QAudioOutputStream', which Qt's source does "
+        "leans on 'vtable for QAudioOutputStream', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
 
@@ -264,6 +265,15 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def stop(self) -> None:
+    """
+    Calls Qt's 'void QAudioEngineThreaded::stop()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudioenginethreaded.html#stop
+    """
+    #  void QAudioEngineThreaded::stop()
+    self.uglySide.call('ritual_ZN20QAudioEngineThreaded4stopEv')
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)

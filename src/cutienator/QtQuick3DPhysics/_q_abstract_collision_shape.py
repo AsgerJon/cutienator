@@ -16,15 +16,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -45,13 +46,13 @@ class QAbstractCollisionShape(QQuick3DNode):
   -----------
 
   Every function of Qt's QAbstractCollisionShape that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr',
-  'enableDebugDraw', 'isStaticShape', 'setEnableDebugDraw',
-  'enableDebugDrawChanged', 'needsRebuild', 'handleScaleChange'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractCollisionShape that Python can read are attributes, 3 in all:
-  'm_scaleDirty', 'm_prevScale', 'm_enableDebugDraw'; see the section
-  'NAMESPACE'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  'getPhysXGeometry', 'enableDebugDraw', 'isStaticShape',
+  'setEnableDebugDraw', 'enableDebugDrawChanged', 'needsRebuild',
+  'handleScaleChange'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QAbstractCollisionShape that Python can read are
+  attributes, 3 in all: 'm_scaleDirty', 'm_prevScale', 'm_enableDebugDraw';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,6 @@ class QAbstractCollisionShape(QQuick3DNode):
     Qt's own inner workings.
   - Qt's 'QAbstractCollisionShape::~QAbstractCollisionShape()': the
     destructor: Python never removes a C++ QAbstractCollisionShape.
-  - Qt's 'physx::PxGeometry *QAbstractCollisionShape::getPhysXGeometry()':
-    gives 'physx::PxGeometry', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -86,10 +85,19 @@ class QAbstractCollisionShape(QQuick3DNode):
   - Qt tells when it has removed the C++ QAbstractCollisionShape. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractCollisionShape that has no cute function yet,
-    'getPhysXGeometry', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QAbstractCollisionShape, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QAbstractCollisionShape::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +154,9 @@ class QAbstractCollisionShape(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractCollisionShape'
+  #  The signals Qt declares in QAbstractCollisionShape, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('enableDebugDrawChanged', 'needsRebuild')
 
   #  A C++ QAbstractCollisionShape Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -399,6 +410,26 @@ class QAbstractCollisionShape(QQuick3DNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getPhysXGeometry(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxGeometry
+    *QAbstractCollisionShape::getPhysXGeometry()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractcollisionshape.html#getPhysXGeometry
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxGeometry *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxGeometry *QAbstractCollisionShape::getPhysXGeometry()
+    return self.uglySide.call(
+        'ritual_ZN23QAbstractCollisionShape16getPhysXGeometryEv',
+    )
+
   @overload(bool)
   def enableDebugDrawChanged(self, enableDebugDraw: bool) -> None:
     """
@@ -454,15 +485,3 @@ class QAbstractCollisionShape(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN23QAbstractCollisionShape17handleScaleChangeEv',
     )
-
-  @staticmethod
-  def getPhysXGeometry(*__, **_) -> Never:
-    """
-    Qt's 'physx::PxGeometry *QAbstractCollisionShape::getPhysXGeometry()':
-    gives 'physx::PxGeometry', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractCollisionShape.getPhysXGeometry' has no cute function "
-        "yet. Qt's 'physx::PxGeometry "
-        "*QAbstractCollisionShape::getPhysXGeometry()': gives "
-        "'physx::PxGeometry', which has no cute class yet.")

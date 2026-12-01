@@ -12,6 +12,7 @@ QSerialPortPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -50,17 +51,17 @@ class QSerialPortPrivate(QIODevicePrivate):
   -----------
 
   Every function of Qt's QSerialPortPrivate that has a ritual and that Python
-  can call so far, 19 names in all: 'q_func', 'setError', 'setBindableError',
+  can call so far, 20 names in all: 'q_func', 'setError', 'setBindableError',
   '_qt_property_error_offset', 'setBindableDataBits',
   '_qt_property_dataBits_offset', 'setBindableParity',
   '_qt_property_parity_offset', 'setBindableStopBits',
   '_qt_property_stopBits_offset', 'setBindableFlowControl',
   '_qt_property_flowControl_offset', 'setBindableBreakEnabled',
   '_qt_property_isBreakEnabled_offset', 'settingFromBaudRate',
-  'isReadNotificationEnabled', 'isWriteNotificationEnabled', 'writeToPort',
-  'handleException'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QSerialPortPrivate that Python can read are
-  attributes, 18 in all: 'readBufferMaxSize', 'writeBufferMaxSize',
+  'isReadNotificationEnabled', 'isWriteNotificationEnabled', 'readFromPort',
+  'writeToPort', 'handleException'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSerialPortPrivate that Python can
+  read are attributes, 18 in all: 'readBufferMaxSize', 'writeBufferMaxSize',
   'systemLocation', 'inputBaudRate', 'outputBaudRate',
   'settingsRestoredOnClose', 'emittedReadyRead', 'descriptor',
   'readNotifier', 'writeNotifier', 'exceptionNotifier',
@@ -73,9 +74,6 @@ class QSerialPortPrivate(QIODevicePrivate):
 
   - Qt's 'const QSerialPort *QSerialPortPrivate::q_func() const': takes in
     Python what 'QSerialPort *QSerialPortPrivate::q_func()' takes.
-  - Qt's 'qint64 QSerialPortPrivate::readFromPort(char *data, qint64
-    maxSize)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -98,15 +96,15 @@ class QSerialPortPrivate(QIODevicePrivate):
   - Python never removes the C++ QSerialPortPrivate.
   - Each name of Qt's QSerialPortPrivate that has no cute function yet,
     'clear', 'close', 'completeAsyncWrite', 'flush', 'getSystemError',
-    'getTermios', 'initialize', 'open', 'pinoutSignals', 'readFromPort',
-    'readNotification', 'sendBreak', 'setBaudRate', 'setBreakEnabled',
-    'setCustomBaudRate', 'setDataBits', 'setDataTerminalReady',
-    'setFlowControl', 'setParity', 'setReadNotificationEnabled',
-    'setRequestToSend', 'setStandardBaudRate', 'setStopBits', 'setTermios',
-    'setWriteNotificationEnabled', 'standardBaudRates', 'startAsyncRead',
-    'startAsyncWrite', 'waitForBytesWritten', 'waitForReadOrWrite',
-    'waitForReadyRead', 'writeData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getTermios', 'initialize', 'open', 'pinoutSignals', 'readNotification',
+    'sendBreak', 'setBaudRate', 'setBreakEnabled', 'setCustomBaudRate',
+    'setDataBits', 'setDataTerminalReady', 'setFlowControl', 'setParity',
+    'setReadNotificationEnabled', 'setRequestToSend', 'setStandardBaudRate',
+    'setStopBits', 'setTermios', 'setWriteNotificationEnabled',
+    'standardBaudRates', 'startAsyncRead', 'startAsyncWrite',
+    'waitForBytesWritten', 'waitForReadOrWrite', 'waitForReadyRead',
+    'writeData', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -960,6 +958,34 @@ class QSerialPortPrivate(QIODevicePrivate):
     address = self.uglySide.call('ritual_ZN18QSerialPortPrivate6q_funcEv')
     return QSerialPort._cuteAt(address)
 
+  @overload(object, int)
+  def readFromPort(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QSerialPortPrivate::readFromPort(char *data, qint64
+    maxSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialportprivate.html#readFromPort
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QSerialPortPrivate::readFromPort(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN18QSerialPortPrivate12readFromPortEPcx', data[0], maxSize,
+    )
+
   @overload(bytes)
   def writeToPort(self, data: bytes) -> int:
     """
@@ -1165,19 +1191,6 @@ class QSerialPortPrivate(QIODevicePrivate):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def readFromPort(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QSerialPortPrivate::readFromPort(char *data, qint64
-    maxSize)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QSerialPortPrivate.readFromPort' has no cute function yet. Qt's "
-        "'qint64 QSerialPortPrivate::readFromPort(char *data, qint64 "
-        "maxSize)': takes the address of numbers Qt writes, 'char', and "
-        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def readNotification(*__, **_) -> Never:

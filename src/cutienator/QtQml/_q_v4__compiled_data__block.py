@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class Block(CuteMixin, metaclass=MetaCute):
@@ -37,15 +37,12 @@ class Block(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::Block that has a ritual and that
-  Python can call so far, 2 names in all: 'calculateSize', 'align'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 3 names in all: 'localsTable', 'calculateSize',
+  'align'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const quint32_le *QV4::CompiledData::Block::localsTable() const':
-    gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which
-    has no cute class yet.
   - Qt's 'QV4::CompiledData::Block::~Block()': the destructor: Python removes
     its C++ QV4::CompiledData::Block by it, and has no other use for it.
 
@@ -61,9 +58,6 @@ class Block(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::CompiledData::Block back gives a copy the ritual
     made for Python, in a new cute QV4::CompiledData::Block.
-  - Each name of Qt's QV4::CompiledData::Block that has no cute function yet,
-    'localsTable', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +125,26 @@ class Block(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def localsTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le *QV4::CompiledData::Block::localsTable()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-block.html#localsTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Block::localsTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData5Block11localsTableEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,16 +226,3 @@ class Block(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def localsTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Block::localsTable() const':
-    gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Block.localsTable' has no cute function yet. "
-        "Qt's 'const quint32_le *QV4::CompiledData::Block::localsTable() "
-        "const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned "
-        "int>>', which has no cute class yet.")

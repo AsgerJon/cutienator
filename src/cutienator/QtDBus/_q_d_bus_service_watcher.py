@@ -43,11 +43,11 @@ class QDBusServiceWatcher(QObject):
   -----------
 
   Every function of Qt's QDBusServiceWatcher that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr',
+  Python can call so far, 14 names in all: 'metaObject', 'tr',
   'watchedServices', 'setWatchedServices', 'addWatchedService',
   'removeWatchedService', 'watchMode', 'setWatchMode', 'connection',
   'setConnection', 'serviceRegistered', 'serviceUnregistered',
-  'serviceOwnerChanged'. It can be made from Python, in 2 ways; see
+  'serviceOwnerChanged', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -60,14 +60,16 @@ class QDBusServiceWatcher(QObject):
   - Qt's 'QDBusServiceWatcher::~QDBusServiceWatcher()': the destructor:
     Python never removes a C++ QDBusServiceWatcher.
   - Qt's 'QBindable<QStringList>
-    QDBusServiceWatcher::bindableWatchedServices()': gives a type Python has
-    no way to take yet.
+    QDBusServiceWatcher::bindableWatchedServices()': gives a binding of Qt's
+    properties, 'QBindable<QStringList>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QBindable<WatchMode> QDBusServiceWatcher::bindableWatchMode()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QDBusServiceWatcherPrivate *QDBusServiceWatcher::d_func()': gives
-    'QDBusServiceWatcherPrivate', which has no cute class yet.
+    gives a binding of Qt's properties,
+    'QBindable<QDBusServiceWatcher::WatchMode>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'const QDBusServiceWatcherPrivate *QDBusServiceWatcher::d_func()
-    const': gives 'QDBusServiceWatcherPrivate', which has no cute class yet.
+    const': takes in Python what 'QDBusServiceWatcherPrivate
+    *QDBusServiceWatcher::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -163,6 +165,11 @@ class QDBusServiceWatcher(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusServiceWatcher'
+  #  The signals Qt declares in QDBusServiceWatcher, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'serviceRegistered', 'serviceUnregistered', 'serviceOwnerChanged',
+  )
 
   #  A C++ QDBusServiceWatcher Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -554,27 +561,50 @@ class QDBusServiceWatcher(QObject):
         service, oldOwner, newOwner,
     )
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QDBusServiceWatcherPrivate *QDBusServiceWatcher::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusservicewatcher.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QDBusServiceWatcherPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QDBusServiceWatcherPrivate *QDBusServiceWatcher::d_func()
+    return self.uglySide.call('ritual_ZN19QDBusServiceWatcher6d_funcEv')
+
   @staticmethod
   def bindableWatchMode(*__, **_) -> Never:
     """
     Qt's 'QBindable<WatchMode> QDBusServiceWatcher::bindableWatchMode()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QDBusServiceWatcher::WatchMode>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDBusServiceWatcher.bindableWatchMode' has no cute function yet. "
         "Qt's 'QBindable<WatchMode> "
-        "QDBusServiceWatcher::bindableWatchMode()': gives a type Python has "
-        "no way to take yet.")
+        "QDBusServiceWatcher::bindableWatchMode()': gives a binding of Qt's "
+        "properties, 'QBindable<QDBusServiceWatcher::WatchMode>', which has "
+        "no cute class: the property is read and written by its own getter "
+        "and setter.")
 
   @staticmethod
   def bindableWatchedServices(*__, **_) -> Never:
     """
     Qt's 'QBindable<QStringList>
-    QDBusServiceWatcher::bindableWatchedServices()': gives a type Python has
-    no way to take yet.
+    QDBusServiceWatcher::bindableWatchedServices()': gives a binding of Qt's
+    properties, 'QBindable<QStringList>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QDBusServiceWatcher.bindableWatchedServices' has no cute function "
         "yet. Qt's 'QBindable<QStringList> "
-        "QDBusServiceWatcher::bindableWatchedServices()': gives a type "
-        "Python has no way to take yet.")
+        "QDBusServiceWatcher::bindableWatchedServices()': gives a binding "
+        "of Qt's properties, 'QBindable<QStringList>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")

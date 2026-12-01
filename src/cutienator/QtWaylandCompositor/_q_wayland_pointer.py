@@ -18,7 +18,7 @@ from ..QtCore import Qt, QObject
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from . import QWaylandClient, QWaylandCompositor, QWaylandOutput
@@ -50,13 +50,14 @@ class QWaylandPointer(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandPointer that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'seat', 'compositor',
-  'output', 'setOutput', 'sendMousePressEvent', 'sendMouseReleaseEvent',
-  'sendMouseMoveEvent', 'sendMouseWheelEvent', 'mouseFocus',
-  'currentLocalPosition', 'currentSpacePosition', 'isButtonPressed',
-  'addClient', 'toWaylandButton', 'outputChanged', 'buttonPressedChanged',
-  'pointerFocusChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 23 names in all: 'metaObject', 'tr', 'd_func', 'seat',
+  'compositor', 'output', 'setOutput', 'sendMousePressEvent',
+  'sendMouseReleaseEvent', 'sendMouseMoveEvent', 'sendMouseWheelEvent',
+  'mouseFocus', 'currentLocalPosition', 'currentSpacePosition',
+  'isButtonPressed', 'addClient', 'focusResource', 'toWaylandButton',
+  'sendButton', 'outputChanged', 'buttonPressedChanged',
+  'enteredSurfaceDestroyed', 'pointerFocusChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,17 +66,9 @@ class QWaylandPointer(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandPointer::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandPointerPrivate *QWaylandPointer::d_func()': gives
-    'QWaylandPointerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandPointerPrivate *QWaylandPointer::d_func() const':
-    gives 'QWaylandPointerPrivate', which has no cute class yet.
-  - Qt's 'wl_resource *QWaylandPointer::focusResource() const': gives
-    'wl_resource', which has no cute class yet.
-  - Qt's 'uint QWaylandPointer::sendButton(struct wl_resource *resource,
-    uint32_t time, Qt::MouseButton button, uint32_t state)': names 'struct
-    wl_resource', which has no cute class yet.
-  - Qt's 'void QWaylandPointer::enteredSurfaceDestroyed(void *data)': names
-    'void', which has no cute class yet.
+    takes in Python what 'QWaylandPointerPrivate *QWaylandPointer::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -96,9 +89,6 @@ class QWaylandPointer(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandPointer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandPointer that has no cute function yet,
-    'enteredSurfaceDestroyed', 'focusResource', 'sendButton', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +167,9 @@ class QWaylandPointer(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandPointer'
+  #  The signals Qt declares in QWaylandPointer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('outputChanged', 'buttonPressedChanged')
 
   #  What C++ makes a QWaylandPointer of, unasked, where a QWaylandPointer is
   #  taken: the one argument of each constructor Qt does not declare
@@ -386,6 +379,22 @@ class QWaylandPointer(QWaylandObject):
         'ritual_ZNK15QWaylandPointer15isButtonPressedEv',
     )
 
+  def focusResource(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_resource *QWaylandPointer::focusResource() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandpointer.html#focusResource
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_resource *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_resource *QWaylandPointer::focusResource() const
+    return self.uglySide.call('ritual_ZNK15QWaylandPointer13focusResourceEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,6 +487,22 @@ class QWaylandPointer(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandPointerPrivate *QWaylandPointer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandpointer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandPointerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandPointerPrivate *QWaylandPointer::d_func()
+    return self.uglySide.call('ritual_ZN15QWaylandPointer6d_funcEv')
 
   @overload(Qt.MouseButton)
   def sendMousePressEvent(self, button: Qt.MouseButton) -> int:
@@ -640,6 +665,46 @@ class QWaylandPointer(QWaylandObject):
       ritual = 'ritual_own_ZN15QWaylandPointer9addClientEP14QWaylandClientjj'
     self.uglySide.call(ritual, self._addressOf(client), id, version)
 
+  @overload(int, int, Qt.MouseButton, int)
+  @overload(NoneType, int, Qt.MouseButton, int)
+  def sendButton(
+      self,
+      resource: Optional[int],
+      time: int,
+      button: Qt.MouseButton,
+      state: int,
+  ) -> int:
+    """
+    Calls Qt's 'uint QWaylandPointer::sendButton(struct wl_resource
+    *resource, uint32_t time, Qt::MouseButton button, uint32_t state)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandpointer.html#sendButton
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a 'struct wl_resource', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    time : int
+      Passed on as it is.
+
+    button : Qt.MouseButton
+      Passed on as its number.
+
+    state : int
+      Passed on as it is.
+    """
+    #  uint QWaylandPointer::sendButton(struct wl_resource *resource,
+    #      uint32_t time, Qt::MouseButton button, uint32_t state)
+    return self.uglySide.call(
+        'ritual_ZN15QWaylandPointer10sendButtonEP11wl_resourcejN2Qt11MouseB'
+        'uttonEj',
+        resource, time, button.value, state,
+    )
+
   def outputChanged(self) -> None:
     """
     Calls Qt's 'void QWaylandPointer::outputChanged()'.
@@ -658,6 +723,30 @@ class QWaylandPointer(QWaylandObject):
     """
     #  void QWaylandPointer::buttonPressedChanged()
     self.uglySide.call('ritual_ZN15QWaylandPointer20buttonPressedChangedEv')
+
+  @overload(object)
+  def enteredSurfaceDestroyed(self, data: object) -> None:
+    """
+    Calls Qt's 'void QWaylandPointer::enteredSurfaceDestroyed(void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandpointer.html#enteredSurfaceDestroyed
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QWaylandPointer::enteredSurfaceDestroyed(void *data)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN15QWaylandPointer23enteredSurfaceDestroyedEPv', data[0],
+    )
 
   @overload(QWaylandView, QWaylandView)
   @overload(QWaylandView, NoneType)
@@ -692,38 +781,3 @@ class QWaylandPointer(QWaylandObject):
         'ritual_ZN15QWaylandPointer19pointerFocusChangedEP12QWaylandViewS1_',
         self._addressOf(newFocus), self._addressOf(oldFocus),
     )
-
-  @staticmethod
-  def enteredSurfaceDestroyed(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandPointer::enteredSurfaceDestroyed(void *data)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandPointer.enteredSurfaceDestroyed' has no cute function "
-        "yet. Qt's 'void QWaylandPointer::enteredSurfaceDestroyed(void "
-        "*data)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def focusResource(*__, **_) -> Never:
-    """
-    Qt's 'wl_resource *QWaylandPointer::focusResource() const': gives
-    'wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandPointer.focusResource' has no cute function yet. Qt's "
-        "'wl_resource *QWaylandPointer::focusResource() const': gives "
-        "'wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def sendButton(*__, **_) -> Never:
-    """
-    Qt's 'uint QWaylandPointer::sendButton(struct wl_resource *resource,
-    uint32_t time, Qt::MouseButton button, uint32_t state)': names 'struct
-    wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandPointer.sendButton' has no cute function yet. Qt's 'uint "
-        "QWaylandPointer::sendButton(struct wl_resource *resource, uint32_t "
-        "time, Qt::MouseButton button, uint32_t state)': names 'struct "
-        "wl_resource', which has no cute class yet.")

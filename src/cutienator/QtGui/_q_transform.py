@@ -21,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF
   from . import QPainterPath, QPolygon, QPolygonF, QRegion
@@ -54,17 +54,17 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTransform that has a ritual and that Python can
-  call so far, 46 names in all: 'isAffine', 'isIdentity', 'isInvertible',
+  call so far, 47 names in all: 'isAffine', 'isIdentity', 'isInvertible',
   'isScaling', 'isRotating', 'isTranslating', 'type', 'determinant', 'm11',
   'm12', 'm13', 'm21', 'm22', 'm23', 'm31', 'm32', 'm33', 'dx', 'dy',
   'setMatrix', 'inverted', 'adjoint', 'transposed', 'translate', 'scale',
   'shear', 'rotate', 'rotateRadians', 'squareToQuad', 'quadToSquare',
   'quadToQuad', '__eq__', '__ne__', '__imul__', '__mul__', 'reset', 'map',
   'mapToPolygon', 'mapRect', '__itruediv__', '__iadd__', '__isub__',
-  'fromTranslate', 'fromScale', 'inline_type', 'do_map'. It can be made from
-  Python, in 5 ways; see '__init__'. The data members of Qt's QTransform that
-  Python can read are attributes, 2 in all: 'm_type', 'm_dirty'; see the
-  section 'NAMESPACE'.
+  'fromTranslate', 'fromScale', 'asAffineMatrix', 'inline_type', 'do_map'. It
+  can be made from Python, in 5 ways; see '__init__'. The data members of
+  Qt's QTransform that Python can read are attributes, 2 in all: 'm_type',
+  'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +77,6 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QVariant QTransform::operator QVariant() const': an operator Python
     has no name for.
-  - Qt's 'Affine QTransform::asAffineMatrix()': gives a type Python has no
-    way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &s, Affine &m)': an operator
     between other classes, written inside this one.
   - Qt's 'QDataStream &operator<<(QDataStream &s, const Affine &m)': an
@@ -97,9 +95,6 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTransform back gives a copy the ritual made for
     Python, in a new cute QTransform.
-  - Each name of Qt's QTransform that has no cute function yet,
-    'asAffineMatrix', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QTransform, each a class in here as in C++,
@@ -117,6 +112,145 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     TxRotate = Kee[int](4)
     TxShear = Kee[int](8)
     TxProject = Kee[int](16)
+
+  #  The classes Qt writes inside QTransform, each a class in here as in C++.
+
+  class Affine(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QTransform::Affine: a plain Python object standing
+    in front of one C++ QTransform::Affine.
+
+    C++ hands a QTransform::Affine around as a copy, so every C++
+    QTransform::Affine behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QTransform::Affine yet. It can be made from Python,
+    in 1 way; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QTransform::Affine::~Affine()': the destructor: Python removes
+      its C++ QTransform::Affine by it, and has no other use for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 3 functions Qt declares: 1 forbidden.
+
+    What to expect
+    --------------
+
+    - The C++ QTransform::Affine is created at the first use, not by
+      'QTransform::Affine(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QTransform::Affine back gives a copy the ritual
+      made for Python, in a new cute QTransform::Affine.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QTransform::Affine'
+
+    #  Qt's '~QTransform::Affine()'. Naming it makes this a value class:
+    #  Python owns every C++ QTransform::Affine behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN10QTransform6AffineD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Affine:
+      """
+      Gives a new QTransform::Affine made by Qt's copy constructor: a C++
+      QTransform::Affine of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QTransform.Affine(self)
+
+    def __deepcopy__(self, memo: dict) -> Affine:
+      """As '__copy__': C++ copies a QTransform::Affine whole."""
+      return QTransform.Affine(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(self, other: QTransform.Affine) -> None:
+      """
+      Notes what was given, for Qt's 'QTransform::Affine::Affine(const
+      QTransform::Affine &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qtransform-affine.html#Affine
+
+      Parameters
+      ----------
+
+      other : QTransform.Affine
+        Passed on as a value: Qt reads the C++ QTransform::Affine, which
+        stays Python's own.
+      """
+      #  QTransform::Affine::Affine(const QTransform::Affine &other)
+      self._noteCreation(QTransform.Affine, lambda: Rituals.call(
+          'ritual_ZN10QTransform6AffineC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1653,6 +1787,23 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     #  void QTransform::reset()
     self.uglySide.call('ritual_ZN10QTransform5resetEv')
 
+  def asAffineMatrix(self) -> Affine:
+    """
+    Calls Qt's 'Affine QTransform::asAffineMatrix()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#asAffineMatrix
+
+    Returns
+    -------
+
+    Affine
+      A new cute QTransform::Affine around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Affine QTransform::asAffineMatrix()
+    address = self.uglySide.call('ritual_ZN10QTransform14asAffineMatrixEv')
+    return QTransform.Affine._cuteOwning(address)
+
   @overload(float, float, float, float)
   def do_map(
       self,
@@ -1698,17 +1849,6 @@ class QTransform(CuteMixin, metaclass=MetaCute):
         x, y, ctypes.addressof(nx), ctypes.addressof(ny),
     )
     return nx.value, ny.value
-
-  @staticmethod
-  def asAffineMatrix(*__, **_) -> Never:
-    """
-    Qt's 'Affine QTransform::asAffineMatrix()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.asAffineMatrix' has no cute function yet. Qt's 'Affine "
-        "QTransform::asAffineMatrix()': gives a type Python has no way to "
-        "take yet.")
 
 
 #  Qt's 'QList<QTransform>': the list of QTransform, which

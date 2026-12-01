@@ -153,6 +153,11 @@ class ChartDataSet(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartDataSet'
+  #  The signals Qt declares in ChartDataSet, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'axisAdded', 'axisRemoved', 'seriesAdded', 'seriesRemoved',
+  )
 
   #  What C++ makes a ChartDataSet of, unasked, where a ChartDataSet is
   #  taken: the one argument of each constructor Qt does not declare

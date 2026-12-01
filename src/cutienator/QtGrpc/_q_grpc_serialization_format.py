@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArrayView, QDebug
 else:
@@ -40,9 +40,9 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcSerializationFormat that has a ritual and that
-  Python can call so far, 5 names in all: 'swap', 'suffix', '__eq__',
-  '__ne__', '__rlshift__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 6 names in all: 'swap', 'suffix', '__eq__',
+  '__ne__', '__rlshift__', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,12 +67,10 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
     QGrpcSerializationFormat::serializer() const': gives a type Python has no
     way to take yet.
-  - Qt's 'QGrpcSerializationFormatPrivate
-    *QGrpcSerializationFormat::d_func()': gives
-    'QGrpcSerializationFormatPrivate', which has no cute class yet.
   - Qt's 'const QGrpcSerializationFormatPrivate
-    *QGrpcSerializationFormat::d_func() const': gives
-    'QGrpcSerializationFormatPrivate', which has no cute class yet.
+    *QGrpcSerializationFormat::d_func() const': takes in Python what
+    'QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()'
+    takes.
 
   What to expect
   --------------
@@ -87,8 +85,8 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   - A function giving a QGrpcSerializationFormat back gives a copy the ritual
     made for Python, in a new cute QGrpcSerializationFormat.
   - Each name of Qt's QGrpcSerializationFormat that has no cute function yet,
-    'd_func', 'serializer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'serializer', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,24 +357,23 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QGrpcSerializationFormatPrivate
-      *QGrpcSerializationFormat::d_func()': gives
-      'QGrpcSerializationFormatPrivate', which has no cute class yet.
-    - Qt's 'const QGrpcSerializationFormatPrivate
-      *QGrpcSerializationFormat::d_func() const': gives
-      'QGrpcSerializationFormatPrivate', which has no cute class yet.
+    Calls Qt's 'QGrpcSerializationFormatPrivate
+    *QGrpcSerializationFormat::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcserializationformat.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGrpcSerializationFormatPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QGrpcSerializationFormat.d_func' has no cute function yet. Qt's "
-        "'QGrpcSerializationFormatPrivate "
-        "*QGrpcSerializationFormat::d_func()': gives "
-        "'QGrpcSerializationFormatPrivate', which has no cute class yet. "
-        "Qt's 'const QGrpcSerializationFormatPrivate "
-        "*QGrpcSerializationFormat::d_func() const': gives "
-        "'QGrpcSerializationFormatPrivate', which has no cute class yet.")
+    #  QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()
+    return self.uglySide.call('ritual_ZN24QGrpcSerializationFormat6d_funcEv')
 
   @staticmethod
   def serializer(*__, **_) -> Never:

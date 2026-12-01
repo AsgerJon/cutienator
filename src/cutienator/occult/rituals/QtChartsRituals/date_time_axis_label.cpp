@@ -104,53 +104,59 @@ typedef void (*CuteDateTimeAxisLabelCall27)(const void *, QGraphicsSceneHoverEve
 typedef const QVariant * (*CuteDateTimeAxisLabelCall28)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteDateTimeAxisLabelCall29)(const void *, const QVariant *, int *);
+typedef bool (*CuteDateTimeAxisLabelCall29)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteDateTimeAxisLabelCall30)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteDateTimeAxisLabelCall31)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteDateTimeAxisLabelCall30)(const void *, QEvent *, int *);
+typedef bool (*CuteDateTimeAxisLabelCall32)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteDateTimeAxisLabelCall31)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteDateTimeAxisLabelCall33)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDateTimeAxisLabelCall32)(const void *, QTimerEvent *, int *);
+typedef void (*CuteDateTimeAxisLabelCall34)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDateTimeAxisLabelCall33)(const void *, QChildEvent *, int *);
+typedef void (*CuteDateTimeAxisLabelCall35)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDateTimeAxisLabelCall34)(const void *, QEvent *, int *);
+typedef void (*CuteDateTimeAxisLabelCall36)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDateTimeAxisLabelCall35)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteDateTimeAxisLabelCall37)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDateTimeAxisLabelCall36)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteDateTimeAxisLabelCall38)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteDateTimeAxisLabelCall37)(const void *, int, int *);
+typedef void (*CuteDateTimeAxisLabelCall39)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteDateTimeAxisLabelCall38)(const void *, const QGraphicsItem *, int, int *);
+typedef bool (*CuteDateTimeAxisLabelCall40)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteDateTimeAxisLabelCall39)(const void *, const QPainterPath *, int, int *);
+typedef bool (*CuteDateTimeAxisLabelCall41)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteDateTimeAxisLabelCall40)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef bool (*CuteDateTimeAxisLabelCall42)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteDateTimeAxisLabelCall41)(const void *, QGraphicsSceneWheelEvent *, int *);
+typedef void (*CuteDateTimeAxisLabelCall43)(const void *, QGraphicsSceneWheelEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteDateTimeAxisLabelCall42)(const void *, int, const QVariant *, int *);
+typedef const QVariant * (*CuteDateTimeAxisLabelCall44)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteDateTimeAxisLabel : public DateTimeAxisLabel {
 public:
   using DateTimeAxisLabel::DateTimeAxisLabel;
-  void *taken[43] = {};
+  void *taken[45] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -322,88 +328,100 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[29] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[30] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[30] = call;
+      taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[31] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[32] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[33] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[34] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[35] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[36] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[37] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
-      taken[37] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
-      taken[38] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[42] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+      taken[43] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+      taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -800,11 +818,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsTextItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsTextItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[29]) {
       int handled = 0;
       CuteDateTimeAxisLabelCall29 call = reinterpret_cast<CuteDateTimeAxisLabelCall29>(taken[29]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsTextItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsTextItem::setExtension(Extension extension, const
+  //      QVariant &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[30]) {
+      int handled = 0;
+      CuteDateTimeAxisLabelCall30 call = reinterpret_cast<CuteDateTimeAxisLabelCall30>(taken[30]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsTextItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsTextItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[31]) {
+      int handled = 0;
+      CuteDateTimeAxisLabelCall31 call = reinterpret_cast<CuteDateTimeAxisLabelCall31>(taken[31]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }
@@ -816,9 +863,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsObject::event(QEvent *ev)
   bool event(QEvent *ev) override {
-    if (taken[30]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall30 call = reinterpret_cast<CuteDateTimeAxisLabelCall30>(taken[30]);
+      CuteDateTimeAxisLabelCall32 call = reinterpret_cast<CuteDateTimeAxisLabelCall32>(taken[32]);
       bool given = call(this, ev, &handled);
       if (handled) return given;
     }
@@ -830,9 +877,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[31]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall31 call = reinterpret_cast<CuteDateTimeAxisLabelCall31>(taken[31]);
+      CuteDateTimeAxisLabelCall33 call = reinterpret_cast<CuteDateTimeAxisLabelCall33>(taken[33]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -843,9 +890,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[32]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall32 call = reinterpret_cast<CuteDateTimeAxisLabelCall32>(taken[32]);
+      CuteDateTimeAxisLabelCall34 call = reinterpret_cast<CuteDateTimeAxisLabelCall34>(taken[34]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -856,9 +903,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[33]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall33 call = reinterpret_cast<CuteDateTimeAxisLabelCall33>(taken[33]);
+      CuteDateTimeAxisLabelCall35 call = reinterpret_cast<CuteDateTimeAxisLabelCall35>(taken[35]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -869,9 +916,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[34]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall34 call = reinterpret_cast<CuteDateTimeAxisLabelCall34>(taken[34]);
+      CuteDateTimeAxisLabelCall36 call = reinterpret_cast<CuteDateTimeAxisLabelCall36>(taken[36]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -882,9 +929,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[35]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall35 call = reinterpret_cast<CuteDateTimeAxisLabelCall35>(taken[35]);
+      CuteDateTimeAxisLabelCall37 call = reinterpret_cast<CuteDateTimeAxisLabelCall37>(taken[37]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -895,9 +942,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[36]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall36 call = reinterpret_cast<CuteDateTimeAxisLabelCall36>(taken[36]);
+      CuteDateTimeAxisLabelCall38 call = reinterpret_cast<CuteDateTimeAxisLabelCall38>(taken[38]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -908,9 +955,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[37]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall37 call = reinterpret_cast<CuteDateTimeAxisLabelCall37>(taken[37]);
+      CuteDateTimeAxisLabelCall39 call = reinterpret_cast<CuteDateTimeAxisLabelCall39>(taken[39]);
       call(this, phase, &handled);
       if (handled) return;
     }
@@ -924,9 +971,9 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[38]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall38 call = reinterpret_cast<CuteDateTimeAxisLabelCall38>(taken[38]);
+      CuteDateTimeAxisLabelCall40 call = reinterpret_cast<CuteDateTimeAxisLabelCall40>(taken[40]);
       bool given = call(this, other, static_cast<int>(mode), &handled);
       if (handled) return given;
     }
@@ -940,9 +987,9 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[39]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall39 call = reinterpret_cast<CuteDateTimeAxisLabelCall39>(taken[39]);
+      CuteDateTimeAxisLabelCall41 call = reinterpret_cast<CuteDateTimeAxisLabelCall41>(taken[41]);
       bool given = call(this, &path, static_cast<int>(mode), &handled);
       if (handled) return given;
     }
@@ -954,9 +1001,9 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[40]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall40 call = reinterpret_cast<CuteDateTimeAxisLabelCall40>(taken[40]);
+      CuteDateTimeAxisLabelCall42 call = reinterpret_cast<CuteDateTimeAxisLabelCall42>(taken[42]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -967,9 +1014,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
-    if (taken[41]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall41 call = reinterpret_cast<CuteDateTimeAxisLabelCall41>(taken[41]);
+      CuteDateTimeAxisLabelCall43 call = reinterpret_cast<CuteDateTimeAxisLabelCall43>(taken[43]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -983,9 +1030,9 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
-    if (taken[42]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteDateTimeAxisLabelCall42 call = reinterpret_cast<CuteDateTimeAxisLabelCall42>(taken[42]);
+      CuteDateTimeAxisLabelCall44 call = reinterpret_cast<CuteDateTimeAxisLabelCall44>(taken[44]);
       const QVariant * given = call(this, static_cast<int>(change), &value, &handled);
       if (handled && given) return *given;
     }

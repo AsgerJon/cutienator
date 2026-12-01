@@ -54,24 +54,26 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlObjectCreator that has a ritual and that Python
-  can call so far, 30 names in all: 'tr', 'create',
+  can call so far, 32 names in all: 'tr', 'create',
   'populateDeferredProperties', 'populateDeferredBinding',
   'populateDeferredInstance', 'finalizePopulateDeferred', 'finalize',
-  'clear', 'requiredProperties', 'componentHadTopLevelRequiredProperties',
-  'removePendingBinding', 'initializeDData', 'initializePropertyCache',
-  'initializeParent', 'populateInstanceAndAliasBindings', 'createInstance',
+  'clear', 'componentAttachment', 'requiredProperties',
+  'componentHadTopLevelRequiredProperties', 'removePendingBinding',
+  'initializeDData', 'initializePropertyCache', 'initializeParent',
+  'populateInstanceAndAliasBindings', 'createInstance',
   'initializeComponent', 'initializeComposite', 'initializeNonComposite',
-  'populateInstance', 'populateDeferred', 'setPropertyBinding',
-  'setPropertyValue', 'setupFunctions', 'stringAt', 'recordError',
-  'registerObjectWithContextById', 'currentQmlContext', 'resolvedType',
-  'registerPostHocRequiredProperties'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QQmlObjectCreator that Python can read are attributes, 19
-  in all: 'errors', 'engine', 'v4', 'm_inlineComponentName', 'qmlUnit',
-  'propertyCaches', 'topLevelCreator', 'isContextObject', 'incubator',
-  '_qobject', '_scopeObject', '_bindingTarget', '_valueTypeProperty',
-  '_compiledObjectIndex', '_compiledObject', '_ddata', '_propertyCache',
-  '_vmeMetaObject', '_qmlContext'; see the section 'NAMESPACE'.
+  'populateInstance', 'populateDeferred', 'setupBindings',
+  'setPropertyBinding', 'setPropertyValue', 'setupFunctions', 'stringAt',
+  'recordError', 'registerObjectWithContextById', 'currentQmlContext',
+  'resolvedType', 'registerPostHocRequiredProperties'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlObjectCreator that Python can read are
+  attributes, 19 in all: 'errors', 'engine', 'v4', 'm_inlineComponentName',
+  'qmlUnit', 'propertyCaches', 'topLevelCreator', 'isContextObject',
+  'incubator', '_qobject', '_scopeObject', '_bindingTarget',
+  '_valueTypeProperty', '_compiledObjectIndex', '_compiledObject', '_ddata',
+  '_propertyCache', '_vmeMetaObject', '_qmlContext'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,8 +95,6 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     cute class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlObjectCreator::rootContext()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QQmlComponentAttached **QQmlObjectCreator::componentAttachment()':
-    gives a type Python has no way to take yet.
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlObjectCreator::parentContextData() const': gives a type Python has no
     way to take yet.
@@ -118,9 +118,6 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlObjectCreator::init(const QQmlRefPointer<QQmlContextData>
     &parentContext)': names 'QQmlRefPointer<QQmlContextData>', which has no
     cute class yet.
-  - Qt's 'void QQmlObjectCreator::setupBindings(BindingSetupFlags mode)':
-    names the enum 'QQmlObjectCreator::BindingMode', whose class cannot be
-    named here.
 
   What has no ritual
   ------------------
@@ -140,14 +137,27 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QQmlObjectCreator.
   - Each name of Qt's QQmlObjectCreator that has no cute function yet,
     '__init__', 'allCreatedObjects', 'beginPopulateDeferred',
-    'componentAttachment', 'createComponent', 'createObjectInContext',
-    'doPopulateDeferred', 'init', 'parentContextData', 'repopulateBindings',
-    'rootContext', 'setupBindings', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createComponent', 'createObjectInContext', 'doPopulateDeferred', 'init',
+    'parentContextData', 'repopulateBindings', 'rootContext', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlObjectCreator, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class BindingMode(CuteFlags):
+    """
+    The flags enum 'QQmlObjectCreator::BindingMode' of Qt, with the 4 names
+    Qt gives in it. Qt names the type of its combinations
+    'QQmlObjectCreator::BindingSetupFlags'.
+    """
+
+    ApplyNone = 0x0
+    ApplyImmediate = 0x1
+    ApplyDeferred = 0x2
+    ApplyAll = 0x3
+
+  BindingSetupFlags = BindingMode
 
   class CreationFlags(CuteNum):
     """
@@ -172,6 +182,19 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     IsImplicitComponent = 0x4
 
   InitFlags = InitFlag
+
+  class Phase(CuteNum):
+    """
+    The enum 'QQmlObjectCreator::Phase' of Qt, with the 6 names Qt gives in
+    it.
+    """
+
+    Startup = Kee[int](0)
+    CreatingObjects = Kee[int](1)
+    CreatingObjectsPhase2 = Kee[int](2)
+    ObjectsCreated = Kee[int](3)
+    Finalizing = Kee[int](4)
+    Done = Kee[int](5)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1328,6 +1351,26 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     #  void QQmlObjectCreator::clear()
     self.uglySide.call('ritual_ZN17QQmlObjectCreator5clearEv')
 
+  def componentAttachment(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlComponentAttached
+    **QQmlObjectCreator::componentAttachment()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlobjectcreator.html#componentAttachment
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlComponentAttached **', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlComponentAttached **QQmlObjectCreator::componentAttachment()
+    return self.uglySide.call(
+        'ritual_ZN17QQmlObjectCreator19componentAttachmentEv',
+    )
+
   def requiredProperties(self) -> Optional[RequiredProperties]:
     """
     Calls Qt's 'RequiredProperties *QQmlObjectCreator::requiredProperties()'.
@@ -2057,6 +2100,33 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
         self._addressOf(qmlProperty), self._addressOf(binding),
     )
 
+  @overload()
+  @overload(BindingSetupFlags)
+  def setupBindings(
+      self,
+      mode: BindingSetupFlags = BindingSetupFlags.ApplyImmediate,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlObjectCreator::setupBindings(BindingSetupFlags
+    mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlobjectcreator.html#setupBindings
+
+    Parameters
+    ----------
+
+    mode : BindingSetupFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      BindingSetupFlags.ApplyImmediate.
+    """
+    #  void QQmlObjectCreator::setupBindings(BindingSetupFlags mode)
+    self.uglySide.call(
+        'ritual_ZN17QQmlObjectCreator13setupBindingsE6QFlagsINS_11BindingMo'
+        'deEE',
+        mode.value,
+    )
+
   def setupFunctions(self) -> None:
     """
     Calls Qt's 'void QQmlObjectCreator::setupFunctions()'.
@@ -2208,18 +2278,6 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
         "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
-  def componentAttachment(*__, **_) -> Never:
-    """
-    Qt's 'QQmlComponentAttached **QQmlObjectCreator::componentAttachment()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlObjectCreator.componentAttachment' has no cute function yet. "
-        "Qt's 'QQmlComponentAttached "
-        "**QQmlObjectCreator::componentAttachment()': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
   def createComponent(*__, **_) -> Never:
     """
     Qt's 'QQmlComponent *QQmlObjectCreator::createComponent(QQmlEngine
@@ -2312,16 +2370,3 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
         "'QQmlObjectCreator.rootContext' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlContextData> QQmlObjectCreator::rootContext() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setupBindings(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlObjectCreator::setupBindings(BindingSetupFlags mode)':
-    names the enum 'QQmlObjectCreator::BindingMode', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QQmlObjectCreator.setupBindings' has no cute function yet. Qt's "
-        "'void QQmlObjectCreator::setupBindings(BindingSetupFlags mode)': "
-        "names the enum 'QQmlObjectCreator::BindingMode', whose class "
-        "cannot be named here.")

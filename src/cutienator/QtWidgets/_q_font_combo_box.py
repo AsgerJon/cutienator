@@ -17,7 +17,7 @@ from ..QtGui import QFontDatabase
 from . import QComboBox, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtGui import QFont
@@ -45,12 +45,12 @@ class QFontComboBox(QComboBox):
   -----------
 
   Every function of Qt's QFontComboBox that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'setWritingSystem',
+  call so far, 18 names in all: 'metaObject', 'tr', 'setWritingSystem',
   'writingSystem', 'setFontFilters', 'fontFilters', 'currentFont',
   'sizeHint', 'setSampleTextForSystem', 'sampleTextForSystem',
   'setSampleTextForFont', 'sampleTextForFont', 'setDisplayFont',
-  'setCurrentFont', 'currentFontChanged', 'event'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'displayFont', 'setCurrentFont', 'currentFontChanged', 'event', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,12 +61,8 @@ class QFontComboBox(QComboBox):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QFontComboBox::~QFontComboBox()': the destructor: Python never
     removes a C++ QFontComboBox.
-  - Qt's 'std::optional<QFont> QFontComboBox::displayFont(const QString
-    &fontFamily) const': gives a type Python has no way to take yet.
-  - Qt's 'QFontComboBoxPrivate *QFontComboBox::d_func()': gives
-    'QFontComboBoxPrivate', which has no cute class yet.
-  - Qt's 'const QFontComboBoxPrivate *QFontComboBox::d_func() const': gives
-    'QFontComboBoxPrivate', which has no cute class yet.
+  - Qt's 'const QFontComboBoxPrivate *QFontComboBox::d_func() const': takes
+    in Python what 'QFontComboBoxPrivate *QFontComboBox::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -87,9 +83,6 @@ class QFontComboBox(QComboBox):
   - Qt tells when it has removed the C++ QFontComboBox. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QFontComboBox that has no cute function yet,
-    'displayFont', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QFontComboBox, each a class in here as in
@@ -164,6 +157,9 @@ class QFontComboBox(QComboBox):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontComboBox'
+  #  The signals Qt declares in QFontComboBox, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('currentFontChanged',)
 
   #  A C++ QFontComboBox Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -335,6 +331,37 @@ class QFontComboBox(QComboBox):
         'ritual_ZNK13QFontComboBox17sampleTextForFontERK7QString',
         fontFamily,
     )
+
+  @overload(str)
+  def displayFont(self, fontFamily: str) -> Optional[QFont]:
+    """
+    Calls Qt's 'std::optional<QFont> QFontComboBox::displayFont(const QString
+    &fontFamily) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontcombobox.html#displayFont
+
+    Parameters
+    ----------
+
+    fontFamily : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QFont]
+      A new cute QFont around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QFont> QFontComboBox::displayFont(const QString
+    #      &fontFamily) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QFontComboBox11displayFontERK7QString', fontFamily,
+    )
+    if address is None:
+      return None
+    from ..QtGui import QFont
+    return QFont._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,13 +603,18 @@ class QFontComboBox(QComboBox):
       ritual = 'ritual_own_ZN13QFontComboBox5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
-  @staticmethod
-  def displayFont(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'std::optional<QFont> QFontComboBox::displayFont(const QString
-    &fontFamily) const': gives a type Python has no way to take yet.
+    Calls Qt's 'QFontComboBoxPrivate *QFontComboBox::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontcombobox.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QFontComboBoxPrivate *', as a number; None
+      when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QFontComboBox.displayFont' has no cute function yet. Qt's "
-        "'std::optional<QFont> QFontComboBox::displayFont(const QString "
-        "&fontFamily) const': gives a type Python has no way to take yet.")
+    #  QFontComboBoxPrivate *QFontComboBox::d_func()
+    return self.uglySide.call('ritual_ZN13QFontComboBox6d_funcEv')

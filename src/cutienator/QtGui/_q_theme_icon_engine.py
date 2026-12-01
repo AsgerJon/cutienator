@@ -40,6 +40,10 @@ class QThemeIconEngine(QProxyIconEngine):
   It is built on the cute 'QProxyIconEngine', as Qt's QThemeIconEngine is
   built on Qt's QProxyIconEngine, and has everything that class has.
 
+  C++ hands a QThemeIconEngine around as a copy, so every C++
+  QThemeIconEngine behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -50,10 +54,16 @@ class QThemeIconEngine(QProxyIconEngine):
   Python can read are attributes, 2 in all: 'm_iconName', 'm_themeKey'; see
   the section 'NAMESPACE'.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'QThemeIconEngine::~QThemeIconEngine()': the destructor: Python
+    removes its C++ QThemeIconEngine by it, and has no other use for it.
+
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 leans on 'QThemeIconEngine.
+  2 of the 8 functions Qt declares: 2 leans on 'QThemeIconEngine.
 
   What to expect
   --------------
@@ -65,7 +75,8 @@ class QThemeIconEngine(QProxyIconEngine):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QThemeIconEngine.
+  - A function giving a QThemeIconEngine back gives a copy the ritual made
+    for Python, in a new cute QThemeIconEngine.
   - Each name of Qt's QThemeIconEngine that has no cute function yet,
     '__init__', holds a function that raises 'NotImplementedError', and its
     docstring says why.
@@ -82,6 +93,11 @@ class QThemeIconEngine(QProxyIconEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QThemeIconEngine'
+
+  #  Qt's '~QThemeIconEngine()'. Naming it makes this a value class: Python
+  #  owns every C++ QThemeIconEngine behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN16QThemeIconEngineD1Ev'
 
   #  Fallback Variables
 

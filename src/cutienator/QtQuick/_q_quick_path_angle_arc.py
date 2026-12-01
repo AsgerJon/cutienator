@@ -147,6 +147,12 @@ class QQuickPathAngleArc(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathAngleArc'
+  #  The signals Qt declares in QQuickPathAngleArc, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'centerXChanged', 'centerYChanged', 'radiusXChanged', 'radiusYChanged',
+      'startAngleChanged', 'sweepAngleChanged', 'moveToStartChanged',
+  )
 
   #  What C++ makes a QQuickPathAngleArc of, unasked, where a
   #  QQuickPathAngleArc is taken: the one argument of each constructor Qt

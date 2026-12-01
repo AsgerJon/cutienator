@@ -44,11 +44,11 @@ class QSensorBackend(QObject):
   -----------
 
   Every function of Qt's QSensorBackend that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'start', 'stop',
+  call so far, 17 names in all: 'metaObject', 'tr', 'start', 'stop',
   'isFeatureSupported', 'addDataRate', 'setDataRates', 'addOutputRange',
   'setDescription', 'reading', 'sensor', 'newReadingAvailable',
-  'sensorStopped', 'sensorBusy', 'sensorError', 'setReadings'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'sensorStopped', 'sensorBusy', 'sensorError', 'setReadings', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +59,8 @@ class QSensorBackend(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSensorBackend::~QSensorBackend()': the destructor: Python never
     removes a C++ QSensorBackend.
-  - Qt's 'QSensorBackendPrivate *QSensorBackend::d_func()': gives
-    'QSensorBackendPrivate', which has no cute class yet.
-  - Qt's 'const QSensorBackendPrivate *QSensorBackend::d_func() const': gives
-    'QSensorBackendPrivate', which has no cute class yet.
+  - Qt's 'const QSensorBackendPrivate *QSensorBackend::d_func() const': takes
+    in Python what 'QSensorBackendPrivate *QSensorBackend::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -530,6 +528,22 @@ class QSensorBackend(QObject):
     """
     #  void QSensorBackend::sensorError(int error)
     self.uglySide.call('ritual_ZN14QSensorBackend11sensorErrorEi', error)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSensorBackendPrivate *QSensorBackend::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSensorBackendPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QSensorBackendPrivate *QSensorBackend::d_func()
+    return self.uglySide.call('ritual_ZN14QSensorBackend6d_funcEv')
 
   @staticmethod
   def setReading(*__, **_) -> Never:

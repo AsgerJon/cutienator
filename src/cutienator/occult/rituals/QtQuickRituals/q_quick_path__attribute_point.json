@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qquickpath_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10QQuickPath14AttributePointC1Ev": ["address"],
+    "ritual_ZN10QQuickPath14AttributePointC1ERKS0_": ["address", "address"],
+    "ritual_ZN10QQuickPath14AttributePointaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_10QQuickPath14AttributePoint7percent": ["double", "address"],
+    "ritual_set_10QQuickPath14AttributePoint7percent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10QQuickPath14AttributePoint5scale": ["double", "address"],
+    "ritual_set_10QQuickPath14AttributePoint5scale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10QQuickPath14AttributePoint11origpercent": [
+      "double", "address"
+    ],
+    "ritual_set_10QQuickPath14AttributePoint11origpercent": [
+      "nothing", "address", "double"
+    ]
+  }
+}

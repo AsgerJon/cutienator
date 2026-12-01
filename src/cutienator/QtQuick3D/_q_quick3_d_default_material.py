@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QQuick3DMaterial, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QVector3D
@@ -57,7 +57,7 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   -----------
 
   Every function of Qt's QQuick3DDefaultMaterial that has a ritual and that
-  Python can call so far, 93 names in all: 'metaObject', 'tr', 'lighting',
+  Python can call so far, 94 names in all: 'metaObject', 'tr', 'lighting',
   'blendMode', 'diffuseColor', 'diffuseMap', 'emissiveFactor', 'emissiveMap',
   'specularReflectionMap', 'specularMap', 'specularModel', 'specularTint',
   'indexOfRefraction', 'fresnelPower', 'specularAmount', 'specularRoughness',
@@ -84,19 +84,19 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   'diffuseLightWrapChanged', 'vertexColorsEnabledChanged',
   'roughnessChannelChanged', 'opacityChannelChanged',
   'translucencyChannelChanged', 'pointSizeChanged', 'lineWidthChanged',
-  'updateSpatialNode', 'markAllDirty', 'itemChange', 'updateSceneManager'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DDefaultMaterial that Python can read are attributes, 30 in all:
-  'm_lighting', 'm_blendMode', 'm_diffuseColor', 'm_diffuseMap',
-  'm_emissiveFactor', 'm_emissiveMap', 'm_specularReflectionMap',
-  'm_specularMap', 'm_specularModel', 'm_specularTint',
-  'm_indexOfRefraction', 'm_fresnelPower', 'm_specularAmount',
-  'm_specularRoughness', 'm_roughnessMap', 'm_opacity', 'm_opacityMap',
-  'm_bumpMap', 'm_bumpAmount', 'm_normalMap', 'm_translucencyMap',
-  'm_translucentFalloff', 'm_diffuseLightWrap', 'm_vertexColorsEnabled',
-  'm_roughnessChannel', 'm_opacityChannel', 'm_translucencyChannel',
-  'm_pointSize', 'm_lineWidth', 'm_dirtyAttributes'; see the section
-  'NAMESPACE'.
+  'updateSpatialNode', 'markAllDirty', 'itemChange', 'updateSceneManager',
+  'markDirty'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuick3DDefaultMaterial that Python can read are
+  attributes, 30 in all: 'm_lighting', 'm_blendMode', 'm_diffuseColor',
+  'm_diffuseMap', 'm_emissiveFactor', 'm_emissiveMap',
+  'm_specularReflectionMap', 'm_specularMap', 'm_specularModel',
+  'm_specularTint', 'm_indexOfRefraction', 'm_fresnelPower',
+  'm_specularAmount', 'm_specularRoughness', 'm_roughnessMap', 'm_opacity',
+  'm_opacityMap', 'm_bumpMap', 'm_bumpAmount', 'm_normalMap',
+  'm_translucencyMap', 'm_translucentFalloff', 'm_diffuseLightWrap',
+  'm_vertexColorsEnabled', 'm_roughnessChannel', 'm_opacityChannel',
+  'm_translucencyChannel', 'm_pointSize', 'm_lineWidth', 'm_dirtyAttributes';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,9 +107,6 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DDefaultMaterial::~QQuick3DDefaultMaterial()': the
     destructor: Python never removes a C++ QQuick3DDefaultMaterial.
-  - Qt's 'void QQuick3DDefaultMaterial::markDirty(DirtyType type)': names the
-    enum 'QQuick3DDefaultMaterial::DirtyType', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -130,9 +127,6 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   - Qt tells when it has removed the C++ QQuick3DDefaultMaterial. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DDefaultMaterial that has no cute function yet,
-    'markDirty', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DDefaultMaterial, each a class in here
@@ -147,6 +141,25 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
     SourceOver = Kee[int](0)
     Screen = Kee[int](1)
     Multiply = Kee[int](2)
+
+  class DirtyType(CuteNum):
+    """
+    The enum 'QQuick3DDefaultMaterial::DirtyType' of Qt, with the 12 names Qt
+    gives in it.
+    """
+
+    LightingModeDirty = Kee[int](1)
+    BlendModeDirty = Kee[int](2)
+    DiffuseDirty = Kee[int](4)
+    EmissiveDirty = Kee[int](8)
+    SpecularDirty = Kee[int](16)
+    OpacityDirty = Kee[int](32)
+    BumpDirty = Kee[int](64)
+    NormalDirty = Kee[int](128)
+    TranslucencyDirty = Kee[int](256)
+    VertexColorsDirty = Kee[int](512)
+    PointSizeDirty = Kee[int](1024)
+    LineWidthDirty = Kee[int](2048)
 
   class Lighting(CuteNum):
     """
@@ -221,6 +234,22 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DDefaultMaterial'
+  #  The signals Qt declares in QQuick3DDefaultMaterial, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'lightingChanged', 'blendModeChanged', 'diffuseColorChanged',
+      'diffuseMapChanged', 'emissiveFactorChanged', 'emissiveMapChanged',
+      'specularReflectionMapChanged', 'specularMapChanged',
+      'specularModelChanged', 'specularTintChanged',
+      'indexOfRefractionChanged', 'fresnelPowerChanged',
+      'specularAmountChanged', 'specularRoughnessChanged',
+      'roughnessMapChanged', 'opacityChanged', 'opacityMapChanged',
+      'bumpMapChanged', 'bumpAmountChanged', 'normalMapChanged',
+      'translucencyMapChanged', 'translucentFalloffChanged',
+      'diffuseLightWrapChanged', 'vertexColorsEnabledChanged',
+      'roughnessChannelChanged', 'opacityChannelChanged',
+      'translucencyChannelChanged', 'pointSizeChanged', 'lineWidthChanged',
+  )
 
   #  A C++ QQuick3DDefaultMaterial Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -3200,15 +3229,22 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
         self._addressOf(sceneManager),
     )
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(DirtyType)
+  def markDirty(self, type: DirtyType) -> None:
     """
-    Qt's 'void QQuick3DDefaultMaterial::markDirty(DirtyType type)': names the
-    enum 'QQuick3DDefaultMaterial::DirtyType', whose class cannot be named
-    here.
+    Calls Qt's 'void QQuick3DDefaultMaterial::markDirty(DirtyType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3ddefaultmaterial.html#markDirty
+
+    Parameters
+    ----------
+
+    type : DirtyType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DDefaultMaterial.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DDefaultMaterial::markDirty(DirtyType type)': names "
-        "the enum 'QQuick3DDefaultMaterial::DirtyType', whose class cannot "
-        "be named here.")
+    #  void QQuick3DDefaultMaterial::markDirty(DirtyType type)
+    self.uglySide.call(
+        'ritual_ZN23QQuick3DDefaultMaterial9markDirtyENS_9DirtyTypeE',
+        type.value,
+    )

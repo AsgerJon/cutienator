@@ -13,6 +13,7 @@ QtPrivate::CompatPropertySafePoint binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -54,8 +55,9 @@ class CompatPropertySafePoint(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QtPrivate::CompatPropertySafePoint yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QtPrivate::CompatPropertySafePoint that Python can read are attributes, 3
-  in all: 'property', 'previousState', 'bindingState'; see the section
+  QtPrivate::CompatPropertySafePoint that Python can read are attributes, 5
+  in all: 'property', 'previousState', 'currentState',
+  'currentlyEvaluatingBindingList', 'bindingState'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -64,12 +66,12 @@ class CompatPropertySafePoint(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::CompatPropertySafePoint::~CompatPropertySafePoint()':
     the destructor: Python removes its C++ QtPrivate::CompatPropertySafePoint
     by it, and has no other use for it.
-  - Qt's 'reads the data member CompatPropertySafePoint **
-    QtPrivate::CompatPropertySafePoint::currentState': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member QtPrivate::BindingEvaluationState **
-    QtPrivate::CompatPropertySafePoint::currentlyEvaluatingBindingList':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member CompatPropertySafePoint **
+    QtPrivate::CompatPropertySafePoint::currentState': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QtPrivate::BindingEvaluationState **
+    QtPrivate::CompatPropertySafePoint::currentlyEvaluatingBindingList': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -115,6 +117,8 @@ class CompatPropertySafePoint(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   property = Field()
   previousState = Field()
+  currentState = Field()
+  currentlyEvaluatingBindingList = Field()
   bindingState = Field()
 
   #  Virtual Variables
@@ -149,6 +153,31 @@ class CompatPropertySafePoint(CuteMixin, metaclass=MetaCute):
         'ritual_get_9QtPrivate23CompatPropertySafePoint13previousState',
     )
     return CompatPropertySafePoint._cuteAt(address)
+
+  @currentState.GET
+  def _getCurrentState(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::CompatPropertySafePoint **
+    QtPrivate::CompatPropertySafePoint::currentState'.
+    """
+    #  reads the data member CompatPropertySafePoint **
+    #      QtPrivate::CompatPropertySafePoint::currentState
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate23CompatPropertySafePoint12currentState',
+    )
+
+  @currentlyEvaluatingBindingList.GET
+  def _getCurrentlyEvaluatingBindingList(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtPrivate::BindingEvaluationState **
+    QtPrivate::CompatPropertySafePoint::currentlyEvaluatingBindingList'.
+    """
+    #  reads the data member QtPrivate::BindingEvaluationState **
+    #      QtPrivate::CompatPropertySafePoint::currentlyEvaluatingBindingList
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate23CompatPropertySafePoint30currentlyEvaluatin'
+        'gBindingList',
+    )
 
   @bindingState.GET
   def _getBindingState(self) -> Optional[QtPrivate.BindingEvaluationState]:

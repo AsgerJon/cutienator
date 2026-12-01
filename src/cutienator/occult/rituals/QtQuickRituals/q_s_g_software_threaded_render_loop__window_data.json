@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgsoftwarethreadedrenderloop_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1Ev": ["address"],
+    "ritual_get_29QSGSoftwareThreadedRenderLoop10WindowData6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGSoftwareThreadedRenderLoop10WindowData6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSGSoftwareThreadedRenderLoop10WindowData6thread": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGSoftwareThreadedRenderLoop10WindowData6thread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSGSoftwareThreadedRenderLoop10WindowData16updateDuringSync": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QSGSoftwareThreadedRenderLoop10WindowData16updateDuringSync": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QSGSoftwareThreadedRenderLoop10WindowData15forceRenderPass": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QSGSoftwareThreadedRenderLoop10WindowData15forceRenderPass": [
+      "nothing", "address", "unsigned int"
+    ]
+  }
+}

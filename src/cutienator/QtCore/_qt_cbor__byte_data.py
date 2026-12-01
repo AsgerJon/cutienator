@@ -51,8 +51,8 @@ class ByteData(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'char *QtCbor::ByteData::byte()': gives 'char', which has no cute
-    class yet.
+  - Qt's 'char *QtCbor::ByteData::byte()': takes in Python what 'const char
+    *QtCbor::ByteData::byte() const' takes.
   - Qt's 'QChar *QtCbor::ByteData::utf16()': takes in Python what 'const
     QChar *QtCbor::ByteData::utf16() const' takes.
   - Qt's 'QUtf8StringView QtCbor::ByteData::asUtf8StringView() const': gives

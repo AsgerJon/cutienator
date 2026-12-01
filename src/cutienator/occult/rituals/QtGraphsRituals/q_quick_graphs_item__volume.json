@@ -1,0 +1,91 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphsitem_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN16QQuickGraphsItem6VolumeC1Ev": ["address"],
+    "ritual_get_16QQuickGraphsItem6Volume5model": ["address", "address"],
+    "ritual_set_16QQuickGraphsItem6Volume5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume7texture": ["address", "address"],
+    "ritual_set_16QQuickGraphsItem6Volume7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume11textureData": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume11textureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume12colorTexture": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume12colorTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume16colorTextureData": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume16colorTextureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume17updateTextureData": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume17updateTextureData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume22updateColorTextureData": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume22updateColorTextureData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume16useHighDefShader": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume16useHighDefShader": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume10drawSlices": ["bool", "address"],
+    "ritual_set_16QQuickGraphsItem6Volume10drawSlices": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume15drawSliceFrames": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume15drawSliceFrames": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume11sliceFrameX": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume11sliceFrameX": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume11sliceFrameY": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume11sliceFrameY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume11sliceFrameZ": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume11sliceFrameZ": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem6Volume17sliceFrameTexture": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem6Volume17sliceFrameTexture": [
+      "nothing", "address", "address"
+    ]
+  }
+}

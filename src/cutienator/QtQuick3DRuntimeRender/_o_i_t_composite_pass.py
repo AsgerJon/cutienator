@@ -14,14 +14,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QSSGRenderLayer, QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from . import QSSGLayerRenderData, QSSGRenderer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderer = WAIT['QSSGRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,25 +55,17 @@ class OITCompositePass(QSSGRenderPass):
   -----------
 
   Every function of Qt's OITCompositePass that has a ritual and that Python
-  can call so far, 3 names in all: 'passType', 'resetForFrame', 'setMethod'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's OITCompositePass that Python
-  can read are attributes, 4 in all: 'method', 'compositeSrb', 'ps',
-  'shaderFeatures'; see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'renderPrep', 'renderPass', 'passType',
+  'resetForFrame', 'setMethod'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's OITCompositePass that Python can read
+  are attributes, 4 in all: 'method', 'compositeSrb', 'ps', 'shaderFeatures';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'OITCompositePass::~OITCompositePass()': the destructor: Python
     removes its C++ OITCompositePass by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  4 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'vtable for OITCompositePass', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -76,9 +79,6 @@ class OITCompositePass(QSSGRenderPass):
     is as in C++.
   - A function giving a OITCompositePass back gives a copy the ritual made
     for Python, in a new cute OITCompositePass.
-  - Each name of Qt's OITCompositePass that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,30 +291,56 @@ class OITCompositePass(QSSGRenderPass):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> OITCompositePass:
+    """
+    Gives a new OITCompositePass made by Qt's copy constructor: a C++
+    OITCompositePass of its own, which Python owns, holding what this one
+    holds.
+    """
+    return OITCompositePass(self)
+
+  def __deepcopy__(self, memo: dict) -> OITCompositePass:
+    """As '__copy__': C++ copies a OITCompositePass whole."""
+    return OITCompositePass(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'OITCompositePass::OITCompositePass()': leans on 'vtable for
-      OITCompositePass', which Qt's source does not mark for use from outside
-      Qt and has no code for that could be taken.
-    - Qt's 'OITCompositePass::OITCompositePass(const OITCompositePass
-      &other)': leans on 'vtable for OITCompositePass', which Qt's source
-      does not mark for use from outside Qt and has no code for that could be
-      taken.
+    Notes what was given, for Qt's 'OITCompositePass::OITCompositePass()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/oitcompositepass.html#OITCompositePass
     """
-    raise NotImplementedError(
-        "'OITCompositePass.__init__' has no cute function yet. Qt's "
-        "'OITCompositePass::OITCompositePass()': leans on 'vtable for "
-        "OITCompositePass', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
-        "'OITCompositePass::OITCompositePass(const OITCompositePass "
-        "&other)': leans on 'vtable for OITCompositePass', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    #  OITCompositePass::OITCompositePass()
+    self._noteCreation(OITCompositePass, lambda: Rituals.call(
+        'ritual_ZN16OITCompositePassC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: OITCompositePass) -> None:
+    """
+    Notes what was given, for Qt's 'OITCompositePass::OITCompositePass(const
+    OITCompositePass &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/oitcompositepass.html#OITCompositePass
+
+    Parameters
+    ----------
+
+    other : OITCompositePass
+      Passed on as a value: Qt reads the C++ OITCompositePass, which stays
+      Python's own.
+    """
+    #  OITCompositePass::OITCompositePass(const OITCompositePass &other)
+    self._noteCreation(OITCompositePass, lambda: Rituals.call(
+        'ritual_ZN16OITCompositePassC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,6 +361,57 @@ class OITCompositePass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void OITCompositePass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/oitcompositepass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void OITCompositePass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN16OITCompositePass10renderPrepER12QSSGRendererR19QSSGLaye'
+        'rRenderData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
+
+  @overload(QSSGRenderer)
+  def renderPass(self, renderer: QSSGRenderer) -> None:
+    """
+    Calls Qt's 'void OITCompositePass::renderPass(QSSGRenderer &renderer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/oitcompositepass.html#renderPass
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void OITCompositePass::renderPass(QSSGRenderer &renderer)
+    self.uglySide.call(
+        'ritual_ZN16OITCompositePass10renderPassER12QSSGRenderer',
+        self._addressOf(renderer),
+    )
 
   def resetForFrame(self) -> None:
     """

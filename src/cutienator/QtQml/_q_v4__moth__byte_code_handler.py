@@ -17,9 +17,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +37,7 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Moth::ByteCodeHandler that has a ritual and
-  that Python can call so far, 138 names in all: 'reset',
+  that Python can call so far, 139 names in all: 'reset',
   'currentInstructionOffset', 'nextInstructionOffset', 'absoluteOffset',
   'generate_Ret', 'generate_LoadConst', 'generate_LoadZero',
   'generate_LoadTrue', 'generate_LoadFalse', 'generate_LoadNull',
@@ -89,29 +91,23 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   'generate_LoadSuperConstructor', 'generate_PushScriptContext',
   'generate_PopScriptContext', 'generate_InitializeBlockDeadTemporalZone',
   'generate_ThrowOnNullOrUndefined', 'generate_GetTemplateObject',
-  'generate_TailCall', 'generate_Debug', 'endInstruction'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QV4::Moth::ByteCodeHandler that Python can
-  read are attributes, 2 in all: '_currentOffset', '_nextOffset'; see the
-  section 'NAMESPACE'.
+  'generate_TailCall', 'generate_Debug', 'startInstruction',
+  'endInstruction'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QV4::Moth::ByteCodeHandler that Python can read are
+  attributes, 2 in all: '_currentOffset', '_nextOffset'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::Moth::ByteCodeHandler::~ByteCodeHandler()': the destructor:
     Python never removes a C++ QV4::Moth::ByteCodeHandler.
-  - Qt's 'Verdict
-    QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type instr)':
-    gives the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot
-    be named here.
 
   What has no ritual
   ------------------
 
-  6 of the 146 functions Qt declares: 4 forbidden; 1 the class is abstract,
-  so C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 cannot be called and cannot be called through
-  the meta-object and cannot be copied.
+  5 of the 146 functions Qt declares: 4 forbidden; 1 cannot be called and
+  cannot be called through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -125,9 +121,22 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QV4::Moth::ByteCodeHandler.
   - Each name of Qt's QV4::Moth::ByteCodeHandler that has no cute function
-    yet, '__init__', 'decode', 'startInstruction', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'decode', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
+
+  #  The enums Qt writes inside QV4::Moth::ByteCodeHandler, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Verdict(CuteNum):
+    """
+    The enum 'QV4::Moth::ByteCodeHandler::Verdict' of Qt, with the 2 names Qt
+    gives in it.
+    """
+
+    ProcessInstruction = Kee[int](0)
+    SkipInstruction = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,18 +154,6 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QV4_Moth_ByteCodeHandler'
-
-  #  The functions Qt calls itself that QV4::Moth::ByteCodeHandler is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'startInstruction': (
-          'Verdict '
-          'QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type)',
-      ),
-  }
 
   #  The functions Qt calls itself that QV4::Moth::ByteCodeHandler is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -1082,6 +1079,14 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            ()),
       ),
+      'startInstruction': (
+          ('_ZN3QV44Moth15ByteCodeHandler16startInstructionENS0_5Instr4Type'
+           'E',
+           ('int', 'enum', 'QtQml:QV4.Moth.ByteCodeHandler.Verdict'),
+           (
+               ('int', 'enum', 'QtQml:QV4.Moth.Instr.Type'),
+           )),
+      ),
       'endInstruction': (
           ('_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE',
            ('nothing', 'nothing', ''),
@@ -1220,18 +1225,20 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QV4::Moth::ByteCodeHandler::ByteCodeHandler()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QV4::Moth::ByteCodeHandler::ByteCodeHandler()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#ByteCodeHandler
     """
-    raise NotImplementedError(
-        "'QV4.Moth.ByteCodeHandler.__init__' has no cute function yet. Qt's "
-        "'QV4::Moth::ByteCodeHandler::ByteCodeHandler()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QV4::Moth::ByteCodeHandler::ByteCodeHandler()
+    self._noteCreation(ByteCodeHandler, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth15ByteCodeHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3957,6 +3964,36 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QV4.Moth.Instr.Type)
+  def startInstruction(self, instr: QV4.Moth.Instr.Type) -> Verdict:
+    """
+    Calls Qt's 'Verdict
+    QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type instr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-moth-bytecodehandler.html#startInstruction
+
+    Parameters
+    ----------
+
+    instr : QV4.Moth.Instr.Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Verdict
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Verdict(number)' gives.
+    """
+    #  Verdict QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type
+    #      instr)
+    return ByteCodeHandler.Verdict(self.uglySide.call(
+        'ritual_ZN3QV44Moth15ByteCodeHandler16startInstructionENS0_5Instr4T'
+        'ypeE',
+        instr.value,
+    ))
+
+  @overload(QV4.Moth.Instr.Type)
   def endInstruction(self, instr: QV4.Moth.Instr.Type) -> None:
     """
     Calls Qt's 'void
@@ -4000,18 +4037,3 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def startInstruction(*__, **_) -> Never:
-    """
-    Qt's 'Verdict
-    QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type instr)':
-    gives the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QV4.Moth.ByteCodeHandler.startInstruction' has no cute function "
-        "yet. Qt's 'Verdict "
-        "QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type "
-        "instr)': gives the enum 'QV4::Moth::ByteCodeHandler::Verdict', "
-        "whose class cannot be named here.")

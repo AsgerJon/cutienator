@@ -49,14 +49,14 @@ class QMetalSwapChain(QRhiSwapChain):
   'newCompatibleRenderPassDescriptor', 'createOrResize', 'hdrInfo'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QMetalSwapChain that Python can
-  read are attributes, 6 in all: 'window', 'pixelSize', 'currentFrameSlot',
-  'frameCount', 'samples', 'ds'; see the section 'NAMESPACE'.
+  read are attributes, 7 in all: 'window', 'pixelSize', 'currentFrameSlot',
+  'frameCount', 'samples', 'ds', 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QMetalSwapChainData * QMetalSwapChain::d':
-    gives 'QMetalSwapChainData', which has no cute class yet.
+  - Qt's 'writes the data member QMetalSwapChainData * QMetalSwapChain::d': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -113,6 +113,7 @@ class QMetalSwapChain(QRhiSwapChain):
   frameCount = Field()
   samples = Field()
   ds = Field()
+  d = Field()
 
   #  Virtual Variables
 
@@ -178,6 +179,14 @@ class QMetalSwapChain(QRhiSwapChain):
     address = self.uglySide.call('ritual_get_15QMetalSwapChain2ds')
     from . import QMetalRenderBuffer
     return QMetalRenderBuffer._cuteAt(address)
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMetalSwapChainData * QMetalSwapChain::d'.
+    """
+    #  reads the data member QMetalSwapChainData * QMetalSwapChain::d
+    return self.uglySide.call('ritual_get_15QMetalSwapChain1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

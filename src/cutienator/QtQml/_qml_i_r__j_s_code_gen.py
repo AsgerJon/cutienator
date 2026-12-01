@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QV4, QmlIR
@@ -31,10 +31,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class JSCodeGen(CuteMixin, metaclass=MetaCute):
+class JSCodeGen(QV4.Compiler.Codegen):
   """
   The cute side of Qt's QmlIR::JSCodeGen: a plain Python object standing in
   front of one C++ QmlIR::JSCodeGen.
+
+  It is built on the cute 'QV4::Compiler::Codegen', as Qt's QmlIR::JSCodeGen
+  is built on Qt's QV4::Compiler::Codegen, and has everything that class has.
 
   What exists
   -----------

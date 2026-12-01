@@ -40,20 +40,19 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformVulkanInstance that has a ritual and that
-  Python can call so far, 9 names in all: 'supportedApiVersion',
+  Python can call so far, 11 names in all: 'd_func', 'supportedApiVersion',
   'createOrAdoptInstance', 'isValid', 'enabledLayers', 'enabledExtensions',
-  'presentAboutToBeQueued', 'presentQueued', 'beginFrame', 'endFrame'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'supportsPresent', 'presentAboutToBeQueued', 'presentQueued', 'beginFrame',
+  'endFrame'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPlatformVulkanInstancePrivate *QPlatformVulkanInstance::d_func()':
-    gives 'QPlatformVulkanInstancePrivate', which has no cute class yet.
   - Qt's 'const QPlatformVulkanInstancePrivate
-    *QPlatformVulkanInstance::d_func() const': gives
-    'QPlatformVulkanInstancePrivate', which has no cute class yet.
+    *QPlatformVulkanInstance::d_func() const': takes in Python what
+    'QPlatformVulkanInstancePrivate *QPlatformVulkanInstance::d_func()'
+    takes.
   - Qt's 'QPlatformVulkanInstance::~QPlatformVulkanInstance()': the
     destructor: Python never removes a C++ QPlatformVulkanInstance.
   - Qt's 'QVulkanInfoVector<QVulkanLayer>
@@ -69,9 +68,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   - Qt's 'PFN_vkVoidFunction
     QPlatformVulkanInstance::getInstanceProcAddr(const char *name)': gives a
     type Python has no way to take yet.
-  - Qt's 'bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
-    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
-    'struct VkPhysicalDevice_T', which has no cute class yet.
   - Qt's 'void QPlatformVulkanInstance::setDebugFilters(const
     QList<QVulkanInstance::DebugFilter> &filters)': names
     'QList<QVulkanInstance::DebugFilter>', which has no cute class yet.
@@ -98,10 +94,10 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformVulkanInstance.
   - Each name of Qt's QPlatformVulkanInstance that has no cute function yet,
-    '__init__', 'd_func', 'errorCode', 'getInstanceProcAddr',
-    'setDebugFilters', 'setDebugUtilsFilters', 'supportedExtensions',
-    'supportedLayers', 'supportsPresent', 'vkInstance', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'errorCode', 'getInstanceProcAddr', 'setDebugFilters',
+    'setDebugUtilsFilters', 'supportedExtensions', 'supportedLayers',
+    'vkInstance', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,6 +347,24 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformVulkanInstancePrivate
+    *QPlatformVulkanInstance::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformvulkaninstance.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformVulkanInstancePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QPlatformVulkanInstancePrivate *QPlatformVulkanInstance::d_func()
+    return self.uglySide.call('ritual_ZN23QPlatformVulkanInstance6d_funcEv')
+
   def createOrAdoptInstance(self) -> None:
     """
     Calls Qt's 'void QPlatformVulkanInstance::createOrAdoptInstance()'.
@@ -361,6 +375,47 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     #  void QPlatformVulkanInstance::createOrAdoptInstance()
     self.uglySide.call(
         'ritual_ZN23QPlatformVulkanInstance21createOrAdoptInstanceEv',
+    )
+
+  @overload(int, int, QWindow)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QWindow)
+  @overload(NoneType, int, NoneType)
+  def supportsPresent(
+      self,
+      physicalDevice: Optional[int],
+      queueFamilyIndex: int,
+      window: Optional[QWindow],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice physicalDevice,
+    uint32_t queueFamilyIndex, QWindow *window)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformvulkaninstance.html#supportsPresent
+
+    Parameters
+    ----------
+
+    physicalDevice : Optional[int]
+      The address of a 'struct VkPhysicalDevice_T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    queueFamilyIndex : int
+      Passed on as it is.
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+    #      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+    return self.uglySide.call(
+        'ritual_ZN23QPlatformVulkanInstance15supportsPresentEP18VkPhysicalD'
+        'evice_TjP7QWindow',
+        physicalDevice, queueFamilyIndex, self._addressOf(window),
     )
 
   @overload(QWindow)
@@ -459,25 +514,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._addressOf(window))
 
   @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QPlatformVulkanInstancePrivate
-      *QPlatformVulkanInstance::d_func()': gives
-      'QPlatformVulkanInstancePrivate', which has no cute class yet.
-    - Qt's 'const QPlatformVulkanInstancePrivate
-      *QPlatformVulkanInstance::d_func() const': gives
-      'QPlatformVulkanInstancePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformVulkanInstance.d_func' has no cute function yet. Qt's "
-        "'QPlatformVulkanInstancePrivate "
-        "*QPlatformVulkanInstance::d_func()': gives "
-        "'QPlatformVulkanInstancePrivate', which has no cute class yet. "
-        "Qt's 'const QPlatformVulkanInstancePrivate "
-        "*QPlatformVulkanInstance::d_func() const': gives "
-        "'QPlatformVulkanInstancePrivate', which has no cute class yet.")
-
-  @staticmethod
   def errorCode(*__, **_) -> Never:
     """
     Qt's 'VkResult QPlatformVulkanInstance::errorCode() const': gives a type
@@ -555,20 +591,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'QVulkanInfoVector<QVulkanLayer> "
         "QPlatformVulkanInstance::supportedLayers() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def supportsPresent(*__, **_) -> Never:
-    """
-    Qt's 'bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
-    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
-    'struct VkPhysicalDevice_T', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformVulkanInstance.supportsPresent' has no cute function "
-        "yet. Qt's 'bool "
-        "QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice "
-        "physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': "
-        "names 'struct VkPhysicalDevice_T', which has no cute class yet.")
 
   @staticmethod
   def vkInstance(*__, **_) -> Never:

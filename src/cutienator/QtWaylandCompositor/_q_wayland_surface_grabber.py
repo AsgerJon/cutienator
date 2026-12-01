@@ -47,9 +47,9 @@ class QWaylandSurfaceGrabber(QObject):
   -----------
 
   Every function of Qt's QWaylandSurfaceGrabber that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'surface',
-  'grab', 'success', 'failed'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
+  'surface', 'grab', 'success', 'failed'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +58,9 @@ class QWaylandSurfaceGrabber(QObject):
     Qt's own inner workings.
   - Qt's 'int QWaylandSurfaceGrabber::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandSurfaceGrabberPrivate *QWaylandSurfaceGrabber::d_func()':
-    gives 'QWaylandSurfaceGrabberPrivate', which has no cute class yet.
   - Qt's 'const QWaylandSurfaceGrabberPrivate
-    *QWaylandSurfaceGrabber::d_func() const': gives
-    'QWaylandSurfaceGrabberPrivate', which has no cute class yet.
+    *QWaylandSurfaceGrabber::d_func() const': takes in Python what
+    'QWaylandSurfaceGrabberPrivate *QWaylandSurfaceGrabber::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -154,6 +152,9 @@ class QWaylandSurfaceGrabber(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandSurfaceGrabber'
+  #  The signals Qt declares in QWaylandSurfaceGrabber, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('success', 'failed')
 
   #  A C++ QWaylandSurfaceGrabber Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -287,6 +288,23 @@ class QWaylandSurfaceGrabber(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandSurfaceGrabberPrivate
+    *QWaylandSurfaceGrabber::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurfacegrabber.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandSurfaceGrabberPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandSurfaceGrabberPrivate *QWaylandSurfaceGrabber::d_func()
+    return self.uglySide.call('ritual_ZN22QWaylandSurfaceGrabber6d_funcEv')
 
   def grab(self) -> None:
     """

@@ -37,8 +37,7 @@ class GeneratorPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  5 of the 5 functions Qt declares: 4 leans on 'QV4; 1 the compiler refuses
-  its ritual as it would be written here.
+  5 of the 5 functions Qt declares: 4 leans on 'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -52,8 +51,8 @@ class GeneratorPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::GeneratorPrototype.
   - Each name of Qt's QV4::GeneratorPrototype that has no cute function yet,
-    '__init__', 'init', 'method_next', 'method_return', 'method_throw', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'init', 'method_next', 'method_return', 'method_throw', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,20 +94,6 @@ class GeneratorPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::GeneratorPrototype::GeneratorPrototype()': the compiler
-    refuses its ritual as it would be written here: call to
-    implicitly-deleted default constructor of 'QV4::GeneratorPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.GeneratorPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::GeneratorPrototype::GeneratorPrototype()': the compiler "
-        "refuses its ritual as it would be written here: call to "
-        "implicitly-deleted default constructor of "
-        "'QV4::GeneratorPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

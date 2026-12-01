@@ -12,9 +12,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,9 +43,10 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QEventLoopLocker that has a ritual and that Python
-  can call so far, 1 name in all: 'swap'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QEventLoopLocker that Python
-  can read are attributes, 1 in all: 'p'; see the section 'NAMESPACE'.
+  can call so far, 3 names in all: 'swap', 'type', 'pointer'. It can be made
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QEventLoopLocker that Python can read are attributes, 1 in all: 'p'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +57,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QEventLoopLocker &QEventLoopLocker::operator=(QEventLoopLocker
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'Type QEventLoopLocker::type() const': gives the enum
-    'QEventLoopLocker::Type', whose class cannot be named here.
-  - Qt's 'void *QEventLoopLocker::pointer() const': gives 'void', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,9 +76,23 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QEventLoopLocker.
   - Each name of Qt's QEventLoopLocker that has no cute function yet,
-    'pointer', 'type', 'visit', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'visit', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
+
+  #  The enums Qt writes inside QEventLoopLocker, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Type(CuteNum, scoped=True):
+    """
+    The enum 'QEventLoopLocker::Type' of Qt, with the 3 names Qt gives in it.
+    C++ keeps these names inside the enum, so the class that holds the enum
+    does not have them.
+    """
+
+    EventLoop = Kee[int](0)
+    Thread = Kee[int](1)
+    Application = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +131,40 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quintptr QEventLoopLocker::p
     return self.uglySide.call('ritual_get_16QEventLoopLocker1p')
+
+  def type(self) -> Type:
+    """
+    Calls Qt's 'Type QEventLoopLocker::type() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeventlooplocker.html#type
+
+    Returns
+    -------
+
+    Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Type(number)' gives.
+    """
+    #  Type QEventLoopLocker::type() const
+    return QEventLoopLocker.Type(self.uglySide.call(
+        'ritual_ZNK16QEventLoopLocker4typeEv',
+    ))
+
+  def pointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QEventLoopLocker::pointer() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeventlooplocker.html#pointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QEventLoopLocker::pointer() const
+    return self.uglySide.call('ritual_ZNK16QEventLoopLocker7pointerEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,28 +290,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QEventLoopLocker4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def pointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QEventLoopLocker::pointer() const': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QEventLoopLocker.pointer' has no cute function yet. Qt's 'void "
-        "*QEventLoopLocker::pointer() const': gives 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def type(*__, **_) -> Never:
-    """
-    Qt's 'Type QEventLoopLocker::type() const': gives the enum
-    'QEventLoopLocker::Type', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QEventLoopLocker.type' has no cute function yet. Qt's 'Type "
-        "QEventLoopLocker::type() const': gives the enum "
-        "'QEventLoopLocker::Type', whose class cannot be named here.")
 
   @staticmethod
   def visit(*__, **_) -> Never:

@@ -22,11 +22,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QStringList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QSize
   from . import QDesignerFormEditorInterface, QDesignerSettingsInterface
@@ -57,7 +57,7 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerSharedSettings that has
-  a ritual and that Python can call so far, 32 names in all: 'defaultGrid',
+  a ritual and that Python can call so far, 30 names in all: 'defaultGrid',
   'setDefaultGrid', 'formTemplatePaths', 'setFormTemplatePaths',
   'setAdditionalFormTemplatePaths', 'additionalFormTemplatePaths',
   'formTemplate', 'setFormTemplate', 'newFormSize', 'setNewFormSize',
@@ -67,16 +67,24 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
   'setUserDeviceSkins', 'zoomEnabled', 'setZoomEnabled', 'zoom', 'setZoom',
   'objectNamingMode', 'setObjectNamingMode', 'currentDeviceProfile',
   'setCurrentDeviceProfileIndex', 'currentDeviceProfileIndex',
-  'deviceProfileAt', 'deviceProfiles', 'setDeviceProfiles',
-  'defaultFormTemplatePaths', 'migrateTemplates', 'settings',
-  'deviceProfileXml'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's qdesigner_internal::QDesignerSharedSettings that
-  Python can read are attributes, 1 in all: 'm_settings'; see the section
-  'NAMESPACE'.
+  'deviceProfileAt', 'defaultFormTemplatePaths', 'migrateTemplates',
+  'settings', 'deviceProfileXml'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's
+  qdesigner_internal::QDesignerSharedSettings that Python can read are
+  attributes, 1 in all: 'm_settings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'DeviceProfileList
+    qdesigner_internal::QDesignerSharedSettings::deviceProfiles() const':
+    gives a list of 'qdesigner_internal::DeviceProfile', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
+  - Qt's 'void
+    qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(const
+    DeviceProfileList &dp)': names a list of
+    'qdesigner_internal::DeviceProfile', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
   - Qt's
     'qdesigner_internal::QDesignerSharedSettings::~QDesignerSharedSettings(
     )': the destructor: Python removes its C++
@@ -96,6 +104,9 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
   - A function giving a qdesigner_internal::QDesignerSharedSettings back
     gives a copy the ritual made for Python, in a new cute
     qdesigner_internal::QDesignerSharedSettings.
+  - Each name of Qt's qdesigner_internal::QDesignerSharedSettings that has no
+    cute function yet, 'deviceProfiles', 'setDeviceProfiles', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,29 +501,6 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     )
     return qdesigner_internal.DeviceProfile._cuteOwning(address)
 
-  def deviceProfiles(self) -> QList[qdesigner_internal.DeviceProfile]:
-    """
-    Calls Qt's 'DeviceProfileList
-    qdesigner_internal::QDesignerSharedSettings::deviceProfiles() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesigner_internal-qdesignersharedsettings.html
-
-    Returns
-    -------
-
-    QList[qdesigner_internal.DeviceProfile]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  DeviceProfileList
-    #      qdesigner_internal::QDesignerSharedSettings::deviceProfiles()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal23QDesignerSharedSettings14devicePro'
-        'filesEv',
-    )
-    return QList[qdesigner_internal.DeviceProfile]._cuteOwning(address)
-
   def settings(self) -> Optional[QDesignerSettingsInterface]:
     """
     Calls Qt's 'QDesignerSettingsInterface
@@ -883,35 +871,6 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
         i,
     )
 
-  @overload(QList[WAIT['qdesigner_internal.DeviceProfile']])
-  def setDeviceProfiles(
-      self,
-      dp: QList[qdesigner_internal.DeviceProfile],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(const
-    DeviceProfileList &dp)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesigner_internal-qdesignersharedsettings.html
-
-    Parameters
-    ----------
-
-    dp : QList[qdesigner_internal.DeviceProfile]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  void qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(
-    #      const DeviceProfileList &dp)
-    self.uglySide.call(
-        'ritual_ZN18qdesigner_internal23QDesignerSharedSettings17setDeviceP'
-        'rofilesERK5QListINS_13DeviceProfileEE',
-        self._valueOf(dp),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1007,3 +966,36 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def deviceProfiles(*__, **_) -> Never:
+    """
+    Qt's 'DeviceProfileList
+    qdesigner_internal::QDesignerSharedSettings::deviceProfiles() const':
+    gives a list of 'qdesigner_internal::DeviceProfile', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
+    """
+    raise NotImplementedError(
+        "'qdesigner_internal.QDesignerSharedSettings.deviceProfiles' has no "
+        "cute function yet. Qt's 'DeviceProfileList "
+        "qdesigner_internal::QDesignerSharedSettings::deviceProfiles() "
+        "const': gives a list of 'qdesigner_internal::DeviceProfile', whose "
+        "class has no rituals of that list, so its cute class makes no kind "
+        "of list of it.")
+
+  @staticmethod
+  def setDeviceProfiles(*__, **_) -> Never:
+    """
+    Qt's 'void
+    qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(const
+    DeviceProfileList &dp)': names a list of
+    'qdesigner_internal::DeviceProfile', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
+    """
+    raise NotImplementedError(
+        "'qdesigner_internal.QDesignerSharedSettings.setDeviceProfiles' has "
+        "no cute function yet. Qt's 'void "
+        "qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(cons"
+        "t DeviceProfileList &dp)': names a list of "
+        "'qdesigner_internal::DeviceProfile', whose class has no rituals of "
+        "that list, so its cute class makes no kind of list of it.")

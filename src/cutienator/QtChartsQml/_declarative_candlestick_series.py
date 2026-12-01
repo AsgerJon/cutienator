@@ -19,7 +19,9 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
+from ..QtCore import QObject
 from ..QtQml import QQmlParserStatus
 from ..QtCharts import QCandlestickSeries
 
@@ -57,17 +59,18 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
   -----------
 
   Every function of Qt's DeclarativeCandlestickSeries that has a ritual and
-  that Python can call so far, 33 names in all: 'metaObject', 'setAxisX',
+  that Python can call so far, 34 names in all: 'metaObject', 'setAxisX',
   'axisX', 'setAxisY', 'axisY', 'setAxisXTop', 'axisXTop', 'setAxisYRight',
   'axisYRight', 'brushFilename', 'at', 'append', 'remove', 'insert', 'clear',
   'classBegin', 'componentComplete', 'axisXChanged', 'axisYChanged',
   'axisXTopChanged', 'axisYRightChanged', 'clicked', 'hovered', 'pressed',
   'released', 'doubleClicked', 'brushFilenameChanged', 'onClicked',
   'onHovered', 'onPressed', 'onReleased', 'onDoubleClicked',
-  'handleBrushChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  DeclarativeCandlestickSeries that Python can read are attributes, 3 in all:
-  'm_axes', 'm_brushFilename', 'm_brushImage'; see the section 'NAMESPACE'.
+  'handleBrushChanged', 'appendSeriesChildren'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's DeclarativeCandlestickSeries that Python can read are
+  attributes, 3 in all: 'm_axes', 'm_brushFilename', 'm_brushImage'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,9 +82,6 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QObject>
     DeclarativeCandlestickSeries::seriesChildren()': gives a type Python has
     no way to take yet.
-  - Qt's 'void DeclarativeCandlestickSeries::appendSeriesChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -106,14 +106,49 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeCandlestickSeries that has no cute function
-    yet, '__init__', 'appendSeriesChildren', 'seriesChildren',
-    'setBrushFilename', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, '__init__', 'seriesChildren', 'setBrushFilename', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendSeriesChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void DeclarativeCandlestickSeries::appendSeriesChildren(
+    QQmlListProperty<QObject> *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativecandlestickseries.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeCandlestickSeries::appendSeriesChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN28DeclarativeCandlestickSeries20appendSeriesChildrenEP16Q'
+        'QmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +157,13 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeCandlestickSeries'
+  #  The signals Qt declares in DeclarativeCandlestickSeries, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisXTopChanged', 'axisYRightChanged',
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+      'brushFilenameChanged',
+  )
 
   #  Qt's DeclarativeCandlestickSeries is built on more than one class. The
   #  part of a C++ DeclarativeCandlestickSeries that belongs to a class after
@@ -269,6 +311,23 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
     #      DeclarativeCandlestickSeries::m_brushFilename
     self.uglySide.call(
         'ritual_set_28DeclarativeCandlestickSeries15m_brushFilename', value,
+    )
+
+  @m_brushImage.SET
+  def _setM_brushImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    DeclarativeCandlestickSeries::m_brushImage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_brushImage', value, QImage)
+    #  writes the data member QImage
+    #      DeclarativeCandlestickSeries::m_brushImage
+    self.uglySide.call(
+        'ritual_set_28DeclarativeCandlestickSeries12m_brushImage',
+        self._valueOf(value),
     )
 
   @overload(QAbstractAxis)
@@ -1096,20 +1155,6 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN28DeclarativeCandlestickSeries18handleBrushChangedEv',
     )
-
-  @staticmethod
-  def appendSeriesChildren(*__, **_) -> Never:
-    """
-    Qt's 'void DeclarativeCandlestickSeries::appendSeriesChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeCandlestickSeries.appendSeriesChildren' has no cute "
-        "function yet. Qt's 'void "
-        "DeclarativeCandlestickSeries::appendSeriesChildren(QQmlListProperty"
-        "<QObject> *list, QObject *element)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")
 
   @staticmethod
   def seriesChildren(*__, **_) -> Never:

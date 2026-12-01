@@ -19,13 +19,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSorterBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlSorterCompositor
+  from . import QQmlSorterBase, QQmlSorterCompositor
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlSorterBase = WAIT['QQmlSorterBase']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,10 +52,11 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
   -----------
 
   Every function of Qt's QQmlSorterCompositorPrivate that has a ritual and
-  that Python can call so far, 3 names in all: 'q_func', 'init',
-  'resetPrimarySorter'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQmlSorterCompositorPrivate that Python can read
-  are attributes, 1 in all: 'm_sfpmModel'; see the section 'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'q_func', 'init',
+  'setPrimarySorter', 'resetPrimarySorter'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQmlSorterCompositorPrivate
+  that Python can read are attributes, 3 in all: 'm_sorters',
+  'm_effectiveSorters', 'm_sfpmModel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,17 +64,9 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
   - Qt's 'const QQmlSorterCompositor *QQmlSorterCompositorPrivate::q_func()
     const': takes in Python what 'QQmlSorterCompositor
     *QQmlSorterCompositorPrivate::q_func()' takes.
-  - Qt's 'void QQmlSorterCompositorPrivate::setPrimarySorter(QQmlSorterBase
-    *sorter)': names 'QQmlSorterBase', which has no cute class yet.
   - Qt's 'QPointer<QQmlSorterBase>
     QQmlSorterCompositorPrivate::primarySorter() const': gives a type Python
     has no way to take yet.
-  - Qt's 'reads the data member QList<QQmlSorterBase *>
-    QQmlSorterCompositorPrivate::m_sorters': a list of 'QQmlSorterBase',
-    which has no cute class yet.
-  - Qt's 'reads the data member QList<QQmlSorterBase *>
-    QQmlSorterCompositorPrivate::m_effectiveSorters': a list of
-    'QQmlSorterBase', which has no cute class yet.
 
   What to expect
   --------------
@@ -80,8 +80,8 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
     is as in C++.
   - Python never removes the C++ QQmlSorterCompositorPrivate.
   - Each name of Qt's QQmlSorterCompositorPrivate that has no cute function
-    yet, 'primarySorter', 'setPrimarySorter', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'primarySorter', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +106,8 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_sorters = Field()
+  m_effectiveSorters = Field()
   m_sfpmModel = Field()
 
   #  Virtual Variables
@@ -113,6 +115,38 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sorters.GET
+  def _getM_sorters(self) -> QList[QQmlSorterBase]:
+    """
+    Reads Qt's data member 'QList<QQmlSorterBase *>
+    QQmlSorterCompositorPrivate::m_sorters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlSorterCompositorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlSorterBase *>
+    #      QQmlSorterCompositorPrivate::m_sorters
+    address = self.uglySide.call(
+        'ritual_get_27QQmlSorterCompositorPrivate9m_sorters',
+    )
+    from . import QQmlSorterBase
+    return QList[QQmlSorterBase]._cuteInside(address, self)
+
+  @m_effectiveSorters.GET
+  def _getM_effectiveSorters(self) -> QList[QQmlSorterBase]:
+    """
+    Reads Qt's data member 'QList<QQmlSorterBase *>
+    QQmlSorterCompositorPrivate::m_effectiveSorters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlSorterCompositorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlSorterBase *>
+    #      QQmlSorterCompositorPrivate::m_effectiveSorters
+    address = self.uglySide.call(
+        'ritual_get_27QQmlSorterCompositorPrivate18m_effectiveSorters',
+    )
+    from . import QQmlSorterBase
+    return QList[QQmlSorterBase]._cuteInside(address, self)
 
   @m_sfpmModel.GET
   def _getM_sfpmModel(self) -> Optional[QQmlSortFilterProxyModel]:
@@ -132,6 +166,44 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sorters.SET
+  def _setM_sorters(self, value: QList[QQmlSorterBase]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlSorterBase *>
+    QQmlSorterCompositorPrivate::m_sorters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlSorterBase
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlSorterBase](value)
+    if not isinstance(value, QList[QQmlSorterBase]):
+      raise TypeException('m_sorters', value, QList[QQmlSorterBase])
+    #  writes the data member QList<QQmlSorterBase *>
+    #      QQmlSorterCompositorPrivate::m_sorters
+    self.uglySide.call(
+        'ritual_set_27QQmlSorterCompositorPrivate9m_sorters',
+        self._valueOf(value),
+    )
+
+  @m_effectiveSorters.SET
+  def _setM_effectiveSorters(self, value: QList[QQmlSorterBase]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlSorterBase *>
+    QQmlSorterCompositorPrivate::m_effectiveSorters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlSorterBase
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlSorterBase](value)
+    if not isinstance(value, QList[QQmlSorterBase]):
+      raise TypeException('m_effectiveSorters', value, QList[QQmlSorterBase])
+    #  writes the data member QList<QQmlSorterBase *>
+    #      QQmlSorterCompositorPrivate::m_effectiveSorters
+    self.uglySide.call(
+        'ritual_set_27QQmlSorterCompositorPrivate18m_effectiveSorters',
+        self._valueOf(value),
+    )
+
   @m_sfpmModel.SET
   def _setM_sfpmModel(self, value: QQmlSortFilterProxyModel) -> None:
     """
@@ -148,6 +220,31 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
     self.uglySide.call(
         'ritual_set_27QQmlSorterCompositorPrivate11m_sfpmModel',
         self._addressOf(value),
+    )
+
+  @overload(QQmlSorterBase)
+  @overload(NoneType)
+  def setPrimarySorter(self, sorter: Optional[QQmlSorterBase]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlSorterCompositorPrivate::setPrimarySorter(QQmlSorterBase *sorter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsortercompositorprivate.html#setPrimarySorter
+
+    Parameters
+    ----------
+
+    sorter : Optional[QQmlSorterBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlSorterCompositorPrivate::setPrimarySorter(QQmlSorterBase
+    #      *sorter)
+    self.uglySide.call(
+        'ritual_ZN27QQmlSorterCompositorPrivate16setPrimarySorterEP14QQmlSo'
+        'rterBase',
+        self._addressOf(sorter),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,15 +349,3 @@ class QQmlSorterCompositorPrivate(QQmlSorterBasePrivate):
         "yet. Qt's 'QPointer<QQmlSorterBase> "
         "QQmlSorterCompositorPrivate::primarySorter() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def setPrimarySorter(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlSorterCompositorPrivate::setPrimarySorter(QQmlSorterBase
-    *sorter)': names 'QQmlSorterBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSorterCompositorPrivate.setPrimarySorter' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlSorterCompositorPrivate::setPrimarySorter(QQmlSorterBase "
-        "*sorter)': names 'QQmlSorterBase', which has no cute class yet.")

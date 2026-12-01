@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
@@ -79,26 +80,6 @@ class QQuick3DParticleAffector(QQuick3DNode):
   - Qt's 'QQmlListProperty<QQuick3DParticle>
     QQuick3DParticleAffector::particles()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuick3DParticleAffector::appendParticle(
-    QQmlListProperty<QQuick3DParticle> *a0, QQuick3DParticle *a1)': names
-    'QQmlListProperty<QQuick3DParticle>', which has no cute class yet.
-  - Qt's 'qsizetype QQuick3DParticleAffector::particleCount(
-    QQmlListProperty<QQuick3DParticle> *a0)': names
-    'QQmlListProperty<QQuick3DParticle>', which has no cute class yet.
-  - Qt's 'QQuick3DParticle
-    *QQuick3DParticleAffector::particle(QQmlListProperty<QQuick3DParticle>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QQuick3DParticle>', which
-    has no cute class yet.
-  - Qt's 'void QQuick3DParticleAffector::clearParticles(
-    QQmlListProperty<QQuick3DParticle> *a0)': names
-    'QQmlListProperty<QQuick3DParticle>', which has no cute class yet.
-  - Qt's 'void QQuick3DParticleAffector::replaceParticle(
-    QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1, QQuick3DParticle
-    *a2)': names 'QQmlListProperty<QQuick3DParticle>', which has no cute
-    class yet.
-  - Qt's 'void QQuick3DParticleAffector::removeLastParticle(
-    QQmlListProperty<QQuick3DParticle> *a0)': names
-    'QQmlListProperty<QQuick3DParticle>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -123,6 +104,19 @@ class QQuick3DParticleAffector(QQuick3DNode):
     'particles', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DParticleAffector, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DParticleAffector::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +173,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleAffector'
+  #  The signals Qt declares in QQuick3DParticleAffector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('update', 'systemChanged', 'enabledChanged')
 
   #  What C++ makes a QQuick3DParticleAffector of, unasked, where a
   #  QQuick3DParticleAffector is taken: the one argument of each constructor
@@ -345,6 +342,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
         'ritual_ZNK24QQuick3DParticleAffector7enabledEv',
     )
 
+  @overload()
   def particleCount(self) -> int:
     """
     Calls Qt's 'qsizetype QQuick3DParticleAffector::particleCount() const'.
@@ -355,6 +353,33 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #  qsizetype QQuick3DParticleAffector::particleCount() const
     return self.uglySide.call(
         'ritual_ZNK24QQuick3DParticleAffector13particleCountEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def particleCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DParticleAffector::particleCount(
+    QQmlListProperty<QQuick3DParticle> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleaffector.html#particleCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticle>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DParticleAffector::particleCount(
+    #      QQmlListProperty<QQuick3DParticle> *a0)
+    return Rituals.call(
+        'ritual_ZN24QQuick3DParticleAffector13particleCountEP16QQmlListProp'
+        'ertyI16QQuick3DParticleE',
+        list,
     )
 
   @overload(int)
@@ -383,6 +408,46 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #      const
     address = self.uglySide.call(
         'ritual_ZNK24QQuick3DParticleAffector8particleEx', index,
+    )
+    from . import QQuick3DParticle
+    return QQuick3DParticle._cuteAt(address)
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def particle(list: Optional[int], i: int) -> Optional[QQuick3DParticle]:
+    """
+    Calls Qt's 'QQuick3DParticle
+    *QQuick3DParticleAffector::particle(QQmlListProperty<QQuick3DParticle>
+    *a0, qsizetype a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleaffector.html#particle
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticle>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DParticle]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DParticle *QQuick3DParticleAffector::particle(
+    #      QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN24QQuick3DParticleAffector8particleEP16QQmlListPropertyI1'
+        '6QQuick3DParticleEx',
+        list, i,
     )
     from . import QQuick3DParticle
     return QQuick3DParticle._cuteAt(address)
@@ -584,6 +649,43 @@ class QQuick3DParticleAffector(QQuick3DNode):
         self._addressOf(n),
     )
 
+  @staticmethod
+  @overload(int, QQuick3DParticle)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DParticle)
+  @overload(NoneType, NoneType)
+  def appendParticle(
+      list: Optional[int],
+      p: Optional[QQuick3DParticle],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleAffector::appendParticle(
+    QQmlListProperty<QQuick3DParticle> *a0, QQuick3DParticle *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleaffector.html#appendParticle
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticle>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    p : Optional[QQuick3DParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleAffector::appendParticle(
+    #      QQmlListProperty<QQuick3DParticle> *a0, QQuick3DParticle *a1)
+    Rituals.call(
+        'ritual_ZN24QQuick3DParticleAffector14appendParticleEP16QQmlListPro'
+        'pertyI16QQuick3DParticleEPS1_',
+        list, CuteMixin._addressOf(p),
+    )
+
+  @overload()
   def clearParticles(self) -> None:
     """
     Calls Qt's 'void QQuick3DParticleAffector::clearParticles()'.
@@ -594,6 +696,33 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #  void QQuick3DParticleAffector::clearParticles()
     self.uglySide.call(
         'ritual_ZN24QQuick3DParticleAffector14clearParticlesEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearParticles(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleAffector::clearParticles(
+    QQmlListProperty<QQuick3DParticle> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleaffector.html#clearParticles
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticle>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DParticleAffector::clearParticles(
+    #      QQmlListProperty<QQuick3DParticle> *a0)
+    Rituals.call(
+        'ritual_ZN24QQuick3DParticleAffector14clearParticlesEP16QQmlListPro'
+        'pertyI16QQuick3DParticleE',
+        list,
     )
 
   @overload(int, QQuick3DParticle)
@@ -628,6 +757,49 @@ class QQuick3DParticleAffector(QQuick3DNode):
         index, self._addressOf(n),
     )
 
+  @staticmethod
+  @overload(int, int, QQuick3DParticle)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQuick3DParticle)
+  @overload(NoneType, int, NoneType)
+  def replaceParticle(
+      list: Optional[int],
+      i: int,
+      p: Optional[QQuick3DParticle],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleAffector::replaceParticle(
+    QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1, QQuick3DParticle
+    *a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleaffector.html#replaceParticle
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticle>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    i : int
+      Passed on as it is.
+
+    p : Optional[QQuick3DParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleAffector::replaceParticle(
+    #      QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1,
+    #      QQuick3DParticle *a2)
+    Rituals.call(
+        'ritual_ZN24QQuick3DParticleAffector15replaceParticleEP16QQmlListPr'
+        'opertyI16QQuick3DParticleExPS1_',
+        list, i, CuteMixin._addressOf(p),
+    )
+
+  @overload()
   def removeLastParticle(self) -> None:
     """
     Calls Qt's 'void QQuick3DParticleAffector::removeLastParticle()'.
@@ -638,6 +810,33 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #  void QQuick3DParticleAffector::removeLastParticle()
     self.uglySide.call(
         'ritual_ZN24QQuick3DParticleAffector18removeLastParticleEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def removeLastParticle(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleAffector::removeLastParticle(
+    QQmlListProperty<QQuick3DParticle> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleaffector.html#removeLastParticle
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DParticle>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DParticleAffector::removeLastParticle(
+    #      QQmlListProperty<QQuick3DParticle> *a0)
+    Rituals.call(
+        'ritual_ZN24QQuick3DParticleAffector18removeLastParticleEP16QQmlLis'
+        'tPropertyI16QQuick3DParticleE',
+        list,
     )
 
   def update(self) -> None:

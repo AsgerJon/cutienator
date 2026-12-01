@@ -50,8 +50,8 @@ class QQmlDebugService(QObject):
   -----------
 
   Every function of Qt's QQmlDebugService that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'name', 'version',
-  'state', 'setState', 'stateAboutToBeChanged', 'stateChanged',
+  can call so far, 21 names in all: 'metaObject', 'tr', 'd_func', 'name',
+  'version', 'state', 'setState', 'stateAboutToBeChanged', 'stateChanged',
   'messageReceived', 'engineAboutToBeAdded', 'engineAboutToBeRemoved',
   'engineAdded', 'engineRemoved', 'objectsForIds', 'idForObject',
   'objectForId', 'attachedToEngine', 'detachedFromEngine', 'messageToClient',
@@ -64,10 +64,9 @@ class QQmlDebugService(QObject):
     own inner workings.
   - Qt's 'int QQmlDebugService::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlDebugServicePrivate *QQmlDebugService::d_func()': gives
-    'QQmlDebugServicePrivate', which has no cute class yet.
   - Qt's 'const QQmlDebugServicePrivate *QQmlDebugService::d_func() const':
-    gives 'QQmlDebugServicePrivate', which has no cute class yet.
+    takes in Python what 'QQmlDebugServicePrivate
+    *QQmlDebugService::d_func()' takes.
   - Qt's 'QQmlDebugService::~QQmlDebugService()': the destructor: Python
     never removes a C++ QQmlDebugService.
 
@@ -225,6 +224,12 @@ class QQmlDebugService(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDebugService'
+  #  The signals Qt declares in QQmlDebugService, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'attachedToEngine', 'detachedFromEngine', 'messageToClient',
+      'messagesToClient',
+  )
 
   #  A C++ QQmlDebugService Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -451,6 +456,22 @@ class QQmlDebugService(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlDebugServicePrivate *QQmlDebugService::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldebugservice.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQmlDebugServicePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlDebugServicePrivate *QQmlDebugService::d_func()
+    return self.uglySide.call('ritual_ZN16QQmlDebugService6d_funcEv')
 
   @overload(State)
   def stateAboutToBeChanged(self, a0: State) -> None:

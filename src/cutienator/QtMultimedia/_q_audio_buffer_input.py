@@ -46,10 +46,10 @@ class QAudioBufferInput(QObject):
   -----------
 
   Every function of Qt's QAudioBufferInput that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'sendAudioBuffer',
+  can call so far, 9 names in all: 'metaObject', 'tr', 'sendAudioBuffer',
   'format', 'captureSession', 'readyToSendAudioBuffer', 'setCaptureSession',
-  'platformAudioBufferInput'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'platformAudioBufferInput', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,9 @@ class QAudioBufferInput(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioBufferInput::~QAudioBufferInput()': the destructor: Python
     never removes a C++ QAudioBufferInput.
-  - Qt's 'QAudioBufferInputPrivate *QAudioBufferInput::d_func()': gives
-    'QAudioBufferInputPrivate', which has no cute class yet.
   - Qt's 'const QAudioBufferInputPrivate *QAudioBufferInput::d_func() const':
-    gives 'QAudioBufferInputPrivate', which has no cute class yet.
+    takes in Python what 'QAudioBufferInputPrivate
+    *QAudioBufferInput::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -140,6 +139,9 @@ class QAudioBufferInput(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAudioBufferInput'
+  #  The signals Qt declares in QAudioBufferInput, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('readyToSendAudioBuffer',)
 
   #  A C++ QAudioBufferInput Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -398,3 +400,19 @@ class QAudioBufferInput(QObject):
     self.uglySide.call(
         'ritual_ZN17QAudioBufferInput22readyToSendAudioBufferEv',
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAudioBufferInputPrivate *QAudioBufferInput::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudiobufferinput.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAudioBufferInputPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QAudioBufferInputPrivate *QAudioBufferInput::d_func()
+    return self.uglySide.call('ritual_ZN17QAudioBufferInput6d_funcEv')

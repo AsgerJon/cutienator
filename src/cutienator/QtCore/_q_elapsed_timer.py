@@ -18,9 +18,6 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QElapsedTimer(CuteMixin, metaclass=MetaCute):
   """
@@ -35,21 +32,17 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QElapsedTimer that has a ritual and that Python can
-  call so far, 18 names in all: 'clockType', 'isMonotonic', 'start',
-  'restart', 'invalidate', 'isValid', 'nsecsElapsed', 'elapsed',
-  'hasExpired', 'msecsSinceReference', 'msecsTo', 'secsTo', '__lt__',
-  '__eq__', '__ne__', '__gt__', '__le__', '__ge__'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QElapsedTimer
-  that Python can read are attributes, 2 in all: 't1', 't2'; see the section
-  'NAMESPACE'.
+  call so far, 20 names in all: 'clockType', 'isMonotonic', 'start',
+  'restart', 'invalidate', 'isValid', 'durationElapsed', 'nsecsElapsed',
+  'elapsed', 'hasExpired', 'msecsSinceReference', 'durationTo', 'msecsTo',
+  'secsTo', '__lt__', '__eq__', '__ne__', '__gt__', '__le__', '__ge__'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QElapsedTimer that Python can read are attributes, 2 in all: 't1',
+  't2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Duration QElapsedTimer::durationElapsed() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'Duration QElapsedTimer::durationTo(const QElapsedTimer &other)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QElapsedTimer::~QElapsedTimer()': the destructor: Python removes
     its C++ QElapsedTimer by it, and has no other use for it.
 
@@ -65,9 +58,6 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QElapsedTimer back gives a copy the ritual made for
     Python, in a new cute QElapsedTimer.
-  - Each name of Qt's QElapsedTimer that has no cute function yet,
-    'durationElapsed', 'durationTo', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QElapsedTimer, each a class in here as in
@@ -175,6 +165,22 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     #  bool QElapsedTimer::isValid() const
     return self.uglySide.call('ritual_ZNK13QElapsedTimer7isValidEv')
 
+  def durationElapsed(self) -> int:
+    """
+    Calls Qt's 'Duration QElapsedTimer::durationElapsed() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qelapsedtimer.html#durationElapsed
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QElapsedTimer::Duration' says.
+    """
+    #  Duration QElapsedTimer::durationElapsed() const
+    return self.uglySide.call('ritual_ZNK13QElapsedTimer15durationElapsedEv')
+
   def nsecsElapsed(self) -> int:
     """
     Calls Qt's 'qint64 QElapsedTimer::nsecsElapsed() const'.
@@ -221,6 +227,33 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     #  qint64 QElapsedTimer::msecsSinceReference() const
     return self.uglySide.call(
         'ritual_ZNK13QElapsedTimer19msecsSinceReferenceEv',
+    )
+
+  @overload(THIS)
+  def durationTo(self, other: QElapsedTimer) -> int:
+    """
+    Calls Qt's 'Duration QElapsedTimer::durationTo(const QElapsedTimer
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qelapsedtimer.html#durationTo
+
+    Parameters
+    ----------
+
+    other : QElapsedTimer
+      Passed on as a value: Qt reads the C++ QElapsedTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QElapsedTimer::Duration' says.
+    """
+    #  Duration QElapsedTimer::durationTo(const QElapsedTimer &other) const
+    return self.uglySide.call(
+        'ritual_ZNK13QElapsedTimer10durationToERKS_', self._valueOf(other),
     )
 
   @overload(THIS)
@@ -571,25 +604,3 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  void QElapsedTimer::invalidate()
     self.uglySide.call('ritual_ZN13QElapsedTimer10invalidateEv')
-
-  @staticmethod
-  def durationElapsed(*__, **_) -> Never:
-    """
-    Qt's 'Duration QElapsedTimer::durationElapsed() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QElapsedTimer.durationElapsed' has no cute function yet. Qt's "
-        "'Duration QElapsedTimer::durationElapsed() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def durationTo(*__, **_) -> Never:
-    """
-    Qt's 'Duration QElapsedTimer::durationTo(const QElapsedTimer &other)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QElapsedTimer.durationTo' has no cute function yet. Qt's "
-        "'Duration QElapsedTimer::durationTo(const QElapsedTimer &other) "
-        "const': gives a type Python has no way to take yet.")

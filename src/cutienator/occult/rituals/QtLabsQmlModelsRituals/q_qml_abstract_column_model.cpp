@@ -37,6 +37,7 @@
 struct OwnQQmlAbstractColumnModel : QQmlAbstractColumnModel {
   using QQmlAbstractColumnModel::classBegin;
   using QQmlAbstractColumnModel::componentComplete;
+  using QQmlAbstractColumnModel::validateNewRow;
 };
 
 //  A QQmlAbstractColumnModel that Python can take functions over in. Every QQmlAbstractColumnModel
@@ -57,47 +58,45 @@ typedef const QVariant * (*CuteQQmlAbstractColumnModelCall5)(const void *, int *
 typedef void (*CuteQQmlAbstractColumnModelCall6)(const void *, int *);
 typedef const QVariant * (*CuteQQmlAbstractColumnModelCall7)(const void *, const QModelIndex *, const QString *, int *);
 typedef void (*CuteQQmlAbstractColumnModelCall8)(const void *, const QModelIndex *, const QString *, const QVariant *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall9)(const void *, const QLatin1String *, const QVariant *, int, int *);
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall9)(const void *, int, int, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall10)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall10)(const void *, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall11)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall11)(const void *, int, int, const QModelIndex *, int *);
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-typedef int (*CuteQQmlAbstractColumnModelCall12)(const void *, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall12)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef int (*CuteQQmlAbstractColumnModelCall13)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall14)(const void *, const QModelIndex *, int *);
+typedef int (*CuteQQmlAbstractColumnModelCall14)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QVariant * (*CuteQQmlAbstractColumnModelCall15)(const void *, int, int, int, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall15)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall16)(const void *, int, int, const QVariant *, int, int *);
+typedef const QVariant * (*CuteQQmlAbstractColumnModelCall16)(const void *, int, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall17)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall17)(const void *, int, int, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall18)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall18)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef bool (*CuteQQmlAbstractColumnModelCall19)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQQmlAbstractColumnModelCall20)(const void *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall20)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef int (*CuteQQmlAbstractColumnModelCall21)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall22)(const void *, int, int, const QModelIndex *, int *);
+typedef int (*CuteQQmlAbstractColumnModelCall22)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef bool (*CuteQQmlAbstractColumnModelCall23)(const void *, int, int, const QModelIndex *, int *);
@@ -109,63 +108,66 @@ typedef bool (*CuteQQmlAbstractColumnModelCall24)(const void *, int, int, const 
 typedef bool (*CuteQQmlAbstractColumnModelCall25)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall26)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall26)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef bool (*CuteQQmlAbstractColumnModelCall27)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQQmlAbstractColumnModelCall28)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall28)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall29)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQQmlAbstractColumnModelCall29)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQQmlAbstractColumnModelCall30)(const void *, int, int, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall30)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall31)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQQmlAbstractColumnModelCall31)(const void *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQQmlAbstractColumnModelCall32)(const void *, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQQmlAbstractColumnModelCall32)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQQmlAbstractColumnModelCall33)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+typedef const QSize * (*CuteQQmlAbstractColumnModelCall33)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQQmlAbstractColumnModelCall34)(const void *, int *);
+typedef void (*CuteQQmlAbstractColumnModelCall34)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQQmlAbstractColumnModelCall35)(const void *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall35)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef void (*CuteQQmlAbstractColumnModelCall36)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQQmlAbstractColumnModelCall37)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlAbstractColumnModelCall37)(const void *, QEvent *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall38)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlAbstractColumnModelCall38)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQmlAbstractColumnModelCall39)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlAbstractColumnModelCall39)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQmlAbstractColumnModelCall40)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlAbstractColumnModelCall40)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQmlAbstractColumnModelCall41)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlAbstractColumnModelCall41)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlAbstractColumnModelCall42)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQmlAbstractColumnModelCall42)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlAbstractColumnModelCall43)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlAbstractColumnModelCall44)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQmlAbstractColumnModel : public QQmlAbstractColumnModel {
 public:
   using QQmlAbstractColumnModel::QQmlAbstractColumnModel;
-  void *taken[44] = {};
+  void *taken[45] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -210,213 +212,217 @@ public:
       taken[8] = call;
       return true;
     }
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5indexEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK23QQmlAbstractColumnModel14validateNewRowE13QLatin1StringRK8QVariantNS_19NewRowOperationFlagE")) {
       taken[9] = call;
       return true;
     }
-#endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel6parentERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5indexEiiRK11QModelIndex")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel7siblingEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel6parentERK11QModelIndex")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8rowCountERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel7siblingEiiRK11QModelIndex")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11columnCountERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8rowCountERK11QModelIndex")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11hasChildrenERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11columnCountERK11QModelIndex")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11hasChildrenERK11QModelIndex")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
       taken[36] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+      taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[37] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[39] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[40] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[41] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[42] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[43] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[44] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -498,7 +504,7 @@ public:
       const QVariant * given = call(this, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVariant();
   }
 
   //  void QQmlAbstractColumnModel::setInitialRows()
@@ -522,7 +528,7 @@ public:
       const QVariant * given = call(this, &index, &roleName, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QVariant();
   }
 
   //  void QQmlAbstractColumnModel::setDataPrivate(const QModelIndex
@@ -539,6 +545,22 @@ public:
     }
   }
 
+  //  bool QQmlAbstractColumnModel::validateNewRow(QLatin1StringView
+  //      functionName, const QVariant &row, NewRowOperationFlag operation)
+  //      const
+  bool validateNewRow(
+      QLatin1StringView functionName,
+      const QVariant &row,
+      QQmlAbstractColumnModel::NewRowOperationFlag operation) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQQmlAbstractColumnModelCall9 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall9>(taken[9]);
+      bool given = call(this, &functionName, &row, static_cast<int>(operation), &handled);
+      if (handled) return given;
+    }
+    return QQmlAbstractColumnModel::validateNewRow(functionName, row, operation);
+  }
+
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::index(int row, int column, const
   //      QModelIndex &parent) const
@@ -546,13 +568,13 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall9 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall9>(taken[9]);
+      CuteQQmlAbstractColumnModelCall10 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall10>(taken[10]);
       const QModelIndex * given = call(this, row, column, &parent, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QModelIndex();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -560,13 +582,13 @@ public:
   //  QModelIndex QAbstractItemModel::parent(const QModelIndex &child)
   //      const
   QModelIndex parent(const QModelIndex &child) const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall10 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall10>(taken[10]);
+      CuteQQmlAbstractColumnModelCall11 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall11>(taken[11]);
       const QModelIndex * given = call(this, &child, &handled);
       if (handled && given) return *given;
     }
-    return {};
+    return QModelIndex();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -577,9 +599,9 @@ public:
       int row,
       int column,
       const QModelIndex &idx) const override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall11 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall11>(taken[11]);
+      CuteQQmlAbstractColumnModelCall12 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall12>(taken[12]);
       const QModelIndex * given = call(this, row, column, &idx, &handled);
       if (handled && given) return *given;
     }
@@ -590,35 +612,35 @@ public:
 #if QT_CONFIG(itemmodel)
   //  int QAbstractItemModel::rowCount(const QModelIndex &parent) const
   int rowCount(const QModelIndex &parent) const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQmlAbstractColumnModelCall12 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall12>(taken[12]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
-    }
-    return {};
-  }
-#endif  // QT_CONFIG(itemmodel)
-
-#if QT_CONFIG(itemmodel)
-  //  int QAbstractItemModel::columnCount(const QModelIndex &parent) const
-  int columnCount(const QModelIndex &parent) const override {
     if (taken[13]) {
       int handled = 0;
       CuteQQmlAbstractColumnModelCall13 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall13>(taken[13]);
       int given = call(this, &parent, &handled);
       if (handled) return given;
     }
-    return {};
+    return int();
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  int QAbstractItemModel::columnCount(const QModelIndex &parent) const
+  int columnCount(const QModelIndex &parent) const override {
+    if (taken[14]) {
+      int handled = 0;
+      CuteQQmlAbstractColumnModelCall14 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall14>(taken[14]);
+      int given = call(this, &parent, &handled);
+      if (handled) return given;
+    }
+    return int();
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::hasChildren(const QModelIndex &parent) const
   bool hasChildren(const QModelIndex &parent) const override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall14 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall14>(taken[14]);
+      CuteQQmlAbstractColumnModelCall15 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall15>(taken[15]);
       bool given = call(this, &parent, &handled);
       if (handled) return given;
     }
@@ -633,9 +655,9 @@ public:
       int section,
       Qt::Orientation orientation,
       int role) const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall15 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall15>(taken[15]);
+      CuteQQmlAbstractColumnModelCall16 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall16>(taken[16]);
       const QVariant * given = call(this, section, static_cast<int>(orientation), role, &handled);
       if (handled && given) return *given;
     }
@@ -651,9 +673,9 @@ public:
       Qt::Orientation orientation,
       const QVariant &value,
       int role) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall16 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall16>(taken[16]);
+      CuteQQmlAbstractColumnModelCall17 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall17>(taken[17]);
       bool given = call(this, section, static_cast<int>(orientation), &value, role, &handled);
       if (handled) return given;
     }
@@ -664,9 +686,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall17 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall17>(taken[17]);
+      CuteQQmlAbstractColumnModelCall18 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall18>(taken[18]);
       bool given = call(this, &index, &handled);
       if (handled) return given;
     }
@@ -684,9 +706,9 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall18 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall18>(taken[18]);
+      CuteQQmlAbstractColumnModelCall19 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall19>(taken[19]);
       bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
       if (handled) return given;
     }
@@ -704,9 +726,9 @@ public:
       int row,
       int column,
       const QModelIndex &parent) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall19 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall19>(taken[19]);
+      CuteQQmlAbstractColumnModelCall20 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall20>(taken[20]);
       bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
       if (handled) return given;
     }
@@ -717,9 +739,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall20 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall20>(taken[20]);
+      CuteQQmlAbstractColumnModelCall21 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall21>(taken[21]);
       int given = call(this, &handled);
       if (handled) return QFlags<Qt::DropAction>::fromInt(given);
     }
@@ -730,9 +752,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall21 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall21>(taken[21]);
+      CuteQQmlAbstractColumnModelCall22 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall22>(taken[22]);
       int given = call(this, &handled);
       if (handled) return QFlags<Qt::DropAction>::fromInt(given);
     }
@@ -744,9 +766,9 @@ public:
   //  bool QAbstractItemModel::insertRows(int row, int count, const
   //      QModelIndex &parent)
   bool insertRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall22 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall22>(taken[22]);
+      CuteQQmlAbstractColumnModelCall23 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall23>(taken[23]);
       bool given = call(this, row, count, &parent, &handled);
       if (handled) return given;
     }
@@ -761,9 +783,9 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall23 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall23>(taken[23]);
+      CuteQQmlAbstractColumnModelCall24 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall24>(taken[24]);
       bool given = call(this, column, count, &parent, &handled);
       if (handled) return given;
     }
@@ -775,9 +797,9 @@ public:
   //  bool QAbstractItemModel::removeRows(int row, int count, const
   //      QModelIndex &parent)
   bool removeRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall24 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall24>(taken[24]);
+      CuteQQmlAbstractColumnModelCall25 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall25>(taken[25]);
       bool given = call(this, row, count, &parent, &handled);
       if (handled) return given;
     }
@@ -792,9 +814,9 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall25 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall25>(taken[25]);
+      CuteQQmlAbstractColumnModelCall26 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall26>(taken[26]);
       bool given = call(this, column, count, &parent, &handled);
       if (handled) return given;
     }
@@ -812,9 +834,9 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall26 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall26>(taken[26]);
+      CuteQQmlAbstractColumnModelCall27 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall27>(taken[27]);
       bool given = call(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &handled);
       if (handled) return given;
     }
@@ -832,9 +854,9 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall27 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall27>(taken[27]);
+      CuteQQmlAbstractColumnModelCall28 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall28>(taken[28]);
       bool given = call(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &handled);
       if (handled) return given;
     }
@@ -845,9 +867,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall28 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall28>(taken[28]);
+      CuteQQmlAbstractColumnModelCall29 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall29>(taken[29]);
       call(this, &parent, &handled);
       if (handled) return;
     }
@@ -859,9 +881,9 @@ public:
   //  bool QAbstractItemModel::canFetchMore(const QModelIndex &parent)
   //      const
   bool canFetchMore(const QModelIndex &parent) const override {
-    if (taken[29]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall29 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall29>(taken[29]);
+      CuteQQmlAbstractColumnModelCall30 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall30>(taken[30]);
       bool given = call(this, &parent, &handled);
       if (handled) return given;
     }
@@ -872,9 +894,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall30 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall30>(taken[30]);
+      CuteQQmlAbstractColumnModelCall31 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall31>(taken[31]);
       call(this, column, static_cast<int>(order), &handled);
       if (handled) return;
     }
@@ -885,9 +907,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[31]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall31 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall31>(taken[31]);
+      CuteQQmlAbstractColumnModelCall32 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall32>(taken[32]);
       const QModelIndex * given = call(this, &index, &handled);
       if (handled && given) return *given;
     }
@@ -898,9 +920,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[32]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall32 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall32>(taken[32]);
+      CuteQQmlAbstractColumnModelCall33 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall33>(taken[33]);
       const QSize * given = call(this, &index, &handled);
       if (handled && given) return *given;
     }
@@ -914,9 +936,9 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[33]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall33 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall33>(taken[33]);
+      CuteQQmlAbstractColumnModelCall34 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall34>(taken[34]);
       call(this, &index, &roleDataSpan, &handled);
       if (handled) return;
     }
@@ -927,9 +949,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[34]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall34 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall34>(taken[34]);
+      CuteQQmlAbstractColumnModelCall35 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall35>(taken[35]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -940,9 +962,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[35]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall35 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall35>(taken[35]);
+      CuteQQmlAbstractColumnModelCall36 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall36>(taken[36]);
       call(this, &handled);
       if (handled) return;
     }
@@ -953,9 +975,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[36]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall36 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall36>(taken[36]);
+      CuteQQmlAbstractColumnModelCall37 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall37>(taken[37]);
       call(this, &handled);
       if (handled) return;
     }
@@ -966,9 +988,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[37]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall37 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall37>(taken[37]);
+      CuteQQmlAbstractColumnModelCall38 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall38>(taken[38]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -979,9 +1001,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[38]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall38 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall38>(taken[38]);
+      CuteQQmlAbstractColumnModelCall39 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall39>(taken[39]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -992,9 +1014,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[39]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall39 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall39>(taken[39]);
+      CuteQQmlAbstractColumnModelCall40 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall40>(taken[40]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1005,9 +1027,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[40]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall40 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall40>(taken[40]);
+      CuteQQmlAbstractColumnModelCall41 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall41>(taken[41]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1018,9 +1040,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[41]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall41 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall41>(taken[41]);
+      CuteQQmlAbstractColumnModelCall42 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall42>(taken[42]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -1031,9 +1053,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[42]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall42 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall42>(taken[42]);
+      CuteQQmlAbstractColumnModelCall43 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall43>(taken[43]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1044,9 +1066,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[43]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQQmlAbstractColumnModelCall43 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall43>(taken[43]);
+      CuteQQmlAbstractColumnModelCall44 call = reinterpret_cast<CuteQQmlAbstractColumnModelCall44>(taken[44]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1510,6 +1532,28 @@ void ritual_set_23QQmlAbstractColumnModel10mRoleNames(
     QQmlAbstractColumnModel *self,
     const QHash<int, QByteArray> *value) {
   self->mRoleNames = *value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if QT_CONFIG(qml_table_model)
+
+//  bool QQmlAbstractColumnModel::validateNewRow(QLatin1StringView
+//      functionName, const QVariant &row, NewRowOperationFlag operation)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK23QQmlAbstractColumnModel14validateNewRowE13QLatin1StringRK8QVariantNS_19NewRowOperationFlagE(
+    const QQmlAbstractColumnModel *self,
+    const QLatin1String *functionName,
+    const QVariant *row,
+    QQmlAbstractColumnModel::NewRowOperationFlag operation) {
+  return static_cast<const OwnQQmlAbstractColumnModel *>(self)->OwnQQmlAbstractColumnModel::validateNewRow(
+      *functionName,
+      *row,
+      operation);
 }
 
 #endif  // QT_CONFIG(qml_table_model)

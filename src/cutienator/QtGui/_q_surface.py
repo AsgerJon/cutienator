@@ -36,15 +36,16 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   so far, 6 names in all: 'surfaceClass', 'format', 'surfaceHandle',
   'surfaceType', 'supportsOpenGL', 'size'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QSurface that Python can read
-  are attributes, 1 in all: 'm_type'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'm_type', 'm_reserved'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSurface::~QSurface()': the destructor: Python never removes a C++
     QSurface.
-  - Qt's 'reads the data member QSurfacePrivate * QSurface::m_reserved':
-    gives 'QSurfacePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QSurfacePrivate * QSurface::m_reserved': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -142,6 +143,7 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_type = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
@@ -158,6 +160,14 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     return QSurface.SurfaceClass(self._callAs(
         'QSurface', 'ritual_get_8QSurface6m_type',
     ))
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSurfacePrivate * QSurface::m_reserved'.
+    """
+    #  reads the data member QSurfacePrivate * QSurface::m_reserved
+    return self._callAs('QSurface', 'ritual_get_8QSurface10m_reserved')
 
   def surfaceClass(self) -> SurfaceClass:
     """

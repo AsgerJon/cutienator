@@ -58,7 +58,7 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
   -----------
 
   Every function of Qt's DeclarativeSplineSeries that has a ritual and that
-  Python can call so far, 41 names in all: 'metaObject', 'tr', 'xySeries',
+  Python can call so far, 42 names in all: 'metaObject', 'tr', 'xySeries',
   'axisX', 'setAxisX', 'axisY', 'setAxisY', 'axisXTop', 'setAxisXTop',
   'axisYRight', 'setAxisYRight', 'axisAngular', 'setAxisAngular',
   'axisRadial', 'setAxisRadial', 'width', 'setWidth', 'style', 'setStyle',
@@ -66,10 +66,10 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
   'replace', 'remove', 'removePoints', 'insert', 'clear', 'at',
   'countChanged', 'axisXChanged', 'axisYChanged', 'axisXTopChanged',
   'axisYRightChanged', 'axisAngularChanged', 'axisRadialChanged',
-  'widthChanged', 'styleChanged', 'capStyleChanged', 'handleCountChanged'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  DeclarativeSplineSeries that Python can read are attributes, 1 in all:
-  'm_axes'; see the section 'NAMESPACE'.
+  'widthChanged', 'styleChanged', 'capStyleChanged', 'handleCountChanged',
+  'appendDeclarativeChildren'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's DeclarativeSplineSeries that Python
+  can read are attributes, 1 in all: 'm_axes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +81,6 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
   - Qt's 'QQmlListProperty<QObject>
     DeclarativeSplineSeries::declarativeChildren()': gives a type Python has
     no way to take yet.
-  - Qt's 'void DeclarativeSplineSeries::appendDeclarativeChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -105,8 +102,8 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeSplineSeries that has no cute function yet,
-    'appendDeclarativeChildren', 'declarativeChildren', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'declarativeChildren', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +154,42 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendDeclarativeChildren(
+      list: Optional[int],
+      element: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void DeclarativeSplineSeries::appendDeclarativeChildren(
+    QQmlListProperty<QObject> *list, QObject *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativesplineseries.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeSplineSeries::appendDeclarativeChildren(
+    #      QQmlListProperty<QObject> *list, QObject *element)
+    Rituals.call(
+        'ritual_ZN23DeclarativeSplineSeries25appendDeclarativeChildrenEP16Q'
+        'QmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +197,13 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeSplineSeries'
+  #  The signals Qt declares in DeclarativeSplineSeries, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'axisXChanged', 'axisYChanged', 'axisXTopChanged',
+      'axisYRightChanged', 'axisAngularChanged', 'axisRadialChanged',
+      'widthChanged', 'styleChanged', 'capStyleChanged',
+  )
 
   #  Qt's DeclarativeSplineSeries is built on more than one class. The part
   #  of a C++ DeclarativeSplineSeries that belongs to a class after the first
@@ -1171,20 +1211,6 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     self.uglySide.call(
         'ritual_ZN23DeclarativeSplineSeries18handleCountChangedEi', index,
     )
-
-  @staticmethod
-  def appendDeclarativeChildren(*__, **_) -> Never:
-    """
-    Qt's 'void DeclarativeSplineSeries::appendDeclarativeChildren(
-    QQmlListProperty<QObject> *list, QObject *element)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeSplineSeries.appendDeclarativeChildren' has no cute "
-        "function yet. Qt's 'void "
-        "DeclarativeSplineSeries::appendDeclarativeChildren(QQmlListProperty"
-        "<QObject> *list, QObject *element)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")
 
   @staticmethod
   def declarativeChildren(*__, **_) -> Never:

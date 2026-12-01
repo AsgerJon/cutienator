@@ -35,7 +35,6 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QEvent = WAIT['QEvent']
   QQuickContext2DCommandBuffer = WAIT['QQuickContext2DCommandBuffer']
   QQuickContext2DTile = WAIT['QQuickContext2DTile']
   QQuickWindow = WAIT['QQuickWindow']
@@ -824,6 +823,9 @@ class QQuickContext2DTexture(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickContext2DTexture'
+  #  The signals Qt declares in QQuickContext2DTexture, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('textureChanged',)
 
   #  A C++ QQuickContext2DTexture Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

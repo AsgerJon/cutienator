@@ -218,6 +218,18 @@ class QMediaPlayer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMediaPlayer'
+  #  The signals Qt declares in QMediaPlayer, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'playbackStateChanged', 'mediaStatusChanged',
+      'durationChanged', 'positionChanged', 'hasAudioChanged',
+      'hasVideoChanged', 'bufferProgressChanged', 'seekableChanged',
+      'playingChanged', 'playbackRateChanged', 'loopsChanged',
+      'metaDataChanged', 'videoOutputChanged', 'audioOutputChanged',
+      'audioBufferOutputChanged', 'tracksChanged', 'activeTracksChanged',
+      'errorChanged', 'errorOccurred', 'pitchCompensationChanged',
+      'playbackOptionsChanged',
+  )
 
   #  A C++ QMediaPlayer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

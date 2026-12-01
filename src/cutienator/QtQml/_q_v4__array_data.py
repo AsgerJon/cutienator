@@ -40,18 +40,16 @@ class ArrayData(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::ArrayData that has a ritual and that Python can
-  call so far, 22 names in all: '__dataTest', 'd_unchecked', 'd', 'alloc',
-  'setAlloc', 'setType', 'attrs', 'setAttrs', 'arrayData', 'setArrayData',
-  'vtable', 'isSparse', 'length', 'hasAttributes', 'attributes', 'isEmpty',
-  'get', 'ensureAttributes', 'realloc', 'sort', 'append', 'insert'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 23 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
+  'd', 'alloc', 'setAlloc', 'setType', 'attrs', 'setAttrs', 'arrayData',
+  'setArrayData', 'vtable', 'isSparse', 'length', 'hasAttributes',
+  'attributes', 'isEmpty', 'get', 'ensureAttributes', 'realloc', 'sort',
+  'append', 'insert'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::ArrayData::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'Type QV4::ArrayData::type() const': gives a type Python has no way
     to take yet.
 
@@ -77,6 +75,24 @@ class ArrayData(QV4.Managed):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::ArrayData::staticVTable()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-arraydata.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::ArrayData::staticVTable()
+    address = Rituals.call('ritual_ZN3QV49ArrayData12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Object'])

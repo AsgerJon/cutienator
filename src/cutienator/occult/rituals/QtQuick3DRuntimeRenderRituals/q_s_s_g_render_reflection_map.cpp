@@ -6,6 +6,11 @@
 //  definition, so the profiler header is included first.
 //  The class is exported, has no virtual function and no Q_OBJECT, so it
 //  has no Cute class.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qquick3dprofiler_p.h>
 #include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderreflectionmap_p.h>
@@ -66,4 +71,36 @@ extern "C" Q_DECL_EXPORT
 qint32 ritual_ZN23QSSGRenderReflectionMap23reflectionMapEntryCountEv(
     QSSGRenderReflectionMap *self) {
   return self->reflectionMapEntryCount();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtCore/qlist.h>
+
+//  reads the data member const QSSGRenderContextInterface &
+//      QSSGRenderReflectionMap::m_context
+extern "C" Q_DECL_EXPORT
+const QSSGRenderContextInterface *ritual_get_23QSSGRenderReflectionMap9m_context(
+    QSSGRenderReflectionMap *self) {
+  return &(self->m_context);
+}
+
+//  reads the data member TReflectionMapEntryList
+//      QSSGRenderReflectionMap::m_reflectionMapList
+extern "C" Q_DECL_EXPORT
+QList<QSSGReflectionMapEntry> *ritual_get_23QSSGRenderReflectionMap19m_reflectionMapList(
+    QSSGRenderReflectionMap *self) {
+  return &self->m_reflectionMapList;
+}
+
+//  writes the data member TReflectionMapEntryList
+//      QSSGRenderReflectionMap::m_reflectionMapList
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderReflectionMap19m_reflectionMapList(
+    QSSGRenderReflectionMap *self,
+    const QList<QSSGReflectionMapEntry> *value) {
+  self->m_reflectionMapList = *value;
 }

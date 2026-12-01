@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QVkTexture(QRhiTexture):
@@ -42,21 +42,21 @@ class QVkTexture(QRhiTexture):
   call so far, 5 names in all: 'destroy', 'create', 'createFrom',
   'nativeTexture', 'setNativeLayout'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QVkTexture that Python can read are attributes, 5 in all: 'owns',
-  'usageState', 'mipLevelCount', 'lastActiveFrameSlot', 'generation'; see the
-  section 'NAMESPACE'.
+  Qt's QVkTexture that Python can read are attributes, 8 in all: 'image',
+  'imageView', 'imageAlloc', 'owns', 'usageState', 'mipLevelCount',
+  'lastActiveFrameSlot', 'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkTexture::~QVkTexture()': the destructor: Python never removes a
     C++ QVkTexture.
-  - Qt's 'reads the data member VkImage QVkTexture::image': gives 'VkImage',
-    which has no cute class yet.
-  - Qt's 'reads the data member VkImageView QVkTexture::imageView': gives
-    'VkImageView', which has no cute class yet.
-  - Qt's 'reads the data member QVkAlloc QVkTexture::imageAlloc': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member VkImage QVkTexture::image': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImageView QVkTexture::imageView': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QVkAlloc QVkTexture::imageAlloc': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -310,6 +310,9 @@ class QVkTexture(QRhiTexture):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  image = Field()
+  imageView = Field()
+  imageAlloc = Field()
   owns = Field()
   usageState = Field()
   mipLevelCount = Field()
@@ -321,6 +324,30 @@ class QVkTexture(QRhiTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @image.GET
+  def _getImage(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImage QVkTexture::image'.
+    """
+    #  reads the data member VkImage QVkTexture::image
+    return self.uglySide.call('ritual_get_10QVkTexture5image')
+
+  @imageView.GET
+  def _getImageView(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView QVkTexture::imageView'.
+    """
+    #  reads the data member VkImageView QVkTexture::imageView
+    return self.uglySide.call('ritual_get_10QVkTexture9imageView')
+
+  @imageAlloc.GET
+  def _getImageAlloc(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVkAlloc QVkTexture::imageAlloc'.
+    """
+    #  reads the data member QVkAlloc QVkTexture::imageAlloc
+    return self.uglySide.call('ritual_get_10QVkTexture10imageAlloc')
 
   @owns.GET
   def _getOwns(self) -> bool:

@@ -301,6 +301,9 @@ class ActionModel(QStandardItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ActionModel'
+  #  The signals Qt declares in qdesigner_internal::ActionModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('resourceImageDropped',)
 
   #  Fallback Variables
 

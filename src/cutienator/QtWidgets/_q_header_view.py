@@ -59,7 +59,7 @@ class QHeaderView(QAbstractItemView):
   -----------
 
   Every function of Qt's QHeaderView that has a ritual and that Python can
-  call so far, 110 names in all: 'metaObject', 'tr', 'setModel',
+  call so far, 111 names in all: 'metaObject', 'tr', 'setModel',
   'orientation', 'offset', 'length', 'sizeHint', 'setVisible',
   'sectionSizeHint', 'visualIndexAt', 'logicalIndexAt', 'sectionSize',
   'sectionPosition', 'sectionViewportPosition', 'moveSection',
@@ -90,9 +90,10 @@ class QHeaderView(QAbstractItemView):
   'mouseDoubleClickEvent', 'viewportEvent', 'paintSection',
   'sectionSizeFromContents', 'horizontalOffset', 'verticalOffset',
   'updateGeometries', 'scrollContentsBy', 'dataChanged', 'rowsInserted',
-  'visualRect', 'scrollTo', 'indexAt', 'isIndexHidden', 'setSelection',
-  'visualRegionForSelection', 'initStyleOptionForIndex', 'initStyleOption',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'visualRect', 'scrollTo', 'indexAt', 'isIndexHidden', 'moveCursor',
+  'setSelection', 'visualRegionForSelection', 'initStyleOptionForIndex',
+  'initStyleOption', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +104,6 @@ class QHeaderView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHeaderView::~QHeaderView()': the destructor: Python never removes
     a C++ QHeaderView.
-  - Qt's 'QModelIndex QHeaderView::moveCursor(CursorAction a0,
-    Qt::KeyboardModifiers a1)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
   - Qt's 'const QHeaderViewPrivate *QHeaderView::d_func() const': takes in
     Python what 'QHeaderViewPrivate *QHeaderView::d_func()' takes.
 
@@ -199,6 +197,14 @@ class QHeaderView(QAbstractItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHeaderView'
+  #  The signals Qt declares in QHeaderView, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'sectionMoved', 'sectionResized', 'sectionPressed', 'sectionClicked',
+      'sectionEntered', 'sectionDoubleClicked', 'sectionCountChanged',
+      'sectionHandleDoubleClicked', 'geometriesChanged',
+      'sortIndicatorChanged', 'sortIndicatorClearableChanged',
+  )
 
   #  A C++ QHeaderView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2369,12 +2375,13 @@ class QHeaderView(QAbstractItemView):
       ritual = 'ritual_own_ZN11QHeaderView16scrollContentsByEii'
     self.uglySide.call(ritual, dx, dy)
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def dataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void QHeaderView::dataChanged(const QModelIndex &topLeft,
@@ -2393,13 +2400,16 @@ class QHeaderView(QAbstractItemView):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void QHeaderView::dataChanged(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE',
         self._valueOf(topLeft), self._valueOf(bottomRight),
@@ -2465,6 +2475,46 @@ class QHeaderView(QAbstractItemView):
           'ritual_own_ZN11QHeaderView8scrollToERK11QModelIndexN17QAbstractI'
           'temView10ScrollHintE')
     self.uglySide.call(ritual, self._valueOf(index), hint.value)
+
+  @overload(QAbstractItemView.CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      a0: QAbstractItemView.CursorAction,
+      KeyboardModifiers: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QHeaderView::moveCursor(CursorAction a0,
+    Qt::KeyboardModifiers a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qheaderview.html#moveCursor
+
+    Parameters
+    ----------
+
+    a0 : QAbstractItemView.CursorAction
+      Passed on as its number.
+
+    KeyboardModifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QHeaderView::moveCursor(CursorAction a0,
+    #      Qt::KeyboardModifiers a1)
+    ritual = (
+        'ritual_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorAct'
+        'ionE6QFlagsIN2Qt16KeyboardModifierEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12Cur'
+          'sorActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    address = self.uglySide.call(ritual, a0.value, KeyboardModifiers.value)
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QStyleOptionHeader, int)
   @overload(NoneType, int)

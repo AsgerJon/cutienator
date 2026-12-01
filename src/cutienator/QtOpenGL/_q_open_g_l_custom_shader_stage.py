@@ -15,12 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from ..QtGui import QPainter
@@ -47,24 +48,24 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLCustomShaderStage that has a ritual and that
-  Python can call so far, 7 names in all: 'setUniforms', 'setUniformsDirty',
-  'setOnPainter', 'removeFromPainter', 'source', 'setInactive', 'setSource'.
-  It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'd_func', 'setUniforms',
+  'setUniformsDirty', 'setOnPainter', 'removeFromPainter', 'source',
+  'setInactive', 'setSource'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QOpenGLCustomShaderStage that Python
+  can read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOpenGLCustomShaderStagePrivate
-    *QOpenGLCustomShaderStage::d_func()': gives
-    'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
   - Qt's 'const QOpenGLCustomShaderStagePrivate
-    *QOpenGLCustomShaderStage::d_func() const': gives
-    'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
+    *QOpenGLCustomShaderStage::d_func() const': takes in Python what
+    'QOpenGLCustomShaderStagePrivate *QOpenGLCustomShaderStage::d_func()'
+    takes.
   - Qt's 'QOpenGLCustomShaderStage::~QOpenGLCustomShaderStage()': the
     destructor: Python never removes a C++ QOpenGLCustomShaderStage.
-  - Qt's 'reads the data member QOpenGLCustomShaderStagePrivate *
-    QOpenGLCustomShaderStage::d_ptr': gives
-    'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
+  - Qt's 'writes the data member QOpenGLCustomShaderStagePrivate *
+    QOpenGLCustomShaderStage::d_ptr': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -82,9 +83,6 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLCustomShaderStage.
-  - Each name of Qt's QOpenGLCustomShaderStage that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,12 +122,28 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLCustomShaderStage, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QOpenGLCustomShaderStagePrivate *
+    QOpenGLCustomShaderStage::d_ptr'.
+    """
+    #  reads the data member QOpenGLCustomShaderStagePrivate *
+    #      QOpenGLCustomShaderStage::d_ptr
+    return self.uglySide.call('ritual_get_24QOpenGLCustomShaderStage5d_ptr')
 
   def source(self) -> QByteArray:
     """
@@ -295,6 +309,24 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QOpenGLCustomShaderStagePrivate
+    *QOpenGLCustomShaderStage::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcustomshaderstage.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLCustomShaderStagePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QOpenGLCustomShaderStagePrivate *QOpenGLCustomShaderStage::d_func()
+    return self.uglySide.call('ritual_ZN24QOpenGLCustomShaderStage6d_funcEv')
+
   @overload(QPainter)
   @overload(NoneType)
   def removeFromPainter(self, p: Optional[QPainter]) -> None:
@@ -317,22 +349,3 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QOpenGLCustomShaderStage17removeFromPainterEP8QPainter',
         self._addressOf(p),
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QOpenGLCustomShaderStagePrivate
-      *QOpenGLCustomShaderStage::d_func()': gives
-      'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
-    - Qt's 'const QOpenGLCustomShaderStagePrivate
-      *QOpenGLCustomShaderStage::d_func() const': gives
-      'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLCustomShaderStage.d_func' has no cute function yet. Qt's "
-        "'QOpenGLCustomShaderStagePrivate "
-        "*QOpenGLCustomShaderStage::d_func()': gives "
-        "'QOpenGLCustomShaderStagePrivate', which has no cute class yet. "
-        "Qt's 'const QOpenGLCustomShaderStagePrivate "
-        "*QOpenGLCustomShaderStage::d_func() const': gives "
-        "'QOpenGLCustomShaderStagePrivate', which has no cute class yet.")

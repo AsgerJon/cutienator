@@ -31,6 +31,10 @@ class QInputMethodEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QInputMethodEvent is built on
   Qt's QEvent, and has everything that class has.
 
+  C++ hands a QInputMethodEvent around as a copy, so every C++
+  QInputMethodEvent behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -49,7 +53,7 @@ class QInputMethodEvent(QEvent):
     QInputMethodEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QInputMethodEvent::~QInputMethodEvent()': the destructor: Python
-    never removes a C++ QInputMethodEvent.
+    removes its C++ QInputMethodEvent by it, and has no other use for it.
   - Qt's 'bool operator==(const QInputMethodEvent::Attribute &lhs, const
     QInputMethodEvent::Attribute &rhs)': an operator between other classes,
     written inside this one.
@@ -72,7 +76,8 @@ class QInputMethodEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QInputMethodEvent.
+  - A function giving a QInputMethodEvent back gives a copy the ritual made
+    for Python, in a new cute QInputMethodEvent.
   """
 
   #  The enums Qt writes inside QInputMethodEvent, each a class in here as in
@@ -359,6 +364,11 @@ class QInputMethodEvent(QEvent):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QInputMethodEvent'
 
+  #  Qt's '~QInputMethodEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QInputMethodEvent behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN17QInputMethodEventD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -643,6 +653,18 @@ class QInputMethodEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputMethodEvent:
+    """
+    Gives a new QInputMethodEvent made by Qt's copy constructor: a C++
+    QInputMethodEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QInputMethodEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputMethodEvent:
+    """As '__copy__': C++ copies a QInputMethodEvent whole."""
+    return QInputMethodEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,12 +683,12 @@ class QInputMethodEvent(QEvent):
     ----------
 
     a0 : QInputMethodEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QInputMethodEvent, which stays
+      Python's own.
     """
     #  QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)
     self._noteCreation(QInputMethodEvent, lambda: Rituals.call(
-        'ritual_ZN17QInputMethodEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN17QInputMethodEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload()

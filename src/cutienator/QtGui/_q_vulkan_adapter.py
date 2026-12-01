@@ -23,6 +23,8 @@ from ..occult import Rituals
 from . import QRhiAdapter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QRhiDriverInfo
 
 
@@ -44,15 +46,16 @@ class QVulkanAdapter(QRhiAdapter):
   Every function of Qt's QVulkanAdapter that has a ritual and that Python can
   call so far, 1 name in all: 'info'. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QVulkanAdapter that Python can
-  read are attributes, 1 in all: 'adapterInfo'; see the section 'NAMESPACE'.
+  read are attributes, 2 in all: 'physDev', 'adapterInfo'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVulkanAdapter::~QVulkanAdapter()': the destructor: Python removes
     its C++ QVulkanAdapter by it, and has no other use for it.
-  - Qt's 'reads the data member VkPhysicalDevice QVulkanAdapter::physDev':
-    gives 'VkPhysicalDevice', which has no cute class yet.
+  - Qt's 'writes the data member VkPhysicalDevice QVulkanAdapter::physDev': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -100,6 +103,7 @@ class QVulkanAdapter(QRhiAdapter):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  physDev = Field()
   adapterInfo = Field()
 
   #  Virtual Variables
@@ -107,6 +111,14 @@ class QVulkanAdapter(QRhiAdapter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @physDev.GET
+  def _getPhysDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkPhysicalDevice QVulkanAdapter::physDev'.
+    """
+    #  reads the data member VkPhysicalDevice QVulkanAdapter::physDev
+    return self.uglySide.call('ritual_get_14QVulkanAdapter7physDev')
 
   @adapterInfo.GET
   def _getAdapterInfo(self) -> QRhiDriverInfo:

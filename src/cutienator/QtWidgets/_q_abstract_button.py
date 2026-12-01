@@ -157,6 +157,9 @@ class QAbstractButton(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractButton'
+  #  The signals Qt declares in QAbstractButton, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('pressed', 'released', 'clicked', 'toggled')
 
   #  What C++ makes a QAbstractButton of, unasked, where a QAbstractButton is
   #  taken: the one argument of each constructor Qt does not declare

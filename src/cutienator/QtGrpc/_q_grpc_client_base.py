@@ -46,9 +46,9 @@ class QGrpcClientBase(QObject):
   -----------
 
   Every function of Qt's QGrpcClientBase that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'channelChanged',
-  'setOperationResponseMetaType', 'event'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'channelChanged',
+  'setOperationResponseMetaType', 'd_func', 'event'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +80,9 @@ class QGrpcClientBase(QObject):
     QGrpcClientBase::bidiStream(QLatin1StringView method, const
     QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
     Python has no way to take yet.
-  - Qt's 'QGrpcClientBasePrivate *QGrpcClientBase::d_func()': gives
-    'QGrpcClientBasePrivate', which has no cute class yet.
   - Qt's 'const QGrpcClientBasePrivate *QGrpcClientBase::d_func() const':
-    gives 'QGrpcClientBasePrivate', which has no cute class yet.
+    takes in Python what 'QGrpcClientBasePrivate *QGrpcClientBase::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -199,6 +198,9 @@ class QGrpcClientBase(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcClientBase'
+  #  The signals Qt declares in QGrpcClientBase, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('channelChanged',)
 
   #  A C++ QGrpcClientBase Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -314,6 +316,22 @@ class QGrpcClientBase(QObject):
     """
     #  void QGrpcClientBase::channelChanged()
     self.uglySide.call('ritual_ZN15QGrpcClientBase14channelChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGrpcClientBasePrivate *QGrpcClientBase::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcclientbase.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGrpcClientBasePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QGrpcClientBasePrivate *QGrpcClientBase::d_func()
+    return self.uglySide.call('ritual_ZN15QGrpcClientBase6d_funcEv')
 
   @overload(QEvent)
   @overload(NoneType)

@@ -140,6 +140,13 @@ class QQuick3DAudioRoom(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DAudioRoom'
+  #  The signals Qt declares in QQuick3DAudioRoom, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'positionChanged', 'dimensionsChanged', 'rotationChanged',
+      'wallsChanged', 'reflectionGainChanged', 'reverbGainChanged',
+      'reverbTimeChanged', 'reverbBrightnessChanged',
+  )
 
   #  A C++ QQuick3DAudioRoom Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

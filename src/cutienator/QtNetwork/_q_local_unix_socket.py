@@ -12,6 +12,7 @@ QLocalUnixSocket binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -32,16 +33,9 @@ class QLocalUnixSocket(QTcpSocket):
   -----------
 
   Every function of Qt's QLocalUnixSocket that has a ritual and that Python
-  can call so far, 4 names in all: 'setSocketState', 'setErrorString',
-  'setSocketError', 'writeData'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'qint64 QLocalUnixSocket::readData(char *data, qint64 maxSize)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
+  can call so far, 5 names in all: 'setSocketState', 'setErrorString',
+  'setSocketError', 'readData', 'writeData'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What to expect
   --------------
@@ -203,6 +197,34 @@ class QLocalUnixSocket(QTcpSocket):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object, int)
+  def readData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QLocalUnixSocket::readData(char *data, qint64
+    maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocalunixsocket.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QLocalUnixSocket::readData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN16QLocalUnixSocket8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QLocalUnixSocket8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

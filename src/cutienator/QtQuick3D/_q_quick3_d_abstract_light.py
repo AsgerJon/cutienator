@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from . import QQuick3DNode
 
@@ -70,11 +70,11 @@ class QQuick3DAbstractLight(QQuick3DNode):
   'use32BitShadowmapChanged', 'updateSpatialNode', 'markAllDirty',
   'mapToShadowResolution'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuick3DAbstractLight that Python can
-  read are attributes, 14 in all: 'm_color', 'm_ambientColor',
-  'm_brightness', 'm_scope', 'm_castsShadow', 'm_shadowBias',
-  'm_shadowFactor', 'm_shadowMapQuality', 'm_softShadowQuality',
-  'm_shadowMapFar', 'm_shadowFilter', 'm_pcfFactor', 'm_bakeMode',
-  'm_use32BitShadowmap'; see the section 'NAMESPACE'.
+  read are attributes, 15 in all: 'm_dirtyFlags', 'm_color',
+  'm_ambientColor', 'm_brightness', 'm_scope', 'm_castsShadow',
+  'm_shadowBias', 'm_shadowFactor', 'm_shadowMapQuality',
+  'm_softShadowQuality', 'm_shadowMapFar', 'm_shadowFilter', 'm_pcfFactor',
+  'm_bakeMode', 'm_use32BitShadowmap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,9 +87,6 @@ class QQuick3DAbstractLight(QQuick3DNode):
     Qt's own inner workings.
   - Qt's 'QQuick3DAbstractLight::~QQuick3DAbstractLight()': the destructor:
     Python never removes a C++ QQuick3DAbstractLight.
-  - Qt's 'reads the data member DirtyFlags
-    QQuick3DAbstractLight::m_dirtyFlags': gives the enum
-    'QQuick3DAbstractLight::DirtyFlag', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -114,6 +111,23 @@ class QQuick3DAbstractLight(QQuick3DNode):
 
   #  The enums Qt writes inside QQuick3DAbstractLight, each a class in here
   #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class DirtyFlag(CuteFlags, scoped=True):
+    """
+    The flags enum 'QQuick3DAbstractLight::DirtyFlag' of Qt, with the 6 names
+    Qt gives in it. Qt names the type of its combinations
+    'QQuick3DAbstractLight::DirtyFlags'. C++ keeps these names inside the
+    enum, so the class that holds the enum does not have them.
+    """
+
+    ShadowDirty = 0x1
+    ColorDirty = 0x2
+    BrightnessDirty = 0x4
+    FadeDirty = 0x8
+    AreaDirty = 0x10
+    BakeModeDirty = 0x20
+
+  DirtyFlags = DirtyFlag
 
   class QSSGBakeMode(CuteNum, scoped=True):
     """
@@ -152,6 +166,15 @@ class QQuick3DAbstractLight(QQuick3DNode):
     PCF16 = Kee[int](3)
     PCF32 = Kee[int](4)
     PCF64 = Kee[int](5)
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DAbstractLight::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +230,16 @@ class QQuick3DAbstractLight(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DAbstractLight'
+  #  The signals Qt declares in QQuick3DAbstractLight, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'colorChanged', 'ambientColorChanged', 'brightnessChanged',
+      'scopeChanged', 'castsShadowChanged', 'shadowBiasChanged',
+      'shadowFactorChanged', 'shadowMapQualityChanged',
+      'shadowMapFarChanged', 'shadowFilterChanged', 'bakeModeChanged',
+      'softShadowQualityChanged', 'pcfFactorChanged',
+      'use32BitShadowmapChanged',
+  )
 
   #  A C++ QQuick3DAbstractLight Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -223,6 +256,7 @@ class QQuick3DAbstractLight(QQuick3DNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_dirtyFlags = Field()
   m_color = Field()
   m_ambientColor = Field()
   m_brightness = Field()
@@ -243,6 +277,17 @@ class QQuick3DAbstractLight(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyFlags.GET
+  def _getM_dirtyFlags(self) -> DirtyFlags:
+    """
+    Reads Qt's data member 'QQuick3DAbstractLight::DirtyFlags
+    QQuick3DAbstractLight::m_dirtyFlags'.
+    """
+    #  reads the data member DirtyFlags QQuick3DAbstractLight::m_dirtyFlags
+    return QQuick3DAbstractLight.DirtyFlags(self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight12m_dirtyFlags',
+    ))
 
   @m_color.GET
   def _getM_color(self) -> QColor:
@@ -637,6 +682,21 @@ class QQuick3DAbstractLight(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyFlags.SET
+  def _setM_dirtyFlags(self, value: DirtyFlags) -> None:
+    """
+    Writes Qt's data member 'QQuick3DAbstractLight::DirtyFlags
+    QQuick3DAbstractLight::m_dirtyFlags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DAbstractLight.DirtyFlags):
+      raise TypeException(
+          'm_dirtyFlags', value, QQuick3DAbstractLight.DirtyFlags)
+    #  writes the data member DirtyFlags QQuick3DAbstractLight::m_dirtyFlags
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight12m_dirtyFlags', value.value,
+    )
 
   @m_color.SET
   def _setM_color(self, value: QColor) -> None:

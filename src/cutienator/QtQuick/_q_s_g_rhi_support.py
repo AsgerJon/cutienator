@@ -21,15 +21,16 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtGui import QRhi, QSurface
+from ..QtGui import QRhi, QRhiTexture, QSurface
 from . import QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QImage, QOffscreenSurface, QRhiCommandBuffer
-  from ..QtGui import QRhiSwapChain, QRhiTexture, QWindow
+  from ..QtGui import QRhiSwapChain, QWindow
   from . import QQuickGraphicsConfiguration, QQuickWindow
+  from . import QSGDefaultRenderContext
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,7 +39,7 @@ else:
   QQuickWindow = WAIT['QQuickWindow']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
   QRhiSwapChain = WAIT['QRhiSwapChain']
-  QRhiTexture = WAIT['QRhiTexture']
+  QSGDefaultRenderContext = WAIT['QSGDefaultRenderContext']
   QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -59,13 +60,15 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGRhiSupport that has a ritual and that Python can
-  call so far, 22 names in all: 'instance_internal', 'instance',
+  call so far, 27 names in all: 'instance_internal', 'instance',
   'chooseSampleCount', 'chooseSampleCountForWindowWithRhi',
-  'grabAndBlockInCurrentFrame', 'checkEnvQSgInfo', 'configure', 'rhiBackend',
-  'rhiBackendName', 'graphicsApi', 'windowSurfaceType',
+  'grabAndBlockInCurrentFrame', 'checkEnvQSgInfo',
+  'toRhiTextureFormatFromGL', 'toRhiTextureFormatFromVulkan',
+  'toRhiTextureFormatFromMetal', 'configure', 'rhiBackend', 'rhiBackendName',
+  'graphicsApi', 'windowSurfaceType', 'rifResource',
   'maybeCreateOffscreenSurface', 'createRhi', 'destroyRhi',
   'prepareWindowForRhi', 'grabOffscreen', 'applySwapChainFormat',
-  'attemptReinitWithSwRastUponFail', 'applySettings',
+  'toRhiTextureFormat', 'attemptReinitWithSwRastUponFail', 'applySettings',
   'adjustToPlatformQuirks', 'preparePipelineCache', 'finalizePipelineCache'.
   It can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's QSGRhiSupport that Python can read are attributes, 2 in all:
@@ -74,23 +77,6 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromGL(uint
-    format, QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which
-    has no cute class yet.
-  - Qt's 'QRhiTexture::Format
-    QSGRhiSupport::toRhiTextureFormatFromVulkan(uint format,
-    QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which has no
-    cute class yet.
-  - Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromMetal(uint
-    format, QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which
-    has no cute class yet.
-  - Qt's 'const void
-    *QSGRhiSupport::rifResource(QSGRendererInterface::Resource res, const
-    QSGDefaultRenderContext *rc, const QQuickWindow *w)': gives 'void', which
-    has no cute class yet.
-  - Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormat(uint
-    nativeFormat, QRhiTexture::Flags *flags) const': names
-    'QRhiTexture::Flags', which has no cute class yet.
   - Qt's 'QSGRhiSupport::~QSGRhiSupport()': the destructor: Python removes
     its C++ QSGRhiSupport by it, and has no other use for it.
 
@@ -106,10 +92,6 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSGRhiSupport back gives a copy the ritual made for
     Python, in a new cute QSGRhiSupport.
-  - Each name of Qt's QSGRhiSupport that has no cute function yet,
-    'rifResource', 'toRhiTextureFormat', 'toRhiTextureFormatFromGL',
-    'toRhiTextureFormatFromMetal', 'toRhiTextureFormatFromVulkan', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSGRhiSupport, each a class in here as in
@@ -500,6 +482,132 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  void QSGRhiSupport::checkEnvQSgInfo()
     Rituals.call('ritual_ZN13QSGRhiSupport15checkEnvQSgInfoEv')
 
+  @staticmethod
+  @overload(int, int)
+  @overload(int, NoneType)
+  def toRhiTextureFormatFromGL(
+      format: int,
+      flags: Optional[int],
+  ) -> QRhiTexture.Format:
+    """
+    Calls Qt's 'QRhiTexture::Format
+    QSGRhiSupport::toRhiTextureFormatFromGL(uint format, QRhiTexture::Flags
+    *flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhisupport.html#toRhiTextureFormatFromGL
+
+    Parameters
+    ----------
+
+    format : int
+      Passed on as it is.
+
+    flags : Optional[int]
+      The address of a 'QRhiTexture::Flags', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    QRhiTexture.Format
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QRhiTexture.Format(number)' gives.
+    """
+    #  QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromGL(uint
+    #      format, QRhiTexture::Flags *flags)
+    return QRhiTexture.Format(Rituals.call(
+        'ritual_ZN13QSGRhiSupport24toRhiTextureFormatFromGLEjP6QFlagsIN11QR'
+        'hiTexture4FlagEE',
+        format, flags,
+    ))
+
+  @staticmethod
+  @overload(int, int)
+  @overload(int, NoneType)
+  def toRhiTextureFormatFromVulkan(
+      format: int,
+      flags: Optional[int],
+  ) -> QRhiTexture.Format:
+    """
+    Calls Qt's 'QRhiTexture::Format
+    QSGRhiSupport::toRhiTextureFormatFromVulkan(uint format,
+    QRhiTexture::Flags *flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhisupport.html#toRhiTextureFormatFromVulkan
+
+    Parameters
+    ----------
+
+    format : int
+      Passed on as it is.
+
+    flags : Optional[int]
+      The address of a 'QRhiTexture::Flags', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    QRhiTexture.Format
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QRhiTexture.Format(number)' gives.
+    """
+    #  QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromVulkan(uint
+    #      format, QRhiTexture::Flags *flags)
+    return QRhiTexture.Format(Rituals.call(
+        'ritual_ZN13QSGRhiSupport28toRhiTextureFormatFromVulkanEjP6QFlagsIN'
+        '11QRhiTexture4FlagEE',
+        format, flags,
+    ))
+
+  @staticmethod
+  @overload(int, int)
+  @overload(int, NoneType)
+  def toRhiTextureFormatFromMetal(
+      format: int,
+      flags: Optional[int],
+  ) -> QRhiTexture.Format:
+    """
+    Calls Qt's 'QRhiTexture::Format
+    QSGRhiSupport::toRhiTextureFormatFromMetal(uint format,
+    QRhiTexture::Flags *flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhisupport.html#toRhiTextureFormatFromMetal
+
+    Parameters
+    ----------
+
+    format : int
+      Passed on as it is.
+
+    flags : Optional[int]
+      The address of a 'QRhiTexture::Flags', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    QRhiTexture.Format
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QRhiTexture.Format(number)' gives.
+    """
+    #  QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromMetal(uint
+    #      format, QRhiTexture::Flags *flags)
+    return QRhiTexture.Format(Rituals.call(
+        'ritual_ZN13QSGRhiSupport27toRhiTextureFormatFromMetalEjP6QFlagsIN1'
+        '1QRhiTexture4FlagEE',
+        format, flags,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,6 +734,47 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  QSurface::SurfaceType QSGRhiSupport::windowSurfaceType() const
     return QSurface.SurfaceType(self.uglySide.call(
         'ritual_ZNK13QSGRhiSupport17windowSurfaceTypeEv',
+    ))
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  def toRhiTextureFormat(
+      self,
+      nativeFormat: int,
+      flags: Optional[int],
+  ) -> QRhiTexture.Format:
+    """
+    Calls Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormat(uint
+    nativeFormat, QRhiTexture::Flags *flags) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhisupport.html#toRhiTextureFormat
+
+    Parameters
+    ----------
+
+    nativeFormat : int
+      Passed on as it is.
+
+    flags : Optional[int]
+      The address of a 'QRhiTexture::Flags', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    QRhiTexture.Format
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QRhiTexture.Format(number)' gives.
+    """
+    #  QRhiTexture::Format QSGRhiSupport::toRhiTextureFormat(uint
+    #      nativeFormat, QRhiTexture::Flags *flags) const
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_ZNK13QSGRhiSupport18toRhiTextureFormatEjP6QFlagsIN11QRhiTex'
+        'ture4FlagEE',
+        nativeFormat, flags,
     ))
 
   def attemptReinitWithSwRastUponFail(self) -> bool:
@@ -767,6 +916,54 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QSGRhiSupport9configureEN20QSGRendererInterface11Graphi'
         'csApiE',
         api.value,
+    )
+
+  @overload(
+      QSGRendererInterface.Resource, QSGDefaultRenderContext, QQuickWindow,
+  )
+  @overload(QSGRendererInterface.Resource, QSGDefaultRenderContext, NoneType)
+  @overload(QSGRendererInterface.Resource, NoneType, QQuickWindow)
+  @overload(QSGRendererInterface.Resource, NoneType, NoneType)
+  def rifResource(
+      self,
+      res: QSGRendererInterface.Resource,
+      rc: Optional[QSGDefaultRenderContext],
+      w: Optional[QQuickWindow],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'const void
+    *QSGRhiSupport::rifResource(QSGRendererInterface::Resource res, const
+    QSGDefaultRenderContext *rc, const QQuickWindow *w)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgrhisupport.html#rifResource
+
+    Parameters
+    ----------
+
+    res : QSGRendererInterface.Resource
+      Passed on as its number.
+
+    rc : Optional[QSGDefaultRenderContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QQuickWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QSGRhiSupport::rifResource(QSGRendererInterface::Resource
+    #      res, const QSGDefaultRenderContext *rc, const QQuickWindow *w)
+    return self.uglySide.call(
+        'ritual_ZN13QSGRhiSupport11rifResourceEN20QSGRendererInterface8Reso'
+        'urceEPK23QSGDefaultRenderContextPK12QQuickWindow',
+        res.value, self._addressOf(rc), self._addressOf(w),
     )
 
   @overload(QWindow)
@@ -1060,73 +1257,3 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
         'aphicsConfiguration',
         self._addressOf(rhi), self._valueOf(config),
     )
-
-  @staticmethod
-  def rifResource(*__, **_) -> Never:
-    """
-    Qt's 'const void
-    *QSGRhiSupport::rifResource(QSGRendererInterface::Resource res, const
-    QSGDefaultRenderContext *rc, const QQuickWindow *w)': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiSupport.rifResource' has no cute function yet. Qt's 'const "
-        "void *QSGRhiSupport::rifResource(QSGRendererInterface::Resource "
-        "res, const QSGDefaultRenderContext *rc, const QQuickWindow *w)': "
-        "gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def toRhiTextureFormat(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormat(uint
-    nativeFormat, QRhiTexture::Flags *flags) const': names
-    'QRhiTexture::Flags', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiSupport.toRhiTextureFormat' has no cute function yet. Qt's "
-        "'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormat(uint "
-        "nativeFormat, QRhiTexture::Flags *flags) const': names "
-        "'QRhiTexture::Flags', which has no cute class yet.")
-
-  @staticmethod
-  def toRhiTextureFormatFromGL(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromGL(uint
-    format, QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiSupport.toRhiTextureFormatFromGL' has no cute function yet. "
-        "Qt's 'QRhiTexture::Format "
-        "QSGRhiSupport::toRhiTextureFormatFromGL(uint format, "
-        "QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def toRhiTextureFormatFromMetal(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture::Format QSGRhiSupport::toRhiTextureFormatFromMetal(uint
-    format, QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiSupport.toRhiTextureFormatFromMetal' has no cute function "
-        "yet. Qt's 'QRhiTexture::Format "
-        "QSGRhiSupport::toRhiTextureFormatFromMetal(uint format, "
-        "QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def toRhiTextureFormatFromVulkan(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture::Format
-    QSGRhiSupport::toRhiTextureFormatFromVulkan(uint format,
-    QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGRhiSupport.toRhiTextureFormatFromVulkan' has no cute function "
-        "yet. Qt's 'QRhiTexture::Format "
-        "QSGRhiSupport::toRhiTextureFormatFromVulkan(uint format, "
-        "QRhiTexture::Flags *flags)': names 'QRhiTexture::Flags', which has "
-        "no cute class yet.")

@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Templates2/6.12.0/QtQuickTemplates2/private/qquickheaderview_p_p.h",
+    ", Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeC1Ev": ["address"],
+    "ritual_get_27QQuickHeaderViewBasePrivate11SectionSize7section": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickHeaderViewBasePrivate11SectionSize7section": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickHeaderViewBasePrivate11SectionSize12previousSize": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickHeaderViewBasePrivate11SectionSize12previousSize": [
+      "nothing", "address", "double"
+    ]
+  }
+}

@@ -42,24 +42,25 @@ class QSGVideoNode(QSGGeometryNode):
   Every function of Qt's QSGVideoNode that has a ritual and that Python can
   call so far, 1 name in all: 'pixelFormat'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QSGVideoNode that Python can read are attributes, 7 in all:
+  members of Qt's QSGVideoNode that Python can read are attributes, 8 in all:
   'm_parent', 'm_rect', 'm_textureRect', 'm_videoOutputTransformation',
-  'm_frameTransformation', 'm_videoFormat', 'm_subtitleTextNode'; see the
-  section 'NAMESPACE'.
+  'm_frameTransformation', 'm_videoFormat', 'm_material',
+  'm_subtitleTextNode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGVideoNode::~QSGVideoNode()': the destructor: Python never
     removes a C++ QSGVideoNode.
-  - Qt's 'reads the data member QSGVideoMaterial * QSGVideoNode::m_material':
-    gives 'QSGVideoMaterial', which has no cute class yet.
+  - Qt's 'writes the data member QSGVideoMaterial *
+    QSGVideoNode::m_material': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
 
-  8 of the 10 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 leans on
+  8 of the 10 functions Qt declares: 4 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 4 leans on
   'QSGVideoNode.
 
   What to expect
@@ -113,6 +114,7 @@ class QSGVideoNode(QSGGeometryNode):
   m_videoOutputTransformation = Field()
   m_frameTransformation = Field()
   m_videoFormat = Field()
+  m_material = Field()
   m_subtitleTextNode = Field()
 
   #  Virtual Variables
@@ -198,6 +200,14 @@ class QSGVideoNode(QSGGeometryNode):
     #  reads the data member QVideoFrameFormat QSGVideoNode::m_videoFormat
     address = self.uglySide.call('ritual_get_12QSGVideoNode13m_videoFormat')
     return QVideoFrameFormat._cuteInside(address, self)
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSGVideoMaterial * QSGVideoNode::m_material'.
+    """
+    #  reads the data member QSGVideoMaterial * QSGVideoNode::m_material
+    return self.uglySide.call('ritual_get_12QSGVideoNode10m_material')
 
   @m_subtitleTextNode.GET
   def _getM_subtitleTextNode(self) -> Optional[QSGInternalTextNode]:
@@ -367,16 +377,14 @@ class QSGVideoNode(QSGGeometryNode):
     Qt's 'QSGVideoNode::QSGVideoNode(QQuickVideoOutput *parent, const
     QVideoFrameFormat &videoFormat, QRhi *rhi)': Qt's library has no name for
     it, and its code in Qt's source does not compile apart from its file:
-    cannot initialize a parameter of type 'QSGMaterial *' with an lvalue of
-    type 'QSGVideoMaterial *'.
+    allocation of incomplete type 'QSGVideoMaterial'.
     """
     raise NotImplementedError(
         "'QSGVideoNode.__init__' has no cute function yet. Qt's "
         "'QSGVideoNode::QSGVideoNode(QQuickVideoOutput *parent, const "
         "QVideoFrameFormat &videoFormat, QRhi *rhi)': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: cannot initialize a parameter of type 'QSGMaterial "
-        "*' with an lvalue of type 'QSGVideoMaterial *'.")
+        "from its file: allocation of incomplete type 'QSGVideoMaterial'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,17 +469,17 @@ class QSGVideoNode(QSGGeometryNode):
     """
     Qt's 'void QSGVideoNode::setTexturedRectGeometry(const QRectF
     &boundingRect, const QRectF &textureRect, VideoTransformation
-    videoOutputTransformation)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qSetGeom'.
+    videoOutputTransformation)': leans on 'QSGVideoNode::texturePool()
+    const', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSGVideoNode.setTexturedRectGeometry' has no cute function yet. "
         "Qt's 'void QSGVideoNode::setTexturedRectGeometry(const QRectF "
         "&boundingRect, const QRectF &textureRect, VideoTransformation "
-        "videoOutputTransformation)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'qSetGeom'.")
+        "videoOutputTransformation)': leans on 'QSGVideoNode::texturePool() "
+        "const', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def texturePool(*__, **_) -> Never:

@@ -7,6 +7,7 @@ QWidget binding of the Qt C++
 #  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +22,7 @@ from ..QtGui import QPaintDevice, QPalette
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QEvent, QLocale, QMargins, QMetaObject
   from ..QtCore import QPoint, QPointF, QRect, QSize, QVariant
@@ -102,7 +103,7 @@ class QWidget(QObject, QPaintDevice):
   -----------
 
   Every function of Qt's QWidget that has a ritual and that Python can call
-  so far, 272 names in all: 'metaObject', 'tr', 'd_func', 'devType', 'winId',
+  so far, 273 names in all: 'metaObject', 'tr', 'd_func', 'devType', 'winId',
   'createWinId', 'internalWinId', 'effectiveWinId', 'style', 'setStyle',
   'isTopLevel', 'isWindow', 'isModal', 'windowModality', 'setWindowModality',
   'isEnabled', 'isEnabledTo', 'setEnabled', 'setDisabled',
@@ -161,14 +162,15 @@ class QWidget(QObject, QPaintDevice):
   'focusInEvent', 'focusOutEvent', 'enterEvent', 'leaveEvent', 'paintEvent',
   'moveEvent', 'resizeEvent', 'closeEvent', 'contextMenuEvent',
   'tabletEvent', 'actionEvent', 'dragEnterEvent', 'dragMoveEvent',
-  'dragLeaveEvent', 'dropEvent', 'showEvent', 'hideEvent', 'changeEvent',
-  'metric', 'initPainter', 'redirected', 'sharedPainter', 'inputMethodEvent',
-  'inputMethodQuery', 'inputMethodHints', 'setInputMethodHints',
-  'updateMicroFocus', 'create', 'destroy', 'focusNextPrevChild',
-  'focusNextChild', 'focusPreviousChild', 'setBackingStore',
-  'testAttribute_helper', 'takeLayout'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QWidget that Python can read
-  are attributes, 1 in all: 'data'; see the section 'NAMESPACE'.
+  'dragLeaveEvent', 'dropEvent', 'showEvent', 'hideEvent', 'nativeEvent',
+  'changeEvent', 'metric', 'initPainter', 'redirected', 'sharedPainter',
+  'inputMethodEvent', 'inputMethodQuery', 'inputMethodHints',
+  'setInputMethodHints', 'updateMicroFocus', 'create', 'destroy',
+  'focusNextPrevChild', 'focusNextChild', 'focusPreviousChild',
+  'setBackingStore', 'testAttribute_helper', 'takeLayout'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's QWidget
+  that Python can read are attributes, 1 in all: 'data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,8 +185,6 @@ class QWidget(QObject, QPaintDevice):
     QWidget.
   - Qt's 'void QWidget::setTabOrder(std::initializer_list<QWidget *>
     widgets)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QWidget::nativeEvent(const QByteArray &eventType, void
-    *message, qintptr *result)': names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -204,9 +204,6 @@ class QWidget(QObject, QPaintDevice):
   - Qt tells when it has removed the C++ QWidget. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QWidget that has no cute function yet, 'nativeEvent',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QWidget, each a class in here as in C++, and
@@ -423,6 +420,12 @@ class QWidget(QObject, QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidget'
+  #  The signals Qt declares in QWidget, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'windowTitleChanged', 'windowIconChanged', 'windowIconTextChanged',
+      'customContextMenuRequested',
+  )
 
   #  Qt's QWidget is built on more than one class. The part of a C++ QWidget
   #  that belongs to a class after the first begins somewhere inside the
@@ -6292,6 +6295,48 @@ class QWidget(QObject, QPaintDevice):
       ritual = 'ritual_own_ZN7QWidget9hideEventEP10QHideEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
+  @overload(QByteArray, object)
+  def nativeEvent(
+      self,
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QWidget::nativeEvent(const QByteArray &eventType, void
+    *message, qintptr *result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#nativeEvent
+
+    Parameters
+    ----------
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+    #      qintptr *result)
+    message = self._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN7QWidget11nativeEventERK10QByteArrayPvPx',
+        self._valueOf(eventType), message[0], ctypes.addressof(result),
+    )
+    return given, result.value
+
   @overload(QEvent)
   @overload(NoneType)
   def changeEvent(self, event: Optional[QEvent]) -> None:
@@ -6496,17 +6541,6 @@ class QWidget(QObject, QPaintDevice):
     address = self.uglySide.call('ritual_ZN7QWidget10takeLayoutEv')
     from . import QLayout
     return QLayout._cuteAt(address)
-
-  @staticmethod
-  def nativeEvent(*__, **_) -> Never:
-    """
-    Qt's 'bool QWidget::nativeEvent(const QByteArray &eventType, void
-    *message, qintptr *result)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWidget.nativeEvent' has no cute function yet. Qt's 'bool "
-        "QWidget::nativeEvent(const QByteArray &eventType, void *message, "
-        "qintptr *result)': names 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QWidget *>': the list of QWidget, which 'QList[QWidget]'

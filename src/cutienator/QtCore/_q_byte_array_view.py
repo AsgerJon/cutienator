@@ -20,7 +20,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from . import QByteArray, QChar
 else:
@@ -43,95 +43,60 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArrayView that has a ritual and that Python can
-  call so far, 45 names in all: 'lengthHelperCharArray', 'toByteArray',
-  'maxSize', 'size', 'first', 'last', 'sliced', 'slice', 'chopped', 'left',
-  'right', 'mid', 'truncate', 'chop', 'trimmed', 'toShort', 'toUShort',
-  'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong',
-  'toFloat', 'toDouble', 'startsWith', 'endsWith', 'indexOf', 'contains',
-  'lastIndexOf', 'count', 'compare', 'isValidUtf8', 'empty', 'max_size',
-  'isNull', 'isEmpty', 'length', 'verify', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QByteArrayView that Python can read
-  are attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
+  call so far, 56 names in all: 'lengthHelperCharArray', 'castHelper',
+  'toByteArray', 'maxSize', 'size', 'data', 'constData', '__getitem__', 'at',
+  'first', 'last', 'sliced', 'slice', 'chopped', 'left', 'right', 'mid',
+  'truncate', 'chop', 'trimmed', 'toShort', 'toUShort', 'toInt', 'toUInt',
+  'toLong', 'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble',
+  'startsWith', 'endsWith', 'indexOf', 'contains', 'lastIndexOf', 'count',
+  'compare', 'isValidUtf8', 'begin', 'end', 'cbegin', 'cend', 'empty',
+  'front', 'back', 'max_size', 'isNull', 'isEmpty', 'length', 'verify',
+  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QByteArrayView that Python can read are attributes, 2 in all: 'm_size',
+  'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const storage_type *QByteArrayView::castHelper(const storage_type
-    *data)': takes the address of numbers, 'QByteArrayView::storage_type',
-    whose size is not the same on every system.
   - Qt's 'QByteArrayView::QByteArrayView(std::nullptr_t a0)': takes in Python
     what 'QByteArrayView::QByteArrayView()' takes.
-  - Qt's 'const_pointer QByteArrayView::data() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_pointer QByteArrayView::constData() const': gives
-    'value_type', which has no cute class yet.
-  - Qt's 'char QByteArrayView::operator[](qsizetype n) const': gives a single
-    letter as C has it.
-  - Qt's 'char QByteArrayView::at(qsizetype n) const': gives a single letter
-    as C has it.
-  - Qt's 'bool QByteArrayView::startsWith(char c) const': takes a single
-    letter as C has it.
-  - Qt's 'bool QByteArrayView::endsWith(char c) const': takes a single letter
-    as C has it.
-  - Qt's 'qsizetype QByteArrayView::indexOf(char ch, qsizetype from) const':
-    takes a single letter as C has it.
-  - Qt's 'bool QByteArrayView::contains(char c) const': takes a single letter
-    as C has it.
-  - Qt's 'qsizetype QByteArrayView::lastIndexOf(char ch, qsizetype from)
-    const': takes a single letter as C has it.
-  - Qt's 'qsizetype QByteArrayView::count(char ch) const': takes a single
-    letter as C has it.
-  - Qt's 'const_iterator QByteArrayView::begin() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QByteArrayView::end() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QByteArrayView::cbegin() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_iterator QByteArrayView::cend() const': gives 'value_type',
-    which has no cute class yet.
-  - Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'char QByteArrayView::front() const': gives a single letter as C has
-    it.
-  - Qt's 'char QByteArrayView::back() const': gives a single letter as C has
-    it.
+  - Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
+  - Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'std::string_view QByteArrayView::operator basic_string_view()
     const': an operator Python has no name for.
-  - Qt's 'char QByteArrayView::first() const': gives a single letter as C has
-    it.
-  - Qt's 'char QByteArrayView::last() const': gives a single letter as C has
-    it.
-  - Qt's 'bool operator==(const QByteArrayView &lhs, const char &rhs)': takes
-    a single letter as C has it.
-  - Qt's 'bool operator!=(const QByteArrayView &lhs, const char &rhs)': takes
-    a single letter as C has it.
-  - Qt's 'bool operator<(const QByteArrayView &lhs, const char &rhs)': takes
-    a single letter as C has it.
-  - Qt's 'bool operator>(const QByteArrayView &lhs, const char &rhs)': takes
-    a single letter as C has it.
-  - Qt's 'bool operator<=(const QByteArrayView &lhs, const char &rhs)': takes
-    a single letter as C has it.
-  - Qt's 'bool operator>=(const QByteArrayView &lhs, const char &rhs)': takes
-    a single letter as C has it.
   - Qt's 'bool operator==(const char &lhs, const QByteArrayView &rhs)': takes
-    a single letter as C has it.
+    in Python what 'bool operator==(const QByteArrayView &lhs, const char
+    &rhs)' takes.
   - Qt's 'bool operator!=(const char &lhs, const QByteArrayView &rhs)': takes
-    a single letter as C has it.
+    in Python what 'bool operator!=(const QByteArrayView &lhs, const char
+    &rhs)' takes.
   - Qt's 'bool operator<(const char &lhs, const QByteArrayView &rhs)': takes
-    a single letter as C has it.
+    in Python what 'bool operator>(const QByteArrayView &lhs, const char
+    &rhs)' takes.
   - Qt's 'bool operator>(const char &lhs, const QByteArrayView &rhs)': takes
-    a single letter as C has it.
+    in Python what 'bool operator<(const QByteArrayView &lhs, const char
+    &rhs)' takes.
   - Qt's 'bool operator<=(const char &lhs, const QByteArrayView &rhs)': takes
-    a single letter as C has it.
+    in Python what 'bool operator>=(const QByteArrayView &lhs, const char
+    &rhs)' takes.
   - Qt's 'bool operator>=(const char &lhs, const QByteArrayView &rhs)': takes
-    a single letter as C has it.
+    in Python what 'bool operator<=(const QByteArrayView &lhs, const char
+    &rhs)' takes.
   - Qt's 'bool operator==(const QChar &lhs, const QByteArrayView &rhs)':
     takes in Python what 'bool operator==(const QByteArrayView &lhs, const
     QChar &rhs)' takes.
@@ -170,8 +135,9 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     char16_t &rhs)' takes.
   - Qt's 'QByteArrayView::~QByteArrayView()': the destructor: Python removes
     its C++ QByteArrayView by it, and has no other use for it.
-  - Qt's 'reads the data member const storage_type * QByteArrayView::m_data':
-    gives 'char', which has no cute class yet.
+  - Qt's 'writes the data member const storage_type *
+    QByteArrayView::m_data': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -190,11 +156,10 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QByteArrayView back gives a copy the ritual made for
     Python, in a new cute QByteArrayView.
-  - Each name of Qt's QByteArrayView that has no cute function yet, 'at',
-    'back', 'begin', 'castHelper', 'cbegin', 'cend', 'constData', 'crbegin',
-    'crend', 'data', 'end', 'fromArray', 'front', 'lengthHelperContainer',
-    'rbegin', 'rend', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Each name of Qt's QByteArrayView that has no cute function yet,
+    'crbegin', 'crend', 'fromArray', 'lengthHelperContainer', 'rbegin',
+    'rend', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +189,37 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QByteArrayView21lengthHelperCharArrayEPKcm',
         data, len(data),
     )
+
+  @staticmethod
+  @overload(object)
+  def castHelper(data: object) -> Optional[int]:
+    """
+    Calls Qt's 'const storage_type *QByteArrayView::castHelper(const
+    storage_type *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#castHelper
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A str is passed on as its
+      bytes in UTF-8, with a zero byte after them. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QByteArrayView::storage_type *', as
+      a number; None when Qt gave back no address.
+    """
+    #  const storage_type *QByteArrayView::castHelper(const storage_type
+    #      *data)
+    data = CuteMixin._memoryOf(data, ctypes.c_char, False)
+    return Rituals.call('ritual_ZN14QByteArrayView10castHelperEPKc', data[0])
 
   @staticmethod
   def maxSize() -> int:
@@ -259,6 +255,7 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_size = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
@@ -273,6 +270,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member qsizetype QByteArrayView::m_size
     return self.uglySide.call('ritual_get_14QByteArrayView6m_size')
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QByteArrayView::storage_type *
+    QByteArrayView::m_data'.
+    """
+    #  reads the data member const storage_type * QByteArrayView::m_data
+    return self.uglySide.call('ritual_get_14QByteArrayView6m_data')
 
   def toByteArray(self) -> QByteArray:
     """
@@ -300,6 +306,61 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  qsizetype QByteArrayView::size() const
     return self.uglySide.call('ritual_ZNK14QByteArrayView4sizeEv')
 
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_pointer QByteArrayView::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArrayView::const_pointer', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_pointer QByteArrayView::data() const
+    return self.uglySide.call('ritual_ZNK14QByteArrayView4dataEv')
+
+  def constData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_pointer QByteArrayView::constData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#constData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArrayView::const_pointer', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_pointer QByteArrayView::constData() const
+    return self.uglySide.call('ritual_ZNK14QByteArrayView9constDataEv')
+
+  @overload(int)
+  def at(self, n: int) -> str:
+    """
+    Calls Qt's 'char QByteArrayView::at(qsizetype n) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#at
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArrayView::at(qsizetype n) const
+    letter = self.uglySide.call('ritual_ZNK14QByteArrayView2atEx', n)
+    return letter.decode('latin-1')
+
   @overload(int)
   def first(self, n: int) -> QByteArrayView:
     """
@@ -323,6 +384,23 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK14QByteArrayView5firstEx', n)
     return QByteArrayView._cuteOwning(address)
 
+  @overload()
+  def first(self) -> str:
+    """
+    Calls Qt's 'char QByteArrayView::first() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#first
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArrayView::first() const
+    letter = self.uglySide.call('ritual_ZNK14QByteArrayView5firstEv')
+    return letter.decode('latin-1')
+
   @overload(int)
   def last(self, n: int) -> QByteArrayView:
     """
@@ -345,6 +423,23 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  QByteArrayView QByteArrayView::last(qsizetype n) const
     address = self.uglySide.call('ritual_ZNK14QByteArrayView4lastEx', n)
     return QByteArrayView._cuteOwning(address)
+
+  @overload()
+  def last(self) -> str:
+    """
+    Calls Qt's 'char QByteArrayView::last() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#last
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArrayView::last() const
+    letter = self.uglySide.call('ritual_ZNK14QByteArrayView4lastEv')
+    return letter.decode('latin-1')
 
   @overload(int)
   def sliced(self, pos: int) -> QByteArrayView:
@@ -790,6 +885,25 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView10startsWithES_', self._valueOf(other),
     )
 
+  @overload(str)
+  def startsWith(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QByteArrayView::startsWith(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#startsWith
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QByteArrayView::startsWith(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK14QByteArrayView10startsWithEc', c.encode('latin-1'),
+    )
+
   @overload(THIS)
   def endsWith(self, other: QByteArrayView) -> bool:
     """
@@ -807,6 +921,25 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  bool QByteArrayView::endsWith(QByteArrayView other) const
     return self.uglySide.call(
         'ritual_ZNK14QByteArrayView8endsWithES_', self._valueOf(other),
+    )
+
+  @overload(str)
+  def endsWith(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QByteArrayView::endsWith(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#endsWith
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QByteArrayView::endsWith(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK14QByteArrayView8endsWithEc', c.encode('latin-1'),
     )
 
   @overload(THIS)
@@ -834,6 +967,30 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView7indexOfES_x', self._valueOf(a), from_,
     )
 
+  @overload(str)
+  @overload(str, int)
+  def indexOf(self, ch: str, from_: int = 0) -> int:
+    """
+    Calls Qt's 'qsizetype QByteArrayView::indexOf(char ch, qsizetype from)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#indexOf
+
+    Parameters
+    ----------
+
+    ch : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    from_ : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  qsizetype QByteArrayView::indexOf(char ch, qsizetype from) const
+    return self.uglySide.call(
+        'ritual_ZNK14QByteArrayView7indexOfEcx', ch.encode('latin-1'), from_,
+    )
+
   @overload(THIS)
   def contains(self, a: QByteArrayView) -> bool:
     """
@@ -851,6 +1008,25 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  bool QByteArrayView::contains(QByteArrayView a) const
     return self.uglySide.call(
         'ritual_ZNK14QByteArrayView8containsES_', self._valueOf(a),
+    )
+
+  @overload(str)
+  def contains(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QByteArrayView::contains(char c) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#contains
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QByteArrayView::contains(char c) const
+    return self.uglySide.call(
+        'ritual_ZNK14QByteArrayView8containsEc', c.encode('latin-1'),
     )
 
   @overload(THIS)
@@ -898,6 +1074,31 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         self._valueOf(a), from_,
     )
 
+  @overload(str)
+  @overload(str, int)
+  def lastIndexOf(self, ch: str, from_: int = -1) -> int:
+    """
+    Calls Qt's 'qsizetype QByteArrayView::lastIndexOf(char ch, qsizetype
+    from) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#lastIndexOf
+
+    Parameters
+    ----------
+
+    ch : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+
+    from_ : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  qsizetype QByteArrayView::lastIndexOf(char ch, qsizetype from) const
+    return self.uglySide.call(
+        'ritual_ZNK14QByteArrayView11lastIndexOfEcx',
+        ch.encode('latin-1'), from_,
+    )
+
   @overload(THIS)
   def count(self, a: QByteArrayView) -> int:
     """
@@ -915,6 +1116,25 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  qsizetype QByteArrayView::count(QByteArrayView a) const
     return self.uglySide.call(
         'ritual_ZNK14QByteArrayView5countES_', self._valueOf(a),
+    )
+
+  @overload(str)
+  def count(self, ch: str) -> int:
+    """
+    Calls Qt's 'qsizetype QByteArrayView::count(char ch) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#count
+
+    Parameters
+    ----------
+
+    ch : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  qsizetype QByteArrayView::count(char ch) const
+    return self.uglySide.call(
+        'ritual_ZNK14QByteArrayView5countEc', ch.encode('latin-1'),
     )
 
   @overload(THIS)
@@ -970,6 +1190,70 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  bool QByteArrayView::isValidUtf8() const
     return self.uglySide.call('ritual_ZNK14QByteArrayView11isValidUtf8Ev')
 
+  def begin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QByteArrayView::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#begin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArrayView::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QByteArrayView::begin() const
+    return self.uglySide.call('ritual_ZNK14QByteArrayView5beginEv')
+
+  def end(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QByteArrayView::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#end
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArrayView::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QByteArrayView::end() const
+    return self.uglySide.call('ritual_ZNK14QByteArrayView3endEv')
+
+  def cbegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QByteArrayView::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#cbegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArrayView::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QByteArrayView::cbegin() const
+    return self.uglySide.call('ritual_ZNK14QByteArrayView6cbeginEv')
+
+  def cend(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QByteArrayView::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#cend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QByteArrayView::const_iterator', as a
+      number; None when Qt gave back no address.
+    """
+    #  const_iterator QByteArrayView::cend() const
+    return self.uglySide.call('ritual_ZNK14QByteArrayView4cendEv')
+
   def empty(self) -> bool:
     """
     Calls Qt's 'bool QByteArrayView::empty() const'.
@@ -978,6 +1262,38 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     #  bool QByteArrayView::empty() const
     return self.uglySide.call('ritual_ZNK14QByteArrayView5emptyEv')
+
+  def front(self) -> str:
+    """
+    Calls Qt's 'char QByteArrayView::front() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#front
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArrayView::front() const
+    letter = self.uglySide.call('ritual_ZNK14QByteArrayView5frontEv')
+    return letter.decode('latin-1')
+
+  def back(self) -> str:
+    """
+    Calls Qt's 'char QByteArrayView::back() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#back
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArrayView::back() const
+    letter = self.uglySide.call('ritual_ZNK14QByteArrayView4backEv')
+    return letter.decode('latin-1')
 
   def max_size(self) -> int:
     """
@@ -1050,6 +1366,38 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QByteArrayView whole."""
     return QByteArrayView(self)
 
+  def __iter__(self) -> Iterator[str]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
+
+  @overload(int)
+  def __getitem__(self, n: int) -> str:
+    """
+    Calls Qt's 'char QByteArrayView::operator[](qsizetype n) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator[]
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QByteArrayView::operator[](qsizetype n) const
+    letter = self.uglySide.call('ritual_ZNK14QByteArrayViewixEx', n)
+    return letter.decode('latin-1')
+
   @overload(THIS)
   def __eq__(self, rhs: QByteArrayView) -> bool:
     """
@@ -1069,6 +1417,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZeqRK14QByteArrayViewS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __eq__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QByteArrayView &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator==(const QByteArrayView &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZeqRK14QByteArrayViewRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -1140,6 +1508,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __ne__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QByteArrayView &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator!=(const QByteArrayView &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZneRK14QByteArrayViewRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload(QChar)
   def __ne__(self, rhs: QChar) -> bool:
     """
@@ -1207,6 +1595,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZltRK14QByteArrayViewS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __lt__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator<(const QByteArrayView &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator<
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator<(const QByteArrayView &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZltRK14QByteArrayViewRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -1277,6 +1685,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __gt__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator>(const QByteArrayView &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator>
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator>(const QByteArrayView &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZgtRK14QByteArrayViewRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload(QChar)
   def __gt__(self, rhs: QChar) -> bool:
     """
@@ -1343,6 +1771,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZleRK14QByteArrayViewS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __le__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator<=(const QByteArrayView &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator<=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator<=(const QByteArrayView &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZleRK14QByteArrayViewRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -1412,6 +1860,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZgeRK14QByteArrayViewS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __ge__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator>=(const QByteArrayView &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#operator>=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator>=(const QByteArrayView &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZgeRK14QByteArrayViewRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload(QChar)
@@ -1628,130 +2096,34 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK14QByteArrayView6verifyExx', pos, n)
 
   @staticmethod
-  def at(*__, **_) -> Never:
-    """
-    Qt's 'char QByteArrayView::at(qsizetype n) const': gives a single letter
-    as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.at' has no cute function yet. Qt's 'char "
-        "QByteArrayView::at(qsizetype n) const': gives a single letter as C "
-        "has it.")
-
-  @staticmethod
-  def back(*__, **_) -> Never:
-    """
-    Qt's 'char QByteArrayView::back() const': gives a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.back' has no cute function yet. Qt's 'char "
-        "QByteArrayView::back() const': gives a single letter as C has it.")
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QByteArrayView::begin() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.begin' has no cute function yet. Qt's "
-        "'const_iterator QByteArrayView::begin() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def castHelper(*__, **_) -> Never:
-    """
-    - Qt's 'const storage_type *QByteArrayView::castHelper(const storage_type
-      *data)': takes the address of numbers, 'QByteArrayView::storage_type',
-      whose size is not the same on every system.
-    - Qt's 'QByteArrayView::castHelper': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.castHelper' has no cute function yet. Qt's 'const "
-        "storage_type *QByteArrayView::castHelper(const storage_type "
-        "*data)': takes the address of numbers, "
-        "'QByteArrayView::storage_type', whose size is not the same on "
-        "every system. Qt's 'QByteArrayView::castHelper': a template: a "
-        "pattern and no single function.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QByteArrayView::cbegin() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QByteArrayView::cbegin() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QByteArrayView::cend() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.cend' has no cute function yet. Qt's "
-        "'const_iterator QByteArrayView::cend() const': gives 'value_type', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def constData(*__, **_) -> Never:
-    """
-    Qt's 'const_pointer QByteArrayView::constData() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.constData' has no cute function yet. Qt's "
-        "'const_pointer QByteArrayView::constData() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives a
-    type Python has no way to take yet.
+    Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QByteArrayView.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::crbegin() const': gives a "
-        "type Python has no way to take yet.")
+        "'const_reverse_iterator QByteArrayView::crbegin() const': gives an "
+        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QByteArrayView.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::crend() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'const_pointer QByteArrayView::data() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.data' has no cute function yet. Qt's "
-        "'const_pointer QByteArrayView::data() const': gives 'value_type', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QByteArrayView::end() const': gives 'value_type',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.end' has no cute function yet. Qt's "
-        "'const_iterator QByteArrayView::end() const': gives 'value_type', "
-        "which has no cute class yet.")
+        "'const_reverse_iterator QByteArrayView::crend() const': gives an "
+        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def fromArray(*__, **_) -> Never:
@@ -1763,16 +2135,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         "'QByteArrayView.fromArray' has no cute function yet. Qt's "
         "'QByteArrayView::fromArray': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def front(*__, **_) -> Never:
-    """
-    Qt's 'char QByteArrayView::front() const': gives a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.front' has no cute function yet. Qt's 'char "
-        "QByteArrayView::front() const': gives a single letter as C has it.")
 
   @staticmethod
   def lengthHelperContainer(*__, **_) -> Never:
@@ -1788,24 +2150,32 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives a
-    type Python has no way to take yet.
+    Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QByteArrayView.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::rbegin() const': gives a "
-        "type Python has no way to take yet.")
+        "'const_reverse_iterator QByteArrayView::rbegin() const': gives an "
+        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives an
+    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
     """
     raise NotImplementedError(
         "'QByteArrayView.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::rend() const': gives a "
-        "type Python has no way to take yet.")
+        "'const_reverse_iterator QByteArrayView::rend() const': gives an "
+        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
 
 #  Qt's 'QList<QByteArrayView>': the list of QByteArrayView, which

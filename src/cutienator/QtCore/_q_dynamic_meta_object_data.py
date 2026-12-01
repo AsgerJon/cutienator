@@ -12,6 +12,7 @@ QDynamicMetaObjectData binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -43,18 +44,15 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDynamicMetaObjectData that has a ritual and that
-  Python can call so far, 2 names in all: 'objectDestroyed',
-  'toDynamicMetaObject'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 3 names in all: 'objectDestroyed',
+  'toDynamicMetaObject', 'metaCall'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDynamicMetaObjectData::~QDynamicMetaObjectData()': the destructor:
     Python never removes a C++ QDynamicMetaObjectData.
-  - Qt's 'int QDynamicMetaObjectData::metaCall(QObject *a0, QMetaObject::Call
-    a1, int _id, void **a3)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -75,8 +73,8 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDynamicMetaObjectData.
   - Each name of Qt's QDynamicMetaObjectData that has no cute function yet,
-    '__init__', 'metaCall', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,15 +247,48 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     )
     return QMetaObject._cuteAt(address)
 
-  @staticmethod
-  def metaCall(*__, **_) -> Never:
+  @overload(QObject, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def metaCall(
+      self,
+      a0: Optional[QObject],
+      a1: QMetaObject.Call,
+      _id: int,
+      a3: object,
+  ) -> int:
     """
-    Qt's 'int QDynamicMetaObjectData::metaCall(QObject *a0, QMetaObject::Call
-    a1, int _id, void **a3)': takes a type Python has no way to hand over
-    yet.
+    Calls Qt's 'int QDynamicMetaObjectData::metaCall(QObject *a0,
+    QMetaObject::Call a1, int _id, void **a3)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdynamicmetaobjectdata.html#metaCall
+
+    Parameters
+    ----------
+
+    a0 : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    a3 : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QDynamicMetaObjectData.metaCall' has no cute function yet. Qt's "
-        "'int QDynamicMetaObjectData::metaCall(QObject *a0, "
-        "QMetaObject::Call a1, int _id, void **a3)': takes a type Python "
-        "has no way to hand over yet.")
+    #  int QDynamicMetaObjectData::metaCall(QObject *a0, QMetaObject::Call
+    #      a1, int _id, void **a3)
+    a3 = self._memoryOf(a3, ctypes.c_void_p, True)
+    return self._callAs(
+        'QDynamicMetaObjectData',
+        'ritual_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject'
+        '4CallEiPPv',
+        self._addressOf(a0, 'QObject'), a1.value, _id, a3[0],
+    )

@@ -32,6 +32,48 @@
     ],
     "ritual_own_ZN19QNfcTagType4NdefFsm12readMessagesEv": ["int", "address"],
     "ritual_ZN19QNfcTagType4NdefFsm10getCommandERN14QNdefAccessFsm6ActionE": ["address", "address", "address"],
-    "ritual_ZN19QNfcTagType4NdefFsm10getMessageERN14QNdefAccessFsm6ActionE": ["address", "address", "address"]
+    "ritual_ZN19QNfcTagType4NdefFsm10getMessageERN14QNdefAccessFsm6ActionE": ["address", "address", "address"],
+    "ritual_get_19QNfcTagType4NdefFsm13m_maxReadSize": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QNfcTagType4NdefFsm13m_maxReadSize": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm15m_maxUpdateSize": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QNfcTagType4NdefFsm15m_maxUpdateSize": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm12m_ndefFileId": ["address", "address"],
+    "ritual_set_19QNfcTagType4NdefFsm12m_ndefFileId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm13m_maxNdefSize": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QNfcTagType4NdefFsm13m_maxNdefSize": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm10m_writable": ["bool", "address"],
+    "ritual_set_19QNfcTagType4NdefFsm10m_writable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm10m_fileSize": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QNfcTagType4NdefFsm10m_fileSize": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm12m_fileOffset": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QNfcTagType4NdefFsm12m_fileOffset": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm10m_ndefData": ["address", "address"],
+    "ritual_set_19QNfcTagType4NdefFsm10m_ndefData": [
+      "nothing", "address", "address"
+    ]
   }
 }

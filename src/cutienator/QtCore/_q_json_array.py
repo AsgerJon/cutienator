@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, Optional
 
   from . import QCborContainerPrivate, QDebug, QJsonValue, QJsonValueConstRef
   from . import QJsonValueRef, QVariant
@@ -1802,6 +1802,15 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QJsonArray:
     """As '__copy__': C++ copies a QJsonArray whole."""
     return QJsonArray(self)
+
+  def __iter__(self) -> Iterator[QJsonValue]:
+    """
+    Gives each element in turn, as 'at' gives it, from the first up to the
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size()):
+      yield self.at(index)
 
   @overload(int)
   def __getitem__(self, i: int) -> QJsonValueRef:

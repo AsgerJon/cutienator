@@ -52,15 +52,17 @@ class QDesktopUnixServices(QPlatformServices):
   -----------
 
   Every function of Qt's QDesktopUnixServices that has a ritual and that
-  Python can call so far, 10 names in all: 'desktopEnvironment',
+  Python can call so far, 15 names in all: 'desktopEnvironment',
   'hasCapability', 'openUrl', 'openDocument', 'colorPicker',
   'setApplicationBadge', 'portalWindowIdentifier',
   'registerDBusMenuForWindow', 'unregisterDBusMenuForWindow',
-  'portalFocusWindowIdentifier'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QDesktopUnixServices that Python can
-  read are attributes, 4 in all: 'm_webBrowser', 'm_documentLauncher',
-  'm_hasNoPortal', 'm_hasScreenshotPortalWithColorPicking'; see the section
-  'NAMESPACE'.
+  'launchProcess', 'portalFocusWindowIdentifier',
+  'openDocumentWithoutPortal', 'openDocumentWithPortal',
+  'openUrlWithoutPortal', 'openUrlWithPortal'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QDesktopUnixServices that
+  Python can read are attributes, 4 in all: 'm_webBrowser',
+  'm_documentLauncher', 'm_hasNoPortal',
+  'm_hasScreenshotPortalWithColorPicking'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +73,7 @@ class QDesktopUnixServices(QPlatformServices):
   What has no ritual
   ------------------
 
-  6 of the 18 functions Qt declares: 4 leans on 'QDesktopUnixServices; 1 a
-  template; 1 Qt's library has no name for it, and its code in Qt's source
-  does not compile apart from its file.
+  1 of the 18 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -87,10 +87,8 @@ class QDesktopUnixServices(QPlatformServices):
     is as in C++.
   - Python never removes the C++ QDesktopUnixServices.
   - Each name of Qt's QDesktopUnixServices that has no cute function yet,
-    'launchProcess', 'openDocumentWithPortal', 'openDocumentWithoutPortal',
-    'openUrlWithPortal', 'openUrlWithoutPortal', 'runWithXdgActivationToken',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'runWithXdgActivationToken', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDesktopUnixServices, each a class in here as
@@ -571,6 +569,40 @@ class QDesktopUnixServices(QPlatformServices):
           'EP7QWindow')
     self.uglySide.call(ritual, self._addressOf(window))
 
+  @overload(LaunchType, QUrl, str)
+  def launchProcess(
+      self,
+      type: LaunchType,
+      url: QUrl,
+      xdgActivationToken: str,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QDesktopUnixServices::launchProcess(LaunchType type,
+    const QUrl &url, const QString &xdgActivationToken)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopunixservices.html#launchProcess
+
+    Parameters
+    ----------
+
+    type : LaunchType
+      Passed on as its number.
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    xdgActivationToken : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDesktopUnixServices::launchProcess(LaunchType type, const QUrl
+    #      &url, const QString &xdgActivationToken)
+    return self.uglySide.call(
+        'ritual_ZN20QDesktopUnixServices13launchProcessENS_10LaunchTypeERK4'
+        'QUrlRK7QString',
+        type.value, self._valueOf(url), xdgActivationToken,
+    )
+
   def portalFocusWindowIdentifier(self) -> str:
     """
     Calls Qt's 'QString QDesktopUnixServices::portalFocusWindowIdentifier()'.
@@ -589,90 +621,117 @@ class QDesktopUnixServices(QPlatformServices):
         'ritual_ZN20QDesktopUnixServices27portalFocusWindowIdentifierEv',
     )
 
-  @staticmethod
-  def launchProcess(*__, **_) -> Never:
+  @overload(QUrl, str)
+  def openDocumentWithoutPortal(
+      self,
+      url: QUrl,
+      xdgActivationToken: str,
+  ) -> bool:
     """
-    Qt's 'bool QDesktopUnixServices::launchProcess(LaunchType type, const
-    QUrl &url, const QString &xdgActivationToken)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'detectWebBrowser'.
-    """
-    raise NotImplementedError(
-        "'QDesktopUnixServices.launchProcess' has no cute function yet. "
-        "Qt's 'bool QDesktopUnixServices::launchProcess(LaunchType type, "
-        "const QUrl &url, const QString &xdgActivationToken)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'detectWebBrowser'.")
+    Calls Qt's 'bool QDesktopUnixServices::openDocumentWithoutPortal(const
+    QUrl &url, const QString &xdgActivationToken)'.
 
-  @staticmethod
-  def openDocumentWithPortal(*__, **_) -> Never:
-    """
-    Qt's 'bool QDesktopUnixServices::openDocumentWithPortal(const QUrl &url,
-    const QString &xdgActivationToken)': leans on
-    'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchType,
-    QUrl const&, QString const&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDesktopUnixServices.openDocumentWithPortal' has no cute function "
-        "yet. Qt's 'bool QDesktopUnixServices::openDocumentWithPortal(const "
-        "QUrl &url, const QString &xdgActivationToken)': leans on "
-        "'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchTy"
-        "pe, QUrl const&, QString const&)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopunixservices.html
 
-  @staticmethod
-  def openDocumentWithoutPortal(*__, **_) -> Never:
-    """
-    Qt's 'bool QDesktopUnixServices::openDocumentWithoutPortal(const QUrl
-    &url, const QString &xdgActivationToken)': leans on
-    'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchType,
-    QUrl const&, QString const&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDesktopUnixServices.openDocumentWithoutPortal' has no cute "
-        "function yet. Qt's 'bool "
-        "QDesktopUnixServices::openDocumentWithoutPortal(const QUrl &url, "
-        "const QString &xdgActivationToken)': leans on "
-        "'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchTy"
-        "pe, QUrl const&, QString const&)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def openUrlWithPortal(*__, **_) -> Never:
-    """
-    Qt's 'bool QDesktopUnixServices::openUrlWithPortal(const QUrl &url, const
-    QString &xdgActivationToken)': leans on
-    'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchType,
-    QUrl const&, QString const&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QDesktopUnixServices.openUrlWithPortal' has no cute function yet. "
-        "Qt's 'bool QDesktopUnixServices::openUrlWithPortal(const QUrl "
-        "&url, const QString &xdgActivationToken)': leans on "
-        "'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchTy"
-        "pe, QUrl const&, QString const&)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-  @staticmethod
-  def openUrlWithoutPortal(*__, **_) -> Never:
+    xdgActivationToken : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    Qt's 'bool QDesktopUnixServices::openUrlWithoutPortal(const QUrl &url,
-    const QString &xdgActivationToken)': leans on
-    'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchType,
-    QUrl const&, QString const&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    #  bool QDesktopUnixServices::openDocumentWithoutPortal(const QUrl &url,
+    #      const QString &xdgActivationToken)
+    return self.uglySide.call(
+        'ritual_ZN20QDesktopUnixServices25openDocumentWithoutPortalERK4QUrl'
+        'RK7QString',
+        self._valueOf(url), xdgActivationToken,
+    )
+
+  @overload(QUrl, str)
+  def openDocumentWithPortal(
+      self,
+      url: QUrl,
+      xdgActivationToken: str,
+  ) -> bool:
     """
-    raise NotImplementedError(
-        "'QDesktopUnixServices.openUrlWithoutPortal' has no cute function "
-        "yet. Qt's 'bool QDesktopUnixServices::openUrlWithoutPortal(const "
-        "QUrl &url, const QString &xdgActivationToken)': leans on "
-        "'QDesktopUnixServices::launchProcess(QDesktopUnixServices::LaunchTy"
-        "pe, QUrl const&, QString const&)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+    Calls Qt's 'bool QDesktopUnixServices::openDocumentWithPortal(const QUrl
+    &url, const QString &xdgActivationToken)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopunixservices.html#openDocumentWithPortal
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    xdgActivationToken : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDesktopUnixServices::openDocumentWithPortal(const QUrl &url,
+    #      const QString &xdgActivationToken)
+    return self.uglySide.call(
+        'ritual_ZN20QDesktopUnixServices22openDocumentWithPortalERK4QUrlRK7'
+        'QString',
+        self._valueOf(url), xdgActivationToken,
+    )
+
+  @overload(QUrl, str)
+  def openUrlWithoutPortal(self, url: QUrl, xdgActivationToken: str) -> bool:
+    """
+    Calls Qt's 'bool QDesktopUnixServices::openUrlWithoutPortal(const QUrl
+    &url, const QString &xdgActivationToken)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopunixservices.html#openUrlWithoutPortal
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    xdgActivationToken : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDesktopUnixServices::openUrlWithoutPortal(const QUrl &url, const
+    #      QString &xdgActivationToken)
+    return self.uglySide.call(
+        'ritual_ZN20QDesktopUnixServices20openUrlWithoutPortalERK4QUrlRK7QS'
+        'tring',
+        self._valueOf(url), xdgActivationToken,
+    )
+
+  @overload(QUrl, str)
+  def openUrlWithPortal(self, url: QUrl, xdgActivationToken: str) -> bool:
+    """
+    Calls Qt's 'bool QDesktopUnixServices::openUrlWithPortal(const QUrl &url,
+    const QString &xdgActivationToken)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopunixservices.html#openUrlWithPortal
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    xdgActivationToken : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QDesktopUnixServices::openUrlWithPortal(const QUrl &url, const
+    #      QString &xdgActivationToken)
+    return self.uglySide.call(
+        'ritual_ZN20QDesktopUnixServices17openUrlWithPortalERK4QUrlRK7QStri'
+        'ng',
+        self._valueOf(url), xdgActivationToken,
+    )
 
   @staticmethod
   def runWithXdgActivationToken(*__, **_) -> Never:

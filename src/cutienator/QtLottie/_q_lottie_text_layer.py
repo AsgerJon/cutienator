@@ -83,6 +83,229 @@ class QLottieTextLayer(QLottieLayer):
   #  The classes Qt writes inside QLottieTextLayer, each a class in here as
   #  in C++.
 
+  class CharInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLottieTextLayer::CharInfo: a plain Python object
+    standing in front of one C++ QLottieTextLayer::CharInfo.
+
+    C++ hands a QLottieTextLayer::CharInfo around as a copy, so every C++
+    QLottieTextLayer::CharInfo behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QLottieTextLayer::CharInfo yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLottieTextLayer::CharInfo that Python can read are attributes, 2 in all:
+    'advanceWidth', 'glyphPath'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLottieTextLayer::CharInfo::~CharInfo()': the destructor: Python
+      removes its C++ QLottieTextLayer::CharInfo by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QLottieTextLayer::CharInfo is created at the first use, not by
+      'QLottieTextLayer::CharInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QLottieTextLayer::CharInfo back gives a copy the
+      ritual made for Python, in a new cute QLottieTextLayer::CharInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLottieTextLayer::CharInfo'
+
+    #  Qt's '~QLottieTextLayer::CharInfo()'. Naming it makes this a value
+    #  class: Python owns every C++ QLottieTextLayer::CharInfo behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN16QLottieTextLayer8CharInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QLottieTextLayer::CharInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    advanceWidth = Field()
+    glyphPath = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @advanceWidth.GET
+    def _getAdvanceWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QLottieTextLayer::CharInfo::advanceWidth'.
+      """
+      #  reads the data member qreal QLottieTextLayer::CharInfo::advanceWidth
+      return self.uglySide.call(
+          'ritual_get_16QLottieTextLayer8CharInfo12advanceWidth',
+      )
+
+    @glyphPath.GET
+    def _getGlyphPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      QLottieTextLayer::CharInfo::glyphPath' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QLottieTextLayer::CharInfo. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QPainterPath
+      #      QLottieTextLayer::CharInfo::glyphPath
+      address = self.uglySide.call(
+          'ritual_get_16QLottieTextLayer8CharInfo9glyphPath',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @advanceWidth.SET
+    def _setAdvanceWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QLottieTextLayer::CharInfo::advanceWidth'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('advanceWidth', value, int, float)
+      #  writes the data member qreal
+      #      QLottieTextLayer::CharInfo::advanceWidth
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer8CharInfo12advanceWidth', value,
+      )
+
+    @glyphPath.SET
+    def _setGlyphPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      QLottieTextLayer::CharInfo::glyphPath'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('glyphPath', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      QLottieTextLayer::CharInfo::glyphPath
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer8CharInfo9glyphPath',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CharInfo:
+      """
+      Gives a new QLottieTextLayer::CharInfo made by Qt's copy constructor: a
+      C++ QLottieTextLayer::CharInfo of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QLottieTextLayer.CharInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> CharInfo:
+      """As '__copy__': C++ copies a QLottieTextLayer::CharInfo whole."""
+      return QLottieTextLayer.CharInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieTextLayer::CharInfo::CharInfo()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottietextlayer-charinfo.html#CharInfo
+      """
+      #  QLottieTextLayer::CharInfo::CharInfo()
+      self._noteCreation(QLottieTextLayer.CharInfo, lambda: Rituals.call(
+          'ritual_ZN16QLottieTextLayer8CharInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QLottieTextLayer.CharInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieTextLayer::CharInfo::CharInfo(const QLottieTextLayer::CharInfo
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottietextlayer-charinfo.html#CharInfo
+
+      Parameters
+      ----------
+
+      other : QLottieTextLayer.CharInfo
+        Passed on as a value: Qt reads the C++ QLottieTextLayer::CharInfo,
+        which stays Python's own.
+      """
+      #  QLottieTextLayer::CharInfo::CharInfo(const
+      #      QLottieTextLayer::CharInfo &other)
+      self._noteCreation(QLottieTextLayer.CharInfo, lambda: Rituals.call(
+          'ritual_ZN16QLottieTextLayer8CharInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   class TextDocument(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QLottieTextLayer::TextDocument: a plain Python

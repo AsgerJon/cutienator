@@ -59,10 +59,12 @@ class QWebChannel(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebChannel::~QWebChannel()': the destructor: Python never removes
     a C++ QWebChannel.
-  - Qt's 'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'QBindable<int> QWebChannel::bindablePropertyUpdateInterval()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'const QWebChannelPrivate *QWebChannel::d_func() const': takes in
     Python what 'QWebChannelPrivate *QWebChannel::d_func()' takes.
 
@@ -144,6 +146,9 @@ class QWebChannel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebChannel'
+  #  The signals Qt declares in QWebChannel, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('blockUpdatesChanged',)
 
   #  What C++ makes a QWebChannel of, unasked, where a QWebChannel is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
@@ -514,22 +519,27 @@ class QWebChannel(QObject):
   @staticmethod
   def bindableBlockUpdates(*__, **_) -> Never:
     """
-    Qt's 'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a type
-    Python has no way to take yet.
+    Qt's 'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a
+    binding of Qt's properties, 'QBindable<bool>', which has no cute class:
+    the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QWebChannel.bindableBlockUpdates' has no cute function yet. Qt's "
         "'QBindable<bool> QWebChannel::bindableBlockUpdates()': gives a "
-        "type Python has no way to take yet.")
+        "binding of Qt's properties, 'QBindable<bool>', which has no cute "
+        "class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def bindablePropertyUpdateInterval(*__, **_) -> Never:
     """
     Qt's 'QBindable<int> QWebChannel::bindablePropertyUpdateInterval()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<int>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QWebChannel.bindablePropertyUpdateInterval' has no cute function "
         "yet. Qt's 'QBindable<int> "
-        "QWebChannel::bindablePropertyUpdateInterval()': gives a type "
-        "Python has no way to take yet.")
+        "QWebChannel::bindablePropertyUpdateInterval()': gives a binding of "
+        "Qt's properties, 'QBindable<int>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")

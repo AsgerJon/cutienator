@@ -44,61 +44,37 @@ class Object(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::Object that has a ritual and that Python can
-  call so far, 77 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultInternalClass', 'defaultPrototype', 'setInternalClass',
+  call so far, 84 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
+  'd', 'defaultInternalClass', 'defaultPrototype', 'setInternalClass',
   'propertyData', 'arrayData', 'setArrayData', 'getProperty', 'setProperty',
-  'getOwnProperty', 'getValueOrSetter', 'hasProperty', 'defineOwnProperty',
-  'getValue', 'getValueByIndex', 'getValueAccessor', 'putValue',
-  'defineDefaultProperty', 'defineReadonlyProperty',
-  'defineReadonlyConfigurableProperty', 'addSymbolSpecies', 'insertMember',
-  'isExtensible', 'preventExtensions', 'getPrototypeOf', 'setPrototypeOf',
-  'setPrototypeUnchecked', 'copyArrayData', 'setArrayLength',
-  'setArrayLengthUnchecked', 'arraySet', 'arrayPut', 'setArrayAttributes',
-  'push_back', 'setArrayType', 'arrayReserve', 'arrayCreate',
-  'initSparseArray', 'sparseBegin', 'sparseEnd', 'protoHasArray', 'get',
-  'getIndexed', 'put', 'putIndexed', 'setIndexed', 'set', 'deleteProperty',
-  'getLength', 'instanceOf', 'isConcatSpreadable', 'isArray',
-  'speciesConstructor', 'setProtoFromNewTarget', 'resolveLookupGetter',
-  'resolveLookupSetter', 'virtualGet', 'virtualPut', 'virtualDeleteProperty',
+  'vtable', 'getOwnProperty', 'getValueOrSetter', 'hasProperty',
+  'defineOwnProperty', 'getValue', 'getValueByIndex', 'getValueAccessor',
+  'putValue', 'defineDefaultProperty', 'defineAccessorProperty',
+  'defineReadonlyProperty', 'defineReadonlyConfigurableProperty',
+  'addSymbolSpecies', 'insertMember', 'isExtensible', 'preventExtensions',
+  'getPrototypeOf', 'setPrototypeOf', 'setPrototypeUnchecked',
+  'copyArrayData', 'setArrayLength', 'setArrayLengthUnchecked', 'arraySet',
+  'arrayPut', 'setArrayAttributes', 'push_back', 'setArrayType',
+  'arrayReserve', 'arrayCreate', 'initSparseArray', 'sparseBegin',
+  'sparseEnd', 'protoHasArray', 'get', 'getIndexed', 'put', 'putIndexed',
+  'setIndexed', 'set', 'deleteProperty', 'ownPropertyKeys', 'getLength',
+  'instanceOf', 'isConcatSpreadable', 'isArray', 'speciesConstructor',
+  'setProtoFromNewTarget', 'resolveLookupGetter', 'resolveLookupSetter',
+  'metacall', 'virtualGet', 'virtualPut', 'virtualDeleteProperty',
   'virtualHasProperty', 'virtualGetOwnProperty', 'virtualDefineOwnProperty',
   'virtualIsExtensible', 'virtualPreventExtensions', 'virtualGetPrototypeOf',
-  'virtualSetPrototypeOf', 'virtualGetLength', 'virtualInstanceOf',
-  'virtualResolveLookupGetter', 'virtualResolveLookupSetter',
-  'checkedInstanceOf', 'internalDefineOwnProperty', 'internalGet',
-  'internalPut', 'internalDeleteProperty'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'virtualSetPrototypeOf', 'virtualOwnPropertyKeys', 'virtualGetLength',
+  'virtualInstanceOf', 'virtualResolveLookupGetter',
+  'virtualResolveLookupSetter', 'virtualMetacall', 'checkedInstanceOf',
+  'internalDefineOwnProperty', 'internalGet', 'internalPut',
+  'internalDeleteProperty'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::Object::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
-  - Qt's 'const VTable *QV4::Object::vtable() const': gives 'QV4::VTable',
-    which has no cute class yet.
-  - Qt's 'void QV4::Object::defineDefaultProperty(const QString &name,
-    VTable::Call code, int argumentCount, PropertyAttributes attributes)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QV4::Object::defineDefaultProperty(StringOrSymbol *name,
-    VTable::Call code, int argumentCount, PropertyAttributes attributes)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QV4::Object::defineAccessorProperty(const QString &name,
-    VTable::Call getter, VTable::Call setter)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QV4::Object::defineAccessorProperty(StringOrSymbol *name,
-    VTable::Call getter, VTable::Call setter)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'ArrayData::Type QV4::Object::arrayType() const': gives a type
     Python has no way to take yet.
-  - Qt's 'OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value *target)
-    const': gives 'QV4::OwnPropertyKeyIterator', which has no cute class yet.
-  - Qt's 'int QV4::Object::metacall(QMetaObject::Call call, int index, void
-    **a)': takes a type Python has no way to hand over yet.
-  - Qt's 'OwnPropertyKeyIterator *QV4::Object::virtualOwnPropertyKeys(const
-    Object *m, Value *target)': gives 'QV4::OwnPropertyKeyIterator', which
-    has no cute class yet.
-  - Qt's 'int QV4::Object::virtualMetacall(Object *object, QMetaObject::Call
-    call, int index, void **a)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -117,9 +93,8 @@ class Object(QV4.Managed):
     is as in C++.
   - Python never removes the C++ QV4::Object.
   - Each name of Qt's QV4::Object that has no cute function yet, 'arrayType',
-    'defineAccessorProperty', 'metacall', 'ownPropertyKeys',
-    'virtualMetacall', 'virtualOwnPropertyKeys', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QV4::Object, each a class in here as in C++,
@@ -137,6 +112,24 @@ class Object(QV4.Managed):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::Object::staticVTable()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::Object::staticVTable()
+    address = Rituals.call('ritual_ZN3QV46Object12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'])
@@ -684,6 +677,48 @@ class Object(QV4.Managed):
     )
 
   @staticmethod
+  @overload(THIS, QV4.Value)
+  @overload(THIS, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::Object::virtualOwnPropertyKeys(const Object *m, Value *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-object.html#virtualOwnPropertyKeys
+
+    Parameters
+    ----------
+
+    m : Optional[Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator *QV4::Object::virtualOwnPropertyKeys(const
+    #      Object *m, Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV46Object22virtualOwnPropertyKeysEPKS0_PNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
+  @staticmethod
   @overload(QV4.Managed)
   @overload(NoneType)
   def virtualGetLength(m: Optional[QV4.Managed]) -> int:
@@ -831,6 +866,49 @@ class Object(QV4.Managed):
     )
 
   @staticmethod
+  @overload(THIS, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def virtualMetacall(
+      object: Optional[Object],
+      call: QMetaObject.Call,
+      index: int,
+      a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QV4::Object::virtualMetacall(Object *object,
+    QMetaObject::Call call, int index, void **a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#virtualMetacall
+
+    Parameters
+    ----------
+
+    object : Optional[Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QV4::Object::virtualMetacall(Object *object, QMetaObject::Call
+    #      call, int index, void **a)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN3QV46Object15virtualMetacallEPS0_N11QMetaObject4CallEiPPv',
+        CuteMixin._addressOf(object), call.value, index, a[0],
+    )
+
+  @staticmethod
   @overload(
       WAIT['QV4.ExecutionEngine'], WAIT['QV4.FunctionObject'], QV4.Value,
   )
@@ -968,6 +1046,23 @@ class Object(QV4.Managed):
     #  Heap::ArrayData *QV4::Object::arrayData() const
     address = self.uglySide.call('ritual_ZNK3QV46Object9arrayDataEv')
     return QV4.Heap.ArrayData._cuteAt(address)
+
+  def vtable(self) -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const VTable *QV4::Object::vtable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#vtable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const VTable *QV4::Object::vtable() const
+    address = self.uglySide.call('ritual_ZNK3QV46Object6vtableEv')
+    return QV4.VTable._cuteAt(address)
 
   @overload(WAIT['QV4.PropertyKey'])
   @overload(WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -1261,6 +1356,40 @@ class Object(QV4.Managed):
         idx, ctypes.addressof(hasProperty),
     )
     return given, hasProperty.value
+
+  @overload(QV4.Value)
+  @overload(NoneType)
+  def ownPropertyKeys(
+      self,
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value
+    *target) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#ownPropertyKeys
+
+    Parameters
+    ----------
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value *target)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV46Object15ownPropertyKeysEPNS_5ValueE',
+        self._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   def getLength(self) -> int:
     """
@@ -2069,6 +2198,194 @@ class Object(QV4.Managed):
         name, self._valueOf(value), self._valueOf(attributes),
     )
 
+  @overload(str, int, int, WAIT['QV4.PropertyAttributes'])
+  @overload(str, NoneType, int, WAIT['QV4.PropertyAttributes'])
+  def defineDefaultProperty(
+      self,
+      name: str,
+      code: Optional[int],
+      argumentCount: int,
+      attributes: QV4.PropertyAttributes,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Object::defineDefaultProperty(const QString &name,
+    VTable::Call code, int argumentCount, PropertyAttributes attributes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-object.html#defineDefaultProperty
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    code : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    argumentCount : int
+      Passed on as it is.
+
+    attributes : QV4.PropertyAttributes
+      Passed on as a value: Qt reads the C++ QV4::PropertyAttributes, which
+      stays Python's own.
+    """
+    #  void QV4::Object::defineDefaultProperty(const QString &name,
+    #      VTable::Call code, int argumentCount, PropertyAttributes
+    #      attributes)
+    self.uglySide.call(
+        'ritual_ZN3QV46Object21defineDefaultPropertyERK7QStringPFyPKNS_14Fu'
+        'nctionObjectEPKNS_5ValueES9_iEiNS_18PropertyAttributesE',
+        name, code, argumentCount, self._valueOf(attributes),
+    )
+
+  @overload(
+      WAIT['QV4.StringOrSymbol'], int, int, WAIT['QV4.PropertyAttributes'],
+  )
+  @overload(
+      WAIT['QV4.StringOrSymbol'], NoneType, int,
+      WAIT['QV4.PropertyAttributes'],
+  )
+  @overload(NoneType, int, int, WAIT['QV4.PropertyAttributes'])
+  @overload(NoneType, NoneType, int, WAIT['QV4.PropertyAttributes'])
+  def defineDefaultProperty(
+      self,
+      name: Optional[QV4.StringOrSymbol],
+      code: Optional[int],
+      argumentCount: int,
+      attributes: QV4.PropertyAttributes,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Object::defineDefaultProperty(StringOrSymbol *name,
+    VTable::Call code, int argumentCount, PropertyAttributes attributes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-object.html#defineDefaultProperty
+
+    Parameters
+    ----------
+
+    name : Optional[QV4.StringOrSymbol]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    code : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    argumentCount : int
+      Passed on as it is.
+
+    attributes : QV4.PropertyAttributes
+      Passed on as a value: Qt reads the C++ QV4::PropertyAttributes, which
+      stays Python's own.
+    """
+    #  void QV4::Object::defineDefaultProperty(StringOrSymbol *name,
+    #      VTable::Call code, int argumentCount, PropertyAttributes
+    #      attributes)
+    self.uglySide.call(
+        'ritual_ZN3QV46Object21defineDefaultPropertyEPNS_14StringOrSymbolEP'
+        'FyPKNS_14FunctionObjectEPKNS_5ValueES8_iEiNS_18PropertyAttributesE',
+        self._addressOf(name), code, argumentCount,
+        self._valueOf(attributes),
+    )
+
+  @overload(str, int, int)
+  @overload(str, int, NoneType)
+  @overload(str, NoneType, int)
+  @overload(str, NoneType, NoneType)
+  def defineAccessorProperty(
+      self,
+      name: str,
+      getter: Optional[int],
+      setter: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Object::defineAccessorProperty(const QString &name,
+    VTable::Call getter, VTable::Call setter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-object.html#defineAccessorProperty
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    getter : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    setter : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QV4::Object::defineAccessorProperty(const QString &name,
+    #      VTable::Call getter, VTable::Call setter)
+    self.uglySide.call(
+        'ritual_ZN3QV46Object22defineAccessorPropertyERK7QStringPFyPKNS_14F'
+        'unctionObjectEPKNS_5ValueES9_iESB_',
+        name, getter, setter,
+    )
+
+  @overload(WAIT['QV4.StringOrSymbol'], int, int)
+  @overload(WAIT['QV4.StringOrSymbol'], int, NoneType)
+  @overload(WAIT['QV4.StringOrSymbol'], NoneType, int)
+  @overload(WAIT['QV4.StringOrSymbol'], NoneType, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def defineAccessorProperty(
+      self,
+      name: Optional[QV4.StringOrSymbol],
+      getter: Optional[int],
+      setter: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Object::defineAccessorProperty(StringOrSymbol
+    *name, VTable::Call getter, VTable::Call setter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-object.html#defineAccessorProperty
+
+    Parameters
+    ----------
+
+    name : Optional[QV4.StringOrSymbol]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    getter : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    setter : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const QV4::FunctionObject *,
+      const QV4::Value *, const QV4::Value *, int)', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QV4::Object::defineAccessorProperty(StringOrSymbol *name,
+    #      VTable::Call getter, VTable::Call setter)
+    self.uglySide.call(
+        'ritual_ZN3QV46Object22defineAccessorPropertyEPNS_14StringOrSymbolE'
+        'PFyPKNS_14FunctionObjectEPKNS_5ValueES8_iESA_',
+        self._addressOf(name), getter, setter,
+    )
+
   @overload(str, QV4.Value)
   def defineReadonlyProperty(self, name: str, value: QV4.Value) -> None:
     """
@@ -2716,6 +3033,37 @@ class Object(QV4.Managed):
         self._valueOf(value),
     )
 
+  @overload(QMetaObject.Call, int, object)
+  def metacall(self, call: QMetaObject.Call, index: int, a: object) -> int:
+    """
+    Calls Qt's 'int QV4::Object::metacall(QMetaObject::Call call, int index,
+    void **a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#metacall
+
+    Parameters
+    ----------
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QV4::Object::metacall(QMetaObject::Call call, int index, void **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN3QV46Object8metacallEN11QMetaObject4CallEiPPv',
+        call.value, index, a[0],
+    )
+
   @overload(
       WAIT['QV4.ExecutionEngine'], int, WAIT['QV4.InternalClassEntry'],
       WAIT['QV4.Property'], WAIT['QV4.PropertyAttributes'],
@@ -2864,71 +3212,3 @@ class Object(QV4.Managed):
         "'QV4.Object.arrayType' has no cute function yet. Qt's "
         "'ArrayData::Type QV4::Object::arrayType() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def defineAccessorProperty(*__, **_) -> Never:
-    """
-    - Qt's 'void QV4::Object::defineAccessorProperty(const QString &name,
-      VTable::Call getter, VTable::Call setter)': takes a type Python has no
-      way to hand over yet.
-    - Qt's 'void QV4::Object::defineAccessorProperty(StringOrSymbol *name,
-      VTable::Call getter, VTable::Call setter)': takes a type Python has no
-      way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.defineAccessorProperty' has no cute function yet. Qt's "
-        "'void QV4::Object::defineAccessorProperty(const QString &name, "
-        "VTable::Call getter, VTable::Call setter)': takes a type Python "
-        "has no way to hand over yet. Qt's 'void "
-        "QV4::Object::defineAccessorProperty(StringOrSymbol *name, "
-        "VTable::Call getter, VTable::Call setter)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def metacall(*__, **_) -> Never:
-    """
-    Qt's 'int QV4::Object::metacall(QMetaObject::Call call, int index, void
-    **a)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.metacall' has no cute function yet. Qt's 'int "
-        "QV4::Object::metacall(QMetaObject::Call call, int index, void "
-        "**a)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def ownPropertyKeys(*__, **_) -> Never:
-    """
-    Qt's 'OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value *target)
-    const': gives 'QV4::OwnPropertyKeyIterator', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.ownPropertyKeys' has no cute function yet. Qt's "
-        "'OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value "
-        "*target) const': gives 'QV4::OwnPropertyKeyIterator', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def virtualMetacall(*__, **_) -> Never:
-    """
-    Qt's 'int QV4::Object::virtualMetacall(Object *object, QMetaObject::Call
-    call, int index, void **a)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.virtualMetacall' has no cute function yet. Qt's 'int "
-        "QV4::Object::virtualMetacall(Object *object, QMetaObject::Call "
-        "call, int index, void **a)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def virtualOwnPropertyKeys(*__, **_) -> Never:
-    """
-    Qt's 'OwnPropertyKeyIterator *QV4::Object::virtualOwnPropertyKeys(const
-    Object *m, Value *target)': gives 'QV4::OwnPropertyKeyIterator', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.virtualOwnPropertyKeys' has no cute function yet. Qt's "
-        "'OwnPropertyKeyIterator *QV4::Object::virtualOwnPropertyKeys(const "
-        "Object *m, Value *target)': gives 'QV4::OwnPropertyKeyIterator', "
-        "which has no cute class yet.")

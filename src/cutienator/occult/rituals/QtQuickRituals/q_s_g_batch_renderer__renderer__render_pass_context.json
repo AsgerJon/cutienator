@@ -1,0 +1,60 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgbatchrenderer_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1Ev": [
+      "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext5valid": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext5valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext5timer": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext5timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext15timeRenderLists": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext15timeRenderLists": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext17timePrepareOpaque": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext17timePrepareOpaque": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext16timePrepareAlpha": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext16timePrepareAlpha": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext11timeSorting": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext11timeSorting": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext16timeUploadOpaque": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext16timeUploadOpaque": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer17RenderPassContext15timeUploadAlpha": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext15timeUploadAlpha": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

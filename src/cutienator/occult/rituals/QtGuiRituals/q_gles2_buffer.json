@@ -37,6 +37,13 @@
     "ritual_get_12QGles2Buffer10usageState": ["address", "address"],
     "ritual_set_12QGles2Buffer10usageState": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN12QGles2Buffer6createEv": ["bool", "address"],
+    "ritual_own_ZN12QGles2Buffer43beginFullDynamicBufferUpdateForCurrentFrameEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj": [
+      "nothing", "address", "address", "unsigned int"
     ]
   }
 }

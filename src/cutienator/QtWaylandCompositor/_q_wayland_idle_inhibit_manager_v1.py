@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWaylandCompositor
@@ -40,8 +40,9 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandIdleInhibitManagerV1 that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'initialize'. It can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'interface'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,17 +51,12 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     one of Qt's own inner workings.
   - Qt's 'int QWaylandIdleInhibitManagerV1::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandIdleInhibitManagerV1Private
-    *QWaylandIdleInhibitManagerV1::d_func()': gives
-    'QWaylandIdleInhibitManagerV1Private', which has no cute class yet.
   - Qt's 'const QWaylandIdleInhibitManagerV1Private
-    *QWaylandIdleInhibitManagerV1::d_func() const': gives
-    'QWaylandIdleInhibitManagerV1Private', which has no cute class yet.
+    *QWaylandIdleInhibitManagerV1::d_func() const': takes in Python what
+    'QWaylandIdleInhibitManagerV1Private
+    *QWaylandIdleInhibitManagerV1::d_func()' takes.
   - Qt's 'QWaylandIdleInhibitManagerV1::~QWaylandIdleInhibitManagerV1()': the
     destructor: Python never removes a C++ QWaylandIdleInhibitManagerV1.
-  - Qt's 'const struct wl_interface
-    *QWaylandIdleInhibitManagerV1::interface()': gives 'struct wl_interface',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,9 +74,6 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandIdleInhibitManagerV1.
-  - Each name of Qt's QWaylandIdleInhibitManagerV1 that has no cute function
-    yet, 'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +123,27 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN28QWaylandIdleInhibitManagerV12trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandIdleInhibitManagerV1::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandidleinhibitmanagerv1.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandIdleInhibitManagerV1::interface()
+    return Rituals.call(
+        'ritual_ZN28QWaylandIdleInhibitManagerV19interfaceEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,6 +281,27 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandIdleInhibitManagerV1Private
+    *QWaylandIdleInhibitManagerV1::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandidleinhibitmanagerv1.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandIdleInhibitManagerV1Private *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QWaylandIdleInhibitManagerV1Private
+    #      *QWaylandIdleInhibitManagerV1::d_func()
+    return self.uglySide.call(
+        'ritual_ZN28QWaylandIdleInhibitManagerV16d_funcEv',
+    )
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandIdleInhibitManagerV1::initialize()'.
@@ -279,36 +314,3 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN28QWaylandIdleInhibitManagerV110initializeEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandIdleInhibitManagerV1Private
-      *QWaylandIdleInhibitManagerV1::d_func()': gives
-      'QWaylandIdleInhibitManagerV1Private', which has no cute class yet.
-    - Qt's 'const QWaylandIdleInhibitManagerV1Private
-      *QWaylandIdleInhibitManagerV1::d_func() const': gives
-      'QWaylandIdleInhibitManagerV1Private', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIdleInhibitManagerV1.d_func' has no cute function yet. "
-        "Qt's 'QWaylandIdleInhibitManagerV1Private "
-        "*QWaylandIdleInhibitManagerV1::d_func()': gives "
-        "'QWaylandIdleInhibitManagerV1Private', which has no cute class "
-        "yet. Qt's 'const QWaylandIdleInhibitManagerV1Private "
-        "*QWaylandIdleInhibitManagerV1::d_func() const': gives "
-        "'QWaylandIdleInhibitManagerV1Private', which has no cute class yet."
-    )
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface
-    *QWaylandIdleInhibitManagerV1::interface()': gives 'struct wl_interface',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandIdleInhibitManagerV1.interface' has no cute function yet. "
-        "Qt's 'const struct wl_interface "
-        "*QWaylandIdleInhibitManagerV1::interface()': gives 'struct "
-        "wl_interface', which has no cute class yet.")

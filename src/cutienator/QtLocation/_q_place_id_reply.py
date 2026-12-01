@@ -39,8 +39,9 @@ class QPlaceIdReply(QPlaceReply):
   -----------
 
   Every function of Qt's QPlaceIdReply that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'tr', 'type', 'operationType',
-  'id', 'setId'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 7 names in all: 'metaObject', 'tr', 'type', 'operationType',
+  'id', 'setId', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +52,8 @@ class QPlaceIdReply(QPlaceReply):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPlaceIdReply::~QPlaceIdReply()': the destructor: Python never
     removes a C++ QPlaceIdReply.
-  - Qt's 'QPlaceIdReplyPrivate *QPlaceIdReply::d_func()': gives
-    'QPlaceIdReplyPrivate', which has no cute class yet.
-  - Qt's 'const QPlaceIdReplyPrivate *QPlaceIdReply::d_func() const': gives
-    'QPlaceIdReplyPrivate', which has no cute class yet.
+  - Qt's 'const QPlaceIdReplyPrivate *QPlaceIdReply::d_func() const': takes
+    in Python what 'QPlaceIdReplyPrivate *QPlaceIdReply::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -320,3 +319,19 @@ class QPlaceIdReply(QPlaceReply):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlaceIdReplyPrivate *QPlaceIdReply::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaceidreply.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlaceIdReplyPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QPlaceIdReplyPrivate *QPlaceIdReply::d_func()
+    return self.uglySide.call('ritual_ZN13QPlaceIdReply6d_funcEv')

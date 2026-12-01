@@ -13,6 +13,7 @@ QNetworkAccessCacheBackend binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -43,20 +44,17 @@ class QNetworkAccessCacheBackend(QNetworkAccessBackend):
   -----------
 
   Every function of Qt's QNetworkAccessCacheBackend that has a ritual and
-  that Python can call so far, 5 names in all: 'open', 'close', 'start',
-  'bytesAvailable', 'sendCacheContents'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QNetworkAccessCacheBackend
-  that Python can read are attributes, 1 in all: 'device'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 6 names in all: 'open', 'close', 'start',
+  'bytesAvailable', 'read', 'sendCacheContents'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  QNetworkAccessCacheBackend that Python can read are attributes, 1 in all:
+  'device'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNetworkAccessCacheBackend::~QNetworkAccessCacheBackend()': the
     destructor: Python never removes a C++ QNetworkAccessCacheBackend.
-  - Qt's 'qint64 QNetworkAccessCacheBackend::read(char *data, qint64
-    maxlen)': takes the address of numbers Qt writes, 'char', and Python
-    cannot know how many Qt writes there.
 
   What to expect
   --------------
@@ -238,6 +236,35 @@ class QNetworkAccessCacheBackend(QNetworkAccessBackend):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN26QNetworkAccessCacheBackend5startEv'
     return self.uglySide.call(ritual)
+
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QNetworkAccessCacheBackend::read(char *data, qint64
+    maxlen)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkaccesscachebackend.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QNetworkAccessCacheBackend::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN26QNetworkAccessCacheBackend4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN26QNetworkAccessCacheBackend4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   def sendCacheContents(self) -> bool:
     """

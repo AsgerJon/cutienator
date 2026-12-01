@@ -24,7 +24,7 @@ from ..QtCore import QList
 from ..QtQuick import QQuickItemPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QPointF, QRectF
   from ..QtGui import QHoverEvent, QMouseEvent, QPointerEvent, QTouchEvent
@@ -66,27 +66,21 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickOverlayPrivate that has a ritual and that
-  Python can call so far, 17 names in all: 'q_func', 'get',
+  Python can call so far, 18 names in all: 'q_func', 'get',
   'eatEventIfBlockedByModal', 'startDrag', 'handlePress', 'handleMove',
-  'handleMouseEvent', 'handleHoverEvent', 'handleTouchEvent', 'addPopup',
-  'removePopup', 'setMouseGrabberPopup', 'stackingOrderPopups',
-  'stackingOrderDrawers', 'itemGeometryChanged', 'itemRotationChanged',
-  'updateGeometry'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQuickOverlayPrivate that Python can read are
-  attributes, 5 in all: 'modal', 'modeless', 'allPopups', 'allDrawers',
-  'closeCascadeStopped'; see the section 'NAMESPACE'.
+  'handleRelease', 'handleMouseEvent', 'handleHoverEvent',
+  'handleTouchEvent', 'addPopup', 'removePopup', 'setMouseGrabberPopup',
+  'stackingOrderPopups', 'stackingOrderDrawers', 'itemGeometryChanged',
+  'itemRotationChanged', 'updateGeometry'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickOverlayPrivate that
+  Python can read are attributes, 5 in all: 'modal', 'modeless', 'allPopups',
+  'allDrawers', 'closeCascadeStopped'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickOverlay *QQuickOverlayPrivate::q_func() const': takes
     in Python what 'QQuickOverlay *QQuickOverlayPrivate::q_func()' takes.
-
-  What has no ritual
-  ------------------
-
-  1 of the 20 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -99,9 +93,6 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickOverlayPrivate.
-  - Each name of Qt's QQuickOverlayPrivate that has no cute function yet,
-    'handleRelease', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -622,6 +613,51 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
         self._addressOf(target),
     )
 
+  @overload(QQuickItem, QEvent, QQuickPopup)
+  @overload(QQuickItem, QEvent, NoneType)
+  @overload(QQuickItem, NoneType, QQuickPopup)
+  @overload(QQuickItem, NoneType, NoneType)
+  @overload(NoneType, QEvent, QQuickPopup)
+  @overload(NoneType, QEvent, NoneType)
+  @overload(NoneType, NoneType, QQuickPopup)
+  @overload(NoneType, NoneType, NoneType)
+  def handleRelease(
+      self,
+      source: Optional[QQuickItem],
+      event: Optional[QEvent],
+      target: Optional[QQuickPopup],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQuickOverlayPrivate::handleRelease(QQuickItem *source,
+    QEvent *event, QQuickPopup *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickoverlayprivate.html#handleRelease
+
+    Parameters
+    ----------
+
+    source : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    event : Optional[QEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QQuickPopup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickOverlayPrivate::handleRelease(QQuickItem *source, QEvent
+    #      *event, QQuickPopup *target)
+    return self.uglySide.call(
+        'ritual_ZN20QQuickOverlayPrivate13handleReleaseEP10QQuickItemP6QEve'
+        'ntP11QQuickPopup',
+        self._addressOf(source), self._addressOf(event),
+        self._addressOf(target),
+    )
+
   @overload(QQuickItem, QMouseEvent)
   @overload(QQuickItem, NoneType)
   @overload(NoneType, QMouseEvent)
@@ -891,18 +927,3 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     """
     #  void QQuickOverlayPrivate::updateGeometry()
     self.uglySide.call('ritual_ZN20QQuickOverlayPrivate14updateGeometryEv')
-
-  @staticmethod
-  def handleRelease(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickOverlayPrivate::handleRelease(QQuickItem *source, QEvent
-    *event, QQuickPopup *target)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'closedItselfViaCloseMultiple'.
-    """
-    raise NotImplementedError(
-        "'QQuickOverlayPrivate.handleRelease' has no cute function yet. "
-        "Qt's 'bool QQuickOverlayPrivate::handleRelease(QQuickItem *source, "
-        "QEvent *event, QQuickPopup *target)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'closedItselfViaCloseMultiple'.")

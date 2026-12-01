@@ -10,14 +10,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QEvent, QList
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QInputEvent, QKeyEvent, QTouchEvent
@@ -54,7 +55,7 @@ class QWaylandSeat(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandSeat that has a ritual and that Python can
-  call so far, 39 names in all: 'metaObject', 'tr', 'initialize',
+  call so far, 41 names in all: 'metaObject', 'tr', 'd_func', 'initialize',
   'isInitialized', 'sendMousePressEvent', 'sendMouseReleaseEvent',
   'sendMouseMoveEvent', 'sendMouseWheelEvent', 'sendKeyPressEvent',
   'sendKeyReleaseEvent', 'sendFullKeyEvent', 'sendKeyEvent',
@@ -63,7 +64,7 @@ class QWaylandSeat(QWaylandObject):
   'sendTouchPointMoved', 'sendTouchFrameEvent', 'sendTouchCancelEvent',
   'sendFullTouchEvent', 'pointer', 'mouseFocus', 'setMouseFocus', 'keyboard',
   'keyboardFocus', 'setKeyboardFocus', 'keymap', 'touch', 'compositor',
-  'drag', 'capabilities', 'isOwner', 'mouseFocusChanged',
+  'drag', 'capabilities', 'isOwner', 'fromSeatResource', 'mouseFocusChanged',
   'keyboardFocusChanged', 'cursorSurfaceRequest', 'cursorSurfaceRequested',
   'sendUnicodeKeyEvent', 'handleMouseFocusDestroyed'. It can be made from
   Python, in 1 way; see '__init__'.
@@ -75,16 +76,12 @@ class QWaylandSeat(QWaylandObject):
     inner workings.
   - Qt's 'int QWaylandSeat::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandSeatPrivate *QWaylandSeat::d_func()': gives
-    'QWaylandSeatPrivate', which has no cute class yet.
-  - Qt's 'const QWaylandSeatPrivate *QWaylandSeat::d_func() const': gives
-    'QWaylandSeatPrivate', which has no cute class yet.
+  - Qt's 'const QWaylandSeatPrivate *QWaylandSeat::d_func() const': takes in
+    Python what 'QWaylandSeatPrivate *QWaylandSeat::d_func()' takes.
   - Qt's 'void QWaylandSeat::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
   - Qt's 'QWaylandSeat::~QWaylandSeat()': the destructor: Python never
     removes a C++ QWaylandSeat.
-  - Qt's 'QWaylandSeat *QWaylandSeat::fromSeatResource(struct ::wl_resource
-    *resource)': names 'struct ::wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -105,9 +102,6 @@ class QWaylandSeat(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandSeat. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QWaylandSeat that has no cute function yet,
-    'fromSeatResource', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandSeat, each a class in here as in C++,
@@ -126,6 +120,15 @@ class QWaylandSeat(QWaylandObject):
     DefaultCapabilities = 0x7
 
   CapabilityFlags = CapabilityFlag
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QWaylandSeat::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +177,38 @@ class QWaylandSeat(QWaylandObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromSeatResource(resource: Optional[int]) -> Optional[QWaylandSeat]:
+    """
+    Calls Qt's 'QWaylandSeat *QWaylandSeat::fromSeatResource(struct
+    ::wl_resource *resource)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandseat.html#fromSeatResource
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a 'struct ::wl_resource', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    Returns
+    -------
+
+    Optional[QWaylandSeat]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandSeat *QWaylandSeat::fromSeatResource(struct ::wl_resource
+    #      *resource)
+    address = Rituals.call(
+        'ritual_ZN12QWaylandSeat16fromSeatResourceEP11wl_resource', resource,
+    )
+    return QWaylandSeat._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +216,12 @@ class QWaylandSeat(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandSeat'
+  #  The signals Qt declares in QWaylandSeat, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'mouseFocusChanged', 'keyboardFocusChanged', 'cursorSurfaceRequest',
+      'cursorSurfaceRequested',
+  )
 
   #  What C++ makes a QWaylandSeat of, unasked, where a QWaylandSeat is
   #  taken: the one argument of each constructor Qt does not declare
@@ -529,6 +570,22 @@ class QWaylandSeat(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandSeatPrivate *QWaylandSeat::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandseat.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandSeatPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QWaylandSeatPrivate *QWaylandSeat::d_func()
+    return self.uglySide.call('ritual_ZN12QWaylandSeat6d_funcEv')
 
   def initialize(self) -> None:
     """
@@ -1209,18 +1266,6 @@ class QWaylandSeat(QWaylandObject):
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat25handleMouseFocusDestroyedEv',
     )
-
-  @staticmethod
-  def fromSeatResource(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandSeat *QWaylandSeat::fromSeatResource(struct ::wl_resource
-    *resource)': names 'struct ::wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandSeat.fromSeatResource' has no cute function yet. Qt's "
-        "'QWaylandSeat *QWaylandSeat::fromSeatResource(struct ::wl_resource "
-        "*resource)': names 'struct ::wl_resource', which has no cute class "
-        "yet.")
 
 
 #  Qt's 'QList<QWaylandSeat *>': the list of QWaylandSeat, which

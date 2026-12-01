@@ -145,6 +145,9 @@ class QQuick3DParticleRepeller(QQuick3DParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleRepeller'
+  #  The signals Qt declares in QQuick3DParticleRepeller, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('radiusChanged', 'outerRadiusChanged', 'strengthChanged')
 
   #  What C++ makes a QQuick3DParticleRepeller of, unasked, where a
   #  QQuick3DParticleRepeller is taken: the one argument of each constructor

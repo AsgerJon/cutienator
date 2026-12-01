@@ -12,6 +12,7 @@ QNetworkReplyImpl binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -50,8 +51,8 @@ class QNetworkReplyImpl(QNetworkReply):
   -----------
 
   Every function of Qt's QNetworkReplyImpl that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'abort', 'close',
-  'bytesAvailable', 'setReadBufferSize', 'event', 'd_func',
+  can call so far, 12 names in all: 'metaObject', 'abort', 'close',
+  'bytesAvailable', 'setReadBufferSize', 'readData', 'event', 'd_func',
   'sslConfigurationImplementation', 'setSslConfigurationImplementation',
   'ignoreSslErrors', 'ignoreSslErrorsImplementation'. None can be made from
   Python: one comes out of a function of another class that gives one back.
@@ -65,9 +66,6 @@ class QNetworkReplyImpl(QNetworkReply):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkReplyImpl::~QNetworkReplyImpl()': the destructor: Python
     never removes a C++ QNetworkReplyImpl.
-  - Qt's 'qint64 QNetworkReplyImpl::readData(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
   - Qt's 'const QNetworkReplyImplPrivate *QNetworkReplyImpl::d_func() const':
     takes in Python what 'QNetworkReplyImplPrivate
     *QNetworkReplyImpl::d_func()' takes.
@@ -278,6 +276,34 @@ class QNetworkReplyImpl(QNetworkReply):
     """
     #  void QNetworkReplyImpl::close()
     self.uglySide.call('ritual_ZN17QNetworkReplyImpl5closeEv')
+
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QNetworkReplyImpl::readData(char *data, qint64
+    maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkreplyimpl.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QNetworkReplyImpl::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN17QNetworkReplyImpl8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QNetworkReplyImpl8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
 
   @overload(QEvent)
   @overload(NoneType)

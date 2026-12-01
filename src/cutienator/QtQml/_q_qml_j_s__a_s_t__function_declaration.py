@@ -41,15 +41,9 @@ class FunctionDeclaration(QQmlJS.AST.FunctionExpression):
   What exists
   -----------
 
-  No function of Qt's QQmlJS::AST::FunctionDeclaration yet. It can be made
+  Every function of Qt's QQmlJS::AST::FunctionDeclaration that has a ritual
+  and that Python can call so far, 1 name in all: 'accept0'. It can be made
   from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QQmlJS::AST::FunctionDeclaration::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -253,3 +247,30 @@ class FunctionDeclaration(QQmlJS.AST.FunctionExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::FunctionDeclaration::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-functiondeclaration.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::FunctionDeclaration::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST19FunctionDeclaration7accept0EPNS0_11BaseVisit'
+        'orE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST19FunctionDeclaration7accept0EPNS0_11Bas'
+          'eVisitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

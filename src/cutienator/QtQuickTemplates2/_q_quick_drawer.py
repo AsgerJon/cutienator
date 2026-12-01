@@ -148,6 +148,12 @@ class QQuickDrawer(QQuickPopup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDrawer'
+  #  The signals Qt declares in QQuickDrawer, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'edgeChanged', 'positionChanged', 'dragMarginChanged',
+      'interactiveChanged',
+  )
 
   #  Fallback Variables
 

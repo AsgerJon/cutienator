@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtDesigner/6.12.0/QtDesigner/private/rcc_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN18RCCResourceLibrary7StringsC1Ev": ["address"],
+    "ritual_get_18RCCResourceLibrary7Strings7TAG_RCC": ["text", "address"],
+    "ritual_get_18RCCResourceLibrary7Strings12TAG_RESOURCE": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings8TAG_FILE": ["text", "address"],
+    "ritual_get_18RCCResourceLibrary7Strings14ATTRIBUTE_LANG": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings16ATTRIBUTE_PREFIX": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings15ATTRIBUTE_ALIAS": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings15ATTRIBUTE_EMPTY": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings19ATTRIBUTE_THRESHOLD": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings18ATTRIBUTE_COMPRESS": [
+      "text", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary7Strings22ATTRIBUTE_COMPRESSALGO": [
+      "text", "address"
+    ]
+  }
+}

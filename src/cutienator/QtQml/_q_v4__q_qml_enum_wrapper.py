@@ -41,15 +41,9 @@ class QQmlEnumWrapper(QV4.Object):
   -----------
 
   Every function of Qt's QV4::QQmlEnumWrapper that has a ritual and that
-  Python can call so far, 5 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'virtualGet'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::QQmlEnumWrapper::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
+  Python can call so far, 6 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'virtualDestroy', 'virtualGet'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -72,6 +66,25 @@ class QQmlEnumWrapper(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::QQmlEnumWrapper::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlenumwrapper.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::QQmlEnumWrapper::staticVTable()
+    address = Rituals.call('ritual_ZN3QV415QQmlEnumWrapper12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.Heap.Base'])

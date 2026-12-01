@@ -50,14 +50,12 @@ class Array(QBinaryJsonPrivate.Base):
 
   - Qt's 'Value *QBinaryJsonPrivate::Array::at(uint i)': takes in Python what
     'const Value *QBinaryJsonPrivate::Array::at(uint i) const' takes.
+  - Qt's 'bool QBinaryJsonPrivate::Array::isValidHelper(uint maxSize,
+    IsValidStack &stack) const': names 'QBinaryJsonPrivate::IsValidStack',
+    which has no cute class yet.
   - Qt's 'QBinaryJsonPrivate::Array::~Array()': the destructor: Python
     removes its C++ QBinaryJsonPrivate::Array by it, and has no other use for
     it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 leans on 'QBinaryJsonPrivate.
 
   What to expect
   --------------
@@ -219,17 +217,11 @@ class Array(QBinaryJsonPrivate.Base):
   def isValidHelper(*__, **_) -> Never:
     """
     Qt's 'bool QBinaryJsonPrivate::Array::isValidHelper(uint maxSize,
-    IsValidStack &stack) const': leans on
-    'QBinaryJsonPrivate::Value::isValidHelper(QBinaryJsonPrivate::Base
-    const*, QVarLengthArray<QBinaryJsonPrivate::IsValidFrame, 16ll>&) const',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    IsValidStack &stack) const': names 'QBinaryJsonPrivate::IsValidStack',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBinaryJsonPrivate.Array.isValidHelper' has no cute function yet. "
         "Qt's 'bool QBinaryJsonPrivate::Array::isValidHelper(uint maxSize, "
-        "IsValidStack &stack) const': leans on "
-        "'QBinaryJsonPrivate::Value::isValidHelper(QBinaryJsonPrivate::Base "
-        "const*, QVarLengthArray<QBinaryJsonPrivate::IsValidFrame, 16ll>&) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "IsValidStack &stack) const': names "
+        "'QBinaryJsonPrivate::IsValidStack', which has no cute class yet.")

@@ -141,6 +141,12 @@ class QBoundingVolume(Qt3DCore.QComponent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QBoundingVolume'
+  #  The signals Qt declares in Qt3DCore::QBoundingVolume, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'viewChanged', 'implicitMinPointChanged', 'implicitMaxPointChanged',
+      'implicitPointsValidChanged', 'minPointChanged', 'maxPointChanged',
+  )
 
   #  What C++ makes a Qt3DCore::QBoundingVolume of, unasked, where a
   #  Qt3DCore::QBoundingVolume is taken: the one argument of each constructor

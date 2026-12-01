@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QOpenGLExtraFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QOpenGLContext, QOpenGLExtensionsPrivate
   from . import QOpenGLFunctionsPrivate
@@ -55,9 +55,10 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
   -----------
 
   Every function of Qt's QOpenGLExtensions that has a ritual and that Python
-  can call so far, 7 names in all: 'd_func', 'openGLExtensions',
-  'hasOpenGLExtension', 'flushShared', 'discardFramebuffer', 'd',
-  'isInitialized'. It can be made from Python, in 3 ways; see '__init__'.
+  can call so far, 9 names in all: 'd_func', 'openGLExtensions',
+  'hasOpenGLExtension', 'glMapBuffer', 'glGetBufferSubData', 'flushShared',
+  'discardFramebuffer', 'd', 'isInitialized'. It can be made from Python, in
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,11 +68,6 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     *QOpenGLExtensions::d_func()' takes.
   - Qt's 'QOpenGLExtensions::~QOpenGLExtensions()': the destructor: Python
     removes its C++ QOpenGLExtensions by it, and has no other use for it.
-  - Qt's 'GLvoid *QOpenGLExtensions::glMapBuffer(GLenum target, GLenum
-    access)': gives 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLExtensions::glGetBufferSubData(GLenum target,
-    qopengl_GLintptr offset, qopengl_GLsizeiptr size, GLvoid *data)': names
-    'GLvoid', which has no cute class yet.
 
   What to expect
   --------------
@@ -85,9 +81,6 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     is as in C++.
   - A function giving a QOpenGLExtensions back gives a copy the ritual made
     for Python, in a new cute QOpenGLExtensions.
-  - Each name of Qt's QOpenGLExtensions that has no cute function yet,
-    'glGetBufferSubData', 'glMapBuffer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLExtensions, each a class in here as in
@@ -381,6 +374,74 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
         'ritual_ZN17QOpenGLExtensions16openGLExtensionsEv',
     ))
 
+  @overload(int, int)
+  def glMapBuffer(self, target: int, access: int) -> Optional[int]:
+    """
+    Calls Qt's 'GLvoid *QOpenGLExtensions::glMapBuffer(GLenum target, GLenum
+    access)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglextensions.html#glMapBuffer
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    access : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'GLvoid *', as a number; None when Qt gave
+      back no address.
+    """
+    #  GLvoid *QOpenGLExtensions::glMapBuffer(GLenum target, GLenum access)
+    return self.uglySide.call(
+        'ritual_ZN17QOpenGLExtensions11glMapBufferEjj', target, access,
+    )
+
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  def glGetBufferSubData(
+      self,
+      target: int,
+      offset: int,
+      size: int,
+      data: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLExtensions::glGetBufferSubData(GLenum target,
+    qopengl_GLintptr offset, qopengl_GLsizeiptr size, GLvoid *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglextensions.html#glGetBufferSubData
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    offset : int
+      Passed on as it is.
+
+    size : int
+      Passed on as it is.
+
+    data : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLExtensions::glGetBufferSubData(GLenum target,
+    #      qopengl_GLintptr offset, qopengl_GLsizeiptr size, GLvoid *data)
+    self.uglySide.call(
+        'ritual_ZN17QOpenGLExtensions18glGetBufferSubDataEjllPv',
+        target, offset, size, data,
+    )
+
   def flushShared(self) -> None:
     """
     Calls Qt's 'void QOpenGLExtensions::flushShared()'.
@@ -390,12 +451,12 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     #  void QOpenGLExtensions::flushShared()
     self.uglySide.call('ritual_ZN17QOpenGLExtensions11flushSharedEv')
 
-  @overload(int, int, list)
+  @overload(int, int, object)
   def discardFramebuffer(
       self,
       target: int,
       numAttachments: int,
-      attachments: list,
+      attachments: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLExtensions::discardFramebuffer(GLenum target,
@@ -413,38 +474,17 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     numAttachments : int
       Passed on as it is.
 
-    attachments : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    attachments : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLExtensions::discardFramebuffer(GLenum target, GLsizei
     #      numAttachments, const GLenum *attachments)
-    attachments = (ctypes.c_uint * len(attachments))(*attachments)
+    attachments = self._memoryOf(attachments, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZN17QOpenGLExtensions18discardFramebufferEjiPKj',
-        target, numAttachments, ctypes.addressof(attachments),
+        target, numAttachments, attachments[0],
     )
-
-  @staticmethod
-  def glGetBufferSubData(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLExtensions::glGetBufferSubData(GLenum target,
-    qopengl_GLintptr offset, qopengl_GLsizeiptr size, GLvoid *data)': names
-    'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLExtensions.glGetBufferSubData' has no cute function yet. "
-        "Qt's 'void QOpenGLExtensions::glGetBufferSubData(GLenum target, "
-        "qopengl_GLintptr offset, qopengl_GLsizeiptr size, GLvoid *data)': "
-        "names 'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glMapBuffer(*__, **_) -> Never:
-    """
-    Qt's 'GLvoid *QOpenGLExtensions::glMapBuffer(GLenum target, GLenum
-    access)': gives 'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLExtensions.glMapBuffer' has no cute function yet. Qt's "
-        "'GLvoid *QOpenGLExtensions::glMapBuffer(GLenum target, GLenum "
-        "access)': gives 'GLvoid', which has no cute class yet.")

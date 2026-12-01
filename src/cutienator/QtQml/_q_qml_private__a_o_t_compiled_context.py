@@ -54,85 +54,38 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPrivate::AOTCompiledContext that has a ritual
-  and that Python can call so far, 35 names in all: 'thisObject',
+  and that Python can call so far, 54 names in all: 'thisObject',
   'qmlEngine', 'jsMetaType', 'setInstructionPointer', 'setLocals',
   'setReturnValueUndefined', 'mark', 'captureLookup',
   'captureQmlContextPropertyLookup', 'captureTranslation',
-  'translationContext', 'lookupResultMetaType', 'javaScriptGlobalProperty',
-  'resolveLoggingCategory', 'constructDateTime',
-  'initCallQmlContextPropertyLookup', 'initLoadContextIdLookup',
+  'translationContext', 'lookupResultMetaType', 'storeNameSloppy',
+  'javaScriptGlobalProperty', 'resolveLoggingCategory', 'constructValueType',
+  'constructDateTime', 'callQmlContextPropertyLookup',
+  'initCallQmlContextPropertyLookup', 'loadContextIdLookup',
+  'initLoadContextIdLookup', 'callObjectPropertyLookup',
   'initCallObjectPropertyLookup', 'initCallObjectPropertyLookupAsVariant',
-  'initLoadGlobalLookup', 'initLoadScopeObjectPropertyLookup',
-  'initLoadSingletonLookup', 'initLoadAttachedLookup', 'initLoadTypeLookup',
-  'initGetObjectLookup', 'initGetObjectLookupAsVariant',
-  'initGetValueLookup', 'initGetEnumLookup', 'initSetObjectLookup',
-  'initSetObjectLookupAsVariant', 'initSetValueLookup',
-  'initSetValueLookupAsVariant', 'initCallValueLookup',
-  'setObjectImplicitDestructible', 'setImplicitDestructible'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::AOTCompiledContext that Python can read are attributes, 3 in
-  all: 'qmlContext', 'qmlScopeObject', 'engine'; see the section 'NAMESPACE'.
+  'loadGlobalLookup', 'initLoadGlobalLookup',
+  'loadScopeObjectPropertyLookup', 'writeBackScopeObjectPropertyLookup',
+  'initLoadScopeObjectPropertyLookup', 'loadSingletonLookup',
+  'initLoadSingletonLookup', 'loadAttachedLookup', 'initLoadAttachedLookup',
+  'loadTypeLookup', 'initLoadTypeLookup', 'getObjectLookup',
+  'writeBackObjectLookup', 'initGetObjectLookup',
+  'initGetObjectLookupAsVariant', 'getValueLookup', 'writeBackValueLookup',
+  'initGetValueLookup', 'getEnumLookup', 'initGetEnumLookup',
+  'setObjectLookup', 'initSetObjectLookup', 'initSetObjectLookupAsVariant',
+  'setValueLookup', 'initSetValueLookup', 'initSetValueLookupAsVariant',
+  'callValueLookup', 'initCallValueLookup', 'setObjectImplicitDestructible',
+  'setImplicitDestructible'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQmlPrivate::AOTCompiledContext that
+  Python can read are attributes, 3 in all: 'qmlContext', 'qmlScopeObject',
+  'engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlPrivate::AOTCompiledContext::storeNameSloppy(uint
-    nameIndex, void *value, QMetaType type) const': names 'void', which has
-    no cute class yet.
   - Qt's 'void QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType
     type, const QString &message, const QLoggingCategory *loggingCategory)
     const': names the enum 'QtMsgType', whose class cannot be named here.
-  - Qt's 'QVariant
-    QQmlPrivate::AOTCompiledContext::constructValueType(QMetaType
-    resultMetaType, const QMetaObject *resultMetaObject, int ctorIndex, void
-    **args) const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool
-    QQmlPrivate::AOTCompiledContext::callQmlContextPropertyLookup(uint index,
-    void **args, int argc) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::loadContextIdLookup(uint
-    index, void *target) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::callObjectPropertyLookup(uint
-    index, QObject *object, void **args, int argc) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::loadGlobalLookup(uint index,
-    void *target) const': names 'void', which has no cute class yet.
-  - Qt's 'bool
-    QQmlPrivate::AOTCompiledContext::loadScopeObjectPropertyLookup(uint
-    index, void *target) const': names 'void', which has no cute class yet.
-  - Qt's 'bool
-    QQmlPrivate::AOTCompiledContext::writeBackScopeObjectPropertyLookup(uint
-    index, void *source) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::loadSingletonLookup(uint
-    index, void *target) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::loadAttachedLookup(uint
-    index, QObject *object, void *target) const': names 'void', which has no
-    cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::loadTypeLookup(uint index,
-    void *target) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::getObjectLookup(uint index,
-    QObject *object, void *target) const': names 'void', which has no cute
-    class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::writeBackObjectLookup(uint
-    index, QObject *object, void *source) const': names 'void', which has no
-    cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::getValueLookup(uint index,
-    void *value, void *target) const': names 'void', which has no cute class
-    yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::writeBackValueLookup(uint
-    index, void *value, void *source) const': names 'void', which has no cute
-    class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::getEnumLookup(uint index,
-    void *target) const': names 'void', which has no cute class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::setObjectLookup(uint index,
-    QObject *object, void *value) const': names 'void', which has no cute
-    class yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::setValueLookup(uint index,
-    void *target, void *value) const': names 'void', which has no cute class
-    yet.
-  - Qt's 'bool QQmlPrivate::AOTCompiledContext::callValueLookup(uint index,
-    void *target, void **args, int argc) const': names 'void', which has no
-    cute class yet.
   - Qt's 'QQmlPrivate::AOTCompiledContext::~AOTCompiledContext()': the
     destructor: Python removes its C++ QQmlPrivate::AOTCompiledContext by it,
     and has no other use for it.
@@ -155,14 +108,7 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlPrivate::AOTCompiledContext back gives a copy the
     ritual made for Python, in a new cute QQmlPrivate::AOTCompiledContext.
   - Each name of Qt's QQmlPrivate::AOTCompiledContext that has no cute
-    function yet, 'callObjectPropertyLookup', 'callQmlContextPropertyLookup',
-    'callValueLookup', 'constructValueType', 'getEnumLookup',
-    'getObjectLookup', 'getValueLookup', 'loadAttachedLookup',
-    'loadContextIdLookup', 'loadGlobalLookup',
-    'loadScopeObjectPropertyLookup', 'loadSingletonLookup', 'loadTypeLookup',
-    'setObjectLookup', 'setValueLookup', 'storeNameSloppy',
-    'writeBackObjectLookup', 'writeBackScopeObjectPropertyLookup',
-    'writeBackValueLookup', 'writeToConsole', holds a function that raises
+    function yet, 'writeToConsole', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -559,6 +505,64 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     given = QLoggingCategory._cuteAt(address)
     return given, ok.value
 
+  @overload(QMetaType, QMetaObject, int, object)
+  @overload(QMetaType, NoneType, int, object)
+  def constructValueType(
+      self,
+      resultMetaType: QMetaType,
+      resultMetaObject: Optional[QMetaObject],
+      ctorIndex: int,
+      args: object,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant
+    QQmlPrivate::AOTCompiledContext::constructValueType(QMetaType
+    resultMetaType, const QMetaObject *resultMetaObject, int ctorIndex, void
+    **args) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    resultMetaType : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    resultMetaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ctorIndex : int
+      Passed on as it is.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQmlPrivate::AOTCompiledContext::constructValueType(QMetaType
+    #      resultMetaType, const QMetaObject *resultMetaObject, int
+    #      ctorIndex, void **args) const
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext18constructValueTypeE9Q'
+        'MetaTypePK11QMetaObjectiPPv',
+        self._valueOf(resultMetaType), self._addressOf(resultMetaObject,
+        'QMetaObject'), ctorIndex, args[0],
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
   @overload(float)
   def constructDateTime(self, timestamp: float) -> QDateTime:
     """
@@ -721,6 +725,579 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
+  @overload(int, object, int)
+  def callQmlContextPropertyLookup(
+      self,
+      index: int,
+      args: object,
+      argc: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::callQmlContextPropertyLookup(uint index,
+    void **args, int argc) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  bool
+    #      QQmlPrivate::AOTCompiledContext::callQmlContextPropertyLookup(uint
+    #      index, void **args, int argc) const
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext28callQmlContextPropert'
+        'yLookupEjPPvi',
+        index, args[0], argc,
+    )
+
+  @overload(int, object)
+  def loadContextIdLookup(self, index: int, target: object) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::loadContextIdLookup(uint index, void
+    *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::loadContextIdLookup(uint index,
+    #      void *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext19loadContextIdLookupEj'
+        'Pv',
+        index, target[0],
+    )
+
+  @overload(int, QObject, object, int)
+  @overload(int, NoneType, object, int)
+  def callObjectPropertyLookup(
+      self,
+      index: int,
+      object: Optional[QObject],
+      args: object,
+      argc: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::callObjectPropertyLookup(uint index,
+    QObject *object, void **args, int argc) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::callObjectPropertyLookup(uint
+    #      index, QObject *object, void **args, int argc) const
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext24callObjectPropertyLoo'
+        'kupEjP7QObjectPPvi',
+        index, self._addressOf(object, 'QObject'), args[0], argc,
+    )
+
+  @overload(int, object)
+  def loadGlobalLookup(self, index: int, target: object) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::loadGlobalLookup(uint
+    index, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::loadGlobalLookup(uint index,
+    #      void *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext16loadGlobalLookupEjPv',
+        index, target[0],
+    )
+
+  @overload(int, object)
+  def loadScopeObjectPropertyLookup(
+      self,
+      index: int,
+      target: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::loadScopeObjectPropertyLookup(uint
+    index, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::loadScopeObjectPropertyLookup(
+    #      uint index, void *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext29loadScopeObjectProper'
+        'tyLookupEjPv',
+        index, target[0],
+    )
+
+  @overload(int, object)
+  def writeBackScopeObjectPropertyLookup(
+      self,
+      index: int,
+      source: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::writeBackScopeObjectPropertyLookup(uint
+    index, void *source) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    source : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::
+    #      writeBackScopeObjectPropertyLookup(uint index, void *source) const
+    source = self._memoryOf(source, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext34writeBackScopeObjectP'
+        'ropertyLookupEjPv',
+        index, source[0],
+    )
+
+  @overload(int, object)
+  def loadSingletonLookup(self, index: int, target: object) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::loadSingletonLookup(uint index, void
+    *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::loadSingletonLookup(uint index,
+    #      void *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext19loadSingletonLookupEj'
+        'Pv',
+        index, target[0],
+    )
+
+  @overload(int, QObject, object)
+  @overload(int, NoneType, object)
+  def loadAttachedLookup(
+      self,
+      index: int,
+      object: Optional[QObject],
+      target: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::loadAttachedLookup(uint
+    index, QObject *object, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::loadAttachedLookup(uint index,
+    #      QObject *object, void *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext18loadAttachedLookupEjP'
+        '7QObjectPv',
+        index, self._addressOf(object, 'QObject'), target[0],
+    )
+
+  @overload(int, object)
+  def loadTypeLookup(self, index: int, target: object) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::loadTypeLookup(uint
+    index, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html#loadTypeLookup
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::loadTypeLookup(uint index, void
+    #      *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext14loadTypeLookupEjPv',
+        index, target[0],
+    )
+
+  @overload(int, QObject, object)
+  @overload(int, NoneType, object)
+  def getObjectLookup(
+      self,
+      index: int,
+      object: Optional[QObject],
+      target: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::getObjectLookup(uint
+    index, QObject *object, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::getObjectLookup(uint index,
+    #      QObject *object, void *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext15getObjectLookupEjP7QO'
+        'bjectPv',
+        index, self._addressOf(object, 'QObject'), target[0],
+    )
+
+  @overload(int, QObject, object)
+  @overload(int, NoneType, object)
+  def writeBackObjectLookup(
+      self,
+      index: int,
+      object: Optional[QObject],
+      source: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::writeBackObjectLookup(uint index,
+    QObject *object, void *source) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    source : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::writeBackObjectLookup(uint
+    #      index, QObject *object, void *source) const
+    source = self._memoryOf(source, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext21writeBackObjectLookup'
+        'EjP7QObjectPv',
+        index, self._addressOf(object, 'QObject'), source[0],
+    )
+
+  @overload(int, object, object)
+  def getValueLookup(
+      self,
+      index: int,
+      value: object,
+      target: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::getValueLookup(uint
+    index, void *value, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html#getValueLookup
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::getValueLookup(uint index, void
+    #      *value, void *target) const
+    value = self._memoryOf(value, None, True)
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext14getValueLookupEjPvS1_',
+        index, value[0], target[0],
+    )
+
+  @overload(int, object, object)
+  def writeBackValueLookup(
+      self,
+      index: int,
+      value: object,
+      source: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlPrivate::AOTCompiledContext::writeBackValueLookup(uint index, void
+    *value, void *source) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    source : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::writeBackValueLookup(uint index,
+    #      void *value, void *source) const
+    value = self._memoryOf(value, None, True)
+    source = self._memoryOf(source, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext20writeBackValueLookupE'
+        'jPvS1_',
+        index, value[0], source[0],
+    )
+
+  @overload(int, object)
+  def getEnumLookup(self, index: int, target: object) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::getEnumLookup(uint
+    index, void *target) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html#getEnumLookup
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::getEnumLookup(uint index, void
+    #      *target) const
+    target = self._memoryOf(target, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext13getEnumLookupEjPv',
+        index, target[0],
+    )
+
+  @overload(int, object, object, int)
+  def callValueLookup(
+      self,
+      index: int,
+      target: object,
+      args: object,
+      argc: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::callValueLookup(uint
+    index, void *target, void **args, int argc) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    argc : int
+      Passed on as it is.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::callValueLookup(uint index, void
+    #      *target, void **args, int argc) const
+    target = self._memoryOf(target, None, True)
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext15callValueLookupEjPvPS'
+        '1_i',
+        index, target[0], args[0], argc,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -840,6 +1417,90 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZNK11QQmlPrivate18AOTCompiledContext23setReturnValueUndefin'
         'edEv',
+    )
+
+  @overload(int, QObject, object)
+  @overload(int, NoneType, object)
+  def setObjectLookup(
+      self,
+      index: int,
+      object: Optional[QObject],
+      value: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::setObjectLookup(uint
+    index, QObject *object, void *value) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::setObjectLookup(uint index,
+    #      QObject *object, void *value) const
+    value = self._memoryOf(value, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext15setObjectLookupEjP7QO'
+        'bjectPv',
+        index, self._addressOf(object, 'QObject'), value[0],
+    )
+
+  @overload(int, object, object)
+  def setValueLookup(
+      self,
+      index: int,
+      target: object,
+      value: object,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlPrivate::AOTCompiledContext::setValueLookup(uint
+    index, void *target, void *value) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html#setValueLookup
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlPrivate::AOTCompiledContext::setValueLookup(uint index, void
+    #      *target, void *value) const
+    target = self._memoryOf(target, None, True)
+    value = self._memoryOf(value, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext14setValueLookupEjPvS1_',
+        index, target[0], value[0],
     )
 
   @overload(QObject)
@@ -1014,6 +1675,46 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     #  void QQmlPrivate::AOTCompiledContext::captureTranslation() const
     self.uglySide.call(
         'ritual_ZNK11QQmlPrivate18AOTCompiledContext18captureTranslationEv',
+    )
+
+  @overload(int, object, QMetaType)
+  def storeNameSloppy(
+      self,
+      nameIndex: int,
+      value: object,
+      type: QMetaType,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlPrivate::AOTCompiledContext::storeNameSloppy(uint
+    nameIndex, void *value, QMetaType type) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    nameIndex : int
+      Passed on as it is.
+
+    value : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+    """
+    #  void QQmlPrivate::AOTCompiledContext::storeNameSloppy(uint nameIndex,
+    #      void *value, QMetaType type) const
+    value = self._memoryOf(value, None, True)
+    self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext15storeNameSloppyEjPv9Q'
+        'MetaType',
+        nameIndex, value[0], self._valueOf(type),
     )
 
   @overload(int, int)
@@ -1606,265 +2307,6 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
         index, self._addressOf(metaObject, 'QMetaObject'),
         relativeMethodIndex,
     )
-
-  @staticmethod
-  def callObjectPropertyLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::callObjectPropertyLookup(uint
-    index, QObject *object, void **args, int argc) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.callObjectPropertyLookup' has no "
-        "cute function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::callObjectPropertyLookup(uint "
-        "index, QObject *object, void **args, int argc) const': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def callQmlContextPropertyLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQmlPrivate::AOTCompiledContext::callQmlContextPropertyLookup(uint index,
-    void **args, int argc) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.callQmlContextPropertyLookup' has "
-        "no cute function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::callQmlContextPropertyLookup(uint "
-        "index, void **args, int argc) const': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def callValueLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::callValueLookup(uint index,
-    void *target, void **args, int argc) const': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.callValueLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::callValueLookup(uint index, void "
-        "*target, void **args, int argc) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def constructValueType(*__, **_) -> Never:
-    """
-    Qt's 'QVariant
-    QQmlPrivate::AOTCompiledContext::constructValueType(QMetaType
-    resultMetaType, const QMetaObject *resultMetaObject, int ctorIndex, void
-    **args) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.constructValueType' has no cute "
-        "function yet. Qt's 'QVariant "
-        "QQmlPrivate::AOTCompiledContext::constructValueType(QMetaType "
-        "resultMetaType, const QMetaObject *resultMetaObject, int "
-        "ctorIndex, void **args) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def getEnumLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::getEnumLookup(uint index,
-    void *target) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.getEnumLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::getEnumLookup(uint index, void "
-        "*target) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def getObjectLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::getObjectLookup(uint index,
-    QObject *object, void *target) const': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.getObjectLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::getObjectLookup(uint index, "
-        "QObject *object, void *target) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def getValueLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::getValueLookup(uint index,
-    void *value, void *target) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.getValueLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::getValueLookup(uint index, void "
-        "*value, void *target) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def loadAttachedLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::loadAttachedLookup(uint
-    index, QObject *object, void *target) const': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.loadAttachedLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::loadAttachedLookup(uint index, "
-        "QObject *object, void *target) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def loadContextIdLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::loadContextIdLookup(uint
-    index, void *target) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.loadContextIdLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::loadContextIdLookup(uint index, "
-        "void *target) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def loadGlobalLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::loadGlobalLookup(uint index,
-    void *target) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.loadGlobalLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::loadGlobalLookup(uint index, void "
-        "*target) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def loadScopeObjectPropertyLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQmlPrivate::AOTCompiledContext::loadScopeObjectPropertyLookup(uint
-    index, void *target) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.loadScopeObjectPropertyLookup' has "
-        "no cute function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::loadScopeObjectPropertyLookup(uint"
-        " index, void *target) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def loadSingletonLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::loadSingletonLookup(uint
-    index, void *target) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.loadSingletonLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::loadSingletonLookup(uint index, "
-        "void *target) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def loadTypeLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::loadTypeLookup(uint index,
-    void *target) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.loadTypeLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::loadTypeLookup(uint index, void "
-        "*target) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def setObjectLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::setObjectLookup(uint index,
-    QObject *object, void *value) const': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.setObjectLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::setObjectLookup(uint index, "
-        "QObject *object, void *value) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def setValueLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::setValueLookup(uint index,
-    void *target, void *value) const': names 'void', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.setValueLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::setValueLookup(uint index, void "
-        "*target, void *value) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def storeNameSloppy(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlPrivate::AOTCompiledContext::storeNameSloppy(uint
-    nameIndex, void *value, QMetaType type) const': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.storeNameSloppy' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlPrivate::AOTCompiledContext::storeNameSloppy(uint nameIndex, "
-        "void *value, QMetaType type) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def writeBackObjectLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::writeBackObjectLookup(uint
-    index, QObject *object, void *source) const': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.writeBackObjectLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::writeBackObjectLookup(uint index, "
-        "QObject *object, void *source) const': names 'void', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def writeBackScopeObjectPropertyLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQmlPrivate::AOTCompiledContext::writeBackScopeObjectPropertyLookup(uint
-    index, void *source) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.writeBackScopeObjectPropertyLookup'"
-        " has no cute function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::writeBackScopeObjectPropertyLookup"
-        "(uint index, void *source) const': names 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def writeBackValueLookup(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPrivate::AOTCompiledContext::writeBackValueLookup(uint
-    index, void *value, void *source) const': names 'void', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.writeBackValueLookup' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlPrivate::AOTCompiledContext::writeBackValueLookup(uint index, "
-        "void *value, void *source) const': names 'void', which has no cute "
-        "class yet.")
 
   @staticmethod
   def writeToConsole(*__, **_) -> Never:

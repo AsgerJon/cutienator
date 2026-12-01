@@ -60,9 +60,8 @@ class ObjectHelper(AbstractObjectHelper):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet; 2 leans on 'MeshLoader; 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  5 of the 12 functions Qt declares: 3 leans on 'MeshLoader; 2 takes or gives
+  a type that cannot be passed yet.
 
   What to expect
   --------------
@@ -423,17 +422,19 @@ class ObjectHelper(AbstractObjectHelper):
   def getObjectHelper(*__, **_) -> Never:
     """
     Qt's 'ObjectHelper *ObjectHelper::getObjectHelper(const
-    Abstract3DRenderer *cacheId, const QString &objectFile)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'ObjectHelperRef'.
+    Abstract3DRenderer *cacheId, const QString &objectFile)': leans on
+    'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&,
+    QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ObjectHelper.getObjectHelper' has no cute function yet. Qt's "
         "'ObjectHelper *ObjectHelper::getObjectHelper(const "
-        "Abstract3DRenderer *cacheId, const QString &objectFile)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'ObjectHelperRef'.")
+        "Abstract3DRenderer *cacheId, const QString &objectFile)': leans on "
+        "'MeshLoader::loadOBJ(QString const&, QList<QVector3D>&, "
+        "QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def load(*__, **_) -> Never:

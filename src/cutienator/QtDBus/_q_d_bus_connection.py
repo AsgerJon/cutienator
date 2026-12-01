@@ -21,7 +21,7 @@ from ..QtCore import QStringList
 from . import QDBus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QObject
   from . import QDBusConnectionInterface, QDBusConnectionPrivate, QDBusError
@@ -53,12 +53,12 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusConnection that has a ritual and that Python
-  can call so far, 26 names in all: 'swap', 'isConnected', 'baseService',
+  can call so far, 27 names in all: 'swap', 'isConnected', 'baseService',
   'lastError', 'name', 'connectionCapabilities', 'send', 'callWithCallback',
   'call', 'asyncCall', 'connect', 'disconnect', 'registerObject',
   'unregisterObject', 'objectRegisteredAt', 'registerVirtualObject',
-  'registerService', 'unregisterService', 'interface', 'connectToBus',
-  'connectToPeer', 'disconnectFromBus', 'disconnectFromPeer',
+  'registerService', 'unregisterService', 'interface', 'internalPointer',
+  'connectToBus', 'connectToPeer', 'disconnectFromBus', 'disconnectFromPeer',
   'localMachineId', 'sessionBus', 'systemBus'. It can be made from Python, in
   3 ways; see '__init__'. The data members of Qt's QDBusConnection that
   Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
@@ -74,8 +74,6 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusConnection::~QDBusConnection()': the destructor: Python
     removes its C++ QDBusConnection by it, and has no other use for it.
-  - Qt's 'void *QDBusConnection::internalPointer() const': gives 'void',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -94,9 +92,6 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusConnection back gives a copy the ritual made for
     Python, in a new cute QDBusConnection.
-  - Each name of Qt's QDBusConnection that has no cute function yet,
-    'internalPointer', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QDBusConnection, each a class in here as in
@@ -751,6 +746,25 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK15QDBusConnection9interfaceEv')
     from . import QDBusConnectionInterface
     return QDBusConnectionInterface._cuteAt(address)
+
+  def internalPointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QDBusConnection::internalPointer() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusconnection.html#internalPointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QDBusConnection::internalPointer() const
+    return self.uglySide.call(
+        'ritual_ZNK15QDBusConnection15internalPointerEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1436,14 +1450,3 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QDBusConnection17unregisterServiceERK7QString',
         serviceName,
     )
-
-  @staticmethod
-  def internalPointer(*__, **_) -> Never:
-    """
-    Qt's 'void *QDBusConnection::internalPointer() const': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDBusConnection.internalPointer' has no cute function yet. Qt's "
-        "'void *QDBusConnection::internalPointer() const': gives 'void', "
-        "which has no cute class yet.")

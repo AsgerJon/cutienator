@@ -15,11 +15,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObjectData):
@@ -38,22 +44,15 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::DynamicFunctionObject yet. None can be made
+  Every function of Qt's QV4::Heap::DynamicFunctionObject that has a ritual
+  and that Python can call so far, 1 name in all: 'init'. None can be made
   from Python: one comes out of a function of another class that gives one
   back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QV4::Heap::DynamicFunctionObject::init(ExecutionEngine
-    *engine, QV4::String *name, VTable::Call call)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 2 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -66,9 +65,6 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::DynamicFunctionObject.
-  - Each name of Qt's QV4::Heap::DynamicFunctionObject that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,20 +116,6 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::DynamicFunctionObject::DynamicFunctionObject()': the
-    compiler refuses its ritual as it would be written here: call to deleted
-    function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.DynamicFunctionObject.__init__' has no cute function "
-        "yet. Qt's "
-        "'QV4::Heap::DynamicFunctionObject::DynamicFunctionObject()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,3 +135,49 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.String'], int)
+  @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.String'], NoneType)
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, int)
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, NoneType)
+  @overload(NoneType, WAIT['QV4.String'], int)
+  @overload(NoneType, WAIT['QV4.String'], NoneType)
+  @overload(NoneType, NoneType, int)
+  @overload(NoneType, NoneType, NoneType)
+  def init(
+      self,
+      engine: Optional[QV4.ExecutionEngine],
+      name: Optional[QV4.String],
+      call: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Heap::DynamicFunctionObject::init(ExecutionEngine
+    *engine, QV4::String *name, VTable::Call call)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dynamicfunctionobject.html#init
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : Optional[int]
+      The address of a 'QV4::ReturnedValue (*)(const
+      QV4::Heap::FunctionObject *, const QV4::Value *, const QV4::Value *,
+      int)', which no cute class stands for, as a number: an int, passed on
+      as it is. None is passed on as no address.
+    """
+    #  void QV4::Heap::DynamicFunctionObject::init(ExecutionEngine *engine,
+    #      QV4::String *name, VTable::Call call)
+    self.uglySide.call(
+        'ritual_ZN3QV44Heap21DynamicFunctionObject4initEPNS_15ExecutionEngi'
+        'neEPNS_6StringEPFyPKNS_14FunctionObjectEPKNS_5ValueESB_iE',
+        self._addressOf(engine), self._addressOf(name), call,
+    )

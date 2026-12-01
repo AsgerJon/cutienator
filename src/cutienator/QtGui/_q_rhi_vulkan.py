@@ -38,8 +38,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QRhiResourceUpdateBatch, QRhiScissor
   from . import QRhiShaderResourceBindings, QRhiShadingRateMap, QRhiStats
   from . import QRhiSwapChain, QRhiTextureRenderTargetDescription
-  from . import QRhiViewport, QVkBuffer, QVkCommandBuffer, QVkRenderBuffer
-  from . import QVkTexture, QVkTextureRenderTarget
+  from . import QRhiTextureSubresourceUploadDescription, QRhiViewport
+  from . import QVkBuffer, QVkCommandBuffer, QVkRenderBuffer, QVkTexture
+  from . import QVkTextureRenderTarget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,8 +54,10 @@ else:
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiScissor = WAIT['QRhiScissor']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QRhiSwapChain = WAIT['QRhiSwapChain']
   QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
+  QRhiTextureSubresourceUploadDescription = WAIT['QRhiTextureSubresourceUploadDescription']
   QRhiViewport = WAIT['QRhiViewport']
   QSize = WAIT['QSize']
   QVkBuffer = WAIT['QVkBuffer']
@@ -84,36 +87,47 @@ class QRhiVulkan(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiVulkan that has a ritual and that Python can
-  call so far, 66 names in all: 'create', 'destroy',
+  call so far, 69 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
   'endFrame', 'endOffscreenFrame', 'finish', 'resourceUpdate', 'beginPass',
-  'endPass', 'setGraphicsPipeline', 'setViewport', 'setScissor',
-  'setBlendConstants', 'setStencilRef', 'setShadingRate', 'draw',
-  'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
-  'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
-  'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
-  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
-  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
-  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
-  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
-  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData',
+  'endPass', 'setGraphicsPipeline', 'setShaderResources', 'setVertexInput',
+  'setViewport', 'setScissor', 'setBlendConstants', 'setStencilRef',
+  'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg',
+  'beginComputePass', 'endComputePass', 'setComputePipeline', 'dispatch',
+  'nativeHandles', 'beginExternal', 'endExternal', 'lastCompletedGpuTime',
+  'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
+  'isYUpInFramebuffer', 'isYUpInNDC', 'isClipDepthZeroToOne',
+  'clipSpaceCorrMatrix', 'isTextureFormatSupported', 'isFeatureSupported',
+  'resourceLimit', 'driverInfo', 'statistics',
+  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
+  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
+  'setPipelineCacheData', 'prepareUploadSubres',
   'enqueueTransitionPassResources', 'trackedRegisterBuffer',
   'trackedRegisterTexture', 'activateTextureRenderTarget',
   'trackedBufferBarrier', 'depthStencilExplicitBarrier',
   'elapsedSecondsFromTimestamp', 'printDeviceLossErrorInfo'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QRhiVulkan that Python can read are
-  attributes, 19 in all: 'inst', 'maybeWindow', 'requestedDeviceExtensions',
-  'importedDevice', 'gfxQueueFamilyIdx', 'gfxQueueIdx', 'timestampValidBits',
-  'importedAllocator', 'rhiFlags', 'ubufAlign', 'texbufAlign', 'deviceLost',
-  'releaseCachedResourcesCalledBeforeFrameStart', 'timestampQueryPoolMap',
-  'clipCorrectMatrix', 'currentSwapChain', 'nativeHandlesStruct',
-  'driverInfoStruct', 'releaseQueue'; see the section 'NAMESPACE'.
+  attributes, 42 in all: 'inst', 'maybeWindow', 'requestedDeviceExtensions',
+  'importedDevice', 'physDev', 'dev', 'gfxQueueFamilyIdx', 'gfxQueueIdx',
+  'gfxQueue', 'timestampValidBits', 'importedAllocator', 'allocator', 'f',
+  'df', 'rhiFlags', 'ubufAlign', 'texbufAlign', 'deviceLost',
+  'releaseCachedResourcesCalledBeforeFrameStart',
+  'vkSetDebugUtilsObjectNameEXT', 'vkCmdBeginDebugUtilsLabelEXT',
+  'vkCmdEndDebugUtilsLabelEXT', 'vkCmdInsertDebugUtilsLabelEXT',
+  'vkCreateSwapchainKHR', 'vkDestroySwapchainKHR', 'vkGetSwapchainImagesKHR',
+  'vkAcquireNextImageKHR', 'vkQueuePresentKHR',
+  'vkGetPhysicalDeviceSurfaceCapabilitiesKHR',
+  'vkGetPhysicalDeviceSurfaceFormatsKHR',
+  'vkGetPhysicalDeviceSurfacePresentModesKHR', 'vkCreateRenderPass2KHR',
+  'vkGetDeviceFaultInfoEXT', 'pipelineCache', 'timestampQueryPool',
+  'timestampQueryPoolMap', 'clipCorrectMatrix', 'currentSwapChain',
+  'nativeHandlesStruct', 'driverInfoStruct', 'releaseQueue',
+  'vkCmdSetFragmentShadingRateKHR'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,24 +137,11 @@ class QRhiVulkan(QRhiImplementation):
     'QRhi::BeginFrameFlag', whose class cannot be named here.
   - Qt's 'QRhi::FrameOpResult
     QRhiVulkan::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    QRhi::BeginFrameFlags flags)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QRhiVulkan::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-  - Qt's 'void QRhiVulkan::setVertexInput(QRhiCommandBuffer *cb, int
-    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
-    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
-    QRhiCommandBuffer::IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
+    QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
+    whose class cannot be named here.
   - Qt's 'VkDeviceSize QRhiVulkan::subresUploadByteSize(const
     QRhiTextureSubresourceUploadDescription &subresDesc) const': gives a type
     Python has no way to take yet.
-  - Qt's 'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer,
-    int level, const QRhiTextureSubresourceUploadDescription &subresDesc,
-    size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)': names 'void',
-    which has no cute class yet.
   - Qt's 'void QRhiVulkan::setObjectName(uint64_t object, VkObjectType type,
     const QByteArray &name, int slot)': takes a type Python has no way to
     hand over yet.
@@ -152,73 +153,75 @@ class QRhiVulkan(QRhiImplementation):
     image, VkImageLayout oldLayout, VkImageLayout newLayout, VkAccessFlags
     srcAccess, VkAccessFlags dstAccess, VkPipelineStageFlags srcStage,
     VkPipelineStageFlags dstStage, int startLayer, int layerCount, int
-    startLevel, int levelCount)': names 'struct VkImage_T', which has no cute
-    class yet.
+    startLevel, int levelCount)': takes a type Python has no way to hand over
+    yet.
   - Qt's 'void QRhiVulkan::printExtraErrorInfo(VkResult err)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QRhiVulkan::~QRhiVulkan()': the destructor: Python removes its C++
     QRhiVulkan by it, and has no other use for it.
-  - Qt's 'reads the data member VkPhysicalDevice QRhiVulkan::physDev': gives
-    'VkPhysicalDevice', which has no cute class yet.
-  - Qt's 'reads the data member VkDevice QRhiVulkan::dev': gives 'VkDevice',
-    which has no cute class yet.
-  - Qt's 'reads the data member VkQueue QRhiVulkan::gfxQueue': gives
-    'VkQueue', which has no cute class yet.
-  - Qt's 'reads the data member QVkAllocator QRhiVulkan::allocator': gives
-    'void', which has no cute class yet.
-  - Qt's 'reads the data member QVulkanFunctions * QRhiVulkan::f': gives
-    'QVulkanFunctions', which has no cute class yet.
-  - Qt's 'reads the data member QVulkanDeviceFunctions * QRhiVulkan::df':
-    gives 'QVulkanDeviceFunctions', which has no cute class yet.
-  - Qt's 'reads the data member PFN_vkSetDebugUtilsObjectNameEXT
-    QRhiVulkan::vkSetDebugUtilsObjectNameEXT': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member PFN_vkCmdBeginDebugUtilsLabelEXT
-    QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member PFN_vkCmdEndDebugUtilsLabelEXT
-    QRhiVulkan::vkCmdEndDebugUtilsLabelEXT': gives a type Python has no way
-    to take yet.
-  - Qt's 'reads the data member PFN_vkCmdInsertDebugUtilsLabelEXT
-    QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member PFN_vkCreateSwapchainKHR
-    QRhiVulkan::vkCreateSwapchainKHR': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member PFN_vkDestroySwapchainKHR
-    QRhiVulkan::vkDestroySwapchainKHR': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member PFN_vkGetSwapchainImagesKHR
-    QRhiVulkan::vkGetSwapchainImagesKHR': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member PFN_vkAcquireNextImageKHR
-    QRhiVulkan::vkAcquireNextImageKHR': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member PFN_vkQueuePresentKHR
-    QRhiVulkan::vkQueuePresentKHR': gives a type Python has no way to take
-    yet.
-  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
-    QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
-    QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
-    QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member PFN_vkCreateRenderPass2KHR
-    QRhiVulkan::vkCreateRenderPass2KHR': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member PFN_vkGetDeviceFaultInfoEXT
-    QRhiVulkan::vkGetDeviceFaultInfoEXT': gives a type Python has no way to
-    take yet.
-  - Qt's 'reads the data member VkPipelineCache QRhiVulkan::pipelineCache':
-    gives 'VkPipelineCache', which has no cute class yet.
-  - Qt's 'reads the data member VkQueryPool QRhiVulkan::timestampQueryPool':
-    gives 'VkQueryPool', which has no cute class yet.
-  - Qt's 'reads the data member PFN_vkCmdSetFragmentShadingRateKHR
-    QRhiVulkan::vkCmdSetFragmentShadingRateKHR': gives a type Python has no
-    way to take yet.
+  - Qt's 'writes the data member VkPhysicalDevice QRhiVulkan::physDev': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkDevice QRhiVulkan::dev': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkQueue QRhiVulkan::gfxQueue': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QVkAllocator QRhiVulkan::allocator': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QVulkanFunctions * QRhiVulkan::f': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QVulkanDeviceFunctions * QRhiVulkan::df': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkSetDebugUtilsObjectNameEXT
+    QRhiVulkan::vkSetDebugUtilsObjectNameEXT': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCmdBeginDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCmdEndDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdEndDebugUtilsLabelEXT': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCmdInsertDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCreateSwapchainKHR
+    QRhiVulkan::vkCreateSwapchainKHR': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member PFN_vkDestroySwapchainKHR
+    QRhiVulkan::vkDestroySwapchainKHR': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetSwapchainImagesKHR
+    QRhiVulkan::vkGetSwapchainImagesKHR': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkAcquireNextImageKHR
+    QRhiVulkan::vkAcquireNextImageKHR': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member PFN_vkQueuePresentKHR
+    QRhiVulkan::vkQueuePresentKHR': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member
+    PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCreateRenderPass2KHR
+    QRhiVulkan::vkCreateRenderPass2KHR': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkGetDeviceFaultInfoEXT
+    QRhiVulkan::vkGetDeviceFaultInfoEXT': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member VkPipelineCache QRhiVulkan::pipelineCache':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkQueryPool QRhiVulkan::timestampQueryPool':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member PFN_vkCmdSetFragmentShadingRateKHR
+    QRhiVulkan::vkCmdSetFragmentShadingRateKHR': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -247,10 +250,10 @@ class QRhiVulkan(QRhiImplementation):
     'ensureCommandPoolForNewFrame', 'ensurePipelineCache',
     'executeBufferHostWritesForSlot', 'executeDeferredReleases',
     'finishActiveReadbacks', 'optimalDepthStencilFormat', 'prepareNewFrame',
-    'prepareUploadSubres', 'printExtraErrorInfo',
-    'recordPrimaryCommandBuffer', 'recordTransitionPassResources',
-    'recreateSwapChain', 'releaseSwapChainResources', 'setAllocationName',
-    'setDefaultScissor', 'setObjectName', 'startPrimaryCommandBuffer',
+    'printExtraErrorInfo', 'recordPrimaryCommandBuffer',
+    'recordTransitionPassResources', 'recreateSwapChain',
+    'releaseSwapChainResources', 'setAllocationName', 'setDefaultScissor',
+    'setObjectName', 'startPrimaryCommandBuffer',
     'startSecondaryCommandBuffer', 'subresUploadByteSize',
     'subresourceBarrier', 'trackedImageBarrier',
     'updateShaderResourceBindings', 'waitCommandCompletion', holds a function
@@ -274,8 +277,9 @@ class QRhiVulkan(QRhiImplementation):
 
     No function of Qt's QRhiVulkan::BufferReadback yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QRhiVulkan::BufferReadback that Python can read are attributes, 3 in all:
-    'activeFrameSlot', 'result', 'byteSize'; see the section 'NAMESPACE'.
+    QRhiVulkan::BufferReadback that Python can read are attributes, 5 in all:
+    'activeFrameSlot', 'result', 'byteSize', 'stagingBuf', 'stagingAlloc';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -283,12 +287,12 @@ class QRhiVulkan(QRhiImplementation):
     - Qt's 'QRhiVulkan::BufferReadback::~BufferReadback()': the destructor:
       Python removes its C++ QRhiVulkan::BufferReadback by it, and has no
       other use for it.
-    - Qt's 'reads the data member VkBuffer
-      QRhiVulkan::BufferReadback::stagingBuf': gives 'VkBuffer', which has no
-      cute class yet.
-    - Qt's 'reads the data member QVkAlloc
-      QRhiVulkan::BufferReadback::stagingAlloc': gives 'void', which has no
-      cute class yet.
+    - Qt's 'writes the data member VkBuffer
+      QRhiVulkan::BufferReadback::stagingBuf': a data member of a type Python
+      has no way to hand over yet.
+    - Qt's 'writes the data member QVkAlloc
+      QRhiVulkan::BufferReadback::stagingAlloc': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -335,6 +339,8 @@ class QRhiVulkan(QRhiImplementation):
     activeFrameSlot = Field()
     result = Field()
     byteSize = Field()
+    stagingBuf = Field()
+    stagingAlloc = Field()
 
     #  Virtual Variables
 
@@ -376,6 +382,30 @@ class QRhiVulkan(QRhiImplementation):
       #  reads the data member quint32 QRhiVulkan::BufferReadback::byteSize
       return self.uglySide.call(
           'ritual_get_10QRhiVulkan14BufferReadback8byteSize',
+      )
+
+    @stagingBuf.GET
+    def _getStagingBuf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkBuffer
+      QRhiVulkan::BufferReadback::stagingBuf'.
+      """
+      #  reads the data member VkBuffer
+      #      QRhiVulkan::BufferReadback::stagingBuf
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan14BufferReadback10stagingBuf',
+      )
+
+    @stagingAlloc.GET
+    def _getStagingAlloc(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QVkAlloc
+      QRhiVulkan::BufferReadback::stagingAlloc'.
+      """
+      #  reads the data member QVkAlloc
+      #      QRhiVulkan::BufferReadback::stagingAlloc
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan14BufferReadback12stagingAlloc',
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,23 +811,19 @@ class QRhiVulkan(QRhiImplementation):
     -----------
 
     No function of Qt's QRhiVulkan::DescriptorPoolData yet. It can be made
-    from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QRhiVulkan::DescriptorPoolData that Python can read are attributes, 2 in
-    all: 'refCount', 'allocedDescSets'; see the section 'NAMESPACE'.
+    from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QRhiVulkan::DescriptorPoolData that Python can read are attributes, 3 in
+    all: 'pool', 'refCount', 'allocedDescSets'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's
-      'QRhiVulkan::DescriptorPoolData::DescriptorPoolData(VkDescriptorPool
-      pool_)': names 'struct VkDescriptorPool_T', which has no cute class
-      yet.
     - Qt's 'QRhiVulkan::DescriptorPoolData::~DescriptorPoolData()': the
       destructor: Python removes its C++ QRhiVulkan::DescriptorPoolData by
       it, and has no other use for it.
-    - Qt's 'reads the data member VkDescriptorPool
-      QRhiVulkan::DescriptorPoolData::pool': gives 'VkDescriptorPool', which
-      has no cute class yet.
+    - Qt's 'writes the data member VkDescriptorPool
+      QRhiVulkan::DescriptorPoolData::pool': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -842,6 +868,7 @@ class QRhiVulkan(QRhiImplementation):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    pool = Field()
     refCount = Field()
     allocedDescSets = Field()
 
@@ -850,6 +877,18 @@ class QRhiVulkan(QRhiImplementation):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pool.GET
+    def _getPool(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkDescriptorPool
+      QRhiVulkan::DescriptorPoolData::pool'.
+      """
+      #  reads the data member VkDescriptorPool
+      #      QRhiVulkan::DescriptorPoolData::pool
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan18DescriptorPoolData4pool',
+      )
 
     @refCount.GET
     def _getRefCount(self) -> int:
@@ -968,6 +1007,33 @@ class QRhiVulkan(QRhiImplementation):
       self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
           'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1ERKS0_',
           self._valueOf(other),
+      ))
+
+    @overload(int)
+    @overload(NoneType)
+    def __init__(self, pool_: Optional[int]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::DescriptorPoolData::DescriptorPoolData(VkDescriptorPool
+      pool_)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-descriptorpooldata.html
+
+      Parameters
+      ----------
+
+      pool_ : Optional[int]
+        The address of a 'struct VkDescriptorPool_T', which no cute class
+        stands for, as a number: an int, passed on as it is. None is passed
+        on as no address.
+      """
+      #  QRhiVulkan::DescriptorPoolData::DescriptorPoolData(VkDescriptorPool
+      #      pool_)
+      self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1EP18VkDescriptorPool_'
+          'T',
+          pool_,
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1212,9 +1278,9 @@ class QRhiVulkan(QRhiImplementation):
 
     No function of Qt's QRhiVulkan::TextureReadback yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QRhiVulkan::TextureReadback that Python can read are attributes, 6 in
-    all: 'activeFrameSlot', 'desc', 'result', 'byteSize', 'rect', 'format';
-    see the section 'NAMESPACE'.
+    QRhiVulkan::TextureReadback that Python can read are attributes, 8 in
+    all: 'activeFrameSlot', 'desc', 'result', 'stagingBuf', 'stagingAlloc',
+    'byteSize', 'rect', 'format'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1222,12 +1288,12 @@ class QRhiVulkan(QRhiImplementation):
     - Qt's 'QRhiVulkan::TextureReadback::~TextureReadback()': the destructor:
       Python removes its C++ QRhiVulkan::TextureReadback by it, and has no
       other use for it.
-    - Qt's 'reads the data member VkBuffer
-      QRhiVulkan::TextureReadback::stagingBuf': gives 'VkBuffer', which has
-      no cute class yet.
-    - Qt's 'reads the data member QVkAlloc
-      QRhiVulkan::TextureReadback::stagingAlloc': gives 'void', which has no
-      cute class yet.
+    - Qt's 'writes the data member VkBuffer
+      QRhiVulkan::TextureReadback::stagingBuf': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member QVkAlloc
+      QRhiVulkan::TextureReadback::stagingAlloc': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -1274,6 +1340,8 @@ class QRhiVulkan(QRhiImplementation):
     activeFrameSlot = Field()
     desc = Field()
     result = Field()
+    stagingBuf = Field()
+    stagingAlloc = Field()
     byteSize = Field()
     rect = Field()
     format = Field()
@@ -1326,6 +1394,30 @@ class QRhiVulkan(QRhiImplementation):
       )
       from . import QRhiReadbackResult
       return QRhiReadbackResult._cuteAt(address)
+
+    @stagingBuf.GET
+    def _getStagingBuf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkBuffer
+      QRhiVulkan::TextureReadback::stagingBuf'.
+      """
+      #  reads the data member VkBuffer
+      #      QRhiVulkan::TextureReadback::stagingBuf
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback10stagingBuf',
+      )
+
+    @stagingAlloc.GET
+    def _getStagingAlloc(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QVkAlloc
+      QRhiVulkan::TextureReadback::stagingAlloc'.
+      """
+      #  reads the data member QVkAlloc
+      #      QRhiVulkan::TextureReadback::stagingAlloc
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback12stagingAlloc',
+      )
 
     @byteSize.GET
     def _getByteSize(self) -> int:
@@ -1579,21 +1671,44 @@ class QRhiVulkan(QRhiImplementation):
   maybeWindow = Field()
   requestedDeviceExtensions = Field()
   importedDevice = Field()
+  physDev = Field()
+  dev = Field()
   gfxQueueFamilyIdx = Field()
   gfxQueueIdx = Field()
+  gfxQueue = Field()
   timestampValidBits = Field()
   importedAllocator = Field()
+  allocator = Field()
+  f = Field()
+  df = Field()
   rhiFlags = Field()
   ubufAlign = Field()
   texbufAlign = Field()
   deviceLost = Field()
   releaseCachedResourcesCalledBeforeFrameStart = Field()
+  vkSetDebugUtilsObjectNameEXT = Field()
+  vkCmdBeginDebugUtilsLabelEXT = Field()
+  vkCmdEndDebugUtilsLabelEXT = Field()
+  vkCmdInsertDebugUtilsLabelEXT = Field()
+  vkCreateSwapchainKHR = Field()
+  vkDestroySwapchainKHR = Field()
+  vkGetSwapchainImagesKHR = Field()
+  vkAcquireNextImageKHR = Field()
+  vkQueuePresentKHR = Field()
+  vkGetPhysicalDeviceSurfaceCapabilitiesKHR = Field()
+  vkGetPhysicalDeviceSurfaceFormatsKHR = Field()
+  vkGetPhysicalDeviceSurfacePresentModesKHR = Field()
+  vkCreateRenderPass2KHR = Field()
+  vkGetDeviceFaultInfoEXT = Field()
+  pipelineCache = Field()
+  timestampQueryPool = Field()
   timestampQueryPoolMap = Field()
   clipCorrectMatrix = Field()
   currentSwapChain = Field()
   nativeHandlesStruct = Field()
   driverInfoStruct = Field()
   releaseQueue = Field()
+  vkCmdSetFragmentShadingRateKHR = Field()
 
   #  Virtual Variables
 
@@ -1645,6 +1760,22 @@ class QRhiVulkan(QRhiImplementation):
     #  reads the data member bool QRhiVulkan::importedDevice
     return self.uglySide.call('ritual_get_10QRhiVulkan14importedDevice')
 
+  @physDev.GET
+  def _getPhysDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkPhysicalDevice QRhiVulkan::physDev'.
+    """
+    #  reads the data member VkPhysicalDevice QRhiVulkan::physDev
+    return self.uglySide.call('ritual_get_10QRhiVulkan7physDev')
+
+  @dev.GET
+  def _getDev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDevice QRhiVulkan::dev'.
+    """
+    #  reads the data member VkDevice QRhiVulkan::dev
+    return self.uglySide.call('ritual_get_10QRhiVulkan3dev')
+
   @gfxQueueFamilyIdx.GET
   def _getGfxQueueFamilyIdx(self) -> int:
     """
@@ -1661,6 +1792,14 @@ class QRhiVulkan(QRhiImplementation):
     #  reads the data member quint32 QRhiVulkan::gfxQueueIdx
     return self.uglySide.call('ritual_get_10QRhiVulkan11gfxQueueIdx')
 
+  @gfxQueue.GET
+  def _getGfxQueue(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkQueue QRhiVulkan::gfxQueue'.
+    """
+    #  reads the data member VkQueue QRhiVulkan::gfxQueue
+    return self.uglySide.call('ritual_get_10QRhiVulkan8gfxQueue')
+
   @timestampValidBits.GET
   def _getTimestampValidBits(self) -> int:
     """
@@ -1676,6 +1815,30 @@ class QRhiVulkan(QRhiImplementation):
     """
     #  reads the data member bool QRhiVulkan::importedAllocator
     return self.uglySide.call('ritual_get_10QRhiVulkan17importedAllocator')
+
+  @allocator.GET
+  def _getAllocator(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVkAllocator QRhiVulkan::allocator'.
+    """
+    #  reads the data member QVkAllocator QRhiVulkan::allocator
+    return self.uglySide.call('ritual_get_10QRhiVulkan9allocator')
+
+  @f.GET
+  def _getF(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVulkanFunctions * QRhiVulkan::f'.
+    """
+    #  reads the data member QVulkanFunctions * QRhiVulkan::f
+    return self.uglySide.call('ritual_get_10QRhiVulkan1f')
+
+  @df.GET
+  def _getDf(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QVulkanDeviceFunctions * QRhiVulkan::df'.
+    """
+    #  reads the data member QVulkanDeviceFunctions * QRhiVulkan::df
+    return self.uglySide.call('ritual_get_10QRhiVulkan2df')
 
   @rhiFlags.GET
   def _getRhiFlags(self) -> QRhi.Flags:
@@ -1721,6 +1884,188 @@ class QRhiVulkan(QRhiImplementation):
         'ritual_get_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameSt'
         'art',
     )
+
+  @vkSetDebugUtilsObjectNameEXT.GET
+  def _getVkSetDebugUtilsObjectNameEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkSetDebugUtilsObjectNameEXT
+    QRhiVulkan::vkSetDebugUtilsObjectNameEXT'.
+    """
+    #  reads the data member PFN_vkSetDebugUtilsObjectNameEXT
+    #      QRhiVulkan::vkSetDebugUtilsObjectNameEXT
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan28vkSetDebugUtilsObjectNameEXT',
+    )
+
+  @vkCmdBeginDebugUtilsLabelEXT.GET
+  def _getVkCmdBeginDebugUtilsLabelEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCmdBeginDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT'.
+    """
+    #  reads the data member PFN_vkCmdBeginDebugUtilsLabelEXT
+    #      QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan28vkCmdBeginDebugUtilsLabelEXT',
+    )
+
+  @vkCmdEndDebugUtilsLabelEXT.GET
+  def _getVkCmdEndDebugUtilsLabelEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCmdEndDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdEndDebugUtilsLabelEXT'.
+    """
+    #  reads the data member PFN_vkCmdEndDebugUtilsLabelEXT
+    #      QRhiVulkan::vkCmdEndDebugUtilsLabelEXT
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan26vkCmdEndDebugUtilsLabelEXT',
+    )
+
+  @vkCmdInsertDebugUtilsLabelEXT.GET
+  def _getVkCmdInsertDebugUtilsLabelEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCmdInsertDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT'.
+    """
+    #  reads the data member PFN_vkCmdInsertDebugUtilsLabelEXT
+    #      QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan29vkCmdInsertDebugUtilsLabelEXT',
+    )
+
+  @vkCreateSwapchainKHR.GET
+  def _getVkCreateSwapchainKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCreateSwapchainKHR
+    QRhiVulkan::vkCreateSwapchainKHR'.
+    """
+    #  reads the data member PFN_vkCreateSwapchainKHR
+    #      QRhiVulkan::vkCreateSwapchainKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan20vkCreateSwapchainKHR',
+    )
+
+  @vkDestroySwapchainKHR.GET
+  def _getVkDestroySwapchainKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkDestroySwapchainKHR
+    QRhiVulkan::vkDestroySwapchainKHR'.
+    """
+    #  reads the data member PFN_vkDestroySwapchainKHR
+    #      QRhiVulkan::vkDestroySwapchainKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan21vkDestroySwapchainKHR',
+    )
+
+  @vkGetSwapchainImagesKHR.GET
+  def _getVkGetSwapchainImagesKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetSwapchainImagesKHR
+    QRhiVulkan::vkGetSwapchainImagesKHR'.
+    """
+    #  reads the data member PFN_vkGetSwapchainImagesKHR
+    #      QRhiVulkan::vkGetSwapchainImagesKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan23vkGetSwapchainImagesKHR',
+    )
+
+  @vkAcquireNextImageKHR.GET
+  def _getVkAcquireNextImageKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkAcquireNextImageKHR
+    QRhiVulkan::vkAcquireNextImageKHR'.
+    """
+    #  reads the data member PFN_vkAcquireNextImageKHR
+    #      QRhiVulkan::vkAcquireNextImageKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan21vkAcquireNextImageKHR',
+    )
+
+  @vkQueuePresentKHR.GET
+  def _getVkQueuePresentKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkQueuePresentKHR
+    QRhiVulkan::vkQueuePresentKHR'.
+    """
+    #  reads the data member PFN_vkQueuePresentKHR
+    #      QRhiVulkan::vkQueuePresentKHR
+    return self.uglySide.call('ritual_get_10QRhiVulkan17vkQueuePresentKHR')
+
+  @vkGetPhysicalDeviceSurfaceCapabilitiesKHR.GET
+  def _getVkGetPhysicalDeviceSurfaceCapabilitiesKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR'.
+    """
+    #  reads the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    #      QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan41vkGetPhysicalDeviceSurfaceCapabilitiesKHR',
+    )
+
+  @vkGetPhysicalDeviceSurfaceFormatsKHR.GET
+  def _getVkGetPhysicalDeviceSurfaceFormatsKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR'.
+    """
+    #  reads the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    #      QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan36vkGetPhysicalDeviceSurfaceFormatsKHR',
+    )
+
+  @vkGetPhysicalDeviceSurfacePresentModesKHR.GET
+  def _getVkGetPhysicalDeviceSurfacePresentModesKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR'.
+    """
+    #  reads the data member PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
+    #      QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan41vkGetPhysicalDeviceSurfacePresentModesKHR',
+    )
+
+  @vkCreateRenderPass2KHR.GET
+  def _getVkCreateRenderPass2KHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCreateRenderPass2KHR
+    QRhiVulkan::vkCreateRenderPass2KHR'.
+    """
+    #  reads the data member PFN_vkCreateRenderPass2KHR
+    #      QRhiVulkan::vkCreateRenderPass2KHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan22vkCreateRenderPass2KHR',
+    )
+
+  @vkGetDeviceFaultInfoEXT.GET
+  def _getVkGetDeviceFaultInfoEXT(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkGetDeviceFaultInfoEXT
+    QRhiVulkan::vkGetDeviceFaultInfoEXT'.
+    """
+    #  reads the data member PFN_vkGetDeviceFaultInfoEXT
+    #      QRhiVulkan::vkGetDeviceFaultInfoEXT
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan23vkGetDeviceFaultInfoEXT',
+    )
+
+  @pipelineCache.GET
+  def _getPipelineCache(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkPipelineCache QRhiVulkan::pipelineCache'.
+    """
+    #  reads the data member VkPipelineCache QRhiVulkan::pipelineCache
+    return self.uglySide.call('ritual_get_10QRhiVulkan13pipelineCache')
+
+  @timestampQueryPool.GET
+  def _getTimestampQueryPool(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkQueryPool QRhiVulkan::timestampQueryPool'.
+    """
+    #  reads the data member VkQueryPool QRhiVulkan::timestampQueryPool
+    return self.uglySide.call('ritual_get_10QRhiVulkan18timestampQueryPool')
 
   @timestampQueryPoolMap.GET
   def _getTimestampQueryPoolMap(self) -> QBitArray:
@@ -1803,6 +2148,18 @@ class QRhiVulkan(QRhiImplementation):
     #      QRhiVulkan::releaseQueue
     address = self.uglySide.call('ritual_get_10QRhiVulkan12releaseQueue')
     return QList[QRhiVulkan.DeferredReleaseEntry]._cuteInside(address, self)
+
+  @vkCmdSetFragmentShadingRateKHR.GET
+  def _getVkCmdSetFragmentShadingRateKHR(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFN_vkCmdSetFragmentShadingRateKHR
+    QRhiVulkan::vkCmdSetFragmentShadingRateKHR'.
+    """
+    #  reads the data member PFN_vkCmdSetFragmentShadingRateKHR
+    #      QRhiVulkan::vkCmdSetFragmentShadingRateKHR
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR',
+    )
 
   @overload(QRhiNativeHandles)
   @overload(NoneType)
@@ -2360,6 +2717,145 @@ class QRhiVulkan(QRhiImplementation):
         'ritual_ZN10QRhiVulkan19setGraphicsPipelineEP17QRhiCommandBufferP20'
         'QRhiGraphicsPipeline',
         self._addressOf(cb), self._addressOf(ps),
+    )
+
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, int)
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, NoneType)
+  @overload(QRhiCommandBuffer, NoneType, int, int)
+  @overload(QRhiCommandBuffer, NoneType, int, NoneType)
+  @overload(NoneType, QRhiShaderResourceBindings, int, int)
+  @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  def setShaderResources(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      srb: Optional[QRhiShaderResourceBindings],
+      dynamicOffsetCount: int,
+      dynamicOffsets: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiVulkan::setShaderResources(QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhivulkan.html#setShaderResources
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dynamicOffsetCount : int
+      Passed on as it is.
+
+    dynamicOffsets : Optional[int]
+      The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QRhiVulkan::setShaderResources(QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+    self.uglySide.call(
+        'ritual_ZN10QRhiVulkan18setShaderResourcesEP17QRhiCommandBufferP26Q'
+        'RhiShaderResourceBindingsiPKSt4pairIijE',
+        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
+        dynamicOffsets,
+    )
+
+  @overload(
+      QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, int, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, NoneType, int, QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  def setVertexInput(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      startBinding: int,
+      bindingCount: int,
+      bindings: Optional[int],
+      indexBuf: Optional[QRhiBuffer],
+      indexOffset: int,
+      indexFormat: QRhiCommandBuffer.IndexFormat,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiVulkan::setVertexInput(QRhiCommandBuffer *cb, int
+    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
+    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhivulkan.html#setVertexInput
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    startBinding : int
+      Passed on as it is.
+
+    bindingCount : int
+      Passed on as it is.
+
+    bindings : Optional[int]
+      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    indexOffset : int
+      Passed on as it is.
+
+    indexFormat : QRhiCommandBuffer.IndexFormat
+      Passed on as its number.
+    """
+    #  void QRhiVulkan::setVertexInput(QRhiCommandBuffer *cb, int
+    #      startBinding, int bindingCount, const
+    #      QRhiCommandBuffer::VertexInput *bindings, QRhiBuffer *indexBuf,
+    #      quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)
+    self.uglySide.call(
+        'ritual_ZN10QRhiVulkan14setVertexInputEP17QRhiCommandBufferiiPKSt4p'
+        'airIP10QRhiBufferjES4_jNS0_11IndexFormatE',
+        self._addressOf(cb), startBinding, bindingCount, bindings,
+        self._addressOf(indexBuf), indexOffset, indexFormat.value,
     )
 
   @overload(QRhiCommandBuffer, QRhiViewport)
@@ -3897,6 +4393,88 @@ class QRhiVulkan(QRhiImplementation):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload(
+      QVkTexture, int, int, QRhiTextureSubresourceUploadDescription, object,
+      int,
+  )
+  @overload(
+      QVkTexture, int, int, QRhiTextureSubresourceUploadDescription, object,
+      NoneType,
+  )
+  @overload(
+      NoneType, int, int, QRhiTextureSubresourceUploadDescription, object,
+      int,
+  )
+  @overload(
+      NoneType, int, int, QRhiTextureSubresourceUploadDescription, object,
+      NoneType,
+  )
+  def prepareUploadSubres(
+      self,
+      texD: Optional[QVkTexture],
+      layer: int,
+      level: int,
+      subresDesc: QRhiTextureSubresourceUploadDescription,
+      mp: object,
+      copyInfos: Optional[int],
+  ) -> int:
+    """
+    Calls Qt's 'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int
+    layer, int level, const QRhiTextureSubresourceUploadDescription
+    &subresDesc, size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkan.html#prepareUploadSubres
+
+    Parameters
+    ----------
+
+    texD : Optional[QVkTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    layer : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    subresDesc : QRhiTextureSubresourceUploadDescription
+      Passed on as a value: Qt reads the C++
+      QRhiTextureSubresourceUploadDescription, which stays Python's own.
+
+    mp : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    copyInfos : Optional[int]
+      The address of a 'QRhiVulkan::BufferImageCopyList', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'curOfs', in that order.
+    """
+    #  void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer, int
+    #      level, const QRhiTextureSubresourceUploadDescription &subresDesc,
+    #      size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)
+    mp = self._memoryOf(mp, None, True)
+    curOfs = ctypes.c_size_t()
+    self.uglySide.call(
+        'ritual_ZN10QRhiVulkan19prepareUploadSubresEP10QVkTextureiiRK39QRhi'
+        'TextureSubresourceUploadDescriptionPmPvP15QVarLengthArrayI17VkBuff'
+        'erImageCopyLx16EE',
+        self._addressOf(texD), layer, level, self._valueOf(subresDesc),
+        ctypes.addressof(curOfs), mp[0], copyInfos,
+    )
+    return curOfs.value
+
   @overload(QVkCommandBuffer)
   @overload(NoneType)
   def enqueueTransitionPassResources(
@@ -4501,21 +5079,6 @@ class QRhiVulkan(QRhiImplementation):
         "taken.")
 
   @staticmethod
-  def prepareUploadSubres(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer,
-    int level, const QRhiTextureSubresourceUploadDescription &subresDesc,
-    size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiVulkan.prepareUploadSubres' has no cute function yet. Qt's "
-        "'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer, "
-        "int level, const QRhiTextureSubresourceUploadDescription "
-        "&subresDesc, size_t *curOfs, void *mp, BufferImageCopyList "
-        "*copyInfos)': names 'void', which has no cute class yet.")
-
-  @staticmethod
   def printExtraErrorInfo(*__, **_) -> Never:
     """
     Qt's 'void QRhiVulkan::printExtraErrorInfo(VkResult err)': takes a type
@@ -4686,8 +5249,8 @@ class QRhiVulkan(QRhiImplementation):
     image, VkImageLayout oldLayout, VkImageLayout newLayout, VkAccessFlags
     srcAccess, VkAccessFlags dstAccess, VkPipelineStageFlags srcStage,
     VkPipelineStageFlags dstStage, int startLayer, int layerCount, int
-    startLevel, int levelCount)': names 'struct VkImage_T', which has no cute
-    class yet.
+    startLevel, int levelCount)': takes a type Python has no way to hand over
+    yet.
     """
     raise NotImplementedError(
         "'QRhiVulkan.subresourceBarrier' has no cute function yet. Qt's "
@@ -4696,7 +5259,7 @@ class QRhiVulkan(QRhiImplementation):
         "VkAccessFlags srcAccess, VkAccessFlags dstAccess, "
         "VkPipelineStageFlags srcStage, VkPipelineStageFlags dstStage, int "
         "startLayer, int layerCount, int startLevel, int levelCount)': "
-        "names 'struct VkImage_T', which has no cute class yet.")
+        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def trackedImageBarrier(*__, **_) -> Never:

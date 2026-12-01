@@ -14,9 +14,7 @@
     "ritual_ZN16QGrpcCallOptions4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK16QGrpcCallOptions15deadlineTimeoutEv": [
-      "address", "address"
-    ],
+    "ritual_ZNK16QGrpcCallOptions15deadlineTimeoutEv": ["address", "address"],
     "ritual_ZN16QGrpcCallOptions18setDeadlineTimeoutENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE": [
       "address", "address", "long long"
     ],

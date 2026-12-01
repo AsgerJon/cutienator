@@ -21,7 +21,8 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QFontEngine, QPaintEngineExPrivate
 
@@ -29,15 +30,18 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRect
-  from ..QtGui import QBrush, QVectorPath
-  from . import QOpenGL2PEXVertexArray, QOpenGLRect
+  from ..QtGui import QBrush, QPaintEngineEx, QVectorPath
+  from . import QOpenGL2PEXVertexArray, QOpenGL2PaintEngineEx
+  from . import QOpenGLEngineShaderManager, QOpenGLRect
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
   QOpenGL2PEXVertexArray = WAIT['QOpenGL2PEXVertexArray']
+  QOpenGL2PaintEngineEx = WAIT['QOpenGL2PaintEngineEx']
   QOpenGLRect = WAIT['QOpenGLRect']
+  QPaintEngineEx = WAIT['QPaintEngineEx']
   QRect = WAIT['QRect']
   QVectorPath = WAIT['QVectorPath']
 
@@ -59,16 +63,17 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   -----------
 
   Every function of Qt's QOpenGL2PaintEngineExPrivate that has a ritual and
-  that Python can call so far, 19 names in all: 'updateMatrix',
-  'updateCompositionMode', 'activateTextureUnit', 'resetGLState',
-  'uploadData', 'drawVertexArrays', 'composite',
-  'fillStencilWithVertexArray', 'setBrush', 'useSimpleShader', 'clearClip',
-  'writeClip', 'resetClipIfNeeded', 'updateClipScissorTest', 'setScissor',
-  'regenerateClip', 'systemStateChanged', 'setVertexAttribArrayEnabled',
-  'syncGlState'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 33 in
-  all: 'funcs', 'shaderManager', 'device', 'width', 'height',
+  that Python can call so far, 25 names in all: 'q_func',
+  'updateBrushUniforms', 'updateMatrix', 'updateCompositionMode',
+  'activateTextureUnit', 'resetGLState', 'uploadData', 'uploadIndexData',
+  'drawVertexArrays', 'composite', 'fillStencilWithVertexArray', 'setBrush',
+  'useSimpleShader', 'clearClip', 'writeClip', 'resetClipIfNeeded',
+  'updateClipScissorTest', 'setScissor', 'regenerateClip',
+  'systemStateChanged', 'setVertexAttribArrayEnabled', 'syncGlState',
+  'shaderManagerForEngine', 'getData', 'cleanupVectorPath'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 34 in
+  all: 'funcs', 'q', 'shaderManager', 'device', 'width', 'height',
   'glyphCacheFormat', 'matrixDirty', 'compositionModeDirty',
   'brushTextureDirty', 'brushUniformsDirty', 'opacityUniformDirty',
   'matrixUniformDirty', 'stencilClean', 'useSystemClip',
@@ -82,33 +87,16 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOpenGL2PaintEngineEx *QOpenGL2PaintEngineExPrivate::q_func()':
-    gives 'QOpenGL2PaintEngineEx', which has no cute class yet.
   - Qt's 'const QOpenGL2PaintEngineEx *QOpenGL2PaintEngineExPrivate::q_func()
-    const': gives 'QOpenGL2PaintEngineEx', which has no cute class yet.
-  - Qt's 'QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate(
-    QOpenGL2PaintEngineEx *q_ptr)': names 'QOpenGL2PaintEngineEx', which has
-    no cute class yet.
+    const': takes in Python what 'QOpenGL2PaintEngineEx
+    *QOpenGL2PaintEngineExPrivate::q_func()' takes.
   - Qt's 'QOpenGL2PaintEngineExPrivate::~QOpenGL2PaintEngineExPrivate()': the
     destructor: Python never removes a C++ QOpenGL2PaintEngineExPrivate.
-  - Qt's 'bool QOpenGL2PaintEngineExPrivate::uploadIndexData(const void
-    *data, GLenum indexValueType, GLuint count)': names 'void', which has no
-    cute class yet.
   - Qt's 'void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode
     newMode)': names the enum 'EngineMode', whose class cannot be named here.
   - Qt's 'GLuint QOpenGL2PaintEngineExPrivate::location(const
     QOpenGLEngineShaderManager::Uniform uniform)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'QOpenGLEngineShaderManager
-    *QOpenGL2PaintEngineExPrivate::shaderManagerForEngine(
-    QOpenGL2PaintEngineEx *engine)': names 'QOpenGL2PaintEngineEx', which has
-    no cute class yet.
-  - Qt's 'QOpenGL2PaintEngineExPrivate
-    *QOpenGL2PaintEngineExPrivate::getData(QOpenGL2PaintEngineEx *engine)':
-    names 'QOpenGL2PaintEngineEx', which has no cute class yet.
-  - Qt's 'reads the data member QOpenGL2PaintEngineEx *
-    QOpenGL2PaintEngineExPrivate::q': gives 'QOpenGL2PaintEngineEx', which
-    has no cute class yet.
   - Qt's 'reads the data member EngineMode
     QOpenGL2PaintEngineExPrivate::mode': gives the enum 'EngineMode', whose
     class cannot be named here.
@@ -116,10 +104,11 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   What has no ritual
   ------------------
 
-  13 of the 43 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 leans on
+  11 of the 43 functions Qt declares: 4 leans on
   'QOpenGL2PaintEngineExPrivate; 2 a template; 2 cannot be called and cannot
-  be called through the meta-object and cannot be copied.
+  be called through the meta-object and cannot be copied; 2 leans on 'void
+  QOpenGL2PaintEngineExPrivate; 1 Qt's library has no name for it, and its
+  code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -133,12 +122,11 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     is as in C++.
   - Python never removes the C++ QOpenGL2PaintEngineExPrivate.
   - Each name of Qt's QOpenGL2PaintEngineExPrivate that has no cute function
-    yet, '__init__', 'bindTexture', 'cleanupVectorPath', 'drawCachedGlyphs',
-    'drawPixmapFragments', 'drawTexture', 'fill', 'getData', 'location',
-    'prepareForCachedGlyphDraw', 'prepareForDraw', 'shaderManagerForEngine',
-    'stroke', 'transferMode', 'updateBrushTexture', 'updateBrushUniforms',
-    'updateTexture', 'uploadIndexData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'bindTexture', 'drawCachedGlyphs', 'drawPixmapFragments',
+    'drawTexture', 'fill', 'location', 'prepareForCachedGlyphDraw',
+    'prepareForDraw', 'stroke', 'transferMode', 'updateBrushTexture',
+    'updateTexture', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGL2PaintEngineExPrivate, each a class in
@@ -168,6 +156,120 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(QOpenGL2PaintEngineEx)
+  @overload(NoneType)
+  def shaderManagerForEngine(
+      engine: Optional[QOpenGL2PaintEngineEx],
+  ) -> Optional[QOpenGLEngineShaderManager]:
+    """
+    Calls Qt's 'QOpenGLEngineShaderManager
+    *QOpenGL2PaintEngineExPrivate::shaderManagerForEngine(
+    QOpenGL2PaintEngineEx *engine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+
+    Parameters
+    ----------
+
+    engine : Optional[QOpenGL2PaintEngineEx]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QOpenGLEngineShaderManager]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpenGLEngineShaderManager
+    #      *QOpenGL2PaintEngineExPrivate::shaderManagerForEngine(
+    #      QOpenGL2PaintEngineEx *engine)
+    address = Rituals.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate22shaderManagerForEngineEP2'
+        '1QOpenGL2PaintEngineEx',
+        CuteMixin._addressOf(engine),
+    )
+    from . import QOpenGLEngineShaderManager
+    return QOpenGLEngineShaderManager._cuteAt(address)
+
+  @staticmethod
+  @overload(QOpenGL2PaintEngineEx)
+  @overload(NoneType)
+  def getData(
+      engine: Optional[QOpenGL2PaintEngineEx],
+  ) -> Optional[QOpenGL2PaintEngineExPrivate]:
+    """
+    Calls Qt's 'QOpenGL2PaintEngineExPrivate
+    *QOpenGL2PaintEngineExPrivate::getData(QOpenGL2PaintEngineEx *engine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#getData
+
+    Parameters
+    ----------
+
+    engine : Optional[QOpenGL2PaintEngineEx]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QOpenGL2PaintEngineExPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpenGL2PaintEngineExPrivate
+    #      *QOpenGL2PaintEngineExPrivate::getData(QOpenGL2PaintEngineEx
+    #      *engine)
+    address = Rituals.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate7getDataEP21QOpenGL2PaintEn'
+        'gineEx',
+        CuteMixin._addressOf(engine),
+    )
+    return QOpenGL2PaintEngineExPrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(QPaintEngineEx, object)
+  @overload(NoneType, object)
+  def cleanupVectorPath(
+      engine: Optional[QPaintEngineEx],
+      data: object,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QOpenGL2PaintEngineExPrivate::cleanupVectorPath(QPaintEngineEx *engine,
+    void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+
+    Parameters
+    ----------
+
+    engine : Optional[QPaintEngineEx]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::cleanupVectorPath(QPaintEngineEx
+    #      *engine, void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    Rituals.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate17cleanupVectorPathEP14QPai'
+        'ntEngineExPv',
+        CuteMixin._addressOf(engine), data[0],
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +277,13 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGL2PaintEngineExPrivate'
+
+  #  What C++ makes a QOpenGL2PaintEngineExPrivate of, unasked, where a
+  #  QOpenGL2PaintEngineExPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QOpenGL2PaintEngineExPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QOpenGL2PaintEngineEx',)
 
   #  A C++ QOpenGL2PaintEngineExPrivate Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -192,6 +301,7 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   funcs = Field()
+  q = Field()
   shaderManager = Field()
   device = Field()
   width = Field()
@@ -247,6 +357,20 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     )
     from ..QtGui import QOpenGLExtensions
     return QOpenGLExtensions._cuteInside(address, self)
+
+  @q.GET
+  def _getQ(self) -> Optional[QOpenGL2PaintEngineEx]:
+    """
+    Reads Qt's data member 'QOpenGL2PaintEngineEx *
+    QOpenGL2PaintEngineExPrivate::q'.
+    """
+    #  reads the data member QOpenGL2PaintEngineEx *
+    #      QOpenGL2PaintEngineExPrivate::q
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate1q',
+    )
+    from . import QOpenGL2PaintEngineEx
+    return QOpenGL2PaintEngineEx._cuteAt(address)
 
   @shaderManager.GET
   def _getShaderManager(self) -> Optional[QOpenGLEngineShaderManager]:
@@ -688,6 +812,23 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     self.uglySide.call(
         'ritual_set_28QOpenGL2PaintEngineExPrivate5funcs',
         self._valueOf(value),
+    )
+
+  @q.SET
+  def _setQ(self, value: QOpenGL2PaintEngineEx) -> None:
+    """
+    Writes Qt's data member 'QOpenGL2PaintEngineEx *
+    QOpenGL2PaintEngineExPrivate::q'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGL2PaintEngineEx
+    if not isinstance(value, (QOpenGL2PaintEngineEx, NoneType)):
+      raise TypeException('q', value, QOpenGL2PaintEngineEx, NoneType)
+    #  writes the data member QOpenGL2PaintEngineEx *
+    #      QOpenGL2PaintEngineExPrivate::q
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate1q',
+        self._addressOf(value),
     )
 
   @shaderManager.SET
@@ -1266,19 +1407,30 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QOpenGL2PaintEngineEx)
+  @overload(NoneType)
+  def __init__(self, q_ptr: Optional[QOpenGL2PaintEngineEx]) -> None:
     """
-    Qt's 'QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate(
-    QOpenGL2PaintEngineEx *q_ptr)': names 'QOpenGL2PaintEngineEx', which has
-    no cute class yet.
+    Notes what was given, for Qt's
+    'QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate(
+    QOpenGL2PaintEngineEx *q_ptr)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+
+    Parameters
+    ----------
+
+    q_ptr : Optional[QOpenGL2PaintEngineEx]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.__init__' has no cute function yet. "
-        "Qt's "
-        "'QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate(QOpenGL"
-        "2PaintEngineEx *q_ptr)': names 'QOpenGL2PaintEngineEx', which has "
-        "no cute class yet.")
+    #  QOpenGL2PaintEngineExPrivate::QOpenGL2PaintEngineExPrivate(
+    #      QOpenGL2PaintEngineEx *q_ptr)
+    self._noteCreation(QOpenGL2PaintEngineExPrivate, lambda: Rituals.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivateC1EP21QOpenGL2PaintEngineEx',
+        self._addressOf(q_ptr),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1299,6 +1451,40 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def q_func(self) -> Optional[QOpenGL2PaintEngineEx]:
+    """
+    Calls Qt's 'QOpenGL2PaintEngineEx
+    *QOpenGL2PaintEngineExPrivate::q_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#q_func
+
+    Returns
+    -------
+
+    Optional[QOpenGL2PaintEngineEx]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpenGL2PaintEngineEx *QOpenGL2PaintEngineExPrivate::q_func()
+    address = self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate6q_funcEv',
+    )
+    from . import QOpenGL2PaintEngineEx
+    return QOpenGL2PaintEngineEx._cuteAt(address)
+
+  def updateBrushUniforms(self) -> None:
+    """
+    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::updateBrushUniforms()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+    """
+    #  void QOpenGL2PaintEngineExPrivate::updateBrushUniforms()
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate19updateBrushUniformsEv',
+    )
 
   def updateMatrix(self) -> None:
     """
@@ -1358,8 +1544,8 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         'ritual_ZN28QOpenGL2PaintEngineExPrivate12resetGLStateEv',
     )
 
-  @overload(int, list, int)
-  def uploadData(self, arrayIndex: int, data: list, count: int) -> None:
+  @overload(int, object, int)
+  def uploadData(self, arrayIndex: int, data: object, count: int) -> None:
     """
     Calls Qt's 'void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int
     arrayIndex, const GLfloat *data, GLuint count)'.
@@ -1373,64 +1559,60 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     arrayIndex : int
       Passed on as it is.
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     count : int
       Passed on as it is.
     """
     #  void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int arrayIndex,
     #      const GLfloat *data, GLuint count)
-    data = (ctypes.c_float * len(data))(*data)
+    data = self._memoryOf(data, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN28QOpenGL2PaintEngineExPrivate10uploadDataEjPKfj',
-        arrayIndex, ctypes.addressof(data), count,
+        arrayIndex, data[0], count,
     )
 
-  @overload(list, int, int)
-  def drawVertexArrays(
+  @overload(object, int, int)
+  def uploadIndexData(
       self,
-      data: list,
-      stopCount: int,
-      primitive: int,
-  ) -> int:
+      data: object,
+      indexValueType: int,
+      count: int,
+  ) -> bool:
     """
-    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const
-    float *data, int *stops, int stopCount, GLenum primitive)'.
+    Calls Qt's 'bool QOpenGL2PaintEngineExPrivate::uploadIndexData(const void
+    *data, GLenum indexValueType, GLuint count)'.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#drawVertexArrays
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#uploadIndexData
 
     Parameters
     ----------
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
 
-    stopCount : int
+    indexValueType : int
       Passed on as it is.
 
-    primitive : int
+    count : int
       Passed on as it is.
-
-    Returns
-    -------
-
-    int
-      What Qt left in 'stops', in that order.
     """
-    #  void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float *data,
-    #      int *stops, int stopCount, GLenum primitive)
-    data = (ctypes.c_float * len(data))(*data)
-    stops = ctypes.c_int()
-    self.uglySide.call(
-        'ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysEPKfPiij',
-        ctypes.addressof(data), ctypes.addressof(stops), stopCount,
-        primitive,
+    #  bool QOpenGL2PaintEngineExPrivate::uploadIndexData(const void *data,
+    #      GLenum indexValueType, GLuint count)
+    data = self._memoryOf(data, None, False)
+    return self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate15uploadIndexDataEPKvjj',
+        data[0], indexValueType, count,
     )
-    return stops.value
 
   @overload(QOpenGL2PEXVertexArray, int)
   def drawVertexArrays(
@@ -1464,6 +1646,52 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         self._addressOf(vertexArray), primitive,
     )
 
+  @overload(object, int, int)
+  def drawVertexArrays(
+      self,
+      data: object,
+      stopCount: int,
+      primitive: int,
+  ) -> int:
+    """
+    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const
+    float *data, int *stops, int stopCount, GLenum primitive)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#drawVertexArrays
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    stopCount : int
+      Passed on as it is.
+
+    primitive : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'stops', in that order.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float *data,
+    #      int *stops, int stopCount, GLenum primitive)
+    data = self._memoryOf(data, ctypes.c_float, False)
+    stops = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysEPKfPiij',
+        data[0], ctypes.addressof(stops), stopCount, primitive,
+    )
+    return stops.value
+
   @overload(QOpenGLRect)
   def composite(self, boundingRect: QOpenGLRect) -> None:
     """
@@ -1486,63 +1714,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         'ritual_ZN28QOpenGL2PaintEngineExPrivate9compositeERK11QOpenGLRect',
         self._valueOf(boundingRect),
     )
-
-  @overload(list, int, int, QOpenGLRect, StencilFillMode)
-  def fillStencilWithVertexArray(
-      self,
-      data: list,
-      count: int,
-      stopCount: int,
-      bounds: QOpenGLRect,
-      mode: StencilFillMode,
-  ) -> int:
-    """
-    Calls Qt's 'void
-    QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const float
-    *data, int count, int *stops, int stopCount, const QOpenGLRect &bounds,
-    StencilFillMode mode)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
-
-    Parameters
-    ----------
-
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-
-    stopCount : int
-      Passed on as it is.
-
-    bounds : QOpenGLRect
-      Passed on as a value: Qt reads the C++ QOpenGLRect, which stays
-      Python's own.
-
-    mode : StencilFillMode
-      Passed on as its number.
-
-    Returns
-    -------
-
-    int
-      What Qt left in 'stops', in that order.
-    """
-    #  void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const
-    #      float *data, int count, int *stops, int stopCount, const
-    #      QOpenGLRect &bounds, StencilFillMode mode)
-    data = (ctypes.c_float * len(data))(*data)
-    stops = ctypes.c_int()
-    self.uglySide.call(
-        'ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArra'
-        'yEPKfiPiiRK11QOpenGLRectNS_15StencilFillModeE',
-        ctypes.addressof(data), count, ctypes.addressof(stops), stopCount,
-        self._valueOf(bounds), mode.value,
-    )
-    return stops.value
 
   @overload(QOpenGL2PEXVertexArray, bool)
   def fillStencilWithVertexArray(
@@ -1575,6 +1746,66 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         'yER22QOpenGL2PEXVertexArrayb',
         self._addressOf(vertexArray), useWindingFill,
     )
+
+  @overload(object, int, int, QOpenGLRect, StencilFillMode)
+  def fillStencilWithVertexArray(
+      self,
+      data: object,
+      count: int,
+      stopCount: int,
+      bounds: QOpenGLRect,
+      mode: StencilFillMode,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const float
+    *data, int count, int *stops, int stopCount, const QOpenGLRect &bounds,
+    StencilFillMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+
+    stopCount : int
+      Passed on as it is.
+
+    bounds : QOpenGLRect
+      Passed on as a value: Qt reads the C++ QOpenGLRect, which stays
+      Python's own.
+
+    mode : StencilFillMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'stops', in that order.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const
+    #      float *data, int count, int *stops, int stopCount, const
+    #      QOpenGLRect &bounds, StencilFillMode mode)
+    data = self._memoryOf(data, ctypes.c_float, False)
+    stops = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArra'
+        'yEPKfiPiiRK11QOpenGLRectNS_15StencilFillModeE',
+        data[0], count, ctypes.addressof(stops), stopCount,
+        self._valueOf(bounds), mode.value,
+    )
+    return stops.value
 
   def useSimpleShader(self) -> None:
     """
@@ -1708,38 +1939,26 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "a pattern and no single function.")
 
   @staticmethod
-  def cleanupVectorPath(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGL2PaintEngineExPrivate::cleanupVectorPath(QPaintEngineEx
-    *engine, void *data)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: unknown type name
-    'QOpenGL2PEVectorPathCache'.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.cleanupVectorPath' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::cleanupVectorPath(QPaintEngineEx "
-        "*engine, void *data)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: unknown "
-        "type name 'QOpenGL2PEVectorPathCache'.")
-
-  @staticmethod
   def drawCachedGlyphs(*__, **_) -> Never:
     """
     Qt's 'void
     QOpenGL2PaintEngineExPrivate::drawCachedGlyphs(QFontEngine::GlyphFormat
-    glyphFormat, QStaticTextItem *staticTextItem)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    no member named 'glyphFormat' in 'QStaticTextUserData'.
+    glyphFormat, QStaticTextItem *staticTextItem)': leans on 'void
+    QOpenGL2PaintEngineExPrivate::updateTexture<unsigned int>(unsigned int,
+    unsigned int const&, unsigned int, unsigned int,
+    QOpenGL2PaintEngineExPrivate::TextureUpdateMode)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QOpenGL2PaintEngineExPrivate.drawCachedGlyphs' has no cute "
         "function yet. Qt's 'void "
         "QOpenGL2PaintEngineExPrivate::drawCachedGlyphs(QFontEngine::GlyphFo"
-        "rmat glyphFormat, QStaticTextItem *staticTextItem)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: no member named 'glyphFormat' in "
-        "'QStaticTextUserData'.")
+        "rmat glyphFormat, QStaticTextItem *staticTextItem)': leans on "
+        "'void QOpenGL2PaintEngineExPrivate::updateTexture<unsigned "
+        "int>(unsigned int, unsigned int const&, unsigned int, unsigned "
+        "int, QOpenGL2PaintEngineExPrivate::TextureUpdateMode)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def drawPixmapFragments(*__, **_) -> Never:
@@ -1754,9 +1973,12 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
       and Qt's source has no code for it that could be told from the rest.
     - Qt's 'void QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const
       QPainter::PixmapFragment *fragments, int fragmentCount, const QPixmap
-      &pixmap, QPainter::PixmapFragmentHints hints)': Qt's library has no
-      name for it, and its code in Qt's source does not compile apart from
-      its file: use of undeclared identifier 'qt_premultiplyColor'.
+      &pixmap, QPainter::PixmapFragmentHints hints)': leans on 'void
+      QOpenGL2PaintEngineExPrivate::updateTexture<QPixmap>(unsigned int,
+      QPixmap const&, unsigned int, unsigned int,
+      QOpenGL2PaintEngineExPrivate::TextureUpdateMode)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QOpenGL2PaintEngineExPrivate.drawPixmapFragments' has no cute "
@@ -1772,10 +1994,13 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "told from the rest. Qt's 'void "
         "QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const "
         "QPainter::PixmapFragment *fragments, int fragmentCount, const "
-        "QPixmap &pixmap, QPainter::PixmapFragmentHints hints)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'qt_premultiplyColor'.")
+        "QPixmap &pixmap, QPainter::PixmapFragmentHints hints)': leans on "
+        "'void "
+        "QOpenGL2PaintEngineExPrivate::updateTexture<QPixmap>(unsigned int, "
+        "QPixmap const&, unsigned int, unsigned int, "
+        "QOpenGL2PaintEngineExPrivate::TextureUpdateMode)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def drawTexture(*__, **_) -> Never:
@@ -1805,30 +2030,17 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   def fill(*__, **_) -> Never:
     """
     Qt's 'void QOpenGL2PaintEngineExPrivate::fill(const QVectorPath &path)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'QOpenGL2PEVectorPathCache'.
+    leans on 'QOpenGL2PaintEngineExPrivate::updateBrushTexture()', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QOpenGL2PaintEngineExPrivate.fill' has no cute function yet. Qt's "
         "'void QOpenGL2PaintEngineExPrivate::fill(const QVectorPath "
-        "&path)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'QOpenGL2PEVectorPathCache'.")
-
-  @staticmethod
-  def getData(*__, **_) -> Never:
-    """
-    Qt's 'QOpenGL2PaintEngineExPrivate
-    *QOpenGL2PaintEngineExPrivate::getData(QOpenGL2PaintEngineEx *engine)':
-    names 'QOpenGL2PaintEngineEx', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.getData' has no cute function yet. "
-        "Qt's 'QOpenGL2PaintEngineExPrivate "
-        "*QOpenGL2PaintEngineExPrivate::getData(QOpenGL2PaintEngineEx "
-        "*engine)': names 'QOpenGL2PaintEngineEx', which has no cute class "
-        "yet.")
+        "&path)': leans on "
+        "'QOpenGL2PaintEngineExPrivate::updateBrushTexture()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def location(*__, **_) -> Never:
@@ -1879,21 +2091,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "that could be taken.")
 
   @staticmethod
-  def shaderManagerForEngine(*__, **_) -> Never:
-    """
-    Qt's 'QOpenGLEngineShaderManager
-    *QOpenGL2PaintEngineExPrivate::shaderManagerForEngine(
-    QOpenGL2PaintEngineEx *engine)': names 'QOpenGL2PaintEngineEx', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.shaderManagerForEngine' has no cute "
-        "function yet. Qt's 'QOpenGLEngineShaderManager "
-        "*QOpenGL2PaintEngineExPrivate::shaderManagerForEngine(QOpenGL2Paint"
-        "EngineEx *engine)': names 'QOpenGL2PaintEngineEx', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def stroke(*__, **_) -> Never:
     """
     Qt's 'void QOpenGL2PaintEngineExPrivate::stroke(const QVectorPath &path,
@@ -1938,21 +2135,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "'qt_imageForBrush'.")
 
   @staticmethod
-  def updateBrushUniforms(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGL2PaintEngineExPrivate::updateBrushUniforms()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'qt_premultiplyColor'.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.updateBrushUniforms' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::updateBrushUniforms()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'qt_premultiplyColor'.")
-
-  @staticmethod
   def updateTexture(*__, **_) -> Never:
     """
     Qt's 'QOpenGL2PaintEngineExPrivate::updateTexture': a template: a pattern
@@ -1962,17 +2144,3 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "'QOpenGL2PaintEngineExPrivate.updateTexture' has no cute function "
         "yet. Qt's 'QOpenGL2PaintEngineExPrivate::updateTexture': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def uploadIndexData(*__, **_) -> Never:
-    """
-    Qt's 'bool QOpenGL2PaintEngineExPrivate::uploadIndexData(const void
-    *data, GLenum indexValueType, GLuint count)': names 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.uploadIndexData' has no cute "
-        "function yet. Qt's 'bool "
-        "QOpenGL2PaintEngineExPrivate::uploadIndexData(const void *data, "
-        "GLenum indexValueType, GLuint count)': names 'void', which has no "
-        "cute class yet.")

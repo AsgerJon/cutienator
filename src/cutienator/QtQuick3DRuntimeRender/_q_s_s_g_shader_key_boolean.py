@@ -149,9 +149,10 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(str)
   @overload(NoneType)
-  def __init__(self, inName: Optional[str]) -> None:
+  def __init__(self, inName: Optional[str] = '') -> None:
     """
     Notes what was given, for Qt's
     'QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const char *inName)', which
@@ -164,7 +165,8 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
     ----------
 
     inName : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then ''.
     """
     #  QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const char *inName)
     self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.call(

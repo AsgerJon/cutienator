@@ -50,10 +50,11 @@ class QWindowContainer(QWidget):
   -----------
 
   Every function of Qt's QWindowContainer that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'containedWindow',
-  'minimumSizeHint', 'toplevelAboutToBeDestroyed', 'parentWasChanged',
-  'parentWasMoved', 'parentWasRaised', 'parentWasLowered', 'event',
-  'eventFilter'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
+  'containedWindow', 'minimumSizeHint', 'toplevelAboutToBeDestroyed',
+  'parentWasChanged', 'parentWasMoved', 'parentWasRaised',
+  'parentWasLowered', 'event', 'eventFilter'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +63,9 @@ class QWindowContainer(QWidget):
     own inner workings.
   - Qt's 'int QWindowContainer::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWindowContainerPrivate *QWindowContainer::d_func()': gives
-    'QWindowContainerPrivate', which has no cute class yet.
   - Qt's 'const QWindowContainerPrivate *QWindowContainer::d_func() const':
-    gives 'QWindowContainerPrivate', which has no cute class yet.
+    takes in Python what 'QWindowContainerPrivate
+    *QWindowContainer::d_func()' takes.
   - Qt's 'QWindowContainer::~QWindowContainer()': the destructor: Python
     never removes a C++ QWindowContainer.
 
@@ -422,6 +422,22 @@ class QWindowContainer(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWindowContainerPrivate *QWindowContainer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowcontainer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWindowContainerPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWindowContainerPrivate *QWindowContainer::d_func()
+    return self.uglySide.call('ritual_ZN16QWindowContainer6d_funcEv')
 
   @overload(QEvent)
   @overload(NoneType)

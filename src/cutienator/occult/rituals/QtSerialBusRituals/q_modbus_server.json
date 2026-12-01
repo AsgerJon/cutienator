@@ -72,6 +72,12 @@
     ],
     "ritual_own_ZNK13QModbusServer8readDataEP15QModbusDataUnit": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZN13QModbusServer14processRequestERK10QModbusPdu": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu": [
+      "address", "address", "address"
     ]
   }
 }

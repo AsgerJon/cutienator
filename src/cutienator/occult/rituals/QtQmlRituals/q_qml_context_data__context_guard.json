@@ -1,0 +1,31 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qqmlcontextdata_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN15QQmlContextData12ContextGuardC1Ev": ["address"],
+    "ritual_ZN15QQmlContextData12ContextGuardaSEP7QObject": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK15QQmlContextData12ContextGuard6wasSetEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN15QQmlContextData12ContextGuard8bindingsEv": [
+      "address", "address"
+    ],
+    "ritual_ZN15QQmlContextData12ContextGuard10setContextERK14QQmlRefPointerIS_E": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN15QQmlContextData12ContextGuard19objectDestroyedImplEP13QQmlGuardImpl": [
+      "nothing", "address"
+    ],
+    "ritual_get_15QQmlContextData12ContextGuard10m_bindings": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlContextData12ContextGuard10m_bindings": [
+      "nothing", "address", "address"
+    ]
+  }
+}

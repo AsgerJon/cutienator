@@ -16,11 +16,24 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from typing import Optional
+
+  from ..QtCore import QByteArray, QChar, QString
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
+  QString = WAIT['QString']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QUtf8Codec(QTextCodec):
@@ -35,23 +48,14 @@ class QUtf8Codec(QTextCodec):
   -----------
 
   Every function of Qt's QUtf8Codec that has a ritual and that Python can
-  call so far, 2 names in all: 'name', 'mibEnum'. It can be made from Python,
-  in 1 way; see '__init__'.
+  call so far, 4 names in all: 'name', 'mibEnum', 'convertToUnicode',
+  'convertFromUnicode'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QUtf8Codec::~QUtf8Codec()': the destructor: Python never removes a
     C++ QUtf8Codec.
-  - Qt's 'QString QUtf8Codec::convertToUnicode(const char *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
-  - Qt's 'QByteArray QUtf8Codec::convertFromUnicode(const QChar *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
-  - Qt's 'void QUtf8Codec::convertToUnicode(QString *target, const char *a1,
-    int a2, ConverterState *a3) const': names 'QTextCodec::ConverterState',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -125,6 +129,131 @@ class QUtf8Codec(QTextCodec):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QUtf8Codec7mibEnumEv'
     return self.uglySide.call(ritual)
+
+  @overload(bytes, int)
+  @overload(bytes, NoneType)
+  def convertToUnicode(self, chars: bytes, state: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QUtf8Codec::convertToUnicode(const char *a0, int a1,
+    ConverterState *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8codec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QUtf8Codec::convertToUnicode(const char *a0, int a1,
+    #      ConverterState *a2) const
+    return self.uglySide.call(
+        'ritual_ZNK10QUtf8Codec16convertToUnicodeEPKciPN20QStringConverterB'
+        'ase5StateE',
+        chars, len(chars), state,
+    )
+
+  @overload(QString, bytes, int)
+  @overload(QString, bytes, NoneType)
+  @overload(NoneType, bytes, int)
+  @overload(NoneType, bytes, NoneType)
+  def convertToUnicode(
+      self,
+      target: Optional[QString],
+      chars: bytes,
+      state: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QUtf8Codec::convertToUnicode(QString *target, const char
+    *a1, int a2, ConverterState *a3) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8codec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    target : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QUtf8Codec::convertToUnicode(QString *target, const char *a1, int
+    #      a2, ConverterState *a3) const
+    self.uglySide.call(
+        'ritual_ZNK10QUtf8Codec16convertToUnicodeEP7QStringPKciPN20QStringC'
+        'onverterBase5StateE',
+        self._addressOf(target), chars, len(chars), state,
+    )
+
+  @overload(QChar, int, int)
+  @overload(QChar, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def convertFromUnicode(
+      self,
+      uc: Optional[QChar],
+      len: int,
+      state: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QUtf8Codec::convertFromUnicode(const QChar *a0,
+    int a1, ConverterState *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8codec.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    state : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QUtf8Codec::convertFromUnicode(const QChar *a0, int a1,
+    #      ConverterState *a2) const
+    ritual = (
+        'ritual_ZNK10QUtf8Codec18convertFromUnicodeEPK5QChariPN20QStringCon'
+        'verterBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK10QUtf8Codec18convertFromUnicodeEPK5QChariPN20QStr'
+          'ingConverterBase5StateE')
+    address = self.uglySide.call(ritual, self._addressOf(uc), len, state)
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

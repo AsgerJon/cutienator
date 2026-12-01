@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -43,16 +44,18 @@ class QAccessibleObject(QAccessibleInterface):
 
   Every function of Qt's QAccessibleObject that has a ritual and that Python
   can call so far, 5 names in all: 'isValid', 'object', 'rect', 'setText',
-  'childAt'. It can be made from Python, in 1 way; see '__init__'.
+  'childAt'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QAccessibleObject that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleObject::~QAccessibleObject()': the destructor: Python
     never removes a C++ QAccessibleObject.
-  - Qt's 'reads the data member QAccessibleObjectPrivate *
-    QAccessibleObject::d': gives 'QAccessibleObjectPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QAccessibleObjectPrivate *
+    QAccessibleObject::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -94,12 +97,28 @@ class QAccessibleObject(QAccessibleInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QAccessibleObjectPrivate * QAccessibleObject::d'.
+    """
+    #  reads the data member QAccessibleObjectPrivate * QAccessibleObject::d
+    return self._callAs(
+        'QAccessibleObject', 'ritual_get_17QAccessibleObject1d',
+    )
 
   def isValid(self) -> bool:
     """

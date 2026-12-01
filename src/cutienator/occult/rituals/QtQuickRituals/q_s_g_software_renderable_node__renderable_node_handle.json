@@ -1,0 +1,84 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgsoftwarerenderablenode_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1Ev": [
+      "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle4node": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle14simpleRectNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle14simpleRectNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle17simpleTextureNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle17simpleTextureNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle9imageNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle9imageNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle11painterNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle11painterNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle13rectangleNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle13rectangleNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle9glpyhNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle9glpyhNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle13ninePatchNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle13ninePatchNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle19simpleRectangleNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle19simpleRectangleNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle15simpleImageNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle15simpleImageNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle10spriteNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle10spriteNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode20RenderableNodeHandle10renderNode": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle10renderNode": [
+      "nothing", "address", "address"
+    ]
+  }
+}

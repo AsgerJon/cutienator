@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class InstructionSequences(QScxmlExecutableContent.Instruction):
@@ -47,18 +47,16 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::InstructionSequences that
-  has a ritual and that Python can call so far, 3 names in all: 'kind',
-  'sequences', 'size'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QScxmlExecutableContent::InstructionSequences that
-  Python can read are attributes, 2 in all: 'sequenceCount', 'entryCount';
-  see the section 'NAMESPACE'.
+  has a ritual and that Python can call so far, 4 names in all: 'kind',
+  'sequences', 'size', 'at'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's
+  QScxmlExecutableContent::InstructionSequences that Python can read are
+  attributes, 2 in all: 'sequenceCount', 'entryCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const InstructionId
-    *QScxmlExecutableContent::InstructionSequences::at(int pos) const': gives
-    'int', which has no cute class yet.
   - Qt's
     'QScxmlExecutableContent::InstructionSequences::~InstructionSequences()':
     the destructor: Python removes its C++
@@ -78,9 +76,6 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
   - A function giving a QScxmlExecutableContent::InstructionSequences back
     gives a copy the ritual made for Python, in a new cute
     QScxmlExecutableContent::InstructionSequences.
-  - Each name of Qt's QScxmlExecutableContent::InstructionSequences that has
-    no cute function yet, 'at', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,6 +203,36 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
         'ritual_ZNK23QScxmlExecutableContent20InstructionSequences4sizeEv',
     )
 
+  @overload(int)
+  def at(self, pos: int) -> Optional[int]:
+    """
+    Calls Qt's 'const InstructionId
+    *QScxmlExecutableContent::InstructionSequences::at(int pos) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-instructionsequences.html
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const
+      QScxmlExecutableContent::InstructionId *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const InstructionId
+    #      *QScxmlExecutableContent::InstructionSequences::at(int pos) const
+    return self.uglySide.call(
+        'ritual_ZNK23QScxmlExecutableContent20InstructionSequences2atEi',
+        pos,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,16 +356,3 @@ class InstructionSequences(QScxmlExecutableContent.Instruction):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def at(*__, **_) -> Never:
-    """
-    Qt's 'const InstructionId
-    *QScxmlExecutableContent::InstructionSequences::at(int pos) const': gives
-    'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlExecutableContent.InstructionSequences.at' has no cute "
-        "function yet. Qt's 'const InstructionId "
-        "*QScxmlExecutableContent::InstructionSequences::at(int pos) "
-        "const': gives 'int', which has no cute class yet.")

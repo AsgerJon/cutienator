@@ -160,6 +160,9 @@ class QGrpcOperation(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcOperation'
+  #  The signals Qt declares in QGrpcOperation, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('finished', 'serverInitialMetadataReceived')
 
   #  A C++ QGrpcOperation Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -373,13 +376,13 @@ class QGrpcOperation(QObject):
     ----------
 
     message : QProtobufMessage
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QProtobufMessage, which stays
+      Python's own.
     """
     #  void QGrpcOperation::writeMessage(const QProtobufMessage &message)
     self.uglySide.call(
         'ritual_ZN14QGrpcOperation12writeMessageERK16QProtobufMessage',
-        self._addressOf(message),
+        self._valueOf(message),
     )
 
   def writesDone(self) -> None:

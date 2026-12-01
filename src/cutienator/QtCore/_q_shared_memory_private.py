@@ -54,8 +54,8 @@ class QSharedMemoryPrivate(QObjectPrivate):
   'destructBackend', 'handle', 'cleanHandle', 'attach', 'detach', 'setError',
   'setUnixErrorString', 'tryLocker'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSharedMemoryPrivate that Python
-  can read are attributes, 5 in all: 'size', 'nativeKey', 'errorString',
-  'lockedByMe', 'error'; see the section 'NAMESPACE'.
+  can read are attributes, 6 in all: 'memory', 'size', 'nativeKey',
+  'errorString', 'lockedByMe', 'error'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +64,8 @@ class QSharedMemoryPrivate(QObjectPrivate):
     in Python what 'QSharedMemory *QSharedMemoryPrivate::q_func()' takes.
   - Qt's 'QSharedMemoryPrivate::~QSharedMemoryPrivate()': the destructor:
     Python never removes a C++ QSharedMemoryPrivate.
-  - Qt's 'reads the data member void * QSharedMemoryPrivate::memory': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSharedMemoryPrivate::memory': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -340,6 +340,7 @@ class QSharedMemoryPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  memory = Field()
   size = Field()
   nativeKey = Field()
   errorString = Field()
@@ -351,6 +352,14 @@ class QSharedMemoryPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @memory.GET
+  def _getMemory(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSharedMemoryPrivate::memory'.
+    """
+    #  reads the data member void * QSharedMemoryPrivate::memory
+    return self.uglySide.call('ritual_get_20QSharedMemoryPrivate6memory')
 
   @size.GET
   def _getSize(self) -> int:

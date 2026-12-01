@@ -139,6 +139,9 @@ class QtROClientIoDevice(QtROIoDeviceBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtROClientIoDevice'
+  #  The signals Qt declares in QtROClientIoDevice, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('shouldReconnect', 'setError')
 
   #  A C++ QtROClientIoDevice Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

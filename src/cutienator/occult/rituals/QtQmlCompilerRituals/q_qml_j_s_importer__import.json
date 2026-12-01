@@ -1,0 +1,44 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsimporter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QQmlJSImporter6ImportC1Ev": ["address"],
+    "ritual_get_14QQmlJSImporter6Import4name": ["text", "address"],
+    "ritual_set_14QQmlJSImporter6Import4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQmlJSImporter6Import14isStaticModule": [
+      "bool", "address"
+    ],
+    "ritual_set_14QQmlJSImporter6Import14isStaticModule": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQmlJSImporter6Import14isSystemModule": [
+      "bool", "address"
+    ],
+    "ritual_set_14QQmlJSImporter6Import14isSystemModule": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQmlJSImporter6Import4type": ["bool", "address"],
+    "ritual_set_14QQmlJSImporter6Import4type": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQmlJSImporter6Import7imports": ["address", "address"],
+    "ritual_set_14QQmlJSImporter6Import7imports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter6Import12dependencies": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter6Import12dependencies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter6Import8warnings": ["address", "address"],
+    "ritual_set_14QQmlJSImporter6Import8warnings": [
+      "nothing", "address", "address"
+    ]
+  }
+}

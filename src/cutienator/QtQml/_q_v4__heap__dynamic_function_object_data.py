@@ -17,9 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
@@ -36,7 +40,9 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::Heap::DynamicFunctionObjectData yet. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::DynamicFunctionObjectData that Python can read are attributes, 1
+  in all: 'jsCall'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,9 +51,9 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
     'QV4::Heap::DynamicFunctionObjectData::~DynamicFunctionObjectData()': the
     destructor: Python removes its C++ QV4::Heap::DynamicFunctionObjectData
     by it, and has no other use for it.
-  - Qt's 'reads the data member VTable::Call
-    QV4::Heap::DynamicFunctionObjectData::jsCall': gives a type Python has no
-    way to take yet.
+  - Qt's 'writes the data member VTable::Call
+    QV4::Heap::DynamicFunctionObjectData::jsCall': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,12 +92,31 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::DynamicFunctionObjectData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  jsCall = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @jsCall.GET
+  def _getJsCall(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::VTable::Call
+    QV4::Heap::DynamicFunctionObjectData::jsCall'.
+    """
+    #  reads the data member VTable::Call
+    #      QV4::Heap::DynamicFunctionObjectData::jsCall
+    return self._callAs(
+        'QV4::Heap::DynamicFunctionObjectData',
+        'ritual_get_3QV44Heap25DynamicFunctionObjectData6jsCall',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

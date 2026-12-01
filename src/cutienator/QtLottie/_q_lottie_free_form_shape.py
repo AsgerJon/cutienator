@@ -19,10 +19,10 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QLottieBase, QLottieShape
-from ..QtCore import QHash
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -64,8 +64,8 @@ class QLottieFreeFormShape(QLottieShape):
   'parseShapeKeyframes', 'buildShape', 'parseEasedVertices',
   'finalizeVertices', 'createKeyframe', 'addCurve'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QLottieFreeFormShape that Python can read are attributes, 1 in all:
-  'm_vertexMap'; see the section 'NAMESPACE'.
+  QLottieFreeFormShape that Python can read are attributes, 2 in all:
+  'm_vertexMap', 'm_vertexList'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +93,454 @@ class QLottieFreeFormShape(QLottieShape):
     'startPointProperty', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
+
+  #  The classes Qt writes inside QLottieFreeFormShape, each a class in here
+  #  as in C++.
+
+  class VertexBuildInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLottieFreeFormShape::VertexBuildInfo: a plain
+    Python object standing in front of one C++
+    QLottieFreeFormShape::VertexBuildInfo.
+
+    C++ hands a QLottieFreeFormShape::VertexBuildInfo around as a copy, so
+    every C++ QLottieFreeFormShape::VertexBuildInfo behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QLottieFreeFormShape::VertexBuildInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLottieFreeFormShape::VertexBuildInfo that Python can read are
+    attributes, 3 in all: 'posKeyframes', 'ciKeyframes', 'coKeyframes'; see
+    the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLottieFreeFormShape::VertexBuildInfo::~VertexBuildInfo()': the
+      destructor: Python removes its C++
+      QLottieFreeFormShape::VertexBuildInfo by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QLottieFreeFormShape::VertexBuildInfo is created at the first
+      use, not by 'QLottieFreeFormShape::VertexBuildInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QLottieFreeFormShape::VertexBuildInfo back gives a
+      copy the ritual made for Python, in a new cute
+      QLottieFreeFormShape::VertexBuildInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLottieFreeFormShape::VertexBuildInfo'
+
+    #  Qt's '~QLottieFreeFormShape::VertexBuildInfo()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QLottieFreeFormShape::VertexBuildInfo behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN20QLottieFreeFormShape15VertexBuildInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QLottieFreeFormShape::VertexBuildInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    posKeyframes = Field()
+    ciKeyframes = Field()
+    coKeyframes = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @posKeyframes.GET
+    def _getPosKeyframes(self) -> QJsonArray:
+      """
+      Reads Qt's data member 'QJsonArray
+      QLottieFreeFormShape::VertexBuildInfo::posKeyframes' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QLottieFreeFormShape::VertexBuildInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QJsonArray
+      #      QLottieFreeFormShape::VertexBuildInfo::posKeyframes
+      address = self.uglySide.call(
+          'ritual_get_20QLottieFreeFormShape15VertexBuildInfo12posKeyframes',
+      )
+      from ..QtCore import QJsonArray
+      return QJsonArray._cuteInside(address, self)
+
+    @ciKeyframes.GET
+    def _getCiKeyframes(self) -> QJsonArray:
+      """
+      Reads Qt's data member 'QJsonArray
+      QLottieFreeFormShape::VertexBuildInfo::ciKeyframes' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QLottieFreeFormShape::VertexBuildInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QJsonArray
+      #      QLottieFreeFormShape::VertexBuildInfo::ciKeyframes
+      address = self.uglySide.call(
+          'ritual_get_20QLottieFreeFormShape15VertexBuildInfo11ciKeyframes',
+      )
+      from ..QtCore import QJsonArray
+      return QJsonArray._cuteInside(address, self)
+
+    @coKeyframes.GET
+    def _getCoKeyframes(self) -> QJsonArray:
+      """
+      Reads Qt's data member 'QJsonArray
+      QLottieFreeFormShape::VertexBuildInfo::coKeyframes' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QLottieFreeFormShape::VertexBuildInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QJsonArray
+      #      QLottieFreeFormShape::VertexBuildInfo::coKeyframes
+      address = self.uglySide.call(
+          'ritual_get_20QLottieFreeFormShape15VertexBuildInfo11coKeyframes',
+      )
+      from ..QtCore import QJsonArray
+      return QJsonArray._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @posKeyframes.SET
+    def _setPosKeyframes(self, value: QJsonArray) -> None:
+      """
+      Writes Qt's data member 'QJsonArray
+      QLottieFreeFormShape::VertexBuildInfo::posKeyframes'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QJsonArray
+      if not isinstance(value, QJsonArray):
+        raise TypeException('posKeyframes', value, QJsonArray)
+      #  writes the data member QJsonArray
+      #      QLottieFreeFormShape::VertexBuildInfo::posKeyframes
+      self.uglySide.call(
+          'ritual_set_20QLottieFreeFormShape15VertexBuildInfo12posKeyframes',
+          self._valueOf(value),
+      )
+
+    @ciKeyframes.SET
+    def _setCiKeyframes(self, value: QJsonArray) -> None:
+      """
+      Writes Qt's data member 'QJsonArray
+      QLottieFreeFormShape::VertexBuildInfo::ciKeyframes'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QJsonArray
+      if not isinstance(value, QJsonArray):
+        raise TypeException('ciKeyframes', value, QJsonArray)
+      #  writes the data member QJsonArray
+      #      QLottieFreeFormShape::VertexBuildInfo::ciKeyframes
+      self.uglySide.call(
+          'ritual_set_20QLottieFreeFormShape15VertexBuildInfo11ciKeyframes',
+          self._valueOf(value),
+      )
+
+    @coKeyframes.SET
+    def _setCoKeyframes(self, value: QJsonArray) -> None:
+      """
+      Writes Qt's data member 'QJsonArray
+      QLottieFreeFormShape::VertexBuildInfo::coKeyframes'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QJsonArray
+      if not isinstance(value, QJsonArray):
+        raise TypeException('coKeyframes', value, QJsonArray)
+      #  writes the data member QJsonArray
+      #      QLottieFreeFormShape::VertexBuildInfo::coKeyframes
+      self.uglySide.call(
+          'ritual_set_20QLottieFreeFormShape15VertexBuildInfo11coKeyframes',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> VertexBuildInfo:
+      """
+      Gives a new QLottieFreeFormShape::VertexBuildInfo made by Qt's copy
+      constructor: a C++ QLottieFreeFormShape::VertexBuildInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QLottieFreeFormShape.VertexBuildInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> VertexBuildInfo:
+      """As '__copy__': C++ copies a QLottieFreeFormShape::VertexBuildInfo whole."""
+      return QLottieFreeFormShape.VertexBuildInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieFreeFormShape::VertexBuildInfo::VertexBuildInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottiefreeformshape-vertexbuildinfo.html
+      """
+      #  QLottieFreeFormShape::VertexBuildInfo::VertexBuildInfo()
+      self._noteCreation(
+          QLottieFreeFormShape.VertexBuildInfo, lambda: Rituals.call(
+              'ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLottieFreeFormShape.VertexBuildInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieFreeFormShape::VertexBuildInfo::VertexBuildInfo(const
+      QLottieFreeFormShape::VertexBuildInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottiefreeformshape-vertexbuildinfo.html
+
+      Parameters
+      ----------
+
+      other : QLottieFreeFormShape.VertexBuildInfo
+        Passed on as a value: Qt reads the C++
+        QLottieFreeFormShape::VertexBuildInfo, which stays Python's own.
+      """
+      #  QLottieFreeFormShape::VertexBuildInfo::VertexBuildInfo(const
+      #      QLottieFreeFormShape::VertexBuildInfo &other)
+      self._noteCreation(
+          QLottieFreeFormShape.VertexBuildInfo, lambda: Rituals.call(
+              'ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class VertexInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QLottieFreeFormShape::VertexInfo: a plain Python
+    object standing in front of one C++ QLottieFreeFormShape::VertexInfo.
+
+    C++ hands a QLottieFreeFormShape::VertexInfo around as a copy, so every
+    C++ QLottieFreeFormShape::VertexInfo behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QLottieFreeFormShape::VertexInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QLottieFreeFormShape::VertexInfo::~VertexInfo()': the destructor:
+      Python removes its C++ QLottieFreeFormShape::VertexInfo by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QLottieFreeFormShape::VertexInfo is created at the first use,
+      not by 'QLottieFreeFormShape::VertexInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QLottieFreeFormShape::VertexInfo back gives a copy
+      the ritual made for Python, in a new cute
+      QLottieFreeFormShape::VertexInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QLottieFreeFormShape::VertexInfo'
+
+    #  Qt's '~QLottieFreeFormShape::VertexInfo()'. Naming it makes this a
+    #  value class: Python owns every C++ QLottieFreeFormShape::VertexInfo
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN20QLottieFreeFormShape10VertexInfoD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> VertexInfo:
+      """
+      Gives a new QLottieFreeFormShape::VertexInfo made by Qt's copy
+      constructor: a C++ QLottieFreeFormShape::VertexInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLottieFreeFormShape.VertexInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> VertexInfo:
+      """As '__copy__': C++ copies a QLottieFreeFormShape::VertexInfo whole."""
+      return QLottieFreeFormShape.VertexInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieFreeFormShape::VertexInfo::VertexInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottiefreeformshape-vertexinfo.html#VertexInfo
+      """
+      #  QLottieFreeFormShape::VertexInfo::VertexInfo()
+      self._noteCreation(
+          QLottieFreeFormShape.VertexInfo, lambda: Rituals.call(
+              'ritual_ZN20QLottieFreeFormShape10VertexInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLottieFreeFormShape.VertexInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieFreeFormShape::VertexInfo::VertexInfo(const
+      QLottieFreeFormShape::VertexInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottiefreeformshape-vertexinfo.html#VertexInfo
+
+      Parameters
+      ----------
+
+      other : QLottieFreeFormShape.VertexInfo
+        Passed on as a value: Qt reads the C++
+        QLottieFreeFormShape::VertexInfo, which stays Python's own.
+      """
+      #  QLottieFreeFormShape::VertexInfo::VertexInfo(const
+      #      QLottieFreeFormShape::VertexInfo &other)
+      self._noteCreation(
+          QLottieFreeFormShape.VertexInfo, lambda: Rituals.call(
+              'ritual_ZN20QLottieFreeFormShape10VertexInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QLottieFreeFormShape::VertexInfo>': the list of
+  #  QLottieFreeFormShape::VertexInfo, which 'QList[VertexInfo]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QLottieFreeFormShape::VertexInfo.
+  QList.createKind(
+      VertexInfo, 'value',
+      make='ritual_list_make_QLottieFreeFormShape__VertexInfo',
+      add='ritual_list_add_QLottieFreeFormShape__VertexInfo',
+      size='ritual_list_size_QLottieFreeFormShape__VertexInfo',
+      at='ritual_list_at_QLottieFreeFormShape__VertexInfo',
+      drop='ritual_list_drop_QLottieFreeFormShape__VertexInfo',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +576,7 @@ class QLottieFreeFormShape(QLottieShape):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_vertexMap = Field()
+  m_vertexList = Field()
 
   #  Virtual Variables
 
@@ -150,6 +599,21 @@ class QLottieFreeFormShape(QLottieShape):
     )
     from ..QtCore import QJsonObject
     return QHash[int, QJsonObject]._cuteInside(address, self)
+
+  @m_vertexList.GET
+  def _getM_vertexList(self) -> QList[VertexInfo]:
+    """
+    Reads Qt's data member 'QList<QLottieFreeFormShape::VertexInfo>
+    QLottieFreeFormShape::m_vertexList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QLottieFreeFormShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<VertexInfo>
+    #      QLottieFreeFormShape::m_vertexList
+    address = self.uglySide.call(
+        'ritual_get_20QLottieFreeFormShape12m_vertexList',
+    )
+    return QList[QLottieFreeFormShape.VertexInfo]._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -217,6 +681,25 @@ class QLottieFreeFormShape(QLottieShape):
     #      QLottieFreeFormShape::m_vertexMap
     self.uglySide.call(
         'ritual_set_20QLottieFreeFormShape11m_vertexMap',
+        self._valueOf(value),
+    )
+
+  @m_vertexList.SET
+  def _setM_vertexList(self, value: QList[VertexInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<QLottieFreeFormShape::VertexInfo>
+    QLottieFreeFormShape::m_vertexList'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QLottieFreeFormShape.VertexInfo](value)
+    if not isinstance(value, QList[QLottieFreeFormShape.VertexInfo]):
+      raise TypeException(
+          'm_vertexList', value, QList[QLottieFreeFormShape.VertexInfo])
+    #  writes the data member QList<VertexInfo>
+    #      QLottieFreeFormShape::m_vertexList
+    self.uglySide.call(
+        'ritual_set_20QLottieFreeFormShape12m_vertexList',
         self._valueOf(value),
     )
 

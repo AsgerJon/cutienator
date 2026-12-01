@@ -54,7 +54,8 @@ class QInputAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 leans on 'Qt3DInput.
+  2 of the 4 functions Qt declares: 1 leans on 'vtable for Qt3DInput; 1 leans
+  on 'Qt3DInput.
 
   What to expect
   --------------
@@ -150,13 +151,14 @@ class QInputAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DInput::QInputAspectPrivate::QInputAspectPrivate()': leans on
-    'Qt3DInput::Input::InputHandler::InputHandler()', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'vtable for Qt3DInput::Input::InternalEventFilter', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'Qt3DInput.QInputAspectPrivate.__init__' has no cute function yet. "
         "Qt's 'Qt3DInput::QInputAspectPrivate::QInputAspectPrivate()': "
-        "leans on 'Qt3DInput::Input::InputHandler::InputHandler()', which "
+        "leans on 'vtable for Qt3DInput::Input::InternalEventFilter', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
 

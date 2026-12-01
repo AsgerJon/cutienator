@@ -48,11 +48,11 @@ class QQuickRow(QQuickBasePositioner):
   -----------
 
   Every function of Qt's QQuickRow that has a ritual and that Python can call
-  so far, 9 names in all: 'metaObject', 'tr', 'layoutDirection',
+  so far, 10 names in all: 'metaObject', 'tr', 'layoutDirection',
   'setLayoutDirection', 'effectiveLayoutDirection', 'layoutDirectionChanged',
   'effectiveLayoutDirectionChanged', 'doPositioning',
-  'reportConflictingAnchors'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'reportConflictingAnchors', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +61,8 @@ class QQuickRow(QQuickBasePositioner):
     inner workings.
   - Qt's 'int QQuickRow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickRowPrivate *QQuickRow::d_func()': gives 'QQuickRowPrivate',
-    which has no cute class yet.
-  - Qt's 'const QQuickRowPrivate *QQuickRow::d_func() const': gives
-    'QQuickRowPrivate', which has no cute class yet.
+  - Qt's 'const QQuickRowPrivate *QQuickRow::d_func() const': takes in Python
+    what 'QQuickRowPrivate *QQuickRow::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -139,6 +137,11 @@ class QQuickRow(QQuickBasePositioner):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRow'
+  #  The signals Qt declares in QQuickRow, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'layoutDirectionChanged', 'effectiveLayoutDirectionChanged',
+  )
 
   #  What C++ makes a QQuickRow of, unasked, where a QQuickRow is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
@@ -348,3 +351,19 @@ class QQuickRow(QQuickBasePositioner):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QQuickRow24reportConflictingAnchorsEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickRowPrivate *QQuickRow::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickrow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickRowPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickRowPrivate *QQuickRow::d_func()
+    return self.uglySide.call('ritual_ZN9QQuickRow6d_funcEv')

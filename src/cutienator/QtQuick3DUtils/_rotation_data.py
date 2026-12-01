@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,8 +51,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
   call so far, 6 names in all: '__eq__', '__ne__', 'toEulerAngles',
   'toQuaternion', 'dotProduct', 'fuzzyQuaternionCompare'. It can be made from
   Python, in 4 ways; see '__init__'. The data members of Qt's RotationData
-  that Python can read are attributes, 2 in all: 'm_quatRot', 'm_eulerRot';
-  see the section 'NAMESPACE'.
+  that Python can read are attributes, 3 in all: 'm_quatRot', 'm_eulerRot',
+  'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +77,6 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'RotationData::~RotationData()': the destructor: Python removes its
     C++ RotationData by it, and has no other use for it.
-  - Qt's 'reads the data member Dirty RotationData::m_dirty': gives the enum
-    'RotationData::Dirty', whose class cannot be named here.
 
   What to expect
   --------------
@@ -95,6 +94,20 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     'toRotationMatrix', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
+
+  #  The enums Qt writes inside RotationData, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class Dirty(CuteNum, scoped=True):
+    """
+    The enum 'RotationData::Dirty' of Qt, with the 3 names Qt gives in it.
+    C++ keeps these names inside the enum, so the class that holds the enum
+    does not have them.
+    """
+
+    NULL = Kee[int](0)
+    Quaternion = Kee[int](1)
+    Euler = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +192,7 @@ class RotationData(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   m_quatRot = Field()
   m_eulerRot = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
@@ -209,6 +223,16 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_12RotationData10m_eulerRot')
     from ..QtGui import QVector3D
     return QVector3D._cuteInside(address, self)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> Dirty:
+    """
+    Reads Qt's data member 'RotationData::Dirty RotationData::m_dirty'.
+    """
+    #  reads the data member Dirty RotationData::m_dirty
+    return RotationData.Dirty(self.uglySide.call(
+        'ritual_get_12RotationData7m_dirty',
+    ))
 
   def toEulerAngles(self) -> QVector3D:
     """
@@ -275,6 +299,17 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_12RotationData10m_eulerRot', self._valueOf(value),
     )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: Dirty) -> None:
+    """
+    Writes Qt's data member 'RotationData::Dirty RotationData::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, RotationData.Dirty):
+      raise TypeException('m_dirty', value, RotationData.Dirty)
+    #  writes the data member Dirty RotationData::m_dirty
+    self.uglySide.call('ritual_set_12RotationData7m_dirty', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

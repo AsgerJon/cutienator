@@ -127,6 +127,15 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     BeforeItem = Kee[int](0)
     AfterItem = Kee[int](1)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickKeysAttached::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +253,21 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickKeysAttached'
+  #  The signals Qt declares in QQuickKeysAttached, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'enabledChanged', 'priorityChanged', 'pressed', 'released',
+      'shortcutOverride', 'digit0Pressed', 'digit1Pressed', 'digit2Pressed',
+      'digit3Pressed', 'digit4Pressed', 'digit5Pressed', 'digit6Pressed',
+      'digit7Pressed', 'digit8Pressed', 'digit9Pressed', 'leftPressed',
+      'rightPressed', 'upPressed', 'downPressed', 'tabPressed',
+      'backtabPressed', 'asteriskPressed', 'numberSignPressed',
+      'escapePressed', 'returnPressed', 'enterPressed', 'deletePressed',
+      'spacePressed', 'backPressed', 'cancelPressed', 'selectPressed',
+      'yesPressed', 'noPressed', 'context1Pressed', 'context2Pressed',
+      'context3Pressed', 'context4Pressed', 'callPressed', 'hangupPressed',
+      'flipPressed', 'menuPressed', 'volumeUpPressed', 'volumeDownPressed',
+  )
 
   #  Qt's QQuickKeysAttached is built on more than one class. The part of a
   #  C++ QQuickKeysAttached that belongs to a class after the first begins

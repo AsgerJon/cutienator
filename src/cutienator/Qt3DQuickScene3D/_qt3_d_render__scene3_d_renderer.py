@@ -19,7 +19,8 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QObject
 from . import Qt3DRender
 from ..Qt3DRender import Qt3DRender
@@ -29,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QSize
   from ..QtQuick import QQuickWindow
+  from ..QtOpenGL import QOpenGLFramebufferObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,11 +61,12 @@ class Scene3DRenderer(QObject):
   'beforeSynchronize', 'setWindow', 'hasShutdown', 'renderAspect',
   'shutdown'. None can be made from Python: one comes out of a function of
   another class that gives one back. The data members of Qt's
-  Qt3DRender::Scene3DRenderer that Python can read are attributes, 14 in all:
+  Qt3DRender::Scene3DRenderer that Python can read are attributes, 15 in all:
   'm_aspectEngine', 'm_renderAspect', 'm_node', 'm_window', 'm_lastSize',
   'm_boundingRectSize', 'm_multisample', 'm_lastMultisample',
   'm_needsShutdown', 'm_shouldRender', 'm_dirtyViews', 'm_skipFrame',
-  'm_compositingMode', 'm_resetRequested'; see the section 'NAMESPACE'.
+  'm_compositingMode', 'm_resetRequested', 'm_quickRenderer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +77,6 @@ class Scene3DRenderer(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::Scene3DRenderer::~Scene3DRenderer()': the destructor:
     Python never removes a C++ Qt3DRender::Scene3DRenderer.
-  - Qt's 'reads the data member QuickRenderer *
-    Qt3DRender::Scene3DRenderer::m_quickRenderer': gives
-    'Qt3DRender::Scene3DRenderer::QuickRenderer', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -104,6 +103,1482 @@ class Scene3DRenderer(QObject):
     yet, '__init__', 'init', 'setCleanerHelper', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside Qt3DRender::Scene3DRenderer, each a class
+  #  in here as in C++.
+
+  class GLRenderer(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's Qt3DRender::Scene3DRenderer::GLRenderer: a plain
+    Python object standing in front of one C++
+    Qt3DRender::Scene3DRenderer::GLRenderer.
+
+    What exists
+    -----------
+
+    Every function of Qt's Qt3DRender::Scene3DRenderer::GLRenderer that has a
+    ritual and that Python can call so far, 8 names in all:
+    'createMultisampledFramebufferObject', 'createFramebufferObject',
+    'initialize', 'beforeSynchronize', 'beforeRendering',
+    'beforeRenderPassRecording', 'shutdown', 'isYUp'. None can be made from
+    Python: one comes out of a function of another class that gives one back.
+    The data members of Qt's Qt3DRender::Scene3DRenderer::GLRenderer that
+    Python can read are attributes, 2 in all: 'm_multisample', 'm_textureId';
+    see the section 'NAMESPACE'.
+
+    What has no ritual
+    ------------------
+
+    1 of the 9 functions Qt declares: 1 leans on 'vtable for Qt3DRender.
+
+    What to expect
+    --------------
+
+    - The C++ Qt3DRender::Scene3DRenderer::GLRenderer is created at the first
+      use, not by 'Qt3DRender::Scene3DRenderer::GLRenderer(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ Qt3DRender::Scene3DRenderer::GLRenderer.
+    - Each name of Qt's Qt3DRender::Scene3DRenderer::GLRenderer that has no
+      cute function yet, '__init__', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QSize = WAIT['QSize']
+      Scene3DRenderer = WAIT['Qt3DRender.Scene3DRenderer']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'Qt3DRender::Scene3DRenderer::GLRenderer'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's Qt3DRender::Scene3DRenderer::GLRenderer, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    m_multisample = Field()
+    m_textureId = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_multisample.GET
+    def _getM_multisample(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DRender::Scene3DRenderer::GLRenderer::m_multisample'.
+      """
+      #  reads the data member bool
+      #      Qt3DRender::Scene3DRenderer::GLRenderer::m_multisample
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer10GLRenderer13m_multisam'
+          'ple',
+      )
+
+    @m_textureId.GET
+    def _getM_textureId(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      Qt3DRender::Scene3DRenderer::GLRenderer::m_textureId'.
+      """
+      #  reads the data member quint32
+      #      Qt3DRender::Scene3DRenderer::GLRenderer::m_textureId
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer10GLRenderer11m_textureI'
+          'd',
+      )
+
+    def isYUp(self) -> bool:
+      """
+      Calls Qt's 'bool Qt3DRender::Scene3DRenderer::GLRenderer::isYUp()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html#isYUp
+      """
+      #  bool Qt3DRender::Scene3DRenderer::GLRenderer::isYUp() const
+      ritual = 'ritual_ZNK10Qt3DRender15Scene3DRenderer10GLRenderer5isYUpEv'
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK10Qt3DRender15Scene3DRenderer10GLRenderer5isYUpE'
+            'v')
+      return self.uglySide.call(ritual)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_multisample.SET
+    def _setM_multisample(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DRender::Scene3DRenderer::GLRenderer::m_multisample'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_multisample', value, bool)
+      #  writes the data member bool
+      #      Qt3DRender::Scene3DRenderer::GLRenderer::m_multisample
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer10GLRenderer13m_multisam'
+          'ple',
+          value,
+      )
+
+    @m_textureId.SET
+    def _setM_textureId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      Qt3DRender::Scene3DRenderer::GLRenderer::m_textureId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_textureId', value, int)
+      #  writes the data member quint32
+      #      Qt3DRender::Scene3DRenderer::GLRenderer::m_textureId
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer10GLRenderer11m_textureI'
+          'd',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def __init__(*__, **_) -> Never:
+      """
+      Qt's 'Qt3DRender::Scene3DRenderer::GLRenderer::GLRenderer()': leans on
+      'vtable for Qt3DRender::Scene3DSGMaterial', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+      """
+      raise NotImplementedError(
+          "'Qt3DRender.Scene3DRenderer.GLRenderer.__init__' has no cute "
+          "function yet. Qt's "
+          "'Qt3DRender::Scene3DRenderer::GLRenderer::GLRenderer()': leans "
+          "on 'vtable for Qt3DRender::Scene3DSGMaterial', which Qt's source "
+          "does not mark for use from outside Qt and has no code for that "
+          "could be taken.")
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QSize)
+    def createMultisampledFramebufferObject(
+        self,
+        size: QSize,
+    ) -> Optional[QOpenGLFramebufferObject]:
+      """
+      Calls Qt's 'QOpenGLFramebufferObject
+      *Qt3DRender::Scene3DRenderer::GLRenderer::
+      createMultisampledFramebufferObject(const QSize &size)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      size : QSize
+        Passed on as a value: Qt reads the C++ QSize, which stays Python's
+        own.
+
+      Returns
+      -------
+
+      Optional[QOpenGLFramebufferObject]
+        The cute object standing for what Qt gave back. None when Qt gave
+        back no object.
+      """
+      #  QOpenGLFramebufferObject *Qt3DRender::Scene3DRenderer::GLRenderer::
+      #      createMultisampledFramebufferObject(const QSize &size)
+      address = self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer35createMultis'
+          'ampledFramebufferObjectERK5QSize',
+          self._valueOf(size),
+      )
+      from ..QtOpenGL import QOpenGLFramebufferObject
+      return QOpenGLFramebufferObject._cuteAt(address)
+
+    @overload(QSize)
+    def createFramebufferObject(
+        self,
+        size: QSize,
+    ) -> Optional[QOpenGLFramebufferObject]:
+      """
+      Calls Qt's 'QOpenGLFramebufferObject
+      *Qt3DRender::Scene3DRenderer::GLRenderer::createFramebufferObject(const
+      QSize &size)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      size : QSize
+        Passed on as a value: Qt reads the C++ QSize, which stays Python's
+        own.
+
+      Returns
+      -------
+
+      Optional[QOpenGLFramebufferObject]
+        The cute object standing for what Qt gave back. None when Qt gave
+        back no object.
+      """
+      #  QOpenGLFramebufferObject *Qt3DRender::Scene3DRenderer::GLRenderer::
+      #      createFramebufferObject(const QSize &size)
+      address = self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer23createFrameb'
+          'ufferObjectERK5QSize',
+          self._valueOf(size),
+      )
+      from ..QtOpenGL import QOpenGLFramebufferObject
+      return QOpenGLFramebufferObject._cuteAt(address)
+
+    @overload(Scene3DRenderer, WAIT['Qt3DRender.Render.AbstractRenderer'])
+    @overload(Scene3DRenderer, NoneType)
+    @overload(NoneType, WAIT['Qt3DRender.Render.AbstractRenderer'])
+    @overload(NoneType, NoneType)
+    def initialize(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+        renderer: Optional[Qt3DRender.Render.AbstractRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::GLRenderer::initialize(Scene3DRenderer
+      *scene3DRenderer, Qt3DRender::Render::AbstractRenderer *renderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      renderer : Optional[Qt3DRender.Render.AbstractRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::GLRenderer::initialize(
+      #      Scene3DRenderer *scene3DRenderer,
+      #      Qt3DRender::Render::AbstractRenderer *renderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer10initializeEP'
+          'S0_PNS_6Render16AbstractRendererE')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer10initia'
+            'lizeEPS0_PNS_6Render16AbstractRendererE')
+      self.uglySide.call(
+          ritual,
+          self._addressOf(scene3DRenderer), self._addressOf(renderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeSynchronize(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::GLRenderer::beforeSynchronize(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::GLRenderer::beforeSynchronize(
+      #      Scene3DRenderer *scene3DRenderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer17beforeSynchr'
+          'onizeEPS0_',
+          self._addressOf(scene3DRenderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeRendering(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::GLRenderer::beforeRendering(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::GLRenderer::beforeRendering(
+      #      Scene3DRenderer *scene3DRenderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer15beforeRender'
+          'ingEPS0_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer15before'
+            'RenderingEPS0_')
+      self.uglySide.call(ritual, self._addressOf(scene3DRenderer))
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeRenderPassRecording(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::GLRenderer::beforeRenderPassRecording(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::GLRenderer::
+      #      beforeRenderPassRecording(Scene3DRenderer *scene3DRenderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer25beforeRender'
+          'PassRecordingEPS0_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer25before'
+            'RenderPassRecordingEPS0_')
+      self.uglySide.call(ritual, self._addressOf(scene3DRenderer))
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def shutdown(self, sceneRenderer: Optional[Scene3DRenderer]) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::GLRenderer::shutdown(Scene3DRenderer
+      *sceneRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-glrenderer.html
+
+      Parameters
+      ----------
+
+      sceneRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::GLRenderer::shutdown(
+      #      Scene3DRenderer *sceneRenderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer10GLRenderer8shutdownEPS0_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer10GLRenderer8shutdow'
+            'nEPS0_')
+      self.uglySide.call(ritual, self._addressOf(sceneRenderer))
+
+  class QuickRenderer(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's Qt3DRender::Scene3DRenderer::QuickRenderer: a plain
+    Python object standing in front of one C++
+    Qt3DRender::Scene3DRenderer::QuickRenderer.
+
+    What exists
+    -----------
+
+    Every function of Qt's Qt3DRender::Scene3DRenderer::QuickRenderer that
+    has a ritual and that Python can call so far, 6 names in all:
+    'initialize', 'beforeSynchronize', 'beforeRendering',
+    'beforeRenderPassRecording', 'shutdown', 'isYUp'. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    Qt3DRender::Scene3DRenderer::QuickRenderer that Python can read are
+    attributes, 3 in all: 'm_lastMultisample', 'm_lastSize', 'm_renderer';
+    see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'Qt3DRender::Scene3DRenderer::QuickRenderer::~QuickRenderer()':
+      the destructor: Python never removes a C++
+      Qt3DRender::Scene3DRenderer::QuickRenderer.
+
+    What to expect
+    --------------
+
+    - The C++ Qt3DRender::Scene3DRenderer::QuickRenderer is created at the
+      first use, not by 'Qt3DRender::Scene3DRenderer::QuickRenderer(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++
+      Qt3DRender::Scene3DRenderer::QuickRenderer.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      Scene3DRenderer = WAIT['Qt3DRender.Scene3DRenderer']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'Qt3DRender::Scene3DRenderer::QuickRenderer'
+
+    #  A C++ Qt3DRender::Scene3DRenderer::QuickRenderer Python makes is of a
+    #  C++ class of ours, in which Python can take functions over. This
+    #  ritual hands one over; see 'CuteMixin._takeOver'.
+    __take_ritual__ = 'ritual_take_Qt3DRender_Scene3DRenderer_QuickRenderer'
+
+    #  The functions Qt calls itself that
+    #  Qt3DRender::Scene3DRenderer::QuickRenderer is the first to declare. A
+    #  class of a program built on it can write one anew, and Qt then calls
+    #  that. For each name: the key C++ knows the function by, what it gives,
+    #  and what it takes.
+    __virtual_functions__ = {
+        'initialize': (
+            ('_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer10initializeEP'
+             'S0_PNS_6Render16AbstractRendererE',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address',
+                  'Qt3DQuickScene3D:Qt3DRender.Scene3DRenderer'),
+                 ('address', 'address',
+                  'Qt3DRender:Qt3DRender.Render.AbstractRenderer'),
+             )),
+        ),
+        'beforeSynchronize': (
+            ('_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer17beforeSynchr'
+             'onizeEPS0_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address',
+                  'Qt3DQuickScene3D:Qt3DRender.Scene3DRenderer'),
+             )),
+        ),
+        'beforeRendering': (
+            ('_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer15beforeRender'
+             'ingEPS0_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address',
+                  'Qt3DQuickScene3D:Qt3DRender.Scene3DRenderer'),
+             )),
+        ),
+        'beforeRenderPassRecording': (
+            ('_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer25beforeRender'
+             'PassRecordingEPS0_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address',
+                  'Qt3DQuickScene3D:Qt3DRender.Scene3DRenderer'),
+             )),
+        ),
+        'shutdown': (
+            ('_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer8shutdownEPS0_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address',
+                  'Qt3DQuickScene3D:Qt3DRender.Scene3DRenderer'),
+             )),
+        ),
+        'isYUp': (
+            ('_ZNK10Qt3DRender15Scene3DRenderer13QuickRenderer5isYUpEv',
+             ('bool', 'number', ''),
+             ()),
+        ),
+    }
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's Qt3DRender::Scene3DRenderer::QuickRenderer,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    m_lastMultisample = Field()
+    m_lastSize = Field()
+    m_renderer = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_lastMultisample.GET
+    def _getM_lastMultisample(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastMultisample'.
+      """
+      #  reads the data member bool
+      #      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastMultisample
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer13QuickRenderer17m_lastM'
+          'ultisample',
+      )
+
+    @m_lastSize.GET
+    def _getM_lastSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastSize' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this Qt3DRender::Scene3DRenderer::QuickRenderer. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastSize
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_lastS'
+          'ize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @m_renderer.GET
+    def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+      """
+      Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+      Qt3DRender::Scene3DRenderer::QuickRenderer::m_renderer'.
+      """
+      #  reads the data member Qt3DRender::Render::AbstractRenderer *
+      #      Qt3DRender::Scene3DRenderer::QuickRenderer::m_renderer
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_rende'
+          'rer',
+      )
+      return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
+
+    def isYUp(self) -> bool:
+      """
+      Calls Qt's 'bool Qt3DRender::Scene3DRenderer::QuickRenderer::isYUp()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+      """
+      #  bool Qt3DRender::Scene3DRenderer::QuickRenderer::isYUp() const
+      return self.uglySide.call(
+          'ritual_ZNK10Qt3DRender15Scene3DRenderer13QuickRenderer5isYUpEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_lastMultisample.SET
+    def _setM_lastMultisample(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastMultisample'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_lastMultisample', value, bool)
+      #  writes the data member bool
+      #      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastMultisample
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer13QuickRenderer17m_lastM'
+          'ultisample',
+          value,
+      )
+
+    @m_lastSize.SET
+    def _setM_lastSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastSize'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('m_lastSize', value, QSize)
+      #  writes the data member QSize
+      #      Qt3DRender::Scene3DRenderer::QuickRenderer::m_lastSize
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_lastS'
+          'ize',
+          self._valueOf(value),
+      )
+
+    @m_renderer.SET
+    def _setM_renderer(
+        self,
+        value: Qt3DRender.Render.AbstractRenderer,
+    ) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+      Qt3DRender::Scene3DRenderer::QuickRenderer::m_renderer'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+        raise TypeException(
+            'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+      #  writes the data member Qt3DRender::Render::AbstractRenderer *
+      #      Qt3DRender::Scene3DRenderer::QuickRenderer::m_renderer
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_rende'
+          'rer',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Scene3DRenderer::QuickRenderer::QuickRenderer()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+      """
+      #  Qt3DRender::Scene3DRenderer::QuickRenderer::QuickRenderer()
+      self._noteCreation(Scene3DRenderer.QuickRenderer, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(Scene3DRenderer, WAIT['Qt3DRender.Render.AbstractRenderer'])
+    @overload(Scene3DRenderer, NoneType)
+    @overload(NoneType, WAIT['Qt3DRender.Render.AbstractRenderer'])
+    @overload(NoneType, NoneType)
+    def initialize(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+        renderer: Optional[Qt3DRender.Render.AbstractRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::QuickRenderer::initialize(Scene3DRenderer
+      *scene3DRenderer, Qt3DRender::Render::AbstractRenderer *renderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      renderer : Optional[Qt3DRender.Render.AbstractRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::initialize(
+      #      Scene3DRenderer *scene3DRenderer,
+      #      Qt3DRender::Render::AbstractRenderer *renderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer10initializ'
+          'eEPS0_PNS_6Render16AbstractRendererE',
+          self._addressOf(scene3DRenderer), self._addressOf(renderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeSynchronize(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::QuickRenderer::beforeSynchronize(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::beforeSynchronize(
+      #      Scene3DRenderer *scene3DRenderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer17beforeSyn'
+          'chronizeEPS0_',
+          self._addressOf(scene3DRenderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeRendering(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRendering(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRendering(
+      #      Scene3DRenderer *scene3DRenderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer15beforeRen'
+          'deringEPS0_',
+          self._addressOf(scene3DRenderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeRenderPassRecording(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::QuickRenderer::beforeRenderPassRecording(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::
+      #      beforeRenderPassRecording(Scene3DRenderer *scene3DRenderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer25beforeRen'
+          'derPassRecordingEPS0_',
+          self._addressOf(scene3DRenderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def shutdown(self, sceneRenderer: Optional[Scene3DRenderer]) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::QuickRenderer::shutdown(Scene3DRenderer
+      *sceneRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-quickrenderer.html
+
+      Parameters
+      ----------
+
+      sceneRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::QuickRenderer::shutdown(
+      #      Scene3DRenderer *sceneRenderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer8shutdownEP'
+          'S0_',
+          self._addressOf(sceneRenderer),
+      )
+
+  class RHIRenderer(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's Qt3DRender::Scene3DRenderer::RHIRenderer: a plain
+    Python object standing in front of one C++
+    Qt3DRender::Scene3DRenderer::RHIRenderer.
+
+    What exists
+    -----------
+
+    Every function of Qt's Qt3DRender::Scene3DRenderer::RHIRenderer that has
+    a ritual and that Python can call so far, 7 names in all: 'initialize',
+    'beforeSynchronize', 'beforeRendering', 'beforeRenderPassRecording',
+    'shutdown', 'isYUp', 'releaseRHIResources'. None can be made from Python:
+    one comes out of a function of another class that gives one back. The
+    data members of Qt's Qt3DRender::Scene3DRenderer::RHIRenderer that Python
+    can read are attributes, 7 in all: 'm_rhiTexture',
+    'm_rhiColorRenderBuffer', 'm_rhiMSAARenderBuffer',
+    'm_rhiDepthRenderBuffer', 'm_rhiRenderTarget',
+    'm_rhiRenderTargetPassDescriptor', 'm_rhi'; see the section 'NAMESPACE'.
+
+    What has no ritual
+    ------------------
+
+    1 of the 8 functions Qt declares: 1 leans on 'vtable for Qt3DRender.
+
+    What to expect
+    --------------
+
+    - The C++ Qt3DRender::Scene3DRenderer::RHIRenderer is created at the
+      first use, not by 'Qt3DRender::Scene3DRenderer::RHIRenderer(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ Qt3DRender::Scene3DRenderer::RHIRenderer.
+    - Each name of Qt's Qt3DRender::Scene3DRenderer::RHIRenderer that has no
+      cute function yet, '__init__', holds a function that raises
+      'NotImplementedError', and its docstring says why.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      Scene3DRenderer = WAIT['Qt3DRender.Scene3DRenderer']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'Qt3DRender::Scene3DRenderer::RHIRenderer'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's Qt3DRender::Scene3DRenderer::RHIRenderer,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    m_rhiTexture = Field()
+    m_rhiColorRenderBuffer = Field()
+    m_rhiMSAARenderBuffer = Field()
+    m_rhiDepthRenderBuffer = Field()
+    m_rhiRenderTarget = Field()
+    m_rhiRenderTargetPassDescriptor = Field()
+    m_rhi = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_rhiTexture.GET
+    def _getM_rhiTexture(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiTexture'.
+      """
+      #  reads the data member QRhiTexture *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiTexture
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer12m_rhiText'
+          'ure',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @m_rhiColorRenderBuffer.GET
+    def _getM_rhiColorRenderBuffer(self) -> Optional[QRhiRenderBuffer]:
+      """
+      Reads Qt's data member 'QRhiRenderBuffer *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiColorRenderBuffer'.
+      """
+      #  reads the data member QRhiRenderBuffer *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiColorRenderBuffer
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiColo'
+          'rRenderBuffer',
+      )
+      from ..QtGui import QRhiRenderBuffer
+      return QRhiRenderBuffer._cuteAt(address)
+
+    @m_rhiMSAARenderBuffer.GET
+    def _getM_rhiMSAARenderBuffer(self) -> Optional[QRhiRenderBuffer]:
+      """
+      Reads Qt's data member 'QRhiRenderBuffer *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiMSAARenderBuffer'.
+      """
+      #  reads the data member QRhiRenderBuffer *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiMSAARenderBuffer
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer21m_rhiMSAA'
+          'RenderBuffer',
+      )
+      from ..QtGui import QRhiRenderBuffer
+      return QRhiRenderBuffer._cuteAt(address)
+
+    @m_rhiDepthRenderBuffer.GET
+    def _getM_rhiDepthRenderBuffer(self) -> Optional[QRhiRenderBuffer]:
+      """
+      Reads Qt's data member 'QRhiRenderBuffer *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiDepthRenderBuffer'.
+      """
+      #  reads the data member QRhiRenderBuffer *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiDepthRenderBuffer
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiDept'
+          'hRenderBuffer',
+      )
+      from ..QtGui import QRhiRenderBuffer
+      return QRhiRenderBuffer._cuteAt(address)
+
+    @m_rhiRenderTarget.GET
+    def _getM_rhiRenderTarget(self) -> Optional[QRhiTextureRenderTarget]:
+      """
+      Reads Qt's data member 'QRhiTextureRenderTarget *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiRenderTarget'.
+      """
+      #  reads the data member QRhiTextureRenderTarget *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiRenderTarget
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer17m_rhiRend'
+          'erTarget',
+      )
+      from ..QtGui import QRhiTextureRenderTarget
+      return QRhiTextureRenderTarget._cuteAt(address)
+
+    @m_rhiRenderTargetPassDescriptor.GET
+    def _getM_rhiRenderTargetPassDescriptor(
+        self,
+    ) -> Optional[QRhiRenderPassDescriptor]:
+      """
+      Reads Qt's data member 'QRhiRenderPassDescriptor *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiRenderTargetPassDescriptor'.
+      """
+      #  reads the data member QRhiRenderPassDescriptor *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::
+      #      m_rhiRenderTargetPassDescriptor
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer31m_rhiRend'
+          'erTargetPassDescriptor',
+      )
+      from ..QtGui import QRhiRenderPassDescriptor
+      return QRhiRenderPassDescriptor._cuteAt(address)
+
+    @m_rhi.GET
+    def _getM_rhi(self) -> Optional[QRhi]:
+      """
+      Reads Qt's data member 'QRhi *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhi'.
+      """
+      #  reads the data member QRhi *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhi
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender15Scene3DRenderer11RHIRenderer5m_rhi',
+      )
+      from ..QtGui import QRhi
+      return QRhi._cuteAt(address)
+
+    def isYUp(self) -> bool:
+      """
+      Calls Qt's 'bool Qt3DRender::Scene3DRenderer::RHIRenderer::isYUp()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+      """
+      #  bool Qt3DRender::Scene3DRenderer::RHIRenderer::isYUp() const
+      ritual = 'ritual_ZNK10Qt3DRender15Scene3DRenderer11RHIRenderer5isYUpEv'
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK10Qt3DRender15Scene3DRenderer11RHIRenderer5isYUp'
+            'Ev')
+      return self.uglySide.call(ritual)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_rhiTexture.SET
+    def _setM_rhiTexture(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiTexture'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('m_rhiTexture', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiTexture
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer12m_rhiText'
+          'ure',
+          self._addressOf(value),
+      )
+
+    @m_rhiColorRenderBuffer.SET
+    def _setM_rhiColorRenderBuffer(self, value: QRhiRenderBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderBuffer *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiColorRenderBuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiRenderBuffer
+      if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+        raise TypeException(
+            'm_rhiColorRenderBuffer', value, QRhiRenderBuffer, NoneType)
+      #  writes the data member QRhiRenderBuffer *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiColorRenderBuffer
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiColo'
+          'rRenderBuffer',
+          self._addressOf(value),
+      )
+
+    @m_rhiMSAARenderBuffer.SET
+    def _setM_rhiMSAARenderBuffer(self, value: QRhiRenderBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderBuffer *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiMSAARenderBuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiRenderBuffer
+      if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+        raise TypeException(
+            'm_rhiMSAARenderBuffer', value, QRhiRenderBuffer, NoneType)
+      #  writes the data member QRhiRenderBuffer *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiMSAARenderBuffer
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer21m_rhiMSAA'
+          'RenderBuffer',
+          self._addressOf(value),
+      )
+
+    @m_rhiDepthRenderBuffer.SET
+    def _setM_rhiDepthRenderBuffer(self, value: QRhiRenderBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderBuffer *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiDepthRenderBuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiRenderBuffer
+      if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+        raise TypeException(
+            'm_rhiDepthRenderBuffer', value, QRhiRenderBuffer, NoneType)
+      #  writes the data member QRhiRenderBuffer *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiDepthRenderBuffer
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer22m_rhiDept'
+          'hRenderBuffer',
+          self._addressOf(value),
+      )
+
+    @m_rhiRenderTarget.SET
+    def _setM_rhiRenderTarget(self, value: QRhiTextureRenderTarget) -> None:
+      """
+      Writes Qt's data member 'QRhiTextureRenderTarget *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiRenderTarget'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTextureRenderTarget
+      if not isinstance(value, (QRhiTextureRenderTarget, NoneType)):
+        raise TypeException(
+            'm_rhiRenderTarget', value, QRhiTextureRenderTarget, NoneType)
+      #  writes the data member QRhiTextureRenderTarget *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiRenderTarget
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer17m_rhiRend'
+          'erTarget',
+          self._addressOf(value),
+      )
+
+    @m_rhiRenderTargetPassDescriptor.SET
+    def _setM_rhiRenderTargetPassDescriptor(
+        self,
+        value: QRhiRenderPassDescriptor,
+    ) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderPassDescriptor *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhiRenderTargetPassDescriptor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiRenderPassDescriptor
+      if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+        raise TypeException(
+            'm_rhiRenderTargetPassDescriptor', value, QRhiRenderPassDescriptor, NoneType)
+      #  writes the data member QRhiRenderPassDescriptor *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::
+      #      m_rhiRenderTargetPassDescriptor
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer31m_rhiRend'
+          'erTargetPassDescriptor',
+          self._addressOf(value),
+      )
+
+    @m_rhi.SET
+    def _setM_rhi(self, value: QRhi) -> None:
+      """
+      Writes Qt's data member 'QRhi *
+      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhi'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhi
+      if not isinstance(value, (QRhi, NoneType)):
+        raise TypeException('m_rhi', value, QRhi, NoneType)
+      #  writes the data member QRhi *
+      #      Qt3DRender::Scene3DRenderer::RHIRenderer::m_rhi
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender15Scene3DRenderer11RHIRenderer5m_rhi',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def __init__(*__, **_) -> Never:
+      """
+      Qt's 'Qt3DRender::Scene3DRenderer::RHIRenderer::RHIRenderer()': leans
+      on 'vtable for Qt3DRender::Scene3DSGMaterial', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+      """
+      raise NotImplementedError(
+          "'Qt3DRender.Scene3DRenderer.RHIRenderer.__init__' has no cute "
+          "function yet. Qt's "
+          "'Qt3DRender::Scene3DRenderer::RHIRenderer::RHIRenderer()': leans "
+          "on 'vtable for Qt3DRender::Scene3DSGMaterial', which Qt's source "
+          "does not mark for use from outside Qt and has no code for that "
+          "could be taken.")
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(Scene3DRenderer, WAIT['Qt3DRender.Render.AbstractRenderer'])
+    @overload(Scene3DRenderer, NoneType)
+    @overload(NoneType, WAIT['Qt3DRender.Render.AbstractRenderer'])
+    @overload(NoneType, NoneType)
+    def initialize(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+        renderer: Optional[Qt3DRender.Render.AbstractRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::RHIRenderer::initialize(Scene3DRenderer
+      *scene3DRenderer, Qt3DRender::Render::AbstractRenderer *renderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+
+      renderer : Optional[Qt3DRender.Render.AbstractRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::RHIRenderer::initialize(
+      #      Scene3DRenderer *scene3DRenderer,
+      #      Qt3DRender::Render::AbstractRenderer *renderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer10initializeE'
+          'PS0_PNS_6Render16AbstractRendererE')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer10initi'
+            'alizeEPS0_PNS_6Render16AbstractRendererE')
+      self.uglySide.call(
+          ritual,
+          self._addressOf(scene3DRenderer), self._addressOf(renderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeSynchronize(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::RHIRenderer::beforeSynchronize(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::RHIRenderer::beforeSynchronize(
+      #      Scene3DRenderer *scene3DRenderer)
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer17beforeSynch'
+          'ronizeEPS0_',
+          self._addressOf(scene3DRenderer),
+      )
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeRendering(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::RHIRenderer::beforeRendering(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::RHIRenderer::beforeRendering(
+      #      Scene3DRenderer *scene3DRenderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer15beforeRende'
+          'ringEPS0_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer15befor'
+            'eRenderingEPS0_')
+      self.uglySide.call(ritual, self._addressOf(scene3DRenderer))
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def beforeRenderPassRecording(
+        self,
+        scene3DRenderer: Optional[Scene3DRenderer],
+    ) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::RHIRenderer::beforeRenderPassRecording(
+      Scene3DRenderer *scene3DRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+
+      Parameters
+      ----------
+
+      scene3DRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::RHIRenderer::
+      #      beforeRenderPassRecording(Scene3DRenderer *scene3DRenderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer25beforeRende'
+          'rPassRecordingEPS0_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer25befor'
+            'eRenderPassRecordingEPS0_')
+      self.uglySide.call(ritual, self._addressOf(scene3DRenderer))
+
+    @overload(Scene3DRenderer)
+    @overload(NoneType)
+    def shutdown(self, sceneRenderer: Optional[Scene3DRenderer]) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::RHIRenderer::shutdown(Scene3DRenderer
+      *sceneRenderer)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+
+      Parameters
+      ----------
+
+      sceneRenderer : Optional[Scene3DRenderer]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void Qt3DRender::Scene3DRenderer::RHIRenderer::shutdown(
+      #      Scene3DRenderer *sceneRenderer)
+      ritual = (
+          'ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer8shutdownEPS0'
+          '_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer8shutdo'
+            'wnEPS0_')
+      self.uglySide.call(ritual, self._addressOf(sceneRenderer))
+
+    def releaseRHIResources(self) -> None:
+      """
+      Calls Qt's 'void
+      Qt3DRender::Scene3DRenderer::RHIRenderer::releaseRHIResources()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-scene3drenderer-rhirenderer.html
+      """
+      #  void Qt3DRender::Scene3DRenderer::RHIRenderer::releaseRHIResources()
+      self.uglySide.call(
+          'ritual_ZN10Qt3DRender15Scene3DRenderer11RHIRenderer19releaseRHIR'
+          'esourcesEv',
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +1621,7 @@ class Scene3DRenderer(QObject):
   m_skipFrame = Field()
   m_compositingMode = Field()
   m_resetRequested = Field()
+  m_quickRenderer = Field()
 
   #  Virtual Variables
 
@@ -325,6 +1801,19 @@ class Scene3DRenderer(QObject):
     return self.uglySide.call(
         'ritual_get_10Qt3DRender15Scene3DRenderer16m_resetRequested',
     )
+
+  @m_quickRenderer.GET
+  def _getM_quickRenderer(self) -> Optional[QuickRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Scene3DRenderer::QuickRenderer *
+    Qt3DRender::Scene3DRenderer::m_quickRenderer'.
+    """
+    #  reads the data member QuickRenderer *
+    #      Qt3DRender::Scene3DRenderer::m_quickRenderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender15Scene3DRenderer15m_quickRenderer',
+    )
+    return Qt3DRender.Scene3DRenderer.QuickRenderer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -669,6 +2158,23 @@ class Scene3DRenderer(QObject):
         'ritual_set_10Qt3DRender15Scene3DRenderer16m_resetRequested', value,
     )
 
+  @m_quickRenderer.SET
+  def _setM_quickRenderer(self, value: QuickRenderer) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Scene3DRenderer::QuickRenderer *
+    Qt3DRender::Scene3DRenderer::m_quickRenderer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Scene3DRenderer.QuickRenderer, NoneType)):
+      raise TypeException(
+          'm_quickRenderer', value, Qt3DRender.Scene3DRenderer.QuickRenderer, NoneType)
+    #  writes the data member QuickRenderer *
+    #      Qt3DRender::Scene3DRenderer::m_quickRenderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender15Scene3DRenderer15m_quickRenderer',
+        self._addressOf(value),
+    )
+
   @overload(Qt3DRender.Scene3DItem.CompositingMode)
   def setCompositingMode(
       self,
@@ -874,8 +2380,8 @@ class Scene3DRenderer(QObject):
       it that could be told from the rest.
     - Qt's 'void Qt3DRender::Scene3DRenderer::init(Qt3DCore::QAspectEngine
       *aspectEngine, QRenderAspect *renderAspect)': leans on 'vtable for
-      Qt3DRender::Scene3DRenderer::GLRenderer', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
+      Qt3DRender::Scene3DSGMaterial', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DRender.Scene3DRenderer.init' has no cute function yet. Qt's "
@@ -890,9 +2396,8 @@ class Scene3DRenderer(QObject):
         "from the rest. Qt's 'void "
         "Qt3DRender::Scene3DRenderer::init(Qt3DCore::QAspectEngine "
         "*aspectEngine, QRenderAspect *renderAspect)': leans on 'vtable for "
-        "Qt3DRender::Scene3DRenderer::GLRenderer', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "Qt3DRender::Scene3DSGMaterial', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setCleanerHelper(*__, **_) -> Never:

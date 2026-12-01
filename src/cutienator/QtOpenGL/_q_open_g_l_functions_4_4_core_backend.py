@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QOpenGLFunctions_4_4_CoreBackend(QOpenGLVersionFunctionsBackend):
@@ -92,7 +93,12 @@ class QOpenGLFunctions_4_4_CoreBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_4_4_CoreBackend::Functions yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QOpenGLFunctions_4_4_CoreBackend::Functions that Python can read are
+    attributes, 9 in all: 'BindVertexBuffers', 'BindImageTextures',
+    'BindSamplers', 'BindTextures', 'BindBuffersRange', 'BindBuffersBase',
+    'ClearTexSubImage', 'ClearTexImage', 'BufferStorage'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,39 +107,39 @@ class QOpenGLFunctions_4_4_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_4_4_CoreBackend::Functions by it, and has no other use
       for it.
-    - Qt's 'reads the data member void (*)(GLuint, GLsizei, const GLuint *,
+    - Qt's 'writes the data member void (*)(GLuint, GLsizei, const GLuint *,
       const GLintptr *, const GLsizei *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BindVertexBuffers': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLsizei, const GLuint *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BindImageTextures': gives
-      a type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLsizei, const GLuint *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BindSamplers': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLsizei, const GLuint *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BindTextures': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLuint, GLsizei, const
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindVertexBuffers': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLsizei, const GLuint *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindImageTextures': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLsizei, const GLuint *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindSamplers': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLsizei, const GLuint *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindTextures': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLuint, GLsizei, const
       GLuint *, const GLintptr *, const GLsizeiptr *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersRange': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLuint, GLsizei, const
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersRange': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLuint, GLsizei, const
       GLuint *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersBase': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLint, GLint, GLint,
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersBase': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLint, GLint, GLint,
       GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const void *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexSubImage': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLuint, GLint, GLenum, GLenum,
+      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexSubImage': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLuint, GLint, GLenum, GLenum,
       const void *)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexImage': gives a
-      type Python has no way to take yet.
-    - Qt's 'reads the data member void (*)(GLenum, GLsizeiptr, const void *,
+      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexImage': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void (*)(GLenum, GLsizeiptr, const void *,
       GLbitfield)
-      QOpenGLFunctions_4_4_CoreBackend::Functions::BufferStorage': gives a
-      type Python has no way to take yet.
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BufferStorage': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -174,12 +180,153 @@ class QOpenGLFunctions_4_4_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLFunctions_4_4_CoreBackend::Functions,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    BindVertexBuffers = Field()
+    BindImageTextures = Field()
+    BindSamplers = Field()
+    BindTextures = Field()
+    BindBuffersRange = Field()
+    BindBuffersBase = Field()
+    ClearTexSubImage = Field()
+    ClearTexImage = Field()
+    BufferStorage = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @BindVertexBuffers.GET
+    def _getBindVertexBuffers(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLsizei, const GLuint *, const
+      GLintptr *, const GLsizei *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindVertexBuffers'.
+      """
+      #  reads the data member void (*)(GLuint, GLsizei, const GLuint *,
+      #      const GLintptr *, const GLsizei *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::BindVertexBuffers
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions17BindVer'
+          'texBuffers',
+      )
+
+    @BindImageTextures.GET
+    def _getBindImageTextures(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLsizei, const GLuint *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindImageTextures'.
+      """
+      #  reads the data member void (*)(GLuint, GLsizei, const GLuint *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::BindImageTextures
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions17BindIma'
+          'geTextures',
+      )
+
+    @BindSamplers.GET
+    def _getBindSamplers(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLsizei, const GLuint *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindSamplers'.
+      """
+      #  reads the data member void (*)(GLuint, GLsizei, const GLuint *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::BindSamplers
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions12BindSam'
+          'plers',
+      )
+
+    @BindTextures.GET
+    def _getBindTextures(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLsizei, const GLuint *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindTextures'.
+      """
+      #  reads the data member void (*)(GLuint, GLsizei, const GLuint *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::BindTextures
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions12BindTex'
+          'tures',
+      )
+
+    @BindBuffersRange.GET
+    def _getBindBuffersRange(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLuint, GLsizei, const GLuint
+      *, const GLintptr *, const GLsizeiptr *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersRange'.
+      """
+      #  reads the data member void (*)(GLenum, GLuint, GLsizei, const GLuint
+      #      *, const GLintptr *, const GLsizeiptr *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersRange
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions16BindBuf'
+          'fersRange',
+      )
+
+    @BindBuffersBase.GET
+    def _getBindBuffersBase(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLuint, GLsizei, const GLuint
+      *) QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersBase'.
+      """
+      #  reads the data member void (*)(GLenum, GLuint, GLsizei, const GLuint
+      #      *) QOpenGLFunctions_4_4_CoreBackend::Functions::BindBuffersBase
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions15BindBuf'
+          'fersBase',
+      )
+
+    @ClearTexSubImage.GET
+    def _getClearTexSubImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLint, GLint, GLint, GLint,
+      GLsizei, GLsizei, GLsizei, GLenum, GLenum, const void *)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexSubImage'.
+      """
+      #  reads the data member void (*)(GLuint, GLint, GLint, GLint, GLint,
+      #      GLsizei, GLsizei, GLsizei, GLenum, GLenum, const void *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexSubImage
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions16ClearTe'
+          'xSubImage',
+      )
+
+    @ClearTexImage.GET
+    def _getClearTexImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLuint, GLint, GLenum, GLenum, const
+      void *) QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexImage'.
+      """
+      #  reads the data member void (*)(GLuint, GLint, GLenum, GLenum, const
+      #      void *)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::ClearTexImage
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions13ClearTe'
+          'xImage',
+      )
+
+    @BufferStorage.GET
+    def _getBufferStorage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void (*)(GLenum, GLsizeiptr, const void *,
+      GLbitfield)
+      QOpenGLFunctions_4_4_CoreBackend::Functions::BufferStorage'.
+      """
+      #  reads the data member void (*)(GLenum, GLsizeiptr, const void *,
+      #      GLbitfield)
+      #      QOpenGLFunctions_4_4_CoreBackend::Functions::BufferStorage
+      return self.uglySide.call(
+          'ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions13BufferS'
+          'torage',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

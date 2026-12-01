@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qquickshortcut_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QQuickShortcut8ShortcutC1Ev": ["address"],
+    "ritual_ZNK14QQuickShortcut8Shortcut7matchesEP14QShortcutEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_14QQuickShortcut8Shortcut2id": ["int", "address"],
+    "ritual_set_14QQuickShortcut8Shortcut2id": ["nothing", "address", "int"],
+    "ritual_get_14QQuickShortcut8Shortcut9userValue": ["address", "address"],
+    "ritual_set_14QQuickShortcut8Shortcut9userValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuickShortcut8Shortcut11keySequence": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuickShortcut8Shortcut11keySequence": [
+      "nothing", "address", "address"
+    ]
+  }
+}

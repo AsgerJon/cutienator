@@ -19,6 +19,8 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -44,9 +46,9 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   can call so far, 10 names in all: 'isValid', 'label', 'context', 'value',
   'requestedSize', 'clone', 'swap', '__eq__', '__ne__', '__rlshift__'. It can
   be made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QSslKeyingMaterial that Python can read are attributes, 4 in all:
-  'm_label', 'm_context', 'm_value', 'm_requestedSize'; see the section
-  'NAMESPACE'.
+  QSslKeyingMaterial that Python can read are attributes, 5 in all:
+  'm_label', 'm_context', 'm_value', 'm_requestedSize', 'm_reserved'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +63,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSslKeyingMaterial::~QSslKeyingMaterial()': the destructor: Python
     removes its C++ QSslKeyingMaterial by it, and has no other use for it.
-  - Qt's 'reads the data member void * QSslKeyingMaterial::m_reserved': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSslKeyingMaterial::m_reserved': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,6 +111,7 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   m_context = Field()
   m_value = Field()
   m_requestedSize = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
@@ -164,6 +167,14 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_18QSslKeyingMaterial15m_requestedSize',
     )
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSslKeyingMaterial::m_reserved'.
+    """
+    #  reads the data member void * QSslKeyingMaterial::m_reserved
+    return self.uglySide.call('ritual_get_18QSslKeyingMaterial10m_reserved')
 
   def isValid(self) -> bool:
     """

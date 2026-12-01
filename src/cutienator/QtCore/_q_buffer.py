@@ -7,6 +7,7 @@ QBuffer binding of the Qt C++
 #  QtCore/qbuffer.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -43,10 +44,11 @@ class QBuffer(QIODevice):
   -----------
 
   Every function of Qt's QBuffer that has a ritual and that Python can call
-  so far, 16 names in all: 'metaObject', 'tr', 'buffer', 'setBuffer',
+  so far, 18 names in all: 'metaObject', 'tr', 'buffer', 'setBuffer',
   'setData', 'data', 'open', 'close', 'size', 'pos', 'seek', 'atEnd',
-  'canReadLine', 'connectNotify', 'disconnectNotify', 'writeData'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'canReadLine', 'connectNotify', 'disconnectNotify', 'readData',
+  'writeData', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,13 +61,8 @@ class QBuffer(QIODevice):
     QBuffer.
   - Qt's 'const QByteArray &QBuffer::buffer() const': takes in Python what
     'QByteArray &QBuffer::buffer()' takes.
-  - Qt's 'qint64 QBuffer::readData(char *data, qint64 maxlen)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'QBufferPrivate *QBuffer::d_func()': gives 'QBufferPrivate', which
-    has no cute class yet.
-  - Qt's 'const QBufferPrivate *QBuffer::d_func() const': gives
-    'QBufferPrivate', which has no cute class yet.
+  - Qt's 'const QBufferPrivate *QBuffer::d_func() const': takes in Python
+    what 'QBufferPrivate *QBuffer::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -505,6 +502,33 @@ class QBuffer(QIODevice):
       ritual = 'ritual_own_ZN7QBuffer16disconnectNotifyERK11QMetaMethod'
     self.uglySide.call(ritual, self._valueOf(signal))
 
+  @overload(object, int)
+  def readData(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QBuffer::readData(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbuffer.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QBuffer::readData(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN7QBuffer8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QBuffer8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
   @overload(bytes)
   def writeData(self, data: bytes) -> int:
     """
@@ -523,3 +547,19 @@ class QBuffer(QIODevice):
     return self.uglySide.call(
         'ritual_ZN7QBuffer9writeDataEPKcx', data, len(data),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QBufferPrivate *QBuffer::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbuffer.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QBufferPrivate *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QBufferPrivate *QBuffer::d_func()
+    return self.uglySide.call('ritual_ZN7QBuffer6d_funcEv')

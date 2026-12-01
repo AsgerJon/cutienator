@@ -31,16 +31,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class QPropertyAdaptorSlotObject(QUntypedPropertyData):
+class QPropertyAdaptorSlotObject(QUntypedPropertyData, QtPrivate.QSlotObjectBase):
   """
   The cute side of Qt's QtPrivate::QPropertyAdaptorSlotObject: a plain Python
   object standing in front of one C++ QtPrivate::QPropertyAdaptorSlotObject.
 
   It is built on the cute 'QUntypedPropertyData', as Qt's
   QtPrivate::QPropertyAdaptorSlotObject is built on Qt's
-  QUntypedPropertyData, and has everything that class has. Qt's
+  QUntypedPropertyData, and has everything that class has. It is built on the
+  cute 'QtPrivate::QSlotObjectBase' as well, as Qt's
   QtPrivate::QPropertyAdaptorSlotObject is built on Qt's
-  QtPrivate::QSlotObjectBase as well, which is not reflected.
+  QtPrivate::QSlotObjectBase too, and has everything that class has.
 
   What exists
   -----------
@@ -93,6 +94,16 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtPrivate::QPropertyAdaptorSlotObject'
+
+  #  Qt's QtPrivate::QPropertyAdaptorSlotObject is built on more than one
+  #  class. The part of a C++ QtPrivate::QPropertyAdaptorSlotObject that
+  #  belongs to a class after the first begins somewhere inside the object,
+  #  and the ritual named for that class gives where; see
+  #  'CuteMixin._addressAs'.
+  __cast_rituals__ = {
+      'QtPrivate::QSlotObjectBase':
+          'ritual_cast_QtPrivate_QPropertyAdaptorSlotObject_QtPrivate_QSlotObjectBase',
+  }
 
   #  Fallback Variables
 

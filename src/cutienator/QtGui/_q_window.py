@@ -7,6 +7,7 @@ QWindow binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,10 +20,10 @@ from ..QtCore import Qt, QList, QObject
 from . import QSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QEvent, QMargins, QMetaObject, QPoint, QPointF, QRect
-  from ..QtCore import QSize
+  from ..QtCore import QByteArray, QEvent, QMargins, QMetaObject, QPoint
+  from ..QtCore import QPointF, QRect, QSize
   from . import QAccessibleInterface, QCloseEvent, QCursor, QExposeEvent
   from . import QFocusEvent, QHideEvent, QIcon, QKeyEvent, QMouseEvent
   from . import QMoveEvent, QPaintEvent, QPlatformSurface, QPlatformWindow
@@ -33,6 +34,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QCloseEvent = WAIT['QCloseEvent']
   QCursor = WAIT['QCursor']
   QEvent = WAIT['QEvent']
@@ -79,7 +81,7 @@ class QWindow(QObject, QSurface):
   -----------
 
   Every function of Qt's QWindow that has a ritual and that Python can call
-  so far, 152 names in all: 'metaObject', 'tr', 'd_func', 'setSurfaceType',
+  so far, 154 names in all: 'metaObject', 'tr', 'd_func', 'setSurfaceType',
   'surfaceType', 'isVisible', 'visibility', 'setVisibility', 'create',
   'winId', 'parent', 'setParent', 'isTopLevel', 'isModal', 'modality',
   'setModality', 'setFormat', 'format', 'requestedFormat', 'setFlags',
@@ -97,10 +99,10 @@ class QWindow(QObject, QSurface):
   'setMouseGrabEnabled', 'screen', 'setScreen', 'accessibleRoot',
   'focusObject', 'mapToGlobal', 'mapFromGlobal', 'cursor', 'setCursor',
   'unsetCursor', 'fromWinId', 'setVulkanInstance', 'vulkanInstance',
-  'requestActivate', 'setVisible', 'show', 'hide', 'showMinimized',
-  'showMaximized', 'showFullScreen', 'showNormal', 'close', 'raise_',
-  'lower', 'startSystemResize', 'startSystemMove', 'setTitle', 'setX',
-  'setY', 'setWidth', 'setHeight', 'setGeometry', 'setMinimumWidth',
+  'resolveInterface', 'requestActivate', 'setVisible', 'show', 'hide',
+  'showMinimized', 'showMaximized', 'showFullScreen', 'showNormal', 'close',
+  'raise_', 'lower', 'startSystemResize', 'startSystemMove', 'setTitle',
+  'setX', 'setY', 'setWidth', 'setHeight', 'setGeometry', 'setMinimumWidth',
   'setMinimumHeight', 'setMaximumWidth', 'setMaximumHeight', 'alert',
   'requestUpdate', 'screenChanged', 'modalityChanged', 'flagsChanged',
   'windowStateChanged', 'windowTitleChanged', 'xChanged', 'yChanged',
@@ -112,7 +114,7 @@ class QWindow(QObject, QSurface):
   'paintEvent', 'moveEvent', 'focusInEvent', 'focusOutEvent', 'showEvent',
   'hideEvent', 'closeEvent', 'event', 'keyPressEvent', 'keyReleaseEvent',
   'mousePressEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
-  'mouseMoveEvent', 'wheelEvent', 'touchEvent', 'tabletEvent',
+  'mouseMoveEvent', 'wheelEvent', 'touchEvent', 'tabletEvent', 'nativeEvent',
   'surfaceHandle'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -126,10 +128,6 @@ class QWindow(QObject, QSurface):
     what 'QWindowPrivate *QWindow::d_func()' takes.
   - Qt's 'QWindow::~QWindow()': the destructor: Python never removes a C++
     QWindow.
-  - Qt's 'void *QWindow::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
-  - Qt's 'bool QWindow::nativeEvent(const QByteArray &eventType, void
-    *message, qintptr *result)': names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -149,9 +147,9 @@ class QWindow(QObject, QSurface):
   - Qt tells when it has removed the C++ QWindow. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QWindow that has no cute function yet, 'nativeEvent',
-    'nativeInterface', 'resolveInterface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QWindow that has no cute function yet,
+    'nativeInterface', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QWindow, each a class in here as in C++, and
@@ -255,6 +253,17 @@ class QWindow(QObject, QSurface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindow'
+  #  The signals Qt declares in QWindow, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'screenChanged', 'modalityChanged', 'flagsChanged',
+      'windowStateChanged', 'windowTitleChanged', 'xChanged', 'yChanged',
+      'widthChanged', 'heightChanged', 'minimumWidthChanged',
+      'minimumHeightChanged', 'maximumWidthChanged', 'maximumHeightChanged',
+      'safeAreaMarginsChanged', 'visibleChanged', 'visibilityChanged',
+      'activeChanged', 'contentOrientationChanged', 'focusObjectChanged',
+      'opacityChanged', 'transientParentChanged',
+  )
 
   #  Qt's QWindow is built on more than one class. The part of a C++ QWindow
   #  that belongs to a class after the first begins somewhere inside the
@@ -1334,6 +1343,41 @@ class QWindow(QObject, QSurface):
     address = self.uglySide.call('ritual_ZNK7QWindow14vulkanInstanceEv')
     from . import QVulkanInstance
     return QVulkanInstance._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QWindow::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QWindow::resolveInterface(const char *name, int revision) const
+    return self.uglySide.call(
+        'ritual_ZNK7QWindow16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
 
   def surfaceHandle(self) -> Optional[QPlatformSurface]:
     """
@@ -3204,16 +3248,47 @@ class QWindow(QObject, QSurface):
       ritual = 'ritual_own_ZN7QWindow11tabletEventEP12QTabletEvent'
     self.uglySide.call(ritual, self._addressOf(ev))
 
-  @staticmethod
-  def nativeEvent(*__, **_) -> Never:
+  @overload(QByteArray, object)
+  def nativeEvent(
+      self,
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
     """
-    Qt's 'bool QWindow::nativeEvent(const QByteArray &eventType, void
-    *message, qintptr *result)': names 'void', which has no cute class yet.
+    Calls Qt's 'bool QWindow::nativeEvent(const QByteArray &eventType, void
+    *message, qintptr *result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#nativeEvent
+
+    Parameters
+    ----------
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
     """
-    raise NotImplementedError(
-        "'QWindow.nativeEvent' has no cute function yet. Qt's 'bool "
-        "QWindow::nativeEvent(const QByteArray &eventType, void *message, "
-        "qintptr *result)': names 'void', which has no cute class yet.")
+    #  bool QWindow::nativeEvent(const QByteArray &eventType, void *message,
+    #      qintptr *result)
+    message = self._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN7QWindow11nativeEventERK10QByteArrayPvPx',
+        self._valueOf(eventType), message[0], ctypes.addressof(result),
+    )
+    return given, result.value
 
   @staticmethod
   def nativeInterface(*__, **_) -> Never:
@@ -3225,17 +3300,6 @@ class QWindow(QObject, QSurface):
         "'QWindow.nativeInterface' has no cute function yet. Qt's "
         "'QWindow::nativeInterface': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QWindow::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWindow.resolveInterface' has no cute function yet. Qt's 'void "
-        "*QWindow::resolveInterface(const char *name, int revision) const': "
-        "gives 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QWindow *>': the list of QWindow, which 'QList[QWindow]'

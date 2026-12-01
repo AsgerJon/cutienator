@@ -58,7 +58,7 @@ class QQuickWebEngineProfile(QObject):
   -----------
 
   Every function of Qt's QQuickWebEngineProfile that has a ritual and that
-  Python can call so far, 66 names in all: 'metaObject', 'tr', 'storageName',
+  Python can call so far, 67 names in all: 'metaObject', 'tr', 'storageName',
   'setStorageName', 'isOffTheRecord', 'setOffTheRecord',
   'persistentStoragePath', 'setPersistentStoragePath', 'cachePath',
   'setCachePath', 'httpUserAgent', 'setHttpUserAgent', 'httpCacheType',
@@ -81,8 +81,8 @@ class QQuickWebEngineProfile(QObject):
   'spellCheckLanguagesChanged', 'spellCheckEnabledChanged',
   'downloadPathChanged', 'pushServiceEnabledChanged',
   'clearHttpCacheCompleted', 'persistentPermissionsPolicyChanged',
-  'downloadRequested', 'downloadFinished', 'presentNotification', 'settings'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'downloadRequested', 'downloadFinished', 'presentNotification', 'd_func',
+  'settings'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,14 +93,9 @@ class QQuickWebEngineProfile(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickWebEngineProfile::~QQuickWebEngineProfile()': the destructor:
     Python never removes a C++ QQuickWebEngineProfile.
-  - Qt's 'QQuickWebEngineProfilePrivate *QQuickWebEngineProfile::d_func()':
-    gives 'QQuickWebEngineProfilePrivate', which has no cute class yet.
   - Qt's 'const QQuickWebEngineProfilePrivate
-    *QQuickWebEngineProfile::d_func() const': gives
-    'QQuickWebEngineProfilePrivate', which has no cute class yet.
-  - Qt's 'QQuickWebEngineProfile::QQuickWebEngineProfile(
-    QQuickWebEngineProfilePrivate *a0, QObject *parent)': names
-    'QQuickWebEngineProfilePrivate', which has no cute class yet.
+    *QQuickWebEngineProfile::d_func() const': takes in Python what
+    'QQuickWebEngineProfilePrivate *QQuickWebEngineProfile::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -235,6 +230,19 @@ class QQuickWebEngineProfile(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineProfile'
+  #  The signals Qt declares in QQuickWebEngineProfile, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'storageNameChanged', 'offTheRecordChanged',
+      'persistentStoragePathChanged', 'cachePathChanged',
+      'httpUserAgentChanged', 'httpCacheTypeChanged',
+      'persistentCookiesPolicyChanged', 'httpCacheMaximumSizeChanged',
+      'httpAcceptLanguageChanged', 'spellCheckLanguagesChanged',
+      'spellCheckEnabledChanged', 'downloadPathChanged',
+      'pushServiceEnabledChanged', 'clearHttpCacheCompleted',
+      'persistentPermissionsPolicyChanged', 'downloadRequested',
+      'downloadFinished', 'presentNotification',
+  )
 
   #  What C++ makes a QQuickWebEngineProfile of, unasked, where a
   #  QQuickWebEngineProfile is taken: the one argument of each constructor Qt
@@ -1194,6 +1202,45 @@ class QQuickWebEngineProfile(QObject):
         storageName, self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(int)
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      a0: Optional[int],
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWebEngineProfile::QQuickWebEngineProfile(
+    QQuickWebEngineProfilePrivate *a0, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineprofile.html#QQuickWebEngineProfile
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'QQuickWebEngineProfilePrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickWebEngineProfile::QQuickWebEngineProfile(
+    #      QQuickWebEngineProfilePrivate *a0, QObject *parent)
+    self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.call(
+        'ritual_ZN22QQuickWebEngineProfileC1EP29QQuickWebEngineProfilePriva'
+        'teP7QObject',
+        a0, self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1638,3 +1685,20 @@ class QQuickWebEngineProfile(QObject):
         'neNotification',
         self._addressOf(notification),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickWebEngineProfilePrivate
+    *QQuickWebEngineProfile::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwebengineprofile.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickWebEngineProfilePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickWebEngineProfilePrivate *QQuickWebEngineProfile::d_func()
+    return self.uglySide.call('ritual_ZN22QQuickWebEngineProfile6d_funcEv')

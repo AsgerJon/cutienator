@@ -26,7 +26,7 @@ from ..occult import Rituals
 from . import QPaintEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
   from . import QPaintEngineEx, QPainterPath
@@ -50,35 +50,25 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVectorPath that has a ritual and that Python can
-  call so far, 16 names in all: 'controlPointRect', 'shape', 'isConvex',
+  call so far, 19 names in all: 'controlPointRect', 'shape', 'isConvex',
   'isCurved', 'isCacheable', 'hasImplicitClose', 'hasExplicitOpen',
-  'hasWindingFill', 'makeCacheable', 'hints', 'isEmpty', 'elementCount',
-  'convertToPainterPath', 'polygonFlags', 'lookupCacheData', 'isRect'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QVectorPath that Python can read
-  are attributes, 4 in all: 'm_count', 'm_hints', 'm_cp_rect', 'm_cache'; see
-  the section 'NAMESPACE'.
+  'hasWindingFill', 'makeCacheable', 'hints', 'elements', 'points',
+  'isEmpty', 'elementCount', 'convertToPainterPath', 'polygonFlags',
+  'addCacheData', 'lookupCacheData', 'isRect'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QVectorPath that Python can
+  read are attributes, 6 in all: 'm_elements', 'm_points', 'm_count',
+  'm_hints', 'm_cp_rect', 'm_cache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVectorPath::QVectorPath(const qreal *points, int count, const
-    QPainterPath::ElementType *elements, uint hints)': names
-    'QPainterPath::ElementType', which has no cute class yet.
   - Qt's 'QVectorPath::~QVectorPath()': the destructor: Python never removes
     a C++ QVectorPath.
-  - Qt's 'const QPainterPath::ElementType *QVectorPath::elements() const':
-    gives 'QPainterPath::ElementType', which has no cute class yet.
-  - Qt's 'const qreal *QVectorPath::points() const': gives 'double', which
-    has no cute class yet.
-  - Qt's 'CacheEntry *QVectorPath::addCacheData(QPaintEngineEx *engine, void
-    *data, qvectorpath_cache_cleanup cleanup) const': names 'void', which has
-    no cute class yet.
-  - Qt's 'reads the data member const QPainterPath::ElementType *
-    QVectorPath::m_elements': gives 'QPainterPath::ElementType', which has no
-    cute class yet.
-  - Qt's 'reads the data member const qreal * QVectorPath::m_points': gives
-    'double', which has no cute class yet.
+  - Qt's 'writes the data member const QPainterPath::ElementType *
+    QVectorPath::m_elements': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member const qreal * QVectorPath::m_points': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,9 +86,6 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QVectorPath.
-  - Each name of Qt's QVectorPath that has no cute function yet, '__init__',
-    'addCacheData', 'elements', 'points', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVectorPath, each a class in here as in C++,
@@ -147,8 +134,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QVectorPath::CacheEntry yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QVectorPath::CacheEntry that Python can read are attributes, 2 in all:
-    'engine', 'next'; see the section 'NAMESPACE'.
+    QVectorPath::CacheEntry that Python can read are attributes, 4 in all:
+    'engine', 'data', 'cleanup', 'next'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -156,11 +143,11 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     - Qt's 'QVectorPath::CacheEntry::~CacheEntry()': the destructor: Python
       removes its C++ QVectorPath::CacheEntry by it, and has no other use for
       it.
-    - Qt's 'reads the data member void * QVectorPath::CacheEntry::data':
-      gives 'void', which has no cute class yet.
-    - Qt's 'reads the data member qvectorpath_cache_cleanup
-      QVectorPath::CacheEntry::cleanup': gives a type Python has no way to
-      take yet.
+    - Qt's 'writes the data member void * QVectorPath::CacheEntry::data': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member qvectorpath_cache_cleanup
+      QVectorPath::CacheEntry::cleanup': a data member of a type Python has
+      no way to hand over yet.
 
     What to expect
     --------------
@@ -205,6 +192,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     engine = Field()
+    data = Field()
+    cleanup = Field()
     next = Field()
 
     #  Virtual Variables
@@ -226,6 +215,26 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
       )
       from . import QPaintEngineEx
       return QPaintEngineEx._cuteAt(address)
+
+    @data.GET
+    def _getData(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QVectorPath::CacheEntry::data'.
+      """
+      #  reads the data member void * QVectorPath::CacheEntry::data
+      return self.uglySide.call('ritual_get_11QVectorPath10CacheEntry4data')
+
+    @cleanup.GET
+    def _getCleanup(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'qvectorpath_cache_cleanup
+      QVectorPath::CacheEntry::cleanup'.
+      """
+      #  reads the data member qvectorpath_cache_cleanup
+      #      QVectorPath::CacheEntry::cleanup
+      return self.uglySide.call(
+          'ritual_get_11QVectorPath10CacheEntry7cleanup',
+      )
 
     @next.GET
     def _getNext(self) -> Optional[QVectorPath.CacheEntry]:
@@ -400,6 +409,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  m_elements = Field()
+  m_points = Field()
   m_count = Field()
   m_hints = Field()
   m_cp_rect = Field()
@@ -410,6 +421,24 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_elements.GET
+  def _getM_elements(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QPainterPath::ElementType *
+    QVectorPath::m_elements'.
+    """
+    #  reads the data member const QPainterPath::ElementType *
+    #      QVectorPath::m_elements
+    return self.uglySide.call('ritual_get_11QVectorPath10m_elements')
+
+  @m_points.GET
+  def _getM_points(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const qreal * QVectorPath::m_points'.
+    """
+    #  reads the data member const qreal * QVectorPath::m_points
+    return self.uglySide.call('ritual_get_11QVectorPath8m_points')
 
   @m_count.GET
   def _getM_count(self) -> int:
@@ -548,6 +577,39 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     #  uint QVectorPath::hints() const
     return self.uglySide.call('ritual_ZNK11QVectorPath5hintsEv')
 
+  def elements(self) -> Optional[int]:
+    """
+    Calls Qt's 'const QPainterPath::ElementType *QVectorPath::elements()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvectorpath.html#elements
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const QPainterPath::ElementType *', as a
+      number; None when Qt gave back no address.
+    """
+    #  const QPainterPath::ElementType *QVectorPath::elements() const
+    return self.uglySide.call('ritual_ZNK11QVectorPath8elementsEv')
+
+  def points(self) -> Optional[int]:
+    """
+    Calls Qt's 'const qreal *QVectorPath::points() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvectorpath.html#points
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const qreal *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const qreal *QVectorPath::points() const
+    return self.uglySide.call('ritual_ZNK11QVectorPath6pointsEv')
+
   def isEmpty(self) -> bool:
     """
     Calls Qt's 'bool QVectorPath::isEmpty() const'.
@@ -586,6 +648,58 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     )
     from . import QPainterPath
     return QPainterPath._cuteOwning(address)
+
+  @overload(QPaintEngineEx, object, int)
+  @overload(QPaintEngineEx, object, NoneType)
+  @overload(NoneType, object, int)
+  @overload(NoneType, object, NoneType)
+  def addCacheData(
+      self,
+      engine: Optional[QPaintEngineEx],
+      data: object,
+      cleanup: Optional[int],
+  ) -> Optional[CacheEntry]:
+    """
+    Calls Qt's 'CacheEntry *QVectorPath::addCacheData(QPaintEngineEx *engine,
+    void *data, qvectorpath_cache_cleanup cleanup) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvectorpath.html#addCacheData
+
+    Parameters
+    ----------
+
+    engine : Optional[QPaintEngineEx]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    cleanup : Optional[int]
+      The address of a 'void (*)(QPaintEngineEx *, void *)', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    Returns
+    -------
+
+    Optional[CacheEntry]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  CacheEntry *QVectorPath::addCacheData(QPaintEngineEx *engine, void
+    #      *data, qvectorpath_cache_cleanup cleanup) const
+    data = self._memoryOf(data, None, True)
+    address = self.uglySide.call(
+        'ritual_ZNK11QVectorPath12addCacheDataEP14QPaintEngineExPvPFvS1_S2_'
+        'E',
+        self._addressOf(engine), data[0], cleanup,
+    )
+    return QVectorPath.CacheEntry._cuteAt(address)
 
   @overload(QPaintEngineEx)
   @overload(NoneType)
@@ -683,18 +797,53 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(object, int)
+  @overload(object, int, int)
+  @overload(object, int, NoneType)
+  @overload(object, int, int, int)
+  @overload(object, int, NoneType, int)
+  def __init__(
+      self,
+      points: object,
+      count: int,
+      elements: Optional[int] = None,
+      hints: int = 7,
+  ) -> None:
     """
-    Qt's 'QVectorPath::QVectorPath(const qreal *points, int count, const
-    QPainterPath::ElementType *elements, uint hints)': names
-    'QPainterPath::ElementType', which has no cute class yet.
+    Notes what was given, for Qt's 'QVectorPath::QVectorPath(const qreal
+    *points, int count, const QPainterPath::ElementType *elements, uint
+    hints)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvectorpath.html#QVectorPath
+
+    Parameters
+    ----------
+
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+
+    elements : Optional[int]
+      The address of a 'QPainterPath::ElementType', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address. May be left out, as in Qt: it is then None.
+
+    hints : int
+      Passed on as it is. May be left out, as in Qt: it is then 7.
     """
-    raise NotImplementedError(
-        "'QVectorPath.__init__' has no cute function yet. Qt's "
-        "'QVectorPath::QVectorPath(const qreal *points, int count, const "
-        "QPainterPath::ElementType *elements, uint hints)': names "
-        "'QPainterPath::ElementType', which has no cute class yet.")
+    #  QVectorPath::QVectorPath(const qreal *points, int count, const
+    #      QPainterPath::ElementType *elements, uint hints)
+    points = self._memoryOf(points, ctypes.c_double, False)
+    self._noteCreation(QVectorPath, lambda: Rituals.call(
+        'ritual_ZN11QVectorPathC1EPKdiPKN12QPainterPath11ElementTypeEj',
+        points[0], count, elements, hints,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,38 +873,3 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QVectorPath::makeCacheable() const
     self.uglySide.call('ritual_ZNK11QVectorPath13makeCacheableEv')
-
-  @staticmethod
-  def addCacheData(*__, **_) -> Never:
-    """
-    Qt's 'CacheEntry *QVectorPath::addCacheData(QPaintEngineEx *engine, void
-    *data, qvectorpath_cache_cleanup cleanup) const': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVectorPath.addCacheData' has no cute function yet. Qt's "
-        "'CacheEntry *QVectorPath::addCacheData(QPaintEngineEx *engine, "
-        "void *data, qvectorpath_cache_cleanup cleanup) const': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def elements(*__, **_) -> Never:
-    """
-    Qt's 'const QPainterPath::ElementType *QVectorPath::elements() const':
-    gives 'QPainterPath::ElementType', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVectorPath.elements' has no cute function yet. Qt's 'const "
-        "QPainterPath::ElementType *QVectorPath::elements() const': gives "
-        "'QPainterPath::ElementType', which has no cute class yet.")
-
-  @staticmethod
-  def points(*__, **_) -> Never:
-    """
-    Qt's 'const qreal *QVectorPath::points() const': gives 'double', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVectorPath.points' has no cute function yet. Qt's 'const qreal "
-        "*QVectorPath::points() const': gives 'double', which has no cute "
-        "class yet.")

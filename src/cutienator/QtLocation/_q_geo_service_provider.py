@@ -272,6 +272,12 @@ class QGeoServiceProvider(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoServiceProvider'
 
+  #  What C++ makes a QGeoServiceProvider of, unasked, where a
+  #  QGeoServiceProvider is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGeoServiceProvider is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  A C++ QGeoServiceProvider Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -848,12 +854,13 @@ class QGeoServiceProvider(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
   @overload(str, QMap[str, QVariant])
   @overload(str, QMap[str, QVariant], bool)
   def __init__(
       self,
       providerName: str,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
       allowExperimental: bool = False,
   ) -> None:
     """
@@ -871,16 +878,20 @@ class QGeoServiceProvider(QObject):
     providerName : str
       Passed on as it is: a QString is made of it for the call.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     allowExperimental : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  QGeoServiceProvider::QGeoServiceProvider(const QString &providerName,
     #      const QVariantMap &parameters, bool allowExperimental)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     self._noteCreation(QGeoServiceProvider, lambda: Rituals.call(
         'ritual_ZN19QGeoServiceProviderC1ERK7QStringRK4QMapIS0_8QVariantEb',
         providerName, self._valueOf(parameters), allowExperimental,

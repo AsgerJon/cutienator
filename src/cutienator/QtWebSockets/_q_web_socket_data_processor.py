@@ -50,18 +50,19 @@ class QWebSocketDataProcessor(QObject):
   -----------
 
   Every function of Qt's QWebSocketDataProcessor that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject',
+  Python can call so far, 18 names in all: 'metaObject',
   'setMaxAllowedFrameSize', 'maxAllowedFrameSize',
   'setMaxAllowedMessageSize', 'maxAllowedMessageSize', 'maxMessageSize',
-  'maxFrameSize', 'pingReceived', 'pongReceived', 'closeReceived',
-  'textFrameReceived', 'binaryFrameReceived', 'textMessageReceived',
-  'binaryMessageReceived', 'errorEncountered', 'clear'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QWebSocketDataProcessor that Python can read are
-  attributes, 13 in all: 'm_isFinalFrame', 'm_isFragmented', 'm_opCode',
-  'm_isControlFrame', 'm_hasMask', 'm_mask', 'm_binaryMessage',
-  'm_textMessage', 'm_payloadLength', 'frame', 'm_waitTimer',
-  'm_maxAllowedMessageSize', 'm_hasFailed'; see the section 'NAMESPACE'.
+  'maxFrameSize', 'setIdleTimeout', 'idleTimeout', 'pingReceived',
+  'pongReceived', 'closeReceived', 'textFrameReceived',
+  'binaryFrameReceived', 'textMessageReceived', 'binaryMessageReceived',
+  'errorEncountered', 'clear'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  QWebSocketDataProcessor that Python can read are attributes, 13 in all:
+  'm_isFinalFrame', 'm_isFragmented', 'm_opCode', 'm_isControlFrame',
+  'm_hasMask', 'm_mask', 'm_binaryMessage', 'm_textMessage',
+  'm_payloadLength', 'frame', 'm_waitTimer', 'm_maxAllowedMessageSize',
+  'm_hasFailed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +73,6 @@ class QWebSocketDataProcessor(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebSocketDataProcessor::~QWebSocketDataProcessor()': the
     destructor: Python never removes a C++ QWebSocketDataProcessor.
-  - Qt's 'void
-    QWebSocketDataProcessor::setIdleTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::chrono::milliseconds QWebSocketDataProcessor::idleTimeout()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -99,9 +95,9 @@ class QWebSocketDataProcessor(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebSocketDataProcessor that has no cute function yet,
-    '__init__', 'idleTimeout', 'process', 'processControlFrame',
-    'reportError', 'setIdleTimeout', 'timeout', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'process', 'processControlFrame', 'reportError', 'timeout',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +135,13 @@ class QWebSocketDataProcessor(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebSocketDataProcessor'
+  #  The signals Qt declares in QWebSocketDataProcessor, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'pingReceived', 'pongReceived', 'closeReceived', 'textFrameReceived',
+      'binaryFrameReceived', 'textMessageReceived', 'binaryMessageReceived',
+      'errorEncountered',
+  )
 
   #  A C++ QWebSocketDataProcessor Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -371,6 +374,26 @@ class QWebSocketDataProcessor(QObject):
         'ritual_ZNK23QWebSocketDataProcessor21maxAllowedMessageSizeEv',
     )
 
+  def idleTimeout(self) -> int:
+    """
+    Calls Qt's 'std::chrono::milliseconds
+    QWebSocketDataProcessor::idleTimeout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketdataprocessor.html#idleTimeout
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::milliseconds' says.
+    """
+    #  std::chrono::milliseconds QWebSocketDataProcessor::idleTimeout() const
+    return self.uglySide.call(
+        'ritual_ZNK23QWebSocketDataProcessor11idleTimeoutEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,6 +624,31 @@ class QWebSocketDataProcessor(QObject):
     self.uglySide.call(
         'ritual_ZN23QWebSocketDataProcessor24setMaxAllowedMessageSizeEy',
         maxAllowedMessageSize,
+    )
+
+  @overload(int)
+  def setIdleTimeout(self, timeout: int) -> None:
+    """
+    Calls Qt's 'void
+    QWebSocketDataProcessor::setIdleTimeout(std::chrono::milliseconds
+    timeout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketdataprocessor.html#setIdleTimeout
+
+    Parameters
+    ----------
+
+    timeout : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::milliseconds' says. Passed on as it is.
+    """
+    #  void QWebSocketDataProcessor::setIdleTimeout(std::chrono::milliseconds
+    #      timeout)
+    self.uglySide.call(
+        'ritual_ZN23QWebSocketDataProcessor14setIdleTimeoutENSt6chrono8dura'
+        'tionIlSt5ratioILl1ELl1000EEEE',
+        timeout,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,18 +913,6 @@ class QWebSocketDataProcessor(QObject):
     self.uglySide.call('ritual_ZN23QWebSocketDataProcessor5clearEv')
 
   @staticmethod
-  def idleTimeout(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::milliseconds QWebSocketDataProcessor::idleTimeout()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebSocketDataProcessor.idleTimeout' has no cute function yet. "
-        "Qt's 'std::chrono::milliseconds "
-        "QWebSocketDataProcessor::idleTimeout() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
   def process(*__, **_) -> Never:
     """
     Qt's 'bool QWebSocketDataProcessor::process(QIODevice *pIoDevice)': leans
@@ -926,19 +962,6 @@ class QWebSocketDataProcessor(QObject):
         "'QWebSocketDataProcessor::errorEncountered(QWebSocketProtocol::Clos"
         "eCode, QString const&)', which Qt's source does not mark for use "
         "from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def setIdleTimeout(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWebSocketDataProcessor::setIdleTimeout(std::chrono::milliseconds
-    timeout)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebSocketDataProcessor.setIdleTimeout' has no cute function yet. "
-        "Qt's 'void "
-        "QWebSocketDataProcessor::setIdleTimeout(std::chrono::milliseconds "
-        "timeout)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def timeout(*__, **_) -> Never:

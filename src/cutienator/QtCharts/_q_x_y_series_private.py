@@ -172,6 +172,9 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXYSeriesPrivate'
+  #  The signals Qt declares in QXYSeriesPrivate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('seriesUpdated',)
 
   #  Fallback Variables
 

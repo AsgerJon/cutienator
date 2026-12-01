@@ -107,6 +107,15 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   #  The enums Qt writes inside QAbstractSeries, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
 
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QAbstractSeries::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class SeriesType(CuteNum, scoped=True):
     """
     The enum 'QAbstractSeries::SeriesType' of Qt, with the 7 names Qt gives
@@ -178,6 +187,14 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   __qt_class__ = 'QAbstractSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QAbstractSeries, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'update', 'nameChanged', 'visibleChanged', 'selectableChanged',
+      'hoverableChanged', 'opacityChanged', 'valuesMultiplierChanged',
+      'legendDataChanged', 'hoverEnter', 'hoverExit', 'hover',
+      'hoveredChanged', 'axisXChanged', 'axisYChanged', 'zValueChanged',
+  )
 
   #  Qt's QAbstractSeries is built on more than one class. The part of a C++
   #  QAbstractSeries that belongs to a class after the first begins somewhere

@@ -8,6 +8,7 @@ QIOQnxSource binding of the Qt C++
 #  are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -39,11 +40,11 @@ class QIOQnxSource(QIODevice):
   -----------
 
   Every function of Qt's QIOQnxSource that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'isSequential',
+  call so far, 17 names in all: 'metaObject', 'tr', 'd_func', 'isSequential',
   'bytesAvailable', 'bytesToWrite', 'close', 'state', 'waitForBytesWritten',
-  'waitForReadyRead', 'disconnected', 'error', 'stateChanged', 'writeData',
-  'open', 'onDisconnected'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'waitForReadyRead', 'disconnected', 'error', 'stateChanged', 'readData',
+  'writeData', 'open', 'onDisconnected'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,15 +53,10 @@ class QIOQnxSource(QIODevice):
     inner workings.
   - Qt's 'int QIOQnxSource::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QIOQnxSourcePrivate *QIOQnxSource::d_func()': gives
-    'QIOQnxSourcePrivate', which has no cute class yet.
-  - Qt's 'const QIOQnxSourcePrivate *QIOQnxSource::d_func() const': gives
-    'QIOQnxSourcePrivate', which has no cute class yet.
+  - Qt's 'const QIOQnxSourcePrivate *QIOQnxSource::d_func() const': takes in
+    Python what 'QIOQnxSourcePrivate *QIOQnxSource::d_func()' takes.
   - Qt's 'QIOQnxSource::~QIOQnxSource()': the destructor: Python never
     removes a C++ QIOQnxSource.
-  - Qt's 'qint64 QIOQnxSource::readData(char *a0, qint64 a1)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
 
   What has no ritual
   ------------------
@@ -141,6 +137,9 @@ class QIOQnxSource(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIOQnxSource'
+  #  The signals Qt declares in QIOQnxSource, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('disconnected', 'error', 'stateChanged')
 
   #  A C++ QIOQnxSource Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -294,6 +293,22 @@ class QIOQnxSource(QIODevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QIOQnxSourcePrivate *QIOQnxSource::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qioqnxsource.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QIOQnxSourcePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QIOQnxSourcePrivate *QIOQnxSource::d_func()
+    return self.uglySide.call('ritual_ZN12QIOQnxSource6d_funcEv')
+
   def close(self) -> None:
     """
     Calls Qt's 'void QIOQnxSource::close()'.
@@ -397,6 +412,33 @@ class QIOQnxSource(QIODevice):
         'ateE',
         socketState.value,
     )
+
+  @overload(object, int)
+  def readData(self, data: object, size: int) -> int:
+    """
+    Calls Qt's 'qint64 QIOQnxSource::readData(char *a0, qint64 a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qioqnxsource.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    size : int
+      Passed on as it is.
+    """
+    #  qint64 QIOQnxSource::readData(char *a0, qint64 a1)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN12QIOQnxSource8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QIOQnxSource8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], size)
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:

@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList
 from . import ChartElement
@@ -84,6 +85,18 @@ class ChartItem(ChartElement):
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
   """
+
+  #  The enums Qt writes inside ChartItem, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class ChartItemTypes(CuteNum):
+    """
+    The enum 'ChartItem::ChartItemTypes' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    AXIS_ITEM = Kee[int](65537)
+    XYLINE_ITEM = Kee[int](65538)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,7 @@ QGraphicsScene binding of the Qt C++
 #  QtWidgets/qgraphicsscene.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QLineF, QMetaObject, QPointF, QRectF, QVariant
   from ..QtGui import QBrush, QFocusEvent, QFont, QInputMethodEvent
@@ -30,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QGraphicsSceneHelpEvent, QGraphicsSceneMouseEvent
   from . import QGraphicsScenePrivate, QGraphicsSceneWheelEvent
   from . import QGraphicsSimpleTextItem, QGraphicsTextItem, QGraphicsView
-  from . import QGraphicsWidget, QStyle, QWidget
+  from . import QGraphicsWidget, QStyle, QStyleOptionGraphicsItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,6 +60,7 @@ else:
   QPolygonF = WAIT['QPolygonF']
   QRectF = WAIT['QRectF']
   QStyle = WAIT['QStyle']
+  QStyleOptionGraphicsItem = WAIT['QStyleOptionGraphicsItem']
   QTransform = WAIT['QTransform']
   QWidget = WAIT['QWidget']
 
@@ -79,7 +81,7 @@ class QGraphicsScene(QObject):
   -----------
 
   Every function of Qt's QGraphicsScene that has a ritual and that Python can
-  call so far, 92 names in all: 'metaObject', 'tr', 'sceneRect', 'width',
+  call so far, 93 names in all: 'metaObject', 'tr', 'sceneRect', 'width',
   'height', 'setSceneRect', 'render', 'itemIndexMethod',
   'setItemIndexMethod', 'bspTreeDepth', 'setBspTreeDepth',
   'itemsBoundingRect', 'items', 'collidingItems', 'itemAt', 'selectedItems',
@@ -99,9 +101,9 @@ class QGraphicsScene(QObject):
   'helpEvent', 'keyPressEvent', 'keyReleaseEvent', 'mousePressEvent',
   'mouseMoveEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
   'wheelEvent', 'inputMethodEvent', 'drawBackground', 'drawForeground',
-  'focusNextPrevChild', 'changed', 'sceneRectChanged', 'selectionChanged',
-  'focusItemChanged', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'drawItems', 'focusNextPrevChild', 'changed', 'sceneRectChanged',
+  'selectionChanged', 'focusItemChanged', 'd_func'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,9 +114,6 @@ class QGraphicsScene(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsScene::~QGraphicsScene()': the destructor: Python never
     removes a C++ QGraphicsScene.
-  - Qt's 'void QGraphicsScene::drawItems(QPainter *painter, int numItems,
-    QGraphicsItem **items, const QStyleOptionGraphicsItem *options, QWidget
-    *widget)': takes a type Python has no way to hand over yet.
   - Qt's 'const QGraphicsScenePrivate *QGraphicsScene::d_func() const': takes
     in Python what 'QGraphicsScenePrivate *QGraphicsScene::d_func()' takes.
 
@@ -137,9 +136,6 @@ class QGraphicsScene(QObject):
   - Qt tells when it has removed the C++ QGraphicsScene. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGraphicsScene that has no cute function yet,
-    'drawItems', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsScene, each a class in here as in
@@ -222,6 +218,11 @@ class QGraphicsScene(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsScene'
+  #  The signals Qt declares in QGraphicsScene, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'changed', 'sceneRectChanged', 'selectionChanged', 'focusItemChanged',
+  )
 
   #  What C++ makes a QGraphicsScene of, unasked, where a QGraphicsScene is
   #  taken: the one argument of each constructor Qt does not declare
@@ -3341,6 +3342,69 @@ class QGraphicsScene(QObject):
           'F')
     self.uglySide.call(ritual, self._addressOf(painter), self._valueOf(rect))
 
+  @overload(QPainter, int, object, QStyleOptionGraphicsItem)
+  @overload(QPainter, int, object, NoneType)
+  @overload(NoneType, int, object, QStyleOptionGraphicsItem)
+  @overload(NoneType, int, object, NoneType)
+  @overload(QPainter, int, object, QStyleOptionGraphicsItem, QWidget)
+  @overload(QPainter, int, object, QStyleOptionGraphicsItem, NoneType)
+  @overload(QPainter, int, object, NoneType, QWidget)
+  @overload(QPainter, int, object, NoneType, NoneType)
+  @overload(NoneType, int, object, QStyleOptionGraphicsItem, QWidget)
+  @overload(NoneType, int, object, QStyleOptionGraphicsItem, NoneType)
+  @overload(NoneType, int, object, NoneType, QWidget)
+  @overload(NoneType, int, object, NoneType, NoneType)
+  def drawItems(
+      self,
+      painter: Optional[QPainter],
+      numItems: int,
+      items: object,
+      options: Optional[QStyleOptionGraphicsItem],
+      widget: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsScene::drawItems(QPainter *painter, int
+    numItems, QGraphicsItem **items, const QStyleOptionGraphicsItem *options,
+    QWidget *widget)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsscene.html#drawItems
+
+    Parameters
+    ----------
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    numItems : int
+      Passed on as it is.
+
+    items : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    options : Optional[QStyleOptionGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QGraphicsScene::drawItems(QPainter *painter, int numItems,
+    #      QGraphicsItem **items, const QStyleOptionGraphicsItem *options,
+    #      QWidget *widget)
+    items = self._memoryOf(items, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN14QGraphicsScene9drawItemsEP8QPainteriPP13QGraphicsItemPK'
+        '24QStyleOptionGraphicsItemP7QWidget',
+        self._addressOf(painter), numItems, items[0],
+        self._addressOf(options), self._addressOf(widget),
+    )
+
   @overload(bool)
   def focusNextPrevChild(self, next: bool) -> bool:
     """
@@ -3470,20 +3534,6 @@ class QGraphicsScene(QObject):
     address = self.uglySide.call('ritual_ZN14QGraphicsScene6d_funcEv')
     from . import QGraphicsScenePrivate
     return QGraphicsScenePrivate._cuteAt(address)
-
-  @staticmethod
-  def drawItems(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsScene::drawItems(QPainter *painter, int numItems,
-    QGraphicsItem **items, const QStyleOptionGraphicsItem *options, QWidget
-    *widget)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsScene.drawItems' has no cute function yet. Qt's 'void "
-        "QGraphicsScene::drawItems(QPainter *painter, int numItems, "
-        "QGraphicsItem **items, const QStyleOptionGraphicsItem *options, "
-        "QWidget *widget)': takes a type Python has no way to hand over yet."
-    )
 
 
 #  Qt's 'QList<QGraphicsScene *>': the list of QGraphicsScene, which

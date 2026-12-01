@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QChar
 else:
@@ -49,22 +49,15 @@ class String(QV4.Heap.StringOrSymbol):
   -----------
 
   Every function of Qt's QV4::Heap::String that has a ritual and that Python
-  can call so far, 9 names in all: 'markObjects', 'init', 'simplifyString',
-  'length', 'retainedTextSize', 'toQString', 'isEqualTo', 'startsWithUpper',
-  'append'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const VTable *QV4::Heap::String::vtable() const': gives
-    'QV4::VTable', which has no cute class yet.
+  can call so far, 10 names in all: 'markObjects', 'vtable', 'init',
+  'simplifyString', 'length', 'retainedTextSize', 'toQString', 'isEqualTo',
+  'startsWithUpper', 'append'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  1 of the 11 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 11 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -77,9 +70,6 @@ class String(QV4.Heap.StringOrSymbol):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::String.
-  - Each name of Qt's QV4::Heap::String that has no cute function yet,
-    '__init__', 'vtable', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +158,23 @@ class String(QV4.Heap.StringOrSymbol):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def vtable(self) -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const VTable *QV4::Heap::String::vtable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-heap-string.html#vtable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const VTable *QV4::Heap::String::vtable() const
+    address = self.uglySide.call('ritual_ZNK3QV44Heap6String6vtableEv')
+    return QV4.VTable._cuteAt(address)
+
   def length(self) -> int:
     """
     Calls Qt's 'int QV4::Heap::String::length() const'.
@@ -253,17 +260,6 @@ class String(QV4.Heap.StringOrSymbol):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::String::String()': the compiler refuses its ritual as it
-    would be written here: call to deleted function 'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.String.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::String::String()': the compiler refuses its ritual as "
-        "it would be written here: call to deleted function 'operator new'.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,14 +305,3 @@ class String(QV4.Heap.StringOrSymbol):
     """
     #  void QV4::Heap::String::simplifyString() const
     self.uglySide.call('ritual_ZNK3QV44Heap6String14simplifyStringEv')
-
-  @staticmethod
-  def vtable(*__, **_) -> Never:
-    """
-    Qt's 'const VTable *QV4::Heap::String::vtable() const': gives
-    'QV4::VTable', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.String.vtable' has no cute function yet. Qt's 'const "
-        "VTable *QV4::Heap::String::vtable() const': gives 'QV4::VTable', "
-        "which has no cute class yet.")

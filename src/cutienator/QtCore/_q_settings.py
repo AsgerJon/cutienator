@@ -14,10 +14,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from . import QObject, QStringList
+from . import Qt, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QEvent, QMetaObject, QSettingsPrivate, QVariant
 else:
@@ -44,14 +44,15 @@ class QSettings(QObject):
   -----------
 
   Every function of Qt's QSettings that has a ritual and that Python can call
-  so far, 34 names in all: 'metaObject', 'tr', 'd_func', 'clear', 'sync',
+  so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'clear', 'sync',
   'status', 'isAtomicSyncRequired', 'setAtomicSyncRequired', 'beginGroup',
   'endGroup', 'group', 'beginReadArray', 'beginWriteArray', 'endArray',
   'setArrayIndex', 'allKeys', 'childKeys', 'childGroups', 'isWritable',
   'setValue', 'value', 'remove', 'contains', 'setFallbacksEnabled',
   'fallbacksEnabled', 'fileName', 'format', 'scope', 'organizationName',
-  'applicationName', 'setDefaultFormat', 'defaultFormat', 'setPath', 'event'.
-  It can be made from Python, in 6 ways; see '__init__'.
+  'applicationName', 'setDefaultFormat', 'defaultFormat', 'setPath',
+  'registerFormat', 'event'. It can be made from Python, in 6 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,6 @@ class QSettings(QObject):
     what 'QSettingsPrivate *QSettings::d_func()' takes.
   - Qt's 'QSettings::~QSettings()': the destructor: Python never removes a
     C++ QSettings.
-  - Qt's 'Format QSettings::registerFormat(const QString &extension, ReadFunc
-    readFunc, WriteFunc writeFunc, Qt::CaseSensitivity caseSensitivity)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +84,6 @@ class QSettings(QObject):
   - Qt tells when it has removed the C++ QSettings. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSettings that has no cute function yet,
-    'registerFormat', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QSettings, each a class in here as in C++,
@@ -245,6 +240,64 @@ class QSettings(QObject):
         'ritual_ZN9QSettings7setPathENS_6FormatENS_5ScopeERK7QString',
         format.value, scope.value, path,
     )
+
+  @staticmethod
+  @overload(str, int, int)
+  @overload(str, int, NoneType)
+  @overload(str, NoneType, int)
+  @overload(str, NoneType, NoneType)
+  @overload(str, int, int, Qt.CaseSensitivity)
+  @overload(str, int, NoneType, Qt.CaseSensitivity)
+  @overload(str, NoneType, int, Qt.CaseSensitivity)
+  @overload(str, NoneType, NoneType, Qt.CaseSensitivity)
+  def registerFormat(
+      extension: str,
+      readFunc: Optional[int],
+      writeFunc: Optional[int],
+      caseSensitivity: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> Format:
+    """
+    Calls Qt's 'Format QSettings::registerFormat(const QString &extension,
+    ReadFunc readFunc, WriteFunc writeFunc, Qt::CaseSensitivity
+    caseSensitivity)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsettings.html#registerFormat
+
+    Parameters
+    ----------
+
+    extension : str
+      Passed on as it is: a QString is made of it for the call.
+
+    readFunc : Optional[int]
+      The address of a 'bool (*)(QIODevice &, QSettings::SettingsMap &)',
+      which no cute class stands for, as a number: an int, passed on as it
+      is. None is passed on as no address.
+
+    writeFunc : Optional[int]
+      The address of a 'bool (*)(QIODevice &, const QSettings::SettingsMap
+      &)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+
+    caseSensitivity : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    Format
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Format(number)' gives.
+    """
+    #  Format QSettings::registerFormat(const QString &extension, ReadFunc
+    #      readFunc, WriteFunc writeFunc, Qt::CaseSensitivity
+    #      caseSensitivity)
+    return QSettings.Format(Rituals.call(
+        'ritual_ZN9QSettings14registerFormatERK7QStringPFbR9QIODeviceR4QMap'
+        'IS0_8QVariantEEPFbS4_RKS7_EN2Qt15CaseSensitivityE',
+        extension, readFunc, writeFunc, caseSensitivity.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1030,17 +1083,3 @@ class QSettings(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSettings5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  @staticmethod
-  def registerFormat(*__, **_) -> Never:
-    """
-    Qt's 'Format QSettings::registerFormat(const QString &extension, ReadFunc
-    readFunc, WriteFunc writeFunc, Qt::CaseSensitivity caseSensitivity)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSettings.registerFormat' has no cute function yet. Qt's 'Format "
-        "QSettings::registerFormat(const QString &extension, ReadFunc "
-        "readFunc, WriteFunc writeFunc, Qt::CaseSensitivity "
-        "caseSensitivity)': takes a type Python has no way to hand over yet."
-    )

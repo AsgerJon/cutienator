@@ -19,6 +19,9 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QTextOption(CuteMixin, metaclass=MetaCute):
   """
@@ -38,9 +41,9 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   'flags', 'setTabStopDistance', 'tabStopDistance', 'setTabArray',
   'tabArray', 'setTabs', 'tabs', 'setUseDesignMetrics', 'useDesignMetrics'.
   It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QTextOption that Python can read are attributes, 7 in all: 'align',
-  'wordWrap', 'design', 'direction', 'unused', 'f', 'tab'; see the section
-  'NAMESPACE'.
+  Qt's QTextOption that Python can read are attributes, 8 in all: 'align',
+  'wordWrap', 'design', 'direction', 'unused', 'f', 'tab', 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,8 +52,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     C++ QTextOption by it, and has no other use for it.
   - Qt's 'QTextOption &QTextOption::operator=(const QTextOption &o)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'reads the data member QTextOptionPrivate * QTextOption::d': gives
-    'QTextOptionPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QTextOptionPrivate * QTextOption::d': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -423,6 +426,7 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   unused = Field()
   f = Field()
   tab = Field()
+  d = Field()
 
   #  Virtual Variables
 
@@ -485,6 +489,14 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member qreal QTextOption::tab
     return self.uglySide.call('ritual_get_11QTextOption3tab')
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QTextOptionPrivate * QTextOption::d'.
+    """
+    #  reads the data member QTextOptionPrivate * QTextOption::d
+    return self.uglySide.call('ritual_get_11QTextOption1d')
 
   def alignment(self) -> Qt.Alignment:
     """

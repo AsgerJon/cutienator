@@ -12,6 +12,7 @@ QQmlInterceptorMetaObject binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,7 +27,7 @@ from ..QtCore import QDynamicMetaObjectData, QMetaObject
 from . import QQmlPropertyCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QQmlPropertyIndex, QQmlPropertyValueInterceptor
@@ -60,12 +61,12 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
   -----------
 
   Every function of Qt's QQmlInterceptorMetaObject that has a ritual and that
-  Python can call so far, 8 names in all: 'registerInterceptor', 'get',
+  Python can call so far, 11 names in all: 'registerInterceptor', 'get',
   'toDynamicMetaObject', 'propertyCache', 'setPropertyCache', 'intercepts',
-  'invalidate', 'setInterceptionMode'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QQmlInterceptorMetaObject that
-  Python can read are attributes, 2 in all: 'cache', 'interceptors'; see the
-  section 'NAMESPACE'.
+  'invalidate', 'setInterceptionMode', 'metaCall', 'intercept',
+  'doIntercept'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QQmlInterceptorMetaObject that Python can read are
+  attributes, 2 in all: 'cache', 'interceptors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,13 +74,6 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
   - Qt's 'QQmlInterceptorMetaObject::~QQmlInterceptorMetaObject()': the
     destructor: Python removes its C++ QQmlInterceptorMetaObject by it, and
     has no other use for it.
-  - Qt's 'int QQmlInterceptorMetaObject::metaCall(QObject *o,
-    QMetaObject::Call c, int id, void **a)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'bool QQmlInterceptorMetaObject::intercept(QMetaObject::Call c, int
-    id, void **a)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QQmlInterceptorMetaObject::doIntercept(QMetaObject::Call c,
-    int id, void **a)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -93,9 +87,6 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     is as in C++.
   - A function giving a QQmlInterceptorMetaObject back gives a copy the
     ritual made for Python, in a new cute QQmlInterceptorMetaObject.
-  - Each name of Qt's QQmlInterceptorMetaObject that has no cute function
-    yet, 'doIntercept', 'intercept', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlInterceptorMetaObject, each a class in
@@ -110,6 +101,15 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
 
     Intercept = Kee[int](0)
     SkipInterception = Kee[int](1)
+
+  class MetaObjectValidity(CuteNum):
+    """
+    The enum 'QQmlInterceptorMetaObject::MetaObjectValidity' of Qt, with the
+    2 names Qt gives in it.
+    """
+
+    MetaObjectValid = Kee[int](0)
+    MetaObjectInvalid = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -537,26 +537,115 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     #  void QQmlInterceptorMetaObject::invalidate()
     self.uglySide.call('ritual_ZN25QQmlInterceptorMetaObject10invalidateEv')
 
-  @staticmethod
-  def doIntercept(*__, **_) -> Never:
+  @overload(QObject, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def metaCall(
+      self,
+      o: Optional[QObject],
+      c: QMetaObject.Call,
+      id: int,
+      a: object,
+  ) -> int:
     """
-    Qt's 'bool QQmlInterceptorMetaObject::doIntercept(QMetaObject::Call c,
-    int id, void **a)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlInterceptorMetaObject.doIntercept' has no cute function yet. "
-        "Qt's 'bool "
-        "QQmlInterceptorMetaObject::doIntercept(QMetaObject::Call c, int "
-        "id, void **a)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'int QQmlInterceptorMetaObject::metaCall(QObject *o,
+    QMetaObject::Call c, int id, void **a)'.
 
-  @staticmethod
-  def intercept(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlinterceptormetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    c : QMetaObject.Call
+      Passed on as its number.
+
+    id : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'bool QQmlInterceptorMetaObject::intercept(QMetaObject::Call c, int
-    id, void **a)': takes a type Python has no way to hand over yet.
+    #  int QQmlInterceptorMetaObject::metaCall(QObject *o, QMetaObject::Call
+    #      c, int id, void **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN25QQmlInterceptorMetaObject8metaCallEP7QObjectN11QMetaObj'
+        'ect4CallEiPPv',
+        self._addressOf(o, 'QObject'), c.value, id, a[0],
+    )
+
+  @overload(QMetaObject.Call, int, object)
+  def intercept(self, c: QMetaObject.Call, id: int, a: object) -> bool:
     """
-    raise NotImplementedError(
-        "'QQmlInterceptorMetaObject.intercept' has no cute function yet. "
-        "Qt's 'bool QQmlInterceptorMetaObject::intercept(QMetaObject::Call "
-        "c, int id, void **a)': takes a type Python has no way to hand over "
-        "yet.")
+    Calls Qt's 'bool QQmlInterceptorMetaObject::intercept(QMetaObject::Call
+    c, int id, void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlinterceptormetaobject.html#intercept
+
+    Parameters
+    ----------
+
+    c : QMetaObject.Call
+      Passed on as its number.
+
+    id : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlInterceptorMetaObject::intercept(QMetaObject::Call c, int id,
+    #      void **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN25QQmlInterceptorMetaObject9interceptEN11QMetaObject4Call'
+        'EiPPv',
+        c.value, id, a[0],
+    )
+
+  @overload(QMetaObject.Call, int, object)
+  def doIntercept(self, c: QMetaObject.Call, id: int, a: object) -> bool:
+    """
+    Calls Qt's 'bool QQmlInterceptorMetaObject::doIntercept(QMetaObject::Call
+    c, int id, void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlinterceptormetaobject.html#doIntercept
+
+    Parameters
+    ----------
+
+    c : QMetaObject.Call
+      Passed on as its number.
+
+    id : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QQmlInterceptorMetaObject::doIntercept(QMetaObject::Call c, int
+    #      id, void **a)
+    a = self._memoryOf(a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN25QQmlInterceptorMetaObject11doInterceptEN11QMetaObject4C'
+        'allEiPPv',
+        c.value, id, a[0],
+    )

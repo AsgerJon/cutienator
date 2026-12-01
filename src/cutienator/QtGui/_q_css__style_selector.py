@@ -41,24 +41,21 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::StyleSelector that has a ritual and that
-  Python can call so far, 14 names in all: 'styleRulesForNode',
+  Python can call so far, 15 names in all: 'styleRulesForNode',
   'declarationsForNode', 'nodeNameEquals', 'attributeValue', 'hasAttributes',
   'nodeIds', 'nodeNames', 'isNullNode', 'parentNode', 'previousSiblingNode',
-  'duplicateNode', 'freeNode', 'selectorMatches', 'basicSelectorMatches'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QCss::StyleSelector that
-  Python can read are attributes, 3 in all: 'styleSheets', 'medium',
-  'nameCaseSensitivity'; see the section 'NAMESPACE'.
+  'duplicateNode', 'freeNode', 'matchRule', 'selectorMatches',
+  'basicSelectorMatches'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QCss::StyleSelector that Python can read are attributes, 3 in all:
+  'styleSheets', 'medium', 'nameCaseSensitivity'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCss::StyleSelector::~StyleSelector()': the destructor: Python
     never removes a C++ QCss::StyleSelector.
-  - Qt's 'void QCss::StyleSelector::matchRule(NodePtr node, const StyleRule
-    &rules, StyleSheetOrigin origin, int depth, std::multimap<uint64_t,
-    StyleRule> *weightedRules) const': names 'std::multimap<uint64_t,
-    QCss::StyleRule>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -79,8 +76,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCss::StyleSelector.
   - Each name of Qt's QCss::StyleSelector that has no cute function yet,
-    '__init__', 'matchRule', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QCss::StyleSelector, each a class in here
@@ -101,8 +98,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QCss::StyleSelector::NodePtr yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QCss::StyleSelector::NodePtr that Python can read are attributes, 1 in
-    all: 'id'; see the section 'NAMESPACE'.
+    QCss::StyleSelector::NodePtr that Python can read are attributes, 2 in
+    all: 'ptr', 'id'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -110,8 +107,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     - Qt's 'QCss::StyleSelector::NodePtr::~NodePtr()': the destructor: Python
       removes its C++ QCss::StyleSelector::NodePtr by it, and has no other
       use for it.
-    - Qt's 'reads the data member void * QCss::StyleSelector::NodePtr::ptr':
-      gives 'void', which has no cute class yet.
+    - Qt's 'writes the data member void * QCss::StyleSelector::NodePtr::ptr':
+      a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -155,6 +152,7 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    ptr = Field()
     id = Field()
 
     #  Virtual Variables
@@ -162,6 +160,16 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ptr.GET
+    def _getPtr(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QCss::StyleSelector::NodePtr::ptr'.
+      """
+      #  reads the data member void * QCss::StyleSelector::NodePtr::ptr
+      return self.uglySide.call(
+          'ritual_get_4QCss13StyleSelector7NodePtr3ptr',
+      )
 
     @id.GET
     def _getId(self) -> int:
@@ -918,18 +926,54 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
         self._valueOf(node),
     )
 
-  @staticmethod
-  def matchRule(*__, **_) -> Never:
+  @overload(NodePtr, WAIT['QCss.StyleRule'], QCss.StyleSheetOrigin, int, int)
+  @overload(
+      NodePtr, WAIT['QCss.StyleRule'], QCss.StyleSheetOrigin, int, NoneType,
+  )
+  def matchRule(
+      self,
+      node: NodePtr,
+      rules: QCss.StyleRule,
+      origin: QCss.StyleSheetOrigin,
+      depth: int,
+      weightedRules: Optional[int],
+  ) -> None:
     """
-    Qt's 'void QCss::StyleSelector::matchRule(NodePtr node, const StyleRule
-    &rules, StyleSheetOrigin origin, int depth, std::multimap<uint64_t,
-    StyleRule> *weightedRules) const': names 'std::multimap<uint64_t,
-    QCss::StyleRule>', which has no cute class yet.
+    Calls Qt's 'void QCss::StyleSelector::matchRule(NodePtr node, const
+    StyleRule &rules, StyleSheetOrigin origin, int depth,
+    std::multimap<uint64_t, StyleRule> *weightedRules) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-styleselector.html#matchRule
+
+    Parameters
+    ----------
+
+    node : NodePtr
+      Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
+      which stays Python's own.
+
+    rules : QCss.StyleRule
+      Passed on as a value: Qt reads the C++ QCss::StyleRule, which stays
+      Python's own.
+
+    origin : QCss.StyleSheetOrigin
+      Passed on as its number.
+
+    depth : int
+      Passed on as it is.
+
+    weightedRules : Optional[int]
+      The address of a 'std::multimap<uint64_t, QCss::StyleRule>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
     """
-    raise NotImplementedError(
-        "'QCss.StyleSelector.matchRule' has no cute function yet. Qt's "
-        "'void QCss::StyleSelector::matchRule(NodePtr node, const StyleRule "
-        "&rules, StyleSheetOrigin origin, int depth, "
-        "std::multimap<uint64_t, StyleRule> *weightedRules) const': names "
-        "'std::multimap<uint64_t, QCss::StyleRule>', which has no cute "
-        "class yet.")
+    #  void QCss::StyleSelector::matchRule(NodePtr node, const StyleRule
+    #      &rules, StyleSheetOrigin origin, int depth,
+    #      std::multimap<uint64_t, StyleRule> *weightedRules) const
+    self.uglySide.call(
+        'ritual_ZNK4QCss13StyleSelector9matchRuleENS0_7NodePtrERKNS_9StyleR'
+        'uleENS_16StyleSheetOriginEiPSt8multimapImS2_St4lessImESaISt4pairIK'
+        'mS2_EEE',
+        self._valueOf(node), self._valueOf(rules), origin.value, depth,
+        weightedRules,
+    )

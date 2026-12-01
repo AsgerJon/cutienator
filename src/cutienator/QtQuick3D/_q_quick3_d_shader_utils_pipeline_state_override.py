@@ -218,6 +218,18 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DShaderUtilsPipelineStateOverride'
+  #  The signals Qt declares in QQuick3DShaderUtilsPipelineStateOverride, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'depthTestEnabledChanged', 'depthWriteEnabledChanged',
+      'blendEnabledChanged', 'usesStencilReferenceChanged',
+      'usesScissorChanged', 'depthFunctionChanged', 'cullModeChanged',
+      'polygonModeChanged', 'stencilWriteMaskChanged',
+      'stencilReferenceChanged', 'viewportChanged', 'scissorChanged',
+      'targetBlend0Changed', 'targetBlend1Changed', 'targetBlend2Changed',
+      'targetBlend3Changed', 'targetBlend4Changed', 'targetBlend5Changed',
+      'targetBlend6Changed', 'targetBlend7Changed',
+  )
 
   #  A C++ QQuick3DShaderUtilsPipelineStateOverride Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

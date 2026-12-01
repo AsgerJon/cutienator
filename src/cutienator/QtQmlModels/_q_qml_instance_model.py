@@ -100,6 +100,15 @@ class QQmlInstanceModel(QObject):
   #  The enums Qt writes inside QQmlInstanceModel, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
 
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQmlInstanceModel::QmlIsAnonymous' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class ReleaseFlag(CuteFlags):
     """
     The flags enum 'QQmlInstanceModel::ReleaseFlag' of Qt, with the 3 names
@@ -176,6 +185,12 @@ class QQmlInstanceModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlInstanceModel'
+  #  The signals Qt declares in QQmlInstanceModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'modelUpdated', 'createdItem', 'initItem',
+      'updateItemProperties', 'destroyingItem', 'itemPooled', 'itemReused',
+  )
 
   #  The functions Qt calls itself that QQmlInstanceModel is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.

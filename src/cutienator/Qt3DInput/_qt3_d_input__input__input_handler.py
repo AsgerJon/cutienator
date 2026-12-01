@@ -88,8 +88,8 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 37 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
+  5 of the 37 functions Qt declares: 3 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
   'vtable for Qt3DInput.
 
   What to expect

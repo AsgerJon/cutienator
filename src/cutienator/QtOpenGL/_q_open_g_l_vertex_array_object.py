@@ -40,9 +40,9 @@ class QOpenGLVertexArrayObject(QObject):
   -----------
 
   Every function of Qt's QOpenGLVertexArrayObject that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'create',
-  'destroy', 'isCreated', 'objectId', 'bind', 'release'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'create',
+  'destroy', 'isCreated', 'objectId', 'bind', 'release', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,12 +53,10 @@ class QOpenGLVertexArrayObject(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLVertexArrayObject::~QOpenGLVertexArrayObject()': the
     destructor: Python never removes a C++ QOpenGLVertexArrayObject.
-  - Qt's 'QOpenGLVertexArrayObjectPrivate
-    *QOpenGLVertexArrayObject::d_func()': gives
-    'QOpenGLVertexArrayObjectPrivate', which has no cute class yet.
   - Qt's 'const QOpenGLVertexArrayObjectPrivate
-    *QOpenGLVertexArrayObject::d_func() const': gives
-    'QOpenGLVertexArrayObjectPrivate', which has no cute class yet.
+    *QOpenGLVertexArrayObject::d_func() const': takes in Python what
+    'QOpenGLVertexArrayObjectPrivate *QOpenGLVertexArrayObject::d_func()'
+    takes.
   - Qt's 'QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(
     QOpenGLVertexArrayObjectPrivate &dd)': names
     'QOpenGLVertexArrayObjectPrivate', which has no cute class yet.
@@ -502,3 +500,21 @@ class QOpenGLVertexArrayObject(QObject):
     """
     #  void QOpenGLVertexArrayObject::release()
     self.uglySide.call('ritual_ZN24QOpenGLVertexArrayObject7releaseEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QOpenGLVertexArrayObjectPrivate
+    *QOpenGLVertexArrayObject::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglvertexarrayobject.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLVertexArrayObjectPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QOpenGLVertexArrayObjectPrivate *QOpenGLVertexArrayObject::d_func()
+    return self.uglySide.call('ritual_ZN24QOpenGLVertexArrayObject6d_funcEv')

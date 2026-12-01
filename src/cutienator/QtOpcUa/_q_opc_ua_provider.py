@@ -244,11 +244,12 @@ class QOpcUaProvider(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
   @overload(str, QMap[str, QVariant])
   def createClient(
       self,
       backend: str,
-      backendProperties: QMap[str, QVariant],
+      backendProperties: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QOpcUaClient]:
     """
     Calls Qt's 'QOpcUaClient *QOpcUaProvider::createClient(const QString
@@ -262,10 +263,11 @@ class QOpcUaProvider(QObject):
     backend : str
       Passed on as it is: a QString is made of it for the call.
 
-    backendProperties : QMap[str, QVariant]
+    backendProperties : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -276,6 +278,9 @@ class QOpcUaProvider(QObject):
     """
     #  QOpcUaClient *QOpcUaProvider::createClient(const QString &backend,
     #      const QVariantMap &backendProperties)
+    if backendProperties is None:
+      from ..QtCore import QVariant
+      backendProperties = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN14QOpcUaProvider12createClientERK7QStringRK4QMapIS0_8QVar'
         'iantE',

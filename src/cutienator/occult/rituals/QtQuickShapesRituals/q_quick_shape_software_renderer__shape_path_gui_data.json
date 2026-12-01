@@ -1,0 +1,60 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "Shapes/6.12.0/QtQuickShapes/private/qquickshapesoftwarerenderer_p.",
+    "h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1Ev": [
+      "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData5dirty": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData5dirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData4path": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData3pen": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData3pen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData11strokeWidth": [
+      "float", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData11strokeWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData18triangulationScale": [
+      "float", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData18triangulationScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData9fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData5brush": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData5brush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer16ShapePathGuiData8fillRule": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData8fillRule": [
+      "nothing", "address", "int"
+    ]
+  }
+}

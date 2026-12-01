@@ -58,7 +58,7 @@ class QOpenGLShaderProgram(QObject):
   -----------
 
   Every function of Qt's QOpenGLShaderProgram that has a ritual and that
-  Python can call so far, 37 names in all: 'metaObject', 'tr', 'addShader',
+  Python can call so far, 38 names in all: 'metaObject', 'tr', 'addShader',
   'removeShader', 'shaders', 'addShaderFromSourceCode',
   'addShaderFromSourceFile', 'addCacheableShaderFromSourceCode',
   'addCacheableShaderFromSourceFile', 'removeAllShaders', 'link', 'isLinked',
@@ -70,7 +70,7 @@ class QOpenGLShaderProgram(QObject):
   'setAttributeArray', 'setAttributeBuffer', 'enableAttributeArray',
   'disableAttributeArray', 'uniformLocation', 'setUniformValue',
   'setUniformValueArray', 'hasOpenGLShaderPrograms', 'shaderDestroyed',
-  'init'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func', 'init'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +98,6 @@ class QOpenGLShaderProgram(QObject):
   - Qt's 'int QOpenGLShaderProgram::attributeLocation(const QString &name)
     const': takes in Python what 'int
     QOpenGLShaderProgram::attributeLocation(const char *name) const' takes.
-  - Qt's 'void QOpenGLShaderProgram::setAttributeArray(int location, GLenum
-    type, const void *values, int tupleSize, int stride)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setAttributeArray(const char *name,
-    GLenum type, const void *values, int tupleSize, int stride)': names
-    'void', which has no cute class yet.
   - Qt's 'int QOpenGLShaderProgram::uniformLocation(const QString &name)
     const': takes in Python what 'int
     QOpenGLShaderProgram::uniformLocation(const char *name) const' takes.
@@ -147,57 +141,72 @@ class QOpenGLShaderProgram(QObject):
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
     QMatrix4x3 &value)': names 'QMatrix4x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix2x2 *values, int count)': names 'QMatrix2x2', which has no cute
-    class yet.
+    GLuint *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const GLint
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix2x3 *values, int count)': names 'QMatrix2x3', which has no cute
-    class yet.
+    QMatrix2x3 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix2x4 *values, int count)': names 'QMatrix2x4', which has no cute
-    class yet.
+    QMatrix2x4 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix3x2 *values, int count)': names 'QMatrix3x2', which has no cute
-    class yet.
+    QMatrix3x2 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix3x3 *values, int count)': names 'QMatrix3x3', which has no cute
-    class yet.
+    QMatrix3x3 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix3x4 *values, int count)': names 'QMatrix3x4', which has no cute
-    class yet.
+    QMatrix3x4 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix4x2 *values, int count)': names 'QMatrix4x2', which has no cute
-    class yet.
+    QMatrix4x2 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix4x3 *values, int count)': names 'QMatrix4x3', which has no cute
-    class yet.
+    QMatrix4x3 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix2x2 *values, int count)': names 'QMatrix2x2', which has no
-    cute class yet.
+    const GLuint *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const GLint
+    *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix2x3 *values, int count)': names 'QMatrix2x3', which has no
-    cute class yet.
+    const QMatrix2x3 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix2x4 *values, int count)': names 'QMatrix2x4', which has no
-    cute class yet.
+    const QMatrix2x4 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix3x2 *values, int count)': names 'QMatrix3x2', which has no
-    cute class yet.
+    const QMatrix3x2 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix3x3 *values, int count)': names 'QMatrix3x3', which has no
-    cute class yet.
+    const QMatrix3x3 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix3x4 *values, int count)': names 'QMatrix3x4', which has no
-    cute class yet.
+    const QMatrix3x4 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix4x2 *values, int count)': names 'QMatrix4x2', which has no
-    cute class yet.
+    const QMatrix4x2 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix4x3 *values, int count)': names 'QMatrix4x3', which has no
-    cute class yet.
-  - Qt's 'QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()': gives
-    'QOpenGLShaderProgramPrivate', which has no cute class yet.
+    const QMatrix4x3 *values, int count)': takes in Python what 'void
+    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+    QMatrix2x2 *values, int count)' takes.
   - Qt's 'const QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()
-    const': gives 'QOpenGLShaderProgramPrivate', which has no cute class yet.
+    const': takes in Python what 'QOpenGLShaderProgramPrivate
+    *QOpenGLShaderProgram::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -880,45 +889,6 @@ class QOpenGLShaderProgram(QObject):
         location, self._valueOf(value),
     )
 
-  @overload(int, list, int, int)
-  def setAttributeValue(
-      self,
-      location: int,
-      values: list,
-      columns: int,
-      rows: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setAttributeValue(int location,
-    const GLfloat *values, int columns, int rows)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeValue
-
-    Parameters
-    ----------
-
-    location : int
-      Passed on as it is.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    columns : int
-      Passed on as it is.
-
-    rows : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setAttributeValue(int location, const
-    #      GLfloat *values, int columns, int rows)
-    values = (ctypes.c_float * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram17setAttributeValueEiPKfii',
-        location, ctypes.addressof(values), columns, rows,
-    )
-
   @overload(str, float)
   @overload(NoneType, float)
   def setAttributeValue(self, name: Optional[str], value: float) -> None:
@@ -1167,12 +1137,54 @@ class QOpenGLShaderProgram(QObject):
         self._bytesOf(name), self._valueOf(value),
     )
 
-  @overload(str, list, int, int)
-  @overload(NoneType, list, int, int)
+  @overload(int, object, int, int)
+  def setAttributeValue(
+      self,
+      location: int,
+      values: object,
+      columns: int,
+      rows: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setAttributeValue(int location,
+    const GLfloat *values, int columns, int rows)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeValue
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    columns : int
+      Passed on as it is.
+
+    rows : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setAttributeValue(int location, const
+    #      GLfloat *values, int columns, int rows)
+    values = self._memoryOf(values, ctypes.c_float, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram17setAttributeValueEiPKfii',
+        location, values[0], columns, rows,
+    )
+
+  @overload(str, object, int, int)
+  @overload(NoneType, object, int, int)
   def setAttributeValue(
       self,
       name: Optional[str],
-      values: list,
+      values: object,
       columns: int,
       rows: int,
   ) -> None:
@@ -1189,9 +1201,12 @@ class QOpenGLShaderProgram(QObject):
     name : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     columns : int
       Passed on as it is.
@@ -1201,50 +1216,10 @@ class QOpenGLShaderProgram(QObject):
     """
     #  void QOpenGLShaderProgram::setAttributeValue(const char *name, const
     #      GLfloat *values, int columns, int rows)
-    values = (ctypes.c_float * len(values))(*values)
+    values = self._memoryOf(values, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram17setAttributeValueEPKcPKfii',
-        self._bytesOf(name), ctypes.addressof(values), columns, rows,
-    )
-
-  @overload(int, list, int)
-  @overload(int, list, int, int)
-  def setAttributeArray(
-      self,
-      location: int,
-      values: list,
-      tupleSize: int,
-      stride: int = 0,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setAttributeArray(int location,
-    const GLfloat *values, int tupleSize, int stride)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeArray
-
-    Parameters
-    ----------
-
-    location : int
-      Passed on as it is.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    tupleSize : int
-      Passed on as it is.
-
-    stride : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-    """
-    #  void QOpenGLShaderProgram::setAttributeArray(int location, const
-    #      GLfloat *values, int tupleSize, int stride)
-    values = (ctypes.c_float * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEiPKfii',
-        location, ctypes.addressof(values), tupleSize, stride,
+        self._bytesOf(name), values[0], columns, rows,
     )
 
   @overload(int, QVector2D)
@@ -1352,48 +1327,6 @@ class QOpenGLShaderProgram(QObject):
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEiPK9QVector4Di',
         location, self._addressOf(values), stride,
-    )
-
-  @overload(str, list, int)
-  @overload(NoneType, list, int)
-  @overload(str, list, int, int)
-  @overload(NoneType, list, int, int)
-  def setAttributeArray(
-      self,
-      name: Optional[str],
-      values: list,
-      tupleSize: int,
-      stride: int = 0,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setAttributeArray(const char
-    *name, const GLfloat *values, int tupleSize, int stride)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeArray
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    tupleSize : int
-      Passed on as it is.
-
-    stride : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-    """
-    #  void QOpenGLShaderProgram::setAttributeArray(const char *name, const
-    #      GLfloat *values, int tupleSize, int stride)
-    values = (ctypes.c_float * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcPKfii',
-        self._bytesOf(name), ctypes.addressof(values), tupleSize, stride,
     )
 
   @overload(str, QVector2D)
@@ -1512,6 +1445,188 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcPK9QVector4D'
         'i',
         self._bytesOf(name), self._addressOf(values), stride,
+    )
+
+  @overload(int, object, int)
+  @overload(int, object, int, int)
+  def setAttributeArray(
+      self,
+      location: int,
+      values: object,
+      tupleSize: int,
+      stride: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setAttributeArray(int location,
+    const GLfloat *values, int tupleSize, int stride)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeArray
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    tupleSize : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void QOpenGLShaderProgram::setAttributeArray(int location, const
+    #      GLfloat *values, int tupleSize, int stride)
+    values = self._memoryOf(values, ctypes.c_float, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEiPKfii',
+        location, values[0], tupleSize, stride,
+    )
+
+  @overload(int, int, object, int)
+  @overload(int, int, object, int, int)
+  def setAttributeArray(
+      self,
+      location: int,
+      type: int,
+      values: object,
+      tupleSize: int,
+      stride: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setAttributeArray(int location,
+    GLenum type, const void *values, int tupleSize, int stride)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeArray
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    tupleSize : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void QOpenGLShaderProgram::setAttributeArray(int location, GLenum
+    #      type, const void *values, int tupleSize, int stride)
+    values = self._memoryOf(values, None, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEijPKvii',
+        location, type, values[0], tupleSize, stride,
+    )
+
+  @overload(str, object, int)
+  @overload(NoneType, object, int)
+  @overload(str, object, int, int)
+  @overload(NoneType, object, int, int)
+  def setAttributeArray(
+      self,
+      name: Optional[str],
+      values: object,
+      tupleSize: int,
+      stride: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setAttributeArray(const char
+    *name, const GLfloat *values, int tupleSize, int stride)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeArray
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    tupleSize : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void QOpenGLShaderProgram::setAttributeArray(const char *name, const
+    #      GLfloat *values, int tupleSize, int stride)
+    values = self._memoryOf(values, ctypes.c_float, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcPKfii',
+        self._bytesOf(name), values[0], tupleSize, stride,
+    )
+
+  @overload(str, int, object, int)
+  @overload(NoneType, int, object, int)
+  @overload(str, int, object, int, int)
+  @overload(NoneType, int, object, int, int)
+  def setAttributeArray(
+      self,
+      name: Optional[str],
+      type: int,
+      values: object,
+      tupleSize: int,
+      stride: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setAttributeArray(const char
+    *name, GLenum type, const void *values, int tupleSize, int stride)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setAttributeArray
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    type : int
+      Passed on as it is.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    tupleSize : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void QOpenGLShaderProgram::setAttributeArray(const char *name, GLenum
+    #      type, const void *values, int tupleSize, int stride)
+    values = self._memoryOf(values, None, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcjPKvii',
+        self._bytesOf(name), type, values[0], tupleSize, stride,
     )
 
   @overload(int, int, int, int)
@@ -2444,115 +2559,6 @@ class QOpenGLShaderProgram(QObject):
         self._bytesOf(name), self._valueOf(value),
     )
 
-  @overload(int, list, int, int)
-  def setUniformValueArray(
-      self,
-      location: int,
-      values: list,
-      count: int,
-      tupleSize: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
-    const GLfloat *values, int count, int tupleSize)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    location : int
-      Passed on as it is.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-
-    tupleSize : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    #      GLfloat *values, int count, int tupleSize)
-    values = (ctypes.c_float * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKfii',
-        location, ctypes.addressof(values), count, tupleSize,
-    )
-
-  @overload(int, list, int)
-  def setUniformValueArray(
-      self,
-      location: int,
-      values: list,
-      count: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
-    const GLint *values, int count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    location : int
-      Passed on as it is.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    #      GLint *values, int count)
-    values = (ctypes.c_int * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKii',
-        location, ctypes.addressof(values), count,
-    )
-
-  @overload(int, list, int)
-  def setUniformValueArray(
-      self,
-      location: int,
-      values: list,
-      count: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
-    const GLuint *values, int count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    location : int
-      Passed on as it is.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    #      GLuint *values, int count)
-    values = (ctypes.c_uint * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKji',
-        location, ctypes.addressof(values), count,
-    )
-
   @overload(int, QList[QVector2D])
   def setUniformValueArray(
       self,
@@ -2679,118 +2685,6 @@ class QOpenGLShaderProgram(QObject):
         'ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK10'
         'QMatrix4x4i',
         location, self._valueOf(values),
-    )
-
-  @overload(str, list, int, int)
-  @overload(NoneType, list, int, int)
-  def setUniformValueArray(
-      self,
-      name: Optional[str],
-      values: list,
-      count: int,
-      tupleSize: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
-    *name, const GLfloat *values, int count, int tupleSize)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-
-    tupleSize : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    #      const GLfloat *values, int count, int tupleSize)
-    values = (ctypes.c_float * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKfii',
-        self._bytesOf(name), ctypes.addressof(values), count, tupleSize,
-    )
-
-  @overload(str, list, int)
-  @overload(NoneType, list, int)
-  def setUniformValueArray(
-      self,
-      name: Optional[str],
-      values: list,
-      count: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
-    *name, const GLint *values, int count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    #      const GLint *values, int count)
-    values = (ctypes.c_int * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKii',
-        self._bytesOf(name), ctypes.addressof(values), count,
-    )
-
-  @overload(str, list, int)
-  @overload(NoneType, list, int)
-  def setUniformValueArray(
-      self,
-      name: Optional[str],
-      values: list,
-      count: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
-    *name, const GLuint *values, int count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    #      const GLuint *values, int count)
-    values = (ctypes.c_uint * len(values))(*values)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKji',
-        self._bytesOf(name), ctypes.addressof(values), count,
     )
 
   @overload(str, QList[QVector2D])
@@ -2923,6 +2817,242 @@ class QOpenGLShaderProgram(QObject):
         'ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK'
         '10QMatrix4x4i',
         self._bytesOf(name), self._valueOf(values),
+    )
+
+  @overload(int, object, int, int)
+  def setUniformValueArray(
+      self,
+      location: int,
+      values: object,
+      count: int,
+      tupleSize: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
+    const GLfloat *values, int count, int tupleSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+
+    tupleSize : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+    #      GLfloat *values, int count, int tupleSize)
+    values = self._memoryOf(values, ctypes.c_float, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKfii',
+        location, values[0], count, tupleSize,
+    )
+
+  @overload(int, int, int)
+  @overload(int, NoneType, int)
+  def setUniformValueArray(
+      self,
+      location: int,
+      values: Optional[int],
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
+    const QMatrix2x2 *values, int count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    values : Optional[int]
+      The address of a 'QMatrix2x2', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+    #      QMatrix2x2 *values, int count)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGeneri'
+        'cMatrixILi2ELi2EfEi',
+        location, values, count,
+    )
+
+  @overload(int, object, int)
+  def setUniformValueArray(
+      self,
+      location: int,
+      values: object,
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
+    const GLint *values, int count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+    #      GLint *values, int count)
+    values = self._memoryOf(values, ctypes.c_int, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKii',
+        location, values[0], count,
+    )
+
+  @overload(str, object, int, int)
+  @overload(NoneType, object, int, int)
+  def setUniformValueArray(
+      self,
+      name: Optional[str],
+      values: object,
+      count: int,
+      tupleSize: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
+    *name, const GLfloat *values, int count, int tupleSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+
+    tupleSize : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
+    #      const GLfloat *values, int count, int tupleSize)
+    values = self._memoryOf(values, ctypes.c_float, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKfii',
+        self._bytesOf(name), values[0], count, tupleSize,
+    )
+
+  @overload(str, int, int)
+  @overload(str, NoneType, int)
+  @overload(NoneType, int, int)
+  @overload(NoneType, NoneType, int)
+  def setUniformValueArray(
+      self,
+      name: Optional[str],
+      values: Optional[int],
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
+    *name, const QMatrix2x2 *values, int count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    values : Optional[int]
+      The address of a 'QMatrix2x2', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
+    #      const QMatrix2x2 *values, int count)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGene'
+        'ricMatrixILi2ELi2EfEi',
+        self._bytesOf(name), values, count,
+    )
+
+  @overload(str, object, int)
+  @overload(NoneType, object, int)
+  def setUniformValueArray(
+      self,
+      name: Optional[str],
+      values: object,
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
+    *name, const GLint *values, int count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
+    #      const GLint *values, int count)
+    values = self._memoryOf(values, ctypes.c_int, False)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKii',
+        self._bytesOf(name), values[0], count,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3416,6 +3546,22 @@ class QOpenGLShaderProgram(QObject):
     """
     #  void QOpenGLShaderProgram::shaderDestroyed()
     self.uglySide.call('ritual_ZN20QOpenGLShaderProgram15shaderDestroyedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglshaderprogram.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QOpenGLShaderProgramPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()
+    return self.uglySide.call('ritual_ZN20QOpenGLShaderProgram6d_funcEv')
 
   def init(self) -> bool:
     """

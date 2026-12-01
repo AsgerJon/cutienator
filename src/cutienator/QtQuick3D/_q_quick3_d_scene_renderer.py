@@ -27,19 +27,23 @@ from ..QtQuick3DRuntimeRender import QSSGRenderLayer
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QPointF, QRect, QSize
+  from ..QtGui import QVector3D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderNode
+  from ..QtQuick3DRuntimeRender import QSSGRenderPickResult, QSSGRenderRay
   from . import QQuick3DRenderStats, QQuick3DSceneEnvironment
   from . import QQuick3DViewport
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPointF = WAIT['QPointF']
   QQuick3DSceneEnvironment = WAIT['QQuick3DSceneEnvironment']
   QQuick3DViewport = WAIT['QQuick3DViewport']
   QRect = WAIT['QRect']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSSGRenderNode = WAIT['QSSGRenderNode']
+  QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -59,12 +63,13 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DSceneRenderer that has a ritual and that
-  Python can call so far, 15 names in all: 'getTonemapMode', 'beginFrame',
+  Python can call so far, 17 names in all: 'getTonemapMode', 'beginFrame',
   'endFrame', 'rhiPrepare', 'rhiRender', 'invalidateFramebufferObject',
-  'surfaceSize', 'releaseCachedResources', 'setGlobalPickingEnabled',
-  'renderStats', 'releaseAaDependentRhiResources', 'updateLayerNode',
-  'addNodeToLayer', 'removeNodeFromLayer', 'maybeSetupLightmapBaking'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  'surfaceSize', 'releaseCachedResources', 'getRayFromViewportPos',
+  'syncPickClosestPoint', 'setGlobalPickingEnabled', 'renderStats',
+  'releaseAaDependentRhiResources', 'updateLayerNode', 'addNodeToLayer',
+  'removeNodeFromLayer', 'maybeSetupLightmapBaking'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
   QQuick3DSceneRenderer that Python can read are attributes, 38 in all:
   'm_layer', 'm_surfaceSize', 'fboNode', 'm_aaIsDirty', 'm_temporalIsDirty',
   'm_timeBasedAA', 'm_texture', 'm_textureRenderTarget',
@@ -91,9 +96,6 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DSceneRenderer::~QQuick3DSceneRenderer()': the destructor:
     Python removes its C++ QQuick3DSceneRenderer by it, and has no other use
     for it.
-  - Qt's 'std::optional<QSSGRenderRay>
-    QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)': gives
-    a type Python has no way to take yet.
   - Qt's 'PickResultList QQuick3DSceneRenderer::syncPick(const QSSGRenderRay
     &ray)': gives a type Python has no way to take yet.
   - Qt's 'PickResultList QQuick3DSceneRenderer::syncPickOne(const
@@ -104,10 +106,6 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'PickResultList QQuick3DSceneRenderer::syncPickAll(const
     QSSGRenderRay &ray)': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<QSSGRenderPickResult>
-    QQuick3DSceneRenderer::syncPickClosestPoint(const QVector3D &center,
-    float radiusSquared, QSSGRenderNode *node)': gives a type Python has no
-    way to take yet.
   - Qt's 'QList<const QSSGRenderNode *>
     QQuick3DSceneRenderer::syncPickInFrustum(const QSSGFrustum &frustum)':
     gives a type Python has no way to take yet.
@@ -131,10 +129,9 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuick3DSceneRenderer back gives a copy the ritual
     made for Python, in a new cute QQuick3DSceneRenderer.
   - Each name of Qt's QQuick3DSceneRenderer that has no cute function yet,
-    'getRayFromViewportPos', 'renderToRhiTexture', 'syncPick', 'syncPickAll',
-    'syncPickClosestPoint', 'syncPickInFrustum', 'syncPickOne',
-    'syncPickSubset', 'synchronize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'renderToRhiTexture', 'syncPick', 'syncPickAll', 'syncPickInFrustum',
+    'syncPickOne', 'syncPickSubset', 'synchronize', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1577,6 +1574,90 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QQuick3DSceneRenderer22releaseCachedResourcesEv',
     )
 
+  @overload(QPointF)
+  def getRayFromViewportPos(self, pos: QPointF) -> Optional[QSSGRenderRay]:
+    """
+    Calls Qt's 'std::optional<QSSGRenderRay>
+    QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenerenderer.html#getRayFromViewportPos
+
+    Parameters
+    ----------
+
+    pos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderRay]
+      A new cute QSSGRenderRay around the copy Qt gave back. Python owns it.
+      None where Qt gave back none.
+    """
+    #  std::optional<QSSGRenderRay>
+    #      QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)
+    address = self.uglySide.call(
+        'ritual_ZN21QQuick3DSceneRenderer21getRayFromViewportPosERK7QPointF',
+        self._valueOf(pos, 'QPointF'),
+    )
+    if address is None:
+      return None
+    from ..QtQuick3DRuntimeRender import QSSGRenderRay
+    return QSSGRenderRay._cuteOwning(address)
+
+  @overload(QVector3D, float, QSSGRenderNode)
+  @overload(QVector3D, float, NoneType)
+  def syncPickClosestPoint(
+      self,
+      center: QVector3D,
+      radiusSquared: float,
+      node: Optional[QSSGRenderNode],
+  ) -> Optional[QSSGRenderPickResult]:
+    """
+    Calls Qt's 'std::optional<QSSGRenderPickResult>
+    QQuick3DSceneRenderer::syncPickClosestPoint(const QVector3D &center,
+    float radiusSquared, QSSGRenderNode *node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenerenderer.html#syncPickClosestPoint
+
+    Parameters
+    ----------
+
+    center : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    radiusSquared : float
+      Passed on as it is.
+
+    node : Optional[QSSGRenderNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderPickResult]
+      A new cute QSSGRenderPickResult around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<QSSGRenderPickResult>
+    #      QQuick3DSceneRenderer::syncPickClosestPoint(const QVector3D
+    #      &center, float radiusSquared, QSSGRenderNode *node)
+    address = self.uglySide.call(
+        'ritual_ZN21QQuick3DSceneRenderer20syncPickClosestPointERK9QVector3'
+        'DfP14QSSGRenderNode',
+        self._valueOf(center), radiusSquared, self._addressOf(node),
+    )
+    if address is None:
+      return None
+    from ..QtQuick3DRuntimeRender import QSSGRenderPickResult
+    return QSSGRenderPickResult._cuteOwning(address)
+
   def renderStats(self) -> Optional[QQuick3DRenderStats]:
     """
     Calls Qt's 'QQuick3DRenderStats *QQuick3DSceneRenderer::renderStats()'.
@@ -1729,19 +1810,6 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def getRayFromViewportPos(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QSSGRenderRay>
-    QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneRenderer.getRayFromViewportPos' has no cute function "
-        "yet. Qt's 'std::optional<QSSGRenderRay> "
-        "QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
   def renderToRhiTexture(*__, **_) -> Never:
     """
     Qt's 'QRhiTexture *QQuick3DSceneRenderer::renderToRhiTexture(QQuickWindow
@@ -1778,21 +1846,6 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
         "'QQuick3DSceneRenderer.syncPickAll' has no cute function yet. Qt's "
         "'PickResultList QQuick3DSceneRenderer::syncPickAll(const "
         "QSSGRenderRay &ray)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def syncPickClosestPoint(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QSSGRenderPickResult>
-    QQuick3DSceneRenderer::syncPickClosestPoint(const QVector3D &center,
-    float radiusSquared, QSSGRenderNode *node)': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneRenderer.syncPickClosestPoint' has no cute function "
-        "yet. Qt's 'std::optional<QSSGRenderPickResult> "
-        "QQuick3DSceneRenderer::syncPickClosestPoint(const QVector3D "
-        "&center, float radiusSquared, QSSGRenderNode *node)': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def syncPickInFrustum(*__, **_) -> Never:

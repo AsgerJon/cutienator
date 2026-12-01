@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -42,9 +43,9 @@ class QQuickSplitHandleAttached(QObject):
   -----------
 
   Every function of Qt's QQuickSplitHandleAttached that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'isHovered',
-  'isPressed', 'qmlAttachedProperties', 'hoveredChanged', 'pressedChanged'.
-  It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'isHovered',
+  'isPressed', 'qmlAttachedProperties', 'hoveredChanged', 'pressedChanged',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,12 +58,10 @@ class QQuickSplitHandleAttached(QObject):
     Qt's own inner workings.
   - Qt's 'void QQuickSplitHandleAttached::qt_qmlMarker_uncreatable()': one of
     Qt's own inner workings.
-  - Qt's 'QQuickSplitHandleAttachedPrivate
-    *QQuickSplitHandleAttached::d_func()': gives
-    'QQuickSplitHandleAttachedPrivate', which has no cute class yet.
   - Qt's 'const QQuickSplitHandleAttachedPrivate
-    *QQuickSplitHandleAttached::d_func() const': gives
-    'QQuickSplitHandleAttachedPrivate', which has no cute class yet.
+    *QQuickSplitHandleAttached::d_func() const': takes in Python what
+    'QQuickSplitHandleAttachedPrivate *QQuickSplitHandleAttached::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -84,6 +83,19 @@ class QQuickSplitHandleAttached(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
+
+  #  The enums Qt writes inside QQuickSplitHandleAttached, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickSplitHandleAttached::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +188,9 @@ class QQuickSplitHandleAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSplitHandleAttached'
+  #  The signals Qt declares in QQuickSplitHandleAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('hoveredChanged', 'pressedChanged')
 
   #  Fallback Variables
 
@@ -318,4 +333,24 @@ class QQuickSplitHandleAttached(QObject):
     #  void QQuickSplitHandleAttached::pressedChanged()
     self.uglySide.call(
         'ritual_ZN25QQuickSplitHandleAttached14pressedChangedEv',
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickSplitHandleAttachedPrivate
+    *QQuickSplitHandleAttached::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksplithandleattached.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickSplitHandleAttachedPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickSplitHandleAttachedPrivate *QQuickSplitHandleAttached::d_func()
+    return self.uglySide.call(
+        'ritual_ZN25QQuickSplitHandleAttached6d_funcEv',
     )

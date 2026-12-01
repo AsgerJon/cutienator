@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..QtCore import QList, QObject
@@ -53,16 +54,18 @@ class QPulseAudioDevices(QPlatformAudioDevices):
   can call so far, 6 names in all: 'createAudioSource', 'createAudioSink',
   'backendName', 'hasCallbackApi', 'findAudioInputs', 'findAudioOutputs'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QPulseAudioDevices that
+  Python can read are attributes, 1 in all: 'pulseEngine'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPulseAudioDevices::~QPulseAudioDevices()': the destructor: Python
     never removes a C++ QPulseAudioDevices.
-  - Qt's 'reads the data member QPulseAudioContextManager *
-    QPulseAudioDevices::pulseEngine': gives 'QPulseAudioContextManager',
-    which has no cute class yet.
+  - Qt's 'writes the data member QPulseAudioContextManager *
+    QPulseAudioDevices::pulseEngine': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -110,12 +113,28 @@ class QPulseAudioDevices(QPlatformAudioDevices):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPulseAudioDevices, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pulseEngine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pulseEngine.GET
+  def _getPulseEngine(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPulseAudioContextManager *
+    QPulseAudioDevices::pulseEngine'.
+    """
+    #  reads the data member QPulseAudioContextManager *
+    #      QPulseAudioDevices::pulseEngine
+    return self.uglySide.call('ritual_get_18QPulseAudioDevices11pulseEngine')
 
   def backendName(self) -> QLatin1String:
     """

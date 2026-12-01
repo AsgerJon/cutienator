@@ -50,25 +50,19 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsPathItem that has a ritual and that Python
-  can call so far, 10 names in all: 'path', 'setPath', 'boundingRect',
+  can call so far, 13 names in all: 'path', 'setPath', 'boundingRect',
   'shape', 'contains', 'paint', 'isObscuredBy', 'opaqueArea', 'type',
-  'extension'. It can be made from Python, in 2 ways; see '__init__'.
+  'supportsExtension', 'setExtension', 'extension', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsPathItem::~QGraphicsPathItem()': the destructor: Python
     never removes a C++ QGraphicsPathItem.
-  - Qt's 'bool QGraphicsPathItem::supportsExtension(Extension extension)
-    const': names the enum 'QGraphicsItem::Extension', whose class cannot be
-    named here.
-  - Qt's 'void QGraphicsPathItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
-  - Qt's 'QGraphicsPathItemPrivate *QGraphicsPathItem::d_func()': gives
-    'QGraphicsPathItemPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsPathItemPrivate *QGraphicsPathItem::d_func() const':
-    gives 'QGraphicsPathItemPrivate', which has no cute class yet.
+    takes in Python what 'QGraphicsPathItemPrivate
+    *QGraphicsPathItem::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -253,6 +247,31 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
       ritual = 'ritual_own_ZNK17QGraphicsPathItem4typeEv'
     return self.uglySide.call(ritual)
 
+  @overload(QGraphicsItem.Extension)
+  def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsPathItem::supportsExtension(Extension
+    extension) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicspathitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsPathItem::supportsExtension(Extension extension) const
+    ritual = (
+        'ritual_ZNK17QGraphicsPathItem17supportsExtensionEN13QGraphicsItem9'
+        'ExtensionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QGraphicsPathItem17supportsExtensionEN13QGraphic'
+          'sItem9ExtensionE')
+    return self.uglySide.call(ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -305,6 +324,40 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
         'ritual_ZN17QGraphicsPathItem7setPathERK12QPainterPath',
         self._valueOf(path),
     )
+
+  @overload(QGraphicsItem.Extension, QVariant)
+  def setExtension(
+      self,
+      extension: QGraphicsItem.Extension,
+      variant: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsPathItem::setExtension(Extension extension,
+    const QVariant &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicspathitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsPathItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    ritual = (
+        'ritual_ZN17QGraphicsPathItem12setExtensionEN13QGraphicsItem9Extens'
+        'ionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QGraphicsPathItem12setExtensionEN13QGraphicsItem9'
+          'ExtensionERK8QVariant')
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,3 +503,19 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsPathItemPrivate *QGraphicsPathItem::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicspathitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsPathItemPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QGraphicsPathItemPrivate *QGraphicsPathItem::d_func()
+    return self.uglySide.call('ritual_ZN17QGraphicsPathItem6d_funcEv')

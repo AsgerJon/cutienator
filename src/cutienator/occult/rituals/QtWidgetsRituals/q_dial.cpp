@@ -20,6 +20,7 @@ struct OwnQDial : QDial {
   using QDial::mousePressEvent;
   using QDial::mouseReleaseEvent;
   using QDial::mouseMoveEvent;
+  using QDial::sliderChange;
   using QDial::initStyleOption;
 };
 
@@ -52,87 +53,92 @@ typedef void (*CuteQDialCall6)(const void *, QMouseEvent *, int *);
 #if QT_CONFIG(dial)
 typedef void (*CuteQDialCall7)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(dial)
+#if QT_CONFIG(abstractslider)
 #if QT_CONFIG(dial)
-typedef void (*CuteQDialCall8)(const void *, QStyleOptionSlider *, int *);
+typedef void (*CuteQDialCall8)(const void *, int, int *);
+#endif  // QT_CONFIG(dial)
+#endif  // QT_CONFIG(abstractslider)
+#if QT_CONFIG(dial)
+typedef void (*CuteQDialCall9)(const void *, QStyleOptionSlider *, int *);
 #endif  // QT_CONFIG(dial)
 #if QT_CONFIG(abstractslider)
-typedef void (*CuteQDialCall9)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQDialCall10)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(abstractslider)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(abstractslider)
-typedef void (*CuteQDialCall10)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDialCall11)(const void *, QTimerEvent *, int *);
 #endif  // QT_CONFIG(abstractslider)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(abstractslider)
-typedef void (*CuteQDialCall11)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQDialCall12)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(abstractslider)
 #endif  // QT_CONFIG(wheelevent)
 #if QT_CONFIG(abstractslider)
-typedef void (*CuteQDialCall12)(const void *, QEvent *, int *);
+typedef void (*CuteQDialCall13)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(abstractslider)
-typedef int (*CuteQDialCall13)(const void *, int *);
-typedef void (*CuteQDialCall14)(const void *, bool, int *);
-typedef int (*CuteQDialCall15)(const void *, int, int *);
-typedef bool (*CuteQDialCall16)(const void *, int *);
-typedef void * (*CuteQDialCall17)(const void *, int *);
-typedef void (*CuteQDialCall18)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQDialCall19)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQDialCall20)(const void *, QFocusEvent *, int *);
+typedef int (*CuteQDialCall14)(const void *, int *);
+typedef void (*CuteQDialCall15)(const void *, bool, int *);
+typedef int (*CuteQDialCall16)(const void *, int, int *);
+typedef bool (*CuteQDialCall17)(const void *, int *);
+typedef void * (*CuteQDialCall18)(const void *, int *);
+typedef void (*CuteQDialCall19)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDialCall20)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQDialCall21)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQDialCall22)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQDialCall23)(const void *, QEvent *, int *);
-typedef void (*CuteQDialCall24)(const void *, QMoveEvent *, int *);
-typedef void (*CuteQDialCall25)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQDialCall22)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQDialCall23)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQDialCall24)(const void *, QEvent *, int *);
+typedef void (*CuteQDialCall25)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQDialCall26)(const void *, QCloseEvent *, int *);
 #if !defined(QT_NO_CONTEXTMENU)
-typedef void (*CuteQDialCall26)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQDialCall27)(const void *, QContextMenuEvent *, int *);
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQDialCall27)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQDialCall28)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQDialCall28)(const void *, QActionEvent *, int *);
+typedef void (*CuteQDialCall29)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDialCall29)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQDialCall30)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDialCall30)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQDialCall31)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDialCall31)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQDialCall32)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDialCall32)(const void *, QDropEvent *, int *);
+typedef void (*CuteQDialCall33)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
-typedef void (*CuteQDialCall33)(const void *, QShowEvent *, int *);
-typedef void (*CuteQDialCall34)(const void *, QHideEvent *, int *);
-typedef int (*CuteQDialCall35)(const void *, int, int *);
-typedef void (*CuteQDialCall36)(const void *, QPainter *, int *);
-typedef void * (*CuteQDialCall37)(const void *, QPoint *, int *);
-typedef void * (*CuteQDialCall38)(const void *, int *);
-typedef void (*CuteQDialCall39)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQDialCall40)(const void *, int, int *);
-typedef bool (*CuteQDialCall41)(const void *, bool, int *);
+typedef void (*CuteQDialCall34)(const void *, QShowEvent *, int *);
+typedef void (*CuteQDialCall35)(const void *, QHideEvent *, int *);
+typedef int (*CuteQDialCall36)(const void *, int, int *);
+typedef void (*CuteQDialCall37)(const void *, QPainter *, int *);
+typedef void * (*CuteQDialCall38)(const void *, QPoint *, int *);
+typedef void * (*CuteQDialCall39)(const void *, int *);
+typedef void (*CuteQDialCall40)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQDialCall41)(const void *, int, int *);
+typedef bool (*CuteQDialCall42)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDialCall42)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDialCall43)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDialCall43)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDialCall44)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDialCall44)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDialCall45)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDialCall45)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQDialCall46)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQDialCall47)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQDial : public QDial {
 public:
   using QDial::QDial;
-  void *taken[47] = {};
+  void *taken[48] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(dial)
@@ -185,22 +191,30 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(dial)
+#if QT_CONFIG(abstractslider)
+#if QT_CONFIG(dial)
+    if (!std::strcmp(key, "_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dial)
+#endif  // QT_CONFIG(abstractslider)
 #if QT_CONFIG(dial)
     if (!std::strcmp(key, "_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider")) {
-      taken[8] = call;
+      taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(dial)
 #if QT_CONFIG(abstractslider)
     if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
-      taken[9] = call;
+      taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(abstractslider)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(abstractslider)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[10] = call;
+      taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(abstractslider)
@@ -208,174 +222,174 @@ public:
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(abstractslider)
     if (!std::strcmp(key, "_ZN7QWidget10wheelEventEP11QWheelEvent")) {
-      taken[11] = call;
+      taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(abstractslider)
 #endif  // QT_CONFIG(wheelevent)
 #if QT_CONFIG(abstractslider)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[12] = call;
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(abstractslider)
     if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
-      taken[13] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
       taken[25] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+      taken[26] = call;
       return true;
     }
 #if !defined(QT_NO_CONTEXTMENU)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[26] = call;
+      taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[27] = call;
+      taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[28] = call;
+      taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN7QWidget14dragEnterEventEP15QDragEnterEvent")) {
-      taken[29] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
+#endif  // QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[41] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[42] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[42] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[46] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -488,12 +502,27 @@ public:
   }
 #endif  // QT_CONFIG(dial)
 
+#if QT_CONFIG(abstractslider)
 #if QT_CONFIG(dial)
-  //  void QDial::initStyleOption(QStyleOptionSlider *option) const
-  void initStyleOption(QStyleOptionSlider *option) const override {
+  //  void QDial::sliderChange(SliderChange change)
+  void sliderChange(QAbstractSlider::SliderChange change) override {
     if (taken[8]) {
       int handled = 0;
       CuteQDialCall8 call = reinterpret_cast<CuteQDialCall8>(taken[8]);
+      call(this, static_cast<int>(change), &handled);
+      if (handled) return;
+    }
+    QDial::sliderChange(change);
+  }
+#endif  // QT_CONFIG(dial)
+#endif  // QT_CONFIG(abstractslider)
+
+#if QT_CONFIG(dial)
+  //  void QDial::initStyleOption(QStyleOptionSlider *option) const
+  void initStyleOption(QStyleOptionSlider *option) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQDialCall9 call = reinterpret_cast<CuteQDialCall9>(taken[9]);
       call(this, option, &handled);
       if (handled) return;
     }
@@ -504,9 +533,9 @@ public:
 #if QT_CONFIG(abstractslider)
   //  void QAbstractSlider::keyPressEvent(QKeyEvent *ev)
   void keyPressEvent(QKeyEvent *ev) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQDialCall9 call = reinterpret_cast<CuteQDialCall9>(taken[9]);
+      CuteQDialCall10 call = reinterpret_cast<CuteQDialCall10>(taken[10]);
       call(this, ev, &handled);
       if (handled) return;
     }
@@ -518,9 +547,9 @@ public:
 #if QT_CONFIG(abstractslider)
   //  void QAbstractSlider::timerEvent(QTimerEvent *a0)
   void timerEvent(QTimerEvent *a0) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQDialCall10 call = reinterpret_cast<CuteQDialCall10>(taken[10]);
+      CuteQDialCall11 call = reinterpret_cast<CuteQDialCall11>(taken[11]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -533,9 +562,9 @@ public:
 #if QT_CONFIG(abstractslider)
   //  void QAbstractSlider::wheelEvent(QWheelEvent *e)
   void wheelEvent(QWheelEvent *e) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQDialCall11 call = reinterpret_cast<CuteQDialCall11>(taken[11]);
+      CuteQDialCall12 call = reinterpret_cast<CuteQDialCall12>(taken[12]);
       call(this, e, &handled);
       if (handled) return;
     }
@@ -547,9 +576,9 @@ public:
 #if QT_CONFIG(abstractslider)
   //  void QAbstractSlider::changeEvent(QEvent *e)
   void changeEvent(QEvent *e) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQDialCall12 call = reinterpret_cast<CuteQDialCall12>(taken[12]);
+      CuteQDialCall13 call = reinterpret_cast<CuteQDialCall13>(taken[13]);
       call(this, e, &handled);
       if (handled) return;
     }
@@ -559,9 +588,9 @@ public:
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[13]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQDialCall13 call = reinterpret_cast<CuteQDialCall13>(taken[13]);
+      CuteQDialCall14 call = reinterpret_cast<CuteQDialCall14>(taken[14]);
       int given = call(this, &handled);
       if (handled) return given;
     }
@@ -570,9 +599,9 @@ public:
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQDialCall14 call = reinterpret_cast<CuteQDialCall14>(taken[14]);
+      CuteQDialCall15 call = reinterpret_cast<CuteQDialCall15>(taken[15]);
       call(this, visible, &handled);
       if (handled) return;
     }
@@ -581,9 +610,9 @@ public:
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[15]) {
+    if (taken[16]) {
       int handled = 0;
-      CuteQDialCall15 call = reinterpret_cast<CuteQDialCall15>(taken[15]);
+      CuteQDialCall16 call = reinterpret_cast<CuteQDialCall16>(taken[16]);
       int given = call(this, a0, &handled);
       if (handled) return given;
     }
@@ -592,9 +621,9 @@ public:
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[16]) {
+    if (taken[17]) {
       int handled = 0;
-      CuteQDialCall16 call = reinterpret_cast<CuteQDialCall16>(taken[16]);
+      CuteQDialCall17 call = reinterpret_cast<CuteQDialCall17>(taken[17]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -603,9 +632,9 @@ public:
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[17]) {
+    if (taken[18]) {
       int handled = 0;
-      CuteQDialCall17 call = reinterpret_cast<CuteQDialCall17>(taken[17]);
+      CuteQDialCall18 call = reinterpret_cast<CuteQDialCall18>(taken[18]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPaintEngine *>(given);
     }
@@ -614,9 +643,9 @@ public:
 
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int handled = 0;
-      CuteQDialCall18 call = reinterpret_cast<CuteQDialCall18>(taken[18]);
+      CuteQDialCall19 call = reinterpret_cast<CuteQDialCall19>(taken[19]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -625,9 +654,9 @@ public:
 
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int handled = 0;
-      CuteQDialCall19 call = reinterpret_cast<CuteQDialCall19>(taken[19]);
+      CuteQDialCall20 call = reinterpret_cast<CuteQDialCall20>(taken[20]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -636,9 +665,9 @@ public:
 
   //  void QWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int handled = 0;
-      CuteQDialCall20 call = reinterpret_cast<CuteQDialCall20>(taken[20]);
+      CuteQDialCall21 call = reinterpret_cast<CuteQDialCall21>(taken[21]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -647,9 +676,9 @@ public:
 
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int handled = 0;
-      CuteQDialCall21 call = reinterpret_cast<CuteQDialCall21>(taken[21]);
+      CuteQDialCall22 call = reinterpret_cast<CuteQDialCall22>(taken[22]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -658,9 +687,9 @@ public:
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int handled = 0;
-      CuteQDialCall22 call = reinterpret_cast<CuteQDialCall22>(taken[22]);
+      CuteQDialCall23 call = reinterpret_cast<CuteQDialCall23>(taken[23]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -669,9 +698,9 @@ public:
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int handled = 0;
-      CuteQDialCall23 call = reinterpret_cast<CuteQDialCall23>(taken[23]);
+      CuteQDialCall24 call = reinterpret_cast<CuteQDialCall24>(taken[24]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -680,9 +709,9 @@ public:
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int handled = 0;
-      CuteQDialCall24 call = reinterpret_cast<CuteQDialCall24>(taken[24]);
+      CuteQDialCall25 call = reinterpret_cast<CuteQDialCall25>(taken[25]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -691,9 +720,9 @@ public:
 
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int handled = 0;
-      CuteQDialCall25 call = reinterpret_cast<CuteQDialCall25>(taken[25]);
+      CuteQDialCall26 call = reinterpret_cast<CuteQDialCall26>(taken[26]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -703,9 +732,9 @@ public:
 #if !defined(QT_NO_CONTEXTMENU)
   //  void QWidget::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int handled = 0;
-      CuteQDialCall26 call = reinterpret_cast<CuteQDialCall26>(taken[26]);
+      CuteQDialCall27 call = reinterpret_cast<CuteQDialCall27>(taken[27]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -716,9 +745,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int handled = 0;
-      CuteQDialCall27 call = reinterpret_cast<CuteQDialCall27>(taken[27]);
+      CuteQDialCall28 call = reinterpret_cast<CuteQDialCall28>(taken[28]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -729,9 +758,9 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int handled = 0;
-      CuteQDialCall28 call = reinterpret_cast<CuteQDialCall28>(taken[28]);
+      CuteQDialCall29 call = reinterpret_cast<CuteQDialCall29>(taken[29]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -742,9 +771,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
-    if (taken[29]) {
+    if (taken[30]) {
       int handled = 0;
-      CuteQDialCall29 call = reinterpret_cast<CuteQDialCall29>(taken[29]);
+      CuteQDialCall30 call = reinterpret_cast<CuteQDialCall30>(taken[30]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -755,9 +784,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int handled = 0;
-      CuteQDialCall30 call = reinterpret_cast<CuteQDialCall30>(taken[30]);
+      CuteQDialCall31 call = reinterpret_cast<CuteQDialCall31>(taken[31]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -768,9 +797,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
-    if (taken[31]) {
+    if (taken[32]) {
       int handled = 0;
-      CuteQDialCall31 call = reinterpret_cast<CuteQDialCall31>(taken[31]);
+      CuteQDialCall32 call = reinterpret_cast<CuteQDialCall32>(taken[32]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -781,9 +810,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
-    if (taken[32]) {
+    if (taken[33]) {
       int handled = 0;
-      CuteQDialCall32 call = reinterpret_cast<CuteQDialCall32>(taken[32]);
+      CuteQDialCall33 call = reinterpret_cast<CuteQDialCall33>(taken[33]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -793,9 +822,9 @@ public:
 
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[33]) {
+    if (taken[34]) {
       int handled = 0;
-      CuteQDialCall33 call = reinterpret_cast<CuteQDialCall33>(taken[33]);
+      CuteQDialCall34 call = reinterpret_cast<CuteQDialCall34>(taken[34]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -804,9 +833,9 @@ public:
 
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[34]) {
+    if (taken[35]) {
       int handled = 0;
-      CuteQDialCall34 call = reinterpret_cast<CuteQDialCall34>(taken[34]);
+      CuteQDialCall35 call = reinterpret_cast<CuteQDialCall35>(taken[35]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -815,9 +844,9 @@ public:
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[35]) {
+    if (taken[36]) {
       int handled = 0;
-      CuteQDialCall35 call = reinterpret_cast<CuteQDialCall35>(taken[35]);
+      CuteQDialCall36 call = reinterpret_cast<CuteQDialCall36>(taken[36]);
       int given = call(this, static_cast<int>(a0), &handled);
       if (handled) return given;
     }
@@ -826,9 +855,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[36]) {
+    if (taken[37]) {
       int handled = 0;
-      CuteQDialCall36 call = reinterpret_cast<CuteQDialCall36>(taken[36]);
+      CuteQDialCall37 call = reinterpret_cast<CuteQDialCall37>(taken[37]);
       call(this, painter, &handled);
       if (handled) return;
     }
@@ -837,9 +866,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int handled = 0;
-      CuteQDialCall37 call = reinterpret_cast<CuteQDialCall37>(taken[37]);
+      CuteQDialCall38 call = reinterpret_cast<CuteQDialCall38>(taken[38]);
       void * given = call(this, offset, &handled);
       if (handled) return static_cast<QPaintDevice *>(given);
     }
@@ -848,9 +877,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[38]) {
+    if (taken[39]) {
       int handled = 0;
-      CuteQDialCall38 call = reinterpret_cast<CuteQDialCall38>(taken[38]);
+      CuteQDialCall39 call = reinterpret_cast<CuteQDialCall39>(taken[39]);
       void * given = call(this, &handled);
       if (handled) return static_cast<QPainter *>(given);
     }
@@ -859,9 +888,9 @@ public:
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[39]) {
+    if (taken[40]) {
       int handled = 0;
-      CuteQDialCall39 call = reinterpret_cast<CuteQDialCall39>(taken[39]);
+      CuteQDialCall40 call = reinterpret_cast<CuteQDialCall40>(taken[40]);
       call(this, a0, &handled);
       if (handled) return;
     }
@@ -870,9 +899,9 @@ public:
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[40]) {
+    if (taken[41]) {
       int handled = 0;
-      CuteQDialCall40 call = reinterpret_cast<CuteQDialCall40>(taken[40]);
+      CuteQDialCall41 call = reinterpret_cast<CuteQDialCall41>(taken[41]);
       const QVariant * given = call(this, static_cast<int>(a0), &handled);
       if (handled && given) return *given;
     }
@@ -881,9 +910,9 @@ public:
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[41]) {
+    if (taken[42]) {
       int handled = 0;
-      CuteQDialCall41 call = reinterpret_cast<CuteQDialCall41>(taken[41]);
+      CuteQDialCall42 call = reinterpret_cast<CuteQDialCall42>(taken[42]);
       bool given = call(this, next, &handled);
       if (handled) return given;
     }
@@ -893,9 +922,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[42]) {
+    if (taken[43]) {
       int handled = 0;
-      CuteQDialCall42 call = reinterpret_cast<CuteQDialCall42>(taken[42]);
+      CuteQDialCall43 call = reinterpret_cast<CuteQDialCall43>(taken[43]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -906,9 +935,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[43]) {
+    if (taken[44]) {
       int handled = 0;
-      CuteQDialCall43 call = reinterpret_cast<CuteQDialCall43>(taken[43]);
+      CuteQDialCall44 call = reinterpret_cast<CuteQDialCall44>(taken[44]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -919,9 +948,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[44]) {
+    if (taken[45]) {
       int handled = 0;
-      CuteQDialCall44 call = reinterpret_cast<CuteQDialCall44>(taken[44]);
+      CuteQDialCall45 call = reinterpret_cast<CuteQDialCall45>(taken[45]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -932,9 +961,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[45]) {
+    if (taken[46]) {
       int handled = 0;
-      CuteQDialCall45 call = reinterpret_cast<CuteQDialCall45>(taken[45]);
+      CuteQDialCall46 call = reinterpret_cast<CuteQDialCall46>(taken[46]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -945,9 +974,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[46]) {
+    if (taken[47]) {
       int handled = 0;
-      CuteQDialCall46 call = reinterpret_cast<CuteQDialCall46>(taken[46]);
+      CuteQDialCall47 call = reinterpret_cast<CuteQDialCall47>(taken[47]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -1194,6 +1223,23 @@ void ritual_own_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider(
     const QDial *self,
     QStyleOptionSlider *option) {
   static_cast<const OwnQDial *>(self)->OwnQDial::initStyleOption(option);
+}
+
+#endif  // QT_CONFIG(dial)
+#endif  // QT_CONFIG(dial)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+#if QT_CONFIG(dial)
+#if QT_CONFIG(dial)
+
+//  void QDial::sliderChange(SliderChange change)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN5QDial12sliderChangeEN15QAbstractSlider12SliderChangeE(
+    QDial *self,
+    QAbstractSlider::SliderChange change) {
+  static_cast<OwnQDial *>(self)->OwnQDial::sliderChange(change);
 }
 
 #endif  // QT_CONFIG(dial)

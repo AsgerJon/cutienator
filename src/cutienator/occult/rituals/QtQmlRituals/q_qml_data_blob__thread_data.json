@@ -1,0 +1,26 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qqmldatablob_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN12QQmlDataBlob10ThreadDataC1Ev": ["address"],
+    "ritual_ZNK12QQmlDataBlob10ThreadData6statusEv": ["int", "address"],
+    "ritual_ZNK12QQmlDataBlob10ThreadData7isAsyncEv": ["bool", "address"],
+    "ritual_ZNK12QQmlDataBlob10ThreadData8progressEv": ["double", "address"],
+    "ritual_ZN12QQmlDataBlob10ThreadData9setStatusENS_6StatusE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN12QQmlDataBlob10ThreadData10setIsAsyncEb": [
+      "bool", "address", "bool"
+    ],
+    "ritual_ZN12QQmlDataBlob10ThreadData11setProgressEd": [
+      "bool", "address", "double"
+    ],
+    "ritual_get_12QQmlDataBlob10ThreadData2_p": ["address", "address"],
+    "ritual_set_12QQmlDataBlob10ThreadData2_p": [
+      "nothing", "address", "address"
+    ]
+  }
+}

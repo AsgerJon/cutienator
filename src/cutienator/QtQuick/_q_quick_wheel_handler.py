@@ -154,6 +154,14 @@ class QQuickWheelHandler(QQuickSinglePointHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWheelHandler'
+  #  The signals Qt declares in QQuickWheelHandler, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'wheel', 'orientationChanged', 'invertibleChanged',
+      'activeTimeoutChanged', 'rotationChanged', 'rotationScaleChanged',
+      'propertyChanged', 'targetScaleMultiplierChanged',
+      'targetTransformAroundCursorChanged', 'blockingChanged',
+  )
 
   #  A C++ QQuickWheelHandler Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

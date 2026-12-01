@@ -105,6 +105,9 @@ class SignaturePanel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::SignaturePanel'
+  #  The signals Qt declares in qdesigner_internal::SignaturePanel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('checkSignature',)
 
   #  Fallback Variables
 

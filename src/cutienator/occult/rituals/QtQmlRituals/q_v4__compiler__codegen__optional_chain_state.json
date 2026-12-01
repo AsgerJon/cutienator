@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qv4codegen_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN3QV48Compiler7Codegen18OptionalChainStateC1Ev": ["address"],
+    "ritual_get_3QV48Compiler7Codegen18OptionalChainState15tailNodeOfChain": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen18OptionalChainState15tailNodeOfChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen18OptionalChainState20actuallyHasOptionals": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen18OptionalChainState20actuallyHasOptionals": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

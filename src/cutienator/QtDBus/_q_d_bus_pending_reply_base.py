@@ -41,6 +41,10 @@ class QDBusPendingReplyBase(QDBusPendingCall):
   It is built on the cute 'QDBusPendingCall', as Qt's QDBusPendingReplyBase
   is built on Qt's QDBusPendingCall, and has everything that class has.
 
+  C++ hands a QDBusPendingReplyBase around as a copy, so every C++
+  QDBusPendingReplyBase behind a cute one is Python's own: it is removed, by
+  the ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -52,7 +56,8 @@ class QDBusPendingReplyBase(QDBusPendingCall):
   ------------------------------------------
 
   - Qt's 'QDBusPendingReplyBase::~QDBusPendingReplyBase()': the destructor:
-    Python never removes a C++ QDBusPendingReplyBase.
+    Python removes its C++ QDBusPendingReplyBase by it, and has no other use
+    for it.
   - Qt's 'QDBusPendingReplyBase &QDBusPendingReplyBase::operator=(const
     QDBusPendingReplyBase &a0)': assignment: Python binds a name and has no
     operator for it.
@@ -72,7 +77,8 @@ class QDBusPendingReplyBase(QDBusPendingCall):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QDBusPendingReplyBase.
+  - A function giving a QDBusPendingReplyBase back gives a copy the ritual
+    made for Python, in a new cute QDBusPendingReplyBase.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,6 +92,11 @@ class QDBusPendingReplyBase(QDBusPendingCall):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusPendingReplyBase'
+
+  #  Qt's '~QDBusPendingReplyBase()'. Naming it makes this a value class:
+  #  Python owns every C++ QDBusPendingReplyBase behind a cute one, and
+  #  removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN21QDBusPendingReplyBaseD1Ev'
 
   #  Fallback Variables
 
@@ -165,6 +176,18 @@ class QDBusPendingReplyBase(QDBusPendingCall):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusPendingReplyBase:
+    """
+    Gives a new QDBusPendingReplyBase made by Qt's copy constructor: a C++
+    QDBusPendingReplyBase of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDBusPendingReplyBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusPendingReplyBase:
+    """As '__copy__': C++ copies a QDBusPendingReplyBase whole."""
+    return QDBusPendingReplyBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,13 +221,13 @@ class QDBusPendingReplyBase(QDBusPendingCall):
     ----------
 
     a0 : QDBusPendingReplyBase
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QDBusPendingReplyBase, which
+      stays Python's own.
     """
     #  QDBusPendingReplyBase::QDBusPendingReplyBase(const
     #      QDBusPendingReplyBase &a0)
     self._noteCreation(QDBusPendingReplyBase, lambda: Rituals.call(
-        'ritual_ZN21QDBusPendingReplyBaseC1ERKS_', self._addressOf(a0),
+        'ritual_ZN21QDBusPendingReplyBaseC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

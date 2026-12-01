@@ -16,8 +16,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
+from ..cute import CuteNum
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -89,6 +91,19 @@ class QQuickViewTransitionAttached(QObject):
     that raises 'NotImplementedError', and its docstring says why.
   """
 
+  #  The enums Qt writes inside QQuickViewTransitionAttached, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickViewTransitionAttached::QmlIsUncreatable' of Qt, with the
+    1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +115,12 @@ class QQuickViewTransitionAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickViewTransitionAttached'
+  #  The signals Qt declares in QQuickViewTransitionAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexChanged', 'itemChanged', 'destinationChanged',
+      'targetIndexesChanged', 'targetItemsChanged',
+  )
 
   #  Fallback Variables
 

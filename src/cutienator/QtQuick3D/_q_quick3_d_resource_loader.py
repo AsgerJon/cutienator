@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QQuick3DObject
@@ -28,12 +29,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DSceneManager
+  from . import QQuick3DGeometry, QQuick3DSceneManager, QQuick3DTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DGeometry = WAIT['QQuick3DGeometry']
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
+  QQuick3DTexture = WAIT['QQuick3DTexture']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QUrl = WAIT['QUrl']
 
@@ -54,13 +57,16 @@ class QQuick3DResourceLoader(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DResourceLoader that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'meshSources',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'meshSources',
   'setMeshSources', 'meshSourcesChanged', 'onGeometryDestroyed',
   'onTextureDestroyed', 'updateSpatialNode', 'markAllDirty', 'itemChange',
-  'updateSceneManager'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQuick3DResourceLoader that Python can read are
-  attributes, 4 in all: 'm_dirtyAttributes', 'm_meshSources', 'm_geometries',
-  'm_textures'; see the section 'NAMESPACE'.
+  'qmlAppendGeometry', 'qmlGeometryAt', 'qmlGeometriesCount',
+  'qmlClearGeometries', 'qmlAppendTexture', 'qmlTextureAt',
+  'qmlTexturesCount', 'qmlClearTextures', 'markDirty', 'updateSceneManager'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DResourceLoader that Python can read are attributes, 4 in all:
+  'm_dirtyAttributes', 'm_meshSources', 'm_geometries', 'm_textures'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,35 +81,6 @@ class QQuick3DResourceLoader(QQuick3DObject):
   - Qt's 'QQmlListProperty<QQuick3DTexture>
     QQuick3DResourceLoader::textures()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuick3DResourceLoader::qmlAppendGeometry(
-    QQmlListProperty<QQuick3DGeometry> *list, QQuick3DGeometry *geometry)':
-    names 'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.
-  - Qt's 'QQuick3DGeometry
-    *QQuick3DResourceLoader::qmlGeometryAt(QQmlListProperty<QQuick3DGeometry>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DGeometry>',
-    which has no cute class yet.
-  - Qt's 'qsizetype QQuick3DResourceLoader::qmlGeometriesCount(
-    QQmlListProperty<QQuick3DGeometry> *list)': names
-    'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.
-  - Qt's 'void QQuick3DResourceLoader::qmlClearGeometries(
-    QQmlListProperty<QQuick3DGeometry> *list)': names
-    'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.
-  - Qt's 'void QQuick3DResourceLoader::qmlAppendTexture(
-    QQmlListProperty<QQuick3DTexture> *list, QQuick3DTexture *texture)':
-    names 'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.
-  - Qt's 'QQuick3DTexture
-    *QQuick3DResourceLoader::qmlTextureAt(QQmlListProperty<QQuick3DTexture>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DTexture>',
-    which has no cute class yet.
-  - Qt's 'qsizetype QQuick3DResourceLoader::qmlTexturesCount(
-    QQmlListProperty<QQuick3DTexture> *list)': names
-    'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.
-  - Qt's 'void QQuick3DResourceLoader::qmlClearTextures(
-    QQmlListProperty<QQuick3DTexture> *list)': names
-    'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.
-  - Qt's 'void QQuick3DResourceLoader::markDirty(ResourceLoaderDirtyType
-    type)': names the enum 'QQuick3DResourceLoader::ResourceLoaderDirtyType',
-    whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -125,11 +102,22 @@ class QQuick3DResourceLoader(QQuick3DObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DResourceLoader that has no cute function yet,
-    'geometries', 'markDirty', 'qmlAppendGeometry', 'qmlAppendTexture',
-    'qmlClearGeometries', 'qmlClearTextures', 'qmlGeometriesCount',
-    'qmlGeometryAt', 'qmlTextureAt', 'qmlTexturesCount', 'textures', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'geometries', 'textures', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuick3DResourceLoader, each a class in here
+  #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class ResourceLoaderDirtyType(CuteNum):
+    """
+    The enum 'QQuick3DResourceLoader::ResourceLoaderDirtyType' of Qt, with
+    the 3 names Qt gives in it.
+    """
+
+    MeshesDirty = Kee[int](1)
+    TexturesDirty = Kee[int](2)
+    GeometriesDirty = Kee[int](4)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +167,273 @@ class QQuick3DResourceLoader(QQuick3DObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuick3DGeometry)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DGeometry)
+  @overload(NoneType, NoneType)
+  def qmlAppendGeometry(
+      list: Optional[int],
+      geometry: Optional[QQuick3DGeometry],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DResourceLoader::qmlAppendGeometry(
+    QQmlListProperty<QQuick3DGeometry> *list, QQuick3DGeometry *geometry)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlAppendGeometry
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DGeometry>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    geometry : Optional[QQuick3DGeometry]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DResourceLoader::qmlAppendGeometry(
+    #      QQmlListProperty<QQuick3DGeometry> *list, QQuick3DGeometry
+    #      *geometry)
+    Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader17qmlAppendGeometryEP16QQmlListPr'
+        'opertyI16QQuick3DGeometryEPS1_',
+        list, CuteMixin._addressOf(geometry),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlGeometryAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DGeometry]:
+    """
+    Calls Qt's 'QQuick3DGeometry
+    *QQuick3DResourceLoader::qmlGeometryAt(QQmlListProperty<QQuick3DGeometry>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlGeometryAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DGeometry>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DGeometry]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DGeometry *QQuick3DResourceLoader::qmlGeometryAt(
+    #      QQmlListProperty<QQuick3DGeometry> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader13qmlGeometryAtEP16QQmlListProper'
+        'tyI16QQuick3DGeometryEx',
+        list, index,
+    )
+    from . import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlGeometriesCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DResourceLoader::qmlGeometriesCount(
+    QQmlListProperty<QQuick3DGeometry> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlGeometriesCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DGeometry>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DResourceLoader::qmlGeometriesCount(
+    #      QQmlListProperty<QQuick3DGeometry> *list)
+    return Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader18qmlGeometriesCountEP16QQmlListP'
+        'ropertyI16QQuick3DGeometryE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearGeometries(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DResourceLoader::qmlClearGeometries(
+    QQmlListProperty<QQuick3DGeometry> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlClearGeometries
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DGeometry>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DResourceLoader::qmlClearGeometries(
+    #      QQmlListProperty<QQuick3DGeometry> *list)
+    Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader18qmlClearGeometriesEP16QQmlListP'
+        'ropertyI16QQuick3DGeometryE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, QQuick3DTexture)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DTexture)
+  @overload(NoneType, NoneType)
+  def qmlAppendTexture(
+      list: Optional[int],
+      texture: Optional[QQuick3DTexture],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DResourceLoader::qmlAppendTexture(
+    QQmlListProperty<QQuick3DTexture> *list, QQuick3DTexture *texture)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlAppendTexture
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DTexture>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    texture : Optional[QQuick3DTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DResourceLoader::qmlAppendTexture(
+    #      QQmlListProperty<QQuick3DTexture> *list, QQuick3DTexture *texture)
+    Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader16qmlAppendTextureEP16QQmlListPro'
+        'pertyI15QQuick3DTextureEPS1_',
+        list, CuteMixin._addressOf(texture),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlTextureAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DTexture]:
+    """
+    Calls Qt's 'QQuick3DTexture
+    *QQuick3DResourceLoader::qmlTextureAt(QQmlListProperty<QQuick3DTexture>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlTextureAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DTexture>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DTexture]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DTexture *QQuick3DResourceLoader::qmlTextureAt(
+    #      QQmlListProperty<QQuick3DTexture> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader12qmlTextureAtEP16QQmlListPropert'
+        'yI15QQuick3DTextureEx',
+        list, index,
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlTexturesCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DResourceLoader::qmlTexturesCount(
+    QQmlListProperty<QQuick3DTexture> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlTexturesCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DTexture>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuick3DResourceLoader::qmlTexturesCount(
+    #      QQmlListProperty<QQuick3DTexture> *list)
+    return Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader16qmlTexturesCountEP16QQmlListPro'
+        'pertyI15QQuick3DTextureE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearTextures(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DResourceLoader::qmlClearTextures(
+    QQmlListProperty<QQuick3DTexture> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#qmlClearTextures
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DTexture>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuick3DResourceLoader::qmlClearTextures(
+    #      QQmlListProperty<QQuick3DTexture> *list)
+    Rituals.call(
+        'ritual_ZN22QQuick3DResourceLoader16qmlClearTexturesEP16QQmlListPro'
+        'pertyI15QQuick3DTextureE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +441,9 @@ class QQuick3DResourceLoader(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DResourceLoader'
+  #  The signals Qt declares in QQuick3DResourceLoader, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('meshSourcesChanged',)
 
   #  What C++ makes a QQuick3DResourceLoader of, unasked, where a
   #  QQuick3DResourceLoader is taken: the one argument of each constructor Qt
@@ -620,6 +878,28 @@ class QQuick3DResourceLoader(QQuick3DObject):
           'ect10ItemChangeERKNS0_14ItemChangeDataE')
     self.uglySide.call(ritual, change.value, self._valueOf(value))
 
+  @overload(ResourceLoaderDirtyType)
+  def markDirty(self, type: ResourceLoaderDirtyType) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DResourceLoader::markDirty(ResourceLoaderDirtyType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dresourceloader.html#markDirty
+
+    Parameters
+    ----------
+
+    type : ResourceLoaderDirtyType
+      Passed on as its number.
+    """
+    #  void QQuick3DResourceLoader::markDirty(ResourceLoaderDirtyType type)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DResourceLoader9markDirtyENS_23ResourceLoaderDir'
+        'tyTypeE',
+        type.value,
+    )
+
   @overload(QQuick3DSceneManager)
   @overload(NoneType)
   def updateSceneManager(
@@ -661,134 +941,6 @@ class QQuick3DResourceLoader(QQuick3DObject):
         "'QQmlListProperty<QQuick3DGeometry> "
         "QQuick3DResourceLoader::geometries()': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DResourceLoader::markDirty(ResourceLoaderDirtyType
-    type)': names the enum 'QQuick3DResourceLoader::ResourceLoaderDirtyType',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DResourceLoader::markDirty(ResourceLoaderDirtyType "
-        "type)': names the enum "
-        "'QQuick3DResourceLoader::ResourceLoaderDirtyType', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def qmlAppendGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DResourceLoader::qmlAppendGeometry(
-    QQmlListProperty<QQuick3DGeometry> *list, QQuick3DGeometry *geometry)':
-    names 'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlAppendGeometry' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DResourceLoader::qmlAppendGeometry(QQmlListProperty<QQuick3D"
-        "Geometry> *list, QQuick3DGeometry *geometry)': names "
-        "'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlAppendTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DResourceLoader::qmlAppendTexture(
-    QQmlListProperty<QQuick3DTexture> *list, QQuick3DTexture *texture)':
-    names 'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlAppendTexture' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DResourceLoader::qmlAppendTexture(QQmlListProperty<QQuick3DT"
-        "exture> *list, QQuick3DTexture *texture)': names "
-        "'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlClearGeometries(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DResourceLoader::qmlClearGeometries(
-    QQmlListProperty<QQuick3DGeometry> *list)': names
-    'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlClearGeometries' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DResourceLoader::qmlClearGeometries(QQmlListProperty<QQuick3"
-        "DGeometry> *list)': names 'QQmlListProperty<QQuick3DGeometry>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def qmlClearTextures(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DResourceLoader::qmlClearTextures(
-    QQmlListProperty<QQuick3DTexture> *list)': names
-    'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlClearTextures' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DResourceLoader::qmlClearTextures(QQmlListProperty<QQuick3DT"
-        "exture> *list)': names 'QQmlListProperty<QQuick3DTexture>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def qmlGeometriesCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DResourceLoader::qmlGeometriesCount(
-    QQmlListProperty<QQuick3DGeometry> *list)': names
-    'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlGeometriesCount' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuick3DResourceLoader::qmlGeometriesCount(QQmlListProperty<QQuick3"
-        "DGeometry> *list)': names 'QQmlListProperty<QQuick3DGeometry>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def qmlGeometryAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DGeometry
-    *QQuick3DResourceLoader::qmlGeometryAt(QQmlListProperty<QQuick3DGeometry>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DGeometry>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlGeometryAt' has no cute function yet. "
-        "Qt's 'QQuick3DGeometry "
-        "*QQuick3DResourceLoader::qmlGeometryAt(QQmlListProperty<QQuick3DGeo"
-        "metry> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DGeometry>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlTextureAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DTexture
-    *QQuick3DResourceLoader::qmlTextureAt(QQmlListProperty<QQuick3DTexture>
-    *list, qsizetype index)': names 'QQmlListProperty<QQuick3DTexture>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlTextureAt' has no cute function yet. "
-        "Qt's 'QQuick3DTexture "
-        "*QQuick3DResourceLoader::qmlTextureAt(QQmlListProperty<QQuick3DText"
-        "ure> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlTexturesCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DResourceLoader::qmlTexturesCount(
-    QQmlListProperty<QQuick3DTexture> *list)': names
-    'QQmlListProperty<QQuick3DTexture>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DResourceLoader.qmlTexturesCount' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QQuick3DResourceLoader::qmlTexturesCount(QQmlListProperty<QQuick3DT"
-        "exture> *list)': names 'QQmlListProperty<QQuick3DTexture>', which "
-        "has no cute class yet.")
 
   @staticmethod
   def textures(*__, **_) -> Never:

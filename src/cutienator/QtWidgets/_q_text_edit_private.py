@@ -25,7 +25,7 @@ from ..QtGui import QTextCursor, QTextOption
 from . import QAbstractScrollAreaPrivate, QTextEdit
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QPoint, QRectF, QUrl
   from ..QtGui import QPaintEvent, QPainter, QTextBlock
@@ -59,17 +59,17 @@ class QTextEditPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QTextEditPrivate that has a ritual and that Python
-  can call so far, 15 names in all: 'q_func', 'paint', 'repaintContents',
-  'mapToContents', 'ensureVisible', 'relayoutDocument',
-  'createAutoBulletList', 'pageUpDown', 'horizontalOffset', 'verticalOffset',
-  'sendControlEvent', 'cursorPositionChanged',
-  'hoveredBlockWithMarkerChanged', 'updateDefaultTextOption', 'resolveUrl'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QTextEditPrivate that Python can read are attributes, 15 in all:
-  'control', 'autoFormatting', 'tabChangesFocus', 'autoScrollDragPos',
-  'lineWrap', 'lineWrapColumnOrWidth', 'wordWrap',
-  'ignoreAutomaticScrollbarAdjustment', 'preferRichText',
-  'showCursorOnInitialShow', 'inDrag', 'clickCausedFocus',
+  can call so far, 17 names in all: 'q_func', 'init', 'paint',
+  'repaintContents', 'mapToContents', 'adjustScrollbars', 'ensureVisible',
+  'relayoutDocument', 'createAutoBulletList', 'pageUpDown',
+  'horizontalOffset', 'verticalOffset', 'sendControlEvent',
+  'cursorPositionChanged', 'hoveredBlockWithMarkerChanged',
+  'updateDefaultTextOption', 'resolveUrl'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QTextEditPrivate that Python
+  can read are attributes, 15 in all: 'control', 'autoFormatting',
+  'tabChangesFocus', 'autoScrollDragPos', 'lineWrap',
+  'lineWrapColumnOrWidth', 'wordWrap', 'ignoreAutomaticScrollbarAdjustment',
+  'preferRichText', 'showCursorOnInitialShow', 'inDrag', 'clickCausedFocus',
   'anchorToScrollToWhenVisible', 'placeholderText',
   'cursorToRestoreAfterHover'; see the section 'NAMESPACE'.
 
@@ -80,12 +80,6 @@ class QTextEditPrivate(QAbstractScrollAreaPrivate):
     what 'QTextEdit *QTextEditPrivate::q_func()' takes.
   - Qt's 'QTextEditPrivate::~QTextEditPrivate()': the destructor: Python
     never removes a C++ QTextEditPrivate.
-
-  What has no ritual
-  ------------------
-
-  2 of the 20 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -98,9 +92,6 @@ class QTextEditPrivate(QAbstractScrollAreaPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTextEditPrivate.
-  - Each name of Qt's QTextEditPrivate that has no cute function yet,
-    'adjustScrollbars', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -684,6 +675,24 @@ class QTextEditPrivate(QAbstractScrollAreaPrivate):
     address = self.uglySide.call('ritual_ZN16QTextEditPrivate6q_funcEv')
     return QTextEdit._cuteAt(address)
 
+  @overload()
+  @overload(str)
+  def init(self, html: str = '') -> None:
+    """
+    Calls Qt's 'void QTextEditPrivate::init(const QString &html)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexteditprivate.html#init
+
+    Parameters
+    ----------
+
+    html : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void QTextEditPrivate::init(const QString &html)
+    self.uglySide.call('ritual_ZN16QTextEditPrivate4initERK7QString', html)
+
   @overload(QPainter, QPaintEvent)
   @overload(QPainter, NoneType)
   @overload(NoneType, QPaintEvent)
@@ -732,6 +741,16 @@ class QTextEditPrivate(QAbstractScrollAreaPrivate):
         'ritual_ZN16QTextEditPrivate15repaintContentsERK6QRectF',
         self._valueOf(contentsRect),
     )
+
+  def adjustScrollbars(self) -> None:
+    """
+    Calls Qt's 'void QTextEditPrivate::adjustScrollbars()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexteditprivate.html#adjustScrollbars
+    """
+    #  void QTextEditPrivate::adjustScrollbars()
+    self.uglySide.call('ritual_ZN16QTextEditPrivate16adjustScrollbarsEv')
 
   @overload(QRectF)
   def ensureVisible(self, rect: QRectF) -> None:
@@ -872,16 +891,3 @@ class QTextEditPrivate(QAbstractScrollAreaPrivate):
     self.uglySide.call(
         'ritual_ZN16QTextEditPrivate23updateDefaultTextOptionEv',
     )
-
-  @staticmethod
-  def adjustScrollbars(*__, **_) -> Never:
-    """
-    Qt's 'void QTextEditPrivate::adjustScrollbars()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'documentSize'.
-    """
-    raise NotImplementedError(
-        "'QTextEditPrivate.adjustScrollbars' has no cute function yet. Qt's "
-        "'void QTextEditPrivate::adjustScrollbars()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'documentSize'.")

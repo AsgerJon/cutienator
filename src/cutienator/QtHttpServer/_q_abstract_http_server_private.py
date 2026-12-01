@@ -19,13 +19,24 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QIODevice
   from . import QAbstractHttpServer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIODevice = WAIT['QIODevice']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractHttpServerPrivate(QObjectPrivate):
@@ -41,11 +52,12 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAbstractHttpServerPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func',
-  'restartHeartbeatTimer'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QAbstractHttpServerPrivate that Python
-  can read are attributes, 4 in all: 'h2Configuration', 'configuration',
-  'requestFilter', 'totalConnections'; see the section 'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'q_func',
+  'restartHeartbeatTimer', 'updateSocketCounter', 'socketDisconnected'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractHttpServerPrivate that Python can read are attributes, 4 in all:
+  'h2Configuration', 'configuration', 'requestFilter', 'totalConnections';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +69,9 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  9 of the 13 functions Qt declares: 3 leans on
-  'QHttpServerHttp1ProtocolHandler; 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'LessHostAddress; 1 leans on 'QHttpServerHttp2ProtocolHandler; 1 leans on
-  'QAbstractHttpServerPrivate.
+  7 of the 13 functions Qt declares: 5 leans on 'QAbstractHttpServerPrivate;
+  2 Qt's library has no name for it, and its code in Qt's source does not
+  compile apart from its file.
 
   What to expect
   --------------
@@ -77,9 +87,8 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
   - Each name of Qt's QAbstractHttpServerPrivate that has no cute function
     yet, 'createHttp1Handler', 'createHttp2Handler', 'handleNewConnections',
     'handleNewLocalConnections', 'handleStartedEncryptionHandshake',
-    'hasTooManyConnections', 'socketDisconnected', 'updateSocketCounter',
-    'verifyThreadAffinity', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'hasTooManyConnections', 'verifyThreadAffinity', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,71 +334,110 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
         'ritual_ZN26QAbstractHttpServerPrivate21restartHeartbeatTimerEv',
     )
 
+  @overload(QIODevice)
+  @overload(NoneType)
+  def updateSocketCounter(self, socket: Optional[QIODevice]) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractHttpServerPrivate::updateSocketCounter(QIODevice *socket)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserverprivate.html
+
+    Parameters
+    ----------
+
+    socket : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractHttpServerPrivate::updateSocketCounter(QIODevice
+    #      *socket)
+    self.uglySide.call(
+        'ritual_ZN26QAbstractHttpServerPrivate19updateSocketCounterEP9QIODe'
+        'vice',
+        self._addressOf(socket),
+    )
+
+  def socketDisconnected(self) -> None:
+    """
+    Calls Qt's 'void QAbstractHttpServerPrivate::socketDisconnected()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserverprivate.html#socketDisconnected
+    """
+    #  void QAbstractHttpServerPrivate::socketDisconnected()
+    self.uglySide.call(
+        'ritual_ZN26QAbstractHttpServerPrivate18socketDisconnectedEv',
+    )
+
   @staticmethod
   def createHttp1Handler(*__, **_) -> Never:
     """
     Qt's 'void QAbstractHttpServerPrivate::createHttp1Handler(QIODevice
-    *socket)': leans on 'QHttpServerHttp1ProtocolHandler::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    *socket)': leans on
+    'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QAbstractHttpServerPrivate.createHttp1Handler' has no cute "
         "function yet. Qt's 'void "
         "QAbstractHttpServerPrivate::createHttp1Handler(QIODevice "
         "*socket)': leans on "
-        "'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def createHttp2Handler(*__, **_) -> Never:
     """
     Qt's 'void QAbstractHttpServerPrivate::createHttp2Handler(QIODevice
-    *socket)': leans on 'QHttpServerHttp2ProtocolHandler::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    *socket)': leans on
+    'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QAbstractHttpServerPrivate.createHttp2Handler' has no cute "
         "function yet. Qt's 'void "
         "QAbstractHttpServerPrivate::createHttp2Handler(QIODevice "
         "*socket)': leans on "
-        "'QHttpServerHttp2ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def handleNewConnections(*__, **_) -> Never:
     """
     Qt's 'void QAbstractHttpServerPrivate::handleNewConnections()': leans on
-    'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QAbstractHttpServerPrivate.handleNewConnections' has no cute "
         "function yet. Qt's 'void "
         "QAbstractHttpServerPrivate::handleNewConnections()': leans on "
-        "'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def handleNewLocalConnections(*__, **_) -> Never:
     """
     Qt's 'void QAbstractHttpServerPrivate::handleNewLocalConnections()':
-    leans on 'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    leans on 'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QAbstractHttpServerPrivate.handleNewLocalConnections' has no cute "
         "function yet. Qt's 'void "
         "QAbstractHttpServerPrivate::handleNewLocalConnections()': leans on "
-        "'QHttpServerHttp1ProtocolHandler::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QAbstractHttpServerPrivate::hasTooManyConnections(QIODevice*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def handleStartedEncryptionHandshake(*__, **_) -> Never:
@@ -425,39 +473,6 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
         "*socket)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: unknown type name "
         "'lcHttpServer'; did you mean 'QHttpServer'?.")
-
-  @staticmethod
-  def socketDisconnected(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractHttpServerPrivate::socketDisconnected()': leans on
-    'LessHostAddress::operator()(QHostAddress const&, QHostAddress const&)
-    const', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QAbstractHttpServerPrivate.socketDisconnected' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractHttpServerPrivate::socketDisconnected()': leans on "
-        "'LessHostAddress::operator()(QHostAddress const&, QHostAddress "
-        "const&) const', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def updateSocketCounter(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractHttpServerPrivate::updateSocketCounter(QIODevice
-    *socket)': leans on 'LessHostAddress::operator()(QHostAddress const&,
-    QHostAddress const&) const', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QAbstractHttpServerPrivate.updateSocketCounter' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractHttpServerPrivate::updateSocketCounter(QIODevice "
-        "*socket)': leans on 'LessHostAddress::operator()(QHostAddress "
-        "const&, QHostAddress const&) const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def verifyThreadAffinity(*__, **_) -> Never:

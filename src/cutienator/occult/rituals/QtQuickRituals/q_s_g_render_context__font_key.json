@@ -1,0 +1,38 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN16QSGRenderContext7FontKeyC1ERK8QRawFonti": [
+      "address", "address", "int"
+    ],
+    "ritual_get_16QSGRenderContext7FontKey6faceId": ["address", "address"],
+    "ritual_set_16QSGRenderContext7FontKey6faceId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGRenderContext7FontKey5style": ["int", "address"],
+    "ritual_set_16QSGRenderContext7FontKey5style": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGRenderContext7FontKey6weight": ["int", "address"],
+    "ritual_set_16QSGRenderContext7FontKey6weight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGRenderContext7FontKey17renderTypeQuality": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGRenderContext7FontKey17renderTypeQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGRenderContext7FontKey10familyName": ["text", "address"],
+    "ritual_set_16QSGRenderContext7FontKey10familyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QSGRenderContext7FontKey9styleName": ["text", "address"],
+    "ritual_set_16QSGRenderContext7FontKey9styleName": [
+      "nothing", "address", "text"
+    ]
+  }
+}

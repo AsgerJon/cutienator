@@ -44,29 +44,16 @@ class VariantAssociationObject(QV4.ReferenceObject):
   -----------
 
   Every function of Qt's QV4::VariantAssociationObject that has a ritual and
-  that Python can call so far, 8 names in all: '__dataTest', 'd_unchecked',
-  'd', 'defaultPrototype', 'virtualPut', 'virtualGet',
-  'virtualDeleteProperty', 'virtualGetOwnProperty'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::VariantAssociationObject::staticVTable()':
-    gives 'QV4::VTable', which has no cute class yet.
-  - Qt's 'QV4::OwnPropertyKeyIterator
-    *QV4::VariantAssociationObject::virtualOwnPropertyKeys(const Object *m,
-    Value *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute
-    class yet.
-  - Qt's 'int QV4::VariantAssociationObject::virtualMetacall(Object *object,
-    QMetaObject::Call call, int index, void **a)': takes a type Python has no
-    way to hand over yet.
+  that Python can call so far, 12 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'defaultPrototype', 'virtualDestroy', 'virtualPut',
+  'virtualGet', 'virtualDeleteProperty', 'virtualOwnPropertyKeys',
+  'virtualGetOwnProperty', 'virtualMetacall'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  5 of the 16 functions Qt declares: 3 forbidden; 1 not a gap; 1 leans on
-  'QV4.
+  4 of the 16 functions Qt declares: 3 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -84,6 +71,28 @@ class VariantAssociationObject(QV4.ReferenceObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable
+    *QV4::VariantAssociationObject::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-variantassociationobject.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::VariantAssociationObject::staticVTable()
+    address = Rituals.call(
+        'ritual_ZN3QV424VariantAssociationObject12staticVTableEv',
+    )
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -121,6 +130,31 @@ class VariantAssociationObject(QV4.ReferenceObject):
         CuteMixin._addressOf(e),
     )
     return QV4.Object._cuteAt(address)
+
+  @staticmethod
+  @overload(WAIT['QV4.Heap.Base'])
+  @overload(NoneType)
+  def virtualDestroy(b: Optional[QV4.Heap.Base]) -> None:
+    """
+    Calls Qt's 'void
+    QV4::VariantAssociationObject::virtualDestroy(QV4::Heap::Base *b)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-variantassociationobject.html#virtualDestroy
+
+    Parameters
+    ----------
+
+    b : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::VariantAssociationObject::virtualDestroy(QV4::Heap::Base *b)
+    Rituals.call(
+        'ritual_ZN3QV424VariantAssociationObject14virtualDestroyEPNS_4Heap4'
+        'BaseE',
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -254,6 +288,51 @@ class VariantAssociationObject(QV4.ReferenceObject):
     )
 
   @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'QV4::OwnPropertyKeyIterator
+    *QV4::VariantAssociationObject::virtualOwnPropertyKeys(const Object *m,
+    Value *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-variantassociationobject.html
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QV4::OwnPropertyKeyIterator
+    #      *QV4::VariantAssociationObject::virtualOwnPropertyKeys(const
+    #      Object *m, Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV424VariantAssociationObject22virtualOwnPropertyKeysEPK'
+        'NS_6ObjectEPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
+  @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
   @overload(NoneType, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -303,6 +382,51 @@ class VariantAssociationObject(QV4.ReferenceObject):
         CuteMixin._addressOf(p),
     )
     return QV4.PropertyAttributes._cuteOwning(address)
+
+  @staticmethod
+  @overload(QV4.Object, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def virtualMetacall(
+      object: Optional[QV4.Object],
+      call: QMetaObject.Call,
+      index: int,
+      a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QV4::VariantAssociationObject::virtualMetacall(Object
+    *object, QMetaObject::Call call, int index, void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-variantassociationobject.html#virtualMetacall
+
+    Parameters
+    ----------
+
+    object : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QV4::VariantAssociationObject::virtualMetacall(Object *object,
+    #      QMetaObject::Call call, int index, void **a)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN3QV424VariantAssociationObject15virtualMetacallEPNS_6Obje'
+        'ctEN11QMetaObject4CallEiPPv',
+        CuteMixin._addressOf(object), call.value, index, a[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

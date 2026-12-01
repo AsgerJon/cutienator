@@ -55,10 +55,11 @@ class QColorTransformPrivate(QSharedData):
   -----------
 
   Every function of Qt's QColorTransformPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'get', 'prepare', 'pcsAdapt'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QColorTransformPrivate that Python can read are attributes, 1 in all:
-  'colorMatrix'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'get', 'isIdentity', 'prepare',
+  'map', 'mapExtended', 'pcsAdapt'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QColorTransformPrivate that Python
+  can read are attributes, 1 in all: 'colorMatrix'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,8 @@ class QColorTransformPrivate(QSharedData):
   What has no ritual
   ------------------
 
-  8 of the 14 functions Qt declares: 3 a template; 3 leans on
-  'QColorSpacePrivate; 2 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  5 of the 14 functions Qt declares: 3 a template; 2 leans on
+  'QColorSpacePrivate.
 
   What to expect
   --------------
@@ -87,9 +87,9 @@ class QColorTransformPrivate(QSharedData):
   - A function giving a QColorTransformPrivate back gives a copy the ritual
     made for Python, in a new cute QColorTransformPrivate.
   - Each name of Qt's QColorTransformPrivate that has no cute function yet,
-    'apply', 'applyConvertIn', 'applyConvertOut', 'isIdentity', 'map',
-    'mapExtended', 'updateLutsIn', 'updateLutsOut', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'apply', 'applyConvertIn', 'applyConvertOut', 'updateLutsIn',
+    'updateLutsOut', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QColorTransformPrivate, each a class in here
@@ -190,6 +190,78 @@ class QColorTransformPrivate(QSharedData):
     )
     from . import QColorMatrix
     return QColorMatrix._cuteInside(address, self)
+
+  def isIdentity(self) -> bool:
+    """
+    Calls Qt's 'bool QColorTransformPrivate::isIdentity() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransformprivate.html#isIdentity
+    """
+    #  bool QColorTransformPrivate::isIdentity() const
+    return self.uglySide.call(
+        'ritual_ZNK22QColorTransformPrivate10isIdentityEv',
+    )
+
+  @overload(QColorVector)
+  def map(self, color: QColorVector) -> QColorVector:
+    """
+    Calls Qt's 'QColorVector QColorTransformPrivate::map(QColorVector color)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortransformprivate.html#map
+
+    Parameters
+    ----------
+
+    color : QColorVector
+      Passed on as a value: Qt reads the C++ QColorVector, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QColorVector
+      A new cute QColorVector around the copy Qt gave back. Python owns it.
+    """
+    #  QColorVector QColorTransformPrivate::map(QColorVector color) const
+    address = self.uglySide.call(
+        'ritual_ZNK22QColorTransformPrivate3mapE12QColorVector',
+        self._valueOf(color),
+    )
+    from . import QColorVector
+    return QColorVector._cuteOwning(address)
+
+  @overload(QColorVector)
+  def mapExtended(self, color: QColorVector) -> QColorVector:
+    """
+    Calls Qt's 'QColorVector QColorTransformPrivate::mapExtended(QColorVector
+    color) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransformprivate.html#mapExtended
+
+    Parameters
+    ----------
+
+    color : QColorVector
+      Passed on as a value: Qt reads the C++ QColorVector, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QColorVector
+      A new cute QColorVector around the copy Qt gave back. Python owns it.
+    """
+    #  QColorVector QColorTransformPrivate::mapExtended(QColorVector color)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK22QColorTransformPrivate11mapExtendedE12QColorVector',
+        self._valueOf(color),
+    )
+    from . import QColorVector
+    return QColorVector._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,52 +435,6 @@ class QColorTransformPrivate(QSharedData):
         "'QColorTransformPrivate.applyConvertOut' has no cute function yet. "
         "Qt's 'QColorTransformPrivate::applyConvertOut': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def isIdentity(*__, **_) -> Never:
-    """
-    Qt's 'bool QColorTransformPrivate::isIdentity() const': leans on
-    'QColorSpacePrivate::equals(QColorSpacePrivate const*) const', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QColorTransformPrivate.isIdentity' has no cute function yet. Qt's "
-        "'bool QColorTransformPrivate::isIdentity() const': leans on "
-        "'QColorSpacePrivate::equals(QColorSpacePrivate const*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def map(*__, **_) -> Never:
-    """
-    Qt's 'QColorVector QColorTransformPrivate::map(QColorVector color)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'visitElement'.
-    """
-    raise NotImplementedError(
-        "'QColorTransformPrivate.map' has no cute function yet. Qt's "
-        "'QColorVector QColorTransformPrivate::map(QColorVector color) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'visitElement'.")
-
-  @staticmethod
-  def mapExtended(*__, **_) -> Never:
-    """
-    Qt's 'QColorVector QColorTransformPrivate::mapExtended(QColorVector
-    color) const': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'visitElement'.
-    """
-    raise NotImplementedError(
-        "'QColorTransformPrivate.mapExtended' has no cute function yet. "
-        "Qt's 'QColorVector "
-        "QColorTransformPrivate::mapExtended(QColorVector color) const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'visitElement'.")
 
   @staticmethod
   def updateLutsIn(*__, **_) -> Never:

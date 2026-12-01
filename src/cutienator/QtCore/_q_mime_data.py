@@ -45,11 +45,12 @@ class QMimeData(QObject):
   -----------
 
   Every function of Qt's QMimeData that has a ritual and that Python can call
-  so far, 24 names in all: 'metaObject', 'tr', 'urls', 'setUrls', 'hasUrls',
+  so far, 25 names in all: 'metaObject', 'tr', 'urls', 'setUrls', 'hasUrls',
   'text', 'setText', 'hasText', 'html', 'setHtml', 'hasHtml', 'imageData',
   'setImageData', 'hasImage', 'colorData', 'setColorData', 'hasColor',
   'data', 'setData', 'removeFormat', 'hasFormat', 'formats', 'clear',
-  'retrieveData'. It can be made from Python, in 1 way; see '__init__'.
+  'retrieveData', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +61,8 @@ class QMimeData(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMimeData::~QMimeData()': the destructor: Python never removes a
     C++ QMimeData.
-  - Qt's 'QMimeDataPrivate *QMimeData::d_func()': gives 'QMimeDataPrivate',
-    which has no cute class yet.
-  - Qt's 'const QMimeDataPrivate *QMimeData::d_func() const': gives
-    'QMimeDataPrivate', which has no cute class yet.
+  - Qt's 'const QMimeDataPrivate *QMimeData::d_func() const': takes in Python
+    what 'QMimeDataPrivate *QMimeData::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -624,3 +623,19 @@ class QMimeData(QObject):
     """
     #  void QMimeData::clear()
     self.uglySide.call('ritual_ZN9QMimeData5clearEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QMimeDataPrivate *QMimeData::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimedata.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QMimeDataPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QMimeDataPrivate *QMimeData::d_func()
+    return self.uglySide.call('ritual_ZN9QMimeData6d_funcEv')

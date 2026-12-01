@@ -11,16 +11,22 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWaylandCompositor
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWaylandCompositor = WAIT['QWaylandCompositor']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,10 +45,10 @@ class QWaylandClient(QObject):
   -----------
 
   Every function of Qt's QWaylandClient that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'tr', 'textInputProtocols',
-  'setTextInputProtocols', 'compositor', 'userId', 'groupId', 'processId',
-  'kill', 'close'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
+  'textInputProtocols', 'setTextInputProtocols', 'fromWlClient',
+  'compositor', 'client', 'userId', 'groupId', 'processId', 'kill', 'close'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,21 +57,12 @@ class QWaylandClient(QObject):
     inner workings.
   - Qt's 'int QWaylandClient::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandClientPrivate *QWaylandClient::d_func()': gives
-    'QWaylandClientPrivate', which has no cute class yet.
-  - Qt's 'const QWaylandClientPrivate *QWaylandClient::d_func() const': gives
-    'QWaylandClientPrivate', which has no cute class yet.
+  - Qt's 'const QWaylandClientPrivate *QWaylandClient::d_func() const': takes
+    in Python what 'QWaylandClientPrivate *QWaylandClient::d_func()' takes.
   - Qt's 'void QWaylandClient::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
   - Qt's 'QWaylandClient::~QWaylandClient()': the destructor: Python never
     removes a C++ QWaylandClient.
-  - Qt's 'QWaylandClient *QWaylandClient::fromWlClient(QWaylandCompositor
-    *compositor, wl_client *wlClient)': names 'wl_client', which has no cute
-    class yet.
-  - Qt's 'wl_client *QWaylandClient::client() const': gives 'wl_client',
-    which has no cute class yet.
-  - Qt's 'QWaylandClient::QWaylandClient(QWaylandCompositor *compositor,
-    wl_client *client)': names 'wl_client', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -86,13 +83,19 @@ class QWaylandClient(QObject):
   - Qt tells when it has removed the C++ QWaylandClient. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandClient that has no cute function yet,
-    '__init__', 'client', 'fromWlClient', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandClient, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QWaylandClient::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   class TextInputProtocol(CuteFlags):
     """
@@ -157,6 +160,49 @@ class QWaylandClient(QObject):
         'ritual_ZN14QWaylandClient2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload(QWaylandCompositor, int)
+  @overload(QWaylandCompositor, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def fromWlClient(
+      compositor: Optional[QWaylandCompositor],
+      wlClient: Optional[int],
+  ) -> Optional[QWaylandClient]:
+    """
+    Calls Qt's 'QWaylandClient
+    *QWaylandClient::fromWlClient(QWaylandCompositor *compositor, wl_client
+    *wlClient)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandclient.html#fromWlClient
+
+    Parameters
+    ----------
+
+    compositor : Optional[QWaylandCompositor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    wlClient : Optional[int]
+      The address of a 'wl_client', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    Optional[QWaylandClient]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWaylandClient *QWaylandClient::fromWlClient(QWaylandCompositor
+    #      *compositor, wl_client *wlClient)
+    address = Rituals.call(
+        'ritual_ZN14QWaylandClient12fromWlClientEP18QWaylandCompositorP9wl_'
+        'client',
+        CuteMixin._addressOf(compositor), wlClient,
+    )
+    return QWaylandClient._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +284,22 @@ class QWaylandClient(QObject):
     from . import QWaylandCompositor
     return QWaylandCompositor._cuteAt(address)
 
+  def client(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_client *QWaylandClient::client() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandclient.html#client
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_client *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_client *QWaylandClient::client() const
+    return self.uglySide.call('ritual_ZNK14QWaylandClient6clientEv')
+
   def userId(self) -> int:
     """
     Calls Qt's 'qint64 QWaylandClient::userId() const'.
@@ -303,17 +365,39 @@ class QWaylandClient(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QWaylandCompositor, int)
+  @overload(QWaylandCompositor, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      compositor: Optional[QWaylandCompositor],
+      client: Optional[int],
+  ) -> None:
     """
-    Qt's 'QWaylandClient::QWaylandClient(QWaylandCompositor *compositor,
-    wl_client *client)': names 'wl_client', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QWaylandClient::QWaylandClient(QWaylandCompositor *compositor, wl_client
+    *client)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandclient.html#QWaylandClient
+
+    Parameters
+    ----------
+
+    compositor : Optional[QWaylandCompositor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    client : Optional[int]
+      The address of a 'wl_client', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QWaylandClient.__init__' has no cute function yet. Qt's "
-        "'QWaylandClient::QWaylandClient(QWaylandCompositor *compositor, "
-        "wl_client *client)': names 'wl_client', which has no cute class "
-        "yet.")
+    #  QWaylandClient::QWaylandClient(QWaylandCompositor *compositor,
+    #      wl_client *client)
+    self._noteCreation(QWaylandClient, lambda: Rituals.call(
+        'ritual_ZN14QWaylandClientC1EP18QWaylandCompositorP9wl_client',
+        self._addressOf(compositor), client,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,6 +418,22 @@ class QWaylandClient(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandClientPrivate *QWaylandClient::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandclient.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandClientPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandClientPrivate *QWaylandClient::d_func()
+    return self.uglySide.call('ritual_ZN14QWaylandClient6d_funcEv')
 
   @overload()
   @overload(int)
@@ -360,30 +460,6 @@ class QWaylandClient(QObject):
     """
     #  void QWaylandClient::close()
     self.uglySide.call('ritual_ZN14QWaylandClient5closeEv')
-
-  @staticmethod
-  def client(*__, **_) -> Never:
-    """
-    Qt's 'wl_client *QWaylandClient::client() const': gives 'wl_client',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandClient.client' has no cute function yet. Qt's 'wl_client "
-        "*QWaylandClient::client() const': gives 'wl_client', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def fromWlClient(*__, **_) -> Never:
-    """
-    Qt's 'QWaylandClient *QWaylandClient::fromWlClient(QWaylandCompositor
-    *compositor, wl_client *wlClient)': names 'wl_client', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandClient.fromWlClient' has no cute function yet. Qt's "
-        "'QWaylandClient *QWaylandClient::fromWlClient(QWaylandCompositor "
-        "*compositor, wl_client *wlClient)': names 'wl_client', which has "
-        "no cute class yet.")
 
 
 #  Qt's 'QList<QWaylandClient *>': the list of QWaylandClient, which

@@ -62,19 +62,20 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlType that has a ritual and that Python can call
-  so far, 57 names in all: 'isValid', 'typeName', 'qmlTypeName',
+  so far, 61 names in all: 'isValid', 'typeName', 'qmlTypeName',
   'elementName', 'module', 'version', 'availableInVersion',
-  'canConstructValueType', 'canPopulateValueType', 'create',
-  'createWithQQmlData', 'customParser', 'isCreatable', 'extensionMetaObject',
+  'createValueTypeFunction', 'canConstructValueType', 'canPopulateValueType',
+  'create', 'createWithQQmlData', 'createFunction', 'customParser',
+  'isCreatable', 'extensionFunction', 'extensionMetaObject',
   'isExtendedType', 'noCreationReason', 'isSingleton', 'isInterface',
   'isComposite', 'isCompositeSingleton', 'isQObjectSingleton',
   'isQJSValueSingleton', 'isSequentialContainer', 'isValueType', 'typeId',
   'qListTypeId', 'listMetaSequence', 'metaObject', 'metaObjectForValueType',
   'baseMetaObject', 'metaObjectRevision', 'containsRevisionedAttributes',
-  'attachedPropertiesType', 'parserStatusCast', 'interfaceIId',
-  'propertyValueSourceCast', 'propertyValueInterceptorCast', 'finalizerCast',
-  'index', 'isInlineComponentType', 'sourceUrl', 'enumValue',
-  'scopedEnumIndex', 'unscopedEnumIndex', 'scopedEnumValue',
+  'attachedPropertiesFunction', 'attachedPropertiesType', 'parserStatusCast',
+  'interfaceIId', 'propertyValueSourceCast', 'propertyValueInterceptorCast',
+  'finalizerCast', 'index', 'isInlineComponentType', 'sourceUrl',
+  'enumValue', 'scopedEnumIndex', 'unscopedEnumIndex', 'scopedEnumValue',
   'unscopedEnumValue', 'scopedEnumKey', 'scopedEnumKeys', 'unscopedEnumKey',
   'unscopedEnumKeys', 'priv', 'refHandle', 'derefHandle', 'refCount',
   'createProxy', '__eq__', '__ne__'. It can be made from Python, in 3 ways;
@@ -91,17 +92,6 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlType::~QQmlType()': the destructor: Python removes its C++
     QQmlType by it, and has no other use for it.
-  - Qt's 'CreateValueTypeFunc QQmlType::createValueTypeFunction() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QObject *QQmlType::create(void **a0, size_t a1) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'CreateFunc QQmlType::createFunction() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'ExtensionFunc QQmlType::extensionFunction() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QQmlAttachedPropertiesFunc
-    QQmlType::attachedPropertiesFunction(QQmlTypeLoader *typeLoader) const':
-    gives a type Python has no way to take yet.
   - Qt's 'SingletonInstanceInfo::ConstPtr QQmlType::singletonInstanceInfo()
     const': gives a type Python has no way to take yet.
 
@@ -117,10 +107,8 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlType back gives a copy the ritual made for
     Python, in a new cute QQmlType.
   - Each name of Qt's QQmlType that has no cute function yet,
-    'attachedPropertiesFunction', 'createFunction',
-    'createValueTypeFunction', 'extensionFunction', 'singletonInstanceInfo',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'singletonInstanceInfo', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlType, each a class in here as in C++, and
@@ -579,6 +567,26 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
         self._valueOf(module), self._valueOf(version),
     )
 
+  def createValueTypeFunction(self) -> Optional[int]:
+    """
+    Calls Qt's 'CreateValueTypeFunc QQmlType::createValueTypeFunction()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltype.html#createValueTypeFunction
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QVariant (*)(const QJSValue &)', as a
+      number; None when Qt gave back no address.
+    """
+    #  CreateValueTypeFunc QQmlType::createValueTypeFunction() const
+    return self.uglySide.call(
+        'ritual_ZNK8QQmlType23createValueTypeFunctionEv',
+    )
+
   def canConstructValueType(self) -> bool:
     """
     Calls Qt's 'bool QQmlType::canConstructValueType() const'.
@@ -598,6 +606,7 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlType::canPopulateValueType() const
     return self.uglySide.call('ritual_ZNK8QQmlType20canPopulateValueTypeEv')
 
+  @overload()
   def create(self) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QQmlType::create() const'.
@@ -613,6 +622,45 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     """
     #  QObject *QQmlType::create() const
     address = self.uglySide.call('ritual_ZNK8QQmlType6createEv')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @overload(object, int)
+  def create(
+      self,
+      memory: object,
+      additionalMemory: int,
+  ) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject *QQmlType::create(void **a0, size_t a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#create
+
+    Parameters
+    ----------
+
+    memory : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    additionalMemory : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQmlType::create(void **a0, size_t a1) const
+    memory = self._memoryOf(memory, ctypes.c_void_p, True)
+    address = self.uglySide.call(
+        'ritual_ZNK8QQmlType6createEPPvm', memory[0], additionalMemory,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -633,6 +681,22 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK8QQmlType18createWithQQmlDataEv')
     from ..QtCore import QObject
     return QObject._cuteAt(address)
+
+  def createFunction(self) -> Optional[int]:
+    """
+    Calls Qt's 'CreateFunc QQmlType::createFunction() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#createFunction
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)(void *, void *)', as a number;
+      None when Qt gave back no address.
+    """
+    #  CreateFunc QQmlType::createFunction() const
+    return self.uglySide.call('ritual_ZNK8QQmlType14createFunctionEv')
 
   def customParser(self) -> Optional[QQmlCustomParser]:
     """
@@ -660,6 +724,22 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlType::isCreatable() const
     return self.uglySide.call('ritual_ZNK8QQmlType11isCreatableEv')
+
+  def extensionFunction(self) -> Optional[int]:
+    """
+    Calls Qt's 'ExtensionFunc QQmlType::extensionFunction() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#extensionFunction
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QObject *(*)(QObject *)', as a number;
+      None when Qt gave back no address.
+    """
+    #  ExtensionFunc QQmlType::extensionFunction() const
+    return self.uglySide.call('ritual_ZNK8QQmlType17extensionFunctionEv')
 
   def extensionMetaObject(self) -> Optional[QMetaObject]:
     """
@@ -913,6 +993,41 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlType::containsRevisionedAttributes() const
     return self.uglySide.call(
         'ritual_ZNK8QQmlType28containsRevisionedAttributesEv',
+    )
+
+  @overload(QQmlTypeLoader)
+  @overload(NoneType)
+  def attachedPropertiesFunction(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'QQmlAttachedPropertiesFunc
+    QQmlType::attachedPropertiesFunction(QQmlTypeLoader *typeLoader) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltype.html#attachedPropertiesFunction
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QObject *(*)(QObject *)', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQmlAttachedPropertiesFunc
+    #      QQmlType::attachedPropertiesFunction(QQmlTypeLoader *typeLoader)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK8QQmlType26attachedPropertiesFunctionEP14QQmlTypeLoader',
+        self._addressOf(typeLoader),
     )
 
   @overload(QQmlTypeLoader)
@@ -1973,52 +2088,6 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK8QQmlType11createProxyEP7QObject',
         self._addressOf(instance, 'QObject'),
     )
-
-  @staticmethod
-  def attachedPropertiesFunction(*__, **_) -> Never:
-    """
-    Qt's 'QQmlAttachedPropertiesFunc
-    QQmlType::attachedPropertiesFunction(QQmlTypeLoader *typeLoader) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlType.attachedPropertiesFunction' has no cute function yet. "
-        "Qt's 'QQmlAttachedPropertiesFunc "
-        "QQmlType::attachedPropertiesFunction(QQmlTypeLoader *typeLoader) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def createFunction(*__, **_) -> Never:
-    """
-    Qt's 'CreateFunc QQmlType::createFunction() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlType.createFunction' has no cute function yet. Qt's "
-        "'CreateFunc QQmlType::createFunction() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def createValueTypeFunction(*__, **_) -> Never:
-    """
-    Qt's 'CreateValueTypeFunc QQmlType::createValueTypeFunction() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlType.createValueTypeFunction' has no cute function yet. Qt's "
-        "'CreateValueTypeFunc QQmlType::createValueTypeFunction() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def extensionFunction(*__, **_) -> Never:
-    """
-    Qt's 'ExtensionFunc QQmlType::extensionFunction() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlType.extensionFunction' has no cute function yet. Qt's "
-        "'ExtensionFunc QQmlType::extensionFunction() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def singletonInstanceInfo(*__, **_) -> Never:

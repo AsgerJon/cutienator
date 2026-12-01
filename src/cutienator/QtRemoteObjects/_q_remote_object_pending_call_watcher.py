@@ -43,9 +43,9 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
   -----------
 
   Every function of Qt's QRemoteObjectPendingCallWatcher that has a ritual
-  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'isFinished', 'waitForFinished', 'finished'. It can be made from Python, in
-  1 way; see '__init__'.
+  and that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'isFinished', 'waitForFinished', 'finished', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +58,10 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     'QRemoteObjectPendingCallWatcher::~QRemoteObjectPendingCallWatcher()':
     the destructor: Python never removes a C++
     QRemoteObjectPendingCallWatcher.
-  - Qt's 'QRemoteObjectPendingCallWatcherPrivate
-    *QRemoteObjectPendingCallWatcher::d_func()': gives
-    'QRemoteObjectPendingCallWatcherPrivate', which has no cute class yet.
   - Qt's 'const QRemoteObjectPendingCallWatcherPrivate
-    *QRemoteObjectPendingCallWatcher::d_func() const': gives
-    'QRemoteObjectPendingCallWatcherPrivate', which has no cute class yet.
+    *QRemoteObjectPendingCallWatcher::d_func() const': takes in Python what
+    'QRemoteObjectPendingCallWatcherPrivate
+    *QRemoteObjectPendingCallWatcher::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -142,6 +140,9 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectPendingCallWatcher'
+  #  The signals Qt declares in QRemoteObjectPendingCallWatcher, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('finished',)
 
   #  Qt's QRemoteObjectPendingCallWatcher is built on more than one class.
   #  The part of a C++ QRemoteObjectPendingCallWatcher that belongs to a
@@ -321,6 +322,27 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     self.uglySide.call(
         'ritual_ZN31QRemoteObjectPendingCallWatcher8finishedEPS_',
         self._addressOf(self_),
+    )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QRemoteObjectPendingCallWatcherPrivate
+    *QRemoteObjectPendingCallWatcher::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpendingcallwatcher.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QRemoteObjectPendingCallWatcherPrivate *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QRemoteObjectPendingCallWatcherPrivate
+    #      *QRemoteObjectPendingCallWatcher::d_func()
+    return self.uglySide.call(
+        'ritual_ZN31QRemoteObjectPendingCallWatcher6d_funcEv',
     )
 
 

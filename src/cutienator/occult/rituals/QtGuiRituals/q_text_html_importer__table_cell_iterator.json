@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/6.12.0/QtGui/private/qtextdocumentfragment_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN17QTextHtmlImporter17TableCellIteratorC1EP10QTextTable": [
+      "address", "address"
+    ],
+    "ritual_ZN17QTextHtmlImporter17TableCellIteratorppEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK17QTextHtmlImporter17TableCellIterator5atEndEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK17QTextHtmlImporter17TableCellIterator4cellEv": [
+      "address", "address"
+    ],
+    "ritual_get_17QTextHtmlImporter17TableCellIterator5table": [
+      "address", "address"
+    ],
+    "ritual_set_17QTextHtmlImporter17TableCellIterator5table": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextHtmlImporter17TableCellIterator3row": [
+      "int", "address"
+    ],
+    "ritual_set_17QTextHtmlImporter17TableCellIterator3row": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTextHtmlImporter17TableCellIterator6column": [
+      "int", "address"
+    ],
+    "ritual_set_17QTextHtmlImporter17TableCellIterator6column": [
+      "nothing", "address", "int"
+    ]
+  }
+}

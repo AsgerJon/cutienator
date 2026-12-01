@@ -146,6 +146,9 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSaturationLightnessPickerCanvas'
+  #  The signals Qt declares in QQuickSaturationLightnessPickerCanvas, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('hueChanged',)
 
   #  What C++ makes a QQuickSaturationLightnessPickerCanvas of, unasked,
   #  where a QQuickSaturationLightnessPickerCanvas is taken: the one argument

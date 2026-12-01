@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QJsonDocument
 
@@ -40,16 +40,15 @@ class ConstData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::ConstData that has a ritual and
-  that Python can call so far, 1 name in all: 'toJsonDocument'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QBinaryJsonPrivate::ConstData that Python can read are attributes, 1 in
-  all: 'alloc'; see the section 'NAMESPACE'.
+  that Python can call so far, 2 names in all: 'isValid', 'toJsonDocument'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QBinaryJsonPrivate::ConstData that Python can read are attributes, 1
+  in all: 'alloc'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  5 of the 7 functions Qt declares: 4 forbidden; 1 leans on
-  'QBinaryJsonPrivate.
+  4 of the 7 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -62,9 +61,6 @@ class ConstData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBinaryJsonPrivate::ConstData.
-  - Each name of Qt's QBinaryJsonPrivate::ConstData that has no cute function
-    yet, 'isValid', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +101,18 @@ class ConstData(CuteMixin, metaclass=MetaCute):
     #  reads the data member const uint QBinaryJsonPrivate::ConstData::alloc
     return self.uglySide.call(
         'ritual_get_18QBinaryJsonPrivate9ConstData5alloc',
+    )
+
+  def isValid(self) -> bool:
+    """
+    Calls Qt's 'bool QBinaryJsonPrivate::ConstData::isValid() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-constdata.html#isValid
+    """
+    #  bool QBinaryJsonPrivate::ConstData::isValid() const
+    return self.uglySide.call(
+        'ritual_ZNK18QBinaryJsonPrivate9ConstData7isValidEv',
     )
 
   def toJsonDocument(self) -> QJsonDocument:
@@ -189,21 +197,3 @@ class ConstData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def isValid(*__, **_) -> Never:
-    """
-    Qt's 'bool QBinaryJsonPrivate::ConstData::isValid() const': leans on
-    'QBinaryJsonPrivate::Value::isValidHelper(QBinaryJsonPrivate::Base
-    const*, QVarLengthArray<QBinaryJsonPrivate::IsValidFrame, 16ll>&) const',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.ConstData.isValid' has no cute function yet. "
-        "Qt's 'bool QBinaryJsonPrivate::ConstData::isValid() const': leans "
-        "on "
-        "'QBinaryJsonPrivate::Value::isValidHelper(QBinaryJsonPrivate::Base "
-        "const*, QVarLengthArray<QBinaryJsonPrivate::IsValidFrame, 16ll>&) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")

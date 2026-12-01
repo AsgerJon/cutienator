@@ -46,19 +46,17 @@ class QAccessibleTabBar(QAccessibleWidgetV2, QAccessibleSelectionInterface):
   -----------
 
   Every function of Qt's QAccessibleTabBar that has a ritual and that Python
-  can call so far, 14 names in all: 'focusChild', 'childCount', 'text',
-  'child', 'indexOfChild', 'selectedItemCount', 'selectedItems',
-  'selectedItem', 'isSelected', 'select', 'unselect', 'selectAll', 'clear',
-  'tabBar'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  can call so far, 15 names in all: 'interface_cast', 'focusChild',
+  'childCount', 'text', 'child', 'indexOfChild', 'selectedItemCount',
+  'selectedItems', 'selectedItem', 'isSelected', 'select', 'unselect',
+  'selectAll', 'clear', 'tabBar'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleTabBar::~QAccessibleTabBar()': the destructor: Python
     never removes a C++ QAccessibleTabBar.
-  - Qt's 'void *QAccessibleTabBar::interface_cast(QAccessible::InterfaceType
-    t)': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -389,6 +387,38 @@ class QAccessibleTabBar(QAccessibleWidgetV2, QAccessibleSelectionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleTabBar::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletabbar.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleTabBar::interface_cast(QAccessible::InterfaceType t)
+    ritual = (
+        'ritual_ZN17QAccessibleTabBar14interface_castEN11QAccessible13Inter'
+        'faceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QAccessibleTabBar14interface_castEN11QAccessible1'
+          '3InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)
 
   @overload(QAccessibleInterface)
   @overload(NoneType)

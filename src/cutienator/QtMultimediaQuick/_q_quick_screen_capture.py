@@ -137,6 +137,9 @@ class QQuickScreenCapture(QScreenCapture):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScreenCapture'
+  #  The signals Qt declares in QQuickScreenCapture, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('screenChanged',)
 
   #  What C++ makes a QQuickScreenCapture of, unasked, where a
   #  QQuickScreenCapture is taken: the one argument of each constructor Qt

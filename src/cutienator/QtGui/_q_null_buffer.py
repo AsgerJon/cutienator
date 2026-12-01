@@ -12,9 +12,11 @@ QNullBuffer binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,18 +49,18 @@ class QNullBuffer(QRhiBuffer):
   -----------
 
   Every function of Qt's QNullBuffer that has a ritual and that Python can
-  call so far, 2 names in all: 'destroy', 'create'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 3 names in all: 'destroy', 'create',
+  'beginFullDynamicBufferUpdateForCurrentFrame'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QNullBuffer that Python
+  can read are attributes, 1 in all: 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNullBuffer::~QNullBuffer()': the destructor: Python never removes
     a C++ QNullBuffer.
-  - Qt's 'char *QNullBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
-    gives 'char', which has no cute class yet.
-  - Qt's 'reads the data member char * QNullBuffer::data': gives 'char',
-    which has no cute class yet.
+  - Qt's 'writes the data member char * QNullBuffer::data': a data member of
+    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -95,12 +97,26 @@ class QNullBuffer(QRhiBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNullBuffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'char * QNullBuffer::data'.
+    """
+    #  reads the data member char * QNullBuffer::data
+    return self.uglySide.call('ritual_get_11QNullBuffer4data')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,4 +216,29 @@ class QNullBuffer(QRhiBuffer):
     ritual = 'ritual_ZN11QNullBuffer6createEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QNullBuffer6createEv'
+    return self.uglySide.call(ritual)
+
+  def beginFullDynamicBufferUpdateForCurrentFrame(self) -> Optional[int]:
+    """
+    Calls Qt's 'char
+    *QNullBuffer::beginFullDynamicBufferUpdateForCurrentFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnullbuffer.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'char *', as a number; None when Qt gave
+      back no address.
+    """
+    #  char *QNullBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
+    ritual = (
+        'ritual_ZN11QNullBuffer43beginFullDynamicBufferUpdateForCurrentFram'
+        'eEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QNullBuffer43beginFullDynamicBufferUpdateForCurre'
+          'ntFrameEv')
     return self.uglySide.call(ritual)

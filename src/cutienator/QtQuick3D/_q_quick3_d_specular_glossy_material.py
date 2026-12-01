@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QQuick3DMaterial, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QVector3D
@@ -59,7 +59,7 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
   -----------
 
   Every function of Qt's QQuick3DSpecularGlossyMaterial that has a ritual and
-  that Python can call so far, 202 names in all: 'metaObject', 'tr',
+  that Python can call so far, 203 names in all: 'metaObject', 'tr',
   'lighting', 'blendMode', 'albedoColor', 'albedoMap',
   'albedoSingleChannelEnabled', 'albedoChannel',
   'specularSingleChannelEnabled', 'specularChannel',
@@ -131,8 +131,8 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
   'vertexColorsMaskEnabledChanged', 'vertexColorRedMaskChanged',
   'vertexColorGreenMaskChanged', 'vertexColorBlueMaskChanged',
   'vertexColorAlphaMaskChanged', 'updateSpatialNode', 'markAllDirty',
-  'itemChange', 'updateSceneManager', 'ensureNormalized'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  'itemChange', 'updateSceneManager', 'markDirty', 'ensureNormalized'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQuick3DSpecularGlossyMaterial that Python can read are attributes, 66 in
   all: 'm_lighting', 'm_blendMode', 'm_alphaMode', 'm_albedo', 'm_albedoMap',
   'm_albedoSingleChannelEnabled', 'm_albedoChannel',
@@ -168,9 +168,6 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
   - Qt's 'QQuick3DSpecularGlossyMaterial::~QQuick3DSpecularGlossyMaterial()':
     the destructor: Python never removes a C++
     QQuick3DSpecularGlossyMaterial.
-  - Qt's 'void QQuick3DSpecularGlossyMaterial::markDirty(DirtyType type)':
-    names the enum 'QQuick3DSpecularGlossyMaterial::DirtyType', whose class
-    cannot be named here.
 
   What has no ritual
   ------------------
@@ -191,9 +188,6 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
   - Qt tells when it has removed the C++ QQuick3DSpecularGlossyMaterial.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DSpecularGlossyMaterial that has no cute
-    function yet, 'markDirty', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DSpecularGlossyMaterial, each a class
@@ -220,6 +214,30 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
     SourceOver = Kee[int](0)
     Screen = Kee[int](1)
     Multiply = Kee[int](2)
+
+  class DirtyType(CuteNum):
+    """
+    The enum 'QQuick3DSpecularGlossyMaterial::DirtyType' of Qt, with the 17
+    names Qt gives in it.
+    """
+
+    LightingModeDirty = Kee[int](1)
+    BlendModeDirty = Kee[int](2)
+    AlbedoDirty = Kee[int](4)
+    EmissiveDirty = Kee[int](8)
+    SpecularDirty = Kee[int](16)
+    OpacityDirty = Kee[int](32)
+    NormalDirty = Kee[int](64)
+    GlossyDirty = Kee[int](128)
+    OcclusionDirty = Kee[int](256)
+    AlphaModeDirty = Kee[int](512)
+    PointSizeDirty = Kee[int](1024)
+    LineWidthDirty = Kee[int](2048)
+    HeightDirty = Kee[int](4096)
+    ClearcoatDirty = Kee[int](8192)
+    TransmissionDirty = Kee[int](16384)
+    VolumeDirty = Kee[int](32768)
+    VertexColorsDirty = Kee[int](4096)
 
   class Lighting(CuteNum):
     """
@@ -327,6 +345,39 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSpecularGlossyMaterial'
+  #  The signals Qt declares in QQuick3DSpecularGlossyMaterial, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'lightingChanged', 'blendModeChanged', 'albedoColorChanged',
+      'albedoMapChanged', 'albedoSingleChannelEnabledChanged',
+      'albedoChannelChanged', 'specularSingleChannelEnabledChanged',
+      'specularChannelChanged', 'emissiveSingleChannelEnabledChanged',
+      'emissiveChannelChanged', 'emissiveMapChanged',
+      'emissiveFactorChanged', 'glossinessChanged', 'glossinessMapChanged',
+      'invertOpacityMapValueChanged', 'opacityChanged', 'opacityMapChanged',
+      'normalMapChanged', 'specularColorChanged', 'specularMapChanged',
+      'normalStrengthChanged', 'occlusionMapChanged',
+      'occlusionAmountChanged', 'alphaModeChanged', 'alphaCutoffChanged',
+      'glossinessChannelChanged', 'opacityChannelChanged',
+      'occlusionChannelChanged', 'pointSizeChanged', 'lineWidthChanged',
+      'heightMapChanged', 'heightChannelChanged', 'heightAmountChanged',
+      'minHeightMapSamplesChanged', 'maxHeightMapSamplesChanged',
+      'clearcoatAmountChanged', 'clearcoatMapChanged',
+      'clearcoatChannelChanged', 'clearcoatRoughnessAmountChanged',
+      'clearcoatRoughnessChannelChanged', 'clearcoatRoughnessMapChanged',
+      'clearcoatNormalMapChanged', 'clearcoatNormalStrengthChanged',
+      'transmissionFactorChanged', 'transmissionMapChanged',
+      'transmissionChannelChanged', 'thicknessFactorChanged',
+      'thicknessMapChanged', 'thicknessChannelChanged',
+      'attenuationDistanceChanged', 'attenuationColorChanged',
+      'vertexColorsEnabledChanged', 'fresnelScaleBiasEnabledChanged',
+      'fresnelScaleChanged', 'fresnelBiasChanged', 'fresnelPowerChanged',
+      'clearcoatFresnelScaleBiasEnabledChanged',
+      'clearcoatFresnelScaleChanged', 'clearcoatFresnelBiasChanged',
+      'clearcoatFresnelPowerChanged', 'vertexColorsMaskEnabledChanged',
+      'vertexColorRedMaskChanged', 'vertexColorGreenMaskChanged',
+      'vertexColorBlueMaskChanged', 'vertexColorAlphaMaskChanged',
+  )
 
   #  A C++ QQuick3DSpecularGlossyMaterial Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -6377,16 +6428,23 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
         self._addressOf(window),
     )
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(DirtyType)
+  def markDirty(self, type: DirtyType) -> None:
     """
-    Qt's 'void QQuick3DSpecularGlossyMaterial::markDirty(DirtyType type)':
-    names the enum 'QQuick3DSpecularGlossyMaterial::DirtyType', whose class
-    cannot be named here.
+    Calls Qt's 'void QQuick3DSpecularGlossyMaterial::markDirty(DirtyType
+    type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dspecularglossymaterial.html#markDirty
+
+    Parameters
+    ----------
+
+    type : DirtyType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DSpecularGlossyMaterial.markDirty' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DSpecularGlossyMaterial::markDirty(DirtyType type)': names "
-        "the enum 'QQuick3DSpecularGlossyMaterial::DirtyType', whose class "
-        "cannot be named here.")
+    #  void QQuick3DSpecularGlossyMaterial::markDirty(DirtyType type)
+    self.uglySide.call(
+        'ritual_ZN30QQuick3DSpecularGlossyMaterial9markDirtyENS_9DirtyTypeE',
+        type.value,
+    )

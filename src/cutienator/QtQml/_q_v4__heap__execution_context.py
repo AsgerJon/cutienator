@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,23 +48,16 @@ class ExecutionContext(QV4.Heap.Base, QV4.Heap.ExecutionContextData):
   -----------
 
   Every function of Qt's QV4::Heap::ExecutionContext that has a ritual and
-  that Python can call so far, 2 names in all: 'markObjects', 'init'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QV4::Heap::ExecutionContext that
-  Python can read are attributes, 2 in all: 'type', 'nArgs'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const VTable *QV4::Heap::ExecutionContext::vtable() const': gives
-    'QV4::VTable', which has no cute class yet.
+  that Python can call so far, 3 names in all: 'markObjects', 'init',
+  'vtable'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QV4::Heap::ExecutionContext that Python can read are attributes, 2 in all:
+  'type', 'nArgs'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 4 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -77,9 +70,6 @@ class ExecutionContext(QV4.Heap.Base, QV4.Heap.ExecutionContextData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ExecutionContext.
-  - Each name of Qt's QV4::Heap::ExecutionContext that has no cute function
-    yet, '__init__', 'vtable', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::ExecutionContext, each a class in
@@ -189,6 +179,26 @@ class ExecutionContext(QV4.Heap.Base, QV4.Heap.ExecutionContextData):
     #  reads the data member quint32 QV4::Heap::ExecutionContext::nArgs
     return self.uglySide.call('ritual_get_3QV44Heap16ExecutionContext5nArgs')
 
+  def vtable(self) -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const VTable *QV4::Heap::ExecutionContext::vtable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-executioncontext.html#vtable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const VTable *QV4::Heap::ExecutionContext::vtable() const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV44Heap16ExecutionContext6vtableEv',
+    )
+    return QV4.VTable._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,19 +236,6 @@ class ExecutionContext(QV4.Heap.Base, QV4.Heap.ExecutionContextData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::ExecutionContext::ExecutionContext()': the compiler
-    refuses its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.ExecutionContext.__init__' has no cute function yet. "
-        "Qt's 'QV4::Heap::ExecutionContext::ExecutionContext()': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,14 +276,3 @@ class ExecutionContext(QV4.Heap.Base, QV4.Heap.ExecutionContextData):
         'ritual_ZN3QV44Heap16ExecutionContext4initENS1_11ContextTypeE',
         t.value,
     )
-
-  @staticmethod
-  def vtable(*__, **_) -> Never:
-    """
-    Qt's 'const VTable *QV4::Heap::ExecutionContext::vtable() const': gives
-    'QV4::VTable', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.ExecutionContext.vtable' has no cute function yet. Qt's "
-        "'const VTable *QV4::Heap::ExecutionContext::vtable() const': gives "
-        "'QV4::VTable', which has no cute class yet.")

@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qv4codegen_p.h, Qt 6.12.0. Changes made",
+    "here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN3QV48Compiler7Codegen15TailCallBlockerC1EPS1_b": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen15TailCallBlockerD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK3QV48Compiler7Codegen15TailCallBlocker7unblockEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK3QV48Compiler7Codegen15TailCallBlocker7reblockEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen15TailCallBlocker3_cg": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen15TailCallBlocker3_cg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen15TailCallBlocker6_saved": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen15TailCallBlocker6_saved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen15TailCallBlocker6_onoff": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen15TailCallBlocker6_onoff": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

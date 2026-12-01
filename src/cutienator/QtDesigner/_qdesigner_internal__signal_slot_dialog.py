@@ -63,9 +63,9 @@ class SignalSlotDialog(QDialog):
   'showDialog', 'editMetaDataBase', 'editPromotedClass',
   'fakeMethodsToMetaDataBase', 'slotCheckSignature'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  qdesigner_internal::SignalSlotDialog that Python can read are attributes, 4
-  in all: 'm_focusMode', 'm_dialogGui', 'm_slotPanel', 'm_signalPanel'; see
-  the section 'NAMESPACE'.
+  qdesigner_internal::SignalSlotDialog that Python can read are attributes, 5
+  in all: 'm_focusMode', 'm_ui', 'm_dialogGui', 'm_slotPanel',
+  'm_signalPanel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +88,9 @@ class SignalSlotDialog(QDialog):
     QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
     QStringList &signalList)': names 'QStringList', which has no cute class
     yet.
-  - Qt's 'reads the data member ::Ui::SignalSlotDialogClass *
-    qdesigner_internal::SignalSlotDialog::m_ui': gives
-    '::Ui::SignalSlotDialogClass', which has no cute class yet.
+  - Qt's 'writes the data member ::Ui::SignalSlotDialogClass *
+    qdesigner_internal::SignalSlotDialog::m_ui': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -495,6 +495,7 @@ class SignalSlotDialog(QDialog):
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_focusMode = Field()
+  m_ui = Field()
   m_dialogGui = Field()
   m_slotPanel = Field()
   m_signalPanel = Field()
@@ -516,6 +517,18 @@ class SignalSlotDialog(QDialog):
     return SignalSlotDialog.FocusMode(self.uglySide.call(
         'ritual_get_18qdesigner_internal16SignalSlotDialog11m_focusMode',
     ))
+
+  @m_ui.GET
+  def _getM_ui(self) -> Optional[int]:
+    """
+    Reads Qt's data member '::Ui::SignalSlotDialogClass *
+    qdesigner_internal::SignalSlotDialog::m_ui'.
+    """
+    #  reads the data member ::Ui::SignalSlotDialogClass *
+    #      qdesigner_internal::SignalSlotDialog::m_ui
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16SignalSlotDialog4m_ui',
+    )
 
   @m_dialogGui.GET
   def _getM_dialogGui(self) -> Optional[QDesignerDialogGuiInterface]:

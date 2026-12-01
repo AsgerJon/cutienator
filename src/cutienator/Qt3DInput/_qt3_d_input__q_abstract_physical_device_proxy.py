@@ -157,6 +157,9 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAbstractPhysicalDeviceProxy'
+  #  The signals Qt declares in Qt3DInput::QAbstractPhysicalDeviceProxy, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('statusChanged',)
 
   #  What C++ makes a Qt3DInput::QAbstractPhysicalDeviceProxy of, unasked,
   #  where a Qt3DInput::QAbstractPhysicalDeviceProxy is taken: the one

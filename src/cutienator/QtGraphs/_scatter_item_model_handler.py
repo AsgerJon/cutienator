@@ -26,11 +26,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QModelIndex
+  from ..QtGui import QVector3D
+  from . import QScatterDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+  QScatterDataItem = WAIT['QtGraphs:QScatterDataItem']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,11 +53,12 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   -----------
 
   Every function of Qt's ScatterItemModelHandler that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'handleDataChanged',
-  'handleRowsInserted', 'handleRowsRemoved', 'resolveModel'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's ScatterItemModelHandler that Python can read
-  are attributes, 23 in all: 'm_proxy', 'm_proxyArray', 'm_xPosRole',
+  Python can call so far, 7 names in all: 'metaObject', 'handleDataChanged',
+  'handleRowsInserted', 'handleRowsRemoved', 'resolveModel',
+  'modelPosToScatterItem', 'modelDataToScale'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's ScatterItemModelHandler that Python can read are
+  attributes, 23 in all: 'm_proxy', 'm_proxyArray', 'm_xPosRole',
   'm_yPosRole', 'm_zPosRole', 'm_rotationRole', 'm_scaleArray',
   'm_scaleRole', 'm_xPosPattern', 'm_yPosPattern', 'm_zPosPattern',
   'm_rotationPattern', 'm_scalePattern', 'm_xPosReplace', 'm_yPosReplace',
@@ -75,9 +79,8 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   What has no ritual
   ------------------
 
-  6 of the 14 functions Qt declares: 2 not a gap; 2 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  leans on 'ScatterItemModelHandler.
+  4 of the 14 functions Qt declares: 2 not a gap; 2 leans on
+  'ScatterItemModelHandler.
 
   What to expect
   --------------
@@ -94,8 +97,8 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ScatterItemModelHandler that has no cute function yet,
-    '__init__', 'modelDataToScale', 'modelPosToScatterItem', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -859,12 +862,13 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def handleDataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void ScatterItemModelHandler::handleDataChanged(const
@@ -885,13 +889,16 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void ScatterItemModelHandler::handleDataChanged(const QModelIndex
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN23ScatterItemModelHandler17handleDataChangedERK11QModelIn'
         'dexS2_RK5QListIiE',
@@ -985,34 +992,70 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     #  void ScatterItemModelHandler::resolveModel()
     self.uglySide.call('ritual_ZN23ScatterItemModelHandler12resolveModelEv')
 
-  @staticmethod
-  def modelDataToScale(*__, **_) -> Never:
+  @overload(int, int, QScatterDataItem)
+  def modelPosToScatterItem(
+      self,
+      modelRow: int,
+      modelColumn: int,
+      item: QScatterDataItem,
+  ) -> None:
     """
-    Qt's 'QVector3D ScatterItemModelHandler::modelDataToScale(int modelRow,
-    int modelColumn)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'toVector3D'; did you mean 'QVector3D'?.
-    """
-    raise NotImplementedError(
-        "'ScatterItemModelHandler.modelDataToScale' has no cute function "
-        "yet. Qt's 'QVector3D ScatterItemModelHandler::modelDataToScale(int "
-        "modelRow, int modelColumn)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'toVector3D'; did you mean 'QVector3D'?.")
+    Calls Qt's 'void ScatterItemModelHandler::modelPosToScatterItem(int
+    modelRow, int modelColumn, QScatterDataItem &item)'.
 
-  @staticmethod
-  def modelPosToScatterItem(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatteritemmodelhandler.html#modelPosToScatterItem
+
+    Parameters
+    ----------
+
+    modelRow : int
+      Passed on as it is.
+
+    modelColumn : int
+      Passed on as it is.
+
+    item : QScatterDataItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void ScatterItemModelHandler::modelPosToScatterItem(int modelRow,
-    int modelColumn, QScatterDataItem &item)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'toQuaternion'; did you mean 'QQuaternion'?.
+    #  void ScatterItemModelHandler::modelPosToScatterItem(int modelRow, int
+    #      modelColumn, QScatterDataItem &item)
+    self.uglySide.call(
+        'ritual_ZN23ScatterItemModelHandler21modelPosToScatterItemEiiR16QSc'
+        'atterDataItem',
+        modelRow, modelColumn, self._addressOf(item),
+    )
+
+  @overload(int, int)
+  def modelDataToScale(self, modelRow: int, modelColumn: int) -> QVector3D:
     """
-    raise NotImplementedError(
-        "'ScatterItemModelHandler.modelPosToScatterItem' has no cute "
-        "function yet. Qt's 'void "
-        "ScatterItemModelHandler::modelPosToScatterItem(int modelRow, int "
-        "modelColumn, QScatterDataItem &item)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'toQuaternion'; did you "
-        "mean 'QQuaternion'?.")
+    Calls Qt's 'QVector3D ScatterItemModelHandler::modelDataToScale(int
+    modelRow, int modelColumn)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatteritemmodelhandler.html#modelDataToScale
+
+    Parameters
+    ----------
+
+    modelRow : int
+      Passed on as it is.
+
+    modelColumn : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QVector3D
+      A new cute QVector3D around the copy Qt gave back. Python owns it.
+    """
+    #  QVector3D ScatterItemModelHandler::modelDataToScale(int modelRow, int
+    #      modelColumn)
+    address = self.uglySide.call(
+        'ritual_ZN23ScatterItemModelHandler16modelDataToScaleEii',
+        modelRow, modelColumn,
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteOwning(address)

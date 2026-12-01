@@ -40,8 +40,9 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQmlPrivate::CachedQmlUnit yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::CachedQmlUnit that Python can read are attributes, 2 in all:
-  'qmlData', 'aotCompiledFunctions'; see the section 'NAMESPACE'.
+  QQmlPrivate::CachedQmlUnit that Python can read are attributes, 3 in all:
+  'qmlData', 'aotCompiledFunctions', 'validateLookupSignatures'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +50,9 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::CachedQmlUnit::~CachedQmlUnit()': the destructor:
     Python removes its C++ QQmlPrivate::CachedQmlUnit by it, and has no other
     use for it.
-  - Qt's 'reads the data member QV4::CompiledData::LookupValidationFn
-    QQmlPrivate::CachedQmlUnit::validateLookupSignatures': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member QV4::CompiledData::LookupValidationFn
+    QQmlPrivate::CachedQmlUnit::validateLookupSignatures': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -96,6 +97,7 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   qmlData = Field()
   aotCompiledFunctions = Field()
+  validateLookupSignatures = Field()
 
   #  Virtual Variables
 
@@ -130,6 +132,18 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
         'ritual_get_11QQmlPrivate13CachedQmlUnit20aotCompiledFunctions',
     )
     return QQmlPrivate.AOTCompiledFunction._cuteAt(address)
+
+  @validateLookupSignatures.GET
+  def _getValidateLookupSignatures(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QV4::CompiledData::LookupValidationFn
+    QQmlPrivate::CachedQmlUnit::validateLookupSignatures'.
+    """
+    #  reads the data member QV4::CompiledData::LookupValidationFn
+    #      QQmlPrivate::CachedQmlUnit::validateLookupSignatures
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate13CachedQmlUnit24validateLookupSignatures',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

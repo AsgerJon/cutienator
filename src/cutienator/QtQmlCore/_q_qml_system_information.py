@@ -93,6 +93,15 @@ class QQmlSystemInformation(QObject):
     Big = Kee[int](0)
     Little = Kee[int](1)
 
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QQmlSystemInformation::QmlIsSingleton' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

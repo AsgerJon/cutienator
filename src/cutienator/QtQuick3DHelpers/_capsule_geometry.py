@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -47,7 +48,7 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's CapsuleGeometry that has a ritual and that Python
-  can call so far, 34 names in all: 'metaObject', 'tr', 'enableNormals',
+  can call so far, 36 names in all: 'metaObject', 'tr', 'enableNormals',
   'setEnableNormals', 'enableUV', 'setEnableUV', 'longitudes',
   'setLongitudes', 'latitudes', 'setLatitudes', 'rings', 'setRings',
   'height', 'setHeight', 'diameter', 'setDiameter', 'uvProfile',
@@ -55,13 +56,13 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   'doUpdateGeometry', 'requestFinished', 'enableNormalsChanged',
   'enableUVChanged', 'longitudesChanged', 'latitudesChanged', 'ringsChanged',
   'heightChanged', 'diameterChanged', 'uvProfileChanged',
-  'asynchronousChanged', 'statusChanged', 'scheduleGeometryUpdate'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  CapsuleGeometry that Python can read are attributes, 12 in all:
-  'm_enableNormals', 'm_enableUV', 'm_longitudes', 'm_latitudes', 'm_rings',
-  'm_height', 'm_diameter', 'm_uvProfile', 'm_asynchronous', 'm_status',
-  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
-  'NAMESPACE'.
+  'asynchronousChanged', 'statusChanged', 'scheduleGeometryUpdate',
+  'updateGeometry', 'generateCapsuleGeometry'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's CapsuleGeometry that Python
+  can read are attributes, 12 in all: 'm_enableNormals', 'm_enableUV',
+  'm_longitudes', 'm_latitudes', 'm_rings', 'm_height', 'm_diameter',
+  'm_uvProfile', 'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
+  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,14 +73,6 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'CapsuleGeometry::~CapsuleGeometry()': the destructor: Python never
     removes a C++ CapsuleGeometry.
-  - Qt's 'void CapsuleGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'CapsuleGeometry::GeometryData', which has no cute
-    class yet.
-  - Qt's 'CapsuleGeometry::GeometryData
-    CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool
-    enableUV, int longitudes, int latitudes, int rings, float height, float
-    diameter, UVProfile uvProfile)': gives a type Python has no way to take
-    yet.
   - Qt's 'void
     CapsuleGeometry::generateCapsuleGeometryAsync(QPromise<CapsuleGeometry::
     GeometryData> &promise, bool enableNormals, bool enableUV, int
@@ -107,9 +100,8 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's CapsuleGeometry that has no cute function yet,
-    'generateCapsuleGeometry', 'generateCapsuleGeometryAsync',
-    'updateGeometry', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'generateCapsuleGeometryAsync', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside CapsuleGeometry, each a class in here as in
@@ -135,6 +127,448 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
     Fixed = Kee[int](0)
     Aspect = Kee[int](1)
     Uniform = Kee[int](2)
+
+  #  The classes Qt writes inside CapsuleGeometry, each a class in here as in
+  #  C++.
+
+  class GeometryData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's CapsuleGeometry::GeometryData: a plain Python
+    object standing in front of one C++ CapsuleGeometry::GeometryData.
+
+    C++ hands a CapsuleGeometry::GeometryData around as a copy, so every C++
+    CapsuleGeometry::GeometryData behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's CapsuleGeometry::GeometryData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    CapsuleGeometry::GeometryData that Python can read are attributes, 9 in
+    all: 'vertexData', 'indexData', 'boundsMin', 'boundsMax', 'stride',
+    'strideNormal', 'strideUV', 'enableNormals', 'enableUV'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'CapsuleGeometry::GeometryData::~GeometryData()': the destructor:
+      Python removes its C++ CapsuleGeometry::GeometryData by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ CapsuleGeometry::GeometryData is created at the first use, not
+      by 'CapsuleGeometry::GeometryData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a CapsuleGeometry::GeometryData back gives a copy the
+      ritual made for Python, in a new cute CapsuleGeometry::GeometryData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'CapsuleGeometry::GeometryData'
+
+    #  Qt's '~CapsuleGeometry::GeometryData()'. Naming it makes this a value
+    #  class: Python owns every C++ CapsuleGeometry::GeometryData behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN15CapsuleGeometry12GeometryDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's CapsuleGeometry::GeometryData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vertexData = Field()
+    indexData = Field()
+    boundsMin = Field()
+    boundsMax = Field()
+    stride = Field()
+    strideNormal = Field()
+    strideUV = Field()
+    enableNormals = Field()
+    enableUV = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.GET
+    def _getVertexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      CapsuleGeometry::GeometryData::vertexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CapsuleGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      CapsuleGeometry::GeometryData::vertexData
+      address = self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData10vertexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @indexData.GET
+    def _getIndexData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      CapsuleGeometry::GeometryData::indexData' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CapsuleGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      CapsuleGeometry::GeometryData::indexData
+      address = self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData9indexData',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundsMin.GET
+    def _getBoundsMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      CapsuleGeometry::GeometryData::boundsMin' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CapsuleGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      CapsuleGeometry::GeometryData::boundsMin
+      address = self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData9boundsMin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @boundsMax.GET
+    def _getBoundsMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      CapsuleGeometry::GeometryData::boundsMax' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      CapsuleGeometry::GeometryData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      CapsuleGeometry::GeometryData::boundsMax
+      address = self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData9boundsMax',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @stride.GET
+    def _getStride(self) -> int:
+      """
+      Reads Qt's data member 'uint32_t
+      CapsuleGeometry::GeometryData::stride'.
+      """
+      #  reads the data member uint32_t CapsuleGeometry::GeometryData::stride
+      return self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData6stride',
+      )
+
+    @strideNormal.GET
+    def _getStrideNormal(self) -> int:
+      """
+      Reads Qt's data member 'uint32_t
+      CapsuleGeometry::GeometryData::strideNormal'.
+      """
+      #  reads the data member uint32_t
+      #      CapsuleGeometry::GeometryData::strideNormal
+      return self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData12strideNormal',
+      )
+
+    @strideUV.GET
+    def _getStrideUV(self) -> int:
+      """
+      Reads Qt's data member 'uint32_t
+      CapsuleGeometry::GeometryData::strideUV'.
+      """
+      #  reads the data member uint32_t
+      #      CapsuleGeometry::GeometryData::strideUV
+      return self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData8strideUV',
+      )
+
+    @enableNormals.GET
+    def _getEnableNormals(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      CapsuleGeometry::GeometryData::enableNormals'.
+      """
+      #  reads the data member bool
+      #      CapsuleGeometry::GeometryData::enableNormals
+      return self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData13enableNormals',
+      )
+
+    @enableUV.GET
+    def _getEnableUV(self) -> bool:
+      """
+      Reads Qt's data member 'bool CapsuleGeometry::GeometryData::enableUV'.
+      """
+      #  reads the data member bool CapsuleGeometry::GeometryData::enableUV
+      return self.uglySide.call(
+          'ritual_get_15CapsuleGeometry12GeometryData8enableUV',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vertexData.SET
+    def _setVertexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      CapsuleGeometry::GeometryData::vertexData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('vertexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      CapsuleGeometry::GeometryData::vertexData
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData10vertexData',
+          self._valueOf(value),
+      )
+
+    @indexData.SET
+    def _setIndexData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      CapsuleGeometry::GeometryData::indexData'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('indexData', value, QByteArray)
+      #  writes the data member QByteArray
+      #      CapsuleGeometry::GeometryData::indexData
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData9indexData',
+          self._valueOf(value),
+      )
+
+    @boundsMin.SET
+    def _setBoundsMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      CapsuleGeometry::GeometryData::boundsMin'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMin', value, QVector3D)
+      #  writes the data member QVector3D
+      #      CapsuleGeometry::GeometryData::boundsMin
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData9boundsMin',
+          self._valueOf(value),
+      )
+
+    @boundsMax.SET
+    def _setBoundsMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      CapsuleGeometry::GeometryData::boundsMax'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('boundsMax', value, QVector3D)
+      #  writes the data member QVector3D
+      #      CapsuleGeometry::GeometryData::boundsMax
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData9boundsMax',
+          self._valueOf(value),
+      )
+
+    @stride.SET
+    def _setStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint32_t
+      CapsuleGeometry::GeometryData::stride'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stride', value, int)
+      #  writes the data member uint32_t
+      #      CapsuleGeometry::GeometryData::stride
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData6stride', value,
+      )
+
+    @strideNormal.SET
+    def _setStrideNormal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint32_t
+      CapsuleGeometry::GeometryData::strideNormal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('strideNormal', value, int)
+      #  writes the data member uint32_t
+      #      CapsuleGeometry::GeometryData::strideNormal
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData12strideNormal', value,
+      )
+
+    @strideUV.SET
+    def _setStrideUV(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint32_t
+      CapsuleGeometry::GeometryData::strideUV'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('strideUV', value, int)
+      #  writes the data member uint32_t
+      #      CapsuleGeometry::GeometryData::strideUV
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData8strideUV', value,
+      )
+
+    @enableNormals.SET
+    def _setEnableNormals(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      CapsuleGeometry::GeometryData::enableNormals'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('enableNormals', value, bool)
+      #  writes the data member bool
+      #      CapsuleGeometry::GeometryData::enableNormals
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData13enableNormals', value,
+      )
+
+    @enableUV.SET
+    def _setEnableUV(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool CapsuleGeometry::GeometryData::enableUV'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('enableUV', value, bool)
+      #  writes the data member bool CapsuleGeometry::GeometryData::enableUV
+      self.uglySide.call(
+          'ritual_set_15CapsuleGeometry12GeometryData8enableUV', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryData:
+      """
+      Gives a new CapsuleGeometry::GeometryData made by Qt's copy
+      constructor: a C++ CapsuleGeometry::GeometryData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return CapsuleGeometry.GeometryData(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryData:
+      """As '__copy__': C++ copies a CapsuleGeometry::GeometryData whole."""
+      return CapsuleGeometry.GeometryData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'CapsuleGeometry::GeometryData::GeometryData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/capsulegeometry-geometrydata.html#GeometryData
+      """
+      #  CapsuleGeometry::GeometryData::GeometryData()
+      self._noteCreation(CapsuleGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN15CapsuleGeometry12GeometryDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: CapsuleGeometry.GeometryData) -> None:
+      """
+      Notes what was given, for Qt's
+      'CapsuleGeometry::GeometryData::GeometryData(const
+      CapsuleGeometry::GeometryData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/capsulegeometry-geometrydata.html#GeometryData
+
+      Parameters
+      ----------
+
+      other : CapsuleGeometry.GeometryData
+        Passed on as a value: Qt reads the C++ CapsuleGeometry::GeometryData,
+        which stays Python's own.
+      """
+      #  CapsuleGeometry::GeometryData::GeometryData(const
+      #      CapsuleGeometry::GeometryData &other)
+      self._noteCreation(CapsuleGeometry.GeometryData, lambda: Rituals.call(
+          'ritual_ZN15CapsuleGeometry12GeometryDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +617,73 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(bool, bool, int, int, int, float, float, UVProfile)
+  def generateCapsuleGeometry(
+      enableNormals: bool,
+      enableUV: bool,
+      longitudes: int,
+      latitudes: int,
+      rings: int,
+      height: float,
+      diameter: float,
+      uvProfile: UVProfile,
+  ) -> GeometryData:
+    """
+    Calls Qt's 'CapsuleGeometry::GeometryData
+    CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool
+    enableUV, int longitudes, int latitudes, int rings, float height, float
+    diameter, UVProfile uvProfile)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/capsulegeometry.html#generateCapsuleGeometry
+
+    Parameters
+    ----------
+
+    enableNormals : bool
+      Passed on as it is.
+
+    enableUV : bool
+      Passed on as it is.
+
+    longitudes : int
+      Passed on as it is.
+
+    latitudes : int
+      Passed on as it is.
+
+    rings : int
+      Passed on as it is.
+
+    height : float
+      Passed on as it is.
+
+    diameter : float
+      Passed on as it is.
+
+    uvProfile : UVProfile
+      Passed on as its number.
+
+    Returns
+    -------
+
+    GeometryData
+      A new cute CapsuleGeometry::GeometryData around the copy Qt gave back.
+      Python owns it.
+    """
+    #  CapsuleGeometry::GeometryData
+    #      CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool
+    #      enableUV, int longitudes, int latitudes, int rings, float height,
+    #      float diameter, UVProfile uvProfile)
+    address = Rituals.call(
+        'ritual_ZN15CapsuleGeometry23generateCapsuleGeometryEbbiiiffNS_9UVP'
+        'rofileE',
+        enableNormals, enableUV, longitudes, latitudes, rings, height,
+        diameter, uvProfile.value,
+    )
+    return CapsuleGeometry.GeometryData._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +691,13 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'CapsuleGeometry'
+  #  The signals Qt declares in CapsuleGeometry, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'enableNormalsChanged', 'enableUVChanged', 'longitudesChanged',
+      'latitudesChanged', 'ringsChanged', 'heightChanged', 'diameterChanged',
+      'uvProfileChanged', 'asynchronousChanged', 'statusChanged',
+  )
 
   #  A C++ CapsuleGeometry Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -949,22 +1457,27 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15CapsuleGeometry22scheduleGeometryUpdateEv',
     )
 
-  @staticmethod
-  def generateCapsuleGeometry(*__, **_) -> Never:
+  @overload(GeometryData)
+  def updateGeometry(self, geometryData: GeometryData) -> None:
     """
-    Qt's 'CapsuleGeometry::GeometryData
-    CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool
-    enableUV, int longitudes, int latitudes, int rings, float height, float
-    diameter, UVProfile uvProfile)': gives a type Python has no way to take
-    yet.
+    Calls Qt's 'void CapsuleGeometry::updateGeometry(const GeometryData
+    &geometryData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/capsulegeometry.html#updateGeometry
+
+    Parameters
+    ----------
+
+    geometryData : GeometryData
+      Passed on as a value: Qt reads the C++ CapsuleGeometry::GeometryData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'CapsuleGeometry.generateCapsuleGeometry' has no cute function "
-        "yet. Qt's 'CapsuleGeometry::GeometryData "
-        "CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool "
-        "enableUV, int longitudes, int latitudes, int rings, float height, "
-        "float diameter, UVProfile uvProfile)': gives a type Python has no "
-        "way to take yet.")
+    #  void CapsuleGeometry::updateGeometry(const GeometryData &geometryData)
+    self.uglySide.call(
+        'ritual_ZN15CapsuleGeometry14updateGeometryERKNS_12GeometryDataE',
+        self._valueOf(geometryData),
+    )
 
   @staticmethod
   def generateCapsuleGeometryAsync(*__, **_) -> Never:
@@ -985,16 +1498,3 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
         "diameter, UVProfile uvProfile)': names "
         "'QPromise<CapsuleGeometry::GeometryData>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void CapsuleGeometry::updateGeometry(const GeometryData
-    &geometryData)': names 'CapsuleGeometry::GeometryData', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'CapsuleGeometry.updateGeometry' has no cute function yet. Qt's "
-        "'void CapsuleGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': names 'CapsuleGeometry::GeometryData', which has "
-        "no cute class yet.")

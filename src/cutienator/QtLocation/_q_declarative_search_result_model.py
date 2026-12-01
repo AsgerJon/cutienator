@@ -29,12 +29,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
-  from . import QDeclarativeGeoServiceProvider, QPlace, QPlaceManager
-  from . import QPlaceReply, QPlaceSearchRequest, QPlaceSearchResult
+  from . import QDeclarativeCategory, QDeclarativeGeoServiceProvider, QPlace
+  from . import QPlaceManager, QPlaceReply, QPlaceSearchRequest
+  from . import QPlaceSearchResult
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeclarativeCategory = WAIT['QDeclarativeCategory']
   QDeclarativeGeoServiceProvider = WAIT['QDeclarativeGeoServiceProvider']
   QModelIndex = WAIT['QModelIndex']
   QPlace = WAIT['QPlace']
@@ -60,13 +62,15 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
   -----------
 
   Every function of Qt's QDeclarativeSearchResultModel that has a ritual and
-  that Python can call so far, 39 names in all: 'metaObject', 'tr',
-  'searchTerm', 'setSearchTerm', 'recommendationId', 'setRecommendationId',
-  'relevanceHint', 'setRelevanceHint', 'visibilityScope',
-  'setVisibilityScope', 'favoritesPlugin', 'setFavoritesPlugin',
-  'favoritesMatchParameters', 'setFavoritesMatchParameters', 'rowCount',
-  'clearData', 'data', 'roleNames', 'updateWith', 'searchTermChanged',
-  'categoriesChanged', 'recommendationIdChanged', 'relevanceHintChanged',
+  that Python can call so far, 43 names in all: 'metaObject', 'tr',
+  'searchTerm', 'setSearchTerm', 'categories_append', 'categories_count',
+  'category_at', 'categories_clear', 'recommendationId',
+  'setRecommendationId', 'relevanceHint', 'setRelevanceHint',
+  'visibilityScope', 'setVisibilityScope', 'favoritesPlugin',
+  'setFavoritesPlugin', 'favoritesMatchParameters',
+  'setFavoritesMatchParameters', 'rowCount', 'clearData', 'data',
+  'roleNames', 'updateWith', 'searchTermChanged', 'categoriesChanged',
+  'recommendationIdChanged', 'relevanceHintChanged',
   'visibilityScopeChanged', 'rowCountChanged', 'favoritesPluginChanged',
   'favoritesMatchParametersChanged', 'dataChanged', 'incrementalChanged',
   'sendQuery', 'initializePlugin', 'queryFinished', 'onContentUpdated',
@@ -90,19 +94,6 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
   - Qt's 'QQmlListProperty<QDeclarativeCategory>
     QDeclarativeSearchResultModel::categories()': gives a type Python has no
     way to take yet.
-  - Qt's 'void QDeclarativeSearchResultModel::categories_append(
-    QQmlListProperty<QDeclarativeCategory> *list, QDeclarativeCategory
-    *category)': names 'QQmlListProperty<QDeclarativeCategory>', which has no
-    cute class yet.
-  - Qt's 'qsizetype QDeclarativeSearchResultModel::categories_count(
-    QQmlListProperty<QDeclarativeCategory> *list)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-  - Qt's 'QDeclarativeCategory *QDeclarativeSearchResultModel::category_at(
-    QQmlListProperty<QDeclarativeCategory> *list, qsizetype index)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-  - Qt's 'void QDeclarativeSearchResultModel::categories_clear(
-    QQmlListProperty<QDeclarativeCategory> *list)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -125,9 +116,8 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDeclarativeSearchResultModel that has no cute function
-    yet, 'categories', 'categories_append', 'categories_clear',
-    'categories_count', 'category_at', 'updateSearchRequest', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'categories', 'updateSearchRequest', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDeclarativeSearchResultModel, each a class
@@ -143,6 +133,19 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     UnspecifiedHint = Kee[int](0)
     DistanceHint = Kee[int](1)
     LexicalPlaceNameHint = Kee[int](2)
+
+  class Roles(CuteNum):
+    """
+    The enum 'QDeclarativeSearchResultModel::Roles' of Qt, with the 6 names
+    Qt gives in it.
+    """
+
+    SearchResultTypeRole = Kee[int](256)
+    TitleRole = Kee[int](257)
+    IconRole = Kee[int](258)
+    DistanceRole = Kee[int](259)
+    PlaceRole = Kee[int](260)
+    SponsoredRole = Kee[int](261)
 
   class SearchResultType(CuteNum):
     """
@@ -203,6 +206,141 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QDeclarativeCategory)
+  @overload(int, NoneType)
+  @overload(NoneType, QDeclarativeCategory)
+  @overload(NoneType, NoneType)
+  def categories_append(
+      list: Optional[int],
+      category: Optional[QDeclarativeCategory],
+  ) -> None:
+    """
+    Calls Qt's 'void QDeclarativeSearchResultModel::categories_append(
+    QQmlListProperty<QDeclarativeCategory> *list, QDeclarativeCategory
+    *category)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesearchresultmodel.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    category : Optional[QDeclarativeCategory]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QDeclarativeSearchResultModel::categories_append(
+    #      QQmlListProperty<QDeclarativeCategory> *list, QDeclarativeCategory
+    #      *category)
+    Rituals.call(
+        'ritual_ZN29QDeclarativeSearchResultModel17categories_appendEP16QQm'
+        'lListPropertyI20QDeclarativeCategoryEPS1_',
+        list, CuteMixin._addressOf(category),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def categories_count(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QDeclarativeSearchResultModel::categories_count(
+    QQmlListProperty<QDeclarativeCategory> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesearchresultmodel.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QDeclarativeSearchResultModel::categories_count(
+    #      QQmlListProperty<QDeclarativeCategory> *list)
+    return Rituals.call(
+        'ritual_ZN29QDeclarativeSearchResultModel16categories_countEP16QQml'
+        'ListPropertyI20QDeclarativeCategoryE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def category_at(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QDeclarativeCategory]:
+    """
+    Calls Qt's 'QDeclarativeCategory
+    *QDeclarativeSearchResultModel::category_at(
+    QQmlListProperty<QDeclarativeCategory> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesearchresultmodel.html#category_at
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDeclarativeCategory]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDeclarativeCategory *QDeclarativeSearchResultModel::category_at(
+    #      QQmlListProperty<QDeclarativeCategory> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN29QDeclarativeSearchResultModel11category_atEP16QQmlListP'
+        'ropertyI20QDeclarativeCategoryEx',
+        list, index,
+    )
+    from . import QDeclarativeCategory
+    return QDeclarativeCategory._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def categories_clear(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QDeclarativeSearchResultModel::categories_clear(
+    QQmlListProperty<QDeclarativeCategory> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativesearchresultmodel.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QDeclarativeCategory>', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QDeclarativeSearchResultModel::categories_clear(
+    #      QQmlListProperty<QDeclarativeCategory> *list)
+    Rituals.call(
+        'ritual_ZN29QDeclarativeSearchResultModel16categories_clearEP16QQml'
+        'ListPropertyI20QDeclarativeCategoryE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +348,14 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeSearchResultModel'
+  #  The signals Qt declares in QDeclarativeSearchResultModel, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'searchTermChanged', 'categoriesChanged', 'recommendationIdChanged',
+      'relevanceHintChanged', 'visibilityScopeChanged', 'rowCountChanged',
+      'favoritesPluginChanged', 'favoritesMatchParametersChanged',
+      'dataChanged', 'incrementalChanged',
+  )
 
   #  A C++ QDeclarativeSearchResultModel Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -1358,8 +1504,12 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
           'ritual_own_ZN29QDeclarativeSearchResultModel16onContentUpdatedEv')
     self.uglySide.call(ritual)
 
+  @overload()
   @overload(QList[QPlace])
-  def updateLayout(self, favoritePlaces: QList[QPlace]) -> None:
+  def updateLayout(
+      self,
+      favoritePlaces: Optional[QList[QPlace]] = None,
+  ) -> None:
     """
     Calls Qt's 'void QDeclarativeSearchResultModel::updateLayout(const
     QList<QPlace> &favoritePlaces)'.
@@ -1370,13 +1520,17 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     Parameters
     ----------
 
-    favoritePlaces : QList[QPlace]
+    favoritePlaces : Optional[QList[QPlace]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QPlace]()' is then passed on.
     """
     #  void QDeclarativeSearchResultModel::updateLayout(const QList<QPlace>
     #      &favoritePlaces)
+    if favoritePlaces is None:
+      from . import QPlace
+      favoritePlaces = QList[QPlace]()
     self.uglySide.call(
         'ritual_ZN29QDeclarativeSearchResultModel12updateLayoutERK5QListI6Q'
         'PlaceE',
@@ -1458,67 +1612,6 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
         "yet. Qt's 'QQmlListProperty<QDeclarativeCategory> "
         "QDeclarativeSearchResultModel::categories()': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def categories_append(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativeSearchResultModel::categories_append(
-    QQmlListProperty<QDeclarativeCategory> *list, QDeclarativeCategory
-    *category)': names 'QQmlListProperty<QDeclarativeCategory>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSearchResultModel.categories_append' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativeSearchResultModel::categories_append(QQmlListProperty<Q"
-        "DeclarativeCategory> *list, QDeclarativeCategory *category)': "
-        "names 'QQmlListProperty<QDeclarativeCategory>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def categories_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativeSearchResultModel::categories_clear(
-    QQmlListProperty<QDeclarativeCategory> *list)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSearchResultModel.categories_clear' has no cute "
-        "function yet. Qt's 'void "
-        "QDeclarativeSearchResultModel::categories_clear(QQmlListProperty<QD"
-        "eclarativeCategory> *list)': names "
-        "'QQmlListProperty<QDeclarativeCategory>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def categories_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QDeclarativeSearchResultModel::categories_count(
-    QQmlListProperty<QDeclarativeCategory> *list)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSearchResultModel.categories_count' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QDeclarativeSearchResultModel::categories_count(QQmlListProperty<QD"
-        "eclarativeCategory> *list)': names "
-        "'QQmlListProperty<QDeclarativeCategory>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def category_at(*__, **_) -> Never:
-    """
-    Qt's 'QDeclarativeCategory *QDeclarativeSearchResultModel::category_at(
-    QQmlListProperty<QDeclarativeCategory> *list, qsizetype index)': names
-    'QQmlListProperty<QDeclarativeCategory>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeSearchResultModel.category_at' has no cute function "
-        "yet. Qt's 'QDeclarativeCategory "
-        "*QDeclarativeSearchResultModel::category_at(QQmlListProperty<QDecla"
-        "rativeCategory> *list, qsizetype index)': names "
-        "'QQmlListProperty<QDeclarativeCategory>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def updateSearchRequest(*__, **_) -> Never:

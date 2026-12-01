@@ -77,15 +77,14 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   'positionAfterVisualMovement', 'resetFontEngineCache',
   'enableDelayDecorations', 'addUnderline', 'addStrikeOut', 'addOverline',
   'drawDecorations', 'clearDecorations', 'adjustUnderlines',
-  'drawItemDecorationList', 'setBoundary', 'addRequiredBoundaries',
-  'shapeText', 'endOfLine', 'beginningOfLine', 'getClusterLength'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QTextEngine that Python can read are attributes, 20 in all: 'lines',
-  'text', 'fnt', 'rawFont', 'block', 'option', 'minWidth', 'maxWidth',
-  'position', 'ignoreBidi', 'cacheGlyphs', 'stackEngine',
-  'forceJustification', 'visualMovement', 'delayDecorations', 'useRawFont',
-  'layoutData', 'underlineList', 'strikeOutList', 'overlineList'; see the
-  section 'NAMESPACE'.
+  'addItemDecoration', 'setBoundary', 'addRequiredBoundaries', 'shapeText',
+  'endOfLine', 'beginningOfLine', 'getClusterLength'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's QTextEngine
+  that Python can read are attributes, 20 in all: 'lines', 'feCache', 'text',
+  'fnt', 'rawFont', 'block', 'option', 'minWidth', 'maxWidth', 'position',
+  'ignoreBidi', 'cacheGlyphs', 'stackEngine', 'forceJustification',
+  'visualMovement', 'delayDecorations', 'useRawFont', 'layoutData',
+  'specialData', 'buffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,18 +93,29 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     C++ QTextEngine by it, and has no other use for it.
   - Qt's 'std::vector<int> QTextEngine::insertionPointsForLine(int lineNum)':
     gives a type Python has no way to take yet.
-  - Qt's 'void QTextEngine::addItemDecoration(QPainter *painter, const QLineF
-    &line, ItemDecorationList *decorationList)': names
-    'QTextEngine::ItemDecorationList', which has no cute class yet.
+  - Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter, const
+    ItemDecorationList &decorationList)': names a list of
+    'QTextEngine::ItemDecoration', whose class has no rituals of that list,
+    so its cute class makes no kind of list of it.
   - Qt's 'int QTextEngine::shapeTextWithHarfbuzzNG(const QScriptItem &si,
     const ushort *string, int stringBaseIndex, int stringLength, int
     itemLength, QFontEngine *fontEngine, QSpan<uint> itemBoundaries, bool
     kerningEnabled, bool hasLetterSpacing, const QMap<QFont::Tag, quint32>
     &features) const': takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member SpecialData * QTextEngine::specialData':
-    gives 'QTextEngine::SpecialData', which has no cute class yet.
-  - Qt's 'reads the data member hb_buffer_t * QTextEngine::buffer': gives
-    'hb_buffer_t', which has no cute class yet.
+  - Qt's 'reads the data member ItemDecorationList
+    QTextEngine::underlineList': a list of 'QTextEngine::ItemDecoration',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+  - Qt's 'reads the data member ItemDecorationList
+    QTextEngine::strikeOutList': a list of 'QTextEngine::ItemDecoration',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+  - Qt's 'reads the data member ItemDecorationList
+    QTextEngine::overlineList': a list of 'QTextEngine::ItemDecoration',
+    whose class has no rituals of that list, so its cute class makes no kind
+    of list of it.
+  - Qt's 'writes the data member hb_buffer_t * QTextEngine::buffer': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -126,7 +136,7 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextEngine back gives a copy the ritual made for
     Python, in a new cute QTextEngine.
   - Each name of Qt's QTextEngine that has no cute function yet,
-    'addItemDecoration', 'insertionPointsForLine', 'logClusters',
+    'drawItemDecorationList', 'insertionPointsForLine', 'logClusters',
     'shapeTextWithHarfbuzzNG', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -153,6 +163,320 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
 
   #  The classes Qt writes inside QTextEngine, each a class in here as in
   #  C++.
+
+  class FontEngineCache(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QTextEngine::FontEngineCache: a plain Python object
+    standing in front of one C++ QTextEngine::FontEngineCache.
+
+    C++ hands a QTextEngine::FontEngineCache around as a copy, so every C++
+    QTextEngine::FontEngineCache behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QTextEngine::FontEngineCache that has a ritual and
+    that Python can call so far, 1 name in all: 'reset'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTextEngine::FontEngineCache that Python can read are attributes, 5 in
+    all: 'prevFontEngine', 'prevScaledFontEngine', 'prevScript',
+    'prevPosition', 'prevLength'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QTextEngine::FontEngineCache::~FontEngineCache()': the
+      destructor: Python removes its C++ QTextEngine::FontEngineCache by it,
+      and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QTextEngine::FontEngineCache is created at the first use, not
+      by 'QTextEngine::FontEngineCache(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QTextEngine::FontEngineCache back gives a copy the
+      ritual made for Python, in a new cute QTextEngine::FontEngineCache.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QTextEngine::FontEngineCache'
+
+    #  Qt's '~QTextEngine::FontEngineCache()'. Naming it makes this a value
+    #  class: Python owns every C++ QTextEngine::FontEngineCache behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN11QTextEngine15FontEngineCacheD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QTextEngine::FontEngineCache, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    prevFontEngine = Field()
+    prevScaledFontEngine = Field()
+    prevScript = Field()
+    prevPosition = Field()
+    prevLength = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevFontEngine.GET
+    def _getPrevFontEngine(self) -> Optional[QFontEngine]:
+      """
+      Reads Qt's data member 'QFontEngine *
+      QTextEngine::FontEngineCache::prevFontEngine'.
+      """
+      #  reads the data member QFontEngine *
+      #      QTextEngine::FontEngineCache::prevFontEngine
+      address = self.uglySide.call(
+          'ritual_get_11QTextEngine15FontEngineCache14prevFontEngine',
+      )
+      from . import QFontEngine
+      return QFontEngine._cuteAt(address)
+
+    @prevScaledFontEngine.GET
+    def _getPrevScaledFontEngine(self) -> Optional[QFontEngine]:
+      """
+      Reads Qt's data member 'QFontEngine *
+      QTextEngine::FontEngineCache::prevScaledFontEngine'.
+      """
+      #  reads the data member QFontEngine *
+      #      QTextEngine::FontEngineCache::prevScaledFontEngine
+      address = self.uglySide.call(
+          'ritual_get_11QTextEngine15FontEngineCache20prevScaledFontEngine',
+      )
+      from . import QFontEngine
+      return QFontEngine._cuteAt(address)
+
+    @prevScript.GET
+    def _getPrevScript(self) -> int:
+      """
+      Reads Qt's data member 'int QTextEngine::FontEngineCache::prevScript'.
+      """
+      #  reads the data member int QTextEngine::FontEngineCache::prevScript
+      return self.uglySide.call(
+          'ritual_get_11QTextEngine15FontEngineCache10prevScript',
+      )
+
+    @prevPosition.GET
+    def _getPrevPosition(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QTextEngine::FontEngineCache::prevPosition'.
+      """
+      #  reads the data member int QTextEngine::FontEngineCache::prevPosition
+      return self.uglySide.call(
+          'ritual_get_11QTextEngine15FontEngineCache12prevPosition',
+      )
+
+    @prevLength.GET
+    def _getPrevLength(self) -> int:
+      """
+      Reads Qt's data member 'int QTextEngine::FontEngineCache::prevLength'.
+      """
+      #  reads the data member int QTextEngine::FontEngineCache::prevLength
+      return self.uglySide.call(
+          'ritual_get_11QTextEngine15FontEngineCache10prevLength',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevFontEngine.SET
+    def _setPrevFontEngine(self, value: QFontEngine) -> None:
+      """
+      Writes Qt's data member 'QFontEngine *
+      QTextEngine::FontEngineCache::prevFontEngine'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QFontEngine
+      if not isinstance(value, (QFontEngine, NoneType)):
+        raise TypeException('prevFontEngine', value, QFontEngine, NoneType)
+      #  writes the data member QFontEngine *
+      #      QTextEngine::FontEngineCache::prevFontEngine
+      self.uglySide.call(
+          'ritual_set_11QTextEngine15FontEngineCache14prevFontEngine',
+          self._addressOf(value),
+      )
+
+    @prevScaledFontEngine.SET
+    def _setPrevScaledFontEngine(self, value: QFontEngine) -> None:
+      """
+      Writes Qt's data member 'QFontEngine *
+      QTextEngine::FontEngineCache::prevScaledFontEngine'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QFontEngine
+      if not isinstance(value, (QFontEngine, NoneType)):
+        raise TypeException(
+            'prevScaledFontEngine', value, QFontEngine, NoneType)
+      #  writes the data member QFontEngine *
+      #      QTextEngine::FontEngineCache::prevScaledFontEngine
+      self.uglySide.call(
+          'ritual_set_11QTextEngine15FontEngineCache20prevScaledFontEngine',
+          self._addressOf(value),
+      )
+
+    @prevScript.SET
+    def _setPrevScript(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextEngine::FontEngineCache::prevScript'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prevScript', value, int)
+      #  writes the data member int QTextEngine::FontEngineCache::prevScript
+      self.uglySide.call(
+          'ritual_set_11QTextEngine15FontEngineCache10prevScript', value,
+      )
+
+    @prevPosition.SET
+    def _setPrevPosition(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QTextEngine::FontEngineCache::prevPosition'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prevPosition', value, int)
+      #  writes the data member int
+      #      QTextEngine::FontEngineCache::prevPosition
+      self.uglySide.call(
+          'ritual_set_11QTextEngine15FontEngineCache12prevPosition', value,
+      )
+
+    @prevLength.SET
+    def _setPrevLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextEngine::FontEngineCache::prevLength'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prevLength', value, int)
+      #  writes the data member int QTextEngine::FontEngineCache::prevLength
+      self.uglySide.call(
+          'ritual_set_11QTextEngine15FontEngineCache10prevLength', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FontEngineCache:
+      """
+      Gives a new QTextEngine::FontEngineCache made by Qt's copy constructor:
+      a C++ QTextEngine::FontEngineCache of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QTextEngine.FontEngineCache(self)
+
+    def __deepcopy__(self, memo: dict) -> FontEngineCache:
+      """As '__copy__': C++ copies a QTextEngine::FontEngineCache whole."""
+      return QTextEngine.FontEngineCache(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextEngine::FontEngineCache::FontEngineCache()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextengine-fontenginecache.html#FontEngineCache
+      """
+      #  QTextEngine::FontEngineCache::FontEngineCache()
+      self._noteCreation(QTextEngine.FontEngineCache, lambda: Rituals.call(
+          'ritual_ZN11QTextEngine15FontEngineCacheC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTextEngine.FontEngineCache) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextEngine::FontEngineCache::FontEngineCache(const
+      QTextEngine::FontEngineCache &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextengine-fontenginecache.html#FontEngineCache
+
+      Parameters
+      ----------
+
+      other : QTextEngine.FontEngineCache
+        Passed on as a value: Qt reads the C++ QTextEngine::FontEngineCache,
+        which stays Python's own.
+      """
+      #  QTextEngine::FontEngineCache::FontEngineCache(const
+      #      QTextEngine::FontEngineCache &other)
+      self._noteCreation(QTextEngine.FontEngineCache, lambda: Rituals.call(
+          'ritual_ZN11QTextEngine15FontEngineCacheC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def reset(self) -> None:
+      """
+      Calls Qt's 'void QTextEngine::FontEngineCache::reset()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextengine-fontenginecache.html#reset
+      """
+      #  void QTextEngine::FontEngineCache::reset()
+      self.uglySide.call('ritual_ZN11QTextEngine15FontEngineCache5resetEv')
 
   class ItemDecoration(CuteMixin, metaclass=MetaCute):
     """
@@ -467,23 +791,21 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QTextEngine::LayoutData that has a ritual and that
     Python can call so far, 1 name in all: 'reallocate'. It can be made from
-    Python, in 2 ways; see '__init__'. The data members of Qt's
-    QTextEngine::LayoutData that Python can read are attributes, 11 in all:
-    'items', 'allocated', 'available_glyphs', 'glyphLayout', 'used',
-    'hasBidi', 'layoutState', 'memory_on_stack', 'haveCharAttributes',
-    'currentMaxWidth', 'string'; see the section 'NAMESPACE'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QTextEngine::LayoutData that Python can read are attributes, 12 in all:
+    'items', 'allocated', 'available_glyphs', 'memory', 'glyphLayout',
+    'used', 'hasBidi', 'layoutState', 'memory_on_stack',
+    'haveCharAttributes', 'currentMaxWidth', 'string'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QTextEngine::LayoutData::LayoutData(const QString &str, void
-      **stack_memory, qsizetype mem_size)': takes a type Python has no way to
-      hand over yet.
     - Qt's 'QTextEngine::LayoutData::~LayoutData()': the destructor: Python
       removes its C++ QTextEngine::LayoutData by it, and has no other use for
       it.
-    - Qt's 'reads the data member void ** QTextEngine::LayoutData::memory':
-      gives a type Python has no way to take yet.
+    - Qt's 'writes the data member void ** QTextEngine::LayoutData::memory':
+      a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -530,6 +852,7 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     items = Field()
     allocated = Field()
     available_glyphs = Field()
+    memory = Field()
     glyphLayout = Field()
     used = Field()
     hasBidi = Field()
@@ -581,6 +904,16 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       #      QTextEngine::LayoutData::available_glyphs
       return self.uglySide.call(
           'ritual_get_11QTextEngine10LayoutData16available_glyphs',
+      )
+
+    @memory.GET
+    def _getMemory(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void ** QTextEngine::LayoutData::memory'.
+      """
+      #  reads the data member void ** QTextEngine::LayoutData::memory
+      return self.uglySide.call(
+          'ritual_get_11QTextEngine10LayoutData6memory',
       )
 
     @glyphLayout.GET
@@ -899,6 +1232,45 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
           'ritual_ZN11QTextEngine10LayoutDataC1ERKS0_', self._valueOf(other),
       ))
 
+    @overload(str, object, int)
+    def __init__(
+        self,
+        str: str,
+        stack_memory: object,
+        mem_size: int,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextEngine::LayoutData::LayoutData(const QString &str, void
+      **stack_memory, qsizetype mem_size)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextengine-layoutdata.html#LayoutData
+
+      Parameters
+      ----------
+
+      str : str
+        Passed on as it is: a QString is made of it for the call.
+
+      stack_memory : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+
+      mem_size : int
+        Passed on as it is.
+      """
+      #  QTextEngine::LayoutData::LayoutData(const QString &str, void
+      #      **stack_memory, qsizetype mem_size)
+      stack_memory = self._memoryOf(stack_memory, ctypes.c_void_p, True)
+      self._noteCreation(QTextEngine.LayoutData, lambda: Rituals.call(
+          'ritual_ZN11QTextEngine10LayoutDataC1ERK7QStringPPvx',
+          str, stack_memory[0], mem_size,
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -938,13 +1310,241 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
           'ritual_ZN11QTextEngine10LayoutData10reallocateEi', totalGlyphs,
       )
 
+  class SpecialData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QTextEngine::SpecialData: a plain Python object
+    standing in front of one C++ QTextEngine::SpecialData.
+
+    What exists
+    -----------
+
+    No function of Qt's QTextEngine::SpecialData yet. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QTextEngine::SpecialData that Python can read are attributes, 4 in all:
+    'preeditPosition', 'preeditText', 'formats', 'resolvedFormats'; see the
+    section 'NAMESPACE'.
+
+    What to expect
+    --------------
+
+    - The C++ QTextEngine::SpecialData is created at the first use, not by
+      'QTextEngine::SpecialData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - Python never removes the C++ QTextEngine::SpecialData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QTextEngine::SpecialData'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QTextEngine::SpecialData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    preeditPosition = Field()
+    preeditText = Field()
+    formats = Field()
+    resolvedFormats = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @preeditPosition.GET
+    def _getPreeditPosition(self) -> int:
+      """
+      Reads Qt's data member 'int QTextEngine::SpecialData::preeditPosition'.
+      """
+      #  reads the data member int QTextEngine::SpecialData::preeditPosition
+      return self.uglySide.call(
+          'ritual_get_11QTextEngine11SpecialData15preeditPosition',
+      )
+
+    @preeditText.GET
+    def _getPreeditText(self) -> str:
+      """
+      Reads Qt's data member 'QString QTextEngine::SpecialData::preeditText'.
+      """
+      #  reads the data member QString QTextEngine::SpecialData::preeditText
+      return self.uglySide.call(
+          'ritual_get_11QTextEngine11SpecialData11preeditText',
+      )
+
+    @formats.GET
+    def _getFormats(self) -> QList[QTextLayout.FormatRange]:
+      """
+      Reads Qt's data member 'QList<QTextLayout::FormatRange>
+      QTextEngine::SpecialData::formats' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QTextEngine::SpecialData. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QTextLayout::FormatRange>
+      #      QTextEngine::SpecialData::formats
+      address = self.uglySide.call(
+          'ritual_get_11QTextEngine11SpecialData7formats',
+      )
+      return QList[QTextLayout.FormatRange]._cuteInside(address, self)
+
+    @resolvedFormats.GET
+    def _getResolvedFormats(self) -> QList[QTextCharFormat]:
+      """
+      Reads Qt's data member 'QList<QTextCharFormat>
+      QTextEngine::SpecialData::resolvedFormats' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QTextEngine::SpecialData. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QTextCharFormat>
+      #      QTextEngine::SpecialData::resolvedFormats
+      address = self.uglySide.call(
+          'ritual_get_11QTextEngine11SpecialData15resolvedFormats',
+      )
+      from . import QTextCharFormat
+      return QList[QTextCharFormat]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @preeditPosition.SET
+    def _setPreeditPosition(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QTextEngine::SpecialData::preeditPosition'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('preeditPosition', value, int)
+      #  writes the data member int QTextEngine::SpecialData::preeditPosition
+      self.uglySide.call(
+          'ritual_set_11QTextEngine11SpecialData15preeditPosition', value,
+      )
+
+    @preeditText.SET
+    def _setPreeditText(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QTextEngine::SpecialData::preeditText'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('preeditText', value, str)
+      #  writes the data member QString QTextEngine::SpecialData::preeditText
+      self.uglySide.call(
+          'ritual_set_11QTextEngine11SpecialData11preeditText', value,
+      )
+
+    @formats.SET
+    def _setFormats(self, value: QList[QTextLayout.FormatRange]) -> None:
+      """
+      Writes Qt's data member 'QList<QTextLayout::FormatRange>
+      QTextEngine::SpecialData::formats'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QTextLayout.FormatRange](value)
+      if not isinstance(value, QList[QTextLayout.FormatRange]):
+        raise TypeException('formats', value, QList[QTextLayout.FormatRange])
+      #  writes the data member QList<QTextLayout::FormatRange>
+      #      QTextEngine::SpecialData::formats
+      self.uglySide.call(
+          'ritual_set_11QTextEngine11SpecialData7formats',
+          self._valueOf(value),
+      )
+
+    @resolvedFormats.SET
+    def _setResolvedFormats(self, value: QList[QTextCharFormat]) -> None:
+      """
+      Writes Qt's data member 'QList<QTextCharFormat>
+      QTextEngine::SpecialData::resolvedFormats'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QTextCharFormat
+      if isinstance(value, (list, tuple)):
+        value = QList[QTextCharFormat](value)
+      if not isinstance(value, QList[QTextCharFormat]):
+        raise TypeException('resolvedFormats', value, QList[QTextCharFormat])
+      #  writes the data member QList<QTextCharFormat>
+      #      QTextEngine::SpecialData::resolvedFormats
+      self.uglySide.call(
+          'ritual_set_11QTextEngine11SpecialData15resolvedFormats',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextEngine::SpecialData::SpecialData()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextengine-specialdata.html#SpecialData
+      """
+      #  QTextEngine::SpecialData::SpecialData()
+      self._noteCreation(QTextEngine.SpecialData, lambda: Rituals.call(
+          'ritual_ZN11QTextEngine11SpecialDataC1Ev',
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(int, list)
-  def bidiReorder(numRuns: int, levels: list) -> int:
+  @overload(int, object)
+  def bidiReorder(numRuns: int, levels: object) -> int:
     """
     Calls Qt's 'void QTextEngine::bidiReorder(int numRuns, const quint8
     *levels, int *visualOrder)'.
@@ -957,9 +1557,12 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     numRuns : int
       Passed on as it is.
 
-    levels : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    levels : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -969,11 +1572,11 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextEngine::bidiReorder(int numRuns, const quint8 *levels, int
     #      *visualOrder)
-    levels = (ctypes.c_ubyte * len(levels))(*levels)
+    levels = CuteMixin._memoryOf(levels, ctypes.c_ubyte, False)
     visualOrder = ctypes.c_int()
     Rituals.call(
         'ritual_ZN11QTextEngine11bidiReorderEiPKhPi',
-        numRuns, ctypes.addressof(levels), ctypes.addressof(visualOrder),
+        numRuns, levels[0], ctypes.addressof(visualOrder),
     )
     return visualOrder.value
 
@@ -1019,6 +1622,7 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   lines = Field()
+  feCache = Field()
   text = Field()
   fnt = Field()
   rawFont = Field()
@@ -1035,9 +1639,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   delayDecorations = Field()
   useRawFont = Field()
   layoutData = Field()
-  underlineList = Field()
-  strikeOutList = Field()
-  overlineList = Field()
+  specialData = Field()
+  buffer = Field()
 
   #  Virtual Variables
 
@@ -1056,6 +1659,18 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_11QTextEngine5lines')
     from . import QScriptLine
     return QList[QScriptLine]._cuteInside(address, self)
+
+  @feCache.GET
+  def _getFeCache(self) -> FontEngineCache:
+    """
+    Reads Qt's data member 'QTextEngine::FontEngineCache
+    QTextEngine::feCache' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTextEngine. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member FontEngineCache QTextEngine::feCache
+    address = self.uglySide.call('ritual_get_11QTextEngine7feCache')
+    return QTextEngine.FontEngineCache._cuteInside(address, self)
 
   @text.GET
   def _getText(self) -> str:
@@ -1215,41 +1830,23 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_11QTextEngine10layoutData')
     return QTextEngine.LayoutData._cuteAt(address)
 
-  @underlineList.GET
-  def _getUnderlineList(self) -> QList[ItemDecoration]:
+  @specialData.GET
+  def _getSpecialData(self) -> Optional[SpecialData]:
     """
-    Reads Qt's data member 'QTextEngine::ItemDecorationList
-    QTextEngine::underlineList' in place: what it gives stands for the member
-    itself, and a change made through it changes this QTextEngine. It keeps
-    this object alive while it is held.
+    Reads Qt's data member 'QTextEngine::SpecialData *
+    QTextEngine::specialData'.
     """
-    #  reads the data member ItemDecorationList QTextEngine::underlineList
-    address = self.uglySide.call('ritual_get_11QTextEngine13underlineList')
-    return QList[QTextEngine.ItemDecoration]._cuteInside(address, self)
+    #  reads the data member SpecialData * QTextEngine::specialData
+    address = self.uglySide.call('ritual_get_11QTextEngine11specialData')
+    return QTextEngine.SpecialData._cuteAt(address)
 
-  @strikeOutList.GET
-  def _getStrikeOutList(self) -> QList[ItemDecoration]:
+  @buffer.GET
+  def _getBuffer(self) -> Optional[int]:
     """
-    Reads Qt's data member 'QTextEngine::ItemDecorationList
-    QTextEngine::strikeOutList' in place: what it gives stands for the member
-    itself, and a change made through it changes this QTextEngine. It keeps
-    this object alive while it is held.
+    Reads Qt's data member 'hb_buffer_t * QTextEngine::buffer'.
     """
-    #  reads the data member ItemDecorationList QTextEngine::strikeOutList
-    address = self.uglySide.call('ritual_get_11QTextEngine13strikeOutList')
-    return QList[QTextEngine.ItemDecoration]._cuteInside(address, self)
-
-  @overlineList.GET
-  def _getOverlineList(self) -> QList[ItemDecoration]:
-    """
-    Reads Qt's data member 'QTextEngine::ItemDecorationList
-    QTextEngine::overlineList' in place: what it gives stands for the member
-    itself, and a change made through it changes this QTextEngine. It keeps
-    this object alive while it is held.
-    """
-    #  reads the data member ItemDecorationList QTextEngine::overlineList
-    address = self.uglySide.call('ritual_get_11QTextEngine12overlineList')
-    return QList[QTextEngine.ItemDecoration]._cuteInside(address, self)
+    #  reads the data member hb_buffer_t * QTextEngine::buffer
+    return self.uglySide.call('ritual_get_11QTextEngine6buffer')
 
   def isRightToLeft(self) -> bool:
     """
@@ -1929,6 +2526,20 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
         'ritual_set_11QTextEngine5lines', self._valueOf(value),
     )
 
+  @feCache.SET
+  def _setFeCache(self, value: FontEngineCache) -> None:
+    """
+    Writes Qt's data member 'QTextEngine::FontEngineCache
+    QTextEngine::feCache'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, QTextEngine.FontEngineCache):
+      raise TypeException('feCache', value, QTextEngine.FontEngineCache)
+    #  writes the data member FontEngineCache QTextEngine::feCache
+    self.uglySide.call(
+        'ritual_set_11QTextEngine7feCache', self._valueOf(value),
+    )
+
   @text.SET
   def _setText(self, value: str) -> None:
     """
@@ -2128,55 +2739,19 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
         'ritual_set_11QTextEngine10layoutData', self._addressOf(value),
     )
 
-  @underlineList.SET
-  def _setUnderlineList(self, value: QList[ItemDecoration]) -> None:
+  @specialData.SET
+  def _setSpecialData(self, value: SpecialData) -> None:
     """
-    Writes Qt's data member 'QTextEngine::ItemDecorationList
-    QTextEngine::underlineList'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QTextEngine.ItemDecoration](value)
-    if not isinstance(value, QList[QTextEngine.ItemDecoration]):
-      raise TypeException(
-          'underlineList', value, QList[QTextEngine.ItemDecoration])
-    #  writes the data member ItemDecorationList QTextEngine::underlineList
-    self.uglySide.call(
-        'ritual_set_11QTextEngine13underlineList', self._valueOf(value),
-    )
-
-  @strikeOutList.SET
-  def _setStrikeOutList(self, value: QList[ItemDecoration]) -> None:
-    """
-    Writes Qt's data member 'QTextEngine::ItemDecorationList
-    QTextEngine::strikeOutList'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QTextEngine.ItemDecoration](value)
-    if not isinstance(value, QList[QTextEngine.ItemDecoration]):
-      raise TypeException(
-          'strikeOutList', value, QList[QTextEngine.ItemDecoration])
-    #  writes the data member ItemDecorationList QTextEngine::strikeOutList
-    self.uglySide.call(
-        'ritual_set_11QTextEngine13strikeOutList', self._valueOf(value),
-    )
-
-  @overlineList.SET
-  def _setOverlineList(self, value: QList[ItemDecoration]) -> None:
-    """
-    Writes Qt's data member 'QTextEngine::ItemDecorationList
-    QTextEngine::overlineList'. Anything but what the member holds is refused
+    Writes Qt's data member 'QTextEngine::SpecialData *
+    QTextEngine::specialData'. Anything but what the member holds is refused
     with 'TypeException'.
     """
-    if isinstance(value, (list, tuple)):
-      value = QList[QTextEngine.ItemDecoration](value)
-    if not isinstance(value, QList[QTextEngine.ItemDecoration]):
+    if not isinstance(value, (QTextEngine.SpecialData, NoneType)):
       raise TypeException(
-          'overlineList', value, QList[QTextEngine.ItemDecoration])
-    #  writes the data member ItemDecorationList QTextEngine::overlineList
+          'specialData', value, QTextEngine.SpecialData, NoneType)
+    #  writes the data member SpecialData * QTextEngine::specialData
     self.uglySide.call(
-        'ritual_set_11QTextEngine12overlineList', self._valueOf(value),
+        'ritual_set_11QTextEngine11specialData', self._addressOf(value),
     )
 
   @overload(int, str)
@@ -2807,19 +3382,21 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     #  void QTextEngine::adjustUnderlines()
     self.uglySide.call('ritual_ZN11QTextEngine16adjustUnderlinesEv')
 
-  @overload(QPainter, QList[ItemDecoration])
-  @overload(NoneType, QList[ItemDecoration])
-  def drawItemDecorationList(
+  @overload(QPainter, QLineF, int)
+  @overload(QPainter, QLineF, NoneType)
+  @overload(NoneType, QLineF, int)
+  @overload(NoneType, QLineF, NoneType)
+  def addItemDecoration(
       self,
       painter: Optional[QPainter],
-      decorationList: QList[ItemDecoration],
+      line: QLineF,
+      decorationList: Optional[int],
   ) -> None:
     """
-    Calls Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter,
-    const ItemDecorationList &decorationList)'.
+    Calls Qt's 'void QTextEngine::addItemDecoration(QPainter *painter, const
+    QLineF &line, ItemDecorationList *decorationList)'.
 
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtextengine.html#drawItemDecorationList
+    Qt's own words: https://doc.qt.io/qt-6/qtextengine.html#addItemDecoration
 
     Parameters
     ----------
@@ -2828,17 +3405,21 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    decorationList : QList[ItemDecoration]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+    line : QLineF
+      Passed on as a value: Qt reads the C++ QLineF, which stays Python's
+      own.
+
+    decorationList : Optional[int]
+      The address of a 'QTextEngine::ItemDecorationList', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    #  void QTextEngine::drawItemDecorationList(QPainter *painter, const
-    #      ItemDecorationList &decorationList)
+    #  void QTextEngine::addItemDecoration(QPainter *painter, const QLineF
+    #      &line, ItemDecorationList *decorationList)
     self.uglySide.call(
-        'ritual_ZN11QTextEngine22drawItemDecorationListEP8QPainterRK5QListI'
-        'NS_14ItemDecorationEE',
-        self._addressOf(painter), self._valueOf(decorationList),
+        'ritual_ZN11QTextEngine17addItemDecorationEP8QPainterRK6QLineFP5QLi'
+        'stINS_14ItemDecorationEE',
+        self._addressOf(painter), self._valueOf(line), decorationList,
     )
 
   def addRequiredBoundaries(self) -> None:
@@ -2953,17 +3534,19 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     return given, logClusters.value, start.value
 
   @staticmethod
-  def addItemDecoration(*__, **_) -> Never:
+  def drawItemDecorationList(*__, **_) -> Never:
     """
-    Qt's 'void QTextEngine::addItemDecoration(QPainter *painter, const QLineF
-    &line, ItemDecorationList *decorationList)': names
-    'QTextEngine::ItemDecorationList', which has no cute class yet.
+    Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter, const
+    ItemDecorationList &decorationList)': names a list of
+    'QTextEngine::ItemDecoration', whose class has no rituals of that list,
+    so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
-        "'QTextEngine.addItemDecoration' has no cute function yet. Qt's "
-        "'void QTextEngine::addItemDecoration(QPainter *painter, const "
-        "QLineF &line, ItemDecorationList *decorationList)': names "
-        "'QTextEngine::ItemDecorationList', which has no cute class yet.")
+        "'QTextEngine.drawItemDecorationList' has no cute function yet. "
+        "Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter, "
+        "const ItemDecorationList &decorationList)': names a list of "
+        "'QTextEngine::ItemDecoration', whose class has no rituals of that "
+        "list, so its cute class makes no kind of list of it.")
 
   @staticmethod
   def insertionPointsForLine(*__, **_) -> Never:

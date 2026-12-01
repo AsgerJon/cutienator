@@ -12,6 +12,7 @@ QHttp2Connection binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -55,17 +56,18 @@ class QHttp2Connection(QObject):
   -----------
 
   Every function of Qt's QHttp2Connection that has a ritual and that Python
-  can call so far, 63 names in all: 'metaObject', 'tr',
+  can call so far, 64 names in all: 'metaObject', 'tr',
   'createUpgradedConnection', 'createDirectConnection',
   'createDirectServerConnection', 'getStream', 'promisedStream', 'close',
-  'isGoingAway', 'maxConcurrentStreams', 'peerMaxConcurrentStreams',
-  'maxHeaderListSize', 'isUpgradedConnection', 'newIncomingStream',
-  'newPromisedStream', 'errorReceived', 'connectionClosed',
-  'settingsFrameReceived', 'pingFrameReceived', 'errorOccurred',
-  'receivedGOAWAY', 'receivedEND_STREAM', 'incomingStreamErrorOccured',
-  'sendPing', 'handleReadyRead', 'handleConnectionClosure', 'getSocket',
-  'createStreamInternal_impl', 'isInvalidStream', 'streamWasResetLocally',
-  'streamIsIgnored', 'connectionError', 'setH2Configuration', 'closeSession',
+  'isGoingAway', 'lastGoAwayStreamID', 'maxConcurrentStreams',
+  'peerMaxConcurrentStreams', 'maxHeaderListSize', 'isUpgradedConnection',
+  'newIncomingStream', 'newPromisedStream', 'errorReceived',
+  'connectionClosed', 'settingsFrameReceived', 'pingFrameReceived',
+  'errorOccurred', 'receivedGOAWAY', 'receivedEND_STREAM',
+  'incomingStreamErrorOccured', 'sendPing', 'handleReadyRead',
+  'handleConnectionClosure', 'getSocket', 'createStreamInternal_impl',
+  'isInvalidStream', 'streamWasResetLocally', 'streamIsIgnored',
+  'connectionError', 'setH2Configuration', 'closeSession',
   'registerStreamAsResetLocally', 'numActiveStreamsImpl',
   'numActiveRemoteStreams', 'numActiveLocalStreams', 'sendClientPreface',
   'sendSETTINGS', 'sendServerPreface', 'serverCheckClientPreface',
@@ -78,17 +80,18 @@ class QHttp2Connection(QObject):
   'handleCONTINUATION', 'handleContinuedHEADERS', 'validateHeaderListSize',
   'acceptSetting', 'readClientPreface'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QHttp2Connection that Python can
-  read are attributes, 27 in all: 'waitingForSettingsACK', 'm_config',
-  'm_resetStreamIDs', 'm_nextStreamID', 'maxFrameSize', 'frameReader',
-  'inboundFrame', 'frameWriter', 'continuationExpected', 'm_headerBlockSize',
-  'm_peerMaxConcurrentStreams', 'm_maxConcurrentStreams',
-  'maxSessionReceiveWindowSize', 'sessionReceiveWindowSize',
-  'streamInitialReceiveWindowSize', 'sessionSendWindowSize',
-  'streamInitialSendWindowSize', 'm_maxHeaderListSize',
-  'm_upgradedConnection', 'm_goingAway', 'pushPromiseEnabled',
-  'm_lastIncomingStreamID', 'm_lastStreamToProcess', 'm_goawayGraceTimer',
-  'm_connectionAborted', 'm_prefaceSent', 'm_waitingForClientPreface'; see
-  the section 'NAMESPACE'.
+  read are attributes, 30 in all: 'waitingForSettingsACK', 'm_config',
+  'm_resetStreamIDs', 'm_lastPingSignature', 'm_nextStreamID',
+  'maxFrameSize', 'frameReader', 'inboundFrame', 'frameWriter',
+  'continuationExpected', 'm_headerBlockSize', 'm_peerMaxConcurrentStreams',
+  'm_maxConcurrentStreams', 'maxSessionReceiveWindowSize',
+  'sessionReceiveWindowSize', 'streamInitialReceiveWindowSize',
+  'sessionSendWindowSize', 'streamInitialSendWindowSize',
+  'm_maxHeaderListSize', 'm_upgradedConnection', 'm_goingAway',
+  'pushPromiseEnabled', 'm_lastIncomingStreamID', 'm_lastStreamToProcess',
+  'm_goawayGraceTimer', 'm_lastGoAwayLastStreamID', 'm_connectionAborted',
+  'm_gracefulShutdownState', 'm_prefaceSent', 'm_waitingForClientPreface';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,15 +108,15 @@ class QHttp2Connection(QObject):
   - Qt's 'QH2Expected<QHttp2Stream *, CreateStreamError>
     QHttp2Connection::createStream(QHttp2Stream::Configuration config)':
     gives a type Python has no way to take yet.
-  - Qt's 'std::optional<quint32> QHttp2Connection::lastGoAwayStreamID()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QH2Expected<QHttp2Stream *, QHttp2Connection::CreateStreamError>
     QHttp2Connection::createLocalStreamInternal(QHttp2Stream::Configuration
     a0)': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member GracefulShutdownState
-    QHttp2Connection::m_gracefulShutdownState': gives the enum
-    'QHttp2Connection::GracefulShutdownState', whose class cannot be named
-    here.
+  - Qt's 'writes the data member std::optional<QByteArray>
+    QHttp2Connection::m_lastPingSignature': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member std::optional<quint32>
+    QHttp2Connection::m_lastGoAwayLastStreamID': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -135,8 +138,8 @@ class QHttp2Connection(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHttp2Connection that has no cute function yet,
-    'createLocalStreamInternal', 'createStream', 'lastGoAwayStreamID', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'createLocalStreamInternal', 'createStream', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttp2Connection, each a class in here as in
@@ -154,6 +157,18 @@ class QHttp2Connection(QObject):
     ReceivedGOAWAY = Kee[int](2)
     UnknownError = Kee[int](3)
 
+  class GracefulShutdownState(CuteNum, scoped=True):
+    """
+    The enum 'QHttp2Connection::GracefulShutdownState' of Qt, with the 4
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    NULL = Kee[int](0)
+    AwaitingPriorPing = Kee[int](1)
+    AwaitingShutdownPing = Kee[int](2)
+    FinalGOAWAYSent = Kee[int](3)
+
   class PingState(CuteNum, scoped=True):
     """
     The enum 'QHttp2Connection::PingState' of Qt, with the 4 names Qt gives
@@ -165,6 +180,16 @@ class QHttp2Connection(QObject):
     PongSignatureIdentical = Kee[int](1)
     PongSignatureChanged = Kee[int](2)
     PongNoPingSent = Kee[int](3)
+
+  class Type(CuteNum, scoped=True):
+    """
+    The enum 'QHttp2Connection::Type' of Qt, with the 2 names Qt gives in it.
+    C++ keeps these names inside the enum, so the class that holds the enum
+    does not have them.
+    """
+
+    Client = Kee[int](0)
+    Server = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,6 +372,14 @@ class QHttp2Connection(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttp2Connection'
+  #  The signals Qt declares in QHttp2Connection, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'newIncomingStream', 'newPromisedStream', 'errorReceived',
+      'connectionClosed', 'settingsFrameReceived', 'pingFrameReceived',
+      'errorOccurred', 'receivedGOAWAY', 'receivedEND_STREAM',
+      'incomingStreamErrorOccured',
+  )
 
   #  A C++ QHttp2Connection Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -366,6 +399,7 @@ class QHttp2Connection(QObject):
   waitingForSettingsACK = Field()
   m_config = Field()
   m_resetStreamIDs = Field()
+  m_lastPingSignature = Field()
   m_nextStreamID = Field()
   maxFrameSize = Field()
   frameReader = Field()
@@ -387,7 +421,9 @@ class QHttp2Connection(QObject):
   m_lastIncomingStreamID = Field()
   m_lastStreamToProcess = Field()
   m_goawayGraceTimer = Field()
+  m_lastGoAwayLastStreamID = Field()
   m_connectionAborted = Field()
+  m_gracefulShutdownState = Field()
   m_prefaceSent = Field()
   m_waitingForClientPreface = Field()
 
@@ -434,6 +470,22 @@ class QHttp2Connection(QObject):
         'ritual_get_16QHttp2Connection16m_resetStreamIDs',
     )
     return QList['quint32']._cuteInside(address, self)
+
+  @m_lastPingSignature.GET
+  def _getM_lastPingSignature(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'std::optional<QByteArray>
+    QHttp2Connection::m_lastPingSignature'.
+    """
+    #  reads the data member std::optional<QByteArray>
+    #      QHttp2Connection::m_lastPingSignature
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection19m_lastPingSignature',
+    )
+    if address is None:
+      return None
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @m_nextStreamID.GET
   def _getM_nextStreamID(self) -> int:
@@ -671,6 +723,22 @@ class QHttp2Connection(QObject):
     from ..QtCore import QDeadlineTimer
     return QDeadlineTimer._cuteInside(address, self)
 
+  @m_lastGoAwayLastStreamID.GET
+  def _getM_lastGoAwayLastStreamID(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<quint32>
+    QHttp2Connection::m_lastGoAwayLastStreamID'.
+    """
+    #  reads the data member std::optional<quint32>
+    #      QHttp2Connection::m_lastGoAwayLastStreamID
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection24m_lastGoAwayLastStreamID',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
+
   @m_connectionAborted.GET
   def _getM_connectionAborted(self) -> bool:
     """
@@ -680,6 +748,18 @@ class QHttp2Connection(QObject):
     return self.uglySide.call(
         'ritual_get_16QHttp2Connection19m_connectionAborted',
     )
+
+  @m_gracefulShutdownState.GET
+  def _getM_gracefulShutdownState(self) -> GracefulShutdownState:
+    """
+    Reads Qt's data member 'QHttp2Connection::GracefulShutdownState
+    QHttp2Connection::m_gracefulShutdownState'.
+    """
+    #  reads the data member GracefulShutdownState
+    #      QHttp2Connection::m_gracefulShutdownState
+    return QHttp2Connection.GracefulShutdownState(self.uglySide.call(
+        'ritual_get_16QHttp2Connection23m_gracefulShutdownState',
+    ))
 
   @m_prefaceSent.GET
   def _getM_prefaceSent(self) -> bool:
@@ -785,6 +865,29 @@ class QHttp2Connection(QObject):
     """
     #  bool QHttp2Connection::isGoingAway() const
     return self.uglySide.call('ritual_ZNK16QHttp2Connection11isGoingAwayEv')
+
+  def lastGoAwayStreamID(self) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<quint32> QHttp2Connection::lastGoAwayStreamID()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttp2connection.html#lastGoAwayStreamID
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<quint32> QHttp2Connection::lastGoAwayStreamID() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QHttp2Connection18lastGoAwayStreamIDEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
 
   def maxConcurrentStreams(self) -> int:
     """
@@ -1269,6 +1372,26 @@ class QHttp2Connection(QObject):
     #  writes the data member bool QHttp2Connection::m_connectionAborted
     self.uglySide.call(
         'ritual_set_16QHttp2Connection19m_connectionAborted', value,
+    )
+
+  @m_gracefulShutdownState.SET
+  def _setM_gracefulShutdownState(
+      self,
+      value: GracefulShutdownState,
+  ) -> None:
+    """
+    Writes Qt's data member 'QHttp2Connection::GracefulShutdownState
+    QHttp2Connection::m_gracefulShutdownState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttp2Connection.GracefulShutdownState):
+      raise TypeException(
+          'm_gracefulShutdownState', value, QHttp2Connection.GracefulShutdownState)
+    #  writes the data member GracefulShutdownState
+    #      QHttp2Connection::m_gracefulShutdownState
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection23m_gracefulShutdownState',
+        value.value,
     )
 
   @m_prefaceSent.SET
@@ -2159,15 +2282,3 @@ class QHttp2Connection(QObject):
         "to take yet. Qt's 'QH2Expected<QHttp2Stream *, CreateStreamError> "
         "QHttp2Connection::createStream(QHttp2Stream::Configuration "
         "config)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def lastGoAwayStreamID(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<quint32> QHttp2Connection::lastGoAwayStreamID()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttp2Connection.lastGoAwayStreamID' has no cute function yet. "
-        "Qt's 'std::optional<quint32> "
-        "QHttp2Connection::lastGoAwayStreamID() const': gives a type Python "
-        "has no way to take yet.")

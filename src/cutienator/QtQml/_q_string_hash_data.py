@@ -12,17 +12,29 @@ QStringHashData binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QStringHashNode
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QStringHashNode = WAIT['QStringHashNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStringHashData(CuteMixin, metaclass=MetaCute):
@@ -34,21 +46,20 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringHashData that has a ritual and that Python
-  can call so far, 2 names in all: 'rehashToBits', 'rehashToSize'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QStringHashData that Python can read are attributes, 3 in all:
-  'numBuckets', 'size', 'numBits'; see the section 'NAMESPACE'.
+  can call so far, 3 names in all: 'rehashToBits', 'rehashToSize',
+  'rehashNode'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QStringHashData that Python can read are attributes, 4
+  in all: 'buckets', 'numBuckets', 'size', 'numBits'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QStringHashData::~QStringHashData()': the destructor: Python never
     removes a C++ QStringHashData.
-  - Qt's 'void QStringHashData::rehashNode(QStringHashNode **newBuckets, int
-    nb, QStringHashNode *node)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'reads the data member QStringHashNode ** QStringHashData::buckets':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QStringHashNode **
+    QStringHashData::buckets': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -66,9 +77,6 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStringHashData.
-  - Each name of Qt's QStringHashData that has no cute function yet,
-    'rehashNode', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +101,7 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  buckets = Field()
   numBuckets = Field()
   size = Field()
   numBits = Field()
@@ -102,6 +111,14 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buckets.GET
+  def _getBuckets(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QStringHashNode ** QStringHashData::buckets'.
+    """
+    #  reads the data member QStringHashNode ** QStringHashData::buckets
+    return self.uglySide.call('ritual_get_15QStringHashData7buckets')
 
   @numBuckets.GET
   def _getNumBuckets(self) -> int:
@@ -242,15 +259,41 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
     #  void QStringHashData::rehashToSize(int size)
     self.uglySide.call('ritual_ZN15QStringHashData12rehashToSizeEi', size)
 
-  @staticmethod
-  def rehashNode(*__, **_) -> Never:
+  @overload(object, int, QStringHashNode)
+  @overload(object, int, NoneType)
+  def rehashNode(
+      self,
+      newBuckets: object,
+      nb: int,
+      node: Optional[QStringHashNode],
+  ) -> None:
     """
-    Qt's 'void QStringHashData::rehashNode(QStringHashNode **newBuckets, int
-    nb, QStringHashNode *node)': takes a type Python has no way to hand over
-    yet.
+    Calls Qt's 'void QStringHashData::rehashNode(QStringHashNode
+    **newBuckets, int nb, QStringHashNode *node)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringhashdata.html#rehashNode
+
+    Parameters
+    ----------
+
+    newBuckets : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    nb : int
+      Passed on as it is.
+
+    node : Optional[QStringHashNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QStringHashData.rehashNode' has no cute function yet. Qt's 'void "
-        "QStringHashData::rehashNode(QStringHashNode **newBuckets, int nb, "
-        "QStringHashNode *node)': takes a type Python has no way to hand "
-        "over yet.")
+    #  void QStringHashData::rehashNode(QStringHashNode **newBuckets, int nb,
+    #      QStringHashNode *node)
+    newBuckets = self._memoryOf(newBuckets, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN15QStringHashData10rehashNodeEPP15QStringHashNodeiS1_',
+        newBuckets[0], nb, self._addressOf(node),
+    )

@@ -141,6 +141,12 @@ class QBarCategoryAxis(QAbstractAxis):
   __qt_class__ = 'QBarCategoryAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QBarCategoryAxis, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'categoriesChanged', 'minChanged', 'maxChanged', 'rangeChanged',
+      'countChanged',
+  )
 
   #  What C++ makes a QBarCategoryAxis of, unasked, where a QBarCategoryAxis
   #  is taken: the one argument of each constructor Qt does not declare

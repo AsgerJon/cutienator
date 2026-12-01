@@ -58,20 +58,20 @@ class QAbstractSocketEngine(QObject):
   -----------
 
   Every function of Qt's QAbstractSocketEngine that has a ritual and that
-  Python can call so far, 58 names in all: 'metaObject', 'initialize',
+  Python can call so far, 60 names in all: 'metaObject', 'initialize',
   'socketDescriptor', 'isValid', 'connectToHost', 'connectToHostByName',
-  'bind', 'listen', 'accept', 'close', 'bytesAvailable', 'write',
+  'bind', 'listen', 'accept', 'close', 'bytesAvailable', 'read', 'write',
   'joinMulticastGroup', 'leaveMulticastGroup', 'multicastInterface',
   'setMulticastInterface', 'hasPendingDatagrams', 'pendingDatagramSize',
-  'writeDatagram', 'bytesToWrite', 'option', 'setOption', 'waitForRead',
-  'waitForWrite', 'waitForReadOrWrite', 'error', 'errorString', 'state',
-  'socketType', 'protocol', 'localAddress', 'localPort', 'peerAddress',
-  'peerPort', 'inboundStreamCount', 'outboundStreamCount',
-  'isReadNotificationEnabled', 'setReadNotificationEnabled',
-  'isWriteNotificationEnabled', 'setWriteNotificationEnabled',
-  'isExceptionNotificationEnabled', 'setExceptionNotificationEnabled',
-  'readNotification', 'writeNotification', 'closeNotification',
-  'exceptionNotification', 'connectionNotification',
+  'readDatagram', 'writeDatagram', 'bytesToWrite', 'option', 'setOption',
+  'waitForRead', 'waitForWrite', 'waitForReadOrWrite', 'error',
+  'errorString', 'state', 'socketType', 'protocol', 'localAddress',
+  'localPort', 'peerAddress', 'peerPort', 'inboundStreamCount',
+  'outboundStreamCount', 'isReadNotificationEnabled',
+  'setReadNotificationEnabled', 'isWriteNotificationEnabled',
+  'setWriteNotificationEnabled', 'isExceptionNotificationEnabled',
+  'setExceptionNotificationEnabled', 'readNotification', 'writeNotification',
+  'closeNotification', 'exceptionNotification', 'connectionNotification',
   'proxyAuthenticationRequired', 'setReceiver', 'setError', 'setState',
   'setSocketType', 'setProtocol', 'setLocalAddress', 'setLocalPort',
   'setPeerAddress', 'setPeerPort', 'd_func'. None can be made from Python:
@@ -84,13 +84,6 @@ class QAbstractSocketEngine(QObject):
     Qt's own inner workings.
   - Qt's 'int QAbstractSocketEngine::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-  - Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
-    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
   - Qt's 'const QAbstractSocketEnginePrivate *QAbstractSocketEngine::d_func()
     const': takes in Python what 'QAbstractSocketEnginePrivate
     *QAbstractSocketEngine::d_func()' takes.
@@ -119,8 +112,8 @@ class QAbstractSocketEngine(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractSocketEngine that has no cute function yet,
-    '__init__', 'createSocketEngine', 'read', 'readDatagram', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createSocketEngine', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractSocketEngine, each a class in here
@@ -1331,6 +1324,33 @@ class QAbstractSocketEngine(QObject):
     #  void QAbstractSocketEngine::close()
     self.uglySide.call('ritual_ZN21QAbstractSocketEngine5closeEv')
 
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QAbstractSocketEngine::read(char *data, qint64
+    maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN21QAbstractSocketEngine4readEPcx', data[0], maxlen,
+    )
+
   @overload(bytes)
   def write(self, data: bytes) -> int:
     """
@@ -1413,6 +1433,55 @@ class QAbstractSocketEngine(QObject):
         'ritual_ZN21QAbstractSocketEngine19leaveMulticastGroupERK12QHostAdd'
         'ressRK17QNetworkInterface',
         self._valueOf(groupAddress), self._valueOf(iface),
+    )
+
+  @overload(object, int)
+  @overload(object, int, QIpPacketHeader)
+  @overload(object, int, NoneType)
+  @overload(object, int, QIpPacketHeader, PacketHeaderOptions)
+  @overload(object, int, NoneType, PacketHeaderOptions)
+  def readDatagram(
+      self,
+      data: object,
+      maxlen: int,
+      header: Optional[QIpPacketHeader] = None,
+      a3: PacketHeaderOptions = PacketHeaderOptions.WantNone,
+  ) -> int:
+    """
+    Calls Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
+    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractsocketengine.html#readDatagram
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+
+    header : Optional[QIpPacketHeader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    a3 : PacketHeaderOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      PacketHeaderOptions.WantNone.
+    """
+    #  qint64 QAbstractSocketEngine::readDatagram(char *data, qint64 maxlen,
+    #      QIpPacketHeader *header, PacketHeaderOptions a3)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN21QAbstractSocketEngine12readDatagramEPcxP15QIpPacketHead'
+        'er6QFlagsINS_18PacketHeaderOptionEE',
+        data[0], maxlen, self._addressOf(header), a3.value,
     )
 
   @overload(bytes, QIpPacketHeader)
@@ -1693,31 +1762,3 @@ class QAbstractSocketEngine(QObject):
         "socketDescriptor, QObject *parent)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
         "file: use of undeclared identifier 'socketHandlers'.")
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
-    """
-    raise NotImplementedError(
-        "'QAbstractSocketEngine.read' has no cute function yet. Qt's "
-        "'qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)': "
-        "takes the address of numbers Qt writes, 'char', and Python cannot "
-        "know how many Qt writes there.")
-
-  @staticmethod
-  def readDatagram(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
-    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-    """
-    raise NotImplementedError(
-        "'QAbstractSocketEngine.readDatagram' has no cute function yet. "
-        "Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, "
-        "qint64 maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)': "
-        "takes the address of numbers Qt writes, 'char', and Python cannot "
-        "know how many Qt writes there.")

@@ -174,6 +174,15 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickItem'
+  #  The signals Qt declares in QWaylandQuickItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'surfaceChanged', 'compositorChanged', 'paintEnabledChanged',
+      'touchEventsEnabledChanged', 'originChanged', 'surfaceDestroyed',
+      'inputEventsEnabledChanged', 'focusOnClickChanged', 'mouseMove',
+      'mouseRelease', 'subsurfaceHandlerChanged', 'outputChanged',
+      'bufferLockedChanged', 'allowDiscardFrontBufferChanged',
+  )
 
   #  What C++ makes a QWaylandQuickItem of, unasked, where a
   #  QWaylandQuickItem is taken: the one argument of each constructor Qt does

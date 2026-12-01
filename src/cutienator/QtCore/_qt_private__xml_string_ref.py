@@ -50,36 +50,39 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::XmlStringRef that has a ritual and that
-  Python can call so far, 15 names in all: 'clear', 'view', 'isEmpty',
-  'isNull', 'toString', 'sliced', 'size', 'empty', '__eq__', '__ne__',
-  '__le__', '__ge__', '__lt__', '__gt__', 'verify'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's
-  QtPrivate::XmlStringRef that Python can read are attributes, 3 in all:
-  'm_string', 'm_pos', 'm_size'; see the section 'NAMESPACE'.
+  Python can call so far, 20 names in all: 'clear', 'view', 'isEmpty',
+  'isNull', 'toString', 'sliced', 'data', 'size', 'empty', 'begin', 'end',
+  'cbegin', 'cend', '__eq__', '__ne__', '__le__', '__ge__', '__lt__',
+  '__gt__', 'verify'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QtPrivate::XmlStringRef that Python can read are
+  attributes, 3 in all: 'm_string', 'm_pos', 'm_size'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlString QtPrivate::XmlStringRef::operator QXmlString() const':
     an operator Python has no name for.
-  - Qt's 'const_pointer QtPrivate::XmlStringRef::data() const': gives
-    'value_type', which has no cute class yet.
-  - Qt's 'const_iterator QtPrivate::XmlStringRef::begin() const': gives
-    'value_type', which has no cute class yet.
-  - Qt's 'const_iterator QtPrivate::XmlStringRef::end() const': gives
-    'value_type', which has no cute class yet.
-  - Qt's 'const_iterator QtPrivate::XmlStringRef::cbegin() const': gives
-    'value_type', which has no cute class yet.
-  - Qt's 'const_iterator QtPrivate::XmlStringRef::cend() const': gives
-    'value_type', which has no cute class yet.
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rbegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rend() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crbegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crend() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'bool operator==(QStringView lhs, const XmlStringRef &rhs)': takes
     in Python what 'bool operator==(const XmlStringRef &lhs, QStringView
     rhs)' takes.
@@ -115,9 +118,8 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   - A function giving a QtPrivate::XmlStringRef back gives a copy the ritual
     made for Python, in a new cute QtPrivate::XmlStringRef.
   - Each name of Qt's QtPrivate::XmlStringRef that has no cute function yet,
-    'begin', 'cbegin', 'cend', 'crbegin', 'crend', 'data', 'end', 'rbegin',
-    'rend', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,6 +305,22 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     )
     return XmlStringRef._cuteOwning(address)
 
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_pointer QtPrivate::XmlStringRef::data() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::XmlStringRef::const_pointer',
+      as a number; None when Qt gave back no address.
+    """
+    #  const_pointer QtPrivate::XmlStringRef::data() const
+    return self.uglySide.call('ritual_ZNK9QtPrivate12XmlStringRef4dataEv')
+
   def size(self) -> int:
     """
     Calls Qt's 'qsizetype QtPrivate::XmlStringRef::size() const'.
@@ -320,6 +338,70 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  bool QtPrivate::XmlStringRef::empty() const
     return self.uglySide.call('ritual_ZNK9QtPrivate12XmlStringRef5emptyEv')
+
+  def begin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QtPrivate::XmlStringRef::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#begin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::XmlStringRef::const_iterator',
+      as a number; None when Qt gave back no address.
+    """
+    #  const_iterator QtPrivate::XmlStringRef::begin() const
+    return self.uglySide.call('ritual_ZNK9QtPrivate12XmlStringRef5beginEv')
+
+  def end(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QtPrivate::XmlStringRef::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#end
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::XmlStringRef::const_iterator',
+      as a number; None when Qt gave back no address.
+    """
+    #  const_iterator QtPrivate::XmlStringRef::end() const
+    return self.uglySide.call('ritual_ZNK9QtPrivate12XmlStringRef3endEv')
+
+  def cbegin(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QtPrivate::XmlStringRef::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#cbegin
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::XmlStringRef::const_iterator',
+      as a number; None when Qt gave back no address.
+    """
+    #  const_iterator QtPrivate::XmlStringRef::cbegin() const
+    return self.uglySide.call('ritual_ZNK9QtPrivate12XmlStringRef6cbeginEv')
+
+  def cend(self) -> Optional[int]:
+    """
+    Calls Qt's 'const_iterator QtPrivate::XmlStringRef::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#cend
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtPrivate::XmlStringRef::const_iterator',
+      as a number; None when Qt gave back no address.
+    """
+    #  const_iterator QtPrivate::XmlStringRef::cend() const
+    return self.uglySide.call('ritual_ZNK9QtPrivate12XmlStringRef4cendEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -845,100 +927,69 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QtPrivate::XmlStringRef::begin() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.XmlStringRef.begin' has no cute function yet. Qt's "
-        "'const_iterator QtPrivate::XmlStringRef::begin() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QtPrivate::XmlStringRef::cbegin() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.XmlStringRef.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QtPrivate::XmlStringRef::cbegin() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QtPrivate::XmlStringRef::cend() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.XmlStringRef.cend' has no cute function yet. Qt's "
-        "'const_iterator QtPrivate::XmlStringRef::cend() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crbegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::crbegin() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, "
+        "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crend() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.crend' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::crend() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'const_pointer QtPrivate::XmlStringRef::data() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.XmlStringRef.data' has no cute function yet. Qt's "
-        "'const_pointer QtPrivate::XmlStringRef::data() const': gives "
-        "'value_type', which has no cute class yet.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QtPrivate::XmlStringRef::end() const': gives
-    'value_type', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.XmlStringRef.end' has no cute function yet. Qt's "
-        "'const_iterator QtPrivate::XmlStringRef::end() const': gives "
-        "'value_type', which has no cute class yet.")
+        "gives an iterator of C++, "
+        "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rbegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.rbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::rbegin() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, "
+        "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rend() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++,
+    'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::rend() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, "
+        "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'.")

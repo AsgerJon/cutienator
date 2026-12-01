@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleline",
+    "particle_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1Ev": [
+      "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle14LineDataHeader12emitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle14LineDataHeader12emitterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle14LineDataHeader10pointCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle14LineDataHeader10pointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle14LineDataHeader12currentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle14LineDataHeader12currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle14LineDataHeader6length": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle14LineDataHeader6length": [
+      "nothing", "address", "float"
+    ]
+  }
+}

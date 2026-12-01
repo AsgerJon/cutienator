@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QtProtobuf, QAbstractProtobufSerializer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
@@ -88,8 +88,8 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
     QProtobufSerializerPrivate::ProtobufSerializationHandler yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QProtobufSerializerPrivate::ProtobufSerializationHandler that Python can
-    read are attributes, 2 in all: 'metaType', 'wireType'; see the section
-    'NAMESPACE'.
+    read are attributes, 5 in all: 'metaType', 'serializer', 'deserializer',
+    'isPresent', 'wireType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -98,15 +98,16 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
       ~ProtobufSerializationHandler()': the destructor: Python removes its
       C++ QProtobufSerializerPrivate::ProtobufSerializationHandler by it, and
       has no other use for it.
-    - Qt's 'reads the data member Serializer
+    - Qt's 'writes the data member Serializer
       QProtobufSerializerPrivate::ProtobufSerializationHandler::serializer':
-      gives a type Python has no way to take yet.
-    - Qt's 'reads the data member Deserializer
+      a data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member Deserializer
       QProtobufSerializerPrivate::ProtobufSerializationHandler::
-      deserializer': gives a type Python has no way to take yet.
-    - Qt's 'reads the data member ProtobufFieldPresenceChecker::Function
-      QProtobufSerializerPrivate::ProtobufSerializationHandler::isPresent':
-      gives a type Python has no way to take yet.
+      deserializer': a data member of a type Python has no way to hand over
+      yet.
+    - Qt's 'writes the data member ProtobufFieldPresenceChecker::Function
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::isPresent': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -157,6 +158,9 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     metaType = Field()
+    serializer = Field()
+    deserializer = Field()
+    isPresent = Field()
     wireType = Field()
 
     #  Virtual Variables
@@ -184,6 +188,48 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
       )
       from ..QtCore import QMetaType
       return QMetaType._cuteInside(address, self)
+
+    @serializer.GET
+    def _getSerializer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QProtobufSerializerPrivate::Serializer
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::serializer'.
+      """
+      #  reads the data member Serializer
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      serializer
+      return self.uglySide.call(
+          'ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler10serializer',
+      )
+
+    @deserializer.GET
+    def _getDeserializer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'QProtobufSerializerPrivate::Deserializer
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::deserializer'.
+      """
+      #  reads the data member Deserializer
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      deserializer
+      return self.uglySide.call(
+          'ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler12deserializer',
+      )
+
+    @isPresent.GET
+    def _getIsPresent(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'ProtobufFieldPresenceChecker::Function
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::isPresent'.
+      """
+      #  reads the data member ProtobufFieldPresenceChecker::Function
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      isPresent
+      return self.uglySide.call(
+          'ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler9isPresent',
+      )
 
     @wireType.GET
     def _getWireType(self) -> QtProtobuf.WireTypes:

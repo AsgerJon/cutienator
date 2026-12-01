@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QQuick3DInstancing, QQuick3DObject
@@ -28,6 +28,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject
+  from . import QQuick3DInstanceListEntry
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuick3DInstanceListEntry = WAIT['QQuick3DInstanceListEntry']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,10 +52,12 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   -----------
 
   Every function of Qt's QQuick3DInstanceList that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr',
+  Python can call so far, 12 names in all: 'metaObject', 'tr',
   'getInstanceBuffer', 'instanceCount', 'instanceCountChanged',
-  'handleInstanceChange', 'onInstanceDestroyed', 'generateInstanceData'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  'handleInstanceChange', 'onInstanceDestroyed', 'generateInstanceData',
+  'qmlAppendInstanceListEntry', 'qmlInstanceListEntryAt',
+  'qmlInstanceListEntriesCount', 'qmlClearInstanceListEntries'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQuick3DInstanceList that Python can read are attributes, 3 in all:
   'm_dirty', 'm_instanceData', 'm_instances'; see the section 'NAMESPACE'.
 
@@ -65,24 +73,6 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   - Qt's 'QQmlListProperty<QQuick3DInstanceListEntry>
     QQuick3DInstanceList::instances()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuick3DInstanceList::qmlAppendInstanceListEntry(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list,
-    QQuick3DInstanceListEntry *material)': names
-    'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute class
-    yet.
-  - Qt's 'QQuick3DInstanceListEntry
-    *QQuick3DInstanceList::qmlInstanceListEntryAt(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list, qsizetype index)':
-    names 'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute
-    class yet.
-  - Qt's 'qsizetype QQuick3DInstanceList::qmlInstanceListEntriesCount(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list)': names
-    'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DInstanceList::qmlClearInstanceListEntries(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list)': names
-    'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -104,9 +94,8 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DInstanceList that has no cute function yet,
-    'instances', 'qmlAppendInstanceListEntry', 'qmlClearInstanceListEntries',
-    'qmlInstanceListEntriesCount', 'qmlInstanceListEntryAt', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'instances', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +145,143 @@ class QQuick3DInstanceList(QQuick3DInstancing):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuick3DInstanceListEntry)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DInstanceListEntry)
+  @overload(NoneType, NoneType)
+  def qmlAppendInstanceListEntry(
+      list: Optional[int],
+      material: Optional[QQuick3DInstanceListEntry],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DInstanceList::qmlAppendInstanceListEntry(
+    QQmlListProperty<QQuick3DInstanceListEntry> *list,
+    QQuick3DInstanceListEntry *material)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancelist.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DInstanceListEntry>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    material : Optional[QQuick3DInstanceListEntry]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DInstanceList::qmlAppendInstanceListEntry(
+    #      QQmlListProperty<QQuick3DInstanceListEntry> *list,
+    #      QQuick3DInstanceListEntry *material)
+    Rituals.call(
+        'ritual_ZN20QQuick3DInstanceList26qmlAppendInstanceListEntryEP16QQm'
+        'lListPropertyI25QQuick3DInstanceListEntryEPS1_',
+        list, CuteMixin._addressOf(material),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlInstanceListEntryAt(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QQuick3DInstanceListEntry]:
+    """
+    Calls Qt's 'QQuick3DInstanceListEntry
+    *QQuick3DInstanceList::qmlInstanceListEntryAt(
+    QQmlListProperty<QQuick3DInstanceListEntry> *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancelist.html#qmlInstanceListEntryAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DInstanceListEntry>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DInstanceListEntry]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DInstanceListEntry
+    #      *QQuick3DInstanceList::qmlInstanceListEntryAt(
+    #      QQmlListProperty<QQuick3DInstanceListEntry> *list, qsizetype
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN20QQuick3DInstanceList22qmlInstanceListEntryAtEP16QQmlLis'
+        'tPropertyI25QQuick3DInstanceListEntryEx',
+        list, index,
+    )
+    from . import QQuick3DInstanceListEntry
+    return QQuick3DInstanceListEntry._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlInstanceListEntriesCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype QQuick3DInstanceList::qmlInstanceListEntriesCount(
+    QQmlListProperty<QQuick3DInstanceListEntry> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancelist.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DInstanceListEntry>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  qsizetype QQuick3DInstanceList::qmlInstanceListEntriesCount(
+    #      QQmlListProperty<QQuick3DInstanceListEntry> *list)
+    return Rituals.call(
+        'ritual_ZN20QQuick3DInstanceList27qmlInstanceListEntriesCountEP16QQ'
+        'mlListPropertyI25QQuick3DInstanceListEntryE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearInstanceListEntries(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQuick3DInstanceList::qmlClearInstanceListEntries(
+    QQmlListProperty<QQuick3DInstanceListEntry> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancelist.html
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DInstanceListEntry>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  void QQuick3DInstanceList::qmlClearInstanceListEntries(
+    #      QQmlListProperty<QQuick3DInstanceListEntry> *list)
+    Rituals.call(
+        'ritual_ZN20QQuick3DInstanceList27qmlClearInstanceListEntriesEP16QQ'
+        'mlListPropertyI25QQuick3DInstanceListEntryE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +289,9 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DInstanceList'
+  #  The signals Qt declares in QQuick3DInstanceList, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('instanceCountChanged',)
 
   #  A C++ QQuick3DInstanceList Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -465,69 +594,3 @@ class QQuick3DInstanceList(QQuick3DInstancing):
         "'QQmlListProperty<QQuick3DInstanceListEntry> "
         "QQuick3DInstanceList::instances()': gives a type Python has no way "
         "to take yet.")
-
-  @staticmethod
-  def qmlAppendInstanceListEntry(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DInstanceList::qmlAppendInstanceListEntry(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list,
-    QQuick3DInstanceListEntry *material)': names
-    'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DInstanceList.qmlAppendInstanceListEntry' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DInstanceList::qmlAppendInstanceListEntry(QQmlListProperty<Q"
-        "Quick3DInstanceListEntry> *list, QQuick3DInstanceListEntry "
-        "*material)': names 'QQmlListProperty<QQuick3DInstanceListEntry>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def qmlClearInstanceListEntries(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DInstanceList::qmlClearInstanceListEntries(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list)': names
-    'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DInstanceList.qmlClearInstanceListEntries' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DInstanceList::qmlClearInstanceListEntries(QQmlListProperty<"
-        "QQuick3DInstanceListEntry> *list)': names "
-        "'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def qmlInstanceListEntriesCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QQuick3DInstanceList::qmlInstanceListEntriesCount(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list)': names
-    'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DInstanceList.qmlInstanceListEntriesCount' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QQuick3DInstanceList::qmlInstanceListEntriesCount(QQmlListProperty<"
-        "QQuick3DInstanceListEntry> *list)': names "
-        "'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def qmlInstanceListEntryAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DInstanceListEntry
-    *QQuick3DInstanceList::qmlInstanceListEntryAt(
-    QQmlListProperty<QQuick3DInstanceListEntry> *list, qsizetype index)':
-    names 'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DInstanceList.qmlInstanceListEntryAt' has no cute function "
-        "yet. Qt's 'QQuick3DInstanceListEntry "
-        "*QQuick3DInstanceList::qmlInstanceListEntryAt(QQmlListProperty<QQui"
-        "ck3DInstanceListEntry> *list, qsizetype index)': names "
-        "'QQmlListProperty<QQuick3DInstanceListEntry>', which has no cute "
-        "class yet.")

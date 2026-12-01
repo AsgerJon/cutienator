@@ -180,12 +180,11 @@ class QElfParser(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QLibraryScanResult QElfParser::parse(QByteArrayView data, QString
     *errMsg)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'qEDebug'; did you mean 'qmlDebug'?.
+    does not compile apart from its file: use of undeclared identifier 'T'.
     """
     raise NotImplementedError(
         "'QElfParser.parse' has no cute function yet. Qt's "
         "'QLibraryScanResult QElfParser::parse(QByteArrayView data, QString "
         "*errMsg)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'qEDebug'; did you mean 'qmlDebug'?.")
+        "identifier 'T'.")

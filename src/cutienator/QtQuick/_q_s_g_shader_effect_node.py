@@ -373,9 +373,9 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
 
     No function of Qt's QSGShaderEffectNode::SyncData yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSGShaderEffectNode::SyncData that Python can read are attributes, 4 in
-    all: 'blending', 'vertex', 'fragment', 'viewCount'; see the section
-    'NAMESPACE'.
+    QSGShaderEffectNode::SyncData that Python can read are attributes, 5 in
+    all: 'blending', 'vertex', 'fragment', 'materialTypeCacheKey',
+    'viewCount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -390,9 +390,9 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     - Qt's 'reads the data member CullMode
       QSGShaderEffectNode::SyncData::cullMode': gives the enum
       'QSGShaderEffectNode::CullMode', whose class cannot be named here.
-    - Qt's 'reads the data member void *
-      QSGShaderEffectNode::SyncData::materialTypeCacheKey': gives 'void',
-      which has no cute class yet.
+    - Qt's 'writes the data member void *
+      QSGShaderEffectNode::SyncData::materialTypeCacheKey': a data member of
+      a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -426,7 +426,10 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       -----------
 
       No function of Qt's QSGShaderEffectNode::SyncData::ShaderSyncData yet.
-      It can be made from Python, in 2 ways; see '__init__'.
+      It can be made from Python, in 2 ways; see '__init__'. The data members
+      of Qt's QSGShaderEffectNode::SyncData::ShaderSyncData that Python can
+      read are attributes, 2 in all: 'dirtyConstants', 'dirtyTextures'; see
+      the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -440,12 +443,12 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
         QSGShaderEffectNode::SyncData::ShaderSyncData::shader': gives
         'QSGShaderEffectNode::ShaderData', which stands beside this class
         inside 'QSGShaderEffectNode' and cannot be named from here.
-      - Qt's 'reads the data member const QSet<int> *
-        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyConstants': gives
-        'QSet<int>', which has no cute class yet.
-      - Qt's 'reads the data member const QSet<int> *
-        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyTextures': gives
-        'QSet<int>', which has no cute class yet.
+      - Qt's 'writes the data member const QSet<int> *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyConstants': a
+        data member of a type Python has no way to hand over yet.
+      - Qt's 'writes the data member const QSet<int> *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyTextures': a data
+        member of a type Python has no way to hand over yet.
 
       What to expect
       --------------
@@ -487,12 +490,47 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QSGShaderEffectNode::SyncData::ShaderSyncData, each read and written
+      #  by rituals of its own. A member that is a value of a class is read
+      #  in place: what reading it gives stands for the member itself, so a
+      #  change made through it changes this object, as in C++. One that
+      #  cannot be changed has no function writing it, and writing it is
+      #  refused.
+      dirtyConstants = Field()
+      dirtyTextures = Field()
 
       #  Virtual Variables
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @dirtyConstants.GET
+      def _getDirtyConstants(self) -> Optional[int]:
+        """
+        Reads Qt's data member 'const QSet<int> *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyConstants'.
+        """
+        #  reads the data member const QSet<int> *
+        #      QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyConstants
+        return self.uglySide.call(
+            'ritual_get_19QSGShaderEffectNode8SyncData14ShaderSyncData14dir'
+            'tyConstants',
+        )
+
+      @dirtyTextures.GET
+      def _getDirtyTextures(self) -> Optional[int]:
+        """
+        Reads Qt's data member 'const QSet<int> *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyTextures'.
+        """
+        #  reads the data member const QSet<int> *
+        #      QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyTextures
+        return self.uglySide.call(
+            'ritual_get_19QSGShaderEffectNode8SyncData14ShaderSyncData13dir'
+            'tyTextures',
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -622,6 +660,7 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     blending = Field()
     vertex = Field()
     fragment = Field()
+    materialTypeCacheKey = Field()
     viewCount = Field()
 
     #  Virtual Variables
@@ -671,6 +710,18 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
           'ritual_get_19QSGShaderEffectNode8SyncData8fragment',
       )
       return QSGShaderEffectNode.SyncData.ShaderSyncData._cuteInside(address, self)
+
+    @materialTypeCacheKey.GET
+    def _getMaterialTypeCacheKey(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QSGShaderEffectNode::SyncData::materialTypeCacheKey'.
+      """
+      #  reads the data member void *
+      #      QSGShaderEffectNode::SyncData::materialTypeCacheKey
+      return self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode8SyncData20materialTypeCacheKey',
+      )
 
     @viewCount.GET
     def _getViewCount(self) -> int:
@@ -1177,6 +1228,9 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGShaderEffectNode'
+  #  The signals Qt declares in QSGShaderEffectNode, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('textureChanged',)
 
   #  Qt's QSGShaderEffectNode is built on more than one class. The part of a
   #  C++ QSGShaderEffectNode that belongs to a class after the first begins

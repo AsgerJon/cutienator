@@ -141,6 +141,9 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleEmitBurst'
+  #  The signals Qt declares in QQuick3DParticleEmitBurst, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('timeChanged', 'amountChanged', 'durationChanged')
 
   #  Qt's QQuick3DParticleEmitBurst is built on more than one class. The part
   #  of a C++ QQuick3DParticleEmitBurst that belongs to a class after the

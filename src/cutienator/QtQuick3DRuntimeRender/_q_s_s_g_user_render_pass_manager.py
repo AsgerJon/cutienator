@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -53,18 +54,14 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   'unscheduleUserPass', 'updateUserPassOrder', 'scheduledUserPasses',
   'releaseAll', 'unregisterManagedTexture', 'registerManagedTexture',
   'maxUserPassSlots', 'acquireUserPassSlot', 'resetForFrame', 'derefTexture',
-  'refTexture'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QSSGUserRenderPassManager that Python can read are attributes, 3 in all:
-  'm_scheduledUserPasses', 'm_userPassSlotsUsed', 'm_passlistDirty'; see the
-  section 'NAMESPACE'.
+  'refTexture'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSSGUserRenderPassManager that Python can read are
+  attributes, 3 in all: 'm_scheduledUserPasses', 'm_userPassSlotsUsed',
+  'm_passlistDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGUserRenderPassManager::QSSGUserRenderPassManager(Private a0)':
-    names the enum 'QSSGUserRenderPassManager::Private', whose class cannot
-    be named here.
   - Qt's 'QSSGUserRenderPassManager::~QSSGUserRenderPassManager()': the
     destructor: Python never removes a C++ QSSGUserRenderPassManager.
   - Qt's 'std::shared_ptr<QSSGUserRenderPassManager>
@@ -102,10 +99,23 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGUserRenderPassManager.
   - Each name of Qt's QSSGUserRenderPassManager that has no cute function
-    yet, '__init__', 'create', 'getOrCreateRenderableTexture',
-    'getUserPassTexureResult', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'create', 'getOrCreateRenderableTexture', 'getUserPassTexureResult',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
+
+  #  The enums Qt writes inside QSSGUserRenderPassManager, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class Private(CuteNum, scoped=True):
+    """
+    The enum 'QSSGUserRenderPassManager::Private' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Initialize = Kee[int](0)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,18 +290,26 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(Private)
+  def __init__(self, a0: Private) -> None:
     """
-    Qt's 'QSSGUserRenderPassManager::QSSGUserRenderPassManager(Private a0)':
-    names the enum 'QSSGUserRenderPassManager::Private', whose class cannot
-    be named here.
+    Notes what was given, for Qt's
+    'QSSGUserRenderPassManager::QSSGUserRenderPassManager(Private a0)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssguserrenderpassmanager.html
+
+    Parameters
+    ----------
+
+    a0 : Private
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QSSGUserRenderPassManager.__init__' has no cute function yet. "
-        "Qt's 'QSSGUserRenderPassManager::QSSGUserRenderPassManager(Private "
-        "a0)': names the enum 'QSSGUserRenderPassManager::Private', whose "
-        "class cannot be named here.")
+    #  QSSGUserRenderPassManager::QSSGUserRenderPassManager(Private a0)
+    self._noteCreation(QSSGUserRenderPassManager, lambda: Rituals.call(
+        'ritual_ZN25QSSGUserRenderPassManagerC1ENS_7PrivateE', a0.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

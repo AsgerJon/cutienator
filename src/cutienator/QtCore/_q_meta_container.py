@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import QtMetaContainerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,48 +39,19 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaContainer that has a ritual and that Python can
-  call so far, 8 names in all: 'hasInputIterator', 'hasForwardIterator',
-  'hasBidirectionalIterator', 'hasRandomAccessIterator', 'hasSize',
-  'canClear', 'hasIterator', 'hasConstIterator'. It can be made from Python,
-  in 3 ways; see '__init__'. The data members of Qt's QMetaContainer that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  call so far, 24 names in all: 'hasInputIterator', 'hasForwardIterator',
+  'hasBidirectionalIterator', 'hasRandomAccessIterator', 'hasSize', 'size',
+  'canClear', 'clear', 'hasIterator', 'begin', 'end', 'destroyIterator',
+  'compareIterator', 'copyIterator', 'advanceIterator', 'diffIterator',
+  'hasConstIterator', 'constBegin', 'constEnd', 'destroyConstIterator',
+  'compareConstIterator', 'copyConstIterator', 'advanceConstIterator',
+  'diffConstIterator'. It can be made from Python, in 3 ways; see '__init__'.
+  The data members of Qt's QMetaContainer that Python can read are
+  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'qsizetype QMetaContainer::size(const void *container) const': names
-    'void', which has no cute class yet.
-  - Qt's 'void QMetaContainer::clear(void *container) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'void *QMetaContainer::begin(void *container) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'void *QMetaContainer::end(void *container) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QMetaContainer::destroyIterator(const void *iterator) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaContainer::compareIterator(const void *i, const void *j)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaContainer::copyIterator(void *target, const void *source)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaContainer::advanceIterator(void *iterator, qsizetype
-    step) const': names 'void', which has no cute class yet.
-  - Qt's 'qsizetype QMetaContainer::diffIterator(const void *i, const void
-    *j) const': names 'void', which has no cute class yet.
-  - Qt's 'void *QMetaContainer::constBegin(const void *container) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'void *QMetaContainer::constEnd(const void *container) const': names
-    'void', which has no cute class yet.
-  - Qt's 'void QMetaContainer::destroyConstIterator(const void *iterator)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaContainer::compareConstIterator(const void *i, const void
-    *j) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaContainer::copyConstIterator(void *target, const void
-    *source) const': names 'void', which has no cute class yet.
-  - Qt's 'void QMetaContainer::advanceConstIterator(void *iterator, qsizetype
-    step) const': names 'void', which has no cute class yet.
-  - Qt's 'qsizetype QMetaContainer::diffConstIterator(const void *i, const
-    void *j) const': names 'void', which has no cute class yet.
   - Qt's 'QMetaContainer::~QMetaContainer()': the destructor: Python removes
     its C++ QMetaContainer by it, and has no other use for it.
 
@@ -96,13 +67,6 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaContainer back gives a copy the ritual made for
     Python, in a new cute QMetaContainer.
-  - Each name of Qt's QMetaContainer that has no cute function yet,
-    'advanceConstIterator', 'advanceIterator', 'begin', 'clear',
-    'compareConstIterator', 'compareIterator', 'constBegin', 'constEnd',
-    'copyConstIterator', 'copyIterator', 'destroyConstIterator',
-    'destroyIterator', 'diffConstIterator', 'diffIterator', 'end', 'size',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +175,28 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     #  bool QMetaContainer::hasSize() const
     return self.uglySide.call('ritual_ZNK14QMetaContainer7hasSizeEv')
 
+  @overload(object)
+  def size(self, container: object) -> int:
+    """
+    Calls Qt's 'qsizetype QMetaContainer::size(const void *container) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#size
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  qsizetype QMetaContainer::size(const void *container) const
+    container = self._memoryOf(container, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer4sizeEPKv', container[0],
+    )
+
   def canClear(self) -> bool:
     """
     Calls Qt's 'bool QMetaContainer::canClear() const'.
@@ -229,6 +215,129 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     #  bool QMetaContainer::hasIterator() const
     return self.uglySide.call('ritual_ZNK14QMetaContainer11hasIteratorEv')
 
+  @overload(object)
+  def begin(self, container: object) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaContainer::begin(void *container) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#begin
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaContainer::begin(void *container) const
+    container = self._memoryOf(container, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer5beginEPv', container[0],
+    )
+
+  @overload(object)
+  def end(self, container: object) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaContainer::end(void *container) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#end
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaContainer::end(void *container) const
+    container = self._memoryOf(container, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer3endEPv', container[0],
+    )
+
+  @overload(object, object)
+  def compareIterator(self, i: object, j: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaContainer::compareIterator(const void *i, const
+    void *j) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#compareIterator
+
+    Parameters
+    ----------
+
+    i : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    j : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaContainer::compareIterator(const void *i, const void *j)
+    #      const
+    i = self._memoryOf(i, None, False)
+    j = self._memoryOf(j, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer15compareIteratorEPKvS1_', i[0], j[0],
+    )
+
+  @overload(object, object)
+  def diffIterator(self, i: object, j: object) -> int:
+    """
+    Calls Qt's 'qsizetype QMetaContainer::diffIterator(const void *i, const
+    void *j) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#diffIterator
+
+    Parameters
+    ----------
+
+    i : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    j : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  qsizetype QMetaContainer::diffIterator(const void *i, const void *j)
+    #      const
+    i = self._memoryOf(i, None, False)
+    j = self._memoryOf(j, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer12diffIteratorEPKvS1_', i[0], j[0],
+    )
+
   def hasConstIterator(self) -> bool:
     """
     Calls Qt's 'bool QMetaContainer::hasConstIterator() const'.
@@ -239,6 +348,130 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     #  bool QMetaContainer::hasConstIterator() const
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer16hasConstIteratorEv',
+    )
+
+  @overload(object)
+  def constBegin(self, container: object) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaContainer::constBegin(const void *container)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#constBegin
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaContainer::constBegin(const void *container) const
+    container = self._memoryOf(container, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer10constBeginEPKv', container[0],
+    )
+
+  @overload(object)
+  def constEnd(self, container: object) -> Optional[int]:
+    """
+    Calls Qt's 'void *QMetaContainer::constEnd(const void *container) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#constEnd
+
+    Parameters
+    ----------
+
+    container : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QMetaContainer::constEnd(const void *container) const
+    container = self._memoryOf(container, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer8constEndEPKv', container[0],
+    )
+
+  @overload(object, object)
+  def compareConstIterator(self, i: object, j: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaContainer::compareConstIterator(const void *i,
+    const void *j) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#compareConstIterator
+
+    Parameters
+    ----------
+
+    i : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    j : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  bool QMetaContainer::compareConstIterator(const void *i, const void
+    #      *j) const
+    i = self._memoryOf(i, None, False)
+    j = self._memoryOf(j, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer20compareConstIteratorEPKvS1_',
+        i[0], j[0],
+    )
+
+  @overload(object, object)
+  def diffConstIterator(self, i: object, j: object) -> int:
+    """
+    Calls Qt's 'qsizetype QMetaContainer::diffConstIterator(const void *i,
+    const void *j) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#diffConstIterator
+
+    Parameters
+    ----------
+
+    i : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    j : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  qsizetype QMetaContainer::diffConstIterator(const void *i, const void
+    #      *j) const
+    i = self._memoryOf(i, None, False)
+    j = self._memoryOf(j, None, False)
+    return self.uglySide.call(
+        'ritual_ZNK14QMetaContainer17diffConstIteratorEPKvS1_', i[0], j[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,178 +603,197 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def advanceConstIterator(*__, **_) -> Never:
+  @overload(object)
+  def clear(self, container: object) -> None:
     """
-    Qt's 'void QMetaContainer::advanceConstIterator(void *iterator, qsizetype
-    step) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.advanceConstIterator' has no cute function yet. "
-        "Qt's 'void QMetaContainer::advanceConstIterator(void *iterator, "
-        "qsizetype step) const': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QMetaContainer::clear(void *container) const'.
 
-  @staticmethod
-  def advanceIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaContainer::advanceIterator(void *iterator, qsizetype
-    step) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.advanceIterator' has no cute function yet. Qt's "
-        "'void QMetaContainer::advanceIterator(void *iterator, qsizetype "
-        "step) const': names 'void', which has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#clear
 
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'void *QMetaContainer::begin(void *container) const': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.begin' has no cute function yet. Qt's 'void "
-        "*QMetaContainer::begin(void *container) const': names 'void', "
-        "which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def clear(*__, **_) -> Never:
+    container : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'void QMetaContainer::clear(void *container) const': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.clear' has no cute function yet. Qt's 'void "
-        "QMetaContainer::clear(void *container) const': names 'void', which "
-        "has no cute class yet.")
+    #  void QMetaContainer::clear(void *container) const
+    container = self._memoryOf(container, None, True)
+    self.uglySide.call('ritual_ZNK14QMetaContainer5clearEPv', container[0])
 
-  @staticmethod
-  def compareConstIterator(*__, **_) -> Never:
+  @overload(object)
+  def destroyIterator(self, iterator: object) -> None:
     """
-    Qt's 'bool QMetaContainer::compareConstIterator(const void *i, const void
-    *j) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.compareConstIterator' has no cute function yet. "
-        "Qt's 'bool QMetaContainer::compareConstIterator(const void *i, "
-        "const void *j) const': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QMetaContainer::destroyIterator(const void *iterator)
+    const'.
 
-  @staticmethod
-  def compareIterator(*__, **_) -> Never:
-    """
-    Qt's 'bool QMetaContainer::compareIterator(const void *i, const void *j)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.compareIterator' has no cute function yet. Qt's "
-        "'bool QMetaContainer::compareIterator(const void *i, const void "
-        "*j) const': names 'void', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#destroyIterator
 
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'void *QMetaContainer::constBegin(const void *container) const':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.constBegin' has no cute function yet. Qt's 'void "
-        "*QMetaContainer::constBegin(const void *container) const': names "
-        "'void', which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
     """
-    Qt's 'void *QMetaContainer::constEnd(const void *container) const': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.constEnd' has no cute function yet. Qt's 'void "
-        "*QMetaContainer::constEnd(const void *container) const': names "
-        "'void', which has no cute class yet.")
+    #  void QMetaContainer::destroyIterator(const void *iterator) const
+    iterator = self._memoryOf(iterator, None, False)
+    self.uglySide.call(
+        'ritual_ZNK14QMetaContainer15destroyIteratorEPKv', iterator[0],
+    )
 
-  @staticmethod
-  def copyConstIterator(*__, **_) -> Never:
+  @overload(object, object)
+  def copyIterator(self, target: object, source: object) -> None:
     """
-    Qt's 'void QMetaContainer::copyConstIterator(void *target, const void
-    *source) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.copyConstIterator' has no cute function yet. Qt's "
-        "'void QMetaContainer::copyConstIterator(void *target, const void "
-        "*source) const': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QMetaContainer::copyIterator(void *target, const void
+    *source) const'.
 
-  @staticmethod
-  def copyIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaContainer::copyIterator(void *target, const void *source)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.copyIterator' has no cute function yet. Qt's 'void "
-        "QMetaContainer::copyIterator(void *target, const void *source) "
-        "const': names 'void', which has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#copyIterator
 
-  @staticmethod
-  def destroyConstIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaContainer::destroyConstIterator(const void *iterator)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.destroyConstIterator' has no cute function yet. "
-        "Qt's 'void QMetaContainer::destroyConstIterator(const void "
-        "*iterator) const': names 'void', which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def destroyIterator(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaContainer::destroyIterator(const void *iterator) const':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.destroyIterator' has no cute function yet. Qt's "
-        "'void QMetaContainer::destroyIterator(const void *iterator) "
-        "const': names 'void', which has no cute class yet.")
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
 
-  @staticmethod
-  def diffConstIterator(*__, **_) -> Never:
+    source : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
     """
-    Qt's 'qsizetype QMetaContainer::diffConstIterator(const void *i, const
-    void *j) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.diffConstIterator' has no cute function yet. Qt's "
-        "'qsizetype QMetaContainer::diffConstIterator(const void *i, const "
-        "void *j) const': names 'void', which has no cute class yet.")
+    #  void QMetaContainer::copyIterator(void *target, const void *source)
+    #      const
+    target = self._memoryOf(target, None, True)
+    source = self._memoryOf(source, None, False)
+    self.uglySide.call(
+        'ritual_ZNK14QMetaContainer12copyIteratorEPvPKv',
+        target[0], source[0],
+    )
 
-  @staticmethod
-  def diffIterator(*__, **_) -> Never:
+  @overload(object, int)
+  def advanceIterator(self, iterator: object, step: int) -> None:
     """
-    Qt's 'qsizetype QMetaContainer::diffIterator(const void *i, const void
-    *j) const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.diffIterator' has no cute function yet. Qt's "
-        "'qsizetype QMetaContainer::diffIterator(const void *i, const void "
-        "*j) const': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QMetaContainer::advanceIterator(void *iterator,
+    qsizetype step) const'.
 
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'void *QMetaContainer::end(void *container) const': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaContainer.end' has no cute function yet. Qt's 'void "
-        "*QMetaContainer::end(void *container) const': names 'void', which "
-        "has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#advanceIterator
 
-  @staticmethod
-  def size(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    step : int
+      Passed on as it is.
     """
-    Qt's 'qsizetype QMetaContainer::size(const void *container) const': names
-    'void', which has no cute class yet.
+    #  void QMetaContainer::advanceIterator(void *iterator, qsizetype step)
+    #      const
+    iterator = self._memoryOf(iterator, None, True)
+    self.uglySide.call(
+        'ritual_ZNK14QMetaContainer15advanceIteratorEPvx', iterator[0], step,
+    )
+
+  @overload(object)
+  def destroyConstIterator(self, iterator: object) -> None:
     """
-    raise NotImplementedError(
-        "'QMetaContainer.size' has no cute function yet. Qt's 'qsizetype "
-        "QMetaContainer::size(const void *container) const': names 'void', "
-        "which has no cute class yet.")
+    Calls Qt's 'void QMetaContainer::destroyConstIterator(const void
+    *iterator) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#destroyConstIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaContainer::destroyConstIterator(const void *iterator) const
+    iterator = self._memoryOf(iterator, None, False)
+    self.uglySide.call(
+        'ritual_ZNK14QMetaContainer20destroyConstIteratorEPKv', iterator[0],
+    )
+
+  @overload(object, object)
+  def copyConstIterator(self, target: object, source: object) -> None:
+    """
+    Calls Qt's 'void QMetaContainer::copyConstIterator(void *target, const
+    void *source) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#copyConstIterator
+
+    Parameters
+    ----------
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    source : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QMetaContainer::copyConstIterator(void *target, const void
+    #      *source) const
+    target = self._memoryOf(target, None, True)
+    source = self._memoryOf(source, None, False)
+    self.uglySide.call(
+        'ritual_ZNK14QMetaContainer17copyConstIteratorEPvPKv',
+        target[0], source[0],
+    )
+
+  @overload(object, int)
+  def advanceConstIterator(self, iterator: object, step: int) -> None:
+    """
+    Calls Qt's 'void QMetaContainer::advanceConstIterator(void *iterator,
+    qsizetype step) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetacontainer.html#advanceConstIterator
+
+    Parameters
+    ----------
+
+    iterator : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    step : int
+      Passed on as it is.
+    """
+    #  void QMetaContainer::advanceConstIterator(void *iterator, qsizetype
+    #      step) const
+    iterator = self._memoryOf(iterator, None, True)
+    self.uglySide.call(
+        'ritual_ZNK14QMetaContainer20advanceConstIteratorEPvx',
+        iterator[0], step,
+    )

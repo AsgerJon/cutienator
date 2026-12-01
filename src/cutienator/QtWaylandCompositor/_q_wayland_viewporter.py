@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWaylandCompositor
@@ -40,8 +40,9 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandViewporter that has a ritual and that Python
-  can call so far, 3 names in all: 'metaObject', 'tr', 'initialize'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  can call so far, 5 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'interface'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,12 +51,9 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandViewporter::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandViewporterPrivate *QWaylandViewporter::d_func()': gives
-    'QWaylandViewporterPrivate', which has no cute class yet.
   - Qt's 'const QWaylandViewporterPrivate *QWaylandViewporter::d_func()
-    const': gives 'QWaylandViewporterPrivate', which has no cute class yet.
-  - Qt's 'const struct wl_interface *QWaylandViewporter::interface()': gives
-    'struct wl_interface', which has no cute class yet.
+    const': takes in Python what 'QWaylandViewporterPrivate
+    *QWaylandViewporter::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -73,9 +71,6 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandViewporter.
-  - Each name of Qt's QWaylandViewporter that has no cute function yet,
-    'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +119,23 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QWaylandViewporter2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface *QWaylandViewporter::interface()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandviewporter.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandViewporter::interface()
+    return Rituals.call('ritual_ZN18QWaylandViewporter9interfaceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,6 +269,22 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandViewporterPrivate *QWaylandViewporter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandviewporter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandViewporterPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandViewporterPrivate *QWaylandViewporter::d_func()
+    return self.uglySide.call('ritual_ZN18QWaylandViewporter6d_funcEv')
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandViewporter::initialize()'.
@@ -268,30 +296,3 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QWaylandViewporter10initializeEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandViewporterPrivate *QWaylandViewporter::d_func()': gives
-      'QWaylandViewporterPrivate', which has no cute class yet.
-    - Qt's 'const QWaylandViewporterPrivate *QWaylandViewporter::d_func()
-      const': gives 'QWaylandViewporterPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandViewporter.d_func' has no cute function yet. Qt's "
-        "'QWaylandViewporterPrivate *QWaylandViewporter::d_func()': gives "
-        "'QWaylandViewporterPrivate', which has no cute class yet. Qt's "
-        "'const QWaylandViewporterPrivate *QWaylandViewporter::d_func() "
-        "const': gives 'QWaylandViewporterPrivate', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface *QWaylandViewporter::interface()': gives
-    'struct wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandViewporter.interface' has no cute function yet. Qt's "
-        "'const struct wl_interface *QWaylandViewporter::interface()': "
-        "gives 'struct wl_interface', which has no cute class yet.")

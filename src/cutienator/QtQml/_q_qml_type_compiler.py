@@ -51,16 +51,16 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTypeCompiler that has a ritual and that Python
-  can call so far, 24 names in all: 'tr', 'objectAt', 'objectCount',
+  can call so far, 25 names in all: 'tr', 'objectAt', 'objectCount',
   'resolvedIndex', 'implicitComponentForObject', 'stringAt',
   'listPropertyAssignBehavior', 'compilationErrors', 'recordError',
   'registerString', 'registerConstant', 'qmlUnit', 'url', 'typeLoader',
-  'imports', 'propertyCaches', 'memoryPool', 'newStringRef', 'stringPool',
-  'customParserCache', 'bindingAsString', 'addImport', 'resolvedType',
-  'qmlTypeForComponent'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlTypeCompiler that Python can read are attributes, 6 in all:
-  'resolvedTypes', 'errors', 'loader', 'document', 'customParsers',
+  'imports', 'qmlObjects', 'propertyCaches', 'memoryPool', 'newStringRef',
+  'stringPool', 'customParserCache', 'bindingAsString', 'addImport',
+  'resolvedType', 'qmlTypeForComponent'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlTypeCompiler that Python can read are attributes, 6 in
+  all: 'resolvedTypes', 'errors', 'loader', 'document', 'customParsers',
   'typeData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -76,12 +76,14 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
     const' takes.
   - Qt's 'QmlIR::PoolList<QmlIR::Function>::Iterator
     QQmlTypeCompiler::objectFunctionsBegin(const QmlIR::Object *object)
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QmlIR::PoolList<QmlIR::Function>::Iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'QmlIR::PoolList<QmlIR::Function>::Iterator
     QQmlTypeCompiler::objectFunctionsEnd(const QmlIR::Object *object) const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<QmlIR::Object *> *QQmlTypeCompiler::qmlObjects() const':
-    gives 'QList<QmlIR::Object *>', which has no cute class yet.
+    gives an iterator of C++, 'QmlIR::PoolList<QmlIR::Function>::Iterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
   - Qt's 'const QQmlPropertyCacheVector *QQmlTypeCompiler::propertyCaches()
     const': takes in Python what 'QQmlPropertyCacheVector
     *QQmlTypeCompiler::propertyCaches()' takes.
@@ -109,8 +111,8 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QQmlTypeCompiler.
   - Each name of Qt's QQmlTypeCompiler that has no cute function yet,
     '__init__', 'compile', 'objectFunctionsBegin', 'objectFunctionsEnd',
-    'qmlObjects', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,6 +487,23 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK16QQmlTypeCompiler7importsEv')
     from . import QQmlImports
     return QQmlImports._cuteAt(address)
+
+  def qmlObjects(self) -> Optional[int]:
+    """
+    Calls Qt's 'QList<QmlIR::Object *> *QQmlTypeCompiler::qmlObjects()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltypecompiler.html#qmlObjects
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QList<QmlIR::Object *> *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QList<QmlIR::Object *> *QQmlTypeCompiler::qmlObjects() const
+    return self.uglySide.call('ritual_ZNK16QQmlTypeCompiler10qmlObjectsEv')
 
   def stringPool(self) -> Optional[QV4.Compiler.StringTableGenerator]:
     """
@@ -1037,34 +1056,33 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QmlIR::PoolList<QmlIR::Function>::Iterator
     QQmlTypeCompiler::objectFunctionsBegin(const QmlIR::Object *object)
-    const': gives a type Python has no way to take yet.
+    const': gives an iterator of C++,
+    'QmlIR::PoolList<QmlIR::Function>::Iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QQmlTypeCompiler.objectFunctionsBegin' has no cute function yet. "
         "Qt's 'QmlIR::PoolList<QmlIR::Function>::Iterator "
         "QQmlTypeCompiler::objectFunctionsBegin(const QmlIR::Object "
-        "*object) const': gives a type Python has no way to take yet.")
+        "*object) const': gives an iterator of C++, "
+        "'QmlIR::PoolList<QmlIR::Function>::Iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")
 
   @staticmethod
   def objectFunctionsEnd(*__, **_) -> Never:
     """
     Qt's 'QmlIR::PoolList<QmlIR::Function>::Iterator
     QQmlTypeCompiler::objectFunctionsEnd(const QmlIR::Object *object) const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QmlIR::PoolList<QmlIR::Function>::Iterator',
+    which has no cute class: '__iter__' goes through the elements where the
+    class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QQmlTypeCompiler.objectFunctionsEnd' has no cute function yet. "
         "Qt's 'QmlIR::PoolList<QmlIR::Function>::Iterator "
         "QQmlTypeCompiler::objectFunctionsEnd(const QmlIR::Object *object) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def qmlObjects(*__, **_) -> Never:
-    """
-    Qt's 'QList<QmlIR::Object *> *QQmlTypeCompiler::qmlObjects() const':
-    gives 'QList<QmlIR::Object *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeCompiler.qmlObjects' has no cute function yet. Qt's "
-        "'QList<QmlIR::Object *> *QQmlTypeCompiler::qmlObjects() const': "
-        "gives 'QList<QmlIR::Object *>', which has no cute class yet.")
+        "const': gives an iterator of C++, "
+        "'QmlIR::PoolList<QmlIR::Function>::Iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")

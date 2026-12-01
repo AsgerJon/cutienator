@@ -142,6 +142,11 @@ class DeclarativeBarSet(QBarSet):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeBarSet'
+  #  The signals Qt declares in DeclarativeBarSet, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'borderWidthChanged', 'brushFilenameChanged',
+  )
 
   #  Fallback Variables
 

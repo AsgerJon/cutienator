@@ -56,9 +56,9 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   'scanForTransparency', 'load', 'loadQImage', 'loadCompressedImage',
   'loadTextureData', 'loadLightmapImage'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QSSGLoadedTexture that
-  Python can read are attributes, 10 in all: 'width', 'height', 'depth',
-  'components', 'ownsData', 'textureFileData', 'image', 'dataSizeInBytes',
-  'format', 'isSRGB'; see the section 'NAMESPACE'.
+  Python can read are attributes, 11 in all: 'width', 'height', 'depth',
+  'components', 'data', 'ownsData', 'textureFileData', 'image',
+  'dataSizeInBytes', 'format', 'isSRGB'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +69,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
     &inFormat)': names 'QSharedPointer<QIODevice>', which has no cute class
     yet.
-  - Qt's 'reads the data member void * QSSGLoadedTexture::data': gives
-    'void', which has no cute class yet.
+  - Qt's 'writes the data member void * QSSGLoadedTexture::data': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -312,6 +312,7 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   height = Field()
   depth = Field()
   components = Field()
+  data = Field()
   ownsData = Field()
   textureFileData = Field()
   image = Field()
@@ -356,6 +357,14 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member qint32 QSSGLoadedTexture::components
     return self.uglySide.call('ritual_get_17QSSGLoadedTexture10components')
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSSGLoadedTexture::data'.
+    """
+    #  reads the data member void * QSSGLoadedTexture::data
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture4data')
 
   @ownsData.GET
   def _getOwnsData(self) -> bool:

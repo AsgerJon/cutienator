@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
 from . import QWaylandQuickShellIntegration, QWaylandWlShellSurface
 
@@ -69,8 +70,9 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   'devicePixelRatio', 'filterMouseMoveEvent', 'filterMouseReleaseEvent'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QtWayland::WlShellIntegration that
-  Python can read are attributes, 4 in all: 'm_item', 'isPopup',
-  'normalPosition', 'finalPosition'; see the section 'NAMESPACE'.
+  Python can read are attributes, 7 in all: 'm_item', 'grabberState',
+  'isPopup', 'currentState', 'nextState', 'normalPosition', 'finalPosition';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,16 +83,6 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QtWayland::WlShellIntegration::~WlShellIntegration()': the
     destructor: Python never removes a C++ QtWayland::WlShellIntegration.
-  - Qt's 'reads the data member GrabberState
-    QtWayland::WlShellIntegration::grabberState': gives the enum
-    'QtWayland::WlShellIntegration::GrabberState', whose class cannot be
-    named here.
-  - Qt's 'reads the data member State
-    QtWayland::WlShellIntegration::currentState': gives the enum
-    'QtWayland::WlShellIntegration::State', whose class cannot be named here.
-  - Qt's 'reads the data member State
-    QtWayland::WlShellIntegration::nextState': gives the enum
-    'QtWayland::WlShellIntegration::State', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -115,6 +107,32 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     yet, '__init__', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
+
+  #  The enums Qt writes inside QtWayland::WlShellIntegration, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class GrabberState(CuteNum, scoped=True):
+    """
+    The enum 'QtWayland::WlShellIntegration::GrabberState' of Qt, with the 3
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    Default = Kee[int](0)
+    Resize = Kee[int](1)
+    Move = Kee[int](2)
+
+  class State(CuteNum, scoped=True):
+    """
+    The enum 'QtWayland::WlShellIntegration::State' of Qt, with the 3 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Windowed = Kee[int](0)
+    Maximized = Kee[int](1)
+    FullScreen = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,7 +162,10 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_item = Field()
+  grabberState = Field()
   isPopup = Field()
+  currentState = Field()
+  nextState = Field()
   normalPosition = Field()
   finalPosition = Field()
 
@@ -168,6 +189,18 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     from . import QWaylandQuickShellSurfaceItem
     return QWaylandQuickShellSurfaceItem._cuteAt(address)
 
+  @grabberState.GET
+  def _getGrabberState(self) -> GrabberState:
+    """
+    Reads Qt's data member 'QtWayland::WlShellIntegration::GrabberState
+    QtWayland::WlShellIntegration::grabberState'.
+    """
+    #  reads the data member GrabberState
+    #      QtWayland::WlShellIntegration::grabberState
+    return WlShellIntegration.GrabberState(self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration12grabberState',
+    ))
+
   @isPopup.GET
   def _getIsPopup(self) -> bool:
     """
@@ -177,6 +210,29 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     return self.uglySide.call(
         'ritual_get_9QtWayland18WlShellIntegration7isPopup',
     )
+
+  @currentState.GET
+  def _getCurrentState(self) -> State:
+    """
+    Reads Qt's data member 'QtWayland::WlShellIntegration::State
+    QtWayland::WlShellIntegration::currentState'.
+    """
+    #  reads the data member State
+    #      QtWayland::WlShellIntegration::currentState
+    return WlShellIntegration.State(self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration12currentState',
+    ))
+
+  @nextState.GET
+  def _getNextState(self) -> State:
+    """
+    Reads Qt's data member 'QtWayland::WlShellIntegration::State
+    QtWayland::WlShellIntegration::nextState'.
+    """
+    #  reads the data member State QtWayland::WlShellIntegration::nextState
+    return WlShellIntegration.State(self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration9nextState',
+    ))
 
   @normalPosition.GET
   def _getNormalPosition(self) -> QPointF:
@@ -269,6 +325,23 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
         self._addressOf(value),
     )
 
+  @grabberState.SET
+  def _setGrabberState(self, value: GrabberState) -> None:
+    """
+    Writes Qt's data member 'QtWayland::WlShellIntegration::GrabberState
+    QtWayland::WlShellIntegration::grabberState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, WlShellIntegration.GrabberState):
+      raise TypeException(
+          'grabberState', value, WlShellIntegration.GrabberState)
+    #  writes the data member GrabberState
+    #      QtWayland::WlShellIntegration::grabberState
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration12grabberState',
+        value.value,
+    )
+
   @isPopup.SET
   def _setIsPopup(self, value: bool) -> None:
     """
@@ -280,6 +353,36 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     #  writes the data member bool QtWayland::WlShellIntegration::isPopup
     self.uglySide.call(
         'ritual_set_9QtWayland18WlShellIntegration7isPopup', value,
+    )
+
+  @currentState.SET
+  def _setCurrentState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QtWayland::WlShellIntegration::State
+    QtWayland::WlShellIntegration::currentState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, WlShellIntegration.State):
+      raise TypeException('currentState', value, WlShellIntegration.State)
+    #  writes the data member State
+    #      QtWayland::WlShellIntegration::currentState
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration12currentState',
+        value.value,
+    )
+
+  @nextState.SET
+  def _setNextState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QtWayland::WlShellIntegration::State
+    QtWayland::WlShellIntegration::nextState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, WlShellIntegration.State):
+      raise TypeException('nextState', value, WlShellIntegration.State)
+    #  writes the data member State QtWayland::WlShellIntegration::nextState
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration9nextState', value.value,
     )
 
   @normalPosition.SET

@@ -48,16 +48,16 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickBoundaryRule that has a ritual and that Python
-  can call so far, 39 names in all: 'metaObject', 'tr', 'setTarget', 'write',
-  'enabled', 'setEnabled', 'minimum', 'setMinimum', 'minimumOvershoot',
-  'setMinimumOvershoot', 'maximum', 'setMaximum', 'maximumOvershoot',
-  'setMaximumOvershoot', 'overshootScale', 'setOvershootScale',
-  'currentOvershoot', 'peakOvershoot', 'overshootFilter',
-  'setOvershootFilter', 'returnToBounds', 'easing', 'setEasing',
-  'returnDuration', 'setReturnDuration', 'classBegin', 'componentComplete',
-  'enabledChanged', 'minimumChanged', 'minimumOvershootChanged',
-  'maximumChanged', 'maximumOvershootChanged', 'overshootScaleChanged',
-  'currentOvershootChanged', 'peakOvershootChanged',
+  can call so far, 40 names in all: 'metaObject', 'tr', 'd_func',
+  'setTarget', 'write', 'enabled', 'setEnabled', 'minimum', 'setMinimum',
+  'minimumOvershoot', 'setMinimumOvershoot', 'maximum', 'setMaximum',
+  'maximumOvershoot', 'setMaximumOvershoot', 'overshootScale',
+  'setOvershootScale', 'currentOvershoot', 'peakOvershoot',
+  'overshootFilter', 'setOvershootFilter', 'returnToBounds', 'easing',
+  'setEasing', 'returnDuration', 'setReturnDuration', 'classBegin',
+  'componentComplete', 'enabledChanged', 'minimumChanged',
+  'minimumOvershootChanged', 'maximumChanged', 'maximumOvershootChanged',
+  'overshootScaleChanged', 'currentOvershootChanged', 'peakOvershootChanged',
   'overshootFilterChanged', 'easingChanged', 'returnDurationChanged',
   'returnedToBounds'. It can be made from Python, in 1 way; see '__init__'.
 
@@ -68,10 +68,9 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QQuickBoundaryRule::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickBoundaryRulePrivate *QQuickBoundaryRule::d_func()': gives
-    'QQuickBoundaryRulePrivate', which has no cute class yet.
   - Qt's 'const QQuickBoundaryRulePrivate *QQuickBoundaryRule::d_func()
-    const': gives 'QQuickBoundaryRulePrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickBoundaryRulePrivate
+    *QQuickBoundaryRule::d_func()' takes.
   - Qt's 'QQuickBoundaryRule::~QQuickBoundaryRule()': the destructor: Python
     never removes a C++ QQuickBoundaryRule.
 
@@ -162,6 +161,15 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickBoundaryRule'
+  #  The signals Qt declares in QQuickBoundaryRule, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'enabledChanged', 'minimumChanged', 'minimumOvershootChanged',
+      'maximumChanged', 'maximumOvershootChanged', 'overshootScaleChanged',
+      'currentOvershootChanged', 'peakOvershootChanged',
+      'overshootFilterChanged', 'easingChanged', 'returnDurationChanged',
+      'returnedToBounds',
+  )
 
   #  What C++ makes a QQuickBoundaryRule of, unasked, where a
   #  QQuickBoundaryRule is taken: the one argument of each constructor Qt
@@ -596,6 +604,22 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickBoundaryRulePrivate *QQuickBoundaryRule::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickboundaryrule.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickBoundaryRulePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickBoundaryRulePrivate *QQuickBoundaryRule::d_func()
+    return self.uglySide.call('ritual_ZN18QQuickBoundaryRule6d_funcEv')
 
   @overload(QVariant)
   def write(self, value: QVariant) -> None:

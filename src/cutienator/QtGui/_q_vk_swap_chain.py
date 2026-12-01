@@ -53,34 +53,33 @@ class QVkSwapChain(QRhiSwapChain):
   'hdrInfo', 'newCompatibleRenderPassDescriptor', 'createOrResize'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QVkSwapChain that Python can read
-  are attributes, 8 in all: 'window', 'pixelSize', 'supportsReadback',
-  'stereo', 'bufferCount', 'ds', 'currentImageIndex', 'frameCount'; see the
-  section 'NAMESPACE'.
+  are attributes, 13 in all: 'window', 'pixelSize', 'supportsReadback',
+  'stereo', 'sc', 'bufferCount', 'surface', 'lastConnectedSurface', 'ds',
+  'msaaImageMem', 'shadingRateMapView', 'currentImageIndex', 'frameCount';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkSwapChain::~QVkSwapChain()': the destructor: Python never
     removes a C++ QVkSwapChain.
-  - Qt's 'reads the data member VkSwapchainKHR QVkSwapChain::sc': gives
-    'VkSwapchainKHR', which has no cute class yet.
-  - Qt's 'reads the data member VkSurfaceKHR QVkSwapChain::surface': gives
-    'VkSurfaceKHR', which has no cute class yet.
-  - Qt's 'reads the data member VkSurfaceKHR
-    QVkSwapChain::lastConnectedSurface': gives 'VkSurfaceKHR', which has no
-    cute class yet.
-  - Qt's 'reads the data member VkDeviceMemory QVkSwapChain::msaaImageMem':
-    gives 'VkDeviceMemory', which has no cute class yet.
-  - Qt's 'reads the data member VkImageView
-    QVkSwapChain::shadingRateMapView': gives 'VkImageView', which has no cute
-    class yet.
+  - Qt's 'writes the data member VkSwapchainKHR QVkSwapChain::sc': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkSurfaceKHR QVkSwapChain::surface': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkSurfaceKHR
+    QVkSwapChain::lastConnectedSurface': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member VkDeviceMemory QVkSwapChain::msaaImageMem':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member VkImageView
+    QVkSwapChain::shadingRateMapView': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QVkSwapChain.
+  2 of the 12 functions Qt declares: 2 leans on 'QRhiVulkan.
 
   What to expect
   --------------
@@ -116,9 +115,10 @@ class QVkSwapChain(QRhiSwapChain):
 
     No function of Qt's QVkSwapChain::FrameResources yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QVkSwapChain::FrameResources that Python can read are attributes, 4 in
-    all: 'imageAcquired', 'imageSemWaitable', 'cmdFenceWaitable',
-    'timestampQueryIndex'; see the section 'NAMESPACE'.
+    QVkSwapChain::FrameResources that Python can read are attributes, 7 in
+    all: 'imageSem', 'imageAcquired', 'imageSemWaitable', 'cmdFence',
+    'cmdFenceWaitable', 'cmdBuf', 'timestampQueryIndex'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -126,15 +126,15 @@ class QVkSwapChain(QRhiSwapChain):
     - Qt's 'QVkSwapChain::FrameResources::~FrameResources()': the destructor:
       Python removes its C++ QVkSwapChain::FrameResources by it, and has no
       other use for it.
-    - Qt's 'reads the data member VkSemaphore
-      QVkSwapChain::FrameResources::imageSem': gives 'VkSemaphore', which has
-      no cute class yet.
-    - Qt's 'reads the data member VkFence
-      QVkSwapChain::FrameResources::cmdFence': gives 'VkFence', which has no
-      cute class yet.
-    - Qt's 'reads the data member VkCommandBuffer
-      QVkSwapChain::FrameResources::cmdBuf': gives 'VkCommandBuffer', which
-      has no cute class yet.
+    - Qt's 'writes the data member VkSemaphore
+      QVkSwapChain::FrameResources::imageSem': a data member of a type Python
+      has no way to hand over yet.
+    - Qt's 'writes the data member VkFence
+      QVkSwapChain::FrameResources::cmdFence': a data member of a type Python
+      has no way to hand over yet.
+    - Qt's 'writes the data member VkCommandBuffer
+      QVkSwapChain::FrameResources::cmdBuf': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -178,9 +178,12 @@ class QVkSwapChain(QRhiSwapChain):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    imageSem = Field()
     imageAcquired = Field()
     imageSemWaitable = Field()
+    cmdFence = Field()
     cmdFenceWaitable = Field()
+    cmdBuf = Field()
     timestampQueryIndex = Field()
 
     #  Virtual Variables
@@ -188,6 +191,18 @@ class QVkSwapChain(QRhiSwapChain):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @imageSem.GET
+    def _getImageSem(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkSemaphore
+      QVkSwapChain::FrameResources::imageSem'.
+      """
+      #  reads the data member VkSemaphore
+      #      QVkSwapChain::FrameResources::imageSem
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources8imageSem',
+      )
 
     @imageAcquired.GET
     def _getImageAcquired(self) -> bool:
@@ -213,6 +228,17 @@ class QVkSwapChain(QRhiSwapChain):
           'ritual_get_12QVkSwapChain14FrameResources16imageSemWaitable',
       )
 
+    @cmdFence.GET
+    def _getCmdFence(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkFence
+      QVkSwapChain::FrameResources::cmdFence'.
+      """
+      #  reads the data member VkFence QVkSwapChain::FrameResources::cmdFence
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources8cmdFence',
+      )
+
     @cmdFenceWaitable.GET
     def _getCmdFenceWaitable(self) -> bool:
       """
@@ -223,6 +249,18 @@ class QVkSwapChain(QRhiSwapChain):
       #      QVkSwapChain::FrameResources::cmdFenceWaitable
       return self.uglySide.call(
           'ritual_get_12QVkSwapChain14FrameResources16cmdFenceWaitable',
+      )
+
+    @cmdBuf.GET
+    def _getCmdBuf(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkCommandBuffer
+      QVkSwapChain::FrameResources::cmdBuf'.
+      """
+      #  reads the data member VkCommandBuffer
+      #      QVkSwapChain::FrameResources::cmdBuf
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources6cmdBuf',
       )
 
     @timestampQueryIndex.GET
@@ -403,8 +441,9 @@ class QVkSwapChain(QRhiSwapChain):
 
     No function of Qt's QVkSwapChain::ImageResources yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QVkSwapChain::ImageResources that Python can read are attributes, 1 in
-    all: 'lastUse'; see the section 'NAMESPACE'.
+    QVkSwapChain::ImageResources that Python can read are attributes, 7 in
+    all: 'image', 'imageView', 'fb', 'msaaImage', 'msaaImageView', 'drawSem',
+    'lastUse'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -412,24 +451,24 @@ class QVkSwapChain(QRhiSwapChain):
     - Qt's 'QVkSwapChain::ImageResources::~ImageResources()': the destructor:
       Python removes its C++ QVkSwapChain::ImageResources by it, and has no
       other use for it.
-    - Qt's 'reads the data member VkImage
-      QVkSwapChain::ImageResources::image': gives 'VkImage', which has no
-      cute class yet.
-    - Qt's 'reads the data member VkImageView
-      QVkSwapChain::ImageResources::imageView': gives 'VkImageView', which
-      has no cute class yet.
-    - Qt's 'reads the data member VkFramebuffer
-      QVkSwapChain::ImageResources::fb': gives 'VkFramebuffer', which has no
-      cute class yet.
-    - Qt's 'reads the data member VkImage
-      QVkSwapChain::ImageResources::msaaImage': gives 'VkImage', which has no
-      cute class yet.
-    - Qt's 'reads the data member VkImageView
-      QVkSwapChain::ImageResources::msaaImageView': gives 'VkImageView',
-      which has no cute class yet.
-    - Qt's 'reads the data member VkSemaphore
-      QVkSwapChain::ImageResources::drawSem': gives 'VkSemaphore', which has
-      no cute class yet.
+    - Qt's 'writes the data member VkImage
+      QVkSwapChain::ImageResources::image': a data member of a type Python
+      has no way to hand over yet.
+    - Qt's 'writes the data member VkImageView
+      QVkSwapChain::ImageResources::imageView': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member VkFramebuffer
+      QVkSwapChain::ImageResources::fb': a data member of a type Python has
+      no way to hand over yet.
+    - Qt's 'writes the data member VkImage
+      QVkSwapChain::ImageResources::msaaImage': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member VkImageView
+      QVkSwapChain::ImageResources::msaaImageView': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member VkSemaphore
+      QVkSwapChain::ImageResources::drawSem': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -487,6 +526,12 @@ class QVkSwapChain(QRhiSwapChain):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    image = Field()
+    imageView = Field()
+    fb = Field()
+    msaaImage = Field()
+    msaaImageView = Field()
+    drawSem = Field()
     lastUse = Field()
 
     #  Virtual Variables
@@ -494,6 +539,75 @@ class QVkSwapChain(QRhiSwapChain):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @image.GET
+    def _getImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImage QVkSwapChain::ImageResources::image'.
+      """
+      #  reads the data member VkImage QVkSwapChain::ImageResources::image
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources5image',
+      )
+
+    @imageView.GET
+    def _getImageView(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImageView
+      QVkSwapChain::ImageResources::imageView'.
+      """
+      #  reads the data member VkImageView
+      #      QVkSwapChain::ImageResources::imageView
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources9imageView',
+      )
+
+    @fb.GET
+    def _getFb(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkFramebuffer
+      QVkSwapChain::ImageResources::fb'.
+      """
+      #  reads the data member VkFramebuffer QVkSwapChain::ImageResources::fb
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources2fb',
+      )
+
+    @msaaImage.GET
+    def _getMsaaImage(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImage
+      QVkSwapChain::ImageResources::msaaImage'.
+      """
+      #  reads the data member VkImage
+      #      QVkSwapChain::ImageResources::msaaImage
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources9msaaImage',
+      )
+
+    @msaaImageView.GET
+    def _getMsaaImageView(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkImageView
+      QVkSwapChain::ImageResources::msaaImageView'.
+      """
+      #  reads the data member VkImageView
+      #      QVkSwapChain::ImageResources::msaaImageView
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources13msaaImageView',
+      )
+
+    @drawSem.GET
+    def _getDrawSem(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'VkSemaphore
+      QVkSwapChain::ImageResources::drawSem'.
+      """
+      #  reads the data member VkSemaphore
+      #      QVkSwapChain::ImageResources::drawSem
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources7drawSem',
+      )
 
     @lastUse.GET
     def _getLastUse(self) -> LastUse:
@@ -640,8 +754,13 @@ class QVkSwapChain(QRhiSwapChain):
   pixelSize = Field()
   supportsReadback = Field()
   stereo = Field()
+  sc = Field()
   bufferCount = Field()
+  surface = Field()
+  lastConnectedSurface = Field()
   ds = Field()
+  msaaImageMem = Field()
+  shadingRateMapView = Field()
   currentImageIndex = Field()
   frameCount = Field()
 
@@ -689,6 +808,14 @@ class QVkSwapChain(QRhiSwapChain):
     #  reads the data member bool QVkSwapChain::stereo
     return self.uglySide.call('ritual_get_12QVkSwapChain6stereo')
 
+  @sc.GET
+  def _getSc(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSwapchainKHR QVkSwapChain::sc'.
+    """
+    #  reads the data member VkSwapchainKHR QVkSwapChain::sc
+    return self.uglySide.call('ritual_get_12QVkSwapChain2sc')
+
   @bufferCount.GET
   def _getBufferCount(self) -> int:
     """
@@ -696,6 +823,24 @@ class QVkSwapChain(QRhiSwapChain):
     """
     #  reads the data member int QVkSwapChain::bufferCount
     return self.uglySide.call('ritual_get_12QVkSwapChain11bufferCount')
+
+  @surface.GET
+  def _getSurface(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSurfaceKHR QVkSwapChain::surface'.
+    """
+    #  reads the data member VkSurfaceKHR QVkSwapChain::surface
+    return self.uglySide.call('ritual_get_12QVkSwapChain7surface')
+
+  @lastConnectedSurface.GET
+  def _getLastConnectedSurface(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSurfaceKHR QVkSwapChain::lastConnectedSurface'.
+    """
+    #  reads the data member VkSurfaceKHR QVkSwapChain::lastConnectedSurface
+    return self.uglySide.call(
+        'ritual_get_12QVkSwapChain20lastConnectedSurface',
+    )
 
   @ds.GET
   def _getDs(self) -> Optional[QVkRenderBuffer]:
@@ -706,6 +851,24 @@ class QVkSwapChain(QRhiSwapChain):
     address = self.uglySide.call('ritual_get_12QVkSwapChain2ds')
     from . import QVkRenderBuffer
     return QVkRenderBuffer._cuteAt(address)
+
+  @msaaImageMem.GET
+  def _getMsaaImageMem(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkDeviceMemory QVkSwapChain::msaaImageMem'.
+    """
+    #  reads the data member VkDeviceMemory QVkSwapChain::msaaImageMem
+    return self.uglySide.call('ritual_get_12QVkSwapChain12msaaImageMem')
+
+  @shadingRateMapView.GET
+  def _getShadingRateMapView(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkImageView QVkSwapChain::shadingRateMapView'.
+    """
+    #  reads the data member VkImageView QVkSwapChain::shadingRateMapView
+    return self.uglySide.call(
+        'ritual_get_12QVkSwapChain18shadingRateMapView',
+    )
 
   @currentImageIndex.GET
   def _getCurrentImageIndex(self) -> int:
@@ -840,14 +1003,15 @@ class QVkSwapChain(QRhiSwapChain):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QVkSwapChain::QVkSwapChain(QRhiImplementation *rhi)': leans on
-    'QVkSwapChain::createOrResize()', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'QRhiVulkan::effectiveSampleCountBits(int)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QVkSwapChain.__init__' has no cute function yet. Qt's "
         "'QVkSwapChain::QVkSwapChain(QRhiImplementation *rhi)': leans on "
-        "'QVkSwapChain::createOrResize()', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'QRhiVulkan::effectiveSampleCountBits(int)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1065,12 +1229,13 @@ class QVkSwapChain(QRhiSwapChain):
   @staticmethod
   def ensureSurface(*__, **_) -> Never:
     """
-    Qt's 'bool QVkSwapChain::ensureSurface()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'hdrFormatMatchesVkSurfaceFormat'.
+    Qt's 'bool QVkSwapChain::ensureSurface()': leans on
+    'QRhiVulkan::effectiveSampleCountBits(int)', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QVkSwapChain.ensureSurface' has no cute function yet. Qt's 'bool "
-        "QVkSwapChain::ensureSurface()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'hdrFormatMatchesVkSurfaceFormat'.")
+        "QVkSwapChain::ensureSurface()': leans on "
+        "'QRhiVulkan::effectiveSampleCountBits(int)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")

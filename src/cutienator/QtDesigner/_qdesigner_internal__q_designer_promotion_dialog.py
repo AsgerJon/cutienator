@@ -13,6 +13,7 @@ qdesigner_internal::QDesignerPromotionDialog binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -26,7 +27,7 @@ from ..QtCore import QStringList
 from ..QtWidgets import QDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QItemSelection, QMetaObject, QPoint
   from . import QDesignerPromotionInterface
@@ -59,17 +60,17 @@ class QDesignerPromotionDialog(QDialog):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerPromotionDialog that
-  has a ritual and that Python can call so far, 11 names in all:
+  has a ritual and that Python can call so far, 12 names in all:
   'metaObject', 'baseClassNames', 'selectedBaseClassChanged', 'slotRemove',
   'slotAcceptPromoteTo', 'slotSelectionChanged', 'slotIncludeFileChanged',
   'slotClassNameChanged', 'slotUpdateFromWidgetDatabase',
-  'slotTreeViewContextMenu', 'slotEditSignalsSlots'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's qdesigner_internal::QDesignerPromotionDialog that
-  Python can read are attributes, 10 in all: 'm_mode',
-  'm_promotableWidgetClassName', 'm_core', 'm_promoteTo', 'm_promotion',
-  'm_model', 'm_treeView', 'm_buttonBox', 'm_removeButton',
-  'm_lastSelectedBaseClass'; see the section 'NAMESPACE'.
+  'slotTreeViewContextMenu', 'slotEditSignalsSlots', 'databaseItemAt'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's
+  qdesigner_internal::QDesignerPromotionDialog that Python can read are
+  attributes, 10 in all: 'm_mode', 'm_promotableWidgetClassName', 'm_core',
+  'm_promoteTo', 'm_promotion', 'm_model', 'm_treeView', 'm_buttonBox',
+  'm_removeButton', 'm_lastSelectedBaseClass'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,7 +85,7 @@ class QDesignerPromotionDialog(QDialog):
   What has no ritual
   ------------------
 
-  9 of the 22 functions Qt declares: 6 leans on 'qdesigner_internal; 2 not a
+  8 of the 22 functions Qt declares: 5 leans on 'qdesigner_internal; 2 not a
   gap; 1 the compiler refuses its ritual as it would be written here.
 
   What to expect
@@ -104,7 +105,7 @@ class QDesignerPromotionDialog(QDialog):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::QDesignerPromotionDialog that has
-    no cute function yet, '__init__', 'createButtonBox', 'databaseItemAt',
+    no cute function yet, '__init__', 'createButtonBox',
     'delayedUpdateFromWidgetDatabase', 'displayError',
     'slotNewPromotedClass', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -171,6 +172,9 @@ class QDesignerPromotionDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::QDesignerPromotionDialog'
+  #  The signals Qt declares in qdesigner_internal::QDesignerPromotionDialog,
+  #  by name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('selectedBaseClassChanged',)
 
   #  Fallback Variables
 
@@ -366,6 +370,51 @@ class QDesignerPromotionDialog(QDialog):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QItemSelection, int)
+  def databaseItemAt(
+      self,
+      selected: QItemSelection,
+      flags: int,
+  ) -> Tuple[Optional[QDesignerWidgetDataBaseItemInterface], int]:
+    """
+    Calls Qt's 'QDesignerWidgetDataBaseItemInterface
+    *qdesigner_internal::QDesignerPromotionDialog::databaseItemAt(const
+    QItemSelection &a0, unsigned int &flags) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerpromotiondialog.html
+
+    Parameters
+    ----------
+
+    selected : QItemSelection
+      Passed on as a value: Qt reads the C++ QItemSelection, which stays
+      Python's own.
+
+    flags : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[Optional[QDesignerWidgetDataBaseItemInterface], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'flags'.
+    """
+    #  QDesignerWidgetDataBaseItemInterface
+    #      *qdesigner_internal::QDesignerPromotionDialog::databaseItemAt(
+    #      const QItemSelection &a0, unsigned int &flags) const
+    flags = ctypes.c_uint(flags)
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal24QDesignerPromotionDialog14database'
+        'ItemAtERK14QItemSelectionRj',
+        self._valueOf(selected), ctypes.addressof(flags),
+    )
+    from . import QDesignerWidgetDataBaseItemInterface
+    given = QDesignerWidgetDataBaseItemInterface._cuteAt(address)
+    return given, flags.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -800,41 +849,22 @@ class QDesignerPromotionDialog(QDialog):
         "code for that could be taken.")
 
   @staticmethod
-  def databaseItemAt(*__, **_) -> Never:
-    """
-    Qt's 'QDesignerWidgetDataBaseItemInterface
-    *qdesigner_internal::QDesignerPromotionDialog::databaseItemAt(const
-    QItemSelection &a0, unsigned int &flags) const': leans on
-    'qdesigner_internal::PromotionModel::modelData(QModelIndex const&)
-    const', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QDesignerPromotionDialog.databaseItemAt' has "
-        "no cute function yet. Qt's 'QDesignerWidgetDataBaseItemInterface "
-        "*qdesigner_internal::QDesignerPromotionDialog::databaseItemAt(const"
-        " QItemSelection &a0, unsigned int &flags) const': leans on "
-        "'qdesigner_internal::PromotionModel::modelData(QModelIndex const&) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
   def delayedUpdateFromWidgetDatabase(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::QDesignerPromotionDialog::
     delayedUpdateFromWidgetDatabase()': leans on
-    'qdesigner_internal::QDesignerPromotionDialog::staticMetaObject', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    'qdesigner_internal::PromotionModel::staticMetaObject', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'qdesigner_internal.QDesignerPromotionDialog.delayedUpdateFromWidge"
         "tDatabase' has no cute function yet. Qt's 'void "
         "qdesigner_internal::QDesignerPromotionDialog::delayedUpdateFromWidg"
         "etDatabase()': leans on "
-        "'qdesigner_internal::QDesignerPromotionDialog::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'qdesigner_internal::PromotionModel::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def displayError(*__, **_) -> Never:

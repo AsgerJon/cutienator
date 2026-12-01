@@ -13,9 +13,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtGui import QRhiGraphicsPipeline
 
@@ -89,6 +90,315 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
     UsesScissor = 0x10
 
   Flags = Flag
+
+  #  The classes Qt writes inside QSSGRhiGraphicsPipelineState, each a class
+  #  in here as in C++.
+
+  class InputAssemblerState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QSSGRhiGraphicsPipelineState::InputAssemblerState:
+    a plain Python object standing in front of one C++
+    QSSGRhiGraphicsPipelineState::InputAssemblerState.
+
+    C++ hands a QSSGRhiGraphicsPipelineState::InputAssemblerState around as a
+    copy, so every C++ QSSGRhiGraphicsPipelineState::InputAssemblerState
+    behind a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QSSGRhiGraphicsPipelineState::InputAssemblerState
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QSSGRhiGraphicsPipelineState::InputAssemblerState that
+    Python can read are attributes, 3 in all: 'inputLayout', 'topology',
+    'targetCount'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QSSGRhiGraphicsPipelineState::InputAssemblerState::
+      ~InputAssemblerState()': the destructor: Python removes its C++
+      QSSGRhiGraphicsPipelineState::InputAssemblerState by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QSSGRhiGraphicsPipelineState::InputAssemblerState is created at
+      the first use, not by
+      'QSSGRhiGraphicsPipelineState::InputAssemblerState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QSSGRhiGraphicsPipelineState::InputAssemblerState
+      back gives a copy the ritual made for Python, in a new cute
+      QSSGRhiGraphicsPipelineState::InputAssemblerState.
+    """
+
+    #  The enums Qt writes inside
+    #  QSSGRhiGraphicsPipelineState::InputAssemblerState, each a class in
+    #  here as in C++, and the names Qt has for the combinations of its flags
+    #  enums.
+
+    class InputSemantic(CuteNum):
+      """
+      The enum
+      'QSSGRhiGraphicsPipelineState::InputAssemblerState::InputSemantic' of
+      Qt, with the 11 names Qt gives in it.
+      """
+
+      PositionSemantic = Kee[int](0)
+      NormalSemantic = Kee[int](1)
+      TexCoord0Semantic = Kee[int](2)
+      TexCoord1Semantic = Kee[int](3)
+      TangentSemantic = Kee[int](4)
+      BinormalSemantic = Kee[int](5)
+      ColorSemantic = Kee[int](6)
+      MaxTargetSemantic = Kee[int](6)
+      JointSemantic = Kee[int](7)
+      WeightSemantic = Kee[int](8)
+      TexCoordLightmapSemantic = Kee[int](9)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QSSGRhiGraphicsPipelineState::InputAssemblerState'
+
+    #  Qt's '~QSSGRhiGraphicsPipelineState::InputAssemblerState()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QSSGRhiGraphicsPipelineState::InputAssemblerState behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerStateD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's
+    #  QSSGRhiGraphicsPipelineState::InputAssemblerState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    inputLayout = Field()
+    topology = Field()
+    targetCount = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @inputLayout.GET
+    def _getInputLayout(self) -> QRhiVertexInputLayout:
+      """
+      Reads Qt's data member 'QRhiVertexInputLayout
+      QSSGRhiGraphicsPipelineState::InputAssemblerState::inputLayout' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGRhiGraphicsPipelineState::InputAssemblerState. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRhiVertexInputLayout
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState::inputLayout
+      address = self.uglySide.call(
+          'ritual_get_28QSSGRhiGraphicsPipelineState19InputAssemblerState11'
+          'inputLayout',
+      )
+      from ..QtGui import QRhiVertexInputLayout
+      return QRhiVertexInputLayout._cuteInside(address, self)
+
+    @topology.GET
+    def _getTopology(self) -> QRhiGraphicsPipeline.Topology:
+      """
+      Reads Qt's data member 'QRhiGraphicsPipeline::Topology
+      QSSGRhiGraphicsPipelineState::InputAssemblerState::topology'.
+      """
+      #  reads the data member QRhiGraphicsPipeline::Topology
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState::topology
+      return QRhiGraphicsPipeline.Topology(self.uglySide.call(
+          'ritual_get_28QSSGRhiGraphicsPipelineState19InputAssemblerState8t'
+          'opology',
+      ))
+
+    @targetCount.GET
+    def _getTargetCount(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QSSGRhiGraphicsPipelineState::InputAssemblerState::targetCount'.
+      """
+      #  reads the data member quint8
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState::targetCount
+      return self.uglySide.call(
+          'ritual_get_28QSSGRhiGraphicsPipelineState19InputAssemblerState11'
+          'targetCount',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @inputLayout.SET
+    def _setInputLayout(self, value: QRhiVertexInputLayout) -> None:
+      """
+      Writes Qt's data member 'QRhiVertexInputLayout
+      QSSGRhiGraphicsPipelineState::InputAssemblerState::inputLayout'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiVertexInputLayout
+      if not isinstance(value, QRhiVertexInputLayout):
+        raise TypeException('inputLayout', value, QRhiVertexInputLayout)
+      #  writes the data member QRhiVertexInputLayout
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState::inputLayout
+      self.uglySide.call(
+          'ritual_set_28QSSGRhiGraphicsPipelineState19InputAssemblerState11'
+          'inputLayout',
+          self._valueOf(value),
+      )
+
+    @topology.SET
+    def _setTopology(self, value: QRhiGraphicsPipeline.Topology) -> None:
+      """
+      Writes Qt's data member 'QRhiGraphicsPipeline::Topology
+      QSSGRhiGraphicsPipelineState::InputAssemblerState::topology'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiGraphicsPipeline.Topology):
+        raise TypeException('topology', value, QRhiGraphicsPipeline.Topology)
+      #  writes the data member QRhiGraphicsPipeline::Topology
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState::topology
+      self.uglySide.call(
+          'ritual_set_28QSSGRhiGraphicsPipelineState19InputAssemblerState8t'
+          'opology',
+          value.value,
+      )
+
+    @targetCount.SET
+    def _setTargetCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QSSGRhiGraphicsPipelineState::InputAssemblerState::targetCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('targetCount', value, int)
+      #  writes the data member quint8
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState::targetCount
+      self.uglySide.call(
+          'ritual_set_28QSSGRhiGraphicsPipelineState19InputAssemblerState11'
+          'targetCount',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> InputAssemblerState:
+      """
+      Gives a new QSSGRhiGraphicsPipelineState::InputAssemblerState made by
+      Qt's copy constructor: a C++
+      QSSGRhiGraphicsPipelineState::InputAssemblerState of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRhiGraphicsPipelineState.InputAssemblerState(self)
+
+    def __deepcopy__(self, memo: dict) -> InputAssemblerState:
+      """As '__copy__': C++ copies a QSSGRhiGraphicsPipelineState::InputAssemblerState whole."""
+      return QSSGRhiGraphicsPipelineState.InputAssemblerState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiGraphicsPipelineState::InputAssemblerState::
+      InputAssemblerState()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhigraphicspipelinestate-inputassemblerstate.html
+      """
+      #  QSSGRhiGraphicsPipelineState::InputAssemblerState::
+      #      InputAssemblerState()
+      self._noteCreation(
+          QSSGRhiGraphicsPipelineState.InputAssemblerState, lambda: Rituals.call(
+              'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerState'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGRhiGraphicsPipelineState.InputAssemblerState,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiGraphicsPipelineState::InputAssemblerState::
+      InputAssemblerState(const
+      QSSGRhiGraphicsPipelineState::InputAssemblerState &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhigraphicspipelinestate-inputassemblerstate.html
+
+      Parameters
+      ----------
+
+      other : QSSGRhiGraphicsPipelineState.InputAssemblerState
+        Passed on as a value: Qt reads the C++
+        QSSGRhiGraphicsPipelineState::InputAssemblerState, which stays
+        Python's own.
+      """
+      #  QSSGRhiGraphicsPipelineState::InputAssemblerState::
+      #      InputAssemblerState(const
+      #      QSSGRhiGraphicsPipelineState::InputAssemblerState &other)
+      self._noteCreation(
+          QSSGRhiGraphicsPipelineState.InputAssemblerState, lambda: Rituals.call(
+              'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerState'
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,7 +22,7 @@ from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,7 +41,7 @@ class SimpleArrayData(QV4.ArrayData):
   -----------
 
   Every function of Qt's QV4::SimpleArrayData that has a ritual and that
-  Python can call so far, 16 names in all: '__dataTest', 'd',
+  Python can call so far, 17 names in all: 'staticVTable', '__dataTest', 'd',
   'defaultInternalClass', 'mappedIndex', 'data', 'len', 'reallocate', 'get',
   'put', 'putArray', 'del_', 'setAttribute', 'push_front', 'pop_front',
   'truncate', 'length'. None can be made from Python: one comes out of a
@@ -50,8 +50,6 @@ class SimpleArrayData(QV4.ArrayData):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QV4::VTable *QV4::SimpleArrayData::staticVTable()': gives
-    'QV4::VTable', which has no cute class yet.
   - Qt's 'Data *QV4::SimpleArrayData::d()': takes in Python what 'const Data
     *QV4::SimpleArrayData::d() const' takes.
 
@@ -59,8 +57,7 @@ class SimpleArrayData(QV4.ArrayData):
   ------------------
 
   3 of the 21 functions Qt declares: 1 not a gap; 1 takes or gives a type
-  that cannot be passed yet; 1 the compiler refuses its ritual as it would be
-  written here.
+  that cannot be passed yet; 1 forbidden.
 
   What to expect
   --------------
@@ -73,14 +70,30 @@ class SimpleArrayData(QV4.ArrayData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::SimpleArrayData.
-  - Each name of Qt's QV4::SimpleArrayData that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable *QV4::SimpleArrayData::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-simplearraydata.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::SimpleArrayData::staticVTable()
+    address = Rituals.call('ritual_ZN3QV415SimpleArrayData12staticVTableEv')
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'])
@@ -523,19 +536,6 @@ class SimpleArrayData(QV4.ArrayData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::SimpleArrayData::SimpleArrayData()': the compiler refuses its
-    ritual as it would be written here: call to implicitly-deleted default
-    constructor of 'QV4::SimpleArrayData'.
-    """
-    raise NotImplementedError(
-        "'QV4.SimpleArrayData.__init__' has no cute function yet. Qt's "
-        "'QV4::SimpleArrayData::SimpleArrayData()': the compiler refuses "
-        "its ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::SimpleArrayData'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

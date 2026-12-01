@@ -18,15 +18,16 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from . import DocumentModel, QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QString, QXmlStreamAttributes
   from ..QtCore import QXmlStreamReader
@@ -54,7 +55,7 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QScxmlCompilerPrivate that has a ritual and that
-  Python can call so far, 77 names in all: 'get', 'verifyDocument',
+  Python can call so far, 79 names in all: 'get', 'verifyDocument',
   'scxmlDocument', 'fileName', 'setFileName', 'loader', 'setLoader',
   'readDocument', 'parseSubDocument', 'parseSubElement', 'load', 'errors',
   'addError', 'instantiateStateMachine', 'instantiateDataModel',
@@ -78,11 +79,11 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   'postReadElementContent', 'postReadElementParam', 'postReadElementScript',
   'postReadElementSend', 'postReadElementCancel', 'postReadElementInvoke',
   'postReadElementFinalize', 'readElement', 'resetDocument',
-  'currentStateUp', 'flushInstruction', 'hasPrevious'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QScxmlCompilerPrivate that Python can read are attributes, 6 in all:
+  'currentStateUp', 'flushInstruction', 'current', 'previous', 'hasPrevious'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QScxmlCompilerPrivate that Python can read are attributes, 7 in all:
   'm_fileName', 'm_currentState', 'm_defaultLoader', 'm_loader', 'm_reader',
-  'm_errors'; see the section 'NAMESPACE'.
+  'm_stack', 'm_errors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,10 +93,6 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     QScxmlCompilerPrivate::ParserState::Kind kind)': names the enum
     'QScxmlCompilerPrivate::ParserState::Kind', whose class cannot be named
     here.
-  - Qt's 'ParserState &QScxmlCompilerPrivate::current()': gives
-    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
-  - Qt's 'ParserState &QScxmlCompilerPrivate::previous()': gives
-    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
 
   What to expect
   --------------
@@ -108,9 +105,6 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QScxmlCompilerPrivate.
-  - Each name of Qt's QScxmlCompilerPrivate that has no cute function yet,
-    'current', 'previous', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QScxmlCompilerPrivate, each a class in here
@@ -130,15 +124,13 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QScxmlCompilerPrivate::DefaultLoader yet. It can be
+    Every function of Qt's QScxmlCompilerPrivate::DefaultLoader that has a
+    ritual and that Python can call so far, 1 name in all: 'load'. It can be
     made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QByteArray QScxmlCompilerPrivate::DefaultLoader::load(const
-      QString &name, const QString &baseDir, QStringList *errors)': names
-      'QStringList', which has no cute class yet.
     - Qt's 'QScxmlCompilerPrivate::DefaultLoader::~DefaultLoader()': the
       destructor: Python removes its C++ QScxmlCompilerPrivate::DefaultLoader
       by it, and has no other use for it.
@@ -278,6 +270,578 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload(str, str, int)
+    @overload(str, str, NoneType)
+    def load(
+        self,
+        name: str,
+        baseDir: str,
+        errors: Optional[int],
+    ) -> QByteArray:
+      """
+      Calls Qt's 'QByteArray QScxmlCompilerPrivate::DefaultLoader::load(const
+      QString &name, const QString &baseDir, QStringList *errors)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-defaultloader.html#load
+
+      Parameters
+      ----------
+
+      name : str
+        Passed on as it is: a QString is made of it for the call.
+
+      baseDir : str
+        Passed on as it is: a QString is made of it for the call.
+
+      errors : Optional[int]
+        The address of a 'QStringList', which no cute class stands for, as a
+        number: an int, passed on as it is. None is passed on as no address.
+
+      Returns
+      -------
+
+      QByteArray
+        A new cute QByteArray around the copy Qt gave back. Python owns it.
+      """
+      #  QByteArray QScxmlCompilerPrivate::DefaultLoader::load(const QString
+      #      &name, const QString &baseDir, QStringList *errors)
+      address = self.uglySide.call(
+          'ritual_ZN21QScxmlCompilerPrivate13DefaultLoader4loadERK7QStringS'
+          '3_P5QListIS1_E',
+          name, baseDir, errors,
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteOwning(address)
+
+  class ParserState(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QScxmlCompilerPrivate::ParserState: a plain Python
+    object standing in front of one C++ QScxmlCompilerPrivate::ParserState.
+
+    C++ hands a QScxmlCompilerPrivate::ParserState around as a copy, so every
+    C++ QScxmlCompilerPrivate::ParserState behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QScxmlCompilerPrivate::ParserState that has a
+    ritual and that Python can call so far, 6 names in all: 'collectChars',
+    'validChild', 'isExecutableContent', 'nameToParserStateKind',
+    'requiredAttributes', 'optionalAttributes'. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's
+    QScxmlCompilerPrivate::ParserState that Python can read are attributes, 4
+    in all: 'kind', 'chars', 'instruction', 'instructionContainer'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QScxmlCompilerPrivate::ParserState::~ParserState()': the
+      destructor: Python removes its C++ QScxmlCompilerPrivate::ParserState
+      by it, and has no other use for it.
+    - Qt's 'writes the data member DocumentModel::InstructionSequence *
+      QScxmlCompilerPrivate::ParserState::instructionContainer': a data
+      member of a type Python has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QScxmlCompilerPrivate::ParserState is created at the first use,
+      not by 'QScxmlCompilerPrivate::ParserState(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QScxmlCompilerPrivate::ParserState back gives a
+      copy the ritual made for Python, in a new cute
+      QScxmlCompilerPrivate::ParserState.
+    """
+
+    #  The enums Qt writes inside QScxmlCompilerPrivate::ParserState, each a
+    #  class in here as in C++, and the names Qt has for the combinations of
+    #  its flags enums.
+
+    class Kind(CuteNum):
+      """
+      The enum 'QScxmlCompilerPrivate::ParserState::Kind' of Qt, with the 27
+      names Qt gives in it.
+      """
+
+      Scxml = Kee[int](0)
+      State = Kee[int](1)
+      Parallel = Kee[int](2)
+      Transition = Kee[int](3)
+      Initial = Kee[int](4)
+      Final = Kee[int](5)
+      OnEntry = Kee[int](6)
+      OnExit = Kee[int](7)
+      History = Kee[int](8)
+      Raise = Kee[int](9)
+      If = Kee[int](10)
+      ElseIf = Kee[int](11)
+      Else = Kee[int](12)
+      Foreach = Kee[int](13)
+      Log = Kee[int](14)
+      DataModel = Kee[int](15)
+      Data = Kee[int](16)
+      Assign = Kee[int](17)
+      DoneData = Kee[int](18)
+      Content = Kee[int](19)
+      Param = Kee[int](20)
+      Script = Kee[int](21)
+      Send = Kee[int](22)
+      Cancel = Kee[int](23)
+      Invoke = Kee[int](24)
+      Finalize = Kee[int](25)
+      NULL = Kee[int](26)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(Kind)
+    def isExecutableContent(kind: Kind) -> bool:
+      """
+      Calls Qt's 'bool
+      QScxmlCompilerPrivate::ParserState::isExecutableContent(ParserState::
+      Kind kind)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      kind : Kind
+        Passed on as its number.
+      """
+      #  bool QScxmlCompilerPrivate::ParserState::isExecutableContent(
+      #      ParserState::Kind kind)
+      return Rituals.call(
+          'ritual_ZN21QScxmlCompilerPrivate11ParserState19isExecutableConte'
+          'ntENS0_4KindE',
+          kind.value,
+      )
+
+    @staticmethod
+    @overload(str)
+    def nameToParserStateKind(name: str) -> Kind:
+      """
+      Calls Qt's 'Kind
+      QScxmlCompilerPrivate::ParserState::nameToParserStateKind(QStringView
+      name)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      name : str
+        Passed on as it is: a QString is made of it for the call.
+
+      Returns
+      -------
+
+      Kind
+        The member standing for the number Qt gave back. For a number Qt
+        gives no name it is the member without a name that 'Kind(number)'
+        gives.
+      """
+      #  Kind QScxmlCompilerPrivate::ParserState::nameToParserStateKind(
+      #      QStringView name)
+      return QScxmlCompilerPrivate.ParserState.Kind(Rituals.call(
+          'ritual_ZN21QScxmlCompilerPrivate11ParserState21nameToParserState'
+          'KindE11QStringView',
+          name,
+      ))
+
+    @staticmethod
+    @overload(Kind)
+    def requiredAttributes(kind: Kind) -> QStringList:
+      """
+      Calls Qt's 'QStringList
+      QScxmlCompilerPrivate::ParserState::requiredAttributes(Kind kind)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      kind : Kind
+        Passed on as its number.
+
+      Returns
+      -------
+
+      QStringList
+        A new cute list around the copy Qt gave back. Python owns it.
+      """
+      #  QStringList
+      #      QScxmlCompilerPrivate::ParserState::requiredAttributes(Kind
+      #      kind)
+      address = Rituals.call(
+          'ritual_ZN21QScxmlCompilerPrivate11ParserState18requiredAttribute'
+          'sENS0_4KindE',
+          kind.value,
+      )
+      return QStringList._cuteOwning(address)
+
+    @staticmethod
+    @overload(Kind)
+    def optionalAttributes(kind: Kind) -> QStringList:
+      """
+      Calls Qt's 'QStringList
+      QScxmlCompilerPrivate::ParserState::optionalAttributes(Kind kind)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      kind : Kind
+        Passed on as its number.
+
+      Returns
+      -------
+
+      QStringList
+        A new cute list around the copy Qt gave back. Python owns it.
+      """
+      #  QStringList
+      #      QScxmlCompilerPrivate::ParserState::optionalAttributes(Kind
+      #      kind)
+      address = Rituals.call(
+          'ritual_ZN21QScxmlCompilerPrivate11ParserState18optionalAttribute'
+          'sENS0_4KindE',
+          kind.value,
+      )
+      return QStringList._cuteOwning(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QScxmlCompilerPrivate::ParserState'
+
+    #  What C++ makes a QScxmlCompilerPrivate::ParserState of, unasked, where
+    #  a QScxmlCompilerPrivate::ParserState is taken: the one argument of
+    #  each constructor Qt does not declare 'explicit'. A call given one of
+    #  these where a QScxmlCompilerPrivate::ParserState is taken makes one of
+    #  it; see 'CuteSpace'.
+    __implicit_from__ = ('QScxmlCompilerPrivate.ParserState.Kind',)
+
+    #  Qt's '~QScxmlCompilerPrivate::ParserState()'. Naming it makes this a
+    #  value class: Python owns every C++ QScxmlCompilerPrivate::ParserState
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN21QScxmlCompilerPrivate11ParserStateD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QScxmlCompilerPrivate::ParserState, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    kind = Field()
+    chars = Field()
+    instruction = Field()
+    instructionContainer = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @kind.GET
+    def _getKind(self) -> Kind:
+      """
+      Reads Qt's data member 'QScxmlCompilerPrivate::ParserState::Kind
+      QScxmlCompilerPrivate::ParserState::kind'.
+      """
+      #  reads the data member Kind QScxmlCompilerPrivate::ParserState::kind
+      return QScxmlCompilerPrivate.ParserState.Kind(self.uglySide.call(
+          'ritual_get_21QScxmlCompilerPrivate11ParserState4kind',
+      ))
+
+    @chars.GET
+    def _getChars(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QScxmlCompilerPrivate::ParserState::chars'.
+      """
+      #  reads the data member QString
+      #      QScxmlCompilerPrivate::ParserState::chars
+      return self.uglySide.call(
+          'ritual_get_21QScxmlCompilerPrivate11ParserState5chars',
+      )
+
+    @instruction.GET
+    def _getInstruction(self) -> Optional[DocumentModel.Instruction]:
+      """
+      Reads Qt's data member 'DocumentModel::Instruction *
+      QScxmlCompilerPrivate::ParserState::instruction'.
+      """
+      #  reads the data member DocumentModel::Instruction *
+      #      QScxmlCompilerPrivate::ParserState::instruction
+      address = self.uglySide.call(
+          'ritual_get_21QScxmlCompilerPrivate11ParserState11instruction',
+      )
+      return DocumentModel.Instruction._cuteAt(address)
+
+    @instructionContainer.GET
+    def _getInstructionContainer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'DocumentModel::InstructionSequence *
+      QScxmlCompilerPrivate::ParserState::instructionContainer'.
+      """
+      #  reads the data member DocumentModel::InstructionSequence *
+      #      QScxmlCompilerPrivate::ParserState::instructionContainer
+      return self.uglySide.call(
+          'ritual_get_21QScxmlCompilerPrivate11ParserState20instructionCont'
+          'ainer',
+      )
+
+    @overload(Kind)
+    def validChild(self, child: Kind) -> bool:
+      """
+      Calls Qt's 'bool
+      QScxmlCompilerPrivate::ParserState::validChild(ParserState::Kind child)
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      child : Kind
+        Passed on as its number.
+      """
+      #  bool
+      #      QScxmlCompilerPrivate::ParserState::validChild(ParserState::Kind
+      #      child) const
+      return self.uglySide.call(
+          'ritual_ZNK21QScxmlCompilerPrivate11ParserState10validChildENS0_4'
+          'KindE',
+          child.value,
+      )
+
+    @staticmethod
+    @overload(Kind, Kind)
+    def validChild(parent: Kind, child: Kind) -> bool:
+      """
+      Calls Qt's 'bool
+      QScxmlCompilerPrivate::ParserState::validChild(ParserState::Kind
+      parent, ParserState::Kind child)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      parent : Kind
+        Passed on as its number.
+
+      child : Kind
+        Passed on as its number.
+      """
+      #  bool
+      #      QScxmlCompilerPrivate::ParserState::validChild(ParserState::Kind
+      #      parent, ParserState::Kind child)
+      return Rituals.call(
+          'ritual_ZN21QScxmlCompilerPrivate11ParserState10validChildENS0_4K'
+          'indES1_',
+          parent.value, child.value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @kind.SET
+    def _setKind(self, value: Kind) -> None:
+      """
+      Writes Qt's data member 'QScxmlCompilerPrivate::ParserState::Kind
+      QScxmlCompilerPrivate::ParserState::kind'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QScxmlCompilerPrivate.ParserState.Kind):
+        raise TypeException(
+            'kind', value, QScxmlCompilerPrivate.ParserState.Kind)
+      #  writes the data member Kind QScxmlCompilerPrivate::ParserState::kind
+      self.uglySide.call(
+          'ritual_set_21QScxmlCompilerPrivate11ParserState4kind',
+          value.value,
+      )
+
+    @chars.SET
+    def _setChars(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QScxmlCompilerPrivate::ParserState::chars'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('chars', value, str)
+      #  writes the data member QString
+      #      QScxmlCompilerPrivate::ParserState::chars
+      self.uglySide.call(
+          'ritual_set_21QScxmlCompilerPrivate11ParserState5chars', value,
+      )
+
+    @instruction.SET
+    def _setInstruction(self, value: DocumentModel.Instruction) -> None:
+      """
+      Writes Qt's data member 'DocumentModel::Instruction *
+      QScxmlCompilerPrivate::ParserState::instruction'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (DocumentModel.Instruction, NoneType)):
+        raise TypeException(
+            'instruction', value, DocumentModel.Instruction, NoneType)
+      #  writes the data member DocumentModel::Instruction *
+      #      QScxmlCompilerPrivate::ParserState::instruction
+      self.uglySide.call(
+          'ritual_set_21QScxmlCompilerPrivate11ParserState11instruction',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ParserState:
+      """
+      Gives a new QScxmlCompilerPrivate::ParserState made by Qt's copy
+      constructor: a C++ QScxmlCompilerPrivate::ParserState of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QScxmlCompilerPrivate.ParserState(self)
+
+    def __deepcopy__(self, memo: dict) -> ParserState:
+      """As '__copy__': C++ copies a QScxmlCompilerPrivate::ParserState whole."""
+      return QScxmlCompilerPrivate.ParserState(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    @overload(Kind)
+    def __init__(self, someKind: Kind = Kind.NULL) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlCompilerPrivate::ParserState::ParserState(Kind someKind)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      someKind : Kind
+        Passed on as its number. May be left out, as in Qt: it is then
+        Kind.NULL.
+      """
+      #  QScxmlCompilerPrivate::ParserState::ParserState(Kind someKind)
+      self._noteCreation(
+          QScxmlCompilerPrivate.ParserState, lambda: Rituals.call(
+              'ritual_ZN21QScxmlCompilerPrivate11ParserStateC1ENS0_4KindE',
+              someKind.value,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QScxmlCompilerPrivate.ParserState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlCompilerPrivate::ParserState::ParserState(const
+      QScxmlCompilerPrivate::ParserState &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+
+      Parameters
+      ----------
+
+      other : QScxmlCompilerPrivate.ParserState
+        Passed on as a value: Qt reads the C++
+        QScxmlCompilerPrivate::ParserState, which stays Python's own.
+      """
+      #  QScxmlCompilerPrivate::ParserState::ParserState(const
+      #      QScxmlCompilerPrivate::ParserState &other)
+      self._noteCreation(
+          QScxmlCompilerPrivate.ParserState, lambda: Rituals.call(
+              'ritual_ZN21QScxmlCompilerPrivate11ParserStateC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def collectChars(self) -> bool:
+      """
+      Calls Qt's 'bool QScxmlCompilerPrivate::ParserState::collectChars()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-parserstate.html
+      """
+      #  bool QScxmlCompilerPrivate::ParserState::collectChars()
+      return self.uglySide.call(
+          'ritual_ZN21QScxmlCompilerPrivate11ParserState12collectCharsEv',
+      )
+
+  #  Qt's 'QList<QScxmlCompilerPrivate::ParserState>': the list of
+  #  QScxmlCompilerPrivate::ParserState, which 'QList[ParserState]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QScxmlCompilerPrivate::ParserState.
+  QList.createKind(
+      ParserState, 'value',
+      make='ritual_list_make_QScxmlCompilerPrivate__ParserState',
+      add='ritual_list_add_QScxmlCompilerPrivate__ParserState',
+      size='ritual_list_size_QScxmlCompilerPrivate__ParserState',
+      at='ritual_list_at_QScxmlCompilerPrivate__ParserState',
+      drop='ritual_list_drop_QScxmlCompilerPrivate__ParserState',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,6 +909,7 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   m_defaultLoader = Field()
   m_loader = Field()
   m_reader = Field()
+  m_stack = Field()
   m_errors = Field()
 
   #  Virtual Variables
@@ -417,6 +982,21 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QXmlStreamReader
     return QXmlStreamReader._cuteAt(address)
+
+  @m_stack.GET
+  def _getM_stack(self) -> QList[ParserState]:
+    """
+    Reads Qt's data member 'QList<QScxmlCompilerPrivate::ParserState>
+    QScxmlCompilerPrivate::m_stack' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QScxmlCompilerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ParserState>
+    #      QScxmlCompilerPrivate::m_stack
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate7m_stack',
+    )
+    return QList[QScxmlCompilerPrivate.ParserState]._cuteInside(address, self)
 
   @m_errors.GET
   def _getM_errors(self) -> QList[QScxmlError]:
@@ -671,6 +1251,24 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_21QScxmlCompilerPrivate8m_reader',
         self._addressOf(value),
+    )
+
+  @m_stack.SET
+  def _setM_stack(self, value: QList[ParserState]) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlCompilerPrivate::ParserState>
+    QScxmlCompilerPrivate::m_stack'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QScxmlCompilerPrivate.ParserState](value)
+    if not isinstance(value, QList[QScxmlCompilerPrivate.ParserState]):
+      raise TypeException(
+          'm_stack', value, QList[QScxmlCompilerPrivate.ParserState])
+    #  writes the data member QList<ParserState>
+    #      QScxmlCompilerPrivate::m_stack
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate7m_stack', self._valueOf(value),
     )
 
   @m_errors.SET
@@ -1768,24 +2366,41 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QScxmlCompilerPrivate16flushInstructionEv',
     )
 
-  @staticmethod
-  def current(*__, **_) -> Never:
+  def current(self) -> Optional[ParserState]:
     """
-    Qt's 'ParserState &QScxmlCompilerPrivate::current()': gives
-    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlCompilerPrivate.current' has no cute function yet. Qt's "
-        "'ParserState &QScxmlCompilerPrivate::current()': gives "
-        "'QScxmlCompilerPrivate::ParserState', which has no cute class yet.")
+    Calls Qt's 'ParserState &QScxmlCompilerPrivate::current()'.
 
-  @staticmethod
-  def previous(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlcompilerprivate.html#current
+
+    Returns
+    -------
+
+    Optional[ParserState]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    Qt's 'ParserState &QScxmlCompilerPrivate::previous()': gives
-    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
+    #  ParserState &QScxmlCompilerPrivate::current()
+    address = self.uglySide.call(
+        'ritual_ZN21QScxmlCompilerPrivate7currentEv',
+    )
+    return QScxmlCompilerPrivate.ParserState._cuteAt(address)
+
+  def previous(self) -> Optional[ParserState]:
     """
-    raise NotImplementedError(
-        "'QScxmlCompilerPrivate.previous' has no cute function yet. Qt's "
-        "'ParserState &QScxmlCompilerPrivate::previous()': gives "
-        "'QScxmlCompilerPrivate::ParserState', which has no cute class yet.")
+    Calls Qt's 'ParserState &QScxmlCompilerPrivate::previous()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlcompilerprivate.html#previous
+
+    Returns
+    -------
+
+    Optional[ParserState]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ParserState &QScxmlCompilerPrivate::previous()
+    address = self.uglySide.call(
+        'ritual_ZN21QScxmlCompilerPrivate8previousEv',
+    )
+    return QScxmlCompilerPrivate.ParserState._cuteAt(address)

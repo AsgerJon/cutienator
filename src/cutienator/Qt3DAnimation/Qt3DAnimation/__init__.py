@@ -51,9 +51,6 @@ __all__ = (
     'QChannelMapperPrivate',
     'QClock',
     'QClockPrivate',
-    'QKeyframeAnimationPrivate',
-    'QMorphingAnimationPrivate',
-    'QVertexBlendAnimationPrivate',
     'QAbstractChannelMappingPrivate',
     'QAbstractClipAnimator',
     'QAbstractClipAnimatorPrivate',
@@ -68,9 +65,12 @@ __all__ = (
     'QChannelMapping',
     'QClipBlendValue',
     'QClipBlendValuePrivate',
+    'QKeyframeAnimationPrivate',
     'QLerpClipBlend',
     'QLerpClipBlendPrivate',
+    'QMorphingAnimationPrivate',
     'QSkeletonMapping',
+    'QVertexBlendAnimationPrivate',
     'QAnimationController',
     'QBlendedClipAnimator',
     'QBlendedClipAnimatorPrivate',
@@ -124,9 +124,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from .._qt3_d_animation__q_channel_mapper_private import QChannelMapperPrivate
   from .._qt3_d_animation__q_clock import QClock
   from .._qt3_d_animation__q_clock_private import QClockPrivate
-  from .._qt3_d_animation__q_keyframe_animation_private import QKeyframeAnimationPrivate
-  from .._qt3_d_animation__q_morphing_animation_private import QMorphingAnimationPrivate
-  from .._qt3_d_animation__q_vertex_blend_animation_private import QVertexBlendAnimationPrivate
   from .._qt3_d_animation__q_abstract_channel_mapping_private import QAbstractChannelMappingPrivate
   from .._qt3_d_animation__q_abstract_clip_animator import QAbstractClipAnimator
   from .._qt3_d_animation__q_abstract_clip_animator_private import QAbstractClipAnimatorPrivate
@@ -141,9 +138,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from .._qt3_d_animation__q_channel_mapping import QChannelMapping
   from .._qt3_d_animation__q_clip_blend_value import QClipBlendValue
   from .._qt3_d_animation__q_clip_blend_value_private import QClipBlendValuePrivate
+  from .._qt3_d_animation__q_keyframe_animation_private import QKeyframeAnimationPrivate
   from .._qt3_d_animation__q_lerp_clip_blend import QLerpClipBlend
   from .._qt3_d_animation__q_lerp_clip_blend_private import QLerpClipBlendPrivate
+  from .._qt3_d_animation__q_morphing_animation_private import QMorphingAnimationPrivate
   from .._qt3_d_animation__q_skeleton_mapping import QSkeletonMapping
+  from .._qt3_d_animation__q_vertex_blend_animation_private import QVertexBlendAnimationPrivate
   from .._qt3_d_animation__q_animation_controller import QAnimationController
   from .._qt3_d_animation__q_blended_clip_animator import QBlendedClipAnimator
   from .._qt3_d_animation__q_blended_clip_animator_private import QBlendedClipAnimatorPrivate
@@ -196,9 +196,6 @@ else:
       'QChannelMapperPrivate': '_qt3_d_animation__q_channel_mapper_private',
       'QClock': '_qt3_d_animation__q_clock',
       'QClockPrivate': '_qt3_d_animation__q_clock_private',
-      'QKeyframeAnimationPrivate': '_qt3_d_animation__q_keyframe_animation_private',
-      'QMorphingAnimationPrivate': '_qt3_d_animation__q_morphing_animation_private',
-      'QVertexBlendAnimationPrivate': '_qt3_d_animation__q_vertex_blend_animation_private',
       'QAbstractChannelMappingPrivate': '_qt3_d_animation__q_abstract_channel_mapping_private',
       'QAbstractClipAnimator': '_qt3_d_animation__q_abstract_clip_animator',
       'QAbstractClipAnimatorPrivate': '_qt3_d_animation__q_abstract_clip_animator_private',
@@ -213,9 +210,12 @@ else:
       'QChannelMapping': '_qt3_d_animation__q_channel_mapping',
       'QClipBlendValue': '_qt3_d_animation__q_clip_blend_value',
       'QClipBlendValuePrivate': '_qt3_d_animation__q_clip_blend_value_private',
+      'QKeyframeAnimationPrivate': '_qt3_d_animation__q_keyframe_animation_private',
       'QLerpClipBlend': '_qt3_d_animation__q_lerp_clip_blend',
       'QLerpClipBlendPrivate': '_qt3_d_animation__q_lerp_clip_blend_private',
+      'QMorphingAnimationPrivate': '_qt3_d_animation__q_morphing_animation_private',
       'QSkeletonMapping': '_qt3_d_animation__q_skeleton_mapping',
+      'QVertexBlendAnimationPrivate': '_qt3_d_animation__q_vertex_blend_animation_private',
       'QAnimationController': '_qt3_d_animation__q_animation_controller',
       'QBlendedClipAnimator': '_qt3_d_animation__q_blended_clip_animator',
       'QBlendedClipAnimatorPrivate': '_qt3_d_animation__q_blended_clip_animator_private',
@@ -232,6 +232,10 @@ else:
   }
   #  The namespaces right inside this one, each a package.
   __space_packages__ = ('Animation',)
+  #  The same namespace in the other parts that write in it.
+  __also_in__ = (
+      '...Qt3DQuickAnimation.Qt3DAnimation',
+  )
 
 
   def __getattr__(name: str) -> Any:
@@ -249,14 +253,19 @@ else:
     """
     if name in __space_packages__:
       value = importlib.import_module('.%s' % name, __name__)
-    else:
-      try:
-        fileName = __class_files__[name]
-      except KeyError:
-        infoSpec = """module '%s' has no attribute '%s'"""
-        raise AttributeError(infoSpec % (__name__, name)) from None
-      module = importlib.import_module('..%s' % fileName, __name__)
+    elif name in __class_files__:
+      module = importlib.import_module('..%s' % __class_files__[name], __name__)
       value = getattr(module, name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name))
     globals()[name] = value
     return value
 

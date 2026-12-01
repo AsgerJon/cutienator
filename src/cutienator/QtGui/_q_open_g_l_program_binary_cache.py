@@ -25,7 +25,7 @@ from ..QtCore import QList
 from . import QShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
 else:
@@ -44,18 +44,11 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLProgramBinaryCache that has a ritual and that
-  Python can call so far, 4 names in all: 'load', 'save', 'cacheFileName',
-  'verifyHeader'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QOpenGLProgramBinaryCache that Python can read are
-  attributes, 2 in all: 'm_cacheDir', 'm_cacheWritable'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QOpenGLProgramBinaryCache::setProgramBinary(uint programId,
-    uint blobFormat, const void *p, uint blobSize)': names 'void', which has
-    no cute class yet.
+  Python can call so far, 5 names in all: 'load', 'save', 'cacheFileName',
+  'verifyHeader', 'setProgramBinary'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QOpenGLProgramBinaryCache that
+  Python can read are attributes, 2 in all: 'm_cacheDir', 'm_cacheWritable';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -68,13 +61,264 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLProgramBinaryCache.
-  - Each name of Qt's QOpenGLProgramBinaryCache that has no cute function
-    yet, 'setProgramBinary', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QOpenGLProgramBinaryCache, each a class in
   #  here as in C++.
+
+  class MemCacheEntry(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QOpenGLProgramBinaryCache::MemCacheEntry: a plain
+    Python object standing in front of one C++
+    QOpenGLProgramBinaryCache::MemCacheEntry.
+
+    C++ hands a QOpenGLProgramBinaryCache::MemCacheEntry around as a copy, so
+    every C++ QOpenGLProgramBinaryCache::MemCacheEntry behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QOpenGLProgramBinaryCache::MemCacheEntry yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QOpenGLProgramBinaryCache::MemCacheEntry that Python can read are
+    attributes, 2 in all: 'blob', 'format'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QOpenGLProgramBinaryCache::MemCacheEntry::~MemCacheEntry()': the
+      destructor: Python removes its C++
+      QOpenGLProgramBinaryCache::MemCacheEntry by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QOpenGLProgramBinaryCache::MemCacheEntry is created at the
+      first use, not by 'QOpenGLProgramBinaryCache::MemCacheEntry(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QOpenGLProgramBinaryCache::MemCacheEntry back gives
+      a copy the ritual made for Python, in a new cute
+      QOpenGLProgramBinaryCache::MemCacheEntry.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QOpenGLProgramBinaryCache::MemCacheEntry'
+
+    #  Qt's '~QOpenGLProgramBinaryCache::MemCacheEntry()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QOpenGLProgramBinaryCache::MemCacheEntry behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QOpenGLProgramBinaryCache::MemCacheEntry,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    blob = Field()
+    format = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @blob.GET
+    def _getBlob(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QOpenGLProgramBinaryCache::MemCacheEntry::blob' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QOpenGLProgramBinaryCache::MemCacheEntry. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QOpenGLProgramBinaryCache::MemCacheEntry::blob
+      address = self.uglySide.call(
+          'ritual_get_25QOpenGLProgramBinaryCache13MemCacheEntry4blob',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @format.GET
+    def _getFormat(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QOpenGLProgramBinaryCache::MemCacheEntry::format'.
+      """
+      #  reads the data member uint
+      #      QOpenGLProgramBinaryCache::MemCacheEntry::format
+      return self.uglySide.call(
+          'ritual_get_25QOpenGLProgramBinaryCache13MemCacheEntry6format',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @blob.SET
+    def _setBlob(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QOpenGLProgramBinaryCache::MemCacheEntry::blob'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('blob', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QOpenGLProgramBinaryCache::MemCacheEntry::blob
+      self.uglySide.call(
+          'ritual_set_25QOpenGLProgramBinaryCache13MemCacheEntry4blob',
+          self._valueOf(value),
+      )
+
+    @format.SET
+    def _setFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QOpenGLProgramBinaryCache::MemCacheEntry::format'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('format', value, int)
+      #  writes the data member uint
+      #      QOpenGLProgramBinaryCache::MemCacheEntry::format
+      self.uglySide.call(
+          'ritual_set_25QOpenGLProgramBinaryCache13MemCacheEntry6format',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MemCacheEntry:
+      """
+      Gives a new QOpenGLProgramBinaryCache::MemCacheEntry made by Qt's copy
+      constructor: a C++ QOpenGLProgramBinaryCache::MemCacheEntry of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QOpenGLProgramBinaryCache.MemCacheEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> MemCacheEntry:
+      """As '__copy__': C++ copies a QOpenGLProgramBinaryCache::MemCacheEntry whole."""
+      return QOpenGLProgramBinaryCache.MemCacheEntry(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QOpenGLProgramBinaryCache.MemCacheEntry,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLProgramBinaryCache::MemCacheEntry::MemCacheEntry(const
+      QOpenGLProgramBinaryCache::MemCacheEntry &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglprogrambinarycache-memcacheentry.html
+
+      Parameters
+      ----------
+
+      other : QOpenGLProgramBinaryCache.MemCacheEntry
+        Passed on as a value: Qt reads the C++
+        QOpenGLProgramBinaryCache::MemCacheEntry, which stays Python's own.
+      """
+      #  QOpenGLProgramBinaryCache::MemCacheEntry::MemCacheEntry(const
+      #      QOpenGLProgramBinaryCache::MemCacheEntry &other)
+      self._noteCreation(
+          QOpenGLProgramBinaryCache.MemCacheEntry, lambda: Rituals.call(
+              'ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    @overload(object, int, int)
+    def __init__(self, p: object, size: int, format: int) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLProgramBinaryCache::MemCacheEntry::MemCacheEntry(const void *p,
+      qsizetype size, uint format)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglprogrambinarycache-memcacheentry.html
+
+      Parameters
+      ----------
+
+      p : object
+        Memory Qt reads: any object with the buffer protocol, as bytes, a
+        bytearray, a memoryview or an array.array. Qt is handed where it
+        begins and reads as much as it needs, as in C++. An int is taken as
+        an address and passed on as it is, and None as no address.
+
+      size : int
+        Passed on as it is.
+
+      format : int
+        Passed on as it is.
+      """
+      #  QOpenGLProgramBinaryCache::MemCacheEntry::MemCacheEntry(const void
+      #      *p, qsizetype size, uint format)
+      p = self._memoryOf(p, None, False)
+      self._noteCreation(
+          QOpenGLProgramBinaryCache.MemCacheEntry, lambda: Rituals.call(
+              'ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryC1EPKvxj',
+              p[0], size, format,
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class ProgramDesc(CuteMixin, metaclass=MetaCute):
     """
@@ -696,6 +940,47 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
         'ritual_set_25QOpenGLProgramBinaryCache15m_cacheWritable', value,
     )
 
+  @overload(int, int, object, int)
+  def setProgramBinary(
+      self,
+      programId: int,
+      blobFormat: int,
+      p: object,
+      blobSize: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QOpenGLProgramBinaryCache::setProgramBinary(uint
+    programId, uint blobFormat, const void *p, uint blobSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglprogrambinarycache.html#setProgramBinary
+
+    Parameters
+    ----------
+
+    programId : int
+      Passed on as it is.
+
+    blobFormat : int
+      Passed on as it is.
+
+    p : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    blobSize : int
+      Passed on as it is.
+    """
+    #  bool QOpenGLProgramBinaryCache::setProgramBinary(uint programId, uint
+    #      blobFormat, const void *p, uint blobSize)
+    p = self._memoryOf(p, None, False)
+    return self.uglySide.call(
+        'ritual_ZN25QOpenGLProgramBinaryCache16setProgramBinaryEjjPKvj',
+        programId, blobFormat, p[0], blobSize,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -794,16 +1079,3 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QOpenGLProgramBinaryCache4saveERK10QByteArrayj',
         self._valueOf(cacheKey), programId,
     )
-
-  @staticmethod
-  def setProgramBinary(*__, **_) -> Never:
-    """
-    Qt's 'bool QOpenGLProgramBinaryCache::setProgramBinary(uint programId,
-    uint blobFormat, const void *p, uint blobSize)': names 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLProgramBinaryCache.setProgramBinary' has no cute function "
-        "yet. Qt's 'bool QOpenGLProgramBinaryCache::setProgramBinary(uint "
-        "programId, uint blobFormat, const void *p, uint blobSize)': names "
-        "'void', which has no cute class yet.")

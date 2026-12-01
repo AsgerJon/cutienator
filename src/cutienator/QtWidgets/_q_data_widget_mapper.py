@@ -49,14 +49,14 @@ class QDataWidgetMapper(QObject):
   -----------
 
   Every function of Qt's QDataWidgetMapper that has a ritual and that Python
-  can call so far, 28 names in all: 'metaObject', 'tr', 'setModel', 'model',
+  can call so far, 29 names in all: 'metaObject', 'tr', 'setModel', 'model',
   'setItemDelegate', 'itemDelegate', 'setRootIndex', 'rootIndex',
   'setOrientation', 'orientation', 'setSubmitPolicy', 'submitPolicy',
   'addMapping', 'removeMapping', 'mappedSection', 'mappedPropertyName',
   'mappedWidgetAt', 'clearMapping', 'currentIndex', 'revert', 'submit',
   'toFirst', 'toLast', 'toNext', 'toPrevious', 'setCurrentIndex',
-  'setCurrentModelIndex', 'currentIndexChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'setCurrentModelIndex', 'currentIndexChanged', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,9 @@ class QDataWidgetMapper(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDataWidgetMapper::~QDataWidgetMapper()': the destructor: Python
     never removes a C++ QDataWidgetMapper.
-  - Qt's 'QDataWidgetMapperPrivate *QDataWidgetMapper::d_func()': gives
-    'QDataWidgetMapperPrivate', which has no cute class yet.
   - Qt's 'const QDataWidgetMapperPrivate *QDataWidgetMapper::d_func() const':
-    gives 'QDataWidgetMapperPrivate', which has no cute class yet.
+    takes in Python what 'QDataWidgetMapperPrivate
+    *QDataWidgetMapper::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -159,6 +158,9 @@ class QDataWidgetMapper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDataWidgetMapper'
+  #  The signals Qt declares in QDataWidgetMapper, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('currentIndexChanged',)
 
   #  A C++ QDataWidgetMapper Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -782,3 +784,19 @@ class QDataWidgetMapper(QObject):
     self.uglySide.call(
         'ritual_ZN17QDataWidgetMapper19currentIndexChangedEi', index,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QDataWidgetMapperPrivate *QDataWidgetMapper::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatawidgetmapper.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QDataWidgetMapperPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QDataWidgetMapperPrivate *QDataWidgetMapper::d_func()
+    return self.uglySide.call('ritual_ZN17QDataWidgetMapper6d_funcEv')

@@ -1,0 +1,46 @@
+//  Written by dev_tooling.RitualGenerator from the records of
+//  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h, Qt 6.12.0.
+//  Changes made here are lost.
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/QtQuick3D>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QQuick3DPropertyChangedTracker::Tracked::Tracked()
+extern "C" Q_DECL_EXPORT
+QQuick3DPropertyChangedTracker::Tracked *ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1Ev() {
+  return new QQuick3DPropertyChangedTracker::Tracked();
+}
+
+//  reads the data member QQuick3DPropertyWatcher *
+//      QQuick3DPropertyChangedTracker::Tracked::watcher
+extern "C" Q_DECL_EXPORT
+QQuick3DPropertyWatcher *ritual_get_30QQuick3DPropertyChangedTracker7Tracked7watcher(
+    QQuick3DPropertyChangedTracker::Tracked *self) {
+  return self->watcher;
+}
+
+//  writes the data member QQuick3DPropertyWatcher *
+//      QQuick3DPropertyChangedTracker::Tracked::watcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker7Tracked7watcher(
+    QQuick3DPropertyChangedTracker::Tracked *self,
+    QQuick3DPropertyWatcher *value) {
+  self->watcher = value;
+}
+
+//  reads the data member int QQuick3DPropertyChangedTracker::Tracked::pid
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DPropertyChangedTracker7Tracked3pid(
+    QQuick3DPropertyChangedTracker::Tracked *self) {
+  return self->pid;
+}
+
+//  writes the data member int QQuick3DPropertyChangedTracker::Tracked::pid
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker7Tracked3pid(
+    QQuick3DPropertyChangedTracker::Tracked *self,
+    int value) {
+  self->pid = value;
+}

@@ -107,6 +107,11 @@ class QDBusMenuAdaptor(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusMenuAdaptor'
+  #  The signals Qt declares in QDBusMenuAdaptor, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'ItemActivationRequested', 'ItemsPropertiesUpdated', 'LayoutUpdated',
+  )
 
   #  A C++ QDBusMenuAdaptor Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

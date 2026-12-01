@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
   """
@@ -31,16 +28,13 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QScopedPointerPodDeleter yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Every function of Qt's QScopedPointerPodDeleter that has a ritual and that
+  Python can call so far, 2 names in all: 'cleanup', '__call__'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QScopedPointerPodDeleter::cleanup(void *pointer)': names
-    'void', which has no cute class yet.
-  - Qt's 'void QScopedPointerPodDeleter::operator()(void *pointer) const':
-    names 'void', which has no cute class yet.
   - Qt's 'QScopedPointerPodDeleter::~QScopedPointerPodDeleter()': the
     destructor: Python removes its C++ QScopedPointerPodDeleter by it, and
     has no other use for it.
@@ -57,14 +51,36 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QScopedPointerPodDeleter back gives a copy the ritual
     made for Python, in a new cute QScopedPointerPodDeleter.
-  - Each name of Qt's QScopedPointerPodDeleter that has no cute function yet,
-    'cleanup', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object)
+  def cleanup(pointer: object) -> None:
+    """
+    Calls Qt's 'void QScopedPointerPodDeleter::cleanup(void *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscopedpointerpoddeleter.html#cleanup
+
+    Parameters
+    ----------
+
+    pointer : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QScopedPointerPodDeleter::cleanup(void *pointer)
+    pointer = CuteMixin._memoryOf(pointer, None, True)
+    Rituals.call(
+        'ritual_ZN24QScopedPointerPodDeleter7cleanupEPv', pointer[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +130,31 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QScopedPointerPodDeleter:
     """As '__copy__': C++ copies a QScopedPointerPodDeleter whole."""
     return QScopedPointerPodDeleter(self)
+
+  @overload(object)
+  def __call__(self, pointer: object) -> None:
+    """
+    Calls Qt's 'void QScopedPointerPodDeleter::operator()(void *pointer)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscopedpointerpoddeleter.html#operator()
+
+    Parameters
+    ----------
+
+    pointer : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QScopedPointerPodDeleter::operator()(void *pointer) const
+    pointer = self._memoryOf(pointer, None, True)
+    self.uglySide.call(
+        'ritual_ZNK24QScopedPointerPodDeleterclEPv', pointer[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,14 +217,3 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def cleanup(*__, **_) -> Never:
-    """
-    Qt's 'void QScopedPointerPodDeleter::cleanup(void *pointer)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScopedPointerPodDeleter.cleanup' has no cute function yet. Qt's "
-        "'void QScopedPointerPodDeleter::cleanup(void *pointer)': names "
-        "'void', which has no cute class yet.")

@@ -45,6 +45,10 @@ class QDragMoveEvent(QDropEvent):
   It is built on the cute 'QDropEvent', as Qt's QDragMoveEvent is built on
   Qt's QDropEvent, and has everything that class has.
 
+  C++ hands a QDragMoveEvent around as a copy, so every C++ QDragMoveEvent
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -59,8 +63,8 @@ class QDragMoveEvent(QDropEvent):
 
   - Qt's 'QDragMoveEvent &QDragMoveEvent::operator=(const QDragMoveEvent
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QDragMoveEvent::~QDragMoveEvent()': the destructor: Python never
-    removes a C++ QDragMoveEvent.
+  - Qt's 'QDragMoveEvent::~QDragMoveEvent()': the destructor: Python removes
+    its C++ QDragMoveEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -77,7 +81,8 @@ class QDragMoveEvent(QDropEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QDragMoveEvent.
+  - A function giving a QDragMoveEvent back gives a copy the ritual made for
+    Python, in a new cute QDragMoveEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +101,11 @@ class QDragMoveEvent(QDropEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDragMoveEvent'
+
+  #  Qt's '~QDragMoveEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QDragMoveEvent behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN14QDragMoveEventD1Ev'
 
   #  Fallback Variables
 
@@ -190,6 +200,18 @@ class QDragMoveEvent(QDropEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDragMoveEvent:
+    """
+    Gives a new QDragMoveEvent made by Qt's copy constructor: a C++
+    QDragMoveEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDragMoveEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QDragMoveEvent:
+    """As '__copy__': C++ copies a QDragMoveEvent whole."""
+    return QDragMoveEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,12 +228,12 @@ class QDragMoveEvent(QDropEvent):
     ----------
 
     a0 : QDragMoveEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QDragMoveEvent, which stays
+      Python's own.
     """
     #  QDragMoveEvent::QDragMoveEvent(const QDragMoveEvent &a0)
     self._noteCreation(QDragMoveEvent, lambda: Rituals.call(
-        'ritual_ZN14QDragMoveEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN14QDragMoveEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload(

@@ -24,7 +24,11 @@ from ..occult import Rituals
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebEngineHistoryItemPrivate(QSharedData):
@@ -44,22 +48,19 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   -----------
 
   No function of Qt's QWebEngineHistoryItemPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QWebEngineHistoryItemPrivate that Python can read are attributes, 1 in all:
-  'index'; see the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebEngineHistoryItemPrivate that Python can read are attributes, 2 in all:
+  'client', 'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(
-    QtWebEngineCore::WebContentsAdapterClient *client, int index)': names
-    'QtWebEngineCore::WebContentsAdapterClient', which has no cute class yet.
   - Qt's 'QWebEngineHistoryItemPrivate::~QWebEngineHistoryItemPrivate()': the
     destructor: Python removes its C++ QWebEngineHistoryItemPrivate by it,
     and has no other use for it.
-  - Qt's 'reads the data member QtWebEngineCore::WebContentsAdapterClient *
-    QWebEngineHistoryItemPrivate::client': gives
-    'QtWebEngineCore::WebContentsAdapterClient', which has no cute class yet.
+  - Qt's 'writes the data member QtWebEngineCore::WebContentsAdapterClient *
+    QWebEngineHistoryItemPrivate::client': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -111,6 +112,7 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  client = Field()
   index = Field()
 
   #  Virtual Variables
@@ -118,6 +120,18 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @client.GET
+  def _getClient(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::WebContentsAdapterClient *
+    QWebEngineHistoryItemPrivate::client'.
+    """
+    #  reads the data member QtWebEngineCore::WebContentsAdapterClient *
+    #      QWebEngineHistoryItemPrivate::client
+    return self.uglySide.call(
+        'ritual_get_28QWebEngineHistoryItemPrivate6client',
+    )
 
   @index.GET
   def _getIndex(self) -> int:
@@ -192,6 +206,40 @@ class QWebEngineHistoryItemPrivate(QSharedData):
     self._noteCreation(QWebEngineHistoryItemPrivate, lambda: Rituals.call(
         'ritual_ZN28QWebEngineHistoryItemPrivateC1ERKS_',
         self._valueOf(other),
+    ))
+
+  @overload()
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, int)
+  @overload(NoneType, int)
+  def __init__(self, client: Optional[int] = None, index: int = 0) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(
+    QtWebEngineCore::WebContentsAdapterClient *client, int index)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehistoryitemprivate.html
+
+    Parameters
+    ----------
+
+    client : Optional[int]
+      The address of a 'QtWebEngineCore::WebContentsAdapterClient', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address. May be left out, as in Qt: it is then None.
+
+    index : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(
+    #      QtWebEngineCore::WebContentsAdapterClient *client, int index)
+    self._noteCreation(QWebEngineHistoryItemPrivate, lambda: Rituals.call(
+        'ritual_ZN28QWebEngineHistoryItemPrivateC1EPN15QtWebEngineCore24Web'
+        'ContentsAdapterClientEi',
+        client, index,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

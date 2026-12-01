@@ -215,6 +215,16 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapePath'
+  #  The signals Qt declares in QQuickShapePath, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'shapePathChanged', 'strokeColorChanged', 'strokeWidthChanged',
+      'fillColorChanged', 'fillRuleChanged', 'joinStyleChanged',
+      'miterLimitChanged', 'capStyleChanged', 'strokeStyleChanged',
+      'dashOffsetChanged', 'dashPatternChanged', 'fillGradientChanged',
+      'pathHintsChanged', 'fillTransformChanged', 'fillItemChanged',
+      'cosmeticStrokeChanged', 'strokeGradientChanged',
+  )
 
   #  What C++ makes a QQuickShapePath of, unasked, where a QQuickShapePath is
   #  taken: the one argument of each constructor Qt does not declare

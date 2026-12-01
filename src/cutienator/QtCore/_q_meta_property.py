@@ -20,7 +20,7 @@ from ..occult import Rituals
 from . import QHash, QVariant
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaEnum, QMetaMethod, QMetaObject, QMetaType, QObject
   from . import QUntypedBindable
@@ -49,33 +49,26 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaProperty that has a ritual and that Python can
-  call so far, 37 names in all: 'name', 'typeName', 'type', 'userType',
+  call so far, 41 names in all: 'name', 'typeName', 'type', 'userType',
   'typeId', 'metaType', 'propertyIndex', 'relativePropertyIndex',
   'isReadable', 'isWritable', 'isResettable', 'isDesignable', 'isScriptable',
   'isStored', 'isUser', 'isConstant', 'isFinal', 'isVirtual', 'isOverride',
   'isRequired', 'isBindable', 'isFlagType', 'isEnumType', 'enumerator',
   'hasNotifySignal', 'notifySignal', 'notifySignalIndex', 'revision', 'read',
-  'write', 'reset', 'bindable', 'hasStdCppSet', 'isAlias', 'isValid',
-  'enclosingMetaObject', 'registerPropertyType'. It can be made from Python,
-  in 3 ways; see '__init__'. The data members of Qt's QMetaProperty that
-  Python can read are attributes, 2 in all: 'mobj', 'menum'; see the section
-  'NAMESPACE'.
+  'write', 'reset', 'bindable', 'readOnGadget', 'writeOnGadget',
+  'resetOnGadget', 'hasStdCppSet', 'isAlias', 'isValid',
+  'enclosingMetaObject', 'registerPropertyType', 'getMetaPropertyData'. It
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QMetaProperty that Python can read are attributes, 3 in all: 'mobj',
+  'data', 'menum'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'bool QMetaProperty::write(QObject *obj, QVariant &&value) const':
     takes a type Python has no way to hand over yet.
-  - Qt's 'QVariant QMetaProperty::readOnGadget(const void *gadget) const':
-    names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaProperty::writeOnGadget(void *gadget, const QVariant
-    &value) const': names 'void', which has no cute class yet.
   - Qt's 'bool QMetaProperty::writeOnGadget(void *gadget, QVariant &&value)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'bool QMetaProperty::resetOnGadget(void *gadget) const': names
-    'void', which has no cute class yet.
-  - Qt's 'Data QMetaProperty::getMetaPropertyData(const QMetaObject *mobj,
-    int index)': gives a type Python has no way to take yet.
+    const': takes a type Python has no way to hand over yet.
   - Qt's 'QMetaProperty::~QMetaProperty()': the destructor: Python removes
     its C++ QMetaProperty by it, and has no other use for it.
 
@@ -91,15 +84,291 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaProperty back gives a copy the ritual made for
     Python, in a new cute QMetaProperty.
-  - Each name of Qt's QMetaProperty that has no cute function yet,
-    'getMetaPropertyData', 'readOnGadget', 'resetOnGadget', 'writeOnGadget',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
+
+  #  The classes Qt writes inside QMetaProperty, each a class in here as in
+  #  C++.
+
+  class Data(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QMetaProperty::Data: a plain Python object standing
+    in front of one C++ QMetaProperty::Data.
+
+    C++ hands a QMetaProperty::Data around as a copy, so every C++
+    QMetaProperty::Data behind a cute one is Python's own: it is removed, by
+    the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QMetaProperty::Data that has a ritual and that
+    Python can call so far, 6 names in all: 'name', 'type', 'flags',
+    'notifyIndex', 'revision', 'index'. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's QMetaProperty::Data that
+    Python can read are attributes, 1 in all: 'd'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QMetaProperty::Data::~Data()': the destructor: Python removes its
+      C++ QMetaProperty::Data by it, and has no other use for it.
+    - Qt's 'writes the data member const uint * QMetaProperty::Data::d': a
+      data member of a type Python has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QMetaProperty::Data is created at the first use, not by
+      'QMetaProperty::Data(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QMetaProperty::Data back gives a copy the ritual
+      made for Python, in a new cute QMetaProperty::Data.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QMetaObject = WAIT['QMetaObject']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QMetaProperty::Data'
+
+    #  Qt's '~QMetaProperty::Data()'. Naming it makes this a value class:
+    #  Python owns every C++ QMetaProperty::Data behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN13QMetaProperty4DataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QMetaProperty::Data, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    d = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @d.GET
+    def _getD(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const uint * QMetaProperty::Data::d'.
+      """
+      #  reads the data member const uint * QMetaProperty::Data::d
+      return self.uglySide.call('ritual_get_13QMetaProperty4Data1d')
+
+    def name(self) -> int:
+      """
+      Calls Qt's 'uint QMetaProperty::Data::name() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#name
+      """
+      #  uint QMetaProperty::Data::name() const
+      return self.uglySide.call('ritual_ZNK13QMetaProperty4Data4nameEv')
+
+    def type(self) -> int:
+      """
+      Calls Qt's 'uint QMetaProperty::Data::type() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#type
+      """
+      #  uint QMetaProperty::Data::type() const
+      return self.uglySide.call('ritual_ZNK13QMetaProperty4Data4typeEv')
+
+    def flags(self) -> int:
+      """
+      Calls Qt's 'uint QMetaProperty::Data::flags() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#flags
+      """
+      #  uint QMetaProperty::Data::flags() const
+      return self.uglySide.call('ritual_ZNK13QMetaProperty4Data5flagsEv')
+
+    def notifyIndex(self) -> int:
+      """
+      Calls Qt's 'uint QMetaProperty::Data::notifyIndex() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaproperty-data.html#notifyIndex
+      """
+      #  uint QMetaProperty::Data::notifyIndex() const
+      return self.uglySide.call(
+          'ritual_ZNK13QMetaProperty4Data11notifyIndexEv',
+      )
+
+    def revision(self) -> int:
+      """
+      Calls Qt's 'uint QMetaProperty::Data::revision() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#revision
+      """
+      #  uint QMetaProperty::Data::revision() const
+      return self.uglySide.call('ritual_ZNK13QMetaProperty4Data8revisionEv')
+
+    @overload(QMetaObject)
+    @overload(NoneType)
+    def index(self, mobj: Optional[QMetaObject]) -> int:
+      """
+      Calls Qt's 'int QMetaProperty::Data::index(const QMetaObject *mobj)
+      const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#index
+
+      Parameters
+      ----------
+
+      mobj : Optional[QMetaObject]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  int QMetaProperty::Data::index(const QMetaObject *mobj) const
+      return self.uglySide.call(
+          'ritual_ZNK13QMetaProperty4Data5indexEPK11QMetaObject',
+          self._addressOf(mobj, 'QMetaObject'),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Data:
+      """
+      Gives a new QMetaProperty::Data made by Qt's copy constructor: a C++
+      QMetaProperty::Data of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QMetaProperty.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QMetaProperty::Data whole."""
+      return QMetaProperty.Data(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaProperty::Data::Data()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#Data
+      """
+      #  QMetaProperty::Data::Data()
+      self._noteCreation(QMetaProperty.Data, lambda: Rituals.call(
+          'ritual_ZN13QMetaProperty4DataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaProperty.Data) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaProperty::Data::Data(const
+      QMetaProperty::Data &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaproperty-data.html#Data
+
+      Parameters
+      ----------
+
+      other : QMetaProperty.Data
+        Passed on as a value: Qt reads the C++ QMetaProperty::Data, which
+        stays Python's own.
+      """
+      #  QMetaProperty::Data::Data(const QMetaProperty::Data &other)
+      self._noteCreation(QMetaProperty.Data, lambda: Rituals.call(
+          'ritual_ZN13QMetaProperty4DataC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QMetaObject, int)
+  @overload(NoneType, int)
+  def getMetaPropertyData(mobj: Optional[QMetaObject], index: int) -> Data:
+    """
+    Calls Qt's 'Data QMetaProperty::getMetaPropertyData(const QMetaObject
+    *mobj, int index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaproperty.html#getMetaPropertyData
+
+    Parameters
+    ----------
+
+    mobj : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Data
+      A new cute QMetaProperty::Data around the copy Qt gave back. Python
+      owns it.
+    """
+    #  Data QMetaProperty::getMetaPropertyData(const QMetaObject *mobj, int
+    #      index)
+    address = Rituals.call(
+        'ritual_ZN13QMetaProperty19getMetaPropertyDataEPK11QMetaObjecti',
+        CuteMixin._addressOf(mobj, 'QMetaObject'), index,
+    )
+    return QMetaProperty.Data._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +394,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   mobj = Field()
+  data = Field()
   menum = Field()
 
   #  Virtual Variables
@@ -142,6 +412,18 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_13QMetaProperty4mobj')
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @data.GET
+  def _getData(self) -> Data:
+    """
+    Reads Qt's data member 'QMetaProperty::Data QMetaProperty::data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMetaProperty. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Data QMetaProperty::data
+    address = self.uglySide.call('ritual_get_13QMetaProperty4data')
+    return QMetaProperty.Data._cuteInside(address, self)
 
   @menum.GET
   def _getMenum(self) -> QMetaEnum:
@@ -567,6 +849,89 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     from . import QUntypedBindable
     return QUntypedBindable._cuteOwning(address)
 
+  @overload(object)
+  def readOnGadget(self, gadget: object) -> QVariant:
+    """
+    Calls Qt's 'QVariant QMetaProperty::readOnGadget(const void *gadget)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaproperty.html#readOnGadget
+
+    Parameters
+    ----------
+
+    gadget : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QMetaProperty::readOnGadget(const void *gadget) const
+    gadget = self._memoryOf(gadget, None, False)
+    address = self.uglySide.call(
+        'ritual_ZNK13QMetaProperty12readOnGadgetEPKv', gadget[0],
+    )
+    return QVariant._cuteOwning(address)
+
+  @overload(object, QVariant)
+  def writeOnGadget(self, gadget: object, value: QVariant) -> bool:
+    """
+    Calls Qt's 'bool QMetaProperty::writeOnGadget(void *gadget, const
+    QVariant &value) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaproperty.html#writeOnGadget
+
+    Parameters
+    ----------
+
+    gadget : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  bool QMetaProperty::writeOnGadget(void *gadget, const QVariant &value)
+    #      const
+    gadget = self._memoryOf(gadget, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK13QMetaProperty13writeOnGadgetEPvRK8QVariant',
+        gadget[0], self._valueOf(value),
+    )
+
+  @overload(object)
+  def resetOnGadget(self, gadget: object) -> bool:
+    """
+    Calls Qt's 'bool QMetaProperty::resetOnGadget(void *gadget) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaproperty.html#resetOnGadget
+
+    Parameters
+    ----------
+
+    gadget : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QMetaProperty::resetOnGadget(void *gadget) const
+    gadget = self._memoryOf(gadget, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK13QMetaProperty13resetOnGadgetEPv', gadget[0],
+    )
+
   def hasStdCppSet(self) -> bool:
     """
     Calls Qt's 'bool QMetaProperty::hasStdCppSet() const'.
@@ -645,6 +1010,19 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_13QMetaProperty4mobj',
         self._addressOf(value, 'QMetaObject'),
+    )
+
+  @data.SET
+  def _setData(self, value: Data) -> None:
+    """
+    Writes Qt's data member 'QMetaProperty::Data QMetaProperty::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaProperty.Data):
+      raise TypeException('data', value, QMetaProperty.Data)
+    #  writes the data member Data QMetaProperty::data
+    self.uglySide.call(
+        'ritual_set_13QMetaProperty4data', self._valueOf(value),
     )
 
   @menum.SET
@@ -761,54 +1139,6 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getMetaPropertyData(*__, **_) -> Never:
-    """
-    Qt's 'Data QMetaProperty::getMetaPropertyData(const QMetaObject *mobj,
-    int index)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMetaProperty.getMetaPropertyData' has no cute function yet. Qt's "
-        "'Data QMetaProperty::getMetaPropertyData(const QMetaObject *mobj, "
-        "int index)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def readOnGadget(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QMetaProperty::readOnGadget(const void *gadget) const':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaProperty.readOnGadget' has no cute function yet. Qt's "
-        "'QVariant QMetaProperty::readOnGadget(const void *gadget) const': "
-        "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def resetOnGadget(*__, **_) -> Never:
-    """
-    Qt's 'bool QMetaProperty::resetOnGadget(void *gadget) const': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaProperty.resetOnGadget' has no cute function yet. Qt's 'bool "
-        "QMetaProperty::resetOnGadget(void *gadget) const': names 'void', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def writeOnGadget(*__, **_) -> Never:
-    """
-    - Qt's 'bool QMetaProperty::writeOnGadget(void *gadget, const QVariant
-      &value) const': names 'void', which has no cute class yet.
-    - Qt's 'bool QMetaProperty::writeOnGadget(void *gadget, QVariant &&value)
-      const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMetaProperty.writeOnGadget' has no cute function yet. Qt's 'bool "
-        "QMetaProperty::writeOnGadget(void *gadget, const QVariant &value) "
-        "const': names 'void', which has no cute class yet. Qt's 'bool "
-        "QMetaProperty::writeOnGadget(void *gadget, QVariant &&value) "
-        "const': names 'void', which has no cute class yet.")
 
 
 #  Qt's 'QHash<int, QMetaProperty>': the QHash from a number to

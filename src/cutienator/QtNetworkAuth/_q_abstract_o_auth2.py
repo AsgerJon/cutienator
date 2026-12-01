@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QMap, QObject, QtPrivate
 from . import QAbstractOAuth
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,22 +55,24 @@ class QAbstractOAuth2(QAbstractOAuth):
   -----------
 
   Every function of Qt's QAbstractOAuth2 that has a ritual and that Python
-  can call so far, 54 names in all: 'metaObject', 'tr',
+  can call so far, 58 names in all: 'metaObject', 'tr',
   'createAuthenticatedUrl', 'head', 'get', 'post', 'put', 'deleteResource',
   'scope', 'setScope', 'userAgent', 'setUserAgent', 'responseType',
   'clientIdentifierSharedKey', 'setClientIdentifierSharedKey', 'state',
   'setState', 'expirationAt', 'refreshToken', 'setRefreshToken',
-  'autoRefresh', 'setAutoRefresh', 'nonceMode', 'setNonceMode', 'nonce',
-  'setNonce', 'idToken', 'tokenUrl', 'setTokenUrl', 'sslConfiguration',
-  'setSslConfiguration', 'prepareRequest', 'clearNetworkRequestModifier',
-  'refreshTokensImplementation', 'refreshTokens', 'scopeChanged',
-  'userAgentChanged', 'responseTypeChanged',
+  'refreshLeadTime', 'setRefreshLeadTime', 'autoRefresh', 'setAutoRefresh',
+  'nonceMode', 'setNonceMode', 'nonce', 'setNonce', 'idToken', 'tokenUrl',
+  'setTokenUrl', 'sslConfiguration', 'setSslConfiguration', 'prepareRequest',
+  'clearNetworkRequestModifier', 'refreshTokensImplementation',
+  'refreshTokens', 'scopeChanged', 'userAgentChanged', 'responseTypeChanged',
   'clientIdentifierSharedKeyChanged', 'stateChanged', 'expirationAtChanged',
-  'refreshTokenChanged', 'accessTokenAboutToExpire', 'autoRefreshChanged',
-  'nonceModeChanged', 'nonceChanged', 'idTokenChanged', 'tokenUrlChanged',
+  'refreshTokenChanged', 'accessTokenAboutToExpire',
+  'refreshLeadTimeChanged', 'autoRefreshChanged', 'nonceModeChanged',
+  'nonceChanged', 'idTokenChanged', 'tokenUrlChanged',
   'sslConfigurationChanged', 'error', 'serverReportedErrorOccurred',
-  'authorizationCallbackReceived', 'setResponseType', 'd_func'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'authorizationCallbackReceived', 'setResponseType',
+  'setNetworkRequestModifierImpl', 'd_func'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,21 +90,12 @@ class QAbstractOAuth2(QAbstractOAuth):
   - Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const
     QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
     class yet.
-  - Qt's 'std::chrono::seconds QAbstractOAuth2::refreshLeadTime() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QAbstractOAuth2::setRefreshLeadTime(std::chrono::seconds
-    leadTime)': takes a type Python has no way to hand over yet.
   - Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const
     QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
     class yet.
   - Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const
     QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
     class yet.
-  - Qt's 'void QAbstractOAuth2::refreshLeadTimeChanged(std::chrono::seconds
-    leadTime)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
   - Qt's 'const QAbstractOAuth2Private *QAbstractOAuth2::d_func() const':
     takes in Python what 'QAbstractOAuth2Private *QAbstractOAuth2::d_func()'
     takes.
@@ -127,12 +120,10 @@ class QAbstractOAuth2(QAbstractOAuth):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractOAuth2 that has no cute function yet,
-    'grantedScopeTokens', 'grantedScopeTokensChanged', 'refreshLeadTime',
-    'refreshLeadTimeChanged', 'requestedScopeTokens',
-    'requestedScopeTokensChanged', 'setNetworkRequestModifier',
-    'setNetworkRequestModifierImpl', 'setRefreshLeadTime',
-    'setRequestedScopeTokens', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'grantedScopeTokens', 'grantedScopeTokensChanged',
+    'requestedScopeTokens', 'requestedScopeTokensChanged',
+    'setNetworkRequestModifier', 'setRequestedScopeTokens', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractOAuth2, each a class in here as in
@@ -203,6 +194,19 @@ class QAbstractOAuth2(QAbstractOAuth):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractOAuth2'
+  #  The signals Qt declares in QAbstractOAuth2, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'scopeChanged', 'grantedScopeTokensChanged',
+      'requestedScopeTokensChanged', 'userAgentChanged',
+      'responseTypeChanged', 'clientIdentifierSharedKeyChanged',
+      'stateChanged', 'expirationAtChanged', 'refreshTokenChanged',
+      'accessTokenAboutToExpire', 'refreshLeadTimeChanged',
+      'autoRefreshChanged', 'nonceModeChanged', 'nonceChanged',
+      'idTokenChanged', 'tokenUrlChanged', 'sslConfigurationChanged',
+      'error', 'serverReportedErrorOccurred',
+      'authorizationCallbackReceived',
+  )
 
   #  A C++ QAbstractOAuth2 Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -396,6 +400,26 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QString QAbstractOAuth2::refreshToken() const
     return self.uglySide.call('ritual_ZNK15QAbstractOAuth212refreshTokenEv')
+
+  def refreshLeadTime(self) -> int:
+    """
+    Calls Qt's 'std::chrono::seconds QAbstractOAuth2::refreshLeadTime()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#refreshLeadTime
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'std::chrono::seconds' says.
+    """
+    #  std::chrono::seconds QAbstractOAuth2::refreshLeadTime() const
+    return self.uglySide.call(
+        'ritual_ZNK15QAbstractOAuth215refreshLeadTimeEv',
+    )
 
   def autoRefresh(self) -> bool:
     """
@@ -598,6 +622,30 @@ class QAbstractOAuth2(QAbstractOAuth):
         refreshToken,
     )
 
+  @overload(int)
+  def setRefreshLeadTime(self, leadTime: int) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth2::setRefreshLeadTime(std::chrono::seconds
+    leadTime)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#setRefreshLeadTime
+
+    Parameters
+    ----------
+
+    leadTime : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::seconds' says. Passed on as it is.
+    """
+    #  void QAbstractOAuth2::setRefreshLeadTime(std::chrono::seconds
+    #      leadTime)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractOAuth218setRefreshLeadTimeENSt6chrono8duration'
+        'IlSt5ratioILl1ELl1EEEE',
+        leadTime,
+    )
+
   @overload(bool)
   def setAutoRefresh(self, enable: bool) -> None:
     """
@@ -716,6 +764,42 @@ class QAbstractOAuth2(QAbstractOAuth):
     self.uglySide.call(
         'ritual_ZN15QAbstractOAuth215setResponseTypeERK7QString',
         responseType,
+    )
+
+  @overload(QObject, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(QObject, NoneType)
+  @overload(NoneType, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(NoneType, NoneType)
+  def setNetworkRequestModifierImpl(
+      self,
+      context: Optional[QObject],
+      slot: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth2::setNetworkRequestModifierImpl(const
+    QObject *context, QtPrivate::QSlotObjectBase *slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#setNetworkRequestModifierImpl
+
+    Parameters
+    ----------
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject
+    #      *context, QtPrivate::QSlotObjectBase *slot)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractOAuth229setNetworkRequestModifierImplEPK7QObje'
+        'ctPN9QtPrivate15QSlotObjectBaseE',
+        self._addressOf(context, 'QObject'), self._addressOf(slot,
+        'QtPrivate::QSlotObjectBase'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -844,11 +928,12 @@ class QAbstractOAuth2(QAbstractOAuth):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def createAuthenticatedUrl(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> QUrl:
     """
     Calls Qt's 'QUrl QAbstractOAuth2::createAuthenticatedUrl(const QUrl &url,
@@ -863,10 +948,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -876,6 +962,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QUrl QAbstractOAuth2::createAuthenticatedUrl(const QUrl &url, const
     #      QVariantMap &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QAbstractOAuth222createAuthenticatedUrlERK4QUrlRK4QMapI'
         '7QString8QVariantE',
@@ -884,11 +973,12 @@ class QAbstractOAuth2(QAbstractOAuth):
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def head(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth2::head(const QUrl &url, const
@@ -902,10 +992,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -916,6 +1007,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QNetworkReply *QAbstractOAuth2::head(const QUrl &url, const
     #      QVariantMap &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QAbstractOAuth24headERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -923,11 +1017,12 @@ class QAbstractOAuth2(QAbstractOAuth):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def get(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth2::get(const QUrl &url, const
@@ -941,10 +1036,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -955,6 +1051,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QNetworkReply *QAbstractOAuth2::get(const QUrl &url, const QVariantMap
     #      &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QAbstractOAuth23getERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -962,11 +1061,12 @@ class QAbstractOAuth2(QAbstractOAuth):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def post(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth2::post(const QUrl &url, const
@@ -980,10 +1080,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -994,6 +1095,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, const
     #      QVariantMap &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QAbstractOAuth24postERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -1078,11 +1182,12 @@ class QAbstractOAuth2(QAbstractOAuth):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def put(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth2::put(const QUrl &url, const
@@ -1096,10 +1201,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -1110,6 +1216,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QNetworkReply *QAbstractOAuth2::put(const QUrl &url, const QVariantMap
     #      &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QAbstractOAuth23putERK4QUrlRK4QMapI7QString8QVariantE',
         self._valueOf(url), self._valueOf(parameters),
@@ -1194,11 +1303,12 @@ class QAbstractOAuth2(QAbstractOAuth):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
   def deleteResource(
       self,
       url: QUrl,
-      parameters: QMap[str, QVariant],
+      parameters: Optional[QMap[str, QVariant]] = None,
   ) -> Optional[QNetworkReply]:
     """
     Calls Qt's 'QNetworkReply *QAbstractOAuth2::deleteResource(const QUrl
@@ -1213,10 +1323,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : QMap[str, QVariant]
+    parameters : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
 
     Returns
     -------
@@ -1227,6 +1338,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QNetworkReply *QAbstractOAuth2::deleteResource(const QUrl &url, const
     #      QVariantMap &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMap[str, QVariant]()
     address = self.uglySide.call(
         'ritual_ZN15QAbstractOAuth214deleteResourceERK4QUrlRK4QMapI7QString'
         '8QVariantE',
@@ -1473,6 +1587,30 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  void QAbstractOAuth2::accessTokenAboutToExpire()
     self.uglySide.call(
         'ritual_ZN15QAbstractOAuth224accessTokenAboutToExpireEv',
+    )
+
+  @overload(int)
+  def refreshLeadTimeChanged(self, leadTime: int) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractOAuth2::refreshLeadTimeChanged(std::chrono::seconds leadTime)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#refreshLeadTimeChanged
+
+    Parameters
+    ----------
+
+    leadTime : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'std::chrono::seconds' says. Passed on as it is.
+    """
+    #  void QAbstractOAuth2::refreshLeadTimeChanged(std::chrono::seconds
+    #      leadTime)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractOAuth222refreshLeadTimeChangedENSt6chrono8dura'
+        'tionIlSt5ratioILl1ELl1EEEE',
+        leadTime,
     )
 
   @overload(bool)
@@ -1728,29 +1866,6 @@ class QAbstractOAuth2(QAbstractOAuth):
         "cute class yet.")
 
   @staticmethod
-  def refreshLeadTime(*__, **_) -> Never:
-    """
-    Qt's 'std::chrono::seconds QAbstractOAuth2::refreshLeadTime() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.refreshLeadTime' has no cute function yet. Qt's "
-        "'std::chrono::seconds QAbstractOAuth2::refreshLeadTime() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def refreshLeadTimeChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2::refreshLeadTimeChanged(std::chrono::seconds
-    leadTime)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.refreshLeadTimeChanged' has no cute function yet. "
-        "Qt's 'void "
-        "QAbstractOAuth2::refreshLeadTimeChanged(std::chrono::seconds "
-        "leadTime)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def requestedScopeTokens(*__, **_) -> Never:
     """
     Qt's 'QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens() const':
@@ -1784,32 +1899,6 @@ class QAbstractOAuth2(QAbstractOAuth):
         "'QAbstractOAuth2.setNetworkRequestModifier' has no cute function "
         "yet. Qt's 'QAbstractOAuth2::setNetworkRequestModifier': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def setNetworkRequestModifierImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject
-    *context, QtPrivate::QSlotObjectBase *slot)': names
-    'QtPrivate::QSlotObjectBase', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.setNetworkRequestModifierImpl' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject "
-        "*context, QtPrivate::QSlotObjectBase *slot)': names "
-        "'QtPrivate::QSlotObjectBase', which has no cute class yet.")
-
-  @staticmethod
-  def setRefreshLeadTime(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2::setRefreshLeadTime(std::chrono::seconds
-    leadTime)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.setRefreshLeadTime' has no cute function yet. "
-        "Qt's 'void "
-        "QAbstractOAuth2::setRefreshLeadTime(std::chrono::seconds "
-        "leadTime)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def setRequestedScopeTokens(*__, **_) -> Never:

@@ -13,6 +13,7 @@ QQmltcObjectCreationHelper binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -52,22 +53,19 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmltcObjectCreationHelper that has a ritual and
   that Python can call so far, 2 names in all: 'offset', 'set'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmltcObjectCreationHelper that Python can read are attributes, 2 in all:
-  'm_size', 'm_offset'; see the section 'NAMESPACE'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmltcObjectCreationHelper that Python can read are attributes, 3 in all:
+  'm_data', 'm_size', 'm_offset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(QObject
-    **data, qsizetype size)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QQmltcObjectCreationHelper::~QQmltcObjectCreationHelper()': the
     destructor: Python removes its C++ QQmltcObjectCreationHelper by it, and
     has no other use for it.
-  - Qt's 'reads the data member QObject **
-    QQmltcObjectCreationHelper::m_data': gives a type Python has no way to
-    take yet.
+  - Qt's 'writes the data member QObject **
+    QQmltcObjectCreationHelper::m_data': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -118,6 +116,7 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_data = Field()
   m_size = Field()
   m_offset = Field()
 
@@ -126,6 +125,16 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QObject ** QQmltcObjectCreationHelper::m_data'.
+    """
+    #  reads the data member QObject ** QQmltcObjectCreationHelper::m_data
+    return self.uglySide.call(
+        'ritual_get_26QQmltcObjectCreationHelper6m_data',
+    )
 
   @m_size.GET
   def _getM_size(self) -> int:
@@ -243,6 +252,36 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     #      QQmltcObjectCreationHelper &other)
     self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
         'ritual_ZN26QQmltcObjectCreationHelperC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(object, int)
+  def __init__(self, data: object, size: int) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(QObject **data,
+    qsizetype size)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltcobjectcreationhelper.html
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    size : int
+      Passed on as it is.
+    """
+    #  QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(QObject **data,
+    #      qsizetype size)
+    data = self._memoryOf(data, ctypes.c_void_p, True)
+    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
+        'ritual_ZN26QQmltcObjectCreationHelperC1EPP7QObjectx', data[0], size,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

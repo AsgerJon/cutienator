@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQml/6.12.0/QtQml/private/qv4internalclass_p.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  QtQml/6.12.0/QtQml/private/qv4internalclass_p.h, Qt 6.12.0. Edited by
+//  hand on 2026-11-30 (the hand fix): the rituals the cute class calls that
+//  this file lacked are added at its end, under the heading of that day:
+//  written by dev_tooling.RitualGenerator, with its probe compiled as the
+//  summon compiles the file, which its probe of every part at once refused.
+//  Kept as it is when the generator runs again.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -676,4 +680,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QV4__Heap__InternalClass_ptr(
     QList<QV4::Heap::InternalClass *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4internalclass.cpp, line 778, as local:qv4internalclass.cpp:updateProtoUsage
+namespace QV4::Heap {
+static void updateProtoUsage(Heap::Object *o, Heap::InternalClass *ic)
+{
+    if (ic->prototype == o)
+        ic->protoId = ic->engine->newProtoId();
+    for (auto &t : ic->transitions) {
+        if (t.lookup)
+            updateProtoUsage(o, t.lookup);
+    }
+}
+}  // namespace QV4::Heap
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4internalclass.cpp, line 789, as _ZN3QV44Heap13InternalClass16updateProtoUsageEPNS0_6ObjectE
+namespace QV4::Heap {
+inline void InternalClass::updateProtoUsage(Heap::Object *o)
+{
+    Q_ASSERT(isUsedAsProto());
+    Heap::InternalClass *ic = engine->internalClasses(EngineBase::Class_Empty);
+    Q_ASSERT(!ic->prototype);
+
+    Heap::updateProtoUsage(o, ic);
+}
+}  // namespace QV4::Heap
+
+//  -----------------------------------------------------------------------
+
+//  void QV4::Heap::InternalClass::updateProtoUsage(Heap::Object *o)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap13InternalClass16updateProtoUsageEPNS0_6ObjectE(
+    QV4::Heap::InternalClass *self,
+    QV4::Heap::Object *o) {
+  self->updateProtoUsage(o);
 }

@@ -17,6 +17,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class ResultItem(CuteMixin, metaclass=MetaCute):
   """
@@ -32,21 +35,17 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtPrivate::ResultItem that has a ritual and that
   Python can call so far, 3 names in all: 'isValid', 'isVector', 'count'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QtPrivate::ResultItem that Python can read are attributes, 1 in all:
-  'm_count'; see the section 'NAMESPACE'.
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QtPrivate::ResultItem that Python can read are attributes, 2 in all:
+  'm_count', 'result'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtPrivate::ResultItem::ResultItem(const void *_result, int
-    _count)': names 'void', which has no cute class yet.
-  - Qt's 'QtPrivate::ResultItem::ResultItem(const void *_result)': names
-    'void', which has no cute class yet.
   - Qt's 'QtPrivate::ResultItem::~ResultItem()': the destructor: Python
     removes its C++ QtPrivate::ResultItem by it, and has no other use for it.
-  - Qt's 'reads the data member const void * QtPrivate::ResultItem::result':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member const void * QtPrivate::ResultItem::result':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -90,6 +89,7 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_count = Field()
+  result = Field()
 
   #  Virtual Variables
 
@@ -104,6 +104,14 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QtPrivate::ResultItem::m_count
     return self.uglySide.call('ritual_get_9QtPrivate10ResultItem7m_count')
+
+  @result.GET
+  def _getResult(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QtPrivate::ResultItem::result'.
+    """
+    #  reads the data member const void * QtPrivate::ResultItem::result
+    return self.uglySide.call('ritual_get_9QtPrivate10ResultItem6result')
 
   def isValid(self) -> bool:
     """
@@ -204,6 +212,57 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultItem::ResultItem(const QtPrivate::ResultItem &other)
     self._noteCreation(ResultItem, lambda: Rituals.call(
         'ritual_ZN9QtPrivate10ResultItemC1ERKS0_', self._valueOf(other),
+    ))
+
+  @overload(object, int)
+  def __init__(self, _result: object, _count: int) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::ResultItem::ResultItem(const
+    void *_result, int _count)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultitem.html#ResultItem
+
+    Parameters
+    ----------
+
+    _result : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    _count : int
+      Passed on as it is.
+    """
+    #  QtPrivate::ResultItem::ResultItem(const void *_result, int _count)
+    _result = self._memoryOf(_result, None, False)
+    self._noteCreation(ResultItem, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate10ResultItemC1EPKvi', _result[0], _count,
+    ))
+
+  @overload(object)
+  def __init__(self, _result: object) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::ResultItem::ResultItem(const
+    void *_result)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultitem.html#ResultItem
+
+    Parameters
+    ----------
+
+    _result : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  QtPrivate::ResultItem::ResultItem(const void *_result)
+    _result = self._memoryOf(_result, None, False)
+    self._noteCreation(ResultItem, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate10ResultItemC1EPKv', _result[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

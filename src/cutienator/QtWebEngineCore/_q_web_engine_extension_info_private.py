@@ -25,9 +25,13 @@ from ..occult import Rituals
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebEngineExtensionInfoPrivate(QSharedData):
@@ -49,26 +53,22 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
 
   Every function of Qt's QWebEngineExtensionInfoPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'name', 'description', 'path',
-  'error', 'actionPopupUrl'. It can be made from Python, in 1 way; see
+  'error', 'actionPopupUrl'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QWebEngineExtensionInfoPrivate that
-  Python can read are attributes, 1 in all: 'm_data'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'm_data', 'm_manager'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
-    ExtensionData &data, QtWebEngineCore::ExtensionManager *manager)': names
-    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
   - Qt's 'QWebEngineExtensionInfoPrivate::~QWebEngineExtensionInfoPrivate()':
     the destructor: Python removes its C++ QWebEngineExtensionInfoPrivate by
     it, and has no other use for it.
   - Qt's 'std::string QWebEngineExtensionInfoPrivate::id() const': gives a
     type Python has no way to take yet.
-  - Qt's 'reads the data member QtWebEngineCore::ExtensionManager *
-    QWebEngineExtensionInfoPrivate::m_manager': gives
-    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
+  - Qt's 'writes the data member QtWebEngineCore::ExtensionManager *
+    QWebEngineExtensionInfoPrivate::m_manager': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -454,6 +454,7 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_data = Field()
+  m_manager = Field()
 
   #  Virtual Variables
 
@@ -476,6 +477,18 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
         'ritual_get_30QWebEngineExtensionInfoPrivate6m_data',
     )
     return QWebEngineExtensionInfoPrivate.ExtensionData._cuteInside(address, self)
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::ExtensionManager *
+    QWebEngineExtensionInfoPrivate::m_manager'.
+    """
+    #  reads the data member QtWebEngineCore::ExtensionManager *
+    #      QWebEngineExtensionInfoPrivate::m_manager
+    return self.uglySide.call(
+        'ritual_get_30QWebEngineExtensionInfoPrivate9m_manager',
+    )
 
   def name(self) -> str:
     """
@@ -637,6 +650,39 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     self._noteCreation(QWebEngineExtensionInfoPrivate, lambda: Rituals.call(
         'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_',
         self._valueOf(other),
+    ))
+
+  @overload(ExtensionData, int)
+  @overload(ExtensionData, NoneType)
+  def __init__(self, data: ExtensionData, manager: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
+    ExtensionData &data, QtWebEngineCore::ExtensionManager *manager)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineextensioninfoprivate.html
+
+    Parameters
+    ----------
+
+    data : ExtensionData
+      Passed on as a value: Qt reads the C++
+      QWebEngineExtensionInfoPrivate::ExtensionData, which stays Python's
+      own.
+
+    manager : Optional[int]
+      The address of a 'QtWebEngineCore::ExtensionManager', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
+    #      ExtensionData &data, QtWebEngineCore::ExtensionManager *manager)
+    self._noteCreation(QWebEngineExtensionInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKNS_13ExtensionDataEP'
+        'N15QtWebEngineCore16ExtensionManagerE',
+        self._valueOf(data), manager,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from . import QWaylandSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,7 +48,8 @@ class QWaylandQuickSurface(QWaylandSurface):
   -----------
 
   Every function of Qt's QWaylandQuickSurface that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'd_func',
+  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
   'useTextureAlpha', 'setUseTextureAlpha', 'useTextureAlphaChanged'. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QWaylandQuickSurface that Python can read are attributes, 1 in all:
@@ -61,23 +62,11 @@ class QWaylandQuickSurface(QWaylandSurface):
     Qt's own inner workings.
   - Qt's 'int QWaylandQuickSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()': gives
-    'QWaylandQuickSurfacePrivate', which has no cute class yet.
   - Qt's 'const QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()
-    const': gives 'QWaylandQuickSurfacePrivate', which has no cute class yet.
+    const': takes in Python what 'QWaylandQuickSurfacePrivate
+    *QWaylandQuickSurface::d_func()' takes.
   - Qt's 'QQmlListProperty<QObject> QWaylandQuickSurface::data()': gives a
     type Python has no way to take yet.
-  - Qt's 'void QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'qsizetype
-    QWaylandQuickSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QWaylandQuickSurface::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-  - Qt's 'void QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'QWaylandQuickSurface::~QWaylandQuickSurface()': the destructor:
     Python never removes a C++ QWaylandQuickSurface.
   - Qt's
@@ -105,9 +94,8 @@ class QWaylandQuickSurface(QWaylandSurface):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandQuickSurface that has no cute function yet,
-    'appendFunction', 'atFunction', 'clearFunction', 'countFunction', 'data',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +145,134 @@ class QWaylandQuickSurface(QWaylandSurface):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject> *list,
+    QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquicksurface.html#appendFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject>
+    #      *list, QObject *object)
+    Rituals.call(
+        'ritual_ZN20QWaylandQuickSurface14appendFunctionEP16QQmlListPropert'
+        'yI7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countFunction(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QWaylandQuickSurface::countFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquicksurface.html#countFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      QWaylandQuickSurface::countFunction(QQmlListProperty<QObject>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN20QWaylandQuickSurface13countFunctionEP16QQmlListProperty'
+        'I7QObjectE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QWaylandQuickSurface::atFunction(QQmlListProperty<QObject> *list,
+    qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquicksurface.html#atFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QWaylandQuickSurface::atFunction(QQmlListProperty<QObject>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN20QWaylandQuickSurface10atFunctionEP16QQmlListPropertyI7Q'
+        'ObjectEx',
+        list, index,
+    )
+    return QObject._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearFunction(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquicksurface.html#clearFunction
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN20QWaylandQuickSurface13clearFunctionEP16QQmlListProperty'
+        'I7QObjectE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +280,9 @@ class QWaylandQuickSurface(QWaylandSurface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickSurface'
+  #  The signals Qt declares in QWaylandQuickSurface, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('useTextureAlphaChanged',)
 
   #  A C++ QWaylandQuickSurface Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -371,6 +490,22 @@ class QWaylandQuickSurface(QWaylandSurface):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandquicksurface.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandQuickSurfacePrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()
+    return self.uglySide.call('ritual_ZN20QWaylandQuickSurface6d_funcEv')
+
   def useTextureAlphaChanged(self) -> None:
     """
     Calls Qt's 'void QWaylandQuickSurface::useTextureAlphaChanged()'.
@@ -382,61 +517,6 @@ class QWaylandQuickSurface(QWaylandSurface):
     self.uglySide.call(
         'ritual_ZN20QWaylandQuickSurface22useTextureAlphaChangedEv',
     )
-
-  @staticmethod
-  def appendFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject>
-    *list, QObject *object)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickSurface.appendFunction' has no cute function yet. "
-        "Qt's 'void "
-        "QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject> "
-        "*list, QObject *object)': names 'QQmlListProperty<QObject>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def atFunction(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QWaylandQuickSurface::atFunction(QQmlListProperty<QObject>
-    *list, qsizetype index)': names 'QQmlListProperty<QObject>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickSurface.atFunction' has no cute function yet. Qt's "
-        "'QObject "
-        "*QWaylandQuickSurface::atFunction(QQmlListProperty<QObject> *list, "
-        "qsizetype index)': names 'QQmlListProperty<QObject>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def clearFunction(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject>
-    *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickSurface.clearFunction' has no cute function yet. "
-        "Qt's 'void "
-        "QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def countFunction(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QWaylandQuickSurface::countFunction(QQmlListProperty<QObject> *list)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandQuickSurface.countFunction' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QWaylandQuickSurface::countFunction(QQmlListProperty<QObject> "
-        "*list)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def data(*__, **_) -> Never:

@@ -144,11 +144,12 @@ typedef void (*CuteQV4_Moth_ByteCodeHandlerCall129)(const void *, int *);
 typedef void (*CuteQV4_Moth_ByteCodeHandlerCall130)(const void *, int, int *);
 typedef void (*CuteQV4_Moth_ByteCodeHandlerCall131)(const void *, int, int, int, int, int *);
 typedef void (*CuteQV4_Moth_ByteCodeHandlerCall132)(const void *, int *);
-typedef void (*CuteQV4_Moth_ByteCodeHandlerCall133)(const void *, int, int *);
+typedef int (*CuteQV4_Moth_ByteCodeHandlerCall133)(const void *, int, int *);
+typedef void (*CuteQV4_Moth_ByteCodeHandlerCall134)(const void *, int, int *);
 class CuteQV4_Moth_ByteCodeHandler : public QV4::Moth::ByteCodeHandler {
 public:
   using QV4::Moth::ByteCodeHandler::ByteCodeHandler;
-  void *taken[134] = {};
+  void *taken[135] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler12generate_RetEv")) {
@@ -683,8 +684,12 @@ public:
       taken[132] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE")) {
+    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler16startInstructionENS0_5Instr4TypeE")) {
       taken[133] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler14endInstructionENS0_5Instr4TypeE")) {
+      taken[134] = call;
       return true;
     }
     return false;
@@ -2103,12 +2108,26 @@ public:
     }
   }
 
-  //  void QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type
+  //  Verdict
+  //      QV4::Moth::ByteCodeHandler::startInstruction(Moth::Instr::Type
   //      instr)
-  void endInstruction(QV4::Moth::Instr::Type instr) override {
+  QV4::Moth::ByteCodeHandler::Verdict startInstruction(
+      QV4::Moth::Instr::Type instr) override {
     if (taken[133]) {
       int handled = 0;
       CuteQV4_Moth_ByteCodeHandlerCall133 call = reinterpret_cast<CuteQV4_Moth_ByteCodeHandlerCall133>(taken[133]);
+      int given = call(this, static_cast<int>(instr), &handled);
+      if (handled) return static_cast<QV4::Moth::ByteCodeHandler::Verdict>(given);
+    }
+    return QV4::Moth::ByteCodeHandler::Verdict();
+  }
+
+  //  void QV4::Moth::ByteCodeHandler::endInstruction(Moth::Instr::Type
+  //      instr)
+  void endInstruction(QV4::Moth::Instr::Type instr) override {
+    if (taken[134]) {
+      int handled = 0;
+      CuteQV4_Moth_ByteCodeHandlerCall134 call = reinterpret_cast<CuteQV4_Moth_ByteCodeHandlerCall134>(taken[134]);
       call(this, static_cast<int>(instr), &handled);
       if (handled) return;
     }

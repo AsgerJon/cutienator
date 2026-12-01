@@ -42,12 +42,12 @@ class QDoubleValidator(QValidator):
   -----------
 
   Every function of Qt's QDoubleValidator that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'validate', 'fixup',
+  can call so far, 18 names in all: 'metaObject', 'tr', 'validate', 'fixup',
   'setRange', 'setBottom', 'setTop', 'setDecimals', 'setNotation', 'bottom',
   'top', 'decimals', 'notation', 'bottomChanged', 'topChanged',
-  'decimalsChanged', 'notationChanged'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QDoubleValidator that Python
-  can read are attributes, 3 in all: 'b', 't', 'dec'; see the section
+  'decimalsChanged', 'notationChanged', 'd_func'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QDoubleValidator that
+  Python can read are attributes, 3 in all: 'b', 't', 'dec'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -59,10 +59,9 @@ class QDoubleValidator(QValidator):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDoubleValidator::~QDoubleValidator()': the destructor: Python
     never removes a C++ QDoubleValidator.
-  - Qt's 'QDoubleValidatorPrivate *QDoubleValidator::d_func()': gives
-    'QDoubleValidatorPrivate', which has no cute class yet.
   - Qt's 'const QDoubleValidatorPrivate *QDoubleValidator::d_func() const':
-    gives 'QDoubleValidatorPrivate', which has no cute class yet.
+    takes in Python what 'QDoubleValidatorPrivate
+    *QDoubleValidator::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -151,6 +150,11 @@ class QDoubleValidator(QValidator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDoubleValidator'
+  #  The signals Qt declares in QDoubleValidator, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'bottomChanged', 'topChanged', 'decimalsChanged', 'notationChanged',
+  )
 
   #  A C++ QDoubleValidator Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -658,3 +662,19 @@ class QDoubleValidator(QValidator):
         'ritual_ZN16QDoubleValidator15notationChangedENS_8NotationE',
         notation.value,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QDoubleValidatorPrivate *QDoubleValidator::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublevalidator.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QDoubleValidatorPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QDoubleValidatorPrivate *QDoubleValidator::d_func()
+    return self.uglySide.call('ritual_ZN16QDoubleValidator6d_funcEv')

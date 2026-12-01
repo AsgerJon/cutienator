@@ -23,11 +23,12 @@ from ..QtQml import QQmlParserStatus
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QByteArray, QDate, QMetaObject, QModelIndex, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDate = WAIT['QDate']
   QModelIndex = WAIT['QModelIndex']
 
 
@@ -46,10 +47,11 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickCalendarModel that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'indexOf',
-  'roleNames', 'data', 'rowCount', 'fromChanged', 'toChanged',
-  'countChanged', 'classBegin', 'componentComplete'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 15 names in all: 'metaObject', 'from_', 'to',
+  'monthAt', 'yearAt', 'indexOf', 'roleNames', 'data', 'rowCount',
+  'fromChanged', 'toChanged', 'countChanged', 'classBegin',
+  'componentComplete', 'd_func'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,19 +60,17 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
     Qt's own inner workings.
   - Qt's 'int QQuickCalendarModel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickCalendarModelPrivate *QQuickCalendarModel::d_func()': gives
-    'QQuickCalendarModelPrivate', which has no cute class yet.
   - Qt's 'const QQuickCalendarModelPrivate *QQuickCalendarModel::d_func()
-    const': gives 'QQuickCalendarModelPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickCalendarModelPrivate
+    *QQuickCalendarModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  13 of the 27 functions Qt declares: 7 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickCalendarModel; 1 leans on 'vtable for
-  QQuickCalendarModel', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken.
+  8 of the 27 functions Qt declares: 3 leans on 'QQuickCalendarModel; 2 not a
+  gap; 2 forbidden; 1 leans on 'vtable for QQuickCalendarModel', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken.
 
   What to expect
   --------------
@@ -87,8 +87,8 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickCalendarModel that has no cute function yet,
-    '__init__', 'from_', 'monthAt', 'setFrom', 'setTo', 'to', 'yearAt', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'setFrom', 'setTo', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +102,9 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCalendarModel'
+  #  The signals Qt declares in QQuickCalendarModel, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('fromChanged', 'toChanged', 'countChanged')
 
   #  Qt's QQuickCalendarModel is built on more than one class. The part of a
   #  C++ QQuickCalendarModel that belongs to a class after the first begins
@@ -143,6 +146,95 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def from_(self) -> QDate:
+    """
+    Calls Qt's 'QDate QQuickCalendarModel::from() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcalendarmodel.html#from
+
+    Returns
+    -------
+
+    QDate
+      A new cute QDate around the copy Qt gave back. Python owns it.
+    """
+    #  QDate QQuickCalendarModel::from() const
+    address = self.uglySide.call('ritual_ZNK19QQuickCalendarModel4fromEv')
+    from ..QtCore import QDate
+    return QDate._cuteOwning(address)
+
+  def to(self) -> QDate:
+    """
+    Calls Qt's 'QDate QQuickCalendarModel::to() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcalendarmodel.html#to
+
+    Returns
+    -------
+
+    QDate
+      A new cute QDate around the copy Qt gave back. Python owns it.
+    """
+    #  QDate QQuickCalendarModel::to() const
+    address = self.uglySide.call('ritual_ZNK19QQuickCalendarModel2toEv')
+    from ..QtCore import QDate
+    return QDate._cuteOwning(address)
+
+  @overload(int)
+  def monthAt(self, index: int) -> int:
+    """
+    Calls Qt's 'int QQuickCalendarModel::monthAt(int index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcalendarmodel.html#monthAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  int QQuickCalendarModel::monthAt(int index) const
+    return self.uglySide.call(
+        'ritual_ZNK19QQuickCalendarModel7monthAtEi', index,
+    )
+
+  @overload(int)
+  def yearAt(self, index: int) -> int:
+    """
+    Calls Qt's 'int QQuickCalendarModel::yearAt(int index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcalendarmodel.html#yearAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+    """
+    #  int QQuickCalendarModel::yearAt(int index) const
+    return self.uglySide.call(
+        'ritual_ZNK19QQuickCalendarModel6yearAtEi', index,
+    )
+
+  @overload(QDate)
+  def indexOf(self, date: QDate) -> int:
+    """
+    Calls Qt's 'int QQuickCalendarModel::indexOf(QDate date) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcalendarmodel.html#indexOf
+
+    Parameters
+    ----------
+
+    date : QDate
+      Passed on as a value: Qt reads the C++ QDate, which stays Python's own.
+    """
+    #  int QQuickCalendarModel::indexOf(QDate date) const
+    return self.uglySide.call(
+        'ritual_ZNK19QQuickCalendarModel7indexOfE5QDate',
+        self._valueOf(date),
+    )
 
   @overload(int, int)
   def indexOf(self, year: int, month: int) -> int:
@@ -346,88 +438,46 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
     #  void QQuickCalendarModel::componentComplete()
     self.uglySide.call('ritual_ZN19QQuickCalendarModel17componentCompleteEv')
 
-  @staticmethod
-  def from_(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'QDate QQuickCalendarModel::from() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickCalendarModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCalendarModel.from_' has no cute function yet. Qt's 'QDate "
-        "QQuickCalendarModel::from() const': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'const "
-        "QQuickCalendarModelPrivate'.")
+    Calls Qt's 'QQuickCalendarModelPrivate *QQuickCalendarModel::d_func()'.
 
-  @staticmethod
-  def monthAt(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qquickcalendarmodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickCalendarModelPrivate *', as a
+      number; None when Qt gave back no address.
     """
-    Qt's 'int QQuickCalendarModel::monthAt(int index) const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'const
-    QQuickCalendarModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCalendarModel.monthAt' has no cute function yet. Qt's 'int "
-        "QQuickCalendarModel::monthAt(int index) const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCalendarModelPrivate'.")
+    #  QQuickCalendarModelPrivate *QQuickCalendarModel::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickCalendarModel6d_funcEv')
 
   @staticmethod
   def setFrom(*__, **_) -> Never:
     """
-    Qt's 'void QQuickCalendarModel::setFrom(QDate from)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuickCalendarModelPrivate'.
+    Qt's 'void QQuickCalendarModel::setFrom(QDate from)': leans on
+    'QQuickCalendarModel::fromChanged()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCalendarModel.setFrom' has no cute function yet. Qt's 'void "
-        "QQuickCalendarModel::setFrom(QDate from)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type "
-        "'QQuickCalendarModelPrivate'.")
+        "QQuickCalendarModel::setFrom(QDate from)': leans on "
+        "'QQuickCalendarModel::fromChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def setTo(*__, **_) -> Never:
     """
-    Qt's 'void QQuickCalendarModel::setTo(QDate to)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuickCalendarModelPrivate'.
+    Qt's 'void QQuickCalendarModel::setTo(QDate to)': leans on
+    'QQuickCalendarModel::countChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCalendarModel.setTo' has no cute function yet. Qt's 'void "
-        "QQuickCalendarModel::setTo(QDate to)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: member access into incomplete type "
-        "'QQuickCalendarModelPrivate'.")
-
-  @staticmethod
-  def to(*__, **_) -> Never:
-    """
-    Qt's 'QDate QQuickCalendarModel::to() const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    member access into incomplete type 'const QQuickCalendarModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCalendarModel.to' has no cute function yet. Qt's 'QDate "
-        "QQuickCalendarModel::to() const': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'const "
-        "QQuickCalendarModelPrivate'.")
-
-  @staticmethod
-  def yearAt(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickCalendarModel::yearAt(int index) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickCalendarModelPrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickCalendarModel.yearAt' has no cute function yet. Qt's 'int "
-        "QQuickCalendarModel::yearAt(int index) const': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickCalendarModelPrivate'.")
+        "QQuickCalendarModel::setTo(QDate to)': leans on "
+        "'QQuickCalendarModel::countChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

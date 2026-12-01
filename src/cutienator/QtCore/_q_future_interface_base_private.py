@@ -50,16 +50,17 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFutureInterfaceBasePrivate that has a ritual and
-  that Python can call so far, 10 names in all: 'pool',
+  that Python can call so far, 11 names in all: 'pool',
   'internal_resultCount', 'internal_isResultReadyAt',
   'internal_waitForNextResult', 'internal_setThrottled', 'sendCallOut',
   'sendCallOuts', 'connectOutputInterface', 'disconnectOutputInterface',
-  'setState'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QFutureInterfaceBasePrivate that Python can read are
-  attributes, 15 in all: 'outputConnections', 'progressTime', 'runnable',
-  'm_pool', 'continuationData', 'nonConcludedParent', 'refCount', 'state',
-  'm_progressValue', 'm_expectedResultCount', 'launchAsync', 'isValid',
-  'hasException', 'addResultsIfCanceled', 'continuationExecuted'; see the
+  'setState', 'cancelImpl'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QFutureInterfaceBasePrivate that
+  Python can read are attributes, 16 in all: 'outputConnections',
+  'progressTime', 'runnable', 'm_pool', 'continuationData',
+  'nonConcludedParent', 'refCount', 'state', 'm_progressValue',
+  'm_expectedResultCount', 'launchAsync', 'isValid', 'hasException',
+  'addResultsIfCanceled', 'continuationExecuted', 'continuationType'; see the
   section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -67,15 +68,11 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QFutureInterfaceBasePrivate::~QFutureInterfaceBasePrivate()': the
     destructor: Python never removes a C++ QFutureInterfaceBasePrivate.
-  - Qt's 'reads the data member QFutureInterfaceBase::ContinuationType
-    QFutureInterfaceBasePrivate::continuationType': gives the enum
-    'QFutureInterfaceBase::ContinuationType', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 3 Qt's library has no name for it, and
+  2 of the 15 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -90,9 +87,8 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFutureInterfaceBasePrivate.
   - Each name of Qt's QFutureInterfaceBasePrivate that has no cute function
-    yet, 'cancelImpl', 'internal_updateProgress',
-    'internal_updateProgressValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'internal_updateProgress', 'internal_updateProgressValue', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFutureInterfaceBasePrivate, each a class in
@@ -151,8 +147,7 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-    would be written here.
+    1 of the 3 functions Qt declares: 1 forbidden.
 
     What to expect
     --------------
@@ -166,7 +161,7 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - Python never removes the C++ QFutureInterfaceBasePrivate::Data.
     - Each name of Qt's QFutureInterfaceBasePrivate::Data that has no cute
-      function yet, '__init__', 'setException', holds a function that raises
+      function yet, 'setException', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -282,20 +277,6 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @staticmethod
-    def __init__(*__, **_) -> Never:
-      """
-      Qt's 'QFutureInterfaceBasePrivate::Data::Data()': the compiler refuses
-      its ritual as it would be written here: call to implicitly-deleted
-      default constructor of 'QFutureInterfaceBasePrivate::Data'.
-      """
-      raise NotImplementedError(
-          "'QFutureInterfaceBasePrivate.Data.__init__' has no cute function "
-          "yet. Qt's 'QFutureInterfaceBasePrivate::Data::Data()': the "
-          "compiler refuses its ritual as it would be written here: call to "
-          "implicitly-deleted default constructor of "
-          "'QFutureInterfaceBasePrivate::Data'.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -966,6 +947,7 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   hasException = Field()
   addResultsIfCanceled = Field()
   continuationExecuted = Field()
+  continuationType = Field()
 
   #  Virtual Variables
 
@@ -1164,6 +1146,18 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_27QFutureInterfaceBasePrivate20continuationExecuted',
     )
+
+  @continuationType.GET
+  def _getContinuationType(self) -> QFutureInterfaceBase.ContinuationType:
+    """
+    Reads Qt's data member 'QFutureInterfaceBase::ContinuationType
+    QFutureInterfaceBasePrivate::continuationType'.
+    """
+    #  reads the data member QFutureInterfaceBase::ContinuationType
+    #      QFutureInterfaceBasePrivate::continuationType
+    return QFutureInterfaceBase.ContinuationType(self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate16continuationType',
+    ))
 
   def pool(self) -> Optional[QThreadPool]:
     """
@@ -1470,6 +1464,26 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
         value,
     )
 
+  @continuationType.SET
+  def _setContinuationType(
+      self,
+      value: QFutureInterfaceBase.ContinuationType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QFutureInterfaceBase::ContinuationType
+    QFutureInterfaceBasePrivate::continuationType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFutureInterfaceBase.ContinuationType):
+      raise TypeException(
+          'continuationType', value, QFutureInterfaceBase.ContinuationType)
+    #  writes the data member QFutureInterfaceBase::ContinuationType
+    #      QFutureInterfaceBasePrivate::continuationType
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate16continuationType',
+        value.value,
+    )
+
   @overload(QFutureInterfaceBase.State)
   def setState(self, state: QFutureInterfaceBase.State) -> None:
     """
@@ -1599,15 +1613,15 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     ----------
 
     callOut : QFutureCallOutEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFutureCallOutEvent, which stays
+      Python's own.
     """
     #  void QFutureInterfaceBasePrivate::sendCallOut(const
     #      QFutureCallOutEvent &callOut)
     self.uglySide.call(
         'ritual_ZN27QFutureInterfaceBasePrivate11sendCallOutERK19QFutureCal'
         'lOutEvent',
-        self._addressOf(callOut),
+        self._valueOf(callOut),
     )
 
   @overload(QFutureCallOutEvent, QFutureCallOutEvent)
@@ -1627,12 +1641,12 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     ----------
 
     callOut1 : QFutureCallOutEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFutureCallOutEvent, which stays
+      Python's own.
 
     callOut2 : QFutureCallOutEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QFutureCallOutEvent, which stays
+      Python's own.
     """
     #  void QFutureInterfaceBasePrivate::sendCallOuts(const
     #      QFutureCallOutEvent &callOut1, const QFutureCallOutEvent
@@ -1640,7 +1654,7 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN27QFutureInterfaceBasePrivate12sendCallOutsERK19QFutureCa'
         'llOutEventS2_',
-        self._addressOf(callOut1), self._addressOf(callOut2),
+        self._valueOf(callOut1), self._valueOf(callOut2),
     )
 
   @overload(QFutureCallOutInterface)
@@ -1699,22 +1713,36 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(iface, 'QFutureCallOutInterface'),
     )
 
-  @staticmethod
-  def cancelImpl(*__, **_) -> Never:
+  @overload(QFutureInterfaceBase.CancelMode, CancelOptions)
+  def cancelImpl(
+      self,
+      mode: QFutureInterfaceBase.CancelMode,
+      options: CancelOptions,
+  ) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QFutureInterfaceBasePrivate::cancelImpl(QFutureInterfaceBase::CancelMode
-    mode, CancelOptions options)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'suspendingOrSuspended'.
+    mode, CancelOptions options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebaseprivate.html#cancelImpl
+
+    Parameters
+    ----------
+
+    mode : QFutureInterfaceBase.CancelMode
+      Passed on as its number.
+
+    options : CancelOptions
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QFutureInterfaceBasePrivate.cancelImpl' has no cute function yet. "
-        "Qt's 'void "
-        "QFutureInterfaceBasePrivate::cancelImpl(QFutureInterfaceBase::Cance"
-        "lMode mode, CancelOptions options)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'suspendingOrSuspended'.")
+    #  void QFutureInterfaceBasePrivate::cancelImpl(QFutureInterfaceBase::
+    #      CancelMode mode, CancelOptions options)
+    self.uglySide.call(
+        'ritual_ZN27QFutureInterfaceBasePrivate10cancelImplEN20QFutureInter'
+        'faceBase10CancelModeE6QFlagsINS_12CancelOptionEE',
+        mode.value, options.value,
+    )
 
   @staticmethod
   def internal_updateProgress(*__, **_) -> Never:

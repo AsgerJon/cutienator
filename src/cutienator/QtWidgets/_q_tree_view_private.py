@@ -64,7 +64,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QTreeViewPrivate that has a ritual and that Python
-  can call so far, 56 names in all: 'q_func', 'initialize',
+  can call so far, 57 names in all: 'q_func', 'initialize',
   'clearConnections', 'logicalIndexForTree', 'isTreePosition',
   'draggablePaintPairs', 'adjustViewOptionsForIndex',
   'beginAnimatedOperation', 'drawAnimatedOperation',
@@ -78,18 +78,18 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   'lastVisibleItem', 'columnAt', 'hasVisibleChildren',
   'expandOrCollapseItemAtPos', 'updateScrollBars', 'itemDecorationAt',
   'itemDecorationRect', 'select', 'paintAlternatingRowColors',
-  'widthHintForIndex', 'visualRect', 'storeExpanded', 'isIndexExpanded',
-  'isRowHidden', 'isItemHiddenOrDisabled', 'above', 'below',
-  'invalidateHeightCache', 'accessibleTable2Index', 'accessibleChildIndex',
-  'updateIndentationFromStyle', 'updateAccessibility'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QTreeViewPrivate that Python can read are
-  attributes, 25 in all: 'header', 'indent', 'viewItems', 'lastViewedItem',
-  'defaultItemHeight', 'uniformRowHeights', 'rootDecoration',
-  'itemsExpandable', 'sortingEnabled', 'expandsOnDoubleClick',
-  'allColumnsShowFocus', 'customIndent', 'current', 'spanning',
-  'animationsEnabled', 'columnsToUpdate', 'autoExpandDelay', 'hoverBranch',
-  'geometryRecursionBlock', 'hasRemovedItems', 'treePosition',
+  'calcLogicalIndices', 'widthHintForIndex', 'visualRect', 'storeExpanded',
+  'isIndexExpanded', 'isRowHidden', 'isItemHiddenOrDisabled', 'above',
+  'below', 'invalidateHeightCache', 'accessibleTable2Index',
+  'accessibleChildIndex', 'updateIndentationFromStyle',
+  'updateAccessibility'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QTreeViewPrivate that Python can read
+  are attributes, 25 in all: 'header', 'indent', 'viewItems',
+  'lastViewedItem', 'defaultItemHeight', 'uniformRowHeights',
+  'rootDecoration', 'itemsExpandable', 'sortingEnabled',
+  'expandsOnDoubleClick', 'allColumnsShowFocus', 'customIndent', 'current',
+  'spanning', 'animationsEnabled', 'columnsToUpdate', 'autoExpandDelay',
+  'hoverBranch', 'geometryRecursionBlock', 'hasRemovedItems', 'treePosition',
   'pendingAccessibilityUpdate', 'animationConnection',
   'selectionmodelConnection', 'sortHeaderConnection'; see the section
   'NAMESPACE'.
@@ -109,17 +109,12 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     type Python has no way to take yet.
   - Qt's 'std::pair<int, int> QTreeViewPrivate::startAndEndColumns(const
     QRect &rect) const': gives a type Python has no way to take yet.
-  - Qt's 'void QTreeViewPrivate::calcLogicalIndices(QList<int>
-    *logicalIndices, QList<QStyleOptionViewItem::ViewItemPosition>
-    *itemPositions, int left, int right) const': names 'QList<int>', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 65 functions Qt declares: 1 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 1 leans on
-  'QAbstractItemViewPrivate.
+  1 of the 65 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -133,10 +128,9 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QTreeViewPrivate.
   - Each name of Qt's QTreeViewPrivate that has no cute function yet,
-    '__init__', 'calcLogicalIndices', 'columnRanges',
-    'prepareAnimatedOperation', 'startAndEndColumns', 'updateChildCount',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'columnRanges', 'prepareAnimatedOperation', 'startAndEndColumns',
+    'updateChildCount', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QTreeViewPrivate, each a class in here as in
@@ -1932,20 +1926,19 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTreeViewPrivate::QTreeViewPrivate()': leans on
-    'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex const&,
-    int, int)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    Notes what was given, for Qt's 'QTreeViewPrivate::QTreeViewPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreeviewprivate.html#QTreeViewPrivate
     """
-    raise NotImplementedError(
-        "'QTreeViewPrivate.__init__' has no cute function yet. Qt's "
-        "'QTreeViewPrivate::QTreeViewPrivate()': leans on "
-        "'QAbstractItemViewPrivate::columnsAboutToBeRemoved(QModelIndex "
-        "const&, int, int)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QTreeViewPrivate::QTreeViewPrivate()
+    self._noteCreation(QTreeViewPrivate, lambda: Rituals.call(
+        'ritual_ZN16QTreeViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2481,6 +2474,52 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
         self._addressOf(painter), self._addressOf(option), y, bottom,
     )
 
+  @overload(int, int, int, int)
+  @overload(int, NoneType, int, int)
+  @overload(NoneType, int, int, int)
+  @overload(NoneType, NoneType, int, int)
+  def calcLogicalIndices(
+      self,
+      logicalIndices: Optional[int],
+      itemPositions: Optional[int],
+      left: int,
+      right: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QTreeViewPrivate::calcLogicalIndices(QList<int>
+    *logicalIndices, QList<QStyleOptionViewItem::ViewItemPosition>
+    *itemPositions, int left, int right) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreeviewprivate.html#calcLogicalIndices
+
+    Parameters
+    ----------
+
+    logicalIndices : Optional[int]
+      The address of a 'QList<int>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    itemPositions : Optional[int]
+      The address of a 'QList<QStyleOptionViewItem::ViewItemPosition>', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+
+    left : int
+      Passed on as it is.
+
+    right : int
+      Passed on as it is.
+    """
+    #  void QTreeViewPrivate::calcLogicalIndices(QList<int> *logicalIndices,
+    #      QList<QStyleOptionViewItem::ViewItemPosition> *itemPositions, int
+    #      left, int right) const
+    self.uglySide.call(
+        'ritual_ZNK16QTreeViewPrivate18calcLogicalIndicesEP5QListIiEPS0_IN2'
+        '0QStyleOptionViewItem16ViewItemPositionEEii',
+        logicalIndices, itemPositions, left, right,
+    )
+
   @overload(QPersistentModelIndex)
   def storeExpanded(self, idx: QPersistentModelIndex) -> bool:
     """
@@ -2545,21 +2584,6 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     """
     #  void QTreeViewPrivate::updateAccessibility()
     self.uglySide.call('ritual_ZN16QTreeViewPrivate19updateAccessibilityEv')
-
-  @staticmethod
-  def calcLogicalIndices(*__, **_) -> Never:
-    """
-    Qt's 'void QTreeViewPrivate::calcLogicalIndices(QList<int>
-    *logicalIndices, QList<QStyleOptionViewItem::ViewItemPosition>
-    *itemPositions, int left, int right) const': names 'QList<int>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTreeViewPrivate.calcLogicalIndices' has no cute function yet. "
-        "Qt's 'void QTreeViewPrivate::calcLogicalIndices(QList<int> "
-        "*logicalIndices, QList<QStyleOptionViewItem::ViewItemPosition> "
-        "*itemPositions, int left, int right) const': names 'QList<int>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def columnRanges(*__, **_) -> Never:

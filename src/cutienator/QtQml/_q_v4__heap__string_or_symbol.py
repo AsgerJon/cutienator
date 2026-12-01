@@ -62,8 +62,7 @@ class StringOrSymbol(QV4.Heap.Base):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  1 of the 9 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -77,8 +76,8 @@ class StringOrSymbol(QV4.Heap.Base):
     is as in C++.
   - Python never removes the C++ QV4::Heap::StringOrSymbol.
   - Each name of Qt's QV4::Heap::StringOrSymbol that has no cute function
-    yet, '__init__', 'text', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'text', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::StringOrSymbol, each a class in
@@ -284,19 +283,6 @@ class StringOrSymbol(QV4.Heap.Base):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::Heap::StringOrSymbol::StringOrSymbol()': the compiler refuses
-    its ritual as it would be written here: call to deleted function
-    'operator new'.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.StringOrSymbol.__init__' has no cute function yet. Qt's "
-        "'QV4::Heap::StringOrSymbol::StringOrSymbol()': the compiler "
-        "refuses its ritual as it would be written here: call to deleted "
-        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

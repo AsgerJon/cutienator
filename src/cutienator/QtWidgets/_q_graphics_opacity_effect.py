@@ -140,6 +140,9 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsOpacityEffect'
+  #  The signals Qt declares in QGraphicsOpacityEffect, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('opacityChanged', 'opacityMaskChanged')
 
   #  What C++ makes a QGraphicsOpacityEffect of, unasked, where a
   #  QGraphicsOpacityEffect is taken: the one argument of each constructor Qt

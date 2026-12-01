@@ -47,8 +47,8 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShortcutMap that has a ritual and that Python can
-  call so far, 12 names in all: 'removeShortcut', 'setShortcutEnabled',
-  'setShortcutAutoRepeat', 'state', 'tryShortcut',
+  call so far, 14 names in all: 'd_func', 'addShortcut', 'removeShortcut',
+  'setShortcutEnabled', 'setShortcutAutoRepeat', 'state', 'tryShortcut',
   'hasShortcutForKeySequence', 'keySequences', 'resetState', 'nextState',
   'dispatchEvent', 'find', 'translateModifiers'. It can be made from Python,
   in 1 way; see '__init__'.
@@ -56,15 +56,10 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QShortcutMapPrivate *QShortcutMap::d_func()': gives
-    'QShortcutMapPrivate', which has no cute class yet.
-  - Qt's 'const QShortcutMapPrivate *QShortcutMap::d_func() const': gives
-    'QShortcutMapPrivate', which has no cute class yet.
+  - Qt's 'const QShortcutMapPrivate *QShortcutMap::d_func() const': takes in
+    Python what 'QShortcutMapPrivate *QShortcutMap::d_func()' takes.
   - Qt's 'QShortcutMap::~QShortcutMap()': the destructor: Python never
     removes a C++ QShortcutMap.
-  - Qt's 'int QShortcutMap::addShortcut(QObject *owner, const QKeySequence
-    &key, Qt::ShortcutContext context, ContextMatcher matcher)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QList<const QShortcutEntry *> QShortcutMap::matches() const': gives
     a type Python has no way to take yet.
   - Qt's 'void QShortcutMap::createNewSequences(QKeyEvent *e,
@@ -85,9 +80,8 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QShortcutMap.
   - Each name of Qt's QShortcutMap that has no cute function yet,
-    'addShortcut', 'clearSequence', 'createNewSequences', 'd_func',
-    'matches', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'clearSequence', 'createNewSequences', 'matches', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,6 +300,67 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QShortcutMapPrivate *QShortcutMap::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcutmap.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QShortcutMapPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QShortcutMapPrivate *QShortcutMap::d_func()
+    return self.uglySide.call('ritual_ZN12QShortcutMap6d_funcEv')
+
+  @overload(QObject, QKeySequence, Qt.ShortcutContext, int)
+  @overload(QObject, QKeySequence, Qt.ShortcutContext, NoneType)
+  @overload(NoneType, QKeySequence, Qt.ShortcutContext, int)
+  @overload(NoneType, QKeySequence, Qt.ShortcutContext, NoneType)
+  def addShortcut(
+      self,
+      owner: Optional[QObject],
+      key: QKeySequence,
+      context: Qt.ShortcutContext,
+      matcher: Optional[int],
+  ) -> int:
+    """
+    Calls Qt's 'int QShortcutMap::addShortcut(QObject *owner, const
+    QKeySequence &key, Qt::ShortcutContext context, ContextMatcher matcher)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcutmap.html#addShortcut
+
+    Parameters
+    ----------
+
+    owner : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    key : QKeySequence
+      Passed on as a value: Qt reads the C++ QKeySequence, which stays
+      Python's own.
+
+    context : Qt.ShortcutContext
+      Passed on as its number.
+
+    matcher : Optional[int]
+      The address of a 'bool (*)(QObject *, Qt::ShortcutContext)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  int QShortcutMap::addShortcut(QObject *owner, const QKeySequence &key,
+    #      Qt::ShortcutContext context, ContextMatcher matcher)
+    return self.uglySide.call(
+        'ritual_ZN12QShortcutMap11addShortcutEP7QObjectRK12QKeySequenceN2Qt'
+        '15ShortcutContextEPFbS1_S6_E',
+        self._addressOf(owner, 'QObject'), self._valueOf(key), context.value,
+        matcher,
+    )
+
   @overload(int, QObject)
   @overload(int, NoneType)
   @overload(int, QObject, QKeySequence)
@@ -508,19 +563,6 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def addShortcut(*__, **_) -> Never:
-    """
-    Qt's 'int QShortcutMap::addShortcut(QObject *owner, const QKeySequence
-    &key, Qt::ShortcutContext context, ContextMatcher matcher)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QShortcutMap.addShortcut' has no cute function yet. Qt's 'int "
-        "QShortcutMap::addShortcut(QObject *owner, const QKeySequence &key, "
-        "Qt::ShortcutContext context, ContextMatcher matcher)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def clearSequence(*__, **_) -> Never:
     """
     Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names
@@ -543,21 +585,6 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
         "'void QShortcutMap::createNewSequences(QKeyEvent *e, "
         "QList<QKeySequence> &ksl, int ignoredModifiers)': names "
         "'QList<QKeySequence>', which has no cute class yet.")
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QShortcutMapPrivate *QShortcutMap::d_func()': gives
-      'QShortcutMapPrivate', which has no cute class yet.
-    - Qt's 'const QShortcutMapPrivate *QShortcutMap::d_func() const': gives
-      'QShortcutMapPrivate', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QShortcutMap.d_func' has no cute function yet. Qt's "
-        "'QShortcutMapPrivate *QShortcutMap::d_func()': gives "
-        "'QShortcutMapPrivate', which has no cute class yet. Qt's 'const "
-        "QShortcutMapPrivate *QShortcutMap::d_func() const': gives "
-        "'QShortcutMapPrivate', which has no cute class yet.")
 
   @staticmethod
   def matches(*__, **_) -> Never:

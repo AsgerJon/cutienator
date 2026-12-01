@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QWaylandXdgToplevel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -35,9 +35,10 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgDecorationManagerV1 that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'initialize', 'preferredMode', 'setPreferredMode', 'preferredModeChanged'.
-  It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
+  'initialize', 'preferredMode', 'setPreferredMode', 'interface',
+  'preferredModeChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,15 +47,10 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     one of Qt's own inner workings.
   - Qt's 'int QWaylandXdgDecorationManagerV1::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandXdgDecorationManagerV1Private
-    *QWaylandXdgDecorationManagerV1::d_func()': gives
-    'QWaylandXdgDecorationManagerV1Private', which has no cute class yet.
   - Qt's 'const QWaylandXdgDecorationManagerV1Private
-    *QWaylandXdgDecorationManagerV1::d_func() const': gives
-    'QWaylandXdgDecorationManagerV1Private', which has no cute class yet.
-  - Qt's 'const struct wl_interface
-    *QWaylandXdgDecorationManagerV1::interface()': gives 'struct
-    wl_interface', which has no cute class yet.
+    *QWaylandXdgDecorationManagerV1::d_func() const': takes in Python what
+    'QWaylandXdgDecorationManagerV1Private
+    *QWaylandXdgDecorationManagerV1::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -72,9 +68,6 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandXdgDecorationManagerV1.
-  - Each name of Qt's QWaylandXdgDecorationManagerV1 that has no cute
-    function yet, 'd_func', 'interface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +119,27 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface
+    *QWaylandXdgDecorationManagerV1::interface()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgdecorationmanagerv1.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandXdgDecorationManagerV1::interface()
+    return Rituals.call(
+        'ritual_ZN30QWaylandXdgDecorationManagerV19interfaceEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +147,9 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandXdgDecorationManagerV1'
+  #  The signals Qt declares in QWaylandXdgDecorationManagerV1, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('preferredModeChanged',)
 
   #  A C++ QWaylandXdgDecorationManagerV1 Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -285,6 +302,27 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandXdgDecorationManagerV1Private
+    *QWaylandXdgDecorationManagerV1::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgdecorationmanagerv1.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandXdgDecorationManagerV1Private *',
+      as a number; None when Qt gave back no address.
+    """
+    #  QWaylandXdgDecorationManagerV1Private
+    #      *QWaylandXdgDecorationManagerV1::d_func()
+    return self.uglySide.call(
+        'ritual_ZN30QWaylandXdgDecorationManagerV16d_funcEv',
+    )
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandXdgDecorationManagerV1::initialize()'.
@@ -309,36 +347,3 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN30QWaylandXdgDecorationManagerV120preferredModeChangedEv',
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QWaylandXdgDecorationManagerV1Private
-      *QWaylandXdgDecorationManagerV1::d_func()': gives
-      'QWaylandXdgDecorationManagerV1Private', which has no cute class yet.
-    - Qt's 'const QWaylandXdgDecorationManagerV1Private
-      *QWaylandXdgDecorationManagerV1::d_func() const': gives
-      'QWaylandXdgDecorationManagerV1Private', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgDecorationManagerV1.d_func' has no cute function yet. "
-        "Qt's 'QWaylandXdgDecorationManagerV1Private "
-        "*QWaylandXdgDecorationManagerV1::d_func()': gives "
-        "'QWaylandXdgDecorationManagerV1Private', which has no cute class "
-        "yet. Qt's 'const QWaylandXdgDecorationManagerV1Private "
-        "*QWaylandXdgDecorationManagerV1::d_func() const': gives "
-        "'QWaylandXdgDecorationManagerV1Private', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def interface(*__, **_) -> Never:
-    """
-    Qt's 'const struct wl_interface
-    *QWaylandXdgDecorationManagerV1::interface()': gives 'struct
-    wl_interface', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgDecorationManagerV1.interface' has no cute function "
-        "yet. Qt's 'const struct wl_interface "
-        "*QWaylandXdgDecorationManagerV1::interface()': gives 'struct "
-        "wl_interface', which has no cute class yet.")

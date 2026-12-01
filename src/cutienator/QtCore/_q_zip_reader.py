@@ -50,15 +50,17 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QZipReader that has a ritual and that Python can
   call so far, 10 names in all: 'device', 'isReadable', 'exists',
   'fileInfoList', 'count', 'entryInfoAt', 'fileData', 'extractAll', 'status',
-  'close'. It can be made from Python, in 2 ways; see '__init__'.
+  'close'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QZipReader that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QZipReader::~QZipReader()': the destructor: Python never removes a
     C++ QZipReader.
-  - Qt's 'reads the data member QZipReaderPrivate * QZipReader::d': gives
-    'QZipReaderPrivate', which has no cute class yet.
+  - Qt's 'writes the data member QZipReaderPrivate * QZipReader::d': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -467,12 +469,26 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QZipReader, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QZipReaderPrivate * QZipReader::d'.
+    """
+    #  reads the data member QZipReaderPrivate * QZipReader::d
+    return self.uglySide.call('ritual_get_10QZipReader1d')
 
   def device(self) -> Optional[QIODevice]:
     """

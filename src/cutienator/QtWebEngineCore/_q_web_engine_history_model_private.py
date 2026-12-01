@@ -43,9 +43,9 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineHistoryModelPrivate that has a ritual and
-  that Python can call so far, 3 names in all: 'count', 'index',
-  'offsetForIndex'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
+  that Python can call so far, 4 names in all: 'count', 'index',
+  'offsetForIndex', 'adapter'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
   QWebEngineHistoryModelPrivate that Python can read are attributes, 1 in
   all: 'history'; see the section 'NAMESPACE'.
 
@@ -55,9 +55,6 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineHistoryModelPrivate::~QWebEngineHistoryModelPrivate()':
     the destructor: Python removes its C++ QWebEngineHistoryModelPrivate by
     it, and has no other use for it.
-  - Qt's 'QtWebEngineCore::WebContentsAdapter
-    *QWebEngineHistoryModelPrivate::adapter() const': gives
-    'QtWebEngineCore::WebContentsAdapter', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,8 +75,8 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QWebEngineHistoryModelPrivate back gives a copy the
     ritual made for Python, in a new cute QWebEngineHistoryModelPrivate.
   - Each name of Qt's QWebEngineHistoryModelPrivate that has no cute function
-    yet, '__init__', 'adapter', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +211,27 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK29QWebEngineHistoryModelPrivate14offsetForIndexEi', index,
     )
 
+  def adapter(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtWebEngineCore::WebContentsAdapter
+    *QWebEngineHistoryModelPrivate::adapter() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehistorymodelprivate.html#adapter
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtWebEngineCore::WebContentsAdapter *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QtWebEngineCore::WebContentsAdapter
+    #      *QWebEngineHistoryModelPrivate::adapter() const
+    return self.uglySide.call(
+        'ritual_ZNK29QWebEngineHistoryModelPrivate7adapterEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,17 +315,3 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def adapter(*__, **_) -> Never:
-    """
-    Qt's 'QtWebEngineCore::WebContentsAdapter
-    *QWebEngineHistoryModelPrivate::adapter() const': gives
-    'QtWebEngineCore::WebContentsAdapter', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineHistoryModelPrivate.adapter' has no cute function yet. "
-        "Qt's 'QtWebEngineCore::WebContentsAdapter "
-        "*QWebEngineHistoryModelPrivate::adapter() const': gives "
-        "'QtWebEngineCore::WebContentsAdapter', which has no cute class yet."
-    )

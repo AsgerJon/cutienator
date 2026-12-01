@@ -56,8 +56,8 @@ class QDBusAdaptorConnector(QObject):
   Python can call so far, 4 names in all: 'metaObject', 'relaySlot',
   'polish', 'relaySignal'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QDBusAdaptorConnector that Python can read are attributes, 2 in all:
-  'adaptors', 'waitingForPolish'; see the section 'NAMESPACE'.
+  QDBusAdaptorConnector that Python can read are attributes, 1 in all:
+  'waitingForPolish'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,14 +68,15 @@ class QDBusAdaptorConnector(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDBusAdaptorConnector::~QDBusAdaptorConnector()': the destructor:
     Python never removes a C++ QDBusAdaptorConnector.
+  - Qt's 'reads the data member AdaptorMap QDBusAdaptorConnector::adaptors':
+    a list of 'QDBusAdaptorConnector::AdaptorData', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
 
-  9 of the 16 functions Qt declares: 6 leans on 'QDBusAdaptorConnector; 2 not
-  a gap; 1 leans on 'qDBusParametersForMethod(QMetaMethod const&,
-  QList<QMetaType>&, QString&)', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  9 of the 16 functions Qt declares: 7 leans on 'QDBusAdaptorConnector; 2 not
+  a gap.
 
   What to expect
   --------------
@@ -424,6 +425,9 @@ class QDBusAdaptorConnector(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusAdaptorConnector'
+  #  The signals Qt declares in QDBusAdaptorConnector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('relaySignal',)
 
   #  A C++ QDBusAdaptorConnector Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -440,7 +444,6 @@ class QDBusAdaptorConnector(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  adaptors = Field()
   waitingForPolish = Field()
 
   #  Virtual Variables
@@ -448,20 +451,6 @@ class QDBusAdaptorConnector(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @adaptors.GET
-  def _getAdaptors(self) -> QList[AdaptorData]:
-    """
-    Reads Qt's data member 'QDBusAdaptorConnector::AdaptorMap
-    QDBusAdaptorConnector::adaptors' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QDBusAdaptorConnector. It keeps this object alive while it is held.
-    """
-    #  reads the data member AdaptorMap QDBusAdaptorConnector::adaptors
-    address = self.uglySide.call(
-        'ritual_get_21QDBusAdaptorConnector8adaptors',
-    )
-    return QList[QDBusAdaptorConnector.AdaptorData]._cuteInside(address, self)
 
   @waitingForPolish.GET
   def _getWaitingForPolish(self) -> bool:
@@ -498,23 +487,6 @@ class QDBusAdaptorConnector(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @adaptors.SET
-  def _setAdaptors(self, value: QList[AdaptorData]) -> None:
-    """
-    Writes Qt's data member 'QDBusAdaptorConnector::AdaptorMap
-    QDBusAdaptorConnector::adaptors'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QDBusAdaptorConnector.AdaptorData](value)
-    if not isinstance(value, QList[QDBusAdaptorConnector.AdaptorData]):
-      raise TypeException(
-          'adaptors', value, QList[QDBusAdaptorConnector.AdaptorData])
-    #  writes the data member AdaptorMap QDBusAdaptorConnector::adaptors
-    self.uglySide.call(
-        'ritual_set_21QDBusAdaptorConnector8adaptors', self._valueOf(value),
-    )
 
   @waitingForPolish.SET
   def _setWaitingForPolish(self, value: bool) -> None:
@@ -703,16 +675,17 @@ class QDBusAdaptorConnector(QObject):
   def relay(*__, **_) -> Never:
     """
     Qt's 'void QDBusAdaptorConnector::relay(QObject *sender, int id, void
-    **a2)': leans on 'qDBusParametersForMethod(QMetaMethod const&,
-    QList<QMetaType>&, QString&)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    **a2)': leans on 'QDBusAdaptorConnector::relaySignal(QObject*,
+    QMetaObject const*, int, QList<QVariant> const&)', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusAdaptorConnector.relay' has no cute function yet. Qt's 'void "
         "QDBusAdaptorConnector::relay(QObject *sender, int id, void **a2)': "
-        "leans on 'qDBusParametersForMethod(QMetaMethod const&, "
-        "QList<QMetaType>&, QString&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "leans on 'QDBusAdaptorConnector::relaySignal(QObject*, QMetaObject "
+        "const*, int, QList<QVariant> const&)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def relaySlotMethodIndex(*__, **_) -> Never:

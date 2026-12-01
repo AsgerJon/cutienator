@@ -23,6 +23,13 @@
     ],
     "ritual_ZN23QSSGRenderReflectionMap23reflectionMapEntryCountEv": [
       "int", "address"
+    ],
+    "ritual_get_23QSSGRenderReflectionMap9m_context": ["address", "address"],
+    "ritual_get_23QSSGRenderReflectionMap19m_reflectionMapList": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGRenderReflectionMap19m_reflectionMapList": [
+      "nothing", "address", "address"
     ]
   }
 }

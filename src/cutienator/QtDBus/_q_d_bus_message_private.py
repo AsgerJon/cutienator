@@ -64,10 +64,9 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 10 functions Qt declares: 3 leans on 'qdbus_resolve_me(char
+  4 of the 10 functions Qt declares: 4 leans on 'qdbus_resolve_me(char
   const*)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken; 1 Qt's library has no name for it, and its
-  code in Qt's source does not compile apart from its file.
+  no code for that could be taken.
 
   What to expect
   --------------
@@ -733,15 +732,14 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'DBusMessage *QDBusMessagePrivate::toDBusMessage(const QDBusMessage
     &message, QDBusConnection::ConnectionCapabilities capabilities,
-    QDBusError *error)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'data'; did you mean 'std::data'?.
+    QDBusError *error)': leans on 'qdbus_resolve_me(char const*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QDBusMessagePrivate.toDBusMessage' has no cute function yet. Qt's "
         "'DBusMessage *QDBusMessagePrivate::toDBusMessage(const "
         "QDBusMessage &message, QDBusConnection::ConnectionCapabilities "
-        "capabilities, QDBusError *error)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'data'; did you mean "
-        "'std::data'?.")
+        "capabilities, QDBusError *error)': leans on 'qdbus_resolve_me(char "
+        "const*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")

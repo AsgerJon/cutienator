@@ -17,6 +17,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +36,8 @@ class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQmlPrivate::RegisterAutoParent yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::RegisterAutoParent that Python can read are attributes, 1 in
-  all: 'structVersion'; see the section 'NAMESPACE'.
+  QQmlPrivate::RegisterAutoParent that Python can read are attributes, 2 in
+  all: 'structVersion', 'function'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,9 +45,9 @@ class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::RegisterAutoParent::~RegisterAutoParent()': the
     destructor: Python removes its C++ QQmlPrivate::RegisterAutoParent by it,
     and has no other use for it.
-  - Qt's 'reads the data member AutoParentFunction
-    QQmlPrivate::RegisterAutoParent::function': gives a type Python has no
-    way to take yet.
+  - Qt's 'writes the data member AutoParentFunction
+    QQmlPrivate::RegisterAutoParent::function': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -88,6 +91,7 @@ class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   structVersion = Field()
+  function = Field()
 
   #  Virtual Variables
 
@@ -105,6 +109,18 @@ class RegisterAutoParent(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::RegisterAutoParent::structVersion
     return self.uglySide.call(
         'ritual_get_11QQmlPrivate18RegisterAutoParent13structVersion',
+    )
+
+  @function.GET
+  def _getFunction(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlPrivate::AutoParentFunction
+    QQmlPrivate::RegisterAutoParent::function'.
+    """
+    #  reads the data member AutoParentFunction
+    #      QQmlPrivate::RegisterAutoParent::function
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate18RegisterAutoParent8function',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

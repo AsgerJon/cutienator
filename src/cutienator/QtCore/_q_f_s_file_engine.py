@@ -12,11 +12,13 @@ QFSFileEngine binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import WAIT
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
 from . import QList, QStringList
@@ -48,14 +50,14 @@ class QFSFileEngine(QAbstractFileEngine):
   -----------
 
   Every function of Qt's QFSFileEngine that has a ritual and that Python can
-  call so far, 34 names in all: 'd_func', 'close', 'flush', 'syncToDisk',
-  'size', 'pos', 'seek', 'isSequential', 'remove', 'copy', 'rename',
-  'renameOverwrite', 'link', 'rmdir', 'setSize', 'caseSensitive',
-  'isRelativePath', 'fileFlags', 'setPermissions', 'id', 'fileName',
-  'ownerId', 'owner', 'setFileName', 'handle', 'write', 'cloneTo',
-  'isUnnamedFile', 'extension', 'supportsExtension', 'open',
-  'setCurrentPath', 'currentPath', 'drives'. It can be made from Python, in 3
-  ways; see '__init__'.
+  call so far, 38 names in all: 'd_func', 'open', 'close', 'flush',
+  'syncToDisk', 'size', 'pos', 'seek', 'isSequential', 'remove', 'copy',
+  'rename', 'renameOverwrite', 'link', 'mkdir', 'rmdir', 'setSize',
+  'caseSensitive', 'isRelativePath', 'fileFlags', 'setPermissions', 'id',
+  'fileName', 'ownerId', 'owner', 'setFileName', 'handle', 'read',
+  'readLine', 'write', 'cloneTo', 'isUnnamedFile', 'extension',
+  'supportsExtension', 'setCurrentPath', 'currentPath', 'drives',
+  'rename_helper'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +66,6 @@ class QFSFileEngine(QAbstractFileEngine):
     in Python what 'QFSFileEnginePrivate *QFSFileEngine::d_func()' takes.
   - Qt's 'QFSFileEngine::~QFSFileEngine()': the destructor: Python never
     removes a C++ QFSFileEngine.
-  - Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode openMode,
-    std::optional<QFile::Permissions> permissions)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QFSFileEngine::mkdir(const QString &dirName, bool
-    createParentDirectories, std::optional<QFile::Permissions> permissions)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'bool QFSFileEngine::setFileTime(const QDateTime &newDate,
     QFile::FileTime time)': takes a type Python has no way to hand over yet.
   - Qt's 'QDateTime QFSFileEngine::fileTime(QFile::FileTime time) const':
@@ -79,18 +75,6 @@ class QFSFileEngine(QAbstractFileEngine):
   - Qt's 'IteratorUniquePtr QFSFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
     &filterNames)': gives a type Python has no way to take yet.
-  - Qt's 'qint64 QFSFileEngine::read(char *data, qint64 maxlen)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'qint64 QFSFileEngine::readLine(char *data, qint64 maxlen)': takes
-    the address of numbers Qt writes, 'char', and Python cannot know how many
-    Qt writes there.
-  - Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode flags, FILE *fh,
-    QFile::FileHandleFlags handleFlags)': names 'FILE', which has no cute
-    class yet.
-  - Qt's 'bool QFSFileEngine::rename_helper(const QString &newName,
-    RenameMode mode)': names the enum 'QFSFileEngine::RenameMode', whose
-    class cannot be named here.
 
   What to expect
   --------------
@@ -104,9 +88,21 @@ class QFSFileEngine(QAbstractFileEngine):
     is as in C++.
   - Python never removes the C++ QFSFileEngine.
   - Each name of Qt's QFSFileEngine that has no cute function yet,
-    'rename_helper', 'setFileEntry', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setFileEntry', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
+
+  #  The enums Qt writes inside QFSFileEngine, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class RenameMode(CuteNum):
+    """
+    The enum 'QFSFileEngine::RenameMode' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    Rename = Kee[int](0)
+    RenameOverwrite = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,6 +260,44 @@ class QFSFileEngine(QAbstractFileEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QFSFileEngine12isSequentialEv'
     return self.uglySide.call(ritual)
+
+  @overload(str, bool, QFileDevice.Permissions)
+  @overload(str, bool, NoneType)
+  def mkdir(
+      self,
+      dirName: str,
+      createParentDirectories: bool,
+      permissions: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFSFileEngine::mkdir(const QString &dirName, bool
+    createParentDirectories, std::optional<QFile::Permissions> permissions)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#mkdir
+
+    Parameters
+    ----------
+
+    dirName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    createParentDirectories : bool
+      Passed on as it is.
+
+    permissions : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QFSFileEngine::mkdir(const QString &dirName, bool
+    #      createParentDirectories, std::optional<QFile::Permissions>
+    #      permissions) const
+    permissions = self._memoryOf(
+        None if permissions is None else [permissions.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZNK13QFSFileEngine5mkdirERK7QStringbSt8optionalI6QFlagsIN11'
+        'QFileDevice10PermissionEEE',
+        dirName, createParentDirectories, permissions[0],
+    )
 
   @overload(str, bool)
   def rmdir(self, dirName: str, recurseParentDirectories: bool) -> bool:
@@ -664,6 +698,105 @@ class QFSFileEngine(QAbstractFileEngine):
     from . import QFSFileEnginePrivate
     return QFSFileEnginePrivate._cuteAt(address)
 
+  @overload(QIODeviceBase.OpenMode, QFileDevice.Permissions)
+  @overload(QIODeviceBase.OpenMode, NoneType)
+  def open(
+      self,
+      openMode: QIODeviceBase.OpenMode,
+      permissions: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode openMode,
+    std::optional<QFile::Permissions> permissions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#open
+
+    Parameters
+    ----------
+
+    openMode : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    permissions : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QFSFileEngine::open(QIODevice::OpenMode openMode,
+    #      std::optional<QFile::Permissions> permissions)
+    permissions = self._memoryOf(
+        None if permissions is None else [permissions.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZN13QFSFileEngine4openE6QFlagsIN13QIODeviceBase12OpenModeFl'
+        'agEESt8optionalIS0_IN11QFileDevice10PermissionEEE',
+        openMode.value, permissions[0],
+    )
+
+  @overload(QIODeviceBase.OpenMode, int, QFileDevice.FileHandleFlags)
+  def open(
+      self,
+      flags: QIODeviceBase.OpenMode,
+      fd: int,
+      handleFlags: QFileDevice.FileHandleFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode flags, int fd,
+    QFile::FileHandleFlags handleFlags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#open
+
+    Parameters
+    ----------
+
+    flags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    fd : int
+      Passed on as it is.
+
+    handleFlags : QFileDevice.FileHandleFlags
+      Passed on as its number.
+    """
+    #  bool QFSFileEngine::open(QIODevice::OpenMode flags, int fd,
+    #      QFile::FileHandleFlags handleFlags)
+    return self.uglySide.call(
+        'ritual_ZN13QFSFileEngine4openE6QFlagsIN13QIODeviceBase12OpenModeFl'
+        'agEEiS0_IN11QFileDevice14FileHandleFlagEE',
+        flags.value, fd, handleFlags.value,
+    )
+
+  @overload(QIODeviceBase.OpenMode, NoneType, QFileDevice.FileHandleFlags)
+  def open(
+      self,
+      flags: QIODeviceBase.OpenMode,
+      fh: Optional[int],
+      handleFlags: QFileDevice.FileHandleFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode flags, FILE *fh,
+    QFile::FileHandleFlags handleFlags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#open
+
+    Parameters
+    ----------
+
+    flags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    fh : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+
+    handleFlags : QFileDevice.FileHandleFlags
+      Passed on as its number.
+    """
+    #  bool QFSFileEngine::open(QIODevice::OpenMode flags, FILE *fh,
+    #      QFile::FileHandleFlags handleFlags)
+    return self.uglySide.call(
+        'ritual_ZN13QFSFileEngine4openE6QFlagsIN13QIODeviceBase12OpenModeFl'
+        'agEEP8_IO_FILES0_IN11QFileDevice14FileHandleFlagEE',
+        flags.value, fh, handleFlags.value,
+    )
+
   def close(self) -> bool:
     """
     Calls Qt's 'bool QFSFileEngine::close()'.
@@ -807,6 +940,60 @@ class QFSFileEngine(QAbstractFileEngine):
       ritual = 'ritual_own_ZN13QFSFileEngine4linkERK7QString'
     return self.uglySide.call(ritual, newName)
 
+  @overload(object, int)
+  def read(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QFSFileEngine::read(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#read
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QFSFileEngine::read(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN13QFSFileEngine4readEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QFSFileEngine4readEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
+  @overload(object, int)
+  def readLine(self, data: object, maxlen: int) -> int:
+    """
+    Calls Qt's 'qint64 QFSFileEngine::readLine(char *data, qint64 maxlen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#readLine
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxlen : int
+      Passed on as it is.
+    """
+    #  qint64 QFSFileEngine::readLine(char *data, qint64 maxlen)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN13QFSFileEngine8readLineEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QFSFileEngine8readLineEPcx'
+    return self.uglySide.call(ritual, data[0], maxlen)
+
   @overload(bytes)
   def write(self, data: bytes) -> int:
     """
@@ -919,51 +1106,29 @@ class QFSFileEngine(QAbstractFileEngine):
         extension.value, self._addressOf(option), self._addressOf(output),
     )
 
-  @overload(QIODeviceBase.OpenMode, int, QFileDevice.FileHandleFlags)
-  def open(
-      self,
-      flags: QIODeviceBase.OpenMode,
-      fd: int,
-      handleFlags: QFileDevice.FileHandleFlags,
-  ) -> bool:
+  @overload(str, RenameMode)
+  def rename_helper(self, newName: str, mode: RenameMode) -> bool:
     """
-    Calls Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode flags, int fd,
-    QFile::FileHandleFlags handleFlags)'.
+    Calls Qt's 'bool QFSFileEngine::rename_helper(const QString &newName,
+    RenameMode mode)'.
 
-    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#open
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#rename_helper
 
     Parameters
     ----------
 
-    flags : QIODeviceBase.OpenMode
-      Passed on as its number.
+    newName : str
+      Passed on as it is: a QString is made of it for the call.
 
-    fd : int
-      Passed on as it is.
-
-    handleFlags : QFileDevice.FileHandleFlags
+    mode : RenameMode
       Passed on as its number.
     """
-    #  bool QFSFileEngine::open(QIODevice::OpenMode flags, int fd,
-    #      QFile::FileHandleFlags handleFlags)
+    #  bool QFSFileEngine::rename_helper(const QString &newName, RenameMode
+    #      mode)
     return self.uglySide.call(
-        'ritual_ZN13QFSFileEngine4openE6QFlagsIN13QIODeviceBase12OpenModeFl'
-        'agEEiS0_IN11QFileDevice14FileHandleFlagEE',
-        flags.value, fd, handleFlags.value,
+        'ritual_ZN13QFSFileEngine13rename_helperERK7QStringNS_10RenameModeE',
+        newName, mode.value,
     )
-
-  @staticmethod
-  def rename_helper(*__, **_) -> Never:
-    """
-    Qt's 'bool QFSFileEngine::rename_helper(const QString &newName,
-    RenameMode mode)': names the enum 'QFSFileEngine::RenameMode', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QFSFileEngine.rename_helper' has no cute function yet. Qt's 'bool "
-        "QFSFileEngine::rename_helper(const QString &newName, RenameMode "
-        "mode)': names the enum 'QFSFileEngine::RenameMode', whose class "
-        "cannot be named here.")
 
   @staticmethod
   def setFileEntry(*__, **_) -> Never:

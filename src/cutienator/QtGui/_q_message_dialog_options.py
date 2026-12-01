@@ -31,6 +31,10 @@ else:
   #  see 'WAIT'.
   QPixmap = WAIT['QPixmap']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   """
@@ -41,22 +45,21 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMessageDialogOptions that has a ritual and that
-  Python can call so far, 29 names in all: 'windowTitle', 'setWindowTitle',
+  Python can call so far, 30 names in all: 'windowTitle', 'setWindowTitle',
   'setStandardIcon', 'standardIcon', 'setIconPixmap', 'iconPixmap',
   'setText', 'text', 'setInformativeText', 'informativeText',
   'setDetailedText', 'detailedText', 'setOption', 'testOption', 'setOptions',
-  'options', 'setStandardButtons', 'standardButtons', 'removeButton',
-  'customButtons', 'customButton', 'clearCustomButtons', 'setCheckBox',
-  'checkBoxLabel', 'checkBoxState', 'setEscapeButton', 'escapeButton',
-  'setDefaultButton', 'defaultButton'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'options', 'setStandardButtons', 'standardButtons', 'addButton',
+  'removeButton', 'customButtons', 'customButton', 'clearCustomButtons',
+  'setCheckBox', 'checkBoxLabel', 'checkBoxState', 'setEscapeButton',
+  'escapeButton', 'setDefaultButton', 'defaultButton'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QMessageDialogOptions that Python can read are attributes, 1 in all: 'd';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMessageDialogOptions::QMessageDialogOptions(
-    QMessageDialogOptionsPrivate *dd)': names 'QMessageDialogOptionsPrivate',
-    which has no cute class yet.
   - Qt's 'QMessageDialogOptions::~QMessageDialogOptions()': the destructor:
     Python never removes a C++ QMessageDialogOptions.
   - Qt's 'QSharedPointer<QMessageDialogOptions>
@@ -65,12 +68,9 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSharedPointer<QMessageDialogOptions>
     QMessageDialogOptions::clone() const': gives a type Python has no way to
     take yet.
-  - Qt's 'int QMessageDialogOptions::addButton(const QString &label,
-    QPlatformDialogHelper::ButtonRole role, void *buttonImpl, int buttonId)':
-    names 'void', which has no cute class yet.
-  - Qt's 'reads the data member QMessageDialogOptionsPrivate *
-    QMessageDialogOptions::d': gives 'QMessageDialogOptionsPrivate', which
-    has no cute class yet.
+  - Qt's 'writes the data member QMessageDialogOptionsPrivate *
+    QMessageDialogOptions::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -89,8 +89,8 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMessageDialogOptions.
   - Each name of Qt's QMessageDialogOptions that has no cute function yet,
-    '__init__', 'addButton', 'clone', 'create', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'clone', 'create', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QMessageDialogOptions, each a class in here
@@ -137,22 +137,19 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QMessageDialogOptions::CustomButton yet. It can be
-    made from Python, in 1 way; see '__init__'. The data members of Qt's
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QMessageDialogOptions::CustomButton that Python can read are attributes,
-    3 in all: 'label', 'role', 'id'; see the section 'NAMESPACE'.
+    4 in all: 'label', 'role', 'id', 'button'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QMessageDialogOptions::CustomButton::CustomButton(int id, const
-      QString &label, QPlatformDialogHelper::ButtonRole role, void *button)':
-      names 'void', which has no cute class yet.
     - Qt's 'QMessageDialogOptions::CustomButton::~CustomButton()': the
       destructor: Python removes its C++ QMessageDialogOptions::CustomButton
       by it, and has no other use for it.
-    - Qt's 'reads the data member void *
-      QMessageDialogOptions::CustomButton::button': gives 'void', which has
-      no cute class yet.
+    - Qt's 'writes the data member void *
+      QMessageDialogOptions::CustomButton::button': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -200,6 +197,7 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     label = Field()
     role = Field()
     id = Field()
+    button = Field()
 
     #  Virtual Variables
 
@@ -239,6 +237,18 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
       #  reads the data member int QMessageDialogOptions::CustomButton::id
       return self.uglySide.call(
           'ritual_get_21QMessageDialogOptions12CustomButton2id',
+      )
+
+    @button.GET
+    def _getButton(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QMessageDialogOptions::CustomButton::button'.
+      """
+      #  reads the data member void *
+      #      QMessageDialogOptions::CustomButton::button
+      return self.uglySide.call(
+          'ritual_get_21QMessageDialogOptions12CustomButton6button',
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +349,61 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
               self._valueOf(other),
           ))
 
+    @overload()
+    @overload(int)
+    @overload(int, str)
+    @overload(int, str, QPlatformDialogHelper.ButtonRole)
+    @overload(int, str, QPlatformDialogHelper.ButtonRole, object)
+    def __init__(
+        self,
+        id: int = -1,
+        label: str = '',
+        role: QPlatformDialogHelper.ButtonRole = (
+            QPlatformDialogHelper.ButtonRole.InvalidRole),
+        button: object = None,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMessageDialogOptions::CustomButton::CustomButton(int id, const
+      QString &label, QPlatformDialogHelper::ButtonRole role, void *button)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmessagedialogoptions-custombutton.html
+
+      Parameters
+      ----------
+
+      id : int
+        Passed on as it is. May be left out, as in Qt: it is then -1.
+
+      label : str
+        Passed on as it is: a QString is made of it for the call. May be left
+        out, as in Qt: it is then ''.
+
+      role : QPlatformDialogHelper.ButtonRole
+        Passed on as its number. May be left out, as in Qt: it is then
+        QPlatformDialogHelper.ButtonRole.InvalidRole.
+
+      button : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address. May be left out, as in Qt: it is then
+        None.
+      """
+      #  QMessageDialogOptions::CustomButton::CustomButton(int id, const
+      #      QString &label, QPlatformDialogHelper::ButtonRole role, void
+      #      *button)
+      button = self._memoryOf(button, None, True)
+      self._noteCreation(
+          QMessageDialogOptions.CustomButton, lambda: Rituals.call(
+              'ritual_ZN21QMessageDialogOptions12CustomButtonC1EiRK7QString'
+              'N21QPlatformDialogHelper10ButtonRoleEPv',
+              id, label, role.value, button[0],
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,12 +454,28 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMessageDialogOptions, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QMessageDialogOptionsPrivate *
+    QMessageDialogOptions::d'.
+    """
+    #  reads the data member QMessageDialogOptionsPrivate *
+    #      QMessageDialogOptions::d
+    return self.uglySide.call('ritual_get_21QMessageDialogOptions1d')
 
   def windowTitle(self) -> str:
     """
@@ -899,18 +980,31 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, dd: Optional[int]) -> None:
     """
-    Qt's 'QMessageDialogOptions::QMessageDialogOptions(
-    QMessageDialogOptionsPrivate *dd)': names 'QMessageDialogOptionsPrivate',
-    which has no cute class yet.
+    Notes what was given, for Qt's
+    'QMessageDialogOptions::QMessageDialogOptions(
+    QMessageDialogOptionsPrivate *dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmessagedialogoptions.html#QMessageDialogOptions
+
+    Parameters
+    ----------
+
+    dd : Optional[int]
+      The address of a 'QMessageDialogOptionsPrivate', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
     """
-    raise NotImplementedError(
-        "'QMessageDialogOptions.__init__' has no cute function yet. Qt's "
-        "'QMessageDialogOptions::QMessageDialogOptions(QMessageDialogOptions"
-        "Private *dd)': names 'QMessageDialogOptionsPrivate', which has no "
-        "cute class yet.")
+    #  QMessageDialogOptions::QMessageDialogOptions(
+    #      QMessageDialogOptionsPrivate *dd)
+    self._noteCreation(QMessageDialogOptions, lambda: Rituals.call(
+        'ritual_ZN21QMessageDialogOptionsC1EP28QMessageDialogOptionsPrivate',
+        dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -931,6 +1025,52 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str, QPlatformDialogHelper.ButtonRole)
+  @overload(str, QPlatformDialogHelper.ButtonRole, object)
+  @overload(str, QPlatformDialogHelper.ButtonRole, object, int)
+  def addButton(
+      self,
+      label: str,
+      role: QPlatformDialogHelper.ButtonRole,
+      buttonImpl: object = None,
+      buttonId: int = 0,
+  ) -> int:
+    """
+    Calls Qt's 'int QMessageDialogOptions::addButton(const QString &label,
+    QPlatformDialogHelper::ButtonRole role, void *buttonImpl, int buttonId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmessagedialogoptions.html#addButton
+
+    Parameters
+    ----------
+
+    label : str
+      Passed on as it is: a QString is made of it for the call.
+
+    role : QPlatformDialogHelper.ButtonRole
+      Passed on as its number.
+
+    buttonImpl : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    buttonId : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  int QMessageDialogOptions::addButton(const QString &label,
+    #      QPlatformDialogHelper::ButtonRole role, void *buttonImpl, int
+    #      buttonId)
+    buttonImpl = self._memoryOf(buttonImpl, None, True)
+    return self.uglySide.call(
+        'ritual_ZN21QMessageDialogOptions9addButtonERK7QStringN21QPlatformD'
+        'ialogHelper10ButtonRoleEPvi',
+        label, role.value, buttonImpl[0], buttonId,
+    )
 
   @overload(int)
   def removeButton(self, id: int) -> None:
@@ -1010,19 +1150,6 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN21QMessageDialogOptions18clearCustomButtonsEv',
     )
-
-  @staticmethod
-  def addButton(*__, **_) -> Never:
-    """
-    Qt's 'int QMessageDialogOptions::addButton(const QString &label,
-    QPlatformDialogHelper::ButtonRole role, void *buttonImpl, int buttonId)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMessageDialogOptions.addButton' has no cute function yet. Qt's "
-        "'int QMessageDialogOptions::addButton(const QString &label, "
-        "QPlatformDialogHelper::ButtonRole role, void *buttonImpl, int "
-        "buttonId)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def clone(*__, **_) -> Never:

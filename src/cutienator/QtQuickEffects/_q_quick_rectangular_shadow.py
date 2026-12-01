@@ -153,6 +153,14 @@ class QQuickRectangularShadow(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRectangularShadow'
+  #  The signals Qt declares in QQuickRectangularShadow, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'offsetChanged', 'colorChanged', 'blurChanged', 'radiusChanged',
+      'spreadChanged', 'cachedChanged', 'materialChanged',
+      'topLeftRadiusChanged', 'topRightRadiusChanged',
+      'bottomLeftRadiusChanged', 'bottomRightRadiusChanged',
+  )
 
   #  What C++ makes a QQuickRectangularShadow of, unasked, where a
   #  QQuickRectangularShadow is taken: the one argument of each constructor

@@ -7,6 +7,7 @@ QLocalSocket binding of the Qt C++
 #  QtNetwork/qlocalsocket.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -39,7 +40,7 @@ class QLocalSocket(QIODevice):
   -----------
 
   Every function of Qt's QLocalSocket that has a ritual and that Python can
-  call so far, 35 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 37 names in all: 'metaObject', 'tr', 'd_func',
   'connectToServer', 'disconnectFromServer', 'setServerName', 'serverName',
   'fullServerName', 'abort', 'isSequential', 'bytesAvailable',
   'bytesToWrite', 'canReadLine', 'open', 'close', 'error', 'flush',
@@ -47,8 +48,8 @@ class QLocalSocket(QIODevice):
   'socketDescriptor', 'setSocketOptions', 'socketOptions', 'state',
   'waitForBytesWritten', 'waitForConnected', 'waitForDisconnected',
   'waitForReadyRead', 'connected', 'disconnected', 'errorOccurred',
-  'stateChanged', 'skipData', 'writeData'. It can be made from Python, in 1
-  way; see '__init__'.
+  'stateChanged', 'readData', 'readLineData', 'skipData', 'writeData'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,13 +63,9 @@ class QLocalSocket(QIODevice):
   - Qt's 'QLocalSocket::~QLocalSocket()': the destructor: Python never
     removes a C++ QLocalSocket.
   - Qt's 'QBindable<SocketOptions> QLocalSocket::bindableSocketOptions()':
-    gives a type Python has no way to take yet.
-  - Qt's 'qint64 QLocalSocket::readData(char *a0, qint64 a1)': takes the
-    address of numbers Qt writes, 'char', and Python cannot know how many Qt
-    writes there.
-  - Qt's 'qint64 QLocalSocket::readLineData(char *data, qint64 maxSize)':
-    takes the address of numbers Qt writes, 'char', and Python cannot know
-    how many Qt writes there.
+    gives a binding of Qt's properties,
+    'QBindable<QLocalSocket::SocketOptions>', which has no cute class: the
+    property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -192,6 +189,11 @@ class QLocalSocket(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLocalSocket'
+  #  The signals Qt declares in QLocalSocket, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'connected', 'disconnected', 'errorOccurred', 'stateChanged',
+  )
 
   #  What C++ makes a QLocalSocket of, unasked, where a QLocalSocket is
   #  taken: the one argument of each constructor Qt does not declare
@@ -828,6 +830,61 @@ class QLocalSocket(QIODevice):
         socketState.value,
     )
 
+  @overload(object, int)
+  def readData(self, data: object, a1: int) -> int:
+    """
+    Calls Qt's 'qint64 QLocalSocket::readData(char *a0, qint64 a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocalsocket.html#readData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    a1 : int
+      Passed on as it is.
+    """
+    #  qint64 QLocalSocket::readData(char *a0, qint64 a1)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN12QLocalSocket8readDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QLocalSocket8readDataEPcx'
+    return self.uglySide.call(ritual, data[0], a1)
+
+  @overload(object, int)
+  def readLineData(self, data: object, maxSize: int) -> int:
+    """
+    Calls Qt's 'qint64 QLocalSocket::readLineData(char *data, qint64
+    maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocalsocket.html#readLineData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    maxSize : int
+      Passed on as it is.
+    """
+    #  qint64 QLocalSocket::readLineData(char *data, qint64 maxSize)
+    data = self._memoryOf(data, ctypes.c_char, True)
+    ritual = 'ritual_ZN12QLocalSocket12readLineDataEPcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QLocalSocket12readLineDataEPcx'
+    return self.uglySide.call(ritual, data[0], maxSize)
+
   @overload(int)
   def skipData(self, maxSize: int) -> int:
     """
@@ -873,10 +930,14 @@ class QLocalSocket(QIODevice):
   def bindableSocketOptions(*__, **_) -> Never:
     """
     Qt's 'QBindable<SocketOptions> QLocalSocket::bindableSocketOptions()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties,
+    'QBindable<QLocalSocket::SocketOptions>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QLocalSocket.bindableSocketOptions' has no cute function yet. "
         "Qt's 'QBindable<SocketOptions> "
-        "QLocalSocket::bindableSocketOptions()': gives a type Python has no "
-        "way to take yet.")
+        "QLocalSocket::bindableSocketOptions()': gives a binding of Qt's "
+        "properties, 'QBindable<QLocalSocket::SocketOptions>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")

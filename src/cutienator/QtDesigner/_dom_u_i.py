@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -137,6 +138,29 @@ class DomUI(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomUI.
   """
+
+  #  The enums Qt writes inside DomUI, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """The enum 'DomUI::Child' of Qt, with the 16 names Qt gives in it."""
+
+    Author = Kee[int](1)
+    Comment = Kee[int](2)
+    ExportMacro = Kee[int](4)
+    Class = Kee[int](8)
+    Widget = Kee[int](16)
+    LayoutDefault = Kee[int](32)
+    LayoutFunction = Kee[int](64)
+    PixmapFunction = Kee[int](128)
+    CustomWidgets = Kee[int](256)
+    TabStops = Kee[int](512)
+    Includes = Kee[int](1024)
+    Resources = Kee[int](2048)
+    Connections = Kee[int](4096)
+    Designerdata = Kee[int](8192)
+    Slots = Kee[int](16384)
+    ButtonGroups = Kee[int](32768)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,7 @@ QWindowCapture binding of the Qt C++
 #  QtMultimedia/qwindowcapture.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QCapturableWindow, QMediaCaptureSession
@@ -46,12 +47,13 @@ class QWindowCapture(QObject):
   -----------
 
   Every function of Qt's QWindowCapture that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'capturableWindows',
+  call so far, 22 names in all: 'metaObject', 'tr', 'capturableWindows',
   'captureSession', 'setWindow', 'window', 'isActive', 'error',
-  'errorString', 'setActive', 'start', 'stop', 'activeChanged',
-  'windowChanged', 'errorChanged', 'errorOccurred',
-  'maximumFrameRateChanged', 'setCaptureSession', 'platformWindowCapture',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'errorString', 'setMaximumFrameRate', 'maximumFrameRate', 'setActive',
+  'start', 'stop', 'activeChanged', 'windowChanged', 'errorChanged',
+  'errorOccurred', 'maximumFrameRateChanged', 'setCaptureSession',
+  'platformWindowCapture', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +64,6 @@ class QWindowCapture(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWindowCapture::~QWindowCapture()': the destructor: Python never
     removes a C++ QWindowCapture.
-  - Qt's 'void QWindowCapture::setMaximumFrameRate(std::optional<qreal>
-    frameRate)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::optional<qreal> QWindowCapture::maximumFrameRate() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QWindowCapturePrivate *QWindowCapture::d_func() const': takes
     in Python what 'QWindowCapturePrivate *QWindowCapture::d_func()' takes.
 
@@ -88,9 +86,6 @@ class QWindowCapture(QObject):
   - Qt tells when it has removed the C++ QWindowCapture. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWindowCapture that has no cute function yet,
-    'maximumFrameRate', 'setMaximumFrameRate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWindowCapture, each a class in here as in
@@ -181,6 +176,12 @@ class QWindowCapture(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindowCapture'
+  #  The signals Qt declares in QWindowCapture, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activeChanged', 'windowChanged', 'errorChanged', 'errorOccurred',
+      'maximumFrameRateChanged',
+  )
 
   #  A C++ QWindowCapture Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -298,6 +299,29 @@ class QWindowCapture(QObject):
     #  QString QWindowCapture::errorString() const
     return self.uglySide.call('ritual_ZNK14QWindowCapture11errorStringEv')
 
+  def maximumFrameRate(self) -> Optional[float]:
+    """
+    Calls Qt's 'std::optional<qreal> QWindowCapture::maximumFrameRate()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowcapture.html#maximumFrameRate
+
+    Returns
+    -------
+
+    Optional[float]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qreal> QWindowCapture::maximumFrameRate() const
+    address = self.uglySide.call(
+        'ritual_ZNK14QWindowCapture16maximumFrameRateEv',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_double.from_address(address).value
+    return found
+
   def platformWindowCapture(self) -> Optional[QPlatformSurfaceCapture]:
     """
     Calls Qt's 'QPlatformSurfaceCapture
@@ -342,6 +366,31 @@ class QWindowCapture(QObject):
     self.uglySide.call(
         'ritual_ZN14QWindowCapture9setWindowE17QCapturableWindow',
         self._valueOf(window),
+    )
+
+  @overload(float)
+  @overload(NoneType)
+  def setMaximumFrameRate(self, frameRate: Optional[float]) -> None:
+    """
+    Calls Qt's 'void QWindowCapture::setMaximumFrameRate(std::optional<qreal>
+    frameRate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowcapture.html#setMaximumFrameRate
+
+    Parameters
+    ----------
+
+    frameRate : Optional[float]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  void QWindowCapture::setMaximumFrameRate(std::optional<qreal>
+    #      frameRate)
+    frameRate = self._memoryOf(
+        None if frameRate is None else [frameRate], ctypes.c_double)
+    self.uglySide.call(
+        'ritual_ZN14QWindowCapture19setMaximumFrameRateESt8optionalIdE',
+        frameRate[0],
     )
 
   @overload(bool)
@@ -560,26 +609,3 @@ class QWindowCapture(QObject):
     address = self.uglySide.call('ritual_ZN14QWindowCapture6d_funcEv')
     from . import QWindowCapturePrivate
     return QWindowCapturePrivate._cuteAt(address)
-
-  @staticmethod
-  def maximumFrameRate(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<qreal> QWindowCapture::maximumFrameRate() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWindowCapture.maximumFrameRate' has no cute function yet. Qt's "
-        "'std::optional<qreal> QWindowCapture::maximumFrameRate() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setMaximumFrameRate(*__, **_) -> Never:
-    """
-    Qt's 'void QWindowCapture::setMaximumFrameRate(std::optional<qreal>
-    frameRate)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWindowCapture.setMaximumFrameRate' has no cute function yet. "
-        "Qt's 'void "
-        "QWindowCapture::setMaximumFrameRate(std::optional<qreal> "
-        "frameRate)': takes a type Python has no way to hand over yet.")

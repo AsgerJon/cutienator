@@ -22,7 +22,11 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
@@ -39,16 +43,13 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtUniqueHandleTraits::FILEHandleTraits yet. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Every function of Qt's QtUniqueHandleTraits::FILEHandleTraits that has a
+  ritual and that Python can call so far, 2 names in all: 'invalidValue',
+  'close'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Type QtUniqueHandleTraits::FILEHandleTraits::invalidValue()': gives
-    'FILE', which has no cute class yet.
-  - Qt's 'bool QtUniqueHandleTraits::FILEHandleTraits::close(Type handle)':
-    names 'FILE', which has no cute class yet.
   - Qt's 'QtUniqueHandleTraits::FILEHandleTraits::~FILEHandleTraits()': the
     destructor: Python removes its C++ QtUniqueHandleTraits::FILEHandleTraits
     by it, and has no other use for it.
@@ -66,14 +67,56 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
   - A function giving a QtUniqueHandleTraits::FILEHandleTraits back gives a
     copy the ritual made for Python, in a new cute
     QtUniqueHandleTraits::FILEHandleTraits.
-  - Each name of Qt's QtUniqueHandleTraits::FILEHandleTraits that has no cute
-    function yet, 'close', 'invalidValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def invalidValue() -> Optional[int]:
+    """
+    Calls Qt's 'Type QtUniqueHandleTraits::FILEHandleTraits::invalidValue()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtuniquehandletraits-filehandletraits.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a
+      'QtUniqueHandleTraits::FILEHandleTraits::Type', as a number; None when
+      Qt gave back no address.
+    """
+    #  Type QtUniqueHandleTraits::FILEHandleTraits::invalidValue()
+    return Rituals.call(
+        'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraits12invalidValueEv',
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def close(handle: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QtUniqueHandleTraits::FILEHandleTraits::close(Type
+    handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtuniquehandletraits-filehandletraits.html#close
+
+    Parameters
+    ----------
+
+    handle : Optional[int]
+      The address of a 'FILE', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QtUniqueHandleTraits::FILEHandleTraits::close(Type handle)
+    return Rituals.call(
+        'ritual_ZN20QtUniqueHandleTraits16FILEHandleTraits5closeEP8_IO_FILE',
+        handle,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,26 +231,3 @@ class FILEHandleTraits(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def close(*__, **_) -> Never:
-    """
-    Qt's 'bool QtUniqueHandleTraits::FILEHandleTraits::close(Type handle)':
-    names 'FILE', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtUniqueHandleTraits.FILEHandleTraits.close' has no cute function "
-        "yet. Qt's 'bool QtUniqueHandleTraits::FILEHandleTraits::close(Type "
-        "handle)': names 'FILE', which has no cute class yet.")
-
-  @staticmethod
-  def invalidValue(*__, **_) -> Never:
-    """
-    Qt's 'Type QtUniqueHandleTraits::FILEHandleTraits::invalidValue()': gives
-    'FILE', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtUniqueHandleTraits.FILEHandleTraits.invalidValue' has no cute "
-        "function yet. Qt's 'Type "
-        "QtUniqueHandleTraits::FILEHandleTraits::invalidValue()': gives "
-        "'FILE', which has no cute class yet.")

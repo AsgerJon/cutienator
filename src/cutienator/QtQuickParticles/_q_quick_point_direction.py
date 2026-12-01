@@ -141,6 +141,11 @@ class QQuickPointDirection(QQuickDirection):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPointDirection'
+  #  The signals Qt declares in QQuickPointDirection, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'xChanged', 'yChanged', 'xVariationChanged', 'yVariationChanged',
+  )
 
   #  Fallback Variables
 

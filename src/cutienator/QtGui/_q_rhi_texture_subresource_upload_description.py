@@ -49,7 +49,7 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
   'setImage', 'data', 'setData', 'dataStride', 'setDataStride',
   'destinationTopLeft', 'setDestinationTopLeft', 'sourceSize',
   'setSourceSize', 'sourceTopLeft', 'setSourceTopLeft'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's
+  Python, in 5 ways; see '__init__'. The data members of Qt's
   QRhiTextureSubresourceUploadDescription that Python can read are
   attributes, 6 in all: 'm_image', 'm_data', 'm_dataStride',
   'm_destinationTopLeft', 'm_sourceSize', 'm_sourceTopLeft'; see the section
@@ -58,9 +58,6 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRhiTextureSubresourceUploadDescription::
-    QRhiTextureSubresourceUploadDescription(const void *data, quint32 size)':
-    names 'void', which has no cute class yet.
   - Qt's 'QRhiTextureSubresourceUploadDescription::
     ~QRhiTextureSubresourceUploadDescription()': the destructor: Python
     removes its C++ QRhiTextureSubresourceUploadDescription by it, and has no
@@ -713,6 +710,38 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
         QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
             'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERKS_',
             self._valueOf(other),
+        ))
+
+  @overload(object, int)
+  def __init__(self, data: object, size: int) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiTextureSubresourceUploadDescription::
+    QRhiTextureSubresourceUploadDescription(const void *data, quint32 size)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitexturesubresourceuploaddescription.html
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    size : int
+      Passed on as it is.
+    """
+    #  QRhiTextureSubresourceUploadDescription::
+    #      QRhiTextureSubresourceUploadDescription(const void *data, quint32
+    #      size)
+    data = self._memoryOf(data, None, False)
+    self._noteCreation(
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
+            'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1EPKvj',
+            data[0], size,
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

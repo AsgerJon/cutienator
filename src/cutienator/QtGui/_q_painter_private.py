@@ -50,13 +50,13 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterPrivate that has a ritual and that Python
-  can call so far, 12 names in all: 'q_func', 'fakeState',
-  'drawOpaqueBackground', 'updateMatrix', 'updateInvMatrix', 'get',
-  'viewTransform', 'effectiveDevicePixelRatio', 'hidpiScaleTransform',
-  'attachPainterPrivate', 'detachPainterPrivate', 'initFrom'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QPainterPrivate that Python can read are attributes, 10 in all: 'q_ptr',
-  'invMatrix', 'txinv', 'inDestructor', 'refcount', 'device',
+  can call so far, 13 names in all: 'q_func', 'fakeState',
+  'drawOpaqueBackground', 'updateMatrix', 'updateInvMatrix',
+  'checkEmulation', 'get', 'viewTransform', 'effectiveDevicePixelRatio',
+  'hidpiScaleTransform', 'attachPainterPrivate', 'detachPainterPrivate',
+  'initFrom'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QPainterPrivate that Python can read are attributes, 10 in
+  all: 'q_ptr', 'invMatrix', 'txinv', 'inDestructor', 'refcount', 'device',
   'original_device', 'helper_device', 'extended', 'colorBrush'; see the
   section 'NAMESPACE'.
 
@@ -74,7 +74,7 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  9 of the 25 functions Qt declares: 5 leans on 'QPainterPrivate; 4 Qt's
+  8 of the 25 functions Qt declares: 7 leans on 'QPainterPrivate; 1 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file.
 
@@ -90,10 +90,10 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPainterPrivate.
   - Each name of Qt's QPainterPrivate that has no cute function yet,
-    'checkEmulation', 'drawGlyphs', 'drawStretchedGradient', 'drawTextItem',
-    'draw_helper', 'setEngineDirtyFlags', 'updateEmulationSpecifier',
-    'updateState', 'updateStateImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'drawGlyphs', 'drawStretchedGradient', 'drawTextItem', 'draw_helper',
+    'setEngineDirtyFlags', 'updateEmulationSpecifier', 'updateState',
+    'updateStateImpl', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QPainterPrivate, each a class in here as in
@@ -849,6 +849,16 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     #  void QPainterPrivate::updateInvMatrix()
     self.uglySide.call('ritual_ZN15QPainterPrivate15updateInvMatrixEv')
 
+  def checkEmulation(self) -> None:
+    """
+    Calls Qt's 'void QPainterPrivate::checkEmulation()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpainterprivate.html#checkEmulation
+    """
+    #  void QPainterPrivate::checkEmulation()
+    self.uglySide.call('ritual_ZN15QPainterPrivate14checkEmulationEv')
+
   @overload(QPainter)
   @overload(NoneType)
   def detachPainterPrivate(self, q: Optional[QPainter]) -> None:
@@ -893,19 +903,6 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def checkEmulation(*__, **_) -> Never:
-    """
-    Qt's 'void QPainterPrivate::checkEmulation()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'needsEmulation'.
-    """
-    raise NotImplementedError(
-        "'QPainterPrivate.checkEmulation' has no cute function yet. Qt's "
-        "'void QPainterPrivate::checkEmulation()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'needsEmulation'.")
-
-  @staticmethod
   def drawGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QPainterPrivate::drawGlyphs(const QPointF &decorationPosition,
@@ -929,49 +926,52 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
   def drawStretchedGradient(*__, **_) -> Never:
     """
     Qt's 'void QPainterPrivate::drawStretchedGradient(const QPainterPath
-    &path, DrawOperation operation)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'coordinateMode'.
+    &path, DrawOperation operation)': leans on
+    'QPainterPrivate::updateEmulationSpecifier(QPainterState*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QPainterPrivate.drawStretchedGradient' has no cute function yet. "
         "Qt's 'void QPainterPrivate::drawStretchedGradient(const "
-        "QPainterPath &path, DrawOperation operation)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'coordinateMode'.")
+        "QPainterPath &path, DrawOperation operation)': leans on "
+        "'QPainterPrivate::updateEmulationSpecifier(QPainterState*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def drawTextItem(*__, **_) -> Never:
     """
     Qt's 'void QPainterPrivate::drawTextItem(const QPointF &p, const
-    QTextItem &_ti, QTextEngine *textEngine)': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'drawTextItemDecoration'.
+    QTextItem &_ti, QTextEngine *textEngine)': leans on
+    'QPainterPrivate::updateEmulationSpecifier(QPainterState*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QPainterPrivate.drawTextItem' has no cute function yet. Qt's "
         "'void QPainterPrivate::drawTextItem(const QPointF &p, const "
-        "QTextItem &_ti, QTextEngine *textEngine)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'drawTextItemDecoration'.")
+        "QTextItem &_ti, QTextEngine *textEngine)': leans on "
+        "'QPainterPrivate::updateEmulationSpecifier(QPainterState*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def draw_helper(*__, **_) -> Never:
     """
     Qt's 'void QPainterPrivate::draw_helper(const QPainterPath &path,
     DrawOperation operation)': leans on
-    'QPainterPrivate::drawStretchedGradient(QPainterPath const&,
-    QPainterPrivate::DrawOperation)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'QPainterPrivate::updateEmulationSpecifier(QPainterState*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QPainterPrivate.draw_helper' has no cute function yet. Qt's 'void "
         "QPainterPrivate::draw_helper(const QPainterPath &path, "
         "DrawOperation operation)': leans on "
-        "'QPainterPrivate::drawStretchedGradient(QPainterPath const&, "
-        "QPainterPrivate::DrawOperation)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'QPainterPrivate::updateEmulationSpecifier(QPainterState*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def setEngineDirtyFlags(*__, **_) -> Never:

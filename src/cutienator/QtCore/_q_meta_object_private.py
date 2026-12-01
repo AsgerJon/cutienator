@@ -27,7 +27,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from . import QByteArrayView, QMetaMethod, QMetaObject, QObject
+  from . import QByteArray, QByteArrayView, QMetaMethod, QMetaObject, QObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -55,15 +55,15 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObjectPrivate that has a ritual and that Python
-  can call so far, 9 names in all: 'get', 'originalClone',
-  'indexOfEnumerator', 'signal', 'signalOffset', 'absoluteSignalCount',
-  'signalIndex', 'memberIndexes', 'firstMethod'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QMetaObjectPrivate that
-  Python can read are attributes, 14 in all: 'revision', 'className',
-  'classInfoCount', 'classInfoData', 'methodCount', 'methodData',
-  'propertyCount', 'propertyData', 'enumeratorCount', 'enumeratorData',
-  'constructorCount', 'constructorData', 'flags', 'signalCount'; see the
-  section 'NAMESPACE'.
+  can call so far, 10 names in all: 'get', 'originalClone',
+  'normalizedSignature', 'indexOfEnumerator', 'signal', 'signalOffset',
+  'absoluteSignalCount', 'signalIndex', 'memberIndexes', 'firstMethod'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QMetaObjectPrivate that Python can read are attributes, 14 in all:
+  'revision', 'className', 'classInfoCount', 'classInfoData', 'methodCount',
+  'methodData', 'propertyCount', 'propertyData', 'enumeratorCount',
+  'enumeratorData', 'constructorCount', 'constructorData', 'flags',
+  'signalCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +81,9 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 29 functions Qt declares: 7 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 6 leans on
-  'QMetaObjectPrivate; 1 the compiler refuses its ritual as it would be
+  13 of the 29 functions Qt declares: 7 leans on 'QMetaObjectPrivate; 4 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file; 1 the compiler refuses its ritual as it would be
   written here; 1 leans on 'qMetaTypeTypeInternal(QByteArrayView)', which
   Qt's source does not mark for use from outside Qt and has no code for that
   could be taken.
@@ -105,8 +105,8 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     'disconnectHelper', 'indexOfConstructor', 'indexOfMethod',
     'indexOfMethodRelative', 'indexOfSignal', 'indexOfSignalRelative',
     'indexOfSlot', 'indexOfSlotRelative', 'methodMatch',
-    'normalizedSignature', 'parameterTypeNamesFromSignature', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'parameterTypeNamesFromSignature', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMetaObjectPrivate, each a class in here as
@@ -196,6 +196,77 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN18QMetaObjectPrivate13originalCloneEPK11QMetaObjecti',
         CuteMixin._addressOf(obj, 'QMetaObject'), local_method_index,
+    )
+
+  @staticmethod
+  @overload(QByteArrayView)
+  def normalizedSignature(method: QByteArrayView) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    QMetaObjectPrivate::normalizedSignature(QByteArrayView method)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectprivate.html#normalizedSignature
+
+    Parameters
+    ----------
+
+    method : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QMetaObjectPrivate::normalizedSignature(QByteArrayView
+    #      method)
+    address = Rituals.call(
+        'ritual_ZN18QMetaObjectPrivate19normalizedSignatureE14QByteArrayVie'
+        'w',
+        CuteMixin._valueOf(method),
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(QMetaObject, QByteArrayView, Which)
+  @overload(NoneType, QByteArrayView, Which)
+  def indexOfEnumerator(
+      m: Optional[QMetaObject],
+      name: QByteArrayView,
+      which: Which,
+  ) -> int:
+    """
+    Calls Qt's 'int QMetaObjectPrivate::indexOfEnumerator(const QMetaObject
+    *m, QByteArrayView name, Which which)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectprivate.html#indexOfEnumerator
+
+    Parameters
+    ----------
+
+    m : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    which : Which
+      Passed on as its number.
+    """
+    #  int QMetaObjectPrivate::indexOfEnumerator(const QMetaObject *m,
+    #      QByteArrayView name, Which which)
+    return Rituals.call(
+        'ritual_ZN18QMetaObjectPrivate17indexOfEnumeratorEPK11QMetaObject14'
+        'QByteArrayViewNS_5WhichE',
+        CuteMixin._addressOf(m, 'QMetaObject'), CuteMixin._valueOf(name),
+        which.value,
     )
 
   @staticmethod
@@ -991,17 +1062,21 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'int QMetaObjectPrivate::indexOfMethodRelative(const QMetaObject
     **baseObject, QByteArrayView name, QSpan<const QArgumentType> types,
-    QMetaMethod::MethodType what)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'priv'.
+    QMetaMethod::MethodType what)': leans on
+    'QMetaObjectPrivate::methodMatch(QMetaObject const*, QMetaMethod const&,
+    QByteArrayView, QSpan<QArgumentType const, 18446744073709551615ul>)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QMetaObjectPrivate.indexOfMethodRelative' has no cute function "
         "yet. Qt's 'int QMetaObjectPrivate::indexOfMethodRelative(const "
         "QMetaObject **baseObject, QByteArrayView name, QSpan<const "
-        "QArgumentType> types, QMetaMethod::MethodType what)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'priv'.")
+        "QArgumentType> types, QMetaMethod::MethodType what)': leans on "
+        "'QMetaObjectPrivate::methodMatch(QMetaObject const*, QMetaMethod "
+        "const&, QByteArrayView, QSpan<QArgumentType const, "
+        "18446744073709551615ul>)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def indexOfSignal(*__, **_) -> Never:
@@ -1097,22 +1172,6 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
         "code in Qt's source does not compile apart from its file: "
         "incomplete type '(anonymous namespace)::QMetaMethodPrivate' named "
         "in nested name specifier.")
-
-  @staticmethod
-  def normalizedSignature(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QMetaObjectPrivate::normalizedSignature(QByteArrayView
-    method)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'trimSpacesFromLeft'.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectPrivate.normalizedSignature' has no cute function yet. "
-        "Qt's 'QByteArray "
-        "QMetaObjectPrivate::normalizedSignature(QByteArrayView method)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'trimSpacesFromLeft'.")
 
   @staticmethod
   def parameterTypeNamesFromSignature(*__, **_) -> Never:

@@ -12,6 +12,7 @@ QSSGRenderNode binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -62,10 +63,10 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   'getChildBounds', 'getGlobalPos', 'getDirection',
   'getScalingCorrectDirection', 'calculateMVP', 'signedSquared'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGRenderNode that Python can read are attributes, 11 in all: 'pivot',
-  'staticFlags', 'localOpacity', 'flags', 'localTransform', 'parent',
-  'nextSibling', 'previousSibling', 'instanceRoot', 'tag', 'debugObjectName';
-  see the section 'NAMESPACE'.
+  QSSGRenderNode that Python can read are attributes, 12 in all: 'pivot',
+  'staticFlags', 'localOpacity', 'flags', 'localTransform', 'rootNodeRef',
+  'parent', 'nextSibling', 'previousSibling', 'instanceRoot', 'tag',
+  'debugObjectName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +80,9 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     &globalTransfor, const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP,
     QMatrix3x3 &outNormalMatrix)': names 'QMatrix3x3', which has no cute
     class yet.
-  - Qt's 'reads the data member QSSGRenderRoot **
-    QSSGRenderNode::rootNodeRef': gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QSSGRenderRoot **
+    QSSGRenderNode::rootNodeRef': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -375,6 +377,7 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   localOpacity = Field()
   flags = Field()
   localTransform = Field()
+  rootNodeRef = Field()
   parent = Field()
   nextSibling = Field()
   previousSibling = Field()
@@ -438,6 +441,14 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteInside(address, self)
+
+  @rootNodeRef.GET
+  def _getRootNodeRef(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSSGRenderRoot ** QSSGRenderNode::rootNodeRef'.
+    """
+    #  reads the data member QSSGRenderRoot ** QSSGRenderNode::rootNodeRef
+    return self.uglySide.call('ritual_get_14QSSGRenderNode11rootNodeRef')
 
   @parent.GET
   def _getParent(self) -> Optional[QSSGRenderNode]:

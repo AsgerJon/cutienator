@@ -168,6 +168,23 @@ class QQuickMultiEffect(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMultiEffect'
+  #  The signals Qt declares in QQuickMultiEffect, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'shaderChanged', 'itemSizeChanged', 'sourceChanged',
+      'autoPaddingEnabledChanged', 'paddingRectChanged', 'brightnessChanged',
+      'contrastChanged', 'saturationChanged', 'colorizationChanged',
+      'colorizationColorChanged', 'blurEnabledChanged', 'blurChanged',
+      'blurMaxChanged', 'blurMultiplierChanged', 'shadowEnabledChanged',
+      'shadowOpacityChanged', 'shadowBlurChanged',
+      'shadowHorizontalOffsetChanged', 'shadowVerticalOffsetChanged',
+      'shadowColorChanged', 'shadowScaleChanged', 'maskEnabledChanged',
+      'maskSourceChanged', 'maskThresholdMinChanged',
+      'maskSpreadAtMinChanged', 'maskThresholdMaxChanged',
+      'maskSpreadAtMaxChanged', 'maskInvertedChanged', 'itemRectChanged',
+      'fragmentShaderChanged', 'vertexShaderChanged',
+      'hasProxySourceChanged',
+  )
 
   #  What C++ makes a QQuickMultiEffect of, unasked, where a
   #  QQuickMultiEffect is taken: the one argument of each constructor Qt does

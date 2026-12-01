@@ -68,14 +68,14 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   -----------
 
   Every function of Qt's QApplicationPrivate that has a ritual and that
-  Python can call so far, 48 names in all: 'q_func',
+  Python can call so far, 50 names in all: 'q_func',
   'notifyLayoutDirectionChange', 'notifyActiveWindowChange',
   'desktopStyleKey', 'createEventDispatcher', 'dispatchEnterLeave',
   'notifyWindowIconChanged', 'compressEvent', 'createActionPrivate',
   'createShortcutPrivate', 'defaultModality', 'windowNeverBlocked',
-  'isBlockedByModal', 'modalState', 'notify_helper', 'init', 'initialize',
-  'process_cmdline', 'setActiveWindow', 'inPopupMode', 'closePopup',
-  'openPopup', 'setFocusWidget', 'focusNextPrevChild_helper',
+  'isBlockedByModal', 'modalState', 'tryModalHelper', 'notify_helper',
+  'init', 'initialize', 'process_cmdline', 'setActiveWindow', 'inPopupMode',
+  'closePopup', 'openPopup', 'setFocusWidget', 'focusNextPrevChild_helper',
   'handleThemeChanged', 'basePalette', 'handlePaletteChanged',
   'notifyDragStarted', 'initializeWidgetPalettesFromTheme',
   'initializeWidgetFontHash', 'setSystemFont', 'instance',
@@ -84,11 +84,12 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   'initializeMultitouch_sys', 'cleanupMultitouch', 'cleanupMultitouch_sys',
   'findClosestTouchPointTarget', 'activateImplicitTouchGrab',
   'translateRawTouchEvent', 'translateTouchCancel', 'applyQIconStyleHelper',
-  'giveFocusAccordingToFocusPolicy', 'shouldSetFocus', 'isAlien'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QApplicationPrivate that Python can read are attributes, 5 in all:
-  'scene_list', 'toolTipPos', 'toolTipGlobalPos', 'gestureManager',
-  'gestureWidget'; see the section 'NAMESPACE'.
+  'tryCloseAllWidgetWindows', 'giveFocusAccordingToFocusPolicy',
+  'shouldSetFocus', 'isAlien'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QApplicationPrivate that Python can
+  read are attributes, 5 in all: 'scene_list', 'toolTipPos',
+  'toolTipGlobalPos', 'gestureManager', 'gestureWidget'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,15 +98,11 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Python what 'QApplication *QApplicationPrivate::q_func()' takes.
   - Qt's 'QApplicationPrivate::~QApplicationPrivate()': the destructor:
     Python never removes a C++ QApplicationPrivate.
-  - Qt's 'bool QApplicationPrivate::tryModalHelper(QWidget *widget, QWidget
-    **rettop)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QApplicationPrivate::sendMouseEvent(QWidget *receiver,
     QMouseEvent *event, QWidget *alienWidget, QWidget *native, QWidget
     **buttonDown, QPointer<QWidget> &lastMouseReceiver, bool spontaneous,
-    bool onlyDispatchEnterLeave)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'bool QApplicationPrivate::tryCloseAllWidgetWindows(QWindowList
-    *processedWindows)': names 'QWindowList', which has no cute class yet.
+    bool onlyDispatchEnterLeave)': names 'QPointer<QWidget>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -126,8 +123,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   - Python never removes the C++ QApplicationPrivate.
   - Each name of Qt's QApplicationPrivate that has no cute function yet,
     'appendTouchPoint', 'desktop', 'removeTouchPoint', 'sendMouseEvent',
-    'tryCloseAllWidgetWindows', 'tryModalHelper', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QApplicationPrivate, each a class in here as
@@ -237,6 +234,44 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     """
     #  bool QApplicationPrivate::modalState()
     return Rituals.call('ritual_ZN19QApplicationPrivate10modalStateEv')
+
+  @staticmethod
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, object)
+  @overload(NoneType, object)
+  def tryModalHelper(
+      widget: Optional[QWidget],
+      rettop: object = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QApplicationPrivate::tryModalHelper(QWidget *widget,
+    QWidget **rettop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qapplicationprivate.html#tryModalHelper
+
+    Parameters
+    ----------
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rettop : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  bool QApplicationPrivate::tryModalHelper(QWidget *widget, QWidget
+    #      **rettop)
+    rettop = CuteMixin._memoryOf(rettop, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN19QApplicationPrivate14tryModalHelperEP7QWidgetPS1_',
+        CuteMixin._addressOf(widget), rettop[0],
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -682,6 +717,33 @@ class QApplicationPrivate(QGuiApplicationPrivate):
         'ritual_ZN19QApplicationPrivate20translateTouchCancelEPK15QPointing'
         'Devicem',
         CuteMixin._addressOf(device), timestamp,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def tryCloseAllWidgetWindows(processedWindows: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool
+    QApplicationPrivate::tryCloseAllWidgetWindows(QWindowList
+    *processedWindows)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qapplicationprivate.html#tryCloseAllWidgetWindows
+
+    Parameters
+    ----------
+
+    processedWindows : Optional[int]
+      The address of a 'QWindowList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool QApplicationPrivate::tryCloseAllWidgetWindows(QWindowList
+    #      *processedWindows)
+    return Rituals.call(
+        'ritual_ZN19QApplicationPrivate24tryCloseAllWidgetWindowsEP5QListIP'
+        '7QWindowE',
+        processedWindows,
     )
 
   @staticmethod
@@ -1703,38 +1765,13 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Qt's 'bool QApplicationPrivate::sendMouseEvent(QWidget *receiver,
     QMouseEvent *event, QWidget *alienWidget, QWidget *native, QWidget
     **buttonDown, QPointer<QWidget> &lastMouseReceiver, bool spontaneous,
-    bool onlyDispatchEnterLeave)': takes a type Python has no way to hand
-    over yet.
+    bool onlyDispatchEnterLeave)': names 'QPointer<QWidget>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QApplicationPrivate.sendMouseEvent' has no cute function yet. "
         "Qt's 'bool QApplicationPrivate::sendMouseEvent(QWidget *receiver, "
         "QMouseEvent *event, QWidget *alienWidget, QWidget *native, QWidget "
         "**buttonDown, QPointer<QWidget> &lastMouseReceiver, bool "
-        "spontaneous, bool onlyDispatchEnterLeave)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def tryCloseAllWidgetWindows(*__, **_) -> Never:
-    """
-    Qt's 'bool QApplicationPrivate::tryCloseAllWidgetWindows(QWindowList
-    *processedWindows)': names 'QWindowList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QApplicationPrivate.tryCloseAllWidgetWindows' has no cute "
-        "function yet. Qt's 'bool "
-        "QApplicationPrivate::tryCloseAllWidgetWindows(QWindowList "
-        "*processedWindows)': names 'QWindowList', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def tryModalHelper(*__, **_) -> Never:
-    """
-    Qt's 'bool QApplicationPrivate::tryModalHelper(QWidget *widget, QWidget
-    **rettop)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QApplicationPrivate.tryModalHelper' has no cute function yet. "
-        "Qt's 'bool QApplicationPrivate::tryModalHelper(QWidget *widget, "
-        "QWidget **rettop)': takes a type Python has no way to hand over "
-        "yet.")
+        "spontaneous, bool onlyDispatchEnterLeave)': names "
+        "'QPointer<QWidget>', which has no cute class yet.")

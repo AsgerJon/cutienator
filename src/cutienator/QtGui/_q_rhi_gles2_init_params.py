@@ -82,9 +82,10 @@ class QRhiGles2InitParams(QRhiInitParams):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload()
   @overload(QSurfaceFormat)
   def newFallbackSurface(
-      format: QSurfaceFormat,
+      format: Optional[QSurfaceFormat] = None,
   ) -> Optional[QOffscreenSurface]:
     """
     Calls Qt's 'QOffscreenSurface
@@ -98,7 +99,8 @@ class QRhiGles2InitParams(QRhiInitParams):
 
     format : QSurfaceFormat
       Passed on as a value: Qt reads the C++ QSurfaceFormat, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: what
+      'QSurfaceFormat.defaultFormat()' gives is then passed on.
 
     Returns
     -------
@@ -109,6 +111,9 @@ class QRhiGles2InitParams(QRhiInitParams):
     """
     #  QOffscreenSurface *QRhiGles2InitParams::newFallbackSurface(const
     #      QSurfaceFormat &format)
+    if format is None:
+      from . import QSurfaceFormat
+      format = QSurfaceFormat.defaultFormat()
     address = Rituals.call(
         'ritual_ZN19QRhiGles2InitParams18newFallbackSurfaceERK14QSurfaceFor'
         'mat',

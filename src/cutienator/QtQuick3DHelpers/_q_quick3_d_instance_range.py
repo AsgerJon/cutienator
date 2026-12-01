@@ -141,6 +141,11 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DInstanceRange'
+  #  The signals Qt declares in QQuick3DInstanceRange, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'fromChanged', 'toChanged', 'proportionalChanged', 'changed',
+  )
 
   #  A C++ QQuick3DInstanceRange Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

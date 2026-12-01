@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QGStreamerVideoSourcePrivate, QMediaCaptureSession
@@ -44,10 +44,10 @@ class QGStreamerVideoSource(QObject):
   -----------
 
   Every function of Qt's QGStreamerVideoSource that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'isActive',
-  'gstBinDescription', 'captureSession', 'setActive', 'start', 'stop',
-  'activeChanged', 'setCaptureSession', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'isActive',
+  'gstBinDescription', 'gstElement', 'captureSession', 'setActive', 'start',
+  'stop', 'activeChanged', 'platformVideoSource', 'setCaptureSession',
+  'd_func'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +56,8 @@ class QGStreamerVideoSource(QObject):
     Qt's own inner workings.
   - Qt's 'int QGStreamerVideoSource::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QGStreamerVideoSource::QGStreamerVideoSource(GstElement
-    *gstElement, QObject *parent)': names 'GstElement', which has no cute
-    class yet.
   - Qt's 'QGStreamerVideoSource::~QGStreamerVideoSource()': the destructor:
     Python never removes a C++ QGStreamerVideoSource.
-  - Qt's 'GstElement *QGStreamerVideoSource::gstElement() const': gives
-    'struct _GstElement', which has no cute class yet.
-  - Qt's 'QPlatformCamera *QGStreamerVideoSource::platformVideoSource()
-    const': gives 'QPlatformCamera', which has no cute class yet.
   - Qt's 'const QGStreamerVideoSourcePrivate *QGStreamerVideoSource::d_func()
     const': takes in Python what 'QGStreamerVideoSourcePrivate
     *QGStreamerVideoSource::d_func()' takes.
@@ -88,9 +81,6 @@ class QGStreamerVideoSource(QObject):
   - Qt tells when it has removed the C++ QGStreamerVideoSource. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGStreamerVideoSource that has no cute function yet,
-    'gstElement', 'platformVideoSource', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +137,9 @@ class QGStreamerVideoSource(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGStreamerVideoSource'
+  #  The signals Qt declares in QGStreamerVideoSource, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('activeChanged',)
 
   #  A C++ QGStreamerVideoSource Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -215,6 +208,25 @@ class QGStreamerVideoSource(QObject):
         'ritual_ZNK21QGStreamerVideoSource17gstBinDescriptionEv',
     )
 
+  def gstElement(self) -> Optional[int]:
+    """
+    Calls Qt's 'GstElement *QGStreamerVideoSource::gstElement() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamervideosource.html#gstElement
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'GstElement *', as a number; None when Qt
+      gave back no address.
+    """
+    #  GstElement *QGStreamerVideoSource::gstElement() const
+    return self.uglySide.call(
+        'ritual_ZNK21QGStreamerVideoSource10gstElementEv',
+    )
+
   def captureSession(self) -> Optional[QMediaCaptureSession]:
     """
     Calls Qt's 'QMediaCaptureSession *QGStreamerVideoSource::captureSession()
@@ -236,6 +248,26 @@ class QGStreamerVideoSource(QObject):
     )
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
+
+  def platformVideoSource(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlatformCamera *QGStreamerVideoSource::platformVideoSource()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamervideosource.html#platformVideoSource
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlatformCamera *', as a number; None when
+      Qt gave back no address.
+    """
+    #  QPlatformCamera *QGStreamerVideoSource::platformVideoSource() const
+    return self.uglySide.call(
+        'ritual_ZNK21QGStreamerVideoSource19platformVideoSourceEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,6 +389,42 @@ class QGStreamerVideoSource(QObject):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(int)
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      gstElement: Optional[int],
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGStreamerVideoSource::QGStreamerVideoSource(GstElement *gstElement,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamervideosource.html#QGStreamerVideoSource
+
+    Parameters
+    ----------
+
+    gstElement : Optional[int]
+      The address of a 'GstElement', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QGStreamerVideoSource::QGStreamerVideoSource(GstElement *gstElement,
+    #      QObject *parent)
+    self._noteCreation(QGStreamerVideoSource, lambda: Rituals.call(
+        'ritual_ZN21QGStreamerVideoSourceC1EP11_GstElementP7QObject',
+        gstElement, self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,26 +500,3 @@ class QGStreamerVideoSource(QObject):
     address = self.uglySide.call('ritual_ZN21QGStreamerVideoSource6d_funcEv')
     from . import QGStreamerVideoSourcePrivate
     return QGStreamerVideoSourcePrivate._cuteAt(address)
-
-  @staticmethod
-  def gstElement(*__, **_) -> Never:
-    """
-    Qt's 'GstElement *QGStreamerVideoSource::gstElement() const': gives
-    'struct _GstElement', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGStreamerVideoSource.gstElement' has no cute function yet. Qt's "
-        "'GstElement *QGStreamerVideoSource::gstElement() const': gives "
-        "'struct _GstElement', which has no cute class yet.")
-
-  @staticmethod
-  def platformVideoSource(*__, **_) -> Never:
-    """
-    Qt's 'QPlatformCamera *QGStreamerVideoSource::platformVideoSource()
-    const': gives 'QPlatformCamera', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGStreamerVideoSource.platformVideoSource' has no cute function "
-        "yet. Qt's 'QPlatformCamera "
-        "*QGStreamerVideoSource::platformVideoSource() const': gives "
-        "'QPlatformCamera', which has no cute class yet.")

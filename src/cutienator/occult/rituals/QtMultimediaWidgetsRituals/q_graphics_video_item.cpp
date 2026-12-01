@@ -147,12 +147,18 @@ typedef void (*CuteQGraphicsVideoItemCall37)(const void *, QInputMethodEvent *, 
 typedef const QVariant * (*CuteQGraphicsVideoItemCall38)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQGraphicsVideoItemCall39)(const void *, const QVariant *, int *);
+typedef bool (*CuteQGraphicsVideoItemCall39)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQGraphicsVideoItemCall40)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteQGraphicsVideoItemCall41)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsVideoItem : public QGraphicsVideoItem {
 public:
   using QGraphicsVideoItem::QGraphicsVideoItem;
-  void *taken[40] = {};
+  void *taken[42] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -394,8 +400,20 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[39] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[40] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -934,11 +952,40 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
-  QVariant extension(const QVariant &variant) const override {
+  //  bool QGraphicsItem::supportsExtension(Extension extension) const
+  bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[39]) {
       int handled = 0;
       CuteQGraphicsVideoItemCall39 call = reinterpret_cast<CuteQGraphicsVideoItemCall39>(taken[39]);
+      bool given = call(this, static_cast<int>(extension), &handled);
+      if (handled) return given;
+    }
+    return QGraphicsItem::supportsExtension(extension);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsItem::setExtension(Extension extension, const QVariant
+  //      &variant)
+  void setExtension(
+      QGraphicsItem::Extension extension,
+      const QVariant &variant) override {
+    if (taken[40]) {
+      int handled = 0;
+      CuteQGraphicsVideoItemCall40 call = reinterpret_cast<CuteQGraphicsVideoItemCall40>(taken[40]);
+      call(this, static_cast<int>(extension), &variant, &handled);
+      if (handled) return;
+    }
+    QGraphicsItem::setExtension(extension, variant);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QVariant QGraphicsItem::extension(const QVariant &variant) const
+  QVariant extension(const QVariant &variant) const override {
+    if (taken[41]) {
+      int handled = 0;
+      CuteQGraphicsVideoItemCall41 call = reinterpret_cast<CuteQGraphicsVideoItemCall41>(taken[41]);
       const QVariant * given = call(this, &variant, &handled);
       if (handled && given) return *given;
     }

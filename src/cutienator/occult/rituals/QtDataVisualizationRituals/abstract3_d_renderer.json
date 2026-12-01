@@ -726,6 +726,9 @@
     "ritual_get_18Abstract3DRenderer12m_isOpenGLES": ["bool", "address"],
     "ritual_set_18Abstract3DRenderer12m_isOpenGLES": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN18Abstract3DRenderer20updateSelectionStateENS_14SelectionStateE": [
+      "nothing", "address", "int"
     ]
   }
 }

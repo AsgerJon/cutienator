@@ -168,6 +168,12 @@ class QQuickFolderDialog(QQuickAbstractDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFolderDialog'
+  #  The signals Qt declares in QQuickFolderDialog, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'currentFolderChanged', 'selectedFolderChanged', 'optionsChanged',
+      'acceptLabelChanged', 'rejectLabelChanged',
+  )
 
   #  Fallback Variables
 

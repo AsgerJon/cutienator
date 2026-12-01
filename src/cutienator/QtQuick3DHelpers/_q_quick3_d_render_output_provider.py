@@ -24,7 +24,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
@@ -51,15 +51,15 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DRenderOutputProvider that has a ritual and
-  that Python can call so far, 13 names in all: 'metaObject', 'tr',
+  that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'textureSource', 'setTextureSource', 'renderPass', 'setRenderPass',
   'attachmentSelector', 'setAttachmentSelector', 'textureSourceChanged',
   'renderPassChanged', 'attachmentSelectorChanged', 'updateSpatialNode',
-  'markAllDirty'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQuick3DRenderOutputProvider that Python can read are
-  attributes, 5 in all: 'm_renderPass', 'm_textureSource',
-  'm_dirtyAttributes', 'm_userPassKey', 'm_attachmentSelector'; see the
-  section 'NAMESPACE'.
+  'markAllDirty', 'markDirty'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuick3DRenderOutputProvider that
+  Python can read are attributes, 5 in all: 'm_renderPass',
+  'm_textureSource', 'm_dirtyAttributes', 'm_userPassKey',
+  'm_attachmentSelector'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,6 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
     one of Qt's own inner workings.
   - Qt's 'int QQuick3DRenderOutputProvider::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuick3DRenderOutputProvider::markDirty(DirtyType type)':
-    names the enum 'QQuick3DRenderOutputProvider::DirtyType', whose class
-    cannot be named here.
 
   What has no ritual
   ------------------
@@ -91,9 +88,6 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuick3DRenderOutputProvider. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DRenderOutputProvider that has no cute function
-    yet, 'markDirty', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DRenderOutputProvider, each a class in
@@ -111,6 +105,15 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
     Attachment1 = Kee[int](1)
     Attachment2 = Kee[int](2)
     Attachment3 = Kee[int](3)
+
+  class DirtyType(CuteNum):
+    """
+    The enum 'QQuick3DRenderOutputProvider::DirtyType' of Qt, with the 2
+    names Qt gives in it.
+    """
+
+    TextureSourceDirty = Kee[int](1)
+    UserPassTextureDirty = Kee[int](2)
 
   class TextureSource(CuteNum, scoped=True):
     """
@@ -183,6 +186,12 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DRenderOutputProvider'
+  #  The signals Qt declares in QQuick3DRenderOutputProvider, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'textureSourceChanged', 'renderPassChanged',
+      'attachmentSelectorChanged',
+  )
 
   #  Fallback Variables
 
@@ -676,15 +685,23 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN28QQuick3DRenderOutputProvider12markAllDirtyEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(DirtyType)
+  def markDirty(self, type: DirtyType) -> None:
     """
-    Qt's 'void QQuick3DRenderOutputProvider::markDirty(DirtyType type)':
-    names the enum 'QQuick3DRenderOutputProvider::DirtyType', whose class
-    cannot be named here.
+    Calls Qt's 'void QQuick3DRenderOutputProvider::markDirty(DirtyType
+    type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderoutputprovider.html#markDirty
+
+    Parameters
+    ----------
+
+    type : DirtyType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DRenderOutputProvider.markDirty' has no cute function yet. "
-        "Qt's 'void QQuick3DRenderOutputProvider::markDirty(DirtyType "
-        "type)': names the enum 'QQuick3DRenderOutputProvider::DirtyType', "
-        "whose class cannot be named here.")
+    #  void QQuick3DRenderOutputProvider::markDirty(DirtyType type)
+    self.uglySide.call(
+        'ritual_ZN28QQuick3DRenderOutputProvider9markDirtyENS_9DirtyTypeE',
+        type.value,
+    )

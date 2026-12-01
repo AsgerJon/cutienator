@@ -273,6 +273,22 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTableView'
+  #  The signals Qt declares in QQuickTableView, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'rowsChanged', 'columnsChanged', 'rowSpacingChanged',
+      'columnSpacingChanged', 'rowHeightProviderChanged',
+      'columnWidthProviderChanged', 'modelChanged', 'delegateChanged',
+      'reuseItemsChanged', 'syncViewChanged', 'syncDirectionChanged',
+      'leftColumnChanged', 'rightColumnChanged', 'topRowChanged',
+      'bottomRowChanged', 'selectionModelChanged', 'animateChanged',
+      'keyNavigationEnabledChanged', 'pointerNavigationEnabledChanged',
+      'currentRowChanged', 'currentColumnChanged', 'alternatingRowsChanged',
+      'selectionBehaviorChanged', 'resizableColumnsChanged',
+      'resizableRowsChanged', 'editTriggersChanged', 'layoutChanged',
+      'selectionModeChanged', 'rowMoved', 'columnMoved',
+      'delegateModelAccessChanged',
+  )
 
   #  Qt's QQuickTableView is built on more than one class. The part of a C++
   #  QQuickTableView that belongs to a class after the first begins somewhere

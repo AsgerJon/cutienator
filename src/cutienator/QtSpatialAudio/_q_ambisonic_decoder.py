@@ -12,6 +12,7 @@ QAmbisonicDecoder binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..QtMultimedia import QAudioFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
@@ -37,26 +38,31 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
   can call so far, 4 names in all: 'hasValidConfig', 'nInputChannels',
   'nOutputChannels', 'outputSamples'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QAmbisonicDecoder that Python can read are attributes, 4 in all:
-  'channelConfig', 'order', 'inputChannels', 'outputChannels'; see the
-  section 'NAMESPACE'.
+  Qt's QAmbisonicDecoder that Python can read are attributes, 6 in all:
+  'channelConfig', 'order', 'inputChannels', 'outputChannels', 'decoderData',
+  'reverbFactors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAmbisonicDecoder::~QAmbisonicDecoder()': the destructor: Python
     never removes a C++ QAmbisonicDecoder.
-  - Qt's 'reads the data member const QAmbisonicDecoderData *
-    QAmbisonicDecoder::decoderData': gives 'QAmbisonicDecoderData', which has
-    no cute class yet.
-  - Qt's 'reads the data member const float *
-    QAmbisonicDecoder::reverbFactors': gives 'float', which has no cute class
-    yet.
+  - Qt's 'void QAmbisonicDecoder::processBuffer(QSpan<const float *> input,
+    QSpan<float> output)': takes a type Python has no way to hand over yet.
+  - Qt's 'void QAmbisonicDecoder::processBufferWithReverb(QSpan<const float
+    *> input, QSpan<const float *, 2> reverb, QSpan<float> output)': takes a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member const QAmbisonicDecoderData *
+    QAmbisonicDecoder::decoderData': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member const float *
+    QAmbisonicDecoder::reverbFactors': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 Qt's library has no name for it, and
+  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -117,6 +123,8 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
   order = Field()
   inputChannels = Field()
   outputChannels = Field()
+  decoderData = Field()
+  reverbFactors = Field()
 
   #  Virtual Variables
 
@@ -165,6 +173,26 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
     #  reads the data member const int QAmbisonicDecoder::outputChannels
     return self.uglySide.call(
         'ritual_get_17QAmbisonicDecoder14outputChannels',
+    )
+
+  @decoderData.GET
+  def _getDecoderData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const QAmbisonicDecoderData *
+    QAmbisonicDecoder::decoderData'.
+    """
+    #  reads the data member const QAmbisonicDecoderData *
+    #      QAmbisonicDecoder::decoderData
+    return self.uglySide.call('ritual_get_17QAmbisonicDecoder11decoderData')
+
+  @reverbFactors.GET
+  def _getReverbFactors(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const float * QAmbisonicDecoder::reverbFactors'.
+    """
+    #  reads the data member const float * QAmbisonicDecoder::reverbFactors
+    return self.uglySide.call(
+        'ritual_get_17QAmbisonicDecoder13reverbFactors',
     )
 
   def hasValidConfig(self) -> bool:
@@ -244,9 +272,8 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
     Qt's 'QAmbisonicDecoder::QAmbisonicDecoder(AmbisonicOrder a0, int
     sampleRate, int numberOfOutputChannels, QAudioFormat::ChannelConfig a3)':
     Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: allocation of incomplete type
-    'remove_extent_t<QAmbisonicDecoderFilter[]>' (aka
-    'QAmbisonicDecoderFilter').
+    compile apart from its file: cannot use incomplete type 'const
+    QAmbisonicDecoderData[]' as a range.
     """
     raise NotImplementedError(
         "'QAmbisonicDecoder.__init__' has no cute function yet. Qt's "
@@ -254,9 +281,8 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
         "sampleRate, int numberOfOutputChannels, "
         "QAudioFormat::ChannelConfig a3)': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
-        "allocation of incomplete type "
-        "'remove_extent_t<QAmbisonicDecoderFilter[]>' (aka "
-        "'QAmbisonicDecoderFilter').")
+        "cannot use incomplete type 'const QAmbisonicDecoderData[]' as a "
+        "range.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,31 +308,24 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
   def processBuffer(*__, **_) -> Never:
     """
     Qt's 'void QAmbisonicDecoder::processBuffer(QSpan<const float *> input,
-    QSpan<float> output)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'const QAmbisonicDecoderData'.
+    QSpan<float> output)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QAmbisonicDecoder.processBuffer' has no cute function yet. Qt's "
         "'void QAmbisonicDecoder::processBuffer(QSpan<const float *> input, "
-        "QSpan<float> output)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'const QAmbisonicDecoderData'.")
+        "QSpan<float> output)': takes a type Python has no way to hand over "
+        "yet.")
 
   @staticmethod
   def processBufferWithReverb(*__, **_) -> Never:
     """
     Qt's 'void QAmbisonicDecoder::processBufferWithReverb(QSpan<const float
-    *> input, QSpan<const float *, 2> reverb, QSpan<float> output)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    QAmbisonicDecoderData'.
+    *> input, QSpan<const float *, 2> reverb, QSpan<float> output)': takes a
+    type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QAmbisonicDecoder.processBufferWithReverb' has no cute function "
         "yet. Qt's 'void "
         "QAmbisonicDecoder::processBufferWithReverb(QSpan<const float *> "
-        "input, QSpan<const float *, 2> reverb, QSpan<float> output)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QAmbisonicDecoderData'.")
+        "input, QSpan<const float *, 2> reverb, QSpan<float> output)': "
+        "takes a type Python has no way to hand over yet.")

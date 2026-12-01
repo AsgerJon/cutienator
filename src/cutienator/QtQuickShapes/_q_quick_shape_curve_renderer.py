@@ -21,26 +21,25 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import Qt, QList
 from . import QQuickAbstractPathRenderer, QQuickShapePath
+from ..QtGui import QGradient
+from ..QtQuick import QSGGradientCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QQuickShapeGradient
-  from ..QtGui import QColor, QPainterPath, QPen
-  from ..QtQuick import QQuadPath, QQuickItem, QQuickWindow
-  from ..QtQuick import QSGCurveAbstractNode, QSGNode, QSGTransform
+  from ..QtGui import QColor, QPainterPath
+  from ..QtQuick import QQuickItem, QQuickWindow, QSGNode, QSGTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QPainterPath = WAIT['QPainterPath']
-  QPen = WAIT['QPen']
-  QQuadPath = WAIT['QQuadPath']
   QQuickItem = WAIT['QQuickItem']
   QQuickShapeGradient = WAIT['QQuickShapeGradient']
   QQuickWindow = WAIT['QQuickWindow']
@@ -73,13 +72,14 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
   'setFillRule', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
   'setFillGradient', 'setStrokeGradient', 'setFillTextureProvider',
-  'setFillTransform', 'endSync', 'flags', 'handleSceneChange', 'updateNode',
-  'setRootNode', 'clearNodeReferences', 'debugVisualization',
-  'setDebugVisualization', 'maybeUpdateAsyncItem', 'addFillNodes',
-  'addTriangulatingStrokerNodes', 'addCurveStrokeNodes'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickShapeCurveRenderer that Python can read are attributes, 2 in all:
-  'm_item', 'm_rootNode'; see the section 'NAMESPACE'.
+  'setFillTransform', 'endSync', 'setAsyncCallback', 'flags',
+  'handleSceneChange', 'updateNode', 'setRootNode', 'clearNodeReferences',
+  'debugVisualization', 'setDebugVisualization', 'setUpRunner',
+  'maybeUpdateAsyncItem', 'processPath'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQuickShapeCurveRenderer
+  that Python can read are attributes, 6 in all: 'm_item', 'm_rootNode',
+  'm_paths', 'm_removedPaths', 'm_asyncCallback', 'm_asyncCallbackData'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,18 +87,24 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   - Qt's 'QQuickShapeCurveRenderer::~QQuickShapeCurveRenderer()': the
     destructor: Python removes its C++ QQuickShapeCurveRenderer by it, and
     has no other use for it.
-  - Qt's 'void QQuickShapeCurveRenderer::setAsyncCallback(void (*)(void *)
-    a0, void *a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickShapeCurveRenderer::setUpRunner(PathData *pathData)':
-    names 'QQuickShapeCurveRenderer::PathData', which has no cute class yet.
-  - Qt's 'void QQuickShapeCurveRenderer::processPath(PathData *pathData)':
-    names 'QQuickShapeCurveRenderer::PathData', which has no cute class yet.
-  - Qt's 'reads the data member void (*)(void *)
-    QQuickShapeCurveRenderer::m_asyncCallback': gives a type Python has no
-    way to take yet.
-  - Qt's 'reads the data member void *
-    QQuickShapeCurveRenderer::m_asyncCallbackData': gives 'void', which has
-    no cute class yet.
+  - Qt's 'NodeList QQuickShapeCurveRenderer::addFillNodes(const QQuadPath
+    &path)': gives a list of 'QSGCurveAbstractNode', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
+  - Qt's 'NodeList
+    QQuickShapeCurveRenderer::addTriangulatingStrokerNodes(const QQuadPath
+    &path, const QPen &pen)': gives a list of 'QSGCurveAbstractNode', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
+  - Qt's 'NodeList QQuickShapeCurveRenderer::addCurveStrokeNodes(const
+    QQuadPath &path, const QPen &pen)': gives a list of
+    'QSGCurveAbstractNode', whose class has no rituals of that list, so its
+    cute class makes no kind of list of it.
+  - Qt's 'writes the data member void (*)(void *)
+    QQuickShapeCurveRenderer::m_asyncCallback': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member void *
+    QQuickShapeCurveRenderer::m_asyncCallbackData': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -113,8 +119,9 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   - A function giving a QQuickShapeCurveRenderer back gives a copy the ritual
     made for Python, in a new cute QQuickShapeCurveRenderer.
   - Each name of Qt's QQuickShapeCurveRenderer that has no cute function yet,
-    'processPath', 'setUpRunner', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addCurveStrokeNodes', 'addFillNodes', 'addTriangulatingStrokerNodes',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQuickShapeCurveRenderer, each a class in
@@ -141,6 +148,745 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     FillDirty = Kee[int](2)
     StrokeDirty = Kee[int](4)
     UniformsDirty = Kee[int](8)
+
+  #  The classes Qt writes inside QQuickShapeCurveRenderer, each a class in
+  #  here as in C++.
+
+  class PathData(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickShapeCurveRenderer::PathData: a plain Python
+    object standing in front of one C++ QQuickShapeCurveRenderer::PathData.
+
+    C++ hands a QQuickShapeCurveRenderer::PathData around as a copy, so every
+    C++ QQuickShapeCurveRenderer::PathData behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickShapeCurveRenderer::PathData that has a
+    ritual and that Python can call so far, 2 names in all: 'isFillVisible',
+    'isStrokeVisible'. It can be made from Python, in 2 ways; see '__init__'.
+    The data members of Qt's QQuickShapeCurveRenderer::PathData that Python
+    can read are attributes, 16 in all: 'gradientType', 'gradient',
+    'strokeGradientType', 'strokeGradient', 'fillTransform', 'fillColor',
+    'fillRule', 'pen', 'validPenWidth', 'm_dirty', 'pathHints',
+    'originalPath', 'path', 'fillPath', 'currentRunner',
+    'fillTextureProviderItem'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickShapeCurveRenderer::PathData::~PathData()': the destructor:
+      Python removes its C++ QQuickShapeCurveRenderer::PathData by it, and
+      has no other use for it.
+    - Qt's 'reads the data member NodeList
+      QQuickShapeCurveRenderer::PathData::fillNodes': a list of
+      'QSGCurveAbstractNode', whose class has no rituals of that list, so its
+      cute class makes no kind of list of it.
+    - Qt's 'reads the data member NodeList
+      QQuickShapeCurveRenderer::PathData::strokeNodes': a list of
+      'QSGCurveAbstractNode', whose class has no rituals of that list, so its
+      cute class makes no kind of list of it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickShapeCurveRenderer::PathData is created at the first use,
+      not by 'QQuickShapeCurveRenderer::PathData(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickShapeCurveRenderer::PathData back gives a
+      copy the ritual made for Python, in a new cute
+      QQuickShapeCurveRenderer::PathData.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickShapeCurveRenderer::PathData'
+
+    #  Qt's '~QQuickShapeCurveRenderer::PathData()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuickShapeCurveRenderer::PathData
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN24QQuickShapeCurveRenderer8PathDataD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickShapeCurveRenderer::PathData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    gradientType = Field()
+    gradient = Field()
+    strokeGradientType = Field()
+    strokeGradient = Field()
+    fillTransform = Field()
+    fillColor = Field()
+    fillRule = Field()
+    pen = Field()
+    validPenWidth = Field()
+    m_dirty = Field()
+    pathHints = Field()
+    originalPath = Field()
+    path = Field()
+    fillPath = Field()
+    currentRunner = Field()
+    fillTextureProviderItem = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @gradientType.GET
+    def _getGradientType(self) -> QGradient.Type:
+      """
+      Reads Qt's data member 'QGradient::Type
+      QQuickShapeCurveRenderer::PathData::gradientType'.
+      """
+      #  reads the data member QGradient::Type
+      #      QQuickShapeCurveRenderer::PathData::gradientType
+      return QGradient.Type(self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData12gradientType',
+      ))
+
+    @gradient.GET
+    def _getGradient(self) -> QSGGradientCache.GradientDesc:
+      """
+      Reads Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeCurveRenderer::PathData::gradient' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickShapeCurveRenderer::PathData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeCurveRenderer::PathData::gradient
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData8gradient',
+      )
+      return QSGGradientCache.GradientDesc._cuteInside(address, self)
+
+    @strokeGradientType.GET
+    def _getStrokeGradientType(self) -> QGradient.Type:
+      """
+      Reads Qt's data member 'QGradient::Type
+      QQuickShapeCurveRenderer::PathData::strokeGradientType'.
+      """
+      #  reads the data member QGradient::Type
+      #      QQuickShapeCurveRenderer::PathData::strokeGradientType
+      return QGradient.Type(self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData18strokeGradientTy'
+          'pe',
+      ))
+
+    @strokeGradient.GET
+    def _getStrokeGradient(self) -> QSGGradientCache.GradientDesc:
+      """
+      Reads Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeCurveRenderer::PathData::strokeGradient' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeCurveRenderer::PathData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeCurveRenderer::PathData::strokeGradient
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData14strokeGradient',
+      )
+      return QSGGradientCache.GradientDesc._cuteInside(address, self)
+
+    @fillTransform.GET
+    def _getFillTransform(self) -> QSGTransform:
+      """
+      Reads Qt's data member 'QSGTransform
+      QQuickShapeCurveRenderer::PathData::fillTransform' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeCurveRenderer::PathData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QSGTransform
+      #      QQuickShapeCurveRenderer::PathData::fillTransform
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData13fillTransform',
+      )
+      from ..QtQuick import QSGTransform
+      return QSGTransform._cuteInside(address, self)
+
+    @fillColor.GET
+    def _getFillColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QQuickShapeCurveRenderer::PathData::fillColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickShapeCurveRenderer::PathData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QColor
+      #      QQuickShapeCurveRenderer::PathData::fillColor
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData9fillColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @fillRule.GET
+    def _getFillRule(self) -> Qt.FillRule:
+      """
+      Reads Qt's data member 'Qt::FillRule
+      QQuickShapeCurveRenderer::PathData::fillRule'.
+      """
+      #  reads the data member Qt::FillRule
+      #      QQuickShapeCurveRenderer::PathData::fillRule
+      return Qt.FillRule(self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData8fillRule',
+      ))
+
+    @pen.GET
+    def _getPen(self) -> QPen:
+      """
+      Reads Qt's data member 'QPen QQuickShapeCurveRenderer::PathData::pen'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickShapeCurveRenderer::PathData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPen QQuickShapeCurveRenderer::PathData::pen
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData3pen',
+      )
+      from ..QtGui import QPen
+      return QPen._cuteInside(address, self)
+
+    @validPenWidth.GET
+    def _getValidPenWidth(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickShapeCurveRenderer::PathData::validPenWidth'.
+      """
+      #  reads the data member bool
+      #      QQuickShapeCurveRenderer::PathData::validPenWidth
+      return self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData13validPenWidth',
+      )
+
+    @m_dirty.GET
+    def _getM_dirty(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickShapeCurveRenderer::PathData::m_dirty'.
+      """
+      #  reads the data member int
+      #      QQuickShapeCurveRenderer::PathData::m_dirty
+      return self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData7m_dirty',
+      )
+
+    @pathHints.GET
+    def _getPathHints(self) -> QQuickShapePath.PathHints:
+      """
+      Reads Qt's data member 'QQuickShapePath::PathHints
+      QQuickShapeCurveRenderer::PathData::pathHints'.
+      """
+      #  reads the data member QQuickShapePath::PathHints
+      #      QQuickShapeCurveRenderer::PathData::pathHints
+      return QQuickShapePath.PathHints(self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData9pathHints',
+      ))
+
+    @originalPath.GET
+    def _getOriginalPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      QQuickShapeCurveRenderer::PathData::originalPath' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickShapeCurveRenderer::PathData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QPainterPath
+      #      QQuickShapeCurveRenderer::PathData::originalPath
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData12originalPath',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @path.GET
+    def _getPath(self) -> QQuadPath:
+      """
+      Reads Qt's data member 'QQuadPath
+      QQuickShapeCurveRenderer::PathData::path' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickShapeCurveRenderer::PathData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QQuadPath
+      #      QQuickShapeCurveRenderer::PathData::path
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData4path',
+      )
+      from ..QtQuick import QQuadPath
+      return QQuadPath._cuteInside(address, self)
+
+    @fillPath.GET
+    def _getFillPath(self) -> QQuadPath:
+      """
+      Reads Qt's data member 'QQuadPath
+      QQuickShapeCurveRenderer::PathData::fillPath' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickShapeCurveRenderer::PathData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QQuadPath
+      #      QQuickShapeCurveRenderer::PathData::fillPath
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData8fillPath',
+      )
+      from ..QtQuick import QQuadPath
+      return QQuadPath._cuteInside(address, self)
+
+    @currentRunner.GET
+    def _getCurrentRunner(self) -> Optional[QQuickShapeCurveRunnable]:
+      """
+      Reads Qt's data member 'QQuickShapeCurveRunnable *
+      QQuickShapeCurveRenderer::PathData::currentRunner'.
+      """
+      #  reads the data member QQuickShapeCurveRunnable *
+      #      QQuickShapeCurveRenderer::PathData::currentRunner
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData13currentRunner',
+      )
+      from . import QQuickShapeCurveRunnable
+      return QQuickShapeCurveRunnable._cuteAt(address)
+
+    @fillTextureProviderItem.GET
+    def _getFillTextureProviderItem(self) -> Optional[QQuickItem]:
+      """
+      Reads Qt's data member 'QQuickItem *
+      QQuickShapeCurveRenderer::PathData::fillTextureProviderItem'.
+      """
+      #  reads the data member QQuickItem *
+      #      QQuickShapeCurveRenderer::PathData::fillTextureProviderItem
+      address = self.uglySide.call(
+          'ritual_get_24QQuickShapeCurveRenderer8PathData23fillTextureProvi'
+          'derItem',
+      )
+      from ..QtQuick import QQuickItem
+      return QQuickItem._cuteAt(address)
+
+    def isFillVisible(self) -> bool:
+      """
+      Calls Qt's 'bool QQuickShapeCurveRenderer::PathData::isFillVisible()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapecurverenderer-pathdata.html
+      """
+      #  bool QQuickShapeCurveRenderer::PathData::isFillVisible() const
+      return self.uglySide.call(
+          'ritual_ZNK24QQuickShapeCurveRenderer8PathData13isFillVisibleEv',
+      )
+
+    def isStrokeVisible(self) -> bool:
+      """
+      Calls Qt's 'bool QQuickShapeCurveRenderer::PathData::isStrokeVisible()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapecurverenderer-pathdata.html
+      """
+      #  bool QQuickShapeCurveRenderer::PathData::isStrokeVisible() const
+      return self.uglySide.call(
+          'ritual_ZNK24QQuickShapeCurveRenderer8PathData15isStrokeVisibleEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @gradientType.SET
+    def _setGradientType(self, value: QGradient.Type) -> None:
+      """
+      Writes Qt's data member 'QGradient::Type
+      QQuickShapeCurveRenderer::PathData::gradientType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QGradient.Type):
+        raise TypeException('gradientType', value, QGradient.Type)
+      #  writes the data member QGradient::Type
+      #      QQuickShapeCurveRenderer::PathData::gradientType
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData12gradientType',
+          value.value,
+      )
+
+    @gradient.SET
+    def _setGradient(self, value: QSGGradientCache.GradientDesc) -> None:
+      """
+      Writes Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeCurveRenderer::PathData::gradient'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGradientCache.GradientDesc):
+        raise TypeException('gradient', value, QSGGradientCache.GradientDesc)
+      #  writes the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeCurveRenderer::PathData::gradient
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData8gradient',
+          self._valueOf(value),
+      )
+
+    @strokeGradientType.SET
+    def _setStrokeGradientType(self, value: QGradient.Type) -> None:
+      """
+      Writes Qt's data member 'QGradient::Type
+      QQuickShapeCurveRenderer::PathData::strokeGradientType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QGradient.Type):
+        raise TypeException('strokeGradientType', value, QGradient.Type)
+      #  writes the data member QGradient::Type
+      #      QQuickShapeCurveRenderer::PathData::strokeGradientType
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData18strokeGradientTy'
+          'pe',
+          value.value,
+      )
+
+    @strokeGradient.SET
+    def _setStrokeGradient(
+        self,
+        value: QSGGradientCache.GradientDesc,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSGGradientCache::GradientDesc
+      QQuickShapeCurveRenderer::PathData::strokeGradient'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGradientCache.GradientDesc):
+        raise TypeException(
+            'strokeGradient', value, QSGGradientCache.GradientDesc)
+      #  writes the data member QSGGradientCache::GradientDesc
+      #      QQuickShapeCurveRenderer::PathData::strokeGradient
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData14strokeGradient',
+          self._valueOf(value),
+      )
+
+    @fillTransform.SET
+    def _setFillTransform(self, value: QSGTransform) -> None:
+      """
+      Writes Qt's data member 'QSGTransform
+      QQuickShapeCurveRenderer::PathData::fillTransform'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QSGTransform
+      if not isinstance(value, QSGTransform):
+        raise TypeException('fillTransform', value, QSGTransform)
+      #  writes the data member QSGTransform
+      #      QQuickShapeCurveRenderer::PathData::fillTransform
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData13fillTransform',
+          self._valueOf(value),
+      )
+
+    @fillColor.SET
+    def _setFillColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QQuickShapeCurveRenderer::PathData::fillColor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('fillColor', value, QColor)
+      #  writes the data member QColor
+      #      QQuickShapeCurveRenderer::PathData::fillColor
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData9fillColor',
+          self._valueOf(value),
+      )
+
+    @fillRule.SET
+    def _setFillRule(self, value: Qt.FillRule) -> None:
+      """
+      Writes Qt's data member 'Qt::FillRule
+      QQuickShapeCurveRenderer::PathData::fillRule'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.FillRule):
+        raise TypeException('fillRule', value, Qt.FillRule)
+      #  writes the data member Qt::FillRule
+      #      QQuickShapeCurveRenderer::PathData::fillRule
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData8fillRule',
+          value.value,
+      )
+
+    @pen.SET
+    def _setPen(self, value: QPen) -> None:
+      """
+      Writes Qt's data member 'QPen QQuickShapeCurveRenderer::PathData::pen'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPen
+      if not isinstance(value, QPen):
+        raise TypeException('pen', value, QPen)
+      #  writes the data member QPen QQuickShapeCurveRenderer::PathData::pen
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData3pen',
+          self._valueOf(value),
+      )
+
+    @validPenWidth.SET
+    def _setValidPenWidth(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickShapeCurveRenderer::PathData::validPenWidth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('validPenWidth', value, bool)
+      #  writes the data member bool
+      #      QQuickShapeCurveRenderer::PathData::validPenWidth
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData13validPenWidth',
+          value,
+      )
+
+    @m_dirty.SET
+    def _setM_dirty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickShapeCurveRenderer::PathData::m_dirty'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_dirty', value, int)
+      #  writes the data member int
+      #      QQuickShapeCurveRenderer::PathData::m_dirty
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData7m_dirty', value,
+      )
+
+    @pathHints.SET
+    def _setPathHints(self, value: QQuickShapePath.PathHints) -> None:
+      """
+      Writes Qt's data member 'QQuickShapePath::PathHints
+      QQuickShapeCurveRenderer::PathData::pathHints'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuickShapePath.PathHints):
+        raise TypeException('pathHints', value, QQuickShapePath.PathHints)
+      #  writes the data member QQuickShapePath::PathHints
+      #      QQuickShapeCurveRenderer::PathData::pathHints
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData9pathHints',
+          value.value,
+      )
+
+    @originalPath.SET
+    def _setOriginalPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      QQuickShapeCurveRenderer::PathData::originalPath'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('originalPath', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      QQuickShapeCurveRenderer::PathData::originalPath
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData12originalPath',
+          self._valueOf(value),
+      )
+
+    @path.SET
+    def _setPath(self, value: QQuadPath) -> None:
+      """
+      Writes Qt's data member 'QQuadPath
+      QQuickShapeCurveRenderer::PathData::path'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuadPath
+      if not isinstance(value, QQuadPath):
+        raise TypeException('path', value, QQuadPath)
+      #  writes the data member QQuadPath
+      #      QQuickShapeCurveRenderer::PathData::path
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData4path',
+          self._valueOf(value),
+      )
+
+    @fillPath.SET
+    def _setFillPath(self, value: QQuadPath) -> None:
+      """
+      Writes Qt's data member 'QQuadPath
+      QQuickShapeCurveRenderer::PathData::fillPath'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuadPath
+      if not isinstance(value, QQuadPath):
+        raise TypeException('fillPath', value, QQuadPath)
+      #  writes the data member QQuadPath
+      #      QQuickShapeCurveRenderer::PathData::fillPath
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData8fillPath',
+          self._valueOf(value),
+      )
+
+    @currentRunner.SET
+    def _setCurrentRunner(self, value: QQuickShapeCurveRunnable) -> None:
+      """
+      Writes Qt's data member 'QQuickShapeCurveRunnable *
+      QQuickShapeCurveRenderer::PathData::currentRunner'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QQuickShapeCurveRunnable
+      if not isinstance(value, (QQuickShapeCurveRunnable, NoneType)):
+        raise TypeException(
+            'currentRunner', value, QQuickShapeCurveRunnable, NoneType)
+      #  writes the data member QQuickShapeCurveRunnable *
+      #      QQuickShapeCurveRenderer::PathData::currentRunner
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData13currentRunner',
+          self._addressOf(value),
+      )
+
+    @fillTextureProviderItem.SET
+    def _setFillTextureProviderItem(self, value: QQuickItem) -> None:
+      """
+      Writes Qt's data member 'QQuickItem *
+      QQuickShapeCurveRenderer::PathData::fillTextureProviderItem'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick import QQuickItem
+      if not isinstance(value, (QQuickItem, NoneType)):
+        raise TypeException(
+            'fillTextureProviderItem', value, QQuickItem, NoneType)
+      #  writes the data member QQuickItem *
+      #      QQuickShapeCurveRenderer::PathData::fillTextureProviderItem
+      self.uglySide.call(
+          'ritual_set_24QQuickShapeCurveRenderer8PathData23fillTextureProvi'
+          'derItem',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PathData:
+      """
+      Gives a new QQuickShapeCurveRenderer::PathData made by Qt's copy
+      constructor: a C++ QQuickShapeCurveRenderer::PathData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickShapeCurveRenderer.PathData(self)
+
+    def __deepcopy__(self, memo: dict) -> PathData:
+      """As '__copy__': C++ copies a QQuickShapeCurveRenderer::PathData whole."""
+      return QQuickShapeCurveRenderer.PathData(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShapeCurveRenderer::PathData::PathData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapecurverenderer-pathdata.html#PathData
+      """
+      #  QQuickShapeCurveRenderer::PathData::PathData()
+      self._noteCreation(
+          QQuickShapeCurveRenderer.PathData, lambda: Rituals.call(
+              'ritual_ZN24QQuickShapeCurveRenderer8PathDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickShapeCurveRenderer.PathData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickShapeCurveRenderer::PathData::PathData(const
+      QQuickShapeCurveRenderer::PathData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickshapecurverenderer-pathdata.html#PathData
+
+      Parameters
+      ----------
+
+      other : QQuickShapeCurveRenderer.PathData
+        Passed on as a value: Qt reads the C++
+        QQuickShapeCurveRenderer::PathData, which stays Python's own.
+      """
+      #  QQuickShapeCurveRenderer::PathData::PathData(const
+      #      QQuickShapeCurveRenderer::PathData &other)
+      self._noteCreation(
+          QQuickShapeCurveRenderer.PathData, lambda: Rituals.call(
+              'ritual_ZN24QQuickShapeCurveRenderer8PathDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickShapeCurveRenderer::PathData>': the list of
+  #  QQuickShapeCurveRenderer::PathData, which 'QList[PathData]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickShapeCurveRenderer::PathData.
+  QList.createKind(
+      PathData, 'value',
+      make='ritual_list_make_QQuickShapeCurveRenderer__PathData',
+      add='ritual_list_add_QQuickShapeCurveRenderer__PathData',
+      size='ritual_list_size_QQuickShapeCurveRenderer__PathData',
+      at='ritual_list_at_QQuickShapeCurveRenderer__PathData',
+      drop='ritual_list_drop_QQuickShapeCurveRenderer__PathData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,114 +928,28 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     )
 
   @staticmethod
-  @overload(QQuadPath)
-  def addFillNodes(path: QQuadPath) -> QList[QSGCurveAbstractNode]:
+  @overload(PathData)
+  @overload(NoneType)
+  def processPath(pathData: Optional[PathData]) -> None:
     """
-    Calls Qt's 'NodeList QQuickShapeCurveRenderer::addFillNodes(const
-    QQuadPath &path)'.
+    Calls Qt's 'void QQuickShapeCurveRenderer::processPath(PathData
+    *pathData)'.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#addFillNodes
+    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#processPath
 
     Parameters
     ----------
 
-    path : QQuadPath
-      Passed on as a value: Qt reads the C++ QQuadPath, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QList[QSGCurveAbstractNode]
-      A new cute list around the copy Qt gave back. Python owns it.
+    pathData : Optional[PathData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    #  NodeList QQuickShapeCurveRenderer::addFillNodes(const QQuadPath &path)
-    address = Rituals.call(
-        'ritual_ZN24QQuickShapeCurveRenderer12addFillNodesERK9QQuadPath',
-        CuteMixin._valueOf(path),
+    #  void QQuickShapeCurveRenderer::processPath(PathData *pathData)
+    Rituals.call(
+        'ritual_ZN24QQuickShapeCurveRenderer11processPathEPNS_8PathDataE',
+        CuteMixin._addressOf(pathData),
     )
-    from ..QtQuick import QSGCurveAbstractNode
-    return QList[QSGCurveAbstractNode]._cuteOwning(address)
-
-  @staticmethod
-  @overload(QQuadPath, QPen)
-  def addTriangulatingStrokerNodes(
-      path: QQuadPath,
-      pen: QPen,
-  ) -> QList[QSGCurveAbstractNode]:
-    """
-    Calls Qt's 'NodeList
-    QQuickShapeCurveRenderer::addTriangulatingStrokerNodes(const QQuadPath
-    &path, const QPen &pen)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickshapecurverenderer.html
-
-    Parameters
-    ----------
-
-    path : QQuadPath
-      Passed on as a value: Qt reads the C++ QQuadPath, which stays Python's
-      own.
-
-    pen : QPen
-      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
-
-    Returns
-    -------
-
-    QList[QSGCurveAbstractNode]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  NodeList QQuickShapeCurveRenderer::addTriangulatingStrokerNodes(const
-    #      QQuadPath &path, const QPen &pen)
-    address = Rituals.call(
-        'ritual_ZN24QQuickShapeCurveRenderer28addTriangulatingStrokerNodesE'
-        'RK9QQuadPathRK4QPen',
-        CuteMixin._valueOf(path), CuteMixin._valueOf(pen),
-    )
-    from ..QtQuick import QSGCurveAbstractNode
-    return QList[QSGCurveAbstractNode]._cuteOwning(address)
-
-  @staticmethod
-  @overload(QQuadPath, QPen)
-  def addCurveStrokeNodes(
-      path: QQuadPath,
-      pen: QPen,
-  ) -> QList[QSGCurveAbstractNode]:
-    """
-    Calls Qt's 'NodeList QQuickShapeCurveRenderer::addCurveStrokeNodes(const
-    QQuadPath &path, const QPen &pen)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#addCurveStrokeNodes
-
-    Parameters
-    ----------
-
-    path : QQuadPath
-      Passed on as a value: Qt reads the C++ QQuadPath, which stays Python's
-      own.
-
-    pen : QPen
-      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
-
-    Returns
-    -------
-
-    QList[QSGCurveAbstractNode]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  NodeList QQuickShapeCurveRenderer::addCurveStrokeNodes(const QQuadPath
-    #      &path, const QPen &pen)
-    address = Rituals.call(
-        'ritual_ZN24QQuickShapeCurveRenderer19addCurveStrokeNodesERK9QQuadP'
-        'athRK4QPen',
-        CuteMixin._valueOf(path), CuteMixin._valueOf(pen),
-    )
-    from ..QtQuick import QSGCurveAbstractNode
-    return QList[QSGCurveAbstractNode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,6 +987,10 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   #  changed has no function writing it, and writing it is refused.
   m_item = Field()
   m_rootNode = Field()
+  m_paths = Field()
+  m_removedPaths = Field()
+  m_asyncCallback = Field()
+  m_asyncCallbackData = Field()
 
   #  Virtual Variables
 
@@ -357,6 +1021,60 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
+
+  @m_paths.GET
+  def _getM_paths(self) -> QList[PathData]:
+    """
+    Reads Qt's data member 'QList<QQuickShapeCurveRenderer::PathData>
+    QQuickShapeCurveRenderer::m_paths' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickShapeCurveRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<PathData>
+    #      QQuickShapeCurveRenderer::m_paths
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRenderer7m_paths',
+    )
+    return QList[QQuickShapeCurveRenderer.PathData]._cuteInside(address, self)
+
+  @m_removedPaths.GET
+  def _getM_removedPaths(self) -> QList[PathData]:
+    """
+    Reads Qt's data member 'QList<QQuickShapeCurveRenderer::PathData>
+    QQuickShapeCurveRenderer::m_removedPaths' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickShapeCurveRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<PathData>
+    #      QQuickShapeCurveRenderer::m_removedPaths
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRenderer14m_removedPaths',
+    )
+    return QList[QQuickShapeCurveRenderer.PathData]._cuteInside(address, self)
+
+  @m_asyncCallback.GET
+  def _getM_asyncCallback(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void (*)(void *)
+    QQuickShapeCurveRenderer::m_asyncCallback'.
+    """
+    #  reads the data member void (*)(void *)
+    #      QQuickShapeCurveRenderer::m_asyncCallback
+    return self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRenderer15m_asyncCallback',
+    )
+
+  @m_asyncCallbackData.GET
+  def _getM_asyncCallbackData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void *
+    QQuickShapeCurveRenderer::m_asyncCallbackData'.
+    """
+    #  reads the data member void *
+    #      QQuickShapeCurveRenderer::m_asyncCallbackData
+    return self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRenderer19m_asyncCallbackData',
+    )
 
   def flags(self) -> QQuickAbstractPathRenderer.Flags:
     """
@@ -409,6 +1127,44 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     self.uglySide.call(
         'ritual_set_24QQuickShapeCurveRenderer10m_rootNode',
         self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_paths.SET
+  def _setM_paths(self, value: QList[PathData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickShapeCurveRenderer::PathData>
+    QQuickShapeCurveRenderer::m_paths'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickShapeCurveRenderer.PathData](value)
+    if not isinstance(value, QList[QQuickShapeCurveRenderer.PathData]):
+      raise TypeException(
+          'm_paths', value, QList[QQuickShapeCurveRenderer.PathData])
+    #  writes the data member QList<PathData>
+    #      QQuickShapeCurveRenderer::m_paths
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRenderer7m_paths',
+        self._valueOf(value),
+    )
+
+  @m_removedPaths.SET
+  def _setM_removedPaths(self, value: QList[PathData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickShapeCurveRenderer::PathData>
+    QQuickShapeCurveRenderer::m_removedPaths'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickShapeCurveRenderer.PathData](value)
+    if not isinstance(value, QList[QQuickShapeCurveRenderer.PathData]):
+      raise TypeException(
+          'm_removedPaths', value, QList[QQuickShapeCurveRenderer.PathData])
+    #  writes the data member QList<PathData>
+    #      QQuickShapeCurveRenderer::m_removedPaths
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRenderer14m_removedPaths',
+        self._valueOf(value),
     )
 
   @overload(int, QPainterPath)
@@ -835,6 +1591,38 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
           'SGTransform')
     self.uglySide.call(ritual, index, self._valueOf(transform))
 
+  @overload(int, object)
+  @overload(NoneType, object)
+  def setAsyncCallback(self, a0: Optional[int], data: object) -> None:
+    """
+    Calls Qt's 'void QQuickShapeCurveRenderer::setAsyncCallback(void (*)(void
+    *) a0, void *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#setAsyncCallback
+
+    Parameters
+    ----------
+
+    a0 : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQuickShapeCurveRenderer::setAsyncCallback(void (*)(void *) a0,
+    #      void *a1)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN24QQuickShapeCurveRenderer16setAsyncCallbackEPFvPvES0_',
+        a0, data[0],
+    )
+
   @overload(QSGNode)
   @overload(NoneType)
   def setRootNode(self, node: Optional[QSGNode]) -> None:
@@ -855,6 +1643,29 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     self.uglySide.call(
         'ritual_ZN24QQuickShapeCurveRenderer11setRootNodeEP7QSGNode',
         self._addressOf(node, 'QSGNode'),
+    )
+
+  @overload(PathData)
+  @overload(NoneType)
+  def setUpRunner(self, pathData: Optional[PathData]) -> None:
+    """
+    Calls Qt's 'void QQuickShapeCurveRenderer::setUpRunner(PathData
+    *pathData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#setUpRunner
+
+    Parameters
+    ----------
+
+    pathData : Optional[PathData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickShapeCurveRenderer::setUpRunner(PathData *pathData)
+    self.uglySide.call(
+        'ritual_ZN24QQuickShapeCurveRenderer11setUpRunnerEPNS_8PathDataE',
+        self._addressOf(pathData),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1063,25 +1874,48 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     )
 
   @staticmethod
-  def processPath(*__, **_) -> Never:
+  def addCurveStrokeNodes(*__, **_) -> Never:
     """
-    Qt's 'void QQuickShapeCurveRenderer::processPath(PathData *pathData)':
-    names 'QQuickShapeCurveRenderer::PathData', which has no cute class yet.
+    Qt's 'NodeList QQuickShapeCurveRenderer::addCurveStrokeNodes(const
+    QQuadPath &path, const QPen &pen)': gives a list of
+    'QSGCurveAbstractNode', whose class has no rituals of that list, so its
+    cute class makes no kind of list of it.
     """
     raise NotImplementedError(
-        "'QQuickShapeCurveRenderer.processPath' has no cute function yet. "
-        "Qt's 'void QQuickShapeCurveRenderer::processPath(PathData "
-        "*pathData)': names 'QQuickShapeCurveRenderer::PathData', which has "
-        "no cute class yet.")
+        "'QQuickShapeCurveRenderer.addCurveStrokeNodes' has no cute "
+        "function yet. Qt's 'NodeList "
+        "QQuickShapeCurveRenderer::addCurveStrokeNodes(const QQuadPath "
+        "&path, const QPen &pen)': gives a list of 'QSGCurveAbstractNode', "
+        "whose class has no rituals of that list, so its cute class makes "
+        "no kind of list of it.")
 
   @staticmethod
-  def setUpRunner(*__, **_) -> Never:
+  def addFillNodes(*__, **_) -> Never:
     """
-    Qt's 'void QQuickShapeCurveRenderer::setUpRunner(PathData *pathData)':
-    names 'QQuickShapeCurveRenderer::PathData', which has no cute class yet.
+    Qt's 'NodeList QQuickShapeCurveRenderer::addFillNodes(const QQuadPath
+    &path)': gives a list of 'QSGCurveAbstractNode', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
-        "'QQuickShapeCurveRenderer.setUpRunner' has no cute function yet. "
-        "Qt's 'void QQuickShapeCurveRenderer::setUpRunner(PathData "
-        "*pathData)': names 'QQuickShapeCurveRenderer::PathData', which has "
-        "no cute class yet.")
+        "'QQuickShapeCurveRenderer.addFillNodes' has no cute function yet. "
+        "Qt's 'NodeList QQuickShapeCurveRenderer::addFillNodes(const "
+        "QQuadPath &path)': gives a list of 'QSGCurveAbstractNode', whose "
+        "class has no rituals of that list, so its cute class makes no kind "
+        "of list of it.")
+
+  @staticmethod
+  def addTriangulatingStrokerNodes(*__, **_) -> Never:
+    """
+    Qt's 'NodeList
+    QQuickShapeCurveRenderer::addTriangulatingStrokerNodes(const QQuadPath
+    &path, const QPen &pen)': gives a list of 'QSGCurveAbstractNode', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
+    """
+    raise NotImplementedError(
+        "'QQuickShapeCurveRenderer.addTriangulatingStrokerNodes' has no "
+        "cute function yet. Qt's 'NodeList "
+        "QQuickShapeCurveRenderer::addTriangulatingStrokerNodes(const "
+        "QQuadPath &path, const QPen &pen)': gives a list of "
+        "'QSGCurveAbstractNode', whose class has no rituals of that list, "
+        "so its cute class makes no kind of list of it.")

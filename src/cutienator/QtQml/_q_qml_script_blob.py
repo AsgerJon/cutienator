@@ -28,6 +28,15 @@ from . import QQmlDataBlob, QQmlNotifyingBlob, QQmlPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QUrl
+  from . import QQmlTypeLoader
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlTypeLoader = WAIT['QQmlTypeLoader']
+  QUrl = WAIT['QUrl']
+
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
@@ -46,10 +55,10 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
 
   Every function of Qt's QQmlScriptBlob that has a ritual and that Python can
   call so far, 4 names in all: 'dataReceived', 'initializeFromCachedUnit',
-  'done', 'stringAt'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQmlScriptBlob that Python can read are attributes, 2 in all: 'm_scripts',
-  'm_isModule'; see the section 'NAMESPACE'.
+  'done', 'stringAt'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlScriptBlob that Python can read are
+  attributes, 2 in all: 'm_scripts', 'm_isModule'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +71,10 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     QQmlRefPointer<QQmlScriptBlob> &blob, const QV4::CompiledData::Location
     &location, const QString &qualifier, const QString &nameSpace)': names
     'QQmlRefPointer<QQmlScriptBlob>', which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  2 of the 9 functions Qt declares: 2 leans on 'QQmlThread.
+  - Qt's 'void
+    QQmlScriptBlob::initializeFromCompilationUnit(QQmlRefPointer<QV4::
+    CompiledData::CompilationUnit> &&cu)': takes a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -80,8 +88,8 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     is as in C++.
   - Python never removes the C++ QQmlScriptBlob.
   - Each name of Qt's QQmlScriptBlob that has no cute function yet,
-    '__init__', 'initializeFromCompilationUnit', 'scriptData', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'initializeFromCompilationUnit', 'scriptData', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlScriptBlob, each a class in here as in
@@ -482,21 +490,41 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QUrl, QQmlTypeLoader, IsESModule)
+  @overload(QUrl, NoneType, IsESModule)
+  def __init__(
+      self,
+      url: QUrl,
+      typeLoader: Optional[QQmlTypeLoader],
+      isESModule: IsESModule,
+  ) -> None:
     """
-    Qt's 'QQmlScriptBlob::QQmlScriptBlob(const QUrl &url, QQmlTypeLoader
-    *typeLoader, IsESModule isESModule)': leans on
-    'QQmlThread::isThisThread() const', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's 'QQmlScriptBlob::QQmlScriptBlob(const QUrl
+    &url, QQmlTypeLoader *typeLoader, IsESModule isESModule)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlscriptblob.html#QQmlScriptBlob
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    isESModule : IsESModule
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQmlScriptBlob.__init__' has no cute function yet. Qt's "
-        "'QQmlScriptBlob::QQmlScriptBlob(const QUrl &url, QQmlTypeLoader "
-        "*typeLoader, IsESModule isESModule)': leans on "
-        "'QQmlThread::isThisThread() const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  QQmlScriptBlob::QQmlScriptBlob(const QUrl &url, QQmlTypeLoader
+    #      *typeLoader, IsESModule isESModule)
+    self._noteCreation(QQmlScriptBlob, lambda: Rituals.call(
+        'ritual_ZN14QQmlScriptBlobC1ERK4QUrlP14QQmlTypeLoaderNS_10IsESModul'
+        'eE',
+        self._valueOf(url), self._addressOf(typeLoader), isESModule.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,11 +561,14 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
       which stays Python's own.
     """
     #  void QQmlScriptBlob::dataReceived(const SourceCodeData &a0)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14QQmlScriptBlob12dataReceivedERKN12QQmlDataBlob14SourceC'
-        'odeDataE',
-        self._valueOf(data),
-    )
+        'odeDataE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQmlScriptBlob12dataReceivedERKN12QQmlDataBlob14S'
+          'ourceCodeDataE')
+    self.uglySide.call(ritual, self._valueOf(data))
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])
   @overload(NoneType)
@@ -561,11 +592,14 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     """
     #  void QQmlScriptBlob::initializeFromCachedUnit(const
     #      QQmlPrivate::CachedQmlUnit *unit)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14QQmlScriptBlob24initializeFromCachedUnitEPKN11QQmlPriva'
-        'te13CachedQmlUnitE',
-        self._addressOf(unit),
-    )
+        'te13CachedQmlUnitE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQmlScriptBlob24initializeFromCachedUnitEPKN11QQm'
+          'lPrivate13CachedQmlUnitE')
+    self.uglySide.call(ritual, self._addressOf(unit))
 
   def done(self) -> None:
     """
@@ -574,25 +608,25 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     Qt's own words: https://doc.qt.io/qt-6/qqmlscriptblob.html#done
     """
     #  void QQmlScriptBlob::done()
-    self.uglySide.call('ritual_ZN14QQmlScriptBlob4doneEv')
+    ritual = 'ritual_ZN14QQmlScriptBlob4doneEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN14QQmlScriptBlob4doneEv'
+    self.uglySide.call(ritual)
 
   @staticmethod
   def initializeFromCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'void
     QQmlScriptBlob::initializeFromCompilationUnit(QQmlRefPointer<QV4::
-    CompiledData::CompilationUnit> &&cu)': leans on
-    'QQmlThread::isThisThread() const', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    CompiledData::CompilationUnit> &&cu)': takes a type Python has no way to
+    hand over yet.
     """
     raise NotImplementedError(
         "'QQmlScriptBlob.initializeFromCompilationUnit' has no cute "
         "function yet. Qt's 'void "
         "QQmlScriptBlob::initializeFromCompilationUnit(QQmlRefPointer<QV4::C"
-        "ompiledData::CompilationUnit> &&cu)': leans on "
-        "'QQmlThread::isThisThread() const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "ompiledData::CompilationUnit> &&cu)': takes a type Python has no "
+        "way to hand over yet.")
 
   @staticmethod
   def scriptData(*__, **_) -> Never:

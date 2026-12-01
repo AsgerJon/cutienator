@@ -14,18 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from . import QQuickLayout
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QSizeF
   from . import QQuickStackLayoutAttached, QQuickStackLayoutPrivate
@@ -52,13 +54,14 @@ class QQuickStackLayout(QQuickLayout):
   -----------
 
   Every function of Qt's QQuickStackLayout that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'count',
+  can call so far, 25 names in all: 'metaObject', 'tr', 'count',
   'currentIndex', 'setCurrentIndex', 'componentComplete', 'itemChange',
   'sizeHint', 'setAlignment', 'invalidate', 'updateLayoutItems', 'rearrange',
   'setStretchFactor', 'itemAt', 'itemCount', 'indexOf',
   'itemSiblingOrderChanged', 'qmlAttachedProperties', 'currentIndexChanged',
-  'countChanged', 'collectItemSizeHints', 'shouldIgnoreItem', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  'countChanged', 'collectItemSizeHints', 'shouldIgnoreItem',
+  'childItemsChanged', 'd_func', 'cachedItemSizeHints'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
   QQuickStackLayout that Python can read are attributes, 1 in all: 'm_items';
   see the section 'NAMESPACE'.
 
@@ -71,16 +74,9 @@ class QQuickStackLayout(QQuickLayout):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickStackLayout::qt_qmlMarker_attached()': one of Qt's own
     inner workings.
-  - Qt's 'void QQuickStackLayout::childItemsChanged(AdjustCurrentIndexPolicy
-    adjustCurrentIndexPolicy)': names the enum
-    'QQuickStackLayout::AdjustCurrentIndexPolicy', whose class cannot be
-    named here.
   - Qt's 'const QQuickStackLayoutPrivate *QQuickStackLayout::d_func() const':
     takes in Python what 'QQuickStackLayoutPrivate
     *QQuickStackLayout::d_func()' takes.
-  - Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index)
-    const': gives 'QQuickStackLayout::SizeHints', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -101,10 +97,240 @@ class QQuickStackLayout(QQuickLayout):
   - Qt tells when it has removed the C++ QQuickStackLayout. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickStackLayout that has no cute function yet,
-    'cachedItemSizeHints', 'childItemsChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickStackLayout, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class AdjustCurrentIndexPolicy(CuteNum):
+    """
+    The enum 'QQuickStackLayout::AdjustCurrentIndexPolicy' of Qt, with the 2
+    names Qt gives in it.
+    """
+
+    DontAdjustCurrentIndex = Kee[int](0)
+    AdjustCurrentIndex = Kee[int](1)
+
+  #  The classes Qt writes inside QQuickStackLayout, each a class in here as
+  #  in C++.
+
+  class SizeHints(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickStackLayout::SizeHints: a plain Python object
+    standing in front of one C++ QQuickStackLayout::SizeHints.
+
+    C++ hands a QQuickStackLayout::SizeHints around as a copy, so every C++
+    QQuickStackLayout::SizeHints behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickStackLayout::SizeHints that has a ritual and
+    that Python can call so far, 3 names in all: 'min', 'pref', 'max'. It can
+    be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickStackLayout::SizeHints::~SizeHints()': the destructor:
+      Python removes its C++ QQuickStackLayout::SizeHints by it, and has no
+      other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickStackLayout::SizeHints is created at the first use, not
+      by 'QQuickStackLayout::SizeHints(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickStackLayout::SizeHints back gives a copy the
+      ritual made for Python, in a new cute QQuickStackLayout::SizeHints.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickStackLayout::SizeHints'
+
+    #  Qt's '~QQuickStackLayout::SizeHints()'. Naming it makes this a value
+    #  class: Python owns every C++ QQuickStackLayout::SizeHints behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QQuickStackLayout9SizeHintsD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SizeHints:
+      """
+      Gives a new QQuickStackLayout::SizeHints made by Qt's copy constructor:
+      a C++ QQuickStackLayout::SizeHints of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuickStackLayout.SizeHints(self)
+
+    def __deepcopy__(self, memo: dict) -> SizeHints:
+      """As '__copy__': C++ copies a QQuickStackLayout::SizeHints whole."""
+      return QQuickStackLayout.SizeHints(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickStackLayout::SizeHints::SizeHints()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstacklayout-sizehints.html#SizeHints
+      """
+      #  QQuickStackLayout::SizeHints::SizeHints()
+      self._noteCreation(QQuickStackLayout.SizeHints, lambda: Rituals.call(
+          'ritual_ZN17QQuickStackLayout9SizeHintsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickStackLayout.SizeHints) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickStackLayout::SizeHints::SizeHints(const
+      QQuickStackLayout::SizeHints &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstacklayout-sizehints.html#SizeHints
+
+      Parameters
+      ----------
+
+      other : QQuickStackLayout.SizeHints
+        Passed on as a value: Qt reads the C++ QQuickStackLayout::SizeHints,
+        which stays Python's own.
+      """
+      #  QQuickStackLayout::SizeHints::SizeHints(const
+      #      QQuickStackLayout::SizeHints &other)
+      self._noteCreation(QQuickStackLayout.SizeHints, lambda: Rituals.call(
+          'ritual_ZN17QQuickStackLayout9SizeHintsC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def min(self) -> Optional[QSizeF]:
+      """
+      Calls Qt's 'QSizeF &QQuickStackLayout::SizeHints::min()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstacklayout-sizehints.html#min
+
+      Returns
+      -------
+
+      Optional[QSizeF]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  QSizeF &QQuickStackLayout::SizeHints::min()
+      address = self.uglySide.call(
+          'ritual_ZN17QQuickStackLayout9SizeHints3minEv',
+      )
+      from ..QtCore import QSizeF
+      return QSizeF._cuteAt(address)
+
+    def pref(self) -> Optional[QSizeF]:
+      """
+      Calls Qt's 'QSizeF &QQuickStackLayout::SizeHints::pref()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstacklayout-sizehints.html#pref
+
+      Returns
+      -------
+
+      Optional[QSizeF]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  QSizeF &QQuickStackLayout::SizeHints::pref()
+      address = self.uglySide.call(
+          'ritual_ZN17QQuickStackLayout9SizeHints4prefEv',
+      )
+      from ..QtCore import QSizeF
+      return QSizeF._cuteAt(address)
+
+    def max(self) -> Optional[QSizeF]:
+      """
+      Calls Qt's 'QSizeF &QQuickStackLayout::SizeHints::max()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstacklayout-sizehints.html#max
+
+      Returns
+      -------
+
+      Optional[QSizeF]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  QSizeF &QQuickStackLayout::SizeHints::max()
+      address = self.uglySide.call(
+          'ritual_ZN17QQuickStackLayout9SizeHints3maxEv',
+      )
+      from ..QtCore import QSizeF
+      return QSizeF._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +457,9 @@ class QQuickStackLayout(QQuickLayout):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStackLayout'
+  #  The signals Qt declares in QQuickStackLayout, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('currentIndexChanged', 'countChanged')
 
   #  Fallback Variables
 
@@ -413,6 +642,34 @@ class QQuickStackLayout(QQuickLayout):
         'ritual_ZNK17QQuickStackLayout16shouldIgnoreItemEP10QQuickItem',
         self._addressOf(item),
     )
+
+  @overload(int)
+  def cachedItemSizeHints(self, index: int) -> Optional[SizeHints]:
+    """
+    Calls Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacklayout.html#cachedItemSizeHints
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[SizeHints]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  SizeHints &QQuickStackLayout::cachedItemSizeHints(int index) const
+    address = self.uglySide.call(
+        'ritual_ZNK17QQuickStackLayout19cachedItemSizeHintsEi', index,
+    )
+    return QQuickStackLayout.SizeHints._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,6 +990,36 @@ class QQuickStackLayout(QQuickLayout):
     #  void QQuickStackLayout::countChanged()
     self.uglySide.call('ritual_ZN17QQuickStackLayout12countChangedEv')
 
+  @overload()
+  @overload(AdjustCurrentIndexPolicy)
+  def childItemsChanged(
+      self,
+      adjustCurrentIndexPolicy: AdjustCurrentIndexPolicy = (
+          AdjustCurrentIndexPolicy.DontAdjustCurrentIndex),
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickStackLayout::childItemsChanged(AdjustCurrentIndexPolicy
+    adjustCurrentIndexPolicy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstacklayout.html#childItemsChanged
+
+    Parameters
+    ----------
+
+    adjustCurrentIndexPolicy : AdjustCurrentIndexPolicy
+      Passed on as its number. May be left out, as in Qt: it is then
+      AdjustCurrentIndexPolicy.DontAdjustCurrentIndex.
+    """
+    #  void QQuickStackLayout::childItemsChanged(AdjustCurrentIndexPolicy
+    #      adjustCurrentIndexPolicy)
+    self.uglySide.call(
+        'ritual_ZN17QQuickStackLayout17childItemsChangedENS_24AdjustCurrent'
+        'IndexPolicyE',
+        adjustCurrentIndexPolicy.value,
+    )
+
   def d_func(self) -> Optional[QQuickStackLayoutPrivate]:
     """
     Calls Qt's 'QQuickStackLayoutPrivate *QQuickStackLayout::d_func()'.
@@ -750,32 +1037,3 @@ class QQuickStackLayout(QQuickLayout):
     address = self.uglySide.call('ritual_ZN17QQuickStackLayout6d_funcEv')
     from . import QQuickStackLayoutPrivate
     return QQuickStackLayoutPrivate._cuteAt(address)
-
-  @staticmethod
-  def cachedItemSizeHints(*__, **_) -> Never:
-    """
-    Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index)
-    const': gives 'QQuickStackLayout::SizeHints', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStackLayout.cachedItemSizeHints' has no cute function yet. "
-        "Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index) "
-        "const': gives 'QQuickStackLayout::SizeHints', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def childItemsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStackLayout::childItemsChanged(AdjustCurrentIndexPolicy
-    adjustCurrentIndexPolicy)': names the enum
-    'QQuickStackLayout::AdjustCurrentIndexPolicy', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QQuickStackLayout.childItemsChanged' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickStackLayout::childItemsChanged(AdjustCurrentIndexPolicy "
-        "adjustCurrentIndexPolicy)': names the enum "
-        "'QQuickStackLayout::AdjustCurrentIndexPolicy', whose class cannot "
-        "be named here.")

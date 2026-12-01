@@ -20,13 +20,18 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtGui import QVector3D
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
@@ -43,11 +48,11 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::BoundingVolumeCalculator that has a ritual
-  and that Python can call so far, 5 names in all: 'min', 'max', 'center',
-  'radius', 'isValid'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's Qt3DCore::BoundingVolumeCalculator that Python can
-  read are attributes, 4 in all: 'm_min', 'm_max', 'm_center', 'm_radius';
-  see the section 'NAMESPACE'.
+  and that Python can call so far, 6 names in all: 'min', 'max', 'center',
+  'radius', 'isValid', 'apply'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's Qt3DCore::BoundingVolumeCalculator
+  that Python can read are attributes, 4 in all: 'm_min', 'm_max',
+  'm_center', 'm_radius'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +60,6 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DCore::BoundingVolumeCalculator::~BoundingVolumeCalculator()':
     the destructor: Python removes its C++ Qt3DCore::BoundingVolumeCalculator
     by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -75,9 +74,6 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DCore::BoundingVolumeCalculator back gives a copy
     the ritual made for Python, in a new cute
     Qt3DCore::BoundingVolumeCalculator.
-  - Each name of Qt's Qt3DCore::BoundingVolumeCalculator that has no cute
-    function yet, 'apply', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,23 +418,56 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def apply(*__, **_) -> Never:
+  @overload(
+      WAIT['Qt3DCore.QAttribute'], WAIT['Qt3DCore.QAttribute'], int, bool,
+      int,
+  )
+  @overload(WAIT['Qt3DCore.QAttribute'], NoneType, int, bool, int)
+  @overload(NoneType, WAIT['Qt3DCore.QAttribute'], int, bool, int)
+  @overload(NoneType, NoneType, int, bool, int)
+  def apply(
+      self,
+      positionAttribute: Optional[Qt3DCore.QAttribute],
+      indexAttribute: Optional[Qt3DCore.QAttribute],
+      drawVertexCount: int,
+      primitiveRestartEnabled: bool,
+      primitiveRestartIndex: int,
+  ) -> bool:
     """
-    Qt's 'bool Qt3DCore::BoundingVolumeCalculator::apply(QAttribute
+    Calls Qt's 'bool Qt3DCore::BoundingVolumeCalculator::apply(QAttribute
     *positionAttribute, QAttribute *indexAttribute, int drawVertexCount, bool
-    primitiveRestartEnabled, int primitiveRestartIndex)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'FindMaxDistantPoint'; did you mean
-    'maxDistantPointY'?.
+    primitiveRestartEnabled, int primitiveRestartIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-boundingvolumecalculator.html#apply
+
+    Parameters
+    ----------
+
+    positionAttribute : Optional[Qt3DCore.QAttribute]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    indexAttribute : Optional[Qt3DCore.QAttribute]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    drawVertexCount : int
+      Passed on as it is.
+
+    primitiveRestartEnabled : bool
+      Passed on as it is.
+
+    primitiveRestartIndex : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.BoundingVolumeCalculator.apply' has no cute function "
-        "yet. Qt's 'bool "
-        "Qt3DCore::BoundingVolumeCalculator::apply(QAttribute "
-        "*positionAttribute, QAttribute *indexAttribute, int "
-        "drawVertexCount, bool primitiveRestartEnabled, int "
-        "primitiveRestartIndex)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'FindMaxDistantPoint'; did you mean "
-        "'maxDistantPointY'?.")
+    #  bool Qt3DCore::BoundingVolumeCalculator::apply(QAttribute
+    #      *positionAttribute, QAttribute *indexAttribute, int
+    #      drawVertexCount, bool primitiveRestartEnabled, int
+    #      primitiveRestartIndex)
+    return self.uglySide.call(
+        'ritual_ZN8Qt3DCore24BoundingVolumeCalculator5applyEPNS_10QAttribut'
+        'eES2_ibi',
+        self._addressOf(positionAttribute), self._addressOf(indexAttribute),
+        drawVertexCount, primitiveRestartEnabled, primitiveRestartIndex,
+    )

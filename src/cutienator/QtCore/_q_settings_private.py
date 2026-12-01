@@ -48,16 +48,16 @@ class QSettingsPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QSettingsPrivate that has a ritual and that Python
-  can call so far, 19 names in all: 'q_func', 'remove', 'set', 'children',
-  'clear', 'sync', 'flush', 'isWritable', 'fileName', 'beginGroupOrArray',
-  'setStatus', 'requestUpdate', 'update', 'variantListToStringList',
-  'stringListToVariantList', 'variantToString', 'stringToVariant',
-  'iniUnescapedKey', 'splitArgs'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QSettingsPrivate that Python can read are attributes, 9 in all:
-  'format', 'scope', 'organizationName', 'applicationName', 'groupPrefix',
-  'fallbacks', 'pendingChanges', 'atomicSyncOnly', 'status'; see the section
-  'NAMESPACE'.
+  can call so far, 20 names in all: 'q_func', 'remove', 'set', 'get',
+  'children', 'clear', 'sync', 'flush', 'isWritable', 'fileName',
+  'beginGroupOrArray', 'setStatus', 'requestUpdate', 'update',
+  'variantListToStringList', 'stringListToVariantList', 'variantToString',
+  'stringToVariant', 'iniUnescapedKey', 'splitArgs'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSettingsPrivate that Python can read are
+  attributes, 9 in all: 'format', 'scope', 'organizationName',
+  'applicationName', 'groupPrefix', 'fallbacks', 'pendingChanges',
+  'atomicSyncOnly', 'status'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +66,6 @@ class QSettingsPrivate(QObjectPrivate):
     what 'QSettings *QSettingsPrivate::q_func()' takes.
   - Qt's 'QSettingsPrivate::~QSettingsPrivate()': the destructor: Python
     never removes a C++ QSettingsPrivate.
-  - Qt's 'std::optional<QVariant> QSettingsPrivate::get(const QString &key)
-    const': gives a type Python has no way to take yet.
   - Qt's 'void QSettingsPrivate::processChild(QStringView key, ChildSpec
     spec, QStringList &result)': names 'QStringList', which has no cute class
     yet.
@@ -496,6 +494,37 @@ class QSettingsPrivate(QObjectPrivate):
     return QSettings.Status(self.uglySide.call(
         'ritual_get_16QSettingsPrivate6status',
     ))
+
+  @overload(str)
+  def get(self, key: str) -> Optional[QVariant]:
+    """
+    Calls Qt's 'std::optional<QVariant> QSettingsPrivate::get(const QString
+    &key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#get
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QVariant]
+      A new cute QVariant around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QVariant> QSettingsPrivate::get(const QString &key)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK16QSettingsPrivate3getERK7QString', key,
+    )
+    if address is None:
+      return None
+    from . import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(str, ChildSpec)
   def children(self, prefix: str, spec: ChildSpec) -> QStringList:

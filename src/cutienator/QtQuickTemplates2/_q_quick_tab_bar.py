@@ -54,11 +54,11 @@ class QQuickTabBar(QQuickContainer):
   -----------
 
   Every function of Qt's QQuickTabBar that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'position',
+  call so far, 17 names in all: 'metaObject', 'tr', 'position',
   'setPosition', 'qmlAttachedProperties', 'positionChanged', 'updatePolish',
   'componentComplete', 'geometryChange', 'isContent', 'itemAdded',
-  'itemMoved', 'itemRemoved', 'wheelEvent', 'defaultFont', 'accessibleRole'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'itemMoved', 'itemRemoved', 'wheelEvent', 'defaultFont', 'accessibleRole',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +69,8 @@ class QQuickTabBar(QQuickContainer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickTabBar::qt_qmlMarker_attached()': one of Qt's own inner
     workings.
-  - Qt's 'QQuickTabBarPrivate *QQuickTabBar::d_func()': gives
-    'QQuickTabBarPrivate', which has no cute class yet.
-  - Qt's 'const QQuickTabBarPrivate *QQuickTabBar::d_func() const': gives
-    'QQuickTabBarPrivate', which has no cute class yet.
+  - Qt's 'const QQuickTabBarPrivate *QQuickTabBar::d_func() const': takes in
+    Python what 'QQuickTabBarPrivate *QQuickTabBar::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -196,6 +194,9 @@ class QQuickTabBar(QQuickContainer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTabBar'
+  #  The signals Qt declares in QQuickTabBar, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('positionChanged',)
 
   #  Fallback Variables
 
@@ -536,3 +537,19 @@ class QQuickTabBar(QQuickContainer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickTabBar10wheelEventEP11QWheelEvent'
     self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickTabBarPrivate *QQuickTabBar::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktabbar.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickTabBarPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QQuickTabBarPrivate *QQuickTabBar::d_func()
+    return self.uglySide.call('ritual_ZN12QQuickTabBar6d_funcEv')

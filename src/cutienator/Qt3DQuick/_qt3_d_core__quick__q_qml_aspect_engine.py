@@ -159,6 +159,9 @@ class QQmlAspectEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::Quick::QQmlAspectEngine'
+  #  The signals Qt declares in Qt3DCore::Quick::QQmlAspectEngine, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('statusChanged', 'sceneCreated')
 
   #  A C++ Qt3DCore::Quick::QQmlAspectEngine Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one

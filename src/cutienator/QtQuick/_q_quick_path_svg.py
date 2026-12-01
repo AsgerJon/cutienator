@@ -141,6 +141,9 @@ class QQuickPathSvg(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathSvg'
+  #  The signals Qt declares in QQuickPathSvg, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('pathChanged',)
 
   #  What C++ makes a QQuickPathSvg of, unasked, where a QQuickPathSvg is
   #  taken: the one argument of each constructor Qt does not declare

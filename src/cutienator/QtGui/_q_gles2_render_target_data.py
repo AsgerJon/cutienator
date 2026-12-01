@@ -12,6 +12,7 @@ QGles2RenderTargetData binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QRhiSwapChain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -52,9 +54,9 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QGles2RenderTargetData that has a ritual and that
   Python can call so far, 1 name in all: 'isValid'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGles2RenderTargetData that Python can read are attributes, 7 in all: 'rp',
+  QGles2RenderTargetData that Python can read are attributes, 8 in all: 'rp',
   'pixelSize', 'dpr', 'sampleCount', 'colorAttCount', 'dsAttCount',
-  'srgbUpdateAndBlend'; see the section 'NAMESPACE'.
+  'srgbUpdateAndBlend', 'stereoTarget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +64,10 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGles2RenderTargetData::~QGles2RenderTargetData()': the destructor:
     Python removes its C++ QGles2RenderTargetData by it, and has no other use
     for it.
+  - Qt's 'writes the data member
+    std::optional<QRhiSwapChain::StereoTargetBuffer>
+    QGles2RenderTargetData::stereoTarget': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -117,6 +123,7 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   colorAttCount = Field()
   dsAttCount = Field()
   srgbUpdateAndBlend = Field()
+  stereoTarget = Field()
 
   #  Virtual Variables
 
@@ -198,6 +205,22 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_22QGles2RenderTargetData18srgbUpdateAndBlend',
     )
+
+  @stereoTarget.GET
+  def _getStereoTarget(self) -> Optional[QRhiSwapChain.StereoTargetBuffer]:
+    """
+    Reads Qt's data member 'std::optional<QRhiSwapChain::StereoTargetBuffer>
+    QGles2RenderTargetData::stereoTarget'.
+    """
+    #  reads the data member std::optional<QRhiSwapChain::StereoTargetBuffer>
+    #      QGles2RenderTargetData::stereoTarget
+    address = self.uglySide.call(
+        'ritual_get_22QGles2RenderTargetData12stereoTarget',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return QRhiSwapChain.StereoTargetBuffer(found)
 
   def isValid(self) -> bool:
     """

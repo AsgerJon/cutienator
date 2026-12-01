@@ -26,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject
+  from ..QtQml import QQmlGuardImpl
   from . import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -62,12 +63,15 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuickDragGrabber::~QQuickDragGrabber()': the destructor: Python
     removes its C++ QQuickDragGrabber by it, and has no other use for it.
-  - Qt's 'iterator QQuickDragGrabber::begin()': gives a type Python has no
-    way to take yet.
-  - Qt's 'iterator QQuickDragGrabber::end()': gives a type Python has no way
-    to take yet.
-  - Qt's 'iterator QQuickDragGrabber::release(iterator at)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'iterator QQuickDragGrabber::begin()': gives an iterator of C++,
+    'QQuickDragGrabber::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QQuickDragGrabber::end()': gives an iterator of C++,
+    'QQuickDragGrabber::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
+  - Qt's 'iterator QQuickDragGrabber::release(iterator at)': takes an
+    iterator of C++, 'QQuickDragGrabber::iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'QVarLengthArray<QQuickItem *, 4> &QQuickDragGrabber::ignoreList()':
     gives 'QVarLengthArray<QQuickItem *, 4>', which has no cute class yet.
 
@@ -87,6 +91,245 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
     'begin', 'end', 'ignoreList', 'release', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQuickDragGrabber, each a class in here as
+  #  in C++.
+
+  class Item(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickDragGrabber::Item: a plain Python object
+    standing in front of one C++ QQuickDragGrabber::Item.
+
+    C++ hands a QQuickDragGrabber::Item around as a copy, so every C++
+    QQuickDragGrabber::Item behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickDragGrabber::Item that has a ritual and that
+    Python can call so far, 1 name in all: 'objectDestroyedImpl'. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickDragGrabber::Item that Python can read are attributes, 1 in all:
+    'node'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickDragGrabber::Item::~Item()': the destructor: Python removes
+      its C++ QQuickDragGrabber::Item by it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickDragGrabber::Item is created at the first use, not by
+      'QQuickDragGrabber::Item(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickDragGrabber::Item back gives a copy the
+      ritual made for Python, in a new cute QQuickDragGrabber::Item.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QQmlGuardImpl = WAIT['QQmlGuardImpl']
+      QQuickItem = WAIT['QQuickItem']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(QQmlGuardImpl)
+    @overload(NoneType)
+    def objectDestroyedImpl(guard: Optional[QQmlGuardImpl]) -> None:
+      """
+      Calls Qt's 'void
+      QQuickDragGrabber::Item::objectDestroyedImpl(QQmlGuardImpl *guard)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickdraggrabber-item.html#objectDestroyedImpl
+
+      Parameters
+      ----------
+
+      guard : Optional[QQmlGuardImpl]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void QQuickDragGrabber::Item::objectDestroyedImpl(QQmlGuardImpl
+      #      *guard)
+      Rituals.call(
+          'ritual_ZN17QQuickDragGrabber4Item19objectDestroyedImplEP13QQmlGu'
+          'ardImpl',
+          CuteMixin._addressOf(guard),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickDragGrabber::Item'
+
+    #  What C++ makes a QQuickDragGrabber::Item of, unasked, where a
+    #  QQuickDragGrabber::Item is taken: the one argument of each constructor
+    #  Qt does not declare 'explicit'. A call given one of these where a
+    #  QQuickDragGrabber::Item is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQuickItem',)
+
+    #  Qt's '~QQuickDragGrabber::Item()'. Naming it makes this a value class:
+    #  Python owns every C++ QQuickDragGrabber::Item behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN17QQuickDragGrabber4ItemD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickDragGrabber::Item, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    node = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @node.GET
+    def _getNode(self) -> QIntrusiveListNode:
+      """
+      Reads Qt's data member 'QIntrusiveListNode
+      QQuickDragGrabber::Item::node' in place: what it gives stands for the
+      member itself, and a change made through it changes this
+      QQuickDragGrabber::Item. It keeps this object alive while it is held.
+      """
+      #  reads the data member QIntrusiveListNode
+      #      QQuickDragGrabber::Item::node
+      address = self.uglySide.call(
+          'ritual_get_17QQuickDragGrabber4Item4node',
+      )
+      from ..QtQml import QIntrusiveListNode
+      return QIntrusiveListNode._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @node.SET
+    def _setNode(self, value: QIntrusiveListNode) -> None:
+      """
+      Writes Qt's data member 'QIntrusiveListNode
+      QQuickDragGrabber::Item::node'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from ..QtQml import QIntrusiveListNode
+      if not isinstance(value, QIntrusiveListNode):
+        raise TypeException('node', value, QIntrusiveListNode)
+      #  writes the data member QIntrusiveListNode
+      #      QQuickDragGrabber::Item::node
+      self.uglySide.call(
+          'ritual_set_17QQuickDragGrabber4Item4node', self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Item:
+      """
+      Gives a new QQuickDragGrabber::Item made by Qt's copy constructor: a
+      C++ QQuickDragGrabber::Item of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QQuickDragGrabber.Item(self)
+
+    def __deepcopy__(self, memo: dict) -> Item:
+      """As '__copy__': C++ copies a QQuickDragGrabber::Item whole."""
+      return QQuickDragGrabber.Item(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QQuickItem)
+    @overload(NoneType)
+    def __init__(self, item: Optional[QQuickItem]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickDragGrabber::Item::Item(QQuickItem *item)', which is called at
+      the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquickdraggrabber-item.html#Item
+
+      Parameters
+      ----------
+
+      item : Optional[QQuickItem]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QQuickDragGrabber::Item::Item(QQuickItem *item)
+      self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.call(
+          'ritual_ZN17QQuickDragGrabber4ItemC1EP10QQuickItem',
+          self._addressOf(item),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickDragGrabber.Item) -> None:
+      """
+      Notes what was given, for Qt's 'QQuickDragGrabber::Item::Item(const
+      QQuickDragGrabber::Item &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquickdraggrabber-item.html#Item
+
+      Parameters
+      ----------
+
+      other : QQuickDragGrabber.Item
+        Passed on as a value: Qt reads the C++ QQuickDragGrabber::Item, which
+        stays Python's own.
+      """
+      #  QQuickDragGrabber::Item::Item(const QQuickDragGrabber::Item &other)
+      self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.call(
+          'ritual_ZN17QQuickDragGrabber4ItemC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,24 +556,28 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def begin(*__, **_) -> Never:
     """
-    Qt's 'iterator QQuickDragGrabber::begin()': gives a type Python has no
-    way to take yet.
+    Qt's 'iterator QQuickDragGrabber::begin()': gives an iterator of C++,
+    'QQuickDragGrabber::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QQuickDragGrabber.begin' has no cute function yet. Qt's 'iterator "
-        "QQuickDragGrabber::begin()': gives a type Python has no way to "
-        "take yet.")
+        "QQuickDragGrabber::begin()': gives an iterator of C++, "
+        "'QQuickDragGrabber::iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def end(*__, **_) -> Never:
     """
-    Qt's 'iterator QQuickDragGrabber::end()': gives a type Python has no way
-    to take yet.
+    Qt's 'iterator QQuickDragGrabber::end()': gives an iterator of C++,
+    'QQuickDragGrabber::iterator', which has no cute class: '__iter__' goes
+    through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QQuickDragGrabber.end' has no cute function yet. Qt's 'iterator "
-        "QQuickDragGrabber::end()': gives a type Python has no way to take "
-        "yet.")
+        "QQuickDragGrabber::end()': gives an iterator of C++, "
+        "'QQuickDragGrabber::iterator', which has no cute class: '__iter__' "
+        "goes through the elements where the class has 'at' and 'size'.")
 
   @staticmethod
   def ignoreList(*__, **_) -> Never:
@@ -347,10 +594,13 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def release(*__, **_) -> Never:
     """
-    Qt's 'iterator QQuickDragGrabber::release(iterator at)': takes a type
-    Python has no way to hand over yet.
+    Qt's 'iterator QQuickDragGrabber::release(iterator at)': takes an
+    iterator of C++, 'QQuickDragGrabber::iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QQuickDragGrabber.release' has no cute function yet. Qt's "
-        "'iterator QQuickDragGrabber::release(iterator at)': takes a type "
-        "Python has no way to hand over yet.")
+        "'iterator QQuickDragGrabber::release(iterator at)': takes an "
+        "iterator of C++, 'QQuickDragGrabber::iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'.")

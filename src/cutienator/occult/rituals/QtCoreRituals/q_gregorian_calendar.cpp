@@ -529,11 +529,16 @@ QCalendar::YearMonthDay *ritual_ZN18QGregorianCalendar15partsFromJulianEx(
 //  std::optional<qint64> QGregorianCalendar::julianFromParts(int year, int
 //      month, int day)
 extern "C" Q_DECL_EXPORT
-std::optional<qint64> *ritual_ZN18QGregorianCalendar15julianFromPartsEiii(
+long long *ritual_ZN18QGregorianCalendar15julianFromPartsEiii(
     int year,
     int month,
     int day) {
-  return new std::optional<qint64>(
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       QGregorianCalendar::julianFromParts(
           year,
           month,

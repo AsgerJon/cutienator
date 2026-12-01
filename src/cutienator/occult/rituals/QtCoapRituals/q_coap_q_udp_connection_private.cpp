@@ -357,9 +357,11 @@ bool ritual_ZNK26QCoapQUdpConnectionPrivate31datagramMatchesNetworkInterfaceERK1
 //  std::optional<QNetworkDatagram>
 //      QCoapQUdpConnectionPrivate::receiveDatagramDecrypted() const
 extern "C" Q_DECL_EXPORT
-std::optional<QNetworkDatagram> *ritual_ZNK26QCoapQUdpConnectionPrivate24receiveDatagramDecryptedEv(
+QNetworkDatagram *ritual_ZNK26QCoapQUdpConnectionPrivate24receiveDatagramDecryptedEv(
     const QCoapQUdpConnectionPrivate *self) {
-  return new std::optional<QNetworkDatagram>(
+  return [](std::optional<QNetworkDatagram> given) -> QNetworkDatagram * {
+    return given ? new QNetworkDatagram(std::move(*given)) : nullptr;
+  }(
       self->receiveDatagramDecrypted());
 }
 #endif  // QT_CONFIG(dtls)

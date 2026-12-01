@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QWaylandApplication(CuteMixin, metaclass=MetaCute):
@@ -27,8 +28,10 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNativeInterface::QWaylandApplication that has a
-  ritual and that Python can call so far, 1 name in all: 'lastInputSerial'.
-  It can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 9 names in all: 'display',
+  'compositor', 'seat', 'keyboard', 'pointer', 'touch', 'lastInputSerial',
+  'lastInputSeat', 'xkbContext'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -36,22 +39,6 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNativeInterface::QWaylandApplication::~QWaylandApplication()': the
     destructor: Python never removes a C++
     QNativeInterface::QWaylandApplication.
-  - Qt's 'wl_display *QNativeInterface::QWaylandApplication::display()
-    const': gives 'wl_display', which has no cute class yet.
-  - Qt's 'wl_compositor *QNativeInterface::QWaylandApplication::compositor()
-    const': gives 'wl_compositor', which has no cute class yet.
-  - Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat() const':
-    gives 'wl_seat', which has no cute class yet.
-  - Qt's 'wl_keyboard *QNativeInterface::QWaylandApplication::keyboard()
-    const': gives 'wl_keyboard', which has no cute class yet.
-  - Qt's 'wl_pointer *QNativeInterface::QWaylandApplication::pointer()
-    const': gives 'wl_pointer', which has no cute class yet.
-  - Qt's 'wl_touch *QNativeInterface::QWaylandApplication::touch() const':
-    gives 'wl_touch', which has no cute class yet.
-  - Qt's 'wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat()
-    const': gives 'wl_seat', which has no cute class yet.
-  - Qt's 'xkb_context *QNativeInterface::QWaylandApplication::xkbContext()
-    const': gives 'xkb_context', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -69,11 +56,173 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::QWaylandApplication.
-  - Each name of Qt's QNativeInterface::QWaylandApplication that has no cute
-    function yet, 'compositor', 'display', 'keyboard', 'lastInputSeat',
-    'pointer', 'seat', 'touch', 'xkbContext', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QNativeInterface::QWaylandApplication, each
+  #  a class in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QNativeInterface::QWaylandApplication::TypeInfo: a
+    plain Python object standing in front of one C++
+    QNativeInterface::QWaylandApplication::TypeInfo.
+
+    C++ hands a QNativeInterface::QWaylandApplication::TypeInfo around as a
+    copy, so every C++ QNativeInterface::QWaylandApplication::TypeInfo behind
+    a cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::QWaylandApplication::TypeInfo yet.
+    It can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QNativeInterface::QWaylandApplication::TypeInfo::~TypeInfo()':
+      the destructor: Python removes its C++
+      QNativeInterface::QWaylandApplication::TypeInfo by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::QWaylandApplication::TypeInfo is created at
+      the first use, not by
+      'QNativeInterface::QWaylandApplication::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::QWaylandApplication::TypeInfo
+      back gives a copy the ritual made for Python, in a new cute
+      QNativeInterface::QWaylandApplication::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::QWaylandApplication::TypeInfo'
+
+    #  Qt's '~QNativeInterface::QWaylandApplication::TypeInfo()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QNativeInterface::QWaylandApplication::TypeInfo behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::QWaylandApplication::TypeInfo made by
+      Qt's copy constructor: a C++
+      QNativeInterface::QWaylandApplication::TypeInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWaylandApplication.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::QWaylandApplication::TypeInfo whole."""
+      return QWaylandApplication.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication-typeinfo.html
+      """
+      #  QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo()
+      self._noteCreation(QWaylandApplication.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWaylandApplication.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo(const
+      QNativeInterface::QWaylandApplication::TypeInfo &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QWaylandApplication.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::QWaylandApplication::TypeInfo, which stays Python's
+        own.
+      """
+      #  QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo(const
+      #      QNativeInterface::QWaylandApplication::TypeInfo &other)
+      self._noteCreation(QWaylandApplication.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1ERKS1'
+          '_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +303,127 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def display(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_display *QNativeInterface::QWaylandApplication::display()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#display
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_display *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_display *QNativeInterface::QWaylandApplication::display() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication7displayEv',
+    )
+
+  def compositor(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_compositor
+    *QNativeInterface::QWaylandApplication::compositor() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_compositor *', as a number; None when
+      Qt gave back no address.
+    """
+    #  wl_compositor *QNativeInterface::QWaylandApplication::compositor()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication10compositorEv',
+    )
+
+  def seat(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#seat
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_seat *', as a number; None when Qt gave
+      back no address.
+    """
+    #  wl_seat *QNativeInterface::QWaylandApplication::seat() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication4seatEv',
+    )
+
+  def keyboard(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_keyboard
+    *QNativeInterface::QWaylandApplication::keyboard() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#keyboard
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_keyboard *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_keyboard *QNativeInterface::QWaylandApplication::keyboard() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication8keyboardEv',
+    )
+
+  def pointer(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_pointer *QNativeInterface::QWaylandApplication::pointer()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#pointer
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_pointer *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_pointer *QNativeInterface::QWaylandApplication::pointer() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication7pointerEv',
+    )
+
+  def touch(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_touch *QNativeInterface::QWaylandApplication::touch()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#touch
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_touch *', as a number; None when Qt
+      gave back no address.
+    """
+    #  wl_touch *QNativeInterface::QWaylandApplication::touch() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication5touchEv',
+    )
+
   def lastInputSerial(self) -> int:
     """
     Calls Qt's 'uint QNativeInterface::QWaylandApplication::lastInputSerial()
@@ -166,6 +436,46 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK16QNativeInterface19QWaylandApplication15lastInputSerial'
         'Ev',
+    )
+
+  def lastInputSeat(self) -> Optional[int]:
+    """
+    Calls Qt's 'wl_seat
+    *QNativeInterface::QWaylandApplication::lastInputSeat() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'wl_seat *', as a number; None when Qt gave
+      back no address.
+    """
+    #  wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication13lastInputSeatEv',
+    )
+
+  def xkbContext(self) -> Optional[int]:
+    """
+    Calls Qt's 'xkb_context
+    *QNativeInterface::QWaylandApplication::xkbContext() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'xkb_context *', as a number; None when Qt
+      gave back no address.
+    """
+    #  xkb_context *QNativeInterface::QWaylandApplication::xkbContext() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication10xkbContextEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,98 +528,3 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def compositor(*__, **_) -> Never:
-    """
-    Qt's 'wl_compositor *QNativeInterface::QWaylandApplication::compositor()
-    const': gives 'wl_compositor', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.compositor' has no cute "
-        "function yet. Qt's 'wl_compositor "
-        "*QNativeInterface::QWaylandApplication::compositor() const': gives "
-        "'wl_compositor', which has no cute class yet.")
-
-  @staticmethod
-  def display(*__, **_) -> Never:
-    """
-    Qt's 'wl_display *QNativeInterface::QWaylandApplication::display()
-    const': gives 'wl_display', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.display' has no cute "
-        "function yet. Qt's 'wl_display "
-        "*QNativeInterface::QWaylandApplication::display() const': gives "
-        "'wl_display', which has no cute class yet.")
-
-  @staticmethod
-  def keyboard(*__, **_) -> Never:
-    """
-    Qt's 'wl_keyboard *QNativeInterface::QWaylandApplication::keyboard()
-    const': gives 'wl_keyboard', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.keyboard' has no cute "
-        "function yet. Qt's 'wl_keyboard "
-        "*QNativeInterface::QWaylandApplication::keyboard() const': gives "
-        "'wl_keyboard', which has no cute class yet.")
-
-  @staticmethod
-  def lastInputSeat(*__, **_) -> Never:
-    """
-    Qt's 'wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat()
-    const': gives 'wl_seat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.lastInputSeat' has no cute "
-        "function yet. Qt's 'wl_seat "
-        "*QNativeInterface::QWaylandApplication::lastInputSeat() const': "
-        "gives 'wl_seat', which has no cute class yet.")
-
-  @staticmethod
-  def pointer(*__, **_) -> Never:
-    """
-    Qt's 'wl_pointer *QNativeInterface::QWaylandApplication::pointer()
-    const': gives 'wl_pointer', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.pointer' has no cute "
-        "function yet. Qt's 'wl_pointer "
-        "*QNativeInterface::QWaylandApplication::pointer() const': gives "
-        "'wl_pointer', which has no cute class yet.")
-
-  @staticmethod
-  def seat(*__, **_) -> Never:
-    """
-    Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat() const':
-    gives 'wl_seat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.seat' has no cute function "
-        "yet. Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat() "
-        "const': gives 'wl_seat', which has no cute class yet.")
-
-  @staticmethod
-  def touch(*__, **_) -> Never:
-    """
-    Qt's 'wl_touch *QNativeInterface::QWaylandApplication::touch() const':
-    gives 'wl_touch', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.touch' has no cute function "
-        "yet. Qt's 'wl_touch "
-        "*QNativeInterface::QWaylandApplication::touch() const': gives "
-        "'wl_touch', which has no cute class yet.")
-
-  @staticmethod
-  def xkbContext(*__, **_) -> Never:
-    """
-    Qt's 'xkb_context *QNativeInterface::QWaylandApplication::xkbContext()
-    const': gives 'xkb_context', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeInterface.QWaylandApplication.xkbContext' has no cute "
-        "function yet. Qt's 'xkb_context "
-        "*QNativeInterface::QWaylandApplication::xkbContext() const': gives "
-        "'xkb_context', which has no cute class yet.")

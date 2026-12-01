@@ -12,6 +12,7 @@ QTemporaryFileEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,12 +21,16 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
-from . import QAbstractFileEngine, QFSFileEngine, QIODeviceBase
+from . import QAbstractFileEngine, QFSFileEngine, QFileDevice, QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QFSFileEnginePrivate
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTemporaryFileEngine(QFSFileEngine):
@@ -40,13 +45,14 @@ class QTemporaryFileEngine(QFSFileEngine):
   -----------
 
   Every function of Qt's QTemporaryFileEngine that has a ritual and that
-  Python can call so far, 9 names in all: 'd_func', 'isReallyOpen',
-  'setFileName', 'remove', 'rename', 'renameOverwrite', 'close', 'fileName',
-  'isUnnamedFile'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QTemporaryFileEngine that Python can read are attributes, 6 in all:
-  'templateName', 'fileMode', 'flags', 'filePathIsTemplate',
-  'filePathWasTemplate', 'unnamedFile'; see the section 'NAMESPACE'.
+  Python can call so far, 11 names in all: 'd_func', 'initialize',
+  'isReallyOpen', 'setFileName', 'open', 'remove', 'rename',
+  'renameOverwrite', 'close', 'fileName', 'isUnnamedFile'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QTemporaryFileEngine that Python can read
+  are attributes, 6 in all: 'templateName', 'fileMode', 'flags',
+  'filePathIsTemplate', 'filePathWasTemplate', 'unnamedFile'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +62,11 @@ class QTemporaryFileEngine(QFSFileEngine):
     *QTemporaryFileEngine::d_func()' takes.
   - Qt's 'QTemporaryFileEngine::~QTemporaryFileEngine()': the destructor:
     Python never removes a C++ QTemporaryFileEngine.
-  - Qt's 'bool QTemporaryFileEngine::open(QIODevice::OpenMode flags,
-    std::optional<QFile::Permissions> permissions)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 2 leans on 'QFileSystemEntry; 1 leans on
-  'QFSFileEnginePrivate.
+  2 of the 15 functions Qt declares: 2 leans on 'QTemporaryFileName.
 
   What to expect
   --------------
@@ -78,8 +80,8 @@ class QTemporaryFileEngine(QFSFileEngine):
     is as in C++.
   - Python never removes the C++ QTemporaryFileEngine.
   - Each name of Qt's QTemporaryFileEngine that has no cute function yet,
-    '__init__', 'initialize', 'materializeUnnamedFile', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'materializeUnnamedFile', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTemporaryFileEngine, each a class in here as
@@ -353,16 +355,16 @@ class QTemporaryFileEngine(QFSFileEngine):
     """
     Qt's 'QTemporaryFileEngine::QTemporaryFileEngine(const QString
     *_templateName, int _flags)': leans on
-    'QFSFileEnginePrivate::unmap(unsigned char*)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    'QTemporaryFileName::generateNext()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QTemporaryFileEngine.__init__' has no cute function yet. Qt's "
         "'QTemporaryFileEngine::QTemporaryFileEngine(const QString "
         "*_templateName, int _flags)': leans on "
-        "'QFSFileEnginePrivate::unmap(unsigned char*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QTemporaryFileName::generateNext()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +403,72 @@ class QTemporaryFileEngine(QFSFileEngine):
     address = self.uglySide.call('ritual_ZN20QTemporaryFileEngine6d_funcEv')
     from . import QFSFileEnginePrivate
     return QFSFileEnginePrivate._cuteAt(address)
+
+  @overload(str, int)
+  @overload(str, int, bool)
+  def initialize(
+      self,
+      file: str,
+      mode: int,
+      nameIsTemplate: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QTemporaryFileEngine::initialize(const QString &file,
+    quint32 mode, bool nameIsTemplate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtemporaryfileengine.html#initialize
+
+    Parameters
+    ----------
+
+    file : str
+      Passed on as it is: a QString is made of it for the call.
+
+    mode : int
+      Passed on as it is.
+
+    nameIsTemplate : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QTemporaryFileEngine::initialize(const QString &file, quint32
+    #      mode, bool nameIsTemplate)
+    self.uglySide.call(
+        'ritual_ZN20QTemporaryFileEngine10initializeERK7QStringjb',
+        file, mode, nameIsTemplate,
+    )
+
+  @overload(QIODeviceBase.OpenMode, QFileDevice.Permissions)
+  @overload(QIODeviceBase.OpenMode, NoneType)
+  def open(
+      self,
+      flags: QIODeviceBase.OpenMode,
+      permissions: Optional[QFileDevice.Permissions],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QTemporaryFileEngine::open(QIODevice::OpenMode flags,
+    std::optional<QFile::Permissions> permissions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtemporaryfileengine.html#open
+
+    Parameters
+    ----------
+
+    flags : QIODeviceBase.OpenMode
+      Passed on as its number.
+
+    permissions : Optional[QFileDevice.Permissions]
+      Passed on as its number. None is passed on as no value.
+    """
+    #  bool QTemporaryFileEngine::open(QIODevice::OpenMode flags,
+    #      std::optional<QFile::Permissions> permissions)
+    permissions = self._memoryOf(
+        None if permissions is None else [permissions.value], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZN20QTemporaryFileEngine4openE6QFlagsIN13QIODeviceBase12Ope'
+        'nModeFlagEESt8optionalIS0_IN11QFileDevice10PermissionEEE',
+        flags.value, permissions[0],
+    )
 
   def remove(self) -> bool:
     """
@@ -463,36 +531,17 @@ class QTemporaryFileEngine(QFSFileEngine):
     return self.uglySide.call(ritual)
 
   @staticmethod
-  def initialize(*__, **_) -> Never:
-    """
-    Qt's 'void QTemporaryFileEngine::initialize(const QString &file, quint32
-    mode, bool nameIsTemplate)': leans on
-    'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QTemporaryFileEngine.initialize' has no cute function yet. Qt's "
-        "'void QTemporaryFileEngine::initialize(const QString &file, "
-        "quint32 mode, bool nameIsTemplate)': leans on "
-        "'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
   def materializeUnnamedFile(*__, **_) -> Never:
     """
     Qt's 'bool QTemporaryFileEngine::materializeUnnamedFile(const QString
     &newName, MaterializationMode mode)': leans on
-    'QFileSystemEntry::QFileSystemEntry(QByteArray const&,
-    QFileSystemEntry::FromNativePath)', which Qt's source does not mark for
+    'QTemporaryFileName::generateNext()', which Qt's source does not mark for
     use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QTemporaryFileEngine.materializeUnnamedFile' has no cute function "
         "yet. Qt's 'bool QTemporaryFileEngine::materializeUnnamedFile(const "
         "QString &newName, MaterializationMode mode)': leans on "
-        "'QFileSystemEntry::QFileSystemEntry(QByteArray const&, "
-        "QFileSystemEntry::FromNativePath)', which Qt's source does not "
+        "'QTemporaryFileName::generateNext()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

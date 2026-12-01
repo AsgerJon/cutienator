@@ -25,7 +25,7 @@ from ..QtQuick import QQuickItem
 from . import QQuickControl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QTimerEvent
   from ..QtGui import QFocusEvent, QKeyEvent, QKeySequence, QMouseEvent
@@ -61,7 +61,7 @@ class QQuickAbstractButton(QQuickControl):
   -----------
 
   Every function of Qt's QQuickAbstractButton that has a ritual and that
-  Python can call so far, 78 names in all: 'metaObject', 'tr', 'text',
+  Python can call so far, 79 names in all: 'metaObject', 'tr', 'text',
   'setText', 'resetText', 'isDown', 'setDown', 'resetDown', 'isPressed',
   'setPressed', 'isChecked', 'setChecked', 'isCheckable', 'setCheckable',
   'autoExclusive', 'setAutoExclusive', 'autoRepeat', 'setAutoRepeat',
@@ -78,9 +78,10 @@ class QQuickAbstractButton(QQuickControl):
   'implicitIndicatorWidthChanged', 'implicitIndicatorHeightChanged',
   'componentComplete', 'event', 'focusOutEvent', 'keyPressEvent',
   'keyReleaseEvent', 'mousePressEvent', 'mouseDoubleClickEvent',
-  'timerEvent', 'itemChange', 'nextCheckState', 'accessibilityActiveChanged',
-  'accessibleRole', 'accessiblePressAction', 'accessibleToggleAction',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'timerEvent', 'itemChange', 'buttonChange', 'nextCheckState',
+  'accessibilityActiveChanged', 'accessibleRole', 'accessiblePressAction',
+  'accessibleToggleAction', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,9 +92,6 @@ class QQuickAbstractButton(QQuickControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickAbstractButton::~QQuickAbstractButton()': the destructor:
     Python never removes a C++ QQuickAbstractButton.
-  - Qt's 'void QQuickAbstractButton::buttonChange(ButtonChange change)':
-    names the enum 'QQuickAbstractButton::ButtonChange', whose class cannot
-    be named here.
   - Qt's 'const QQuickAbstractButtonPrivate *QQuickAbstractButton::d_func()
     const': takes in Python what 'QQuickAbstractButtonPrivate
     *QQuickAbstractButton::d_func()' takes.
@@ -117,13 +115,21 @@ class QQuickAbstractButton(QQuickControl):
   - Qt tells when it has removed the C++ QQuickAbstractButton. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickAbstractButton that has no cute function yet,
-    'buttonChange', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickAbstractButton, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class ButtonChange(CuteNum):
+    """
+    The enum 'QQuickAbstractButton::ButtonChange' of Qt, with the 4 names Qt
+    gives in it.
+    """
+
+    ButtonCheckedChange = Kee[int](0)
+    ButtonCheckableChange = Kee[int](1)
+    ButtonPressedChanged = Kee[int](2)
+    ButtonTextChange = Kee[int](3)
 
   class Display(CuteNum):
     """
@@ -190,6 +196,17 @@ class QQuickAbstractButton(QQuickControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAbstractButton'
+  #  The signals Qt declares in QQuickAbstractButton, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'pressed', 'released', 'canceled', 'clicked', 'pressAndHold',
+      'doubleClicked', 'textChanged', 'downChanged', 'pressedChanged',
+      'checkedChanged', 'checkableChanged', 'autoExclusiveChanged',
+      'autoRepeatChanged', 'indicatorChanged', 'toggled', 'iconChanged',
+      'displayChanged', 'actionChanged', 'autoRepeatDelayChanged',
+      'autoRepeatIntervalChanged', 'pressXChanged', 'pressYChanged',
+      'implicitIndicatorWidthChanged', 'implicitIndicatorHeightChanged',
+  )
 
   #  A C++ QQuickAbstractButton Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -197,20 +214,18 @@ class QQuickAbstractButton(QQuickControl):
   __take_ritual__ = 'ritual_take_QQuickAbstractButton'
 
   #  The functions Qt calls itself that QQuickAbstractButton is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'buttonChange': (
-          'void QQuickAbstractButton::buttonChange(ButtonChange)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQuickAbstractButton is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'buttonChange': (
+          ('_ZN20QQuickAbstractButton12buttonChangeENS_12ButtonChangeE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum',
+                'QtQuickTemplates2:QQuickAbstractButton.ButtonChange'),
+           )),
+      ),
       'nextCheckState': (
           ('_ZN20QQuickAbstractButton14nextCheckStateEv',
            ('nothing', 'nothing', ''),
@@ -1392,6 +1407,30 @@ class QQuickAbstractButton(QQuickControl):
           'temChangeERKNS0_14ItemChangeDataE')
     self.uglySide.call(ritual, change.value, self._valueOf(value))
 
+  @overload(ButtonChange)
+  def buttonChange(self, change: ButtonChange) -> None:
+    """
+    Calls Qt's 'void QQuickAbstractButton::buttonChange(ButtonChange
+    change)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractbutton.html#buttonChange
+
+    Parameters
+    ----------
+
+    change : ButtonChange
+      Passed on as its number.
+    """
+    #  void QQuickAbstractButton::buttonChange(ButtonChange change)
+    ritual = (
+        'ritual_ZN20QQuickAbstractButton12buttonChangeENS_12ButtonChangeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQuickAbstractButton12buttonChangeENS_12ButtonCha'
+          'ngeE')
+    self.uglySide.call(ritual, change.value)
+
   def nextCheckState(self) -> None:
     """
     Calls Qt's 'void QQuickAbstractButton::nextCheckState()'.
@@ -1469,19 +1508,6 @@ class QQuickAbstractButton(QQuickControl):
     address = self.uglySide.call('ritual_ZN20QQuickAbstractButton6d_funcEv')
     from . import QQuickAbstractButtonPrivate
     return QQuickAbstractButtonPrivate._cuteAt(address)
-
-  @staticmethod
-  def buttonChange(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAbstractButton::buttonChange(ButtonChange change)':
-    names the enum 'QQuickAbstractButton::ButtonChange', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QQuickAbstractButton.buttonChange' has no cute function yet. Qt's "
-        "'void QQuickAbstractButton::buttonChange(ButtonChange change)': "
-        "names the enum 'QQuickAbstractButton::ButtonChange', whose class "
-        "cannot be named here.")
 
 
 #  Qt's 'QList<QQuickAbstractButton *>': the list of QQuickAbstractButton,

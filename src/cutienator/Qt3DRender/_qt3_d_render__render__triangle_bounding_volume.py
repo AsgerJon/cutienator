@@ -36,6 +36,10 @@ else:
   QMatrix4x4 = WAIT['QMatrix4x4']
   QVector3D = WAIT['QVector3D']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   """
@@ -56,19 +60,16 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   -----------
 
   Every function of Qt's Qt3DRender::Render::TriangleBoundingVolume that has
-  a ritual and that Python can call so far, 10 names in all: 'id', 'type',
-  'a', 'b', 'c', 'setA', 'setB', 'setC', 'transformed', 'transform'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::TriangleBoundingVolume that Python can read are
-  attributes, 4 in all: 'm_id', 'm_a', 'm_b', 'm_c'; see the section
-  'NAMESPACE'.
+  a ritual and that Python can call so far, 11 names in all: 'id',
+  'intersects', 'type', 'a', 'b', 'c', 'setA', 'setB', 'setC', 'transformed',
+  'transform'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's Qt3DRender::Render::TriangleBoundingVolume that Python
+  can read are attributes, 4 in all: 'm_id', 'm_a', 'm_b', 'm_c'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool Qt3DRender::Render::TriangleBoundingVolume::intersects(const
-    RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const': names
-    'Vector3D', which has no cute class yet.
   - Qt's
     'Qt3DRender::Render::TriangleBoundingVolume::~TriangleBoundingVolume()':
     the destructor: Python removes its C++
@@ -210,6 +211,47 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
         'ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume2idEv',
     )
     return Qt3DCore.QNodeId._cuteOwning(address)
+
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], int, NoneType)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, int)
+  @overload(WAIT['Qt3DRender.RayCasting.QRay3D'], NoneType, NoneType)
+  def intersects(
+      self,
+      ray: Qt3DRender.RayCasting.QRay3D,
+      q: Optional[int],
+      uvw: Optional[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    Qt3DRender::Render::TriangleBoundingVolume::intersects(const
+    RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-triangleboundingvolume.html
+
+    Parameters
+    ----------
+
+    ray : Qt3DRender.RayCasting.QRay3D
+      Passed on as a value: Qt reads the C++ Qt3DRender::RayCasting::QRay3D,
+      which stays Python's own.
+
+    q : Optional[int]
+      The address of a 'Vector3D', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    uvw : Optional[int]
+      The address of a 'Vector3D', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  bool Qt3DRender::Render::TriangleBoundingVolume::intersects(const
+    #      RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume10intersectsE'
+        'RKNS_10RayCasting6QRay3DEP9QVector3DS7_',
+        self._valueOf(ray), q, uvw,
+    )
 
   def type(self) -> Qt3DRender.RayCasting.QBoundingVolume.Type:
     """

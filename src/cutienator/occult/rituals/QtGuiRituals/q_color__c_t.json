@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGui/qcolor.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN6QColor2CTC1Ev": ["address"],
+    "ritual_ZN6QColor2CTC1Ettttt": [
+      "address", "unsigned short", "unsigned short", "unsigned short",
+      "unsigned short", "unsigned short"
+    ]
+  }
+}

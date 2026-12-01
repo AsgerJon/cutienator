@@ -50,10 +50,11 @@ class QQuickDelayButton(QQuickAbstractButton):
   -----------
 
   Every function of Qt's QQuickDelayButton that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'delay', 'setDelay',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'delay', 'setDelay',
   'progress', 'setProgress', 'transition', 'setTransition', 'activated',
-  'delayChanged', 'progressChanged', 'transitionChanged', 'nextCheckState',
-  'defaultFont'. It can be made from Python, in 1 way; see '__init__'.
+  'delayChanged', 'progressChanged', 'transitionChanged', 'buttonChange',
+  'nextCheckState', 'defaultFont', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,13 +63,9 @@ class QQuickDelayButton(QQuickAbstractButton):
     own inner workings.
   - Qt's 'int QQuickDelayButton::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickDelayButton::buttonChange(ButtonChange change)': names
-    the enum 'QQuickAbstractButton::ButtonChange', whose class cannot be
-    named here.
-  - Qt's 'QQuickDelayButtonPrivate *QQuickDelayButton::d_func()': gives
-    'QQuickDelayButtonPrivate', which has no cute class yet.
   - Qt's 'const QQuickDelayButtonPrivate *QQuickDelayButton::d_func() const':
-    gives 'QQuickDelayButtonPrivate', which has no cute class yet.
+    takes in Python what 'QQuickDelayButtonPrivate
+    *QQuickDelayButton::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -145,6 +142,11 @@ class QQuickDelayButton(QQuickAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDelayButton'
+  #  The signals Qt declares in QQuickDelayButton, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activated', 'delayChanged', 'progressChanged', 'transitionChanged',
+  )
 
   #  Fallback Variables
 
@@ -393,6 +395,30 @@ class QQuickDelayButton(QQuickAbstractButton):
     #  void QQuickDelayButton::transitionChanged()
     self.uglySide.call('ritual_ZN17QQuickDelayButton17transitionChangedEv')
 
+  @overload(QQuickAbstractButton.ButtonChange)
+  def buttonChange(self, change: QQuickAbstractButton.ButtonChange) -> None:
+    """
+    Calls Qt's 'void QQuickDelayButton::buttonChange(ButtonChange change)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdelaybutton.html#buttonChange
+
+    Parameters
+    ----------
+
+    change : QQuickAbstractButton.ButtonChange
+      Passed on as its number.
+    """
+    #  void QQuickDelayButton::buttonChange(ButtonChange change)
+    ritual = (
+        'ritual_ZN17QQuickDelayButton12buttonChangeEN20QQuickAbstractButton'
+        '12ButtonChangeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QQuickDelayButton12buttonChangeEN20QQuickAbstract'
+          'Button12ButtonChangeE')
+    self.uglySide.call(ritual, change.value)
+
   def nextCheckState(self) -> None:
     """
     Calls Qt's 'void QQuickDelayButton::nextCheckState()'.
@@ -405,3 +431,19 @@ class QQuickDelayButton(QQuickAbstractButton):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQuickDelayButton14nextCheckStateEv'
     self.uglySide.call(ritual)
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickDelayButtonPrivate *QQuickDelayButton::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdelaybutton.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickDelayButtonPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickDelayButtonPrivate *QQuickDelayButton::d_func()
+    return self.uglySide.call('ritual_ZN17QQuickDelayButton6d_funcEv')

@@ -161,6 +161,12 @@ class QQuickBorderImage(QQuickImageBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickBorderImage'
+  #  The signals Qt declares in QQuickBorderImage, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'horizontalTileModeChanged', 'verticalTileModeChanged',
+      'sourceSizeChanged',
+  )
 
   #  What C++ makes a QQuickBorderImage of, unasked, where a
   #  QQuickBorderImage is taken: the one argument of each constructor Qt does

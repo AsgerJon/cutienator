@@ -13,10 +13,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QWebEngineScript
 else:
@@ -24,6 +25,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWebEngineScript = WAIT['QWebEngineScript']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
@@ -36,18 +41,14 @@ class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebEngineScriptCollection that has a ritual and
   that Python can call so far, 8 names in all: 'isEmpty', 'count',
-  'contains', 'find', 'insert', 'remove', 'clear', 'toList'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'contains', 'find', 'insert', 'remove', 'clear', 'toList'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QWebEngineScriptCollection::~QWebEngineScriptCollection()': the
     destructor: Python never removes a C++ QWebEngineScriptCollection.
-  - Qt's 'QWebEngineScriptCollection::QWebEngineScriptCollection(
-    QWebEngineScriptCollectionPrivate *a0)': names
-    'QWebEngineScriptCollectionPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -65,9 +66,6 @@ class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWebEngineScriptCollection.
-  - Each name of Qt's QWebEngineScriptCollection that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,19 +206,33 @@ class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, collectionPrivate: Optional[int]) -> None:
     """
-    Qt's 'QWebEngineScriptCollection::QWebEngineScriptCollection(
-    QWebEngineScriptCollectionPrivate *a0)': names
-    'QWebEngineScriptCollectionPrivate', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QWebEngineScriptCollection::QWebEngineScriptCollection(
+    QWebEngineScriptCollectionPrivate *a0)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginescriptcollection.html
+
+    Parameters
+    ----------
+
+    collectionPrivate : Optional[int]
+      The address of a 'QWebEngineScriptCollectionPrivate', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
     """
-    raise NotImplementedError(
-        "'QWebEngineScriptCollection.__init__' has no cute function yet. "
-        "Qt's "
-        "'QWebEngineScriptCollection::QWebEngineScriptCollection(QWebEngineS"
-        "criptCollectionPrivate *a0)': names "
-        "'QWebEngineScriptCollectionPrivate', which has no cute class yet.")
+    #  QWebEngineScriptCollection::QWebEngineScriptCollection(
+    #      QWebEngineScriptCollectionPrivate *a0)
+    self._noteCreation(QWebEngineScriptCollection, lambda: Rituals.call(
+        'ritual_ZN26QWebEngineScriptCollectionC1EP33QWebEngineScriptCollect'
+        'ionPrivate',
+        collectionPrivate,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

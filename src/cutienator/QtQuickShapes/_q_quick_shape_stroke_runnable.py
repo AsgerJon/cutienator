@@ -98,6 +98,9 @@ class QQuickShapeStrokeRunnable(QObject, QRunnable):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeStrokeRunnable'
+  #  The signals Qt declares in QQuickShapeStrokeRunnable, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('done',)
 
   #  Qt's QQuickShapeStrokeRunnable is built on more than one class. The part
   #  of a C++ QQuickShapeStrokeRunnable that belongs to a class after the

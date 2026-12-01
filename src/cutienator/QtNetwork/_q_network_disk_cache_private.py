@@ -52,12 +52,12 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   -----------
 
   Every function of Qt's QNetworkDiskCachePrivate that has a ritual and that
-  Python can call so far, 5 names in all: 'uniqueFileName', 'cacheFileName',
-  'storeItem', 'prepareLayout', 'q_func'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QNetworkDiskCachePrivate that
-  Python can read are attributes, 4 in all: 'cacheDirectory',
-  'dataDirectory', 'maximumCacheSize', 'currentCacheSize'; see the section
-  'NAMESPACE'.
+  Python can call so far, 6 names in all: 'uniqueFileName', 'cacheFileName',
+  'removeFile', 'storeItem', 'prepareLayout', 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QNetworkDiskCachePrivate that Python can read are attributes, 4 in all:
+  'cacheDirectory', 'dataDirectory', 'maximumCacheSize', 'currentCacheSize';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,8 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 1 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  1 of the 9 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -85,8 +84,8 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
     is as in C++.
   - Python never removes the C++ QNetworkDiskCachePrivate.
   - Each name of Qt's QNetworkDiskCachePrivate that has no cute function yet,
-    'crc32', 'removeFile', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'crc32', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,6 +331,26 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def removeFile(self, file: str) -> bool:
+    """
+    Calls Qt's 'bool QNetworkDiskCachePrivate::removeFile(const QString
+    &file)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkdiskcacheprivate.html#removeFile
+
+    Parameters
+    ----------
+
+    file : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  bool QNetworkDiskCachePrivate::removeFile(const QString &file)
+    return self.uglySide.call(
+        'ritual_ZN24QNetworkDiskCachePrivate10removeFileERK7QString', file,
+    )
+
   @overload(QCacheItem)
   @overload(NoneType)
   def storeItem(self, item: Optional[QCacheItem]) -> None:
@@ -408,18 +427,3 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def removeFile(*__, **_) -> Never:
-    """
-    Qt's 'bool QNetworkDiskCachePrivate::removeFile(const QString &file)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'CACHE_POSTFIX'.
-    """
-    raise NotImplementedError(
-        "'QNetworkDiskCachePrivate.removeFile' has no cute function yet. "
-        "Qt's 'bool QNetworkDiskCachePrivate::removeFile(const QString "
-        "&file)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'CACHE_POSTFIX'.")

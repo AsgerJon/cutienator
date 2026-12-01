@@ -1,0 +1,82 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphsbars_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN16QQuickGraphsBars8BarModelC1Ev": ["address"],
+    "ritual_get_16QQuickGraphsBars8BarModel5model": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars8BarModel5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel7barItem": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars8BarModel7barItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel5coord": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars8BarModel5coord": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel11visualIndex": [
+      "int", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel11visualIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel11heightValue": [
+      "float", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel11heightValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel7texture": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars8BarModel7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel10instancing": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel10instancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel19selectionInstancing": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel19selectionInstancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel13selectedModel": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel13selectedModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel24multiSelectionInstancing": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel24multiSelectionInstancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8BarModel18multiSelectedModel": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars8BarModel18multiSelectedModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickGraphsBars__BarModel_ptr": ["address"],
+    "ritual_list_add_QQuickGraphsBars__BarModel_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickGraphsBars__BarModel_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickGraphsBars__BarModel_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickGraphsBars__BarModel_ptr": ["nothing", "address"]
+  }
+}

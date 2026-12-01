@@ -12,6 +12,7 @@ QQmlValueType binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QDynamicMetaObjectData, QHash, QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaType, QObject
 else:
@@ -55,27 +56,18 @@ class QQmlValueType(QDynamicMetaObjectData):
   -----------
 
   Every function of Qt's QQmlValueType that has a ritual and that Python can
-  call so far, 4 names in all: 'metaType', 'staticMetaObject',
-  'toDynamicMetaObject', 'objectDestroyed'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QQmlValueType that Python
-  can read are attributes, 3 in all: 'm_metaType', 'm_staticMetaObject',
-  'm_dynamicMetaObject'; see the section 'NAMESPACE'.
+  call so far, 9 names in all: 'create', 'destroy', 'construct', 'destruct',
+  'metaType', 'staticMetaObject', 'toDynamicMetaObject', 'objectDestroyed',
+  'metaCall'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QQmlValueType that Python can read are attributes, 3 in
+  all: 'm_metaType', 'm_staticMetaObject', 'm_dynamicMetaObject'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlValueType::~QQmlValueType()': the destructor: Python removes
     its C++ QQmlValueType by it, and has no other use for it.
-  - Qt's 'void *QQmlValueType::create() const': gives 'void', which has no
-    cute class yet.
-  - Qt's 'void QQmlValueType::destroy(void *gadgetPtr) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QQmlValueType::construct(void *gadgetPtr, const void *copy)
-    const': names 'void', which has no cute class yet.
-  - Qt's 'void QQmlValueType::destruct(void *gadgetPtr) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'int QQmlValueType::metaCall(QObject *obj, QMetaObject::Call type,
-    int _id, void **argv)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -89,9 +81,6 @@ class QQmlValueType(QDynamicMetaObjectData):
     is as in C++.
   - A function giving a QQmlValueType back gives a copy the ritual made for
     Python, in a new cute QQmlValueType.
-  - Each name of Qt's QQmlValueType that has no cute function yet,
-    'construct', 'create', 'destroy', 'destruct', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +161,22 @@ class QQmlValueType(QDynamicMetaObjectData):
         'ritual_get_13QQmlValueType19m_dynamicMetaObject',
     )
     return QMetaObject._cuteAt(address)
+
+  def create(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QQmlValueType::create() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#create
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QQmlValueType::create() const
+    return self.uglySide.call('ritual_ZNK13QQmlValueType6createEv')
 
   def metaType(self) -> QMetaType:
     """
@@ -370,6 +375,79 @@ class QQmlValueType(QDynamicMetaObjectData):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object)
+  def destroy(self, gadgetPtr: object) -> None:
+    """
+    Calls Qt's 'void QQmlValueType::destroy(void *gadgetPtr) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#destroy
+
+    Parameters
+    ----------
+
+    gadgetPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlValueType::destroy(void *gadgetPtr) const
+    gadgetPtr = self._memoryOf(gadgetPtr, None, True)
+    self.uglySide.call('ritual_ZNK13QQmlValueType7destroyEPv', gadgetPtr[0])
+
+  @overload(object, object)
+  def construct(self, gadgetPtr: object, copy: object) -> None:
+    """
+    Calls Qt's 'void QQmlValueType::construct(void *gadgetPtr, const void
+    *copy) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#construct
+
+    Parameters
+    ----------
+
+    gadgetPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QQmlValueType::construct(void *gadgetPtr, const void *copy) const
+    gadgetPtr = self._memoryOf(gadgetPtr, None, True)
+    copy = self._memoryOf(copy, None, False)
+    self.uglySide.call(
+        'ritual_ZNK13QQmlValueType9constructEPvPKv', gadgetPtr[0], copy[0],
+    )
+
+  @overload(object)
+  def destruct(self, gadgetPtr: object) -> None:
+    """
+    Calls Qt's 'void QQmlValueType::destruct(void *gadgetPtr) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#destruct
+
+    Parameters
+    ----------
+
+    gadgetPtr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlValueType::destruct(void *gadgetPtr) const
+    gadgetPtr = self._memoryOf(gadgetPtr, None, True)
+    self.uglySide.call('ritual_ZNK13QQmlValueType8destructEPv', gadgetPtr[0])
+
   @overload(QObject)
   @overload(NoneType)
   def toDynamicMetaObject(
@@ -425,49 +503,49 @@ class QQmlValueType(QDynamicMetaObjectData):
       ritual = 'ritual_own_ZN13QQmlValueType15objectDestroyedEP7QObject'
     self.uglySide.call(ritual, self._addressOf(a0, 'QObject'))
 
-  @staticmethod
-  def construct(*__, **_) -> Never:
+  @overload(QObject, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def metaCall(
+      self,
+      obj: Optional[QObject],
+      type: QMetaObject.Call,
+      _id: int,
+      argv: object,
+  ) -> int:
     """
-    Qt's 'void QQmlValueType::construct(void *gadgetPtr, const void *copy)
-    const': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlValueType.construct' has no cute function yet. Qt's 'void "
-        "QQmlValueType::construct(void *gadgetPtr, const void *copy) "
-        "const': names 'void', which has no cute class yet.")
+    Calls Qt's 'int QQmlValueType::metaCall(QObject *obj, QMetaObject::Call
+    type, int _id, void **argv)'.
 
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'void *QQmlValueType::create() const': gives 'void', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlValueType.create' has no cute function yet. Qt's 'void "
-        "*QQmlValueType::create() const': gives 'void', which has no cute "
-        "class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#metaCall
 
-  @staticmethod
-  def destroy(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlValueType::destroy(void *gadgetPtr) const': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlValueType.destroy' has no cute function yet. Qt's 'void "
-        "QQmlValueType::destroy(void *gadgetPtr) const': names 'void', "
-        "which has no cute class yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def destruct(*__, **_) -> Never:
+    obj : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    argv : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'void QQmlValueType::destruct(void *gadgetPtr) const': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlValueType.destruct' has no cute function yet. Qt's 'void "
-        "QQmlValueType::destruct(void *gadgetPtr) const': names 'void', "
-        "which has no cute class yet.")
+    #  int QQmlValueType::metaCall(QObject *obj, QMetaObject::Call type, int
+    #      _id, void **argv)
+    argv = self._memoryOf(argv, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN13QQmlValueType8metaCallEP7QObjectN11QMetaObject4CallEiPP'
+        'v',
+        self._addressOf(obj, 'QObject'), type.value, _id, argv[0],
+    )
 
 
 #  Qt's 'QHash<int, QQmlValueType *>': the QHash from a number to

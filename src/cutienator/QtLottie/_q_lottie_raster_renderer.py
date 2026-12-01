@@ -95,7 +95,9 @@ class QLottieRasterRenderer(QLottieRenderer):
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 leans on 'QLottieRasterRenderer.
+  2 of the 25 functions Qt declares: 2 leans on 'lcLottieQtLottieRender()',
+  which Qt's source does not mark for use from outside Qt and has no code for
+  that could be taken.
 
   What to expect
   --------------
@@ -472,26 +474,24 @@ class QLottieRasterRenderer(QLottieRenderer):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QLottieRasterRenderer::QLottieRasterRenderer(QPainter
-      *m_painter)': leans on 'QLottieRasterRenderer::render(QLottieFill
-      const&)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
-    - Qt's 'QLottieRasterRenderer::QLottieRasterRenderer(const
-      QLottieRasterRenderer &other)': leans on
-      'QLottieRasterRenderer::render(QLottieFill const&)', which Qt's source
+      *m_painter)': leans on 'lcLottieQtLottieRender()', which Qt's source
       does not mark for use from outside Qt and has no code for that could be
       taken.
+    - Qt's 'QLottieRasterRenderer::QLottieRasterRenderer(const
+      QLottieRasterRenderer &other)': leans on 'lcLottieQtLottieRender()',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QLottieRasterRenderer.__init__' has no cute function yet. Qt's "
         "'QLottieRasterRenderer::QLottieRasterRenderer(QPainter "
-        "*m_painter)': leans on 'QLottieRasterRenderer::render(QLottieFill "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken. Qt's "
+        "*m_painter)': leans on 'lcLottieQtLottieRender()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's "
         "'QLottieRasterRenderer::QLottieRasterRenderer(const "
         "QLottieRasterRenderer &other)': leans on "
-        "'QLottieRasterRenderer::render(QLottieFill const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'lcLottieQtLottieRender()', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,10 +550,13 @@ class QLottieRasterRenderer(QLottieRenderer):
     """
     #  void QLottieRasterRenderer::render(const QLottiePrecomposition
     #      &precomp)
-    self.uglySide.call(
-        'ritual_ZN21QLottieRasterRenderer6renderERK21QLottiePrecomposition',
-        self._valueOf(precomp),
-    )
+    ritual = (
+        'ritual_ZN21QLottieRasterRenderer6renderERK21QLottiePrecomposition')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QLottieRasterRenderer6renderERK21QLottiePrecompos'
+          'ition')
+    self.uglySide.call(ritual, self._valueOf(precomp))
 
   @overload(QLottieSolidLayer)
   def render(self, layer: QLottieSolidLayer) -> None:
@@ -571,10 +574,12 @@ class QLottieRasterRenderer(QLottieRenderer):
       Python's own.
     """
     #  void QLottieRasterRenderer::render(const QLottieSolidLayer &layer)
-    self.uglySide.call(
-        'ritual_ZN21QLottieRasterRenderer6renderERK17QLottieSolidLayer',
-        self._valueOf(layer),
-    )
+    ritual = 'ritual_ZN21QLottieRasterRenderer6renderERK17QLottieSolidLayer'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QLottieRasterRenderer6renderERK17QLottieSolidLaye'
+          'r')
+    self.uglySide.call(ritual, self._valueOf(layer))
 
   @overload(QLottieTextLayer)
   def render(self, layer: QLottieTextLayer) -> None:
@@ -592,10 +597,11 @@ class QLottieRasterRenderer(QLottieRenderer):
       Python's own.
     """
     #  void QLottieRasterRenderer::render(const QLottieTextLayer &layer)
-    self.uglySide.call(
-        'ritual_ZN21QLottieRasterRenderer6renderERK16QLottieTextLayer',
-        self._valueOf(layer),
-    )
+    ritual = 'ritual_ZN21QLottieRasterRenderer6renderERK16QLottieTextLayer'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QLottieRasterRenderer6renderERK16QLottieTextLayer')
+    self.uglySide.call(ritual, self._valueOf(layer))
 
   @overload(QLottieLayer)
   def render(self, layer: QLottieLayer) -> None:
@@ -696,10 +702,10 @@ class QLottieRasterRenderer(QLottieRenderer):
       Python's own.
     """
     #  void QLottieRasterRenderer::render(const QLottieRound &round)
-    self.uglySide.call(
-        'ritual_ZN21QLottieRasterRenderer6renderERK12QLottieRound',
-        self._valueOf(round),
-    )
+    ritual = 'ritual_ZN21QLottieRasterRenderer6renderERK12QLottieRound'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QLottieRasterRenderer6renderERK12QLottieRound'
+    self.uglySide.call(ritual, self._valueOf(round))
 
   @overload(QLottieFill)
   def render(self, fill: QLottieFill) -> None:

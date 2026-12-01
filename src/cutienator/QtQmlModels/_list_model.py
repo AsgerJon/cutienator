@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -21,6 +22,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from ..QtQml import QV4
 from . import ListLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,17 +50,17 @@ class ListModel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ListModel that has a ritual and that Python can call
-  so far, 6 names in all: 'updateTranslations', 'roleCount',
-  'getExistingRole', 'elementCount', 'move', 'updateCacheIndices'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  ListModel that Python can read are attributes, 2 in all: 'm_layout',
-  'm_modelCache'; see the section 'NAMESPACE'.
+  so far, 7 names in all: 'updateTranslations', 'roleCount',
+  'getExistingRole', 'getOrCreateListRole', 'elementCount', 'move',
+  'updateCacheIndices'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's ListModel that Python can read are attributes, 2
+  in all: 'm_layout', 'm_modelCache'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  20 of the 27 functions Qt declares: 8 leans on 'ListLayout; 8 leans on
-  'ListElement; 3 a template; 1 leans on 'ModelNodeMetaObject.
+  18 of the 27 functions Qt declares: 13 leans on 'ListElement; 3 a template;
+  1 leans on 'ListLayout; 1 leans on 'ModelNodeMetaObject.
 
   What to expect
   --------------
@@ -70,12 +73,11 @@ class ListModel(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ ListModel.
   - Each name of Qt's ListModel that has no cute function yet, 'append',
-    'appendElement', 'destroy', 'getListProperty', 'getOrCreateListRole',
-    'getOrCreateModelObject', 'getProperty', 'insert', 'insertElement',
-    'newElement', 'remove', 'resolveSubModel', 'set', 'setArrayLike',
-    'setArrayLikeFast', 'setExistingProperty', 'setOrCreateProperty', 'sync',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'appendElement', 'destroy', 'getListProperty', 'getOrCreateModelObject',
+    'getProperty', 'insert', 'insertElement', 'newElement', 'remove',
+    'resolveSubModel', 'set', 'setArrayLike', 'setArrayLikeFast',
+    'setExistingProperty', 'setOrCreateProperty', 'sync', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside ListModel, each a class in here as in C++,
@@ -90,6 +92,301 @@ class ListModel(CuteMixin, metaclass=MetaCute):
 
     WasJustInserted = Kee[int](0)
     IsCurrentlyUpdated = Kee[int](1)
+
+  #  The classes Qt writes inside ListModel, each a class in here as in C++.
+
+  class ElementSync(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's ListModel::ElementSync: a plain Python object
+    standing in front of one C++ ListModel::ElementSync.
+
+    C++ hands a ListModel::ElementSync around as a copy, so every C++
+    ListModel::ElementSync behind a cute one is Python's own: it is removed,
+    by the ritual named in '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's ListModel::ElementSync yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    ListModel::ElementSync that Python can read are attributes, 5 in all:
+    'src', 'target', 'srcIndex', 'targetIndex', 'changedRoles'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'ListModel::ElementSync::~ElementSync()': the destructor: Python
+      removes its C++ ListModel::ElementSync by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ ListModel::ElementSync is created at the first use, not by
+      'ListModel::ElementSync(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a ListModel::ElementSync back gives a copy the ritual
+      made for Python, in a new cute ListModel::ElementSync.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'ListModel::ElementSync'
+
+    #  Qt's '~ListModel::ElementSync()'. Naming it makes this a value class:
+    #  Python owns every C++ ListModel::ElementSync behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN9ListModel11ElementSyncD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's ListModel::ElementSync, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    src = Field()
+    target = Field()
+    srcIndex = Field()
+    targetIndex = Field()
+    changedRoles = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @src.GET
+    def _getSrc(self) -> Optional[ListElement]:
+      """
+      Reads Qt's data member 'ListElement * ListModel::ElementSync::src'.
+      """
+      #  reads the data member ListElement * ListModel::ElementSync::src
+      address = self.uglySide.call('ritual_get_9ListModel11ElementSync3src')
+      from . import ListElement
+      return ListElement._cuteAt(address)
+
+    @target.GET
+    def _getTarget(self) -> Optional[ListElement]:
+      """
+      Reads Qt's data member 'ListElement * ListModel::ElementSync::target'.
+      """
+      #  reads the data member ListElement * ListModel::ElementSync::target
+      address = self.uglySide.call(
+          'ritual_get_9ListModel11ElementSync6target',
+      )
+      from . import ListElement
+      return ListElement._cuteAt(address)
+
+    @srcIndex.GET
+    def _getSrcIndex(self) -> int:
+      """
+      Reads Qt's data member 'int ListModel::ElementSync::srcIndex'.
+      """
+      #  reads the data member int ListModel::ElementSync::srcIndex
+      return self.uglySide.call(
+          'ritual_get_9ListModel11ElementSync8srcIndex',
+      )
+
+    @targetIndex.GET
+    def _getTargetIndex(self) -> int:
+      """
+      Reads Qt's data member 'int ListModel::ElementSync::targetIndex'.
+      """
+      #  reads the data member int ListModel::ElementSync::targetIndex
+      return self.uglySide.call(
+          'ritual_get_9ListModel11ElementSync11targetIndex',
+      )
+
+    @changedRoles.GET
+    def _getChangedRoles(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      ListModel::ElementSync::changedRoles' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      ListModel::ElementSync. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<int>
+      #      ListModel::ElementSync::changedRoles
+      address = self.uglySide.call(
+          'ritual_get_9ListModel11ElementSync12changedRoles',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @src.SET
+    def _setSrc(self, value: ListElement) -> None:
+      """
+      Writes Qt's data member 'ListElement * ListModel::ElementSync::src'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import ListElement
+      if not isinstance(value, (ListElement, NoneType)):
+        raise TypeException('src', value, ListElement, NoneType)
+      #  writes the data member ListElement * ListModel::ElementSync::src
+      self.uglySide.call(
+          'ritual_set_9ListModel11ElementSync3src', self._addressOf(value),
+      )
+
+    @target.SET
+    def _setTarget(self, value: ListElement) -> None:
+      """
+      Writes Qt's data member 'ListElement * ListModel::ElementSync::target'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import ListElement
+      if not isinstance(value, (ListElement, NoneType)):
+        raise TypeException('target', value, ListElement, NoneType)
+      #  writes the data member ListElement * ListModel::ElementSync::target
+      self.uglySide.call(
+          'ritual_set_9ListModel11ElementSync6target',
+          self._addressOf(value),
+      )
+
+    @srcIndex.SET
+    def _setSrcIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int ListModel::ElementSync::srcIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('srcIndex', value, int)
+      #  writes the data member int ListModel::ElementSync::srcIndex
+      self.uglySide.call(
+          'ritual_set_9ListModel11ElementSync8srcIndex', value,
+      )
+
+    @targetIndex.SET
+    def _setTargetIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int ListModel::ElementSync::targetIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('targetIndex', value, int)
+      #  writes the data member int ListModel::ElementSync::targetIndex
+      self.uglySide.call(
+          'ritual_set_9ListModel11ElementSync11targetIndex', value,
+      )
+
+    @changedRoles.SET
+    def _setChangedRoles(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      ListModel::ElementSync::changedRoles'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('changedRoles', value, QList[int])
+      #  writes the data member QList<int>
+      #      ListModel::ElementSync::changedRoles
+      self.uglySide.call(
+          'ritual_set_9ListModel11ElementSync12changedRoles',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ElementSync:
+      """
+      Gives a new ListModel::ElementSync made by Qt's copy constructor: a C++
+      ListModel::ElementSync of its own, which Python owns, holding what this
+      one holds.
+      """
+      return ListModel.ElementSync(self)
+
+    def __deepcopy__(self, memo: dict) -> ElementSync:
+      """As '__copy__': C++ copies a ListModel::ElementSync whole."""
+      return ListModel.ElementSync(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'ListModel::ElementSync::ElementSync()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/listmodel-elementsync.html#ElementSync
+      """
+      #  ListModel::ElementSync::ElementSync()
+      self._noteCreation(ListModel.ElementSync, lambda: Rituals.call(
+          'ritual_ZN9ListModel11ElementSyncC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: ListModel.ElementSync) -> None:
+      """
+      Notes what was given, for Qt's
+      'ListModel::ElementSync::ElementSync(const ListModel::ElementSync
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/listmodel-elementsync.html#ElementSync
+
+      Parameters
+      ----------
+
+      other : ListModel.ElementSync
+        Passed on as a value: Qt reads the C++ ListModel::ElementSync, which
+        stays Python's own.
+      """
+      #  ListModel::ElementSync::ElementSync(const ListModel::ElementSync
+      #      &other)
+      self._noteCreation(ListModel.ElementSync, lambda: Rituals.call(
+          'ritual_ZN9ListModel11ElementSyncC1ERKS0_', self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +473,40 @@ class ListModel(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK9ListModel15getExistingRoleEi', index,
     )
     return ListLayout.Role._cuteOwning(address)
+
+  @overload(WAIT['QV4.String'])
+  @overload(NoneType)
+  def getExistingRole(
+      self,
+      key: Optional[QV4.String],
+  ) -> Optional[ListLayout.Role]:
+    """
+    Calls Qt's 'const ListLayout::Role
+    *ListModel::getExistingRole(QV4::String *key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/listmodel.html#getExistingRole
+
+    Parameters
+    ----------
+
+    key : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[ListLayout.Role]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const ListLayout::Role *ListModel::getExistingRole(QV4::String *key)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK9ListModel15getExistingRoleEPN3QV46StringE',
+        self._addressOf(key),
+    )
+    return ListLayout.Role._cuteAt(address)
 
   def elementCount(self) -> int:
     """
@@ -290,6 +621,34 @@ class ListModel(CuteMixin, metaclass=MetaCute):
     #  void ListModel::updateTranslations()
     self.uglySide.call('ritual_ZN9ListModel18updateTranslationsEv')
 
+  @overload(str)
+  def getOrCreateListRole(self, name: str) -> ListLayout.Role:
+    """
+    Calls Qt's 'const ListLayout::Role &ListModel::getOrCreateListRole(const
+    QString &name)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/listmodel.html#getOrCreateListRole
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    ListLayout.Role
+      A new cute ListLayout::Role around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const ListLayout::Role &ListModel::getOrCreateListRole(const QString
+    #      &name)
+    address = self.uglySide.call(
+        'ritual_ZN9ListModel19getOrCreateListRoleERK7QString', name,
+    )
+    return ListLayout.Role._cuteOwning(address)
+
   @overload(int, int, int)
   def move(self, from_: int, to: int, n: int) -> None:
     """
@@ -339,15 +698,15 @@ class ListModel(CuteMixin, metaclass=MetaCute):
   def append(*__, **_) -> Never:
     """
     Qt's 'int ListModel::append(QV4::Object *object)': leans on
-    'ListLayout::getRoleOrCreate(QV4::String*, ListLayout::Role::DataType)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'ListElement::setVariantMapProperty(ListLayout::Role const&,
+    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListModel.append' has no cute function yet. Qt's 'int "
         "ListModel::append(QV4::Object *object)': leans on "
-        "'ListLayout::getRoleOrCreate(QV4::String*, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
+        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
+        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
@@ -392,22 +751,6 @@ class ListModel(CuteMixin, metaclass=MetaCute):
         "code for that could be taken.")
 
   @staticmethod
-  def getOrCreateListRole(*__, **_) -> Never:
-    """
-    Qt's 'const ListLayout::Role &ListModel::getOrCreateListRole(const
-    QString &name)': leans on 'ListLayout::getRoleOrCreate(QString const&,
-    ListLayout::Role::DataType)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'ListModel.getOrCreateListRole' has no cute function yet. Qt's "
-        "'const ListLayout::Role &ListModel::getOrCreateListRole(const "
-        "QString &name)': leans on 'ListLayout::getRoleOrCreate(QString "
-        "const&, ListLayout::Role::DataType)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
   def getOrCreateModelObject(*__, **_) -> Never:
     """
     Qt's 'QObject *ListModel::getOrCreateModelObject(QQmlListModel *model,
@@ -429,31 +772,29 @@ class ListModel(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QVariant ListModel::getProperty(int elementIndex, int roleIndex,
     const QQmlListModel *owner, QV4::ExecutionEngine *eng)': leans on
-    'ListElement::getProperty(ListLayout::Role const&, QQmlListModel const*,
-    QV4::ExecutionEngine*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    'ListElement::ListElement()', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListModel.getProperty' has no cute function yet. Qt's 'QVariant "
         "ListModel::getProperty(int elementIndex, int roleIndex, const "
         "QQmlListModel *owner, QV4::ExecutionEngine *eng)': leans on "
-        "'ListElement::getProperty(ListLayout::Role const&, QQmlListModel "
-        "const*, QV4::ExecutionEngine*)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'ListElement::ListElement()', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def insert(*__, **_) -> Never:
     """
     Qt's 'void ListModel::insert(int elementIndex, QV4::Object *object)':
-    leans on 'ListLayout::getRoleOrCreate(QV4::String*,
-    ListLayout::Role::DataType)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    leans on 'ListElement::setVariantMapProperty(ListLayout::Role const&,
+    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListModel.insert' has no cute function yet. Qt's 'void "
         "ListModel::insert(int elementIndex, QV4::Object *object)': leans "
-        "on 'ListLayout::getRoleOrCreate(QV4::String*, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
+        "on 'ListElement::setVariantMapProperty(ListLayout::Role const&, "
+        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
@@ -512,25 +853,26 @@ class ListModel(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'void ListModel::set(int elementIndex, QV4::Object *object,
       QList<int> *roles)': leans on
-      'ListLayout::getRoleOrCreate(QV4::String*,
-      ListLayout::Role::DataType)', which Qt's source does not mark for use
+      'ListElement::setVariantMapProperty(ListLayout::Role const&,
+      QMap<QString, QVariant>*)', which Qt's source does not mark for use
       from outside Qt and has no code for that could be taken.
     - Qt's 'void ListModel::set(int elementIndex, QV4::Object *object,
       SetElement reason)': leans on
-      'ListLayout::getRoleOrCreate(QV4::String*,
-      ListLayout::Role::DataType)', which Qt's source does not mark for use
+      'ListElement::setVariantMapProperty(ListLayout::Role const&,
+      QMap<QString, QVariant>*)', which Qt's source does not mark for use
       from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListModel.set' has no cute function yet. Qt's 'void "
         "ListModel::set(int elementIndex, QV4::Object *object, QList<int> "
-        "*roles)': leans on 'ListLayout::getRoleOrCreate(QV4::String*, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
+        "*roles)': leans on "
+        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
+        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken. Qt's "
         "'void ListModel::set(int elementIndex, QV4::Object *object, "
         "SetElement reason)': leans on "
-        "'ListLayout::getRoleOrCreate(QV4::String*, "
-        "ListLayout::Role::DataType)', which Qt's source does not mark for "
+        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
+        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
@@ -560,17 +902,17 @@ class ListModel(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'int ListModel::setExistingProperty(int uid, const QString &key,
     const QV4::Value &data, QV4::ExecutionEngine *eng)': leans on
-    'ListLayout::getExistingRole(QString const&) const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'ListElement::setVariantMapProperty(ListLayout::Role const&,
+    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListModel.setExistingProperty' has no cute function yet. Qt's "
         "'int ListModel::setExistingProperty(int uid, const QString &key, "
         "const QV4::Value &data, QV4::ExecutionEngine *eng)': leans on "
-        "'ListLayout::getExistingRole(QString const&) const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
+        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setOrCreateProperty(*__, **_) -> Never:
@@ -593,13 +935,13 @@ class ListModel(CuteMixin, metaclass=MetaCute):
   def sync(*__, **_) -> Never:
     """
     Qt's 'bool ListModel::sync(ListModel *src, ListModel *target)': leans on
-    'ListElement::getProperty(ListLayout::Role const&, QQmlListModel const*,
-    QV4::ExecutionEngine*)', which Qt's source does not mark for use from
+    'ListElement::setVariantMapProperty(ListLayout::Role const&,
+    QMap<QString, QVariant>*)', which Qt's source does not mark for use from
     outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ListModel.sync' has no cute function yet. Qt's 'bool "
         "ListModel::sync(ListModel *src, ListModel *target)': leans on "
-        "'ListElement::getProperty(ListLayout::Role const&, QQmlListModel "
-        "const*, QV4::ExecutionEngine*)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'ListElement::setVariantMapProperty(ListLayout::Role const&, "
+        "QMap<QString, QVariant>*)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")

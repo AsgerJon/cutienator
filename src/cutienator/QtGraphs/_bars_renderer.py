@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -120,6 +120,270 @@ class BarsRenderer(QQuickItem):
 
   #  The classes Qt writes inside BarsRenderer, each a class in here as in
   #  C++.
+
+  class BarSelectionRect(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's BarsRenderer::BarSelectionRect: a plain Python
+    object standing in front of one C++ BarsRenderer::BarSelectionRect.
+
+    C++ hands a BarsRenderer::BarSelectionRect around as a copy, so every C++
+    BarsRenderer::BarSelectionRect behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's BarsRenderer::BarSelectionRect yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    BarsRenderer::BarSelectionRect that Python can read are attributes, 3 in
+    all: 'series', 'barSet', 'rects'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'BarsRenderer::BarSelectionRect::~BarSelectionRect()': the
+      destructor: Python removes its C++ BarsRenderer::BarSelectionRect by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ BarsRenderer::BarSelectionRect is created at the first use, not
+      by 'BarsRenderer::BarSelectionRect(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a BarsRenderer::BarSelectionRect back gives a copy
+      the ritual made for Python, in a new cute
+      BarsRenderer::BarSelectionRect.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'BarsRenderer::BarSelectionRect'
+
+    #  Qt's '~BarsRenderer::BarSelectionRect()'. Naming it makes this a value
+    #  class: Python owns every C++ BarsRenderer::BarSelectionRect behind a
+    #  cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN12BarsRenderer16BarSelectionRectD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's BarsRenderer::BarSelectionRect, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    barSet = Field()
+    rects = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.GET
+    def _getSeries(self) -> Optional[QBarSeries]:
+      """
+      Reads Qt's data member 'QBarSeries *
+      BarsRenderer::BarSelectionRect::series'.
+      """
+      #  reads the data member QBarSeries *
+      #      BarsRenderer::BarSelectionRect::series
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer16BarSelectionRect6series',
+      )
+      from . import QBarSeries
+      return QBarSeries._cuteAt(address)
+
+    @barSet.GET
+    def _getBarSet(self) -> Optional[QBarSet]:
+      """
+      Reads Qt's data member 'QBarSet *
+      BarsRenderer::BarSelectionRect::barSet'.
+      """
+      #  reads the data member QBarSet *
+      #      BarsRenderer::BarSelectionRect::barSet
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer16BarSelectionRect6barSet',
+      )
+      from . import QBarSet
+      return QBarSet._cuteAt(address)
+
+    @rects.GET
+    def _getRects(self) -> QList[QRectF]:
+      """
+      Reads Qt's data member 'QList<QRectF>
+      BarsRenderer::BarSelectionRect::rects' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      BarsRenderer::BarSelectionRect. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QRectF>
+      #      BarsRenderer::BarSelectionRect::rects
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer16BarSelectionRect5rects',
+      )
+      from ..QtCore import QRectF
+      return QList[QRectF]._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QBarSeries) -> None:
+      """
+      Writes Qt's data member 'QBarSeries *
+      BarsRenderer::BarSelectionRect::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBarSeries
+      if not isinstance(value, (QBarSeries, NoneType)):
+        raise TypeException('series', value, QBarSeries, NoneType)
+      #  writes the data member QBarSeries *
+      #      BarsRenderer::BarSelectionRect::series
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer16BarSelectionRect6series',
+          self._addressOf(value),
+      )
+
+    @barSet.SET
+    def _setBarSet(self, value: QBarSet) -> None:
+      """
+      Writes Qt's data member 'QBarSet *
+      BarsRenderer::BarSelectionRect::barSet'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBarSet
+      if not isinstance(value, (QBarSet, NoneType)):
+        raise TypeException('barSet', value, QBarSet, NoneType)
+      #  writes the data member QBarSet *
+      #      BarsRenderer::BarSelectionRect::barSet
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer16BarSelectionRect6barSet',
+          self._addressOf(value),
+      )
+
+    @rects.SET
+    def _setRects(self, value: QList[QRectF]) -> None:
+      """
+      Writes Qt's data member 'QList<QRectF>
+      BarsRenderer::BarSelectionRect::rects'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if isinstance(value, (list, tuple)):
+        value = QList[QRectF](value)
+      if not isinstance(value, QList[QRectF]):
+        raise TypeException('rects', value, QList[QRectF])
+      #  writes the data member QList<QRectF>
+      #      BarsRenderer::BarSelectionRect::rects
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer16BarSelectionRect5rects',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BarSelectionRect:
+      """
+      Gives a new BarsRenderer::BarSelectionRect made by Qt's copy
+      constructor: a C++ BarsRenderer::BarSelectionRect of its own, which
+      Python owns, holding what this one holds.
+      """
+      return BarsRenderer.BarSelectionRect(self)
+
+    def __deepcopy__(self, memo: dict) -> BarSelectionRect:
+      """As '__copy__': C++ copies a BarsRenderer::BarSelectionRect whole."""
+      return BarsRenderer.BarSelectionRect(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'BarsRenderer::BarSelectionRect::BarSelectionRect()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/barsrenderer-barselectionrect.html
+      """
+      #  BarsRenderer::BarSelectionRect::BarSelectionRect()
+      self._noteCreation(BarsRenderer.BarSelectionRect, lambda: Rituals.call(
+          'ritual_ZN12BarsRenderer16BarSelectionRectC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: BarsRenderer.BarSelectionRect) -> None:
+      """
+      Notes what was given, for Qt's
+      'BarsRenderer::BarSelectionRect::BarSelectionRect(const
+      BarsRenderer::BarSelectionRect &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/barsrenderer-barselectionrect.html
+
+      Parameters
+      ----------
+
+      other : BarsRenderer.BarSelectionRect
+        Passed on as a value: Qt reads the C++
+        BarsRenderer::BarSelectionRect, which stays Python's own.
+      """
+      #  BarsRenderer::BarSelectionRect::BarSelectionRect(const
+      #      BarsRenderer::BarSelectionRect &other)
+      self._noteCreation(BarsRenderer.BarSelectionRect, lambda: Rituals.call(
+          'ritual_ZN12BarsRenderer16BarSelectionRectC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   class BarSeriesData(CuteMixin, metaclass=MetaCute):
     """
@@ -1207,7 +1471,7 @@ class BarsRenderer(QQuickItem):
     qsizetype setCount, qsizetype valuesPerSet, int barSeriesIndex, int
     barSeriesCount)': Qt's library has no name for it, and its code in Qt's
     source does not compile apart from its file: use of undeclared identifier
-    'calculateCategoryTotalValues'.
+    'QGraphs2DBarsRendererUpdateupdateHorizontalBars_entry'.
     """
     raise NotImplementedError(
         "'BarsRenderer.updateHorizontalBars' has no cute function yet. Qt's "
@@ -1215,7 +1479,8 @@ class BarsRenderer(QQuickItem):
         "qsizetype setCount, qsizetype valuesPerSet, int barSeriesIndex, "
         "int barSeriesCount)': Qt's library has no name for it, and its "
         "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'calculateCategoryTotalValues'.")
+        "undeclared identifier "
+        "'QGraphs2DBarsRendererUpdateupdateHorizontalBars_entry'.")
 
   @staticmethod
   def updateValueLabels(*__, **_) -> Never:

@@ -156,6 +156,13 @@ class QPlaceManagerEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlaceManagerEngine'
+  #  The signals Qt declares in QPlaceManagerEngine, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'finished', 'errorOccurred', 'placeAdded', 'placeUpdated',
+      'placeRemoved', 'categoryAdded', 'categoryUpdated', 'categoryRemoved',
+      'dataChanged',
+  )
 
   #  A C++ QPlaceManagerEngine Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

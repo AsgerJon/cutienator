@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QQuickEyeDropperEventFilter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint
   from . import QQuickColorDialogImpl, QQuickColorDialogImplAttached
@@ -51,12 +51,13 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickColorDialogImplPrivate that has a ritual and
-  that Python can call so far, 7 names in all: 'q_func', 'get',
+  that Python can call so far, 8 names in all: 'q_func', 'get',
   'attachedOrWarn', 'handleClick', 'eyeDropperEnter', 'eyeDropperLeave',
-  'alphaSliderMoved'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQuickColorDialogImplPrivate that Python can read
-  are attributes, 5 in all: 'm_hsva', 'm_eyeDropperPreviousColor',
-  'm_eyeDropperMode', 'm_showAlpha', 'm_hsl'; see the section 'NAMESPACE'.
+  'eyeDropperPointerMoved', 'alphaSliderMoved'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  QQuickColorDialogImplPrivate that Python can read are attributes, 5 in all:
+  'm_hsva', 'm_eyeDropperPreviousColor', 'm_eyeDropperMode', 'm_showAlpha',
+  'm_hsl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,12 +67,6 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     *QQuickColorDialogImplPrivate::q_func()' takes.
   - Qt's 'QQuickColorDialogImplPrivate::~QQuickColorDialogImplPrivate()': the
     destructor: Python never removes a C++ QQuickColorDialogImplPrivate.
-
-  What has no ritual
-  ------------------
-
-  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -84,9 +79,6 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickColorDialogImplPrivate.
-  - Each name of Qt's QQuickColorDialogImplPrivate that has no cute function
-    yet, 'eyeDropperPointerMoved', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,6 +462,30 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
         self._valueOf(pos), actionOnLeave.value,
     )
 
+  @overload(QPoint)
+  def eyeDropperPointerMoved(self, pos: QPoint) -> None:
+    """
+    Calls Qt's 'void
+    QQuickColorDialogImplPrivate::eyeDropperPointerMoved(const QPoint &pos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcolordialogimplprivate.html
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+    """
+    #  void QQuickColorDialogImplPrivate::eyeDropperPointerMoved(const QPoint
+    #      &pos)
+    self.uglySide.call(
+        'ritual_ZN28QQuickColorDialogImplPrivate22eyeDropperPointerMovedERK'
+        '6QPoint',
+        self._valueOf(pos),
+    )
+
   def alphaSliderMoved(self) -> None:
     """
     Calls Qt's 'void QQuickColorDialogImplPrivate::alphaSliderMoved()'.
@@ -481,19 +497,3 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN28QQuickColorDialogImplPrivate16alphaSliderMovedEv',
     )
-
-  @staticmethod
-  def eyeDropperPointerMoved(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickColorDialogImplPrivate::eyeDropperPointerMoved(const
-    QPoint &pos)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'grabScreenColor'.
-    """
-    raise NotImplementedError(
-        "'QQuickColorDialogImplPrivate.eyeDropperPointerMoved' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickColorDialogImplPrivate::eyeDropperPointerMoved(const QPoint "
-        "&pos)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'grabScreenColor'.")

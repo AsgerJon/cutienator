@@ -12,20 +12,26 @@ QIconvCodec binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QChar
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,22 +50,16 @@ class QIconvCodec(QTextCodec):
   -----------
 
   Every function of Qt's QIconvCodec that has a ritual and that Python can
-  call so far, 3 names in all: 'name', 'mibEnum', 'init'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QIconvCodec that
-  Python can read are attributes, 1 in all: 'utf16Codec'; see the section
-  'NAMESPACE'.
+  call so far, 5 names in all: 'convertToUnicode', 'convertFromUnicode',
+  'name', 'mibEnum', 'init'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QIconvCodec that Python can read are
+  attributes, 1 in all: 'utf16Codec'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QIconvCodec::~QIconvCodec()': the destructor: Python never removes
     a C++ QIconvCodec.
-  - Qt's 'QString QIconvCodec::convertToUnicode(const char *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
-  - Qt's 'QByteArray QIconvCodec::convertFromUnicode(const QChar *a0, int a1,
-    ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
-    no cute class yet.
   - Qt's 'iconv_t QIconvCodec::createIconv_t(const char *to, const char
     *from) const': gives a type Python has no way to take yet.
 
@@ -91,22 +91,20 @@ class QIconvCodec(QTextCodec):
     -----------
 
     Every function of Qt's QIconvCodec::IconvState that has a ritual and that
-    Python can call so far, 1 name in all: 'saveChars'. None can be made from
-    Python: one comes out of a function of another class that gives one back.
-    The data members of Qt's QIconvCodec::IconvState that Python can read are
-    attributes, 1 in all: 'bufferLen'; see the section 'NAMESPACE'.
+    Python can call so far, 1 name in all: 'saveChars'. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QIconvCodec::IconvState that Python can read are attributes, 3 in all:
+    'buffer', 'bufferLen', 'cd'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QIconvCodec::IconvState::IconvState(iconv_t x)': names 'void',
-      which has no cute class yet.
     - Qt's 'QIconvCodec::IconvState::~IconvState()': the destructor: Python
       never removes a C++ QIconvCodec::IconvState.
-    - Qt's 'reads the data member char * QIconvCodec::IconvState::buffer':
-      gives 'char', which has no cute class yet.
-    - Qt's 'reads the data member iconv_t QIconvCodec::IconvState::cd': gives
-      'iconv_t', which has no cute class yet.
+    - Qt's 'writes the data member char * QIconvCodec::IconvState::buffer': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member iconv_t QIconvCodec::IconvState::cd': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -119,9 +117,6 @@ class QIconvCodec(QTextCodec):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QIconvCodec::IconvState.
-    - Each name of Qt's QIconvCodec::IconvState that has no cute function
-      yet, '__init__', holds a function that raises 'NotImplementedError',
-      and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,13 +142,25 @@ class QIconvCodec(QTextCodec):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    buffer = Field()
     bufferLen = Field()
+    cd = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buffer.GET
+    def _getBuffer(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'char * QIconvCodec::IconvState::buffer'.
+      """
+      #  reads the data member char * QIconvCodec::IconvState::buffer
+      return self.uglySide.call(
+          'ritual_get_11QIconvCodec10IconvState6buffer',
+      )
 
     @bufferLen.GET
     def _getBufferLen(self) -> int:
@@ -164,6 +171,14 @@ class QIconvCodec(QTextCodec):
       return self.uglySide.call(
           'ritual_get_11QIconvCodec10IconvState9bufferLen',
       )
+
+    @cd.GET
+    def _getCd(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'iconv_t QIconvCodec::IconvState::cd'.
+      """
+      #  reads the data member iconv_t QIconvCodec::IconvState::cd
+      return self.uglySide.call('ritual_get_11QIconvCodec10IconvState2cd')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,16 +209,31 @@ class QIconvCodec(QTextCodec):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(object)
+    def __init__(self, x: object) -> None:
       """
-      Qt's 'QIconvCodec::IconvState::IconvState(iconv_t x)': names 'void',
-      which has no cute class yet.
+      Notes what was given, for Qt's
+      'QIconvCodec::IconvState::IconvState(iconv_t x)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiconvcodec-iconvstate.html#IconvState
+
+      Parameters
+      ----------
+
+      x : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
       """
-      raise NotImplementedError(
-          "'QIconvCodec.IconvState.__init__' has no cute function yet. Qt's "
-          "'QIconvCodec::IconvState::IconvState(iconv_t x)': names 'void', "
-          "which has no cute class yet.")
+      #  QIconvCodec::IconvState::IconvState(iconv_t x)
+      x = self._memoryOf(x, None, True)
+      self._noteCreation(QIconvCodec.IconvState, lambda: Rituals.call(
+          'ritual_ZN11QIconvCodec10IconvStateC1EPv', x[0],
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +323,92 @@ class QIconvCodec(QTextCodec):
     #  reads the data member QTextCodec * QIconvCodec::utf16Codec
     address = self.uglySide.call('ritual_get_11QIconvCodec10utf16Codec')
     return QTextCodec._cuteAt(address)
+
+  @overload(bytes, int)
+  @overload(bytes, NoneType)
+  def convertToUnicode(self, chars: bytes, convState: Optional[int]) -> str:
+    """
+    Calls Qt's 'QString QIconvCodec::convertToUnicode(const char *a0, int a1,
+    ConverterState *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconvcodec.html#convertToUnicode
+
+    Parameters
+    ----------
+
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    convState : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QIconvCodec::convertToUnicode(const char *a0, int a1,
+    #      ConverterState *a2) const
+    return self.uglySide.call(
+        'ritual_ZNK11QIconvCodec16convertToUnicodeEPKciPN20QStringConverter'
+        'Base5StateE',
+        chars, len(chars), convState,
+    )
+
+  @overload(QChar, int, int)
+  @overload(QChar, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def convertFromUnicode(
+      self,
+      uc: Optional[QChar],
+      len: int,
+      convState: Optional[int],
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QIconvCodec::convertFromUnicode(const QChar *a0,
+    int a1, ConverterState *a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qiconvcodec.html#convertFromUnicode
+
+    Parameters
+    ----------
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    convState : Optional[int]
+      The address of a 'QTextCodec::ConverterState', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QIconvCodec::convertFromUnicode(const QChar *a0, int a1,
+    #      ConverterState *a2) const
+    ritual = (
+        'ritual_ZNK11QIconvCodec18convertFromUnicodeEPK5QChariPN20QStringCo'
+        'nverterBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QIconvCodec18convertFromUnicodeEPK5QChariPN20QSt'
+          'ringConverterBase5StateE')
+    address = self.uglySide.call(ritual, self._addressOf(uc), len, convState)
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def name(self) -> QByteArray:
     """

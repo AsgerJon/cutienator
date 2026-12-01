@@ -20,16 +20,19 @@ from ..QtCore import QList, QStringList
 from . import QFont, QFontDatabasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray
-  from . import QFontEngine, QFontEngineMulti, QSupportedWritingSystems
+  from . import QFontDef, QFontEngine, QFontEngineMulti
+  from . import QSupportedWritingSystems
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QFontDef = WAIT['QFontDef']
   QFontEngine = WAIT['QFontEngine']
+  QSupportedWritingSystems = WAIT['QSupportedWritingSystems']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,14 +52,14 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformFontDatabase that has a ritual and that
-  Python can call so far, 22 names in all: 'populateFontDatabase',
+  Python can call so far, 24 names in all: 'populateFontDatabase',
   'populateFamilyAliases', 'populateFamily', 'invalidate',
   'fallbacksForFamily', 'addApplicationFont', 'fontEngine',
-  'fontEngineMulti', 'fontDir', 'defaultFont', 'isPrivateFontFamily',
-  'resolveFontFamilyAlias', 'fontsAlwaysScalable', 'standardSizes',
-  'supportsVariableApplicationFonts', 'supportsColrv0Fonts',
+  'fontEngineMulti', 'releaseHandle', 'fontDir', 'defaultFont',
+  'isPrivateFontFamily', 'resolveFontFamilyAlias', 'fontsAlwaysScalable',
+  'standardSizes', 'supportsVariableApplicationFonts', 'supportsColrv0Fonts',
   'writingSystemsFromTrueTypeBits', 'writingSystemsFromOS2Table',
-  'registerFontFamily', 'registerAliasToFontFamily',
+  'registerFont', 'registerFontFamily', 'registerAliasToFontFamily',
   'repopulateFontDatabase', 'isFamilyPopulated'. It can be made from Python,
   in 2 ways; see '__init__'.
 
@@ -66,16 +69,6 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlatformFontDatabase::~QPlatformFontDatabase()': the destructor:
     Python removes its C++ QPlatformFontDatabase by it, and has no other use
     for it.
-  - Qt's 'QFontEngine *QPlatformFontDatabase::fontEngine(const QFontDef
-    &fontDef, void *handle)': names 'void', which has no cute class yet.
-  - Qt's 'void QPlatformFontDatabase::releaseHandle(void *handle)': names
-    'void', which has no cute class yet.
-  - Qt's 'void QPlatformFontDatabase::registerFont(const QString &familyname,
-    const QString &stylename, const QString &foundryname, QFont::Weight
-    weight, QFont::Style style, QFont::Stretch stretch, bool antialiased,
-    bool scalable, int pixelSize, bool fixedPitch, bool colorFont, const
-    QSupportedWritingSystems &writingSystems, void *handle)': names 'void',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -89,9 +82,6 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlatformFontDatabase back gives a copy the ritual
     made for Python, in a new cute QPlatformFontDatabase.
-  - Each name of Qt's QPlatformFontDatabase that has no cute function yet,
-    'registerFont', 'releaseHandle', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +157,100 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     )
     from . import QSupportedWritingSystems
     return QSupportedWritingSystems._cuteOwning(address)
+
+  @staticmethod
+  @overload(
+      str, str, str, QFont.Weight, QFont.Style, QFont.Stretch, bool, bool,
+      int, bool, bool, QSupportedWritingSystems, object,
+  )
+  def registerFont(
+      familyname: str,
+      stylename: str,
+      foundryname: str,
+      weight: QFont.Weight,
+      style: QFont.Style,
+      stretch: QFont.Stretch,
+      antialiased: bool,
+      scalable: bool,
+      pixelSize: int,
+      fixedPitch: bool,
+      colorFont: bool,
+      writingSystems: QSupportedWritingSystems,
+      handle: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformFontDatabase::registerFont(const QString
+    &familyname, const QString &stylename, const QString &foundryname,
+    QFont::Weight weight, QFont::Style style, QFont::Stretch stretch, bool
+    antialiased, bool scalable, int pixelSize, bool fixedPitch, bool
+    colorFont, const QSupportedWritingSystems &writingSystems, void
+    *handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html#registerFont
+
+    Parameters
+    ----------
+
+    familyname : str
+      Passed on as it is: a QString is made of it for the call.
+
+    stylename : str
+      Passed on as it is: a QString is made of it for the call.
+
+    foundryname : str
+      Passed on as it is: a QString is made of it for the call.
+
+    weight : QFont.Weight
+      Passed on as its number.
+
+    style : QFont.Style
+      Passed on as its number.
+
+    stretch : QFont.Stretch
+      Passed on as its number.
+
+    antialiased : bool
+      Passed on as it is.
+
+    scalable : bool
+      Passed on as it is.
+
+    pixelSize : int
+      Passed on as it is.
+
+    fixedPitch : bool
+      Passed on as it is.
+
+    colorFont : bool
+      Passed on as it is.
+
+    writingSystems : QSupportedWritingSystems
+      Passed on as a value: Qt reads the C++ QSupportedWritingSystems, which
+      stays Python's own.
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QPlatformFontDatabase::registerFont(const QString &familyname,
+    #      const QString &stylename, const QString &foundryname,
+    #      QFont::Weight weight, QFont::Style style, QFont::Stretch stretch,
+    #      bool antialiased, bool scalable, int pixelSize, bool fixedPitch,
+    #      bool colorFont, const QSupportedWritingSystems &writingSystems,
+    #      void *handle)
+    handle = CuteMixin._memoryOf(handle, None, True)
+    Rituals.call(
+        'ritual_ZN21QPlatformFontDatabase12registerFontERK7QStringS2_S2_N5Q'
+        'Font6WeightENS3_5StyleENS3_7StretchEbbibbRK24QSupportedWritingSyst'
+        'emsPv',
+        familyname, stylename, foundryname, weight.value, style.value,
+        stretch.value, antialiased, scalable, pixelSize, fixedPitch,
+        colorFont, CuteMixin._valueOf(writingSystems), handle[0],
+    )
 
   @staticmethod
   @overload(str)
@@ -861,6 +945,51 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
+  @overload(QFontDef, object)
+  def fontEngine(
+      self,
+      fontDef: QFontDef,
+      handle: object,
+  ) -> Optional[QFontEngine]:
+    """
+    Calls Qt's 'QFontEngine *QPlatformFontDatabase::fontEngine(const QFontDef
+    &fontDef, void *handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html#fontEngine
+
+    Parameters
+    ----------
+
+    fontDef : QFontDef
+      Passed on as a value: Qt reads the C++ QFontDef, which stays Python's
+      own.
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QFontEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QFontEngine *QPlatformFontDatabase::fontEngine(const QFontDef
+    #      &fontDef, void *handle)
+    handle = self._memoryOf(handle, None, True)
+    ritual = 'ritual_ZN21QPlatformFontDatabase10fontEngineERK8QFontDefPv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QPlatformFontDatabase10fontEngineERK8QFontDefPv')
+    address = self.uglySide.call(ritual, self._valueOf(fontDef), handle[0])
+    from . import QFontEngine
+    return QFontEngine._cuteAt(address)
+
   @overload(QFontEngine, QFontDatabasePrivate.ExtendedScript)
   @overload(NoneType, QFontDatabasePrivate.ExtendedScript)
   def fontEngineMulti(
@@ -908,32 +1037,27 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     from . import QFontEngineMulti
     return QFontEngineMulti._cuteAt(address)
 
-  @staticmethod
-  def registerFont(*__, **_) -> Never:
+  @overload(object)
+  def releaseHandle(self, handle: object) -> None:
     """
-    Qt's 'void QPlatformFontDatabase::registerFont(const QString &familyname,
-    const QString &stylename, const QString &foundryname, QFont::Weight
-    weight, QFont::Style style, QFont::Stretch stretch, bool antialiased,
-    bool scalable, int pixelSize, bool fixedPitch, bool colorFont, const
-    QSupportedWritingSystems &writingSystems, void *handle)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFontDatabase.registerFont' has no cute function yet. "
-        "Qt's 'void QPlatformFontDatabase::registerFont(const QString "
-        "&familyname, const QString &stylename, const QString &foundryname, "
-        "QFont::Weight weight, QFont::Style style, QFont::Stretch stretch, "
-        "bool antialiased, bool scalable, int pixelSize, bool fixedPitch, "
-        "bool colorFont, const QSupportedWritingSystems &writingSystems, "
-        "void *handle)': names 'void', which has no cute class yet.")
+    Calls Qt's 'void QPlatformFontDatabase::releaseHandle(void *handle)'.
 
-  @staticmethod
-  def releaseHandle(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html#releaseHandle
+
+    Parameters
+    ----------
+
+    handle : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'void QPlatformFontDatabase::releaseHandle(void *handle)': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFontDatabase.releaseHandle' has no cute function yet. "
-        "Qt's 'void QPlatformFontDatabase::releaseHandle(void *handle)': "
-        "names 'void', which has no cute class yet.")
+    #  void QPlatformFontDatabase::releaseHandle(void *handle)
+    handle = self._memoryOf(handle, None, True)
+    ritual = 'ritual_ZN21QPlatformFontDatabase13releaseHandleEPv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QPlatformFontDatabase13releaseHandleEPv'
+    self.uglySide.call(ritual, handle[0])

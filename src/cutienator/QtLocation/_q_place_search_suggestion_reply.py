@@ -39,9 +39,9 @@ class QPlaceSearchSuggestionReply(QPlaceReply):
   -----------
 
   Every function of Qt's QPlaceSearchSuggestionReply that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'suggestions', 'type', 'setSuggestions'. It can be made from Python, in 1
-  way; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'suggestions', 'type', 'setSuggestions', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,12 +52,10 @@ class QPlaceSearchSuggestionReply(QPlaceReply):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlaceSearchSuggestionReply::~QPlaceSearchSuggestionReply()': the
     destructor: Python never removes a C++ QPlaceSearchSuggestionReply.
-  - Qt's 'QPlaceSearchSuggestionReplyPrivate
-    *QPlaceSearchSuggestionReply::d_func()': gives
-    'QPlaceSearchSuggestionReplyPrivate', which has no cute class yet.
   - Qt's 'const QPlaceSearchSuggestionReplyPrivate
-    *QPlaceSearchSuggestionReply::d_func() const': gives
-    'QPlaceSearchSuggestionReplyPrivate', which has no cute class yet.
+    *QPlaceSearchSuggestionReply::d_func() const': takes in Python what
+    'QPlaceSearchSuggestionReplyPrivate
+    *QPlaceSearchSuggestionReply::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -303,3 +301,24 @@ class QPlaceSearchSuggestionReply(QPlaceReply):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlaceSearchSuggestionReplyPrivate
+    *QPlaceSearchSuggestionReply::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacesearchsuggestionreply.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlaceSearchSuggestionReplyPrivate *', as
+      a number; None when Qt gave back no address.
+    """
+    #  QPlaceSearchSuggestionReplyPrivate
+    #      *QPlaceSearchSuggestionReply::d_func()
+    return self.uglySide.call(
+        'ritual_ZN27QPlaceSearchSuggestionReply6d_funcEv',
+    )

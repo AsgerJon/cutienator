@@ -54,8 +54,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   Python can call so far, 5 names in all: 'supports', 'runtimeSupportCheck',
   'handle', 'cleanHandle', 'modifySemaphore'. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QSystemSemaphorePosix that
-  Python can read are attributes, 1 in all: 'createdSemaphore'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'semaphore', 'createdSemaphore';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +63,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSystemSemaphorePosix::~QSystemSemaphorePosix()': the destructor:
     Python removes its C++ QSystemSemaphorePosix by it, and has no other use
     for it.
-  - Qt's 'reads the data member sem_t * QSystemSemaphorePosix::semaphore':
-    gives 'sem_t', which has no cute class yet.
+  - Qt's 'writes the data member sem_t * QSystemSemaphorePosix::semaphore': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -142,6 +142,7 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  semaphore = Field()
   createdSemaphore = Field()
 
   #  Virtual Variables
@@ -149,6 +150,14 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @semaphore.GET
+  def _getSemaphore(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'sem_t * QSystemSemaphorePosix::semaphore'.
+    """
+    #  reads the data member sem_t * QSystemSemaphorePosix::semaphore
+    return self.uglySide.call('ritual_get_21QSystemSemaphorePosix9semaphore')
 
   @createdSemaphore.GET
   def _getCreatedSemaphore(self) -> bool:

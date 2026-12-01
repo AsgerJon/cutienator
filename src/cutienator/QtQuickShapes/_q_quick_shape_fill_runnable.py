@@ -98,6 +98,9 @@ class QQuickShapeFillRunnable(QObject, QRunnable):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeFillRunnable'
+  #  The signals Qt declares in QQuickShapeFillRunnable, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('done',)
 
   #  Qt's QQuickShapeFillRunnable is built on more than one class. The part
   #  of a C++ QQuickShapeFillRunnable that belongs to a class after the first

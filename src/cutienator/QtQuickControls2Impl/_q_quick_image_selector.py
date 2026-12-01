@@ -73,11 +73,9 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   What has no ritual
   ------------------
 
-  11 of the 30 functions Qt declares: 7 leans on 'QQuickImageSelector; 2 not
-  a gap; 1 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file; 1 leans on 'vtable for
-  QQuickImageSelector', which Qt's source does not mark for use from outside
-  Qt and has no code for that could be taken.
+  11 of the 30 functions Qt declares: 8 leans on 'QQuickImageSelector; 2 not
+  a gap; 1 leans on 'vtable for QQuickImageSelector', which Qt's source does
+  not mark for use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -110,6 +108,9 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImageSelector'
+  #  The signals Qt declares in QQuickImageSelector, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('sourceChanged',)
 
   #  Qt's QQuickImageSelector is built on more than one class. The part of a
   #  C++ QQuickImageSelector that belongs to a class after the first begins
@@ -699,13 +700,13 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   def setName(*__, **_) -> Never:
     """
     Qt's 'void QQuickImageSelector::setName(const QString &name)': leans on
-    'QQuickImageSelector::updateSource()', which Qt's source does not mark
+    'QQuickImageSelector::sourceChanged()', which Qt's source does not mark
     for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickImageSelector.setName' has no cute function yet. Qt's 'void "
         "QQuickImageSelector::setName(const QString &name)': leans on "
-        "'QQuickImageSelector::updateSource()', which Qt's source does not "
+        "'QQuickImageSelector::sourceChanged()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
 
@@ -713,13 +714,13 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   def setPath(*__, **_) -> Never:
     """
     Qt's 'void QQuickImageSelector::setPath(const QString &path)': leans on
-    'QQuickImageSelector::updateSource()', which Qt's source does not mark
+    'QQuickImageSelector::sourceChanged()', which Qt's source does not mark
     for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickImageSelector.setPath' has no cute function yet. Qt's 'void "
         "QQuickImageSelector::setPath(const QString &path)': leans on "
-        "'QQuickImageSelector::updateSource()', which Qt's source does not "
+        "'QQuickImageSelector::sourceChanged()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
 
@@ -727,13 +728,13 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   def setSeparator(*__, **_) -> Never:
     """
     Qt's 'void QQuickImageSelector::setSeparator(const QString &separator)':
-    leans on 'QQuickImageSelector::updateSource()', which Qt's source does
+    leans on 'QQuickImageSelector::sourceChanged()', which Qt's source does
     not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickImageSelector.setSeparator' has no cute function yet. Qt's "
         "'void QQuickImageSelector::setSeparator(const QString "
-        "&separator)': leans on 'QQuickImageSelector::updateSource()', "
+        "&separator)': leans on 'QQuickImageSelector::sourceChanged()', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
 
@@ -755,13 +756,13 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   def setStates(*__, **_) -> Never:
     """
     Qt's 'void QQuickImageSelector::setStates(const QVariantList &states)':
-    leans on 'QQuickImageSelector::updateSource()', which Qt's source does
+    leans on 'QQuickImageSelector::sourceChanged()', which Qt's source does
     not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickImageSelector.setStates' has no cute function yet. Qt's "
         "'void QQuickImageSelector::setStates(const QVariantList &states)': "
-        "leans on 'QQuickImageSelector::updateSource()', which Qt's source "
+        "leans on 'QQuickImageSelector::sourceChanged()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
 
@@ -769,25 +770,26 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   def setUrl(*__, **_) -> Never:
     """
     Qt's 'void QQuickImageSelector::setUrl(const QUrl &url)': leans on
-    'QQuickImageSelector::updateSource()', which Qt's source does not mark
+    'QQuickImageSelector::sourceChanged()', which Qt's source does not mark
     for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickImageSelector.setUrl' has no cute function yet. Qt's 'void "
         "QQuickImageSelector::setUrl(const QUrl &url)': leans on "
-        "'QQuickImageSelector::updateSource()', which Qt's source does not "
+        "'QQuickImageSelector::sourceChanged()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
 
   @staticmethod
   def updateSource(*__, **_) -> Never:
     """
-    Qt's 'void QQuickImageSelector::updateSource()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'cacheSize'.
+    Qt's 'void QQuickImageSelector::updateSource()': leans on
+    'QQuickImageSelector::sourceChanged()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickImageSelector.updateSource' has no cute function yet. Qt's "
-        "'void QQuickImageSelector::updateSource()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'cacheSize'.")
+        "'void QQuickImageSelector::updateSource()': leans on "
+        "'QQuickImageSelector::sourceChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")

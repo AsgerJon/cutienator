@@ -28,11 +28,12 @@ from ..Qt3DCore import Qt3DCore
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtGui import QRawFont
+  from ..QtGui import QGlyphRun, QRawFont
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGlyphRun = WAIT['QGlyphRun']
   QRawFont = WAIT['QRawFont']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,11 +55,11 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DExtras::QDistanceFieldGlyphCache that has a
-  ritual and that Python can call so far, 3 names in all: 'setRootNode',
-  'rootNode', 'fontKey'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's Qt3DExtras::QDistanceFieldGlyphCache
-  that Python can read are attributes, 1 in all: 'm_rootNode'; see the
-  section 'NAMESPACE'.
+  ritual and that Python can call so far, 6 names in all: 'setRootNode',
+  'rootNode', 'doubleGlyphResolution', 'derefGlyphs', 'derefGlyph',
+  'fontKey'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DExtras::QDistanceFieldGlyphCache that Python can read
+  are attributes, 1 in all: 'm_rootNode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +71,7 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 the
+  3 of the 12 functions Qt declares: 2 leans on 'vtable for Qt3DExtras; 1 the
   compiler refuses its ritual as it would be written here.
 
   What to expect
@@ -88,9 +88,9 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     copy the ritual made for Python, in a new cute
     Qt3DExtras::QDistanceFieldGlyphCache.
   - Each name of Qt's Qt3DExtras::QDistanceFieldGlyphCache that has no cute
-    function yet, 'derefGlyph', 'derefGlyphs', 'doubleGlyphResolution',
-    'getOrCreateDistanceFieldFont', 'refGlyph', 'refGlyphs', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'getOrCreateDistanceFieldFont', 'refGlyph', 'refGlyphs',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside Qt3DExtras::QDistanceFieldGlyphCache, each
@@ -619,54 +619,81 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def derefGlyph(*__, **_) -> Never:
+  @overload(QRawFont)
+  def doubleGlyphResolution(self, font: QRawFont) -> bool:
     """
-    Qt's 'void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyph(const
-    QRawFont &font, quint32 glyph)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: member access
-    into incomplete type 'DistanceFieldFont'.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QDistanceFieldGlyphCache.derefGlyph' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DExtras::QDistanceFieldGlyphCache::derefGlyph(const QRawFont "
-        "&font, quint32 glyph)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'DistanceFieldFont'.")
-
-  @staticmethod
-  def derefGlyphs(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(const
-    QGlyphRun &run)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: member access into
-    incomplete type 'DistanceFieldFont'.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QDistanceFieldGlyphCache.derefGlyphs' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(const QGlyphRun "
-        "&run)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'DistanceFieldFont'.")
-
-  @staticmethod
-  def doubleGlyphResolution(*__, **_) -> Never:
-    """
-    Qt's 'bool
+    Calls Qt's 'bool
     Qt3DExtras::QDistanceFieldGlyphCache::doubleGlyphResolution(const
-    QRawFont &font)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: member access into
-    incomplete type 'DistanceFieldFont'.
+    QRawFont &font)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qdistancefieldglyphcache.html
+
+    Parameters
+    ----------
+
+    font : QRawFont
+      Passed on as a value: Qt reads the C++ QRawFont, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'Qt3DExtras.QDistanceFieldGlyphCache.doubleGlyphResolution' has no "
-        "cute function yet. Qt's 'bool "
-        "Qt3DExtras::QDistanceFieldGlyphCache::doubleGlyphResolution(const "
-        "QRawFont &font)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'DistanceFieldFont'.")
+    #  bool Qt3DExtras::QDistanceFieldGlyphCache::doubleGlyphResolution(const
+    #      QRawFont &font)
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache21doubleGlyphResolu'
+        'tionERK8QRawFont',
+        self._valueOf(font),
+    )
+
+  @overload(QGlyphRun)
+  def derefGlyphs(self, run: QGlyphRun) -> None:
+    """
+    Calls Qt's 'void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(const
+    QGlyphRun &run)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qdistancefieldglyphcache.html
+
+    Parameters
+    ----------
+
+    run : QGlyphRun
+      Passed on as a value: Qt reads the C++ QGlyphRun, which stays Python's
+      own.
+    """
+    #  void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(const QGlyphRun
+    #      &run)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache11derefGlyphsERK9QG'
+        'lyphRun',
+        self._valueOf(run),
+    )
+
+  @overload(QRawFont, int)
+  def derefGlyph(self, font: QRawFont, glyph: int) -> None:
+    """
+    Calls Qt's 'void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyph(const
+    QRawFont &font, quint32 glyph)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qdistancefieldglyphcache.html
+
+    Parameters
+    ----------
+
+    font : QRawFont
+      Passed on as a value: Qt reads the C++ QRawFont, which stays Python's
+      own.
+
+    glyph : int
+      Passed on as it is.
+    """
+    #  void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyph(const QRawFont
+    #      &font, quint32 glyph)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache10derefGlyphERK8QRa'
+        'wFontj',
+        self._valueOf(font), glyph,
+    )
 
   @staticmethod
   def getOrCreateDistanceFieldFont(*__, **_) -> Never:
@@ -689,30 +716,30 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   def refGlyph(*__, **_) -> Never:
     """
     Qt's 'Glyph Qt3DExtras::QDistanceFieldGlyphCache::refGlyph(const QRawFont
-    &font, quint32 glyph)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'refAndGetGlyph'.
+    &font, quint32 glyph)': leans on 'vtable for Qt3DExtras::QTextureAtlas',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QDistanceFieldGlyphCache.refGlyph' has no cute "
         "function yet. Qt's 'Glyph "
         "Qt3DExtras::QDistanceFieldGlyphCache::refGlyph(const QRawFont "
-        "&font, quint32 glyph)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'refAndGetGlyph'.")
+        "&font, quint32 glyph)': leans on 'vtable for "
+        "Qt3DExtras::QTextureAtlas', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def refGlyphs(*__, **_) -> Never:
     """
     Qt's 'QList<Glyph> Qt3DExtras::QDistanceFieldGlyphCache::refGlyphs(const
-    QGlyphRun &run)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'refAndGetGlyph'.
+    QGlyphRun &run)': leans on 'vtable for Qt3DExtras::QTextureAtlas', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QDistanceFieldGlyphCache.refGlyphs' has no cute "
         "function yet. Qt's 'QList<Glyph> "
         "Qt3DExtras::QDistanceFieldGlyphCache::refGlyphs(const QGlyphRun "
-        "&run)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'refAndGetGlyph'.")
+        "&run)': leans on 'vtable for Qt3DExtras::QTextureAtlas', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")

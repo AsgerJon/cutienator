@@ -56,7 +56,7 @@ class QGles2GraphicsPipeline(QRhiGraphicsPipeline):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'QGles2GraphicsPipeline.
+  1 of the 4 functions Qt declares: 1 leans on 'QRhiGles2.
 
   What to expect
   --------------
@@ -277,16 +277,16 @@ class QGles2GraphicsPipeline(QRhiGraphicsPipeline):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QGles2GraphicsPipeline::QGles2GraphicsPipeline(QRhiImplementation
-    *rhi)': leans on 'QGles2GraphicsPipeline::create()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    *rhi)': leans on 'QRhiGles2::trySaveToDiskCache(unsigned int, QByteArray
+    const&)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QGles2GraphicsPipeline.__init__' has no cute function yet. Qt's "
         "'QGles2GraphicsPipeline::QGles2GraphicsPipeline(QRhiImplementation "
-        "*rhi)': leans on 'QGles2GraphicsPipeline::create()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "*rhi)': leans on 'QRhiGles2::trySaveToDiskCache(unsigned int, "
+        "QByteArray const&)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

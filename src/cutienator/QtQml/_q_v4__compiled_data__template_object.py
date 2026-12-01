@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class TemplateObject(CuteMixin, metaclass=MetaCute):
@@ -39,16 +39,13 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::TemplateObject that has a ritual
-  and that Python can call so far, 4 names in all: 'calculateSize', 'align',
-  'stringIndexAt', 'rawStringIndexAt'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  and that Python can call so far, 5 names in all: 'calculateSize', 'align',
+  'stringTable', 'stringIndexAt', 'rawStringIndexAt'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const quint32_le *QV4::CompiledData::TemplateObject::stringTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
   - Qt's 'QV4::CompiledData::TemplateObject::~TemplateObject()': the
     destructor: Python removes its C++ QV4::CompiledData::TemplateObject by
     it, and has no other use for it.
@@ -66,9 +63,6 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::CompiledData::TemplateObject back gives a copy
     the ritual made for Python, in a new cute
     QV4::CompiledData::TemplateObject.
-  - Each name of Qt's QV4::CompiledData::TemplateObject that has no cute
-    function yet, 'stringTable', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +134,27 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def stringTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::TemplateObject::stringTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-templateobject.html#stringTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::TemplateObject::stringTable()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData14TemplateObject11stringTableEv',
+    )
 
   @overload(int)
   def stringIndexAt(self, i: int) -> int:
@@ -269,17 +284,3 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def stringTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::TemplateObject::stringTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.TemplateObject.stringTable' has no cute function "
-        "yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::TemplateObject::stringTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")

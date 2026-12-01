@@ -1,0 +1,38 @@
+//  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
+//  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgperframeallocator_p.h,
+//  Qt 6.12.0. Changes made here are lost.
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgperframeallocator_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  QSSGPerFrameAllocator::FastAllocator::Slab::Slab()
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::FastAllocator::Slab *ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabC1Ev() {
+  return new QSSGPerFrameAllocator::FastAllocator::Slab();
+}
+
+//  QSSGPerFrameAllocator::FastAllocator::Slab::Slab(Slab *previous)
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::FastAllocator::Slab *ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabC1EPS1_(
+    QSSGPerFrameAllocator::FastAllocator::Slab *previous) {
+  return new QSSGPerFrameAllocator::FastAllocator::Slab(previous);
+}
+
+//  reads the data member Slab *
+//      QSSGPerFrameAllocator::FastAllocator::Slab::next
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::FastAllocator::Slab *ritual_get_21QSSGPerFrameAllocator13FastAllocator4Slab4next(
+    QSSGPerFrameAllocator::FastAllocator::Slab *self) {
+  return self->next;
+}
+
+//  writes the data member Slab *
+//      QSSGPerFrameAllocator::FastAllocator::Slab::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGPerFrameAllocator13FastAllocator4Slab4next(
+    QSSGPerFrameAllocator::FastAllocator::Slab *self,
+    QSSGPerFrameAllocator::FastAllocator::Slab *value) {
+  self->next = value;
+}

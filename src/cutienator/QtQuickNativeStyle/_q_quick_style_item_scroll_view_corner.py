@@ -17,14 +17,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from . import QQuickStyleItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QPainter
+  from . import StyleItemGeometry
   from ..QtWidgets import QStyleOptionSlider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -38,18 +40,22 @@ else:
 NoneType = type(None)
 
 
-class QQuickStyleItemScrollViewCorner(CuteMixin, metaclass=MetaCute):
+class QQuickStyleItemScrollViewCorner(QQuickStyleItem):
   """
   The cute side of Qt's QQuickStyleItemScrollViewCorner: a plain Python
   object standing in front of one C++ QQuickStyleItemScrollViewCorner.
+
+  It is built on the cute 'QQuickStyleItem', as Qt's
+  QQuickStyleItemScrollViewCorner is built on Qt's QQuickStyleItem, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQuickStyleItemScrollViewCorner that has a ritual
-  and that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'paintEvent', 'initStyleOption'. It can be made from Python, in 1 way; see
-  '__init__'.
+  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'paintEvent', 'calculateGeometry', 'initStyleOption'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +64,6 @@ class QQuickStyleItemScrollViewCorner(CuteMixin, metaclass=MetaCute):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QQuickStyleItemScrollViewCorner::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'StyleItemGeometry
-    QQuickStyleItemScrollViewCorner::calculateGeometry()': gives
-    'StyleItemGeometry', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -81,9 +84,6 @@ class QQuickStyleItemScrollViewCorner(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickStyleItemScrollViewCorner.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickStyleItemScrollViewCorner that has no cute
-    function yet, 'calculateGeometry', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +255,32 @@ class QQuickStyleItemScrollViewCorner(CuteMixin, metaclass=MetaCute):
           'ainter')
     self.uglySide.call(ritual, self._addressOf(painter))
 
+  def calculateGeometry(self) -> StyleItemGeometry:
+    """
+    Calls Qt's 'StyleItemGeometry
+    QQuickStyleItemScrollViewCorner::calculateGeometry()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleitemscrollviewcorner.html
+
+    Returns
+    -------
+
+    StyleItemGeometry
+      A new cute StyleItemGeometry around the copy Qt gave back. Python owns
+      it.
+    """
+    #  StyleItemGeometry QQuickStyleItemScrollViewCorner::calculateGeometry()
+    ritual = (
+        'ritual_ZN31QQuickStyleItemScrollViewCorner17calculateGeometryEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QQuickStyleItemScrollViewCorner17calculateGeometr'
+          'yEv')
+    address = self.uglySide.call(ritual)
+    from . import StyleItemGeometry
+    return StyleItemGeometry._cuteOwning(address)
+
   @overload(QStyleOptionSlider)
   def initStyleOption(self, styleOption: QStyleOptionSlider) -> None:
     """
@@ -279,16 +305,3 @@ class QQuickStyleItemScrollViewCorner(CuteMixin, metaclass=MetaCute):
         'C218QStyleOptionSliderE',
         self._addressOf(styleOption),
     )
-
-  @staticmethod
-  def calculateGeometry(*__, **_) -> Never:
-    """
-    Qt's 'StyleItemGeometry
-    QQuickStyleItemScrollViewCorner::calculateGeometry()': gives
-    'StyleItemGeometry', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStyleItemScrollViewCorner.calculateGeometry' has no cute "
-        "function yet. Qt's 'StyleItemGeometry "
-        "QQuickStyleItemScrollViewCorner::calculateGeometry()': gives "
-        "'StyleItemGeometry', which has no cute class yet.")

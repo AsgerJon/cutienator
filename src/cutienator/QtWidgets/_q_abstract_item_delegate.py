@@ -165,6 +165,9 @@ class QAbstractItemDelegate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemDelegate'
+  #  The signals Qt declares in QAbstractItemDelegate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('commitData', 'closeEditor', 'sizeHintChanged')
 
   #  What C++ makes a QAbstractItemDelegate of, unasked, where a
   #  QAbstractItemDelegate is taken: the one argument of each constructor Qt

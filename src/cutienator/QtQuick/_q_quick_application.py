@@ -15,8 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from ..QtQml import QQmlApplication
@@ -89,6 +90,18 @@ class QQuickApplication(QQmlApplication):
     docstring says why.
   """
 
+  #  The enums Qt writes inside QQuickApplication, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QQuickApplication::QmlIsSingleton' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +156,12 @@ class QQuickApplication(QQmlApplication):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickApplication'
+  #  The signals Qt declares in QQuickApplication, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'activeChanged', 'displayNameChanged', 'layoutDirectionChanged',
+      'stateChanged', 'screensChanged',
+  )
 
   #  A C++ QQuickApplication Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

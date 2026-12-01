@@ -201,6 +201,11 @@ class PieSliceItem(QGraphicsObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'PieSliceItem'
+  #  The signals Qt declares in PieSliceItem, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+  )
 
   #  What C++ makes a PieSliceItem of, unasked, where a PieSliceItem is
   #  taken: the one argument of each constructor Qt does not declare

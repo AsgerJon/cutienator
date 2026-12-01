@@ -43,7 +43,7 @@ class QPropertyObserver(QPropertyObserverBase):
 
   Every function of Qt's QPropertyObserver that has a ritual and that Python
   can call so far, 2 names in all: 'setSource', 'aliasedProperty'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +54,6 @@ class QPropertyObserver(QPropertyObserverBase):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPropertyObserver::~QPropertyObserver()': the destructor: Python
     never removes a C++ QPropertyObserver.
-  - Qt's 'QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -200,6 +198,30 @@ class QPropertyObserver(QPropertyObserverBase):
     self._noteCreation(QPropertyObserver, lambda: Rituals.call(
         'ritual_ZN17QPropertyObserverC1EP20QUntypedPropertyData',
         self._addressOf(aliasedPropertyPtr),
+    ))
+
+  @overload(int)
+  def __init__(self, changeHandler: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserver.html#QPropertyObserver
+
+    Parameters
+    ----------
+
+    changeHandler : Optional[int]
+      The address of a 'void (*)(QPropertyObserver *, QUntypedPropertyData
+      *)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+    """
+    #  QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)
+    self._noteCreation(QPropertyObserver, lambda: Rituals.call(
+        'ritual_ZN17QPropertyObserverC1EPFvPS_P20QUntypedPropertyDataE',
+        changeHandler,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

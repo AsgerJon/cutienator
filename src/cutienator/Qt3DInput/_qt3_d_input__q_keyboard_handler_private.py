@@ -25,7 +25,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +45,8 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
   -----------
 
   Every function of Qt's Qt3DInput::QKeyboardHandlerPrivate that has a ritual
-  and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  and that Python can call so far, 2 names in all: 'keyEvent', 'q_func'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   Qt3DInput::QKeyboardHandlerPrivate that Python can read are attributes, 2
   in all: 'm_keyboardDevice', 'm_focus'; see the section 'NAMESPACE'.
 
@@ -61,12 +61,6 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
     what 'QKeyboardHandler *Qt3DInput::QKeyboardHandlerPrivate::q_func()'
     takes.
 
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
-
   What to expect
   --------------
 
@@ -78,9 +72,6 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DInput::QKeyboardHandlerPrivate.
-  - Each name of Qt's Qt3DInput::QKeyboardHandlerPrivate that has no cute
-    function yet, 'keyEvent', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +217,30 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['Qt3DInput.QKeyEvent'])
+  @overload(NoneType)
+  def keyEvent(self, event: Optional[Qt3DInput.QKeyEvent]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QKeyboardHandlerPrivate::keyEvent(QKeyEvent
+    *event)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qkeyboardhandlerprivate.html#keyEvent
+
+    Parameters
+    ----------
+
+    event : Optional[Qt3DInput.QKeyEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DInput::QKeyboardHandlerPrivate::keyEvent(QKeyEvent *event)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput23QKeyboardHandlerPrivate8keyEventEPNS_9QKeyEve'
+        'ntE',
+        self._addressOf(event),
+    )
+
   def q_func(self) -> Optional[Qt3DInput.QKeyboardHandler]:
     """
     Calls Qt's 'QKeyboardHandler
@@ -246,19 +261,3 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
         'ritual_ZN9Qt3DInput23QKeyboardHandlerPrivate6q_funcEv',
     )
     return Qt3DInput.QKeyboardHandler._cuteAt(address)
-
-  @staticmethod
-  def keyEvent(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QKeyboardHandlerPrivate::keyEvent(QKeyEvent
-    *event)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'keyToSignal'.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QKeyboardHandlerPrivate.keyEvent' has no cute function "
-        "yet. Qt's 'void "
-        "Qt3DInput::QKeyboardHandlerPrivate::keyEvent(QKeyEvent *event)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'keyToSignal'.")

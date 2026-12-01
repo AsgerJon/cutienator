@@ -143,6 +143,9 @@ class QSplineSeries(QXYSeries):
   __qt_class__ = 'QSplineSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+  #  The signals Qt declares in QSplineSeries, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('widthChanged', 'capStyleChanged', 'optimizedChanged')
 
   #  What C++ makes a QSplineSeries of, unasked, where a QSplineSeries is
   #  taken: the one argument of each constructor Qt does not declare

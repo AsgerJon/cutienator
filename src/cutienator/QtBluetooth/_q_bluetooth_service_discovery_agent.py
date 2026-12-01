@@ -177,6 +177,11 @@ class QBluetoothServiceDiscoveryAgent(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBluetoothServiceDiscoveryAgent'
+  #  The signals Qt declares in QBluetoothServiceDiscoveryAgent, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'serviceDiscovered', 'finished', 'canceled', 'errorOccurred',
+  )
 
   #  A C++ QBluetoothServiceDiscoveryAgent Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

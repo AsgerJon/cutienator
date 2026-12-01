@@ -155,6 +155,13 @@ class QListWidget(QListView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QListWidget'
+  #  The signals Qt declares in QListWidget, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'itemPressed', 'itemClicked', 'itemDoubleClicked', 'itemActivated',
+      'itemEntered', 'itemChanged', 'currentItemChanged',
+      'currentTextChanged', 'currentRowChanged', 'itemSelectionChanged',
+  )
 
   #  A C++ QListWidget Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -137,6 +137,12 @@ class QButtonGroup(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QButtonGroup'
+  #  The signals Qt declares in QButtonGroup, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'buttonClicked', 'buttonPressed', 'buttonReleased', 'buttonToggled',
+      'idClicked', 'idPressed', 'idReleased', 'idToggled',
+  )
 
   #  A C++ QButtonGroup Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -11,12 +11,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtNetwork import QSslCertificate, QSslKey
 else:
@@ -25,6 +27,10 @@ else:
   #  see 'WAIT'.
   QSslCertificate = WAIT['QSslCertificate']
   QSslKey = WAIT['QSslKey']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
@@ -37,24 +43,20 @@ class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebEngineClientCertificateStore that has a ritual
   and that Python can call so far, 4 names in all: 'add', 'certificates',
-  'remove', 'clear'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'remove', 'clear'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QWebEngineClientCertificateStore that Python can
+  read are attributes, 1 in all: 'm_storeData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QWebEngineClientCertificateStore::QWebEngineClientCertificateStore(
-    QtWebEngineCore::ClientCertificateStoreData *storeData)': names
-    'QtWebEngineCore::ClientCertificateStoreData', which has no cute class
-    yet.
   - Qt's
     'QWebEngineClientCertificateStore::~QWebEngineClientCertificateStore()':
     the destructor: Python never removes a C++
     QWebEngineClientCertificateStore.
-  - Qt's 'reads the data member QtWebEngineCore::ClientCertificateStoreData *
-    QWebEngineClientCertificateStore::m_storeData': gives
-    'QtWebEngineCore::ClientCertificateStoreData', which has no cute class
-    yet.
+  - Qt's 'writes the data member QtWebEngineCore::ClientCertificateStoreData
+    * QWebEngineClientCertificateStore::m_storeData': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -72,9 +74,6 @@ class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWebEngineClientCertificateStore.
-  - Each name of Qt's QWebEngineClientCertificateStore that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,12 +93,30 @@ class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineClientCertificateStore, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_storeData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_storeData.GET
+  def _getM_storeData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::ClientCertificateStoreData *
+    QWebEngineClientCertificateStore::m_storeData'.
+    """
+    #  reads the data member QtWebEngineCore::ClientCertificateStoreData *
+    #      QWebEngineClientCertificateStore::m_storeData
+    return self.uglySide.call(
+        'ritual_get_32QWebEngineClientCertificateStore11m_storeData',
+    )
 
   def certificates(self) -> QList[QSslCertificate]:
     """
@@ -139,21 +156,35 @@ class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, storeData: Optional[int]) -> None:
     """
-    Qt's 'QWebEngineClientCertificateStore::QWebEngineClientCertificateStore(
-    QtWebEngineCore::ClientCertificateStoreData *storeData)': names
-    'QtWebEngineCore::ClientCertificateStoreData', which has no cute class
-    yet.
+    Notes what was given, for Qt's
+    'QWebEngineClientCertificateStore::QWebEngineClientCertificateStore(
+    QtWebEngineCore::ClientCertificateStoreData *storeData)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineclientcertificatestore.html
+
+    Parameters
+    ----------
+
+    storeData : Optional[int]
+      The address of a 'QtWebEngineCore::ClientCertificateStoreData', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
     """
-    raise NotImplementedError(
-        "'QWebEngineClientCertificateStore.__init__' has no cute function "
-        "yet. Qt's "
-        "'QWebEngineClientCertificateStore::QWebEngineClientCertificateStore"
-        "(QtWebEngineCore::ClientCertificateStoreData *storeData)': names "
-        "'QtWebEngineCore::ClientCertificateStoreData', which has no cute "
-        "class yet.")
+    #  QWebEngineClientCertificateStore::
+    #      QWebEngineClientCertificateStore(QtWebEngineCore::
+    #      ClientCertificateStoreData *storeData)
+    self._noteCreation(
+        QWebEngineClientCertificateStore, lambda: Rituals.call(
+            'ritual_ZN32QWebEngineClientCertificateStoreC1EPN15QtWebEngineC'
+            'ore26ClientCertificateStoreDataE',
+            storeData,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

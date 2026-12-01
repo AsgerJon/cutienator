@@ -181,14 +181,37 @@ class DefaultValue:
       if node is None:
         return None
       nodeKind = node.get('kind')
-    if kind in ('address', 'chars'):
+    if kind in ('address', 'chars', 'memory', 'handle'):
       if nodeKind == 'CXXNullPtrLiteralExpr':
         return dict(text='None')
       if nodeKind == 'IntegerLiteral' and node.get('value') == '0':
         return dict(text='None')
       if kind == 'address' and nodeKind == 'CallExpr':
-        return self._findCalledDefault(node, parameter)
+        return self._findCalledDefault(node, parameter, '...')
+      if kind != 'chars':
+        return None
+    if kind == 'optional':
+      #  No value, as Qt's 'std::nullopt' or 'std::optional<T>()'.
+      given = self._findGiven(node) if nodeKind in making else [node]
+      if not given:
+        return dict(text='None')
+      named = self._unwrap(given[0]) if len(given) == 1 else None
+      referenced = (named or dict()).get('referencedDecl', dict())
+      if referenced.get('name') == 'nullopt':
+        return dict(text='None')
       return None
+    if kind == 'duration':
+      #  A span of time made of the number of its steps, or of nothing.
+      given = self._findGiven(node) if nodeKind in making else [node]
+      if not given:
+        return dict(text='0')
+      number = self._findNumber(given[0]) if len(given) == 1 else None
+      if number is None or isinstance(number, bool):
+        return None
+      if parameter['annotation'] == 'float':
+        return dict(text=repr(float(number)))
+      return None if isinstance(number, float) else dict(
+          text=repr(int(number)))
     if kind == 'number':
       number = self._findNumber(node)
       if number is None:
@@ -205,10 +228,22 @@ class DefaultValue:
       if nodeKind in making and not self._findGiven(node):
         if kind == 'flags':
           return dict(text='%s()' % parameter['entry'])
-        return None
+        #  An enum made of nothing is its number 0, which may have no
+        #  name: the member 'X(0)' gives.
+        return dict(text='%s(0)' % parameter['entry'])
       #  One member, or for flags several joined with '|', as Qt's
       #  'RenderFlags(DrawWindowBackground | DrawChildren)'.
       names = self._findJoinedNames(node)
+      if names is None and kind == 'enum':
+        #  A number made the enum, as 'static_cast<Role>(-1)'.
+        number = self._findNumber(node)
+        if number is None and nodeKind in making + (
+            'CXXStaticCastExpr', 'CStyleCastExpr'):
+          given = [c for c in node.get('inner', ()) if isinstance(c, dict)]
+          number = self._findNumber(given[0]) if len(given) == 1 else None
+        if number is None or isinstance(number, (bool, float)):
+          return None
+        return dict(text='%s(%d)' % (parameter['entry'], number))
       if names is None or (len(names) > 1 and kind != 'flags'):
         return None
       record = parameter['enumGenerator'].getEnumRecord()
@@ -219,10 +254,29 @@ class DefaultValue:
       return dict(text=' | '.join(
           '%s.%s' % (parameter['entry'], words.get(name, name))
           for name in names))
-    if kind == 'text':
+    if kind in ('text', 'chars'):
       if nodeKind in making and not self._findGiven(node):
         return dict(text="''")
+      given = self._findGiven(node) if nodeKind in making else [node]
+      literal = self._unwrap(given[0]) if len(given) == 1 else None
+      if literal is not None and literal.get('kind') == 'StringLiteral':
+        written = literal.get('value', '')
+        inside = written[1:-1] if written.startswith('"') else None
+        if inside is not None and '\\' not in inside and '"' not in inside:
+          return dict(text=repr(inside))
       return None
+    if kind in ('list', 'map'):
+      #  An empty list or map, as Qt's 'QList<FormatRange>()', made anew
+      #  for each call.
+      if nodeKind in making and not self._findGiven(node):
+        return dict(text='None', made='%s()' % parameter['holder'])
+      if nodeKind == 'InitListExpr' and not self._findGiven(node):
+        return dict(text='None', made='%s()' % parameter['holder'])
+      return None
+    if kind == 'value' and nodeKind == 'CallExpr':
+      #  A value a function of its class gives, as
+      #  'QKeyCombination::fromCombined(0)'.
+      return self._findCalledDefault(node, parameter, 'None')
     if kind == 'value':
       if nodeKind not in making:
         return None
@@ -249,16 +303,25 @@ class DefaultValue:
       return dict(text='None', made=made, brings=(*brings,))
     return None
 
-  def _findCalledDefault(self, node: Record, parameter: Record) -> Any:
+  def _findCalledDefault(
+      self,
+      node: Record,
+      parameter: Record,
+      left: str,
+  ) -> Any:
     """
     Says in Python what Qt fills in for an object it gets by calling a
-    function of the class of that object with nothing handed over, as
+    function of the class of that object, called on no object, as
     'QPointingDevice::primaryPointingDevice()' for the device of a
-    'QMouseEvent'.
+    'QMouseEvent', or 'QKeyCombination::fromCombined(0)' for the key
+    of a 'QKeySequence'. What the call hands over has to be what
+    '_findMadeOf' can say: numbers, members of an enum of Qt, values
+    made of those.
 
-    None stands for no object there, so it cannot also stand for an
-    argument that was left out. '...' does: no signature takes it, so
-    it reaches the function only where the argument is left out.
+    For an address, None stands for no object there, so it cannot also
+    stand for an argument that was left out. '...' does: no signature
+    takes it, so it reaches the function only where the argument is
+    left out. For a value None does, as a value is never None.
 
     Parameters
     ----------
@@ -269,20 +332,26 @@ class DefaultValue:
     parameter : Record
       The argument as this generator has it in Python.
 
+    left : str
+      What the function finds where the argument is left out: '...'
+      for an address, 'None' for a value.
+
     Returns
     -------
 
     Optional[Record]
-      None when it cannot be said in Python: the call hands something
-      over, or the cute class of the object has no such function that
-      is called on no object and with nothing. Else 'text': '...';
-      'left': the same, what the function finds there; 'made': the
-      call in Python; 'brings': the class it is called on.
+      None when it cannot be said in Python: the call hands over what
+      '_findMadeOf' cannot say, or the cute class of the object has no
+      such function that is called on no object and takes as many
+      things. Else 'text' and 'left': what 'left' says; 'made': the
+      call in Python; 'brings': the classes it names.
     """
     inner = [c for c in node.get('inner', ()) if isinstance(c, dict)]
     if not inner:
       return None
-    if any(c.get('kind') != 'CXXDefaultArgExpr' for c in inner[1:]):
+    handed = [c for c in inner[1:] if c.get('kind') != 'CXXDefaultArgExpr']
+    parts = [self._findMadeOf(one) for one in handed]
+    if any(part is None for part in parts):
       return None
     called = self._unwrap(inner[0])
     if called is None or called.get('kind') != 'DeclRefExpr':
@@ -295,14 +364,22 @@ class DefaultValue:
     found = [
         plan for plan in generator.getWritten()
         if plan['kind'] == 'static method' and plan['name'] == name
+        and len(plan['arguments']) >= len(parts)
     ]
     if len(found) != 1:
       return None
-    for argument in found[0]['arguments']:
+    for argument in found[0]['arguments'][len(parts):]:
       if argument.get('default') is None:
         return None
-    made = '%s.%s()' % (parameter['holder'], name)
-    return dict(text='...', left='...', made=made, brings=(className,))
+    for argument, part in zip(found[0]['arguments'], parts):
+      if argument['passing']['kind'] != part['kind']:
+        return None
+    made = '%s.%s(%s)' % (
+        parameter['holder'], name, ', '.join(p['text'] for p in parts))
+    brings = [className]
+    for part in parts:
+      brings.extend(n for n in part['brings'] if n not in brings)
+    return dict(text=left, left=left, made=made, brings=(*brings,))
 
   def _findNumber(self, node: Optional[Record]) -> Any:
     """

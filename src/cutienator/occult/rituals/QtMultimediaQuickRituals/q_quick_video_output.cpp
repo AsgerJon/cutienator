@@ -1086,8 +1086,9 @@ void ritual_ZN17QQuickVideoOutput17_q_updateGeometryEv(
 //      econds> a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN17QQuickVideoOutput16setSignalBackoffESt8optionalINSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEEE(
-    const std::optional<std::chrono::nanoseconds> *a0) {
-  QQuickVideoOutput::setSignalBackoff(*a0);
+    const long long *a0) {
+  QQuickVideoOutput::setSignalBackoff(
+      a0 ? std::optional<std::chrono::nanoseconds>(std::chrono::nanoseconds(*a0)) : std::optional<std::chrono::nanoseconds>());
 }
 
 //  a Python function taken by a CuteQQuickVideoOutput, for the function

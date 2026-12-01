@@ -48,14 +48,14 @@ class QSGTexture(QObject):
   -----------
 
   Every function of Qt's QSGTexture that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 24 names in all: 'metaObject', 'tr', 'd_func',
   'comparisonKey', 'rhiTexture', 'textureSize', 'hasAlphaChannel',
   'hasMipmaps', 'normalizedTextureSubRect', 'isAtlasTexture',
   'removedFromAtlas', 'commitTextureOperations', 'setMipmapFiltering',
   'mipmapFiltering', 'setFiltering', 'filtering', 'setAnisotropyLevel',
   'anisotropyLevel', 'setHorizontalWrapMode', 'horizontalWrapMode',
-  'setVerticalWrapMode', 'verticalWrapMode', 'convertToNormalizedSourceRect'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'setVerticalWrapMode', 'verticalWrapMode', 'convertToNormalizedSourceRect',
+  'resolveInterface'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QSGTexture(QObject):
     Python what 'QSGTexturePrivate *QSGTexture::d_func()' takes.
   - Qt's 'QSGTexture::~QSGTexture()': the destructor: Python never removes a
     C++ QSGTexture.
-  - Qt's 'void *QSGTexture::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,8 +88,8 @@ class QSGTexture(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QSGTexture that has no cute function yet,
-    'nativeInterface', 'resolveInterface', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nativeInterface', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSGTexture, each a class in here as in C++,
@@ -541,6 +539,42 @@ class QSGTexture(QObject):
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QSGTexture::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QSGTexture::resolveInterface(const char *name, int revision)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK10QSGTexture16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -774,17 +808,6 @@ class QSGTexture(QObject):
         "'QSGTexture.nativeInterface' has no cute function yet. Qt's "
         "'QSGTexture::nativeInterface': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QSGTexture::resolveInterface(const char *name, int revision)
-    const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGTexture.resolveInterface' has no cute function yet. Qt's 'void "
-        "*QSGTexture::resolveInterface(const char *name, int revision) "
-        "const': gives 'void', which has no cute class yet.")
 
 
 #  Qt's 'QList<QSGTexture *>': the list of QSGTexture, which

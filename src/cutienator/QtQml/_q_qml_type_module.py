@@ -12,6 +12,7 @@ QQmlTypeModule binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -50,11 +51,11 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTypeModule that has a ritual and that Python can
-  call so far, 10 names in all: 'add', 'remove', 'lockLevel', 'setLockLevel',
+  call so far, 11 names in all: 'add', 'remove', 'lockLevel', 'setLockLevel',
   'module', 'majorVersion', 'addMinorVersion', 'minimumMinorVersion',
-  'maximumMinorVersion', 'type'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QQmlTypeModule that Python can read
-  are attributes, 5 in all: 'm_module', 'm_majorVersion',
+  'maximumMinorVersion', 'type', 'findType'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQmlTypeModule that Python
+  can read are attributes, 5 in all: 'm_module', 'm_majorVersion',
   'm_minMinorVersion', 'm_maxMinorVersion', 'm_lockLevel'; see the section
   'NAMESPACE'.
 
@@ -64,9 +65,6 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlTypeModule::walkCompositeSingletons(const
     std::function<void (const QQmlType &)> &callback) const': names
     'std::function<void (const QQmlType &)>', which has no cute class yet.
-  - Qt's 'QQmlType QQmlTypeModule::findType(const QList<QQmlTypePrivate *>
-    *types, QTypeRevision version)': names 'QList<QQmlTypePrivate *>', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -80,7 +78,7 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlTypeModule.
   - Each name of Qt's QQmlTypeModule that has no cute function yet,
-    'findType', 'walkCompositeSingletons', holds a function that raises
+    'walkCompositeSingletons', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -101,6 +99,46 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(object, QTypeRevision)
+  def findType(types: object, version: QTypeRevision) -> QQmlType:
+    """
+    Calls Qt's 'QQmlType QQmlTypeModule::findType(const QList<QQmlTypePrivate
+    *> *types, QTypeRevision version)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltypemodule.html#findType
+
+    Parameters
+    ----------
+
+    types : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    version : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QQmlType
+      A new cute QQmlType around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlType QQmlTypeModule::findType(const QList<QQmlTypePrivate *>
+    #      *types, QTypeRevision version)
+    types = CuteMixin._memoryOf(types, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN14QQmlTypeModule8findTypeEPK5QListIP15QQmlTypePrivateE13Q'
+        'TypeRevision',
+        types[0], CuteMixin._valueOf(version),
+    )
+    from . import QQmlType
+    return QQmlType._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -524,19 +562,6 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QQmlTypeModule15addMinorVersionEh', minorVersion,
     )
-
-  @staticmethod
-  def findType(*__, **_) -> Never:
-    """
-    Qt's 'QQmlType QQmlTypeModule::findType(const QList<QQmlTypePrivate *>
-    *types, QTypeRevision version)': names 'QList<QQmlTypePrivate *>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeModule.findType' has no cute function yet. Qt's 'QQmlType "
-        "QQmlTypeModule::findType(const QList<QQmlTypePrivate *> *types, "
-        "QTypeRevision version)': names 'QList<QQmlTypePrivate *>', which "
-        "has no cute class yet.")
 
   @staticmethod
   def walkCompositeSingletons(*__, **_) -> Never:

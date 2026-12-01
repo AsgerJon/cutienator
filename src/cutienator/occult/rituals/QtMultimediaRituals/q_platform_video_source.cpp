@@ -324,9 +324,15 @@ QVideoFrameFormat *ritual_ZNK20QPlatformVideoSource11frameFormatEv(
 
 //  std::optional<int> QPlatformVideoSource::ffmpegHWPixelFormat() const
 extern "C" Q_DECL_EXPORT
-std::optional<int> *ritual_ZNK20QPlatformVideoSource19ffmpegHWPixelFormatEv(
+long long *ritual_ZNK20QPlatformVideoSource19ffmpegHWPixelFormatEv(
     const QPlatformVideoSource *self) {
-  return new std::optional<int>(self->ffmpegHWPixelFormat());
+  static thread_local long long held;
+  return [](const std::optional<int> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->ffmpegHWPixelFormat());
 }
 
 //  void QPlatformVideoSource::setCaptureSession(QPlatformMediaCaptureSession

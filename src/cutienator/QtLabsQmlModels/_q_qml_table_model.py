@@ -16,21 +16,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QQmlAbstractColumnModel
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QLatin1String, QMetaObject, QModelIndex, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QLatin1String = WAIT['QLatin1String']
   QModelIndex = WAIT['QModelIndex']
   QVariant = WAIT['QVariant']
 
@@ -52,14 +54,14 @@ class QQmlTableModel(QQmlAbstractColumnModel):
   -----------
 
   Every function of Qt's QQmlTableModel that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'rows', 'setRows',
+  call so far, 23 names in all: 'metaObject', 'tr', 'rows', 'setRows',
   'appendRow', 'clear', 'getRow', 'insertRow', 'moveRow', 'removeRow',
   'setRow', 'index', 'rowCount', 'columnCount', 'parent', 'rowCountChanged',
   'firstRow', 'setInitialRows', 'setRowsPrivate', 'dataPrivate',
-  'setDataPrivate', 'doInsert'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlTableModel that Python can read
-  are attributes, 2 in all: 'mRows', 'mRowCount'; see the section
-  'NAMESPACE'.
+  'setDataPrivate', 'validateRowIndex', 'doInsert'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QQmlTableModel
+  that Python can read are attributes, 2 in all: 'mRows', 'mRowCount'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +72,6 @@ class QQmlTableModel(QQmlAbstractColumnModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlTableModel::~QQmlTableModel()': the destructor: Python never
     removes a C++ QQmlTableModel.
-  - Qt's 'bool QQmlTableModel::validateRowIndex(QLatin1StringView
-    functionName, QLatin1StringView argumentName, int rowIndex, RowOption
-    operation) const': names the enum 'QQmlTableModel::RowOption', whose
-    class cannot be named here.
 
   What has no ritual
   ------------------
@@ -94,10 +92,19 @@ class QQmlTableModel(QQmlAbstractColumnModel):
   - Qt tells when it has removed the C++ QQmlTableModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlTableModel that has no cute function yet,
-    'validateRowIndex', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQmlTableModel, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class RowOption(CuteNum):
+    """
+    The enum 'QQmlTableModel::RowOption' of Qt, with the 2 names Qt gives in
+    it.
+    """
+
+    NeedsExisting = Kee[int](0)
+    CanAppend = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +160,9 @@ class QQmlTableModel(QQmlAbstractColumnModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTableModel'
+  #  The signals Qt declares in QQmlTableModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('rowCountChanged',)
 
   #  A C++ QQmlTableModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -415,6 +425,49 @@ class QQmlTableModel(QQmlAbstractColumnModel):
     address = self.uglySide.call(ritual, self._valueOf(index), roleName)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(QLatin1String, QLatin1String, int, RowOption)
+  def validateRowIndex(
+      self,
+      functionName: QLatin1String,
+      argumentName: QLatin1String,
+      rowIndex: int,
+      operation: RowOption,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlTableModel::validateRowIndex(QLatin1StringView
+    functionName, QLatin1StringView argumentName, int rowIndex, RowOption
+    operation) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltablemodel.html#validateRowIndex
+
+    Parameters
+    ----------
+
+    functionName : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    argumentName : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    rowIndex : int
+      Passed on as it is.
+
+    operation : RowOption
+      Passed on as its number.
+    """
+    #  bool QQmlTableModel::validateRowIndex(QLatin1StringView functionName,
+    #      QLatin1StringView argumentName, int rowIndex, RowOption operation)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK14QQmlTableModel16validateRowIndexE13QLatin1StringS0_iNS'
+        '_9RowOptionE',
+        self._valueOf(functionName), self._valueOf(argumentName), rowIndex,
+        operation.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -787,18 +840,3 @@ class QQmlTableModel(QQmlAbstractColumnModel):
         'ritual_ZN14QQmlTableModel8doInsertEiRK8QVariant',
         rowIndex, self._valueOf(row),
     )
-
-  @staticmethod
-  def validateRowIndex(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlTableModel::validateRowIndex(QLatin1StringView
-    functionName, QLatin1StringView argumentName, int rowIndex, RowOption
-    operation) const': names the enum 'QQmlTableModel::RowOption', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlTableModel.validateRowIndex' has no cute function yet. Qt's "
-        "'bool QQmlTableModel::validateRowIndex(QLatin1StringView "
-        "functionName, QLatin1StringView argumentName, int rowIndex, "
-        "RowOption operation) const': names the enum "
-        "'QQmlTableModel::RowOption', whose class cannot be named here.")

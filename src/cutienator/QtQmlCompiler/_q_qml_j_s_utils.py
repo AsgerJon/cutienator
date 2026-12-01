@@ -23,11 +23,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
+from ..QtQml import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlJSMetaProperty, QQmlJSResourceFileMapper
+  from . import QQmlJSFixSuggestion, QQmlJSMetaProperty
+  from . import QQmlJSResourceFileMapper
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,10 +55,11 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSUtils that has a ritual and that Python can
-  call so far, 5 names in all: 'constRefify',
-  'bindablePropertyHasDefaultAccessor', 'resourceFilesFromBuildFolders',
-  'qmlSourcePathFromBuildPath', 'qmlBuildPathFromSourcePath'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  call so far, 6 names in all: 'constRefify',
+  'bindablePropertyHasDefaultAccessor', 'didYouMean',
+  'resourceFilesFromBuildFolders', 'qmlSourcePathFromBuildPath',
+  'qmlBuildPathFromSourcePath'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,10 +82,6 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     &idScopes, const QQmlJSMetaProperty &property, const
     QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor &visitor)':
     names 'QQmlJSScope::ConstPtr', which has no cute class yet.
-  - Qt's 'std::optional<QQmlJSFixSuggestion> QQmlJSUtils::didYouMean(const
-    QString &userInput, QStringList candidates, const QString &filename,
-    const QQmlJS::SourceLocation &location)': gives a type Python has no way
-    to take yet.
   - Qt's 'std::variant<QString, QQmlJS::DiagnosticMessage>
     QQmlJSUtils::sourceDirectoryPath(const QQmlJSImporter *importer, const
     QString &buildDirectoryPath)': gives a type Python has no way to take
@@ -115,8 +114,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJSUtils back gives a copy the ritual made for
     Python, in a new cute QQmlJSUtils.
   - Each name of Qt's QQmlJSUtils that has no cute function yet,
-    'changeHandlerProperty', 'cleanPaths', 'deduplicate', 'didYouMean',
-    'escapeString', 'fileSelectorFor', 'getScopeName', 'hasCompositeBase',
+    'changeHandlerProperty', 'cleanPaths', 'deduplicate', 'escapeString',
+    'fileSelectorFor', 'getScopeName', 'hasCompositeBase',
     'propertyFromChangedHandler', 'resolveAlias',
     'searchBaseAndExtensionTypes', 'sourceDirectoryPath', 'toLiteral',
     'traverseFollowingMetaObjectHierarchy',
@@ -564,6 +563,60 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str, QStringList, str, WAIT['QQmlJS.SourceLocation'])
+  def didYouMean(
+      userInput: str,
+      candidates: QStringList,
+      filename: str,
+      location: QQmlJS.SourceLocation,
+  ) -> Optional[QQmlJSFixSuggestion]:
+    """
+    Calls Qt's 'std::optional<QQmlJSFixSuggestion>
+    QQmlJSUtils::didYouMean(const QString &userInput, QStringList candidates,
+    const QString &filename, const QQmlJS::SourceLocation &location)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsutils.html#didYouMean
+
+    Parameters
+    ----------
+
+    userInput : str
+      Passed on as it is: a QString is made of it for the call.
+
+    candidates : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    filename : str
+      Passed on as it is: a QString is made of it for the call.
+
+    location : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QQmlJSFixSuggestion]
+      A new cute QQmlJSFixSuggestion around the copy Qt gave back. Python
+      owns it. None where Qt gave back none.
+    """
+    #  std::optional<QQmlJSFixSuggestion> QQmlJSUtils::didYouMean(const
+    #      QString &userInput, QStringList candidates, const QString
+    #      &filename, const QQmlJS::SourceLocation &location)
+    address = Rituals.call(
+        'ritual_ZN11QQmlJSUtils10didYouMeanERK7QString5QListIS0_ES2_RKN6QQm'
+        'lJS14SourceLocationE',
+        userInput, CuteMixin._valueOf(candidates), filename,
+        CuteMixin._valueOf(location),
+    )
+    if address is None:
+      return None
+    from . import QQmlJSFixSuggestion
+    return QQmlJSFixSuggestion._cuteOwning(address)
+
+  @staticmethod
   @overload(QStringList)
   def resourceFilesFromBuildFolders(
       buildFolders: QStringList,
@@ -816,21 +869,6 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
         "'QQmlJSUtils.deduplicate' has no cute function yet. Qt's "
         "'QQmlJSUtils::deduplicate': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def didYouMean(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QQmlJSFixSuggestion> QQmlJSUtils::didYouMean(const
-    QString &userInput, QStringList candidates, const QString &filename,
-    const QQmlJS::SourceLocation &location)': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSUtils.didYouMean' has no cute function yet. Qt's "
-        "'std::optional<QQmlJSFixSuggestion> QQmlJSUtils::didYouMean(const "
-        "QString &userInput, QStringList candidates, const QString "
-        "&filename, const QQmlJS::SourceLocation &location)': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def escapeString(*__, **_) -> Never:

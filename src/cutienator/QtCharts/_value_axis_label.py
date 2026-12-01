@@ -140,6 +140,9 @@ class ValueAxisLabel(EditableAxisLabel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ValueAxisLabel'
+  #  The signals Qt declares in ValueAxisLabel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('valueChanged',)
 
   #  What C++ makes a ValueAxisLabel of, unasked, where a ValueAxisLabel is
   #  taken: the one argument of each constructor Qt does not declare

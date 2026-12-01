@@ -12,23 +12,30 @@ QQueuedMetaCallEvent binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QMetaCallEvent
+from . import QMetaCallEvent, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from . import QMetaType
+  from . import QMetaType, QObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMetaType = WAIT['QMetaType']
+  QObject = WAIT['QObject']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQueuedMetaCallEvent(QMetaCallEvent):
@@ -43,30 +50,14 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
   -----------
 
   Every function of Qt's QQueuedMetaCallEvent that has a ritual and that
-  Python can call so far, 2 names in all: 'allocArgs', 'typeFitsInPlace'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  Python can call so far, 3 names in all: 'allocArgs', 'copyArgValues',
+  'typeFitsInPlace'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQueuedMetaCallEvent::QQueuedMetaCallEvent(ushort method_offset,
-    ushort method_relative, QObjectPrivate::StaticMetaCallFunction
-    callFunction, const QObject *sender, int signalId, int argCount, const
-    QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-    *argValues)': takes a type Python has no way to hand over yet.
-  - Qt's
-    'QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::QSlotObjectBase
-    *slotObj, const QObject *sender, int signalId, int argCount, const
-    QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-    *argValues)': names 'QtPrivate::QMetaTypeInterface *const', which has no
-    cute class yet.
   - Qt's 'QQueuedMetaCallEvent::~QQueuedMetaCallEvent()': the destructor:
     Python never removes a C++ QQueuedMetaCallEvent.
-  - Qt's 'void QQueuedMetaCallEvent::copyArgValues(int argCount, const
-    QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-    *argValues)': names 'QtPrivate::QMetaTypeInterface *const', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -85,10 +76,171 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQueuedMetaCallEvent.
-  - Each name of Qt's QQueuedMetaCallEvent that has no cute function yet,
-    '__init__', 'copyArgValues', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQueuedMetaCallEvent, each a class in here
+  #  as in C++.
+
+  class ArgValueStorage(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQueuedMetaCallEvent::ArgValueStorage: a plain
+    Python object standing in front of one C++
+    QQueuedMetaCallEvent::ArgValueStorage.
+
+    C++ hands a QQueuedMetaCallEvent::ArgValueStorage around as a copy, so
+    every C++ QQueuedMetaCallEvent::ArgValueStorage behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQueuedMetaCallEvent::ArgValueStorage yet. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQueuedMetaCallEvent::ArgValueStorage::~ArgValueStorage()': the
+      destructor: Python removes its C++
+      QQueuedMetaCallEvent::ArgValueStorage by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQueuedMetaCallEvent::ArgValueStorage is created at the first
+      use, not by 'QQueuedMetaCallEvent::ArgValueStorage(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQueuedMetaCallEvent::ArgValueStorage back gives a
+      copy the ritual made for Python, in a new cute
+      QQueuedMetaCallEvent::ArgValueStorage.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQueuedMetaCallEvent::ArgValueStorage'
+
+    #  Qt's '~QQueuedMetaCallEvent::ArgValueStorage()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QQueuedMetaCallEvent::ArgValueStorage behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ArgValueStorage:
+      """
+      Gives a new QQueuedMetaCallEvent::ArgValueStorage made by Qt's copy
+      constructor: a C++ QQueuedMetaCallEvent::ArgValueStorage of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQueuedMetaCallEvent.ArgValueStorage(self)
+
+    def __deepcopy__(self, memo: dict) -> ArgValueStorage:
+      """As '__copy__': C++ copies a QQueuedMetaCallEvent::ArgValueStorage whole."""
+      return QQueuedMetaCallEvent.ArgValueStorage(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQueuedMetaCallEvent::ArgValueStorage::ArgValueStorage()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqueuedmetacallevent-argvaluestorage.html
+      """
+      #  QQueuedMetaCallEvent::ArgValueStorage::ArgValueStorage()
+      self._noteCreation(
+          QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.call(
+              'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQueuedMetaCallEvent.ArgValueStorage) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQueuedMetaCallEvent::ArgValueStorage::ArgValueStorage(const
+      QQueuedMetaCallEvent::ArgValueStorage &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqueuedmetacallevent-argvaluestorage.html
+
+      Parameters
+      ----------
+
+      other : QQueuedMetaCallEvent.ArgValueStorage
+        Passed on as a value: Qt reads the C++
+        QQueuedMetaCallEvent::ArgValueStorage, which stays Python's own.
+      """
+      #  QQueuedMetaCallEvent::ArgValueStorage::ArgValueStorage(const
+      #      QQueuedMetaCallEvent::ArgValueStorage &other)
+      self._noteCreation(
+          QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.call(
+              'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,48 +310,155 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int, int, int, QObject, int, int, object, object)
+  @overload(int, int, int, NoneType, int, int, object, object)
+  @overload(int, int, NoneType, QObject, int, int, object, object)
+  @overload(int, int, NoneType, NoneType, int, int, object, object)
+  def __init__(
+      self,
+      method_offset: int,
+      method_relative: int,
+      callFunction: Optional[int],
+      sender: Optional[QObject],
+      signalId: int,
+      argCount: int,
+      argTypes: object,
+      argValues: object,
+  ) -> None:
     """
-    - Qt's 'QQueuedMetaCallEvent::QQueuedMetaCallEvent(ushort method_offset,
-      ushort method_relative, QObjectPrivate::StaticMetaCallFunction
-      callFunction, const QObject *sender, int signalId, int argCount, const
-      QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-      *argValues)': takes a type Python has no way to hand over yet.
-    - Qt's
-      'QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::QSlotObjectBase
-      *slotObj, const QObject *sender, int signalId, int argCount, const
-      QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-      *argValues)': names 'QtPrivate::QMetaTypeInterface *const', which has
-      no cute class yet.
-    - Qt's
-      'QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::SlotObjUniquePtr
-      slotObj, const QObject *sender, int signalId, int argCount, const
-      QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-      *argValues)': the compiler refuses its ritual as it would be written
-      here: call to deleted constructor of 'QtPrivate::SlotObjUniquePtr' (aka
-      'std::unique_ptr<QSlotObjectBase, QSlotObjectBase::Deleter>').
+    Notes what was given, for Qt's
+    'QQueuedMetaCallEvent::QQueuedMetaCallEvent(ushort method_offset, ushort
+    method_relative, QObjectPrivate::StaticMetaCallFunction callFunction,
+    const QObject *sender, int signalId, int argCount, const
+    QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
+    *argValues)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqueuedmetacallevent.html#QQueuedMetaCallEvent
+
+    Parameters
+    ----------
+
+    method_offset : int
+      Passed on as it is.
+
+    method_relative : int
+      Passed on as it is.
+
+    callFunction : Optional[int]
+      The address of a 'void (*)(QObject *, QMetaObject::Call, int, void
+      **)', which no cute class stands for, as a number: an int, passed on as
+      it is. None is passed on as no address.
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signalId : int
+      Passed on as it is.
+
+    argCount : int
+      Passed on as it is.
+
+    argTypes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    argValues : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
-    raise NotImplementedError(
-        "'QQueuedMetaCallEvent.__init__' has no cute function yet. Qt's "
-        "'QQueuedMetaCallEvent::QQueuedMetaCallEvent(ushort method_offset, "
-        "ushort method_relative, QObjectPrivate::StaticMetaCallFunction "
-        "callFunction, const QObject *sender, int signalId, int argCount, "
-        "const QtPrivate::QMetaTypeInterface *const *argTypes, const void "
-        "*const *argValues)': takes a type Python has no way to hand over "
-        "yet. Qt's "
-        "'QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::QSlotObjectB"
-        "ase *slotObj, const QObject *sender, int signalId, int argCount, "
-        "const QtPrivate::QMetaTypeInterface *const *argTypes, const void "
-        "*const *argValues)': names 'QtPrivate::QMetaTypeInterface *const', "
-        "which has no cute class yet. Qt's "
-        "'QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::SlotObjUniqu"
-        "ePtr slotObj, const QObject *sender, int signalId, int argCount, "
-        "const QtPrivate::QMetaTypeInterface *const *argTypes, const void "
-        "*const *argValues)': the compiler refuses its ritual as it would "
-        "be written here: call to deleted constructor of "
-        "'QtPrivate::SlotObjUniquePtr' (aka "
-        "'std::unique_ptr<QSlotObjectBase, QSlotObjectBase::Deleter>').")
+    #  QQueuedMetaCallEvent::QQueuedMetaCallEvent(ushort method_offset,
+    #      ushort method_relative, QObjectPrivate::StaticMetaCallFunction
+    #      callFunction, const QObject *sender, int signalId, int argCount,
+    #      const QtPrivate::QMetaTypeInterface *const *argTypes, const void
+    #      *const *argValues)
+    argTypes = self._memoryOf(argTypes, ctypes.c_void_p, False)
+    argValues = self._memoryOf(argValues, ctypes.c_void_p, False)
+    self._noteCreation(QQueuedMetaCallEvent, lambda: Rituals.call(
+        'ritual_ZN20QQueuedMetaCallEventC1EttPFvP7QObjectN11QMetaObject4Cal'
+        'lEiPPvEPKS0_iiPKPKN9QtPrivate18QMetaTypeInterfaceEPKPKv',
+        method_offset, method_relative, callFunction, self._addressOf(sender,
+        'QObject'), signalId, argCount, argTypes[0], argValues[0],
+    ))
+
+  @overload(
+      WAIT['QtPrivate.QSlotObjectBase'], QObject, int, int, object, object,
+  )
+  @overload(
+      WAIT['QtPrivate.QSlotObjectBase'], NoneType, int, int, object, object,
+  )
+  @overload(NoneType, QObject, int, int, object, object)
+  @overload(NoneType, NoneType, int, int, object, object)
+  def __init__(
+      self,
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      sender: Optional[QObject],
+      signalId: int,
+      argCount: int,
+      argTypes: object,
+      argValues: object,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::QSlotObjectBase
+    *slotObj, const QObject *sender, int signalId, int argCount, const
+    QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
+    *argValues)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqueuedmetacallevent.html#QQueuedMetaCallEvent
+
+    Parameters
+    ----------
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signalId : int
+      Passed on as it is.
+
+    argCount : int
+      Passed on as it is.
+
+    argTypes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    argValues : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  QQueuedMetaCallEvent::QQueuedMetaCallEvent(QtPrivate::QSlotObjectBase
+    #      *slotObj, const QObject *sender, int signalId, int argCount, const
+    #      QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
+    #      *argValues)
+    argTypes = self._memoryOf(argTypes, ctypes.c_void_p, False)
+    argValues = self._memoryOf(argValues, ctypes.c_void_p, False)
+    self._noteCreation(QQueuedMetaCallEvent, lambda: Rituals.call(
+        'ritual_ZN20QQueuedMetaCallEventC1EPN9QtPrivate15QSlotObjectBaseEPK'
+        '7QObjectiiPKPKNS0_18QMetaTypeInterfaceEPKPKv',
+        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+        self._addressOf(sender, 'QObject'), signalId, argCount, argTypes[0],
+        argValues[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,17 +490,48 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
     #  void QQueuedMetaCallEvent::allocArgs()
     self.uglySide.call('ritual_ZN20QQueuedMetaCallEvent9allocArgsEv')
 
-  @staticmethod
-  def copyArgValues(*__, **_) -> Never:
+  @overload(int, object, object)
+  def copyArgValues(
+      self,
+      argCount: int,
+      argTypes: object,
+      argValues: object,
+  ) -> None:
     """
-    Qt's 'void QQueuedMetaCallEvent::copyArgValues(int argCount, const
+    Calls Qt's 'void QQueuedMetaCallEvent::copyArgValues(int argCount, const
     QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
-    *argValues)': names 'QtPrivate::QMetaTypeInterface *const', which has no
-    cute class yet.
+    *argValues)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqueuedmetacallevent.html#copyArgValues
+
+    Parameters
+    ----------
+
+    argCount : int
+      Passed on as it is.
+
+    argTypes : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    argValues : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
-    raise NotImplementedError(
-        "'QQueuedMetaCallEvent.copyArgValues' has no cute function yet. "
-        "Qt's 'void QQueuedMetaCallEvent::copyArgValues(int argCount, const "
-        "QtPrivate::QMetaTypeInterface *const *argTypes, const void *const "
-        "*argValues)': names 'QtPrivate::QMetaTypeInterface *const', which "
-        "has no cute class yet.")
+    #  void QQueuedMetaCallEvent::copyArgValues(int argCount, const
+    #      QtPrivate::QMetaTypeInterface *const *argTypes, const void *const
+    #      *argValues)
+    argTypes = self._memoryOf(argTypes, ctypes.c_void_p, False)
+    argValues = self._memoryOf(argValues, ctypes.c_void_p, False)
+    self.uglySide.call(
+        'ritual_ZN20QQueuedMetaCallEvent13copyArgValuesEiPKPKN9QtPrivate18Q'
+        'MetaTypeInterfaceEPKPKv',
+        argCount, argTypes[0], argValues[0],
+    )

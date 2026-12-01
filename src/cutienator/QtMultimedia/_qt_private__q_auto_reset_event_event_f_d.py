@@ -143,6 +143,9 @@ class QAutoResetEventEventFD(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtPrivate::QAutoResetEventEventFD'
+  #  The signals Qt declares in QtPrivate::QAutoResetEventEventFD, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('activated',)
 
   #  Fallback Variables
 

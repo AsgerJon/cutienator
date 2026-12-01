@@ -164,6 +164,13 @@ class QQuickMenu(QQuickPopup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMenu'
+  #  The signals Qt declares in QQuickMenu, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'titleChanged', 'countChanged', 'cascadeChanged', 'overlapChanged',
+      'delegateChanged', 'currentIndexChanged', 'iconChanged',
+      'separatorsCollapsibleChanged',
+  )
 
   #  A C++ QQuickMenu Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

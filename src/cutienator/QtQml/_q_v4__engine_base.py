@@ -47,22 +47,20 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::EngineBase that has a ritual and that Python
   can call so far, 1 name in all: 'internalClasses'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's QV4::EngineBase
-  that Python can read are attributes, 13 in all: 'currentStackFrame',
+  that Python can read are attributes, 15 in all: 'currentStackFrame',
   'jsStackTop', 'hasException', 'unused', 'isExecutingInRegExpJIT',
-  'isInitialized', 'inShutdown', 'isGCOngoing', 'globalObject',
-  'jsStackLimit', 'jsStackBase', 'identifierTable', 'exceptionValue'; see the
-  section 'NAMESPACE'.
+  'isInitialized', 'inShutdown', 'isGCOngoing', 'memoryManager',
+  'cppStackLimit', 'globalObject', 'jsStackLimit', 'jsStackBase',
+  'identifierTable', 'exceptionValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::EngineBase::~EngineBase()': the destructor: Python removes its
     C++ QV4::EngineBase by it, and has no other use for it.
-  - Qt's 'reads the data member MemoryManager *
-    QV4::EngineBase::memoryManager': gives 'QV4::MemoryManager', which has no
-    cute class yet.
-  - Qt's 'reads the data member const void * QV4::EngineBase::cppStackLimit':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member const void *
+    QV4::EngineBase::cppStackLimit': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -157,6 +155,8 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
   isInitialized = Field()
   inShutdown = Field()
   isGCOngoing = Field()
+  memoryManager = Field()
+  cppStackLimit = Field()
   globalObject = Field()
   jsStackLimit = Field()
   jsStackBase = Field()
@@ -240,6 +240,26 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quint8 QV4::EngineBase::isGCOngoing
     return self.uglySide.call('ritual_get_3QV410EngineBase11isGCOngoing')
+
+  @memoryManager.GET
+  def _getMemoryManager(self) -> Optional[QV4.MemoryManager]:
+    """
+    Reads Qt's data member 'QV4::MemoryManager *
+    QV4::EngineBase::memoryManager'.
+    """
+    #  reads the data member MemoryManager * QV4::EngineBase::memoryManager
+    address = self.uglySide.call(
+        'ritual_get_3QV410EngineBase13memoryManager',
+    )
+    return QV4.MemoryManager._cuteAt(address)
+
+  @cppStackLimit.GET
+  def _getCppStackLimit(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QV4::EngineBase::cppStackLimit'.
+    """
+    #  reads the data member const void * QV4::EngineBase::cppStackLimit
+    return self.uglySide.call('ritual_get_3QV410EngineBase13cppStackLimit')
 
   @globalObject.GET
   def _getGlobalObject(self) -> Optional[QV4.Object]:
@@ -393,6 +413,21 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
       raise TypeException('isGCOngoing', value, int)
     #  writes the data member quint8 QV4::EngineBase::isGCOngoing
     self.uglySide.call('ritual_set_3QV410EngineBase11isGCOngoing', value)
+
+  @memoryManager.SET
+  def _setMemoryManager(self, value: QV4.MemoryManager) -> None:
+    """
+    Writes Qt's data member 'QV4::MemoryManager *
+    QV4::EngineBase::memoryManager'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.MemoryManager, NoneType)):
+      raise TypeException(
+          'memoryManager', value, QV4.MemoryManager, NoneType)
+    #  writes the data member MemoryManager * QV4::EngineBase::memoryManager
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase13memoryManager', self._addressOf(value),
+    )
 
   @globalObject.SET
   def _setGlobalObject(self, value: QV4.Object) -> None:

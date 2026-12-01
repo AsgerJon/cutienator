@@ -49,13 +49,14 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickRenderTarget that has a ritual and that Python
-  can call so far, 15 names in all: 'isNull', 'devicePixelRatio',
+  can call so far, 16 names in all: 'isNull', 'devicePixelRatio',
   'setDevicePixelRatio', 'mirrorVertically', 'setMirrorVertically',
   'depthTexture', 'setDepthTexture', 'fromOpenGLTexture',
-  'fromOpenGLRenderBuffer', 'fromRhiRenderTarget', 'fromPaintDevice',
-  'detach', 'isEqual', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QQuickRenderTarget that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'fromOpenGLRenderBuffer', 'fromMetalTexture', 'fromRhiRenderTarget',
+  'fromPaintDevice', 'detach', 'isEqual', '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickRenderTarget that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,26 +66,16 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickRenderTarget &QQuickRenderTarget::operator=(const
     QQuickRenderTarget &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromMetalTexture(MTLTexture
-    *texture, const QSize &pixelSize, int sampleCount)': names 'MTLTexture',
-    which has no cute class yet.
-  - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromMetalTexture(MTLTexture
-    *texture, uint format, const QSize &pixelSize, int sampleCount)': names
-    'MTLTexture', which has no cute class yet.
-  - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromMetalTexture(MTLTexture
-    *texture, uint format, uint viewFormat, QSize pixelSize, int sampleCount,
-    int arraySize, Flags flags)': names 'MTLTexture', which has no cute class
-    yet.
   - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
     image, VkImageLayout layout, const QSize &pixelSize, int sampleCount)':
-    names 'struct VkImage_T', which has no cute class yet.
+    takes a type Python has no way to hand over yet.
   - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
     image, VkImageLayout layout, VkFormat format, const QSize &pixelSize, int
-    sampleCount)': names 'struct VkImage_T', which has no cute class yet.
+    sampleCount)': takes a type Python has no way to hand over yet.
   - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
     image, VkImageLayout layout, VkFormat format, VkFormat viewFormat, QSize
-    pixelSize, int sampleCount, int arraySize, Flags flags)': names 'struct
-    VkImage_T', which has no cute class yet.
+    pixelSize, int sampleCount, int arraySize, Flags flags)': takes a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -99,8 +90,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickRenderTarget back gives a copy the ritual made
     for Python, in a new cute QQuickRenderTarget.
   - Each name of Qt's QQuickRenderTarget that has no cute function yet,
-    'fromMetalTexture', 'fromVulkanImage', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromVulkanImage', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickRenderTarget, each a class in here as
@@ -307,6 +298,168 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN18QQuickRenderTarget22fromOpenGLRenderBufferEjRK5QSizei',
         renderbufferId, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
+    return QQuickRenderTarget._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, QSize)
+  @overload(NoneType, QSize)
+  @overload(int, QSize, int)
+  @overload(NoneType, QSize, int)
+  def fromMetalTexture(
+      texture: Optional[int],
+      pixelSize: QSize,
+      sampleCount: int = 1,
+  ) -> QQuickRenderTarget:
+    """
+    Calls Qt's 'QQuickRenderTarget
+    QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, const QSize
+    &pixelSize, int sampleCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromMetalTexture
+
+    Parameters
+    ----------
+
+    texture : Optional[int]
+      The address of a 'MTLTexture', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    sampleCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QQuickRenderTarget QQuickRenderTarget::fromMetalTexture(MTLTexture
+    #      *texture, const QSize &pixelSize, int sampleCount)
+    address = Rituals.call(
+        'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTextureRK5QS'
+        'izei',
+        texture, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
+    return QQuickRenderTarget._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int, QSize)
+  @overload(NoneType, int, QSize)
+  @overload(int, int, QSize, int)
+  @overload(NoneType, int, QSize, int)
+  def fromMetalTexture(
+      texture: Optional[int],
+      format: int,
+      pixelSize: QSize,
+      sampleCount: int = 1,
+  ) -> QQuickRenderTarget:
+    """
+    Calls Qt's 'QQuickRenderTarget
+    QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, uint format,
+    const QSize &pixelSize, int sampleCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromMetalTexture
+
+    Parameters
+    ----------
+
+    texture : Optional[int]
+      The address of a 'MTLTexture', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    format : int
+      Passed on as it is.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    sampleCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QQuickRenderTarget QQuickRenderTarget::fromMetalTexture(MTLTexture
+    #      *texture, uint format, const QSize &pixelSize, int sampleCount)
+    address = Rituals.call(
+        'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTexturejRK5Q'
+        'Sizei',
+        texture, format, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
+    return QQuickRenderTarget._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int, int, QSize, int, int, Flags)
+  @overload(NoneType, int, int, QSize, int, int, Flags)
+  def fromMetalTexture(
+      texture: Optional[int],
+      format: int,
+      viewFormat: int,
+      pixelSize: QSize,
+      sampleCount: int,
+      arraySize: int,
+      flags: Flags,
+  ) -> QQuickRenderTarget:
+    """
+    Calls Qt's 'QQuickRenderTarget
+    QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, uint format,
+    uint viewFormat, QSize pixelSize, int sampleCount, int arraySize, Flags
+    flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromMetalTexture
+
+    Parameters
+    ----------
+
+    texture : Optional[int]
+      The address of a 'MTLTexture', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    format : int
+      Passed on as it is.
+
+    viewFormat : int
+      Passed on as it is.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    sampleCount : int
+      Passed on as it is.
+
+    arraySize : int
+      Passed on as it is.
+
+    flags : Flags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QQuickRenderTarget QQuickRenderTarget::fromMetalTexture(MTLTexture
+    #      *texture, uint format, uint viewFormat, QSize pixelSize, int
+    #      sampleCount, int arraySize, Flags flags)
+    address = Rituals.call(
+        'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTexturejj5QS'
+        'izeii6QFlagsINS_4FlagEE',
+        texture, format, viewFormat, CuteMixin._valueOf(pixelSize),
+        sampleCount, arraySize, flags.value,
     )
     return QQuickRenderTarget._cuteOwning(address)
 
@@ -733,62 +886,30 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN18QQuickRenderTarget6detachEv')
 
   @staticmethod
-  def fromMetalTexture(*__, **_) -> Never:
-    """
-    - Qt's 'QQuickRenderTarget
-      QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, const QSize
-      &pixelSize, int sampleCount)': names 'MTLTexture', which has no cute
-      class yet.
-    - Qt's 'QQuickRenderTarget
-      QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, uint format,
-      const QSize &pixelSize, int sampleCount)': names 'MTLTexture', which
-      has no cute class yet.
-    - Qt's 'QQuickRenderTarget
-      QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, uint format,
-      uint viewFormat, QSize pixelSize, int sampleCount, int arraySize, Flags
-      flags)': names 'MTLTexture', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickRenderTarget.fromMetalTexture' has no cute function yet. "
-        "Qt's 'QQuickRenderTarget "
-        "QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, const "
-        "QSize &pixelSize, int sampleCount)': names 'MTLTexture', which has "
-        "no cute class yet. Qt's 'QQuickRenderTarget "
-        "QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, uint "
-        "format, const QSize &pixelSize, int sampleCount)': names "
-        "'MTLTexture', which has no cute class yet. Qt's "
-        "'QQuickRenderTarget "
-        "QQuickRenderTarget::fromMetalTexture(MTLTexture *texture, uint "
-        "format, uint viewFormat, QSize pixelSize, int sampleCount, int "
-        "arraySize, Flags flags)': names 'MTLTexture', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def fromVulkanImage(*__, **_) -> Never:
     """
     - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
       image, VkImageLayout layout, const QSize &pixelSize, int sampleCount)':
-      names 'struct VkImage_T', which has no cute class yet.
+      takes a type Python has no way to hand over yet.
     - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
       image, VkImageLayout layout, VkFormat format, const QSize &pixelSize,
-      int sampleCount)': names 'struct VkImage_T', which has no cute class
-      yet.
+      int sampleCount)': takes a type Python has no way to hand over yet.
     - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
       image, VkImageLayout layout, VkFormat format, VkFormat viewFormat,
-      QSize pixelSize, int sampleCount, int arraySize, Flags flags)': names
-      'struct VkImage_T', which has no cute class yet.
+      QSize pixelSize, int sampleCount, int arraySize, Flags flags)': takes a
+      type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QQuickRenderTarget.fromVulkanImage' has no cute function yet. "
         "Qt's 'QQuickRenderTarget "
         "QQuickRenderTarget::fromVulkanImage(VkImage image, VkImageLayout "
-        "layout, const QSize &pixelSize, int sampleCount)': names 'struct "
-        "VkImage_T', which has no cute class yet. Qt's 'QQuickRenderTarget "
+        "layout, const QSize &pixelSize, int sampleCount)': takes a type "
+        "Python has no way to hand over yet. Qt's 'QQuickRenderTarget "
         "QQuickRenderTarget::fromVulkanImage(VkImage image, VkImageLayout "
         "layout, VkFormat format, const QSize &pixelSize, int "
-        "sampleCount)': names 'struct VkImage_T', which has no cute class "
-        "yet. Qt's 'QQuickRenderTarget "
+        "sampleCount)': takes a type Python has no way to hand over yet. "
+        "Qt's 'QQuickRenderTarget "
         "QQuickRenderTarget::fromVulkanImage(VkImage image, VkImageLayout "
         "layout, VkFormat format, VkFormat viewFormat, QSize pixelSize, int "
-        "sampleCount, int arraySize, Flags flags)': names 'struct "
-        "VkImage_T', which has no cute class yet.")
+        "sampleCount, int arraySize, Flags flags)': takes a type Python has "
+        "no way to hand over yet.")

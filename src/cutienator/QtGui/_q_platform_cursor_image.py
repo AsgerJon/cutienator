@@ -230,58 +230,6 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(list, list, int, int, int, int)
-  def __init__(
-      self,
-      data: list,
-      mask: list,
-      width: int,
-      height: int,
-      hotX: int,
-      hotY: int,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
-    uchar *mask, int width, int height, int hotX, int hotY)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplatformcursorimage.html#QPlatformCursorImage
-
-    Parameters
-    ----------
-
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    mask : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    width : int
-      Passed on as it is.
-
-    height : int
-      Passed on as it is.
-
-    hotX : int
-      Passed on as it is.
-
-    hotY : int
-      Passed on as it is.
-    """
-    #  QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
-    #      uchar *mask, int width, int height, int hotX, int hotY)
-    data = (ctypes.c_ubyte * len(data))(*data)
-    mask = (ctypes.c_ubyte * len(mask))(*mask)
-    self._noteCreation(QPlatformCursorImage, lambda: Rituals.call(
-        'ritual_ZN20QPlatformCursorImageC1EPKhS1_iiii',
-        ctypes.addressof(data), ctypes.addressof(mask), width, height, hotX,
-        hotY,
-    ))
-
   @overload(THIS)
   def __init__(self, other: QPlatformCursorImage) -> None:
     """
@@ -303,6 +251,63 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlatformCursorImage, lambda: Rituals.call(
         'ritual_ZN20QPlatformCursorImageC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(object, object, int, int, int, int)
+  def __init__(
+      self,
+      data: object,
+      mask: object,
+      width: int,
+      height: int,
+      hotX: int,
+      hotY: int,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
+    uchar *mask, int width, int height, int hotX, int hotY)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformcursorimage.html#QPlatformCursorImage
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    mask : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    hotX : int
+      Passed on as it is.
+
+    hotY : int
+      Passed on as it is.
+    """
+    #  QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
+    #      uchar *mask, int width, int height, int hotX, int hotY)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    mask = self._memoryOf(mask, ctypes.c_ubyte, False)
+    self._noteCreation(QPlatformCursorImage, lambda: Rituals.call(
+        'ritual_ZN20QPlatformCursorImageC1EPKhS1_iiii',
+        data[0], mask[0], width, height, hotX, hotY,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,55 +347,6 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QPlatformCursorImage5imageEv')
     from . import QImage
     return QImage._cuteAt(address)
-
-  @overload(list, list, int, int, int, int)
-  def set(
-      self,
-      data: list,
-      mask: list,
-      width: int,
-      height: int,
-      hotX: int,
-      hotY: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QPlatformCursorImage::set(const uchar *data, const uchar
-    *mask, int width, int height, int hotX, int hotY)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplatformcursorimage.html#set
-
-    Parameters
-    ----------
-
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    mask : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    width : int
-      Passed on as it is.
-
-    height : int
-      Passed on as it is.
-
-    hotX : int
-      Passed on as it is.
-
-    hotY : int
-      Passed on as it is.
-    """
-    #  void QPlatformCursorImage::set(const uchar *data, const uchar *mask,
-    #      int width, int height, int hotX, int hotY)
-    data = (ctypes.c_ubyte * len(data))(*data)
-    mask = (ctypes.c_ubyte * len(mask))(*mask)
-    self.uglySide.call(
-        'ritual_ZN20QPlatformCursorImage3setEPKhS1_iiii',
-        ctypes.addressof(data), ctypes.addressof(mask), width, height, hotX,
-        hotY,
-    )
 
   @overload(QImage, int, int)
   def set(self, image: QImage, hx: int, hy: int) -> None:
@@ -435,4 +391,58 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     #  void QPlatformCursorImage::set(Qt::CursorShape a0)
     self.uglySide.call(
         'ritual_ZN20QPlatformCursorImage3setEN2Qt11CursorShapeE', id.value,
+    )
+
+  @overload(object, object, int, int, int, int)
+  def set(
+      self,
+      data: object,
+      mask: object,
+      width: int,
+      height: int,
+      hotX: int,
+      hotY: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformCursorImage::set(const uchar *data, const uchar
+    *mask, int width, int height, int hotX, int hotY)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformcursorimage.html#set
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    mask : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    hotX : int
+      Passed on as it is.
+
+    hotY : int
+      Passed on as it is.
+    """
+    #  void QPlatformCursorImage::set(const uchar *data, const uchar *mask,
+    #      int width, int height, int hotX, int hotY)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    mask = self._memoryOf(mask, ctypes.c_ubyte, False)
+    self.uglySide.call(
+        'ritual_ZN20QPlatformCursorImage3setEPKhS1_iiii',
+        data[0], mask[0], width, height, hotX, hotY,
     )

@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10QtTaskTree8Iterator8LazyListC1Ev": ["address"],
+    "ritual_get_10QtTaskTree8Iterator8LazyList13m_valueGetter": [
+      "address", "address"
+    ],
+    "ritual_get_10QtTaskTree8Iterator8LazyList11m_listSizer": [
+      "address", "address"
+    ],
+    "ritual_set_10QtTaskTree8Iterator8LazyList11m_listSizer": [
+      "nothing", "address", "address"
+    ]
+  }
+}

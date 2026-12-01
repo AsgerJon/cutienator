@@ -1,0 +1,37 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtNetwork/6.12.0/QtNetwork/private/hpacktable_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN5HPack16FieldLookupTable11SearchEntryC1Ev": ["address"],
+    "ritual_ZN5HPack16FieldLookupTable11SearchEntryC1EPKNS_11HeaderFieldEPKSt6vectorIS2_SaIS2_EEjPKS0_": [
+      "address", "address", "address", "unsigned int", "address"
+    ],
+    "ritual_ZNK5HPack16FieldLookupTable11SearchEntryltERKS1_": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_5HPack16FieldLookupTable11SearchEntry5field": [
+      "address", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable11SearchEntry5field": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5HPack16FieldLookupTable11SearchEntry5chunk": [
+      "address", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable11SearchEntry5chunk": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5HPack16FieldLookupTable11SearchEntry6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_get_5HPack16FieldLookupTable11SearchEntry5table": [
+      "address", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable11SearchEntry5table": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QObject, QStringList
+from ..QtCore import QList, QMap, QObject, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,15 +46,15 @@ class QTextToSpeech(QObject):
   -----------
 
   Every function of Qt's QTextToSpeech that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'd_func', 'setEngine',
+  call so far, 39 names in all: 'metaObject', 'tr', 'd_func', 'setEngine',
   'engine', 'engineCapabilities', 'state', 'errorReason', 'errorString',
   'availableLocales', 'locale', 'voice', 'availableVoices', 'rate', 'pitch',
   'volume', 'availableEngines', 'say', 'enqueue', 'stop', 'pause', 'resume',
   'setLocale', 'setRate', 'setPitch', 'setVolume', 'setVoice',
   'engineChanged', 'stateChanged', 'errorOccurred', 'localeChanged',
   'rateChanged', 'pitchChanged', 'volumeChanged', 'voiceChanged',
-  'sayingWord', 'aboutToSynthesize', 'allVoices'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  'sayingWord', 'aboutToSynthesize', 'allVoices', 'synthesizeImpl'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,6 @@ class QTextToSpeech(QObject):
     in Python what 'QTextToSpeechPrivate *QTextToSpeech::d_func()' takes.
   - Qt's 'QTextToSpeech::~QTextToSpeech()': the destructor: Python never
     removes a C++ QTextToSpeech.
-  - Qt's 'void QTextToSpeech::synthesizeImpl(const QString &text,
-    QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
-    SynthesizeOverload overload)': names the enum
-    'QTextToSpeech::SynthesizeOverload', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -92,8 +88,8 @@ class QTextToSpeech(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QTextToSpeech that has no cute function yet,
-    'findVoices', 'synthesize', 'synthesizeImpl', 'voiceMatches', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'findVoices', 'synthesize', 'voiceMatches', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextToSpeech, each a class in here as in
@@ -151,6 +147,16 @@ class QTextToSpeech(QObject):
     Paused = Kee[int](2)
     Error = Kee[int](3)
     Synthesizing = Kee[int](4)
+
+  class SynthesizeOverload(CuteNum, scoped=True):
+    """
+    The enum 'QTextToSpeech::SynthesizeOverload' of Qt, with the 2 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    AudioFormatByteArray = Kee[int](0)
+    AudioBuffer = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +230,13 @@ class QTextToSpeech(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextToSpeech'
+  #  The signals Qt declares in QTextToSpeech, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'engineChanged', 'stateChanged', 'errorOccurred', 'localeChanged',
+      'rateChanged', 'pitchChanged', 'volumeChanged', 'voiceChanged',
+      'sayingWord', 'aboutToSynthesize',
+  )
 
   #  A C++ QTextToSpeech Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -481,8 +494,13 @@ class QTextToSpeech(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
   @overload(str, QMap[str, QVariant])
-  def setEngine(self, engine: str, params: QMap[str, QVariant]) -> bool:
+  def setEngine(
+      self,
+      engine: str,
+      params: Optional[QMap[str, QVariant]] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QTextToSpeech::setEngine(const QString &engine, const
     QVariantMap &params)'.
@@ -495,13 +513,17 @@ class QTextToSpeech(QObject):
     engine : str
       Passed on as it is: a QString is made of it for the call.
 
-    params : QMap[str, QVariant]
+    params : Optional[QMap[str, QVariant]]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
+      QVariant]()' is then passed on.
     """
     #  bool QTextToSpeech::setEngine(const QString &engine, const QVariantMap
     #      &params)
+    if params is None:
+      from ..QtCore import QVariant
+      params = QMap[str, QVariant]()
     return self.uglySide.call(
         'ritual_ZN13QTextToSpeech9setEngineERK7QStringRK4QMapIS0_8QVariantE',
         engine, self._valueOf(params),
@@ -1016,6 +1038,55 @@ class QTextToSpeech(QObject):
     #  void QTextToSpeech::aboutToSynthesize(qsizetype id)
     self.uglySide.call('ritual_ZN13QTextToSpeech17aboutToSynthesizeEx', id)
 
+  @overload(
+      str, WAIT['QtPrivate.QSlotObjectBase'], QObject, SynthesizeOverload,
+  )
+  @overload(
+      str, WAIT['QtPrivate.QSlotObjectBase'], NoneType, SynthesizeOverload,
+  )
+  @overload(str, NoneType, QObject, SynthesizeOverload)
+  @overload(str, NoneType, NoneType, SynthesizeOverload)
+  def synthesizeImpl(
+      self,
+      text: str,
+      slotObj: Optional[QtPrivate.QSlotObjectBase],
+      context: Optional[QObject],
+      overload: SynthesizeOverload,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextToSpeech::synthesizeImpl(const QString &text,
+    QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
+    SynthesizeOverload overload)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#synthesizeImpl
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    slotObj : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    overload : SynthesizeOverload
+      Passed on as its number.
+    """
+    #  void QTextToSpeech::synthesizeImpl(const QString &text,
+    #      QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
+    #      SynthesizeOverload overload)
+    self.uglySide.call(
+        'ritual_ZN13QTextToSpeech14synthesizeImplERK7QStringPN9QtPrivate15Q'
+        'SlotObjectBaseEPK7QObjectNS_18SynthesizeOverloadE',
+        text, self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+        self._addressOf(context, 'QObject'), overload.value,
+    )
+
   @staticmethod
   def findVoices(*__, **_) -> Never:
     """
@@ -1037,22 +1108,6 @@ class QTextToSpeech(QObject):
         "'QTextToSpeech.synthesize' has no cute function yet. Qt's "
         "'QTextToSpeech::synthesize': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def synthesizeImpl(*__, **_) -> Never:
-    """
-    Qt's 'void QTextToSpeech::synthesizeImpl(const QString &text,
-    QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
-    SynthesizeOverload overload)': names the enum
-    'QTextToSpeech::SynthesizeOverload', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QTextToSpeech.synthesizeImpl' has no cute function yet. Qt's "
-        "'void QTextToSpeech::synthesizeImpl(const QString &text, "
-        "QtPrivate::QSlotObjectBase *slotObj, const QObject *context, "
-        "SynthesizeOverload overload)': names the enum "
-        "'QTextToSpeech::SynthesizeOverload', whose class cannot be named "
-        "here.")
 
   @staticmethod
   def voiceMatches(*__, **_) -> Never:

@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QPainter, QPainterPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QRectF
   from . import QPen, QVectorPath
@@ -45,16 +45,11 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDashedStrokeProcessor that has a ritual and that
-  Python can call so far, 4 names in all: 'process', 'addElement',
-  'elementCount', 'setInvScale'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QDashedStrokeProcessor that Python can
-  read are attributes, 1 in all: 'm_inv_scale'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QPainterPath::ElementType *QDashedStrokeProcessor::elementTypes()
-    const': gives 'QPainterPath::ElementType', which has no cute class yet.
+  Python can call so far, 5 names in all: 'process', 'addElement',
+  'elementCount', 'elementTypes', 'setInvScale'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QDashedStrokeProcessor
+  that Python can read are attributes, 1 in all: 'm_inv_scale'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -74,8 +69,8 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDashedStrokeProcessor.
   - Each name of Qt's QDashedStrokeProcessor that has no cute function yet,
-    'elementTypes', 'points', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'points', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +123,27 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
     #  int QDashedStrokeProcessor::elementCount() const
     return self.uglySide.call(
         'ritual_ZNK22QDashedStrokeProcessor12elementCountEv',
+    )
+
+  def elementTypes(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPainterPath::ElementType
+    *QDashedStrokeProcessor::elementTypes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdashedstrokeprocessor.html#elementTypes
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPainterPath::ElementType *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QPainterPath::ElementType *QDashedStrokeProcessor::elementTypes()
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK22QDashedStrokeProcessor12elementTypesEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,18 +304,6 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
         'mentTypeEdd',
         type.value, x, y,
     )
-
-  @staticmethod
-  def elementTypes(*__, **_) -> Never:
-    """
-    Qt's 'QPainterPath::ElementType *QDashedStrokeProcessor::elementTypes()
-    const': gives 'QPainterPath::ElementType', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDashedStrokeProcessor.elementTypes' has no cute function yet. "
-        "Qt's 'QPainterPath::ElementType "
-        "*QDashedStrokeProcessor::elementTypes() const': gives "
-        "'QPainterPath::ElementType', which has no cute class yet.")
 
   @staticmethod
   def points(*__, **_) -> Never:

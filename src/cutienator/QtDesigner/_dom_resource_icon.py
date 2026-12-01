@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -95,6 +96,23 @@ class DomResourceIcon(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomResourceIcon.
   """
+
+  #  The enums Qt writes inside DomResourceIcon, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """
+    The enum 'DomResourceIcon::Child' of Qt, with the 8 names Qt gives in it.
+    """
+
+    NormalOff = Kee[int](1)
+    NormalOn = Kee[int](2)
+    DisabledOff = Kee[int](4)
+    DisabledOn = Kee[int](8)
+    ActiveOff = Kee[int](16)
+    ActiveOn = Kee[int](32)
+    SelectedOff = Kee[int](64)
+    SelectedOn = Kee[int](128)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWebChannel/6.12.0/QtWebChannel/private/qmetaobjectpublisher_p.h,",
+    "Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QMetaObjectPublisher10ObjectInfoC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_get_20QMetaObjectPublisher10ObjectInfo6object": [
+      "address", "address"
+    ],
+    "ritual_set_20QMetaObjectPublisher10ObjectInfo6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMetaObjectPublisher10ObjectInfo10transports": [
+      "address", "address"
+    ],
+    "ritual_set_20QMetaObjectPublisher10ObjectInfo10transports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMetaObjectPublisher10ObjectInfo14isBeingWrapped": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMetaObjectPublisher10ObjectInfo14isBeingWrapped": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

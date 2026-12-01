@@ -228,20 +228,18 @@ class EvaluateBlendClipAnimatorJob(Qt3DAnimation.Animation.AbstractEvaluateClipA
     """
     Qt's 'Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::
     EvaluateBlendClipAnimatorJob()': leans on
-    'Qt3DAnimation::Animation::prepareCallbacks(QList<Qt3DAnimation::
-    Animation::MappingData> const&, QList<float> const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    'Qt3DAnimation::Animation::formatClipResults(QList<float> const&,
+    QList<long long> const&)', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.EvaluateBlendClipAnimatorJob.__init__' "
         "has no cute function yet. Qt's "
         "'Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::EvaluateBl"
         "endClipAnimatorJob()': leans on "
-        "'Qt3DAnimation::Animation::prepareCallbacks(QList<Qt3DAnimation::An"
-        "imation::MappingData> const&, QList<float> const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'Qt3DAnimation::Animation::formatClipResults(QList<float> const&, "
+        "QList<long long> const&)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -292,8 +292,9 @@ void ritual_ZN22QSurfaceCaptureGrabber4stopEv(QSurfaceCaptureGrabber *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN22QSurfaceCaptureGrabber12setFrameRateESt8optionalIdE(
     QSurfaceCaptureGrabber *self,
-    const std::optional<qreal> *a0) {
-  self->setFrameRate(*a0);
+    const double *a0) {
+  self->setFrameRate(
+      a0 ? std::optional<qreal>(static_cast<qreal>(*a0)) : std::optional<qreal>());
 }
 
 //  qreal QSurfaceCaptureGrabber::frameRate() const

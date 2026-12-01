@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QCalendar, QRomanCalendar, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Optional, Tuple
 
   from . import QDate
 else:
@@ -44,17 +44,12 @@ class QGregorianCalendar(QRomanCalendar):
   -----------
 
   Every function of Qt's QGregorianCalendar that has a ritual and that Python
-  can call so far, 13 names in all: 'name', 'nameList', 'isLeapYear',
+  can call so far, 14 names in all: 'name', 'nameList', 'isLeapYear',
   'dateToJulianDay', 'julianDayToDate', 'matchCenturyToWeekday',
   'weekDayOfJulian', 'leapTest', 'monthLength', 'validParts',
-  'partsFromJulian', 'yearStartWeekDay', 'yearSharingWeekDays'. It can be
-  made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'std::optional<qint64> QGregorianCalendar::julianFromParts(int year,
-    int month, int day)': gives a type Python has no way to take yet.
+  'partsFromJulian', 'julianFromParts', 'yearStartWeekDay',
+  'yearSharingWeekDays'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What to expect
   --------------
@@ -67,9 +62,6 @@ class QGregorianCalendar(QRomanCalendar):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGregorianCalendar.
-  - Each name of Qt's QGregorianCalendar that has no cute function yet,
-    'julianFromParts', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +199,45 @@ class QGregorianCalendar(QRomanCalendar):
         'ritual_ZN18QGregorianCalendar15partsFromJulianEx', jd,
     )
     return QCalendar.YearMonthDay._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int, int)
+  def julianFromParts(year: int, month: int, day: int) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<qint64> QGregorianCalendar::julianFromParts(int
+    year, int month, int day)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgregoriancalendar.html#julianFromParts
+
+    Parameters
+    ----------
+
+    year : int
+      Passed on as it is.
+
+    month : int
+      Passed on as it is.
+
+    day : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qint64> QGregorianCalendar::julianFromParts(int year,
+    #      int month, int day)
+    address = Rituals.call(
+        'ritual_ZN18QGregorianCalendar15julianFromPartsEiii',
+        year, month, day,
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   @staticmethod
   @overload(int)
@@ -466,15 +497,3 @@ class QGregorianCalendar(QRomanCalendar):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def julianFromParts(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<qint64> QGregorianCalendar::julianFromParts(int year,
-    int month, int day)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGregorianCalendar.julianFromParts' has no cute function yet. "
-        "Qt's 'std::optional<qint64> "
-        "QGregorianCalendar::julianFromParts(int year, int month, int "
-        "day)': gives a type Python has no way to take yet.")

@@ -17,9 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class SerializationHandler(CuteMixin, metaclass=MetaCute):
@@ -37,7 +41,10 @@ class SerializationHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtProtobufPrivate::SerializationHandler yet. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtProtobufPrivate::SerializationHandler that Python can read are
+  attributes, 2 in all: 'serializer', 'deserializer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,12 +53,12 @@ class SerializationHandler(CuteMixin, metaclass=MetaCute):
     the destructor: Python removes its C++
     QtProtobufPrivate::SerializationHandler by it, and has no other use for
     it.
-  - Qt's 'reads the data member Serializer
-    QtProtobufPrivate::SerializationHandler::serializer': gives a type Python
-    has no way to take yet.
-  - Qt's 'reads the data member Deserializer
-    QtProtobufPrivate::SerializationHandler::deserializer': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member Serializer
+    QtProtobufPrivate::SerializationHandler::serializer': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member Deserializer
+    QtProtobufPrivate::SerializationHandler::deserializer': a data member of
+    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -92,12 +99,44 @@ class SerializationHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtProtobufPrivate::SerializationHandler, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  serializer = Field()
+  deserializer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @serializer.GET
+  def _getSerializer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtProtobufPrivate::Serializer
+    QtProtobufPrivate::SerializationHandler::serializer'.
+    """
+    #  reads the data member Serializer
+    #      QtProtobufPrivate::SerializationHandler::serializer
+    return self.uglySide.call(
+        'ritual_get_17QtProtobufPrivate20SerializationHandler10serializer',
+    )
+
+  @deserializer.GET
+  def _getDeserializer(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtProtobufPrivate::Deserializer
+    QtProtobufPrivate::SerializationHandler::deserializer'.
+    """
+    #  reads the data member Deserializer
+    #      QtProtobufPrivate::SerializationHandler::deserializer
+    return self.uglySide.call(
+        'ritual_get_17QtProtobufPrivate20SerializationHandler12deserializer',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -33,7 +33,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QIOOperation = WAIT['QIOOperation']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.

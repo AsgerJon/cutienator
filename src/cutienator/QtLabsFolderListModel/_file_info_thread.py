@@ -114,6 +114,12 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'FileInfoThread'
+  #  The signals Qt declares in FileInfoThread, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'directoryChanged', 'directoryUpdated', 'sortFinished',
+      'statusChanged',
+  )
 
   #  A C++ FileInfoThread Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

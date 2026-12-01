@@ -264,6 +264,14 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitReader'
+  #  The signals Qt declares in QQStyleKitReader, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'controlTypeChanged', 'customTypeChanged', 'propertiesChanged',
+      'enabledChanged', 'focusedChanged', 'checkedChanged', 'hoveredChanged',
+      'pressedChanged', 'paletteChanged', 'verticalChanged',
+      'highlightedChanged', 'fontChanged',
+  )
 
   #  What C++ makes a QQStyleKitReader of, unasked, where a QQStyleKitReader
   #  is taken: the one argument of each constructor Qt does not declare

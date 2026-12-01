@@ -16,13 +16,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QNativeIpcKey
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
@@ -39,7 +40,9 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSystemSemaphoreWin32 that has a ritual and that
   Python can call so far, 2 names in all: 'supports', 'runtimeSupportCheck'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSystemSemaphoreWin32 that Python can read are attributes, 1 in all:
+  'semaphore'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +50,9 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSystemSemaphoreWin32::~QSystemSemaphoreWin32()': the destructor:
     Python removes its C++ QSystemSemaphoreWin32 by it, and has no other use
     for it.
-  - Qt's 'reads the data member Qt::HANDLE QSystemSemaphoreWin32::semaphore':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member Qt::HANDLE
+    QSystemSemaphoreWin32::semaphore': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -130,12 +134,26 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemSemaphoreWin32, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  semaphore = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @semaphore.GET
+  def _getSemaphore(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE QSystemSemaphoreWin32::semaphore'.
+    """
+    #  reads the data member Qt::HANDLE QSystemSemaphoreWin32::semaphore
+    return self.uglySide.call('ritual_get_21QSystemSemaphoreWin329semaphore')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

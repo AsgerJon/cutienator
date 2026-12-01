@@ -48,12 +48,12 @@ class QAbstractTransition(QObject):
   -----------
 
   Every function of Qt's QAbstractTransition that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr', 'sourceState',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'sourceState',
   'targetState', 'setTargetState', 'targetStates', 'setTargetStates',
   'transitionType', 'setTransitionType', 'machine', 'addAnimation',
   'removeAnimation', 'animations', 'triggered', 'targetStateChanged',
-  'targetStatesChanged', 'eventTest', 'onTransition', 'event'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'targetStatesChanged', 'eventTest', 'onTransition', 'event', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,15 +65,16 @@ class QAbstractTransition(QObject):
   - Qt's 'QAbstractTransition::~QAbstractTransition()': the destructor:
     Python never removes a C++ QAbstractTransition.
   - Qt's 'QBindable<QAbstractTransition::TransitionType>
-    QAbstractTransition::bindableTransitionType()': gives a type Python has
-    no way to take yet.
+    QAbstractTransition::bindableTransitionType()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractTransition::TransitionType>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QAbstractTransition::QAbstractTransition(QAbstractTransitionPrivate
     &dd, QState *parent)': names 'QAbstractTransitionPrivate', which has no
     cute class yet.
-  - Qt's 'QAbstractTransitionPrivate *QAbstractTransition::d_func()': gives
-    'QAbstractTransitionPrivate', which has no cute class yet.
   - Qt's 'const QAbstractTransitionPrivate *QAbstractTransition::d_func()
-    const': gives 'QAbstractTransitionPrivate', which has no cute class yet.
+    const': takes in Python what 'QAbstractTransitionPrivate
+    *QAbstractTransition::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -165,6 +166,9 @@ class QAbstractTransition(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractTransition'
+  #  The signals Qt declares in QAbstractTransition, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('triggered', 'targetStateChanged', 'targetStatesChanged')
 
   #  What C++ makes a QAbstractTransition of, unasked, where a
   #  QAbstractTransition is taken: the one argument of each constructor Qt
@@ -635,18 +639,38 @@ class QAbstractTransition(QObject):
       ritual = 'ritual_own_ZN19QAbstractTransition5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAbstractTransitionPrivate *QAbstractTransition::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstracttransition.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAbstractTransitionPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QAbstractTransitionPrivate *QAbstractTransition::d_func()
+    return self.uglySide.call('ritual_ZN19QAbstractTransition6d_funcEv')
+
   @staticmethod
   def bindableTransitionType(*__, **_) -> Never:
     """
     Qt's 'QBindable<QAbstractTransition::TransitionType>
-    QAbstractTransition::bindableTransitionType()': gives a type Python has
-    no way to take yet.
+    QAbstractTransition::bindableTransitionType()': gives a binding of Qt's
+    properties, 'QBindable<QAbstractTransition::TransitionType>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QAbstractTransition.bindableTransitionType' has no cute function "
         "yet. Qt's 'QBindable<QAbstractTransition::TransitionType> "
-        "QAbstractTransition::bindableTransitionType()': gives a type "
-        "Python has no way to take yet.")
+        "QAbstractTransition::bindableTransitionType()': gives a binding of "
+        "Qt's properties, 'QBindable<QAbstractTransition::TransitionType>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
 
 #  Qt's 'QList<QAbstractTransition *>': the list of QAbstractTransition,

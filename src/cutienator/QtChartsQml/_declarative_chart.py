@@ -68,7 +68,7 @@ class DeclarativeChart(QQuickItem):
   -----------
 
   Every function of Qt's DeclarativeChart that has a ritual and that Python
-  can call so far, 92 names in all: 'metaObject', 'tr', 'componentComplete',
+  can call so far, 96 names in all: 'metaObject', 'tr', 'componentComplete',
   'geometryChange', 'updatePaintNode', 'mousePressEvent',
   'mouseReleaseEvent', 'hoverMoveEvent', 'mouseDoubleClickEvent',
   'handleAntialiasingChanged', 'sceneChanged', 'renderScene', 'setTheme',
@@ -80,7 +80,8 @@ class DeclarativeChart(QQuickItem):
   'localizeNumbers', 'setLocale', 'locale', 'count', 'setDropShadowEnabled',
   'dropShadowEnabled', 'backgroundRoundness', 'setBackgroundRoundness',
   'margins', 'plotArea', 'setPlotArea', 'defaultAxis', 'initializeAxes',
-  'doInitializeAxes', 'series', 'createSeries', 'removeSeries',
+  'doInitializeAxes', 'axesAppendFunc', 'axesCountFunc', 'axesAtFunc',
+  'axesClearFunc', 'series', 'createSeries', 'removeSeries',
   'removeAllSeries', 'setAxisX', 'setAxisY', 'axisX', 'axisY', 'zoom',
   'zoomIn', 'zoomOut', 'zoomReset', 'isZoomed', 'scrollLeft', 'scrollRight',
   'scrollUp', 'scrollDown', 'mapToValue', 'mapToPosition',
@@ -95,13 +96,14 @@ class DeclarativeChart(QQuickItem):
   'initChart', 'seriesAxisAttachHelper', 'findMinMaxForSeries',
   'queueRendererMouseEvent'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's DeclarativeChart that Python can read
-  are attributes, 17 in all: 'm_chart', 'm_scene', 'm_mousePressScenePoint',
+  are attributes, 19 in all: 'm_chart', 'm_scene', 'm_mousePressScenePoint',
   'm_mousePressScreenPoint', 'm_lastMouseMoveScenePoint',
   'm_lastMouseMoveScreenPoint', 'm_mousePressButton', 'm_mousePressButtons',
-  'm_sceneImage', 'm_sceneImageDirty', 'm_updatePending', 'm_margins',
-  'm_glXYDataManager', 'm_sceneImageNeedsClear',
-  'm_pendingRenderNodeMouseEvents', 'm_pendingRenderNodeMouseEventResponses',
-  'm_adjustedPlotArea'; see the section 'NAMESPACE'.
+  'm_sceneImage', 'm_sceneImageDirty', 'm_updatePending', 'm_paintThreadId',
+  'm_guiThreadId', 'm_margins', 'm_glXYDataManager',
+  'm_sceneImageNeedsClear', 'm_pendingRenderNodeMouseEvents',
+  'm_pendingRenderNodeMouseEventResponses', 'm_adjustedPlotArea'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,25 +116,11 @@ class DeclarativeChart(QQuickItem):
     never removes a C++ DeclarativeChart.
   - Qt's 'QQmlListProperty<QAbstractAxis> DeclarativeChart::axes()': gives a
     type Python has no way to take yet.
-  - Qt's 'void
-    DeclarativeChart::axesAppendFunc(QQmlListProperty<QAbstractAxis> *list,
-    QAbstractAxis *element)': names 'QQmlListProperty<QAbstractAxis>', which
-    has no cute class yet.
-  - Qt's 'qsizetype
-    DeclarativeChart::axesCountFunc(QQmlListProperty<QAbstractAxis> *list)':
-    names 'QQmlListProperty<QAbstractAxis>', which has no cute class yet.
-  - Qt's 'QAbstractAxis
-    *DeclarativeChart::axesAtFunc(QQmlListProperty<QAbstractAxis> *list,
-    qsizetype index)': names 'QQmlListProperty<QAbstractAxis>', which has no
-    cute class yet.
-  - Qt's 'void
-    DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis> *list)':
-    names 'QQmlListProperty<QAbstractAxis>', which has no cute class yet.
-  - Qt's 'reads the data member Qt::HANDLE
-    DeclarativeChart::m_paintThreadId': gives 'void', which has no cute class
-    yet.
-  - Qt's 'reads the data member Qt::HANDLE DeclarativeChart::m_guiThreadId':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member Qt::HANDLE
+    DeclarativeChart::m_paintThreadId': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member Qt::HANDLE DeclarativeChart::m_guiThreadId':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -154,8 +142,8 @@ class DeclarativeChart(QQuickItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeChart that has no cute function yet, 'axes',
-    'axesAppendFunc', 'axesAtFunc', 'axesClearFunc', 'axesCountFunc', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside DeclarativeChart, each a class in here as in
@@ -254,6 +242,138 @@ class DeclarativeChart(QQuickItem):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QAbstractAxis)
+  @overload(int, NoneType)
+  @overload(NoneType, QAbstractAxis)
+  @overload(NoneType, NoneType)
+  def axesAppendFunc(
+      list: Optional[int],
+      element: Optional[QAbstractAxis],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    DeclarativeChart::axesAppendFunc(QQmlListProperty<QAbstractAxis> *list,
+    QAbstractAxis *element)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativechart.html#axesAppendFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QAbstractAxis>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    element : Optional[QAbstractAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void DeclarativeChart::axesAppendFunc(QQmlListProperty<QAbstractAxis>
+    #      *list, QAbstractAxis *element)
+    Rituals.call(
+        'ritual_ZN16DeclarativeChart14axesAppendFuncEP16QQmlListPropertyI13'
+        'QAbstractAxisEPS1_',
+        list, CuteMixin._addressOf(element),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def axesCountFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    DeclarativeChart::axesCountFunc(QQmlListProperty<QAbstractAxis> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativechart.html#axesCountFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QAbstractAxis>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype
+    #      DeclarativeChart::axesCountFunc(QQmlListProperty<QAbstractAxis>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN16DeclarativeChart13axesCountFuncEP16QQmlListPropertyI13Q'
+        'AbstractAxisE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def axesAtFunc(list: Optional[int], index: int) -> Optional[QAbstractAxis]:
+    """
+    Calls Qt's 'QAbstractAxis
+    *DeclarativeChart::axesAtFunc(QQmlListProperty<QAbstractAxis> *list,
+    qsizetype index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/declarativechart.html#axesAtFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QAbstractAxis>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QAbstractAxis]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QAbstractAxis
+    #      *DeclarativeChart::axesAtFunc(QQmlListProperty<QAbstractAxis>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN16DeclarativeChart10axesAtFuncEP16QQmlListPropertyI13QAbs'
+        'tractAxisEx',
+        list, index,
+    )
+    from ..QtCharts import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def axesClearFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis> *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativechart.html#axesClearFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QAbstractAxis>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN16DeclarativeChart13axesClearFuncEP16QQmlListPropertyI13Q'
+        'AbstractAxisE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +381,17 @@ class DeclarativeChart(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeChart'
+  #  The signals Qt declares in DeclarativeChart, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'axisLabelsChanged', 'titleColorChanged', 'backgroundColorChanged',
+      'dropShadowEnabledChanged', 'marginsChanged', 'plotAreaChanged',
+      'seriesAdded', 'seriesRemoved', 'plotAreaColorChanged',
+      'backgroundRoundnessChanged', 'localizeNumbersChanged',
+      'localeChanged', 'animationDurationChanged',
+      'animationEasingCurveChanged', 'needRender',
+      'pendingRenderNodeMouseEventResponses',
+  )
 
   #  What C++ makes a DeclarativeChart of, unasked, where a DeclarativeChart
   #  is taken: the one argument of each constructor Qt does not declare
@@ -294,6 +425,8 @@ class DeclarativeChart(QQuickItem):
   m_sceneImage = Field()
   m_sceneImageDirty = Field()
   m_updatePending = Field()
+  m_paintThreadId = Field()
+  m_guiThreadId = Field()
   m_margins = Field()
   m_glXYDataManager = Field()
   m_sceneImageNeedsClear = Field()
@@ -443,6 +576,24 @@ class DeclarativeChart(QQuickItem):
     return self.uglySide.call(
         'ritual_get_16DeclarativeChart15m_updatePending',
     )
+
+  @m_paintThreadId.GET
+  def _getM_paintThreadId(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE DeclarativeChart::m_paintThreadId'.
+    """
+    #  reads the data member Qt::HANDLE DeclarativeChart::m_paintThreadId
+    return self.uglySide.call(
+        'ritual_get_16DeclarativeChart15m_paintThreadId',
+    )
+
+  @m_guiThreadId.GET
+  def _getM_guiThreadId(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'Qt::HANDLE DeclarativeChart::m_guiThreadId'.
+    """
+    #  reads the data member Qt::HANDLE DeclarativeChart::m_guiThreadId
+    return self.uglySide.call('ritual_get_16DeclarativeChart13m_guiThreadId')
 
   @m_margins.GET
   def _getM_margins(self) -> Optional[DeclarativeMargins]:
@@ -2889,61 +3040,3 @@ class DeclarativeChart(QQuickItem):
         "'DeclarativeChart.axes' has no cute function yet. Qt's "
         "'QQmlListProperty<QAbstractAxis> DeclarativeChart::axes()': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def axesAppendFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    DeclarativeChart::axesAppendFunc(QQmlListProperty<QAbstractAxis> *list,
-    QAbstractAxis *element)': names 'QQmlListProperty<QAbstractAxis>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeChart.axesAppendFunc' has no cute function yet. Qt's "
-        "'void "
-        "DeclarativeChart::axesAppendFunc(QQmlListProperty<QAbstractAxis> "
-        "*list, QAbstractAxis *element)': names "
-        "'QQmlListProperty<QAbstractAxis>', which has no cute class yet.")
-
-  @staticmethod
-  def axesAtFunc(*__, **_) -> Never:
-    """
-    Qt's 'QAbstractAxis
-    *DeclarativeChart::axesAtFunc(QQmlListProperty<QAbstractAxis> *list,
-    qsizetype index)': names 'QQmlListProperty<QAbstractAxis>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeChart.axesAtFunc' has no cute function yet. Qt's "
-        "'QAbstractAxis "
-        "*DeclarativeChart::axesAtFunc(QQmlListProperty<QAbstractAxis> "
-        "*list, qsizetype index)': names 'QQmlListProperty<QAbstractAxis>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def axesClearFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis> *list)':
-    names 'QQmlListProperty<QAbstractAxis>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeChart.axesClearFunc' has no cute function yet. Qt's "
-        "'void "
-        "DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis> "
-        "*list)': names 'QQmlListProperty<QAbstractAxis>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def axesCountFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    DeclarativeChart::axesCountFunc(QQmlListProperty<QAbstractAxis> *list)':
-    names 'QQmlListProperty<QAbstractAxis>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeChart.axesCountFunc' has no cute function yet. Qt's "
-        "'qsizetype "
-        "DeclarativeChart::axesCountFunc(QQmlListProperty<QAbstractAxis> "
-        "*list)': names 'QQmlListProperty<QAbstractAxis>', which has no "
-        "cute class yet.")

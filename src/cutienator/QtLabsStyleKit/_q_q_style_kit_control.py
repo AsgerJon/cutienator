@@ -26,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
+  from . import QQStyleKitControls
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,11 +46,12 @@ class QQStyleKitControl(QQStyleKitControlState):
   -----------
 
   Every function of Qt's QQStyleKitControl that has a ritual and that Python
-  can call so far, 3 names in all: 'metaObject', 'readStyleProperty',
-  'writeStyleProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QQStyleKitControl that Python can read are attributes, 2 in all:
-  'm_variations', 'm_writtenStates'; see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'metaObject', 'readStyleProperty',
+  'writeStyleProperty', 'controls', 'controlType'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQStyleKitControl that Python can read are
+  attributes, 2 in all: 'm_variations', 'm_writtenStates'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +64,10 @@ class QQStyleKitControl(QQStyleKitControlState):
   What has no ritual
   ------------------
 
-  9 of the 14 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
-  'QQStyleKitControls; 1 leans on 'QQStyleKitControl; 1 leans on 'vtable for
-  QQStyleKitControl', which Qt's source does not mark for use from outside Qt
-  and has no code for that could be taken; 1 leans on 'QQStyleKitDebug.
+  7 of the 14 functions Qt declares: 2 not a gap; 2 forbidden; 1 leans on
+  'QQStyleKitControl; 1 leans on 'vtable for QQStyleKitControl', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken; 1 leans on 'QQStyleKitDebug.
 
   What to expect
   --------------
@@ -82,8 +84,8 @@ class QQStyleKitControl(QQStyleKitControlState):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQStyleKitControl that has no cute function yet,
-    '__init__', 'controlType', 'controls', 'variations', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'variations', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +194,34 @@ class QQStyleKitControl(QQStyleKitControlState):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  def controls(self) -> Optional[QQStyleKitControls]:
+    """
+    Calls Qt's 'QQStyleKitControls *QQStyleKitControl::controls() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqstylekitcontrol.html#controls
+
+    Returns
+    -------
+
+    Optional[QQStyleKitControls]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQStyleKitControls *QQStyleKitControl::controls() const
+    address = self.uglySide.call('ritual_ZNK17QQStyleKitControl8controlsEv')
+    from . import QQStyleKitControls
+    return QQStyleKitControls._cuteAt(address)
+
+  def controlType(self) -> int:
+    """
+    Calls Qt's 'QQStyleKitExtendableControlType
+    QQStyleKitControl::controlType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqstylekitcontrol.html#controlType
+    """
+    #  QQStyleKitExtendableControlType QQStyleKitControl::controlType() const
+    return self.uglySide.call('ritual_ZNK17QQStyleKitControl11controlTypeEv')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,35 +327,6 @@ class QQStyleKitControl(QQStyleKitControlState):
         'ritual_ZN17QQStyleKitControl18writeStylePropertyEjRK8QVariant',
         key, self._valueOf(value),
     )
-
-  @staticmethod
-  def controlType(*__, **_) -> Never:
-    """
-    Qt's 'QQStyleKitExtendableControlType QQStyleKitControl::controlType()
-    const': leans on 'QQStyleKitControls::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitControl.controlType' has no cute function yet. Qt's "
-        "'QQStyleKitExtendableControlType QQStyleKitControl::controlType() "
-        "const': leans on 'QQStyleKitControls::staticMetaObject', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
-
-  @staticmethod
-  def controls(*__, **_) -> Never:
-    """
-    Qt's 'QQStyleKitControls *QQStyleKitControl::controls() const': leans on
-    'QQStyleKitControls::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitControl.controls' has no cute function yet. Qt's "
-        "'QQStyleKitControls *QQStyleKitControl::controls() const': leans "
-        "on 'QQStyleKitControls::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def variations(*__, **_) -> Never:

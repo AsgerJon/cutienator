@@ -21,7 +21,7 @@ from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QByteArray
 else:
@@ -29,6 +29,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QX11Info(CuteMixin, metaclass=MetaCute):
@@ -44,22 +48,16 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QX11Info that has a ritual and that Python can call
-  so far, 15 names in all: 'isPlatformX11', 'appDpiX', 'appDpiY',
+  so far, 18 names in all: 'isPlatformX11', 'appDpiX', 'appDpiY',
   'appRootWindow', 'appScreen', 'appTime', 'appUserTime', 'setAppTime',
   'setAppUserTime', 'getTimestamp', 'nextStartupId', 'setNextStartupId',
-  'isCompositingManagerRunning', 'generatePeekerId', 'removePeekerId'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'display', 'connection', 'isCompositingManagerRunning', 'generatePeekerId',
+  'removePeekerId', 'peekEventQueue'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Display *QX11Info::display()': gives 'struct _XDisplay', which has
-    no cute class yet.
-  - Qt's 'xcb_connection_t *QX11Info::connection()': gives
-    'xcb_connection_t', which has no cute class yet.
-  - Qt's 'bool QX11Info::peekEventQueue(PeekerCallback peeker, void
-    *peekerData, PeekOptions option, qint32 peekerId)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QX11Info::~QX11Info()': the destructor: Python removes its C++
     QX11Info by it, and has no other use for it.
 
@@ -74,9 +72,6 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QX11Info back gives a copy the ritual made for
     Python, in a new cute QX11Info.
-  - Each name of Qt's QX11Info that has no cute function yet, 'connection',
-    'display', 'peekEventQueue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QX11Info, each a class in here as in C++, and
@@ -275,6 +270,40 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  def display() -> Optional[int]:
+    """
+    Calls Qt's 'Display *QX11Info::display()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qx11info.html#display
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Display *', as a number; None when Qt gave
+      back no address.
+    """
+    #  Display *QX11Info::display()
+    return Rituals.call('ritual_ZN8QX11Info7displayEv')
+
+  @staticmethod
+  def connection() -> Optional[int]:
+    """
+    Calls Qt's 'xcb_connection_t *QX11Info::connection()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qx11info.html#connection
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'xcb_connection_t *', as a number; None
+      when Qt gave back no address.
+    """
+    #  xcb_connection_t *QX11Info::connection()
+    return Rituals.call('ritual_ZN8QX11Info10connectionEv')
+
+  @staticmethod
   @overload()
   @overload(int)
   def isCompositingManagerRunning(screen: int = -1) -> bool:
@@ -321,6 +350,58 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  bool QX11Info::removePeekerId(qint32 peekerId)
     return Rituals.call('ritual_ZN8QX11Info14removePeekerIdEi', peekerId)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, object)
+  @overload(NoneType, object)
+  @overload(int, object, PeekOptions)
+  @overload(NoneType, object, PeekOptions)
+  @overload(int, object, PeekOptions, int)
+  @overload(NoneType, object, PeekOptions, int)
+  def peekEventQueue(
+      peeker: Optional[int],
+      peekerData: object = None,
+      option: PeekOptions = PeekOptions.PeekDefault,
+      peekerId: int = -1,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QX11Info::peekEventQueue(PeekerCallback peeker, void
+    *peekerData, PeekOptions option, qint32 peekerId)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qx11info.html#peekEventQueue
+
+    Parameters
+    ----------
+
+    peeker : Optional[int]
+      The address of a 'bool (*)(xcb_generic_event_t *, void *)', which no
+      cute class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    peekerData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    option : PeekOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      PeekOptions.PeekDefault.
+
+    peekerId : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  bool QX11Info::peekEventQueue(PeekerCallback peeker, void *peekerData,
+    #      PeekOptions option, qint32 peekerId)
+    peekerData = CuteMixin._memoryOf(peekerData, None, True)
+    return Rituals.call(
+        'ritual_ZN8QX11Info14peekEventQueueEPFbP19xcb_generic_event_tPvES2_'
+        '6QFlagsINS_10PeekOptionEEi',
+        peeker, peekerData[0], option.value, peekerId,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,38 +506,3 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def connection(*__, **_) -> Never:
-    """
-    Qt's 'xcb_connection_t *QX11Info::connection()': gives
-    'xcb_connection_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QX11Info.connection' has no cute function yet. Qt's "
-        "'xcb_connection_t *QX11Info::connection()': gives "
-        "'xcb_connection_t', which has no cute class yet.")
-
-  @staticmethod
-  def display(*__, **_) -> Never:
-    """
-    Qt's 'Display *QX11Info::display()': gives 'struct _XDisplay', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QX11Info.display' has no cute function yet. Qt's 'Display "
-        "*QX11Info::display()': gives 'struct _XDisplay', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def peekEventQueue(*__, **_) -> Never:
-    """
-    Qt's 'bool QX11Info::peekEventQueue(PeekerCallback peeker, void
-    *peekerData, PeekOptions option, qint32 peekerId)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QX11Info.peekEventQueue' has no cute function yet. Qt's 'bool "
-        "QX11Info::peekEventQueue(PeekerCallback peeker, void *peekerData, "
-        "PeekOptions option, qint32 peekerId)': takes a type Python has no "
-        "way to hand over yet.")

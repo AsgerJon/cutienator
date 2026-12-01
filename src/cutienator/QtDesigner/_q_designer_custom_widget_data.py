@@ -22,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
 else:
@@ -49,10 +49,10 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerCustomWidgetData that has a ritual and that
-  Python can call so far, 9 names in all: 'parseXml', 'isNull', 'pluginPath',
-  'xmlClassName', 'xmlLanguage', 'xmlAddPageMethod', 'xmlExtends',
-  'xmlDisplayName', 'propertyToolTip'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 10 names in all: 'parseXml', 'isNull',
+  'pluginPath', 'xmlClassName', 'xmlLanguage', 'xmlAddPageMethod',
+  'xmlExtends', 'xmlDisplayName', 'xmlStringPropertyType', 'propertyToolTip'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +63,6 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDesignerCustomWidgetData::~QDesignerCustomWidgetData()': the
     destructor: Python removes its C++ QDesignerCustomWidgetData by it, and
     has no other use for it.
-  - Qt's 'bool QDesignerCustomWidgetData::xmlStringPropertyType(const QString
-    &name, StringPropertyType *type) const': names
-    'QDesignerCustomWidgetData::StringPropertyType', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -80,9 +76,6 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDesignerCustomWidgetData back gives a copy the
     ritual made for Python, in a new cute QDesignerCustomWidgetData.
-  - Each name of Qt's QDesignerCustomWidgetData that has no cute function
-    yet, 'xmlStringPropertyType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDesignerCustomWidgetData, each a class in
@@ -246,6 +239,35 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
     #  QString QDesignerCustomWidgetData::xmlDisplayName() const
     return self.uglySide.call(
         'ritual_ZNK25QDesignerCustomWidgetData14xmlDisplayNameEv',
+    )
+
+  @overload(str, int)
+  @overload(str, NoneType)
+  def xmlStringPropertyType(self, name: str, type: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QDesignerCustomWidgetData::xmlStringPropertyType(const
+    QString &name, StringPropertyType *type) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignercustomwidgetdata.html
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    type : Optional[int]
+      The address of a 'QDesignerCustomWidgetData::StringPropertyType', which
+      no cute class stands for, as a number: an int, passed on as it is. None
+      is passed on as no address.
+    """
+    #  bool QDesignerCustomWidgetData::xmlStringPropertyType(const QString
+    #      &name, StringPropertyType *type) const
+    return self.uglySide.call(
+        'ritual_ZNK25QDesignerCustomWidgetData21xmlStringPropertyTypeERK7QS'
+        'tringPSt4pairIN18qdesigner_internal26TextPropertyValidationModeEbE',
+        name, type,
     )
 
   @overload(str)
@@ -413,19 +435,3 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QDesignerCustomWidgetData8parseXmlERK7QStringS2_PS0_',
         xml, name, self._addressOf(errorMessage),
     ))
-
-  @staticmethod
-  def xmlStringPropertyType(*__, **_) -> Never:
-    """
-    Qt's 'bool QDesignerCustomWidgetData::xmlStringPropertyType(const QString
-    &name, StringPropertyType *type) const': names
-    'QDesignerCustomWidgetData::StringPropertyType', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDesignerCustomWidgetData.xmlStringPropertyType' has no cute "
-        "function yet. Qt's 'bool "
-        "QDesignerCustomWidgetData::xmlStringPropertyType(const QString "
-        "&name, StringPropertyType *type) const': names "
-        "'QDesignerCustomWidgetData::StringPropertyType', which has no cute "
-        "class yet.")

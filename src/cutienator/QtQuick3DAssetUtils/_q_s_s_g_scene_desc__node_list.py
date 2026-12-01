@@ -12,6 +12,7 @@ QSSGSceneDesc::NodeList binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,6 +22,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class NodeList(CuteMixin, metaclass=MetaCute):
@@ -36,20 +40,18 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGSceneDesc::NodeList yet. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGSceneDesc::NodeList that Python can read are attributes, 1 in all:
-  'count'; see the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGSceneDesc::NodeList that Python can read are attributes, 2 in all:
+  'head', 'count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGSceneDesc::NodeList::NodeList(void *const *data, qsizetype n)':
-    names 'void *const', which has no cute class yet.
   - Qt's 'QSSGSceneDesc::NodeList::~NodeList()': the destructor: Python
     removes its C++ QSSGSceneDesc::NodeList by it, and has no other use for
     it.
-  - Qt's 'reads the data member Node ** QSSGSceneDesc::NodeList::head': gives
-    a type Python has no way to take yet.
+  - Qt's 'writes the data member Node ** QSSGSceneDesc::NodeList::head': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -92,6 +94,7 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  head = Field()
   count = Field()
 
   #  Virtual Variables
@@ -99,6 +102,15 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @head.GET
+  def _getHead(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSSGSceneDesc::Node **
+    QSSGSceneDesc::NodeList::head'.
+    """
+    #  reads the data member Node ** QSSGSceneDesc::NodeList::head
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc8NodeList4head')
 
   @count.GET
   def _getCount(self) -> int:
@@ -167,6 +179,34 @@ class NodeList(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(NodeList, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc8NodeListC1ERKS0_', self._valueOf(other),
+    ))
+
+  @overload(object, int)
+  def __init__(self, data: object, n: int) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::NodeList::NodeList(void
+    *const *data, qsizetype n)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-nodelist.html#NodeList
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    n : int
+      Passed on as it is.
+    """
+    #  QSSGSceneDesc::NodeList::NodeList(void *const *data, qsizetype n)
+    data = self._memoryOf(data, ctypes.c_void_p, False)
+    self._noteCreation(NodeList, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8NodeListC1EPKPvx', data[0], n,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

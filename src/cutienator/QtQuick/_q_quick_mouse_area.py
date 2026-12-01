@@ -169,6 +169,18 @@ class QQuickMouseArea(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMouseArea'
+  #  The signals Qt declares in QQuickMouseArea, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'hoveredChanged', 'pressedChanged', 'enabledChanged',
+      'scrollGestureEnabledChanged', 'pressedButtonsChanged',
+      'acceptedButtonsChanged', 'hoverEnabledChanged', 'cursorShapeChanged',
+      'positionChanged', 'mouseXChanged', 'mouseYChanged',
+      'preventStealingChanged', 'propagateComposedEventsChanged', 'pressed',
+      'pressAndHold', 'released', 'clicked', 'doubleClicked', 'wheel',
+      'entered', 'exited', 'canceled', 'containsPressChanged',
+      'pressAndHoldIntervalChanged',
+  )
 
   #  What C++ makes a QQuickMouseArea of, unasked, where a QQuickMouseArea is
   #  taken: the one argument of each constructor Qt does not declare

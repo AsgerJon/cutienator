@@ -1,0 +1,52 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of Qt3DQui",
+    "ckScene3D/6.12.0/Qt3DQuickScene3D/private/scene3drenderer_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer10initializeEPS0_PNS_6Render16AbstractRendererE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer17beforeSynchronizeEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer15beforeRenderingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer25beforeRenderPassRecordingEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRenderer8shutdownEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender15Scene3DRenderer13QuickRenderer5isYUpEv": [
+      "bool", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer13QuickRenderer17m_lastMultisample": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer13QuickRenderer17m_lastMultisample": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_lastSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_lastSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer13QuickRenderer10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_take_Qt3DRender_Scene3DRenderer_QuickRenderer": [
+      "bool", "address", "chars", "address"
+    ]
+  }
+}

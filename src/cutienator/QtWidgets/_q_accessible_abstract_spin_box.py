@@ -64,26 +64,23 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   -----------
 
   Every function of Qt's QAccessibleAbstractSpinBox that has a ritual and
-  that Python can call so far, 27 names in all: 'state', 'text',
-  'currentValue', 'setCurrentValue', 'maximumValue', 'minimumValue',
-  'minimumStepSize', 'addSelection', 'attributes', 'cursorPosition',
-  'characterRect', 'selectionCount', 'offsetAtPoint', 'selection',
-  'textBeforeOffset', 'textAfterOffset', 'textAtOffset', 'removeSelection',
-  'setCursorPosition', 'setSelection', 'characterCount', 'scrollToSubstring',
-  'deleteText', 'insertText', 'replaceText', 'abstractSpinBox',
-  'lineEditIface'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QAccessibleAbstractSpinBox that Python can read are attributes, 1 in all:
-  'lineEdit'; see the section 'NAMESPACE'.
+  that Python can call so far, 28 names in all: 'state', 'text',
+  'interface_cast', 'currentValue', 'setCurrentValue', 'maximumValue',
+  'minimumValue', 'minimumStepSize', 'addSelection', 'attributes',
+  'cursorPosition', 'characterRect', 'selectionCount', 'offsetAtPoint',
+  'selection', 'textBeforeOffset', 'textAfterOffset', 'textAtOffset',
+  'removeSelection', 'setCursorPosition', 'setSelection', 'characterCount',
+  'scrollToSubstring', 'deleteText', 'insertText', 'replaceText',
+  'abstractSpinBox', 'lineEditIface'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QAccessibleAbstractSpinBox that Python can read are attributes, 1 in
+  all: 'lineEdit'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleAbstractSpinBox::~QAccessibleAbstractSpinBox()': the
     destructor: Python never removes a C++ QAccessibleAbstractSpinBox.
-  - Qt's 'void
-    *QAccessibleAbstractSpinBox::interface_cast(QAccessible::InterfaceType
-    t)': gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -788,6 +785,40 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleAbstractSpinBox::interface_cast(QAccessible::InterfaceType
+    t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleAbstractSpinBox::interface_cast(QAccessible::
+    #      InterfaceType t)
+    ritual = (
+        'ritual_ZN26QAccessibleAbstractSpinBox14interface_castEN11QAccessib'
+        'le13InterfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QAccessibleAbstractSpinBox14interface_castEN11QAc'
+          'cessible13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)
 
   @overload(int, int)
   def addSelection(self, startOffset: int, endOffset: int) -> None:

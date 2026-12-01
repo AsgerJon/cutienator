@@ -27,7 +27,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class Function(CuteMixin, metaclass=MetaCute):
@@ -44,23 +44,17 @@ class Function(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::Function that has a ritual and
-  that Python can call so far, 9 names in all:
+  that Python can call so far, 11 names in all:
   'lineAndStatementNumberOffset', 'labelInfosOffset', 'formalsTable',
-  'lineAndStatementNumberTable', 'formalsBegin', 'formalsEnd', 'code',
-  'calculateSize', 'align'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QV4::CompiledData::Function that
-  Python can read are attributes, 4 in all: 'returnType', 'location',
-  'flags', 'padding1'; see the section 'NAMESPACE'.
+  'localsTable', 'lineAndStatementNumberTable', 'formalsBegin', 'formalsEnd',
+  'labelInfoTable', 'code', 'calculateSize', 'align'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::Function that Python can read are attributes, 4 in all:
+  'returnType', 'location', 'flags', 'padding1'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const quint32_le *QV4::CompiledData::Function::localsTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-  - Qt's 'const quint32_le *QV4::CompiledData::Function::labelInfoTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
   - Qt's 'QV4::CompiledData::Function::~Function()': the destructor: Python
     removes its C++ QV4::CompiledData::Function by it, and has no other use
     for it.
@@ -77,9 +71,6 @@ class Function(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::CompiledData::Function back gives a copy the
     ritual made for Python, in a new cute QV4::CompiledData::Function.
-  - Each name of Qt's QV4::CompiledData::Function that has no cute function
-    yet, 'labelInfoTable', 'localsTable', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::CompiledData::Function, each a class in
@@ -290,6 +281,26 @@ class Function(CuteMixin, metaclass=MetaCute):
     )
     return QV4.CompiledData.Parameter._cuteAt(address)
 
+  def localsTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le *QV4::CompiledData::Function::localsTable()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-function.html#localsTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Function::localsTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData8Function11localsTableEv',
+    )
+
   def lineAndStatementNumberTable(
       self,
   ) -> Optional[QV4.CompiledData.CodeOffsetToLineAndStatement]:
@@ -356,6 +367,26 @@ class Function(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV412CompiledData8Function10formalsEndEv',
     )
     return QV4.CompiledData.Parameter._cuteAt(address)
+
+  def labelInfoTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const quint32_le
+    *QV4::CompiledData::Function::labelInfoTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-function.html#labelInfoTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const quint32_le *', as a number; None
+      when Qt gave back no address.
+    """
+    #  const quint32_le *QV4::CompiledData::Function::labelInfoTable() const
+    return self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData8Function14labelInfoTableEv',
+    )
 
   def code(self) -> Optional[str]:
     """
@@ -516,30 +547,3 @@ class Function(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def labelInfoTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Function::labelInfoTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Function.labelInfoTable' has no cute function "
-        "yet. Qt's 'const quint32_le "
-        "*QV4::CompiledData::Function::labelInfoTable() const': gives "
-        "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def localsTable(*__, **_) -> Never:
-    """
-    Qt's 'const quint32_le *QV4::CompiledData::Function::localsTable()
-    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Function.localsTable' has no cute function yet. "
-        "Qt's 'const quint32_le *QV4::CompiledData::Function::localsTable() "
-        "const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned "
-        "int>>', which has no cute class yet.")

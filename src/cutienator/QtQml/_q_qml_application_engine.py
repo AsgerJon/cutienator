@@ -139,6 +139,9 @@ class QQmlApplicationEngine(QQmlEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlApplicationEngine'
+  #  The signals Qt declares in QQmlApplicationEngine, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('objectCreated', 'objectCreationFailed')
 
   #  What C++ makes a QQmlApplicationEngine of, unasked, where a
   #  QQmlApplicationEngine is taken: the one argument of each constructor Qt

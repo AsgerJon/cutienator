@@ -16,14 +16,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
@@ -50,13 +51,13 @@ class QQuick3DMorphTarget(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DMorphTarget that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'weight',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'weight',
   'attributes', 'setWeight', 'setAttributes', 'weightChanged',
-  'attributesChanged', 'updateSpatialNode', 'markAllDirty', 'numAttribs'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DMorphTarget that Python can read are attributes, 4 in all:
-  'm_dirtyAttributes', 'm_weight', 'm_attributes', 'm_numAttribs'; see the
-  section 'NAMESPACE'.
+  'attributesChanged', 'updateSpatialNode', 'markAllDirty', 'numAttribs',
+  'markDirty'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuick3DMorphTarget that Python can read are attributes, 4
+  in all: 'm_dirtyAttributes', 'm_weight', 'm_attributes', 'm_numAttribs';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +68,6 @@ class QQuick3DMorphTarget(QQuick3DObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DMorphTarget::~QQuick3DMorphTarget()': the destructor:
     Python never removes a C++ QQuick3DMorphTarget.
-  - Qt's 'void QQuick3DMorphTarget::markDirty(QSSGMorphTargetDirtyType
-    type)': names the enum 'QQuick3DMorphTarget::QSSGMorphTargetDirtyType',
-    whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -90,9 +88,6 @@ class QQuick3DMorphTarget(QQuick3DObject):
   - Qt tells when it has removed the C++ QQuick3DMorphTarget. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DMorphTarget that has no cute function yet,
-    'markDirty', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DMorphTarget, each a class in here as
@@ -115,6 +110,15 @@ class QQuick3DMorphTarget(QQuick3DObject):
     Color = 0x40
 
   MorphTargetAttributes = MorphTargetAttribute
+
+  class QSSGMorphTargetDirtyType(CuteNum):
+    """
+    The enum 'QQuick3DMorphTarget::QSSGMorphTargetDirtyType' of Qt, with the
+    2 names Qt gives in it.
+    """
+
+    WeightDirty = Kee[int](1)
+    MorphTargetAttributesDirty = Kee[int](2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +174,9 @@ class QQuick3DMorphTarget(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DMorphTarget'
+  #  The signals Qt declares in QQuick3DMorphTarget, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('weightChanged', 'attributesChanged')
 
   #  A C++ QQuick3DMorphTarget Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -525,16 +532,23 @@ class QQuick3DMorphTarget(QQuick3DObject):
     #  size_t QQuick3DMorphTarget::numAttribs()
     return self.uglySide.call('ritual_ZN19QQuick3DMorphTarget10numAttribsEv')
 
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
+  @overload(QSSGMorphTargetDirtyType)
+  def markDirty(self, type: QSSGMorphTargetDirtyType) -> None:
     """
-    Qt's 'void QQuick3DMorphTarget::markDirty(QSSGMorphTargetDirtyType
-    type)': names the enum 'QQuick3DMorphTarget::QSSGMorphTargetDirtyType',
-    whose class cannot be named here.
+    Calls Qt's 'void QQuick3DMorphTarget::markDirty(QSSGMorphTargetDirtyType
+    type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dmorphtarget.html#markDirty
+
+    Parameters
+    ----------
+
+    type : QSSGMorphTargetDirtyType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QQuick3DMorphTarget.markDirty' has no cute function yet. Qt's "
-        "'void QQuick3DMorphTarget::markDirty(QSSGMorphTargetDirtyType "
-        "type)': names the enum "
-        "'QQuick3DMorphTarget::QSSGMorphTargetDirtyType', whose class "
-        "cannot be named here.")
+    #  void QQuick3DMorphTarget::markDirty(QSSGMorphTargetDirtyType type)
+    self.uglySide.call(
+        'ritual_ZN19QQuick3DMorphTarget9markDirtyENS_24QSSGMorphTargetDirty'
+        'TypeE',
+        type.value,
+    )

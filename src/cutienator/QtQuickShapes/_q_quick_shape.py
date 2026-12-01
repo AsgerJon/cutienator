@@ -218,6 +218,15 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShape'
+  #  The signals Qt declares in QQuickShape, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'rendererChanged', 'asynchronousChanged',
+      'vendorExtensionsEnabledChanged', 'statusChanged',
+      'preferredRendererTypeChanged', 'boundingRectChanged',
+      'containsModeChanged', 'fillModeChanged', 'horizontalAlignmentChanged',
+      'verticalAlignmentChanged',
+  )
 
   #  What C++ makes a QQuickShape of, unasked, where a QQuickShape is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

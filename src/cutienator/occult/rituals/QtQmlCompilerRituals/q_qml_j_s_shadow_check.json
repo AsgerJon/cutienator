@@ -83,6 +83,9 @@
     "ritual_get_17QQmlJSShadowCheck7m_state": ["address", "address"],
     "ritual_set_17QQmlJSShadowCheck7m_state": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17QQmlJSShadowCheck16startInstructionEN3QV44Moth5Instr4TypeE": [
+      "int", "address", "int"
     ]
   }
 }

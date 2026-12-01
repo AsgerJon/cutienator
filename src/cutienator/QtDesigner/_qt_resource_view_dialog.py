@@ -48,10 +48,10 @@ class QtResourceViewDialog(QDialog):
   -----------
 
   Every function of Qt's QtResourceViewDialog that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
   'selectedResource', 'selectResource', 'isResourceEditingEnabled',
-  'setResourceEditingEnabled'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setResourceEditingEnabled', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +62,9 @@ class QtResourceViewDialog(QDialog):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QtResourceViewDialog::~QtResourceViewDialog()': the destructor:
     Python never removes a C++ QtResourceViewDialog.
-  - Qt's 'QtResourceViewDialogPrivate *QtResourceViewDialog::d_func()': gives
-    'QtResourceViewDialogPrivate', which has no cute class yet.
   - Qt's 'const QtResourceViewDialogPrivate *QtResourceViewDialog::d_func()
-    const': gives 'QtResourceViewDialogPrivate', which has no cute class yet.
+    const': takes in Python what 'QtResourceViewDialogPrivate
+    *QtResourceViewDialog::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -325,3 +324,19 @@ class QtResourceViewDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN20QtResourceViewDialog14selectResourceERK7QString', path,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtResourceViewDialogPrivate *QtResourceViewDialog::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourceviewdialog.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtResourceViewDialogPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QtResourceViewDialogPrivate *QtResourceViewDialog::d_func()
+    return self.uglySide.call('ritual_ZN20QtResourceViewDialog6d_funcEv')

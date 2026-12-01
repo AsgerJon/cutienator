@@ -22,7 +22,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,8 +48,7 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
   No function of Qt's Qt3DRender::Render::RenderPassParameterData yet. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   Qt3DRender::Render::RenderPassParameterData that Python can read are
-  attributes, 2 in all: 'pass_', 'parameterInfo'; see the section
-  'NAMESPACE'.
+  attributes, 1 in all: 'pass_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +58,10 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
     )': the destructor: Python removes its C++
     Qt3DRender::Render::RenderPassParameterData by it, and has no other use
     for it.
+  - Qt's 'reads the data member ParameterInfoList
+    Qt3DRender::Render::RenderPassParameterData::parameterInfo': a list of
+    'Qt3DRender::Render::ParameterInfo', whose class has no rituals of that
+    list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -107,7 +109,6 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   pass_ = Field()
-  parameterInfo = Field()
 
   #  Virtual Variables
 
@@ -128,23 +129,6 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DRender.Render.RenderPass._cuteAt(address)
 
-  @parameterInfo.GET
-  def _getParameterInfo(self) -> QList[Qt3DRender.Render.ParameterInfo]:
-    """
-    Reads Qt's data member 'Qt3DRender::Render::ParameterInfoList
-    Qt3DRender::Render::RenderPassParameterData::parameterInfo' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this Qt3DRender::Render::RenderPassParameterData. It keeps this
-    object alive while it is held.
-    """
-    #  reads the data member ParameterInfoList
-    #      Qt3DRender::Render::RenderPassParameterData::parameterInfo
-    address = self.uglySide.call(
-        'ritual_get_10Qt3DRender6Render23RenderPassParameterData13parameter'
-        'Info',
-    )
-    return QList[Qt3DRender.Render.ParameterInfo]._cuteInside(address, self)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,29 +148,6 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_10Qt3DRender6Render23RenderPassParameterData4pass',
         self._addressOf(value),
-    )
-
-  @parameterInfo.SET
-  def _setParameterInfo(
-      self,
-      value: QList[Qt3DRender.Render.ParameterInfo],
-  ) -> None:
-    """
-    Writes Qt's data member 'Qt3DRender::Render::ParameterInfoList
-    Qt3DRender::Render::RenderPassParameterData::parameterInfo'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[Qt3DRender.Render.ParameterInfo](value)
-    if not isinstance(value, QList[Qt3DRender.Render.ParameterInfo]):
-      raise TypeException(
-          'parameterInfo', value, QList[Qt3DRender.Render.ParameterInfo])
-    #  writes the data member ParameterInfoList
-    #      Qt3DRender::Render::RenderPassParameterData::parameterInfo
-    self.uglySide.call(
-        'ritual_set_10Qt3DRender6Render23RenderPassParameterData13parameter'
-        'Info',
-        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -65,6 +65,9 @@ class ProxyInfo(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'ProxyInfo::~ProxyInfo()': the destructor: Python never removes a
     C++ ProxyInfo.
+  - Qt's 'bool
+    ProxyInfo::setReverseProxy(QRemoteObjectHostBase::RemoteObjectNameFilter
+    filter)': takes a type Python has no way to hand over yet.
   - Qt's 'void ProxyInfo::proxyObject(const QRemoteObjectSourceLocation
     &entry, ProxyDirection direction)': names 'QRemoteObjectSourceLocation',
     which has no cute class yet.
@@ -75,7 +78,7 @@ class ProxyInfo(QObject):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 3 leans on 'ProxyInfo; 2 not a gap.
+  4 of the 12 functions Qt declares: 2 not a gap; 2 leans on 'ProxyInfo.
 
   What to expect
   --------------
@@ -340,15 +343,12 @@ class ProxyInfo(QObject):
     """
     Qt's 'bool
     ProxyInfo::setReverseProxy(QRemoteObjectHostBase::RemoteObjectNameFilter
-    filter)': leans on 'ProxyInfo::staticMetaObject', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    filter)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'ProxyInfo.setReverseProxy' has no cute function yet. Qt's 'bool "
         "ProxyInfo::setReverseProxy(QRemoteObjectHostBase::RemoteObjectNameF"
-        "ilter filter)': leans on 'ProxyInfo::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "ilter filter)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def unproxyObject(*__, **_) -> Never:

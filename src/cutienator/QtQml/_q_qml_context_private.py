@@ -54,35 +54,24 @@ class QQmlContextPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQmlContextPrivate that has a ritual and that Python
-  can call so far, 11 names in all: 'q_func', 'get', 'notifyIndex',
-  'setNotifyIndex', 'numPropertyValues', 'appendPropertyValue',
-  'setPropertyValue', 'propertyValue', 'appendInstance', 'cleanInstances',
-  'emitDestruction'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQmlContextPrivate that Python can read are
-  attributes, 3 in all: 'm_data', 'm_propertyValues', 'm_notifyIndex'; see
-  the section 'NAMESPACE'.
+  can call so far, 14 names in all: 'q_func', 'get', 'context_count',
+  'context_at', 'dropDestroyedQObject', 'notifyIndex', 'setNotifyIndex',
+  'numPropertyValues', 'appendPropertyValue', 'setPropertyValue',
+  'propertyValue', 'appendInstance', 'cleanInstances', 'emitDestruction'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlContextPrivate that Python can read are attributes, 3 in all: 'm_data',
+  'm_propertyValues', 'm_notifyIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQmlContext *QQmlContextPrivate::q_func() const': takes in
     Python what 'QQmlContext *QQmlContextPrivate::q_func()' takes.
-  - Qt's 'qsizetype
-    QQmlContextPrivate::context_count(QQmlListProperty<QObject> *a0)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'QObject *QQmlContextPrivate::context_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
   - Qt's 'QList<QPointer<QObject>> QQmlContextPrivate::instances() const':
     gives a type Python has no way to take yet.
   - Qt's 'QQmlContextPrivate::QQmlContextPrivate(QQmlContext *publicContext,
     const QQmlRefPointer<QQmlContextData> &parent, QQmlEngine *engine)':
     names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 19 functions Qt declares: 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -96,8 +85,8 @@ class QQmlContextPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QQmlContextPrivate.
   - Each name of Qt's QQmlContextPrivate that has no cute function yet,
-    'context_at', 'context_count', 'dropDestroyedQObject', 'instances', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'instances', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +154,72 @@ class QQmlContextPrivate(QObjectPrivate):
     )
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def context_count(prop: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQmlContextPrivate::context_count(QQmlListProperty<QObject> *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcontextprivate.html#context_count
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQmlContextPrivate::context_count(QQmlListProperty<QObject>
+    #      *a0)
+    return Rituals.call(
+        'ritual_ZN18QQmlContextPrivate13context_countEP16QQmlListPropertyI7'
+        'QObjectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def context_at(prop: Optional[int], index: int) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject
+    *QQmlContextPrivate::context_at(QQmlListProperty<QObject> *a0, qsizetype
+    a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlcontextprivate.html#context_at
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QObject *QQmlContextPrivate::context_at(QQmlListProperty<QObject> *a0,
+    #      qsizetype a1)
+    address = Rituals.call(
+        'ritual_ZN18QQmlContextPrivate10context_atEP16QQmlListPropertyI7QOb'
+        'jectEx',
+        prop, index,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,6 +511,38 @@ class QQmlContextPrivate(QObjectPrivate):
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
 
+  @overload(str, QObject)
+  @overload(str, NoneType)
+  def dropDestroyedQObject(
+      self,
+      name: str,
+      destroyed: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlContextPrivate::dropDestroyedQObject(const QString
+    &name, QObject *destroyed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcontextprivate.html#dropDestroyedQObject
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    destroyed : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlContextPrivate::dropDestroyedQObject(const QString &name,
+    #      QObject *destroyed)
+    self.uglySide.call(
+        'ritual_ZN18QQmlContextPrivate20dropDestroyedQObjectERK7QStringP7QO'
+        'bject',
+        name, self._addressOf(destroyed, 'QObject'),
+    )
+
   @overload(QVariant)
   def appendPropertyValue(self, value: QVariant) -> None:
     """
@@ -519,48 +606,6 @@ class QQmlContextPrivate(QObjectPrivate):
     """
     #  void QQmlContextPrivate::emitDestruction()
     self.uglySide.call('ritual_ZN18QQmlContextPrivate15emitDestructionEv')
-
-  @staticmethod
-  def context_at(*__, **_) -> Never:
-    """
-    Qt's 'QObject *QQmlContextPrivate::context_at(QQmlListProperty<QObject>
-    *a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlContextPrivate.context_at' has no cute function yet. Qt's "
-        "'QObject *QQmlContextPrivate::context_at(QQmlListProperty<QObject> "
-        "*a0, qsizetype a1)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def context_count(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQmlContextPrivate::context_count(QQmlListProperty<QObject> *a0)': names
-    'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlContextPrivate.context_count' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQmlContextPrivate::context_count(QQmlListProperty<QObject> *a0)': "
-        "names 'QQmlListProperty<QObject>', which has no cute class yet.")
-
-  @staticmethod
-  def dropDestroyedQObject(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlContextPrivate::dropDestroyedQObject(const QString &name,
-    QObject *destroyed)': leans on 'QV4::IdentifierHash::toIdentifier(QString
-    const&) const', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlContextPrivate.dropDestroyedQObject' has no cute function "
-        "yet. Qt's 'void QQmlContextPrivate::dropDestroyedQObject(const "
-        "QString &name, QObject *destroyed)': leans on "
-        "'QV4::IdentifierHash::toIdentifier(QString const&) const', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
 
   @staticmethod
   def instances(*__, **_) -> Never:

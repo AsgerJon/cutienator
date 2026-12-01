@@ -44,7 +44,7 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QVkRenderTargetData yet. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QVkRenderTargetData that
-  Python can read are attributes, 10 in all: 'rp', 'pixelSize', 'dpr',
+  Python can read are attributes, 11 in all: 'fb', 'rp', 'pixelSize', 'dpr',
   'sampleCount', 'colorAttCount', 'dsAttCount', 'resolveAttCount',
   'dsResolveAttCount', 'shadingRateAttCount', 'multiViewCount'; see the
   section 'NAMESPACE'.
@@ -55,8 +55,8 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QVkRenderTargetData::~QVkRenderTargetData()': the destructor:
     Python removes its C++ QVkRenderTargetData by it, and has no other use
     for it.
-  - Qt's 'reads the data member VkFramebuffer QVkRenderTargetData::fb': gives
-    'VkFramebuffer', which has no cute class yet.
+  - Qt's 'writes the data member VkFramebuffer QVkRenderTargetData::fb': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -99,6 +99,7 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  fb = Field()
   rp = Field()
   pixelSize = Field()
   dpr = Field()
@@ -115,6 +116,14 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fb.GET
+  def _getFb(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkFramebuffer QVkRenderTargetData::fb'.
+    """
+    #  reads the data member VkFramebuffer QVkRenderTargetData::fb
+    return self.uglySide.call('ritual_get_19QVkRenderTargetData2fb')
 
   @rp.GET
   def _getRp(self) -> Optional[QVkRenderPassDescriptor]:

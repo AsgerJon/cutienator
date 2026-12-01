@@ -12,6 +12,7 @@ QMdiSubWindowPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,17 +27,18 @@ from ..QtCore import Qt
 from . import QMdiSubWindow, QStyle, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QSize
-  from ..QtGui import QPalette
-  from . import QStyleOptionTitleBar
+  from ..QtGui import QPalette, QRegion
+  from . import QMenuBar, QSizeGrip, QStyleOptionTitleBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
+  QSizeGrip = WAIT['QSizeGrip']
   QStyleOptionTitleBar = WAIT['QStyleOptionTitleBar']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,31 +58,32 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QMdiSubWindowPrivate that has a ritual and that
-  Python can call so far, 36 names in all: 'q_func',
+  Python can call so far, 41 names in all: 'q_func',
   '_q_updateStaysOnTopHint', '_q_enterInteractiveMode',
   'leaveInteractiveMode', 'removeBaseWidget', 'initOperationMap',
   'updateCursor', 'updateDirtyRegions', 'updateGeometryConstraints',
-  'updateMask', 'getOperation', 'titleBarOptions', 'ensureWindowState',
-  'titleBarHeight', 'drawTitleBarWhenMaximized', 'updateWindowTitle',
-  'enterRubberBandMode', 'leaveRubberBandMode', 'desktopPalette',
-  'setFocusWidget', 'restoreFocus', 'storeFocusWidget', 'setWindowFlags',
-  'setEnabled', 'addToSystemMenu', 'iconSize', 'setSizeGripVisible',
-  'originalWindowTitle', 'originalWindowTitleHelper', 'setNewWindowTitle',
-  'getSubControl', 'setNewGeometry', 'hasBorder', 'autoRaise',
-  'isResizeOperation', 'isMoveOperation'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QMdiSubWindowPrivate that Python can read are attributes,
-  33 in all: 'rubberBand', 'mousePressPosition', 'oldGeometry',
-  'internalMinimumSize', 'userMinimumSize', 'restoreSize', 'resizeEnabled',
-  'moveEnabled', 'isInInteractiveMode', 'isInRubberBandMode', 'isShadeMode',
-  'ignoreWindowTitleChange', 'ignoreNextActivationEvent',
-  'activationEnabled', 'isShadeRequestFromMinimizeMode', 'isMaximizeMode',
-  'isWidgetHiddenByUs', 'isActive', 'isExplicitlyDeactivated',
-  'keyboardSingleStep', 'keyboardPageStep', 'currentOperation',
-  'hoveredSubControl', 'activeSubControl', 'focusInReason', 'options',
-  'lastChildWindowTitle', 'titleBarPalette', 'windowTitle', 'font',
-  'menuIcon', 'cachedStyleOptions', 'originalTitle'; see the section
-  'NAMESPACE'.
+  'updateMask', 'setNewGeometry', 'processClickedSubControl', 'getRegion',
+  'getOperation', 'titleBarOptions', 'ensureWindowState', 'titleBarHeight',
+  'sizeParameters', 'drawTitleBarWhenMaximized', 'menuBar',
+  'updateWindowTitle', 'enterRubberBandMode', 'leaveRubberBandMode',
+  'desktopPalette', 'setFocusWidget', 'restoreFocus', 'storeFocusWidget',
+  'setWindowFlags', 'setEnabled', 'addToSystemMenu', 'iconSize',
+  'setSizeGrip', 'setSizeGripVisible', 'originalWindowTitle',
+  'originalWindowTitleHelper', 'setNewWindowTitle', 'getSubControl',
+  'hasBorder', 'autoRaise', 'isResizeOperation', 'isMoveOperation'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QMdiSubWindowPrivate that Python
+  can read are attributes, 33 in all: 'rubberBand', 'mousePressPosition',
+  'oldGeometry', 'internalMinimumSize', 'userMinimumSize', 'restoreSize',
+  'resizeEnabled', 'moveEnabled', 'isInInteractiveMode',
+  'isInRubberBandMode', 'isShadeMode', 'ignoreWindowTitleChange',
+  'ignoreNextActivationEvent', 'activationEnabled',
+  'isShadeRequestFromMinimizeMode', 'isMaximizeMode', 'isWidgetHiddenByUs',
+  'isActive', 'isExplicitlyDeactivated', 'keyboardSingleStep',
+  'keyboardPageStep', 'currentOperation', 'hoveredSubControl',
+  'activeSubControl', 'focusInReason', 'options', 'lastChildWindowTitle',
+  'titleBarPalette', 'windowTitle', 'font', 'menuIcon', 'cachedStyleOptions',
+  'originalTitle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,9 +94,9 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   What has no ritual
   ------------------
 
-  18 of the 56 functions Qt declares: 11 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 7 leans on
-  'QMdiSubWindowPrivate.
+  12 of the 56 functions Qt declares: 7 leans on 'QMdiSubWindowPrivate; 4
+  Qt's library has no name for it, and its code in Qt's source does not
+  compile apart from its file; 1 leans on 'QMdi.
 
   What to expect
   --------------
@@ -107,12 +110,11 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     is as in C++.
   - Python never removes the C++ QMdiSubWindowPrivate.
   - Each name of Qt's QMdiSubWindowPrivate that has no cute function yet,
-    '__init__', '_q_processFocusChanged', 'createSystemMenu', 'getRegion',
-    'menuBar', 'processClickedSubControl', 'removeButtonsFromMenuBar',
-    'setActive', 'setMaximizeMode', 'setMinimizeMode', 'setNormalMode',
-    'setSizeGrip', 'showButtonsInMenuBar', 'sizeParameters', 'updateActions',
-    'updateInternalWindowTitle', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', '_q_processFocusChanged', 'createSystemMenu',
+    'removeButtonsFromMenuBar', 'setActive', 'setMaximizeMode',
+    'setMinimizeMode', 'setNormalMode', 'showButtonsInMenuBar',
+    'updateActions', 'updateInternalWindowTitle', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMdiSubWindowPrivate, each a class in here as
@@ -935,6 +937,35 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
         'ritual_get_20QMdiSubWindowPrivate13originalTitle',
     )
 
+  @overload(Operation)
+  def getRegion(self, operation: Operation) -> QRegion:
+    """
+    Calls Qt's 'QRegion QMdiSubWindowPrivate::getRegion(Operation operation)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#getRegion
+
+    Parameters
+    ----------
+
+    operation : Operation
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QRegion
+      A new cute QRegion around the copy Qt gave back. Python owns it.
+    """
+    #  QRegion QMdiSubWindowPrivate::getRegion(Operation operation) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QMdiSubWindowPrivate9getRegionENS_9OperationE',
+        operation.value,
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteOwning(address)
+
   @overload(QPoint)
   def getOperation(self, pos: QPoint) -> Operation:
     """
@@ -1035,6 +1066,26 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     return self.uglySide.call(
         'ritual_ZNK20QMdiSubWindowPrivate25drawTitleBarWhenMaximizedEv',
     )
+
+  def menuBar(self) -> Optional[QMenuBar]:
+    """
+    Calls Qt's 'QMenuBar *QMdiSubWindowPrivate::menuBar() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdisubwindowprivate.html#menuBar
+
+    Returns
+    -------
+
+    Optional[QMenuBar]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QMenuBar *QMdiSubWindowPrivate::menuBar() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QMdiSubWindowPrivate7menuBarEv',
+    )
+    from . import QMenuBar
+    return QMenuBar._cuteAt(address)
 
   def desktopPalette(self) -> QPalette:
     """
@@ -1659,6 +1710,50 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
         'ritual_set_20QMdiSubWindowPrivate13originalTitle', value,
     )
 
+  @overload(QPoint)
+  def setNewGeometry(self, pos: QPoint) -> None:
+    """
+    Calls Qt's 'void QMdiSubWindowPrivate::setNewGeometry(const QPoint
+    &pos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#setNewGeometry
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+    """
+    #  void QMdiSubWindowPrivate::setNewGeometry(const QPoint &pos)
+    self.uglySide.call(
+        'ritual_ZN20QMdiSubWindowPrivate14setNewGeometryERK6QPoint',
+        self._valueOf(pos),
+    )
+
+  @overload(QRect)
+  @overload(NoneType)
+  def setNewGeometry(self, geometry: Optional[QRect]) -> None:
+    """
+    Calls Qt's 'void QMdiSubWindowPrivate::setNewGeometry(QRect *geometry)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#setNewGeometry
+
+    Parameters
+    ----------
+
+    geometry : Optional[QRect]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMdiSubWindowPrivate::setNewGeometry(QRect *geometry)
+    self.uglySide.call(
+        'ritual_ZN20QMdiSubWindowPrivate14setNewGeometryEP5QRect',
+        self._addressOf(geometry),
+    )
+
   def setFocusWidget(self) -> None:
     """
     Calls Qt's 'void QMdiSubWindowPrivate::setFocusWidget()'.
@@ -1722,6 +1817,28 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
         action.value, enable,
     )
 
+  @overload(QSizeGrip)
+  @overload(NoneType)
+  def setSizeGrip(self, sizeGrip: Optional[QSizeGrip]) -> None:
+    """
+    Calls Qt's 'void QMdiSubWindowPrivate::setSizeGrip(QSizeGrip *sizeGrip)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#setSizeGrip
+
+    Parameters
+    ----------
+
+    sizeGrip : Optional[QSizeGrip]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QMdiSubWindowPrivate::setSizeGrip(QSizeGrip *sizeGrip)
+    self.uglySide.call(
+        'ritual_ZN20QMdiSubWindowPrivate11setSizeGripEP9QSizeGrip',
+        self._addressOf(sizeGrip),
+    )
+
   @overload()
   @overload(bool)
   def setSizeGripVisible(self, visible: bool = True) -> None:
@@ -1753,28 +1870,6 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     #  void QMdiSubWindowPrivate::setNewWindowTitle()
     self.uglySide.call(
         'ritual_ZN20QMdiSubWindowPrivate17setNewWindowTitleEv',
-    )
-
-  @overload(QRect)
-  @overload(NoneType)
-  def setNewGeometry(self, geometry: Optional[QRect]) -> None:
-    """
-    Calls Qt's 'void QMdiSubWindowPrivate::setNewGeometry(QRect *geometry)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#setNewGeometry
-
-    Parameters
-    ----------
-
-    geometry : Optional[QRect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QMdiSubWindowPrivate::setNewGeometry(QRect *geometry)
-    self.uglySide.call(
-        'ritual_ZN20QMdiSubWindowPrivate14setNewGeometryEP5QRect',
-        self._addressOf(geometry),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1941,6 +2036,18 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     #  void QMdiSubWindowPrivate::updateMask()
     self.uglySide.call('ritual_ZN20QMdiSubWindowPrivate10updateMaskEv')
 
+  def processClickedSubControl(self) -> None:
+    """
+    Calls Qt's 'void QMdiSubWindowPrivate::processClickedSubControl()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#processClickedSubControl
+    """
+    #  void QMdiSubWindowPrivate::processClickedSubControl()
+    self.uglySide.call(
+        'ritual_ZN20QMdiSubWindowPrivate24processClickedSubControlEv',
+    )
+
   @overload(Qt.WindowState)
   def ensureWindowState(self, state: Qt.WindowState) -> None:
     """
@@ -1962,6 +2069,30 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
         'teE',
         state.value,
     )
+
+  def sizeParameters(self) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QMdiSubWindowPrivate::sizeParameters(int *margin, int
+    *minWidth) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdisubwindowprivate.html#sizeParameters
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'margin' and 'minWidth', in that order.
+    """
+    #  void QMdiSubWindowPrivate::sizeParameters(int *margin, int *minWidth)
+    #      const
+    margin = ctypes.c_int()
+    minWidth = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK20QMdiSubWindowPrivate14sizeParametersEPiS0_',
+        ctypes.addressof(margin), ctypes.addressof(minWidth),
+    )
+    return margin.value, minWidth.value
 
   @overload(bool)
   def updateWindowTitle(self, requestFromChild: bool) -> None:
@@ -2117,64 +2248,20 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
         "outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def getRegion(*__, **_) -> Never:
-    """
-    Qt's 'QRegion QMdiSubWindowPrivate::getRegion(Operation operation)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'SubControls'; did you mean 'QStyleOptionTitleBar::subControls'?.
-    """
-    raise NotImplementedError(
-        "'QMdiSubWindowPrivate.getRegion' has no cute function yet. Qt's "
-        "'QRegion QMdiSubWindowPrivate::getRegion(Operation operation) "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'SubControls'; did you mean "
-        "'QStyleOptionTitleBar::subControls'?.")
-
-  @staticmethod
-  def menuBar(*__, **_) -> Never:
-    """
-    Qt's 'QMenuBar *QMdiSubWindowPrivate::menuBar() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'isChildOfTabbedQMdiArea'.
-    """
-    raise NotImplementedError(
-        "'QMdiSubWindowPrivate.menuBar' has no cute function yet. Qt's "
-        "'QMenuBar *QMdiSubWindowPrivate::menuBar() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'isChildOfTabbedQMdiArea'.")
-
-  @staticmethod
-  def processClickedSubControl(*__, **_) -> Never:
-    """
-    Qt's 'void QMdiSubWindowPrivate::processClickedSubControl()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'isMacStyle'.
-    """
-    raise NotImplementedError(
-        "'QMdiSubWindowPrivate.processClickedSubControl' has no cute "
-        "function yet. Qt's 'void "
-        "QMdiSubWindowPrivate::processClickedSubControl()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'isMacStyle'.")
-
-  @staticmethod
   def removeButtonsFromMenuBar(*__, **_) -> Never:
     """
-    Qt's 'void QMdiSubWindowPrivate::removeButtonsFromMenuBar()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'isChildOfTabbedQMdiArea'.
+    Qt's 'void QMdiSubWindowPrivate::removeButtonsFromMenuBar()': leans on
+    'QMdi::ControlContainer::removeButtonsFromMenuBar(QMenuBar*)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QMdiSubWindowPrivate.removeButtonsFromMenuBar' has no cute "
         "function yet. Qt's 'void "
-        "QMdiSubWindowPrivate::removeButtonsFromMenuBar()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'isChildOfTabbedQMdiArea'.")
+        "QMdiSubWindowPrivate::removeButtonsFromMenuBar()': leans on "
+        "'QMdi::ControlContainer::removeButtonsFromMenuBar(QMenuBar*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def setActive(*__, **_) -> Never:
@@ -2239,49 +2326,20 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
         "for that could be taken.")
 
   @staticmethod
-  def setSizeGrip(*__, **_) -> Never:
-    """
-    Qt's 'void QMdiSubWindowPrivate::setSizeGrip(QSizeGrip *sizeGrip)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'isMacStyle'.
-    """
-    raise NotImplementedError(
-        "'QMdiSubWindowPrivate.setSizeGrip' has no cute function yet. Qt's "
-        "'void QMdiSubWindowPrivate::setSizeGrip(QSizeGrip *sizeGrip)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'isMacStyle'.")
-
-  @staticmethod
   def showButtonsInMenuBar(*__, **_) -> Never:
     """
     Qt's 'void QMdiSubWindowPrivate::showButtonsInMenuBar(QMenuBar
     *menuBar)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'isChildOfTabbedQMdiArea'.
+    does not compile apart from its file: unknown type name
+    'ControlContainer'; did you mean 'QMdi::ControlContainer'?.
     """
     raise NotImplementedError(
         "'QMdiSubWindowPrivate.showButtonsInMenuBar' has no cute function "
         "yet. Qt's 'void "
         "QMdiSubWindowPrivate::showButtonsInMenuBar(QMenuBar *menuBar)': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'isChildOfTabbedQMdiArea'.")
-
-  @staticmethod
-  def sizeParameters(*__, **_) -> Never:
-    """
-    Qt's 'void QMdiSubWindowPrivate::sizeParameters(int *margin, int
-    *minWidth) const': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'NumSubControls'.
-    """
-    raise NotImplementedError(
-        "'QMdiSubWindowPrivate.sizeParameters' has no cute function yet. "
-        "Qt's 'void QMdiSubWindowPrivate::sizeParameters(int *margin, int "
-        "*minWidth) const': Qt's library has no name for it, and its code "
-        "in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'NumSubControls'.")
+        "not compile apart from its file: unknown type name "
+        "'ControlContainer'; did you mean 'QMdi::ControlContainer'?.")
 
   @staticmethod
   def updateActions(*__, **_) -> Never:

@@ -78,9 +78,10 @@ class QQuickGraphicsInfo(QObject):
   What has no ritual
   ------------------
 
-  6 of the 29 functions Qt declares: 3 leans on 'QQuickGraphicsInfo; 2 not a
-  gap; 1 leans on 'vtable for QQuickGraphicsInfo', which Qt's source does not
-  mark for use from outside Qt and has no code for that could be taken.
+  6 of the 29 functions Qt declares: 3 leans on 'vtable for
+  QQuickGraphicsInfo', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken; 2 not a gap; 1 leans on
+  'QQuickGraphicsInfo.
 
   What to expect
   --------------
@@ -135,6 +136,15 @@ class QQuickGraphicsInfo(QObject):
     OpenGLCoreProfile = Kee[int](1)
     OpenGLCompatibilityProfile = Kee[int](2)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickGraphicsInfo::QmlIsUncreatable' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class RenderableType(CuteNum):
     """
     The enum 'QQuickGraphicsInfo::RenderableType' of Qt, with the 3 names Qt
@@ -186,6 +196,13 @@ class QQuickGraphicsInfo(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphicsInfo'
+  #  The signals Qt declares in QQuickGraphicsInfo, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'apiChanged', 'shaderTypeChanged', 'shaderCompilationTypeChanged',
+      'shaderSourceTypeChanged', 'majorVersionChanged',
+      'minorVersionChanged', 'profileChanged', 'renderableTypeChanged',
+  )
 
   #  Fallback Variables
 
@@ -628,8 +645,8 @@ class QQuickGraphicsInfo(QObject):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QQuickGraphicsInfo::QQuickGraphicsInfo(QQuickItem *item)': leans
-      on 'QQuickGraphicsInfo::staticMetaObject', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
+      on 'vtable for QQuickGraphicsInfo', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
     - Qt's 'QQuickGraphicsInfo::QQuickGraphicsInfo(QQuickWindow *window)':
       leans on 'vtable for QQuickGraphicsInfo', which Qt's source does not
       mark for use from outside Qt and has no code for that could be taken.
@@ -637,8 +654,8 @@ class QQuickGraphicsInfo(QObject):
     raise NotImplementedError(
         "'QQuickGraphicsInfo.__init__' has no cute function yet. Qt's "
         "'QQuickGraphicsInfo::QQuickGraphicsInfo(QQuickItem *item)': leans "
-        "on 'QQuickGraphicsInfo::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
+        "on 'vtable for QQuickGraphicsInfo', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
         "taken. Qt's 'QQuickGraphicsInfo::QQuickGraphicsInfo(QQuickWindow "
         "*window)': leans on 'vtable for QQuickGraphicsInfo', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
@@ -767,13 +784,13 @@ class QQuickGraphicsInfo(QObject):
     """
     Qt's 'QQuickGraphicsInfo
     *QQuickGraphicsInfo::qmlAttachedProperties(QObject *object)': leans on
-    'QQuickGraphicsInfo::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    'vtable for QQuickGraphicsInfo', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickGraphicsInfo.qmlAttachedProperties' has no cute function "
         "yet. Qt's 'QQuickGraphicsInfo "
         "*QQuickGraphicsInfo::qmlAttachedProperties(QObject *object)': "
-        "leans on 'QQuickGraphicsInfo::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on 'vtable for QQuickGraphicsInfo', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")

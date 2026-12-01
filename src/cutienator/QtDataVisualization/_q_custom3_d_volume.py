@@ -20,16 +20,17 @@ from ..QtGui import QImage
 from . import QCustom3DItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtGui import QColor, QVector3D
+  from ..QtGui import QColor, QQuaternion, QVector3D
   from . import QCustom3DVolumePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QQuaternion = WAIT['QQuaternion']
   QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,12 +50,13 @@ class QCustom3DVolume(QCustom3DItem):
   -----------
 
   Every function of Qt's QCustom3DVolume that has a ritual and that Python
-  can call so far, 60 names in all: 'metaObject', 'tr', 'setTextureWidth',
+  can call so far, 64 names in all: 'metaObject', 'tr', 'setTextureWidth',
   'textureWidth', 'setTextureHeight', 'textureHeight', 'setTextureDepth',
   'textureDepth', 'setTextureDimensions', 'textureDataWidth',
   'setSliceIndexX', 'sliceIndexX', 'setSliceIndexY', 'sliceIndexY',
   'setSliceIndexZ', 'sliceIndexZ', 'setSliceIndices', 'setColorTable',
-  'colorTable', 'setSubTextureData', 'setTextureFormat', 'textureFormat',
+  'colorTable', 'setTextureData', 'createTextureData', 'textureData',
+  'setSubTextureData', 'setTextureFormat', 'textureFormat',
   'setAlphaMultiplier', 'alphaMultiplier', 'setPreserveOpacity',
   'preserveOpacity', 'setUseHighDefShader', 'useHighDefShader',
   'setDrawSlices', 'drawSlices', 'setDrawSliceFrames', 'drawSliceFrames',
@@ -63,12 +65,12 @@ class QCustom3DVolume(QCustom3DItem):
   'setSliceFrameThicknesses', 'sliceFrameThicknesses', 'renderSlice',
   'textureWidthChanged', 'textureHeightChanged', 'textureDepthChanged',
   'sliceIndexXChanged', 'sliceIndexYChanged', 'sliceIndexZChanged',
-  'colorTableChanged', 'textureFormatChanged', 'alphaMultiplierChanged',
-  'preserveOpacityChanged', 'useHighDefShaderChanged', 'drawSlicesChanged',
-  'drawSliceFramesChanged', 'sliceFrameColorChanged',
-  'sliceFrameWidthsChanged', 'sliceFrameGapsChanged',
-  'sliceFrameThicknessesChanged', 'dptr', 'dptrc'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'colorTableChanged', 'textureDataChanged', 'textureFormatChanged',
+  'alphaMultiplierChanged', 'preserveOpacityChanged',
+  'useHighDefShaderChanged', 'drawSlicesChanged', 'drawSliceFramesChanged',
+  'sliceFrameColorChanged', 'sliceFrameWidthsChanged',
+  'sliceFrameGapsChanged', 'sliceFrameThicknessesChanged', 'dptr', 'dptrc'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,21 +79,8 @@ class QCustom3DVolume(QCustom3DItem):
     own inner workings.
   - Qt's 'int QCustom3DVolume::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QCustom3DVolume::QCustom3DVolume(const QVector3D &position, const
-    QVector3D &scaling, const QQuaternion &rotation, int textureWidth, int
-    textureHeight, int textureDepth, QList<uchar> *textureData,
-    QImage::Format textureFormat, const QList<QRgb> &colorTable, QObject
-    *parent)': names 'QList<uchar>', which has no cute class yet.
   - Qt's 'QCustom3DVolume::~QCustom3DVolume()': the destructor: Python never
     removes a C++ QCustom3DVolume.
-  - Qt's 'void QCustom3DVolume::setTextureData(QList<uchar> *data)': names
-    'QList<uchar>', which has no cute class yet.
-  - Qt's 'QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage
-    *> &images)': gives 'QList<uchar>', which has no cute class yet.
-  - Qt's 'QList<uchar> *QCustom3DVolume::textureData() const': gives
-    'QList<uchar>', which has no cute class yet.
-  - Qt's 'void QCustom3DVolume::textureDataChanged(QList<uchar> *data)':
-    names 'QList<uchar>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -112,10 +101,6 @@ class QCustom3DVolume(QCustom3DItem):
   - Qt tells when it has removed the C++ QCustom3DVolume. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QCustom3DVolume that has no cute function yet,
-    'createTextureData', 'setTextureData', 'textureData',
-    'textureDataChanged', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +159,18 @@ class QCustom3DVolume(QCustom3DItem):
   __qt_class__ = 'QCustom3DVolume'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+  #  The signals Qt declares in QCustom3DVolume, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'textureWidthChanged', 'textureHeightChanged', 'textureDepthChanged',
+      'sliceIndexXChanged', 'sliceIndexYChanged', 'sliceIndexZChanged',
+      'colorTableChanged', 'textureDataChanged', 'textureFormatChanged',
+      'alphaMultiplierChanged', 'preserveOpacityChanged',
+      'useHighDefShaderChanged', 'drawSlicesChanged',
+      'drawSliceFramesChanged', 'sliceFrameColorChanged',
+      'sliceFrameWidthsChanged', 'sliceFrameGapsChanged',
+      'sliceFrameThicknessesChanged',
+  )
 
   #  A C++ QCustom3DVolume Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -291,6 +288,22 @@ class QCustom3DVolume(QCustom3DItem):
     #  QList<QRgb> QCustom3DVolume::colorTable() const
     address = self.uglySide.call('ritual_ZNK15QCustom3DVolume10colorTableEv')
     return QList['quint32']._cuteOwning(address)
+
+  def textureData(self) -> Optional[int]:
+    """
+    Calls Qt's 'QList<uchar> *QCustom3DVolume::textureData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcustom3dvolume.html#textureData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QList<uchar> *', as a number; None when Qt
+      gave back no address.
+    """
+    #  QList<uchar> *QCustom3DVolume::textureData() const
+    return self.uglySide.call('ritual_ZNK15QCustom3DVolume11textureDataEv')
 
   def textureFormat(self) -> QImage.Format:
     """
@@ -659,34 +672,25 @@ class QCustom3DVolume(QCustom3DItem):
         self._valueOf(colors),
     )
 
-  @overload(Qt.Axis, int, list)
-  def setSubTextureData(self, axis: Qt.Axis, index: int, data: list) -> None:
+  @overload(int)
+  @overload(NoneType)
+  def setTextureData(self, data: Optional[int]) -> None:
     """
-    Calls Qt's 'void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int
-    index, const uchar *data)'.
+    Calls Qt's 'void QCustom3DVolume::setTextureData(QList<uchar> *data)'.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qcustom3dvolume.html#setSubTextureData
+    https://doc.qt.io/qt-6/qcustom3dvolume.html#setTextureData
 
     Parameters
     ----------
 
-    axis : Qt.Axis
-      Passed on as its number.
-
-    index : int
-      Passed on as it is.
-
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : Optional[int]
+      The address of a 'QList<uchar>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
     """
-    #  void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
-    #      const uchar *data)
-    data = (ctypes.c_ubyte * len(data))(*data)
+    #  void QCustom3DVolume::setTextureData(QList<uchar> *data)
     self.uglySide.call(
-        'ritual_ZN15QCustom3DVolume17setSubTextureDataEN2Qt4AxisEiPKh',
-        axis.value, index, ctypes.addressof(data),
+        'ritual_ZN15QCustom3DVolume14setTextureDataEP5QListIhE', data,
     )
 
   @overload(Qt.Axis, int, QImage)
@@ -721,6 +725,44 @@ class QCustom3DVolume(QCustom3DItem):
     self.uglySide.call(
         'ritual_ZN15QCustom3DVolume17setSubTextureDataEN2Qt4AxisEiRK6QImage',
         axis.value, index, self._valueOf(image),
+    )
+
+  @overload(Qt.Axis, int, object)
+  def setSubTextureData(
+      self,
+      axis: Qt.Axis,
+      index: int,
+      data: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int
+    index, const uchar *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcustom3dvolume.html#setSubTextureData
+
+    Parameters
+    ----------
+
+    axis : Qt.Axis
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+    """
+    #  void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
+    #      const uchar *data)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    self.uglySide.call(
+        'ritual_ZN15QCustom3DVolume17setSubTextureDataEN2Qt4AxisEiPKh',
+        axis.value, index, data[0],
     )
 
   @overload(QImage.Format)
@@ -961,6 +1003,108 @@ class QCustom3DVolume(QCustom3DItem):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
+      QList['quint32'],
+  )
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QImage.Format, QList['quint32'],
+  )
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
+      QList['quint32'], QObject,
+  )
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
+      QList['quint32'], NoneType,
+  )
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QImage.Format, QList['quint32'], QObject,
+  )
+  @overload(
+      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QImage.Format, QList['quint32'], NoneType,
+  )
+  def __init__(
+      self,
+      position: QVector3D,
+      scaling: QVector3D,
+      rotation: QQuaternion,
+      textureWidth: int,
+      textureHeight: int,
+      textureDepth: int,
+      textureData: Optional[int],
+      textureFormat: QImage.Format,
+      colorTable: QList['quint32'],
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QCustom3DVolume::QCustom3DVolume(const
+    QVector3D &position, const QVector3D &scaling, const QQuaternion
+    &rotation, int textureWidth, int textureHeight, int textureDepth,
+    QList<uchar> *textureData, QImage::Format textureFormat, const
+    QList<QRgb> &colorTable, QObject *parent)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcustom3dvolume.html#QCustom3DVolume
+
+    Parameters
+    ----------
+
+    position : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    scaling : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    rotation : QQuaternion
+      Passed on as a value: Qt reads the C++ QQuaternion, which stays
+      Python's own.
+
+    textureWidth : int
+      Passed on as it is.
+
+    textureHeight : int
+      Passed on as it is.
+
+    textureDepth : int
+      Passed on as it is.
+
+    textureData : Optional[int]
+      The address of a 'QList<uchar>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    textureFormat : QImage.Format
+      Passed on as its number.
+
+    colorTable : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QCustom3DVolume::QCustom3DVolume(const QVector3D &position, const
+    #      QVector3D &scaling, const QQuaternion &rotation, int textureWidth,
+    #      int textureHeight, int textureDepth, QList<uchar> *textureData,
+    #      QImage::Format textureFormat, const QList<QRgb> &colorTable,
+    #      QObject *parent)
+    self._noteCreation(QCustom3DVolume, lambda: Rituals.call(
+        'ritual_ZN15QCustom3DVolumeC1ERK9QVector3DS2_RK11QQuaternioniiiP5QL'
+        'istIhEN6QImage6FormatERKS6_IjEP7QObject',
+        self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
+        textureData, textureFormat.value, self._valueOf(colorTable),
+        self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -980,6 +1124,37 @@ class QCustom3DVolume(QCustom3DItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[QImage])
+  def createTextureData(self, images: QList[QImage]) -> Optional[int]:
+    """
+    Calls Qt's 'QList<uchar> *QCustom3DVolume::createTextureData(const
+    QList<QImage *> &images)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcustom3dvolume.html#createTextureData
+
+    Parameters
+    ----------
+
+    images : QList[QImage]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QList<uchar> *', as a number; None when Qt
+      gave back no address.
+    """
+    #  QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage *>
+    #      &images)
+    return self.uglySide.call(
+        'ritual_ZN15QCustom3DVolume17createTextureDataERK5QListIP6QImageE',
+        self._valueOf(images),
+    )
 
   @overload(Qt.Axis, int)
   def renderSlice(self, axis: Qt.Axis, index: int) -> QImage:
@@ -1134,6 +1309,28 @@ class QCustom3DVolume(QCustom3DItem):
     """
     #  void QCustom3DVolume::colorTableChanged()
     self.uglySide.call('ritual_ZN15QCustom3DVolume17colorTableChangedEv')
+
+  @overload(int)
+  @overload(NoneType)
+  def textureDataChanged(self, data: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QCustom3DVolume::textureDataChanged(QList<uchar>
+    *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcustom3dvolume.html#textureDataChanged
+
+    Parameters
+    ----------
+
+    data : Optional[int]
+      The address of a 'QList<uchar>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QCustom3DVolume::textureDataChanged(QList<uchar> *data)
+    self.uglySide.call(
+        'ritual_ZN15QCustom3DVolume18textureDataChangedEP5QListIhE', data,
+    )
 
   @overload(QImage.Format)
   def textureFormatChanged(self, format: QImage.Format) -> None:
@@ -1358,48 +1555,3 @@ class QCustom3DVolume(QCustom3DItem):
     address = self.uglySide.call('ritual_ZN15QCustom3DVolume4dptrEv')
     from . import QCustom3DVolumePrivate
     return QCustom3DVolumePrivate._cuteAt(address)
-
-  @staticmethod
-  def createTextureData(*__, **_) -> Never:
-    """
-    Qt's 'QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage
-    *> &images)': gives 'QList<uchar>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCustom3DVolume.createTextureData' has no cute function yet. Qt's "
-        "'QList<uchar> *QCustom3DVolume::createTextureData(const "
-        "QList<QImage *> &images)': gives 'QList<uchar>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setTextureData(*__, **_) -> Never:
-    """
-    Qt's 'void QCustom3DVolume::setTextureData(QList<uchar> *data)': names
-    'QList<uchar>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCustom3DVolume.setTextureData' has no cute function yet. Qt's "
-        "'void QCustom3DVolume::setTextureData(QList<uchar> *data)': names "
-        "'QList<uchar>', which has no cute class yet.")
-
-  @staticmethod
-  def textureData(*__, **_) -> Never:
-    """
-    Qt's 'QList<uchar> *QCustom3DVolume::textureData() const': gives
-    'QList<uchar>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCustom3DVolume.textureData' has no cute function yet. Qt's "
-        "'QList<uchar> *QCustom3DVolume::textureData() const': gives "
-        "'QList<uchar>', which has no cute class yet.")
-
-  @staticmethod
-  def textureDataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QCustom3DVolume::textureDataChanged(QList<uchar> *data)':
-    names 'QList<uchar>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCustom3DVolume.textureDataChanged' has no cute function yet. "
-        "Qt's 'void QCustom3DVolume::textureDataChanged(QList<uchar> "
-        "*data)': names 'QList<uchar>', which has no cute class yet.")

@@ -45,6 +45,9 @@
       "bool", "address"
     ],
     "ritual_own_ZN22QModbusRtuSerialServer4openEv": ["bool", "address"],
-    "ritual_own_ZN22QModbusRtuSerialServer5closeEv": ["nothing", "address"]
+    "ritual_own_ZN22QModbusRtuSerialServer5closeEv": ["nothing", "address"],
+    "ritual_own_ZN22QModbusRtuSerialServer14processRequestERK10QModbusPdu": [
+      "address", "address", "address"
+    ]
   }
 }

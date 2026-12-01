@@ -12,18 +12,20 @@ QSimplex binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QSimplexConstraint
 else:
@@ -46,25 +48,20 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSimplex that has a ritual and that Python can call
-  so far, 17 names in all: 'solveMin', 'solveMax', 'setConstraints',
+  so far, 19 names in all: 'solveMin', 'solveMax', 'setConstraints',
   'setObjective', 'dumpMatrix', 'valueAt', 'setValueAt', 'clearRow',
-  'clearColumns', 'combineRows', 'findPivotColumn', 'pivotRowForColumn',
-  'reducedRowEchelon', 'iterate', 'clearDataStructures', 'solveMaxHelper',
-  'collectResults'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QSimplex that Python can read are attributes, 6 in
-  all: 'constraints', 'variables', 'objective', 'rows', 'columns',
-  'firstArtificial'; see the section 'NAMESPACE'.
+  'clearColumns', 'combineRows', 'simplifyConstraints', 'findPivotColumn',
+  'pivotRowForColumn', 'reducedRowEchelon', 'iterate', 'clearDataStructures',
+  'solveMaxHelper', 'solver', 'collectResults'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QSimplex that Python can
+  read are attributes, 6 in all: 'constraints', 'variables', 'objective',
+  'rows', 'columns', 'firstArtificial'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSimplex::~QSimplex()': the destructor: Python never removes a C++
     QSimplex.
-  - Qt's 'bool QSimplex::simplifyConstraints(QList<QSimplexConstraint *>
-    *constraints)': names 'QList<QSimplexConstraint *>', which has no cute
-    class yet.
-  - Qt's 'qreal QSimplex::solver(SolverFactor factor)': names the enum
-    'QSimplex::SolverFactor', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -81,10 +78,18 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSimplex.
-  - Each name of Qt's QSimplex that has no cute function yet,
-    'simplifyConstraints', 'solver', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QSimplex, each a class in here as in C++, and
+  #  the names Qt has for the combinations of its flags enums.
+
+  class SolverFactor(CuteNum):
+    """
+    The enum 'QSimplex::SolverFactor' of Qt, with the 2 names Qt gives in it.
+    """
+
+    Minimum = Kee[int](-1)
+    Maximum = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,6 +491,33 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QSimplex11combineRowsEiid', toIndex, fromIndex, factor,
     )
 
+  @overload(object)
+  def simplifyConstraints(self, constraints: object) -> bool:
+    """
+    Calls Qt's 'bool QSimplex::simplifyConstraints(QList<QSimplexConstraint
+    *> *constraints)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsimplex.html#simplifyConstraints
+
+    Parameters
+    ----------
+
+    constraints : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QSimplex::simplifyConstraints(QList<QSimplexConstraint *>
+    #      *constraints)
+    constraints = self._memoryOf(constraints, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN8QSimplex19simplifyConstraintsEP5QListIP18QSimplexConstra'
+        'intE',
+        constraints[0],
+    )
+
   def findPivotColumn(self) -> int:
     """
     Calls Qt's 'int QSimplex::findPivotColumn()'.
@@ -549,6 +581,24 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
     #  void QSimplex::solveMaxHelper()
     self.uglySide.call('ritual_ZN8QSimplex14solveMaxHelperEv')
 
+  @overload(SolverFactor)
+  def solver(self, factor: SolverFactor) -> float:
+    """
+    Calls Qt's 'qreal QSimplex::solver(SolverFactor factor)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsimplex.html#solver
+
+    Parameters
+    ----------
+
+    factor : SolverFactor
+      Passed on as its number.
+    """
+    #  qreal QSimplex::solver(SolverFactor factor)
+    return self.uglySide.call(
+        'ritual_ZN8QSimplex6solverENS_12SolverFactorE', factor.value,
+    )
+
   def collectResults(self) -> None:
     """
     Calls Qt's 'void QSimplex::collectResults()'.
@@ -557,27 +607,3 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
     """
     #  void QSimplex::collectResults()
     self.uglySide.call('ritual_ZN8QSimplex14collectResultsEv')
-
-  @staticmethod
-  def simplifyConstraints(*__, **_) -> Never:
-    """
-    Qt's 'bool QSimplex::simplifyConstraints(QList<QSimplexConstraint *>
-    *constraints)': names 'QList<QSimplexConstraint *>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSimplex.simplifyConstraints' has no cute function yet. Qt's "
-        "'bool QSimplex::simplifyConstraints(QList<QSimplexConstraint *> "
-        "*constraints)': names 'QList<QSimplexConstraint *>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def solver(*__, **_) -> Never:
-    """
-    Qt's 'qreal QSimplex::solver(SolverFactor factor)': names the enum
-    'QSimplex::SolverFactor', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSimplex.solver' has no cute function yet. Qt's 'qreal "
-        "QSimplex::solver(SolverFactor factor)': names the enum "
-        "'QSimplex::SolverFactor', whose class cannot be named here.")

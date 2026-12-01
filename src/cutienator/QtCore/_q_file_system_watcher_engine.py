@@ -23,6 +23,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QMetaObject
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QFileSystemWatcherEngine(QObject):
   """
@@ -36,9 +40,9 @@ class QFileSystemWatcherEngine(QObject):
   -----------
 
   Every function of Qt's QFileSystemWatcherEngine that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'fileChanged',
-  'directoryChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 5 names in all: 'metaObject', 'addPaths',
+  'removePaths', 'fileChanged', 'directoryChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,12 +51,6 @@ class QFileSystemWatcherEngine(QObject):
     of Qt's own inner workings.
   - Qt's 'int QFileSystemWatcherEngine::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QStringList QFileSystemWatcherEngine::addPaths(const QStringList
-    &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-  - Qt's 'QStringList QFileSystemWatcherEngine::removePaths(const QStringList
-    &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -76,8 +74,8 @@ class QFileSystemWatcherEngine(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QFileSystemWatcherEngine that has no cute function yet,
-    '__init__', 'addPaths', 'removePaths', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,6 +89,9 @@ class QFileSystemWatcherEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileSystemWatcherEngine'
+  #  The signals Qt declares in QFileSystemWatcherEngine, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('fileChanged', 'directoryChanged')
 
   #  A C++ QFileSystemWatcherEngine Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -195,6 +196,102 @@ class QFileSystemWatcherEngine(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def addPaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QFileSystemWatcherEngine::addPaths(const
+    QStringList &paths, QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemwatcherengine.html#addPaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QFileSystemWatcherEngine::addPaths(const QStringList
+    #      &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN24QFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2'
+        '_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
+
+  @overload(QStringList, int, int)
+  @overload(QStringList, int, NoneType)
+  @overload(QStringList, NoneType, int)
+  @overload(QStringList, NoneType, NoneType)
+  def removePaths(
+      self,
+      paths: QStringList,
+      files: Optional[int],
+      directories: Optional[int],
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QFileSystemWatcherEngine::removePaths(const
+    QStringList &paths, QStringList *files, QStringList *directories)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemwatcherengine.html#removePaths
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    files : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    directories : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QFileSystemWatcherEngine::removePaths(const QStringList
+    #      &paths, QStringList *files, QStringList *directories)
+    address = self.uglySide.call(
+        'ritual_ZN24QFileSystemWatcherEngine11removePathsERK5QListI7QString'
+        'EPS2_S5_',
+        self._valueOf(paths), files, directories,
+    )
+    return QStringList._cuteOwning(address)
+
   @overload(str, bool)
   def fileChanged(self, path: str, removed: bool) -> None:
     """
@@ -244,29 +341,3 @@ class QFileSystemWatcherEngine(QObject):
         'ritual_ZN24QFileSystemWatcherEngine16directoryChangedERK7QStringb',
         path, removed,
     )
-
-  @staticmethod
-  def addPaths(*__, **_) -> Never:
-    """
-    Qt's 'QStringList QFileSystemWatcherEngine::addPaths(const QStringList
-    &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFileSystemWatcherEngine.addPaths' has no cute function yet. Qt's "
-        "'QStringList QFileSystemWatcherEngine::addPaths(const QStringList "
-        "&paths, QStringList *files, QStringList *directories)': names "
-        "'QStringList', which has no cute class yet.")
-
-  @staticmethod
-  def removePaths(*__, **_) -> Never:
-    """
-    Qt's 'QStringList QFileSystemWatcherEngine::removePaths(const QStringList
-    &paths, QStringList *files, QStringList *directories)': names
-    'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFileSystemWatcherEngine.removePaths' has no cute function yet. "
-        "Qt's 'QStringList QFileSystemWatcherEngine::removePaths(const "
-        "QStringList &paths, QStringList *files, QStringList "
-        "*directories)': names 'QStringList', which has no cute class yet.")

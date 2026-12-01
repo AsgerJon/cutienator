@@ -57,13 +57,14 @@ class PromotionTaskMenu(QObject):
   -----------
 
   Every function of Qt's qdesigner_internal::PromotionTaskMenu that has a
-  ritual and that Python can call so far, 17 names in all: 'metaObject',
+  ritual and that Python can call so far, 18 names in all: 'metaObject',
   'tr', 'mode', 'setMode', 'setWidget', 'setPromoteLabel',
   'setEditPromoteToLabel', 'setDemoteLabel', 'addActions',
   'editPromotedWidgets', 'slotPromoteToCustomWidget',
   'slotDemoteFromCustomWidget', 'slotEditPromotedWidgets',
-  'slotEditPromoteTo', 'slotEditSignalsSlots', 'promoteTo', 'formWindow'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  'slotEditPromoteTo', 'slotEditSignalsSlots', 'promoteTo',
+  'createPromotionActions', 'formWindow'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
   qdesigner_internal::PromotionTaskMenu that Python can read are attributes,
   7 in all: 'm_mode', 'm_promotionActions', 'm_globalEditAction',
   'm_EditPromoteToAction', 'm_EditSignalsSlotsAction', 'm_promoteLabel',
@@ -85,11 +86,6 @@ class PromotionTaskMenu(QObject):
     flags, ActionList &actionList)': names
     'qdesigner_internal::PromotionTaskMenu::ActionList', which has no cute
     class yet.
-  - Qt's 'PromotionState
-    qdesigner_internal::PromotionTaskMenu::createPromotionActions(
-    QDesignerFormWindowInterface *formWindow)': gives the enum
-    'qdesigner_internal::PromotionTaskMenu::PromotionState', whose class
-    cannot be named here.
   - Qt's 'PromotionSelectionList
     qdesigner_internal::PromotionTaskMenu::promotionSelectionList(
     QDesignerFormWindowInterface *formWindow) const': gives a type Python has
@@ -116,8 +112,8 @@ class PromotionTaskMenu(QObject):
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
   - Each name of Qt's qdesigner_internal::PromotionTaskMenu that has no cute
-    function yet, 'createPromotionActions', 'promotionSelectionList', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'promotionSelectionList', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::PromotionTaskMenu, each a
@@ -143,6 +139,17 @@ class PromotionTaskMenu(QObject):
     ModeSingleWidget = Kee[int](0)
     ModeManagedMultiSelection = Kee[int](1)
     ModeUnmanagedMultiSelection = Kee[int](2)
+
+  class PromotionState(CuteNum):
+    """
+    The enum 'qdesigner_internal::PromotionTaskMenu::PromotionState' of Qt,
+    with the 4 names Qt gives in it.
+    """
+
+    NotApplicable = Kee[int](0)
+    NoHomogenousSelection = Kee[int](1)
+    CanPromote = Kee[int](2)
+    CanDemote = Kee[int](3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -931,22 +938,43 @@ class PromotionTaskMenu(QObject):
         self._addressOf(fw), customClassName,
     )
 
-  @staticmethod
-  def createPromotionActions(*__, **_) -> Never:
+  @overload(QDesignerFormWindowInterface)
+  @overload(NoneType)
+  def createPromotionActions(
+      self,
+      formWindow: Optional[QDesignerFormWindowInterface],
+  ) -> PromotionState:
     """
-    Qt's 'PromotionState
+    Calls Qt's 'PromotionState
     qdesigner_internal::PromotionTaskMenu::createPromotionActions(
-    QDesignerFormWindowInterface *formWindow)': gives the enum
-    'qdesigner_internal::PromotionTaskMenu::PromotionState', whose class
-    cannot be named here.
+    QDesignerFormWindowInterface *formWindow)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-promotiontaskmenu.html
+
+    Parameters
+    ----------
+
+    formWindow : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    PromotionState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'PromotionState(number)'
+      gives.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.PromotionTaskMenu.createPromotionActions' has "
-        "no cute function yet. Qt's 'PromotionState "
-        "qdesigner_internal::PromotionTaskMenu::createPromotionActions(QDesi"
-        "gnerFormWindowInterface *formWindow)': gives the enum "
-        "'qdesigner_internal::PromotionTaskMenu::PromotionState', whose "
-        "class cannot be named here.")
+    #  PromotionState
+    #      qdesigner_internal::PromotionTaskMenu::createPromotionActions(
+    #      QDesignerFormWindowInterface *formWindow)
+    return PromotionTaskMenu.PromotionState(self.uglySide.call(
+        'ritual_ZN18qdesigner_internal17PromotionTaskMenu22createPromotionA'
+        'ctionsEP28QDesignerFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   @staticmethod
   def promotionSelectionList(*__, **_) -> Never:

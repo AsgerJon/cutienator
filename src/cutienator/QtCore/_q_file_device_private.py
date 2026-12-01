@@ -39,11 +39,12 @@ class QFileDevicePrivate(QIODevicePrivate):
   -----------
 
   Every function of Qt's QFileDevicePrivate that has a ritual and that Python
-  can call so far, 6 names in all: 'q_func', 'engine', 'permissions',
-  'setPermissions', 'ensureFlushed', 'setError'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QFileDevicePrivate that
-  Python can read are attributes, 4 in all: 'cachedSize', 'handleFlags',
-  'error', 'lastWasWrite'; see the section 'NAMESPACE'.
+  can call so far, 7 names in all: 'q_func', 'engine', 'permissions',
+  'setPermissions', 'ensureFlushed', 'putCharHelper', 'setError'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFileDevicePrivate that Python can read are attributes, 4 in all:
+  'cachedSize', 'handleFlags', 'error', 'lastWasWrite'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +53,6 @@ class QFileDevicePrivate(QIODevicePrivate):
     Python what 'QFileDevice *QFileDevicePrivate::q_func()' takes.
   - Qt's 'QFileDevicePrivate::~QFileDevicePrivate()': the destructor: Python
     never removes a C++ QFileDevicePrivate.
-  - Qt's 'bool QFileDevicePrivate::putCharHelper(char c)': takes a single
-    letter as C has it.
 
   What to expect
   --------------
@@ -439,3 +438,24 @@ class QFileDevicePrivate(QIODevicePrivate):
     #  QFileDevice *QFileDevicePrivate::q_func()
     address = self.uglySide.call('ritual_ZN18QFileDevicePrivate6q_funcEv')
     return QFileDevice._cuteAt(address)
+
+  @overload(str)
+  def putCharHelper(self, c: str) -> bool:
+    """
+    Calls Qt's 'bool QFileDevicePrivate::putCharHelper(char c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfiledeviceprivate.html#putCharHelper
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool QFileDevicePrivate::putCharHelper(char c)
+    ritual = 'ritual_ZN18QFileDevicePrivate13putCharHelperEc'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN18QFileDevicePrivate13putCharHelperEc'
+    return self.uglySide.call(ritual, c.encode('latin-1'))

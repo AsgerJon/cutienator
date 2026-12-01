@@ -165,6 +165,14 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader'
+  #  The signals Qt declares in
+  #  Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'sourcesChanged', 'cameraChanged', 'currentIndexChanged',
+      'thresholdTypeChanged', 'thresholdsChanged', 'volumeOverrideChanged',
+      'entityChanged', 'sourceChanged',
+  )
 
   #  Fallback Variables
 

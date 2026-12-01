@@ -17,13 +17,14 @@ from ..occult import Rituals
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QSize
   from . import QColor, QRhiBuffer, QRhiComputePipeline
   from . import QRhiDepthStencilClearValue, QRhiGraphicsPipeline
   from . import QRhiImplementation, QRhiNativeHandles, QRhiRenderTarget
-  from . import QRhiResourceUpdateBatch, QRhiScissor, QRhiViewport
+  from . import QRhiResourceUpdateBatch, QRhiScissor
+  from . import QRhiShaderResourceBindings, QRhiViewport
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,6 +39,7 @@ else:
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiScissor = WAIT['QRhiScissor']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QRhiViewport = WAIT['QRhiViewport']
   QSize = WAIT['QSize']
 
@@ -58,26 +60,14 @@ class QRhiCommandBuffer(QRhiResource):
   -----------
 
   Every function of Qt's QRhiCommandBuffer that has a ritual and that Python
-  can call so far, 25 names in all: 'resourceType', 'resourceUpdate',
-  'beginPass', 'endPass', 'setGraphicsPipeline', 'setViewport', 'setScissor',
-  'setBlendConstants', 'setStencilRef', 'setShadingRate', 'draw',
-  'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
-  'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
-  'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime'. It can be made from Python, in 1
-  way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    QRhiCommandBuffer::setShaderResources(QRhiShaderResourceBindings *srb,
-    int dynamicOffsetCount, const DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-  - Qt's 'void QRhiCommandBuffer::setVertexInput(int startBinding, int
-    bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf, quint32
-    indexOffset, IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
+  can call so far, 27 names in all: 'resourceType', 'resourceUpdate',
+  'beginPass', 'endPass', 'setGraphicsPipeline', 'setShaderResources',
+  'setVertexInput', 'setViewport', 'setScissor', 'setBlendConstants',
+  'setStencilRef', 'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg',
+  'beginComputePass', 'endComputePass', 'setComputePipeline', 'dispatch',
+  'nativeHandles', 'beginExternal', 'endExternal', 'lastCompletedGpuTime'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -90,9 +80,6 @@ class QRhiCommandBuffer(QRhiResource):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhiCommandBuffer.
-  - Each name of Qt's QRhiCommandBuffer that has no cute function yet,
-    'setShaderResources', 'setVertexInput', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhiCommandBuffer, each a class in here as in
@@ -201,6 +188,118 @@ class QRhiCommandBuffer(QRhiResource):
         'ritual_ZN17QRhiCommandBuffer19setGraphicsPipelineEP20QRhiGraphicsP'
         'ipeline',
         self._addressOf(ps),
+    )
+
+  @overload()
+  @overload(QRhiShaderResourceBindings)
+  @overload(NoneType)
+  @overload(QRhiShaderResourceBindings, int)
+  @overload(NoneType, int)
+  @overload(QRhiShaderResourceBindings, int, int)
+  @overload(QRhiShaderResourceBindings, int, NoneType)
+  @overload(NoneType, int, int)
+  @overload(NoneType, int, NoneType)
+  def setShaderResources(
+      self,
+      srb: Optional[QRhiShaderResourceBindings] = None,
+      dynamicOffsetCount: int = 0,
+      dynamicOffsets: Optional[int] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QRhiCommandBuffer::setShaderResources(QRhiShaderResourceBindings *srb,
+    int dynamicOffsetCount, const DynamicOffset *dynamicOffsets)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhicommandbuffer.html#setShaderResources
+
+    Parameters
+    ----------
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    dynamicOffsetCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    dynamicOffsets : Optional[int]
+      The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address. May be left out, as in Qt: it is then None.
+    """
+    #  void QRhiCommandBuffer::setShaderResources(QRhiShaderResourceBindings
+    #      *srb, int dynamicOffsetCount, const DynamicOffset *dynamicOffsets)
+    self.uglySide.call(
+        'ritual_ZN17QRhiCommandBuffer18setShaderResourcesEP26QRhiShaderReso'
+        'urceBindingsiPKSt4pairIijE',
+        self._addressOf(srb), dynamicOffsetCount, dynamicOffsets,
+    )
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  @overload(int, int, int, QRhiBuffer)
+  @overload(int, int, int, NoneType)
+  @overload(int, int, NoneType, QRhiBuffer)
+  @overload(int, int, NoneType, NoneType)
+  @overload(int, int, int, QRhiBuffer, int)
+  @overload(int, int, int, NoneType, int)
+  @overload(int, int, NoneType, QRhiBuffer, int)
+  @overload(int, int, NoneType, NoneType, int)
+  @overload(int, int, int, QRhiBuffer, int, IndexFormat)
+  @overload(int, int, int, NoneType, int, IndexFormat)
+  @overload(int, int, NoneType, QRhiBuffer, int, IndexFormat)
+  @overload(int, int, NoneType, NoneType, int, IndexFormat)
+  def setVertexInput(
+      self,
+      startBinding: int,
+      bindingCount: int,
+      bindings: Optional[int],
+      indexBuf: Optional[QRhiBuffer] = None,
+      indexOffset: int = 0,
+      indexFormat: IndexFormat = IndexFormat.IndexUInt16,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setVertexInput(int startBinding, int
+    bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf, quint32
+    indexOffset, IndexFormat indexFormat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhicommandbuffer.html#setVertexInput
+
+    Parameters
+    ----------
+
+    startBinding : int
+      Passed on as it is.
+
+    bindingCount : int
+      Passed on as it is.
+
+    bindings : Optional[int]
+      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    indexOffset : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    indexFormat : IndexFormat
+      Passed on as its number. May be left out, as in Qt: it is then
+      IndexFormat.IndexUInt16.
+    """
+    #  void QRhiCommandBuffer::setVertexInput(int startBinding, int
+    #      bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf,
+    #      quint32 indexOffset, IndexFormat indexFormat)
+    self.uglySide.call(
+        'ritual_ZN17QRhiCommandBuffer14setVertexInputEiiPKSt4pairIP10QRhiBu'
+        'fferjES2_jNS_11IndexFormatE',
+        startBinding, bindingCount, bindings, self._addressOf(indexBuf),
+        indexOffset, indexFormat.value,
     )
 
   @overload(QRhiViewport)
@@ -881,34 +980,3 @@ class QRhiCommandBuffer(QRhiResource):
     return self.uglySide.call(
         'ritual_ZN17QRhiCommandBuffer20lastCompletedGpuTimeEv',
     )
-
-  @staticmethod
-  def setShaderResources(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QRhiCommandBuffer::setShaderResources(QRhiShaderResourceBindings *srb,
-    int dynamicOffsetCount, const DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiCommandBuffer.setShaderResources' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiCommandBuffer::setShaderResources(QRhiShaderResourceBindings "
-        "*srb, int dynamicOffsetCount, const DynamicOffset "
-        "*dynamicOffsets)': names 'QRhiCommandBuffer::DynamicOffset', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def setVertexInput(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiCommandBuffer::setVertexInput(int startBinding, int
-    bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf, quint32
-    indexOffset, IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhiCommandBuffer.setVertexInput' has no cute function yet. Qt's "
-        "'void QRhiCommandBuffer::setVertexInput(int startBinding, int "
-        "bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf, "
-        "quint32 indexOffset, IndexFormat indexFormat)': names "
-        "'QRhiCommandBuffer::VertexInput', which has no cute class yet.")

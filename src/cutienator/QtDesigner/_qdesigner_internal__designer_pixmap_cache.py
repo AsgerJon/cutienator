@@ -138,6 +138,9 @@ class DesignerPixmapCache(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::DesignerPixmapCache'
+  #  The signals Qt declares in qdesigner_internal::DesignerPixmapCache, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('reloaded',)
 
   #  What C++ makes a qdesigner_internal::DesignerPixmapCache of, unasked,
   #  where a qdesigner_internal::DesignerPixmapCache is taken: the one

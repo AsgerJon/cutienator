@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQmlDe",
+    "signSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistrysingl",
+    "eton_p.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN24QObjectRegistrySingleton11ObjectGuardC1EPS_RK7QStringP7QObject": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_ZN24QObjectRegistrySingleton11ObjectGuard19objectDestroyedImplEP13QQmlGuardImpl": [
+      "nothing", "address"
+    ],
+    "ritual_get_24QObjectRegistrySingleton11ObjectGuard7m_owner": [
+      "address", "address"
+    ],
+    "ritual_set_24QObjectRegistrySingleton11ObjectGuard7m_owner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QObjectRegistrySingleton11ObjectGuard5m_key": [
+      "text", "address"
+    ],
+    "ritual_set_24QObjectRegistrySingleton11ObjectGuard5m_key": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QObjectRegistrySingleton11ObjectGuard8m_object": [
+      "address", "address"
+    ],
+    "ritual_set_24QObjectRegistrySingleton11ObjectGuard8m_object": [
+      "nothing", "address", "address"
+    ]
+  }
+}

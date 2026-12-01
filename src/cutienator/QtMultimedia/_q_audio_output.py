@@ -141,6 +141,9 @@ class QAudioOutput(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAudioOutput'
+  #  The signals Qt declares in QAudioOutput, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('deviceChanged', 'volumeChanged', 'mutedChanged')
 
   #  A C++ QAudioOutput Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS
 
@@ -30,10 +30,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 NoneType = type(None)
 
 
-class PropertyName(CuteMixin, metaclass=MetaCute):
+class PropertyName(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::PropertyName: a plain Python object
   standing in front of one C++ QQmlJS::AST::PropertyName.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::PropertyName is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------

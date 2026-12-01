@@ -301,7 +301,11 @@ class CuteName:
       flagsName = generator.getFlagsName()
       if flagsName is None:
         return None
-      ownName = flagsName.rpartition('::')[2]
+      #  The name of the combinations is bound beside the enum only where
+      #  the class or namespace of the enum declares it; else the class
+      #  of the enum stands for them, as it does for its combinations.
+      if flagsName.rpartition('::')[0] == ownerName:
+        ownName = flagsName.rpartition('::')[2]
     if ownerName == viewer.getClassName():
       return dict(
           entry=ownName, shown=ownName, owner='', generator=generator,

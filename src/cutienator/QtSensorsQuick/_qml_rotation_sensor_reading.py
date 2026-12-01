@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QmlSensorReading
 
@@ -70,11 +71,14 @@ class QmlRotationSensorReading(QmlSensorReading):
   - Qt's 'QmlRotationSensorReading::~QmlRotationSensorReading()': the
     destructor: Python never removes a C++ QmlRotationSensorReading.
   - Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableX() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableY() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
   - Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableZ() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -99,6 +103,19 @@ class QmlRotationSensorReading(QmlSensorReading):
     'bindableX', 'bindableY', 'bindableZ', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QmlRotationSensorReading, each a class in
+  #  here as in C++, and the names Qt has for the combinations of its flags
+  #  enums.
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QmlRotationSensorReading::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +211,9 @@ class QmlRotationSensorReading(QmlSensorReading):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QmlRotationSensorReading'
+  #  The signals Qt declares in QmlRotationSensorReading, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('xChanged', 'yChanged', 'zChanged')
 
   #  A C++ QmlRotationSensorReading Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -428,31 +448,40 @@ class QmlRotationSensorReading(QmlSensorReading):
   def bindableX(*__, **_) -> Never:
     """
     Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableX() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QmlRotationSensorReading.bindableX' has no cute function yet. "
         "Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableX() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<qreal>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableY(*__, **_) -> Never:
     """
     Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableY() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QmlRotationSensorReading.bindableY' has no cute function yet. "
         "Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableY() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<qreal>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")
 
   @staticmethod
   def bindableZ(*__, **_) -> Never:
     """
     Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableZ() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'QmlRotationSensorReading.bindableZ' has no cute function yet. "
         "Qt's 'QBindable<qreal> QmlRotationSensorReading::bindableZ() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, 'QBindable<qreal>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")

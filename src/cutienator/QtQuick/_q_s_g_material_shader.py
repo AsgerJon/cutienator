@@ -7,6 +7,7 @@ QSGMaterialShader binding of the Qt C++
 #  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,7 +20,7 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QRect
   from ..QtGui import QMatrix4x4, QRhi, QRhiResourceUpdateBatch, QShader
@@ -46,19 +47,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGMaterialShader that has a ritual and that Python
-  can call so far, 9 names in all: 'updateUniformData',
-  'updateGraphicsPipelineState', 'flags', 'setFlag', 'setFlags',
-  'combinedImageSamplerCount', 'd_func', 'setShaderFileName', 'setShader'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 10 names in all: 'updateUniformData',
+  'updateSampledImage', 'updateGraphicsPipelineState', 'flags', 'setFlag',
+  'setFlags', 'combinedImageSamplerCount', 'd_func', 'setShaderFileName',
+  'setShader'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGMaterialShader::~QSGMaterialShader()': the destructor: Python
     never removes a C++ QSGMaterialShader.
-  - Qt's 'void QSGMaterialShader::updateSampledImage(RenderState &state, int
-    binding, QSGTexture **texture, QSGMaterial *newMaterial, QSGMaterial
-    *oldMaterial)': takes a type Python has no way to hand over yet.
   - Qt's 'const QSGMaterialShaderPrivate *QSGMaterialShader::d_func() const':
     takes in Python what 'QSGMaterialShaderPrivate
     *QSGMaterialShader::d_func()' takes.
@@ -74,9 +72,6 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGMaterialShader.
-  - Each name of Qt's QSGMaterialShader that has no cute function yet,
-    'updateSampledImage', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSGMaterialShader, each a class in here as in
@@ -784,8 +779,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     'viewportRect', 'deviceRect', 'determinant', 'devicePixelRatio',
     'uniformData', 'resourceUpdateBatch', 'rhi'. It can be made from Python,
     in 2 ways; see '__init__'. The data members of Qt's
-    QSGMaterialShader::RenderState that Python can read are attributes, 1 in
-    all: 'm_dirty'; see the section 'NAMESPACE'.
+    QSGMaterialShader::RenderState that Python can read are attributes, 2 in
+    all: 'm_dirty', 'm_data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -793,9 +788,9 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSGMaterialShader::RenderState::~RenderState()': the destructor:
       Python removes its C++ QSGMaterialShader::RenderState by it, and has no
       other use for it.
-    - Qt's 'reads the data member const void *
-      QSGMaterialShader::RenderState::m_data': gives 'void', which has no
-      cute class yet.
+    - Qt's 'writes the data member const void *
+      QSGMaterialShader::RenderState::m_data': a data member of a type Python
+      has no way to hand over yet.
 
     What to expect
     --------------
@@ -859,6 +854,7 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     m_dirty = Field()
+    m_data = Field()
 
     #  Virtual Variables
 
@@ -877,6 +873,18 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       return QSGMaterialShader.RenderState.DirtyStates(self.uglySide.call(
           'ritual_get_17QSGMaterialShader11RenderState7m_dirty',
       ))
+
+    @m_data.GET
+    def _getM_data(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'const void *
+      QSGMaterialShader::RenderState::m_data'.
+      """
+      #  reads the data member const void *
+      #      QSGMaterialShader::RenderState::m_data
+      return self.uglySide.call(
+          'ritual_get_17QSGMaterialShader11RenderState6m_data',
+      )
 
     def dirtyStates(self) -> DirtyStates:
       """
@@ -1639,6 +1647,62 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         self._addressOf(oldMaterial),
     )
 
+  @overload(RenderState, int, object, QSGMaterial, QSGMaterial)
+  @overload(RenderState, int, object, QSGMaterial, NoneType)
+  @overload(RenderState, int, object, NoneType, QSGMaterial)
+  @overload(RenderState, int, object, NoneType, NoneType)
+  def updateSampledImage(
+      self,
+      state: RenderState,
+      binding: int,
+      texture: object,
+      newMaterial: Optional[QSGMaterial],
+      oldMaterial: Optional[QSGMaterial],
+  ) -> None:
+    """
+    Calls Qt's 'void QSGMaterialShader::updateSampledImage(RenderState
+    &state, int binding, QSGTexture **texture, QSGMaterial *newMaterial,
+    QSGMaterial *oldMaterial)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgmaterialshader.html#updateSampledImage
+
+    Parameters
+    ----------
+
+    state : RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    binding : int
+      Passed on as it is.
+
+    texture : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    newMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    oldMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSGMaterialShader::updateSampledImage(RenderState &state, int
+    #      binding, QSGTexture **texture, QSGMaterial *newMaterial,
+    #      QSGMaterial *oldMaterial)
+    texture = self._memoryOf(texture, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN17QSGMaterialShader18updateSampledImageERNS_11RenderState'
+        'EiPP10QSGTextureP11QSGMaterialS6_',
+        self._addressOf(state), binding, texture[0],
+        self._addressOf(newMaterial), self._addressOf(oldMaterial),
+    )
+
   @overload(RenderState, GraphicsPipelineState, QSGMaterial, QSGMaterial)
   @overload(RenderState, GraphicsPipelineState, QSGMaterial, NoneType)
   @overload(RenderState, GraphicsPipelineState, NoneType, QSGMaterial)
@@ -1709,17 +1773,3 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN17QSGMaterialShader6d_funcEv')
     from . import QSGMaterialShaderPrivate
     return QSGMaterialShaderPrivate._cuteAt(address)
-
-  @staticmethod
-  def updateSampledImage(*__, **_) -> Never:
-    """
-    Qt's 'void QSGMaterialShader::updateSampledImage(RenderState &state, int
-    binding, QSGTexture **texture, QSGMaterial *newMaterial, QSGMaterial
-    *oldMaterial)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSGMaterialShader.updateSampledImage' has no cute function yet. "
-        "Qt's 'void QSGMaterialShader::updateSampledImage(RenderState "
-        "&state, int binding, QSGTexture **texture, QSGMaterial "
-        "*newMaterial, QSGMaterial *oldMaterial)': takes a type Python has "
-        "no way to hand over yet.")

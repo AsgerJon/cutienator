@@ -19,14 +19,14 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMetaObject, QObject
 from ..QtQuick import QQuickItemChangeListener
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF, QUrl
   from ..QtQuick import QQuickGeometryChange, QQuickItem, QQuickWindow
@@ -69,7 +69,7 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   -----------
 
   Every function of Qt's QQuick3DTexture that has a ritual and that Python
-  can call so far, 82 names in all: 'metaObject', 'tr', 'source',
+  can call so far, 83 names in all: 'metaObject', 'tr', 'source',
   'sourceItem', 'scaleU', 'scaleV', 'mappingMode', 'horizontalTiling',
   'verticalTiling', 'depthTiling', 'rotationUV', 'positionU', 'positionV',
   'pivotU', 'pivotV', 'flipU', 'flipV', 'indexUV', 'magFilter', 'minFilter',
@@ -90,19 +90,19 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   'autoOrientationChanged', 'textureProviderChanged',
   'textureInternalChange', 'updateSpatialNode', 'markAllDirty', 'itemChange',
   'itemGeometryChanged', 'sourceItemDestroyed', 'sourceItemWindowChanged',
-  'trySetSourceParent', 'effectiveFlipV'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QQuick3DTexture that Python
-  can read are attributes, 33 in all: 'm_source', 'm_sourceItem',
+  'markDirty', 'trySetSourceParent', 'effectiveFlipV'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QQuick3DTexture
+  that Python can read are attributes, 34 in all: 'm_source', 'm_sourceItem',
   'm_sourceItemReparented', 'm_sourceItemRefed', 'm_layer', 'm_scaleU',
   'm_scaleV', 'm_mappingMode', 'm_tilingModeHorizontal',
   'm_tilingModeVertical', 'm_tilingModeDepth', 'm_rotationUV', 'm_positionU',
   'm_positionV', 'm_pivotU', 'm_pivotV', 'm_flipU', 'm_flipV', 'm_indexUV',
-  'm_magFilter', 'm_minFilter', 'm_mipFilter', 'm_textureProviderConnection',
-  'm_textureUpdateConnection', 'm_sceneManagerForLayer',
-  'm_sceneManagerWindowChangeConnection', 'm_initializedSourceItem',
-  'm_initializedSourceItemSize', 'm_textureDataConnection', 'm_textureData',
-  'm_generateMipmaps', 'm_autoOrientation', 'm_renderExtension'; see the
-  section 'NAMESPACE'.
+  'm_magFilter', 'm_minFilter', 'm_mipFilter', 'm_dirtyFlags',
+  'm_textureProviderConnection', 'm_textureUpdateConnection',
+  'm_sceneManagerForLayer', 'm_sceneManagerWindowChangeConnection',
+  'm_initializedSourceItem', 'm_initializedSourceItemSize',
+  'm_textureDataConnection', 'm_textureData', 'm_generateMipmaps',
+  'm_autoOrientation', 'm_renderExtension'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +113,6 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DTexture::~QQuick3DTexture()': the destructor: Python never
     removes a C++ QQuick3DTexture.
-  - Qt's 'void QQuick3DTexture::markDirty(DirtyFlag type, bool
-    requestSecondaryUpdate)': names the enum 'QQuick3DTexture::DirtyFlag',
-    whose class cannot be named here.
-  - Qt's 'reads the data member DirtyFlags QQuick3DTexture::m_dirtyFlags':
-    gives the enum 'QQuick3DTexture::DirtyFlag', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -139,13 +133,29 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   - Qt tells when it has removed the C++ QQuick3DTexture. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DTexture that has no cute function yet,
-    'markDirty', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DTexture, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class DirtyFlag(CuteFlags, scoped=True):
+    """
+    The flags enum 'QQuick3DTexture::DirtyFlag' of Qt, with the 8 names Qt
+    gives in it. Qt names the type of its combinations
+    'QQuick3DTexture::DirtyFlags'. C++ keeps these names inside the enum, so
+    the class that holds the enum does not have them.
+    """
+
+    TransformDirty = 0x1
+    SourceDirty = 0x2
+    IndexUVDirty = 0x4
+    TextureDataDirty = 0x8
+    SamplerDirty = 0x10
+    SourceItemDirty = 0x20
+    FlipVDirty = 0x40
+    ExtensionDirty = 0x80
+
+  DirtyFlags = DirtyFlag
 
   class Filter(CuteNum):
     """
@@ -231,6 +241,19 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DTexture'
+  #  The signals Qt declares in QQuick3DTexture, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'sourceItemChanged', 'scaleUChanged', 'scaleVChanged',
+      'mappingModeChanged', 'horizontalTilingChanged',
+      'verticalTilingChanged', 'depthTilingChanged', 'rotationUVChanged',
+      'positionUChanged', 'positionVChanged', 'pivotUChanged',
+      'pivotVChanged', 'flipUChanged', 'flipVChanged', 'indexUVChanged',
+      'magFilterChanged', 'minFilterChanged', 'mipFilterChanged',
+      'textureDataChanged', 'generateMipmapsChanged',
+      'autoOrientationChanged', 'textureProviderChanged',
+      'textureInternalChange',
+  )
 
   #  Qt's QQuick3DTexture is built on more than one class. The part of a C++
   #  QQuick3DTexture that belongs to a class after the first begins somewhere
@@ -278,6 +301,7 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   m_magFilter = Field()
   m_minFilter = Field()
   m_mipFilter = Field()
+  m_dirtyFlags = Field()
   m_textureProviderConnection = Field()
   m_textureUpdateConnection = Field()
   m_sceneManagerForLayer = Field()
@@ -506,6 +530,17 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     #  reads the data member Filter QQuick3DTexture::m_mipFilter
     return QQuick3DTexture.Filter(self.uglySide.call(
         'ritual_get_15QQuick3DTexture11m_mipFilter',
+    ))
+
+  @m_dirtyFlags.GET
+  def _getM_dirtyFlags(self) -> DirtyFlags:
+    """
+    Reads Qt's data member 'QQuick3DTexture::DirtyFlags
+    QQuick3DTexture::m_dirtyFlags'.
+    """
+    #  reads the data member DirtyFlags QQuick3DTexture::m_dirtyFlags
+    return QQuick3DTexture.DirtyFlags(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture12m_dirtyFlags',
     ))
 
   @m_textureProviderConnection.GET
@@ -1318,6 +1353,20 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     #  writes the data member Filter QQuick3DTexture::m_mipFilter
     self.uglySide.call(
         'ritual_set_15QQuick3DTexture11m_mipFilter', value.value,
+    )
+
+  @m_dirtyFlags.SET
+  def _setM_dirtyFlags(self, value: DirtyFlags) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::DirtyFlags
+    QQuick3DTexture::m_dirtyFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.DirtyFlags):
+      raise TypeException('m_dirtyFlags', value, QQuick3DTexture.DirtyFlags)
+    #  writes the data member DirtyFlags QQuick3DTexture::m_dirtyFlags
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture12m_dirtyFlags', value.value,
     )
 
   @m_textureProviderConnection.SET
@@ -2513,6 +2562,35 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
         self._addressOf(window),
     )
 
+  @overload(DirtyFlag)
+  @overload(DirtyFlag, bool)
+  def markDirty(
+      self,
+      type: DirtyFlag,
+      requestSecondaryUpdate: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DTexture::markDirty(DirtyFlag type, bool
+    requestSecondaryUpdate)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dtexture.html#markDirty
+
+    Parameters
+    ----------
+
+    type : DirtyFlag
+      Passed on as its number.
+
+    requestSecondaryUpdate : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QQuick3DTexture::markDirty(DirtyFlag type, bool
+    #      requestSecondaryUpdate)
+    self.uglySide.call(
+        'ritual_ZN15QQuick3DTexture9markDirtyENS_9DirtyFlagEb',
+        type.value, requestSecondaryUpdate,
+    )
+
   def trySetSourceParent(self) -> None:
     """
     Calls Qt's 'void QQuick3DTexture::trySetSourceParent()'.
@@ -2522,19 +2600,6 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     """
     #  void QQuick3DTexture::trySetSourceParent()
     self.uglySide.call('ritual_ZN15QQuick3DTexture18trySetSourceParentEv')
-
-  @staticmethod
-  def markDirty(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DTexture::markDirty(DirtyFlag type, bool
-    requestSecondaryUpdate)': names the enum 'QQuick3DTexture::DirtyFlag',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DTexture.markDirty' has no cute function yet. Qt's 'void "
-        "QQuick3DTexture::markDirty(DirtyFlag type, bool "
-        "requestSecondaryUpdate)': names the enum "
-        "'QQuick3DTexture::DirtyFlag', whose class cannot be named here.")
 
 
 #  Qt's 'QList<QQuick3DTexture *>': the list of QQuick3DTexture, which

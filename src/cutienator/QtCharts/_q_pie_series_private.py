@@ -190,6 +190,13 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPieSeriesPrivate'
+  #  The signals Qt declares in QPieSeriesPrivate, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'calculatedDataChanged', 'pieSizeChanged', 'pieStartAngleChanged',
+      'pieEndAngleChanged', 'horizontalPositionChanged',
+      'verticalPositionChanged',
+  )
 
   #  What C++ makes a QPieSeriesPrivate of, unasked, where a
   #  QPieSeriesPrivate is taken: the one argument of each constructor Qt does

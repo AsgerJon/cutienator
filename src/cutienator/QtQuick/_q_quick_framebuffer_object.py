@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +46,7 @@ class QQuickFramebufferObject(QQuickItem):
   -----------
 
   Every function of Qt's QQuickFramebufferObject that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'd_func',
   'textureFollowsItemSize', 'setTextureFollowsItemSize', 'mirrorVertically',
   'setMirrorVertically', 'createRenderer', 'isTextureProvider',
   'textureProvider', 'releaseResources', 'geometryChange', 'updatePaintNode',
@@ -60,11 +61,10 @@ class QQuickFramebufferObject(QQuickItem):
     Qt's own inner workings.
   - Qt's 'int QQuickFramebufferObject::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickFramebufferObjectPrivate *QQuickFramebufferObject::d_func()':
-    gives 'QQuickFramebufferObjectPrivate', which has no cute class yet.
   - Qt's 'const QQuickFramebufferObjectPrivate
-    *QQuickFramebufferObject::d_func() const': gives
-    'QQuickFramebufferObjectPrivate', which has no cute class yet.
+    *QQuickFramebufferObject::d_func() const': takes in Python what
+    'QQuickFramebufferObjectPrivate *QQuickFramebufferObject::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -107,16 +107,18 @@ class QQuickFramebufferObject(QQuickItem):
     ritual and that Python can call so far, 6 names in all: 'render',
     'createFramebufferObject', 'synchronize', 'framebufferObject', 'update',
     'invalidateFramebufferObject'. It can be made from Python, in 1 way; see
-    '__init__'.
+    '__init__'. The data members of Qt's QQuickFramebufferObject::Renderer
+    that Python can read are attributes, 1 in all: 'data'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QQuickFramebufferObject::Renderer::~Renderer()': the destructor:
       Python never removes a C++ QQuickFramebufferObject::Renderer.
-    - Qt's 'reads the data member void *
-      QQuickFramebufferObject::Renderer::data': gives 'void', which has no
-      cute class yet.
+    - Qt's 'writes the data member void *
+      QQuickFramebufferObject::Renderer::data': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -187,12 +189,30 @@ class QQuickFramebufferObject(QQuickItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickFramebufferObject::Renderer, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    data = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @data.GET
+    def _getData(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickFramebufferObject::Renderer::data'.
+      """
+      #  reads the data member void * QQuickFramebufferObject::Renderer::data
+      return self.uglySide.call(
+          'ritual_get_23QQuickFramebufferObject8Renderer4data',
+      )
 
     def framebufferObject(self) -> Optional[QOpenGLFramebufferObject]:
       """
@@ -432,6 +452,11 @@ class QQuickFramebufferObject(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFramebufferObject'
+  #  The signals Qt declares in QQuickFramebufferObject, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'textureFollowsItemSizeChanged', 'mirrorVerticallyChanged',
+  )
 
   #  The functions Qt calls itself that QQuickFramebufferObject is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -650,6 +675,24 @@ class QQuickFramebufferObject(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFramebufferObjectPrivate
+    *QQuickFramebufferObject::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickframebufferobject.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFramebufferObjectPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickFramebufferObjectPrivate *QQuickFramebufferObject::d_func()
+    return self.uglySide.call('ritual_ZN23QQuickFramebufferObject6d_funcEv')
 
   def releaseResources(self) -> None:
     """

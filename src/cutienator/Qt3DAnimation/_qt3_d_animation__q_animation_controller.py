@@ -141,6 +141,13 @@ class QAnimationController(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAnimationController'
+  #  The signals Qt declares in Qt3DAnimation::QAnimationController, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'activeAnimationGroupChanged', 'positionChanged',
+      'positionScaleChanged', 'positionOffsetChanged', 'entityChanged',
+      'recursiveChanged',
+  )
 
   #  What C++ makes a Qt3DAnimation::QAnimationController of, unasked, where
   #  a Qt3DAnimation::QAnimationController is taken: the one argument of each

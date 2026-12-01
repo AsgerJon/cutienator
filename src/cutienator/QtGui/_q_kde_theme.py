@@ -46,18 +46,16 @@ class QKdeTheme(QGenericUnixTheme):
   -----------
 
   Every function of Qt's QKdeTheme that has a ritual and that Python can call
-  so far, 9 names in all: 'createKdeTheme', 'themeHint', 'fileIcon',
-  'palette', 'colorScheme', 'requestColorScheme', 'font',
+  so far, 10 names in all: 'd_func', 'createKdeTheme', 'themeHint',
+  'fileIcon', 'palette', 'colorScheme', 'requestColorScheme', 'font',
   'createPlatformMenuBar', 'createPlatformSystemTrayIcon'. It can be made
   from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QKdeThemePrivate *QKdeTheme::d_func()': gives 'QKdeThemePrivate',
-    which has no cute class yet.
-  - Qt's 'const QKdeThemePrivate *QKdeTheme::d_func() const': gives
-    'QKdeThemePrivate', which has no cute class yet.
+  - Qt's 'const QKdeThemePrivate *QKdeTheme::d_func() const': takes in Python
+    what 'QKdeThemePrivate *QKdeTheme::d_func()' takes.
   - Qt's 'QKdeTheme::~QKdeTheme()': the destructor: Python never removes a
     C++ QKdeTheme.
 
@@ -382,6 +380,22 @@ class QKdeTheme(QGenericUnixTheme):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QKdeThemePrivate *QKdeTheme::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qkdetheme.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QKdeThemePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QKdeThemePrivate *QKdeTheme::d_func()
+    return self.uglySide.call('ritual_ZN9QKdeTheme6d_funcEv')
 
   @overload(Qt.ColorScheme)
   def requestColorScheme(self, scheme: Qt.ColorScheme) -> None:

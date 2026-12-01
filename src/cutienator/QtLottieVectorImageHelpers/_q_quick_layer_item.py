@@ -134,6 +134,9 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLayerItem'
+  #  The signals Qt declares in QQuickLayerItem, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('transformMatrixChanged',)
 
   #  What C++ makes a QQuickLayerItem of, unasked, where a QQuickLayerItem is
   #  taken: the one argument of each constructor Qt does not declare

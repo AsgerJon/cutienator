@@ -16,8 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList, QStandardPaths, QStringList
 
@@ -36,11 +37,11 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickLabsPlatformStandardPaths that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject',
+  and that Python can call so far, 9 names in all: 'metaObject',
   'qmlExtendedNamespace', 'displayName', 'findExecutable', 'locate',
-  'locateAll', 'setTestModeEnabled', 'writableLocation'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'locateAll', 'setTestModeEnabled', 'standardLocations', 'writableLocation'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +59,10 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 20 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
+  7 of the 20 functions Qt declares: 2 not a gap; 2 forbidden; 2 leans on
   'vtable for QQuickLabsPlatformStandardPaths', which Qt's source does not
   mark for use from outside Qt and has no code for that could be taken; 1
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 1 leans on 'QQuickLabsPlatformStandardPaths.
+  leans on 'QQuickLabsPlatformStandardPaths.
 
   What to expect
   --------------
@@ -79,9 +79,22 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickLabsPlatformStandardPaths that has no cute
-    function yet, '__init__', 'create', 'standardLocations', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'create', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickLabsPlatformStandardPaths, each a class
+  #  in here as in C++, and the names Qt has for the combinations of its
+  #  flags enums.
+
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QQuickLabsPlatformStandardPaths::QmlIsSingleton' of Qt, with
+    the 1 names Qt gives in it. C++ keeps these names inside the enum, so the
+    class that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,8 +156,12 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str)
   @overload(str, QStringList)
-  def findExecutable(executableName: str, paths: QStringList) -> QUrl:
+  def findExecutable(
+      executableName: str,
+      paths: Optional[QStringList] = None,
+  ) -> QUrl:
     """
     Calls Qt's 'QUrl QQuickLabsPlatformStandardPaths::findExecutable(const
     QString &executableName, const QStringList &paths)'.
@@ -158,10 +175,11 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     executableName : str
       Passed on as it is: a QString is made of it for the call.
 
-    paths : QStringList
+    paths : Optional[QStringList]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QStringList()' is then passed on.
 
     Returns
     -------
@@ -171,6 +189,8 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl QQuickLabsPlatformStandardPaths::findExecutable(const QString
     #      &executableName, const QStringList &paths)
+    if paths is None:
+      paths = QStringList()
     address = Rituals.call(
         'ritual_ZN31QQuickLabsPlatformStandardPaths14findExecutableERK7QStr'
         'ingRK5QListIS0_E',
@@ -301,6 +321,41 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
         'ritual_ZN31QQuickLabsPlatformStandardPaths18setTestModeEnabledEb',
         testMode,
     )
+
+  @staticmethod
+  @overload(QStandardPaths.StandardLocation)
+  def standardLocations(
+      type: QStandardPaths.StandardLocation,
+  ) -> QList[QUrl]:
+    """
+    Calls Qt's 'QList<QUrl>
+    QQuickLabsPlatformStandardPaths::standardLocations(QStandardPaths::
+    StandardLocation type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformstandardpaths.html
+
+    Parameters
+    ----------
+
+    type : QStandardPaths.StandardLocation
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QUrl]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QUrl> QQuickLabsPlatformStandardPaths::standardLocations(
+    #      QStandardPaths::StandardLocation type)
+    address = Rituals.call(
+        'ritual_ZN31QQuickLabsPlatformStandardPaths17standardLocationsEN14Q'
+        'StandardPaths16StandardLocationE',
+        type.value,
+    )
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteOwning(address)
 
   @staticmethod
   @overload(QStandardPaths.StandardLocation)
@@ -444,20 +499,3 @@ class QQuickLabsPlatformStandardPaths(CuteMixin, metaclass=MetaCute):
         "*engine, QJSEngine *scriptEngine)': leans on 'vtable for "
         "QQuickLabsPlatformStandardPaths', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def standardLocations(*__, **_) -> Never:
-    """
-    Qt's 'QList<QUrl>
-    QQuickLabsPlatformStandardPaths::standardLocations(QStandardPaths::
-    StandardLocation type)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'toUrlList'.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformStandardPaths.standardLocations' has no cute "
-        "function yet. Qt's 'QList<QUrl> "
-        "QQuickLabsPlatformStandardPaths::standardLocations(QStandardPaths::"
-        "StandardLocation type)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'toUrlList'.")

@@ -46,9 +46,9 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   'renderSlice', 'qptr', 'multipliedAlphaValue'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QCustom3DVolumePrivate that Python can read are
-  attributes, 18 in all: 'm_textureWidth', 'm_textureHeight',
+  attributes, 19 in all: 'm_textureWidth', 'm_textureHeight',
   'm_textureDepth', 'm_sliceIndexX', 'm_sliceIndexY', 'm_sliceIndexZ',
-  'm_textureFormat', 'm_colorTable', 'm_alphaMultiplier',
+  'm_textureFormat', 'm_colorTable', 'm_textureData', 'm_alphaMultiplier',
   'm_preserveOpacity', 'm_useHighDefShader', 'm_drawSlices',
   'm_drawSliceFrames', 'm_sliceFrameColor', 'm_sliceFrameWidths',
   'm_sliceFrameGaps', 'm_sliceFrameThicknesses', 'm_dirtyBitsVolume'; see the
@@ -63,9 +63,9 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QCustom3DVolumePrivate::~QCustom3DVolumePrivate()': the destructor:
     Python never removes a C++ QCustom3DVolumePrivate.
-  - Qt's 'reads the data member QList<uchar> *
-    QCustom3DVolumePrivate::m_textureData': gives 'QList<uchar>', which has
-    no cute class yet.
+  - Qt's 'writes the data member QList<uchar> *
+    QCustom3DVolumePrivate::m_textureData': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -129,6 +129,7 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   m_sliceIndexZ = Field()
   m_textureFormat = Field()
   m_colorTable = Field()
+  m_textureData = Field()
   m_alphaMultiplier = Field()
   m_preserveOpacity = Field()
   m_useHighDefShader = Field()
@@ -231,6 +232,18 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
         'ritual_get_22QCustom3DVolumePrivate12m_colorTable',
     )
     return QList['quint32']._cuteInside(address, self)
+
+  @m_textureData.GET
+  def _getM_textureData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<uchar> *
+    QCustom3DVolumePrivate::m_textureData'.
+    """
+    #  reads the data member QList<uchar> *
+    #      QCustom3DVolumePrivate::m_textureData
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate13m_textureData',
+    )
 
   @m_alphaMultiplier.GET
   def _getM_alphaMultiplier(self) -> float:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -68,6 +69,169 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QNativeInterface::QSGOpenGLTexture.
   """
+
+  #  The classes Qt writes inside QNativeInterface::QSGOpenGLTexture, each a
+  #  class in here as in C++.
+
+  class TypeInfo(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QNativeInterface::QSGOpenGLTexture::TypeInfo: a
+    plain Python object standing in front of one C++
+    QNativeInterface::QSGOpenGLTexture::TypeInfo.
+
+    C++ hands a QNativeInterface::QSGOpenGLTexture::TypeInfo around as a
+    copy, so every C++ QNativeInterface::QSGOpenGLTexture::TypeInfo behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QNativeInterface::QSGOpenGLTexture::TypeInfo yet. It
+    can be made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QNativeInterface::QSGOpenGLTexture::TypeInfo::~TypeInfo()': the
+      destructor: Python removes its C++
+      QNativeInterface::QSGOpenGLTexture::TypeInfo by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QNativeInterface::QSGOpenGLTexture::TypeInfo is created at the
+      first use, not by 'QNativeInterface::QSGOpenGLTexture::TypeInfo(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QNativeInterface::QSGOpenGLTexture::TypeInfo back
+      gives a copy the ritual made for Python, in a new cute
+      QNativeInterface::QSGOpenGLTexture::TypeInfo.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QNativeInterface::QSGOpenGLTexture::TypeInfo'
+
+    #  Qt's '~QNativeInterface::QSGOpenGLTexture::TypeInfo()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  QNativeInterface::QSGOpenGLTexture::TypeInfo behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TypeInfo:
+      """
+      Gives a new QNativeInterface::QSGOpenGLTexture::TypeInfo made by Qt's
+      copy constructor: a C++ QNativeInterface::QSGOpenGLTexture::TypeInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSGOpenGLTexture.TypeInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TypeInfo:
+      """As '__copy__': C++ copies a QNativeInterface::QSGOpenGLTexture::TypeInfo whole."""
+      return QSGOpenGLTexture.TypeInfo(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture-typeinfo.html
+      """
+      #  QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo()
+      self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGOpenGLTexture.TypeInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo(const
+      QNativeInterface::QSGOpenGLTexture::TypeInfo &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture-typeinfo.html
+
+      Parameters
+      ----------
+
+      other : QSGOpenGLTexture.TypeInfo
+        Passed on as a value: Qt reads the C++
+        QNativeInterface::QSGOpenGLTexture::TypeInfo, which stays Python's
+        own.
+      """
+      #  QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo(const
+      #      QNativeInterface::QSGOpenGLTexture::TypeInfo &other)
+      self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.call(
+          'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

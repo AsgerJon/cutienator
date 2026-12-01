@@ -74,8 +74,10 @@ class QSidebar(QListView):
   What has no ritual
   ------------------
 
-  7 of the 21 functions Qt declares: 4 leans on 'QSidebar; 2 not a gap; 1 the
-  compiler refuses its ritual as it would be written here.
+  7 of the 21 functions Qt declares: 3 leans on 'QSidebar; 2 not a gap; 1 the
+  compiler refuses its ritual as it would be written here; 1 leans on 'vtable
+  for QUrlModel', which Qt's source does not mark for use from outside Qt and
+  has no code for that could be taken.
 
   What to expect
   --------------
@@ -106,6 +108,9 @@ class QSidebar(QListView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSidebar'
+  #  The signals Qt declares in QSidebar, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('goToUrl',)
 
   #  A C++ QSidebar Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -418,26 +423,26 @@ class QSidebar(QListView):
   def selectUrl(*__, **_) -> Never:
     """
     Qt's 'void QSidebar::selectUrl(const QUrl &url)': leans on
-    'QSidebar::staticMetaObject', which Qt's source does not mark for use
+    'QSidebar::goToUrl(QUrl const&)', which Qt's source does not mark for use
     from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSidebar.selectUrl' has no cute function yet. Qt's 'void "
         "QSidebar::selectUrl(const QUrl &url)': leans on "
-        "'QSidebar::staticMetaObject', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+        "'QSidebar::goToUrl(QUrl const&)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def setModelAndUrls(*__, **_) -> Never:
     """
     Qt's 'void QSidebar::setModelAndUrls(QFileSystemModel *model, const
-    QList<QUrl> &newUrls)': leans on 'QSidebar::staticMetaObject', which Qt's
+    QList<QUrl> &newUrls)': leans on 'vtable for QUrlModel', which Qt's
     source does not mark for use from outside Qt and has no code for that
     could be taken.
     """
     raise NotImplementedError(
         "'QSidebar.setModelAndUrls' has no cute function yet. Qt's 'void "
         "QSidebar::setModelAndUrls(QFileSystemModel *model, const "
-        "QList<QUrl> &newUrls)': leans on 'QSidebar::staticMetaObject', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "QList<QUrl> &newUrls)': leans on 'vtable for QUrlModel', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")

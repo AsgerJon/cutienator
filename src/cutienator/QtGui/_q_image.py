@@ -66,46 +66,40 @@ class QImage(QPaintDevice):
   -----------
 
   Every function of Qt's QImage that has a ritual and that Python can call so
-  far, 89 names in all: 'swap', 'isNull', 'devType', '__eq__', '__ne__',
+  far, 93 names in all: 'swap', 'isNull', 'devType', '__eq__', '__ne__',
   'detach', 'isDetached', 'copy', 'format', 'convertToFormat',
   'reinterpretAsFormat', 'convertedTo', 'convertTo', 'width', 'height',
   'size', 'rect', 'depth', 'colorCount', 'bitPlaneCount', 'color',
-  'setColor', 'setColorCount', 'allGray', 'isGrayscale', 'sizeInBytes',
-  'bytesPerLine', 'valid', 'pixelIndex', 'pixel', 'setPixel', 'pixelColor',
-  'setPixelColor', 'colorTable', 'setColorTable', 'devicePixelRatio',
-  'setDevicePixelRatio', 'deviceIndependentSize', 'fill', 'hasAlphaChannel',
-  'setAlphaChannel', 'createAlphaMask', 'createHeuristicMask',
-  'createMaskFromColor', 'scaled', 'scaledToWidth', 'scaledToHeight',
-  'transformed', 'trueMatrix', 'mirrored', 'mirror', 'rgbSwapped', 'flipped',
-  'flip', 'rgbSwap', 'invertPixels', 'colorSpace', 'convertedToColorSpace',
-  'convertToColorSpace', 'setColorSpace', 'colorTransformed',
-  'applyColorTransform', 'load', 'loadFromData', 'save', 'fromData',
-  'cacheKey', 'paintEngine', 'dotsPerMeterX', 'dotsPerMeterY',
-  'setDotsPerMeterX', 'setDotsPerMeterY', 'offset', 'setOffset', 'textKeys',
-  'text', 'setText', 'pixelFormat', 'toPixelFormat', 'toImageFormat',
-  'metric', 'mirrored_helper', 'rgbSwapped_helper', 'mirrored_inplace',
-  'rgbSwapped_inplace', 'convertToFormat_helper', 'convertToFormat_inplace',
-  'smoothScaled', 'detachMetadata'. It can be made from Python, in 5 ways;
-  see '__init__'. The data members of Qt's QImage that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'setColor', 'setColorCount', 'allGray', 'isGrayscale', 'bits', 'constBits',
+  'sizeInBytes', 'scanLine', 'constScanLine', 'bytesPerLine', 'valid',
+  'pixelIndex', 'pixel', 'setPixel', 'pixelColor', 'setPixelColor',
+  'colorTable', 'setColorTable', 'devicePixelRatio', 'setDevicePixelRatio',
+  'deviceIndependentSize', 'fill', 'hasAlphaChannel', 'setAlphaChannel',
+  'createAlphaMask', 'createHeuristicMask', 'createMaskFromColor', 'scaled',
+  'scaledToWidth', 'scaledToHeight', 'transformed', 'trueMatrix', 'mirrored',
+  'mirror', 'rgbSwapped', 'flipped', 'flip', 'rgbSwap', 'invertPixels',
+  'colorSpace', 'convertedToColorSpace', 'convertToColorSpace',
+  'setColorSpace', 'colorTransformed', 'applyColorTransform', 'load',
+  'loadFromData', 'save', 'fromData', 'cacheKey', 'paintEngine',
+  'dotsPerMeterX', 'dotsPerMeterY', 'setDotsPerMeterX', 'setDotsPerMeterY',
+  'offset', 'setOffset', 'textKeys', 'text', 'setText', 'pixelFormat',
+  'toPixelFormat', 'toImageFormat', 'metric', 'mirrored_helper',
+  'rgbSwapped_helper', 'mirrored_inplace', 'rgbSwapped_inplace',
+  'convertToFormat_helper', 'convertToFormat_inplace', 'smoothScaled',
+  'detachMetadata'. It can be made from Python, in 8 ways; see '__init__'.
+  The data members of Qt's QImage that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QImage::QImage(uchar *data, int width, int height, Format format,
-    QImageCleanupFunction cleanupFunction, void *cleanupInfo)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QImage::QImage(const uchar *data, int width, int height, Format
-    format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)': takes
-    a type Python has no way to hand over yet.
+    QImageCleanupFunction cleanupFunction, void *cleanupInfo)': takes a
+    number or text to change, which a constructor cannot give back.
   - Qt's 'QImage::QImage(uchar *data, int width, int height, qsizetype
     bytesPerLine, Format format, QImageCleanupFunction cleanupFunction, void
-    *cleanupInfo)': takes a type Python has no way to hand over yet.
-  - Qt's 'QImage::QImage(const uchar *data, int width, int height, qsizetype
-    bytesPerLine, Format format, QImageCleanupFunction cleanupFunction, void
-    *cleanupInfo)': takes a type Python has no way to hand over yet.
-  - Qt's 'QImage::QImage(const char *const *xpm)': names 'char *const', which
-    has no cute class yet.
+    *cleanupInfo)': takes a number or text to change, which a constructor
+    cannot give back.
   - Qt's 'QImage::QImage(QImage &&other)': takes a type Python has no way to
     hand over yet.
   - Qt's 'QImage::~QImage()': the destructor: Python removes its C++ QImage
@@ -116,14 +110,6 @@ class QImage(QPaintDevice):
     binds a name and has no operator for it.
   - Qt's 'QVariant QImage::operator QVariant() const': an operator Python has
     no name for.
-  - Qt's 'const uchar *QImage::bits() const': gives 'unsigned char', which
-    has no cute class yet.
-  - Qt's 'const uchar *QImage::constBits() const': gives 'unsigned char',
-    which has no cute class yet.
-  - Qt's 'const uchar *QImage::scanLine(int a0) const': gives 'unsigned
-    char', which has no cute class yet.
-  - Qt's 'const uchar *QImage::constScanLine(int a0) const': gives 'unsigned
-    char', which has no cute class yet.
   - Qt's 'DataPtr &QImage::data_ptr()': gives 'QImageData *', which has no
     cute class yet.
 
@@ -144,9 +130,8 @@ class QImage(QPaintDevice):
     is as in C++.
   - A function giving a QImage back gives a copy the ritual made for Python,
     in a new cute QImage.
-  - Each name of Qt's QImage that has no cute function yet, 'bits',
-    'constBits', 'constScanLine', 'data_ptr', 'scanLine', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QImage that has no cute function yet, 'data_ptr', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QImage, each a class in here as in C++, and
@@ -278,50 +263,6 @@ class QImage(QPaintDevice):
     return QImage._cuteOwning(address)
 
   @staticmethod
-  @overload(list, int)
-  @overload(list, int, str)
-  @overload(list, int, NoneType)
-  def fromData(
-      data: list,
-      size: int,
-      format: Optional[str] = None,
-  ) -> QImage:
-    """
-    Calls Qt's 'QImage QImage::fromData(const uchar *data, int size, const
-    char *format)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qimage.html#fromData
-
-    Parameters
-    ----------
-
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    size : int
-      Passed on as it is.
-
-    format : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text. May
-      be left out, as in Qt: it is then None.
-
-    Returns
-    -------
-
-    QImage
-      A new cute QImage around the copy Qt gave back. Python owns it.
-    """
-    #  QImage QImage::fromData(const uchar *data, int size, const char
-    #      *format)
-    data = (ctypes.c_ubyte * len(data))(*data)
-    address = Rituals.call(
-        'ritual_ZN6QImage8fromDataEPKhiPKc',
-        ctypes.addressof(data), size, CuteMixin._bytesOf(format),
-    )
-    return QImage._cuteOwning(address)
-
-  @staticmethod
   @overload(QByteArray)
   @overload(QByteArray, str)
   @overload(QByteArray, NoneType)
@@ -353,6 +294,53 @@ class QImage(QPaintDevice):
     address = Rituals.call(
         'ritual_ZN6QImage8fromDataERK10QByteArrayPKc',
         CuteMixin._valueOf(data), CuteMixin._bytesOf(format),
+    )
+    return QImage._cuteOwning(address)
+
+  @staticmethod
+  @overload(object, int)
+  @overload(object, int, str)
+  @overload(object, int, NoneType)
+  def fromData(
+      data: object,
+      size: int,
+      format: Optional[str] = None,
+  ) -> QImage:
+    """
+    Calls Qt's 'QImage QImage::fromData(const uchar *data, int size, const
+    char *format)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#fromData
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    size : int
+      Passed on as it is.
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QImage::fromData(const uchar *data, int size, const char
+    #      *format)
+    data = CuteMixin._memoryOf(data, ctypes.c_ubyte, False)
+    address = Rituals.call(
+        'ritual_ZN6QImage8fromDataEPKhiPKc',
+        data[0], size, CuteMixin._bytesOf(format),
     )
     return QImage._cuteOwning(address)
 
@@ -797,6 +785,63 @@ class QImage(QPaintDevice):
     #  bool QImage::isGrayscale() const
     return self.uglySide.call('ritual_ZNK6QImage11isGrayscaleEv')
 
+  def bits(self) -> memoryview:
+    """
+    Calls Qt's 'uchar *QImage::bits()', and gives the bytes of the pixels
+    it points at as a 'memoryview', which Python can read and write.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#bits
+
+    Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
+    writes no function that gives 'uchar *'; see
+    'bin/dev_tooling/by_hand.txt'.
+
+    It is Qt's 'bits()', not 'bits() const': as in C++ on an image that
+    is not const, the image first gets pixels of its own, where it
+    shares them with another QImage, so what is written into the view
+    changes this image alone.
+
+    The view is 'sizeInBytes' long: 'height' lines of 'bytesPerLine'
+    bytes, each pixel as the 'format' of the image lays it out. The view
+    holds the image, so the image lives at least as long as the view.
+    As Qt's pointer, it shows the pixels the image has at the call: once
+    Qt gives the image other pixels, as 'convertTo' does, or the image
+    shares them again, the view is no longer the image's pixels. Take a
+    new view after such a change.
+
+    Returns
+    -------
+
+    memoryview
+      The bytes of the pixels, of the format 'B'. Empty for a null image,
+      which has no pixels and for which Qt gives no pointer.
+    """
+    #  uchar *QImage::bits()
+    address = self.uglySide.call('ritual_ZN6QImage4bitsEv')
+    size = self.sizeInBytes()
+    if not address or not size:
+      return memoryview(bytearray())
+    pixels = (ctypes.c_ubyte * size).from_address(address)
+    #  The array over Qt's pixels holds the image, and the view the array.
+    pixels.image = self
+    return memoryview(pixels).cast('B')
+
+  def constBits(self) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QImage::constBits() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#constBits
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QImage::constBits() const
+    return self.uglySide.call('ritual_ZNK6QImage9constBitsEv')
+
   def sizeInBytes(self) -> int:
     """
     Calls Qt's 'qsizetype QImage::sizeInBytes() const'.
@@ -805,6 +850,52 @@ class QImage(QPaintDevice):
     """
     #  qsizetype QImage::sizeInBytes() const
     return self.uglySide.call('ritual_ZNK6QImage11sizeInBytesEv')
+
+  @overload(int)
+  def scanLine(self, i: int) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QImage::scanLine(int a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#scanLine
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QImage::scanLine(int a0) const
+    return self.uglySide.call('ritual_ZNK6QImage8scanLineEi', i)
+
+  @overload(int)
+  def constScanLine(self, i: int) -> Optional[int]:
+    """
+    Calls Qt's 'const uchar *QImage::constScanLine(int a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#constScanLine
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const uchar *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const uchar *QImage::constScanLine(int a0) const
+    return self.uglySide.call('ritual_ZNK6QImage13constScanLineEi', i)
 
   def bytesPerLine(self) -> int:
     """
@@ -2385,6 +2476,161 @@ class QImage(QPaintDevice):
         'ritual_ZN6QImageC1ERKS_', self._valueOf(a0),
     ))
 
+  @overload(object, int, int, Format)
+  @overload(object, int, int, Format, int)
+  @overload(object, int, int, Format, NoneType)
+  @overload(object, int, int, Format, int, object)
+  @overload(object, int, int, Format, NoneType, object)
+  def __init__(
+      self,
+      data: object,
+      width: int,
+      height: int,
+      format: Format,
+      cleanupFunction: Optional[int] = None,
+      cleanupInfo: object = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QImage::QImage(const uchar *data, int
+    width, int height, Format format, QImageCleanupFunction cleanupFunction,
+    void *cleanupInfo)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    format : Format
+      Passed on as its number.
+
+    cleanupFunction : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    cleanupInfo : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  QImage::QImage(const uchar *data, int width, int height, Format
+    #      format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    cleanupInfo = self._memoryOf(cleanupInfo, None, True)
+    self._noteCreation(QImage, lambda: Rituals.call(
+        'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_',
+        data[0], width, height, format.value, cleanupFunction,
+        cleanupInfo[0],
+    ))
+
+  @overload(object, int, int, int, Format)
+  @overload(object, int, int, int, Format, int)
+  @overload(object, int, int, int, Format, NoneType)
+  @overload(object, int, int, int, Format, int, object)
+  @overload(object, int, int, int, Format, NoneType, object)
+  def __init__(
+      self,
+      data: object,
+      width: int,
+      height: int,
+      bytesPerLine: int,
+      format: Format,
+      cleanupFunction: Optional[int] = None,
+      cleanupInfo: object = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QImage::QImage(const uchar *data, int
+    width, int height, qsizetype bytesPerLine, Format format,
+    QImageCleanupFunction cleanupFunction, void *cleanupInfo)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    bytesPerLine : int
+      Passed on as it is.
+
+    format : Format
+      Passed on as its number.
+
+    cleanupFunction : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    cleanupInfo : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  QImage::QImage(const uchar *data, int width, int height, qsizetype
+    #      bytesPerLine, Format format, QImageCleanupFunction
+    #      cleanupFunction, void *cleanupInfo)
+    data = self._memoryOf(data, ctypes.c_ubyte, False)
+    cleanupInfo = self._memoryOf(cleanupInfo, None, True)
+    self._noteCreation(QImage, lambda: Rituals.call(
+        'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_',
+        data[0], width, height, bytesPerLine, format.value, cleanupFunction,
+        cleanupInfo[0],
+    ))
+
+  @overload(object)
+  def __init__(self, xpm: object) -> None:
+    """
+    Notes what was given, for Qt's 'QImage::QImage(const char *const *xpm)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
+
+    Parameters
+    ----------
+
+    xpm : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of texts,
+      each a str or bytes, is passed on as the addresses of the texts, each
+      ending in a zero byte. An int is taken as an address and passed on as
+      it is, and None as no address.
+    """
+    #  QImage::QImage(const char *const *xpm)
+    xpm = self._memoryOf(xpm, ctypes.c_char_p, False)
+    self._noteCreation(QImage, lambda: Rituals.call(
+        'ritual_ZN6QImageC1EPKPKc', xpm[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2805,43 +3051,6 @@ class QImage(QPaintDevice):
         self._valueOf(data), self._bytesOf(format),
     )
 
-  @overload(list, int)
-  @overload(list, int, str)
-  @overload(list, int, NoneType)
-  def loadFromData(
-      self,
-      buf: list,
-      len: int,
-      format: Optional[str] = None,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QImage::loadFromData(const uchar *buf, int len, const
-    char *format)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qimage.html#loadFromData
-
-    Parameters
-    ----------
-
-    buf : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
-
-    len : int
-      Passed on as it is.
-
-    format : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text. May
-      be left out, as in Qt: it is then None.
-    """
-    #  bool QImage::loadFromData(const uchar *buf, int len, const char
-    #      *format)
-    buf = (ctypes.c_ubyte * len(buf))(*buf)
-    return self.uglySide.call(
-        'ritual_ZN6QImage12loadFromDataEPKhiPKc',
-        ctypes.addressof(buf), len, self._bytesOf(format),
-    )
-
   @overload(QByteArray)
   @overload(QByteArray, str)
   @overload(QByteArray, NoneType)
@@ -2871,6 +3080,46 @@ class QImage(QPaintDevice):
     return self.uglySide.call(
         'ritual_ZN6QImage12loadFromDataERK10QByteArrayPKc',
         self._valueOf(data), self._bytesOf(format),
+    )
+
+  @overload(object, int)
+  @overload(object, int, str)
+  @overload(object, int, NoneType)
+  def loadFromData(
+      self,
+      buf: object,
+      len: int,
+      format: Optional[str] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QImage::loadFromData(const uchar *buf, int len, const
+    char *format)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#loadFromData
+
+    Parameters
+    ----------
+
+    buf : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
+
+    len : int
+      Passed on as it is.
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+    """
+    #  bool QImage::loadFromData(const uchar *buf, int len, const char
+    #      *format)
+    buf = self._memoryOf(buf, ctypes.c_ubyte, False)
+    return self.uglySide.call(
+        'ritual_ZN6QImage12loadFromDataEPKhiPKc',
+        buf[0], len, self._bytesOf(format),
     )
 
   @overload(bool, bool)
@@ -2951,69 +3200,6 @@ class QImage(QPaintDevice):
     #  void QImage::detachMetadata(bool invalidateCache)
     self.uglySide.call('ritual_ZN6QImage14detachMetadataEb', invalidateCache)
 
-  def bits(self) -> memoryview:
-    """
-    Calls Qt's 'uchar *QImage::bits()', and gives the bytes of the pixels
-    it points at as a 'memoryview', which Python can read and write.
-
-    Qt's own words: https://doc.qt.io/qt-6/qimage.html#bits
-
-    Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
-    writes no function that gives 'uchar *'; see
-    'bin/dev_tooling/by_hand.txt'.
-
-    It is Qt's 'bits()', not 'bits() const': as in C++ on an image that
-    is not const, the image first gets pixels of its own, where it
-    shares them with another QImage, so what is written into the view
-    changes this image alone.
-
-    The view is 'sizeInBytes' long: 'height' lines of 'bytesPerLine'
-    bytes, each pixel as the 'format' of the image lays it out. The view
-    holds the image, so the image lives at least as long as the view.
-    As Qt's pointer, it shows the pixels the image has at the call: once
-    Qt gives the image other pixels, as 'convertTo' does, or the image
-    shares them again, the view is no longer the image's pixels. Take a
-    new view after such a change.
-
-    Returns
-    -------
-
-    memoryview
-      The bytes of the pixels, of the format 'B'. Empty for a null image,
-      which has no pixels and for which Qt gives no pointer.
-    """
-    #  uchar *QImage::bits()
-    address = self.uglySide.call('ritual_ZN6QImage4bitsEv')
-    size = self.sizeInBytes()
-    if not address or not size:
-      return memoryview(bytearray())
-    pixels = (ctypes.c_ubyte * size).from_address(address)
-    #  The array over Qt's pixels holds the image, and the view the array.
-    pixels.image = self
-    return memoryview(pixels).cast('B')
-
-  @staticmethod
-  def constBits(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QImage::constBits() const': gives 'unsigned char',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QImage.constBits' has no cute function yet. Qt's 'const uchar "
-        "*QImage::constBits() const': gives 'unsigned char', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def constScanLine(*__, **_) -> Never:
-    """
-    Qt's 'const uchar *QImage::constScanLine(int a0) const': gives 'unsigned
-    char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QImage.constScanLine' has no cute function yet. Qt's 'const uchar "
-        "*QImage::constScanLine(int a0) const': gives 'unsigned char', "
-        "which has no cute class yet.")
-
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
@@ -3024,20 +3210,6 @@ class QImage(QPaintDevice):
         "'QImage.data_ptr' has no cute function yet. Qt's 'DataPtr "
         "&QImage::data_ptr()': gives 'QImageData *', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def scanLine(*__, **_) -> Never:
-    """
-    - Qt's 'const uchar *QImage::scanLine(int a0) const': gives 'unsigned
-      char', which has no cute class yet.
-    - Qt's 'uchar *QImage::scanLine(int a0)': takes or gives a type that
-      cannot be passed yet: uchar *.
-    """
-    raise NotImplementedError(
-        "'QImage.scanLine' has no cute function yet. Qt's 'const uchar "
-        "*QImage::scanLine(int a0) const': gives 'unsigned char', which has "
-        "no cute class yet. Qt's 'uchar *QImage::scanLine(int a0)': takes "
-        "or gives a type that cannot be passed yet: uchar *.")
 
 
 #  Qt's 'QList<QImage>': the list of QImage, which 'QList[QImage]' gives. It

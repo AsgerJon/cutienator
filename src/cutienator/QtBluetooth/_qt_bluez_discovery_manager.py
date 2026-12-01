@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..QtCore import QMap, QObject, QStringList
@@ -48,7 +49,8 @@ class QtBluezDiscoveryManager(QObject):
   Python can call so far, 4 names in all: 'metaObject',
   'discoveryInterrupted', 'InterfacesRemoved', 'PropertiesChanged'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QtBluezDiscoveryManager that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +59,9 @@ class QtBluezDiscoveryManager(QObject):
     Qt's own inner workings.
   - Qt's 'int QtBluezDiscoveryManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'reads the data member QtBluezDiscoveryManagerPrivate *
-    QtBluezDiscoveryManager::d': gives 'QtBluezDiscoveryManagerPrivate',
-    which has no cute class yet.
+  - Qt's 'writes the data member QtBluezDiscoveryManagerPrivate *
+    QtBluezDiscoveryManager::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -99,6 +101,9 @@ class QtBluezDiscoveryManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtBluezDiscoveryManager'
+  #  The signals Qt declares in QtBluezDiscoveryManager, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('discoveryInterrupted',)
 
   #  A C++ QtBluezDiscoveryManager Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -110,12 +115,28 @@ class QtBluezDiscoveryManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezDiscoveryManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtBluezDiscoveryManagerPrivate *
+    QtBluezDiscoveryManager::d'.
+    """
+    #  reads the data member QtBluezDiscoveryManagerPrivate *
+    #      QtBluezDiscoveryManager::d
+    return self.uglySide.call('ritual_get_23QtBluezDiscoveryManager1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -310,16 +331,18 @@ class QtBluezDiscoveryManager(QObject):
     """
     Qt's 'bool QtBluezDiscoveryManager::registerDiscoveryInterest(const
     QString &adapterPath)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'QtBluezDiscoveryManagerPrivate'.
+    Qt's source does not compile apart from its file: unknown type name
+    'OrgFreedesktopDBusPropertiesInterface'; did you mean
+    'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface'?.
     """
     raise NotImplementedError(
         "'QtBluezDiscoveryManager.registerDiscoveryInterest' has no cute "
         "function yet. Qt's 'bool "
         "QtBluezDiscoveryManager::registerDiscoveryInterest(const QString "
         "&adapterPath)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QtBluezDiscoveryManagerPrivate'.")
+        "Qt's source does not compile apart from its file: unknown type "
+        "name 'OrgFreedesktopDBusPropertiesInterface'; did you mean "
+        "'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface'?.")
 
   @staticmethod
   def removeAdapterFromMonitoring(*__, **_) -> Never:
@@ -342,13 +365,15 @@ class QtBluezDiscoveryManager(QObject):
     """
     Qt's 'void QtBluezDiscoveryManager::unregisterDiscoveryInterest(const
     QString &adapterPath)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: member access into
-    incomplete type 'QtBluezDiscoveryManagerPrivate'.
+    Qt's source does not compile apart from its file: unknown type name
+    'OrgBluezAdapter1Interface'; did you mean
+    'QtBluetoothPrivate::OrgBluezAdapter1Interface'?.
     """
     raise NotImplementedError(
         "'QtBluezDiscoveryManager.unregisterDiscoveryInterest' has no cute "
         "function yet. Qt's 'void "
         "QtBluezDiscoveryManager::unregisterDiscoveryInterest(const QString "
         "&adapterPath)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: member access "
-        "into incomplete type 'QtBluezDiscoveryManagerPrivate'.")
+        "Qt's source does not compile apart from its file: unknown type "
+        "name 'OrgBluezAdapter1Interface'; did you mean "
+        "'QtBluetoothPrivate::OrgBluezAdapter1Interface'?.")

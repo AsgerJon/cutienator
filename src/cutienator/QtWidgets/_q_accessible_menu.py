@@ -48,7 +48,7 @@ class QAccessibleMenu(QAccessibleWidgetV2):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 leans on 'QAccessibleMenu.
+  1 of the 9 functions Qt declares: 1 leans on 'QAccessibleMenuItem.
 
   What to expect
   --------------
@@ -292,14 +292,16 @@ class QAccessibleMenu(QAccessibleWidgetV2):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAccessibleMenu::QAccessibleMenu(QWidget *w)': leans on
-    'QAccessibleMenu::parent() const', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QAccessibleMenuItem::text(QAccessible::Text) const', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QAccessibleMenu.__init__' has no cute function yet. Qt's "
         "'QAccessibleMenu::QAccessibleMenu(QWidget *w)': leans on "
-        "'QAccessibleMenu::parent() const', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'QAccessibleMenuItem::text(QAccessible::Text) const', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

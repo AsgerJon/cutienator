@@ -51,8 +51,8 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickKeyframeGroup that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr', 'target',
-  'setTargetObject', 'property', 'setProperty', 'keyframeSource',
+  Python can call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
+  'target', 'setTargetObject', 'property', 'setProperty', 'keyframeSource',
   'setKeyframeSource', 'keyframeData', 'setKeyframeData', 'evaluate', 'init',
   'resetDefaultValue', 'reset', 'setupKeyframes', 'classBegin',
   'componentComplete', 'targetChanged', 'propertyChanged',
@@ -66,10 +66,9 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
     Qt's own inner workings.
   - Qt's 'int QQuickKeyframeGroup::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickKeyframeGroupPrivate *QQuickKeyframeGroup::d_func()': gives
-    'QQuickKeyframeGroupPrivate', which has no cute class yet.
   - Qt's 'const QQuickKeyframeGroupPrivate *QQuickKeyframeGroup::d_func()
-    const': gives 'QQuickKeyframeGroupPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickKeyframeGroupPrivate
+    *QQuickKeyframeGroup::d_func()' takes.
   - Qt's 'QQmlListProperty<QQuickKeyframe> QQuickKeyframeGroup::keyframes()':
     gives a type Python has no way to take yet.
 
@@ -151,6 +150,11 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickKeyframeGroup'
+  #  The signals Qt declares in QQuickKeyframeGroup, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'targetChanged', 'propertyChanged', 'keyframeSourceChanged',
+  )
 
   #  Qt's QQuickKeyframeGroup is built on more than one class. The part of a
   #  C++ QQuickKeyframeGroup that belongs to a class after the first begins
@@ -459,6 +463,22 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickKeyframeGroupPrivate *QQuickKeyframeGroup::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickkeyframegroup.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickKeyframeGroupPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickKeyframeGroupPrivate *QQuickKeyframeGroup::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickKeyframeGroup6d_funcEv')
 
   def init(self) -> None:
     """

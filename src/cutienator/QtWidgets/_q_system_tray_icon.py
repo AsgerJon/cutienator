@@ -191,6 +191,9 @@ class QSystemTrayIcon(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSystemTrayIcon'
+  #  The signals Qt declares in QSystemTrayIcon, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('activated', 'messageClicked')
 
   #  What C++ makes a QSystemTrayIcon of, unasked, where a QSystemTrayIcon is
   #  taken: the one argument of each constructor Qt does not declare

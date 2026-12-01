@@ -943,7 +943,7 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
     QOpenGLContext *ctx, QOpenGLFramebufferObject::Attachment attachment)':
     Qt's library has no name for it, and its code in Qt's source does not
     compile apart from its file: use of undeclared identifier
-    'freeRenderbufferFunc'.
+    'QT_CHECK_GLERROR'.
     """
     raise NotImplementedError(
         "'QOpenGLFramebufferObjectPrivate.initDepthStencilAttachments' has "
@@ -952,7 +952,7 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
         "LContext *ctx, QOpenGLFramebufferObject::Attachment attachment)': "
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
-        "'freeRenderbufferFunc'.")
+        "'QT_CHECK_GLERROR'.")
 
   @staticmethod
   def initTexture(*__, **_) -> Never:

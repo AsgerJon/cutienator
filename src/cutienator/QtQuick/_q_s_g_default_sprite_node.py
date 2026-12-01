@@ -50,25 +50,26 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
   -----------
 
   Every function of Qt's QSGDefaultSpriteNode that has a ritual and that
-  Python can call so far, 9 names in all: 'setTexture', 'setTime',
+  Python can call so far, 10 names in all: 'setTexture', 'setTime',
   'setSourceA', 'setSourceB', 'setSpriteSize', 'setSheetSize', 'setSize',
-  'setFiltering', 'update'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QSGDefaultSpriteNode that Python can read are attributes, 7 in all:
-  'm_geometry', 'm_geometryDirty', 'm_sourceA', 'm_sourceB', 'm_spriteSize',
-  'm_sheetSize', 'm_size'; see the section 'NAMESPACE'.
+  'setFiltering', 'update', 'updateGeometry'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QSGDefaultSpriteNode that Python can read are attributes, 8
+  in all: 'm_material', 'm_geometry', 'm_geometryDirty', 'm_sourceA',
+  'm_sourceB', 'm_spriteSize', 'm_sheetSize', 'm_size'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QQuickSpriteMaterial *
-    QSGDefaultSpriteNode::m_material': gives 'QQuickSpriteMaterial', which
-    has no cute class yet.
+  - Qt's 'writes the data member QQuickSpriteMaterial *
+    QSGDefaultSpriteNode::m_material': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
+  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -83,8 +84,8 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
     is as in C++.
   - Python never removes the C++ QSGDefaultSpriteNode.
   - Each name of Qt's QSGDefaultSpriteNode that has no cute function yet,
-    '__init__', 'updateGeometry', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +110,7 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_material = Field()
   m_geometry = Field()
   m_geometryDirty = Field()
   m_sourceA = Field()
@@ -122,6 +124,18 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickSpriteMaterial *
+    QSGDefaultSpriteNode::m_material'.
+    """
+    #  reads the data member QQuickSpriteMaterial *
+    #      QSGDefaultSpriteNode::m_material
+    return self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode10m_material',
+    )
 
   @m_geometry.GET
   def _getM_geometry(self) -> Optional[QSGGeometry]:
@@ -544,18 +558,17 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
     Qt's own words: https://doc.qt.io/qt-6/qsgdefaultspritenode.html#update
     """
     #  void QSGDefaultSpriteNode::update()
-    self.uglySide.call('ritual_ZN20QSGDefaultSpriteNode6updateEv')
+    ritual = 'ritual_ZN20QSGDefaultSpriteNode6updateEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN20QSGDefaultSpriteNode6updateEv'
+    self.uglySide.call(ritual)
 
-  @staticmethod
-  def updateGeometry(*__, **_) -> Never:
+  def updateGeometry(self) -> None:
     """
-    Qt's 'void QSGDefaultSpriteNode::updateGeometry()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'QQuickSpriteMaterial'.
+    Calls Qt's 'void QSGDefaultSpriteNode::updateGeometry()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdefaultspritenode.html#updateGeometry
     """
-    raise NotImplementedError(
-        "'QSGDefaultSpriteNode.updateGeometry' has no cute function yet. "
-        "Qt's 'void QSGDefaultSpriteNode::updateGeometry()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'QQuickSpriteMaterial'.")
+    #  void QSGDefaultSpriteNode::updateGeometry()
+    self.uglySide.call('ritual_ZN20QSGDefaultSpriteNode14updateGeometryEv')

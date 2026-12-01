@@ -16,7 +16,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QIODevice, QString, QXmlStreamAttribute
   from . import QXmlStreamAttributes, QXmlStreamReader
@@ -45,7 +45,7 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStreamWriter that has a ritual and that Python
-  can call so far, 29 names in all: 'setDevice', 'device',
+  can call so far, 30 names in all: 'setDevice', 'device',
   'setAutoFormatting', 'autoFormatting', 'setAutoFormattingIndent',
   'autoFormattingIndent', 'setStopWritingOnError', 'stopWritingOnError',
   'writeAttribute', 'writeAttributes', 'writeCDATA', 'writeCharacters',
@@ -53,18 +53,17 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   'writeEndDocument', 'writeEndElement', 'writeEntityReference',
   'writeNamespace', 'writeDefaultNamespace', 'writeProcessingInstruction',
   'writeStartDocument', 'writeStartElement', 'writeCurrentToken',
-  'raiseError', 'errorString', 'error', 'hasError'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'raiseError', 'errorString', 'error', 'hasError', 'd_func'. It can be made
+  from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlStreamWriter::~QXmlStreamWriter()': the destructor: Python
     never removes a C++ QXmlStreamWriter.
-  - Qt's 'QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()': gives
-    'QXmlStreamWriterPrivate', which has no cute class yet.
   - Qt's 'const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const':
-    gives 'QXmlStreamWriterPrivate', which has no cute class yet.
+    takes in Python what 'QXmlStreamWriterPrivate
+    *QXmlStreamWriter::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -82,9 +81,6 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlStreamWriter.
-  - Each name of Qt's QXmlStreamWriter that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QXmlStreamWriter, each a class in here as in
@@ -966,17 +962,18 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QXmlStreamWriter10raiseErrorE14QAnyStringView', message,
     )
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()': gives
-      'QXmlStreamWriterPrivate', which has no cute class yet.
-    - Qt's 'const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const':
-      gives 'QXmlStreamWriterPrivate', which has no cute class yet.
+    Calls Qt's 'QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlstreamwriter.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QXmlStreamWriterPrivate *', as a number;
+      None when Qt gave back no address.
     """
-    raise NotImplementedError(
-        "'QXmlStreamWriter.d_func' has no cute function yet. Qt's "
-        "'QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()': gives "
-        "'QXmlStreamWriterPrivate', which has no cute class yet. Qt's "
-        "'const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const': "
-        "gives 'QXmlStreamWriterPrivate', which has no cute class yet.")
+    #  QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()
+    return self.uglySide.call('ritual_ZN16QXmlStreamWriter6d_funcEv')

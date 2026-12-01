@@ -37,8 +37,7 @@ class WeakMapPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  6 of the 6 functions Qt declares: 5 leans on 'QV4; 1 the compiler refuses
-  its ritual as it would be written here.
+  6 of the 6 functions Qt declares: 5 leans on 'QV4; 1 forbidden.
 
   What to expect
   --------------
@@ -52,9 +51,8 @@ class WeakMapPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::WeakMapPrototype.
   - Each name of Qt's QV4::WeakMapPrototype that has no cute function yet,
-    '__init__', 'init', 'method_delete', 'method_get', 'method_has',
-    'method_set', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'init', 'method_delete', 'method_get', 'method_has', 'method_set', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,19 +94,6 @@ class WeakMapPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QV4::WeakMapPrototype::WeakMapPrototype()': the compiler refuses
-    its ritual as it would be written here: call to implicitly-deleted
-    default constructor of 'QV4::WeakMapPrototype'.
-    """
-    raise NotImplementedError(
-        "'QV4.WeakMapPrototype.__init__' has no cute function yet. Qt's "
-        "'QV4::WeakMapPrototype::WeakMapPrototype()': the compiler refuses "
-        "its ritual as it would be written here: call to implicitly-deleted "
-        "default constructor of 'QV4::WeakMapPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -59,22 +59,15 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   -----------
 
   Every function of Qt's QAccessibleTableCell that has a ritual and that
-  Python can call so far, 27 names in all: 'object', 'role', 'state', 'rect',
-  'isValid', 'childAt', 'childCount', 'indexOfChild', 'text', 'setText',
-  'parent', 'child', 'columnExtent', 'columnHeaderCells', 'columnIndex',
-  'rowExtent', 'rowHeaderCells', 'rowIndex', 'isSelected', 'table',
-  'actionNames', 'doAction', 'keyBindingsForAction', 'verticalHeader',
-  'horizontalHeader', 'selectCell', 'unselectCell'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QAccessibleTableCell that Python can read are attributes, 2 in all:
-  'm_index', 'm_role'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    *QAccessibleTableCell::interface_cast(QAccessible::InterfaceType t)':
-    gives 'void', which has no cute class yet.
+  Python can call so far, 28 names in all: 'interface_cast', 'object',
+  'role', 'state', 'rect', 'isValid', 'childAt', 'childCount',
+  'indexOfChild', 'text', 'setText', 'parent', 'child', 'columnExtent',
+  'columnHeaderCells', 'columnIndex', 'rowExtent', 'rowHeaderCells',
+  'rowIndex', 'isSelected', 'table', 'actionNames', 'doAction',
+  'keyBindingsForAction', 'verticalHeader', 'horizontalHeader', 'selectCell',
+  'unselectCell'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QAccessibleTableCell that Python can read are
+  attributes, 2 in all: 'm_index', 'm_role'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -745,6 +738,39 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAccessible.InterfaceType)
+  def interface_cast(self, t: QAccessible.InterfaceType) -> Optional[int]:
+    """
+    Calls Qt's 'void
+    *QAccessibleTableCell::interface_cast(QAccessible::InterfaceType t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletablecell.html#interface_cast
+
+    Parameters
+    ----------
+
+    t : QAccessible.InterfaceType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QAccessibleTableCell::interface_cast(QAccessible::InterfaceType
+    #      t)
+    ritual = (
+        'ritual_ZN20QAccessibleTableCell14interface_castEN11QAccessible13In'
+        'terfaceTypeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAccessibleTableCell14interface_castEN11QAccessib'
+          'le13InterfaceTypeE')
+    return self.uglySide.call(ritual, t.value)
 
   @overload(str)
   def doAction(self, actionName: str) -> None:

@@ -18,7 +18,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QOpenGLContext, QRhi, QRhiAdapter
 else:
@@ -47,7 +47,8 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickGraphicsDevice that has a ritual and that
-  Python can call so far, 5 names in all: 'isNull', 'fromOpenGLContext',
+  Python can call so far, 8 names in all: 'isNull', 'fromOpenGLContext',
+  'fromDeviceAndCommandQueue', 'fromPhysicalDevice', 'fromDeviceObjects',
   'fromRhi', 'fromRhiAdapter', 'detach'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QQuickGraphicsDevice that
   Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
@@ -61,18 +62,6 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickGraphicsDevice &QQuickGraphicsDevice::operator=(const
     QQuickGraphicsDevice &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromDeviceAndCommandQueue(MTLDevice *device,
-    MTLCommandQueue *commandQueue)': names 'MTLDevice', which has no cute
-    class yet.
-  - Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromPhysicalDevice(VkPhysicalDevice
-    physicalDevice)': names 'struct VkPhysicalDevice_T', which has no cute
-    class yet.
-  - Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromDeviceObjects(VkPhysicalDevice physicalDevice,
-    VkDevice device, int queueFamilyIndex, int queueIndex)': names 'struct
-    VkPhysicalDevice_T', which has no cute class yet.
 
   What to expect
   --------------
@@ -86,10 +75,6 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickGraphicsDevice back gives a copy the ritual
     made for Python, in a new cute QQuickGraphicsDevice.
-  - Each name of Qt's QQuickGraphicsDevice that has no cute function yet,
-    'fromDeviceAndCommandQueue', 'fromDeviceObjects', 'fromPhysicalDevice',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +114,150 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QQuickGraphicsDevice17fromOpenGLContextEP14QOpenGLConte'
         'xt',
         CuteMixin._addressOf(context),
+    )
+    return QQuickGraphicsDevice._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def fromDeviceAndCommandQueue(
+      device: Optional[int],
+      commandQueue: Optional[int],
+  ) -> QQuickGraphicsDevice:
+    """
+    Calls Qt's 'QQuickGraphicsDevice
+    QQuickGraphicsDevice::fromDeviceAndCommandQueue(MTLDevice *device,
+    MTLCommandQueue *commandQueue)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphicsdevice.html
+
+    Parameters
+    ----------
+
+    device : Optional[int]
+      The address of a 'MTLDevice', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    commandQueue : Optional[int]
+      The address of a 'MTLCommandQueue', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    QQuickGraphicsDevice
+      A new cute QQuickGraphicsDevice around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickGraphicsDevice
+    #      QQuickGraphicsDevice::fromDeviceAndCommandQueue(MTLDevice *device,
+    #      MTLCommandQueue *commandQueue)
+    address = Rituals.call(
+        'ritual_ZN20QQuickGraphicsDevice25fromDeviceAndCommandQueueEP9MTLDe'
+        'viceP15MTLCommandQueue',
+        device, commandQueue,
+    )
+    return QQuickGraphicsDevice._cuteOwning(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def fromPhysicalDevice(
+      physicalDevice: Optional[int],
+  ) -> QQuickGraphicsDevice:
+    """
+    Calls Qt's 'QQuickGraphicsDevice
+    QQuickGraphicsDevice::fromPhysicalDevice(VkPhysicalDevice
+    physicalDevice)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphicsdevice.html#fromPhysicalDevice
+
+    Parameters
+    ----------
+
+    physicalDevice : Optional[int]
+      The address of a 'struct VkPhysicalDevice_T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    Returns
+    -------
+
+    QQuickGraphicsDevice
+      A new cute QQuickGraphicsDevice around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickGraphicsDevice
+    #      QQuickGraphicsDevice::fromPhysicalDevice(VkPhysicalDevice
+    #      physicalDevice)
+    address = Rituals.call(
+        'ritual_ZN20QQuickGraphicsDevice18fromPhysicalDeviceEP18VkPhysicalD'
+        'evice_T',
+        physicalDevice,
+    )
+    return QQuickGraphicsDevice._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int, int)
+  @overload(int, NoneType, int)
+  @overload(NoneType, int, int)
+  @overload(NoneType, NoneType, int)
+  @overload(int, int, int, int)
+  @overload(int, NoneType, int, int)
+  @overload(NoneType, int, int, int)
+  @overload(NoneType, NoneType, int, int)
+  def fromDeviceObjects(
+      physicalDevice: Optional[int],
+      device: Optional[int],
+      queueFamilyIndex: int,
+      queueIndex: int = 0,
+  ) -> QQuickGraphicsDevice:
+    """
+    Calls Qt's 'QQuickGraphicsDevice
+    QQuickGraphicsDevice::fromDeviceObjects(VkPhysicalDevice physicalDevice,
+    VkDevice device, int queueFamilyIndex, int queueIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphicsdevice.html#fromDeviceObjects
+
+    Parameters
+    ----------
+
+    physicalDevice : Optional[int]
+      The address of a 'struct VkPhysicalDevice_T', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    device : Optional[int]
+      The address of a 'struct VkDevice_T', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    queueFamilyIndex : int
+      Passed on as it is.
+
+    queueIndex : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    QQuickGraphicsDevice
+      A new cute QQuickGraphicsDevice around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickGraphicsDevice
+    #      QQuickGraphicsDevice::fromDeviceObjects(VkPhysicalDevice
+    #      physicalDevice, VkDevice device, int queueFamilyIndex, int
+    #      queueIndex)
+    address = Rituals.call(
+        'ritual_ZN20QQuickGraphicsDevice17fromDeviceObjectsEP18VkPhysicalDe'
+        'vice_TP10VkDevice_Tii',
+        physicalDevice, device, queueFamilyIndex, queueIndex,
     )
     return QQuickGraphicsDevice._cuteOwning(address)
 
@@ -358,49 +487,3 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickGraphicsDevice::detach()
     self.uglySide.call('ritual_ZN20QQuickGraphicsDevice6detachEv')
-
-  @staticmethod
-  def fromDeviceAndCommandQueue(*__, **_) -> Never:
-    """
-    Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromDeviceAndCommandQueue(MTLDevice *device,
-    MTLCommandQueue *commandQueue)': names 'MTLDevice', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphicsDevice.fromDeviceAndCommandQueue' has no cute "
-        "function yet. Qt's 'QQuickGraphicsDevice "
-        "QQuickGraphicsDevice::fromDeviceAndCommandQueue(MTLDevice *device, "
-        "MTLCommandQueue *commandQueue)': names 'MTLDevice', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def fromDeviceObjects(*__, **_) -> Never:
-    """
-    Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromDeviceObjects(VkPhysicalDevice physicalDevice,
-    VkDevice device, int queueFamilyIndex, int queueIndex)': names 'struct
-    VkPhysicalDevice_T', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphicsDevice.fromDeviceObjects' has no cute function yet. "
-        "Qt's 'QQuickGraphicsDevice "
-        "QQuickGraphicsDevice::fromDeviceObjects(VkPhysicalDevice "
-        "physicalDevice, VkDevice device, int queueFamilyIndex, int "
-        "queueIndex)': names 'struct VkPhysicalDevice_T', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def fromPhysicalDevice(*__, **_) -> Never:
-    """
-    Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromPhysicalDevice(VkPhysicalDevice
-    physicalDevice)': names 'struct VkPhysicalDevice_T', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphicsDevice.fromPhysicalDevice' has no cute function "
-        "yet. Qt's 'QQuickGraphicsDevice "
-        "QQuickGraphicsDevice::fromPhysicalDevice(VkPhysicalDevice "
-        "physicalDevice)': names 'struct VkPhysicalDevice_T', which has no "
-        "cute class yet.")

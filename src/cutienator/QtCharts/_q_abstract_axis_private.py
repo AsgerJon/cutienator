@@ -162,6 +162,9 @@ class QAbstractAxisPrivate(QObject):
   __qt_class__ = 'QAbstractAxisPrivate'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+  #  The signals Qt declares in QAbstractAxisPrivate, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('rangeChanged',)
 
   #  What C++ makes a QAbstractAxisPrivate of, unasked, where a
   #  QAbstractAxisPrivate is taken: the one argument of each constructor Qt

@@ -45,8 +45,9 @@ class QQuickTabButton(QQuickAbstractButton):
   -----------
 
   Every function of Qt's QQuickTabButton that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'tr', 'defaultFont',
-  'accessibleRole'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 5 names in all: 'metaObject', 'tr', 'defaultFont',
+  'accessibleRole', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +56,9 @@ class QQuickTabButton(QQuickAbstractButton):
     own inner workings.
   - Qt's 'int QQuickTabButton::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickTabButtonPrivate *QQuickTabButton::d_func()': gives
-    'QQuickTabButtonPrivate', which has no cute class yet.
   - Qt's 'const QQuickTabButtonPrivate *QQuickTabButton::d_func() const':
-    gives 'QQuickTabButtonPrivate', which has no cute class yet.
+    takes in Python what 'QQuickTabButtonPrivate *QQuickTabButton::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -267,3 +267,19 @@ class QQuickTabButton(QQuickAbstractButton):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickTabButtonPrivate *QQuickTabButton::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktabbutton.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickTabButtonPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickTabButtonPrivate *QQuickTabButton::d_func()
+    return self.uglySide.call('ritual_ZN15QQuickTabButton6d_funcEv')

@@ -185,6 +185,13 @@ class QQuickImage(QQuickImageBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImage'
+  #  The signals Qt declares in QQuickImage, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'fillModeChanged', 'paintedGeometryChanged',
+      'horizontalAlignmentChanged', 'verticalAlignmentChanged',
+      'mipmapChanged', 'autoTransformChanged',
+  )
 
   #  What C++ makes a QQuickImage of, unasked, where a QQuickImage is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A

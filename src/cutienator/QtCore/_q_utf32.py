@@ -12,6 +12,7 @@ QUtf32 binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -42,20 +43,20 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QChar *QUtf32::convertToUnicode(QChar *out, QByteArrayView a1,
+    QStringConverter::State *state, DataEndianness endian)': names the enum
+    'DataEndianness', whose class cannot be named here.
   - Qt's 'QString QUtf32::convertToUnicode(QByteArrayView a0,
-    QStringConverter::State *a1, DataEndianness a2)': names
-    'QStringConverter::State', which has no cute class yet.
+    QStringConverter::State *a1, DataEndianness a2)': names the enum
+    'DataEndianness', whose class cannot be named here.
   - Qt's 'QByteArray QUtf32::convertFromUnicode(QStringView a0,
-    QStringConverter::State *a1, DataEndianness a2)': names
-    'QStringConverter::State', which has no cute class yet.
+    QStringConverter::State *a1, DataEndianness a2)': names the enum
+    'DataEndianness', whose class cannot be named here.
+  - Qt's 'char *QUtf32::convertFromUnicode(char *out, QStringView in,
+    QStringConverter::State *state, DataEndianness endian)': names the enum
+    'DataEndianness', whose class cannot be named here.
   - Qt's 'QUtf32::~QUtf32()': the destructor: Python removes its C++ QUtf32
     by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -183,43 +184,36 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
   def convertFromUnicode(*__, **_) -> Never:
     """
     - Qt's 'QByteArray QUtf32::convertFromUnicode(QStringView a0,
-      QStringConverter::State *a1, DataEndianness a2)': names
-      'QStringConverter::State', which has no cute class yet.
+      QStringConverter::State *a1, DataEndianness a2)': names the enum
+      'DataEndianness', whose class cannot be named here.
     - Qt's 'char *QUtf32::convertFromUnicode(char *out, QStringView in,
-      QStringConverter::State *state, DataEndianness endian)': Qt's library
-      has no name for it, and its code in Qt's source does not compile apart
-      from its file: use of undeclared identifier 'HeaderDone'.
+      QStringConverter::State *state, DataEndianness endian)': names the enum
+      'DataEndianness', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QUtf32.convertFromUnicode' has no cute function yet. Qt's "
         "'QByteArray QUtf32::convertFromUnicode(QStringView a0, "
-        "QStringConverter::State *a1, DataEndianness a2)': names "
-        "'QStringConverter::State', which has no cute class yet. Qt's 'char "
+        "QStringConverter::State *a1, DataEndianness a2)': names the enum "
+        "'DataEndianness', whose class cannot be named here. Qt's 'char "
         "*QUtf32::convertFromUnicode(char *out, QStringView in, "
-        "QStringConverter::State *state, DataEndianness endian)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'HeaderDone'.")
+        "QStringConverter::State *state, DataEndianness endian)': names the "
+        "enum 'DataEndianness', whose class cannot be named here.")
 
   @staticmethod
   def convertToUnicode(*__, **_) -> Never:
     """
-    - Qt's 'QString QUtf32::convertToUnicode(QByteArrayView a0,
-      QStringConverter::State *a1, DataEndianness a2)': names
-      'QStringConverter::State', which has no cute class yet.
     - Qt's 'QChar *QUtf32::convertToUnicode(QChar *out, QByteArrayView a1,
-      QStringConverter::State *state, DataEndianness endian)': Qt's library
-      has no name for it, and its code in Qt's source does not compile apart
-      from its file: use of undeclared identifier 'Data'; did you mean
-      'QHashPrivate::Data'?.
+      QStringConverter::State *state, DataEndianness endian)': names the enum
+      'DataEndianness', whose class cannot be named here.
+    - Qt's 'QString QUtf32::convertToUnicode(QByteArrayView a0,
+      QStringConverter::State *a1, DataEndianness a2)': names the enum
+      'DataEndianness', whose class cannot be named here.
     """
     raise NotImplementedError(
-        "'QUtf32.convertToUnicode' has no cute function yet. Qt's 'QString "
-        "QUtf32::convertToUnicode(QByteArrayView a0, "
-        "QStringConverter::State *a1, DataEndianness a2)': names "
-        "'QStringConverter::State', which has no cute class yet. Qt's "
-        "'QChar *QUtf32::convertToUnicode(QChar *out, QByteArrayView a1, "
-        "QStringConverter::State *state, DataEndianness endian)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier 'Data'; "
-        "did you mean 'QHashPrivate::Data'?.")
+        "'QUtf32.convertToUnicode' has no cute function yet. Qt's 'QChar "
+        "*QUtf32::convertToUnicode(QChar *out, QByteArrayView a1, "
+        "QStringConverter::State *state, DataEndianness endian)': names the "
+        "enum 'DataEndianness', whose class cannot be named here. Qt's "
+        "'QString QUtf32::convertToUnicode(QByteArrayView a0, "
+        "QStringConverter::State *a1, DataEndianness a2)': names the enum "
+        "'DataEndianness', whose class cannot be named here.")

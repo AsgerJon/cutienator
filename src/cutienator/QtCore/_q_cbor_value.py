@@ -366,11 +366,11 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     return QCborValue._cuteOwning(address)
 
   @staticmethod
-  @overload(list, int)
-  @overload(list, int, QCborParserError)
-  @overload(list, int, NoneType)
+  @overload(object, int)
+  @overload(object, int, QCborParserError)
+  @overload(object, int, NoneType)
   def fromCbor(
-      data: list,
+      data: object,
       len: int,
       error: Optional[QCborParserError] = None,
   ) -> QCborValue:
@@ -383,9 +383,12 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     len : int
       Passed on as it is.
@@ -402,10 +405,10 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue QCborValue::fromCbor(const quint8 *data, qsizetype len,
     #      QCborParserError *error)
-    data = (ctypes.c_ubyte * len(data))(*data)
+    data = CuteMixin._memoryOf(data, ctypes.c_ubyte, False)
     address = Rituals.call(
         'ritual_ZN10QCborValue8fromCborEPKhxP16QCborParserError',
-        ctypes.addressof(data), len, CuteMixin._addressOf(error),
+        data[0], len, CuteMixin._addressOf(error),
     )
     return QCborValue._cuteOwning(address)
 

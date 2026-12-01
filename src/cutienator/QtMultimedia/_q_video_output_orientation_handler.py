@@ -172,6 +172,9 @@ class QVideoOutputOrientationHandler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVideoOutputOrientationHandler'
+  #  The signals Qt declares in QVideoOutputOrientationHandler, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('orientationChanged',)
 
   #  Fallback Variables
 

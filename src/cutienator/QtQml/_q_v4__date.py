@@ -21,9 +21,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QDate, QDateTime, QTime, QVariant
 else:
@@ -32,6 +33,11 @@ else:
   #  see 'WAIT'.
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
+  QTime = WAIT['QTime']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Date(CuteMixin, metaclass=MetaCute):
@@ -65,8 +71,7 @@ class Date(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 2 a template; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  2 of the 19 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -398,6 +403,30 @@ class Date(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::Date::init(QDate date)
     self.uglySide.call('ritual_ZN3QV44Date4initE5QDate', self._valueOf(date))
+
+  @overload(QTime, WAIT['QV4.ExecutionEngine'])
+  @overload(QTime, NoneType)
+  def init(self, time: QTime, engine: Optional[QV4.ExecutionEngine]) -> None:
+    """
+    Calls Qt's 'void QV4::Date::init(QTime time, ExecutionEngine *engine)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-date.html#init
+
+    Parameters
+    ----------
+
+    time : QTime
+      Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QV4::Date::init(QTime time, ExecutionEngine *engine)
+    self.uglySide.call(
+        'ritual_ZN3QV44Date4initE5QTimePNS_15ExecutionEngineE',
+        self._valueOf(time), self._addressOf(engine),
+    )
 
   @staticmethod
   def withReadonlyStoragePointer(*__, **_) -> Never:

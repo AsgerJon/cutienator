@@ -140,6 +140,12 @@ class QQuickShapeRadialGradient(QQuickShapeGradient):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeRadialGradient'
+  #  The signals Qt declares in QQuickShapeRadialGradient, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'centerXChanged', 'centerYChanged', 'focalXChanged', 'focalYChanged',
+      'centerRadiusChanged', 'focalRadiusChanged',
+  )
 
   #  What C++ makes a QQuickShapeRadialGradient of, unasked, where a
   #  QQuickShapeRadialGradient is taken: the one argument of each constructor

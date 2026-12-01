@@ -155,6 +155,15 @@ class QQuickSprite(QQuickStochasticState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSprite'
+  #  The signals Qt declares in QQuickSprite, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'frameHeightChanged', 'frameWidthChanged',
+      'reverseChanged', 'frameCountChanged', 'frameXChanged',
+      'frameYChanged', 'frameRateChanged', 'frameRateVariationChanged',
+      'frameDurationChanged', 'frameDurationVariationChanged',
+      'frameSyncChanged',
+  )
 
   #  A C++ QQuickSprite Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -81,7 +81,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVariant that has a ritual and that Python can call
-  so far, 62 names in all: 'swap', 'userType', 'typeId', 'typeName',
+  so far, 70 names in all: 'swap', 'userType', 'typeId', 'typeName',
   'metaType', 'canConvert', 'convert', 'canView', 'isValid', 'isNull',
   'clear', 'detach', 'isDetached', 'toInt', 'toUInt', 'toLongLong',
   'toULongLong', 'toBool', 'toDouble', 'toFloat', 'toReal', 'toByteArray',
@@ -91,18 +91,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   'toRegularExpression', 'toEasingCurve', 'toUuid', 'toUrl', 'toJsonValue',
   'toJsonObject', 'toJsonArray', 'toJsonDocument', 'toModelIndex',
   'toPersistentModelIndex', 'load', 'save', 'type', 'typeToName',
-  'nameToType', 'setValue', 'compare', '__eq__', '__ne__', 'qdebugHelper',
-  'equals'. It can be made from Python, in 38 ways; see '__init__'. The data
-  members of Qt's QVariant that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  'nameToType', 'data', 'constData', 'setValue', 'fromMetaType', 'compare',
+  '__eq__', '__ne__', 'qdebugHelper', 'moveConstruct', 'copyConstruct',
+  'create', 'view', 'equals', 'prepareForEmplace'. It can be made from
+  Python, in 39 ways; see '__init__'. The data members of Qt's QVariant that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVariant::~QVariant()': the destructor: Python removes its C++
     QVariant by it, and has no other use for it.
-  - Qt's 'QVariant::QVariant(QMetaType type, const void *copy)': names
-    'void', which has no cute class yet.
   - Qt's 'QVariant::QVariant(uint ui)': takes in Python what
     'QVariant::QVariant(int i)' takes.
   - Qt's 'QVariant::QVariant(qlonglong ll)': takes in Python what
@@ -151,31 +150,12 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QVariant &QVariant::operator=(QVariant &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void *QVariant::data()': gives 'void', which has no cute class yet.
-  - Qt's 'const void *QVariant::constData() const': gives 'void', which has
-    no cute class yet.
-  - Qt's 'const void *QVariant::data() const': gives 'void', which has no
-    cute class yet.
+  - Qt's 'const void *QVariant::data() const': takes in Python what 'void
+    *QVariant::data()' takes.
   - Qt's 'void QVariant::setValue(QVariant &&avalue)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QVariant QVariant::fromMetaType(QMetaType type, const void *copy)':
-    names 'void', which has no cute class yet.
-  - Qt's 'QVariant QVariant::moveConstruct(QMetaType type, void *data)':
-    names 'void', which has no cute class yet.
-  - Qt's 'QVariant QVariant::copyConstruct(QMetaType type, const void
-    *data)': names 'void', which has no cute class yet.
-  - Qt's 'void QVariant::create(int type, const void *copy)': names 'void',
-    which has no cute class yet.
-  - Qt's 'void QVariant::create(QMetaType type, const void *copy)': names
-    'void', which has no cute class yet.
-  - Qt's 'bool QVariant::convert(int type, void *ptr) const': names 'void',
-    which has no cute class yet.
-  - Qt's 'bool QVariant::view(int type, void *ptr)': names 'void', which has
-    no cute class yet.
   - Qt's 'QVariant::QVariant(std::in_place_t a0, QMetaType type)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'void *QVariant::prepareForEmplace(QMetaType type)': gives 'void',
-    which has no cute class yet.
   - Qt's 'DataPtr &QVariant::data_ptr()': gives 'Private', which has no cute
     class yet.
   - Qt's 'const DataPtr &QVariant::data_ptr() const': gives 'Private', which
@@ -198,11 +178,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   - A function giving a QVariant back gives a copy the ritual made for
     Python, in a new cute QVariant.
   - Each name of Qt's QVariant that has no cute function yet,
-    'canGetTypeFromVariant', 'constData', 'copyConstruct', 'create', 'data',
-    'data_ptr', 'emplace', 'emplaceImpl', 'fromMetaType', 'fromStdVariant',
-    'fromStdVariantImpl', 'fromValue', 'moveConstruct', 'prepareForEmplace',
-    'typedData', 'value', 'verifySuitableForEmplace', 'view', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'canGetTypeFromVariant', 'data_ptr', 'emplace', 'emplaceImpl',
+    'fromStdVariant', 'fromStdVariantImpl', 'fromValue', 'typedData',
+    'value', 'verifySuitableForEmplace', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVariant, each a class in here as in C++, and
@@ -274,6 +253,218 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
   #  The classes Qt writes inside QVariant, each a class in here as in C++.
 
+  class CborValueStandIn(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QVariant::CborValueStandIn: a plain Python object
+    standing in front of one C++ QVariant::CborValueStandIn.
+
+    C++ hands a QVariant::CborValueStandIn around as a copy, so every C++
+    QVariant::CborValueStandIn behind a cute one is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', when the cute object
+    goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QVariant::CborValueStandIn yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVariant::CborValueStandIn that Python can read are attributes, 3 in all:
+    'n', 'c', 't'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QVariant::CborValueStandIn::~CborValueStandIn()': the destructor:
+      Python removes its C++ QVariant::CborValueStandIn by it, and has no
+      other use for it.
+    - Qt's 'writes the data member void * QVariant::CborValueStandIn::c': a
+      data member of a type Python has no way to hand over yet.
+
+    What to expect
+    --------------
+
+    - The C++ QVariant::CborValueStandIn is created at the first use, not by
+      'QVariant::CborValueStandIn(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QVariant::CborValueStandIn back gives a copy the
+      ritual made for Python, in a new cute QVariant::CborValueStandIn.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QVariant::CborValueStandIn'
+
+    #  Qt's '~QVariant::CborValueStandIn()'. Naming it makes this a value
+    #  class: Python owns every C++ QVariant::CborValueStandIn behind a cute
+    #  one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN8QVariant16CborValueStandInD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QVariant::CborValueStandIn, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    n = Field()
+    c = Field()
+    t = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @n.GET
+    def _getN(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QVariant::CborValueStandIn::n'.
+      """
+      #  reads the data member qint64 QVariant::CborValueStandIn::n
+      return self.uglySide.call('ritual_get_8QVariant16CborValueStandIn1n')
+
+    @c.GET
+    def _getC(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void * QVariant::CborValueStandIn::c'.
+      """
+      #  reads the data member void * QVariant::CborValueStandIn::c
+      return self.uglySide.call('ritual_get_8QVariant16CborValueStandIn1c')
+
+    @t.GET
+    def _getT(self) -> int:
+      """
+      Reads Qt's data member 'int QVariant::CborValueStandIn::t'.
+      """
+      #  reads the data member int QVariant::CborValueStandIn::t
+      return self.uglySide.call('ritual_get_8QVariant16CborValueStandIn1t')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @n.SET
+    def _setN(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QVariant::CborValueStandIn::n'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('n', value, int)
+      #  writes the data member qint64 QVariant::CborValueStandIn::n
+      self.uglySide.call('ritual_set_8QVariant16CborValueStandIn1n', value)
+
+    @t.SET
+    def _setT(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QVariant::CborValueStandIn::t'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('t', value, int)
+      #  writes the data member int QVariant::CborValueStandIn::t
+      self.uglySide.call('ritual_set_8QVariant16CborValueStandIn1t', value)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CborValueStandIn:
+      """
+      Gives a new QVariant::CborValueStandIn made by Qt's copy constructor: a
+      C++ QVariant::CborValueStandIn of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QVariant.CborValueStandIn(self)
+
+    def __deepcopy__(self, memo: dict) -> CborValueStandIn:
+      """As '__copy__': C++ copies a QVariant::CborValueStandIn whole."""
+      return QVariant.CborValueStandIn(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVariant::CborValueStandIn::CborValueStandIn()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvariant-cborvaluestandin.html#CborValueStandIn
+      """
+      #  QVariant::CborValueStandIn::CborValueStandIn()
+      self._noteCreation(QVariant.CborValueStandIn, lambda: Rituals.call(
+          'ritual_ZN8QVariant16CborValueStandInC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVariant.CborValueStandIn) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVariant::CborValueStandIn::CborValueStandIn(const
+      QVariant::CborValueStandIn &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvariant-cborvaluestandin.html#CborValueStandIn
+
+      Parameters
+      ----------
+
+      other : QVariant.CborValueStandIn
+        Passed on as a value: Qt reads the C++ QVariant::CborValueStandIn,
+        which stays Python's own.
+      """
+      #  QVariant::CborValueStandIn::CborValueStandIn(const
+      #      QVariant::CborValueStandIn &other)
+      self._noteCreation(QVariant.CborValueStandIn, lambda: Rituals.call(
+          'ritual_ZN8QVariant16CborValueStandInC1ERKS0_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   class Private(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QVariant::Private: a plain Python object standing
@@ -287,7 +478,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QVariant::Private that has a ritual and that
-    Python can call so far, 3 names in all: 'canUseInternalSpace',
+    Python can call so far, 4 names in all: 'canUseInternalSpace', 'storage',
     'typeInterface', 'type'. It can be made from Python, in 3 ways; see
     '__init__'. The data members of Qt's QVariant::Private that Python can
     read are attributes, 3 in all: 'is_shared', 'is_null', 'packedType'; see
@@ -296,8 +487,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'const void *QVariant::Private::storage() const': gives 'void',
-      which has no cute class yet.
     - Qt's 'QVariant::Private::~Private()': the destructor: Python removes
       its C++ QVariant::Private by it, and has no other use for it.
 
@@ -319,8 +508,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     - A function giving a QVariant::Private back gives a copy the ritual made
       for Python, in a new cute QVariant::Private.
     - Each name of Qt's QVariant::Private that has no cute function yet,
-      'get', 'hasAlwaysBeenAbleToUseInternalSpace', 'storage', holds a
-      function that raises 'NotImplementedError', and its docstring says why.
+      'get', 'hasAlwaysBeenAbleToUseInternalSpace', holds a function that
+      raises 'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,6 +600,22 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       """
       #  reads the data member quintptr QVariant::Private::packedType
       return self.uglySide.call('ritual_get_8QVariant7Private10packedType')
+
+    def storage(self) -> Optional[int]:
+      """
+      Calls Qt's 'const void *QVariant::Private::storage() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qvariant-private.html#storage
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'const void *', as a number; None when Qt
+        gave back no address.
+      """
+      #  const void *QVariant::Private::storage() const
+      return self.uglySide.call('ritual_ZNK8QVariant7Private7storageEv')
 
     def typeInterface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
       """
@@ -615,17 +820,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
           "'QVariant::Private::hasAlwaysBeenAbleToUseInternalSpace': a "
           "template: a pattern and no single function.")
 
-    @staticmethod
-    def storage(*__, **_) -> Never:
-      """
-      Qt's 'const void *QVariant::Private::storage() const': gives 'void',
-      which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QVariant.Private.storage' has no cute function yet. Qt's 'const "
-          "void *QVariant::Private::storage() const': gives 'void', which "
-          "has no cute class yet.")
-
   class PrivateShared(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QVariant::PrivateShared: a plain Python object
@@ -639,19 +833,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QVariant::PrivateShared that has a ritual and that
-    Python can call so far, 4 names in all: 'computeOffset',
-    'computeAllocationSize', 'create', 'free'. It can be made from Python, in
-    2 ways; see '__init__'. The data members of Qt's QVariant::PrivateShared
-    that Python can read are attributes, 2 in all: 'ref', 'offset'; see the
-    section 'NAMESPACE'.
+    Python can call so far, 5 names in all: 'computeOffset',
+    'computeAllocationSize', 'create', 'free', 'data'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVariant::PrivateShared that Python can read are attributes, 2 in all:
+    'ref', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'const void *QVariant::PrivateShared::data() const': gives 'void',
-      which has no cute class yet.
-    - Qt's 'void *QVariant::PrivateShared::data()': gives 'void', which has
-      no cute class yet.
+    - Qt's 'void *QVariant::PrivateShared::data()': takes in Python what
+      'const void *QVariant::PrivateShared::data() const' takes.
     - Qt's 'QVariant::PrivateShared::~PrivateShared()': the destructor:
       Python removes its C++ QVariant::PrivateShared by it, and has no other
       use for it.
@@ -668,9 +860,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QVariant::PrivateShared back gives a copy the
       ritual made for Python, in a new cute QVariant::PrivateShared.
-    - Each name of Qt's QVariant::PrivateShared that has no cute function
-      yet, 'data', holds a function that raises 'NotImplementedError', and
-      its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -844,6 +1033,22 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #  reads the data member int QVariant::PrivateShared::offset
       return self.uglySide.call('ritual_get_8QVariant13PrivateShared6offset')
 
+    def data(self) -> Optional[int]:
+      """
+      Calls Qt's 'const void *QVariant::PrivateShared::data() const'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qvariant-privateshared.html#data
+
+      Returns
+      -------
+
+      Optional[int]
+        The address Qt gave back, a 'const void *', as a number; None when Qt
+        gave back no address.
+      """
+      #  const void *QVariant::PrivateShared::data() const
+      return self.uglySide.call('ritual_ZNK8QVariant13PrivateShared4dataEv')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -955,21 +1160,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def data(*__, **_) -> Never:
-      """
-      - Qt's 'const void *QVariant::PrivateShared::data() const': gives
-        'void', which has no cute class yet.
-      - Qt's 'void *QVariant::PrivateShared::data()': gives 'void', which has
-        no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QVariant.PrivateShared.data' has no cute function yet. Qt's "
-          "'const void *QVariant::PrivateShared::data() const': gives "
-          "'void', which has no cute class yet. Qt's 'void "
-          "*QVariant::PrivateShared::data()': gives 'void', which has no "
-          "cute class yet.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1026,6 +1216,44 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     ))
 
   @staticmethod
+  @overload(QMetaType)
+  @overload(QMetaType, object)
+  def fromMetaType(type: QMetaType, copy: object = None) -> QVariant:
+    """
+    Calls Qt's 'QVariant QVariant::fromMetaType(QMetaType type, const void
+    *copy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#fromMetaType
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QVariant::fromMetaType(QMetaType type, const void *copy)
+    copy = CuteMixin._memoryOf(copy, None, False)
+    address = Rituals.call(
+        'ritual_ZN8QVariant12fromMetaTypeE9QMetaTypePKv',
+        CuteMixin._valueOf(type), copy[0],
+    )
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
   @overload(THIS, THIS)
   def compare(lhs: QVariant, rhs: QVariant) -> QPartialOrdering:
     """
@@ -1060,6 +1288,79 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     )
     from . import QPartialOrdering
     return QPartialOrdering._cuteOwning(address)
+
+  @staticmethod
+  @overload(QMetaType, object)
+  def moveConstruct(type: QMetaType, data: object) -> QVariant:
+    """
+    Calls Qt's 'QVariant QVariant::moveConstruct(QMetaType type, void
+    *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#moveConstruct
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QVariant::moveConstruct(QMetaType type, void *data)
+    data = CuteMixin._memoryOf(data, None, True)
+    address = Rituals.call(
+        'ritual_ZN8QVariant13moveConstructE9QMetaTypePv',
+        CuteMixin._valueOf(type), data[0],
+    )
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(QMetaType, object)
+  def copyConstruct(type: QMetaType, data: object) -> QVariant:
+    """
+    Calls Qt's 'QVariant QVariant::copyConstruct(QMetaType type, const void
+    *data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#copyConstruct
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QVariant::copyConstruct(QMetaType type, const void *data)
+    data = CuteMixin._memoryOf(data, None, False)
+    address = Rituals.call(
+        'ritual_ZN8QVariant13copyConstructE9QMetaTypePKv',
+        CuteMixin._valueOf(type), data[0],
+    )
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1919,6 +2220,22 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  Type QVariant::type() const
     return QVariant.Type(self.uglySide.call('ritual_ZNK8QVariant4typeEv'))
+
+  def constData(self) -> Optional[int]:
+    """
+    Calls Qt's 'const void *QVariant::constData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#constData
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const void *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const void *QVariant::constData() const
+    return self.uglySide.call('ritual_ZNK8QVariant9constDataEv')
 
   @overload(QDebug)
   def qdebugHelper(self, dbg: QDebug) -> QDebug:
@@ -2826,6 +3143,35 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QVariantC1ENS_4TypeE', type.value,
     ))
 
+  @overload(QMetaType)
+  @overload(QMetaType, object)
+  def __init__(self, type: QMetaType, copy: object = None) -> None:
+    """
+    Notes what was given, for Qt's 'QVariant::QVariant(QMetaType type, const
+    void *copy)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address. May be left out, as in
+      Qt: it is then None.
+    """
+    #  QVariant::QVariant(QMetaType type, const void *copy)
+    copy = self._memoryOf(copy, None, False)
+    self._noteCreation(QVariant, lambda: Rituals.call(
+        'ritual_ZN8QVariantC1E9QMetaTypePKv', self._valueOf(type), copy[0],
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2898,6 +3244,32 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  bool QVariant::convert(int targetTypeId)
     return self.uglySide.call('ritual_ZN8QVariant7convertEi', targetTypeId)
 
+  @overload(int, object)
+  def convert(self, type: int, ptr: object) -> bool:
+    """
+    Calls Qt's 'bool QVariant::convert(int type, void *ptr) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#convert
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QVariant::convert(int type, void *ptr) const
+    ptr = self._memoryOf(ptr, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK8QVariant7convertEiPv', type, ptr[0],
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QVariant::clear()'.
@@ -2954,6 +3326,123 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK8QVariant4saveER11QDataStream', self._addressOf(ds),
     )
 
+  def data(self) -> Optional[int]:
+    """
+    Calls Qt's 'void *QVariant::data()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#data
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QVariant::data()
+    return self.uglySide.call('ritual_ZN8QVariant4dataEv')
+
+  @overload(int, object)
+  def create(self, type: int, copy: object) -> None:
+    """
+    Calls Qt's 'void QVariant::create(int type, const void *copy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#create
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QVariant::create(int type, const void *copy)
+    copy = self._memoryOf(copy, None, False)
+    self.uglySide.call('ritual_ZN8QVariant6createEiPKv', type, copy[0])
+
+  @overload(QMetaType, object)
+  def create(self, type: QMetaType, copy: object) -> None:
+    """
+    Calls Qt's 'void QVariant::create(QMetaType type, const void *copy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#create
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    copy : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+    """
+    #  void QVariant::create(QMetaType type, const void *copy)
+    copy = self._memoryOf(copy, None, False)
+    self.uglySide.call(
+        'ritual_ZN8QVariant6createE9QMetaTypePKv',
+        self._valueOf(type), copy[0],
+    )
+
+  @overload(int, object)
+  def view(self, type: int, ptr: object) -> bool:
+    """
+    Calls Qt's 'bool QVariant::view(int type, void *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#view
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    ptr : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QVariant::view(int type, void *ptr)
+    ptr = self._memoryOf(ptr, None, True)
+    return self.uglySide.call('ritual_ZN8QVariant4viewEiPv', type, ptr[0])
+
+  @overload(QMetaType)
+  def prepareForEmplace(self, type: QMetaType) -> Optional[int]:
+    """
+    Calls Qt's 'void *QVariant::prepareForEmplace(QMetaType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#prepareForEmplace
+
+    Parameters
+    ----------
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QVariant::prepareForEmplace(QMetaType type)
+    return self.uglySide.call(
+        'ritual_ZN8QVariant17prepareForEmplaceE9QMetaType',
+        self._valueOf(type),
+    )
+
   @staticmethod
   def canGetTypeFromVariant(*__, **_) -> Never:
     """
@@ -2964,56 +3453,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "'QVariant.canGetTypeFromVariant' has no cute function yet. Qt's "
         "'QVariant::canGetTypeFromVariant': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def constData(*__, **_) -> Never:
-    """
-    Qt's 'const void *QVariant::constData() const': gives 'void', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.constData' has no cute function yet. Qt's 'const void "
-        "*QVariant::constData() const': gives 'void', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def copyConstruct(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QVariant::copyConstruct(QMetaType type, const void
-    *data)': names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.copyConstruct' has no cute function yet. Qt's 'QVariant "
-        "QVariant::copyConstruct(QMetaType type, const void *data)': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    - Qt's 'void QVariant::create(int type, const void *copy)': names 'void',
-      which has no cute class yet.
-    - Qt's 'void QVariant::create(QMetaType type, const void *copy)': names
-      'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.create' has no cute function yet. Qt's 'void "
-        "QVariant::create(int type, const void *copy)': names 'void', which "
-        "has no cute class yet. Qt's 'void QVariant::create(QMetaType type, "
-        "const void *copy)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    - Qt's 'void *QVariant::data()': gives 'void', which has no cute class
-      yet.
-    - Qt's 'const void *QVariant::data() const': gives 'void', which has no
-      cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.data' has no cute function yet. Qt's 'void "
-        "*QVariant::data()': gives 'void', which has no cute class yet. "
-        "Qt's 'const void *QVariant::data() const': gives 'void', which has "
-        "no cute class yet.")
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -3050,17 +3489,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "function.")
 
   @staticmethod
-  def fromMetaType(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QVariant::fromMetaType(QMetaType type, const void *copy)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.fromMetaType' has no cute function yet. Qt's 'QVariant "
-        "QVariant::fromMetaType(QMetaType type, const void *copy)': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
   def fromStdVariant(*__, **_) -> Never:
     """
     Qt's 'QVariant::fromStdVariant': a template: a pattern and no single
@@ -3093,28 +3521,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "function.")
 
   @staticmethod
-  def moveConstruct(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QVariant::moveConstruct(QMetaType type, void *data)':
-    names 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.moveConstruct' has no cute function yet. Qt's 'QVariant "
-        "QVariant::moveConstruct(QMetaType type, void *data)': names "
-        "'void', which has no cute class yet.")
-
-  @staticmethod
-  def prepareForEmplace(*__, **_) -> Never:
-    """
-    Qt's 'void *QVariant::prepareForEmplace(QMetaType type)': gives 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.prepareForEmplace' has no cute function yet. Qt's 'void "
-        "*QVariant::prepareForEmplace(QMetaType type)': gives 'void', which "
-        "has no cute class yet.")
-
-  @staticmethod
   def typedData(*__, **_) -> Never:
     """
     Qt's 'QVariant::typedData': a template: a pattern and no single function.
@@ -3143,19 +3549,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "'QVariant.verifySuitableForEmplace' has no cute function yet. Qt's "
         "'QVariant::verifySuitableForEmplace': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def view(*__, **_) -> Never:
-    """
-    - Qt's 'bool QVariant::view(int type, void *ptr)': names 'void', which
-      has no cute class yet.
-    - Qt's 'QVariant::view': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QVariant.view' has no cute function yet. Qt's 'bool "
-        "QVariant::view(int type, void *ptr)': names 'void', which has no "
-        "cute class yet. Qt's 'QVariant::view': a template: a pattern and "
-        "no single function.")
 
 
 #  Qt's 'QList<QVariant>': the list of QVariant, which 'QList[QVariant]'

@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import QAbstractOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtGui import QOpenGLContext
   from . import QOpenGLVersionProfile
@@ -47,29 +47,32 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
   -----------
 
   Every function of Qt's QOpenGLFunctions_1_1 that has a ritual and that
-  Python can call so far, 321 names in all: 'initializeOpenGLFunctions',
+  Python can call so far, 339 names in all: 'initializeOpenGLFunctions',
   'glViewport', 'glDepthRange', 'glIsEnabled', 'glGetTexLevelParameteriv',
   'glGetTexLevelParameterfv', 'glGetTexParameteriv', 'glGetTexParameterfv',
-  'glGetIntegerv', 'glGetFloatv', 'glGetError', 'glGetDoublev',
-  'glGetBooleanv', 'glReadBuffer', 'glPixelStorei', 'glPixelStoref',
-  'glDepthFunc', 'glStencilOp', 'glStencilFunc', 'glLogicOp', 'glBlendFunc',
-  'glFlush', 'glFinish', 'glEnable', 'glDisable', 'glDepthMask',
-  'glColorMask', 'glStencilMask', 'glClearDepth', 'glClearStencil',
-  'glClearColor', 'glClear', 'glDrawBuffer', 'glTexParameteriv',
-  'glTexParameteri', 'glTexParameterfv', 'glTexParameterf', 'glScissor',
-  'glPolygonMode', 'glPointSize', 'glLineWidth', 'glHint', 'glFrontFace',
-  'glCullFace', 'glIndexubv', 'glIndexub', 'glIsTexture', 'glGenTextures',
-  'glDeleteTextures', 'glBindTexture', 'glCopyTexSubImage2D',
-  'glCopyTexSubImage1D', 'glCopyTexImage2D', 'glCopyTexImage1D',
-  'glPolygonOffset', 'glDrawArrays', 'glTranslatef', 'glTranslated',
-  'glScalef', 'glScaled', 'glRotatef', 'glRotated', 'glPushMatrix',
-  'glPopMatrix', 'glOrtho', 'glMultMatrixd', 'glMultMatrixf', 'glMatrixMode',
-  'glLoadMatrixd', 'glLoadMatrixf', 'glLoadIdentity', 'glFrustum',
-  'glIsList', 'glGetTexGeniv', 'glGetTexGenfv', 'glGetTexGendv',
-  'glGetTexEnviv', 'glGetTexEnvfv', 'glGetPolygonStipple',
-  'glGetPixelMapusv', 'glGetPixelMapuiv', 'glGetPixelMapfv',
-  'glGetMaterialiv', 'glGetMaterialfv', 'glGetMapiv', 'glGetMapfv',
-  'glGetMapdv', 'glGetLightiv', 'glGetLightfv', 'glGetClipPlane',
+  'glGetTexImage', 'glGetString', 'glGetIntegerv', 'glGetFloatv',
+  'glGetError', 'glGetDoublev', 'glGetBooleanv', 'glReadPixels',
+  'glReadBuffer', 'glPixelStorei', 'glPixelStoref', 'glDepthFunc',
+  'glStencilOp', 'glStencilFunc', 'glLogicOp', 'glBlendFunc', 'glFlush',
+  'glFinish', 'glEnable', 'glDisable', 'glDepthMask', 'glColorMask',
+  'glStencilMask', 'glClearDepth', 'glClearStencil', 'glClearColor',
+  'glClear', 'glDrawBuffer', 'glTexImage2D', 'glTexImage1D',
+  'glTexParameteriv', 'glTexParameteri', 'glTexParameterfv',
+  'glTexParameterf', 'glScissor', 'glPolygonMode', 'glPointSize',
+  'glLineWidth', 'glHint', 'glFrontFace', 'glCullFace', 'glIndexubv',
+  'glIndexub', 'glIsTexture', 'glGenTextures', 'glDeleteTextures',
+  'glBindTexture', 'glTexSubImage2D', 'glTexSubImage1D',
+  'glCopyTexSubImage2D', 'glCopyTexSubImage1D', 'glCopyTexImage2D',
+  'glCopyTexImage1D', 'glPolygonOffset', 'glGetPointerv', 'glDrawElements',
+  'glDrawArrays', 'glTranslatef', 'glTranslated', 'glScalef', 'glScaled',
+  'glRotatef', 'glRotated', 'glPushMatrix', 'glPopMatrix', 'glOrtho',
+  'glMultMatrixd', 'glMultMatrixf', 'glMatrixMode', 'glLoadMatrixd',
+  'glLoadMatrixf', 'glLoadIdentity', 'glFrustum', 'glIsList',
+  'glGetTexGeniv', 'glGetTexGenfv', 'glGetTexGendv', 'glGetTexEnviv',
+  'glGetTexEnvfv', 'glGetPolygonStipple', 'glGetPixelMapusv',
+  'glGetPixelMapuiv', 'glGetPixelMapfv', 'glGetMaterialiv',
+  'glGetMaterialfv', 'glGetMapiv', 'glGetMapfv', 'glGetMapdv',
+  'glGetLightiv', 'glGetLightfv', 'glGetClipPlane', 'glDrawPixels',
   'glCopyPixels', 'glPixelMapusv', 'glPixelMapuiv', 'glPixelMapfv',
   'glPixelTransferi', 'glPixelTransferf', 'glPixelZoom', 'glAlphaFunc',
   'glEvalPoint2', 'glEvalMesh2', 'glEvalPoint1', 'glEvalMesh1',
@@ -117,73 +120,22 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
   'glColor3ubv', 'glColor3ub', 'glColor3sv', 'glColor3s', 'glColor3iv',
   'glColor3i', 'glColor3fv', 'glColor3f', 'glColor3dv', 'glColor3d',
   'glColor3bv', 'glColor3b', 'glBitmap', 'glBegin', 'glListBase',
-  'glGenLists', 'glDeleteLists', 'glCallList', 'glEndList', 'glNewList',
-  'glPushClientAttrib', 'glPopClientAttrib', 'glPrioritizeTextures',
-  'glAreTexturesResident', 'glEnableClientState', 'glDisableClientState',
-  'glArrayElement', 'isContextCompatible', 'versionProfile'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLFunctions_1_1 that Python can read are attributes, 4 in all:
-  'd_1_0_Core', 'd_1_1_Core', 'd_1_0_Deprecated', 'd_1_1_Deprecated'; see the
-  section 'NAMESPACE'.
+  'glGenLists', 'glDeleteLists', 'glCallLists', 'glCallList', 'glEndList',
+  'glNewList', 'glPushClientAttrib', 'glPopClientAttrib',
+  'glPrioritizeTextures', 'glAreTexturesResident', 'glVertexPointer',
+  'glTexCoordPointer', 'glNormalPointer', 'glInterleavedArrays',
+  'glIndexPointer', 'glEnableClientState', 'glEdgeFlagPointer',
+  'glDisableClientState', 'glColorPointer', 'glArrayElement',
+  'isContextCompatible', 'versionProfile'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QOpenGLFunctions_1_1 that
+  Python can read are attributes, 4 in all: 'd_1_0_Core', 'd_1_1_Core',
+  'd_1_0_Deprecated', 'd_1_1_Deprecated'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLFunctions_1_1::~QOpenGLFunctions_1_1()': the destructor:
     Python never removes a C++ QOpenGLFunctions_1_1.
-  - Qt's 'void QOpenGLFunctions_1_1::glGetTexImage(GLenum target, GLint
-    level, GLenum format, GLenum type, GLvoid *pixels)': names 'GLvoid',
-    which has no cute class yet.
-  - Qt's 'const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum name)':
-    gives 'unsigned char', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glReadPixels(GLint x, GLint y, GLsizei
-    width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels)':
-    names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glTexImage2D(GLenum target, GLint level,
-    GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum
-    format, GLenum type, const GLvoid *pixels)': names 'GLvoid', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glTexImage1D(GLenum target, GLint level,
-    GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum
-    type, const GLvoid *pixels)': names 'GLvoid', which has no cute class
-    yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glTexSubImage2D(GLenum target, GLint
-    level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height,
-    GLenum format, GLenum type, const GLvoid *pixels)': names 'GLvoid', which
-    has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glTexSubImage1D(GLenum target, GLint
-    level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const
-    GLvoid *pixels)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glGetPointerv(GLenum pname, GLvoid
-    **params)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glDrawElements(GLenum mode, GLsizei
-    count, GLenum type, const GLvoid *indices)': names 'GLvoid', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glDrawPixels(GLsizei width, GLsizei
-    height, GLenum format, GLenum type, const GLvoid *pixels)': names
-    'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glCallLists(GLsizei n, GLenum type,
-    const GLvoid *lists)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glVertexPointer(GLint size, GLenum type,
-    GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glTexCoordPointer(GLint size, GLenum
-    type, GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has
-    no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glNormalPointer(GLenum type, GLsizei
-    stride, const GLvoid *pointer)': names 'GLvoid', which has no cute class
-    yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glInterleavedArrays(GLenum format,
-    GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
-    cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glIndexPointer(GLenum type, GLsizei
-    stride, const GLvoid *pointer)': names 'GLvoid', which has no cute class
-    yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glEdgeFlagPointer(GLsizei stride, const
-    GLvoid *pointer)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_1::glColorPointer(GLint size, GLenum type,
-    GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -196,13 +148,6 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLFunctions_1_1.
-  - Each name of Qt's QOpenGLFunctions_1_1 that has no cute function yet,
-    'glCallLists', 'glColorPointer', 'glDrawElements', 'glDrawPixels',
-    'glEdgeFlagPointer', 'glGetPointerv', 'glGetString', 'glGetTexImage',
-    'glIndexPointer', 'glInterleavedArrays', 'glNormalPointer',
-    'glReadPixels', 'glTexCoordPointer', 'glTexImage1D', 'glTexImage2D',
-    'glTexSubImage1D', 'glTexSubImage2D', 'glVertexPointer', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -717,6 +662,76 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     )
     return params.value
 
+  @overload(int, int, int, int, int)
+  @overload(int, int, int, int, NoneType)
+  def glGetTexImage(
+      self,
+      target: int,
+      level: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glGetTexImage(GLenum target, GLint
+    level, GLenum format, GLenum type, GLvoid *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glGetTexImage
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glGetTexImage(GLenum target, GLint level,
+    #      GLenum format, GLenum type, GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_113glGetTexImageEjijjPv',
+        target, level, format, type, pixels,
+    )
+
+  @overload(int)
+  def glGetString(self, name: int) -> Optional[int]:
+    """
+    Calls Qt's 'const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum
+    name)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glGetString
+
+    Parameters
+    ----------
+
+    name : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const GLubyte *', as a number; None when
+      Qt gave back no address.
+    """
+    #  const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum name)
+    return self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_111glGetStringEj', name,
+    )
+
   @overload(int)
   def glGetIntegerv(self, pname: int) -> int:
     """
@@ -846,6 +861,58 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         pname, ctypes.addressof(params),
     )
     return params.value
+
+  @overload(int, int, int, int, int, int, int)
+  @overload(int, int, int, int, int, int, NoneType)
+  def glReadPixels(
+      self,
+      x: int,
+      y: int,
+      width: int,
+      height: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glReadPixels(GLint x, GLint y,
+    GLsizei width, GLsizei height, GLenum format, GLenum type, GLvoid
+    *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glReadPixels
+
+    Parameters
+    ----------
+
+    x : int
+      Passed on as it is.
+
+    y : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glReadPixels(GLint x, GLint y, GLsizei
+    #      width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_112glReadPixelsEiiiijjPv',
+        x, y, width, height, format, type, pixels,
+    )
 
   @overload(int)
   def glReadBuffer(self, mode: int) -> None:
@@ -1257,8 +1324,132 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glDrawBufferEj', mode,
     )
 
-  @overload(int, int, list)
-  def glTexParameteriv(self, target: int, pname: int, params: list) -> None:
+  @overload(int, int, int, int, int, int, int, int, int)
+  @overload(int, int, int, int, int, int, int, int, NoneType)
+  def glTexImage2D(
+      self,
+      target: int,
+      level: int,
+      internalformat: int,
+      width: int,
+      height: int,
+      border: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glTexImage2D(GLenum target, GLint
+    level, GLint internalformat, GLsizei width, GLsizei height, GLint border,
+    GLenum format, GLenum type, const GLvoid *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glTexImage2D
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    internalformat : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    border : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glTexImage2D(GLenum target, GLint level,
+    #      GLint internalformat, GLsizei width, GLsizei height, GLint border,
+    #      GLenum format, GLenum type, const GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_112glTexImage2DEjiiiiijjPKv',
+        target, level, internalformat, width, height, border, format, type,
+        pixels,
+    )
+
+  @overload(int, int, int, int, int, int, int, int)
+  @overload(int, int, int, int, int, int, int, NoneType)
+  def glTexImage1D(
+      self,
+      target: int,
+      level: int,
+      internalformat: int,
+      width: int,
+      border: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glTexImage1D(GLenum target, GLint
+    level, GLint internalformat, GLsizei width, GLint border, GLenum format,
+    GLenum type, const GLvoid *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glTexImage1D
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    internalformat : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    border : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glTexImage1D(GLenum target, GLint level,
+    #      GLint internalformat, GLsizei width, GLint border, GLenum format,
+    #      GLenum type, const GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_112glTexImage1DEjiiiijjPKv',
+        target, level, internalformat, width, border, format, type, pixels,
+    )
+
+  @overload(int, int, object)
+  def glTexParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexParameteriv(GLenum target,
     GLenum pname, const GLint *params)'.
@@ -1275,16 +1466,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexParameteriv(GLenum target, GLenum
     #      pname, const GLint *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_116glTexParameterivEjjPKi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
 
   @overload(int, int, int)
@@ -1315,8 +1509,13 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         target, pname, param,
     )
 
-  @overload(int, int, list)
-  def glTexParameterfv(self, target: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glTexParameterfv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexParameterfv(GLenum target,
     GLenum pname, const GLfloat *params)'.
@@ -1333,16 +1532,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexParameterfv(GLenum target, GLenum
     #      pname, const GLfloat *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_116glTexParameterfvEjjPKf',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
 
   @overload(int, int, float)
@@ -1523,8 +1725,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glCullFace(GLenum mode)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_110glCullFaceEj', mode)
 
-  @overload(list)
-  def glIndexubv(self, c: list) -> None:
+  @overload(object)
+  def glIndexubv(self, c: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glIndexubv(const GLubyte *c)'.
 
@@ -1534,15 +1736,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    c : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    c : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glIndexubv(const GLubyte *c)
-    c = (ctypes.c_ubyte * len(c))(*c)
+    c = self._memoryOf(c, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glIndexubvEPKh',
-        ctypes.addressof(c),
+        'ritual_ZN20QOpenGLFunctions_1_110glIndexubvEPKh', c[0],
     )
 
   @overload(int)
@@ -1610,8 +1814,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     )
     return textures.value
 
-  @overload(int, list)
-  def glDeleteTextures(self, n: int, textures: list) -> None:
+  @overload(int, object)
+  def glDeleteTextures(self, n: int, textures: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glDeleteTextures(GLsizei n, const
     GLuint *textures)'.
@@ -1625,16 +1829,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    textures : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    textures : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glDeleteTextures(GLsizei n, const GLuint
     #      *textures)
-    textures = (ctypes.c_uint * len(textures))(*textures)
+    textures = self._memoryOf(textures, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_116glDeleteTexturesEiPKj',
-        n, ctypes.addressof(textures),
+        n, textures[0],
     )
 
   @overload(int, int)
@@ -1659,6 +1866,120 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #      texture)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_113glBindTextureEjj', target, texture,
+    )
+
+  @overload(int, int, int, int, int, int, int, int, int)
+  @overload(int, int, int, int, int, int, int, int, NoneType)
+  def glTexSubImage2D(
+      self,
+      target: int,
+      level: int,
+      xoffset: int,
+      yoffset: int,
+      width: int,
+      height: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glTexSubImage2D(GLenum target,
+    GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height,
+    GLenum format, GLenum type, const GLvoid *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glTexSubImage2D
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    xoffset : int
+      Passed on as it is.
+
+    yoffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glTexSubImage2D(GLenum target, GLint level,
+    #      GLint xoffset, GLint yoffset, GLsizei width, GLsizei height,
+    #      GLenum format, GLenum type, const GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_115glTexSubImage2DEjiiiiijjPKv',
+        target, level, xoffset, yoffset, width, height, format, type, pixels,
+    )
+
+  @overload(int, int, int, int, int, int, int)
+  @overload(int, int, int, int, int, int, NoneType)
+  def glTexSubImage1D(
+      self,
+      target: int,
+      level: int,
+      xoffset: int,
+      width: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glTexSubImage1D(GLenum target,
+    GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type,
+    const GLvoid *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glTexSubImage1D
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    xoffset : int
+      Passed on as it is.
+
+    width : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glTexSubImage1D(GLenum target, GLint level,
+    #      GLint xoffset, GLsizei width, GLenum format, GLenum type, const
+    #      GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_115glTexSubImage1DEjiiijjPKv',
+        target, level, xoffset, width, format, type, pixels,
     )
 
   @overload(int, int, int, int, int, int, int, int)
@@ -1889,6 +2210,75 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #      units)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_115glPolygonOffsetEff', factor, units,
+    )
+
+  @overload(int, object)
+  def glGetPointerv(self, pname: int, params: object) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glGetPointerv(GLenum pname, GLvoid
+    **params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glGetPointerv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glGetPointerv(GLenum pname, GLvoid
+    #      **params)
+    params = self._memoryOf(params, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_113glGetPointervEjPPv',
+        pname, params[0],
+    )
+
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  def glDrawElements(
+      self,
+      mode: int,
+      count: int,
+      type: int,
+      indices: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glDrawElements(GLenum mode,
+    GLsizei count, GLenum type, const GLvoid *indices)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glDrawElements
+
+    Parameters
+    ----------
+
+    mode : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    indices : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glDrawElements(GLenum mode, GLsizei count,
+    #      GLenum type, const GLvoid *indices)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_114glDrawElementsEjijPKv',
+        mode, count, type, indices,
     )
 
   @overload(int, int, int)
@@ -2148,8 +2538,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         left, right, bottom, top, zNear, zFar,
     )
 
-  @overload(list)
-  def glMultMatrixd(self, m: list) -> None:
+  @overload(object)
+  def glMultMatrixd(self, m: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMultMatrixd(const GLdouble *m)'.
 
@@ -2159,19 +2549,21 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    m : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    m : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMultMatrixd(const GLdouble *m)
-    m = (ctypes.c_double * len(m))(*m)
+    m = self._memoryOf(m, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glMultMatrixdEPKd',
-        ctypes.addressof(m),
+        'ritual_ZN20QOpenGLFunctions_1_113glMultMatrixdEPKd', m[0],
     )
 
-  @overload(list)
-  def glMultMatrixf(self, m: list) -> None:
+  @overload(object)
+  def glMultMatrixf(self, m: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMultMatrixf(const GLfloat *m)'.
 
@@ -2181,15 +2573,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    m : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    m : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMultMatrixf(const GLfloat *m)
-    m = (ctypes.c_float * len(m))(*m)
+    m = self._memoryOf(m, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glMultMatrixfEPKf',
-        ctypes.addressof(m),
+        'ritual_ZN20QOpenGLFunctions_1_113glMultMatrixfEPKf', m[0],
     )
 
   @overload(int)
@@ -2211,8 +2605,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glMatrixModeEj', mode,
     )
 
-  @overload(list)
-  def glLoadMatrixd(self, m: list) -> None:
+  @overload(object)
+  def glLoadMatrixd(self, m: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glLoadMatrixd(const GLdouble *m)'.
 
@@ -2222,19 +2616,21 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    m : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    m : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glLoadMatrixd(const GLdouble *m)
-    m = (ctypes.c_double * len(m))(*m)
+    m = self._memoryOf(m, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glLoadMatrixdEPKd',
-        ctypes.addressof(m),
+        'ritual_ZN20QOpenGLFunctions_1_113glLoadMatrixdEPKd', m[0],
     )
 
-  @overload(list)
-  def glLoadMatrixf(self, m: list) -> None:
+  @overload(object)
+  def glLoadMatrixf(self, m: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glLoadMatrixf(const GLfloat *m)'.
 
@@ -2244,15 +2640,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    m : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    m : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glLoadMatrixf(const GLfloat *m)
-    m = (ctypes.c_float * len(m))(*m)
+    m = self._memoryOf(m, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glLoadMatrixfEPKf',
-        ctypes.addressof(m),
+        'ritual_ZN20QOpenGLFunctions_1_113glLoadMatrixfEPKf', m[0],
     )
 
   def glLoadIdentity(self) -> None:
@@ -2867,6 +3265,49 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     return equation.value
 
   @overload(int, int, int, int, int)
+  @overload(int, int, int, int, NoneType)
+  def glDrawPixels(
+      self,
+      width: int,
+      height: int,
+      format: int,
+      type: int,
+      pixels: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glDrawPixels(GLsizei width,
+    GLsizei height, GLenum format, GLenum type, const GLvoid *pixels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glDrawPixels
+
+    Parameters
+    ----------
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    format : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    pixels : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glDrawPixels(GLsizei width, GLsizei height,
+    #      GLenum format, GLenum type, const GLvoid *pixels)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_112glDrawPixelsEiijjPKv',
+        width, height, format, type, pixels,
+    )
+
+  @overload(int, int, int, int, int)
   def glCopyPixels(
       self,
       x: int,
@@ -2907,8 +3348,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         x, y, width, height, type,
     )
 
-  @overload(int, int, list)
-  def glPixelMapusv(self, map: int, mapsize: int, values: list) -> None:
+  @overload(int, int, object)
+  def glPixelMapusv(self, map: int, mapsize: int, values: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glPixelMapusv(GLenum map, GLint
     mapsize, const GLushort *values)'.
@@ -2925,20 +3366,23 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     mapsize : int
       Passed on as it is.
 
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glPixelMapusv(GLenum map, GLint mapsize,
     #      const GLushort *values)
-    values = (ctypes.c_ushort * len(values))(*values)
+    values = self._memoryOf(values, ctypes.c_ushort, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_113glPixelMapusvEjiPKt',
-        map, mapsize, ctypes.addressof(values),
+        map, mapsize, values[0],
     )
 
-  @overload(int, int, list)
-  def glPixelMapuiv(self, map: int, mapsize: int, values: list) -> None:
+  @overload(int, int, object)
+  def glPixelMapuiv(self, map: int, mapsize: int, values: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glPixelMapuiv(GLenum map, GLint
     mapsize, const GLuint *values)'.
@@ -2955,20 +3399,23 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     mapsize : int
       Passed on as it is.
 
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glPixelMapuiv(GLenum map, GLint mapsize,
     #      const GLuint *values)
-    values = (ctypes.c_uint * len(values))(*values)
+    values = self._memoryOf(values, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_113glPixelMapuivEjiPKj',
-        map, mapsize, ctypes.addressof(values),
+        map, mapsize, values[0],
     )
 
-  @overload(int, int, list)
-  def glPixelMapfv(self, map: int, mapsize: int, values: list) -> None:
+  @overload(int, int, object)
+  def glPixelMapfv(self, map: int, mapsize: int, values: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glPixelMapfv(GLenum map, GLint
     mapsize, const GLfloat *values)'.
@@ -2985,16 +3432,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     mapsize : int
       Passed on as it is.
 
-    values : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    values : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glPixelMapfv(GLenum map, GLint mapsize,
     #      const GLfloat *values)
-    values = (ctypes.c_float * len(values))(*values)
+    values = self._memoryOf(values, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_112glPixelMapfvEjiPKf',
-        map, mapsize, ctypes.addressof(values),
+        map, mapsize, values[0],
     )
 
   @overload(int, int)
@@ -3198,8 +3648,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_111glEvalMesh1Ejii', mode, i1, i2,
     )
 
-  @overload(list)
-  def glEvalCoord2fv(self, u: list) -> None:
+  @overload(object)
+  def glEvalCoord2fv(self, u: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glEvalCoord2fv(const GLfloat *u)'.
 
@@ -3209,15 +3659,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    u : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    u : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glEvalCoord2fv(const GLfloat *u)
-    u = (ctypes.c_float * len(u))(*u)
+    u = self._memoryOf(u, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord2fvEPKf',
-        ctypes.addressof(u),
+        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord2fvEPKf', u[0],
     )
 
   @overload(float, float)
@@ -3243,8 +3695,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glEvalCoord2fEff', u, v,
     )
 
-  @overload(list)
-  def glEvalCoord2dv(self, u: list) -> None:
+  @overload(object)
+  def glEvalCoord2dv(self, u: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glEvalCoord2dv(const GLdouble
     *u)'.
@@ -3255,15 +3707,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    u : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    u : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glEvalCoord2dv(const GLdouble *u)
-    u = (ctypes.c_double * len(u))(*u)
+    u = self._memoryOf(u, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord2dvEPKd',
-        ctypes.addressof(u),
+        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord2dvEPKd', u[0],
     )
 
   @overload(float, float)
@@ -3289,8 +3743,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glEvalCoord2dEdd', u, v,
     )
 
-  @overload(list)
-  def glEvalCoord1fv(self, u: list) -> None:
+  @overload(object)
+  def glEvalCoord1fv(self, u: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glEvalCoord1fv(const GLfloat *u)'.
 
@@ -3300,15 +3754,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    u : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    u : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glEvalCoord1fv(const GLfloat *u)
-    u = (ctypes.c_float * len(u))(*u)
+    u = self._memoryOf(u, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord1fvEPKf',
-        ctypes.addressof(u),
+        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord1fvEPKf', u[0],
     )
 
   @overload(float)
@@ -3328,8 +3784,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glEvalCoord1f(GLfloat u)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_113glEvalCoord1fEf', u)
 
-  @overload(list)
-  def glEvalCoord1dv(self, u: list) -> None:
+  @overload(object)
+  def glEvalCoord1dv(self, u: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glEvalCoord1dv(const GLdouble
     *u)'.
@@ -3340,15 +3796,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    u : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    u : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glEvalCoord1dv(const GLdouble *u)
-    u = (ctypes.c_double * len(u))(*u)
+    u = self._memoryOf(u, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord1dvEPKd',
-        ctypes.addressof(u),
+        'ritual_ZN20QOpenGLFunctions_1_114glEvalCoord1dvEPKd', u[0],
     )
 
   @overload(float)
@@ -3512,7 +3970,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_111glMapGrid1dEidd', un, u1, u2,
     )
 
-  @overload(int, float, float, int, int, float, float, int, int, list)
+  @overload(int, float, float, int, int, float, float, int, int, object)
   def glMap2f(
       self,
       target: int,
@@ -3524,7 +3982,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
       v2: float,
       vstride: int,
       vorder: int,
-      points: list,
+      points: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMap2f(GLenum target, GLfloat u1,
@@ -3563,21 +4021,23 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     vorder : int
       Passed on as it is.
 
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMap2f(GLenum target, GLfloat u1, GLfloat
     #      u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint
     #      vstride, GLint vorder, const GLfloat *points)
-    points = (ctypes.c_float * len(points))(*points)
+    points = self._memoryOf(points, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_17glMap2fEjffiiffiiPKf',
-        target, u1, u2, ustride, uorder, v1, v2, vstride, vorder,
-        ctypes.addressof(points),
+        target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points[0],
     )
 
-  @overload(int, float, float, int, int, float, float, int, int, list)
+  @overload(int, float, float, int, int, float, float, int, int, object)
   def glMap2d(
       self,
       target: int,
@@ -3589,7 +4049,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
       v2: float,
       vstride: int,
       vorder: int,
-      points: list,
+      points: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMap2d(GLenum target, GLdouble
@@ -3628,21 +4088,23 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     vorder : int
       Passed on as it is.
 
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMap2d(GLenum target, GLdouble u1,
     #      GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble
     #      v2, GLint vstride, GLint vorder, const GLdouble *points)
-    points = (ctypes.c_double * len(points))(*points)
+    points = self._memoryOf(points, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_17glMap2dEjddiiddiiPKd',
-        target, u1, u2, ustride, uorder, v1, v2, vstride, vorder,
-        ctypes.addressof(points),
+        target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points[0],
     )
 
-  @overload(int, float, float, int, int, list)
+  @overload(int, float, float, int, int, object)
   def glMap1f(
       self,
       target: int,
@@ -3650,7 +4112,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
       u2: float,
       stride: int,
       order: int,
-      points: list,
+      points: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMap1f(GLenum target, GLfloat u1,
@@ -3676,19 +4138,22 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     order : int
       Passed on as it is.
 
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMap1f(GLenum target, GLfloat u1, GLfloat
     #      u2, GLint stride, GLint order, const GLfloat *points)
-    points = (ctypes.c_float * len(points))(*points)
+    points = self._memoryOf(points, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_17glMap1fEjffiiPKf',
-        target, u1, u2, stride, order, ctypes.addressof(points),
+        target, u1, u2, stride, order, points[0],
     )
 
-  @overload(int, float, float, int, int, list)
+  @overload(int, float, float, int, int, object)
   def glMap1d(
       self,
       target: int,
@@ -3696,7 +4161,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
       u2: float,
       stride: int,
       order: int,
-      points: list,
+      points: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMap1d(GLenum target, GLdouble
@@ -3722,16 +4187,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     order : int
       Passed on as it is.
 
-    points : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    points : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMap1d(GLenum target, GLdouble u1,
     #      GLdouble u2, GLint stride, GLint order, const GLdouble *points)
-    points = (ctypes.c_double * len(points))(*points)
+    points = self._memoryOf(points, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_17glMap1dEjddiiPKd',
-        target, u1, u2, stride, order, ctypes.addressof(points),
+        target, u1, u2, stride, order, points[0],
     )
 
   @overload(int)
@@ -4013,8 +4481,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     )
     return buffer.value
 
-  @overload(int, int, list)
-  def glTexGeniv(self, coord: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glTexGeniv(self, coord: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexGeniv(GLenum coord, GLenum
     pname, const GLint *params)'.
@@ -4031,16 +4499,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexGeniv(GLenum coord, GLenum pname,
     #      const GLint *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_110glTexGenivEjjPKi',
-        coord, pname, ctypes.addressof(params),
+        coord, pname, params[0],
     )
 
   @overload(int, int, int)
@@ -4070,8 +4541,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glTexGeniEjji', coord, pname, param,
     )
 
-  @overload(int, int, list)
-  def glTexGenfv(self, coord: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glTexGenfv(self, coord: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexGenfv(GLenum coord, GLenum
     pname, const GLfloat *params)'.
@@ -4088,16 +4559,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexGenfv(GLenum coord, GLenum pname,
     #      const GLfloat *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_110glTexGenfvEjjPKf',
-        coord, pname, ctypes.addressof(params),
+        coord, pname, params[0],
     )
 
   @overload(int, int, float)
@@ -4127,8 +4601,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glTexGenfEjjf', coord, pname, param,
     )
 
-  @overload(int, int, list)
-  def glTexGendv(self, coord: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glTexGendv(self, coord: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexGendv(GLenum coord, GLenum
     pname, const GLdouble *params)'.
@@ -4145,16 +4619,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexGendv(GLenum coord, GLenum pname,
     #      const GLdouble *params)
-    params = (ctypes.c_double * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_110glTexGendvEjjPKd',
-        coord, pname, ctypes.addressof(params),
+        coord, pname, params[0],
     )
 
   @overload(int, int, float)
@@ -4184,8 +4661,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glTexGendEjjd', coord, pname, param,
     )
 
-  @overload(int, int, list)
-  def glTexEnviv(self, target: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glTexEnviv(self, target: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexEnviv(GLenum target, GLenum
     pname, const GLint *params)'.
@@ -4202,16 +4679,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexEnviv(GLenum target, GLenum pname,
     #      const GLint *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_110glTexEnvivEjjPKi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
 
   @overload(int, int, int)
@@ -4242,8 +4722,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         target, pname, param,
     )
 
-  @overload(int, int, list)
-  def glTexEnvfv(self, target: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glTexEnvfv(self, target: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexEnvfv(GLenum target, GLenum
     pname, const GLfloat *params)'.
@@ -4260,16 +4740,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexEnvfv(GLenum target, GLenum pname,
     #      const GLfloat *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_110glTexEnvfvEjjPKf',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
 
   @overload(int, int, float)
@@ -4319,8 +4802,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glShadeModelEj', mode,
     )
 
-  @overload(list)
-  def glPolygonStipple(self, mask: list) -> None:
+  @overload(object)
+  def glPolygonStipple(self, mask: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glPolygonStipple(const GLubyte
     *mask)'.
@@ -4331,19 +4814,21 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    mask : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    mask : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glPolygonStipple(const GLubyte *mask)
-    mask = (ctypes.c_ubyte * len(mask))(*mask)
+    mask = self._memoryOf(mask, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_116glPolygonStippleEPKh',
-        ctypes.addressof(mask),
+        'ritual_ZN20QOpenGLFunctions_1_116glPolygonStippleEPKh', mask[0],
     )
 
-  @overload(int, int, list)
-  def glMaterialiv(self, face: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glMaterialiv(self, face: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMaterialiv(GLenum face, GLenum
     pname, const GLint *params)'.
@@ -4360,16 +4845,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMaterialiv(GLenum face, GLenum pname,
     #      const GLint *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_112glMaterialivEjjPKi',
-        face, pname, ctypes.addressof(params),
+        face, pname, params[0],
     )
 
   @overload(int, int, int)
@@ -4400,8 +4888,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         face, pname, param,
     )
 
-  @overload(int, int, list)
-  def glMaterialfv(self, face: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glMaterialfv(self, face: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glMaterialfv(GLenum face, GLenum
     pname, const GLfloat *params)'.
@@ -4418,16 +4906,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glMaterialfv(GLenum face, GLenum pname,
     #      const GLfloat *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_112glMaterialfvEjjPKf',
-        face, pname, ctypes.addressof(params),
+        face, pname, params[0],
     )
 
   @overload(int, int, float)
@@ -4482,8 +4973,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glLineStippleEit', factor, pattern,
     )
 
-  @overload(int, list)
-  def glLightModeliv(self, pname: int, params: list) -> None:
+  @overload(int, object)
+  def glLightModeliv(self, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glLightModeliv(GLenum pname, const
     GLint *params)'.
@@ -4497,16 +4988,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glLightModeliv(GLenum pname, const GLint
     #      *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_114glLightModelivEjPKi',
-        pname, ctypes.addressof(params),
+        pname, params[0],
     )
 
   @overload(int, int)
@@ -4532,8 +5026,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glLightModeliEji', pname, param,
     )
 
-  @overload(int, list)
-  def glLightModelfv(self, pname: int, params: list) -> None:
+  @overload(int, object)
+  def glLightModelfv(self, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glLightModelfv(GLenum pname, const
     GLfloat *params)'.
@@ -4547,16 +5041,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glLightModelfv(GLenum pname, const GLfloat
     #      *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_114glLightModelfvEjPKf',
-        pname, ctypes.addressof(params),
+        pname, params[0],
     )
 
   @overload(int, float)
@@ -4582,8 +5079,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glLightModelfEjf', pname, param,
     )
 
-  @overload(int, int, list)
-  def glLightiv(self, light: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glLightiv(self, light: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glLightiv(GLenum light, GLenum
     pname, const GLint *params)'.
@@ -4600,16 +5097,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glLightiv(GLenum light, GLenum pname, const
     #      GLint *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_19glLightivEjjPKi',
-        light, pname, ctypes.addressof(params),
+        light, pname, params[0],
     )
 
   @overload(int, int, int)
@@ -4638,8 +5138,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_18glLightiEjji', light, pname, param,
     )
 
-  @overload(int, int, list)
-  def glLightfv(self, light: int, pname: int, params: list) -> None:
+  @overload(int, int, object)
+  def glLightfv(self, light: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glLightfv(GLenum light, GLenum
     pname, const GLfloat *params)'.
@@ -4656,16 +5156,19 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glLightfv(GLenum light, GLenum pname, const
     #      GLfloat *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_19glLightfvEjjPKf',
-        light, pname, ctypes.addressof(params),
+        light, pname, params[0],
     )
 
   @overload(int, int, float)
@@ -4694,8 +5197,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_18glLightfEjjf', light, pname, param,
     )
 
-  @overload(int, list)
-  def glFogiv(self, pname: int, params: list) -> None:
+  @overload(int, object)
+  def glFogiv(self, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glFogiv(GLenum pname, const GLint
     *params)'.
@@ -4708,15 +5211,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glFogiv(GLenum pname, const GLint *params)
-    params = (ctypes.c_int * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_17glFogivEjPKi',
-        pname, ctypes.addressof(params),
+        'ritual_ZN20QOpenGLFunctions_1_17glFogivEjPKi', pname, params[0],
     )
 
   @overload(int, int)
@@ -4741,8 +5246,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_16glFogiEji', pname, param,
     )
 
-  @overload(int, list)
-  def glFogfv(self, pname: int, params: list) -> None:
+  @overload(int, object)
+  def glFogfv(self, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glFogfv(GLenum pname, const
     GLfloat *params)'.
@@ -4755,16 +5260,18 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    params : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    params : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glFogfv(GLenum pname, const GLfloat
     #      *params)
-    params = (ctypes.c_float * len(params))(*params)
+    params = self._memoryOf(params, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_17glFogfvEjPKf',
-        pname, ctypes.addressof(params),
+        'ritual_ZN20QOpenGLFunctions_1_17glFogfvEjPKf', pname, params[0],
     )
 
   @overload(int, float)
@@ -4812,8 +5319,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_115glColorMaterialEjj', face, mode,
     )
 
-  @overload(int, list)
-  def glClipPlane(self, plane: int, equation: list) -> None:
+  @overload(int, object)
+  def glClipPlane(self, plane: int, equation: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glClipPlane(GLenum plane, const
     GLdouble *equation)'.
@@ -4827,20 +5334,23 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     plane : int
       Passed on as it is.
 
-    equation : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    equation : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glClipPlane(GLenum plane, const GLdouble
     #      *equation)
-    equation = (ctypes.c_double * len(equation))(*equation)
+    equation = self._memoryOf(equation, ctypes.c_double, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_111glClipPlaneEjPKd',
-        plane, ctypes.addressof(equation),
+        plane, equation[0],
     )
 
-  @overload(list)
-  def glVertex4sv(self, v: list) -> None:
+  @overload(object)
+  def glVertex4sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex4sv(const GLshort *v)'.
 
@@ -4850,15 +5360,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex4sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex4svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex4svEPKs', v[0],
     )
 
   @overload(int, int, int, int)
@@ -4891,8 +5403,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex4sEssss', x, y, z, w,
     )
 
-  @overload(list)
-  def glVertex4iv(self, v: list) -> None:
+  @overload(object)
+  def glVertex4iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex4iv(const GLint *v)'.
 
@@ -4902,15 +5414,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex4iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex4ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex4ivEPKi', v[0],
     )
 
   @overload(int, int, int, int)
@@ -4943,8 +5457,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex4iEiiii', x, y, z, w,
     )
 
-  @overload(list)
-  def glVertex4fv(self, v: list) -> None:
+  @overload(object)
+  def glVertex4fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex4fv(const GLfloat *v)'.
 
@@ -4954,15 +5468,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex4fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex4fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex4fvEPKf', v[0],
     )
 
   @overload(float, float, float, float)
@@ -4995,8 +5511,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex4fEffff', x, y, z, w,
     )
 
-  @overload(list)
-  def glVertex4dv(self, v: list) -> None:
+  @overload(object)
+  def glVertex4dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex4dv(const GLdouble *v)'.
 
@@ -5006,15 +5522,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex4dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex4dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex4dvEPKd', v[0],
     )
 
   @overload(float, float, float, float)
@@ -5047,8 +5565,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex4dEdddd', x, y, z, w,
     )
 
-  @overload(list)
-  def glVertex3sv(self, v: list) -> None:
+  @overload(object)
+  def glVertex3sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex3sv(const GLshort *v)'.
 
@@ -5058,15 +5576,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex3sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex3svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex3svEPKs', v[0],
     )
 
   @overload(int, int, int)
@@ -5095,8 +5615,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex3sEsss', x, y, z,
     )
 
-  @overload(list)
-  def glVertex3iv(self, v: list) -> None:
+  @overload(object)
+  def glVertex3iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex3iv(const GLint *v)'.
 
@@ -5106,15 +5626,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex3iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex3ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex3ivEPKi', v[0],
     )
 
   @overload(int, int, int)
@@ -5143,8 +5665,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex3iEiii', x, y, z,
     )
 
-  @overload(list)
-  def glVertex3fv(self, v: list) -> None:
+  @overload(object)
+  def glVertex3fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex3fv(const GLfloat *v)'.
 
@@ -5154,15 +5676,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex3fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex3fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex3fvEPKf', v[0],
     )
 
   @overload(float, float, float)
@@ -5191,8 +5715,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex3fEfff', x, y, z,
     )
 
-  @overload(list)
-  def glVertex3dv(self, v: list) -> None:
+  @overload(object)
+  def glVertex3dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex3dv(const GLdouble *v)'.
 
@@ -5202,15 +5726,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex3dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex3dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex3dvEPKd', v[0],
     )
 
   @overload(float, float, float)
@@ -5240,8 +5766,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex3dEddd', x, y, z,
     )
 
-  @overload(list)
-  def glVertex2sv(self, v: list) -> None:
+  @overload(object)
+  def glVertex2sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex2sv(const GLshort *v)'.
 
@@ -5251,15 +5777,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex2sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex2svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex2svEPKs', v[0],
     )
 
   @overload(int, int)
@@ -5284,8 +5812,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex2sEss', x, y,
     )
 
-  @overload(list)
-  def glVertex2iv(self, v: list) -> None:
+  @overload(object)
+  def glVertex2iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex2iv(const GLint *v)'.
 
@@ -5295,15 +5823,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex2iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex2ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex2ivEPKi', v[0],
     )
 
   @overload(int, int)
@@ -5328,8 +5858,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex2iEii', x, y,
     )
 
-  @overload(list)
-  def glVertex2fv(self, v: list) -> None:
+  @overload(object)
+  def glVertex2fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex2fv(const GLfloat *v)'.
 
@@ -5339,15 +5869,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex2fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex2fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex2fvEPKf', v[0],
     )
 
   @overload(float, float)
@@ -5372,8 +5904,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex2fEff', x, y,
     )
 
-  @overload(list)
-  def glVertex2dv(self, v: list) -> None:
+  @overload(object)
+  def glVertex2dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glVertex2dv(const GLdouble *v)'.
 
@@ -5383,15 +5915,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glVertex2dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glVertex2dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glVertex2dvEPKd', v[0],
     )
 
   @overload(float, float)
@@ -5417,8 +5951,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glVertex2dEdd', x, y,
     )
 
-  @overload(list)
-  def glTexCoord4sv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord4sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord4sv(const GLshort *v)'.
 
@@ -5428,15 +5962,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord4sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4svEPKs', v[0],
     )
 
   @overload(int, int, int, int)
@@ -5469,8 +6005,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord4sEssss', s, t, r, q,
     )
 
-  @overload(list)
-  def glTexCoord4iv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord4iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord4iv(const GLint *v)'.
 
@@ -5480,15 +6016,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord4iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4ivEPKi', v[0],
     )
 
   @overload(int, int, int, int)
@@ -5521,8 +6059,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord4iEiiii', s, t, r, q,
     )
 
-  @overload(list)
-  def glTexCoord4fv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord4fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord4fv(const GLfloat *v)'.
 
@@ -5532,15 +6070,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord4fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4fvEPKf', v[0],
     )
 
   @overload(float, float, float, float)
@@ -5573,8 +6113,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord4fEffff', s, t, r, q,
     )
 
-  @overload(list)
-  def glTexCoord4dv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord4dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord4dv(const GLdouble *v)'.
 
@@ -5584,15 +6124,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord4dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord4dvEPKd', v[0],
     )
 
   @overload(float, float, float, float)
@@ -5625,8 +6167,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord4dEdddd', s, t, r, q,
     )
 
-  @overload(list)
-  def glTexCoord3sv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord3sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord3sv(const GLshort *v)'.
 
@@ -5636,15 +6178,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord3sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3svEPKs', v[0],
     )
 
   @overload(int, int, int)
@@ -5674,8 +6218,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord3sEsss', s, t, r,
     )
 
-  @overload(list)
-  def glTexCoord3iv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord3iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord3iv(const GLint *v)'.
 
@@ -5685,15 +6229,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord3iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3ivEPKi', v[0],
     )
 
   @overload(int, int, int)
@@ -5722,8 +6268,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord3iEiii', s, t, r,
     )
 
-  @overload(list)
-  def glTexCoord3fv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord3fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord3fv(const GLfloat *v)'.
 
@@ -5733,15 +6279,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord3fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3fvEPKf', v[0],
     )
 
   @overload(float, float, float)
@@ -5771,8 +6319,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord3fEfff', s, t, r,
     )
 
-  @overload(list)
-  def glTexCoord3dv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord3dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord3dv(const GLdouble *v)'.
 
@@ -5782,15 +6330,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord3dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord3dvEPKd', v[0],
     )
 
   @overload(float, float, float)
@@ -5820,8 +6370,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord3dEddd', s, t, r,
     )
 
-  @overload(list)
-  def glTexCoord2sv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord2sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord2sv(const GLshort *v)'.
 
@@ -5831,15 +6381,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord2sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2svEPKs', v[0],
     )
 
   @overload(int, int)
@@ -5865,8 +6417,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord2sEss', s, t,
     )
 
-  @overload(list)
-  def glTexCoord2iv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord2iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord2iv(const GLint *v)'.
 
@@ -5876,15 +6428,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord2iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2ivEPKi', v[0],
     )
 
   @overload(int, int)
@@ -5909,8 +6463,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord2iEii', s, t,
     )
 
-  @overload(list)
-  def glTexCoord2fv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord2fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord2fv(const GLfloat *v)'.
 
@@ -5920,15 +6474,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord2fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2fvEPKf', v[0],
     )
 
   @overload(float, float)
@@ -5954,8 +6510,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord2fEff', s, t,
     )
 
-  @overload(list)
-  def glTexCoord2dv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord2dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord2dv(const GLdouble *v)'.
 
@@ -5965,15 +6521,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord2dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord2dvEPKd', v[0],
     )
 
   @overload(float, float)
@@ -5999,8 +6557,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_112glTexCoord2dEdd', s, t,
     )
 
-  @overload(list)
-  def glTexCoord1sv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord1sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord1sv(const GLshort *v)'.
 
@@ -6010,15 +6568,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord1sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1svEPKs', v[0],
     )
 
   @overload(int)
@@ -6038,8 +6598,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glTexCoord1s(GLshort s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_112glTexCoord1sEs', s)
 
-  @overload(list)
-  def glTexCoord1iv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord1iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord1iv(const GLint *v)'.
 
@@ -6049,15 +6609,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord1iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1ivEPKi', v[0],
     )
 
   @overload(int)
@@ -6077,8 +6639,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glTexCoord1i(GLint s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_112glTexCoord1iEi', s)
 
-  @overload(list)
-  def glTexCoord1fv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord1fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord1fv(const GLfloat *v)'.
 
@@ -6088,15 +6650,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord1fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1fvEPKf', v[0],
     )
 
   @overload(float)
@@ -6116,8 +6680,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glTexCoord1f(GLfloat s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_112glTexCoord1fEf', s)
 
-  @overload(list)
-  def glTexCoord1dv(self, v: list) -> None:
+  @overload(object)
+  def glTexCoord1dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoord1dv(const GLdouble *v)'.
 
@@ -6127,15 +6691,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glTexCoord1dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_113glTexCoord1dvEPKd', v[0],
     )
 
   @overload(float)
@@ -6155,8 +6721,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glTexCoord1d(GLdouble s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_112glTexCoord1dEd', s)
 
-  @overload(list, list)
-  def glRectsv(self, v1: list, v2: list) -> None:
+  @overload(object, object)
+  def glRectsv(self, v1: object, v2: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRectsv(const GLshort *v1, const
     GLshort *v2)'.
@@ -6166,21 +6732,26 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v1 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v1 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    v2 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v2 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRectsv(const GLshort *v1, const GLshort
     #      *v2)
-    v1 = (ctypes.c_short * len(v1))(*v1)
-    v2 = (ctypes.c_short * len(v2))(*v2)
+    v1 = self._memoryOf(v1, ctypes.c_short, False)
+    v2 = self._memoryOf(v2, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_18glRectsvEPKsS1_',
-        ctypes.addressof(v1), ctypes.addressof(v2),
+        'ritual_ZN20QOpenGLFunctions_1_18glRectsvEPKsS1_', v1[0], v2[0],
     )
 
   @overload(int, int, int, int)
@@ -6212,8 +6783,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_17glRectsEssss', x1, y1, x2, y2,
     )
 
-  @overload(list, list)
-  def glRectiv(self, v1: list, v2: list) -> None:
+  @overload(object, object)
+  def glRectiv(self, v1: object, v2: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRectiv(const GLint *v1, const
     GLint *v2)'.
@@ -6223,20 +6794,25 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v1 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v1 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    v2 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v2 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRectiv(const GLint *v1, const GLint *v2)
-    v1 = (ctypes.c_int * len(v1))(*v1)
-    v2 = (ctypes.c_int * len(v2))(*v2)
+    v1 = self._memoryOf(v1, ctypes.c_int, False)
+    v2 = self._memoryOf(v2, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_18glRectivEPKiS1_',
-        ctypes.addressof(v1), ctypes.addressof(v2),
+        'ritual_ZN20QOpenGLFunctions_1_18glRectivEPKiS1_', v1[0], v2[0],
     )
 
   @overload(int, int, int, int)
@@ -6268,8 +6844,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_17glRectiEiiii', x1, y1, x2, y2,
     )
 
-  @overload(list, list)
-  def glRectfv(self, v1: list, v2: list) -> None:
+  @overload(object, object)
+  def glRectfv(self, v1: object, v2: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRectfv(const GLfloat *v1, const
     GLfloat *v2)'.
@@ -6279,21 +6855,26 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v1 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v1 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    v2 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v2 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRectfv(const GLfloat *v1, const GLfloat
     #      *v2)
-    v1 = (ctypes.c_float * len(v1))(*v1)
-    v2 = (ctypes.c_float * len(v2))(*v2)
+    v1 = self._memoryOf(v1, ctypes.c_float, False)
+    v2 = self._memoryOf(v2, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_18glRectfvEPKfS1_',
-        ctypes.addressof(v1), ctypes.addressof(v2),
+        'ritual_ZN20QOpenGLFunctions_1_18glRectfvEPKfS1_', v1[0], v2[0],
     )
 
   @overload(float, float, float, float)
@@ -6325,8 +6906,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_17glRectfEffff', x1, y1, x2, y2,
     )
 
-  @overload(list, list)
-  def glRectdv(self, v1: list, v2: list) -> None:
+  @overload(object, object)
+  def glRectdv(self, v1: object, v2: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRectdv(const GLdouble *v1, const
     GLdouble *v2)'.
@@ -6336,21 +6917,26 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v1 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v1 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    v2 : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v2 : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRectdv(const GLdouble *v1, const GLdouble
     #      *v2)
-    v1 = (ctypes.c_double * len(v1))(*v1)
-    v2 = (ctypes.c_double * len(v2))(*v2)
+    v1 = self._memoryOf(v1, ctypes.c_double, False)
+    v2 = self._memoryOf(v2, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_18glRectdvEPKdS1_',
-        ctypes.addressof(v1), ctypes.addressof(v2),
+        'ritual_ZN20QOpenGLFunctions_1_18glRectdvEPKdS1_', v1[0], v2[0],
     )
 
   @overload(float, float, float, float)
@@ -6382,8 +6968,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_17glRectdEdddd', x1, y1, x2, y2,
     )
 
-  @overload(list)
-  def glRasterPos4sv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos4sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos4sv(const GLshort *v)'.
 
@@ -6393,15 +6979,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos4sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4svEPKs', v[0],
     )
 
   @overload(int, int, int, int)
@@ -6434,8 +7022,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos4sEssss', x, y, z, w,
     )
 
-  @overload(list)
-  def glRasterPos4iv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos4iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos4iv(const GLint *v)'.
 
@@ -6445,15 +7033,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos4iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4ivEPKi', v[0],
     )
 
   @overload(int, int, int, int)
@@ -6486,8 +7076,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos4iEiiii', x, y, z, w,
     )
 
-  @overload(list)
-  def glRasterPos4fv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos4fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos4fv(const GLfloat *v)'.
 
@@ -6497,15 +7087,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos4fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4fvEPKf', v[0],
     )
 
   @overload(float, float, float, float)
@@ -6538,8 +7130,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos4fEffff', x, y, z, w,
     )
 
-  @overload(list)
-  def glRasterPos4dv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos4dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos4dv(const GLdouble
     *v)'.
@@ -6550,15 +7142,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos4dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos4dvEPKd', v[0],
     )
 
   @overload(float, float, float, float)
@@ -6591,8 +7185,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos4dEdddd', x, y, z, w,
     )
 
-  @overload(list)
-  def glRasterPos3sv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos3sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos3sv(const GLshort *v)'.
 
@@ -6602,15 +7196,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos3sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3svEPKs', v[0],
     )
 
   @overload(int, int, int)
@@ -6640,8 +7236,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos3sEsss', x, y, z,
     )
 
-  @overload(list)
-  def glRasterPos3iv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos3iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos3iv(const GLint *v)'.
 
@@ -6651,15 +7247,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos3iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3ivEPKi', v[0],
     )
 
   @overload(int, int, int)
@@ -6688,8 +7286,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos3iEiii', x, y, z,
     )
 
-  @overload(list)
-  def glRasterPos3fv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos3fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos3fv(const GLfloat *v)'.
 
@@ -6699,15 +7297,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos3fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3fvEPKf', v[0],
     )
 
   @overload(float, float, float)
@@ -6737,8 +7337,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos3fEfff', x, y, z,
     )
 
-  @overload(list)
-  def glRasterPos3dv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos3dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos3dv(const GLdouble
     *v)'.
@@ -6749,15 +7349,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos3dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos3dvEPKd', v[0],
     )
 
   @overload(float, float, float)
@@ -6787,8 +7389,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos3dEddd', x, y, z,
     )
 
-  @overload(list)
-  def glRasterPos2sv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos2sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos2sv(const GLshort *v)'.
 
@@ -6798,15 +7400,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos2sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2svEPKs', v[0],
     )
 
   @overload(int, int)
@@ -6832,8 +7436,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos2sEss', x, y,
     )
 
-  @overload(list)
-  def glRasterPos2iv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos2iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos2iv(const GLint *v)'.
 
@@ -6843,15 +7447,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos2iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2ivEPKi', v[0],
     )
 
   @overload(int, int)
@@ -6876,8 +7482,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos2iEii', x, y,
     )
 
-  @overload(list)
-  def glRasterPos2fv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos2fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos2fv(const GLfloat *v)'.
 
@@ -6887,15 +7493,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos2fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2fvEPKf', v[0],
     )
 
   @overload(float, float)
@@ -6921,8 +7529,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos2fEff', x, y,
     )
 
-  @overload(list)
-  def glRasterPos2dv(self, v: list) -> None:
+  @overload(object)
+  def glRasterPos2dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glRasterPos2dv(const GLdouble
     *v)'.
@@ -6933,15 +7541,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glRasterPos2dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_114glRasterPos2dvEPKd', v[0],
     )
 
   @overload(float, float)
@@ -6967,8 +7577,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_113glRasterPos2dEdd', x, y,
     )
 
-  @overload(list)
-  def glNormal3sv(self, v: list) -> None:
+  @overload(object)
+  def glNormal3sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glNormal3sv(const GLshort *v)'.
 
@@ -6978,15 +7588,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glNormal3sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glNormal3svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glNormal3svEPKs', v[0],
     )
 
   @overload(int, int, int)
@@ -7016,8 +7628,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glNormal3sEsss', nx, ny, nz,
     )
 
-  @overload(list)
-  def glNormal3iv(self, v: list) -> None:
+  @overload(object)
+  def glNormal3iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glNormal3iv(const GLint *v)'.
 
@@ -7027,15 +7639,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glNormal3iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glNormal3ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glNormal3ivEPKi', v[0],
     )
 
   @overload(int, int, int)
@@ -7064,8 +7678,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glNormal3iEiii', nx, ny, nz,
     )
 
-  @overload(list)
-  def glNormal3fv(self, v: list) -> None:
+  @overload(object)
+  def glNormal3fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glNormal3fv(const GLfloat *v)'.
 
@@ -7075,15 +7689,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glNormal3fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glNormal3fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glNormal3fvEPKf', v[0],
     )
 
   @overload(float, float, float)
@@ -7113,8 +7729,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glNormal3fEfff', nx, ny, nz,
     )
 
-  @overload(list)
-  def glNormal3dv(self, v: list) -> None:
+  @overload(object)
+  def glNormal3dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glNormal3dv(const GLdouble *v)'.
 
@@ -7124,15 +7740,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glNormal3dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glNormal3dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glNormal3dvEPKd', v[0],
     )
 
   @overload(float, float, float)
@@ -7162,8 +7780,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glNormal3dEddd', nx, ny, nz,
     )
 
-  @overload(list)
-  def glNormal3bv(self, v: list) -> None:
+  @overload(object)
+  def glNormal3bv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glNormal3bv(const GLbyte *v)'.
 
@@ -7173,15 +7791,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glNormal3bv(const GLbyte *v)
-    v = (ctypes.c_byte * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_byte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glNormal3bvEPKa',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glNormal3bvEPKa', v[0],
     )
 
   @overload(int, int, int)
@@ -7210,8 +7830,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glNormal3bEaaa', nx, ny, nz,
     )
 
-  @overload(list)
-  def glIndexsv(self, c: list) -> None:
+  @overload(object)
+  def glIndexsv(self, c: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glIndexsv(const GLshort *c)'.
 
@@ -7221,15 +7841,16 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    c : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    c : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glIndexsv(const GLshort *c)
-    c = (ctypes.c_short * len(c))(*c)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_19glIndexsvEPKs', ctypes.addressof(c),
-    )
+    c = self._memoryOf(c, ctypes.c_short, False)
+    self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_19glIndexsvEPKs', c[0])
 
   @overload(int)
   def glIndexs(self, c: int) -> None:
@@ -7247,8 +7868,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glIndexs(GLshort c)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_18glIndexsEs', c)
 
-  @overload(list)
-  def glIndexiv(self, c: list) -> None:
+  @overload(object)
+  def glIndexiv(self, c: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glIndexiv(const GLint *c)'.
 
@@ -7258,15 +7879,16 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    c : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    c : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glIndexiv(const GLint *c)
-    c = (ctypes.c_int * len(c))(*c)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_19glIndexivEPKi', ctypes.addressof(c),
-    )
+    c = self._memoryOf(c, ctypes.c_int, False)
+    self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_19glIndexivEPKi', c[0])
 
   @overload(int)
   def glIndexi(self, c: int) -> None:
@@ -7284,8 +7906,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glIndexi(GLint c)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_18glIndexiEi', c)
 
-  @overload(list)
-  def glIndexfv(self, c: list) -> None:
+  @overload(object)
+  def glIndexfv(self, c: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glIndexfv(const GLfloat *c)'.
 
@@ -7295,15 +7917,16 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    c : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    c : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glIndexfv(const GLfloat *c)
-    c = (ctypes.c_float * len(c))(*c)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_19glIndexfvEPKf', ctypes.addressof(c),
-    )
+    c = self._memoryOf(c, ctypes.c_float, False)
+    self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_19glIndexfvEPKf', c[0])
 
   @overload(float)
   def glIndexf(self, c: float) -> None:
@@ -7321,8 +7944,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glIndexf(GLfloat c)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_18glIndexfEf', c)
 
-  @overload(list)
-  def glIndexdv(self, c: list) -> None:
+  @overload(object)
+  def glIndexdv(self, c: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glIndexdv(const GLdouble *c)'.
 
@@ -7332,15 +7955,16 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    c : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    c : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glIndexdv(const GLdouble *c)
-    c = (ctypes.c_double * len(c))(*c)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_19glIndexdvEPKd', ctypes.addressof(c),
-    )
+    c = self._memoryOf(c, ctypes.c_double, False)
+    self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_19glIndexdvEPKd', c[0])
 
   @overload(float)
   def glIndexd(self, c: float) -> None:
@@ -7367,8 +7991,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glEnd()
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_15glEndEv')
 
-  @overload(list)
-  def glEdgeFlagv(self, flag: list) -> None:
+  @overload(object)
+  def glEdgeFlagv(self, flag: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glEdgeFlagv(const GLboolean
     *flag)'.
@@ -7379,15 +8003,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    flag : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    flag : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glEdgeFlagv(const GLboolean *flag)
-    flag = (ctypes.c_ubyte * len(flag))(*flag)
+    flag = self._memoryOf(flag, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glEdgeFlagvEPKh',
-        ctypes.addressof(flag),
+        'ritual_ZN20QOpenGLFunctions_1_111glEdgeFlagvEPKh', flag[0],
     )
 
   @overload(int)
@@ -7407,8 +8033,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glEdgeFlag(GLboolean flag)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_110glEdgeFlagEh', flag)
 
-  @overload(list)
-  def glColor4usv(self, v: list) -> None:
+  @overload(object)
+  def glColor4usv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4usv(const GLushort *v)'.
 
@@ -7418,15 +8044,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4usv(const GLushort *v)
-    v = (ctypes.c_ushort * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_ushort, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glColor4usvEPKt',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glColor4usvEPKt', v[0],
     )
 
   @overload(int, int, int, int)
@@ -7460,8 +8088,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4uiv(self, v: list) -> None:
+  @overload(object)
+  def glColor4uiv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4uiv(const GLuint *v)'.
 
@@ -7471,15 +8099,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4uiv(const GLuint *v)
-    v = (ctypes.c_uint * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_uint, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glColor4uivEPKj',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glColor4uivEPKj', v[0],
     )
 
   @overload(int, int, int, int)
@@ -7513,8 +8143,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4ubv(self, v: list) -> None:
+  @overload(object)
+  def glColor4ubv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4ubv(const GLubyte *v)'.
 
@@ -7524,15 +8154,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4ubv(const GLubyte *v)
-    v = (ctypes.c_ubyte * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glColor4ubvEPKh',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glColor4ubvEPKh', v[0],
     )
 
   @overload(int, int, int, int)
@@ -7566,8 +8198,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4sv(self, v: list) -> None:
+  @overload(object)
+  def glColor4sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4sv(const GLshort *v)'.
 
@@ -7577,15 +8209,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor4svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor4svEPKs', v[0],
     )
 
   @overload(int, int, int, int)
@@ -7619,8 +8253,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4iv(self, v: list) -> None:
+  @overload(object)
+  def glColor4iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4iv(const GLint *v)'.
 
@@ -7630,15 +8264,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor4ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor4ivEPKi', v[0],
     )
 
   @overload(int, int, int, int)
@@ -7672,8 +8308,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4fv(self, v: list) -> None:
+  @overload(object)
+  def glColor4fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4fv(const GLfloat *v)'.
 
@@ -7683,15 +8319,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor4fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor4fvEPKf', v[0],
     )
 
   @overload(float, float, float, float)
@@ -7731,8 +8369,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4dv(self, v: list) -> None:
+  @overload(object)
+  def glColor4dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4dv(const GLdouble *v)'.
 
@@ -7742,15 +8380,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor4dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor4dvEPKd', v[0],
     )
 
   @overload(float, float, float, float)
@@ -7790,8 +8430,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor4bv(self, v: list) -> None:
+  @overload(object)
+  def glColor4bv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor4bv(const GLbyte *v)'.
 
@@ -7801,15 +8441,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor4bv(const GLbyte *v)
-    v = (ctypes.c_byte * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_byte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor4bvEPKa',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor4bvEPKa', v[0],
     )
 
   @overload(int, int, int, int)
@@ -7843,8 +8485,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
-  @overload(list)
-  def glColor3usv(self, v: list) -> None:
+  @overload(object)
+  def glColor3usv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3usv(const GLushort *v)'.
 
@@ -7854,15 +8496,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3usv(const GLushort *v)
-    v = (ctypes.c_ushort * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_ushort, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glColor3usvEPKt',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glColor3usvEPKt', v[0],
     )
 
   @overload(int, int, int)
@@ -7892,8 +8536,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glColor3usEttt', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3uiv(self, v: list) -> None:
+  @overload(object)
+  def glColor3uiv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3uiv(const GLuint *v)'.
 
@@ -7903,15 +8547,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3uiv(const GLuint *v)
-    v = (ctypes.c_uint * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_uint, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glColor3uivEPKj',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glColor3uivEPKj', v[0],
     )
 
   @overload(int, int, int)
@@ -7941,8 +8587,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glColor3uiEjjj', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3ubv(self, v: list) -> None:
+  @overload(object)
+  def glColor3ubv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3ubv(const GLubyte *v)'.
 
@@ -7952,15 +8598,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3ubv(const GLubyte *v)
-    v = (ctypes.c_ubyte * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_ubyte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_111glColor3ubvEPKh',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_111glColor3ubvEPKh', v[0],
     )
 
   @overload(int, int, int)
@@ -7990,8 +8638,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_110glColor3ubEhhh', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3sv(self, v: list) -> None:
+  @overload(object)
+  def glColor3sv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3sv(const GLshort *v)'.
 
@@ -8001,15 +8649,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3sv(const GLshort *v)
-    v = (ctypes.c_short * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_short, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor3svEPKs',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor3svEPKs', v[0],
     )
 
   @overload(int, int, int)
@@ -8039,8 +8689,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glColor3sEsss', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3iv(self, v: list) -> None:
+  @overload(object)
+  def glColor3iv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3iv(const GLint *v)'.
 
@@ -8050,15 +8700,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3iv(const GLint *v)
-    v = (ctypes.c_int * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_int, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor3ivEPKi',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor3ivEPKi', v[0],
     )
 
   @overload(int, int, int)
@@ -8088,8 +8740,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glColor3iEiii', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3fv(self, v: list) -> None:
+  @overload(object)
+  def glColor3fv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3fv(const GLfloat *v)'.
 
@@ -8099,15 +8751,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3fv(const GLfloat *v)
-    v = (ctypes.c_float * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_float, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor3fvEPKf',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor3fvEPKf', v[0],
     )
 
   @overload(float, float, float)
@@ -8137,8 +8791,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glColor3fEfff', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3dv(self, v: list) -> None:
+  @overload(object)
+  def glColor3dv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3dv(const GLdouble *v)'.
 
@@ -8148,15 +8802,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3dv(const GLdouble *v)
-    v = (ctypes.c_double * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_double, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor3dvEPKd',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor3dvEPKd', v[0],
     )
 
   @overload(float, float, float)
@@ -8186,8 +8842,8 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glColor3dEddd', red, green, blue,
     )
 
-  @overload(list)
-  def glColor3bv(self, v: list) -> None:
+  @overload(object)
+  def glColor3bv(self, v: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glColor3bv(const GLbyte *v)'.
 
@@ -8197,15 +8853,17 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Parameters
     ----------
 
-    v : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    v : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glColor3bv(const GLbyte *v)
-    v = (ctypes.c_byte * len(v))(*v)
+    v = self._memoryOf(v, ctypes.c_byte, False)
     self.uglySide.call(
-        'ritual_ZN20QOpenGLFunctions_1_110glColor3bvEPKa',
-        ctypes.addressof(v),
+        'ritual_ZN20QOpenGLFunctions_1_110glColor3bvEPKa', v[0],
     )
 
   @overload(int, int, int)
@@ -8235,7 +8893,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_19glColor3bEaaa', red, green, blue,
     )
 
-  @overload(int, int, float, float, float, float, list)
+  @overload(int, int, float, float, float, float, object)
   def glBitmap(
       self,
       width: int,
@@ -8244,7 +8902,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
       yorig: float,
       xmove: float,
       ymove: float,
-      bitmap: list,
+      bitmap: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glBitmap(GLsizei width, GLsizei
@@ -8274,17 +8932,20 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     ymove : float
       Passed on as it is.
 
-    bitmap : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    bitmap : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glBitmap(GLsizei width, GLsizei height,
     #      GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const
     #      GLubyte *bitmap)
-    bitmap = (ctypes.c_ubyte * len(bitmap))(*bitmap)
+    bitmap = self._memoryOf(bitmap, ctypes.c_ubyte, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_18glBitmapEiiffffPKh',
-        width, height, xorig, yorig, xmove, ymove, ctypes.addressof(bitmap),
+        width, height, xorig, yorig, xmove, ymove, bitmap[0],
     )
 
   @overload(int)
@@ -8360,6 +9021,35 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glDeleteLists(GLuint list, GLsizei range)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_113glDeleteListsEji', list, range,
+    )
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  def glCallLists(self, n: int, type: int, lists: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glCallLists(GLsizei n, GLenum
+    type, const GLvoid *lists)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glCallLists
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    lists : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glCallLists(GLsizei n, GLenum type, const
+    #      GLvoid *lists)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_111glCallListsEijPKv', n, type, lists,
     )
 
   @overload(int)
@@ -8444,12 +9134,12 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_117glPopClientAttribEv',
     )
 
-  @overload(int, list, list)
+  @overload(int, object, object)
   def glPrioritizeTextures(
       self,
       n: int,
-      textures: list,
-      priorities: list,
+      textures: object,
+      priorities: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_1_1::glPrioritizeTextures(GLsizei n,
@@ -8464,25 +9154,35 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    textures : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    textures : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
-    priorities : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    priorities : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
     """
     #  void QOpenGLFunctions_1_1::glPrioritizeTextures(GLsizei n, const
     #      GLuint *textures, const GLfloat *priorities)
-    textures = (ctypes.c_uint * len(textures))(*textures)
-    priorities = (ctypes.c_float * len(priorities))(*priorities)
+    textures = self._memoryOf(textures, ctypes.c_uint, False)
+    priorities = self._memoryOf(priorities, ctypes.c_float, False)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_120glPrioritizeTexturesEiPKjPKf',
-        n, ctypes.addressof(textures), ctypes.addressof(priorities),
+        n, textures[0], priorities[0],
     )
 
-  @overload(int, list)
-  def glAreTexturesResident(self, n: int, textures: list) -> Tuple[int, int]:
+  @overload(int, object)
+  def glAreTexturesResident(
+      self,
+      n: int,
+      textures: object,
+  ) -> Tuple[int, int]:
     """
     Calls Qt's 'GLboolean QOpenGLFunctions_1_1::glAreTexturesResident(GLsizei
     n, const GLuint *textures, GLboolean *residences)'.
@@ -8496,9 +9196,12 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    textures : list
-      A list of numbers, passed on as Qt takes it: where the numbers begin.
-      Qt reads as many as it needs, as in C++.
+    textures : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      made into numbers as C has them for the call. An int is taken as an
+      address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -8508,13 +9211,196 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     """
     #  GLboolean QOpenGLFunctions_1_1::glAreTexturesResident(GLsizei n, const
     #      GLuint *textures, GLboolean *residences)
-    textures = (ctypes.c_uint * len(textures))(*textures)
+    textures = self._memoryOf(textures, ctypes.c_uint, False)
     residences = ctypes.c_ubyte()
     given = self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_121glAreTexturesResidentEiPKjPh',
-        n, ctypes.addressof(textures), ctypes.addressof(residences),
+        n, textures[0], ctypes.addressof(residences),
     )
     return given, residences.value
+
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  def glVertexPointer(
+      self,
+      size: int,
+      type: int,
+      stride: int,
+      pointer: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glVertexPointer(GLint size, GLenum
+    type, GLsizei stride, const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glVertexPointer
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glVertexPointer(GLint size, GLenum type,
+    #      GLsizei stride, const GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_115glVertexPointerEijiPKv',
+        size, type, stride, pointer,
+    )
+
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  def glTexCoordPointer(
+      self,
+      size: int,
+      type: int,
+      stride: int,
+      pointer: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glTexCoordPointer(GLint size,
+    GLenum type, GLsizei stride, const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glTexCoordPointer
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glTexCoordPointer(GLint size, GLenum type,
+    #      GLsizei stride, const GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_117glTexCoordPointerEijiPKv',
+        size, type, stride, pointer,
+    )
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  def glNormalPointer(
+      self,
+      type: int,
+      stride: int,
+      pointer: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glNormalPointer(GLenum type,
+    GLsizei stride, const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glNormalPointer
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glNormalPointer(GLenum type, GLsizei
+    #      stride, const GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_115glNormalPointerEjiPKv',
+        type, stride, pointer,
+    )
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  def glInterleavedArrays(
+      self,
+      format: int,
+      stride: int,
+      pointer: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glInterleavedArrays(GLenum format,
+    GLsizei stride, const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glInterleavedArrays
+
+    Parameters
+    ----------
+
+    format : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glInterleavedArrays(GLenum format, GLsizei
+    #      stride, const GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_119glInterleavedArraysEjiPKv',
+        format, stride, pointer,
+    )
+
+  @overload(int, int, int)
+  @overload(int, int, NoneType)
+  def glIndexPointer(
+      self,
+      type: int,
+      stride: int,
+      pointer: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glIndexPointer(GLenum type,
+    GLsizei stride, const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glIndexPointer
+
+    Parameters
+    ----------
+
+    type : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glIndexPointer(GLenum type, GLsizei stride,
+    #      const GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_114glIndexPointerEjiPKv',
+        type, stride, pointer,
+    )
 
   @overload(int)
   def glEnableClientState(self, array: int) -> None:
@@ -8534,6 +9420,33 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_1::glEnableClientState(GLenum array)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_119glEnableClientStateEj', array,
+    )
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  def glEdgeFlagPointer(self, stride: int, pointer: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glEdgeFlagPointer(GLsizei stride,
+    const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glEdgeFlagPointer
+
+    Parameters
+    ----------
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glEdgeFlagPointer(GLsizei stride, const
+    #      GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_117glEdgeFlagPointerEiPKv',
+        stride, pointer,
     )
 
   @overload(int)
@@ -8556,6 +9469,45 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_120glDisableClientStateEj', array,
     )
 
+  @overload(int, int, int, int)
+  @overload(int, int, int, NoneType)
+  def glColorPointer(
+      self,
+      size: int,
+      type: int,
+      stride: int,
+      pointer: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_1::glColorPointer(GLint size, GLenum
+    type, GLsizei stride, const GLvoid *pointer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_1.html#glColorPointer
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    pointer : Optional[int]
+      The address of a 'GLvoid', which no cute class stands for, as a number:
+      an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QOpenGLFunctions_1_1::glColorPointer(GLint size, GLenum type,
+    #      GLsizei stride, const GLvoid *pointer)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_114glColorPointerEijiPKv',
+        size, type, stride, pointer,
+    )
+
   @overload(int)
   def glArrayElement(self, i: int) -> None:
     """
@@ -8574,239 +9526,3 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_114glArrayElementEi', i,
     )
-
-  @staticmethod
-  def glCallLists(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glCallLists(GLsizei n, GLenum type,
-    const GLvoid *lists)': names 'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glCallLists' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_1::glCallLists(GLsizei n, GLenum type, "
-        "const GLvoid *lists)': names 'GLvoid', which has no cute class yet."
-    )
-
-  @staticmethod
-  def glColorPointer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glColorPointer(GLint size, GLenum type,
-    GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glColorPointer' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glColorPointer(GLint size, GLenum "
-        "type, GLsizei stride, const GLvoid *pointer)': names 'GLvoid', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def glDrawElements(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glDrawElements(GLenum mode, GLsizei
-    count, GLenum type, const GLvoid *indices)': names 'GLvoid', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glDrawElements' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glDrawElements(GLenum mode, "
-        "GLsizei count, GLenum type, const GLvoid *indices)': names "
-        "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glDrawPixels(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glDrawPixels(GLsizei width, GLsizei
-    height, GLenum format, GLenum type, const GLvoid *pixels)': names
-    'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glDrawPixels' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_1::glDrawPixels(GLsizei width, GLsizei "
-        "height, GLenum format, GLenum type, const GLvoid *pixels)': names "
-        "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glEdgeFlagPointer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glEdgeFlagPointer(GLsizei stride, const
-    GLvoid *pointer)': names 'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glEdgeFlagPointer' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glEdgeFlagPointer(GLsizei stride, "
-        "const GLvoid *pointer)': names 'GLvoid', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def glGetPointerv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glGetPointerv(GLenum pname, GLvoid
-    **params)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glGetPointerv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glGetPointerv(GLenum pname, "
-        "GLvoid **params)': takes a type Python has no way to hand over yet."
-    )
-
-  @staticmethod
-  def glGetString(*__, **_) -> Never:
-    """
-    Qt's 'const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum name)':
-    gives 'unsigned char', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glGetString' has no cute function yet. Qt's "
-        "'const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum name)': "
-        "gives 'unsigned char', which has no cute class yet.")
-
-  @staticmethod
-  def glGetTexImage(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glGetTexImage(GLenum target, GLint
-    level, GLenum format, GLenum type, GLvoid *pixels)': names 'GLvoid',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glGetTexImage' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glGetTexImage(GLenum target, "
-        "GLint level, GLenum format, GLenum type, GLvoid *pixels)': names "
-        "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glIndexPointer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glIndexPointer(GLenum type, GLsizei
-    stride, const GLvoid *pointer)': names 'GLvoid', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glIndexPointer' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glIndexPointer(GLenum type, "
-        "GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def glInterleavedArrays(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glInterleavedArrays(GLenum format,
-    GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glInterleavedArrays' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_1_1::glInterleavedArrays(GLenum "
-        "format, GLsizei stride, const GLvoid *pointer)': names 'GLvoid', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def glNormalPointer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glNormalPointer(GLenum type, GLsizei
-    stride, const GLvoid *pointer)': names 'GLvoid', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glNormalPointer' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glNormalPointer(GLenum type, "
-        "GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def glReadPixels(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glReadPixels(GLint x, GLint y, GLsizei
-    width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels)':
-    names 'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glReadPixels' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_1::glReadPixels(GLint x, GLint y, GLsizei "
-        "width, GLsizei height, GLenum format, GLenum type, GLvoid "
-        "*pixels)': names 'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoordPointer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glTexCoordPointer(GLint size, GLenum
-    type, GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glTexCoordPointer' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glTexCoordPointer(GLint size, "
-        "GLenum type, GLsizei stride, const GLvoid *pointer)': names "
-        "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glTexImage1D(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glTexImage1D(GLenum target, GLint level,
-    GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum
-    type, const GLvoid *pixels)': names 'GLvoid', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glTexImage1D' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_1::glTexImage1D(GLenum target, GLint "
-        "level, GLint internalformat, GLsizei width, GLint border, GLenum "
-        "format, GLenum type, const GLvoid *pixels)': names 'GLvoid', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def glTexImage2D(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glTexImage2D(GLenum target, GLint level,
-    GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum
-    format, GLenum type, const GLvoid *pixels)': names 'GLvoid', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glTexImage2D' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_1::glTexImage2D(GLenum target, GLint "
-        "level, GLint internalformat, GLsizei width, GLsizei height, GLint "
-        "border, GLenum format, GLenum type, const GLvoid *pixels)': names "
-        "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glTexSubImage1D(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glTexSubImage1D(GLenum target, GLint
-    level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const
-    GLvoid *pixels)': names 'GLvoid', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glTexSubImage1D' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glTexSubImage1D(GLenum target, "
-        "GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum "
-        "type, const GLvoid *pixels)': names 'GLvoid', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glTexSubImage2D(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glTexSubImage2D(GLenum target, GLint
-    level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height,
-    GLenum format, GLenum type, const GLvoid *pixels)': names 'GLvoid', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glTexSubImage2D' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glTexSubImage2D(GLenum target, "
-        "GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei "
-        "height, GLenum format, GLenum type, const GLvoid *pixels)': names "
-        "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glVertexPointer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_1::glVertexPointer(GLint size, GLenum type,
-    GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_1.glVertexPointer' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_1::glVertexPointer(GLint size, "
-        "GLenum type, GLsizei stride, const GLvoid *pointer)': names "
-        "'GLvoid', which has no cute class yet.")

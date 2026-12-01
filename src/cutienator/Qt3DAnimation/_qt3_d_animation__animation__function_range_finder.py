@@ -23,6 +23,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   """
@@ -43,25 +50,23 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   'findLowerBound', 'rangeSize', 'setRangeSize', 'isAscending',
   'setAscending', 'correlationThreshold',
   'updateAutomaticCorrelationThreshold', 'locate', 'hunt'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::FunctionRangeFinder that Python can read are
-  attributes, 5 in all: 'm_previousLowerBound', 'm_correlated',
+  attributes, 6 in all: 'm_x', 'm_previousLowerBound', 'm_correlated',
   'm_rangeSize', 'm_correlationThreshold', 'm_ascending'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Qt3DAnimation::Animation::FunctionRangeFinder::FunctionRangeFinder(
-    QList<float> *x)': names 'QList<float>', which has no cute class yet.
   - Qt's
     'Qt3DAnimation::Animation::FunctionRangeFinder::~FunctionRangeFinder()':
     the destructor: Python removes its C++
     Qt3DAnimation::Animation::FunctionRangeFinder by it, and has no other use
     for it.
-  - Qt's 'reads the data member QList<float> *
-    Qt3DAnimation::Animation::FunctionRangeFinder::m_x': gives
-    'QList<float>', which has no cute class yet.
+  - Qt's 'writes the data member QList<float> *
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_x': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -108,6 +113,7 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_x = Field()
   m_previousLowerBound = Field()
   m_correlated = Field()
   m_rangeSize = Field()
@@ -119,6 +125,18 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_x.GET
+  def _getM_x(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QList<float> *
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_x'.
+    """
+    #  reads the data member QList<float> *
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_x
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder3m_x',
+    )
 
   @m_previousLowerBound.GET
   def _getM_previousLowerBound(self) -> int:
@@ -486,6 +504,32 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FunctionRangeFinder, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1ERKS1_',
         self._valueOf(other),
+    ))
+
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, x: Optional[int]) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::FunctionRangeFinder::FunctionRangeFinder(
+    QList<float> *x)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-functionrangefinder.html
+
+    Parameters
+    ----------
+
+    x : Optional[int]
+      The address of a 'QList<float>', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  Qt3DAnimation::Animation::FunctionRangeFinder::
+    #      FunctionRangeFinder(QList<float> *x)
+    self._noteCreation(FunctionRangeFinder, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1EP5QListI'
+        'fE',
+        x,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

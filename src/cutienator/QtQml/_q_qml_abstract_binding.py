@@ -12,6 +12,7 @@ QQmlAbstractBinding binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +26,7 @@ from ..occult import Rituals
 from . import QQmlPropertyData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QQmlProperty, QQmlPropertyIndex
@@ -50,25 +51,22 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlAbstractBinding that has a ritual and that
-  Python can call so far, 24 names in all: 'expression', 'kind',
+  Python can call so far, 25 names in all: 'expression', 'kind',
   'targetPropertyIndex', 'targetObject', 'setTarget', 'setEnabled',
   'addToObject', 'removeFromObject', 'printBindingLoopError', 'nextBinding',
   'canUseAccessor', 'setCanUseAccessor', 'isSticky', 'setSticky',
-  'setAddedToObject', 'isAddedToObject', 'setNextBinding', 'updatingFlag',
-  'setUpdatingFlag', 'enabledFlag', 'setEnabledFlag', 'updateCanUseAccessor',
-  'setState', 'hasState'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlAbstractBinding that Python can
-  read are attributes, 2 in all: 'ref', 'm_targetIndex'; see the section
-  'NAMESPACE'.
+  'setAddedToObject', 'isAddedToObject', 'setNextBinding', 'getPropertyData',
+  'updatingFlag', 'setUpdatingFlag', 'enabledFlag', 'setEnabledFlag',
+  'updateCanUseAccessor', 'setState', 'hasState'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQmlAbstractBinding that
+  Python can read are attributes, 2 in all: 'ref', 'm_targetIndex'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlAbstractBinding::~QQmlAbstractBinding()': the destructor:
     Python never removes a C++ QQmlAbstractBinding.
-  - Qt's 'void QQmlAbstractBinding::getPropertyData(const QQmlPropertyData
-    **propertyData, QQmlPropertyData *valueTypeData) const': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -81,9 +79,6 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlAbstractBinding.
-  - Each name of Qt's QQmlAbstractBinding that has no cute function yet,
-    'getPropertyData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlAbstractBinding, each a class in here as
@@ -1050,6 +1045,44 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
           'mlProperty')
     self._callAs('QQmlAbstractBinding', ritual, self._valueOf(prop))
 
+  @overload(object, QQmlPropertyData)
+  @overload(object, NoneType)
+  def getPropertyData(
+      self,
+      propertyData: object,
+      valueTypeData: Optional[QQmlPropertyData],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlAbstractBinding::getPropertyData(const
+    QQmlPropertyData **propertyData, QQmlPropertyData *valueTypeData) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractbinding.html#getPropertyData
+
+    Parameters
+    ----------
+
+    propertyData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    valueTypeData : Optional[QQmlPropertyData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlAbstractBinding::getPropertyData(const QQmlPropertyData
+    #      **propertyData, QQmlPropertyData *valueTypeData) const
+    propertyData = self._memoryOf(propertyData, ctypes.c_void_p, True)
+    self._callAs(
+        'QQmlAbstractBinding',
+        'ritual_ZNK19QQmlAbstractBinding15getPropertyDataEPPK16QQmlProperty'
+        'DataPS0_',
+        propertyData[0], self._addressOf(valueTypeData),
+    )
+
   def updateCanUseAccessor(self) -> None:
     """
     Calls Qt's 'void QQmlAbstractBinding::updateCanUseAccessor()'.
@@ -1062,16 +1095,3 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
         'QQmlAbstractBinding',
         'ritual_ZN19QQmlAbstractBinding20updateCanUseAccessorEv',
     )
-
-  @staticmethod
-  def getPropertyData(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlAbstractBinding::getPropertyData(const QQmlPropertyData
-    **propertyData, QQmlPropertyData *valueTypeData) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractBinding.getPropertyData' has no cute function yet. "
-        "Qt's 'void QQmlAbstractBinding::getPropertyData(const "
-        "QQmlPropertyData **propertyData, QQmlPropertyData *valueTypeData) "
-        "const': takes a type Python has no way to hand over yet.")

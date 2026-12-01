@@ -107,6 +107,16 @@ class LECBManagerNotifier(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DarwinBluetooth::LECBManagerNotifier'
+  #  The signals Qt declares in DarwinBluetooth::LECBManagerNotifier, by
+  #  name; 'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'deviceDiscovered', 'discoveryFinished', 'connected', 'disconnected',
+      'mtuChanged', 'serviceDiscoveryFinished',
+      'serviceDetailsDiscoveryFinished', 'characteristicRead',
+      'characteristicWritten', 'characteristicUpdated', 'descriptorRead',
+      'descriptorWritten', 'notificationEnabled', 'servicesWereModified',
+      'rssiUpdated', 'LEnotSupported', 'CBManagerError',
+  )
 
   #  A C++ DarwinBluetooth::LECBManagerNotifier Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual

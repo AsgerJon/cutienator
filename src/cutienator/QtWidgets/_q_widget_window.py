@@ -12,19 +12,21 @@ QWidgetWindow binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtGui import QWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QEvent, QMetaObject
+  from ..QtCore import QByteArray, QEvent, QMetaObject
   from ..QtGui import QAccessibleInterface, QCloseEvent, QDragLeaveEvent
   from ..QtGui import QDragMoveEvent, QDropEvent, QExposeEvent, QMouseEvent
   from ..QtGui import QMoveEvent, QNativeGestureEvent, QResizeEvent
@@ -34,6 +36,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QCloseEvent = WAIT['QCloseEvent']
   QDragLeaveEvent = WAIT['QDragLeaveEvent']
   QDragMoveEvent = WAIT['QDragMoveEvent']
@@ -66,11 +69,12 @@ class QWidgetWindow(QWindow):
   -----------
 
   Every function of Qt's QWidgetWindow that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'widget', 'accessibleRoot',
-  'focusObject', 'focusNextPrevChild', 'event', 'closeEvent',
-  'handleNonClientAreaMouseEvent', 'handleTouchEvent', 'handleMoveEvent',
-  'handleResizeEvent', 'handleDragEnterEvent', 'handleDragLeaveEvent',
-  'handleDropEvent', 'handleExposeEvent', 'handleWindowStateChangedEvent',
+  call so far, 25 names in all: 'metaObject', 'd_func', 'widget',
+  'accessibleRoot', 'focusObject', 'focusNextPrevChild', 'event',
+  'closeEvent', 'handleNonClientAreaMouseEvent', 'handleTouchEvent',
+  'handleMoveEvent', 'handleResizeEvent', 'handleDragEnterEvent',
+  'handleDragMoveEvent', 'handleDragLeaveEvent', 'handleDropEvent',
+  'handleExposeEvent', 'handleWindowStateChangedEvent', 'nativeEvent',
   'handleTabletEvent', 'handleGestureEvent', 'updateObjectName',
   'updateSize', 'updateMargins', 'updateNormalGeometry'. None can be made
   from Python: one comes out of a function of another class that gives one
@@ -83,21 +87,19 @@ class QWidgetWindow(QWindow):
     inner workings.
   - Qt's 'int QWidgetWindow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QWidgetWindowPrivate *QWidgetWindow::d_func()': gives
-    'QWidgetWindowPrivate', which has no cute class yet.
-  - Qt's 'const QWidgetWindowPrivate *QWidgetWindow::d_func() const': gives
-    'QWidgetWindowPrivate', which has no cute class yet.
+  - Qt's 'const QWidgetWindowPrivate *QWidgetWindow::d_func() const': takes
+    in Python what 'QWidgetWindowPrivate *QWidgetWindow::d_func()' takes.
   - Qt's 'QWidgetWindow::~QWidgetWindow()': the destructor: Python never
     removes a C++ QWidgetWindow.
-  - Qt's 'bool QWidgetWindow::nativeEvent(const QByteArray &eventType, void
-    *message, qintptr *result)': names 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  16 of the 44 functions Qt declares: 10 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 leans on 'QWidgetWindow; 2 leans on 'void QWidgetRepaintManager.
+  15 of the 44 functions Qt declares: 7 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 3 leans on
+  'void QWidgetRepaintManager; 2 not a gap; 2 leans on 'QWidgetWindow; 1
+  leans on 'lcWidgetShowHide()', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -115,12 +117,24 @@ class QWidgetWindow(QWindow):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWidgetWindow that has no cute function yet,
     '__init__', 'getFocusWidget', 'handleContextMenuEvent',
-    'handleDevicePixelRatioChange', 'handleDragMoveEvent',
-    'handleEnterLeaveEvent', 'handleFocusInEvent', 'handleKeyEvent',
-    'handleMouseEvent', 'handleScreenChange', 'handleWheelEvent',
-    'scheduleRepaint', 'setNativeWindowVisibility', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'handleDevicePixelRatioChange', 'handleEnterLeaveEvent',
+    'handleFocusInEvent', 'handleKeyEvent', 'handleMouseEvent',
+    'handleScreenChange', 'handleWheelEvent', 'scheduleRepaint',
+    'setNativeWindowVisibility', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QWidgetWindow, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class FocusWidgets(CuteNum):
+    """
+    The enum 'QWidgetWindow::FocusWidgets' of Qt, with the 2 names Qt gives
+    in it.
+    """
+
+    FirstFocusWidget = Kee[int](0)
+    LastFocusWidget = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,6 +318,22 @@ class QWidgetWindow(QWindow):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWidgetWindowPrivate *QWidgetWindow::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidgetwindow.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWidgetWindowPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QWidgetWindowPrivate *QWidgetWindow::d_func()
+    return self.uglySide.call('ritual_ZN13QWidgetWindow6d_funcEv')
+
   @overload(QEvent)
   @overload(NoneType)
   def event(self, event: Optional[QEvent]) -> bool:
@@ -471,6 +501,28 @@ class QWidgetWindow(QWindow):
         self._addressOf(event), self._addressOf(widget),
     )
 
+  @overload(QDragMoveEvent)
+  @overload(NoneType)
+  def handleDragMoveEvent(self, event: Optional[QDragMoveEvent]) -> None:
+    """
+    Calls Qt's 'void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetwindow.html#handleDragMoveEvent
+
+    Parameters
+    ----------
+
+    event : Optional[QDragMoveEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *a0)
+    self.uglySide.call(
+        'ritual_ZN13QWidgetWindow19handleDragMoveEventEP14QDragMoveEvent',
+        self._addressOf(event),
+    )
+
   @overload(QDragLeaveEvent)
   @overload(NoneType)
   def handleDragLeaveEvent(self, event: Optional[QDragLeaveEvent]) -> None:
@@ -565,6 +617,48 @@ class QWidgetWindow(QWindow):
         'StateChangeEvent',
         self._addressOf(event),
     )
+
+  @overload(QByteArray, object)
+  def nativeEvent(
+      self,
+      eventType: QByteArray,
+      message: object,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QWidgetWindow::nativeEvent(const QByteArray &eventType,
+    void *message, qintptr *result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidgetwindow.html#nativeEvent
+
+    Parameters
+    ----------
+
+    eventType : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    message : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QWidgetWindow::nativeEvent(const QByteArray &eventType, void
+    #      *message, qintptr *result)
+    message = self._memoryOf(message, None, True)
+    result = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx',
+        self._valueOf(eventType), message[0], ctypes.addressof(result),
+    )
+    return given, result.value
 
   @overload(QTabletEvent)
   @overload(NoneType)
@@ -682,30 +776,20 @@ class QWidgetWindow(QWindow):
   @staticmethod
   def handleDevicePixelRatioChange(*__, **_) -> Never:
     """
-    Qt's 'void QWidgetWindow::handleDevicePixelRatioChange()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'sendChangeRecursively'.
+    Qt's 'void QWidgetWindow::handleDevicePixelRatioChange()': leans on 'void
+    QWidgetRepaintManager::markDirty<QRect>(QRect const&, QWidget*,
+    QWidgetRepaintManager::UpdateTime, QWidgetRepaintManager::BufferState)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QWidgetWindow.handleDevicePixelRatioChange' has no cute function "
         "yet. Qt's 'void QWidgetWindow::handleDevicePixelRatioChange()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'sendChangeRecursively'.")
-
-  @staticmethod
-  def handleDragMoveEvent(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *a0)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'findDnDTarget'.
-    """
-    raise NotImplementedError(
-        "'QWidgetWindow.handleDragMoveEvent' has no cute function yet. Qt's "
-        "'void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *a0)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'findDnDTarget'.")
+        "leans on 'void QWidgetRepaintManager::markDirty<QRect>(QRect "
+        "const&, QWidget*, QWidgetRepaintManager::UpdateTime, "
+        "QWidgetRepaintManager::BufferState)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def handleEnterLeaveEvent(*__, **_) -> Never:
@@ -817,14 +901,13 @@ class QWidgetWindow(QWindow):
   @staticmethod
   def setNativeWindowVisibility(*__, **_) -> Never:
     """
-    Qt's 'void QWidgetWindow::setNativeWindowVisibility(bool visible)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type
-    'QWidgetWindowPrivate'.
+    Qt's 'void QWidgetWindow::setNativeWindowVisibility(bool visible)': leans
+    on 'lcWidgetShowHide()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QWidgetWindow.setNativeWindowVisibility' has no cute function "
         "yet. Qt's 'void QWidgetWindow::setNativeWindowVisibility(bool "
-        "visible)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QWidgetWindowPrivate'.")
+        "visible)': leans on 'lcWidgetShowHide()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")

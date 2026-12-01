@@ -68,6 +68,13 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     &globalOpacities)': names
     'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute class
     yet.
+  - Qt's 'bool
+    QSSGRenderDataHelpers::calcGlobalVariablesIndexed(QSSGRenderNode *node,
+    const VersionType version, QSSGGlobalRenderNodeData::GlobalTransformStore
+    &globalTransforms, QSSGGlobalRenderNodeData::GlobalOpacityStore
+    &globalOpacities)': names
+    'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute class
+    yet.
   - Qt's 'QSSGRenderDataHelpers::~QSSGRenderDataHelpers()': the destructor:
     Python removes its C++ QSSGRenderDataHelpers by it, and has no other use
     for it.
@@ -75,9 +82,7 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 1 forbidden; 1 a template; 1 Qt's library
-  has no name for it, and its code in Qt's source does not compile apart from
-  its file.
+  2 of the 8 functions Qt declares: 1 forbidden; 1 a template.
 
   What to expect
   --------------
@@ -281,9 +286,9 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     QSSGRenderDataHelpers::calcGlobalVariablesIndexed(QSSGRenderNode *node,
     const VersionType version, QSSGGlobalRenderNodeData::GlobalTransformStore
     &globalTransforms, QSSGGlobalRenderNodeData::GlobalOpacityStore
-    &globalOpacities)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'calcGlobalNodeDataIndexedImpl'.
+    &globalOpacities)': names
+    'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderDataHelpers.calcGlobalVariablesIndexed' has no cute "
@@ -292,9 +297,8 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
         "*node, const VersionType version, "
         "QSSGGlobalRenderNodeData::GlobalTransformStore &globalTransforms, "
         "QSSGGlobalRenderNodeData::GlobalOpacityStore &globalOpacities)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'calcGlobalNodeDataIndexedImpl'.")
+        "names 'QSSGGlobalRenderNodeData::GlobalTransformStore', which has "
+        "no cute class yet.")
 
   @staticmethod
   def calcInstanceTransforms(*__, **_) -> Never:

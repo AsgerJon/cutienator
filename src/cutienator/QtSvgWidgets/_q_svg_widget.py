@@ -46,9 +46,9 @@ class QSvgWidget(QWidget):
   -----------
 
   Every function of Qt's QSvgWidget that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'renderer', 'sizeHint',
-  'options', 'setOptions', 'load', 'paintEvent'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  call so far, 9 names in all: 'metaObject', 'tr', 'renderer', 'sizeHint',
+  'options', 'setOptions', 'load', 'paintEvent', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +59,8 @@ class QSvgWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSvgWidget::~QSvgWidget()': the destructor: Python never removes a
     C++ QSvgWidget.
-  - Qt's 'QSvgWidgetPrivate *QSvgWidget::d_func()': gives
-    'QSvgWidgetPrivate', which has no cute class yet.
-  - Qt's 'const QSvgWidgetPrivate *QSvgWidget::d_func() const': gives
-    'QSvgWidgetPrivate', which has no cute class yet.
+  - Qt's 'const QSvgWidgetPrivate *QSvgWidget::d_func() const': takes in
+    Python what 'QSvgWidgetPrivate *QSvgWidget::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -392,3 +390,19 @@ class QSvgWidget(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSvgWidget10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(event))
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSvgWidgetPrivate *QSvgWidget::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgwidget.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSvgWidgetPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSvgWidgetPrivate *QSvgWidget::d_func()
+    return self.uglySide.call('ritual_ZN10QSvgWidget6d_funcEv')

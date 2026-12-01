@@ -1,7 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNfc/6.12.0/QtNfc/private/qapduutils_p.h, Qt 6.12.0. Edited by hand on
-//  2026-11-25: completed by hand: status(). Kept as it is when the generator
-//  runs again.
+//  2026-11-25: completed by hand: status(). Edited by hand on 2026-11-30
+//  (the hand fix): the rituals the cute class calls that this file lacked
+//  are added at its end, under the heading of that day: written by
+//  dev_tooling.RitualGenerator, with its probe compiled as the summon
+//  compiles the file, which its probe of every part at once refused. Kept as
+//  it is when the generator runs again.
 #include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/QtNfc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -67,3 +71,48 @@ extern "C" Q_DECL_EXPORT
 unsigned short ritual_ZNK13QResponseApdu6statusEv(const QResponseApdu *self) {
   return self->status();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  Edited by hand on 2026-11-30: the list of switches the line below
+//  asks, which no header pulled in before it names.
+#include <QtNfc/qtnfc-config.h>
+#if QT_CONFIG(pcsclite)
+
+//  QResponseApdu::QResponseApdu(const QResponseApdu &other)
+extern "C" Q_DECL_EXPORT
+QResponseApdu *ritual_ZN13QResponseApduC1ERKS_(const QResponseApdu *other) {
+  return new QResponseApdu(*other);
+}
+
+//  reads the data member QByteArray QResponseApdu::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13QResponseApdu6m_data(QResponseApdu *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray QResponseApdu::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QResponseApdu6m_data(
+    QResponseApdu *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member uint16_t QResponseApdu::m_status
+extern "C" Q_DECL_EXPORT
+uint16_t ritual_get_13QResponseApdu8m_status(QResponseApdu *self) {
+  return self->m_status;
+}
+
+//  writes the data member uint16_t QResponseApdu::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QResponseApdu8m_status(
+    QResponseApdu *self,
+    uint16_t value) {
+  self->m_status = value;
+}
+
+#endif  // QT_CONFIG(pcsclite)

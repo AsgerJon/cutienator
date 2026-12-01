@@ -90,6 +90,11 @@ class QQuickPositionerAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPositionerAttached'
+  #  The signals Qt declares in QQuickPositionerAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'indexChanged', 'isFirstItemChanged', 'isLastItemChanged',
+  )
 
   #  Fallback Variables
 

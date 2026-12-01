@@ -57,14 +57,14 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickAbstractDialog that has a ritual and that
-  Python can call so far, 44 names in all: 'metaObject', 'tr', 'handle',
+  Python can call so far, 45 names in all: 'metaObject', 'tr', 'handle',
   'parentWindow', 'setParentWindow', 'resetParentWindow', 'title',
   'setTitle', 'flags', 'setFlags', 'modality', 'setModality', 'isVisible',
   'setVisible', 'result', 'setResult', 'popupType', 'setPopupType',
   'resetPopupType', 'open', 'close', 'accept', 'reject', 'done', 'accepted',
   'rejected', 'parentWindowChanged', 'titleChanged', 'flagsChanged',
   'modalityChanged', 'visibleChanged', 'resultChanged', 'popupTypeChanged',
-  'classBegin', 'componentComplete', 'destroy', 'useNativeDialog',
+  'classBegin', 'componentComplete', 'create', 'destroy', 'useNativeDialog',
   'onCreate', 'onShow', 'onHide', 'dialogCode', 'findParentItem',
   'windowForOpen', 'deferredOpen'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
@@ -89,9 +89,6 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
     Python never removes a C++ QQuickAbstractDialog.
   - Qt's 'QQmlListProperty<QObject> QQuickAbstractDialog::data()': gives a
     type Python has no way to take yet.
-  - Qt's 'bool QQuickAbstractDialog::create(CreateOptions a0)': names the
-    enum 'QQuickAbstractDialog::CreateOptions', whose class cannot be named
-    here.
   - Qt's 'reads the data member QQuickDialogType
     QQuickAbstractDialog::m_type': gives the enum 'QQuickDialogType', whose
     class cannot be named here.
@@ -116,12 +113,31 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickAbstractDialog that has no cute function yet,
-    '__init__', 'create', 'data', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'data', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickAbstractDialog, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class CreateOptions(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAbstractDialog::CreateOptions' of Qt, with the 2 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    TryAllDialogTypes = Kee[int](0)
+    DontTryNativeDialog = Kee[int](1)
+
+  class QmlIsAnonymous(CuteNum, scoped=True):
+    """
+    The enum 'QQuickAbstractDialog::QmlIsAnonymous' of Qt, with the 1 names
+    Qt gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   class StandardCode(CuteNum):
     """
@@ -186,6 +202,13 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAbstractDialog'
+  #  The signals Qt declares in QQuickAbstractDialog, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'accepted', 'rejected', 'parentWindowChanged', 'titleChanged',
+      'flagsChanged', 'modalityChanged', 'visibleChanged', 'resultChanged',
+      'popupTypeChanged',
+  )
 
   #  Qt's QQuickAbstractDialog is built on more than one class. The part of a
   #  C++ QQuickAbstractDialog that belongs to a class after the first begins
@@ -1177,6 +1200,30 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
       ritual = 'ritual_own_ZN20QQuickAbstractDialog17componentCompleteEv'
     self.uglySide.call(ritual)
 
+  @overload()
+  @overload(CreateOptions)
+  def create(
+      self,
+      createOptions: CreateOptions = CreateOptions.TryAllDialogTypes,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQuickAbstractDialog::create(CreateOptions a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickabstractdialog.html#create
+
+    Parameters
+    ----------
+
+    createOptions : CreateOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      CreateOptions.TryAllDialogTypes.
+    """
+    #  bool QQuickAbstractDialog::create(CreateOptions a0)
+    return self.uglySide.call(
+        'ritual_ZN20QQuickAbstractDialog6createENS_13CreateOptionsE',
+        createOptions.value,
+    )
+
   def destroy(self) -> None:
     """
     Calls Qt's 'void QQuickAbstractDialog::destroy()'.
@@ -1282,19 +1329,6 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
         'ritual_ZN20QQuickAbstractDialog12deferredOpenEP7QWindow',
         self._addressOf(window),
     )
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickAbstractDialog::create(CreateOptions a0)': names the
-    enum 'QQuickAbstractDialog::CreateOptions', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QQuickAbstractDialog.create' has no cute function yet. Qt's 'bool "
-        "QQuickAbstractDialog::create(CreateOptions a0)': names the enum "
-        "'QQuickAbstractDialog::CreateOptions', whose class cannot be named "
-        "here.")
 
   @staticmethod
   def data(*__, **_) -> Never:

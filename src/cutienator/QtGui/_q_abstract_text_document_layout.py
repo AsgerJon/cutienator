@@ -695,6 +695,11 @@ class QAbstractTextDocumentLayout(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractTextDocumentLayout'
+  #  The signals Qt declares in QAbstractTextDocumentLayout, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'update', 'updateBlock', 'documentSizeChanged', 'pageCountChanged',
+  )
 
   #  A C++ QAbstractTextDocumentLayout Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one

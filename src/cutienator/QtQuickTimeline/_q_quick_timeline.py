@@ -46,12 +46,12 @@ class QQuickTimeline(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickTimeline that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'enabled', 'setEnabled',
-  'startFrame', 'setStartFrame', 'endFrame', 'setEndFrame', 'currentFrame',
-  'setCurrentFrame', 'reevaluate', 'init', 'reset', 'getAnimations',
-  'classBegin', 'componentComplete', 'enabledChanged', 'startFrameChanged',
-  'endFrameChanged', 'currentFrameChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 21 names in all: 'metaObject', 'tr', 'd_func', 'enabled',
+  'setEnabled', 'startFrame', 'setStartFrame', 'endFrame', 'setEndFrame',
+  'currentFrame', 'setCurrentFrame', 'reevaluate', 'init', 'reset',
+  'getAnimations', 'classBegin', 'componentComplete', 'enabledChanged',
+  'startFrameChanged', 'endFrameChanged', 'currentFrameChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,8 @@ class QQuickTimeline(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'int QQuickTimeline::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickTimelinePrivate *QQuickTimeline::d_func()': gives
-    'QQuickTimelinePrivate', which has no cute class yet.
-  - Qt's 'const QQuickTimelinePrivate *QQuickTimeline::d_func() const': gives
-    'QQuickTimelinePrivate', which has no cute class yet.
+  - Qt's 'const QQuickTimelinePrivate *QQuickTimeline::d_func() const': takes
+    in Python what 'QQuickTimelinePrivate *QQuickTimeline::d_func()' takes.
   - Qt's 'QQmlListProperty<QQuickKeyframeGroup>
     QQuickTimeline::keyframeGroups()': gives a type Python has no way to take
     yet.
@@ -149,6 +147,12 @@ class QQuickTimeline(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTimeline'
+  #  The signals Qt declares in QQuickTimeline, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'enabledChanged', 'startFrameChanged', 'endFrameChanged',
+      'currentFrameChanged',
+  )
 
   #  Qt's QQuickTimeline is built on more than one class. The part of a C++
   #  QQuickTimeline that belongs to a class after the first begins somewhere
@@ -372,6 +376,22 @@ class QQuickTimeline(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickTimelinePrivate *QQuickTimeline::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktimeline.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickTimelinePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickTimelinePrivate *QQuickTimeline::d_func()
+    return self.uglySide.call('ritual_ZN14QQuickTimeline6d_funcEv')
 
   def reevaluate(self) -> None:
     """

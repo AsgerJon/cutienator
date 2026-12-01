@@ -12,6 +12,7 @@ QTimerInfoList binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -52,7 +53,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTimerInfoList that has a ritual and that Python can
-  call so far, 8 names in all: 'timerInsert', 'unregisterTimer',
+  call so far, 11 names in all: 'timerWait', 'timerInsert',
+  'remainingDuration', 'registerTimer', 'unregisterTimer',
   'unregisterTimers', 'activateTimers', 'hasPendingTimers', 'clearTimers',
   'isEmpty', 'size'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QTimerInfoList that Python can read are
@@ -62,18 +64,13 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::optional<Duration> QTimerInfoList::timerWait()': gives a type
-    Python has no way to take yet.
-  - Qt's 'Duration QTimerInfoList::remainingDuration(Qt::TimerId timerId)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QTimerInfoList::registerTimer(Qt::TimerId timerId, Duration
-    interval, Qt::TimerType timerType, QObject *object)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QList<TimerInfo> QTimerInfoList::registeredTimers(QObject *object)
     const': gives a type Python has no way to take yet.
   - Qt's 'QList<QTimerInfo *>::const_iterator
-    QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives a type
-    Python has no way to take yet.
+    QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives an
+    iterator of C++, 'QList<QTimerInfo *>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
   - Qt's 'std::chrono::steady_clock::time_point
     QTimerInfoList::updateCurrentTime() const': gives a type Python has no
     way to take yet.
@@ -93,9 +90,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   - A function giving a QTimerInfoList back gives a copy the ritual made for
     Python, in a new cute QTimerInfoList.
   - Each name of Qt's QTimerInfoList that has no cute function yet,
-    'findTimerById', 'registerTimer', 'registeredTimers',
-    'remainingDuration', 'timerWait', 'updateCurrentTime', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'findTimerById', 'registeredTimers', 'updateCurrentTime', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +154,34 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_14QTimerInfoList6timers')
     from . import QTimerInfo
     return QList[QTimerInfo]._cuteInside(address, self)
+
+  @overload(Qt.TimerId)
+  def remainingDuration(self, timerId: Qt.TimerId) -> int:
+    """
+    Calls Qt's 'Duration QTimerInfoList::remainingDuration(Qt::TimerId
+    timerId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtimerinfolist.html#remainingDuration
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QTimerInfoList::Duration' says.
+    """
+    #  Duration QTimerInfoList::remainingDuration(Qt::TimerId timerId) const
+    return self.uglySide.call(
+        'ritual_ZNK14QTimerInfoList17remainingDurationEN2Qt7TimerIdE',
+        timerId.value,
+    )
 
   def isEmpty(self) -> bool:
     """
@@ -289,6 +313,27 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def timerWait(self) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<Duration> QTimerInfoList::timerWait()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimerinfolist.html#timerWait
+
+    Returns
+    -------
+
+    Optional[int]
+      The span of time Qt gave back, as the number of its steps, each step as
+      long as Qt's 'QTimerInfoList::Duration' says. None where Qt gave back
+      none.
+    """
+    #  std::optional<Duration> QTimerInfoList::timerWait()
+    address = self.uglySide.call('ritual_ZN14QTimerInfoList9timerWaitEv')
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
   @overload(QTimerInfo)
   @overload(NoneType)
   def timerInsert(self, ti: Optional[QTimerInfo]) -> None:
@@ -308,6 +353,47 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QTimerInfoList11timerInsertEP10QTimerInfo',
         self._addressOf(ti),
+    )
+
+  @overload(Qt.TimerId, int, Qt.TimerType, QObject)
+  @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
+  def registerTimer(
+      self,
+      timerId: Qt.TimerId,
+      interval: int,
+      timerType: Qt.TimerType,
+      object: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QTimerInfoList::registerTimer(Qt::TimerId timerId,
+    Duration interval, Qt::TimerType timerType, QObject *object)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimerinfolist.html#registerTimer
+
+    Parameters
+    ----------
+
+    timerId : Qt.TimerId
+      Passed on as its number.
+
+    interval : int
+      A span of time, as the number of its steps, each step as long as Qt's
+      'QTimerInfoList::Duration' says. Passed on as it is.
+
+    timerType : Qt.TimerType
+      Passed on as its number.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QTimerInfoList::registerTimer(Qt::TimerId timerId, Duration
+    #      interval, Qt::TimerType timerType, QObject *object)
+    self.uglySide.call(
+        'ritual_ZN14QTimerInfoList13registerTimerEN2Qt7TimerIdENSt6chrono8d'
+        'urationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject',
+        timerId.value, interval, timerType.value, self._addressOf(object,
+        'QObject'),
     )
 
   @overload(Qt.TimerId)
@@ -386,27 +472,18 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   def findTimerById(*__, **_) -> Never:
     """
     Qt's 'QList<QTimerInfo *>::const_iterator
-    QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives a type
-    Python has no way to take yet.
+    QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives an
+    iterator of C++, 'QList<QTimerInfo *>::const_iterator', which has no cute
+    class: '__iter__' goes through the elements where the class has 'at' and
+    'size'.
     """
     raise NotImplementedError(
         "'QTimerInfoList.findTimerById' has no cute function yet. Qt's "
         "'QList<QTimerInfo *>::const_iterator "
-        "QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def registerTimer(*__, **_) -> Never:
-    """
-    Qt's 'void QTimerInfoList::registerTimer(Qt::TimerId timerId, Duration
-    interval, Qt::TimerType timerType, QObject *object)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTimerInfoList.registerTimer' has no cute function yet. Qt's "
-        "'void QTimerInfoList::registerTimer(Qt::TimerId timerId, Duration "
-        "interval, Qt::TimerType timerType, QObject *object)': takes a type "
-        "Python has no way to hand over yet.")
+        "QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives "
+        "an iterator of C++, 'QList<QTimerInfo *>::const_iterator', which "
+        "has no cute class: '__iter__' goes through the elements where the "
+        "class has 'at' and 'size'.")
 
   @staticmethod
   def registeredTimers(*__, **_) -> Never:
@@ -418,28 +495,6 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
         "'QTimerInfoList.registeredTimers' has no cute function yet. Qt's "
         "'QList<TimerInfo> QTimerInfoList::registeredTimers(QObject "
         "*object) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def remainingDuration(*__, **_) -> Never:
-    """
-    Qt's 'Duration QTimerInfoList::remainingDuration(Qt::TimerId timerId)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimerInfoList.remainingDuration' has no cute function yet. Qt's "
-        "'Duration QTimerInfoList::remainingDuration(Qt::TimerId timerId) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def timerWait(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<Duration> QTimerInfoList::timerWait()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimerInfoList.timerWait' has no cute function yet. Qt's "
-        "'std::optional<Duration> QTimerInfoList::timerWait()': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def updateCurrentTime(*__, **_) -> Never:

@@ -71,10 +71,11 @@ class QQuickShaderEffectSource(QQuickItem):
   'invalidateSceneGraph', 'releaseResources', 'updatePaintNode',
   'itemGeometryChanged', 'itemChange', 'ensureTexture'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickShaderEffectSource that Python can read are attributes, 13 in all:
-  'm_texture', 'm_wrapMode', 'm_sourceItem', 'm_sourceRect', 'm_textureSize',
-  'm_format', 'm_samples', 'm_live', 'm_hideSource', 'm_mipmap',
-  'm_recursive', 'm_grab', 'm_textureMirroring'; see the section 'NAMESPACE'.
+  QQuickShaderEffectSource that Python can read are attributes, 14 in all:
+  'm_provider', 'm_texture', 'm_wrapMode', 'm_sourceItem', 'm_sourceRect',
+  'm_textureSize', 'm_format', 'm_samples', 'm_live', 'm_hideSource',
+  'm_mipmap', 'm_recursive', 'm_grab', 'm_textureMirroring'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,9 +86,9 @@ class QQuickShaderEffectSource(QQuickItem):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickShaderEffectSource::~QQuickShaderEffectSource()': the
     destructor: Python never removes a C++ QQuickShaderEffectSource.
-  - Qt's 'reads the data member QQuickShaderEffectSourceTextureProvider *
-    QQuickShaderEffectSource::m_provider': gives
-    'QQuickShaderEffectSourceTextureProvider', which has no cute class yet.
+  - Qt's 'writes the data member QQuickShaderEffectSourceTextureProvider *
+    QQuickShaderEffectSource::m_provider': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -203,6 +204,15 @@ class QQuickShaderEffectSource(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShaderEffectSource'
+  #  The signals Qt declares in QQuickShaderEffectSource, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'wrapModeChanged', 'sourceItemChanged', 'sourceRectChanged',
+      'textureSizeChanged', 'formatChanged', 'liveChanged',
+      'hideSourceChanged', 'mipmapChanged', 'recursiveChanged',
+      'textureMirroringChanged', 'samplesChanged',
+      'scheduledUpdateCompleted',
+  )
 
   #  What C++ makes a QQuickShaderEffectSource of, unasked, where a
   #  QQuickShaderEffectSource is taken: the one argument of each constructor
@@ -242,6 +252,7 @@ class QQuickShaderEffectSource(QQuickItem):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_provider = Field()
   m_texture = Field()
   m_wrapMode = Field()
   m_sourceItem = Field()
@@ -261,6 +272,18 @@ class QQuickShaderEffectSource(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_provider.GET
+  def _getM_provider(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSourceTextureProvider *
+    QQuickShaderEffectSource::m_provider'.
+    """
+    #  reads the data member QQuickShaderEffectSourceTextureProvider *
+    #      QQuickShaderEffectSource::m_provider
+    return self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource10m_provider',
+    )
 
   @m_texture.GET
   def _getM_texture(self) -> Optional[QSGLayer]:

@@ -154,6 +154,12 @@ class QQuick3DRepeater(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DRepeater'
+  #  The signals Qt declares in QQuick3DRepeater, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'modelChanged', 'delegateChanged', 'countChanged', 'objectAdded',
+      'objectRemoved', 'delegateModelAccessChanged',
+  )
 
   #  What C++ makes a QQuick3DRepeater of, unasked, where a QQuick3DRepeater
   #  is taken: the one argument of each constructor Qt does not declare

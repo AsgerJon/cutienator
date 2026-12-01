@@ -12,6 +12,7 @@ QRhiNull binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -50,6 +51,7 @@ else:
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiScissor = WAIT['QRhiScissor']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QRhiSwapChain = WAIT['QRhiSwapChain']
   QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
   QRhiViewport = WAIT['QRhiViewport']
@@ -72,27 +74,28 @@ class QRhiNull(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiNull that has a ritual and that Python can call
-  so far, 60 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 62 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
   'endFrame', 'endOffscreenFrame', 'finish', 'resourceUpdate', 'beginPass',
-  'endPass', 'setGraphicsPipeline', 'setViewport', 'setScissor',
-  'setBlendConstants', 'setStencilRef', 'setShadingRate', 'draw',
-  'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
-  'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
-  'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
-  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
-  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
-  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
-  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
-  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData', 'simulateTextureUpload',
-  'simulateTextureCopy', 'simulateTextureGenMips'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QRhiNull that
-  Python can read are attributes, 2 in all: 'nativeHandlesStruct',
-  'currentSwapChain'; see the section 'NAMESPACE'.
+  'endPass', 'setGraphicsPipeline', 'setShaderResources', 'setVertexInput',
+  'setViewport', 'setScissor', 'setBlendConstants', 'setStencilRef',
+  'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg',
+  'beginComputePass', 'endComputePass', 'setComputePipeline', 'dispatch',
+  'nativeHandles', 'beginExternal', 'endExternal', 'lastCompletedGpuTime',
+  'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
+  'isYUpInFramebuffer', 'isYUpInNDC', 'isClipDepthZeroToOne',
+  'clipSpaceCorrMatrix', 'isTextureFormatSupported', 'isFeatureSupported',
+  'resourceLimit', 'driverInfo', 'statistics',
+  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
+  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
+  'setPipelineCacheData', 'simulateTextureUpload', 'simulateTextureCopy',
+  'simulateTextureGenMips'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QRhiNull that Python can read are
+  attributes, 2 in all: 'nativeHandlesStruct', 'currentSwapChain'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,17 +104,8 @@ class QRhiNull(QRhiImplementation):
     QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
     whose class cannot be named here.
   - Qt's 'QRhi::FrameOpResult QRhiNull::beginOffscreenFrame(QRhiCommandBuffer
-    **cb, QRhi::BeginFrameFlags flags)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QRhiNull::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)': names
-    'QRhiCommandBuffer::DynamicOffset', which has no cute class yet.
-  - Qt's 'void QRhiNull::setVertexInput(QRhiCommandBuffer *cb, int
-    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
-    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
-    QRhiCommandBuffer::IndexFormat indexFormat)': names
-    'QRhiCommandBuffer::VertexInput', which has no cute class yet.
+    **cb, QRhi::BeginFrameFlags flags)': names the enum
+    'QRhi::BeginFrameFlag', whose class cannot be named here.
 
   What to expect
   --------------
@@ -483,6 +477,157 @@ class QRhiNull(QRhiImplementation):
           'ritual_own_ZN8QRhiNull19setGraphicsPipelineEP17QRhiCommandBuffer'
           'P20QRhiGraphicsPipeline')
     self.uglySide.call(ritual, self._addressOf(cb), self._addressOf(ps))
+
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, int)
+  @overload(QRhiCommandBuffer, QRhiShaderResourceBindings, int, NoneType)
+  @overload(QRhiCommandBuffer, NoneType, int, int)
+  @overload(QRhiCommandBuffer, NoneType, int, NoneType)
+  @overload(NoneType, QRhiShaderResourceBindings, int, int)
+  @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
+  @overload(NoneType, NoneType, int, int)
+  @overload(NoneType, NoneType, int, NoneType)
+  def setShaderResources(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      srb: Optional[QRhiShaderResourceBindings],
+      dynamicOffsetCount: int,
+      dynamicOffsets: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiNull::setShaderResources(QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhinull.html#setShaderResources
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dynamicOffsetCount : int
+      Passed on as it is.
+
+    dynamicOffsets : Optional[int]
+      The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QRhiNull::setShaderResources(QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+    ritual = (
+        'ritual_ZN8QRhiNull18setShaderResourcesEP17QRhiCommandBufferP26QRhi'
+        'ShaderResourceBindingsiPKSt4pairIijE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8QRhiNull18setShaderResourcesEP17QRhiCommandBufferP'
+          '26QRhiShaderResourceBindingsiPKSt4pairIijE')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
+        dynamicOffsets,
+    )
+
+  @overload(
+      QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, int, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      QRhiCommandBuffer, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, int, NoneType, int, QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, QRhiBuffer, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  @overload(
+      NoneType, int, int, NoneType, NoneType, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  def setVertexInput(
+      self,
+      cb: Optional[QRhiCommandBuffer],
+      startBinding: int,
+      bindingCount: int,
+      bindings: Optional[int],
+      indexBuf: Optional[QRhiBuffer],
+      indexOffset: int,
+      indexFormat: QRhiCommandBuffer.IndexFormat,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiNull::setVertexInput(QRhiCommandBuffer *cb, int
+    startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
+    *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhinull.html#setVertexInput
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    startBinding : int
+      Passed on as it is.
+
+    bindingCount : int
+      Passed on as it is.
+
+    bindings : Optional[int]
+      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    indexOffset : int
+      Passed on as it is.
+
+    indexFormat : QRhiCommandBuffer.IndexFormat
+      Passed on as its number.
+    """
+    #  void QRhiNull::setVertexInput(QRhiCommandBuffer *cb, int startBinding,
+    #      int bindingCount, const QRhiCommandBuffer::VertexInput *bindings,
+    #      QRhiBuffer *indexBuf, quint32 indexOffset,
+    #      QRhiCommandBuffer::IndexFormat indexFormat)
+    ritual = (
+        'ritual_ZN8QRhiNull14setVertexInputEP17QRhiCommandBufferiiPKSt4pair'
+        'IP10QRhiBufferjES4_jNS0_11IndexFormatE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8QRhiNull14setVertexInputEP17QRhiCommandBufferiiPKS'
+          't4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(cb), startBinding, bindingCount, bindings,
+        self._addressOf(indexBuf), indexOffset, indexFormat.value,
+    )
 
   @overload(QRhiCommandBuffer, QRhiViewport)
   @overload(NoneType, QRhiViewport)

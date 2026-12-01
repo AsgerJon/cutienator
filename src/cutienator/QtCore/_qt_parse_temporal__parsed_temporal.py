@@ -13,6 +13,7 @@ QtParseTemporal::ParsedTemporal binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -57,9 +58,9 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   Every function of Qt's QtParseTemporal::ParsedTemporal that has a ritual
   and that Python can call so far, 2 names in all: 'date', 'time'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QtParseTemporal::ParsedTemporal that Python can read are attributes, 7 in
+  QtParseTemporal::ParsedTemporal that Python can read are attributes, 8 in
   all: 'millis', 'second', 'minute', 'hour', 'dayOfWeek', 'dayOfMonth',
-  'month'; see the section 'NAMESPACE'.
+  'month', 'year'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +68,9 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   - Qt's 'QtParseTemporal::ParsedTemporal::~ParsedTemporal()': the
     destructor: Python removes its C++ QtParseTemporal::ParsedTemporal by it,
     and has no other use for it.
+  - Qt's 'writes the data member std::optional<int>
+    QtParseTemporal::ParsedTemporal::year': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -116,6 +120,7 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   dayOfWeek = Field()
   dayOfMonth = Field()
   month = Field()
+  year = Field()
 
   #  Virtual Variables
 
@@ -192,6 +197,22 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
     return self.uglySide.call(
         'ritual_get_15QtParseTemporal14ParsedTemporal5month',
     )
+
+  @year.GET
+  def _getYear(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<int>
+    QtParseTemporal::ParsedTemporal::year'.
+    """
+    #  reads the data member std::optional<int>
+    #      QtParseTemporal::ParsedTemporal::year
+    address = self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal4year',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   @overload(QCalendar)
   @overload(QCalendar, QDate)

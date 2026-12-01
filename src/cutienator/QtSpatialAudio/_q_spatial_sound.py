@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -48,7 +49,7 @@ class QSpatialSound(QObject):
   -----------
 
   Every function of Qt's QSpatialSound that has a ritual and that Python can
-  call so far, 48 names in all: 'metaObject', 'tr', 'setSource', 'source',
+  call so far, 49 names in all: 'metaObject', 'tr', 'setSource', 'source',
   'loops', 'setLoops', 'autoPlay', 'setAutoPlay', 'setPosition', 'position',
   'setRotation', 'rotation', 'setVolume', 'volume', 'setDistanceModel',
   'distanceModel', 'setSize', 'size', 'setDistanceCutoff', 'distanceCutoff',
@@ -60,8 +61,9 @@ class QSpatialSound(QObject):
   'distanceModelChanged', 'sizeChanged', 'distanceCutoffChanged',
   'manualAttenuationChanged', 'occlusionIntensityChanged',
   'directivityChanged', 'directivityOrderChanged', 'nearFieldGainChanged',
-  'play', 'pause', 'stop'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'play', 'pause', 'stop', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QSpatialSound that Python can read
+  are attributes, 1 in all: 'unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,12 +74,10 @@ class QSpatialSound(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSpatialSound::~QSpatialSound()': the destructor: Python never
     removes a C++ QSpatialSound.
-  - Qt's 'QSpatialSoundPrivate *QSpatialSound::d_func()': gives
-    'QSpatialSoundPrivate', which has no cute class yet.
-  - Qt's 'const QSpatialSoundPrivate *QSpatialSound::d_func() const': gives
-    'QSpatialSoundPrivate', which has no cute class yet.
-  - Qt's 'reads the data member void * QSpatialSound::unused': gives 'void',
-    which has no cute class yet.
+  - Qt's 'const QSpatialSoundPrivate *QSpatialSound::d_func() const': takes
+    in Python what 'QSpatialSoundPrivate *QSpatialSound::d_func()' takes.
+  - Qt's 'writes the data member void * QSpatialSound::unused': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -176,6 +176,15 @@ class QSpatialSound(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSpatialSound'
+  #  The signals Qt declares in QSpatialSound, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'loopsChanged', 'autoPlayChanged', 'positionChanged',
+      'rotationChanged', 'volumeChanged', 'distanceModelChanged',
+      'sizeChanged', 'distanceCutoffChanged', 'manualAttenuationChanged',
+      'occlusionIntensityChanged', 'directivityChanged',
+      'directivityOrderChanged', 'nearFieldGainChanged',
+  )
 
   #  A C++ QSpatialSound Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -187,12 +196,26 @@ class QSpatialSound(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpatialSound, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unused.GET
+  def _getUnused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSpatialSound::unused'.
+    """
+    #  reads the data member void * QSpatialSound::unused
+    return self.uglySide.call('ritual_get_13QSpatialSound6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -871,3 +894,19 @@ class QSpatialSound(QObject):
     """
     #  void QSpatialSound::stop()
     self.uglySide.call('ritual_ZN13QSpatialSound4stopEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QSpatialSoundPrivate *QSpatialSound::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspatialsound.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QSpatialSoundPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QSpatialSoundPrivate *QSpatialSound::d_func()
+    return self.uglySide.call('ritual_ZN13QSpatialSound6d_funcEv')

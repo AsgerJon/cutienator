@@ -7,6 +7,11 @@
 //  last arguments from Qt's own defaults, left out of the ritual: the
 //  Cute class stacks them as overloads. 'next' is pure virtual, so it
 //  has no 'own_' ritual.
+//  Edited by hand on 2026-11-30 (the hand fix): the rituals the cute class
+//  calls that this file lacked are added at its end, under the heading of
+//  that day: written by dev_tooling.RitualGenerator, with its probe compiled
+//  as the summon compiles the file, which its probe of every part at once
+//  refused.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
@@ -73,4 +78,14 @@ bool ritual_take_QV4_OwnPropertyKeyIterator(
     const char *key,
     void *call) {
   return static_cast<CuteQV4_OwnPropertyKeyIterator *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
+//  of the classes its probe refused): the rituals the cute class
+//  calls that this file did not have yet.
+
+//  QV4::OwnPropertyKeyIterator::OwnPropertyKeyIterator()
+extern "C" Q_DECL_EXPORT
+QV4::OwnPropertyKeyIterator *ritual_ZN3QV422OwnPropertyKeyIteratorC1Ev() {
+  return new CuteQV4_OwnPropertyKeyIterator();
 }

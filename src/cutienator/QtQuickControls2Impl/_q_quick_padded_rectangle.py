@@ -146,6 +146,12 @@ class QQuickPaddedRectangle(QQuickRectangle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPaddedRectangle'
+  #  The signals Qt declares in QQuickPaddedRectangle, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'paddingChanged', 'topPaddingChanged', 'leftPaddingChanged',
+      'rightPaddingChanged', 'bottomPaddingChanged',
+  )
 
   #  What C++ makes a QQuickPaddedRectangle of, unasked, where a
   #  QQuickPaddedRectangle is taken: the one argument of each constructor Qt

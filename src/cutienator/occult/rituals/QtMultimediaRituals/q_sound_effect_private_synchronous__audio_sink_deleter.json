@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtMulti",
+    "media/6.12.0/QtMultimedia/private/qsoundeffectsynchronous_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK30QSoundEffectPrivateSynchronous16AudioSinkDeleterclEP10QAudioSink": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC1Ev": [
+      "address"
+    ]
+  }
+}

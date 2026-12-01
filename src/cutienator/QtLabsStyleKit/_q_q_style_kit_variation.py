@@ -133,6 +133,9 @@ class QQStyleKitVariation(QQStyleKitControls):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitVariation'
+  #  The signals Qt declares in QQStyleKitVariation, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('nameChanged',)
 
   #  Fallback Variables
 

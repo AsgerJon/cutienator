@@ -13,6 +13,7 @@ qdesigner_internal::ActionEditor binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -26,11 +27,11 @@ from ..QtWidgets import QWidget
 from . import qdesigner_internal, QDesignerActionEditorInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QItemSelection, QMetaObject
   from ..QtGui import QAction, QContextMenuEvent
-  from ..QtWidgets import QMenu
+  from ..QtWidgets import QMenu, QToolButton
   from . import QDesignerFormEditorInterface, QDesignerFormWindowInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -61,11 +62,11 @@ class ActionEditor(QDesignerActionEditorInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::ActionEditor that has a ritual
-  and that Python can call so far, 39 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 40 names in all: 'metaObject', 'tr',
   'formWindow', 'setFormWindow', 'core', 'actionNew', 'actionDelete',
   'filter', 'manageAction', 'unmanageAction', 'objectNamingMode',
-  'setObjectNamingMode', 'actionTextToName', 'setFilter',
-  'mainContainerChanged', 'clearSelection', 'selectAction',
+  'setObjectNamingMode', 'actionTextToName', 'createConfigureMenuButton',
+  'setFilter', 'mainContainerChanged', 'clearSelection', 'selectAction',
   'slotCurrentItemChanged', 'slotSelectionChanged', 'editAction',
   'editCurrentAction', 'navigateToSlotCurrentAction', 'slotActionChanged',
   'slotNewAction', 'slotDelete', 'resourceImageDropped',
@@ -90,10 +91,6 @@ class ActionEditor(QDesignerActionEditorInterface):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::ActionEditor::~ActionEditor()': the destructor:
     Python never removes a C++ qdesigner_internal::ActionEditor.
-  - Qt's 'QToolButton
-    *qdesigner_internal::ActionEditor::createConfigureMenuButton(const
-    QString &t, QMenu **ptrToMenu)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -114,9 +111,6 @@ class ActionEditor(QDesignerActionEditorInterface):
   - Qt tells when it has removed the C++ qdesigner_internal::ActionEditor.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::ActionEditor that has no cute
-    function yet, 'createConfigureMenuButton', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +243,52 @@ class ActionEditor(QDesignerActionEditorInterface):
         text, prefix,
     )
 
+  @staticmethod
+  @overload(str, object)
+  def createConfigureMenuButton(
+      t: str,
+      ptrToMenu: object,
+  ) -> Optional[QToolButton]:
+    """
+    Calls Qt's 'QToolButton
+    *qdesigner_internal::ActionEditor::createConfigureMenuButton(const
+    QString &t, QMenu **ptrToMenu)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-actioneditor.html
+
+    Parameters
+    ----------
+
+    t : str
+      Passed on as it is: a QString is made of it for the call.
+
+    ptrToMenu : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Optional[QToolButton]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QToolButton
+    #      *qdesigner_internal::ActionEditor::createConfigureMenuButton(const
+    #      QString &t, QMenu **ptrToMenu)
+    ptrToMenu = CuteMixin._memoryOf(ptrToMenu, ctypes.c_void_p, True)
+    address = Rituals.call(
+        'ritual_ZN18qdesigner_internal12ActionEditor25createConfigureMenuBu'
+        'ttonERK7QStringPP5QMenu',
+        t, ptrToMenu[0],
+    )
+    from ..QtWidgets import QToolButton
+    return QToolButton._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +296,9 @@ class ActionEditor(QDesignerActionEditorInterface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ActionEditor'
+  #  The signals Qt declares in qdesigner_internal::ActionEditor, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('itemActivated', 'contextMenuRequested')
 
   #  A C++ qdesigner_internal::ActionEditor Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -1665,18 +1708,3 @@ class ActionEditor(QDesignerActionEditorInterface):
         'ritual_ZN18qdesigner_internal12ActionEditor21updateViewModeActions'
         'Ev',
     )
-
-  @staticmethod
-  def createConfigureMenuButton(*__, **_) -> Never:
-    """
-    Qt's 'QToolButton
-    *qdesigner_internal::ActionEditor::createConfigureMenuButton(const
-    QString &t, QMenu **ptrToMenu)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ActionEditor.createConfigureMenuButton' has no "
-        "cute function yet. Qt's 'QToolButton "
-        "*qdesigner_internal::ActionEditor::createConfigureMenuButton(const "
-        "QString &t, QMenu **ptrToMenu)': takes a type Python has no way to "
-        "hand over yet.")

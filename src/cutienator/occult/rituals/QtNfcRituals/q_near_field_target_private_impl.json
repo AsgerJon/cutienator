@@ -27,6 +27,62 @@
     ],
     "ritual_ZN27QNearFieldTargetPrivateImpl16readNdefMessagesEv": [
       "address", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl17writeNdefMessagesERK5QListI12QNdefMessageE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl14onDisconnectedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl13onInvalidatedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl18onRequestCompletedERKN16QNearFieldTarget9RequestIdENS0_5ErrorERK8QVariant": [
+      "nothing", "address", "address", "int", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl17onNdefMessageReadERK12QNdefMessage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl17disconnectRequestEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl18sendCommandRequestERKN16QNearFieldTarget9RequestIdERK10QByteArray": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl23readNdefMessagesRequestERKN16QNearFieldTarget9RequestIdE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl24writeNdefMessagesRequestERKN16QNearFieldTarget9RequestIdERK5QListI12QNdefMessageE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl10targetLostEP23QNearFieldTargetPrivate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QNearFieldTargetPrivateImpl5m_uid": ["address", "address"],
+    "ritual_get_27QNearFieldTargetPrivateImpl15m_accessMethods": [
+      "int", "address"
+    ],
+    "ritual_set_27QNearFieldTargetPrivateImpl15m_accessMethods": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QNearFieldTargetPrivateImpl16m_maxInputLength": [
+      "int", "address"
+    ],
+    "ritual_set_27QNearFieldTargetPrivateImpl16m_maxInputLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QNearFieldTargetPrivateImpl11m_connected": [
+      "bool", "address"
+    ],
+    "ritual_set_27QNearFieldTargetPrivateImpl11m_connected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QNearFieldTargetPrivateImpl9m_isValid": ["bool", "address"],
+    "ritual_set_27QNearFieldTargetPrivateImpl9m_isValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_take_QNearFieldTargetPrivateImpl": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

@@ -7,15 +7,19 @@ QHttpHeaderRangeSpec binding of the Qt C++
 #  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -38,7 +42,9 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHttpHeaderRangeSpec that has a ritual and that
   Python can call so far, 4 names in all: 'isValid', '__rlshift__', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QHttpHeaderRangeSpec that Python can read are attributes, 2
+  in all: 'start', 'end'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +52,12 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpHeaderRangeSpec::~QHttpHeaderRangeSpec()': the destructor:
     Python removes its C++ QHttpHeaderRangeSpec by it, and has no other use
     for it.
+  - Qt's 'writes the data member std::optional<qint64>
+    QHttpHeaderRangeSpec::start': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member std::optional<qint64>
+    QHttpHeaderRangeSpec::end': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -83,12 +95,45 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpHeaderRangeSpec, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  start = Field()
+  end = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @start.GET
+  def _getStart(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<qint64>
+    QHttpHeaderRangeSpec::start'.
+    """
+    #  reads the data member std::optional<qint64>
+    #      QHttpHeaderRangeSpec::start
+    address = self.uglySide.call('ritual_get_20QHttpHeaderRangeSpec5start')
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
+
+  @end.GET
+  def _getEnd(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<qint64> QHttpHeaderRangeSpec::end'.
+    """
+    #  reads the data member std::optional<qint64> QHttpHeaderRangeSpec::end
+    address = self.uglySide.call('ritual_get_20QHttpHeaderRangeSpec3end')
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   def isValid(self) -> bool:
     """

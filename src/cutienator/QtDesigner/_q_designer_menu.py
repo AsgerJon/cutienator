@@ -17,15 +17,16 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtWidgets import QMenu, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect
   from ..QtGui import QAction, QActionEvent, QContextMenuEvent
@@ -71,7 +72,7 @@ class QDesignerMenu(QMenu):
   -----------
 
   Every function of Qt's QDesignerMenu that has a ritual and that Python can
-  call so far, 63 names in all: 'metaObject', 'tr', 'handleEvent',
+  call so far, 65 names in all: 'metaObject', 'tr', 'handleEvent',
   'deactivateMenu', 'formWindow', 'actionProvider', 'parentMenu',
   'parentMenuBar', 'setVisible', 'adjustSpecialActions',
   'createRealMenuAction', 'removeRealMenu', 'drawSelection', 'dragging',
@@ -84,17 +85,17 @@ class QDesignerMenu(QMenu):
   'handleMousePressEvent', 'handleMouseReleaseEvent', 'handleMouseMoveEvent',
   'handleContextMenuEvent', 'handleKeyPressEvent', 'startDrag',
   'adjustIndicator', 'findAction', 'currentAction', 'realActionCount',
-  'showSubMenu', 'enterEditMode', 'showLineEdit', 'createAction',
-  'findOrCreateSubMenu', 'safeActionAt', 'safeMenuAction', 'swap',
-  'hideSubMenu', 'canCreateSubMenu', 'findRootMenu', 'findActivatedMenu',
-  'subMenuPixmapRect', 'hasSubMenuPixmap', 'selectCurrentAction',
-  'hideSubMenuOnCursorKey', 'showSubMenuOnCursorKey'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QDesignerMenu
-  that Python can read are attributes, 11 in all: 'm_subMenuPixmap',
-  'm_startPosition', 'm_currentIndex', 'm_addItem', 'm_addSeparator',
-  'm_showSubMenuTimer', 'm_deactivateWindowTimer', 'm_adjustSizeTimer',
-  'm_editor', 'm_dragging', 'm_lastSubMenuIndex'; see the section
-  'NAMESPACE'.
+  'checkAction', 'showSubMenu', 'enterEditMode', 'leaveEditMode',
+  'showLineEdit', 'createAction', 'findOrCreateSubMenu', 'safeActionAt',
+  'safeMenuAction', 'swap', 'hideSubMenu', 'canCreateSubMenu',
+  'findRootMenu', 'findActivatedMenu', 'subMenuPixmapRect',
+  'hasSubMenuPixmap', 'selectCurrentAction', 'hideSubMenuOnCursorKey',
+  'showSubMenuOnCursorKey'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QDesignerMenu that Python can read are
+  attributes, 11 in all: 'm_subMenuPixmap', 'm_startPosition',
+  'm_currentIndex', 'm_addItem', 'm_addSeparator', 'm_showSubMenuTimer',
+  'm_deactivateWindowTimer', 'm_adjustSizeTimer', 'm_editor', 'm_dragging',
+  'm_lastSubMenuIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,11 +106,6 @@ class QDesignerMenu(QMenu):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerMenu::~QDesignerMenu()': the destructor: Python never
     removes a C++ QDesignerMenu.
-  - Qt's 'ActionDragCheck QDesignerMenu::checkAction(QAction *action) const':
-    gives the enum 'QDesignerMenu::ActionDragCheck', whose class cannot be
-    named here.
-  - Qt's 'void QDesignerMenu::leaveEditMode(LeaveEditMode mode)': names the
-    enum 'QDesignerMenu::LeaveEditMode', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -130,10 +126,29 @@ class QDesignerMenu(QMenu):
   - Qt tells when it has removed the C++ QDesignerMenu. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDesignerMenu that has no cute function yet,
-    'checkAction', 'leaveEditMode', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
+
+  #  The enums Qt writes inside QDesignerMenu, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class ActionDragCheck(CuteNum):
+    """
+    The enum 'QDesignerMenu::ActionDragCheck' of Qt, with the 3 names Qt
+    gives in it.
+    """
+
+    NoActionDrag = Kee[int](0)
+    ActionDragOnSubMenu = Kee[int](1)
+    AcceptActionDrag = Kee[int](2)
+
+  class LeaveEditMode(CuteNum):
+    """
+    The enum 'QDesignerMenu::LeaveEditMode' of Qt, with the 2 names Qt gives
+    in it.
+    """
+
+    Default = Kee[int](0)
+    ForceAccept = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,6 +522,36 @@ class QDesignerMenu(QMenu):
     """
     #  int QDesignerMenu::realActionCount() const
     return self.uglySide.call('ritual_ZNK13QDesignerMenu15realActionCountEv')
+
+  @overload(QAction)
+  @overload(NoneType)
+  def checkAction(self, action: Optional[QAction]) -> ActionDragCheck:
+    """
+    Calls Qt's 'ActionDragCheck QDesignerMenu::checkAction(QAction *action)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdesignermenu.html#checkAction
+
+    Parameters
+    ----------
+
+    action : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    ActionDragCheck
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ActionDragCheck(number)'
+      gives.
+    """
+    #  ActionDragCheck QDesignerMenu::checkAction(QAction *action) const
+    return QDesignerMenu.ActionDragCheck(self.uglySide.call(
+        'ritual_ZNK13QDesignerMenu11checkActionEP7QAction',
+        self._addressOf(action),
+    ))
 
   @overload(int)
   def safeActionAt(self, index: int) -> Optional[QAction]:
@@ -1569,6 +1614,25 @@ class QDesignerMenu(QMenu):
     #  void QDesignerMenu::enterEditMode()
     self.uglySide.call('ritual_ZN13QDesignerMenu13enterEditModeEv')
 
+  @overload(LeaveEditMode)
+  def leaveEditMode(self, mode: LeaveEditMode) -> None:
+    """
+    Calls Qt's 'void QDesignerMenu::leaveEditMode(LeaveEditMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdesignermenu.html#leaveEditMode
+
+    Parameters
+    ----------
+
+    mode : LeaveEditMode
+      Passed on as its number.
+    """
+    #  void QDesignerMenu::leaveEditMode(LeaveEditMode mode)
+    self.uglySide.call(
+        'ritual_ZN13QDesignerMenu13leaveEditModeENS_13LeaveEditModeE',
+        mode.value,
+    )
+
   def showLineEdit(self) -> None:
     """
     Calls Qt's 'void QDesignerMenu::showLineEdit()'.
@@ -1711,27 +1775,3 @@ class QDesignerMenu(QMenu):
     return self.uglySide.call(
         'ritual_ZN13QDesignerMenu22showSubMenuOnCursorKeyEv',
     )
-
-  @staticmethod
-  def checkAction(*__, **_) -> Never:
-    """
-    Qt's 'ActionDragCheck QDesignerMenu::checkAction(QAction *action) const':
-    gives the enum 'QDesignerMenu::ActionDragCheck', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QDesignerMenu.checkAction' has no cute function yet. Qt's "
-        "'ActionDragCheck QDesignerMenu::checkAction(QAction *action) "
-        "const': gives the enum 'QDesignerMenu::ActionDragCheck', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def leaveEditMode(*__, **_) -> Never:
-    """
-    Qt's 'void QDesignerMenu::leaveEditMode(LeaveEditMode mode)': names the
-    enum 'QDesignerMenu::LeaveEditMode', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QDesignerMenu.leaveEditMode' has no cute function yet. Qt's 'void "
-        "QDesignerMenu::leaveEditMode(LeaveEditMode mode)': names the enum "
-        "'QDesignerMenu::LeaveEditMode', whose class cannot be named here.")

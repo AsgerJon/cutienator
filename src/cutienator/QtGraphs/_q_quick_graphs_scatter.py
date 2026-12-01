@@ -27,7 +27,7 @@ from ..QtQuick import QQuickItem
 from . import QtGraphs3D, QAbstract3DAxis, QQuickGraphsItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QColor, QVector3D
@@ -63,8 +63,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   -----------
 
   Every function of Qt's QQuickGraphsScatter that has a ritual and that
-  Python can call so far, 83 names in all: 'metaObject', 'tr', 'setAxisX',
-  'axisX', 'setAxisY', 'axisY', 'setAxisZ', 'axisZ', 'clearSelection',
+  Python can call so far, 98 names in all: 'metaObject', 'tr', 'setAxisX',
+  'axisX', 'setAxisY', 'axisY', 'setAxisZ', 'axisZ', 'appendSeriesFunc',
+  'countSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'clearSelection',
   'addSeries', 'removeSeries', 'scatterSeriesList', 'selectedSeries',
   'setSelectedItem', 'invalidSelectionIndex', 'setSelectionMode',
   'hasSelectedItemChanged', 'setSelectedItemChanged', 'hasItemChanged',
@@ -80,24 +81,31 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   'componentComplete', 'doPicking', 'doRayPicking', 'updateShadowQuality',
   'updateLightStrength', 'startRecordingRemovesAndInserts',
   'getSeriesMultiAxis', 'connectSeries', 'disconnectSeries', 'getItemIndex',
-  'selectedItemPosition', 'updateItemMaterial', 'updateMaterialProperties',
-  'createTexture', 'createSeriesRoot', 'createDataItem', 'fixMeshFileName',
-  'getMeshFileName', 'deleteDataItem', 'recreateDataItems', 'sizeDifference',
-  'handleSeriesChanged', 'selectedItemInSeries', 'isDotPositionInAxisRange',
-  'calculatePointScaleSize', 'updatePointScaleSize', 'calculatePolarXZ',
-  'handleSplineChanged', 'selected', 'setSelected', 'clearSelectionModel',
-  'clearAllSelectionInstanced', 'handleItemLabelVisibleChangedBySender',
-  'optimizationChanged', 'updateGraph', 'synchData',
-  'handleOptimizationHintChange', 'handleSeriesVisibilityChangedBySender',
-  'cameraRotationChanged'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQuickGraphsScatter that Python can
-  read are attributes, 19 in all: 'm_changeTracker', 'm_changedItems',
-  'm_recordInsertsAndRemoves', 'm_maxItemSize', 'm_defaultMinSize',
-  'm_defaultMaxSize', 'm_itemScaler', 'm_pointScale',
-  'm_indicatorScaleAdjustment', 'm_rangeGradientYHelper', 'm_polarGraph',
-  'm_selectedGradientPos', 'm_selectedItem', 'm_selectedItemSeries',
-  'm_selected', 'm_previousSelected', 'm_optimizationChanged',
-  'm_dotSizedScale', 'm_selectedSeriesColor'; see the section 'NAMESPACE'.
+  'selectedItemPosition', 'updateMaterialReference',
+  'updateInstancedMaterialProperties', 'updateItemMaterial',
+  'updateMaterialProperties', 'createTexture', 'createSeriesRoot',
+  'createDataItem', 'removeDataItems', 'fixMeshFileName', 'getMeshFileName',
+  'deleteDataItem', 'recreateDataItems', 'addPointsToScatterModel',
+  'sizeDifference', 'handleSeriesChanged', 'selectedItemInSeries',
+  'isDotPositionInAxisRange', 'calculatePointScaleSize',
+  'updatePointScaleSize', 'calculatePolarXZ', 'updateSpline',
+  'createSplineModel', 'handleSplineChanged',
+  'generatePointsForScatterModel', 'updateScatterGraphItemPositions',
+  'updateScatterGraphItemVisuals', 'selected', 'setSelected',
+  'clearSelectionModel', 'clearAllSelectionInstanced',
+  'handleItemLabelVisibleChangedBySender', 'optimizationChanged',
+  'updateGraph', 'synchData', 'handleOptimizationHintChange',
+  'handleSeriesVisibilityChangedBySender', 'selectedItemInRange',
+  'findGraphModel', 'cameraRotationChanged'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickGraphsScatter that
+  Python can read are attributes, 21 in all: 'm_changeTracker',
+  'm_changedItems', 'm_insertRemoveRecords', 'm_recordInsertsAndRemoves',
+  'm_maxItemSize', 'm_defaultMinSize', 'm_defaultMaxSize', 'm_itemScaler',
+  'm_pointScale', 'm_indicatorScaleAdjustment', 'm_rangeGradientYHelper',
+  'm_polarGraph', 'm_selectedGradientPos', 'm_selectedItem',
+  'm_selectedItemSeries', 'm_selected', 'm_previousSelected',
+  'm_scatterGraphs', 'm_optimizationChanged', 'm_dotSizedScale',
+  'm_selectedSeriesColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,65 +119,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   - Qt's 'QQmlListProperty<QScatter3DSeries>
     QQuickGraphsScatter::seriesList()': gives a type Python has no way to
     take yet.
-  - Qt's 'void
-    QQuickGraphsScatter::appendSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list, QScatter3DSeries *series)': names
-    'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-  - Qt's 'qsizetype
-    QQuickGraphsScatter::countSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list)': names 'QQmlListProperty<QScatter3DSeries>', which has no cute
-    class yet.
-  - Qt's 'QScatter3DSeries
-    *QQuickGraphsScatter::atSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list, qsizetype index)': names 'QQmlListProperty<QScatter3DSeries>',
-    which has no cute class yet.
-  - Qt's 'void
-    QQuickGraphsScatter::clearSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list)': names 'QQmlListProperty<QScatter3DSeries>', which has no cute
-    class yet.
-  - Qt's 'void QQuickGraphsScatter::updateMaterialReference(ScatterModel
-    *model)': names 'QQuickGraphsScatter::ScatterModel', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuickGraphsScatter::updateInstancedMaterialProperties(ScatterModel
-    *graphModel, const bool isHighlight, QQuick3DTexture *seriesTexture,
-    QQuick3DTexture *highlightTexture, const bool transparency)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-  - Qt's 'void QQuickGraphsScatter::removeDataItems(ScatterModel *graphModel,
-    QtGraphs3D::OptimizationHint optimizationHint)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
   - Qt's 'void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *>
     &items, qsizetype count)': names 'QList<QQuick3DModel *>', which has no
     cute class yet.
-  - Qt's 'void QQuickGraphsScatter::recreateDataItems(const
-    QList<ScatterModel *> &a0)': names
-    'QList<QQuickGraphsScatter::ScatterModel *>', which has no cute class
-    yet.
-  - Qt's 'void QQuickGraphsScatter::addPointsToScatterModel(ScatterModel
-    *graphModel, qsizetype count)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-  - Qt's 'void QQuickGraphsScatter::updateSpline(ScatterModel *model)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-  - Qt's 'void QQuickGraphsScatter::createSplineModel(ScatterModel *model)':
-    names 'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-  - Qt's 'void
-    QQuickGraphsScatter::generatePointsForScatterModel(ScatterModel
-    *series)': names 'QQuickGraphsScatter::ScatterModel', which has no cute
-    class yet.
-  - Qt's 'void
-    QQuickGraphsScatter::updateScatterGraphItemPositions(ScatterModel
-    *graphModel)': names 'QQuickGraphsScatter::ScatterModel', which has no
-    cute class yet.
-  - Qt's 'void
-    QQuickGraphsScatter::updateScatterGraphItemVisuals(ScatterModel
-    *graphModel)': names 'QQuickGraphsScatter::ScatterModel', which has no
-    cute class yet.
-  - Qt's 'bool QQuickGraphsScatter::selectedItemInRange(const ScatterModel
-    *graphModel)': names 'QQuickGraphsScatter::ScatterModel', which has no
-    cute class yet.
-  - Qt's 'ScatterModel *QQuickGraphsScatter::findGraphModel(QScatter3DSeries
-    *series)': gives 'QQuickGraphsScatter::ScatterModel', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
@@ -190,14 +142,6 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   - Qt tells when it has removed the C++ QQuickGraphsScatter. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickGraphsScatter that has no cute function yet,
-    'addPointsToScatterModel', 'appendSeriesFunc', 'atSeriesFunc',
-    'clearSeriesFunc', 'countSeriesFunc', 'createSplineModel',
-    'findGraphModel', 'generatePointsForScatterModel', 'removeDataItems',
-    'selectedItemInRange', 'updateInstancedMaterialProperties',
-    'updateMaterialReference', 'updateScatterGraphItemPositions',
-    'updateScatterGraphItemVisuals', 'updateSpline', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuickGraphsScatter, each a class in here
@@ -441,6 +385,1111 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       drop='ritual_list_drop_QQuickGraphsScatter__ChangeItem',
   )
 
+  class InsertRemoveRecord(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGraphsScatter::InsertRemoveRecord: a plain
+    Python object standing in front of one C++
+    QQuickGraphsScatter::InsertRemoveRecord.
+
+    C++ hands a QQuickGraphsScatter::InsertRemoveRecord around as a copy, so
+    every C++ QQuickGraphsScatter::InsertRemoveRecord behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGraphsScatter::InsertRemoveRecord yet. It can
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsScatter::InsertRemoveRecord that Python can read are
+    attributes, 4 in all: 'm_isInsert', 'm_startIndex', 'm_count',
+    'm_series'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickGraphsScatter::InsertRemoveRecord::~InsertRemoveRecord()':
+      the destructor: Python removes its C++
+      QQuickGraphsScatter::InsertRemoveRecord by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGraphsScatter::InsertRemoveRecord is created at the first
+      use, not by 'QQuickGraphsScatter::InsertRemoveRecord(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGraphsScatter::InsertRemoveRecord back gives
+      a copy the ritual made for Python, in a new cute
+      QQuickGraphsScatter::InsertRemoveRecord.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QAbstract3DSeries = WAIT['QtGraphs:QAbstract3DSeries']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGraphsScatter::InsertRemoveRecord'
+
+    #  Qt's '~QQuickGraphsScatter::InsertRemoveRecord()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQuickGraphsScatter::InsertRemoveRecord behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickGraphsScatter::InsertRemoveRecord, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    m_isInsert = Field()
+    m_startIndex = Field()
+    m_count = Field()
+    m_series = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_isInsert.GET
+    def _getM_isInsert(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickGraphsScatter::InsertRemoveRecord::m_isInsert'.
+      """
+      #  reads the data member bool
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_isInsert
+      return self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter18InsertRemoveRecord10m_isInsert',
+      )
+
+    @m_startIndex.GET
+    def _getM_startIndex(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QQuickGraphsScatter::InsertRemoveRecord::m_startIndex'.
+      """
+      #  reads the data member qsizetype
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_startIndex
+      return self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter18InsertRemoveRecord12m_startInd'
+          'ex',
+      )
+
+    @m_count.GET
+    def _getM_count(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QQuickGraphsScatter::InsertRemoveRecord::m_count'.
+      """
+      #  reads the data member qsizetype
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_count
+      return self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter18InsertRemoveRecord7m_count',
+      )
+
+    @m_series.GET
+    def _getM_series(self) -> Optional[QAbstract3DSeries]:
+      """
+      Reads Qt's data member 'QAbstract3DSeries *
+      QQuickGraphsScatter::InsertRemoveRecord::m_series'.
+      """
+      #  reads the data member QAbstract3DSeries *
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_series
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter18InsertRemoveRecord8m_series',
+      )
+      from . import QAbstract3DSeries
+      return QAbstract3DSeries._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_isInsert.SET
+    def _setM_isInsert(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickGraphsScatter::InsertRemoveRecord::m_isInsert'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_isInsert', value, bool)
+      #  writes the data member bool
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_isInsert
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter18InsertRemoveRecord10m_isInsert',
+          value,
+      )
+
+    @m_startIndex.SET
+    def _setM_startIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QQuickGraphsScatter::InsertRemoveRecord::m_startIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_startIndex', value, int)
+      #  writes the data member qsizetype
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_startIndex
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter18InsertRemoveRecord12m_startInd'
+          'ex',
+          value,
+      )
+
+    @m_count.SET
+    def _setM_count(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QQuickGraphsScatter::InsertRemoveRecord::m_count'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_count', value, int)
+      #  writes the data member qsizetype
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_count
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter18InsertRemoveRecord7m_count',
+          value,
+      )
+
+    @m_series.SET
+    def _setM_series(self, value: QAbstract3DSeries) -> None:
+      """
+      Writes Qt's data member 'QAbstract3DSeries *
+      QQuickGraphsScatter::InsertRemoveRecord::m_series'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QAbstract3DSeries
+      if not isinstance(value, (QAbstract3DSeries, NoneType)):
+        raise TypeException('m_series', value, QAbstract3DSeries, NoneType)
+      #  writes the data member QAbstract3DSeries *
+      #      QQuickGraphsScatter::InsertRemoveRecord::m_series
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter18InsertRemoveRecord8m_series',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> InsertRemoveRecord:
+      """
+      Gives a new QQuickGraphsScatter::InsertRemoveRecord made by Qt's copy
+      constructor: a C++ QQuickGraphsScatter::InsertRemoveRecord of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickGraphsScatter.InsertRemoveRecord(self)
+
+    def __deepcopy__(self, memo: dict) -> InsertRemoveRecord:
+      """As '__copy__': C++ copies a QQuickGraphsScatter::InsertRemoveRecord whole."""
+      return QQuickGraphsScatter.InsertRemoveRecord(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::InsertRemoveRecord::InsertRemoveRecord()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-insertremoverecord.html
+      """
+      #  QQuickGraphsScatter::InsertRemoveRecord::InsertRemoveRecord()
+      self._noteCreation(
+          QQuickGraphsScatter.InsertRemoveRecord, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1Ev',
+          ))
+
+    @overload(bool, int, int, QAbstract3DSeries)
+    @overload(bool, int, int, NoneType)
+    def __init__(
+        self,
+        isInsert: bool,
+        startIndex: int,
+        count: int,
+        series: Optional[QAbstract3DSeries],
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::InsertRemoveRecord::InsertRemoveRecord(bool
+      isInsert, qsizetype startIndex, qsizetype count, QAbstract3DSeries
+      *series)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-insertremoverecord.html
+
+      Parameters
+      ----------
+
+      isInsert : bool
+        Passed on as it is.
+
+      startIndex : int
+        Passed on as it is.
+
+      count : int
+        Passed on as it is.
+
+      series : Optional[QAbstract3DSeries]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  QQuickGraphsScatter::InsertRemoveRecord::InsertRemoveRecord(bool
+      #      isInsert, qsizetype startIndex, qsizetype count,
+      #      QAbstract3DSeries *series)
+      self._noteCreation(
+          QQuickGraphsScatter.InsertRemoveRecord, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1EbxxP17Q'
+              'Abstract3DSeries',
+              isInsert, startIndex, count, self._addressOf(series),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickGraphsScatter.InsertRemoveRecord,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::InsertRemoveRecord::InsertRemoveRecord(const
+      QQuickGraphsScatter::InsertRemoveRecord &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-insertremoverecord.html
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsScatter.InsertRemoveRecord
+        Passed on as a value: Qt reads the C++
+        QQuickGraphsScatter::InsertRemoveRecord, which stays Python's own.
+      """
+      #  QQuickGraphsScatter::InsertRemoveRecord::InsertRemoveRecord(const
+      #      QQuickGraphsScatter::InsertRemoveRecord &other)
+      self._noteCreation(
+          QQuickGraphsScatter.InsertRemoveRecord, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsScatter::InsertRemoveRecord>': the list of
+  #  QQuickGraphsScatter::InsertRemoveRecord, which
+  #  'QList[InsertRemoveRecord]' gives. It is made here, so that there is one
+  #  as soon as there can be a QQuickGraphsScatter::InsertRemoveRecord.
+  QList.createKind(
+      InsertRemoveRecord, 'value',
+      make='ritual_list_make_QQuickGraphsScatter__InsertRemoveRecord',
+      add='ritual_list_add_QQuickGraphsScatter__InsertRemoveRecord',
+      size='ritual_list_size_QQuickGraphsScatter__InsertRemoveRecord',
+      at='ritual_list_at_QQuickGraphsScatter__InsertRemoveRecord',
+      drop='ritual_list_drop_QQuickGraphsScatter__InsertRemoveRecord',
+  )
+
+  class ScatterModel(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGraphsScatter::ScatterModel: a plain Python
+    object standing in front of one C++ QQuickGraphsScatter::ScatterModel.
+
+    C++ hands a QQuickGraphsScatter::ScatterModel around as a copy, so every
+    C++ QQuickGraphsScatter::ScatterModel behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGraphsScatter::ScatterModel yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsScatter::ScatterModel that Python can read are attributes, 10
+    in all: 'dataItems', 'seriesTexture', 'highlightTexture', 'series',
+    'baseRef', 'selectionRef', 'instancing', 'instancingRootItem',
+    'selectionIndicator', 'splineModel'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickGraphsScatter::ScatterModel::~ScatterModel()': the
+      destructor: Python removes its C++ QQuickGraphsScatter::ScatterModel by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGraphsScatter::ScatterModel is created at the first use,
+      not by 'QQuickGraphsScatter::ScatterModel(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGraphsScatter::ScatterModel back gives a copy
+      the ritual made for Python, in a new cute
+      QQuickGraphsScatter::ScatterModel.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGraphsScatter::ScatterModel'
+
+    #  Qt's '~QQuickGraphsScatter::ScatterModel()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuickGraphsScatter::ScatterModel
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN19QQuickGraphsScatter12ScatterModelD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickGraphsScatter::ScatterModel, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    dataItems = Field()
+    seriesTexture = Field()
+    highlightTexture = Field()
+    series = Field()
+    baseRef = Field()
+    selectionRef = Field()
+    instancing = Field()
+    instancingRootItem = Field()
+    selectionIndicator = Field()
+    splineModel = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @dataItems.GET
+    def _getDataItems(self) -> QList[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QList<QQuick3DModel *>
+      QQuickGraphsScatter::ScatterModel::dataItems' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickGraphsScatter::ScatterModel. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QQuick3DModel *>
+      #      QQuickGraphsScatter::ScatterModel::dataItems
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel9dataItems',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QList[QQuick3DModel]._cuteInside(address, self)
+
+    @seriesTexture.GET
+    def _getSeriesTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QQuickGraphsScatter::ScatterModel::seriesTexture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QQuickGraphsScatter::ScatterModel::seriesTexture
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel13seriesTexture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    @highlightTexture.GET
+    def _getHighlightTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QQuickGraphsScatter::ScatterModel::highlightTexture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QQuickGraphsScatter::ScatterModel::highlightTexture
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel16highlightTexture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    @series.GET
+    def _getSeries(self) -> Optional[QScatter3DSeries]:
+      """
+      Reads Qt's data member 'QScatter3DSeries *
+      QQuickGraphsScatter::ScatterModel::series'.
+      """
+      #  reads the data member QScatter3DSeries *
+      #      QQuickGraphsScatter::ScatterModel::series
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel6series',
+      )
+      from . import QScatter3DSeries
+      return QScatter3DSeries._cuteAt(address)
+
+    @baseRef.GET
+    def _getBaseRef(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::baseRef'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::baseRef
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel7baseRef',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @selectionRef.GET
+    def _getSelectionRef(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::selectionRef'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::selectionRef
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel12selectionRef',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @instancing.GET
+    def _getInstancing(self) -> Optional[ScatterInstancing]:
+      """
+      Reads Qt's data member 'ScatterInstancing *
+      QQuickGraphsScatter::ScatterModel::instancing'.
+      """
+      #  reads the data member ScatterInstancing *
+      #      QQuickGraphsScatter::ScatterModel::instancing
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel10instancing',
+      )
+      from . import ScatterInstancing
+      return ScatterInstancing._cuteAt(address)
+
+    @instancingRootItem.GET
+    def _getInstancingRootItem(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::instancingRootItem'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::instancingRootItem
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel18instancingRootIt'
+          'em',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @selectionIndicator.GET
+    def _getSelectionIndicator(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::selectionIndicator'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::selectionIndicator
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel18selectionIndicat'
+          'or',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    @splineModel.GET
+    def _getSplineModel(self) -> Optional[QQuick3DModel]:
+      """
+      Reads Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::splineModel'.
+      """
+      #  reads the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::splineModel
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12ScatterModel11splineModel',
+      )
+      from ..QtQuick3D import QQuick3DModel
+      return QQuick3DModel._cuteAt(address)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @dataItems.SET
+    def _setDataItems(self, value: QList[QQuick3DModel]) -> None:
+      """
+      Writes Qt's data member 'QList<QQuick3DModel *>
+      QQuickGraphsScatter::ScatterModel::dataItems'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if isinstance(value, (list, tuple)):
+        value = QList[QQuick3DModel](value)
+      if not isinstance(value, QList[QQuick3DModel]):
+        raise TypeException('dataItems', value, QList[QQuick3DModel])
+      #  writes the data member QList<QQuick3DModel *>
+      #      QQuickGraphsScatter::ScatterModel::dataItems
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel9dataItems',
+          self._valueOf(value),
+      )
+
+    @seriesTexture.SET
+    def _setSeriesTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QQuickGraphsScatter::ScatterModel::seriesTexture'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException(
+            'seriesTexture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QQuickGraphsScatter::ScatterModel::seriesTexture
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel13seriesTexture',
+          self._addressOf(value),
+      )
+
+    @highlightTexture.SET
+    def _setHighlightTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QQuickGraphsScatter::ScatterModel::highlightTexture'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException(
+            'highlightTexture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QQuickGraphsScatter::ScatterModel::highlightTexture
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel16highlightTexture',
+          self._addressOf(value),
+      )
+
+    @series.SET
+    def _setSeries(self, value: QScatter3DSeries) -> None:
+      """
+      Writes Qt's data member 'QScatter3DSeries *
+      QQuickGraphsScatter::ScatterModel::series'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QScatter3DSeries
+      if not isinstance(value, (QScatter3DSeries, NoneType)):
+        raise TypeException('series', value, QScatter3DSeries, NoneType)
+      #  writes the data member QScatter3DSeries *
+      #      QQuickGraphsScatter::ScatterModel::series
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel6series',
+          self._addressOf(value),
+      )
+
+    @baseRef.SET
+    def _setBaseRef(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::baseRef'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('baseRef', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::baseRef
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel7baseRef',
+          self._addressOf(value),
+      )
+
+    @selectionRef.SET
+    def _setSelectionRef(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::selectionRef'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('selectionRef', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::selectionRef
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel12selectionRef',
+          self._addressOf(value),
+      )
+
+    @instancing.SET
+    def _setInstancing(self, value: ScatterInstancing) -> None:
+      """
+      Writes Qt's data member 'ScatterInstancing *
+      QQuickGraphsScatter::ScatterModel::instancing'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import ScatterInstancing
+      if not isinstance(value, (ScatterInstancing, NoneType)):
+        raise TypeException('instancing', value, ScatterInstancing, NoneType)
+      #  writes the data member ScatterInstancing *
+      #      QQuickGraphsScatter::ScatterModel::instancing
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel10instancing',
+          self._addressOf(value),
+      )
+
+    @instancingRootItem.SET
+    def _setInstancingRootItem(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::instancingRootItem'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException(
+            'instancingRootItem', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::instancingRootItem
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel18instancingRootIt'
+          'em',
+          self._addressOf(value),
+      )
+
+    @selectionIndicator.SET
+    def _setSelectionIndicator(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::selectionIndicator'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException(
+            'selectionIndicator', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::selectionIndicator
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel18selectionIndicat'
+          'or',
+          self._addressOf(value),
+      )
+
+    @splineModel.SET
+    def _setSplineModel(self, value: QQuick3DModel) -> None:
+      """
+      Writes Qt's data member 'QQuick3DModel *
+      QQuickGraphsScatter::ScatterModel::splineModel'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DModel
+      if not isinstance(value, (QQuick3DModel, NoneType)):
+        raise TypeException('splineModel', value, QQuick3DModel, NoneType)
+      #  writes the data member QQuick3DModel *
+      #      QQuickGraphsScatter::ScatterModel::splineModel
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12ScatterModel11splineModel',
+          self._addressOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ScatterModel:
+      """
+      Gives a new QQuickGraphsScatter::ScatterModel made by Qt's copy
+      constructor: a C++ QQuickGraphsScatter::ScatterModel of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickGraphsScatter.ScatterModel(self)
+
+    def __deepcopy__(self, memo: dict) -> ScatterModel:
+      """As '__copy__': C++ copies a QQuickGraphsScatter::ScatterModel whole."""
+      return QQuickGraphsScatter.ScatterModel(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::ScatterModel::ScatterModel()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-scattermodel.html
+      """
+      #  QQuickGraphsScatter::ScatterModel::ScatterModel()
+      self._noteCreation(
+          QQuickGraphsScatter.ScatterModel, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter12ScatterModelC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsScatter.ScatterModel) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::ScatterModel::ScatterModel(const
+      QQuickGraphsScatter::ScatterModel &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-scattermodel.html
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsScatter.ScatterModel
+        Passed on as a value: Qt reads the C++
+        QQuickGraphsScatter::ScatterModel, which stays Python's own.
+      """
+      #  QQuickGraphsScatter::ScatterModel::ScatterModel(const
+      #      QQuickGraphsScatter::ScatterModel &other)
+      self._noteCreation(
+          QQuickGraphsScatter.ScatterModel, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter12ScatterModelC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsScatter::ScatterModel *>': the list of
+  #  QQuickGraphsScatter::ScatterModel, which 'QList[ScatterModel]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QQuickGraphsScatter::ScatterModel.
+  QList.createKind(
+      ScatterModel, 'address',
+      make='ritual_list_make_QQuickGraphsScatter__ScatterModel_ptr',
+      add='ritual_list_add_QQuickGraphsScatter__ScatterModel_ptr',
+      size='ritual_list_size_QQuickGraphsScatter__ScatterModel_ptr',
+      at='ritual_list_at_QQuickGraphsScatter__ScatterModel_ptr',
+      drop='ritual_list_drop_QQuickGraphsScatter__ScatterModel_ptr',
+  )
+
+  class SplineVertex(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickGraphsScatter::SplineVertex: a plain Python
+    object standing in front of one C++ QQuickGraphsScatter::SplineVertex.
+
+    C++ hands a QQuickGraphsScatter::SplineVertex around as a copy, so every
+    C++ QQuickGraphsScatter::SplineVertex behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QQuickGraphsScatter::SplineVertex yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsScatter::SplineVertex that Python can read are attributes, 2
+    in all: 'position', 'uv'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickGraphsScatter::SplineVertex::~SplineVertex()': the
+      destructor: Python removes its C++ QQuickGraphsScatter::SplineVertex by
+      it, and has no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickGraphsScatter::SplineVertex is created at the first use,
+      not by 'QQuickGraphsScatter::SplineVertex(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickGraphsScatter::SplineVertex back gives a copy
+      the ritual made for Python, in a new cute
+      QQuickGraphsScatter::SplineVertex.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickGraphsScatter::SplineVertex'
+
+    #  Qt's '~QQuickGraphsScatter::SplineVertex()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuickGraphsScatter::SplineVertex
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN19QQuickGraphsScatter12SplineVertexD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickGraphsScatter::SplineVertex, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    position = Field()
+    uv = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.GET
+    def _getPosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuickGraphsScatter::SplineVertex::position' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickGraphsScatter::SplineVertex. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuickGraphsScatter::SplineVertex::position
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12SplineVertex8position',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @uv.GET
+    def _getUv(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QQuickGraphsScatter::SplineVertex::uv' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQuickGraphsScatter::SplineVertex. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector2D
+      #      QQuickGraphsScatter::SplineVertex::uv
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter12SplineVertex2uv',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuickGraphsScatter::SplineVertex::position'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('position', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuickGraphsScatter::SplineVertex::position
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12SplineVertex8position',
+          self._valueOf(value),
+      )
+
+    @uv.SET
+    def _setUv(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QQuickGraphsScatter::SplineVertex::uv'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('uv', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QQuickGraphsScatter::SplineVertex::uv
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter12SplineVertex2uv',
+          self._valueOf(value),
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SplineVertex:
+      """
+      Gives a new QQuickGraphsScatter::SplineVertex made by Qt's copy
+      constructor: a C++ QQuickGraphsScatter::SplineVertex of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickGraphsScatter.SplineVertex(self)
+
+    def __deepcopy__(self, memo: dict) -> SplineVertex:
+      """As '__copy__': C++ copies a QQuickGraphsScatter::SplineVertex whole."""
+      return QQuickGraphsScatter.SplineVertex(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::SplineVertex::SplineVertex()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-splinevertex.html
+      """
+      #  QQuickGraphsScatter::SplineVertex::SplineVertex()
+      self._noteCreation(
+          QQuickGraphsScatter.SplineVertex, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter12SplineVertexC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsScatter.SplineVertex) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::SplineVertex::SplineVertex(const
+      QQuickGraphsScatter::SplineVertex &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-splinevertex.html
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsScatter.SplineVertex
+        Passed on as a value: Qt reads the C++
+        QQuickGraphsScatter::SplineVertex, which stays Python's own.
+      """
+      #  QQuickGraphsScatter::SplineVertex::SplineVertex(const
+      #      QQuickGraphsScatter::SplineVertex &other)
+      self._noteCreation(
+          QQuickGraphsScatter.SplineVertex, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter12SplineVertexC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,6 +1538,143 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     )
 
   @staticmethod
+  @overload(int, QScatter3DSeries)
+  @overload(int, NoneType)
+  @overload(NoneType, QScatter3DSeries)
+  @overload(NoneType, NoneType)
+  def appendSeriesFunc(
+      list: Optional[int],
+      series: Optional[QScatter3DSeries],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::appendSeriesFunc(QQmlListProperty<QScatter3DSeries>
+    *list, QScatter3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#appendSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    series : Optional[QScatter3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::appendSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list, QScatter3DSeries
+    #      *series)
+    Rituals.call(
+        'ritual_ZN19QQuickGraphsScatter16appendSeriesFuncEP16QQmlListProper'
+        'tyI16QScatter3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def countSeriesFunc(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuickGraphsScatter::countSeriesFunc(QQmlListProperty<QScatter3DSeries>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#countSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  qsizetype QQuickGraphsScatter::countSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list)
+    return Rituals.call(
+        'ritual_ZN19QQuickGraphsScatter15countSeriesFuncEP16QQmlListPropert'
+        'yI16QScatter3DSeriesE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def atSeriesFunc(
+      list: Optional[int],
+      index: int,
+  ) -> Optional[QScatter3DSeries]:
+    """
+    Calls Qt's 'QScatter3DSeries
+    *QQuickGraphsScatter::atSeriesFunc(QQmlListProperty<QScatter3DSeries>
+    *list, qsizetype index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#atSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QScatter3DSeries]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QScatter3DSeries *QQuickGraphsScatter::atSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN19QQuickGraphsScatter12atSeriesFuncEP16QQmlListPropertyI1'
+        '6QScatter3DSeriesEx',
+        list, index,
+    )
+    from . import QScatter3DSeries
+    return QScatter3DSeries._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def clearSeriesFunc(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::clearSeriesFunc(QQmlListProperty<QScatter3DSeries>
+    *list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#clearSeriesFunc
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QScatter3DSeries>', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void QQuickGraphsScatter::clearSeriesFunc(
+    #      QQmlListProperty<QScatter3DSeries> *list)
+    Rituals.call(
+        'ritual_ZN19QQuickGraphsScatter15clearSeriesFuncEP16QQmlListPropert'
+        'yI16QScatter3DSeriesE',
+        list,
+    )
+
+  @staticmethod
   def invalidSelectionIndex() -> int:
     """
     Calls Qt's 'qsizetype QQuickGraphsScatter::invalidSelectionIndex()'.
@@ -508,6 +1694,12 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGraphsScatter'
+  #  The signals Qt declares in QQuickGraphsScatter, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'axisXChanged', 'axisYChanged', 'axisZChanged',
+      'selectedSeriesChanged',
+  )
 
   #  A C++ QQuickGraphsScatter Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -526,6 +1718,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   #  changed has no function writing it, and writing it is refused.
   m_changeTracker = Field()
   m_changedItems = Field()
+  m_insertRemoveRecords = Field()
   m_recordInsertsAndRemoves = Field()
   m_maxItemSize = Field()
   m_defaultMinSize = Field()
@@ -540,6 +1733,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   m_selectedItemSeries = Field()
   m_selected = Field()
   m_previousSelected = Field()
+  m_scatterGraphs = Field()
   m_optimizationChanged = Field()
   m_dotSizedScale = Field()
   m_selectedSeriesColor = Field()
@@ -580,6 +1774,21 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         'ritual_get_19QQuickGraphsScatter14m_changedItems',
     )
     return QList[QQuickGraphsScatter.ChangeItem]._cuteInside(address, self)
+
+  @m_insertRemoveRecords.GET
+  def _getM_insertRemoveRecords(self) -> QList[InsertRemoveRecord]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsScatter::InsertRemoveRecord>
+    QQuickGraphsScatter::m_insertRemoveRecords' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickGraphsScatter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<InsertRemoveRecord>
+    #      QQuickGraphsScatter::m_insertRemoveRecords
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter21m_insertRemoveRecords',
+    )
+    return QList[QQuickGraphsScatter.InsertRemoveRecord]._cuteInside(address, self)
 
   @m_recordInsertsAndRemoves.GET
   def _getM_recordInsertsAndRemoves(self) -> bool:
@@ -739,6 +1948,21 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     )
     from ..QtQuick3D import QQuick3DModel
     return QQuick3DModel._cuteAt(address)
+
+  @m_scatterGraphs.GET
+  def _getM_scatterGraphs(self) -> QList[ScatterModel]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsScatter::ScatterModel *>
+    QQuickGraphsScatter::m_scatterGraphs' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsScatter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ScatterModel *>
+    #      QQuickGraphsScatter::m_scatterGraphs
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter15m_scatterGraphs',
+    )
+    return QList[QQuickGraphsScatter.ScatterModel]._cuteInside(address, self)
 
   @m_optimizationChanged.GET
   def _getM_optimizationChanged(self) -> bool:
@@ -993,6 +2217,28 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         self._valueOf(value),
     )
 
+  @m_insertRemoveRecords.SET
+  def _setM_insertRemoveRecords(
+      self,
+      value: QList[InsertRemoveRecord],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsScatter::InsertRemoveRecord>
+    QQuickGraphsScatter::m_insertRemoveRecords'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsScatter.InsertRemoveRecord](value)
+    if not isinstance(value, QList[QQuickGraphsScatter.InsertRemoveRecord]):
+      raise TypeException(
+          'm_insertRemoveRecords', value, QList[QQuickGraphsScatter.InsertRemoveRecord])
+    #  writes the data member QList<InsertRemoveRecord>
+    #      QQuickGraphsScatter::m_insertRemoveRecords
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter21m_insertRemoveRecords',
+        self._valueOf(value),
+    )
+
   @m_recordInsertsAndRemoves.SET
   def _setM_recordInsertsAndRemoves(self, value: bool) -> None:
     """
@@ -1125,6 +2371,25 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     self.uglySide.call(
         'ritual_set_19QQuickGraphsScatter18m_previousSelected',
         self._addressOf(value),
+    )
+
+  @m_scatterGraphs.SET
+  def _setM_scatterGraphs(self, value: QList[ScatterModel]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsScatter::ScatterModel *>
+    QQuickGraphsScatter::m_scatterGraphs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsScatter.ScatterModel](value)
+    if not isinstance(value, QList[QQuickGraphsScatter.ScatterModel]):
+      raise TypeException(
+          'm_scatterGraphs', value, QList[QQuickGraphsScatter.ScatterModel])
+    #  writes the data member QList<ScatterModel *>
+    #      QQuickGraphsScatter::m_scatterGraphs
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter15m_scatterGraphs',
+        self._valueOf(value),
     )
 
   @m_optimizationChanged.SET
@@ -2239,6 +3504,104 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def updateMaterialReference(self, model: Optional[ScatterModel]) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::updateMaterialReference(ScatterModel *model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#updateMaterialReference
+
+    Parameters
+    ----------
+
+    model : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::updateMaterialReference(ScatterModel *model)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter23updateMaterialReferenceEPNS_12Scat'
+        'terModelE',
+        self._addressOf(model),
+    )
+
+  @overload(ScatterModel)
+  @overload(NoneType)
+  @overload(ScatterModel, bool)
+  @overload(NoneType, bool)
+  @overload(ScatterModel, bool, QQuick3DTexture)
+  @overload(ScatterModel, bool, NoneType)
+  @overload(NoneType, bool, QQuick3DTexture)
+  @overload(NoneType, bool, NoneType)
+  @overload(ScatterModel, bool, QQuick3DTexture, QQuick3DTexture)
+  @overload(ScatterModel, bool, QQuick3DTexture, NoneType)
+  @overload(ScatterModel, bool, NoneType, QQuick3DTexture)
+  @overload(ScatterModel, bool, NoneType, NoneType)
+  @overload(NoneType, bool, QQuick3DTexture, QQuick3DTexture)
+  @overload(NoneType, bool, QQuick3DTexture, NoneType)
+  @overload(NoneType, bool, NoneType, QQuick3DTexture)
+  @overload(NoneType, bool, NoneType, NoneType)
+  @overload(ScatterModel, bool, QQuick3DTexture, QQuick3DTexture, bool)
+  @overload(ScatterModel, bool, QQuick3DTexture, NoneType, bool)
+  @overload(ScatterModel, bool, NoneType, QQuick3DTexture, bool)
+  @overload(ScatterModel, bool, NoneType, NoneType, bool)
+  @overload(NoneType, bool, QQuick3DTexture, QQuick3DTexture, bool)
+  @overload(NoneType, bool, QQuick3DTexture, NoneType, bool)
+  @overload(NoneType, bool, NoneType, QQuick3DTexture, bool)
+  @overload(NoneType, bool, NoneType, NoneType, bool)
+  def updateInstancedMaterialProperties(
+      self,
+      graphModel: Optional[ScatterModel],
+      isHighlight: bool = False,
+      seriesTexture: Optional[QQuick3DTexture] = None,
+      highlightTexture: Optional[QQuick3DTexture] = None,
+      transparency: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::updateInstancedMaterialProperties(ScatterModel
+    *graphModel, const bool isHighlight, QQuick3DTexture *seriesTexture,
+    QQuick3DTexture *highlightTexture, const bool transparency)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html
+
+    Parameters
+    ----------
+
+    graphModel : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    isHighlight : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    seriesTexture : Optional[QQuick3DTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    highlightTexture : Optional[QQuick3DTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    transparency : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QQuickGraphsScatter::updateInstancedMaterialProperties(
+    #      ScatterModel *graphModel, const bool isHighlight, QQuick3DTexture
+    #      *seriesTexture, QQuick3DTexture *highlightTexture, const bool
+    #      transparency)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter33updateInstancedMaterialPropertiesE'
+        'PNS_12ScatterModelEbP15QQuick3DTextureS3_b',
+        self._addressOf(graphModel), isHighlight,
+        self._addressOf(seriesTexture), self._addressOf(highlightTexture),
+        transparency,
+    )
+
   @overload(QQuick3DModel, bool, bool, bool, str)
   @overload(NoneType, bool, bool, bool, str)
   def updateItemMaterial(
@@ -2433,6 +3796,38 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     from ..QtQuick3D import QQuick3DModel
     return QQuick3DModel._cuteAt(address)
 
+  @overload(ScatterModel, QtGraphs3D.OptimizationHint)
+  @overload(NoneType, QtGraphs3D.OptimizationHint)
+  def removeDataItems(
+      self,
+      graphModel: Optional[ScatterModel],
+      optimizationHint: QtGraphs3D.OptimizationHint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::removeDataItems(ScatterModel
+    *graphModel, QtGraphs3D::OptimizationHint optimizationHint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#removeDataItems
+
+    Parameters
+    ----------
+
+    graphModel : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    optimizationHint : QtGraphs3D.OptimizationHint
+      Passed on as its number.
+    """
+    #  void QQuickGraphsScatter::removeDataItems(ScatterModel *graphModel,
+    #      QtGraphs3D::OptimizationHint optimizationHint)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter15removeDataItemsEPNS_12ScatterModel'
+        'EN10QtGraphs3D16OptimizationHintE',
+        self._addressOf(graphModel), optimizationHint.value,
+    )
+
   @overload(str, QAbstract3DSeries)
   @overload(str, NoneType)
   def fixMeshFileName(
@@ -2528,6 +3923,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         self._addressOf(item),
     )
 
+  @overload()
   def recreateDataItems(self) -> None:
     """
     Calls Qt's 'void QQuickGraphsScatter::recreateDataItems()'.
@@ -2537,6 +3933,64 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     """
     #  void QQuickGraphsScatter::recreateDataItems()
     self.uglySide.call('ritual_ZN19QQuickGraphsScatter17recreateDataItemsEv')
+
+  @overload(QList[ScatterModel])
+  def recreateDataItems(self, graphs: QList[ScatterModel]) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::recreateDataItems(const
+    QList<ScatterModel *> &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#recreateDataItems
+
+    Parameters
+    ----------
+
+    graphs : QList[ScatterModel]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickGraphsScatter::recreateDataItems(const QList<ScatterModel
+    #      *> &a0)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter17recreateDataItemsERK5QListIPNS_12S'
+        'catterModelEE',
+        self._valueOf(graphs),
+    )
+
+  @overload(ScatterModel, int)
+  @overload(NoneType, int)
+  def addPointsToScatterModel(
+      self,
+      graphModel: Optional[ScatterModel],
+      count: int,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::addPointsToScatterModel(ScatterModel *graphModel,
+    qsizetype count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#addPointsToScatterModel
+
+    Parameters
+    ----------
+
+    graphModel : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QQuickGraphsScatter::addPointsToScatterModel(ScatterModel
+    #      *graphModel, qsizetype count)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter23addPointsToScatterModelEPNS_12Scat'
+        'terModelEx',
+        self._addressOf(graphModel), count,
+    )
 
   @overload(int, int)
   def sizeDifference(self, size1: int, size2: int) -> int:
@@ -2721,6 +4175,52 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     )
     return x.value, z.value
 
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def updateSpline(self, model: Optional[ScatterModel]) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::updateSpline(ScatterModel *model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#updateSpline
+
+    Parameters
+    ----------
+
+    model : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::updateSpline(ScatterModel *model)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter12updateSplineEPNS_12ScatterModelE',
+        self._addressOf(model),
+    )
+
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def createSplineModel(self, model: Optional[ScatterModel]) -> None:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::createSplineModel(ScatterModel
+    *model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#createSplineModel
+
+    Parameters
+    ----------
+
+    model : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::createSplineModel(ScatterModel *model)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter17createSplineModelEPNS_12ScatterMod'
+        'elE',
+        self._addressOf(model),
+    )
+
   def handleSplineChanged(self) -> None:
     """
     Calls Qt's 'void QQuickGraphsScatter::handleSplineChanged()'.
@@ -2731,6 +4231,93 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  void QQuickGraphsScatter::handleSplineChanged()
     self.uglySide.call(
         'ritual_ZN19QQuickGraphsScatter19handleSplineChangedEv',
+    )
+
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def generatePointsForScatterModel(
+      self,
+      series: Optional[ScatterModel],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::generatePointsForScatterModel(ScatterModel
+    *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html
+
+    Parameters
+    ----------
+
+    series : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::generatePointsForScatterModel(ScatterModel
+    #      *series)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter29generatePointsForScatterModelEPNS_'
+        '12ScatterModelE',
+        self._addressOf(series),
+    )
+
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def updateScatterGraphItemPositions(
+      self,
+      graphModel: Optional[ScatterModel],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::updateScatterGraphItemPositions(ScatterModel
+    *graphModel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html
+
+    Parameters
+    ----------
+
+    graphModel : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::updateScatterGraphItemPositions(ScatterModel
+    #      *graphModel)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter31updateScatterGraphItemPositionsEPN'
+        'S_12ScatterModelE',
+        self._addressOf(graphModel),
+    )
+
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def updateScatterGraphItemVisuals(
+      self,
+      graphModel: Optional[ScatterModel],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickGraphsScatter::updateScatterGraphItemVisuals(ScatterModel
+    *graphModel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html
+
+    Parameters
+    ----------
+
+    graphModel : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickGraphsScatter::updateScatterGraphItemVisuals(ScatterModel
+    #      *graphModel)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter29updateScatterGraphItemVisualsEPNS_'
+        '12ScatterModelE',
+        self._addressOf(graphModel),
     )
 
   def clearSelectionModel(self) -> None:
@@ -2908,6 +4495,66 @@ class QQuickGraphsScatter(QQuickGraphsItem):
           'dBySenderEP7QObject')
     self.uglySide.call(ritual, self._addressOf(sender, 'QObject'))
 
+  @overload(ScatterModel)
+  @overload(NoneType)
+  def selectedItemInRange(self, graphModel: Optional[ScatterModel]) -> bool:
+    """
+    Calls Qt's 'bool QQuickGraphsScatter::selectedItemInRange(const
+    ScatterModel *graphModel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#selectedItemInRange
+
+    Parameters
+    ----------
+
+    graphModel : Optional[ScatterModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickGraphsScatter::selectedItemInRange(const ScatterModel
+    #      *graphModel)
+    return self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter19selectedItemInRangeEPKNS_12Scatter'
+        'ModelE',
+        self._addressOf(graphModel),
+    )
+
+  @overload(QScatter3DSeries)
+  @overload(NoneType)
+  def findGraphModel(
+      self,
+      series: Optional[QScatter3DSeries],
+  ) -> Optional[ScatterModel]:
+    """
+    Calls Qt's 'ScatterModel
+    *QQuickGraphsScatter::findGraphModel(QScatter3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#findGraphModel
+
+    Parameters
+    ----------
+
+    series : Optional[QScatter3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[ScatterModel]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  ScatterModel *QQuickGraphsScatter::findGraphModel(QScatter3DSeries
+    #      *series)
+    address = self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter14findGraphModelEP16QScatter3DSeries',
+        self._addressOf(series),
+    )
+    return QQuickGraphsScatter.ScatterModel._cuteAt(address)
+
   def cameraRotationChanged(self) -> None:
     """
     Calls Qt's 'void QQuickGraphsScatter::cameraRotationChanged()'.
@@ -2919,225 +4566,3 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     self.uglySide.call(
         'ritual_ZN19QQuickGraphsScatter21cameraRotationChangedEv',
     )
-
-  @staticmethod
-  def addPointsToScatterModel(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatter::addPointsToScatterModel(ScatterModel
-    *graphModel, qsizetype count)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.addPointsToScatterModel' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsScatter::addPointsToScatterModel(ScatterModel "
-        "*graphModel, qsizetype count)': names "
-        "'QQuickGraphsScatter::ScatterModel', which has no cute class yet.")
-
-  @staticmethod
-  def appendSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsScatter::appendSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list, QScatter3DSeries *series)': names
-    'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.appendSeriesFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickGraphsScatter::appendSeriesFunc(QQmlListProperty<QScatter3DSe"
-        "ries> *list, QScatter3DSeries *series)': names "
-        "'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def atSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'QScatter3DSeries
-    *QQuickGraphsScatter::atSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list, qsizetype index)': names 'QQmlListProperty<QScatter3DSeries>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.atSeriesFunc' has no cute function yet. Qt's "
-        "'QScatter3DSeries "
-        "*QQuickGraphsScatter::atSeriesFunc(QQmlListProperty<QScatter3DSerie"
-        "s> *list, qsizetype index)': names "
-        "'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.")
-
-  @staticmethod
-  def clearSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsScatter::clearSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list)': names 'QQmlListProperty<QScatter3DSeries>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.clearSeriesFunc' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickGraphsScatter::clearSeriesFunc(QQmlListProperty<QScatter3DSer"
-        "ies> *list)': names 'QQmlListProperty<QScatter3DSeries>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def countSeriesFunc(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuickGraphsScatter::countSeriesFunc(QQmlListProperty<QScatter3DSeries>
-    *list)': names 'QQmlListProperty<QScatter3DSeries>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.countSeriesFunc' has no cute function yet. "
-        "Qt's 'qsizetype "
-        "QQuickGraphsScatter::countSeriesFunc(QQmlListProperty<QScatter3DSer"
-        "ies> *list)': names 'QQmlListProperty<QScatter3DSeries>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def createSplineModel(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatter::createSplineModel(ScatterModel *model)':
-    names 'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.createSplineModel' has no cute function yet. "
-        "Qt's 'void QQuickGraphsScatter::createSplineModel(ScatterModel "
-        "*model)': names 'QQuickGraphsScatter::ScatterModel', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def findGraphModel(*__, **_) -> Never:
-    """
-    Qt's 'ScatterModel *QQuickGraphsScatter::findGraphModel(QScatter3DSeries
-    *series)': gives 'QQuickGraphsScatter::ScatterModel', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.findGraphModel' has no cute function yet. "
-        "Qt's 'ScatterModel "
-        "*QQuickGraphsScatter::findGraphModel(QScatter3DSeries *series)': "
-        "gives 'QQuickGraphsScatter::ScatterModel', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def generatePointsForScatterModel(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsScatter::generatePointsForScatterModel(ScatterModel
-    *series)': names 'QQuickGraphsScatter::ScatterModel', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.generatePointsForScatterModel' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickGraphsScatter::generatePointsForScatterModel(ScatterModel "
-        "*series)': names 'QQuickGraphsScatter::ScatterModel', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def removeDataItems(*__, **_) -> Never:
-    """
-    - Qt's 'void QQuickGraphsScatter::removeDataItems(ScatterModel
-      *graphModel, QtGraphs3D::OptimizationHint optimizationHint)': names
-      'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-    - Qt's 'void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *>
-      &items, qsizetype count)': names 'QList<QQuick3DModel *>', which has no
-      cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.removeDataItems' has no cute function yet. "
-        "Qt's 'void QQuickGraphsScatter::removeDataItems(ScatterModel "
-        "*graphModel, QtGraphs3D::OptimizationHint optimizationHint)': "
-        "names 'QQuickGraphsScatter::ScatterModel', which has no cute class "
-        "yet. Qt's 'void "
-        "QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *> "
-        "&items, qsizetype count)': names 'QList<QQuick3DModel *>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def selectedItemInRange(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickGraphsScatter::selectedItemInRange(const ScatterModel
-    *graphModel)': names 'QQuickGraphsScatter::ScatterModel', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.selectedItemInRange' has no cute function "
-        "yet. Qt's 'bool QQuickGraphsScatter::selectedItemInRange(const "
-        "ScatterModel *graphModel)': names "
-        "'QQuickGraphsScatter::ScatterModel', which has no cute class yet.")
-
-  @staticmethod
-  def updateInstancedMaterialProperties(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsScatter::updateInstancedMaterialProperties(ScatterModel
-    *graphModel, const bool isHighlight, QQuick3DTexture *seriesTexture,
-    QQuick3DTexture *highlightTexture, const bool transparency)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.updateInstancedMaterialProperties' has no "
-        "cute function yet. Qt's 'void "
-        "QQuickGraphsScatter::updateInstancedMaterialProperties(ScatterModel"
-        " *graphModel, const bool isHighlight, QQuick3DTexture "
-        "*seriesTexture, QQuick3DTexture *highlightTexture, const bool "
-        "transparency)': names 'QQuickGraphsScatter::ScatterModel', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def updateMaterialReference(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatter::updateMaterialReference(ScatterModel
-    *model)': names 'QQuickGraphsScatter::ScatterModel', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.updateMaterialReference' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickGraphsScatter::updateMaterialReference(ScatterModel "
-        "*model)': names 'QQuickGraphsScatter::ScatterModel', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def updateScatterGraphItemPositions(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsScatter::updateScatterGraphItemPositions(ScatterModel
-    *graphModel)': names 'QQuickGraphsScatter::ScatterModel', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.updateScatterGraphItemPositions' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickGraphsScatter::updateScatterGraphItemPositions(ScatterModel "
-        "*graphModel)': names 'QQuickGraphsScatter::ScatterModel', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def updateScatterGraphItemVisuals(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickGraphsScatter::updateScatterGraphItemVisuals(ScatterModel
-    *graphModel)': names 'QQuickGraphsScatter::ScatterModel', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.updateScatterGraphItemVisuals' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickGraphsScatter::updateScatterGraphItemVisuals(ScatterModel "
-        "*graphModel)': names 'QQuickGraphsScatter::ScatterModel', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def updateSpline(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatter::updateSpline(ScatterModel *model)': names
-    'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.updateSpline' has no cute function yet. Qt's "
-        "'void QQuickGraphsScatter::updateSpline(ScatterModel *model)': "
-        "names 'QQuickGraphsScatter::ScatterModel', which has no cute class "
-        "yet.")

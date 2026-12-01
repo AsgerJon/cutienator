@@ -28,9 +28,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QPoint, QPointF, QRectF
-  from ..QtGui import QFont, QPalette, QTouchEvent
+  from ..QtGui import QFont, QPainter, QPalette, QRegion, QTouchEvent
+  from ..QtGui import QTransform
   from . import QGraphicsItem, QGraphicsSceneDragDropEvent
-  from . import QGraphicsSceneMouseEvent, QGraphicsView, QWidget
+  from . import QGraphicsSceneMouseEvent, QGraphicsView
+  from . import QStyleOptionGraphicsItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,11 +43,15 @@ else:
   QGraphicsSceneDragDropEvent = WAIT['QGraphicsSceneDragDropEvent']
   QGraphicsSceneMouseEvent = WAIT['QGraphicsSceneMouseEvent']
   QGraphicsView = WAIT['QGraphicsView']
+  QPainter = WAIT['QPainter']
   QPalette = WAIT['QPalette']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
+  QRegion = WAIT['QRegion']
+  QStyleOptionGraphicsItem = WAIT['QStyleOptionGraphicsItem']
   QTouchEvent = WAIT['QTouchEvent']
+  QTransform = WAIT['QTransform']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -65,7 +71,7 @@ class QGraphicsScenePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGraphicsScenePrivate that has a ritual and that
-  Python can call so far, 38 names in all: 'q_func', 'get', '_q_emitUpdated',
+  Python can call so far, 42 names in all: 'q_func', 'get', '_q_emitUpdated',
   'registerTopLevelItem', 'unregisterTopLevelItem', '_q_polishItems',
   '_q_processDirtyItems', 'setScenePosItemEnabled', 'registerScenePosItem',
   'unregisterScenePosItem', '_q_updateScenePosDescendants',
@@ -73,7 +79,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
   'storeMouseButtonsForMouseGrabber', 'addView', 'removeView',
   'installSceneEventFilter', 'removeSceneEventFilter',
   'filterDescendantEvent', 'filterEvent', 'itemAcceptsHoverEvents_helper',
-  'cloneDragDropEvent', 'markDirty', 'processDirtyItemsRecursive',
+  'cloneDragDropEvent', 'drawItemHelper', 'drawItems',
+  'drawSubtreeRecursive', 'draw', 'markDirty', 'processDirtyItemsRecursive',
   'resetDirtyItem', 'ensureSortedTopLevelItems',
   'ensureSequentialTopLevelSiblingIndexes', 'setFont_helper', 'resolveFont',
   'updateFont', 'setPalette_helper', 'resolvePalette', 'updatePalette',
@@ -106,14 +113,6 @@ class QGraphicsScenePrivate(QObjectPrivate):
 
   - Qt's 'const QGraphicsScene *QGraphicsScenePrivate::q_func() const': takes
     in Python what 'QGraphicsScene *QGraphicsScenePrivate::q_func()' takes.
-  - Qt's 'void QGraphicsScenePrivate::drawItems(QPainter *painter, const
-    QTransform *const viewTransform, QRegion *exposedRegion, QWidget
-    *widget)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QGraphicsScenePrivate::drawSubtreeRecursive(QGraphicsItem
-    *item, QPainter *painter, const QTransform *const a2, QRegion
-    *exposedRegion, QWidget *widget, qreal parentOpacity, const QTransform
-    *const effectTransform)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
     QSet<QGesture *> &gestures, Qt::GestureFlag flag, QHash<QGraphicsObject
     *, QSet<QGesture *>> *targets, QSet<QGraphicsObject *> *itemsSet,
@@ -123,12 +122,12 @@ class QGraphicsScenePrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  30 of the 73 functions Qt declares: 20 leans on 'QGraphicsScenePrivate; 5
-  Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 2 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 2 leans on 'QGestureManager;
-  1 leans on 'vtable for QGraphicsSceneBspTreeIndex', which Qt's source does
-  not mark for use from outside Qt and has no code for that could be taken.
+  28 of the 73 functions Qt declares: 22 leans on 'QGraphicsScenePrivate; 2
+  cannot be called and cannot be called through the meta-object and cannot be
+  copied; 2 leans on 'QGestureManager; 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 leans on
+  'vtable for QGraphicsSceneBspTreeIndex', which Qt's source does not mark
+  for use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -143,15 +142,15 @@ class QGraphicsScenePrivate(QObjectPrivate):
   - Python never removes the C++ QGraphicsScenePrivate.
   - Each name of Qt's QGraphicsScenePrivate that has no cute function yet,
     '_q_updateLater', 'addPopup', 'cancelGesturesForChildren',
-    'clearKeyboardGrabber', 'dispatchHoverEvent', 'draw', 'drawItemHelper',
-    'drawItems', 'drawSubtreeRecursive', 'enterModal', 'gestureEventHandler',
-    'gestureTargetsAtHotSpots', 'grabGesture', 'grabKeyboard', 'grabMouse',
-    'init', 'leaveModal', 'leaveScene', 'mousePressEventHandler',
-    'removeItemHelper', 'removePopup', 'sendDragDropEvent', 'sendEvent',
-    'sendHoverEvent', 'sendMouseEvent', 'sendTouchBeginEvent',
-    'setActivePanelHelper', 'setFocusItemHelper', 'touchEventHandler',
-    'ungrabGesture', 'ungrabKeyboard', 'ungrabMouse', 'windowForItem', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'clearKeyboardGrabber', 'dispatchHoverEvent', 'enterModal',
+    'gestureEventHandler', 'gestureTargetsAtHotSpots', 'grabGesture',
+    'grabKeyboard', 'grabMouse', 'init', 'leaveModal', 'leaveScene',
+    'mousePressEventHandler', 'removeItemHelper', 'removePopup',
+    'sendDragDropEvent', 'sendEvent', 'sendHoverEvent', 'sendMouseEvent',
+    'sendTouchBeginEvent', 'setActivePanelHelper', 'setFocusItemHelper',
+    'touchEventHandler', 'ungrabGesture', 'ungrabKeyboard', 'ungrabMouse',
+    'windowForItem', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside QGraphicsScenePrivate, each a class in here
@@ -2941,6 +2940,1047 @@ class QGraphicsScenePrivate(QObjectPrivate):
         self._addressOf(dest), self._addressOf(source),
     )
 
+  @overload(QGraphicsItem, QPainter, QStyleOptionGraphicsItem, QWidget, bool)
+  @overload(
+      QGraphicsItem, QPainter, QStyleOptionGraphicsItem, NoneType, bool,
+  )
+  @overload(QGraphicsItem, QPainter, NoneType, QWidget, bool)
+  @overload(QGraphicsItem, QPainter, NoneType, NoneType, bool)
+  @overload(QGraphicsItem, NoneType, QStyleOptionGraphicsItem, QWidget, bool)
+  @overload(
+      QGraphicsItem, NoneType, QStyleOptionGraphicsItem, NoneType, bool,
+  )
+  @overload(QGraphicsItem, NoneType, NoneType, QWidget, bool)
+  @overload(QGraphicsItem, NoneType, NoneType, NoneType, bool)
+  @overload(NoneType, QPainter, QStyleOptionGraphicsItem, QWidget, bool)
+  @overload(NoneType, QPainter, QStyleOptionGraphicsItem, NoneType, bool)
+  @overload(NoneType, QPainter, NoneType, QWidget, bool)
+  @overload(NoneType, QPainter, NoneType, NoneType, bool)
+  @overload(NoneType, NoneType, QStyleOptionGraphicsItem, QWidget, bool)
+  @overload(NoneType, NoneType, QStyleOptionGraphicsItem, NoneType, bool)
+  @overload(NoneType, NoneType, NoneType, QWidget, bool)
+  @overload(NoneType, NoneType, NoneType, NoneType, bool)
+  def drawItemHelper(
+      self,
+      item: Optional[QGraphicsItem],
+      painter: Optional[QPainter],
+      option: Optional[QStyleOptionGraphicsItem],
+      widget: Optional[QWidget],
+      painterStateProtection: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsScenePrivate::drawItemHelper(QGraphicsItem
+    *item, QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget
+    *widget, bool painterStateProtection)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneprivate.html#drawItemHelper
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    option : Optional[QStyleOptionGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    painterStateProtection : bool
+      Passed on as it is.
+    """
+    #  void QGraphicsScenePrivate::drawItemHelper(QGraphicsItem *item,
+    #      QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget
+    #      *widget, bool painterStateProtection)
+    self.uglySide.call(
+        'ritual_ZN21QGraphicsScenePrivate14drawItemHelperEP13QGraphicsItemP'
+        '8QPainterPK24QStyleOptionGraphicsItemP7QWidgetb',
+        self._addressOf(item, 'QGraphicsItem'), self._addressOf(painter),
+        self._addressOf(option), self._addressOf(widget),
+        painterStateProtection,
+    )
+
+  @overload(QPainter, QTransform, QRegion, QWidget)
+  @overload(QPainter, QTransform, QRegion, NoneType)
+  @overload(QPainter, QTransform, NoneType, QWidget)
+  @overload(QPainter, QTransform, NoneType, NoneType)
+  @overload(QPainter, NoneType, QRegion, QWidget)
+  @overload(QPainter, NoneType, QRegion, NoneType)
+  @overload(QPainter, NoneType, NoneType, QWidget)
+  @overload(QPainter, NoneType, NoneType, NoneType)
+  @overload(NoneType, QTransform, QRegion, QWidget)
+  @overload(NoneType, QTransform, QRegion, NoneType)
+  @overload(NoneType, QTransform, NoneType, QWidget)
+  @overload(NoneType, QTransform, NoneType, NoneType)
+  @overload(NoneType, NoneType, QRegion, QWidget)
+  @overload(NoneType, NoneType, QRegion, NoneType)
+  @overload(NoneType, NoneType, NoneType, QWidget)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  def drawItems(
+      self,
+      painter: Optional[QPainter],
+      viewTransform: Optional[QTransform],
+      exposedRegion: Optional[QRegion],
+      widget: Optional[QWidget],
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsScenePrivate::drawItems(QPainter *painter,
+    const QTransform *const viewTransform, QRegion *exposedRegion, QWidget
+    *widget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneprivate.html#drawItems
+
+    Parameters
+    ----------
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    viewTransform : Optional[QTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    exposedRegion : Optional[QRegion]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGraphicsScenePrivate::drawItems(QPainter *painter, const
+    #      QTransform *const viewTransform, QRegion *exposedRegion, QWidget
+    #      *widget)
+    self.uglySide.call(
+        'ritual_ZN21QGraphicsScenePrivate9drawItemsEP8QPainterPK10QTransfor'
+        'mP7QRegionP7QWidget',
+        self._addressOf(painter), self._addressOf(viewTransform),
+        self._addressOf(exposedRegion), self._addressOf(widget),
+    )
+
+  @overload(QGraphicsItem, QPainter, QTransform, QRegion, QWidget)
+  @overload(QGraphicsItem, QPainter, QTransform, QRegion, NoneType)
+  @overload(QGraphicsItem, QPainter, QTransform, NoneType, QWidget)
+  @overload(QGraphicsItem, QPainter, QTransform, NoneType, NoneType)
+  @overload(QGraphicsItem, QPainter, NoneType, QRegion, QWidget)
+  @overload(QGraphicsItem, QPainter, NoneType, QRegion, NoneType)
+  @overload(QGraphicsItem, QPainter, NoneType, NoneType, QWidget)
+  @overload(QGraphicsItem, QPainter, NoneType, NoneType, NoneType)
+  @overload(QGraphicsItem, NoneType, QTransform, QRegion, QWidget)
+  @overload(QGraphicsItem, NoneType, QTransform, QRegion, NoneType)
+  @overload(QGraphicsItem, NoneType, QTransform, NoneType, QWidget)
+  @overload(QGraphicsItem, NoneType, QTransform, NoneType, NoneType)
+  @overload(QGraphicsItem, NoneType, NoneType, QRegion, QWidget)
+  @overload(QGraphicsItem, NoneType, NoneType, QRegion, NoneType)
+  @overload(QGraphicsItem, NoneType, NoneType, NoneType, QWidget)
+  @overload(QGraphicsItem, NoneType, NoneType, NoneType, NoneType)
+  @overload(NoneType, QPainter, QTransform, QRegion, QWidget)
+  @overload(NoneType, QPainter, QTransform, QRegion, NoneType)
+  @overload(NoneType, QPainter, QTransform, NoneType, QWidget)
+  @overload(NoneType, QPainter, QTransform, NoneType, NoneType)
+  @overload(NoneType, QPainter, NoneType, QRegion, QWidget)
+  @overload(NoneType, QPainter, NoneType, QRegion, NoneType)
+  @overload(NoneType, QPainter, NoneType, NoneType, QWidget)
+  @overload(NoneType, QPainter, NoneType, NoneType, NoneType)
+  @overload(NoneType, NoneType, QTransform, QRegion, QWidget)
+  @overload(NoneType, NoneType, QTransform, QRegion, NoneType)
+  @overload(NoneType, NoneType, QTransform, NoneType, QWidget)
+  @overload(NoneType, NoneType, QTransform, NoneType, NoneType)
+  @overload(NoneType, NoneType, NoneType, QRegion, QWidget)
+  @overload(NoneType, NoneType, NoneType, QRegion, NoneType)
+  @overload(NoneType, NoneType, NoneType, NoneType, QWidget)
+  @overload(NoneType, NoneType, NoneType, NoneType, NoneType)
+  @overload(QGraphicsItem, QPainter, QTransform, QRegion, QWidget, float)
+  @overload(QGraphicsItem, QPainter, QTransform, QRegion, NoneType, float)
+  @overload(QGraphicsItem, QPainter, QTransform, NoneType, QWidget, float)
+  @overload(QGraphicsItem, QPainter, QTransform, NoneType, NoneType, float)
+  @overload(QGraphicsItem, QPainter, NoneType, QRegion, QWidget, float)
+  @overload(QGraphicsItem, QPainter, NoneType, QRegion, NoneType, float)
+  @overload(QGraphicsItem, QPainter, NoneType, NoneType, QWidget, float)
+  @overload(QGraphicsItem, QPainter, NoneType, NoneType, NoneType, float)
+  @overload(QGraphicsItem, NoneType, QTransform, QRegion, QWidget, float)
+  @overload(QGraphicsItem, NoneType, QTransform, QRegion, NoneType, float)
+  @overload(QGraphicsItem, NoneType, QTransform, NoneType, QWidget, float)
+  @overload(QGraphicsItem, NoneType, QTransform, NoneType, NoneType, float)
+  @overload(QGraphicsItem, NoneType, NoneType, QRegion, QWidget, float)
+  @overload(QGraphicsItem, NoneType, NoneType, QRegion, NoneType, float)
+  @overload(QGraphicsItem, NoneType, NoneType, NoneType, QWidget, float)
+  @overload(QGraphicsItem, NoneType, NoneType, NoneType, NoneType, float)
+  @overload(NoneType, QPainter, QTransform, QRegion, QWidget, float)
+  @overload(NoneType, QPainter, QTransform, QRegion, NoneType, float)
+  @overload(NoneType, QPainter, QTransform, NoneType, QWidget, float)
+  @overload(NoneType, QPainter, QTransform, NoneType, NoneType, float)
+  @overload(NoneType, QPainter, NoneType, QRegion, QWidget, float)
+  @overload(NoneType, QPainter, NoneType, QRegion, NoneType, float)
+  @overload(NoneType, QPainter, NoneType, NoneType, QWidget, float)
+  @overload(NoneType, QPainter, NoneType, NoneType, NoneType, float)
+  @overload(NoneType, NoneType, QTransform, QRegion, QWidget, float)
+  @overload(NoneType, NoneType, QTransform, QRegion, NoneType, float)
+  @overload(NoneType, NoneType, QTransform, NoneType, QWidget, float)
+  @overload(NoneType, NoneType, QTransform, NoneType, NoneType, float)
+  @overload(NoneType, NoneType, NoneType, QRegion, QWidget, float)
+  @overload(NoneType, NoneType, NoneType, QRegion, NoneType, float)
+  @overload(NoneType, NoneType, NoneType, NoneType, QWidget, float)
+  @overload(NoneType, NoneType, NoneType, NoneType, NoneType, float)
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QRegion, QWidget, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QRegion, QWidget, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QRegion, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QRegion, NoneType, float,
+      NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, QWidget, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, QWidget, float,
+      NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, NoneType, float,
+      NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QRegion, QWidget, float, QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QRegion, QWidget, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QRegion, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QRegion, NoneType, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, QWidget, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, QWidget, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, NoneType, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QRegion, QWidget, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QRegion, QWidget, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QRegion, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QRegion, NoneType, float,
+      NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, QWidget, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, QWidget, float,
+      NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, NoneType, float,
+      NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QRegion, QWidget, float, QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QRegion, QWidget, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QRegion, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QRegion, NoneType, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, QWidget, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, QWidget, float, NoneType,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, NoneType, float,
+      QTransform,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, NoneType, float, NoneType,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QRegion, QWidget, float, QTransform,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QRegion, QWidget, float, NoneType,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QRegion, NoneType, float, QTransform,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QRegion, NoneType, float, NoneType,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, QWidget, float, QTransform,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, QWidget, float, NoneType,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, NoneType, float, QTransform,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, NoneType, float, NoneType,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QRegion, QWidget, float, QTransform,
+  )
+  @overload(NoneType, QPainter, NoneType, QRegion, QWidget, float, NoneType)
+  @overload(
+      NoneType, QPainter, NoneType, QRegion, NoneType, float, QTransform,
+  )
+  @overload(NoneType, QPainter, NoneType, QRegion, NoneType, float, NoneType)
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, QWidget, float, QTransform,
+  )
+  @overload(NoneType, QPainter, NoneType, NoneType, QWidget, float, NoneType)
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, NoneType, float, QTransform,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, NoneType, float, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QRegion, QWidget, float, QTransform,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QRegion, QWidget, float, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QRegion, NoneType, float, QTransform,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QRegion, NoneType, float, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, QWidget, float, QTransform,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, QWidget, float, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, NoneType, float, QTransform,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, NoneType, float, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QRegion, QWidget, float, QTransform,
+  )
+  @overload(NoneType, NoneType, NoneType, QRegion, QWidget, float, NoneType)
+  @overload(
+      NoneType, NoneType, NoneType, QRegion, NoneType, float, QTransform,
+  )
+  @overload(NoneType, NoneType, NoneType, QRegion, NoneType, float, NoneType)
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, QWidget, float, QTransform,
+  )
+  @overload(NoneType, NoneType, NoneType, NoneType, QWidget, float, NoneType)
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, float, QTransform,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, float, NoneType,
+  )
+  def drawSubtreeRecursive(
+      self,
+      item: Optional[QGraphicsItem],
+      painter: Optional[QPainter],
+      viewTransform: Optional[QTransform],
+      exposedRegion: Optional[QRegion],
+      widget: Optional[QWidget],
+      parentOpacity: float = 1.0,
+      effectTransform: Optional[QTransform] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGraphicsScenePrivate::drawSubtreeRecursive(QGraphicsItem *item, QPainter
+    *painter, const QTransform *const a2, QRegion *exposedRegion, QWidget
+    *widget, qreal parentOpacity, const QTransform *const effectTransform)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneprivate.html#drawSubtreeRecursive
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    viewTransform : Optional[QTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    exposedRegion : Optional[QRegion]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentOpacity : float
+      Passed on as it is. May be left out, as in Qt: it is then 1.0.
+
+    effectTransform : Optional[QTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QGraphicsScenePrivate::drawSubtreeRecursive(QGraphicsItem *item,
+    #      QPainter *painter, const QTransform *const a2, QRegion
+    #      *exposedRegion, QWidget *widget, qreal parentOpacity, const
+    #      QTransform *const effectTransform)
+    self.uglySide.call(
+        'ritual_ZN21QGraphicsScenePrivate20drawSubtreeRecursiveEP13QGraphic'
+        'sItemP8QPainterPK10QTransformP7QRegionP7QWidgetdS6_',
+        self._addressOf(item, 'QGraphicsItem'), self._addressOf(painter),
+        self._addressOf(viewTransform), self._addressOf(exposedRegion),
+        self._addressOf(widget), parentOpacity,
+        self._addressOf(effectTransform),
+    )
+
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, QRegion, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, QRegion, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, QRegion, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, QRegion, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, NoneType, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, NoneType, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, NoneType, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, QTransform, NoneType, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, QRegion, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, QRegion, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, NoneType, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, NoneType, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, NoneType, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, QTransform, NoneType, NoneType, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, QRegion, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, QRegion, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, NoneType, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, NoneType, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, NoneType, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, QTransform, NoneType, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, QPainter, NoneType, NoneType, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, QRegion, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, QRegion, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, QRegion, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, QRegion, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, NoneType, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, NoneType, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, NoneType, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, QTransform, NoneType, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, QRegion, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, QRegion, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, NoneType, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, NoneType, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, NoneType, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, QTransform, NoneType, NoneType, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, QRegion, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, QRegion, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, NoneType, QWidget,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, NoneType, QWidget,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, NoneType, NoneType,
+      float, QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, QTransform, NoneType, NoneType,
+      float, NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      QGraphicsItem, NoneType, NoneType, NoneType, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, QTransform, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, QTransform, NoneType, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, QTransform, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, QPainter, NoneType, NoneType, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, QTransform, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, QTransform, NoneType, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, QTransform, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, QRegion, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, QRegion, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, QRegion, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, QRegion, NoneType, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, QWidget, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, QWidget, float,
+      NoneType, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, NoneType, float,
+      QTransform, bool, bool,
+  )
+  @overload(
+      NoneType, NoneType, NoneType, NoneType, NoneType, NoneType, float,
+      NoneType, bool, bool,
+  )
+  def draw(
+      self,
+      item: Optional[QGraphicsItem],
+      painter: Optional[QPainter],
+      viewTransform: Optional[QTransform],
+      transformPtr: Optional[QTransform],
+      exposedRegion: Optional[QRegion],
+      widget: Optional[QWidget],
+      opacity: float,
+      effectTransform: Optional[QTransform],
+      wasDirtyParentSceneTransform: bool,
+      drawItem: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsScenePrivate::draw(QGraphicsItem *a0, QPainter
+    *a1, const QTransform *const a2, const QTransform *const a3, QRegion *a4,
+    QWidget *a5, qreal a6, const QTransform *const a7, bool a8, bool a9)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicssceneprivate.html#draw
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    viewTransform : Optional[QTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transformPtr : Optional[QTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    exposedRegion : Optional[QRegion]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    opacity : float
+      Passed on as it is.
+
+    effectTransform : Optional[QTransform]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    wasDirtyParentSceneTransform : bool
+      Passed on as it is.
+
+    drawItem : bool
+      Passed on as it is.
+    """
+    #  void QGraphicsScenePrivate::draw(QGraphicsItem *a0, QPainter *a1,
+    #      const QTransform *const a2, const QTransform *const a3, QRegion
+    #      *a4, QWidget *a5, qreal a6, const QTransform *const a7, bool a8,
+    #      bool a9)
+    self.uglySide.call(
+        'ritual_ZN21QGraphicsScenePrivate4drawEP13QGraphicsItemP8QPainterPK'
+        '10QTransformS6_P7QRegionP7QWidgetdS6_bb',
+        self._addressOf(item, 'QGraphicsItem'), self._addressOf(painter),
+        self._addressOf(viewTransform), self._addressOf(transformPtr),
+        self._addressOf(exposedRegion), self._addressOf(widget), opacity,
+        self._addressOf(effectTransform), wasDirtyParentSceneTransform,
+        drawItem,
+    )
+
   @overload(QGraphicsItem)
   @overload(NoneType)
   @overload(QGraphicsItem, QRectF)
@@ -3266,17 +4306,18 @@ class QGraphicsScenePrivate(QObjectPrivate):
   def cancelGesturesForChildren(*__, **_) -> Never:
     """
     Qt's 'void QGraphicsScenePrivate::cancelGesturesForChildren(QGesture
-    *original)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'DEBUG'.
+    *original)': leans on 'QGraphicsScenePrivate::sendEvent(QGraphicsItem*,
+    QEvent*)', which Qt's source does not mark for use from outside Qt and
+    has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsScenePrivate.cancelGesturesForChildren' has no cute "
         "function yet. Qt's 'void "
         "QGraphicsScenePrivate::cancelGesturesForChildren(QGesture "
-        "*original)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'DEBUG'.")
+        "*original)': leans on "
+        "'QGraphicsScenePrivate::sendEvent(QGraphicsItem*, QEvent*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def clearKeyboardGrabber(*__, **_) -> Never:
@@ -3312,73 +4353,6 @@ class QGraphicsScenePrivate(QObjectPrivate):
         "for that could be taken.")
 
   @staticmethod
-  def draw(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsScenePrivate::draw(QGraphicsItem *a0, QPainter *a1,
-    const QTransform *const a2, const QTransform *const a3, QRegion *a4,
-    QWidget *a5, qreal a6, const QTransform *const a7, bool a8, bool a9)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'setWorldTransform'.
-    """
-    raise NotImplementedError(
-        "'QGraphicsScenePrivate.draw' has no cute function yet. Qt's 'void "
-        "QGraphicsScenePrivate::draw(QGraphicsItem *a0, QPainter *a1, const "
-        "QTransform *const a2, const QTransform *const a3, QRegion *a4, "
-        "QWidget *a5, qreal a6, const QTransform *const a7, bool a8, bool "
-        "a9)': Qt's library has no name for it, and its code in Qt's source "
-        "does not compile apart from its file: use of undeclared identifier "
-        "'setWorldTransform'.")
-
-  @staticmethod
-  def drawItemHelper(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsScenePrivate::drawItemHelper(QGraphicsItem *item,
-    QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget
-    *widget, bool painterStateProtection)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier '_q_paintItem'.
-    """
-    raise NotImplementedError(
-        "'QGraphicsScenePrivate.drawItemHelper' has no cute function yet. "
-        "Qt's 'void QGraphicsScenePrivate::drawItemHelper(QGraphicsItem "
-        "*item, QPainter *painter, const QStyleOptionGraphicsItem *option, "
-        "QWidget *widget, bool painterStateProtection)': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier '_q_paintItem'.")
-
-  @staticmethod
-  def drawItems(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsScenePrivate::drawItems(QPainter *painter, const
-    QTransform *const viewTransform, QRegion *exposedRegion, QWidget
-    *widget)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsScenePrivate.drawItems' has no cute function yet. Qt's "
-        "'void QGraphicsScenePrivate::drawItems(QPainter *painter, const "
-        "QTransform *const viewTransform, QRegion *exposedRegion, QWidget "
-        "*widget)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def drawSubtreeRecursive(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsScenePrivate::drawSubtreeRecursive(QGraphicsItem
-    *item, QPainter *painter, const QTransform *const a2, QRegion
-    *exposedRegion, QWidget *widget, qreal parentOpacity, const QTransform
-    *const effectTransform)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsScenePrivate.drawSubtreeRecursive' has no cute function "
-        "yet. Qt's 'void "
-        "QGraphicsScenePrivate::drawSubtreeRecursive(QGraphicsItem *item, "
-        "QPainter *painter, const QTransform *const a2, QRegion "
-        "*exposedRegion, QWidget *widget, qreal parentOpacity, const "
-        "QTransform *const effectTransform)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
   def enterModal(*__, **_) -> Never:
     """
     Qt's 'void QGraphicsScenePrivate::enterModal(QGraphicsItem *item,
@@ -3399,17 +4373,17 @@ class QGraphicsScenePrivate(QObjectPrivate):
   def gestureEventHandler(*__, **_) -> Never:
     """
     Qt's 'void QGraphicsScenePrivate::gestureEventHandler(QGestureEvent
-    *event)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'DEBUG'.
+    *event)': leans on 'QGraphicsScenePrivate::sendEvent(QGraphicsItem*,
+    QEvent*)', which Qt's source does not mark for use from outside Qt and
+    has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsScenePrivate.gestureEventHandler' has no cute function "
         "yet. Qt's 'void "
         "QGraphicsScenePrivate::gestureEventHandler(QGestureEvent *event)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'DEBUG'.")
+        "leans on 'QGraphicsScenePrivate::sendEvent(QGraphicsItem*, "
+        "QEvent*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def gestureTargetsAtHotSpots(*__, **_) -> Never:

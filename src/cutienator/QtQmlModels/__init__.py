@@ -68,7 +68,6 @@ __all__ = (
     'QQmlSortFilterProxyModelLessThan',
     'QQmlSortFilterProxyModelPrivate',
     'QQmlStringSorter',
-    'DynamicRoleModelNodeMetaObject',
     'QQmlCompositeFilterBase',
     'QQmlDelegateModelPartsMetaObject',
     'QQmlRangeFilter',
@@ -83,6 +82,7 @@ __all__ = (
     'QQmlDelegateChoice',
     'QQmlDelegateModel',
     'QQmlDelegateModelItemObject',
+    'DynamicRoleModelNode',
     'ListElement',
     'ModelNodeMetaObject',
     'QQmlDelegateModelGroup',
@@ -92,6 +92,7 @@ __all__ = (
     'QQmlListModelParser',
     'QQmlPartsModel',
     'StringOrTranslation',
+    'DynamicRoleModelNodeMetaObject',
     'QQmlDelegateModelItem',
     'QQmlAdaptorModel',
     'QQmlTableInstanceModel',
@@ -171,7 +172,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_sort_filter_proxy_model_less_than import QQmlSortFilterProxyModelLessThan
   from ._q_qml_sort_filter_proxy_model_private import QQmlSortFilterProxyModelPrivate
   from ._q_qml_string_sorter import QQmlStringSorter
-  from ._dynamic_role_model_node_meta_object import DynamicRoleModelNodeMetaObject
   from ._q_qml_composite_filter_base import QQmlCompositeFilterBase
   from ._q_qml_delegate_model_parts_meta_object import QQmlDelegateModelPartsMetaObject
   from ._q_qml_range_filter import QQmlRangeFilter
@@ -186,6 +186,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_delegate_choice import QQmlDelegateChoice
   from ._q_qml_delegate_model import QQmlDelegateModel
   from ._q_qml_delegate_model_item_object import QQmlDelegateModelItemObject
+  from ._dynamic_role_model_node import DynamicRoleModelNode
   from ._list_element import ListElement
   from ._model_node_meta_object import ModelNodeMetaObject
   from ._q_qml_delegate_model_group import QQmlDelegateModelGroup
@@ -195,6 +196,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_list_model_parser import QQmlListModelParser
   from ._q_qml_parts_model import QQmlPartsModel
   from ._string_or_translation import StringOrTranslation
+  from ._dynamic_role_model_node_meta_object import DynamicRoleModelNodeMetaObject
   from ._q_qml_delegate_model_item import QQmlDelegateModelItem
   from ._q_qml_adaptor_model import QQmlAdaptorModel
   from ._q_qml_table_instance_model import QQmlTableInstanceModel
@@ -273,7 +275,6 @@ else:
       'QQmlSortFilterProxyModelLessThan': '_q_qml_sort_filter_proxy_model_less_than',
       'QQmlSortFilterProxyModelPrivate': '_q_qml_sort_filter_proxy_model_private',
       'QQmlStringSorter': '_q_qml_string_sorter',
-      'DynamicRoleModelNodeMetaObject': '_dynamic_role_model_node_meta_object',
       'QQmlCompositeFilterBase': '_q_qml_composite_filter_base',
       'QQmlDelegateModelPartsMetaObject': '_q_qml_delegate_model_parts_meta_object',
       'QQmlRangeFilter': '_q_qml_range_filter',
@@ -288,6 +289,7 @@ else:
       'QQmlDelegateChoice': '_q_qml_delegate_choice',
       'QQmlDelegateModel': '_q_qml_delegate_model',
       'QQmlDelegateModelItemObject': '_q_qml_delegate_model_item_object',
+      'DynamicRoleModelNode': '_dynamic_role_model_node',
       'ListElement': '_list_element',
       'ModelNodeMetaObject': '_model_node_meta_object',
       'QQmlDelegateModelGroup': '_q_qml_delegate_model_group',
@@ -297,6 +299,7 @@ else:
       'QQmlListModelParser': '_q_qml_list_model_parser',
       'QQmlPartsModel': '_q_qml_parts_model',
       'StringOrTranslation': '_string_or_translation',
+      'DynamicRoleModelNodeMetaObject': '_dynamic_role_model_node_meta_object',
       'QQmlDelegateModelItem': '_q_qml_delegate_model_item',
       'QQmlAdaptorModel': '_q_qml_adaptor_model',
       'QQmlTableInstanceModel': '_q_qml_table_instance_model',

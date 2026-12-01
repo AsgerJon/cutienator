@@ -20,6 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject, QRunnable
+from . import QQuickShapeCurveRenderer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,8 +49,8 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   Python can call so far, 3 names in all: 'metaObject', 'run', 'done'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQuickShapeCurveRunnable that
-  Python can read are attributes, 4 in all: 'isInitialized', 'isAsync',
-  'isDone', 'orphaned'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'isInitialized', 'isAsync',
+  'isDone', 'orphaned', 'pathData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +98,9 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeCurveRunnable'
+  #  The signals Qt declares in QQuickShapeCurveRunnable, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('done',)
 
   #  Qt's QQuickShapeCurveRunnable is built on more than one class. The part
   #  of a C++ QQuickShapeCurveRunnable that belongs to a class after the
@@ -125,6 +129,7 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   isAsync = Field()
   isDone = Field()
   orphaned = Field()
+  pathData = Field()
 
   #  Virtual Variables
 
@@ -169,6 +174,21 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
     return self.uglySide.call(
         'ritual_get_24QQuickShapeCurveRunnable8orphaned',
     )
+
+  @pathData.GET
+  def _getPathData(self) -> QQuickShapeCurveRenderer.PathData:
+    """
+    Reads Qt's data member 'QQuickShapeCurveRenderer::PathData
+    QQuickShapeCurveRunnable::pathData' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickShapeCurveRunnable. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickShapeCurveRenderer::PathData
+    #      QQuickShapeCurveRunnable::pathData
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRunnable8pathData',
+    )
+    return QQuickShapeCurveRenderer.PathData._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -244,6 +264,23 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
     #  writes the data member bool QQuickShapeCurveRunnable::orphaned
     self.uglySide.call(
         'ritual_set_24QQuickShapeCurveRunnable8orphaned', value,
+    )
+
+  @pathData.SET
+  def _setPathData(self, value: QQuickShapeCurveRenderer.PathData) -> None:
+    """
+    Writes Qt's data member 'QQuickShapeCurveRenderer::PathData
+    QQuickShapeCurveRunnable::pathData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShapeCurveRenderer.PathData):
+      raise TypeException(
+          'pathData', value, QQuickShapeCurveRenderer.PathData)
+    #  writes the data member QQuickShapeCurveRenderer::PathData
+    #      QQuickShapeCurveRunnable::pathData
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRunnable8pathData',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -164,6 +164,11 @@ class QBuffer(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QBuffer'
+  #  The signals Qt declares in Qt3DCore::QBuffer, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'dataChanged', 'usageChanged', 'accessTypeChanged', 'dataAvailable',
+  )
 
   #  A C++ Qt3DCore::QBuffer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

@@ -163,6 +163,14 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLabsPlatformFileDialog'
+  #  The signals Qt declares in QQuickLabsPlatformFileDialog, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'fileModeChanged', 'fileChanged', 'filesChanged', 'currentFileChanged',
+      'currentFilesChanged', 'folderChanged', 'optionsChanged',
+      'nameFiltersChanged', 'defaultSuffixChanged', 'acceptLabelChanged',
+      'rejectLabelChanged',
+  )
 
   #  Fallback Variables
 

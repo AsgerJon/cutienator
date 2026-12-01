@@ -1,0 +1,37 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick/6.12.0/QtQuick/private/qquicktextnodeengine_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN20QQuickTextNodeEngine14TextDecorationC1Ev": ["address"],
+    "ritual_ZN20QQuickTextNodeEngine14TextDecorationC1ERKNS_14SelectionStateERK6QRectFRK6QColorN15QTextCharFormat14UnderlineStyleE": [
+      "address", "address", "address", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14TextDecoration14selectionState": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14TextDecoration14selectionState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14TextDecoration14underlineStyle": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14TextDecoration14underlineStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14TextDecoration4rect": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14TextDecoration4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14TextDecoration5color": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14TextDecoration5color": [
+      "nothing", "address", "address"
+    ]
+  }
+}

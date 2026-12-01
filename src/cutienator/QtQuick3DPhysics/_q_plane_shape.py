@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -42,9 +43,11 @@ class QPlaneShape(QAbstractCollisionShape):
   -----------
 
   Every function of Qt's QPlaneShape that has a ritual and that Python can
-  call so far, 4 names in all: 'metaObject', 'tr', 'isStaticShape',
-  'updatePhysXGeometry'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 5 names in all: 'metaObject', 'tr', 'getPhysXGeometry',
+  'isStaticShape', 'updatePhysXGeometry'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QPlaneShape that Python can
+  read are attributes, 1 in all: 'm_planeGeometry'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,11 +58,9 @@ class QPlaneShape(QAbstractCollisionShape):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPlaneShape::~QPlaneShape()': the destructor: Python never removes
     a C++ QPlaneShape.
-  - Qt's 'physx::PxGeometry *QPlaneShape::getPhysXGeometry()': gives
-    'physx::PxGeometry', which has no cute class yet.
-  - Qt's 'reads the data member physx::PxPlaneGeometry *
-    QPlaneShape::m_planeGeometry': gives 'physx::PxPlaneGeometry', which has
-    no cute class yet.
+  - Qt's 'writes the data member physx::PxPlaneGeometry *
+    QPlaneShape::m_planeGeometry': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -147,12 +148,28 @@ class QPlaneShape(QAbstractCollisionShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaneShape, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_planeGeometry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_planeGeometry.GET
+  def _getM_planeGeometry(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'physx::PxPlaneGeometry *
+    QPlaneShape::m_planeGeometry'.
+    """
+    #  reads the data member physx::PxPlaneGeometry *
+    #      QPlaneShape::m_planeGeometry
+    return self.uglySide.call('ritual_get_11QPlaneShape15m_planeGeometry')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -232,6 +249,25 @@ class QPlaneShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getPhysXGeometry(self) -> Optional[int]:
+    """
+    Calls Qt's 'physx::PxGeometry *QPlaneShape::getPhysXGeometry()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaneshape.html#getPhysXGeometry
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'physx::PxGeometry *', as a number; None
+      when Qt gave back no address.
+    """
+    #  physx::PxGeometry *QPlaneShape::getPhysXGeometry()
+    ritual = 'ritual_ZN11QPlaneShape16getPhysXGeometryEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QPlaneShape16getPhysXGeometryEv'
+    return self.uglySide.call(ritual)
 
   def updatePhysXGeometry(self) -> None:
     """

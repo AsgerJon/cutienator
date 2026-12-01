@@ -50,8 +50,8 @@ class QQsbIODeviceCollection(QQsbCollection):
   Python can call so far, 5 names in all: 'map', 'unmap', 'addEntry',
   'extractEntry', 'dumpInfo'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QQsbIODeviceCollection that Python can
-  read are attributes, 2 in all: 'device', 'version'; see the section
-  'NAMESPACE'.
+  read are attributes, 3 in all: 'device', 'devOwner', 'version'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +60,6 @@ class QQsbIODeviceCollection(QQsbCollection):
     Python never removes a C++ QQsbIODeviceCollection.
   - Qt's 'EntryMap QQsbIODeviceCollection::availableEntries() const': gives a
     type Python has no way to take yet.
-  - Qt's 'reads the data member DeviceOwner
-    QQsbIODeviceCollection::devOwner': gives the enum
-    'QQsbIODeviceCollection::DeviceOwner', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -84,6 +81,16 @@ class QQsbIODeviceCollection(QQsbCollection):
 
   #  The enums Qt writes inside QQsbIODeviceCollection, each a class in here
   #  as in C++, and the names Qt has for the combinations of its flags enums.
+
+  class DeviceOwner(CuteNum, scoped=True):
+    """
+    The enum 'QQsbIODeviceCollection::DeviceOwner' of Qt, with the 2 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    Self = Kee[int](0)
+    Extern = Kee[int](1)
 
   class MapMode(CuteNum):
     """
@@ -122,6 +129,7 @@ class QQsbIODeviceCollection(QQsbCollection):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   device = Field()
+  devOwner = Field()
   version = Field()
 
   #  Virtual Variables
@@ -142,6 +150,17 @@ class QQsbIODeviceCollection(QQsbCollection):
     from ..QtCore import QIODevice
     return QIODevice._cuteAt(address)
 
+  @devOwner.GET
+  def _getDevOwner(self) -> DeviceOwner:
+    """
+    Reads Qt's data member 'QQsbIODeviceCollection::DeviceOwner
+    QQsbIODeviceCollection::devOwner'.
+    """
+    #  reads the data member DeviceOwner QQsbIODeviceCollection::devOwner
+    return QQsbIODeviceCollection.DeviceOwner(self.uglySide.call(
+        'ritual_get_22QQsbIODeviceCollection8devOwner',
+    ))
+
   @version.GET
   def _getVersion(self) -> int:
     """
@@ -153,6 +172,21 @@ class QQsbIODeviceCollection(QQsbCollection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @devOwner.SET
+  def _setDevOwner(self, value: DeviceOwner) -> None:
+    """
+    Writes Qt's data member 'QQsbIODeviceCollection::DeviceOwner
+    QQsbIODeviceCollection::devOwner'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQsbIODeviceCollection.DeviceOwner):
+      raise TypeException(
+          'devOwner', value, QQsbIODeviceCollection.DeviceOwner)
+    #  writes the data member DeviceOwner QQsbIODeviceCollection::devOwner
+    self.uglySide.call(
+        'ritual_set_22QQsbIODeviceCollection8devOwner', value.value,
+    )
 
   @version.SET
   def _setVersion(self, value: int) -> None:

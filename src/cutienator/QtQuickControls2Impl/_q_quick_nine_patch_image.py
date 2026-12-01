@@ -47,12 +47,13 @@ class QQuickNinePatchImage(QQuickImage):
   -----------
 
   Every function of Qt's QQuickNinePatchImage that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'topPaddingChanged',
-  'leftPaddingChanged', 'rightPaddingChanged', 'bottomPaddingChanged',
-  'topInsetChanged', 'leftInsetChanged', 'rightInsetChanged',
-  'bottomInsetChanged', 'pixmapChange', 'updatePaintNode'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 20 names in all: 'metaObject', 'topPadding',
+  'leftPadding', 'rightPadding', 'bottomPadding', 'topInset', 'leftInset',
+  'rightInset', 'bottomInset', 'topPaddingChanged', 'leftPaddingChanged',
+  'rightPaddingChanged', 'bottomPaddingChanged', 'topInsetChanged',
+  'leftInsetChanged', 'rightInsetChanged', 'bottomInsetChanged',
+  'pixmapChange', 'updatePaintNode', 'd_func'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,17 +62,17 @@ class QQuickNinePatchImage(QQuickImage):
     Qt's own inner workings.
   - Qt's 'int QQuickNinePatchImage::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickNinePatchImagePrivate *QQuickNinePatchImage::d_func()': gives
-    'QQuickNinePatchImagePrivate', which has no cute class yet.
   - Qt's 'const QQuickNinePatchImagePrivate *QQuickNinePatchImage::d_func()
-    const': gives 'QQuickNinePatchImagePrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickNinePatchImagePrivate
+    *QQuickNinePatchImage::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  14 of the 29 functions Qt declares: 9 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 not a gap;
-  2 forbidden; 1 leans on 'QQuickNinePatchImage.
+  6 of the 29 functions Qt declares: 2 not a gap; 2 forbidden; 1 leans on
+  'QQuickNinePatchImage; 1 leans on 'vtable for QQuickNinePatchImage', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -88,9 +89,8 @@ class QQuickNinePatchImage(QQuickImage):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickNinePatchImage that has no cute function yet,
-    '__init__', 'bottomInset', 'bottomPadding', 'leftInset', 'leftPadding',
-    'rightInset', 'rightPadding', 'topInset', 'topPadding', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +104,13 @@ class QQuickNinePatchImage(QQuickImage):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickNinePatchImage'
+  #  The signals Qt declares in QQuickNinePatchImage, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'topPaddingChanged', 'leftPaddingChanged', 'rightPaddingChanged',
+      'bottomPaddingChanged', 'topInsetChanged', 'leftInsetChanged',
+      'rightInsetChanged', 'bottomInsetChanged',
+  )
 
   #  Fallback Variables
 
@@ -138,6 +145,97 @@ class QQuickNinePatchImage(QQuickImage):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def topPadding(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::topPadding() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#topPadding
+    """
+    #  qreal QQuickNinePatchImage::topPadding() const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickNinePatchImage10topPaddingEv',
+    )
+
+  def leftPadding(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::leftPadding() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#leftPadding
+    """
+    #  qreal QQuickNinePatchImage::leftPadding() const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickNinePatchImage11leftPaddingEv',
+    )
+
+  def rightPadding(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::rightPadding() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#rightPadding
+    """
+    #  qreal QQuickNinePatchImage::rightPadding() const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickNinePatchImage12rightPaddingEv',
+    )
+
+  def bottomPadding(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::bottomPadding() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#bottomPadding
+    """
+    #  qreal QQuickNinePatchImage::bottomPadding() const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickNinePatchImage13bottomPaddingEv',
+    )
+
+  def topInset(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::topInset() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickninepatchimage.html#topInset
+    """
+    #  qreal QQuickNinePatchImage::topInset() const
+    return self.uglySide.call('ritual_ZNK20QQuickNinePatchImage8topInsetEv')
+
+  def leftInset(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::leftInset() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#leftInset
+    """
+    #  qreal QQuickNinePatchImage::leftInset() const
+    return self.uglySide.call('ritual_ZNK20QQuickNinePatchImage9leftInsetEv')
+
+  def rightInset(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::rightInset() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#rightInset
+    """
+    #  qreal QQuickNinePatchImage::rightInset() const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickNinePatchImage10rightInsetEv',
+    )
+
+  def bottomInset(self) -> float:
+    """
+    Calls Qt's 'qreal QQuickNinePatchImage::bottomInset() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickninepatchimage.html#bottomInset
+    """
+    #  qreal QQuickNinePatchImage::bottomInset() const
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickNinePatchImage11bottomInsetEv',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,16 +256,15 @@ class QQuickNinePatchImage(QQuickImage):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQuickNinePatchImage::QQuickNinePatchImage(QQuickItem *parent)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QQuickNinePatchImagePrivate'.
+    leans on 'vtable for QQuickNinePatchImage', which Qt's source does not
+    mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickNinePatchImage.__init__' has no cute function yet. Qt's "
         "'QQuickNinePatchImage::QQuickNinePatchImage(QQuickItem *parent)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QQuickNinePatchImagePrivate'.")
+        "leans on 'vtable for QQuickNinePatchImage', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,130 +424,31 @@ class QQuickNinePatchImage(QQuickImage):
     """
     #  QSGNode *QQuickNinePatchImage::updatePaintNode(QSGNode *oldNode,
     #      UpdatePaintNodeData *data)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN20QQuickNinePatchImage15updatePaintNodeEP7QSGNodePN10QQui'
-        'ckItem19UpdatePaintNodeDataE',
-        self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
+        'ckItem19UpdatePaintNodeDataE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQuickNinePatchImage15updatePaintNodeEP7QSGNodePN'
+          '10QQuickItem19UpdatePaintNodeDataE')
+    address = self.uglySide.call(
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
 
-  @staticmethod
-  def bottomInset(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    Qt's 'qreal QQuickNinePatchImage::bottomInset() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.bottomInset' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::bottomInset() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
+    Calls Qt's 'QQuickNinePatchImagePrivate *QQuickNinePatchImage::d_func()'.
 
-  @staticmethod
-  def bottomPadding(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickNinePatchImage::bottomPadding() const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.bottomPadding' has no cute function yet. "
-        "Qt's 'qreal QQuickNinePatchImage::bottomPadding() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'const QQuickNinePatchImagePrivate'.")
+    Qt's own words: https://doc.qt.io/qt-6/qquickninepatchimage.html#d_func
 
-  @staticmethod
-  def leftInset(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickNinePatchImage::leftInset() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.leftInset' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::leftInset() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
+    Returns
+    -------
 
-  @staticmethod
-  def leftPadding(*__, **_) -> Never:
+    Optional[int]
+      The address Qt gave back, a 'QQuickNinePatchImagePrivate *', as a
+      number; None when Qt gave back no address.
     """
-    Qt's 'qreal QQuickNinePatchImage::leftPadding() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.leftPadding' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::leftPadding() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
-
-  @staticmethod
-  def rightInset(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickNinePatchImage::rightInset() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.rightInset' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::rightInset() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
-
-  @staticmethod
-  def rightPadding(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickNinePatchImage::rightPadding() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.rightPadding' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::rightPadding() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
-
-  @staticmethod
-  def topInset(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickNinePatchImage::topInset() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.topInset' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::topInset() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
-
-  @staticmethod
-  def topPadding(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickNinePatchImage::topPadding() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'const
-    QQuickNinePatchImagePrivate'.
-    """
-    raise NotImplementedError(
-        "'QQuickNinePatchImage.topPadding' has no cute function yet. Qt's "
-        "'qreal QQuickNinePatchImage::topPadding() const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'const "
-        "QQuickNinePatchImagePrivate'.")
+    #  QQuickNinePatchImagePrivate *QQuickNinePatchImage::d_func()
+    return self.uglySide.call('ritual_ZN20QQuickNinePatchImage6d_funcEv')

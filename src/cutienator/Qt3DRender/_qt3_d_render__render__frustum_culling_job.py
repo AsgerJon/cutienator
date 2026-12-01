@@ -15,11 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -27,7 +28,7 @@ from . import Qt3DRender
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtGui import QMatrix4x4
+  from ..QtGui import QMatrix4x4, QVector4D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,10 +53,10 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   -----------
 
   Every function of Qt's Qt3DRender::Render::FrustumCullingJob that has a
-  ritual and that Python can call so far, 8 names in all: 'setRoot',
+  ritual and that Python can call so far, 9 names in all: 'setRoot',
   'setManagers', 'setActive', 'isActive', 'setViewProjection',
-  'viewProjection', 'isRequired', 'run'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's
+  'viewProjection', 'isRequired', 'run', 'cullScene'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
   Qt3DRender::Render::FrustumCullingJob that Python can read are attributes,
   4 in all: 'm_viewProjection', 'm_root', 'm_manager', 'm_active'; see the
   section 'NAMESPACE'.
@@ -73,10 +74,6 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   - Qt's 'const std::vector<Entity *>
     &Qt3DRender::Render::FrustumCullingJob::visibleEntities() const': gives
     'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
-  - Qt's 'void Qt3DRender::Render::FrustumCullingJob::cullScene(Entity *e,
-    const Plane *planes)': names
-    'Qt3DRender::Render::FrustumCullingJob::Plane', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -90,9 +87,241 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::FrustumCullingJob.
   - Each name of Qt's Qt3DRender::Render::FrustumCullingJob that has no cute
-    function yet, 'cullScene', 'visibleEntities', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'visibleEntities', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
+
+  #  The classes Qt writes inside Qt3DRender::Render::FrustumCullingJob, each
+  #  a class in here as in C++.
+
+  class Plane(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's Qt3DRender::Render::FrustumCullingJob::Plane: a
+    plain Python object standing in front of one C++
+    Qt3DRender::Render::FrustumCullingJob::Plane.
+
+    C++ hands a Qt3DRender::Render::FrustumCullingJob::Plane around as a
+    copy, so every C++ Qt3DRender::Render::FrustumCullingJob::Plane behind a
+    cute one is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's Qt3DRender::Render::FrustumCullingJob::Plane yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's Qt3DRender::Render::FrustumCullingJob::Plane that Python can read
+    are attributes, 3 in all: 'planeEquation', 'normal', 'd'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'Qt3DRender::Render::FrustumCullingJob::Plane::~Plane()': the
+      destructor: Python removes its C++
+      Qt3DRender::Render::FrustumCullingJob::Plane by it, and has no other
+      use for it.
+
+    What to expect
+    --------------
+
+    - The C++ Qt3DRender::Render::FrustumCullingJob::Plane is created at the
+      first use, not by 'Qt3DRender::Render::FrustumCullingJob::Plane(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a Qt3DRender::Render::FrustumCullingJob::Plane back
+      gives a copy the ritual made for Python, in a new cute
+      Qt3DRender::Render::FrustumCullingJob::Plane.
+    """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QVector4D = WAIT['QVector4D']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'Qt3DRender::Render::FrustumCullingJob::Plane'
+
+    #  Qt's '~Qt3DRender::Render::FrustumCullingJob::Plane()'. Naming it
+    #  makes this a value class: Python owns every C++
+    #  Qt3DRender::Render::FrustumCullingJob::Plane behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's Qt3DRender::Render::FrustumCullingJob::Plane,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    planeEquation = Field()
+    normal = Field()
+    d = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @planeEquation.GET
+    def _getPlaneEquation(self) -> QVector4D:
+      """
+      Reads Qt's data member 'Vector4D
+      Qt3DRender::Render::FrustumCullingJob::Plane::planeEquation'.
+      """
+      #  reads the data member const Vector4D
+      #      Qt3DRender::Render::FrustumCullingJob::Plane::planeEquation
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane13planeEq'
+          'uation',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteOwning(address)
+
+    @normal.GET
+    def _getNormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'Vector3D
+      Qt3DRender::Render::FrustumCullingJob::Plane::normal'.
+      """
+      #  reads the data member const Vector3D
+      #      Qt3DRender::Render::FrustumCullingJob::Plane::normal
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane6normal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteOwning(address)
+
+    @d.GET
+    def _getD(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DRender::Render::FrustumCullingJob::Plane::d'.
+      """
+      #  reads the data member const float
+      #      Qt3DRender::Render::FrustumCullingJob::Plane::d
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane1d',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Plane:
+      """
+      Gives a new Qt3DRender::Render::FrustumCullingJob::Plane made by Qt's
+      copy constructor: a C++ Qt3DRender::Render::FrustumCullingJob::Plane of
+      its own, which Python owns, holding what this one holds.
+      """
+      return FrustumCullingJob.Plane(self)
+
+    def __deepcopy__(self, memo: dict) -> Plane:
+      """As '__copy__': C++ copies a Qt3DRender::Render::FrustumCullingJob::Plane whole."""
+      return FrustumCullingJob.Plane(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QVector4D)
+    def __init__(self, planeEquation: QVector4D) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::FrustumCullingJob::Plane::Plane(const Vector4D
+      &planeEquation)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-frustumcullingjob-plane.html
+
+      Parameters
+      ----------
+
+      planeEquation : QVector4D
+        Passed on as a value: Qt reads the C++ QVector4D, which stays
+        Python's own.
+      """
+      #  Qt3DRender::Render::FrustumCullingJob::Plane::Plane(const Vector4D
+      #      &planeEquation)
+      self._noteCreation(FrustumCullingJob.Plane, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneC1ERK9QVect'
+          'or4D',
+          self._valueOf(planeEquation),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: FrustumCullingJob.Plane) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::FrustumCullingJob::Plane::Plane(const
+      Qt3DRender::Render::FrustumCullingJob::Plane &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-frustumcullingjob-plane.html
+
+      Parameters
+      ----------
+
+      other : FrustumCullingJob.Plane
+        Passed on as a value: Qt reads the C++
+        Qt3DRender::Render::FrustumCullingJob::Plane, which stays Python's
+        own.
+      """
+      #  Qt3DRender::Render::FrustumCullingJob::Plane::Plane(const
+      #      Qt3DRender::Render::FrustumCullingJob::Plane &other)
+      self._noteCreation(FrustumCullingJob.Plane, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneC1ERKS2_',
+          self._valueOf(other),
+      ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,21 +694,40 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
         'ritual_ZN10Qt3DRender6Render17FrustumCullingJob3runEv',
     )
 
-  @staticmethod
-  def cullScene(*__, **_) -> Never:
+  @overload(WAIT['Qt3DRender.Render.Entity'], Plane)
+  @overload(WAIT['Qt3DRender.Render.Entity'], NoneType)
+  @overload(NoneType, Plane)
+  @overload(NoneType, NoneType)
+  def cullScene(
+      self,
+      e: Optional[Qt3DRender.Render.Entity],
+      planes: Optional[Plane],
+  ) -> None:
     """
-    Qt's 'void Qt3DRender::Render::FrustumCullingJob::cullScene(Entity *e,
-    const Plane *planes)': names
-    'Qt3DRender::Render::FrustumCullingJob::Plane', which has no cute class
-    yet.
+    Calls Qt's 'void Qt3DRender::Render::FrustumCullingJob::cullScene(Entity
+    *e, const Plane *planes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-frustumcullingjob.html#cullScene
+
+    Parameters
+    ----------
+
+    e : Optional[Qt3DRender.Render.Entity]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    planes : Optional[Plane]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.FrustumCullingJob.cullScene' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::FrustumCullingJob::cullScene(Entity *e, const "
-        "Plane *planes)': names "
-        "'Qt3DRender::Render::FrustumCullingJob::Plane', which has no cute "
-        "class yet.")
+    #  void Qt3DRender::Render::FrustumCullingJob::cullScene(Entity *e, const
+    #      Plane *planes)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render17FrustumCullingJob9cullSceneEPNS0_6En'
+        'tityEPKNS1_5PlaneE',
+        self._addressOf(e), self._addressOf(planes),
+    )
 
   @staticmethod
   def visibleEntities(*__, **_) -> Never:

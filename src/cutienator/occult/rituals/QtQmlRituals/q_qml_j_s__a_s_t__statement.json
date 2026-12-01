@@ -18,6 +18,7 @@
     "ritual_own_ZN6QQmlJS3AST9Statement13statementCastEv": [
       "address",
       "address"
-    ]
+    ],
+    "ritual_ZN6QQmlJS3AST9StatementC1Ev": ["address", "address"]
   }
 }

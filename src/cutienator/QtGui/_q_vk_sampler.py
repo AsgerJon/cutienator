@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 from . import QRhiSampler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QVkSampler(QRhiSampler):
@@ -37,16 +37,17 @@ class QVkSampler(QRhiSampler):
   Every function of Qt's QVkSampler that has a ritual and that Python can
   call so far, 2 names in all: 'destroy', 'create'. None can be made from
   Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QVkSampler that Python can read are attributes, 2
-  in all: 'lastActiveFrameSlot', 'generation'; see the section 'NAMESPACE'.
+  The data members of Qt's QVkSampler that Python can read are attributes, 3
+  in all: 'sampler', 'lastActiveFrameSlot', 'generation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkSampler::~QVkSampler()': the destructor: Python never removes a
     C++ QVkSampler.
-  - Qt's 'reads the data member VkSampler QVkSampler::sampler': gives
-    'VkSampler', which has no cute class yet.
+  - Qt's 'writes the data member VkSampler QVkSampler::sampler': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -95,6 +96,7 @@ class QVkSampler(QRhiSampler):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  sampler = Field()
   lastActiveFrameSlot = Field()
   generation = Field()
 
@@ -103,6 +105,14 @@ class QVkSampler(QRhiSampler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sampler.GET
+  def _getSampler(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'VkSampler QVkSampler::sampler'.
+    """
+    #  reads the data member VkSampler QVkSampler::sampler
+    return self.uglySide.call('ritual_get_10QVkSampler7sampler')
 
   @lastActiveFrameSlot.GET
   def _getLastActiveFrameSlot(self) -> int:

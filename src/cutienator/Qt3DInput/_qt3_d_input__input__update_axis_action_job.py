@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,12 +44,12 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
   -----------
 
   Every function of Qt's Qt3DInput::Input::UpdateAxisActionJob that has a
-  ritual and that Python can call so far, 3 names in all: 'run',
-  'processActionInput', 'processAxisInput'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's Qt3DInput::Input::UpdateAxisActionJob that Python can read
-  are attributes, 2 in all: 'm_currentTime', 'm_handler'; see the section
-  'NAMESPACE'.
+  ritual and that Python can call so far, 5 names in all: 'run',
+  'updateAction', 'processActionInput', 'updateAxis', 'processAxisInput'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's
+  Qt3DInput::Input::UpdateAxisActionJob that Python can read are attributes,
+  2 in all: 'm_currentTime', 'm_handler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +61,8 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 2 the compiler refuses its ritual as it
-  would be written here; 2 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file.
+  2 of the 8 functions Qt declares: 2 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -76,8 +76,8 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
     is as in C++.
   - Python never removes the C++ Qt3DInput::Input::UpdateAxisActionJob.
   - Each name of Qt's Qt3DInput::Input::UpdateAxisActionJob that has no cute
-    function yet, '__init__', 'updateAction', 'updateAxis', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +216,35 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
         'ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob3runEv',
     )
 
+  @overload(WAIT['Qt3DInput.Input.LogicalDevice'])
+  @overload(NoneType)
+  def updateAction(
+      self,
+      device: Optional[Qt3DInput.Input.LogicalDevice],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DInput::Input::UpdateAxisActionJob::updateAction(LogicalDevice
+    *device)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-updateaxisactionjob.html
+
+    Parameters
+    ----------
+
+    device : Optional[Qt3DInput.Input.LogicalDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DInput::Input::UpdateAxisActionJob::updateAction(LogicalDevice
+    #      *device)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob12updateActionEPNS0_'
+        '13LogicalDeviceE',
+        self._addressOf(device),
+    )
+
   @overload(WAIT['Qt3DCore.QNodeId'])
   def processActionInput(self, actionInputId: Qt3DCore.QNodeId) -> bool:
     """
@@ -239,6 +268,35 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
         'ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob18processActionInput'
         'EN8Qt3DCore7QNodeIdE',
         self._valueOf(actionInputId),
+    )
+
+  @overload(WAIT['Qt3DInput.Input.LogicalDevice'])
+  @overload(NoneType)
+  def updateAxis(
+      self,
+      device: Optional[Qt3DInput.Input.LogicalDevice],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DInput::Input::UpdateAxisActionJob::updateAxis(LogicalDevice
+    *device)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-updateaxisactionjob.html
+
+    Parameters
+    ----------
+
+    device : Optional[Qt3DInput.Input.LogicalDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void Qt3DInput::Input::UpdateAxisActionJob::updateAxis(LogicalDevice
+    #      *device)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob10updateAxisEPNS0_13'
+        'LogicalDeviceE',
+        self._addressOf(device),
     )
 
   @overload(WAIT['Qt3DCore.QNodeId'])
@@ -265,37 +323,3 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
         '8Qt3DCore7QNodeIdE',
         self._valueOf(axisInputId),
     )
-
-  @staticmethod
-  def updateAction(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DInput::Input::UpdateAxisActionJob::updateAction(LogicalDevice
-    *device)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'UpdateAxisActionJobPrivate'.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.Input.UpdateAxisActionJob.updateAction' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DInput::Input::UpdateAxisActionJob::updateAction(LogicalDevice "
-        "*device)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'UpdateAxisActionJobPrivate'.")
-
-  @staticmethod
-  def updateAxis(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DInput::Input::UpdateAxisActionJob::updateAxis(LogicalDevice
-    *device)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: member access into incomplete type
-    'UpdateAxisActionJobPrivate'.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.Input.UpdateAxisActionJob.updateAxis' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DInput::Input::UpdateAxisActionJob::updateAxis(LogicalDevice "
-        "*device)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'UpdateAxisActionJobPrivate'.")

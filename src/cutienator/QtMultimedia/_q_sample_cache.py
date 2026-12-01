@@ -12,19 +12,25 @@ QSampleCache binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QThreadPool
+  from ..QtCore import QThreadPool, QUrl
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,8 +49,8 @@ class QSampleCache(QObject):
   -----------
 
   Every function of Qt's QSampleCache that has a ritual and that Python can
-  call so far, 2 names in all: 'instance', 'threadPool'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 3 names in all: 'instance', 'isCached', 'threadPool'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,11 +59,8 @@ class QSampleCache(QObject):
     removes a C++ QSampleCache.
   - Qt's 'QFuture<SharedSamplePtr> QSampleCache::requestSampleFuture(const
     QUrl &a0, std::optional<int> targetSampleRate,
-    std::optional<SampleSourceType> forceSourceType)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'bool QSampleCache::isCached(const QUrl &url, std::optional<int>
-    targetSampleRate) const': takes a type Python has no way to hand over
-    yet.
+    std::optional<SampleSourceType> forceSourceType)': gives a type Python
+    has no way to take yet.
   - Qt's 'SampleLoadResult QSampleCache::loadSample(QSpan<const char> a0)':
     takes a type Python has no way to hand over yet.
   - Qt's 'SampleLoadResult
@@ -67,14 +70,14 @@ class QSampleCache(QObject):
     QSampleCache::loadSampleAsyncViaDecoder(QByteArray a0)': gives a type
     Python has no way to take yet.
   - Qt's 'void QSampleCache::removeUnreferencedSample(const QUrl &a0,
-    std::optional<SampleRate> targetSampleRate)': takes a type Python has no
-    way to hand over yet.
+    std::optional<SampleRate> targetSampleRate)': names the enum
+    'QtMultimediaPrivate::SampleRate', whose class cannot be named here.
   - Qt's 'SampleLoadResult QSampleCache::loadSample(const QUrl &a0,
-    std::optional<SampleSourceType> a1)': takes a type Python has no way to
-    hand over yet.
+    std::optional<SampleSourceType> a1)': gives a type Python has no way to
+    take yet.
   - Qt's 'QFuture<SampleLoadResult> QSampleCache::loadSampleAsync(const QUrl
-    &a0, std::optional<SampleSourceType> a1)': takes a type Python has no way
-    to hand over yet.
+    &a0, std::optional<SampleSourceType> a1)': gives a type Python has no way
+    to take yet.
 
   What has no ritual
   ------------------
@@ -95,7 +98,7 @@ class QSampleCache(QObject):
   - Qt tells when it has removed the C++ QSampleCache. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSampleCache that has no cute function yet, 'isCached',
+  - Each name of Qt's QSampleCache that has no cute function yet,
     'loadSample', 'loadSampleAsync', 'loadSampleAsyncViaDecoder',
     'loadSampleViaDecoder', 'removeUnreferencedSample',
     'requestSampleFuture', holds a function that raises
@@ -162,6 +165,33 @@ class QSampleCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QUrl, int)
+  @overload(QUrl, NoneType)
+  def isCached(self, url: QUrl, targetSampleRate: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QSampleCache::isCached(const QUrl &url,
+    std::optional<int> targetSampleRate) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsamplecache.html#isCached
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    targetSampleRate : Optional[int]
+      Passed on as it is. None is passed on as no value.
+    """
+    #  bool QSampleCache::isCached(const QUrl &url, std::optional<int>
+    #      targetSampleRate) const
+    targetSampleRate = self._memoryOf(
+        None if targetSampleRate is None else [targetSampleRate], ctypes.c_longlong)
+    return self.uglySide.call(
+        'ritual_ZNK12QSampleCache8isCachedERK4QUrlSt8optionalIiE',
+        self._valueOf(url), targetSampleRate[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,47 +271,34 @@ class QSampleCache(QObject):
     return QThreadPool._cuteAt(address)
 
   @staticmethod
-  def isCached(*__, **_) -> Never:
-    """
-    Qt's 'bool QSampleCache::isCached(const QUrl &url, std::optional<int>
-    targetSampleRate) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSampleCache.isCached' has no cute function yet. Qt's 'bool "
-        "QSampleCache::isCached(const QUrl &url, std::optional<int> "
-        "targetSampleRate) const': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
   def loadSample(*__, **_) -> Never:
     """
     - Qt's 'SampleLoadResult QSampleCache::loadSample(QSpan<const char> a0)':
       takes a type Python has no way to hand over yet.
     - Qt's 'SampleLoadResult QSampleCache::loadSample(const QUrl &a0,
-      std::optional<SampleSourceType> a1)': takes a type Python has no way to
-      hand over yet.
+      std::optional<SampleSourceType> a1)': gives a type Python has no way to
+      take yet.
     """
     raise NotImplementedError(
         "'QSampleCache.loadSample' has no cute function yet. Qt's "
         "'SampleLoadResult QSampleCache::loadSample(QSpan<const char> a0)': "
         "takes a type Python has no way to hand over yet. Qt's "
         "'SampleLoadResult QSampleCache::loadSample(const QUrl &a0, "
-        "std::optional<SampleSourceType> a1)': takes a type Python has no "
-        "way to hand over yet.")
+        "std::optional<SampleSourceType> a1)': gives a type Python has no "
+        "way to take yet.")
 
   @staticmethod
   def loadSampleAsync(*__, **_) -> Never:
     """
     Qt's 'QFuture<SampleLoadResult> QSampleCache::loadSampleAsync(const QUrl
-    &a0, std::optional<SampleSourceType> a1)': takes a type Python has no way
-    to hand over yet.
+    &a0, std::optional<SampleSourceType> a1)': gives a type Python has no way
+    to take yet.
     """
     raise NotImplementedError(
         "'QSampleCache.loadSampleAsync' has no cute function yet. Qt's "
         "'QFuture<SampleLoadResult> QSampleCache::loadSampleAsync(const "
-        "QUrl &a0, std::optional<SampleSourceType> a1)': takes a type "
-        "Python has no way to hand over yet.")
+        "QUrl &a0, std::optional<SampleSourceType> a1)': gives a type "
+        "Python has no way to take yet.")
 
   @staticmethod
   def loadSampleAsyncViaDecoder(*__, **_) -> Never:
@@ -313,26 +330,27 @@ class QSampleCache(QObject):
   def removeUnreferencedSample(*__, **_) -> Never:
     """
     Qt's 'void QSampleCache::removeUnreferencedSample(const QUrl &a0,
-    std::optional<SampleRate> targetSampleRate)': takes a type Python has no
-    way to hand over yet.
+    std::optional<SampleRate> targetSampleRate)': names the enum
+    'QtMultimediaPrivate::SampleRate', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QSampleCache.removeUnreferencedSample' has no cute function yet. "
         "Qt's 'void QSampleCache::removeUnreferencedSample(const QUrl &a0, "
-        "std::optional<SampleRate> targetSampleRate)': takes a type Python "
-        "has no way to hand over yet.")
+        "std::optional<SampleRate> targetSampleRate)': names the enum "
+        "'QtMultimediaPrivate::SampleRate', whose class cannot be named "
+        "here.")
 
   @staticmethod
   def requestSampleFuture(*__, **_) -> Never:
     """
     Qt's 'QFuture<SharedSamplePtr> QSampleCache::requestSampleFuture(const
     QUrl &a0, std::optional<int> targetSampleRate,
-    std::optional<SampleSourceType> forceSourceType)': takes a type Python
-    has no way to hand over yet.
+    std::optional<SampleSourceType> forceSourceType)': gives a type Python
+    has no way to take yet.
     """
     raise NotImplementedError(
         "'QSampleCache.requestSampleFuture' has no cute function yet. Qt's "
         "'QFuture<SharedSamplePtr> QSampleCache::requestSampleFuture(const "
         "QUrl &a0, std::optional<int> targetSampleRate, "
-        "std::optional<SampleSourceType> forceSourceType)': takes a type "
-        "Python has no way to hand over yet.")
+        "std::optional<SampleSourceType> forceSourceType)': gives a type "
+        "Python has no way to take yet.")

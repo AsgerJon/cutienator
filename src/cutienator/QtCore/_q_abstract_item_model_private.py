@@ -75,8 +75,6 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     *QAbstractItemModelPrivate::q_func()' takes.
   - Qt's 'QAbstractItemModelPrivate::~QAbstractItemModelPrivate()': the
     destructor: Python never removes a C++ QAbstractItemModelPrivate.
-  - Qt's 'QModelIndex QAbstractItemModelPrivate::createIndex(int row, int
-    column, void *data) const': names 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -825,6 +823,53 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZNK25QAbstractItemModelPrivate11createIndexEiii',
         row, column, id,
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
+
+  @overload(int, int)
+  @overload(int, int, object)
+  def createIndex(
+      self,
+      row: int,
+      column: int,
+      data: object = None,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QAbstractItemModelPrivate::createIndex(int row,
+    int column, void *data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelprivate.html#createIndex
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QAbstractItemModelPrivate::createIndex(int row, int
+    #      column, void *data) const
+    data = self._memoryOf(data, None, True)
+    address = self.uglySide.call(
+        'ritual_ZNK25QAbstractItemModelPrivate11createIndexEiiPv',
+        row, column, data[0],
     )
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)

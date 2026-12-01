@@ -29,6 +29,10 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QSimplexVariable: a plain Python object standing in
   front of one C++ QSimplexVariable.
 
+  C++ hands a QSimplexVariable around as a copy, so every C++
+  QSimplexVariable behind a cute one is Python's own: it is removed, by the
+  ritual named in '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -41,7 +45,7 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QSimplexVariable::~QSimplexVariable()': the destructor: Python
-    never removes a C++ QSimplexVariable.
+    removes its C++ QSimplexVariable by it, and has no other use for it.
   - Qt's 'QSimplexVariable::QSimplexVariable(QSimplexVariable &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'QSimplexVariable &QSimplexVariable::operator=(const
@@ -60,7 +64,8 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QSimplexVariable.
+  - A function giving a QSimplexVariable back gives a copy the ritual made
+    for Python, in a new cute QSimplexVariable.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -74,6 +79,11 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSimplexVariable'
+
+  #  Qt's '~QSimplexVariable()'. Naming it makes this a value class: Python
+  #  owns every C++ QSimplexVariable behind a cute one, and removes it by
+  #  this ritual.
+  __delete_ritual__ = 'ritual_ZN16QSimplexVariableD1Ev'
 
   #  Fallback Variables
 
@@ -144,6 +154,18 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSimplexVariable:
+    """
+    Gives a new QSimplexVariable made by Qt's copy constructor: a C++
+    QSimplexVariable of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSimplexVariable(self)
+
+  def __deepcopy__(self, memo: dict) -> QSimplexVariable:
+    """As '__copy__': C++ copies a QSimplexVariable whole."""
+    return QSimplexVariable(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,12 +197,12 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
     ----------
 
     a0 : QSimplexVariable
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QSimplexVariable, which stays
+      Python's own.
     """
     #  QSimplexVariable::QSimplexVariable(const QSimplexVariable &a0)
     self._noteCreation(QSimplexVariable, lambda: Rituals.call(
-        'ritual_ZN16QSimplexVariableC1ERKS_', self._addressOf(a0),
+        'ritual_ZN16QSimplexVariableC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

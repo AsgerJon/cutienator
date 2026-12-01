@@ -25,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QRect
 else:
@@ -33,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRect = WAIT['QRect']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBspTree(CuteMixin, metaclass=MetaCute):
@@ -48,28 +52,22 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBspTree that has a ritual and that Python can call
-  so far, 7 names in all: 'create', 'destroy', 'leafCount', 'insertLeaf',
-  'removeLeaf', 'parentIndex', 'firstChildIndex'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QBspTree that Python
-  can read are attributes, 3 in all: 'depth', 'visited', 'nodes'; see the
-  section 'NAMESPACE'.
+  so far, 8 names in all: 'create', 'destroy', 'climbTree', 'leafCount',
+  'insertLeaf', 'removeLeaf', 'parentIndex', 'firstChildIndex'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBspTree that Python can read are attributes, 3 in all: 'depth', 'visited',
+  'nodes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QBspTree::init(const QRect &area, NodeType type)': names the
     enum 'QBspTree::Node::Type', whose class cannot be named here.
-  - Qt's 'void QBspTree::climbTree(const QRect &rect, callback *function,
-    QBspTreeData data)': names 'QBspTree::callback', which has no cute class
-    yet.
   - Qt's 'QList<int> &QBspTree::leaf(int i)': gives 'QList<int>', which has
     no cute class yet.
   - Qt's 'void QBspTree::init(const QRect &area, int depth, NodeType type,
     int index)': names the enum 'QBspTree::Node::Type', whose class cannot be
     named here.
-  - Qt's 'void QBspTree::climbTree(const QRect &rect, callback *function,
-    QBspTreeData data, int index)': names 'QBspTree::callback', which has no
-    cute class yet.
   - Qt's 'void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
     visited, QBspTreeData data)': names 'QList<int>', which has no cute class
     yet.
@@ -90,8 +88,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBspTree back gives a copy the ritual made for
     Python, in a new cute QBspTree.
-  - Each name of Qt's QBspTree that has no cute function yet, 'climbTree',
-    'init', 'insert', 'leaf', 'remove', holds a function that raises
+  - Each name of Qt's QBspTree that has no cute function yet, 'init',
+    'insert', 'leaf', 'remove', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -109,14 +107,12 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QBspTree::Data yet. It can be made from Python, in 2
+    No function of Qt's QBspTree::Data yet. It can be made from Python, in 3
     ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QBspTree::Data::Data(void *p)': names 'void', which has no cute
-      class yet.
     - Qt's 'QBspTree::Data::~Data()': the destructor: Python removes its C++
       QBspTree::Data by it, and has no other use for it.
 
@@ -234,6 +230,30 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       #  QBspTree::Data::Data(const QBspTree::Data &other)
       self._noteCreation(QBspTree.Data, lambda: Rituals.call(
           'ritual_ZN8QBspTree4DataC1ERKS0_', self._valueOf(other),
+      ))
+
+    @overload(object)
+    def __init__(self, p: object) -> None:
+      """
+      Notes what was given, for Qt's 'QBspTree::Data::Data(void *p)', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qbsptree-data.html#Data
+
+      Parameters
+      ----------
+
+      p : object
+        Memory Qt writes: a writable object with the buffer protocol, as a
+        bytearray, a writable memoryview or an array.array, as large as Qt
+        needs: Python cannot know how much Qt writes there. Qt is handed
+        where it begins. An int is taken as an address and passed on as it
+        is, and None as no address.
+      """
+      #  QBspTree::Data::Data(void *p)
+      p = self._memoryOf(p, None, True)
+      self._noteCreation(QBspTree.Data, lambda: Rituals.call(
+          'ritual_ZN8QBspTree4DataC1EPv', p[0],
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,6 +743,84 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  void QBspTree::destroy()
     self.uglySide.call('ritual_ZN8QBspTree7destroyEv')
 
+  @overload(QRect, int, Data)
+  @overload(QRect, NoneType, Data)
+  def climbTree(
+      self,
+      rect: QRect,
+      function: Optional[int],
+      data: Data,
+  ) -> None:
+    """
+    Calls Qt's 'void QBspTree::climbTree(const QRect &rect, callback
+    *function, QBspTreeData data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbsptree.html#climbTree
+
+    Parameters
+    ----------
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    function : Optional[int]
+      The address of a 'QBspTree::callback', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    data : Data
+      Passed on as a value: Qt reads the C++ QBspTree::Data, which stays
+      Python's own.
+    """
+    #  void QBspTree::climbTree(const QRect &rect, callback *function,
+    #      QBspTreeData data)
+    self.uglySide.call(
+        'ritual_ZN8QBspTree9climbTreeERK5QRectPFvR5QListIiES2_jNS_4DataEES6'
+        '_',
+        self._valueOf(rect), function, self._valueOf(data),
+    )
+
+  @overload(QRect, int, Data, int)
+  @overload(QRect, NoneType, Data, int)
+  def climbTree(
+      self,
+      rect: QRect,
+      function: Optional[int],
+      data: Data,
+      index: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QBspTree::climbTree(const QRect &rect, callback
+    *function, QBspTreeData data, int index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbsptree.html#climbTree
+
+    Parameters
+    ----------
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    function : Optional[int]
+      The address of a 'QBspTree::callback', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    data : Data
+      Passed on as a value: Qt reads the C++ QBspTree::Data, which stays
+      Python's own.
+
+    index : int
+      Passed on as it is.
+    """
+    #  void QBspTree::climbTree(const QRect &rect, callback *function,
+    #      QBspTreeData data, int index)
+    self.uglySide.call(
+        'ritual_ZN8QBspTree9climbTreeERK5QRectPFvR5QListIiES2_jNS_4DataEES6'
+        '_i',
+        self._valueOf(rect), function, self._valueOf(data), index,
+    )
+
   @overload(QRect, int)
   def insertLeaf(self, r: QRect, i: int) -> None:
     """
@@ -764,24 +862,6 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN8QBspTree10removeLeafERK5QRecti', self._valueOf(r), i,
     )
-
-  @staticmethod
-  def climbTree(*__, **_) -> Never:
-    """
-    - Qt's 'void QBspTree::climbTree(const QRect &rect, callback *function,
-      QBspTreeData data)': names 'QBspTree::callback', which has no cute
-      class yet.
-    - Qt's 'void QBspTree::climbTree(const QRect &rect, callback *function,
-      QBspTreeData data, int index)': names 'QBspTree::callback', which has
-      no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBspTree.climbTree' has no cute function yet. Qt's 'void "
-        "QBspTree::climbTree(const QRect &rect, callback *function, "
-        "QBspTreeData data)': names 'QBspTree::callback', which has no cute "
-        "class yet. Qt's 'void QBspTree::climbTree(const QRect &rect, "
-        "callback *function, QBspTreeData data, int index)': names "
-        "'QBspTree::callback', which has no cute class yet.")
 
   @staticmethod
   def init(*__, **_) -> Never:

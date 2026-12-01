@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +52,8 @@ class QHelpSearchEngine(QObject):
   'search', 'cancelSearching', 'scheduleIndexDocumentation',
   'indexingStarted', 'indexingFinished', 'searchingStarted',
   'searchingFinished', 'indexDocumentation'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QHelpSearchEngine that Python
+  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +66,9 @@ class QHelpSearchEngine(QObject):
     never removes a C++ QHelpSearchEngine.
   - Qt's 'QList<SearchHit> QHelpSearchEngine::hits(int start, int end)
     const': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QHelpSearchEnginePrivate *
-    QHelpSearchEngine::d': gives 'QHelpSearchEnginePrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QHelpSearchEnginePrivate *
+    QHelpSearchEngine::d': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -146,6 +148,12 @@ class QHelpSearchEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpSearchEngine'
+  #  The signals Qt declares in QHelpSearchEngine, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'indexingStarted', 'indexingFinished', 'searchingStarted',
+      'searchingFinished',
+  )
 
   #  A C++ QHelpSearchEngine Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -157,12 +165,26 @@ class QHelpSearchEngine(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpSearchEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QHelpSearchEnginePrivate * QHelpSearchEngine::d'.
+    """
+    #  reads the data member QHelpSearchEnginePrivate * QHelpSearchEngine::d
+    return self.uglySide.call('ritual_get_17QHelpSearchEngine1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

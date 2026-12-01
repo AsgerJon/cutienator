@@ -149,6 +149,9 @@ class QSetFence(Qt3DRender.QFrameGraphNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QSetFence'
+  #  The signals Qt declares in Qt3DRender::QSetFence, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('handleTypeChanged', 'handleChanged')
 
   #  A C++ Qt3DRender::QSetFence Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

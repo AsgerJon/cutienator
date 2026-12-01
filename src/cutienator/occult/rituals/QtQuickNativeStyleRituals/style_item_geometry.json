@@ -7,6 +7,33 @@
   ],
   "sigils": {
     "ritual_ZN17StyleItemGeometryC1Ev": ["address"],
-    "ritual_ZN17StyleItemGeometryD1Ev": ["nothing", "address"]
+    "ritual_ZN17StyleItemGeometryD1Ev": ["nothing", "address"],
+    "ritual_ZN17StyleItemGeometryC1ERKS_": ["address", "address"],
+    "ritual_get_17StyleItemGeometry11minimumSize": ["address", "address"],
+    "ritual_set_17StyleItemGeometry11minimumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17StyleItemGeometry12implicitSize": ["address", "address"],
+    "ritual_set_17StyleItemGeometry12implicitSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17StyleItemGeometry11contentRect": ["address", "address"],
+    "ritual_set_17StyleItemGeometry11contentRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17StyleItemGeometry10layoutRect": ["address", "address"],
+    "ritual_set_17StyleItemGeometry10layoutRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17StyleItemGeometry16ninePatchMargins": [
+      "address", "address"
+    ],
+    "ritual_set_17StyleItemGeometry16ninePatchMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17StyleItemGeometry16focusFrameRadius": ["double", "address"],
+    "ritual_set_17StyleItemGeometry16focusFrameRadius": [
+      "nothing", "address", "double"
+    ]
   }
 }

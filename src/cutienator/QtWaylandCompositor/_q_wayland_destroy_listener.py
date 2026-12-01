@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,8 +38,9 @@ class QWaylandDestroyListener(QObject):
   -----------
 
   Every function of Qt's QWaylandDestroyListener that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'reset'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
+  'listenForDestruction', 'reset', 'fired'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,16 +49,10 @@ class QWaylandDestroyListener(QObject):
     Qt's own inner workings.
   - Qt's 'int QWaylandDestroyListener::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandDestroyListenerPrivate *QWaylandDestroyListener::d_func()':
-    gives 'QWaylandDestroyListenerPrivate', which has no cute class yet.
   - Qt's 'const QWaylandDestroyListenerPrivate
-    *QWaylandDestroyListener::d_func() const': gives
-    'QWaylandDestroyListenerPrivate', which has no cute class yet.
-  - Qt's 'void QWaylandDestroyListener::listenForDestruction(struct
-    wl_resource *resource)': names 'struct wl_resource', which has no cute
-    class yet.
-  - Qt's 'void QWaylandDestroyListener::fired(void *data)': names 'void',
-    which has no cute class yet.
+    *QWaylandDestroyListener::d_func() const': takes in Python what
+    'QWaylandDestroyListenerPrivate *QWaylandDestroyListener::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -78,9 +73,6 @@ class QWaylandDestroyListener(QObject):
   - Qt tells when it has removed the C++ QWaylandDestroyListener. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandDestroyListener that has no cute function yet,
-    'fired', 'listenForDestruction', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +130,9 @@ class QWaylandDestroyListener(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandDestroyListener'
+  #  The signals Qt declares in QWaylandDestroyListener, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('fired',)
 
   #  What C++ makes a QWaylandDestroyListener of, unasked, where a
   #  QWaylandDestroyListener is taken: the one argument of each constructor
@@ -245,6 +240,50 @@ class QWaylandDestroyListener(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandDestroyListenerPrivate
+    *QWaylandDestroyListener::d_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylanddestroylistener.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandDestroyListenerPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QWaylandDestroyListenerPrivate *QWaylandDestroyListener::d_func()
+    return self.uglySide.call('ritual_ZN23QWaylandDestroyListener6d_funcEv')
+
+  @overload(int)
+  @overload(NoneType)
+  def listenForDestruction(self, resource: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QWaylandDestroyListener::listenForDestruction(struct
+    wl_resource *resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylanddestroylistener.html#listenForDestruction
+
+    Parameters
+    ----------
+
+    resource : Optional[int]
+      The address of a 'struct wl_resource', which no cute class stands for,
+      as a number: an int, passed on as it is. None is passed on as no
+      address.
+    """
+    #  void QWaylandDestroyListener::listenForDestruction(struct wl_resource
+    #      *resource)
+    self.uglySide.call(
+        'ritual_ZN23QWaylandDestroyListener20listenForDestructionEP11wl_res'
+        'ource',
+        resource,
+    )
+
   def reset(self) -> None:
     """
     Calls Qt's 'void QWaylandDestroyListener::reset()'.
@@ -254,27 +293,25 @@ class QWaylandDestroyListener(QObject):
     #  void QWaylandDestroyListener::reset()
     self.uglySide.call('ritual_ZN23QWaylandDestroyListener5resetEv')
 
-  @staticmethod
-  def fired(*__, **_) -> Never:
+  @overload(object)
+  def fired(self, data: object) -> None:
     """
-    Qt's 'void QWaylandDestroyListener::fired(void *data)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandDestroyListener.fired' has no cute function yet. Qt's "
-        "'void QWaylandDestroyListener::fired(void *data)': names 'void', "
-        "which has no cute class yet.")
+    Calls Qt's 'void QWaylandDestroyListener::fired(void *data)'.
 
-  @staticmethod
-  def listenForDestruction(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qwaylanddestroylistener.html#fired
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    Qt's 'void QWaylandDestroyListener::listenForDestruction(struct
-    wl_resource *resource)': names 'struct wl_resource', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandDestroyListener.listenForDestruction' has no cute "
-        "function yet. Qt's 'void "
-        "QWaylandDestroyListener::listenForDestruction(struct wl_resource "
-        "*resource)': names 'struct wl_resource', which has no cute class "
-        "yet.")
+    #  void QWaylandDestroyListener::fired(void *data)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN23QWaylandDestroyListener5firedEPv', data[0],
+    )

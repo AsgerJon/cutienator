@@ -39,8 +39,8 @@ class QMetaMethodArgument(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QMetaMethodArgument yet. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QMetaMethodArgument that
-  Python can read are attributes, 2 in all: 'metaType', 'name'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 3 in all: 'metaType', 'name', 'data'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +48,8 @@ class QMetaMethodArgument(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMetaMethodArgument::~QMetaMethodArgument()': the destructor:
     Python removes its C++ QMetaMethodArgument by it, and has no other use
     for it.
-  - Qt's 'reads the data member const void * QMetaMethodArgument::data':
-    gives 'void', which has no cute class yet.
+  - Qt's 'writes the data member const void * QMetaMethodArgument::data': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,6 +94,7 @@ class QMetaMethodArgument(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   metaType = Field()
   name = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -120,6 +121,14 @@ class QMetaMethodArgument(CuteMixin, metaclass=MetaCute):
     #  reads the data member const char * QMetaMethodArgument::name
     chars = self.uglySide.call('ritual_get_19QMetaMethodArgument4name')
     return None if not chars else ctypes.string_at(chars).decode()
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'const void * QMetaMethodArgument::data'.
+    """
+    #  reads the data member const void * QMetaMethodArgument::data
+    return self.uglySide.call('ritual_get_19QMetaMethodArgument4data')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

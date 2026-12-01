@@ -47,10 +47,9 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   What has no ritual
   ------------------
 
-  43 of the 44 functions Qt declares: 27 leans on 'qdbus_resolve_me(char
+  43 of the 44 functions Qt declares: 39 leans on 'qdbus_resolve_me(char
   const*)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken; 12 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 forbidden.
+  no code for that could be taken; 4 forbidden.
 
   What to expect
   --------------
@@ -389,15 +388,15 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   @staticmethod
   def toBool(*__, **_) -> Never:
     """
-    Qt's 'bool QDBusDemarshaller::toBool()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qIterGet'.
+    Qt's 'bool QDBusDemarshaller::toBool()': leans on 'qdbus_resolve_me(char
+    const*)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toBool' has no cute function yet. Qt's 'bool "
-        "QDBusDemarshaller::toBool()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'qIterGet'.")
+        "QDBusDemarshaller::toBool()': leans on 'qdbus_resolve_me(char "
+        "const*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def toByte(*__, **_) -> Never:
@@ -442,41 +441,41 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   @staticmethod
   def toDouble(*__, **_) -> Never:
     """
-    Qt's 'double QDBusDemarshaller::toDouble()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'qIterGet'.
+    Qt's 'double QDBusDemarshaller::toDouble()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toDouble' has no cute function yet. Qt's "
-        "'double QDBusDemarshaller::toDouble()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'qIterGet'.")
+        "'double QDBusDemarshaller::toDouble()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toInt(*__, **_) -> Never:
     """
-    Qt's 'int QDBusDemarshaller::toInt()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qIterGet'.
+    Qt's 'int QDBusDemarshaller::toInt()': leans on 'qdbus_resolve_me(char
+    const*)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toInt' has no cute function yet. Qt's 'int "
-        "QDBusDemarshaller::toInt()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'qIterGet'.")
+        "QDBusDemarshaller::toInt()': leans on 'qdbus_resolve_me(char "
+        "const*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def toLongLong(*__, **_) -> Never:
     """
-    Qt's 'qlonglong QDBusDemarshaller::toLongLong()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'qIterGet'.
+    Qt's 'qlonglong QDBusDemarshaller::toLongLong()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toLongLong' has no cute function yet. Qt's "
-        "'qlonglong QDBusDemarshaller::toLongLong()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qIterGet'.")
+        "'qlonglong QDBusDemarshaller::toLongLong()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toObjectPath(*__, **_) -> Never:
@@ -494,29 +493,29 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   @staticmethod
   def toObjectPathUnchecked(*__, **_) -> Never:
     """
-    Qt's 'QDBusObjectPath QDBusDemarshaller::toObjectPathUnchecked()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'qIterGet'.
+    Qt's 'QDBusObjectPath QDBusDemarshaller::toObjectPathUnchecked()': leans
+    on 'qdbus_resolve_me(char const*)', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toObjectPathUnchecked' has no cute function "
         "yet. Qt's 'QDBusObjectPath "
-        "QDBusDemarshaller::toObjectPathUnchecked()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qIterGet'.")
+        "QDBusDemarshaller::toObjectPathUnchecked()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toShort(*__, **_) -> Never:
     """
-    Qt's 'short QDBusDemarshaller::toShort()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'qIterGet'.
+    Qt's 'short QDBusDemarshaller::toShort()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toShort' has no cute function yet. Qt's 'short "
-        "QDBusDemarshaller::toShort()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'qIterGet'.")
+        "QDBusDemarshaller::toShort()': leans on 'qdbus_resolve_me(char "
+        "const*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def toSignature(*__, **_) -> Never:
@@ -534,16 +533,16 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   @staticmethod
   def toSignatureUnchecked(*__, **_) -> Never:
     """
-    Qt's 'QDBusSignature QDBusDemarshaller::toSignatureUnchecked()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'qIterGet'.
+    Qt's 'QDBusSignature QDBusDemarshaller::toSignatureUnchecked()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toSignatureUnchecked' has no cute function yet. "
         "Qt's 'QDBusSignature QDBusDemarshaller::toSignatureUnchecked()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'qIterGet'.")
+        "leans on 'qdbus_resolve_me(char const*)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def toString(*__, **_) -> Never:
@@ -588,69 +587,68 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   @staticmethod
   def toStringUnchecked(*__, **_) -> Never:
     """
-    Qt's 'QString QDBusDemarshaller::toStringUnchecked()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'qIterGet'.
+    Qt's 'QString QDBusDemarshaller::toStringUnchecked()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toStringUnchecked' has no cute function yet. "
-        "Qt's 'QString QDBusDemarshaller::toStringUnchecked()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'qIterGet'.")
+        "Qt's 'QString QDBusDemarshaller::toStringUnchecked()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toUInt(*__, **_) -> Never:
     """
-    Qt's 'uint QDBusDemarshaller::toUInt()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qIterGet'.
+    Qt's 'uint QDBusDemarshaller::toUInt()': leans on 'qdbus_resolve_me(char
+    const*)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toUInt' has no cute function yet. Qt's 'uint "
-        "QDBusDemarshaller::toUInt()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'qIterGet'.")
+        "QDBusDemarshaller::toUInt()': leans on 'qdbus_resolve_me(char "
+        "const*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def toULongLong(*__, **_) -> Never:
     """
-    Qt's 'qulonglong QDBusDemarshaller::toULongLong()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'qIterGet'.
+    Qt's 'qulonglong QDBusDemarshaller::toULongLong()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toULongLong' has no cute function yet. Qt's "
-        "'qulonglong QDBusDemarshaller::toULongLong()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qIterGet'.")
+        "'qulonglong QDBusDemarshaller::toULongLong()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toUShort(*__, **_) -> Never:
     """
-    Qt's 'ushort QDBusDemarshaller::toUShort()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'qIterGet'.
+    Qt's 'ushort QDBusDemarshaller::toUShort()': leans on
+    'qdbus_resolve_me(char const*)', which Qt's source does not mark for use
+    from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toUShort' has no cute function yet. Qt's "
-        "'ushort QDBusDemarshaller::toUShort()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'qIterGet'.")
+        "'ushort QDBusDemarshaller::toUShort()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toUnixFileDescriptor(*__, **_) -> Never:
     """
     Qt's 'QDBusUnixFileDescriptor QDBusDemarshaller::toUnixFileDescriptor()':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'qIterGet'.
+    leans on 'qdbus_resolve_me(char const*)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDBusDemarshaller.toUnixFileDescriptor' has no cute function yet. "
         "Qt's 'QDBusUnixFileDescriptor "
-        "QDBusDemarshaller::toUnixFileDescriptor()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'qIterGet'.")
+        "QDBusDemarshaller::toUnixFileDescriptor()': leans on "
+        "'qdbus_resolve_me(char const*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def toVariant(*__, **_) -> Never:

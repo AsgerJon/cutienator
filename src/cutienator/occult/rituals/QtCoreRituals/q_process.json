@@ -159,6 +159,7 @@
     "ritual_drop_QProcess__std_function_void": ["nothing", "address"],
     "ritual_drop_QProcess__QProcess_Use_setChildProcessModifier_Instead": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZN8QProcess17setupChildProcessEv": ["address", "address"]
   }
 }

@@ -57,13 +57,14 @@ class QItemDelegate(QAbstractItemDelegate):
   -----------
 
   Every function of Qt's QItemDelegate that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'hasClipping',
+  call so far, 27 names in all: 'metaObject', 'tr', 'hasClipping',
   'setClipping', 'paint', 'sizeHint', 'createEditor', 'setEditorData',
   'setModelData', 'updateEditorGeometry', 'itemEditorFactory',
   'setItemEditorFactory', 'drawDisplay', 'drawDecoration', 'drawFocus',
   'drawCheck', 'drawBackground', 'doLayout', 'rect', 'eventFilter',
   'editorEvent', 'setOptions', 'decoration', 'selectedPixmap', 'doCheck',
-  'textRectangle'. It can be made from Python, in 1 way; see '__init__'.
+  'textRectangle', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +75,8 @@ class QItemDelegate(QAbstractItemDelegate):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QItemDelegate::~QItemDelegate()': the destructor: Python never
     removes a C++ QItemDelegate.
-  - Qt's 'QItemDelegatePrivate *QItemDelegate::d_func()': gives
-    'QItemDelegatePrivate', which has no cute class yet.
-  - Qt's 'const QItemDelegatePrivate *QItemDelegate::d_func() const': gives
-    'QItemDelegatePrivate', which has no cute class yet.
+  - Qt's 'const QItemDelegatePrivate *QItemDelegate::d_func() const': takes
+    in Python what 'QItemDelegatePrivate *QItemDelegate::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -1261,3 +1260,19 @@ class QItemDelegate(QAbstractItemDelegate):
         self._addressOf(event), self._addressOf(model),
         self._valueOf(option), self._valueOf(index),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QItemDelegatePrivate *QItemDelegate::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qitemdelegate.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QItemDelegatePrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QItemDelegatePrivate *QItemDelegate::d_func()
+    return self.uglySide.call('ritual_ZN13QItemDelegate6d_funcEv')

@@ -54,6 +54,11 @@ class PreviewManager(QObject):
   qdesigner_internal::PreviewManager is built on Qt's QObject, and has
   everything that class has.
 
+  C++ hands a qdesigner_internal::PreviewManager around as a copy, so every
+  C++ qdesigner_internal::PreviewManager behind a cute one is Python's own:
+  it is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes.
+
   What exists
   -----------
 
@@ -74,8 +79,8 @@ class PreviewManager(QObject):
     qdesigner_internal::PreviewManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::PreviewManager::~PreviewManager()': the
-    destructor: Python never removes a C++
-    qdesigner_internal::PreviewManager.
+    destructor: Python removes its C++ qdesigner_internal::PreviewManager by
+    it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -92,7 +97,9 @@ class PreviewManager(QObject):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ qdesigner_internal::PreviewManager.
+  - A function giving a qdesigner_internal::PreviewManager back gives a copy
+    the ritual made for Python, in a new cute
+    qdesigner_internal::PreviewManager.
   - Qt tells when it has removed the C++ qdesigner_internal::PreviewManager.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
@@ -168,6 +175,9 @@ class PreviewManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::PreviewManager'
+  #  The signals Qt declares in qdesigner_internal::PreviewManager, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('firstPreviewOpened', 'lastPreviewClosed')
 
   #  A C++ qdesigner_internal::PreviewManager Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -197,6 +207,11 @@ class PreviewManager(QObject):
            )),
       ),
   }
+
+  #  Qt's '~qdesigner_internal::PreviewManager()'. Naming it makes this a
+  #  value class: Python owns every C++ qdesigner_internal::PreviewManager
+  #  behind a cute one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN18qdesigner_internal14PreviewManagerD1Ev'
 
   #  Fallback Variables
 
@@ -338,6 +353,18 @@ class PreviewManager(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PreviewManager:
+    """
+    Gives a new qdesigner_internal::PreviewManager made by Qt's copy
+    constructor: a C++ qdesigner_internal::PreviewManager of its own, which
+    Python owns, holding what this one holds.
+    """
+    return PreviewManager(self)
+
+  def __deepcopy__(self, memo: dict) -> PreviewManager:
+    """As '__copy__': C++ copies a qdesigner_internal::PreviewManager whole."""
+    return PreviewManager(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,14 +412,14 @@ class PreviewManager(QObject):
     ----------
 
     other : PreviewManager
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::PreviewManager, which stays Python's own.
     """
     #  qdesigner_internal::PreviewManager::PreviewManager(const
     #      PreviewManager &other)
     self._noteCreation(PreviewManager, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal14PreviewManagerC1ERKS0_',
-        self._addressOf(other),
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

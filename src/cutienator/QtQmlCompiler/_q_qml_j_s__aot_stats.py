@@ -22,9 +22,14 @@ from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QJsonDocument
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QJsonDocument = WAIT['QJsonDocument']
 
 
 class AotStats(CuteMixin, metaclass=MetaCute):
@@ -40,9 +45,10 @@ class AotStats(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJS::AotStats that has a ritual and that Python
-  can call so far, 5 names in all: 'registerFile', 'addEntry', 'insert',
-  'saveToDisk', 'toJsonDocument'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 8 names in all: 'registerFile', 'addEntry', 'insert',
+  'saveToDisk', 'parseAotstatsFile', 'aggregateAotstatsList',
+  'fromJsonDocument', 'toJsonDocument'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,13 +58,6 @@ class AotStats(CuteMixin, metaclass=MetaCute):
     QList<QQmlJS::AotStatsEntry>>>', which has no cute class yet.
   - Qt's 'std::optional<QStringList> QQmlJS::AotStats::readAllLines(const
     QString &path)': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const
-    QString &aotstatsPath)': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<AotStats>
-    QQmlJS::AotStats::aggregateAotstatsList(const QString
-    &aotstatsListPath)': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<AotStats> QQmlJS::AotStats::fromJsonDocument(const
-    QJsonDocument &a0)': gives a type Python has no way to take yet.
   - Qt's 'QQmlJS::AotStats::~AotStats()': the destructor: Python removes its
     C++ QQmlJS::AotStats by it, and has no other use for it.
 
@@ -75,14 +74,114 @@ class AotStats(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJS::AotStats back gives a copy the ritual made
     for Python, in a new cute QQmlJS::AotStats.
   - Each name of Qt's QQmlJS::AotStats that has no cute function yet,
-    'aggregateAotstatsList', 'entries', 'fromJsonDocument',
-    'parseAotstatsFile', 'readAllLines', holds a function that raises
+    'entries', 'readAllLines', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  def parseAotstatsFile(aotstatsPath: str) -> Optional[AotStats]:
+    """
+    Calls Qt's 'std::optional<AotStats>
+    QQmlJS::AotStats::parseAotstatsFile(const QString &aotstatsPath)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-aotstats.html#parseAotstatsFile
+
+    Parameters
+    ----------
+
+    aotstatsPath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[AotStats]
+      A new cute QQmlJS::AotStats around the copy Qt gave back. Python owns
+      it. None where Qt gave back none.
+    """
+    #  std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const
+    #      QString &aotstatsPath)
+    address = Rituals.call(
+        'ritual_ZN6QQmlJS8AotStats17parseAotstatsFileERK7QString',
+        aotstatsPath,
+    )
+    if address is None:
+      return None
+    return AotStats._cuteOwning(address)
+
+  @staticmethod
+  @overload(str)
+  def aggregateAotstatsList(aotstatsListPath: str) -> Optional[AotStats]:
+    """
+    Calls Qt's 'std::optional<AotStats>
+    QQmlJS::AotStats::aggregateAotstatsList(const QString
+    &aotstatsListPath)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-aotstats.html#aggregateAotstatsList
+
+    Parameters
+    ----------
+
+    aotstatsListPath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[AotStats]
+      A new cute QQmlJS::AotStats around the copy Qt gave back. Python owns
+      it. None where Qt gave back none.
+    """
+    #  std::optional<AotStats> QQmlJS::AotStats::aggregateAotstatsList(const
+    #      QString &aotstatsListPath)
+    address = Rituals.call(
+        'ritual_ZN6QQmlJS8AotStats21aggregateAotstatsListERK7QString',
+        aotstatsListPath,
+    )
+    if address is None:
+      return None
+    return AotStats._cuteOwning(address)
+
+  @staticmethod
+  @overload(QJsonDocument)
+  def fromJsonDocument(document: QJsonDocument) -> Optional[AotStats]:
+    """
+    Calls Qt's 'std::optional<AotStats>
+    QQmlJS::AotStats::fromJsonDocument(const QJsonDocument &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-aotstats.html#fromJsonDocument
+
+    Parameters
+    ----------
+
+    document : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[AotStats]
+      A new cute QQmlJS::AotStats around the copy Qt gave back. Python owns
+      it. None where Qt gave back none.
+    """
+    #  std::optional<AotStats> QQmlJS::AotStats::fromJsonDocument(const
+    #      QJsonDocument &a0)
+    address = Rituals.call(
+        'ritual_ZN6QQmlJS8AotStats16fromJsonDocumentERK13QJsonDocument',
+        CuteMixin._valueOf(document),
+    )
+    if address is None:
+      return None
+    return AotStats._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,19 +406,6 @@ class AotStats(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def aggregateAotstatsList(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<AotStats>
-    QQmlJS::AotStats::aggregateAotstatsList(const QString
-    &aotstatsListPath)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AotStats.aggregateAotstatsList' has no cute function yet. "
-        "Qt's 'std::optional<AotStats> "
-        "QQmlJS::AotStats::aggregateAotstatsList(const QString "
-        "&aotstatsListPath)': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def entries(*__, **_) -> Never:
     """
     Qt's 'const QHash<QString, QHash<QString, QList<AotStatsEntry>>>
@@ -332,29 +418,6 @@ class AotStats(CuteMixin, metaclass=MetaCute):
         "&QQmlJS::AotStats::entries() const': gives 'QHash<QString, "
         "QHash<QString, QList<QQmlJS::AotStatsEntry>>>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def fromJsonDocument(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<AotStats> QQmlJS::AotStats::fromJsonDocument(const
-    QJsonDocument &a0)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AotStats.fromJsonDocument' has no cute function yet. Qt's "
-        "'std::optional<AotStats> QQmlJS::AotStats::fromJsonDocument(const "
-        "QJsonDocument &a0)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def parseAotstatsFile(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const
-    QString &aotstatsPath)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AotStats.parseAotstatsFile' has no cute function yet. Qt's "
-        "'std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const "
-        "QString &aotstatsPath)': gives a type Python has no way to take "
-        "yet.")
 
   @staticmethod
   def readAllLines(*__, **_) -> Never:

@@ -73,9 +73,12 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   - Qt's 'int SignalTransition::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QBindable<QQmlScriptString> SignalTransition::bindableGuard()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QQmlScriptString>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QJSValue> SignalTransition::bindableSignal()': gives a
-    type Python has no way to take yet.
+    binding of Qt's properties, 'QBindable<QJSValue>', which has no cute
+    class: the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -181,6 +184,9 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'SignalTransition'
+  #  The signals Qt declares in SignalTransition, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('guardChanged', 'invokeYourself', 'qmlSignalChanged')
 
   #  Qt's SignalTransition is built on more than one class. The part of a C++
   #  SignalTransition that belongs to a class after the first begins
@@ -501,9 +507,13 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   def bindableGuard(*__, **_) -> Never:
     """
     Qt's 'QBindable<QQmlScriptString> SignalTransition::bindableGuard()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QQmlScriptString>', which
+    has no cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'SignalTransition.bindableGuard' has no cute function yet. Qt's "
         "'QBindable<QQmlScriptString> SignalTransition::bindableGuard()': "
-        "gives a type Python has no way to take yet.")
+        "gives a binding of Qt's properties, 'QBindable<QQmlScriptString>', "
+        "which has no cute class: the property is read and written by its "
+        "own getter and setter.")

@@ -12,6 +12,8 @@ QQmlVMEMetaObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -25,7 +27,7 @@ from ..QtCore import QList, QMetaObject
 from . import QQmlInterceptorMetaObject, QQmlPropertyCache, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QDate, QDateTime, QObject, QPointF, QRectF
   from ..QtCore import QRegularExpression, QSizeF, QTime, QUrl, QVariant
@@ -55,9 +57,10 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   -----------
 
   Every function of Qt's QQmlVMEMetaObject that has a ritual and that Python
-  can call so far, 47 names in all: 'vmeMethod', 'setVmeMethod',
-  'vmeProperty', 'setVMEProperty', 'connectAliasSignal', 'get',
-  'getForProperty', 'getForMethod', 'getForSignal', 'propOffset',
+  can call so far, 55 names in all: 'aliasTarget', 'vmeMethod',
+  'setVmeMethod', 'vmeProperty', 'setVMEProperty', 'connectAliasSignal',
+  'get', 'getForProperty', 'getForMethod', 'getForSignal', 'list_append',
+  'list_clear', 'list_append_nosignal', 'list_clear_nosignal', 'propOffset',
   'propCount', 'aliasOffset', 'aliasCount', 'signalOffset', 'signalCount',
   'methodOffset', 'methodCount', 'propertyAndMethodStorageAsMemberData',
   'readPropertyAsInt', 'readPropertyAsBool', 'readPropertyAsDouble',
@@ -67,14 +70,14 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   'readPropertyAsRectF', 'readPropertyAsQObject', 'initPropertyAsList',
   'writeProperty', 'ensureQObjectWrapper', 'mark', 'connectAlias', 'method',
   'readVarProperty', 'writeVarProperty', 'readPropertyAsVariant',
-  'parentVMEMetaObject', 'setParentVMEMetaObject',
-  'getQObjectGuardForProperty', 'engine', 'qmlObjectId',
-  'findCompiledObject', 'writeKnownVarProperty'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QQmlVMEMetaObject that Python can read are
-  attributes, 5 in all: 'm_engine', 'm_propertyAndMethodStorage',
-  'm_varObjectGuards', 'm_qmlObjectId', 'm_numAliases'; see the section
-  'NAMESPACE'.
+  'parentVMEMetaObject', 'setParentVMEMetaObject', 'activate',
+  'getQObjectGuardForProperty', 'engine', 'qmlObjectId', 'metaCall',
+  'getListProperty', 'findCompiledObject', 'writeKnownVarProperty'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QQmlVMEMetaObject that Python can
+  read are attributes, 6 in all: 'm_engine', 'm_aliasEndpoints',
+  'm_propertyAndMethodStorage', 'm_varObjectGuards', 'm_qmlObjectId',
+  'm_numAliases'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,23 +89,6 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     which has no cute class yet.
   - Qt's 'QQmlVMEMetaObject::~QQmlVMEMetaObject()': the destructor: Python
     never removes a C++ QQmlVMEMetaObject.
-  - Qt's 'bool QQmlVMEMetaObject::aliasTarget(int index, QObject **target,
-    int *coreIndex, int *valueTypeIndex) const': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QQmlVMEMetaObject::list_append(QQmlListProperty<QObject>
-    *prop, QObject *o)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-  - Qt's 'void QQmlVMEMetaObject::list_clear(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void
-    QQmlVMEMetaObject::list_append_nosignal(QQmlListProperty<QObject> *prop,
-    QObject *o)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-  - Qt's 'void
-    QQmlVMEMetaObject::list_clear_nosignal(QQmlListProperty<QObject> *prop)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-  - Qt's 'void QQmlVMEMetaObject::activate(QObject *a0, int a1, void **a2)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlVMEMetaObject::contextData()
     const': gives a type Python has no way to take yet.
   - Qt's 'QQmlRefPointer<QV4::ExecutableCompilationUnit>
@@ -112,14 +98,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
     yet.
-  - Qt's 'int QQmlVMEMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
-    int _id, void **_a)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QQmlVMEMetaObject::getListProperty(int id,
-    QQmlListProperty<QObject> *target)': names 'QQmlListProperty<QObject>',
-    which has no cute class yet.
-  - Qt's 'reads the data member QQmlVMEMetaObjectEndpoint *
-    QQmlVMEMetaObject::m_aliasEndpoints': gives 'QQmlVMEMetaObjectEndpoint',
-    which has no cute class yet.
+  - Qt's 'writes the data member QQmlVMEMetaObjectEndpoint *
+    QQmlVMEMetaObject::m_aliasEndpoints': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,10 +119,8 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     is as in C++.
   - Python never removes the C++ QQmlVMEMetaObject.
   - Each name of Qt's QQmlVMEMetaObject that has no cute function yet,
-    '__init__', 'activate', 'aliasTarget', 'compilationUnit', 'contextData',
-    'getListProperty', 'list_append', 'list_append_nosignal', 'list_clear',
-    'list_clear_nosignal', 'setCompilationUnit', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'compilationUnit', 'contextData', 'setCompilationUnit', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +274,127 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     )
     return QQmlVMEMetaObject._cuteAt(address)
 
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def list_append(prop: Optional[int], o: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void QQmlVMEMetaObject::list_append(QQmlListProperty<QObject>
+    *prop, QObject *o)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvmemetaobject.html#list_append
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlVMEMetaObject::list_append(QQmlListProperty<QObject> *prop,
+    #      QObject *o)
+    Rituals.call(
+        'ritual_ZN17QQmlVMEMetaObject11list_appendEP16QQmlListPropertyI7QOb'
+        'jectEPS1_',
+        prop, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def list_clear(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void QQmlVMEMetaObject::list_clear(QQmlListProperty<QObject>
+    *prop)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvmemetaobject.html#list_clear
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlVMEMetaObject::list_clear(QQmlListProperty<QObject> *prop)
+    Rituals.call(
+        'ritual_ZN17QQmlVMEMetaObject10list_clearEP16QQmlListPropertyI7QObj'
+        'ectE',
+        prop,
+    )
+
+  @staticmethod
+  @overload(int, QObject)
+  @overload(int, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def list_append_nosignal(
+      prop: Optional[int],
+      o: Optional[QObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlVMEMetaObject::list_append_nosignal(QQmlListProperty<QObject> *prop,
+    QObject *o)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvmemetaobject.html#list_append_nosignal
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlVMEMetaObject::list_append_nosignal(QQmlListProperty<QObject>
+    #      *prop, QObject *o)
+    Rituals.call(
+        'ritual_ZN17QQmlVMEMetaObject20list_append_nosignalEP16QQmlListProp'
+        'ertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(o, 'QObject'),
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def list_clear_nosignal(prop: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQmlVMEMetaObject::list_clear_nosignal(QQmlListProperty<QObject> *prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvmemetaobject.html#list_clear_nosignal
+
+    Parameters
+    ----------
+
+    prop : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQmlVMEMetaObject::list_clear_nosignal(QQmlListProperty<QObject>
+    #      *prop)
+    Rituals.call(
+        'ritual_ZN17QQmlVMEMetaObject19list_clear_nosignalEP16QQmlListPrope'
+        'rtyI7QObjectE',
+        prop,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,6 +419,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_engine = Field()
+  m_aliasEndpoints = Field()
   m_propertyAndMethodStorage = Field()
   m_varObjectGuards = Field()
   m_qmlObjectId = Field()
@@ -340,6 +441,18 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     #      QQmlVMEMetaObject::m_engine
     address = self.uglySide.call('ritual_get_17QQmlVMEMetaObject8m_engine')
     return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_aliasEndpoints.GET
+  def _getM_aliasEndpoints(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlVMEMetaObjectEndpoint *
+    QQmlVMEMetaObject::m_aliasEndpoints'.
+    """
+    #  reads the data member QQmlVMEMetaObjectEndpoint *
+    #      QQmlVMEMetaObject::m_aliasEndpoints
+    return self.uglySide.call(
+        'ritual_get_17QQmlVMEMetaObject16m_aliasEndpoints',
+    )
 
   @m_propertyAndMethodStorage.GET
   def _getM_propertyAndMethodStorage(self) -> QV4.WeakValue:
@@ -389,6 +502,46 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  reads the data member int QQmlVMEMetaObject::m_numAliases
     return self.uglySide.call('ritual_get_17QQmlVMEMetaObject12m_numAliases')
+
+  @overload(int, builtins.object)
+  def aliasTarget(self, index: int, target: object) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QQmlVMEMetaObject::aliasTarget(int index, QObject
+    **target, int *coreIndex, int *valueTypeIndex) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvmemetaobject.html#aliasTarget
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    target : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'coreIndex' and
+      'valueTypeIndex'.
+    """
+    #  bool QQmlVMEMetaObject::aliasTarget(int index, QObject **target, int
+    #      *coreIndex, int *valueTypeIndex) const
+    target = self._memoryOf(target, ctypes.c_void_p, True)
+    coreIndex = ctypes.c_int()
+    valueTypeIndex = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK17QQmlVMEMetaObject11aliasTargetEiPP7QObjectPiS3_',
+        index, target[0], ctypes.addressof(coreIndex),
+        ctypes.addressof(valueTypeIndex),
+    )
+    return given, coreIndex.value, valueTypeIndex.value
 
   @overload(int)
   def vmeMethod(self, index: int) -> int:
@@ -1490,6 +1643,117 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
         id, self._valueOf(value),
     )
 
+  @overload(QObject, int, builtins.object)
+  @overload(NoneType, int, builtins.object)
+  def activate(
+      self,
+      object: Optional[QObject],
+      index: int,
+      args: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlVMEMetaObject::activate(QObject *a0, int a1, void
+    **a2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvmemetaobject.html#activate
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    args : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlVMEMetaObject::activate(QObject *a0, int a1, void **a2)
+    args = self._memoryOf(args, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN17QQmlVMEMetaObject8activateEP7QObjectiPPv',
+        self._addressOf(object, 'QObject'), index, args[0],
+    )
+
+  @overload(QObject, QMetaObject.Call, int, builtins.object)
+  @overload(NoneType, QMetaObject.Call, int, builtins.object)
+  def metaCall(
+      self,
+      o: Optional[QObject],
+      _c: QMetaObject.Call,
+      _id: int,
+      _a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QQmlVMEMetaObject::metaCall(QObject *o, QMetaObject::Call
+    _c, int _id, void **_a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvmemetaobject.html#metaCall
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    _c : QMetaObject.Call
+      Passed on as its number.
+
+    _id : int
+      Passed on as it is.
+
+    _a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QQmlVMEMetaObject::metaCall(QObject *o, QMetaObject::Call _c, int
+    #      _id, void **_a)
+    _a = self._memoryOf(_a, ctypes.c_void_p, True)
+    return self.uglySide.call(
+        'ritual_ZN17QQmlVMEMetaObject8metaCallEP7QObjectN11QMetaObject4Call'
+        'EiPPv',
+        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
+    )
+
+  @overload(int, int)
+  @overload(int, NoneType)
+  def getListProperty(self, id: int, target: Optional[int]) -> bool:
+    """
+    Calls Qt's 'bool QQmlVMEMetaObject::getListProperty(int id,
+    QQmlListProperty<QObject> *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvmemetaobject.html#getListProperty
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    target : Optional[int]
+      The address of a 'QQmlListProperty<QObject>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  bool QQmlVMEMetaObject::getListProperty(int id,
+    #      QQmlListProperty<QObject> *target)
+    return self.uglySide.call(
+        'ritual_ZN17QQmlVMEMetaObject15getListPropertyEiP16QQmlListProperty'
+        'I7QObjectE',
+        id, target,
+    )
+
   @overload(int, QVariant)
   def writeKnownVarProperty(self, id: int, value: QVariant) -> None:
     """
@@ -1517,30 +1781,6 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     )
 
   @staticmethod
-  def activate(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlVMEMetaObject::activate(QObject *a0, int a1, void **a2)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.activate' has no cute function yet. Qt's 'void "
-        "QQmlVMEMetaObject::activate(QObject *a0, int a1, void **a2)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def aliasTarget(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlVMEMetaObject::aliasTarget(int index, QObject **target,
-    int *coreIndex, int *valueTypeIndex) const': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.aliasTarget' has no cute function yet. Qt's "
-        "'bool QQmlVMEMetaObject::aliasTarget(int index, QObject **target, "
-        "int *coreIndex, int *valueTypeIndex) const': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
   def compilationUnit(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QV4::ExecutableCompilationUnit>
@@ -1563,73 +1803,6 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
         "'QQmlVMEMetaObject.contextData' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlContextData> QQmlVMEMetaObject::contextData() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getListProperty(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlVMEMetaObject::getListProperty(int id,
-    QQmlListProperty<QObject> *target)': names 'QQmlListProperty<QObject>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.getListProperty' has no cute function yet. Qt's "
-        "'bool QQmlVMEMetaObject::getListProperty(int id, "
-        "QQmlListProperty<QObject> *target)': names "
-        "'QQmlListProperty<QObject>', which has no cute class yet.")
-
-  @staticmethod
-  def list_append(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlVMEMetaObject::list_append(QQmlListProperty<QObject>
-    *prop, QObject *o)': names 'QQmlListProperty<QObject>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.list_append' has no cute function yet. Qt's "
-        "'void QQmlVMEMetaObject::list_append(QQmlListProperty<QObject> "
-        "*prop, QObject *o)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def list_append_nosignal(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlVMEMetaObject::list_append_nosignal(QQmlListProperty<QObject> *prop,
-    QObject *o)': names 'QQmlListProperty<QObject>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.list_append_nosignal' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlVMEMetaObject::list_append_nosignal(QQmlListProperty<QObject> "
-        "*prop, QObject *o)': names 'QQmlListProperty<QObject>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def list_clear(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlVMEMetaObject::list_clear(QQmlListProperty<QObject>
-    *prop)': names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.list_clear' has no cute function yet. Qt's "
-        "'void QQmlVMEMetaObject::list_clear(QQmlListProperty<QObject> "
-        "*prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def list_clear_nosignal(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlVMEMetaObject::list_clear_nosignal(QQmlListProperty<QObject> *prop)':
-    names 'QQmlListProperty<QObject>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlVMEMetaObject.list_clear_nosignal' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlVMEMetaObject::list_clear_nosignal(QQmlListProperty<QObject> "
-        "*prop)': names 'QQmlListProperty<QObject>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def setCompilationUnit(*__, **_) -> Never:

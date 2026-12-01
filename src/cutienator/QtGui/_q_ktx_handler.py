@@ -60,14 +60,15 @@ class QKtxHandler(QTextureFileHandler):
 
   - Qt's 'QKtxHandler::~QKtxHandler()': the destructor: Python removes its
     C++ QKtxHandler by it, and has no other use for it.
+  - Qt's 'bool QKtxHandler::checkHeader(const KTXHeader &header)': names
+    'KTXHeader', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 the
-  compiler refuses its ritual as it would be written here; 1 leans on
-  'QKtxHandler.
+  3 of the 8 functions Qt declares: 2 leans on 'lcQtGuiTextureIO()', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken; 1 forbidden.
 
   What to expect
   --------------
@@ -206,21 +207,15 @@ class QKtxHandler(QTextureFileHandler):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QKtxHandler::QKtxHandler()': the compiler refuses its ritual as
-      it would be written here: call to implicitly-deleted default
-      constructor of 'CuteQKtxHandler'.
-    - Qt's 'QKtxHandler::QKtxHandler(const QKtxHandler &other)': leans on
-      'QKtxHandler::read()', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+    Qt's 'QKtxHandler::QKtxHandler(const QKtxHandler &other)': leans on
+    'lcQtGuiTextureIO()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QKtxHandler.__init__' has no cute function yet. Qt's "
-        "'QKtxHandler::QKtxHandler()': the compiler refuses its ritual as "
-        "it would be written here: call to implicitly-deleted default "
-        "constructor of 'CuteQKtxHandler'. Qt's "
         "'QKtxHandler::QKtxHandler(const QKtxHandler &other)': leans on "
-        "'QKtxHandler::read()', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'lcQtGuiTextureIO()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,30 +258,25 @@ class QKtxHandler(QTextureFileHandler):
   @staticmethod
   def checkHeader(*__, **_) -> Never:
     """
-    Qt's 'bool QKtxHandler::checkHeader(const KTXHeader &header)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'const
-    KTXHeader'.
+    Qt's 'bool QKtxHandler::checkHeader(const KTXHeader &header)': names
+    'KTXHeader', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QKtxHandler.checkHeader' has no cute function yet. Qt's 'bool "
-        "QKtxHandler::checkHeader(const KTXHeader &header)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'const "
-        "KTXHeader'.")
+        "QKtxHandler::checkHeader(const KTXHeader &header)': names "
+        "'KTXHeader', which has no cute class yet.")
 
   @staticmethod
   def decodeKeyValues(*__, **_) -> Never:
     """
     Qt's 'std::optional<QMap<QByteArray, QByteArray>>
-    QKtxHandler::decodeKeyValues(QByteArrayView view) const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'safeView'.
+    QKtxHandler::decodeKeyValues(QByteArrayView view) const': leans on
+    'lcQtGuiTextureIO()', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QKtxHandler.decodeKeyValues' has no cute function yet. Qt's "
         "'std::optional<QMap<QByteArray, QByteArray>> "
-        "QKtxHandler::decodeKeyValues(QByteArrayView view) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'safeView'.")
+        "QKtxHandler::decodeKeyValues(QByteArrayView view) const': leans on "
+        "'lcQtGuiTextureIO()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")

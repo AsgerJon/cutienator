@@ -9,9 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QGrpcOperation
 
@@ -85,6 +86,170 @@ class QGrpcClientStream(QGrpcOperation):
     '__init__', holds a function that raises 'NotImplementedError', and its
     docstring says why.
   """
+
+  #  The classes Qt writes inside QGrpcClientStream, each a class in here as
+  #  in C++.
+
+  class PrivateConstructor(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QGrpcClientStream::PrivateConstructor: a plain
+    Python object standing in front of one C++
+    QGrpcClientStream::PrivateConstructor.
+
+    C++ hands a QGrpcClientStream::PrivateConstructor around as a copy, so
+    every C++ QGrpcClientStream::PrivateConstructor behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    No function of Qt's QGrpcClientStream::PrivateConstructor yet. It can be
+    made from Python, in 2 ways; see '__init__'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QGrpcClientStream::PrivateConstructor::~PrivateConstructor()':
+      the destructor: Python removes its C++
+      QGrpcClientStream::PrivateConstructor by it, and has no other use for
+      it.
+
+    What to expect
+    --------------
+
+    - The C++ QGrpcClientStream::PrivateConstructor is created at the first
+      use, not by 'QGrpcClientStream::PrivateConstructor(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QGrpcClientStream::PrivateConstructor back gives a
+      copy the ritual made for Python, in a new cute
+      QGrpcClientStream::PrivateConstructor.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QGrpcClientStream::PrivateConstructor'
+
+    #  Qt's '~QGrpcClientStream::PrivateConstructor()'. Naming it makes this
+    #  a value class: Python owns every C++
+    #  QGrpcClientStream::PrivateConstructor behind a cute one, and removes
+    #  it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN17QGrpcClientStream18PrivateConstructorD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PrivateConstructor:
+      """
+      Gives a new QGrpcClientStream::PrivateConstructor made by Qt's copy
+      constructor: a C++ QGrpcClientStream::PrivateConstructor of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QGrpcClientStream.PrivateConstructor(self)
+
+    def __deepcopy__(self, memo: dict) -> PrivateConstructor:
+      """As '__copy__': C++ copies a QGrpcClientStream::PrivateConstructor whole."""
+      return QGrpcClientStream.PrivateConstructor(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGrpcClientStream::PrivateConstructor::PrivateConstructor()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgrpcclientstream-privateconstructor.html
+      """
+      #  QGrpcClientStream::PrivateConstructor::PrivateConstructor()
+      self._noteCreation(
+          QGrpcClientStream.PrivateConstructor, lambda: Rituals.call(
+              'ritual_ZN17QGrpcClientStream18PrivateConstructorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QGrpcClientStream.PrivateConstructor) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGrpcClientStream::PrivateConstructor::PrivateConstructor(const
+      QGrpcClientStream::PrivateConstructor &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgrpcclientstream-privateconstructor.html
+
+      Parameters
+      ----------
+
+      other : QGrpcClientStream.PrivateConstructor
+        Passed on as a value: Qt reads the C++
+        QGrpcClientStream::PrivateConstructor, which stays Python's own.
+      """
+      #  QGrpcClientStream::PrivateConstructor::PrivateConstructor(const
+      #      QGrpcClientStream::PrivateConstructor &other)
+      self._noteCreation(
+          QGrpcClientStream.PrivateConstructor, lambda: Rituals.call(
+              'ritual_ZN17QGrpcClientStream18PrivateConstructorC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,13 +402,13 @@ class QGrpcClientStream(QGrpcOperation):
     ----------
 
     message : QProtobufMessage
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QProtobufMessage, which stays
+      Python's own.
     """
     #  void QGrpcClientStream::writeMessage(const QProtobufMessage &message)
     self.uglySide.call(
         'ritual_ZN17QGrpcClientStream12writeMessageERK16QProtobufMessage',
-        self._addressOf(message),
+        self._valueOf(message),
     )
 
   def writesDone(self) -> None:

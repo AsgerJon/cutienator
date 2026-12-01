@@ -23,6 +23,9 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QtSvg
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   """
@@ -38,7 +41,7 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSvgOffsetProperty yet. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QSvgOffsetProperty that
-  Python can read are attributes, 3 in all: 'distance', 'angle',
+  Python can read are attributes, 4 in all: 'path', 'distance', 'angle',
   'rotateType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -46,6 +49,9 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSvgOffsetProperty::~QSvgOffsetProperty()': the destructor: Python
     removes its C++ QSvgOffsetProperty by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<QPainterPath>
+    QSvgOffsetProperty::path': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -88,6 +94,7 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  path = Field()
   distance = Field()
   angle = Field()
   rotateType = Field()
@@ -97,6 +104,20 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @path.GET
+  def _getPath(self) -> Optional[QPainterPath]:
+    """
+    Reads Qt's data member 'std::optional<QPainterPath>
+    QSvgOffsetProperty::path'.
+    """
+    #  reads the data member std::optional<QPainterPath>
+    #      QSvgOffsetProperty::path
+    address = self.uglySide.call('ritual_get_18QSvgOffsetProperty4path')
+    if address is None:
+      return None
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteOwning(address)
 
   @distance.GET
   def _getDistance(self) -> float:

@@ -147,27 +147,30 @@ QString *ritual_ZNK9QFileInfo17canonicalFilePathEv(const QFileInfo *self) {
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemFilePath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo18filesystemFilePathB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo18filesystemFilePathB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemFilePath());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemFilePath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemAbsoluteFilePath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo26filesystemAbsoluteFilePathB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo26filesystemAbsoluteFilePathB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemAbsoluteFilePath());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemAbsoluteFilePath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemCanonicalFilePath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo27filesystemCanonicalFilePathB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo27filesystemCanonicalFilePathB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemCanonicalFilePath());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemCanonicalFilePath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
@@ -228,27 +231,29 @@ QString *ritual_ZNK9QFileInfo13canonicalPathEv(const QFileInfo *self) {
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemPath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo14filesystemPathB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo14filesystemPathB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemPath());
+  return new QString(QtPrivate::fromFilesystemPath(self->filesystemPath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemAbsolutePath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo22filesystemAbsolutePathB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo22filesystemAbsolutePathB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemAbsolutePath());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemAbsolutePath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemCanonicalPath() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo23filesystemCanonicalPathB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo23filesystemCanonicalPathB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemCanonicalPath());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemCanonicalPath()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
@@ -393,27 +398,30 @@ QString *ritual_ZNK9QFileInfo14junctionTargetEv(const QFileInfo *self) {
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemSymLinkTarget() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo23filesystemSymLinkTargetB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo23filesystemSymLinkTargetB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemSymLinkTarget());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemSymLinkTarget()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemReadSymLink() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo21filesystemReadSymLinkB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo21filesystemReadSymLinkB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemReadSymLink());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemReadSymLink()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 
 #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 //  std::filesystem::path QFileInfo::filesystemJunctionTarget() const
 extern "C" Q_DECL_EXPORT
-std::filesystem::path *ritual_ZNK9QFileInfo24filesystemJunctionTargetB5cxx11Ev(
+QString *ritual_ZNK9QFileInfo24filesystemJunctionTargetB5cxx11Ev(
     const QFileInfo *self) {
-  return new std::filesystem::path(self->filesystemJunctionTarget());
+  return new QString(QtPrivate::fromFilesystemPath(
+      self->filesystemJunctionTarget()));
 }
 #endif  // QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
 

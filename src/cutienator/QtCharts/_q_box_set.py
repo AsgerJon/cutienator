@@ -150,6 +150,13 @@ class QBoxSet(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBoxSet'
+  #  The signals Qt declares in QBoxSet, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+      'penChanged', 'brushChanged', 'valuesChanged', 'valueChanged',
+      'cleared',
+  )
 
   #  A C++ QBoxSet Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see

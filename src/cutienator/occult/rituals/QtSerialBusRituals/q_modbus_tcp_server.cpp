@@ -13,6 +13,7 @@
 struct OwnQModbusTcpServer : QModbusTcpServer {
   using QModbusTcpServer::open;
   using QModbusTcpServer::close;
+  using QModbusTcpServer::processRequest;
 };
 
 //  A QModbusTcpServer that Python can take functions over in. Every QModbusTcpServer
@@ -20,36 +21,38 @@ struct OwnQModbusTcpServer : QModbusTcpServer {
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQModbusTcpServerCall0)(const void *, int *);
 typedef void (*CuteQModbusTcpServerCall1)(const void *, int *);
-typedef bool (*CuteQModbusTcpServerCall2)(const void *, int *);
-typedef const QVariant * (*CuteQModbusTcpServerCall3)(const void *, int, int *);
-typedef bool (*CuteQModbusTcpServerCall4)(const void *, int, const QVariant *, int *);
-typedef bool (*CuteQModbusTcpServerCall5)(const void *, const QModbusDataUnit *, int *);
-typedef bool (*CuteQModbusTcpServerCall6)(const void *, QModbusDataUnit *, int *);
+typedef const QModbusResponse * (*CuteQModbusTcpServerCall2)(const void *, const QModbusPdu *, int *);
+typedef bool (*CuteQModbusTcpServerCall3)(const void *, int *);
+typedef const QVariant * (*CuteQModbusTcpServerCall4)(const void *, int, int *);
+typedef bool (*CuteQModbusTcpServerCall5)(const void *, int, const QVariant *, int *);
+typedef bool (*CuteQModbusTcpServerCall6)(const void *, const QModbusDataUnit *, int *);
+typedef bool (*CuteQModbusTcpServerCall7)(const void *, QModbusDataUnit *, int *);
+typedef const QModbusResponse * (*CuteQModbusTcpServerCall8)(const void *, const QModbusPdu *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQModbusTcpServerCall7)(const void *, QEvent *, int *);
+typedef bool (*CuteQModbusTcpServerCall9)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQModbusTcpServerCall8)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQModbusTcpServerCall10)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQModbusTcpServerCall9)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQModbusTcpServerCall11)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQModbusTcpServerCall10)(const void *, QChildEvent *, int *);
+typedef void (*CuteQModbusTcpServerCall12)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQModbusTcpServerCall11)(const void *, QEvent *, int *);
+typedef void (*CuteQModbusTcpServerCall13)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQModbusTcpServerCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQModbusTcpServerCall14)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQModbusTcpServerCall13)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQModbusTcpServerCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQModbusTcpServer : public QModbusTcpServer {
 public:
   using QModbusTcpServer::QModbusTcpServer;
-  void *taken[14] = {};
+  void *taken[16] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN13QModbusDevice4openEv")) {
@@ -60,65 +63,73 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QModbusServer18processesBroadcastEv")) {
+    if (!std::strcmp(key, "_ZN13QModbusServer14processRequestERK10QModbusPdu")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QModbusServer5valueEi")) {
+    if (!std::strcmp(key, "_ZNK13QModbusServer18processesBroadcastEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QModbusServer8setValueEiRK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QModbusServer5valueEi")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QModbusServer9writeDataERK15QModbusDataUnit")) {
+    if (!std::strcmp(key, "_ZN13QModbusServer8setValueEiRK8QVariant")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QModbusServer8readDataEP15QModbusDataUnit")) {
+    if (!std::strcmp(key, "_ZN13QModbusServer9writeDataERK15QModbusDataUnit")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13QModbusServer8readDataEP15QModbusDataUnit")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu")) {
+      taken[8] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[7] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -147,11 +158,23 @@ public:
     QModbusTcpServer::close();
   }
 
-  //  bool QModbusServer::processesBroadcast() const
-  bool processesBroadcast() const override {
+  //  QModbusResponse QModbusTcpServer::processRequest(const QModbusPdu
+  //      &request)
+  QModbusResponse processRequest(const QModbusPdu &request) override {
     if (taken[2]) {
       int handled = 0;
       CuteQModbusTcpServerCall2 call = reinterpret_cast<CuteQModbusTcpServerCall2>(taken[2]);
+      const QModbusResponse * given = call(this, &request, &handled);
+      if (handled && given) return *given;
+    }
+    return QModbusTcpServer::processRequest(request);
+  }
+
+  //  bool QModbusServer::processesBroadcast() const
+  bool processesBroadcast() const override {
+    if (taken[3]) {
+      int handled = 0;
+      CuteQModbusTcpServerCall3 call = reinterpret_cast<CuteQModbusTcpServerCall3>(taken[3]);
       bool given = call(this, &handled);
       if (handled) return given;
     }
@@ -160,9 +183,9 @@ public:
 
   //  QVariant QModbusServer::value(int option) const
   QVariant value(int option) const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int handled = 0;
-      CuteQModbusTcpServerCall3 call = reinterpret_cast<CuteQModbusTcpServerCall3>(taken[3]);
+      CuteQModbusTcpServerCall4 call = reinterpret_cast<CuteQModbusTcpServerCall4>(taken[4]);
       const QVariant * given = call(this, option, &handled);
       if (handled && given) return *given;
     }
@@ -171,9 +194,9 @@ public:
 
   //  bool QModbusServer::setValue(int option, const QVariant &value)
   bool setValue(int option, const QVariant &value) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int handled = 0;
-      CuteQModbusTcpServerCall4 call = reinterpret_cast<CuteQModbusTcpServerCall4>(taken[4]);
+      CuteQModbusTcpServerCall5 call = reinterpret_cast<CuteQModbusTcpServerCall5>(taken[5]);
       bool given = call(this, option, &value, &handled);
       if (handled) return given;
     }
@@ -182,9 +205,9 @@ public:
 
   //  bool QModbusServer::writeData(const QModbusDataUnit &unit)
   bool writeData(const QModbusDataUnit &unit) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int handled = 0;
-      CuteQModbusTcpServerCall5 call = reinterpret_cast<CuteQModbusTcpServerCall5>(taken[5]);
+      CuteQModbusTcpServerCall6 call = reinterpret_cast<CuteQModbusTcpServerCall6>(taken[6]);
       bool given = call(this, &unit, &handled);
       if (handled) return given;
     }
@@ -193,21 +216,33 @@ public:
 
   //  bool QModbusServer::readData(QModbusDataUnit *newData) const
   bool readData(QModbusDataUnit *newData) const override {
-    if (taken[6]) {
+    if (taken[7]) {
       int handled = 0;
-      CuteQModbusTcpServerCall6 call = reinterpret_cast<CuteQModbusTcpServerCall6>(taken[6]);
+      CuteQModbusTcpServerCall7 call = reinterpret_cast<CuteQModbusTcpServerCall7>(taken[7]);
       bool given = call(this, newData, &handled);
       if (handled) return given;
     }
     return QModbusServer::readData(newData);
   }
 
+  //  QModbusResponse QModbusServer::processPrivateRequest(const QModbusPdu
+  //      &request)
+  QModbusResponse processPrivateRequest(const QModbusPdu &request) override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQModbusTcpServerCall8 call = reinterpret_cast<CuteQModbusTcpServerCall8>(taken[8]);
+      const QModbusResponse * given = call(this, &request, &handled);
+      if (handled && given) return *given;
+    }
+    return QModbusServer::processPrivateRequest(request);
+  }
+
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[7]) {
+    if (taken[9]) {
       int handled = 0;
-      CuteQModbusTcpServerCall7 call = reinterpret_cast<CuteQModbusTcpServerCall7>(taken[7]);
+      CuteQModbusTcpServerCall9 call = reinterpret_cast<CuteQModbusTcpServerCall9>(taken[9]);
       bool given = call(this, event, &handled);
       if (handled) return given;
     }
@@ -218,9 +253,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[8]) {
+    if (taken[10]) {
       int handled = 0;
-      CuteQModbusTcpServerCall8 call = reinterpret_cast<CuteQModbusTcpServerCall8>(taken[8]);
+      CuteQModbusTcpServerCall10 call = reinterpret_cast<CuteQModbusTcpServerCall10>(taken[10]);
       bool given = call(this, watched, event, &handled);
       if (handled) return given;
     }
@@ -231,9 +266,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[9]) {
+    if (taken[11]) {
       int handled = 0;
-      CuteQModbusTcpServerCall9 call = reinterpret_cast<CuteQModbusTcpServerCall9>(taken[9]);
+      CuteQModbusTcpServerCall11 call = reinterpret_cast<CuteQModbusTcpServerCall11>(taken[11]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -244,9 +279,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[10]) {
+    if (taken[12]) {
       int handled = 0;
-      CuteQModbusTcpServerCall10 call = reinterpret_cast<CuteQModbusTcpServerCall10>(taken[10]);
+      CuteQModbusTcpServerCall12 call = reinterpret_cast<CuteQModbusTcpServerCall12>(taken[12]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -257,9 +292,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[11]) {
+    if (taken[13]) {
       int handled = 0;
-      CuteQModbusTcpServerCall11 call = reinterpret_cast<CuteQModbusTcpServerCall11>(taken[11]);
+      CuteQModbusTcpServerCall13 call = reinterpret_cast<CuteQModbusTcpServerCall13>(taken[13]);
       call(this, event, &handled);
       if (handled) return;
     }
@@ -270,9 +305,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
+    if (taken[14]) {
       int handled = 0;
-      CuteQModbusTcpServerCall12 call = reinterpret_cast<CuteQModbusTcpServerCall12>(taken[12]);
+      CuteQModbusTcpServerCall14 call = reinterpret_cast<CuteQModbusTcpServerCall14>(taken[14]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -283,9 +318,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
+    if (taken[15]) {
       int handled = 0;
-      CuteQModbusTcpServerCall13 call = reinterpret_cast<CuteQModbusTcpServerCall13>(taken[13]);
+      CuteQModbusTcpServerCall15 call = reinterpret_cast<CuteQModbusTcpServerCall15>(taken[15]);
       call(this, &signal, &handled);
       if (handled) return;
     }
@@ -423,4 +458,18 @@ bool ritual_own_ZN16QModbusTcpServer4openEv(QModbusTcpServer *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN16QModbusTcpServer5closeEv(QModbusTcpServer *self) {
   static_cast<OwnQModbusTcpServer *>(self)->OwnQModbusTcpServer::close();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
+//  functions Qt calls itself taking a type Qt keeps for its class.
+
+//  QModbusResponse QModbusTcpServer::processRequest(const QModbusPdu
+//      &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_own_ZN16QModbusTcpServer14processRequestERK10QModbusPdu(
+    QModbusTcpServer *self,
+    const QModbusPdu *request) {
+  return new QModbusResponse(
+      static_cast<OwnQModbusTcpServer *>(self)->OwnQModbusTcpServer::processRequest(
+          *request));
 }

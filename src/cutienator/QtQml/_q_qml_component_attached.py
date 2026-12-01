@@ -12,6 +12,7 @@ QQmlComponentAttached binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -44,11 +45,11 @@ class QQmlComponentAttached(QObject):
   -----------
 
   Every function of Qt's QQmlComponentAttached that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'removeFromList', 'next', 'completed', 'destruction'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlComponentAttached that Python can read are attributes, 1 in all:
-  'm_next'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'insertIntoList', 'removeFromList', 'next', 'completed', 'destruction'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlComponentAttached that Python can read are attributes, 2 in all:
+  'm_prev', 'm_next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +60,9 @@ class QQmlComponentAttached(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlComponentAttached::~QQmlComponentAttached()': the destructor:
     Python never removes a C++ QQmlComponentAttached.
-  - Qt's 'void QQmlComponentAttached::insertIntoList(QQmlComponentAttached
-    **listHead)': takes a type Python has no way to hand over yet.
-  - Qt's 'reads the data member QQmlComponentAttached **
-    QQmlComponentAttached::m_prev': gives a type Python has no way to take
-    yet.
+  - Qt's 'writes the data member QQmlComponentAttached **
+    QQmlComponentAttached::m_prev': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -84,9 +83,6 @@ class QQmlComponentAttached(QObject):
   - Qt tells when it has removed the C++ QQmlComponentAttached. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlComponentAttached that has no cute function yet,
-    'insertIntoList', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +139,9 @@ class QQmlComponentAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlComponentAttached'
+  #  The signals Qt declares in QQmlComponentAttached, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('completed', 'destruction')
 
   #  What C++ makes a QQmlComponentAttached of, unasked, where a
   #  QQmlComponentAttached is taken: the one argument of each constructor Qt
@@ -165,6 +164,7 @@ class QQmlComponentAttached(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_prev = Field()
   m_next = Field()
 
   #  Virtual Variables
@@ -172,6 +172,16 @@ class QQmlComponentAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_prev.GET
+  def _getM_prev(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlComponentAttached **
+    QQmlComponentAttached::m_prev'.
+    """
+    #  reads the data member QQmlComponentAttached **
+    #      QQmlComponentAttached::m_prev
+    return self.uglySide.call('ritual_get_21QQmlComponentAttached6m_prev')
 
   @m_next.GET
   def _getM_next(self) -> Optional[QQmlComponentAttached]:
@@ -299,6 +309,32 @@ class QQmlComponentAttached(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(object)
+  def insertIntoList(self, listHead: object) -> None:
+    """
+    Calls Qt's 'void
+    QQmlComponentAttached::insertIntoList(QQmlComponentAttached **listHead)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentattached.html#insertIntoList
+
+    Parameters
+    ----------
+
+    listHead : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QQmlComponentAttached::insertIntoList(QQmlComponentAttached
+    #      **listHead)
+    listHead = self._memoryOf(listHead, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN21QQmlComponentAttached14insertIntoListEPPS_', listHead[0],
+    )
+
   def removeFromList(self) -> None:
     """
     Calls Qt's 'void QQmlComponentAttached::removeFromList()'.
@@ -328,15 +364,3 @@ class QQmlComponentAttached(QObject):
     """
     #  void QQmlComponentAttached::destruction()
     self.uglySide.call('ritual_ZN21QQmlComponentAttached11destructionEv')
-
-  @staticmethod
-  def insertIntoList(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlComponentAttached::insertIntoList(QQmlComponentAttached
-    **listHead)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlComponentAttached.insertIntoList' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlComponentAttached::insertIntoList(QQmlComponentAttached "
-        "**listHead)': takes a type Python has no way to hand over yet.")

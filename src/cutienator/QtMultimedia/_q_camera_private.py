@@ -51,16 +51,16 @@ class QCameraPrivate(QObjectPrivate):
   Every function of Qt's QCameraPrivate that has a ritual and that Python can
   call so far, 2 names in all: 'q_func', 'init'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QCameraPrivate that
-  Python can read are attributes, 3 in all: 'captureSession', 'cameraDevice',
-  'cameraFormat'; see the section 'NAMESPACE'.
+  Python can read are attributes, 4 in all: 'captureSession', 'control',
+  'cameraDevice', 'cameraFormat'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QCamera *QCameraPrivate::q_func() const': takes in Python
     what 'QCamera *QCameraPrivate::q_func()' takes.
-  - Qt's 'reads the data member QPlatformCamera * QCameraPrivate::control':
-    gives 'QPlatformCamera', which has no cute class yet.
+  - Qt's 'writes the data member QPlatformCamera * QCameraPrivate::control':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -98,6 +98,7 @@ class QCameraPrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   captureSession = Field()
+  control = Field()
   cameraDevice = Field()
   cameraFormat = Field()
 
@@ -120,6 +121,14 @@ class QCameraPrivate(QObjectPrivate):
     )
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
+
+  @control.GET
+  def _getControl(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QPlatformCamera * QCameraPrivate::control'.
+    """
+    #  reads the data member QPlatformCamera * QCameraPrivate::control
+    return self.uglySide.call('ritual_get_14QCameraPrivate7control')
 
   @cameraDevice.GET
   def _getCameraDevice(self) -> QCameraDevice:

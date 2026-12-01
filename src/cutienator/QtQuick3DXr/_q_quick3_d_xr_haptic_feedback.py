@@ -131,6 +131,12 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrHapticFeedback'
+  #  The signals Qt declares in QQuick3DXrHapticFeedback, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'controllerChanged', 'hapticEffectChanged', 'triggerChanged',
+      'conditionChanged',
+  )
 
   #  Qt's QQuick3DXrHapticFeedback is built on more than one class. The part
   #  of a C++ QQuick3DXrHapticFeedback that belongs to a class after the

@@ -49,9 +49,9 @@ class QQuickMatrix4x4(QQuickTransform):
   -----------
 
   Every function of Qt's QQuickMatrix4x4 that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'tr', 'matrix', 'setMatrix',
-  'applyTo', 'matrixChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 7 names in all: 'metaObject', 'tr', 'matrix', 'setMatrix',
+  'applyTo', 'matrixChanged', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +60,9 @@ class QQuickMatrix4x4(QQuickTransform):
     own inner workings.
   - Qt's 'int QQuickMatrix4x4::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickMatrix4x4Private *QQuickMatrix4x4::d_func()': gives
-    'QQuickMatrix4x4Private', which has no cute class yet.
   - Qt's 'const QQuickMatrix4x4Private *QQuickMatrix4x4::d_func() const':
-    gives 'QQuickMatrix4x4Private', which has no cute class yet.
+    takes in Python what 'QQuickMatrix4x4Private *QQuickMatrix4x4::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -140,6 +139,9 @@ class QQuickMatrix4x4(QQuickTransform):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMatrix4x4'
+  #  The signals Qt declares in QQuickMatrix4x4, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('matrixChanged',)
 
   #  What C++ makes a QQuickMatrix4x4 of, unasked, where a QQuickMatrix4x4 is
   #  taken: the one argument of each constructor Qt does not declare
@@ -303,3 +305,19 @@ class QQuickMatrix4x4(QQuickTransform):
     """
     #  void QQuickMatrix4x4::matrixChanged()
     self.uglySide.call('ritual_ZN15QQuickMatrix4x413matrixChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickMatrix4x4Private *QQuickMatrix4x4::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickmatrix4x4.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickMatrix4x4Private *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QQuickMatrix4x4Private *QQuickMatrix4x4::d_func()
+    return self.uglySide.call('ritual_ZN15QQuickMatrix4x46d_funcEv')

@@ -29,18 +29,16 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QScxmlTableData that has a ritual and that Python
-  can call so far, 7 names in all: 'string', 'evaluatorInfo',
-  'assignmentInfo', 'foreachInfo', 'initialSetup', 'name', 'serviceFactory'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 8 names in all: 'string', 'evaluatorInfo',
+  'assignmentInfo', 'foreachInfo', 'initialSetup', 'name',
+  'stateMachineTable', 'serviceFactory'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QScxmlTableData::~QScxmlTableData()': the destructor: Python never
     removes a C++ QScxmlTableData.
-  - Qt's 'const qint32 *QScxmlTableData::stateMachineTable() const': gives
-    'int', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -61,8 +59,8 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QScxmlTableData.
   - Each name of Qt's QScxmlTableData that has no cute function yet,
-    '__init__', 'dataNames', 'instructions', 'stateMachineTable', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'dataNames', 'instructions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,6 +315,25 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     #  QString QScxmlTableData::name() const
     return self.uglySide.call('ritual_ZNK15QScxmlTableData4nameEv')
 
+  def stateMachineTable(self) -> Optional[int]:
+    """
+    Calls Qt's 'const qint32 *QScxmlTableData::stateMachineTable() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmltabledata.html#stateMachineTable
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const qint32 *', as a number; None when Qt
+      gave back no address.
+    """
+    #  const qint32 *QScxmlTableData::stateMachineTable() const
+    return self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData17stateMachineTableEv',
+    )
+
   @overload(int)
   def serviceFactory(
       self,
@@ -425,14 +442,3 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
         "*QScxmlTableData::instructions() const': takes or gives a type "
         "that cannot be passed yet: QScxmlExecutableContent::InstructionId "
         "*.")
-
-  @staticmethod
-  def stateMachineTable(*__, **_) -> Never:
-    """
-    Qt's 'const qint32 *QScxmlTableData::stateMachineTable() const': gives
-    'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlTableData.stateMachineTable' has no cute function yet. Qt's "
-        "'const qint32 *QScxmlTableData::stateMachineTable() const': gives "
-        "'int', which has no cute class yet.")

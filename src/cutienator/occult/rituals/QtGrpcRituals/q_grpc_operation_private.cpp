@@ -138,10 +138,12 @@ void ritual_ZN21QGrpcOperationPrivate18asyncFinishInvalidEO11QGrpcStatus(
 //      QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage
 //      &message)
 extern "C" Q_DECL_EXPORT
-std::optional<QByteArray> *ritual_ZN21QGrpcOperationPrivate23serializeInitialMessageERK16QProtobufMessage(
+QByteArray *ritual_ZN21QGrpcOperationPrivate23serializeInitialMessageERK16QProtobufMessage(
     QGrpcOperationPrivate *self,
     const QProtobufMessage *message) {
-  return new std::optional<QByteArray>(
+  return [](std::optional<QByteArray> given) -> QByteArray * {
+    return given ? new QByteArray(std::move(*given)) : nullptr;
+  }(
       self->serializeInitialMessage(
           *message));
 }

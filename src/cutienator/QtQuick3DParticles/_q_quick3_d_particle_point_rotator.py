@@ -150,6 +150,11 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticlePointRotator'
+  #  The signals Qt declares in QQuick3DParticlePointRotator, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'magnitudeChanged', 'directionChanged', 'pivotPointChanged',
+  )
 
   #  What C++ makes a QQuick3DParticlePointRotator of, unasked, where a
   #  QQuick3DParticlePointRotator is taken: the one argument of each

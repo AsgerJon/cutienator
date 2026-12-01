@@ -17,6 +17,24 @@
     ],
     "ritual_ZNK3QV414BlockAllocator7usedMemEv": [
       "unsigned long long", "address"
+    ],
+    "ritual_ZN3QV414BlockAllocator14resetBlackBitsEv": ["nothing", "address"],
+    "ritual_ZN3QV414BlockAllocatorC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV414BlockAllocator8nextFree": ["address", "address"],
+    "ritual_set_3QV414BlockAllocator8nextFree": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV414BlockAllocator5nFree": ["size_t", "address"],
+    "ritual_set_3QV414BlockAllocator5nFree": ["nothing", "address", "size_t"],
+    "ritual_get_3QV414BlockAllocator23usedSlotsAfterLastSweep": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV414BlockAllocator23usedSlotsAfterLastSweep": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV414BlockAllocator6engine": ["address", "address"],
+    "ritual_set_3QV414BlockAllocator6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

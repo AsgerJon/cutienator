@@ -33,7 +33,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QRhiTexture
   from . import QQuickGraphicsConfiguration, QSGCompressedTextureFactory
   from . import QSGContext, QSGCurveGlyphAtlas, QSGDistanceFieldGlyphCache
-  from . import QSGMaterialShader, QSGRenderer, QSGTexture
+  from . import QSGMaterialShader, QSGRenderTarget, QSGRenderer, QSGTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,6 +46,7 @@ else:
   QSGCompressedTextureFactory = WAIT['QSGCompressedTextureFactory']
   QSGContext = WAIT['QSGContext']
   QSGMaterialShader = WAIT['QSGMaterialShader']
+  QSGRenderTarget = WAIT['QSGRenderTarget']
   QSGRenderer = WAIT['QSGRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -65,13 +66,13 @@ class QSGDefaultRenderContext(QSGRenderContext):
   -----------
 
   Every function of Qt's QSGDefaultRenderContext that has a ritual and that
-  Python can call so far, 28 names in all: 'metaObject', 'tr', 'rhi',
-  'isValid', 'initialize', 'invalidate', 'prepareSync', 'renderNextFrame',
-  'endNextFrame', 'preprocess', 'invalidateGlyphCaches', 'flushGlyphCaches',
-  'distanceFieldGlyphCache', 'curveGlyphAtlas', 'createTexture',
-  'createRenderer', 'compressedTextureForFactory', 'initializeRhiShader',
-  'maxTextureSize', 'useDepthBufferFor2D', 'msaaSampleCount',
-  'currentFrameCommandBuffer', 'currentFrameRenderPass',
+  Python can call so far, 29 names in all: 'metaObject', 'tr', 'rhi',
+  'isValid', 'initialize', 'invalidate', 'prepareSync', 'beginNextFrame',
+  'renderNextFrame', 'endNextFrame', 'preprocess', 'invalidateGlyphCaches',
+  'flushGlyphCaches', 'distanceFieldGlyphCache', 'curveGlyphAtlas',
+  'createTexture', 'createRenderer', 'compressedTextureForFactory',
+  'initializeRhiShader', 'maxTextureSize', 'useDepthBufferFor2D',
+  'msaaSampleCount', 'currentFrameCommandBuffer', 'currentFrameRenderPass',
   'currentDevicePixelRatio', 'maybeGlyphCacheResourceUpdates',
   'glyphCacheResourceUpdates', 'deferredReleaseGlyphCacheTexture',
   'resetGlyphCacheResources'. It can be made from Python, in 1 way; see
@@ -89,10 +90,6 @@ class QSGDefaultRenderContext(QSGRenderContext):
     Qt's own inner workings.
   - Qt's 'int QSGDefaultRenderContext::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QSGDefaultRenderContext::beginNextFrame(QSGRenderer *renderer,
-    const QSGRenderTarget &renderTarget, RenderPassCallback
-    mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd, void
-    *callbackUserData)': takes a type Python has no way to hand over yet.
   - Qt's 'QSharedPointer<QSGDepthStencilBuffer>
     QSGDefaultRenderContext::getDepthStencilBuffer(const QSize &size, int
     sampleCount)': gives a type Python has no way to take yet.
@@ -1208,6 +1205,69 @@ class QSGDefaultRenderContext(QSGRenderContext):
           'andBufferRK27QQuickGraphicsConfiguration')
     self.uglySide.call(
         ritual, devicePixelRatio, self._addressOf(cb), self._valueOf(config),
+    )
+
+  @overload(QSGRenderer, QSGRenderTarget, int, int, object)
+  @overload(QSGRenderer, QSGRenderTarget, int, NoneType, object)
+  @overload(QSGRenderer, QSGRenderTarget, NoneType, int, object)
+  @overload(QSGRenderer, QSGRenderTarget, NoneType, NoneType, object)
+  @overload(NoneType, QSGRenderTarget, int, int, object)
+  @overload(NoneType, QSGRenderTarget, int, NoneType, object)
+  @overload(NoneType, QSGRenderTarget, NoneType, int, object)
+  @overload(NoneType, QSGRenderTarget, NoneType, NoneType, object)
+  def beginNextFrame(
+      self,
+      renderer: Optional[QSGRenderer],
+      renderTarget: QSGRenderTarget,
+      mainPassRecordingStart: Optional[int],
+      mainPassRecordingEnd: Optional[int],
+      callbackUserData: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGDefaultRenderContext::beginNextFrame(QSGRenderer
+    *renderer, const QSGRenderTarget &renderTarget, RenderPassCallback
+    mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd, void
+    *callbackUserData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdefaultrendercontext.html#beginNextFrame
+
+    Parameters
+    ----------
+
+    renderer : Optional[QSGRenderer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderTarget : QSGRenderTarget
+      Passed on as a value: Qt reads the C++ QSGRenderTarget, which stays
+      Python's own.
+
+    mainPassRecordingStart : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    mainPassRecordingEnd : Optional[int]
+      The address of a 'void (*)(void *)', which no cute class stands for, as
+      a number: an int, passed on as it is. None is passed on as no address.
+
+    callbackUserData : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QSGDefaultRenderContext::beginNextFrame(QSGRenderer *renderer,
+    #      const QSGRenderTarget &renderTarget, RenderPassCallback
+    #      mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd,
+    #      void *callbackUserData)
+    callbackUserData = self._memoryOf(callbackUserData, None, True)
+    self.uglySide.call(
+        'ritual_ZN23QSGDefaultRenderContext14beginNextFrameEP11QSGRendererR'
+        'K15QSGRenderTargetPFvPvES7_S5_',
+        self._addressOf(renderer), self._valueOf(renderTarget),
+        mainPassRecordingStart, mainPassRecordingEnd, callbackUserData[0],
     )
 
   @overload(QSGRenderer)

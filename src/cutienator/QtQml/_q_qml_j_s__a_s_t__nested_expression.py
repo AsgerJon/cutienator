@@ -15,14 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
@@ -38,24 +44,12 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   -----------
 
   Every function of Qt's QQmlJS::AST::NestedExpression that has a ritual and
-  that Python can call so far, 4 names in all: 'firstSourceLocation',
-  'lastSourceLocation', 'asFunctionDefinition', 'asClassDefinition'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QQmlJS::AST::NestedExpression that
-  Python can read are attributes, 2 in all: 'lparenToken', 'rparenToken'; see
+  that Python can call so far, 5 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation', 'asFunctionDefinition',
+  'asClassDefinition'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::NestedExpression that Python can read
+  are attributes, 3 in all: 'expression', 'lparenToken', 'rparenToken'; see
   the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QQmlJS::AST::NestedExpression::NestedExpression(ExpressionNode
-    *expression)': names 'QQmlJS::AST::ExpressionNode', which has no cute
-    class yet.
-  - Qt's 'void QQmlJS::AST::NestedExpression::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-  - Qt's 'reads the data member ExpressionNode *
-    QQmlJS::AST::NestedExpression::expression': gives
-    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -68,9 +62,6 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::NestedExpression.
-  - Each name of Qt's QQmlJS::AST::NestedExpression that has no cute function
-    yet, '__init__', 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +91,7 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  expression = Field()
   lparenToken = Field()
   rparenToken = Field()
 
@@ -108,6 +100,19 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expression.GET
+  def _getExpression(self) -> Optional[QQmlJS.AST.ExpressionNode]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::NestedExpression::expression'.
+    """
+    #  reads the data member ExpressionNode *
+    #      QQmlJS::AST::NestedExpression::expression
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16NestedExpression10expression',
+    )
+    return QQmlJS.AST.ExpressionNode._cuteAt(address)
 
   @lparenToken.GET
   def _getLparenToken(self) -> QQmlJS.SourceLocation:
@@ -195,6 +200,23 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @expression.SET
+  def _setExpression(self, value: QQmlJS.AST.ExpressionNode) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExpressionNode *
+    QQmlJS::AST::NestedExpression::expression'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExpressionNode, NoneType)):
+      raise TypeException(
+          'expression', value, QQmlJS.AST.ExpressionNode, NoneType)
+    #  writes the data member ExpressionNode *
+    #      QQmlJS::AST::NestedExpression::expression
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16NestedExpression10expression',
+        self._addressOf(value),
+    )
+
   @lparenToken.SET
   def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
     """
@@ -239,19 +261,40 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.ExpressionNode)
+  @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
+  @overload(NoneType, QQmlJS.AST.ExpressionNode)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      pool: Optional[QQmlJS.MemoryPool],
+      expression: Optional[QQmlJS.AST.ExpressionNode],
+  ) -> None:
     """
-    Qt's 'QQmlJS::AST::NestedExpression::NestedExpression(ExpressionNode
-    *expression)': names 'QQmlJS::AST::ExpressionNode', which has no cute
-    class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::AST::NestedExpression::NestedExpression(ExpressionNode
+    *expression)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-nestedexpression.html#NestedExpression
+
+    Parameters
+    ----------
+
+    pool : Optional[QQmlJS.MemoryPool]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    expression : Optional[QQmlJS.AST.ExpressionNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.NestedExpression.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQmlJS::AST::NestedExpression::NestedExpression(ExpressionNode "
-        "*expression)': names 'QQmlJS::AST::ExpressionNode', which has no "
-        "cute class yet.")
+    #  QQmlJS::AST::NestedExpression::NestedExpression(ExpressionNode
+    #      *expression)
+    self._noteCreation(NestedExpression, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST16NestedExpressionC1EPNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(expression),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,6 +315,32 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
+    """
+    Calls Qt's 'void QQmlJS::AST::NestedExpression::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-nestedexpression.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlJS::AST::NestedExpression::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST16NestedExpression7accept0EPNS0_11BaseVisitorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST16NestedExpression7accept0EPNS0_11BaseVi'
+          'sitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))
 
   def asFunctionDefinition(self) -> Optional[QQmlJS.AST.FunctionExpression]:
     """
@@ -320,15 +389,3 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
           'ritual_own_ZN6QQmlJS3AST16NestedExpression17asClassDefinitionEv')
     address = self.uglySide.call(ritual)
     return QQmlJS.AST.ClassExpression._cuteAt(address)
-
-  @staticmethod
-  def accept0(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJS::AST::NestedExpression::accept0(BaseVisitor *visitor)':
-    names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AST.NestedExpression.accept0' has no cute function yet. "
-        "Qt's 'void QQmlJS::AST::NestedExpression::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")

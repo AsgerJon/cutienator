@@ -178,6 +178,12 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeCategory'
+  #  The signals Qt declares in QDeclarativeCategory, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'pluginChanged', 'categoryIdChanged', 'nameChanged',
+      'visibilityChanged', 'iconChanged', 'statusChanged',
+  )
 
   #  Qt's QDeclarativeCategory is built on more than one class. The part of a
   #  C++ QDeclarativeCategory that belongs to a class after the first begins

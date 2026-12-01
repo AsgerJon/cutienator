@@ -302,14 +302,15 @@ class Decoder(CuteMixin, metaclass=MetaCute):
     Qt's 'bool HPack::Decoder::decodeHeaderFields(class BitIStream
     &inputStream)': Qt's library has no name for it, and its code in Qt's
     source does not compile apart from its file: use of undeclared identifier
-    'LiteralIncrementalIndexing'.
+    'Indexed'; did you mean 'QPixelFormat::Indexed'?.
     """
     raise NotImplementedError(
         "'HPack.Decoder.decodeHeaderFields' has no cute function yet. Qt's "
         "'bool HPack::Decoder::decodeHeaderFields(class BitIStream "
         "&inputStream)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'LiteralIncrementalIndexing'.")
+        "undeclared identifier 'Indexed'; did you mean "
+        "'QPixelFormat::Indexed'?.")
 
   @staticmethod
   def decodeIndexedField(*__, **_) -> Never:

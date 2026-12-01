@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.keenum import Kee
+
+from ..cute import CuteMixin, CuteNum, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -69,6 +71,18 @@ class QQuickIOSStyle(CuteMixin, metaclass=MetaCute):
     '__init__', 'url', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
+
+  #  The enums Qt writes inside QQuickIOSStyle, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
+
+  class QmlIsSingleton(CuteNum, scoped=True):
+    """
+    The enum 'QQuickIOSStyle::QmlIsSingleton' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

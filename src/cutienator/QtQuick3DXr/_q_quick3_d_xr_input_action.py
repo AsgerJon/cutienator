@@ -170,6 +170,13 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrInputAction'
+  #  The signals Qt declares in QQuick3DXrInputAction, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'valueChanged', 'pressedChanged', 'triggered', 'actionNameChanged',
+      'actionIdChanged', 'handChanged', 'enabledChanged',
+      'controllerChanged',
+  )
 
   #  Qt's QQuick3DXrInputAction is built on more than one class. The part of
   #  a C++ QQuick3DXrInputAction that belongs to a class after the first

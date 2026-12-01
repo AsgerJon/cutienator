@@ -141,6 +141,15 @@ class QQuick3DParticle(QQuick3DObject):
     FadeOpacity = Kee[int](1)
     FadeScale = Kee[int](2)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuick3DParticle::QmlIsUncreatable' of Qt, with the 1 names Qt
+    gives in it. C++ keeps these names inside the enum, so the class that
+    holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class SortMode(CuteNum):
     """
     The enum 'QQuick3DParticle::SortMode' of Qt, with the 4 names Qt gives in
@@ -206,6 +215,16 @@ class QQuick3DParticle(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticle'
+  #  The signals Qt declares in QQuick3DParticle, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'systemChanged', 'maxAmountChanged', 'colorChanged',
+      'colorVariationChanged', 'unifiedColorVariationChanged',
+      'fadeInEffectChanged', 'fadeOutEffectChanged', 'fadeInDurationChanged',
+      'fadeOutDurationChanged', 'alignModeChanged',
+      'alignTargetPositionChanged', 'hasTransparencyChanged',
+      'sortModeChanged',
+  )
 
   #  What C++ makes a QQuick3DParticle of, unasked, where a QQuick3DParticle
   #  is taken: the one argument of each constructor Qt does not declare

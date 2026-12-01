@@ -1,0 +1,43 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN14QVersionNumber2ItC1EPKS_x": [
+      "address", "address", "long long"
+    ],
+    "ritual_ZeqN14QVersionNumber2ItES0_": ["bool", "address", "address"],
+    "ritual_ZneN14QVersionNumber2ItES0_": ["bool", "address", "address"],
+    "ritual_ZltN14QVersionNumber2ItES0_": ["bool", "address", "address"],
+    "ritual_ZleN14QVersionNumber2ItES0_": ["bool", "address", "address"],
+    "ritual_ZgtN14QVersionNumber2ItES0_": ["bool", "address", "address"],
+    "ritual_ZgeN14QVersionNumber2ItES0_": ["bool", "address", "address"],
+    "ritual_ZN14QVersionNumber2ItC1Ev": ["address"],
+    "ritual_ZNK14QVersionNumber2ItdeEv": ["int", "address"],
+    "ritual_ZNK14QVersionNumber2ItptEv": ["address", "address"],
+    "ritual_ZN14QVersionNumber2ItppEv": ["address", "address"],
+    "ritual_ZN14QVersionNumber2ItppEi": ["address", "address", "int"],
+    "ritual_ZN14QVersionNumber2ItmmEv": ["address", "address"],
+    "ritual_ZN14QVersionNumber2ItmmEi": ["address", "address", "int"],
+    "ritual_ZN14QVersionNumber2ItpLEx": ["nothing", "address", "long long"],
+    "ritual_ZplN14QVersionNumber2ItEx": ["address", "address", "long long"],
+    "ritual_ZplxN14QVersionNumber2ItE": ["address", "long long", "address"],
+    "ritual_ZN14QVersionNumber2ItmIEx": ["nothing", "address", "long long"],
+    "ritual_ZmiN14QVersionNumber2ItEx": ["address", "address", "long long"],
+    "ritual_ZmiN14QVersionNumber2ItES0_": [
+      "long long", "address", "address"
+    ],
+    "ritual_ZNK14QVersionNumber2ItixEx": ["int", "address", "long long"],
+    "ritual_get_14QVersionNumber2It1v": ["address", "address"],
+    "ritual_set_14QVersionNumber2It1v": ["nothing", "address", "address"],
+    "ritual_get_14QVersionNumber2It1i": ["long long", "address"],
+    "ritual_set_14QVersionNumber2It1i": ["nothing", "address", "long long"],
+    "ritual_drop_QVersionNumber_It__QVersionNumber_It_pointer": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QVersionNumber_It__QVersionNumber_It": [
+      "nothing", "address"
+    ]
+  }
+}

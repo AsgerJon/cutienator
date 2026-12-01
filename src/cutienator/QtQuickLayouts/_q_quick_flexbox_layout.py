@@ -51,7 +51,7 @@ class QQuickFlexboxLayout(QQuickLayout):
   -----------
 
   Every function of Qt's QQuickFlexboxLayout that has a ritual and that
-  Python can call so far, 45 names in all: 'metaObject', 'tr', 'direction',
+  Python can call so far, 46 names in all: 'metaObject', 'tr', 'direction',
   'setDirection', 'wrap', 'setWrap', 'alignItems', 'setAlignItems',
   'justifyContent', 'setJustifyContent', 'alignContent', 'setAlignContent',
   'gap', 'setGap', 'resetGap', 'rowGap', 'setRowGap', 'resetRowGap',
@@ -62,8 +62,8 @@ class QQuickFlexboxLayout(QQuickLayout):
   'qmlAttachedProperties', 'isGapBitSet', 'checkAnchors', 'countChanged',
   'directionChanged', 'wrapChanged', 'alignItemsChanged',
   'alignContentChanged', 'justifyContentChanged', 'gapChanged',
-  'rowGapChanged', 'columnGapChanged', 'childItemsChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'rowGapChanged', 'columnGapChanged', 'childItemsChanged', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,10 +76,9 @@ class QQuickFlexboxLayout(QQuickLayout):
     inner workings.
   - Qt's 'QQuickFlexboxLayout::~QQuickFlexboxLayout()': the destructor:
     Python never removes a C++ QQuickFlexboxLayout.
-  - Qt's 'QQuickFlexboxLayoutPrivate *QQuickFlexboxLayout::d_func()': gives
-    'QQuickFlexboxLayoutPrivate', which has no cute class yet.
   - Qt's 'const QQuickFlexboxLayoutPrivate *QQuickFlexboxLayout::d_func()
-    const': gives 'QQuickFlexboxLayoutPrivate', which has no cute class yet.
+    const': takes in Python what 'QQuickFlexboxLayoutPrivate
+    *QQuickFlexboxLayout::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -269,6 +268,13 @@ class QQuickFlexboxLayout(QQuickLayout):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlexboxLayout'
+  #  The signals Qt declares in QQuickFlexboxLayout, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'countChanged', 'directionChanged', 'wrapChanged', 'alignItemsChanged',
+      'alignContentChanged', 'justifyContentChanged', 'gapChanged',
+      'rowGapChanged', 'columnGapChanged',
+  )
 
   #  A C++ QQuickFlexboxLayout Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1091,3 +1097,19 @@ class QQuickFlexboxLayout(QQuickLayout):
     """
     #  void QQuickFlexboxLayout::childItemsChanged()
     self.uglySide.call('ritual_ZN19QQuickFlexboxLayout17childItemsChangedEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QQuickFlexboxLayoutPrivate *QQuickFlexboxLayout::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickflexboxlayout.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QQuickFlexboxLayoutPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QQuickFlexboxLayoutPrivate *QQuickFlexboxLayout::d_func()
+    return self.uglySide.call('ritual_ZN19QQuickFlexboxLayout6d_funcEv')

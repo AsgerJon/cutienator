@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK11QMetaMethod4Data4nameEv": ["unsigned int", "address"],
+    "ritual_ZNK11QMetaMethod4Data4argcEv": ["unsigned int", "address"],
+    "ritual_ZNK11QMetaMethod4Data10parametersEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK11QMetaMethod4Data3tagEv": ["unsigned int", "address"],
+    "ritual_ZNK11QMetaMethod4Data5flagsEv": ["unsigned int", "address"],
+    "ritual_ZNK11QMetaMethod4Data14metaTypeOffsetEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK11QMetaMethod4DataeqERKS0_": ["bool", "address", "address"],
+    "ritual_ZN11QMetaMethod4DataC1Ev": ["address"],
+    "ritual_get_11QMetaMethod4Data1d": ["address", "address"],
+    "ritual_set_11QMetaMethod4Data1d": ["nothing", "address", "address"]
+  }
+}

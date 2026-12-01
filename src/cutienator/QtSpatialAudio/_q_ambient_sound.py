@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -45,11 +46,13 @@ class QAmbientSound(QObject):
   -----------
 
   Every function of Qt's QAmbientSound that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'setSource', 'source',
+  call so far, 19 names in all: 'metaObject', 'tr', 'setSource', 'source',
   'loops', 'setLoops', 'autoPlay', 'setAutoPlay', 'setVolume', 'volume',
   'engine', 'sourceChanged', 'loopsChanged', 'autoPlayChanged',
-  'volumeChanged', 'play', 'pause', 'stop'. It can be made from Python, in 1
-  way; see '__init__'.
+  'volumeChanged', 'play', 'pause', 'stop', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QAmbientSound
+  that Python can read are attributes, 1 in all: 'unused'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,12 +63,10 @@ class QAmbientSound(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAmbientSound::~QAmbientSound()': the destructor: Python never
     removes a C++ QAmbientSound.
-  - Qt's 'QAmbientSoundPrivate *QAmbientSound::d_func()': gives
-    'QAmbientSoundPrivate', which has no cute class yet.
-  - Qt's 'const QAmbientSoundPrivate *QAmbientSound::d_func() const': gives
-    'QAmbientSoundPrivate', which has no cute class yet.
-  - Qt's 'reads the data member void * QAmbientSound::unused': gives 'void',
-    which has no cute class yet.
+  - Qt's 'const QAmbientSoundPrivate *QAmbientSound::d_func() const': takes
+    in Python what 'QAmbientSoundPrivate *QAmbientSound::d_func()' takes.
+  - Qt's 'writes the data member void * QAmbientSound::unused': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -153,6 +154,11 @@ class QAmbientSound(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAmbientSound'
+  #  The signals Qt declares in QAmbientSound, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'loopsChanged', 'autoPlayChanged', 'volumeChanged',
+  )
 
   #  A C++ QAmbientSound Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -164,12 +170,26 @@ class QAmbientSound(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAmbientSound, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unused.GET
+  def _getUnused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QAmbientSound::unused'.
+    """
+    #  reads the data member void * QAmbientSound::unused
+    return self.uglySide.call('ritual_get_13QAmbientSound6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -437,3 +457,19 @@ class QAmbientSound(QObject):
     """
     #  void QAmbientSound::stop()
     self.uglySide.call('ritual_ZN13QAmbientSound4stopEv')
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QAmbientSoundPrivate *QAmbientSound::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qambientsound.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QAmbientSoundPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QAmbientSoundPrivate *QAmbientSound::d_func()
+    return self.uglySide.call('ritual_ZN13QAmbientSound6d_funcEv')

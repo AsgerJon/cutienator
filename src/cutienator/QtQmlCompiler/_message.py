@@ -12,6 +12,7 @@ Message binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,6 +25,9 @@ from ..cute import CuteNum
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQml import QQmlJS
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class Message(QQmlJS.DiagnosticMessage):
@@ -44,14 +48,20 @@ class Message(QQmlJS.DiagnosticMessage):
   Every function of Qt's Message that has a ritual and that Python can call
   so far, 1 name in all: 'lineForDisabling'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's Message that Python can read
-  are attributes, 2 in all: 'id', 'compilationStatus'; see the section
-  'NAMESPACE'.
+  are attributes, 4 in all: 'id', 'fixSuggestion', 'compilationStatus',
+  'customLineForDisabling'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Message::~Message()': the destructor: Python removes its C++
     Message by it, and has no other use for it.
+  - Qt's 'writes the data member std::optional<QQmlJSFixSuggestion>
+    Message::fixSuggestion': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member std::optional<quint32>
+    Message::customLineForDisabling': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -107,7 +117,9 @@ class Message(QQmlJS.DiagnosticMessage):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   id = Field()
+  fixSuggestion = Field()
   compilationStatus = Field()
+  customLineForDisabling = Field()
 
   #  Virtual Variables
 
@@ -123,6 +135,20 @@ class Message(QQmlJS.DiagnosticMessage):
     #  reads the data member QAnyStringView Message::id
     return self.uglySide.call('ritual_get_7Message2id')
 
+  @fixSuggestion.GET
+  def _getFixSuggestion(self) -> Optional[QQmlJSFixSuggestion]:
+    """
+    Reads Qt's data member 'std::optional<QQmlJSFixSuggestion>
+    Message::fixSuggestion'.
+    """
+    #  reads the data member std::optional<QQmlJSFixSuggestion>
+    #      Message::fixSuggestion
+    address = self.uglySide.call('ritual_get_7Message13fixSuggestion')
+    if address is None:
+      return None
+    from . import QQmlJSFixSuggestion
+    return QQmlJSFixSuggestion._cuteOwning(address)
+
   @compilationStatus.GET
   def _getCompilationStatus(self) -> CompilationStatus:
     """
@@ -133,6 +159,22 @@ class Message(QQmlJS.DiagnosticMessage):
     return Message.CompilationStatus(self.uglySide.call(
         'ritual_get_7Message17compilationStatus',
     ))
+
+  @customLineForDisabling.GET
+  def _getCustomLineForDisabling(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'std::optional<quint32>
+    Message::customLineForDisabling'.
+    """
+    #  reads the data member std::optional<quint32>
+    #      Message::customLineForDisabling
+    address = self.uglySide.call(
+        'ritual_get_7Message22customLineForDisabling',
+    )
+    if address is None:
+      return None
+    found = ctypes.c_ulonglong.from_address(address).value
+    return found
 
   def lineForDisabling(self) -> int:
     """

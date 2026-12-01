@@ -13,6 +13,45 @@
     ],
     "ritual_take_fulltextsearch_QHelpSearchIndexWriter": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN14fulltextsearch22QHelpSearchIndexWriter14cancelIndexingEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN14fulltextsearch22QHelpSearchIndexWriter11updateIndexERK7QStringS3_b": [
+      "nothing", "address", "text", "text", "bool"
+    ],
+    "ritual_ZN14fulltextsearch22QHelpSearchIndexWriter15indexingStartedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN14fulltextsearch22QHelpSearchIndexWriter16indexingFinishedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN14fulltextsearch22QHelpSearchIndexWriter3runEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexWriter8m_cancel": [
+      "bool", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexWriter8m_cancel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexWriter9m_reindex": [
+      "bool", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexWriter9m_reindex": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexWriter16m_collectionFile": [
+      "text", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexWriter16m_collectionFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexWriter18m_indexFilesFolder": [
+      "text", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexWriter18m_indexFilesFolder": [
+      "nothing", "address", "text"
     ]
   }
 }

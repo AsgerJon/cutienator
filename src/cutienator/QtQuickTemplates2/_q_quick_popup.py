@@ -284,6 +284,30 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPopup'
+  #  The signals Qt declares in QQuickPopup, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'opened', 'closed', 'aboutToShow', 'aboutToHide', 'xChanged',
+      'yChanged', 'zChanged', 'widthChanged', 'heightChanged',
+      'implicitWidthChanged', 'implicitHeightChanged', 'contentWidthChanged',
+      'contentHeightChanged', 'availableWidthChanged',
+      'availableHeightChanged', 'marginsChanged', 'topMarginChanged',
+      'leftMarginChanged', 'rightMarginChanged', 'bottomMarginChanged',
+      'paddingChanged', 'topPaddingChanged', 'leftPaddingChanged',
+      'rightPaddingChanged', 'bottomPaddingChanged', 'fontChanged',
+      'localeChanged', 'parentChanged', 'backgroundChanged',
+      'contentItemChanged', 'contentChildrenChanged', 'clipChanged',
+      'focusChanged', 'activeFocusChanged', 'modalChanged', 'dimChanged',
+      'visibleChanged', 'opacityChanged', 'scaleChanged',
+      'closePolicyChanged', 'enterChanged', 'exitChanged', 'windowChanged',
+      'spacingChanged', 'openedChanged', 'mirroredChanged', 'enabledChanged',
+      'paletteChanged', 'paletteCreated', 'horizontalPaddingChanged',
+      'verticalPaddingChanged', 'implicitContentWidthChanged',
+      'implicitContentHeightChanged', 'implicitBackgroundWidthChanged',
+      'implicitBackgroundHeightChanged', 'topInsetChanged',
+      'leftInsetChanged', 'rightInsetChanged', 'bottomInsetChanged',
+      'popupTypeChanged',
+  )
 
   #  Qt's QQuickPopup is built on more than one class. The part of a C++
   #  QQuickPopup that belongs to a class after the first begins somewhere

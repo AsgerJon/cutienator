@@ -56,9 +56,9 @@ class ControlContainer(QObject):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QMdi.
+  3 of the 8 functions Qt declares: 2 leans on 'QMdi; 1 Qt's library has no
+  name for it, and its code in Qt's source does not compile apart from its
+  file.
 
   What to expect
   --------------
@@ -248,8 +248,7 @@ class ControlContainer(QObject):
     """
     Qt's 'void QMdi::ControlContainer::removeButtonsFromMenuBar(QMenuBar
     *menuBar)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'ControllerWidget'.
+    does not compile apart from its file: use of undeclared identifier 'ptr'.
     """
     raise NotImplementedError(
         "'QMdi.ControlContainer.removeButtonsFromMenuBar' has no cute "
@@ -257,20 +256,20 @@ class ControlContainer(QObject):
         "QMdi::ControlContainer::removeButtonsFromMenuBar(QMenuBar "
         "*menuBar)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
-        "identifier 'ControllerWidget'.")
+        "identifier 'ptr'.")
 
   @staticmethod
   def showButtonsInMenuBar(*__, **_) -> Never:
     """
     Qt's 'void QMdi::ControlContainer::showButtonsInMenuBar(QMenuBar
-    *menuBar)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'ControllerWidget'; did you mean 'controllerWidget'?.
+    *menuBar)': leans on 'QMdi::ControllerWidget::staticMetaObject', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QMdi.ControlContainer.showButtonsInMenuBar' has no cute function "
         "yet. Qt's 'void "
         "QMdi::ControlContainer::showButtonsInMenuBar(QMenuBar *menuBar)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'ControllerWidget'; did you mean 'controllerWidget'?.")
+        "leans on 'QMdi::ControllerWidget::staticMetaObject', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")

@@ -152,6 +152,15 @@ class QQuickWebEngineSettings(QObject):
     AnimateOnce = Kee[int](2)
     Disallow = Kee[int](3)
 
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QQuickWebEngineSettings::QmlIsUncreatable' of Qt, with the 1
+    names Qt gives in it. C++ keeps these names inside the enum, so the class
+    that holds the enum does not have them.
+    """
+
+    yes = Kee[int](1)
+
   class UnknownUrlSchemePolicy(CuteNum):
     """
     The enum 'QQuickWebEngineSettings::UnknownUrlSchemePolicy' of Qt, with
@@ -217,6 +226,35 @@ class QQuickWebEngineSettings(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineSettings'
+  #  The signals Qt declares in QQuickWebEngineSettings, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'autoLoadImagesChanged', 'javascriptEnabledChanged',
+      'javascriptCanOpenWindowsChanged',
+      'javascriptCanAccessClipboardChanged',
+      'linksIncludedInFocusChainChanged', 'localStorageEnabledChanged',
+      'localContentCanAccessRemoteUrlsChanged',
+      'spatialNavigationEnabledChanged',
+      'localContentCanAccessFileUrlsChanged',
+      'hyperlinkAuditingEnabledChanged', 'errorPageEnabledChanged',
+      'pluginsEnabledChanged', 'fullScreenSupportEnabledChanged',
+      'defaultTextEncodingChanged', 'screenCaptureEnabledChanged',
+      'webGLEnabledChanged', 'accelerated2dCanvasEnabledChanged',
+      'autoLoadIconsForPageChanged', 'touchIconsEnabledChanged',
+      'focusOnNavigationEnabledChanged', 'printElementBackgroundsChanged',
+      'allowRunningInsecureContentChanged',
+      'allowGeolocationOnInsecureOriginsChanged',
+      'allowWindowActivationFromJavaScriptChanged', 'showScrollBarsChanged',
+      'unknownUrlSchemePolicyChanged', 'playbackRequiresUserGestureChanged',
+      'webRTCPublicInterfacesOnlyChanged', 'javascriptCanPasteChanged',
+      'dnsPrefetchEnabledChanged', 'pdfViewerEnabledChanged',
+      'navigateOnDropEnabledChanged', 'readingFromCanvasEnabledChanged',
+      'forceDarkModeChanged', 'scrollAnimatorEnabledChanged',
+      'imageAnimationPolicyChanged', 'printHeaderAndFooterChanged',
+      'preferCSSMarginsForPrintingChanged', 'touchEventsApiEnabledChanged',
+      'backForwardCacheEnabledChanged',
+      'trimAccessibilityIdentifiersChanged',
+  )
 
   #  A C++ QQuickWebEngineSettings Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

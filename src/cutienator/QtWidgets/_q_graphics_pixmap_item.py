@@ -51,27 +51,21 @@ class QGraphicsPixmapItem(QGraphicsItem):
   -----------
 
   Every function of Qt's QGraphicsPixmapItem that has a ritual and that
-  Python can call so far, 16 names in all: 'pixmap', 'setPixmap',
+  Python can call so far, 19 names in all: 'pixmap', 'setPixmap',
   'transformationMode', 'setTransformationMode', 'offset', 'setOffset',
   'boundingRect', 'shape', 'contains', 'paint', 'isObscuredBy', 'opaqueArea',
-  'type', 'shapeMode', 'setShapeMode', 'extension'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'type', 'shapeMode', 'setShapeMode', 'supportsExtension', 'setExtension',
+  'extension', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsPixmapItem::~QGraphicsPixmapItem()': the destructor:
     Python never removes a C++ QGraphicsPixmapItem.
-  - Qt's 'bool QGraphicsPixmapItem::supportsExtension(Extension extension)
-    const': names the enum 'QGraphicsItem::Extension', whose class cannot be
-    named here.
-  - Qt's 'void QGraphicsPixmapItem::setExtension(Extension extension, const
-    QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
-    class cannot be named here.
-  - Qt's 'QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()': gives
-    'QGraphicsPixmapItemPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()
-    const': gives 'QGraphicsPixmapItemPrivate', which has no cute class yet.
+    const': takes in Python what 'QGraphicsPixmapItemPrivate
+    *QGraphicsPixmapItem::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -328,6 +322,31 @@ class QGraphicsPixmapItem(QGraphicsItem):
         'ritual_ZNK19QGraphicsPixmapItem9shapeModeEv',
     ))
 
+  @overload(QGraphicsItem.Extension)
+  def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
+    """
+    Calls Qt's 'bool QGraphicsPixmapItem::supportsExtension(Extension
+    extension) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicspixmapitem.html#supportsExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+    """
+    #  bool QGraphicsPixmapItem::supportsExtension(Extension extension) const
+    ritual = (
+        'ritual_ZNK19QGraphicsPixmapItem17supportsExtensionEN13QGraphicsIte'
+        'm9ExtensionE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsPixmapItem17supportsExtensionEN13QGraph'
+          'icsItem9ExtensionE')
+    return self.uglySide.call(ritual, extension.value)
+
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
     """
@@ -462,6 +481,40 @@ class QGraphicsPixmapItem(QGraphicsItem):
         'ritual_ZN19QGraphicsPixmapItem12setShapeModeENS_9ShapeModeE',
         mode.value,
     )
+
+  @overload(QGraphicsItem.Extension, QVariant)
+  def setExtension(
+      self,
+      extension: QGraphicsItem.Extension,
+      variant: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsPixmapItem::setExtension(Extension extension,
+    const QVariant &variant)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicspixmapitem.html#setExtension
+
+    Parameters
+    ----------
+
+    extension : QGraphicsItem.Extension
+      Passed on as its number.
+
+    variant : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QGraphicsPixmapItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    ritual = (
+        'ritual_ZN19QGraphicsPixmapItem12setExtensionEN13QGraphicsItem9Exte'
+        'nsionERK8QVariant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QGraphicsPixmapItem12setExtensionEN13QGraphicsIte'
+          'm9ExtensionERK8QVariant')
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,3 +656,19 @@ class QGraphicsPixmapItem(QGraphicsItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicspixmapitem.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QGraphicsPixmapItemPrivate *', as a
+      number; None when Qt gave back no address.
+    """
+    #  QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()
+    return self.uglySide.call('ritual_ZN19QGraphicsPixmapItem6d_funcEv')

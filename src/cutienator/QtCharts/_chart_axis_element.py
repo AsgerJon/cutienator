@@ -195,6 +195,9 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartAxisElement'
+  #  The signals Qt declares in ChartAxisElement, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('clicked',)
 
   #  Qt's ChartAxisElement is built on more than one class. The part of a C++
   #  ChartAxisElement that belongs to a class after the first begins

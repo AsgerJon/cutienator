@@ -29,11 +29,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+  from . import QQuick3DNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
+  QQuick3DNode = WAIT['QQuick3DNode']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,8 +55,9 @@ class QQuick3DSkin(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DSkin that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'tr', 'inverseBindPoses',
-  'setInverseBindPoses', 'inverseBindPosesChanged', 'updateSpatialNode'. It
+  call so far, 10 names in all: 'metaObject', 'tr', 'inverseBindPoses',
+  'setInverseBindPoses', 'inverseBindPosesChanged', 'qmlAppendJoint',
+  'qmlJointAt', 'qmlJointsCount', 'qmlClearJoints', 'updateSpatialNode'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QQuick3DSkin that Python can read are attributes, 4 in all: 'm_joints',
   'm_boneData', 'm_inverseBindPoses', 'm_updatedByNewInverseBindPoses'; see
@@ -71,19 +74,6 @@ class QQuick3DSkin(QQuick3DObject):
     removes a C++ QQuick3DSkin.
   - Qt's 'QQmlListProperty<QQuick3DNode> QQuick3DSkin::joints()': gives a
     type Python has no way to take yet.
-  - Qt's 'void QQuick3DSkin::qmlAppendJoint(QQmlListProperty<QQuick3DNode>
-    *list, QQuick3DNode *joint)': names 'QQmlListProperty<QQuick3DNode>',
-    which has no cute class yet.
-  - Qt's 'QQuick3DNode
-    *QQuick3DSkin::qmlJointAt(QQmlListProperty<QQuick3DNode> *list, qsizetype
-    index)': names 'QQmlListProperty<QQuick3DNode>', which has no cute class
-    yet.
-  - Qt's 'qsizetype
-    QQuick3DSkin::qmlJointsCount(QQmlListProperty<QQuick3DNode> *list)':
-    names 'QQmlListProperty<QQuick3DNode>', which has no cute class yet.
-  - Qt's 'void QQuick3DSkin::qmlClearJoints(QQmlListProperty<QQuick3DNode>
-    *list)': names 'QQmlListProperty<QQuick3DNode>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -105,8 +95,8 @@ class QQuick3DSkin(QQuick3DObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QQuick3DSkin that has no cute function yet, 'joints',
-    'qmlAppendJoint', 'qmlClearJoints', 'qmlJointAt', 'qmlJointsCount', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +146,133 @@ class QQuick3DSkin(QQuick3DObject):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(int, QQuick3DNode)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DNode)
+  @overload(NoneType, NoneType)
+  def qmlAppendJoint(
+      list: Optional[int],
+      joint: Optional[QQuick3DNode],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DSkin::qmlAppendJoint(QQmlListProperty<QQuick3DNode> *list,
+    QQuick3DNode *joint)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dskin.html#qmlAppendJoint
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DNode>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    joint : Optional[QQuick3DNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DSkin::qmlAppendJoint(QQmlListProperty<QQuick3DNode>
+    #      *list, QQuick3DNode *joint)
+    Rituals.call(
+        'ritual_ZN12QQuick3DSkin14qmlAppendJointEP16QQmlListPropertyI12QQui'
+        'ck3DNodeEPS1_',
+        list, CuteMixin._addressOf(joint),
+    )
+
+  @staticmethod
+  @overload(int, int)
+  @overload(NoneType, int)
+  def qmlJointAt(list: Optional[int], index: int) -> Optional[QQuick3DNode]:
+    """
+    Calls Qt's 'QQuick3DNode
+    *QQuick3DSkin::qmlJointAt(QQmlListProperty<QQuick3DNode> *list, qsizetype
+    index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dskin.html#qmlJointAt
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DNode>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuick3DNode]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DNode *QQuick3DSkin::qmlJointAt(QQmlListProperty<QQuick3DNode>
+    #      *list, qsizetype index)
+    address = Rituals.call(
+        'ritual_ZN12QQuick3DSkin10qmlJointAtEP16QQmlListPropertyI12QQuick3D'
+        'NodeEx',
+        list, index,
+    )
+    from . import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlJointsCount(list: Optional[int]) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QQuick3DSkin::qmlJointsCount(QQmlListProperty<QQuick3DNode> *list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dskin.html#qmlJointsCount
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DNode>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  qsizetype QQuick3DSkin::qmlJointsCount(QQmlListProperty<QQuick3DNode>
+    #      *list)
+    return Rituals.call(
+        'ritual_ZN12QQuick3DSkin14qmlJointsCountEP16QQmlListPropertyI12QQui'
+        'ck3DNodeE',
+        list,
+    )
+
+  @staticmethod
+  @overload(int)
+  @overload(NoneType)
+  def qmlClearJoints(list: Optional[int]) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DSkin::qmlClearJoints(QQmlListProperty<QQuick3DNode> *list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dskin.html#qmlClearJoints
+
+    Parameters
+    ----------
+
+    list : Optional[int]
+      The address of a 'QQmlListProperty<QQuick3DNode>', which no cute class
+      stands for, as a number: an int, passed on as it is. None is passed on
+      as no address.
+    """
+    #  void QQuick3DSkin::qmlClearJoints(QQmlListProperty<QQuick3DNode>
+    #      *list)
+    Rituals.call(
+        'ritual_ZN12QQuick3DSkin14qmlClearJointsEP16QQmlListPropertyI12QQui'
+        'ck3DNodeE',
+        list,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +280,9 @@ class QQuick3DSkin(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DSkin'
+  #  The signals Qt declares in QQuick3DSkin, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('inverseBindPosesChanged',)
 
   #  A C++ QQuick3DSkin Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -486,58 +606,3 @@ class QQuick3DSkin(QQuick3DObject):
         "'QQuick3DSkin.joints' has no cute function yet. Qt's "
         "'QQmlListProperty<QQuick3DNode> QQuick3DSkin::joints()': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def qmlAppendJoint(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSkin::qmlAppendJoint(QQmlListProperty<QQuick3DNode>
-    *list, QQuick3DNode *joint)': names 'QQmlListProperty<QQuick3DNode>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSkin.qmlAppendJoint' has no cute function yet. Qt's 'void "
-        "QQuick3DSkin::qmlAppendJoint(QQmlListProperty<QQuick3DNode> *list, "
-        "QQuick3DNode *joint)': names 'QQmlListProperty<QQuick3DNode>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def qmlClearJoints(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSkin::qmlClearJoints(QQmlListProperty<QQuick3DNode>
-    *list)': names 'QQmlListProperty<QQuick3DNode>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSkin.qmlClearJoints' has no cute function yet. Qt's 'void "
-        "QQuick3DSkin::qmlClearJoints(QQmlListProperty<QQuick3DNode> "
-        "*list)': names 'QQmlListProperty<QQuick3DNode>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def qmlJointAt(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DNode
-    *QQuick3DSkin::qmlJointAt(QQmlListProperty<QQuick3DNode> *list, qsizetype
-    index)': names 'QQmlListProperty<QQuick3DNode>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSkin.qmlJointAt' has no cute function yet. Qt's "
-        "'QQuick3DNode "
-        "*QQuick3DSkin::qmlJointAt(QQmlListProperty<QQuick3DNode> *list, "
-        "qsizetype index)': names 'QQmlListProperty<QQuick3DNode>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def qmlJointsCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype
-    QQuick3DSkin::qmlJointsCount(QQmlListProperty<QQuick3DNode> *list)':
-    names 'QQmlListProperty<QQuick3DNode>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSkin.qmlJointsCount' has no cute function yet. Qt's "
-        "'qsizetype "
-        "QQuick3DSkin::qmlJointsCount(QQmlListProperty<QQuick3DNode> "
-        "*list)': names 'QQmlListProperty<QQuick3DNode>', which has no cute "
-        "class yet.")

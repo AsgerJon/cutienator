@@ -203,6 +203,9 @@ class QModbusDevice(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusDevice'
+  #  The signals Qt declares in QModbusDevice, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = ('errorOccurred', 'stateChanged')
 
   #  What C++ makes a QModbusDevice of, unasked, where a QModbusDevice is
   #  taken: the one argument of each constructor Qt does not declare

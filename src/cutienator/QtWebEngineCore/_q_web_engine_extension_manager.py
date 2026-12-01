@@ -11,13 +11,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
   from . import QWebEngineExtensionInfo
@@ -49,8 +50,9 @@ class QWebEngineExtensionManager(QObject):
   'loadExtension', 'installExtension', 'unloadExtension',
   'uninstallExtension', 'setExtensionEnabled', 'installPath', 'extensions',
   'loadFinished', 'installFinished', 'unloadFinished', 'uninstallFinished',
-  'event'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'event'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QWebEngineExtensionManager that Python can read are
+  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,12 +63,9 @@ class QWebEngineExtensionManager(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineExtensionManager::~QWebEngineExtensionManager()': the
     destructor: Python never removes a C++ QWebEngineExtensionManager.
-  - Qt's 'QWebEngineExtensionManager::QWebEngineExtensionManager(
-    QtWebEngineCore::ExtensionManager *d)': names
-    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
-  - Qt's 'reads the data member QtWebEngineCore::ExtensionManager *
-    QWebEngineExtensionManager::d_ptr': gives
-    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
+  - Qt's 'writes the data member QtWebEngineCore::ExtensionManager *
+    QWebEngineExtensionManager::d_ptr': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +86,6 @@ class QWebEngineExtensionManager(QObject):
   - Qt tells when it has removed the C++ QWebEngineExtensionManager. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineExtensionManager that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +143,12 @@ class QWebEngineExtensionManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineExtensionManager'
+  #  The signals Qt declares in QWebEngineExtensionManager, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'loadFinished', 'installFinished', 'unloadFinished',
+      'uninstallFinished',
+  )
 
   #  A C++ QWebEngineExtensionManager Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -158,12 +160,30 @@ class QWebEngineExtensionManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineExtensionManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::ExtensionManager *
+    QWebEngineExtensionManager::d_ptr'.
+    """
+    #  reads the data member QtWebEngineCore::ExtensionManager *
+    #      QWebEngineExtensionManager::d_ptr
+    return self.uglySide.call(
+        'ritual_get_26QWebEngineExtensionManager5d_ptr',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -274,19 +294,32 @@ class QWebEngineExtensionManager(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, d: Optional[int]) -> None:
     """
-    Qt's 'QWebEngineExtensionManager::QWebEngineExtensionManager(
-    QtWebEngineCore::ExtensionManager *d)': names
-    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QWebEngineExtensionManager::QWebEngineExtensionManager(
+    QtWebEngineCore::ExtensionManager *d)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineextensionmanager.html
+
+    Parameters
+    ----------
+
+    d : Optional[int]
+      The address of a 'QtWebEngineCore::ExtensionManager', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
     """
-    raise NotImplementedError(
-        "'QWebEngineExtensionManager.__init__' has no cute function yet. "
-        "Qt's "
-        "'QWebEngineExtensionManager::QWebEngineExtensionManager(QtWebEngine"
-        "Core::ExtensionManager *d)': names "
-        "'QtWebEngineCore::ExtensionManager', which has no cute class yet.")
+    #  QWebEngineExtensionManager::QWebEngineExtensionManager(
+    #      QtWebEngineCore::ExtensionManager *d)
+    self._noteCreation(QWebEngineExtensionManager, lambda: Rituals.call(
+        'ritual_ZN26QWebEngineExtensionManagerC1EPN15QtWebEngineCore16Exten'
+        'sionManagerE',
+        d,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

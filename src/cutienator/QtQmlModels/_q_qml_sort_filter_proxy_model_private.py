@@ -99,7 +99,10 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   - Qt's 'QModelIndex QQmlSortFilterProxyModelPrivate::createIndex(int row,
     int column, QHash<QtPrivate::QModelIndexWrapper,
     QSortFilterProxyModelHelper::Mapping *>::const_iterator it) const': takes
-    a type Python has no way to hand over yet.
+    an iterator of C++, 'QHash<QtPrivate::QModelIndexWrapper,
+    QSortFilterProxyModelHelper::Mapping *>::const_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'void QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
     &source_rows, const QModelIndex &source_parent) const': names
     'QList<int>', which has no cute class yet.
@@ -108,7 +111,9 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   ------------------
 
   2 of the 49 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QQmlSortFilterProxyModelPrivate; 1 leans on 'QQmlSorterCompositor.
+  QQmlSortFilterProxyModelPrivate; 1 leans on 'vtable for
+  QQmlSorterCompositor', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -1973,13 +1978,12 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   @staticmethod
   def init(*__, **_) -> Never:
     """
-    Qt's 'void QQmlSortFilterProxyModelPrivate::init()': leans on
-    'QQmlSorterCompositor::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Qt's 'void QQmlSortFilterProxyModelPrivate::init()': leans on 'vtable for
+    QQmlSorterCompositor', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlSortFilterProxyModelPrivate.init' has no cute function yet. "
         "Qt's 'void QQmlSortFilterProxyModelPrivate::init()': leans on "
-        "'QQmlSorterCompositor::staticMetaObject', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'vtable for QQmlSorterCompositor', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")

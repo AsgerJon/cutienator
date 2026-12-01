@@ -146,6 +146,13 @@ class QDeclarativeGeoAddress(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoAddress'
+  #  The signals Qt declares in QDeclarativeGeoAddress, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'countryChanged', 'countryCodeChanged', 'stateChanged',
+      'countyChanged', 'cityChanged', 'districtChanged', 'streetChanged',
+      'streetNumberChanged', 'postalCodeChanged', 'isTextGeneratedChanged',
+  )
 
   #  What C++ makes a QDeclarativeGeoAddress of, unasked, where a
   #  QDeclarativeGeoAddress is taken: the one argument of each constructor Qt

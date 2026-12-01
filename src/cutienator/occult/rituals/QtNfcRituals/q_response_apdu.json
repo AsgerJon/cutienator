@@ -9,6 +9,13 @@
     "ritual_ZNK13QResponseApdu4dataEv": ["address", "address"],
     "ritual_ZNK13QResponseApdu4isOkEv": ["bool", "address"],
     "ritual_ZN13QResponseApduD1Ev": ["nothing", "address"],
-    "ritual_ZNK13QResponseApdu6statusEv": ["unsigned short", "address"]
+    "ritual_ZNK13QResponseApdu6statusEv": ["unsigned short", "address"],
+    "ritual_ZN13QResponseApduC1ERKS_": ["address", "address"],
+    "ritual_get_13QResponseApdu6m_data": ["address", "address"],
+    "ritual_set_13QResponseApdu6m_data": ["nothing", "address", "address"],
+    "ritual_get_13QResponseApdu8m_status": ["unsigned short", "address"],
+    "ritual_set_13QResponseApdu8m_status": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

@@ -725,8 +725,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     from . import QJSValue
     return QJSValue._cuteOwning(address)
 
+  @overload()
   @overload(QList[QJSValue])
-  def call(self, arguments: QList[QJSValue]) -> QJSValue:
+  def call(self, arguments: Optional[QList[QJSValue]] = None) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSManagedValue::call(const QJSValueList &arguments)
     const'.
@@ -736,10 +737,11 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    arguments : QList[QJSValue]
+    arguments : Optional[QList[QJSValue]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
 
     Returns
     -------
@@ -748,6 +750,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
     #  QJSValue QJSManagedValue::call(const QJSValueList &arguments) const
+    if arguments is None:
+      from . import QJSValue
+      arguments = QList[QJSValue]()
     address = self.uglySide.call(
         'ritual_ZNK15QJSManagedValue4callERK5QListI8QJSValueE',
         self._valueOf(arguments),
@@ -755,11 +760,12 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     from . import QJSValue
     return QJSValue._cuteOwning(address)
 
+  @overload(QJSValue)
   @overload(QJSValue, QList[QJSValue])
   def callWithInstance(
       self,
       instance: QJSValue,
-      arguments: QList[QJSValue],
+      arguments: Optional[QList[QJSValue]] = None,
   ) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSManagedValue::callWithInstance(const QJSValue
@@ -775,10 +781,11 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
       own.
 
-    arguments : QList[QJSValue]
+    arguments : Optional[QList[QJSValue]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
 
     Returns
     -------
@@ -788,6 +795,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue QJSManagedValue::callWithInstance(const QJSValue &instance,
     #      const QJSValueList &arguments) const
+    if arguments is None:
+      from . import QJSValue
+      arguments = QList[QJSValue]()
     address = self.uglySide.call(
         'ritual_ZNK15QJSManagedValue16callWithInstanceERK8QJSValueRK5QListI'
         'S0_E',
@@ -796,8 +806,12 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     from . import QJSValue
     return QJSValue._cuteOwning(address)
 
+  @overload()
   @overload(QList[QJSValue])
-  def callAsConstructor(self, arguments: QList[QJSValue]) -> QJSValue:
+  def callAsConstructor(
+      self,
+      arguments: Optional[QList[QJSValue]] = None,
+  ) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSManagedValue::callAsConstructor(const
     QJSValueList &arguments) const'.
@@ -808,10 +822,11 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    arguments : QList[QJSValue]
+    arguments : Optional[QList[QJSValue]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
 
     Returns
     -------
@@ -821,6 +836,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue QJSManagedValue::callAsConstructor(const QJSValueList
     #      &arguments) const
+    if arguments is None:
+      from . import QJSValue
+      arguments = QList[QJSValue]()
     address = self.uglySide.call(
         'ritual_ZNK15QJSManagedValue17callAsConstructorERK5QListI8QJSValueE',
         self._valueOf(arguments),

@@ -193,6 +193,14 @@ class QQuickFileDialog(QQuickAbstractDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFileDialog'
+  #  The signals Qt declares in QQuickFileDialog, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'fileModeChanged', 'selectedFileChanged', 'selectedFilesChanged',
+      'currentFileChanged', 'currentFilesChanged', 'currentFolderChanged',
+      'optionsChanged', 'nameFiltersChanged', 'defaultSuffixChanged',
+      'acceptLabelChanged', 'rejectLabelChanged',
+  )
 
   #  Fallback Variables
 

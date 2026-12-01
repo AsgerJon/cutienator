@@ -49,8 +49,8 @@ class QThreadPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QThreadPrivate that has a ritual and that Python can
-  call so far, 8 names in all: 'q_func', 'wakeAll', 'cleanup', 'ref',
-  'deref', 'bindingStatus', 'addObjectWithPendingBindingStatusChange',
+  call so far, 9 names in all: 'q_func', 'threadId', 'wakeAll', 'cleanup',
+  'ref', 'deref', 'bindingStatus', 'addObjectWithPendingBindingStatusChange',
   'removeObjectWithPendingBindingStatusChange'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
   members of Qt's QThreadPrivate that Python can read are attributes, 11 in
@@ -63,8 +63,6 @@ class QThreadPrivate(QObjectPrivate):
 
   - Qt's 'const QThread *QThreadPrivate::q_func() const': takes in Python
     what 'QThread *QThreadPrivate::q_func()' takes.
-  - Qt's 'Qt::HANDLE QThreadPrivate::threadId() const': gives 'void', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -85,8 +83,8 @@ class QThreadPrivate(QObjectPrivate):
   - Python never removes the C++ QThreadPrivate.
   - Each name of Qt's QThreadPrivate that has no cute function yet,
     '__init__', 'createEventDispatcher', 'finish', 'setPriority',
-    'setQualityOfServiceLevel', 'start', 'threadId', 'wait', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'setQualityOfServiceLevel', 'start', 'wait', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QThreadPrivate, each a class in here as in
@@ -244,6 +242,22 @@ class QThreadPrivate(QObjectPrivate):
     """
     #  reads the data member QString QThreadPrivate::objectName
     return self.uglySide.call('ritual_get_14QThreadPrivate10objectName')
+
+  def threadId(self) -> Optional[int]:
+    """
+    Calls Qt's 'Qt::HANDLE QThreadPrivate::threadId() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthreadprivate.html#threadId
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
+      gave back no address.
+    """
+    #  Qt::HANDLE QThreadPrivate::threadId() const
+    return self.uglySide.call('ritual_ZNK14QThreadPrivate8threadIdEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,17 +700,6 @@ class QThreadPrivate(QObjectPrivate):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
-
-  @staticmethod
-  def threadId(*__, **_) -> Never:
-    """
-    Qt's 'Qt::HANDLE QThreadPrivate::threadId() const': gives 'void', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QThreadPrivate.threadId' has no cute function yet. Qt's "
-        "'Qt::HANDLE QThreadPrivate::threadId() const': gives 'void', which "
-        "has no cute class yet.")
 
   @staticmethod
   def wait(*__, **_) -> Never:

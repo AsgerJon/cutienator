@@ -1,0 +1,49 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "Qt3DRender/6.12.0/Qt3DRender/private/gltfskeletonloader_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1ERK11QJsonObject": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader4Node14localTransform": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node14localTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader4Node4name": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader4Node15parentNodeIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node15parentNodeIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader4Node11cameraIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node11cameraIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader4Node9meshIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node9meshIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader4Node9skinIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node9skinIndex": [
+      "nothing", "address", "int"
+    ]
+  }
+}

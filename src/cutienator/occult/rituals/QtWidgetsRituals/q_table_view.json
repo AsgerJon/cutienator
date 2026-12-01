@@ -245,6 +245,9 @@
     ],
     "ritual_own_ZN10QTableView14currentChangedERK11QModelIndexS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "address", "address", "int", "int"
     ]
   }
 }

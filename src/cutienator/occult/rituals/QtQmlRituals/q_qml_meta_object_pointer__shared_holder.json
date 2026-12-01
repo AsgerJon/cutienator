@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN21QQmlMetaObjectPointer12SharedHolderC1EP11QMetaObject": [
+      "address", "address"
+    ],
+    "ritual_ZN21QQmlMetaObjectPointer12SharedHolderD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_get_21QQmlMetaObjectPointer12SharedHolder10metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_21QQmlMetaObjectPointer12SharedHolder10metaObject": [
+      "nothing", "address", "address"
+    ]
+  }
+}

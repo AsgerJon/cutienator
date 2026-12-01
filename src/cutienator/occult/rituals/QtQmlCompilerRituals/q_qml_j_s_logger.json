@@ -38,8 +38,7 @@
       "nothing", "address", "text"
     ],
     "ritual_ZN12QQmlJSLogger3logERK7QStringN6QQmlSA15LoggerWarningIdERKN6QQmlJS14SourceLocationEbbRKSt8optionalI19QQmlJSFixSuggestionES9_IjE": [
-      "nothing", "address", "text", "address", "address", "bool", "bool",
-      "address", "address"
+      "nothing", "address", "text", "address", "address", "bool", "bool", "address", "address"
     ],
     "ritual_ZN12QQmlJSLogger15logCompileErrorERK7QStringRKN6QQmlJS14SourceLocationE": [
       "nothing", "address", "text", "address"

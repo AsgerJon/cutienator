@@ -26,7 +26,7 @@ from ..QtGui import QTextCursor
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QPointF
+  from ..QtCore import QPointF, QRectF
   from ..QtGui import QKeyEvent, QMouseEvent
   from . import QQuickTextControl
 else:
@@ -54,17 +54,17 @@ class QQuickTextControlPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickTextControlPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'q_func', 'setCursorPosition',
-  'setClipboardSelection', 'keyReleaseEvent', 'sendMouseEventToInputContext',
-  'isPreediting', 'commitPreedit', 'cancelPreedit'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickTextControlPrivate that Python can read are attributes, 34 in all:
-  'tripleClickPoint', 'mousePressPos', 'lastCharFormat', 'doc', 'cursor',
-  'selectedWordOnDoubleClick', 'selectedBlockOnTripleClick',
-  'anchorOnMousePress', 'linkToCopy', 'hoveredLink',
-  'blockWithMarkerUnderMousePress', 'timestampAtLastDoubleClick',
-  'preeditCursor', 'interactionFlags', 'cursorOn', 'cursorIsFocusIndicator',
-  'mousePressed', 'lastSelectionState',
+  Python can call so far, 9 names in all: 'q_func', 'setCursorPosition',
+  'setClipboardSelection', 'rectForPosition', 'keyReleaseEvent',
+  'sendMouseEventToInputContext', 'isPreediting', 'commitPreedit',
+  'cancelPreedit'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickTextControlPrivate that Python can read are
+  attributes, 34 in all: 'tripleClickPoint', 'mousePressPos',
+  'lastCharFormat', 'doc', 'cursor', 'selectedWordOnDoubleClick',
+  'selectedBlockOnTripleClick', 'anchorOnMousePress', 'linkToCopy',
+  'hoveredLink', 'blockWithMarkerUnderMousePress',
+  'timestampAtLastDoubleClick', 'preeditCursor', 'interactionFlags',
+  'cursorOn', 'cursorIsFocusIndicator', 'mousePressed', 'lastSelectionState',
   'ignoreAutomaticScrollbarAdjustement', 'overwriteMode', 'acceptRichText',
   'cursorVisible', 'cursorBlinkingEnabled', 'hasFocus',
   'hadSelectionOnMousePress', 'wordSelectionEnabled', 'hasImState',
@@ -82,10 +82,9 @@ class QQuickTextControlPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  26 of the 37 functions Qt declares: 20 leans on 'QQuickTextControl; 3
+  25 of the 37 functions Qt declares: 22 leans on 'QQuickTextControl; 3
   cannot be called and cannot be called through the meta-object and cannot be
-  copied; 3 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file.
+  copied.
 
   What to expect
   --------------
@@ -105,7 +104,7 @@ class QQuickTextControlPrivate(QObjectPrivate):
     'extendBlockwiseSelection', 'extendWordwiseSelection', 'focusEvent',
     'hoverEvent', 'inputMethodEvent', 'keyPressEvent',
     'mouseDoubleClickEvent', 'mouseMoveEvent', 'mousePressEvent',
-    'mouseReleaseEvent', 'paste', 'rectForPosition', 'repaintCursor',
+    'mouseReleaseEvent', 'paste', 'repaintCursor',
     'repaintOldAndNewSelection', 'repaintSelection', 'selectionChanged',
     'setBlinkingCursorEnabled', 'setContent', 'updateCurrentCharFormat',
     'updateCursorFlashTime', holds a function that raises
@@ -580,6 +579,34 @@ class QQuickTextControlPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_24QQuickTextControlPrivate16lastSelectionEnd',
     )
+
+  @overload(int)
+  def rectForPosition(self, position: int) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickTextControlPrivate::rectForPosition(int
+    position) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextcontrolprivate.html#rectForPosition
+
+    Parameters
+    ----------
+
+    position : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickTextControlPrivate::rectForPosition(int position) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QQuickTextControlPrivate15rectForPositionEi', position,
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   def isPreediting(self) -> bool:
     """
@@ -1442,17 +1469,18 @@ class QQuickTextControlPrivate(QObjectPrivate):
   def extendWordwiseSelection(*__, **_) -> Never:
     """
     Qt's 'void QQuickTextControlPrivate::extendWordwiseSelection(int
-    suggestedNewPosition, qreal mouseXPosition)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'currentTextLine'.
+    suggestedNewPosition, qreal mouseXPosition)': leans on
+    'QQuickTextControl::copyAvailable(bool)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickTextControlPrivate.extendWordwiseSelection' has no cute "
         "function yet. Qt's 'void "
         "QQuickTextControlPrivate::extendWordwiseSelection(int "
-        "suggestedNewPosition, qreal mouseXPosition)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'currentTextLine'.")
+        "suggestedNewPosition, qreal mouseXPosition)': leans on "
+        "'QQuickTextControl::copyAvailable(bool)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def focusEvent(*__, **_) -> Never:
@@ -1518,17 +1546,18 @@ class QQuickTextControlPrivate(QObjectPrivate):
   def mouseDoubleClickEvent(*__, **_) -> Never:
     """
     Qt's 'void QQuickTextControlPrivate::mouseDoubleClickEvent(QMouseEvent
-    *event, const QPointF &pos)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'currentTextLine'.
+    *event, const QPointF &pos)': leans on
+    'QQuickTextControl::copyAvailable(bool)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickTextControlPrivate.mouseDoubleClickEvent' has no cute "
         "function yet. Qt's 'void "
         "QQuickTextControlPrivate::mouseDoubleClickEvent(QMouseEvent "
-        "*event, const QPointF &pos)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'currentTextLine'.")
+        "*event, const QPointF &pos)': leans on "
+        "'QQuickTextControl::copyAvailable(bool)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def mouseMoveEvent(*__, **_) -> Never:
@@ -1602,21 +1631,6 @@ class QQuickTextControlPrivate(QObjectPrivate):
         "Qt's source has no code for it that could be told from the rest.")
 
   @staticmethod
-  def rectForPosition(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QQuickTextControlPrivate::rectForPosition(int position)
-    const': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier
-    'textCursorWidth'.
-    """
-    raise NotImplementedError(
-        "'QQuickTextControlPrivate.rectForPosition' has no cute function "
-        "yet. Qt's 'QRectF QQuickTextControlPrivate::rectForPosition(int "
-        "position) const': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'textCursorWidth'.")
-
-  @staticmethod
   def repaintCursor(*__, **_) -> Never:
     """
     Qt's 'void QQuickTextControlPrivate::repaintCursor()': leans on
@@ -1681,7 +1695,7 @@ class QQuickTextControlPrivate(QObjectPrivate):
   def setBlinkingCursorEnabled(*__, **_) -> Never:
     """
     Qt's 'void QQuickTextControlPrivate::setBlinkingCursorEnabled(bool
-    enable)': leans on 'QQuickTextControl::staticMetaObject', which Qt's
+    enable)': leans on 'QQuickTextControl::updateCursorRequest()', which Qt's
     source does not mark for use from outside Qt and has no code for that
     could be taken.
     """
@@ -1689,9 +1703,9 @@ class QQuickTextControlPrivate(QObjectPrivate):
         "'QQuickTextControlPrivate.setBlinkingCursorEnabled' has no cute "
         "function yet. Qt's 'void "
         "QQuickTextControlPrivate::setBlinkingCursorEnabled(bool enable)': "
-        "leans on 'QQuickTextControl::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on 'QQuickTextControl::updateCursorRequest()', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setContent(*__, **_) -> Never:

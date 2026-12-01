@@ -140,6 +140,9 @@ class QGenericInputDevice(Qt3DInput.QAbstractPhysicalDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QGenericInputDevice'
+  #  The signals Qt declares in Qt3DInput::QGenericInputDevice, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('axesMapChanged', 'buttonsMapChanged')
 
   #  What C++ makes a Qt3DInput::QGenericInputDevice of, unasked, where a
   #  Qt3DInput::QGenericInputDevice is taken: the one argument of each

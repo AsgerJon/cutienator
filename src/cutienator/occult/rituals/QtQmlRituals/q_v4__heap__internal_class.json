@@ -116,6 +116,9 @@
     "ritual_list_at_QV4__Heap__InternalClass_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QV4__Heap__InternalClass_ptr": ["nothing", "address"]
+    "ritual_list_drop_QV4__Heap__InternalClass_ptr": ["nothing", "address"],
+    "ritual_ZN3QV44Heap13InternalClass16updateProtoUsageEPNS0_6ObjectE": [
+      "nothing", "address", "address"
+    ]
   }
 }

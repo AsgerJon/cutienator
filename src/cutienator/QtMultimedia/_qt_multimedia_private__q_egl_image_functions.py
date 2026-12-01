@@ -17,12 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
@@ -40,23 +41,23 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::QEglImageFunctions that has a
-  ritual and that Python can call so far, 2 names in all: 'instance',
-  'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+  ritual and that Python can call so far, 3 names in all: 'instance',
+  'isValid', 'glEGLImageTargetTexture2DOES'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
+  QtMultimediaPrivate::QEglImageFunctions that Python can read are
+  attributes, 1 in all: 'm_glEGLImageTargetTexture2DOES'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QtMultimediaPrivate::QEglImageFunctions::glEGLImageTargetTexture2DOES(
-    GLenum a0, GLeglImageOES a1) const': names 'void', which has no cute
-    class yet.
   - Qt's 'QtMultimediaPrivate::QEglImageFunctions::~QEglImageFunctions()':
     the destructor: Python removes its C++
     QtMultimediaPrivate::QEglImageFunctions by it, and has no other use for
     it.
-  - Qt's 'reads the data member PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
+  - Qt's 'writes the data member PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
     QtMultimediaPrivate::QEglImageFunctions::m_glEGLImageTargetTexture2DOES':
-    gives a type Python has no way to take yet.
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -71,9 +72,6 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
   - A function giving a QtMultimediaPrivate::QEglImageFunctions back gives a
     copy the ritual made for Python, in a new cute
     QtMultimediaPrivate::QEglImageFunctions.
-  - Each name of Qt's QtMultimediaPrivate::QEglImageFunctions that has no
-    cute function yet, 'glEGLImageTargetTexture2DOES', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,12 +121,33 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::QEglImageFunctions, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_glEGLImageTargetTexture2DOES = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_glEGLImageTargetTexture2DOES.GET
+  def _getM_glEGLImageTargetTexture2DOES(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
+    QtMultimediaPrivate::QEglImageFunctions::m_glEGLImageTargetTexture2DOES'.
+    """
+    #  reads the data member PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
+    #      QtMultimediaPrivate::QEglImageFunctions::
+    #      m_glEGLImageTargetTexture2DOES
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate18QEglImageFunctions30m_glEGLImage'
+        'TargetTexture2DOES',
+    )
 
   def isValid(self) -> bool:
     """
@@ -231,17 +250,34 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def glEGLImageTargetTexture2DOES(*__, **_) -> Never:
+  @overload(int, object)
+  def glEGLImageTargetTexture2DOES(self, target: int, image: object) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QtMultimediaPrivate::QEglImageFunctions::glEGLImageTargetTexture2DOES(
-    GLenum a0, GLeglImageOES a1) const': names 'void', which has no cute
-    class yet.
+    GLenum a0, GLeglImageOES a1) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qeglimagefunctions.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    image : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.QEglImageFunctions.glEGLImageTargetTexture2DOE"
-        "S' has no cute function yet. Qt's 'void "
-        "QtMultimediaPrivate::QEglImageFunctions::glEGLImageTargetTexture2DO"
-        "ES(GLenum a0, GLeglImageOES a1) const': names 'void', which has no "
-        "cute class yet.")
+    #  void QtMultimediaPrivate::QEglImageFunctions::
+    #      glEGLImageTargetTexture2DOES(GLenum a0, GLeglImageOES a1) const
+    image = self._memoryOf(image, None, True)
+    self.uglySide.call(
+        'ritual_ZNK19QtMultimediaPrivate18QEglImageFunctions28glEGLImageTar'
+        'getTexture2DOESEjPv',
+        target, image[0],
+    )

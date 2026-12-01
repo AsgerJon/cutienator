@@ -16,10 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QQC2
-from ..QtWidgets import QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -38,20 +37,24 @@ else:
 NoneType = type(None)
 
 
-class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
+class QWindowsXPStyle(QQC2.QWindowsStyle):
   """
   The cute side of Qt's QQC2::QWindowsXPStyle: a plain Python object standing
   in front of one C++ QQC2::QWindowsXPStyle.
+
+  It is built on the cute 'QQC2::QWindowsStyle', as Qt's
+  QQC2::QWindowsXPStyle is built on Qt's QQC2::QWindowsStyle, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQC2::QWindowsXPStyle that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr',
+  Python can call so far, 15 names in all: 'metaObject', 'tr',
   'drawPrimitive', 'drawControl', 'subElementRect', 'subControlRect',
   'drawComplexControl', 'sizeFromContents', 'pixelMetric', 'styleHint',
-  'standardPalette', 'standardPixmap', 'standardIcon', 'ninePatchMargins'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'standardPalette', 'standardPixmap', 'standardIcon', 'ninePatchMargins',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +67,9 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     &dd)': names 'QWindowsXPStylePrivate', which has no cute class yet.
   - Qt's 'QQC2::QWindowsXPStyle::~QWindowsXPStyle()': the destructor: Python
     never removes a C++ QQC2::QWindowsXPStyle.
-  - Qt's 'QWindowsXPStylePrivate *QQC2::QWindowsXPStyle::d_func()': gives
-    'QWindowsXPStylePrivate', which has no cute class yet.
   - Qt's 'const QWindowsXPStylePrivate *QQC2::QWindowsXPStyle::d_func()
-    const': gives 'QWindowsXPStylePrivate', which has no cute class yet.
+    const': takes in Python what 'QWindowsXPStylePrivate
+    *QQC2::QWindowsXPStyle::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -150,132 +152,6 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQC2_QWindowsXPStyle'
 
-  #  The functions Qt calls itself that QQC2::QWindowsXPStyle is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'drawPrimitive': (
-          ('_ZNK4QQC215QWindowsXPStyle13drawPrimitiveENS_6QStyle16Primitive'
-           'ElementEPKNS_12QStyleOptionEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.PrimitiveElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'drawControl': (
-          ('_ZNK4QQC215QWindowsXPStyle11drawControlENS_6QStyle14ControlElem'
-           'entEPKNS_12QStyleOptionEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ControlElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'subElementRect': (
-          ('_ZNK4QQC215QWindowsXPStyle14subElementRectENS_6QStyle10SubEleme'
-           'ntEPKNS_12QStyleOptionE',
-           ('address', 'value', 'QtCore:QRect'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.SubElement'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'subControlRect': (
-          ('_ZNK4QQC215QWindowsXPStyle14subControlRectENS_6QStyle14ComplexC'
-           'ontrolEPKNS_19QStyleOptionComplexENS1_10SubControlE',
-           ('address', 'value', 'QtCore:QRect'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('int', 'enum', 'QtWidgets:QStyle.SubControl'),
-           )),
-      ),
-      'drawComplexControl': (
-          ('_ZNK4QQC215QWindowsXPStyle18drawComplexControlENS_6QStyle14Comp'
-           'lexControlEPKNS_19QStyleOptionComplexEP8QPainter',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('address', 'address', 'QtGui:QPainter'),
-           )),
-      ),
-      'sizeFromContents': (
-          ('_ZNK4QQC215QWindowsXPStyle16sizeFromContentsENS_6QStyle12Conten'
-           'tsTypeEPKNS_12QStyleOptionERK5QSize',
-           ('address', 'value', 'QtCore:QSize'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.ContentsType'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'value', 'QtCore:QSize'),
-           )),
-      ),
-      'pixelMetric': (
-          ('_ZNK4QQC215QWindowsXPStyle11pixelMetricENS_6QStyle11PixelMetric'
-           'EPKNS_12QStyleOptionE',
-           ('int', 'number', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.PixelMetric'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'styleHint': (
-          ('_ZNK4QQC215QWindowsXPStyle9styleHintENS_6QStyle9StyleHintEPKNS_'
-           '12QStyleOptionEPNS_16QStyleHintReturnE',
-           ('int', 'number', ''),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StyleHint'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleHintReturn'),
-           )),
-      ),
-      'standardPixmap': (
-          ('_ZNK4QQC215QWindowsXPStyle14standardPixmapENS_6QStyle14Standard'
-           'PixmapEPKNS_12QStyleOptionE',
-           ('address', 'value', 'QtGui:QPixmap'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StandardPixmap'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'standardIcon': (
-          ('_ZNK4QQC215QWindowsXPStyle12standardIconENS_6QStyle14StandardPi'
-           'xmapEPKNS_12QStyleOptionE',
-           ('address', 'value', 'QtGui:QIcon'),
-           (
-               ('int', 'enum', 'QtWidgets:QStyle.StandardPixmap'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOption'),
-           )),
-      ),
-      'ninePatchMargins': (
-          ('_ZNK4QQC215QWindowsXPStyle16ninePatchMarginsENS_6QStyle14Comple'
-           'xControlEPKNS_19QStyleOptionComplexERK5QSize',
-           ('address', 'value', 'QtCore:QMargins'),
-           (
-               ('int', 'enum',
-                'QtQuickNativeStyle:QQC2.QStyle.ComplexControl'),
-               ('address', 'address',
-                'QtQuickNativeStyle:QQC2.QStyleOptionComplex'),
-               ('address', 'value', 'QtCore:QSize'),
-           )),
-      ),
-  }
-
   #  Fallback Variables
 
   #  Private Variables
@@ -310,11 +186,11 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @overload(QStyle.SubElement, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.SubElement, NoneType)
+  @overload(QQC2.QStyle.SubElement, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.SubElement, NoneType)
   def subElementRect(
       self,
-      r: QStyle.SubElement,
+      r: QQC2.QStyle.SubElement,
       option: Optional[QQC2.QStyleOption],
   ) -> QRect:
     """
@@ -327,7 +203,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    r : QStyle.SubElement
+    r : QQC2.QStyle.SubElement
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -354,15 +230,15 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     return QRect._cuteOwning(address)
 
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'],
-      QStyle.SubControl,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'],
+      QQC2.QStyle.SubControl,
   )
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QQC2.QStyle.SubControl)
   def subControlRect(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       option: Optional[QQC2.QStyleOptionComplex],
-      sc: QStyle.SubControl,
+      sc: QQC2.QStyle.SubControl,
   ) -> QRect:
     """
     Calls Qt's 'QRect QQC2::QWindowsXPStyle::subControlRect(ComplexControl
@@ -374,14 +250,14 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOptionComplex]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    sc : QStyle.SubControl
+    sc : QQC2.QStyle.SubControl
       Passed on as its number.
 
     Returns
@@ -405,11 +281,11 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
-  @overload(QStyle.ContentsType, WAIT['QQC2.QStyleOption'], QSize)
-  @overload(QStyle.ContentsType, NoneType, QSize)
+  @overload(QQC2.QStyle.ContentsType, WAIT['QQC2.QStyleOption'], QSize)
+  @overload(QQC2.QStyle.ContentsType, NoneType, QSize)
   def sizeFromContents(
       self,
-      ct: QStyle.ContentsType,
+      ct: QQC2.QStyle.ContentsType,
       option: Optional[QQC2.QStyleOption],
       contentsSize: QSize,
   ) -> QSize:
@@ -423,7 +299,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ct : QStyle.ContentsType
+    ct : QQC2.QStyle.ContentsType
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -455,12 +331,12 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
-  @overload(QStyle.PixelMetric)
-  @overload(QStyle.PixelMetric, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.PixelMetric, NoneType)
+  @overload(QQC2.QStyle.PixelMetric)
+  @overload(QQC2.QStyle.PixelMetric, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.PixelMetric, NoneType)
   def pixelMetric(
       self,
-      pm: QStyle.PixelMetric,
+      pm: QQC2.QStyle.PixelMetric,
       option: Optional[QQC2.QStyleOption] = None,
   ) -> int:
     """
@@ -473,7 +349,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pm : QStyle.PixelMetric
+    pm : QQC2.QStyle.PixelMetric
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -491,19 +367,19 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
           'xelMetricEPKNS_12QStyleOptionE')
     return self.uglySide.call(ritual, pm.value, self._addressOf(option))
 
-  @overload(QStyle.StyleHint)
-  @overload(QStyle.StyleHint, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StyleHint, NoneType)
+  @overload(QQC2.QStyle.StyleHint)
+  @overload(QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StyleHint, NoneType)
   @overload(
-      QStyle.StyleHint, WAIT['QQC2.QStyleOption'],
+      QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'],
       WAIT['QQC2.QStyleHintReturn'],
   )
-  @overload(QStyle.StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
-  @overload(QStyle.StyleHint, NoneType, NoneType)
+  @overload(QQC2.QStyle.StyleHint, WAIT['QQC2.QStyleOption'], NoneType)
+  @overload(QQC2.QStyle.StyleHint, NoneType, WAIT['QQC2.QStyleHintReturn'])
+  @overload(QQC2.QStyle.StyleHint, NoneType, NoneType)
   def styleHint(
       self,
-      hint: QStyle.StyleHint,
+      hint: QQC2.QStyle.StyleHint,
       option: Optional[QQC2.QStyleOption] = None,
       returnData: Optional[QQC2.QStyleHintReturn] = None,
   ) -> int:
@@ -517,7 +393,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    hint : QStyle.StyleHint
+    hint : QQC2.QStyle.StyleHint
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -563,11 +439,11 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
-  @overload(QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StandardPixmap, NoneType)
+  @overload(QQC2.QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StandardPixmap, NoneType)
   def standardPixmap(
       self,
-      standardIcon: QStyle.StandardPixmap,
+      standardIcon: QQC2.QStyle.StandardPixmap,
       option: Optional[QQC2.QStyleOption],
   ) -> QPixmap:
     """
@@ -580,7 +456,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    standardIcon : QStyle.StandardPixmap
+    standardIcon : QQC2.QStyle.StandardPixmap
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -608,12 +484,12 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
-  @overload(QStyle.StandardPixmap)
-  @overload(QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
-  @overload(QStyle.StandardPixmap, NoneType)
+  @overload(QQC2.QStyle.StandardPixmap)
+  @overload(QQC2.QStyle.StandardPixmap, WAIT['QQC2.QStyleOption'])
+  @overload(QQC2.QStyle.StandardPixmap, NoneType)
   def standardIcon(
       self,
-      standardIcon: QStyle.StandardPixmap,
+      standardIcon: QQC2.QStyle.StandardPixmap,
       option: Optional[QQC2.QStyleOption] = None,
   ) -> QIcon:
     """
@@ -626,7 +502,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    standardIcon : QStyle.StandardPixmap
+    standardIcon : QQC2.QStyle.StandardPixmap
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -758,13 +634,17 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], QPainter)
-  @overload(QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType)
+  @overload(
+      QQC2.QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], QPainter,
+  )
+  @overload(
+      QQC2.QStyle.PrimitiveElement, WAIT['QQC2.QStyleOption'], NoneType,
+  )
+  @overload(QQC2.QStyle.PrimitiveElement, NoneType, QPainter)
+  @overload(QQC2.QStyle.PrimitiveElement, NoneType, NoneType)
   def drawPrimitive(
       self,
-      pe: QStyle.PrimitiveElement,
+      pe: QQC2.QStyle.PrimitiveElement,
       option: Optional[QQC2.QStyleOption],
       p: Optional[QPainter],
   ) -> None:
@@ -778,7 +658,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pe : QStyle.PrimitiveElement
+    pe : QQC2.QStyle.PrimitiveElement
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -802,13 +682,13 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
         ritual, pe.value, self._addressOf(option), self._addressOf(p),
     )
 
-  @overload(QStyle.ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
-  @overload(QStyle.ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
-  @overload(QStyle.ControlElement, NoneType, QPainter)
-  @overload(QStyle.ControlElement, NoneType, NoneType)
+  @overload(QQC2.QStyle.ControlElement, WAIT['QQC2.QStyleOption'], QPainter)
+  @overload(QQC2.QStyle.ControlElement, WAIT['QQC2.QStyleOption'], NoneType)
+  @overload(QQC2.QStyle.ControlElement, NoneType, QPainter)
+  @overload(QQC2.QStyle.ControlElement, NoneType, NoneType)
   def drawControl(
       self,
-      element: QStyle.ControlElement,
+      element: QQC2.QStyle.ControlElement,
       option: Optional[QQC2.QStyleOption],
       p: Optional[QPainter],
   ) -> None:
@@ -822,7 +702,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    element : QStyle.ControlElement
+    element : QQC2.QStyle.ControlElement
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOption]
@@ -847,16 +727,16 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], QPainter,
   )
   @overload(
-      QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType,
+      QQC2.QStyle.ComplexControl, WAIT['QQC2.QStyleOptionComplex'], NoneType,
   )
-  @overload(QStyle.ComplexControl, NoneType, QPainter)
-  @overload(QStyle.ComplexControl, NoneType, NoneType)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, QPainter)
+  @overload(QQC2.QStyle.ComplexControl, NoneType, NoneType)
   def drawComplexControl(
       self,
-      cc: QStyle.ComplexControl,
+      cc: QQC2.QStyle.ComplexControl,
       option: Optional[QQC2.QStyleOptionComplex],
       p: Optional[QPainter],
   ) -> None:
@@ -870,7 +750,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    cc : QStyle.ComplexControl
+    cc : QQC2.QStyle.ComplexControl
       Passed on as its number.
 
     option : Optional[QQC2.QStyleOptionComplex]
@@ -893,3 +773,19 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         ritual, cc.value, self._addressOf(option), self._addressOf(p),
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWindowsXPStylePrivate *QQC2::QWindowsXPStyle::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqc2-qwindowsxpstyle.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWindowsXPStylePrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWindowsXPStylePrivate *QQC2::QWindowsXPStyle::d_func()
+    return self.uglySide.call('ritual_ZN4QQC215QWindowsXPStyle6d_funcEv')

@@ -96,17 +96,25 @@ class Method(CuteMixin, metaclass=MetaCute):
       removes its C++ QQmlSA::Method::Methods by it, and has no other use for
       it.
     - Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::begin() const': gives a type Python has no way
-      to take yet.
+      QQmlSA::Method::Methods::begin() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::end() const': gives a type Python has no way
-      to take yet.
+      QQmlSA::Method::Methods::end() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::constBegin() const': gives a type Python has
-      no way to take yet.
+      QQmlSA::Method::Methods::constBegin() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     - Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::constEnd() const': gives a type Python has no
-      way to take yet.
+      QQmlSA::Method::Methods::constEnd() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
 
     What to expect
     --------------
@@ -261,53 +269,69 @@ class Method(CuteMixin, metaclass=MetaCute):
     def begin(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::begin() const': gives a type Python has no way
-      to take yet.
+      QQmlSA::Method::Methods::begin() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Method.Methods.begin' has no cute function yet. Qt's "
           "'QMultiHash<QString, Method>::const_iterator "
-          "QQmlSA::Method::Methods::begin() const': gives a type Python has "
-          "no way to take yet.")
+          "QQmlSA::Method::Methods::begin() const': gives an iterator of "
+          "C++, 'QMultiHash<QString, QQmlSA::Method>::const_iterator', "
+          "which has no cute class: '__iter__' goes through the elements "
+          "where the class has 'at' and 'size'.")
 
     @staticmethod
     def constBegin(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::constBegin() const': gives a type Python has
-      no way to take yet.
+      QQmlSA::Method::Methods::constBegin() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Method.Methods.constBegin' has no cute function yet. "
           "Qt's 'QMultiHash<QString, Method>::const_iterator "
-          "QQmlSA::Method::Methods::constBegin() const': gives a type "
-          "Python has no way to take yet.")
+          "QQmlSA::Method::Methods::constBegin() const': gives an iterator "
+          "of C++, 'QMultiHash<QString, QQmlSA::Method>::const_iterator', "
+          "which has no cute class: '__iter__' goes through the elements "
+          "where the class has 'at' and 'size'.")
 
     @staticmethod
     def constEnd(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::constEnd() const': gives a type Python has no
-      way to take yet.
+      QQmlSA::Method::Methods::constEnd() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Method.Methods.constEnd' has no cute function yet. Qt's "
           "'QMultiHash<QString, Method>::const_iterator "
-          "QQmlSA::Method::Methods::constEnd() const': gives a type Python "
-          "has no way to take yet.")
+          "QQmlSA::Method::Methods::constEnd() const': gives an iterator of "
+          "C++, 'QMultiHash<QString, QQmlSA::Method>::const_iterator', "
+          "which has no cute class: '__iter__' goes through the elements "
+          "where the class has 'at' and 'size'.")
 
     @staticmethod
     def end(*__, **_) -> Never:
       """
       Qt's 'QMultiHash<QString, Method>::const_iterator
-      QQmlSA::Method::Methods::end() const': gives a type Python has no way
-      to take yet.
+      QQmlSA::Method::Methods::end() const': gives an iterator of C++,
+      'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
+      cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
       """
       raise NotImplementedError(
           "'QQmlSA.Method.Methods.end' has no cute function yet. Qt's "
           "'QMultiHash<QString, Method>::const_iterator "
-          "QQmlSA::Method::Methods::end() const': gives a type Python has "
-          "no way to take yet.")
+          "QQmlSA::Method::Methods::end() const': gives an iterator of C++, "
+          "'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has "
+          "no cute class: '__iter__' goes through the elements where the "
+          "class has 'at' and 'size'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

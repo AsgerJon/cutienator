@@ -18,7 +18,8 @@ from . import QAbstractAnimation, QObject, QVariantAnimation
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QEvent, QMetaObject, QVariant
+  from . import QByteArray, QEvent, QMetaObject, QPropertyAnimationPrivate
+  from . import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,10 +45,10 @@ class QPropertyAnimation(QVariantAnimation):
   -----------
 
   Every function of Qt's QPropertyAnimation that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'targetObject',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'targetObject',
   'setTargetObject', 'propertyName', 'setPropertyName', 'event',
-  'updateCurrentValue', 'updateState'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'updateCurrentValue', 'updateState', 'd_func'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,13 +60,16 @@ class QPropertyAnimation(QVariantAnimation):
   - Qt's 'QPropertyAnimation::~QPropertyAnimation()': the destructor: Python
     never removes a C++ QPropertyAnimation.
   - Qt's 'QBindable<QObject *> QPropertyAnimation::bindableTargetObject()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QObject *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'QBindable<QByteArray> QPropertyAnimation::bindablePropertyName()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QPropertyAnimationPrivate *QPropertyAnimation::d_func()': gives
-    'QPropertyAnimationPrivate', which has no cute class yet.
+    gives a binding of Qt's properties, 'QBindable<QByteArray>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'const QPropertyAnimationPrivate *QPropertyAnimation::d_func()
-    const': gives 'QPropertyAnimationPrivate', which has no cute class yet.
+    const': takes in Python what 'QPropertyAnimationPrivate
+    *QPropertyAnimation::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -457,26 +461,50 @@ class QPropertyAnimation(QVariantAnimation):
           'tion5StateES1_')
     self.uglySide.call(ritual, newState.value, oldState.value)
 
+  def d_func(self) -> Optional[QPropertyAnimationPrivate]:
+    """
+    Calls Qt's 'QPropertyAnimationPrivate *QPropertyAnimation::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpropertyanimation.html#d_func
+
+    Returns
+    -------
+
+    Optional[QPropertyAnimationPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QPropertyAnimationPrivate *QPropertyAnimation::d_func()
+    address = self.uglySide.call('ritual_ZN18QPropertyAnimation6d_funcEv')
+    from . import QPropertyAnimationPrivate
+    return QPropertyAnimationPrivate._cuteAt(address)
+
   @staticmethod
   def bindablePropertyName(*__, **_) -> Never:
     """
     Qt's 'QBindable<QByteArray> QPropertyAnimation::bindablePropertyName()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QByteArray>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QPropertyAnimation.bindablePropertyName' has no cute function "
         "yet. Qt's 'QBindable<QByteArray> "
-        "QPropertyAnimation::bindablePropertyName()': gives a type Python "
-        "has no way to take yet.")
+        "QPropertyAnimation::bindablePropertyName()': gives a binding of "
+        "Qt's properties, 'QBindable<QByteArray>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")
 
   @staticmethod
   def bindableTargetObject(*__, **_) -> Never:
     """
     Qt's 'QBindable<QObject *> QPropertyAnimation::bindableTargetObject()':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QObject *>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
     """
     raise NotImplementedError(
         "'QPropertyAnimation.bindableTargetObject' has no cute function "
         "yet. Qt's 'QBindable<QObject *> "
-        "QPropertyAnimation::bindableTargetObject()': gives a type Python "
-        "has no way to take yet.")
+        "QPropertyAnimation::bindableTargetObject()': gives a binding of "
+        "Qt's properties, 'QBindable<QObject *>', which has no cute class: "
+        "the property is read and written by its own getter and setter.")

@@ -11,12 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QLatin1Char(CuteMixin, metaclass=MetaCute):
@@ -32,47 +30,38 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLatin1Char that has a ritual and that Python can
-  call so far, 7 names in all: 'unicode', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 8 names in all: 'toLatin1', 'unicode', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QLatin1Char that Python can
+  read are attributes, 1 in all: 'ch'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QLatin1Char::QLatin1Char(char c)': takes a single letter as C has
-    it.
-  - Qt's 'char QLatin1Char::toLatin1() const': gives a single letter as C has
-    it.
-  - Qt's 'bool operator==(const QLatin1Char &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator!=(const QLatin1Char &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<(const QLatin1Char &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>(const QLatin1Char &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<=(const QLatin1Char &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>=(const QLatin1Char &lhs, const char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator==(const char &lhs, const QLatin1Char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator!=(const char &lhs, const QLatin1Char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<(const char &lhs, const QLatin1Char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>(const char &lhs, const QLatin1Char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator<=(const char &lhs, const QLatin1Char &rhs)': takes a
-    single letter as C has it.
-  - Qt's 'bool operator>=(const char &lhs, const QLatin1Char &rhs)': takes a
-    single letter as C has it.
+  - Qt's 'bool operator==(const char &lhs, const QLatin1Char &rhs)': takes in
+    Python what 'bool operator==(const QLatin1Char &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator!=(const char &lhs, const QLatin1Char &rhs)': takes in
+    Python what 'bool operator!=(const QLatin1Char &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator<(const char &lhs, const QLatin1Char &rhs)': takes in
+    Python what 'bool operator>(const QLatin1Char &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator>(const char &lhs, const QLatin1Char &rhs)': takes in
+    Python what 'bool operator<(const QLatin1Char &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator<=(const char &lhs, const QLatin1Char &rhs)': takes in
+    Python what 'bool operator>=(const QLatin1Char &lhs, const char &rhs)'
+    takes.
+  - Qt's 'bool operator>=(const char &lhs, const QLatin1Char &rhs)': takes in
+    Python what 'bool operator<=(const QLatin1Char &lhs, const char &rhs)'
+    takes.
   - Qt's 'char16_t QLatin1Char::operator char16_t() const': an operator
     Python has no name for.
   - Qt's 'QLatin1Char::~QLatin1Char()': the destructor: Python removes its
     C++ QLatin1Char by it, and has no other use for it.
-  - Qt's 'reads the data member char QLatin1Char::ch': gives a single letter
-    as C has it.
+  - Qt's 'writes the data member char QLatin1Char::ch': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,9 +75,6 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1Char back gives a copy the ritual made for
     Python, in a new cute QLatin1Char.
-  - Each name of Qt's QLatin1Char that has no cute function yet, 'toLatin1',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,12 +98,43 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLatin1Char, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  ch = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ch.GET
+  def _getCh(self) -> str:
+    """
+    Reads Qt's data member 'char QLatin1Char::ch'.
+    """
+    #  reads the data member char QLatin1Char::ch
+    letter = self.uglySide.call('ritual_get_11QLatin1Char2ch')
+    return letter.decode('latin-1')
+
+  def toLatin1(self) -> str:
+    """
+    Calls Qt's 'char QLatin1Char::toLatin1() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#toLatin1
+
+    Returns
+    -------
+
+    str
+      The letter Qt gave back, of the one byte C has for it.
+    """
+    #  char QLatin1Char::toLatin1() const
+    letter = self.uglySide.call('ritual_ZNK11QLatin1Char8toLatin1Ev')
+    return letter.decode('latin-1')
 
   def unicode(self) -> int:
     """
@@ -172,6 +189,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __eq__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QLatin1Char &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator==(const QLatin1Char &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZeqRK11QLatin1CharRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -200,6 +237,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZneRK11QLatin1CharS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __ne__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QLatin1Char &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator!=(const QLatin1Char &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZneRK11QLatin1CharRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload.fallback
@@ -232,6 +289,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __lt__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator<(const QLatin1Char &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#operator<
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator<(const QLatin1Char &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZltRK11QLatin1CharRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload.fallback
   def __lt__(self, *args: object) -> object:
     """
@@ -260,6 +337,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZgtRK11QLatin1CharS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(str)
+  def __gt__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator>(const QLatin1Char &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#operator>
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator>(const QLatin1Char &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZgtRK11QLatin1CharRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
     )
 
   @overload.fallback
@@ -292,6 +389,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __le__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator<=(const QLatin1Char &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#operator<=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator<=(const QLatin1Char &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZleRK11QLatin1CharRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload.fallback
   def __le__(self, *args: object) -> object:
     """
@@ -322,6 +439,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(str)
+  def __ge__(self, rhs: str) -> bool:
+    """
+    Calls Qt's 'bool operator>=(const QLatin1Char &lhs, const char &rhs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#operator>=
+
+    Parameters
+    ----------
+
+    rhs : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  bool operator>=(const QLatin1Char &lhs, const char &rhs)
+    return Rituals.call(
+        'ritual_ZgeRK11QLatin1CharRKc',
+        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+    )
+
   @overload.fallback
   def __ge__(self, *args: object) -> object:
     """
@@ -334,6 +471,26 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def __init__(self, c: str) -> None:
+    """
+    Notes what was given, for Qt's 'QLatin1Char::QLatin1Char(char c)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#QLatin1Char
+
+    Parameters
+    ----------
+
+    c : str
+      A single letter, a 'str' of one letter, passed on as the one byte C has
+      for it.
+    """
+    #  QLatin1Char::QLatin1Char(char c)
+    self._noteCreation(QLatin1Char, lambda: Rituals.call(
+        'ritual_ZN11QLatin1CharC1Ec', c.encode('latin-1'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLatin1Char) -> None:
@@ -374,13 +531,3 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def toLatin1(*__, **_) -> Never:
-    """
-    Qt's 'char QLatin1Char::toLatin1() const': gives a single letter as C has
-    it.
-    """
-    raise NotImplementedError(
-        "'QLatin1Char.toLatin1' has no cute function yet. Qt's 'char "
-        "QLatin1Char::toLatin1() const': gives a single letter as C has it.")

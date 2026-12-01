@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,11 +52,12 @@ class QQmlDelayedCallQueue(QObject):
   -----------
 
   Every function of Qt's QQmlDelayedCallQueue that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject',
-  'addUniquelyAndExecuteLater', 'ticked', 'executeAllExpired_Later'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QQmlDelayedCallQueue that Python
-  can read are attributes, 3 in all: 'm_engine', 'm_tickedMethod',
+  Python can call so far, 5 names in all: 'metaObject',
+  'addUniquelyAndExecuteLater', 'ticked', 'storeAnyArguments',
+  'executeAllExpired_Later'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QQmlDelayedCallQueue that Python can read are attributes, 4 in all:
+  'm_engine', 'm_delayedFunctionCalls', 'm_tickedMethod',
   'm_callbackOutstanding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -67,10 +69,6 @@ class QQmlDelayedCallQueue(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlDelayedCallQueue::~QQmlDelayedCallQueue()': the destructor:
     Python never removes a C++ QQmlDelayedCallQueue.
-  - Qt's 'void QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall
-    &dfc, QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine *engine)':
-    names 'QQmlDelayedCallQueue::DelayedFunctionCall', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
@@ -93,9 +91,357 @@ class QQmlDelayedCallQueue(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlDelayedCallQueue that has no cute function yet,
-    '__init__', 'init', 'storeAnyArguments', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'init', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
+
+  #  The classes Qt writes inside QQmlDelayedCallQueue, each a class in here
+  #  as in C++.
+
+  class DelayedFunctionCall(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQmlDelayedCallQueue::DelayedFunctionCall: a plain
+    Python object standing in front of one C++
+    QQmlDelayedCallQueue::DelayedFunctionCall.
+
+    C++ hands a QQmlDelayedCallQueue::DelayedFunctionCall around as a copy,
+    so every C++ QQmlDelayedCallQueue::DelayedFunctionCall behind a cute one
+    is Python's own: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQmlDelayedCallQueue::DelayedFunctionCall that has
+    a ritual and that Python can call so far, 1 name in all: 'execute'. It
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QQmlDelayedCallQueue::DelayedFunctionCall that Python can read are
+    attributes, 3 in all: 'm_function', 'm_args', 'm_guarded'; see the
+    section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's
+      'QQmlDelayedCallQueue::DelayedFunctionCall::~DelayedFunctionCall()':
+      the destructor: Python removes its C++
+      QQmlDelayedCallQueue::DelayedFunctionCall by it, and has no other use
+      for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQmlDelayedCallQueue::DelayedFunctionCall is created at the
+      first use, not by 'QQmlDelayedCallQueue::DelayedFunctionCall(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQmlDelayedCallQueue::DelayedFunctionCall back
+      gives a copy the ritual made for Python, in a new cute
+      QQmlDelayedCallQueue::DelayedFunctionCall.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQmlDelayedCallQueue::DelayedFunctionCall'
+
+    #  What C++ makes a QQmlDelayedCallQueue::DelayedFunctionCall of,
+    #  unasked, where a QQmlDelayedCallQueue::DelayedFunctionCall is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QQmlDelayedCallQueue::DelayedFunctionCall is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('QV4.PersistentValue',)
+
+    #  Qt's '~QQmlDelayedCallQueue::DelayedFunctionCall()'. Naming it makes
+    #  this a value class: Python owns every C++
+    #  QQmlDelayedCallQueue::DelayedFunctionCall behind a cute one, and
+    #  removes it by this ritual.
+    __delete_ritual__ = (
+        'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallD1Ev')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQmlDelayedCallQueue::DelayedFunctionCall,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    m_function = Field()
+    m_args = Field()
+    m_guarded = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_function.GET
+    def _getM_function(self) -> QV4.PersistentValue:
+      """
+      Reads Qt's data member 'QV4::PersistentValue
+      QQmlDelayedCallQueue::DelayedFunctionCall::m_function' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQmlDelayedCallQueue::DelayedFunctionCall. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QV4::PersistentValue
+      #      QQmlDelayedCallQueue::DelayedFunctionCall::m_function
+      address = self.uglySide.call(
+          'ritual_get_20QQmlDelayedCallQueue19DelayedFunctionCall10m_functi'
+          'on',
+      )
+      return QV4.PersistentValue._cuteInside(address, self)
+
+    @m_args.GET
+    def _getM_args(self) -> QV4.PersistentValue:
+      """
+      Reads Qt's data member 'QV4::PersistentValue
+      QQmlDelayedCallQueue::DelayedFunctionCall::m_args' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlDelayedCallQueue::DelayedFunctionCall. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QV4::PersistentValue
+      #      QQmlDelayedCallQueue::DelayedFunctionCall::m_args
+      address = self.uglySide.call(
+          'ritual_get_20QQmlDelayedCallQueue19DelayedFunctionCall6m_args',
+      )
+      return QV4.PersistentValue._cuteInside(address, self)
+
+    @m_guarded.GET
+    def _getM_guarded(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlDelayedCallQueue::DelayedFunctionCall::m_guarded'.
+      """
+      #  reads the data member bool
+      #      QQmlDelayedCallQueue::DelayedFunctionCall::m_guarded
+      return self.uglySide.call(
+          'ritual_get_20QQmlDelayedCallQueue19DelayedFunctionCall9m_guarded',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_function.SET
+    def _setM_function(self, value: QV4.PersistentValue) -> None:
+      """
+      Writes Qt's data member 'QV4::PersistentValue
+      QQmlDelayedCallQueue::DelayedFunctionCall::m_function'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QV4.PersistentValue):
+        raise TypeException('m_function', value, QV4.PersistentValue)
+      #  writes the data member QV4::PersistentValue
+      #      QQmlDelayedCallQueue::DelayedFunctionCall::m_function
+      self.uglySide.call(
+          'ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall10m_functi'
+          'on',
+          self._valueOf(value),
+      )
+
+    @m_args.SET
+    def _setM_args(self, value: QV4.PersistentValue) -> None:
+      """
+      Writes Qt's data member 'QV4::PersistentValue
+      QQmlDelayedCallQueue::DelayedFunctionCall::m_args'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QV4.PersistentValue):
+        raise TypeException('m_args', value, QV4.PersistentValue)
+      #  writes the data member QV4::PersistentValue
+      #      QQmlDelayedCallQueue::DelayedFunctionCall::m_args
+      self.uglySide.call(
+          'ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall6m_args',
+          self._valueOf(value),
+      )
+
+    @m_guarded.SET
+    def _setM_guarded(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlDelayedCallQueue::DelayedFunctionCall::m_guarded'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_guarded', value, bool)
+      #  writes the data member bool
+      #      QQmlDelayedCallQueue::DelayedFunctionCall::m_guarded
+      self.uglySide.call(
+          'ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall9m_guarded',
+          value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DelayedFunctionCall:
+      """
+      Gives a new QQmlDelayedCallQueue::DelayedFunctionCall made by Qt's copy
+      constructor: a C++ QQmlDelayedCallQueue::DelayedFunctionCall of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QQmlDelayedCallQueue.DelayedFunctionCall(self)
+
+    def __deepcopy__(self, memo: dict) -> DelayedFunctionCall:
+      """As '__copy__': C++ copies a QQmlDelayedCallQueue::DelayedFunctionCall whole."""
+      return QQmlDelayedCallQueue.DelayedFunctionCall(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldelayedcallqueue-delayedfunctioncall.html
+      """
+      #  QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall()
+      self._noteCreation(
+          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.call(
+              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1Ev',
+          ))
+
+    @overload(WAIT['QV4.PersistentValue'])
+    def __init__(self, function: QV4.PersistentValue) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall(QV4::
+      PersistentValue function)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldelayedcallqueue-delayedfunctioncall.html
+
+      Parameters
+      ----------
+
+      function : QV4.PersistentValue
+        Passed on as a value: Qt reads the C++ QV4::PersistentValue, which
+        stays Python's own.
+      """
+      #  QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall(
+      #      QV4::PersistentValue function)
+      self._noteCreation(
+          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.call(
+              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1EN3QV4'
+              '15PersistentValueE',
+              self._valueOf(function),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlDelayedCallQueue.DelayedFunctionCall,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall(const
+      QQmlDelayedCallQueue::DelayedFunctionCall &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldelayedcallqueue-delayedfunctioncall.html
+
+      Parameters
+      ----------
+
+      other : QQmlDelayedCallQueue.DelayedFunctionCall
+        Passed on as a value: Qt reads the C++
+        QQmlDelayedCallQueue::DelayedFunctionCall, which stays Python's own.
+      """
+      #  QQmlDelayedCallQueue::DelayedFunctionCall::DelayedFunctionCall(const
+      #      QQmlDelayedCallQueue::DelayedFunctionCall &other)
+      self._noteCreation(
+          QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.call(
+              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(WAIT['QV4.ExecutionEngine'])
+    @overload(NoneType)
+    def execute(self, engine: Optional[QV4.ExecutionEngine]) -> None:
+      """
+      Calls Qt's 'void
+      QQmlDelayedCallQueue::DelayedFunctionCall::execute(QV4::ExecutionEngine
+      *engine) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldelayedcallqueue-delayedfunctioncall.html
+
+      Parameters
+      ----------
+
+      engine : Optional[QV4.ExecutionEngine]
+        Passed on as the address of its C++ object. None is passed on as no
+        object.
+      """
+      #  void QQmlDelayedCallQueue::DelayedFunctionCall::execute(QV4::
+      #      ExecutionEngine *engine) const
+      self.uglySide.call(
+          'ritual_ZNK20QQmlDelayedCallQueue19DelayedFunctionCall7executeEPN'
+          '3QV415ExecutionEngineE',
+          self._addressOf(engine),
+      )
+
+  #  Qt's 'QList<QQmlDelayedCallQueue::DelayedFunctionCall>': the list of
+  #  QQmlDelayedCallQueue::DelayedFunctionCall, which
+  #  'QList[DelayedFunctionCall]' gives. It is made here, so that there is
+  #  one as soon as there can be a QQmlDelayedCallQueue::DelayedFunctionCall.
+  QList.createKind(
+      DelayedFunctionCall, 'value',
+      make='ritual_list_make_QQmlDelayedCallQueue__DelayedFunctionCall',
+      add='ritual_list_add_QQmlDelayedCallQueue__DelayedFunctionCall',
+      size='ritual_list_size_QQmlDelayedCallQueue__DelayedFunctionCall',
+      at='ritual_list_at_QQmlDelayedCallQueue__DelayedFunctionCall',
+      drop='ritual_list_drop_QQmlDelayedCallQueue__DelayedFunctionCall',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +508,7 @@ class QQmlDelayedCallQueue(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_engine = Field()
+  m_delayedFunctionCalls = Field()
   m_tickedMethod = Field()
   m_callbackOutstanding = Field()
 
@@ -183,6 +530,21 @@ class QQmlDelayedCallQueue(QObject):
         'ritual_get_20QQmlDelayedCallQueue8m_engine',
     )
     return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_delayedFunctionCalls.GET
+  def _getM_delayedFunctionCalls(self) -> QList[DelayedFunctionCall]:
+    """
+    Reads Qt's data member 'QList<QQmlDelayedCallQueue::DelayedFunctionCall>
+    QQmlDelayedCallQueue::m_delayedFunctionCalls' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlDelayedCallQueue. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DelayedFunctionCall>
+    #      QQmlDelayedCallQueue::m_delayedFunctionCalls
+    address = self.uglySide.call(
+        'ritual_get_20QQmlDelayedCallQueue22m_delayedFunctionCalls',
+    )
+    return QList[QQmlDelayedCallQueue.DelayedFunctionCall]._cuteInside(address, self)
 
   @m_tickedMethod.GET
   def _getM_tickedMethod(self) -> QMetaMethod:
@@ -248,6 +610,28 @@ class QQmlDelayedCallQueue(QObject):
     #      QQmlDelayedCallQueue::m_engine
     self.uglySide.call(
         'ritual_set_20QQmlDelayedCallQueue8m_engine', self._addressOf(value),
+    )
+
+  @m_delayedFunctionCalls.SET
+  def _setM_delayedFunctionCalls(
+      self,
+      value: QList[DelayedFunctionCall],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDelayedCallQueue::DelayedFunctionCall>
+    QQmlDelayedCallQueue::m_delayedFunctionCalls'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDelayedCallQueue.DelayedFunctionCall](value)
+    if not isinstance(value, QList[QQmlDelayedCallQueue.DelayedFunctionCall]):
+      raise TypeException(
+          'm_delayedFunctionCalls', value, QList[QQmlDelayedCallQueue.DelayedFunctionCall])
+    #  writes the data member QList<DelayedFunctionCall>
+    #      QQmlDelayedCallQueue::m_delayedFunctionCalls
+    self.uglySide.call(
+        'ritual_set_20QQmlDelayedCallQueue22m_delayedFunctionCalls',
+        self._valueOf(value),
     )
 
   @m_tickedMethod.SET
@@ -338,6 +722,54 @@ class QQmlDelayedCallQueue(QObject):
     #  void QQmlDelayedCallQueue::ticked()
     self.uglySide.call('ritual_ZN20QQmlDelayedCallQueue6tickedEv')
 
+  @overload(
+      DelayedFunctionCall, QQmlV4Function, int, WAIT['QV4.ExecutionEngine'],
+  )
+  @overload(DelayedFunctionCall, QQmlV4Function, int, NoneType)
+  @overload(DelayedFunctionCall, NoneType, int, WAIT['QV4.ExecutionEngine'])
+  @overload(DelayedFunctionCall, NoneType, int, NoneType)
+  def storeAnyArguments(
+      self,
+      dfc: DelayedFunctionCall,
+      args: Optional[QQmlV4Function],
+      offset: int,
+      engine: Optional[QV4.ExecutionEngine],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall &dfc,
+    QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine *engine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelayedcallqueue.html#storeAnyArguments
+
+    Parameters
+    ----------
+
+    dfc : DelayedFunctionCall
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    args : Optional[QQmlV4Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    offset : int
+      Passed on as it is.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall &dfc,
+    #      QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine *engine)
+    self.uglySide.call(
+        'ritual_ZN20QQmlDelayedCallQueue17storeAnyArgumentsERNS_19DelayedFu'
+        'nctionCallEP14QQmlV4FunctioniPN3QV415ExecutionEngineE',
+        self._addressOf(dfc), self._addressOf(args), offset,
+        self._addressOf(engine),
+    )
+
   def executeAllExpired_Later(self) -> None:
     """
     Calls Qt's 'void QQmlDelayedCallQueue::executeAllExpired_Later()'.
@@ -363,19 +795,3 @@ class QQmlDelayedCallQueue(QObject):
         "'QQmlDelayedCallQueue::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def storeAnyArguments(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall
-    &dfc, QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine *engine)':
-    names 'QQmlDelayedCallQueue::DelayedFunctionCall', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelayedCallQueue.storeAnyArguments' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall &dfc, "
-        "QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine "
-        "*engine)': names 'QQmlDelayedCallQueue::DelayedFunctionCall', "
-        "which has no cute class yet.")

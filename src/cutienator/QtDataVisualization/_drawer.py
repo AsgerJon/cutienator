@@ -127,6 +127,9 @@ class Drawer(QObject, QOpenGLFunctions):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Drawer'
+  #  The signals Qt declares in Drawer, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('drawerChanged',)
 
   #  Qt's Drawer is built on more than one class. The part of a C++ Drawer
   #  that belongs to a class after the first begins somewhere inside the

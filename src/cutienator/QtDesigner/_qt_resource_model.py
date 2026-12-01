@@ -50,12 +50,12 @@ class QtResourceModel(QObject):
   -----------
 
   Every function of Qt's QtResourceModel that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'loadedQrcFiles',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'loadedQrcFiles',
   'isModified', 'setModified', 'resourceSets', 'currentResourceSet',
   'setCurrentResourceSet', 'addResourceSet', 'removeResourceSet', 'reload',
   'qrcPath', 'setWatcherEnabled', 'isWatcherEnabled', 'resourceSetActivated',
-  'qrcFileModifiedExternally'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'qrcFileModifiedExternally', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,9 @@ class QtResourceModel(QObject):
     removes a C++ QtResourceModel.
   - Qt's 'QMap<QString, QString> QtResourceModel::contents() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QtResourceModelPrivate *QtResourceModel::d_func()': gives
-    'QtResourceModelPrivate', which has no cute class yet.
   - Qt's 'const QtResourceModelPrivate *QtResourceModel::d_func() const':
-    gives 'QtResourceModelPrivate', which has no cute class yet.
+    takes in Python what 'QtResourceModelPrivate *QtResourceModel::d_func()'
+    takes.
 
   What has no ritual
   ------------------
@@ -151,6 +150,9 @@ class QtResourceModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtResourceModel'
+  #  The signals Qt declares in QtResourceModel, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('resourceSetActivated', 'qrcFileModifiedExternally')
 
   #  What C++ makes a QtResourceModel of, unasked, where a QtResourceModel is
   #  taken: the one argument of each constructor Qt does not declare
@@ -672,6 +674,22 @@ class QtResourceModel(QObject):
         'ritual_ZN15QtResourceModel25qrcFileModifiedExternallyERK7QString',
         path,
     )
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QtResourceModelPrivate *QtResourceModel::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourcemodel.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QtResourceModelPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QtResourceModelPrivate *QtResourceModel::d_func()
+    return self.uglySide.call('ritual_ZN15QtResourceModel6d_funcEv')
 
   @staticmethod
   def contents(*__, **_) -> Never:

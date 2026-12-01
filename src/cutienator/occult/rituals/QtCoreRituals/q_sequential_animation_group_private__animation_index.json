@@ -10,6 +10,18 @@
     ],
     "ritual_ZN32QSequentialAnimationGroupPrivate14AnimationIndexD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_32QSequentialAnimationGroupPrivate14AnimationIndex5index": [
+      "int", "address"
+    ],
+    "ritual_set_32QSequentialAnimationGroupPrivate14AnimationIndex5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QSequentialAnimationGroupPrivate14AnimationIndex10timeOffset": [
+      "int", "address"
+    ],
+    "ritual_set_32QSequentialAnimationGroupPrivate14AnimationIndex10timeOffset": [
+      "nothing", "address", "int"
     ]
   }
 }

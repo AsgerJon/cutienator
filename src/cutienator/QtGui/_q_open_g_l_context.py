@@ -51,14 +51,15 @@ class QOpenGLContext(QObject):
   -----------
 
   Every function of Qt's QOpenGLContext that has a ritual and that Python can
-  call so far, 31 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
+  call so far, 33 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
   'setShareContext', 'setScreen', 'create', 'isValid', 'format',
   'shareContext', 'shareGroup', 'screen', 'defaultFramebufferObject',
-  'makeCurrent', 'doneCurrent', 'swapBuffers', 'surface', 'currentContext',
-  'areSharing', 'handle', 'shareHandle', 'functions', 'extraFunctions',
-  'hasExtension', 'openGLModuleType', 'isOpenGLES', 'supportsThreadedOpenGL',
-  'globalShareContext', 'aboutToBeDestroyed', 'textureFunctions', 'destroy'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'makeCurrent', 'doneCurrent', 'swapBuffers', 'getProcAddress', 'surface',
+  'currentContext', 'areSharing', 'handle', 'shareHandle', 'functions',
+  'extraFunctions', 'hasExtension', 'openGLModuleType', 'isOpenGLES',
+  'supportsThreadedOpenGL', 'globalShareContext', 'resolveInterface',
+  'aboutToBeDestroyed', 'textureFunctions', 'destroy'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,14 +72,8 @@ class QOpenGLContext(QObject):
     in Python what 'QOpenGLContextPrivate *QOpenGLContext::d_func()' takes.
   - Qt's 'QOpenGLContext::~QOpenGLContext()': the destructor: Python never
     removes a C++ QOpenGLContext.
-  - Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const QByteArray
-    &procName) const': gives a type Python has no way to take yet.
-  - Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const char
-    *procName) const': gives a type Python has no way to take yet.
   - Qt's 'QSet<QByteArray> QOpenGLContext::extensions() const': gives a type
     Python has no way to take yet.
-  - Qt's 'void *QOpenGLContext::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
   - Qt's 'void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
     *textureFuncs, std::function<void ()> destroyCallback)': takes a type
     Python has no way to hand over yet.
@@ -103,9 +98,8 @@ class QOpenGLContext(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpenGLContext that has no cute function yet,
-    'extensions', 'getProcAddress', 'nativeInterface', 'resolveInterface',
-    'setTextureFunctions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'extensions', 'nativeInterface', 'setTextureFunctions', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLContext, each a class in here as in
@@ -278,6 +272,9 @@ class QOpenGLContext(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLContext'
+  #  The signals Qt declares in QOpenGLContext, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('aboutToBeDestroyed',)
 
   #  A C++ QOpenGLContext Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -407,6 +404,64 @@ class QOpenGLContext(QObject):
         'ritual_ZNK14QOpenGLContext24defaultFramebufferObjectEv',
     )
 
+  @overload(QByteArray)
+  def getProcAddress(self, procName: QByteArray) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const
+    QByteArray &procName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#getProcAddress
+
+    Parameters
+    ----------
+
+    procName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QOpenGLContext::getProcAddress(const QByteArray
+    #      &procName) const
+    return self.uglySide.call(
+        'ritual_ZNK14QOpenGLContext14getProcAddressERK10QByteArray',
+        self._valueOf(procName),
+    )
+
+  @overload(str)
+  @overload(NoneType)
+  def getProcAddress(self, procName: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const char
+    *procName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#getProcAddress
+
+    Parameters
+    ----------
+
+    procName : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void (*)()', as a number; None when Qt
+      gave back no address.
+    """
+    #  QFunctionPointer QOpenGLContext::getProcAddress(const char *procName)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK14QOpenGLContext14getProcAddressEPKc',
+        self._bytesOf(procName),
+    )
+
   def surface(self) -> Optional[QSurface]:
     """
     Calls Qt's 'QSurface *QOpenGLContext::surface() const'.
@@ -529,6 +584,43 @@ class QOpenGLContext(QObject):
     """
     #  bool QOpenGLContext::isOpenGLES() const
     return self.uglySide.call('ritual_ZNK14QOpenGLContext10isOpenGLESEv')
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def resolveInterface(
+      self,
+      name: Optional[str],
+      revision: int,
+  ) -> Optional[int]:
+    """
+    Calls Qt's 'void *QOpenGLContext::resolveInterface(const char *name, int
+    revision) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcontext.html#resolveInterface
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    revision : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'void *', as a number; None when Qt gave
+      back no address.
+    """
+    #  void *QOpenGLContext::resolveInterface(const char *name, int revision)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK14QOpenGLContext16resolveInterfaceEPKci',
+        self._bytesOf(name), revision,
+    )
 
   def textureFunctions(self) -> Optional[QOpenGLTextureHelper]:
     """
@@ -785,21 +877,6 @@ class QOpenGLContext(QObject):
         "type Python has no way to take yet.")
 
   @staticmethod
-  def getProcAddress(*__, **_) -> Never:
-    """
-    - Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const QByteArray
-      &procName) const': gives a type Python has no way to take yet.
-    - Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const char
-      *procName) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLContext.getProcAddress' has no cute function yet. Qt's "
-        "'QFunctionPointer QOpenGLContext::getProcAddress(const QByteArray "
-        "&procName) const': gives a type Python has no way to take yet. "
-        "Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const char "
-        "*procName) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def nativeInterface(*__, **_) -> Never:
     """
     Qt's 'QOpenGLContext::nativeInterface': a template: a pattern and no
@@ -809,17 +886,6 @@ class QOpenGLContext(QObject):
         "'QOpenGLContext.nativeInterface' has no cute function yet. Qt's "
         "'QOpenGLContext::nativeInterface': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def resolveInterface(*__, **_) -> Never:
-    """
-    Qt's 'void *QOpenGLContext::resolveInterface(const char *name, int
-    revision) const': gives 'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLContext.resolveInterface' has no cute function yet. Qt's "
-        "'void *QOpenGLContext::resolveInterface(const char *name, int "
-        "revision) const': gives 'void', which has no cute class yet.")
 
   @staticmethod
   def setTextureFunctions(*__, **_) -> Never:

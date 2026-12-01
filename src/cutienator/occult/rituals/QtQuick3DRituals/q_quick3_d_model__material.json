@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmodel_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN13QQuick3DModel8MaterialC1Ev": ["address"],
+    "ritual_get_13QQuick3DModel8Material8material": ["address", "address"],
+    "ritual_set_13QQuick3DModel8Material8material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel8Material5refed": ["bool", "address"],
+    "ritual_set_13QQuick3DModel8Material5refed": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

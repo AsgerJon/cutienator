@@ -98,18 +98,28 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     'iterator QJsonObject::begin()' takes.
   - Qt's 'const_iterator QJsonObject::end() const': takes in Python what
     'iterator QJsonObject::end()' takes.
-  - Qt's 'key_value_iterator QJsonObject::keyValueBegin()': gives a type
-    Python has no way to take yet.
-  - Qt's 'key_value_iterator QJsonObject::keyValueEnd()': gives a type Python
-    has no way to take yet.
+  - Qt's 'key_value_iterator QJsonObject::keyValueBegin()': gives an iterator
+    of C++, 'QJsonObject::key_value_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'key_value_iterator QJsonObject::keyValueEnd()': gives an iterator
+    of C++, 'QJsonObject::key_value_iterator', which has no cute class:
+    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'const_key_value_iterator QJsonObject::keyValueBegin() const': gives
-    a type Python has no way to take yet.
+    an iterator of C++, 'QJsonObject::const_key_value_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'const_key_value_iterator QJsonObject::constKeyValueBegin() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'const_key_value_iterator QJsonObject::keyValueEnd() const': gives a
-    type Python has no way to take yet.
+    gives an iterator of C++, 'QJsonObject::const_key_value_iterator', which
+    has no cute class: '__iter__' goes through the elements where the class
+    has 'at' and 'size'.
+  - Qt's 'const_key_value_iterator QJsonObject::keyValueEnd() const': gives
+    an iterator of C++, 'QJsonObject::const_key_value_iterator', which has no
+    cute class: '__iter__' goes through the elements where the class has 'at'
+    and 'size'.
   - Qt's 'const_key_value_iterator QJsonObject::constKeyValueEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QJsonObject::const_key_value_iterator', which
+    has no cute class: '__iter__' goes through the elements where the class
+    has 'at' and 'size'.
   - Qt's 'QtPrivate::QKeyValueRange<QJsonObject &>
     QJsonObject::asKeyValueRange()': gives a type Python has no way to take
     yet.
@@ -2848,23 +2858,32 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   def constKeyValueBegin(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QJsonObject::constKeyValueBegin() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QJsonObject::const_key_value_iterator', which
+    has no cute class: '__iter__' goes through the elements where the class
+    has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QJsonObject.constKeyValueBegin' has no cute function yet. Qt's "
         "'const_key_value_iterator QJsonObject::constKeyValueBegin() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives an iterator of C++, "
+        "'QJsonObject::const_key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def constKeyValueEnd(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QJsonObject::constKeyValueEnd() const':
-    gives a type Python has no way to take yet.
+    gives an iterator of C++, 'QJsonObject::const_key_value_iterator', which
+    has no cute class: '__iter__' goes through the elements where the class
+    has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QJsonObject.constKeyValueEnd' has no cute function yet. Qt's "
         "'const_key_value_iterator QJsonObject::constKeyValueEnd() const': "
-        "gives a type Python has no way to take yet.")
+        "gives an iterator of C++, 'QJsonObject::const_key_value_iterator', "
+        "which has no cute class: '__iter__' goes through the elements "
+        "where the class has 'at' and 'size'.")
 
   @staticmethod
   def containsImpl(*__, **_) -> Never:
@@ -2913,32 +2932,48 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def keyValueBegin(*__, **_) -> Never:
     """
-    - Qt's 'key_value_iterator QJsonObject::keyValueBegin()': gives a type
-      Python has no way to take yet.
+    - Qt's 'key_value_iterator QJsonObject::keyValueBegin()': gives an
+      iterator of C++, 'QJsonObject::key_value_iterator', which has no cute
+      class: '__iter__' goes through the elements where the class has 'at'
+      and 'size'.
     - Qt's 'const_key_value_iterator QJsonObject::keyValueBegin() const':
-      gives a type Python has no way to take yet.
+      gives an iterator of C++, 'QJsonObject::const_key_value_iterator',
+      which has no cute class: '__iter__' goes through the elements where the
+      class has 'at' and 'size'.
     """
     raise NotImplementedError(
         "'QJsonObject.keyValueBegin' has no cute function yet. Qt's "
-        "'key_value_iterator QJsonObject::keyValueBegin()': gives a type "
-        "Python has no way to take yet. Qt's 'const_key_value_iterator "
-        "QJsonObject::keyValueBegin() const': gives a type Python has no "
-        "way to take yet.")
+        "'key_value_iterator QJsonObject::keyValueBegin()': gives an "
+        "iterator of C++, 'QJsonObject::key_value_iterator', which has no "
+        "cute class: '__iter__' goes through the elements where the class "
+        "has 'at' and 'size'. Qt's 'const_key_value_iterator "
+        "QJsonObject::keyValueBegin() const': gives an iterator of C++, "
+        "'QJsonObject::const_key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def keyValueEnd(*__, **_) -> Never:
     """
-    - Qt's 'key_value_iterator QJsonObject::keyValueEnd()': gives a type
-      Python has no way to take yet.
+    - Qt's 'key_value_iterator QJsonObject::keyValueEnd()': gives an iterator
+      of C++, 'QJsonObject::key_value_iterator', which has no cute class:
+      '__iter__' goes through the elements where the class has 'at' and
+      'size'.
     - Qt's 'const_key_value_iterator QJsonObject::keyValueEnd() const': gives
-      a type Python has no way to take yet.
+      an iterator of C++, 'QJsonObject::const_key_value_iterator', which has
+      no cute class: '__iter__' goes through the elements where the class has
+      'at' and 'size'.
     """
     raise NotImplementedError(
         "'QJsonObject.keyValueEnd' has no cute function yet. Qt's "
-        "'key_value_iterator QJsonObject::keyValueEnd()': gives a type "
-        "Python has no way to take yet. Qt's 'const_key_value_iterator "
-        "QJsonObject::keyValueEnd() const': gives a type Python has no way "
-        "to take yet.")
+        "'key_value_iterator QJsonObject::keyValueEnd()': gives an iterator "
+        "of C++, 'QJsonObject::key_value_iterator', which has no cute "
+        "class: '__iter__' goes through the elements where the class has "
+        "'at' and 'size'. Qt's 'const_key_value_iterator "
+        "QJsonObject::keyValueEnd() const': gives an iterator of C++, "
+        "'QJsonObject::const_key_value_iterator', which has no cute class: "
+        "'__iter__' goes through the elements where the class has 'at' and "
+        "'size'.")
 
   @staticmethod
   def removeImpl(*__, **_) -> Never:

@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
@@ -92,6 +93,27 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DomWidget.
   """
+
+  #  The enums Qt writes inside DomWidget, each a class in here as in C++,
+  #  and the names Qt has for the combinations of its flags enums.
+
+  class Child(CuteNum):
+    """
+    The enum 'DomWidget::Child' of Qt, with the 12 names Qt gives in it.
+    """
+
+    Class = Kee[int](1)
+    Property = Kee[int](2)
+    Attribute = Kee[int](4)
+    Row = Kee[int](8)
+    Column = Kee[int](16)
+    Item = Kee[int](32)
+    Layout = Kee[int](64)
+    Widget = Kee[int](128)
+    Action = Kee[int](256)
+    ActionGroup = Kee[int](512)
+    AddAction = Kee[int](1024)
+    ZOrder = Kee[int](2048)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

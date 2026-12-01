@@ -23,7 +23,7 @@ from ..QtCore import QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaType, QObject, QVariant
   from . import QQmlPropertyData
@@ -53,36 +53,15 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
   -----------
 
   Every function of Qt's QV4::QQmlValueTypeWrapper that has a ritual and that
-  Python can call so far, 24 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultPrototype', 'virtualDestroy', 'create', 'toVariant', 'isEqual',
-  'typeId', 'type', 'write', 'readReferenceValue', 'metaObject',
-  'dataForPropertyKey', 'virtualGet', 'virtualPut', 'virtualIsEqualTo',
-  'virtualHasProperty', 'virtualGetOwnProperty', 'method_toString',
+  Python can call so far, 28 names in all: 'staticVTable', '__dataTest',
+  'd_unchecked', 'd', 'defaultPrototype', 'virtualDestroy', 'create',
+  'toVariant', 'toGadget', 'isEqual', 'typeId', 'type', 'write',
+  'readReferenceValue', 'metaObject', 'dataForPropertyKey', 'virtualGet',
+  'virtualPut', 'virtualIsEqualTo', 'virtualHasProperty',
+  'virtualGetOwnProperty', 'virtualOwnPropertyKeys', 'method_toString',
   'virtualResolveLookupGetter', 'virtualResolveLookupSetter', 'initProto',
-  'getGadgetProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QV4::VTable *QV4::QQmlValueTypeWrapper::staticVTable()':
-    gives 'QV4::VTable', which has no cute class yet.
-  - Qt's 'ReturnedValue QV4::QQmlValueTypeWrapper::create(ExecutionEngine
-    *engine, const void *data, const QMetaObject *metaObject, QMetaType type,
-    Heap::Object *object, int property, Heap::ReferenceObject::Flags flags)':
-    names 'void', which has no cute class yet.
-  - Qt's 'ReturnedValue QV4::QQmlValueTypeWrapper::create(ExecutionEngine
-    *engine, const void *a1, const QMetaObject *metaObject, QMetaType type)':
-    names 'void', which has no cute class yet.
-  - Qt's 'bool QV4::QQmlValueTypeWrapper::toGadget(void *data) const': names
-    'void', which has no cute class yet.
-  - Qt's 'OwnPropertyKeyIterator
-    *QV4::QQmlValueTypeWrapper::virtualOwnPropertyKeys(const Object *m, Value
-    *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
-    yet.
-  - Qt's 'int QV4::QQmlValueTypeWrapper::virtualMetacall(Object *object,
-    QMetaObject::Call call, int index, void **a)': takes a type Python has no
-    way to hand over yet.
+  'virtualMetacall', 'getGadgetProperty'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -100,14 +79,33 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::QQmlValueTypeWrapper.
-  - Each name of Qt's QV4::QQmlValueTypeWrapper that has no cute function
-    yet, 'toGadget', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def staticVTable() -> Optional[QV4.VTable]:
+    """
+    Calls Qt's 'const QV4::VTable
+    *QV4::QQmlValueTypeWrapper::staticVTable()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlvaluetypewrapper.html#staticVTable
+
+    Returns
+    -------
+
+    Optional[QV4.VTable]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QV4::VTable *QV4::QQmlValueTypeWrapper::staticVTable()
+    address = Rituals.call(
+        'ritual_ZN3QV420QQmlValueTypeWrapper12staticVTableEv',
+    )
+    return QV4.VTable._cuteAt(address)
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -225,6 +223,155 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
         'NS_4Heap20QQmlValueTypeWrapperEPNS3_6ObjectE',
         CuteMixin._addressOf(engine), CuteMixin._addressOf(cloneFrom),
         CuteMixin._addressOf(object),
+    )
+
+  @staticmethod
+  @overload(
+      WAIT['QV4.ExecutionEngine'], object, QMetaObject, QMetaType,
+      WAIT['QV4.Heap.Object'], int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], object, QMetaObject, QMetaType, NoneType,
+      int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], object, NoneType, QMetaType,
+      WAIT['QV4.Heap.Object'], int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], object, NoneType, QMetaType, NoneType,
+      int, QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      NoneType, object, QMetaObject, QMetaType, WAIT['QV4.Heap.Object'], int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      NoneType, object, QMetaObject, QMetaType, NoneType, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      NoneType, object, NoneType, QMetaType, WAIT['QV4.Heap.Object'], int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  @overload(
+      NoneType, object, NoneType, QMetaType, NoneType, int,
+      QV4.Heap.ReferenceObject.Flags,
+  )
+  def create(
+      engine: Optional[QV4.ExecutionEngine],
+      data: object,
+      metaObject: Optional[QMetaObject],
+      type: QMetaType,
+      object: Optional[QV4.Heap.Object],
+      property: int,
+      flags: QV4.Heap.ReferenceObject.Flags,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::QQmlValueTypeWrapper::create(ExecutionEngine *engine, const void
+    *data, const QMetaObject *metaObject, QMetaType type, Heap::Object
+    *object, int property, Heap::ReferenceObject::Flags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlvaluetypewrapper.html#create
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    object : Optional[QV4.Heap.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : int
+      Passed on as it is.
+
+    flags : QV4.Heap.ReferenceObject.Flags
+      Passed on as its number.
+    """
+    #  ReturnedValue QV4::QQmlValueTypeWrapper::create(ExecutionEngine
+    #      *engine, const void *data, const QMetaObject *metaObject,
+    #      QMetaType type, Heap::Object *object, int property,
+    #      Heap::ReferenceObject::Flags flags)
+    data = CuteMixin._memoryOf(data, None, False)
+    return Rituals.call(
+        'ritual_ZN3QV420QQmlValueTypeWrapper6createEPNS_15ExecutionEngineEP'
+        'KvPK11QMetaObject9QMetaTypePNS_4Heap6ObjectEi6QFlagsINS9_15Referen'
+        'ceObject4FlagEE',
+        CuteMixin._addressOf(engine), data[0],
+        CuteMixin._addressOf(metaObject, 'QMetaObject'),
+        CuteMixin._valueOf(type), CuteMixin._addressOf(object), property,
+        flags.value,
+    )
+
+  @staticmethod
+  @overload(WAIT['QV4.ExecutionEngine'], object, QMetaObject, QMetaType)
+  @overload(WAIT['QV4.ExecutionEngine'], object, NoneType, QMetaType)
+  @overload(NoneType, object, QMetaObject, QMetaType)
+  @overload(NoneType, object, NoneType, QMetaType)
+  def create(
+      engine: Optional[QV4.ExecutionEngine],
+      data: object,
+      metaObject: Optional[QMetaObject],
+      type: QMetaType,
+  ) -> int:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::QQmlValueTypeWrapper::create(ExecutionEngine *engine, const void
+    *a1, const QMetaObject *metaObject, QMetaType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlvaluetypewrapper.html#create
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    data : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+    """
+    #  ReturnedValue QV4::QQmlValueTypeWrapper::create(ExecutionEngine
+    #      *engine, const void *a1, const QMetaObject *metaObject, QMetaType
+    #      type)
+    data = CuteMixin._memoryOf(data, None, False)
+    return Rituals.call(
+        'ritual_ZN3QV420QQmlValueTypeWrapper6createEPNS_15ExecutionEngineEP'
+        'KvPK11QMetaObject9QMetaType',
+        CuteMixin._addressOf(engine), data[0],
+        CuteMixin._addressOf(metaObject, 'QMetaObject'),
+        CuteMixin._valueOf(type),
     )
 
   @staticmethod
@@ -442,6 +589,51 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
     return QV4.PropertyAttributes._cuteOwning(address)
 
   @staticmethod
+  @overload(QV4.Object, QV4.Value)
+  @overload(QV4.Object, NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def virtualOwnPropertyKeys(
+      m: Optional[QV4.Object],
+      target: Optional[QV4.Value],
+  ) -> Optional[QV4.OwnPropertyKeyIterator]:
+    """
+    Calls Qt's 'OwnPropertyKeyIterator
+    *QV4::QQmlValueTypeWrapper::virtualOwnPropertyKeys(const Object *m, Value
+    *target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlvaluetypewrapper.html
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    target : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.OwnPropertyKeyIterator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  OwnPropertyKeyIterator
+    #      *QV4::QQmlValueTypeWrapper::virtualOwnPropertyKeys(const Object
+    #      *m, Value *target)
+    address = Rituals.call(
+        'ritual_ZN3QV420QQmlValueTypeWrapper22virtualOwnPropertyKeysEPKNS_6'
+        'ObjectEPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
+    return QV4.OwnPropertyKeyIterator._cuteAt(address)
+
+  @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, NoneType, int)
   @overload(WAIT['QV4.FunctionObject'], NoneType, QV4.Value, int)
@@ -621,6 +813,51 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
     )
 
   @staticmethod
+  @overload(QV4.Object, QMetaObject.Call, int, object)
+  @overload(NoneType, QMetaObject.Call, int, object)
+  def virtualMetacall(
+      object: Optional[QV4.Object],
+      call: QMetaObject.Call,
+      index: int,
+      a: object,
+  ) -> int:
+    """
+    Calls Qt's 'int QV4::QQmlValueTypeWrapper::virtualMetacall(Object
+    *object, QMetaObject::Call call, int index, void **a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlvaluetypewrapper.html#virtualMetacall
+
+    Parameters
+    ----------
+
+    object : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    call : QMetaObject.Call
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    a : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  int QV4::QQmlValueTypeWrapper::virtualMetacall(Object *object,
+    #      QMetaObject::Call call, int index, void **a)
+    a = CuteMixin._memoryOf(a, ctypes.c_void_p, True)
+    return Rituals.call(
+        'ritual_ZN3QV420QQmlValueTypeWrapper15virtualMetacallEPNS_6ObjectEN'
+        '11QMetaObject4CallEiPPv',
+        CuteMixin._addressOf(object), call.value, index, a[0],
+    )
+
+  @staticmethod
   @overload(
       WAIT['QV4.ExecutionEngine'], WAIT['QV4.Heap.QQmlValueTypeWrapper'],
       QMetaType, int, bool, bool,
@@ -764,6 +1001,30 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(object)
+  def toGadget(self, data: object) -> bool:
+    """
+    Calls Qt's 'bool QV4::QQmlValueTypeWrapper::toGadget(void *data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlvaluetypewrapper.html#toGadget
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  bool QV4::QQmlValueTypeWrapper::toGadget(void *data) const
+    data = self._memoryOf(data, None, True)
+    return self.uglySide.call(
+        'ritual_ZNK3QV420QQmlValueTypeWrapper8toGadgetEPv', data[0],
+    )
 
   @overload(QVariant)
   def isEqual(self, value: QVariant) -> bool:
@@ -957,14 +1218,3 @@ class QQmlValueTypeWrapper(QV4.ReferenceObject):
     """
     #  void QV4::QQmlValueTypeWrapper::__dataTest()
     self.uglySide.call('ritual_ZN3QV420QQmlValueTypeWrapper10__dataTestEv')
-
-  @staticmethod
-  def toGadget(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::QQmlValueTypeWrapper::toGadget(void *data) const': names
-    'void', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.QQmlValueTypeWrapper.toGadget' has no cute function yet. Qt's "
-        "'bool QV4::QQmlValueTypeWrapper::toGadget(void *data) const': "
-        "names 'void', which has no cute class yet.")

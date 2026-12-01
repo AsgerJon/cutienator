@@ -282,6 +282,28 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextInput'
+  #  The signals Qt declares in QQuickTextInput, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'textChanged', 'cursorPositionChanged', 'cursorRectangleChanged',
+      'selectionStartChanged', 'selectionEndChanged', 'selectedTextChanged',
+      'accepted', 'acceptableInputChanged', 'editingFinished', 'textEdited',
+      'colorChanged', 'selectionColorChanged', 'selectedTextColorChanged',
+      'fontChanged', 'horizontalAlignmentChanged',
+      'verticalAlignmentChanged', 'wrapModeChanged', 'readOnlyChanged',
+      'cursorVisibleChanged', 'cursorDelegateChanged',
+      'overwriteModeChanged', 'maximumLengthChanged', 'validatorChanged',
+      'inputMaskChanged', 'echoModeChanged', 'passwordCharacterChanged',
+      'passwordMaskDelayChanged', 'displayTextChanged', 'preeditTextChanged',
+      'activeFocusOnPressChanged', 'autoScrollChanged',
+      'selectByMouseChanged', 'mouseSelectionModeChanged',
+      'persistentSelectionChanged', 'canPasteChanged', 'canUndoChanged',
+      'canRedoChanged', 'inputMethodComposingChanged',
+      'effectiveHorizontalAlignmentChanged', 'contentSizeChanged',
+      'inputMethodHintsChanged', 'renderTypeChanged', 'paddingChanged',
+      'topPaddingChanged', 'leftPaddingChanged', 'rightPaddingChanged',
+      'bottomPaddingChanged',
+  )
 
   #  Qt's QQuickTextInput is built on more than one class. The part of a C++
   #  QQuickTextInput that belongs to a class after the first begins somewhere

@@ -1,0 +1,40 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtGraphs/6.12.0/QtGraphs/private/qquickgraphsscatter_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1Ev": ["address"],
+    "ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1EbxxP17QAbstract3DSeries": [
+      "address", "bool", "long long", "long long", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter18InsertRemoveRecord10m_isInsert": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter18InsertRemoveRecord10m_isInsert": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsScatter18InsertRemoveRecord12m_startIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter18InsertRemoveRecord12m_startIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuickGraphsScatter18InsertRemoveRecord7m_count": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter18InsertRemoveRecord7m_count": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuickGraphsScatter18InsertRemoveRecord8m_series": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter18InsertRemoveRecord8m_series": [
+      "nothing", "address", "address"
+    ]
+  }
+}

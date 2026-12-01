@@ -62,7 +62,9 @@ class FinalState(QFinalState):
   - Qt's 'QQmlListProperty<QObject> FinalState::children()': gives a type
     Python has no way to take yet.
   - Qt's 'QBindable<QQmlListProperty<QObject>> FinalState::bindableChildren()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties,
+    'QBindable<QQmlListProperty<QObject>>', which has no cute class: the
+    property is read and written by its own getter and setter.
   - Qt's 'QQmlListProperty<QObject> FinalState::childrenActualCalculation()
     const': gives a type Python has no way to take yet.
 
@@ -157,6 +159,9 @@ class FinalState(QFinalState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'FinalState'
+  #  The signals Qt declares in FinalState, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('childrenChanged',)
 
   #  Fallback Variables
 
@@ -269,13 +274,17 @@ class FinalState(QFinalState):
   def bindableChildren(*__, **_) -> Never:
     """
     Qt's 'QBindable<QQmlListProperty<QObject>> FinalState::bindableChildren()
-    const': gives a type Python has no way to take yet.
+    const': gives a binding of Qt's properties,
+    'QBindable<QQmlListProperty<QObject>>', which has no cute class: the
+    property is read and written by its own getter and setter.
     """
     raise NotImplementedError(
         "'FinalState.bindableChildren' has no cute function yet. Qt's "
         "'QBindable<QQmlListProperty<QObject>> "
-        "FinalState::bindableChildren() const': gives a type Python has no "
-        "way to take yet.")
+        "FinalState::bindableChildren() const': gives a binding of Qt's "
+        "properties, 'QBindable<QQmlListProperty<QObject>>', which has no "
+        "cute class: the property is read and written by its own getter and "
+        "setter.")
 
   @staticmethod
   def childrenActualCalculation(*__, **_) -> Never:

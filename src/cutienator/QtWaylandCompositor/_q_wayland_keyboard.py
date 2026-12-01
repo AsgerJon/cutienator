@@ -18,7 +18,7 @@ from ..QtCore import QObject
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QWaylandClient, QWaylandCompositor, QWaylandSeat
@@ -48,12 +48,13 @@ class QWaylandKeyboard(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandKeyboard that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'seat', 'compositor',
-  'repeatRate', 'setRepeatRate', 'repeatDelay', 'setRepeatDelay', 'setFocus',
-  'sendKeyModifiers', 'sendKeyPressEvent', 'sendKeyReleaseEvent', 'focus',
-  'focusClient', 'addClient', 'keyToScanCode', 'focusChanged',
-  'repeatRateChanged', 'repeatDelayChanged', 'updateKeymap'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 22 names in all: 'metaObject', 'tr', 'd_func', 'seat',
+  'compositor', 'repeatRate', 'setRepeatRate', 'repeatDelay',
+  'setRepeatDelay', 'setFocus', 'sendKeyModifiers', 'sendKeyPressEvent',
+  'sendKeyReleaseEvent', 'focus', 'focusClient', 'addClient',
+  'keyToScanCode', 'focusChanged', 'repeatRateChanged', 'repeatDelayChanged',
+  'focusDestroyed', 'updateKeymap'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +63,9 @@ class QWaylandKeyboard(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandKeyboard::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWaylandKeyboardPrivate *QWaylandKeyboard::d_func()': gives
-    'QWaylandKeyboardPrivate', which has no cute class yet.
   - Qt's 'const QWaylandKeyboardPrivate *QWaylandKeyboard::d_func() const':
-    gives 'QWaylandKeyboardPrivate', which has no cute class yet.
-  - Qt's 'void QWaylandKeyboard::focusDestroyed(void *data)': names 'void',
-    which has no cute class yet.
+    takes in Python what 'QWaylandKeyboardPrivate
+    *QWaylandKeyboard::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -88,9 +86,6 @@ class QWaylandKeyboard(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandKeyboard. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandKeyboard that has no cute function yet,
-    'focusDestroyed', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +142,11 @@ class QWaylandKeyboard(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandKeyboard'
+  #  The signals Qt declares in QWaylandKeyboard, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = (
+      'focusChanged', 'repeatRateChanged', 'repeatDelayChanged',
+  )
 
   #  What C++ makes a QWaylandKeyboard of, unasked, where a QWaylandKeyboard
   #  is taken: the one argument of each constructor Qt does not declare
@@ -474,6 +474,22 @@ class QWaylandKeyboard(QWaylandObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QWaylandKeyboardPrivate *QWaylandKeyboard::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeyboard.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QWaylandKeyboardPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QWaylandKeyboardPrivate *QWaylandKeyboard::d_func()
+    return self.uglySide.call('ritual_ZN16QWaylandKeyboard6d_funcEv')
+
   @overload(QWaylandClient, int)
   @overload(NoneType, int)
   def sendKeyModifiers(
@@ -645,6 +661,30 @@ class QWaylandKeyboard(QWaylandObject):
         'ritual_ZN16QWaylandKeyboard18repeatDelayChangedEj', repeatDelay,
     )
 
+  @overload(object)
+  def focusDestroyed(self, data: object) -> None:
+    """
+    Calls Qt's 'void QWaylandKeyboard::focusDestroyed(void *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandkeyboard.html#focusDestroyed
+
+    Parameters
+    ----------
+
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QWaylandKeyboard::focusDestroyed(void *data)
+    data = self._memoryOf(data, None, True)
+    self.uglySide.call(
+        'ritual_ZN16QWaylandKeyboard14focusDestroyedEPv', data[0],
+    )
+
   def updateKeymap(self) -> None:
     """
     Calls Qt's 'void QWaylandKeyboard::updateKeymap()'.
@@ -653,14 +693,3 @@ class QWaylandKeyboard(QWaylandObject):
     """
     #  void QWaylandKeyboard::updateKeymap()
     self.uglySide.call('ritual_ZN16QWaylandKeyboard12updateKeymapEv')
-
-  @staticmethod
-  def focusDestroyed(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandKeyboard::focusDestroyed(void *data)': names 'void',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandKeyboard.focusDestroyed' has no cute function yet. Qt's "
-        "'void QWaylandKeyboard::focusDestroyed(void *data)': names 'void', "
-        "which has no cute class yet.")

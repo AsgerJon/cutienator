@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QRegion
@@ -48,14 +48,14 @@ class QWaylandView(QObject):
   -----------
 
   Every function of Qt's QWaylandView that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'renderObject',
+  call so far, 25 names in all: 'metaObject', 'tr', 'd_func', 'renderObject',
   'surface', 'setSurface', 'output', 'setOutput', 'bufferCommitted',
   'advance', 'discardCurrentBuffer', 'currentBuffer', 'currentDamage',
   'isBufferLocked', 'setBufferLocked', 'allowDiscardFrontBuffer',
-  'setAllowDiscardFrontBuffer', 'setPrimary', 'isPrimary', 'surfaceChanged',
-  'surfaceDestroyed', 'outputChanged', 'bufferLockedChanged',
-  'allowDiscardFrontBufferChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setAllowDiscardFrontBuffer', 'setPrimary', 'isPrimary', 'surfaceResource',
+  'surfaceChanged', 'surfaceDestroyed', 'outputChanged',
+  'bufferLockedChanged', 'allowDiscardFrontBufferChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QWaylandView(QObject):
     Python what 'QWaylandViewPrivate *QWaylandView::d_func()' takes.
   - Qt's 'QWaylandView::~QWaylandView()': the destructor: Python never
     removes a C++ QWaylandView.
-  - Qt's 'struct wl_resource *QWaylandView::surfaceResource() const': gives
-    'struct wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,9 +88,6 @@ class QWaylandView(QObject):
   - Qt tells when it has removed the C++ QWaylandView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QWaylandView that has no cute function yet,
-    'surfaceResource', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +144,12 @@ class QWaylandView(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandView'
+  #  The signals Qt declares in QWaylandView, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'surfaceChanged', 'surfaceDestroyed', 'outputChanged',
+      'bufferLockedChanged', 'allowDiscardFrontBufferChanged',
+  )
 
   #  What C++ makes a QWaylandView of, unasked, where a QWaylandView is
   #  taken: the one argument of each constructor Qt does not declare
@@ -309,6 +310,22 @@ class QWaylandView(QObject):
     """
     #  bool QWaylandView::isPrimary() const
     return self.uglySide.call('ritual_ZNK12QWaylandView9isPrimaryEv')
+
+  def surfaceResource(self) -> Optional[int]:
+    """
+    Calls Qt's 'struct wl_resource *QWaylandView::surfaceResource() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandview.html#surfaceResource
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'struct wl_resource *', as a number; None
+      when Qt gave back no address.
+    """
+    #  struct wl_resource *QWaylandView::surfaceResource() const
+    return self.uglySide.call('ritual_ZNK12QWaylandView15surfaceResourceEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,17 +651,6 @@ class QWaylandView(QObject):
     self.uglySide.call(
         'ritual_ZN12QWaylandView30allowDiscardFrontBufferChangedEv',
     )
-
-  @staticmethod
-  def surfaceResource(*__, **_) -> Never:
-    """
-    Qt's 'struct wl_resource *QWaylandView::surfaceResource() const': gives
-    'struct wl_resource', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandView.surfaceResource' has no cute function yet. Qt's "
-        "'struct wl_resource *QWaylandView::surfaceResource() const': gives "
-        "'struct wl_resource', which has no cute class yet.")
 
 
 #  Qt's 'QList<QWaylandView *>': the list of QWaylandView, which

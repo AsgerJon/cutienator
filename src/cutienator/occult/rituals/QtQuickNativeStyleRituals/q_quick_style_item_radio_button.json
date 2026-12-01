@@ -23,6 +23,9 @@
     ],
     "ritual_ZNK26QQuickStyleItemRadioButton15initStyleOptionERN4QQC218QStyleOptionButtonE": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK26QQuickStyleItemRadioButton16connectToControlEv": [
+      "nothing", "address"
     ]
   }
 }

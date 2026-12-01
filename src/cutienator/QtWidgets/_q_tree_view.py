@@ -63,7 +63,7 @@ class QTreeView(QAbstractItemView):
   -----------
 
   Every function of Qt's QTreeView that has a ritual and that Python can call
-  so far, 105 names in all: 'metaObject', 'tr', 'setModel', 'setRootIndex',
+  so far, 106 names in all: 'metaObject', 'tr', 'setModel', 'setRootIndex',
   'setSelectionModel', 'header', 'setHeader', 'autoExpandDelay',
   'setAutoExpandDelay', 'indentation', 'setIndentation', 'resetIndentation',
   'rootIsDecorated', 'setRootIsDecorated', 'uniformRowHeights',
@@ -82,7 +82,7 @@ class QTreeView(QAbstractItemView):
   'sortByColumn', 'expandAll', 'expandRecursively', 'collapseAll',
   'expandToDepth', 'columnResized', 'columnCountChanged', 'columnMoved',
   'reexpand', 'rowsRemoved', 'verticalScrollbarValueChanged',
-  'scrollContentsBy', 'rowsInserted', 'rowsAboutToBeRemoved',
+  'scrollContentsBy', 'rowsInserted', 'rowsAboutToBeRemoved', 'moveCursor',
   'horizontalOffset', 'verticalOffset', 'setSelection',
   'visualRegionForSelection', 'selectedIndexes', 'changeEvent', 'timerEvent',
   'paintEvent', 'drawTree', 'drawRow', 'drawBranches', 'mousePressEvent',
@@ -102,9 +102,6 @@ class QTreeView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTreeView::~QTreeView()': the destructor: Python never removes a
     C++ QTreeView.
-  - Qt's 'QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
-    Qt::KeyboardModifiers modifiers)': names the enum
-    'QAbstractItemView::CursorAction', whose class cannot be named here.
   - Qt's 'const QTreeViewPrivate *QTreeView::d_func() const': takes in Python
     what 'QTreeViewPrivate *QTreeView::d_func()' takes.
 
@@ -181,6 +178,9 @@ class QTreeView(QAbstractItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTreeView'
+  #  The signals Qt declares in QTreeView, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = ('expanded', 'collapsed')
 
   #  What C++ makes a QTreeView of, unasked, where a QTreeView is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
@@ -1482,12 +1482,13 @@ class QTreeView(QAbstractItemView):
       ritual = 'ritual_own_ZN9QTreeView5resetEv'
     self.uglySide.call(ritual)
 
+  @overload(QModelIndex, QModelIndex)
   @overload(QModelIndex, QModelIndex, QList[int])
   def dataChanged(
       self,
       topLeft: QModelIndex,
       bottomRight: QModelIndex,
-      roles: QList[int],
+      roles: Optional[QList[int]] = None,
   ) -> None:
     """
     Calls Qt's 'void QTreeView::dataChanged(const QModelIndex &topLeft, const
@@ -1506,13 +1507,16 @@ class QTreeView(QAbstractItemView):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    roles : QList[int]
+    roles : Optional[QList[int]]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
     """
     #  void QTreeView::dataChanged(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight, const QList<int> &roles)
+    if roles is None:
+      roles = QList[int]()
     self.uglySide.call(
         'ritual_ZN9QTreeView11dataChangedERK11QModelIndexS2_RK5QListIiE',
         self._valueOf(topLeft), self._valueOf(bottomRight),
@@ -1938,6 +1942,46 @@ class QTreeView(QAbstractItemView):
       ritual = (
           'ritual_own_ZN9QTreeView20rowsAboutToBeRemovedERK11QModelIndexii')
     self.uglySide.call(ritual, self._valueOf(parent), start, end)
+
+  @overload(QAbstractItemView.CursorAction, Qt.KeyboardModifiers)
+  def moveCursor(
+      self,
+      cursorAction: QAbstractItemView.CursorAction,
+      modifiers: Qt.KeyboardModifiers,
+  ) -> QModelIndex:
+    """
+    Calls Qt's 'QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
+    Qt::KeyboardModifiers modifiers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreeview.html#moveCursor
+
+    Parameters
+    ----------
+
+    cursorAction : QAbstractItemView.CursorAction
+      Passed on as its number.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    ritual = (
+        'ritual_ZN9QTreeView10moveCursorEN17QAbstractItemView12CursorAction'
+        'E6QFlagsIN2Qt16KeyboardModifierEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QTreeView10moveCursorEN17QAbstractItemView12Cursor'
+          'ActionE6QFlagsIN2Qt16KeyboardModifierEE')
+    address = self.uglySide.call(ritual, cursorAction.value, modifiers.value)
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QEvent)
   @overload(NoneType)

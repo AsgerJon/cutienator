@@ -52,8 +52,8 @@ class QRemoteObjectReplica(QObject):
   'isReplicaValid', 'waitForSource', 'isInitialized', 'state', 'node',
   'setNode', 'initialized', 'notified', 'stateChanged', 'initialize', 'send',
   'sendWithReply', 'setChild', 'propAsVariant', 'persistProperties',
-  'retrieveProperties', 'initializeNode'. It can be made from Python, in 1
-  way; see '__init__'.
+  'retrieveProperties', 'initializeNode'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +64,6 @@ class QRemoteObjectReplica(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectReplica::~QRemoteObjectReplica()': the destructor:
     Python never removes a C++ QRemoteObjectReplica.
-  - Qt's 'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)':
-    names the enum 'QRemoteObjectReplica::ConstructorType', whose class
-    cannot be named here.
   - Qt's 'void QRemoteObjectReplica::setProperties(QVariantList &&a0)': takes
     a type Python has no way to hand over yet.
 
@@ -96,6 +93,15 @@ class QRemoteObjectReplica(QObject):
 
   #  The enums Qt writes inside QRemoteObjectReplica, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
+
+  class ConstructorType(CuteNum):
+    """
+    The enum 'QRemoteObjectReplica::ConstructorType' of Qt, with the 2 names
+    Qt gives in it.
+    """
+
+    DefaultConstructor = Kee[int](0)
+    ConstructWithNode = Kee[int](1)
 
   class State(CuteNum):
     """
@@ -163,6 +169,9 @@ class QRemoteObjectReplica(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectReplica'
+  #  The signals Qt declares in QRemoteObjectReplica, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('initialized', 'notified', 'stateChanged')
 
   #  A C++ QRemoteObjectReplica Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -408,6 +417,32 @@ class QRemoteObjectReplica(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  @overload(ConstructorType)
+  def __init__(
+      self,
+      t: ConstructorType = ConstructorType.DefaultConstructor,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectreplica.html#QRemoteObjectReplica
+
+    Parameters
+    ----------
+
+    t : ConstructorType
+      Passed on as its number. May be left out, as in Qt: it is then
+      ConstructorType.DefaultConstructor.
+    """
+    #  QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)
+    self._noteCreation(QRemoteObjectReplica, lambda: Rituals.call(
+        'ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE', t.value,
+    ))
 
   @overload(QObjectPrivate, QObject)
   @overload(QObjectPrivate, NoneType)

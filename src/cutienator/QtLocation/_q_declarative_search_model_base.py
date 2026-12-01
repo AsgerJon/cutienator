@@ -177,6 +177,13 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeSearchModelBase'
+  #  The signals Qt declares in QDeclarativeSearchModelBase, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = (
+      'pluginChanged', 'searchAreaChanged', 'limitChanged',
+      'previousPagesAvailableChanged', 'nextPagesAvailableChanged',
+      'statusChanged',
+  )
 
   #  Qt's QDeclarativeSearchModelBase is built on more than one class. The
   #  part of a C++ QDeclarativeSearchModelBase that belongs to a class after

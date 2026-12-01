@@ -55,26 +55,26 @@ class QmlSensor(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QmlSensor that has a ritual and that Python can call
-  so far, 57 names in all: 'metaObject', 'tr', 'identifier', 'setIdentifier',
-  'type', 'isConnectedToBackend', 'isBusy', 'setActive', 'isActive',
-  'isAlwaysOn', 'setAlwaysOn', 'skipDuplicates', 'setSkipDuplicates',
-  'dataRate', 'setDataRate', 'outputRange', 'setOutputRange', 'description',
-  'error', 'reading', 'isFeatureSupported', 'axesOrientationMode',
-  'setAxesOrientationMode', 'currentOrientation', 'userOrientation',
-  'setUserOrientation', 'maxBufferSize', 'efficientBufferSize', 'bufferSize',
-  'setBufferSize', 'sensor', 'componentComplete', 'start', 'stop',
-  'identifierChanged', 'connectedToBackendChanged',
-  'availableDataRatesChanged', 'dataRateChanged', 'readingChanged',
-  'activeChanged', 'outputRangesChanged', 'outputRangeChanged',
-  'descriptionChanged', 'errorChanged', 'alwaysOnChanged', 'busyChanged',
-  'skipDuplicatesChanged', 'axesOrientationModeChanged',
-  'currentOrientationChanged', 'userOrientationChanged',
-  'maxBufferSizeChanged', 'efficientBufferSizeChanged', 'bufferSizeChanged',
-  'createReading', 'updateReading', 'classBegin',
-  '_qt_property_m_reading_offset'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QmlSensor that Python can read are
-  attributes, 2 in all: 'm_componentComplete', 'm_activateOnComplete'; see
-  the section 'NAMESPACE'.
+  so far, 58 names in all: 'metaObject', 'tr', 'd_func', 'identifier',
+  'setIdentifier', 'type', 'isConnectedToBackend', 'isBusy', 'setActive',
+  'isActive', 'isAlwaysOn', 'setAlwaysOn', 'skipDuplicates',
+  'setSkipDuplicates', 'dataRate', 'setDataRate', 'outputRange',
+  'setOutputRange', 'description', 'error', 'reading', 'isFeatureSupported',
+  'axesOrientationMode', 'setAxesOrientationMode', 'currentOrientation',
+  'userOrientation', 'setUserOrientation', 'maxBufferSize',
+  'efficientBufferSize', 'bufferSize', 'setBufferSize', 'sensor',
+  'componentComplete', 'start', 'stop', 'identifierChanged',
+  'connectedToBackendChanged', 'availableDataRatesChanged',
+  'dataRateChanged', 'readingChanged', 'activeChanged',
+  'outputRangesChanged', 'outputRangeChanged', 'descriptionChanged',
+  'errorChanged', 'alwaysOnChanged', 'busyChanged', 'skipDuplicatesChanged',
+  'axesOrientationModeChanged', 'currentOrientationChanged',
+  'userOrientationChanged', 'maxBufferSizeChanged',
+  'efficientBufferSizeChanged', 'bufferSizeChanged', 'createReading',
+  'updateReading', 'classBegin', '_qt_property_m_reading_offset'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QmlSensor that Python can read are attributes, 2 in all:
+  'm_componentComplete', 'm_activateOnComplete'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,10 +83,8 @@ class QmlSensor(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'int QmlSensor::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QmlSensorPrivate *QmlSensor::d_func()': gives 'QmlSensorPrivate',
-    which has no cute class yet.
-  - Qt's 'const QmlSensorPrivate *QmlSensor::d_func() const': gives
-    'QmlSensorPrivate', which has no cute class yet.
+  - Qt's 'const QmlSensorPrivate *QmlSensor::d_func() const': takes in Python
+    what 'QmlSensorPrivate *QmlSensor::d_func()' takes.
   - Qt's 'void QmlSensor::qt_qmlMarker_uncreatable()': one of Qt's own inner
     workings.
   - Qt's 'QmlSensor::~QmlSensor()': the destructor: Python never removes a
@@ -96,7 +94,9 @@ class QmlSensor(QObject, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QmlSensorOutputRange> QmlSensor::outputRanges()
     const': gives a type Python has no way to take yet.
   - Qt's 'QBindable<QmlSensorReading *> QmlSensor::bindableReading() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QmlSensorReading *>',
+    which has no cute class: the property is read and written by its own
+    getter and setter.
 
   What has no ritual
   ------------------
@@ -147,6 +147,15 @@ class QmlSensor(QObject, QQmlParserStatus):
     SkipDuplicates = Kee[int](5)
     AxesOrientation = Kee[int](6)
     PressureSensorTemperature = Kee[int](7)
+
+  class QmlIsUncreatable(CuteNum, scoped=True):
+    """
+    The enum 'QmlSensor::QmlIsUncreatable' of Qt, with the 1 names Qt gives
+    in it. C++ keeps these names inside the enum, so the class that holds the
+    enum does not have them.
+    """
+
+    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +223,18 @@ class QmlSensor(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QmlSensor'
+  #  The signals Qt declares in QmlSensor, by name; 'MetaCute' makes each a
+  #  'Signal'.
+  __qt_signals__ = (
+      'identifierChanged', 'connectedToBackendChanged',
+      'availableDataRatesChanged', 'dataRateChanged', 'readingChanged',
+      'activeChanged', 'outputRangesChanged', 'outputRangeChanged',
+      'descriptionChanged', 'errorChanged', 'alwaysOnChanged', 'busyChanged',
+      'skipDuplicatesChanged', 'axesOrientationModeChanged',
+      'currentOrientationChanged', 'userOrientationChanged',
+      'maxBufferSizeChanged', 'efficientBufferSizeChanged',
+      'bufferSizeChanged',
+  )
 
   #  Qt's QmlSensor is built on more than one class. The part of a C++
   #  QmlSensor that belongs to a class after the first begins somewhere
@@ -800,6 +821,22 @@ class QmlSensor(QObject, QQmlParserStatus):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QmlSensorPrivate *QmlSensor::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlsensor.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QmlSensorPrivate *', as a number; None
+      when Qt gave back no address.
+    """
+    #  QmlSensorPrivate *QmlSensor::d_func()
+    return self.uglySide.call('ritual_ZN9QmlSensor6d_funcEv')
+
   def componentComplete(self) -> None:
     """
     Calls Qt's 'void QmlSensor::componentComplete()'.
@@ -1120,12 +1157,16 @@ class QmlSensor(QObject, QQmlParserStatus):
   def bindableReading(*__, **_) -> Never:
     """
     Qt's 'QBindable<QmlSensorReading *> QmlSensor::bindableReading() const':
-    gives a type Python has no way to take yet.
+    gives a binding of Qt's properties, 'QBindable<QmlSensorReading *>',
+    which has no cute class: the property is read and written by its own
+    getter and setter.
     """
     raise NotImplementedError(
         "'QmlSensor.bindableReading' has no cute function yet. Qt's "
         "'QBindable<QmlSensorReading *> QmlSensor::bindableReading() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives a binding of Qt's properties, "
+        "'QBindable<QmlSensorReading *>', which has no cute class: the "
+        "property is read and written by its own getter and setter.")
 
   @staticmethod
   def outputRanges(*__, **_) -> Never:

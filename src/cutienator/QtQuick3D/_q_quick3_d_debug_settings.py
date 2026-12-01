@@ -175,6 +175,17 @@ class QQuick3DDebugSettings(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DDebugSettings'
+  #  The signals Qt declares in QQuick3DDebugSettings, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'materialOverrideChanged', 'wireframeEnabledChanged',
+      'drawDirectionalLightShadowBoxesChanged',
+      'drawPointLightShadowBoxesChanged', 'drawShadowCastingBoundsChanged',
+      'drawShadowReceivingBoundsChanged', 'drawCascadesChanged',
+      'drawSceneCascadeIntersectionChanged',
+      'disableShadowCameraUpdateChanged', 'drawCulledObjectsChanged',
+      'changed',
+  )
 
   #  Fallback Variables
 

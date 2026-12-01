@@ -139,6 +139,9 @@ class QQuickDialogButtonBoxAttached(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDialogButtonBoxAttached'
+  #  The signals Qt declares in QQuickDialogButtonBoxAttached, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('buttonBoxChanged', 'buttonRoleChanged')
 
   #  Fallback Variables
 

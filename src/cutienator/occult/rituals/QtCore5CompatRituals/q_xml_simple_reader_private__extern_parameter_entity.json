@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtCore5Compat/6.12.0/QtCore5Compat/private/qxml_p.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1Ev": [
+      "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityC1ERK7QStringS3_": [
+      "address", "text", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate21ExternParameterEntity8publicId": [
+      "text", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate21ExternParameterEntity8publicId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate21ExternParameterEntity8systemId": [
+      "text", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate21ExternParameterEntity8systemId": [
+      "nothing", "address", "text"
+    ]
+  }
+}

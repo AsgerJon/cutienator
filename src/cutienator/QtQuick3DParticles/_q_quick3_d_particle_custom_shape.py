@@ -146,6 +146,9 @@ class QQuick3DParticleCustomShape(QQuick3DParticleAbstractShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleCustomShape'
+  #  The signals Qt declares in QQuick3DParticleCustomShape, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('sourceChanged', 'randomizeDataChanged')
 
   #  Fallback Variables
 

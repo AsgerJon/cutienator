@@ -50,22 +50,19 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QFormDataPartBuilder that has a ritual and that
   Python can call so far, 5 names in all: 'swap', 'setBody', 'setBodyDevice',
-  'setHeaders', 'setBodyHelper'. It can be made from Python, in 2 ways; see
+  'setHeaders', 'setBodyHelper'. It can be made from Python, in 3 ways; see
   '__init__'. The data members of Qt's QFormDataPartBuilder that Python can
-  read are attributes, 1 in all: 'm_index'; see the section 'NAMESPACE'.
+  read are attributes, 2 in all: 'd', 'm_index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate
-    *qfdb, qsizetype idx)': names 'QFormDataBuilderPrivate', which has no
-    cute class yet.
   - Qt's 'QFormDataPartBuilder::~QFormDataPartBuilder()': the destructor:
     Python removes its C++ QFormDataPartBuilder by it, and has no other use
     for it.
-  - Qt's 'reads the data member QFormDataBuilderPrivate *
-    QFormDataPartBuilder::d': gives 'QFormDataBuilderPrivate', which has no
-    cute class yet.
+  - Qt's 'writes the data member QFormDataBuilderPrivate *
+    QFormDataPartBuilder::d': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -117,6 +114,7 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d = Field()
   m_index = Field()
 
   #  Virtual Variables
@@ -124,6 +122,16 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QFormDataBuilderPrivate *
+    QFormDataPartBuilder::d'.
+    """
+    #  reads the data member QFormDataBuilderPrivate *
+    #      QFormDataPartBuilder::d
+    return self.uglySide.call('ritual_get_20QFormDataPartBuilder1d')
 
   @m_index.GET
   def _getM_index(self) -> int:
@@ -382,6 +390,35 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QFormDataPartBuilder, lambda: Rituals.call(
         'ritual_ZN20QFormDataPartBuilderC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(int, int)
+  @overload(NoneType, int)
+  def __init__(self, qfdb: Optional[int], idx: int) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate
+    *qfdb, qsizetype idx)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qformdatapartbuilder.html#QFormDataPartBuilder
+
+    Parameters
+    ----------
+
+    qfdb : Optional[int]
+      The address of a 'QFormDataBuilderPrivate', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
+
+    idx : int
+      Passed on as it is.
+    """
+    #  QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate
+    #      *qfdb, qsizetype idx)
+    self._noteCreation(QFormDataPartBuilder, lambda: Rituals.call(
+        'ritual_ZN20QFormDataPartBuilderC1EP23QFormDataBuilderPrivatex',
+        qfdb, idx,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

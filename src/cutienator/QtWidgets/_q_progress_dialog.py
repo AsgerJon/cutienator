@@ -51,7 +51,7 @@ class QProgressDialog(QDialog):
   -----------
 
   Every function of Qt's QProgressDialog that has a ritual and that Python
-  can call so far, 32 names in all: 'metaObject', 'tr', 'setLabel',
+  can call so far, 33 names in all: 'metaObject', 'tr', 'd_func', 'setLabel',
   'setCancelButton', 'setBar', 'wasCanceled', 'minimum', 'maximum', 'value',
   'sizeHint', 'labelText', 'minimumDuration', 'setAutoReset', 'autoReset',
   'setAutoClose', 'autoClose', 'open', 'cancel', 'reset', 'setMaximum',
@@ -67,10 +67,9 @@ class QProgressDialog(QDialog):
     own inner workings.
   - Qt's 'int QProgressDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QProgressDialogPrivate *QProgressDialog::d_func()': gives
-    'QProgressDialogPrivate', which has no cute class yet.
   - Qt's 'const QProgressDialogPrivate *QProgressDialog::d_func() const':
-    gives 'QProgressDialogPrivate', which has no cute class yet.
+    takes in Python what 'QProgressDialogPrivate *QProgressDialog::d_func()'
+    takes.
   - Qt's 'QProgressDialog::~QProgressDialog()': the destructor: Python never
     removes a C++ QProgressDialog.
 
@@ -149,6 +148,9 @@ class QProgressDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProgressDialog'
+  #  The signals Qt declares in QProgressDialog, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('canceled',)
 
   #  A C++ QProgressDialog Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -634,6 +636,22 @@ class QProgressDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QProgressDialogPrivate *QProgressDialog::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprogressdialog.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QProgressDialogPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QProgressDialogPrivate *QProgressDialog::d_func()
+    return self.uglySide.call('ritual_ZN15QProgressDialog6d_funcEv')
 
   @overload(QObject, str)
   @overload(QObject, NoneType)

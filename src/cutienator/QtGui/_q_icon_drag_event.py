@@ -27,6 +27,10 @@ class QIconDragEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QIconDragEvent is built on Qt's
   QEvent, and has everything that class has.
 
+  C++ hands a QIconDragEvent around as a copy, so every C++ QIconDragEvent
+  behind a cute one is Python's own: it is removed, by the ritual named in
+  '__delete_ritual__', when the cute object goes.
+
   What exists
   -----------
 
@@ -39,8 +43,8 @@ class QIconDragEvent(QEvent):
 
   - Qt's 'QIconDragEvent &QIconDragEvent::operator=(const QIconDragEvent
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QIconDragEvent::~QIconDragEvent()': the destructor: Python never
-    removes a C++ QIconDragEvent.
+  - Qt's 'QIconDragEvent::~QIconDragEvent()': the destructor: Python removes
+    its C++ QIconDragEvent by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -57,7 +61,8 @@ class QIconDragEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QIconDragEvent.
+  - A function giving a QIconDragEvent back gives a copy the ritual made for
+    Python, in a new cute QIconDragEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -76,6 +81,11 @@ class QIconDragEvent(QEvent):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIconDragEvent'
+
+  #  Qt's '~QIconDragEvent()'. Naming it makes this a value class: Python
+  #  owns every C++ QIconDragEvent behind a cute one, and removes it by this
+  #  ritual.
+  __delete_ritual__ = 'ritual_ZN14QIconDragEventD1Ev'
 
   #  Fallback Variables
 
@@ -121,6 +131,18 @@ class QIconDragEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QIconDragEvent:
+    """
+    Gives a new QIconDragEvent made by Qt's copy constructor: a C++
+    QIconDragEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QIconDragEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QIconDragEvent:
+    """As '__copy__': C++ copies a QIconDragEvent whole."""
+    return QIconDragEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,12 +159,12 @@ class QIconDragEvent(QEvent):
     ----------
 
     a0 : QIconDragEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QIconDragEvent, which stays
+      Python's own.
     """
     #  QIconDragEvent::QIconDragEvent(const QIconDragEvent &a0)
     self._noteCreation(QIconDragEvent, lambda: Rituals.call(
-        'ritual_ZN14QIconDragEventC1ERKS_', self._addressOf(a0),
+        'ritual_ZN14QIconDragEventC1ERKS_', self._valueOf(a0),
     ))
 
   @overload()

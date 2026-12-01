@@ -20,11 +20,28 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QHttpServerResponder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QByteArray, QIODevice
+  from ..QtNetwork import QHttpHeaders
+  from . import QHttpServerStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QHttpHeaders = WAIT['QHttpHeaders']
+  QHttpServerStream = WAIT['QHttpServerStream']
+  QIODevice = WAIT['QIODevice']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
@@ -32,19 +49,27 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QHttpServerResponderPrivate: a plain Python object
   standing in front of one C++ QHttpServerResponderPrivate.
 
+  C++ hands a QHttpServerResponderPrivate around as a copy, so every C++
+  QHttpServerResponderPrivate behind a cute one is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes.
+
   What exists
   -----------
 
   Every function of Qt's QHttpServerResponderPrivate that has a ritual and
-  that Python can call so far, 1 name in all: 'cancel'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QHttpServerResponderPrivate that Python can read are attributes, 1 in all:
-  'm_streamId'; see the section 'NAMESPACE'.
+  that Python can call so far, 5 names in all: 'write', 'writeBeginChunked',
+  'writeChunk', 'writeEndChunked', 'cancel'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QHttpServerResponderPrivate
+  that Python can read are attributes, 1 in all: 'm_streamId'; see the
+  section 'NAMESPACE'.
 
-  What has no ritual
-  ------------------
+  What has a ritual and is left out, and why
+  ------------------------------------------
 
-  8 of the 10 functions Qt declares: 8 leans on 'QHttpServerStream.
+  - Qt's 'QHttpServerResponderPrivate::~QHttpServerResponderPrivate()': the
+    destructor: Python removes its C++ QHttpServerResponderPrivate by it, and
+    has no other use for it.
 
   What to expect
   --------------
@@ -56,10 +81,8 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QHttpServerResponderPrivate.
-  - Each name of Qt's QHttpServerResponderPrivate that has no cute function
-    yet, 'write', 'writeBeginChunked', 'writeChunk', 'writeEndChunked', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - A function giving a QHttpServerResponderPrivate back gives a copy the
+    ritual made for Python, in a new cute QHttpServerResponderPrivate.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -73,6 +96,18 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerResponderPrivate'
+
+  #  What C++ makes a QHttpServerResponderPrivate of, unasked, where a
+  #  QHttpServerResponderPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QHttpServerResponderPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QHttpServerStream',)
+
+  #  Qt's '~QHttpServerResponderPrivate()'. Naming it makes this a value
+  #  class: Python owns every C++ QHttpServerResponderPrivate behind a cute
+  #  one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN27QHttpServerResponderPrivateD1Ev'
 
   #  Fallback Variables
 
@@ -128,9 +163,46 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpServerResponderPrivate:
+    """
+    Gives a new QHttpServerResponderPrivate made by Qt's copy constructor: a
+    C++ QHttpServerResponderPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QHttpServerResponderPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerResponderPrivate:
+    """As '__copy__': C++ copies a QHttpServerResponderPrivate whole."""
+    return QHttpServerResponderPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QHttpServerStream)
+  @overload(NoneType)
+  def __init__(self, stream: Optional[QHttpServerStream]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerResponderPrivate::QHttpServerResponderPrivate(
+    QHttpServerStream *stream)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html
+
+    Parameters
+    ----------
+
+    stream : Optional[QHttpServerStream]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QHttpServerResponderPrivate::QHttpServerResponderPrivate(
+    #      QHttpServerStream *stream)
+    self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.call(
+        'ritual_ZN27QHttpServerResponderPrivateC1EP17QHttpServerStream',
+        self._addressOf(stream),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerResponderPrivate) -> None:
@@ -176,6 +248,189 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QByteArray, QHttpHeaders, QHttpServerResponder.StatusCode)
+  def write(
+      self,
+      body: QByteArray,
+      headers: QHttpHeaders,
+      status: QHttpServerResponder.StatusCode,
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponderPrivate::write(const QByteArray
+    &body, const QHttpHeaders &headers, QHttpServerResponder::StatusCode
+    status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html#write
+
+    Parameters
+    ----------
+
+    body : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    headers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+
+    status : QHttpServerResponder.StatusCode
+      Passed on as its number.
+    """
+    #  void QHttpServerResponderPrivate::write(const QByteArray &body, const
+    #      QHttpHeaders &headers, QHttpServerResponder::StatusCode status)
+    self.uglySide.call(
+        'ritual_ZN27QHttpServerResponderPrivate5writeERK10QByteArrayRK12QHt'
+        'tpHeadersN20QHttpServerResponder10StatusCodeE',
+        self._valueOf(body), self._valueOf(headers), status.value,
+    )
+
+  @overload(QHttpServerResponder.StatusCode)
+  def write(self, status: QHttpServerResponder.StatusCode) -> None:
+    """
+    Calls Qt's 'void
+    QHttpServerResponderPrivate::write(QHttpServerResponder::StatusCode
+    status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html#write
+
+    Parameters
+    ----------
+
+    status : QHttpServerResponder.StatusCode
+      Passed on as its number.
+    """
+    #  void QHttpServerResponderPrivate::write(QHttpServerResponder::
+    #      StatusCode status)
+    self.uglySide.call(
+        'ritual_ZN27QHttpServerResponderPrivate5writeEN20QHttpServerRespond'
+        'er10StatusCodeE',
+        status.value,
+    )
+
+  @overload(QIODevice, QHttpHeaders, QHttpServerResponder.StatusCode)
+  @overload(NoneType, QHttpHeaders, QHttpServerResponder.StatusCode)
+  def write(
+      self,
+      data: Optional[QIODevice],
+      headers: QHttpHeaders,
+      status: QHttpServerResponder.StatusCode,
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponderPrivate::write(QIODevice *data,
+    const QHttpHeaders &headers, QHttpServerResponder::StatusCode status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html#write
+
+    Parameters
+    ----------
+
+    data : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    headers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+
+    status : QHttpServerResponder.StatusCode
+      Passed on as its number.
+    """
+    #  void QHttpServerResponderPrivate::write(QIODevice *data, const
+    #      QHttpHeaders &headers, QHttpServerResponder::StatusCode status)
+    self.uglySide.call(
+        'ritual_ZN27QHttpServerResponderPrivate5writeEP9QIODeviceRK12QHttpH'
+        'eadersN20QHttpServerResponder10StatusCodeE',
+        self._addressOf(data), self._valueOf(headers), status.value,
+    )
+
+  @overload(QHttpHeaders, QHttpServerResponder.StatusCode)
+  def writeBeginChunked(
+      self,
+      headers: QHttpHeaders,
+      status: QHttpServerResponder.StatusCode,
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponderPrivate::writeBeginChunked(const
+    QHttpHeaders &headers, QHttpServerResponder::StatusCode status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html#writeBeginChunked
+
+    Parameters
+    ----------
+
+    headers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+
+    status : QHttpServerResponder.StatusCode
+      Passed on as its number.
+    """
+    #  void QHttpServerResponderPrivate::writeBeginChunked(const QHttpHeaders
+    #      &headers, QHttpServerResponder::StatusCode status)
+    self.uglySide.call(
+        'ritual_ZN27QHttpServerResponderPrivate17writeBeginChunkedERK12QHtt'
+        'pHeadersN20QHttpServerResponder10StatusCodeE',
+        self._valueOf(headers), status.value,
+    )
+
+  @overload(QByteArray)
+  def writeChunk(self, body: QByteArray) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponderPrivate::writeChunk(const QByteArray
+    &body)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html#writeChunk
+
+    Parameters
+    ----------
+
+    body : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QHttpServerResponderPrivate::writeChunk(const QByteArray &body)
+    self.uglySide.call(
+        'ritual_ZN27QHttpServerResponderPrivate10writeChunkERK10QByteArray',
+        self._valueOf(body),
+    )
+
+  @overload(QByteArray, QHttpHeaders)
+  def writeEndChunked(
+      self,
+      data: QByteArray,
+      trailers: QHttpHeaders,
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponderPrivate::writeEndChunked(const
+    QByteArray &data, const QHttpHeaders &trailers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html#writeEndChunked
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    trailers : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+    """
+    #  void QHttpServerResponderPrivate::writeEndChunked(const QByteArray
+    #      &data, const QHttpHeaders &trailers)
+    self.uglySide.call(
+        'ritual_ZN27QHttpServerResponderPrivate15writeEndChunkedERK10QByteA'
+        'rrayRK12QHttpHeaders',
+        self._valueOf(data), self._valueOf(trailers),
+    )
+
   def cancel(self) -> None:
     """
     Calls Qt's 'void QHttpServerResponderPrivate::cancel()'.
@@ -185,87 +440,3 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerResponderPrivate::cancel()
     self.uglySide.call('ritual_ZN27QHttpServerResponderPrivate6cancelEv')
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    - Qt's 'void QHttpServerResponderPrivate::write(const QByteArray &body,
-      const QHttpHeaders &headers, QHttpServerResponder::StatusCode status)':
-      leans on 'QHttpServerStream::staticMetaObject', which Qt's source does
-      not mark for use from outside Qt and has no code for that could be
-      taken.
-    - Qt's 'void
-      QHttpServerResponderPrivate::write(QHttpServerResponder::StatusCode
-      status)': leans on 'QHttpServerStream::staticMetaObject', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
-    - Qt's 'void QHttpServerResponderPrivate::write(QIODevice *data, const
-      QHttpHeaders &headers, QHttpServerResponder::StatusCode status)': leans
-      on 'QHttpServerStream::staticMetaObject', which Qt's source does not
-      mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponderPrivate.write' has no cute function yet. Qt's "
-        "'void QHttpServerResponderPrivate::write(const QByteArray &body, "
-        "const QHttpHeaders &headers, QHttpServerResponder::StatusCode "
-        "status)': leans on 'QHttpServerStream::staticMetaObject', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's 'void "
-        "QHttpServerResponderPrivate::write(QHttpServerResponder::StatusCode"
-        " status)': leans on 'QHttpServerStream::staticMetaObject', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken. Qt's 'void "
-        "QHttpServerResponderPrivate::write(QIODevice *data, const "
-        "QHttpHeaders &headers, QHttpServerResponder::StatusCode status)': "
-        "leans on 'QHttpServerStream::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
-
-  @staticmethod
-  def writeBeginChunked(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerResponderPrivate::writeBeginChunked(const
-    QHttpHeaders &headers, QHttpServerResponder::StatusCode status)': leans
-    on 'QHttpServerStream::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponderPrivate.writeBeginChunked' has no cute "
-        "function yet. Qt's 'void "
-        "QHttpServerResponderPrivate::writeBeginChunked(const QHttpHeaders "
-        "&headers, QHttpServerResponder::StatusCode status)': leans on "
-        "'QHttpServerStream::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def writeChunk(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerResponderPrivate::writeChunk(const QByteArray
-    &body)': leans on 'QHttpServerStream::staticMetaObject', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponderPrivate.writeChunk' has no cute function yet. "
-        "Qt's 'void QHttpServerResponderPrivate::writeChunk(const "
-        "QByteArray &body)': leans on "
-        "'QHttpServerStream::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def writeEndChunked(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerResponderPrivate::writeEndChunked(const QByteArray
-    &data, const QHttpHeaders &trailers)': leans on
-    'QHttpServerStream::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponderPrivate.writeEndChunked' has no cute function "
-        "yet. Qt's 'void QHttpServerResponderPrivate::writeEndChunked(const "
-        "QByteArray &data, const QHttpHeaders &trailers)': leans on "
-        "'QHttpServerStream::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")

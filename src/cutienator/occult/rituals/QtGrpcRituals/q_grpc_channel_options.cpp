@@ -78,9 +78,14 @@ void ritual_ZN19QGrpcChannelOptions4swapERS_(
 //  std::optional<std::chrono::milliseconds>
 //      QGrpcChannelOptions::deadlineTimeout() const
 extern "C" Q_DECL_EXPORT
-std::optional<std::chrono::milliseconds> *ritual_ZNK19QGrpcChannelOptions15deadlineTimeoutEv(
+long long *ritual_ZNK19QGrpcChannelOptions15deadlineTimeoutEv(
     const QGrpcChannelOptions *self) {
-  return new std::optional<std::chrono::milliseconds>(
+  static thread_local long long held;
+  return [](const std::optional<std::chrono::milliseconds> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(given->count());
+    return &held;
+  }(
       self->deadlineTimeout());
 }
 
@@ -175,9 +180,15 @@ QGrpcChannelOptions *ritual_ZN19QGrpcChannelOptions11addMetadataE14QByteArrayVie
 
 //  std::optional<bool> QGrpcChannelOptions::filterServerMetadata() const
 extern "C" Q_DECL_EXPORT
-std::optional<bool> *ritual_ZNK19QGrpcChannelOptions20filterServerMetadataEv(
+bool *ritual_ZNK19QGrpcChannelOptions20filterServerMetadataEv(
     const QGrpcChannelOptions *self) {
-  return new std::optional<bool>(self->filterServerMetadata());
+  static thread_local bool held;
+  return [](const std::optional<bool> &given) -> bool * {
+    if (!given) return nullptr;
+    held = static_cast<bool>(*given);
+    return &held;
+  }(
+      self->filterServerMetadata());
 }
 
 //  QGrpcChannelOptions &QGrpcChannelOptions::setFilterServerMetadata(bool
@@ -192,9 +203,15 @@ QGrpcChannelOptions *ritual_ZN19QGrpcChannelOptions23setFilterServerMetadataEb(
 //  std::optional<quint64> QGrpcChannelOptions::maximumReceiveMessageSize()
 //      const
 extern "C" Q_DECL_EXPORT
-std::optional<quint64> *ritual_ZNK19QGrpcChannelOptions25maximumReceiveMessageSizeEv(
+unsigned long long *ritual_ZNK19QGrpcChannelOptions25maximumReceiveMessageSizeEv(
     const QGrpcChannelOptions *self) {
-  return new std::optional<quint64>(self->maximumReceiveMessageSize());
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(
+      self->maximumReceiveMessageSize());
 }
 
 //  QGrpcChannelOptions
@@ -209,9 +226,14 @@ QGrpcChannelOptions *ritual_ZN19QGrpcChannelOptions28setMaximumReceiveMessageSiz
 //  std::optional<QtGrpc::CompressionAlgorithm>
 //      QGrpcChannelOptions::requestCompression() const
 extern "C" Q_DECL_EXPORT
-std::optional<QtGrpc::CompressionAlgorithm> *ritual_ZNK19QGrpcChannelOptions18requestCompressionEv(
+long long *ritual_ZNK19QGrpcChannelOptions18requestCompressionEv(
     const QGrpcChannelOptions *self) {
-  return new std::optional<QtGrpc::CompressionAlgorithm>(
+  static thread_local long long held;
+  return [](const std::optional<QtGrpc::CompressionAlgorithm> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
       self->requestCompression());
 }
 
@@ -272,9 +294,12 @@ QGrpcChannelOptions *ritual_ZN19QGrpcChannelOptions22setSerializationFormatERK24
 //  std::optional<QSslConfiguration> QGrpcChannelOptions::sslConfiguration()
 //      const
 extern "C" Q_DECL_EXPORT
-std::optional<QSslConfiguration> *ritual_ZNK19QGrpcChannelOptions16sslConfigurationEv(
+QSslConfiguration *ritual_ZNK19QGrpcChannelOptions16sslConfigurationEv(
     const QGrpcChannelOptions *self) {
-  return new std::optional<QSslConfiguration>(self->sslConfiguration());
+  return [](std::optional<QSslConfiguration> given) -> QSslConfiguration * {
+    return given ? new QSslConfiguration(std::move(*given)) : nullptr;
+  }(
+      self->sslConfiguration());
 }
 #endif  // QT_CONFIG(ssl)
 

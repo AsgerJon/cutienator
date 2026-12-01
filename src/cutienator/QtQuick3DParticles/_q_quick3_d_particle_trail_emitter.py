@@ -147,6 +147,9 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleTrailEmitter'
+  #  The signals Qt declares in QQuick3DParticleTrailEmitter, by name;
+  #  'MetaCute' makes each a 'Signal'.
+  __qt_signals__ = ('followChanged',)
 
   #  What C++ makes a QQuick3DParticleTrailEmitter of, unasked, where a
   #  QQuick3DParticleTrailEmitter is taken: the one argument of each

@@ -19,12 +19,23 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QDir
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDir = WAIT['QDir']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
@@ -40,17 +51,14 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGIblBaker that has a ritual and that Python can
-  call so far, 2 names in all: 'inputExtensions', 'outputExtension'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGIblBaker that Python can read are attributes, 1 in all:
+  call so far, 3 names in all: 'inputExtensions', 'outputExtension',
+  'import_'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QSSGIblBaker that Python can read are attributes, 1 in all:
   'm_generatedFiles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QString QSSGIblBaker::import(const QString &sourceFile, const
-    QDir &savePath, QStringList *generatedFiles)': names 'QStringList', which
-    has no cute class yet.
   - Qt's 'QSSGIblBaker::~QSSGIblBaker()': the destructor: Python removes its
     C++ QSSGIblBaker by it, and has no other use for it.
 
@@ -71,9 +79,6 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGIblBaker back gives a copy the ritual made for
     Python, in a new cute QSSGIblBaker.
-  - Each name of Qt's QSSGIblBaker that has no cute function yet, 'import_',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,15 +257,42 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def import_(*__, **_) -> Never:
+  @overload(str, QDir, int)
+  @overload(str, QDir, NoneType)
+  def import_(
+      self,
+      sourceFile: str,
+      savePath: QDir,
+      generatedFiles: Optional[int],
+  ) -> str:
     """
-    Qt's 'const QString QSSGIblBaker::import(const QString &sourceFile, const
-    QDir &savePath, QStringList *generatedFiles)': names 'QStringList', which
-    has no cute class yet.
+    Calls Qt's 'const QString QSSGIblBaker::import(const QString &sourceFile,
+    const QDir &savePath, QStringList *generatedFiles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgiblbaker.html#import
+
+    Parameters
+    ----------
+
+    sourceFile : str
+      Passed on as it is: a QString is made of it for the call.
+
+    savePath : QDir
+      Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
+
+    generatedFiles : Optional[int]
+      The address of a 'QStringList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
     """
-    raise NotImplementedError(
-        "'QSSGIblBaker.import_' has no cute function yet. Qt's 'const "
-        "QString QSSGIblBaker::import(const QString &sourceFile, const QDir "
-        "&savePath, QStringList *generatedFiles)': names 'QStringList', "
-        "which has no cute class yet.")
+    #  const QString QSSGIblBaker::import(const QString &sourceFile, const
+    #      QDir &savePath, QStringList *generatedFiles)
+    return self.uglySide.call(
+        'ritual_ZN12QSSGIblBaker6importERK7QStringRK4QDirP5QListIS0_E',
+        sourceFile, self._valueOf(savePath), generatedFiles,
+    )

@@ -158,6 +158,9 @@ class QQuick3DParticleShape(QQuick3DParticleAbstractShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleShape'
+  #  The signals Qt declares in QQuick3DParticleShape, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = ('fillChanged', 'typeChanged', 'extentsChanged')
 
   #  What C++ makes a QQuick3DParticleShape of, unasked, where a
   #  QQuick3DParticleShape is taken: the one argument of each constructor Qt

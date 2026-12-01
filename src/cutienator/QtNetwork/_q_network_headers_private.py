@@ -12,6 +12,7 @@ QNetworkHeadersPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,19 +23,23 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
+from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QByteArrayView, QDateTime
+  from ..QtCore import QByteArray, QByteArrayView, QDateTime, QVariant
   from . import QHttpHeaders, QNetworkCookie
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QDateTime = WAIT['QDateTime']
+  QHttpHeaders = WAIT['QHttpHeaders']
   QNetworkCookie = WAIT['QNetworkCookie']
+  QVariant = WAIT['QVariant']
 
 
 class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
@@ -50,11 +55,13 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkHeadersPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'rawHeadersKeys', 'rawHeader',
-  'headers', 'clearHeaders', 'fromHttpDate', 'toHttpDate', 'fromCookieList',
-  'invalidateHeaderCache'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QNetworkHeadersPrivate that Python can
-  read are attributes, 1 in all: 'httpHeaders'; see the section 'NAMESPACE'.
+  Python can call so far, 14 names in all: 'rawHeadersKeys', 'rawHeader',
+  'setRawHeader', 'setCookedHeader', 'headers', 'setHeaders', 'clearHeaders',
+  'fromHttpDate', 'toHttpDate', 'toInt', 'fromCookieList',
+  'invalidateHeaderCache', 'setCookedFromHttp', 'parseAndSetHeader'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QNetworkHeadersPrivate that Python can read are attributes, 1 in all:
+  'httpHeaders'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +69,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const RawHeadersList &QNetworkHeadersPrivate::allRawHeaders()
     const': gives 'QList<std::pair<QByteArray, QByteArray>>', which has no
     cute class yet.
-  - Qt's 'std::optional<qint64> QNetworkHeadersPrivate::toInt(QByteArrayView
-    value)': gives a type Python has no way to take yet.
+  - Qt's 'void QNetworkHeadersPrivate::setHeaders(QHttpHeaders
+    &&newHeaders)': takes a type Python has no way to hand over yet.
   - Qt's 'std::optional<NetworkCookieList>
     QNetworkHeadersPrivate::toSetCookieList(const QList<QByteArray>
     &values)': gives a type Python has no way to take yet.
@@ -82,9 +89,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 25 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 3 leans on
-  'QNetworkHeadersPrivate.
+  1 of the 25 functions Qt declares: 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -99,10 +105,9 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QNetworkHeadersPrivate back gives a copy the ritual
     made for Python, in a new cute QNetworkHeadersPrivate.
   - Each name of Qt's QNetworkHeadersPrivate that has no cute function yet,
-    'allRawHeaders', 'fromHttpToRaw', 'fromRawToHttp', 'parseAndSetHeader',
-    'setCookedFromHttp', 'setCookedHeader', 'setHeader', 'setHeaders',
-    'setRawHeader', 'toCookieList', 'toInt', 'toSetCookieList', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'allRawHeaders', 'fromHttpToRaw', 'fromRawToHttp', 'setHeader',
+    'toCookieList', 'toSetCookieList', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +175,39 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(QByteArrayView)
+  def toInt(value: QByteArrayView) -> Optional[int]:
+    """
+    Calls Qt's 'std::optional<qint64>
+    QNetworkHeadersPrivate::toInt(QByteArrayView value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkheadersprivate.html#toInt
+
+    Parameters
+    ----------
+
+    value : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[int]
+      What Qt gave back. None where Qt gave back none.
+    """
+    #  std::optional<qint64> QNetworkHeadersPrivate::toInt(QByteArrayView
+    #      value)
+    address = Rituals.call(
+        'ritual_ZN22QNetworkHeadersPrivate5toIntE14QByteArrayView',
+        CuteMixin._valueOf(value),
+    )
+    if address is None:
+      return None
+    found = ctypes.c_longlong.from_address(address).value
+    return found
 
   @staticmethod
   @overload(QList[QNetworkCookie])
@@ -348,6 +386,116 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
+  @overload(QByteArray, QByteArray)
+  def setRawHeader(self, key: QByteArray, value: QByteArray) -> None:
+    """
+    Calls Qt's 'void QNetworkHeadersPrivate::setRawHeader(const QByteArray
+    &key, const QByteArray &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#setRawHeader
+
+    Parameters
+    ----------
+
+    key : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    value : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QNetworkHeadersPrivate::setRawHeader(const QByteArray &key, const
+    #      QByteArray &value)
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_ZN22QNetworkHeadersPrivate12setRawHeaderERK10QByteArrayS2_',
+        self._valueOf(key), self._valueOf(value),
+    )
+
+  @overload(QNetworkRequest.KnownHeaders, QVariant)
+  def setCookedHeader(
+      self,
+      header: QNetworkRequest.KnownHeaders,
+      value: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkHeadersPrivate::setCookedHeader(QNetworkRequest::KnownHeaders
+    header, const QVariant &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#setCookedHeader
+
+    Parameters
+    ----------
+
+    header : QNetworkRequest.KnownHeaders
+      Passed on as its number.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QNetworkHeadersPrivate::setCookedHeader(QNetworkRequest::
+    #      KnownHeaders header, const QVariant &value)
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_ZN22QNetworkHeadersPrivate15setCookedHeaderEN15QNetworkRequ'
+        'est12KnownHeadersERK8QVariant',
+        header.value, self._valueOf(value),
+    )
+
+  @overload(QHttpHeaders)
+  def setHeaders(self, newHeaders: QHttpHeaders) -> None:
+    """
+    Calls Qt's 'void QNetworkHeadersPrivate::setHeaders(const QHttpHeaders
+    &newHeaders)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#setHeaders
+
+    Parameters
+    ----------
+
+    newHeaders : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+    """
+    #  void QNetworkHeadersPrivate::setHeaders(const QHttpHeaders
+    #      &newHeaders)
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_ZN22QNetworkHeadersPrivate10setHeadersERK12QHttpHeaders',
+        self._valueOf(newHeaders),
+    )
+
+  @overload(QHttpHeaders)
+  def setCookedFromHttp(self, newHeaders: QHttpHeaders) -> None:
+    """
+    Calls Qt's 'void QNetworkHeadersPrivate::setCookedFromHttp(const
+    QHttpHeaders &newHeaders)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#setCookedFromHttp
+
+    Parameters
+    ----------
+
+    newHeaders : QHttpHeaders
+      Passed on as a value: Qt reads the C++ QHttpHeaders, which stays
+      Python's own.
+    """
+    #  void QNetworkHeadersPrivate::setCookedFromHttp(const QHttpHeaders
+    #      &newHeaders)
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_ZN22QNetworkHeadersPrivate17setCookedFromHttpERK12QHttpHead'
+        'ers',
+        self._valueOf(newHeaders),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,6 +605,72 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QNetworkHeadersPrivate21invalidateHeaderCacheEv',
     )
 
+  @overload(QByteArrayView, QByteArrayView)
+  def parseAndSetHeader(
+      self,
+      key: QByteArrayView,
+      value: QByteArrayView,
+  ) -> None:
+    """
+    Calls Qt's 'void QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView
+    key, QByteArrayView value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#parseAndSetHeader
+
+    Parameters
+    ----------
+
+    key : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    value : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+    """
+    #  void QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView key,
+    #      QByteArrayView value)
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_ZN22QNetworkHeadersPrivate17parseAndSetHeaderE14QByteArrayV'
+        'iewS0_',
+        self._valueOf(key), self._valueOf(value),
+    )
+
+  @overload(QNetworkRequest.KnownHeaders, QByteArrayView)
+  def parseAndSetHeader(
+      self,
+      key: QNetworkRequest.KnownHeaders,
+      value: QByteArrayView,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkHeadersPrivate::parseAndSetHeader(QNetworkRequest::KnownHeaders
+    key, QByteArrayView value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#parseAndSetHeader
+
+    Parameters
+    ----------
+
+    key : QNetworkRequest.KnownHeaders
+      Passed on as its number.
+
+    value : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+    """
+    #  void QNetworkHeadersPrivate::parseAndSetHeader(QNetworkRequest::
+    #      KnownHeaders key, QByteArrayView value)
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_ZN22QNetworkHeadersPrivate17parseAndSetHeaderEN15QNetworkRe'
+        'quest12KnownHeadersE14QByteArrayView',
+        key.value, self._valueOf(value),
+    )
+
   @staticmethod
   def allRawHeaders(*__, **_) -> Never:
     """
@@ -498,73 +712,13 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
         "yet.")
 
   @staticmethod
-  def parseAndSetHeader(*__, **_) -> Never:
-    """
-    - Qt's 'void QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView
-      key, QByteArrayView value)': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'parseHeaderName'.
-    - Qt's 'void
-      QNetworkHeadersPrivate::parseAndSetHeader(QNetworkRequest::KnownHeaders
-      key, QByteArrayView value)': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'parseHeaderValue'.
-    """
-    raise NotImplementedError(
-        "'QNetworkHeadersPrivate.parseAndSetHeader' has no cute function "
-        "yet. Qt's 'void "
-        "QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView key, "
-        "QByteArrayView value)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'parseHeaderName'. Qt's 'void "
-        "QNetworkHeadersPrivate::parseAndSetHeader(QNetworkRequest::KnownHea"
-        "ders key, QByteArrayView value)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'parseHeaderValue'.")
-
-  @staticmethod
-  def setCookedFromHttp(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkHeadersPrivate::setCookedFromHttp(const QHttpHeaders
-    &newHeaders)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: no matching function for
-    call to 'parseHeaderValue'.
-    """
-    raise NotImplementedError(
-        "'QNetworkHeadersPrivate.setCookedFromHttp' has no cute function "
-        "yet. Qt's 'void QNetworkHeadersPrivate::setCookedFromHttp(const "
-        "QHttpHeaders &newHeaders)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: no "
-        "matching function for call to 'parseHeaderValue'.")
-
-  @staticmethod
-  def setCookedHeader(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QNetworkHeadersPrivate::setCookedHeader(QNetworkRequest::KnownHeaders
-    header, const QVariant &value)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'toWellKnownHeader'; did you mean
-    'QHttpHeaders::WellKnownHeader'?.
-    """
-    raise NotImplementedError(
-        "'QNetworkHeadersPrivate.setCookedHeader' has no cute function yet. "
-        "Qt's 'void "
-        "QNetworkHeadersPrivate::setCookedHeader(QNetworkRequest::KnownHeade"
-        "rs header, const QVariant &value)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'toWellKnownHeader'; did you "
-        "mean 'QHttpHeaders::WellKnownHeader'?.")
-
-  @staticmethod
   def setHeader(*__, **_) -> Never:
     """
     Qt's 'void
     QNetworkHeadersPrivate::setHeader(QHttpHeaders::WellKnownHeader name,
     QByteArrayView value)': Qt's library has no name for it, and its code in
     Qt's source does not compile apart from its file: use of undeclared
-    identifier 'toKnownHeader'; did you mean
-    'QNetworkRequest::KnownHeaders'?.
+    identifier 'toKnownHeader'; did you mean 'toWellKnownHeader'?.
     """
     raise NotImplementedError(
         "'QNetworkHeadersPrivate.setHeader' has no cute function yet. Qt's "
@@ -573,50 +727,7 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
         "name, QByteArrayView value)': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
         "of undeclared identifier 'toKnownHeader'; did you mean "
-        "'QNetworkRequest::KnownHeaders'?.")
-
-  @staticmethod
-  def setHeaders(*__, **_) -> Never:
-    """
-    - Qt's 'void QNetworkHeadersPrivate::setHeaders(const QHttpHeaders
-      &newHeaders)': leans on
-      'QNetworkHeadersPrivate::setCookedFromHttp(QHttpHeaders const&)', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
-    - Qt's 'void QNetworkHeadersPrivate::setHeaders(QHttpHeaders
-      &&newHeaders)': leans on
-      'QNetworkHeadersPrivate::setCookedFromHttp(QHttpHeaders const&)', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
-    """
-    raise NotImplementedError(
-        "'QNetworkHeadersPrivate.setHeaders' has no cute function yet. Qt's "
-        "'void QNetworkHeadersPrivate::setHeaders(const QHttpHeaders "
-        "&newHeaders)': leans on "
-        "'QNetworkHeadersPrivate::setCookedFromHttp(QHttpHeaders const&)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's 'void "
-        "QNetworkHeadersPrivate::setHeaders(QHttpHeaders &&newHeaders)': "
-        "leans on 'QNetworkHeadersPrivate::setCookedFromHttp(QHttpHeaders "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
-  def setRawHeader(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkHeadersPrivate::setRawHeader(const QByteArray &key,
-    const QByteArray &value)': leans on
-    'QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView,
-    QByteArrayView)', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QNetworkHeadersPrivate.setRawHeader' has no cute function yet. "
-        "Qt's 'void QNetworkHeadersPrivate::setRawHeader(const QByteArray "
-        "&key, const QByteArray &value)': leans on "
-        "'QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView, "
-        "QByteArrayView)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'toWellKnownHeader'?.")
 
   @staticmethod
   def toCookieList(*__, **_) -> Never:
@@ -630,18 +741,6 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
         "Qt's 'std::optional<NetworkCookieList> "
         "QNetworkHeadersPrivate::toCookieList(const QList<QByteArray> "
         "&values)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<qint64> QNetworkHeadersPrivate::toInt(QByteArrayView
-    value)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkHeadersPrivate.toInt' has no cute function yet. Qt's "
-        "'std::optional<qint64> "
-        "QNetworkHeadersPrivate::toInt(QByteArrayView value)': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def toSetCookieList(*__, **_) -> Never:

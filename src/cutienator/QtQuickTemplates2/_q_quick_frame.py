@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtGui import QAccessible
 from ..QtQuick import QQuickItem
@@ -26,6 +26,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from . import QQuickFramePrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickFramePrivate = WAIT['QQuickFramePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,8 +50,8 @@ class QQuickFrame(QQuickPane):
   -----------
 
   Every function of Qt's QQuickFrame that has a ritual and that Python can
-  call so far, 3 names in all: 'metaObject', 'tr', 'accessibleRole'. It can
-  be made from Python, in 1 way; see '__init__'.
+  call so far, 4 names in all: 'metaObject', 'tr', 'accessibleRole',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +60,8 @@ class QQuickFrame(QQuickPane):
     inner workings.
   - Qt's 'int QQuickFrame::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickFrame::QQuickFrame(QQuickFramePrivate &dd, QQuickItem
-    *parent)': names 'QQuickFramePrivate', which has no cute class yet.
-  - Qt's 'QQuickFramePrivate *QQuickFrame::d_func()': gives
-    'QQuickFramePrivate', which has no cute class yet.
-  - Qt's 'const QQuickFramePrivate *QQuickFrame::d_func() const': gives
-    'QQuickFramePrivate', which has no cute class yet.
+  - Qt's 'const QQuickFramePrivate *QQuickFrame::d_func() const': takes in
+    Python what 'QQuickFramePrivate *QQuickFrame::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -225,6 +227,37 @@ class QQuickFrame(QQuickPane):
         'ritual_ZN11QQuickFrameC1EP10QQuickItem', self._addressOf(parent),
     ))
 
+  @overload(QQuickFramePrivate, QQuickItem)
+  @overload(QQuickFramePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickFramePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFrame::QQuickFrame(QQuickFramePrivate &dd, QQuickItem *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickframe.html#QQuickFrame
+
+    Parameters
+    ----------
+
+    dd : QQuickFramePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickFrame::QQuickFrame(QQuickFramePrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickFrame, lambda: Rituals.call(
+        'ritual_ZN11QQuickFrameC1ER18QQuickFramePrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,3 +277,21 @@ class QQuickFrame(QQuickPane):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[QQuickFramePrivate]:
+    """
+    Calls Qt's 'QQuickFramePrivate *QQuickFrame::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickframe.html#d_func
+
+    Returns
+    -------
+
+    Optional[QQuickFramePrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickFramePrivate *QQuickFrame::d_func()
+    address = self.uglySide.call('ritual_ZN11QQuickFrame6d_funcEv')
+    from . import QQuickFramePrivate
+    return QQuickFramePrivate._cuteAt(address)

@@ -19,39 +19,36 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 
-class UiVersionSpecifier(CuteMixin, metaclass=MetaCute):
+class UiVersionSpecifier(QQmlJS.AST.Node):
   """
   The cute side of Qt's QQmlJS::AST::UiVersionSpecifier: a plain Python
   object standing in front of one C++ QQmlJS::AST::UiVersionSpecifier.
+
+  It is built on the cute 'QQmlJS::AST::Node', as Qt's
+  QQmlJS::AST::UiVersionSpecifier is built on Qt's QQmlJS::AST::Node, and has
+  everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QQmlJS::AST::UiVersionSpecifier that has a ritual
-  and that Python can call so far, 2 names in all: 'firstSourceLocation',
-  'lastSourceLocation'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QQmlJS::AST::UiVersionSpecifier that
-  Python can read are attributes, 3 in all: 'version', 'majorToken',
-  'minorToken'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QQmlJS::AST::UiVersionSpecifier::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+  and that Python can call so far, 3 names in all: 'accept0',
+  'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiVersionSpecifier that Python can read are attributes, 3 in
+  all: 'version', 'majorToken', 'minorToken'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -64,9 +61,6 @@ class UiVersionSpecifier(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::UiVersionSpecifier.
-  - Each name of Qt's QQmlJS::AST::UiVersionSpecifier that has no cute
-    function yet, 'accept0', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,15 +353,29 @@ class UiVersionSpecifier(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def accept0(*__, **_) -> Never:
+  @overload(WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType)
+  def accept0(self, visitor: Optional[QQmlJS.AST.BaseVisitor]) -> None:
     """
-    Qt's 'void QQmlJS::AST::UiVersionSpecifier::accept0(BaseVisitor
-    *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
-    yet.
+    Calls Qt's 'void QQmlJS::AST::UiVersionSpecifier::accept0(BaseVisitor
+    *visitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-uiversionspecifier.html#accept0
+
+    Parameters
+    ----------
+
+    visitor : Optional[QQmlJS.AST.BaseVisitor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQmlJS.AST.UiVersionSpecifier.accept0' has no cute function yet. "
-        "Qt's 'void QQmlJS::AST::UiVersionSpecifier::accept0(BaseVisitor "
-        "*visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute "
-        "class yet.")
+    #  void QQmlJS::AST::UiVersionSpecifier::accept0(BaseVisitor *visitor)
+    ritual = (
+        'ritual_ZN6QQmlJS3AST18UiVersionSpecifier7accept0EPNS0_11BaseVisito'
+        'rE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN6QQmlJS3AST18UiVersionSpecifier7accept0EPNS0_11Base'
+          'VisitorE')
+    self.uglySide.call(ritual, self._addressOf(visitor))

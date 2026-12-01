@@ -76,6 +76,31 @@
       "address",
       "long long",
       "address"
+    ],
+    "ritual_ZN32QSequentialAnimationGroupPrivateC1Ev": ["address"],
+    "ritual_ZN32QSequentialAnimationGroupPrivate36_qt_property_currentAnimation_offsetEv": [
+      "size_t"
+    ],
+    "ritual_get_32QSequentialAnimationGroupPrivate21currentAnimationIndex": [
+      "int", "address"
+    ],
+    "ritual_set_32QSequentialAnimationGroupPrivate21currentAnimationIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QSequentialAnimationGroupPrivate14actualDuration": [
+      "address", "address"
+    ],
+    "ritual_set_32QSequentialAnimationGroupPrivate14actualDuration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSequentialAnimationGroupPrivate8lastLoop": [
+      "int", "address"
+    ],
+    "ritual_set_32QSequentialAnimationGroupPrivate8lastLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_own_ZN32QSequentialAnimationGroupPrivate16animationRemovedExP18QAbstractAnimation": [
+      "nothing", "address", "long long", "address"
     ]
   }
 }

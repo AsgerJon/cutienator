@@ -55,8 +55,8 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   Python can call so far, 9 names in all: 'size', 'isActive', 'name',
   'setSize', 'recycle', 'initList', 'kill', 'newDatum', 'prepareRecycler'. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QQuickParticleGroupData that Python can read are attributes, 6 in all:
-  'index', 'data', 'dataHeap', 'm_size', 'm_system',
+  Qt's QQuickParticleGroupData that Python can read are attributes, 7 in all:
+  'index', 'data', 'freeList', 'dataHeap', 'm_size', 'm_system',
   'm_latestAliveParticles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -79,6 +79,343 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickParticleGroupData back gives a copy the ritual
     made for Python, in a new cute QQuickParticleGroupData.
   """
+
+  #  The classes Qt writes inside QQuickParticleGroupData, each a class in
+  #  here as in C++.
+
+  class FreeList(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QQuickParticleGroupData::FreeList: a plain Python
+    object standing in front of one C++ QQuickParticleGroupData::FreeList.
+
+    C++ hands a QQuickParticleGroupData::FreeList around as a copy, so every
+    C++ QQuickParticleGroupData::FreeList behind a cute one is Python's own:
+    it is removed, by the ritual named in '__delete_ritual__', when the cute
+    object goes.
+
+    What exists
+    -----------
+
+    Every function of Qt's QQuickParticleGroupData::FreeList that has a
+    ritual and that Python can call so far, 5 names in all: 'resize', 'free',
+    'count', 'hasUnusedEntries', 'alloc'. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's
+    QQuickParticleGroupData::FreeList that Python can read are attributes, 3
+    in all: 'isUnused', 'firstUnused', 'allocated'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'QQuickParticleGroupData::FreeList::~FreeList()': the destructor:
+      Python removes its C++ QQuickParticleGroupData::FreeList by it, and has
+      no other use for it.
+
+    What to expect
+    --------------
+
+    - The C++ QQuickParticleGroupData::FreeList is created at the first use,
+      not by 'QQuickParticleGroupData::FreeList(...)'.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - None is taken wherever Qt takes an object by its address, or text as C
+      has it, and is passed on as nothing. Whether Qt can do with nothing
+      there is as in C++.
+    - A function giving a QQuickParticleGroupData::FreeList back gives a copy
+      the ritual made for Python, in a new cute
+      QQuickParticleGroupData::FreeList.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QQuickParticleGroupData::FreeList'
+
+    #  Qt's '~QQuickParticleGroupData::FreeList()'. Naming it makes this a
+    #  value class: Python owns every C++ QQuickParticleGroupData::FreeList
+    #  behind a cute one, and removes it by this ritual.
+    __delete_ritual__ = 'ritual_ZN23QQuickParticleGroupData8FreeListD1Ev'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QQuickParticleGroupData::FreeList, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    isUnused = Field()
+    firstUnused = Field()
+    allocated = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @isUnused.GET
+    def _getIsUnused(self) -> QV4.BitVector:
+      """
+      Reads Qt's data member 'QV4::BitVector
+      QQuickParticleGroupData::FreeList::isUnused' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickParticleGroupData::FreeList. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QV4::BitVector
+      #      QQuickParticleGroupData::FreeList::isUnused
+      address = self.uglySide.call(
+          'ritual_get_23QQuickParticleGroupData8FreeList8isUnused',
+      )
+      return QV4.BitVector._cuteInside(address, self)
+
+    @firstUnused.GET
+    def _getFirstUnused(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQuickParticleGroupData::FreeList::firstUnused'.
+      """
+      #  reads the data member unsigned int
+      #      QQuickParticleGroupData::FreeList::firstUnused
+      return self.uglySide.call(
+          'ritual_get_23QQuickParticleGroupData8FreeList11firstUnused',
+      )
+
+    @allocated.GET
+    def _getAllocated(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickParticleGroupData::FreeList::allocated'.
+      """
+      #  reads the data member int
+      #      QQuickParticleGroupData::FreeList::allocated
+      return self.uglySide.call(
+          'ritual_get_23QQuickParticleGroupData8FreeList9allocated',
+      )
+
+    def count(self) -> int:
+      """
+      Calls Qt's 'int QQuickParticleGroupData::FreeList::count() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html#count
+      """
+      #  int QQuickParticleGroupData::FreeList::count() const
+      return self.uglySide.call(
+          'ritual_ZNK23QQuickParticleGroupData8FreeList5countEv',
+      )
+
+    def hasUnusedEntries(self) -> bool:
+      """
+      Calls Qt's 'bool QQuickParticleGroupData::FreeList::hasUnusedEntries()
+      const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html
+      """
+      #  bool QQuickParticleGroupData::FreeList::hasUnusedEntries() const
+      return self.uglySide.call(
+          'ritual_ZNK23QQuickParticleGroupData8FreeList16hasUnusedEntriesEv',
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @isUnused.SET
+    def _setIsUnused(self, value: QV4.BitVector) -> None:
+      """
+      Writes Qt's data member 'QV4::BitVector
+      QQuickParticleGroupData::FreeList::isUnused'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QV4.BitVector):
+        raise TypeException('isUnused', value, QV4.BitVector)
+      #  writes the data member QV4::BitVector
+      #      QQuickParticleGroupData::FreeList::isUnused
+      self.uglySide.call(
+          'ritual_set_23QQuickParticleGroupData8FreeList8isUnused',
+          self._valueOf(value),
+      )
+
+    @firstUnused.SET
+    def _setFirstUnused(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQuickParticleGroupData::FreeList::firstUnused'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('firstUnused', value, int)
+      #  writes the data member unsigned int
+      #      QQuickParticleGroupData::FreeList::firstUnused
+      self.uglySide.call(
+          'ritual_set_23QQuickParticleGroupData8FreeList11firstUnused',
+          value,
+      )
+
+    @allocated.SET
+    def _setAllocated(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickParticleGroupData::FreeList::allocated'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('allocated', value, int)
+      #  writes the data member int
+      #      QQuickParticleGroupData::FreeList::allocated
+      self.uglySide.call(
+          'ritual_set_23QQuickParticleGroupData8FreeList9allocated', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FreeList:
+      """
+      Gives a new QQuickParticleGroupData::FreeList made by Qt's copy
+      constructor: a C++ QQuickParticleGroupData::FreeList of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickParticleGroupData.FreeList(self)
+
+    def __deepcopy__(self, memo: dict) -> FreeList:
+      """As '__copy__': C++ copies a QQuickParticleGroupData::FreeList whole."""
+      return QQuickParticleGroupData.FreeList(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickParticleGroupData::FreeList::FreeList()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html#FreeList
+      """
+      #  QQuickParticleGroupData::FreeList::FreeList()
+      self._noteCreation(
+          QQuickParticleGroupData.FreeList, lambda: Rituals.call(
+              'ritual_ZN23QQuickParticleGroupData8FreeListC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickParticleGroupData.FreeList) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickParticleGroupData::FreeList::FreeList(const
+      QQuickParticleGroupData::FreeList &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html#FreeList
+
+      Parameters
+      ----------
+
+      other : QQuickParticleGroupData.FreeList
+        Passed on as a value: Qt reads the C++
+        QQuickParticleGroupData::FreeList, which stays Python's own.
+      """
+      #  QQuickParticleGroupData::FreeList::FreeList(const
+      #      QQuickParticleGroupData::FreeList &other)
+      self._noteCreation(
+          QQuickParticleGroupData.FreeList, lambda: Rituals.call(
+              'ritual_ZN23QQuickParticleGroupData8FreeListC1ERKS0_',
+              self._valueOf(other),
+          ))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def resize(self, newSize: int) -> None:
+      """
+      Calls Qt's 'void QQuickParticleGroupData::FreeList::resize(int
+      newSize)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html#resize
+
+      Parameters
+      ----------
+
+      newSize : int
+        Passed on as it is.
+      """
+      #  void QQuickParticleGroupData::FreeList::resize(int newSize)
+      self.uglySide.call(
+          'ritual_ZN23QQuickParticleGroupData8FreeList6resizeEi', newSize,
+      )
+
+    @overload(int)
+    def free(self, index: int) -> None:
+      """
+      Calls Qt's 'void QQuickParticleGroupData::FreeList::free(int index)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html#free
+
+      Parameters
+      ----------
+
+      index : int
+        Passed on as it is.
+      """
+      #  void QQuickParticleGroupData::FreeList::free(int index)
+      self.uglySide.call(
+          'ritual_ZN23QQuickParticleGroupData8FreeList4freeEi', index,
+      )
+
+    def alloc(self) -> int:
+      """
+      Calls Qt's 'int QQuickParticleGroupData::FreeList::alloc()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickparticlegroupdata-freelist.html#alloc
+      """
+      #  int QQuickParticleGroupData::FreeList::alloc()
+      return self.uglySide.call(
+          'ritual_ZN23QQuickParticleGroupData8FreeList5allocEv',
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +446,7 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   index = Field()
   data = Field()
+  freeList = Field()
   dataHeap = Field()
   m_size = Field()
   m_system = Field()
@@ -142,6 +480,20 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_23QQuickParticleGroupData4data')
     from . import QQuickParticleData
     return QList[QQuickParticleData]._cuteInside(address, self)
+
+  @freeList.GET
+  def _getFreeList(self) -> FreeList:
+    """
+    Reads Qt's data member 'QQuickParticleGroupData::FreeList
+    QQuickParticleGroupData::freeList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleGroupData. It keeps this object alive while it is held.
+    """
+    #  reads the data member FreeList QQuickParticleGroupData::freeList
+    address = self.uglySide.call(
+        'ritual_get_23QQuickParticleGroupData8freeList',
+    )
+    return QQuickParticleGroupData.FreeList._cuteInside(address, self)
 
   @dataHeap.GET
   def _getDataHeap(self) -> QQuickParticleDataHeap:
@@ -241,6 +593,22 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
     #      QQuickParticleGroupData::data
     self.uglySide.call(
         'ritual_set_23QQuickParticleGroupData4data', self._valueOf(value),
+    )
+
+  @freeList.SET
+  def _setFreeList(self, value: FreeList) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleGroupData::FreeList
+    QQuickParticleGroupData::freeList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickParticleGroupData.FreeList):
+      raise TypeException(
+          'freeList', value, QQuickParticleGroupData.FreeList)
+    #  writes the data member FreeList QQuickParticleGroupData::freeList
+    self.uglySide.call(
+        'ritual_set_23QQuickParticleGroupData8freeList',
+        self._valueOf(value),
     )
 
   @dataHeap.SET

@@ -45,10 +45,10 @@ class QPlaceSearchReply(QPlaceReply):
   -----------
 
   Every function of Qt's QPlaceSearchReply that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'type', 'results',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'type', 'results',
   'request', 'previousPageRequest', 'nextPageRequest', 'setResults',
-  'setRequest', 'setPreviousPageRequest', 'setNextPageRequest'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'setRequest', 'setPreviousPageRequest', 'setNextPageRequest', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +59,9 @@ class QPlaceSearchReply(QPlaceReply):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlaceSearchReply::~QPlaceSearchReply()': the destructor: Python
     never removes a C++ QPlaceSearchReply.
-  - Qt's 'QPlaceSearchReplyPrivate *QPlaceSearchReply::d_func()': gives
-    'QPlaceSearchReplyPrivate', which has no cute class yet.
   - Qt's 'const QPlaceSearchReplyPrivate *QPlaceSearchReply::d_func() const':
-    gives 'QPlaceSearchReplyPrivate', which has no cute class yet.
+    takes in Python what 'QPlaceSearchReplyPrivate
+    *QPlaceSearchReply::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -430,3 +429,19 @@ class QPlaceSearchReply(QPlaceReply):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def d_func(self) -> Optional[int]:
+    """
+    Calls Qt's 'QPlaceSearchReplyPrivate *QPlaceSearchReply::d_func()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacesearchreply.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QPlaceSearchReplyPrivate *', as a number;
+      None when Qt gave back no address.
+    """
+    #  QPlaceSearchReplyPrivate *QPlaceSearchReply::d_func()
+    return self.uglySide.call('ritual_ZN17QPlaceSearchReply6d_funcEv')

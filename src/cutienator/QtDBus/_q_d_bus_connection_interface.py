@@ -226,6 +226,13 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusConnectionInterface'
+  #  The signals Qt declares in QDBusConnectionInterface, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'serviceRegistered', 'serviceUnregistered', 'serviceOwnerChanged',
+      'callWithCallbackFailed', 'NameAcquired', 'NameLost',
+      'NameOwnerChanged',
+  )
 
   #  Fallback Variables
 

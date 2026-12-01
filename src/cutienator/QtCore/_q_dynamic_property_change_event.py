@@ -37,6 +37,11 @@ class QDynamicPropertyChangeEvent(QEvent):
   It is built on the cute 'QEvent', as Qt's QDynamicPropertyChangeEvent is
   built on Qt's QEvent, and has everything that class has.
 
+  C++ hands a QDynamicPropertyChangeEvent around as a copy, so every C++
+  QDynamicPropertyChangeEvent behind a cute one is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes.
+
   What exists
   -----------
 
@@ -53,7 +58,8 @@ class QDynamicPropertyChangeEvent(QEvent):
     &QDynamicPropertyChangeEvent::operator=(const QDynamicPropertyChangeEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDynamicPropertyChangeEvent::~QDynamicPropertyChangeEvent()': the
-    destructor: Python never removes a C++ QDynamicPropertyChangeEvent.
+    destructor: Python removes its C++ QDynamicPropertyChangeEvent by it, and
+    has no other use for it.
 
   What has no ritual
   ------------------
@@ -70,7 +76,8 @@ class QDynamicPropertyChangeEvent(QEvent):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QDynamicPropertyChangeEvent.
+  - A function giving a QDynamicPropertyChangeEvent back gives a copy the
+    ritual made for Python, in a new cute QDynamicPropertyChangeEvent.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,6 +96,11 @@ class QDynamicPropertyChangeEvent(QEvent):
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDynamicPropertyChangeEvent'
+
+  #  Qt's '~QDynamicPropertyChangeEvent()'. Naming it makes this a value
+  #  class: Python owns every C++ QDynamicPropertyChangeEvent behind a cute
+  #  one, and removes it by this ritual.
+  __delete_ritual__ = 'ritual_ZN27QDynamicPropertyChangeEventD1Ev'
 
   #  Fallback Variables
 
@@ -193,6 +205,18 @@ class QDynamicPropertyChangeEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDynamicPropertyChangeEvent:
+    """
+    Gives a new QDynamicPropertyChangeEvent made by Qt's copy constructor: a
+    C++ QDynamicPropertyChangeEvent of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QDynamicPropertyChangeEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QDynamicPropertyChangeEvent:
+    """As '__copy__': C++ copies a QDynamicPropertyChangeEvent whole."""
+    return QDynamicPropertyChangeEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,14 +235,13 @@ class QDynamicPropertyChangeEvent(QEvent):
     ----------
 
     name : QDynamicPropertyChangeEvent
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as a value: Qt reads the C++ QDynamicPropertyChangeEvent,
+      which stays Python's own.
     """
     #  QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
     #      QDynamicPropertyChangeEvent &a0)
     self._noteCreation(QDynamicPropertyChangeEvent, lambda: Rituals.call(
-        'ritual_ZN27QDynamicPropertyChangeEventC1ERKS_',
-        self._addressOf(name),
+        'ritual_ZN27QDynamicPropertyChangeEventC1ERKS_', self._valueOf(name),
     ))
 
   @overload(QByteArray)

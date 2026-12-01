@@ -54,9 +54,6 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
   - Qt's 'DocumentModel::NodeVisitor::~NodeVisitor()': the destructor: Python
     removes its C++ DocumentModel::NodeVisitor by it, and has no other use
     for it.
-  - Qt's 'void DocumentModel::NodeVisitor::visit(InstructionSequence
-    *sequence)': names 'DocumentModel::InstructionSequence', which has no
-    cute class yet.
   - Qt's 'void DocumentModel::NodeVisitor::visit(const InstructionSequences
     &sequences)': names 'DocumentModel::InstructionSequences', which has no
     cute class yet.
@@ -749,6 +746,30 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN13DocumentModel11NodeVisitor5visitERK5QListIPNS_5ParamEE',
         self._valueOf(params),
+    )
+
+  @overload(int)
+  def visit(self, sequence: Optional[int]) -> None:
+    """
+    Calls Qt's 'void DocumentModel::NodeVisitor::visit(InstructionSequence
+    *sequence)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-nodevisitor.html#visit
+
+    Parameters
+    ----------
+
+    sequence : Optional[int]
+      The address of a 'DocumentModel::InstructionSequence', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address.
+    """
+    #  void DocumentModel::NodeVisitor::visit(InstructionSequence *sequence)
+    self.uglySide.call(
+        'ritual_ZN13DocumentModel11NodeVisitor5visitEP5QListIPNS_11Instruct'
+        'ionEE',
+        sequence,
     )
 
   @overload(WAIT['DocumentModel.DoneData'])

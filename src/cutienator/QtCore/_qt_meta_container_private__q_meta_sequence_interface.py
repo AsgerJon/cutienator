@@ -48,8 +48,11 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   No function of Qt's QtMetaContainerPrivate::QMetaSequenceInterface yet. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's QtMetaContainerPrivate::QMetaSequenceInterface that Python can read
-  are attributes, 2 in all: 'valueMetaType', 'addRemoveCapabilities'; see the
-  section 'NAMESPACE'.
+  are attributes, 12 in all: 'valueMetaType', 'addRemoveCapabilities',
+  'valueAtIndexFn', 'setValueAtIndexFn', 'addValueFn', 'removeValueFn',
+  'valueAtIteratorFn', 'setValueAtIteratorFn', 'insertValueAtIteratorFn',
+  'valueAtConstIteratorFn', 'eraseValueAtIteratorFn',
+  'eraseRangeAtIteratorFn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,36 +62,36 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     )': the destructor: Python removes its C++
     QtMetaContainerPrivate::QMetaSequenceInterface by it, and has no other
     use for it.
-  - Qt's 'reads the data member ValueAtIndexFn
-    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIndexFn': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member SetValueAtIndexFn
-    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIndexFn': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member AddValueFn
-    QtMetaContainerPrivate::QMetaSequenceInterface::addValueFn': gives a type
-    Python has no way to take yet.
-  - Qt's 'reads the data member RemoveValueFn
-    QtMetaContainerPrivate::QMetaSequenceInterface::removeValueFn': gives a
-    type Python has no way to take yet.
-  - Qt's 'reads the data member ValueAtIteratorFn
-    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIteratorFn': gives
-    a type Python has no way to take yet.
-  - Qt's 'reads the data member SetValueAtIteratorFn
-    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member InsertValueAtIteratorFn
+  - Qt's 'writes the data member ValueAtIndexFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIndexFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SetValueAtIndexFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIndexFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member AddValueFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::addValueFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member RemoveValueFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::removeValueFn': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SetValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIteratorFn': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member InsertValueAtIteratorFn
     QtMetaContainerPrivate::QMetaSequenceInterface::insertValueAtIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member ValueAtIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member ValueAtIteratorFn
     QtMetaContainerPrivate::QMetaSequenceInterface::valueAtConstIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member EraseValueAtIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member EraseValueAtIteratorFn
     QtMetaContainerPrivate::QMetaSequenceInterface::eraseValueAtIteratorFn':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member EraseRangeAtIteratorFn
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member EraseRangeAtIteratorFn
     QtMetaContainerPrivate::QMetaSequenceInterface::eraseRangeAtIteratorFn':
-    gives a type Python has no way to take yet.
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -142,6 +145,16 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   #  refused.
   valueMetaType = Field()
   addRemoveCapabilities = Field()
+  valueAtIndexFn = Field()
+  setValueAtIndexFn = Field()
+  addValueFn = Field()
+  removeValueFn = Field()
+  valueAtIteratorFn = Field()
+  setValueAtIteratorFn = Field()
+  insertValueAtIteratorFn = Field()
+  valueAtConstIteratorFn = Field()
+  eraseValueAtIteratorFn = Field()
+  eraseRangeAtIteratorFn = Field()
 
   #  Virtual Variables
 
@@ -178,6 +191,151 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
         'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface21addRe'
         'moveCapabilities',
     ))
+
+  @valueAtIndexFn.GET
+  def _getValueAtIndexFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::ValueAtIndexFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIndexFn'.
+    """
+    #  reads the data member ValueAtIndexFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIndexFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface14value'
+        'AtIndexFn',
+    )
+
+  @setValueAtIndexFn.GET
+  def _getSetValueAtIndexFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::SetValueAtIndexFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIndexFn'.
+    """
+    #  reads the data member SetValueAtIndexFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIndexFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface17setVa'
+        'lueAtIndexFn',
+    )
+
+  @addValueFn.GET
+  def _getAddValueFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::AddValueFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::addValueFn'.
+    """
+    #  reads the data member AddValueFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::addValueFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface10addVa'
+        'lueFn',
+    )
+
+  @removeValueFn.GET
+  def _getRemoveValueFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::RemoveValueFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::removeValueFn'.
+    """
+    #  reads the data member RemoveValueFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::removeValueFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface13remov'
+        'eValueFn',
+    )
+
+  @valueAtIteratorFn.GET
+  def _getValueAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::ValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIteratorFn'.
+    """
+    #  reads the data member ValueAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface17value'
+        'AtIteratorFn',
+    )
+
+  @setValueAtIteratorFn.GET
+  def _getSetValueAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::SetValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIteratorFn'.
+    """
+    #  reads the data member SetValueAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      setValueAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface20setVa'
+        'lueAtIteratorFn',
+    )
+
+  @insertValueAtIteratorFn.GET
+  def _getInsertValueAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::InsertValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::insertValueAtIteratorFn'.
+    """
+    #  reads the data member InsertValueAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      insertValueAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface23inser'
+        'tValueAtIteratorFn',
+    )
+
+  @valueAtConstIteratorFn.GET
+  def _getValueAtConstIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::ValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtConstIteratorFn'.
+    """
+    #  reads the data member ValueAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      valueAtConstIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface22value'
+        'AtConstIteratorFn',
+    )
+
+  @eraseValueAtIteratorFn.GET
+  def _getEraseValueAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::EraseValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::eraseValueAtIteratorFn'.
+    """
+    #  reads the data member EraseValueAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      eraseValueAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface22erase'
+        'ValueAtIteratorFn',
+    )
+
+  @eraseRangeAtIteratorFn.GET
+  def _getEraseRangeAtIteratorFn(self) -> Optional[int]:
+    """
+    Reads Qt's data member
+    'QtMetaContainerPrivate::QMetaSequenceInterface::EraseRangeAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::eraseRangeAtIteratorFn'.
+    """
+    #  reads the data member EraseRangeAtIteratorFn
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      eraseRangeAtIteratorFn
+    return self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface22erase'
+        'RangeAtIteratorFn',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

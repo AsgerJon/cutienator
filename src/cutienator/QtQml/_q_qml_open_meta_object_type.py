@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +50,8 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
   Python can call so far, 7 names in all: 'createProperties',
   'createProperty', 'propertyOffset', 'signalOffset', 'propertyCount',
   'propertyName', 'propertyCreated'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQmlOpenMetaObjectType that Python
+  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +60,9 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QQmlOpenMetaObjectType.
   - Qt's 'QQmlPropertyCache::Ptr QQmlOpenMetaObjectType::cache() const':
     gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QQmlOpenMetaObjectTypePrivate *
-    QQmlOpenMetaObjectType::d': gives 'QQmlOpenMetaObjectTypePrivate', which
-    has no cute class yet.
+  - Qt's 'writes the data member QQmlOpenMetaObjectTypePrivate *
+    QQmlOpenMetaObjectType::d': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -101,12 +103,28 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlOpenMetaObjectType, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQmlOpenMetaObjectTypePrivate *
+    QQmlOpenMetaObjectType::d'.
+    """
+    #  reads the data member QQmlOpenMetaObjectTypePrivate *
+    #      QQmlOpenMetaObjectType::d
+    return self.uglySide.call('ritual_get_22QQmlOpenMetaObjectType1d')
 
   def propertyOffset(self) -> int:
     """

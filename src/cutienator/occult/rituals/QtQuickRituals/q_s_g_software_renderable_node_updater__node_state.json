@@ -1,0 +1,40 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of QtQuick",
+    "/6.12.0/QtQuick/private/qsgsoftwarerenderablenodeupdater_p.h, Qt",
+    "6.12.0. Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZN32QSGSoftwareRenderableNodeUpdater9NodeStateC1Ev": ["address"],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater9NodeState7opacity": [
+      "float", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater9NodeState7opacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater9NodeState4clip": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater9NodeState4clip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater9NodeState7hasClip": [
+      "bool", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater9NodeState7hasClip": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater9NodeState9transform": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater9NodeState9transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater9NodeState6parent": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater9NodeState6parent": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -148,6 +148,9 @@
     ],
     "ritual_set_23QQmlAbstractColumnModel10mRoleNames": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK23QQmlAbstractColumnModel14validateNewRowE13QLatin1StringRK8QVariantNS_19NewRowOperationFlagE": [
+      "bool", "address", "address", "address", "int"
     ]
   }
 }

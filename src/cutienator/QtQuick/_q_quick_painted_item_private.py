@@ -43,17 +43,17 @@ class QQuickPaintedItemPrivate(QQuickItemPrivate):
 
   No function of Qt's QQuickPaintedItemPrivate yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickPaintedItemPrivate that Python can read are attributes, 10 in all:
+  QQuickPaintedItemPrivate that Python can read are attributes, 11 in all:
   'contentsSize', 'contentsScale', 'fillColor', 'renderTarget',
   'performanceHints', 'textureSize', 'dirtyRect', 'opaquePainting', 'mipmap',
-  'node'; see the section 'NAMESPACE'.
+  'textureProvider', 'node'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'reads the data member QQuickPaintedItemTextureProvider *
-    QQuickPaintedItemPrivate::textureProvider': gives
-    'QQuickPaintedItemTextureProvider', which has no cute class yet.
+  - Qt's 'writes the data member QQuickPaintedItemTextureProvider *
+    QQuickPaintedItemPrivate::textureProvider': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -104,6 +104,7 @@ class QQuickPaintedItemPrivate(QQuickItemPrivate):
   dirtyRect = Field()
   opaquePainting = Field()
   mipmap = Field()
+  textureProvider = Field()
   node = Field()
 
   #  Virtual Variables
@@ -223,6 +224,18 @@ class QQuickPaintedItemPrivate(QQuickItemPrivate):
     """
     #  reads the data member bool QQuickPaintedItemPrivate::mipmap
     return self.uglySide.call('ritual_get_24QQuickPaintedItemPrivate6mipmap')
+
+  @textureProvider.GET
+  def _getTextureProvider(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QQuickPaintedItemTextureProvider *
+    QQuickPaintedItemPrivate::textureProvider'.
+    """
+    #  reads the data member QQuickPaintedItemTextureProvider *
+    #      QQuickPaintedItemPrivate::textureProvider
+    return self.uglySide.call(
+        'ritual_get_24QQuickPaintedItemPrivate15textureProvider',
+    )
 
   @node.GET
   def _getNode(self) -> Optional[QSGPainterNode]:

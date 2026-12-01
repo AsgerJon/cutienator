@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaProperty, QObject, QVariant
   from ..QtQml import QQmlContext, QQmlEngine, QQmlListReference
@@ -58,23 +58,19 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickDesignerSupportProperties that has a ritual
-  and that Python can call so far, 15 names in all:
+  and that Python can call so far, 16 names in all:
   'createNewDynamicProperty', 'registerNodeInstanceMetaObject',
   'registerCustomData', 'getResetValue', 'doResetProperty',
   'hasValidResetBinding', 'hasBindingForProperty', 'setPropertyBinding',
   'keepBindingFromGettingDeleted', 'isPropertyQObject',
   'readQObjectProperty', 'getPropertyCache', 'isPropertyBlackListed',
-  'propertyNameListForWritableProperties', 'hasFullImplementedListInterface'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'propertyNameListForWritableProperties', 'allPropertyNames',
+  'hasFullImplementedListInterface'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQuickDesignerSupport::PropertyNameList
-    QQuickDesignerSupportProperties::allPropertyNames(QObject *object, const
-    QQuickDesignerSupport::PropertyName &baseName, QObjectList
-    *inspectedObjects, int depth)': names 'QObjectList', which has no cute
-    class yet.
   - Qt's
     'QQuickDesignerSupportProperties::~QQuickDesignerSupportProperties()':
     the destructor: Python removes its C++ QQuickDesignerSupportProperties by
@@ -92,9 +88,6 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickDesignerSupportProperties back gives a copy the
     ritual made for Python, in a new cute QQuickDesignerSupportProperties.
-  - Each name of Qt's QQuickDesignerSupportProperties that has no cute
-    function yet, 'allPropertyNames', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,6 +627,75 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
     return QList[QByteArray]._cuteOwning(address)
 
   @staticmethod
+  @overload(QObject)
+  @overload(NoneType)
+  @overload(QObject, QByteArray)
+  @overload(NoneType, QByteArray)
+  @overload(QObject, QByteArray, int)
+  @overload(QObject, QByteArray, NoneType)
+  @overload(NoneType, QByteArray, int)
+  @overload(NoneType, QByteArray, NoneType)
+  @overload(QObject, QByteArray, int, int)
+  @overload(QObject, QByteArray, NoneType, int)
+  @overload(NoneType, QByteArray, int, int)
+  @overload(NoneType, QByteArray, NoneType, int)
+  def allPropertyNames(
+      object: Optional[QObject],
+      baseName: Optional[QByteArray] = None,
+      inspectedObjects: Optional[int] = None,
+      depth: int = 0,
+  ) -> QList[QByteArray]:
+    """
+    Calls Qt's 'QQuickDesignerSupport::PropertyNameList
+    QQuickDesignerSupportProperties::allPropertyNames(QObject *object, const
+    QQuickDesignerSupport::PropertyName &baseName, QObjectList
+    *inspectedObjects, int depth)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportproperties.html
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    baseName : Optional[QByteArray]
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+
+    inspectedObjects : Optional[int]
+      The address of a 'QObjectList', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+      May be left out, as in Qt: it is then None.
+
+    depth : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    QList[QByteArray]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QQuickDesignerSupport::PropertyNameList
+    #      QQuickDesignerSupportProperties::allPropertyNames(QObject *object,
+    #      const QQuickDesignerSupport::PropertyName &baseName, QObjectList
+    #      *inspectedObjects, int depth)
+    if baseName is None:
+      from ..QtCore import QByteArray
+      baseName = QByteArray()
+    address = Rituals.call(
+        'ritual_ZN31QQuickDesignerSupportProperties16allPropertyNamesEP7QOb'
+        'jectRK10QByteArrayP5QListIS1_Ei',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(baseName), inspectedObjects, depth,
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
+
+  @staticmethod
   @overload(QQmlListReference)
   def hasFullImplementedListInterface(list: QQmlListReference) -> bool:
     """
@@ -771,20 +833,3 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def allPropertyNames(*__, **_) -> Never:
-    """
-    Qt's 'QQuickDesignerSupport::PropertyNameList
-    QQuickDesignerSupportProperties::allPropertyNames(QObject *object, const
-    QQuickDesignerSupport::PropertyName &baseName, QObjectList
-    *inspectedObjects, int depth)': names 'QObjectList', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickDesignerSupportProperties.allPropertyNames' has no cute "
-        "function yet. Qt's 'QQuickDesignerSupport::PropertyNameList "
-        "QQuickDesignerSupportProperties::allPropertyNames(QObject *object, "
-        "const QQuickDesignerSupport::PropertyName &baseName, QObjectList "
-        "*inspectedObjects, int depth)': names 'QObjectList', which has no "
-        "cute class yet.")

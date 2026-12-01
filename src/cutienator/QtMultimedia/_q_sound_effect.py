@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -52,7 +53,9 @@ class QSoundEffect(QObject):
   'loopCountChanged', 'loopsRemainingChanged', 'volumeChanged',
   'mutedChanged', 'loadedChanged', 'playingChanged', 'statusChanged',
   'audioDeviceChanged', 'play', 'stop', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QSoundEffect that
+  Python can read are attributes, 1 in all: 'unused'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +68,8 @@ class QSoundEffect(QObject):
     removes a C++ QSoundEffect.
   - Qt's 'const QSoundEffectPrivate *QSoundEffect::d_func() const': takes in
     Python what 'QSoundEffectPrivate *QSoundEffect::d_func()' takes.
-  - Qt's 'reads the data member void * QSoundEffect::unused': gives 'void',
-    which has no cute class yet.
+  - Qt's 'writes the data member void * QSoundEffect::unused': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -181,6 +184,13 @@ class QSoundEffect(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSoundEffect'
+  #  The signals Qt declares in QSoundEffect, by name; 'MetaCute' makes each
+  #  a 'Signal'.
+  __qt_signals__ = (
+      'sourceChanged', 'loopCountChanged', 'loopsRemainingChanged',
+      'volumeChanged', 'mutedChanged', 'loadedChanged', 'playingChanged',
+      'statusChanged', 'audioDeviceChanged',
+  )
 
   #  A C++ QSoundEffect Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -192,12 +202,26 @@ class QSoundEffect(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSoundEffect, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unused.GET
+  def _getUnused(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'void * QSoundEffect::unused'.
+    """
+    #  reads the data member void * QSoundEffect::unused
+    return self.uglySide.call('ritual_get_12QSoundEffect6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

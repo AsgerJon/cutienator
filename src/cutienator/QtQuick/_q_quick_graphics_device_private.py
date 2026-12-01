@@ -375,7 +375,10 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQuickGraphicsDevicePrivate::DeviceAndCommandQueue
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQuickGraphicsDevicePrivate::DeviceAndCommandQueue that
+    Python can read are attributes, 2 in all: 'device', 'cmdQueue'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -384,12 +387,12 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       ~DeviceAndCommandQueue()': the destructor: Python removes its C++
       QQuickGraphicsDevicePrivate::DeviceAndCommandQueue by it, and has no
       other use for it.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::device': gives
-      'void', which has no cute class yet.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::cmdQueue': gives
-      'void', which has no cute class yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::device': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::cmdQueue': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -431,12 +434,47 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQuickGraphicsDevicePrivate::DeviceAndCommandQueue, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    device = Field()
+    cmdQueue = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @device.GET
+    def _getDevice(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::device'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::device
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue6'
+          'device',
+      )
+
+    @cmdQueue.GET
+    def _getCmdQueue(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::cmdQueue'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::cmdQueue
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue8'
+          'cmdQueue',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,7 +591,10 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQuickGraphicsDevicePrivate::DeviceAndContext yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuickGraphicsDevicePrivate::DeviceAndContext that Python can read
+    are attributes, 2 in all: 'device', 'context'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -563,12 +604,12 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QQuickGraphicsDevicePrivate::DeviceAndContext by it, and has no other
       use for it.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::DeviceAndContext::device': gives 'void',
-      which has no cute class yet.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::DeviceAndContext::context': gives 'void',
-      which has no cute class yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::DeviceAndContext::device': a data member
+      of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::DeviceAndContext::context': a data member
+      of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -609,12 +650,46 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQuickGraphicsDevicePrivate::DeviceAndContext, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    device = Field()
+    context = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @device.GET
+    def _getDevice(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::DeviceAndContext::device'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::DeviceAndContext::device
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate16DeviceAndContext6devic'
+          'e',
+      )
+
+    @context.GET
+    def _getContext(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::DeviceAndContext::context'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::DeviceAndContext::context
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate16DeviceAndContext7conte'
+          'xt',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,8 +803,8 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QQuickGraphicsDevicePrivate::DeviceObjects yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QQuickGraphicsDevicePrivate::DeviceObjects that Python can read are
-    attributes, 2 in all: 'queueFamilyIndex', 'queueIndex'; see the section
-    'NAMESPACE'.
+    attributes, 4 in all: 'physicalDevice', 'device', 'queueFamilyIndex',
+    'queueIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -738,12 +813,12 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QQuickGraphicsDevicePrivate::DeviceObjects by it, and has no other use
       for it.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::DeviceObjects::physicalDevice': gives
-      'void', which has no cute class yet.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::DeviceObjects::device': gives 'void',
-      which has no cute class yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::DeviceObjects::physicalDevice': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::DeviceObjects::device': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -790,6 +865,8 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    physicalDevice = Field()
+    device = Field()
     queueFamilyIndex = Field()
     queueIndex = Field()
 
@@ -798,6 +875,31 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @physicalDevice.GET
+    def _getPhysicalDevice(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::DeviceObjects::physicalDevice'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::DeviceObjects::physicalDevice
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate13DeviceObjects14physica'
+          'lDevice',
+      )
+
+    @device.GET
+    def _getDevice(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::DeviceObjects::device'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::DeviceObjects::device
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate13DeviceObjects6device',
+      )
 
     @queueFamilyIndex.GET
     def _getQueueFamilyIndex(self) -> int:
@@ -968,7 +1070,9 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQuickGraphicsDevicePrivate::PhysicalDevice yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuickGraphicsDevicePrivate::PhysicalDevice that Python can read are
+    attributes, 1 in all: 'physicalDevice'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -977,9 +1081,9 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QQuickGraphicsDevicePrivate::PhysicalDevice by it, and has no other use
       for it.
-    - Qt's 'reads the data member void *
-      QQuickGraphicsDevicePrivate::PhysicalDevice::physicalDevice': gives
-      'void', which has no cute class yet.
+    - Qt's 'writes the data member void *
+      QQuickGraphicsDevicePrivate::PhysicalDevice::physicalDevice': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -1020,12 +1124,32 @@ class QQuickGraphicsDevicePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickGraphicsDevicePrivate::PhysicalDevice,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    physicalDevice = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @physicalDevice.GET
+    def _getPhysicalDevice(self) -> Optional[int]:
+      """
+      Reads Qt's data member 'void *
+      QQuickGraphicsDevicePrivate::PhysicalDevice::physicalDevice'.
+      """
+      #  reads the data member void *
+      #      QQuickGraphicsDevicePrivate::PhysicalDevice::physicalDevice
+      return self.uglySide.call(
+          'ritual_get_27QQuickGraphicsDevicePrivate14PhysicalDevice14physic'
+          'alDevice',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

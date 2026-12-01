@@ -114,6 +114,15 @@ class QQuick3DXrVirtualMouse(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DXrVirtualMouse'
+  #  The signals Qt declares in QQuick3DXrVirtualMouse, by name; 'MetaCute'
+  #  makes each a 'Signal'.
+  __qt_signals__ = (
+      'rightMouseButtonChanged', 'leftMouseButtonChanged',
+      'middleMouseButtonChanged', 'scrollWheelXChanged',
+      'scrollWheelYChanged', 'scrollTimerIntervalChanged',
+      'scrollPixelDeltaChanged', 'sourceChanged', 'viewChanged',
+      'enabledChanged',
+  )
 
   #  Fallback Variables
 
